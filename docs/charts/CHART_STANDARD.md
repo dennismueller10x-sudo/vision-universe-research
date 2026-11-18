@@ -240,5 +240,7 @@ Jeder Schritt: Vorher/Nachher-Bilder bei 390 und 1 280 px, hell und dunkel, Pari
 6. **Je Produktwelt die UI-Umsetzung M1–M6.**
 
 Gate-Audit (Bestandsaufnahme, Empfehlungen): `docs/archiv/audits/GATE_AUDIT_2026-10-23.md`.
-
+<<<<<<< HEAD
 **Kopfkurs, Frische, Etikett und Linie nur aus bestätigten Trades (Steuerung 25.11.2026):** Trägt eine Strom-Nachricht Semantik (Schema 1.1.0), zählt in Discover (`discover/ui/live-hub.js#zeileZaehlt`) wie in Quant und Technical (`quant/api/live-relay-client.js#decode`) nur ein bestätigter Trade, nie ein Kursangebot; eine Nachricht ganz ohne Semantik (älterer ausgelieferter Worker) gilt bis zum Worker-Deploy wie bisher. Der Worker sendet seit 30.11.2026 jeden IEX-Rahmen ohne Typfeld als `UNSPECIFIED`/`iexNoTypeField` (Monitor-Beleg 01.12.); das ist Anbieterform des Tiingo-Tarifs (thresholdLevel 6, nur Zeitstempel, Ticker, Kurs), kein Beleg für einen Abschluss. Der Fall zählt für bewegte Linie und Kopfkurs als Kursreferenz (nie „Trade“ oder „Last“; die bestehende Beschriftung „Kursreferenz aus einem Teilmarkt, kein Abschluss“ gilt weiter), Kennzahlen und Signale werden nicht daraus gerechnet; ein ausdrückliches `QUOTE` bleibt verworfen (Steuerung 01.12.2026). Der Monitor-Check `liveEtikett` verlangt „Live“ nur für Titel mit bestätigtem Trade.
+
+**1T-Regel (Steuerung 18.11.2026):** Ist die Börse offen und heute schon gehandelt, ist 1T die heutige Sitzung ab Eröffnung, live fortgeschrieben; vor Eröffnung oder ohne heutigen Handel (dünne Titel) ist 1T die letzte volle Sitzung mit dem sichtbaren Etikett „letzte Sitzung (Datum)“, nie eine leere Kurve hinter einem freien Knopf – in Discover, Quant und Technical aus einer Funktion (`core/chart-standard.js#intradayView`), Vertragstest `core/tests/chart-1t-rule.test.mjs`.
