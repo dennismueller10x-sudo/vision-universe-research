@@ -26,6 +26,13 @@ export function robotsRolling(history,n=ROBOTS_ROLLING_RUNS){
  const share=failed/checked;
  return {runs:runs.length,failed,checked,share:round(share,4),slo:runs.length>=n?(share>ROBOTS_RUN_WARN?'WARNING':'HEALTHY'):null};
 }
+/* Welche Teilurteile das Gesamturteil halten (Steuerung 28.11.2026: "Zustand CRITICAL wegen ..."): alle Teilurteile, die auf der Stufe des
+   Gesamturteils stehen. Nur Anzeige, das Gesamturteil bleibt, wie refresh-run/backlog-slo/freeze-slo es setzen. */
+export const DRIVER_KEYS=['refreshSLO','buildSLO','publicationSLO','freezeSLO','runtimeSLO','blockedByOperatorSLO'];
+export function statusDrivers(v){
+ const st=v&&v.status;if(st!=='CRITICAL'&&st!=='WARNING')return [];
+ return DRIVER_KEYS.filter(k=>v[k]===st);
+}
 /* verdict: Ausgabe von backlog-slo.mjs (applyBacklog). previous: bisheriges Aggregat oder null. */
 export function buildAggregate(verdict,previous,now=new Date()){
  const v=verdict||{},b=v.blockedByOperator||null;
@@ -35,6 +42,9 @@ export function buildAggregate(verdict,previous,now=new Date()){
  return {schema:1,asOf:now.toISOString(),reportAsOf:v.reportAsOf||null,status:v.status||null,refreshBasis:v.refreshBasis||null,refreshSLO:v.refreshSLO||null,backlogSLO:v.backlogSLO||null,
   backlogRatio:round(v.backlogRatio,4),dueOverSevenDays:num(v.dueOverSevenDays),eligibleSources:num(v.eligibleSources),
   blockedByOperator:b?{sources:num(b.sources),activeApprovedSources:num(b.activeApprovedSources),share:round(b.share,4),basis:b.basis||null}:null,
+  buildSLO:v.buildSLO||null,publicationSLO:v.publicationSLO||null,freezeSLO:v.freezeSLO||null,
+  rollbackFreeze:v.rollbackFreeze?{state:v.rollbackFreeze.state||null,hoursToExpiry:num(v.rollbackFreeze.hoursToExpiry),expiresAt:v.rollbackFreeze.expiresAt||null}:null,
+  statusDrivers:statusDrivers(v),
   blockedByOperatorSLO:v.blockedByOperatorSLO||null,pythonRuntimeSeconds:num(v.pythonRuntimeSeconds),runtimeSLO:v.runtimeSLO||null,
   newsLaneSLO:v.newsLaneSLO||null,secLaneSLO:v.secLaneSLO||null,
   robotsRun:v.robotsRun?{failed:num(v.robotsRun.failed),checked:num(v.robotsRun.checked),share:round(v.robotsRun.share,4),basis:v.robotsRun.basis||null}:null,
