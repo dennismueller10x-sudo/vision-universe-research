@@ -1,20 +1,33 @@
 {
  "schema": 1,
- "asOf": "2026-11-28T16:57:36.236Z",
- "reportAsOf": "2026-11-28T15:24:00Z",
+ "asOf": "2026-11-28T20:57:30.794Z",
+ "reportAsOf": "2026-11-28T18:23:45Z",
  "status": "CRITICAL",
  "refreshBasis": "BACKLOG_RATIO_FULL_SCOPE",
- "refreshSLO": "CRITICAL",
- "backlogSLO": "CRITICAL",
- "backlogRatio": 0.253,
- "dueOverSevenDays": 1339,
+ "refreshSLO": "WARNING",
+ "backlogSLO": "WARNING",
+ "backlogRatio": 0.249,
+ "dueOverSevenDays": 1321,
  "eligibleSources": 5298,
  "blockedByOperator": null,
  "blockedByOperatorSLO": null,
- "pythonRuntimeSeconds": 1104.8,
+ "pythonRuntimeSeconds": 1099.211,
  "runtimeSLO": "HEALTHY",
  "newsLaneSLO": "HEALTHY",
  "secLaneSLO": "HEALTHY",
+ "robotsRun": {
+  "failed": 1,
+  "checked": 121,
+  "share": 0.0083,
+  "basis": "ROBOTS_TEMPORARY_FAILURE_OF_CHECKED_SOURCES_IN_RUN"
+ },
+ "robotsRolling3": {
+  "runs": 1,
+  "failed": 1,
+  "checked": 121,
+  "share": 0.0083,
+  "slo": null
+ },
  "history": [
   {
    "asOf": "2026-11-28T15:24:00Z",
@@ -24,6 +37,18 @@
    "eligibleSources": 5298,
    "blockedByOperatorShare": null,
    "blockedByOperatorSources": null
+  },
+  {
+   "asOf": "2026-11-28T18:23:45Z",
+   "status": "CRITICAL",
+   "backlogRatio": 0.249,
+   "dueOverSevenDays": 1321,
+   "eligibleSources": 5298,
+   "blockedByOperatorShare": null,
+   "blockedByOperatorSources": null,
+   "robotsFailed": 1,
+   "robotsChecked": 121,
+   "robotsShare": 0.0083
   }
  ],
  "privateOperationalRowsIncluded": false,
