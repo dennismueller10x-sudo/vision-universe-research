@@ -33,7 +33,12 @@
   var SHEET_IDS = ["fundamental", "quant", "technical", "supertrader", "hedgefonds", "elliott", "discover"];
   /** Adresse #/<T> oder #/<T>/<modul> → {ticker, mod}; ein unbekanntes Modul zählt nicht (die Aktie öffnet ohne Fenster). */
   function routeOfHash() {
-    var m = /^#\/([A-Za-z0-9-]{1,12})(?:\/([a-z]{1,16}))?\/?$/.exec(root.location.hash || ""), t = m ? m[1].toUpperCase() : null;
+    /* Eine Schreibweise (Owner 29.11.2026): #/brk.b, #/BRK.B und #/BRK%20B meinen BRK-B (VUCore.StockAddress.normalizeTicker). */
+    var hash = root.location.hash || "";
+    try { hash = decodeURIComponent(hash); } catch (e) { /* bleibt roh */ }
+    var m = /^#\/([A-Za-z0-9][A-Za-z0-9. _-]{0,11})(?:\/([a-z]{1,16}))?\/?$/.exec(hash), A = root.VUCore && root.VUCore.StockAddress;
+    var t = m ? (A && A.normalizeTicker ? A.normalizeTicker(m[1]) : m[1].toUpperCase()) : null;
+    if (t && m[1] !== t && US_TICKER.test(t) && root.history && root.history.replaceState) root.history.replaceState(root.history.state, "", root.location.pathname + root.location.search + "#/" + t + (m[2] ? "/" + m[2] : ""));
     return t && US_TICKER.test(t) ? { ticker: t, mod: m[2] && SHEET_IDS.indexOf(m[2]) >= 0 ? m[2] : null } : null;
   }
   function sh(title, more, attr) { return '<div class="k-sh"><h2>' + esc(title) + "</h2>" + (more ? "<button type=\"button\" class=\"k-tap\" " + (attr || "") + "><span>" + esc(more) + " ›</span></button>" : "") + "</div>"; }

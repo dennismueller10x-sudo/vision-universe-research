@@ -19,8 +19,8 @@ test("Z2-1 · jede Perspektive führt auf genau eine Welt-Adresse aus StockConte
   for (const [p, href] of Object.entries(want)) {
     const r = A.resolve("/aktie/NVDA", "?p=" + p, "");
     assert.equal(r.state, "OK", p);
-    assert.equal(r.href, href, p);
-    assert.equal(r.href, SC.href(SC.fromUs("NVDA"), A.PERSPECTIVES[p]));
+    assert.equal(r.worldHref, href, p);
+    assert.equal(r.worldHref, SC.href(SC.fromUs("NVDA"), A.PERSPECTIVES[p]));
   }
 });
 
@@ -30,7 +30,7 @@ test("Z2-2 · ohne p: Herkunftswelt bestimmt die Perspektive, sonst Überblick",
   assert.equal(A.resolve("/aktie/NVDA", "", "/fundamental/").perspective, "zahlen");
   assert.equal(A.resolve("/aktie/NVDA", "", "https://google.com/").perspective, "ueberblick");
   assert.equal(A.resolve("/aktie/NVDA", "?p=quatsch", "").perspective, "ueberblick");
-  assert.equal(A.resolve("/aktie/", "?t=nvda&p=zahlen", "").href, "/fundamental/#/NVDA", "Seitenform /aktie/?t=");
+  assert.equal(A.resolve("/aktie/", "?t=nvda&p=zahlen", "").worldHref, "/fundamental/#/NVDA", "Seitenform /aktie/?t=");
 });
 
 test("Z2-3 · ungültige Kürzel und fremde Pfade erzeugen keine Adresse", () => {
@@ -50,8 +50,22 @@ test("Z2-4 · kanonische Adresse aus jeder Welt-Adresse (alte Adressen bekommen 
   /* Hin und zurück: kanonisch -> Welt -> kanonisch. */
   for (const p of Object.keys(A.PERSPECTIVES)) {
     const c = A.canonical("NVDA", p), [path, q] = c.split("?");
-    assert.equal(A.fromWorldUrl(A.resolve(path, q ? "?" + q : "", "").href), c, p);
+    assert.equal(A.fromWorldUrl(A.resolve(path, q ? "?" + q : "", "").worldHref), c, p);
   }
+});
+
+test("Z2-6 · eine Adresse je Aktie: jede Schreibweise führt auf /aktie/#/<T> (Owner 29.11.2026)", () => {
+  for (const [path, search] of [["/aktie/NVDA", ""], ["/aktie/NVDA/", ""], ["/aktie/", "?t=NVDA"], ["/aktie/nvda", ""], ["/aktie/index.html", "?t=nvda"]])
+    assert.equal(A.resolve(path, search, "").href, "/aktie/#/NVDA", path + search);
+  const fenster = { ueberblick: "/aktie/#/NVDA", chart: "/aktie/#/NVDA/technical", zahlen: "/aktie/#/NVDA/fundamental", faktoren: "/aktie/#/NVDA/quant",
+    methoden: "/aktie/#/NVDA/supertrader", wellen: "/aktie/#/NVDA/elliott", investoren: "/aktie/#/NVDA/hedgefonds" };
+  for (const [p, href] of Object.entries(fenster)) assert.equal(A.resolve("/aktie/NVDA", "?p=" + p, "").href, href, p);
+  assert.equal(A.resolve("/aktie/NVDA", "", "/quant/#/").href, "/aktie/#/NVDA/quant", "Herkunftswelt öffnet ihr Fenster");
+  /* Klassen-Aktien: Punkt, Leerzeichen, Schrägstrich und Unterstrich meinen den Bindestrich. */
+  for (const raw of ["BRK.B", "brk.b", "BRK-B", "BRK%20B", "BRK_B"]) assert.equal(A.resolve("/aktie/" + raw, "", "").href, "/aktie/#/BRK-B", raw);
+  assert.equal(A.normalizeTicker(" bf.a "), "BF-A");
+  assert.equal(A.normalizeTicker("SAP.DE"), "SAP.DE", "Europa-Kürzel bleibt unverändert und ist auf /aktie/ ungültig");
+  assert.equal(A.page("BRK.B", "zahlen"), "/aktie/#/BRK-B/fundamental");
 });
 
 test("Z2-5 · 404.html und /aktie/ laden den Auflöser in der richtigen Reihenfolge", () => {

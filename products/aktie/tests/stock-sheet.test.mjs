@@ -247,11 +247,14 @@ test("AK-13 · Modul-Kontext: Adresse /aktie/#/<T>/<modul>; „Ganz öffnen“ h
   const app = read("aktie/app.js");
   assert.ok(app.includes('var SHEET_IDS = ["fundamental", "quant", "technical", "supertrader", "hedgefonds", "elliott", "discover"];'));
   for (const id of S.CONTEXT_MODULES) assert.ok(app.includes('"' + id + '"'), id);
-  const re = new RegExp(app.match(/\.exec\(root\.location\.hash/) && /var m = \/(.+)\/\.exec\(root\.location\.hash/.exec(app)[1]);
+  const re = new RegExp(/var m = \/(.+)\/\.exec\(hash\)/.exec(app)[1]);
   assert.deepEqual([..."#/TTWO".match(re)].slice(1), ["TTWO", undefined], "alte Adresse bleibt gültig");
   assert.deepEqual([..."#/TTWO/quant".match(re)].slice(1), ["TTWO", "quant"]);
   assert.deepEqual([..."#/BRK-B/supertrader/".match(re)].slice(1), ["BRK-B", "supertrader"]);
   assert.equal("#/TTWO/quant/x".match(re), null);
+  /* Eine Schreibweise (Owner 29.11.2026): BRK.B wird gelesen und über normalizeTicker auf BRK-B geführt. */
+  assert.deepEqual([..."#/BRK.B".match(re)].slice(1), ["BRK.B", undefined]);
+  assert.ok(app.includes("A.normalizeTicker(m[1])"));
   assert.ok(app.includes('root.history.replaceState(root.history.state, "", root.location.pathname + root.location.search + "#/" + ticker)'), "Schließen führt ohne neuen Verlaufseintrag auf #/<T>");
   /* Die Hash-Form passt zum Seitenrahmen: mit Kürzel im Hash zeichnet die Seite (kein Umweg über die Aktienadresse Z2). */
   assert.ok(read("aktie/index.html").includes("if (/^#\\/./.test(location.hash))"));
