@@ -148,6 +148,27 @@ jobs:
         env:
           FINANCIAL: ${{ needs.gate.outputs.financial }}
         run: echo "FINANCIAL_REFRESH=$([ "$FINANCIAL" != false ] && echo on || echo off)" >> "$GITHUB_STEP_SUMMARY"
+      # Taeglicher Quellenregister-Audit (Steuerung 29.11.2026): nur im Takt, dessen Job zwischen 03:00 und 03:59 UTC startet (werktags 03:10, am
+      # Wochenende 03:17: einmal am Tag), nie in Verifikation oder bei Handstart. Gemessen: hoechstens etwa 1 min. EIGENER Schritt nach dem Refresh
+      # (refresh-run.mjs, Belegdatei, bleibt unveraendert), nur `--registry-only`, Zeitlimit 5 min, nie rot: scheitert er oder laeuft er ins Zeitlimit,
+      # fehlt blocked-by-operator.json und der Health-Lauf meldet blockedByOperator als "nicht erhoben". Die Datei reist im Gesundheitsartefakt unten.
+      - name: Source registry audit (daily, Takt 03 UTC; never fails the run)
+        id: registry_audit
+        if: ${{ !cancelled() && inputs.verification != true && inputs.zeitplan != '' }}
+        continue-on-error: true
+        timeout-minutes: 5
+        env:
+          ZEITPLAN: ${{ inputs.zeitplan }}
+          VERIFICATION: ${{ inputs.verification }}
+        run: |
+          set -uo pipefail
+          if [ "$(node scripts/company_intelligence/blocked-audit.mjs decide)" != true ]; then
+            echo "Kein Audit-Takt (nur der Takt, dessen Job zwischen 03:00 und 03:59 UTC startet)."; exit 0
+          fi
+          out="$RUNNER_TEMP/ci-refresh"
+          timeout 240 python3 scripts/company_intelligence/source_registry_audit.py --state "$out/state" --identity-root .accepted-identities \
+            --out "$out/source-registry-audit.json" --registry-only
+          node scripts/company_intelligence/blocked-audit.mjs write --audit "$out/source-registry-audit.json" --out "$out/blocked-by-operator.json"
       - name: Deploy existing Pages pipeline and verify actual production generation
         id: deploy_live
         if: inputs.verification != true
@@ -237,6 +258,7 @@ jobs:
             ${{ runner.temp }}/ci-refresh/live-qa.json
             ${{ runner.temp }}/ci-refresh/live-qa.json.verify.json
             ${{ runner.temp }}/ci-refresh/dispatch-wait.json
+            ${{ runner.temp }}/ci-refresh/blocked-by-operator.json
           retention-days: 14
       # Bei observe Exit 3 (BOOKKEEPING) laeuft auch dieser Schritt und der Marker wird hochgeladen, obwohl der Lauf am Ende rot wird.
       # Unschaedlich: das Scheduler-Gate wertet einen Marker nur bei conclusion == success (scheduler-gate.mjs), rote Laeufe zaehlen nicht.

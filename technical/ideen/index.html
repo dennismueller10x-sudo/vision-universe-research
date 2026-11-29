@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="dark" data-theme-mode="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Ideen · Technical · Vision Universe® (Entwurf)</title>
+<meta name="robots" content="noindex">
+<!-- Entwurf zur Abstimmung mit dem Owner (29.11.2026): Trade-Ideen aus den Szenarien der Technical-Engine, Stand eingefroren in vorschau-daten.js; noch kein Produkt, nicht im Menü. -->
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<link rel="stylesheet" href="/assets/vu-ui.css">
+<link rel="stylesheet" href="/technical/technical.css">
+<style>
+.ti{--lime:#c8f531;--card:#151516;--pill:#232325;--mut:#a1a7af;--red:#ff4d6d;color:#f4f5f1;padding:4px 14px 120px;max-width:560px;margin:0 auto}
+.ti-tabs{display:flex;gap:8px;overflow-x:auto;margin:6px -14px 14px;padding:0 14px;scrollbar-width:none}
+.ti-tabs a{color:#fff;text-decoration:none;background:var(--pill);border-radius:99px;padding:9px 16px;font-weight:700;font-size:15px;white-space:nowrap}.ti-tabs a.on{background:#fff;color:#000}
+.ti-hero{background:var(--card);border-radius:24px;padding:16px;margin-bottom:22px}
+.ti-k{font-size:11.5px;letter-spacing:.08em;color:var(--mut);font-weight:700;text-transform:uppercase}
+.ti-big{display:flex;align-items:flex-end;gap:16px;margin-top:6px}.ti-big b{font-size:54px;line-height:1;font-weight:800;letter-spacing:-.02em;color:var(--lime)}.ti-big span{font-weight:700;font-size:15px;padding-bottom:6px}
+.ti-hero p{color:var(--mut);font-size:13.5px;margin:10px 0 0}
+.ti-h{display:flex;justify-content:space-between;align-items:baseline;margin:0 0 10px}.ti-h h2{font-size:22px;font-weight:800;margin:0;letter-spacing:-.01em}.ti-h a{color:var(--mut);font-weight:700;font-size:14px}
+.ti-filter{display:flex;gap:6px;overflow-x:auto;margin:0 -14px 12px;padding:0 14px;scrollbar-width:none}.ti-filter button{background:none;font:inherit;cursor:pointer;border:1.5px solid #2a2a2d;border-radius:99px;padding:6px 12px;font-size:13px;font-weight:600;white-space:nowrap;color:#c3c7cc}.ti-filter button.on{border-color:var(--lime);color:var(--lime)}
+.ti-card{background:var(--card);border-radius:22px;padding:14px;margin-bottom:10px;cursor:pointer;display:grid;grid-template-columns:44px 1fr auto;gap:12px;align-items:center}
+.ti-card.sel{box-shadow:0 0 0 2px var(--lime) inset}
+.ti-logo{width:44px;height:44px;border-radius:12px;background:#fff;color:#000;display:grid;place-items:center;font-weight:800;font-size:11px}
+.ti-card b{font-size:16px}.ti-card small{display:block;color:var(--mut);font-size:12.5px;margin-top:2px}
+.ti-tags{display:flex;gap:4px;margin-top:6px;flex-wrap:wrap}.ti-tags i{font-style:normal;font-size:11px;background:var(--pill);border-radius:6px;padding:2px 6px;color:#c3c7cc}
+.ti-sc{text-align:right}.ti-sc b{font-size:22px;color:var(--lime)}.ti-sc small{font-size:10.5px}
+.ti-det{background:var(--card);border-radius:24px;padding:16px;margin-top:22px}
+.ti-det h3{font-size:24px;font-weight:800;margin:0}.ti-det .sub{color:var(--mut);font-size:13px;margin-top:2px}
+.ti-st{display:inline-block;margin-top:10px;background:var(--lime);color:#000;border-radius:99px;font-weight:800;font-size:12px;padding:4px 10px}
+svg.ti-ch{width:100%;height:auto;display:block;margin:14px 0 6px}
+.ti-z{border-top:1px solid #2a2a2d;padding:12px 0}.ti-z:first-of-type{border-top:0}
+.ti-zh{display:flex;justify-content:space-between;align-items:baseline;gap:8px}.ti-zh b{white-space:nowrap}.ti-zh small{display:block;color:var(--mut);font-size:11.5px;font-weight:600;margin-left:16px}.ti-zh span{font-weight:700}.ti-zh b{font-variant-numeric:tabular-nums}.ti-zh em{font-style:normal;color:var(--mut);font-size:12px;margin-left:6px}
+.ti-src{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px}.ti-src i{font-style:normal;font-size:11.5px;border-radius:7px;padding:3px 7px;background:#1f2416;color:#d9f57a}
+.ti-src i.r{background:#2a1418;color:#ff9aac}.ti-src i.b{background:#1b1f2a;color:#a9c1ff}
+.ti-dot{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:7px;vertical-align:1px}
+.ti-ev{margin-top:14px}.ti-ev div{display:flex;gap:8px;font-size:13.5px;padding:4px 0}.ti-ev div:before{content:"●";color:var(--mut)}.ti-ev div.s:before{color:var(--lime)}.ti-ev div.c:before{color:var(--red)}
+.ti-bil{background:#0e0f10;border:1.5px solid #2a2a2d;border-radius:18px;padding:12px;margin-top:14px}
+.ti-bil .g{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px}.ti-bil .g div{background:var(--card);border-radius:12px;padding:8px;text-align:center;font-size:11px;color:var(--mut)}.ti-bil .g b{display:block;font-size:18px;color:#fff}
+.ti-bil p{font-size:12.5px;color:var(--mut);margin:8px 0 0}.ti-warn{color:#ffe94d!important}
+.ti-legal{font-size:11.5px;color:var(--mut);margin-top:16px}
+.ti-draft{background:#2a2a12;color:#ffe94d;border-radius:12px;padding:8px 12px;font-size:12px;margin:0 0 12px}
+.ti-sheet{position:fixed;inset:0;z-index:2147483000}.ti-sheet-bg{position:absolute;inset:0;background:rgba(0,0,0,.6);animation:tif .2s}
+.ti-sheet-in{position:absolute;left:0;right:0;bottom:0;max-width:560px;margin:0 auto;max-height:92dvh;overflow:auto;background:#000;border-radius:26px 26px 0 0;padding:8px 10px calc(28px + env(safe-area-inset-bottom));animation:tiu .28s cubic-bezier(.2,.8,.2,1);overscroll-behavior:contain}
+.ti-sheet-in .ti-det{margin-top:6px}.ti-grab{width:42px;height:5px;border-radius:3px;background:#3a3a3d;margin:4px auto 6px}
+.ti-x{position:absolute;right:16px;top:14px;z-index:2;background:#232325;color:#fff;border:0;border-radius:99px;width:34px;height:34px;font-size:15px;cursor:pointer}
+@keyframes tiu{from{transform:translateY(100%)}to{transform:none}}@keyframes tif{from{opacity:0}to{opacity:1}}
+.ti-more{width:100%;background:#232325;color:#fff;border:0;border-radius:99px;padding:13px;font:inherit;font-weight:700;margin-top:4px;cursor:pointer}
+.ti-open{display:block;text-align:center;background:#c8f531;color:#000;border-radius:99px;padding:13px;font-weight:800;text-decoration:none;margin-top:14px}
+.ti-card{transition:transform .12s}.ti-card:active{transform:scale(.98)}
+</style>
+</head>
+<body class="tc-body"><vu-navigation theme="dark" no-preview no-dock></vu-navigation><script src="/assets/site-navigation.js"></script>
+<main class="ti vu-ui">
+<nav class="ti-tabs"><a href="/technical/">Heute</a><a class="on" href="/technical/ideen/">Ideen</a><a href="/technical/#/muster">Muster</a><a href="/technical/#/screener">Screener</a><a href="/technical/#/chart">Chart</a><a href="/technical/#/lernen">Lernen</a></nav>
+<div class="ti-draft">Entwurf · echte Szenarien der Technical-Engine, Wochenschluss <span id="asof"></span></div>
+<section class="ti-hero"><div class="ti-k">Trade-Ideen laut Methode · <span id="n"></span> Aktien geprüft</div>
+<div class="ti-big"><b id="tot"></b><span>Aktien in oder nahe<br>einer Einstiegszone</span></div>
+<p>Jede Zone entsteht aus mehreren technischen Quellen: Unterstützung und Widerstand, Ausbruchsniveaus von Formationen, Swing-Hochs und -Tiefs, Messbewegungen und Fibonacci. Je mehr Quellen zusammenfallen, desto stärker die Zone.</p></section>
+<div class="ti-h"><h2>Stärkste Ideen</h2><span id="cnt" style="color:#a1a7af;font-weight:700;font-size:14px"></span></div>
+<div class="ti-filter" id="flt"><button class="on" data-f="">Alle</button><button data-f="Rücksetzer im Trend">Rücksetzer im Trend</button><button data-f="Trendfortsetzung">Trendfortsetzung</button><button data-f="Ausbruch mit Rücktest">Ausbruch mit Rücktest</button><button data-f="zone">In der Zone</button></div>
+<div id="list"></div>
+<div id="more"></div><div class="ti-sheet" id="sheet" hidden><div class="ti-sheet-bg" data-close></div><div class="ti-sheet-in" role="dialog" aria-modal="true" aria-label="Idee"><div class="ti-grab"></div><button class="ti-x" data-close aria-label="Schließen">✕</button><div id="det"></div></div></div>
+<p class="ti-legal">Zonen, Kursziele und Absicherung sind Ergebnisse der Methode, keine Prognose und ohne Zeitangabe. Keine Anlageberatung, keine Aufforderung zum Kauf oder Verkauf. Historische Ergebnisse sind kein Hinweis auf künftige Entwicklungen.</p>
+</main>
+<script src="/technical/ideen/vorschau-daten.js"></script>
+<script>
+const D=window.IDEEN,f=v=>v>=1000?Math.round(v).toLocaleString("de-DE"):v>=100?v.toFixed(0):v>=10?v.toFixed(1).replace(".",","):v.toFixed(2).replace(".",","),pc=(a,b)=>{const p=(a/b-1)*100;return(p>0?"+":"")+p.toFixed(1).replace(".",",")+" %"},de=s=>s.split("-").reverse().join(".");
+document.getElementById("asof").textContent=de(D.asOf);document.getElementById("n").textContent=D.n.toLocaleString("de-DE");document.getElementById("tot").textContent=D.total;
+/* Quellen einer Zone zu Arten bündeln */
+function kinds(src){const k=new Map(),add=(n,c)=>k.set(n,(k.get(n)||0)+1);src.forEach(s=>{
+ if(/Unterstützung/.test(s))add("Unterstützung");else if(/Widerstand/.test(s))add("Widerstand");else if(/Ausbruch|Formation|Schulter|Dreieck|Keil|Flagge/.test(s))add("Formation");
+ else if(/Swing|Ursprung der Korrektur|Hoch|Tief/.test(s))add("Swing-Hoch/-Tief");else if(/Mess|×|Korrekturlänge|Länge/.test(s))add("Messbewegung");else if(/Fibonacci|Rücklauf|Extension/.test(s))add("Fibonacci");else if(/Durchschnitt|EMA|SMA/.test(s))add("Durchschnitt");else add("Sonstige")});
+ return [...k].map(([n,c])=>c>1?n+" ×"+c:n)}
+let cur=0,flt="",shown=10;const vis=()=>D.ideas.filter(x=>!flt||(flt==="zone"?x.status==="IN_ENTRY_ZONE":x.tpl===flt));
+function list(){const L=vis();document.getElementById("cnt").textContent=L.length+" von "+D.ideas.length;document.getElementById("list").innerHTML=L.slice(0,shown).map((x)=>{const i=D.ideas.indexOf(x);const ks=kinds(x.entry.src);return`<div class="ti-card" data-i="${i}" role="button" tabindex="0"><div class="ti-logo">${x.t}</div><div><b>${x.name}</b><small>${x.tpl} · ${x.status==="IN_ENTRY_ZONE"?"in der Zone":pc(x.close,x.entry.hi)+" über der Zone"}</small><div class="ti-tags">${ks.slice(0,3).map(k=>"<i>"+k+"</i>").join("")}</div></div><div class="ti-sc"><b>${x.score}</b><small>Stärke</small></div></div>`}).join("");
+ document.querySelectorAll(".ti-card").forEach(e=>{e.onclick=()=>open(+e.dataset.i);e.onkeydown=k=>{if(k.key==="Enter")open(+e.dataset.i)}});document.getElementById("more").innerHTML=L.length>shown?'<button class="ti-more">Weitere '+Math.min(10,L.length-shown)+' anzeigen</button>':"";const m=document.querySelector(".ti-more");if(m)m.onclick=()=>{shown+=10;list()}}
+function open(i){cur=i;det();const s=document.getElementById("sheet");s.hidden=false;s.querySelector(".ti-sheet-in").scrollTop=0;document.body.style.overflow="hidden";history.pushState({i},"","#"+D.ideas[i].t)}
+function close(){document.getElementById("sheet").hidden=true;document.body.style.overflow=""}
+document.getElementById("sheet").addEventListener("click",e=>{if(e.target.closest("[data-close]")){if(location.hash)history.back();else close()}});addEventListener("popstate",()=>{if(!location.hash)close()});addEventListener("keydown",e=>{if(e.key==="Escape"&&!document.getElementById("sheet").hidden)history.back()});
+document.getElementById("flt").onclick=e=>{const b=e.target.closest("button");if(!b)return;flt=b.dataset.f;shown=10;document.querySelectorAll("#flt button").forEach(x=>x.classList.toggle("on",x===b));list()};
+function chart(x){const W=420,H=240,P=x.px||[],T=x.ts,lo0=Math.min(...P,x.inv.p),hi0=Math.max(...P,x.targets.at(-1).hi),lo=lo0*.96,hi=hi0*1.03;
+ const X=i=>4+i*(W-96)/(P.length-1),Y=v=>H-16-(v-lo)/(hi-lo)*(H-28),xe=X(P.length-1),R=W-2;
+ const line=P.map((v,i)=>(i?"L":"M")+X(i).toFixed(1)+" "+Y(v).toFixed(1)).join(""),area=line+`L${xe} ${H-16}L4 ${H-16}Z`;
+ const band=(z,c,o)=>`<rect x="${xe+4}" y="${Y(z.hi)}" width="${R-xe-4}" height="${Math.max(3,Y(z.lo)-Y(z.hi))}" rx="3" fill="${c}" opacity="${o}"/>`;
+ return`<svg class="ti-ch" viewBox="0 0 ${W} ${H}"><defs><linearGradient id="g" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#c8f531" stop-opacity=".28"/><stop offset="1" stop-color="#c8f531" stop-opacity="0"/></linearGradient></defs>
+ <rect x="4" y="${Y(x.entry.hi)}" width="${R-4}" height="${Y(x.entry.lo)-Y(x.entry.hi)}" fill="#c8f531" opacity=".10"/>
+ <path d="${area}" fill="url(#g)"/><path d="${line}" fill="none" stroke="#f4f5f1" stroke-width="1.8"/>
+ ${band(x.entry,"#c8f531",.75)}${x.targets.map(t=>band(t,"#7aa2ff",.55)).join("")}
+ <line x1="4" x2="${R}" y1="${Y(x.inv.p)}" y2="${Y(x.inv.p)}" stroke="#ff4d6d" stroke-dasharray="5 4"/>
+ <circle cx="${xe}" cy="${Y(x.close)}" r="4" fill="#c8f531"/>
+ <text x="${R}" y="${Y(x.targets[0].hi)-4}" font-size="10.5" text-anchor="end" fill="#a9c1ff">Ziel 1</text>${x.targets[1]?`<text x="${R}" y="${Y(x.targets[1].hi)-4}" font-size="10.5" text-anchor="end" fill="#a9c1ff">Ziel 2</text>`:""}
+ <text x="${R}" y="${Y(x.entry.hi)-4}" font-size="10.5" text-anchor="end" fill="#c8f531">Zone</text><text x="6" y="${Y(x.inv.p)-4}" font-size="10.5" fill="#ff9aac">Absicherung</text>
+ <text x="4" y="${H-2}" font-size="10" fill="#a1a7af">${de(T[0]).slice(3)}</text><text x="${xe}" y="${H-2}" font-size="10" text-anchor="end" fill="#a1a7af">${de(T.at(-1)).slice(3)}</text></svg>`}
+function zrow(lbl,col,range,c,src,cls){return`<div class="ti-z"><div class="ti-zh"><span><i class="ti-dot" style="background:${col}"></i>${lbl}<small>laut Methode</small></span><b>${range}<em>${c}</em></b></div>${src?`<div class="ti-src">${src.map(s=>`<i class="${cls||""}">${s}</i>`).join("")}</div>`:""}</div>`}
+function det(){const x=D.ideas[cur],e=x.emp,uniq=a=>[...new Set(a)];
+ document.getElementById("det").innerHTML=`<section class="ti-det"><h3>${x.name}</h3><div class="sub">${x.t} · Schluss ${f(x.close)} $ · Wochenbasis</div><span class="ti-st">${x.tpl}${x.status==="IN_ENTRY_ZONE"?" · in der Zone":""}</span>${chart(x)}
+ ${zrow("Einstiegszone","#c8f531",f(x.entry.lo)+"–"+f(x.entry.hi)+" $",pc(x.entry.hi,x.close),kinds(x.entry.src))}
+ ${x.targets.map((t,i)=>zrow("Kursziel "+(i+1),"#7aa2ff",f(t.lo)+"–"+f(t.hi)+" $",pc(t.lo,x.close),kinds(t.src),"b")).join("")}
+ ${zrow("Absicherung","#ff4d6d",f(x.inv.p)+" $",pc(x.inv.p,x.close),[x.inv.rule],"r")}
+ <div class="ti-ev"><div class="ti-k">Warum die Methode das so sieht</div>${x.ev.map(q=>`<div class="${q.s==="SUPPORTS"?"s":q.s==="CONTRADICTS"?"c":""}">${q.t}</div>`).join("")}</div>
+ <div class="ti-bil"><div class="ti-k">Bilanz dieser Lage · Forschung, nicht zertifiziert</div>${e?`<div class="g"><div><b>${Math.round(e.fill*100)} %</b>Zone erreicht</div><div><b>${Math.round(e.t1*100)} %</b>Ziel 1 vor Absicherung</div><div><b>${Math.round(e.base*100)} %</b>Zufallsvergleich</div></div><p class="ti-warn">${x.badge||""}: Bisher trifft diese Lage Ziel 1 nicht häufiger als zufällige Einstiege gleicher Geometrie (${e.n.toLocaleString("de-DE")} Fälle). Genau hier setzt die Lernrunde an.</p>`:"<p>Noch zu wenige Fälle.</p>"}
+ <a class="ti-open" href="/technical/#/chart/${encodeURIComponent(x.t)}">Im Chart öffnen</a><p>Lernrunde: wöchentlich, nur aus früheren Jahren gelernt, letztes Jahr gesperrt; S&amp;P 500 und Nasdaq-100 in der damaligen Zusammensetzung, mit delisteten Aktien.</p></div></section>`}
+list();if(location.hash){const k=D.ideas.findIndex(x=>"#"+x.t===decodeURIComponent(location.hash));if(k>=0){history.replaceState(null,"",location.pathname);open(k)}}
+</script>
+</body></html>

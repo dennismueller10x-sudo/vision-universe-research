@@ -30,6 +30,8 @@ jeweils als Zone der Elliott-Methode ohne Zeitangabe und mit „keine Anlagebera
 Worte dieser Seite zurück. Restrisiko (Anlageempfehlung nach Art. 3 Abs. 1 Nr. 34/35 MAR, Anzeige nach § 86 WpHG):
 [EINORDNUNG.md](EINORDNUNG.md) §0. Sonst gilt die Tabelle unverändert, auch für die Elliott-Wochenkarten.
 
+**Ausnahme Technical „Ideen“ (Owner-Entscheidung 29.11.2026, Weg A):** Die Seite `technical/ideen/` nennt je Idee „Einstiegszone“, „Kursziel 1/2“ und „Absicherung“, jeweils „laut Methode“, ohne Zeitangabe, mit Quellen der Zone, der Bilanz der Lage (Forschung, nicht zertifiziert) und „keine Anlageberatung“; Restrisiko wie beim Elliott-Bild ([EINORDNUNG.md](EINORDNUNG.md) §0). Sie steht bis zur Freigabe der Engine nicht im Menü (Entwurf). Test: `technical/tests/technical-wording.test.mjs`.
+
 ## Tabelle: nicht verwenden → stattdessen
 
 | Nicht verwenden | Stattdessen | Warum |
