@@ -23,10 +23,11 @@ test('the shared menu groups product routes and Discover destinations', () => {
     ['Discover','Quant','Technical','Fundamental','Supertrader','Hedgefonds','Elliott','Screener','Vorsorge','Portfolios','Insights','Weitere Produkte']);
   const routes = normalized.flatMap(([, entries]) => entries.map(([, href]) => href));
   assert.equal(new Set(routes).size, routes.length);
-  for (const route of ['/screener/','/quant/','/elliott/','/supertrader/','/dashboard/','/macro/','/etf/','/analysten/',
-    '/hedgefonds/','/news/','/insights/','/insights/magazin/','/insights/reports/','/academy/','/guide/','/budget/','/vorsorge/#/','/fundamental/#/','/portfolios/']) {
+  for (const route of ['/screener/','/quant/','/elliott/','/supertrader/','/analysten/',
+    '/hedgefonds/','/news/','/insights/','/insights/magazin/','/insights/reports/','/academy/','/vorsorge/#/','/fundamental/#/','/portfolios/']) {
     assert.ok(routes.includes(route), `${route} fehlt`);
   }
+  for (const route of ['/dashboard/','/macro/','/etf/','/guide/','/budget/']) assert.ok(!routes.includes(route), `${route} ist eingestellt (Owner 29.11.2026)`);
   assert.deepEqual(normalized[0][1], [
     ['Übersicht','/discover/#/'],['Themen','/discover/#/welten'],['Strategien','/discover/#/strategien'],
     ['Swipen','/discover/#/einzeln/US_REAL'],['Suchen','/discover/#/suche'],

@@ -241,6 +241,16 @@ jobs:
       - name: Neu gebaute Daten stimmen mit den Engines ueberein
         run: node scripts/technical/verify-technical-data.mjs
 
+      # Aktuelle SEC-SIC-Klassifikation auf die bereits gebauten Faktorzeilen
+      # projizieren. Das ist keine neue Quelle und keine historische Taxonomie:
+      # Backtests bleiben ohne datierte Klassifikationen fail-closed.
+      # Steht VOR dem Discover-Bau: die Aktienseiten lesen Sektor und Branche
+      # aus dieser Datei; laege der Schritt dahinter, wuerde der Lauf einen
+      # Discover-Stand committen, der nicht zur committeten Taxonomie passt
+      # (Reproduzierbarkeits-Gate in ci.yml).
+      - name: Quant V2 Peer-Taxonomie (SEC SIC, nur aktueller Snapshot)
+        run: node scripts/quant/build-sic-peer-taxonomy.mjs
+
       - name: Discover-Daten (Reihen, Startseite, Live-Umfang)
         run: |
           node scripts/discover/build-discover-data.mjs
@@ -251,12 +261,6 @@ jobs:
 
       - name: Kompakte Product-Capability-Projektion fuer Quant 2.0
         run: node scripts/vu2/build-product-capabilities.mjs
-
-      # Aktuelle SEC-SIC-Klassifikation auf die bereits gebauten Faktorzeilen
-      # projizieren. Das ist keine neue Quelle und keine historische Taxonomie:
-      # Backtests bleiben ohne datierte Klassifikationen fail-closed.
-      - name: Quant V2 Peer-Taxonomie (SEC SIC, nur aktueller Snapshot)
-        run: node scripts/quant/build-sic-peer-taxonomy.mjs
 
       - name: Kein Schluessel im Statusbericht
         env:
