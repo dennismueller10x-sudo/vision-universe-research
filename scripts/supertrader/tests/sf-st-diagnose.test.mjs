@@ -74,3 +74,47 @@ test('DIAG-5: TraderFox-Vergleich je Methode: dieselben Regeln auf alle Titel un
   const pub = JSON.stringify(D.publicPart({ methods: { DARVAS: D.compareTop1000(ds(), 'DARVAS', { window: WIN }) }, receipt: {} }));
   for (const f of ['cagr', 'totalReturn', 'maxDrawdown']) assert.ok(!pub.includes(`"${f}"`), f);
 });
+
+test('DIAG-6: techno-fundamentale Auswahl: fail closed ohne Daten, erfüllt mit Branchenführer, steigender Gruppe und Gewinnwachstum', async () => {
+  const { buildGroupStrength } = await import('../source-faithful/research/industry-strength.mjs');
+  const d = ds();
+  const built = buildGroupStrength(d, { groupOf: () => 'G1' }, { minMembers: 2 });
+  assert.equal(built.status, 'BUILT');
+  const s = d.securities.find((x) => x.id.includes(':CCC:'));
+  const date = '2017-03-01';
+  const none = D.technoCheck(s, date, built, ['EARNINGS']);
+  assert.equal(none.pass, false);
+  assert.ok(none.failed[0].startsWith('EARNINGS_'));
+  s.fund = { eps: [['2015-12-31', 1, '2016-02-01', 0], ['2016-03-31', 1, '2016-05-01', 0], ['2016-06-30', 1, '2016-08-01', 0], ['2016-09-30', 1, '2016-11-01', 0], ['2016-12-31', 1.5, '2017-02-01', 0]], rev: [['2015-12-31', 10, '2016-02-01', 0], ['2016-03-31', 10, '2016-05-01', 0], ['2016-06-30', 10, '2016-08-01', 0], ['2016-09-30', 10, '2016-11-01', 0], ['2016-12-31', 13, '2017-02-01', 0]] };
+  assert.equal(D.technoCheck(s, date, built, ['EARNINGS']).pass, true);
+  const lead = D.technoCheck(s, date, built, ['LEADER', 'GROUP']);
+  assert.ok(Array.isArray(lead.failed));
+  for (const key of D.TECHNO_METHODS) assert.ok(D.TECHNO_RULES[key].rules.length >= 1, key);
+  const r = D.compareTechno(ds(), 'DARVAS', { built, window: WIN });
+  assert.ok(r.after.trades <= r.before.trades);
+  assert.ok(r.after.filter && Number.isFinite(r.after.filter.checked ?? 0));
+});
+
+test('DIAG-7: der zwischengespeicherte Branchenrang rechnet wie industryLeadership', async () => {
+  const { buildGroupStrength } = await import('../source-faithful/research/industry-strength.mjs');
+  const { industryLeadership } = await import('../source-faithful/research/context-evidence.mjs');
+  const d = ds();
+  const built = buildGroupStrength(d, { groupOf: () => 'G1' }, { minMembers: 2 });
+  const f = D.cachedLeadership(built);
+  for (const date of ['2016-06-01', '2017-01-03', '2017-06-01']) for (const s of d.securities) {
+    const a = industryLeadership(built, s.id, date), b = f(s.id, date);
+    assert.equal(b.status, a.status === 'UNKNOWN_MEMBERSHIP' ? 'UNKNOWN_MEMBERSHIP' : a.status, `${s.id} ${date}`);
+    if (a.status === 'EVIDENCE_ONLY') { assert.equal(b.rank, a.rank); assert.equal(b.percentileInGroup, a.percentileInGroup); }
+  }
+});
+
+test('DIAG-8: der schlanke Gruppentrend liefert dieselbe 30-Wochen-Lage wie groupEvidence', async () => {
+  const { buildGroupStrength, groupEvidence } = await import('../source-faithful/research/industry-strength.mjs');
+  const { isoWeekKey } = await import('../engine/indicators.mjs');
+  const d = ds();
+  const built = buildGroupStrength(d, { groupOf: () => 'G1' }, { minMembers: 2 });
+  for (const date of ['2016-03-01', '2016-11-15', '2017-05-02']) {
+    const a = groupEvidence(built, 'G1', isoWeekKey(date)), b = D.groupTrendCached(built, 'G1', isoWeekKey(date));
+    assert.equal(b.maRelation?.label ?? null, a.maRelation?.label ?? null, date);
+  }
+});

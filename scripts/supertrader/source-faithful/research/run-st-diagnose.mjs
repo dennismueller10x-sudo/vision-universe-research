@@ -39,10 +39,15 @@ import { summarizeRun, LABEL } from './run-st-hist-top5.mjs';
 import * as S from './st9-v13-delisted-study.mjs';
 import { buildSetupIndex, runMinerviniLifecycle, EQUITY_RESEARCH_PORTFOLIO_POLICY } from './minervini-execution.mjs';
 import { REFERENCE_CONFIG as MIN_REFERENCE_CONFIG } from './minervini-lifecycle.mjs';
+import { GROUP_VARIANTS, buildGroupStrength, groupEvidence, maRelation } from './industry-strength.mjs';
+import { industryLeadership } from './context-evidence.mjs';
+import { fundamentalEvidence } from './minervini-components.mjs';
+import { isoWeekKey } from '../../engine/indicators.mjs';
+import { makeWeinsteinGroupMembership, cikCandidatesFromSegments } from '../adapters/industry-groups.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(HERE, '..', '..', '..', '..');
-export const ST_DIAGNOSE_VERSION = 'st-diagnose-1.1.0';
+export const ST_DIAGNOSE_VERSION = 'st-diagnose-1.2.0';
 export const DIAG_METHODS = Object.freeze(['TURTLE_S1', 'TURTLE_S2', 'DARVAS', 'KK_BREAKOUT', 'HOLY_GRAIL_W_RAS97', 'BUYABLE_GAP_UP', 'WEINSTEIN_INVESTOR']);
 export const COSTS = Object.freeze({ REF: Object.freeze({ slippageBps: 10, commissionBps: 1 }), LOW: Object.freeze({ slippageBps: 3, commissionBps: 1 }), ZERO: Object.freeze({ slippageBps: 0, commissionBps: 0 }) });
 export const SELECTION = Object.freeze({ topK: 5, lookback: 126, rule: 'je Handelstag nur die topK Signale mit der höchsten Rendite über lookback Sitzungen bis zum Signalschluss (kausal)' });
@@ -199,9 +204,140 @@ export function compareTop1000(ds, key, { window = L.WINDOW, log = () => {} } = 
   return { key, population: { all: ds.securities.length, top1000Now: top.securities.length }, honest, top1000 };
 }
 
+/**
+ * Techno-fundamentale Auswahl (Owner 29.11.2026: die manuellen Auswahlregeln der Quellen automatisieren). VU-Lesart je
+ * Methode, nur Regeln, die die Quelle selbst verlangt; Branche = PIT-SIC-Gruppe (SIC3, Annäherung), Gewinn = SEC-PIT:
+ *  - LEADER   „stärkste Aktie der Branche“: Rang in der eigenen SIC-Gruppe nach 52-Wochen-Veränderung im obersten Fünftel;
+ *  - GROUP    „wachsende Branche“ / „keine negative Gruppe“: Gruppenindex über steigender 30-Wochen-Linie;
+ *  - EARNINGS „steigende Gewinnkraft“ / „starke Fundamentaldaten“: EPS und Umsatz im letzten gemeldeten Quartal über Vorjahr.
+ * Fehlt eine Angabe (keine Gruppe, keine SEC-Daten), ist die Regel nicht erfüllt (fail closed, wie die Quelle verlangt).
+ */
+export const TECHNO_RULES = Object.freeze({
+  DARVAS: Object.freeze({ rules: ['LEADER', 'GROUP', 'EARNINGS'], source: 'DAR-SF-SELECTION (DAR-Q12, DAR-B9..B11): stärkste Aktie einer wachsenden Branche mit steigender Gewinnkraft' }),
+  WEINSTEIN_INVESTOR: Object.freeze({ rules: ['GROUP'], source: 'WEIN-SF-GROUP: kein Kauf in einer negativen Gruppe' }),
+  WEINSTEIN_TRADER: Object.freeze({ rules: ['GROUP'], source: 'WEIN-SF-GROUP: kein Kauf in einer negativen Gruppe' }),
+  POCKET_PIVOT: Object.freeze({ rules: ['LEADER', 'EARNINGS'], source: 'MOKA-MR-THEME / MOKA-SF-PP-CONTEXT: Führung, starke Fundamentaldaten' }),
+  BUYABLE_GAP_UP: Object.freeze({ rules: ['LEADER', 'EARNINGS'], source: 'MOKA-MR-LEAD / MOKA-SF-BGU-CONTEXT: Führung oder Thema' }),
+  KK_BREAKOUT: Object.freeze({ rules: ['LEADER'], source: 'KK-SF-PRIORITY: die stärksten Titel zuerst' }),
+});
+export const TECHNO_CONVENTIONS = Object.freeze({ leaderPercentile: 0.8, groupLabel: 'ABOVE_RISING_MA30W', epsYoyAbove: 0, revenueYoyAbove: 0, groupVariant: 'SIC3-EW-MIN5-400D-WIDE' });
+
+/**
+ * industryLeadership (context-evidence.mjs) mit Zwischenspeicher je Woche (Gruppe je Titel) und je Gruppe und Sitzung
+ * (Rangliste). Gleiche Rechnung wie das Original (252 Sitzungen bis zum Vortag, beide Enden belegt), nur einmal statt je
+ * Signal; Test DIAG-7 prüft die Gleichheit.
+ */
+export function cachedLeadership(built) {
+  if (!built || built.status !== 'BUILT') return (id, date) => industryLeadership(built, id, date);
+  const lookback = 252, idxOf = new Map(built.calendar.map((d, k) => [d, k])), groupMaps = new Map(), ranks = new Map();
+  const groupMapFor = (week) => {
+    let m = groupMaps.get(week); if (m) return m;
+    m = new Map(); const r = built.rosterByWeek.get(week);
+    if (r) for (const g of r.groups.keys()) for (const id of built.rosterIds(g, week) || []) if (!m.has(id)) m.set(id, g);
+    groupMaps.set(week, m); return m;
+  };
+  return (id, date) => {
+    const t = built.calendar.findLastIndex((d) => d < date);
+    if (t < 0) return { status: 'INSUFFICIENT_HISTORY' };
+    const di = idxOf.get(date), week = built.weekOf[di !== undefined ? di : t];
+    const group = groupMapFor(week).get(id);
+    if (!group) return { status: 'UNKNOWN_MEMBERSHIP' };
+    const key = group + '|' + week + '|' + t;
+    let rows = ranks.get(key);
+    if (!rows) {
+      const a = t - lookback;
+      rows = (built.rosterIds(group, week) || []).map((x) => { const c = built.closes.get(x); return [x, c && a >= 0 && c[a] === c[a] && c[t] === c[t] && c[a] > 0 ? c[t] / c[a] - 1 : null]; }).filter(([, v]) => fin(v)).sort((x, y) => y[1] - x[1] || x[0].localeCompare(y[0]));
+      ranks.set(key, rows);
+    }
+    const k = rows.findIndex(([x]) => x === id);
+    if (k < 0) return { status: 'INSUFFICIENT_HISTORY', group };
+    return { status: 'EVIDENCE_ONLY', group, membersRanked: rows.length, rank: k + 1, percentileInGroup: rows.length > 1 ? 1 - k / (rows.length - 1) : 1 };
+  };
+}
+const LEAD_CACHE = new WeakMap();
+const leadFn = (built) => { if (!built || typeof built !== 'object') return (id, date) => industryLeadership(built, id, date); let f = LEAD_CACHE.get(built); if (!f) { f = cachedLeadership(built); LEAD_CACHE.set(built, f); } return f; };
+
+const GROUP_CACHE = new WeakMap();
+/**
+ * Nur der Trend aus groupEvidence (gleiche Woche: die letzte Kalenderwoche vor der Entscheidungswoche; gleiche
+ * maRelation), ohne Gruppenbreite und -volumen, die hier nicht gebraucht werden; je Gruppe und Woche einmal.
+ */
+export function groupTrendCached(built, group, week) {
+  if (!built || typeof built !== 'object' || !built.groups) return groupEvidence(built, group, week);
+  let m = GROUP_CACHE.get(built); if (!m) { m = new Map(); GROUP_CACHE.set(built, m); built._weekKeys ??= [...new Set(built.weekOf)].sort(); }
+  const k = group + '|' + week; let v = m.get(k);
+  if (!v) {
+    const g = built.groups.get(group);
+    let lo = 0, hi = built._weekKeys.length - 1, prior = null;
+    while (lo <= hi) { const mid = (lo + hi) >> 1; if (built._weekKeys[mid] < week) { prior = built._weekKeys[mid]; lo = mid + 1; } else hi = mid - 1; }
+    const w = g && prior !== null ? g.weeks.findIndex((x) => x.key === prior) : -1;
+    v = !g ? { status: 'UNKNOWN_MEMBERSHIP' } : w < 0 || !fin(g.weeks[w].close) ? { status: 'INSUFFICIENT_HISTORY' } : { status: 'KNOWN', maRelation: maRelation(g.weeks, w) };
+    m.set(k, v);
+  }
+  return v;
+}
+/** Prüft die techno-fundamentalen Regeln für einen Titel an einem Signaltag (nur Wissen bis zum Vortag bzw. Meldedatum). */
+export function technoCheck(sec, date, built, rules) {
+  const out = { pass: true, failed: [] };
+  const lead = rules.includes('LEADER') || rules.includes('GROUP') ? leadFn(built)(sec.id, date) : null;
+  if (rules.includes('LEADER') && !(lead?.status === 'EVIDENCE_ONLY' && lead.percentileInGroup >= TECHNO_CONVENTIONS.leaderPercentile)) out.failed.push(lead?.status === 'EVIDENCE_ONLY' ? 'LEADER_NOT_TOP_QUINTILE' : `LEADER_${lead?.status ?? 'NONE'}`);
+  if (rules.includes('GROUP')) {
+    const g = lead?.group ? groupTrendCached(built, lead.group, isoWeekKey(date)) : null;
+    if (!(g?.maRelation?.label === TECHNO_CONVENTIONS.groupLabel)) out.failed.push(g?.maRelation?.label ? `GROUP_${g.maRelation.label}` : `GROUP_${lead?.status ?? 'NONE'}`);
+  }
+  if (rules.includes('EARNINGS')) {
+    const f = fundamentalEvidence(sec.fund, date);
+    const ok = f.status === 'EVIDENCE_ONLY' && fin(f.eps?.latestYoy) && f.eps.latestYoy > TECHNO_CONVENTIONS.epsYoyAbove && fin(f.revenue?.latestYoy) && f.revenue.latestYoy > TECHNO_CONVENTIONS.revenueYoyAbove;
+    if (!ok) out.failed.push(f.status === 'EVIDENCE_ONLY' ? 'EARNINGS_NOT_GROWING' : `EARNINGS_${f.status}`);
+  }
+  out.pass = out.failed.length === 0;
+  return out;
+}
+/** Wrapper um einen Lifecycle-Adapter: gibt nur Signale weiter, die die techno-fundamentalen Regeln der Methode erfüllen. */
+export function technoAdapter(inner, ds, cfg, prepared, { built, rules, counts = {} }) {
+  const secOf = new Map();
+  for (const s of ds.securities) { const c = prepared.get(s.id); if (c) secOf.set(c, s); }
+  return {
+    ...inner, version: `${inner.version}+techno-${rules.join('-')}`,
+    signalAt(ctx, i, c) {
+      const st = inner.signalAt(ctx, i, c); if (!st) return null;
+      const sec = secOf.get(ctx); if (!sec) return null;
+      const d = sec.bars[i].date, key = sec.id + '|' + d;
+      // die Engine fragt je Titel und Tag einmal; kein Speicher je Signal (Darvas: Millionen stehender Boxen)
+      const c0 = technoCheck(sec, d, built, rules), r = c0.pass;
+      counts.checked = (counts.checked || 0) + 1; if (r) counts.passed = (counts.passed || 0) + 1; for (const f of c0.failed) counts[f] = (counts[f] || 0) + 1;
+      return r ? st : null;
+    },
+  };
+}
+/** Vorher/Nachher: dieselbe Methode ohne und mit techno-fundamentaler Auswahl, je auf allen Titeln und auf den heute 1.000 größten. */
+export function compareTechno(ds, key, { built, window = L.WINDOW, log = () => {} } = {}) {
+  const spec = TECHNO_RULES[key], lc = SF5_LIFECYCLES.find((x) => x.key === key);
+  if (!spec || !lc) throw new Error(`NO_TECHNO_RULES ${key}`);
+  const cfg = { ...variantConfig(lc, { id: 'REF', changes: {} }), intrabarOrder: 'OPTIMISTIC' };
+  const top = topByDollarVolumeAtEnd(survivorsOnly(ds), { to: window.to });
+  const run = (d, techno) => {
+    const prepared = prepareAll(d, lc.adapter, cfg), counts = {};
+    const adapter = techno ? technoAdapter(lc.adapter, d, cfg, prepared, { built, rules: spec.rules, counts }) : lc.adapter;
+    const r = runResearchLifecycle(d, { adapter, config: cfg, policy: { ...PLATFORM_RESEARCH_PORTFOLIO_POLICY, ...COSTS.LOW }, prepared, from: window.from, to: window.to });
+    return { ...pick(summarizeRun({ run: r, trades: r.trades, metricTrades: r.trades.filter((t) => t.status === 'CLOSED') }, d), r), ...(techno ? { filter: counts } : {}) };
+  };
+  const out = { key, rules: spec.rules, source: spec.source, conventions: TECHNO_CONVENTIONS, before: run(ds, false), after: run(ds, true), beforeTop1000: run(top, false), afterTop1000: run(top, true) };
+  log(`${key} TECHNO: ${out.before.trades} -> ${out.after.trades} trades`);
+  return out;
+}
+export const TECHNO_METHODS = Object.freeze(Object.keys(TECHNO_RULES));
+/** Gruppenindex (PIT-SIC3, gleichgewichtet, mindestens 5 Mitglieder) wie die Weinstein-Referenzstudie. */
+export function buildTechnoGroups(ds, { classification, cikCandidates }) {
+  const v = GROUP_VARIANTS.find((x) => x.id === TECHNO_CONVENTIONS.groupVariant);
+  const membership = makeWeinsteinGroupMembership({ classification, cikCandidates, decision: { ref: v.ref, level: v.level, maxAgeDays: v.maxAgeDays, acceptedIdentityEvidence: v.acceptedIdentityEvidence } });
+  return buildGroupStrength(ds, membership, { minMembers: v.minMembers });
+}
+
 export function publicPart(result) {
   return { schema: 'st-diagnose-public-1.0.0', ...LABEL, receipt: result.receipt, methods: Object.fromEntries(Object.entries(result.methods).map(([k, m]) => [k, m.steps
     ? { population: m.population, steps: Object.fromEntries(Object.entries(m.steps).map(([s, x]) => [s, { trades: x.trades ?? null }])) }
+    : m.before ? { rules: m.rules, tradesBefore: m.before.trades, tradesAfter: m.after.trades }
     : { population: m.population, tradesAll: m.honest?.trades ?? null, tradesTop1000: m.top1000?.trades ?? null }])) };
 }
 
@@ -214,8 +350,8 @@ async function main() {
   const reviewerPem = arg('--reviewer-key') ? fs.readFileSync(arg('--reviewer-key'), 'utf8') : null;
   if (!reviewerPem || !/BEGIN PUBLIC KEY/.test(reviewerPem)) die('REVIEWER_KEY_REQUIRED');
   const kind = arg('--kind') || 'waterfall';
-  if (!['waterfall', 'top1000'].includes(kind)) die('KIND_INVALID');
-  const allowed = kind === 'top1000' ? TOP1000_METHODS : DIAG_METHODS;
+  if (!['waterfall', 'top1000', 'techno'].includes(kind)) die('KIND_INVALID');
+  const allowed = kind === 'top1000' ? TOP1000_METHODS : kind === 'techno' ? TECHNO_METHODS : DIAG_METHODS;
   const methods = (arg('--methods') || allowed.join(',')).split(',').filter(Boolean);
   for (const m of methods) if (!allowed.includes(m)) die(`METHOD_INVALID ${m}`);
   const t0 = Date.now(), log = (m) => console.log(`[st-hist-top5 +${Math.round((Date.now() - t0) / 1000)}s] ${m}`);
@@ -229,13 +365,26 @@ async function main() {
   if (v.codeVersionChanged && !(argv.includes('--allow-code-version-change') && v.datasetVerified === 'EXACT')) die('INPUT_INTEGRITY_FAILURE: CODE_VERSION_CHANGED', 3);
   const buf = await (await opened.io.createDriver()).get(pit.mine.seriesPrefix + '_validation/sec-pit-r12.json.gz');
   if (!buf || !buf.length) die('SEC_PIT_MISSING', 3);
-  const ds0 = datasetFromPit(pit); attachSecPit(ds0, JSON.parse(zlib.gunzipSync(buf).toString('utf8')));
+  const secPit = JSON.parse(zlib.gunzipSync(buf).toString('utf8'));
+  const ds0 = datasetFromPit(pit); attachSecPit(ds0, secPit);
+  const datasetSha256 = K.sha256(K.canonicalJson(v.dataset));
+  // Speicher: CIK-Kandidaten aus den Segmenten jetzt, danach die Rohreihen freigeben (ds0 trägt eigene Bars)
+  const cikCandidates = kind === 'techno' ? cikCandidatesFromSegments(pit.segs, Object.fromEntries(Object.entries(secPit).map(([k, v]) => [k, { cik: v.cik, how: v.how }]))) : null;
+  for (const seg of pit.segs) seg.raw = null;
   const qa = S.applyQuarantine(ds0, { mode: 'DQ-K5-BOOK' });
   log(`universe A: ${ds0.securities.length} segments`);
   const result = { schema: 'st-diagnose-result-1.0.0', ...LABEL, window: { name: L.WINDOW_NAME, ...L.WINDOW }, costs: COSTS, steps: STEPS, quarantine: qa.census, methods: {} };
   result.kind = kind;
-  for (const key of methods) result.methods[key] = kind === 'top1000' ? compareTop1000(qa.ds, key, { log }) : diagnoseMethod(qa.ds, key, { log });
-  result.receipt = { version: ST_DIAGNOSE_VERSION, kind, snapshotId, datasetSha256: K.sha256(K.canonicalJson(v.dataset)), datasetVerified: v.datasetVerified, codeVersionChanged: !!v.codeVersionChanged, methods, runId: process.env.GITHUB_RUN_ID || 'local', commit: process.env.GITHUB_SHA || null };
+  let built = null;
+  if (kind === 'techno') {
+    const { loadSicHistory } = await import('../../../core/load-sic-history.mjs');
+    const classification = loadSicHistory({ ciks: new Set([...cikCandidates.values()].flat().map((c) => c.cik)) });
+    built = buildTechnoGroups(qa.ds, { classification, cikCandidates });
+    if (built.status !== 'BUILT') die(`GROUPS_NOT_BUILT ${built.reason || ''}`, 3);
+    log(`groups built: ${built.groups.size}`);
+  }
+  for (const key of methods) result.methods[key] = kind === 'top1000' ? compareTop1000(qa.ds, key, { log }) : kind === 'techno' ? compareTechno(qa.ds, key, { built, log }) : diagnoseMethod(qa.ds, key, { log });
+  result.receipt = { version: ST_DIAGNOSE_VERSION, kind, snapshotId, datasetSha256, datasetVerified: v.datasetVerified, codeVersionChanged: !!v.codeVersionChanged, methods, runId: process.env.GITHUB_RUN_ID || 'local', commit: process.env.GITHUB_SHA || null };
   result.receipt.resultSha256 = sha(result.methods);
   fs.mkdirSync(OUT, { recursive: true });
   const plain = Buffer.from(JSON.stringify(result));
