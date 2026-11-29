@@ -31,7 +31,7 @@
 
    Aufruf: node scripts/technical/elliott-topdown/depot-backtest.mjs --out DIR [--from 2005-01-01] [--step 4] [--max 20]
            [--cost 0.001] [--engine PFAD] [--workers 4] [--index SP500,NDX] [--pit CSV ticker,start_date,end_date] [--extra-dir DIR]
-           [--lernrunde [--sperre 52] [--kalibrierung-out DATEI] [--ohne-aus]]   Lernmodell für Zonen und Ziele, walk-forward, letzte Wochen gesperrt (schreibt lernrunde.json)
+           [--lernrunde [--sperre 52] [--kalibrierung-out DATEI] [--ohne-aus] [--sperrlagen IA,CB]]   Lernmodell für Zonen und Ziele, walk-forward, letzte Wochen gesperrt (schreibt lernrunde.json)
    ========================================================================= */
 import { readdirSync, readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
 import { join, dirname } from "node:path";
@@ -335,6 +335,9 @@ const periods = [["gesamt", cal[0], cal[cal.length - 1]], ["bis 2014", cal[0], "
    Kennzahl je Signal: Zone erreicht? Ziel erreicht? Rendite des Trades (log) und Haltedauer; Wert = Anteil ausgeführt ×
    mittlere log-Rendite je Jahr gehalten. */
 if (process.argv.includes("--lernrunde")) {
+  /* --sperrlagen IA,CB: feste Elliott-Regel statt Lernen – in diesen Lagen kein Kauf (nach fünf fertigen Wellen folgt die
+     Korrektur A-B-C; in Welle B folgt Welle C; Frost & Prechter, Kap. 1). Lernrunde 1, 29.11.2026. */
+  const SPERRLAGEN = String(arg("sperrlagen", "") || "").split(",").filter(Boolean);
   const NOAUS = process.argv.includes("--ohne-aus"), SPERRE = Number(arg("sperre", 52)), F = [1, 0.75, 0.5, 0.33, 0.15, 0], lockFrom = cal[Math.max(0, cal.length - SPERRE)];
   const S = [];
   for (const k of sigKeys) for (const [f, x] of Object.entries(SC[k])) {
@@ -366,6 +369,7 @@ if (process.argv.includes("--lernrunde")) {
   function learn(train) {
     const rule = {};
     for (const st of STATES) {
+      if (SPERRLAGEN.includes(st)) { rule[st] = { fe: null, ex: "aus", n: train.filter((x) => x.cur === st).length, gelernt: true, fest: true }; continue; }
       const L = train.filter((x) => x.cur === st); if (L.length < 30) { rule[st] = { fe: 1, ex: "kurz", n: L.length, gelernt: false }; continue; }
       let best = NOAUS ? null : { fe: null, ex: "aus", wert: 0 };   // kein Kauf schlägt jede Regel, die auf den Lerndaten Wert vernichtet
       for (const fe of F) for (const ex of ["kurz", "fern"]) { const sc = score(L, fe, ex); if (!best || sc.wert > best.wert) best = { fe, ex, wert: sc.wert }; }
