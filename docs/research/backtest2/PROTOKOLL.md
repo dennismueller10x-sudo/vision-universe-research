@@ -585,6 +585,23 @@ im Backtest. Code: `scripts/research/backtest2/grosssuche.mjs`. Forschung, nicht
 - **Bestanden** hat eine adaptive Regel nur mit Vorsprung zu SPY über 2018–09/2026 und Block-Bootstrap-p < 0,10. Fünf Regeln,
   nicht korrigiert: eine bestandene Regel ist ein Kandidat für den Vorwärtstest.
 
+**Ergebnis Stufe 13 (Lauf 29.11.2026, Forschung, nicht zertifiziert): keine adaptive Regel besteht.**
+
+- **Im Nachhinein:** von 2.689.500 Depots Median 10,4 % p. a., bestes Zehntel ab 15,0 %, bestes Hundertstel ab 20,7 %, bestes
+  Tausendstel ab 27,5 %, Maximum 46,7 %. Vor SPY (14,1 %) lagen 14,8 %. Mindestens 20 %: 35.536 Depots, mindestens 30 %: 1.203,
+  mindestens 40 %: 50. Bestes Depot: Eigenkapitalquote + günstig nach Free Cashflow + Größe · Trendvorlage · 5 Titel · Ausstieg
+  „fällt aus bestem Fünftel“: 46,7 % p. a., größter Verlust −57,2 %. Die Bestenliste besteht aus Fünf-Titel-Depots.
+- **Beständigkeit:** die 1.000 besten Depots aus 2014–2019 (Median dort 30,5 % p. a., SPY 12,8 %) brachten ab 2020 im Median
+  **9,1 % p. a.** (SPY 15,2 %, Median aller Depots 9,9 %); nur 23,2 % von ihnen lagen ab 2020 vor SPY. Von allen Depots lagen
+  5,2 % in beiden Hälften vor SPY.
+- **Adaptiv (12/2017 bis 09/2026, SPY 14,5 % p. a.):** A1 beste Rendite aller Vorjahre 6,5 % (−8,0 Pp, größter Verlust −51,7 %);
+  A2 beste der letzten 3 Jahre 4,6 % (−9,9 Pp); A3 beständigste 4,1 % (−10,4 Pp); A4 Mischung der 100 besten aller Vorjahre
+  **17,6 % (+3,1 Pp, größter Verlust −30,6 %, 6 von 10 Jahren vor SPY, p 0,215)**; A5 Mischung der 100 besten der letzten
+  3 Jahre 16,6 % (+2,1 Pp, p 0,244).
+- Lesart: 30 bis 40 % gibt es im Nachhinein zu Tausenden, aber wer vorn lag, lag danach unter dem Durchschnitt: die einzelne
+  „beste Strategie“ ist Überanpassung. Brauchbar ist nur die breite Mischung vieler guter Regeln (A4/A5): wieder einige Punkte
+  vor SPY, in derselben Größenordnung wie die Faktor-Depots aus Stufe 9, statistisch nicht gesichert.
+
 ## 5. Ausführung und Veröffentlichung
 
 - Umsetzung: `scripts/research/backtest2/` (Markt, Signale, Depotführung, Suche, Lauf mit Workern). Workflow `research.yml`, Teil
