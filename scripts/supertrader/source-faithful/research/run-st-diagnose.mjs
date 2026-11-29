@@ -257,13 +257,32 @@ export function cachedLeadership(built) {
 const LEAD_CACHE = new WeakMap();
 const leadFn = (built) => { if (!built || typeof built !== 'object') return (id, date) => industryLeadership(built, id, date); let f = LEAD_CACHE.get(built); if (!f) { f = cachedLeadership(built); LEAD_CACHE.set(built, f); } return f; };
 
+const GROUP_CACHE = new WeakMap();
+/** groupEvidence je Gruppe und Woche nur einmal (das Ergebnis hängt nur von Gruppe und Woche ab). */
+function groupEvidenceCached(built, group, week) {
+  if (!built || typeof built !== 'object') return groupEvidence(built, group, week);
+  let m = GROUP_CACHE.get(built); if (!m) { m = new Map(); GROUP_CACHE.set(built, m); }
+  const k = group + '|' + week; let v = m.get(k);
+  if (!v) { v = groupEvidence(built, group, week); m.set(k, v); }
+  return v;
+}
+const CHECK_CACHE = new WeakMap();
+/** Ergebnis je Titel, Tag und Regelsatz einmal je Gruppenindex (gilt für alle Läufe derselben Methode). */
+export function technoCheckCached(sec, date, built, rules) {
+  if (!built || typeof built !== 'object') return technoCheck(sec, date, built, rules);
+  let m = CHECK_CACHE.get(built); if (!m) { m = new Map(); CHECK_CACHE.set(built, m); }
+  const k = rules.join(',') + '|' + sec.id + '|' + date; let v = m.get(k);
+  if (!v) { v = technoCheck(sec, date, built, rules); m.set(k, v); }
+  return v;
+}
+
 /** Prüft die techno-fundamentalen Regeln für einen Titel an einem Signaltag (nur Wissen bis zum Vortag bzw. Meldedatum). */
 export function technoCheck(sec, date, built, rules) {
   const out = { pass: true, failed: [] };
   const lead = rules.includes('LEADER') || rules.includes('GROUP') ? leadFn(built)(sec.id, date) : null;
   if (rules.includes('LEADER') && !(lead?.status === 'EVIDENCE_ONLY' && lead.percentileInGroup >= TECHNO_CONVENTIONS.leaderPercentile)) out.failed.push(lead?.status === 'EVIDENCE_ONLY' ? 'LEADER_NOT_TOP_QUINTILE' : `LEADER_${lead?.status ?? 'NONE'}`);
   if (rules.includes('GROUP')) {
-    const g = lead?.group ? groupEvidence(built, lead.group, isoWeekKey(date)) : null;
+    const g = lead?.group ? groupEvidenceCached(built, lead.group, isoWeekKey(date)) : null;
     if (!(g?.maRelation?.label === TECHNO_CONVENTIONS.groupLabel)) out.failed.push(g?.maRelation?.label ? `GROUP_${g.maRelation.label}` : `GROUP_${lead?.status ?? 'NONE'}`);
   }
   if (rules.includes('EARNINGS')) {
@@ -286,7 +305,7 @@ export function technoAdapter(inner, ds, cfg, prepared, { built, rules, counts =
       const sec = secOf.get(ctx); if (!sec) return null;
       const d = sec.bars[i].date, key = sec.id + '|' + d;
       let r = memo.get(key);
-      if (!r) { r = technoCheck(sec, d, built, rules); memo.set(key, r); counts.checked = (counts.checked || 0) + 1; if (r.pass) counts.passed = (counts.passed || 0) + 1; for (const f of r.failed) counts[f] = (counts[f] || 0) + 1; }
+      if (!r) { r = technoCheckCached(sec, d, built, rules); memo.set(key, r); counts.checked = (counts.checked || 0) + 1; if (r.pass) counts.passed = (counts.passed || 0) + 1; for (const f of r.failed) counts[f] = (counts[f] || 0) + 1; }
       return r.pass ? st : null;
     },
   };
