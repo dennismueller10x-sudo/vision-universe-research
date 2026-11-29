@@ -80,7 +80,8 @@ class PublicHTTP:
         self.opener = opener or urllib.request.build_opener(NoRedirect()).open
         self.sleep, self.clock, self.validator = sleep, clock, validator
         self.requests = 0
-        self.stats = {'memoHits': 0, 'cacheHits': 0, 'notModified': 0, 'retries': 0, 'bytesDownloaded': 0, 'robotsFailureMemoHits': 0}
+        self.stats = {'memoHits': 0, 'cacheHits': 0, 'notModified': 0, 'retries': 0, 'bytesDownloaded': 0, 'robotsFailureMemoHits': 0,
+                      'waitMs': 0, 'waitGlobalOnlyMs': 0, 'requestMs': 0}
         self.deadline = clock() + max_seconds
         self.host_delay = {}
         self.last_request = 0
@@ -103,17 +104,35 @@ class PublicHTTP:
         except (OSError, ValueError):
             return {}, None
 
+    def _count(self, key, amount):
+        # Messwerte brechen nie einen Abruf: fehlt der Schluessel (Unterklasse mit eigenem stats), wird er angelegt.
+        self.stats[key] = self.stats.get(key, 0) + amount
+
+    def _open(self, request, timeout):
+        # Zeit bis zu den Antwortkoepfen (Verbindung plus Serverantwort), mit der Uhr des Prozesses und nicht mit der einstellbaren
+        # Testuhr; reine Messung.
+        started = time.monotonic()
+        try:
+            return self.opener(request, timeout=timeout)
+        finally:
+            self._count('requestMs', int((time.monotonic() - started) * 1000))
+
     def _wait(self, url):
         if self.clock() >= self.deadline:
             raise BudgetExhausted('NETWORK_TIME_BUDGET_EXHAUSTED')
         if self.requests >= self.budget:
             raise BudgetExhausted('NETWORK_BUDGET_EXHAUSTED')
         host = urlsplit(url).hostname
-        delay = max(self.interval - (self.clock() - self.last_request),
-                    max(15 if host == 'api.gdeltproject.org' else 5, self.host_delay.get(host, 0)) - (self.clock() - self.host_last.get(host, 0)), 0)
+        global_wait = self.interval - (self.clock() - self.last_request)
+        host_wait = max(15 if host == 'api.gdeltproject.org' else 5, self.host_delay.get(host, 0)) - (self.clock() - self.host_last.get(host, 0))
+        delay = max(global_wait, host_wait, 0)
         if delay:
             if self.clock() + delay >= self.deadline:
                 raise BudgetExhausted('NETWORK_TIME_BUDGET_EXHAUSTED')
+            # Messung (Steuerung 29.11.2026), keine Verhaltensaenderung: gesamte Wartezeit, und der Teil, den allein die globale Grenze
+            # verursacht (ohne sie waere es nur die Wartezeit je Host).
+            self._count('waitMs', int(delay * 1000))
+            self._count('waitGlobalOnlyMs', int(max(delay - max(host_wait, 0), 0) * 1000))
             self.sleep(delay)
         if self.clock() >= self.deadline:
             raise BudgetExhausted('NETWORK_TIME_BUDGET_EXHAUSTED')
@@ -186,7 +205,7 @@ class PublicHTTP:
                 for _ in range(5):
                     self._wait(current)
                     try:
-                        with self.opener(urllib.request.Request(current, headers=headers), timeout=min(self.timeout, self.deadline - self.clock())) as response:
+                        with self._open(urllib.request.Request(current, headers=headers), timeout=min(self.timeout, self.deadline - self.clock())) as response:
                             payload = response.read(self.MAX_BYTES + 1)
                             self.stats['bytesDownloaded'] += len(payload)
                             if len(payload) > self.MAX_BYTES:
