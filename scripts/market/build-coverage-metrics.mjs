@@ -223,6 +223,13 @@ const payload = {
   tiingoPriceRequests: 0,
   storageSource: source,
   eligibilitySource, eligibilityCounts: eligCounts,
+  /* Wer gemessen wurde (Steuerung 28.11.2026, APPROVED_UNIVERSE_EXIT in scripts/quant/sec/reconciliation.py): die
+     securityIds des Produktumfangs dieser Messung. Ohne sie laesst sich ein Abgang seit der Messung nicht je Titel
+     belegen; mit ihr erklaert die Abdeckungsabnahme einen belegten Abgang, statt bis zur naechsten Messung rot zu sein. */
+  measuredProduct: (() => {
+    const ids = universe.filter((u) => !productEligible || productEligible[u.ticker]).map((u) => u.securityId).filter(Boolean).sort();
+    return { count: ids.length, securityIds: ids };
+  })(),
   ...result,
   redistribution: {
     contains: "Anzahlen, Datumsgrenzen, Gruende",
