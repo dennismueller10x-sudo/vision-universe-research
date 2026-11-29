@@ -8,7 +8,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from company_intelligence.transport import PublicHTTP
+from company_intelligence.transport import PublicHTTP, provider_family, host_diag_line
 
 
 class _Response:
@@ -70,6 +70,45 @@ class TransportTimingTest(unittest.TestCase):
             http.get('https://a.example/1', robots=False, persist=False)
             http.get('https://b.example/1', robots=False, persist=False)
             self.assertEqual(2000, http.stats['waitMs'])
+
+
+class HostCountersTest(unittest.TestCase):
+    """Abrufe je Host und je Anbieterfamilie (Steuerung 29.11.2026): Messung fuer die Entscheidung ueber Verschraenken und Obergrenze je Host."""
+
+    def test_provider_family(self):
+        self.assertEqual('example.com', provider_family('investors.example.com'))
+        self.assertEqual('gcs-web.com', provider_family('acme.gcs-web.com'))
+        self.assertEqual('example.co.uk', provider_family('ir.example.co.uk'))
+        self.assertEqual('example.com', provider_family('EXAMPLE.com'))
+        self.assertEqual('localhost', provider_family('localhost'))
+        self.assertEqual('', provider_family(None))
+
+    def test_counts_per_host_and_family(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            http, _ = _client(tmp)
+            for url in ['https://a.gcs-web.com/1', 'https://b.gcs-web.com/1', 'https://a.gcs-web.com/2', 'https://a.gcs-web.com/3', 'https://x.example.org/1']:
+                http.get(url, robots=False, persist=False)
+            self.assertEqual({'a.gcs-web.com': 3, 'b.gcs-web.com': 1, 'x.example.org': 1}, http.host_requests)
+            self.assertEqual({'gcs-web.com': 4, 'example.org': 1}, http.family_requests)
+            self.assertEqual(3, http.stats['hostMaxRequests'])
+            self.assertEqual(4, http.stats['familyMaxRequests'])
+            self.assertEqual(3, http.stats['hostsContacted'])
+            # alle Messwerte bleiben Zahlen: continuous_refresh.py bildet je Quelle die Differenz der stats
+            self.assertTrue(all(isinstance(v, (int, float)) for v in http.stats.values()))
+            self.assertEqual(5, http.requests)
+
+    def test_a_counter_error_never_breaks_a_request(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            http, _ = _client(tmp)
+            http.host_requests = None  # kaputter Zaehler
+            http.get('https://a.example/1', robots=False, persist=False)
+            self.assertEqual(1, http.requests)
+
+    def test_host_diag_line_only_names_and_numbers(self):
+        line = host_diag_line({'a.example.com': 5, 'b.example.com': 2, 'z.other.org': 2}, {'example.com': 7, 'other.org': 2}, top=2)
+        self.assertEqual('HOST_DIAG requests=9 hosts=3 families=2 topHosts=a.example.com=5,b.example.com=2 topFamilies=example.com=7,other.org=2', line)
+        self.assertNotIn('http', line)
+        self.assertNotIn('/', line)
 
 
 if __name__ == '__main__':

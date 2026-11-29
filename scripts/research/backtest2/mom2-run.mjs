@@ -203,18 +203,19 @@ async function main() {
   const cells = {};
   for (const k of [...CELLS, ...CONTROLS]) {
     const f = base.features[k], months = base.months;
-    const net = f.top.map((r, i) => (isNum(r) ? r - f.cost[i] : null));
+    const net = f.top.map((r, i) => (isNum(r) && months[i] < proto.end ? r - f.cost[i] : null)); // nur ganze Monate bis zum Ende (§4r)
     const ex = net.map((r, i) => (isNum(r) && isNum(base.spy[i]) ? r - base.spy[i] : null));
     const exEw = net.map((r, i) => (isNum(r) && isNum(f.ewEligible[i]) ? r - f.ewEligible[i] : null));
-    const stress = f.top.map((r, i) => (isNum(r) ? r - f.cost[i] - (f.turnover[i] || 0) * (proto.costs.stress - proto.costs.base) / 1e4 - (isNum(base.spy[i]) ? base.spy[i] : NaN) : null));
+    const stress = f.top.map((r, i) => (isNum(r) && months[i] < proto.end ? r - f.cost[i] - (f.turnover[i] || 0) * (proto.costs.stress - proto.costs.base) / 1e4 - (isNum(base.spy[i]) ? base.spy[i] : NaN) : null));
     const mean = (xs) => { const v = xs.filter(isNum); return v.length ? v.reduce((p, q) => p + q, 0) / v.length : null; };
     const pNw = M.pFromT(M.neweyWestT(ex, proto.nwLag)), pBoot = M.blockBootstrapP(ex, { block: proto.bootstrapBlock, reps: proto.bootstrapReps, seed: proto.seed });
-    const recSigns = variants.every((st) => { const g = st.features[k]; const e2 = g.top.map((r, i) => (isNum(r) && isNum(st.spy[i]) ? r - g.cost[i] - st.spy[i] : null)); return mean(e2) > 0; });
+    const recSigns = variants.every((st) => { const g = st.features[k]; const e2 = g.top.map((r, i) => (isNum(r) && isNum(st.spy[i]) && st.months[i] < proto.end ? r - g.cost[i] - st.spy[i] : null)); return mean(e2) > 0; });
     const d = M.deflatedSharpeFrozen(ex, proto.sr0);
+    const dS = isNum(proto.sr0Sensitivity) ? M.deflatedSharpeFrozen(ex, proto.sr0Sensitivity) : null;
     cells[k] = { cell: CELLS.includes(k), months: ex.filter(isNum).length, avgNames: Math.round(mean(f.n.filter((x) => x > 0)) || 0), turnover: mean(f.turnover),
       fullMean: mean(ex), holdoutMean: mean(ex.map((x, i) => (inWin(months[i], proto.holdout) ? x : null))),
       pRaw: Math.max(pNw ?? 1, pBoot ?? 1), pNw, pBoot, ewMean: mean(exEw), pEw: M.blockBootstrapP(exEw, { block: proto.bootstrapBlock, reps: proto.bootstrapReps, seed: proto.seed }),
-      stressMean: mean(stress), recoverySignsPositive: recSigns, dsr: d ? d.dsr : null, sharpeMonthly: d ? d.sr : null };
+      stressMean: mean(stress), recoverySignsPositive: recSigns, dsr: d ? d.dsr : null, dsrSensitivity: dS ? dS.dsr : null, sharpeMonthly: d ? d.sr : null };
   }
   const adj = M.holm(CELLS.map((k) => cells[k].pRaw));
   CELLS.forEach((k, i) => { cells[k].holmP = adj[i]; cells[k].verdict = verdict(cells[k], proto); });

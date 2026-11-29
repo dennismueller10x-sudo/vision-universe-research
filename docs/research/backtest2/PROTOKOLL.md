@@ -629,6 +629,56 @@ Offen aus derselben Prüfung:
 Die Urteilszellen T1 bis T3 (`mom2.mjs`, `mom2-run.mjs`, Modi `merkmale-mom2-smoke` und `merkmale-mom2-final`) werden in §4r vor dem ersten Vollauf festgelegt. Forschung, nicht zertifiziert; nichts davon ist öffentlich.
 
 
+## 4r. Festlegung der Urteilszellen T1 bis T3 (29.11.2026, vor dem Final-Lauf, nach dem Rauchtest)
+
+Eingefroren in `docs/research/backtest2/mom2-protocol.json`; der Final-Lauf schreibt dessen sha256 ins Ergebnis. Forschung, nicht zertifiziert.
+
+- **Zellen (Holm über genau diese drei):** T1 Residual-Momentum 12-1 (`resmom12_1`), T2 Conservative Formula (`conservative`),
+  T3 Frog-in-the-Pan (`fip12_1`). Kontrollen ohne Urteil und außerhalb von Holm: Momentum 12-1, Fassung B (`combo_mom_gpa`).
+- **Depot:** Monatsende-Signal, bestes Fünftel gleich gewichtet, Einstieg zur Eröffnung nach dem Signal, Ausstieg zur Eröffnung
+  nach dem nächsten Ultimo. Universum: die 1.000 liquidesten Titel (ADV20, Schluss ≥ 5 $), delistete Titel mit Endwertquote
+  (Übernahme 1, unbekannt 0,7, Notlage 0).
+- **Primärtest:** monatlicher Überschuss zu SPY nach Kosten, 2010 bis 09/2026 (alle ganzen Monate vor `end`). p = größerer Wert
+  aus Newey-West (Lag 6) und stationärem Block-Bootstrap (Block 6, 4.999 Wiederholungen, Saat 20261129); dann Holm über T1 bis T3.
+  SPY als Gesamtrendite von Eröffnung zu Eröffnung, wenn die Tagesreihe im Arbeitsverzeichnis liegt, sonst Monatsende der
+  Wochenreihe; welche galt, steht im Ergebnis (`spyTiming`).
+- **Kandidat für die Vorwärtsbestätigung** nur, wenn alles gilt: Holm-p ≤ 0,05; mittlerer Überschuss > 0 im ganzen Zeitraum und
+  im Holdout (Erträge 01/2022 bis 09/2026, nur Vorzeichen); Überschuss zum gleich gewichteten zulässigen Markt mit p ≤ 0,10;
+  Deflated Sharpe ≥ 0,95; Überschuss > 0 auch bei Stresskosten; Vorzeichen positiv bei Endwertquote unbekannt 0,5 und 0,3.
+- **Hinweis:** roh p ≤ 0,10 und Überschuss > 0 im ganzen Zeitraum, im Holdout und zum gleich gewichteten Markt. Ein Hinweis wird
+  als Vorwärtszelle in `scripts/research/vorwaerts/forward-b.mjs` registriert und ist kein Beleg.
+- **Kosten:** 15 bp je Seite plus halber Spread, Stress 30 bp plus halber Spread.
+- **Versuchszahl (Entscheidung):** N = 1.000 für die Schwelle sr0 = 0,2302 (monatlich; Formel und T = 200 im Protokoll).
+  Begründung: über 650 gezählte Versuche bis Stufe 12, aufgerundet für Stufe 13. Die 2,69 Millionen Depots der Großsuche sind
+  stark voneinander abhängig. Als Empfindlichkeit wird zusätzlich die DSR bei N = 2.690.150 (sr0 = 0,3578) berichtet; sie entscheidet nicht.
+- **Holdout einmalig:** Der Rauchtest sah Kurse nur bis 31.12.2021 und gab keine Rendite-, Sharpe- oder Überschusszahl aus.
+  Nach dem einen Final-Lauf liegt der Verbrauchsbeleg `docs/research/backtest2/holdout-receipts/mom2-<lauf>.json` im Repository;
+  `mom2-run.mjs` verweigert danach jeden weiteren Final-Lauf.
+- **Rauchtest 46272071286 (nur Diagnosen, 2010 bis 11/2021):** im Mittel rund 990 Titel je Monat.
+  - Abdeckung: T1 und T3 rund 95 %, T2 rund 300 Titel (die schwankungsärmere Hälfte mit SEC-Ausschüttung, ab 2011/12 vollständig).
+  - Monatlicher Umschlag: bei Momentum und T1/T3 0,53 bis 0,74, bei T2 0,41 bis 0,60.
+  - Anteil später delisteter Titel im Universum: 18,9 % (2010) bis 5,9 % (2021).
+  - 164 Reihen wurden am DQ-Sprung beendet statt verworfen.
+- **Erwartung:** Die Teststärke liegt bei etwa 10 bis 20 %. Ein „nicht nachgewiesen“ ist das wahrscheinlichste Ergebnis und kein
+  Beleg gegen die Faktoren.
+
+**Ergebnis §4r (Final-Lauf 46285687646, 29.11.2026, Forschung, nicht zertifiziert): keine Zelle nachgewiesen.**
+
+- Holdout verbraucht, Beleg: `holdout-receipts/mom2-46285687646.json`.
+- SPY-Taktung: Monatsende der Wochenreihe; die Tagesreihe lag nicht im Arbeitsverzeichnis.
+- Gegen SPY nach 15 bp plus Spread, monatlich, 2010 bis 09/2026:
+  - **T1 Residual-Momentum:** −0,02 %, p 0,53. Holdout +0,04 %. Unter Stresskosten und bei Endwertquote 0,5/0,3 negativ.
+  - **T2 Conservative:** −0,25 %, p 0,93. Holdout −0,42 %.
+  - **T3 FIP:** −0,02 %, p 0,57. Holdout −0,06 %.
+  - Holm-p für alle drei: 1. DSR für alle drei: ≈ 0.
+  - Gegen den gleich gewichteten zulässigen Markt: T1 und T3 je +0,12 % (p 0,17 und 0,18), T2 −0,11 %.
+- Kontrollen ohne Urteil:
+  - Momentum 12-1: +0,12 %, p 0,30.
+  - Fassung B: +0,17 %, p 0,18, Holdout −0,08 %. Gegen den gleich gewichteten Markt +0,22 % (p 0,04).
+- Lesart: Die Verfeinerungen von Momentum bringen auf diesem Universum nach Kosten nichts über einfaches Momentum hinaus.
+  Keine der bisher geprüften Regeln schlägt SPY gesichert. Der Vorwärtstest von Fassung B (§4e) bleibt der einzige offene Weg.
+  Es wird keine Zelle als Hinweis registriert.
+
 ## 5. Ausführung und Veröffentlichung
 
 - Umsetzung: `scripts/research/backtest2/` (Markt, Signale, Depotführung, Suche, Lauf mit Workern). Workflow `research.yml`, Teil
