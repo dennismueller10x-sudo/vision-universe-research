@@ -31,7 +31,7 @@
 
    Aufruf: node scripts/technical/elliott-topdown/depot-backtest.mjs --out DIR [--from 2005-01-01] [--step 4] [--max 20]
            [--cost 0.001] [--engine PFAD] [--workers 4] [--index SP500,NDX] [--pit CSV ticker,start_date,end_date] [--extra-dir DIR]
-           [--lernrunde [--sperre 52] [--kalibrierung-out DATEI]]   Lernmodell für Zonen und Ziele, walk-forward, letzte Wochen gesperrt (schreibt lernrunde.json)
+           [--lernrunde [--sperre 52] [--kalibrierung-out DATEI] [--ohne-aus]]   Lernmodell für Zonen und Ziele, walk-forward, letzte Wochen gesperrt (schreibt lernrunde.json)
    ========================================================================= */
 import { readdirSync, readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
 import { join, dirname } from "node:path";
@@ -335,7 +335,7 @@ const periods = [["gesamt", cal[0], cal[cal.length - 1]], ["bis 2014", cal[0], "
    Kennzahl je Signal: Zone erreicht? Ziel erreicht? Rendite des Trades (log) und Haltedauer; Wert = Anteil ausgeführt ×
    mittlere log-Rendite je Jahr gehalten. */
 if (process.argv.includes("--lernrunde")) {
-  const SPERRE = Number(arg("sperre", 52)), F = [1, 0.75, 0.5, 0.33, 0.15, 0], lockFrom = cal[Math.max(0, cal.length - SPERRE)];
+  const NOAUS = process.argv.includes("--ohne-aus"), SPERRE = Number(arg("sperre", 52)), F = [1, 0.75, 0.5, 0.33, 0.15, 0], lockFrom = cal[Math.max(0, cal.length - SPERRE)];
   const S = [];
   for (const k of sigKeys) for (const [f, x] of Object.entries(SC[k])) {
     if (!(x.e && x.e.v >= 65 && x.s && x.s.zone && x.s.plan === "UP")) continue;
@@ -344,6 +344,7 @@ if (process.argv.includes("--lernrunde")) {
   }
   /* Ergebnis eines Signals für Einstiegstiefe fe und Ausstieg ex ("kurz" | "fern") */
   function outcome(sg, fe, ex) {
+    if (ex === "aus") return { fill: false, why: "aus" };   // Lage ohne Kauf (Lernrunde 1, 29.11.2026)
     const c = px[sg.f].c, e = sg.at - fe * (sg.at - sg.near);
     let fill = -1;
     for (let i = sg.i0 + 1; i < c.length; i++) { if (c[i] <= sg.inv) return { fill: false, why: "ungültig" }; if (c[i] <= e) { fill = i; break; } if (c[i] >= sg.tgt) return { fill: false, why: "weg" }; }
@@ -366,7 +367,8 @@ if (process.argv.includes("--lernrunde")) {
     const rule = {};
     for (const st of STATES) {
       const L = train.filter((x) => x.cur === st); if (L.length < 30) { rule[st] = { fe: 1, ex: "kurz", n: L.length, gelernt: false }; continue; }
-      let best = null; for (const fe of F) for (const ex of ["kurz", "fern"]) { const sc = score(L, fe, ex); if (!best || sc.wert > best.wert) best = { fe, ex, wert: sc.wert }; }
+      let best = NOAUS ? null : { fe: null, ex: "aus", wert: 0 };   // kein Kauf schlägt jede Regel, die auf den Lerndaten Wert vernichtet
+      for (const fe of F) for (const ex of ["kurz", "fern"]) { const sc = score(L, fe, ex); if (!best || sc.wert > best.wert) best = { fe, ex, wert: sc.wert }; }
       rule[st] = { fe: best.fe, ex: best.ex, n: L.length, gelernt: true };
     }
     return rule;
@@ -407,7 +409,7 @@ if (process.argv.includes("--lernrunde")) {
     writeFileSync(KO, JSON.stringify({ schema: "vu-elliott-calibration-1", version: "kal-" + new Date().toISOString().slice(0, 10), engine: TD.VERSION,
       quelle: "Lernrunde (scripts/technical/elliott-topdown/depot-backtest.mjs --lernrunde), walk-forward, letzte " + SPERRE + " Wochen gesperrt; Universum " + (PIT ? "S&P 500 zum Zeitpunkt" : TICK || INDEX.join("+")),
       label: "Forschung, nicht zertifiziert",
-      bedeutung: { einstiegsTiefe: "Anteil des Wegs vom Kurs am Signal zur nahen Kante der Rücksetzer-Zone: 1 = Zone der Engine, 0 = kein Warten auf den Rücksetzer", ausstieg: "kurz = nahe Kante der nächsten Zielzone; fern = großes Fernziel (log-Skala)" },
+      bedeutung: { einstiegsTiefe: "Anteil des Wegs vom Kurs am Signal zur nahen Kante der Rücksetzer-Zone: 1 = Zone der Engine, 0 = kein Warten auf den Rücksetzer", ausstieg: "kurz = nahe Kante der nächsten Zielzone; fern = großes Fernziel (log-Skala); aus = in dieser Lage kein Kauf (einstiegsTiefe null)" },
       pruefjahre: out.pruefjahreGesamt, gesperrterZeitraum: { engine: out.gesperrterZeitraum.engine, gelernt: out.gesperrterZeitraum.gelernt }, regeln }, null, 1) + "\n");
   }
   console.log(JSON.stringify({ params: out.params, regelAktuell: out.regelAktuell, pruefjahreGesamt: out.pruefjahreGesamt, gesperrterZeitraum: out.gesperrterZeitraum }, null, 1));
