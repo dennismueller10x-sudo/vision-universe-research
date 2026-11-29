@@ -37,8 +37,6 @@ const OFFEN = {
   "pipeline-weekly.yml#Commit und Push": 3,
   "research.yml#Veroeffentlichen": 1,
   "sec-consumer-fundamentals.yml#Commit und Push": 1,
-  "sec-fundamentals-universe.yml#Messung committen": 1,
-  "sec-fundamentals-universe.yml#Validierungsartefakte committen": 1,
   "security-master-weekly.yml#Commit (nur mit commit=true und Gate-Entscheidung COMMIT)": 1,
   "security-master-weekly.yml#Commit Metadaten-Korrektur (nur von Hand, Gate SKIP)": 1,
   "universe-master.yml#Ergebnis committen": 1
