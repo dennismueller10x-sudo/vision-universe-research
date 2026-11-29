@@ -180,7 +180,8 @@
           ? r.dueOverSevenDays.toLocaleString("de-DE") + " von " + r.eligibleSources.toLocaleString("de-DE") + " Quellen mehr als 7 Tage überfällig (" + pct(r.backlogRatio) + "; gesund bis 10 %, Warnung bis 25 %)" : "Rückstand nicht gemessen") +
         (r.robotsRun ? " · Robots-Sperren im letzten Lauf: " + r.robotsRun.failed.toLocaleString("de-DE") + " von " + r.robotsRun.checked.toLocaleString("de-DE") + " geprüften Quellen (" + pct(r.robotsRun.share) + "; Anteil der geprüften Quellen dieses Laufs, nicht der aktiven Quellen)" : "") +
         (r.robotsRolling3 ? " · gleitend über " + r.robotsRolling3.runs + " Läufe: " + pct(r.robotsRolling3.share) + (r.robotsRolling3.slo === "WARNING" ? " (Alarm über 25 %)" : r.robotsRolling3.slo ? " (unter der Alarmgrenze von 25 %)" : " (Alarm erst ab 3 Läufen)") : "") +
-        (b ? " · vom Betreiber blockiert (Tageswert aus dem Quellen-Audit): " + b.sources.toLocaleString("de-DE") + " (" + pct(b.share) + " der aktiven Quellen)" : "") +
+        (b ? " · vom Betreiber blockiert (Tageswert aus dem Quellen-Audit" + (r.blockedByOperatorAsOf ? ", Stand " + String(r.blockedByOperatorAsOf).slice(0, 16).replace("T", " ") + " UTC" : "") + "): " + b.sources.toLocaleString("de-DE") + " (" + pct(b.share) + " der aktiven Quellen)"
+          : r.blockedByOperatorState === "NOT_MEASURED" ? " · vom Betreiber blockiert: nicht erhoben (der tägliche Audit im Takt 03 UTC liegt noch nicht oder nicht gültig vor)" : "") +
         (Number.isFinite(r.pythonRuntimeSeconds) ? " · Laufzeit " + Math.round(r.pythonRuntimeSeconds) + " s" : "");
       var body = table.querySelector("tbody"); body.textContent = "";
       r.history.slice(-12).reverse().forEach(function (e) {
