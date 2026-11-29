@@ -33,7 +33,7 @@ export function approvedNonEquityPrune(cid,before,after,master){
   return matches.length===1&&matches[0].instrumentId===l.instrumentId&&matches[0].symbol===l.symbol
    &&matches[0].issuerId===cid&&cid==='iss_cik_'+matches[0].cik
    &&matches[0].productEligibility==='EXCLUDED'
-   &&(nonEquityExclusion(matches[0])||endedListingExclusion(matches[0])||dormantListingExclusion(matches[0]));
+   &&(nonEquityExclusion(matches[0])||endedListingExclusion(matches[0]));
  });
 }
 // Zwei erklaerte Abgangsarten, beide nur aus dem Master gelesen (nie editiert): bestaetigt kein Eigenkapital
@@ -42,9 +42,6 @@ export function approvedNonEquityPrune(cid,before,after,master){
 // zugelassenen Emittenten ist damit erklaert; Neuzugaenge, Ticker-/Emittentenwechsel und ID-Aenderungen bleiben gesperrt.
 const nonEquityExclusion=m=>['DEBT','ETN','RIGHT','WARRANT'].includes(m.securityClass)&&m.productEligibilityReason==='CONFIRMED_NON_EQUITY:'+m.securityClass;
 const endedListingExclusion=m=>/^CONFIRMED_LISTING_ENDED:(MASTER_INACTIVE|ACQUISITION|SUCCEEDED)$/.test(String(m.productEligibilityReason));
-// Dritte erklaerte Abgangsart (Owner 29.11.2026): ruhende Notierung, in der Eignung belegt durch die Tagesreihe
-// (scripts/market/apply-dormant-listings.mjs: toter Titel FROZEN_CLOSE, Pfennigwert PENNY_PRICE). Dieselben Grenzen wie oben.
-const dormantListingExclusion=m=>/^DORMANT_LISTING:(FROZEN_CLOSE|PENNY_PRICE)$/.test(String(m.productEligibilityReason));
 /* Belegte Nachfolge (Kuerzelwechsel, Quant-Nachfolgeregister, 8-K mit gleicher CIK): Der Vorgaenger steht im Master als
    EXCLUDED CONFIRMED_LISTING_ENDED:SUCCEEDED und ist im Register der Tickerwechsel (ADR-009) belegt; der Nachfolger, der Nachfolger als ELIGIBLE beim SELBEN Emittenten (issuerId und CIK). Erklaert nur den
    Ersatz, nie ein Wachstum (hoechstens so viele neue wie entfallene Notierungen); unveraenderte Notierungen bleiben identisch.
