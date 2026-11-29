@@ -233,6 +233,12 @@ jobs:
 
       - name: State, Health Report und Artefakte committen
         if: steps.updated.outputs.dry != 'true'
+        env:
+          # Neubau nach dem Rebase (Vertrag RB, 28.11.2026): hat ein Eignungslauf waehrend dieses Laufs das
+          # Produktuniversum geaendert, leiten dieselben Erzeuger wie die Umfangsfolge Indizes und Aggregate aus dem
+          # zusammengefuehrten Baum ab, statt den alten Stand dieses Laufs zu schieben.
+          PUSH_REGENERATE_PATHS: "quant/data/universe/ quant/data/fundamentals/"
+          PUSH_REGENERATE: "node scripts/universe/build-company-master.mjs && node scripts/universe/build-universe-indexes.mjs && node scripts/universe/build-issuer-master.mjs && node scripts/universe/verify-company-master.mjs && python3 scripts/quant/cli.py universe-follow"
         run: |
           bash scripts/ci/commit-and-push.sh \
             "SEC Fundamentals daily: ${{ steps.updated.outputs.status }}, ${{ steps.updated.outputs.count }} Emittenten aktualisiert (Lauf ${{ github.run_id }})" \
