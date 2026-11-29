@@ -46,10 +46,13 @@ import { isoWeekKey } from '../../engine/indicators.mjs';
 import { makeWeinsteinGroupMembership, cikCandidatesFromSegments } from '../adapters/industry-groups.mjs';
 import { marketOn as kkMarketOn } from './kk-breakout-fidelity.mjs';
 import { CORRELATION_VARIANTS, createCorrelationGroupProvider } from './turtle-correlation.mjs';
+import { KK_PARAMS } from '../methods/kullamagi.mjs';
+import { KK_MOMENTUM_INTERPRETATION } from '../product/detectors.mjs';
+import { KK_EP_ADAPTER, EP_VARIANTS, KK_PL_ADAPTER, PL_VARIANTS, PS_VARIANTS, runParabolicShort, KK_EP_PS_VERSION } from './kk-ep-parabolic.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(HERE, '..', '..', '..', '..');
-export const ST_DIAGNOSE_VERSION = 'st-diagnose-1.3.0';
+export const ST_DIAGNOSE_VERSION = 'st-diagnose-1.4.0';
 export const DIAG_METHODS = Object.freeze(['TURTLE_S1', 'TURTLE_S2', 'DARVAS', 'KK_BREAKOUT', 'HOLY_GRAIL_W_RAS97', 'BUYABLE_GAP_UP', 'WEINSTEIN_INVESTOR']);
 export const COSTS = Object.freeze({ REF: Object.freeze({ slippageBps: 10, commissionBps: 1 }), LOW: Object.freeze({ slippageBps: 3, commissionBps: 1 }), ZERO: Object.freeze({ slippageBps: 0, commissionBps: 0 }) });
 export const SELECTION = Object.freeze({ topK: 5, lookback: 126, rule: 'je Handelstag nur die topK Signale mit der höchsten Rendite über lookback Sitzungen bis zum Signalschluss (kausal)' });
@@ -410,6 +413,93 @@ export function compareEngine(ds, key, { built, window = L.WINDOW, log = () => {
   return { key, source: spec.source, spec, marketShare: market ? market.size / ds.benchmark.length : null, steps };
 }
 
+/**
+ * Kullamägi-Stufe: die Auswahl der 1–2 % stärksten Titel (KK-005), die der Live-Scanner über die Owner-Entscheidung O-6
+ * schon anwendet (KK_MOMENTUM_INTERPRETATION: bestes 1/3/6-Monats-Perzentil >= 98 im Forschungsuniversum am
+ * Signaltag), war im Backtest nur Rangfolge ohne Wirkung. Hier wirkt sie als Filter, mit denselben Zahlen wie live.
+ * Schwelle je Datum und Fenster: Wert an Rang ceil(0.98 * (n - 1)) der aufsteigend sortierten Renditen aller Titel,
+ * die an diesem Tag im Forschungsuniversum sind (kausal, nur Schlusskurse bis zum Signaltag).
+ */
+export function momentumThresholds(ds, { universe = RESEARCH_UNIVERSE, threshold = KK_MOMENTUM_INTERPRETATION.threshold, P = KK_PARAMS } = {}) {
+  const W = [P.momentumSessions.m1, P.momentumSessions.m3, P.momentumSessions.m6], q = threshold / 100;
+  const dates = [...new Set(ds.securities.flatMap((s) => s.bars.map((b) => b.date)))].sort();
+  const ptr = new Int32Array(ds.securities.length), out = new Map(), vals = [[], [], []];
+  for (const d of dates) {
+    vals[0].length = vals[1].length = vals[2].length = 0;
+    ds.securities.forEach((s, k) => {
+      let i = ptr[k]; const bars = s.bars;
+      while (i < bars.length && bars[i].date < d) i++;
+      ptr[k] = i;
+      if (i >= bars.length || bars[i].date !== d || !eligibleAtPriorSession(bars, i + 1, universe)) return;
+      const c = bars[i].close; if (!fin(c)) return;
+      W.forEach((n, w) => { if (i >= n && bars[i - n].close > 0) vals[w].push(c / bars[i - n].close - 1); });
+    });
+    out.set(d, vals.map((v) => { if (v.length < 2) return null; v.sort((a, b) => a - b); return v[Math.ceil(q * (v.length - 1))]; }));
+  }
+  return { windows: W, threshold, thresholds: out };
+}
+export function momentumPass(bars, i, mt) {
+  const th = mt.thresholds.get(bars[i]?.date), c = bars[i]?.close;
+  if (!th || !fin(c)) return false;
+  return mt.windows.some((n, w) => th[w] !== null && i >= n && bars[i - n].close > 0 && c / bars[i - n].close - 1 >= th[w]);
+}
+function momentumAdapter(inner, ds, prepared, mt, counts, market = null) {
+  const secOf = new Map(); for (const s of ds.securities) { const c = prepared.get(s.id); if (c) secOf.set(c, s); }
+  return {
+    ...inner, version: `${inner.version}+kk-p98`,
+    signalAt(ctx, i, c) {
+      const st = inner.signalAt(ctx, i, c); if (!st) return null;
+      const sec = secOf.get(ctx); if (!sec) return null;
+      counts.checked = (counts.checked || 0) + 1;
+      if (market && !market.has(sec.bars[i].date)) { counts.MARKET_OFF = (counts.MARKET_OFF || 0) + 1; return null; }
+      if (!momentumPass(sec.bars, i, mt)) { counts.BELOW_P98 = (counts.BELOW_P98 || 0) + 1; return null; }
+      counts.passed = (counts.passed || 0) + 1;
+      return st;
+    },
+  };
+}
+export const KK_STEPS = Object.freeze({
+  K0_REF: 'Referenz wie bisher (jeder Ausbruch nach dem Setup-Ersatz)',
+  K1_MOMENTUM_P98: 'nur die 1–2 % stärksten (KK-005, Lesart O-6 wie live)',
+  K2_P98_MARKET: 'dazu Marktlage KK (Index über steigender 10/20-Tage-Linie)',
+  K3_P98_CLOSE_ENTRY: 'P98, Kauf am Schluss des Ausbruchstags (KK-012 wörtlich, vorab registrierte Variante)',
+  K4_P98_MARKET_CLOSE_ENTRY: 'P98, Marktlage und Kauf am Schluss des Ausbruchstags',
+});
+export function compareKk(ds, { window = L.WINDOW, log = () => {}, mt = momentumThresholds(ds) } = {}) {
+  const lc = SF5_LIFECYCLES.find((x) => x.key === 'KK_BREAKOUT'), ref = variantConfig(lc, { id: 'REF', changes: {} });
+  const market = marketDates(ds.benchmark, 'KK_SMA10_SMA20_RISING');
+  const run = ({ p98 = false, mkt = false, close = false, costs = COSTS.LOW }) => {
+    const cfg = close ? { ...ref, entryTiming: 'BREAKOUT_DAY_CLOSE' } : ref, prepared = prepareAll(ds, lc.adapter, cfg), counts = {};
+    const adapter = p98 ? momentumAdapter(lc.adapter, ds, prepared, mt, counts, mkt ? market : null) : lc.adapter;
+    const r = runResearchLifecycle(ds, { adapter, config: cfg, policy: { ...PLATFORM_RESEARCH_PORTFOLIO_POLICY, ...costs }, prepared, from: window.from, to: window.to });
+    return { ...pick(summarizeRun({ run: r, trades: r.trades, metricTrades: r.trades.filter((t) => t.status === 'CLOSED') }, ds), r), filter: counts };
+  };
+  const steps = {
+    K0_REF: run({}),
+    K1_MOMENTUM_P98: run({ p98: true }),
+    K2_P98_MARKET: run({ p98: true, mkt: true }),
+    K3_P98_CLOSE_ENTRY: run({ p98: true, close: true }),
+    K4_P98_MARKET_CLOSE_ENTRY: run({ p98: true, mkt: true, close: true }),
+  };
+  log(`KK_BREAKOUT KK: ${steps.K0_REF.trades} -> ${steps.K1_MOMENTUM_P98.trades} trades (P98)`);
+  const lcRun = (adapter, cfg, mkt = false) => {
+    const prepared = prepareAll(ds, adapter, cfg), counts = {};
+    const a = mkt ? gatedAdapter(adapter, ds, prepared, { market, counts }) : adapter;
+    const r = runResearchLifecycle(ds, { adapter: a, config: cfg, policy: { ...PLATFORM_RESEARCH_PORTFOLIO_POLICY, ...COSTS.LOW }, prepared, from: window.from, to: window.to });
+    return pick(summarizeRun({ run: r, trades: r.trades, metricTrades: r.trades.filter((t) => t.status === 'CLOSED') }, ds), r);
+  };
+  const episodicPivot = Object.fromEntries(EP_VARIANTS.map((v) => [v.id, lcRun(KK_EP_ADAPTER, v.config)]));
+  episodicPivot['REF+MARKET'] = lcRun(KK_EP_ADAPTER, EP_VARIANTS[0].config, true);
+  log(`KK EP: ${episodicPivot.REF.trades} trades`);
+  const parabolicLong = Object.fromEntries(PL_VARIANTS.map((v) => [v.id, lcRun(KK_PL_ADAPTER, v.config)]));
+  const parabolicShort = Object.fromEntries(PS_VARIANTS.map((v) => {
+    const r = runParabolicShort(ds, { cfg: v.config, from: window.from, to: window.to, slippageBps: COSTS.LOW.slippageBps, commissionBps: COSTS.LOW.commissionBps });
+    return [v.id, pick(summarizeRun({ run: r, trades: r.trades, metricTrades: r.trades.filter((t) => t.status === 'CLOSED') }, ds), r)];
+  }));
+  log(`KK PS: ${parabolicShort.REF.trades} trades`);
+  return { key: 'KK_BREAKOUT', source: 'KK-005 über KK_MOMENTUM_INTERPRETATION (O-6), KK-012, KK-Marktfilter; EP/PS/PL kk-ep-parabolic.mjs', interpretation: KK_MOMENTUM_INTERPRETATION.id, setupsVersion: KK_EP_PS_VERSION, costs: 'LOW', stepsDescribed: KK_STEPS, steps, episodicPivot, parabolicLong, parabolicShort };
+}
+
 export function publicPart(result) {
   return { schema: 'st-diagnose-public-1.0.0', ...LABEL, receipt: result.receipt, methods: Object.fromEntries(Object.entries(result.methods).map(([k, m]) => [k, m.steps
     ? { population: m.population, steps: Object.fromEntries(Object.entries(m.steps).map(([s, x]) => [s, { trades: x.trades ?? null }])) }
@@ -427,8 +517,8 @@ async function main() {
   const reviewerPem = arg('--reviewer-key') ? fs.readFileSync(arg('--reviewer-key'), 'utf8') : null;
   if (!reviewerPem || !/BEGIN PUBLIC KEY/.test(reviewerPem)) die('REVIEWER_KEY_REQUIRED');
   const kind = arg('--kind') || 'waterfall';
-  if (!['waterfall', 'top1000', 'techno', 'engine'].includes(kind)) die('KIND_INVALID');
-  const allowed = kind === 'top1000' ? TOP1000_METHODS : kind === 'techno' ? TECHNO_METHODS : kind === 'engine' ? ENGINE_METHODS : DIAG_METHODS;
+  if (!['waterfall', 'top1000', 'techno', 'engine', 'kk'].includes(kind)) die('KIND_INVALID');
+  const allowed = kind === 'kk' ? ['KK_BREAKOUT'] : kind === 'top1000' ? TOP1000_METHODS : kind === 'techno' ? TECHNO_METHODS : kind === 'engine' ? ENGINE_METHODS : DIAG_METHODS;
   const methods = (arg('--methods') || allowed.join(',')).split(',').filter(Boolean);
   for (const m of methods) if (!allowed.includes(m)) die(`METHOD_INVALID ${m}`);
   const t0 = Date.now(), log = (m) => console.log(`[st-hist-top5 +${Math.round((Date.now() - t0) / 1000)}s] ${m}`);
@@ -460,7 +550,7 @@ async function main() {
     if (built.status !== 'BUILT') die(`GROUPS_NOT_BUILT ${built.reason || ''}`, 3);
     log(`groups built: ${built.groups.size}`);
   }
-  for (const key of methods) result.methods[key] = kind === 'top1000' ? compareTop1000(qa.ds, key, { log }) : kind === 'techno' ? compareTechno(qa.ds, key, { built, log }) : kind === 'engine' ? compareEngine(qa.ds, key, { built, log }) : diagnoseMethod(qa.ds, key, { log });
+  for (const key of methods) result.methods[key] = kind === 'kk' ? compareKk(qa.ds, { log }) : kind === 'top1000' ? compareTop1000(qa.ds, key, { log }) : kind === 'techno' ? compareTechno(qa.ds, key, { built, log }) : kind === 'engine' ? compareEngine(qa.ds, key, { built, log }) : diagnoseMethod(qa.ds, key, { log });
   result.receipt = { version: ST_DIAGNOSE_VERSION, kind, snapshotId, datasetSha256, datasetVerified: v.datasetVerified, codeVersionChanged: !!v.codeVersionChanged, methods, runId: process.env.GITHUB_RUN_ID || 'local', commit: process.env.GITHUB_SHA || null };
   result.receipt.resultSha256 = sha(result.methods);
   fs.mkdirSync(OUT, { recursive: true });

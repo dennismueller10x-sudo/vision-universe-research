@@ -10,6 +10,7 @@ import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {execFileSync} from 'node:child_process';
 import {freshness} from './refresh-approval.mjs';
+import {validBlocked,BLOCKED_FILE} from './blocked-audit.mjs';
 export const BACKLOG_LIMITS=Object.freeze({healthy:0.10,warning:0.25});
 export const ARTIFACT_PREFIX='company-intelligence-refresh-health-';
 const RANK={HEALTHY:0,WARNING:1,CRITICAL:2},worst=(...v)=>v.reduce((a,b)=>RANK[b]>RANK[a]?b:a,'HEALTHY');
@@ -62,6 +63,24 @@ export function applyBacklog(verdict,report,now=Date.now()){
  out.exitCode=out.status==='CRITICAL'?1:0;
  return out;
 }
+/* Tageswert "vom Betreiber blockiert" (Steuerung 29.11.2026): der Takt 03 UTC legt blocked-by-operator.json ins Gesundheitsartefakt (blocked-audit.mjs).
+   Gilt, wenn gueltig und hoechstens 36 h alt; sonst "nicht erhoben" (kein Fehler, der Takt bleibt gruen). Ein Audit im selben Bericht (Verifikation)
+   hat Vorrang und wird nicht ueberschrieben. Hebt den Gesamtstatus nur von HEALTHY auf WARNING (Anteil ueber 15 %), nie auf CRITICAL. Rein, ohne IO. */
+export function applyBlocked(verdict,blocked,now=Date.now()){
+ if(!verdict||verdict.refreshBasis!=='BACKLOG_RATIO_FULL_SCOPE'||verdict.blockedByOperator)return verdict;
+ if(!validBlocked(blocked,now))return {...verdict,blockedByOperatorState:'NOT_MEASURED'};
+ const bs=blockedSLO(blocked.share);
+ const out={...verdict,blockedByOperator:{sources:blocked.sources,activeApprovedSources:blocked.activeApprovedSources,share:blocked.share,basis:blocked.basis||null},
+  blockedByOperatorAsOf:blocked.asOf,blockedByOperatorState:'MEASURED',blockedByOperatorSLO:bs};
+ if(bs==='WARNING'&&out.status==='HEALTHY')out.status='WARNING';
+ return out;
+}
+/* Juengster gueltiger Tageswert aus den Produktionsartefakten (wie pickReport: nur main, nur eigene Herkunft, nicht abgelaufen). read(a)->Wert|null */
+export function pickBlocked(artifacts,read,now=Date.now()){
+ const list=(artifacts||[]).filter(a=>a&&!a.expired&&fromMain(a)&&String(a.name).startsWith(ARTIFACT_PREFIX)).sort((a,b)=>Date.parse(b.created_at)-Date.parse(a.created_at));
+ for(const a of list.slice(0,30)){let v=null;try{v=read(a);}catch{}if(validBlocked(v,now))return v;}
+ return null;
+}
 /* Herkunft (Befund BB 24.11.2026): `actions/artifacts` listet Artefakte aller Laeufe, auch von Pull-Requests. Nur Artefakte eines Laufs auf main aus dem
    EIGENEN Repository zaehlen (workflow_run.head_branch == main und head_repository_id == repository_id, wie bei der Basis des Schnellwegs, #2370).
    Fehlt die Herkunftsangabe oder ist sie unvollstaendig, gilt das Artefakt nicht (fail-closed). */
@@ -89,6 +108,10 @@ function readFromGitHub(repo){
   read:a=>{const zip=gh(`repos/${repo}/actions/artifacts/${a.id}/zip`);
    const dir=mkdtempSync(join(tmpdir(),'ci-backlog-'));
    try{const f=join(dir,'a.zip');writeFileSync(f,zip);return JSON.parse(execFileSync('unzip',['-p',f,'health.json'],{encoding:'utf8',maxBuffer:64*1024*1024}));}
+   finally{rmSync(dir,{recursive:true,force:true});}},
+  readBlocked:a=>{const zip=gh(`repos/${repo}/actions/artifacts/${a.id}/zip`);
+   const dir=mkdtempSync(join(tmpdir(),'ci-blocked-'));
+   try{const f=join(dir,'a.zip');writeFileSync(f,zip);return JSON.parse(execFileSync('unzip',['-p',f,BLOCKED_FILE],{encoding:'utf8',maxBuffer:1024*1024,stdio:['ignore','pipe','ignore']}));}
    finally{rmSync(dir,{recursive:true,force:true});}}
  };
 }
@@ -101,6 +124,12 @@ if(process.argv[1]&&import.meta.url===new URL('file://'+process.argv[1]).href){
   const report=pickReport(io.list(),io.read);
   final=applyBacklog(verdict,report);
   if(final===verdict)console.log('::notice::Refresh-SLO: Stempel gilt (kein Vollumfang-Bericht lesbar)');
+  else{
+   // Tageswert "blockiert": ein Fehler hier darf das Urteil nie kippen (Zustand "nicht erhoben").
+   let blocked=null;try{blocked=pickBlocked(io.list(),io.readBlocked);}catch{}
+   final=applyBlocked(final,blocked);
+   if(final.blockedByOperatorState==='NOT_MEASURED')console.log('::notice::Company Intelligence: blockedByOperator nicht erhoben (kein gueltiger Tageswert aus dem Takt 03 UTC, hoechstens 36 h alt)');
+  }
  }catch(e){console.log('::warning::Rueckstandsquote nicht lesbar, Stempel-Urteil bleibt: '+String(e?.message||e).slice(0,120));}
  writeFileSync(file,JSON.stringify(final,null,2)+'\n');console.log(JSON.stringify(final));
  if(final.runtimeSLO==='WARNING')console.log(`::warning::Company Intelligence Python-Laufzeit ${final.pythonRuntimeSeconds} s (Warnung ab ${RUNTIME_WARN_SECONDS} s, fester Prozess-Timeout ${PROCESS_TIMEOUT_SECONDS} s in refresh-run.mjs)`);
