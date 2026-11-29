@@ -1,0 +1,8 @@
+{
+ "schemaVersion": "dormant-listings-1.0.0",
+ "decidedBy": "Owner 29.11.2026: Tote Titel und Pfennigwerte aus dem Universum nehmen. Regel und Schwellen: core/listing-staleness.js#dormancy (Endlauf >= 30 gleiche Tagesschluesse; letzter veroeffentlichter Schluss < 0,10 USD), angewandt von scripts/market/apply-dormant-listings.mjs im Eignungslauf.",
+ "enabled": false,
+ "enabledNote": "Aus: der Eignungslauf misst und berichtet nur. Eingeschaltet wird im PR der ersten Freigabeliste (docs/data/security-master/, eligibility-catchup.mjs aus einem Probelauf mit ruhende_probe=true), weil die erste Bereinigung die Gate-Grenzen uebersteigt.",
+ "exemptNote": "Ausnahmen je securityId mit Begruendung und Quelle (https): der Titel faellt nicht unter die Regel bzw. kommt nach einer Bereinigung im naechsten Lauf zurueck (z. B. Handel nach langer Aussetzung wieder aufgenommen, Reverse-Split ueber 0,10 USD). Felder: securityId, ticker, reason, since (JJJJ-MM-TT), sources[].",
+ "exempt": []
+}

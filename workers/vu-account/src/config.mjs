@@ -94,6 +94,18 @@ export function loadConfig(env = {}) {
     // (Owner 16.11.2026, docs/accounts/FREIGABEN.md). Aus: /v1/supertrader/follows* antworten 404, der Cron verschickt
     // keine Stufen-Meldungen, der Export liest die Tabelle nicht.
     supertraderAlerts: {enabled: flag(env.VU_SUPERTRADER_ALERTS_ENABLED)},
+    // Alarme zustellbar (Owner 29.11.2026): E-Mail-Sammelmail fuer Watchlist-Ereignisse und frei waehlbare Kursschwellen.
+    // Eingebaut, AUS bis zur E-Mail-Abnahme (docs/accounts/BREVO.md Abschnitt C, docs/accounts/FREIGABEN.md). Aus:
+    // /v1/alerts* und /alarme/abmelden antworten 404, der Cron liest und verschickt nichts, der Export liest die Tabellen nicht.
+    alerts: {
+      enabled: flag(env.VU_WATCHLIST_ALERTS_ENABLED),
+      // Signiert die Abmeldelinks (Worker-Secret, mindestens 32 Zeichen). Ohne Secret wird keine Mail verschickt.
+      linkSecret: String(env.VU_ALERT_LINK_SECRET || '').length >= 32 ? String(env.VU_ALERT_LINK_SECRET) : '',
+      // Sammelmail fruehestens ab dieser UTC-Stunde (Vorgabe 6: nach US-Schluss und den Datenlaeufen, morgens in Europa).
+      mailHourUtc: bounded(env.VU_ALERT_MAIL_HOUR_UTC, 0, 23, 6),
+      // Obergrenze der Sammelmails je UTC-Tag (Brevo-Kontingent, BREVO.md Abschnitt C).
+      dailyCap: bounded(env.VU_ALERT_MAIL_DAILY_CAP, 0, 100000, 250),
+    },
     cookies: {
       secure: cookieSecure,
       prefix: cookieSecure ? '__Host-' : '',
@@ -106,6 +118,10 @@ export function supabaseReady(cfg) {
   return Boolean(cfg.supabase.url && cfg.supabase.publishableKey && cfg.supabase.secretKey && cfg.apiOrigin);
 }
 
+const bounded = (value, min, max, fallback) => {
+  const n = /^[0-9]{1,6}$/.test(String(value ?? '').trim()) ? Number(value) : NaN;
+  return Number.isInteger(n) && n >= min && n <= max ? n : fallback;
+};
 const listId = value => (/^[1-9][0-9]{0,8}$/.test(String(value || '')) ? Number(value) : null);
 
 // Rechtstexte gelten nur als freigegeben, wenn der Code sie als freigegeben fuehrt UND die

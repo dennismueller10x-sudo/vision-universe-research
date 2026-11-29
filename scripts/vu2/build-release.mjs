@@ -10,6 +10,7 @@ import {writeStockHeadViews} from './stock-head-view.mjs';
 import {compactLogoIndex} from './logo-index-min.mjs';
 import {writeManifest} from './release-manifest.mjs';
 import {readQuantHomeRegime} from './quant-home-preview.mjs';
+import {onAllowlist,measurePackage,assessSize} from './delivery-allowlist.mjs';
 import {createRequire} from 'node:module';
 const require=createRequire(import.meta.url),Master=require('../../quant/engines/company-master.js'),History=require('../../quant/api/fundamentals-contract.js'),FactorProjection=require('../../quant/engines/factor-product-projection.js');
 /* Kopf der Quant-Startseite fuer den Fruehstart (quant/app/stock-boot.js). Quelle ist pages.js#home (geschuetzt, nur gelesen).
@@ -146,7 +147,10 @@ export function permitted(path){
  if(/^quant\/data\/(sec|fundamentals)\//.test(path))return false;
  // Synthetisches Modelluniversum: Generator und Provider dienen nur den Engine-Tests, keine Seite laedt sie.
  if(/^quant\/engines\/mock-(generator|provider)\.js$/.test(path))return false;
- return !/^(README\.md|VISION_UNIVERSE_QUANT_AI_PROJECT_MASTER\.md)$/.test(path);
+ if(/^(README\.md|VISION_UNIVERSE_QUANT_AI_PROJECT_MASTER\.md)$/.test(path))return false;
+ // Positivliste (Owner 29.11.2026, scripts/vu2/delivery-allowlist.json): nach den Verboten oben wird nur ausgeliefert, was ausdruecklich erlaubt ist -
+ // Wurzeldateien, Verzeichnisse der Module und Seiten (core/registry/modules.json), gemeinsame Verzeichnisse; ohne die dort genannten internen Dateien.
+ return onAllowlist(path);
 }
 // Rebuild only delivery code against an existing data snapshot (mobile comparisons).
 export async function writeQuantCode({root,output,paths,stockPreload=true}){
@@ -425,6 +429,12 @@ export async function buildRelease({root,output}){
  const bytes=emitted.reduce((n,f)=>n+f.bytes,0);
  if(bytes>SEC_BUDGET||emitted.some(f=>f.bytes>2*1024*1024))throw Error('SEC_DELIVERY_BUDGET_EXCEEDED');
  const report={schemaVersion:1,sourceCommit:execFileSync('git',['rev-parse','HEAD'],{cwd:root,encoding:'utf8'}).trim(),storage:'EXISTING_R2_UNCHANGED',secBudget:SEC_BUDGET,secBytes:bytes,files:emitted,excluded:['quant/data/sec/consumer','quant/data/sec/canonical','quant/data/fundamentals'],screener,quantBundle,status:'PASS'};
+ // Groessengrenze (fail closed, scripts/vu2/delivery-allowlist.json#sizeLimit): ein Bau ueber der Obergrenze bricht ab, bevor er ein Protokoll schreibt.
+ // Das fertige Paket (nach Datenzweig, Company Intelligence und Zugangssperre) misst pages-release.yml mit derselben Grenze noch einmal.
+ const packageSize=measurePackage(output),sizeCheck=assessSize(packageSize);
+ if(sizeCheck.status==='FAIL')throw Error(sizeCheck.reason+(sizeCheck.detail?' '+sizeCheck.detail:''));
+ if(sizeCheck.status==='WARN')console.error('::warning title=Auslieferung nahe der Obergrenze::'+sizeCheck.detail);
+ report.packageSize={...packageSize,status:sizeCheck.status};
  await writeFile(resolve(output,'release-delivery.json'),JSON.stringify(report,null,2));
  // Generationenmanifest (ADR-008): jeder Releasebau benennt Code, Datenzweig und Nutzdatenhash. Additiv, ohne Einfluss auf den Bericht.
  try{writeManifest({root,site:output,stage:'BUILT'});}catch(e){console.error('::warning::release-manifest nicht geschrieben: '+String(e&&e.message||e));}

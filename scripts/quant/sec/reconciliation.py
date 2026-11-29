@@ -579,7 +579,8 @@ def erklaerte_zugaenge(akzeptiert, preis, technisch, gesamt, zugaenge):
 # Belegte Abgangsgruende (Steuerung 28.11.2026): nur Abgaenge, die die Eignung mit Beleg ausgeschlossen hat. Dieselben
 # Klassen wie die Freigabeliste der Umfangsregression (scripts/company_intelligence/universe-regression.mjs) plus die
 # uebrigen CONFIRMED_LISTING_ENDED-Ereignisse der Regeln A-E (scripts/market/apply-ended-listings.mjs).
-BELEGTE_ABGANGSGRUENDE = ("CONFIRMED_LISTING_ENDED:", "CONFIRMED_NON_EQUITY:")
+# DORMANT_LISTING:* (29.11.2026): ruhende Notierung, belegt durch die Tagesreihe (scripts/market/apply-dormant-listings.mjs).
+BELEGTE_ABGANGSGRUENDE = ("CONFIRMED_LISTING_ENDED:", "CONFIRMED_NON_EQUITY:", "DORMANT_LISTING:")
 ROOT_DIR = Path(__file__).resolve().parents[3]
 
 
