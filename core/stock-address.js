@@ -6,9 +6,12 @@
      /aktie/NVDA              -> Perspektive der Herkunftswelt, sonst Überblick
      /aktie/NVDA?p=faktoren   -> Quant
      /aktie/NVDA?p=zahlen     -> Fundamental
-   Die Seiten selbst liegen weiter in ihren Welten (statische Seite, je Welt
-   eine App); diese Adresse löst über core/stock-context.js#href auf die
-   Welt-Adresse auf. Identität nur über core/identity.js (ADR-001).
+   Eine Adresse je Aktie (Owner 29.11.2026): Ziel ist immer die gemeinsame
+   Aktienseite /aktie/#/<T>; eine Perspektive öffnet dort das Fenster des
+   Moduls (/aktie/#/<T>/<modul>). /aktie/NVDA, /aktie/?t=NVDA und
+   /aktie/#/NVDA führen damit auf dieselbe Seite; BRK.B wird als BRK-B
+   gelesen. `worldHref` nennt weiter die Adresse in der Welt
+   (core/stock-context.js#href). Identität nur über core/identity.js (ADR-001).
 
    Braucht vorher /core/identity.js und /core/stock-context.js.
    Browser: globalThis.VUCore.StockAddress; Node: module.exports.
@@ -25,7 +28,7 @@
 
   if (!SC || typeof SC.href !== "function") throw new Error("VUCore.StockContext fehlt (core/stock-context.js vor stock-address.js laden)");
 
-  var VERSION = "core-stock-address-1.0.0";
+  var VERSION = "core-stock-address-1.1.0";
   var BASE = "/aktie/";
   /* Perspektive (Wort im Mockup C05) -> Welt (StockContext.PRODUCTS). Reihenfolge wie die Leiste. */
   var PERSPECTIVES = Object.freeze({
@@ -45,6 +48,23 @@
   var WORLD_PATH = { discover: "discover", quant: "quant", technical: "technical", elliott: "technik", supertrader: "supertrader", fundamental: "fundamental", hedgefonds: "hedgefonds" };
 
   function perspectiveOf(product) { return BY_PRODUCT[product] || null; }
+
+  /* Perspektive -> Fenster der gemeinsamen Aktienseite (aktie/app.js#SHEET_IDS); der Überblick ist die Seite selbst. */
+  var SHEET = Object.freeze({ chart: "technical", zahlen: "fundamental", faktoren: "quant", methoden: "supertrader", wellen: "elliott", investoren: "hedgefonds" });
+
+  /** US-Kürzel in der einen Schreibweise: Großbuchstaben, Klassen-Aktien mit Bindestrich (BRK.B, brk b, BRK/B -> BRK-B). */
+  function normalizeTicker(raw) {
+    /* Nur die einbuchstabige Aktienklasse wird umgeschrieben; SAP.DE bleibt ein Europa-Kürzel und damit hier ungültig. */
+    return String(raw == null ? "" : raw).trim().toUpperCase().replace(/^([A-Z0-9]{1,10})[.\s/_]([A-Z])$/, "$1-$2");
+  }
+
+  /** Die eine Adresse der Aktie: /aktie/#/NVDA, mit Perspektive /aktie/#/NVDA/<modul>. */
+  function page(ctxOrTicker, perspective) {
+    var ctx = typeof ctxOrTicker === "string" ? SC.fromUs(normalizeTicker(ctxOrTicker)) : ctxOrTicker;
+    if (!ctx || ctx.region !== "US") return null;
+    var p = PERSPECTIVES[perspective] ? perspective : BY_PRODUCT[perspective] || DEFAULT;
+    return BASE + "#/" + encodeURIComponent(ctx.ticker) + (SHEET[p] ? "/" + SHEET[p] : "");
+  }
 
   /** Kanonische Adresse: /aktie/NVDA oder /aktie/NVDA?p=zahlen (Überblick ohne p). */
   function canonical(ctxOrTicker, perspective) {
@@ -78,13 +98,12 @@
     if (!raw) return { state: "NOT_A_STOCK" };
     if (raw.indexOf("/") >= 0) return { state: "INVALID", input: raw };
     var ctx;
-    try { ctx = SC.fromUs(raw); } catch (e) { return { state: "INVALID", input: raw }; }
+    try { ctx = SC.fromUs(normalizeTicker(raw)); } catch (e) { return { state: "INVALID", input: raw }; }
     var asked = q.get("p"), perspective = PERSPECTIVES[asked] ? asked : null;
     if (!perspective) perspective = perspectiveOf(worldFromReferrer(referrer)) || DEFAULT;
-    var href = SC.href(ctx, PERSPECTIVES[perspective]);
-    if (!href) return { state: "UNAVAILABLE", ticker: ctx.ticker, perspective: perspective };
-    return { state: "OK", ticker: ctx.ticker, perspective: perspective, href: href, canonical: canonical(ctx, perspective) };
+    /* href: die eine Adresse (gemeinsame Aktienseite, Perspektive als Fenster); worldHref: die Seite in der Welt. */
+    return { state: "OK", ticker: ctx.ticker, perspective: perspective, href: page(ctx, perspective), worldHref: SC.href(ctx, PERSPECTIVES[perspective]) || null, canonical: canonical(ctx, perspective) };
   }
 
-  return Object.freeze({ VERSION: VERSION, BASE: BASE, PERSPECTIVES: PERSPECTIVES, DEFAULT: DEFAULT, perspectiveOf: perspectiveOf, canonical: canonical, fromWorldUrl: fromWorldUrl, resolve: resolve });
+  return Object.freeze({ VERSION: VERSION, BASE: BASE, PERSPECTIVES: PERSPECTIVES, DEFAULT: DEFAULT, perspectiveOf: perspectiveOf, normalizeTicker: normalizeTicker, page: page, canonical: canonical, fromWorldUrl: fromWorldUrl, resolve: resolve });
 });
