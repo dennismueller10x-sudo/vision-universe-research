@@ -1,7 +1,7 @@
 {
  "schemaVersion": "vu-ti-api-3.0.0",
  "version": "elliott-markets-1.0.0",
- "generatedAt": "2026-11-28T06:09:19.079Z",
+ "generatedAt": "2026-11-29T03:26:24.800Z",
  "reference": "2026-11-27",
  "rows": [
   {
@@ -76,19 +76,18 @@
      68.92,
      "below"
     ],
-    "e": {
-     "lo": 497.5,
-     "hi": 663.5,
-     "dir": "UP",
-     "l": "(C)"
-    },
+    "e": null,
     "t1": {
-     "lo": 507.5,
-     "hi": 611.1,
-     "dir": "DOWN",
-     "l": "[4]"
+     "lo": 394.8,
+     "hi": 497.5,
+     "dir": "UP",
+     "l": "(5)"
     },
-    "rw": "DOWN"
+    "rw": "DOWN",
+    "sc": [
+     20,
+     "STRONG_DOWN"
+    ]
    },
    "proj": {
     "st": "ABSTAIN"
@@ -172,18 +171,22 @@
      "below"
     ],
     "e": {
-     "lo": 663,
-     "hi": 696.7,
-     "dir": "UP",
-     "l": "(B)"
-    },
-    "t1": {
      "lo": 553.9,
      "hi": 608.5,
      "dir": "DOWN",
      "l": "(C)"
     },
-    "rw": "DOWN"
+    "t1": {
+     "lo": 833.1,
+     "hi": 1006,
+     "dir": "UP",
+     "l": "[5]"
+    },
+    "rw": "DOWN",
+    "sc": [
+     20,
+     "STRONG_DOWN"
+    ]
    },
    "proj": {
     "st": "ABSTAIN"
@@ -264,19 +267,18 @@
      66.5,
      "below"
     ],
-    "e": {
-     "lo": 419.9,
-     "hi": 560.9,
-     "dir": "UP",
-     "l": "(C)"
-    },
+    "e": null,
     "t1": {
-     "lo": 228.4,
-     "hi": 278.5,
-     "dir": "DOWN",
-     "l": "[2]"
+     "lo": 524.1,
+     "hi": 611.3,
+     "dir": "UP",
+     "l": "(5)"
     },
-    "rw": "MIXED"
+    "rw": "MIXED",
+    "sc": [
+     40,
+     "MIXED"
+    ]
    },
    "proj": {
     "st": "ABSTAIN"
@@ -357,19 +359,18 @@
      101.4,
      "below"
     ],
-    "e": {
-     "lo": 250.5,
-     "hi": 271.4,
-     "dir": "DOWN",
-     "l": "(4)"
-    },
+    "e": null,
     "t1": {
-     "lo": 337.3,
-     "hi": 390.9,
+     "lo": 302.6,
+     "hi": 389.4,
      "dir": "UP",
-     "l": "(5)"
+     "l": "(3)"
     },
-    "rw": "DOWN"
+    "rw": "DOWN",
+    "sc": [
+     20,
+     "STRONG_DOWN"
+    ]
    },
    "proj": {
     "st": "ABSTAIN"
@@ -442,17 +443,31 @@
     }
    },
    "td": {
-    "k": "IMPULSE:UP:1:2003-03",
-    "cur": "1",
+    "k": "IMPULSE:UP:3:2003-03",
+    "cur": "3",
     "kind": "IMPULSE",
     "dir": "UP",
     "inv": [
-     22.01,
+     22.76,
      "below"
     ],
-    "e": null,
-    "t1": null,
-    "rw": "DOWN"
+    "e": {
+     "lo": 54.35,
+     "hi": 61.13,
+     "dir": "DOWN",
+     "l": "(4)"
+    },
+    "t1": {
+     "lo": 72.1,
+     "hi": 76.64,
+     "dir": "UP",
+     "l": "(5)"
+    },
+    "rw": "DOWN",
+    "sc": [
+     40,
+     "MIXED"
+    ]
    },
    "proj": {
     "st": "ABSTAIN"
@@ -533,19 +548,18 @@
      50.16,
      "below"
     ],
-    "e": {
-     "lo": 186.2,
-     "hi": 239.4,
-     "dir": "UP",
-     "l": "(C)"
-    },
+    "e": null,
     "t1": {
-     "lo": 112.3,
-     "hi": 131.5,
-     "dir": "DOWN",
-     "l": "[2]"
+     "lo": 152.4,
+     "hi": 204.1,
+     "dir": "UP",
+     "l": "(3)"
     },
-    "rw": "DOWN"
+    "rw": "DOWN",
+    "sc": [
+     20,
+     "STRONG_DOWN"
+    ]
    },
    "proj": {
     "st": "ABSTAIN"
@@ -627,18 +641,22 @@
      "below"
     ],
     "e": {
-     "lo": 60.31,
-     "hi": 64.32,
-     "dir": "UP",
-     "l": "(B)"
-    },
-    "t1": {
      "lo": 47.37,
      "hi": 53.84,
      "dir": "DOWN",
      "l": "(C)"
     },
-    "rw": "DOWN"
+    "t1": {
+     "lo": 74.1,
+     "hi": 90.62,
+     "dir": "UP",
+     "l": "[5]"
+    },
+    "rw": "DOWN",
+    "sc": [
+     20,
+     "STRONG_DOWN"
+    ]
    },
    "proj": {
     "st": "ABSTAIN"
@@ -716,7 +734,7 @@
     "kind": "IMPULSE",
     "dir": "UP",
     "inv": [
-     1024,
+     16600,
      "below"
     ],
     "e": {
@@ -726,12 +744,16 @@
      "l": "(C)"
     },
     "t1": {
-     "lo": 88185,
-     "hi": 117049,
+     "lo": 122309,
+     "hi": 163771,
      "dir": "UP",
      "l": "[5]"
     },
-    "rw": "DOWN"
+    "rw": "DOWN",
+    "sc": [
+     40,
+     "MIXED"
+    ]
    },
    "proj": {
     "st": "ABSTAIN"
@@ -824,7 +846,11 @@
      "dir": "UP",
      "l": "[3]"
     },
-    "rw": "DOWN"
+    "rw": "DOWN",
+    "sc": [
+     40,
+     "MIXED"
+    ]
    },
    "proj": {
     "st": "ABSTAIN"
@@ -897,27 +923,31 @@
     }
    },
    "td": {
-    "k": "CORRECTION:UP:B:2020-10",
-    "cur": "B",
-    "kind": "CORRECTION",
+    "k": "IMPULSE:UP:2:2020-10",
+    "cur": "2",
+    "kind": "IMPULSE",
     "dir": "UP",
     "inv": [
      1.438,
      "below"
     ],
     "e": {
-     "lo": 30.19,
-     "hi": 51.49,
+     "lo": 71.9,
+     "hi": 114.4,
      "dir": "DOWN",
      "l": "(C)"
     },
     "t1": {
-     "lo": 188.2,
-     "hi": 285.9,
+     "lo": 319.3,
+     "hi": 477.4,
      "dir": "UP",
-     "l": "[C]"
+     "l": "[3]"
     },
-    "rw": "DOWN"
+    "rw": "DOWN",
+    "sc": [
+     40,
+     "MIXED"
+    ]
    },
    "proj": {
     "st": "ABSTAIN"
@@ -990,27 +1020,26 @@
     }
    },
    "td": {
-    "k": "IMPULSE:UP:4:2015-02",
-    "cur": "4",
+    "k": "IMPULSE:UP:A:2015-02",
+    "cur": "A",
     "kind": "IMPULSE",
     "dir": "UP",
     "inv": [
-     0.0115,
-     "below"
+     3.416,
+     "above"
     ],
-    "e": {
-     "lo": 1.71,
-     "hi": 2.113,
-     "dir": "DOWN",
-     "l": "[4]"
-    },
+    "e": null,
     "t1": {
-     "lo": 2.213,
-     "hi": 3.018,
-     "dir": "UP",
-     "l": "[5]"
+     "lo": 0.4584,
+     "hi": 0.7334,
+     "dir": "DOWN",
+     "l": "(C)"
     },
-    "rw": "DOWN"
+    "rw": "DOWN",
+    "sc": [
+     40,
+     "MIXED"
+    ]
    },
    "proj": {
     "st": "ABSTAIN"
@@ -1023,16 +1052,16 @@
    "t": "XAUUSD",
    "tf": "1W",
    "asOf": "2026-11-27",
-   "close": 3637.44,
+   "close": 3653.31,
    "outlook": "BEARISH",
    "structure": "DOWNTREND_ADVANCING",
    "confidence": "LOW",
-   "agreement": -0.8529,
+   "agreement": -0.8462,
    "template": "CONTINUATION",
    "status": "APPROACHING",
    "direction": "BEARISH",
    "entry": [
-    3750,
+    3745,
     4015
    ],
    "invalidation": 4070,
@@ -1040,8 +1069,8 @@
     3485,
     3570
    ],
-   "rr": 1.8995,
-   "distAtr": 0.86,
+   "rr": 1.8614,
+   "distAtr": 0.69,
    "elliott": "FLAT:done",
    "elliottClarity": "LOW",
    "elliottApplicable": "LOW",
@@ -1061,12 +1090,12 @@
     "base": 0.3143
    },
    "alerts": {
-    "scenarioId": "tis_4c3b91ad5416",
+    "scenarioId": "tis_38880bfb71ca",
     "outlook": "BEARISH",
     "confidence": "LOW",
     "direction": "BEARISH",
     "levels": {
-     "entryLow": 3750,
+     "entryLow": 3745,
      "entryHigh": 4015,
      "invalidation": 4070,
      "confirmation": null,
@@ -1092,18 +1121,22 @@
      "below"
     ],
     "e": {
-     "lo": 3033,
-     "hi": 3462,
+     "lo": 3343,
+     "hi": 3826,
      "dir": "DOWN",
-     "l": "[2]"
+     "l": "(C)"
     },
     "t1": {
-     "lo": 6668,
-     "hi": 8914,
+     "lo": 6978,
+     "hi": 9224,
      "dir": "UP",
      "l": "[3]"
     },
-    "rw": "DOWN"
+    "rw": "DOWN",
+    "sc": [
+     40,
+     "MIXED"
+    ]
    },
    "proj": {
     "st": "ABSTAIN"
@@ -1116,11 +1149,11 @@
    "t": "XAGUSD",
    "tf": "1W",
    "asOf": "2026-11-27",
-   "close": 43.5365,
+   "close": 43.742,
    "outlook": "NEUTRAL",
    "structure": "CORRECTION_IN_UPTREND",
    "confidence": "LOW",
-   "agreement": -0.064,
+   "agreement": -0.0597,
    "template": "RANGE",
    "status": "IN_RANGE",
    "direction": "NEUTRAL",
@@ -1169,7 +1202,11 @@
      "dir": "UP",
      "l": "[3]"
     },
-    "rw": "DOWN"
+    "rw": "DOWN",
+    "sc": [
+     40,
+     "MIXED"
+    ]
    },
    "proj": {
     "st": "ABSTAIN"
@@ -1237,7 +1274,11 @@
      "dir": "UP",
      "l": "[1]"
     },
-    "rw": "DOWN"
+    "rw": "DOWN",
+    "sc": [
+     40,
+     "MIXED"
+    ]
    },
    "proj": {
     "st": "ABSTAIN"
@@ -1325,19 +1366,18 @@
      135.5,
      "above"
     ],
-    "e": {
+    "e": null,
+    "t1": {
      "lo": 3.824,
      "hi": 14.94,
      "dir": "DOWN",
      "l": "[3]"
     },
-    "t1": {
-     "lo": 34.9,
-     "hi": 54.13,
-     "dir": "UP",
-     "l": "[4]"
-    },
-    "rw": "DOWN"
+    "rw": "DOWN",
+    "sc": [
+     40,
+     "MIXED"
+    ]
    },
    "proj": {
     "st": "ABSTAIN"
@@ -1437,7 +1477,11 @@
      "dir": "DOWN",
      "l": "[1]"
     },
-    "rw": "MIXED"
+    "rw": "MIXED",
+    "sc": [
+     40,
+     "MIXED"
+    ]
    },
    "proj": {
     "st": "DATA_INVALID"
@@ -1455,14 +1499,6 @@
   }
  ],
  "skipped": [],
- "events": [
-  {
-   "t": "IWM",
-   "asOf": "2026-11-27",
-   "close": 273.8,
-   "type": "RECOUNT",
-   "text": "Neue Lesart: Welle [5] statt [A]"
-  }
- ],
+ "events": [],
  "note": "Indizes über ETFs (kein lizenzierter Indexkurs), Krypto, Edelmetalle und Energie aus den Multi-Asset-Reihen; Wochenschluss, gleiche Analyse wie bei Aktien."
 }
