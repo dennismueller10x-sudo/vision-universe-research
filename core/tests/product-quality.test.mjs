@@ -19,6 +19,16 @@ test('PQ-1: gesundes Verzeichnis besteht; Zukunft, Ticker-Name, fehlende Deckung
   assert.match(bad(i => { i.entries[1].c = -1; }).samples.join(), /keine Zahl/);
   assert.match(bad(i => { i.entries[1].v = 'X'; i.coverage.withValuationReason = 2; }).samples.join(), /unbekannter Bewertungsgrund/);
   assert.match(bad(i => { i.coverage.withPrice = 10; }).samples.join(), /nur 10 Kurse/);
+  /* Deckung relativ (29.11.2026): eine begruendete Bereinigung (5.800 statt 6.100 Titel) loest keine Warnung aus,
+     ein Verzeichnis neben dem Produktuniversum (Halbstand) oder duenne Deckung schon. */
+  const klein = () => index({ coverage: { universe: 5800, entries: 5800, withName: 5800, withPrice: 5800, withValuationReason: 1 }, entries: Object.assign(entries(5800), { 0: { s: 'T0', c: 10, d: '2026-11-06', n: 'Name 0', v: 'A_REASON' } }) });
+  assert.equal(Q.universeList(klein(), '2026-11-10', REASONS, 5800).status, 'PASS');
+  assert.equal(Q.universeList(klein(), '2026-11-10', REASONS, 5830).status, 'PASS', 'bis 1 % Abweichung');
+  assert.match(Q.universeList(klein(), '2026-11-10', REASONS, 5996).samples.join(), /Universum 5800, Produktuniversum der Eignung 5996/);
+  assert.match(bad(i => { i.coverage.universe = 0; }).samples.join(), /Universum leer/);
+  assert.match(bad(i => { i.coverage.withPrice = 5083; }).samples.join(), /nur 5083 Kurse/);
+  assert.doesNotMatch(bad(i => { i.coverage.withPrice = 5084; }).samples.join(), /Kurse im Verzeichnis \(/, '5/6 von 6100 = 5083,3');
+  assert.match(bad(i => { i.coverage.withName = 4066; }).samples.join(), /nur 4066 Namen/);
   assert.match(bad(i => { i.schemaVersion = 'x'; }).samples.join(), /unbekannte Fassung/);
   assert.match(bad(i => { i.entries[2] = { s: 'T2' }; }).samples.join(), /ohne Kurs und ohne Namen/);
   assert.match(bad(i => { i.entries[1].v = 'SHARE_COUNT_NOT_ATTRIBUTABLE_TO_LISTING'; i.entries[1].il = 1; i.coverage.withValuationReason = 2; }).samples.join(), /mehrerer Notierungen/);
@@ -117,11 +127,17 @@ test('PQ-11: Dienste-Deckung des Live-Stands: Breite, Technical, Signale, ein Un
   const tech = (n, k = 5600) => ({ counts: { productUniverse: n, signalsCapable: k, technicalFullBundles: k, elliottCapable: k } });
   const sig = (n, a = 5700) => ({ counts: { requested: n, available: a } });
   assert.equal(Q.serviceCoverage(cap(6340), tech(6340), sig(6340)).status, 'PASS');
+  assert.equal(Q.serviceCoverage(cap(6340), tech(6340), sig(6340), 6340).status, 'PASS');
+  /* nach einer Bereinigung: kleineres Universum, gleiche Deckung -> keine Warnung (frueher "Grenze > 6000") */
+  assert.equal(Q.serviceCoverage(cap(5800), tech(5800, 5300), sig(5800, 5400), 5800).status, 'PASS');
   const halb = Q.serviceCoverage(cap(6340), tech(6315), sig(6340));
   assert.equal(halb.status, 'FAIL');
   assert.match(halb.samples.join(), /Technical zaehlt 6315 Titel, die Faehigkeitsliste 6340/);
-  assert.match(Q.serviceCoverage(cap(5900), tech(5900), sig(5900)).samples.join(), /Produktuniversum 5900/);
+  assert.match(Q.serviceCoverage(cap(5900), tech(5900), sig(5900), 5996).samples.join(), /Faehigkeitsliste 5900 Titel, Produktuniversum der Eignung 5996/);
   assert.match(Q.serviceCoverage(cap(6340), tech(6340, 4900), sig(6340)).samples.join(), /elliottCapable 4900/);
   assert.match(Q.serviceCoverage(cap(6340), tech(6340), sig(6340, 4000)).samples.join(), /Signale verfuegbar 4000/);
+  assert.equal(Q.serviceCoverage(cap(6000), tech(6000, 5000), sig(6000, 5000)).status, 'PASS', 'genau 5/6');
+  assert.equal(Q.serviceCoverage(cap(6000), tech(6000, 4999), sig(6000, 5000)).status, 'FAIL');
+  assert.match(Q.serviceCoverage(cap(0), tech(0, 0), sig(0, 0)).samples.join(), /Faehigkeitsliste leer/);
   assert.equal(Q.serviceCoverage(null).checked, 0);
 });

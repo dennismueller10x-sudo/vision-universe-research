@@ -13,10 +13,11 @@ export function productRules({ root = REPO_ROOT, now = new Date() } = {}) {
   const maybe = rel => { try { return existsSync(p(rel)) ? JSON.parse(readFileSync(p(rel), 'utf8')) : null; } catch { return null; } };
   const maybeGz = rel => { try { return existsSync(p(rel)) ? JSON.parse(gunzipSync(readFileSync(p(rel))).toString('utf8')) : null; } catch { return null; } };
   const rules = [];
-  rules.push(PQ.universeList(maybeGz('quant/data/product/universe-list-v1.json.gz'), now.toISOString().slice(0, 10),
-    require(join(REPO_ROOT, 'quant/engines/factor-evidence.js')).FACTOR_REASONS));
-  rules.push(PQ.marketStatus(maybe('quant/data/market/status.json'), require(join(REPO_ROOT, 'quant/engines/data-mode.js')).MODES));
   let product = null; try { product = resolveProductUniverse(root).securities; } catch { /* Quelle fehlt: Liste entfaellt */ }
+  const productCount = product ? product.length : undefined; // Bezug der relativen Deckung (PQ-1, PQ-11); ohne Quelle entfaellt nur der Vergleich
+  rules.push(PQ.universeList(maybeGz('quant/data/product/universe-list-v1.json.gz'), now.toISOString().slice(0, 10),
+    require(join(REPO_ROOT, 'quant/engines/factor-evidence.js')).FACTOR_REASONS, productCount));
+  rules.push(PQ.marketStatus(maybe('quant/data/market/status.json'), require(join(REPO_ROOT, 'quant/engines/data-mode.js')).MODES));
   const decisions = (maybe('quant/data/market/security-master/eligibility.json') || {}).decisions;
   rules.push(PQ.benchmarkNotInUniverse({
     Produktuniversum: product,
@@ -44,6 +45,6 @@ export function productRules({ root = REPO_ROOT, now = new Date() } = {}) {
   rules.push(PQ.totalReturnMeasurement(maybe('quant/data/providers/total-return-verification.json')));
   rules.push(PQ.factorCoverage(maybe('quant/data/market/factors/factors-FULL_UNIVERSE.json')));
   rules.push(PQ.serviceCoverage(maybe('quant/data/universe/market-capability.json'), maybe('quant/data/product/technical-signals-v1/summary.json'),
-    maybeGz('quant/data/product/technical-signals-v1/signals-20.json.gz')));
+    maybeGz('quant/data/product/technical-signals-v1/signals-20.json.gz'), productCount));
   return rules;
 }

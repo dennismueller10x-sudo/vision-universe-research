@@ -13,14 +13,26 @@
   }
   const SCHEMAS = ['universe-list-1.0.0', 'universe-list-1.1.0', 'universe-list-1.2.0', 'universe-list-1.3.0'];
 
-  /** DQ-PQ-1 (aus quant/tests/universe-list): das Verzeichnis nennt seine Deckung und erfindet keinen Kurs. */
-  function universeList(index, today, factorReasons) {
+  /* Deckung relativ zum Universum statt fester Titelzahlen (29.11.2026). Die alten Grenzen (> 6000 Titel, > 5000 Kurse,
+     > 4000 Namen, > 5000 je Dienst) stammen aus dem Stand mit 6.340 Titeln. Jede begruendete Bereinigung (ETFs, beendete
+     Notierungen, ruhende Notierungen) senkt das Universum mit Absicht; bei 5.996 Titeln schlug "> 6000" dauerhaft an,
+     ohne dass etwas fehlte. Gemessen wird deshalb der Anteil: dieselben Verhaeltnisse wie bisher (5000/6000, 4000/6000).
+     Ob das Universum selbst stimmt, sagt der Vergleich mit dem Produktuniversum der Eignung (Halbstand), nicht eine Zahl. */
+  const SHARE = { price: 5 / 6, name: 2 / 3, service: 5 / 6 }, UNIVERSE_TOLERANCE = 0.01;
+  const pct = x => (x * 100).toFixed(1) + ' %';
+
+  /** DQ-PQ-1 (aus quant/tests/universe-list): das Verzeichnis nennt seine Deckung und erfindet keinen Kurs.
+      productUniverse = Titelzahl der Eignung (optional): das Verzeichnis darf hoechstens 1 % davon abweichen. */
+  function universeList(index, today, factorReasons, productUniverse) {
     if (!index) return result('DQ-PQ-1', 'Aktienverzeichnis: Deckung, Kurse, Namen, Bewertungsgrund', 0, []);
     const f = [], c = index.coverage || {}, entries = index.entries || [];
     if (!SCHEMAS.includes(index.schemaVersion)) f.push('unbekannte Fassung ' + index.schemaVersion);
-    if (!(c.universe > 6000)) f.push('Universum nur ' + c.universe);
-    if (!(c.withPrice > 5000)) f.push('nur ' + c.withPrice + ' Kurse im Verzeichnis');
-    if (!(c.withName > 4000)) f.push('nur ' + c.withName + ' Namen im Verzeichnis');
+    if (!(c.universe > 0)) f.push('Universum leer (' + c.universe + ')');
+    else {
+      if (productUniverse > 0 && Math.abs(c.universe - productUniverse) > productUniverse * UNIVERSE_TOLERANCE) f.push('Universum ' + c.universe + ', Produktuniversum der Eignung ' + productUniverse + ' (Halbstand: Verzeichnis nach der Eignung nicht neu gebaut?)');
+      if (!(c.withPrice >= c.universe * SHARE.price)) f.push('nur ' + c.withPrice + ' Kurse im Verzeichnis (' + pct(c.withPrice / c.universe) + ' von ' + c.universe + ', Grenze ' + pct(SHARE.price) + ')');
+      if (!(c.withName >= c.universe * SHARE.name)) f.push('nur ' + c.withName + ' Namen im Verzeichnis (' + pct(c.withName / c.universe) + ' von ' + c.universe + ', Grenze ' + pct(SHARE.name) + ')');
+    }
     if (entries.length !== c.entries) f.push('entries ' + entries.length + ' != coverage.entries ' + c.entries);
     let mitKurs = 0, mitName = 0, mitGrund = 0;
     for (const e of entries) {
@@ -183,22 +195,24 @@
   /** DQ-PQ-11 (aus quant/tests/product-services, 18.11.2026): Die Dienste-Tests rechnen auf einem eingefrorenen Datenstand
       (quant/tests/fixtures/product-services). Was sie vorher am Live-Stand prueften, meldet diese Regel: Breite des
       Produktuniversums, Technical- und Signal-Deckung und dass beide Artefakte dasselbe Universum zaehlen (sonst Halbstand
-      zwischen Marktlauf und Materialisierung). Grenzen wie bisher im Test: > 6000 Titel, > 5000 je Deckung. */
-  function serviceCoverage(capability, technicalSummary, signals20) {
-    const title = 'Produktdienste: Universum > 6000, Technical- und Signal-Deckung > 5000, ein Universum fuer alle';
+      zwischen Marktlauf und Materialisierung). Grenzen seit 29.11.2026 relativ (siehe SHARE oben): die Faehigkeitsliste
+      zaehlt genau das Produktuniversum der Eignung (productUniverse, optional), jede Deckung mindestens 5/6 davon. */
+  function serviceCoverage(capability, technicalSummary, signals20, productUniverse) {
+    const title = 'Produktdienste: Faehigkeitsliste = Produktuniversum, Technical- und Signal-Deckung mindestens ' + pct(SHARE.service) + ', ein Universum fuer alle';
     if (!capability || !Array.isArray(capability.members)) return result('DQ-PQ-11', title, 0, []);
-    const f = [], n = capability.members.length, c = (technicalSummary && technicalSummary.counts) || null;
-    if (n <= 6000) f.push('Produktuniversum ' + n + ' Titel (Grenze > 6000)');
+    const f = [], n = capability.members.length, c = (technicalSummary && technicalSummary.counts) || null, min = n * SHARE.service;
+    if (!(n > 0)) f.push('Faehigkeitsliste leer');
+    if (productUniverse > 0 && n !== productUniverse) f.push('Faehigkeitsliste ' + n + ' Titel, Produktuniversum der Eignung ' + productUniverse + ' (Halbstand: Umfangsfolge ausstehend?)');
     if (!c) f.push('Technical-Zusammenfassung fehlt');
     else {
       if (c.productUniverse !== n) f.push('Technical zaehlt ' + c.productUniverse + ' Titel, die Faehigkeitsliste ' + n + ' (Halbstand: Materialisierung nach dem Marktlauf ausstehend?)');
-      for (const k of ['signalsCapable', 'technicalFullBundles', 'elliottCapable']) if (!(c[k] > 5000)) f.push(k + ' ' + c[k] + ' (Grenze > 5000)');
+      for (const k of ['signalsCapable', 'technicalFullBundles', 'elliottCapable']) if (!(c[k] >= min)) f.push(k + ' ' + c[k] + ' (' + pct(c[k] / n) + ' von ' + n + ', Grenze ' + pct(SHARE.service) + ')');
     }
     const s = signals20 && signals20.counts;
     if (!s) f.push('Signal-Datei (20 Tage) fehlt');
     else {
       if (s.requested !== n) f.push('Signale angefragt ' + s.requested + ', Faehigkeitsliste ' + n);
-      if (!(s.available > 5000)) f.push('Signale verfuegbar ' + s.available + ' (Grenze > 5000)');
+      if (!(s.available >= min)) f.push('Signale verfuegbar ' + s.available + ' (' + pct(s.available / n) + ' von ' + n + ', Grenze ' + pct(SHARE.service) + ')');
     }
     return result('DQ-PQ-11', title, 1, f, 'Universum ' + n + (c ? ', Technical ' + c.technicalFullBundles + ', Signale ' + c.signalsCapable : '') + (s ? ', Signale 20 T verfuegbar ' + s.available : '') + '.');
   }
