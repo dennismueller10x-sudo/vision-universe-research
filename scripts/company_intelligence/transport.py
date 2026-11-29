@@ -1,4 +1,5 @@
 """Bounded public-source HTTP with robots, cache validators and safe redirect handling."""
+import atexit
 import hashlib
 import ipaddress
 import json
@@ -70,6 +71,29 @@ def validate_public_url(url, resolve=socket.getaddrinfo):
     return canonical
 
 
+_SECOND_LEVEL = ('co', 'com', 'org', 'net', 'gov', 'ac')
+
+
+def provider_family(host):
+    """Naeherung der Anbieterfamilie eines Hosts: die registrierbare Domain (letzte zwei Labels, bei Landesendungen wie co.uk drei).
+    Reine Messung (Abrufe je Familie); kein Abrufverhalten haengt daran."""
+    labels = [label for label in str(host or '').lower().split('.') if label]
+    if len(labels) <= 2:
+        return '.'.join(labels)
+    if len(labels[-1]) == 2 and labels[-2] in _SECOND_LEVEL:
+        return '.'.join(labels[-3:])
+    return '.'.join(labels[-2:])
+
+
+def host_diag_line(host_counts, family_counts, top=10):
+    """Eine Zeile je Prozess: die groessten Hosts und Anbieterfamilien nach Abrufen in diesem Lauf (nur Hostnamen und Zahlen, keine Pfade).
+    Messung fuer die Entscheidung ueber Verschraenken der Warteschlange (Steuerung 29.11.2026); aendert kein Abrufverhalten."""
+    def part(counts, n):
+        return ','.join('%s=%d' % (name, count) for name, count in sorted(counts.items(), key=lambda kv: (-kv[1], kv[0]))[:n])
+    return 'HOST_DIAG requests=%d hosts=%d families=%d topHosts=%s topFamilies=%s' % (
+        sum(host_counts.values()), len(host_counts), len(family_counts), part(host_counts, top), part(family_counts, 5))
+
+
 class PublicHTTP:
     MAX_BYTES = 2 * 1024 * 1024
 
@@ -87,6 +111,8 @@ class PublicHTTP:
         self.last_request = 0
         self.host_last = {}
         self.memo, self.robots, self.robots_failures = {}, {}, {}
+        self.host_requests, self.family_requests = {}, {}
+        atexit.register(self._host_diag)
         self.user_agent = 'VisionUniverseResearch/CompanyIntelligence (+https://visionuniverse.de; info@visionuniverse.de)'
 
     def _paths(self, url):
@@ -107,6 +133,26 @@ class PublicHTTP:
     def _count(self, key, amount):
         # Messwerte brechen nie einen Abruf: fehlt der Schluessel (Unterklasse mit eigenem stats), wird er angelegt.
         self.stats[key] = self.stats.get(key, 0) + amount
+
+    def _note_host(self, host):
+        # Abrufe je Host und je Anbieterfamilie (nur Zaehler; ein Fehler hier bricht nie einen Abruf).
+        try:
+            self.host_requests[host] = self.host_requests.get(host, 0) + 1
+            family = provider_family(host)
+            self.family_requests[family] = self.family_requests.get(family, 0) + 1
+            self.stats['hostMaxRequests'] = max(self.stats.get('hostMaxRequests', 0), self.host_requests[host])
+            self.stats['familyMaxRequests'] = max(self.stats.get('familyMaxRequests', 0), self.family_requests[family])
+            self.stats['hostsContacted'] = len(self.host_requests)
+        except Exception:
+            pass
+
+    def _host_diag(self):
+        # Beim Prozessende, nur fuer Clients mit nennenswert vielen Abrufen (nicht fuer die vielen kleinen Test- und Hilfsclients).
+        try:
+            if self.requests >= 50:
+                print(host_diag_line(self.host_requests, self.family_requests), file=sys.stderr, flush=True)
+        except Exception:
+            pass
 
     def _open(self, request, timeout):
         # Zeit bis zu den Antwortkoepfen (Verbindung plus Serverantwort), mit der Uhr des Prozesses und nicht mit der einstellbaren
@@ -137,6 +183,7 @@ class PublicHTTP:
         if self.clock() >= self.deadline:
             raise BudgetExhausted('NETWORK_TIME_BUDGET_EXHAUSTED')
         self.requests += 1
+        self._note_host(host)
         self.last_request = self.clock()
         self.host_last[host] = self.clock()
 
