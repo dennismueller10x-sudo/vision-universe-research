@@ -1,6 +1,6 @@
 {
  "schema": "vu-drift-1",
- "purpose": "Taeglicher, nur lesender Vergleich: Jede offline reproduzierbare Datenart wird mit ihrem Erzeuger auf dem main-Stand neu gebaut und mit dem eingecheckten Stand verglichen (scripts/core/drift-check.mjs, Job drift in core-ci.yml, Takt ueber den Wecker). Abweichung = Issue mit Erzeuger und Datei (pipeline-alarm). Nichts wird committet. Jede Datenart aus domains.json steht entweder in checks (domain) oder in notReproducible mit Grund (Vertragstest DR).",
+ "purpose": "Taeglicher, nur lesender Vergleich: Jede offline reproduzierbare Datenart wird mit ihrem Erzeuger auf dem main-Stand neu gebaut und mit dem eingecheckten Stand verglichen (Art rebuild); Folgeartefakte, die erst in der Materialisierung nachbauen, werden gegen den sha256 ihrer Quelle geprueft (Art follow) (scripts/core/drift-check.mjs, Job drift in core-ci.yml, Takt ueber den Wecker). Abweichung = Issue mit Erzeuger und Datei (pipeline-alarm). Nichts wird committet. Jede Datenart aus domains.json steht entweder in checks (domain) oder in notReproducible mit Grund (Vertragstest DR).",
  "checks": [
   {
    "id": "vorsorge",
@@ -39,24 +39,21 @@
   },
   {
    "id": "survivorship",
-   "label": "Survivorship-Inventar (Stammabschnitt)",
+   "label": "Survivorship-Inventar (folgt dem Security Master)",
    "domain": null,
+   "mode": "follow",
    "producer": "scripts/quant/build-survivorship-control.mjs --master-only",
-   "command": [
-    "node",
-    "scripts/quant/build-survivorship-control.mjs",
-    "--master-only"
+   "artifact": "quant/data/product/survivorship-control-v1.json",
+   "artifactShaPath": "securityMaster.sourceSha256",
+   "source": "quant/data/market/security-master/us-security-master.json",
+   "changedAtFrom": [
+    "quant/data/market/security-master/eligibility.json#generatedAt",
+    "quant/data/market/security-master/company-names.json#generatedAt"
    ],
    "paths": [
     "quant/data/product/survivorship-control-v1.json"
    ],
-   "ignoreKeys": [
-    "generatedAt",
-    "asOf"
-   ],
-   "ignoreFiles": [],
-   "timeoutMinutes": 5,
-   "befund": "25.11.2026: Inventar folgte dem Security Master erst in der Nachtkette (#2444)."
+   "befund": "25.11.2026: Inventar folgte dem Security Master erst in der Nachtkette (#2444). Kein Neubau-Vergleich: die Klassen (C/F) haengen an Kerzen aus R2, die nur die Materialisierung hat (gemessen 29.11.: --master-only ergibt 4 Titel mehr in F als der eingecheckte Stand); geprueft wird deshalb der sha256 der Quelle mit der Frist der Tests (6 h)."
   },
   {
    "id": "discover",
