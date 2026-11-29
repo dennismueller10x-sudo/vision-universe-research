@@ -228,6 +228,14 @@ jobs:
         run: node scripts/market/assert-no-secrets.mjs
 
       - name: Ergebnis committen
+        env:
+          # Neubau nach dem Rebase (Vertrag RB, core/tests/rebase-regenerate.test.mjs): hat ein Eignungslauf waehrend
+          # dieses Laufs das Produktuniversum geaendert, entstehen Master, Indizes, Aggregate und Discover nach dem Rebase
+          # mit denselben Erzeugern aus dem zusammengefuehrten Baum. Eigene Abrufe dieses Laufs (CIK-Zuordnung der SEC,
+          # SEC-Universum) bleiben eigener Stand und gehen als Eingabe in den Neubau.
+          PUSH_OWNED_PATHS: "quant/data/universe/cik-map.json quant/data/universe/sec-universe.json"
+          PUSH_REGENERATE_PATHS: "quant/data/universe/ quant/data/market/universe/ quant/data/fundamentals/ discover/data/ !discover/data/europe/ !discover/data/europe-esef/ !quant/data/universe/cik-map.json !quant/data/universe/sec-universe.json"
+          PUSH_REGENERATE: "node scripts/universe/build-company-master.mjs && node scripts/universe/build-universe-indexes.mjs && node scripts/universe/build-issuer-master.mjs && node scripts/universe/verify-company-master.mjs && python3 scripts/quant/cli.py universe-follow && node scripts/discover/build-discover-data.mjs && node scripts/discover/verify-discover-data.mjs"
         run: |
           git config user.name "vision-universe-bot"
           git config user.email "actions@users.noreply.github.com"

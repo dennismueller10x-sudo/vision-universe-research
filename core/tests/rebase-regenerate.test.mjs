@@ -38,8 +38,7 @@ const OFFEN = {
   "research.yml#Veroeffentlichen": 1,
   "sec-consumer-fundamentals.yml#Commit und Push": 1,
   "security-master-weekly.yml#Commit (nur mit commit=true und Gate-Entscheidung COMMIT)": 1,
-  "security-master-weekly.yml#Commit Metadaten-Korrektur (nur von Hand, Gate SKIP)": 1,
-  "universe-master.yml#Ergebnis committen": 1
+  "security-master-weekly.yml#Commit Metadaten-Korrektur (nur von Hand, Gate SKIP)": 1
 };
 
 const flat = (t) => t.replace(/\\\n\s*/g, " ");
