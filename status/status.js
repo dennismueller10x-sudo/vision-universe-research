@@ -171,7 +171,11 @@
       var r = await load("/company-intelligence/data/refresh-slo.json");
       if (!r || r.schema !== 1 || !Array.isArray(r.history) || !Number.isFinite(Date.parse(r.asOf))) throw new Error("Bericht ungültig");
       var b = r.blockedByOperator;
-      stand.textContent = "Stand: " + r.asOf.slice(0, 16).replace("T", " ") + " UTC · Zustand " + (r.status || "–") + " · " +
+      var names = { refreshSLO: "Rückstand/Frische", buildSLO: "Aufbau", publicationSLO: "Veröffentlichung", freezeSLO: "Rollback-Freeze", runtimeSLO: "Laufzeit", blockedByOperatorSLO: "vom Betreiber blockiert" };
+      var why = Array.isArray(r.statusDrivers) && r.statusDrivers.length ? " wegen " + r.statusDrivers.map(function (k) {
+        return (names[k] || k) + (k === "freezeSLO" && r.rollbackFreeze ? " (" + r.rollbackFreeze.state + (Number.isFinite(r.rollbackFreeze.hoursToExpiry) ? ", noch " + r.rollbackFreeze.hoursToExpiry.toLocaleString("de-DE") + " h" : "") + ")" : "");
+      }).join(", ") : "";
+      stand.textContent = "Stand: " + r.asOf.slice(0, 16).replace("T", " ") + " UTC · Zustand " + (r.status || "–") + why + " · " +
         (Number.isFinite(r.dueOverSevenDays) && Number.isFinite(r.eligibleSources)
           ? r.dueOverSevenDays.toLocaleString("de-DE") + " von " + r.eligibleSources.toLocaleString("de-DE") + " Quellen mehr als 7 Tage überfällig (" + pct(r.backlogRatio) + "; gesund bis 10 %, Warnung bis 25 %)" : "Rückstand nicht gemessen") +
         (r.robotsRun ? " · Robots-Sperren im letzten Lauf: " + r.robotsRun.failed.toLocaleString("de-DE") + " von " + r.robotsRun.checked.toLocaleString("de-DE") + " geprüften Quellen (" + pct(r.robotsRun.share) + "; Anteil der geprüften Quellen dieses Laufs, nicht der aktiven Quellen)" : "") +

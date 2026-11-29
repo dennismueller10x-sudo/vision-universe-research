@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {buildAggregate,historyEntry,HISTORY_MAX,AGGREGATE_PATH,robotsRolling,ROBOTS_RUN_WARN,ROBOTS_ROLLING_RUNS} from '../refresh-slo-aggregate.mjs';
+import {buildAggregate,statusDrivers,historyEntry,HISTORY_MAX,AGGREGATE_PATH,robotsRolling,ROBOTS_RUN_WARN,ROBOTS_ROLLING_RUNS} from '../refresh-slo-aggregate.mjs';
 import {robotsRun,applyBacklog} from '../backlog-slo.mjs';
 
 const verdict=(o={})=>({status:'WARNING',refreshBasis:'BACKLOG_RATIO_FULL_SCOPE',refreshSLO:'WARNING',backlogSLO:'CRITICAL',backlogRatio:0.25301,dueOverSevenDays:1347,eligibleSources:5324,
@@ -88,4 +88,23 @@ test('RA-5 Robots-Sperren je Lauf: Anteil der geprueften Quellen, gleitend ueber
  const rep={verification:false,scope:'PER_ISSUER_ELIGIBILITY',cohortIssuers:5016,eligibleSources:5324,asOf:new Date().toISOString(),scheduler:{dueOverSevenDays:1343},sourceOutcomes:{ROBOTS_TEMPORARY_FAILURE:6},sourcesChecked:115,health:{}};
  const out=applyBacklog({status:'HEALTHY',refreshSLO:'HEALTHY',buildSLO:'HEALTHY',publicationSLO:'HEALTHY'},rep,Date.now());
  assert.equal(out.robotsRun.failed,6);assert.equal(out.robotsRun.checked,115);
+});
+
+test('RA-6 Grund des Gesamturteils: die Teilurteile auf Stufe des Gesamturteils, das Urteil selbst bleibt (Lauf 46189043079, 28.11.2026)',()=>{
+ const v=verdict({status:'CRITICAL',refreshSLO:'WARNING',buildSLO:'HEALTHY',publicationSLO:'HEALTHY',freezeSLO:'CRITICAL',
+  rollbackFreeze:{state:'EXPIRING',warn:true,generation:'a4380996001b3135acfb3359',hoursToExpiry:23.4,expiresAt:'2026-11-29T20:19:20.000Z'}});
+ const a=buildAggregate(v,null,NOW);
+ assert.equal(a.status,'CRITICAL','Gesamturteil unveraendert');
+ assert.deepEqual(a.statusDrivers,['freezeSLO']);
+ assert.deepEqual(a.rollbackFreeze,{state:'EXPIRING',hoursToExpiry:23.4,expiresAt:'2026-11-29T20:19:20.000Z'});
+ assert.equal(a.freezeSLO,'CRITICAL');assert.equal(a.buildSLO,'HEALTHY');
+ assert.ok(!JSON.stringify(a).includes('a4380996'),'keine Generations-ID im Aggregat');
+ // mehrere Gruende, WARNING-Stufe, gesund = keine
+ assert.deepEqual(statusDrivers({status:'WARNING',refreshSLO:'WARNING',blockedByOperatorSLO:'WARNING',runtimeSLO:'HEALTHY'}),['refreshSLO','blockedByOperatorSLO']);
+ assert.deepEqual(statusDrivers({status:'HEALTHY',refreshSLO:'HEALTHY'}),[]);
+ assert.deepEqual(statusDrivers(null),[]);
+ assert.deepEqual(buildAggregate(verdict(),null,NOW).statusDrivers,['refreshSLO']);
+ // die Seite nennt den Grund
+ const js=readFileSync(resolve('status/status.js'),'utf8');
+ assert.match(js,/statusDrivers/);assert.match(js,/" wegen "/);
 });
