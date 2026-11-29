@@ -33,6 +33,7 @@ process.stdout.write(r.roh!==undefined?r.roh:JSON.stringify({workflow_runs:r.run
   } finally { rmSync(dir, { recursive: true, force: true }); }
 }
 const run = (status, id = 1) => ({ id, status, created_at: "2026-11-23T05:41:50Z" });
+const takt = (status, id = 1) => ({ ...run(status, id), head_commit: { message: "Pages-Release-Marker: refresh (Lauf 46194315409)" } });
 
 test("PF-1 ohne Dispatch-Laeufe oder nur abgeschlossene: frei (Exit 0), eine REST-Abfrage auf die Dispatch-Laeufe von pages-release", () => {
   for (const runs of [[], [run("completed")]]) {
@@ -50,6 +51,18 @@ test("PF-2 ein WARTENDER Dispatch-Lauf (queued, waiting, pending) belegt den War
     assert.equal(r.status, 1, s);
     assert.match(r.stderr, new RegExp(`42 ${s}`));
   }
+});
+test("PF-2b ein LAUFENDER Dispatch mit Marker 'refresh' (Auslieferung eines Refresh-Takts) blockiert (29.11.2026, Takt 21:17 vom 28.11. durch Merge abgebrochen); andere laufende Dispatches blockieren weiter nicht", () => {
+  const r = lauf([{ runs: [takt("in_progress", 46194315)] }]);
+  assert.equal(r.status, 1, r.stdout);
+  assert.match(r.stderr, /46194315 in_progress/);
+  // der Marker steht im Commit-Titel; Recovery/Notfall-Dispatches ohne Marker bleiben nicht blockierend
+  assert.equal(lauf([{ runs: [{ ...run("in_progress", 9), head_commit: { message: "Notfall: Recovery" } }] }]).status, 0);
+  assert.equal(lauf([{ runs: [run("in_progress", 9)] }]).status, 0, "ohne head_commit wie bisher frei");
+  // abgeschlossener Takt-Dispatch blockiert nicht; Warten bis er fertig ist
+  assert.equal(lauf([{ runs: [takt("completed", 3)] }]).status, 0);
+  const w = lauf([{ runs: [takt("in_progress", 8)] }, { runs: [takt("completed", 8)] }], 5);
+  assert.equal(w.status, 0, w.stderr);
 });
 test("PF-3 mit Wartezeit: wird frei, sobald der Dispatch-Lauf fertig ist (Exit 0 nach Warten)", () => {
   const r = lauf([{ runs: [run("pending", 7)] }, { runs: [run("completed", 7)] }], 5);
