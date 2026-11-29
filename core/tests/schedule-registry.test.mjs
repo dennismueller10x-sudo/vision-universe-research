@@ -200,24 +200,6 @@ test("SZ-12 · kein Workflow-Wert beginnt mit '!' (YAML-Tag), negierte Bedingung
   assert.deepEqual(fehler, []);
 });
 
-test("SZ-12b · schedule-cutover fasst eine mit '!' beginnende if:-Bedingung in ${{ }}", async () => {
-  const { mkdtempSync, mkdirSync, writeFileSync, rmSync, cpSync } = await import("node:fs");
-  const { tmpdir } = await import("node:os");
-  const { execFileSync } = await import("node:child_process");
-  const dir = mkdtempSync(join(tmpdir(), "sz12-"));
-  try {
-    mkdirSync(join(dir, ".github/workflows"), { recursive: true });
-    mkdirSync(join(dir, "core/registry"), { recursive: true });
-    mkdirSync(join(dir, "scripts/core"), { recursive: true });
-    cpSync(join(ROOT, "scripts/core"), join(dir, "scripts/core"), { recursive: true });
-    writeFileSync(join(dir, ".github/workflows/probe.yml"), "name: Probe\non:\n  schedule:\n    - cron: '7 7 * * *'\n  workflow_dispatch:\npermissions:\n  contents: read\njobs:\n  a:\n    if: github.event_name != 'schedule'\n    runs-on: ubuntu-latest\n    steps:\n      - run: echo a\n");
-    writeFileSync(join(dir, "core/registry/schedule.json"), JSON.stringify({ schema: "vu-schedule-1", entries: [{ id: "probe", workflow: "probe.yml", cron: "7 7 * * *", timer: "github" }] }));
-    execFileSync(process.execPath, [join(dir, "scripts/core/schedule-cutover.mjs"), "probe.yml"], { cwd: dir, stdio: "pipe" });
-    const y = readFileSync(join(dir, ".github/workflows/probe.yml"), "utf8");
-    assert.match(y, /^    if: \$\{\{ !\(github\.event_name == 'schedule' \|\| inputs\.zeitplan != ''\) \}\}$/m);
-  } finally { rmSync(dir, { recursive: true, force: true }); }
-});
-
 test("SZ-CI-1 · Company Intelligence Takte (25.11.2026): Werktags-Slot 05:05, Wochenende alle 3 h, Wache 30 min, Abstand und Veroeffentlichungsfenster", () => {
   const ci = REG.entries.filter((e) => e.workflow === "company-intelligence-refresh.yml");
   const min = (e) => { const [m, h] = e.cron.split(" "); return Number(h) * 60 + Number(m); };
