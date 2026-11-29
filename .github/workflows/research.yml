@@ -63,7 +63,7 @@ on:
         required: false
         default: portfolios
         type: choice
-        options: [portfolios, holdout-quant, ema-cluster-dev, ema-cluster-archive, ema-cluster-complete, backtest2-smoke, backtest2, backtest2-survivors, merkmale-smoke, merkmale, merkmale-wf-smoke, merkmale-wf, quant-varianten, merkmale-trader-smoke, merkmale-trader, merkmale-familie-smoke, merkmale-familie, merkmale-ereignis-smoke, merkmale-ereignis, merkmale-traderwf-smoke, merkmale-traderwf, merkmale-rueckkauf-smoke, merkmale-rueckkauf, merkmale-laufen-smoke, merkmale-laufen, merkmale-laufenwf-smoke, merkmale-laufenwf, merkmale-nachlauf-smoke, merkmale-nachlauf, merkmale-ziel20-smoke, merkmale-ziel20, elliott-depot, elliott-lernrunde]
+        options: [portfolios, holdout-quant, ema-cluster-dev, ema-cluster-archive, ema-cluster-complete, backtest2-smoke, backtest2, backtest2-survivors, merkmale-smoke, merkmale, merkmale-wf-smoke, merkmale-wf, quant-varianten, merkmale-trader-smoke, merkmale-trader, merkmale-familie-smoke, merkmale-familie, merkmale-ereignis-smoke, merkmale-ereignis, merkmale-traderwf-smoke, merkmale-traderwf, merkmale-rueckkauf-smoke, merkmale-rueckkauf, merkmale-laufen-smoke, merkmale-laufen, merkmale-laufenwf-smoke, merkmale-laufenwf, merkmale-nachlauf-smoke, merkmale-nachlauf, merkmale-ziel20-smoke, merkmale-ziel20, merkmale-mom2-smoke, merkmale-mom2-final, elliott-depot, elliott-lernrunde]
       ema_archive_metadata: {description: 'EMA-Archiv/Vervollstaendigung: Pruefsummen und verschluesselte Dateischluessel, keine Klartextschluessel', required: false, default: '', type: string}
       reviewer_public_key_b64: {description: 'portfolio: Nur holdout-quant: oeffentlicher RSA-Schluessel (PEM, base64 in einer Zeile) der Steuerung', required: false, default: '', type: string}
       phase: {description: 'labor: dev, test oder holdout', required: false, default: dev}
@@ -271,7 +271,7 @@ jobs:
             printf '%s' "$REVIEWER_B64" | base64 -d > "$RUNNER_TEMP/holdout/reviewer.pem"
             openssl pkey -pubin -in "$RUNNER_TEMP/holdout/reviewer.pem" -noout || { echo "REVIEWER_KEY_NOT_A_PUBLIC_KEY"; exit 2; }
           fi
-          case "${IN_MODE:-}" in ema-cluster-dev|ema-cluster-archive|ema-cluster-complete|backtest2-smoke|backtest2|backtest2-survivors|merkmale-smoke|merkmale|merkmale-wf-smoke|merkmale-wf|merkmale-trader-smoke|merkmale-trader|merkmale-familie-smoke|merkmale-familie|merkmale-ereignis-smoke|merkmale-ereignis|merkmale-traderwf-smoke|merkmale-traderwf|merkmale-rueckkauf-smoke|merkmale-rueckkauf|merkmale-laufen-smoke|merkmale-laufen|merkmale-laufenwf-smoke|merkmale-laufenwf|merkmale-nachlauf-smoke|merkmale-nachlauf|merkmale-ziel20-smoke|merkmale-ziel20|elliott-depot|elliott-lernrunde) m="$IN_MODE";; esac
+          case "${IN_MODE:-}" in ema-cluster-dev|ema-cluster-archive|ema-cluster-complete|backtest2-smoke|backtest2|backtest2-survivors|merkmale-smoke|merkmale|merkmale-wf-smoke|merkmale-wf|merkmale-trader-smoke|merkmale-trader|merkmale-familie-smoke|merkmale-familie|merkmale-ereignis-smoke|merkmale-ereignis|merkmale-traderwf-smoke|merkmale-traderwf|merkmale-rueckkauf-smoke|merkmale-rueckkauf|merkmale-laufen-smoke|merkmale-laufen|merkmale-laufenwf-smoke|merkmale-laufenwf|merkmale-nachlauf-smoke|merkmale-nachlauf|merkmale-ziel20-smoke|merkmale-ziel20|merkmale-mom2-smoke|merkmale-mom2-final|elliott-depot|elliott-lernrunde) m="$IN_MODE";; esac
           echo "mode=${m:-portfolios}" >> "$GITHUB_OUTPUT"
           echo "Modus: ${m:-portfolios}"
 
@@ -480,6 +480,19 @@ jobs:
           set -euo pipefail
           node --test scripts/research/backtest2/merkmale.test.mjs scripts/research/backtest2/faktor-wf.test.mjs scripts/research/backtest2/trader-faktor.test.mjs scripts/research/backtest2/trader-familie.test.mjs scripts/research/backtest2/trader-ereignis.test.mjs scripts/research/backtest2/trader-wf.test.mjs scripts/research/backtest2/rueckkauf-hypothese.test.mjs scripts/research/backtest2/laufen-lassen.test.mjs scripts/research/backtest2/laufen-wf.test.mjs scripts/research/backtest2/ereignis-studie.test.mjs scripts/research/backtest2/ziel20.test.mjs
           mkdir -p "$RUNNER_TEMP/backtest2/upload"
+          # Forschungsplan 29.11.2026 (merkmale-mom2-*): Urteilszellen T1-T3. Rauchtest nur bis 2021-12 ohne Renditezahlen;
+          # Final nur mit eingefrorenem Protokoll und ohne vorhandenen Verbrauchsbeleg (mom2-run.mjs verweigert sonst).
+          # French-Faktoren frisch von der Dartmouth-Seite (Owner-Freigabe der Quelle 21.11.2026), sha256 im Artefakt.
+          case "$MODE" in merkmale-mom2-*)
+            node --test scripts/research/backtest2/mom2.test.mjs scripts/research/backtest2/mom2-run.test.mjs scripts/research/backtest2/pit-korrektur.test.mjs
+            curl -fsSL --retry 3 -o "$RUNNER_TEMP/ff3.zip" "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/F-F_Research_Data_Factors_CSV.zip"
+            mm=smoke; proto=""; case "$MODE" in *-final) mm=final; proto="--protocol docs/research/backtest2/mom2-protocol.json";; esac
+            node --max-old-space-size=12288 scripts/research/backtest2/mom2-run.mjs --mode "$mm" $proto \
+              --work-dir "$RUNNER_TEMP/canonical-history" --delisted-dir "$DELISTED_DIR" --delisted-raw-dir "$DELISTED_RAW_DIR" \
+              --fundamentals "$RUNNER_TEMP/pit-fundamentals" --french-zip "$RUNNER_TEMP/ff3.zip" --out "$RUNNER_TEMP/backtest2/upload"
+            rm -rf "$RUNNER_TEMP/priv" "$RUNNER_TEMP/canonical-history"
+            exit 0;;
+          esac
           smoke=""; case "$MODE" in *-smoke) smoke="--smoke";; esac
           # Stufe 3 (merkmale-wf*): Faktor-Depots im Walk-forward; Stufe 4 (merkmale-trader*): Trader-Muster mit Faktoren; sonst Stufe 2
           script=merkmale.mjs; case "$MODE" in merkmale-wf*) script=faktor-wf.mjs;; merkmale-traderwf*) script=trader-wf.mjs;; merkmale-trader*) script=trader-faktor.mjs;; merkmale-familie*) script=trader-familie.mjs;; merkmale-ereignis*) script=trader-ereignis.mjs;; merkmale-rueckkauf*) script=rueckkauf-hypothese.mjs;; merkmale-laufenwf*) script=laufen-wf.mjs;; merkmale-nachlauf*) script=ereignis-studie.mjs;; merkmale-ziel20*) script=ziel20.mjs;; merkmale-laufen*) script=laufen-lassen.mjs;; esac
