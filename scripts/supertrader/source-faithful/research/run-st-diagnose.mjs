@@ -216,8 +216,8 @@ export function compareTop1000(ds, key, { window = L.WINDOW, log = () => {} } = 
  */
 export const TECHNO_RULES = Object.freeze({
   DARVAS: Object.freeze({ rules: ['LEADER', 'GROUP', 'EARNINGS'], source: 'DAR-SF-SELECTION (DAR-Q12, DAR-B9..B11): stärkste Aktie einer wachsenden Branche mit steigender Gewinnkraft' }),
-  WEINSTEIN_INVESTOR: Object.freeze({ rules: ['GROUP'], source: 'WEIN-SF-GROUP: kein Kauf in einer negativen Gruppe' }),
-  WEINSTEIN_TRADER: Object.freeze({ rules: ['GROUP'], source: 'WEIN-SF-GROUP: kein Kauf in einer negativen Gruppe' }),
+  WEINSTEIN_INVESTOR: Object.freeze({ rules: ['GROUP'], unknownGroupPasses: true, source: 'WEIN-SF-GROUP: kein Kauf in einer negativen Gruppe (unbekannt ist nicht negativ, wie der Tageslauf)' }),
+  WEINSTEIN_TRADER: Object.freeze({ rules: ['GROUP'], unknownGroupPasses: true, source: 'WEIN-SF-GROUP: kein Kauf in einer negativen Gruppe (unbekannt ist nicht negativ, wie der Tageslauf)' }),
   POCKET_PIVOT: Object.freeze({ rules: ['LEADER', 'EARNINGS'], source: 'MOKA-MR-THEME / MOKA-SF-PP-CONTEXT: Führung, starke Fundamentaldaten' }),
   BUYABLE_GAP_UP: Object.freeze({ rules: ['LEADER', 'EARNINGS'], source: 'MOKA-MR-LEAD / MOKA-SF-BGU-CONTEXT: Führung oder Thema' }),
   KK_BREAKOUT: Object.freeze({ rules: ['LEADER'], source: 'KK-SF-PRIORITY: die stärksten Titel zuerst' }),
@@ -279,13 +279,15 @@ export function groupTrendCached(built, group, week) {
   return v;
 }
 /** Prüft die techno-fundamentalen Regeln für einen Titel an einem Signaltag (nur Wissen bis zum Vortag bzw. Meldedatum). */
-export function technoCheck(sec, date, built, rules) {
+export function technoCheck(sec, date, built, rules, { unknownGroupPasses = false } = {}) {
   const out = { pass: true, failed: [] };
   const lead = rules.includes('LEADER') || rules.includes('GROUP') ? leadFn(built)(sec.id, date) : null;
   if (rules.includes('LEADER') && !(lead?.status === 'EVIDENCE_ONLY' && lead.percentileInGroup >= TECHNO_CONVENTIONS.leaderPercentile)) out.failed.push(lead?.status === 'EVIDENCE_ONLY' ? 'LEADER_NOT_TOP_QUINTILE' : `LEADER_${lead?.status ?? 'NONE'}`);
   if (rules.includes('GROUP')) {
     const g = lead?.group ? groupTrendCached(built, lead.group, isoWeekKey(date)) : null;
-    if (!(g?.maRelation?.label === TECHNO_CONVENTIONS.groupLabel)) out.failed.push(g?.maRelation?.label ? `GROUP_${g.maRelation.label}` : `GROUP_${lead?.status ?? 'NONE'}`);
+    const known = !!g?.maRelation?.label && g.maRelation.label !== 'INSUFFICIENT_HISTORY' && g.maRelation.status !== 'INSUFFICIENT_HISTORY';
+    if (unknownGroupPasses && !known) { /* unbekannte Gruppe ist nicht negativ */ }
+    else if (!(g?.maRelation?.label === TECHNO_CONVENTIONS.groupLabel)) out.failed.push(g?.maRelation?.label ? `GROUP_${g.maRelation.label}` : `GROUP_${lead?.status ?? 'NONE'}`);
   }
   if (rules.includes('EARNINGS')) {
     const f = fundamentalEvidence(sec.fund, date);
@@ -296,7 +298,7 @@ export function technoCheck(sec, date, built, rules) {
   return out;
 }
 /** Wrapper um einen Lifecycle-Adapter: gibt nur Signale weiter, die die techno-fundamentalen Regeln der Methode erfüllen. */
-export function technoAdapter(inner, ds, cfg, prepared, { built, rules, counts = {} }) {
+export function technoAdapter(inner, ds, cfg, prepared, { built, rules, counts = {}, unknownGroupPasses = false }) {
   const secOf = new Map();
   for (const s of ds.securities) { const c = prepared.get(s.id); if (c) secOf.set(c, s); }
   return {
@@ -306,7 +308,7 @@ export function technoAdapter(inner, ds, cfg, prepared, { built, rules, counts =
       const sec = secOf.get(ctx); if (!sec) return null;
       const d = sec.bars[i].date, key = sec.id + '|' + d;
       // die Engine fragt je Titel und Tag einmal; kein Speicher je Signal (Darvas: Millionen stehender Boxen)
-      const c0 = technoCheck(sec, d, built, rules), r = c0.pass;
+      const c0 = technoCheck(sec, d, built, rules, { unknownGroupPasses }), r = c0.pass;
       counts.checked = (counts.checked || 0) + 1; if (r) counts.passed = (counts.passed || 0) + 1; for (const f of c0.failed) counts[f] = (counts[f] || 0) + 1;
       return r ? st : null;
     },
@@ -320,7 +322,7 @@ export function compareTechno(ds, key, { built, window = L.WINDOW, log = () => {
   const top = topByDollarVolumeAtEnd(survivorsOnly(ds), { to: window.to });
   const run = (d, techno) => {
     const prepared = prepareAll(d, lc.adapter, cfg), counts = {};
-    const adapter = techno ? technoAdapter(lc.adapter, d, cfg, prepared, { built, rules: spec.rules, counts }) : lc.adapter;
+    const adapter = techno ? technoAdapter(lc.adapter, d, cfg, prepared, { built, rules: spec.rules, counts, unknownGroupPasses: !!spec.unknownGroupPasses }) : lc.adapter;
     const r = runResearchLifecycle(d, { adapter, config: cfg, policy: { ...PLATFORM_RESEARCH_PORTFOLIO_POLICY, ...COSTS.LOW }, prepared, from: window.from, to: window.to });
     return { ...pick(summarizeRun({ run: r, trades: r.trades, metricTrades: r.trades.filter((t) => t.status === 'CLOSED') }, d), r), ...(techno ? { filter: counts } : {}) };
   };

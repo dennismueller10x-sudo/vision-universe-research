@@ -32,7 +32,7 @@ import { sepaSetupAt, powerPlaySetupAt, entryEligibility, REFERENCE_CONFIG as MI
 import { epChartCandidate, EP_REFERENCE_CONFIG } from '../research/kk-ep-lifecycle.mjs';
 import { psChartCandidate, PS_REFERENCE_CONFIG } from '../research/kk-ps-study.mjs';
 
-export const DETECTORS_VERSION = 'sf8-detectors-1.0.0';
+export const DETECTORS_VERSION = 'sf8-detectors-1.1.0'; // 1.1.0 (Owner 29.11.2026): Weinstein mit Gruppenregel WEIN-SF-GROUP
 /**
  * KK-SF-BO-MOMENTUM ist im Vertrag eine RANGFOLGE (gate: false, GC-KK-MOMENTUM-RANK-NOT-GATE). Owner-Entscheidung O-6
  * (26.10.2026): ein bestes 1/3/6-Monats-Perzentil >= 98 im Forschungsuniversum darf als GETRENNTE, ausdrücklich
@@ -165,6 +165,10 @@ function detectWeinstein(kind) {
     const bars = weekEnds ? withNextSession(sec.bars, ctx.nextSession) : sec.bars;
     const rec = screen({ ...sec, bars }, { bench: ctx.benchWeekly ?? null })[0];
     if (!rec) return NONE(strategyId, 'NO_BREAKOUT_IN_LAST_COMPLETE_WEEK');
+    // WEIN-SF-GROUP (Owner 29.11.2026, Quelle: „kein Kauf in einer negativen Gruppe“): gesperrt nur, wenn die Gruppenlage
+    // bekannt ist und die Gruppe nicht über ihrer steigenden 30-Wochen-Linie liegt; unbekannt ist nicht negativ
+    const gt = ctx.groupTrend ?? null, groupKnown = !!gt && gt.label !== 'INSUFFICIENT_HISTORY';
+    if (groupKnown && gt.label !== 'ABOVE_RISING_MA30W') return NONE(strategyId, 'WEIN_GROUP_NOT_ABOVE_RISING_MA30W', { groupLabel: gt.label });
     const ev = Object.fromEntries(rec.machineScreenEvidence.map((e) => [e.ruleId, e.value])), close = sec.bars[i].close;
     const ma30w = ev['WEIN-SF-MA-GATE']?.ma30w ?? null, rs = ev['WEIN-SF-RS'], vol = ev['WEIN-SF-VOLUME'], mkt = ev['WEIN-SF-MARKET'];
     return {
@@ -173,7 +177,7 @@ function detectWeinstein(kind) {
       setupRules: [{ ruleId: 'WEIN-SF-MA-GATE', met: true }, { ruleId: 'WEIN-SF-ORDER', met: true }, { ruleId: kind === 'INVESTOR' ? 'WEIN-SF-INV-BREAKOUT' : 'WEIN-SF-TR-CONT', met: true }],
       ambiguousReadings: [],
       levels: { resistance: r4(rec.buyStop.resistance), trigger: r4(rec.buyStop.level), stopReference: r4(rec.proposedStop.level), ma30w: r4(ma30w), breakoutWeek: rec.asOfWeek, breakoutDay: rec.asOf },
-      features: { breakoutWeek: rec.asOfWeek, breakoutDay: rec.asOf, ma30w: r4(ma30w), closeVsMa30w: r4(pct(close, ma30w)), ma30wSlope4w: r4(ev['WEIN-SF-STAGE']?.maSlope4w ?? null), baseWeeks: ev['WEIN-SF-STAGE']?.baseOrConsolidationWeeks ?? null, proposedStopRiskPct: r4(rec.proposedStop.riskPct), riskGuide15pct: rec.proposedStop.riskGuide15pct, rsNormalised: r4(rs?.normalisedLevel ?? null), rsImproving: rs?.improving ?? null, volumeConfirmedAny: vol?.anyAlternative ?? null, overheadDistance: r4(ev['WEIN-SF-OVERHEAD']?.distancePct ?? null), spyAboveMa30w: mkt?.spyAboveMa30w ?? null, groupStage: 'DATA_BLOCKED', marketBreadth: 'DATA_BLOCKED' },
+      features: { breakoutWeek: rec.asOfWeek, breakoutDay: rec.asOf, ma30w: r4(ma30w), closeVsMa30w: r4(pct(close, ma30w)), ma30wSlope4w: r4(ev['WEIN-SF-STAGE']?.maSlope4w ?? null), baseWeeks: ev['WEIN-SF-STAGE']?.baseOrConsolidationWeeks ?? null, proposedStopRiskPct: r4(rec.proposedStop.riskPct), riskGuide15pct: rec.proposedStop.riskGuide15pct, rsNormalised: r4(rs?.normalisedLevel ?? null), rsImproving: rs?.improving ?? null, volumeConfirmedAny: vol?.anyAlternative ?? null, overheadDistance: r4(ev['WEIN-SF-OVERHEAD']?.distancePct ?? null), spyAboveMa30w: mkt?.spyAboveMa30w ?? null, groupStage: groupKnown ? gt.label : 'DATA_BLOCKED', marketBreadth: 'DATA_BLOCKED' },
       pivot: { level: r4(rec.buyStop.level), kind: 'WEEKLY_RESISTANCE_PLUS_TICK (WEIN-SF-ORDER)', distance: r4(pct(close, rec.buyStop.level)) },
       plan: null, planBlockers: ['STRATEGY_CEILING_CHART_CANDIDATE'],
     };
