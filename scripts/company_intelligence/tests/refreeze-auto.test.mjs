@@ -99,6 +99,7 @@ test('veraltete Daten: Refresh aelter als 12 h oder Health nicht HEALTHY -> BLOC
  for(const [age,expected] of [[13*H,['refresh-fresh','health']],[10*H,['health']]]){
   const w=await world({refreshAge:age});try{
    const v=await w.preflight();
+   assert.equal(v.source,'legacy','Quelle legacy urteilt weiter ueber den Stempel (Steuerung 28.11.2026)');
    assert.equal(v.decision,'BLOCKED');assert.deepEqual(failedIds(v),expected);
    assert.equal(v.urgent,false);assert.ok(annotations(v).every(a=>a.startsWith('::warning::')));
    assert.equal(w.d.puts.length,0);
