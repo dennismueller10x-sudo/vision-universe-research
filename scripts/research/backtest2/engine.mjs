@@ -20,7 +20,21 @@ const PC = require('../../../quant/engines/portfolio-construction.cjs');
 export const ENGINE_VERSION = 'backtest2-engine-1.0.0';
 export const FEE_BPS = 1, SLIPPAGE_BPS = 5, RISK_PER_POSITION = 0.01, STALE_SESSIONS = 5, INITIAL = 100000;
 
-export const sideBps = (adv) => FEE_BPS + SLIPPAGE_BPS + PC.halfSpreadBps({ dollarVolume: adv > 0 ? adv : undefined }).bps;
+/* Grundkosten je Seite (Gebuehr + Slippage) ohne Spread. Standard 1 + 5 bp wie bisher (fruehere Laeufe bleiben reproduzierbar);
+   der Forschungsplan vom 29.11.2026 (D9) rechnet mit 15 bp (Basis) und 30 bp (Stress). Einstellbar je Lauf ueber
+   VU_BT2_COST_BPS (ganze Zahl 0-100) oder setCostBase(); der halbe Spread nach Umsatz kommt immer dazu. */
+const envCost = process.env.VU_BT2_COST_BPS;
+let COST_BASE = FEE_BPS + SLIPPAGE_BPS;
+if (envCost !== undefined && envCost !== '') {
+  if (!/^\d{1,3}$/.test(envCost) || +envCost > 100) throw new Error('VU_BT2_COST_BPS muss eine ganze Zahl 0-100 sein');
+  COST_BASE = +envCost;
+}
+export function setCostBase(bps) {
+  if (!Number.isInteger(bps) || bps < 0 || bps > 100) throw new Error('Grundkosten 0-100 bp je Seite');
+  COST_BASE = bps;
+}
+export const costBase = () => COST_BASE;
+export const sideBps = (adv) => COST_BASE + PC.halfSpreadBps({ dollarVolume: adv > 0 ? adv : undefined }).bps;
 
 /**
  * p: { positions, sizing: 'EQUAL'|'RISK', cap, exit: {kind:'TRAIL',pct}|{kind:'SMA',n}|{kind:'HOLD',days}|{kind:'CHANNEL',n},
