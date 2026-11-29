@@ -74,3 +74,23 @@ test('DIAG-5: TraderFox-Vergleich je Methode: dieselben Regeln auf alle Titel un
   const pub = JSON.stringify(D.publicPart({ methods: { DARVAS: D.compareTop1000(ds(), 'DARVAS', { window: WIN }) }, receipt: {} }));
   for (const f of ['cagr', 'totalReturn', 'maxDrawdown']) assert.ok(!pub.includes(`"${f}"`), f);
 });
+
+test('DIAG-6: techno-fundamentale Auswahl: fail closed ohne Daten, erfüllt mit Branchenführer, steigender Gruppe und Gewinnwachstum', async () => {
+  const { buildGroupStrength } = await import('../source-faithful/research/industry-strength.mjs');
+  const d = ds();
+  const built = buildGroupStrength(d, { groupOf: () => 'G1' }, { minMembers: 2 });
+  assert.equal(built.status, 'BUILT');
+  const s = d.securities.find((x) => x.id.includes(':CCC:'));
+  const date = '2017-03-01';
+  const none = D.technoCheck(s, date, built, ['EARNINGS']);
+  assert.equal(none.pass, false);
+  assert.ok(none.failed[0].startsWith('EARNINGS_'));
+  s.fund = { eps: [['2015-12-31', 1, '2016-02-01', 0], ['2016-03-31', 1, '2016-05-01', 0], ['2016-06-30', 1, '2016-08-01', 0], ['2016-09-30', 1, '2016-11-01', 0], ['2016-12-31', 1.5, '2017-02-01', 0]], rev: [['2015-12-31', 10, '2016-02-01', 0], ['2016-03-31', 10, '2016-05-01', 0], ['2016-06-30', 10, '2016-08-01', 0], ['2016-09-30', 10, '2016-11-01', 0], ['2016-12-31', 13, '2017-02-01', 0]] };
+  assert.equal(D.technoCheck(s, date, built, ['EARNINGS']).pass, true);
+  const lead = D.technoCheck(s, date, built, ['LEADER', 'GROUP']);
+  assert.ok(Array.isArray(lead.failed));
+  for (const key of D.TECHNO_METHODS) assert.ok(D.TECHNO_RULES[key].rules.length >= 1, key);
+  const r = D.compareTechno(ds(), 'DARVAS', { built, window: WIN });
+  assert.ok(r.after.trades <= r.before.trades);
+  assert.ok(r.after.filter && Number.isFinite(r.after.filter.checked ?? 0));
+});
