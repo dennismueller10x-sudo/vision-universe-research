@@ -290,8 +290,10 @@
     function story(V) {
       var td = V.td, rows = V.rows, p = td.primary, W0 = words(), c = td.close, y0 = new Date(V.S[0].t).getUTCFullYear(), out = [];
       var done = p.waves.filter(function (w) { return !w.dev; });
-      var kind = p.kind === "IMPULSE" ? (p.dir === "UP" ? "einen Aufwärtsimpuls in fünf großen Wellen" : "einen Abwärtsimpuls in fünf großen Wellen") : "eine große Korrektur in drei Wellen A, B, C";
-      out.push({ r: "all", f: "big,price", s: "Seit " + y0 + " zählt die Methode " + kind + ". Die Kreise markieren die Wendepunkte." });
+      var lab = done.map(function (w) { return w.l; }), cur0 = String(p.cur);
+      var lauf = lab.length ? " Gelaufen " + (lab.length === 1 ? "ist Welle " + lab[0] : "sind die Wellen " + lab[0] + " bis " + lab[lab.length - 1]) + ", jetzt läuft Welle " + cur0 + "." : " Jetzt läuft Welle " + cur0 + ".";
+      var kind = (p.kind === "IMPULSE" ? (p.dir === "UP" ? "einen großen Aufwärtsimpuls (fünf Wellen)" : "einen großen Abwärtsimpuls (fünf Wellen)") : "eine große Korrektur (Wellen A, B, C)") + "." + lauf;
+      out.push({ r: "all", f: "big,price", s: "Seit " + y0 + " zählt die Methode " + kind });
       var best = done.slice().sort(function (u, v) { return Math.abs(Math.log(v.tp / v.fp)) - Math.abs(Math.log(u.tp / u.fp)); })[0];
       if (best) out.push({ r: "all", f: "wave:" + best.l + ",price", s: "Welle " + best.l + " war die stärkste: von " + num(best.fp) + " $ auf " + num(best.tp) + " $ (" + pct(best.tp, best.fp) + ")." });
       var e = rows.filter(function (r) { return r.role === "entry"; })[0], t = rows.filter(function (r) { return r.role === "target"; })[0];
@@ -330,8 +332,10 @@
         (farOf(V) && !V.tm && st.story < 0 ? '<div class="st-farseg" role="group" aria-label="Zeithorizont" style="top:' + ((W < 560 ? 162 : 150) - 2) + 'px"><button type="button" data-far="0" aria-pressed="' + !(st.farK > 0) + '">Nächste Ziele</button><button type="button" data-far="1" aria-pressed="' + (st.farK > 0) + '">Fernziel ' + num(farOf(V).lo) + "–" + num(farOf(V).hi) + " $</button></div>" : "") +
         /* Story oben sichtbar (Owner 29.11.2026: der Knopf unten lag auf dem Handy unter dem Bildrand) */
         (!V.tm && st.story < 0 ? '<button type="button" class="st-play st-play-top" style="top:' + ((W < 560 ? 162 : 150) - 2 + (farOf(V) ? 44 : 0)) + 'px">▶ Story: die Wellen erklärt</button>' : "") +
-        (on ? '<div class="st-story" role="button" tabindex="0" aria-label="Weiter"><div class="st-bars">' + stories.map(function (_, i) { return '<i class="' + (i < st.story ? "done" : i === st.story ? "on" : "") + '"><b></b></i>'; }).join("") +
-          '</div><p class="st-cap">' + esc(on.s) + '</p><p class="st-tap">Tippen für weiter · <button type="button" class="st-x">Beenden</button></p></div>'
+        (on ? '<div class="st-story' + (st.paused ? " st-paused" : "") + '" role="region" aria-label="Story"><div class="st-bars">' + stories.map(function (_, i) { return '<i data-i="' + i + '" role="button" tabindex="0" aria-label="Schritt ' + (i + 1) + '" class="' + (i < st.story ? "done" : i === st.story ? "on" : "") + '"><b></b></i>'; }).join("") +
+          '</div><div class="st-sctl"><button type="button" class="st-sb" data-s="prev" aria-label="Schritt zurück"' + (st.story === 0 ? " disabled" : "") + '>‹ Zurück</button>' +
+          '<button type="button" class="st-sb" data-s="pause" aria-label="' + (st.paused ? "Weiter abspielen" : "Anhalten") + '">' + (st.paused ? "▶" : "❚❚") + '</button>' +
+          '<button type="button" class="st-sb" data-s="next" aria-label="Nächster Schritt">' + (st.story === stories.length - 1 ? "Fertig" : "Weiter ›") + '</button><button type="button" class="st-x">Beenden</button></div><p class="st-cap">' + esc(on.s) + '</p></div>'
           : '<div class="st-ctl"><div class="st-seg" role="group" aria-label="Zeitraum">' + seg.map(function (s) { return '<button type="button" data-r="' + s[0] + '" aria-pressed="' + (st.range === s[0]) + '">' + s[1] + "</button>"; }).join("") +
           '</div>' + (SN ? '<button type="button" class="st-tmb" aria-label="Zeitreise">⟲</button>' : "") + '<button type="button" class="st-play">▶ Erklären</button></div>') + "</div>" + facts(V, hasAlt);
       if (V.tm) root.innerHTML = '<div class="st" style="height:' + H + 'px">' + head(V) + '<div class="st-svgbox"></div><div class="st-bub" hidden></div>' +
@@ -344,10 +348,19 @@
       var run = root.querySelector(".st-run"); if (run) run.addEventListener("click", function () { if (runT) halt(); else { if (st.tm >= SN.snaps.length - 1) snap(0); runT = setInterval(function () { if (st.tm >= SN.snaps.length - 1) halt(); else snap(st.tm + 1); }, 1150); run.textContent = "❚❚"; } });
       var ex = root.querySelector(".st-exit"); if (ex) ex.addEventListener("click", function () { halt(); st.tm = null; st.t0 = null; st.reveal = false; st.intro = true; stage = null; paint(); });
       root.querySelectorAll(".st-seg button").forEach(function (bt) { bt.addEventListener("click", function () { root.querySelectorAll(".st-seg button").forEach(function (o) { o.setAttribute("aria-pressed", String(o === bt)); }); setRange(bt.getAttribute("data-r"), view()); }); });
-      root.querySelectorAll(".st-play:not(.st-exit)").forEach(function (pl) { pl.addEventListener("click", function () { go(0); }); });
+      root.querySelectorAll(".st-play:not(.st-exit)").forEach(function (pl) { pl.addEventListener("click", function () { st.paused = false; go(0); }); });
       var sb = root.querySelector(".st-story"); if (sb) {
-        sb.addEventListener("click", function (ev) { if (ev.target.classList.contains("st-x")) { stop(); return; } go(st.story + 1); });
-        sb.addEventListener("keydown", function (ev) { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); go(st.story + 1); } if (ev.key === "Escape") stop(); });
+        /* Manuell: Balken springen zu einem Schritt und halten an, ‹ › blättern, ❚❚/▶ hält an oder spielt weiter (Owner 29.11.2026) */
+        sb.addEventListener("click", function (ev) {
+          var t = ev.target.closest("[data-i],[data-s],.st-x"); if (!t) return;
+          if (t.classList.contains("st-x")) { stop(); return; }
+          var i = t.getAttribute("data-i"), sp = t.getAttribute("data-s");
+          if (i != null) { st.paused = true; go(Number(i)); }
+          else if (sp === "prev") { st.paused = true; go(Math.max(0, st.story - 1)); }
+          else if (sp === "next") go(st.story + 1);
+          else if (sp === "pause") { st.paused = !st.paused; go(st.story); }
+        });
+        sb.addEventListener("keydown", function (ev) { if (ev.key === "ArrowRight") go(st.story + 1); if (ev.key === "ArrowLeft") { st.paused = true; go(Math.max(0, st.story - 1)); } if (ev.key === "Escape") stop(); if ((ev.key === "Enter" || ev.key === " ") && ev.target.getAttribute("data-i") != null) { ev.preventDefault(); st.paused = true; go(Number(ev.target.getAttribute("data-i"))); } });
       }
       root.querySelectorAll(".st-which button").forEach(function (bt) { bt.addEventListener("click", function () { st.which = bt.getAttribute("data-w"); st.intro = true; paint(); }); });
       /* Gesten: ein Finger = Lupe (Datum, Kurs, Welle), zwei Finger = Zoom, Doppeltipp = hinein bzw. zurück, Mausrad = Zoom */
@@ -399,9 +412,9 @@
       if (i >= stories.length) { stop(); return; }
       st.story = i; var s = stories[i]; st.focus = s.f.split(","); st.farK = s.far ? 1 : 0;
       stage = null; setRange(s.r, V);
-      timer = setTimeout(function () { go(st.story + 1); }, 5200);
+      if (!st.paused) timer = setTimeout(function () { go(st.story + 1); }, 5200);
     }
-    function stop() { clearTimeout(timer); st.story = -1; st.focus = null; st.farK = 0; stage = null; setRange("all", view()); }
+    function stop() { clearTimeout(timer); st.paused = false; st.story = -1; st.focus = null; st.farK = 0; stage = null; setRange("all", view()); }
     var drag = false;
     function inOv(ev) { if (!geo || st.story >= 0) return false; var r = svgBox.getBoundingClientRect(), my = ev.clientY - r.top; return my >= geo.oy0 - 6 && my <= geo.oy0 + geo.OV + 6; }
     /* Übersicht ziehen: der Finger setzt den Beginn des Ausschnitts (rechts bleibt immer heute) */
@@ -503,8 +516,6 @@
         '<p class="st-note">Zählung von oben auf Wochen- und Monatsschlusskursen nach Frost &amp; Prechter, Elliott Wave Principle. Zonen ohne Zeitangabe, keine Wahrscheinlichkeit. Analyse nach einer Methode, keine Anlageberatung.</p>';
     }
     paint();
-    /* Beim ersten Besuch auf diesem Gerät spielt die Story einmal von selbst (Owner 29.11.2026); danach nur über den Knopf */
-    try { if (!opt.noAutoStory && global.localStorage && !global.localStorage.getItem("vu-elliott-story-seen")) { global.localStorage.setItem("vu-elliott-story-seen", "1"); setTimeout(function () { if (root.isConnected && st.story < 0 && st.tm == null) go(0); }, 1400); } } catch (e) {}
     var rt = null; global.addEventListener("resize", function () { clearTimeout(rt); rt = setTimeout(function () { if (root.isConnected) { stage = null; paint(); } }, 180); });
     return root;
   }

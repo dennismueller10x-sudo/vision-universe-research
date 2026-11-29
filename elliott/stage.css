@@ -248,3 +248,16 @@
 
 /* Story-Knopf oben (Owner 29.11.2026) */
 .st-play-top{position:absolute;left:16px;z-index:3;margin:0;padding:8px 14px;font-size:13px;box-shadow:0 0 0 4px rgba(212,255,58,.18)}
+.st-story{cursor:default}
+.st-bars i{cursor:pointer;height:6px;padding:4px 0;background-clip:content-box}
+.st-paused .st-bars i.on b{animation:none;width:100%}
+.st-sctl{display:flex;align-items:center;gap:8px;margin-top:12px}
+.st-sb{all:unset;cursor:pointer;padding:8px 12px;border-radius:999px;background:#1d1d1d;color:#fff;font-size:13px;font-weight:800}
+.st-sb[disabled]{opacity:.35;cursor:default}
+.st-sb[data-s="next"]{background:var(--st-lime);color:#000}
+.st-sctl .st-x{margin-left:auto;font-size:13px}
+.st-sb:focus-visible,.st-bars i:focus-visible{outline:2px solid var(--st-lime);outline-offset:2px}
+:root[data-theme=light] .st-sb{background:#ececec;color:#000}
+:root[data-theme=light] .st-sb[data-s="next"]{background:#000;color:#fff}
+.st-sctl{margin:0 0 10px}
+.st-story .st-cap{font-size:18px}
