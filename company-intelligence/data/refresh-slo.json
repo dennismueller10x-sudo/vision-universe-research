@@ -1,13 +1,13 @@
 {
  "schema": 1,
- "asOf": "2026-11-29T12:57:32.352Z",
- "reportAsOf": "2026-11-29T09:26:17Z",
+ "asOf": "2026-11-29T16:58:25.120Z",
+ "reportAsOf": "2026-11-29T15:25:00Z",
  "status": "WARNING",
  "refreshBasis": "BACKLOG_RATIO_FULL_SCOPE",
  "refreshSLO": "WARNING",
  "backlogSLO": "WARNING",
  "backlogRatio": 0.246,
- "dueOverSevenDays": 1304,
+ "dueOverSevenDays": 1303,
  "eligibleSources": 5296,
  "blockedByOperator": null,
  "buildSLO": "HEALTHY",
@@ -15,28 +15,30 @@
  "freezeSLO": "HEALTHY",
  "rollbackFreeze": {
   "state": "VALID",
-  "hoursToExpiry": 158.5,
+  "hoursToExpiry": 154.4,
   "expiresAt": "2026-12-06T03:24:28.000Z"
  },
  "statusDrivers": [
   "refreshSLO"
  ],
  "blockedByOperatorSLO": null,
- "pythonRuntimeSeconds": 1098.808,
+ "blockedByOperatorState": "NOT_MEASURED",
+ "blockedByOperatorAsOf": null,
+ "pythonRuntimeSeconds": 1101.517,
  "runtimeSLO": "HEALTHY",
  "newsLaneSLO": "HEALTHY",
  "secLaneSLO": "HEALTHY",
  "robotsRun": {
-  "failed": 3,
-  "checked": 129,
-  "share": 0.0233,
+  "failed": 37,
+  "checked": 142,
+  "share": 0.2606,
   "basis": "ROBOTS_TEMPORARY_FAILURE_OF_CHECKED_SOURCES_IN_RUN"
  },
  "robotsRolling3": {
   "runs": 3,
-  "failed": 29,
-  "checked": 393,
-  "share": 0.0738,
+  "failed": 64,
+  "checked": 402,
+  "share": 0.1592,
   "slo": "HEALTHY"
  },
  "history": [
@@ -96,6 +98,18 @@
    "robotsFailed": 3,
    "robotsChecked": 129,
    "robotsShare": 0.0233
+  },
+  {
+   "asOf": "2026-11-29T15:25:00Z",
+   "status": "WARNING",
+   "backlogRatio": 0.246,
+   "dueOverSevenDays": 1303,
+   "eligibleSources": 5296,
+   "blockedByOperatorShare": null,
+   "blockedByOperatorSources": null,
+   "robotsFailed": 37,
+   "robotsChecked": 142,
+   "robotsShare": 0.2606
   }
  ],
  "privateOperationalRowsIncluded": false,
