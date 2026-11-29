@@ -24,6 +24,37 @@ if git diff --cached --quiet; then
 fi
 
 git commit -m "$nachricht"
+basis="$(git rev-parse HEAD~1)"
+
+# NEUBAU NACH DEM REBASE (Steuerung 28.11.2026, Vertrag RB in core/tests/rebase-regenerate.test.mjs).
+# Lauf 46115731784 (SEC-Tageslauf, 28.11.) startete 06:15 auf dem alten Produktuniversum, baute die Universums-
+# Indizes und Abdeckungs-Aggregate daraus und schob sie um 06:29 - ueber die Umfangsfolgen des Eignungslaufs von
+# 06:25 (6.001 statt 5.996). "Laufergebnis gewinnt" ist fuer abgeleitete Dateien falsch, wenn sich ihre Eingaben
+# auf dem Zweig geaendert haben. Wie in push-with-retry.sh nennt der Aufrufer deshalb
+#   PUSH_REGENERATE_PATHS="quant/data/universe/ quant/data/fundamentals/"
+#   PUSH_REGENERATE="<die Erzeuger der Umfangsfolge>"
+# Hat sich der Zweig seit dem Checkout bewegt, laufen nach dem Rebase die Erzeuger auf dem zusammengefuehrten Baum,
+# und ihr Ergebnis geht in den eigenen Commit. Eigene Messungen (z. B. die Emittenten-Scherben) bleiben, denn die
+# Erzeuger leiten nur aus ihnen ab. Scheitert der Neubau, wird NICHTS geschoben.
+read -r -a NEU_ERZEUGBAR <<< "${PUSH_REGENERATE_PATHS:-}"
+NEUBAU="${PUSH_REGENERATE:-}"
+if [ "${#NEU_ERZEUGBAR[@]}" -gt 0 ] && [ -z "$NEUBAU" ]; then
+  echo "::error::PUSH_REGENERATE_PATHS ohne PUSH_REGENERATE: kein Erzeuger fuer den Neubau genannt."
+  exit 1
+fi
+neu_erzeugen() {
+  [ -n "$NEUBAU" ] || return 0
+  if [ "$(git rev-parse HEAD~1)" = "$basis" ]; then return 0; fi
+  echo "Zweig hat sich bewegt - Neubau der abgeleiteten Pfade (${NEU_ERZEUGBAR[*]}): $NEUBAU"
+  if ! bash -c "$NEUBAU"; then
+    echo "::error::Neubau gescheitert - das Ergebnis dieses Laufs wird NICHT geschoben."
+    return 1
+  fi
+  git add -A -- "${NEU_ERZEUGBAR[@]}"
+  if git diff --cached --quiet; then echo "Neubau ergibt denselben Stand."; else git commit -q --amend --no-edit; echo "Neubau in den eigenen Commit uebernommen."; fi
+  basis="$(git rev-parse HEAD~1)"
+  return 0
+}
 
 # Vier Versuche, und DANACH ein Fehler.
 #
@@ -69,6 +100,7 @@ for i in 1 2 3 4; do
     echo "::error::Rebase nicht aufloesbar. Das Ergebnis dieses Laufs ist NICHT im Zweig."
     exit 1
   fi
+  if ! neu_erzeugen; then exit 1; fi
   if git push origin "HEAD:${GITHUB_REF_NAME}"; then
     echo "Gepusht nach ${GITHUB_REF_NAME}."
     exit 0
