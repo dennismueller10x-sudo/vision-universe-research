@@ -42,7 +42,9 @@ const CODE = /\.(m?js|cjs|py)$/;
 const LITERAL = /['"`]((?:\/|(?:\.{1,2}\/)+)?[A-Za-z0-9_@][A-Za-z0-9_@.\/-]*\.(?:m?js|cjs|json|py|ya?ml|html|css|sh))['"`]/g;
 const IMPORT = /(?:\bfrom\s*|\bimport\s*\(?\s*|\brequire\s*\(\s*)['"`]([^'"`]+)['"`]/g;
 /** Erzeugte Daten: Datenlaeufe schreiben sie direkt nach main und sollen keine Produkt-CI ausloesen. */
-const GENERATED = [/(^|\/)data\//, /^discover\/logos\//, /^landing\//, /^docs\//, /^status\/data-quality\.json$/, /\/fixtures\//, /^\.github\//];
+/* scripts/supertrader/source-faithful/ darf ausserhalb seiner selbst nirgends stehen (SF2-LEGACY-ISOLATION prueft ci.yml, quant-ci.yml und die Registry
+   auf diesen Pfad); Bezuege dorthin sind kein Fall fuer Filtereintraege. */
+const GENERATED = [/^scripts\/supertrader\/source-faithful\//, /(^|\/)data\//, /^discover\/logos\//, /^landing\//, /^docs\//, /^status\/data-quality\.json$/, /\/fixtures\//, /^\.github\//];
 
 export function trackedFiles(root = ROOT) {
   return new Set(execFileSync("git", ["ls-files", "-z"], { cwd: root, encoding: "utf8", maxBuffer: 256 * 1024 * 1024 }).split("\0").filter(Boolean));
