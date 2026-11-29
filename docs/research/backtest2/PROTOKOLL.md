@@ -545,6 +545,29 @@ Forschung, nicht zertifiziert.
   zeitweise draußen bleibt, schneidet diese ab. 20 % sind in der Rückrechnung nur mit Hebel oder starker Konzentration zu
   haben, also mit Verlustphasen von 40 bis 50 %.
 
+## 4o. Gesamtstand Stufe 4 bis 12 (29.11.2026) – Kurzfassung für andere Sitzungen
+
+Alle Zahlen: 2014 bis 09/2026, nach Kosten, größte 1.000 US-Aktien (Rang nach Umsatz), delistete Titel enthalten, SPY 14,1 %
+p. a. (QQQ 19,4 %, RSP 10,9 %). Forschung, nicht zertifiziert; nichts davon ist öffentlich.
+
+| Frage | Befund | Stufe |
+|---|---|---|
+| Bringen Trader-Muster allein einen Vorsprung? | Nein. Als Monatsdepot 2,5 % bis 18,1 %; je Ereignis nach 12 Monaten Median −1,7 bis +1,4 Pp, Trefferanteil 47 bis 53 %. | 4, 5, 6, 11 |
+| Bringen Muster + Faktoren mehr? | Ja, durchweg (Turtle 12,1 → 16,6 %, Pocket Pivot 12,2 → 16,0 %, Weinstein 10,9 → 14,5 %); je Ereignis +3 bis +5 Pp nach 12 Monaten, t unter 1,5, seit 2020 schwächer. | 5, 6, 11 |
+| Welcher Faktor trägt? | Rückkäufe im Rang (Momentum + Bruttogewinn/Bilanz + Rückkäufe): einziger Hebel, der über 216 Depots in beiden Hälften hält. | 7, 8, 10 |
+| Hält das monatlich zurückgestellte Depot die Ausreißerprobe? | Nein. Marktführer 18,4 % → gekappt 10,7 %; Rückkauf-Depot 22,1 % → 15,8 % (GameStop 01/2021). | 4, 8 |
+| Hilft Laufenlassen (kein Zurückstellen, Verkauf unter 200-Tage-Linie)? | Ja: 18,0 bis 18,8 %, ohne größten Gewinner 14,7 bis 17,6 %, größter Verlust −27,7 bis −34,2 %, p 0,08 bis 0,13. | 9 |
+| Hält eine aus Lernjahren gewählte Regel? | Nein: gewählt 19,8 %, danach 13,7 % (−1,7 Pp zu SPY). | 7, 10 |
+| Helfen weniger Titel? | Im Median nein (10 Titel 11,6 %, 25 Titel 14,7 %); die besten Einzelfälle (26,1 %) sind vorab nicht erkennbar. | 10, 12 |
+| Hilft die Marktphase (SPY über 200-Tage-Linie, Marktbreite)? | Nein: 18,8 → 16,6 % (Kaufsperre) → 11,7 % (alles verkaufen). | 12 |
+| Fressen Verlierer die Rendite? Helfen Stopps? | Nein: Ø Verlust −12 %, Ø Gewinn +49 %, Gewinne rund dreimal so groß. Stopp 8 % kostet 1,4 bis 4,5 Pp; nachlaufend 25 % senkt den größten Verlust auf −24,0 % bei 17,6 %. | 12 |
+| Nebenwerte (Rang 1.001–3.000)? | Schlechter (7,1 bis 13,0 %). | 12 |
+| Wie kommt man über 20 %? | Nur mit mehr Risiko: Hebel 1,5-fach (23,1 bis 23,3 %, größter Verlust −41,7 bis −51,4 %) oder 10 Titel. | 12 |
+| Erkennen Muster Verdoppler? | Kaum: Grundquote 3,1 %, bestes Muster 6,8 % (Gap-Up). | 9 |
+
+Offen: Einstieg am Ereignistag mit Minutendaten (Darvas, Kullamägi); Stufen-Tabelle Quant-Score; Vorwärtstest B, M25, R25, L25
+zählt ab 12/2026 (§4e). Darstellung nach außen erst nach Owner-Freigabe des Konzepts.
+
 ## 5. Ausführung und Veröffentlichung
 
 - Umsetzung: `scripts/research/backtest2/` (Markt, Signale, Depotführung, Suche, Lauf mit Workern). Workflow `research.yml`, Teil
