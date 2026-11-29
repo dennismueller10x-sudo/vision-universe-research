@@ -222,5 +222,5 @@ test("Kette · der Eignungslauf ruft die Regel nach den beendeten Notierungen un
   assert.doesNotMatch(wf.slice(dormant, gate), /\$\{\{ inputs\./, "Eingaben nur ueber env (ADR-005)");
   /* Verbraucher, die einen Abgang nur mit belegtem Grund annehmen, kennen den neuen Grund */
   assert.match(readFileSync(join(ROOT, "scripts/quant/sec/reconciliation.py"), "utf8"), /BELEGTE_ABGANGSGRUENDE = \([^)]*"DORMANT_LISTING:"/);
-  /* Company Intelligence (universe-regression.mjs) lernt den Grund in einem eigenen PR: dessen CI erlaubt keine Aenderung an quant/ im selben PR. */
+  assert.match(readFileSync(join(ROOT, "scripts/company_intelligence/universe-regression.mjs"), "utf8"), /\^DORMANT_LISTING:\(FROZEN_CLOSE\|PENNY_PRICE\)\$/);
 });
