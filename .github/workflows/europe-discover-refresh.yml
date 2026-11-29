@@ -93,12 +93,12 @@ jobs:
     if: >-
       github.repository == 'dennismueller10x-sudo/vision-universe-research' &&
       (((github.event_name == 'workflow_dispatch' && !inputs.zeitplan) && inputs.mode != 'e9-symbol-probe') ||
-       ((github.event_name == 'schedule' || inputs.zeitplan != '') && vars.EUROPE_REFRESH_SCHEDULE_ENABLED == 'true' &&
+       ((inputs.zeitplan != '') && vars.EUROPE_REFRESH_SCHEDULE_ENABLED == 'true' &&
         github.ref == 'refs/heads/main' && github.run_attempt == 1))
     runs-on: ubuntu-latest
     timeout-minutes: 60
     env:
-      SCHEDULED: ${{ (github.event_name == 'schedule' || inputs.zeitplan != '') }}
+      SCHEDULED: ${{ (inputs.zeitplan != '') }}
       MAX_CREDITS: ${{ inputs.max_credits || '600' }}
       DRY_RUN: ${{ inputs.dry_run == true }}
       REPROBE_KNOWN_INVALID: ${{ (github.event_name == 'workflow_dispatch' && !inputs.zeitplan) && inputs.reprobe_known_invalid == true }}

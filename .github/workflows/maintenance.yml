@@ -72,7 +72,6 @@ jobs:
           ACTION: ${{ github.event.action }}
           REF: ${{ github.ref }}
           TEIL: ${{ inputs.teil }}
-          SCHEDULE: ${{ github.event.schedule }}
           WR_NAME: ${{ github.event.workflow_run.name }}
           WR_BRANCH: ${{ github.event.workflow_run.head_branch }}
           # Dateiliste beim push: Compare-API zwischen before und sha (die Commit-Liste des push-Ereignisses traegt in Actions
@@ -151,7 +150,6 @@ jobs:
                       vals = json.loads(os.environ.get("INPUTS") or "{}") or {}
                       fehlt = [n for n in (r.get("required") or []) if str(vals.get(n) if vals.get(n) is not None else "").strip() == ""]
                       if fehlt: raise SystemExit("Pflichteingabe fehlt fuer Teil " + teil + ": " + ", ".join(fehlt))
-              elif ev == "schedule": v = os.environ.get("SCHEDULE") in (r.get("crons") or [])
               elif ev == "push": v = "push" in r and push_ok(r["push"])
               elif ev == "workflow_run" and "workflow_run" in r:
                   w = r["workflow_run"]; b = os.environ.get("WR_BRANCH", "")

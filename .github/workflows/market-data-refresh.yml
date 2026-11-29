@@ -53,7 +53,7 @@ jobs:
     timeout-minutes: 300
     if: >-
       (github.event_name == 'workflow_dispatch' && !inputs.zeitplan) ||
-      (github.event_name == 'schedule' || inputs.zeitplan != '') ||
+      (inputs.zeitplan != '') ||
       contains(github.event.head_commit.message, '[market-data-refresh]')
     steps:
       - uses: actions/checkout@v4

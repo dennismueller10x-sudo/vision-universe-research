@@ -78,7 +78,7 @@ jobs:
     timeout-minutes: 60
     if: >-
       (github.event_name == 'workflow_dispatch' && !inputs.zeitplan) ||
-      (github.event_name == 'schedule' || inputs.zeitplan != '') ||
+      (inputs.zeitplan != '') ||
       contains(github.event.head_commit.message, '[long-series]')
     steps:
       - uses: actions/checkout@v4
@@ -93,7 +93,7 @@ jobs:
         id: plan
         env:
           EVENT: ${{ inputs.zeitplan && 'schedule' || github.event_name }}
-          SCHEDULE: ${{ github.event.schedule || inputs.zeitplan }}
+          SCHEDULE: ${{ inputs.zeitplan }}
           INPUT_MODE: ${{ (github.event_name == 'workflow_dispatch' && !inputs.zeitplan) && inputs.mode || '' }}
           INPUT_ONLY: ${{ (github.event_name == 'workflow_dispatch' && !inputs.zeitplan) && inputs.only || '' }}
         run: |

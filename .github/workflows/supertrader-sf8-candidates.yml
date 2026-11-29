@@ -281,7 +281,7 @@ jobs:
   # ein Probelauf mode=auto auf einem anderen Zweig auch nicht (er scheitert ohnehin im Schritt `mode`).
   alarm:
     needs: candidates
-    if: always() && needs.candidates.result != 'skipped' && (needs.candidates.outputs.auto == 'true' || (github.event_name == 'schedule' || inputs.zeitplan != '') || (inputs.mode == 'auto' && github.ref == 'refs/heads/main'))
+    if: always() && needs.candidates.result != 'skipped' && (needs.candidates.outputs.auto == 'true' || (inputs.zeitplan != '') || (inputs.mode == 'auto' && github.ref == 'refs/heads/main'))
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
