@@ -23,6 +23,10 @@
    Der Vertragstest PG (core/tests/ci-path-gaps.test.mjs) verlangt: keine Luecke ausser den benannten Ausnahmen
    in core/registry/ci-path-exceptions.json (mit Grund).
 
+   Grenzen: Gesucht wird nach Zeichenketten, die auf eine eingecheckte Datei zeigen, und nach relativen Importen.
+   Python-Importe von Modulen (import x, from pkg import y), zur Laufzeit zusammengesetzte Pfade und Bezuege in
+   Dateien ohne Endung js/mjs/cjs/py erkennt die Suche nicht; sie ersetzt keine Pruefung von Hand bei neuen Verzeichnissen.
+
    Aufruf: node scripts/core/ci-path-gaps.mjs [--json] [--product=<id>]
    ========================================================================= */
 import { readFileSync, existsSync } from "node:fs";
