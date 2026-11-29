@@ -412,10 +412,14 @@
   /* Methoden-Ampel (Erzeuger build-backtest-research.cjs#verdict): feste Regel je Methode, Forschung, keine Prognose. */
   var BR_VERDICT = { PROVEN: ["strong", "hat sich bewährt", "✓"], REGIME_DEPENDENT: ["mid", "nur in bestimmten Marktlagen", "◐"], LIMITED: ["none", "eingeschränkt geprüft", "◇"], FAILED: ["weak", "hat versagt", "✗"] };
   function brVerdictOf(x) { var v = x && (typeof x.verdict === "string" ? x.verdict : x.verdict && x.verdict.verdict); return BR_VERDICT[v] ? v : null; }
+  var BR_METHOD_WORD = { CERTIFIED: "Methodisch geprüft", LIMITED: "Eingeschränkt geprüft", WITHHELD: "Zurückgehalten" };
   function brCert(res, k) { var c = res.certification && res.certification.kinds && res.certification.kinds[k]; return c || null; }
   function brCertBadge(res, k) {
     var c = brCert(res, k), U = global.VUUI; if (!c) return "";
-    return U.verdict(c.status === "CERTIFIED" ? "strong" : c.status === "LIMITED" ? "mid" : "weak", c.label || c.status);
+    /* Ein Begriff (Owner 29.11.2026): „zertifiziert“ heißt auf dieser Seite nur der Zertifizierungsstand der Backtest-Art
+       (backtest-certification-v1, „Stand der Zertifizierung“). Der Prüfstand der Methode sagt, WIE gerechnet wurde, nicht
+       dass die Art zertifiziert ist - er heißt deshalb „Methodisch geprüft“, unabhängig vom Label im Artefakt. */
+    return U.verdict(c.status === "CERTIFIED" ? "strong" : c.status === "LIMITED" ? "mid" : "weak", BR_METHOD_WORD[c.status] || c.status);
   }
   /* Pflichtangaben je Backtest-Ansicht (assets/legal-notices.json, Schluessel backtest, required). */
   function brFacts(c) {
