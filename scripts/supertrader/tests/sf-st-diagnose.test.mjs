@@ -118,3 +118,18 @@ test('DIAG-8: der schlanke Gruppentrend liefert dieselbe 30-Wochen-Lage wie grou
     assert.equal(b.maRelation?.label ?? null, a.maRelation?.label ?? null, date);
   }
 });
+
+test('DIAG-9: Engine-Stufe je Verlust-Methode (Auswahl, Marktlage, Größe laut Quelle) und Turtle mit Korrelationsgrenzen', async () => {
+  const { buildGroupStrength } = await import('../source-faithful/research/industry-strength.mjs');
+  const d = ds();
+  d.benchmark = CAL.map((date, i) => ({ date, open: 100 + i * 0.1, high: 100 + i * 0.1, low: 100 + i * 0.1, close: 100 + i * 0.1, volume: 1, splitAdj: 1 }));
+  const built = buildGroupStrength(d, { groupOf: () => 'G1' }, { minMembers: 2 });
+  assert.ok(D.marketDates(d.benchmark, 'SPY_ABOVE_RISING_SMA200').size > 0);
+  for (const key of Object.keys(D.ENGINE_SPECS)) {
+    const r = D.compareEngine(d, key, { built, window: WIN });
+    assert.ok(r.steps.E0_BASE && r.steps.E2_MARKET, key);
+    assert.ok(r.steps.E2_MARKET.trades <= r.steps.E0_BASE.trades, key);
+  }
+  const t = D.compareEngine(d, 'TURTLE_S2', { window: WIN });
+  assert.ok('E1_CORRELATION_LIMITS' in t.steps);
+});
