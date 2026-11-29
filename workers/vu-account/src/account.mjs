@@ -151,15 +151,19 @@ export async function exportData(ctx) {
   const user = await requireUser(ctx);
   const t = user.accessToken;
   const f = {user_id: `eq.${user.id}`};
-  const [profiles, settings, roles, watchlists, items, savedSearches, supertraderFollows, subscriptions, invoices, entitlements] = await Promise.all([
+  const alertsOn = ctx.cfg.alerts?.enabled === true;
+  const [profiles, settings, roles, watchlists, items, savedSearches, supertraderFollows, alertEmailSettings, priceThresholds, subscriptions, invoices, entitlements] = await Promise.all([
     ctx.sb.user.select(t, 'profiles', f), ctx.sb.user.select(t, 'user_settings', f), ctx.sb.user.select(t, 'user_roles', f),
     ctx.sb.user.select(t, 'watchlists', f), ctx.sb.user.select(t, 'watchlist_items', f), ctx.sb.user.select(t, 'saved_searches', f),
     // Nur mit eingeschaltetem Supertrader-Folgen (Tabelle aus der vorbereiteten Migration, supabase/prepared/).
     ctx.cfg.supertraderAlerts?.enabled === true ? ctx.sb.user.select(t, 'supertrader_follows', f) : null,
+    // Nur mit eingeschalteten Alarmen (Tabellen aus supabase/prepared/watchlist_alerts.sql).
+    alertsOn ? ctx.sb.user.select(t, 'alert_email_settings', f) : null, alertsOn ? ctx.sb.user.select(t, 'price_thresholds', f) : null,
     ctx.sb.user.select(t, 'subscriptions', f), ctx.sb.user.select(t, 'invoices', f), ctx.sb.user.rpc(t, 'my_entitlements')]);
   const body = {schemaVersion: 'vu-account-export-1', exportedAt: new Date(ctx.now()).toISOString(),
     account: {id: user.id, email: user.email}, profile: one(profiles), settings: one(settings), roles, watchlists,
-    watchlistItems: items, savedSearches, ...(supertraderFollows ? {supertraderFollows} : {}), subscriptions, invoices, entitlements,
+    watchlistItems: items, savedSearches, ...(supertraderFollows ? {supertraderFollows} : {}),
+    ...(alertsOn ? {alertEmailSettings: (alertEmailSettings || [])[0] || null, priceThresholds: priceThresholds || []} : {}), subscriptions, invoices, entitlements,
     notice: 'Zahlungsdaten (Karte, Konto) speichert Vision Universe nicht; sie liegen beim Zahlungsanbieter.'};
   return json(ctx.request, ctx.cfg, 200, body, {cookies: ctx.outCookies,
     headers: {'Content-Disposition': 'attachment; filename="vision-universe-konto.json"'}});

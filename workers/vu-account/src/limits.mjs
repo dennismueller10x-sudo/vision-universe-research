@@ -21,6 +21,8 @@ export const LIMITS = Object.freeze({
   planIntent: {limit: 30, windowSec: 3600}, // Tarifwahl merken/verwerfen je Konto // Merken/Entfernen je Konto (Lesezeichen in den Produktwelten)
   searches: {limit: 60, windowSec: 60}, // Gespeicherte Suchen anlegen/aendern/entfernen je Konto
   follows: {limit: 60, windowSec: 60}, // Supertrader-Methoden folgen/entfolgen je Konto
+  alerts: {limit: 60, windowSec: 60}, // E-Mail-Alarme und Kursschwellen aendern je Konto
+  alertUnsubscribe: {limit: 30, windowSec: 3600}, // Abmeldelink je IP
 });
 
 export function createLimiter({binding, now = () => Date.now()} = {}) {

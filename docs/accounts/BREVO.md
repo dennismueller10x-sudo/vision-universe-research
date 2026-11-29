@@ -81,3 +81,50 @@ Für Werbung nur Liste 4 verwenden – nie eine Schnittmenge mit A ohne Liste 4.
 
 Lokal: `node scripts/account/dev-server.mjs --newsletter` simuliert Brevo (`POST /__dev/brevo/confirm?email=…`,
 `/__dev/brevo/unsubscribe?email=…`, `/__dev/cron`).
+
+## C Watchlist-Alarme per E-Mail (Sammelmail, ausgeschaltet bis zur Abnahme)
+
+Stand 29.11.2026 (Owner: „Alarme zustellbar machen“). Gebaut, **ausgeschaltet** (`VU_WATCHLIST_ALERTS_ENABLED = "false"` in
+Entwicklung und Produktion); es wurde keine Mail verschickt und keine Migration angewendet. Fachliche Beschreibung:
+[WATCHLIST.md](WATCHLIST.md) §7a. Code: `workers/vu-account/src/alerts.mjs`, Vorlage `src/mail.mjs#alertDigest`,
+Oberfläche `konto/alarme.js`, Migration `supabase/prepared/watchlist_alerts.sql`.
+
+**Trennung von A und B.** Die Sammelmail ist eine transaktionale Benachrichtigung auf ausdrücklichen Wunsch des Kontos,
+kein Newsletter und keine Werbung:
+
+| | A Kontaktverwaltung | B Newsletter | C Watchlist-Alarme |
+|---|---|---|---|
+| Auslöser | jedes bestätigte Konto | Checkbox + Brevo-DOI | Konto schaltet je Alarm-Art „E-Mail“ ein und bestätigt den Wortlaut `vu-alarm-mail-v1` |
+| Nachweis | `billing.brevo_contacts` | `billing.marketing_consents` | `public.alert_email_settings` (Arten, Textfassung, Zeitpunkt; die Datenbank setzt den Zeitpunkt) |
+| Brevo | Kontakt in Listen 11–13 | Kontakt in Liste 4 | **kein Kontakt, keine Liste**; nur `POST /v3/smtp/email` (wie Kündigungsbestätigung), Kennzeichen `vu-watchlist-alerts` |
+| Empfänger | – | bestätigte Newsletter-Adresse | nur die bei der Registrierung bestätigte Kontoadresse (`auth.users.email_confirmed_at`) |
+| Abmeldung | – | Brevo-Link, Einstellungen | signierter Link in jeder Mail (`/alarme/abmelden`, HMAC, auch Ein-Klick `List-Unsubscribe-Post`), Einstellungen |
+
+Eine Newsletter-Einwilligung schaltet keine Alarm-Mail ein und umgekehrt; eine Alarm-Abmeldung berührt Newsletter,
+App-Push und Watchlist nicht. Die Alarm-Mail enthält keine Werbung und keinen Hinweis auf Angebote. Entscheidung
+(dokumentierte Empfehlung): kein zweiter Bestätigungsklick je Alarm-Wunsch, weil nur an die bereits per Bestätigungsmail
+geprüfte Kontoadresse versendet wird und der Wunsch angemeldet im Konto mit Wortlaut gespeichert ist; ob das genügt, ist
+Frage an die Rechtsberatung (unten, Schritt 2).
+
+**Inhalt jeder Mail:** Ereignisse der eigenen Watchlist je Kürzel mit Link `/aktie/#/<TICKER>` und Stichtag, ausgelöste
+Kursschwellen, Pflicht-Hinweis wortgleich aus `assets/legal-notices.json` (`notices.footer.text`), „Forschung, nicht
+zertifiziert“ bei nicht freigegebenen Methoden, Anbieter mit Impressum/Datenschutz/Risikohinweisen, Link zu den
+Einstellungen, Abmeldelink. Wortwahl nach [WORTWAHL.md](../legal/WORTWAHL.md) (Test ALARME-12). Höchstens eine Mail je
+Konto und UTC-Tag, frühestens ab `VU_ALERT_MAIL_HOUR_UTC` (6), höchstens `VU_ALERT_MAIL_DAILY_CAP` (250) Mails je Tag
+(das Tageskontingent des Brevo-Tarifs teilt sich die Sammelmail mit Auth- und Vertragsmails; vor dem Einschalten prüfen).
+Versandnachweis `public.alert_email_log` (Konto, Tag, Stand; keine Adresse, kein Inhalt; 90 Tage). Keine Adressen in Logs.
+
+### Abnahme und Einschalten (Reihenfolge)
+
+| # | Schritt | Wer | Freigabe |
+|---|---|---|---|
+| 1 | Absender prüfen: `konto@visionuniverse.de` in Brevo verifiziert, Domain authentifiziert (SPF, DKIM, DMARC); Tageskontingent des Brevo-Tarifs gegen `VU_ALERT_MAIL_DAILY_CAP` halten | Betrieb | keine (lesend) |
+| 2 | Recht: Datenschutzhinweise um die Alarm-Mail ergänzen (Zweck, Rechtsgrundlage, Brevo als Versender, Speicherdauer des Versandnachweises, Abmeldung) und Wortlaut `vu-alarm-mail-v1` sowie die Mailvorlage bestätigen; Frage, ob der Wunsch im Konto ohne zweiten Bestätigungsklick genügt | Owner + Rechtsberatung | **Owner (Rechtstexte)**: neue Fassung in `src/legal/texts.mjs`, `VU_LEGAL_APPROVED` |
+| 3 | Secret `VU_ALERT_LINK_SECRET` (zufällig, mindestens 32 Zeichen) als Worker-Secret setzen; dazu reicht `account.yml` (Teil `ausrollen`) es wie `FCM_SERVICE_ACCOUNT` durch (Zeile im Einschalt-PR ergänzen) | Owner | **Owner (Secrets)**, `account-production` |
+| 4 | Einschalt-PR: `supabase/prepared/watchlist_alerts.sql` nach `supabase/migrations/<Zeitstempel>_watchlist_alerts.sql` verschieben (nicht destruktiv, läuft über `migrationen` automatisch), `VU_WATCHLIST_ALERTS_ENABLED = "true"`, `ALARME_KONTO = true` in `konto/alarme.js`; dazu die Sätze „Keine E-Mail“ nachziehen (`konto/push-settings.js` `RULES` mit Test, Kommentar in `src/account.mjs`, Rolle der Datenart `watchlistEvents` in `core/registry/domains.json`). Der Vertragstest ALARME-3 lässt keinen Teil allein umschalten | Claude | grüne CI; der Versand an Nutzer setzt Schritt 2 und 3 voraus |
+| 5 | Testversand: ein internes Konto schaltet eine Art und eine Kursschwelle ein; nächste Sammelmail prüfen (Darstellung in zwei Mailprogrammen, Links zur Aktie, Abmeldelink per Klick und Ein-Klick, kein zweiter Versand am selben Tag, `alert_email_log` = `sent`), danach abmelden und prüfen, dass nichts mehr kommt | Betrieb | keine |
+| 6 | Zurückschalten jederzeit: beide Schalter auf aus (eigener PR, ohne Freigabe); die Tabellen dürfen bleiben | Claude | keine |
+
+Brevo-Vorlage: Es gibt **keine** Vorlage in Brevo; Betreff, Text und HTML baut der Worker (`alertDigest`), damit Pflicht-Hinweis
+und Abmeldelink nicht außerhalb des Repositorys geändert werden können.
+
