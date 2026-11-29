@@ -39,7 +39,7 @@ import { summarizeRun, LABEL } from './run-st-hist-top5.mjs';
 import * as S from './st9-v13-delisted-study.mjs';
 import { buildSetupIndex, runMinerviniLifecycle, EQUITY_RESEARCH_PORTFOLIO_POLICY } from './minervini-execution.mjs';
 import { REFERENCE_CONFIG as MIN_REFERENCE_CONFIG } from './minervini-lifecycle.mjs';
-import { GROUP_VARIANTS, buildGroupStrength, groupEvidence } from './industry-strength.mjs';
+import { GROUP_VARIANTS, buildGroupStrength, groupEvidence, maRelation } from './industry-strength.mjs';
 import { industryLeadership } from './context-evidence.mjs';
 import { fundamentalEvidence } from './minervini-components.mjs';
 import { isoWeekKey } from '../../engine/indicators.mjs';
@@ -258,12 +258,22 @@ const LEAD_CACHE = new WeakMap();
 const leadFn = (built) => { if (!built || typeof built !== 'object') return (id, date) => industryLeadership(built, id, date); let f = LEAD_CACHE.get(built); if (!f) { f = cachedLeadership(built); LEAD_CACHE.set(built, f); } return f; };
 
 const GROUP_CACHE = new WeakMap();
-/** groupEvidence je Gruppe und Woche nur einmal (das Ergebnis hängt nur von Gruppe und Woche ab). */
-function groupEvidenceCached(built, group, week) {
-  if (!built || typeof built !== 'object') return groupEvidence(built, group, week);
-  let m = GROUP_CACHE.get(built); if (!m) { m = new Map(); GROUP_CACHE.set(built, m); }
+/**
+ * Nur der Trend aus groupEvidence (gleiche Woche: die letzte Kalenderwoche vor der Entscheidungswoche; gleiche
+ * maRelation), ohne Gruppenbreite und -volumen, die hier nicht gebraucht werden; je Gruppe und Woche einmal.
+ */
+export function groupTrendCached(built, group, week) {
+  if (!built || typeof built !== 'object' || !built.groups) return groupEvidence(built, group, week);
+  let m = GROUP_CACHE.get(built); if (!m) { m = new Map(); GROUP_CACHE.set(built, m); built._weekKeys ??= [...new Set(built.weekOf)].sort(); }
   const k = group + '|' + week; let v = m.get(k);
-  if (!v) { v = groupEvidence(built, group, week); m.set(k, v); }
+  if (!v) {
+    const g = built.groups.get(group);
+    let lo = 0, hi = built._weekKeys.length - 1, prior = null;
+    while (lo <= hi) { const mid = (lo + hi) >> 1; if (built._weekKeys[mid] < week) { prior = built._weekKeys[mid]; lo = mid + 1; } else hi = mid - 1; }
+    const w = g && prior !== null ? g.weeks.findIndex((x) => x.key === prior) : -1;
+    v = !g ? { status: 'UNKNOWN_MEMBERSHIP' } : w < 0 || !fin(g.weeks[w].close) ? { status: 'INSUFFICIENT_HISTORY' } : { status: 'KNOWN', maRelation: maRelation(g.weeks, w) };
+    m.set(k, v);
+  }
   return v;
 }
 const CHECK_CACHE = new WeakMap();
@@ -282,7 +292,7 @@ export function technoCheck(sec, date, built, rules) {
   const lead = rules.includes('LEADER') || rules.includes('GROUP') ? leadFn(built)(sec.id, date) : null;
   if (rules.includes('LEADER') && !(lead?.status === 'EVIDENCE_ONLY' && lead.percentileInGroup >= TECHNO_CONVENTIONS.leaderPercentile)) out.failed.push(lead?.status === 'EVIDENCE_ONLY' ? 'LEADER_NOT_TOP_QUINTILE' : `LEADER_${lead?.status ?? 'NONE'}`);
   if (rules.includes('GROUP')) {
-    const g = lead?.group ? groupEvidenceCached(built, lead.group, isoWeekKey(date)) : null;
+    const g = lead?.group ? groupTrendCached(built, lead.group, isoWeekKey(date)) : null;
     if (!(g?.maRelation?.label === TECHNO_CONVENTIONS.groupLabel)) out.failed.push(g?.maRelation?.label ? `GROUP_${g.maRelation.label}` : `GROUP_${lead?.status ?? 'NONE'}`);
   }
   if (rules.includes('EARNINGS')) {

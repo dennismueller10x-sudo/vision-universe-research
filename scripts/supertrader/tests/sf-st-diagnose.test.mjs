@@ -107,3 +107,14 @@ test('DIAG-7: der zwischengespeicherte Branchenrang rechnet wie industryLeadersh
     if (a.status === 'EVIDENCE_ONLY') { assert.equal(b.rank, a.rank); assert.equal(b.percentileInGroup, a.percentileInGroup); }
   }
 });
+
+test('DIAG-8: der schlanke Gruppentrend liefert dieselbe 30-Wochen-Lage wie groupEvidence', async () => {
+  const { buildGroupStrength, groupEvidence } = await import('../source-faithful/research/industry-strength.mjs');
+  const { isoWeekKey } = await import('../engine/indicators.mjs');
+  const d = ds();
+  const built = buildGroupStrength(d, { groupOf: () => 'G1' }, { minMembers: 2 });
+  for (const date of ['2016-03-01', '2016-11-15', '2017-05-02']) {
+    const a = groupEvidence(built, 'G1', isoWeekKey(date)), b = D.groupTrendCached(built, 'G1', isoWeekKey(date));
+    assert.equal(b.maRelation?.label ?? null, a.maRelation?.label ?? null, date);
+  }
+});
