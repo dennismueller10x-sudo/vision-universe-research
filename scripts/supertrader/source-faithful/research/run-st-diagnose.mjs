@@ -222,10 +222,45 @@ export const TECHNO_RULES = Object.freeze({
 });
 export const TECHNO_CONVENTIONS = Object.freeze({ leaderPercentile: 0.8, groupLabel: 'ABOVE_RISING_MA30W', epsYoyAbove: 0, revenueYoyAbove: 0, groupVariant: 'SIC3-EW-MIN5-400D-WIDE' });
 
+/**
+ * industryLeadership (context-evidence.mjs) mit Zwischenspeicher je Woche (Gruppe je Titel) und je Gruppe und Sitzung
+ * (Rangliste). Gleiche Rechnung wie das Original (252 Sitzungen bis zum Vortag, beide Enden belegt), nur einmal statt je
+ * Signal; Test DIAG-7 prüft die Gleichheit.
+ */
+export function cachedLeadership(built) {
+  if (!built || built.status !== 'BUILT') return (id, date) => industryLeadership(built, id, date);
+  const lookback = 252, idxOf = new Map(built.calendar.map((d, k) => [d, k])), groupMaps = new Map(), ranks = new Map();
+  const groupMapFor = (week) => {
+    let m = groupMaps.get(week); if (m) return m;
+    m = new Map(); const r = built.rosterByWeek.get(week);
+    if (r) for (const g of r.groups.keys()) for (const id of built.rosterIds(g, week) || []) if (!m.has(id)) m.set(id, g);
+    groupMaps.set(week, m); return m;
+  };
+  return (id, date) => {
+    const t = built.calendar.findLastIndex((d) => d < date);
+    if (t < 0) return { status: 'INSUFFICIENT_HISTORY' };
+    const di = idxOf.get(date), week = built.weekOf[di !== undefined ? di : t];
+    const group = groupMapFor(week).get(id);
+    if (!group) return { status: 'UNKNOWN_MEMBERSHIP' };
+    const key = group + '|' + week + '|' + t;
+    let rows = ranks.get(key);
+    if (!rows) {
+      const a = t - lookback;
+      rows = (built.rosterIds(group, week) || []).map((x) => { const c = built.closes.get(x); return [x, c && a >= 0 && c[a] === c[a] && c[t] === c[t] && c[a] > 0 ? c[t] / c[a] - 1 : null]; }).filter(([, v]) => fin(v)).sort((x, y) => y[1] - x[1] || x[0].localeCompare(y[0]));
+      ranks.set(key, rows);
+    }
+    const k = rows.findIndex(([x]) => x === id);
+    if (k < 0) return { status: 'INSUFFICIENT_HISTORY', group };
+    return { status: 'EVIDENCE_ONLY', group, membersRanked: rows.length, rank: k + 1, percentileInGroup: rows.length > 1 ? 1 - k / (rows.length - 1) : 1 };
+  };
+}
+const LEAD_CACHE = new WeakMap();
+const leadFn = (built) => { if (!built || typeof built !== 'object') return (id, date) => industryLeadership(built, id, date); let f = LEAD_CACHE.get(built); if (!f) { f = cachedLeadership(built); LEAD_CACHE.set(built, f); } return f; };
+
 /** Prüft die techno-fundamentalen Regeln für einen Titel an einem Signaltag (nur Wissen bis zum Vortag bzw. Meldedatum). */
 export function technoCheck(sec, date, built, rules) {
   const out = { pass: true, failed: [] };
-  const lead = rules.includes('LEADER') || rules.includes('GROUP') ? industryLeadership(built, sec.id, date) : null;
+  const lead = rules.includes('LEADER') || rules.includes('GROUP') ? leadFn(built)(sec.id, date) : null;
   if (rules.includes('LEADER') && !(lead?.status === 'EVIDENCE_ONLY' && lead.percentileInGroup >= TECHNO_CONVENTIONS.leaderPercentile)) out.failed.push(lead?.status === 'EVIDENCE_ONLY' ? 'LEADER_NOT_TOP_QUINTILE' : `LEADER_${lead?.status ?? 'NONE'}`);
   if (rules.includes('GROUP')) {
     const g = lead?.group ? groupEvidence(built, lead.group, isoWeekKey(date)) : null;

@@ -94,3 +94,16 @@ test('DIAG-6: techno-fundamentale Auswahl: fail closed ohne Daten, erfüllt mit 
   assert.ok(r.after.trades <= r.before.trades);
   assert.ok(r.after.filter && Number.isFinite(r.after.filter.checked ?? 0));
 });
+
+test('DIAG-7: der zwischengespeicherte Branchenrang rechnet wie industryLeadership', async () => {
+  const { buildGroupStrength } = await import('../source-faithful/research/industry-strength.mjs');
+  const { industryLeadership } = await import('../source-faithful/research/context-evidence.mjs');
+  const d = ds();
+  const built = buildGroupStrength(d, { groupOf: () => 'G1' }, { minMembers: 2 });
+  const f = D.cachedLeadership(built);
+  for (const date of ['2016-06-01', '2017-01-03', '2017-06-01']) for (const s of d.securities) {
+    const a = industryLeadership(built, s.id, date), b = f(s.id, date);
+    assert.equal(b.status, a.status === 'UNKNOWN_MEMBERSHIP' ? 'UNKNOWN_MEMBERSHIP' : a.status, `${s.id} ${date}`);
+    if (a.status === 'EVIDENCE_ONLY') { assert.equal(b.rank, a.rank); assert.equal(b.percentileInGroup, a.percentileInGroup); }
+  }
+});
