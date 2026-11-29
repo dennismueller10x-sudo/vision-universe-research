@@ -26,6 +26,8 @@ import crypto from 'node:crypto';
 import { loadUniverse, loadEodSecurities, marketAsOf, createCalendar, loadContinuity, loadWeeklyCloses, inputsSha256, EOD_ADAPTER_VERSION, SOURCES, ROOT } from './eod-adapter.mjs';
 import { assessSecurity, assessStrategyHistory, DQ_CONTRACT_VERSION, STRATEGY_DATA_NEEDS } from './data-quality.mjs';
 import { DETECTORS, DETECTORS_VERSION, commonFeatures, momentumIndex } from './detectors.mjs';
+import { groupTrendIndex } from './group-trend.mjs';
+import { isoWeekKey } from '../../engine/indicators.mjs';
 import { buildCandidate, RECORDS_VERSION, ENGINES } from './records.mjs';
 import { rankStrategy, RANKING_VERSION, SORT_KEYS } from './ranking.mjs';
 import { STRATEGY_CATALOG, CATALOG_VERSION, RULE_LABELS, STAGE_LABELS } from './catalog.mjs';
@@ -68,6 +70,7 @@ export function runPipeline({ securities: input, rejectedInputs = [], asOf, cale
   const evaluable = securities.filter((s) => dqById.get(s.id).status !== 'FAIL');
   // KK-005-Querschnitt nur über bewertbare Titel mit Balken am Stichtag (fail closed: veraltete Titel zählen nicht mit)
   const momentum = momentumIndex(evaluable.filter((s) => dqById.get(s.id).checks.some((c) => c.id === 'LIQUIDITY_RESEARCH_UNIVERSE' && c.status === 'PASS')), asOf);
+  const groupTrend = groupTrendIndex(evaluable, weeklyOf, { decisionWeek: isoWeekKey(nextSession) });
   const views = new Map(STRATEGY_CATALOG.map((c) => [c.strategyId, []])), records = new Map(STRATEGY_CATALOG.map((c) => [c.strategyId, []]));
   const rejected = [], historyShort = {}, detectedCount = {}, readingsOf = new Map();
   for (const s of evaluable) {
@@ -75,7 +78,7 @@ export function runPipeline({ securities: input, rejectedInputs = [], asOf, cale
     for (const c of STRATEGY_CATALOG) {
       const h = assessStrategyHistory(c.strategyId, s.bars);
       if (h.status !== 'PASS') { historyShort[c.strategyId] = (historyShort[c.strategyId] || 0) + 1; continue; }
-      const det = DETECTORS[c.strategyId](s, { dq, weekly, momentum, nextSession, benchWeekly: bench, asOf, listingStart: s.meta?.listingStart ?? null });
+      const det = DETECTORS[c.strategyId](s, { dq, weekly, momentum, nextSession, benchWeekly: bench, asOf, listingStart: s.meta?.listingStart ?? null, groupTrend: groupTrend.get(s.id) ?? null });
       if (!det.detected) continue;
       detectedCount[c.strategyId] = (detectedCount[c.strategyId] || 0) + 1;
       const r = buildCandidate({ det, sec: s, dq, asOf, nextSession, inputsSha256: ish, readiness, ceilings, common, meta: s.meta });

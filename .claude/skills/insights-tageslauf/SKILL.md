@@ -1,14 +1,20 @@
 ---
 name: insights-tageslauf
-description: Schreibt und veröffentlicht die Insights-Tagesartikel von Vision Universe automatisch (zwei Läufe je Werktag: 6 Uhr großer Wert, 12 Uhr Nebenwert oder Zukunftsthema). Nutzen im geplanten Tageslauf oder wenn der Owner "Insights-Artikel für heute" möchte.
+description: Schreibt und veröffentlicht die Insights-Tagesartikel von Vision Universe automatisch (zwei Läufe an jedem Tag, auch am Wochenende: 6 Uhr großer Wert, 12 Uhr Nebenwert oder Zukunftsthema). Nutzen im geplanten Tageslauf oder wenn der Owner "Insights-Artikel für heute" möchte.
 ---
 
 # Insights-Tageslauf
 
-Ziel: an jedem Werktag zwei Artikel unter `/insights/` live, ohne dass der Owner eingreifen muss, in **zwei Läufen**
+Ziel: an jedem Tag zwei Artikel unter `/insights/` live, auch am Wochenende und an Börsenfeiertagen (Owner 29.11.2026), ohne dass der Owner eingreifen muss, in **zwei Läufen**
 (Owner 10.11.2026): der **Frühlauf** (Start 4:47 Uhr, live gegen 6 Uhr) schreibt das „Tagesthema“ über einen großen Wert
 aus der US-Sitzung des Vortags; der **Mittagslauf** (Start 10:47 Uhr, live gegen 12 Uhr, vor der US-Eröffnung) schreibt
 „Nebenwert im Fokus“ oder ein Zukunftsthema. Jeder Lauf schreibt **einen** Artikel; der Auftrag nennt, welcher Lauf es ist.
+
+**Tage ohne US-Sitzung am Vortag** (Samstag, Sonntag, Tag nach einem Börsenfeiertag): Es erscheinen trotzdem beide
+Artikel. Der Frühlauf nimmt das wichtigste Börsen- oder Unternehmensthema seit der letzten Sitzung (Wochenrückblick,
+große Firmennachricht vom Wochenende, Termine der neuen Woche) mit einem großen Wert; der Mittagslauf bevorzugt ein
+Zukunftsthema oder einen Nebenwert mit Nachricht aus der Woche. Kursdaten stammen dann vom letzten Handelstag, und der
+Text sagt das („Schlusskurs vom Freitag“). Kein Abbruch, nur weil die Börse geschlossen war.
 
 **Story statt Tagesmeldung:** Die Artikel werden Stunden später gelesen, und der Kurs kann bis dahin drehen. Deshalb nie
 nur „Aktie X stieg um Y Prozent“: Der Kursausschlag ist der Anlass, das Thema ist die Geschichte dahinter (Geschäft,
@@ -34,7 +40,7 @@ den Stand nennen („Schlusskurs vom …“) und die nächsten Termine. Grundlag
    steigen zweistellig“): dann eine Aktie als Hauptwert mit Datenkasten nehmen und die Branche im Text einordnen. Eine
    Bewegung ohne bekannten Grund darf Thema sein, wenn der Artikel das offen sagt und mit Zahlen, Branche und Daten trägt.
    Nicht nehmen: Aktien „(schon in Insights)“, Pennystocks unter 2 Mrd. $, reine Gesundheits- oder Strafverfahrensthemen
-   über Personen. Es gibt fast jeden Werktag genug Stoff: erst aufgeben, wenn mindestens sechs Kandidaten geprüft sind.
+   über Personen. Es gibt fast jeden Tag genug Stoff: erst aufgeben, wenn mindestens sechs Kandidaten geprüft sind.
 3. **Recherchieren.** Mindestens drei Quellen mit Adresse für den Artikel insgesamt (nicht drei Bestätigungen derselben Ursache) (Unternehmensmitteilung, SEC-Meldung oder
    Investor-Relations-Seite zuerst, dann große Medien). Jede Zahl im Text hat eine Quelle oder stammt aus unseren Daten.
    Widersprüche: Spanne nennen oder weglassen. Was nur eine Quelle meldet, so kennzeichnen („laut …“).
