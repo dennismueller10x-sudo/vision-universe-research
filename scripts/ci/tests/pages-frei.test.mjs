@@ -10,7 +10,7 @@ import { spawnSync } from "node:child_process";
 const SCRIPT = join(dirname(fileURLToPath(import.meta.url)), "..", "pages-frei.sh");
 
 /** antworten: Liste je Aufruf: {runs:[...]} (Erfolg) oder {fehler:true} oder {roh:"..."}; der letzte Eintrag gilt weiter. */
-function lauf(antworten, max = 0, { dow = "6", hm = "1200", pr = null, dateien = null } = {}) {
+function lauf(antworten, max = 0, { dow = "6", hm = "1200", pr = null, dateien = null, mainNeu = [], basisFehler = null } = {}) {
   const dir = mkdtempSync(join(tmpdir(), "vu-pf-"));
   try {
     const plan = join(dir, "plan.json"), log = join(dir, "calls.log"), sleeps = join(dir, "sleeps.log");
@@ -19,11 +19,16 @@ function lauf(antworten, max = 0, { dow = "6", hm = "1200", pr = null, dateien =
 const fs=require("fs");const a=process.argv.slice(2);
 fs.appendFileSync(${JSON.stringify(log)},a.join(" ")+"\\n");
 if(a.join(" ").includes("/files")){const f=JSON.parse(fs.readFileSync(${JSON.stringify(plan)}.replace("plan.json","dateien.json")));if(f===null){process.stderr.write("gh: HTTP 500\\n");process.exit(1);}process.stdout.write(f.join("\\n")+(f.length?"\\n":""));process.exit(0);}
+const cmd=a.join(" ");const dir=${JSON.stringify(plan)}.replace("plan.json","");const bf=JSON.parse(fs.readFileSync(dir+"basis.json"));
+if(/\\/pulls\\/\\d+ /.test(cmd+" ")&&!cmd.includes("/files")){if(bf.fehler==="kopf"){process.stderr.write("gh: HTTP 500\\n");process.exit(1);}process.stdout.write("KOPF1234\\n");process.exit(0);}
+if(cmd.includes("/compare/main...")){if(bf.fehler==="basis"){process.stderr.write("gh: HTTP 500\\n");process.exit(1);}process.stdout.write("BASIS5678\\n");process.exit(0);}
+if(cmd.includes("/compare/BASIS5678...main")){if(bf.fehler==="neu"){process.stderr.write("gh: HTTP 500\\n");process.exit(1);}process.stdout.write(bf.neu.join("\\n")+(bf.neu.length?"\\n":""));process.exit(0);}
 const q=JSON.parse(fs.readFileSync(${JSON.stringify(plan)}));const r=q.length>1?q.shift():q[0];fs.writeFileSync(${JSON.stringify(plan)},JSON.stringify(q));
 if(r.fehler){process.stderr.write("gh: HTTP 500\\n");process.exit(1);}
 process.stdout.write(r.roh!==undefined?r.roh:JSON.stringify({workflow_runs:r.runs}));
 `);
     writeFileSync(join(dir, "dateien.json"), JSON.stringify(dateien));
+    writeFileSync(join(dir, "basis.json"), JSON.stringify({ neu: mainNeu, fehler: basisFehler }));
     // Fake-date: nur Wochentag (%u) und Uhrzeit (%H%M) sind einstellbar, alles andere echt (Testhilfe, kein Schalter des Skripts)
     writeFileSync(join(dir, "date"), `#!/bin/sh\ncase "$*" in *%u*) echo ${dow};; *%H%M*) echo ${hm};; *) exec /bin/date "$@";; esac\n`); chmodSync(join(dir, "date"), 0o755);
     chmodSync(join(dir, "gh"), 0o755);
@@ -88,4 +93,26 @@ test("PF-9 Boersenfenster ohne --pr: Inhalt unbekannt, Exit 1 (kein Umgehen ohne
   assert.equal(r.status, 1); assert.match(r.stderr, /PR-Nummer fehlt/);
   assert.equal(lauf([frei], 0, { dow: "2", hm: "1400", pr: 9, dateien: null }).status, 2);
   assert.equal(lauf([frei], 0, { dow: "2", hm: "1400", pr: 9, dateien: [] }).status, 2);
+});
+
+/* ---------- Basis-Pruefung (Steuerung 29.11.2026, Anlass PG-1 nach #2493): main hat seit der PR-Basis Vertrags-/Testdateien geaendert -> Exit 1 ---------- */
+test("PF-10 Vertrags- oder Testdateien neu auf main seit der Basis: Exit 1 mit Hinweis, auch am Wochenende und ohne pages-release-Bezug", () => {
+  for (const d of ["core/registry/product-contracts.json", "core/tests/x.test.mjs", "quant/tests/y.test.mjs", "tests/z.mjs", ".github/workflows/ci.yml", "scripts/ci/pages-frei.sh"]) {
+    const r = lauf([frei], 0, { dow: "6", hm: "1200", pr: 9, dateien: nurDoku, mainNeu: ["quant/data/a.json", d] });
+    assert.equal(r.status, 1, d);
+    assert.match(r.stderr, /Branch von main aktualisieren und Gate neu abwarten.*PR 9.*BASIS5678/);
+    assert.ok(r.stderr.includes(d), d);
+  }
+});
+test("PF-11 reine Datencommits, Doku und Produktcode auf main loesen die Basis-Pruefung nicht aus; ohne Aenderungen frei", () => {
+  for (const neu of [[], ["quant/data/a.json", "social/data/audit-log.json", "company-intelligence/release-marker.json", "docs/x.md", "quant/engines/y.js", "core/registry-notes.md"]]) {
+    const r = lauf([frei], 0, { dow: "6", hm: "1200", pr: 9, dateien: nurDoku, mainNeu: neu });
+    assert.equal(r.status, 0, r.stderr);
+  }
+});
+test("PF-12 Basis-Pruefung: unlesbarer Kopf, Basis oder Aenderungsliste ist Exit 2, nie frei; ohne --pr entfaellt sie", () => {
+  for (const f of ["kopf", "basis", "neu"]) assert.equal(lauf([frei], 0, { dow: "6", hm: "1200", pr: 9, dateien: nurDoku, basisFehler: f }).status, 2, f);
+  const r = lauf([frei], 0, { dow: "6", hm: "1200", mainNeu: ["core/tests/x.test.mjs"] });
+  assert.equal(r.status, 0, r.stderr);
+  assert.ok(!r.calls.some((c) => c.includes("compare")), "ohne --pr keine Basis-Abfrage");
 });
