@@ -1,0 +1,71 @@
+{
+  "schema": "vu-delivery-allowlist-1",
+  "note": "Positivliste der Auslieferung (Owner 29.11.2026). scripts/vu2/build-release.mjs#permitted liefert nur aus, was hier erlaubt ist: Wurzeldateien, die Verzeichnisse der Module und Seiten aus core/registry/modules.json (automatisch) und die gemeinsamen Verzeichnisse unten. 'internal' nimmt innerhalb erlaubter Verzeichnisse heraus, was kein Browser laedt. Jeder oberste Eintrag des Repositories steht entweder in der Auslieferung oder in 'notDelivered' (core/tests/delivery-allowlist.test.mjs). Im Zweifel ausliefern: eine fehlende Datei im Produkt ist schlimmer als eine zu viel.",
+  "rootFiles": [
+    { "path": ".nojekyll", "why": "GitHub Pages ohne Jekyll" },
+    { "path": "404.html", "why": "Pflichtseite" },
+    { "path": "5e7f871746cd80002c3e5ee9a52204cd.txt", "why": "Suchmaschinen-Schluesseldatei (IndexNow), muss bleiben" },
+    { "path": "CNAME", "why": "Domain research.visionuniverse.de" },
+    { "path": "index.html", "why": "Startseite" },
+    { "path": "manifest.webmanifest", "why": "Web-App-Manifest" },
+    { "path": "offline.html", "why": "Pflichtseite (Service Worker)" },
+    { "path": "robots.txt", "why": "Pflichtdatei" },
+    { "path": "sw-kill.json", "why": "Notschalter des Service Workers (sw.js liest ihn)" },
+    { "path": "sw.js", "why": "Service Worker" }
+  ],
+  "sharedDirectories": [
+    { "dir": "assets", "why": "gemeinsame Skripte, Stile, Schriften, Bilder, Pflicht-Hinweise" },
+    { "dir": "core", "why": "gemeinsame Laufzeit (identity, client, modules), Register und Daten, die /status/ und die Produkte laden" },
+    { "dir": "Quant", "why": "Alt-Einstieg in Grossschreibung, ein Sprung nach /quant/ (der Bau schreibt die Seite)" },
+    { "dir": "insider", "why": "Datenart insiderPurchases aus dem Datenzweig (core/registry/data-branch.json); im Zweifel ausliefern" }
+  ],
+  "internal": [
+    { "pattern": "\\.(md|py|sh|mjs|cjs|sql|toml|ya?ml)$", "why": "Projektdokumente und Werkzeuge (Node, Python, Shell): kein Browser laedt sie; Seiten laden nur klassische .js-Skripte" },
+    { "pattern": "(^|/)(package(-lock)?\\.json|vercel\\.json)$", "why": "Projektdateien" },
+    { "pattern": "^landing/(scripts|server|deployment|legal-drafts|legal-source|review|reference)/", "why": "Newsletter-Server und -Werkzeuge, Deployment-Protokolle, Entwuerfe und Quellen der Rechtstexte, Design-Pruefstaende: keine Seite verweist darauf" },
+    { "pattern": "^landing/newsletter\\.config\\.example\\.json$", "why": "Beispielkonfiguration des Newsletter-Servers" },
+    { "pattern": "^quant/frozen/", "why": "eingefrorene Security-Master-Generationen fuer Backtests (nur .cjs-Engines und Skripte lesen sie)" },
+    { "pattern": "^quant/data/technical-intelligence/elliott-registry/", "why": "Forschungsregister (Ledger, Snapshots, Berichte); /elliott/ liest die daraus gebaute Ansicht, nicht das Register" },
+    { "pattern": "^quant/data/universe/issuers/", "why": "Emittenten-Rohstamm; kein Seitenskript nennt den Pfad" },
+    { "pattern": "^vorsorge/data/(ingest|sources)/", "why": "Ingest-Berichte und Quellproben des ETF-Erzeugers; kein Seitenskript nennt den Pfad" }
+  ],
+  "notDelivered": [
+    { "entry": ".claude", "why": "Werkzeugkonfiguration" },
+    { "entry": ".env.example", "why": "Projektdatei" },
+    { "entry": ".github", "why": "Workflows" },
+    { "entry": ".gitignore", "why": "Projektdatei" },
+    { "entry": ".vercelignore", "why": "Projektdatei" },
+    { "entry": "AGENTS.md", "why": "Agentenregeln" },
+    { "entry": "CLAUDE.md", "why": "Agentenregeln" },
+    { "entry": "README.md", "why": "Projektdokument" },
+    { "entry": "VISION_UNIVERSE_QUANT_AI_PROJECT_MASTER.md", "why": "Projektdokument" },
+    { "entry": "api", "why": "Server-Funktionen (Vercel), GitHub Pages fuehrt sie nicht aus" },
+    { "entry": "app", "why": "native App-Huelle (ADR-007)" },
+    { "entry": "authoring", "why": "Auftraege und Ergebnisse der Inhaltserstellung (intern)" },
+    { "entry": "brand-media", "why": "unveroeffentlichte Markenmedien" },
+    { "entry": "content", "why": "Markdown-Quellen (Morning), die Seiten stehen unter /morning/" },
+    { "entry": "docs", "why": "Dokumentation" },
+    { "entry": "evidence", "why": "Nachweise aus Laeufen (intern)" },
+    { "entry": "package.json", "why": "Projektdatei" },
+    { "entry": "products", "why": "Modul-Steckbriefe, Erzeuger und Tests; die Seiten stehen unter /<id>/" },
+    { "entry": "providers", "why": "Anbieter-Adapter (Server)" },
+    { "entry": "scripts", "why": "Werkzeuge und Bau" },
+    { "entry": "server", "why": "Server-Quellen" },
+    { "entry": "studio", "why": "Reel- und Story-Studio (Vorlagen, Werkzeuge, Skripte); fertige Medien liegen unter assets/" },
+    { "entry": "supabase", "why": "Datenbank-Migrationen" },
+    { "entry": "vercel.json", "why": "Projektdatei" },
+    { "entry": "worker", "why": "Worker-Quellen" },
+    { "entry": "worker-waker", "why": "Worker-Quellen" },
+    { "entry": "workers", "why": "Worker-Quellen und deren Daten" }
+  ],
+  "sizeLimit": {
+    "maxBytes": 2450000000,
+    "warnBytes": 2300000000,
+    "maxFiles": 120000,
+    "pagesGuidelineBytes": 1000000000,
+    "measuredAt": "2026-11-29",
+    "measuredBuildBytes": 1965567161,
+    "measuredBuildFiles": 84249,
+    "why": "Stand 29.11.2026: der Bau mit Datenzweig misst nach der Bereinigung 1,97 GB (84.249 Dateien); das fertige Paket traegt zusaetzlich die Company-Intelligence-Daten aus R2 und die Seitenkopien der Zugangssperre und lag live bei 2,31 GB (102.388 Dateien), nach der Bereinigung rund 2,20 GB. Obergrenze 2,45 GB = rund 11 % Reserve fuer das Wachstum der Produktdaten, Warnung ab 2,30 GB. Der Richtwert von GitHub Pages (1 GB, pagesGuidelineBytes) ist damit weiter ueberschritten; das meldet jeder Lauf als Warnung. Die Grenze nur mit Begruendung hier und im RUNBOOK §14 anheben."
+  }
+}
