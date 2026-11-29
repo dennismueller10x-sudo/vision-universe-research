@@ -107,13 +107,26 @@ export function fundamentalFeatures(bundle, date, rawClose) {
   };
 }
 
-/** Rendite eines Titels von Ultimo t bis Ultimo tn (Gesamtrendite; delistet: bis zum letzten Handelstag × Endwertquote). */
+/** Hoechstens so viele Sitzungen nach dem Stichtag wird auf die naechste Eroeffnung gewartet (sonst gilt der letzte Schluss). */
+export const OPEN_WAIT = 5;
+
+/** Rendite eines Titels, gehandelt zur Eroeffnung nach dem Signal (Forschungsplan 29.11.2026, D2): Einstieg zur ersten
+ *  Eroeffnung nach Ultimo t, Ausstieg zur ersten Eroeffnung nach Ultimo tn (Gesamtrendite-Kurse). Frueher galt der Schluss
+ *  am Signaltag als Einstieg - zu diesem Kurs ist das Signal noch nicht handelbar. Delistet im Zeitraum: bis zum letzten
+ *  Handelstag x Endwertquote. Kein Einstieg moeglich (keine Eroeffnung bis tn): null. */
 export function forwardReturn(m, s, t, tn) {
-  const T = m.T, base = s * T, c0 = m.c[base + t];
-  if (!(c0 > 0)) return null;
-  const term = m.terminal[s];
-  if (term > t && term <= tn) return (m.c[base + term] * m.recovery[s]) / c0 - 1;
-  for (let k = tn; k > t; k--) if (m.c[base + k] > 0) return m.c[base + k] / c0 - 1; // fehlende Balken: letzter bekannter Schluss
+  const T = m.T, base = s * T;
+  if (!(m.c[base + t] > 0)) return null;
+  let tIn = -1;
+  for (let k = t + 1; k <= tn && k < T; k++) if (m.o[base + k] > 0) { tIn = k; break; }
+  if (tIn < 0) return null;
+  const o0 = m.o[base + tIn], term = m.terminal[s];
+  if (term >= tIn && term <= tn) return (m.c[base + term] * m.recovery[s]) / o0 - 1;
+  for (let k = tn + 1; k <= tn + OPEN_WAIT && k < T; k++) {
+    if (term >= 0 && k > term) break;
+    if (m.o[base + k] > 0) return m.o[base + k] / o0 - 1;
+  }
+  for (let k = Math.min(tn, T - 1); k >= tIn; k--) if (m.c[base + k] > 0) return m.c[base + k] / o0 - 1; // letzter bekannter Schluss
   return 0;
 }
 

@@ -602,6 +602,33 @@ im Backtest. Code: `scripts/research/backtest2/grosssuche.mjs`. Forschung, nicht
   „beste Strategie“ ist Überanpassung. Brauchbar ist nur die breite Mischung vieler guter Regeln (A4/A5): wieder einige Punkte
   vor SPY, in derselben Größenordnung wie die Faktor-Depots aus Stufe 9, statistisch nicht gesichert.
 
+## 4q. Pipeline ohne Blick in die Zukunft (29.11.2026, Forschungsplan nach Agenten-Prüfung)
+
+Zwei Prüfer haben drei Fehler der Pipeline unabhängig bestätigt.
+
+- **D1:** `data.mjs#dqJump` warf einen Titel ganz hinaus, wenn seine Reihe *irgendwann* einen DQ-K5-Sprung hatte, auch einen nach dem Stichtag. Jetzt endet die Reihe am Sprungtag (`dqCut`); Endpunkt ist der letzte gültige Tag davor, mit Endwertquote 1.
+- **D2:** `merkmale.mjs#forwardReturn` rechnete ab dem Schluss am Signaltag. Jetzt gilt die Eröffnung nach dem Signal, Ausstieg ist die Eröffnung nach dem nächsten Ultimo.
+- **D9:** Die Grundkosten sind je Lauf einstellbar (`VU_BT2_COST_BPS`, `setCostBase`). Standard bleibt 6 bp je Seite plus halber Spread.
+
+Vorher/Nachher Stufe 3 (`merkmale-wf`, Läufe 46269476183 und 46269478908, Bestätigungsjahre 2014 bis 09/2026, 6 bp):
+
+| | vorher | nachher |
+|---|---|---|
+| geladene Titel | 7.010 (429 ganz verworfen) | 7.439 (429 am Sprungtag beendet) |
+| Fassung A (Auswahl aus Lernjahren) | 13,1 %, −0,9 Pp zu SPY, p 0,42 | 12,9 %, −1,2 Pp, p 0,45 |
+| Fassung B (Momentum + Bruttogewinn/Bilanz) | 16,4 %, +2,3 Pp, p 0,15 | 16,1 %, +2,1 Pp, p 0,16 |
+| Quant-Score heute (Näherung) | 12,7 %, −1,4 Pp | 12,6 %, −1,4 Pp |
+
+Der Fehler hat die Ergebnisse um rund 0,2 bis 0,3 Pp p. a. geschönt. Das Bild ändert sich nicht: nichts ist belastbar.
+
+Offen aus derselben Prüfung:
+- SPY als Gesamtrendite in derselben Taktung (D3). `mom2-run.mjs` nutzt die Tagesreihe, wenn sie im Lauf liegt.
+- Die übrigen Studien (trader-*, rueckkauf, laufen-*, ziel20) rechnen ihre Renditen selbst ab dem Schluss. Sie sind noch nicht umgestellt.
+- Bisher sind über 650 Versuche verbraucht (Stufe 2, das 512er-Raster, E3, Labor, V10 bis V13c). Jeder weitere Versuch hebt die Hürde.
+
+Die Urteilszellen T1 bis T3 (`mom2.mjs`, `mom2-run.mjs`, Modi `merkmale-mom2-smoke` und `merkmale-mom2-final`) werden in §4r vor dem ersten Vollauf festgelegt. Forschung, nicht zertifiziert; nichts davon ist öffentlich.
+
+
 ## 5. Ausführung und Veröffentlichung
 
 - Umsetzung: `scripts/research/backtest2/` (Markt, Signale, Depotführung, Suche, Lauf mit Workern). Workflow `research.yml`, Teil
