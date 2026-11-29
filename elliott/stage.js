@@ -287,6 +287,16 @@
       return '<div class="st-head"><div class="st-f1"><div class="st-kick">' + kick + '</div><div class="st-big">' + esc(num(t.lo) + "–" + num(t.hi) + " $") + '</div><div class="st-sub"><b>' +
         esc(W0.tShort + " " + waveName(t.step.l, t.step.deg) + " · " + pct(t.step.dir === "UP" ? t.lo : t.hi, c)) + "</b>" + sub + "</div></div>" + scH + "</div>";
     }
+    /* „Woran man es erkennt“: die Regeln (Frost & Prechter), an denen die laufende Welle hängt, mit den Kursen der Zählung */
+    function recog(p) {
+      if (p.kind !== "IMPULSE") return null;
+      var by = {}; p.waves.forEach(function (w) { by[w.l] = w; }); var up = p.dir === "UP", hi = up ? "Hoch" : "Tief", ab = up ? "über" : "unter", w1 = by["1"], w2 = by["2"], w3 = by["3"], w4 = by["4"], cur = String(p.cur);
+      if (cur === "3" && w1 && w2) return "Woran man Welle 3 erkennt: Welle 2 blieb " + ab + " dem Start von Welle 1 (" + num(w1.fp) + " $), und der Kurs lief danach " + ab + " das " + hi + " von Welle 1 (" + num(w1.tp) + " $).";
+      if (cur === "4" && w1 && w3) return "Woran man Welle 4 erkennt: Welle 3 ist gelaufen (bis " + num(w3.tp) + " $). Welle 4 darf nicht in den Bereich von Welle 1 zurückfallen, also nicht " + (up ? "unter " : "über ") + num(w1.tp) + " $.";
+      if (cur === "5" && w1 && w4) return "Woran man Welle 5 erkennt: Welle 4 blieb " + ab + " dem " + hi + " von Welle 1 (" + num(w1.tp) + " $), die Wellen überlappen sich also nicht. Welle 3 war nicht die kürzeste.";
+      if (cur === "2" && w1) return "Woran man Welle 2 erkennt: Welle 1 ist gelaufen (" + num(w1.fp) + " → " + num(w1.tp) + " $). Welle 2 darf nicht " + (up ? "unter" : "über") + " den Start von Welle 1 (" + num(w1.fp) + " $) laufen.";
+      return null;
+    }
     function story(V) {
       var td = V.td, rows = V.rows, p = td.primary, W0 = words(), c = td.close, y0 = new Date(V.S[0].t).getUTCFullYear(), out = [];
       var done = p.waves.filter(function (w) { return !w.dev; });
@@ -294,6 +304,7 @@
       var lauf = lab.length ? " Gelaufen " + (lab.length === 1 ? "ist Welle " + lab[0] : "sind die Wellen " + lab[0] + " bis " + lab[lab.length - 1]) + ", jetzt läuft Welle " + cur0 + "." : " Jetzt läuft Welle " + cur0 + ".";
       var kind = (p.kind === "IMPULSE" ? (p.dir === "UP" ? "einen großen Aufwärtsimpuls (fünf Wellen)" : "einen großen Abwärtsimpuls (fünf Wellen)") : "eine große Korrektur (Wellen A, B, C)") + "." + lauf;
       out.push({ r: "all", f: "big,price", s: "Seit " + y0 + " zählt die Methode " + kind });
+      var why = recog(p); if (why) out.push({ r: "all", f: "big,price", s: why });
       var best = done.slice().sort(function (u, v) { return Math.abs(Math.log(v.tp / v.fp)) - Math.abs(Math.log(u.tp / u.fp)); })[0];
       if (best) out.push({ r: "all", f: "wave:" + best.l + ",price", s: "Welle " + best.l + " war die stärkste: von " + num(best.fp) + " $ auf " + num(best.tp) + " $ (" + pct(best.tp, best.fp) + ")." });
       var e = rows.filter(function (r) { return r.role === "entry"; })[0], t = rows.filter(function (r) { return r.role === "target"; })[0];
