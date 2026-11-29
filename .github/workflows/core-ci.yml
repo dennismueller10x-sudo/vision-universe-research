@@ -50,7 +50,7 @@ concurrency:
 
 jobs:
   core:
-    if: ${{ !(github.event_name == 'schedule' || inputs.zeitplan != '') }}
+    if: ${{ !(inputs.zeitplan != '') }}
     runs-on: ubuntu-latest
     # Reserve: der volle Lauf braucht rund 5 Minuten; 25 deckt einen langsamen Runner ab.
     timeout-minutes: 25
@@ -159,7 +159,7 @@ jobs:
   # NUR LESEND: kein Commit, kein Push, kein Anbieterabruf. Abweichung = Issue mit Erzeuger und Datei (pipeline-alarm).
   # Gleicher Takt wie live (Wecker, core/registry/schedule.json).
   drift:
-    if: (github.event_name == 'schedule' || inputs.zeitplan != '') || (github.event_name == 'workflow_dispatch' && !inputs.zeitplan)
+    if: (inputs.zeitplan != '') || (github.event_name == 'workflow_dispatch' && !inputs.zeitplan)
     runs-on: ubuntu-latest
     timeout-minutes: 60
     permissions:
@@ -213,7 +213,7 @@ jobs:
           exit 1
 
   live:
-    if: (github.event_name == 'schedule' || inputs.zeitplan != '') || (github.event_name == 'workflow_dispatch' && !inputs.zeitplan)
+    if: (inputs.zeitplan != '') || (github.event_name == 'workflow_dispatch' && !inputs.zeitplan)
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:

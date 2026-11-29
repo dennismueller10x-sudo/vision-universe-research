@@ -89,7 +89,7 @@ jobs:
 
       - name: Im Blick neu rechnen, wenn der faellige Slot noch offen ist
         env:
-          SOURCE: ${{ github.event_name == 'schedule' && 'github-schedule' || inputs.source }}
+          SOURCE: ${{ inputs.source }}
           FORCE: ${{ inputs.force && 'true' || 'false' }}
         run: |
           set -euo pipefail

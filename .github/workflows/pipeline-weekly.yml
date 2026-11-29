@@ -115,7 +115,7 @@ jobs:
           ACTION: ${{ github.event.action }}
           REF: ${{ github.ref }}
           TEIL: ${{ inputs.teil }}
-          SCHEDULE: ${{ github.event.schedule || inputs.zeitplan }}
+          SCHEDULE: ${{ inputs.zeitplan }}
           WR_NAME: ${{ github.event.workflow_run.name }}
           WR_BRANCH: ${{ github.event.workflow_run.head_branch }}
           # Dateiliste beim push: Compare-API zwischen before und sha (die Commit-Liste des push-Ereignisses traegt in Actions
@@ -508,7 +508,7 @@ jobs:
   index:
     needs: [auswahl]
     if: >-
-      needs.auswahl.outputs.index == 'true' && ((github.event_name == 'workflow_dispatch' && !inputs.zeitplan) || (github.event_name == 'schedule' || inputs.zeitplan != '') || contains(github.event.head_commit.message, '[index-membership]'))
+      needs.auswahl.outputs.index == 'true' && ((github.event_name == 'workflow_dispatch' && !inputs.zeitplan) || (inputs.zeitplan != '') || contains(github.event.head_commit.message, '[index-membership]'))
     permissions:
       contents: write
     concurrency:

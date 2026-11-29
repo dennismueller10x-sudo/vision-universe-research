@@ -128,7 +128,7 @@ jobs:
           ACTION: ${{ github.event.action }}
           REF: ${{ github.ref }}
           TEIL: ${{ inputs.teil }}
-          SCHEDULE: ${{ github.event.schedule || inputs.zeitplan }}
+          SCHEDULE: ${{ inputs.zeitplan }}
           WR_NAME: ${{ github.event.workflow_run.name }}
           WR_BRANCH: ${{ github.event.workflow_run.head_branch }}
           # Dateiliste beim push: Compare-API zwischen before und sha (die Commit-Liste des push-Ereignisses traegt in Actions
@@ -1062,7 +1062,7 @@ jobs:
   elliott-register:
     needs: [auswahl]
     if: >-
-      needs.auswahl.outputs.elliott_register == 'true' && ((github.event_name == 'schedule' || inputs.zeitplan != '') || (github.event_name == 'workflow_dispatch' && !inputs.zeitplan))
+      needs.auswahl.outputs.elliott_register == 'true' && ((inputs.zeitplan != '') || (github.event_name == 'workflow_dispatch' && !inputs.zeitplan))
     permissions: {contents: write, issues: write}
     concurrency:
       group: elliott-prospective-registry

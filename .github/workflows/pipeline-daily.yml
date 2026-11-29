@@ -15,7 +15,7 @@ name: Pipeline taeglich (Buendel pipeline-daily)
 #   datenqualitaet  neu (E8-Nachlauf, docs/data/DATA_QUALITY.md): Datenqualitaetsbericht fuer /status/,
 #                 nur in den Datenzweig data/live, 13 7 * * 2-6 (nach dem naechtlichen Kurslauf)
 # Der Job `auswahl` entscheidet, welcher Teil laeuft:
-#   schedule           der Teil, dem der ausloesende Zeitplan gehoert ((github.event.schedule || inputs.zeitplan))
+#   schedule           der Teil, dem der ausloesende Zeitplan gehoert (inputs.zeitplan)
 #   workflow_dispatch  genau der gewaehlte Teil (`teil`)
 #   workflow_run       ki-depots nach erfolgreichem 'Marktdaten-Refresh (...)' auf main
 #   push main          ki-depots, wenn ein Pfad aus seiner frueheren paths-Liste beruehrt ist
@@ -31,7 +31,7 @@ name: Pipeline taeglich (Buendel pipeline-daily)
 run-name: >-
   ${{ format('{0}{1}{2}', github.workflow,
   (((github.event_name == 'workflow_dispatch' && !inputs.zeitplan) && inputs.teil == 'technical-intelligence') ||
-   (github.event.schedule || inputs.zeitplan) == '35 5 * * *' ||
+   inputs.zeitplan == '35 5 * * *' ||
    (github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success' &&
     github.event.workflow_run.name == 'Lange Kursreihen (Wochenschluss fuer 5J und Max aus der Historienablage)'))
   && ' · technical-intelligence [seite]'
@@ -111,7 +111,7 @@ jobs:
         env:
           # Eingaben und Ereignisdaten nur ueber env: (ADR-005)
           EVENT: ${{ inputs.zeitplan && 'schedule' || github.event_name }}
-          SCHEDULE: ${{ github.event.schedule || inputs.zeitplan }}
+          SCHEDULE: ${{ inputs.zeitplan }}
           WR_NAME: ${{ github.event.workflow_run.name }}
           WR_CONCLUSION: ${{ github.event.workflow_run.conclusion }}
           TEIL: ${{ inputs.teil }}
@@ -345,7 +345,7 @@ jobs:
           MSG: ${{ github.event.head_commit.message }}
           INPUT: ${{ inputs.mode }}
           EVENT: ${{ inputs.zeitplan && 'schedule' || github.event_name }}
-          CRON: ${{ github.event.schedule || inputs.zeitplan }}
+          CRON: ${{ inputs.zeitplan }}
         run: |
           m="$INPUT"
           if [ "$EVENT" = "schedule" ]; then if [ "$CRON" = "15 3 25 * *" ]; then m=sec; else m=decide; fi; fi

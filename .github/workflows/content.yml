@@ -29,7 +29,7 @@ permissions:
 
 jobs:
   news:
-    if: ((github.event_name == 'schedule' || inputs.zeitplan != '') && (github.event.schedule || inputs.zeitplan) == '17 5,11,17 * * *') || ((github.event_name == 'workflow_dispatch' && !inputs.zeitplan) && (inputs.teil == 'alle' || inputs.teil == 'news'))
+    if: ((inputs.zeitplan != '') && inputs.zeitplan == '17 5,11,17 * * *') || ((github.event_name == 'workflow_dispatch' && !inputs.zeitplan) && (inputs.teil == 'alle' || inputs.teil == 'news'))
     runs-on: ubuntu-latest
     concurrency:
       group: content-news-${{ github.ref_name }}
@@ -56,7 +56,7 @@ jobs:
   # Marktbriefing (docs/publishing/HANDBUCH.md §10): nach US-Schluss aus Market Pulse, Tagesschluessen und
   # SEC-Daten; Ergebnis nur im Datenzweig (BRANCH_ONLY). Nicht frisch -> Exit 3, nichts geschrieben (Alarm statt alter Zahlen).
   marktbriefing:
-    if: ((github.event_name == 'schedule' || inputs.zeitplan != '') && (github.event.schedule || inputs.zeitplan) == '20 2,4,7 * * 2-6') || ((github.event_name == 'workflow_dispatch' && !inputs.zeitplan) && (inputs.teil == 'alle' || inputs.teil == 'marktbriefing'))
+    if: ((inputs.zeitplan != '') && inputs.zeitplan == '20 2,4,7 * * 2-6') || ((github.event_name == 'workflow_dispatch' && !inputs.zeitplan) && (inputs.teil == 'alle' || inputs.teil == 'marktbriefing'))
     # Ubuntu-Version fest: Playwright installiert Chromium nicht auf jedem neuen ubuntu-latest (Lauf 24.11.2026)
     runs-on: ubuntu-24.04
     # issues: write fuer den Alarm (scripts/ci/pipeline-alarm.mjs), wenn auch der letzte Versuch ohne Briefing endet.
@@ -141,7 +141,7 @@ jobs:
           scripts/ci/push-with-retry.sh "${GITHUB_REF_NAME}"
 
   ratings:
-    if: ((github.event_name == 'schedule' || inputs.zeitplan != '') && (github.event.schedule || inputs.zeitplan) == '0 8 * * 0') || ((github.event_name == 'workflow_dispatch' && !inputs.zeitplan) && (inputs.teil == 'alle' || inputs.teil == 'ratings'))
+    if: ((inputs.zeitplan != '') && inputs.zeitplan == '0 8 * * 0') || ((github.event_name == 'workflow_dispatch' && !inputs.zeitplan) && (inputs.teil == 'alle' || inputs.teil == 'ratings'))
     runs-on: ubuntu-latest
     concurrency:
       group: content-ratings-${{ github.ref_name }}
@@ -183,7 +183,7 @@ jobs:
   # 60 Aufrufe/min: der Erzeuger drosselt auf 55/min, die Concurrency-Gruppe verhindert parallele Laeufe (Owner 06.11.2026).
   # Schreibt nur dashboard/data/analysts, und zwar nur in den Datenzweig data/live.
   analysten:
-    if: ((github.event_name == 'schedule' || inputs.zeitplan != '') && (github.event.schedule || inputs.zeitplan) == '41 5,13,21 * * *') || ((github.event_name == 'workflow_dispatch' && !inputs.zeitplan) && (inputs.teil == 'alle' || inputs.teil == 'analysten'))
+    if: ((inputs.zeitplan != '') && inputs.zeitplan == '41 5,13,21 * * *') || ((github.event_name == 'workflow_dispatch' && !inputs.zeitplan) && (inputs.teil == 'alle' || inputs.teil == 'analysten'))
     runs-on: ubuntu-latest
     timeout-minutes: 55
     concurrency:
@@ -247,7 +247,7 @@ jobs:
           retention-days: 14
 
   hedgefonds:
-    if: ((github.event_name == 'schedule' || inputs.zeitplan != '') && ((github.event.schedule || inputs.zeitplan) == '17 6 * * 1' || (github.event.schedule || inputs.zeitplan) == '17 7 10-20 2,5,8,11 *')) || ((github.event_name == 'workflow_dispatch' && !inputs.zeitplan) && (inputs.teil == 'alle' || inputs.teil == 'hedgefonds'))
+    if: ((inputs.zeitplan != '') && (inputs.zeitplan == '17 6 * * 1' || inputs.zeitplan == '17 7 10-20 2,5,8,11 *')) || ((github.event_name == 'workflow_dispatch' && !inputs.zeitplan) && (inputs.teil == 'alle' || inputs.teil == 'hedgefonds'))
     runs-on: ubuntu-latest
     timeout-minutes: 150
     concurrency:
@@ -345,7 +345,7 @@ jobs:
   # Klicks/Impressionen/Suchbegriffe der letzten 28 Tage. Intern: nur in den Datenzweig (seo/search-console/, nicht
   # ausgeliefert, core/registry/data-branch.json internal); der Insights-Tageslauf liest den Bericht vor der Themenwahl.
   search-console:
-    if: ((github.event_name == 'schedule' || inputs.zeitplan != '') && (github.event.schedule || inputs.zeitplan) == '23 2 * * *') || ((github.event_name == 'workflow_dispatch' && !inputs.zeitplan) && (inputs.teil == 'alle' || inputs.teil == 'search-console'))
+    if: ((inputs.zeitplan != '') && inputs.zeitplan == '23 2 * * *') || ((github.event_name == 'workflow_dispatch' && !inputs.zeitplan) && (inputs.teil == 'alle' || inputs.teil == 'search-console'))
     runs-on: ubuntu-latest
     timeout-minutes: 15
     concurrency:

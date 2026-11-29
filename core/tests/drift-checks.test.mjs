@@ -109,7 +109,7 @@ test("DR-7 · core-ci.yml: Job drift laeuft nur ueber Wecker/Handstart, nur lese
   const a = CORE_CI.indexOf("\n  drift:\n"), b = CORE_CI.indexOf("\n  live:\n");
   assert.ok(a > 0 && b > a, "Job drift fehlt");
   const job = CORE_CI.slice(a, b);
-  assert.match(job, /if: \(github\.event_name == 'schedule' \|\| inputs\.zeitplan != ''\)/, "nur im Takt");
+  assert.match(job, /if: \(inputs\.zeitplan != ''\) \|\| \(github\.event_name == 'workflow_dispatch' && !inputs\.zeitplan\)/, "nur im Takt oder per Handstart");
   assert.match(job, /node scripts\/core\/drift-check\.mjs/);
   assert.match(job, /ref: \$\{\{ github\.ref \}\}/);
   assert.match(job, /group: core-drift-\$\{\{ github\.ref_name \}\}/);

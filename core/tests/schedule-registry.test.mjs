@@ -256,3 +256,20 @@ test("SZ-CI-2 · profile-source-Takt 16:47 UTC: haelt die Refresh-Gruppe nicht i
   // Vor 07:00 liegt kein profile-source-Takt mehr (Verdraengung des 05:05-Slots am 26.11.2026).
   assert.ok(start >= 12 * 60 + 30, "nicht in der Fruehe");
 });
+
+/* SZ-13 · Kein toter Schedule-Zweig (Steuerung 29.11.2026): Seit dem Wecker hat kein Workflow mehr einen schedule:-Trigger, also ist
+   github.event_name 'schedule' nie wahr und github.event.schedule immer leer; der Zeitplan kommt allein ueber inputs.zeitplan.
+   Eine Bedingung auf das Schedule-Ereignis ist toter Zweig: wer ihn braucht, haengt ihn an inputs.zeitplan. Ausnahme sind die drei
+   Workflows, deren tote Zweige Zustand betreffen (Durable State, Commit) und die nur gemeldet wurden, nicht geaendert. */
+test("SZ-13 · kein schedule:-Trigger, und Bedingungen auf das Schedule-Ereignis stehen nur in den benannten Ausnahmen", async () => {
+  const { readdirSync } = await import("node:fs");
+  const AUSNAHMEN = new Set(["company-intelligence.yml", "company-intelligence-profile-source.yml", "security-master-weekly.yml"]);
+  const dir = join(ROOT, ".github/workflows");
+  for (const f of readdirSync(dir).filter((n) => /\.ya?ml$/.test(n))) {
+    const text = readFileSync(join(dir, f), "utf8").replace(/^\s*#.*$/gm, "");
+    assert.ok(!/^  schedule:\s*$/m.test(text), f + ": schedule:-Trigger - Zeitplaene stehen nur in core/registry/schedule.json (Wecker)");
+    const tot = [...text.matchAll(/github\.event_name\s*[!=]=\s*'schedule'|github\.event\.schedule/g)].length;
+    if (AUSNAHMEN.has(f)) { assert.ok(tot > 0, f + ": steht nicht mehr in den Ausnahmen noetig - aus AUSNAHMEN streichen"); continue; }
+    assert.equal(tot, 0, f + ": " + tot + " Bedingung(en) auf das Schedule-Ereignis (nie wahr). Stattdessen inputs.zeitplan verwenden.");
+  }
+});

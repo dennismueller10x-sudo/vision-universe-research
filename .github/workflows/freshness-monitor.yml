@@ -59,7 +59,7 @@ jobs:
     timeout-minutes: 10
     if: >-
       (github.event_name == 'workflow_dispatch' && !inputs.zeitplan) ||
-      ((github.event_name == 'schedule' || inputs.zeitplan != '') && (github.event.schedule || inputs.zeitplan) != '45 16-19 * * 1-5' && (github.event.schedule || inputs.zeitplan) != '55 22 * * 1-5') ||
+      ((inputs.zeitplan != '') && inputs.zeitplan != '45 16-19 * * 1-5' && inputs.zeitplan != '55 22 * * 1-5') ||
       contains(github.event.head_commit.message, '[freshness-check]')
     steps:
       - uses: actions/checkout@v4
@@ -202,7 +202,7 @@ jobs:
     timeout-minutes: 10
     if: >-
       (github.event_name == 'workflow_dispatch' && !inputs.zeitplan) || github.event_name == 'workflow_run' ||
-      ((github.event_name == 'schedule' || inputs.zeitplan != '') && (github.event.schedule || inputs.zeitplan) != '15 23 * * 1-5' && (github.event.schedule || inputs.zeitplan) != '45 16-19 * * 1-5' && (github.event.schedule || inputs.zeitplan) != '55 22 * * 1-5') ||
+      ((inputs.zeitplan != '') && inputs.zeitplan != '15 23 * * 1-5' && inputs.zeitplan != '45 16-19 * * 1-5' && inputs.zeitplan != '55 22 * * 1-5') ||
       contains(github.event.head_commit.message, '[freshness-check]')
     steps:
       - uses: actions/checkout@v4
@@ -317,7 +317,7 @@ jobs:
     timeout-minutes: 5
     if: >-
       (github.event_name == 'workflow_dispatch' && !inputs.zeitplan) ||
-      (github.event_name == 'schedule' || inputs.zeitplan != '') ||
+      (inputs.zeitplan != '') ||
       contains(github.event.head_commit.message, '[freshness-check]')
     steps:
       - uses: actions/checkout@v4
@@ -344,7 +344,7 @@ jobs:
       actions: read
     if: >-
       (github.event_name == 'workflow_dispatch' && !inputs.zeitplan) ||
-      (github.event_name == 'schedule' || inputs.zeitplan != '') || github.event_name == 'workflow_run' ||
+      (inputs.zeitplan != '') || github.event_name == 'workflow_run' ||
       contains(github.event.head_commit.message, '[freshness-check]')
     steps:
       - uses: actions/checkout@v4
@@ -374,7 +374,7 @@ jobs:
     timeout-minutes: 10
     if: >-
       (github.event_name == 'workflow_dispatch' && !inputs.zeitplan) || github.event_name == 'workflow_run' ||
-      ((github.event_name == 'schedule' || inputs.zeitplan != '') && (github.event.schedule || inputs.zeitplan) == '30 6 * * 2-6') ||
+      ((inputs.zeitplan != '') && inputs.zeitplan == '30 6 * * 2-6') ||
       contains(github.event.head_commit.message, '[freshness-check]')
     steps:
       - uses: actions/checkout@v4
