@@ -568,6 +568,23 @@ p. a. (QQQ 19,4 %, RSP 10,9 %). Forschung, nicht zertifiziert; nichts davon ist 
 Offen: Einstieg am Ereignistag mit Minutendaten (Darvas, Kullamägi); Stufen-Tabelle Quant-Score; Vorwärtstest B, M25, R25, L25
 zählt ab 12/2026 (§4e). Darstellung nach außen erst nach Owner-Freigabe des Konzepts.
 
+## 4p. Stufe 13: Großsuche „Vision Universe Supertrader“ (29.11.2026, vor dem ersten Lauf festgelegt)
+
+Anlass (Owner 29.11.2026): eine eigene Strategie suchen, mit sehr vielen Varianten, adaptiv an die Märkte; Wunsch 30 bis 40 %
+im Backtest. Code: `scripts/research/backtest2/grosssuche.mjs`. Forschung, nicht zertifiziert.
+
+- **Suchraum, 2.689.500 Depots:** Rang = jede Auswahl von 1 bis 3 der 22 Merkmale (1.793) × Muster (keines oder eines der neun
+  Trader-Muster) × Plätze (5, 10, 15, 25, 40) × Ausstieg (200-Tage-Linie; 25 % nachlaufend; beides; fällt aus dem besten
+  Fünftel des Rangs; Fünftel oder Linie) × Universum (500, 1.000) × Marktphase (keine; Käufe nur bei SPY über 200-Tage-Linie;
+  Käufe nur bei Marktbreite ≥ 50 %). Depotführung wie Stufe 9, Monat für Monat mit Kosten, 2014 bis 09/2026.
+- **Im Nachhinein** (ausdrücklich kein Beleg): Verteilung aller Depots, Zahl der Depots über 20, 30, 40 % p. a., Bestenliste.
+- **Beständigkeit:** die 1.000 besten Depots aus 2014–2019 und ihr Ergebnis ab 2020 gegen SPY und gegen den Median aller.
+- **Adaptiv, maßgeblich:** für jedes Jahr 2018 bis 2026 Auswahl nur aus den Vorjahren, dann ein Jahr halten; 0,5 %
+  Wechselkosten. Fünf Regeln: A1 beste Rendite aller Vorjahre; A2 beste Rendite der letzten 3 Jahre; A3 höchster schlechtester
+  Jahresvorsprung zu SPY; A4 Mischung der 100 besten aller Vorjahre; A5 Mischung der 100 besten der letzten 3 Jahre.
+- **Bestanden** hat eine adaptive Regel nur mit Vorsprung zu SPY über 2018–09/2026 und Block-Bootstrap-p < 0,10. Fünf Regeln,
+  nicht korrigiert: eine bestandene Regel ist ein Kandidat für den Vorwärtstest.
+
 ## 5. Ausführung und Veröffentlichung
 
 - Umsetzung: `scripts/research/backtest2/` (Markt, Signale, Depotführung, Suche, Lauf mit Workern). Workflow `research.yml`, Teil
