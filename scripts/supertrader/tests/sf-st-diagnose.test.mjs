@@ -133,3 +133,23 @@ test('DIAG-9: Engine-Stufe je Verlust-Methode (Auswahl, Marktlage, Größe laut 
   const t = D.compareEngine(d, 'TURTLE_S2', { window: WIN });
   assert.ok('E1_CORRELATION_LIMITS' in t.steps);
 });
+
+test('DIAG-10: Kullamägi-Auswahl P98 rechnet wie momentumRanks des Live-Scanners und filtert nur', async () => {
+  const { momentumRanks } = await import('../source-faithful/methods/kullamagi.mjs');
+  const { eligibleAtPriorSession } = await import('../source-faithful/common/series.mjs');
+  const d = ds();
+  for (let k = 0; k < 40; k++) d.securities.push(sec(`tiingo:NYSE:X${k}:2010-01-04`, 100 + k, 0.0004 * (k % 9) - 0.001, 2e6));
+  const mt = D.momentumThresholds(d);
+  for (const date of ['2016-06-01', '2017-01-03', '2017-06-01']) {
+    const pop = d.securities.filter((s) => { const i = s.bars.findIndex((b) => b.date === date); return i >= 0 && eligibleAtPriorSession(s.bars, i + 1); });
+    const ranks = new Map(momentumRanks(pop, date).map((r) => [r.id, r.bestPercentile]));
+    for (const s of pop) {
+      const i = s.bars.findIndex((b) => b.date === date);
+      assert.equal(D.momentumPass(s.bars, i, mt), ranks.get(s.id) >= 98, `${s.id} ${date}`);
+    }
+  }
+  const r = D.compareKk(d, { window: WIN, mt });
+  assert.deepEqual(Object.keys(r.steps), Object.keys(D.KK_STEPS));
+  assert.ok(r.steps.K1_MOMENTUM_P98.trades <= r.steps.K0_REF.trades);
+  assert.ok(r.steps.K2_P98_MARKET.trades <= r.steps.K1_MOMENTUM_P98.trades);
+});
