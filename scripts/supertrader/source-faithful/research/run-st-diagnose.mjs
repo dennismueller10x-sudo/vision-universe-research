@@ -48,6 +48,7 @@ import { marketOn as kkMarketOn } from './kk-breakout-fidelity.mjs';
 import { CORRELATION_VARIANTS, createCorrelationGroupProvider } from './turtle-correlation.mjs';
 import { KK_PARAMS } from '../methods/kullamagi.mjs';
 import { KK_MOMENTUM_INTERPRETATION } from '../product/detectors.mjs';
+import { KK_EP_ADAPTER, EP_VARIANTS, KK_PL_ADAPTER, PL_VARIANTS, PS_VARIANTS, runParabolicShort, KK_EP_PS_VERSION } from './kk-ep-parabolic.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(HERE, '..', '..', '..', '..');
@@ -481,7 +482,22 @@ export function compareKk(ds, { window = L.WINDOW, log = () => {}, mt = momentum
     K4_P98_MARKET_CLOSE_ENTRY: run({ p98: true, mkt: true, close: true }),
   };
   log(`KK_BREAKOUT KK: ${steps.K0_REF.trades} -> ${steps.K1_MOMENTUM_P98.trades} trades (P98)`);
-  return { key: 'KK_BREAKOUT', source: 'KK-005 über KK_MOMENTUM_INTERPRETATION (O-6), KK-012, KK-Marktfilter', interpretation: KK_MOMENTUM_INTERPRETATION.id, costs: 'LOW', stepsDescribed: KK_STEPS, steps };
+  const lcRun = (adapter, cfg, mkt = false) => {
+    const prepared = prepareAll(ds, adapter, cfg), counts = {};
+    const a = mkt ? gatedAdapter(adapter, ds, prepared, { market, counts }) : adapter;
+    const r = runResearchLifecycle(ds, { adapter: a, config: cfg, policy: { ...PLATFORM_RESEARCH_PORTFOLIO_POLICY, ...COSTS.LOW }, prepared, from: window.from, to: window.to });
+    return pick(summarizeRun({ run: r, trades: r.trades, metricTrades: r.trades.filter((t) => t.status === 'CLOSED') }, ds), r);
+  };
+  const episodicPivot = Object.fromEntries(EP_VARIANTS.map((v) => [v.id, lcRun(KK_EP_ADAPTER, v.config)]));
+  episodicPivot['REF+MARKET'] = lcRun(KK_EP_ADAPTER, EP_VARIANTS[0].config, true);
+  log(`KK EP: ${episodicPivot.REF.trades} trades`);
+  const parabolicLong = Object.fromEntries(PL_VARIANTS.map((v) => [v.id, lcRun(KK_PL_ADAPTER, v.config)]));
+  const parabolicShort = Object.fromEntries(PS_VARIANTS.map((v) => {
+    const r = runParabolicShort(ds, { cfg: v.config, from: window.from, to: window.to, slippageBps: COSTS.LOW.slippageBps, commissionBps: COSTS.LOW.commissionBps });
+    return [v.id, pick(summarizeRun({ run: r, trades: r.trades, metricTrades: r.trades.filter((t) => t.status === 'CLOSED') }, ds), r)];
+  }));
+  log(`KK PS: ${parabolicShort.REF.trades} trades`);
+  return { key: 'KK_BREAKOUT', source: 'KK-005 über KK_MOMENTUM_INTERPRETATION (O-6), KK-012, KK-Marktfilter; EP/PS/PL kk-ep-parabolic.mjs', interpretation: KK_MOMENTUM_INTERPRETATION.id, setupsVersion: KK_EP_PS_VERSION, costs: 'LOW', stepsDescribed: KK_STEPS, steps, episodicPivot, parabolicLong, parabolicShort };
 }
 
 export function publicPart(result) {

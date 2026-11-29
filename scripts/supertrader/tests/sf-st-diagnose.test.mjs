@@ -153,3 +153,28 @@ test('DIAG-10: Kullamägi-Auswahl P98 rechnet wie momentumRanks des Live-Scanner
   assert.ok(r.steps.K1_MOMENTUM_P98.trades <= r.steps.K0_REF.trades);
   assert.ok(r.steps.K2_P98_MARKET.trades <= r.steps.K1_MOMENTUM_P98.trades);
 });
+
+test('DIAG-11: Kullamägi Episodic Pivot, Parabolic Long und Parabolic Short laufen mit Kassenabgleich bzw. Abrechnung', async () => {
+  const P = await import('../source-faithful/research/kk-ep-parabolic.mjs');
+  const d = ds();
+  // EP-Fall: AAA bekommt ein Gap +15 % mit 6-fachem Volumen
+  const a = d.securities[0], j = a.bars.findIndex((b) => b.date >= '2016-08-01');
+  const p = a.bars[j - 1].close, f = 1.15;
+  for (let k = j; k < a.bars.length; k++) { const b = a.bars[k]; b.open *= f; b.high *= f; b.low *= f; b.close *= f; }
+  a.bars[j].open = p * 1.15; a.bars[j].low = p * 1.14; a.bars[j].high = p * 1.22; a.bars[j].close = p * 1.2; a.bars[j].volume *= 6;
+  assert.ok(P.epSetupAt(a.bars, j), 'EP erkannt');
+  assert.equal(P.epSetupAt(a.bars, j - 1), null);
+  // PS-Fall: CCC steigt 4 Tage um je 15 %, dann roter Tag
+  const c = d.securities[2], m = c.bars.findIndex((b) => b.date >= '2016-10-03');
+  let px = c.bars[m - 1].close;
+  for (let k = m; k < m + 5; k++) { px *= 1.15; Object.assign(c.bars[k], { open: px / 1.1, close: px, high: px * 1.01, low: px / 1.12 }); }
+  Object.assign(c.bars[m + 5], { open: px * 1.02, high: px * 1.05, low: px * 0.9, close: px * 0.93 });
+  const cfg = { ...P.PS_REFERENCE_CONFIG, riseSmall: 0.5 };
+  assert.ok(P.psSetupAt(c.bars, m + 5, cfg), 'PS erkannt');
+  const ps = P.runParabolicShort(d, { cfg, from: WIN.from, to: WIN.to });
+  assert.ok(ps.trades.length >= 1 && ps.curve.length > 0);
+  assert.ok(ps.trades.every((t) => t.status !== 'CLOSED' || Number.isFinite(t.pnl)));
+  const r = D.compareKk(d, { window: WIN });
+  for (const k of ['episodicPivot', 'parabolicLong', 'parabolicShort']) assert.ok(r[k].REF && 'cagr' in r[k].REF, k);
+  assert.ok(r.episodicPivot.REF.reconciliation !== false);
+});
