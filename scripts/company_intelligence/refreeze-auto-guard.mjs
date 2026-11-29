@@ -94,10 +94,21 @@ async function load(driver,fetchImpl,now){
  s.rollout=await liveObject(fetchImpl,'/company-intelligence/config/rollout.js',now);
  s.refresh=await liveObject(fetchImpl,'/company-intelligence-refresh.json',now);
  s.production=await attempt(()=>productionObservation(s.legacy.ok?s.legacy.value:null,s.observed.ok?(s.observed.value||{}):{},fetchImpl,gate));
- s.health=s.production.ok&&s.legacy.ok?await attempt(()=>evaluateHealth(s.legacy.value,s.observed.ok?(s.observed.value||{}):{},s.production.value,now)):null;
+ s.health=s.production.ok&&s.legacy.ok?await attempt(()=>evaluateHealth(healthView(s.source,s.legacy.value),s.observed.ok?(s.observed.value||{}):{},s.production.value,now)):null;
  return s;
 }
 
+/* Frische-Zeitpunkt des Quell-GOOD (Steuerung 28.11.2026). Quelle legacy: der Stempel health.lastSuccessfulRefresh wie bisher.
+   Quelle universe (Vollumfang): der Stempel wird dort nie neu gesetzt, weil der Refresh nie "vollstaendig" durchlaeuft (Rueckstand,
+   siehe backlog-slo.mjs); er stand seit 23.11. still und blockierte den Re-Freeze bei jedem Lauf (LAST_REFRESH_STALE, REFRESHSLO_CRITICAL).
+   Dort gilt das Alter von manifest.generatedAt (jeder verifizierte Takt baut das GOOD neu). Grenze unveraendert (FRESHNESS_HOURS.critical). */
+export function freshnessStamp(source,good){
+ return source==='universe'?good?.manifest?.generatedAt:good?.health?.lastSuccessfulRefresh;
+}
+/* GOOD-Sicht fuer die Health-Neuberechnung: nur bei universe wird der Stempel durch manifest.generatedAt ersetzt, alles andere bleibt. */
+export function healthView(source,good){
+ return source==='universe'?{...good,health:{...(good.health||{}),lastSuccessfulRefresh:freshnessStamp(source,good)}}:good;
+}
 /* (1) CI verfuegbar und Gate offen. Alles live; das Gate zusaetzlich lesend aus R2. */
 /* Erwarteter Umfang der Auslieferung je Quelle (wie productionObservation). */
 function scopeOf(s){
@@ -124,7 +135,7 @@ function checkRefreshFresh(s,now){
  // Auch LEGACY_FALLBACK (goodState liefert null, z. B. nach Doppel-Rollback) endet hier mit klarer Ursache.
  if(!s.legacy.ok)f.push(['LEGACY_GOOD_MISSING','UNIVERSE_GOOD_MISSING'].includes(s.legacy.error)?s.legacy.error:(s.source==='universe'?'UNIVERSE_GOOD_UNUSABLE:':'LEGACY_GOOD_UNUSABLE:')+s.legacy.error);
  else{
-  const last=s.legacy.value.health?.lastSuccessfulRefresh,t=Date.parse(last);
+  const last=freshnessStamp(s.source,s.legacy.value),t=Date.parse(last);
   if(!Number.isFinite(t))f.push('LAST_REFRESH_MISSING');
   else{age=now-t;if(age<-5*60000)f.push('LAST_REFRESH_IN_FUTURE');else if(freshness(last,now)==='CRITICAL')f.push('LAST_REFRESH_STALE');}
  }
@@ -231,7 +242,7 @@ export async function evaluatePreflight({driver,fetchImpl=fetch,now=Date.now()})
  const protectedState=await protectedHashes(ro);
  return {schema:1,kind:'REFREEZE_AUTO_VERDICT',phase:'preflight',decision,reason,protectedState,causes:[...new Set(checks.filter(c=>c.status==='FAIL').flatMap(c=>c.detail.split('; ').map(x=>x.split(':')[0])))],urgent:decision==='BLOCKED'&&urgent,checkedAt:iso(now),
   generation:legacy?.generation||null,source:s.source,writes:'NONE',
-  legacy:legacy&&{generation:legacy.generation,generatedAt:legacy.manifest.generatedAt,goodDataAgeHours:hours(now-Date.parse(legacy.health?.lastSuccessfulRefresh))},
+  legacy:legacy&&{generation:legacy.generation,generatedAt:legacy.manifest.generatedAt,goodDataAgeHours:hours(now-Date.parse(freshnessStamp(s.source,legacy)))},
   freeze:frozen&&{generation:frozen.generation,generatedAt:frozen.manifest.generatedAt,pointerSha256:sha(s.frozen.value.bytes),expiresAt:iso(expiresMs),hoursToExpiry:hours(remaining),expired:remaining<=0,
    note:'ALREADY_CURRENT verlaengert den Verfall nicht; nur ein Re-Freeze auf einen neueren Quell-GOOD tut das'},
   checks};
