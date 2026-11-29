@@ -11,7 +11,8 @@ import { tmpdir } from "node:os";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { spawnSync } from "node:child_process";
-import { runCheck, normalizedJson, formatReport } from "../../scripts/core/drift-check.mjs";
+import { createHash } from "node:crypto";
+import { runCheck, runFollow, normalizedJson, formatReport } from "../../scripts/core/drift-check.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 const REG = JSON.parse(readFileSync(join(ROOT, "core/registry/drift-checks.json"), "utf8"));
@@ -23,9 +24,16 @@ test("DR-1 · Register: eindeutige Pruefungen, Erzeuger und Pfade sind da, Befeh
   const ids = REG.checks.map((c) => c.id);
   assert.equal(new Set(ids).size, ids.length, "ids eindeutig");
   for (const c of REG.checks) {
-    assert.ok(c.label && c.producer && Array.isArray(c.command) && c.command.length >= 2, c.id + ": Pflichtfelder");
+    assert.ok(c.label && c.producer, c.id + ": Pflichtfelder");
     assert.ok(Array.isArray(c.paths) && c.paths.length > 0, c.id + ": paths");
     for (const p of c.paths) assert.ok(existsSync(join(ROOT, p)), c.id + ": Pfad fehlt: " + p);
+    if (c.mode === "follow") {
+      for (const f of [c.artifact, c.source, ...(c.changedAtFrom || []).map((r) => r.split("#")[0])]) assert.ok(existsSync(join(ROOT, f)), c.id + ": Datei fehlt: " + f);
+      assert.ok(c.artifactShaPath && c.changedAtFrom && c.changedAtFrom.length, c.id + ": follow braucht artifactShaPath und changedAtFrom");
+      assert.ok(c.paths.includes(c.artifact), c.id + ": das Artefakt steht in paths");
+      continue;
+    }
+    assert.ok(Array.isArray(c.command) && c.command.length >= 2, c.id + ": Befehl");
     const script = c.command.find((a) => /\.(m?js|cjs|py)$/.test(a));
     assert.ok(script && existsSync(join(ROOT, script)), c.id + ": Erzeuger-Skript fehlt: " + script);
     assert.ok(c.producer.includes(script), c.id + ": producer nennt das Skript des Befehls");
@@ -119,4 +127,27 @@ test("DR-7 · core-ci.yml: Job drift laeuft nur ueber Wecker/Handstart, nur lese
   assert.match(job, /issues: write/);
   assert.ok(!/git (commit|push)|push-with-retry|contents: write/.test(job), "drift schreibt nichts ins Repository");
   assert.ok(!/\$\{\{ inputs\./.test(job.replace(/inputs\.zeitplan/g, "")), "Eingaben nur ueber env");
+});
+
+test("DR-8 · Folge-Pruefung: passt der sha256, ist es ok; passt er nicht, wartet es bis 6 h und ist danach Drift; ohne Hash (Altbestand) ok", () => {
+  const sha = (t) => createHash("sha256").update(t).digest("hex");
+  const w = werkstatt({
+    "quelle.json": '{"stand":1}\n',
+    "artefakt.json": JSON.stringify({ stamm: { sourceSha256: sha('{"stand":1}\n') } }),
+    "eignung.json": '{"generatedAt":"2026-11-29T00:00:00Z"}\n'
+  });
+  const pruef = { id: "f", label: "f", producer: "x", mode: "follow", artifact: "artefakt.json", artifactShaPath: "stamm.sourceSha256", source: "quelle.json", changedAtFrom: ["eignung.json#generatedAt"], paths: ["artefakt.json"] };
+  const jetzt = Date.parse("2026-11-29T03:00:00Z");
+  try {
+    assert.equal(runFollow(w.dir, pruef, jetzt).ok, true, "Hash passt");
+    writeFileSync(join(w.dir, "quelle.json"), '{"stand":2}\n');
+    const warten = runFollow(w.dir, pruef, jetzt); // Quelle seit 3 h neu
+    assert.equal(warten.ok, true); assert.match(warten.note, /wartet auf die Materialisierung/);
+    const stale = runFollow(w.dir, pruef, Date.parse("2026-11-29T07:00:00Z")); // seit 7 h
+    assert.equal(stale.ok, false); assert.match(stale.drift[0].art, /folgt der Quelle nicht/); assert.equal(stale.drift[0].file, "artefakt.json");
+    assert.match(formatReport([stale]), /DRIFT f[\s\S]*folgt der Quelle nicht/);
+    writeFileSync(join(w.dir, "artefakt.json"), JSON.stringify({ stamm: {} }));
+    assert.equal(runFollow(w.dir, pruef, Date.parse("2026-11-29T07:00:00Z")).ok, true, "Altbestand ohne Hash gilt wie in den Tests");
+    assert.equal(runFollow(w.dir, { ...pruef, artifact: "fehlt.json" }, jetzt).ok, false, "fehlende Datei ist ein Fehler");
+  } finally { w.cleanup(); }
 });
