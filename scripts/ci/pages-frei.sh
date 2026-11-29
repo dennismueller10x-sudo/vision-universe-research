@@ -9,6 +9,10 @@
 # (14:24 UTC mergte ein Produkt-PR, der Voll-Release hielt die Gruppe 23 min und liess die Takte 14:25-14:43 ausfallen). Ob ein PR pages-release
 # ausloest, entscheidet der push-Pfadfilter aus pages-release.yml (pages-release-pfade.mjs): Doku-, Test- und scripts/ci-Pfade loesen nichts aus.
 # Ohne --pr ist der Inhalt unbekannt: im Fenster gilt das als "loest aus". Es gibt keinen Schalter zum Umgehen.
+# BASIS-PRUEFUNG (Steuerung 29.11.2026, Anlass PG-1 auf main nach #2493): Mit --pr gilt zuerst: Hat main seit der Basis des PR-Heads (merge-base)
+# Vertrags- oder Testdateien geaendert (core/registry/**, core/tests/**, **/tests/**, .github/workflows/**, scripts/ci/**), endet das Skript mit
+# Exit 1 "Branch von main aktualisieren und Gate neu abwarten": die PR-CI lief dann gegen einen aelteren Vertrag als den, der nach dem Merge gilt
+# (kein Merge-Queue). Reine Datencommits auf main loesen das nicht aus. Gilt auch ausserhalb des Boersenfensters und ohne pages-release-Bezug.
 # Aufruf: scripts/ci/pages-frei.sh [--pr <nummer>] [max-minuten-warten, Standard 0]   (braucht gh, node; GH_REPO oder git-Remote)
 # Exit 0 = frei (mergen), 1 = belegt oder Boersenfenster (nicht mergen, spaeter wieder fragen), 2 = Fehler (API nicht lesbar: nie als frei werten).
 # Nur REST und eine Abfrage je Takt (30 s), wie wait-gate.sh. Testhilfen: PAGES_FREI_SLEEP.
@@ -16,6 +20,17 @@ set -uo pipefail
 pr=""; if [ "${1:-}" = "--pr" ]; then pr="${2:?PR-Nummer nach --pr}"; shift 2; fi
 max="${1:-0}"; SLEEP="${PAGES_FREI_SLEEP:-sleep}"
 HIER="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+
+# Basis-Pruefung: nur mit --pr (ohne PR gibt es keinen Head). API-Fehler: Exit 2, nie als frei werten.
+if [ -n "$pr" ]; then
+  if ! kopf="$(gh api "repos/{owner}/{repo}/pulls/$pr" --jq '.head.sha' 2>/dev/null)" || [ -z "$kopf" ]; then echo "pages-frei: Kopf von PR $pr nicht lesbar" >&2; exit 2; fi
+  if ! basis="$(gh api "repos/{owner}/{repo}/compare/main...$kopf" --jq '.merge_base_commit.sha' 2>/dev/null)" || [ -z "$basis" ]; then echo "pages-frei: Basis von PR $pr nicht lesbar" >&2; exit 2; fi
+  if ! neu="$(gh api --paginate "repos/{owner}/{repo}/compare/$basis...main?per_page=100" --jq '.files[]?|.filename, (.previous_filename // empty)' 2>/dev/null)"; then echo "pages-frei: Aenderungen auf main seit der Basis nicht lesbar" >&2; exit 2; fi
+  vertraege="$(printf '%s\n' "$neu" | while IFS= read -r d; do case "$d" in core/registry/*|core/tests/*|*/tests/*|tests/*|.github/workflows/*|scripts/ci/*) printf '%s\n' "$d";; esac; done)"
+  if [ -n "$vertraege" ]; then
+    echo "Branch von main aktualisieren und Gate neu abwarten: main hat seit der Basis von PR $pr ($(printf '%.10s' "$basis")) Vertrags- oder Testdateien geaendert: $(printf '%s\n' "$vertraege" | head -3 | tr '\n' ' ')($(printf '%s\n' "$vertraege" | wc -l | tr -d ' ') Dateien)" >&2; exit 1
+  fi
+fi
 
 # Boersenfenster: Mo-Fr 13:30 <= UTC < 21:00 (muss zu imBoersenfenster() in pages-release-pfade.mjs passen, Test PF-9)
 dow="$(date -u +%u)"; hm="$(date -u +%H%M)"
