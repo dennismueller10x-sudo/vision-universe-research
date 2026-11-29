@@ -46,7 +46,19 @@ function tally(diag, group, cols) {
   g.titles++; if (j.up + j.down) g.titlesWithJump++; g.jumpsUp += j.up; g.jumpsDown += j.down;
 }
 
-function dqJump(cols) { let prev = NaN; for (let t = 0; t < cols.c.length; t++) { const c = cols.c[t]; if (!(c > 0)) continue; if (prev > 0) { const q = c / prev; if (q >= DQ_K || q <= 1 / DQ_K) return true; } prev = c; } return false; }
+/** Erster Tag mit einem DQ-K5-Sprung (Faktor >= 5 oder <= 1/5 gegen den letzten gueltigen Schluss), sonst -1. */
+export function dqJumpAt(cols) { let prev = NaN; for (let t = 0; t < cols.c.length; t++) { const c = cols.c[t]; if (!(c > 0)) continue; if (prev > 0) { const q = c / prev; if (q >= DQ_K || q <= 1 / DQ_K) return t; } prev = c; } return -1; }
+/** DQ-K5 ohne Blick in die Zukunft (Forschungsplan 29.11.2026, D1). Frueher fiel ein Titel ganz heraus, wenn seine Reihe
+ *  IRGENDWANN einen Sprung hatte - auch einen spaeteren als der Stichtag (Look-ahead). Jetzt endet die Reihe am Sprungtag:
+ *  alle Balken ab dem Sprung werden NaN, und der letzte gueltige Tag davor wird Endpunkt (Rueckgabe; Endwertquote 1, die
+ *  Position gilt zum letzten gueltigen Schluss als geschlossen). -1 = kein Sprung. */
+export function dqCut(cols) {
+  const tj = dqJumpAt(cols);
+  if (tj < 0) return -1;
+  for (const k of ['o', 'h', 'l', 'c', 'rc', 'v']) cols[k].fill(NaN, tj);
+  for (let t = tj - 1; t >= 0; t--) if (cols.c[t] > 0) return t;
+  return -2; // Sprung am ersten Balken: keine gueltigen Balken
+}
 
 function loadRawByTicker(dir, wanted) {
   const out = new Map(), files = [];
@@ -64,7 +76,7 @@ function loadRawByTicker(dir, wanted) {
 export function loadMarket({ workDir, delistedDir = null, delistedRawDir = null, to = null, limit = 0, log = console.log }) {
   const diagnostics = { jumps2to5: {}, delistedColumns: {} }, delistedCik = new Map();
   const cal = loadCalendar(ROOT, to), T = cal.dates.length, dayIdx = new Map(cal.dates.map((d, i) => [d, i]));
-  const counts = { current: 0, currentNoBars: 0, delisted: 0, delistedNoRaw: 0, dqExcluded: 0, loaded: 0 };
+  const counts = { current: 0, currentNoBars: 0, delisted: 0, delistedNoRaw: 0, dqExcluded: 0, dqTruncated: 0, loaded: 0 };
   const prepared = []; // [id, cols, terminal|null]
   let ids = fs.readdirSync(path.join(ROOT, 'quant/data/market/discover-series-long')).filter((f) => /^ref_.+\.json$/.test(f)).map((f) => f.slice(0, -5)).sort();
   if (limit) ids = ids.slice(0, limit);
@@ -77,9 +89,11 @@ export function loadMarket({ workDir, delistedDir = null, delistedRawDir = null,
       const t = dayIdx.get(String(b.date).slice(0, 10)); if (t === undefined) continue;
       cols.o[t] = +b.adjustedOpen; cols.h[t] = +b.adjustedHigh; cols.l[t] = +b.adjustedLow; cols.c[t] = +b.adjustedClose; cols.rc[t] = +b.close; cols.v[t] = +b.volume;
     }
-    if (dqJump(cols)) { counts.dqExcluded++; continue; }
+    const cut = dqCut(cols);
+    if (cut === -2) { counts.dqExcluded++; continue; }
+    if (cut >= 0) counts.dqTruncated++;
     tally(diagnostics.jumps2to5, 'heutige Titel', cols);
-    prepared.push([id, cols, null]);
+    prepared.push([id, cols, cut >= 0 ? { t: cut, recovery: 1, kind: 'DQ_K5_CUT' } : null]);
   }
   if (delistedDir) {
     const D = require(path.join(ROOT, 'quant/engines/research-delisted-series.cjs'));
@@ -106,11 +120,15 @@ export function loadMarket({ workDir, delistedDir = null, delistedRawDir = null,
         cols.o[t] = adj(b.open) * tr; cols.h[t] = adj(b.high) * tr; cols.l[t] = adj(b.low) * tr; cols.c[t] = adj(b.close) * tr; cols.rc[t] = b.close; cols.v[t] = b.volume;
         lastT = t;
       });
-      if (dqJump(cols)) { counts.dqExcluded++; continue; }
+      const cut = dqCut(cols);
+      if (cut === -2) { counts.dqExcluded++; continue; }
+      if (cut >= 0) counts.dqTruncated++;
       tally(diagnostics.jumps2to5, 'delistete Titel', cols);
       const kind = String(doc.listingLifecycle.terminal?.kind || 'UNKNOWN').toUpperCase();
       delistedCik.set(doc.securityId, String(doc.listingLifecycle.cik ?? '').padStart(10, '0'));
-      prepared.push([doc.securityId, cols, lastT >= 0 ? { t: lastT, recovery: RECOVERY[kind] ?? RECOVERY.UNKNOWN, kind } : null]);
+      /* Schnitt vor dem echten Ende: Endpunkt ist der letzte gueltige Tag vor dem Sprung (Endwertquote 1), nicht das Delisting. */
+      prepared.push([doc.securityId, cols, cut >= 0 ? { t: cut, recovery: 1, kind: 'DQ_K5_CUT' }
+        : lastT >= 0 ? { t: lastT, recovery: RECOVERY[kind] ?? RECOVERY.UNKNOWN, kind } : null]);
     }
   }
   const m = allocate(cal.dates, prepared.map((p) => p[0]));
