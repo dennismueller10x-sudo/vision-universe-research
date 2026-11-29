@@ -321,14 +321,19 @@
     return 'https://www.sec.gov/Archives/edgar/data/' + String(Number(cik)) + '/' + accn.replace(/-/g, '') + '/';
   }
 
-  /* Suche in der Discover-Suchliste (entries: {s:Symbol, n:Name}) mit der gemeinsamen Suchlogik core/search.js
-     (genauer Name oder genaues Kürzel zuerst, dann Anfang, dann enthalten, zuletzt Tippfehler); bei gleichem Rang das kürzere Kürzel. */
-  var Search = typeof module !== 'undefined' && module.exports ? require('../../core/search.js') : global.VUCore && global.VUCore.Search;
-  function searchFields(e) { return { name: e.n, ticker: e.s }; }
-  function searchOrder(a, b) { return a.s.length - b.s.length || (a.s < b.s ? -1 : a.s > b.s ? 1 : 0); }
+  /* Suche in der Discover-Suchliste (entries: {s:Symbol, n:Name}). Exakter Ticker zuerst, dann Anfang, dann enthalten. */
   function search(entries, q, limit) {
-    return Search.find(entries || [], q, { get: searchFields, order: searchOrder, limit: limit || 8, accept: function (e) { return !!e.s; } })
-      .hits.map(function (h) { return { ticker: h.item.s, name: h.item.n || h.item.s }; });
+    var t = String(q || '').trim().toLowerCase();
+    if (!t) return [];
+    var out = [];
+    (entries || []).forEach(function (e) {
+      if (!e || !e.s) return;
+      var s = e.s.toLowerCase(), n = String(e.n || '').toLowerCase(), r = -1;
+      if (s === t) r = 0; else if (s.indexOf(t) === 0) r = 1; else if (n.indexOf(t) === 0) r = 2; else if (n.indexOf(t) >= 0) r = 3;
+      if (r >= 0) out.push({ r: r, s: e.s, n: e.n || e.s });
+    });
+    out.sort(function (a, b) { return a.r - b.r || a.s.length - b.s.length || (a.s < b.s ? -1 : 1); });
+    return out.slice(0, limit || 8).map(function (x) { return { ticker: x.s, name: x.n }; });
   }
 
   function parseRoute(hash) {

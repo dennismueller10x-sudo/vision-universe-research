@@ -1767,17 +1767,15 @@
     if (syms.length < max) main.append(h('button', { class: 'sc-btn sc-btn-secondary sc-btn-block', type: 'button', style: { marginTop: '8px' }, onclick: function () { openStockSearch(function (sym) { if (state.cmp.indexOf(sym) < 0) go({ cmp: state.cmp.concat([sym]) }, { replace: true }); else closeTop(); }); } }, [icon('plus'), 'Weitere Aktie hinzufügen']));
     main.append(h('div', { class: 'sc-list', style: { marginTop: '16px' } }, syms.map(function (sym) { return h('button', { class: 'sc-row', type: 'button', onclick: function () { openQuick(sym); } }, [logo(sym), h('div', { class: 'sc-row-main' }, [h('b', { text: 'Quick Research: ' + sym }), h('span', { text: d.name(d.indexOf(sym)) })]), icon('next')]); })));
   }
-  function stockSearchFields(i) { var d = ds(); return { name: d.name(i), ticker: d.symbol(i) }; }
   function openStockSearch(onPick) {
     var d = ds(), s = openSheet({ title: 'Aktie suchen', full: true, focus: 'input' });
     var input = h('input', { type: 'search', placeholder: 'Name oder Kürzel', 'aria-label': 'Aktie suchen', autocomplete: 'off' });
     var list = h('div', { class: 'sc-card sc-compact' });
     s.body.append(h('div', { class: 'sc-search' }, h('label', {}, [icon('search'), input])), list);
-    /* Gemeinsame Suchlogik (core/search.js): Rangfolge und Tippfehler wie in der globalen Suche; bei gleichem Rang der größere Börsenwert. */
-    var rows = d._stockSearchRows; if (!rows) { rows = []; for (var k = 0; k < d.size; k++) rows.push(k); d._stockSearchRows = rows; }
     function paint() {
-      var t = input.value.trim();
-      var out = t ? window.VUCore.Search.find(rows, t, { get: stockSearchFields, order: function (a, b) { return (d.cols.mcap[b] || 0) - (d.cols.mcap[a] || 0) || a - b; }, limit: 40 }).hits.map(function (x) { return x.item; }) : [];
+      var t = input.value.trim().toUpperCase(), out = [];
+      if (t) for (var i = 0; i < d.size && out.length < 40; i++) { var sy = d.symbol(i), nm = String(d.name(i)).toUpperCase(); if (sy.indexOf(t) === 0 || nm.indexOf(t) >= 0) out.push(i); }
+      out.sort(function (a, b) { return (d.symbol(a) === t ? -1 : 0) - (d.symbol(b) === t ? -1 : 0) || (d.cols.mcap[b] || 0) - (d.cols.mcap[a] || 0); });
       list.replaceChildren.apply(list, out.length ? out.map(function (i) { var sy = d.symbol(i); return h('div', { class: 'sc-cr', role: 'button', tabindex: '0', onclick: function () { onPick(sy); }, onkeydown: function (e) { if (e.key === 'Enter') onPick(sy); } }, [logo(sy), h('div', { class: 'sc-cr-main' }, [h('b', { text: d.name(i) }), h('span', { text: sy })]), h('div', { class: 'sc-cr-side sc-num' }, h('b', { text: F.format('marketCap', d.value('marketCap', i)) }))]); })
         : [h('p', { class: 'sc-note', style: { padding: '14px' }, text: t ? 'Keine Aktie gefunden.' : 'Tippe einen Namen oder ein Kürzel.' })]);
     }
@@ -1814,7 +1812,6 @@
       h('a', { class: 'vu-btn vu-btn--line', href: '/discover/#/watchlist' }, 'Bearbeiten')]));
   }
   // ------------------------------------------------------------ Start
-  var kriterium = new URLSearchParams(location.search).get('kriterium'); // vor dem ersten Zeichnen lesen: die Adresse wird danach auf den Abfragezustand gekürzt
   function boot() {
     state.error = null; state.loaded = false; state.preview = null; readURL(); render();
     /* Startansicht ohne Link-Zustand: zuerst die Kopfdatei (wenige KB) zeichnen.
@@ -1826,9 +1823,7 @@
       state.preview = i;
       if (previewing()) render();
     });
-    adapter.load().then(function () { var keep = previewing(); state.loaded = true; readURL(); history.replaceState({ sc: 1 }, '', location.href); render({ keepScroll: keep }); if (state.persp) openLibrary({ persp: state.persp });
-      /* Einstieg aus der Suche (Gruppe „Begriffe“): ?kriterium=<id> öffnet das Kriterium mit seiner Erklärung. */
-      if (kriterium && F.field(kriterium)) { openDetail(kriterium, {}); kriterium = null; } })
+    adapter.load().then(function () { var keep = previewing(); state.loaded = true; readURL(); history.replaceState({ sc: 1 }, '', location.href); render({ keepScroll: keep }); if (state.persp) openLibrary({ persp: state.persp }); })
       .catch(function (e) { state.loaded = true; state.error = String(e && e.message || e); render(); });
   }
   boot();

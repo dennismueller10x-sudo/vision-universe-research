@@ -93,9 +93,7 @@ test('Route und Suche: Bindestrich-Ticker, exakter Treffer zuerst, ungueltige Ei
   assert.equal(M.parseRoute('#/<script>').view, 'home');
   assert.equal(M.stockPath('brk-b'), '/discover/data/stocks/US_REAL/BRK-B.json');
   const entries = [{ s: 'PLTR', n: 'Palantir' }, { s: 'PL', n: 'Planet Labs' }, { s: 'APLT', n: 'Applied Therapeutics' }, { s: 'X', n: 'Pl Corp' }];
-  // Gemeinsame Suchlogik (core/search.js, 29.11.2026): genauer Name ohne Rechtsform ("Pl Corp") vor genauem Kürzel, dann Anfang, dann enthalten.
-  assert.deepEqual(M.search(entries, 'pl').map((h) => h.ticker), ['X', 'PL', 'PLTR', 'APLT']);
-  assert.deepEqual(M.search(entries, 'palantr').map((h) => h.ticker), ['PLTR'], 'Tippfehler findet den Titel');
+  assert.deepEqual(M.search(entries, 'pl').map((h) => h.ticker), ['PL', 'PLTR', 'X', 'APLT']);
   assert.deepEqual(M.search(entries, '  '), []);
 });
 

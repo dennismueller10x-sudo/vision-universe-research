@@ -22,15 +22,6 @@
   var RECENT_KEY = "vu-discover-recent-search-v1";
   var KNOWN = ["NVDA", "AAPL", "TSLA", "MSFT"];
   var THEMES = ["kuenstliche-intelligenz", "kernenergie-uran", "raumfahrt", "cybersecurity"];
-  /* Handelsplatz in Worten: unterscheidet zwei Notierungen desselben Unternehmens (SAP an Xetra in Euro, SAP in den USA in Dollar). */
-  var VENUES = { XETR: "Xetra", XAMS: "Euronext Amsterdam", XBRU: "Euronext Brüssel", XPAR: "Euronext Paris", XMIL: "Borsa Italiana", XMAD: "Börse Madrid",
-                 XSWX: "SIX Swiss Exchange", XWBO: "Wiener Börse", XCSE: "Nasdaq Kopenhagen", XSTO: "Nasdaq Stockholm" };
-  var TERMS_PATH = "/core/search-terms.json", termsCache = null;
-  function terms() { if (!termsCache) termsCache = S.loadJSON(TERMS_PATH).then(function (x) { return (x && x.terms) || []; }).catch(function () { termsCache = null; return []; }); return termsCache; }
-  function venue(hit, mark) {
-    if (hit.region === "EUROPE") return [VENUES[hit.mic] || hit.mic, hit.currency, mark && mark.twin ? "Heimatbörse" : null];
-    return [mark && mark.twin ? "US-Notierung · USD" : null, hit.nameFallback ? "Name nicht hinterlegt" : (hit.a || hit.sec)];
-  }
   var QUESTIONS = ["Was heißt KGV?", "Welche Aktien stehen auf dem Jahreshoch?", "Was macht ein Marktbarometer?"];
 
   function isNum(v) { return typeof v === "number" && Number.isFinite(v); }
@@ -163,7 +154,6 @@
         if (token !== sequence || input.value.trim() !== q) return;
         treffer = index.entries;
         zeichnen(index, q);
-        terms().then(function (list) { if (token === sequence && input.value.trim() === q) begriffe(list, q); });
       }).catch(function () {
         if (token !== sequence) return;
         S.clear(results); treffer = []; S.clear(extra); group.hidden = true;
@@ -172,20 +162,18 @@
     }
 
     function zeichnen(index, q) {
-      S.clear(results); S.clear(extra); S.clear(begriffBox);
+      S.clear(results); S.clear(extra);
       group.hidden = !treffer.length;
-      var marks = index.marks || [];
-      /* Nur ähnliche Schreibweisen gefunden (Tippfehler): das steht in der Überschrift, nicht als stiller Ersatz. */
-      group.textContent = index.fuzzyOnly ? "Meintest du? · " + treffer.length + " ähnliche Schreibweise" + (treffer.length === 1 ? "" : "n") : "Aktien · " + treffer.length + " Treffer";
+      group.textContent = "Aktien · " + treffer.length + " Treffer";
       hint.textContent = treffer.length ? "Tipp: Suche nach Name, Kürzel (NVDA) oder Thema. Enter öffnet den ersten Treffer."
-        : index.notice || "Kein Titel in »" + index.universeLabel + "« passt zu „" + input.value + "“.";
+        : "Kein Titel in »" + index.universeLabel + "« passt zu „" + input.value + "“.";
       treffer.forEach(function (hit, i) {
         var sym = hit.displaySymbol || hit.s;
         var knopf = el("button", { class: "dx-result" + (i === 0 ? " is-first" : ""), type: "button", role: "option",
                                    "aria-selected": "false", "data-world": hit.w || null }, [
           logo(hit.region === "EUROPE" ? (hit.logoKey || sym) : hit.s),
           el("span", { class: "nm" }, [marked(hit.n || hit.s, q),
-            el("em", {}, [marked(sym, q), document.createTextNode(venue(hit, marks[i]).concat([hit.m ? null : "Modelltitel", hit.h ? "am Jahreshoch" : null, marks[i] && marks[i].fuzzy && !index.fuzzyOnly ? "ähnliche Schreibweise" : null]).filter(Boolean).map(function (x) { return " · " + x; }).join(""))])]),
+            el("em", {}, [marked(sym, q), document.createTextNode([hit.a || hit.sec, hit.m ? null : "Modelltitel", hit.h ? "am Jahreshoch" : null].filter(Boolean).map(function (x) { return " · " + x; }).join(""))])]),
           pill(hit.r)
         ]);
         knopf.addEventListener("click", function () { oeffnen(i); });
@@ -206,24 +194,10 @@
           return a;
         })));
       }
-      extra.append(begriffBox);
       links("Themen", themes, function (t) { return T.href(t); }, function (t) { return t.title; }, function (t) { return t.short + " · " + t.line; });
       links("Strategien", strategies, function (r) { return "#/strategien/" + r.rowId; }, function (r) { return D.V3 ? D.V3.rowTitle(r) : r.title; }, function (r) { return (r.matched ? r.matched + " Treffer · " : "") + String(r.subtitle || "").split(" — ")[0]; });
       extra.append(el("p", { class: "vu-ltag dx-search-group", text: "Frag die KI" }),
         el("a", { class: "vu-navcard dx-ask-q", href: atlasHref(q) }, [el("span", { class: "dx-ask-ic", "aria-hidden": "true" }, [svgIcon("spark", 16)]), el("span", { class: "vu-navcard__text" }, [el("b", { text: "„" + q + "“ als Frage an die KI senden" })]), svgIcon("next", 16)]));
-    }
-
-    /* Fachbegriffe als eigene Gruppe: Titel, vorhandene Erklärung, Sprung zur Quelle (Screener-Kriterium, Glossar, Academy). */
-    var begriffBox = el("div", { class: "dx-search-terms" });
-    function begriffe(list, q) {
-      S.clear(begriffBox);
-      var found = global.VUCore.Search.terms(list, q, 4);
-      if (!found.length) return;
-      begriffBox.append(el("p", { class: "vu-ltag dx-search-group", text: "Begriffe" }), el("div", { class: "dx-links" }, found.map(function (t) {
-        var a = el("a", { class: "dx-link", href: t.href, title: t.d }, [el("span", { class: "nm" }, [marked(t.t, q), el("em", { text: t.g + (t.d ? " · " + t.d : "") })]), svgIcon("next", 16)]);
-        a.onclick = function () { schliessen(); };
-        return a;
-      })));
     }
 
     function markieren(i) {
@@ -254,7 +228,6 @@
       global.setTimeout(function () { input.focus(); }, 60);
       /* Gemeinsamer Index (USA + Europa) und Europa-Freigabe schon beim Oeffnen anstossen - bis zur ersten Eingabe laufen sie. */
       if (D.GlobalUniverse && D.GlobalUniverse.warm) D.GlobalUniverse.warm();
-      terms();
     }
 
     function schliessen() {

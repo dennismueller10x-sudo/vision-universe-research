@@ -187,17 +187,6 @@ Ranglisten bleiben über „Alle anzeigen" erreichbar.
 `prefers-reduced-motion` vollständig: keine Einblendungen, kein
 automatischer Wechsel der Eingangsfläche, keine Hover-Skalierung.
 
-### Suche (29.11.2026)
-
-Eine Suchlogik für alle Suchfelder: `core/search.js` (UMD). Discover/globale Suche (`core/discover-universe.js#query`), Fundamental (`fundamental/engine/model.js#search`) und Screener „Aktie suchen“ rufen sie; keine zweite Kopie.
-
-- **Rangfolge:** genauer Name, genaues Kürzel (`brk.b`/`brk-b`/`brk b`/`brkb`), Wortanfang, Kennung (Alias, ISIN, WKN), enthalten, zuletzt ähnliche Schreibweise. Genaue Treffer stehen immer vor unscharfen.
-- **Tippfehler:** Damerau-Levenshtein mit Längenschranke (4–6 Zeichen ein Fehler, ab 7 zwei), nur wenn die genaue Suche weniger als fünf Treffer hat; Wörter unter vier Zeichen und Kürzel werden nie unscharf verglichen. Die Oberfläche überschreibt solche Treffer mit „Meintest du?“.
-- **Zwei Notierungen desselben Unternehmens** (SAP an Xetra und in den USA) bleiben zwei Treffer, weil es zwei Wertpapiere mit eigenem Kurs, eigener Währung und eigener Seite sind; sie tragen Handelsplatz und Währung („Xetra · EUR · Heimatbörse“, „US-Notierung · USD“), die Heimatbörse steht zuerst.
-- **ISIN/WKN:** ISINs liegen nur für die Europa-Titel vor; die WKN wird für deutsche ISINs aus deren Aufbau gelesen (`DE000` + WKN + Prüfziffer). Für US-Titel fehlt eine CUSIP-/ISIN-Quelle im Wertpapierstamm; eine ISIN- oder WKN-förmige Eingabe ohne Treffer bekommt einen Hinweis statt „nichts gefunden“.
-- **Begriffe:** `core/search-terms.json` (Erzeuger `scripts/core/build-search-terms.mjs`, Vertragstest `core/tests/search.test.mjs`) sammelt vorhandene Erklärungen aus Screener-Kriterien, Technical-Glossar und Academy; die Suche zeigt sie als Gruppe „Begriffe“. ETFs sind nicht in der Suche.
-- **Einträge ohne Firmennamen** tragen im globalen Index ihr Kürzel als Anzeigenamen (`nameFallback`).
-
 ## 4b. Drei Ebenen (Consumer Layer)
 
 Discover zeigt auf der ersten Ebene keine Scores mehr. Die Trennung:
