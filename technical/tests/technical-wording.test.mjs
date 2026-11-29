@@ -69,7 +69,10 @@ test("Wortwahl: kein wording[].avoid-Begriff im sichtbaren Text von Technical", 
   assert.ok(TERMS.includes("Kaufempfehlung") && TERMS.includes("Einstiegszone") && TERMS.includes("Live-Signal"));
   assert.ok(FILES.includes("technical/app.js") && FILES.includes("technical/engine/model.js"));
   const hits = [];
-  for (const t of TERMS) hits.push(...hitsOf(new RegExp("(^|[^\\p{L}])" + esc(t) + "(?![\\p{L}])", "iu")));
+  /* Ausnahme Trade-Ideen (Owner-Entscheidung 29.11.2026, Weg A wie Elliott „Großes Bild“, docs/legal/WORTWAHL.md):
+     technical/ideen/ darf die Kursmarken Einstiegszone, Kursziel und Absicherung nennen, stets „laut Methode“; sonst gilt die Tabelle. */
+  const KURSMARKEN = new Set(["Einstiegszone", "Kursziel", "Absicherung"]);
+  for (const t of TERMS) hits.push(...hitsOf(new RegExp("(^|[^\\p{L}])" + esc(t) + "(?![\\p{L}])", "iu"), KURSMARKEN.has(t) ? (f) => !f.replace(/\\/g, "/").startsWith("technical/ideen/") : null));
   assert.deepEqual(hits, []);
 });
 
