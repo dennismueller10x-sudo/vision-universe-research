@@ -483,7 +483,8 @@ def overlap_report(records, market):
             "TECHNICAL_AND_FUNDAMENTAL": _pct(len(tech_ids & fund_ids), gesamt),
         },
         "acceptedMarketDataState": _accepted_state(market, len(preis), len(technisch), gesamt,
-                                                   zugaenge=_zugaenge_im_stand(records, preis_ids, tech_ids)),
+                                                   zugaenge=_zugaenge_im_stand(records, preis_ids, tech_ids),
+                                                   abgaenge=_abgaenge_im_stand(records)),
     }
 
 
@@ -575,7 +576,85 @@ def erklaerte_zugaenge(akzeptiert, preis, technisch, gesamt, zugaenge):
     return z, None
 
 
-def _accepted_state(market, preis, technisch, gesamt, zugaenge=None):
+# Belegte Abgangsgruende (Steuerung 28.11.2026): nur Abgaenge, die die Eignung mit Beleg ausgeschlossen hat. Dieselben
+# Klassen wie die Freigabeliste der Umfangsregression (scripts/company_intelligence/universe-regression.mjs) plus die
+# uebrigen CONFIRMED_LISTING_ENDED-Ereignisse der Regeln A-E (scripts/market/apply-ended-listings.mjs).
+BELEGTE_ABGANGSGRUENDE = ("CONFIRMED_LISTING_ENDED:", "CONFIRMED_NON_EQUITY:")
+ROOT_DIR = Path(__file__).resolve().parents[3]
+
+
+def _abgaenge_im_stand(records, root=None):
+    """Liefert eine Funktion: () -> Abgaenge seit der Messung je Titel, oder None ohne gemessene Mitgliederliste."""
+    root = Path(root) if root else ROOT_DIR
+    aktuell = {r["memberId"] for r in records}
+
+    def fuer():
+        try:
+            cm = json.loads((root / "quant" / "data" / "market" / "history" / "coverage-metrics.json").read_text())
+        except (OSError, ValueError):
+            return None
+        gemessen = ((cm.get("measuredProduct") or {}).get("securityIds"))
+        if not isinstance(gemessen, list):
+            return None
+        try:
+            elig = json.loads((root / "quant" / "data" / "market" / "security-master" / "eligibility.json").read_text())
+            grund = {d.get("securityId"): (d.get("product_eligibility"), d.get("product_eligibility_reason")) for d in elig.get("decisions") or []}
+        except (OSError, ValueError):
+            grund = {}
+        uni = {}
+        try:
+            for x in json.loads((root / "quant" / "data" / "market" / "scale" / "universe-FULL_UNIVERSE.json").read_text()).get("securities") or []:
+                uni[x.get("securityId")] = str(x.get("ticker") or "").upper()
+        except (OSError, ValueError):
+            pass
+        nicht_chart = set((cm.get("CHART_AVAILABILITY") or {}).get("notRenderableSymbols") or [])
+        nicht_tech = set((cm.get("TECHNICAL_HISTORY_ELIGIBILITY") or {}).get("tooShortSymbols") or [])
+        weg = sorted(set(gemessen) - aktuell)
+        neu = sorted(aktuell - set(gemessen))
+        unbelegt = [m for m in weg if not (grund.get(m, (None, None))[0] == "EXCLUDED"
+                                          and str(grund.get(m, (None, None))[1] or "").startswith(BELEGTE_ABGANGSGRUENDE))]
+        return {"members": weg, "neu": neu, "unbelegt": unbelegt, "gemessen": len(gemessen),
+                "gedecktChart": sum(1 for m in weg if uni.get(m, m) not in nicht_chart),
+                "gedecktTechnik": sum(1 for m in weg if uni.get(m, m) not in nicht_tech),
+                "gruende": sorted({str(grund.get(m, (None, None))[1]) for m in weg})}
+    return fuer
+
+
+def erklaerte_abgaenge(akzeptiert, preis, technisch, gesamt, abgaenge, zugaenge=None):
+    """Erklaerte Klasse APPROVED_UNIVERSE_EXIT (Steuerung 28.11.2026), spiegelbildlich zu APPROVED_UNIVERSE_ADDITION.
+
+    Angenommen nur, wenn (1) die gemessene Mitgliederliste vorliegt und genau zum abgenommenen Umfang passt, (2) jeder
+    Titel, der seit der Messung fehlt, in der Eignung EXCLUDED mit einem belegten Abgangsgrund steht, (3) Kurs- und
+    Technik-Abweichung genau minus die Zahl der Abgaenge sind, die in der Messung gedeckt waren (nicht in deren
+    Ausnahmeliste). Mit Zugaengen zugleich nur, wenn jeder Zugang freigegeben ist und beide Teile zusammen aufgehen:
+    Abweichung = Zugaenge - gedeckte Abgaenge. Gibt (abgaenge, befund) zurueck; (None, None) = nicht anwendbar.
+    """
+    basis = akzeptiert.get("PRODUCT_TITLES")
+    if not isinstance(basis, int) or abgaenge is None:
+        return None, None
+    a = abgaenge()
+    if a is None or not a["members"]:
+        return None, None
+    if a["gemessen"] != basis:
+        return a, "Gemessene Mitgliederliste (%d) passt nicht zum abgenommenen Umfang (%d)" % (a["gemessen"], basis)
+    if a["unbelegt"]:
+        return a, "Abgaenge ohne belegten Grund: " + ", ".join(a["unbelegt"][:20])
+    neu = a["neu"]
+    if neu:
+        frei = zugaenge(basis) if zugaenge else {"members": []}
+        ohne = [m for m in neu if m not in set(frei.get("members") or [])]
+        if ohne:
+            return a, "Zugaenge ohne Freigabe neben den Abgaengen: " + ", ".join(ohne[:20])
+    if gesamt != basis - len(a["members"]) + len(neu):
+        return a, "Produktumfang %d passt nicht zu %d - %d Abgaengen + %d Zugaengen" % (gesamt, basis, len(a["members"]), len(neu))
+    soll = (len(neu) - a["gedecktChart"], len(neu) - a["gedecktTechnik"])
+    ist = (preis - akzeptiert["HISTORICAL_CHART_AVAILABLE"], technisch - akzeptiert["TECHNICAL_HISTORY_ELIGIBLE"])
+    if ist != soll:
+        return a, "Kurs-/Technik-Abweichung %s ist nicht genau Zugaenge minus gedeckte Abgaenge %s" % (ist, soll)
+    return a, None
+
+
+def _accepted_state(market, preis, technisch, gesamt, zugaenge=None, abgaenge=None):
     """Der abgenommene R2-Stand gegen die eigene Rechnung - GEPRUEFT.
 
     Frueher stand hier eine Differenz, weil die Marktdatenseite nur als
@@ -606,7 +685,19 @@ def _accepted_state(market, preis, technisch, gesamt, zugaenge=None):
 
     # Freigegebene Zugaenge seit der Abnahme werden angenommen und als Hinweis berichtet; alles andere bleibt rot.
     hinweis = None
-    if not stimmt and kanonisch:
+    if not stimmt and kanonisch and abgaenge is not None:
+        a, befund_a = erklaerte_abgaenge(akzeptiert, preis, technisch, gesamt, abgaenge, zugaenge)
+        if a is not None and befund_a is None:
+            stimmt = True
+            hinweis = {"class": "APPROVED_UNIVERSE_EXIT", "count": len(a["members"]), "members": a["members"],
+                       "additions": a["neu"], "reasons": a["gruende"],
+                       "text": "%d belegte Abgaenge seit der Abnahme (%s)%s automatisch angenommen; die naechste "
+                               "Deckungsmessung (pipeline-weekly, Teil deckung) nimmt den neuen Umfang in den Stand auf."
+                               % (len(a["members"]), ", ".join(a["gruende"]),
+                                  (" und %d freigegebene Zugaenge" % len(a["neu"])) if a["neu"] else "")}
+        elif befund_a:
+            hinweis = {"class": "NOT_AUTO_ACCEPTED", "reason": befund_a}
+    if not stimmt and kanonisch and hinweis is None:
         z, befund = erklaerte_zugaenge(akzeptiert, preis, technisch, gesamt, zugaenge)
         if z is not None and befund is None:
             stimmt = True
