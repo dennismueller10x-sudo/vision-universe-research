@@ -44,10 +44,12 @@ import { industryLeadership } from './context-evidence.mjs';
 import { fundamentalEvidence } from './minervini-components.mjs';
 import { isoWeekKey } from '../../engine/indicators.mjs';
 import { makeWeinsteinGroupMembership, cikCandidatesFromSegments } from '../adapters/industry-groups.mjs';
+import { marketOn as kkMarketOn } from './kk-breakout-fidelity.mjs';
+import { CORRELATION_VARIANTS, createCorrelationGroupProvider } from './turtle-correlation.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(HERE, '..', '..', '..', '..');
-export const ST_DIAGNOSE_VERSION = 'st-diagnose-1.2.0';
+export const ST_DIAGNOSE_VERSION = 'st-diagnose-1.3.0';
 export const DIAG_METHODS = Object.freeze(['TURTLE_S1', 'TURTLE_S2', 'DARVAS', 'KK_BREAKOUT', 'HOLY_GRAIL_W_RAS97', 'BUYABLE_GAP_UP', 'WEINSTEIN_INVESTOR']);
 export const COSTS = Object.freeze({ REF: Object.freeze({ slippageBps: 10, commissionBps: 1 }), LOW: Object.freeze({ slippageBps: 3, commissionBps: 1 }), ZERO: Object.freeze({ slippageBps: 0, commissionBps: 0 }) });
 export const SELECTION = Object.freeze({ topK: 5, lookback: 126, rule: 'je Handelstag nur die topK Signale mit der höchsten Rendite über lookback Sitzungen bis zum Signalschluss (kausal)' });
@@ -334,10 +336,83 @@ export function buildTechnoGroups(ds, { classification, cikCandidates }) {
   return buildGroupStrength(ds, membership, { minMembers: v.minMembers });
 }
 
+/**
+ * Engine-Stufe (Owner 29.11.2026: Verlust-Methoden verbessern, ohne die Grundmethode zu ändern). Nur Regeln, die die
+ * Quelle selbst nennt und die bisher manuell blieben, je kumulativ ab der ehrlichen Basis (günstige Kosten, Tageskerze
+ * optimistisch):
+ *  E1 TECHNO  Auswahl laut Quelle (TECHNO_RULES);
+ *  E2 MARKET  Marktlage laut Quelle: Darvas DAR-SF-MARKET und Morales/Kacher (BGU) „bestätigter Aufwärtstrend“ = SPY über
+ *             steigender 200-Tage-Linie; Kullamägi = SMA10 > SMA20, beide steigend (KK_FIDELITY_RULES, FID);
+ *  E3 SIZING  Positionsgröße laut Quelle: Darvas wenige große Positionen (5 × 20 %, DAR-B15 Konzentration);
+ *             Kullamägi 1 % Risiko je Trade, höchstens 5 Positionen (KK-001, FID-4).
+ * Turtle: E1 = Grenzen für korrelierte Positionen (TUR-LIMIT6/10) über die Korrelationsgruppen RAW-126-70-50.
+ * Holy Grail: die Quelle nennt weder Markt- noch Auswahlregel; keine Stufe.
+ */
+export const ENGINE_SPECS = Object.freeze({
+  DARVAS: Object.freeze({ techno: ['LEADER', 'GROUP', 'EARNINGS'], market: 'SPY_ABOVE_RISING_SMA200', sizing: Object.freeze({ mode: 'WEIGHT', weight: 0.20 }), maxOpenPositions: 5, source: 'DAR-SF-SELECTION, DAR-SF-MARKET, DAR-MR-SIZING (wenige konzentrierte Positionen)' }),
+  KK_BREAKOUT: Object.freeze({ techno: ['LEADER'], market: 'KK_SMA10_SMA20_RISING', sizing: Object.freeze({ mode: 'RISK', riskFraction: 0.01 }), maxOpenPositions: 5, source: 'KK-SF-PRIORITY, KK Marktfilter (FID), KK-001/FID-4 Größe' }),
+  BUYABLE_GAP_UP: Object.freeze({ techno: ['LEADER', 'EARNINGS'], market: 'SPY_ABOVE_RISING_SMA200', sizing: null, maxOpenPositions: null, source: 'MOKA-SF-BGU-CONTEXT, Kauf nur im bestätigten Aufwärtstrend' }),
+});
+export const ENGINE_METHODS = Object.freeze([...Object.keys(ENGINE_SPECS), 'TURTLE_S1', 'TURTLE_S2']);
+
+/** Marktlage je Datum aus dem Benchmark (Schluss des Signaltags, kausal). */
+export function marketDates(benchmark, rule) {
+  if (rule === 'KK_SMA10_SMA20_RISING') return kkMarketOn(benchmark);
+  const on = new Set(), c = benchmark.map((b) => b.close);
+  const sma = (i, n) => { if (i < n - 1) return null; let s = 0; for (let k = i - n + 1; k <= i; k++) { if (!fin(c[k])) return null; s += c[k]; } return s / n; };
+  for (let i = 0; i < c.length; i++) { const m = sma(i, 200), m0 = sma(i - 20, 200); if (fin(m) && fin(m0) && c[i] > m && m > m0) on.add(benchmark[i].date); }
+  return on;
+}
+/** Wrapper: Signal nur, wenn Auswahl (optional) und Marktlage (optional) erfüllt sind. */
+export function gatedAdapter(inner, ds, prepared, { built = null, techno = null, market = null, counts = {} }) {
+  const secOf = new Map(); for (const s of ds.securities) { const c = prepared.get(s.id); if (c) secOf.set(c, s); }
+  return {
+    ...inner, version: `${inner.version}+gated`,
+    signalAt(ctx, i, c) {
+      const st = inner.signalAt(ctx, i, c); if (!st) return null;
+      const sec = secOf.get(ctx); if (!sec) return null;
+      const d = sec.bars[i].date;
+      counts.checked = (counts.checked || 0) + 1;
+      if (market && !market.has(d)) { counts.MARKET_OFF = (counts.MARKET_OFF || 0) + 1; return null; }
+      if (techno) { const r = technoCheck(sec, d, built, techno); if (!r.pass) { counts.TECHNO_FAILED = (counts.TECHNO_FAILED || 0) + 1; return null; } }
+      counts.passed = (counts.passed || 0) + 1;
+      return st;
+    },
+  };
+}
+export function compareEngine(ds, key, { built, window = L.WINDOW, log = () => {} } = {}) {
+  if (key === 'TURTLE_S1' || key === 'TURTLE_S2') {
+    const system = key === 'TURTLE_S1' ? 'S1' : 'S2', P = { ...TURTLE_PARAMS, unitRiskFraction: TURTLE_STOCK_RISK };
+    const groupsOf = createCorrelationGroupProvider(ds, CORRELATION_VARIANTS[0], { unknownPolicy: 'REPORT_ONLY' }).groupsOf;
+    const run = (g) => { const r = runTurtle(ds, { system, from: window.from, to: window.to, scenario: 'S0_LAST_PRICE', slippageBps: COSTS.LOW.slippageBps, commissionBps: COSTS.LOW.commissionBps, entryBarOrder: 'OPTIMISTIC_CERTAIN_RULE', P, groupsOf: g }); return pick(summarizeRun({ run: r, trades: r.positionTrades.map((t) => ({ status: 'CLOSED', pnl: t.pnl })), metricTrades: r.positionTrades }, ds), r); };
+    const out = { key, steps: { E0_BASE: run(null), E1_CORRELATION_LIMITS: run(groupsOf) }, source: 'TUR-LIMIT6 / TUR-LIMIT10 (Korrelationsgruppen RAW-126-COMPLETE-70-50)' };
+    log(`${key} ENGINE: ${out.steps.E0_BASE.trades} -> ${out.steps.E1_CORRELATION_LIMITS.trades} trades`);
+    return out;
+  }
+  const spec = ENGINE_SPECS[key], lc = SF5_LIFECYCLES.find((x) => x.key === key);
+  if (!spec || !lc) throw new Error(`NO_ENGINE_SPEC ${key}`);
+  const base = { ...variantConfig(lc, { id: 'REF', changes: {} }), intrabarOrder: 'OPTIMISTIC' };
+  const market = spec.market ? marketDates(ds.benchmark, spec.market) : null;
+  const run = ({ techno = null, mkt = null, sizing = null, maxOpen = null }) => {
+    const cfg = sizing ? { ...base, sizing } : base, prepared = prepareAll(ds, lc.adapter, cfg), counts = {};
+    const adapter = techno || mkt ? gatedAdapter(lc.adapter, ds, prepared, { built, techno, market: mkt, counts }) : lc.adapter;
+    const policy = { ...PLATFORM_RESEARCH_PORTFOLIO_POLICY, ...COSTS.LOW, ...(maxOpen ? { maxOpenPositions: maxOpen } : {}) };
+    const r = runResearchLifecycle(ds, { adapter, config: cfg, policy, prepared, from: window.from, to: window.to });
+    return { ...pick(summarizeRun({ run: r, trades: r.trades, metricTrades: r.trades.filter((t) => t.status === 'CLOSED') }, ds), r), filter: counts };
+  };
+  const steps = { E0_BASE: run({}) };
+  steps.E1_TECHNO = run({ techno: spec.techno });
+  steps.E2_MARKET = run({ techno: spec.techno, mkt: market });
+  if (spec.sizing || spec.maxOpenPositions) steps.E3_SIZING = run({ techno: spec.techno, mkt: market, sizing: spec.sizing, maxOpen: spec.maxOpenPositions });
+  log(`${key} ENGINE: ${steps.E0_BASE.trades} -> ${Object.values(steps).at(-1).trades} trades`);
+  return { key, source: spec.source, spec, marketShare: market ? market.size / ds.benchmark.length : null, steps };
+}
+
 export function publicPart(result) {
   return { schema: 'st-diagnose-public-1.0.0', ...LABEL, receipt: result.receipt, methods: Object.fromEntries(Object.entries(result.methods).map(([k, m]) => [k, m.steps
     ? { population: m.population, steps: Object.fromEntries(Object.entries(m.steps).map(([s, x]) => [s, { trades: x.trades ?? null }])) }
     : m.before ? { rules: m.rules, tradesBefore: m.before.trades, tradesAfter: m.after.trades }
+    : m.steps && m.source ? { steps: Object.fromEntries(Object.entries(m.steps).map(([k2, x]) => [k2, { trades: x.trades ?? null }])) }
     : { population: m.population, tradesAll: m.honest?.trades ?? null, tradesTop1000: m.top1000?.trades ?? null }])) };
 }
 
@@ -350,8 +425,8 @@ async function main() {
   const reviewerPem = arg('--reviewer-key') ? fs.readFileSync(arg('--reviewer-key'), 'utf8') : null;
   if (!reviewerPem || !/BEGIN PUBLIC KEY/.test(reviewerPem)) die('REVIEWER_KEY_REQUIRED');
   const kind = arg('--kind') || 'waterfall';
-  if (!['waterfall', 'top1000', 'techno'].includes(kind)) die('KIND_INVALID');
-  const allowed = kind === 'top1000' ? TOP1000_METHODS : kind === 'techno' ? TECHNO_METHODS : DIAG_METHODS;
+  if (!['waterfall', 'top1000', 'techno', 'engine'].includes(kind)) die('KIND_INVALID');
+  const allowed = kind === 'top1000' ? TOP1000_METHODS : kind === 'techno' ? TECHNO_METHODS : kind === 'engine' ? ENGINE_METHODS : DIAG_METHODS;
   const methods = (arg('--methods') || allowed.join(',')).split(',').filter(Boolean);
   for (const m of methods) if (!allowed.includes(m)) die(`METHOD_INVALID ${m}`);
   const t0 = Date.now(), log = (m) => console.log(`[st-hist-top5 +${Math.round((Date.now() - t0) / 1000)}s] ${m}`);
@@ -369,21 +444,21 @@ async function main() {
   const ds0 = datasetFromPit(pit); attachSecPit(ds0, secPit);
   const datasetSha256 = K.sha256(K.canonicalJson(v.dataset));
   // Speicher: CIK-Kandidaten aus den Segmenten jetzt, danach die Rohreihen freigeben (ds0 trägt eigene Bars)
-  const cikCandidates = kind === 'techno' ? cikCandidatesFromSegments(pit.segs, Object.fromEntries(Object.entries(secPit).map(([k, v]) => [k, { cik: v.cik, how: v.how }]))) : null;
+  const cikCandidates = kind === 'techno' || kind === 'engine' ? cikCandidatesFromSegments(pit.segs, Object.fromEntries(Object.entries(secPit).map(([k, v]) => [k, { cik: v.cik, how: v.how }]))) : null;
   for (const seg of pit.segs) seg.raw = null;
   const qa = S.applyQuarantine(ds0, { mode: 'DQ-K5-BOOK' });
   log(`universe A: ${ds0.securities.length} segments`);
   const result = { schema: 'st-diagnose-result-1.0.0', ...LABEL, window: { name: L.WINDOW_NAME, ...L.WINDOW }, costs: COSTS, steps: STEPS, quarantine: qa.census, methods: {} };
   result.kind = kind;
   let built = null;
-  if (kind === 'techno') {
+  if (kind === 'techno' || (kind === 'engine' && methods.some((m) => ENGINE_SPECS[m]?.techno))) {
     const { loadSicHistory } = await import('../../../core/load-sic-history.mjs');
     const classification = loadSicHistory({ ciks: new Set([...cikCandidates.values()].flat().map((c) => c.cik)) });
     built = buildTechnoGroups(qa.ds, { classification, cikCandidates });
     if (built.status !== 'BUILT') die(`GROUPS_NOT_BUILT ${built.reason || ''}`, 3);
     log(`groups built: ${built.groups.size}`);
   }
-  for (const key of methods) result.methods[key] = kind === 'top1000' ? compareTop1000(qa.ds, key, { log }) : kind === 'techno' ? compareTechno(qa.ds, key, { built, log }) : diagnoseMethod(qa.ds, key, { log });
+  for (const key of methods) result.methods[key] = kind === 'top1000' ? compareTop1000(qa.ds, key, { log }) : kind === 'techno' ? compareTechno(qa.ds, key, { built, log }) : kind === 'engine' ? compareEngine(qa.ds, key, { built, log }) : diagnoseMethod(qa.ds, key, { log });
   result.receipt = { version: ST_DIAGNOSE_VERSION, kind, snapshotId, datasetSha256, datasetVerified: v.datasetVerified, codeVersionChanged: !!v.codeVersionChanged, methods, runId: process.env.GITHUB_RUN_ID || 'local', commit: process.env.GITHUB_SHA || null };
   result.receipt.resultSha256 = sha(result.methods);
   fs.mkdirSync(OUT, { recursive: true });
