@@ -34,6 +34,7 @@ Geltende Vertragstests (alle in Core-CI, laufen auf jedem PR):
 | `core/tests/exchange-registry.test.mjs` (EX) | eine Quelle für US-Handelsplätze: `core/exchanges.js` (regulär, MIC, Familie/SEC-Schreibweise, OTC); Stamm, Company Master, Klassifikation, Frische, Expansion und Freigabeliste lesen daraus; keine neue Börsentabelle außerhalb (benannte Ausnahmen) |
 | `core/tests/name-discover-follow.test.mjs` (NF) | jeder Workflow-Job, der `company-names.json` committet, baut Discover mit dem Erzeuger neu (mit Nachprüfung) und committet `discover/data` mit |
 | `core/tests/master-survivorship-follow.test.mjs` (MS) | jeder Workflow-Job, der `us-security-master.json` committet, baut den Stammabschnitt des Survivorship-Inventars neu (`build-survivorship-control.mjs --master-only`) und committet ihn mit |
+| `core/tests/rebase-regenerate.test.mjs` (RB) | jeder Commit-Schritt, der einen abgeleiteten Pfad der UF-Kette schreibt, baut nach dem Rebase mit den Erzeugern neu (`PUSH_REGENERATE`, `commit-and-push.sh` und `push-with-retry.sh`), statt den eigenen alten Stand zu schieben; offene Schritte stehen in einer Liste, die nur kleiner werden darf |
 
 Was von den Pfad-Gates bleibt:
 
