@@ -276,16 +276,6 @@ export function groupTrendCached(built, group, week) {
   }
   return v;
 }
-const CHECK_CACHE = new WeakMap();
-/** Ergebnis je Titel, Tag und Regelsatz einmal je Gruppenindex (gilt für alle Läufe derselben Methode). */
-export function technoCheckCached(sec, date, built, rules) {
-  if (!built || typeof built !== 'object') return technoCheck(sec, date, built, rules);
-  let m = CHECK_CACHE.get(built); if (!m) { m = new Map(); CHECK_CACHE.set(built, m); }
-  const k = rules.join(',') + '|' + sec.id + '|' + date; let v = m.get(k);
-  if (!v) { v = technoCheck(sec, date, built, rules); m.set(k, v); }
-  return v;
-}
-
 /** Prüft die techno-fundamentalen Regeln für einen Titel an einem Signaltag (nur Wissen bis zum Vortag bzw. Meldedatum). */
 export function technoCheck(sec, date, built, rules) {
   const out = { pass: true, failed: [] };
@@ -307,16 +297,16 @@ export function technoCheck(sec, date, built, rules) {
 export function technoAdapter(inner, ds, cfg, prepared, { built, rules, counts = {} }) {
   const secOf = new Map();
   for (const s of ds.securities) { const c = prepared.get(s.id); if (c) secOf.set(c, s); }
-  const memo = new Map();
   return {
     ...inner, version: `${inner.version}+techno-${rules.join('-')}`,
     signalAt(ctx, i, c) {
       const st = inner.signalAt(ctx, i, c); if (!st) return null;
       const sec = secOf.get(ctx); if (!sec) return null;
       const d = sec.bars[i].date, key = sec.id + '|' + d;
-      let r = memo.get(key);
-      if (!r) { r = technoCheckCached(sec, d, built, rules); memo.set(key, r); counts.checked = (counts.checked || 0) + 1; if (r.pass) counts.passed = (counts.passed || 0) + 1; for (const f of r.failed) counts[f] = (counts[f] || 0) + 1; }
-      return r.pass ? st : null;
+      // die Engine fragt je Titel und Tag einmal; kein Speicher je Signal (Darvas: Millionen stehender Boxen)
+      const c0 = technoCheck(sec, d, built, rules), r = c0.pass;
+      counts.checked = (counts.checked || 0) + 1; if (r) counts.passed = (counts.passed || 0) + 1; for (const f of c0.failed) counts[f] = (counts[f] || 0) + 1;
+      return r ? st : null;
     },
   };
 }
@@ -377,6 +367,10 @@ async function main() {
   if (!buf || !buf.length) die('SEC_PIT_MISSING', 3);
   const secPit = JSON.parse(zlib.gunzipSync(buf).toString('utf8'));
   const ds0 = datasetFromPit(pit); attachSecPit(ds0, secPit);
+  const datasetSha256 = K.sha256(K.canonicalJson(v.dataset));
+  // Speicher: CIK-Kandidaten aus den Segmenten jetzt, danach die Rohreihen freigeben (ds0 trägt eigene Bars)
+  const cikCandidates = kind === 'techno' ? cikCandidatesFromSegments(pit.segs, Object.fromEntries(Object.entries(secPit).map(([k, v]) => [k, { cik: v.cik, how: v.how }]))) : null;
+  for (const seg of pit.segs) seg.raw = null;
   const qa = S.applyQuarantine(ds0, { mode: 'DQ-K5-BOOK' });
   log(`universe A: ${ds0.securities.length} segments`);
   const result = { schema: 'st-diagnose-result-1.0.0', ...LABEL, window: { name: L.WINDOW_NAME, ...L.WINDOW }, costs: COSTS, steps: STEPS, quarantine: qa.census, methods: {} };
@@ -384,14 +378,13 @@ async function main() {
   let built = null;
   if (kind === 'techno') {
     const { loadSicHistory } = await import('../../../core/load-sic-history.mjs');
-    const cikCandidates = cikCandidatesFromSegments(pit.segs, Object.fromEntries(Object.entries(secPit).map(([k, v]) => [k, { cik: v.cik, how: v.how }])));
     const classification = loadSicHistory({ ciks: new Set([...cikCandidates.values()].flat().map((c) => c.cik)) });
     built = buildTechnoGroups(qa.ds, { classification, cikCandidates });
     if (built.status !== 'BUILT') die(`GROUPS_NOT_BUILT ${built.reason || ''}`, 3);
     log(`groups built: ${built.groups.size}`);
   }
   for (const key of methods) result.methods[key] = kind === 'top1000' ? compareTop1000(qa.ds, key, { log }) : kind === 'techno' ? compareTechno(qa.ds, key, { built, log }) : diagnoseMethod(qa.ds, key, { log });
-  result.receipt = { version: ST_DIAGNOSE_VERSION, kind, snapshotId, datasetSha256: K.sha256(K.canonicalJson(v.dataset)), datasetVerified: v.datasetVerified, codeVersionChanged: !!v.codeVersionChanged, methods, runId: process.env.GITHUB_RUN_ID || 'local', commit: process.env.GITHUB_SHA || null };
+  result.receipt = { version: ST_DIAGNOSE_VERSION, kind, snapshotId, datasetSha256, datasetVerified: v.datasetVerified, codeVersionChanged: !!v.codeVersionChanged, methods, runId: process.env.GITHUB_RUN_ID || 'local', commit: process.env.GITHUB_SHA || null };
   result.receipt.resultSha256 = sha(result.methods);
   fs.mkdirSync(OUT, { recursive: true });
   const plain = Buffer.from(JSON.stringify(result));
