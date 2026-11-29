@@ -1,38 +1,38 @@
 {
   "schemaVersion": "deploy-preconditions-1.0.0",
   "auftrag": "Owner-Freigabe 17.09.2026: Deployment nur bei gruenen Nachweisen",
-  "checkedAt": "2026-11-21T15:09:53.250Z",
+  "checkedAt": "2026-11-29T03:52:05.957Z",
   "maxAgeHours": 24,
   "conditions": [
     {
       "name": "ZERO_COST",
       "status": "FAIL",
-      "reason": "Der Lastbericht ist 1561.23 h alt (erlaubt: 24 h).",
+      "reason": "Der Lastbericht ist 131.7 h alt (erlaubt: 24 h).",
       "evidence": null
     },
     {
       "name": "TIINGO_DYNAMIC_SUBSCRIPTION",
       "status": "FAIL",
-      "reason": "Der Nachweis ist 1561.28 h alt.",
+      "reason": "Der Nachweis ist 131.8 h alt.",
       "evidence": null
     },
     {
       "name": "50_ACTIVE_SYMBOL_LOAD",
       "status": "PASS",
-      "reason": "50 von 50 Titeln abonniert, 19.57 Ereignisse/s, CPU 0.6 %, Kontingent 0.1 %.",
+      "reason": "50 von 50 Titeln abonniert, 16.17 Ereignisse/s, CPU 0.66 %, Kontingent 0.1 %.",
       "evidence": {
         "symbols": 50,
         "coverageOk": true,
-        "eventsPerSecond": 19.57,
-        "cpuPercent": 0.6
+        "eventsPerSecond": 16.17,
+        "cpuPercent": 0.66
       }
     },
     {
       "name": "REALTIME_FALLBACK",
       "status": "PASS",
-      "reason": "222 Tests gruen, darunter Abriss, Ablehnung, erschoepftes Kontingent und geschlossene Boerse.",
+      "reason": "233 Tests gruen, darunter Abriss, Ablehnung, erschoepftes Kontingent und geschlossene Boerse.",
       "evidence": {
-        "total": 222,
+        "total": 233,
         "suites": [
           {
             "suite": "subscription-manager",
@@ -55,8 +55,8 @@
           {
             "suite": "worker/vu-live",
             "pattern": "worker/tests/vu-live.test.mjs",
-            "tests": 48,
-            "pass": 48,
+            "tests": 50,
+            "pass": 50,
             "fail": 0,
             "exitCode": 0,
             "ok": true
@@ -64,8 +64,8 @@
           {
             "suite": "discover/live-stream",
             "pattern": "discover/tests/live-stream.test.mjs",
-            "tests": 21,
-            "pass": 21,
+            "tests": 25,
+            "pass": 25,
             "fail": 0,
             "exitCode": 0,
             "ok": true
@@ -73,8 +73,8 @@
           {
             "suite": "discover/live-hub",
             "pattern": "discover/tests/live-hub.test.mjs",
-            "tests": 9,
-            "pass": 9,
+            "tests": 14,
+            "pass": 14,
             "fail": 0,
             "exitCode": 0,
             "ok": true
@@ -139,15 +139,15 @@
     {
       "name": "SECRET_SCAN",
       "status": "PASS",
-      "reason": "29571 Dateien geprueft, keine Zugangsdaten.",
+      "reason": "28711 Dateien geprueft, keine Zugangsdaten.",
       "evidence": {
-        "files": 29571
+        "files": 28711
       }
     },
     {
       "name": "PAID_SERVICES_ENABLED",
       "status": "PASS",
-      "reason": "Nichts Kostenpflichtiges konfiguriert; die Durable-Object-Klasse ist SQLite-gestuetzt, wie es der kostenlose Tarif verlangt; und in 1846 ausfuehrbaren Dateien steht kein Aufruf, der einen Tarif aendern koennte.",
+      "reason": "Nichts Kostenpflichtiges konfiguriert; die Durable-Object-Klasse ist SQLite-gestuetzt, wie es der kostenlose Tarif verlangt; und in 1929 ausfuehrbaren Dateien steht kein Aufruf, der einen Tarif aendern koennte.",
       "evidence": {
         "found": [],
         "sqliteBacked": true,
