@@ -328,6 +328,8 @@
       var stories = story(V), on = st.story >= 0 ? stories[st.story] : null;
       root.innerHTML = '<div class="st' + (st.t1 != null ? " st-past" : "") + '" style="height:' + H + 'px">' + head(V) + '<div class="st-svgbox"></div><div class="st-bub" hidden></div><button type="button" class="st-back">Zurück zu heute →</button>' +
         (farOf(V) && !V.tm && st.story < 0 ? '<div class="st-farseg" role="group" aria-label="Zeithorizont" style="top:' + ((W < 560 ? 162 : 150) - 2) + 'px"><button type="button" data-far="0" aria-pressed="' + !(st.farK > 0) + '">Nächste Ziele</button><button type="button" data-far="1" aria-pressed="' + (st.farK > 0) + '">Fernziel ' + num(farOf(V).lo) + "–" + num(farOf(V).hi) + " $</button></div>" : "") +
+        /* Story oben sichtbar (Owner 29.11.2026: der Knopf unten lag auf dem Handy unter dem Bildrand) */
+        (!V.tm && st.story < 0 ? '<button type="button" class="st-play st-play-top" style="top:' + ((W < 560 ? 162 : 150) - 2 + (farOf(V) ? 44 : 0)) + 'px">▶ Story: die Wellen erklärt</button>' : "") +
         (on ? '<div class="st-story" role="button" tabindex="0" aria-label="Weiter"><div class="st-bars">' + stories.map(function (_, i) { return '<i class="' + (i < st.story ? "done" : i === st.story ? "on" : "") + '"><b></b></i>'; }).join("") +
           '</div><p class="st-cap">' + esc(on.s) + '</p><p class="st-tap">Tippen für weiter · <button type="button" class="st-x">Beenden</button></p></div>'
           : '<div class="st-ctl"><div class="st-seg" role="group" aria-label="Zeitraum">' + seg.map(function (s) { return '<button type="button" data-r="' + s[0] + '" aria-pressed="' + (st.range === s[0]) + '">' + s[1] + "</button>"; }).join("") +
@@ -342,7 +344,7 @@
       var run = root.querySelector(".st-run"); if (run) run.addEventListener("click", function () { if (runT) halt(); else { if (st.tm >= SN.snaps.length - 1) snap(0); runT = setInterval(function () { if (st.tm >= SN.snaps.length - 1) halt(); else snap(st.tm + 1); }, 1150); run.textContent = "❚❚"; } });
       var ex = root.querySelector(".st-exit"); if (ex) ex.addEventListener("click", function () { halt(); st.tm = null; st.t0 = null; st.reveal = false; st.intro = true; stage = null; paint(); });
       root.querySelectorAll(".st-seg button").forEach(function (bt) { bt.addEventListener("click", function () { root.querySelectorAll(".st-seg button").forEach(function (o) { o.setAttribute("aria-pressed", String(o === bt)); }); setRange(bt.getAttribute("data-r"), view()); }); });
-      var play = root.querySelector(".st-play"); if (play) play.addEventListener("click", function () { go(0); });
+      root.querySelectorAll(".st-play:not(.st-exit)").forEach(function (pl) { pl.addEventListener("click", function () { go(0); }); });
       var sb = root.querySelector(".st-story"); if (sb) {
         sb.addEventListener("click", function (ev) { if (ev.target.classList.contains("st-x")) { stop(); return; } go(st.story + 1); });
         sb.addEventListener("keydown", function (ev) { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); go(st.story + 1); } if (ev.key === "Escape") stop(); });
@@ -501,6 +503,8 @@
         '<p class="st-note">Zählung von oben auf Wochen- und Monatsschlusskursen nach Frost &amp; Prechter, Elliott Wave Principle. Zonen ohne Zeitangabe, keine Wahrscheinlichkeit. Analyse nach einer Methode, keine Anlageberatung.</p>';
     }
     paint();
+    /* Beim ersten Besuch auf diesem Gerät spielt die Story einmal von selbst (Owner 29.11.2026); danach nur über den Knopf */
+    try { if (!opt.noAutoStory && global.localStorage && !global.localStorage.getItem("vu-elliott-story-seen")) { global.localStorage.setItem("vu-elliott-story-seen", "1"); setTimeout(function () { if (root.isConnected && st.story < 0 && st.tm == null) go(0); }, 1400); } } catch (e) {}
     var rt = null; global.addEventListener("resize", function () { clearTimeout(rt); rt = setTimeout(function () { if (root.isConnected) { stage = null; paint(); } }, 180); });
     return root;
   }
