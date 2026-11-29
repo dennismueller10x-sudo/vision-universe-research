@@ -276,6 +276,26 @@
     };
   }
 
+  /**
+   * Abonnement, das nur lebt, solange der Knoten im Bild ist (IntersectionObserver, 80 px Rand oben und unten):
+   * ausserhalb des Bildes - auch wenn der Knoten aus dem Dokument genommen wird (Routenwechsel, Abbau der
+   * Startseite) - wird sofort gekuendigt, beim Wiedereintritt neu abonniert (der Snapshot liegt im Zwischenspeicher).
+   * Beobachtet wird, was der Aufrufer uebergibt: bei einem Karussell der Abschnitt, nicht die einzelne Folie (der Scrollbereich
+   * schneidet seitliche Folien fuer den IntersectionObserver ab, auch mit weitem Rand).
+   * Liefert die endgueltige Kuendigung. Ohne IntersectionObserver: wie subscribe.
+   */
+  function subscribeVisible(node, symbol, cb) {
+    var IO = global.IntersectionObserver, abo = null, io = null, fertig = false;
+    function an() { if (!abo && !fertig) abo = subscribe(symbol, cb); }
+    function aus() { if (abo) { abo(); abo = null; } }
+    if (!IO || !node) { an(); return function () { fertig = true; aus(); }; }
+    io = new IO(function (eintraege) {
+      eintraege.forEach(function (e) { if (e.isIntersecting) an(); else aus(); });
+    }, { rootMargin: "80px 0px" });
+    io.observe(node);
+    return function () { fertig = true; aus(); io.disconnect(); };
+  }
+
   /** Vorladen ohne Abonnement: die naechste Karte beim Wischen. */
   function prefetch(symbol) {
     if (!st.enabled) return;
@@ -576,13 +596,21 @@
     return true;
   }
 
+  /* Mit Semantik (Schema 1.1.0) zaehlt nur ein TRADE wie in quant/api/live-relay-client.js#decode; ohne Semantik (aelterer Worker) wie bisher. */
+  function zeileZaehlt(n, i) {
+    if (!Array.isArray(n.semantics)) return true;
+    var sem = n.semantics[i];
+    return n.schemaVersion === "vu-live-update-1.1.0" && !!sem && sem.priceType === "TRADE" && sem.messageForm === "iexTyped";
+  }
+
   function stromNachricht(n) {
     if (n.op === "u" && Array.isArray(n.v)) {
       var jetzt = st.now().getTime();
       var betroffen = [];
-      n.v.forEach(function (z) {
+      n.v.forEach(function (z, i) {
         if (!Array.isArray(z) || z.length < 2) return;
         var sym = String(z[0]).toUpperCase();
+        if (!zeileZaehlt(n, i)) { lv.stats.angebote = (lv.stats.angebote || 0) + 1; return; }
         lv.werte[sym] = { price: z[1], at: z[2] || jetzt, open: z[3], high: z[4], low: z[5], close: z[6],
                           /* Wann der Anbieter den Kurs gesehen hat. Damit
                              laesst sich die Strecke auseinandernehmen:
@@ -787,7 +815,7 @@
     MODULE_VERSION: MODULE_VERSION,
     init: init,
     enabled: function () { return st.enabled; },
-    subscribe: subscribe, prefetch: prefetch, peek: peek, entryFor: entryFor, resolveEntry: resolveEntry,
+    subscribe: subscribe, subscribeVisible: subscribeVisible, prefetch: prefetch, peek: peek, entryFor: entryFor, resolveEntry: resolveEntry,
     /* Der Strom. Alles darunter ist Auskunft, nichts davon Steuerung -
        ausser liveClose(), das ein Test oder ein Seitenwechsel braucht. */
     live: live,

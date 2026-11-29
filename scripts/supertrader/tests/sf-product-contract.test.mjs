@@ -33,7 +33,7 @@ const has = (res, prefix) => res.errors.some((e) => e.startsWith(prefix));
 const PINNED_CONTRACT_SHA256 = 'ea3e59ae8919dcb75bfa28ce6f618b2d2273a53182d44ae82e7a172ba0f6a9b3';
 
 const SF8_DAILY_WORKFLOW = 'supertrader-sf8-candidates.yml';
-const ALARM_IF = "    if: always() && needs.candidates.result != 'skipped' && (needs.candidates.outputs.auto == 'true' || (github.event_name == 'schedule' || inputs.zeitplan != '') || (inputs.mode == 'auto' && github.ref == 'refs/heads/main'))";
+const ALARM_IF = "    if: always() && needs.candidates.result != 'skipped' && (needs.candidates.outputs.auto == 'true' || (inputs.zeitplan != '') || (inputs.mode == 'auto' && github.ref == 'refs/heads/main'))";
 // Ein Zeitgeber (RUNBOOK §10): der Takt kommt als workflow_dispatch mit Eingang zeitplan vom Cloudflare-Wecker.
 const JOB_IF = "    if: vars.SF8_CANDIDATES_ENABLED == 'true' && ((github.event_name == 'workflow_dispatch' && !inputs.zeitplan) || vars.SF8_AUTO_PUBLISH == 'true')";
 const EVENT_ENV = "          EVENT: ${{ inputs.zeitplan && 'schedule' || github.event_name }}";
@@ -457,13 +457,11 @@ test('SF8-DAILY-ALARM: roter automatischer Lauf alarmiert auch vor dem Schritt m
     ['workflow_dispatch', 'auto', 'cancelled', '', true, 'Anstoß mode=auto abgebrochen vor dem Schritt mode'],
     ['workflow_dispatch', 'auto', 'failure', 'true', true, 'Anstoß mode=auto scheitert nach dem Schritt mode'],
     ['workflow_dispatch', 'auto', 'success', 'true', true, 'grüner automatischer Lauf schließt das Issue'],
-    ['schedule', '', 'failure', '', true, 'Zeitplan scheitert vor dem Schritt mode'],
-    ['schedule', '', 'success', 'true', true, 'grüner Zeitplanlauf'],
+    ['workflow_dispatch', '', 'success', 'true', true, 'grüner Wecker-Takt', MAIN, '43 11 * * 2-6'],
     ['workflow_dispatch', 'manual', 'failure', '', false, 'manueller Lauf scheitert vor dem Schritt mode'],
     ['workflow_dispatch', 'manual', 'failure', 'false', false, 'manueller Lauf scheitert'],
     ['workflow_dispatch', 'manual', 'success', 'false', false, 'manueller Lauf grün'],
     ['workflow_dispatch', 'auto', 'skipped', '', false, 'Job übersprungen (Schalter aus)'],
-    ['schedule', '', 'skipped', '', false, 'Zeitplan ohne SF8_AUTO_PUBLISH'],
     ['workflow_dispatch', '', 'failure', '', true, 'Wecker-Takt scheitert vor dem Schritt mode', MAIN, '43 11 * * 2-6'],
     ['workflow_dispatch', '', 'skipped', '', false, 'Wecker-Takt ohne SF8_AUTO_PUBLISH', MAIN, '43 11 * * 2-6'],
     ['workflow_dispatch', 'auto', 'failure', '', false, 'Probelauf mode=auto auf einem anderen Zweig (scheitert in mode)', ZWEIG],

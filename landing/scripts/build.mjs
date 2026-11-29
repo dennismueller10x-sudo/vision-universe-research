@@ -4,6 +4,27 @@ import {resolve, dirname, relative, isAbsolute} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {createHash} from 'node:crypto';
 import {mitStrukturiertenDaten, llmsTxt} from './seo.mjs';
+import {ratgeberSeiten} from './ratgeber.mjs';
+import {WEITERE, RECHT, teilenTags} from './teilen.mjs';
+
+// Umleitungen der alten Shopify-Adressen (Cloudflare Pages _redirects, Reihenfolge zählt: erste Regel gewinnt).
+export const ALTE_SHOP_ADRESSEN = [
+  // Alte Report-Seiten mit Suchnachfrage (Search Console Okt./Nov. 2026) auf die passenden Ratgeber-Artikel.
+  ['/products/aktienreport-spacex-der-jahrhundert-ipo', '/ratgeber/spacex-aktie/'],
+  ['/products/aktienreport-ki-spezial', '/ratgeber/ki-aktien/'],
+  ['/products/aktienreport-agentic-ai', '/ratgeber/ki-aktien/'],
+  ['/pages/ki', '/ratgeber/ki-aktien/'],
+  ['/pages/agentic-ai', '/ratgeber/ki-aktien/'],
+  ['/blogs/*', '/news/'],
+  ['/products/*', '/report/'],
+  ['/collections/*', '/report/'],
+  ['/pages/*', '/'],
+  ['/cart', '/'],
+  ['/cart/*', '/'],
+  ['/account', '/'],
+  ['/account/*', '/'],
+  ['/search', '/'],
+];
 
 export const root = fileURLToPath(new URL('../', import.meta.url));
 // Story-Website (Owner 17.11.2026): Unterseiten neben index.html; Bilder, Stil und Skript unter web/.
@@ -101,6 +122,9 @@ export async function build({output = resolve(root,'dist'), config = {}, product
       const version=createHash('sha256').update(await readFile(resolve(output,'legal.css'))).digest('hex').slice(0,16);
       page=page.replace(/href="((?:\.\.\/)+legal\.css)"/g,`href="$1?v=${version}"`);
     }
+    // Rechtstexte: Teilen-Angaben (Vorschaubild) nur im Bau einsetzen, die freigegebenen Quelldateien bleiben unverändert.
+    const recht = WEITERE.find(([p]) => p === path && RECHT.has(p));
+    if (recht) page = teilenTags(page, path, recht[3], recht[4]);
     if (path === 'index.html') html = page; else await writeFile(resolve(output,path),page);
   }
 
@@ -117,10 +141,13 @@ export async function build({output = resolve(root,'dist'), config = {}, product
     html=html.replace(`${attribute}="./${asset}"`,`${attribute}="./${asset}?v=${version}"`);
   }
   // Story-Website: Stil und Skript mit inhaltsabhängigen Adressen auf allen Seiten.
-  const stamp={};for(const asset of ['web/site.css','web/site.js','web/home.css','web/home.js','web/sub.css','web/sub.js','web/consent.js','web/liste.css','newsletter.js'])stamp[asset]=createHash('sha256').update(await readFile(resolve(output,asset))).digest('hex').slice(0,16);
+  const stamp={};for(const asset of ['web/site.css','web/site.js','web/home.css','web/home.js','web/sub.css','web/sub.js','web/consent.js','web/liste.css','web/news-artikel.css','web/ratgeber.css','web/ratgeber.js','newsletter.js'])stamp[asset]=createHash('sha256').update(await readFile(resolve(output,asset))).digest('hex').slice(0,16);
   for(const asset of ['marktbriefing/mb.css','marktbriefing/mb.js']){try{stamp[asset]=createHash('sha256').update(await readFile(resolve(output,asset))).digest('hex').slice(0,16);}catch{/* noch nicht vorhanden */}}
   const stampPage=(page,prefix)=>{for(const asset of Object.keys(stamp))page=page.replaceAll(`"${prefix}${asset}"`,`"${prefix}${asset}?v=${stamp[asset]}"`);return page;};
   html=stampPage(html,'./').replace('<meta name="vu-ga" content="">',`<meta name="vu-ga" content="${ga}">`);
+  // Ratgeber (scripts/ratgeber.mjs): Seiten und Startseiten-Balken aus landing/ratgeber-inhalt/.
+  const ratgeber=ratgeberSeiten();
+  html=html.replace(/<!--RATGEBER:balken-->[\s\S]*?<!--\/RATGEBER:balken-->/,'<!--RATGEBER:balken-->'+ratgeber.balken+'<!--/RATGEBER:balken-->');
   html=mitStrukturiertenDaten('index.html',html);
   await writeFile(resolve(output,'index.html'),html);
   const llmsSeiten=[{pfad:'index.html',html}];
@@ -136,6 +163,17 @@ export async function build({output = resolve(root,'dist'), config = {}, product
     else if (path === 'marktbriefing/index.html') llmsSeiten.push({pfad:path,html:page});
     await writeFile(resolve(output,path),stampPage(page,'../'.repeat(path.split('/').length-1)).replace('<meta name="vu-ga" content="">',`<meta name="vu-ga" content="${ga}">`));
   }
+  for(const r of ratgeber.seiten){
+    let page=r.html.replace('<head>','<head>\n  <meta http-equiv="Content-Security-Policy" content="'+esc(csp)+'">\n  <meta name="referrer" content="no-referrer">');
+    if (production) page = page.replace('content="noindex, nofollow"','content="index, follow"');
+    page=stampPage(page,'../'.repeat(r.pfad.split('/').length-1)).replace('<meta name="vu-ga" content="">',`<meta name="vu-ga" content="${ga}">`);
+    await mkdir(dirname(resolve(output,r.pfad)),{recursive:true});
+    await writeFile(resolve(output,r.pfad),page);
+    llmsSeiten.push({pfad:r.pfad,html:page});
+  }
+  // Unbekannte Adressen: echte 404-Seite statt stiller Startseite (Cloudflare Pages liefert 404.html mit Status 404).
+  // Die Seite bleibt immer noindex; Pfade sind absolut, daher Stempel mit Präfix "/".
+  await writeFile(resolve(output,'404.html'),stampPage(ratgeber.fehler.replace('<head>','<head>\n  <meta http-equiv="Content-Security-Policy" content="'+esc(csp)+'">\n  <meta name="referrer" content="no-referrer">'),'/').replace('<meta name="vu-ga" content="">',`<meta name="vu-ga" content="${ga}">`));
   // The partner presentation is shared by direct link only and stays out of search.
   let partner=await readFile(resolve(output,'partner/index.html'),'utf8');
   partner=partner.replace('<head>','<head>\n  <meta http-equiv="Content-Security-Policy" content="'+esc(csp)+'">\n  <meta name="referrer" content="no-referrer">');
@@ -159,12 +197,15 @@ export async function build({output = resolve(root,'dist'), config = {}, product
     await writeFile(resolve(output,page),html);
   }
   await writeFile(resolve(output,'_headers'),`/*\n  Content-Security-Policy: ${csp}\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: no-referrer\n  X-Frame-Options: DENY\n  Permissions-Policy: camera=(), microphone=(), geolocation=()\n${production?'':'  X-Robots-Tag: noindex, nofollow\n'}`);
+  // Alte Shopify-Adressen (früherer Shop unter visionuniverse.de) dauerhaft umleiten, damit Suchmaschinen und KI-Suchen
+  // die alten Aktienreport-Seiten ersetzen (docs/publishing/HANDBUCH.md §9). /policies/* bleibt: dort liegen echte Seiten.
+  await writeFile(resolve(output,'_redirects'),ALTE_SHOP_ADRESSEN.map(([von,nach])=>`${von} ${nach} 301`).join('\n')+'\n');
   // Pages handles apex -> www in custom-domain settings, not _redirects.
   // Static aliases keep the existing Research legal links working later.
   for(const [alias,target] of [['legal-notice','impressum'],['privacy-policy','datenschutz']]){
     await mkdir(resolve(output,'policies',alias),{recursive:true});
     const legal=await readFile(resolve(output,target,'index.html'),'utf8');
-    await writeFile(resolve(output,'policies',alias,'index.html'),legal.replaceAll('href="../','href="../../'));
+    await writeFile(resolve(output,'policies',alias,'index.html'),legal.replaceAll('href="../','href="../../').replaceAll('src="../','src="../../'));
   }
   await writeFile(resolve(output,'.nojekyll'),'');
   // Suche (docs/publishing/HANDBUCH.md §9): llms.txt für KI-Suchen, IndexNow-Schlüssel (derselbe wie auf research, IndexNow
@@ -172,7 +213,7 @@ export async function build({output = resolve(root,'dist'), config = {}, product
   await writeFile(resolve(output,'llms.txt'),llmsTxt(llmsSeiten));
   for (const f of (await readdir(root)).filter(f=>/^[0-9a-f]{32}\.txt$/.test(f))) await cp(resolve(root,f),resolve(output,f));
   await writeFile(resolve(output,'robots.txt'),production?'User-agent: *\nAllow: /\nSitemap: https://www.visionuniverse.de/sitemap.xml\n':'User-agent: *\nDisallow: /\n');
-  if (production) await writeFile(resolve(output,'sitemap.xml'),'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://www.visionuniverse.de/</loc></url>'+[...SITE_PAGES,...mbPages,...newsPages].map(p=>'<url><loc>https://www.visionuniverse.de/'+p.replace('index.html','')+'</loc></url>').join('')+'</urlset>');
+  if (production) await writeFile(resolve(output,'sitemap.xml'),'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://www.visionuniverse.de/</loc></url>'+[...SITE_PAGES,...mbPages,...newsPages].map(p=>'<url><loc>https://www.visionuniverse.de/'+p.replace('index.html','')+'</loc></url>').join('')+ratgeber.seiten.map(r=>'<url><loc>https://www.visionuniverse.de/'+r.pfad.replace('index.html','')+'</loc>'+(r.stand?'<lastmod>'+r.stand+'</lastmod>':'')+'</url>').join('')+'</urlset>');
   // Advanced-mode source contains binding names, never credential values.
   await cp(resolve(root,'server/newsletter.mjs'),resolve(output,'_worker.js'));
   await writeFile(resolve(output,'_routes.json'),JSON.stringify({version:1,include:['/api/*','/.newsletter-internal/*','/_worker*','/server/*'],exclude:[]}));

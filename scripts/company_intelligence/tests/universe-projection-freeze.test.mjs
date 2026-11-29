@@ -16,7 +16,7 @@ import {prefixFor} from '../public-delivery.mjs';
 import {prepareFrozenRollback} from '../frozen-rollback.mjs';
 import {refreezeFromUniverse,refreezeRollback,refreezeArchiveKey,assertLegacyScope} from '../frozen-refreeze.mjs';
 import {projectUniverseCohort,PROJECTION_KIND} from '../universe-projection.mjs';
-import {evaluatePreflight,evaluatePostcheck} from '../refreeze-auto-guard.mjs';
+import {evaluatePreflight,evaluatePostcheck,freshnessStamp,healthView} from '../refreeze-auto-guard.mjs';
 import {freezeStatus,freezeWarning,FREEZE_WARNING_MS,FREEZE_LIFETIME_MS} from '../freeze-expiry.mjs';
 
 const LEGACY=refreshConfig.consumerNamespace,ROLLBACK=universeConfig.rollbackNamespace,UNIVERSE=universeConfig.consumerNamespace,H=3600000;
@@ -75,13 +75,13 @@ async function withClock(offsetMs,fn){const real=Date.now;Date.now=()=>real()-of
 const rollout=(gen,extra='')=>`(function(g){'use strict';const cohort=["AAPL","NVDA"];const config={stage:1,${extra}cohort,eligibility:{},expectedGeneration:"${gen}",base:"/company-intelligence/data/"};g.VUCompanyIntelligenceRollout=config;})(globalThis);`;
 
 /* Lage am 08.11.: Universum live und abgenommen, Freeze 5 Tage alt (vom 46er-Stand vor der Aktivierung), Legacy-GOOD = Freeze-Bytes. */
-async function world({freezeAge=120*H,universeAge=1*H,universe:uopts={}}={}){
+async function world({freezeAge=120*H,universeAge=1*H,universe:uopts={},health:hopts={}}={}){
  const now=Date.now(),dirs=[],d=driver();
  const frozen=legacyFixture(0x71dc,new Date(now-freezeAge).toISOString());dirs.push(frozen.root);
  const u=universeFixture(0x579c,new Date(now-universeAge).toISOString(),uopts);dirs.push(u.root);
  await withClock(Math.max(0,freezeAge-24*H),async()=>{await advance(d,ROLLBACK,frozen);await advance(d,LEGACY,frozen);});
  const health={lastSuccessfulRefresh:new Date(now-universeAge).toISOString(),lastSuccessfulConsumerBuild:new Date(now-universeAge).toISOString()};
- await advance(d,UNIVERSE,u,health);
+ await advance(d,UNIVERSE,u,{...health,...hopts});
  d.objects.set(activationKey(),Buffer.from(JSON.stringify({schema:1,state:'AVAILABLE',approvalId:universeConfig.approvalId,generation:u.m.generation})));
  d.objects.set(gateKey,Buffer.from(JSON.stringify({schema:1,state:'AVAILABLE',generation:approval.consumerGeneration,approvalId:approval.approvalId})));
  d.objects.set(observedKey,Buffer.from(JSON.stringify({schema:1,generation:u.m.generation,lastSuccessfulProductionPublication:new Date(now-0.5*H).toISOString()})));
@@ -312,4 +312,62 @@ test('recoverExpired: CLI verlangt --from-universe und --confirm recover-expired
  assert.match(code,/CONFIRM" = "recover-expired"/);for(const line of code.split('\n').filter(l=>/\$\{\{\s*inputs\./.test(l)))assert.match(line,/^\s+[A-Z_]+: \$\{\{ inputs\.\w+ \}\}$/,'Eingaben nur ueber env: '+line);
  assert.match(code,/group: company-intelligence-continuous-production/);assert.match(code,/permissions:\n  contents: read/);
  assert.doesNotMatch(code,/gh workflow run|pages-release|recover_full_scope|actions:\s*write|contents:\s*write/);
+});
+
+/* Steuerung 28.11.2026: Bei Quelle universe urteilt die Frischepruefung ueber manifest.generatedAt, nicht ueber den Stempel
+   health.lastSuccessfulRefresh (im Vollumfang seit 23.11. nie neu gesetzt: LAST_REFRESH_STALE, REFRESHSLO_CRITICAL bei jedem Lauf). */
+const ago=h=>new Date(Date.now()-h*H).toISOString();
+const failedChecks=v=>v.checks.filter(c=>c.status==='FAIL').map(c=>c.id);
+
+test('Guard universe: frisches GOOD mit altem Stempel (140 h) wird freigegeben (REFREEZE), Preflight schreibt nichts',async()=>{
+ const w=await world({universeAge:1*H,health:{lastSuccessfulRefresh:ago(140)}});try{
+  const v=await w.preflight();
+  assert.equal(v.source,'universe');assert.deepEqual(failedChecks(v),[]);assert.equal(v.decision,'REFREEZE');
+  assert.ok(v.legacy.goodDataAgeHours<2,'Alter aus manifest.generatedAt, nicht aus dem Stempel: '+v.legacy.goodDataAgeHours);
+  assert.equal(w.d.puts.length,0);
+  // und der Re-Freeze selbst gelingt aus genau diesem GOOD
+  const r=await w.refreeze({expectGeneration:v.generation});assert.equal(r.status,'REFROZEN');
+ }finally{w.done();}
+});
+
+test('Guard universe: GOOD aelter als 12 h bleibt BLOCKED (auch mit frischem Stempel), 8 bis 12 h nur ueber die Health-Pruefung (HEALTHY verlangt unter 8 h)',async()=>{
+ for(const [age,blocked] of [[13,true],[9,'health'],[7,false]]){
+  const w=await world({universeAge:age*H,health:{lastSuccessfulRefresh:ago(0.5),lastSuccessfulConsumerBuild:ago(0.5)}});try{
+   const v=await w.preflight();
+   assert.equal(v.source,'universe');
+   if(blocked==='health'){assert.equal(v.decision,'BLOCKED');assert.deepEqual(failedChecks(v),['health']);assert.match(v.checks.find(c=>c.id==='health').detail,/HEALTH_WARNING; REFRESHSLO_WARNING/);}
+   else if(blocked){assert.equal(v.decision,'BLOCKED');assert.deepEqual(failedChecks(v),['refresh-fresh','health']);assert.match(v.checks.find(c=>c.id==='refresh-fresh').detail,/LAST_REFRESH_STALE/);}
+   else assert.equal(v.decision,'REFREEZE',failedChecks(v).join());
+  }finally{w.done();}
+ }
+});
+
+test('Guard universe: Fehlerstatus im GOOD, alter Build, nie gesetzter Stempel-Ersatz und Zukunftsdatum bleiben BLOCKED',async()=>{
+ // GOOD-Health mit Fehlerstatus
+ let w=await world({health:{lastSuccessfulRefresh:ago(140),failureStage:'PUBLISH',failureCode:'X_FAILED'}});try{
+  const v=await w.preflight();assert.equal(v.decision,'BLOCKED');assert.deepEqual(failedChecks(v),['health']);assert.match(v.checks.find(c=>c.id==='health').detail,/GOOD_HEALTH_FAILURE:PUBLISH\/X_FAILED/);
+ }finally{w.done();}
+ // buildSLO bleibt streng: Konsumenten-Build 14 h alt, GOOD selbst frisch
+ w=await world({health:{lastSuccessfulRefresh:ago(140),lastSuccessfulConsumerBuild:ago(14)}});try{
+  const v=await w.preflight();assert.equal(v.decision,'BLOCKED');assert.deepEqual(failedChecks(v),['health']);assert.match(v.checks.find(c=>c.id==='health').detail,/BUILDSLO_CRITICAL/);
+ }finally{w.done();}
+ // publicationSLO bleibt streng: Auslieferung 14 h nicht bestaetigt
+ w=await world({health:{lastSuccessfulRefresh:ago(140)}});try{
+  w.d.objects.set(observedKey,Buffer.from(JSON.stringify({schema:1,generation:w.gen,lastSuccessfulProductionPublication:ago(14)})));
+  const v=await w.preflight();assert.equal(v.decision,'BLOCKED');assert.match(v.checks.find(c=>c.id==='health').detail,/PUBLICATIONSLO_CRITICAL/);
+ }finally{w.done();}
+ // Gate zu bleibt BLOCKED
+ w=await world({health:{lastSuccessfulRefresh:ago(140)}});try{
+  w.routes['/company-intelligence-delivery.json']={status:404,body:'nicht da'};
+  const v=await w.preflight();assert.equal(v.decision,'BLOCKED');assert.ok(failedChecks(v).includes('gate-open'));
+ }finally{w.done();}
+});
+
+test('Guard: Quelle legacy bleibt beim Stempel; freshnessStamp und healthView aendern nur bei universe',()=>{
+ const good={generation:'a'.repeat(24),manifest:{generatedAt:'2026-11-28T18:23:45Z'},health:{lastSuccessfulRefresh:'2026-11-23T00:30:58Z',lastSuccessfulConsumerBuild:'x',failureStage:null}};
+ assert.equal(freshnessStamp('legacy',good),'2026-11-23T00:30:58Z');assert.equal(freshnessStamp('universe',good),'2026-11-28T18:23:45Z');
+ assert.equal(healthView('legacy',good),good,'legacy: dasselbe Objekt, nichts ersetzt');
+ const v=healthView('universe',good);
+ assert.equal(v.health.lastSuccessfulRefresh,'2026-11-28T18:23:45Z');assert.equal(v.health.lastSuccessfulConsumerBuild,'x');assert.equal(good.health.lastSuccessfulRefresh,'2026-11-23T00:30:58Z','Eingabe unveraendert');
+ assert.equal(freshnessStamp('universe',null),undefined,'ohne GOOD: kein Zeitpunkt, die Pruefung scheitert wie bisher');
 });

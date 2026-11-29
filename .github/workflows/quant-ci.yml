@@ -73,7 +73,9 @@ on:
             'docs/quality/ui-protection-revisions.json',
             'docs/quality/ui-protection-revisions/**',
             'docs/data/security-master/v130-quant-freeze.json',
-            '.github/workflows/quant-ci.yml']
+            '.github/workflows/quant-ci.yml',
+            'api/*', 'app/capacitor.config.json', 'app/package.json', 'app/www/index.html', 'ask/*', 'assets/*', 'core/*', 'core/registry/*', 'dashboard/app.js', 'dashboard/config/universe.json', 'discover/*', 'discover/config/company-names.json', 'discover/engines/scoring.js', 'discover/methodology/discover-v1.json', 'discover/tests/*', 'discover/ui/*', 'hedgefonds/index.html', 'index.html', 'screener/engine/store.js', 'screener/index.html', 'scripts/access-gate/build.mjs', 'scripts/ci/*', 'scripts/ci/lib/workflow-part.mjs', 'scripts/core/*', 'scripts/diagnose/adjustment-steps.mjs', 'scripts/diagnose/coverage-delta.mjs', 'scripts/home/build-home.mjs', 'scripts/home/index.template.html', 'scripts/mobile/tests/*', 'scripts/supertrader/engine/backtest.mjs', 'scripts/supertrader/engine/simulator.mjs', 'scripts/supertrader/probe/results-2026-10-01.json', 'scripts/supertrader/snapshot/*', 'scripts/supertrader/validation/*', 'scripts/universe/*', 'scripts/universe/lib/cik-succession-guard.mjs', 'server/*', 'supertrader/assets/*', 'supertrader/index.html', 'supertrader/signals/index.html', 'supertrader/stock/AAPL/index.html', 'supertrader/stock/MSFT/index.html', 'technical/academy/*', 'technical/engine/*', 'technical/index.html', 'vercel.json', 'vorsorge/engines/series-codec.js', 'vu2/index.html', 'workers/vu-ask/tests/vu-ask.test.mjs',
+            'scripts/sync-navigation.mjs', 'technical/app.js']
   workflow_dispatch:
     inputs:
       recover_v8_archives:

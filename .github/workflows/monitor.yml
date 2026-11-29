@@ -1,13 +1,14 @@
 name: Monitor (Live-Pruefungen gegen die veroeffentlichte Seite)
 
 # Buendel `monitor` (core/registry/workflow-bundles.json, Plan Neustart §3).
-# Fasst dreizehn Live-Pruefungen und Waechter zusammen; jede ist ein eigener Job mit unveraendertem Inhalt:
+# Fasst vierzehn Live-Pruefungen und Waechter zusammen; jede ist ein eigener Job mit unveraendertem Inhalt:
 #   cloudflare         vormals cloudflare-proof.yml
 #   cloudflare-wecker  vormals cloudflare-waker-proof.yml
 #   currency           vormals currency-production-proof.yml
 #   discover           vormals discover-live-smoke.yml
 #   discover-realtime  vormals discover-realtime-qa.yml
 #   europe-discover    vormals europe-discover-release-qa.yml
+#   marktdaten-commit  neu 25.11.2026: Fruehwarnung (00:35/01:30 UTC), ob der Marktdaten-Refresh der letzten Sitzung veroeffentlicht hat; einmaliger Neustart, sonst Issue pipeline-alarm
 #   ladezeit           neu 23.11.2026: taegliche Ladezeitmessung der veroeffentlichten Seiten (App hinter der Zugangsmaske, www offen)
 #   realtime           vormals realtime-production-smoke.yml
 #   sec-frische        vormals fundamental-sec-freshness.yml, Job check (Fundamental SEC-Aktualitaet)
@@ -41,6 +42,7 @@ on:
         type: choice
         required: true
         options:
+          - ci-status
           - cloudflare
           - cloudflare-wecker
           - currency
@@ -48,6 +50,7 @@ on:
           - discover-realtime
           - europe-discover
           - ladezeit
+          - marktdaten-commit
           - realtime
           - sec-frische
           - supertrader
@@ -112,6 +115,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     outputs:
+      ci_status: ${{ steps.wahl.outputs.ci_status }}
       cloudflare: ${{ steps.wahl.outputs.cloudflare }}
       cloudflare_wecker: ${{ steps.wahl.outputs.cloudflare_wecker }}
       currency: ${{ steps.wahl.outputs.currency }}
@@ -119,6 +123,7 @@ jobs:
       discover_realtime: ${{ steps.wahl.outputs.discover_realtime }}
       europe_discover: ${{ steps.wahl.outputs.europe_discover }}
       ladezeit: ${{ steps.wahl.outputs.ladezeit }}
+      marktdaten_commit: ${{ steps.wahl.outputs.marktdaten_commit }}
       realtime: ${{ steps.wahl.outputs.realtime }}
       sec_frische: ${{ steps.wahl.outputs.sec_frische }}
       sec_veroeffentlichung: ${{ steps.wahl.outputs.sec_veroeffentlichung }}
@@ -136,7 +141,7 @@ jobs:
           WR_CONCLUSION: ${{ github.event.workflow_run.conclusion }}
           WR_NAME: ${{ github.event.workflow_run.name }}
           WR_BRANCH: ${{ github.event.workflow_run.head_branch }}
-          SCHEDULE: ${{ github.event.schedule || inputs.zeitplan }}
+          SCHEDULE: ${{ inputs.zeitplan }}
           MSG: ${{ github.event.head_commit.message }}
           # Dateiliste beim push: Compare-API zwischen before und sha (die Commit-Liste des push-Ereignisses traegt in Actions
           # kein added/modified/removed; Lauf 42598972028 waehlte deshalb nichts). Vertragstest WB-7.
@@ -165,7 +170,7 @@ jobs:
           marke() { [[ "${MSG:-}" == *"$1"* ]]; }
           claude() { [[ "$REF" == refs/heads/claude/* ]]; }
           setze() { echo "$1=$2" >> "$GITHUB_OUTPUT"; echo "$1=$2"; }
-          for k in cloudflare cloudflare_wecker currency discover discover_realtime europe_discover ladezeit realtime sec_frische sec_veroeffentlichung supertrader technical vorsorge; do
+          for k in ci_status cloudflare cloudflare_wecker currency discover discover_realtime europe_discover ladezeit marktdaten_commit realtime sec_frische sec_veroeffentlichung supertrader technical vorsorge; do
             v=false
             case "$EVENT" in
               workflow_dispatch) [ "$PRUEFUNG" = "${k//_/-}" ] && v=true ;;
@@ -179,6 +184,7 @@ jobs:
                 case "$k" in
                   supertrader) [ "$SCHEDULE" = '43 13 * * 1-5' ] && v=true ;;
                   ladezeit) [ "$SCHEDULE" = '17 4 * * *' ] && v=true ;;
+                  marktdaten_commit) { [ "$SCHEDULE" = '35 0 * * 2-6' ] || [ "$SCHEDULE" = '30 1 * * 2-6' ]; } && v=true ;;
                   sec_frische) [ "$SCHEDULE" = '40 14 * * *' ] && v=true ;;
                   sec_veroeffentlichung) [ "$SCHEDULE" = '50 19 * * *' ] && v=true ;;
                 esac ;;
@@ -623,26 +629,35 @@ jobs:
           set -o pipefail
           node scripts/market/check-freshness.mjs --strict --site="$IN_SITE" | tee smoke-freshness.txt
 
+      # Zugang (Steuerung 24.11.2026): research.visionuniverse.de steht hinter der Zugangsmaske. Die vier Browser-Schritte laufen mit dem Vorlader
+      # scripts/ci/gate-init.mjs, der den Zugangszustand nur im Ursprung von IN_SITE in jeden Browserkontext legt; das Geheimnis steht nur im env
+      # des jeweiligen Schritts (nie im Log oder Artefakt). Test: scripts/ci/tests/gate-init.test.mjs.
       - name: Browser-QA Discover (Start, Welten, Suche, Feed, Aktienseite, Barrierefreiheit)
         id: qa
         continue-on-error: true
+        env:
+          RESEARCH_ACCESS_PASSWORD: ${{ secrets.RESEARCH_ACCESS_PASSWORD }}
         run: |
           set -o pipefail
-          node scripts/discover/browser-qa.mjs --url "$IN_SITE" --out smoke-shots/discover | tee smoke-qa.txt
+          node --import ./scripts/ci/gate-init.mjs scripts/discover/browser-qa.mjs --url "$IN_SITE" --out smoke-shots/discover | tee smoke-qa.txt
 
       - name: Browser-QA Live (Tagesverlauf, Frische, Zeitraeume, Verbraucher-Chart)
         id: qalive
         continue-on-error: true
+        env:
+          RESEARCH_ACCESS_PASSWORD: ${{ secrets.RESEARCH_ACCESS_PASSWORD }}
         run: |
           set -o pipefail
-          node scripts/discover/browser-qa-live.mjs "$IN_SITE" smoke-shots/live | tee smoke-qalive.txt
+          node --import ./scripts/ci/gate-init.mjs scripts/discover/browser-qa-live.mjs "$IN_SITE" smoke-shots/live | tee smoke-qalive.txt
 
       - name: Browser-QA Aktienkopf (Pillenfarbe nach Vorzeichen, keine Ueberlappung 360-430 px)
         id: qakopf
         continue-on-error: true
+        env:
+          RESEARCH_ACCESS_PASSWORD: ${{ secrets.RESEARCH_ACCESS_PASSWORD }}
         run: |
           set -o pipefail
-          node scripts/discover/browser-qa-stockhead.mjs "$IN_SITE" | tee smoke-qakopf.txt
+          node --import ./scripts/ci/gate-init.mjs scripts/discover/browser-qa-stockhead.mjs "$IN_SITE" | tee smoke-qakopf.txt
 
       # Neu an der Boerse (< 30 Handelstage, Steuerung 21.11.2026): Detail-QA der Kurzhistorie-Seiten (Etikett, Kurs, kein Score, Chart ab
       # 2 Schlusskursen, keine Seitenfehler). Hinter dem Entwicklungs-Passwort meldet sich der Lauf mit dem Secret an; ohne Kurzhistorie-Titel
@@ -659,13 +674,15 @@ jobs:
       - name: Browser-QA Maerkte (Uebersicht, Markt jetzt, Pulse, Details; Chromium + WebKit)
         id: qamaerkte
         continue-on-error: true
+        env:
+          RESEARCH_ACCESS_PASSWORD: ${{ secrets.RESEARCH_ACCESS_PASSWORD }}
         run: |
           # Beide Engines laufen immer - ein roter Chromium-Lauf darf den
           # WebKit-Befund nicht verdecken. Rot, wenn eine der beiden rot ist.
           set -o pipefail
           chromium=0; webkit=0
-          node scripts/discover/browser-qa-maerkte.mjs --url "$IN_SITE" --out smoke-shots/maerkte --realtime | tee smoke-qamaerkte.txt || chromium=$?
-          node scripts/discover/browser-qa-maerkte.mjs --url "$IN_SITE" --out smoke-shots/maerkte --engine webkit | tee -a smoke-qamaerkte.txt || webkit=$?
+          node --import ./scripts/ci/gate-init.mjs scripts/discover/browser-qa-maerkte.mjs --url "$IN_SITE" --out smoke-shots/maerkte --realtime | tee smoke-qamaerkte.txt || chromium=$?
+          node --import ./scripts/ci/gate-init.mjs scripts/discover/browser-qa-maerkte.mjs --url "$IN_SITE" --out smoke-shots/maerkte --engine webkit | tee -a smoke-qamaerkte.txt || webkit=$?
           test "$chromium" -eq 0 && test "$webkit" -eq 0
 
       - name: Screenshots und Protokolle
@@ -1467,6 +1484,50 @@ jobs:
           retention-days: 14
 
   # --- technical: vormals technical-live-qa.yml (Technical Live-QA)
+  # --- ci-status: Company Intelligence · Refresh auf /status/ (hinter der Zugangsmaske, nur Dispatch; Steuerung 28.11.2026)
+  # Prueft, dass das Aggregat company-intelligence/data/refresh-slo.json ausgeliefert ist und der Abschnitt auf /status/ Zustand, Rueckstand und
+  # die Tabelle der letzten Berichte rendert. Nur lesen; der Zugangszustand kommt aus dem Secret und wird nie ausgegeben.
+  ci-status:
+    needs: auswahl
+    if: needs.auswahl.outputs.ci_status == 'true'
+    concurrency:
+      group: ci-status-live-qa-${{ github.ref_name }}
+      cancel-in-progress: true
+    env:
+      IN_SITE: ${{ inputs.site || 'https://research.visionuniverse.de' }}
+    runs-on: ubuntu-latest
+    container:
+      image: mcr.microsoft.com/playwright:v1.63.0-noble
+      options: --ipc=host
+    defaults:
+      run:
+        shell: bash
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            scripts/company_intelligence/status-live-qa.mjs
+            scripts/access-gate
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Playwright (Chromium)
+        run: npm install --prefix /tmp/pw --no-save --no-audit --no-fund playwright@1.63.0
+      - name: Abschnitt Company Intelligence · Refresh auf /status/
+        env:
+          PLAYWRIGHT_PATH: /tmp/pw/node_modules/playwright
+          RESEARCH_ACCESS_PASSWORD: ${{ secrets.RESEARCH_ACCESS_PASSWORD }}
+        run: node scripts/company_intelligence/status-live-qa.mjs "$IN_SITE" ci-status-live-qa
+      - name: Bericht
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ci-status-live-qa
+          path: ci-status-live-qa
+          if-no-files-found: ignore
+          retention-days: 14
+
   technical:
     needs: auswahl
     if: needs.auswahl.outputs.technical == 'true'
@@ -1568,6 +1629,7 @@ jobs:
           sparse-checkout: |
             scripts/mobile
             scripts/access-gate
+            scripts/company_intelligence
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
@@ -1582,7 +1644,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p ladezeit-verlauf
-          ids="$(gh api "repos/$REPO/actions/artifacts?name=ladezeit&per_page=10" --jq '[.artifacts[] | select(.expired == false)] | .[0:7] | .[].id' || true)"
+          ids="$(gh api "repos/$REPO/actions/artifacts?name=ladezeit&per_page=30" --jq '[.artifacts[] | select(.expired == false and .workflow_run.head_branch == "main")] | .[0:7] | .[].id' || true)"
           for id in $ids; do
             mkdir -p "ladezeit-verlauf/$id"
             gh api "repos/$REPO/actions/artifacts/$id/zip" > "ladezeit-verlauf/$id.zip" && unzip -q -o "ladezeit-verlauf/$id.zip" -d "ladezeit-verlauf/$id" || echo "::warning::Artefakt $id nicht lesbar"
@@ -1603,6 +1665,45 @@ jobs:
           name: ladezeit
           path: ladezeit
           retention-days: 30
+
+  # --- marktdaten-commit: neu 25.11.2026 (Owner: "Dass Themen haengen, darf nicht vorkommen")
+  # Der Lauf vom 24.11. (45501514352) hing im Abgleich der Ablage, Kurse und Faktoren kamen nicht auf main, Briefing und Screener
+  # standen auf dem Vortag, und nichts meldete es. Ein haengender Lauf kann sich nicht selbst melden: dieser Job fragt von aussen
+  # (scripts/ci/check-market-commit.mjs). Rot (Lauf fehlt, beendet ohne success, oder laeuft ohne Marktdaten-Commit) oeffnet das Issue
+  # `[marktdaten-commit]` (Label pipeline-alarm); der naechste gruene Lauf schliesst es. Der Bote macht den Lauf nie rot.
+  # Zwei Termine (Wecker 00:35 und 01:30 UTC Di-Sa): 00:35 startet bei fehlendem oder rotem Lauf ohne Commit den Refresh EINMAL neu
+  # (Dispatch, Marke "Neustart" im run-name, actions: write); haengt der Lauf noch, wartet die Pruefung bis 01:30 und alarmiert dann.
+  marktdaten-commit:
+    needs: auswahl
+    if: needs.auswahl.outputs.marktdaten_commit == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      actions: write
+      issues: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            scripts/ci
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Hat der Marktdaten-Refresh der letzten Sitzung veroeffentlicht?
+        id: pruefung
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node scripts/ci/check-market-commit.mjs --out "$RUNNER_TEMP/marktdaten-commit.txt"
+      - name: Alarm oeffnen, ergaenzen oder schliessen
+        continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          ALARM_SOURCE: marktdaten-commit
+          ALARM_TITLE: 'Marktdaten-Refresh hat nicht veroeffentlicht (Kurse und Faktoren der letzten Sitzung fehlen auf main)'
+          RESULT_PRUEFUNG: ${{ steps.pruefung.outputs.ergebnis }}
+          ALARM_DETAIL_FILE: ${{ runner.temp }}/marktdaten-commit.txt
+        run: node scripts/ci/pipeline-alarm.mjs
 
   # --- vorsorge: vormals vorsorge-live-smoke.yml (Vorsorge Live-Rauchtest)
   vorsorge:

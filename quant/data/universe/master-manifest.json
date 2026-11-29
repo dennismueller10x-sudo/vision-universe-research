@@ -1,25 +1,30 @@
 {
   "version": "company-master-1.0.0",
   "masterId": "VU_COMPANY_MASTER",
-  "generatedAt": "2026-11-23T03:24:19.574Z",
-  "asOf": "2026-11-23",
+  "generatedAt": "2026-11-29T06:01:26.109Z",
+  "asOf": "2026-11-29",
   "provider": "tiingo",
   "source": {
     "kind": "COMMITTED_GATE_UNIVERSES",
-    "file": "quant/data/market/scale/universe-ELIGIBLE_US_EQUITY.json, quant/data/market/scale/universe-FULL_UNIVERSE.json, quant/data/market/scale/universe-GATE_100.json, quant/data/market/scale/universe-GATE_2000.json, quant/data/market/scale/universe-GATE_500.json",
+    "file": "quant/data/market/scale/universe-CANARY.json, quant/data/market/scale/universe-ELIGIBLE_US_EQUITY.json, quant/data/market/scale/universe-FULL_UNIVERSE.json, quant/data/market/scale/universe-GATE_100.json, quant/data/market/scale/universe-GATE_2000.json, quant/data/market/scale/universe-GATE_500.json",
     "generatedAt": "2026-09-09T16:07:59.170Z",
     "complete": false,
     "incompleteReason": "Das vollstaendige Anbieterverzeichnis liegt in der Arbeitsablage (.market-cache) und wird nicht mit dem Repository ausgeliefert. Ohne Anbieterzugang laesst es sich nicht neu ziehen. Aufgenommen ist deshalb der bereits ausgelieferte Auszug - ein echter Auszug derselben Quelle, aber nicht das Ganze. Mit gesetztem TIINGO_API_KEY holt scripts/market/build-market-universe.mjs das Verzeichnis, und derselbe Lauf hier nimmt dann alles auf.",
     "providerSource": {
-      "rows": 108573,
+      "rows": 109386,
       "note": "Zeilenzahl des Anbieterverzeichnisses, aus dem diese Auszuege stammen."
     },
     "providerRowsSeen": 7841,
     "provenance": [
       {
+        "file": "quant/data/market/scale/universe-CANARY.json",
+        "gate": "CANARY",
+        "securities": 5
+      },
+      {
         "file": "quant/data/market/scale/universe-ELIGIBLE_US_EQUITY.json",
         "gate": "ELIGIBLE_US_EQUITY",
-        "securities": 6009
+        "securities": 5996
       },
       {
         "file": "quant/data/market/scale/universe-FULL_UNIVERSE.json",
@@ -2692,28 +2697,28 @@
   },
   "run": {
     "source": "github-actions",
-    "runId": "45105418433",
-    "commit": "2757eb2b9059f7068cdf789558d3b9186ce2f962",
-    "normalizeMs": 108,
-    "syncMs": 125,
+    "runId": "46231513418",
+    "commit": "c2cac8fc16862893d82022898d4ef05e55fbe708",
+    "normalizeMs": 112,
+    "syncMs": 117,
     "shardsWritten": 0,
     "shardsUnchanged": 646,
-    "publishedBytes": 10147598
+    "publishedBytes": 10148052
   },
   "identifiers": {
     "cikMap": {
       "status": "OK",
-      "generatedAt": "2026-11-23T03:24:18.868Z",
-      "entries": 10399,
+      "generatedAt": "2026-11-25T11:25:07.206Z",
+      "entries": 10400,
       "fromConfig": 1,
       "declaredOverrides": 1,
       "successorResolved": 1,
       "ambiguous": 0,
       "reason": null
     },
-    "withIssuerId": 6495,
-    "distinctIssuers": 5491,
-    "withCik": 6495,
+    "withIssuerId": 6496,
+    "distinctIssuers": 5492,
+    "withCik": 6496,
     "withName": 7617,
     "withoutName": 223,
     "note": "isin/cusip/figi/lei bleiben null: keine der vorhandenen Quellen fuehrt sie, und eine neue kostenpflichtige Quelle ist ausgeschlossen (§32). Die Felder stehen im Schema, damit ein spaeterer Anbieter sie fuellen kann, ohne das Modell zu aendern."
@@ -2770,12 +2775,12 @@
       "inactive": 15,
       "noFirstTradeDate": 0,
       "symbolWithWhitespace": [],
-      "classificationDisagreement": 1598,
+      "classificationDisagreement": 1599,
       "classificationDisagreementByClass": {
         "RIGHT->COMMON_STOCK": 129,
         "UNIT->COMMON_STOCK": 290,
         "WARRANT->COMMON_STOCK": 447,
-        "ETF->COMMON_STOCK": 261,
+        "ETF->COMMON_STOCK": 262,
         "TRUST->COMMON_STOCK": 84,
         "PREFERRED->COMMON_STOCK": 143,
         "EQUITY_COMMON->ADR": 2,

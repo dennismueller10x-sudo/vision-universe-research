@@ -1,0 +1,397 @@
+#!/usr/bin/env node
+/**
+ * Supertrader Diagnose (27.11.2026): Warum verlieren C01, C02, C03, C08 und C13 im historischen Test fast jedes Jahr?
+ * Forschung, nicht zertifiziert. Ändert keine Methode, keine Engine und keine Referenz: alle Läufe gehen durch die
+ * unveränderten Engines (methods/turtle.mjs, research/lifecycle-engine.mjs), nur mit anderen Einstellungen, die die
+ * Engines schon kennen, oder mit einem Adapter-Wrapper, der Signale vorab auswählt.
+ *
+ * Je Methode ein kumulativer Wasserfall auf dem DEV-Snapshot (2016-01-04 bis 2026-09-30, DQ-K5 wie die Referenz):
+ *   D0_REF         die Referenz wie im Top-5-Lauf (10 bp Slippage je Seite, 1 bp Gebühr, Intrabar PESSIMISTIC)
+ *   D1_COST_LOW    günstiger Broker auf liquiden Werten: 3 bp Slippage, 1 bp Gebühr (1 € auf 10.000 €)
+ *   D2_INTRABAR    + Kauf und Stopp auf derselben Tageskerze nicht mehr immer zum Schlechteren
+ *                  (Turtle OPTIMISTIC_CERTAIN_RULE, übrige OPTIMISTIC); Obergrenze dessen, was Minutendaten zeigen könnten
+ *   D3_SELECTION   + Turtle: Einheit mit 0,25 % statt 1 % Risiko (Aktien ohne Hebel, VU-Anpassung);
+ *                    übrige: je Tag nur die 5 stärksten Signale (126-Tage-Rendite) statt Auswahl per Hash
+ * TraderFox-Block (wie dort gerechnet, auf D3 aufbauend, kumulativ):
+ *   T1_SURVIVORS   nur heute noch notierte Titel (keine Delistings, keine Datenlücken)
+ *   T2_TOP1000_NOW + nur die 1.000 umsatzstärksten Titel am Ende des Fensters (Auswahl mit heutigem Wissen)
+ *   T3_COST_ZERO   + keine Slippage, keine Gebühr (2 $ je Trade sind bei 10.000 $ unter 1 bp)
+ *   T4_BEST_VARIANT+ die beste der registrierten Varianten der Methode, nachträglich nach CAGR gewählt
+ *
+ *   node scripts/supertrader/source-faithful/research/run-st-diagnose.mjs --snapshot sts1-<id> --out <dir außerhalb> \
+ *     --reviewer-key <pem> [--methods TURTLE_S1,DARVAS,...] [--allow-code-version-change]
+ *
+ * Ausgabe nur nach --out: st-hist-top5.public.json (Zählungen, keine Renditezahl) und st-hist-top5.sealed.<owner|reviewer>.json.
+ */
+import fs from 'node:fs';
+import path from 'node:path';
+import zlib from 'node:zlib';
+import crypto from 'node:crypto';
+import { fileURLToPath } from 'node:url';
+import * as L from '../../validation/lib.mjs';
+import { datasetFromPit } from '../runner/snapshot-input.mjs';
+import { runTurtle, PARAMS as TURTLE_PARAMS } from '../methods/turtle.mjs';
+import { fin, eligibleAtPriorSession, RESEARCH_UNIVERSE } from '../common/series.mjs';
+import { attachSecPit } from './run-sf3-research.mjs';
+import { SF5_LIFECYCLES } from './sf5-lifecycles.mjs';
+import { runResearchLifecycle, prepareAll, PLATFORM_RESEARCH_PORTFOLIO_POLICY } from './lifecycle-engine.mjs';
+import { summarizeRun, LABEL } from './run-st-hist-top5.mjs';
+import * as S from './st9-v13-delisted-study.mjs';
+import { buildSetupIndex, runMinerviniLifecycle, EQUITY_RESEARCH_PORTFOLIO_POLICY } from './minervini-execution.mjs';
+import { REFERENCE_CONFIG as MIN_REFERENCE_CONFIG } from './minervini-lifecycle.mjs';
+import { GROUP_VARIANTS, buildGroupStrength, groupEvidence, maRelation } from './industry-strength.mjs';
+import { industryLeadership } from './context-evidence.mjs';
+import { fundamentalEvidence } from './minervini-components.mjs';
+import { isoWeekKey } from '../../engine/indicators.mjs';
+import { makeWeinsteinGroupMembership, cikCandidatesFromSegments } from '../adapters/industry-groups.mjs';
+
+const HERE = path.dirname(fileURLToPath(import.meta.url));
+const ROOT = path.resolve(HERE, '..', '..', '..', '..');
+export const ST_DIAGNOSE_VERSION = 'st-diagnose-1.2.0';
+export const DIAG_METHODS = Object.freeze(['TURTLE_S1', 'TURTLE_S2', 'DARVAS', 'KK_BREAKOUT', 'HOLY_GRAIL_W_RAS97', 'BUYABLE_GAP_UP', 'WEINSTEIN_INVESTOR']);
+export const COSTS = Object.freeze({ REF: Object.freeze({ slippageBps: 10, commissionBps: 1 }), LOW: Object.freeze({ slippageBps: 3, commissionBps: 1 }), ZERO: Object.freeze({ slippageBps: 0, commissionBps: 0 }) });
+export const SELECTION = Object.freeze({ topK: 5, lookback: 126, rule: 'je Handelstag nur die topK Signale mit der höchsten Rendite über lookback Sitzungen bis zum Signalschluss (kausal)' });
+export const TURTLE_STOCK_RISK = 0.0025;
+export const TOP_NOW = Object.freeze({ count: 1000, sessions: 60 });
+export const MAX_VARIANTS = 8;
+export const STEPS = Object.freeze(['D0_REF', 'D1_COST_LOW', 'D2_INTRABAR', 'D3_SELECTION', 'T1_SURVIVORS', 'T2_TOP1000_NOW', 'T3_COST_ZERO', 'T4_BEST_VARIANT']);
+const sha = (x) => crypto.createHash('sha256').update(typeof x === 'string' ? x : JSON.stringify(x)).digest('hex');
+const argOf = (argv) => (k, d = null) => { const i = argv.indexOf(k); return i >= 0 && argv[i + 1] ? argv[i + 1] : d; };
+
+/** Nur heute noch notierte Titel: Segmente ohne Endereignis im Fenster (kein Delisting, keine Datenlücke). */
+export function survivorsOnly(ds) {
+  return { ...ds, securities: ds.securities.filter((s) => !s.terminal) };
+}
+/** Die count umsatzstärksten Titel am Fensterende (Mittel aus Rohkurs x Rohvolumen der letzten sessions Sitzungen bis to). */
+export function topByDollarVolumeAtEnd(ds, { to, count = TOP_NOW.count, sessions = TOP_NOW.sessions } = {}) {
+  const rows = [];
+  for (const s of ds.securities) {
+    let j = s.bars.length - 1; while (j >= 0 && to && s.bars[j].date > to) j--;
+    let sum = 0, n = 0;
+    for (let k = j; k >= 0 && k > j - sessions; k--) { const b = s.bars[k], v = (b.rawClose ?? b.close) * (b.rawVolume ?? b.volume); if (Number.isFinite(v)) { sum += v; n++; } }
+    if (n) rows.push([s.id, sum / n]);
+  }
+  const keep = new Set(rows.sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1)).slice(0, count).map((r) => r[0]));
+  return { ...ds, securities: ds.securities.filter((s) => keep.has(s.id)) };
+}
+/** Umschlag p. a.: Kaufvolumen / mittleres Kapital / Jahre; Kostenanteil p. a. = gezahlte Kosten / mittleres Kapital / Jahre. */
+export function turnover(run) {
+  const curve = run.curve || [];
+  if (curve.length < 2) return { turnoverPerYear: null, costsPerYearOfEquity: null };
+  const avg = curve.reduce((a, p) => a + p.equity, 0) / curve.length, years = (Date.parse(curve.at(-1).date) - Date.parse(curve[0].date)) / (365.25 * 864e5);
+  const buys = (run.ledger || []).filter((r) => r.side === 'BUY').reduce((a, r) => a + (r.gross || 0), 0);
+  return { turnoverPerYear: avg > 0 && years > 0 ? buys / avg / years : null, costsPerYearOfEquity: avg > 0 && years > 0 ? (run.counts?.costs ?? 0) / avg / years : null };
+}
+/**
+ * Auswahl nach Stärke ohne Eingriff in die Engine: ein Wrapper um den Adapter, der an jedem Tag nur die topK Signale
+ * mit der höchsten Rendite über lookback Sitzungen weitergibt. Grundlage sind dieselben Setups und dieselbe
+ * Zulässigkeit (Stopp, Order) wie in der Referenz; der Forschungsuniversums-Filter wird wie in der Engine angewandt.
+ */
+export function rankedAdapter(inner, ds, cfg, prepared, { topK = SELECTION.topK, lookback = SELECTION.lookback, universe = RESEARCH_UNIVERSE } = {}) {
+  const idOf = new Map(), byDate = new Map();
+  for (const s of ds.securities) {
+    const ctx = prepared.get(s.id); if (!ctx) continue;
+    idOf.set(ctx, s);
+    for (let i = 0; i < s.bars.length; i++) {
+      const setup = inner.signalAt(ctx, i, cfg); if (!setup) continue;
+      const el = inner.eligibility({ ctx, setup, bars: s.bars, i, cfg });
+      if (!el.order || (el.blockers && el.blockers.length)) continue;
+      if (!eligibleAtPriorSession(s.bars, el.order.type === 'ON_CLOSE' || inner.closeEntry?.(cfg) ? i : i + 1, universe)) continue;
+      const c = s.bars[i].close, c0 = i - lookback >= 0 ? s.bars[i - lookback].close : null;
+      const strength = fin(c) && fin(c0) && c0 > 0 ? c / c0 - 1 : -Infinity;
+      const d = s.bars[i].date; (byDate.get(d) || byDate.set(d, []).get(d)).push([s.id, strength]);
+    }
+  }
+  const sel = new Map();
+  for (const [d, rows] of byDate) sel.set(d, new Set(rows.sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1)).slice(0, topK).map((r) => r[0])));
+  return {
+    ...inner, version: `${inner.version}+ranked-${topK}-${lookback}`,
+    signalAt(ctx, i, c) {
+      const st = inner.signalAt(ctx, i, c); if (!st) return null;
+      const sec = idOf.get(ctx), d = sec?.bars[i]?.date;
+      return sec && sel.get(d)?.has(sec.id) ? st : null;
+    },
+  };
+}
+
+const variantConfig = (lc, v) => v.config ?? { ...lc.variants.find((x) => x.id === 'REF').config, ...v.changes };
+const pick = (x, run) => ({ trades: x.trades, closedTrades: x.closedTrades, hitRate: x.hitRate, totalReturn: x.totalReturn, cagr: x.cagr, maxDrawdown: x.maxDrawdown, sharpe: x.sharpe, spyCagr: x.spyCagr, spyDistance: x.spyDistance, costsPaid: x.costsPaid, exposure: x.exposure, medianHoldingSessions: x.medianHoldingSessions, annualReturns: x.annualReturns, ...turnover(run), reconciliation: run.reconciliation?.pass ?? null });
+
+function turtleRun(ds, system, window, { costs, entryBarOrder = 'PESSIMISTIC', P = TURTLE_PARAMS, openBreakout = 'SKIP', failsafeExit = '10D' }) {
+  const r = runTurtle(ds, { system, from: window.from, to: window.to, scenario: 'S0_LAST_PRICE', slippageBps: costs.slippageBps, commissionBps: costs.commissionBps, entryBarOrder, P, openBreakout, failsafeExit });
+  const x = summarizeRun({ run: r, trades: r.positionTrades.map((t) => ({ status: 'CLOSED', pnl: t.pnl })), metricTrades: r.positionTrades }, ds);
+  return pick(x, r);
+}
+function lifecycleRun(ds, lc, window, { costs, config, prepared, ranked }) {
+  const adapter = ranked ? rankedAdapter(lc.adapter, ds, config, prepared) : lc.adapter;
+  const r = runResearchLifecycle(ds, { adapter, config, policy: { ...PLATFORM_RESEARCH_PORTFOLIO_POLICY, ...costs }, prepared, from: window.from, to: window.to });
+  const x = summarizeRun({ run: r, trades: r.trades, metricTrades: r.trades.filter((t) => t.status === 'CLOSED') }, ds);
+  return pick(x, r);
+}
+const subset = (prepared, ds) => new Map(ds.securities.filter((s) => prepared.has(s.id)).map((s) => [s.id, prepared.get(s.id)]));
+
+/** Wasserfall einer Methode. Jeder Schritt ist ein eigener Lauf ab Startkapital. */
+export function diagnoseMethod(ds, key, { window = L.WINDOW, log = () => {} } = {}) {
+  const steps = {}, note = (id, v) => { steps[id] = v; log(`${key} ${id}: ${v.trades ?? v.best?.trades ?? 0} trades`); };
+  const surv = survivorsOnly(ds), top = topByDollarVolumeAtEnd(surv, { to: window.to });
+  const population = { all: ds.securities.length, survivors: surv.securities.length, top1000Now: top.securities.length };
+  if (key === 'TURTLE_S1' || key === 'TURTLE_S2') {
+    const system = key === 'TURTLE_S1' ? 'S1' : 'S2', P3 = { ...TURTLE_PARAMS, unitRiskFraction: TURTLE_STOCK_RISK }, opt = 'OPTIMISTIC_CERTAIN_RULE';
+    note('D0_REF', turtleRun(ds, system, window, { costs: COSTS.REF }));
+    note('D1_COST_LOW', turtleRun(ds, system, window, { costs: COSTS.LOW }));
+    note('D2_INTRABAR', turtleRun(ds, system, window, { costs: COSTS.LOW, entryBarOrder: opt }));
+    note('D3_SELECTION', turtleRun(ds, system, window, { costs: COSTS.LOW, entryBarOrder: opt, P: P3 }));
+    note('T1_SURVIVORS', turtleRun(surv, system, window, { costs: COSTS.LOW, entryBarOrder: opt, P: P3 }));
+    note('T2_TOP1000_NOW', turtleRun(top, system, window, { costs: COSTS.LOW, entryBarOrder: opt, P: P3 }));
+    note('T3_COST_ZERO', turtleRun(top, system, window, { costs: COSTS.ZERO, entryBarOrder: opt, P: P3 }));
+    const variants = [
+      ['UNIT_RISK_0005', { P: { ...TURTLE_PARAMS, unitRiskFraction: 0.005 } }], ['UNIT_RISK_001', { P: TURTLE_PARAMS }], ['ENTRY_BAR_OPTIMISTIC', { entryBarOrder: 'OPTIMISTIC' }],
+      ...(system === 'S1' ? [['OPEN_BREAKOUT_TAKE', { openBreakout: 'TAKE' }], ['FAILSAFE_EXIT_20D', { failsafeExit: '20D' }]] : []),
+    ];
+    const all = variants.map(([id, o]) => [id, turtleRun(top, system, window, { costs: COSTS.ZERO, entryBarOrder: opt, P: P3, ...o })]);
+    note('T4_BEST_VARIANT', bestOf(all, steps.T3_COST_ZERO));
+    return { key, kind: 'TURTLE', population, steps, settings: { turtleStockRisk: TURTLE_STOCK_RISK, entryBarOrderD2: opt } };
+  }
+  const lc = SF5_LIFECYCLES.find((x) => x.key === key);
+  if (!lc) throw new Error(`UNKNOWN_METHOD ${key}`);
+  const ref = variantConfig(lc, { id: 'REF', changes: {} }), opt = { ...ref, intrabarOrder: 'OPTIMISTIC' };
+  const prepRef = prepareAll(ds, lc.adapter, ref), prepOpt = prepareAll(ds, lc.adapter, opt);
+  note('D0_REF', lifecycleRun(ds, lc, window, { costs: COSTS.REF, config: ref, prepared: prepRef }));
+  note('D1_COST_LOW', lifecycleRun(ds, lc, window, { costs: COSTS.LOW, config: ref, prepared: prepRef }));
+  note('D2_INTRABAR', lifecycleRun(ds, lc, window, { costs: COSTS.LOW, config: opt, prepared: prepOpt }));
+  note('D3_SELECTION', lifecycleRun(ds, lc, window, { costs: COSTS.LOW, config: opt, prepared: prepOpt, ranked: true }));
+  note('T1_SURVIVORS', lifecycleRun(surv, lc, window, { costs: COSTS.LOW, config: opt, prepared: subset(prepOpt, surv), ranked: true }));
+  note('T2_TOP1000_NOW', lifecycleRun(top, lc, window, { costs: COSTS.LOW, config: opt, prepared: subset(prepOpt, top), ranked: true }));
+  note('T3_COST_ZERO', lifecycleRun(top, lc, window, { costs: COSTS.ZERO, config: opt, prepared: subset(prepOpt, top), ranked: true }));
+  const all = [];
+  for (const v of lc.variants.filter((x) => x.id !== 'REF').slice(0, MAX_VARIANTS)) {
+    const cfg = { ...variantConfig(lc, v), intrabarOrder: 'OPTIMISTIC' };
+    try { all.push([v.id, lifecycleRun(top, lc, window, { costs: COSTS.ZERO, config: cfg, prepared: prepareAll(top, lc.adapter, cfg), ranked: true })]); }
+    catch (e) { all.push([v.id, { skipped: String(e.message || e).slice(0, 120) }]); }
+  }
+  note('T4_BEST_VARIANT', bestOf(all, steps.T3_COST_ZERO));
+  return { key, kind: 'LIFECYCLE', candidateId: lc.candidateId, population, steps, settings: { selection: SELECTION } };
+}
+/** Beste Variante nach CAGR, nachträglich gewählt (genau das, was ein Nutzer mit vielen Versuchen tut). */
+export function bestOf(all, base) {
+  const ok = all.filter(([, r]) => Number.isFinite(r.cagr));
+  const best = ok.reduce((a, b) => (b[1].cagr > a[1].cagr ? b : a), ['T3_COST_ZERO', base]);
+  return { ...best[1], chosenVariant: best[0], tried: all.length + 1, variants: Object.fromEntries(all.map(([id, r]) => [id, r.skipped ? r : { cagr: r.cagr, maxDrawdown: r.maxDrawdown, trades: r.trades }])) };
+}
+
+/**
+ * TraderFox-Vergleich (28.11.2026): dieselben Regeln einmal auf alle damals handelbaren Titel (mit Delistings) und einmal nur
+ * auf die 1.000 heute umsatzstärksten, heute noch notierten Titel. Sonst identisch: günstige Kosten (LOW), Tageskerze
+ * optimistisch, Turtle-Einheit 0,25 % Risiko, KEINE Auswahl nach Stärke (die Methode bleibt unverändert).
+ */
+export const TOP1000_METHODS = Object.freeze(['TURTLE_S1', 'TURTLE_S2', 'DARVAS', 'WEINSTEIN_INVESTOR', 'WEINSTEIN_TRADER', 'MINERVINI_SEPA', 'MINERVINI_POWER_PLAY', 'KK_BREAKOUT', 'POCKET_PIVOT', 'BUYABLE_GAP_UP', 'HOLY_GRAIL_W_RAS97']);
+export function compareTop1000(ds, key, { window = L.WINDOW, log = () => {} } = {}) {
+  const top = topByDollarVolumeAtEnd(survivorsOnly(ds), { to: window.to });
+  const run = (d) => {
+    if (key === 'TURTLE_S1' || key === 'TURTLE_S2') return turtleRun(d, key === 'TURTLE_S1' ? 'S1' : 'S2', window, { costs: COSTS.LOW, entryBarOrder: 'OPTIMISTIC_CERTAIN_RULE', P: { ...TURTLE_PARAMS, unitRiskFraction: TURTLE_STOCK_RISK } });
+    if (key === 'MINERVINI_SEPA' || key === 'MINERVINI_POWER_PLAY') {
+      const strategy = key === 'MINERVINI_SEPA' ? 'SEPA' : 'POWER_PLAY', config = { ...MIN_REFERENCE_CONFIG, intrabarOrder: 'OPTIMISTIC' };
+      const r = runMinerviniLifecycle(d, { strategy, setupIndex: buildSetupIndex(d, strategy, { from: window.from }), config, policy: { ...EQUITY_RESEARCH_PORTFOLIO_POLICY, ...COSTS.LOW }, from: window.from, to: window.to });
+      return pick(summarizeRun({ run: r, trades: r.trades, metricTrades: r.trades.filter((t) => t.status === 'CLOSED') }, d), r);
+    }
+    const lc = SF5_LIFECYCLES.find((x) => x.key === key);
+    if (!lc) throw new Error(`UNKNOWN_METHOD ${key}`);
+    const cfg = { ...variantConfig(lc, { id: 'REF', changes: {} }), intrabarOrder: 'OPTIMISTIC' };
+    return lifecycleRun(d, lc, window, { costs: COSTS.LOW, config: cfg, prepared: prepareAll(d, lc.adapter, cfg) });
+  };
+  const honest = run(ds); log(`${key} ALL: ${honest.trades} trades`);
+  const top1000 = run(top); log(`${key} TOP1000: ${top1000.trades} trades`);
+  return { key, population: { all: ds.securities.length, top1000Now: top.securities.length }, honest, top1000 };
+}
+
+/**
+ * Techno-fundamentale Auswahl (Owner 29.11.2026: die manuellen Auswahlregeln der Quellen automatisieren). VU-Lesart je
+ * Methode, nur Regeln, die die Quelle selbst verlangt; Branche = PIT-SIC-Gruppe (SIC3, Annäherung), Gewinn = SEC-PIT:
+ *  - LEADER   „stärkste Aktie der Branche“: Rang in der eigenen SIC-Gruppe nach 52-Wochen-Veränderung im obersten Fünftel;
+ *  - GROUP    „wachsende Branche“ / „keine negative Gruppe“: Gruppenindex über steigender 30-Wochen-Linie;
+ *  - EARNINGS „steigende Gewinnkraft“ / „starke Fundamentaldaten“: EPS und Umsatz im letzten gemeldeten Quartal über Vorjahr.
+ * Fehlt eine Angabe (keine Gruppe, keine SEC-Daten), ist die Regel nicht erfüllt (fail closed, wie die Quelle verlangt).
+ */
+export const TECHNO_RULES = Object.freeze({
+  DARVAS: Object.freeze({ rules: ['LEADER', 'GROUP', 'EARNINGS'], source: 'DAR-SF-SELECTION (DAR-Q12, DAR-B9..B11): stärkste Aktie einer wachsenden Branche mit steigender Gewinnkraft' }),
+  WEINSTEIN_INVESTOR: Object.freeze({ rules: ['GROUP'], source: 'WEIN-SF-GROUP: kein Kauf in einer negativen Gruppe' }),
+  WEINSTEIN_TRADER: Object.freeze({ rules: ['GROUP'], source: 'WEIN-SF-GROUP: kein Kauf in einer negativen Gruppe' }),
+  POCKET_PIVOT: Object.freeze({ rules: ['LEADER', 'EARNINGS'], source: 'MOKA-MR-THEME / MOKA-SF-PP-CONTEXT: Führung, starke Fundamentaldaten' }),
+  BUYABLE_GAP_UP: Object.freeze({ rules: ['LEADER', 'EARNINGS'], source: 'MOKA-MR-LEAD / MOKA-SF-BGU-CONTEXT: Führung oder Thema' }),
+  KK_BREAKOUT: Object.freeze({ rules: ['LEADER'], source: 'KK-SF-PRIORITY: die stärksten Titel zuerst' }),
+});
+export const TECHNO_CONVENTIONS = Object.freeze({ leaderPercentile: 0.8, groupLabel: 'ABOVE_RISING_MA30W', epsYoyAbove: 0, revenueYoyAbove: 0, groupVariant: 'SIC3-EW-MIN5-400D-WIDE' });
+
+/**
+ * industryLeadership (context-evidence.mjs) mit Zwischenspeicher je Woche (Gruppe je Titel) und je Gruppe und Sitzung
+ * (Rangliste). Gleiche Rechnung wie das Original (252 Sitzungen bis zum Vortag, beide Enden belegt), nur einmal statt je
+ * Signal; Test DIAG-7 prüft die Gleichheit.
+ */
+export function cachedLeadership(built) {
+  if (!built || built.status !== 'BUILT') return (id, date) => industryLeadership(built, id, date);
+  const lookback = 252, idxOf = new Map(built.calendar.map((d, k) => [d, k])), groupMaps = new Map(), ranks = new Map();
+  const groupMapFor = (week) => {
+    let m = groupMaps.get(week); if (m) return m;
+    m = new Map(); const r = built.rosterByWeek.get(week);
+    if (r) for (const g of r.groups.keys()) for (const id of built.rosterIds(g, week) || []) if (!m.has(id)) m.set(id, g);
+    groupMaps.set(week, m); return m;
+  };
+  return (id, date) => {
+    const t = built.calendar.findLastIndex((d) => d < date);
+    if (t < 0) return { status: 'INSUFFICIENT_HISTORY' };
+    const di = idxOf.get(date), week = built.weekOf[di !== undefined ? di : t];
+    const group = groupMapFor(week).get(id);
+    if (!group) return { status: 'UNKNOWN_MEMBERSHIP' };
+    const key = group + '|' + week + '|' + t;
+    let rows = ranks.get(key);
+    if (!rows) {
+      const a = t - lookback;
+      rows = (built.rosterIds(group, week) || []).map((x) => { const c = built.closes.get(x); return [x, c && a >= 0 && c[a] === c[a] && c[t] === c[t] && c[a] > 0 ? c[t] / c[a] - 1 : null]; }).filter(([, v]) => fin(v)).sort((x, y) => y[1] - x[1] || x[0].localeCompare(y[0]));
+      ranks.set(key, rows);
+    }
+    const k = rows.findIndex(([x]) => x === id);
+    if (k < 0) return { status: 'INSUFFICIENT_HISTORY', group };
+    return { status: 'EVIDENCE_ONLY', group, membersRanked: rows.length, rank: k + 1, percentileInGroup: rows.length > 1 ? 1 - k / (rows.length - 1) : 1 };
+  };
+}
+const LEAD_CACHE = new WeakMap();
+const leadFn = (built) => { if (!built || typeof built !== 'object') return (id, date) => industryLeadership(built, id, date); let f = LEAD_CACHE.get(built); if (!f) { f = cachedLeadership(built); LEAD_CACHE.set(built, f); } return f; };
+
+const GROUP_CACHE = new WeakMap();
+/**
+ * Nur der Trend aus groupEvidence (gleiche Woche: die letzte Kalenderwoche vor der Entscheidungswoche; gleiche
+ * maRelation), ohne Gruppenbreite und -volumen, die hier nicht gebraucht werden; je Gruppe und Woche einmal.
+ */
+export function groupTrendCached(built, group, week) {
+  if (!built || typeof built !== 'object' || !built.groups) return groupEvidence(built, group, week);
+  let m = GROUP_CACHE.get(built); if (!m) { m = new Map(); GROUP_CACHE.set(built, m); built._weekKeys ??= [...new Set(built.weekOf)].sort(); }
+  const k = group + '|' + week; let v = m.get(k);
+  if (!v) {
+    const g = built.groups.get(group);
+    let lo = 0, hi = built._weekKeys.length - 1, prior = null;
+    while (lo <= hi) { const mid = (lo + hi) >> 1; if (built._weekKeys[mid] < week) { prior = built._weekKeys[mid]; lo = mid + 1; } else hi = mid - 1; }
+    const w = g && prior !== null ? g.weeks.findIndex((x) => x.key === prior) : -1;
+    v = !g ? { status: 'UNKNOWN_MEMBERSHIP' } : w < 0 || !fin(g.weeks[w].close) ? { status: 'INSUFFICIENT_HISTORY' } : { status: 'KNOWN', maRelation: maRelation(g.weeks, w) };
+    m.set(k, v);
+  }
+  return v;
+}
+/** Prüft die techno-fundamentalen Regeln für einen Titel an einem Signaltag (nur Wissen bis zum Vortag bzw. Meldedatum). */
+export function technoCheck(sec, date, built, rules) {
+  const out = { pass: true, failed: [] };
+  const lead = rules.includes('LEADER') || rules.includes('GROUP') ? leadFn(built)(sec.id, date) : null;
+  if (rules.includes('LEADER') && !(lead?.status === 'EVIDENCE_ONLY' && lead.percentileInGroup >= TECHNO_CONVENTIONS.leaderPercentile)) out.failed.push(lead?.status === 'EVIDENCE_ONLY' ? 'LEADER_NOT_TOP_QUINTILE' : `LEADER_${lead?.status ?? 'NONE'}`);
+  if (rules.includes('GROUP')) {
+    const g = lead?.group ? groupTrendCached(built, lead.group, isoWeekKey(date)) : null;
+    if (!(g?.maRelation?.label === TECHNO_CONVENTIONS.groupLabel)) out.failed.push(g?.maRelation?.label ? `GROUP_${g.maRelation.label}` : `GROUP_${lead?.status ?? 'NONE'}`);
+  }
+  if (rules.includes('EARNINGS')) {
+    const f = fundamentalEvidence(sec.fund, date);
+    const ok = f.status === 'EVIDENCE_ONLY' && fin(f.eps?.latestYoy) && f.eps.latestYoy > TECHNO_CONVENTIONS.epsYoyAbove && fin(f.revenue?.latestYoy) && f.revenue.latestYoy > TECHNO_CONVENTIONS.revenueYoyAbove;
+    if (!ok) out.failed.push(f.status === 'EVIDENCE_ONLY' ? 'EARNINGS_NOT_GROWING' : `EARNINGS_${f.status}`);
+  }
+  out.pass = out.failed.length === 0;
+  return out;
+}
+/** Wrapper um einen Lifecycle-Adapter: gibt nur Signale weiter, die die techno-fundamentalen Regeln der Methode erfüllen. */
+export function technoAdapter(inner, ds, cfg, prepared, { built, rules, counts = {} }) {
+  const secOf = new Map();
+  for (const s of ds.securities) { const c = prepared.get(s.id); if (c) secOf.set(c, s); }
+  return {
+    ...inner, version: `${inner.version}+techno-${rules.join('-')}`,
+    signalAt(ctx, i, c) {
+      const st = inner.signalAt(ctx, i, c); if (!st) return null;
+      const sec = secOf.get(ctx); if (!sec) return null;
+      const d = sec.bars[i].date, key = sec.id + '|' + d;
+      // die Engine fragt je Titel und Tag einmal; kein Speicher je Signal (Darvas: Millionen stehender Boxen)
+      const c0 = technoCheck(sec, d, built, rules), r = c0.pass;
+      counts.checked = (counts.checked || 0) + 1; if (r) counts.passed = (counts.passed || 0) + 1; for (const f of c0.failed) counts[f] = (counts[f] || 0) + 1;
+      return r ? st : null;
+    },
+  };
+}
+/** Vorher/Nachher: dieselbe Methode ohne und mit techno-fundamentaler Auswahl, je auf allen Titeln und auf den heute 1.000 größten. */
+export function compareTechno(ds, key, { built, window = L.WINDOW, log = () => {} } = {}) {
+  const spec = TECHNO_RULES[key], lc = SF5_LIFECYCLES.find((x) => x.key === key);
+  if (!spec || !lc) throw new Error(`NO_TECHNO_RULES ${key}`);
+  const cfg = { ...variantConfig(lc, { id: 'REF', changes: {} }), intrabarOrder: 'OPTIMISTIC' };
+  const top = topByDollarVolumeAtEnd(survivorsOnly(ds), { to: window.to });
+  const run = (d, techno) => {
+    const prepared = prepareAll(d, lc.adapter, cfg), counts = {};
+    const adapter = techno ? technoAdapter(lc.adapter, d, cfg, prepared, { built, rules: spec.rules, counts }) : lc.adapter;
+    const r = runResearchLifecycle(d, { adapter, config: cfg, policy: { ...PLATFORM_RESEARCH_PORTFOLIO_POLICY, ...COSTS.LOW }, prepared, from: window.from, to: window.to });
+    return { ...pick(summarizeRun({ run: r, trades: r.trades, metricTrades: r.trades.filter((t) => t.status === 'CLOSED') }, d), r), ...(techno ? { filter: counts } : {}) };
+  };
+  const out = { key, rules: spec.rules, source: spec.source, conventions: TECHNO_CONVENTIONS, before: run(ds, false), after: run(ds, true), beforeTop1000: run(top, false), afterTop1000: run(top, true) };
+  log(`${key} TECHNO: ${out.before.trades} -> ${out.after.trades} trades`);
+  return out;
+}
+export const TECHNO_METHODS = Object.freeze(Object.keys(TECHNO_RULES));
+/** Gruppenindex (PIT-SIC3, gleichgewichtet, mindestens 5 Mitglieder) wie die Weinstein-Referenzstudie. */
+export function buildTechnoGroups(ds, { classification, cikCandidates }) {
+  const v = GROUP_VARIANTS.find((x) => x.id === TECHNO_CONVENTIONS.groupVariant);
+  const membership = makeWeinsteinGroupMembership({ classification, cikCandidates, decision: { ref: v.ref, level: v.level, maxAgeDays: v.maxAgeDays, acceptedIdentityEvidence: v.acceptedIdentityEvidence } });
+  return buildGroupStrength(ds, membership, { minMembers: v.minMembers });
+}
+
+export function publicPart(result) {
+  return { schema: 'st-diagnose-public-1.0.0', ...LABEL, receipt: result.receipt, methods: Object.fromEntries(Object.entries(result.methods).map(([k, m]) => [k, m.steps
+    ? { population: m.population, steps: Object.fromEntries(Object.entries(m.steps).map(([s, x]) => [s, { trades: x.trades ?? null }])) }
+    : m.before ? { rules: m.rules, tradesBefore: m.before.trades, tradesAfter: m.after.trades }
+    : { population: m.population, tradesAll: m.honest?.trades ?? null, tradesTop1000: m.top1000?.trades ?? null }])) };
+}
+
+async function main() {
+  const argv = process.argv.slice(2), arg = argOf(argv), die = (c, n = 2) => { console.error(c); process.exit(n); };
+  if (L.WINDOW_NAME !== 'DEV') die('HOLDOUT_NOT_PERMITTED');
+  const snapshotId = arg('--snapshot');
+  if (!/^sts1-[0-9a-f]{32}$/.test(snapshotId || '')) die('SNAPSHOT_REQUIRED');
+  const OUT = S.assertOutsideRepo(arg('--out'), ROOT);
+  const reviewerPem = arg('--reviewer-key') ? fs.readFileSync(arg('--reviewer-key'), 'utf8') : null;
+  if (!reviewerPem || !/BEGIN PUBLIC KEY/.test(reviewerPem)) die('REVIEWER_KEY_REQUIRED');
+  const kind = arg('--kind') || 'waterfall';
+  if (!['waterfall', 'top1000', 'techno'].includes(kind)) die('KIND_INVALID');
+  const allowed = kind === 'top1000' ? TOP1000_METHODS : kind === 'techno' ? TECHNO_METHODS : DIAG_METHODS;
+  const methods = (arg('--methods') || allowed.join(',')).split(',').filter(Boolean);
+  for (const m of methods) if (!allowed.includes(m)) die(`METHOD_INVALID ${m}`);
+  const t0 = Date.now(), log = (m) => console.log(`[st-hist-top5 +${Math.round((Date.now() - t0) / 1000)}s] ${m}`);
+  const K = await import('../../snapshot/contract.mjs');
+  const { LIVE_IO, loadPitData } = await import('../../validation/analyze-methods.mjs');
+  const { createSnapshotStore } = await import('../../snapshot/store.mjs');
+  const { openSnapshot, verifyAgainstManifest, CANONICAL_LOAD } = await import('../../snapshot/snapshot.mjs');
+  const opened = await openSnapshot({ store: createSnapshotStore({ driver: await LIVE_IO.createDriver(), smoke: false }), snapshotId, requireRestoreReceipt: true });
+  const pit = await loadPitData({ LIMIT: opened.manifest.capture.limit || 0, ...CANONICAL_LOAD, io: opened.io, log });
+  const v = verifyAgainstManifest(opened.manifest, pit, { replay: false });
+  if (v.codeVersionChanged && !(argv.includes('--allow-code-version-change') && v.datasetVerified === 'EXACT')) die('INPUT_INTEGRITY_FAILURE: CODE_VERSION_CHANGED', 3);
+  const buf = await (await opened.io.createDriver()).get(pit.mine.seriesPrefix + '_validation/sec-pit-r12.json.gz');
+  if (!buf || !buf.length) die('SEC_PIT_MISSING', 3);
+  const secPit = JSON.parse(zlib.gunzipSync(buf).toString('utf8'));
+  const ds0 = datasetFromPit(pit); attachSecPit(ds0, secPit);
+  const datasetSha256 = K.sha256(K.canonicalJson(v.dataset));
+  // Speicher: CIK-Kandidaten aus den Segmenten jetzt, danach die Rohreihen freigeben (ds0 trägt eigene Bars)
+  const cikCandidates = kind === 'techno' ? cikCandidatesFromSegments(pit.segs, Object.fromEntries(Object.entries(secPit).map(([k, v]) => [k, { cik: v.cik, how: v.how }]))) : null;
+  for (const seg of pit.segs) seg.raw = null;
+  const qa = S.applyQuarantine(ds0, { mode: 'DQ-K5-BOOK' });
+  log(`universe A: ${ds0.securities.length} segments`);
+  const result = { schema: 'st-diagnose-result-1.0.0', ...LABEL, window: { name: L.WINDOW_NAME, ...L.WINDOW }, costs: COSTS, steps: STEPS, quarantine: qa.census, methods: {} };
+  result.kind = kind;
+  let built = null;
+  if (kind === 'techno') {
+    const { loadSicHistory } = await import('../../../core/load-sic-history.mjs');
+    const classification = loadSicHistory({ ciks: new Set([...cikCandidates.values()].flat().map((c) => c.cik)) });
+    built = buildTechnoGroups(qa.ds, { classification, cikCandidates });
+    if (built.status !== 'BUILT') die(`GROUPS_NOT_BUILT ${built.reason || ''}`, 3);
+    log(`groups built: ${built.groups.size}`);
+  }
+  for (const key of methods) result.methods[key] = kind === 'top1000' ? compareTop1000(qa.ds, key, { log }) : kind === 'techno' ? compareTechno(qa.ds, key, { built, log }) : diagnoseMethod(qa.ds, key, { log });
+  result.receipt = { version: ST_DIAGNOSE_VERSION, kind, snapshotId, datasetSha256, datasetVerified: v.datasetVerified, codeVersionChanged: !!v.codeVersionChanged, methods, runId: process.env.GITHUB_RUN_ID || 'local', commit: process.env.GITHUB_SHA || null };
+  result.receipt.resultSha256 = sha(result.methods);
+  fs.mkdirSync(OUT, { recursive: true });
+  const plain = Buffer.from(JSON.stringify(result));
+  fs.writeFileSync(path.join(OUT, 'st-hist-top5.sealed.owner.json'), L.encryptForOwner(fs.readFileSync(path.join(ROOT, 'scripts/supertrader/validation/results-public-key.pem'), 'utf8'), plain));
+  fs.writeFileSync(path.join(OUT, 'st-hist-top5.sealed.reviewer.json'), L.encryptForOwner(reviewerPem, plain));
+  fs.writeFileSync(path.join(OUT, 'st-hist-top5.public.json'), JSON.stringify(publicPart(result), null, 1) + '\n');
+  log('done');
+}
+
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) main().catch((e) => { console.error(String(e?.stack || e)); process.exit(1); });

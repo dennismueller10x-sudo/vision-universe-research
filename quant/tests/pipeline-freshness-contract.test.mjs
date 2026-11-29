@@ -240,7 +240,7 @@ test("kein Waechter-Slot liegt im Laufzeitfenster der Kette", () => {
   /* Welcher Slot ist ausgenommen? Genau die, die die Bedingung
      ausdruecklich ausschliesst. */
   const ausgenommen = new Set(
-    [...bedingung.matchAll(/(?:github\.event\.schedule|\(github\.event\.schedule \|\| inputs\.zeitplan\))\s*!=\s*'([^']+)'/g)].map((m) => m[1]));
+    [...bedingung.matchAll(/inputs\.zeitplan\s*!=\s*'([^']+)'/g)].map((m) => m[1]));
 
   const angenommen = takteVon("freshness-monitor.yml", ROOT).filter((c) => !ausgenommen.has(c));
   assert.ok(angenommen.length > 0, "der Waechter nimmt keinen Slot mehr an - dann prueft er nie");
@@ -283,7 +283,7 @@ test("der Waechter prueft ueberhaupt noch, und zwar nach der Kette", () => {
   const monitor = readFileSync(MONITOR, "utf8");
   const bedingung = jobBedingung(monitor, "produktstand");
   const ausgenommen = new Set(
-    [...bedingung.matchAll(/(?:github\.event\.schedule|\(github\.event\.schedule \|\| inputs\.zeitplan\))\s*!=\s*'([^']+)'/g)].map((m) => m[1]));
+    [...bedingung.matchAll(/inputs\.zeitplan\s*!=\s*'([^']+)'/g)].map((m) => m[1]));
   const angenommen = takteVon("freshness-monitor.yml", ROOT).filter((c) => !ausgenommen.has(c));
 
   /* Und der Wochenrhythmus muss halten: jede Handelssitzung braucht
@@ -299,7 +299,7 @@ test("der Waechter prueft ueberhaupt noch, und zwar nach der Kette", () => {
   assert.ok(geprueft.size >= 5,
     "nur " + geprueft.size + " Stichtage werden in zehn Tagen ueberhaupt geprueft: " +
     [...geprueft].join(", "));
-  assert.match(bedingung, /github\.event_name == 'schedule'/,
+  assert.match(bedingung, /inputs\.zeitplan != ''/,
     "der Waechter laeuft nicht mehr planmaessig - dann haengt er an einem Menschen");
 });
 

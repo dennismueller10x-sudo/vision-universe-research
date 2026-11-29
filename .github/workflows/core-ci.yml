@@ -50,7 +50,7 @@ concurrency:
 
 jobs:
   core:
-    if: ${{ !(github.event_name == 'schedule' || inputs.zeitplan != '') }}
+    if: ${{ !(inputs.zeitplan != '') }}
     runs-on: ubuntu-latest
     # Reserve: der volle Lauf braucht rund 5 Minuten; 25 deckt einen langsamen Runner ab.
     timeout-minutes: 25
@@ -154,8 +154,66 @@ jobs:
             } else console.log("Keine pipeline-eigenen Artefakte geaendert.");
           '
 
+  # Drift frueh erkennen (Steuerung 29.11.2026): Jede offline reproduzierbare Datenart wird mit ihrem Erzeuger auf dem main-Stand
+  # neu gebaut und mit dem eingecheckten Stand verglichen (core/registry/drift-checks.json, scripts/core/drift-check.mjs).
+  # NUR LESEND: kein Commit, kein Push, kein Anbieterabruf. Abweichung = Issue mit Erzeuger und Datei (pipeline-alarm).
+  # Gleicher Takt wie live (Wecker, core/registry/schedule.json).
+  drift:
+    if: (inputs.zeitplan != '') || (github.event_name == 'workflow_dispatch' && !inputs.zeitplan)
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: read
+      issues: write
+      actions: read
+    concurrency:
+      group: core-drift-${{ github.ref_name }}
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Neubau je Datenart gegen den eingecheckten Stand
+        id: drift
+        continue-on-error: true
+        run: node scripts/core/drift-check.mjs --out="$RUNNER_TEMP/drift.json" --detail="$RUNNER_TEMP/drift.txt"
+      - name: Zusammenfassung
+        if: always()
+        run: |
+          {
+            echo '### Drift: Datenstand gegen Erzeuger'
+            echo ''
+            echo '```'
+            cat "$RUNNER_TEMP/drift.txt" 2>/dev/null || echo 'kein Bericht'
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: drift
+          path: ${{ runner.temp }}/drift.json
+          if-no-files-found: ignore
+      # Wie die Datenlaeufe: Issue mit Label pipeline-alarm bei Abweichung, ein gruener Lauf schliesst es.
+      - name: Alarm bei Abweichung (Issue)
+        if: always() && github.ref == 'refs/heads/main'
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ALARM_SOURCE: drift-check
+          ALARM_TITLE: Eingecheckter Datenstand passt nicht zu seinem Erzeuger
+          ALARM_DETAIL_FILE: ${{ runner.temp }}/drift.txt
+          RESULT_DRIFT: ${{ steps.drift.outcome }}
+        run: node scripts/ci/pipeline-alarm.mjs
+      - name: Eine Abweichung bleibt eine Abweichung
+        if: steps.drift.outcome == 'failure'
+        run: |
+          echo "::error::Datenstand und Erzeuger weichen ab, Details in der Zusammenfassung und im Issue (Label pipeline-alarm)."
+          exit 1
+
   live:
-    if: (github.event_name == 'schedule' || inputs.zeitplan != '') || (github.event_name == 'workflow_dispatch' && !inputs.zeitplan)
+    if: (inputs.zeitplan != '') || (github.event_name == 'workflow_dispatch' && !inputs.zeitplan)
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:

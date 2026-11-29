@@ -74,7 +74,7 @@ concurrency:
 
 env:
   # Wie vor der Umstellung: ein Takt des Weckers heisst schedule und traegt seinen Cron (ADR-005: ueber env, nicht im Shell-Text).
-  VU_SCHEDULE: ${{ github.event.schedule || inputs.zeitplan }}
+  VU_SCHEDULE: ${{ inputs.zeitplan }}
 
 jobs:
   snapshots:
@@ -82,7 +82,7 @@ jobs:
     timeout-minutes: 120
     if: >-
       (github.event_name == 'workflow_dispatch' && !inputs.zeitplan) ||
-      (github.event_name == 'schedule' || inputs.zeitplan != '') ||
+      (inputs.zeitplan != '') ||
       contains(github.event.head_commit.message, '[intraday-snapshot')
     steps:
       - uses: actions/checkout@v4

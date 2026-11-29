@@ -2,7 +2,7 @@
  "schemaVersion": "vu-ti-api-3.0.0",
  "resultSchema": "vu-technical-analysis-2.0.0",
  "bundle": "ti-bundle-2.0.0",
- "generatedAt": "2026-11-23T06:08:29.430Z",
+ "generatedAt": "2026-11-29T03:26:10.086Z",
  "methodology": "quant/methodology/technical-intelligence-v2.json",
  "elliott": {
   "engine": "v3",
@@ -12,10 +12,10 @@
  },
  "counts": {
   "daily": 5,
-  "weekly": 4879,
-  "skipped": 869,
+  "weekly": 4874,
+  "skipped": 872,
   "shards": 617,
-  "identityQuarantined": 7
+  "identityQuarantined": 13
  },
  "sources": {
   "daily": "golden-preview (5 Titel)",
@@ -45,129 +45,129 @@
   "markets": "/quant/data/technical-intelligence/v3/markets/index.json"
  },
  "migration": "docs/technical-intelligence/API_V3_MIGRATION.md",
- "runtimeSec": 1546,
+ "runtimeSec": 2240,
  "projection": {
   "version": "elliott-projection-1.3.0",
   "store": "vu-elliott-projection-theses-1.0.0",
   "status": {
-   "ABSTAIN": 4495,
-   "NO_PROJECTION": 83,
-   "WITHHELD": 20,
-   "DATA_INVALID": 245,
-   "AVAILABLE": 38,
-   "UNAVAILABLE": 8
+   "ABSTAIN": 4497,
+   "NO_PROJECTION": 85,
+   "DATA_INVALID": 242,
+   "AVAILABLE": 32,
+   "UNAVAILABLE": 9,
+   "WITHHELD": 19
   },
-  "consumerVisible": 38,
+  "consumerVisible": 32,
   "types": {
-   "THRUST": 6,
-   "NEXT_MOVE": 29,
-   "WAVE_5": 1,
+   "THRUST": 5,
+   "NEXT_MOVE": 25,
    "REVERSAL": 2
   },
   "highUpside": 0,
   "weeklyForDaily": 5,
   "explore": {
    "highlights": {
-    "securities": 48,
-    "theses": 52,
+    "securities": 56,
+    "theses": 58,
     "perSecurity": {
-     "1": 44,
-     "2": 4
+     "1": 54,
+     "2": 2
     },
     "direction": {
-     "UP": 22,
-     "DOWN": 30
+     "UP": 33,
+     "DOWN": 25
     },
     "type": {
-     "WAVE_C": 37,
-     "WAVE_3": 15
+     "WAVE_C": 39,
+     "WAVE_3": 19
     },
     "pattern": {
-     "ZIGZAG": 26,
-     "FLAT": 11,
-     "IMPULSE": 15
+     "ZIGZAG": 27,
+     "FLAT": 12,
+     "IMPULSE": 19
     },
     "failedSet": {
-     "G5": 28,
-     "G2": 24
+     "G5": 40,
+     "G2": 18
     },
     "rankPct": {
-     "0-10": 39,
-     "10-25": 13,
+     "0-10": 46,
+     "10-25": 12,
      "25-50": 0,
      "50-100": 0
     },
     "contextAgreement": {
-     "0": 24,
+     "0": 25,
      "1": 18,
-     "2": 10
+     "2": 15
     },
     "extendedMove": {
-     "UP 50-100%": 2,
-     "DOWN 50-100%": 6,
+     "UP 50-100%": 7,
+     "DOWN <50%": 8,
+     "DOWN 50-100%": 3,
      "DOWN 100-250%": 1,
-     "DOWN <50%": 6,
-     "UP 100-250%": 6,
-     "UP 500-1000%": 6,
-     "UP 250-500%": 5,
-     "UP >1000%": 1,
-     "UP <50%": 2
+     "UP 250-500%": 9,
+     "UP 100-250%": 8,
+     "UP 500-1000%": 2,
+     "UP <50%": 5,
+     "UP >1000%": 2
     },
     "extremeMove": {
-     "UP 50-100%": 2,
+     "UP 50-100%": 3,
+     "DOWN 50-100%": 2,
      "UP 500-1000%": 8,
+     "UP 100-250%": 9,
      "DOWN <50%": 1,
-     "UP 250-500%": 4,
-     "UP 100-250%": 2,
-     "UP >1000%": 2,
-     "UP <50%": 1
+     "UP 250-500%": 3,
+     "UP <50%": 2,
+     "UP >1000%": 2
     }
    },
    "candidates": {
-    "securities": 3809,
-    "entries": 15894,
+    "securities": 3821,
+    "entries": 16525,
     "perSecurity": {
-     "1": 296,
-     "2": 462,
-     "3": 607,
-     "4": 614,
-     "5": 583,
-     "6": 1247
+     "1": 259,
+     "2": 410,
+     "3": 541,
+     "4": 635,
+     "5": 573,
+     "6": 1403
     },
     "direction": {
-     "UP": 7983,
-     "DOWN": 7911
+     "UP": 7575,
+     "DOWN": 8950
     },
     "type": {
-     "WAVE_C": 10501,
-     "WAVE_3": 4934,
-     "WAVE_5": 459
+     "WAVE_C": 11029,
+     "WAVE_3": 5013,
+     "WAVE_5": 483
     },
     "failedSet": {
-     "G2+G3+G5": 811,
-     "G2+G3+G4+G5": 1729,
-     "G2+G3+G4": 4133,
-     "G2+G3": 1381,
-     "G2+G4+G5": 488,
-     "G3+G4": 3100,
-     "G4": 501,
-     "G3": 994,
-     "G3+G5": 557,
-     "G3+G4+G5": 1095,
-     "G4+G5": 320,
-     "G2+G4": 570,
-     "G2": 65,
-     "G5": 49,
-     "G2+G5": 101
+     "G2+G3+G5": 913,
+     "G2+G3+G4+G5": 2051,
+     "G2+G3+G4": 4510,
+     "G2+G3": 1429,
+     "G3+G4": 2961,
+     "G2+G4+G5": 463,
+     "G3+G4+G5": 1130,
+     "G3": 971,
+     "G3+G5": 576,
+     "G4+G5": 303,
+     "G4": 490,
+     "G2+G4": 516,
+     "G5": 44,
+     "G2+G5": 98,
+     "G2": 70
     }
    }
   },
-  "splitResolved": 135,
-  "normalAlternative": 37,
-  "motiveAlternative": 10,
-  "motiveDOWN": 6,
+  "splitResolved": 136,
+  "normalAlternative": 32,
+  "motiveAlternative": 12,
+  "motiveDOWN": 8,
   "motiveUP": 4,
-  "motiveHighUpside": 1,
+  "motiveHighUpside": 2,
   "freshness": {
    "version": "data-freshness-1.0.0",
    "policy": {
@@ -177,38 +177,38 @@
     "sessionCompleteUtcHour": 22,
     "calendar": "US_EQUITY"
    },
-   "reference": "2026-11-20",
-   "titles": 4884,
+   "reference": "2026-11-27",
+   "titles": 4879,
    "states": {
-    "FRESH": 4857,
-    "STALE": 20,
-    "DELAYED": 7
+    "FRESH": 4852,
+    "DELAYED": 8,
+    "STALE": 19
    },
    "reasons": {
     "REFRESH_STOPPED": 27
    },
    "reasonsKnown": 0,
-   "delayedWithNotice": 7,
+   "delayedWithNotice": 8,
    "affected": {
-    "titles": 20,
-    "primary": 17,
-    "alternative": 15,
+    "titles": 19,
+    "primary": 16,
+    "alternative": 14,
     "motiveAlternative": 0,
     "exploreHighlights": 1,
-    "exploreCandidates": 49,
+    "exploreCandidates": 36,
     "consumerVisibleProjections": 0
    },
    "ageBuckets": {
-    "0-3": 4860,
-    "11-20": 10,
+    "0-3": 4856,
     "6-10": 4,
-    "4-5": 4,
     ">40": 2,
-    "21-40": 4
+    "11-20": 5,
+    "21-40": 8,
+    "4-5": 4
    },
    "withheldTitles": [
-    "ACA",
-    "ARI",
+    "BKH",
+    "CLGN",
     "CSAN",
     "EICA",
     "ELME",
@@ -216,26 +216,25 @@
     "GWH",
     "INDV",
     "KPTI",
-    "LNAI",
     "LXP-P-C",
     "MSGS",
     "NATH",
     "PHGE",
-    "PERF",
+    "PLCE",
     "SWKHL",
     "UUU",
-    "WALD",
+    "VBNK",
     "WEAV",
-    "WPRT"
+    "WALD"
    ],
    "systemic": {
-    "share": 0.0041,
+    "share": 0.0039,
     "maxShare": 0.2,
     "systemic": false
    }
   },
-  "lifecycleEvents": 0,
-  "tracked": 514
+  "lifecycleEvents": 336,
+  "tracked": 453
  },
  "markets": {
   "count": 16,

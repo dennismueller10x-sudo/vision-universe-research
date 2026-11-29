@@ -23,6 +23,13 @@ Maschinenlesbar mit denselben Regeln: `assets/legal-notices.json`, Feld `wording
 6. **Keine Versprechen.** Nicht verwenden: garantiert, sicher, risikolos, todsicher. Erlaubt ist „sicher“ nur im
    technischen Sinn (z. B. „sichere Verbindung“).
 
+**Ausnahme Elliott „Großes Bild“ (Owner-Entscheidung 23.11.2026):** Im Abschnitt „Großes Bild“ des Elliott-Aktienbilds
+(`elliott/bigpicture.js`) stehen „Kursziel 1/2“, „Einstiegszone laut Methode“ und „Absicherung laut Methode“ mit Prozentabstand und je Kursziel die Zonen 1–3 (Stufen Basis, Erweitert, Extrem; Owner-Entscheidung 24.11.2026),
+jeweils als Zone der Elliott-Methode ohne Zeitangabe und mit „keine Anlageberatung“. Die Worte stehen nur in der Tabelle zwischen
+`KURSMARKEN-BEGIN` und `KURSMARKEN-END`; `elliott/config/kursmarken.json` schaltet mit `"modus": "zonen"` sofort auf die neutralen
+Worte dieser Seite zurück. Restrisiko (Anlageempfehlung nach Art. 3 Abs. 1 Nr. 34/35 MAR, Anzeige nach § 86 WpHG):
+[EINORDNUNG.md](EINORDNUNG.md) §0. Sonst gilt die Tabelle unverändert, auch für die Elliott-Wochenkarten.
+
 ## Tabelle: nicht verwenden → stattdessen
 
 | Nicht verwenden | Stattdessen | Warum |
@@ -49,6 +56,7 @@ Maschinenlesbar mit denselben Regeln: `assets/legal-notices.json`, Feld `wording
 | Konsens-Ranking (Analysten) | Übersicht der Analysten-Einstufungen (Angabe Dritter) | Bestenliste |
 | „Was Profis kaufen“ | „Was große Fonds gemeldet haben (13F)“ | lädt zum Nachmachen ein |
 | „🐂 oder 🐻?“, Meinung zu einer Einzelaktie (Reels) | Owner-Entscheidung 06.11.: Reels bleiben unverändert (Restrisiko: EINORDNUNG.md §0) | Social Media zählt (ESMA) |
+| „Gründe, (jetzt) Aktien zu kaufen“ (Reels) | Owner-Entscheidung 26.11.2026: in Reels erlaubt, wenn alle Gründe den Gesamtmarkt betreffen (Index, VIX, Saisonalität); nie zusammen mit einzelnen Aktien, und ein Gegenargument gehört dazu | Kaufaufforderung zu Einzelwerten wäre Anlageempfehlung (MAR) |
 
 **Erlaubt und erwünscht:** „keine Empfehlung“, „keine Anlageberatung“, „kein Kursziel“, „Rechenmodell“, „Musterdepot ohne
 echtes Geld“, „Forschung, nicht zertifiziert“, „Datenstand“, „Regelversion“, „erfüllt die Regel“.

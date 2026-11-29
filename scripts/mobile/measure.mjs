@@ -7,6 +7,8 @@ import {resolve} from 'node:path';
 import {startServer} from './server.mjs';
 import {createRequire} from 'node:module';
 import {execFileSync} from 'node:child_process';
+import {accessGateDiagnostics} from '../company_intelligence/browser-diagnostics.mjs';
+import {saubereDiagnose} from './gate-diagnose.mjs';
 const arg = (n, fallback) => { const i = process.argv.indexOf(n); return i < 0 ? fallback : process.argv[i + 1]; };
 const root = resolve(arg('--root', '.'));
 const runs = Number(arg('--runs', 3)), windowMs = Number(arg('--window', 20000));
@@ -21,7 +23,7 @@ const {chromium} = createRequire(import.meta.url)('playwright');
 const defaultRoutes = ['/', '/quant/', '/quant/#/aktie/NVDA', '/technical/#/chart/NVDA', '/fundamental/#/NVDA', '/supertrader/', '/supertrader/stock/NVDA/', '/discover/', '/quant/musterdepots/', '/analysten/', '/mein-dashboard/'];
 /* --routes a,b,c: eigene Liste (Live-Ladezeit); nur Pfade mit fuehrendem Schraegstrich, kein Schema und keine Adresse. */
 const routes = arg('--routes') ? arg('--routes').split(',').map(r => { if (!/^\/[A-Za-z0-9_\-./#?=&]*$/.test(r)) throw Error('Invalid --routes entry'); return r; }) : defaultRoutes;
-/* --expect <datei.json>: {"<route>": "<css-selektor>"}; ein Lauf ist nur gueltig, wenn die Zugangsmaske nicht steht und der Selektor (falls genannt) sichtbaren Inhalt trifft. */
+/* --expect <datei.json>: {"<route>": "<css-selektor>"}; ein Lauf ist nur gueltig, wenn die Zugangsmaske nicht steht und IRGENDEIN Element des Selektors (falls genannt) sichtbar ist. */
 const expectMap = arg('--expect') ? JSON.parse(await readFile(resolve(arg('--expect')), 'utf8')) : {};
 let gateState = null;
 if (process.argv.includes('--gate')) {
@@ -48,9 +50,15 @@ try {
   await cdp.send('Network.emulateNetworkConditions', {offline:false,latency:150,downloadThroughput:1600000/8,uploadThroughput:750000/8,connectionType:'cellular4g'});
   await cdp.send('Emulation.setCPUThrottlingRate', {rate:cpuRate});
   await page.addInitScript(trackNumber => {
-   const m = window.__e5 = {lcp:null,cls:0,shifts:[],tasks:[],firstNumber:null,numberText:null};
+   const m = window.__e5 = {lcp:null,cls:0,shifts:[],tasks:[],firstNumber:null,numberText:null,lcpList:[]};
+   /* Ereignisse der Seite mit Zeit (ms): zeigt, WAS eine zweite Zeichnung ausloest (Kurse, Waehrung, Route) und wann die Startseite fertig ist.
+      Abgegriffen wird dispatchEvent (nicht addEventListener): die Zugangshuelle ersetzt das Dokument per document.open(), das entfernt Zuhoerer. */
+   m.events = [];
+   const dispatch = EventTarget.prototype.dispatchEvent;
+   EventTarget.prototype.dispatchEvent = function (ev) { try { if (ev && /^(vu-fx-ready|vu-currency-change|vu-home-drawn|hashchange)$/.test(ev.type)) m.events.push({n: ev.type, t: Math.round(performance.now())}); } catch (e) { /* nie die Seite stoeren */ } return dispatch.call(this, ev); };
+   window.addEventListener('hashchange', () => m.events.push({n: 'hashchange', t: Math.round(performance.now())}), true);
    let sum = 0, start = 0, last = 0;
-   new PerformanceObserver(list => {for (const e of list.getEntries()) {m.lcp = e.startTime;m.lcpElement={tag:e.element?.tagName,id:e.element?.id,text:e.element?.textContent?.trim().slice(0,160),size:e.size,url:e.url};}}).observe({type:'largest-contentful-paint',buffered:true});
+   new PerformanceObserver(list => {for (const e of list.getEntries()) {m.lcp = e.startTime;m.lcpElement={tag:e.element?.tagName,id:e.element?.id,text:e.element?.textContent?.trim().slice(0,160),size:e.size,url:e.url};m.lcpList.push({t:Math.round(e.startTime),tag:e.element?.tagName,cls:String(e.element?.className||'').slice(0,40),par:String(e.element?.parentElement?.className||'').slice(0,40),size:e.size,len:(e.element?.textContent||'').trim().length});}}).observe({type:'largest-contentful-paint',buffered:true});
    new PerformanceObserver(list => {for (const e of list.getEntries()) if (!e.hadRecentInput) {if (e.startTime-last > 1000 || e.startTime-start > 5000) {sum=0;start=e.startTime;} sum+=e.value;last=e.startTime;m.shifts.push({at:e.startTime,value:e.value,sources:(e.sources||[]).map(s=>({node:(s.node?.nodeName||'')+'#'+(s.node?.id||'')+'.'+(typeof s.node?.className==='string'?s.node.className:''),previous:s.previousRect.toJSON(),current:s.currentRect.toJSON()}))});m.cls=Math.max(m.cls,sum);}}).observe({type:'layout-shift',buffered:true});
    new PerformanceObserver(list => m.tasks.push(...list.getEntries().map(e => ({start:e.startTime,duration:e.duration})))).observe({type:'longtask',buffered:true});
    // Explicit stock-head value; never count dates, navigation counts or a skeleton.
@@ -80,7 +88,7 @@ try {
   const content=await page.evaluate(sel => {
    const gate=!!document.getElementById('research-access-gate');
    let found=null;
-   if(sel){try{const el=document.querySelector(sel);if(el){const r=el.getBoundingClientRect(),st=getComputedStyle(el);found=!el.closest('[hidden]')&&st.visibility!=='hidden'&&st.display!=='none'&&r.width>0&&r.height>0;}else found=false;}catch(e){found=false;}}
+   if(sel){try{found=[...document.querySelectorAll(sel)].some(el=>{const r=el.getBoundingClientRect(),st=getComputedStyle(el);return !el.closest('[hidden]')&&st.visibility!=='hidden'&&st.display!=='none'&&r.width>0&&r.height>0;});}catch(e){found=false;}}
    return {gate,found};
   },marker);
   const metrics=await page.evaluate(() => {
@@ -89,6 +97,8 @@ try {
   });
   if(cpuProfile){const {profile}=await cdp.send('Profiler.stop');await writeFile(resolve(cpuProfile),JSON.stringify(profile));}
   const sample={route,run,...metrics,gateShown:content.gate,contentFound:content.found,valid:!content.gate&&content.found!==false,requests:requests.length,bytes:requests.reduce((s,r)=>s+r.bytes,0),unfinished:requests.filter(r=>!r.finished&&!r.error).length,failures:requests.filter(r=>r.status>=400||r.error),errors,resources:requests};
+  /* Ungueltiger Lauf mit Maske: Diagnose des Zugangszustands (kein Schluesselwert, kein Pruefwert), sie landet im Bericht. */
+  if(!sample.valid&&sample.gateShown)sample.gateDiagnostics=saubereDiagnose(await accessGateDiagnostics(page));
   samples.push(sample);
   console.log(JSON.stringify({...sample,resources:undefined}));
   await context.close();

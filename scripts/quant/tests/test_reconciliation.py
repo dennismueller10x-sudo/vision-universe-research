@@ -323,6 +323,83 @@ class QualitaetTests(unittest.TestCase):
         self.assertEqual(sum(q["titles"]["byState"].values()), len(records))
 
 
+
+class BelegteAbgaengeTests(unittest.TestCase):
+    """APPROVED_UNIVERSE_EXIT (Steuerung 28.11.2026): Abweichungen, die genau durch belegte Abgaenge seit der Messung
+    erklaert sind, nimmt der Abgleich an; ein Abgang ohne Beleg und eine Abweichung, die nicht aufgeht, bleiben rot.
+    Spielzeugstand in einem Temp-Verzeichnis (keine Live-Artefakte)."""
+
+    AKZ = {"PRODUCT_TITLES": 10, "HISTORICAL_CHART_AVAILABLE": 9, "TECHNICAL_HISTORY_ELIGIBLE": 7}
+    MARKT = {"source": {"kind": "CANONICAL", "runId": "1", "accepted": AKZ}}
+    GEMESSEN = ["ref_" + c for c in "ABCDEFGHIJ"]
+
+    def stand(self, d, aktuell, gruende, gemessen=None):
+        d = Path(d)
+        (d / "quant/data/market/history").mkdir(parents=True)
+        (d / "quant/data/market/security-master").mkdir(parents=True)
+        (d / "quant/data/market/scale").mkdir(parents=True)
+        (d / "quant/data/market/history/coverage-metrics.json").write_text(json.dumps({
+            "measuredProduct": {"count": 10, "securityIds": gemessen or self.GEMESSEN},
+            "CHART_AVAILABILITY": {"notRenderableSymbols": ["A"]},
+            "TECHNICAL_HISTORY_ELIGIBILITY": {"tooShortSymbols": ["A", "B", "J"]}}))
+        (d / "quant/data/market/security-master/eligibility.json").write_text(json.dumps({"decisions": [
+            {"securityId": m, "product_eligibility": e, "product_eligibility_reason": g} for m, (e, g) in gruende.items()]}))
+        (d / "quant/data/market/scale/universe-FULL_UNIVERSE.json").write_text(json.dumps({"securities": [
+            {"securityId": "ref_" + c, "ticker": c} for c in "ABCDEFGHIJK"]}))
+        return rec._abgaenge_im_stand([{"memberId": m} for m in aktuell], root=d)
+
+    ENDE = ("EXCLUDED", "CONFIRMED_LISTING_ENDED:MASTER_INACTIVE")
+
+    def test_belegte_abgaenge_werden_angenommen(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as d:
+            # I (gedeckt in Chart und Technik) und J (technisch zu kurz) sind belegt ausgeschieden: Chart -2, Technik -1
+            ab = self.stand(d, self.GEMESSEN[:8], {"ref_I": self.ENDE, "ref_J": ("EXCLUDED", "CONFIRMED_NON_EQUITY:DEBT")})
+            a = rec._accepted_state(self.MARKT, 7, 6, 8, abgaenge=ab)
+        self.assertTrue(a["reconciled"], a.get("explainedDelta"))
+        self.assertEqual(a["explainedDelta"]["class"], "APPROVED_UNIVERSE_EXIT")
+        self.assertEqual(a["explainedDelta"]["members"], ["ref_I", "ref_J"])
+
+    def test_abgang_ohne_beleg_und_falsche_abweichung_bleiben_rot(self):
+        import tempfile
+        faelle = [
+            ({"ref_I": self.ENDE, "ref_J": ("REVIEW", "UNCONFIRMED:LISTING_INACTIVE")}, 7, 6, "ohne belegten Grund"),
+            ({"ref_I": self.ENDE, "ref_J": ("EXCLUDED", "MANUAL:SOMETHING")}, 7, 6, "ohne belegten Grund"),
+            ({"ref_I": self.ENDE, "ref_J": self.ENDE}, 6, 6, "nicht genau"),     # ein Altbestand verliert zusaetzlich Kurse
+            ({"ref_I": self.ENDE, "ref_J": self.ENDE}, 7, 5, "nicht genau"),
+        ]
+        for gruende, preis, tech, grund in faelle:
+            with tempfile.TemporaryDirectory() as d:
+                a = rec._accepted_state(self.MARKT, preis, tech, 8, abgaenge=self.stand(d, self.GEMESSEN[:8], gruende))
+            self.assertFalse(a["reconciled"], grund)
+            self.assertEqual(a["explainedDelta"]["class"], "NOT_AUTO_ACCEPTED")
+            self.assertIn(grund, a["explainedDelta"]["reason"])
+
+    def test_gemischt_nur_wenn_beide_teile_aufgehen(self):
+        import tempfile
+        zug = lambda frei: (lambda basis, verzeichnis=None: {"members": frei, "freigaben": ["x"], "ohneKurshistorie": [], "nichtTechnisch": []})
+        aktuell = self.GEMESSEN[:9] + ["ref_K"]                     # J weg (technisch zu kurz), K neu
+        with tempfile.TemporaryDirectory() as d:
+            a = rec._accepted_state(self.MARKT, 9, 8, 10, zugaenge=zug(["ref_K"]),
+                                    abgaenge=self.stand(d, aktuell, {"ref_J": self.ENDE}))
+        self.assertTrue(a["reconciled"], a.get("explainedDelta"))
+        self.assertEqual(a["explainedDelta"]["class"], "APPROVED_UNIVERSE_EXIT")
+        self.assertEqual(a["explainedDelta"]["additions"], ["ref_K"])
+        with tempfile.TemporaryDirectory() as d:
+            a = rec._accepted_state(self.MARKT, 9, 8, 10, zugaenge=zug([]),
+                                    abgaenge=self.stand(d, aktuell, {"ref_J": self.ENDE}))
+        self.assertFalse(a["reconciled"])
+        self.assertIn("ohne Freigabe", a["explainedDelta"]["reason"])
+
+    def test_ohne_gemessene_liste_gilt_die_bisherige_regel(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as d:
+            ab = rec._abgaenge_im_stand([{"memberId": "ref_A"}], root=d)
+            self.assertIsNone(ab())
+            a = rec._accepted_state(self.MARKT, 7, 6, 8, abgaenge=ab)
+        self.assertFalse(a["reconciled"])
+        self.assertIsNone(a["explainedDelta"])
+
 if __name__ == "__main__":
     unittest.main()
 

@@ -1,0 +1,119 @@
+{
+ "schema": "vu-drift-1",
+ "purpose": "Taeglicher, nur lesender Vergleich: Jede offline reproduzierbare Datenart wird mit ihrem Erzeuger auf dem main-Stand neu gebaut und mit dem eingecheckten Stand verglichen (Art rebuild); Folgeartefakte, die erst in der Materialisierung nachbauen, werden gegen den sha256 ihrer Quelle geprueft (Art follow) (scripts/core/drift-check.mjs, Job drift in core-ci.yml, Takt ueber den Wecker). Abweichung = Issue mit Erzeuger und Datei (pipeline-alarm). Nichts wird committet. Jede Datenart aus domains.json steht entweder in checks (domain) oder in notReproducible mit Grund (Vertragstest DR).",
+ "checks": [
+  {
+   "id": "vorsorge",
+   "label": "Vorsorge-Daten (ETF-Stamm, Qualitaet)",
+   "domain": null,
+   "producer": "products/vorsorge/producer/build-etf-data.mjs",
+   "command": [
+    "node",
+    "products/vorsorge/producer/build-etf-data.mjs",
+    "--quiet"
+   ],
+   "paths": [
+    "vorsorge"
+   ],
+   "ignoreKeys": [],
+   "ignoreFiles": [],
+   "timeoutMinutes": 10,
+   "befund": "27.-28.11.2026: quality.json hatte noch die alte Listing-Reihenfolge (#2448, #2455)."
+  },
+  {
+   "id": "www",
+   "label": "Website landing/ (News, Magazin, Report)",
+   "domain": null,
+   "producer": "scripts/website/www-news.mjs",
+   "command": [
+    "node",
+    "scripts/website/www-news.mjs"
+   ],
+   "paths": [
+    "landing"
+   ],
+   "ignoreKeys": [],
+   "ignoreFiles": [],
+   "timeoutMinutes": 5,
+   "befund": "27.11.2026: Logo-Lauf brachte ein Logo, landing/ folgte nicht (#2462, #2463)."
+  },
+  {
+   "id": "survivorship",
+   "label": "Survivorship-Inventar (folgt dem Security Master)",
+   "domain": null,
+   "mode": "follow",
+   "producer": "scripts/quant/build-survivorship-control.mjs --master-only",
+   "artifact": "quant/data/product/survivorship-control-v1.json",
+   "artifactShaPath": "securityMaster.sourceSha256",
+   "source": "quant/data/market/security-master/us-security-master.json",
+   "changedAtFrom": [
+    "quant/data/market/security-master/eligibility.json#generatedAt",
+    "quant/data/market/security-master/company-names.json#generatedAt"
+   ],
+   "paths": [
+    "quant/data/product/survivorship-control-v1.json"
+   ],
+   "befund": "25.11.2026: Inventar folgte dem Security Master erst in der Nachtkette (#2444). Kein Neubau-Vergleich: die Klassen (C/F) haengen an Kerzen aus R2, die nur die Materialisierung hat (gemessen 29.11.: --master-only ergibt 4 Titel mehr in F als der eingecheckte Stand); geprueft wird deshalb der sha256 der Quelle mit der Frist der Tests (6 h)."
+  },
+  {
+   "id": "discover",
+   "label": "Discover-Daten",
+   "domain": "discover",
+   "producer": "scripts/discover/build-discover-data.mjs",
+   "command": [
+    "node",
+    "scripts/discover/build-discover-data.mjs"
+   ],
+   "paths": [
+    "discover/data"
+   ],
+   "ignoreKeys": [],
+   "ignoreFiles": [
+    "discover/data/meta.json"
+   ],
+   "timeoutMinutes": 20,
+   "befund": "Gate der Discover-CI (ci.yml, Der Build ist reproduzierbar): nur meta.json traegt einen Zeitstempel."
+  }
+ ],
+ "notReproducible": {
+  "securityMaster": "ANBIETER_EVIDENZ: braucht Anbieter-Evidenz aus R2 (rootEvidence PROVIDER_SUPPORTED_TICKERS); ohne sie weichen 7832 von 7834 Entscheidungen ab (Messung 29.11.2026).",
+  "usSecurityMaster": "NETZ: baut aus Nasdaq-Trader- und Anbieterlisten.",
+  "companyMaster": "NETZ: SEC-Daten und R2.",
+  "cikMap": "NETZ: SEC-Zuordnung.",
+  "eodPrices": "NETZ: Kursabruf beim Anbieter.",
+  "longSeries": "R2: Langreihen liegen im privaten Archiv.",
+  "technicalIntelligenceV3": "R2: liest die Langreihen aus R2.",
+  "fxReference": "NETZ: EZB-Abruf.",
+  "intraday": "ZEIT: Momentaufnahme des Marktes.",
+  "corporateActions": "NETZ: Anbieter und R2.",
+  "fundamentals": "NETZ: SEC-Abruf.",
+  "fundamentalsConsumer": "NETZ: SEC-Abruf.",
+  "indexMembership": "NETZ: Indexanbieter.",
+  "companyNames": "NETZ: Wikidata und SEC.",
+  "kiDepots": "ZEIT: rechnet auf dem Marktstand des Tages.",
+  "modelDepots": "R2: rechnet auf Langreihen aus R2.",
+  "backtestResearch": "R2: rechnet auf Langreihen aus R2.",
+  "technical": "R2: liest Kursreihen aus R2.",
+  "technicalWorld": "R2: liest Kursreihen aus R2.",
+  "quant": "R2: Produktbau aus Langreihen und Evidenz in R2.",
+  "discoverImBlickLive": "ZEIT: Momentaufnahme je Slot.",
+  "supertrader": "R2: Signale aus Langreihen in R2.",
+  "supertrader-sf8-candidates": "R2: Kandidaten aus Langreihen in R2.",
+  "supertrader-paper-2027-log": "LOG: anhaengendes Protokoll, kein Neubau.",
+  "marketPulse": "NETZ: Multi-Asset-Abruf.",
+  "news": "NETZ: Nachrichtenquellen.",
+  "marktbriefing": "NETZ: Marktdaten des Tages, liegt im Datenzweig.",
+  "analystRatings": "NETZ: Anbieterabruf.",
+  "analystConsensus": "NETZ: Anbieterabruf.",
+  "companyIntelligence": "NETZ: Unternehmensquellen, Generation in R2.",
+  "companyIntelligenceRefresh": "ZEIT: Aggregat ueber laufende Zaehler.",
+  "europeDiscoverDisplay": "NETZ: Marktdatenanbieter und R2.",
+  "europeEsefFacts": "NETZ: amtliche Register.",
+  "globalDiscoverUniverse": "ABGELEITET: Teil des Discover-Baus (Pruefung discover).",
+  "industryClassificationHistory": "NETZ: SEC-Abruf.",
+  "watchlistEvents": "ZEIT: Vergleich mit der zuletzt ausgelieferten Seite (Release-Schritt).",
+  "worldStatus": "ZEIT: Release-Schritt, rechnet auf dem Stand der Auslieferung.",
+  "dataQualityReport": "ZEIT: Bericht ueber den Stand zum Lauf (Zeit, Vortag).",
+  "insiderPurchases": "NETZ: SEC-Form-4-Abruf."
+ }
+}

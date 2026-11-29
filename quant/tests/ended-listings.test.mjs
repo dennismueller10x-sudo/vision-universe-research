@@ -64,7 +64,7 @@ test("Bezugssitzung ist die haeufigste letzte Bar des Datenbestands, nicht die U
 
 test("Das committete Register ist gueltig und belegt jeden Eintrag", () => {
   const ev = indexEvidence(JSON.parse(readFileSync(join(ROOT, "quant/config/listing-ended-evidence.json"), "utf8")));
-  assert.deepEqual([...ev.keys()].sort(), ["ref_BWMN", "ref_CBZ", "ref_ITGR", "ref_JAB", "ref_KVUE", "ref_LXFR", "ref_LXP", "ref_RAMP", "ref_ROKU"]);
+  assert.deepEqual([...ev.keys()].sort(), ["ref_ARI", "ref_BWMN", "ref_CBZ", "ref_ITGR", "ref_JAB", "ref_KVUE", "ref_LNAI", "ref_LXFR", "ref_LXP", "ref_RAMP", "ref_ROKU"]);
 });
 
 test("Regel C · Fortschreibung: nach der Bereinigung (Reihe entfernt) bleibt eine beendete Notierung ausgeschlossen", () => {
@@ -124,4 +124,42 @@ test("Regel E · ohne Reihe: Stamm INACTIVE + Registereintrag (TICKER_CHANGE/DEL
   assert.equal(judgeEndedNoSeries(d, null, inactive, { ...ev, event: "ACQUISITION" }), null, "Uebernahme bleibt Regel B");
   assert.throws(() => indexEvidence({ schemaVersion: "listing-ended-evidence-1.0.0", records: [{ ...ev, ticker: "X", counterparty: "Y", noSeries: false }] }), /Regel E/);
   assert.throws(() => indexEvidence({ schemaVersion: "listing-ended-evidence-1.0.0", records: [{ ...ev, ticker: "X", counterparty: "Y", sources: ["https://example.com/x"] }] }), /Regel E/);
+});
+
+test("Regel B · DELISTED nur mit sec.gov-Beleg; Reihe endet bis 7 Tage nach dem Stichtag", () => {
+  const ok = { securityId: "ref_X", ticker: "X", event: "DELISTED", effectiveDate: "2026-11-06", counterparty: "Liquidation", sources: ["https://www.sec.gov/x"] };
+  assert.equal(indexEvidence({ schemaVersion: "listing-ended-evidence-1.0.0", records: [ok] }).size, 1);
+  assert.throws(() => indexEvidence({ schemaVersion: "listing-ended-evidence-1.0.0", records: [{ ...ok, sources: ["https://example.com/x"] }] }), /DELISTED/);
+});
+
+test("Regel A mit aktiver CIK: Umbenennung warnt, echte Abgaenge und bekannte Nachfolgen nicht (Steuerung 27.11.2026)", async () => {
+  const { renameWarnings } = await import("../../scripts/market/apply-ended-listings.mjs");
+  const A = "CONFIRMED_LISTING_ENDED:MASTER_INACTIVE";
+  const R = "ENDED_LISTING:MASTER_INACTIVE";
+  const changes = [
+    { ticker: "WPRT", securityId: "ref_WPRT", rule: R, to: { reason: A } },   // Umbenennung: CIK lebt als AETR weiter
+    { ticker: "ACA", securityId: "ref_ACA", rule: R, to: { reason: A } },     // Uebernahme: SEC fuehrt die CIK nicht mehr
+    { ticker: "GLMD", securityId: "ref_GLMD", rule: R, to: { reason: A } },   // Nachfolge schon im Register
+    { ticker: "BRKB", securityId: "ref_BRKB", rule: R, to: { reason: A } },   // andere Klasse desselben Emittenten im Produkt
+    { ticker: "OTCX", securityId: "ref_OTCX", rule: R, to: { reason: A } },   // neues Kuerzel nur ausserboerslich
+    { ticker: "DLST", securityId: "ref_DLST", rule: "ENDED_LISTING:EVENT", to: { reason: "CONFIRMED_LISTING_ENDED:DELISTED" } },  // nicht Regel A
+    { ticker: "OLDA", securityId: "ref_OLDA", rule: "ENDED_LISTING:CARRIED", to: { reason: A } }  // uebernommener Altfall (Regel C)
+  ];
+  const o = {
+    cikByTicker: new Map([["OLDA", "0000000099"], ["WPRT", "1370416"], ["ACA", "0001739445"], ["GLMD", "0001595353"], ["BRKB", "0001067983"], ["OTCX", "0000000077"], ["DLST", "0000000088"]]),
+    cikMap: {
+      AETR: { cik: "0001370416", exchange: "Nasdaq", status: "RESOLVED" },
+      EOCN: { cik: "0001595353", exchange: "Nasdaq", status: "RESOLVED" },
+      BRKA: { cik: "0001067983", exchange: "NYSE", status: "RESOLVED" },
+      OTCY: { cik: "0000000077", exchange: "OTC", status: "RESOLVED" },
+      DLSX: { cik: "0000000088", exchange: "NYSE", status: "RESOLVED" },
+      NEWA: { cik: "0000000099", exchange: "Nasdaq", status: "RESOLVED" }
+    },
+    productTickers: new Set(["BRKA"]),
+    succession: { ref_GLMD: { toTicker: "EOCN" } },
+    listedLabels: ["Nasdaq", "NYSE", "CBOE", "IEX", "TXSE"]
+  };
+  const w = renameWarnings(changes, o);
+  assert.deepEqual(w, [{ ticker: "WPRT", securityId: "ref_WPRT", cik: "0001370416", candidates: ["AETR"] }]);
+  assert.deepEqual(renameWarnings([], o), []);
 });

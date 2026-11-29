@@ -200,20 +200,58 @@ test("SZ-12 · kein Workflow-Wert beginnt mit '!' (YAML-Tag), negierte Bedingung
   assert.deepEqual(fehler, []);
 });
 
-test("SZ-12b · schedule-cutover fasst eine mit '!' beginnende if:-Bedingung in ${{ }}", async () => {
-  const { mkdtempSync, mkdirSync, writeFileSync, rmSync, cpSync } = await import("node:fs");
-  const { tmpdir } = await import("node:os");
-  const { execFileSync } = await import("node:child_process");
-  const dir = mkdtempSync(join(tmpdir(), "sz12-"));
-  try {
-    mkdirSync(join(dir, ".github/workflows"), { recursive: true });
-    mkdirSync(join(dir, "core/registry"), { recursive: true });
-    mkdirSync(join(dir, "scripts/core"), { recursive: true });
-    cpSync(join(ROOT, "scripts/core"), join(dir, "scripts/core"), { recursive: true });
-    writeFileSync(join(dir, ".github/workflows/probe.yml"), "name: Probe\non:\n  schedule:\n    - cron: '7 7 * * *'\n  workflow_dispatch:\npermissions:\n  contents: read\njobs:\n  a:\n    if: github.event_name != 'schedule'\n    runs-on: ubuntu-latest\n    steps:\n      - run: echo a\n");
-    writeFileSync(join(dir, "core/registry/schedule.json"), JSON.stringify({ schema: "vu-schedule-1", entries: [{ id: "probe", workflow: "probe.yml", cron: "7 7 * * *", timer: "github" }] }));
-    execFileSync(process.execPath, [join(dir, "scripts/core/schedule-cutover.mjs"), "probe.yml"], { cwd: dir, stdio: "pipe" });
-    const y = readFileSync(join(dir, ".github/workflows/probe.yml"), "utf8");
-    assert.match(y, /^    if: \$\{\{ !\(github\.event_name == 'schedule' \|\| inputs\.zeitplan != ''\) \}\}$/m);
-  } finally { rmSync(dir, { recursive: true, force: true }); }
+test("SZ-CI-1 · Company Intelligence Takte (25.11.2026): Werktags-Slot 05:05, Wochenende alle 3 h, Wache 30 min, Abstand und Veroeffentlichungsfenster", () => {
+  const ci = REG.entries.filter((e) => e.workflow === "company-intelligence-refresh.yml");
+  const min = (e) => { const [m, h] = e.cron.split(" "); return Number(h) * 60 + Number(m); };
+  const werktag = ci.filter((e) => e.cron.endsWith(" * * 1-5")).map(min).sort((a, b) => a - b);
+  const wochenende = ci.filter((e) => e.cron.endsWith(" * * 0,6"));
+  assert.deepEqual(werktag, [17, 190, 305, 420, 575, 730, 1240], "00:17 03:10 05:05 07:00 09:35 12:10 20:40");
+  assert.equal(wochenende.length, 1);
+  assert.equal(wochenende[0].cron, "17 */3 * * 0,6", "Wochenende alle 3 h, 8 Slots");
+  // Lauf ca. 75-80 min (Pipeline + Auslieferung + Live-QA) plus Wache 30 min: Abstand mindestens 110 min, auch ueber Mitternacht.
+  const GUARD_MIN = 30, RUN_MIN = 80;
+  for (let i = 0; i < werktag.length; i++) {
+    const next = i + 1 < werktag.length ? werktag[i + 1] : werktag[0] + 1440;
+    assert.ok(next - werktag[i] >= RUN_MIN + GUARD_MIN, "Abstand " + werktag[i] + " -> " + next);
+  }
+  // Keine neue Veroeffentlichung im Boersenfenster (13:30-21:30) oder in 23-00 UTC: alle Werktags-Starts liegen vor 12:30 oder sind der bestehende 20:40-Slot.
+  for (const m of werktag) assert.ok(m <= 12 * 60 + 30 || m === 1240, "Start " + m);
+  assert.match(wf("company-intelligence-refresh.yml"), /CI_GATE_GUARD_HOURS: '0\.5'/);
+  assert.ok(ci.every((e) => e.timer === "waker"));
+});
+
+test("SZ-CI-2 · profile-source-Takt 16:47 UTC: haelt die Refresh-Gruppe nicht in der Fruehe und trifft werktags keinen Refresh-Slot", () => {
+  const ps = REG.entries.find((e) => e.id === "company-intelligence-profile-source");
+  assert.equal(ps.cron, "47 16 * * *", "taeglich, auch am Wochenende");
+  const min = (cron) => { const [m, h] = cron.split(" "); return Number(h) * 60 + Number(m); };
+  const start = min(ps.cron), ende = start + 110; // ungefaehr 70-110 min
+  const refresh = REG.entries.filter((e) => e.workflow === "company-intelligence-refresh.yml");
+  // Werktags: kein Refresh-Start im Fenster 16:47-18:40 und kein Refresh-Start in der Fruehe, der auf profile-source wartet.
+  for (const e of refresh.filter((x) => x.cron.endsWith(" * * 1-5"))) {
+    const m = min(e.cron);
+    assert.ok(m < start - 90 || m > ende, e.id + " trifft profile-source (" + m + ")");
+  }
+  // Wochenende alle 3 h (":17"): hoechstens ein Slot (18:17) im Fenster, er wartet hoechstens bis ca. 18:40.
+  const imFenster = [];
+  for (let h = 0; h < 24; h += 3) { const m = h * 60 + 17; if (m >= start && m <= ende) imFenster.push(m); }
+  assert.deepEqual(imFenster, [18 * 60 + 17]);
+  // Vor 07:00 liegt kein profile-source-Takt mehr (Verdraengung des 05:05-Slots am 26.11.2026).
+  assert.ok(start >= 12 * 60 + 30, "nicht in der Fruehe");
+});
+
+/* SZ-13 · Kein toter Schedule-Zweig (Steuerung 29.11.2026): Seit dem Wecker hat kein Workflow mehr einen schedule:-Trigger, also ist
+   github.event_name 'schedule' nie wahr und github.event.schedule immer leer; der Zeitplan kommt allein ueber inputs.zeitplan.
+   Eine Bedingung auf das Schedule-Ereignis ist toter Zweig: wer ihn braucht, haengt ihn an inputs.zeitplan. Ausnahme sind die drei
+   Workflows, deren tote Zweige Zustand betreffen (Durable State, Commit) und die nur gemeldet wurden, nicht geaendert. */
+test("SZ-13 · kein schedule:-Trigger, und Bedingungen auf das Schedule-Ereignis stehen nur in den benannten Ausnahmen", async () => {
+  const { readdirSync } = await import("node:fs");
+  const AUSNAHMEN = new Set(["company-intelligence.yml", "company-intelligence-profile-source.yml", "security-master-weekly.yml"]);
+  const dir = join(ROOT, ".github/workflows");
+  for (const f of readdirSync(dir).filter((n) => /\.ya?ml$/.test(n))) {
+    const text = readFileSync(join(dir, f), "utf8").replace(/^\s*#.*$/gm, "");
+    assert.ok(!/^  schedule:\s*$/m.test(text), f + ": schedule:-Trigger - Zeitplaene stehen nur in core/registry/schedule.json (Wecker)");
+    const tot = [...text.matchAll(/github\.event_name\s*[!=]=\s*'schedule'|github\.event\.schedule/g)].length;
+    if (AUSNAHMEN.has(f)) { assert.ok(tot > 0, f + ": steht nicht mehr in den Ausnahmen noetig - aus AUSNAHMEN streichen"); continue; }
+    assert.equal(tot, 0, f + ": " + tot + " Bedingung(en) auf das Schedule-Ereignis (nie wahr). Stattdessen inputs.zeitplan verwenden.");
+  }
 });
