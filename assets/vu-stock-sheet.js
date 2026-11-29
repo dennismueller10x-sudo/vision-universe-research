@@ -238,6 +238,8 @@
     var s = src || {}, d = s.detail || null, w = s.watch || null, t = String(s.ticker || (d && d.symbol) || "").toUpperCase();
     var f = (d && d.fundamentals) || {}, m = (d && d.metrics) || {};
     var out = { ticker: t, name: (d && d.companyName) || (w && w.name) || s.name || t, what: (d && d.was) || "", asOf: {} };
+    /* Sektor und Branche (Discover-Aktiendatei: kuratiert, sonst SEC-SIC). */
+    out.sector = (d && (d.sectorLabel || d.sector)) || ""; out.industry = (d && d.industry) || "";
     var enc = encodeURIComponent(t);
     out.short = shortName(out.name); out.rest = nameRest(out.name, out.short);
     out.href = "/aktie/#/" + enc;

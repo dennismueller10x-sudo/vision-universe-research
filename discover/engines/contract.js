@@ -134,6 +134,8 @@
       sector: raw.sector || null,
       sectorStatus: raw.sectorStatus || (raw.sector ? "CURATED" : "SOURCE_MISSING"),
       industry: raw.industry || null,
+      sectorLabel: raw.sectorLabel || null,
+      classificationSource: raw.classificationSource || null,
       marketCap: raw.marketCap === undefined ? null : raw.marketCap,
       capBucket: raw.capBucket || null,
       /* Preis und Tagesveraenderung sind die beiden Felder, die in diesem

@@ -36,6 +36,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { createRequire } from "node:module";
 import { ohneKarte } from "./not-delivered.mjs";
+import { MAJOR_GROUPS, SECTORS, sectorFromSic } from "../../products/screener/producer/sic.mjs";
 
 const require = createRequire(import.meta.url);
 const here = dirname(fileURLToPath(import.meta.url));
@@ -437,6 +438,43 @@ function pickFactorsFile() {
 /* Der kanonische Company Master (quant/data/universe/instruments/**, main):
    dieselbe instrumentId in Discover, Suche und Aktienseite. Fehlt er,
    laeuft der Build weiter und die Payloads tragen keine instrumentId. */
+/* SEC-SIC je Ticker (quant/data/product/sic-peer-taxonomy-v1.json, Erzeuger
+   scripts/quant/build-sic-peer-taxonomy.mjs). Fehlt die Datei, bleibt die
+   Branche leer - geraten wird nichts. */
+function loadSicIndex() {
+  const map = new Map();
+  const pfad = join(root, "quant", "data", "product", "sic-peer-taxonomy-v1.json");
+  if (!existsSync(pfad)) return map;
+  const tax = JSON.parse(readFileSync(pfad, "utf8"));
+  const c = tax.rowColumns || [], t = c.indexOf("ticker"), k = c.indexOf("sic4");
+  if (t < 0 || k < 0) return map;
+  for (const r of tax.rows || []) {
+    const code = Number(r[k]);
+    if (r[t] && Number.isInteger(code) && code > 0) map.set(r[t], String(code).padStart(4, "0"));
+  }
+  return map;
+}
+
+const SECTOR_LABEL_DE = {
+  "Technology": "Technologie", "Health Care": "Gesundheit", "Financials": "Finanzen", "Real Estate": "Immobilien",
+  "Consumer Discretionary": "Zyklischer Konsum", "Consumer Staples": "Basiskonsum", "Industrials": "Industrie",
+  "Energy": "Energie", "Utilities": "Versorger", "Materials": "Grundstoffe", "Communication Services": "Kommunikation"
+};
+
+/** Sektor und Branche zur Anzeige: {sectorLabel, industry, classificationSource}. */
+function classificationFor(sector, sic4) {
+  const sicSector = sic4 ? sectorFromSic(sic4) : null;
+  const gruppe = sic4 ? sic4.slice(0, 2) : null;
+  const industry = gruppe && gruppe !== "99" ? (MAJOR_GROUPS[gruppe] || null) : null;
+  const kuratiert = sector ? (SECTOR_LABEL_DE[sector] || sector) : null;
+  const abgeleitet = sicSector && sicSector !== "other" ? SECTORS[sicSector] : null;
+  return {
+    sectorLabel: kuratiert || abgeleitet || null,
+    industry,
+    classificationSource: kuratiert ? "CURATED" : (abgeleitet || industry) ? "SEC_SIC" : null
+  };
+}
+
 function loadMasterIndex() {
   const dir = join(root, "quant", "data", "universe", "instruments");
   const map = new Map();
@@ -450,6 +488,7 @@ function loadMasterIndex() {
 
 function buildRealUniverse(nameMap, goldenBars, compactSeries) {
   const masterByTicker = loadMasterIndex();
+  const sicByTicker = loadSicIndex();
   const universeSource = resolveProductUniverse(root);
   const faktorQuelle = pickFactorsFile();
   const factors = readJSON(faktorQuelle.file);
@@ -550,6 +589,12 @@ function buildRealUniverse(nameMap, goldenBars, compactSeries) {
       sector: sec.sector || ref.sector || (named && named.sector) || null,
       sectorStatus: sec.sector ? (sec.sectorStatus || "CURATED")
                   : ref.sector ? (ref.sectorStatus || "CURATED") : "SOURCE_MISSING",
+      /* Anzeige von Sektor und Branche fuer JEDE Aktie: der kuratierte Sektor,
+         sonst die offengelegte Abbildung des SEC-SIC-Codes (dieselbe wie im
+         Screener, products/screener/producer/sic.mjs). `sector`/`sectorStatus`
+         bleiben unberuehrt - Ranglisten und "Im Blick" rechnen weiter nur mit
+         der kuratierten Zuordnung. */
+      ...classificationFor(sec.sector || ref.sector || (named && named.sector) || null, sicByTicker.get(sec.ticker)),
       /* Absolute Kursniveaus realer Titel bleiben nach der
          Redistributionsregel des Bestandssystems zurueck. Die Card zeigt
          deshalb keinen Preis - und sagt warum, statt eine Null. */
@@ -2010,6 +2055,7 @@ function buildDetail(universe, stock, instruments, barsByTicker, memberships) {
     universeId: universe.universeId, universeLabel: universe.label, universeKind: universe.kind,
     dataMode: stock.dataMode, provider: stock.provider, exchange: stock.exchange,
     sector: stock.sector, sectorStatus: stock.sectorStatus, industry: stock.industry,
+    sectorLabel: stock.sectorLabel, classificationSource: stock.classificationSource,
     marketCap: stock.marketCap, capBucket: stock.capBucket,
     price: stock.price, changePercent: stock.changePercent,
     sparkline: stock.sparkline, sparklineStatus: stock.sparklineStatus,

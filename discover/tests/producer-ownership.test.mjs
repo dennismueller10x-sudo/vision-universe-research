@@ -54,7 +54,7 @@ test("actual Discover rebuild preserves only foreign Europe and Europe-ESEF dire
   const temporary = mkdtempSync(join(tmpdir(), "vu-discover-ownership-"));
   try {
     // Only inputs are linked. The real producer writes exclusively to private data.
-    for (const entry of ["quant", "dashboard", "core"]) symlinkSync(join(root, entry), join(temporary, entry), "dir");
+    for (const entry of ["quant", "dashboard", "core", "products"]) symlinkSync(join(root, entry), join(temporary, entry), "dir");
     mkdirSync(join(temporary, "scripts/discover"), { recursive: true });
     symlinkSync(join(root, "scripts/market"), join(temporary, "scripts/market"), "dir");
     writeFileSync(join(temporary, "scripts/discover/build-discover-data.mjs"), readFileSync(builder));

@@ -461,7 +461,7 @@ var series = detail.series || {}; if (detail.region === "EUROPE" && series.sourc
             D.Logos ? D.Logos.mark(detail.region === "EUROPE" ? (detail.logoKey || "") : detail.symbol, { name: detail.companyName, size: "lg", onlyLogo: detail.region !== "EUROPE", wide: true }) : null,
             el("h1", { text: detail.companyName || detail.symbol })
           ]),
-          el("p", { class: "dx-dhero-meta" }, [detail.symbol, detail.exchange, detail.sector,
+          el("p", { class: "dx-dhero-meta" }, [detail.symbol, detail.exchange, detail.sectorLabel || detail.sector, detail.industry,
                                                detail.universeLabel]
             .filter(Boolean).map(function (t) { return el("span", { text: t }); })),
           /* V4 §19: Index-Mitgliedschaft mit Herkunft und Stichtag - aus den
@@ -736,7 +736,7 @@ var series = detail.series || {}; if (detail.region === "EUROPE" && series.sourc
       el("h2", { text: "Was macht " + name + "?" })
     ]);
     /* Womit die Firma Geld verdient (redaktionell) und wo sie steht. */
-    var beschreibung = [detail.was || null, detail.sector ? "Sektor " + detail.sector : null, detail.industry ? "Branche " + detail.industry : null,
+    var beschreibung = [detail.was || null, (detail.sectorLabel || detail.sector) ? "Sektor " + (detail.sectorLabel || detail.sector) : null, detail.industry ? "Branche " + detail.industry : null,
                         detail.exchange ? "Notiert an der " + detail.exchange : null].filter(Boolean);
     if (beschreibung.length) section.appendChild(el("p", { class: "dx-chapter-lead", text: beschreibung.join(" · ") }));
     else section.appendChild(el("p", { class: "dx-chapter-lead dx-why-empty", text: "Für diesen Titel ist keine Beschreibung des Geschäfts hinterlegt — erfunden wird keine." }));
