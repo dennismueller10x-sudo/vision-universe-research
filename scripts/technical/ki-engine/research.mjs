@@ -16,6 +16,7 @@ import { readdirSync, readFileSync, writeFileSync, mkdirSync, existsSync } from 
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { createRequire } from "node:module";
+import { rng } from "./gbm.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..", "..", "..");
 const req = createRequire(import.meta.url);
@@ -26,7 +27,7 @@ const OUT = arg("out", null); if (!OUT) { console.error("--out fehlt"); process.
 const FROM = arg("from", "2005-01-01"), H = Number(arg("horizont", 13)), TOP = Number(arg("top", 20)), HOLD = Number(arg("hold", 4));
 const COST = Number(arg("cost", 0.001)), SPERRE = Number(arg("sperre", 52)), TREES = Number(arg("trees", 120)), DEPTH = Number(arg("depth", 4));
 const ZIEL = arg("ziel", "rendite"), OHNE_MARKT = process.argv.includes("--ohne-markt"), PIT = arg("pit", null), EXTRA = arg("extra-dir", null), INDEX = arg("index", "SP500,NDX").split(",");
-const t0 = Date.now(), log = (...a) => console.error(((Date.now() - t0) / 1000).toFixed(0) + "s", ...a);
+const RAND = rng(20261130), t0 = Date.now(), log = (...a) => console.error(((Date.now() - t0) / 1000).toFixed(0) + "s", ...a);
 
 /* ---------- Kalender und Vergleichsreihen */
 function weekKey(d) { const t = Date.parse(d + "T00:00:00Z"), day = (new Date(t).getUTCDay() + 2) % 7; return new Date(t - day * 864e5).toISOString().slice(0, 10); }
@@ -149,7 +150,7 @@ function fitGBM(rows, y) {
       Object.assign(node, { f: best.f, th: edges[best.f][best.b], nanLeft: best.nanLeft, l: grow(L, depth + 1), r: grow(R, depth + 1) });
       delete node.v; return node;
     };
-    const sub = []; for (let r = 0; r < n; r++) if (Math.random() < 0.6) sub.push(r);
+    const sub = []; for (let r = 0; r < n; r++) if (RAND() < 0.6) sub.push(r);
     const tree = grow(sub, 0); trees.push(tree);
     for (let r = 0; r < n; r++) pred[r] += LR * walk(tree, rows[r]);
   }
@@ -204,7 +205,7 @@ function depot(rank, a, b) {
   return { cagr: +((Math.pow(eq, 1 / yrs) - 1) * 100).toFixed(1), maxVerlust: +(mdd * 100).toFixed(1), umschlagJeJahr: +(turns / TOP / yrs).toFixed(1), jahre: Object.fromEntries(Object.entries(byYear).map(([y, v]) => [y, +((v - 1) * 100).toFixed(1)])) };
 }
 function bench(px, a, b) { let eq = 1, peak = 1, mdd = 0; const byYear = {}; for (let i = a; i + HOLD <= b && i + HOLD < NW; i += HOLD) { const r = px[i + HOLD] / px[i] - 1; if (!isFinite(r)) continue; eq *= 1 + r; peak = Math.max(peak, eq); mdd = Math.min(mdd, eq / peak - 1); const yr = CAL[i].slice(0, 4); byYear[yr] = (byYear[yr] ?? 1) * (1 + r); } return { cagr: +((Math.pow(eq, 52.18 / (b - a)) - 1) * 100).toFixed(1), maxVerlust: +(mdd * 100).toFixed(1), jahre: Object.fromEntries(Object.entries(byYear).map(([y, v]) => [y, +((v - 1) * 100).toFixed(1)])) }; }
-const rankModel = (k, i) => SCORE[k][i], rankRS = (k, i) => { const s = stocks[k]; return s.c[i - 4] > 0 && s.c[i - 52] > 0 ? s.c[i - 4] / s.c[i - 52] : NaN; }, rankEq = (k, i) => (isNaN(SCORE[k][i]) ? NaN : Math.random());
+const rankModel = (k, i) => SCORE[k][i], rankRS = (k, i) => { const s = stocks[k]; return s.c[i - 4] > 0 && s.c[i - 52] > 0 ? s.c[i - 4] / s.c[i - 52] : NaN; }, rankEq = (k, i) => (isNaN(SCORE[k][i]) ? NaN : RAND());
 function eqUni(a, b) { const save = TOP; return depotAll(a, b); }
 function depotAll(a, b) { let eq = 1, peak = 1, mdd = 0; const byYear = {}; for (let i = a; i + HOLD <= b && i + HOLD < NW; i += HOLD) { let r = 0, n = 0; stocks.forEach((s, k) => { if (!isMem(s, i) || !(s.c[i] > 0) || isNaN(SCORE[k][i])) return; let e = s.c[i + HOLD]; if (!(e > 0)) e = i + HOLD > s.lastIdx ? s.c[s.lastIdx] * s.rec : s.c[i]; r += e / s.c[i] - 1; n++; }); if (!n) continue; r /= n; eq *= 1 + r; peak = Math.max(peak, eq); mdd = Math.min(mdd, eq / peak - 1); const yr = CAL[i].slice(0, 4); byYear[yr] = (byYear[yr] ?? 1) * (1 + r); } return { cagr: +((Math.pow(eq, 52.18 / (b - a)) - 1) * 100).toFixed(1), maxVerlust: +(mdd * 100).toFixed(1), jahre: Object.fromEntries(Object.entries(byYear).map(([y, v]) => [y, +((v - 1) * 100).toFixed(1)])) }; }
 const span = (a, b) => ({ modell: depot(rankModel, a, b), nurRelativeStaerke: depot(rankRS, a, b), universumGleichgewichtet: depotAll(a, b), SPY: bench(spy, a, b), QQQ: bench(qqq, a, b) });
