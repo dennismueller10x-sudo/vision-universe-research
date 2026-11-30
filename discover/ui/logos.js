@@ -108,6 +108,8 @@
 
   /** Urheber und Lizenz fuer die Aktienseite - laedt erst, wenn sie gebraucht werden. */
   function credit(symbol) {
+    /* Europa-Titel ohne Logo haben keinen Schlüssel: kein Abruf (vorher 404 auf credits/_.json). */
+    if (!symbol) return Promise.resolve(null);
     var Id = global.VUCore && global.VUCore.Identity, key = Id && Id.shardKey ? Id.shardKey(symbol) : null;
     function gesamt() {
       if (!creditsLaden) {

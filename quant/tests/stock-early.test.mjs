@@ -15,13 +15,17 @@ function warmed(ticker,securityId){
 }
 test('Alle vorgeladenen Pfade stehen so in product-services.js und werden mit loadJSON bzw. loadCompressedJSON abgerufen',()=>{
  const c=warmed('NVDA','ref_NVDA');
- assert.equal(c.length,11);
+ assert.equal(c.length,10);
  for(const {o} of c)assert.equal(JSON.stringify(o),'{"cache":"no-cache","priority":"low"}','wie shell.js: cache no-cache, keine eigenen Anmeldedaten');
  const paths=c.map(x=>x.p);
- assert.equal(JSON.stringify(paths),JSON.stringify(['/quant/data/universe/instruments/NV.json','/quant/data/universe/capability-shards/NV.json','/quant/data/market/factors/product-shards/NV.json','/quant/data/product/universe-list-shards/NV.json','/discover/data/stocks/US_REAL/NVDA.json','/quant/data/market/golden-preview/daily/ref_NVDA.chart.json','/quant/data/product/technical-signals-v1/by-ticker/NVDA.json.gz','/quant/data/product/pattern-match-v1/NV.json.gz','/quant/data/product/factor-evidence-v1/NV.json.gz','/quant/data/product/setup-observations-v1/NV.json.gz','/quant/data/product/radar-ticker-v1/NV.json.gz']));
+ assert.equal(JSON.stringify(paths),JSON.stringify(['/quant/data/universe/instruments/NV.json','/quant/data/universe/capability-shards/NV.json','/quant/data/market/factors/product-shards/NV.json','/quant/data/product/universe-list-shards/NV.json','/discover/data/stocks/US_REAL/NVDA.json','/quant/data/product/technical-signals-v1/by-ticker/NVDA.json.gz','/quant/data/product/pattern-match-v1/NV.json.gz','/quant/data/product/factor-evidence-v1/NV.json.gz','/quant/data/product/setup-observations-v1/NV.json.gz','/quant/data/product/radar-ticker-v1/NV.json.gz']));
  /* Gegenstellen: derselbe Pfadbau steht im Code, der sie abruft. */
- for(const frag of ["'/quant/data/universe/capability-shards/'+key","'/quant/data/market/factors/product-shards/'+Master.shardKey(ticker)","'/quant/data/product/universe-list-shards/'+key","'/discover/data/stocks/US_REAL/'+ticker","'/quant/data/market/golden-preview/daily/'+stock.masterMemberId+'.chart.json'","'/quant/data/product/technical-signals-v1/by-ticker/'+ticker+'.json.gz'","'/quant/data/product/pattern-match-v1/'+key+'.json.gz'","'/quant/data/product/factor-evidence-v1/'+key+'.json.gz'","'/quant/data/product/setup-observations-v1/'+key+'.json.gz'","'/quant/data/product/radar-ticker-v1/'+key+'.json.gz'"])
+ for(const frag of ["'/quant/data/universe/capability-shards/'+key","'/quant/data/market/factors/product-shards/'+Master.shardKey(ticker)","'/quant/data/product/universe-list-shards/'+key","'/discover/data/stocks/US_REAL/'+ticker","'/quant/data/product/technical-signals-v1/by-ticker/'+ticker+'.json.gz'","'/quant/data/product/pattern-match-v1/'+key+'.json.gz'","'/quant/data/product/factor-evidence-v1/'+key+'.json.gz'","'/quant/data/product/setup-observations-v1/'+key+'.json.gz'","'/quant/data/product/radar-ticker-v1/'+key+'.json.gz'"])
   assert.ok(services.includes(frag),'product-services.js ruft ab: '+frag);
+ /* Prüfung 29.11.2026: Die Kursansicht gibt es nur für die fullHistory-Titel; der Vorab-Abruf kennt die Liste nicht und fragt sie
+    deshalb für keine Aktie an (vorher ein 404 je Aktienseite). Der Dienst fragt Ansicht und Tagesdatei nur für Titel der Liste an. */
+ for(const t of ['NVDA','TSLA'])assert.ok(!warmed(t,'ref_'+t).some(x=>x.p.includes('golden-preview')),t+': kein Vorab-Abruf auf golden-preview');
+ assert.ok(services.includes("if(Array.isArray(fullHistory)&&!fullHistory.includes(ticker))throw Error('NO_FULL_HISTORY');"),'Dienst: ohne volle Historie kein Abruf der Tagesdatei');
  assert.match(src('core/client.js'),/instrumentShard: function \(t\) \{ return "\/quant\/data\/universe\/instruments\/" \+ Identity\.shardKey\(t\) \+ "\.json"; \}/);
 });
 test('shell.js übernimmt vorab gestartete Abrufe für JSON und gzip-JSON mit gleichen Optionen (cache no-cache)',()=>{

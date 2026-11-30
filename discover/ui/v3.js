@@ -646,7 +646,7 @@
     var known = stocks.filter(function (c) { return !c.missing; }), withDay = known.filter(function (c) { return isNum(val(c.changePercent)); });
     var plus = withDay.filter(function (c) { return val(c.changePercent) > 0; }).length;
     var asOf = known.map(function (c) { return c.asOf; }).filter(Boolean).sort().pop();
-    page.insertAdjacentHTML('beforeend', '<div class="vu-box vu-box--ink dv3-sum"><b>' + (withDay.length ? plus + '/' + withDay.length : '–') + '</b><span><b>heute im Plus</b><span>' + esc((asOf ? closeLabel(asOf) + ' · ' : '') + symbols.length + ' Aktien gemerkt') + '</span></span></div>' +
+    page.insertAdjacentHTML('beforeend', '<div class="vu-box vu-box--ink dv3-sum"><b>' + (withDay.length ? plus + '/' + withDay.length : '–') + '</b><span><b>heute im Plus</b><span>' + esc((asOf ? closeLabel(asOf) + ' · ' : '') + symbols.length + (symbols.length === 1 ? ' Aktie gemerkt' : ' Aktien gemerkt')) + '</span></span></div>' +
       U().seg([{ id: 'heute', label: 'Heute' }, { id: 'm12', label: '12 Monate' }, { id: 'name', label: 'Name' }], 'heute', { label: 'Reihenfolge' }) + '<div class="dv3-list dv3-wl"></div>');
     var list = page.querySelector('.dv3-wl'), editing = false, mode0 = 'heute';
     var edit = h('button', 'vu-btn vu-btn--line vu-btn--sm dv3-edit', 'Liste bearbeiten'); edit.type = 'button';
@@ -724,8 +724,9 @@
     var nav = h('nav', 'vu-chips dv3-jumps'); nav.setAttribute('aria-label', 'Assetklassen');
     TABS7.forEach(function (t, i) {
       if (t[0] !== 'zinsen' && !gid[t[0]]) return;
-      var b = h('button', 'vu-chip' + (i ? '' : ' vu-chip--on'), esc(t[1])); b.type = 'button';
-      b.onclick = function () { var z = document.getElementById(t[0] === 'aktien' ? 'maerkte-aktien' : 'maerkte-weitere'); if (z) z.scrollIntoView({ block: 'start', behavior: 'smooth' }); };
+      var b = h('button', 'vu-chip' + (i ? '' : ' vu-chip--on'), esc(t[1])); b.type = 'button'; b.setAttribute('aria-pressed', String(!i));
+      /* Prüfung 29.11.2026: die Markierung folgt dem gewählten Reiter (vorher blieb „Aktien“ markiert). */
+      b.onclick = function () { Array.prototype.forEach.call(nav.children, function (x) { x.classList.toggle('vu-chip--on', x === b); x.setAttribute('aria-pressed', String(x === b)); }); var z = document.getElementById(t[0] === 'aktien' ? 'maerkte-aktien' : 'maerkte-weitere'); if (z) z.scrollIntoView({ block: 'start', behavior: 'smooth' }); };
       nav.appendChild(b);
     });
     page.appendChild(nav);

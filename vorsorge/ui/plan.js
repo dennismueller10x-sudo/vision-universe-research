@@ -165,7 +165,12 @@
     form.querySelectorAll("input[type=range]").forEach(fill);
     function read() {
       SLIDERS.forEach(function (s) { var el = form.querySelector("#" + s[0]); VS.state.plan[s[0]] = Number(el.value); root.querySelector("#" + s[0] + "-out").textContent = nf(el.value); fill(el); });
-      if (VS.state.plan.targetAge <= VS.state.plan.age) VS.state.plan.targetAge = VS.state.plan.age + 1;
+      if (VS.state.plan.targetAge <= VS.state.plan.age) {
+        /* Regler gekoppelt (Prüfung 29.11.2026): Rentenalter mindestens Alter + 1, und der Regler zeigt, womit gerechnet wird. */
+        VS.state.plan.targetAge = VS.state.plan.age + 1;
+        var ta = form.querySelector("#targetAge");
+        ta.value = String(VS.state.plan.targetAge); root.querySelector("#targetAge-out").textContent = nf(ta.value); fill(ta);
+      }
       VS.save();
     }
     function draw() { drawPlan(root.querySelector("#vs-plan-out")); drawGap(root.querySelector("#vs-gap-out")); }
@@ -252,7 +257,7 @@
         }).join("");
       })() + '</div></div>' +
       '<p class="vu-xs vu-mu" style="margin-top:6px">Veränderung der Zielerreichung im Beispiel mit ' + F.pct(pl.returns.basis, 0) + '.</p>' +
-      VS.sect("Kosten über " + p.years + " Jahre") + '<div class="vu-box"><p class="vsp-num" style="font-size:34px;margin-top:0">' + F.eurK(fee.difference) + '</p><p class="vu-sm vu-mu">Unterschied zwischen 0,2 % und 1,5 % laufenden Kosten</p>' +
+      VS.sect("Kosten über " + (p.years === 1 ? "ein Jahr" : p.years + " Jahre")) + '<div class="vu-box"><p class="vsp-num" style="font-size:34px;margin-top:0">' + F.eurK(fee.difference) + '</p><p class="vu-sm vu-mu">Unterschied zwischen 0,2 % und 1,5 % laufenden Kosten</p>' +
       '<div class="vs-wbars">' + VS.wbar("0,2 % Kosten", F.eurK(fee.a.endValue), 100, true) + VS.wbar("1,5 % Kosten", F.eurK(fee.b.endValue), fee.b.endValue / Math.max(1, fee.a.endValue) * 100) + '</div>' +
       '<a class="vu-xs vs-link" href="#/kosten">Kosten selbst durchrechnen</a></div>' +
       '<div class="vs-btnrow vsp-btnrow"><button type="button" class="vsp-btn" data-save>Plan speichern</button><button type="button" class="vsp-btn vsp-btn--ol" data-open="annahmen">Annahmen</button></div>' +
@@ -281,7 +286,7 @@
       '<div><p class="vs-sub">Benötigte Sparrate ab heute</p><p class="vs-kpi">' + (g.starts[0].monthly === null ? "–" : F.eur(g.starts[0].monthly)) + '</p><p class="vs-fine">pro Monat bei ' + F.pct(g.annualReturn, 1) + ' p.a. vor Kosten</p></div></div>' +
       '<h3 style="margin-top:22px">Was kostet Warten?</h3><div class="vs-grid g3" style="margin-top:10px">' + g.starts.map(function (s, i) {
         return '<div class="vs-card ' + (i === 0 ? "app" : "soft") + '"><p class="vs-label">' + (s.delayYears === 0 ? "Start heute" : "Start in " + s.delayYears + " Jahren") + '</p><p class="vs-kpi small">' + (s.possible ? F.eur(s.monthly) + ' <span class="vs-sub">/ Monat</span>' : "nicht möglich") + '</p>' +
-          '<p class="vs-fine">' + (s.possible ? s.years + " Jahre Sparzeit · insgesamt " + F.eurK(s.totalPaid) + " eingezahlt" : "Start läge nach dem Rentenbeginn.") + '</p></div>';
+          '<p class="vs-fine">' + (s.possible ? (s.years === 1 ? "1 Jahr" : s.years + " Jahre") + " Sparzeit · insgesamt " + F.eurK(s.totalPaid) + " eingezahlt" : "Start läge nach dem Rentenbeginn.") + '</p></div>';
       }).join("") + '</div>' +
       (g.delayCost ? '<div class="vs-note" style="margin-top:14px">Fünf Jahre später anfangen heißt: <b>' + F.eur(g.delayCost) + ' mehr pro Monat</b> für dasselbe Ziel.</div>' : "") +
       '<p class="vs-fine" style="margin-top:12px">Die gesetzliche Rente und andere Einkünfte gibst du selbst ein (z. B. aus deiner Renteninformation). Vision Universe schätzt sie nicht.</p></div>';
@@ -312,7 +317,7 @@
           '<div class="vs-row"><span>Kosten relativ zum kostenfreien Vermögen</span><span class="num">' + F.pct(x[1].costsRelative, 1) + '</span></div>' +
           '<div class="vs-row"><span>direkt gezahlte Gebühren</span><span class="num">' + F.eur(x[1].directFees) + '</span></div>' +
           '<div class="vs-row"><span>entgangener Zinseszins</span><span class="num">' + F.eur(x[1].lostCompounding) + '</span></div></div>';
-      }).join("") + '</div><div class="vs-note" style="margin-top:14px">Unterschied nach ' + inp.years + ' Jahren: <b>' + F.eur(r.difference) + '</b>. Ohne jede Kosten wären es ' + F.eur(r.withoutCosts) + '.</div>' +
+      }).join("") + '</div><div class="vs-note" style="margin-top:14px">Unterschied nach ' + (inp.years === 1 ? "einem Jahr" : inp.years + " Jahren") + ': <b>' + F.eur(r.difference) + '</b>. Ohne jede Kosten wären es ' + F.eur(r.withoutCosts) + '.</div>' +
         '<div id="vs-fee-chart" style="margin-top:14px"></div><p class="vs-fine" style="margin-top:10px">Kosten werden monatlich anteilig vom Vermögen abgezogen. "Entgangener Zinseszins" ist die Rendite, die die gezahlten Gebühren selbst noch erwirtschaftet hätten.</p></div>';
       VS.lineChart(out.querySelector("#vs-fee-chart"), [{ label: "Kosten A", points: pts(inp.costA) }, { label: "Kosten B", points: pts(inp.costB) }],
         { label: "Vermögen mit Kosten A und B", zero: true, fmtY: function (v) { return F.eurK(v); }, fmtX: function (v) { return "J. " + Math.round(v); }, fmtTipX: function (v) { return "Jahr " + Math.round(v); } });

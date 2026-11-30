@@ -64,8 +64,12 @@
     if (!z.length) return "";
     return section("zeitachse", "Zeitachse", '<div class="vu-grid">' + z.map(function (x) {
       return '<div class="vu-box dv3-zeit"><span class="vu-sm"><b>' + esc(x.label) + "</b></span>" + U().chg(x.roh * 100, { digits: 1 }) + "</div>";
-    }).join("") + "</div>");
+    }).join("") + "</div>" + (d.region === "EUROPE" ? "" : '<p class="vu-xs vu-mu" data-zeitachse-def style="margin-top:8px">Feste Fenster in Handelstagen (21, 63, 126 und 252)' + standBis(d) +
+      ". Der Kurschart oben misst „1 Jahr“ ab dem Kalendertag vor einem Jahr; die beiden Jahreswerte können deshalb leicht voneinander abweichen.</p>"));
   }
+  /* Prüfung 29.11.2026: Kopf („1 Jahr · seit …“, Kalenderjahr der Kursreihe) und Kapitel („in 12 Monaten“, Kennzahl return12M über
+     252 Handelstage) nannten zwei Jahreswerte ohne Erklärung. Keine Zahl wird neu gerechnet; beide Angaben nennen jetzt ihre Definition. */
+  function standBis(d) { var a = String(d.asOf || ""); return /^\d{4}-\d\d-\d\d/.test(a) ? " bis " + a.slice(8, 10) + "." + a.slice(5, 7) + "." : ""; }
   /** Jahresspanne: Balken mit Punkt, Abstand zu Tief und Hoch, Satz */
   function spanne(d) {
     var j = d.jahresspanne, m = d.metrics || {};
@@ -143,13 +147,15 @@
   /** Was macht <Firma>? Ein Satz, Sektor, Börse, Aktienzahl, Themen-Chips */
   function firma(d, universe) {
     var f = d.fundamentals || {}, shares = f.valuation && f.valuation.marketCap && f.valuation.marketCap.shares;
-    var meta = [d.sector, d.exchange, isNum(shares) ? num(shares / 1e9, 1) + " Mrd. Aktien" : null].filter(Boolean).join(" · ");
+    /* Prüfung 29.11.2026: Börse lesbar (core/exchanges.js#label, „Xetra“ statt „XETR“); ohne Beschreibung sagt die Karte das. */
+    var EX = global.VUCore && global.VUCore.Exchanges, exchange = d.exchange && EX && EX.label ? EX.label(d.exchange) : d.exchange;
+    var meta = [d.sector, exchange ? (d.sector ? exchange : "Börse: " + exchange) : null, isNum(shares) ? num(shares / 1e9, 1) + " Mrd. Aktien" : null].filter(Boolean).join(" · ");
     var chips = (d.themes || []).slice(0, 8).map(function (th, i) {
       return '<a class="vu-chip' + (i ? "" : " vu-chip--lime") + '" href="#/c/' + esc(universe) + "/" + esc(th.rowId) + '">' + esc(titleCase(th.title)) + "</a>";
     }).join("");
     var text = d.description || d.was;
     if (!text && !meta) return "";
-    return section("firma", "Was macht " + (d.companyName || d.symbol) + "?", '<div class="vu-box dv3-firma">' + (text ? '<p class="dv3-firma-t">' + esc(text) + "</p>" : "") + (meta ? '<div class="vu-xs vu-mu" style="font-weight:700;margin-top:6px">' + esc(meta) + "</div>" : "") +
+    return section("firma", "Was macht " + (d.companyName || d.symbol) + "?", '<div class="vu-box dv3-firma">' + (text ? '<p class="dv3-firma-t">' + esc(text) + "</p>" : chips || d.sector ? "" : '<p class="dv3-firma-t vu-mu" data-keine-beschreibung>Für diesen Titel ist keine Beschreibung hinterlegt.</p>') + (meta ? '<div class="vu-xs vu-mu" style="font-weight:700;margin-top:6px">' + esc(meta) + "</div>" : "") +
       (chips ? '<div class="dv3-chips">' + chips + "</div>" : "") + "</div>");
   }
   /** Wie sich das Geschäft entwickelt hat: Reiter Umsatz/Gewinn/Cashflow, Von → Bis, Balken, Kernsatz, „?“ GJ, Aussagen */
@@ -367,7 +373,7 @@
     var plus = wz ? wz.rows.filter(function (x) { return x[0] === "+"; }).length : 0, minus = wz ? wz.rows.length - plus : 0;
     var ix = d.indexMemberships || [];
     return [
-      ["kurs", "Kurs: Zeitachse und Jahresspanne", [y ? y.wert + " in 12 Monaten" : null, j && j.zumHoch ? j.zumHoch.replace(/^[−-]/, "") + " unter dem Hoch" : null].filter(Boolean).join(" · "), null, zeitachse(d) + spanne(d)],
+      ["kurs", "Kurs: Zeitachse und Jahresspanne", [y ? y.wert + " in 12 Monaten (252 Handelstage" + standBis(d) + ")" : null, j && j.zumHoch ? j.zumHoch.replace(/^[−-]/, "") + " unter dem Hoch" : null].filter(Boolean).join(" · "), null, zeitachse(d) + spanne(d)],
       ["firma", "Was macht " + name + "?", [d.was, (d.themes || []).length ? d.themes.length + (d.themes.length === 1 ? " Thema" : " Themen") : null].filter(Boolean).join(" · "), null, firma(d, universe)],
       ["geschaeft", "Wie sich das Geschäft entwickelt hat", last ? "Umsatz " + usd(last.v) + " im GJ " + last.fy : "", null, geschaeft(d)],
       ["gesund", "Wie gesund ist die Firma?", hc[1] ? hc[0] + " von " + hc[1] + " sehr stark" : "", null, gesundheit(d)],

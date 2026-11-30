@@ -563,8 +563,8 @@
   }
 
   /* -------------------------------------------------------------- Fenster */
-  function popup(id, body) {
-    var el = root.VUUI.popup({ id: id, title: "", body: '<div class="vsk">' + body + "</div>", cls: "vsk-sheet" });
+  function popup(id, body, label) {
+    var el = root.VUUI.popup({ id: id, title: "", label: label, body: '<div class="vsk">' + body + "</div>", cls: "vsk-sheet" });
     return el;
   }
   /** Chart der Vorschau in der Breite des Fensters zeichnen (Prototyp: über die volle Breite). */
@@ -578,7 +578,7 @@
       var b = summarize({ ticker: partnerTicker, name: partnerName, watch: w && w.view });
       var c = compare(a.modules.quant && a.modules.quant.profile, b.modules.quant && b.modules.quant.profile);
       if (!c) { toast("Für " + (partnerName || partnerTicker) + " liegt kein Profil vor"); return null; }
-      return popup("vsk-compare", compareHtml(a, b, c));
+      return popup("vsk-compare", compareHtml(a, b, c), "Vergleich " + (a.name || a.ticker || "") + " und " + (partnerName || partnerTicker));
     });
   }
   /** Erster ähnlicher Titel mit Profil (für „Vergleichen“). */
@@ -607,7 +607,7 @@
     return load(t, opt).then(function (src) {
       if (!src.detail && !src.watch) return false;
       var v = summarize(src), partner = comparePartner(v);
-      var el = popup("vsk-stock", previewHtml(v, { saved: watchStore().has(t), compare: !!partner }));
+      var el = popup("vsk-stock", previewHtml(v, { saved: watchStore().has(t), compare: !!partner }), "Aktien-Vorschau " + (v.name || t));
       if (!el) return false;
       el.setAttribute("data-vsk-ticker", t);
       bindHearts(el);

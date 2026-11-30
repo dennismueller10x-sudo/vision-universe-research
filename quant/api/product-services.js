@@ -1177,6 +1177,9 @@ function create(options){
        Splitfaktor je Kerze (build-release.mjs, goldenChartView). Alles, was
        diese Funktion und die Seite je Kerze lesen, steht darin; ohne sie die volle Datei. */
     const fullHistory=c.preview?.discoverSeries?.fullHistory;let p=null;
+    /* Prüfung 29.11.2026: Die volle Tagesdatei wird nur für fullHistory veröffentlicht (development-preview.json). Für alle
+       anderen Titel war der Abruf ein sicherer 404 je Aufruf; sie gehen ohne Anfrage in den Rückfall (Kurshistorie, catch unten). */
+    if(Array.isArray(fullHistory)&&!fullHistory.includes(ticker))throw Error('NO_FULL_HISTORY');
     if(Array.isArray(fullHistory)&&fullHistory.includes(ticker)&&/^[A-Za-z0-9_-]+$/.test(String(stock.masterMemberId||''))){
      try{const view=await load('/quant/data/market/golden-preview/daily/'+stock.masterMemberId+'.chart.json');if(view&&view.chartView==='golden-chart-view-1.0.0')p=view;}catch{/* keine Ansicht: volle Datei */}
     }

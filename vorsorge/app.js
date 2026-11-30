@@ -474,7 +474,8 @@
     var ys = all.map(function (p) { return p[1]; });
     var x0 = Math.min.apply(null, xs), x1 = Math.max.apply(null, xs);
     var y0 = Math.min.apply(null, ys.concat(opts.zero ? [0] : [])), y1 = Math.max.apply(null, ys);
-    if (y0 === y1) { y0 -= 1; y1 += 1; }
+    /* Prüfung 29.11.2026: eine leere Reihe (alles 0) bekam die Achse −1 … 1 mit „-0 €“; mit Nulllinie beginnt sie bei 0. */
+    if (y0 === y1) { if (opts.zero && y0 >= 0) y1 += 1; else { y0 -= 1; y1 += 1; } }
     var pad = (y1 - y0) * 0.06; if (!opts.zero) y0 -= pad; y1 += pad;
     function X(v) { return P.l + (v - x0) / (x1 - x0 || 1) * (W - P.l - P.r); }
     function Y(v) { return H - P.b - (v - y0) / (y1 - y0) * (H - P.t - P.b); }
@@ -487,15 +488,20 @@
       return d.getUTCFullYear();
     };
     var ticks = 4, grid = "", axis = "";
-    for (var i = 0; i <= ticks; i++) {
-      var v = y0 + (y1 - y0) * i / ticks, y = Y(v);
+    /* Gleiche Beschriftung nur einmal (Prüfung 29.11.2026: „70 J. 70 J. 71 J. 71 J. 71 J.“ bei einem Jahr Laufzeit): von einer Folge
+       gleicher Texte bleibt der erste, am Ende der Achse der letzte, damit Anfang und Ende richtig beschriftet sind. */
+    function once(labels, k) { var n = labels.length - 1; return k === n || (labels[k] !== labels[n] && (k === 0 || labels[k] !== labels[k - 1])); }
+    var yl = [], xl = [], i, j;
+    for (i = 0; i <= ticks; i++) yl.push(fmtY(y0 + (y1 - y0) * i / ticks));
+    for (i = 0; i <= ticks; i++) {
+      var y = Y(y0 + (y1 - y0) * i / ticks);
       grid += '<line class="grid" x1="' + P.l + '" x2="' + (W - P.r) + '" y1="' + y + '" y2="' + y + '"/>';
-      axis += '<text x="' + (P.l - 8) + '" y="' + (y + 4) + '" text-anchor="end">' + VS.esc(fmtY(v)) + '</text>';
+      if (once(yl, i)) axis += '<text x="' + (P.l - 8) + '" y="' + (y + 4) + '" text-anchor="end">' + VS.esc(yl[i]) + '</text>';
     }
     var xt = 4;
-    for (var j = 0; j <= xt; j++) {
-      var xv = x0 + (x1 - x0) * j / xt;
-      axis += '<text x="' + X(xv) + '" y="' + (H - 6) + '" text-anchor="' + (j === 0 ? "start" : j === xt ? "end" : "middle") + '">' + VS.esc(fmtX(xv)) + '</text>';
+    for (j = 0; j <= xt; j++) xl.push(fmtX(x0 + (x1 - x0) * j / xt));
+    for (j = 0; j <= xt; j++) {
+      if (once(xl, j)) axis += '<text x="' + X(x0 + (x1 - x0) * j / xt) + '" y="' + (H - 6) + '" text-anchor="' + (j === 0 ? "start" : j === xt ? "end" : "middle") + '">' + VS.esc(xl[j]) + '</text>';
     }
     /* C06 (Redesign 2027): eine schwarze Linie, weitere Reihen grau gestrichelt – keine Reihenfarben. */
     var colors = opts.colors || ["var(--ink)", "var(--dim)", "var(--dim)", "var(--dim)", "var(--dim)"];
