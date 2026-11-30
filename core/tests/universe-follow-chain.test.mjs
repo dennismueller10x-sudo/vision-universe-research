@@ -151,3 +151,17 @@ test("UF-7 · nur Umfangsfolgen: committete Eignung, keine Neuberechnung und kei
   /* Eine Erweiterung, die Dauerregel oder eine Freigabeliste rechnen immer neu und gehen durchs Gate. */
   assert.match(by(/^Erweiterung/).body, /inputs\.erweiterung != '' \|\| inputs\.neuzugaenge == true \|\| github\.event_name == 'workflow_run'/);
 });
+
+test("UF-8 · die Umfangsfolge legt Quellen ausgeschiedener Emittenten still, im selben Lauf (Steuerung 30.11.2026)", () => {
+  assert.ok(FOLLOW);
+  const aufruf = "python3 scripts/company_intelligence/retire_exited_sources.py --apply";
+  assert.ok(FOLLOW.body.includes(aufruf), "Folge-Schritt ruft retire_exited_sources.py nicht");
+  // nach dem Company Master (load_universe liest quant/data/universe/instruments) und vor dem Commit
+  assert.ok(FOLLOW.body.indexOf(aufruf) > FOLLOW.body.indexOf("scripts/universe/verify-company-master.mjs"), "nach dem Company Master");
+  assert.ok(FOLLOW.body.indexOf(aufruf) < FOLLOW.body.indexOf("git commit -q -m"), "vor dem Commit der Umfangsfolge");
+  assert.ok(ownedPaths(FOLLOW.body).includes("company-intelligence/config/sources.json"), "sources.json gehoert zu den Pfaden des Folge-Schritts");
+  // der Erzeuger legt nur still: kein Loeschen, kein Abruf, kein Schreiben ausserhalb von sources.json
+  const code = readFileSync(join(ROOT, "scripts/company_intelligence/retire_exited_sources.py"), "utf8").replace(/"""[\s\S]*?"""/g, "");
+  assert.doesNotMatch(code, /urllib|requests|\.unlink\(|\.pop\(|\bdel \w/, "keine Abrufe, kein Loeschen");
+  assert.equal([...code.matchAll(/write_text/g)].length, 1, "genau ein Schreibzugriff");
+});
