@@ -55,10 +55,8 @@
       if (SH) SH.calm(page, detail);
       if (SH && SH.worlds && !(head && head.others)) SH.worlds(page, detail);
       /* Klickentwurf 17.11.2026: „Diese Aktie in anderen Modulen“ nach „Alle Kennzahlen“ und „Daten & Methodik“, darunter der Kurshinweis. */
-      var ps = detail.priceSeries, asOf = ps && /^\d{4}-\d\d-\d\d/.test(ps.asOf || "") ? ps.asOf : null;
-      var titel = page.querySelector(".dv3-titel");
-      /* Europa (Prüfung 29.11.2026): ohne .dv3-titel lag der Block am Ende von <main>, am Handy ohne Seitenrand. */
-      if (head && head.others && (titel || detail.region === "EUROPE")) {
+      var ps = detail.priceSeries, asOf = ps && /^\d{4}-\d\d-\d\d/.test(ps.asOf || "") ? ps.asOf : null, titel = page.querySelector(".dv3-titel");
+      if (head && head.others && (titel || detail.region === "EUROPE")) { /* Europa (Prüfung 29.11.2026): ohne .dv3-titel lag der Block am Ende von <main>, am Handy ohne Seitenrand. */
         head.others.place(page);
         if (titel && asOf) page.appendChild(node("p", "dv2-endnote", "Tagesschlusskurse, split-bereinigt. Kursreihe bis " + asOf.slice(8, 10) + "." + asOf.slice(5, 7) + "." + asOf.slice(0, 4) + "."));
       }
