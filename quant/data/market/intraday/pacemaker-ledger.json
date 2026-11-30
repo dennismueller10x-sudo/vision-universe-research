@@ -10,7 +10,7 @@
     "blockMaxMs": 20700000,
     "branch": "main"
   },
-  "updatedAt": "2026-11-30T20:10:26.694Z",
+  "updatedAt": "2026-11-30T20:14:33.945Z",
   "cycles": [
     {
       "cycle": 1,
@@ -1724,10 +1724,10 @@
       "written": 1329,
       "requests": 1438,
       "notPublishable": 48,
-      "addAt": "2026-11-30T20:06:19.586Z",
-      "commitAt": "2026-11-30T20:06:20.004Z",
-      "pushAt": "2026-11-30T20:06:23.541Z",
-      "sha": "e7ed243d33",
+      "addAt": "2026-11-30T20:10:26.695Z",
+      "commitAt": "2026-11-30T20:10:27.118Z",
+      "pushAt": "2026-11-30T20:10:30.173Z",
+      "sha": "aa0ac55314",
       "changed": true,
       "ok": true,
       "reason": null,
@@ -1763,11 +1763,50 @@
           "fetchEndAt": "2026-11-30T20:10:26.693Z",
           "ok": true,
           "written": 441,
-          "requests": 479
+          "requests": 479,
+          "sha": "aa0ac55314",
+          "pushAt": "2026-11-30T20:10:30.173Z",
+          "changed": true
         }
       ],
       "snapshotAt": "2026-11-30T20:10:26.668Z",
-      "pushed": true
+      "pushed": true,
+      "watchdog": {
+        "verdict": "PASS",
+        "codes": []
+      }
+    },
+    {
+      "cycle": 7,
+      "runId": "46489527763",
+      "triggerAt": "2026-11-30T20:10:30.717Z",
+      "marketStateAtTrigger": "OPEN",
+      "localTimeAtTrigger": "15:10:30",
+      "fetchStartAt": "2026-11-30T20:10:30.718Z",
+      "fetchEndAt": "2026-11-30T20:14:33.943Z",
+      "session": "2026-11-30",
+      "written": 448,
+      "requests": 480,
+      "notPublishable": 13,
+      "addAt": null,
+      "commitAt": null,
+      "pushAt": null,
+      "sha": null,
+      "changed": false,
+      "ok": true,
+      "reason": null,
+      "parts": [
+        {
+          "part": 1,
+          "of": 3,
+          "fetchStartAt": "2026-11-30T20:10:30.718Z",
+          "fetchEndAt": "2026-11-30T20:14:33.943Z",
+          "ok": true,
+          "written": 448,
+          "requests": 480
+        }
+      ],
+      "snapshotAt": "2026-11-30T20:14:33.918Z"
     }
   ]
 }
