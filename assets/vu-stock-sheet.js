@@ -120,7 +120,11 @@
   var PROFILE_KEYS = ["profitability", "growth", "quality", "momentum", "value", "risk"];
   /* Wörter der sechs Eigenschaften: assets/vu-ui.js#PROFILE_LABEL (Test hält sie gleich). */
   var PROFILE_LABEL = { profitability: "Verdient gut", growth: "Ist gewachsen", quality: "Solide Bilanz & Gewinne", momentum: "Kurs lief gut", value: "Preis im Branchenvergleich", risk: "Ruhig für die Branche" };
-  var STRONG = 75; /* assets/vu-ui.js#profileStrong */
+  var STRONG = 75; /* Rang-Grenze der Stufe „Stark“ (quant/engines/factor-evidence.js BANDS, wie assets/vu-ui.js#profileStrong): nur für den Erklärsatz */
+  /* „Stark“ zählt nach der Stufe der Engine (Rang unter den bewerteten Aktien derselben Eigenschaft), wie die Quant-Aktienseite –
+     nicht nach dem Wert selbst (Owner 30.11.2026: Kachel „2 von 6 stark“ gegen „3 Stärken“ auf der Quant-Seite). Die Stufe steht je
+     Eigenschaft in der Watchlist-Übersicht (core/watchlist-view.js, band aus FactorEvidence.bandForPosition). */
+  var STRONG_BANDS = ["VERY_STRONG", "STRONG"];
   var TRACKS = [["revenue", "Umsatz"], ["net_income", "Gewinn"], ["free_cash_flow", "Cashflow"]];
 
   /* ---------------------------------------------- Lesarten der Module (Klickentwurf 17.11.2026)
@@ -227,6 +231,12 @@
     (q.factors || []).forEach(function (f) { if (PROFILE_KEYS.indexOf(f.id) >= 0) { out[f.id] = f.state === "AVAILABLE" && isNum(f.score) ? Math.round(f.score) : null; if (out[f.id] != null) any = true; } });
     return any ? out : null;
   }
+  /** Je Eigenschaft: trägt sie die Stufe „Stark“ oder „Sehr stark“? (Stufe der Übersicht; ohne Stufe: nein) */
+  function strongOf(watch) {
+    var q = watch && watch.quant, out = {};
+    if (q && q.state === "AVAILABLE") (q.factors || []).forEach(function (f) { if (PROFILE_KEYS.indexOf(f.id) >= 0 && f.state === "AVAILABLE" && isNum(f.score)) out[f.id] = STRONG_BANDS.indexOf(f.band) >= 0; });
+    return out;
+  }
 
   /**
    * Ansicht einer Aktie. src: {ticker, name?, detail (Discover-Aktiendatei), watch (WatchlistView.view),
@@ -279,8 +289,8 @@
     if (bz || (f.health && f.health.available) || rev.length) mod.fundamental = { word: bz ? bz.label : "Kein Urteil", tone: bz ? bz.kind : "none", text: bz ? bz.text : null, series: rev.slice(-10).map(function (x) { return x.v; }), href: "/fundamental/#/" + enc };
     var profile = profileOf(w);
     if (profile) {
-      var have = PROFILE_KEYS.filter(function (k) { return profile[k] != null; }), strong = have.filter(function (k) { return profile[k] >= STRONG; }).length;
-      mod.quant = { profile: profile, strong: strong, of: have.length, word: strong + " von " + have.length + " stark", href: "/quant/#/aktie/" + enc };
+      var isStrong = strongOf(w), have = PROFILE_KEYS.filter(function (k) { return profile[k] != null; }), strong = have.filter(function (k) { return isStrong[k] === true; }).length;
+      mod.quant = { profile: profile, strongKeys: isStrong, strong: strong, of: have.length, word: strong + " von " + have.length + " stark", href: "/quant/#/aktie/" + enc };
       if (w.quant.asOf) out.asOf.quant = w.quant.asOf;
     }
     if (tv) {
@@ -646,7 +656,7 @@
   return Object.freeze({
     VERSION: VERSION, open: open, bind: bind, moduleContext: moduleContext, aktieHref: aktieHref, CONTEXT_MODULES: CONTEXT_MODULES,
     model: Object.freeze({ summarize: summarize, shortName: shortName, nameRest: nameRest, compare: compare, balance: balance, valuationWord: valuationWord, businessVerdict: businessVerdict, chartSummary: chartSummary, techVerdict: techVerdict, supertraderOf: supertraderOf, elliottOf: elliottOf,
-      PROFILE_KEYS: PROFILE_KEYS, PROFILE_LABEL: PROFILE_LABEL, STRONG: STRONG, GRADE: GRADE, TREND: TREND, F_GRADE: F_GRADE, F_GROW: F_GROW, F_PROF: F_PROF, ST_STAGES: ST_STAGES, ST_STAGE_TXT: ST_STAGE_TXT }),
+      PROFILE_KEYS: PROFILE_KEYS, PROFILE_LABEL: PROFILE_LABEL, STRONG: STRONG, STRONG_BANDS: STRONG_BANDS, GRADE: GRADE, TREND: TREND, F_GRADE: F_GRADE, F_GROW: F_GROW, F_PROF: F_PROF, ST_STAGES: ST_STAGES, ST_STAGE_TXT: ST_STAGE_TXT }),
     draw: Object.freeze({ line: line, bars: bars, radar: radar, ring: ring, move: move, icon: icon, logo: logo, HEART: HEART, CHEV: CHEV }),
     fmt: Object.freeze({ num: num, pct: pct, money: money, compact: compact, dateShort: dateShort, esc: esc }),
     html: Object.freeze({ preview: previewHtml, compare: compareHtml }),

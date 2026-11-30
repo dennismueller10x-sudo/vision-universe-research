@@ -202,48 +202,57 @@
   function shead(title, right, id) {
     return el("div", { class: "qk-sh", id: id || null }, [el("h2", { text: title }), right ? (right.nodeType ? right : el("span", { text: right })) : null]);
   }
-  /* Stufe als Zeichen und Ton (▲ stark ab 75, ● Mittelfeld ab 45, ▼ schwach) – dieselben Grenzen wie VUUI.PROFILE.stage. */
-  function stageMark(v) { return v >= 75 ? "▲" : v >= 45 ? "●" : "▼"; }
-  function stageTone(v) { return v >= 75 ? "hi" : v >= 45 ? "mid" : "lo"; }
+  /* Stufe je Eigenschaft – EINE Quelle für Profil, Liste, Sätze und Zähler (Owner 30.11.2026): die Stufe der Engine
+     (quant/engines/factor-evidence.js BANDS, factor-band-2.0.0; im View-Model f.band/f.tone), gezählt aus dem RANG des Werts unter
+     den bewerteten Aktien derselben Eigenschaft – die Skala der Methodik-Seite (25 · 45 · 75 · 90). Bis dahin lagen im Profil
+     dieselben Grenzen auf dem Profilwert selbst: „74 Mittel“ im Profil stand neben „stark“ in der Liste. Die Werte sind je
+     Eigenschaft anders verteilt; eine Stufe aus dem Wert wäre eine zweite Skala. Ohne Rang (zu wenige Vergleichswerte) gibt es
+     keine Stufe. Zeichen: ▲ stark, ● Mittelfeld, ▼ schwach, ○ ohne Stufe. */
+  function stageKind(f) { return !f || f.state !== "AVAILABLE" ? "none" : f.tone === "good" ? "strong" : f.tone === "bad" ? "weak" : f.tone === "neutral" ? "mid" : "none"; }
+  function stageMark(f) { var k = stageKind(f); return k === "strong" ? "▲" : k === "weak" ? "▼" : k === "mid" ? "●" : "○"; }
+  function stageTone(f) { var k = stageKind(f); return k === "strong" ? "hi" : k === "weak" ? "lo" : "mid"; }
+  /* Das Wort der Stufe (Sehr schwach … Sehr stark) kommt aus VUUI.PROFILE.stage, gelesen an der unteren Grenze der Engine-Stufe. */
+  function stageWord(f) { var U = global.VUUI; return f && f.band && typeof VM.BAND_MIN[f.band] === "number" ? U.PROFILE.stage(VM.BAND_MIN[f.band]) : "Ohne Stufe"; }
+  function stageRule() { return "höher als " + VM.BAND_MIN.STRONG + " % der bewerteten Aktien bei dieser Eigenschaft, schwach: unter " + VM.BAND_MIN.NEUTRAL + " %"; }
   /* Gesamtwert (vu-profile-mean-1.0.0) als eigene Karte mit Ring wie im Entwurf; der ehrliche Satz zur Rückwärtsprüfung steht darunter. */
-  function profileMeanBlock(vm) {
+  function profileMeanBlock(vm, perFactor) {
     var U = global.VUUI, m = vm.profileMean;
     if (!m) return "";
     var score = Math.round(m.score), place = m.place && m.of;
     return '<div class="qk-mean" data-profile-mean><div class="qk-mean-tile">' + U.ring(score, { size: 86, stroke: 10, label: "Gesamtwert", text: String(score) }) +
       '<div class="qk-mean-t"><span class="vu-ltag">Gesamtwert (Durchschnitt)</span>' +
       (place ? '<a class="qk-mean-place" href="#/aktien/rangliste"><b class="vu-num">Platz ' + m.place.toLocaleString("de-DE") + '</b><span>von ' + m.of.toLocaleString("de-DE") + "</span></a>" : '<b class="vu-num qk-mean-place">' + U.esc(String(score)) + "</b>") + "</div></div>" +
-      '<p class="qk-mean-note">Durchschnitt der Profilwerte. Rückwärts geprüft: Aktien mit hohem Gesamtwert lagen früher nicht besser als der Markt – er beschreibt das Profil, er sagt nichts über künftige Kurse.</p></div>';
+      '<p class="qk-mean-note">Durchschnitt der Profilwerte' + (place ? ", Platz unter den " + m.of.toLocaleString("de-DE") + " Aktien mit genug gemessenen Eigenschaften für einen Durchschnitt" + (perFactor ? " (der Rang je Eigenschaft im Profil zählt dagegen jede Aktie mit diesem einen Wert, bis zu " + perFactor.toLocaleString("de-DE") + ")" : "") : "") + '. Rückwärts geprüft: Aktien mit hohem Gesamtwert lagen früher nicht besser als der Markt – er beschreibt das Profil, er sagt nichts über künftige Kurse.</p></div>';
   }
   /* Das Profil (Entwurf): Netz und Balken nebeneinander (Balken nach Wert absteigend), darunter die Stufen als Pillen und die Erklärung. */
   /* Profil-Hilfetext: als Hilfe-Knopf (Text steht nur im Knopf, bis er geöffnet wird); ohne Sheet-Unterstützung wie bisher sichtbar. */
   function profileHelp(U, industry) {
-    var text = "Jede Zahl vergleicht vor allem mit Firmen derselben Branche" + (industry ? " (" + industry + ", 70 %)" : " (70 %)") + " und dem Gesamtmarkt (30 %). 0 bis 100, höher heißt besser als die Vergleichsfirmen. ▲ stark ab 75 · ● Mittelfeld · ▼ schwach unter 45.";
+    var text = "Jede Zahl vergleicht vor allem mit Firmen derselben Branche" + (industry ? " (" + industry + ", 70 %)" : " (70 %)") + " und dem Gesamtmarkt (30 %). 0 bis 100, höher heißt besser als die Vergleichsfirmen. Die Stufe zählt den Rang, nicht den Wert selbst: ▲ stark = höher als " + VM.BAND_MIN.STRONG + " % der bewerteten Aktien bei dieser Eigenschaft · ● Mittelfeld · ▼ schwach = unter " + VM.BAND_MIN.NEUTRAL + " %. Die Werte sind je Eigenschaft anders verteilt; derselbe Wert kann deshalb bei einer Eigenschaft stark und bei einer anderen Mittelfeld sein.";
     if (!(U.q && U.bindHelp)) return U.help(text);
     return '<span class="qv3-profile-help-l">Profil lesen</span>' + U.q(text, "Wie das Profil gelesen wird");
   }
   function profileCard(vm, ticker, displayName, industry) {
     var U = global.VUUI, rated = vm.factors.filter(function (f) { return f.state === "AVAILABLE"; });
     var total = Math.max.apply(null, [0].concat(rated.map(function (f) { return f.rank && f.rank.total; }).filter(function (n) { return typeof n === "number"; }))) || null;
-    var why = {}; vm.factors.forEach(function (f) { if (f.state !== "AVAILABLE") why[f.id] = f.missingText || ""; });
+    var why = {}, by = {}; vm.factors.forEach(function (f) { by[f.id] = f; if (f.state !== "AVAILABLE") why[f.id] = f.missingText || ""; });
     var values = VM.profileValues(vm.factors), keys = U.PROFILE.keys.filter(U.PROFILE.open);
     var val = function (k) { var v = values[k]; return typeof v === "number" && isFinite(v) ? Math.max(0, Math.min(100, Math.round(v))) : null; };
     var sorted = keys.slice().sort(function (a, b) { var x = val(a), y = val(b); return (y == null ? -1 : y) - (x == null ? -1 : x); });
     var name = String(displayName || ticker).replace(/,?\s+(Inc\.?|Corp(oration)?\.?|Ltd\.?|plc|Co\.?)$/i, "");
     var card = el("div", { class: "qv3-profile qk-profile" });
-    card.innerHTML = '<div class="qk-sh qv3-profile-h"><h2>Das Profil</h2><span>0–100' + (total ? " · Rang unter " + total.toLocaleString("de-DE") : "") + "</span></div>" +
+    card.innerHTML = '<div class="qk-sh qv3-profile-h"><h2>Das Profil</h2><span>0–100' + (total ? " · Rang je Eigenschaft unter bis zu " + total.toLocaleString("de-DE") : "") + "</span></div>" +
       '<div class="qk-tile qk-prof"><div class="qk-prof-top">' +
       U.radar(keys.map(val), { size: 150, names: keys.map(function (k) { return U.PROFILE.label[k]; }), label: "Das Profil von " + name }) +
       '<div class="qk-pbars" role="list">' + sorted.map(function (k) {
         var v = val(k);
-        return '<div class="qk-pbar' + (v == null ? " is-na" : "") + '" role="listitem" data-key="' + k + '"' + (v == null && why[k] ? ' title="' + U.esc(why[k]) + '"' : "") + '><span class="qk-pbar-l"><span>' + U.esc(U.PROFILE.label[k]) + '</span><b class="vu-num">' + (v == null ? "–" : v) + '</b></span><span class="qk-bar' + (v != null && v >= 75 ? " is-hi" : "") + '" aria-hidden="true"><i style="width:' + (v == null ? 0 : v) + '%"></i></span>' +
-          '<span class="vu-visually-hidden"> ' + U.esc(U.PROFILE.stage(v)) + "</span></div>";
+        return '<div class="qk-pbar' + (v == null ? " is-na" : "") + '" role="listitem" data-key="' + k + '"' + (v == null && why[k] ? ' title="' + U.esc(why[k]) + '"' : "") + '><span class="qk-pbar-l"><span>' + U.esc(U.PROFILE.label[k]) + '</span><b class="vu-num">' + (v == null ? "–" : v) + '</b></span><span class="qk-bar' + (v != null && stageKind(by[k]) === "strong" ? " is-hi" : "") + '" aria-hidden="true"><i style="width:' + (v == null ? 0 : v) + '%"></i></span>' +
+          '<span class="vu-visually-hidden"> ' + U.esc(v == null ? U.PROFILE.stage(null) : stageWord(by[k])) + "</span></div>";
       }).join("") + "</div></div>" +
       '<div class="qk-pills" aria-label="Stufen">' + sorted.filter(function (k) { return val(k) != null; }).map(function (k) {
         var v = val(k);
-        return '<span class="qk-pill qk-pill--' + stageTone(v) + '" title="' + U.esc(U.PROFILE.stage(v)) + '"><span aria-hidden="true">' + stageMark(v) + "</span> " + U.esc(U.PROFILE.label[k]) + "</span>";
+        return '<span class="qk-pill qk-pill--' + stageTone(by[k]) + '" data-stage="' + stageKind(by[k]) + '" title="' + U.esc(stageWord(by[k])) + '"><span aria-hidden="true">' + stageMark(by[k]) + "</span> " + U.esc(U.PROFILE.label[k]) + "</span>";
       }).join("") + "</div>" +
-      '<div class="qv3-profile-help">' + profileHelp(U, industry) + "</div></div>" + profileMeanBlock(vm);
+      '<div class="qv3-profile-help">' + profileHelp(U, industry) + "</div></div>" + profileMeanBlock(vm, total);
     /* Der Hilfetext ist zugeklappt (Owner 28.11.2026, Ladezeit Quant): erst der Hilfe-Knopf öffnet ihn im gemeinsamen Sheet. */
     if (U.q && U.bindHelp) U.bindHelp(card);
     return card;
@@ -265,7 +274,7 @@
       el("p", { class: "vu-ltag", text: "Schwächen laut Kennzahlen" }), con.length ? el("div", {}, con.map(function (i) { return row(i, false); })) : el("p", { class: "qk-sw-none", text: "Keine der gemessenen Eigenschaften ist schwach." }),
       mid.length ? el("p", { class: "vu-ltag", text: "Im Mittelfeld" }) : null,
       mid.length ? el("div", { class: "qk-pills" }, mid.map(function (i) { return el("span", { class: "qk-pill qk-pill--mid", text: (U.PROFILE.label[i.factorId] || i.title) + " · " + Math.round(i.score) }); })) : null,
-      el("p", { class: "qk-sw-foot", text: "Eine gewichtete Gesamtnote gibt es bewusst nicht: Sie würde Zielkonflikte verbergen, etwa hohe Qualität bei hoher Bewertung." })]);
+      el("p", { class: "qk-sw-foot", text: "Stark heißt hier: " + stageRule() + " (Rang, nicht der Wert selbst). Eine gewichtete Gesamtnote gibt es bewusst nicht: Sie würde Zielkonflikte verbergen, etwa hohe Qualität bei hoher Bewertung." })]);
     return el("section", { class: "qk-block qk-sw-block", "aria-label": "Stärken und Schwächen" }, [shead("Stärken und Schwächen", pro.length + " · " + con.length + " · " + mid.length), tile]);
   }
   function keyTiles(vm) {
@@ -914,21 +923,29 @@
   var WEAK_SAY = { profitability: "Verdient weniger als die meisten vergleichbaren Firmen", growth: "Ist langsamer gewachsen als die meisten vergleichbaren Firmen", quality: "Bilanz oder Gewinn sind weniger solide", momentum: "Der Kurs lief schwächer als bei den meisten vergleichbaren Firmen",
     value: "Preis ist höher als bei den meisten vergleichbaren Firmen", risk: "Der Kurs schwankt stärker als bei den meisten vergleichbaren Firmen" };
   var LOWER = { profitability: "verdient gut", growth: "ist stark gewachsen", quality: "hat einen gedeckten, stabilen Gewinn", momentum: "der Kurs lief gut", value: "hat einen niedrigen Preis im Branchenvergleich", risk: "hat einen für die Branche ruhigen Kurs" };
-  function stageKind(v) { return v >= 75 ? "strong" : v >= 45 ? "mid" : "weak"; }
+  /* Mittelfeld: weder „besser“ noch „schwächer als die meisten“ – der Satz nennt Wert und Lage (Befund 29.11.2026: „Schwäche ● Mittel:
+     Der Kurs lief schwächer als bei den meisten …“ bei Rang 55). */
+  function midSay(f) { return f.name + " (" + Math.round(f.score) + "): im Mittelfeld der bewerteten Aktien, weder Stärke noch Schwäche."; }
+  function rankOf(f) { return typeof f.position === "number" ? f.position : f.score; }
   /* Quant in drei Sätzen: Stärke, Schwäche, Zuletzt – aus den vorhandenen Faktor- und Veränderungsdaten, keine neue Rechnung. */
   function storyCard(vm) {
     var U = global.VUUI;
     if (!U || vm.factorState !== "AVAILABLE") return null;
-    var rated = vm.factors.filter(function (f) { return f.state === "AVAILABLE" && f.id !== "revisions"; }).sort(function (a, b) { return b.score - a.score; });
+    var rated = vm.factors.filter(function (f) { return f.state === "AVAILABLE" && f.id !== "revisions"; }).sort(function (a, b) { return rankOf(b) - rankOf(a) || b.score - a.score; });   /* nach Rang: nur er ist zwischen Eigenschaften vergleichbar (wie quant/engines/plain-verdict.js) */
     if (rated.length < 2) return null;
     var rows = [], top = rated[0], low = rated[rated.length - 1], second = rated[1];
     var pct = top.rank && typeof top.rank.share === "number" ? Math.min(99, Math.floor(top.rank.share * 100)) : null;
-    var strong = (pct != null && STRONG_SAY[top.id] ? STRONG_SAY[top.id].replace("{p}", pct) : top.name + " " + Math.round(top.score)) +
-      (second && second.score >= 75 ? ", " + LOWER[second.id] + " (" + Math.round(second.score) + ")" : "") + ".";
+    var topKind = stageKind(top), lowKind = stageKind(low);
+    var strong = topKind === "strong" ? (pct != null && STRONG_SAY[top.id] ? STRONG_SAY[top.id].replace("{p}", pct) : top.name + " " + Math.round(top.score)) +
+      (second && stageKind(second) === "strong" ? ", " + LOWER[second.id] + " (" + Math.round(second.score) + ")" : "") + "."
+      : topKind === "weak" ? (WEAK_SAY[top.id] || top.name) + " (" + Math.round(top.score) + ")."
+        : topKind === "mid" ? midSay(top) : top.name + " " + Math.round(top.score) + ".";
     /* Klickentwurf 17.11.2026: drei Karten zum Wischen – Etikett, Wort groß (Stufe mit Zeichen), Satz; die erste neongrün. */
-    rows.push(["Stärke", stageMark(top.score) + " " + U.PROFILE.stage(top.score), strong, stageKind(top.score)]);
+    /* „Stärke“ und „Schwäche“ heißen die Karten nur, wenn die Stufe es trägt; sonst nennt die Karte den höchsten bzw. niedrigsten Rang. */
+    rows.push([topKind === "strong" ? "Stärke" : "Höchster Rang", stageMark(top) + " " + stageWord(top), strong, topKind === "none" ? "mid" : topKind]);
     var weakWhy = low.why && (String(low.why).match(/Schwach: ([^.]+)/) || [])[1];
-    if (low.score < 75) rows.push(["Schwäche", stageMark(low.score) + " " + U.PROFILE.stage(low.score), (WEAK_SAY[low.id] || low.name) + " (" + Math.round(low.score) + ")" + (weakWhy ? ": " + weakWhy + "." : "."), stageKind(low.score)]);
+    if (lowKind === "weak") rows.push(["Schwäche", stageMark(low) + " " + stageWord(low), (WEAK_SAY[low.id] || low.name) + " (" + Math.round(low.score) + ")" + (weakWhy ? ": " + weakWhy + "." : "."), "weak"]);
+    else if (lowKind === "mid") rows.push(["Niedrigster Rang", stageMark(low) + " " + stageWord(low), midSay(low), "mid"]);
     var ch = vm.change && vm.change.state === "AVAILABLE" ? vm.change.items : [];
     var moved = ch.filter(function (i) { return i.tone === "bad"; })[0] || ch.filter(function (i) { return i.tone === "good"; })[0];
     if (moved) {
