@@ -6,7 +6,7 @@ contract; run it only on an isolated restore, never on the active producer.
 """
 import argparse
 from collections import Counter, defaultdict
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 import json
 from pathlib import Path
 import sys
@@ -69,6 +69,25 @@ def failure_class(source):
     if error:return 'TEMPORARY_FAILURE'
     return None
 
+def issuer_coverage(rows, has_cik, sec_last_attempt, stamp, sec_days=7):
+    """Abdeckung der Emittenten mit vom Betreiber blockierten Quellen (Steuerung 30.11.2026), nur Zahlen.
+    rows: {companyId: {'allowed','blocked','current'}} je zugelassene aktive Quelle (current = nicht blockiert, Erfolg in den letzten 7 Tagen);
+    has_cik: {companyId: bool}; sec_last_attempt: {companyId: ISO-Zeit der letzten SEC-Pruefung oder ''}.
+    keinerAktuellen = Emittenten mit blockierter Quelle, aber ohne aktuelle andere Quelle; davon ohne jede aktuelle Abdeckung, wenn auch
+    die SEC-Spur (Einreichungs-Metadaten, 8-K) den Emittenten nicht in den letzten sec_days Tagen geprueft hat."""
+    cutoff=(datetime.fromisoformat(stamp.replace('Z','+00:00'))-timedelta(days=sec_days)).isoformat(timespec='seconds').replace('+00:00','Z')
+    with_blocked=[cid for cid,r in rows.items() if r['blocked']>0]
+    no_current=[cid for cid in with_blocked if rows[cid]['current']==0]
+    sec_recent=[cid for cid in no_current if has_cik.get(cid) and (sec_last_attempt.get(cid) or '')>=cutoff]
+    return {'issuersWithAllowedSources':len(rows),'issuersWithBlockedSource':len(with_blocked),
+        'blockedIssuersWithOtherCurrentSource':len(with_blocked)-len(no_current),
+        'blockedIssuersAllSourcesBlocked':sum(rows[cid]['blocked']==rows[cid]['allowed'] for cid in with_blocked),
+        'blockedIssuersWithoutCurrentSource':len(no_current),
+        'withoutCurrentSourceWithCik':sum(bool(has_cik.get(cid)) for cid in no_current),
+        'withoutCurrentSourceCoveredBySecLane':len(sec_recent),
+        'withoutAnyCurrentCoverage':len(no_current)-len(sec_recent),
+        'basis':'CURRENT_SOURCE=NOT_BLOCKED_AND_SUCCESS_WITHIN_7D;SEC_LANE=LAST_ATTEMPT_WITHIN_'+str(sec_days)+'D'}
+
 def audit(state, identity_root, out, now=None, eligibility_path=None, registry_only=False):
     state=Path(state);out=Path(out)
     db_path=state/'state.sqlite'
@@ -98,7 +117,7 @@ def audit(state, identity_root, out, now=None, eligibility_path=None, registry_o
         type_backlog=defaultdict(lambda:{'rows':0,'active':0,'due':0,'ages':[],'statuses':Counter()})
         size_backlog=defaultdict(lambda:{'rows':0,'active':0,'due':0,'statuses':Counter()})
         region_backlog=defaultdict(lambda:{'rows':0,'active':0,'due':0,'statuses':Counter()})
-        issuer_group_cache={}
+        issuer_group_cache={};issuer_cov=defaultdict(lambda:{'allowed':0,'blocked':0,'current':0})
         age_values=[];latencies=[];measured=Counter();validators=Counter()
         policy_excluded=Counter();blocked_operator=0;active=0;approved=0;proven=0;provisional=0;never_successful=0;due=0
         ownership=Counter();pollability=Counter();active_rows=0
@@ -131,6 +150,12 @@ def audit(state, identity_root, out, now=None, eligibility_path=None, registry_o
                     never_successful+=1
                     status=status or 'REGISTERED_NOT_POLLABLE'
                 due+=source.get('sourceId') in due_ids
+            if allowed and cid:
+                cov=issuer_cov[cid];cov['allowed']+=1
+                op=bool(blocked_by_operator(source.get('lastError') or ''))
+                cov['blocked']+=op
+                ok=timestamp(source.get('lastSuccess'))
+                if ok and not op and (datetime.fromisoformat(stamp.replace('Z','+00:00'))-datetime.fromisoformat(ok.replace('Z','+00:00'))).total_seconds()<=168*3600:cov['current']+=1
             status=status or 'REGISTERED_NOT_POLLABLE'
             classes[status]+=1;family=source.get('provider') or source.get('format') or source.get('type') or 'UNKNOWN'
             by_type[source.get('type') or 'UNKNOWN'][status]+=1
@@ -174,6 +199,8 @@ def audit(state, identity_root, out, now=None, eligibility_path=None, registry_o
         pub={cid:r for cid,r in (decisions or {}).items() if r.get('status','').startswith('ELIGIBLE_')}
         public_without_source=sum(cid in blocked or not any(s.get('active') and s.get('lastSuccess') and s.get('pollabilityStatus')!='PROVISIONAL' and first_party(s,cid) and not publisher(s.get('url')) for s in issuer_sources[cid]) for cid in pub)
         ticker_owner={listing.get('symbol'):cid for cid,company in companies.items() for listing in company.get('listings',[])}
+        coverage=issuer_coverage(dict(issuer_cov),{cid:bool(companies[cid].get('cik')) for cid in issuer_cov if cid in companies},
+            {cid:(store.state('universeSecCheck:'+cid,{}) or {}).get('lastAttempt') or '' for cid in issuer_cov},stamp)
         mandatory={}
         for ticker in ('PYPL','NTLA'):
             cid=ticker_owner.get(ticker)
@@ -192,6 +219,7 @@ def audit(state, identity_root, out, now=None, eligibility_path=None, registry_o
             'eligibilityEvaluated':not registry_only,'publicEligibleIssuers':len(pub) if not registry_only else None,
             'publicEligibleIssuersWithoutProvenPollableSource':public_without_source if not registry_only else None,
             'blockedByOperator':{'sources':blocked_operator,'activeApprovedSources':active,'share':round(blocked_operator/active,4) if active else None,'basis':'ROBOTS_TXT_HTTP_403_OR_401'},
+            'issuerCoverage':coverage,
             'activeApprovedSources':active,'provenPollableSources':proven,'provisionalFirstFetchSources':provisional,'dueSources':due,
             'ownershipEvidenceStates':dict(ownership),'pollabilityStates':dict(pollability),
             'registeredNotPollable':classes['REGISTERED_NOT_POLLABLE'],'statusCounts':dict(classes),
