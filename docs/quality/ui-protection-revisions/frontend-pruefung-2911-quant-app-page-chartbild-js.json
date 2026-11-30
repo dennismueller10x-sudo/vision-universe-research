@@ -1,0 +1,9 @@
+{
+  "date": "2026-11-30",
+  "pr": 0,
+  "ownerApproval": "Owner 30.11.2026: „Bitte alles umsetzen.“ (Liste der Frontend-Fehler aus der Prüfung vom 29.11., u. a. sichtbares „null“ auf Elliott-Aktienseiten)",
+  "file": "quant/app/page-chartbild.js",
+  "from": "0c77eb837b4f130d3a93a56a6b0677bf95011dbf80cd476aae314ffeebe79c04",
+  "to": "6c8ff5b6106e0a05523a792d51dec58110902f3f1b662a68d73df2c0bc89e180",
+  "scope": "Elliott-Aktienseite (wavesPage): Der Hinweis „Zählung überholt“ (overNote) und die Chartkarte werden nur angehängt, wenn es sie gibt; vorher schrieb host.append(…, overNote, o.chartCard) bei nicht überholter Zählung den Text „null“ zwischen Kopf und Chart. Keine Zahl, keine Regel, keine Zählung geändert."
+}

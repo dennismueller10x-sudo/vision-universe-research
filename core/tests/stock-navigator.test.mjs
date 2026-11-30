@@ -56,6 +56,26 @@ test("Kacheln · Europa: nur Discover verlinkt, die anderen erklaeren die Region
   assert.doesNotMatch(h, /<script|javascript:/i);
 });
 
+test("Kopf · Europa (Prüfung 29.11.2026): „Zurück“ und „Übersicht“ führen zur Europa-Übersicht, nie auf die offene Aktienseite", () => {
+  const ctx = SC.parse("/discover/#/s/EUROPE/ref_SAP_DE_XETR").ctx;
+  const h = NAV.othersHtml(ctx, SC.availability(ctx, { schema: SC.SCHEMA, modules: { discover: { EUROPE: ["ref_SAP_DE_XETR"] } } }), "discover", "SAP SE");
+  assert.doesNotMatch(h, /ref_SAP_DE_XETR/, "kein Ziel ist die gerade offene Seite");
+  assert.match(h, /class="vu-sothers-back" href="\/discover\/#\/c\/EUROPE\/all"[^>]*>.*Zurück zu den europäischen Aktien/);
+  assert.doesNotMatch(h, /vu-sothers-pill--aktie|Diese Aktie in anderen Modulen/, "ohne anderes Modul keine Pille „Übersicht“ und keine Überschrift");
+  const src = readFileSync(join(ROOT, "assets", "stock-navigator.js"), "utf8");
+  assert.match(src, /: EUROPE_HOME; \}/, "Europa hat keine Aktienzentrale: Ziel ist die Europa-Übersicht");
+  assert.match(src, /ctx\.region === "US" \? short \|\| ctx\.displaySymbol : "Europa"/, "Schaltfläche heißt „Europa · Übersicht“");
+});
+
+test("Börsenname lesbar (Prüfung 29.11.2026): eine Quelle für die Beschriftung europäischer Handelsplätze", () => {
+  const E = require("../exchanges.js");
+  assert.equal(E.label("XETR"), "Xetra");
+  assert.equal(E.label("xswx"), "SIX Swiss Exchange");
+  assert.equal(E.label("NASDAQ"), "NASDAQ", "unbekannter Code bleibt unverändert");
+  assert.equal(E.label(null), "");
+  for (const f of ["discover/ui/overview.js", "discover/ui/stock-head.js"]) assert.match(readFileSync(join(ROOT, f), "utf8"), /Exchanges/, f + " liest die Beschriftung aus core/exchanges.js");
+});
+
 test("Kacheln · nachweislich fehlende Abdeckung ist kein Link", () => {
   const ctx = SC.fromUs("AAL");
   const h = NAV.html(ctx, SC.availability(ctx, { schema: SC.SCHEMA, modules: { supertrader: { US: [] } } }), "quant");

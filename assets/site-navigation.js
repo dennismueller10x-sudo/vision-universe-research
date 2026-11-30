@@ -856,11 +856,15 @@
       const hideHint=()=>{if(hint){hint.remove();hint=null;}try{localStorage.setItem('vu-nav-kopf-hinweis','1');}catch(_){}};
       const showHint=()=>{
         let seen=true;try{seen=localStorage.getItem('vu-nav-kopf-hinweis')==='1';}catch(_){}
-        if(seen||hint||world.hidden||!this.hasAttribute('dock'))return;
+        /* Prüfung 29.11.2026: Auf Aktienseiten liegen Zurück-Pfeil und „Übersicht“ des Aktienkopfs (.vu-shead) direkt unter der
+           Kopfzeile; der Hinweis verdeckte sie. Dort erscheint er nicht (und gilt nicht als gesehen): er kommt auf der nächsten Seite. */
+        const onStock=()=>!!document.querySelector('.vu-shead');
+        if(seen||hint||world.hidden||!this.hasAttribute('dock')||onStock())return;
         hint=document.createElement('p');hint.className='hint';hint.setAttribute('role','status');
         hint.innerHTML='<span>Hier findest du alle Bereiche.</span><button type="button" aria-label="Hinweis schließen">×</button>';
         hint.querySelector('button').onclick=hideHint;root.querySelector('header').append(hint);
         setTimeout(()=>{if(hint)hideHint();},9000);
+        const late=setInterval(()=>{if(!hint)clearInterval(late);else if(onStock()){hint.remove();hint=null;clearInterval(late);}},300);
       };
       this.showHint=showHint;
       window.addEventListener('resize',fit);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit).catch(()=>{});

@@ -36,36 +36,31 @@
   function originNote(view) {
     var profile = (view && view.profile) || {};
     return el("div", { class: "q-state" }, [
-      el("b", { text: "Echte Meldedaten · Primaerquelle" }),
-      el("div", { class: "q-provenance-tags" }, [
-        S.provenanceTag("MODE", "REAL", "strong"),
-        S.provenanceTag("FORM", "PRECOMPUTED", "neutral"),
-        S.provenanceTag("SOURCE", "Pflichtmeldung", "neutral")
-      ]),
+      /* Prüfung 29.11.2026: Betriebswörter („MODE · REAL“, „FORM · PRECOMPUTED“, „Restatement-Policy: latest_known“) und
+         Umlaute als ae/ue standen in der Oberfläche. Gleiche Aussage, lesbar. */
+      el("b", { text: "Echte Meldedaten · Primärquelle" }),
       el("span", { text:
-        "Alle Werte stammen aus data.sec.gov (Company Facts, XBRL). Abgeleitete "
-        + "Kennzahlen sind in der Spalte Quelle als VU DERIVED gekennzeichnet und "
-        + "nie als Pflichtmeldung ausgegeben. "
-        + (profile.name ? profile.name + " · SIC " + (profile.sic || "—") + " · " : "")
-        + "Restatement-Policy: " + ((view && view.policy) || "—") + "." })
+        "Alle Werte stammen aus den Pflichtmeldungen der Unternehmen bei der US-Börsenaufsicht (data.sec.gov). "
+        + "Von Vision Universe abgeleitete Kennzahlen sind in der Spalte „Quelle“ als „VU DERIVED“ gekennzeichnet und "
+        + "nie als Pflichtmeldung ausgegeben."
+        + (profile.name ? " Gezeigt: " + profile.name + "." : "")
+        + ((view && view.policy) === "latest_known" ? " Bei korrigierten Meldungen gilt die zuletzt gemeldete Fassung." : "") })
     ]);
   }
 
   function notIngestedNote() {
     return el("div", { class: "q-state q-state--warn" }, [
-      el("b", { text: "Noch keine Meldedaten ingestiert" }),
+      el("b", { text: "Noch keine Meldedaten vorhanden" }),
       el("span", { text:
-        "Der Workflow „Update SEC fundamentals\" erzeugt sie gegen data.sec.gov. "
-        + "Bis dahin tragen die Artefakte unter quant/data/sec/ absichtlich "
-        + "status \"not_generated\" — es werden hier keine Platzhalterzahlen gezeigt." })
+        "Die Meldedaten werden gerade nicht ausgeliefert. Es werden hier keine Platzhalterzahlen gezeigt." })
     ]);
   }
 
   /* -------------------------------------------------------------- Tabelle */
 
-  var COLUMNS = ["Periode", "Wert", "Einheit", "Periodenende", "Verfuegbar ab",
+  var COLUMNS = ["Periode", "Wert", "Einheit", "Periodenende", "Verfügbar ab",
                  "Formular", "Accession", "Meldekonzept", "Quelle", "Transformation",
-                 "Qualitaet"];
+                 "Qualität"];
 
   function factTable(view) {
     var rows = (view.rows || []).filter(function (row) {
@@ -81,7 +76,7 @@
     });
 
     if (!rows.length) {
-      return S.stateBox("Keine Zeilen", "Fuer diese Auswahl liegt nichts vor.", "warn");
+      return S.stateBox("Keine Zeilen", "Für diese Auswahl liegt nichts vor.", "warn");
     }
 
     var head = el("tr", {}, COLUMNS.map(function (label) {
@@ -92,7 +87,7 @@
         return el("tr", { class: "is-missing" }, [
           el("td", { text: periodLabel(row) }),
           el("td", { class: "num", text: "—" }),
-          el("td", { colspan: "8", text: row.reason || "nicht verfuegbar" }),
+          el("td", { colspan: "8", text: row.reason || "nicht verfügbar" }),
           el("td", {}, [el("span", { class: "tag tag--UNKNOWN", text: "UNKNOWN" })])
         ]);
       }
@@ -120,6 +115,23 @@
     ]);
   }
 
+  /* Lesbare Namen der Kennzahlen (Prüfung 29.11.2026: die Auswahl zeigte Feldnamen wie basic_weighted_average_shares).
+     Nur Beschriftung; der Feldname bleibt der Wert der Auswahl. Ein unbekanntes Feld zeigt seinen Namen ohne Unterstriche. */
+  var METRIC_DE = {
+    accruals: "Periodenabgrenzungen", basic_weighted_average_shares: "Aktien im Schnitt (unverwässert)", capital_expenditures: "Investitionen (Capex)",
+    cash_and_equivalents: "Kasse und Zahlungsmittel", cost_of_revenue: "Umsatzkosten", current_assets: "Umlaufvermögen", current_liabilities: "Kurzfristige Verbindlichkeiten",
+    debt_issued: "Aufgenommene Schulden", debt_repaid: "Getilgte Schulden", depreciation_and_amortization: "Abschreibungen", diluted_weighted_average_shares: "Aktien im Schnitt (verwässert)",
+    dividends_paid: "Gezahlte Dividenden", ebitda: "EBITDA", eps_basic: "Gewinn je Aktie (unverwässert)", eps_diluted: "Gewinn je Aktie (verwässert)",
+    financing_cash_flow: "Cashflow aus Finanzierung", free_cash_flow: "Freier Cashflow", goodwill: "Geschäftswert (Goodwill)", gross_profit: "Bruttogewinn",
+    income_tax_expense: "Ertragsteuern", intangible_assets: "Immaterielle Vermögenswerte", interest_expense: "Zinsaufwand", inventory: "Vorräte", invested_capital: "Investiertes Kapital",
+    investing_cash_flow: "Cashflow aus Investitionen", long_term_debt: "Langfristige Schulden", net_debt: "Nettoverschuldung", net_income: "Gewinn", operating_cash_flow: "Operativer Cashflow",
+    operating_income: "Betriebsergebnis", pretax_income: "Ergebnis vor Steuern", receivables: "Forderungen", research_and_development: "Forschung und Entwicklung",
+    retained_earnings: "Gewinnrücklagen", revenue: "Umsatz", sga_expense: "Vertriebs- und Verwaltungskosten", share_repurchases: "Aktienrückkäufe", shares_outstanding: "Ausstehende Aktien",
+    short_term_debt: "Kurzfristige Schulden", short_term_investments: "Kurzfristige Anlagen", stock_based_compensation: "Aktienbasierte Vergütung", stockholders_equity: "Eigenkapital",
+    total_assets: "Bilanzsumme", total_debt: "Schulden gesamt", total_liabilities: "Verbindlichkeiten gesamt"
+  };
+  function metricLabel(m) { return METRIC_DE[m] || String(m).replace(/_/g, " "); }
+
   /* ------------------------------------------------------------ Steuerung */
 
   function controls(root) {
@@ -143,11 +155,11 @@
       select("Unternehmen", companies.map(function (c) {
         return { value: c.file, label: c.ticker + " — " + c.name };
       }), state.current, function (file) { load(file, root); }),
-      select("Kennzahl", metrics.map(function (m) { return { value: m, label: m }; }),
+      select("Kennzahl", metrics.map(function (m) { return { value: m, label: metricLabel(m) }; }),
         state.metric, function (m) { state.metric = m; render(root); }),
       select("Periode", [
         { value: "all", label: "Alle" },
-        { value: "FY", label: "Nur Geschaeftsjahre" },
+        { value: "FY", label: "Nur Geschäftsjahre" },
         { value: "Q", label: "Nur Quartale" }
       ], state.period, function (p) { state.period = p; render(root); }),
       el("label", { class: "vu-check" }, [
@@ -155,7 +167,7 @@
           type: "checkbox", checked: state.showMissing,
           onchange: function (e) { state.showMissing = e.target.checked; render(root); }
         }),
-        el("span", { text: "Fehlende Werte mit Begruendung anzeigen" })
+        el("span", { text: "Fehlende Werte mit Begründung anzeigen" })
       ])
     ]);
   }
@@ -165,8 +177,7 @@
   function coveragePanel(matrix) {
     if (!matrix || matrix.status === "not_generated" || !matrix.grid
         || !Object.keys(matrix.grid).length) {
-      return S.stateBox("Coverage-Matrix", "Noch nicht gemessen. Erzeugt der Workflow "
-        + "„Update SEC fundamentals\" gegen data.sec.gov.", "warn");
+      return S.stateBox("Abdeckung je Jahr", "Noch nicht gemessen.", "warn");
     }
     var years = Object.keys(matrix.grid).sort().reverse();
     var tickers = [];
@@ -193,7 +204,7 @@
     var summary = (view && view.quality_summary) || null;
     var errors = (view && view.quality_errors) || { total: 0, shown: 0, findings: [] };
     if (!summary) {
-      return S.stateBox("Datenqualitaet", "Noch nicht gemessen.", "warn");
+      return S.stateBox("Datenqualität", "Noch nicht gemessen.", "warn");
     }
     var severity = summary.by_severity || {};
     var head = el("p", { class: "q-lead", text:
@@ -202,9 +213,8 @@
       + (severity.INFO || 0) + " INFO. Befunde werden markiert, nie korrigiert." });
     if (!errors.total) {
       return el("div", {}, [head, el("div", { class: "q-state" }, [
-        el("b", { text: "Keine ERROR-Befunde" }),
-        el("span", { text: "Die verbleibenden Befunde sind WARNING oder INFO und "
-          + "stehen im (nicht committeten) Factbook." })
+        el("b", { text: "Keine Fehler-Befunde" }),
+        el("span", { text: "Die verbleibenden Befunde sind Warnungen oder Hinweise." })
       ])]);
     }
     var rows = errors.findings.map(function (finding) {
@@ -232,9 +242,7 @@
   function gatesPanel(report) {
     var results = (report && report.provider_level && report.provider_level.results) || [];
     if (!results.length) {
-      return S.stateBox("Qualifikations-Gates", "Noch nicht gelaufen. Die Gates A/B/C aus "
-        + "quant/engines/gate-tests.js laufen gegen den Meldedaten-Adapter, sobald echte Daten "
-        + "vorliegen.", "warn");
+      return S.stateBox("Prüfschritte", "Noch nicht gelaufen. Die Prüfschritte laufen, sobald Meldedaten vorliegen.", "warn");
     }
     return el("div", {}, results.map(function (gate) {
       return el("div", { class: "gate" }, [
@@ -252,10 +260,9 @@
   function render(root) {
     S.clear(root);
     /* Kopfkachel (App-Konzept 2): Zurück, Dachzeile, Titel; der Erklärsatz einen Tipp entfernt (ui/pages-k2.js). */
-    var K = window.QuantPageK2, kopf = { kicker: "Internes Validierungswerkzeug", title: "Fundamentaldaten-Inspektor", lead:
-        "Jede normalisierte Fundamentalzahl mit ihrer Herkunft: Meldekonzept, Accession "
-        + "Number, Formular, Einreichungsdatum und der Zeitpunkt, ab dem der Wert im "
-        + "Backtest sichtbar sein darf." };
+    var K = window.QuantPageK2, kopf = { kicker: "Rohdaten prüfen · für Fortgeschrittene", title: "Fundamentaldaten-Inspektor", lead:
+        "Jede Geschäftszahl mit ihrer Herkunft: gemeldeter Posten, Aktenzeichen der Meldung, Formular, "
+        + "Einreichungsdatum und der Tag, ab dem der Wert bekannt war." };
     root.appendChild(K ? K.head(kopf) : el("header", {}, [
       el("p", { class: "q-kicker", text: kopf.kicker }),
       el("h1", { class: "q-h1", text: kopf.title }),
@@ -271,13 +278,13 @@
     }
 
     if (state.view) {
-      root.appendChild(el("h2", { class: "q-h2", text: "Datenqualitaet" }));
+      root.appendChild(el("h2", { class: "q-h2", text: "Datenqualität" }));
       root.appendChild(qualityPanel(state.view));
     }
 
-    root.appendChild(el("h2", { class: "q-h2", text: "Coverage-Matrix" }));
+    root.appendChild(el("h2", { class: "q-h2", text: "Abdeckung je Jahr" }));
     root.appendChild(el("div", { id: "vu-coverage" }, [S.loading()]));
-    root.appendChild(el("h2", { class: "q-h2", text: "Qualifikations-Gates" }));
+    root.appendChild(el("h2", { class: "q-h2", text: "Prüfschritte" }));
     root.appendChild(el("div", { id: "vu-gates" }, [S.loading()]));
     if (K) root.appendChild(K.next({ title: "Marktdaten", sub: "Datenherkunft", href: S.BASE + "markt/" }));
 

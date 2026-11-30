@@ -67,9 +67,8 @@
   var HEAD = {
     kicker: "Datenherkunft",
     title: "Marktdaten",
-    lead: "Diese Seite zeigt den Stand des Referenz-Kurszugangs: was der angebundene Anbieter " +
-          "liefert, was davon oeffentlich gezeigt werden darf und was nicht. Quant zeigt " +
-          "ausschliesslich echte, veroeffentlichte Daten; fehlende Werte werden nicht erfunden."
+    lead: "Woher die Kurse kommen und was davon gezeigt wird. Quant zeigt ausschließlich echte, " +
+          "veröffentlichte Daten; fehlende Werte werden nicht erfunden."
   };
   function head(extra) {
     var K = global.QuantPageK2;
@@ -92,27 +91,25 @@
       /* Der Hinweis aus dem Statusbericht steht bereits in der
          Herkunftsleiste darueber. Hier steht, was das praktisch bedeutet —
          nicht dasselbe noch einmal. */
+      /* Prüfung 29.11.2026: Die Seite nannte Betriebsdetails („Repository-Secret“, „.market-cache des ephemeren Runners“),
+         schrieb Umlaute als oe/ue und behauptete über die Herkunftsleiste „Kurse: Nicht verfügbar“, obwohl die Aktienseiten
+         Tagesschlusskurse zeigen. Gemeint waren nur die Rohdaten des Anbieters. Jetzt steht das so da. */
       Q.stateBox(
-        "Oeffentliche Marktdaten nicht verfuegbar",
-        "Kommerzielle Provider-Rohdaten bleiben bis zur geklaerten Redistribution ausserhalb " +
-        "des statisch ausgelieferten Pfads. Fehlende Kurse werden nicht durch erfundene " +
-        "ersetzt.",
+        "Rohdaten des Kursanbieters werden nicht ausgeliefert",
+        "Die Aktienseiten zeigen Tagesschlusskurse und daraus berechnete Kennzahlen. Die vollständigen Rohdaten " +
+        "des Anbieters stehen nicht zum Abruf bereit, solange ihre Weitergabe lizenzrechtlich nicht geklärt ist. " +
+        "Fehlende Kurse werden nicht durch erfundene ersetzt.",
         "empty"
       ),
       el("section", { class: "q-section" }, [
         el("div", { class: "q-section-head" }, [
-          el("h2", { class: "q-h2", text: "Interner Datenpfad" })
+          el("h2", { class: "q-h2", text: "Was das für dich heißt" })
         ]),
         el("ol", { class: "q-steps" }, [
-          el("li", { text: "Provider-Zugang bleibt als Repository-Secret hinterlegt — nicht in einer Datei und nicht im Frontend." }),
-          el("li", { text: "Der manuelle Workflow schreibt ausschliesslich in .market-cache des ephemeren Runners." }),
-          el("li", { text: "Eine spaetere Anzeige setzt einen geschuetzten Host und eine dokumentierte Lizenzfreigabe voraus." })
-        ]),
-        el("p", { class: "q-note",
-          text: "Der Schluessel bleibt dabei im Runner der GitHub Action. Diese Seite wird statisch " +
-                "ausgeliefert; alles, was sie laedt, ist oeffentlich lesbar. Deshalb erreicht kein " +
-                "Zugangsdatum den Browser — und deshalb ruft der Browser auch nichts direkt beim " +
-                "Anbieter ab." })
+          el("li", { text: "Kurse: Tagesschlusskurse des letzten abgeschlossenen Handelstags, mit Datum an jeder Zahl." }),
+          el("li", { text: "Geschäftszahlen: aus den Pflichtmeldungen der Unternehmen bei der US-Börsenaufsicht." }),
+          el("li", { text: "Dein Browser ruft nichts direkt beim Kursanbieter ab; Zugangsdaten liegen in keiner ausgelieferten Datei." })
+        ])
       ])
     ]);
   }
@@ -531,11 +528,12 @@
       .then(function () { return Q.loadMarketStatus(); })
       .then(function (status) {
         Q.clear(root);
-        root.appendChild(head([Q.dataOriginBar(status)]));
-
         var publicMarketAllowed = status.publicDataState && status.publicDataState.displayAllowed === true &&
           status.policy && status.policy.marketData && status.policy.marketData.public &&
           status.policy.marketData.public.allowed === true;
+        /* Ohne ausgelieferte Rohdaten keine Herkunftsleiste: sie meldete „MODE · UNAVAILABLE“ und „Kurse: Nicht verfügbar“
+           für den Rohdaten-Zugang, gelesen wurde es als Aussage über alle Kurse (Prüfung 29.11.2026). */
+        root.appendChild(head(!status.configured || !publicMarketAllowed ? [] : [Q.dataOriginBar(status)]));
         if (!status.configured || !publicMarketAllowed) {
           root.appendChild(notConfigured(status));
           root.appendChild(status.capabilities ? capabilityTable(status) : el("div", {}));

@@ -131,14 +131,21 @@ async function main() {
      Seitenende alle Inhalte an Ort und Stelle aus - es geht nichts verloren. Bausteine und Farben aus assets/vu-ui.css;
      lange Dateinamen und Fassungen brechen um (320 px ohne waagerechten Überlauf). */
   const U = require(join(ROOT, "assets/vu-ui.js"));
+  /* Prüfung 29.11.2026: Statuswörter der Vertragsdateien („DEFINED“, „DEFINED_GATED“) standen roh auf der Kachel. Die Seite ist
+     die technische Dokumentation (so verlinkt aus der Methodik) und nennt Fassungen bewusst; der Status steht jetzt in Worten,
+     die Fassung mit dem Wort „Fassung“ davor. Ein unbekanntes Statuswort bleibt unverändert sichtbar. */
+  const STATUS_DE = { ACTIVE: "Aktiv", ACTIVE_POINT_IN_TIME_ONLY: "Aktiv · nur Stichtagsdaten", ACTIVE_RESEARCH_ONLY: "Aktiv · nur Forschung",
+    APPROVED: "Freigegeben", BETA: "Beta", DEFINED: "Festgelegt", DEFINED_GATED: "Festgelegt · noch gesperrt", PREREGISTERED: "Vorab registriert",
+    SPECIFIED_NOT_ACTIVE: "Beschrieben · nicht aktiv" };
+  const statusText = (s) => STATUS_DE[s] || s;
   const metaZeile = (e) => `${e.intern ? "Fassung " + escape(e.intern) : "Fassung nicht angegeben"}${
-      e.status ? " · Status " + escape(e.status) : ""}${
+      e.status ? " · Status: " + escape(statusText(e.status)) : ""}${
       e.label && e.label !== e.name ? " · interner Name: " + escape(e.label) : ""}`;
   const karten = eintraege.map((e, i) => `
    <article class="contract vu-tap">
     <h2>${escape(e.name)}</h2>
-    <p class="meta">${e.intern ? escape(e.intern) : "Fassung nicht angegeben"}</p>
-    <p class="chips">${e.status ? `<span class="chip">${escape(e.status)}</span>` : ""}<span class="chip${e.zweck ? " chip--on" : ""}">${e.zweck ? "Zweck in Worten" : "nur Felder"}</span></p>
+    <p class="meta">${e.intern ? "Fassung " + escape(e.intern) : "Fassung nicht angegeben"}</p>
+    <p class="chips">${e.status ? `<span class="chip">${escape(statusText(e.status))}</span>` : ""}<span class="chip${e.zweck ? " chip--on" : ""}">${e.zweck ? "Zweck in Worten" : "nur Felder"}</span></p>
     <button type="button" class="open" aria-haspopup="dialog" data-vu-pop="mc-${i}" data-vu-pop-title="${escape(e.name)}"><span class="vu-visually-hidden">${escape(e.name)}: Zweck und Datei</span>${U.glyph("next", 16)}</button>
     <template id="mc-${i}">
      <p class="meta">${metaZeile(e)}</p>
@@ -213,7 +220,7 @@ async function main() {
 <script src="/quant/ui/shell.js"></script>
 <main class="vu-ui" id="m-main">
  <header class="mh vu-night">
-  <div class="mh-top"><a class="vu-round" href="/quant/#/methodik" aria-label="Zurück zur Methodik">${U.glyph("back", 18)}</a><span class="vu-ltag">Vision Universe® · Preview</span>
+  <div class="mh-top"><a class="vu-round" href="/quant/#/methodik" aria-label="Zurück zur Methodik">${U.glyph("back", 18)}</a><span class="vu-ltag">Technische Dokumentation</span>
    <button type="button" class="vu-round" aria-haspopup="dialog" aria-label="Was hier steht" data-vu-pop="m-lead" data-vu-pop-title="Methodik im Detail">i</button></div>
   <h1>Methodik im Detail</h1>
   ${U.stats([{ value: String(eintraege.length), label: "Verträge", tone: "lime" }, { value: String(mitZweck), label: "nennen ihren Zweck in Worten" }], { label: "Verträge dieser Vorschau" })}

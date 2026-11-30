@@ -171,7 +171,7 @@
     });
   }
   function logo(ticker, o) {
-    var opt = o || {}, full = String(ticker || ""), t = full.slice(0, 5);
+    var opt = o || {}, full = String(ticker || ""), t = full.replace(/\.[A-Z]{2}$/, "").slice(0, 5);   /* Europa: „RHM“ statt „RHM.D“ (Länderzusatz .DE/.AS entfällt im Ersatztext) */
     var inner = opt.src ? '<img src="' + esc(opt.src) + '" alt="" width="42" height="42" loading="lazy" decoding="async">' : esc(t);
     if (!opt.src && opt.logo !== false && /^[A-Z][A-Z0-9.\-]{0,9}$/.test(full)) logoStart();
     return '<span class="vu-logo-tile' + (opt.xl ? " vu-logo-tile--xl" : "") + '"' + (!opt.src && opt.logo !== false && full ? ' data-t="' + esc(full) + '"' : "") + ' aria-hidden="true">' + inner + "</span>";
@@ -515,6 +515,11 @@
     if (x.cls) el.classList.add(x.cls);
     if (!x.title) { var h = el.querySelector("h2"); if (h) h.hidden = true; }
     if (typeof x.body === "string") body.innerHTML = x.body; else if (x.body) body.appendChild(x.body);
+    /* Prüfung 29.11.2026: ein Fenster ohne Titel hatte aria-label="". Name aus o.label, sonst aus der ersten Überschrift des Inhalts. */
+    if (!x.title) {
+      var panel = el.querySelector(".vu-sheet-ui"), hd = body.querySelector("h1,h2,h3"), name = x.label || (hd && hd.textContent.replace(/\s+/g, " ").trim()) || "";
+      if (panel && name) panel.setAttribute("aria-label", name); else if (panel) panel.removeAttribute("aria-label");
+    }
     doc.body.appendChild(el);
     var gone = function () { root.removeEventListener("hashchange", away); if (el.parentNode) el.remove(); if (x.onClose) x.onClose(el); };
     var away = function () { closeSheet(el); if (el.parentNode) gone(); };

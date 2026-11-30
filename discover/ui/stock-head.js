@@ -16,6 +16,11 @@
     if (text) n.textContent = text;
     return n;
   }
+  /** Börse lesbar („Xetra“ statt „XETR“): eine Quelle, core/exchanges.js#label. */
+  function exchangeLabel(code) {
+    var E = global.VUCore && global.VUCore.Exchanges;
+    return code && E && E.label ? E.label(code) : code;
+  }
   /** <details class="vu-more"> mit Summary und leerem .vu-more-body (lastChild). */
   function more(label, content) {
     var box = node("details", "vu-more");
@@ -56,7 +61,7 @@
     var head = N.head(host, {
       ctx: ctx, current: "discover", name: detail.companyName || detail.symbol,
       /* Redesign 2027 (C04): Kürzel · was die Firma macht; ohne Beschreibung Börse und Sektor. */
-      exchange: detail.was && global.VUDiscover && global.VUDiscover.Overview ? detail.was : [detail.exchange, detail.sector].filter(Boolean).join(" · "),
+      exchange: detail.was && global.VUDiscover && global.VUDiscover.Overview ? detail.was : [exchangeLabel(detail.exchange), detail.sector].filter(Boolean).join(" · "),
       /* App-Konzept 2: in die quadratische Kachel des Kopfs gehört das quadratische Logo, nicht der breite Schriftzug
          (zu jeder breiten Fassung files/wide/<T>.png gibt es files/<T>.png; discover/ui/logos.js). */
       logo: img && img.getAttribute("src") ? img.getAttribute("src").replace("/logos/files/wide/", "/logos/files/") : false,

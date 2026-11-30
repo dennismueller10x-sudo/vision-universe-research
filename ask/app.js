@@ -284,7 +284,7 @@
         unlock(); return r.json();
       }).then(setQuota)
       /* Nicht erreichbar ist nicht „gesperrt“: Hinweis zeigen, Senden bleibt moeglich und liefert dann eine klare Meldung. */
-      .catch(function (e) { if (e.message === 'LOCKED') return; unlock(); statusEl.textContent = 'Die KI antwortet gerade nicht (' + e.message + ') · bitte später noch einmal'; });
+      .catch(function (e) { if (e.message === 'LOCKED') return; unlock(); console.warn('ask quota', e); statusEl.textContent = 'Die KI antwortet gerade nicht · bitte später noch einmal'; });   /* Prüfung 29.11.2026: kein roher Fehlertext („Failed to fetch“) */
   }
 
   function loadTurnstile() {
