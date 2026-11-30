@@ -13,7 +13,7 @@ on:
         description: 'Aufrufer'
         required: true
         type: choice
-        options: [refresh, universe-release, universe-recovery]
+        options: [refresh, universe-release, universe-recovery, profile-source]
 permissions:
   contents: write
 concurrency:
