@@ -1,6 +1,6 @@
 {
  "schemaVersion": "return-basis-input-audit-1.0.0",
- "generatedAt": "2026-11-30T11:16:20.000Z",
+ "generatedAt": "2026-11-30T21:42:21.000Z",
  "versions": {
   "audit_logic": "1.0.0"
  },
@@ -9,22 +9,22 @@
  "scope": "CANONICAL_HISTORY",
  "scopeNote": "Gelesen wurde der wiederhergestellte kanonische Barstore.",
  "counters": {
-  "CANONICAL_PRODUCT_UNIVERSE": 5998,
-  "CANONICAL_HISTORY_UNIVERSE": 5996,
-  "RAW_CLOSE_AVAILABLE": 5996,
-  "SPLIT_FACTOR_AVAILABLE": 5996,
-  "DIVIDEND_COLUMN_AVAILABLE": 5996,
-  "DIVIDEND_EVENTS_AVAILABLE": 2927,
-  "ADJUSTED_CLOSE_AVAILABLE": 5996,
-  "TRADING_DATES_AVAILABLE": 5996,
-  "ADJUSTMENT_STATUS_PRESENT": 5996,
-  "RETURN_BASIS_IDENTIFIABLE_UNIVERSE": 5996
+  "CANONICAL_PRODUCT_UNIVERSE": 5795,
+  "CANONICAL_HISTORY_UNIVERSE": 5793,
+  "RAW_CLOSE_AVAILABLE": 5793,
+  "SPLIT_FACTOR_AVAILABLE": 5793,
+  "DIVIDEND_COLUMN_AVAILABLE": 5793,
+  "DIVIDEND_EVENTS_AVAILABLE": 2886,
+  "ADJUSTED_CLOSE_AVAILABLE": 5793,
+  "TRADING_DATES_AVAILABLE": 5793,
+  "ADJUSTMENT_STATUS_PRESENT": 5793,
+  "RETURN_BASIS_IDENTIFIABLE_UNIVERSE": 5793
  },
  "bySource": {
-  "CANONICAL_STORE": 5996
+  "CANONICAL_STORE": 5793
  },
  "byAdjustmentStatus": {
-  "adjusted": 5996
+  "adjusted": 5793
  },
  "exclusions": {
   "NO_SERIES": 2
@@ -39,7 +39,7 @@
   "Energy": 8,
   "Utilities": 7,
   "Real Estate": 8,
-  "(unclassified)": 5896
+  "(unclassified)": 5693
  },
  "series": [
   {
@@ -5383,18 +5383,6 @@
    "source": "CANONICAL_STORE"
   },
   {
-   "securityId": "ref_ACH",
-   "ticker": "ACH",
-   "sector": "(unclassified)",
-   "bars": 9295,
-   "from": "1990-01-02",
-   "to": "2026-11-27",
-   "dividendEvents": 128,
-   "splitEvents": 4,
-   "adjustmentStatus": "adjusted",
-   "source": "CANONICAL_STORE"
-  },
-  {
    "securityId": "ref_MTH",
    "ticker": "MTH",
    "sector": "(unclassified)",
@@ -6699,18 +6687,6 @@
    "to": "2026-11-27",
    "dividendEvents": 147,
    "splitEvents": 2,
-   "adjustmentStatus": "adjusted",
-   "source": "CANONICAL_STORE"
-  },
-  {
-   "securityId": "ref_ODP",
-   "ticker": "ODP",
-   "sector": "(unclassified)",
-   "bars": 9196,
-   "from": "1990-03-26",
-   "to": "2026-11-27",
-   "dividendEvents": 15,
-   "splitEvents": 5,
    "adjustmentStatus": "adjusted",
    "source": "CANONICAL_STORE"
   },
@@ -8887,18 +8863,6 @@
    "source": "CANONICAL_STORE"
   },
   {
-   "securityId": "ref_ELME",
-   "ticker": "ELME",
-   "sector": "(unclassified)",
-   "bars": 8713,
-   "from": "1992-03-17",
-   "to": "2026-10-23",
-   "dividendEvents": 138,
-   "splitEvents": 1,
-   "adjustmentStatus": "adjusted",
-   "source": "CANONICAL_STORE"
-  },
-  {
    "securityId": "ref_EML",
    "ticker": "EML",
    "sector": "(unclassified)",
@@ -8955,18 +8919,6 @@
    "to": "2026-11-27",
    "dividendEvents": 139,
    "splitEvents": 7,
-   "adjustmentStatus": "adjusted",
-   "source": "CANONICAL_STORE"
-  },
-  {
-   "securityId": "ref_GV",
-   "ticker": "GV",
-   "sector": "(unclassified)",
-   "bars": 7341,
-   "from": "1992-03-17",
-   "to": "2026-11-27",
-   "dividendEvents": 0,
-   "splitEvents": 0,
    "adjustmentStatus": "adjusted",
    "source": "CANONICAL_STORE"
   },
@@ -9547,18 +9499,6 @@
    "source": "CANONICAL_STORE"
   },
   {
-   "securityId": "ref_DDC",
-   "ticker": "DDC",
-   "sector": "(unclassified)",
-   "bars": 7151,
-   "from": "1992-06-22",
-   "to": "2026-11-27",
-   "dividendEvents": 22,
-   "splitEvents": 1,
-   "adjustmentStatus": "adjusted",
-   "source": "CANONICAL_STORE"
-  },
-  {
    "securityId": "ref_OHI",
    "ticker": "OHI",
    "sector": "(unclassified)",
@@ -9975,18 +9915,6 @@
    "to": "2026-11-27",
    "dividendEvents": 136,
    "splitEvents": 3,
-   "adjustmentStatus": "adjusted",
-   "source": "CANONICAL_STORE"
-  },
-  {
-   "securityId": "ref_NATH",
-   "ticker": "NATH",
-   "sector": "(unclassified)",
-   "bars": 8474,
-   "from": "1993-02-26",
-   "to": "2026-10-26",
-   "dividendEvents": 35,
-   "splitEvents": 0,
    "adjustmentStatus": "adjusted",
    "source": "CANONICAL_STORE"
   },
@@ -12278,18 +12206,6 @@
    "from": "1995-06-07",
    "to": "2026-11-27",
    "dividendEvents": 84,
-   "splitEvents": 1,
-   "adjustmentStatus": "adjusted",
-   "source": "CANONICAL_STORE"
-  },
-  {
-   "securityId": "ref_SCKT",
-   "ticker": "SCKT",
-   "sector": "(unclassified)",
-   "bars": 7835,
-   "from": "1995-06-07",
-   "to": "2026-11-27",
-   "dividendEvents": 0,
    "splitEvents": 1,
    "adjustmentStatus": "adjusted",
    "source": "CANONICAL_STORE"
@@ -14947,18 +14863,6 @@
    "source": "CANONICAL_STORE"
   },
   {
-   "securityId": "ref_GIFI",
-   "ticker": "GIFI",
-   "sector": "(unclassified)",
-   "bars": 7443,
-   "from": "1997-04-04",
-   "to": "2026-11-27",
-   "dividendEvents": 56,
-   "splitEvents": 1,
-   "adjustmentStatus": "adjusted",
-   "source": "CANONICAL_STORE"
-  },
-  {
    "securityId": "ref_AKO_B",
    "ticker": "AKO-B",
    "sector": "(unclassified)",
@@ -15710,18 +15614,6 @@
    "from": "1998-01-02",
    "to": "2026-11-27",
    "dividendEvents": 38,
-   "splitEvents": 0,
-   "adjustmentStatus": "adjusted",
-   "source": "CANONICAL_STORE"
-  },
-  {
-   "securityId": "ref_DENN",
-   "ticker": "DENN",
-   "sector": "(unclassified)",
-   "bars": 7251,
-   "from": "1998-01-08",
-   "to": "2026-11-27",
-   "dividendEvents": 0,
    "splitEvents": 0,
    "adjustmentStatus": "adjusted",
    "source": "CANONICAL_STORE"
@@ -16731,18 +16623,6 @@
    "to": "2026-11-27",
    "dividendEvents": 0,
    "splitEvents": 6,
-   "adjustmentStatus": "adjusted",
-   "source": "CANONICAL_STORE"
-  },
-  {
-   "securityId": "ref_UBFO",
-   "ticker": "UBFO",
-   "sector": "(unclassified)",
-   "bars": 6979,
-   "from": "1999-03-03",
-   "to": "2026-11-27",
-   "dividendEvents": 100,
-   "splitEvents": 36,
    "adjustmentStatus": "adjusted",
    "source": "CANONICAL_STORE"
   },
@@ -20731,18 +20611,6 @@
    "source": "CANONICAL_STORE"
   },
   {
-   "securityId": "ref_SVA",
-   "ticker": "SVA",
-   "sector": "(unclassified)",
-   "bars": 430,
-   "from": "2025-03-11",
-   "to": "2026-11-27",
-   "dividendEvents": 1,
-   "splitEvents": 0,
-   "adjustmentStatus": "adjusted",
-   "source": "CANONICAL_STORE"
-  },
-  {
    "securityId": "ref_CNVS",
    "ticker": "CNVS",
    "sector": "(unclassified)",
@@ -20943,18 +20811,6 @@
    "to": "2026-11-27",
    "dividendEvents": 12,
    "splitEvents": 1,
-   "adjustmentStatus": "adjusted",
-   "source": "CANONICAL_STORE"
-  },
-  {
-   "securityId": "ref_ONCT",
-   "ticker": "ONCT",
-   "sector": "(unclassified)",
-   "bars": 5545,
-   "from": "2004-02-03",
-   "to": "2026-11-27",
-   "dividendEvents": 0,
-   "splitEvents": 3,
    "adjustmentStatus": "adjusted",
    "source": "CANONICAL_STORE"
   },
@@ -21902,18 +21758,6 @@
    "from": "2005-02-14",
    "to": "2026-11-27",
    "dividendEvents": 18,
-   "splitEvents": 1,
-   "adjustmentStatus": "adjusted",
-   "source": "CANONICAL_STORE"
-  },
-  {
-   "securityId": "ref_EBTC",
-   "ticker": "EBTC",
-   "sector": "(unclassified)",
-   "bars": 5327,
-   "from": "2005-02-14",
-   "to": "2026-11-27",
-   "dividendEvents": 79,
    "splitEvents": 1,
    "adjustmentStatus": "adjusted",
    "source": "CANONICAL_STORE"
@@ -23815,18 +23659,6 @@
    "source": "CANONICAL_STORE"
   },
   {
-   "securityId": "ref_TOVX",
-   "ticker": "TOVX",
-   "sector": "(unclassified)",
-   "bars": 5017,
-   "from": "2006-12-18",
-   "to": "2026-11-27",
-   "dividendEvents": 0,
-   "splitEvents": 4,
-   "adjustmentStatus": "adjusted",
-   "source": "CANONICAL_STORE"
-  },
-  {
    "securityId": "ref_MLCO",
    "ticker": "MLCO",
    "sector": "(unclassified)",
@@ -24770,18 +24602,6 @@
    "from": "2007-10-09",
    "to": "2026-11-27",
    "dividendEvents": 258,
-   "splitEvents": 0,
-   "adjustmentStatus": "adjusted",
-   "source": "CANONICAL_STORE"
-  },
-  {
-   "securityId": "ref_FFNW",
-   "ticker": "FFNW",
-   "sector": "(unclassified)",
-   "bars": 4621,
-   "from": "2007-10-10",
-   "to": "2026-11-27",
-   "dividendEvents": 54,
    "splitEvents": 0,
    "adjustmentStatus": "adjusted",
    "source": "CANONICAL_STORE"
@@ -29407,18 +29227,6 @@
    "source": "CANONICAL_STORE"
   },
   {
-   "securityId": "ref_CMRX",
-   "ticker": "CMRX",
-   "sector": "(unclassified)",
-   "bars": 3226,
-   "from": "2013-04-11",
-   "to": "2026-11-27",
-   "dividendEvents": 0,
-   "splitEvents": 0,
-   "adjustmentStatus": "adjusted",
-   "source": "CANONICAL_STORE"
-  },
-  {
    "securityId": "ref_EVTC",
    "ticker": "EVTC",
    "sector": "(unclassified)",
@@ -29571,18 +29379,6 @@
    "to": "2026-11-27",
    "dividendEvents": 0,
    "splitEvents": 3,
-   "adjustmentStatus": "adjusted",
-   "source": "CANONICAL_STORE"
-  },
-  {
-   "securityId": "ref_SOBR",
-   "ticker": "SOBR",
-   "sector": "(unclassified)",
-   "bars": 3407,
-   "from": "2013-05-14",
-   "to": "2026-11-27",
-   "dividendEvents": 0,
-   "splitEvents": 5,
    "adjustmentStatus": "adjusted",
    "source": "CANONICAL_STORE"
   },
@@ -30307,18 +30103,6 @@
    "source": "CANONICAL_STORE"
   },
   {
-   "securityId": "ref_KPTI",
-   "ticker": "KPTI",
-   "sector": "(unclassified)",
-   "bars": 3272,
-   "from": "2013-11-06",
-   "to": "2026-11-10",
-   "dividendEvents": 0,
-   "splitEvents": 1,
-   "adjustmentStatus": "adjusted",
-   "source": "CANONICAL_STORE"
-  },
-  {
    "securityId": "ref_WIX",
    "ticker": "WIX",
    "sector": "(unclassified)",
@@ -30471,18 +30255,6 @@
    "to": "2026-11-27",
    "dividendEvents": 0,
    "splitEvents": 1,
-   "adjustmentStatus": "adjusted",
-   "source": "CANONICAL_STORE"
-  },
-  {
-   "securityId": "ref_SLAIY",
-   "ticker": "SLAIY",
-   "sector": "(unclassified)",
-   "bars": 3272,
-   "from": "2013-11-22",
-   "to": "2026-11-27",
-   "dividendEvents": 0,
-   "splitEvents": 2,
    "adjustmentStatus": "adjusted",
    "source": "CANONICAL_STORE"
   },
@@ -30727,18 +30499,6 @@
    "source": "CANONICAL_STORE"
   },
   {
-   "securityId": "ref_RVNC",
-   "ticker": "RVNC",
-   "sector": "(unclassified)",
-   "bars": 2968,
-   "from": "2014-02-06",
-   "to": "2026-11-27",
-   "dividendEvents": 0,
-   "splitEvents": 0,
-   "adjustmentStatus": "adjusted",
-   "source": "CANONICAL_STORE"
-  },
-  {
    "securityId": "ref_IBP",
    "ticker": "IBP",
    "sector": "(unclassified)",
@@ -30879,18 +30639,6 @@
    "to": "2026-11-27",
    "dividendEvents": 0,
    "splitEvents": 2,
-   "adjustmentStatus": "adjusted",
-   "source": "CANONICAL_STORE"
-  },
-  {
-   "securityId": "ref_CORX",
-   "ticker": "CORX",
-   "sector": "(unclassified)",
-   "bars": 2336,
-   "from": "2014-03-12",
-   "to": "2026-11-27",
-   "dividendEvents": 13,
-   "splitEvents": 1,
    "adjustmentStatus": "adjusted",
    "source": "CANONICAL_STORE"
   },
@@ -32335,18 +32083,6 @@
    "source": "CANONICAL_STORE"
   },
   {
-   "securityId": "ref_EBR_B",
-   "ticker": "EBR-B",
-   "sector": "(unclassified)",
-   "bars": 2927,
-   "from": "2014-09-22",
-   "to": "2026-11-27",
-   "dividendEvents": 13,
-   "splitEvents": 0,
-   "adjustmentStatus": "adjusted",
-   "source": "CANONICAL_STORE"
-  },
-  {
    "securityId": "ref_EP_P_C",
    "ticker": "EP-P-C",
    "sector": "(unclassified)",
@@ -32474,18 +32210,6 @@
    "from": "2014-09-22",
    "to": "2026-11-27",
    "dividendEvents": 39,
-   "splitEvents": 0,
-   "adjustmentStatus": "adjusted",
-   "source": "CANONICAL_STORE"
-  },
-  {
-   "securityId": "ref_LXP_P_C",
-   "ticker": "LXP-P-C",
-   "sector": "(unclassified)",
-   "bars": 3045,
-   "from": "2014-09-22",
-   "to": "2026-10-30",
-   "dividendEvents": 48,
    "splitEvents": 0,
    "adjustmentStatus": "adjusted",
    "source": "CANONICAL_STORE"
@@ -33343,18 +33067,6 @@
    "source": "CANONICAL_STORE"
   },
   {
-   "securityId": "ref_FNGR",
-   "ticker": "FNGR",
-   "sector": "(unclassified)",
-   "bars": 2970,
-   "from": "2015-01-28",
-   "to": "2026-11-24",
-   "dividendEvents": 0,
-   "splitEvents": 0,
-   "adjustmentStatus": "adjusted",
-   "source": "CANONICAL_STORE"
-  },
-  {
    "securityId": "ref_ENTL",
    "ticker": "ENTL",
    "sector": "(unclassified)",
@@ -33926,30 +33638,6 @@
    "from": "2015-06-17",
    "to": "2026-11-27",
    "dividendEvents": 45,
-   "splitEvents": 0,
-   "adjustmentStatus": "adjusted",
-   "source": "CANONICAL_STORE"
-  },
-  {
-   "securityId": "ref_LILAV",
-   "ticker": "LILAV",
-   "sector": "(unclassified)",
-   "bars": 134,
-   "from": "2015-06-22",
-   "to": "2026-11-27",
-   "dividendEvents": 0,
-   "splitEvents": 0,
-   "adjustmentStatus": "adjusted",
-   "source": "CANONICAL_STORE"
-  },
-  {
-   "securityId": "ref_LILKV",
-   "ticker": "LILKV",
-   "sector": "(unclassified)",
-   "bars": 133,
-   "from": "2015-06-23",
-   "to": "2026-11-27",
-   "dividendEvents": 0,
    "splitEvents": 0,
    "adjustmentStatus": "adjusted",
    "source": "CANONICAL_STORE"
@@ -34723,18 +34411,6 @@
    "source": "CANONICAL_STORE"
   },
   {
-   "securityId": "ref_CCLDP",
-   "ticker": "CCLDP",
-   "sector": "(unclassified)",
-   "bars": 2561,
-   "from": "2015-11-04",
-   "to": "2026-11-27",
-   "dividendEvents": 102,
-   "splitEvents": 0,
-   "adjustmentStatus": "adjusted",
-   "source": "CANONICAL_STORE"
-  },
-  {
    "securityId": "ref_EDSA",
    "ticker": "EDSA",
    "sector": "(unclassified)",
@@ -35263,18 +34939,6 @@
    "source": "CANONICAL_STORE"
   },
   {
-   "securityId": "ref_RCM",
-   "ticker": "RCM",
-   "sector": "(unclassified)",
-   "bars": 200,
-   "from": "2026-02-06",
-   "to": "2026-11-27",
-   "dividendEvents": 0,
-   "splitEvents": 0,
-   "adjustmentStatus": "adjusted",
-   "source": "CANONICAL_STORE"
-  },
-  {
    "securityId": "ref_RIVR",
    "ticker": "RIVR",
    "sector": "(unclassified)",
@@ -35522,18 +35186,6 @@
    "from": "2016-02-03",
    "to": "2026-11-27",
    "dividendEvents": 0,
-   "splitEvents": 0,
-   "adjustmentStatus": "adjusted",
-   "source": "CANONICAL_STORE"
-  },
-  {
-   "securityId": "ref_CETH",
-   "ticker": "CETH",
-   "sector": "(unclassified)",
-   "bars": 128,
-   "from": "2026-05-28",
-   "to": "2026-11-27",
-   "dividendEvents": 2,
    "splitEvents": 0,
    "adjustmentStatus": "adjusted",
    "source": "CANONICAL_STORE"
@@ -38095,18 +37747,6 @@
    "source": "CANONICAL_STORE"
   },
   {
-   "securityId": "ref_GROM",
-   "ticker": "GROM",
-   "sector": "(unclassified)",
-   "bars": 2335,
-   "from": "2017-07-20",
-   "to": "2026-11-23",
-   "dividendEvents": 0,
-   "splitEvents": 3,
-   "adjustmentStatus": "adjusted",
-   "source": "CANONICAL_STORE"
-  },
-  {
    "securityId": "ref_KALA",
    "ticker": "KALA",
    "sector": "(unclassified)",
@@ -38527,18 +38167,6 @@
    "source": "CANONICAL_STORE"
   },
   {
-   "securityId": "ref_CHAI",
-   "ticker": "CHAI",
-   "sector": "(unclassified)",
-   "bars": 2194,
-   "from": "2017-09-22",
-   "to": "2026-11-27",
-   "dividendEvents": 0,
-   "splitEvents": 6,
-   "adjustmentStatus": "adjusted",
-   "source": "CANONICAL_STORE"
-  },
-  {
    "securityId": "ref_CTM",
    "ticker": "CTM",
    "sector": "(unclassified)",
@@ -38727,18 +38355,6 @@
    "to": "2026-11-27",
    "dividendEvents": 1,
    "splitEvents": 2,
-   "adjustmentStatus": "adjusted",
-   "source": "CANONICAL_STORE"
-  },
-  {
-   "securityId": "ref_DCPH",
-   "ticker": "DCPH",
-   "sector": "(unclassified)",
-   "bars": 201,
-   "from": "2026-02-06",
-   "to": "2026-11-27",
-   "dividendEvents": 0,
-   "splitEvents": 0,
    "adjustmentStatus": "adjusted",
    "source": "CANONICAL_STORE"
   },
@@ -39783,18 +39399,6 @@
    "to": "2026-11-27",
    "dividendEvents": 0,
    "splitEvents": 0,
-   "adjustmentStatus": "adjusted",
-   "source": "CANONICAL_STORE"
-  },
-  {
-   "securityId": "ref_AREB",
-   "ticker": "AREB",
-   "sector": "(unclassified)",
-   "bars": 1799,
-   "from": "2018-01-23",
-   "to": "2026-11-27",
-   "dividendEvents": 0,
-   "splitEvents": 6,
    "adjustmentStatus": "adjusted",
    "source": "CANONICAL_STORE"
   },
@@ -40951,18 +40555,6 @@
    "source": "CANONICAL_STORE"
   },
   {
-   "securityId": "ref_CBCY",
-   "ticker": "CBCY",
-   "sector": "(unclassified)",
-   "bars": 1557,
-   "from": "2018-06-27",
-   "to": "2026-11-27",
-   "dividendEvents": 26,
-   "splitEvents": 0,
-   "adjustmentStatus": "adjusted",
-   "source": "CANONICAL_STORE"
-  },
-  {
    "securityId": "ref_LOVE",
    "ticker": "LOVE",
    "sector": "(unclassified)",
@@ -41247,18 +40839,6 @@
    "to": "2026-11-27",
    "dividendEvents": 0,
    "splitEvents": 0,
-   "adjustmentStatus": "adjusted",
-   "source": "CANONICAL_STORE"
-  },
-  {
-   "securityId": "ref_DVLT",
-   "ticker": "DVLT",
-   "sector": "(unclassified)",
-   "bars": 2096,
-   "from": "2018-07-27",
-   "to": "2026-11-27",
-   "dividendEvents": 0,
-   "splitEvents": 5,
    "adjustmentStatus": "adjusted",
    "source": "CANONICAL_STORE"
   },
@@ -42799,30 +42379,6 @@
    "source": "CANONICAL_STORE"
   },
   {
-   "securityId": "ref_XTKG",
-   "ticker": "XTKG",
-   "sector": "(unclassified)",
-   "bars": 1923,
-   "from": "2019-04-02",
-   "to": "2026-11-27",
-   "dividendEvents": 0,
-   "splitEvents": 6,
-   "adjustmentStatus": "adjusted",
-   "source": "CANONICAL_STORE"
-  },
-  {
-   "securityId": "ref_OXSQZ",
-   "ticker": "OXSQZ",
-   "sector": "(unclassified)",
-   "bars": 1824,
-   "from": "2019-04-04",
-   "to": "2026-11-27",
-   "dividendEvents": 25,
-   "splitEvents": 0,
-   "adjustmentStatus": "adjusted",
-   "source": "CANONICAL_STORE"
-  },
-  {
    "securityId": "ref_TW",
    "ticker": "TW",
    "sector": "(unclassified)",
@@ -43831,18 +43387,6 @@
    "source": "CANONICAL_STORE"
   },
   {
-   "securityId": "ref_CBO_P_A",
-   "ticker": "CBO-P-A",
-   "sector": "(unclassified)",
-   "bars": 680,
-   "from": "2019-07-30",
-   "to": "2026-11-27",
-   "dividendEvents": 0,
-   "splitEvents": 0,
-   "adjustmentStatus": "adjusted",
-   "source": "CANONICAL_STORE"
-  },
-  {
    "securityId": "ref_HFRO_P_A",
    "ticker": "HFRO-P-A",
    "sector": "(unclassified)",
@@ -43850,18 +43394,6 @@
    "from": "2019-07-30",
    "to": "2026-11-27",
    "dividendEvents": 29,
-   "splitEvents": 0,
-   "adjustmentStatus": "adjusted",
-   "source": "CANONICAL_STORE"
-  },
-  {
-   "securityId": "ref_ILLRW",
-   "ticker": "ILLRW",
-   "sector": "(unclassified)",
-   "bars": 1681,
-   "from": "2019-07-30",
-   "to": "2026-11-27",
-   "dividendEvents": 0,
    "splitEvents": 0,
    "adjustmentStatus": "adjusted",
    "source": "CANONICAL_STORE"
@@ -44011,18 +43543,6 @@
    "source": "CANONICAL_STORE"
   },
   {
-   "securityId": "ref_CFB",
-   "ticker": "CFB",
-   "sector": "(unclassified)",
-   "bars": 1594,
-   "from": "2019-08-15",
-   "to": "2026-11-27",
-   "dividendEvents": 0,
-   "splitEvents": 0,
-   "adjustmentStatus": "adjusted",
-   "source": "CANONICAL_STORE"
-  },
-  {
    "securityId": "ref_JFU",
    "ticker": "JFU",
    "sector": "(unclassified)",
@@ -44066,18 +43586,6 @@
    "from": "2019-09-05",
    "to": "2026-11-27",
    "dividendEvents": 29,
-   "splitEvents": 0,
-   "adjustmentStatus": "adjusted",
-   "source": "CANONICAL_STORE"
-  },
-  {
-   "securityId": "ref_FTAIP",
-   "ticker": "FTAIP",
-   "sector": "(unclassified)",
-   "bars": 200,
-   "from": "2026-02-06",
-   "to": "2026-11-27",
-   "dividendEvents": 0,
    "splitEvents": 0,
    "adjustmentStatus": "adjusted",
    "source": "CANONICAL_STORE"
@@ -44863,18 +44371,6 @@
    "source": "CANONICAL_STORE"
   },
   {
-   "securityId": "ref_NHPAP",
-   "ticker": "NHPAP",
-   "sector": "(unclassified)",
-   "bars": 1752,
-   "from": "2019-12-09",
-   "to": "2026-11-27",
-   "dividendEvents": 28,
-   "splitEvents": 0,
-   "adjustmentStatus": "adjusted",
-   "source": "CANONICAL_STORE"
-  },
-  {
    "securityId": "ref_TFC_P_I",
    "ticker": "TFC-P-I",
    "sector": "(unclassified)",
@@ -44954,18 +44450,6 @@
    "from": "2019-12-13",
    "to": "2026-11-27",
    "dividendEvents": 0,
-   "splitEvents": 0,
-   "adjustmentStatus": "adjusted",
-   "source": "CANONICAL_STORE"
-  },
-  {
-   "securityId": "ref_MBNKP",
-   "ticker": "MBNKP",
-   "sector": "(unclassified)",
-   "bars": 1593,
-   "from": "2019-12-17",
-   "to": "2026-11-27",
-   "dividendEvents": 22,
    "splitEvents": 0,
    "adjustmentStatus": "adjusted",
    "source": "CANONICAL_STORE"
@@ -45434,18 +44918,6 @@
    "from": "2020-02-12",
    "to": "2026-11-27",
    "dividendEvents": 27,
-   "splitEvents": 0,
-   "adjustmentStatus": "adjusted",
-   "source": "CANONICAL_STORE"
-  },
-  {
-   "securityId": "ref_MDRRP",
-   "ticker": "MDRRP",
-   "sector": "(unclassified)",
-   "bars": 201,
-   "from": "2026-02-06",
-   "to": "2026-11-27",
-   "dividendEvents": 0,
    "splitEvents": 0,
    "adjustmentStatus": "adjusted",
    "source": "CANONICAL_STORE"
@@ -46447,18 +45919,6 @@
    "source": "CANONICAL_STORE"
   },
   {
-   "securityId": "ref_ZZK",
-   "ticker": "ZZK",
-   "sector": "(unclassified)",
-   "bars": 428,
-   "from": "2025-03-11",
-   "to": "2026-11-27",
-   "dividendEvents": 0,
-   "splitEvents": 0,
-   "adjustmentStatus": "adjusted",
-   "source": "CANONICAL_STORE"
-  },
-  {
    "securityId": "ref_EDTK",
    "ticker": "EDTK",
    "sector": "(unclassified)",
@@ -46591,18 +46051,6 @@
    "source": "CANONICAL_STORE"
   },
   {
-   "securityId": "ref_FTHM",
-   "ticker": "FTHM",
-   "sector": "(unclassified)",
-   "bars": 1590,
-   "from": "2020-07-31",
-   "to": "2026-11-27",
-   "dividendEvents": 0,
-   "splitEvents": 0,
-   "adjustmentStatus": "adjusted",
-   "source": "CANONICAL_STORE"
-  },
-  {
    "securityId": "ref_VITL",
    "ticker": "VITL",
    "sector": "(unclassified)",
@@ -46730,18 +46178,6 @@
    "from": "2020-08-14",
    "to": "2026-11-27",
    "dividendEvents": 25,
-   "splitEvents": 0,
-   "adjustmentStatus": "adjusted",
-   "source": "CANONICAL_STORE"
-  },
-  {
-   "securityId": "ref_CVAC",
-   "ticker": "CVAC",
-   "sector": "(unclassified)",
-   "bars": 1555,
-   "from": "2020-08-14",
-   "to": "2026-11-27",
-   "dividendEvents": 0,
    "splitEvents": 0,
    "adjustmentStatus": "adjusted",
    "source": "CANONICAL_STORE"
@@ -46963,18 +46399,6 @@
    "source": "CANONICAL_STORE"
   },
   {
-   "securityId": "ref_SCCC",
-   "ticker": "SCCC",
-   "sector": "(unclassified)",
-   "bars": 1469,
-   "from": "2020-09-10",
-   "to": "2026-11-27",
-   "dividendEvents": 19,
-   "splitEvents": 0,
-   "adjustmentStatus": "adjusted",
-   "source": "CANONICAL_STORE"
-  },
-  {
    "securityId": "ref_COF_P_K",
    "ticker": "COF-P-K",
    "sector": "(unclassified)",
@@ -47173,18 +46597,6 @@
    "bars": 1556,
    "from": "2020-09-18",
    "to": "2026-11-27",
-   "dividendEvents": 0,
-   "splitEvents": 0,
-   "adjustmentStatus": "adjusted",
-   "source": "CANONICAL_STORE"
-  },
-  {
-   "securityId": "ref_GETY",
-   "ticker": "GETY",
-   "sector": "(unclassified)",
-   "bars": 1529,
-   "from": "2020-09-21",
-   "to": "2026-10-21",
    "dividendEvents": 0,
    "splitEvents": 0,
    "adjustmentStatus": "adjusted",
@@ -48271,18 +47683,6 @@
    "source": "CANONICAL_STORE"
   },
   {
-   "securityId": "ref_OZON",
-   "ticker": "OZON",
-   "sector": "(unclassified)",
-   "bars": 430,
-   "from": "2025-03-11",
-   "to": "2026-11-27",
-   "dividendEvents": 0,
-   "splitEvents": 0,
-   "adjustmentStatus": "adjusted",
-   "source": "CANONICAL_STORE"
-  },
-  {
    "securityId": "ref_SKIN",
    "ticker": "SKIN",
    "sector": "(unclassified)",
@@ -48603,30 +48003,6 @@
    "to": "2026-11-27",
    "dividendEvents": 0,
    "splitEvents": 2,
-   "adjustmentStatus": "adjusted",
-   "source": "CANONICAL_STORE"
-  },
-  {
-   "securityId": "ref_VVOS",
-   "ticker": "VVOS",
-   "sector": "(unclassified)",
-   "bars": 1497,
-   "from": "2020-12-11",
-   "to": "2026-11-27",
-   "dividendEvents": 0,
-   "splitEvents": 1,
-   "adjustmentStatus": "adjusted",
-   "source": "CANONICAL_STORE"
-  },
-  {
-   "securityId": "ref_HYZN",
-   "ticker": "HYZN",
-   "sector": "(unclassified)",
-   "bars": 1291,
-   "from": "2020-12-14",
-   "to": "2026-11-27",
-   "dividendEvents": 0,
-   "splitEvents": 1,
    "adjustmentStatus": "adjusted",
    "source": "CANONICAL_STORE"
   },
@@ -48955,18 +48331,6 @@
    "source": "CANONICAL_STORE"
   },
   {
-   "securityId": "ref_GRCL",
-   "ticker": "GRCL",
-   "sector": "(unclassified)",
-   "bars": 200,
-   "from": "2026-02-06",
-   "to": "2026-11-27",
-   "dividendEvents": 0,
-   "splitEvents": 0,
-   "adjustmentStatus": "adjusted",
-   "source": "CANONICAL_STORE"
-  },
-  {
    "securityId": "ref_LIDR",
    "ticker": "LIDR",
    "sector": "(unclassified)",
@@ -48998,18 +48362,6 @@
    "from": "2021-01-13",
    "to": "2026-11-27",
    "dividendEvents": 0,
-   "splitEvents": 0,
-   "adjustmentStatus": "adjusted",
-   "source": "CANONICAL_STORE"
-  },
-  {
-   "securityId": "ref_LANDM",
-   "ticker": "LANDM",
-   "sector": "(unclassified)",
-   "bars": 1469,
-   "from": "2021-01-13",
-   "to": "2026-11-27",
-   "dividendEvents": 63,
    "splitEvents": 0,
    "adjustmentStatus": "adjusted",
    "source": "CANONICAL_STORE"
@@ -49227,18 +48579,6 @@
    "to": "2026-11-27",
    "dividendEvents": 0,
    "splitEvents": 0,
-   "adjustmentStatus": "adjusted",
-   "source": "CANONICAL_STORE"
-  },
-  {
-   "securityId": "ref_TIRX",
-   "ticker": "TIRX",
-   "sector": "(unclassified)",
-   "bars": 1465,
-   "from": "2021-01-27",
-   "to": "2026-11-27",
-   "dividendEvents": 0,
-   "splitEvents": 3,
    "adjustmentStatus": "adjusted",
    "source": "CANONICAL_STORE"
   },
@@ -49867,18 +49207,6 @@
    "source": "CANONICAL_STORE"
   },
   {
-   "securityId": "ref_ATCH",
-   "ticker": "ATCH",
-   "sector": "(unclassified)",
-   "bars": 1438,
-   "from": "2021-03-10",
-   "to": "2026-11-27",
-   "dividendEvents": 0,
-   "splitEvents": 1,
-   "adjustmentStatus": "adjusted",
-   "source": "CANONICAL_STORE"
-  },
-  {
    "securityId": "ref_RBLX",
    "ticker": "RBLX",
    "sector": "(unclassified)",
@@ -49982,18 +49310,6 @@
    "from": "2021-03-17",
    "to": "2026-11-27",
    "dividendEvents": 22,
-   "splitEvents": 0,
-   "adjustmentStatus": "adjusted",
-   "source": "CANONICAL_STORE"
-  },
-  {
-   "securityId": "ref_FTAIN",
-   "ticker": "FTAIN",
-   "sector": "(unclassified)",
-   "bars": 1432,
-   "from": "2021-03-18",
-   "to": "2026-11-27",
-   "dividendEvents": 21,
    "splitEvents": 0,
    "adjustmentStatus": "adjusted",
    "source": "CANONICAL_STORE"
@@ -50179,18 +49495,6 @@
    "source": "CANONICAL_STORE"
   },
   {
-   "securityId": "ref_OLK",
-   "ticker": "OLK",
-   "sector": "(unclassified)",
-   "bars": 201,
-   "from": "2026-02-06",
-   "to": "2026-11-27",
-   "dividendEvents": 0,
-   "splitEvents": 0,
-   "adjustmentStatus": "adjusted",
-   "source": "CANONICAL_STORE"
-  },
-  {
    "securityId": "ref_ALHC",
    "ticker": "ALHC",
    "sector": "(unclassified)",
@@ -50287,18 +49591,6 @@
    "source": "CANONICAL_STORE"
   },
   {
-   "securityId": "ref_ACHL",
-   "ticker": "ACHL",
-   "sector": "(unclassified)",
-   "bars": 1204,
-   "from": "2021-03-31",
-   "to": "2026-11-27",
-   "dividendEvents": 1,
-   "splitEvents": 0,
-   "adjustmentStatus": "adjusted",
-   "source": "CANONICAL_STORE"
-  },
-  {
    "securityId": "ref_COUR",
    "ticker": "COUR",
    "sector": "(unclassified)",
@@ -50359,18 +49651,6 @@
    "source": "CANONICAL_STORE"
   },
   {
-   "securityId": "ref_CVII",
-   "ticker": "CVII",
-   "sector": "(unclassified)",
-   "bars": 200,
-   "from": "2026-02-06",
-   "to": "2026-11-27",
-   "dividendEvents": 0,
-   "splitEvents": 0,
-   "adjustmentStatus": "adjusted",
-   "source": "CANONICAL_STORE"
-  },
-  {
    "securityId": "ref_INVZ",
    "ticker": "INVZ",
    "sector": "(unclassified)",
@@ -50403,18 +49683,6 @@
    "to": "2026-11-27",
    "dividendEvents": 0,
    "splitEvents": 1,
-   "adjustmentStatus": "adjusted",
-   "source": "CANONICAL_STORE"
-  },
-  {
-   "securityId": "ref_VECT",
-   "ticker": "VECT",
-   "sector": "(unclassified)",
-   "bars": 1412,
-   "from": "2021-04-08",
-   "to": "2026-11-27",
-   "dividendEvents": 0,
-   "splitEvents": 0,
    "adjustmentStatus": "adjusted",
    "source": "CANONICAL_STORE"
   },
@@ -50547,18 +49815,6 @@
    "to": "2026-11-27",
    "dividendEvents": 0,
    "splitEvents": 1,
-   "adjustmentStatus": "adjusted",
-   "source": "CANONICAL_STORE"
-  },
-  {
-   "securityId": "ref_FSNB",
-   "ticker": "FSNB",
-   "sector": "(unclassified)",
-   "bars": 1404,
-   "from": "2021-04-19",
-   "to": "2026-11-27",
-   "dividendEvents": 0,
-   "splitEvents": 0,
    "adjustmentStatus": "adjusted",
    "source": "CANONICAL_STORE"
   },
@@ -50743,18 +49999,6 @@
    "source": "CANONICAL_STORE"
   },
   {
-   "securityId": "ref_AILE",
-   "ticker": "AILE",
-   "sector": "(unclassified)",
-   "bars": 200,
-   "from": "2026-02-06",
-   "to": "2026-11-27",
-   "dividendEvents": 0,
-   "splitEvents": 0,
-   "adjustmentStatus": "adjusted",
-   "source": "CANONICAL_STORE"
-  },
-  {
    "securityId": "ref_DAVE",
    "ticker": "DAVE",
    "sector": "(unclassified)",
@@ -50899,18 +50143,6 @@
    "source": "CANONICAL_STORE"
   },
   {
-   "securityId": "ref_BRNS",
-   "ticker": "BRNS",
-   "sector": "(unclassified)",
-   "bars": 1402,
-   "from": "2021-04-30",
-   "to": "2026-11-27",
-   "dividendEvents": 0,
-   "splitEvents": 0,
-   "adjustmentStatus": "adjusted",
-   "source": "CANONICAL_STORE"
-  },
-  {
    "securityId": "ref_COF_P_L",
    "ticker": "COF-P-L",
    "sector": "(unclassified)",
@@ -50943,18 +50175,6 @@
    "to": "2026-11-27",
    "dividendEvents": 0,
    "splitEvents": 1,
-   "adjustmentStatus": "adjusted",
-   "source": "CANONICAL_STORE"
-  },
-  {
-   "securityId": "ref_ROSS",
-   "ticker": "ROSS",
-   "sector": "(unclassified)",
-   "bars": 1396,
-   "from": "2021-05-03",
-   "to": "2026-11-27",
-   "dividendEvents": 0,
-   "splitEvents": 0,
    "adjustmentStatus": "adjusted",
    "source": "CANONICAL_STORE"
   },
@@ -51254,18 +50474,6 @@
    "from": "2021-05-17",
    "to": "2026-11-27",
    "dividendEvents": 22,
-   "splitEvents": 0,
-   "adjustmentStatus": "adjusted",
-   "source": "CANONICAL_STORE"
-  },
-  {
-   "securityId": "ref_ATCOL",
-   "ticker": "ATCOL",
-   "sector": "(unclassified)",
-   "bars": 1238,
-   "from": "2021-05-18",
-   "to": "2026-11-27",
-   "dividendEvents": 14,
    "splitEvents": 0,
    "adjustmentStatus": "adjusted",
    "source": "CANONICAL_STORE"
@@ -52327,18 +51535,6 @@
    "source": "CANONICAL_STORE"
   },
   {
-   "securityId": "ref_SNCRL",
-   "ticker": "SNCRL",
-   "sector": "(unclassified)",
-   "bars": 1166,
-   "from": "2021-07-07",
-   "to": "2026-11-27",
-   "dividendEvents": 13,
-   "splitEvents": 0,
-   "adjustmentStatus": "adjusted",
-   "source": "CANONICAL_STORE"
-  },
-  {
    "securityId": "ref_AVX",
    "ticker": "AVX",
    "sector": "(unclassified)",
@@ -53359,18 +52555,6 @@
    "source": "CANONICAL_STORE"
   },
   {
-   "securityId": "ref_SHFS",
-   "ticker": "SHFS",
-   "sector": "(unclassified)",
-   "bars": 1324,
-   "from": "2021-08-20",
-   "to": "2026-11-27",
-   "dividendEvents": 0,
-   "splitEvents": 2,
-   "adjustmentStatus": "adjusted",
-   "source": "CANONICAL_STORE"
-  },
-  {
    "securityId": "ref_SLNHP",
    "ticker": "SLNHP",
    "sector": "(unclassified)",
@@ -53983,18 +53167,6 @@
    "source": "CANONICAL_STORE"
   },
   {
-   "securityId": "ref_NOVV",
-   "ticker": "NOVV",
-   "sector": "(unclassified)",
-   "bars": 200,
-   "from": "2026-02-06",
-   "to": "2026-11-27",
-   "dividendEvents": 0,
-   "splitEvents": 0,
-   "adjustmentStatus": "adjusted",
-   "source": "CANONICAL_STORE"
-  },
-  {
    "securityId": "ref_ROIV",
    "ticker": "ROIV",
    "sector": "(unclassified)",
@@ -54014,18 +53186,6 @@
    "from": "2021-10-01",
    "to": "2026-11-27",
    "dividendEvents": 0,
-   "splitEvents": 0,
-   "adjustmentStatus": "adjusted",
-   "source": "CANONICAL_STORE"
-  },
-  {
-   "securityId": "ref_NHPBP",
-   "ticker": "NHPBP",
-   "sector": "(unclassified)",
-   "bars": 1293,
-   "from": "2021-10-04",
-   "to": "2026-11-27",
-   "dividendEvents": 20,
    "splitEvents": 0,
    "adjustmentStatus": "adjusted",
    "source": "CANONICAL_STORE"
@@ -54051,18 +53211,6 @@
    "to": "2026-11-27",
    "dividendEvents": 0,
    "splitEvents": 1,
-   "adjustmentStatus": "adjusted",
-   "source": "CANONICAL_STORE"
-  },
-  {
-   "securityId": "ref_XPVVV",
-   "ticker": "XPVVV",
-   "sector": "(unclassified)",
-   "bars": 335,
-   "from": "2025-07-28",
-   "to": "2026-11-27",
-   "dividendEvents": 0,
-   "splitEvents": 0,
    "adjustmentStatus": "adjusted",
    "source": "CANONICAL_STORE"
   },
@@ -54147,18 +53295,6 @@
    "to": "2026-11-27",
    "dividendEvents": 0,
    "splitEvents": 0,
-   "adjustmentStatus": "adjusted",
-   "source": "CANONICAL_STORE"
-  },
-  {
-   "securityId": "ref_VLCN",
-   "ticker": "VLCN",
-   "sector": "(unclassified)",
-   "bars": 1157,
-   "from": "2021-10-06",
-   "to": "2026-11-27",
-   "dividendEvents": 0,
-   "splitEvents": 5,
    "adjustmentStatus": "adjusted",
    "source": "CANONICAL_STORE"
   },
@@ -54291,18 +53427,6 @@
    "to": "2026-11-27",
    "dividendEvents": 0,
    "splitEvents": 1,
-   "adjustmentStatus": "adjusted",
-   "source": "CANONICAL_STORE"
-  },
-  {
-   "securityId": "ref_EICA",
-   "ticker": "EICA",
-   "sector": "(unclassified)",
-   "bars": 1263,
-   "from": "2021-10-19",
-   "to": "2026-10-29",
-   "dividendEvents": 59,
-   "splitEvents": 0,
    "adjustmentStatus": "adjusted",
    "source": "CANONICAL_STORE"
   },
@@ -54775,18 +53899,6 @@
    "source": "CANONICAL_STORE"
   },
   {
-   "securityId": "ref_FOSLL",
-   "ticker": "FOSLL",
-   "sector": "(unclassified)",
-   "bars": 1215,
-   "from": "2021-11-09",
-   "to": "2026-11-27",
-   "dividendEvents": 9,
-   "splitEvents": 0,
-   "adjustmentStatus": "adjusted",
-   "source": "CANONICAL_STORE"
-  },
-  {
    "securityId": "ref_PRM",
    "ticker": "PRM",
    "sector": "(unclassified)",
@@ -54943,18 +54055,6 @@
    "source": "CANONICAL_STORE"
   },
   {
-   "securityId": "ref_PIK",
-   "ticker": "PIK",
-   "sector": "(unclassified)",
-   "bars": 198,
-   "from": "2026-02-06",
-   "to": "2026-11-27",
-   "dividendEvents": 0,
-   "splitEvents": 0,
-   "adjustmentStatus": "adjusted",
-   "source": "CANONICAL_STORE"
-  },
-  {
    "securityId": "ref_VBIO",
    "ticker": "VBIO",
    "sector": "(unclassified)",
@@ -54963,30 +54063,6 @@
    "to": "2026-11-27",
    "dividendEvents": 0,
    "splitEvents": 3,
-   "adjustmentStatus": "adjusted",
-   "source": "CANONICAL_STORE"
-  },
-  {
-   "securityId": "ref_WEAV",
-   "ticker": "WEAV",
-   "sector": "(unclassified)",
-   "bars": 1243,
-   "from": "2021-11-11",
-   "to": "2026-10-26",
-   "dividendEvents": 0,
-   "splitEvents": 0,
-   "adjustmentStatus": "adjusted",
-   "source": "CANONICAL_STORE"
-  },
-  {
-   "securityId": "ref_BMAC",
-   "ticker": "BMAC",
-   "sector": "(unclassified)",
-   "bars": 1259,
-   "from": "2021-11-12",
-   "to": "2026-11-27",
-   "dividendEvents": 0,
-   "splitEvents": 0,
    "adjustmentStatus": "adjusted",
    "source": "CANONICAL_STORE"
   },
@@ -55135,18 +54211,6 @@
    "source": "CANONICAL_STORE"
   },
   {
-   "securityId": "ref_ARBKL",
-   "ticker": "ARBKL",
-   "sector": "(unclassified)",
-   "bars": 1221,
-   "from": "2021-11-18",
-   "to": "2026-11-27",
-   "dividendEvents": 14,
-   "splitEvents": 0,
-   "adjustmentStatus": "adjusted",
-   "source": "CANONICAL_STORE"
-  },
-  {
    "securityId": "ref_SG",
    "ticker": "SG",
    "sector": "(unclassified)",
@@ -55214,18 +54278,6 @@
    "from": "2021-11-22",
    "to": "2026-11-27",
    "dividendEvents": 33,
-   "splitEvents": 0,
-   "adjustmentStatus": "adjusted",
-   "source": "CANONICAL_STORE"
-  },
-  {
-   "securityId": "ref_ATLCL",
-   "ticker": "ATLCL",
-   "sector": "(unclassified)",
-   "bars": 1224,
-   "from": "2021-11-23",
-   "to": "2026-10-09",
-   "dividendEvents": 18,
    "splitEvents": 0,
    "adjustmentStatus": "adjusted",
    "source": "CANONICAL_STORE"
@@ -55411,18 +54463,6 @@
    "source": "CANONICAL_STORE"
   },
   {
-   "securityId": "ref_AMZE",
-   "ticker": "AMZE",
-   "sector": "(unclassified)",
-   "bars": 1242,
-   "from": "2021-12-14",
-   "to": "2026-11-24",
-   "dividendEvents": 0,
-   "splitEvents": 1,
-   "adjustmentStatus": "adjusted",
-   "source": "CANONICAL_STORE"
-  },
-  {
    "securityId": "ref_EFC_P_B",
    "ticker": "EFC-P-B",
    "sector": "(unclassified)",
@@ -55543,18 +54583,6 @@
    "source": "CANONICAL_STORE"
   },
   {
-   "securityId": "ref_BWNB",
-   "ticker": "BWNB",
-   "sector": "(unclassified)",
-   "bars": 1241,
-   "from": "2021-12-17",
-   "to": "2026-11-27",
-   "dividendEvents": 17,
-   "splitEvents": 0,
-   "adjustmentStatus": "adjusted",
-   "source": "CANONICAL_STORE"
-  },
-  {
    "securityId": "ref_ZGN",
    "ticker": "ZGN",
    "sector": "(unclassified)",
@@ -55647,18 +54675,6 @@
    "to": "2026-11-27",
    "dividendEvents": 6,
    "splitEvents": 1,
-   "adjustmentStatus": "adjusted",
-   "source": "CANONICAL_STORE"
-  },
-  {
-   "securityId": "ref_VSEE",
-   "ticker": "VSEE",
-   "sector": "(unclassified)",
-   "bars": 1232,
-   "from": "2021-12-31",
-   "to": "2026-11-27",
-   "dividendEvents": 0,
-   "splitEvents": 0,
    "adjustmentStatus": "adjusted",
    "source": "CANONICAL_STORE"
   },
@@ -55927,18 +54943,6 @@
    "source": "CANONICAL_STORE"
   },
   {
-   "securityId": "ref_FRBN",
-   "ticker": "FRBN",
-   "sector": "(unclassified)",
-   "bars": 201,
-   "from": "2026-02-06",
-   "to": "2026-11-27",
-   "dividendEvents": 0,
-   "splitEvents": 0,
-   "adjustmentStatus": "adjusted",
-   "source": "CANONICAL_STORE"
-  },
-  {
    "securityId": "ref_CEG",
    "ticker": "CEG",
    "sector": "(unclassified)",
@@ -55983,18 +54987,6 @@
    "to": "2026-11-27",
    "dividendEvents": 0,
    "splitEvents": 1,
-   "adjustmentStatus": "adjusted",
-   "source": "CANONICAL_STORE"
-  },
-  {
-   "securityId": "ref_CCLDO",
-   "ticker": "CCLDO",
-   "sector": "(unclassified)",
-   "bars": 1209,
-   "from": "2022-02-03",
-   "to": "2026-11-27",
-   "dividendEvents": 41,
-   "splitEvents": 0,
    "adjustmentStatus": "adjusted",
    "source": "CANONICAL_STORE"
   },
@@ -56055,18 +55047,6 @@
    "to": "2026-11-27",
    "dividendEvents": 3,
    "splitEvents": 1,
-   "adjustmentStatus": "adjusted",
-   "source": "CANONICAL_STORE"
-  },
-  {
-   "securityId": "ref_DRCT",
-   "ticker": "DRCT",
-   "sector": "(unclassified)",
-   "bars": 1203,
-   "from": "2022-02-11",
-   "to": "2026-11-27",
-   "dividendEvents": 0,
-   "splitEvents": 2,
    "adjustmentStatus": "adjusted",
    "source": "CANONICAL_STORE"
   },
@@ -56167,18 +55147,6 @@
    "source": "CANONICAL_STORE"
   },
   {
-   "securityId": "ref_TETE",
-   "ticker": "TETE",
-   "sector": "(unclassified)",
-   "bars": 200,
-   "from": "2026-02-06",
-   "to": "2026-11-27",
-   "dividendEvents": 0,
-   "splitEvents": 0,
-   "adjustmentStatus": "adjusted",
-   "source": "CANONICAL_STORE"
-  },
-  {
    "securityId": "ref_AKAN",
    "ticker": "AKAN",
    "sector": "(unclassified)",
@@ -56208,18 +55176,6 @@
    "sector": "(unclassified)",
    "bars": 1181,
    "from": "2022-03-16",
-   "to": "2026-11-27",
-   "dividendEvents": 0,
-   "splitEvents": 0,
-   "adjustmentStatus": "adjusted",
-   "source": "CANONICAL_STORE"
-  },
-  {
-   "securityId": "ref_DUET",
-   "ticker": "DUET",
-   "sector": "(unclassified)",
-   "bars": 201,
-   "from": "2026-02-06",
    "to": "2026-11-27",
    "dividendEvents": 0,
    "splitEvents": 0,
@@ -56467,18 +55423,6 @@
    "source": "CANONICAL_STORE"
   },
   {
-   "securityId": "ref_CLRCU",
-   "ticker": "CLRCU",
-   "sector": "(unclassified)",
-   "bars": 940,
-   "from": "2022-04-28",
-   "to": "2026-11-27",
-   "dividendEvents": 0,
-   "splitEvents": 0,
-   "adjustmentStatus": "adjusted",
-   "source": "CANONICAL_STORE"
-  },
-  {
    "securityId": "ref_SOUN",
    "ticker": "SOUN",
    "sector": "(unclassified)",
@@ -56587,18 +55531,6 @@
    "source": "CANONICAL_STORE"
   },
   {
-   "securityId": "ref_MCACU",
-   "ticker": "MCACU",
-   "sector": "(unclassified)",
-   "bars": 201,
-   "from": "2026-02-06",
-   "to": "2026-11-27",
-   "dividendEvents": 0,
-   "splitEvents": 0,
-   "adjustmentStatus": "adjusted",
-   "source": "CANONICAL_STORE"
-  },
-  {
    "securityId": "ref_ACDC",
    "ticker": "ACDC",
    "sector": "(unclassified)",
@@ -56607,18 +55539,6 @@
    "to": "2026-11-27",
    "dividendEvents": 0,
    "splitEvents": 0,
-   "adjustmentStatus": "adjusted",
-   "source": "CANONICAL_STORE"
-  },
-  {
-   "securityId": "ref_ASNS",
-   "ticker": "ASNS",
-   "sector": "(unclassified)",
-   "bars": 1140,
-   "from": "2022-05-13",
-   "to": "2026-11-27",
-   "dividendEvents": 0,
-   "splitEvents": 2,
    "adjustmentStatus": "adjusted",
    "source": "CANONICAL_STORE"
   },
@@ -56815,18 +55735,6 @@
    "source": "CANONICAL_STORE"
   },
   {
-   "securityId": "ref_MCACR",
-   "ticker": "MCACR",
-   "sector": "(unclassified)",
-   "bars": 200,
-   "from": "2026-02-06",
-   "to": "2026-11-27",
-   "dividendEvents": 0,
-   "splitEvents": 0,
-   "adjustmentStatus": "adjusted",
-   "source": "CANONICAL_STORE"
-  },
-  {
    "securityId": "ref_USEA",
    "ticker": "USEA",
    "sector": "(unclassified)",
@@ -56834,18 +55742,6 @@
    "from": "2022-07-06",
    "to": "2026-11-27",
    "dividendEvents": 16,
-   "splitEvents": 0,
-   "adjustmentStatus": "adjusted",
-   "source": "CANONICAL_STORE"
-  },
-  {
-   "securityId": "ref_RENE",
-   "ticker": "RENE",
-   "sector": "(unclassified)",
-   "bars": 914,
-   "from": "2022-07-08",
-   "to": "2026-11-27",
-   "dividendEvents": 0,
    "splitEvents": 0,
    "adjustmentStatus": "adjusted",
    "source": "CANONICAL_STORE"
@@ -57103,18 +55999,6 @@
    "source": "CANONICAL_STORE"
   },
   {
-   "securityId": "ref_STBX",
-   "ticker": "STBX",
-   "sector": "(unclassified)",
-   "bars": 199,
-   "from": "2026-02-06",
-   "to": "2026-11-27",
-   "dividendEvents": 0,
-   "splitEvents": 0,
-   "adjustmentStatus": "adjusted",
-   "source": "CANONICAL_STORE"
-  },
-  {
    "securityId": "ref_F_P_D",
    "ticker": "F-P-D",
    "sector": "(unclassified)",
@@ -57243,18 +56127,6 @@
    "to": "2026-11-27",
    "dividendEvents": 0,
    "splitEvents": 4,
-   "adjustmentStatus": "adjusted",
-   "source": "CANONICAL_STORE"
-  },
-  {
-   "securityId": "ref_THRD",
-   "ticker": "THRD",
-   "sector": "(unclassified)",
-   "bars": 1043,
-   "from": "2022-09-14",
-   "to": "2026-11-27",
-   "dividendEvents": 0,
-   "splitEvents": 0,
    "adjustmentStatus": "adjusted",
    "source": "CANONICAL_STORE"
   },
@@ -57847,18 +56719,6 @@
    "source": "CANONICAL_STORE"
   },
   {
-   "securityId": "ref_ATMC",
-   "ticker": "ATMC",
-   "sector": "(unclassified)",
-   "bars": 955,
-   "from": "2023-01-19",
-   "to": "2026-11-27",
-   "dividendEvents": 0,
-   "splitEvents": 0,
-   "adjustmentStatus": "adjusted",
-   "source": "CANONICAL_STORE"
-  },
-  {
    "securityId": "ref_CVKD",
    "ticker": "CVKD",
    "sector": "(unclassified)",
@@ -58099,18 +56959,6 @@
    "source": "CANONICAL_STORE"
   },
   {
-   "securityId": "ref_TOROV",
-   "ticker": "TOROV",
-   "sector": "(unclassified)",
-   "bars": 201,
-   "from": "2025-04-11",
-   "to": "2026-11-27",
-   "dividendEvents": 0,
-   "splitEvents": 0,
-   "adjustmentStatus": "adjusted",
-   "source": "CANONICAL_STORE"
-  },
-  {
    "securityId": "ref_HBANL",
    "ticker": "HBANL",
    "sector": "(unclassified)",
@@ -58255,18 +57103,6 @@
    "source": "CANONICAL_STORE"
   },
   {
-   "securityId": "ref_CHSN",
-   "ticker": "CHSN",
-   "sector": "(unclassified)",
-   "bars": 920,
-   "from": "2023-03-30",
-   "to": "2026-11-27",
-   "dividendEvents": 0,
-   "splitEvents": 2,
-   "adjustmentStatus": "adjusted",
-   "source": "CANONICAL_STORE"
-  },
-  {
    "securityId": "ref_SFWL",
    "ticker": "SFWL",
    "sector": "(unclassified)",
@@ -58303,18 +57139,6 @@
    "source": "CANONICAL_STORE"
   },
   {
-   "securityId": "ref_SHLT",
-   "ticker": "SHLT",
-   "sector": "(unclassified)",
-   "bars": 712,
-   "from": "2023-04-03",
-   "to": "2026-11-27",
-   "dividendEvents": 0,
-   "splitEvents": 0,
-   "adjustmentStatus": "adjusted",
-   "source": "CANONICAL_STORE"
-  },
-  {
    "securityId": "ref_ISPR",
    "ticker": "ISPR",
    "sector": "(unclassified)",
@@ -58347,18 +57171,6 @@
    "to": "2026-11-27",
    "dividendEvents": 0,
    "splitEvents": 1,
-   "adjustmentStatus": "adjusted",
-   "source": "CANONICAL_STORE"
-  },
-  {
-   "securityId": "ref_GDHG",
-   "ticker": "GDHG",
-   "sector": "(unclassified)",
-   "bars": 912,
-   "from": "2023-04-12",
-   "to": "2026-11-27",
-   "dividendEvents": 0,
-   "splitEvents": 3,
    "adjustmentStatus": "adjusted",
    "source": "CANONICAL_STORE"
   },
@@ -58471,30 +57283,6 @@
    "source": "CANONICAL_STORE"
   },
   {
-   "securityId": "ref_SLRN",
-   "ticker": "SLRN",
-   "sector": "(unclassified)",
-   "bars": 713,
-   "from": "2023-05-04",
-   "to": "2026-11-27",
-   "dividendEvents": 0,
-   "splitEvents": 0,
-   "adjustmentStatus": "adjusted",
-   "source": "CANONICAL_STORE"
-  },
-  {
-   "securityId": "ref_PBK",
-   "ticker": "PBK",
-   "sector": "(unclassified)",
-   "bars": 886,
-   "from": "2023-05-11",
-   "to": "2026-11-27",
-   "dividendEvents": 0,
-   "splitEvents": 0,
-   "adjustmentStatus": "adjusted",
-   "source": "CANONICAL_STORE"
-  },
-  {
    "securityId": "ref_ALL_P_J",
    "ticker": "ALL-P-J",
    "sector": "(unclassified)",
@@ -58524,18 +57312,6 @@
    "sector": "(unclassified)",
    "bars": 887,
    "from": "2023-05-17",
-   "to": "2026-11-27",
-   "dividendEvents": 0,
-   "splitEvents": 0,
-   "adjustmentStatus": "adjusted",
-   "source": "CANONICAL_STORE"
-  },
-  {
-   "securityId": "ref_FRES",
-   "ticker": "FRES",
-   "sector": "(unclassified)",
-   "bars": 201,
-   "from": "2026-02-06",
    "to": "2026-11-27",
    "dividendEvents": 0,
    "splitEvents": 0,
@@ -58771,18 +57547,6 @@
    "source": "CANONICAL_STORE"
   },
   {
-   "securityId": "ref_PHXM",
-   "ticker": "PHXM",
-   "sector": "(unclassified)",
-   "bars": 127,
-   "from": "2026-05-29",
-   "to": "2026-11-27",
-   "dividendEvents": 0,
-   "splitEvents": 0,
-   "adjustmentStatus": "adjusted",
-   "source": "CANONICAL_STORE"
-  },
-  {
    "securityId": "ref_PLGO",
    "ticker": "PLGO",
    "sector": "(unclassified)",
@@ -58903,18 +57667,6 @@
    "source": "CANONICAL_STORE"
   },
   {
-   "securityId": "ref_ESHA",
-   "ticker": "ESHA",
-   "sector": "(unclassified)",
-   "bars": 843,
-   "from": "2023-07-21",
-   "to": "2026-11-27",
-   "dividendEvents": 0,
-   "splitEvents": 0,
-   "adjustmentStatus": "adjusted",
-   "source": "CANONICAL_STORE"
-  },
-  {
    "securityId": "ref_DFDV",
    "ticker": "DFDV",
    "sector": "(unclassified)",
@@ -58983,18 +57735,6 @@
    "to": "2026-11-27",
    "dividendEvents": 0,
    "splitEvents": 3,
-   "adjustmentStatus": "adjusted",
-   "source": "CANONICAL_STORE"
-  },
-  {
-   "securityId": "ref_PXDT",
-   "ticker": "PXDT",
-   "sector": "(unclassified)",
-   "bars": 202,
-   "from": "2026-02-06",
-   "to": "2026-11-27",
-   "dividendEvents": 0,
-   "splitEvents": 0,
    "adjustmentStatus": "adjusted",
    "source": "CANONICAL_STORE"
   },
@@ -59155,18 +57895,6 @@
    "source": "CANONICAL_STORE"
   },
   {
-   "securityId": "ref_AACB",
-   "ticker": "AACB",
-   "sector": "(unclassified)",
-   "bars": 414,
-   "from": "2025-04-07",
-   "to": "2026-11-27",
-   "dividendEvents": 0,
-   "splitEvents": 0,
-   "adjustmentStatus": "adjusted",
-   "source": "CANONICAL_STORE"
-  },
-  {
    "securityId": "ref_AACO",
    "ticker": "AACO",
    "sector": "(unclassified)",
@@ -59215,18 +57943,6 @@
    "source": "CANONICAL_STORE"
   },
   {
-   "securityId": "ref_AAPGV",
-   "ticker": "AAPGV",
-   "sector": "(unclassified)",
-   "bars": 201,
-   "from": "2026-02-06",
-   "to": "2026-11-27",
-   "dividendEvents": 0,
-   "splitEvents": 0,
-   "adjustmentStatus": "adjusted",
-   "source": "CANONICAL_STORE"
-  },
-  {
    "securityId": "ref_AARD",
    "ticker": "AARD",
    "sector": "(unclassified)",
@@ -59256,18 +57972,6 @@
    "sector": "(unclassified)",
    "bars": 800,
    "from": "2023-09-21",
-   "to": "2026-11-27",
-   "dividendEvents": 0,
-   "splitEvents": 0,
-   "adjustmentStatus": "adjusted",
-   "source": "CANONICAL_STORE"
-  },
-  {
-   "securityId": "ref_ABL",
-   "ticker": "ABL",
-   "sector": "(unclassified)",
-   "bars": 128,
-   "from": "2026-05-28",
    "to": "2026-11-27",
    "dividendEvents": 0,
    "splitEvents": 0,
@@ -59354,30 +58058,6 @@
    "from": "2026-01-14",
    "to": "2026-11-27",
    "dividendEvents": 3,
-   "splitEvents": 0,
-   "adjustmentStatus": "adjusted",
-   "source": "CANONICAL_STORE"
-  },
-  {
-   "securityId": "ref_ADBT",
-   "ticker": "ADBT",
-   "sector": "(unclassified)",
-   "bars": 67,
-   "from": "2026-08-25",
-   "to": "2026-11-27",
-   "dividendEvents": 0,
-   "splitEvents": 0,
-   "adjustmentStatus": "adjusted",
-   "source": "CANONICAL_STORE"
-  },
-  {
-   "securityId": "ref_ADEX",
-   "ticker": "ADEX",
-   "sector": "(unclassified)",
-   "bars": 722,
-   "from": "2024-01-04",
-   "to": "2026-11-27",
-   "dividendEvents": 0,
    "splitEvents": 0,
    "adjustmentStatus": "adjusted",
    "source": "CANONICAL_STORE"
@@ -59827,18 +58507,6 @@
    "source": "CANONICAL_STORE"
   },
   {
-   "securityId": "ref_AMPGZ",
-   "ticker": "AMPGZ",
-   "sector": "(unclassified)",
-   "bars": 207,
-   "from": "2026-02-03",
-   "to": "2026-11-27",
-   "dividendEvents": 0,
-   "splitEvents": 0,
-   "adjustmentStatus": "adjusted",
-   "source": "CANONICAL_STORE"
-  },
-  {
    "securityId": "ref_AMRZ",
    "ticker": "AMRZ",
    "sector": "(unclassified)",
@@ -59875,35 +58543,11 @@
    "source": "CANONICAL_STORE"
   },
   {
-   "securityId": "ref_ANABV",
-   "ticker": "ANABV",
-   "sector": "(unclassified)",
-   "bars": 165,
-   "from": "2026-04-06",
-   "to": "2026-11-27",
-   "dividendEvents": 0,
-   "splitEvents": 0,
-   "adjustmentStatus": "adjusted",
-   "source": "CANONICAL_STORE"
-  },
-  {
    "securityId": "ref_ANDG",
    "ticker": "ANDG",
    "sector": "(unclassified)",
    "bars": 238,
    "from": "2025-12-17",
-   "to": "2026-11-27",
-   "dividendEvents": 0,
-   "splitEvents": 0,
-   "adjustmentStatus": "adjusted",
-   "source": "CANONICAL_STORE"
-  },
-  {
-   "securityId": "ref_ANGIV",
-   "ticker": "ANGIV",
-   "sector": "(unclassified)",
-   "bars": 207,
-   "from": "2025-03-25",
    "to": "2026-11-27",
    "dividendEvents": 0,
    "splitEvents": 0,
@@ -59952,18 +58596,6 @@
    "sector": "(unclassified)",
    "bars": 389,
    "from": "2025-05-13",
-   "to": "2026-11-27",
-   "dividendEvents": 0,
-   "splitEvents": 0,
-   "adjustmentStatus": "adjusted",
-   "source": "CANONICAL_STORE"
-  },
-  {
-   "securityId": "ref_APAD",
-   "ticker": "APAD",
-   "sector": "(unclassified)",
-   "bars": 316,
-   "from": "2025-08-27",
    "to": "2026-11-27",
    "dividendEvents": 0,
    "splitEvents": 0,
@@ -60163,18 +58795,6 @@
    "source": "CANONICAL_STORE"
   },
   {
-   "securityId": "ref_ATMV",
-   "ticker": "ATMV",
-   "sector": "(unclassified)",
-   "bars": 128,
-   "from": "2026-05-28",
-   "to": "2026-11-27",
-   "dividendEvents": 0,
-   "splitEvents": 0,
-   "adjustmentStatus": "adjusted",
-   "source": "CANONICAL_STORE"
-  },
-  {
    "securityId": "ref_ATTO",
    "ticker": "ATTO",
    "sector": "(unclassified)",
@@ -60343,30 +58963,6 @@
    "source": "CANONICAL_STORE"
   },
   {
-   "securityId": "ref_BAYA",
-   "ticker": "BAYA",
-   "sector": "(unclassified)",
-   "bars": 731,
-   "from": "2023-12-29",
-   "to": "2026-11-27",
-   "dividendEvents": 0,
-   "splitEvents": 0,
-   "adjustmentStatus": "adjusted",
-   "source": "CANONICAL_STORE"
-  },
-  {
-   "securityId": "ref_BBCQ",
-   "ticker": "BBCQ",
-   "sector": "(unclassified)",
-   "bars": 211,
-   "from": "2026-01-28",
-   "to": "2026-11-27",
-   "dividendEvents": 0,
-   "splitEvents": 0,
-   "adjustmentStatus": "adjusted",
-   "source": "CANONICAL_STORE"
-  },
-  {
    "securityId": "ref_BBNX",
    "ticker": "BBNX",
    "sector": "(unclassified)",
@@ -60499,35 +59095,11 @@
    "source": "CANONICAL_STORE"
   },
   {
-   "securityId": "ref_BFIIW",
-   "ticker": "BFIIW",
-   "sector": "(unclassified)",
-   "bars": 202,
-   "from": "2026-02-06",
-   "to": "2026-11-27",
-   "dividendEvents": 0,
-   "splitEvents": 0,
-   "adjustmentStatus": "adjusted",
-   "source": "CANONICAL_STORE"
-  },
-  {
    "securityId": "ref_BGIN",
    "ticker": "BGIN",
    "sector": "(unclassified)",
    "bars": 278,
    "from": "2025-10-21",
-   "to": "2026-11-27",
-   "dividendEvents": 0,
-   "splitEvents": 0,
-   "adjustmentStatus": "adjusted",
-   "source": "CANONICAL_STORE"
-  },
-  {
-   "securityId": "ref_BGL",
-   "ticker": "BGL",
-   "sector": "(unclassified)",
-   "bars": 130,
-   "from": "2026-05-26",
    "to": "2026-11-27",
    "dividendEvents": 0,
    "splitEvents": 0,
@@ -60576,18 +59148,6 @@
    "sector": "(unclassified)",
    "bars": 210,
    "from": "2026-01-29",
-   "to": "2026-11-27",
-   "dividendEvents": 0,
-   "splitEvents": 0,
-   "adjustmentStatus": "adjusted",
-   "source": "CANONICAL_STORE"
-  },
-  {
-   "securityId": "ref_BIOR",
-   "ticker": "BIOR",
-   "sector": "(unclassified)",
-   "bars": 201,
-   "from": "2026-02-06",
    "to": "2026-11-27",
    "dividendEvents": 0,
    "splitEvents": 0,
@@ -60648,18 +59208,6 @@
    "sector": "(unclassified)",
    "bars": 545,
    "from": "2024-09-26",
-   "to": "2026-11-27",
-   "dividendEvents": 0,
-   "splitEvents": 0,
-   "adjustmentStatus": "adjusted",
-   "source": "CANONICAL_STORE"
-  },
-  {
-   "securityId": "ref_BLAC",
-   "ticker": "BLAC",
-   "sector": "(unclassified)",
-   "bars": 128,
-   "from": "2026-05-28",
    "to": "2026-11-27",
    "dividendEvents": 0,
    "splitEvents": 0,
@@ -60805,18 +59353,6 @@
    "bars": 158,
    "from": "2026-04-15",
    "to": "2026-11-27",
-   "dividendEvents": 0,
-   "splitEvents": 0,
-   "adjustmentStatus": "adjusted",
-   "source": "CANONICAL_STORE"
-  },
-  {
-   "securityId": "ref_BNZI",
-   "ticker": "BNZI",
-   "sector": "(unclassified)",
-   "bars": 66,
-   "from": "2026-07-27",
-   "to": "2026-11-02",
    "dividendEvents": 0,
    "splitEvents": 0,
    "adjustmentStatus": "adjusted",
@@ -61303,30 +59839,6 @@
    "source": "CANONICAL_STORE"
   },
   {
-   "securityId": "ref_CCCX",
-   "ticker": "CCCX",
-   "sector": "(unclassified)",
-   "bars": 351,
-   "from": "2025-07-07",
-   "to": "2026-11-27",
-   "dividendEvents": 0,
-   "splitEvents": 0,
-   "adjustmentStatus": "adjusted",
-   "source": "CANONICAL_STORE"
-  },
-  {
-   "securityId": "ref_CCCXW",
-   "ticker": "CCCXW",
-   "sector": "(unclassified)",
-   "bars": 349,
-   "from": "2025-07-07",
-   "to": "2026-11-27",
-   "dividendEvents": 0,
-   "splitEvents": 0,
-   "adjustmentStatus": "adjusted",
-   "source": "CANONICAL_STORE"
-  },
-  {
    "securityId": "ref_CCEC",
    "ticker": "CCEC",
    "sector": "(unclassified)",
@@ -61467,18 +59979,6 @@
    "to": "2026-11-27",
    "dividendEvents": 0,
    "splitEvents": 0,
-   "adjustmentStatus": "adjusted",
-   "source": "CANONICAL_STORE"
-  },
-  {
-   "securityId": "ref_CERO",
-   "ticker": "CERO",
-   "sector": "(unclassified)",
-   "bars": 699,
-   "from": "2024-02-15",
-   "to": "2026-11-27",
-   "dividendEvents": 0,
-   "splitEvents": 2,
    "adjustmentStatus": "adjusted",
    "source": "CANONICAL_STORE"
   },
@@ -61663,35 +60163,11 @@
    "source": "CANONICAL_STORE"
   },
   {
-   "securityId": "ref_CMCSV",
-   "ticker": "CMCSV",
-   "sector": "(unclassified)",
-   "bars": 213,
-   "from": "2025-12-15",
-   "to": "2026-11-27",
-   "dividendEvents": 0,
-   "splitEvents": 0,
-   "adjustmentStatus": "adjusted",
-   "source": "CANONICAL_STORE"
-  },
-  {
    "securityId": "ref_CMDB",
    "ticker": "CMDB",
    "sector": "(unclassified)",
    "bars": 393,
    "from": "2025-05-07",
-   "to": "2026-11-27",
-   "dividendEvents": 0,
-   "splitEvents": 0,
-   "adjustmentStatus": "adjusted",
-   "source": "CANONICAL_STORE"
-  },
-  {
-   "securityId": "ref_CMPOV",
-   "ticker": "CMPOV",
-   "sector": "(unclassified)",
-   "bars": 443,
-   "from": "2025-02-20",
    "to": "2026-11-27",
    "dividendEvents": 0,
    "splitEvents": 0,
@@ -61723,18 +60199,6 @@
    "source": "CANONICAL_STORE"
   },
   {
-   "securityId": "ref_COLA",
-   "ticker": "COLA",
-   "sector": "(unclassified)",
-   "bars": 429,
-   "from": "2025-03-17",
-   "to": "2026-11-27",
-   "dividendEvents": 0,
-   "splitEvents": 0,
-   "adjustmentStatus": "adjusted",
-   "source": "CANONICAL_STORE"
-  },
-  {
    "securityId": "ref_CON",
    "ticker": "CON",
    "sector": "(unclassified)",
@@ -61742,18 +60206,6 @@
    "from": "2024-07-25",
    "to": "2026-11-27",
    "dividendEvents": 9,
-   "splitEvents": 0,
-   "adjustmentStatus": "adjusted",
-   "source": "CANONICAL_STORE"
-  },
-  {
-   "securityId": "ref_CONN",
-   "ticker": "CONN",
-   "sector": "(unclassified)",
-   "bars": 201,
-   "from": "2026-02-06",
-   "to": "2026-11-27",
-   "dividendEvents": 0,
    "splitEvents": 0,
    "adjustmentStatus": "adjusted",
    "source": "CANONICAL_STORE"
@@ -61788,30 +60240,6 @@
    "sector": "(unclassified)",
    "bars": 779,
    "from": "2023-10-20",
-   "to": "2026-11-27",
-   "dividendEvents": 0,
-   "splitEvents": 0,
-   "adjustmentStatus": "adjusted",
-   "source": "CANONICAL_STORE"
-  },
-  {
-   "securityId": "ref_CPNX",
-   "ticker": "CPNX",
-   "sector": "(unclassified)",
-   "bars": 130,
-   "from": "2026-04-24",
-   "to": "2026-10-28",
-   "dividendEvents": 0,
-   "splitEvents": 0,
-   "adjustmentStatus": "adjusted",
-   "source": "CANONICAL_STORE"
-  },
-  {
-   "securityId": "ref_CPTAF",
-   "ticker": "CPTAF",
-   "sector": "(unclassified)",
-   "bars": 755,
-   "from": "2023-11-15",
    "to": "2026-11-27",
    "dividendEvents": 0,
    "splitEvents": 0,
@@ -61910,18 +60338,6 @@
    "from": "2026-07-16",
    "to": "2026-11-27",
    "dividendEvents": 0,
-   "splitEvents": 0,
-   "adjustmentStatus": "adjusted",
-   "source": "CANONICAL_STORE"
-  },
-  {
-   "securityId": "ref_CSWI",
-   "ticker": "CSWI",
-   "sector": "(unclassified)",
-   "bars": 202,
-   "from": "2026-02-06",
-   "to": "2026-11-27",
-   "dividendEvents": 3,
    "splitEvents": 0,
    "adjustmentStatus": "adjusted",
    "source": "CANONICAL_STORE"
@@ -62215,18 +60631,6 @@
    "source": "CANONICAL_STORE"
   },
   {
-   "securityId": "ref_DMN",
-   "ticker": "DMN",
-   "sector": "(unclassified)",
-   "bars": 128,
-   "from": "2026-05-28",
-   "to": "2026-11-27",
-   "dividendEvents": 0,
-   "splitEvents": 0,
-   "adjustmentStatus": "adjusted",
-   "source": "CANONICAL_STORE"
-  },
-  {
    "securityId": "ref_DNMX",
    "ticker": "DNMX",
    "sector": "(unclassified)",
@@ -62256,18 +60660,6 @@
    "sector": "(unclassified)",
    "bars": 458,
    "from": "2025-02-03",
-   "to": "2026-11-27",
-   "dividendEvents": 0,
-   "splitEvents": 0,
-   "adjustmentStatus": "adjusted",
-   "source": "CANONICAL_STORE"
-  },
-  {
-   "securityId": "ref_DRNL",
-   "ticker": "DRNL",
-   "sector": "(unclassified)",
-   "bars": 188,
-   "from": "2026-03-03",
    "to": "2026-11-27",
    "dividendEvents": 0,
    "splitEvents": 0,
@@ -62335,18 +60727,6 @@
    "source": "CANONICAL_STORE"
   },
   {
-   "securityId": "ref_DYCQ",
-   "ticker": "DYCQ",
-   "sector": "(unclassified)",
-   "bars": 645,
-   "from": "2024-04-12",
-   "to": "2026-11-27",
-   "dividendEvents": 0,
-   "splitEvents": 0,
-   "adjustmentStatus": "adjusted",
-   "source": "CANONICAL_STORE"
-  },
-  {
    "securityId": "ref_DYOR",
    "ticker": "DYOR",
    "sector": "(unclassified)",
@@ -62379,18 +60759,6 @@
    "to": "2026-11-27",
    "dividendEvents": 0,
    "splitEvents": 1,
-   "adjustmentStatus": "adjusted",
-   "source": "CANONICAL_STORE"
-  },
-  {
-   "securityId": "ref_EFTY",
-   "ticker": "EFTY",
-   "sector": "(unclassified)",
-   "bars": 329,
-   "from": "2025-08-08",
-   "to": "2026-11-27",
-   "dividendEvents": 0,
-   "splitEvents": 0,
    "adjustmentStatus": "adjusted",
    "source": "CANONICAL_STORE"
   },
@@ -62683,18 +61051,6 @@
    "source": "CANONICAL_STORE"
   },
   {
-   "securityId": "ref_ESEAV",
-   "ticker": "ESEAV",
-   "sector": "(unclassified)",
-   "bars": 207,
-   "from": "2025-03-10",
-   "to": "2026-11-27",
-   "dividendEvents": 0,
-   "splitEvents": 0,
-   "adjustmentStatus": "adjusted",
-   "source": "CANONICAL_STORE"
-  },
-  {
    "securityId": "ref_ETOR",
    "ticker": "ETOR",
    "sector": "(unclassified)",
@@ -62815,47 +61171,11 @@
    "source": "CANONICAL_STORE"
   },
   {
-   "securityId": "ref_EZFL",
-   "ticker": "EZFL",
-   "sector": "(unclassified)",
-   "bars": 128,
-   "from": "2026-05-28",
-   "to": "2026-11-27",
-   "dividendEvents": 0,
-   "splitEvents": 0,
-   "adjustmentStatus": "adjusted",
-   "source": "CANONICAL_STORE"
-  },
-  {
    "securityId": "ref_FACT",
    "ticker": "FACT",
    "sector": "(unclassified)",
    "bars": 485,
    "from": "2024-12-20",
-   "to": "2026-11-27",
-   "dividendEvents": 0,
-   "splitEvents": 0,
-   "adjustmentStatus": "adjusted",
-   "source": "CANONICAL_STORE"
-  },
-  {
-   "securityId": "ref_FATAV",
-   "ticker": "FATAV",
-   "sector": "(unclassified)",
-   "bars": 200,
-   "from": "2026-02-06",
-   "to": "2026-11-27",
-   "dividendEvents": 0,
-   "splitEvents": 0,
-   "adjustmentStatus": "adjusted",
-   "source": "CANONICAL_STORE"
-  },
-  {
-   "securityId": "ref_FATBV",
-   "ticker": "FATBV",
-   "sector": "(unclassified)",
-   "bars": 200,
-   "from": "2026-02-06",
    "to": "2026-11-27",
    "dividendEvents": 0,
    "splitEvents": 0,
@@ -62943,18 +61263,6 @@
    "to": "2026-11-27",
    "dividendEvents": 0,
    "splitEvents": 0,
-   "adjustmentStatus": "adjusted",
-   "source": "CANONICAL_STORE"
-  },
-  {
-   "securityId": "ref_FCHL",
-   "ticker": "FCHL",
-   "sector": "(unclassified)",
-   "bars": 311,
-   "from": "2025-09-04",
-   "to": "2026-11-27",
-   "dividendEvents": 0,
-   "splitEvents": 2,
    "adjustmentStatus": "adjusted",
    "source": "CANONICAL_STORE"
   },
@@ -63086,54 +61394,6 @@
    "from": "2026-06-18",
    "to": "2026-11-27",
    "dividendEvents": 0,
-   "splitEvents": 0,
-   "adjustmentStatus": "adjusted",
-   "source": "CANONICAL_STORE"
-  },
-  {
-   "securityId": "ref_FITBI",
-   "ticker": "FITBI",
-   "sector": "(unclassified)",
-   "bars": 117,
-   "from": "2026-06-12",
-   "to": "2026-11-27",
-   "dividendEvents": 2,
-   "splitEvents": 0,
-   "adjustmentStatus": "adjusted",
-   "source": "CANONICAL_STORE"
-  },
-  {
-   "securityId": "ref_FITBM",
-   "ticker": "FITBM",
-   "sector": "(unclassified)",
-   "bars": 208,
-   "from": "2026-02-02",
-   "to": "2026-11-27",
-   "dividendEvents": 3,
-   "splitEvents": 0,
-   "adjustmentStatus": "adjusted",
-   "source": "CANONICAL_STORE"
-  },
-  {
-   "securityId": "ref_FITBO",
-   "ticker": "FITBO",
-   "sector": "(unclassified)",
-   "bars": 117,
-   "from": "2026-06-12",
-   "to": "2026-11-27",
-   "dividendEvents": 2,
-   "splitEvents": 0,
-   "adjustmentStatus": "adjusted",
-   "source": "CANONICAL_STORE"
-  },
-  {
-   "securityId": "ref_FITBP",
-   "ticker": "FITBP",
-   "sector": "(unclassified)",
-   "bars": 117,
-   "from": "2026-06-12",
-   "to": "2026-11-27",
-   "dividendEvents": 2,
    "splitEvents": 0,
    "adjustmentStatus": "adjusted",
    "source": "CANONICAL_STORE"
@@ -63348,18 +61608,6 @@
    "sector": "(unclassified)",
    "bars": 88,
    "from": "2026-07-27",
-   "to": "2026-11-27",
-   "dividendEvents": 0,
-   "splitEvents": 0,
-   "adjustmentStatus": "adjusted",
-   "source": "CANONICAL_STORE"
-  },
-  {
-   "securityId": "ref_FTRK",
-   "ticker": "FTRK",
-   "sector": "(unclassified)",
-   "bars": 73,
-   "from": "2026-08-17",
    "to": "2026-11-27",
    "dividendEvents": 0,
    "splitEvents": 0,
@@ -63631,18 +61879,6 @@
    "source": "CANONICAL_STORE"
   },
   {
-   "securityId": "ref_GLBAV",
-   "ticker": "GLBAV",
-   "sector": "(unclassified)",
-   "bars": 202,
-   "from": "2025-07-11",
-   "to": "2026-11-27",
-   "dividendEvents": 0,
-   "splitEvents": 0,
-   "adjustmentStatus": "adjusted",
-   "source": "CANONICAL_STORE"
-  },
-  {
    "securityId": "ref_GLE",
    "ticker": "GLE",
    "sector": "(unclassified)",
@@ -63679,18 +61915,6 @@
    "source": "CANONICAL_STORE"
   },
   {
-   "securityId": "ref_GLIBR",
-   "ticker": "GLIBR",
-   "sector": "(unclassified)",
-   "bars": 249,
-   "from": "2025-11-26",
-   "to": "2026-11-27",
-   "dividendEvents": 0,
-   "splitEvents": 0,
-   "adjustmentStatus": "adjusted",
-   "source": "CANONICAL_STORE"
-  },
-  {
    "securityId": "ref_GLND",
    "ticker": "GLND",
    "sector": "(unclassified)",
@@ -63708,18 +61932,6 @@
    "sector": "(unclassified)",
    "bars": 258,
    "from": "2025-11-18",
-   "to": "2026-11-27",
-   "dividendEvents": 0,
-   "splitEvents": 0,
-   "adjustmentStatus": "adjusted",
-   "source": "CANONICAL_STORE"
-  },
-  {
-   "securityId": "ref_GLT",
-   "ticker": "GLT",
-   "sector": "(unclassified)",
-   "bars": 202,
-   "from": "2026-02-06",
    "to": "2026-11-27",
    "dividendEvents": 0,
    "splitEvents": 0,
@@ -63852,18 +62064,6 @@
    "sector": "(unclassified)",
    "bars": 545,
    "from": "2024-09-26",
-   "to": "2026-11-27",
-   "dividendEvents": 0,
-   "splitEvents": 0,
-   "adjustmentStatus": "adjusted",
-   "source": "CANONICAL_STORE"
-  },
-  {
-   "securityId": "ref_GRTS",
-   "ticker": "GRTS",
-   "sector": "(unclassified)",
-   "bars": 200,
-   "from": "2026-02-06",
    "to": "2026-11-27",
    "dividendEvents": 0,
    "splitEvents": 0,
@@ -64059,18 +62259,6 @@
    "to": "2026-11-27",
    "dividendEvents": 0,
    "splitEvents": 2,
-   "adjustmentStatus": "adjusted",
-   "source": "CANONICAL_STORE"
-  },
-  {
-   "securityId": "ref_HCHL",
-   "ticker": "HCHL",
-   "sector": "(unclassified)",
-   "bars": 361,
-   "from": "2025-06-24",
-   "to": "2026-11-27",
-   "dividendEvents": 0,
-   "splitEvents": 0,
    "adjustmentStatus": "adjusted",
    "source": "CANONICAL_STORE"
   },
@@ -64303,18 +62491,6 @@
    "source": "CANONICAL_STORE"
   },
   {
-   "securityId": "ref_HXHX",
-   "ticker": "HXHX",
-   "sector": "(unclassified)",
-   "bars": 408,
-   "from": "2025-04-15",
-   "to": "2026-11-27",
-   "dividendEvents": 0,
-   "splitEvents": 0,
-   "adjustmentStatus": "adjusted",
-   "source": "CANONICAL_STORE"
-  },
-  {
    "securityId": "ref_HYNE",
    "ticker": "HYNE",
    "sector": "(unclassified)",
@@ -64344,18 +62520,6 @@
    "sector": "(unclassified)",
    "bars": 113,
    "from": "2026-06-18",
-   "to": "2026-11-27",
-   "dividendEvents": 0,
-   "splitEvents": 0,
-   "adjustmentStatus": "adjusted",
-   "source": "CANONICAL_STORE"
-  },
-  {
-   "securityId": "ref_IACVV",
-   "ticker": "IACVV",
-   "sector": "(unclassified)",
-   "bars": 204,
-   "from": "2025-03-26",
    "to": "2026-11-27",
    "dividendEvents": 0,
    "splitEvents": 0,
@@ -64416,18 +62580,6 @@
    "sector": "(unclassified)",
    "bars": 155,
    "from": "2026-04-20",
-   "to": "2026-11-27",
-   "dividendEvents": 0,
-   "splitEvents": 0,
-   "adjustmentStatus": "adjusted",
-   "source": "CANONICAL_STORE"
-  },
-  {
-   "securityId": "ref_ILMNV",
-   "ticker": "ILMNV",
-   "sector": "(unclassified)",
-   "bars": 200,
-   "from": "2026-02-06",
    "to": "2026-11-27",
    "dividendEvents": 0,
    "splitEvents": 0,
@@ -64783,18 +62935,6 @@
    "source": "CANONICAL_STORE"
   },
   {
-   "securityId": "ref_JDZG",
-   "ticker": "JDZG",
-   "sector": "(unclassified)",
-   "bars": 637,
-   "from": "2024-05-15",
-   "to": "2026-11-27",
-   "dividendEvents": 0,
-   "splitEvents": 3,
-   "adjustmentStatus": "adjusted",
-   "source": "CANONICAL_STORE"
-  },
-  {
    "securityId": "ref_JENA",
    "ticker": "JENA",
    "sector": "(unclassified)",
@@ -64803,18 +62943,6 @@
    "to": "2026-11-27",
    "dividendEvents": 0,
    "splitEvents": 0,
-   "adjustmentStatus": "adjusted",
-   "source": "CANONICAL_STORE"
-  },
-  {
-   "securityId": "ref_JFB",
-   "ticker": "JFB",
-   "sector": "(unclassified)",
-   "bars": 436,
-   "from": "2025-03-06",
-   "to": "2026-11-27",
-   "dividendEvents": 0,
-   "splitEvents": 1,
    "adjustmentStatus": "adjusted",
    "source": "CANONICAL_STORE"
   },
@@ -65071,30 +63199,6 @@
    "source": "CANONICAL_STORE"
   },
   {
-   "securityId": "ref_KNRX",
-   "ticker": "KNRX",
-   "sector": "(unclassified)",
-   "bars": 287,
-   "from": "2025-09-29",
-   "to": "2026-11-17",
-   "dividendEvents": 0,
-   "splitEvents": 0,
-   "adjustmentStatus": "adjusted",
-   "source": "CANONICAL_STORE"
-  },
-  {
-   "securityId": "ref_KNWND",
-   "ticker": "KNWND",
-   "sector": "(unclassified)",
-   "bars": 128,
-   "from": "2026-05-28",
-   "to": "2026-11-27",
-   "dividendEvents": 0,
-   "splitEvents": 0,
-   "adjustmentStatus": "adjusted",
-   "source": "CANONICAL_STORE"
-  },
-  {
    "securityId": "ref_KOYN",
    "ticker": "KOYN",
    "sector": "(unclassified)",
@@ -65275,18 +63379,6 @@
    "source": "CANONICAL_STORE"
   },
   {
-   "securityId": "ref_LAWR",
-   "ticker": "LAWR",
-   "sector": "(unclassified)",
-   "bars": 345,
-   "from": "2025-07-17",
-   "to": "2026-11-27",
-   "dividendEvents": 0,
-   "splitEvents": 0,
-   "adjustmentStatus": "adjusted",
-   "source": "CANONICAL_STORE"
-  },
-  {
    "securityId": "ref_LB",
    "ticker": "LB",
    "sector": "(unclassified)",
@@ -65294,30 +63386,6 @@
    "from": "2024-06-28",
    "to": "2026-11-27",
    "dividendEvents": 9,
-   "splitEvents": 0,
-   "adjustmentStatus": "adjusted",
-   "source": "CANONICAL_STORE"
-  },
-  {
-   "securityId": "ref_LBDAV",
-   "ticker": "LBDAV",
-   "sector": "(unclassified)",
-   "bars": 201,
-   "from": "2025-07-14",
-   "to": "2026-11-27",
-   "dividendEvents": 0,
-   "splitEvents": 0,
-   "adjustmentStatus": "adjusted",
-   "source": "CANONICAL_STORE"
-  },
-  {
-   "securityId": "ref_LBDKV",
-   "ticker": "LBDKV",
-   "sector": "(unclassified)",
-   "bars": 201,
-   "from": "2025-07-11",
-   "to": "2026-11-27",
-   "dividendEvents": 0,
    "splitEvents": 0,
    "adjustmentStatus": "adjusted",
    "source": "CANONICAL_STORE"
@@ -65340,18 +63408,6 @@
    "sector": "(unclassified)",
    "bars": 306,
    "from": "2025-09-11",
-   "to": "2026-11-27",
-   "dividendEvents": 0,
-   "splitEvents": 0,
-   "adjustmentStatus": "adjusted",
-   "source": "CANONICAL_STORE"
-  },
-  {
-   "securityId": "ref_LC",
-   "ticker": "LC",
-   "sector": "(unclassified)",
-   "bars": 111,
-   "from": "2026-06-23",
    "to": "2026-11-27",
    "dividendEvents": 0,
    "splitEvents": 0,
@@ -65743,35 +63799,11 @@
    "source": "CANONICAL_STORE"
   },
   {
-   "securityId": "ref_MAGH",
-   "ticker": "MAGH",
-   "sector": "(unclassified)",
-   "bars": 327,
-   "from": "2025-08-12",
-   "to": "2026-11-27",
-   "dividendEvents": 0,
-   "splitEvents": 0,
-   "adjustmentStatus": "adjusted",
-   "source": "CANONICAL_STORE"
-  },
-  {
    "securityId": "ref_MAIR",
    "ticker": "MAIR",
    "sector": "(unclassified)",
    "bars": 157,
    "from": "2026-04-16",
-   "to": "2026-11-27",
-   "dividendEvents": 0,
-   "splitEvents": 0,
-   "adjustmentStatus": "adjusted",
-   "source": "CANONICAL_STORE"
-  },
-  {
-   "securityId": "ref_MAMK",
-   "ticker": "MAMK",
-   "sector": "(unclassified)",
-   "bars": 353,
-   "from": "2025-07-07",
    "to": "2026-11-27",
    "dividendEvents": 0,
    "splitEvents": 0,
@@ -65815,18 +63847,6 @@
    "source": "CANONICAL_STORE"
   },
   {
-   "securityId": "ref_MAYA",
-   "ticker": "MAYA",
-   "sector": "(unclassified)",
-   "bars": 128,
-   "from": "2026-05-28",
-   "to": "2026-11-27",
-   "dividendEvents": 0,
-   "splitEvents": 0,
-   "adjustmentStatus": "adjusted",
-   "source": "CANONICAL_STORE"
-  },
-  {
    "securityId": "ref_MAZE",
    "ticker": "MAZE",
    "sector": "(unclassified)",
@@ -65847,18 +63867,6 @@
    "to": "2026-11-27",
    "dividendEvents": 0,
    "splitEvents": 1,
-   "adjustmentStatus": "adjusted",
-   "source": "CANONICAL_STORE"
-  },
-  {
-   "securityId": "ref_MBIEL",
-   "ticker": "MBIEL",
-   "sector": "(unclassified)",
-   "bars": 202,
-   "from": "2026-02-06",
-   "to": "2026-11-27",
-   "dividendEvents": 1,
-   "splitEvents": 0,
    "adjustmentStatus": "adjusted",
    "source": "CANONICAL_STORE"
   },
@@ -65959,18 +63967,6 @@
    "source": "CANONICAL_STORE"
   },
   {
-   "securityId": "ref_MCTA",
-   "ticker": "MCTA",
-   "sector": "(unclassified)",
-   "bars": 278,
-   "from": "2025-10-21",
-   "to": "2026-11-27",
-   "dividendEvents": 0,
-   "splitEvents": 0,
-   "adjustmentStatus": "adjusted",
-   "source": "CANONICAL_STORE"
-  },
-  {
    "securityId": "ref_MDBH",
    "ticker": "MDBH",
    "sector": "(unclassified)",
@@ -66055,18 +64051,6 @@
    "source": "CANONICAL_STORE"
   },
   {
-   "securityId": "ref_MGKX",
-   "ticker": "MGKX",
-   "sector": "(unclassified)",
-   "bars": 124,
-   "from": "2026-06-03",
-   "to": "2026-11-27",
-   "dividendEvents": 0,
-   "splitEvents": 0,
-   "adjustmentStatus": "adjusted",
-   "source": "CANONICAL_STORE"
-  },
-  {
    "securityId": "ref_MGRT",
    "ticker": "MGRT",
    "sector": "(unclassified)",
@@ -66144,18 +64128,6 @@
    "sector": "(unclassified)",
    "bars": 245,
    "from": "2025-12-08",
-   "to": "2026-11-27",
-   "dividendEvents": 0,
-   "splitEvents": 0,
-   "adjustmentStatus": "adjusted",
-   "source": "CANONICAL_STORE"
-  },
-  {
-   "securityId": "ref_MIDDV",
-   "ticker": "MIDDV",
-   "sector": "(unclassified)",
-   "bars": 106,
-   "from": "2026-06-30",
    "to": "2026-11-27",
    "dividendEvents": 0,
    "splitEvents": 0,
@@ -66715,18 +64687,6 @@
    "source": "CANONICAL_STORE"
   },
   {
-   "securityId": "ref_NIVF",
-   "ticker": "NIVF",
-   "sector": "(unclassified)",
-   "bars": 667,
-   "from": "2024-04-03",
-   "to": "2026-11-27",
-   "dividendEvents": 0,
-   "splitEvents": 10,
-   "adjustmentStatus": "adjusted",
-   "source": "CANONICAL_STORE"
-  },
-  {
    "securityId": "ref_NKLR",
    "ticker": "NKLR",
    "sector": "(unclassified)",
@@ -66888,18 +64848,6 @@
    "sector": "(unclassified)",
    "bars": 326,
    "from": "2025-08-13",
-   "to": "2026-11-27",
-   "dividendEvents": 0,
-   "splitEvents": 0,
-   "adjustmentStatus": "adjusted",
-   "source": "CANONICAL_STORE"
-  },
-  {
-   "securityId": "ref_NTBL",
-   "ticker": "NTBL",
-   "sector": "(unclassified)",
-   "bars": 200,
-   "from": "2026-02-06",
    "to": "2026-11-27",
    "dividendEvents": 0,
    "splitEvents": 0,
@@ -67291,18 +65239,6 @@
    "source": "CANONICAL_STORE"
   },
   {
-   "securityId": "ref_ORIS",
-   "ticker": "ORIS",
-   "sector": "(unclassified)",
-   "bars": 530,
-   "from": "2024-10-17",
-   "to": "2026-11-27",
-   "dividendEvents": 0,
-   "splitEvents": 2,
-   "adjustmentStatus": "adjusted",
-   "source": "CANONICAL_STORE"
-  },
-  {
    "securityId": "ref_ORKT",
    "ticker": "ORKT",
    "sector": "(unclassified)",
@@ -67495,18 +65431,6 @@
    "source": "CANONICAL_STORE"
   },
   {
-   "securityId": "ref_PC",
-   "ticker": "PC",
-   "sector": "(unclassified)",
-   "bars": 546,
-   "from": "2024-09-25",
-   "to": "2026-11-27",
-   "dividendEvents": 0,
-   "splitEvents": 1,
-   "adjustmentStatus": "adjusted",
-   "source": "CANONICAL_STORE"
-  },
-  {
    "securityId": "ref_PCLA",
    "ticker": "PCLA",
    "sector": "(unclassified)",
@@ -67687,30 +65611,6 @@
    "source": "CANONICAL_STORE"
   },
   {
-   "securityId": "ref_PLT",
-   "ticker": "PLT",
-   "sector": "(unclassified)",
-   "bars": 312,
-   "from": "2025-08-19",
-   "to": "2026-11-27",
-   "dividendEvents": 21,
-   "splitEvents": 0,
-   "adjustmentStatus": "adjusted",
-   "source": "CANONICAL_STORE"
-  },
-  {
-   "securityId": "ref_PLTS",
-   "ticker": "PLTS",
-   "sector": "(unclassified)",
-   "bars": 300,
-   "from": "2025-09-19",
-   "to": "2026-11-27",
-   "dividendEvents": 0,
-   "splitEvents": 0,
-   "adjustmentStatus": "adjusted",
-   "source": "CANONICAL_STORE"
-  },
-  {
    "securityId": "ref_PLUN",
    "ticker": "PLUN",
    "sector": "(unclassified)",
@@ -67788,18 +65688,6 @@
    "sector": "(unclassified)",
    "bars": 314,
    "from": "2025-08-29",
-   "to": "2026-11-27",
-   "dividendEvents": 0,
-   "splitEvents": 0,
-   "adjustmentStatus": "adjusted",
-   "source": "CANONICAL_STORE"
-  },
-  {
-   "securityId": "ref_PMNT",
-   "ticker": "PMNT",
-   "sector": "(unclassified)",
-   "bars": 704,
-   "from": "2024-02-08",
    "to": "2026-11-27",
    "dividendEvents": 0,
    "splitEvents": 0,
@@ -68131,18 +66019,6 @@
    "source": "CANONICAL_STORE"
   },
   {
-   "securityId": "ref_QMMM",
-   "ticker": "QMMM",
-   "sector": "(unclassified)",
-   "bars": 593,
-   "from": "2024-07-19",
-   "to": "2026-11-27",
-   "dividendEvents": 0,
-   "splitEvents": 0,
-   "adjustmentStatus": "adjusted",
-   "source": "CANONICAL_STORE"
-  },
-  {
    "securityId": "ref_QNC",
    "ticker": "QNC",
    "sector": "(unclassified)",
@@ -68184,42 +66060,6 @@
    "sector": "(unclassified)",
    "bars": 142,
    "from": "2026-05-07",
-   "to": "2026-11-27",
-   "dividendEvents": 0,
-   "splitEvents": 0,
-   "adjustmentStatus": "adjusted",
-   "source": "CANONICAL_STORE"
-  },
-  {
-   "securityId": "ref_QRTEA",
-   "ticker": "QRTEA",
-   "sector": "(unclassified)",
-   "bars": 200,
-   "from": "2026-02-06",
-   "to": "2026-11-27",
-   "dividendEvents": 0,
-   "splitEvents": 0,
-   "adjustmentStatus": "adjusted",
-   "source": "CANONICAL_STORE"
-  },
-  {
-   "securityId": "ref_QRTEB",
-   "ticker": "QRTEB",
-   "sector": "(unclassified)",
-   "bars": 200,
-   "from": "2026-02-06",
-   "to": "2026-11-27",
-   "dividendEvents": 0,
-   "splitEvents": 0,
-   "adjustmentStatus": "adjusted",
-   "source": "CANONICAL_STORE"
-  },
-  {
-   "securityId": "ref_QRTEP",
-   "ticker": "QRTEP",
-   "sector": "(unclassified)",
-   "bars": 128,
-   "from": "2026-05-28",
    "to": "2026-11-27",
    "dividendEvents": 0,
    "splitEvents": 0,
@@ -68467,18 +66307,6 @@
    "source": "CANONICAL_STORE"
   },
   {
-   "securityId": "ref_REEDD",
-   "ticker": "REEDD",
-   "sector": "(unclassified)",
-   "bars": 201,
-   "from": "2026-02-06",
-   "to": "2026-11-27",
-   "dividendEvents": 0,
-   "splitEvents": 0,
-   "adjustmentStatus": "adjusted",
-   "source": "CANONICAL_STORE"
-  },
-  {
    "securityId": "ref_REF",
    "ticker": "REF",
    "sector": "(unclassified)",
@@ -68532,18 +66360,6 @@
    "sector": "(unclassified)",
    "bars": 440,
    "from": "2025-02-28",
-   "to": "2026-11-27",
-   "dividendEvents": 0,
-   "splitEvents": 0,
-   "adjustmentStatus": "adjusted",
-   "source": "CANONICAL_STORE"
-  },
-  {
-   "securityId": "ref_RHLDV",
-   "ticker": "RHLDV",
-   "sector": "(unclassified)",
-   "bars": 207,
-   "from": "2025-02-20",
    "to": "2026-11-27",
    "dividendEvents": 0,
    "splitEvents": 0,
@@ -68767,18 +66583,6 @@
    "source": "CANONICAL_STORE"
   },
   {
-   "securityId": "ref_SAFX",
-   "ticker": "SAFX",
-   "sector": "(unclassified)",
-   "bars": 478,
-   "from": "2025-01-02",
-   "to": "2026-11-27",
-   "dividendEvents": 0,
-   "splitEvents": 0,
-   "adjustmentStatus": "adjusted",
-   "source": "CANONICAL_STORE"
-  },
-  {
    "securityId": "ref_SAGT",
    "ticker": "SAGT",
    "sector": "(unclassified)",
@@ -68834,18 +66638,6 @@
    "from": "2025-11-10",
    "to": "2026-11-27",
    "dividendEvents": 11,
-   "splitEvents": 0,
-   "adjustmentStatus": "adjusted",
-   "source": "CANONICAL_STORE"
-  },
-  {
-   "securityId": "ref_SAVA",
-   "ticker": "SAVA",
-   "sector": "(unclassified)",
-   "bars": 128,
-   "from": "2026-05-28",
-   "to": "2026-11-27",
-   "dividendEvents": 0,
    "splitEvents": 0,
    "adjustmentStatus": "adjusted",
    "source": "CANONICAL_STORE"
@@ -68967,18 +66759,6 @@
    "to": "2026-11-27",
    "dividendEvents": 0,
    "splitEvents": 0,
-   "adjustmentStatus": "adjusted",
-   "source": "CANONICAL_STORE"
-  },
-  {
-   "securityId": "ref_SDST",
-   "ticker": "SDST",
-   "sector": "(unclassified)",
-   "bars": 602,
-   "from": "2024-07-08",
-   "to": "2026-11-27",
-   "dividendEvents": 0,
-   "splitEvents": 1,
    "adjustmentStatus": "adjusted",
    "source": "CANONICAL_STORE"
   },
@@ -69235,18 +67015,6 @@
    "source": "CANONICAL_STORE"
   },
   {
-   "securityId": "ref_SMZ",
-   "ticker": "SMZ",
-   "sector": "(unclassified)",
-   "bars": 180,
-   "from": "2026-02-11",
-   "to": "2026-10-28",
-   "dividendEvents": 1,
-   "splitEvents": 0,
-   "adjustmentStatus": "adjusted",
-   "source": "CANONICAL_STORE"
-  },
-  {
    "securityId": "ref_SNSC",
    "ticker": "SNSC",
    "sector": "(unclassified)",
@@ -69387,18 +67155,6 @@
    "to": "2026-11-27",
    "dividendEvents": 0,
    "splitEvents": 1,
-   "adjustmentStatus": "adjusted",
-   "source": "CANONICAL_STORE"
-  },
-  {
-   "securityId": "ref_SPI",
-   "ticker": "SPI",
-   "sector": "(unclassified)",
-   "bars": 128,
-   "from": "2026-05-28",
-   "to": "2026-11-27",
-   "dividendEvents": 0,
-   "splitEvents": 0,
    "adjustmentStatus": "adjusted",
    "source": "CANONICAL_STORE"
   },
@@ -69559,18 +67315,6 @@
    "source": "CANONICAL_STORE"
   },
   {
-   "securityId": "ref_STAF",
-   "ticker": "STAF",
-   "sector": "(unclassified)",
-   "bars": 128,
-   "from": "2026-05-28",
-   "to": "2026-11-27",
-   "dividendEvents": 0,
-   "splitEvents": 0,
-   "adjustmentStatus": "adjusted",
-   "source": "CANONICAL_STORE"
-  },
-  {
    "securityId": "ref_STDN",
    "ticker": "STDN",
    "sector": "(unclassified)",
@@ -69691,18 +67435,6 @@
    "source": "CANONICAL_STORE"
   },
   {
-   "securityId": "ref_SVAC",
-   "ticker": "SVAC",
-   "sector": "(unclassified)",
-   "bars": 293,
-   "from": "2025-09-30",
-   "to": "2026-11-27",
-   "dividendEvents": 0,
-   "splitEvents": 0,
-   "adjustmentStatus": "adjusted",
-   "source": "CANONICAL_STORE"
-  },
-  {
    "securityId": "ref_SVAQ",
    "ticker": "SVAQ",
    "sector": "(unclassified)",
@@ -69744,18 +67476,6 @@
    "sector": "(unclassified)",
    "bars": 189,
    "from": "2026-03-02",
-   "to": "2026-11-27",
-   "dividendEvents": 0,
-   "splitEvents": 0,
-   "adjustmentStatus": "adjusted",
-   "source": "CANONICAL_STORE"
-  },
-  {
-   "securityId": "ref_SVMHW",
-   "ticker": "SVMHW",
-   "sector": "(unclassified)",
-   "bars": 198,
-   "from": "2026-02-06",
    "to": "2026-11-27",
    "dividendEvents": 0,
    "splitEvents": 0,
@@ -69840,18 +67560,6 @@
    "sector": "(unclassified)",
    "bars": 703,
    "from": "2024-02-09",
-   "to": "2026-11-27",
-   "dividendEvents": 0,
-   "splitEvents": 0,
-   "adjustmentStatus": "adjusted",
-   "source": "CANONICAL_STORE"
-  },
-  {
-   "securityId": "ref_TBHC",
-   "ticker": "TBHC",
-   "sector": "(unclassified)",
-   "bars": 338,
-   "from": "2025-07-28",
    "to": "2026-11-27",
    "dividendEvents": 0,
    "splitEvents": 0,
@@ -70171,18 +67879,6 @@
    "source": "CANONICAL_STORE"
   },
   {
-   "securityId": "ref_TRAXV",
-   "ticker": "TRAXV",
-   "sector": "(unclassified)",
-   "bars": 165,
-   "from": "2026-04-06",
-   "to": "2026-11-27",
-   "dividendEvents": 0,
-   "splitEvents": 0,
-   "adjustmentStatus": "adjusted",
-   "source": "CANONICAL_STORE"
-  },
-  {
    "securityId": "ref_TREO",
    "ticker": "TREO",
    "sector": "(unclassified)",
@@ -70339,35 +68035,11 @@
    "source": "CANONICAL_STORE"
   },
   {
-   "securityId": "ref_TWOU",
-   "ticker": "TWOU",
-   "sector": "(unclassified)",
-   "bars": 200,
-   "from": "2026-02-06",
-   "to": "2026-11-27",
-   "dividendEvents": 0,
-   "splitEvents": 0,
-   "adjustmentStatus": "adjusted",
-   "source": "CANONICAL_STORE"
-  },
-  {
    "securityId": "ref_UAC",
    "ticker": "UAC",
    "sector": "(unclassified)",
    "bars": 197,
    "from": "2026-02-18",
-   "to": "2026-11-27",
-   "dividendEvents": 0,
-   "splitEvents": 0,
-   "adjustmentStatus": "adjusted",
-   "source": "CANONICAL_STORE"
-  },
-  {
-   "securityId": "ref_UCFI",
-   "ticker": "UCFI",
-   "sector": "(unclassified)",
-   "bars": 698,
-   "from": "2024-02-16",
    "to": "2026-11-27",
    "dividendEvents": 0,
    "splitEvents": 0,
@@ -70423,18 +68095,6 @@
    "source": "CANONICAL_STORE"
   },
   {
-   "securityId": "ref_UMBFP",
-   "ticker": "UMBFP",
-   "sector": "(unclassified)",
-   "bars": 310,
-   "from": "2025-02-04",
-   "to": "2026-11-27",
-   "dividendEvents": 2,
-   "splitEvents": 0,
-   "adjustmentStatus": "adjusted",
-   "source": "CANONICAL_STORE"
-  },
-  {
    "securityId": "ref_UPB",
    "ticker": "UPB",
    "sector": "(unclassified)",
@@ -70467,30 +68127,6 @@
    "to": "2026-11-27",
    "dividendEvents": 0,
    "splitEvents": 1,
-   "adjustmentStatus": "adjusted",
-   "source": "CANONICAL_STORE"
-  },
-  {
-   "securityId": "ref_VBIV",
-   "ticker": "VBIV",
-   "sector": "(unclassified)",
-   "bars": 201,
-   "from": "2026-02-06",
-   "to": "2026-11-27",
-   "dividendEvents": 0,
-   "splitEvents": 0,
-   "adjustmentStatus": "adjusted",
-   "source": "CANONICAL_STORE"
-  },
-  {
-   "securityId": "ref_VBX",
-   "ticker": "VBX",
-   "sector": "(unclassified)",
-   "bars": 124,
-   "from": "2026-06-03",
-   "to": "2026-11-27",
-   "dividendEvents": 0,
-   "splitEvents": 0,
    "adjustmentStatus": "adjusted",
    "source": "CANONICAL_STORE"
   },
@@ -70663,18 +68299,6 @@
    "source": "CANONICAL_STORE"
   },
   {
-   "securityId": "ref_VOOX",
-   "ticker": "VOOX",
-   "sector": "(unclassified)",
-   "bars": 124,
-   "from": "2026-06-03",
-   "to": "2026-11-27",
-   "dividendEvents": 0,
-   "splitEvents": 0,
-   "adjustmentStatus": "adjusted",
-   "source": "CANONICAL_STORE"
-  },
-  {
    "securityId": "ref_VOYG",
    "ticker": "VOYG",
    "sector": "(unclassified)",
@@ -70731,18 +68355,6 @@
    "to": "2026-11-27",
    "dividendEvents": 0,
    "splitEvents": 0,
-   "adjustmentStatus": "adjusted",
-   "source": "CANONICAL_STORE"
-  },
-  {
-   "securityId": "ref_VWAV",
-   "ticker": "VWAV",
-   "sector": "(unclassified)",
-   "bars": 347,
-   "from": "2025-07-15",
-   "to": "2026-11-27",
-   "dividendEvents": 0,
-   "splitEvents": 1,
    "adjustmentStatus": "adjusted",
    "source": "CANONICAL_STORE"
   },
@@ -70815,18 +68427,6 @@
    "to": "2026-11-27",
    "dividendEvents": 0,
    "splitEvents": 3,
-   "adjustmentStatus": "adjusted",
-   "source": "CANONICAL_STORE"
-  },
-  {
-   "securityId": "ref_WDCVV",
-   "ticker": "WDCVV",
-   "sector": "(unclassified)",
-   "bars": 207,
-   "from": "2025-02-13",
-   "to": "2026-11-27",
-   "dividendEvents": 0,
-   "splitEvents": 0,
    "adjustmentStatus": "adjusted",
    "source": "CANONICAL_STORE"
   },
@@ -71047,18 +68647,6 @@
    "source": "CANONICAL_STORE"
   },
   {
-   "securityId": "ref_WTMA",
-   "ticker": "WTMA",
-   "sector": "(unclassified)",
-   "bars": 128,
-   "from": "2026-05-28",
-   "to": "2026-11-27",
-   "dividendEvents": 0,
-   "splitEvents": 0,
-   "adjustmentStatus": "adjusted",
-   "source": "CANONICAL_STORE"
-  },
-  {
    "securityId": "ref_WXM",
    "ticker": "WXM",
    "sector": "(unclassified)",
@@ -71256,30 +68844,6 @@
    "sector": "(unclassified)",
    "bars": 59,
    "from": "2026-09-04",
-   "to": "2026-11-27",
-   "dividendEvents": 0,
-   "splitEvents": 0,
-   "adjustmentStatus": "adjusted",
-   "source": "CANONICAL_STORE"
-  },
-  {
-   "securityId": "ref_XVO",
-   "ticker": "XVO",
-   "sector": "(unclassified)",
-   "bars": 124,
-   "from": "2026-06-03",
-   "to": "2026-11-27",
-   "dividendEvents": 0,
-   "splitEvents": 0,
-   "adjustmentStatus": "adjusted",
-   "source": "CANONICAL_STORE"
-  },
-  {
-   "securityId": "ref_XVUG",
-   "ticker": "XVUG",
-   "sector": "(unclassified)",
-   "bars": 124,
-   "from": "2026-06-03",
    "to": "2026-11-27",
    "dividendEvents": 0,
    "splitEvents": 0,
