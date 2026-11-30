@@ -1,7 +1,7 @@
 {
   "version": "company-master-1.0.0",
   "masterId": "VU_COMPANY_MASTER",
-  "generatedAt": "2026-11-30T11:56:55.554Z",
+  "generatedAt": "2026-11-30T21:17:58.982Z",
   "asOf": "2026-11-30",
   "provider": "tiingo",
   "source": {
@@ -11,7 +11,7 @@
     "complete": false,
     "incompleteReason": "Das vollstaendige Anbieterverzeichnis liegt in der Arbeitsablage (.market-cache) und wird nicht mit dem Repository ausgeliefert. Ohne Anbieterzugang laesst es sich nicht neu ziehen. Aufgenommen ist deshalb der bereits ausgelieferte Auszug - ein echter Auszug derselben Quelle, aber nicht das Ganze. Mit gesetztem TIINGO_API_KEY holt scripts/market/build-market-universe.mjs das Verzeichnis, und derselbe Lauf hier nimmt dann alles auf.",
     "providerSource": {
-      "rows": 109386,
+      "rows": 109430,
       "note": "Zeilenzahl des Anbieterverzeichnisses, aus dem diese Auszuege stammen."
     },
     "providerRowsSeen": 7842,
@@ -24,7 +24,7 @@
       {
         "file": "quant/data/market/scale/universe-ELIGIBLE_US_EQUITY.json",
         "gate": "ELIGIBLE_US_EQUITY",
-        "securities": 5998
+        "securities": 5795
       },
       {
         "file": "quant/data/market/scale/universe-FULL_UNIVERSE.json",
@@ -2697,13 +2697,13 @@
   },
   "run": {
     "source": "github-actions",
-    "runId": "46405154504",
-    "commit": "9e25be7706e0998df11f7f53fbd5c2ba3a249edf",
-    "normalizeMs": 118,
-    "syncMs": 122,
-    "shardsWritten": 0,
-    "shardsUnchanged": 646,
-    "publishedBytes": 10149334
+    "runId": "46515114936",
+    "commit": "67f2ab8cc8f8aa7df3e3317efec78b1b6deac04d",
+    "normalizeMs": 87,
+    "syncMs": 99,
+    "shardsWritten": 141,
+    "shardsUnchanged": 505,
+    "publishedBytes": 10147398
   },
   "identifiers": {
     "cikMap": {
@@ -2775,7 +2775,7 @@
       "inactive": 15,
       "noFirstTradeDate": 0,
       "symbolWithWhitespace": [],
-      "classificationDisagreement": 1598,
+      "classificationDisagreement": 1599,
       "classificationDisagreementByClass": {
         "RIGHT->COMMON_STOCK": 129,
         "UNIT->COMMON_STOCK": 290,
@@ -2784,7 +2784,7 @@
         "TRUST->COMMON_STOCK": 84,
         "PREFERRED->COMMON_STOCK": 143,
         "EQUITY_COMMON->ADR": 2,
-        "DEBT->COMMON_STOCK": 153,
+        "DEBT->COMMON_STOCK": 154,
         "WARRANT->ADR": 1,
         "ETN->COMMON_STOCK": 35,
         "TEST_SECURITY->COMMON_STOCK": 44,
