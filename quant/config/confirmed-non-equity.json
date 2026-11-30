@@ -60,6 +60,13 @@
    "instrumentType": "DEBT",
    "evidence": "Boersenverzeichnis (otherlisted): \"Structured Products Corp 8.205% CorTS 8.205% Corporate Backed Trust Securities (CorTS)\" - festverzinsliche, anleihebesicherte Trustpapiere. R2-Reihe: 100 Kuponspruenge.",
    "approval": "docs/data/security-master/eligibility-exclusion-2026-11-22-debt.json"
+  },
+  {
+   "securityId": "ref_ATLCL",
+   "ticker": "ATLCL",
+   "instrumentType": "DEBT",
+   "evidence": "SEC Form 25-NSE 0001354457-26-001117 vom 27.11.2026 (Nasdaq, Emittent Atlanticus Holdings Corp, CIK 0001464343): Streichung der \"6.125% Senior Notes due 2026\" (ATLCL) von der Notierung. Bis 28.11.2026 im Stamm belegt als DEBT ueber das Boersenverzeichnis (evidence_source SECURITY_MASTER_REJUDGED+EXCHANGE_DIRECTORY); am 30.11. fuehrte das Verzeichnis die Zeile nicht mehr, der Titel rutschte als EQUITY_COMMON ins Produkt (Lauf 46404233902).",
+   "approval": "Steuerung 19.11.2026 (Register-Regel: belegtes Nicht-Aktien-Papier bleibt EXCLUDED, wenn das Verzeichnis die Zeile nicht mehr fuehrt); Quant 30.11.2026"
   }
  ]
 }

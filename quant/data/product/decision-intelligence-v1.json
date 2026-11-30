@@ -1,13 +1,13 @@
 {
  "schemaVersion": "decision-intelligence-1.0.0",
- "generatedAt": "2026-11-28T08:31:29.689Z",
+ "generatedAt": "2026-11-30T11:52:25.652Z",
  "asOf": "2026-11-27",
  "measures": {
-  "RADAR_EVENTS_TOTAL": 744,
+  "RADAR_EVENTS_TOTAL": 749,
   "RADAR_EVENTS_BY_TYPE": {
    "SETUP_CONFIRMED": 1,
    "SETUP_NEW": 78,
-   "STRATEGY_MATCH_NEW": 28,
+   "STRATEGY_MATCH_NEW": 31,
    "NEW_52W_HIGH": 117,
    "MOMENTUM_IMPROVED": 142,
    "TREND_UP": 117,
@@ -16,7 +16,7 @@
    "RISK_RISING": 2,
    "SETUP_WEAKENED": 46,
    "SETUP_INVALIDATED": 0,
-   "STRATEGY_MATCH_LOST": 18,
+   "STRATEGY_MATCH_LOST": 20,
    "MOMENTUM_DETERIORATED": 41,
    "TREND_DOWN": 18,
    "EVIDENCE_CHANGED": 0
@@ -27,32 +27,32 @@
   "BACKTEST_ELIGIBLE_RULES": 97,
   "BACKTEST_WITHHELD_RULES": 83,
   "HISTORICAL_REPLAY_COVERAGE": {
-   "universe": 5451,
-   "covered": 5128,
-   "available": 4174,
+   "universe": 5452,
+   "covered": 5134,
+   "available": 4288,
    "sufficient": {
-    "m1": 1990,
-    "m3": 1927,
-    "m6": 1859,
-    "m12": 1781
+    "m1": 2102,
+    "m3": 2044,
+    "m6": 1979,
+    "m12": 1898
    },
    "broad": {
-    "m6": 669
+    "m6": 795
    },
    "reasons": {
-    "NOT_COVERED": 323,
-    "NO_PRICE_CONDITION_TODAY": 856,
-    "NO_COMPARABLE_CASE": 98
+    "NOT_COVERED": 318,
+    "NO_PRICE_CONDITION_TODAY": 794,
+    "NO_COMPARABLE_CASE": 52
    }
   },
   "WATCHLIST_TRACKABLE_TITLES": 5407,
-  "ALERT_READY_EVENTS": 744
+  "ALERT_READY_EVENTS": 749
  },
  "criteria": [
   {
    "question": "welche Aktien heute interessant werden",
    "pass": true,
-   "measured": "648 Karten aus 744 Ereignissen"
+   "measured": "652 Karten aus 749 Ereignissen"
   },
   {
    "question": "warum",
@@ -77,7 +77,7 @@
   {
    "question": "was historisch bei derselben Lage geschah",
    "pass": true,
-   "measured": "1859 Titel mit ≥ 10 abgeschlossenen 6-Monats-Fällen"
+   "measured": "1979 Titel mit ≥ 10 abgeschlossenen 6-Monats-Fällen"
   },
   {
    "question": "wie belastbar diese Evidenz ist",
@@ -128,11 +128,7 @@
     "direction": "BEARISH"
    },
    "replay": {
-    "episodes": 23,
-    "horizon": "m6",
-    "evidence": "THIN",
-    "positiveShare": 0.6086956521739131,
-    "medianReturn": 0.3465703971119132
+    "reason": "NO_PRICE_CONDITION_TODAY"
    },
    "factors": 6
   },
@@ -397,11 +393,11 @@
     "direction": "BULLISH"
    },
    "replay": {
-    "episodes": 9,
-    "horizon": null,
-    "evidence": "WITHHELD",
-    "positiveShare": null,
-    "medianReturn": null
+    "episodes": 13,
+    "horizon": "m6",
+    "evidence": "THIN",
+    "positiveShare": 0.8181818181818182,
+    "medianReturn": 0.2950068712780578
    },
    "factors": 5
   },
