@@ -5,7 +5,7 @@ import tempfile
 from pathlib import Path
 from unittest.mock import patch
 sys.path.insert(0,str(Path(__file__).resolve().parents[2]))
-from company_intelligence.source_registry_audit import failure_class, issuer_market_cap_bucket, issuer_region
+from company_intelligence.source_registry_audit import failure_class, issuer_market_cap_bucket, issuer_region, issuer_coverage
 from company_intelligence.store import Store
 from test_engine import company
 
@@ -38,6 +38,34 @@ class SourceRegistryAuditTests(unittest.TestCase):
        c['listings'].append(dict(c['listings'][0],symbol='AAPL.B'))
        self.assertEqual(issuer_market_cap_bucket(c,s,'2026-10-13T00:00:00Z'),'MULTI_LISTING_OR_NONCOMMON')
      finally:s.close()
+
+ def test_issuer_coverage_counts_blocked_issuers_with_and_without_other_current_sources(self):
+    # Steuerung 30.11.2026: wie viele Emittenten mit blockierter Quelle sind ueber andere Quellen oder die SEC-Spur abgedeckt?
+    rows={'A':{'allowed':3,'blocked':1,'current':2},   # blockiert, aber andere aktuelle Quellen
+          'B':{'allowed':2,'blocked':2,'current':0},   # alles blockiert, SEC-Spur hat kuerzlich geprueft
+          'C':{'allowed':1,'blocked':1,'current':0},   # alles blockiert, SEC-Pruefung zu alt
+          'D':{'allowed':2,'blocked':0,'current':1},   # nicht betroffen
+          'E':{'allowed':1,'blocked':1,'current':0}}   # alles blockiert, keine CIK
+    cov=issuer_coverage(rows,{'A':True,'B':True,'C':True,'D':True,'E':False},
+        {'B':'2026-11-29T10:00:00Z','C':'2026-11-10T10:00:00Z','A':'2026-11-29T10:00:00Z'},'2026-11-30T05:00:00Z')
+    self.assertEqual(cov['issuersWithAllowedSources'],5)
+    self.assertEqual(cov['issuersWithBlockedSource'],4)
+    self.assertEqual(cov['blockedIssuersWithOtherCurrentSource'],1)
+    self.assertEqual(cov['blockedIssuersAllSourcesBlocked'],3)
+    self.assertEqual(cov['blockedIssuersWithoutCurrentSource'],3)
+    self.assertEqual(cov['withoutCurrentSourceWithCik'],2)
+    self.assertEqual(cov['withoutCurrentSourceCoveredBySecLane'],1)
+    self.assertEqual(cov['withoutAnyCurrentCoverage'],2)
+    # nur Zahlen und eine Basis-Beschreibung, keine Emittentenkennungen
+    self.assertTrue(all(isinstance(v,(int,str)) for v in cov.values()))
+    self.assertNotIn('"A"',json.dumps(cov))
+    empty=issuer_coverage({},{},{},'2026-11-30T05:00:00Z')
+    self.assertEqual(empty['issuersWithBlockedSource'],0);self.assertEqual(empty['withoutAnyCurrentCoverage'],0)
+
+ def test_audit_report_carries_the_issuer_coverage(self):
+    text=(Path(__file__).resolve().parents[1]/'source_registry_audit.py').read_text(encoding='utf-8')
+    self.assertIn("'issuerCoverage':coverage",text)
+    self.assertIn("universeSecCheck:",text)
 
  def test_region_uses_sec_business_country_then_honest_listing_fallback(self):
     with tempfile.TemporaryDirectory() as tmp:

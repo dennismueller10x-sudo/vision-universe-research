@@ -22,11 +22,20 @@ export function isAuditTakt({zeitplan,startedAt,verification=false}={}){
 }
 
 /* audit: Ausgabe von source_registry_audit.py. Rein; null, wenn die Zahl fehlt. */
+export const COVERAGE_KEYS=['issuersWithAllowedSources','issuersWithBlockedSource','blockedIssuersWithOtherCurrentSource','blockedIssuersAllSourcesBlocked',
+ 'blockedIssuersWithoutCurrentSource','withoutCurrentSourceWithCik','withoutCurrentSourceCoveredBySecLane','withoutAnyCurrentCoverage'];
+/* Abdeckung der Emittenten mit blockierter Quelle (Steuerung 30.11.2026): nur diese Zahlen, nichts anderes aus dem Audit. */
+export function pickCoverage(c){
+ if(!c||!COVERAGE_KEYS.every(k=>Number.isFinite(c[k])))return null;
+ return Object.fromEntries([...COVERAGE_KEYS.map(k=>[k,c[k]]),['basis',typeof c.basis==='string'?c.basis.slice(0,160):null]]);
+}
 export function buildBlocked(audit,now=new Date()){
  const b=audit?.blockedByOperator;
  if(!b||!Number.isFinite(b.sources)||!Number.isFinite(b.activeApprovedSources)||!(b.activeApprovedSources>0))return null;
- return {schema:1,asOf:now.toISOString(),sources:b.sources,activeApprovedSources:b.activeApprovedSources,
+ const out={schema:1,asOf:now.toISOString(),sources:b.sources,activeApprovedSources:b.activeApprovedSources,
   share:Math.round(b.sources/b.activeApprovedSources*10000)/10000,basis:b.basis||'ROBOTS_TXT_HTTP_403_OR_401'};
+ const cov=pickCoverage(audit.issuerCoverage);if(cov)out.issuerCoverage=cov;
+ return out;
 }
 /* Gueltig: Schema 1, Zahlen, nicht aelter als BLOCKED_MAX_AGE_HOURS, nicht aus der Zukunft. */
 export function validBlocked(v,now=Date.now()){
