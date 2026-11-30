@@ -282,14 +282,20 @@ class SECProvider:
         )
 
     def iter_raw_facts(self, company_facts, availability=None, taxonomies=None,
-                       forms=PERIODIC_FORMS):
+                       forms=PERIODIC_FORMS, cik=None):
         """Flatten a companyfacts payload into immutable RawFact records.
 
         `availability` maps accession -> ISO datetime the filing became public
         (from get_filing_metadata). When an accession is unknown there, the
         filing date is used and the PIT layer falls back to date granularity.
         """
-        cik = normalize_cik(company_facts.get("cik"))
+        # Die SEC liefert companyfacts vereinzelt ohne Feld "cik" (30.11.2026, CIK 0001790169: Tageslauf rot).
+        # Dann gilt die angefragte CIK des Aufrufers; ohne beide bleibt der Fehler.
+        payload_cik = company_facts.get("cik")
+        if payload_cik is None and cik is not None:
+            LOGGER.warning("cik=%s companyfacts ohne Feld cik: angefragte CIK verwendet", normalize_cik(cik))
+            payload_cik = cik
+        cik = normalize_cik(payload_cik)
         retrieved_at = company_facts.get("_retrieved_at") or _utcnow_iso()
         availability = availability or {}
         for taxonomy, concepts in (company_facts.get("facts") or {}).items():

@@ -118,7 +118,7 @@ class IngestionPipeline:
 
         availability = build_availability_map(filing_metadata)
         raw_facts = list(self.provider.iter_raw_facts(
-            company_facts, availability=availability, forms=PERIODIC_FORMS))
+            company_facts, availability=availability, forms=PERIODIC_FORMS, cik=cik))
 
         calendar = FiscalCalendar.from_raw_facts(
             cik, raw_facts, fiscal_year_end_hint=profile.fiscal_year_end)
