@@ -67,3 +67,16 @@ test("PG-6 · ci.yml: jeder Pfad der Pruefungen in ci-checks.json steht auch im 
     assert.ok(hits.every((f) => res.some((r) => r.test(f))), name + ": " + g + " fehlt im pull_request-Filter von ci.yml");
   }
 });
+
+test("PG-7 · Workflow-Dateien, die ein Produkttest liest, zaehlen als Lesebezug (#2543: PCK-6 las pages-release.yml, quant-ci.yml loeste nicht aus)", () => {
+  const tracked = new Set([".github/workflows/pages-release.yml", ".github/workflows/x.yml", "quant/tests/a.test.mjs"]);
+  const text = [
+    'const wf = readFileSync(join(ROOT, ".github/workflows/pages-release.yml"), "utf8");',
+    "const b = '.github/workflows/nicht-eingecheckt.yml';",
+    "const c = 'docs/.github/workflows/x.yml';",
+  ].join("\n");
+  assert.deepEqual([...referencesOf(ROOT, "quant/tests/a.test.mjs", tracked, text)], [".github/workflows/pages-release.yml"]);
+  // und die echte Lage: quant liest pages-release.yml und hat es in reads, die CI reagiert darauf
+  assert.ok(REG.products.quant.reads.includes(".github/workflows/pages-release.yml"));
+  assert.deepEqual(filterGaps(ROOT, "quant", REG.products.quant), []);
+});

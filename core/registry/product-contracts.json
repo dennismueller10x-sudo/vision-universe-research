@@ -5,6 +5,12 @@
     "supertrader": {
       "paths": ["supertrader/**", "products/supertrader/**", "scripts/supertrader/**"],
       "reads": [
+        ".github/workflows/supertrader-paper-2027.yml",
+        ".github/workflows/supertrader-sf8-candidates.yml",
+        ".github/workflows/supertrader-signals.yml",
+        ".github/workflows/supertrader-st-hist-top5.yml",
+        ".github/workflows/supertrader-st9-v13-study.yml",
+        ".github/workflows/supertrader-validation.yml",
         "assets/*",
         "core/*",
         "core/registry/domains.json",
@@ -91,6 +97,13 @@
     "companyIntelligence": {
       "paths": ["company-intelligence/**", "scripts/company_intelligence/**", "core/registry/schedule.json", "scripts/market/storage/s3-driver.mjs"],
       "reads": [
+        ".github/workflows/company-intelligence-health.yml",
+        ".github/workflows/company-intelligence-profile-source.yml",
+        ".github/workflows/company-intelligence-refreeze-auto.yml",
+        ".github/workflows/company-intelligence-refresh-watchdog.yml",
+        ".github/workflows/company-intelligence-refresh.yml",
+        ".github/workflows/company-intelligence.yml",
+        ".github/workflows/monitor.yml",
         "core/chart-history.js",
         "core/registry/data-branch.json",
         "core/ticker-succession.js",
@@ -125,6 +138,21 @@
     "quant": {
       "paths": ["quant/**", "products/quant/**", "scripts/quant/**", "scripts/market/**", "scripts/technical/**"],
       "reads": [
+        ".github/workflows/freshness-monitor.yml",
+        ".github/workflows/intraday-pacemaker.yml",
+        ".github/workflows/intraday-snapshots.yml",
+        ".github/workflows/long-series.yml",
+        ".github/workflows/market-data-refresh.yml",
+        ".github/workflows/multi-asset-data.yml",
+        ".github/workflows/pages-release.yml",
+        ".github/workflows/pipeline-daily.yml",
+        ".github/workflows/product-intelligence-materialization.yml",
+        ".github/workflows/quant-ci.yml",
+        ".github/workflows/quant-produktionscheck.yml",
+        ".github/workflows/research.yml",
+        ".github/workflows/sec-consumer-fundamentals.yml",
+        ".github/workflows/security-master-eligibility.yml",
+        ".github/workflows/security-master-weekly.yml",
         "api/*",
         "app/capacitor.config.json",
         "app/package.json",
