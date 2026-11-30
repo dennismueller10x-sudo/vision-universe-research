@@ -10,7 +10,7 @@
     "blockMaxMs": 20700000,
     "branch": "main"
   },
-  "updatedAt": "2026-11-30T17:00:01.115Z",
+  "updatedAt": "2026-11-30T17:04:08.377Z",
   "cycles": [
     {
       "cycle": 1,
@@ -748,10 +748,10 @@
       "written": 1297,
       "requests": 1438,
       "notPublishable": 68,
-      "addAt": "2026-11-30T16:55:54.429Z",
-      "commitAt": "2026-11-30T16:55:54.744Z",
-      "pushAt": "2026-11-30T16:55:57.661Z",
-      "sha": "f4d2f3f8a8",
+      "addAt": "2026-11-30T17:00:01.116Z",
+      "commitAt": "2026-11-30T17:00:01.430Z",
+      "pushAt": "2026-11-30T17:00:04.551Z",
+      "sha": "7ceaf9483c",
       "changed": true,
       "ok": true,
       "reason": null,
@@ -787,11 +787,50 @@
           "fetchEndAt": "2026-11-30T17:00:01.115Z",
           "ok": true,
           "written": 425,
-          "requests": 479
+          "requests": 479,
+          "sha": "7ceaf9483c",
+          "pushAt": "2026-11-30T17:00:04.551Z",
+          "changed": true
         }
       ],
       "snapshotAt": "2026-11-30T17:00:01.097Z",
-      "pushed": true
+      "pushed": true,
+      "watchdog": {
+        "verdict": "PASS",
+        "codes": []
+      }
+    },
+    {
+      "cycle": 13,
+      "runId": "46424002637",
+      "triggerAt": "2026-11-30T17:00:05.027Z",
+      "marketStateAtTrigger": "OPEN",
+      "localTimeAtTrigger": "12:00:05",
+      "fetchStartAt": "2026-11-30T17:00:05.028Z",
+      "fetchEndAt": "2026-11-30T17:04:08.376Z",
+      "session": "2026-11-30",
+      "written": 440,
+      "requests": 480,
+      "notPublishable": 19,
+      "addAt": null,
+      "commitAt": null,
+      "pushAt": null,
+      "sha": null,
+      "changed": false,
+      "ok": true,
+      "reason": null,
+      "parts": [
+        {
+          "part": 1,
+          "of": 3,
+          "fetchStartAt": "2026-11-30T17:00:05.028Z",
+          "fetchEndAt": "2026-11-30T17:04:08.376Z",
+          "ok": true,
+          "written": 440,
+          "requests": 480
+        }
+      ],
+      "snapshotAt": "2026-11-30T17:04:08.367Z"
     }
   ]
 }
