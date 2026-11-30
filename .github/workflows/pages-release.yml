@@ -613,6 +613,10 @@ jobs:
         run: |
           set -euo pipefail
           test -n "$BASE_AT"
+          # 30.11.2026: Boersenfenster (Mo-Fr 13:30-21:30 UTC, wie imFenster() im Schnellweg-Klassifizierer) fuer profile-source und dessen Marker
+          FENSTER=$(node -e 'import("./scripts/ci/intraday-fastpath.mjs").then(m=>process.stdout.write(m.imFenster()?"ja":"nein"))')
+          [ "$FENSTER" = ja ] || [ "$FENSTER" = nein ]
+          echo "Boersenfenster: $FENSTER"
           hits=0
           for wf in company-intelligence-profile-source company-intelligence-profile-catalogue company-intelligence-refreeze-auto company-intelligence-refresh company-intelligence-universe-release pages-release-marker; do
             # Der Dauerlauf company-intelligence-refresh (alle 4 h, ~75 min inkl. Live-Pruefung) zaehlt nur noch, wenn er NACH dem
@@ -627,10 +631,21 @@ jobs:
               # Repository. Er veroeffentlicht erst am Ende und meldet keinen Marker: zaehlt deshalb nur, wenn er FERTIG ist und nach
               # dem Basis-Paket endete (egal wie): dann folgt genau ein Voll-Release, der die Generation ausliefert.
               filter="[.workflow_runs[] | select(.status == \"completed\" and .updated_at > \"$BASE_AT\")] | length"
+            elif [ "$wf" = pages-release-marker ]; then
+              # 30.11.2026: der Marker von profile-source ("Pages-Release-Marker (profile-source)") loest im Fenster keinen Voll-Release aus;
+              # er steht als andere Datei im Diff und wartet auf das Sammelrelease 21:30 (scripts/ci/profile-source-zaehlt.mjs).
+              filter="[.workflow_runs[] | select((\"$FENSTER\" != \"ja\" or ((.display_title // \"\") | test(\"profile-source\") | not)) and (.status != \"completed\" or .updated_at > \"$BASE_AT\"))] | length"
             else
               filter="[.workflow_runs[] | select(.status != \"completed\" or .updated_at > \"$BASE_AT\")] | length"
             fi
-            n=$(gh api "repos/$REPO/actions/workflows/$wf.yml/runs?per_page=10" --jq "$filter")
+            if [ "$wf" = company-intelligence-profile-source ]; then
+              # Im Fenster zaehlt nur ein erfolgreicher Lauf ohne eigenen Marker (Fehlschlag: nichts auszuliefern, fail-closed).
+              gh api "repos/$REPO/actions/workflows/$wf.yml/runs?per_page=10" > "$RUNNER_TEMP/ps-runs.json"
+              gh api "repos/$REPO/actions/workflows/pages-release-marker.yml/runs?per_page=10" > "$RUNNER_TEMP/ps-marker.json"
+              n=$(node scripts/ci/profile-source-zaehlt.mjs --runs="$RUNNER_TEMP/ps-runs.json" --marker="$RUNNER_TEMP/ps-marker.json" --base="$BASE_AT" --fenster="$FENSTER")
+            else
+              n=$(gh api "repos/$REPO/actions/workflows/$wf.yml/runs?per_page=10" --jq "$filter")
+            fi
             echo "$wf: $n"; hits=$((hits + n))
           done
           if [ "$hits" -eq 0 ]; then echo "frei=true" >> "$GITHUB_OUTPUT"; else echo "::notice::Veroeffentlicher seit dem Basis-Paket aktiv ($hits Laeufe): Voll-Release."; fi
