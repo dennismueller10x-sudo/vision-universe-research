@@ -76,9 +76,10 @@ test("PCK-6 · Pages-Deploy wartet und versucht es einmal erneut, wenn ein ander
     const i = wf.indexOf("\n  " + job + ":\n");
     assert.ok(i > 0, job);
     const block = wf.slice(i, wf.indexOf("\n  # ===", i + 10) > 0 ? i + 3000 : i + 3000);
-    assert.match(block, /id: deployment\n\s+uses: actions\/deploy-pages@v4\n\s+continue-on-error: true/, job + ": erster Versuch muss continue-on-error sein");
-    assert.match(block, /steps\.deployment\.outcome == 'failure'\n\s+run: sleep 120/, job + ": Wartezeit fehlt");
-    assert.match(block, /id: deployment2\n\s+if: steps\.deployment\.outcome == 'failure'\n\s+uses: actions\/deploy-pages@v4/, job + ": zweiter Versuch fehlt");
+    /* deploy-schnell hat seit 30.11.2026 eine eigene Frist (with: timeout) und einen zweiten Versuch nur nach schnellem Scheitern (Schritt dauer), Test PW-4 */
+    assert.match(block, /id: deployment\n\s+uses: actions\/deploy-pages@v4\n(\s+with:\n\s+timeout: \d+\n)?\s+continue-on-error: true/, job + ": erster Versuch muss continue-on-error sein");
+    assert.match(block, /(steps\.deployment\.outcome == 'failure'|steps\.dauer\.outputs\.retry == 'true')\n\s+run: sleep 120/, job + ": Wartezeit fehlt");
+    assert.match(block, /id: deployment2\n\s+if: (steps\.deployment\.outcome == 'failure'|steps\.dauer\.outputs\.retry == 'true')\n\s+uses: actions\/deploy-pages@v4/, job + ": zweiter Versuch fehlt");
     assert.match(block, /url: \$\{\{ steps\.deployment2\.outputs\.page_url \|\| steps\.deployment\.outputs\.page_url \}\}/, job + ": URL aus beiden Versuchen");
   }
 });

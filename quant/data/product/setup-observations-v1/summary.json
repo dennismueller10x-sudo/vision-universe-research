@@ -3,7 +3,7 @@
  "engineVersion": "vu-setup-1.0.0",
  "mappingVersion": "setup-mapping-1.0.0",
  "methodologyVersion": "setup-state-v1.0.0",
- "generatedAt": "2026-11-30T11:31:36.000Z",
+ "generatedAt": "2026-11-30T22:01:19.000Z",
  "asOf": "2026-11-27",
  "approval": {
   "state": "APPROVED",
@@ -323,13 +323,13 @@
    "predicateHash": null
   }
  ],
- "universe": 5452,
- "observed": 5452,
+ "universe": 5338,
+ "observed": 5338,
  "unavailable": 0,
  "stateCounts": {
-  "NO_SETUP": 4469,
-  "WATCH": 467,
-  "SETUP_FORMING": 510,
+  "NO_SETUP": 4383,
+  "WATCH": 440,
+  "SETUP_FORMING": 509,
   "CONFIRMED": 6,
   "ACTIVE": 0,
   "RISK_RISING": 0,
@@ -337,10 +337,10 @@
   "EXIT": 0
  },
  "ruleCounts": {
-  "setup.forming.complete-setup-awaiting-trigger": 510,
-  "setup.none.fallback": 4469,
-  "setup.watch.bullish-trend": 331,
-  "setup.watch.confirmed-structure-near-high": 136,
+  "setup.forming.complete-setup-awaiting-trigger": 509,
+  "setup.none.fallback": 4383,
+  "setup.watch.confirmed-structure-near-high": 129,
+  "setup.watch.bullish-trend": 311,
   "setup.confirmed.structure-trend-volume": 6
  },
  "pathTier": {
@@ -409,7 +409,7 @@
  "inputs": {
   "technical": {
    "artifact": "technical-product-artifact-1.0.0",
-   "instruments": 5452
+   "instruments": 5338
   }
  },
  "shards": [
@@ -957,7 +957,6 @@
   "VT",
   "VU",
   "VV",
-  "VW",
   "VY",
   "VZ",
   "V_",
@@ -1041,48 +1040,44 @@
   "ZV",
   "ZW",
   "ZY",
-  "ZZ",
   "Z_"
  ],
- "observationDrift": null,
+ "observationDrift": {
+  "asOf": "2026-11-27",
+  "publishedHash": "1b35d3cd9e8ba0fe636f101a4a8ec5c6",
+  "recomputedHash": "8b1cd17225ada174ed44ad954fef6dd8",
+  "rowsPublished": 5407,
+  "rowsToday": 5304,
+  "rowsAdded": 0,
+  "rowsChanged": 103,
+  "addedOnly": false,
+  "columnsDiffer": false,
+  "note": "Die veroeffentlichte Beobachtung bleibt unveraendert. Sie wurde an diesem Stichtag veroeffentlicht und wird nicht durch eine heutige Neuberechnung ersetzt - auch nicht durch eine, die nur Zeilen hinzufuegen wuerde."
+ },
  "staleBundles": {
-  "count": 45,
+  "count": 34,
   "cutoff": "2026-11-27",
   "rule": "Bundles mit dataCutoff vor dem Stichtag gehen nicht in die Beobachtung dieses Stichtags ein.",
   "byDataCutoff": {
-   "2026-11-24": 3,
-   "2026-10-09": 1,
    "2026-11-13": 2,
    "2026-11-20": 4,
    "2026-11-04": 1,
    "2026-11-17": 2,
    "2026-11-25": 8,
    "2026-09-18": 1,
-   "2026-10-29": 3,
-   "2026-10-23": 1,
-   "2026-10-21": 1,
-   "2026-11-23": 1,
    "2026-10-02": 2,
    "2026-11-02": 1,
-   "2026-11-10": 1,
-   "2026-10-30": 1,
    "2026-11-19": 2,
-   "2026-10-26": 3,
+   "2026-10-26": 1,
    "2026-10-13": 3,
+   "2026-11-24": 1,
    "2026-09-10": 1,
+   "2026-10-29": 2,
    "2026-11-06": 1,
    "2026-10-16": 1,
    "2026-11-16": 1
   },
   "sample": [
-   {
-    "ticker": "AMZE",
-    "dataCutoff": "2026-11-24"
-   },
-   {
-    "ticker": "ATLCL",
-    "dataCutoff": "2026-10-09"
-   },
    {
     "ticker": "BKH",
     "dataCutoff": "2026-11-13"
@@ -1108,14 +1103,6 @@
     "dataCutoff": "2026-09-18"
    },
    {
-    "ticker": "EICA",
-    "dataCutoff": "2026-10-29"
-   },
-   {
-    "ticker": "ELME",
-    "dataCutoff": "2026-10-23"
-   },
-   {
     "ticker": "F-P-B",
     "dataCutoff": "2026-11-25"
    },
@@ -1124,20 +1111,8 @@
     "dataCutoff": "2026-11-25"
    },
    {
-    "ticker": "FNGR",
-    "dataCutoff": "2026-11-24"
-   },
-   {
-    "ticker": "GETY",
-    "dataCutoff": "2026-10-21"
-   },
-   {
     "ticker": "GL-P-D",
     "dataCutoff": "2026-11-25"
-   },
-   {
-    "ticker": "GROM",
-    "dataCutoff": "2026-11-23"
    },
    {
     "ticker": "GWH",
@@ -1146,14 +1121,6 @@
    {
     "ticker": "INDV",
     "dataCutoff": "2026-11-02"
-   },
-   {
-    "ticker": "KPTI",
-    "dataCutoff": "2026-11-10"
-   },
-   {
-    "ticker": "LXP-P-C",
-    "dataCutoff": "2026-10-30"
    },
    {
     "ticker": "MACI",
@@ -1165,10 +1132,6 @@
    },
    {
     "ticker": "MSGS",
-    "dataCutoff": "2026-10-26"
-   },
-   {
-    "ticker": "NATH",
     "dataCutoff": "2026-10-26"
    },
    {
@@ -1234,10 +1197,6 @@
    {
     "ticker": "WALD",
     "dataCutoff": "2026-10-02"
-   },
-   {
-    "ticker": "WEAV",
-    "dataCutoff": "2026-10-26"
    },
    {
     "ticker": "WRB-P-F",

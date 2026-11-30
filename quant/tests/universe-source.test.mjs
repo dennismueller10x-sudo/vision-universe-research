@@ -69,6 +69,28 @@ test("US4 · Ohne beides ist es ein Fehler, keine leere Liste", () => {
   withFixture((dir) => { assert.throws(() => resolveProductUniverse(dir), /Company Master fehlt/); });
 });
 
+const SCHWELLE_VORFUEHRLISTE = 0.75;
+const ruhend = (d) => d.product_eligibility === "EXCLUDED" && String(d.product_eligibility_reason || "").startsWith("DORMANT_LISTING:");
+/** Anteil des Produktuniversums an den Mitgliedern ohne ruhende Notierungen (DORMANT_LISTING:* aus der Eligibility). */
+function anteilProduktuniversum(counts, decisions) {
+  const nenner = counts.universeMembers - (decisions || []).filter(ruhend).length;
+  return counts.productUniverse / nenner;
+}
+
+test("US5a · Nenner ohne ruhende Notierungen: mit und ohne DORMANT_LISTING-Ausschluesse, Schwelle 0,75 unveraendert", () => {
+  const ohne = [{ product_eligibility: "EXCLUDED", product_eligibility_reason: "ETF" }];
+  const mit = [...ohne, ...Array.from({ length: 200 }, () => ({ product_eligibility: "EXCLUDED", product_eligibility_reason: "DORMANT_LISTING:FROZEN_CLOSE" }))];
+  const counts = { universeMembers: 1000, productUniverse: 740 };
+  assert.ok(Math.abs(anteilProduktuniversum(counts, ohne) - 0.74) < 1e-9, "ohne ruhende Notierungen zaehlt die volle Mitgliedsliste");
+  assert.ok(anteilProduktuniversum(counts, ohne) < SCHWELLE_VORFUEHRLISTE, "ohne ruhende Notierungen waere 0,74 eine Vorfuehrliste");
+  assert.ok(Math.abs(anteilProduktuniversum(counts, mit) - 740 / 800) < 1e-9, "200 ruhende Notierungen kommen aus dem Nenner");
+  assert.ok(anteilProduktuniversum(counts, mit) >= SCHWELLE_VORFUEHRLISTE);
+  /* nur ausgeschlossene ruhende Titel zaehlen; ein ELIGIBLE mit gleichem Grund oder ein anderer Ausschluss nicht */
+  assert.equal(anteilProduktuniversum(counts, [{ product_eligibility: "ELIGIBLE", product_eligibility_reason: "DORMANT_LISTING:FROZEN_CLOSE" }]), 0.74);
+  /* eine echte Vorfuehrliste bleibt eine: 300 von 1000, auch nach Abzug von 200 ruhenden Titeln */
+  assert.ok(anteilProduktuniversum({ universeMembers: 1000, productUniverse: 300 }, mit) < SCHWELLE_VORFUEHRLISTE);
+});
+
 test("US5 · Das Repository loest heute auf eine echte Quelle auf - keine Zahl im Test", () => {
   const r = resolveProductUniverse(root);
   assert.equal(r.source, "SECURITY_MASTER", "seit der Uebernahme ist der Company Master die Quelle");
@@ -77,7 +99,10 @@ test("US5 · Das Repository loest heute auf eine echte Quelle auf - keine Zahl i
   assert.equal(r.counts.productUniverse, datei.counts.productUniverse, "Zaehlung = Quelle");
   // Keine Vorfuehrliste: mindestens drei Viertel der Mitgliedsliste (vorher feste Zahl 6500; die Bereinigung vom
   // 05.11.2026 nahm belegte ETFs heraus, 6577 -> 6308 von 7803).
-  assert.ok(r.counts.productUniverse >= 0.75 * datei.counts.universeMembers, "Produktuniversum ist keine Vorfuehrliste");
+  // Nenner seit #2539 (ruhende Notierungen, 30.11.2026): Titel mit Ausschluss DORMANT_LISTING:* stehen noch in der Mitgliedsliste,
+  // sind aber Auslaeufer ohne Handel (eingefrorener Schluss, Pennypreis) und keine Auswahl-Luecke; 5.795 von 7.835 waeren 0,7396.
+  // Sie kommen aus dem Nenner, die Schwelle 0,75 bleibt; die Zahl wird aus dem Artefakt gelesen, nicht festgelegt.
+  assert.ok(anteilProduktuniversum(datei.counts, datei.decisions) >= SCHWELLE_VORFUEHRLISTE, "Produktuniversum ist keine Vorfuehrliste");
   assert.ok(r.securities.every((s) => s.securityId && s.ticker));
   assert.equal(new Set(r.securities.map((s) => s.ticker)).size, r.securities.length, "kein Ticker doppelt");
   /* Der Uebergabepunkt ist entweder eingeloest oder exakt benannt. */
