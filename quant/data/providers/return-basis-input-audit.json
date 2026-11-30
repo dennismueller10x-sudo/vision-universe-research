@@ -1,6 +1,6 @@
 {
  "schemaVersion": "return-basis-input-audit-1.0.0",
- "generatedAt": "2026-11-28T08:05:13.000Z",
+ "generatedAt": "2026-11-30T11:16:20.000Z",
  "versions": {
   "audit_logic": "1.0.0"
  },
@@ -9,25 +9,25 @@
  "scope": "CANONICAL_HISTORY",
  "scopeNote": "Gelesen wurde der wiederhergestellte kanonische Barstore.",
  "counters": {
-  "CANONICAL_PRODUCT_UNIVERSE": 5996,
-  "CANONICAL_HISTORY_UNIVERSE": 5995,
-  "RAW_CLOSE_AVAILABLE": 5995,
-  "SPLIT_FACTOR_AVAILABLE": 5995,
-  "DIVIDEND_COLUMN_AVAILABLE": 5995,
-  "DIVIDEND_EVENTS_AVAILABLE": 2926,
-  "ADJUSTED_CLOSE_AVAILABLE": 5995,
-  "TRADING_DATES_AVAILABLE": 5995,
-  "ADJUSTMENT_STATUS_PRESENT": 5995,
-  "RETURN_BASIS_IDENTIFIABLE_UNIVERSE": 5995
+  "CANONICAL_PRODUCT_UNIVERSE": 5998,
+  "CANONICAL_HISTORY_UNIVERSE": 5996,
+  "RAW_CLOSE_AVAILABLE": 5996,
+  "SPLIT_FACTOR_AVAILABLE": 5996,
+  "DIVIDEND_COLUMN_AVAILABLE": 5996,
+  "DIVIDEND_EVENTS_AVAILABLE": 2927,
+  "ADJUSTED_CLOSE_AVAILABLE": 5996,
+  "TRADING_DATES_AVAILABLE": 5996,
+  "ADJUSTMENT_STATUS_PRESENT": 5996,
+  "RETURN_BASIS_IDENTIFIABLE_UNIVERSE": 5996
  },
  "bySource": {
-  "CANONICAL_STORE": 5995
+  "CANONICAL_STORE": 5996
  },
  "byAdjustmentStatus": {
-  "adjusted": 5995
+  "adjusted": 5996
  },
  "exclusions": {
-  "NO_SERIES": 1
+  "NO_SERIES": 2
  },
  "identifiableBySector": {
   "Technology": 18,
@@ -39,7 +39,7 @@
   "Energy": 8,
   "Utilities": 7,
   "Real Estate": 8,
-  "(unclassified)": 5895
+  "(unclassified)": 5896
  },
  "series": [
   {
@@ -55214,6 +55214,18 @@
    "from": "2021-11-22",
    "to": "2026-11-27",
    "dividendEvents": 33,
+   "splitEvents": 0,
+   "adjustmentStatus": "adjusted",
+   "source": "CANONICAL_STORE"
+  },
+  {
+   "securityId": "ref_ATLCL",
+   "ticker": "ATLCL",
+   "sector": "(unclassified)",
+   "bars": 1224,
+   "from": "2021-11-23",
+   "to": "2026-10-09",
+   "dividendEvents": 18,
    "splitEvents": 0,
    "adjustmentStatus": "adjusted",
    "source": "CANONICAL_STORE"
