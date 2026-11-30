@@ -1,18 +1,18 @@
 {
- "generatedAt": "2026-11-28T06:21:24.251Z",
+ "generatedAt": "2026-11-30T10:55:19.021Z",
  "gate": "ELIGIBLE_US_EQUITY",
  "derivedFrom": "quant/data/market/scale/universe-FULL_UNIVERSE.json",
- "derivedFromSha256": "887f7b8b305652a8eec9fbd26666c6b46f3e66a7ac080b08a12285828d5cc0d3",
+ "derivedFromSha256": "cb1203a26108baddb3923f3afd313b795bc64648628fccc027dfdac58c891451",
  "version": "us-security-master-1.3.0",
- "today": "2026-11-28",
+ "today": "2026-11-30",
  "method": "PRODUCT_ELIGIBILITY_LAYER",
  "provider": "tiingo",
- "actualSize": 5996,
+ "actualSize": 5998,
  "counts": {
-  "ELIGIBLE": 5192,
+  "ELIGIBLE": 5194,
   "SEPARATE_CLASS": 718,
   "REVIEW": 86,
-  "EXCLUDED_NOT_LISTED_HERE": 1838
+  "EXCLUDED_NOT_LISTED_HERE": 1837
  },
  "note": "Abgeleitet, nicht gepflegt. Die Mitgliedschaft steht in universe-FULL_UNIVERSE.json und bleibt dort vollstaendig. Verdachtsfaelle (REVIEW) sind enthalten und markiert.",
  "securities": [
@@ -90454,7 +90454,7 @@
    "industryStatus": "SOURCE_MISSING",
    "startDate": "2021-10-19",
    "selection": "ruleBased",
-   "productEligibility": "ELIGIBLE"
+   "productEligibility": "REVIEW"
   },
   {
    "securityId": "ref_FBRT",
@@ -91977,6 +91977,26 @@
    "productEligibility": "ELIGIBLE"
   },
   {
+   "securityId": "ref_ATLCL",
+   "ticker": "ATLCL",
+   "company": null,
+   "exchange": "NASDAQ",
+   "country": "US",
+   "currency": "USD",
+   "assetType": "Stock",
+   "instrumentType": "COMMON_STOCK",
+   "active": true,
+   "providerSymbol": "ATLCL",
+   "provider": "tiingo",
+   "sector": null,
+   "sectorStatus": "SOURCE_MISSING",
+   "industry": null,
+   "industryStatus": "SOURCE_MISSING",
+   "startDate": "2021-11-23",
+   "selection": "ruleBased",
+   "productEligibility": "ELIGIBLE"
+  },
+  {
    "securityId": "ref_GPMT_P_A",
    "ticker": "GPMT-P-A",
    "company": null,
@@ -92294,7 +92314,7 @@
    "industryStatus": "SOURCE_MISSING",
    "startDate": "2021-12-14",
    "selection": "ruleBased",
-   "productEligibility": "REVIEW"
+   "productEligibility": "ELIGIBLE"
   },
   {
    "securityId": "ref_EFC_P_B",
@@ -119933,6 +119953,26 @@
    "industry": null,
    "industryStatus": "SOURCE_MISSING",
    "startDate": "2026-11-19",
+   "selection": "appendedFrom:US_SECURITY_MASTER",
+   "productEligibility": "ELIGIBLE"
+  },
+  {
+   "securityId": "ref_AETR",
+   "ticker": "AETR",
+   "company": null,
+   "exchange": "NASDAQ",
+   "country": "US",
+   "currency": "USD",
+   "assetType": "Stock",
+   "instrumentType": "COMMON_STOCK",
+   "active": true,
+   "providerSymbol": "AETR",
+   "provider": "tiingo",
+   "sector": null,
+   "sectorStatus": "SOURCE_MISSING",
+   "industry": null,
+   "industryStatus": "SOURCE_MISSING",
+   "startDate": "2026-10-26",
    "selection": "appendedFrom:US_SECURITY_MASTER",
    "productEligibility": "ELIGIBLE"
   }
