@@ -61,6 +61,7 @@
   };
   var STYLES = ['Ausbruch', 'Trend', 'Kurslücke', 'Volumen', 'Rücksetzer', 'Short'];
   /* Methoden-Gruppen der Aktienseite (ST08) */
+  var CORE_METHODS = ['C04', 'C07', 'C11', 'C02']; // Weinstein Investor, Power Play, Pocket Pivot, Turtle System 2
   var GROUPS = [['Ausbruch', ['C03', 'C06', 'C07', 'C08']], ['Trend', ['C01', 'C02', 'C04', 'C05']], ['Lücke · Sonst', ['C09', 'C10', 'C11', 'C12', 'C13']]];
   /* VU-Musterdepot ↔ quellentreue Erkennung derselben Methode (eine Seite vereint beides, ST03) */
   var SF_OF = { MINERVINI_VCP: 'C06', DONCHIAN_TURTLE: 'C01', DARVAS_BOX: 'C03', WEINSTEIN_STAGE: 'C04', MOMENTUM_BREAKOUT: 'C08' };
@@ -632,6 +633,8 @@
     X.getJSON('sf-candidates/summary.json').then(function (sum) {
       var list = sum.strategies.slice().sort(function (a, b) { return b.counts.published - a.counts.published; });
       var S = {}; list.forEach(function (s) { S[s.candidateId] = s; });
+      /* Kern und Scanner (Owner 30.11.2026): Schwerpunkt nach internem Forschungsstand, ohne Renditeaussage. */
+      var core = CORE_METHODS.map(function (c) { return S[c]; }).filter(Boolean), scanner = list.filter(function (s) { return CORE_METHODS.indexOf(s.candidateId) < 0; });
       var cnt = {}, dep = 0; list.forEach(function (s) { var st = methodMeta(s).style; cnt[st] = (cnt[st] || 0) + 1; if (N && N.method(s.candidateId) && N.method(s.candidateId).depot) dep++; });
       var styles = (N ? N.STYLES : STYLES).filter(function (x) { return cnt[x]; }).sort(function (a, b) { return cnt[b] - cnt[a]; });
       var mx = Math.max.apply(null, list.map(function (s) { return s.counts.published || 0; }).concat([1]));
@@ -641,7 +644,10 @@
       host.innerHTML = '<label class="st-r-search">' + U.glyph('search', 18) + '<input type="search" placeholder="Methode oder Trader …" aria-label="Methode oder Trader suchen"></label>' +
         '<div class="st-x-chips st-k-chips" role="group" aria-label="Filter"><button type="button" class="vu-chip" data-k="" aria-pressed="' + !f.depot + '">Alle ' + list.length + '</button><button type="button" class="vu-chip" data-k="depot" aria-pressed="' + f.depot + '">Mit Musterdepot ' + dep + '</button>' +
         styles.map(function (x) { return '<button type="button" class="vu-chip" data-k="style" data-v="' + esc(x) + '" aria-pressed="false">' + esc(x) + ' ' + cnt[x] + '</button>'; }).join('') + '</div>' +
-        '<div class="st-k-list st-k-cols" data-list>' + list.map(function (s) { return methodRow(s, mx); }).join('') + '</div><p class="st-x-none vu-sm vu-mu" hidden>Keine Methode passt zur Suche.</p>' + legend() +
+        '<h2 class="st-k-grp">Kernmethoden</h2><p class="st-k-fine">Schwerpunkt nach internem Forschungsstand. Keine Renditeaussage, keine Empfehlung; keine Methode ist zertifiziert.</p>' +
+        '<div class="st-k-list st-k-cols" data-list data-group="core">' + core.map(function (s) { return methodRow(s, mx); }).join('') + '</div>' +
+        '<h2 class="st-k-grp">Weitere Methoden als Scanner</h2><p class="st-k-fine">Sie zeigen Kandidaten nach ihren Regeln. Das Original handelt teils innerhalb des Tages oder nach Ermessen; auf Tagesschlusskursen ist das nur angenähert abbildbar.</p>' +
+        '<div class="st-k-list st-k-cols" data-list data-group="scanner">' + scanner.map(function (s) { return methodRow(s, mx); }).join('') + '</div><p class="st-x-none vu-sm vu-mu" hidden>Keine Methode passt zur Suche.</p>' + legend() +
         '<div class="st-k-card st-k-gap16" id="weitere"><b class="vu-sm">' + esc(N ? N.RESEARCH_LABEL : 'Weitere Modelle in der Forschung') + '</b><div class="st-k-pills">' +
           other.filter(function (s) { return !(N && N.isMethod(s.strategy_id)); }).map(function (s) { return '<a class="vu-chip" href="' + esc(X.stratUrl(s)) + '">' + esc(wn(s)) + '</a>'; }).join('') + '</div><p class="st-k-fine">Teilprüfung, ohne tägliche Erkennung.</p></div>' +
         U.next({ title: 'Treffer', sub: 'Wo steht welche Aktie im Ablauf?', href: '/supertrader/treffer/' });
