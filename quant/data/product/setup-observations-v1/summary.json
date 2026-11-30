@@ -3,7 +3,7 @@
  "engineVersion": "vu-setup-1.0.0",
  "mappingVersion": "setup-mapping-1.0.0",
  "methodologyVersion": "setup-state-v1.0.0",
- "generatedAt": "2026-11-28T08:16:31.000Z",
+ "generatedAt": "2026-11-30T11:31:36.000Z",
  "asOf": "2026-11-27",
  "approval": {
   "state": "APPROVED",
@@ -323,12 +323,12 @@
    "predicateHash": null
   }
  ],
- "universe": 5451,
- "observed": 5451,
+ "universe": 5452,
+ "observed": 5452,
  "unavailable": 0,
  "stateCounts": {
   "NO_SETUP": 4469,
-  "WATCH": 466,
+  "WATCH": 467,
   "SETUP_FORMING": 510,
   "CONFIRMED": 6,
   "ACTIVE": 0,
@@ -339,7 +339,7 @@
  "ruleCounts": {
   "setup.forming.complete-setup-awaiting-trigger": 510,
   "setup.none.fallback": 4469,
-  "setup.watch.bullish-trend": 330,
+  "setup.watch.bullish-trend": 331,
   "setup.watch.confirmed-structure-near-high": 136,
   "setup.confirmed.structure-trend-volume": 6
  },
@@ -409,7 +409,7 @@
  "inputs": {
   "technical": {
    "artifact": "technical-product-artifact-1.0.0",
-   "instruments": 5451
+   "instruments": 5452
   }
  },
  "shards": [
@@ -1046,11 +1046,12 @@
  ],
  "observationDrift": null,
  "staleBundles": {
-  "count": 44,
+  "count": 45,
   "cutoff": "2026-11-27",
   "rule": "Bundles mit dataCutoff vor dem Stichtag gehen nicht in die Beobachtung dieses Stichtags ein.",
   "byDataCutoff": {
    "2026-11-24": 3,
+   "2026-10-09": 1,
    "2026-11-13": 2,
    "2026-11-20": 4,
    "2026-11-04": 1,
@@ -1077,6 +1078,10 @@
    {
     "ticker": "AMZE",
     "dataCutoff": "2026-11-24"
+   },
+   {
+    "ticker": "ATLCL",
+    "dataCutoff": "2026-10-09"
    },
    {
     "ticker": "BKH",
