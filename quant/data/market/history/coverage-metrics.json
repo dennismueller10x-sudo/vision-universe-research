@@ -1,10 +1,10 @@
 {
- "generatedAt": "2026-11-29T06:01:25.434Z",
+ "generatedAt": "2026-11-30T11:56:54.865Z",
  "engine": "coverage-metrics-1.0.0",
  "gate": "FULL_UNIVERSE",
  "provider": "tiingo",
  "market": "US",
- "today": "2026-11-29",
+ "today": "2026-11-30",
  "phase": "POST_BACKFILL_CLEANUP_NO_PRICE_REQUESTS",
  "tiingoPriceRequests": 0,
  "storageSource": {
@@ -15,19 +15,19 @@
  },
  "eligibilitySource": {
   "file": "quant/data/market/security-master/eligibility.json",
-  "generatedAt": "2026-11-28T06:21:24.251Z",
+  "generatedAt": "2026-11-30T10:55:19.021Z",
   "version": "us-security-master-1.3.0"
  },
  "eligibilityCounts": {
-  "universeMembers": 7834,
-  "ELIGIBLE": 5192,
+  "universeMembers": 7835,
+  "ELIGIBLE": 5194,
   "SEPARATE_CLASS": 718,
-  "EXCLUDED": 1838,
+  "EXCLUDED": 1837,
   "REVIEW": 86,
-  "productUniverse": 5996
+  "productUniverse": 5998
  },
  "measuredProduct": {
-  "count": 5996,
+  "count": 5998,
   "securityIds": [
    "ref_A",
    "ref_AA",
@@ -167,6 +167,7 @@
    "ref_AERT",
    "ref_AES",
    "ref_AESI",
+   "ref_AETR",
    "ref_AEVA",
    "ref_AEXA",
    "ref_AEYE",
@@ -531,6 +532,7 @@
    "ref_ATH_P_E",
    "ref_ATI",
    "ref_ATLC",
+   "ref_ATLCL",
    "ref_ATLCP",
    "ref_ATLO",
    "ref_ATLQ",
@@ -6038,30 +6040,32 @@
   "tradingDaysPerYear": 252
  },
  "STORAGE_COVERAGE": {
-  "denominator": 7834,
+  "denominator": 7835,
   "stored": 7832,
-  "missing": 2,
+  "missing": 3,
   "missingProviderUnavailable": 0,
-  "missingUnexplained": 2,
+  "missingUnexplained": 3,
   "missingSymbols": [
    "GLMD",
-   "FFTT"
+   "FFTT",
+   "AETR"
   ],
-  "STORAGE_COVERAGE_PERCENT": 99.97
+  "STORAGE_COVERAGE_PERCENT": 99.96
  },
  "CHART_AVAILABILITY": {
-  "denominator": 5996,
-  "renderable": 5995,
-  "notRenderable": 1,
+  "denominator": 5998,
+  "renderable": 5996,
+  "notRenderable": 2,
   "notRenderableSymbols": [
-   "FFTT"
+   "FFTT",
+   "AETR"
   ],
-  "CHART_AVAILABILITY_PERCENT": 99.98
+  "CHART_AVAILABILITY_PERCENT": 99.97
  },
  "TECHNICAL_HISTORY_ELIGIBILITY": {
-  "denominator": 5996,
-  "eligible": 5468,
-  "tooShort": 528,
+  "denominator": 5998,
+  "eligible": 5469,
+  "tooShort": 529,
   "tooShortSymbols": [
    "AACI",
    "AACO",
@@ -6075,6 +6079,7 @@
    "ADBT",
    "ADIG",
    "AEAQ",
+   "AETR",
    "AEXA",
    "AGBK",
    "AGCC",
@@ -6592,17 +6597,17 @@
    "ZKPU",
    "ZTG"
   ],
-  "TECHNICAL_HISTORY_ELIGIBILITY_PERCENT": 91.19
+  "TECHNICAL_HISTORY_ELIGIBILITY_PERCENT": 91.18
  },
  "LONG_HISTORY": {
-  "universeSize": 7834,
-  "ELIGIBLE_FOR_LONG_HISTORY_CHECK": 5596,
-  "PASS": 5538,
+  "universeSize": 7835,
+  "ELIGIBLE_FOR_LONG_HISTORY_CHECK": 5597,
+  "PASS": 5539,
   "FAIL": 58,
   "LONG_HISTORY_COVERAGE_PERCENT": 98.96,
   "notEligibleByReason": {
-   "NOT_IN_PRODUCT_UNIVERSE": 1838,
-   "LISTING_TOO_YOUNG": 400
+   "NOT_IN_PRODUCT_UNIVERSE": 1837,
+   "LISTING_TOO_YOUNG": 401
   },
   "failSymbols": [
    {
@@ -6903,9 +6908,9 @@
  },
  "legacy": {
   "metric": "historyCoverageRate ueber das gesamte Universum",
-  "denominator": 7834,
+  "denominator": 7835,
   "pass": 6604,
-  "percent": 84.3,
+  "percent": 84.29,
   "note": "Diese Zahl mischt Ablagedeckung, Chartfaehigkeit und Listingalter. Sie wird nur noch zum Vergleich gefuehrt."
  },
  "redistribution": {
