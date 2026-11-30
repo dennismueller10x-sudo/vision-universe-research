@@ -29,7 +29,9 @@ const detail = () => ({
 });
 const watch = () => ({
   name: "Test AG", price: { state: "AVAILABLE", close: 101.5, currency: "USD", change: 0.02, date: "2026-11-13" },
-  quant: { state: "AVAILABLE", asOf: "2026-11-13", factors: [["quality", 43.6], ["growth", 86.1], ["momentum", 52.7], ["value", 61.8], ["profitability", 98.6], ["revisions", null], ["risk", 82.9]].map(([id, score]) => ({ id, state: score == null ? "UNAVAILABLE" : "AVAILABLE", score })) },
+  quant: { state: "AVAILABLE", asOf: "2026-11-13", /* Stufe je Eigenschaft wie in der Watchlist-Übersicht (core/watchlist-view.js: band aus dem Rang). Bewusst nicht deckungsgleich mit „Wert ab 75“:
+     Preis 61,8 ist nach Rang stark, Ruhig 82,9 nach Rang Mittelfeld. */
+  factors: [["quality", 43.6, "WEAK"], ["growth", 86.1, "VERY_STRONG"], ["momentum", 52.7, "NEUTRAL"], ["value", 61.8, "STRONG"], ["profitability", 98.6, "VERY_STRONG"], ["revisions", null, null], ["risk", 82.9, "NEUTRAL"]].map(([id, score, band]) => ({ id, state: score == null ? "UNAVAILABLE" : "AVAILABLE", score, band })) },
   trend: { state: "AVAILABLE", structure: "BEARISH", rsi14: 24.9 }, high52: { state: "AVAILABLE", signal: "NEW_HIGH", distance: 0 },
   supertrader: { state: "AVAILABLE", asOf: "2026-11-13", entries: [{ name: "Methode A", state: "SETUP", stateLabel: "Einstieg vorbereitet", released: false }] },
   funds13f: { state: "AVAILABLE", period: "2026-09-30", holders: 417, newPositions: ["x"] },
@@ -56,6 +58,9 @@ test("AK-1 · Modell: drei Urteile, Kurs und Module aus den Quellen der Modulsei
   assert.deepEqual([v.modules.fundamental.word, v.modules.fundamental.text], ["Solide", "Wächst stark und verdient solide"]);
   assert.equal(v.modules.technical.word, v.chart.word, "Kachel und „In drei Sätzen“ sagen dasselbe");
   assert.equal(v.modules.quant.word, "3 von 6 stark"); assert.equal(v.modules.quant.profile.profitability, 99);
+  assert.deepEqual(Object.keys(v.modules.quant.strongKeys).filter((k) => v.modules.quant.strongKeys[k]).sort(), ["growth", "profitability", "value"], "stark zählt nach der Stufe (Rang), nicht nach Wert ab 75: Preis 62 ja, Ruhig 83 nein");
+  const ohneStufe = watch(); ohneStufe.quant.factors.forEach((f) => { f.band = null; });
+  assert.equal(M.summarize({ ticker: "TEST", detail: detail(), watch: ohneStufe }).modules.quant.word, "0 von 6 stark", "ohne Stufe aus der Übersicht wird nichts als stark gezählt (keine zweite Schwelle auf dem Wert)");
   assert.equal("revisions" in v.modules.quant.profile, false, "Analysten sind zurückgestellt");
   assert.deepEqual([v.modules.supertrader.word, v.modules.supertrader.count, v.modules.supertrader.total], ["1 von 13 Methoden", 1, 13], "die 13 Methoden der Supertrader-Seite, nicht die alte Signalliste");
   assert.deepEqual(v.modules.supertrader.entries.map((e) => [e.name, e.stageText]), [["Weinstein · Trader", "Muster erkannt"]]);
@@ -110,6 +115,14 @@ test("AK-4 · Übernommene Regeln stimmen mit ihren Quellen: Wörter der Eigensc
   for (const k of M.PROFILE_KEYS) assert.equal(M.PROFILE_LABEL[k], U.PROFILE.label[k], k);
   assert.deepEqual(M.PROFILE_KEYS, U.PROFILE.keys.slice(0, 6));
   assert.equal(U.PROFILE.strong(M.STRONG), true); assert.equal(U.PROFILE.strong(M.STRONG - 1), false);
+  /* Eine Schwellenquelle (Owner 30.11.2026): „stark“ ist die Stufe der Quant-Engine, gezählt aus dem Rang. */
+  const FE = require(join(ROOT, "quant", "engines", "factor-evidence.js"));
+  assert.deepEqual(M.STRONG_BANDS, FE.STRENGTH_BANDS);
+  assert.equal(M.STRONG, FE.BANDS.find((b) => b.id === "STRONG").min, "die Zahl im Erklärsatz ist die Rang-Grenze der Engine");
+  const page = read("aktie/app.js");
+  assert.ok(!/profile\[[a-z]\] >= |x >= S\.model\.STRONG/.test(page) && page.includes("m.strongKeys"), "die Aktienseite hebt Balken nach der Stufe hervor, nicht nach dem Wert");
+  assert.ok(!/profile\[k\] >= STRONG/.test(read("assets/vu-stock-sheet.js")));
+  assert.match(page, /Stark heißt: höher als ' \+ S\.model\.STRONG \+ " % der bewerteten US-Aktien bei dieser Eigenschaft \(Rang, nicht der Wert selbst\)/);
   const hf = read("hedgefonds/app.js");
   assert.match(hf, /if \(r >= 0\.6\) return \{ kind: "strong", text: "Mehr Käufer"/); assert.match(hf, /if \(r <= 0\.4\) return \{ kind: "weak", text: "Mehr Verkäufer"/);
   assert.deepEqual(M.balance(6, 4), ["Mehr Käufer", "strong"]); assert.deepEqual(M.balance(4, 6), ["Mehr Verkäufer", "weak"]); assert.deepEqual(M.balance(5, 5), ["Ausgeglichen", "mid"]); assert.equal(M.balance(0, 0), null);

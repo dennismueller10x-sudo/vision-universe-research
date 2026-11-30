@@ -632,7 +632,7 @@
         openF.map(function (id) {
           return '<div class="qp-map-r" role="row"><span class="qp-map-l" role="rowheader">' + qpEsc(VM.FACTORS[id].name) + "</span>" + mapT.map(function (t) {
             var v = profileOf(rowBy, t)[id];
-            return typeof v === "number" ? '<a class="qp-map-c" role="cell" href="' + qpEsc(X.routes.aktie(t)) + '"' + qpStock(ctx, t) + ' data-t="' + qpEsc(t) + '" data-f="' + qpEsc(id) + '" data-v="' + Math.round(v) + '" style="' + qpHeatStyle(v) + '" aria-label="' + qpEsc(qName(ctx, t) + ", " + VM.FACTORS[id].name + " " + Math.round(v) + ": erklären") + '">' + Math.round(v) + "</a>"
+            return typeof v === "number" ? '<a class="qp-map-c" role="cell" href="' + qpEsc(X.routes.aktie(t)) + '"' + qpStock(ctx, t) + ' data-t="' + qpEsc(t) + '" data-f="' + qpEsc(id) + '" data-v="' + Math.round(v) + '" data-b="' + qpEsc((rowBy._dist && VM.bandIn(rowBy._dist[id], v)) || "") + '" style="' + qpHeatStyle(v) + '" aria-label="' + qpEsc(qName(ctx, t) + ", " + VM.FACTORS[id].name + " " + Math.round(v) + ": erklären") + '">' + Math.round(v) + "</a>"
               : '<span class="qp-map-c is-na" role="cell" aria-label="' + qpEsc(qName(ctx, t) + ", " + VM.FACTORS[id].name + ": kein Wert veröffentlicht") + '">–</span>';
           }).join("") + "</div>";
         }).join("") + '<div class="qp-map-n qp-xs qp-mut qp-b7"><span>Wert 0–100 unter US-Aktien</span><span>hell = stark</span></div></div></div>'));
@@ -641,7 +641,7 @@
         e.preventDefault();
         var f = VM.FACTORS[b.dataset.f], v = +b.dataset.v, t = b.dataset.t;
         U().popup({ id: "qp-faktor-sheet", title: "", cls: "qp-sheet", body: '<h2 class="qp-sh-t">Was heißt „' + qpEsc(f.name) + " " + v + "“?</h2>" +
-          '<p class="qp-sm qp-sec" style="margin:8px 0 0">' + qpEsc(qName(ctx, t)) + ": " + qpEsc(f.name) + " " + v + " von 100 · Stufe „" + qpEsc(U().PROFILE.stage(v)) + "“. 50 ist die Mitte, höher heißt stärker.</p>" +
+          '<p class="qp-sm qp-sec" style="margin:8px 0 0">' + qpEsc(qName(ctx, t)) + ": " + qpEsc(f.name) + " " + v + " von 100" + (typeof VM.BAND_MIN[b.dataset.b] === "number" ? " · Stufe „" + qpEsc(U().PROFILE.stage(VM.BAND_MIN[b.dataset.b])) + "“ nach dem Rang unter den bewerteten Aktien" : "") + ". 50 ist die Mitte, höher heißt stärker.</p>" +
           '<div class="qp-bar qp-bar--l" style="height:10px;margin-top:14px"><i style="width:' + v + '%"></i></div><div class="qp-map-n qp-xs qp-mut qp-b7"><span>0</span><span>50 = Mitte</span><span class="qp-lc">' + v + "</span></div>" +
           '<span class="qp-eb" style="display:block;margin-top:16px">Daraus berechnet</span><p class="qp-sm" style="margin:6px 0 0">' + qpEsc(f.measures || "") + "</p>" + (f.higher ? '<p class="qp-sm qp-mut" style="margin:6px 0 0">' + qpEsc(f.higher) + "</p>" : "") +
           '<a class="qp-btn" href="' + qpEsc(X.routes.stock(t)) + '">In Quant öffnen</a>' });
