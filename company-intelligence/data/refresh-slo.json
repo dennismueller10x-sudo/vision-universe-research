@@ -1,44 +1,50 @@
 {
  "schema": 1,
- "asOf": "2026-11-30T00:58:05.073Z",
- "reportAsOf": "2026-11-29T21:24:03Z",
+ "asOf": "2026-11-30T04:57:40.140Z",
+ "reportAsOf": "2026-11-30T03:17:05Z",
  "status": "WARNING",
  "refreshBasis": "BACKLOG_RATIO_FULL_SCOPE",
  "refreshSLO": "WARNING",
  "backlogSLO": "WARNING",
- "backlogRatio": 0.243,
- "dueOverSevenDays": 1287,
+ "backlogRatio": 0.24,
+ "dueOverSevenDays": 1269,
  "eligibleSources": 5294,
- "blockedByOperator": null,
+ "blockedByOperator": {
+  "sources": 953,
+  "activeApprovedSources": 5357,
+  "share": 0.1779,
+  "basis": "ROBOTS_TXT_HTTP_403_OR_401"
+ },
  "buildSLO": "HEALTHY",
  "publicationSLO": "HEALTHY",
  "freezeSLO": "HEALTHY",
  "rollbackFreeze": {
   "state": "VALID",
-  "hoursToExpiry": 146.4,
+  "hoursToExpiry": 142.5,
   "expiresAt": "2026-12-06T03:24:28.000Z"
  },
  "statusDrivers": [
-  "refreshSLO"
+  "refreshSLO",
+  "blockedByOperatorSLO"
  ],
- "blockedByOperatorSLO": null,
- "blockedByOperatorState": "NOT_MEASURED",
- "blockedByOperatorAsOf": null,
- "pythonRuntimeSeconds": 1098.902,
+ "blockedByOperatorSLO": "WARNING",
+ "blockedByOperatorState": "MEASURED",
+ "blockedByOperatorAsOf": "2026-11-30T03:56:50.525Z",
+ "pythonRuntimeSeconds": 1104.882,
  "runtimeSLO": "HEALTHY",
  "newsLaneSLO": "HEALTHY",
  "secLaneSLO": "HEALTHY",
  "robotsRun": {
-  "failed": 1,
-  "checked": 113,
-  "share": 0.0088,
+  "failed": 0,
+  "checked": 130,
+  "share": 0,
   "basis": "ROBOTS_TEMPORARY_FAILURE_OF_CHECKED_SOURCES_IN_RUN"
  },
  "robotsRolling3": {
   "runs": 3,
-  "failed": 38,
-  "checked": 390,
-  "share": 0.0974,
+  "failed": 1,
+  "checked": 378,
+  "share": 0.0026,
   "slo": "HEALTHY"
  },
  "history": [
@@ -134,6 +140,18 @@
    "robotsFailed": 1,
    "robotsChecked": 113,
    "robotsShare": 0.0088
+  },
+  {
+   "asOf": "2026-11-30T03:17:05Z",
+   "status": "WARNING",
+   "backlogRatio": 0.24,
+   "dueOverSevenDays": 1269,
+   "eligibleSources": 5294,
+   "blockedByOperatorShare": 0.1779,
+   "blockedByOperatorSources": 953,
+   "robotsFailed": 0,
+   "robotsChecked": 130,
+   "robotsShare": 0
   }
  ],
  "privateOperationalRowsIncluded": false,
