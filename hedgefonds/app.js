@@ -394,7 +394,7 @@
         sh = '<div class="hf-sg">Aktien</div>' + stocks.map(function (s) {
           return '<a class="hf-sr" data-go="' + esc(stockHref(s)) + '" href="' + esc(stockHref(s)) + '">' + logo(s, "sm") +
             '<span class="t"><b>' + hl(issuerName(s), q) + "</b><small>" + esc(s.ticker || s.cusip) + " · in " + s.fundCount + " Fonds" +
-            (s.starCount ? ", davon " + s.starCount + " Star-Investoren" : "") + '</small></span><span class="v">' + usd(s.valueUSD) + "</span></a>";
+            (s.starCount ? ", davon " + s.starCount + (s.starCount === 1 ? " Star-Investor" : " Star-Investoren") : "") + '</small></span><span class="v">' + usd(s.valueUSD) + "</span></a>";
         }).join("");
       }
       // Die Gruppe mit dem besseren Treffer zuerst ("pal" → Palantir vor Appaloosa)
@@ -675,7 +675,8 @@
   function hpStockAttrs(item) {
     return item.ticker ? ' href="/aktie/#/' + encodeURIComponent(item.ticker) + '" data-vu-stock="' + esc(item.ticker) + '" data-vu-stock-name="' + esc(issuerName(item)) + '"' : "";
   }
-  function dayDiff(a, b) { return Math.round((b - a) / 864e5); }
+  /* Kalendertage zwischen zwei Daten (Prüfung 29.11.2026: Uhrzeit, Sommerzeit und die Frist um 23:59 zählten einen Tag zu viel). */
+  function dayDiff(a, b) { return Math.round((Date.UTC(b.getFullYear(), b.getMonth(), b.getDate()) - Date.UTC(a.getFullYear(), a.getMonth(), a.getDate())) / 864e5); }
   /* Meldekachel (Prototyp: drei Schritte gezeigt · gemeldet · nächste Meldung). Fakten: Quartal der gezeigten Depots,
      Meldefrist dieses Quartals (45 Tage), nächste Frist. Der Satz darunter rechnet die Tage aus denselben Daten. */
   function hpQuarter() {
@@ -686,7 +687,7 @@
       return '<div class="hp-qs' + (on ? " is-on" : "") + '"><i class="hp-qd" aria-hidden="true"></i><b>' + a + '</b><span class="hp-xs hp-mut hp-b7">' + b + "</span></div>";
     };
     var line = function (on) { return '<i class="hp-ql' + (on ? " is-on" : "") + '" aria-hidden="true"></i>'; };
-    var held = p ? dayDiff(new Date(+p.slice(0, 4), +p.slice(5, 7) - 1, +p.slice(8, 10)), now) : null, inDays = Math.max(0, Math.ceil((dl - now) / 864e5));
+    var held = p ? dayDiff(new Date(+p.slice(0, 4), +p.slice(5, 7) - 1, +p.slice(8, 10)), now) : null, inDays = Math.max(0, dayDiff(now, dl));
     var sentence = (held != null ? "Meldungen zeigen, was Fonds vor " + nf0.format(held) + " Tagen hielten. " : "") +
       (inDays <= 1 ? "In einem Tag kommen die neuen." : "In " + nf0.format(inDays) + " Tagen kommen die neuen.");
     return '<div class="hp-px"><section class="hp-tile hp-qt" aria-labelledby="hp-h1"><h1 class="hp-eb" id="hp-h1">Was große Fonds gemeldet haben</h1>' +
@@ -1245,6 +1246,12 @@
         document.getElementById("hf-insq").addEventListener("click", insiderSheet);
       } else {
         var ni = h.mostNewInstitutions || [], nd = h.new13D90 || [], per = ni[0] && ni[0].period;
+        /* Prüfung 29.11.2026: Diese Auswertung zählt alle 13F-Melder aus dem Gesamtdatensatz der SEC, und der erscheint
+           später als die Einzelmeldungen der Fonds (Erzeuger: thirteenFEffectivePeriod, Rückfall auf das jüngste Quartal
+           mit Datensatz). Zeigt die Seite ein älteres Quartal als der Rest des Moduls, sagt sie es. */
+        var modQ = S.data && S.data.latestPeriod, lag = !!(per && modQ && per < modQ);
+        var lagNote = lag ? '<div class="vu-box vu-box--line hf-stale hf-gap" data-hf-lag role="note">' + U.verdict("none", "Stand " + quarter(per)) + "<span>Diese Auswertung zählt alle 13F-Melder und braucht dafür den Gesamtdatensatz der Börsenaufsicht. Er liegt bis " + quarter(per) +
+          " vor; der Datensatz für " + quarter(modQ) + " ist noch nicht veröffentlicht. Die Depots der einzelnen Fonds in diesem Modul zeigen bereits " + quarter(modQ) + ".</span></div>" : "";
         var drawF = function () {
           document.getElementById("hf-ni").innerHTML = smFlows(ni, function (r) { return "+" + nf0.format(r.newPositions) + " Fonds"; },
             function (r) { return nf0.format(r.exits) + " ausgestiegen · " + nf0.format(r.holders) + " halten"; }, function (r) { return r.newPositions; }, nA);
@@ -1254,7 +1261,7 @@
         };
         body.innerHTML = '<div class="vu-grid hf-tiles hf-gap-l" style="--vu-cols:3">' +
             (ni[0] ? tileLink(tickerHref(ni[0].ticker), "Meiste Einstiege", ni[0].ticker, "+" + nf0.format(ni[0].newPositions) + " Fonds") : U.tile("Meiste Einstiege", "–", "")) +
-            U.tile("Neue 13D", String(nd.length), "über 5 %, 90 Tage") + U.tile("13F-Quartal", per ? quarter(per) : "–", "Stand " + dateDE(h.asOf).slice(0, 6)) + "</div>" +
+            U.tile("Neue 13D", String(nd.length), "über 5 %, 90 Tage") + U.tile("13F-Quartal", per ? quarter(per) : "–", lag ? quarter(modQ) + " folgt" : "Stand " + dateDE(h.asOf).slice(0, 6)) + "</div>" + lagNote +
           sect("Meiste neue Fonds-Positionen" + (per ? " · " + quarter(per) : "")) + '<div id="hf-ni"></div>' + moreBtn("hf-nimore", "Alle " + ni.length + " anzeigen") +
           '<div class="hf-gap">' + U.help("Neue Fonds-Positionen: Verwalter, die die Aktie im Vorquartal nicht hielten und sie jetzt in ihrer 13F-Meldung führen, über alle Melder.") + "</div>" +
           sect("Neue Großbeteiligungen (13D)") + '<div id="hf-nd"></div>' + moreBtn("hf-ndmore", "Alle " + nd.length + " anzeigen") +

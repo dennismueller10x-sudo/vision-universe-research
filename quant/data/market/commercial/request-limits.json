@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-23T15:58:10.833Z",
+  "generatedAt": "2026-11-30T15:48:17.219Z",
   "provider": "tiingo",
   "plan": "commercial",
   "scope": "requestLimits",
@@ -7,8 +7,8 @@
   "note": "Der Bericht sucht Anbieteraussagen. Er erzeugt keinen Missbrauchsverkehr und bestimmt keine Decke durch Dagegenlaufen. Was er nicht findet, bleibt UNKNOWN.",
   "run": {
     "source": "github-actions",
-    "runId": "45210845142",
-    "commit": "78565db592b04949c5cb9449bb146c73a3a50211",
+    "runId": "46454245649",
+    "commit": "40cd219d022c1ade74f15eda74f194ff173ac030",
     "ref": "main",
     "probesAllowed": 12
   },
@@ -35,6 +35,7 @@
       "highestRequestsInOneHourWithoutRefusal": 5686,
       "http429EverSeen": false,
       "runs": [
+        "gate-CANARY.json: 11 Anfragen, 429 nein",
         "gate-FULL_UNIVERSE.json: 5686 Anfragen, 429 nein",
         "gate-GATE_100.json: 105 Anfragen, 429 nein",
         "gate-GATE_2000.json: 2002 Anfragen, 429 nein",
@@ -58,7 +59,7 @@
       "status": "ABSENT",
       "httpStatus": 404,
       "quotaHeaders": null,
-      "body": "<h1>Not Found</h1><p>The requested resource was not found on this server.</p><script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML=\"window.__CF$cv$params={r:'a5f15fb7ec8dc65b',t:'MTc5NTQ0OTQ5MQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).ori",
+      "body": "<h1>Not Found</h1><p>The requested resource was not found on this server.</p><script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML=\"window.__CF$cv$params={r:'a62afed9a8fd642c',t:'MTc5NjA1MzY5Nw=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).ori",
       "interpretation": "Kein solcher Endpunkt. Das Konto gibt sein Kontingent hier nicht preis."
     },
     {
@@ -67,7 +68,7 @@
       "status": "ABSENT",
       "httpStatus": 404,
       "quotaHeaders": null,
-      "body": "<h1>Not Found</h1><p>The requested resource was not found on this server.</p><script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML=\"window.__CF$cv$params={r:'a5f15fba8fa653e6',t:'MTc5NTQ0OTQ5MQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).ori",
+      "body": "<h1>Not Found</h1><p>The requested resource was not found on this server.</p><script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML=\"window.__CF$cv$params={r:'a62afeda6c136cc0',t:'MTc5NjA1MzY5Nw=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).ori",
       "interpretation": "Kein solcher Endpunkt. Das Konto gibt sein Kontingent hier nicht preis."
     },
     {

@@ -857,7 +857,7 @@
       put(body, [textSearch(textQ, parsed), origin, inlineBuilder, tools, rh("Fertige Suchen · Chart", "#/screener?reiter=vorlagen", "Alle 13"), rail, countCard, mainLink]);
       renderResults(D, res, built.query, rules);
     }).catch(function (e) {
-      put(body, [textSearch(textQ, parsed), stateBox("Daten derzeit nicht verfügbar", "Der Screener-Datensatz konnte nicht geladen werden (" + String(e && e.message || e) + ").")]); put(results, []);
+      put(body, [textSearch(textQ, parsed), stateBox("Daten derzeit nicht verfügbar", "Der Screener-Datensatz konnte nicht geladen werden. Bitte später noch einmal versuchen.")]); put(results, []);
     });
 
     /** Filter-Sheet (T02 b): Chartmuster, nur bestaetigte, Trend (+PRO), Volumen, RSI (PRO), Zeitrahmen, Verknuepfung; Trefferzahl live. */
@@ -1169,7 +1169,7 @@
         el("p", { class: "tc-note", text: "Voraussetzung: aktueller Kurs am Stichtag. " + TPL.LIMITS })]);
       renderTemplateHits(D, t, res, showKey, blocks);
     }).catch(function (e) {
-      put(body, stateBox("Daten derzeit nicht verfügbar", "Der Screener-Datensatz konnte nicht geladen werden (" + String(e && e.message || e) + ")."));
+      put(body, stateBox("Daten derzeit nicht verfügbar", "Der Screener-Datensatz konnte nicht geladen werden. Bitte später noch einmal versuchen."));
     });
 
     function renderTemplateHits(D, t, res, showKey, blocks) {
@@ -1339,7 +1339,7 @@
       page();
     }).catch(function (e) {
       results.removeAttribute("aria-busy");
-      put(results, [stepHead(5, "Treffer"), stateBox("Daten derzeit nicht verfügbar", "Der Screener-Datensatz konnte nicht geladen werden (" + String(e && e.message || e) + ").")]);
+      put(results, [stepHead(5, "Treffer"), stateBox("Daten derzeit nicht verfügbar", "Der Screener-Datensatz konnte nicht geladen werden. Bitte später noch einmal versuchen.")]);
     });
   }
   /** Trefferkarte mit Kriterien-Checkliste (Vorlagen und Assistent; Einordnung aus templates.js#evaluate). */
@@ -1495,7 +1495,8 @@
       body.removeAttribute("aria-busy");
       put(body, stateBox("Kein technisches Chartbild für " + T, e && e.message === "NOT_AVAILABLE"
         ? "Für dieses Kürzel liegt keine ausreichend lange, geprüfte Tagesreihe vor (mindestens etwa ein Jahr Handel, gültiger Kalender)."
-        : "Die Kursdaten konnten nicht geladen werden (" + String(e && e.message || e) + ").", el("a", { class: "tc-link", href: "#/chart", text: "Andere Aktie wählen" })));
+        /* Prüfung 29.11.2026: kein roher Fehlertext („HTTP 404“) in der Oberfläche; der Grund steht in der Konsole. */
+        : (console.warn("technical chart", T, e), e && /^HTTP 404/.test(e.message || "") ? "Für dieses Kürzel liegt kein technisches Chartbild vor." : "Die Kursdaten konnten gerade nicht geladen werden. Bitte später noch einmal versuchen."), el("a", { class: "tc-link", href: "#/chart", text: "Andere Aktie wählen" })));
     });
   }
 

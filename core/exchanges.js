@@ -78,10 +78,21 @@
   function venue(code) { return Object.prototype.hasOwnProperty.call(VENUES, key(code)) ? VENUES[key(code)] : null; }
   function pick(fn) { var o = {}; Object.keys(VENUES).forEach(function (k) { var r = fn(VENUES[k], k); if (r !== undefined) o[k] = r; }); return Object.freeze(o); }
 
+  /* Lesbarer Name eines europäischen Handelsplatzes für die Oberfläche (Prüfung 29.11.2026: „XETR“ stand als Börse
+     auf der Aktienseite). Schlüssel ist der Operating MIC des Europa-Katalogs; nur Beschriftung, keine Entscheidung
+     (Kalender: core/europe-exchange-calendar.js). Ein unbekannter Code bleibt, wie er ist. */
+  var MIC_LABELS = Object.freeze({
+    XETR: "Xetra", XAMS: "Euronext Amsterdam", XBRU: "Euronext Brüssel", XPAR: "Euronext Paris", XCSE: "Nasdaq Kopenhagen",
+    XSTO: "Nasdaq Stockholm", XMAD: "Börse Madrid", XMIL: "Borsa Italiana", XSWX: "SIX Swiss Exchange", XWBO: "Wiener Börse"
+  });
+  function label(code) { var k = key(code); return Object.prototype.hasOwnProperty.call(MIC_LABELS, k) ? MIC_LABELS[k] : (code === null || code === undefined ? "" : String(code)); }
+
   return Object.freeze({
     VERSION: VERSION,
     VENUES: VENUES,
     FAMILIES: FAMILIES,
+    MIC_LABELS: MIC_LABELS,
+    label: label,
     venue: venue,
     isRegular: function (code) { var x = venue(code); return !!(x && x.regular); },
     isOtc: function (code) { var x = venue(code); return !!(x && x.otc); },

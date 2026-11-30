@@ -2161,16 +2161,18 @@ var series = detail.series || {}; if (detail.region === "EUROPE" && series.sourc
 
     /* Stammdaten. Jede Zeile ist eine Angabe aus dem Master, keine
        abgeleitete Aussage. */
+    /* Prüfung 29.11.2026: keine internen Kennungen (vu_…), Versionsnamen oder ISO-Daten in der Oberfläche; die Gründe
+       stehen in Alltagssprache. Die Angaben selbst sind unverändert die des Verzeichnisses. */
+    var datumDe = function (iso) { var m = /^(\d{4})-(\d\d)-(\d\d)/.exec(String(iso || "")); return m ? m[3] + "." + m[2] + "." + m[1] : (iso || ""); };
     var zeilen = [
       ["Kürzel", inst.symbol],
-      ["Interne Kennung", inst.instrumentId],
-      ["Handelsplatz", inst.exchange + (inst.mic ? " (" + inst.mic + ")" : "")],
+      ["Handelsplatz", inst.exchange],
       ["Gattung", gattung + (inst.shareClass ? " · Klasse " + inst.shareClass : "")],
       ["Land", inst.country || "nicht bestimmbar"],
       ["Währung", inst.currency || "nicht angegeben"],
-      ["Erster Handelstag", inst.firstTradeDate || "nicht angegeben"],
+      ["Erster Handelstag", inst.firstTradeDate ? datumDe(inst.firstTradeDate) : "nicht angegeben"],
       ["Status", inst.active === false
-        ? "beendet" + (inst.delistedAt ? " am " + inst.delistedAt : "")
+        ? "beendet" + (inst.delistedAt ? " am " + datumDe(inst.delistedAt) : "")
         : (inst.active === true ? "laufendes Listing" : "nicht belegbar")],
       ["CIK (US-Meldekennung)", inst.cik || "keine"]
     ];
@@ -2188,19 +2190,19 @@ var series = detail.series || {}; if (detail.region === "EUROPE" && series.sourc
        eigentliche Nachricht der Seite. */
     var kannListe = [
       ["Kursverlauf", caps.HAS_PRICE_HISTORY,
-       "Für diesen Titel wird keine Kursreihe ausgeliefert. Der Datenweg kann sie liefern; " +
-       "die Reihen selbst bleiben bis zur Lizenzklärung in der Arbeitsablage."],
+       "Discover führt für diesen Titel keine Kursreihe."],
       ["Kursstand", caps.HAS_PRICE_SNAPSHOT,
-       "Absolute Kursniveaus realer Titel werden nach der Redistributionsregel nicht ausgeliefert."],
+       "Discover führt für diesen Titel keinen Kursstand. Liegt ein Schlusskurs vor, zeigt ihn die Aktienübersicht."],
       ["Geschäftszahlen", caps.HAS_FUNDAMENTALS || intelligenceModules.financials,
        inst.cik
-         ? "Der Titel hat eine CIK; normalisierte Geschäftszahlen liegen noch nicht vor."
-         : "Ohne CIK gibt es keinen Einreicher bei der US-Börsenaufsicht, dem Geschäftszahlen zuzuordnen wären."],
+         ? "Für diesen Titel liegen noch keine aufbereiteten Geschäftszahlen vor."
+         : "Für diesen Titel gibt es keine Pflichtmeldungen bei der US-Börsenaufsicht, aus denen Geschäftszahlen stammen könnten."],
       ["Bewertung", caps.HAS_VALUATION, "Bewertungskennzahlen brauchen Geschäftszahlen."],
       ["Analystenschätzungen", caps.HAS_ANALYSTS,
-       "Analystendaten sind lizenzpflichtig und nicht Teil dieses Systems."],
-      ["Themen", caps.HAS_THEMES, "Themen sind im Modell vorgesehen und noch nicht befüllt."]
+       "Analystenschätzungen sind nicht Teil des Angebots."],
+      ["Themen", caps.HAS_THEMES, "Diesem Titel ist noch kein Thema zugeordnet."]
     ];
+    var usKuerzel = /^[A-Z][A-Z0-9.\-]{0,9}$/.test(String(inst.symbol || "")) && (!inst.country || inst.country === "US");
     root.appendChild(el("section", { class: "dx-chapter dx-fade" }, [
       el("h2", { text: "Was für diesen Titel vorliegt" }),
       el("ul", { class: "dx-kann" }, kannListe.map(function (k) {
@@ -2208,18 +2210,17 @@ var series = detail.series || {}; if (detail.region === "EUROPE" && series.sourc
           el("b", { text: k[0] }),
           document.createTextNode(k[1] ? " liegt vor" : " liegt nicht vor — " + k[2])
         ]);
-      }))
+      })),
+      usKuerzel ? el("p", { class: "dx-hint" }, [el("a", { href: "/aktie/#/" + encodeURIComponent(inst.symbol), text: "Zur Aktienübersicht " + inst.symbol })]) : null
     ]));
 
     if (result.alternateListings && result.alternateListings.length) {
       root.appendChild(el("section", { class: "dx-chapter dx-fade" }, [
         el("h2", { text: "Weitere Listings unter diesem Kürzel" }),
         el("p", { class: "dx-hint", text:
-          "Dasselbe Kürzel wird an mehr als einem Handelsplatz geführt. Genau dafür trägt " +
-          "jedes Instrument eine eigene Kennung und nicht nur einen Ticker." }),
+          "Dasselbe Kürzel wird an mehr als einem Handelsplatz geführt." }),
         el("ul", { class: "dx-kann" }, result.alternateListings.map(function (a) {
-          return el("li", {}, [el("b", { text: a.exchange || "unbekannter Platz" }),
-                               document.createTextNode(" · " + a.instrumentId)]);
+          return el("li", {}, [el("b", { text: a.exchange || "unbekannter Platz" })]);
         }))
       ]));
     }
@@ -2227,8 +2228,7 @@ var series = detail.series || {}; if (detail.region === "EUROPE" && series.sourc
     root.appendChild(el("footer", { class: "dx-foot" }, [
       el("div", {}, [
         el("b", { text: "Quelle: " }),
-        document.createTextNode("Vision Universe® Company Master · " +
-          (result.masterVersion || "company-master") + " · Stand " + (result.asOf || "unbekannt"))
+        document.createTextNode("Wertpapier-Verzeichnis von Vision Universe® · Stand " + (result.asOf ? datumDe(result.asOf) : "unbekannt"))
       ]),
       el("div", { style: "margin-top:6px" }, [document.createTextNode(
         "Angezeigt werden nur vorhandene, freigegebene Informationen. Fehlende Kennzahlen " +

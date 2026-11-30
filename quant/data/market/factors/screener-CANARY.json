@@ -1,33 +1,33 @@
 {
-  "generatedAt": "2026-11-23T16:00:07.678Z",
+  "generatedAt": "2026-11-30T15:49:57.014Z",
   "gate": "CANARY",
   "universeSource": {
     "file": ".market-cache/tiingo/universe/universe.json",
-    "generatedAt": "2026-11-23T16:00:05.050Z",
-    "rows": 109386
+    "generatedAt": "2026-11-30T15:49:54.565Z",
+    "rows": 109430
   },
   "universeFile": null,
   "provider": "tiingo",
   "engine": "market-factors-1.0.0",
   "benchmark": {
     "id": "SPY",
-    "bars": 8512,
-    "last": "2026-11-20",
+    "bars": 8516,
+    "last": "2026-11-27",
     "returnBasis": "SPLIT_ADJUSTED_PRICE",
     "priceSource": "RECONSTRUCTED_FROM_SPLIT_FACTOR",
     "adjustmentStatus": "adjusted",
     "adjustmentClaim": null,
     "maxLagSessions": 1,
-    "newestSecurityDate": "2026-11-20",
+    "newestSecurityDate": "2026-11-27",
     "lagBehindNewestSessions": 0,
     "securitiesWithoutRelativeStrength": 0,
     "state": "CURRENT"
   },
   "run": {
     "source": "github-actions",
-    "runId": "45210845142",
-    "commit": "78565db592b04949c5cb9449bb146c73a3a50211",
-    "runtimeMs": 196,
+    "runId": "46454245649",
+    "commit": "40cd219d022c1ade74f15eda74f194ff173ac030",
+    "runtimeMs": 193,
     "msPerSymbol": 39
   },
   "redistribution": {
@@ -43,11 +43,13 @@
       "id": "aboveSMA20",
       "label": "Alle Aktien ueber SMA20",
       "kind": "boolean",
-      "matched": 0,
-      "notMatched": 5,
+      "matched": 1,
+      "notMatched": 4,
       "notEvaluable": 0,
       "evaluatedOf": 5,
-      "tickers": [],
+      "tickers": [
+        "AAPL"
+      ],
       "tickersTruncated": false,
       "notEvaluableSample": [],
       "notEvaluableNote": null
@@ -71,12 +73,13 @@
       "id": "aboveSMA100",
       "label": "Alle Aktien ueber SMA100",
       "kind": "boolean",
-      "matched": 1,
-      "notMatched": 4,
+      "matched": 2,
+      "notMatched": 3,
       "notEvaluable": 0,
       "evaluatedOf": 5,
       "tickers": [
-        "AAPL"
+        "AAPL",
+        "MSFT"
       ],
       "tickersTruncated": false,
       "notEvaluableSample": [],
@@ -103,11 +106,13 @@
       "id": "aboveSMA20And50And200",
       "label": "Ueber SMA20 und SMA50 und SMA200",
       "kind": "boolean",
-      "matched": 0,
-      "notMatched": 5,
+      "matched": 1,
+      "notMatched": 4,
       "notEvaluable": 0,
       "evaluatedOf": 5,
-      "tickers": [],
+      "tickers": [
+        "AAPL"
+      ],
       "tickersTruncated": false,
       "notEvaluableSample": [],
       "notEvaluableNote": null
@@ -116,11 +121,13 @@
       "id": "aboveAllSMA",
       "label": "Ueber allen vier Durchschnitten",
       "kind": "boolean",
-      "matched": 0,
-      "notMatched": 5,
+      "matched": 1,
+      "notMatched": 4,
       "notEvaluable": 0,
       "evaluatedOf": 5,
-      "tickers": [],
+      "tickers": [
+        "AAPL"
+      ],
       "tickersTruncated": false,
       "notEvaluableSample": [],
       "notEvaluableNote": null
@@ -142,11 +149,13 @@
       "id": "within5PctOf52wHigh",
       "label": "Innerhalb 5 % vom 52-Wochen-Hoch",
       "kind": "boolean",
-      "matched": 0,
-      "notMatched": 5,
+      "matched": 1,
+      "notMatched": 4,
       "notEvaluable": 0,
       "evaluatedOf": 5,
-      "tickers": [],
+      "tickers": [
+        "AAPL"
+      ],
       "tickersTruncated": false,
       "notEvaluableSample": [],
       "notEvaluableNote": null
@@ -155,13 +164,11 @@
       "id": "volumeBreakout",
       "label": "Volumen-Ausbruch (Tagesvolumen >= 2x 20-Tage-Mittel)",
       "kind": "boolean",
-      "matched": 1,
-      "notMatched": 4,
+      "matched": 0,
+      "notMatched": 5,
       "notEvaluable": 0,
       "evaluatedOf": 5,
-      "tickers": [
-        "NVDA"
-      ],
+      "tickers": [],
       "tickersTruncated": false,
       "notEvaluableSample": [],
       "notEvaluableNote": null

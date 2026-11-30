@@ -244,6 +244,8 @@ test("Titel ohne volle Historie fragen die Kursansicht nicht an (keine zusaetzli
   const s = api(true);
   await s.getStockIntelligence("PLTR");
   assert.ok(!s.loads.some((p) => p.includes(".chart.json")), "PLTR hat keine volle Historie");
+  /* Prüfung 29.11.2026: auch die volle Tagesdatei gibt es nur für fullHistory; der Abruf war ein 404 je Aufruf. */
+  assert.ok(!s.loads.some((p) => p.includes("/golden-preview/daily/")), "PLTR: kein Abruf im Verzeichnis der vollen Historie");
 });
 
 test("Ein Fehler beim Ausschnitt ist kein Fehler der Seite: kaputte Ansicht, Rueckfall auf die Quelle", async () => {
