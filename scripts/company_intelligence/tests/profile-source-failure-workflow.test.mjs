@@ -232,10 +232,10 @@ test('Simulation: Wecker-Lauf (publish leer, zeitplan gesetzt) scheitert nach de
  const r=await simulate({inputs:{publish:false,zeitplan:'47 16 * * *'},fail:{run:'failure'},health:H({runId:'5'}),probe:P()});
  for(const id of ['dispatch','served','liveqa','observe'])assert(!r.ran.has(id),id+' bleibt im Wecker-Lauf uebersprungen');
  assert(r.ran.has('decide'));assert.equal(r.decision.decision,'ROLLBACK_ONLY');assert.equal(r.decision.generation,'gen-new');
- assert(r.ran.has('rollback'),'Rueckrollen-Schritt laeuft');assert.equal(r.closeRan,false,'nie Gate schliessen, nie OFF-Dispatch');
+ assert(r.ran.has('rollback_scheduled'),'Zeiger-Rueckrollen laeuft');assert(!r.ran.has('rollback'),'refresh-run rollback (ROLLBACK_46) laeuft im Wecker-Lauf nie');assert.equal(r.closeRan,false,'nie Gate schliessen, nie OFF-Dispatch');
  // Fehler vor dem Zeiger (GENERATION_REGRESSION): nichts zurueckzunehmen
  const pre=await simulate({inputs:{publish:false,zeitplan:'47 16 * * *'},fail:{run:'failure'},health:H({runId:'5',published:false}),probe:new Error('darf nicht gelesen werden')});
- assert.equal(pre.decision.decision,'NO_ACTION');assert(!pre.ran.has('rollback'));assert.equal(pre.closeRan,false);
+ assert.equal(pre.decision.decision,'NO_ACTION');assert(!pre.ran.has('rollback')&&!pre.ran.has('rollback_scheduled'));assert.equal(pre.closeRan,false);
 });
 test('Mutation (Verhalten): wuerde der Schliess-Schritt wieder pauschal bei failure() laufen, schliesst der Fehler vor der Mutation das Gate',async()=>{
  const bad=structuredClone(wf);closeStep(bad.jobs.upgrade.steps).if='always() && failure() && inputs.publish';
@@ -264,4 +264,12 @@ test('Mutation: Wecker-Laeufe ohne Rueckrollen (decide nur bei inputs.publish) w
  assert.deepEqual(problems(wf),[]);
  assert(mutate(s=>{find(s,'decide').if="always() && inputs.publish && (failure() || cancelled())";}).length);
  assert(mutate(s=>{delete find(s,'decide').env.WECKER;}).length);
+});
+
+test('Wecker-Rueckrollen: nur Zeiger-Skript, nie refresh-run rollback, Erwartungs-Generation ueber env',()=>{
+ const step=find(wf.jobs.upgrade.steps,'rollback_scheduled');
+ assert.equal(step.run,'node scripts/company_intelligence/scheduled-pointer-rollback.mjs --expect-generation "$EXPECT_GENERATION"');
+ assert.equal(step.env.EXPECT_GENERATION,'${{ steps.decide.outputs.generation }}');
+ assert.match(step.if,/!inputs\.publish/);assert.match(step.if,/ROLLBACK_ONLY/);assert.doesNotMatch(step.run,/refresh-run|production-release|disable/);
+ assert.match(String(find(wf.jobs.upgrade.steps,'rollback').if),/inputs\.publish/,'der manuelle Rollback bleibt auf publish=true beschraenkt');
 });
