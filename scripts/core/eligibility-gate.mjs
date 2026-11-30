@@ -24,9 +24,20 @@ function statusMap(doc) {
   for (const d of doc.decisions || []) m.set(d.securityId || d.ticker, d.product_eligibility ?? d.status);
   return m;
 }
+function reasonMap(doc) {
+  const m = new Map();
+  for (const d of doc.decisions || []) m.set(d.securityId || d.ticker, d.product_eligibility_reason ?? d.reason ?? null);
+  return m;
+}
+/* Rueckfall belegter Nicht-Aktien (Steuerung 30.11.2026, Fall ATLCL): ein Titel, der als Nicht-Aktie (Anleihe, ETF,
+   Fonds, Warrant, Unit ...) ausgeschlossen war, darf nie still ins Produkt zurueck. Endet seine Notierung, verschwindet
+   oft die Verzeichniszeile, die die Gattung belegte, und der Stamm stuft ihn ohne Namen als Stammaktie ein. Ein solcher
+   Wechsel zu ELIGIBLE ist immer freigabepflichtig (Freigabeliste je securityId), unabhaengig von den Grenzen. */
+export const NON_EQUITY_REASON = /^CONFIRMED_NON_EQUITY:|ETF|FUND|CLOSED_END/;
 
 export function evaluate({ prev, next, prevUniverse, nextUniverse, limits, approval = null, prevSha256 = null, successions = null, cikByTicker = null, autoAdded = null }) {
-  const a = statusMap(prev), b = statusMap(next), transitions = {}, samples = {};
+  const a = statusMap(prev), b = statusMap(next), prevReason = reasonMap(prev), transitions = {}, samples = {};
+  const nonEquityBack = [];
   const approved = new Map((approval?.changes || []).map((c) => [c.securityId, `${c.from}->${c.to}`]));
   const used = new Set(), failures = [];
   if (approval && approval.prevSha256 !== prevSha256) failures.push("Freigabeliste gilt fuer einen anderen Vorstand (prevSha256)");
@@ -36,6 +47,7 @@ export function evaluate({ prev, next, prevUniverse, nextUniverse, limits, appro
     if (p === undefined || p === s) continue;
     if (approved.get(id) === `${p}->${s}`) { used.add(id); approvedChanges++; continue; }
     statusChanges++;
+    if (s === "ELIGIBLE" && NON_EQUITY_REASON.test(prevReason.get(id) || "")) nonEquityBack.push(`${id} (${prevReason.get(id)})`);
     const k = `${p}->${s}`; transitions[k] = (transitions[k] || 0) + 1;
     (samples[k] = samples[k] || []).length < 10 && samples[k].push(id);
   }
@@ -78,12 +90,13 @@ export function evaluate({ prev, next, prevUniverse, nextUniverse, limits, appro
   const counted = { statusChanges, eligibleToExcluded: transitions["ELIGIBLE->EXCLUDED"] || 0,
                     productUniverseDeltaPct: Math.round(deltaPct * 100) / 100, universeMembersChanged: added + removed };
   for (const [k, max] of Object.entries(limits)) if (k in counted && counted[k] > max) failures.push(`${k} ${counted[k]} > ${max}`);
+  if (nonEquityBack.length) failures.push(`Rueckfall belegter Nicht-Aktie ins Produkt ohne Freigabe (${nonEquityBack.length}): ${nonEquityBack.slice(0, 5).join(", ")} - Gattung pruefen, ggf. Eintrag in quant/config/confirmed-non-equity.json; Wiederaufnahme nur mit Freigabeliste`);
   const unused = [...approved.keys()].filter((id) => !used.has(id));
   if (unused.length) failures.push(`${unused.length} freigegebene Wechsel ungenutzt (z. B. ${unused.slice(0, 5).join(", ")})`);
   if (membersUnused.length) failures.push(`${membersUnused.length} freigegebene Zugaenge fehlen (${membersUnused.slice(0, 5).join(", ")})`);
   if ((next.counts?.universeMembers ?? 0) !== (next.decisions || []).length) failures.push("Zaehlung im Kopf != Entscheidungen");
   return { schema: "vu-eligibility-gate-report-1", decision: failures.length ? "BLOCKED" : "COMMIT", failures, counted, limits,
-           productUniverse: { before: pu, after: nu }, transitions, samples, successionReplacements: replacements,
+           productUniverse: { before: pu, after: nu }, transitions, samples, nonEquityBack, successionReplacements: replacements,
            autoMembersAdded: autoAdded ? addedIds.filter((id) => autoIds.has(id)).length : null,
            approval: approval ? { id: approval.id, approved: approved.size, applied: approvedChanges, unused: unused.length,
                                   membersAdded: addedIds.filter((id) => membersApproved.has(id)).length } : null };
