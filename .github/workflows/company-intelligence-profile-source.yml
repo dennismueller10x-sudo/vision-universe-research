@@ -184,9 +184,13 @@ jobs:
           node scripts/company_intelligence/refresh-run.mjs observe --health "$RUNNER_TEMP/ci-profile-source/health.json"
       - name: Decide whether a failure may touch the production gate
         id: decide
-        if: always() && inputs.publish && (failure() || cancelled())
+        # Auch Wecker-Laeufe (publish leer, zeitplan gesetzt): Der Laufschritt schreibt dort mit --publish den GOOD-Zeiger, Dispatch/Served/
+        # Live-QA/Observe sind uebersprungen. Scheitert oder bricht der Lauf nach dem Zeiger ab, setzt ROLLBACK_ONLY (nur die eigene
+        # Generation, --expect-generation) den Zeiger zurueck, damit der naechste Voll-Release nichts Unverifiziertes ausliefert (30.11.2026).
+        if: always() && (inputs.publish || inputs.zeitplan != '') && (failure() || cancelled())
         env:
           PUBLISH: ${{ inputs.publish }}
+          WECKER: ${{ !inputs.publish && inputs.zeitplan != '' }}
           RECOVER_FULL_SCOPE: ${{ inputs.recover_full_scope }}
           REPORT_ROOT: ${{ runner.temp }}/ci-profile-source
           OUTCOME_RUN: ${{ steps.run.outcome }}

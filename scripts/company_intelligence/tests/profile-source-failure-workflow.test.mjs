@@ -54,6 +54,9 @@ function problems(workflow){
  for(const k of ['run','dispatch','served','liveqa','observe'])if(decide.env?.['OUTCOME_'+k.toUpperCase()]!==`\${{ steps.${k}.outcome }}`)add('decide: OUTCOME_'+k.toUpperCase());
  if(decide.env?.PUBLISH!=='${{ inputs.publish }}'||decide.env?.RECOVER_FULL_SCOPE!=='${{ inputs.recover_full_scope }}')add('decide: PUBLISH/RECOVER_FULL_SCOPE ueber env');
  if(/GH_TOKEN|GITHUB_TOKEN/.test(JSON.stringify(decide.env||{})))add('decide darf keinen Schreibtoken bekommen');
+ // Wecker-Laeufe (publish leer): Zeiger nach Fehler/Abbruch zuruecksetzen (30.11.2026); nie das Gate schliessen
+ if(!/inputs\.zeitplan != ''/.test(String(decide.if)))add('decide: Wecker-Laeufe fehlen in der Bedingung');
+ if(decide.env?.WECKER!=="${{ !inputs.publish && inputs.zeitplan != '' }}")add('decide: WECKER-Eingabe fehlt');
  if(!/failure-gate-decision\.mjs decide\s*$/.test(decide.run.trim()))add('decide: Befehl');
  if(/rollback|disable|workflow run/.test(decide.run))add('decide darf nichts veraendern');
  // Basis wird vor dem mutierenden Schritt gelesen und kann den Lauf nicht scheitern lassen
@@ -118,7 +121,7 @@ function evalIf(expression,ctx){
  const value=Function('steps','inputs','always','failure','success','cancelled',`"use strict";return (${src});`)(ctx.steps,ctx.inputs,()=>true,()=>ctx.failed,()=>!ctx.failed,()=>ctx.cancelled);
  return has?!!value:(!ctx.failed&&!ctx.cancelled&&!!value);
 }
-const resolveEnv=(value,ctx)=>String(value).replace(/\$\{\{\s*([\w.]+)\s*\}\}/g,(_,path)=>{
+const resolveEnv=(value,ctx)=>String(value).replace(/\$\{\{\s*(!?inputs\.\w+(?:\s*(?:&&|\|\|)\s*!?inputs\.\w+(?:\s*!=\s*'[^']*')?)*(?:\s*!=\s*'[^']*')?)\s*\}\}/g,(_,expr)=>String(Function('inputs',`"use strict";return (${expr});`)(ctx.inputs))).replace(/\$\{\{\s*([\w.]+)\s*\}\}/g,(_,path)=>{
  const p=path.split('.');
  if(p[0]==='steps')return ctx.steps[p[1]]?.[p[2]]?.[p[3]]??(ctx.steps[p[1]]?.[p[2]]??'');
  if(p[0]==='inputs')return String(ctx.inputs[p[1]]);
@@ -222,8 +225,17 @@ test('Simulation: Abbruch (cancelled) nach Veroeffentlichung wird ausgewertet, A
  assert.equal(preBad.decision.decision,'CLOSE_GATE');
 });
 test('Simulation: Verifikationslauf (publish=false) fuehrt weder Live-Schritte noch Entscheidung aus',async()=>{
- const r=await simulate({inputs:{publish:false},fail:{run:'failure'}});
- for(const id of ['baseline','dispatch','served','liveqa','observe','decide'])assert(!r.ran.has(id),id);assert.equal(r.closeRan,false);
+ const r=await simulate({inputs:{publish:false,zeitplan:''},fail:{run:'failure'}});
+ for(const id of ['baseline','dispatch','served','liveqa','observe','decide','rollback'])assert(!r.ran.has(id),id);assert.equal(r.closeRan,false);
+});
+test('Simulation: Wecker-Lauf (publish leer, zeitplan gesetzt) scheitert nach dem GOOD-Zeiger => Zeiger zurueck, Gate bleibt',async()=>{
+ const r=await simulate({inputs:{publish:false,zeitplan:'47 16 * * *'},fail:{run:'failure'},health:H({runId:'5'}),probe:P()});
+ for(const id of ['dispatch','served','liveqa','observe'])assert(!r.ran.has(id),id+' bleibt im Wecker-Lauf uebersprungen');
+ assert(r.ran.has('decide'));assert.equal(r.decision.decision,'ROLLBACK_ONLY');assert.equal(r.decision.generation,'gen-new');
+ assert(r.ran.has('rollback'),'Rueckrollen-Schritt laeuft');assert.equal(r.closeRan,false,'nie Gate schliessen, nie OFF-Dispatch');
+ // Fehler vor dem Zeiger (GENERATION_REGRESSION): nichts zurueckzunehmen
+ const pre=await simulate({inputs:{publish:false,zeitplan:'47 16 * * *'},fail:{run:'failure'},health:H({runId:'5',published:false}),probe:new Error('darf nicht gelesen werden')});
+ assert.equal(pre.decision.decision,'NO_ACTION');assert(!pre.ran.has('rollback'));assert.equal(pre.closeRan,false);
 });
 test('Mutation (Verhalten): wuerde der Schliess-Schritt wieder pauschal bei failure() laufen, schliesst der Fehler vor der Mutation das Gate',async()=>{
  const bad=structuredClone(wf);closeStep(bad.jobs.upgrade.steps).if='always() && failure() && inputs.publish';
@@ -246,4 +258,10 @@ test('Pages-Auslieferung der Wiederherstellung (23.11.2026, Lauf 45110356958): e
  assert.match(served.run,/PROFILE_SOURCE_GENERATION_NOT_SERVED/);assert.ok(Number(/Date\.now\(\)\+(\d+)\*60000/.exec(served.run)[1])<=5);
  assert.ok(closeStep(job.steps),'Fehlerpfad-Schritt bleibt');
  assert.equal(dispatch.env.GH_TOKEN,'${{ secrets.GITHUB_TOKEN }}');
+});
+
+test('Mutation: Wecker-Laeufe ohne Rueckrollen (decide nur bei inputs.publish) werden erkannt',()=>{
+ assert.deepEqual(problems(wf),[]);
+ assert(mutate(s=>{find(s,'decide').if="always() && inputs.publish && (failure() || cancelled())";}).length);
+ assert(mutate(s=>{delete find(s,'decide').env.WECKER;}).length);
 });

@@ -14,6 +14,8 @@
  * OUTCOME_DISPATCH, OUTCOME_SERVED, OUTCOME_LIVEQA, OUTCOME_OBSERVE (steps.<id>.outcome).
  * Aufruf: `node failure-gate-decision.mjs baseline` (vor dem Lauf, schreibt baseline.json) bzw. `... decide` (Standard).
  *
+ * Wecker-Laeufe (publish leer, zeitplan gesetzt, env WECKER=true): nur decideScheduled (ROLLBACK_ONLY oder NO_ACTION, nie CLOSE_GATE).
+ *
  * Entscheidungsmatrix (Reihenfolge ist verbindlich):
  *  1 kein Produktionslauf (PUBLISH != true)                               NO_ACTION  NO_PRODUCTION_PUBLICATION
  *  2 keine eigene Mutation (Setup, Quellen, Tests, Vorschau-Browser ...)  NO_ACTION  PRE_MUTATION_FAILURE
@@ -63,7 +65,26 @@ export function deriveMutation({publish,outcomes={},health=null,runId=null}){
 const usable=probe=>!!probe&&probe.available===true&&(CLOSED_GATES.includes(probe.gateState)||['FOUND','ABSENT'].includes(probe.served?.status));
 
 /** Reine Entscheidung. Alle Zustaende kommen als Parameter; kein I/O. */
-export function decide({publish=false,recover=false,outcomes={},health=null,baseline=null,probe=null,runId=null}={}){
+/** Wecker-Lauf (publish leer, zeitplan gesetzt; der Laufschritt schreibt dennoch mit --publish den GOOD-Zeiger, die Schritte Dispatch/Served/
+    Live-QA/Observe sind uebersprungen). Sicherheitsluecke (BG/Steuerung 30.11.2026): scheitert oder bricht der Lauf NACH dem Zeiger-Schreiben ab,
+    blieb die unverifizierte Generation im Zeiger und der naechste Voll-Release haette sie ausgeliefert. Jetzt fail-closed auf den Vorgaenger:
+    nur ROLLBACK_ONLY (nie Gate schliessen, nie ein fremdes GOOD), nur mit Beleg (health.json desselben Laufs, published true). */
+export function decideScheduled({outcomes={},health=null,probe=null,runId=null}={}){
+ const h=health&&typeof health==='object'&&(!runId||String(health.runId)===String(runId))?health:null;
+ const mutation=h?.published===true&&h.verification!==true?MUTATION.YES:MUTATION.NO;
+ const out=(decision,reason,rollback=false)=>({decision,reason,rollback,mutation});
+ if(!FAILED.includes(outcomes.run))return out(DECISION.NONE,'NO_RELEVANT_STEP_FAILURE');
+ if(mutation!==MUTATION.YES)return out(DECISION.NONE,outcomes.run==='cancelled'?'CANCELLED_WITHOUT_PUBLICATION_EVIDENCE':'PRE_MUTATION_FAILURE');
+ const expected=h.consumerGeneration||null;
+ if(!expected)return out(DECISION.NONE,'NO_EXPECTED_GENERATION');
+ // Probe lesbar und der Zeiger traegt eine andere Generation: nicht unseres, nichts zurueckzunehmen. Sonst (auch unlesbar) wird mit
+ // --expect-generation zurueckgesetzt; refresh-run rollback schreibt bei GENERATION_MISMATCH nichts.
+ if(probe?.available===true&&probe.goodGeneration!==expected)return out(DECISION.NONE,'POINTER_NOT_OURS');
+ return out(DECISION.ROLLBACK,'SCHEDULED_RUN_FAILED_AFTER_GOOD_POINTER',true);
+}
+
+export function decide({publish=false,recover=false,scheduled=false,outcomes={},health=null,baseline=null,probe=null,runId=null}={}){
+ if(!publish&&scheduled)return decideScheduled({outcomes,health,probe,runId});
  const mutation=deriveMutation({publish,outcomes,health,runId});
  const out=(decision,reason,rollback=false)=>({decision,reason,rollback,mutation});
  if(!publish)return out(DECISION.NONE,'NO_PRODUCTION_PUBLICATION');
@@ -133,19 +154,23 @@ export async function main(argv=process.argv.slice(2),env=process.env,{driverFac
   console.log(`Produktionsbasis (nur lesend): gate=${safe(probe.gateState)} served=${safe(probe.served?.status)} verfuegbar=${probe.available}`);
   return probe;
  }
- const publish=env.PUBLISH==='true',recover=env.RECOVER_FULL_SCOPE==='true',runId=env.GITHUB_RUN_ID||null;
+ const publish=env.PUBLISH==='true',recover=env.RECOVER_FULL_SCOPE==='true',scheduled=env.WECKER==='true'&&!publish,runId=env.GITHUB_RUN_ID||null;
  const outcomes={run:env.OUTCOME_RUN,dispatch:env.OUTCOME_DISPATCH,served:env.OUTCOME_SERVED,liveqa:env.OUTCOME_LIVEQA,observe:env.OUTCOME_OBSERVE};
  const health=readJson(join(root,'health.json')),baseline=readJson(join(root,'baseline.json'));
  let result;
  try{
   // Die Probe ist nur noetig, wenn eine Mutation vorliegt; Fehler vor der Mutation brauchen keinen R2-Zugriff.
-  const needsProbe=publish&&deriveMutation({publish,outcomes,health,runId})!==MUTATION.NO&&outcomes.liveqa!=='failure';
+  const needsProbe=scheduled?decideScheduled({outcomes,health,probe:null,runId}).decision===DECISION.ROLLBACK
+   :publish&&deriveMutation({publish,outcomes,health,runId})!==MUTATION.NO&&outcomes.liveqa!=='failure';
   const probe=needsProbe?await(probeFn||(async()=>probeProduction({driver:await makeDriver(),fetcher})))():null;
-  result=decide({publish,recover,outcomes,health,baseline,probe,runId});
+  result=decide({publish,recover,scheduled,outcomes,health,baseline,probe,runId});
  }catch(error){
+  if(scheduled){const d=decideScheduled({outcomes,health,probe:null,runId});result={...d,reason:d.decision===DECISION.ROLLBACK?'SCHEDULED_RUN_FAILED_AFTER_GOOD_POINTER_PROBE_ERROR':d.reason};}
+  else{
   // Fail-closed: bei einem Fehler der Entscheidung selbst nur bei (moeglicher) Mutation schliessen.
   const mutation=deriveMutation({publish,outcomes,health,runId});
   result=mutation===MUTATION.NO?{decision:DECISION.NONE,reason:'PRE_MUTATION_FAILURE',rollback:false,mutation}:{decision:DECISION.CLOSE,reason:'DECISION_ERROR_FAIL_CLOSED_'+safe(error?.name),rollback:false,mutation};
+  }
  }
  const line=`Fehlerpfad-Entscheidung: ${result.decision} (${safe(result.reason)}), eigene Mutation=${result.mutation}, run=${stage(outcomes.run)} dispatch=${stage(outcomes.dispatch)} served=${stage(outcomes.served)} liveqa=${stage(outcomes.liveqa)} observe=${stage(outcomes.observe)}`;
  console.log(line);
