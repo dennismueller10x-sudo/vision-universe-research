@@ -14,6 +14,7 @@
 #   STRIPE_SECRET_KEY        sk_test_… bzw. rk_test_… (Restricted Key empfohlen)
 #   STRIPE_WEBHOOK_SECRET    whsec_…
 #   BREVO_API_KEY            Brevo-API-Schluessel fuer Transaktions-E-Mails (Kuendigungsbestaetigung)
+#   VU_ALERT_LINK_SECRET    zufaellig, mindestens 32 Zeichen: signiert die Abmeldelinks der Alarm-Sammelmail (docs/accounts/BREVO.md Abschnitt C)
 #   STRIPE_PORTAL_CONFIGURATION  bpc_… (kein Geheimnis; setzt "Konten — Entwicklungsumgebung einrichten")
 #   STRIPE_WEBHOOK_SECRET wird ebenfalls von diesem Einrichtungs-Workflow gesetzt.
 # =============================================================================
@@ -93,6 +94,15 @@ VU_BACKTEST_REVIEW_ENABLED = "false"
 # Pruefung durch einen Anwalt (Owner 16.11.2026; docs/accounts/FREIGABEN.md, docs/legal/EINORDNUNG.md). Einschalten nur
 # per eigenem PR zusammen mit der vorbereiteten Migration (supabase/prepared/) und dem Frontend-Schalter.
 VU_SUPERTRADER_ALERTS_ENABLED = "false"
+# Alarme zustellbar (Owner 29.11.2026): E-Mail-Sammelmail fuer Watchlist-Ereignisse und frei waehlbare Kursschwellen
+# (/v1/alerts*, /alarme/abmelden, Cron). Eingebaut, AUS bis zur E-Mail-Abnahme (docs/accounts/BREVO.md Abschnitt C,
+# docs/accounts/FREIGABEN.md). Einschalten nur per eigenem PR zusammen mit der vorbereiteten Migration
+# (supabase/prepared/watchlist_alerts.sql) und dem Frontend-Schalter ALARME_KONTO (konto/alarme.js).
+# Zusaetzlich noetig: Worker-Secret VU_ALERT_LINK_SECRET (signiert die Abmeldelinks; ohne es wird keine Mail verschickt).
+VU_WATCHLIST_ALERTS_ENABLED = "false"
+# Sammelmail fruehestens ab dieser UTC-Stunde; Obergrenze je UTC-Tag (Brevo-Kontingent).
+VU_ALERT_MAIL_HOUR_UTC = "6"
+VU_ALERT_MAIL_DAILY_CAP = "250"
 
 # =============================================================================
 # PRODUKTION (eine einzige Infrastruktur, docs/accounts/PRODUCTION.md)
@@ -172,3 +182,7 @@ VU_BREVO_LIST_NEWSLETTER = "4"
 VU_BACKTEST_REVIEW_ENABLED = "true"
 # Supertrader „Folgen“/„Melden“: AUS bis zur Anwaltspruefung (siehe [vars], docs/accounts/FREIGABEN.md).
 VU_SUPERTRADER_ALERTS_ENABLED = "false"
+# Alarme zustellbar (E-Mail-Sammelmail, Kursschwellen): AUS bis zur E-Mail-Abnahme (siehe [vars], docs/accounts/BREVO.md Abschnitt C).
+VU_WATCHLIST_ALERTS_ENABLED = "false"
+VU_ALERT_MAIL_HOUR_UTC = "6"
+VU_ALERT_MAIL_DAILY_CAP = "250"

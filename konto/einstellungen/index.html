@@ -50,6 +50,25 @@
 <ul class="ka-st-list" id="st-meldungen-stocks"></ul>
 <p class="ka-hint">Meldungen beschreiben Regel-Ergebnisse der Methode, für alle gleich. Forschung, nicht zertifiziert. Keine Empfehlung. <a class="ka-link" href="/supertrader/">Zum Supertrader</a></p>
 </section>
+<section class="ka-card ka-st" id="alarme" hidden aria-labelledby="alarme-title">
+<h2 id="alarme-title">Alarme per E-Mail und Kursschwellen</h2>
+<p class="ka-muted" id="alarme-status" role="status" aria-live="polite"></p>
+<h3 class="ka-legend">Zustellweg E-Mail je Alarm-Art</h3>
+<div id="alarme-email"></div>
+<p class="ka-hint" id="alarme-consent"></p>
+<div class="ka-actions"><button class="ka-btn ka-btn--secondary" type="button" id="alarme-email-save">E-Mail-Zustellung speichern</button></div>
+<p class="ka-hint">Höchstens eine Sammelmail am Tag mit allen Ereignissen zu Titeln deiner Watchlist, mit Stichtag und Abmeldelink. Kein Newsletter. Eine Nachricht beschreibt, dass eine Regel erfüllt ist oder sich Daten geändert haben, und ist keine Kauf- oder Verkaufsaufforderung. Den Zustellweg App stellst du oben unter „Benachrichtigungen“ ein.</p>
+<h3 class="ka-legend">Kursschwellen</h3>
+<ul class="ka-st-list" id="alarme-thresholds"></ul>
+<form id="alarme-threshold-form" novalidate hidden>
+<div class="ka-field"><label for="alarme-threshold-title">Titel deiner Watchlist</label><select class="ka-input" id="alarme-threshold-title"></select></div>
+<div class="ka-field"><label for="alarme-threshold-direction">Bedingung</label><select class="ka-input" id="alarme-threshold-direction"><option value="above">Kurs über</option><option value="below">Kurs unter</option></select></div>
+<div class="ka-field"><label for="alarme-threshold-value">Kurs (Währung des Listings)</label><input class="ka-input" id="alarme-threshold-value" type="text" inputmode="decimal" autocomplete="off" maxlength="14"></div>
+<div class="ka-actions"><button class="ka-btn ka-btn--secondary" type="submit">Schwelle anlegen</button></div>
+</form>
+<p class="ka-muted" id="alarme-threshold-status" role="status" aria-live="polite"></p>
+<p class="ka-hint">Verglichen wird der veröffentlichte Tagesschluss in der Währung des Listings. Bei einem Aktiensplit wird die Schwelle nicht umgerechnet. Eine Schwelle löst einmal aus und ruht dann, bis du sie wieder aktivierst.</p>
+</section>
 <form class="ka-card ka-form" id="ka-password" novalidate>
 <h2 id="sicherheit">Passwort und Sicherheit</h2>
 <input type="email" autocomplete="username" hidden aria-hidden="true" tabindex="-1">
@@ -83,5 +102,6 @@
 <script src="/konto/account-api.js"></script>
 <script src="/konto/konto.js"></script>
 <script src="/konto/supertrader-meldungen.js"></script>
+<script src="/konto/alarme.js"></script>
 </body>
 </html>

@@ -13,6 +13,9 @@ name: Produktuniversum (Eignung aus dem Security Master, mit Gate)
 # neu gebaut, und die Materialisierung wird
 # mit force neu angestossen (Technical-Signale). Sonst scheitern alle Laeufe mit Public-Data-Hygiene, auch
 # der naechtliche Marktdatenlauf vor seiner Materialisierung (Befund 05.11.2026: 131 ETFs nach dem Nachholen).
+# Ruhende Notierungen (29.11.2026): tote Titel und Pfennigwerte gehen ueber dieselbe Kette (apply-dormant-listings.mjs,
+# Schalter quant/config/dormant-listings.json); ihre Reihen sichert die Umfangsfolge wie jede andere privat nach R2, bevor
+# sie sie entfernt, und Forschungsreihen muessen vorher eingefroren sein (Schritt "Forschungsreihen der Abgaenge").
 # Zeitplan: core/registry/schedule.json (Wecker, Eintrag security-master-eligibility-schnellweg), RUNBOOK §10.
 run-name: ${{ inputs.zeitplan && format('{0} · Takt {1}', github.workflow, inputs.zeitplan) || '' }}
 on:
@@ -49,6 +52,10 @@ on:
         description: 'Mitgliedschaft erweitern: nur diese Ticker anhaengen (komma-getrennt; neuer Stamm aus der Anbieterliste, Stamm-Gate, Freigabe membersAdded)'
         type: string
         default: ''
+      ruhende_probe:
+        description: 'Probelauf: Regel "ruhende Notierungen" (tote Titel, Pfennigwerte) einschalten, obwohl quant/config/dormant-listings.json sie noch nicht einschaltet; nur ohne commit (Kandidat fuer die Freigabeliste im Artefakt)'
+        type: boolean
+        default: false
       neuzugaenge:
         description: 'Dauerregel von Hand: neue Titel mit SEC-Abgleich anhaengen, hoechstens autoMembersAdded (core/registry/eligibility-gate.json); nach dem Wochenlauf automatisch'
         type: boolean
@@ -140,8 +147,12 @@ jobs:
         # Nur Umfangsfolgen (Steuerung 21.11.2026): die committete Eignung bleibt, nichts wird neu gerechnet oder abgerufen
         # (21.11.: nasdaqtrader.com HTTP 503 blockierte sonst das reine Nachziehen). Die Neuberechnung bleibt fail closed.
         if: ${{ !(github.event_name == 'workflow_dispatch' && !inputs.zeitplan && inputs.umfangsfolgen == true && inputs.erweiterung == '' && inputs.neuzugaenge != true && inputs.approved_catchup != true) }}
+        env:
+          IN_RUHENDE: ${{ inputs.ruhende_probe }}
+          IN_COMMIT: ${{ inputs.commit }}
         run: |
           set -euo pipefail
+          if [ "${IN_RUHENDE:-}" = "true" ] && [ "${IN_COMMIT:-}" = "true" ]; then echo "::error::ruhende_probe ist ein Probelauf: nicht zusammen mit commit (eingeschaltet wird in quant/config/dormant-listings.json)"; exit 2; fi
           N=quant/data/market/security-master
           mkdir -p "$RUNNER_TEMP/elig/out" "$RUNNER_TEMP/elig/scale"
           node scripts/market/build-us-eligibility.mjs --master "${ELIG_MASTER:-$N/us-security-master.json}" \
@@ -166,6 +177,16 @@ jobs:
           # sichert jede Reihe vor dem Loeschen nach R2 (B2a, Abbruch ohne Sicherung).
           node scripts/market/apply-ended-listings.mjs --eligibility "$E/out/eligibility.json" \
             --reconciliation "$E/out/eligibility-reconciliation.json" --product-universe "$E/scale/universe-ELIGIBLE_US_EQUITY.json"
+          # Ruhende Notierungen (scripts/market/apply-dormant-listings.mjs, Owner 29.11.2026): Endlauf >= 30 gleicher Tagesschluesse
+          # (toter Titel) oder letzter Schluss < 0,10 USD (Pfennigwert) -> EXCLUDED "DORMANT_LISTING:*"; eine Definition in
+          # core/listing-staleness.js#dormancy. Nach den beendeten Notierungen, damit deren Grund Vorrang hat. Solange
+          # quant/config/dormant-listings.json die Regel nicht einschaltet, misst der Schritt nur (Bericht im Artefakt) und
+          # aendert nichts. Mehr als 10 % ruhend = Abbruch (Anbieter schreibt fort), fail closed.
+          ruhend=()
+          if [ "${IN_RUHENDE:-}" = "true" ]; then ruhend=(--enable); fi
+          node scripts/market/apply-dormant-listings.mjs "${ruhend[@]}" --eligibility "$E/out/eligibility.json" \
+            --reconciliation "$E/out/eligibility-reconciliation.json" --product-universe "$E/scale/universe-ELIGIBLE_US_EQUITY.json" \
+            --previous "$N/eligibility.json" --report "$E/dormant-listings.json"
 
       - name: Gate (fail closed)
         if: ${{ !(github.event_name == 'workflow_dispatch' && !inputs.zeitplan && inputs.umfangsfolgen == true && inputs.erweiterung == '' && inputs.neuzugaenge != true && inputs.approved_catchup != true) }}

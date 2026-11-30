@@ -13,6 +13,7 @@ import {DOCS, LINKS, LEGAL_STATUS, LEGAL_VERSION, COMPANY} from './legal/texts.m
 import {receivePublicCancellation, receivePublicWithdrawal} from './cancellation.mjs';
 import * as v from './validate.mjs';
 import {contactMessage} from './mail.mjs';
+import {enabled as alertsEnabled, verifyUnsubscribe} from './alerts.mjs';
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
 
@@ -211,6 +212,39 @@ export async function contactPost(ctx) {
     return contactPage(values, `Die Nachricht konnte gerade nicht gesendet werden. Bitte schreib uns direkt an ${COMPANY.email}.`, 503);
   }
   return contactSent();
+}
+
+// ---------------------------------------------------------------- Alarm-Sammelmail abmelden
+// Link aus der Mail (workers/vu-account/src/alerts.mjs#unsubscribeUrl): Konto-Kennung u und HMAC-Signatur t. GET zeigt nur
+// die Bestaetigung (Mail-Scanner oeffnen Links, ohne abzumelden); POST meldet ab - auch als Ein-Klick-Abmeldung des
+// Mailprogramms (RFC 8058, List-Unsubscribe-Post), deshalb ohne Herkunftspruefung: die Signatur ist die Berechtigung.
+// Abgemeldet wird nur der Zustellweg E-Mail aller Alarm-Arten; App-Einstellungen, Watchlist und Newsletter bleiben.
+const SETTINGS_URL = 'https://research.visionuniverse.de/konto/einstellungen/#alarme';
+const notFoundPage = () => page('Seite nicht gefunden', '<p>Diese Seite gibt es nicht.</p>', {status: 404, robots: 'noindex'});
+const badLink = () => page('Link ungültig', `<p>Dieser Abmeldelink ist nicht gültig. Du kannst den Zustellweg E-Mail jederzeit in deinem Konto ausschalten: <a href="${SETTINGS_URL}">Einstellungen</a>.</p>`, {status: 400, robots: 'noindex'});
+export async function alertUnsubscribeGet(ctx) {
+  if (!alertsEnabled(ctx.cfg)) return notFoundPage();
+  const q = new URL(ctx.request.url).searchParams;
+  const user = await verifyUnsubscribe(ctx.cfg, q.get('u'), q.get('t'));
+  if (!user) return badLink();
+  return page('E-Mail-Alarme abmelden', `<p>Mit „Abmelden“ schaltest du den Zustellweg E-Mail für alle Alarme deiner Watchlist aus. Deine Watchlist, die Einstellungen der App und ein Newsletter bleiben unverändert.</p>
+<form method="post" action="/alarme/abmelden">${hidden('u', user)}${hidden('t', q.get('t'))}<button type="submit">Abmelden</button></form>`, {robots: 'noindex'});
+}
+export async function alertUnsubscribePost(ctx) {
+  if (!alertsEnabled(ctx.cfg)) return notFoundPage();
+  try { await ctx.limit('alertUnsubscribe', ctx.ip || 'unknown'); }
+  catch { return page('Zu viele Anfragen', '<p>Bitte versuche es später noch einmal.</p>', {status: 429, robots: 'noindex'}); }
+  const q = new URL(ctx.request.url).searchParams;
+  let u = q.get('u'), t = q.get('t');
+  if (!u || !t) {
+    const f = /^application\/x-www-form-urlencoded\b/i.test(ctx.request.headers.get('Content-Type') || '')
+      ? new URLSearchParams(await readText(ctx.request, 2048)) : new URLSearchParams();
+    u = f.get('u'); t = f.get('t');
+  }
+  const user = await verifyUnsubscribe(ctx.cfg, u, t);
+  if (!user) return badLink();
+  await ctx.sb.service.rpc('alert_email_unsubscribe', {p_user: user});
+  return page('E-Mail-Alarme abgemeldet', `<p>Du bekommst keine Alarm-E-Mails mehr. Wieder einschalten kannst du sie jederzeit in deinem Konto: <a href="${SETTINGS_URL}">Einstellungen</a>.</p>`, {robots: 'noindex'});
 }
 
 export function htmlError(e) {

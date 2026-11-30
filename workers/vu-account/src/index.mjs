@@ -24,6 +24,7 @@ import * as watchlist from './watchlist.mjs';
 import * as push from './push.mjs';
 import * as searches from './searches.mjs';
 import * as supertrader from './supertrader.mjs';
+import * as alerts from './alerts.mjs';
 import {runScheduled, needsAttention} from './cancellation.mjs';
 import {createBrevo, runBrevo} from './brevo.mjs';
 import * as pages from './public-pages.mjs';
@@ -96,6 +97,12 @@ const ROUTES = [
   ['GET', '/v1/supertrader/follows', supertrader.list],
   ['POST', '/v1/supertrader/follows', supertrader.follow, {csrf: true}],
   ['POST', '/v1/supertrader/follows/remove', supertrader.unfollow, {csrf: true}],
+  // Alarme zustellbar (E-Mail-Sammelmail, Kursschwellen): standardmaessig aus (404 ALERTS_NOT_ACTIVATED).
+  ['GET', '/v1/alerts', alerts.overview],
+  ['PATCH', '/v1/alerts/email', alerts.setEmail, {csrf: true}],
+  ['POST', '/v1/alerts/thresholds', alerts.addThreshold, {csrf: true}],
+  ['POST', '/v1/alerts/thresholds/remove', alerts.removeThreshold, {csrf: true}],
+  ['POST', '/v1/alerts/thresholds/reactivate', alerts.reactivateThreshold, {csrf: true}],
   ['GET', '/v1/plans', billing.plans],
   ['GET', '/v1/entitlements/check', billing.entitlementCheck],
   ['POST', '/v1/billing/checkout', billing.checkout, {csrf: true}],
@@ -127,6 +134,9 @@ const PAGES = [
   ['POST', '/kuendigen', pages.cancelPost],
   ['GET', '/kontakt', pages.contactGet, {db: false}],
   ['POST', '/kontakt', pages.contactPost, {db: false}],
+  // Abmeldelink der Alarm-Sammelmail (signiert, ohne Anmeldung); aus: 404.
+  ['GET', '/alarme/abmelden', pages.alertUnsubscribeGet, {db: false}],
+  ['POST', '/alarme/abmelden', pages.alertUnsubscribePost, {db: false}],
   ['GET', '/widerrufen', pages.withdrawGet, {db: false}],
   ['POST', '/widerrufen', pages.withdrawPost],
 ];
@@ -157,7 +167,7 @@ export function createApp({env, fetchImpl = globalThis.fetch.bind(globalThis), n
     const htmlRoute = PAGES.find(([m, p]) => p === url.pathname && m === (head ? 'GET' : request.method));
     if (htmlRoute) {
       const [, , handler, opts = {}] = htmlRoute;
-      const ctx = {request, cfg, sb, store, stripe, jwks, now, log, limit, mailer, brevo, fcm, ip: clientIp(request),
+      const ctx = {request, cfg, sb, store, stripe, jwks, now, log, limit, mailer, brevo, fcm, fetchImpl, ip: clientIp(request),
         cookies: parseCookies(request), outCookies: []};
       try {
         if (opts.db !== false && !supabaseReady(cfg)) throw new Error('ACCOUNTS_NOT_CONFIGURED');
@@ -174,9 +184,10 @@ export function createApp({env, fetchImpl = globalThis.fetch.bind(globalThis), n
       return json(request, cfg, known ? 405 : 404, {state: known ? 'METHOD_NOT_ALLOWED' : 'NOT_FOUND'});
     }
     const [, , handler, opts = {}] = route;
-    const ctx = {request, cfg, sb, store, stripe, jwks, now, log, limit, mailer, brevo, fcm, ip: clientIp(request),
+    const ctx = {request, cfg, sb, store, stripe, jwks, now, log, limit, mailer, brevo, fcm, fetchImpl, ip: clientIp(request),
       cookies: parseCookies(request), outCookies: [], backtestBundle};
     try {
+      if (url.pathname.startsWith('/v1/alerts') && !alerts.enabled(cfg)) throw new HttpError(404, 'ALERTS_NOT_ACTIVATED');
       if (opts.db !== false && !supabaseReady(cfg)) throw new HttpError(503, 'ACCOUNTS_NOT_CONFIGURED');
       if (opts.csrf) assertCsrf(request, cfg, {bearer: (request.headers.get('Authorization') || '').startsWith('Bearer ')});
       return await handler(ctx);
@@ -200,7 +211,13 @@ export function createApp({env, fetchImpl = globalThis.fetch.bind(globalThis), n
     let pushResult;
     try { pushResult = await push.runPush({fcm, service: sb.service, fetchImpl, now, stageAlerts: cfg.supertraderAlerts.enabled}); }
     catch { pushResult = {failed: true}; log('error', 'PUSH_RUN_FAILED', {}); }
-    return {...result, brevo: brevoResult, push: pushResult};
+    // Alarme (Kursschwellen pruefen, E-Mail-Sammelmail): nur mit Schalter; aus = kein Aufruf, kein Feld im Ergebnis.
+    let alertsResult = null;
+    if (alerts.enabled(cfg)) {
+      try { alertsResult = await alerts.runAlerts({cfg, service: sb.service, mailer, fetchImpl, now, log}); }
+      catch { alertsResult = {failed: true}; log('error', 'ALERTS_RUN_FAILED', {}); }
+    }
+    return {...result, brevo: brevoResult, push: pushResult, ...(alertsResult ? {alerts: alertsResult} : {})};
   }
   return {handle, scheduled, cfg, deps: {store, stripe, mailer, brevo, cfg, log, now}};
 }

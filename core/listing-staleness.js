@@ -31,6 +31,18 @@
    Genutzt von core/data-quality.js (DQ-PX-6, DQ-PX-7, DQ-ID-4) und
    scripts/core/diagnose.mjs.
 
+   RUHENDE NOTIERUNG (Owner 29.11.2026, "tote Titel und Pfennigwerte"):
+   dormancy() ist die EINE Definition fuer beide Faelle. Sie entscheidet
+   nichts; den Ausschluss aus dem Produkt macht allein die Eignungsschicht
+   (scripts/market/apply-dormant-listings.mjs).
+     FROZEN_CLOSE  Endlauf >= dormantMinRun (30) exakt gleicher Tagesschluesse
+                   - dieselbe Zaehlung wie DQ-PX-6 (tailRun), dort die Klasse
+                   "30+". Stand 27.11.2026: Endlaeufe 25-29 kein Titel,
+                   >= 30: 157, >= 100: 138 - die Schwelle trennt sauber.
+     PENNY_PRICE   letzter veroeffentlichter Schluss < dormantBelowClose
+                   (0,10 USD). Bewusst niedrig: Titel zwischen 0,10 und 1 USD
+                   sind handelbare Nebenwerte und bleiben.
+
    UMD: globalThis.VUCore.ListingStaleness
    ========================================================================= */
 (function (root, factory) {
@@ -42,8 +54,9 @@
 })(typeof globalThis !== "undefined" ? globalThis : this, function () {
   "use strict";
 
-  var VERSION = "core-listing-staleness-1.0.0";
-  var DEFAULTS = { dailyMinRun: 5, weeklyMinRun: 4, graceDays: 7, maxLag: 2 };
+  var VERSION = "core-listing-staleness-1.1.0";
+  var DEFAULTS = { dailyMinRun: 5, weeklyMinRun: 4, graceDays: 7, maxLag: 2, dormantMinRun: 30, dormantBelowClose: 0.10 };
+  var DORMANT_REASONS = ["FROZEN_CLOSE", "PENNY_PRICE"];
 
   function addDays(date, n) {
     var d = new Date(date + "T00:00:00Z");
@@ -59,6 +72,23 @@
     var last = p[p.length - 1], run = 1;
     for (var i = p.length - 2; i >= 0 && p[i][1] === last[1]; i--) run++;
     return { run: run, since: p[p.length - run][0], close: last[1], to: last[0], points: p.length };
+  }
+
+  /** Ruhende Notierung: toter Titel (Endlauf gleicher Tagesschluesse) oder Pfennigwert.
+   *  points = Tagesreihe [[datum, schluss], ...]; opts.close = letzter veroeffentlichter Schluss
+   *  (quant/engines/published-close.js#lastPoint, ADR-002), sonst der letzte Punkt der Reihe.
+   *  -> { reason, reasons, run, since, to, close, minRun, belowClose } | null (nicht ruhend oder keine Punkte).
+   *  reason ist der erste zutreffende Grund in der Reihenfolge DORMANT_REASONS. */
+  function dormancy(points, opts) {
+    var o = opts || {}, t = tailRun(points);
+    if (!t) return null;
+    var minRun = o.minRun || DEFAULTS.dormantMinRun;
+    var below = typeof o.belowClose === "number" ? o.belowClose : DEFAULTS.dormantBelowClose;
+    var close = typeof o.close === "number" ? o.close : t.close, reasons = [];
+    if (t.run >= minRun) reasons.push("FROZEN_CLOSE");
+    if (typeof close === "number" && isFinite(close) && close < below) reasons.push("PENNY_PRICE");
+    if (!reasons.length) return null;
+    return { reason: reasons[0], reasons: reasons, run: t.run, since: t.since, to: t.to, close: close, minRun: minRun, belowClose: below };
   }
 
   /** Index des Wertpapierstamms (us-security-master.json) je baseline_security_id.
@@ -137,6 +167,6 @@
     return out;
   }
 
-  return { VERSION: VERSION, DEFAULTS: DEFAULTS, CLASS_TEXT: CLASS_TEXT, addDays: addDays,
-           tailRun: tailRun, masterIndex: masterIndex, staleTail: staleTail, masterConflict: masterConflict, assess: assess };
+  return { VERSION: VERSION, DEFAULTS: DEFAULTS, DORMANT_REASONS: DORMANT_REASONS, CLASS_TEXT: CLASS_TEXT, addDays: addDays,
+           tailRun: tailRun, dormancy: dormancy, masterIndex: masterIndex, staleTail: staleTail, masterConflict: masterConflict, assess: assess };
 });
