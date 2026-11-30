@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-11-20T05:29:38.241Z",
+  "generatedAt": "2026-11-30T10:55:11.990Z",
   "gate": "FULL_UNIVERSE",
   "targetSize": null,
-  "actualSize": 7834,
+  "actualSize": 7835,
   "method": "APPEND_ONLY_EXPANSION_FROM_US_SECURITY_MASTER",
   "provider": "tiingo",
   "universeSource": {
@@ -34,10 +34,10 @@
     "Energy": 8,
     "Utilities": 7,
     "Real Estate": 8,
-    "UNKNOWN": 7734
+    "UNKNOWN": 7735
   },
   "byExchange": {
-    "NASDAQ": 4709,
+    "NASDAQ": 4710,
     "NYSE": 2607,
     "NYSE MKT": 28,
     "AMEX": 242,
@@ -55,7 +55,8 @@
     "4 Titel aus dem US-Wertpapierstamm angehaengt (us-security-master-1.3.0); der Bestand von 7803 Titeln blieb unveraendert.",
     "1 Titel aus dem US-Wertpapierstamm angehaengt (us-security-master-1.3.0); der Bestand von 7807 Titeln blieb unveraendert.",
     "25 Titel aus dem US-Wertpapierstamm angehaengt (us-security-master-1.3.0); der Bestand von 7808 Titeln blieb unveraendert.",
-    "1 Titel aus dem US-Wertpapierstamm angehaengt (us-security-master-1.3.0); der Bestand von 7833 Titeln blieb unveraendert."
+    "1 Titel aus dem US-Wertpapierstamm angehaengt (us-security-master-1.3.0); der Bestand von 7833 Titeln blieb unveraendert.",
+    "1 Titel aus dem US-Wertpapierstamm angehaengt (us-security-master-1.3.0); der Bestand von 7834 Titeln blieb unveraendert."
   ],
   "securities": [
     {
@@ -148903,16 +148904,35 @@
       "industryStatus": "SOURCE_MISSING",
       "startDate": "2026-11-19",
       "selection": "appendedFrom:US_SECURITY_MASTER"
+    },
+    {
+      "securityId": "ref_AETR",
+      "ticker": "AETR",
+      "company": null,
+      "exchange": "NASDAQ",
+      "country": "US",
+      "currency": "USD",
+      "assetType": "Stock",
+      "instrumentType": "COMMON_STOCK",
+      "active": true,
+      "providerSymbol": "AETR",
+      "provider": "tiingo",
+      "sector": null,
+      "sectorStatus": "SOURCE_MISSING",
+      "industry": null,
+      "industryStatus": "SOURCE_MISSING",
+      "startDate": "2026-10-26",
+      "selection": "appendedFrom:US_SECURITY_MASTER"
     }
   ],
   "expansion": {
-    "baselineSize": 7833,
+    "baselineSize": 7834,
     "appended": 1,
     "appendedByExchange": {
       "NASDAQ": 1
     },
     "securityMasterVersion": "us-security-master-1.3.0",
-    "securityMasterGeneratedAt": "2026-11-20T00:00:00Z",
+    "securityMasterGeneratedAt": "2026-11-30T00:00:00Z",
     "skipped": {
       "notAdded": 0,
       "notEligible": 0,
@@ -148921,11 +148941,11 @@
       "alreadyInBaseline": 0,
       "duplicateWithinAppend": 0,
       "inactive": 0,
-      "notInAllowList": 109382
+      "notInAllowList": 109464
     },
     "invariants": {
-      "baselineEntries": 7833,
-      "resultEntries": 7834,
+      "baselineEntries": 7834,
+      "resultEntries": 7835,
       "appended": 1,
       "baselineFieldChanges": 0,
       "baselineEntriesDropped": 0,

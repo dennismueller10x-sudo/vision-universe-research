@@ -1,7 +1,7 @@
 {
   "version": "company-master-1.0.0",
   "masterId": "VU_COMPANY_MASTER",
-  "generatedAt": "2026-11-30T06:31:29.664Z",
+  "generatedAt": "2026-11-30T10:55:30.408Z",
   "asOf": "2026-11-30",
   "provider": "tiingo",
   "source": {
@@ -14,7 +14,7 @@
       "rows": 109386,
       "note": "Zeilenzahl des Anbieterverzeichnisses, aus dem diese Auszuege stammen."
     },
-    "providerRowsSeen": 7841,
+    "providerRowsSeen": 7842,
     "provenance": [
       {
         "file": "quant/data/market/scale/universe-CANARY.json",
@@ -24,12 +24,12 @@
       {
         "file": "quant/data/market/scale/universe-ELIGIBLE_US_EQUITY.json",
         "gate": "ELIGIBLE_US_EQUITY",
-        "securities": 5996
+        "securities": 5998
       },
       {
         "file": "quant/data/market/scale/universe-FULL_UNIVERSE.json",
         "gate": "FULL_UNIVERSE",
-        "securities": 7834
+        "securities": 7835
       },
       {
         "file": "quant/data/market/scale/universe-GATE_100.json",
@@ -94,11 +94,11 @@
     "maxInstrumentsNote": "Bewusst null, und das ist die wichtigste Zeile dieser Datei. Es gibt keine Zielgroesse: nicht 500, nicht 7.000, nicht 50.000. Wie gross das Universum ist, entscheidet das Anbieterverzeichnis. Eine Zahl an dieser Stelle waere genau die Begrenzung, die der Master aufloest."
   },
   "totals": {
-    "providerRows": 7841,
-    "ingested": 7841,
+    "providerRows": 7842,
+    "ingested": 7842,
     "droppedByIngestRules": 0,
-    "inMaster": 7841,
-    "published": 7840,
+    "inMaster": 7842,
+    "published": 7841,
     "withheldFromPublication": 1
   },
   "shards": {
@@ -123,7 +123,7 @@
       },
       {
         "shard": "AE",
-        "count": 27
+        "count": 28
       },
       {
         "shard": "AF",
@@ -2692,18 +2692,18 @@
     ]
   },
   "previousState": {
-    "from": "workingStore",
-    "instruments": 7841
+    "from": "publishedShards",
+    "instruments": 7840
   },
   "run": {
     "source": "github-actions",
-    "runId": "46365014357",
-    "commit": "e1e6544d15bfae94fc8bc7c1317ad55010d479ca",
-    "normalizeMs": 84,
-    "syncMs": 107,
-    "shardsWritten": 0,
-    "shardsUnchanged": 646,
-    "publishedBytes": 10148052
+    "runId": "46404233902",
+    "commit": "4e4d7f481c8eae1d1ada386a1cc45ea755cdd0e7",
+    "normalizeMs": 99,
+    "syncMs": 122,
+    "shardsWritten": 5,
+    "shardsUnchanged": 641,
+    "publishedBytes": 10149334
   },
   "identifiers": {
     "cikMap": {
@@ -2716,10 +2716,10 @@
       "ambiguous": 0,
       "reason": null
     },
-    "withIssuerId": 6496,
+    "withIssuerId": 6497,
     "distinctIssuers": 5492,
-    "withCik": 6496,
-    "withName": 7617,
+    "withCik": 6497,
+    "withName": 7618,
     "withoutName": 223,
     "note": "isin/cusip/figi/lei bleiben null: keine der vorhandenen Quellen fuehrt sie, und eine neue kostenpflichtige Quelle ist ausgeschlossen (§32). Die Felder stehen im Schema, damit ein spaeterer Anbieter sie fuellen kann, ohne das Modell zu aendern."
   },
@@ -2775,7 +2775,7 @@
       "inactive": 15,
       "noFirstTradeDate": 0,
       "symbolWithWhitespace": [],
-      "classificationDisagreement": 1599,
+      "classificationDisagreement": 1598,
       "classificationDisagreementByClass": {
         "RIGHT->COMMON_STOCK": 129,
         "UNIT->COMMON_STOCK": 290,
@@ -2784,7 +2784,7 @@
         "TRUST->COMMON_STOCK": 84,
         "PREFERRED->COMMON_STOCK": 143,
         "EQUITY_COMMON->ADR": 2,
-        "DEBT->COMMON_STOCK": 154,
+        "DEBT->COMMON_STOCK": 153,
         "WARRANT->ADR": 1,
         "ETN->COMMON_STOCK": 35,
         "TEST_SECURITY->COMMON_STOCK": 44,
