@@ -76,9 +76,18 @@ test("PCK-6 · Pages-Deploy wartet und versucht es einmal erneut, wenn ein ander
     const i = wf.indexOf("\n  " + job + ":\n");
     assert.ok(i > 0, job);
     const block = wf.slice(i, wf.indexOf("\n  # ===", i + 10) > 0 ? i + 3000 : i + 3000);
-    assert.match(block, /id: deployment\n\s+uses: actions\/deploy-pages@v4\n\s+continue-on-error: true/, job + ": erster Versuch muss continue-on-error sein");
-    assert.match(block, /steps\.deployment\.outcome == 'failure'\n\s+run: sleep 120/, job + ": Wartezeit fehlt");
-    assert.match(block, /id: deployment2\n\s+if: steps\.deployment\.outcome == 'failure'\n\s+uses: actions\/deploy-pages@v4/, job + ": zweiter Versuch fehlt");
+    /* Schnellweg seit #2543 (30.11.2026): eigene Frist von 4 min je Versuch; ein zweiter Versuch folgt nur, wenn der erste
+       schnell scheiterte (unter 90 s, Schritt "dauer"), nie nach ausgeschoepfter Frist - dann endet der Lauf rot. */
+    const schnell = job === "deploy-schnell";
+    assert.match(block, schnell ? /id: deployment\n\s+uses: actions\/deploy-pages@v4\n\s+with:\n\s+timeout: 240000\n\s+continue-on-error: true/
+      : /id: deployment\n\s+uses: actions\/deploy-pages@v4\n\s+continue-on-error: true/, job + ": erster Versuch muss continue-on-error sein");
+    const wenn = schnell ? "steps\\.dauer\\.outputs\\.retry == 'true'" : "steps\\.deployment\\.outcome == 'failure'";
+    assert.match(block, new RegExp(wenn + "\\n\\s+run: sleep 120"), job + ": Wartezeit fehlt");
+    assert.match(block, new RegExp("id: deployment2\\n\\s+if: " + wenn + "\\n\\s+uses: actions\\/deploy-pages@v4"), job + ": zweiter Versuch fehlt");
+    if (schnell) {
+      assert.match(block, /id: dauer\n\s+if: steps\.deployment\.outcome == 'failure'/, "deploy-schnell: Dauer des ersten Versuchs wird nur nach einem Fehlschlag gemessen");
+      assert.match(block, /if: steps\.deployment\.outcome == 'failure' && steps\.dauer\.outputs\.retry != 'true'\n\s+run: exit 1/, "deploy-schnell: ohne zweiten Versuch endet der Lauf rot");
+    }
     assert.match(block, /url: \$\{\{ steps\.deployment2\.outputs\.page_url \|\| steps\.deployment\.outputs\.page_url \}\}/, job + ": URL aus beiden Versuchen");
   }
 });
