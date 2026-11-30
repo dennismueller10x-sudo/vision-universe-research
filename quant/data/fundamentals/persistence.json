@@ -1,22 +1,22 @@
 {
   "version": "fundamentals-store-1.0.0",
-  "generatedAt": "2026-11-28T06:29:09.323Z",
+  "generatedAt": "2026-11-30T06:31:22.518Z",
   "driver": "s3",
   "endpointKind": "s3",
   "prefix": "v1/sec/fundamentals",
   "localFactbooks": 5493,
   "push": {
-    "changed": 6,
-    "unchanged": 5487,
+    "changed": 1,
+    "unchanged": 5492,
     "objectCount": 5493,
-    "bytesUploaded": 863166,
+    "bytesUploaded": 71561,
     "dryRun": false,
     "spent": {
-      "classA": 8,
+      "classA": 3,
       "classB": 1,
-      "bytesUploaded": 863166,
+      "bytesUploaded": 71561,
       "bytesDownloaded": 0,
-      "writesSkipped": 5487
+      "writesSkipped": 5492
     }
   },
   "persisted": {
@@ -25,13 +25,13 @@
     "PERSISTED_QUARTERLY_HISTORIES": 5367,
     "PERSISTED_PIT_HISTORIES": 5367,
     "PERSISTED_METADATA": 5418,
-    "PERSISTED_STORAGE_BYTES": 651497770,
+    "PERSISTED_STORAGE_BYTES": 651501982,
     "PERSISTENCE_LOCATION": "r2:vision-universe-history/v1/sec/fundamentals/",
     "byNormalizationVersion": {
       "1.10.0": 283,
       "1.14.0": 3271,
-      "1.9.0": 1353,
-      "1.15.0": 551,
+      "1.9.0": 1352,
+      "1.15.0": 552,
       "1.13.0": 35
     },
     "currencies": {
@@ -87,19 +87,19 @@
     }
   },
   "reload": {
-    "requested": 6,
-    "passed": 6,
+    "requested": 1,
+    "passed": 1,
     "results": [
       {
-        "cik": "0000907471",
-        "key": "v1/sec/fundamentals/facts/0000907471.json.gz",
+        "cik": "0001790169",
+        "key": "v1/sec/fundamentals/facts/0001790169.json.gz",
         "found": true,
-        "bytes": 287040,
-        "sha256": "c2edd53f9869ac7220a4baa872dbbd9dc8cee65609f714b75856aee4bf493d04",
+        "bytes": 71561,
+        "sha256": "e9f90b316d47f9f77601329bd4b65627358132b8c56802937727d6664a7eab83",
         "sha256MatchesLocal": true,
         "parsed": true,
         "missingTopLevel": [],
-        "observations": 9206,
+        "observations": 1841,
         "observationsMissingPitFields": 0,
         "hasAnnual": true,
         "hasQuarterly": true,
@@ -111,200 +111,25 @@
           "normalizationLogic": "1.15.0",
           "mappingVersion": "1.8.0",
           "formula": "1.3.0",
-          "timelines": 3293,
-          "annualTimelines": 663,
-          "quarterlyTimelines": 2630,
-          "observations": 9206,
-          "firstPeriodEnd": "2008-09-30",
+          "timelines": 931,
+          "annualTimelines": 200,
+          "quarterlyTimelines": 731,
+          "observations": 1841,
+          "firstPeriodEnd": "2019-03-12",
           "lastPeriodEnd": "2026-09-30",
           "currencies": [
             "USD"
           ],
-          "filings": 131,
-          "qualityFindings": 30697,
-          "latestForm": "10-K"
-        }
-      },
-      {
-        "cik": "0000913760",
-        "key": "v1/sec/fundamentals/facts/0000913760.json.gz",
-        "found": true,
-        "bytes": 226262,
-        "sha256": "8902dd7723bcc73c9b504fbced4c0709fffea0cccdbf395ad38c50ab780e8a7c",
-        "sha256MatchesLocal": true,
-        "parsed": true,
-        "missingTopLevel": [],
-        "observations": 6458,
-        "observationsMissingPitFields": 0,
-        "hasAnnual": true,
-        "hasQuarterly": true,
-        "hasRestatementMetadata": true,
-        "hasQualityStates": true,
-        "hasNormalizationVersion": true,
-        "pass": true,
-        "summary": {
-          "normalizationLogic": "1.15.0",
-          "mappingVersion": "1.8.0",
-          "formula": "1.3.0",
-          "timelines": 2639,
-          "annualTimelines": 535,
-          "quarterlyTimelines": 2104,
-          "observations": 6458,
-          "firstPeriodEnd": "2008-09-30",
-          "lastPeriodEnd": "2026-09-30",
-          "currencies": [
-            "USD"
-          ],
-          "filings": 83,
-          "qualityFindings": 26365,
-          "latestForm": "10-K"
-        }
-      },
-      {
-        "cik": "0001333822",
-        "key": "v1/sec/fundamentals/facts/0001333822.json.gz",
-        "found": true,
-        "bytes": 195416,
-        "sha256": "5d3e528cb8dfc0e0c7cb7edf1102c359ec480dd7c9e57ab6d3207f5a61239615",
-        "sha256MatchesLocal": true,
-        "parsed": true,
-        "missingTopLevel": [],
-        "observations": 6372,
-        "observationsMissingPitFields": 0,
-        "hasAnnual": true,
-        "hasQuarterly": true,
-        "hasRestatementMetadata": true,
-        "hasQualityStates": true,
-        "hasNormalizationVersion": true,
-        "pass": true,
-        "summary": {
-          "normalizationLogic": "1.15.0",
-          "mappingVersion": "1.8.0",
-          "formula": "1.3.0",
-          "timelines": 2644,
-          "annualTimelines": 532,
-          "quarterlyTimelines": 2112,
-          "observations": 6372,
-          "firstPeriodEnd": "2009-08-31",
-          "lastPeriodEnd": "2026-08-31",
-          "currencies": [
-            "USD"
-          ],
-          "filings": 67,
-          "qualityFindings": 10709,
-          "latestForm": "10-K"
-        }
-      },
-      {
-        "cik": "0001590715",
-        "key": "v1/sec/fundamentals/facts/0001590715.json.gz",
-        "found": true,
-        "bytes": 141112,
-        "sha256": "f32a7b8a0cc9aec259912d8b4b40b5def9cd51cbb31991cf85faa9eba4705950",
-        "sha256MatchesLocal": true,
-        "parsed": true,
-        "missingTopLevel": [],
-        "observations": 3901,
-        "observationsMissingPitFields": 0,
-        "hasAnnual": true,
-        "hasQuarterly": true,
-        "hasRestatementMetadata": true,
-        "hasQualityStates": true,
-        "hasNormalizationVersion": true,
-        "pass": true,
-        "summary": {
-          "normalizationLogic": "1.15.0",
-          "mappingVersion": "1.8.0",
-          "formula": "1.3.0",
-          "timelines": 1402,
-          "annualTimelines": 302,
-          "quarterlyTimelines": 1100,
-          "observations": 3901,
-          "firstPeriodEnd": "2013-12-31",
-          "lastPeriodEnd": "2026-11-27",
-          "currencies": [
-            "USD"
-          ],
-          "filings": 68,
-          "qualityFindings": 8649,
+          "filings": 19,
+          "qualityFindings": 4611,
           "latestForm": "10-Q"
-        }
-      },
-      {
-        "cik": "0002087450",
-        "key": "v1/sec/fundamentals/facts/0002087450.json.gz",
-        "found": true,
-        "bytes": 6223,
-        "sha256": "f9f6d8f1c078ca0cad6b951e05bb8de9c1c9f2df5b94880e6382a7c0e9b51f0d",
-        "sha256MatchesLocal": true,
-        "parsed": true,
-        "missingTopLevel": [],
-        "observations": 101,
-        "observationsMissingPitFields": 0,
-        "hasAnnual": true,
-        "hasQuarterly": true,
-        "hasRestatementMetadata": true,
-        "hasQualityStates": true,
-        "hasNormalizationVersion": true,
-        "pass": true,
-        "summary": {
-          "normalizationLogic": "1.15.0",
-          "mappingVersion": "1.8.0",
-          "formula": "1.3.0",
-          "timelines": 73,
-          "annualTimelines": 15,
-          "quarterlyTimelines": 58,
-          "observations": 101,
-          "firstPeriodEnd": "2025-11-30",
-          "lastPeriodEnd": "2026-08-31",
-          "currencies": [
-            "USD"
-          ],
-          "filings": 5,
-          "qualityFindings": 203,
-          "latestForm": "10-K/A"
-        }
-      },
-      {
-        "cik": "0002088103",
-        "key": "v1/sec/fundamentals/facts/0002088103.json.gz",
-        "found": true,
-        "bytes": 7113,
-        "sha256": "146b1862420fe32b4bfc53bc8acb5eafe84aec1f81c640b7d136944f389dc4ec",
-        "sha256MatchesLocal": true,
-        "parsed": true,
-        "missingTopLevel": [],
-        "observations": 141,
-        "observationsMissingPitFields": 0,
-        "hasAnnual": true,
-        "hasQuarterly": true,
-        "hasRestatementMetadata": true,
-        "hasQualityStates": true,
-        "hasNormalizationVersion": true,
-        "pass": true,
-        "summary": {
-          "normalizationLogic": "1.15.0",
-          "mappingVersion": "1.8.0",
-          "formula": "1.3.0",
-          "timelines": 103,
-          "annualTimelines": 28,
-          "quarterlyTimelines": 75,
-          "observations": 141,
-          "firstPeriodEnd": "2025-08-11",
-          "lastPeriodEnd": "2026-08-31",
-          "currencies": [
-            "USD"
-          ],
-          "filings": 3,
-          "qualityFindings": 258,
-          "latestForm": "10-K"
         }
       }
     ],
     "reloadDir": "/home/runner/work/vision-universe-research/vision-universe-research/.sec-reload/facts",
     "spent": {
       "classA": 0,
-      "classB": 6,
+      "classB": 1,
       "bytesUploaded": 0,
       "bytesDownloaded": 0,
       "writesSkipped": 0
@@ -312,7 +137,7 @@
   },
   "witness": {
     "allowedPrefix": "v1/sec/fundamentals/",
-    "touchedKeys": 6,
+    "touchedKeys": 1,
     "keysOutsidePrefix": 0,
     "priceStoreUntouched": true,
     "note": "Der Zeuge um den Treiber wirft bei jedem Schluessel ausserhalb von v1/sec/fundamentals/. Dass hier 0 steht, ist deshalb kein Zaehlergebnis, sondern eine Eigenschaft: das Skript KANN v1/tiingo/ nicht anfassen."
