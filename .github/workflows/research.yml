@@ -63,7 +63,7 @@ on:
         required: false
         default: portfolios
         type: choice
-        options: [portfolios, holdout-quant, ema-cluster-dev, ema-cluster-archive, ema-cluster-complete, backtest2-smoke, backtest2, backtest2-survivors, merkmale-smoke, merkmale, merkmale-wf-smoke, merkmale-wf, quant-varianten, merkmale-trader-smoke, merkmale-trader, merkmale-familie-smoke, merkmale-familie, merkmale-ereignis-smoke, merkmale-ereignis, merkmale-traderwf-smoke, merkmale-traderwf, merkmale-rueckkauf-smoke, merkmale-rueckkauf, merkmale-laufen-smoke, merkmale-laufen, merkmale-laufenwf-smoke, merkmale-laufenwf, merkmale-nachlauf-smoke, merkmale-nachlauf, merkmale-ziel20-smoke, merkmale-ziel20, merkmale-grosssuche-smoke, merkmale-grosssuche, merkmale-mom2-smoke, merkmale-mom2-final, elliott-depot, elliott-lernrunde]
+        options: [portfolios, holdout-quant, ema-cluster-dev, ema-cluster-archive, ema-cluster-complete, backtest2-smoke, backtest2, backtest2-survivors, merkmale-smoke, merkmale, merkmale-wf-smoke, merkmale-wf, quant-varianten, merkmale-trader-smoke, merkmale-trader, merkmale-familie-smoke, merkmale-familie, merkmale-ereignis-smoke, merkmale-ereignis, merkmale-traderwf-smoke, merkmale-traderwf, merkmale-rueckkauf-smoke, merkmale-rueckkauf, merkmale-laufen-smoke, merkmale-laufen, merkmale-laufenwf-smoke, merkmale-laufenwf, merkmale-nachlauf-smoke, merkmale-nachlauf, merkmale-ziel20-smoke, merkmale-ziel20, merkmale-grosssuche-smoke, merkmale-grosssuche, merkmale-mom2-smoke, merkmale-mom2-final, elliott-depot, elliott-lernrunde, elliott-ki]
       ema_archive_metadata: {description: 'EMA-Archiv/Vervollstaendigung: Pruefsummen und verschluesselte Dateischluessel, keine Klartextschluessel', required: false, default: '', type: string}
       reviewer_public_key_b64: {description: 'portfolio: Nur holdout-quant: oeffentlicher RSA-Schluessel (PEM, base64 in einer Zeile) der Steuerung', required: false, default: '', type: string}
       phase: {description: 'labor: dev, test oder holdout', required: false, default: dev}
@@ -271,7 +271,7 @@ jobs:
             printf '%s' "$REVIEWER_B64" | base64 -d > "$RUNNER_TEMP/holdout/reviewer.pem"
             openssl pkey -pubin -in "$RUNNER_TEMP/holdout/reviewer.pem" -noout || { echo "REVIEWER_KEY_NOT_A_PUBLIC_KEY"; exit 2; }
           fi
-          case "${IN_MODE:-}" in ema-cluster-dev|ema-cluster-archive|ema-cluster-complete|backtest2-smoke|backtest2|backtest2-survivors|merkmale-smoke|merkmale|merkmale-wf-smoke|merkmale-wf|merkmale-trader-smoke|merkmale-trader|merkmale-familie-smoke|merkmale-familie|merkmale-ereignis-smoke|merkmale-ereignis|merkmale-traderwf-smoke|merkmale-traderwf|merkmale-rueckkauf-smoke|merkmale-rueckkauf|merkmale-laufen-smoke|merkmale-laufen|merkmale-laufenwf-smoke|merkmale-laufenwf|merkmale-nachlauf-smoke|merkmale-nachlauf|merkmale-ziel20-smoke|merkmale-ziel20|merkmale-grosssuche-smoke|merkmale-grosssuche|merkmale-mom2-smoke|merkmale-mom2-final|elliott-depot|elliott-lernrunde) m="$IN_MODE";; esac
+          case "${IN_MODE:-}" in ema-cluster-dev|ema-cluster-archive|ema-cluster-complete|backtest2-smoke|backtest2|backtest2-survivors|merkmale-smoke|merkmale|merkmale-wf-smoke|merkmale-wf|merkmale-trader-smoke|merkmale-trader|merkmale-familie-smoke|merkmale-familie|merkmale-ereignis-smoke|merkmale-ereignis|merkmale-traderwf-smoke|merkmale-traderwf|merkmale-rueckkauf-smoke|merkmale-rueckkauf|merkmale-laufen-smoke|merkmale-laufen|merkmale-laufenwf-smoke|merkmale-laufenwf|merkmale-nachlauf-smoke|merkmale-nachlauf|merkmale-ziel20-smoke|merkmale-ziel20|merkmale-grosssuche-smoke|merkmale-grosssuche|merkmale-mom2-smoke|merkmale-mom2-final|elliott-depot|elliott-lernrunde|elliott-ki) m="$IN_MODE";; esac
           echo "mode=${m:-portfolios}" >> "$GITHUB_OUTPUT"
           echo "Modus: ${m:-portfolios}"
 
@@ -434,6 +434,18 @@ jobs:
           set -euo pipefail
           X="$RUNNER_TEMP/elliott-depot"; mkdir -p "$X/upload"
           node scripts/technical/elliott-topdown/depot-delisted-export.mjs --delisted-dir "$DELISTED_DIR" --out "$X/delisted"
+          if [ "$MODE" = elliott-ki ]; then
+            # Technical KI-Engine, Forschung (Owner 30.11.2026): Gradient Boosting über alle Wochenmerkmale, walk-forward, letzte 52 Wochen gesperrt;
+            # S&P 500 zum Zeitpunkt mit delisteten Titeln. Drei vorab festgelegte Varianten (Basis, ohne Marktlage, Ziel je Schwankung ohne Marktlage).
+            for v in basis ohne-markt risiko; do
+              o=(); case "$v" in ohne-markt) o=(--ohne-markt);; risiko) o=(--ohne-markt --ziel risiko);; esac
+              node --max-old-space-size=12288 scripts/technical/ki-engine/research.mjs --out "$X/ki-$v" --trees 120 \
+                --pit scripts/technical/elliott-topdown/data/sp500-pit.csv --extra-dir "$X/delisted" "${o[@]}" > "$X/ki-$v.log"
+              cp "$X/ki-$v/ki-forschung.json" "$X/upload/ki-$v.json"
+              node -e 'const o=require(process.argv[1]);console.log(process.argv[2],JSON.stringify(o.params.delistete),JSON.stringify(o.zehntelPruefjahre.map(z=>z.ueberrenditeProzent)));for(const [k,e] of Object.entries(o.depotPruefjahre))console.log(process.argv[2],k,e.cagr,e.maxVerlust,JSON.stringify(e.jahre));console.log(process.argv[2],"gesperrt",JSON.stringify(Object.fromEntries(Object.entries(o.depotGesperrt).map(([k,e])=>[k,e.cagr]))));console.log(process.argv[2],"gewicht",JSON.stringify(o.merkmalsGewicht.slice(0,10)))' "$X/ki-$v/ki-forschung.json" "$v"
+            done
+            rm -rf "$X/delisted" "$RUNNER_TEMP/priv" "$RUNNER_TEMP/canonical-history"; exit 0
+          fi
           if [ "$MODE" = elliott-lernrunde ]; then
             # Lernmodell Zonen/Ziele, walk-forward, letzte 52 Wochen gesperrt (Owner 28.11.2026); S&P 500 zum Zeitpunkt mit delisteten Titeln und Nasdaq-100
             node --max-old-space-size=8192 scripts/technical/elliott-topdown/depot-backtest.mjs --out "$X/sp" --from 2005-01-01 --lernrunde \
