@@ -502,7 +502,7 @@ jobs:
             if [ "$MODE" = merkmale-ki-smoke ]; then vs="alle"; sm=(--smoke --trees 20); else vs="alle risiko kurs ohne-volumen"; sm=(); fi
             for v in $vs; do
               o=(); case "$v" in risiko) o=(--ziel risiko);; kurs) o=(--merkmale kurs);; ohne-volumen) o=(--merkmale ohne-volumen);; esac
-              node --max-old-space-size=12288 scripts/technical/ki-engine/stufe2.mjs --work-dir "$RUNNER_TEMP/canonical-history" \
+              node --max-old-space-size=12288 scripts/research/ki-engine/stufe2.mjs --work-dir "$RUNNER_TEMP/canonical-history" \
                 --delisted-dir "$DELISTED_DIR" --delisted-raw-dir "$DELISTED_RAW_DIR" --fundamentals "$RUNNER_TEMP/pit-fundamentals" \
                 --out "$RUNNER_TEMP/backtest2/upload/ki-$v" "${sm[@]}" "${o[@]}" > "$RUNNER_TEMP/ki-$v.json"
               echo "KI-STUFE2 $v $(cat "$RUNNER_TEMP/ki-$v.json")"

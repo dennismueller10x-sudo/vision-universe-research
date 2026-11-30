@@ -11,14 +11,14 @@
    Depot: --top Titel gleich gewichtet, Haltepuffer (gehaltene Titel bleiben, solange sie unter den besten --puffer liegen), Handel zur
    Eröffnung nach dem Ultimo, Kosten je Seite nach Umsatz (engine.mjs#sideBps). Vergleich: SPY, QQQ, RSP (Gesamtrendite),
    Universum gleich gewichtet und die feste Hypothese aus Backtest 2.0 (Momentum + Bruttogewinn/Bilanz + Rückkäufe, gleiche Depotregel).
-   Aufruf: node scripts/technical/ki-engine/stufe2.mjs --work-dir D --delisted-dir D --delisted-raw-dir D --fundamentals D --out DIR [--smoke] */
+   Aufruf: node scripts/research/ki-engine/stufe2.mjs --work-dir D --delisted-dir D --delisted-raw-dir D --fundamentals D --out DIR [--smoke] */
 import fs from "node:fs";
 import path from "node:path";
 import { createRequire } from "node:module";
-import { loadInputs, parseArgs, monthEnds, priceFeatures, fundamentalFeatures, forwardReturn, pctRank } from "../../research/backtest2/merkmale.mjs";
-import { sideBps } from "../../research/backtest2/engine.mjs";
-import { valueAt } from "../../research/backtest2/search.mjs";
-import { fitGBM, predict } from "./gbm.mjs";
+import { loadInputs, parseArgs, monthEnds, priceFeatures, fundamentalFeatures, forwardReturn, pctRank } from "../backtest2/merkmale.mjs";
+import { sideBps } from "../backtest2/engine.mjs";
+import { valueAt } from "../backtest2/search.mjs";
+import { fitGBM, predict } from "../../technical/ki-engine/gbm.mjs";
 
 const require = createRequire(import.meta.url);
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "../../..");
