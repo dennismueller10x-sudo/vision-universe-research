@@ -50,6 +50,15 @@ class RetireTest(unittest.TestCase):
             self.assertEqual(0, main(['--check'], root), 'danach ist nichts mehr stillzulegen')
             self.assertTrue((root / SOURCES).read_text().endswith('\n'))
 
+    def test_second_apply_leaves_the_file_byte_identical(self):
+        # Quant 30.11.2026: ohne neuen Abgang darf --apply nichts aendern, sonst erzeugt jede Eignung einen Leer-Commit
+        with tempfile.TemporaryDirectory() as tmp:
+            root = self._root(tmp, ['0000000001'], [src('iss_cik_0000000001'), src('iss_cik_0000000002')])
+            self.assertEqual(0, main(['--apply'], root))
+            first = (root / SOURCES).read_bytes()
+            self.assertEqual(0, main(['--apply'], root))
+            self.assertEqual(first, (root / SOURCES).read_bytes())
+
     def test_the_committed_sources_have_nothing_left_to_retire(self):
         # dieselbe Pruefung wie test_coverage_cost, gegen den eingecheckten Stand
         root = Path(__file__).resolve().parents[3]

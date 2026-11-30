@@ -319,7 +319,9 @@ jobs:
             git pull -q --rebase origin "${GITHUB_REF_NAME}"
             node scripts/discover/build-discover-data.mjs
             node scripts/discover/verify-discover-data.mjs
-            git add -A discover/data
+            # Stilllegung nach dem Rebase erneut (idempotent): sonst bliebe sources.json eine Generation hinter dem zusammengefuehrten Master
+            python3 scripts/company_intelligence/retire_exited_sources.py --apply
+            git add -A discover/data company-intelligence/config/sources.json
             if ! git diff --cached --quiet; then git commit -q --amend --no-edit; fi
             scripts/ci/push-with-retry.sh "${GITHUB_REF_NAME}"
           fi

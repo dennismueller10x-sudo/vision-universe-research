@@ -160,6 +160,7 @@ test("UF-8 · die Umfangsfolge legt Quellen ausgeschiedener Emittenten still, im
   assert.ok(FOLLOW.body.indexOf(aufruf) > FOLLOW.body.indexOf("scripts/universe/verify-company-master.mjs"), "nach dem Company Master");
   assert.ok(FOLLOW.body.indexOf(aufruf) < FOLLOW.body.indexOf("git commit -q -m"), "vor dem Commit der Umfangsfolge");
   assert.ok(ownedPaths(FOLLOW.body).includes("company-intelligence/config/sources.json"), "sources.json gehoert zu den Pfaden des Folge-Schritts");
+  assert.ok(FOLLOW.body.lastIndexOf(aufruf) > FOLLOW.body.indexOf("git pull -q --rebase origin \"${GITHUB_REF_NAME}\"\n            node scripts/discover/build-discover-data.mjs"), "Stilllegung nach dem Rebase erneut (idempotent)");
   // der Erzeuger legt nur still: kein Loeschen, kein Abruf, kein Schreiben ausserhalb von sources.json
   const code = readFileSync(join(ROOT, "scripts/company_intelligence/retire_exited_sources.py"), "utf8").replace(/"""[\s\S]*?"""/g, "");
   assert.doesNotMatch(code, /urllib|requests|\.unlink\(|\.pop\(|\bdel \w/, "keine Abrufe, kein Loeschen");
