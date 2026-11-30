@@ -1,0 +1,9 @@
+{
+  "date": "2026-11-30",
+  "pr": 0,
+  "ownerApproval": "Owner 30.11.2026: „Bitte alles umsetzen.“ (Liste der Frontend-Fehler aus der Prüfung vom 29.11.: widersprüchliche Stärken und Schwächen auf der Quant-Aktienseite, Preisseite gegen den Quant-Gesamtwert)",
+  "file": "quant/app/page-stock.js",
+  "from": "3e6b1bf021608109816dc29ebe172f8cf8d42fba4283c4d9e9714bbbc2f3cdd7",
+  "to": "89c804b7fe9d94b69f50eb42341af559470c90878a54f1bd79dba4430be1a08c",
+  "scope": "Nur Darstellung, kein Score, kein Rang, keine Formel geändert: (1) Profil der Aktienseite: Stufenzeichen und Ton der Pillen, Neon-Balken und vorgelesenes Stufenwort kommen aus der Stufe der Engine (f.band/f.tone, Rang unter den bewerteten Aktien, quant/engines/factor-evidence.js BANDS) statt aus den Grenzen 45/75 auf dem Profilwert (stageKind, stageMark, stageTone, stageWord, stageRule); (2) „Quant in drei Sätzen“: Reihenfolge nach Rang, die Karten heißen „Stärke“/„Schwäche“ nur bei passender Stufe, sonst „Höchster Rang“/„Niedrigster Rang“ mit Mittelfeld-Satz (midSay, rankOf); (3) Hilfetext des Profils und Fuß der Karte „Stärken und Schwächen“ nennen die Regel nach Rang mit VM.BAND_MIN statt „stark ab 75“; (4) Beschriftung der zwei Grundgesamtheiten: Profil-Kopf „Rang je Eigenschaft unter bis zu N“, Gesamtwert-Hinweis „Platz unter den M Aktien mit genug gemessenen Eigenschaften für einen Durchschnitt“ (profileMeanBlock erhält die Zahl des Profil-Kopfs); keine Zahl geändert"
+}
