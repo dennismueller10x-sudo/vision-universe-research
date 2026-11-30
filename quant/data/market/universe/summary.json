@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-11-23T16:00:05.196Z",
+  "generatedAt": "2026-11-30T15:49:54.704Z",
   "provider": "tiingo",
   "status": "OK",
   "classificationVersion": "instrument-classification-1.1.2",
   "source": {
     "kind": "providerDownload",
     "url": "https://apimedia.tiingo.com/docs/tiingo/daily/supported_tickers.zip",
-    "fetchedAt": "2026-11-23T16:00:04.611Z",
-    "bytes": 807872,
+    "fetchedAt": "2026-11-30T15:49:54.146Z",
+    "bytes": 807919,
     "columns": [
       "ticker",
       "exchange",
@@ -19,55 +19,55 @@
   },
   "run": {
     "source": "github-actions",
-    "runId": "45210845142",
-    "commit": "78565db592b04949c5cb9449bb146c73a3a50211",
-    "classificationRuntimeMs": 308
+    "runId": "46454245649",
+    "commit": "40cd219d022c1ade74f15eda74f194ff173ac030",
+    "classificationRuntimeMs": 296
   },
   "totals": {
-    "rows": 109386,
+    "rows": 109430,
     "byInstrumentType": {
-      "COMMON_STOCK": 47449,
+      "COMMON_STOCK": 47465,
       "ADR": 0,
-      "PREFERRED": 879,
-      "ETF": 9991,
+      "PREFERRED": 881,
+      "ETF": 10016,
       "ETN": 0,
       "FUND": 49882,
-      "WARRANT": 698,
+      "WARRANT": 699,
       "OTHER": 487,
       "UNKNOWN": 0
     },
-    "screenerEligible": 29226,
+    "screenerEligible": 29204,
     "screenerEligibleByExchange": {
-      "SHE": 3190,
-      "SHG": 2836,
-      "NYSE": 2316,
+      "SHE": 3189,
+      "SHG": 2835,
+      "NYSE": 2308,
       "NYSE ARCA": 19,
-      "PINK": 14158,
-      "NASDAQ": 4587,
-      "OTCMKTS": 1131,
-      "OTCGREY": 230,
-      "BATS": 222,
-      "OTCQB": 199,
-      "EXPM": 24,
+      "PINK": 14130,
+      "NASDAQ": 4584,
+      "OTCMKTS": 1161,
+      "OTCGREY": 228,
+      "BATS": 219,
+      "OTCQB": 195,
+      "EXPM": 25,
       "AMEX": 209,
-      "OTCD": 25,
+      "OTCD": 24,
       "OTCQX": 18,
       "NYSE MKT": 50,
-      "OTCCE": 7,
+      "OTCCE": 5,
       "UNKNOWN": 4,
       "OTCBB": 1
     },
     "byCurrency": {
-      "USD": 102180,
+      "USD": 102224,
       "CNY": 7149,
       "HKD": 52,
       "AUD": 5
     },
-    "activeTrue": 63990,
-    "activeFalse": 45396,
+    "activeTrue": 63953,
+    "activeFalse": 45477,
     "activeUnknown": 0,
-    "otc": 15793,
-    "nonOtc": 13433
+    "otc": 15787,
+    "nonOtc": 13417
   },
   "coverageGaps": {
     "company": {
