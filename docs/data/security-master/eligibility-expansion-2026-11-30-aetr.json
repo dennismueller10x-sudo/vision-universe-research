@@ -1,0 +1,26 @@
+{
+ "schema": "vu-eligibility-catchup-1",
+ "id": "eligibility-expansion-2026-11-30-aetr",
+ "prevSha256": "7fb5a038d68cd6ea0060cf472fa4c30d9f0ae222cb53d04400968e7ad4ff4b52",
+ "sourceRun": "security-master-eligibility.yml (approved_catchup, freigabe, erweiterung=AETR, commit) am 30.11.2026 nach dem Takt 09:35 und dem Signal von BA; gegen main nach dem Nachfolge-Register WPRT -> AETR",
+ "decidedBy": "Steuerung (Montag 30.11.2026, Vorrang AETR): Westport Fuel Systems heisst seit 26.10.2026 Aetherion Technologies (Nasdaq AETR). Positivliste nur fuer diesen einen Titel; die Historie bis 23.10.2026 kommt ueber ref_WPRT (ADR-009).",
+ "productUniverseBefore": 5996,
+ "productUniverseAfter": 5997,
+ "counts": {
+  "changes": 0,
+  "leaveProduct": 0,
+  "enterProduct": 1,
+  "membersAdded": 1
+ },
+ "changes": [],
+ "membersAdded": [
+  "ref_AETR"
+ ],
+ "evidence": [
+  {
+   "securityId": "ref_AETR",
+   "ticker": "AETR",
+   "note": "Aetherion Technologies Inc. (frueher Westport Fuel Systems Inc.), CIK 0001370416. SEC 6-K 0001370416-26-000024 vom 16.10.2026: Namensaenderung; Handel unter AETR ab 26.10.2026. Tiingo fuehrt WPRT bis 23.10.2026 und AETR ab 26.10.2026 (supported_tickers 27.11.2026). Nachfolge im Register quant/config/ticker-successions.json."
+  }
+ ]
+}
