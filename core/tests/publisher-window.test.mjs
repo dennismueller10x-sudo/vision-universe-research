@@ -58,3 +58,18 @@ test("PW-3 · kein Workflow, dessen laufender Lauf einen Voll-Release erzwingt, 
       ": sein laufender Lauf macht jeden Intraday-Takt zum Voll-Release (pages-release.yml, Schritt Veroeffentlicher)");
   }
 });
+
+/* Deploy-Frist des Schnellwegs (Steuerung 30.11.2026): Am 30.11. hing "Deploy intraday fast path" 17:14:31-17:24:30 (10 min, bis zum
+   Job-Timeout), die Auslieferung lag 15 min hinter dem Repository (Waechter 17:15 rot). Vertrag: eigene Frist (deploy-pages: timeout) kuerzer
+   als der Job-Timeout; ein zweiter Versuch nur nach schnellem Scheitern, nie nach ausgeschoepfter Frist. */
+const DEPLOY_JOB = WF.slice(WF.indexOf("\n  deploy-schnell:\n"), WF.indexOf("\n  indexnow:\n"));
+test("PW-4 · deploy-schnell: Frist je Deploy unter dem Job-Timeout, zweiter Versuch nur nach schnellem Scheitern", () => {
+  const jobTimeout = Number((DEPLOY_JOB.match(/timeout-minutes: (\d+)/) || [])[1]);
+  const fristen = [...DEPLOY_JOB.matchAll(/uses: actions\/deploy-pages@v4\s+with:\s+timeout: (\d+)/g)].map((m) => Number(m[1]));
+  assert.equal(fristen.length, 2, "beide Deploy-Versuche haben eine eigene Frist");
+  for (const f of fristen) assert.ok(f >= 120000 && f <= 300000, "Frist " + f + " ms: nicht kuerzer als p95 (127 s) und nicht laenger als 5 min");
+  assert.ok(fristen[0] / 60000 + 2 < jobTimeout, "erster Versuch + 2 min Wartezeit passen vor dem Job-Timeout (" + jobTimeout + " min)");
+  assert.match(DEPLOY_JOB, /if \[ "\$d" -lt 90 \]; then echo "retry=true"/, "zweiter Versuch nur, wenn der erste unter 90 s scheiterte");
+  assert.match(DEPLOY_JOB, /steps\.dauer\.outputs\.retry == 'true'/);
+  assert.match(DEPLOY_JOB, /if: steps\.deployment\.outcome == 'failure' && steps\.dauer\.outputs\.retry != 'true'\s+run: exit 1/, "ausgeschoepfte Frist endet rot, ohne zweiten Versuch");
+});
