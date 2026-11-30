@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-30T19:33:19.316Z",
+  "generatedAt": "2026-11-30T19:37:27.547Z",
   "provider": "tiingo",
   "interval": "5min",
   "extendedHours": true,
@@ -14,7 +14,7 @@
     "earlyClose": false
   },
   "marketStateAtRun": "OPEN",
-  "localTimeAtRun": "2026-11-30 14:29:16",
+  "localTimeAtRun": "2026-11-30 14:33:24",
   "gates": {
     "ENABLE_LIVE_MARKET_DATA": true,
     "ENABLE_PUBLIC_LIVE_MARKET_DATA": true
@@ -25,2871 +25,2887 @@
     "reason": null
   },
   "summary": {
-    "requested": 479,
-    "fetched": 479,
-    "written": 430,
-    "grown": 427,
-    "unchanged": 32,
+    "requested": 480,
+    "fetched": 480,
+    "written": 445,
+    "grown": 444,
+    "unchanged": 22,
     "skippedImmutable": 0,
-    "notPublishable": 17,
+    "notPublishable": 13,
     "failed": 0,
-    "requests": 479,
+    "requests": 480,
     "reasons": {
-      "noRegularBars": 17
+      "noRegularBars": 13
     },
     "stopped": null,
-    "runtimeMs": 243007,
-    "providerRequests": 479,
+    "runtimeMs": 242932,
+    "providerRequests": 480,
     "retries": 0
   },
   "quota": {
-    "hourUsed": 479,
+    "hourUsed": 480,
     "hourLimit": 7500,
-    "dayUsed": 479,
+    "dayUsed": 480,
     "dayLimit": 50000
   },
   "perSymbol": {
-    "AAOI": {
+    "ABBV": {
       "ok": true,
       "reason": "grown",
-      "points": 60,
+      "points": 61,
+      "asOfLocal": "14:30"
+    },
+    "AAON": {
+      "ok": true,
+      "reason": "grown",
+      "points": 61,
+      "asOfLocal": "14:30"
+    },
+    "ABNB": {
+      "ok": true,
+      "reason": "grown",
+      "points": 61,
+      "asOfLocal": "14:30"
+    },
+    "A": {
+      "ok": true,
+      "reason": "grown",
+      "points": 61,
+      "asOfLocal": "14:30"
+    },
+    "ABX": {
+      "ok": true,
+      "reason": "grown",
+      "points": 61,
+      "asOfLocal": "14:30"
+    },
+    "ACHC": {
+      "ok": true,
+      "reason": "grown",
+      "points": 61,
+      "asOfLocal": "14:30"
+    },
+    "ACOG": {
+      "ok": true,
+      "reason": "grown",
+      "points": 54,
       "asOfLocal": "14:25"
     },
-    "ABLV": {
-      "ok": true,
-      "reason": "unchanged",
-      "points": 34
-    },
-    "ABTC": {
+    "ACMR": {
       "ok": true,
       "reason": "grown",
-      "points": 60,
-      "asOfLocal": "14:25"
+      "points": 61,
+      "asOfLocal": "14:30"
     },
-    "AAUC": {
+    "ADP": {
       "ok": true,
       "reason": "grown",
-      "points": 60,
-      "asOfLocal": "14:25"
+      "points": 61,
+      "asOfLocal": "14:30"
     },
-    "ACU": {
-      "ok": true,
-      "reason": "unchanged",
-      "points": 49
-    },
-    "ACM": {
+    "ADI": {
       "ok": true,
       "reason": "grown",
-      "points": 60,
-      "asOfLocal": "14:25"
+      "points": 61,
+      "asOfLocal": "14:30"
     },
-    "ACEL": {
-      "ok": true,
-      "reason": "grown",
-      "points": 60,
-      "asOfLocal": "14:25"
-    },
-    "ACNB": {
-      "ok": true,
-      "reason": "unchanged",
-      "points": 57
-    },
-    "ADC": {
-      "ok": true,
-      "reason": "grown",
-      "points": 60,
-      "asOfLocal": "14:25"
-    },
-    "ADMA": {
-      "ok": true,
-      "reason": "grown",
-      "points": 60,
-      "asOfLocal": "14:25"
-    },
-    "ADSE": {
-      "ok": true,
-      "reason": "unchanged",
-      "points": 27
-    },
-    "ADUS": {
-      "ok": true,
-      "reason": "grown",
-      "points": 60,
-      "asOfLocal": "14:25"
-    },
-    "AERT": {
-      "ok": true,
-      "reason": "unchanged",
-      "points": 26
-    },
-    "AEHR": {
-      "ok": true,
-      "reason": "grown",
-      "points": 60,
-      "asOfLocal": "14:25"
-    },
-    "AGCO": {
-      "ok": true,
-      "reason": "grown",
-      "points": 60,
-      "asOfLocal": "14:25"
-    },
-    "AFL": {
-      "ok": true,
-      "reason": "grown",
-      "points": 60,
-      "asOfLocal": "14:25"
-    },
-    "AI": {
-      "ok": true,
-      "reason": "grown",
-      "points": 60,
-      "asOfLocal": "14:25"
-    },
-    "AIN": {
-      "ok": true,
-      "reason": "grown",
-      "points": 56,
-      "asOfLocal": "14:25"
-    },
-    "AIZ": {
-      "ok": true,
-      "reason": "grown",
-      "points": 60,
-      "asOfLocal": "14:25"
-    },
-    "ALB": {
-      "ok": true,
-      "reason": "grown",
-      "points": 60,
-      "asOfLocal": "14:25"
-    },
-    "AKAM": {
-      "ok": true,
-      "reason": "grown",
-      "points": 60,
-      "asOfLocal": "14:25"
-    },
-    "ALHC": {
-      "ok": true,
-      "reason": "grown",
-      "points": 60,
-      "asOfLocal": "14:25"
-    },
-    "ALRM": {
-      "ok": true,
-      "reason": "grown",
-      "points": 59,
-      "asOfLocal": "14:25"
-    },
-    "ALV": {
-      "ok": true,
-      "reason": "grown",
-      "points": 60,
-      "asOfLocal": "14:25"
-    },
-    "AMGN": {
-      "ok": true,
-      "reason": "grown",
-      "points": 60,
-      "asOfLocal": "14:25"
-    },
-    "AMD": {
-      "ok": true,
-      "reason": "grown",
-      "points": 60,
-      "asOfLocal": "14:25"
-    },
-    "AMRX": {
-      "ok": true,
-      "reason": "grown",
-      "points": 60,
-      "asOfLocal": "14:25"
-    },
-    "AMZN": {
-      "ok": true,
-      "reason": "grown",
-      "points": 60,
-      "asOfLocal": "14:25"
-    },
-    "ANF": {
-      "ok": true,
-      "reason": "grown",
-      "points": 60,
-      "asOfLocal": "14:25"
-    },
-    "API": {
-      "ok": true,
-      "reason": "grown",
-      "points": 60,
-      "asOfLocal": "14:25"
-    },
-    "AOUT": {
-      "ok": true,
-      "reason": "unchanged",
-      "points": 46
-    },
-    "APOG": {
-      "ok": true,
-      "reason": "refreshed",
-      "points": 58,
-      "asOfLocal": "14:15"
-    },
-    "APTV": {
-      "ok": true,
-      "reason": "grown",
-      "points": 60,
-      "asOfLocal": "14:25"
-    },
-    "ARES": {
-      "ok": true,
-      "reason": "grown",
-      "points": 60,
-      "asOfLocal": "14:25"
-    },
-    "ARBE": {
-      "ok": true,
-      "reason": "grown",
-      "points": 59,
-      "asOfLocal": "14:20"
-    },
-    "ARLP": {
-      "ok": true,
-      "reason": "grown",
-      "points": 60,
-      "asOfLocal": "14:25"
-    },
-    "ARQ": {
-      "ok": true,
-      "reason": "grown",
-      "points": 59,
-      "asOfLocal": "14:20"
-    },
-    "ASO": {
-      "ok": true,
-      "reason": "grown",
-      "points": 60,
-      "asOfLocal": "14:25"
-    },
-    "ASTL": {
-      "ok": true,
-      "reason": "grown",
-      "points": 60,
-      "asOfLocal": "14:25"
-    },
-    "ASC": {
-      "ok": true,
-      "reason": "grown",
-      "points": 60,
-      "asOfLocal": "14:25"
-    },
-    "ASYS": {
-      "ok": true,
-      "reason": "grown",
-      "points": 60,
-      "asOfLocal": "14:25"
-    },
-    "ATEX": {
-      "ok": true,
-      "reason": "grown",
-      "points": 60,
-      "asOfLocal": "14:25"
-    },
-    "ATMU": {
-      "ok": true,
-      "reason": "grown",
-      "points": 60,
-      "asOfLocal": "14:25"
-    },
-    "ATRC": {
+    "AD": {
       "ok": true,
       "reason": "grown",
       "points": 58,
       "asOfLocal": "14:25"
     },
-    "AUGO": {
+    "ADSK": {
       "ok": true,
       "reason": "grown",
-      "points": 60,
-      "asOfLocal": "14:25"
+      "points": 61,
+      "asOfLocal": "14:30"
     },
-    "AVAH": {
+    "AEE": {
       "ok": true,
       "reason": "grown",
-      "points": 60,
-      "asOfLocal": "14:25"
+      "points": 61,
+      "asOfLocal": "14:30"
     },
-    "AVNT": {
+    "AES": {
       "ok": true,
       "reason": "grown",
-      "points": 56,
-      "asOfLocal": "14:25"
+      "points": 61,
+      "asOfLocal": "14:30"
     },
-    "AVY": {
+    "AEO": {
       "ok": true,
       "reason": "grown",
-      "points": 60,
-      "asOfLocal": "14:25"
+      "points": 61,
+      "asOfLocal": "14:30"
     },
-    "AWR": {
-      "ok": true,
-      "reason": "grown",
-      "points": 60,
-      "asOfLocal": "14:25"
-    },
-    "AXP": {
-      "ok": true,
-      "reason": "grown",
-      "points": 60,
-      "asOfLocal": "14:25"
-    },
-    "AXTI": {
-      "ok": true,
-      "reason": "grown",
-      "points": 60,
-      "asOfLocal": "14:25"
-    },
-    "AZTA": {
-      "ok": true,
-      "reason": "grown",
-      "points": 60,
-      "asOfLocal": "14:25"
-    },
-    "BAH": {
-      "ok": true,
-      "reason": "grown",
-      "points": 60,
-      "asOfLocal": "14:25"
-    },
-    "BATRA": {
-      "ok": true,
-      "reason": "unchanged",
-      "points": 57
-    },
-    "BBY": {
-      "ok": true,
-      "reason": "grown",
-      "points": 60,
-      "asOfLocal": "14:25"
-    },
-    "BBCP": {
-      "ok": true,
-      "reason": "refreshed",
-      "points": 37,
-      "asOfLocal": "14:15"
-    },
-    "BE": {
-      "ok": true,
-      "reason": "grown",
-      "points": 60,
-      "asOfLocal": "14:25"
-    },
-    "BCRX": {
-      "ok": true,
-      "reason": "grown",
-      "points": 60,
-      "asOfLocal": "14:25"
-    },
-    "BEP": {
-      "ok": true,
-      "reason": "grown",
-      "points": 60,
-      "asOfLocal": "14:25"
-    },
-    "BHC": {
-      "ok": true,
-      "reason": "grown",
-      "points": 60,
-      "asOfLocal": "14:25"
-    },
-    "BIP": {
-      "ok": true,
-      "reason": "grown",
-      "points": 60,
-      "asOfLocal": "14:25"
-    },
-    "BKKT": {
-      "ok": true,
-      "reason": "grown",
-      "points": 60,
-      "asOfLocal": "14:25"
-    },
-    "BLDP": {
-      "ok": true,
-      "reason": "grown",
-      "points": 59,
-      "asOfLocal": "14:20"
-    },
-    "BF-B": {
-      "ok": true,
-      "reason": "grown",
-      "points": 60,
-      "asOfLocal": "14:25"
-    },
-    "BMBL": {
-      "ok": true,
-      "reason": "grown",
-      "points": 60,
-      "asOfLocal": "14:25"
-    },
-    "BOOT": {
-      "ok": true,
-      "reason": "grown",
-      "points": 60,
-      "asOfLocal": "14:25"
-    },
-    "BRK-A": {
-      "ok": true,
-      "reason": "noRegularBars",
-      "bars": 0,
-      "discarded": 0
-    },
-    "BPRN": {
+    "AFRI": {
       "ok": true,
       "reason": "unchanged",
       "points": 48
     },
-    "BRZE": {
+    "AGL": {
       "ok": true,
       "reason": "grown",
       "points": 60,
-      "asOfLocal": "14:25"
+      "asOfLocal": "14:30"
     },
-    "BTI": {
-      "ok": true,
-      "reason": "grown",
-      "points": 60,
-      "asOfLocal": "14:25"
-    },
-    "BWEN": {
-      "ok": true,
-      "reason": "grown",
-      "points": 60,
-      "asOfLocal": "14:25"
-    },
-    "BWLP": {
-      "ok": true,
-      "reason": "grown",
-      "points": 60,
-      "asOfLocal": "14:25"
-    },
-    "BULL": {
-      "ok": true,
-      "reason": "grown",
-      "points": 60,
-      "asOfLocal": "14:25"
-    },
-    "BXP": {
-      "ok": true,
-      "reason": "grown",
-      "points": 60,
-      "asOfLocal": "14:25"
-    },
-    "BZ": {
-      "ok": true,
-      "reason": "grown",
-      "points": 60,
-      "asOfLocal": "14:25"
-    },
-    "CAC": {
-      "ok": true,
-      "reason": "grown",
-      "points": 59,
-      "asOfLocal": "14:20"
-    },
-    "CAKE": {
-      "ok": true,
-      "reason": "grown",
-      "points": 60,
-      "asOfLocal": "14:25"
-    },
-    "CARL": {
-      "ok": true,
-      "reason": "grown",
-      "points": 56,
-      "asOfLocal": "14:25"
-    },
-    "CAT": {
-      "ok": true,
-      "reason": "grown",
-      "points": 60,
-      "asOfLocal": "14:25"
-    },
-    "CBNA": {
+    "AIFA": {
       "ok": true,
       "reason": "unchanged",
-      "points": 18
+      "points": 51
     },
-    "CBRL": {
+    "AIR": {
       "ok": true,
       "reason": "grown",
       "points": 60,
-      "asOfLocal": "14:25"
+      "asOfLocal": "14:30"
     },
-    "CCS": {
-      "ok": true,
-      "reason": "grown",
-      "points": 60,
-      "asOfLocal": "14:25"
-    },
-    "CCJ": {
-      "ok": true,
-      "reason": "grown",
-      "points": 60,
-      "asOfLocal": "14:25"
-    },
-    "CDW": {
-      "ok": true,
-      "reason": "grown",
-      "points": 60,
-      "asOfLocal": "14:25"
-    },
-    "CDNA": {
-      "ok": true,
-      "reason": "grown",
-      "points": 60,
-      "asOfLocal": "14:25"
-    },
-    "CFFI": {
-      "ok": true,
-      "reason": "grown",
-      "points": 56,
-      "asOfLocal": "14:15"
-    },
-    "CGON": {
-      "ok": true,
-      "reason": "grown",
-      "points": 60,
-      "asOfLocal": "14:25"
-    },
-    "CHE": {
-      "ok": true,
-      "reason": "grown",
-      "points": 60,
-      "asOfLocal": "14:25"
-    },
-    "CHKP": {
-      "ok": true,
-      "reason": "grown",
-      "points": 60,
-      "asOfLocal": "14:25"
-    },
-    "CHT": {
-      "ok": true,
-      "reason": "grown",
-      "points": 58,
-      "asOfLocal": "14:20"
-    },
-    "CL": {
-      "ok": true,
-      "reason": "grown",
-      "points": 60,
-      "asOfLocal": "14:25"
-    },
-    "CIEN": {
-      "ok": true,
-      "reason": "grown",
-      "points": 60,
-      "asOfLocal": "14:25"
-    },
-    "CLIK": {
-      "ok": true,
-      "reason": "noRegularBars",
-      "bars": 1,
-      "discarded": 0
-    },
-    "CLX": {
-      "ok": true,
-      "reason": "grown",
-      "points": 60,
-      "asOfLocal": "14:25"
-    },
-    "CMCSA": {
-      "ok": true,
-      "reason": "grown",
-      "points": 60,
-      "asOfLocal": "14:25"
-    },
-    "CMS": {
-      "ok": true,
-      "reason": "grown",
-      "points": 60,
-      "asOfLocal": "14:25"
-    },
-    "CMP": {
-      "ok": true,
-      "reason": "grown",
-      "points": 60,
-      "asOfLocal": "14:25"
-    },
-    "CNI": {
-      "ok": true,
-      "reason": "grown",
-      "points": 60,
-      "asOfLocal": "14:25"
-    },
-    "CNR": {
-      "ok": true,
-      "reason": "grown",
-      "points": 60,
-      "asOfLocal": "14:25"
-    },
-    "COHN": {
-      "ok": true,
-      "reason": "noRegularBars",
-      "bars": 1,
-      "discarded": 0
-    },
-    "CORX": {
-      "ok": true,
-      "reason": "noRegularBars",
-      "bars": 0,
-      "discarded": 0
-    },
-    "COKE": {
+    "AJG": {
       "ok": true,
       "reason": "grown",
       "points": 61,
       "asOfLocal": "14:30"
     },
-    "CON": {
+    "AKAN": {
       "ok": true,
       "reason": "grown",
       "points": 60,
       "asOfLocal": "14:25"
     },
-    "CP": {
+    "ALEC": {
       "ok": true,
       "reason": "grown",
       "points": 61,
       "asOfLocal": "14:30"
     },
-    "CR": {
-      "ok": true,
-      "reason": "grown",
-      "points": 60,
-      "asOfLocal": "14:25"
-    },
-    "CPAY": {
-      "ok": true,
-      "reason": "grown",
-      "points": 60,
-      "asOfLocal": "14:25"
-    },
-    "CPOP": {
-      "ok": true,
-      "reason": "noRegularBars",
-      "bars": 1,
-      "discarded": 0
-    },
-    "CRDO": {
+    "ALSN": {
       "ok": true,
       "reason": "grown",
       "points": 61,
       "asOfLocal": "14:30"
     },
-    "CRSP": {
-      "ok": true,
-      "reason": "grown",
-      "points": 60,
-      "asOfLocal": "14:25"
-    },
-    "CRM": {
+    "ALL": {
       "ok": true,
       "reason": "grown",
       "points": 61,
       "asOfLocal": "14:30"
     },
-    "CRWD": {
+    "AMAT": {
       "ok": true,
       "reason": "grown",
       "points": 61,
       "asOfLocal": "14:30"
     },
-    "CSIQ": {
-      "ok": true,
-      "reason": "grown",
-      "points": 60,
-      "asOfLocal": "14:25"
-    },
-    "CTVA": {
+    "AME": {
       "ok": true,
       "reason": "grown",
       "points": 61,
       "asOfLocal": "14:30"
     },
-    "CSW": {
-      "ok": true,
-      "reason": "refreshed",
-      "points": 57,
-      "asOfLocal": "14:10"
-    },
-    "CURI": {
-      "ok": true,
-      "reason": "grown",
-      "points": 58,
-      "asOfLocal": "14:25"
-    },
-    "CVCO": {
-      "ok": true,
-      "reason": "grown",
-      "points": 60,
-      "asOfLocal": "14:25"
-    },
-    "CVSA": {
-      "ok": true,
-      "reason": "grown",
-      "points": 60,
-      "asOfLocal": "14:25"
-    },
-    "CVX": {
+    "AMPL": {
       "ok": true,
       "reason": "grown",
       "points": 61,
       "asOfLocal": "14:30"
     },
-    "CXW": {
-      "ok": true,
-      "reason": "grown",
-      "points": 60,
-      "asOfLocal": "14:25"
-    },
-    "CZR": {
+    "AMT": {
       "ok": true,
       "reason": "grown",
       "points": 61,
       "asOfLocal": "14:30"
     },
-    "DAL": {
+    "ANGX": {
       "ok": true,
       "reason": "grown",
       "points": 61,
       "asOfLocal": "14:30"
     },
-    "DCO": {
-      "ok": true,
-      "reason": "grown",
-      "points": 60,
-      "asOfLocal": "14:25"
-    },
-    "DE": {
+    "ANAB": {
       "ok": true,
       "reason": "grown",
       "points": 61,
       "asOfLocal": "14:30"
     },
-    "DDI": {
-      "ok": true,
-      "reason": "grown",
-      "points": 60,
-      "asOfLocal": "14:25"
-    },
-    "DFIN": {
-      "ok": true,
-      "reason": "grown",
-      "points": 60,
-      "asOfLocal": "14:25"
-    },
-    "DGX": {
+    "APLD": {
       "ok": true,
       "reason": "grown",
       "points": 61,
       "asOfLocal": "14:30"
     },
-    "DHT": {
+    "APA": {
       "ok": true,
       "reason": "grown",
       "points": 61,
       "asOfLocal": "14:30"
     },
-    "DIOD": {
-      "ok": true,
-      "reason": "grown",
-      "points": 60,
-      "asOfLocal": "14:25"
-    },
-    "DLX": {
-      "ok": true,
-      "reason": "grown",
-      "points": 59,
-      "asOfLocal": "14:20"
-    },
-    "DORM": {
-      "ok": true,
-      "reason": "grown",
-      "points": 60,
-      "asOfLocal": "14:25"
-    },
-    "DKNG": {
-      "ok": true,
-      "reason": "grown",
-      "points": 61,
-      "asOfLocal": "14:30"
-    },
-    "DSS": {
-      "ok": true,
-      "reason": "noRegularBars",
-      "bars": 0,
-      "discarded": 0
-    },
-    "DRH": {
-      "ok": true,
-      "reason": "grown",
-      "points": 61,
-      "asOfLocal": "14:30"
-    },
-    "DXCM": {
-      "ok": true,
-      "reason": "grown",
-      "points": 61,
-      "asOfLocal": "14:30"
-    },
-    "DUOL": {
-      "ok": true,
-      "reason": "grown",
-      "points": 61,
-      "asOfLocal": "14:30"
-    },
-    "ECG": {
-      "ok": true,
-      "reason": "grown",
-      "points": 61,
-      "asOfLocal": "14:30"
-    },
-    "EAT": {
-      "ok": true,
-      "reason": "grown",
-      "points": 61,
-      "asOfLocal": "14:30"
-    },
-    "ECPG": {
-      "ok": true,
-      "reason": "grown",
-      "points": 60,
-      "asOfLocal": "14:25"
-    },
-    "EDIT": {
-      "ok": true,
-      "reason": "grown",
-      "points": 60,
-      "asOfLocal": "14:25"
-    },
-    "EGG": {
-      "ok": true,
-      "reason": "unchanged",
-      "points": 56
-    },
-    "EHC": {
-      "ok": true,
-      "reason": "grown",
-      "points": 61,
-      "asOfLocal": "14:30"
-    },
-    "EMBC": {
-      "ok": true,
-      "reason": "grown",
-      "points": 60,
-      "asOfLocal": "14:25"
-    },
-    "ELOG": {
-      "ok": true,
-      "reason": "grown",
-      "points": 59,
-      "asOfLocal": "14:20"
-    },
-    "EML": {
-      "ok": true,
-      "reason": "grown",
-      "points": 57,
-      "asOfLocal": "14:25"
-    },
-    "ENPH": {
-      "ok": true,
-      "reason": "grown",
-      "points": 61,
-      "asOfLocal": "14:30"
-    },
-    "ENVX": {
-      "ok": true,
-      "reason": "grown",
-      "points": 60,
-      "asOfLocal": "14:25"
-    },
-    "ENSG": {
-      "ok": true,
-      "reason": "grown",
-      "points": 60,
-      "asOfLocal": "14:25"
-    },
-    "EQIX": {
-      "ok": true,
-      "reason": "grown",
-      "points": 61,
-      "asOfLocal": "14:30"
-    },
-    "ESCA": {
-      "ok": true,
-      "reason": "grown",
-      "points": 59,
-      "asOfLocal": "14:20"
-    },
-    "ERIC": {
-      "ok": true,
-      "reason": "grown",
-      "points": 61,
-      "asOfLocal": "14:30"
-    },
-    "EPAM": {
-      "ok": true,
-      "reason": "grown",
-      "points": 61,
-      "asOfLocal": "14:30"
-    },
-    "ETN": {
-      "ok": true,
-      "reason": "grown",
-      "points": 61,
-      "asOfLocal": "14:30"
-    },
-    "ESNT": {
-      "ok": true,
-      "reason": "grown",
-      "points": 60,
-      "asOfLocal": "14:25"
-    },
-    "ETS": {
+    "APWC": {
       "ok": true,
       "reason": "unchanged",
       "points": 2
     },
-    "EVI": {
-      "ok": true,
-      "reason": "unchanged",
-      "points": 39
-    },
-    "EW": {
+    "APP": {
       "ok": true,
       "reason": "grown",
       "points": 61,
       "asOfLocal": "14:30"
     },
-    "EXLS": {
-      "ok": true,
-      "reason": "grown",
-      "points": 60,
-      "asOfLocal": "14:25"
-    },
-    "EXR": {
-      "ok": true,
-      "reason": "grown",
-      "points": 61,
-      "asOfLocal": "14:30"
-    },
-    "FAST": {
-      "ok": true,
-      "reason": "grown",
-      "points": 61,
-      "asOfLocal": "14:30"
-    },
-    "FEDU": {
-      "ok": true,
-      "reason": "noRegularBars",
-      "bars": 0,
-      "discarded": 0
-    },
-    "FDBC": {
-      "ok": true,
-      "reason": "grown",
-      "points": 42,
-      "asOfLocal": "14:25"
-    },
-    "FCN": {
-      "ok": true,
-      "reason": "grown",
-      "points": 61,
-      "asOfLocal": "14:30"
-    },
-    "FERG": {
-      "ok": true,
-      "reason": "grown",
-      "points": 61,
-      "asOfLocal": "14:30"
-    },
-    "FGBI": {
-      "ok": true,
-      "reason": "unchanged",
-      "points": 52
-    },
-    "FIGS": {
-      "ok": true,
-      "reason": "grown",
-      "points": 61,
-      "asOfLocal": "14:30"
-    },
-    "FLS": {
-      "ok": true,
-      "reason": "grown",
-      "points": 61,
-      "asOfLocal": "14:30"
-    },
-    "FLGT": {
-      "ok": true,
-      "reason": "grown",
-      "points": 60,
-      "asOfLocal": "14:25"
-    },
-    "FMX": {
-      "ok": true,
-      "reason": "grown",
-      "points": 60,
-      "asOfLocal": "14:25"
-    },
-    "FNV": {
-      "ok": true,
-      "reason": "grown",
-      "points": 60,
-      "asOfLocal": "14:25"
-    },
-    "FOSL": {
-      "ok": true,
-      "reason": "grown",
-      "points": 61,
-      "asOfLocal": "14:30"
-    },
-    "FRD": {
-      "ok": true,
-      "reason": "grown",
-      "points": 51,
-      "asOfLocal": "14:25"
-    },
-    "FROG": {
-      "ok": true,
-      "reason": "grown",
-      "points": 61,
-      "asOfLocal": "14:30"
-    },
-    "FSS": {
-      "ok": true,
-      "reason": "grown",
-      "points": 60,
-      "asOfLocal": "14:25"
-    },
-    "FTAI": {
-      "ok": true,
-      "reason": "grown",
-      "points": 61,
-      "asOfLocal": "14:30"
-    },
-    "FTNT": {
-      "ok": true,
-      "reason": "grown",
-      "points": 61,
-      "asOfLocal": "14:30"
-    },
-    "FTV": {
-      "ok": true,
-      "reason": "grown",
-      "points": 61,
-      "asOfLocal": "14:30"
-    },
-    "FUTU": {
-      "ok": true,
-      "reason": "grown",
-      "points": 60,
-      "asOfLocal": "14:25"
-    },
-    "G": {
-      "ok": true,
-      "reason": "grown",
-      "points": 61,
-      "asOfLocal": "14:30"
-    },
-    "GCBC": {
-      "ok": true,
-      "reason": "grown",
-      "points": 52,
-      "asOfLocal": "14:25"
-    },
-    "GD": {
-      "ok": true,
-      "reason": "grown",
-      "points": 61,
-      "asOfLocal": "14:30"
-    },
-    "GEHC": {
-      "ok": true,
-      "reason": "grown",
-      "points": 60,
-      "asOfLocal": "14:25"
-    },
-    "GEV": {
-      "ok": true,
-      "reason": "grown",
-      "points": 61,
-      "asOfLocal": "14:30"
-    },
-    "GHC": {
-      "ok": true,
-      "reason": "grown",
-      "points": 56,
-      "asOfLocal": "14:25"
-    },
-    "GGB": {
-      "ok": true,
-      "reason": "grown",
-      "points": 61,
-      "asOfLocal": "14:30"
-    },
-    "GIII": {
+    "ARDT": {
       "ok": true,
       "reason": "grown",
       "points": 59,
-      "asOfLocal": "14:25"
+      "asOfLocal": "14:30"
     },
-    "GIS": {
+    "ARHS": {
       "ok": true,
       "reason": "grown",
       "points": 61,
       "asOfLocal": "14:30"
     },
-    "GLOB": {
-      "ok": true,
-      "reason": "grown",
-      "points": 60,
-      "asOfLocal": "14:25"
-    },
-    "GM": {
+    "ARM": {
       "ok": true,
       "reason": "grown",
       "points": 61,
       "asOfLocal": "14:30"
     },
-    "GMED": {
+    "ARRY": {
       "ok": true,
       "reason": "grown",
       "points": 61,
       "asOfLocal": "14:30"
     },
-    "GOOS": {
-      "ok": true,
-      "reason": "grown",
-      "points": 60,
-      "asOfLocal": "14:25"
-    },
-    "GRDN": {
-      "ok": true,
-      "reason": "grown",
-      "points": 60,
-      "asOfLocal": "14:25"
-    },
-    "GRAB": {
+    "ASTS": {
       "ok": true,
       "reason": "grown",
       "points": 61,
       "asOfLocal": "14:30"
     },
-    "GSL": {
-      "ok": true,
-      "reason": "grown",
-      "points": 59,
-      "asOfLocal": "14:20"
-    },
-    "GS": {
+    "ASPN": {
       "ok": true,
       "reason": "grown",
       "points": 61,
       "asOfLocal": "14:30"
     },
-    "GTY": {
-      "ok": true,
-      "reason": "grown",
-      "points": 60,
-      "asOfLocal": "14:25"
-    },
-    "GXO": {
-      "ok": true,
-      "reason": "grown",
-      "points": 59,
-      "asOfLocal": "14:25"
-    },
-    "HAFN": {
+    "ATAT": {
       "ok": true,
       "reason": "grown",
       "points": 61,
       "asOfLocal": "14:30"
     },
-    "HCA": {
-      "ok": true,
-      "reason": "grown",
-      "points": 60,
-      "asOfLocal": "14:25"
-    },
-    "HCM": {
-      "ok": true,
-      "reason": "grown",
-      "points": 59,
-      "asOfLocal": "14:20"
-    },
-    "HDB": {
+    "ATRO": {
       "ok": true,
       "reason": "grown",
       "points": 61,
       "asOfLocal": "14:30"
     },
-    "HIPO": {
+    "ASH": {
       "ok": true,
       "reason": "grown",
       "points": 61,
       "asOfLocal": "14:30"
     },
-    "HLF": {
+    "ATI": {
       "ok": true,
       "reason": "grown",
       "points": 61,
       "asOfLocal": "14:30"
     },
-    "HGV": {
-      "ok": true,
-      "reason": "grown",
-      "points": 61,
-      "asOfLocal": "14:30"
-    },
-    "HELE": {
-      "ok": true,
-      "reason": "grown",
-      "points": 60,
-      "asOfLocal": "14:25"
-    },
-    "HNST": {
-      "ok": true,
-      "reason": "grown",
-      "points": 61,
-      "asOfLocal": "14:30"
-    },
-    "HOOD": {
-      "ok": true,
-      "reason": "grown",
-      "points": 61,
-      "asOfLocal": "14:30"
-    },
-    "HMC": {
-      "ok": true,
-      "reason": "grown",
-      "points": 60,
-      "asOfLocal": "14:30"
-    },
-    "HPQ": {
-      "ok": true,
-      "reason": "grown",
-      "points": 61,
-      "asOfLocal": "14:30"
-    },
-    "HTHT": {
-      "ok": true,
-      "reason": "grown",
-      "points": 61,
-      "asOfLocal": "14:30"
-    },
-    "HWM": {
-      "ok": true,
-      "reason": "grown",
-      "points": 61,
-      "asOfLocal": "14:30"
-    },
-    "HSHP": {
-      "ok": true,
-      "reason": "grown",
-      "points": 60,
-      "asOfLocal": "14:25"
-    },
-    "HURC": {
+    "ATNI": {
       "ok": true,
       "reason": "unchanged",
-      "points": 43
+      "points": 37
     },
-    "IBEX": {
+    "AVPT": {
       "ok": true,
       "reason": "grown",
       "points": 61,
       "asOfLocal": "14:30"
     },
-    "ICFI": {
+    "AUR": {
       "ok": true,
       "reason": "grown",
       "points": 61,
       "asOfLocal": "14:30"
     },
-    "IBP": {
+    "AWI": {
       "ok": true,
       "reason": "grown",
       "points": 61,
       "asOfLocal": "14:30"
     },
-    "ICUI": {
+    "AVAV": {
       "ok": true,
       "reason": "grown",
-      "points": 59,
-      "asOfLocal": "14:25"
-    },
-    "IEX": {
-      "ok": true,
-      "reason": "grown",
-      "points": 61,
-      "asOfLocal": "14:30"
-    },
-    "IDT": {
-      "ok": true,
-      "reason": "grown",
-      "points": 57,
-      "asOfLocal": "14:30"
-    },
-    "IHS": {
-      "ok": true,
-      "reason": "grown",
-      "points": 60,
-      "asOfLocal": "14:25"
-    },
-    "ILMN": {
-      "ok": true,
-      "reason": "grown",
-      "points": 61,
-      "asOfLocal": "14:30"
-    },
-    "INCY": {
-      "ok": true,
-      "reason": "grown",
-      "points": 61,
-      "asOfLocal": "14:30"
-    },
-    "INN": {
-      "ok": true,
-      "reason": "grown",
-      "points": 61,
-      "asOfLocal": "14:30"
-    },
-    "INSM": {
-      "ok": true,
-      "reason": "grown",
-      "points": 61,
-      "asOfLocal": "14:30"
-    },
-    "INTR": {
-      "ok": true,
-      "reason": "grown",
-      "points": 61,
-      "asOfLocal": "14:30"
-    },
-    "IONQ": {
-      "ok": true,
-      "reason": "grown",
-      "points": 61,
-      "asOfLocal": "14:30"
-    },
-    "IPSC": {
-      "ok": true,
-      "reason": "grown",
-      "points": 61,
-      "asOfLocal": "14:30"
-    },
-    "IRDM": {
-      "ok": true,
-      "reason": "grown",
-      "points": 61,
-      "asOfLocal": "14:30"
-    },
-    "ISRG": {
-      "ok": true,
-      "reason": "grown",
-      "points": 61,
-      "asOfLocal": "14:30"
-    },
-    "ITW": {
-      "ok": true,
-      "reason": "grown",
-      "points": 61,
-      "asOfLocal": "14:30"
-    },
-    "JD": {
-      "ok": true,
-      "reason": "grown",
-      "points": 61,
-      "asOfLocal": "14:30"
-    },
-    "JBHT": {
-      "ok": true,
-      "reason": "grown",
-      "points": 61,
-      "asOfLocal": "14:30"
-    },
-    "JJSF": {
-      "ok": true,
-      "reason": "grown",
-      "points": 60,
-      "asOfLocal": "14:25"
-    },
-    "JFIN": {
-      "ok": true,
-      "reason": "unchanged",
-      "points": 8
-    },
-    "JOBY": {
-      "ok": true,
-      "reason": "grown",
-      "points": 61,
-      "asOfLocal": "14:30"
-    },
-    "JLL": {
-      "ok": true,
-      "reason": "grown",
-      "points": 61,
-      "asOfLocal": "14:30"
-    },
-    "JVA": {
-      "ok": true,
-      "reason": "unchanged",
-      "points": 34
-    },
-    "KBR": {
-      "ok": true,
-      "reason": "grown",
-      "points": 61,
-      "asOfLocal": "14:30"
-    },
-    "KHC": {
-      "ok": true,
-      "reason": "grown",
-      "points": 61,
-      "asOfLocal": "14:30"
-    },
-    "KINS": {
-      "ok": true,
-      "reason": "unchanged",
-      "points": 55
-    },
-    "KMB": {
-      "ok": true,
-      "reason": "grown",
-      "points": 61,
-      "asOfLocal": "14:30"
-    },
-    "KNSA": {
-      "ok": true,
-      "reason": "grown",
-      "points": 60,
-      "asOfLocal": "14:25"
-    },
-    "KOF": {
-      "ok": true,
-      "reason": "grown",
-      "points": 60,
-      "asOfLocal": "14:25"
-    },
-    "KNX": {
-      "ok": true,
-      "reason": "grown",
-      "points": 61,
-      "asOfLocal": "14:30"
-    },
-    "KR": {
-      "ok": true,
-      "reason": "grown",
-      "points": 61,
-      "asOfLocal": "14:30"
-    },
-    "KSS": {
-      "ok": true,
-      "reason": "grown",
-      "points": 61,
-      "asOfLocal": "14:30"
-    },
-    "KRP": {
-      "ok": true,
-      "reason": "grown",
-      "points": 61,
-      "asOfLocal": "14:30"
-    },
-    "KYMR": {
-      "ok": true,
-      "reason": "grown",
-      "points": 61,
-      "asOfLocal": "14:30"
-    },
-    "LAMR": {
-      "ok": true,
-      "reason": "grown",
-      "points": 61,
-      "asOfLocal": "14:30"
-    },
-    "LEN": {
-      "ok": true,
-      "reason": "grown",
-      "points": 61,
-      "asOfLocal": "14:30"
-    },
-    "LEE": {
-      "ok": true,
-      "reason": "grown",
-      "points": 60,
-      "asOfLocal": "14:25"
-    },
-    "LB": {
-      "ok": true,
-      "reason": "grown",
-      "points": 61,
-      "asOfLocal": "14:30"
-    },
-    "LEVI": {
-      "ok": true,
-      "reason": "grown",
-      "points": 61,
-      "asOfLocal": "14:30"
-    },
-    "LII": {
-      "ok": true,
-      "reason": "grown",
-      "points": 61,
-      "asOfLocal": "14:30"
-    },
-    "LGND": {
-      "ok": true,
-      "reason": "grown",
-      "points": 60,
-      "asOfLocal": "14:25"
-    },
-    "LIN": {
-      "ok": true,
-      "reason": "grown",
-      "points": 61,
-      "asOfLocal": "14:30"
-    },
-    "LITE": {
-      "ok": true,
-      "reason": "grown",
-      "points": 61,
-      "asOfLocal": "14:30"
-    },
-    "LNT": {
-      "ok": true,
-      "reason": "grown",
-      "points": 61,
-      "asOfLocal": "14:30"
-    },
-    "LMT": {
-      "ok": true,
-      "reason": "grown",
-      "points": 61,
-      "asOfLocal": "14:30"
-    },
-    "LOT": {
-      "ok": true,
-      "reason": "unchanged",
-      "points": 56
-    },
-    "LPX": {
-      "ok": true,
-      "reason": "grown",
-      "points": 61,
-      "asOfLocal": "14:30"
-    },
-    "LRN": {
-      "ok": true,
-      "reason": "grown",
-      "points": 60,
-      "asOfLocal": "14:30"
-    },
-    "LLY": {
-      "ok": true,
-      "reason": "grown",
-      "points": 61,
-      "asOfLocal": "14:30"
-    },
-    "LULU": {
-      "ok": true,
-      "reason": "grown",
-      "points": 61,
-      "asOfLocal": "14:30"
-    },
-    "LUV": {
-      "ok": true,
-      "reason": "grown",
-      "points": 61,
-      "asOfLocal": "14:30"
-    },
-    "LX": {
-      "ok": true,
-      "reason": "unchanged",
-      "points": 53
-    },
-    "MAGH": {
-      "ok": true,
-      "reason": "noRegularBars",
-      "bars": 0,
-      "discarded": 0
-    },
-    "M": {
-      "ok": true,
-      "reason": "grown",
-      "points": 61,
-      "asOfLocal": "14:30"
-    },
-    "LTH": {
-      "ok": true,
-      "reason": "grown",
-      "points": 61,
-      "asOfLocal": "14:30"
-    },
-    "MANU": {
-      "ok": true,
-      "reason": "grown",
-      "points": 58,
-      "asOfLocal": "14:30"
-    },
-    "MBLY": {
-      "ok": true,
-      "reason": "grown",
-      "points": 61,
-      "asOfLocal": "14:30"
-    },
-    "MATV": {
-      "ok": true,
-      "reason": "grown",
-      "points": 60,
-      "asOfLocal": "14:25"
-    },
-    "MCK": {
-      "ok": true,
-      "reason": "grown",
-      "points": 61,
-      "asOfLocal": "14:30"
-    },
-    "MDLZ": {
-      "ok": true,
-      "reason": "grown",
-      "points": 61,
-      "asOfLocal": "14:30"
-    },
-    "MGIH": {
-      "ok": true,
-      "reason": "noRegularBars",
-      "bars": 0,
-      "discarded": 0
-    },
-    "MELI": {
-      "ok": true,
-      "reason": "grown",
-      "points": 61,
-      "asOfLocal": "14:30"
-    },
-    "META": {
-      "ok": true,
-      "reason": "grown",
-      "points": 61,
-      "asOfLocal": "14:30"
-    },
-    "MGNI": {
-      "ok": true,
-      "reason": "grown",
-      "points": 60,
-      "asOfLocal": "14:25"
-    },
-    "MLM": {
-      "ok": true,
-      "reason": "grown",
-      "points": 61,
-      "asOfLocal": "14:30"
-    },
-    "MLAB": {
-      "ok": true,
-      "reason": "unchanged",
-      "points": 56
-    },
-    "MHK": {
-      "ok": true,
-      "reason": "grown",
-      "points": 61,
-      "asOfLocal": "14:30"
-    },
-    "MNKD": {
-      "ok": true,
-      "reason": "grown",
-      "points": 61,
-      "asOfLocal": "14:30"
-    },
-    "MSEX": {
-      "ok": true,
-      "reason": "grown",
-      "points": 61,
-      "asOfLocal": "14:30"
-    },
-    "MRDN": {
-      "ok": true,
-      "reason": "unchanged",
-      "points": 42
-    },
-    "MORN": {
-      "ok": true,
-      "reason": "grown",
-      "points": 61,
-      "asOfLocal": "14:30"
-    },
-    "MRSH": {
-      "ok": true,
-      "reason": "grown",
-      "points": 61,
-      "asOfLocal": "14:30"
-    },
-    "MTD": {
-      "ok": true,
-      "reason": "grown",
-      "points": 61,
-      "asOfLocal": "14:30"
-    },
-    "MSI": {
-      "ok": true,
-      "reason": "grown",
-      "points": 61,
-      "asOfLocal": "14:30"
-    },
-    "MTN": {
-      "ok": true,
-      "reason": "grown",
-      "points": 61,
-      "asOfLocal": "14:30"
-    },
-    "MTW": {
-      "ok": true,
-      "reason": "grown",
-      "points": 61,
-      "asOfLocal": "14:30"
-    },
-    "MYGN": {
-      "ok": true,
-      "reason": "grown",
-      "points": 61,
-      "asOfLocal": "14:30"
-    },
-    "MVST": {
-      "ok": true,
-      "reason": "grown",
-      "points": 61,
-      "asOfLocal": "14:30"
-    },
-    "NDAQ": {
-      "ok": true,
-      "reason": "grown",
-      "points": 61,
-      "asOfLocal": "14:30"
-    },
-    "NEM": {
-      "ok": true,
-      "reason": "grown",
-      "points": 61,
-      "asOfLocal": "14:30"
-    },
-    "NEXA": {
-      "ok": true,
-      "reason": "grown",
-      "points": 61,
-      "asOfLocal": "14:30"
-    },
-    "NL": {
-      "ok": true,
-      "reason": "unchanged",
-      "points": 42
-    },
-    "NICE": {
-      "ok": true,
-      "reason": "grown",
-      "points": 61,
-      "asOfLocal": "14:30"
-    },
-    "NOC": {
-      "ok": true,
-      "reason": "grown",
-      "points": 61,
-      "asOfLocal": "14:30"
-    },
-    "NRP": {
-      "ok": true,
-      "reason": "unchanged",
-      "points": 27
-    },
-    "NTRA": {
-      "ok": true,
-      "reason": "grown",
-      "points": 61,
-      "asOfLocal": "14:30"
-    },
-    "NTAP": {
-      "ok": true,
-      "reason": "grown",
-      "points": 61,
-      "asOfLocal": "14:30"
-    },
-    "NVDA": {
-      "ok": true,
-      "reason": "grown",
       "points": 61,
       "asOfLocal": "14:30"
     },
-    "NWGL": {
+    "AWX": {
       "ok": true,
       "reason": "noRegularBars",
       "bars": 1,
       "discarded": 0
     },
-    "NVR": {
-      "ok": true,
-      "reason": "grown",
-      "points": 60,
-      "asOfLocal": "14:25"
-    },
-    "NUE": {
+    "AZN": {
       "ok": true,
       "reason": "grown",
       "points": 61,
       "asOfLocal": "14:30"
     },
-    "NXST": {
+    "AXSM": {
       "ok": true,
       "reason": "grown",
       "points": 61,
       "asOfLocal": "14:30"
     },
-    "NWPX": {
+    "BA": {
       "ok": true,
       "reason": "grown",
       "points": 61,
       "asOfLocal": "14:30"
     },
-    "NX": {
+    "BALL": {
       "ok": true,
       "reason": "grown",
       "points": 61,
       "asOfLocal": "14:30"
     },
-    "O": {
+    "BATRK": {
       "ok": true,
       "reason": "grown",
       "points": 61,
       "asOfLocal": "14:30"
     },
-    "OCC": {
-      "ok": true,
-      "reason": "grown",
-      "points": 60,
-      "asOfLocal": "14:25"
-    },
-    "OGE": {
+    "BBIO": {
       "ok": true,
       "reason": "grown",
       "points": 61,
       "asOfLocal": "14:30"
     },
-    "OMC": {
+    "BCE": {
       "ok": true,
       "reason": "grown",
       "points": 61,
       "asOfLocal": "14:30"
     },
-    "OKLO": {
+    "BDC": {
       "ok": true,
       "reason": "grown",
       "points": 61,
       "asOfLocal": "14:30"
     },
-    "ONEG": {
+    "BEAM": {
+      "ok": true,
+      "reason": "grown",
+      "points": 61,
+      "asOfLocal": "14:30"
+    },
+    "BETR": {
+      "ok": true,
+      "reason": "grown",
+      "points": 61,
+      "asOfLocal": "14:30"
+    },
+    "BG": {
+      "ok": true,
+      "reason": "grown",
+      "points": 61,
+      "asOfLocal": "14:30"
+    },
+    "BHP": {
+      "ok": true,
+      "reason": "grown",
+      "points": 61,
+      "asOfLocal": "14:30"
+    },
+    "BJ": {
+      "ok": true,
+      "reason": "grown",
+      "points": 61,
+      "asOfLocal": "14:30"
+    },
+    "BKNG": {
+      "ok": true,
+      "reason": "grown",
+      "points": 61,
+      "asOfLocal": "14:30"
+    },
+    "BOW": {
       "ok": true,
       "reason": "noRegularBars",
       "bars": 0,
       "discarded": 0
     },
-    "OPCH": {
+    "BLK": {
       "ok": true,
       "reason": "grown",
       "points": 61,
       "asOfLocal": "14:30"
     },
-    "OR": {
+    "BMY": {
       "ok": true,
       "reason": "grown",
       "points": 61,
       "asOfLocal": "14:30"
     },
-    "ORIO": {
+    "BRBR": {
+      "ok": true,
+      "reason": "grown",
+      "points": 61,
+      "asOfLocal": "14:30"
+    },
+    "BSVN": {
       "ok": true,
       "reason": "unchanged",
-      "points": 27
+      "points": 58
     },
-    "OSW": {
-      "ok": true,
-      "reason": "grown",
-      "points": 61,
-      "asOfLocal": "14:30"
-    },
-    "OVV": {
-      "ok": true,
-      "reason": "grown",
-      "points": 61,
-      "asOfLocal": "14:30"
-    },
-    "OSG": {
-      "ok": true,
-      "reason": "grown",
-      "points": 60,
-      "asOfLocal": "14:25"
-    },
-    "PAAI": {
-      "ok": true,
-      "reason": "unchanged",
-      "points": 55
-    },
-    "PACK": {
-      "ok": true,
-      "reason": "grown",
-      "points": 61,
-      "asOfLocal": "14:30"
-    },
-    "PAGS": {
-      "ok": true,
-      "reason": "grown",
-      "points": 61,
-      "asOfLocal": "14:30"
-    },
-    "PATH": {
-      "ok": true,
-      "reason": "grown",
-      "points": 61,
-      "asOfLocal": "14:30"
-    },
-    "PBA": {
-      "ok": true,
-      "reason": "grown",
-      "points": 61,
-      "asOfLocal": "14:30"
-    },
-    "PDC": {
-      "ok": true,
-      "reason": "grown",
-      "points": 56,
-      "asOfLocal": "14:20"
-    },
-    "PEB": {
-      "ok": true,
-      "reason": "grown",
-      "points": 61,
-      "asOfLocal": "14:30"
-    },
-    "PDLB": {
-      "ok": true,
-      "reason": "grown",
-      "points": 59,
-      "asOfLocal": "14:20"
-    },
-    "PFGC": {
-      "ok": true,
-      "reason": "grown",
-      "points": 61,
-      "asOfLocal": "14:30"
-    },
-    "PENN": {
-      "ok": true,
-      "reason": "grown",
-      "points": 61,
-      "asOfLocal": "14:30"
-    },
-    "PH": {
-      "ok": true,
-      "reason": "grown",
-      "points": 61,
-      "asOfLocal": "14:30"
-    },
-    "PHM": {
-      "ok": true,
-      "reason": "grown",
-      "points": 61,
-      "asOfLocal": "14:30"
-    },
-    "PLMK": {
-      "ok": true,
-      "reason": "noRegularBars",
-      "bars": 0,
-      "discarded": 0
-    },
-    "PKG": {
-      "ok": true,
-      "reason": "grown",
-      "points": 61,
-      "asOfLocal": "14:30"
-    },
-    "PII": {
-      "ok": true,
-      "reason": "grown",
-      "points": 61,
-      "asOfLocal": "14:30"
-    },
-    "PLBL": {
+    "BTMD": {
       "ok": true,
       "reason": "unchanged",
       "points": 23
     },
-    "PMNT": {
+    "BUUU": {
+      "ok": true,
+      "reason": "unchanged",
+      "points": 32
+    },
+    "BRK-B": {
+      "ok": true,
+      "reason": "grown",
+      "points": 61,
+      "asOfLocal": "14:30"
+    },
+    "BWFG": {
+      "ok": true,
+      "reason": "grown",
+      "points": 60,
+      "asOfLocal": "14:25"
+    },
+    "BWMX": {
+      "ok": true,
+      "reason": "grown",
+      "points": 60,
+      "asOfLocal": "14:25"
+    },
+    "BYD": {
+      "ok": true,
+      "reason": "grown",
+      "points": 61,
+      "asOfLocal": "14:30"
+    },
+    "BZUN": {
+      "ok": true,
+      "reason": "grown",
+      "points": 61,
+      "asOfLocal": "14:30"
+    },
+    "CACI": {
+      "ok": true,
+      "reason": "grown",
+      "points": 61,
+      "asOfLocal": "14:30"
+    },
+    "CAR": {
+      "ok": true,
+      "reason": "grown",
+      "points": 61,
+      "asOfLocal": "14:30"
+    },
+    "CARR": {
+      "ok": true,
+      "reason": "grown",
+      "points": 61,
+      "asOfLocal": "14:30"
+    },
+    "CB": {
+      "ok": true,
+      "reason": "grown",
+      "points": 61,
+      "asOfLocal": "14:30"
+    },
+    "CBNK": {
+      "ok": true,
+      "reason": "grown",
+      "points": 60,
+      "asOfLocal": "14:30"
+    },
+    "CCEP": {
+      "ok": true,
+      "reason": "grown",
+      "points": 61,
+      "asOfLocal": "14:30"
+    },
+    "CCK": {
+      "ok": true,
+      "reason": "grown",
+      "points": 61,
+      "asOfLocal": "14:30"
+    },
+    "CCSI": {
+      "ok": true,
+      "reason": "grown",
+      "points": 58,
+      "asOfLocal": "14:30"
+    },
+    "CDNS": {
+      "ok": true,
+      "reason": "grown",
+      "points": 61,
+      "asOfLocal": "14:30"
+    },
+    "CEG": {
+      "ok": true,
+      "reason": "grown",
+      "points": 61,
+      "asOfLocal": "14:30"
+    },
+    "CGAU": {
+      "ok": true,
+      "reason": "grown",
+      "points": 61,
+      "asOfLocal": "14:30"
+    },
+    "CHD": {
+      "ok": true,
+      "reason": "grown",
+      "points": 61,
+      "asOfLocal": "14:30"
+    },
+    "CHEF": {
+      "ok": true,
+      "reason": "grown",
+      "points": 59,
+      "asOfLocal": "14:30"
+    },
+    "CHWY": {
+      "ok": true,
+      "reason": "grown",
+      "points": 61,
+      "asOfLocal": "14:30"
+    },
+    "CHPT": {
+      "ok": true,
+      "reason": "grown",
+      "points": 61,
+      "asOfLocal": "14:30"
+    },
+    "CINF": {
+      "ok": true,
+      "reason": "grown",
+      "points": 61,
+      "asOfLocal": "14:30"
+    },
+    "CLDT": {
+      "ok": true,
+      "reason": "grown",
+      "points": 61,
+      "asOfLocal": "14:30"
+    },
+    "CMBT": {
+      "ok": true,
+      "reason": "grown",
+      "points": 61,
+      "asOfLocal": "14:30"
+    },
+    "CLMB": {
+      "ok": true,
+      "reason": "grown",
+      "points": 58,
+      "asOfLocal": "14:30"
+    },
+    "CME": {
+      "ok": true,
+      "reason": "grown",
+      "points": 61,
+      "asOfLocal": "14:30"
+    },
+    "CNK": {
+      "ok": true,
+      "reason": "grown",
+      "points": 61,
+      "asOfLocal": "14:30"
+    },
+    "CMTV": {
+      "ok": true,
+      "reason": "grown",
+      "points": 54,
+      "asOfLocal": "14:30"
+    },
+    "CNXN": {
+      "ok": true,
+      "reason": "grown",
+      "points": 58,
+      "asOfLocal": "14:30"
+    },
+    "CMPR": {
+      "ok": true,
+      "reason": "grown",
+      "points": 61,
+      "asOfLocal": "14:30"
+    },
+    "COP": {
+      "ok": true,
+      "reason": "grown",
+      "points": 61,
+      "asOfLocal": "14:30"
+    },
+    "COHR": {
+      "ok": true,
+      "reason": "grown",
+      "points": 61,
+      "asOfLocal": "14:30"
+    },
+    "COST": {
+      "ok": true,
+      "reason": "grown",
+      "points": 61,
+      "asOfLocal": "14:30"
+    },
+    "COLD": {
+      "ok": true,
+      "reason": "grown",
+      "points": 61,
+      "asOfLocal": "14:30"
+    },
+    "CPA": {
+      "ok": true,
+      "reason": "grown",
+      "points": 56,
+      "asOfLocal": "14:30"
+    },
+    "CPRI": {
+      "ok": true,
+      "reason": "grown",
+      "points": 61,
+      "asOfLocal": "14:30"
+    },
+    "CPHC": {
+      "ok": true,
+      "reason": "first",
+      "points": 3,
+      "asOfLocal": "14:30"
+    },
+    "CRAI": {
+      "ok": true,
+      "reason": "grown",
+      "points": 60,
+      "asOfLocal": "14:30"
+    },
+    "CRT": {
       "ok": true,
       "reason": "noRegularBars",
       "bars": 0,
       "discarded": 0
     },
-    "PLPC": {
+    "CRON": {
+      "ok": true,
+      "reason": "grown",
+      "points": 61,
+      "asOfLocal": "14:30"
+    },
+    "CRI": {
+      "ok": true,
+      "reason": "grown",
+      "points": 60,
+      "asOfLocal": "14:30"
+    },
+    "CRWS": {
+      "ok": true,
+      "reason": "grown",
+      "points": 22,
+      "asOfLocal": "14:25"
+    },
+    "CSX": {
+      "ok": true,
+      "reason": "grown",
+      "points": 61,
+      "asOfLocal": "14:30"
+    },
+    "CUBE": {
+      "ok": true,
+      "reason": "grown",
+      "points": 61,
+      "asOfLocal": "14:30"
+    },
+    "CURV": {
+      "ok": true,
+      "reason": "grown",
+      "points": 59,
+      "asOfLocal": "14:30"
+    },
+    "CSL": {
+      "ok": true,
+      "reason": "grown",
+      "points": 61,
+      "asOfLocal": "14:30"
+    },
+    "CVEO": {
+      "ok": true,
+      "reason": "grown",
+      "points": 51,
+      "asOfLocal": "14:30"
+    },
+    "CVU": {
+      "ok": true,
+      "reason": "grown",
+      "points": 49,
+      "asOfLocal": "14:20"
+    },
+    "CYRX": {
+      "ok": true,
+      "reason": "grown",
+      "points": 61,
+      "asOfLocal": "14:30"
+    },
+    "CWEN": {
+      "ok": true,
+      "reason": "grown",
+      "points": 61,
+      "asOfLocal": "14:30"
+    },
+    "CZWI": {
+      "ok": true,
+      "reason": "grown",
+      "points": 60,
+      "asOfLocal": "14:25"
+    },
+    "DAO": {
+      "ok": true,
+      "reason": "grown",
+      "points": 57,
+      "asOfLocal": "14:25"
+    },
+    "DDL": {
+      "ok": true,
+      "reason": "grown",
+      "points": 61,
+      "asOfLocal": "14:30"
+    },
+    "DCTH": {
+      "ok": true,
+      "reason": "grown",
+      "points": 61,
+      "asOfLocal": "14:30"
+    },
+    "DELL": {
+      "ok": true,
+      "reason": "grown",
+      "points": 61,
+      "asOfLocal": "14:30"
+    },
+    "DG": {
+      "ok": true,
+      "reason": "grown",
+      "points": 61,
+      "asOfLocal": "14:30"
+    },
+    "DIBS": {
+      "ok": true,
+      "reason": "grown",
+      "points": 61,
+      "asOfLocal": "14:30"
+    },
+    "DHI": {
+      "ok": true,
+      "reason": "grown",
+      "points": 61,
+      "asOfLocal": "14:30"
+    },
+    "DIS": {
+      "ok": true,
+      "reason": "grown",
+      "points": 61,
+      "asOfLocal": "14:30"
+    },
+    "DLR": {
+      "ok": true,
+      "reason": "grown",
+      "points": 61,
+      "asOfLocal": "14:30"
+    },
+    "DNN": {
+      "ok": true,
+      "reason": "grown",
+      "points": 61,
+      "asOfLocal": "14:30"
+    },
+    "DOV": {
+      "ok": true,
+      "reason": "grown",
+      "points": 61,
+      "asOfLocal": "14:30"
+    },
+    "DRI": {
+      "ok": true,
+      "reason": "grown",
+      "points": 61,
+      "asOfLocal": "14:30"
+    },
+    "DV": {
+      "ok": true,
+      "reason": "noRegularBars",
+      "bars": 0,
+      "discarded": 0
+    },
+    "DXPE": {
+      "ok": true,
+      "reason": "grown",
+      "points": 59,
+      "asOfLocal": "14:25"
+    },
+    "DT": {
+      "ok": true,
+      "reason": "grown",
+      "points": 61,
+      "asOfLocal": "14:30"
+    },
+    "ECL": {
+      "ok": true,
+      "reason": "grown",
+      "points": 61,
+      "asOfLocal": "14:30"
+    },
+    "ED": {
+      "ok": true,
+      "reason": "grown",
+      "points": 61,
+      "asOfLocal": "14:30"
+    },
+    "EBAY": {
+      "ok": true,
+      "reason": "grown",
+      "points": 61,
+      "asOfLocal": "14:30"
+    },
+    "EG": {
+      "ok": true,
+      "reason": "grown",
+      "points": 61,
+      "asOfLocal": "14:30"
+    },
+    "EGP": {
+      "ok": true,
+      "reason": "grown",
+      "points": 61,
+      "asOfLocal": "14:30"
+    },
+    "ELS": {
+      "ok": true,
+      "reason": "grown",
+      "points": 61,
+      "asOfLocal": "14:30"
+    },
+    "EMBJ": {
+      "ok": true,
+      "reason": "grown",
+      "points": 61,
+      "asOfLocal": "14:30"
+    },
+    "EL": {
+      "ok": true,
+      "reason": "grown",
+      "points": 61,
+      "asOfLocal": "14:30"
+    },
+    "EMR": {
+      "ok": true,
+      "reason": "grown",
+      "points": 61,
+      "asOfLocal": "14:30"
+    },
+    "ENR": {
+      "ok": true,
+      "reason": "grown",
+      "points": 61,
+      "asOfLocal": "14:30"
+    },
+    "ENTG": {
+      "ok": true,
+      "reason": "grown",
+      "points": 61,
+      "asOfLocal": "14:30"
+    },
+    "EOG": {
+      "ok": true,
+      "reason": "grown",
+      "points": 61,
+      "asOfLocal": "14:30"
+    },
+    "EPC": {
+      "ok": true,
+      "reason": "grown",
+      "points": 59,
+      "asOfLocal": "14:30"
+    },
+    "ERII": {
+      "ok": true,
+      "reason": "grown",
+      "points": 61,
+      "asOfLocal": "14:30"
+    },
+    "EQPT": {
+      "ok": true,
+      "reason": "grown",
+      "points": 61,
+      "asOfLocal": "14:30"
+    },
+    "ESEA": {
+      "ok": true,
+      "reason": "grown",
+      "points": 54,
+      "asOfLocal": "14:30"
+    },
+    "ETON": {
+      "ok": true,
+      "reason": "grown",
+      "points": 61,
+      "asOfLocal": "14:30"
+    },
+    "ESQ": {
+      "ok": true,
+      "reason": "unchanged",
+      "points": 57
+    },
+    "ETSY": {
+      "ok": true,
+      "reason": "grown",
+      "points": 61,
+      "asOfLocal": "14:30"
+    },
+    "EVLV": {
+      "ok": true,
+      "reason": "grown",
+      "points": 61,
+      "asOfLocal": "14:30"
+    },
+    "EWTX": {
+      "ok": true,
+      "reason": "grown",
+      "points": 61,
+      "asOfLocal": "14:30"
+    },
+    "EXPD": {
+      "ok": true,
+      "reason": "grown",
+      "points": 61,
+      "asOfLocal": "14:30"
+    },
+    "F": {
+      "ok": true,
+      "reason": "grown",
+      "points": 61,
+      "asOfLocal": "14:30"
+    },
+    "FBIN": {
+      "ok": true,
+      "reason": "grown",
+      "points": 61,
+      "asOfLocal": "14:30"
+    },
+    "FCPT": {
+      "ok": true,
+      "reason": "grown",
+      "points": 61,
+      "asOfLocal": "14:30"
+    },
+    "FDX": {
+      "ok": true,
+      "reason": "grown",
+      "points": 61,
+      "asOfLocal": "14:30"
+    },
+    "FENC": {
+      "ok": true,
+      "reason": "grown",
+      "points": 61,
+      "asOfLocal": "14:30"
+    },
+    "FET": {
       "ok": true,
       "reason": "grown",
       "points": 57,
       "asOfLocal": "14:30"
     },
-    "PLUS": {
-      "ok": true,
-      "reason": "grown",
-      "points": 59,
-      "asOfLocal": "14:20"
-    },
-    "PNR": {
+    "FHI": {
       "ok": true,
       "reason": "grown",
       "points": 61,
       "asOfLocal": "14:30"
     },
-    "POOL": {
+    "FIX": {
       "ok": true,
       "reason": "grown",
       "points": 61,
       "asOfLocal": "14:30"
     },
-    "PR": {
+    "FLYW": {
       "ok": true,
       "reason": "grown",
       "points": 61,
       "asOfLocal": "14:30"
     },
-    "PRMB": {
+    "FLNC": {
       "ok": true,
       "reason": "grown",
       "points": 61,
       "asOfLocal": "14:30"
     },
-    "PRTS": {
-      "ok": true,
-      "reason": "noRegularBars",
-      "bars": 0,
-      "discarded": 0
-    },
-    "PSTL": {
-      "ok": true,
-      "reason": "grown",
-      "points": 55,
-      "asOfLocal": "14:30"
-    },
-    "PTRN": {
+    "FN": {
       "ok": true,
       "reason": "grown",
       "points": 61,
       "asOfLocal": "14:30"
     },
-    "PSIX": {
+    "FOA": {
+      "ok": true,
+      "reason": "unchanged",
+      "points": 42
+    },
+    "FOX": {
       "ok": true,
       "reason": "grown",
       "points": 61,
       "asOfLocal": "14:30"
     },
-    "PWR": {
+    "FSLR": {
       "ok": true,
       "reason": "grown",
       "points": 61,
       "asOfLocal": "14:30"
     },
-    "QCOM": {
+    "FSTR": {
+      "ok": true,
+      "reason": "grown",
+      "points": 58,
+      "asOfLocal": "14:25"
+    },
+    "FTDR": {
       "ok": true,
       "reason": "grown",
       "points": 61,
       "asOfLocal": "14:30"
     },
-    "QLYS": {
+    "FRHC": {
       "ok": true,
       "reason": "grown",
       "points": 61,
       "asOfLocal": "14:30"
     },
-    "QUBT": {
+    "FTRE": {
       "ok": true,
       "reason": "grown",
       "points": 61,
       "asOfLocal": "14:30"
     },
-    "RBLX": {
+    "FUBO": {
       "ok": true,
       "reason": "grown",
       "points": 61,
       "asOfLocal": "14:30"
     },
-    "RCI": {
+    "GAIA": {
+      "ok": true,
+      "reason": "grown",
+      "points": 58,
+      "asOfLocal": "14:30"
+    },
+    "FWONA": {
       "ok": true,
       "reason": "grown",
       "points": 61,
       "asOfLocal": "14:30"
     },
-    "RDAC": {
-      "ok": true,
-      "reason": "noRegularBars",
-      "bars": 0,
-      "discarded": 0
-    },
-    "RDIB": {
-      "ok": true,
-      "reason": "noRegularBars",
-      "bars": 0,
-      "discarded": 0
-    },
-    "REGN": {
+    "GCMG": {
       "ok": true,
       "reason": "grown",
       "points": 61,
       "asOfLocal": "14:30"
     },
-    "REXR": {
+    "GDYN": {
       "ok": true,
       "reason": "grown",
       "points": 61,
       "asOfLocal": "14:30"
     },
-    "RGA": {
+    "GEN": {
       "ok": true,
       "reason": "grown",
       "points": 61,
       "asOfLocal": "14:30"
     },
-    "RGTI": {
-      "ok": true,
-      "reason": "grown",
-      "points": 61,
-      "asOfLocal": "14:30"
-    },
-    "RILY": {
-      "ok": true,
-      "reason": "grown",
-      "points": 61,
-      "asOfLocal": "14:30"
-    },
-    "RKLB": {
-      "ok": true,
-      "reason": "grown",
-      "points": 61,
-      "asOfLocal": "14:30"
-    },
-    "RLI": {
-      "ok": true,
-      "reason": "grown",
-      "points": 61,
-      "asOfLocal": "14:30"
-    },
-    "ROCK": {
-      "ok": true,
-      "reason": "grown",
-      "points": 61,
-      "asOfLocal": "14:30"
-    },
-    "RPC": {
+    "GFF": {
       "ok": true,
       "reason": "grown",
       "points": 59,
       "asOfLocal": "14:30"
     },
-    "ROLR": {
-      "ok": true,
-      "reason": "unchanged",
-      "points": 10
-    },
-    "RPRX": {
+    "GGG": {
       "ok": true,
       "reason": "grown",
       "points": 61,
       "asOfLocal": "14:30"
     },
-    "RRC": {
+    "GIB": {
       "ok": true,
       "reason": "grown",
       "points": 61,
       "asOfLocal": "14:30"
     },
-    "RSG": {
+    "GIL": {
       "ok": true,
       "reason": "grown",
       "points": 61,
       "asOfLocal": "14:30"
     },
-    "RTX": {
+    "GJP": {
+      "ok": true,
+      "reason": "noRegularBars",
+      "bars": 0,
+      "discarded": 0
+    },
+    "GMAB": {
       "ok": true,
       "reason": "grown",
       "points": 61,
       "asOfLocal": "14:30"
     },
-    "RVLV": {
+    "GLW": {
       "ok": true,
       "reason": "grown",
       "points": 61,
       "asOfLocal": "14:30"
     },
-    "RXO": {
+    "GPC": {
       "ok": true,
       "reason": "grown",
       "points": 61,
       "asOfLocal": "14:30"
     },
-    "RYAM": {
+    "GNE": {
       "ok": true,
       "reason": "grown",
       "points": 61,
       "asOfLocal": "14:30"
     },
-    "SAFT": {
+    "GRAL": {
+      "ok": true,
+      "reason": "grown",
+      "points": 61,
+      "asOfLocal": "14:30"
+    },
+    "GSAT": {
+      "ok": true,
+      "reason": "grown",
+      "points": 61,
+      "asOfLocal": "14:30"
+    },
+    "GRNT": {
+      "ok": true,
+      "reason": "grown",
+      "points": 61,
+      "asOfLocal": "14:30"
+    },
+    "GTLB": {
+      "ok": true,
+      "reason": "grown",
+      "points": 61,
+      "asOfLocal": "14:30"
+    },
+    "GVA": {
+      "ok": true,
+      "reason": "grown",
+      "points": 61,
+      "asOfLocal": "14:30"
+    },
+    "H": {
+      "ok": true,
+      "reason": "grown",
+      "points": 61,
+      "asOfLocal": "14:30"
+    },
+    "HAS": {
+      "ok": true,
+      "reason": "grown",
+      "points": 61,
+      "asOfLocal": "14:30"
+    },
+    "HCC": {
+      "ok": true,
+      "reason": "grown",
+      "points": 60,
+      "asOfLocal": "14:30"
+    },
+    "HCSG": {
+      "ok": true,
+      "reason": "grown",
+      "points": 61,
+      "asOfLocal": "14:30"
+    },
+    "HEI": {
+      "ok": true,
+      "reason": "grown",
+      "points": 61,
+      "asOfLocal": "14:30"
+    },
+    "HEPS": {
       "ok": true,
       "reason": "grown",
       "points": 55,
-      "asOfLocal": "14:30"
-    },
-    "SANA": {
-      "ok": true,
-      "reason": "grown",
-      "points": 61,
-      "asOfLocal": "14:30"
-    },
-    "SBC": {
-      "ok": true,
-      "reason": "grown",
-      "points": 61,
-      "asOfLocal": "14:30"
-    },
-    "SBUX": {
-      "ok": true,
-      "reason": "grown",
-      "points": 61,
-      "asOfLocal": "14:30"
-    },
-    "SCHW": {
-      "ok": true,
-      "reason": "grown",
-      "points": 61,
-      "asOfLocal": "14:30"
-    },
-    "SEIC": {
-      "ok": true,
-      "reason": "grown",
-      "points": 61,
-      "asOfLocal": "14:30"
-    },
-    "SEPN": {
-      "ok": true,
-      "reason": "grown",
-      "points": 58,
-      "asOfLocal": "14:30"
-    },
-    "SEZL": {
-      "ok": true,
-      "reason": "grown",
-      "points": 61,
-      "asOfLocal": "14:30"
-    },
-    "SGC": {
-      "ok": true,
-      "reason": "unchanged",
-      "points": 54
-    },
-    "SGRY": {
-      "ok": true,
-      "reason": "grown",
-      "points": 61,
-      "asOfLocal": "14:30"
-    },
-    "SHOP": {
-      "ok": true,
-      "reason": "grown",
-      "points": 61,
-      "asOfLocal": "14:30"
-    },
-    "SHIM": {
-      "ok": true,
-      "reason": "unchanged",
-      "points": 49
-    },
-    "SIBN": {
-      "ok": true,
-      "reason": "grown",
-      "points": 61,
-      "asOfLocal": "14:30"
-    },
-    "SIGI": {
-      "ok": true,
-      "reason": "grown",
-      "points": 61,
-      "asOfLocal": "14:30"
-    },
-    "SLAB": {
-      "ok": true,
-      "reason": "grown",
-      "points": 61,
-      "asOfLocal": "14:30"
-    },
-    "SITC": {
-      "ok": true,
-      "reason": "grown",
-      "points": 58,
-      "asOfLocal": "14:30"
-    },
-    "SKWD": {
-      "ok": true,
-      "reason": "grown",
-      "points": 61,
-      "asOfLocal": "14:30"
-    },
-    "SLDP": {
-      "ok": true,
-      "reason": "grown",
-      "points": 61,
-      "asOfLocal": "14:30"
-    },
-    "SMC": {
-      "ok": true,
-      "reason": "grown",
-      "points": 61,
-      "asOfLocal": "14:30"
-    },
-    "SMP": {
-      "ok": true,
-      "reason": "grown",
-      "points": 61,
-      "asOfLocal": "14:30"
-    },
-    "SLND": {
-      "ok": true,
-      "reason": "grown",
-      "points": 41,
       "asOfLocal": "14:25"
     },
-    "SMXT": {
+    "HII": {
+      "ok": true,
+      "reason": "grown",
+      "points": 62,
+      "asOfLocal": "14:35"
+    },
+    "HKD": {
       "ok": true,
       "reason": "unchanged",
-      "points": 15
+      "points": 22
     },
-    "SNY": {
+    "HLNE": {
       "ok": true,
       "reason": "grown",
-      "points": 61,
-      "asOfLocal": "14:30"
+      "points": 62,
+      "asOfLocal": "14:35"
     },
-    "SNEX": {
+    "HOG": {
       "ok": true,
       "reason": "grown",
-      "points": 61,
-      "asOfLocal": "14:30"
+      "points": 62,
+      "asOfLocal": "14:35"
     },
-    "SON": {
+    "HMY": {
       "ok": true,
       "reason": "grown",
-      "points": 61,
-      "asOfLocal": "14:30"
+      "points": 62,
+      "asOfLocal": "14:35"
     },
-    "SPCE": {
-      "ok": true,
-      "reason": "grown",
-      "points": 61,
-      "asOfLocal": "14:30"
-    },
-    "SQM": {
-      "ok": true,
-      "reason": "grown",
-      "points": 61,
-      "asOfLocal": "14:30"
-    },
-    "SPNT": {
-      "ok": true,
-      "reason": "grown",
-      "points": 61,
-      "asOfLocal": "14:30"
-    },
-    "STGW": {
-      "ok": true,
-      "reason": "grown",
-      "points": 61,
-      "asOfLocal": "14:30"
-    },
-    "STN": {
-      "ok": true,
-      "reason": "grown",
-      "points": 61,
-      "asOfLocal": "14:30"
-    },
-    "SUZ": {
-      "ok": true,
-      "reason": "grown",
-      "points": 61,
-      "asOfLocal": "14:30"
-    },
-    "SXC": {
-      "ok": true,
-      "reason": "grown",
-      "points": 61,
-      "asOfLocal": "14:30"
-    },
-    "SWIM": {
-      "ok": true,
-      "reason": "grown",
-      "points": 61,
-      "asOfLocal": "14:30"
-    },
-    "TBBB": {
-      "ok": true,
-      "reason": "grown",
-      "points": 61,
-      "asOfLocal": "14:30"
-    },
-    "TANH": {
-      "ok": true,
-      "reason": "unchanged",
-      "points": 17
-    },
-    "TAC": {
-      "ok": true,
-      "reason": "grown",
-      "points": 61,
-      "asOfLocal": "14:30"
-    },
-    "SYNA": {
-      "ok": true,
-      "reason": "grown",
-      "points": 61,
-      "asOfLocal": "14:30"
-    },
-    "TCOM": {
-      "ok": true,
-      "reason": "grown",
-      "points": 61,
-      "asOfLocal": "14:30"
-    },
-    "TDOC": {
-      "ok": true,
-      "reason": "grown",
-      "points": 61,
-      "asOfLocal": "14:30"
-    },
-    "TEN": {
-      "ok": true,
-      "reason": "grown",
-      "points": 61,
-      "asOfLocal": "14:30"
-    },
-    "TECK": {
-      "ok": true,
-      "reason": "grown",
-      "points": 61,
-      "asOfLocal": "14:30"
-    },
-    "TGEN": {
-      "ok": true,
-      "reason": "unchanged",
-      "points": 44
-    },
-    "TEVA": {
-      "ok": true,
-      "reason": "grown",
-      "points": 61,
-      "asOfLocal": "14:30"
-    },
-    "TFX": {
-      "ok": true,
-      "reason": "grown",
-      "points": 61,
-      "asOfLocal": "14:30"
-    },
-    "TGT": {
-      "ok": true,
-      "reason": "grown",
-      "points": 61,
-      "asOfLocal": "14:30"
-    },
-    "THC": {
-      "ok": true,
-      "reason": "grown",
-      "points": 61,
-      "asOfLocal": "14:30"
-    },
-    "TILE": {
-      "ok": true,
-      "reason": "grown",
-      "points": 61,
-      "asOfLocal": "14:30"
-    },
-    "TJX": {
-      "ok": true,
-      "reason": "grown",
-      "points": 61,
-      "asOfLocal": "14:30"
-    },
-    "TKO": {
-      "ok": true,
-      "reason": "grown",
-      "points": 61,
-      "asOfLocal": "14:30"
-    },
-    "TLS": {
-      "ok": true,
-      "reason": "grown",
-      "points": 61,
-      "asOfLocal": "14:30"
-    },
-    "TMDX": {
-      "ok": true,
-      "reason": "grown",
-      "points": 61,
-      "asOfLocal": "14:30"
-    },
-    "TOL": {
-      "ok": true,
-      "reason": "grown",
-      "points": 61,
-      "asOfLocal": "14:30"
-    },
-    "TPG": {
-      "ok": true,
-      "reason": "grown",
-      "points": 61,
-      "asOfLocal": "14:30"
-    },
-    "TRIP": {
-      "ok": true,
-      "reason": "grown",
-      "points": 61,
-      "asOfLocal": "14:30"
-    },
-    "TRS": {
-      "ok": true,
-      "reason": "grown",
-      "points": 61,
-      "asOfLocal": "14:30"
-    },
-    "TREX": {
-      "ok": true,
-      "reason": "grown",
-      "points": 61,
-      "asOfLocal": "14:30"
-    },
-    "TRUP": {
-      "ok": true,
-      "reason": "grown",
-      "points": 61,
-      "asOfLocal": "14:30"
-    },
-    "TSAT": {
-      "ok": true,
-      "reason": "grown",
-      "points": 60,
-      "asOfLocal": "14:25"
-    },
-    "TSSI": {
-      "ok": true,
-      "reason": "grown",
-      "points": 61,
-      "asOfLocal": "14:30"
-    },
-    "TUYA": {
-      "ok": true,
-      "reason": "grown",
-      "points": 60,
-      "asOfLocal": "14:25"
-    },
-    "TTD": {
-      "ok": true,
-      "reason": "grown",
-      "points": 61,
-      "asOfLocal": "14:30"
-    },
-    "TXT": {
-      "ok": true,
-      "reason": "grown",
-      "points": 61,
-      "asOfLocal": "14:30"
-    },
-    "TX": {
-      "ok": true,
-      "reason": "grown",
-      "points": 61,
-      "asOfLocal": "14:30"
-    },
-    "UAA": {
-      "ok": true,
-      "reason": "grown",
-      "points": 61,
-      "asOfLocal": "14:30"
-    },
-    "UEC": {
-      "ok": true,
-      "reason": "grown",
-      "points": 61,
-      "asOfLocal": "14:30"
-    },
-    "UFPI": {
-      "ok": true,
-      "reason": "grown",
-      "points": 61,
-      "asOfLocal": "14:30"
-    },
-    "UL": {
-      "ok": true,
-      "reason": "grown",
-      "points": 61,
-      "asOfLocal": "14:30"
-    },
-    "ULH": {
-      "ok": true,
-      "reason": "grown",
-      "points": 58,
-      "asOfLocal": "14:25"
-    },
-    "UMC": {
-      "ok": true,
-      "reason": "grown",
-      "points": 61,
-      "asOfLocal": "14:30"
-    },
-    "UPS": {
-      "ok": true,
-      "reason": "grown",
-      "points": 61,
-      "asOfLocal": "14:30"
-    },
-    "UNH": {
-      "ok": true,
-      "reason": "grown",
-      "points": 61,
-      "asOfLocal": "14:30"
-    },
-    "USEA": {
-      "ok": true,
-      "reason": "grown",
-      "points": 60,
-      "asOfLocal": "14:25"
-    },
-    "UTL": {
-      "ok": true,
-      "reason": "grown",
-      "points": 55,
-      "asOfLocal": "14:30"
-    },
-    "VCIG": {
+    "HOUR": {
       "ok": true,
       "reason": "noRegularBars",
       "bars": 1,
       "discarded": 0
     },
-    "VAC": {
+    "HRB": {
       "ok": true,
       "reason": "grown",
       "points": 60,
       "asOfLocal": "14:30"
     },
-    "UVE": {
+    "HSIC": {
+      "ok": true,
+      "reason": "grown",
+      "points": 62,
+      "asOfLocal": "14:35"
+    },
+    "HURN": {
+      "ok": true,
+      "reason": "grown",
+      "points": 60,
+      "asOfLocal": "14:30"
+    },
+    "HTLM": {
+      "ok": true,
+      "reason": "noRegularBars",
+      "bars": 1,
+      "discarded": 0
+    },
+    "IBM": {
+      "ok": true,
+      "reason": "grown",
+      "points": 61,
+      "asOfLocal": "14:30"
+    },
+    "HZO": {
+      "ok": true,
+      "reason": "grown",
+      "points": 61,
+      "asOfLocal": "14:30"
+    },
+    "ICCC": {
+      "ok": true,
+      "reason": "grown",
+      "points": 50,
+      "asOfLocal": "14:30"
+    },
+    "ICG": {
+      "ok": true,
+      "reason": "noRegularBars",
+      "bars": 1,
+      "discarded": 0
+    },
+    "IDA": {
+      "ok": true,
+      "reason": "grown",
+      "points": 61,
+      "asOfLocal": "14:30"
+    },
+    "IDXX": {
+      "ok": true,
+      "reason": "grown",
+      "points": 61,
+      "asOfLocal": "14:30"
+    },
+    "IFF": {
+      "ok": true,
+      "reason": "grown",
+      "points": 62,
+      "asOfLocal": "14:35"
+    },
+    "III": {
+      "ok": true,
+      "reason": "grown",
+      "points": 61,
+      "asOfLocal": "14:30"
+    },
+    "IMMR": {
+      "ok": true,
+      "reason": "grown",
+      "points": 61,
+      "asOfLocal": "14:30"
+    },
+    "INFU": {
+      "ok": true,
+      "reason": "grown",
+      "points": 57,
+      "asOfLocal": "14:30"
+    },
+    "INSW": {
+      "ok": true,
+      "reason": "grown",
+      "points": 61,
+      "asOfLocal": "14:30"
+    },
+    "INNV": {
+      "ok": true,
+      "reason": "grown",
+      "points": 57,
+      "asOfLocal": "14:30"
+    },
+    "INTU": {
+      "ok": true,
+      "reason": "grown",
+      "points": 62,
+      "asOfLocal": "14:35"
+    },
+    "IP": {
+      "ok": true,
+      "reason": "grown",
+      "points": 62,
+      "asOfLocal": "14:35"
+    },
+    "IQ": {
+      "ok": true,
+      "reason": "grown",
+      "points": 61,
+      "asOfLocal": "14:30"
+    },
+    "IREN": {
+      "ok": true,
+      "reason": "grown",
+      "points": 62,
+      "asOfLocal": "14:35"
+    },
+    "IT": {
+      "ok": true,
+      "reason": "grown",
+      "points": 62,
+      "asOfLocal": "14:35"
+    },
+    "J": {
+      "ok": true,
+      "reason": "grown",
+      "points": 62,
+      "asOfLocal": "14:35"
+    },
+    "JBL": {
+      "ok": true,
+      "reason": "grown",
+      "points": 62,
+      "asOfLocal": "14:35"
+    },
+    "JELD": {
+      "ok": true,
+      "reason": "grown",
+      "points": 61,
+      "asOfLocal": "14:30"
+    },
+    "JHX": {
+      "ok": true,
+      "reason": "grown",
+      "points": 62,
+      "asOfLocal": "14:35"
+    },
+    "JMIA": {
+      "ok": true,
+      "reason": "grown",
+      "points": 62,
+      "asOfLocal": "14:35"
+    },
+    "JKS": {
+      "ok": true,
+      "reason": "grown",
+      "points": 62,
+      "asOfLocal": "14:35"
+    },
+    "JPM": {
+      "ok": true,
+      "reason": "grown",
+      "points": 62,
+      "asOfLocal": "14:35"
+    },
+    "KALU": {
+      "ok": true,
+      "reason": "grown",
+      "points": 60,
+      "asOfLocal": "14:30"
+    },
+    "KD": {
+      "ok": true,
+      "reason": "grown",
+      "points": 61,
+      "asOfLocal": "14:30"
+    },
+    "KIDS": {
+      "ok": true,
+      "reason": "grown",
+      "points": 54,
+      "asOfLocal": "14:30"
+    },
+    "KITT": {
+      "ok": true,
+      "reason": "unchanged",
+      "points": 2
+    },
+    "KNSL": {
+      "ok": true,
+      "reason": "grown",
+      "points": 62,
+      "asOfLocal": "14:35"
+    },
+    "KMI": {
+      "ok": true,
+      "reason": "grown",
+      "points": 62,
+      "asOfLocal": "14:35"
+    },
+    "KO": {
+      "ok": true,
+      "reason": "grown",
+      "points": 61,
+      "asOfLocal": "14:30"
+    },
+    "KOP": {
       "ok": true,
       "reason": "grown",
       "points": 55,
-      "asOfLocal": "14:25"
+      "asOfLocal": "14:30"
     },
-    "VEEV": {
+    "KRG": {
       "ok": true,
       "reason": "grown",
       "points": 61,
       "asOfLocal": "14:30"
     },
-    "VERX": {
+    "KTB": {
+      "ok": true,
+      "reason": "grown",
+      "points": 62,
+      "asOfLocal": "14:35"
+    },
+    "KRSA": {
+      "ok": true,
+      "reason": "grown",
+      "points": 62,
+      "asOfLocal": "14:35"
+    },
+    "L": {
+      "ok": true,
+      "reason": "grown",
+      "points": 62,
+      "asOfLocal": "14:35"
+    },
+    "LANV": {
+      "ok": true,
+      "reason": "unchanged",
+      "points": 31
+    },
+    "LEGH": {
       "ok": true,
       "reason": "grown",
       "points": 61,
       "asOfLocal": "14:30"
     },
-    "VIK": {
+    "LBTYB": {
+      "ok": true,
+      "reason": "noRegularBars",
+      "bars": 1,
+      "discarded": 0
+    },
+    "LFST": {
+      "ok": true,
+      "reason": "grown",
+      "points": 62,
+      "asOfLocal": "14:35"
+    },
+    "LEN-B": {
+      "ok": true,
+      "reason": "grown",
+      "points": 60,
+      "asOfLocal": "14:30"
+    },
+    "LH": {
+      "ok": true,
+      "reason": "grown",
+      "points": 62,
+      "asOfLocal": "14:35"
+    },
+    "LILA": {
+      "ok": true,
+      "reason": "grown",
+      "points": 62,
+      "asOfLocal": "14:35"
+    },
+    "LIND": {
+      "ok": true,
+      "reason": "grown",
+      "points": 62,
+      "asOfLocal": "14:35"
+    },
+    "LIVN": {
+      "ok": true,
+      "reason": "grown",
+      "points": 62,
+      "asOfLocal": "14:35"
+    },
+    "LMAT": {
       "ok": true,
       "reason": "grown",
       "points": 61,
       "asOfLocal": "14:30"
     },
-    "VLRS": {
+    "LNG": {
+      "ok": true,
+      "reason": "grown",
+      "points": 62,
+      "asOfLocal": "14:35"
+    },
+    "LOAR": {
+      "ok": true,
+      "reason": "grown",
+      "points": 60,
+      "asOfLocal": "14:35"
+    },
+    "LOW": {
+      "ok": true,
+      "reason": "grown",
+      "points": 62,
+      "asOfLocal": "14:35"
+    },
+    "LQDA": {
       "ok": true,
       "reason": "grown",
       "points": 61,
       "asOfLocal": "14:30"
     },
-    "VIAV": {
+    "LSCC": {
       "ok": true,
       "reason": "grown",
-      "points": 61,
-      "asOfLocal": "14:30"
+      "points": 62,
+      "asOfLocal": "14:35"
     },
-    "VISN": {
+    "LUNG": {
       "ok": true,
       "reason": "grown",
-      "points": 61,
-      "asOfLocal": "14:30"
+      "points": 62,
+      "asOfLocal": "14:35"
     },
-    "VNO": {
+    "LUCK": {
       "ok": true,
       "reason": "grown",
-      "points": 61,
-      "asOfLocal": "14:30"
+      "points": 62,
+      "asOfLocal": "14:35"
     },
-    "VRA": {
+    "LUXE": {
       "ok": true,
       "reason": "grown",
-      "points": 61,
+      "points": 55,
       "asOfLocal": "14:30"
     },
-    "VRNS": {
+    "MA": {
       "ok": true,
       "reason": "grown",
-      "points": 61,
-      "asOfLocal": "14:30"
+      "points": 62,
+      "asOfLocal": "14:35"
     },
-    "VRTX": {
+    "LYFT": {
       "ok": true,
       "reason": "grown",
-      "points": 61,
-      "asOfLocal": "14:30"
+      "points": 62,
+      "asOfLocal": "14:35"
     },
-    "VST": {
+    "MAGN": {
       "ok": true,
       "reason": "grown",
-      "points": 61,
-      "asOfLocal": "14:30"
+      "points": 62,
+      "asOfLocal": "14:35"
     },
-    "VTRS": {
+    "MAR": {
       "ok": true,
       "reason": "grown",
-      "points": 61,
-      "asOfLocal": "14:30"
+      "points": 62,
+      "asOfLocal": "14:35"
     },
-    "VVX": {
+    "MATW": {
       "ok": true,
       "reason": "grown",
-      "points": 61,
+      "points": 59,
       "asOfLocal": "14:30"
     },
-    "WAB": {
+    "MCD": {
       "ok": true,
       "reason": "grown",
-      "points": 61,
-      "asOfLocal": "14:30"
+      "points": 62,
+      "asOfLocal": "14:35"
     },
-    "WCN": {
+    "MDT": {
       "ok": true,
       "reason": "grown",
-      "points": 61,
-      "asOfLocal": "14:30"
+      "points": 62,
+      "asOfLocal": "14:35"
     },
-    "WDFC": {
+    "MEOH": {
       "ok": true,
       "reason": "grown",
-      "points": 61,
-      "asOfLocal": "14:30"
+      "points": 62,
+      "asOfLocal": "14:35"
     },
-    "WEN": {
-      "ok": true,
-      "reason": "grown",
-      "points": 61,
-      "asOfLocal": "14:30"
-    },
-    "WFC": {
-      "ok": true,
-      "reason": "grown",
-      "points": 61,
-      "asOfLocal": "14:30"
-    },
-    "WH": {
-      "ok": true,
-      "reason": "grown",
-      "points": 61,
-      "asOfLocal": "14:30"
-    },
-    "WLFC": {
-      "ok": true,
-      "reason": "grown",
-      "points": 61,
-      "asOfLocal": "14:30"
-    },
-    "WM": {
-      "ok": true,
-      "reason": "grown",
-      "points": 61,
-      "asOfLocal": "14:30"
-    },
-    "WMT": {
-      "ok": true,
-      "reason": "grown",
-      "points": 61,
-      "asOfLocal": "14:30"
-    },
-    "WS": {
+    "MCS": {
       "ok": true,
       "reason": "grown",
       "points": 60,
       "asOfLocal": "14:25"
     },
-    "WTM": {
+    "MG": {
+      "ok": true,
+      "reason": "grown",
+      "points": 62,
+      "asOfLocal": "14:35"
+    },
+    "MGLD": {
+      "ok": true,
+      "reason": "unchanged",
+      "points": 31
+    },
+    "MGYR": {
+      "ok": true,
+      "reason": "unchanged",
+      "points": 33
+    },
+    "MHO": {
+      "ok": true,
+      "reason": "grown",
+      "points": 62,
+      "asOfLocal": "14:35"
+    },
+    "MLCO": {
+      "ok": true,
+      "reason": "grown",
+      "points": 61,
+      "asOfLocal": "14:30"
+    },
+    "MLR": {
+      "ok": true,
+      "reason": "grown",
+      "points": 62,
+      "asOfLocal": "14:35"
+    },
+    "MO": {
+      "ok": true,
+      "reason": "grown",
+      "points": 62,
+      "asOfLocal": "14:35"
+    },
+    "MOS": {
+      "ok": true,
+      "reason": "grown",
+      "points": 62,
+      "asOfLocal": "14:35"
+    },
+    "MRK": {
+      "ok": true,
+      "reason": "grown",
+      "points": 62,
+      "asOfLocal": "14:35"
+    },
+    "MSFT": {
+      "ok": true,
+      "reason": "grown",
+      "points": 62,
+      "asOfLocal": "14:35"
+    },
+    "MRVL": {
+      "ok": true,
+      "reason": "grown",
+      "points": 62,
+      "asOfLocal": "14:35"
+    },
+    "MT": {
+      "ok": true,
+      "reason": "grown",
+      "points": 62,
+      "asOfLocal": "14:35"
+    },
+    "MTG": {
+      "ok": true,
+      "reason": "grown",
+      "points": 62,
+      "asOfLocal": "14:35"
+    },
+    "MTRN": {
+      "ok": true,
+      "reason": "grown",
+      "points": 62,
+      "asOfLocal": "14:35"
+    },
+    "MU": {
+      "ok": true,
+      "reason": "grown",
+      "points": 62,
+      "asOfLocal": "14:35"
+    },
+    "MWYN": {
+      "ok": true,
+      "reason": "unchanged",
+      "points": 46
+    },
+    "NBIS": {
+      "ok": true,
+      "reason": "grown",
+      "points": 62,
+      "asOfLocal": "14:35"
+    },
+    "NECB": {
+      "ok": true,
+      "reason": "unchanged",
+      "points": 37
+    },
+    "NFLX": {
+      "ok": true,
+      "reason": "grown",
+      "points": 62,
+      "asOfLocal": "14:35"
+    },
+    "NET": {
+      "ok": true,
+      "reason": "grown",
+      "points": 62,
+      "asOfLocal": "14:35"
+    },
+    "NJR": {
+      "ok": true,
+      "reason": "grown",
+      "points": 62,
+      "asOfLocal": "14:35"
+    },
+    "NMIH": {
+      "ok": true,
+      "reason": "grown",
+      "points": 61,
+      "asOfLocal": "14:30"
+    },
+    "NOG": {
+      "ok": true,
+      "reason": "grown",
+      "points": 62,
+      "asOfLocal": "14:35"
+    },
+    "NSC": {
+      "ok": true,
+      "reason": "grown",
+      "points": 62,
+      "asOfLocal": "14:35"
+    },
+    "NTLA": {
+      "ok": true,
+      "reason": "grown",
+      "points": 62,
+      "asOfLocal": "14:35"
+    },
+    "NUTX": {
+      "ok": true,
+      "reason": "grown",
+      "points": 62,
+      "asOfLocal": "14:35"
+    },
+    "NTSK": {
+      "ok": true,
+      "reason": "grown",
+      "points": 62,
+      "asOfLocal": "14:35"
+    },
+    "NVS": {
+      "ok": true,
+      "reason": "grown",
+      "points": 62,
+      "asOfLocal": "14:35"
+    },
+    "NVMI": {
+      "ok": true,
+      "reason": "grown",
+      "points": 61,
+      "asOfLocal": "14:30"
+    },
+    "NWL": {
+      "ok": true,
+      "reason": "grown",
+      "points": 62,
+      "asOfLocal": "14:35"
+    },
+    "NWS": {
+      "ok": true,
+      "reason": "grown",
+      "points": 62,
+      "asOfLocal": "14:35"
+    },
+    "NXE": {
+      "ok": true,
+      "reason": "grown",
+      "points": 62,
+      "asOfLocal": "14:35"
+    },
+    "NXT": {
+      "ok": true,
+      "reason": "grown",
+      "points": 62,
+      "asOfLocal": "14:35"
+    },
+    "OABI": {
+      "ok": true,
+      "reason": "grown",
+      "points": 62,
+      "asOfLocal": "14:35"
+    },
+    "ODD": {
+      "ok": true,
+      "reason": "grown",
+      "points": 62,
+      "asOfLocal": "14:35"
+    },
+    "OKTA": {
+      "ok": true,
+      "reason": "grown",
+      "points": 62,
+      "asOfLocal": "14:35"
+    },
+    "OGS": {
+      "ok": true,
+      "reason": "grown",
+      "points": 62,
+      "asOfLocal": "14:35"
+    },
+    "ONC": {
+      "ok": true,
+      "reason": "grown",
+      "points": 62,
+      "asOfLocal": "14:35"
+    },
+    "OPLN": {
+      "ok": true,
+      "reason": "grown",
+      "points": 58,
+      "asOfLocal": "14:35"
+    },
+    "ONIT": {
+      "ok": true,
+      "reason": "grown",
+      "points": 51,
+      "asOfLocal": "14:35"
+    },
+    "ORA": {
+      "ok": true,
+      "reason": "grown",
+      "points": 62,
+      "asOfLocal": "14:35"
+    },
+    "ORKA": {
+      "ok": true,
+      "reason": "grown",
+      "points": 62,
+      "asOfLocal": "14:35"
+    },
+    "OSK": {
+      "ok": true,
+      "reason": "grown",
+      "points": 62,
+      "asOfLocal": "14:35"
+    },
+    "OTIS": {
+      "ok": true,
+      "reason": "grown",
+      "points": 62,
+      "asOfLocal": "14:35"
+    },
+    "OXM": {
+      "ok": true,
+      "reason": "grown",
+      "points": 61,
+      "asOfLocal": "14:30"
+    },
+    "PAC": {
+      "ok": true,
+      "reason": "grown",
+      "points": 61,
+      "asOfLocal": "14:30"
+    },
+    "PANL": {
+      "ok": true,
+      "reason": "grown",
+      "points": 62,
+      "asOfLocal": "14:35"
+    },
+    "PACS": {
+      "ok": true,
+      "reason": "grown",
+      "points": 62,
+      "asOfLocal": "14:35"
+    },
+    "PAYC": {
+      "ok": true,
+      "reason": "grown",
+      "points": 62,
+      "asOfLocal": "14:35"
+    },
+    "PCAR": {
+      "ok": true,
+      "reason": "grown",
+      "points": 62,
+      "asOfLocal": "14:35"
+    },
+    "PDM": {
+      "ok": true,
+      "reason": "grown",
+      "points": 62,
+      "asOfLocal": "14:35"
+    },
+    "PDD": {
+      "ok": true,
+      "reason": "grown",
+      "points": 62,
+      "asOfLocal": "14:35"
+    },
+    "PECO": {
+      "ok": true,
+      "reason": "grown",
+      "points": 62,
+      "asOfLocal": "14:35"
+    },
+    "PG": {
+      "ok": true,
+      "reason": "grown",
+      "points": 62,
+      "asOfLocal": "14:35"
+    },
+    "PHOE": {
+      "ok": true,
+      "reason": "noRegularBars",
+      "bars": 0,
+      "discarded": 0
+    },
+    "PEP": {
+      "ok": true,
+      "reason": "grown",
+      "points": 62,
+      "asOfLocal": "14:35"
+    },
+    "PHG": {
+      "ok": true,
+      "reason": "grown",
+      "points": 62,
+      "asOfLocal": "14:35"
+    },
+    "PK": {
+      "ok": true,
+      "reason": "grown",
+      "points": 62,
+      "asOfLocal": "14:35"
+    },
+    "PLMR": {
+      "ok": true,
+      "reason": "grown",
+      "points": 59,
+      "asOfLocal": "14:35"
+    },
+    "PLD": {
+      "ok": true,
+      "reason": "grown",
+      "points": 62,
+      "asOfLocal": "14:35"
+    },
+    "PKX": {
+      "ok": true,
+      "reason": "grown",
+      "points": 61,
+      "asOfLocal": "14:30"
+    },
+    "PLTR": {
+      "ok": true,
+      "reason": "grown",
+      "points": 62,
+      "asOfLocal": "14:35"
+    },
+    "PLX": {
+      "ok": true,
+      "reason": "grown",
+      "points": 61,
+      "asOfLocal": "14:30"
+    },
+    "PMTS": {
+      "ok": true,
+      "reason": "grown",
+      "points": 61,
+      "asOfLocal": "14:30"
+    },
+    "PNRG": {
+      "ok": true,
+      "reason": "grown",
+      "points": 61,
+      "asOfLocal": "14:30"
+    },
+    "POWW": {
+      "ok": true,
+      "reason": "grown",
+      "points": 62,
+      "asOfLocal": "14:35"
+    },
+    "PRCH": {
+      "ok": true,
+      "reason": "grown",
+      "points": 62,
+      "asOfLocal": "14:35"
+    },
+    "PRSU": {
+      "ok": true,
+      "reason": "grown",
+      "points": 56,
+      "asOfLocal": "14:30"
+    },
+    "PRVA": {
+      "ok": true,
+      "reason": "grown",
+      "points": 62,
+      "asOfLocal": "14:35"
+    },
+    "PSMT": {
+      "ok": true,
+      "reason": "grown",
+      "points": 61,
+      "asOfLocal": "14:30"
+    },
+    "PSX": {
+      "ok": true,
+      "reason": "grown",
+      "points": 62,
+      "asOfLocal": "14:35"
+    },
+    "PUBM": {
+      "ok": true,
+      "reason": "grown",
+      "points": 62,
+      "asOfLocal": "14:35"
+    },
+    "PYPL": {
+      "ok": true,
+      "reason": "grown",
+      "points": 62,
+      "asOfLocal": "14:35"
+    },
+    "QFIN": {
+      "ok": true,
+      "reason": "grown",
+      "points": 62,
+      "asOfLocal": "14:35"
+    },
+    "QS": {
+      "ok": true,
+      "reason": "grown",
+      "points": 62,
+      "asOfLocal": "14:35"
+    },
+    "R": {
+      "ok": true,
+      "reason": "grown",
+      "points": 62,
+      "asOfLocal": "14:35"
+    },
+    "RCAT": {
+      "ok": true,
+      "reason": "grown",
+      "points": 62,
+      "asOfLocal": "14:35"
+    },
+    "RCKY": {
+      "ok": true,
+      "reason": "grown",
+      "points": 61,
+      "asOfLocal": "14:30"
+    },
+    "RDDT": {
+      "ok": true,
+      "reason": "grown",
+      "points": 62,
+      "asOfLocal": "14:35"
+    },
+    "RDW": {
+      "ok": true,
+      "reason": "grown",
+      "points": 62,
+      "asOfLocal": "14:35"
+    },
+    "REPL": {
+      "ok": true,
+      "reason": "grown",
+      "points": 62,
+      "asOfLocal": "14:35"
+    },
+    "RGLD": {
+      "ok": true,
+      "reason": "grown",
+      "points": 62,
+      "asOfLocal": "14:35"
+    },
+    "REYN": {
+      "ok": true,
+      "reason": "grown",
+      "points": 62,
+      "asOfLocal": "14:35"
+    },
+    "RHP": {
+      "ok": true,
+      "reason": "grown",
+      "points": 62,
+      "asOfLocal": "14:35"
+    },
+    "RIVN": {
+      "ok": true,
+      "reason": "grown",
+      "points": 62,
+      "asOfLocal": "14:35"
+    },
+    "RL": {
+      "ok": true,
+      "reason": "grown",
+      "points": 61,
+      "asOfLocal": "14:30"
+    },
+    "RLJ": {
+      "ok": true,
+      "reason": "grown",
+      "points": 62,
+      "asOfLocal": "14:35"
+    },
+    "ROIV": {
+      "ok": true,
+      "reason": "grown",
+      "points": 62,
+      "asOfLocal": "14:35"
+    },
+    "RPD": {
+      "ok": true,
+      "reason": "grown",
+      "points": 62,
+      "asOfLocal": "14:35"
+    },
+    "ROOT": {
+      "ok": true,
+      "reason": "grown",
+      "points": 62,
+      "asOfLocal": "14:35"
+    },
+    "RR": {
+      "ok": true,
+      "reason": "grown",
+      "points": 62,
+      "asOfLocal": "14:35"
+    },
+    "RRX": {
+      "ok": true,
+      "reason": "grown",
+      "points": 62,
+      "asOfLocal": "14:35"
+    },
+    "RSKD": {
+      "ok": true,
+      "reason": "grown",
+      "points": 62,
+      "asOfLocal": "14:35"
+    },
+    "RUN": {
+      "ok": true,
+      "reason": "grown",
+      "points": 62,
+      "asOfLocal": "14:35"
+    },
+    "RVSB": {
+      "ok": true,
+      "reason": "grown",
+      "points": 57,
+      "asOfLocal": "14:35"
+    },
+    "RXRX": {
+      "ok": true,
+      "reason": "grown",
+      "points": 62,
+      "asOfLocal": "14:35"
+    },
+    "RYTM": {
+      "ok": true,
+      "reason": "grown",
+      "points": 62,
+      "asOfLocal": "14:35"
+    },
+    "SAIC": {
+      "ok": true,
+      "reason": "grown",
+      "points": 62,
+      "asOfLocal": "14:35"
+    },
+    "SARO": {
+      "ok": true,
+      "reason": "grown",
+      "points": 62,
+      "asOfLocal": "14:35"
+    },
+    "SBGI": {
+      "ok": true,
+      "reason": "grown",
+      "points": 62,
+      "asOfLocal": "14:35"
+    },
+    "SCCO": {
+      "ok": true,
+      "reason": "grown",
+      "points": 62,
+      "asOfLocal": "14:35"
+    },
+    "SENEA": {
+      "ok": true,
+      "reason": "grown",
+      "points": 62,
+      "asOfLocal": "14:35"
+    },
+    "SCL": {
+      "ok": true,
+      "reason": "grown",
+      "points": 54,
+      "asOfLocal": "14:35"
+    },
+    "SERV": {
+      "ok": true,
+      "reason": "grown",
+      "points": 62,
+      "asOfLocal": "14:35"
+    },
+    "SFHG": {
+      "ok": true,
+      "reason": "noRegularBars",
+      "bars": 0,
+      "discarded": 0
+    },
+    "SGHC": {
+      "ok": true,
+      "reason": "grown",
+      "points": 62,
+      "asOfLocal": "14:35"
+    },
+    "SGU": {
+      "ok": true,
+      "reason": "noRegularBars",
+      "bars": 1,
+      "discarded": 0
+    },
+    "SHLS": {
+      "ok": true,
+      "reason": "grown",
+      "points": 62,
+      "asOfLocal": "14:35"
+    },
+    "SHW": {
+      "ok": true,
+      "reason": "grown",
+      "points": 62,
+      "asOfLocal": "14:35"
+    },
+    "SJM": {
+      "ok": true,
+      "reason": "grown",
+      "points": 62,
+      "asOfLocal": "14:35"
+    },
+    "SIF": {
+      "ok": true,
+      "reason": "unchanged",
+      "points": 54
+    },
+    "SIMO": {
+      "ok": true,
+      "reason": "grown",
+      "points": 62,
+      "asOfLocal": "14:35"
+    },
+    "SKY": {
+      "ok": true,
+      "reason": "grown",
+      "points": 62,
+      "asOfLocal": "14:35"
+    },
+    "SLB": {
+      "ok": true,
+      "reason": "grown",
+      "points": 62,
+      "asOfLocal": "14:35"
+    },
+    "SLF": {
+      "ok": true,
+      "reason": "grown",
+      "points": 62,
+      "asOfLocal": "14:35"
+    },
+    "SLSN": {
       "ok": true,
       "reason": "grown",
       "points": 60,
+      "asOfLocal": "14:30"
+    },
+    "SMCI": {
+      "ok": true,
+      "reason": "grown",
+      "points": 62,
+      "asOfLocal": "14:35"
+    },
+    "SMR": {
+      "ok": true,
+      "reason": "grown",
+      "points": 62,
+      "asOfLocal": "14:35"
+    },
+    "SNFCA": {
+      "ok": true,
+      "reason": "grown",
+      "points": 54,
       "asOfLocal": "14:25"
     },
-    "WULF": {
+    "SN": {
+      "ok": true,
+      "reason": "grown",
+      "points": 62,
+      "asOfLocal": "14:35"
+    },
+    "SO": {
+      "ok": true,
+      "reason": "grown",
+      "points": 62,
+      "asOfLocal": "14:35"
+    },
+    "SPG": {
+      "ok": true,
+      "reason": "grown",
+      "points": 62,
+      "asOfLocal": "14:35"
+    },
+    "SONY": {
+      "ok": true,
+      "reason": "grown",
+      "points": 62,
+      "asOfLocal": "14:35"
+    },
+    "SPOT": {
+      "ok": true,
+      "reason": "grown",
+      "points": 62,
+      "asOfLocal": "14:35"
+    },
+    "SRZN": {
+      "ok": true,
+      "reason": "grown",
+      "points": 61,
+      "asOfLocal": "14:35"
+    },
+    "STOK": {
+      "ok": true,
+      "reason": "grown",
+      "points": 62,
+      "asOfLocal": "14:35"
+    },
+    "SWK": {
+      "ok": true,
+      "reason": "grown",
+      "points": 62,
+      "asOfLocal": "14:35"
+    },
+    "SW": {
+      "ok": true,
+      "reason": "grown",
+      "points": 62,
+      "asOfLocal": "14:35"
+    },
+    "STLD": {
+      "ok": true,
+      "reason": "grown",
+      "points": 62,
+      "asOfLocal": "14:35"
+    },
+    "SXT": {
+      "ok": true,
+      "reason": "grown",
+      "points": 62,
+      "asOfLocal": "14:35"
+    },
+    "TAK": {
+      "ok": true,
+      "reason": "grown",
+      "points": 62,
+      "asOfLocal": "14:35"
+    },
+    "SYRE": {
+      "ok": true,
+      "reason": "grown",
+      "points": 62,
+      "asOfLocal": "14:35"
+    },
+    "TARS": {
+      "ok": true,
+      "reason": "grown",
+      "points": 62,
+      "asOfLocal": "14:35"
+    },
+    "TBCH": {
+      "ok": true,
+      "reason": "grown",
+      "points": 62,
+      "asOfLocal": "14:35"
+    },
+    "TDUP": {
+      "ok": true,
+      "reason": "grown",
+      "points": 62,
+      "asOfLocal": "14:35"
+    },
+    "TDAY": {
+      "ok": true,
+      "reason": "grown",
+      "points": 62,
+      "asOfLocal": "14:35"
+    },
+    "TEL": {
+      "ok": true,
+      "reason": "grown",
+      "points": 62,
+      "asOfLocal": "14:35"
+    },
+    "TENB": {
+      "ok": true,
+      "reason": "grown",
+      "points": 62,
+      "asOfLocal": "14:35"
+    },
+    "TFC": {
+      "ok": true,
+      "reason": "grown",
+      "points": 62,
+      "asOfLocal": "14:35"
+    },
+    "TG": {
+      "ok": true,
+      "reason": "grown",
+      "points": 58,
+      "asOfLocal": "14:30"
+    },
+    "TGLS": {
+      "ok": true,
+      "reason": "grown",
+      "points": 62,
+      "asOfLocal": "14:35"
+    },
+    "TGTX": {
+      "ok": true,
+      "reason": "grown",
+      "points": 62,
+      "asOfLocal": "14:35"
+    },
+    "THG": {
+      "ok": true,
+      "reason": "grown",
+      "points": 61,
+      "asOfLocal": "14:35"
+    },
+    "TISI": {
+      "ok": true,
+      "reason": "grown",
+      "points": 44,
+      "asOfLocal": "14:35"
+    },
+    "TK": {
+      "ok": true,
+      "reason": "grown",
+      "points": 62,
+      "asOfLocal": "14:35"
+    },
+    "TKR": {
+      "ok": true,
+      "reason": "grown",
+      "points": 62,
+      "asOfLocal": "14:35"
+    },
+    "TLX": {
+      "ok": true,
+      "reason": "grown",
+      "points": 62,
+      "asOfLocal": "14:35"
+    },
+    "TMO": {
+      "ok": true,
+      "reason": "grown",
+      "points": 62,
+      "asOfLocal": "14:35"
+    },
+    "TPR": {
+      "ok": true,
+      "reason": "grown",
+      "points": 62,
+      "asOfLocal": "14:35"
+    },
+    "TPB": {
+      "ok": true,
+      "reason": "grown",
+      "points": 61,
+      "asOfLocal": "14:35"
+    },
+    "TRMD": {
+      "ok": true,
+      "reason": "grown",
+      "points": 62,
+      "asOfLocal": "14:35"
+    },
+    "TRGP": {
+      "ok": true,
+      "reason": "grown",
+      "points": 62,
+      "asOfLocal": "14:35"
+    },
+    "TRST": {
       "ok": true,
       "reason": "grown",
       "points": 61,
       "asOfLocal": "14:30"
     },
-    "XEL": {
+    "TRV": {
+      "ok": true,
+      "reason": "grown",
+      "points": 62,
+      "asOfLocal": "14:35"
+    },
+    "TT": {
+      "ok": true,
+      "reason": "grown",
+      "points": 62,
+      "asOfLocal": "14:35"
+    },
+    "TSLA": {
+      "ok": true,
+      "reason": "grown",
+      "points": 62,
+      "asOfLocal": "14:35"
+    },
+    "TTEK": {
+      "ok": true,
+      "reason": "grown",
+      "points": 62,
+      "asOfLocal": "14:35"
+    },
+    "TW": {
+      "ok": true,
+      "reason": "grown",
+      "points": 62,
+      "asOfLocal": "14:35"
+    },
+    "TXN": {
+      "ok": true,
+      "reason": "grown",
+      "points": 62,
+      "asOfLocal": "14:35"
+    },
+    "U": {
+      "ok": true,
+      "reason": "grown",
+      "points": 62,
+      "asOfLocal": "14:35"
+    },
+    "UAL": {
+      "ok": true,
+      "reason": "grown",
+      "points": 62,
+      "asOfLocal": "14:35"
+    },
+    "UFG": {
+      "ok": true,
+      "reason": "unchanged",
+      "points": 49
+    },
+    "UFPT": {
+      "ok": true,
+      "reason": "grown",
+      "points": 61,
+      "asOfLocal": "14:35"
+    },
+    "ULBI": {
+      "ok": true,
+      "reason": "unchanged",
+      "points": 55
+    },
+    "ULTA": {
+      "ok": true,
+      "reason": "grown",
+      "points": 62,
+      "asOfLocal": "14:35"
+    },
+    "UNF": {
+      "ok": true,
+      "reason": "grown",
+      "points": 62,
+      "asOfLocal": "14:35"
+    },
+    "UNP": {
+      "ok": true,
+      "reason": "grown",
+      "points": 62,
+      "asOfLocal": "14:35"
+    },
+    "USFD": {
+      "ok": true,
+      "reason": "grown",
+      "points": 62,
+      "asOfLocal": "14:35"
+    },
+    "URI": {
+      "ok": true,
+      "reason": "grown",
+      "points": 62,
+      "asOfLocal": "14:35"
+    },
+    "UTMD": {
+      "ok": true,
+      "reason": "unchanged",
+      "points": 55
+    },
+    "VAI": {
+      "ok": true,
+      "reason": "unchanged",
+      "points": 30
+    },
+    "VCTR": {
+      "ok": true,
+      "reason": "grown",
+      "points": 62,
+      "asOfLocal": "14:35"
+    },
+    "V": {
+      "ok": true,
+      "reason": "grown",
+      "points": 62,
+      "asOfLocal": "14:35"
+    },
+    "VELO": {
+      "ok": true,
+      "reason": "grown",
+      "points": 62,
+      "asOfLocal": "14:35"
+    },
+    "VFC": {
+      "ok": true,
+      "reason": "grown",
+      "points": 62,
+      "asOfLocal": "14:35"
+    },
+    "VICI": {
+      "ok": true,
+      "reason": "grown",
+      "points": 62,
+      "asOfLocal": "14:35"
+    },
+    "VIPS": {
+      "ok": true,
+      "reason": "grown",
+      "points": 62,
+      "asOfLocal": "14:35"
+    },
+    "VIV": {
+      "ok": true,
+      "reason": "grown",
+      "points": 62,
+      "asOfLocal": "14:35"
+    },
+    "VMC": {
+      "ok": true,
+      "reason": "grown",
+      "points": 62,
+      "asOfLocal": "14:35"
+    },
+    "VRDN": {
+      "ok": true,
+      "reason": "grown",
+      "points": 62,
+      "asOfLocal": "14:35"
+    },
+    "VNT": {
+      "ok": true,
+      "reason": "grown",
+      "points": 62,
+      "asOfLocal": "14:35"
+    },
+    "VRSN": {
+      "ok": true,
+      "reason": "grown",
+      "points": 62,
+      "asOfLocal": "14:35"
+    },
+    "VSAT": {
+      "ok": true,
+      "reason": "grown",
+      "points": 62,
+      "asOfLocal": "14:35"
+    },
+    "VSTS": {
+      "ok": true,
+      "reason": "grown",
+      "points": 62,
+      "asOfLocal": "14:35"
+    },
+    "VTS": {
+      "ok": true,
+      "reason": "grown",
+      "points": 62,
+      "asOfLocal": "14:35"
+    },
+    "VZ": {
+      "ok": true,
+      "reason": "grown",
+      "points": 62,
+      "asOfLocal": "14:35"
+    },
+    "WAT": {
+      "ok": true,
+      "reason": "grown",
+      "points": 62,
+      "asOfLocal": "14:35"
+    },
+    "WDAY": {
+      "ok": true,
+      "reason": "grown",
+      "points": 62,
+      "asOfLocal": "14:35"
+    },
+    "WEC": {
+      "ok": true,
+      "reason": "grown",
+      "points": 62,
+      "asOfLocal": "14:35"
+    },
+    "WEST": {
       "ok": true,
       "reason": "grown",
       "points": 61,
       "asOfLocal": "14:30"
     },
-    "XNCR": {
+    "WFG": {
+      "ok": true,
+      "reason": "grown",
+      "points": 62,
+      "asOfLocal": "14:35"
+    },
+    "WING": {
+      "ok": true,
+      "reason": "grown",
+      "points": 62,
+      "asOfLocal": "14:35"
+    },
+    "WLY": {
       "ok": true,
       "reason": "grown",
       "points": 61,
       "asOfLocal": "14:30"
     },
-    "XPO": {
+    "WMG": {
       "ok": true,
       "reason": "grown",
-      "points": 61,
-      "asOfLocal": "14:30"
+      "points": 62,
+      "asOfLocal": "14:35"
     },
-    "YUMC": {
+    "WOR": {
       "ok": true,
       "reason": "grown",
-      "points": 61,
-      "asOfLocal": "14:30"
+      "points": 59,
+      "asOfLocal": "14:35"
     },
-    "ZETA": {
+    "WSBK": {
       "ok": true,
-      "reason": "grown",
-      "points": 61,
-      "asOfLocal": "14:30"
+      "reason": "unchanged",
+      "points": 55
     },
-    "ZIP": {
+    "WTRG": {
       "ok": true,
       "reason": "grown",
-      "points": 61,
-      "asOfLocal": "14:30"
+      "points": 62,
+      "asOfLocal": "14:35"
     },
-    "ZTS": {
+    "XERS": {
       "ok": true,
       "reason": "grown",
-      "points": 61,
-      "asOfLocal": "14:30"
+      "points": 62,
+      "asOfLocal": "14:35"
+    },
+    "WWW": {
+      "ok": true,
+      "reason": "grown",
+      "points": 62,
+      "asOfLocal": "14:35"
+    },
+    "XOM": {
+      "ok": true,
+      "reason": "grown",
+      "points": 62,
+      "asOfLocal": "14:35"
+    },
+    "YSXT": {
+      "ok": true,
+      "reason": "noRegularBars",
+      "bars": 0,
+      "discarded": 0
+    },
+    "ZBH": {
+      "ok": true,
+      "reason": "grown",
+      "points": 62,
+      "asOfLocal": "14:35"
+    },
+    "ZGN": {
+      "ok": true,
+      "reason": "grown",
+      "points": 62,
+      "asOfLocal": "14:35"
+    },
+    "ZS": {
+      "ok": true,
+      "reason": "grown",
+      "points": 62,
+      "asOfLocal": "14:35"
+    },
+    "ZVRA": {
+      "ok": true,
+      "reason": "grown",
+      "points": 62,
+      "asOfLocal": "14:35"
     }
   },
   "note": "Bilanz des Intraday-Laufs. Keine Kurse - nur Zaehlungen und Gruende."
