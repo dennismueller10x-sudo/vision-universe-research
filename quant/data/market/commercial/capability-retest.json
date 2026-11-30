@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-23T15:58:10.641Z",
+  "generatedAt": "2026-11-30T15:48:17.157Z",
   "provider": "tiingo",
   "plan": "commercial",
   "scope": "commercialCapabilityRetest",
@@ -8,8 +8,8 @@
   "run": {
     "source": "github-actions",
     "repository": "dennismueller10x-sudo/vision-universe-research",
-    "runId": "45210845142",
-    "commit": "78565db592b04949c5cb9449bb146c73a3a50211",
+    "runId": "46454245649",
+    "commit": "40cd219d022c1ade74f15eda74f194ff173ac030",
     "ref": "main",
     "requests": 20
   },
@@ -22,8 +22,8 @@
   ],
   "sessionAtRun": {
     "phase": "REGULAR",
-    "localDate": "2026-11-23",
-    "localTime": "10:58:07",
+    "localDate": "2026-11-30",
+    "localTime": "10:48:14",
     "closedReason": null,
     "note": "Welche Befunde ueberhaupt moeglich waren, haengt an dieser Zeile - erweiterte Zeiten und Kursabstaende vor allem."
   },
@@ -119,41 +119,41 @@
       "result": "PASSED",
       "evidence": {
         "interpretation": "Der Schluessel wird vom Anbieter angenommen.",
-        "latencyMs": 352
+        "latencyMs": 376
       },
-      "checkedAt": "2026-11-23T15:58:08.176Z"
+      "checkedAt": "2026-11-30T15:48:14.803Z"
     },
     {
       "symbol": "AAPL",
       "capability": "eod",
       "result": "PASSED",
       "evidence": {
-        "bars": 9291,
+        "bars": 9295,
         "first": "1990-01-02",
-        "last": "2026-11-20",
-        "latencyMs": 352
+        "last": "2026-11-27",
+        "latencyMs": 376
       },
-      "checkedAt": "2026-11-23T15:58:08.176Z"
+      "checkedAt": "2026-11-30T15:48:14.803Z"
     },
     {
       "symbol": "AAPL",
       "capability": "historyDepth",
       "result": "PASSED",
       "evidence": {
-        "bars": 9291,
+        "bars": 9295,
         "years": 36.9,
         "requestedFrom": "1990-01-01",
         "interpretation": "Der Anbieter liefert 36.9 Jahre ab 1990-01-02. Angefragt war ab 1990-01-01; frueher beginnt seine Historie fuer diesen Titel nicht."
       },
-      "checkedAt": "2026-11-23T15:58:08.176Z"
+      "checkedAt": "2026-11-30T15:48:14.803Z"
     },
     {
       "symbol": "AAPL",
       "capability": "adjustedEod",
       "result": "PASSED",
       "evidence": {
-        "barsWithAdjustedColumns": 9291,
-        "of": 9291,
+        "barsWithAdjustedColumns": 9295,
+        "of": 9295,
         "declaredStatus": "adjusted",
         "inferredStatus": "TOTAL_RETURN",
         "inferredFrom": "dividend",
@@ -161,7 +161,7 @@
         "dividendEvents": 82,
         "interpretation": "Die Antwort traegt die bereinigten Spalten. Welche Stufe sie belegen, sagt inferredStatus - nicht die Anbieterdokumentation."
       },
-      "checkedAt": "2026-11-23T15:58:08.192Z"
+      "checkedAt": "2026-11-30T15:48:14.818Z"
     },
     {
       "symbol": "AAPL",
@@ -172,7 +172,7 @@
         "dividends": 82,
         "interpretation": "splitFactor und/oder divCash sind in der Kursreihe belegt."
       },
-      "checkedAt": "2026-11-23T15:58:08.193Z"
+      "checkedAt": "2026-11-30T15:48:14.822Z"
     },
     {
       "symbol": "AAPL",
@@ -181,12 +181,12 @@
       "evidence": {
         "hasLast": false,
         "hasTimestamp": true,
-        "lagSeconds": 4,
+        "lagSeconds": 0,
         "sessionPhase": "REGULAR",
         "sessionDependent": false,
         "interpretation": "Kein ausgefuehrter Kurs bei offener Boerse. Das ist ein Befund ueber den Zugang."
       },
-      "checkedAt": "2026-11-23T15:58:08.280Z"
+      "checkedAt": "2026-11-30T15:48:14.909Z"
     },
     {
       "symbol": "AAPL",
@@ -199,19 +199,19 @@
         "hasBidAsk": false,
         "interpretation": "Tiingo liefert seinen Referenzkurs (tngoLast) neben dem IEX-Kurs."
       },
-      "checkedAt": "2026-11-23T15:58:08.280Z"
+      "checkedAt": "2026-11-30T15:48:14.909Z"
     },
     {
       "symbol": "AAPL",
       "capability": "intraday",
       "result": "PASSED",
       "evidence": {
-        "bars": 89,
+        "bars": 79,
         "interval": "1min",
-        "first": "2026-11-23T14:30:00.000Z",
-        "last": "2026-11-23T15:58:00.000Z"
+        "first": "2026-11-30T14:30:00.000Z",
+        "last": "2026-11-30T15:48:00.000Z"
       },
-      "checkedAt": "2026-11-23T15:58:08.398Z"
+      "checkedAt": "2026-11-30T15:48:15.028Z"
     },
     {
       "symbol": "AAPL",
@@ -219,13 +219,13 @@
       "result": "PASSED",
       "evidence": {
         "requested": true,
-        "barsWithExtendedHoursTimestamp": 87,
-        "barsTotal": 176,
-        "barsWithoutExtended": 89,
-        "additionalBarsWithExtendedFlag": 87,
+        "barsWithExtendedHoursTimestamp": 89,
+        "barsTotal": 168,
+        "barsWithoutExtended": 79,
+        "additionalBarsWithExtendedFlag": 89,
         "barsByPhase": {
-          "PRE": 87,
-          "REGULAR": 89
+          "PRE": 89,
+          "REGULAR": 79
         },
         "extendedPhases": [
           "PRE",
@@ -233,7 +233,7 @@
         ],
         "interpretation": "Bars mit Zeitstempeln ausserhalb der regulaeren Sitzung sind belegt."
       },
-      "checkedAt": "2026-11-23T15:58:08.503Z"
+      "checkedAt": "2026-11-30T15:48:15.140Z"
     },
     {
       "symbol": "MSFT",
@@ -241,41 +241,41 @@
       "result": "PASSED",
       "evidence": {
         "interpretation": "Der Schluessel wird vom Anbieter angenommen.",
-        "latencyMs": 198
+        "latencyMs": 187
       },
-      "checkedAt": "2026-11-23T15:58:08.701Z"
+      "checkedAt": "2026-11-30T15:48:15.327Z"
     },
     {
       "symbol": "MSFT",
       "capability": "eod",
       "result": "PASSED",
       "evidence": {
-        "bars": 9291,
+        "bars": 9295,
         "first": "1990-01-02",
-        "last": "2026-11-20",
-        "latencyMs": 198
+        "last": "2026-11-27",
+        "latencyMs": 187
       },
-      "checkedAt": "2026-11-23T15:58:08.701Z"
+      "checkedAt": "2026-11-30T15:48:15.327Z"
     },
     {
       "symbol": "MSFT",
       "capability": "historyDepth",
       "result": "PASSED",
       "evidence": {
-        "bars": 9291,
+        "bars": 9295,
         "years": 36.9,
         "requestedFrom": "1990-01-01",
         "interpretation": "Der Anbieter liefert 36.9 Jahre ab 1990-01-02. Angefragt war ab 1990-01-01; frueher beginnt seine Historie fuer diesen Titel nicht."
       },
-      "checkedAt": "2026-11-23T15:58:08.701Z"
+      "checkedAt": "2026-11-30T15:48:15.327Z"
     },
     {
       "symbol": "MSFT",
       "capability": "adjustedEod",
       "result": "PASSED",
       "evidence": {
-        "barsWithAdjustedColumns": 9291,
-        "of": 9291,
+        "barsWithAdjustedColumns": 9295,
+        "of": 9295,
         "declaredStatus": "adjusted",
         "inferredStatus": "TOTAL_RETURN",
         "inferredFrom": "dividend",
@@ -283,7 +283,7 @@
         "dividendEvents": 92,
         "interpretation": "Die Antwort traegt die bereinigten Spalten. Welche Stufe sie belegen, sagt inferredStatus - nicht die Anbieterdokumentation."
       },
-      "checkedAt": "2026-11-23T15:58:08.705Z"
+      "checkedAt": "2026-11-30T15:48:15.332Z"
     },
     {
       "symbol": "MSFT",
@@ -294,7 +294,7 @@
         "dividends": 92,
         "interpretation": "splitFactor und/oder divCash sind in der Kursreihe belegt."
       },
-      "checkedAt": "2026-11-23T15:58:08.705Z"
+      "checkedAt": "2026-11-30T15:48:15.333Z"
     },
     {
       "symbol": "MSFT",
@@ -303,12 +303,12 @@
       "evidence": {
         "hasLast": false,
         "hasTimestamp": true,
-        "lagSeconds": 3,
+        "lagSeconds": 0,
         "sessionPhase": "REGULAR",
         "sessionDependent": false,
         "interpretation": "Kein ausgefuehrter Kurs bei offener Boerse. Das ist ein Befund ueber den Zugang."
       },
-      "checkedAt": "2026-11-23T15:58:08.796Z"
+      "checkedAt": "2026-11-30T15:48:15.416Z"
     },
     {
       "symbol": "MSFT",
@@ -321,19 +321,19 @@
         "hasBidAsk": false,
         "interpretation": "Tiingo liefert seinen Referenzkurs (tngoLast) neben dem IEX-Kurs."
       },
-      "checkedAt": "2026-11-23T15:58:08.796Z"
+      "checkedAt": "2026-11-30T15:48:15.416Z"
     },
     {
       "symbol": "MSFT",
       "capability": "intraday",
       "result": "PASSED",
       "evidence": {
-        "bars": 89,
+        "bars": 79,
         "interval": "1min",
-        "first": "2026-11-23T14:30:00.000Z",
-        "last": "2026-11-23T15:58:00.000Z"
+        "first": "2026-11-30T14:30:00.000Z",
+        "last": "2026-11-30T15:48:00.000Z"
       },
-      "checkedAt": "2026-11-23T15:58:08.898Z"
+      "checkedAt": "2026-11-30T15:48:15.526Z"
     },
     {
       "symbol": "MSFT",
@@ -341,13 +341,13 @@
       "result": "PASSED",
       "evidence": {
         "requested": true,
-        "barsWithExtendedHoursTimestamp": 87,
-        "barsTotal": 176,
-        "barsWithoutExtended": 89,
-        "additionalBarsWithExtendedFlag": 87,
+        "barsWithExtendedHoursTimestamp": 77,
+        "barsTotal": 156,
+        "barsWithoutExtended": 79,
+        "additionalBarsWithExtendedFlag": 77,
         "barsByPhase": {
-          "PRE": 87,
-          "REGULAR": 89
+          "PRE": 77,
+          "REGULAR": 79
         },
         "extendedPhases": [
           "PRE",
@@ -355,7 +355,7 @@
         ],
         "interpretation": "Bars mit Zeitstempeln ausserhalb der regulaeren Sitzung sind belegt."
       },
-      "checkedAt": "2026-11-23T15:58:09.001Z"
+      "checkedAt": "2026-11-30T15:48:15.647Z"
     },
     {
       "symbol": "NVDA",
@@ -363,41 +363,41 @@
       "result": "PASSED",
       "evidence": {
         "interpretation": "Der Schluessel wird vom Anbieter angenommen.",
-        "latencyMs": 231
+        "latencyMs": 182
       },
-      "checkedAt": "2026-11-23T15:58:09.233Z"
+      "checkedAt": "2026-11-30T15:48:15.829Z"
     },
     {
       "symbol": "NVDA",
       "capability": "eod",
       "result": "PASSED",
       "evidence": {
-        "bars": 7002,
+        "bars": 7006,
         "first": "1999-01-22",
-        "last": "2026-11-20",
-        "latencyMs": 231
+        "last": "2026-11-27",
+        "latencyMs": 182
       },
-      "checkedAt": "2026-11-23T15:58:09.233Z"
+      "checkedAt": "2026-11-30T15:48:15.829Z"
     },
     {
       "symbol": "NVDA",
       "capability": "historyDepth",
       "result": "PASSED",
       "evidence": {
-        "bars": 7002,
+        "bars": 7006,
         "years": 27.8,
         "requestedFrom": "1990-01-01",
         "interpretation": "Der Anbieter liefert 27.8 Jahre ab 1999-01-22. Angefragt war ab 1990-01-01; frueher beginnt seine Historie fuer diesen Titel nicht."
       },
-      "checkedAt": "2026-11-23T15:58:09.233Z"
+      "checkedAt": "2026-11-30T15:48:15.829Z"
     },
     {
       "symbol": "NVDA",
       "capability": "adjustedEod",
       "result": "PASSED",
       "evidence": {
-        "barsWithAdjustedColumns": 7002,
-        "of": 7002,
+        "barsWithAdjustedColumns": 7006,
+        "of": 7006,
         "declaredStatus": "adjusted",
         "inferredStatus": "TOTAL_RETURN",
         "inferredFrom": "dividend",
@@ -405,7 +405,7 @@
         "dividendEvents": 56,
         "interpretation": "Die Antwort traegt die bereinigten Spalten. Welche Stufe sie belegen, sagt inferredStatus - nicht die Anbieterdokumentation."
       },
-      "checkedAt": "2026-11-23T15:58:09.235Z"
+      "checkedAt": "2026-11-30T15:48:15.832Z"
     },
     {
       "symbol": "NVDA",
@@ -416,7 +416,7 @@
         "dividends": 56,
         "interpretation": "splitFactor und/oder divCash sind in der Kursreihe belegt."
       },
-      "checkedAt": "2026-11-23T15:58:09.235Z"
+      "checkedAt": "2026-11-30T15:48:15.832Z"
     },
     {
       "symbol": "NVDA",
@@ -425,12 +425,12 @@
       "evidence": {
         "hasLast": false,
         "hasTimestamp": true,
-        "lagSeconds": 4,
+        "lagSeconds": 1,
         "sessionPhase": "REGULAR",
         "sessionDependent": false,
         "interpretation": "Kein ausgefuehrter Kurs bei offener Boerse. Das ist ein Befund ueber den Zugang."
       },
-      "checkedAt": "2026-11-23T15:58:09.326Z"
+      "checkedAt": "2026-11-30T15:48:15.929Z"
     },
     {
       "symbol": "NVDA",
@@ -443,19 +443,19 @@
         "hasBidAsk": false,
         "interpretation": "Tiingo liefert seinen Referenzkurs (tngoLast) neben dem IEX-Kurs."
       },
-      "checkedAt": "2026-11-23T15:58:09.326Z"
+      "checkedAt": "2026-11-30T15:48:15.929Z"
     },
     {
       "symbol": "NVDA",
       "capability": "intraday",
       "result": "PASSED",
       "evidence": {
-        "bars": 89,
+        "bars": 79,
         "interval": "1min",
-        "first": "2026-11-23T14:30:00.000Z",
-        "last": "2026-11-23T15:58:00.000Z"
+        "first": "2026-11-30T14:30:00.000Z",
+        "last": "2026-11-30T15:48:00.000Z"
       },
-      "checkedAt": "2026-11-23T15:58:09.434Z"
+      "checkedAt": "2026-11-30T15:48:16.054Z"
     },
     {
       "symbol": "NVDA",
@@ -463,13 +463,13 @@
       "result": "PASSED",
       "evidence": {
         "requested": true,
-        "barsWithExtendedHoursTimestamp": 90,
-        "barsTotal": 179,
-        "barsWithoutExtended": 89,
-        "additionalBarsWithExtendedFlag": 90,
+        "barsWithExtendedHoursTimestamp": 80,
+        "barsTotal": 159,
+        "barsWithoutExtended": 79,
+        "additionalBarsWithExtendedFlag": 80,
         "barsByPhase": {
-          "PRE": 90,
-          "REGULAR": 89
+          "PRE": 80,
+          "REGULAR": 79
         },
         "extendedPhases": [
           "PRE",
@@ -477,7 +477,7 @@
         ],
         "interpretation": "Bars mit Zeitstempeln ausserhalb der regulaeren Sitzung sind belegt."
       },
-      "checkedAt": "2026-11-23T15:58:09.542Z"
+      "checkedAt": "2026-11-30T15:48:16.196Z"
     },
     {
       "symbol": "JPM",
@@ -485,41 +485,41 @@
       "result": "PASSED",
       "evidence": {
         "interpretation": "Der Schluessel wird vom Anbieter angenommen.",
-        "latencyMs": 238
+        "latencyMs": 163
       },
-      "checkedAt": "2026-11-23T15:58:09.780Z"
+      "checkedAt": "2026-11-30T15:48:16.359Z"
     },
     {
       "symbol": "JPM",
       "capability": "eod",
       "result": "PASSED",
       "evidence": {
-        "bars": 9291,
+        "bars": 9295,
         "first": "1990-01-02",
-        "last": "2026-11-20",
-        "latencyMs": 238
+        "last": "2026-11-27",
+        "latencyMs": 163
       },
-      "checkedAt": "2026-11-23T15:58:09.780Z"
+      "checkedAt": "2026-11-30T15:48:16.359Z"
     },
     {
       "symbol": "JPM",
       "capability": "historyDepth",
       "result": "PASSED",
       "evidence": {
-        "bars": 9291,
+        "bars": 9295,
         "years": 36.9,
         "requestedFrom": "1990-01-01",
         "interpretation": "Der Anbieter liefert 36.9 Jahre ab 1990-01-02. Angefragt war ab 1990-01-01; frueher beginnt seine Historie fuer diesen Titel nicht."
       },
-      "checkedAt": "2026-11-23T15:58:09.780Z"
+      "checkedAt": "2026-11-30T15:48:16.359Z"
     },
     {
       "symbol": "JPM",
       "capability": "adjustedEod",
       "result": "PASSED",
       "evidence": {
-        "barsWithAdjustedColumns": 9291,
-        "of": 9291,
+        "barsWithAdjustedColumns": 9295,
+        "of": 9295,
         "declaredStatus": "adjusted",
         "inferredStatus": "TOTAL_RETURN",
         "inferredFrom": "dividend",
@@ -527,7 +527,7 @@
         "dividendEvents": 154,
         "interpretation": "Die Antwort traegt die bereinigten Spalten. Welche Stufe sie belegen, sagt inferredStatus - nicht die Anbieterdokumentation."
       },
-      "checkedAt": "2026-11-23T15:58:09.780Z"
+      "checkedAt": "2026-11-30T15:48:16.361Z"
     },
     {
       "symbol": "JPM",
@@ -538,7 +538,7 @@
         "dividends": 154,
         "interpretation": "splitFactor und/oder divCash sind in der Kursreihe belegt."
       },
-      "checkedAt": "2026-11-23T15:58:09.780Z"
+      "checkedAt": "2026-11-30T15:48:16.361Z"
     },
     {
       "symbol": "JPM",
@@ -547,12 +547,12 @@
       "evidence": {
         "hasLast": false,
         "hasTimestamp": true,
-        "lagSeconds": 4,
+        "lagSeconds": 5,
         "sessionPhase": "REGULAR",
         "sessionDependent": false,
         "interpretation": "Kein ausgefuehrter Kurs bei offener Boerse. Das ist ein Befund ueber den Zugang."
       },
-      "checkedAt": "2026-11-23T15:58:09.869Z"
+      "checkedAt": "2026-11-30T15:48:16.446Z"
     },
     {
       "symbol": "JPM",
@@ -565,19 +565,19 @@
         "hasBidAsk": false,
         "interpretation": "Tiingo liefert seinen Referenzkurs (tngoLast) neben dem IEX-Kurs."
       },
-      "checkedAt": "2026-11-23T15:58:09.869Z"
+      "checkedAt": "2026-11-30T15:48:16.446Z"
     },
     {
       "symbol": "JPM",
       "capability": "intraday",
       "result": "PASSED",
       "evidence": {
-        "bars": 89,
+        "bars": 79,
         "interval": "1min",
-        "first": "2026-11-23T14:30:00.000Z",
-        "last": "2026-11-23T15:58:00.000Z"
+        "first": "2026-11-30T14:30:00.000Z",
+        "last": "2026-11-30T15:48:00.000Z"
       },
-      "checkedAt": "2026-11-23T15:58:09.996Z"
+      "checkedAt": "2026-11-30T15:48:16.538Z"
     },
     {
       "symbol": "JPM",
@@ -585,13 +585,13 @@
       "result": "PASSED",
       "evidence": {
         "requested": true,
-        "barsWithExtendedHoursTimestamp": 74,
-        "barsTotal": 163,
-        "barsWithoutExtended": 89,
-        "additionalBarsWithExtendedFlag": 74,
+        "barsWithExtendedHoursTimestamp": 11,
+        "barsTotal": 90,
+        "barsWithoutExtended": 79,
+        "additionalBarsWithExtendedFlag": 11,
         "barsByPhase": {
-          "PRE": 74,
-          "REGULAR": 89
+          "PRE": 11,
+          "REGULAR": 79
         },
         "extendedPhases": [
           "PRE",
@@ -599,7 +599,7 @@
         ],
         "interpretation": "Bars mit Zeitstempeln ausserhalb der regulaeren Sitzung sind belegt."
       },
-      "checkedAt": "2026-11-23T15:58:10.115Z"
+      "checkedAt": "2026-11-30T15:48:16.651Z"
     },
     {
       "symbol": "XOM",
@@ -607,41 +607,41 @@
       "result": "PASSED",
       "evidence": {
         "interpretation": "Der Schluessel wird vom Anbieter angenommen.",
-        "latencyMs": 228
+        "latencyMs": 207
       },
-      "checkedAt": "2026-11-23T15:58:10.344Z"
+      "checkedAt": "2026-11-30T15:48:16.858Z"
     },
     {
       "symbol": "XOM",
       "capability": "eod",
       "result": "PASSED",
       "evidence": {
-        "bars": 9291,
+        "bars": 9295,
         "first": "1990-01-02",
-        "last": "2026-11-20",
-        "latencyMs": 228
+        "last": "2026-11-27",
+        "latencyMs": 207
       },
-      "checkedAt": "2026-11-23T15:58:10.344Z"
+      "checkedAt": "2026-11-30T15:48:16.858Z"
     },
     {
       "symbol": "XOM",
       "capability": "historyDepth",
       "result": "PASSED",
       "evidence": {
-        "bars": 9291,
+        "bars": 9295,
         "years": 36.9,
         "requestedFrom": "1990-01-01",
         "interpretation": "Der Anbieter liefert 36.9 Jahre ab 1990-01-02. Angefragt war ab 1990-01-01; frueher beginnt seine Historie fuer diesen Titel nicht."
       },
-      "checkedAt": "2026-11-23T15:58:10.344Z"
+      "checkedAt": "2026-11-30T15:48:16.858Z"
     },
     {
       "symbol": "XOM",
       "capability": "adjustedEod",
       "result": "PASSED",
       "evidence": {
-        "barsWithAdjustedColumns": 9291,
-        "of": 9291,
+        "barsWithAdjustedColumns": 9295,
+        "of": 9295,
         "declaredStatus": "adjusted",
         "inferredStatus": "TOTAL_RETURN",
         "inferredFrom": "dividend",
@@ -649,7 +649,7 @@
         "dividendEvents": 149,
         "interpretation": "Die Antwort traegt die bereinigten Spalten. Welche Stufe sie belegen, sagt inferredStatus - nicht die Anbieterdokumentation."
       },
-      "checkedAt": "2026-11-23T15:58:10.344Z"
+      "checkedAt": "2026-11-30T15:48:16.863Z"
     },
     {
       "symbol": "XOM",
@@ -660,7 +660,7 @@
         "dividends": 149,
         "interpretation": "splitFactor und/oder divCash sind in der Kursreihe belegt."
       },
-      "checkedAt": "2026-11-23T15:58:10.344Z"
+      "checkedAt": "2026-11-30T15:48:16.863Z"
     },
     {
       "symbol": "XOM",
@@ -669,12 +669,12 @@
       "evidence": {
         "hasLast": false,
         "hasTimestamp": true,
-        "lagSeconds": 4,
+        "lagSeconds": 0,
         "sessionPhase": "REGULAR",
         "sessionDependent": false,
         "interpretation": "Kein ausgefuehrter Kurs bei offener Boerse. Das ist ein Befund ueber den Zugang."
       },
-      "checkedAt": "2026-11-23T15:58:10.435Z"
+      "checkedAt": "2026-11-30T15:48:16.941Z"
     },
     {
       "symbol": "XOM",
@@ -687,19 +687,19 @@
         "hasBidAsk": false,
         "interpretation": "Tiingo liefert seinen Referenzkurs (tngoLast) neben dem IEX-Kurs."
       },
-      "checkedAt": "2026-11-23T15:58:10.435Z"
+      "checkedAt": "2026-11-30T15:48:16.941Z"
     },
     {
       "symbol": "XOM",
       "capability": "intraday",
       "result": "PASSED",
       "evidence": {
-        "bars": 89,
+        "bars": 79,
         "interval": "1min",
-        "first": "2026-11-23T14:30:00.000Z",
-        "last": "2026-11-23T15:58:00.000Z"
+        "first": "2026-11-30T14:30:00.000Z",
+        "last": "2026-11-30T15:48:00.000Z"
       },
-      "checkedAt": "2026-11-23T15:58:10.534Z"
+      "checkedAt": "2026-11-30T15:48:17.063Z"
     },
     {
       "symbol": "XOM",
@@ -708,11 +708,11 @@
       "evidence": {
         "requested": true,
         "barsWithExtendedHoursTimestamp": 0,
-        "barsTotal": 89,
-        "barsWithoutExtended": 89,
+        "barsTotal": 79,
+        "barsWithoutExtended": 79,
         "additionalBarsWithExtendedFlag": 0,
         "barsByPhase": {
-          "REGULAR": 89
+          "REGULAR": 79
         },
         "extendedPhases": [
           "PRE",
@@ -720,7 +720,7 @@
         ],
         "interpretation": "Keine zusaetzliche Bar und keine ausserhalb der regulaeren Sitzung. Das kann am Zeitfenster des Laufs liegen und ist deshalb ABSENT, nicht FAILED."
       },
-      "checkedAt": "2026-11-23T15:58:10.640Z"
+      "checkedAt": "2026-11-30T15:48:17.157Z"
     }
   ]
 }
