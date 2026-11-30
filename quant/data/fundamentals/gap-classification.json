@@ -6,23 +6,17 @@
     "youngListingYears": 2
   },
   "denominator": {
-    "PRODUCT_TITLES": 5998
+    "PRODUCT_TITLES": 5795
   },
-  "TITLES_WITH_SUFFICIENT_FUNDAMENTALS": 4920,
-  "TITLES_WITH_GAP": 1078,
+  "TITLES_WITH_SUFFICIENT_FUNDAMENTALS": 4869,
+  "TITLES_WITH_GAP": 926,
   "byCause": [
     {
       "cause": "VERY_YOUNG_LISTING",
-      "count": 477,
-      "percent": 7.9527,
+      "count": 412,
+      "percent": 7.1096,
       "recoverability": "RESOLVES_WITH_TIME",
       "examples": [
-        {
-          "symbol": "AACB",
-          "cik": null,
-          "form": null,
-          "securityType": "COMMON_STOCK"
-        },
         {
           "symbol": "AACO",
           "cik": "0002099906",
@@ -42,17 +36,23 @@
           "securityType": "COMMON_STOCK"
         },
         {
-          "symbol": "AAPGV",
-          "cik": null,
-          "form": null,
-          "securityType": "ADR"
+          "symbol": "AARD",
+          "cik": "0001774857",
+          "form": "10-Q",
+          "securityType": "COMMON_STOCK"
+        },
+        {
+          "symbol": "AAUC",
+          "cik": "0001993344",
+          "form": "40-F",
+          "securityType": "COMMON_STOCK"
         }
       ]
     },
     {
       "cause": "SPECIAL_SECURITY_STRUCTURE",
-      "count": 308,
-      "percent": 5.135,
+      "count": 301,
+      "percent": 5.1941,
       "recoverability": "BY_DESIGN",
       "examples": [
         {
@@ -89,8 +89,8 @@
     },
     {
       "cause": "SEC_DATA_PRESENT_BUT_NOT_NORMALIZED",
-      "count": 107,
-      "percent": 1.7839,
+      "count": 106,
+      "percent": 1.8292,
       "recoverability": "SEC_RECOVERABLE",
       "examples": [
         {
@@ -126,47 +126,9 @@
       ]
     },
     {
-      "cause": "NO_CIK",
-      "count": 101,
-      "percent": 1.6839,
-      "recoverability": "REQUIRES_REVIEW",
-      "examples": [
-        {
-          "symbol": "ACHL",
-          "cik": null,
-          "form": null,
-          "securityType": "COMMON_STOCK"
-        },
-        {
-          "symbol": "ACTS",
-          "cik": null,
-          "form": null,
-          "securityType": "ADR"
-        },
-        {
-          "symbol": "ADEX",
-          "cik": null,
-          "form": null,
-          "securityType": "COMMON_STOCK"
-        },
-        {
-          "symbol": "AILE",
-          "cik": null,
-          "form": null,
-          "securityType": "COMMON_STOCK"
-        },
-        {
-          "symbol": "ARBKL",
-          "cik": null,
-          "form": null,
-          "securityType": "COMMON_STOCK"
-        }
-      ]
-    },
-    {
       "cause": "INSUFFICIENT_HISTORY",
       "count": 54,
-      "percent": 0.9003,
+      "percent": 0.9318,
       "recoverability": "EXTERNAL_PROVIDER_CANDIDATE",
       "examples": [
         {
@@ -204,7 +166,7 @@
     {
       "cause": "FOREIGN_ISSUER",
       "count": 27,
-      "percent": 0.4502,
+      "percent": 0.4659,
       "recoverability": "SEC_RECOVERABLE",
       "examples": [
         {
@@ -240,9 +202,47 @@
       ]
     },
     {
+      "cause": "NO_CIK",
+      "count": 23,
+      "percent": 0.3969,
+      "recoverability": "REQUIRES_REVIEW",
+      "examples": [
+        {
+          "symbol": "ACTS",
+          "cik": null,
+          "form": null,
+          "securityType": "ADR"
+        },
+        {
+          "symbol": "CELGR",
+          "cik": null,
+          "form": null,
+          "securityType": "COMMON_STOCK"
+        },
+        {
+          "symbol": "CPN",
+          "cik": null,
+          "form": null,
+          "securityType": "COMMON_STOCK"
+        },
+        {
+          "symbol": "DCOMP",
+          "cik": null,
+          "form": null,
+          "securityType": "COMMON_STOCK"
+        },
+        {
+          "symbol": "DINE",
+          "cik": null,
+          "form": null,
+          "securityType": "COMMON_STOCK"
+        }
+      ]
+    },
+    {
       "cause": "NO_SEC_COMPANY_FACTS",
-      "count": 4,
-      "percent": 0.0667,
+      "count": 3,
+      "percent": 0.0518,
       "recoverability": "SEC_RECOVERABLE",
       "examples": [
         {
@@ -262,12 +262,6 @@
           "cik": "0002020228",
           "form": null,
           "securityType": "COMMON_STOCK"
-        },
-        {
-          "symbol": "ROSS",
-          "cik": "0001841610",
-          "form": null,
-          "securityType": "COMMON_STOCK"
         }
       ]
     }
@@ -275,9 +269,9 @@
   "byRecoverability": {
     "SEC_RECOVERABLE": 2,
     "EXTERNAL_PROVIDER_CANDIDATE": 93,
-    "RESOLVES_WITH_TIME": 516,
-    "BY_DESIGN": 362,
-    "REQUIRES_REVIEW": 105
+    "RESOLVES_WITH_TIME": 451,
+    "BY_DESIGN": 354,
+    "REQUIRES_REVIEW": 26
   },
   "mainGroups": {
     "note": "\u00a77 verlangt zwei Hauptgruppen. Das sind diese beiden - und nur sie tragen die Anbieterfrage.",
@@ -292,13 +286,13 @@
   },
   "providerDecision": "OFFEN. Die Trennung oben ist die Entscheidungsgrundlage und nicht die Entscheidung (\u00a715). Solange die groesste Gruppe SEC_RECOVERABLE heisst, waere ein zugekaufter Anbieter Geld fuer Daten, die bereits bei der SEC liegen und nur nicht gemappt sind.",
   "byRecoverabilityCoarse": {
-    "SEC_RECOVERABLE": 138,
+    "SEC_RECOVERABLE": 136,
     "EXTERNAL_PROVIDER_CANDIDATE": 54,
-    "RESOLVES_WITH_TIME": 477,
-    "BY_DESIGN": 308,
-    "REQUIRES_REVIEW": 101
+    "RESOLVES_WITH_TIME": 412,
+    "BY_DESIGN": 301,
+    "REQUIRES_REVIEW": 23
   },
-  "regroupedByFineClassification": 136,
+  "regroupedByFineClassification": 134,
   "versions": {
     "normalization_schema": "1.0.0",
     "normalization_logic": "1.15.0",
@@ -313,30 +307,26 @@
   "priorities": {
     "note": "Die Gruppen ueberschneiden sich bewusst; jede beantwortet eine eigene Frage. Ihre Summe ist deshalb KEINE Titelzahl.",
     "denominator": {
-      "PRODUCT_TITLES": 5998
+      "PRODUCT_TITLES": 5795
     },
     "groups": [
       {
         "priority": "PRIORITY_1_TECHNICAL_WITHOUT_ANY_FUNDAMENTALS",
         "description": "Technisch gedeckt, aber keinerlei Fundamentaldaten",
-        "COUNT": 378,
-        "PERCENT": 6.3021,
+        "COUNT": 316,
+        "PERCENT": 5.453,
         "TOP_CAUSES": [
           {
             "cause": "SPECIAL_SECURITY_STRUCTURE",
-            "count": 300
+            "count": 297
           },
           {
             "cause": "NO_CIK",
-            "count": 69
-          },
-          {
-            "cause": "VERY_YOUNG_LISTING",
-            "count": 7
+            "count": 18
           },
           {
             "cause": "NO_SEC_COMPANY_FACTS",
-            "count": 2
+            "count": 1
           }
         ],
         "SEC_RECOVERABLE_COUNT": 0,
@@ -345,16 +335,16 @@
       {
         "priority": "PRIORITY_2_FUNDAMENTALS_WITHOUT_CORE_METRICS",
         "description": "Fundamentaldaten vorhanden, aber zentrale Kennzahlen fehlen",
-        "COUNT": 1047,
-        "PERCENT": 17.4558,
+        "COUNT": 1040,
+        "PERCENT": 17.9465,
         "TOP_CAUSES": [
           {
             "cause": "VERY_YOUNG_LISTING",
-            "count": 344
+            "count": 340
           },
           {
             "cause": "SEC_DATA_PRESENT_BUT_NOT_NORMALIZED",
-            "count": 107
+            "count": 106
           },
           {
             "cause": "INSUFFICIENT_HISTORY",
@@ -375,12 +365,12 @@
       {
         "priority": "PRIORITY_3_HISTORY_TOO_SHORT",
         "description": "Fundamentaldaten vorhanden, Historie zu kurz",
-        "COUNT": 463,
-        "PERCENT": 7.7192,
+        "COUNT": 457,
+        "PERCENT": 7.8861,
         "TOP_CAUSES": [
           {
             "cause": "VERY_YOUNG_LISTING",
-            "count": 409
+            "count": 403
           },
           {
             "cause": "INSUFFICIENT_HISTORY",
@@ -393,12 +383,12 @@
       {
         "priority": "PRIORITY_4_PIT_INSUFFICIENT",
         "description": "Nicht zeitpunktgenau abfragbar",
-        "COUNT": 136,
-        "PERCENT": 2.2674,
+        "COUNT": 135,
+        "PERCENT": 2.3296,
         "TOP_CAUSES": [
           {
             "cause": "SEC_DATA_PRESENT_BUT_NOT_NORMALIZED",
-            "count": 107
+            "count": 106
           },
           {
             "cause": "FOREIGN_ISSUER",
@@ -415,28 +405,28 @@
       {
         "priority": "PRIORITY_5_EDGE_CASES",
         "description": "Spezial- und Randfaelle",
-        "COUNT": 804,
-        "PERCENT": 13.4045,
+        "COUNT": 721,
+        "PERCENT": 12.4418,
         "TOP_CAUSES": [
           {
             "cause": "SPECIAL_SECURITY_STRUCTURE",
-            "count": 308
+            "count": 301
           },
           {
             "cause": "VERY_YOUNG_LISTING",
-            "count": 175
-          },
-          {
-            "cause": "NO_CIK",
-            "count": 63
+            "count": 156
           },
           {
             "cause": "SEC_DATA_PRESENT_BUT_NOT_NORMALIZED",
-            "count": 40
+            "count": 39
           },
           {
             "cause": "INSUFFICIENT_HISTORY",
             "count": 21
+          },
+          {
+            "cause": "NO_CIK",
+            "count": 17
           }
         ],
         "SEC_RECOVERABLE_COUNT": 0,
@@ -444,5 +434,5 @@
       }
     ]
   },
-  "generatedAtUtc": "2026-11-30T11:57:02+00:00"
+  "generatedAtUtc": "2026-11-30T21:18:07+00:00"
 }
