@@ -54,11 +54,11 @@ export function createFcm({secret, fetchImpl = fetch, now = Date.now}) {
 }
 const TYPES = {PRICE_EVENT:['NEW_52W_HIGH','VOLUME_SPIKE'], PRICE_MOVE:['DAILY_UP_5','DAILY_DOWN_5'], EARNINGS:['QUARTERLY_REPORT','ANNUAL_REPORT'], FUND_13F:['NEW_POSITION'], ELLIOTT_CHANGE:['READING_CHANGED','WAVE_CONFIRMED'], SUPERTRADER_SIGNAL:['VALID_SIGNAL','VALID_SIGNAL_ENDED','STATE_CHANGED'],
   QUANT_CHANGE:['FACTOR_BAND_UP','FACTOR_BAND_DOWN','DATA_QUALITY_CHANGED']};
-export function deliverableEvents(doc, now) {
+export function deliverableEvents(doc, now, windowMs = 86400000) {
   if (doc?.ruleVersion !== 'watchlist-events-1.5.0' || !Array.isArray(doc.events) || doc.events.length>5000) return [];
   return doc.events.filter(e => /^ev_[a-f0-9]{16}$/.test(e.eventId) && /^vu_[a-f0-9]{6,32}$/.test(e.instrumentId) &&
     e.source?.ruleVersion === doc.ruleVersion && TYPES[e.type]?.includes(e.subtype) &&
-    Date.parse(e.occurredAt)<=now && Date.parse(e.occurredAt)>now-86400000 && (!e.expiresAt || Date.parse(e.expiresAt)>now));
+    Date.parse(e.occurredAt)<=now && Date.parse(e.occurredAt)>now-windowMs && (!e.expiresAt || Date.parse(e.expiresAt)>now));
 }
 // Stufen-Meldungen der Supertrader-Methoden aus dem veroeffentlichten Kandidatenstand (fester Ort, nur lesen).
 // occurredAt = erster Blick des Workers auf diesen Stand (supertrader_stage_seen): dasselbe 24-Stunden-Fenster wie

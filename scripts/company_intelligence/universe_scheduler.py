@@ -128,7 +128,7 @@ def source_queue(sources, companies, now, blocked_issuers=()):
     drain_pattern=(['NEWS_4H']*8+['EVENTS_8H']*3+['LOW_CHANGE_NEWS_24H']*4+
                    ['LOW_CHANGE_EVENTS_24H']*2+['LOW_CHANGE_NEWS_72H']*5+['LOW_CHANGE_MATERIALS_72H']*4+
                    ['LOW_CHANGE_NEWS_5D']*6+['DORMANT_NEWS_5D']*4+['LOW_CHANGE_MATERIALS_5D']*4+
-                   ['MATERIALS_24H'])
+                   ['MATERIALS_24H']*4)  # 29.11.2026 (Owner): 4 statt 1 Platz, die Spur wurde nur alle ~21 Tage besucht und hielt den Rueckstand
     pattern=drain_pattern if backlog_mode else steady_pattern
     queued=[];positions=defaultdict(int)
     while any(positions[k]<len(v) for k,v in buckets.items()):

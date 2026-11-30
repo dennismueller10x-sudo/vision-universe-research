@@ -21,6 +21,19 @@ export function productionBaseline({eventName,eventPath,pinnedSha,cwd=process.cw
  if(!sha(baseline))throw Error('EXACT_PRODUCTION_BASE_SHA_REQUIRED');
  return {baseline,baselineBasis,eventBaseSha:event?.pull_request?.base?.sha||event?.before||null};
 }
+/* Vertragstests statt Pfad-Gates (Plan Neustart §3; core/registry/product-contracts.json#replacesGate; Owner 30.11.2026):
+   Eine Aenderung an geschuetzten Eingaben ist fuer sich kein Fehler. Seit #2498 startet der Lauf auch bei Aenderungen an
+   discover/*, index.html oder quant/app/page-stock.js - dort ist jede Aenderung zugleich eine geschuetzte Eingabe, der Lauf
+   konnte fuer solche PRs also nie gruen werden. Unveraendert streng bleibt, was die Regel schuetzen soll: ein roter Test darf
+   nur dann als vorbestehend eingestuft werden, wenn die geschuetzten Eingaben identisch sind (classify-production-regressions.mjs
+   prueft das mit `changed`), und im Freigabemodus (validate/publish) ist jede Abweichung weiter ein Fehler. */
+export function protectedInputState(baseline,{releaseMode=false,cwd=process.cwd()}={}){
+ try{return {changed:false,diff:identicalProtectedInputs(baseline,cwd)};}
+ catch(error){
+  if(releaseMode||error.message!=='PRE_EXISTING_CLASSIFICATION_REQUIRES_IDENTICAL_PROTECTED_INPUTS')throw error;
+  return {changed:true,diff:null};
+ }
+}
 export function identicalProtectedInputs(baseline,cwd=process.cwd()){
  if(!sha(baseline))throw Error('EXACT_PRODUCTION_BASE_SHA_REQUIRED');
  const diff=git(['diff','--name-only',baseline,'HEAD','--',...protectedPaths],cwd);

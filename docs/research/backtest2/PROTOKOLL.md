@@ -662,6 +662,23 @@ Eingefroren in `docs/research/backtest2/mom2-protocol.json`; der Final-Lauf schr
 - **Erwartung:** Die Teststärke liegt bei etwa 10 bis 20 %. Ein „nicht nachgewiesen“ ist das wahrscheinlichste Ergebnis und kein
   Beleg gegen die Faktoren.
 
+**Ergebnis §4r (Final-Lauf 46285687646, 29.11.2026, Forschung, nicht zertifiziert): keine Zelle nachgewiesen.**
+
+- Holdout verbraucht, Beleg: `holdout-receipts/mom2-46285687646.json`.
+- SPY-Taktung: Monatsende der Wochenreihe; die Tagesreihe lag nicht im Arbeitsverzeichnis.
+- Gegen SPY nach 15 bp plus Spread, monatlich, 2010 bis 09/2026:
+  - **T1 Residual-Momentum:** −0,02 %, p 0,53. Holdout +0,04 %. Unter Stresskosten und bei Endwertquote 0,5/0,3 negativ.
+  - **T2 Conservative:** −0,25 %, p 0,93. Holdout −0,42 %.
+  - **T3 FIP:** −0,02 %, p 0,57. Holdout −0,06 %.
+  - Holm-p für alle drei: 1. DSR für alle drei: ≈ 0.
+  - Gegen den gleich gewichteten zulässigen Markt: T1 und T3 je +0,12 % (p 0,17 und 0,18), T2 −0,11 %.
+- Kontrollen ohne Urteil:
+  - Momentum 12-1: +0,12 %, p 0,30.
+  - Fassung B: +0,17 %, p 0,18, Holdout −0,08 %. Gegen den gleich gewichteten Markt +0,22 % (p 0,04).
+- Lesart: Die Verfeinerungen von Momentum bringen auf diesem Universum nach Kosten nichts über einfaches Momentum hinaus.
+  Keine der bisher geprüften Regeln schlägt SPY gesichert. Der Vorwärtstest von Fassung B (§4e) bleibt der einzige offene Weg.
+  Es wird keine Zelle als Hinweis registriert.
+
 ## 5. Ausführung und Veröffentlichung
 
 - Umsetzung: `scripts/research/backtest2/` (Markt, Signale, Depotführung, Suche, Lauf mit Workern). Workflow `research.yml`, Teil

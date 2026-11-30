@@ -253,7 +253,9 @@
       var st = masterIdx.byId[s.securityId];
       var t = Staleness.tailRun(s.points);
       if (!t) return;
-      var key = t.run >= 30 ? "30+" : String(t.run);
+      /* Klasse "30+" = toter Titel (Staleness.dormancy, FROZEN_CLOSE): eine Schwelle, eine Stelle. */
+      var dead = Staleness.DEFAULTS.dormantMinRun;
+      var key = t.run >= dead ? dead + "+" : String(t.run);
       hist[key] = (hist[key] || 0) + 1;
       if (!st) { noMaster++; return; }
       if (!st.active) { inactive++; return; }

@@ -107,6 +107,35 @@ class SchedulerTests(unittest.TestCase):
         rows,report=source_queue(values,{values[0]['companyId']:{}},'2026-10-10T12:00:00Z')
         self.assertEqual(report['mode'],'STEADY_STATE')
 
+    def test_drain_pattern_gives_materials_four_places_and_steady_pattern_stays_one(self):
+        # Owner 29.11.2026: Spur MATERIALS_24H im Abbau-Modus 4 statt 1 Platz (die Spur wurde nur alle ~21 Tage besucht).
+        values=[source(i) for i in range(400)]
+        for i,s in enumerate(values):
+            s['lastSuccess']='2026-09-01T08:00:00Z'  # alle ueber 7 Tage ueberfaellig: BACKLOG_DRAIN
+            if i>=250:s.update(type='IR_MATERIALS')
+            elif i>=150:s.update(type='IR_EVENTS')
+        rows,report=source_queue(values,{values[0]['companyId']:{}},NOW)
+        self.assertEqual(report['mode'],'BACKLOG_DRAIN')
+        pattern=report['fairQueuePattern']
+        self.assertEqual(pattern.count('MATERIALS_24H'),4)
+        self.assertEqual(pattern.count('NEWS_4H'),8)
+        self.assertEqual(pattern.count('EVENTS_8H'),3)
+        self.assertEqual(len(pattern),44)  # 41 + 3 zusaetzliche Plaetze, sonst unveraendert
+        # nur die drei grossen Spuren sind gefuellt: die ersten 150 Eintraege tragen etwa 8 : 3 : 4
+        first=[s['type'] for s in rows[:150]]
+        self.assertEqual(first.count('IR_MATERIALS'),40)  # 4 von 15 Plaetzen je Durchgang, 10 Durchgaenge
+        self.assertEqual(first.count('IR_FEED'),80)
+        self.assertEqual(first.count('IR_EVENTS'),30)
+        self.assertEqual(len(rows),400)
+        # Reihenfolge je Spur bleibt: aelteste faellige zuerst (kein Quelleneintrag doppelt oder verloren)
+        self.assertEqual(sorted(s['sourceId'] for s in rows),sorted(s['sourceId'] for s in values))
+        # Standardmuster unveraendert: 1 Platz, Schwelle 100 unveraendert
+        for s in values:s['lastSuccess']='2026-10-10T08:00:00Z'
+        rows,report=source_queue(values,{values[0]['companyId']:{}},'2026-10-10T12:00:00Z')
+        self.assertEqual(report['mode'],'STEADY_STATE')
+        self.assertEqual(report['fairQueuePattern'].count('MATERIALS_24H'),1)
+        self.assertEqual(len(report['fairQueuePattern']),30)  # Standardmuster unveraendert
+
     def test_shared_endpoint_cannot_guess_issuer_ownership(self):
         a=source(1);b=source(1,'iss_cik_0000000002');b['sourceId']='other'
         rows,r=source_queue([a,b],{a['companyId']:{},b['companyId']:{}},NOW);self.assertEqual(rows,[]);self.assertEqual(r['excluded']['ENDPOINT_MULTI_OWNER_CONFLICT'],2)

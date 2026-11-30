@@ -360,6 +360,15 @@ class BelegteAbgaengeTests(unittest.TestCase):
         self.assertEqual(a["explainedDelta"]["class"], "APPROVED_UNIVERSE_EXIT")
         self.assertEqual(a["explainedDelta"]["members"], ["ref_I", "ref_J"])
 
+    def test_ruhende_notierung_ist_ein_belegter_abgang(self):
+        # Owner 29.11.2026: toter Titel / Pfennigwert (DORMANT_LISTING:*, scripts/market/apply-dormant-listings.mjs)
+        import tempfile
+        with tempfile.TemporaryDirectory() as d:
+            ab = self.stand(d, self.GEMESSEN[:8], {"ref_I": ("EXCLUDED", "DORMANT_LISTING:FROZEN_CLOSE"), "ref_J": ("EXCLUDED", "DORMANT_LISTING:PENNY_PRICE")})
+            a = rec._accepted_state(self.MARKT, 7, 6, 8, abgaenge=ab)
+        self.assertTrue(a["reconciled"], a.get("explainedDelta"))
+        self.assertEqual(a["explainedDelta"]["class"], "APPROVED_UNIVERSE_EXIT")
+
     def test_abgang_ohne_beleg_und_falsche_abweichung_bleiben_rot(self):
         import tempfile
         faelle = [

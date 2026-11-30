@@ -3,7 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {resolve} from 'node:path';
-import {isAuditTakt,buildBlocked,validBlocked,BLOCKED_MAX_AGE_HOURS,AUDIT_HOUR_UTC} from '../blocked-audit.mjs';
+import {isAuditTakt,buildBlocked,validBlocked,pickCoverage,COVERAGE_KEYS,BLOCKED_MAX_AGE_HOURS,AUDIT_HOUR_UTC} from '../blocked-audit.mjs';
 import {applyBlocked,pickBlocked,applyBacklog} from '../backlog-slo.mjs';
 import {buildAggregate} from '../refresh-slo-aggregate.mjs';
 
@@ -113,4 +113,18 @@ test('BA-7 Workflow-Vertrag: eigener Schritt nach dem Refresh, nie rot, 5 min, n
  // Der Refresh-Schritt selbst hat weiter --source-audit nur in der Verifikation (release-health.test.mjs) und keine Zeitplan-Weiche
  assert.match(w,/UNIVERSE" = true \] && \[ "\$VERIFICATION" = true \]; then options\+=\(--universe --source-audit\)/);
  const refreshStep=w.slice(main-900,main+200);assert.doesNotMatch(refreshStep,/registry-only|blocked-audit/);
+});
+
+test('BA-8 Abdeckung der blockierten Emittenten: nur die Zahlen aus dem Audit gelangen in die Datei, sonst nichts',()=>{
+ const cov={issuersWithAllowedSources:5000,issuersWithBlockedSource:700,blockedIssuersWithOtherCurrentSource:400,blockedIssuersAllSourcesBlocked:250,blockedIssuersWithoutCurrentSource:300,
+  withoutCurrentSourceWithCik:290,withoutCurrentSourceCoveredBySecLane:250,withoutAnyCurrentCoverage:50,basis:'CURRENT_SOURCE=NOT_BLOCKED_AND_SUCCESS_WITHIN_7D;SEC_LANE=LAST_ATTEMPT_WITHIN_7D',sourceUrls:['https://x.example'],companyId:'iss_1'};
+ const audit={blockedByOperator:{sources:640,activeApprovedSources:5357,basis:'X'},issuerCoverage:cov};
+ const v=buildBlocked(audit,new Date('2026-11-30T03:20:00Z'));
+ assert.deepEqual(Object.keys(v.issuerCoverage),[...COVERAGE_KEYS,'basis']);
+ assert.equal(v.issuerCoverage.withoutAnyCurrentCoverage,50);
+ assert.ok(!/https?:|iss_|sourceUrls|companyId/.test(JSON.stringify(v)),'keine Quellen- oder Emittentenbezuege');
+ assert.equal(validBlocked(v,Date.parse('2026-11-30T05:00:00Z')),true);
+ // ohne oder mit unvollstaendiger Abdeckung bleibt die Datei wie vorher
+ assert.equal(buildBlocked({blockedByOperator:audit.blockedByOperator},new Date('2026-11-30T03:20:00Z')).issuerCoverage,undefined);
+ assert.equal(pickCoverage({...cov,withoutAnyCurrentCoverage:null}),null);assert.equal(pickCoverage(null),null);
 });

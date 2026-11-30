@@ -13,13 +13,13 @@ export function createMailer({apiKey, apiBase = 'https://api.brevo.com', sender,
   const configured = Boolean(apiKey && sender);
   return {
     configured,
-    async send({to, subject, text, html, replyTo}) {
+    async send({to, subject, text, html, replyTo, headers, tag}) {
       if (!configured) return 'not_configured';
       try {
         const res = await fetchImpl(`${apiBase}/v3/smtp/email`, {method: 'POST',
           headers: {'api-key': apiKey, Accept: 'application/json', 'Content-Type': 'application/json', 'User-Agent': 'VisionUniverse-Account/1.0'},
           body: JSON.stringify({sender: {email: sender, name: senderName}, to: [{email: to}], ...(replyTo ? {replyTo: {email: replyTo}} : {}), subject, textContent: text, htmlContent: html,
-            tags: ['vu-account']})});
+            ...(headers ? {headers} : {}), tags: [tag || 'vu-account']})});
         return res.ok ? 'sent' : 'failed';
       } catch { return 'failed'; }
     },
@@ -151,4 +151,90 @@ export function contactMessage({name, email, message, receivedAt}) {
 <pre style="white-space:pre-wrap;font-family:system-ui,sans-serif">${esc(clean(message))}</pre>
 <p style="color:#555">Antworten: einfach auf diese E-Mail antworten. Zusage auf der Seite: in der Regel innerhalb von 1–2 Werktagen.</p></body></html>`;
   return {subject, text, html};
+}
+
+// ---------------------------------------------------------------------------------------------------------------
+// Sammelmail der Watchlist-Alarme (src/alerts.mjs): eine Mail je Konto und Tag mit allen Ereignissen der eigenen
+// Watchlist. Transaktionale Benachrichtigung auf ausdruecklichen Wunsch des Kontos (Zustellweg E-Mail je Alarm-Art),
+// kein Newsletter und keine Werbung (docs/accounts/BREVO.md Abschnitt C). Jede Mail traegt Stichtag, Link zur Aktie,
+// den Pflicht-Hinweis und den Abmeldelink. Texte beschreiben, was eine Regel festgestellt hat (docs/legal/WORTWAHL.md).
+// ---------------------------------------------------------------------------------------------------------------
+// Wortgleich mit assets/legal-notices.json (notices.footer.text); workers/vu-account/tests/alerts.test.mjs vergleicht beide.
+export const ALERT_LEGAL_NOTICE = 'Vision Universe ist eine Software zur Analyse von Aktien. Die Ergebnisse entstehen automatisch nach beschriebenen Regeln und sind für alle gleich. Keine Anlageberatung, keine Anlageempfehlung, keine Kauf- oder Verkaufsempfehlung. Aktien können bis zum Totalverlust fallen. Frühere und simulierte Ergebnisse sind kein verlässlicher Hinweis auf die Zukunft.';
+export const ALERT_MAIL_LINES = 60;
+const SITE = 'https://research.visionuniverse.de';
+const RESEARCH_LABEL = 'Forschung, nicht zertifiziert';
+const deDate = iso => (/^\d{4}-\d{2}-\d{2}/.test(String(iso || '')) ? `${iso.slice(8, 10)}.${iso.slice(5, 7)}.${iso.slice(0, 4)}` : '–');
+const deNumber = n => new Intl.NumberFormat('de-DE', {minimumFractionDigits: 2, maximumFractionDigits: 4}).format(Number(n));
+const percent = n => `${n > 0 ? '+' : ''}${new Intl.NumberFormat('de-DE', {minimumFractionDigits: 1, maximumFractionDigits: 1}).format(n * 100)} %`;
+export const stockUrl = ticker => `${SITE}/aktie/#/${encodeURIComponent(ticker)}`;
+
+// Ein Satz je Ereignis. Unbekannte Unterarten ergeben keinen Satz (und damit keine Zeile).
+export function alertEventText(e) {
+  const ev = e.evidence || {};
+  const research = ev.released === true ? '' : ' · ' + RESEARCH_LABEL;
+  switch (`${e.type}/${e.subtype}`) {
+    case 'PRICE_MOVE/DAILY_UP_5': case 'PRICE_MOVE/DAILY_DOWN_5':
+      return 'Tagesbewegung von mindestens 5 %' + (typeof ev.change === 'number' && Number.isFinite(ev.change) ? ` (${percent(ev.change)} gegenüber dem Vortag)` : '');
+    case 'PRICE_EVENT/NEW_52W_HIGH': return 'Neues 52-Wochen-Hoch';
+    case 'PRICE_EVENT/VOLUME_SPIKE': return 'Volumen mindestens doppelt so hoch wie üblich';
+    case 'EARNINGS/QUARTERLY_REPORT': return 'Neuer Quartalsbericht bei der SEC eingereicht';
+    case 'EARNINGS/ANNUAL_REPORT': return 'Neuer Jahresbericht bei der SEC eingereicht';
+    case 'FUND_13F/NEW_POSITION': return 'Ein großer Fonds meldet eine neue Position (13F)';
+    case 'ELLIOTT_CHANGE/READING_CHANGED': return 'Elliott-Lesart hat gewechselt (experimentelles Strukturmodell)';
+    case 'ELLIOTT_CHANGE/WAVE_CONFIRMED': return 'Elliott: laufende Welle bestätigt (experimentelles Strukturmodell)';
+    case 'SUPERTRADER_SIGNAL/VALID_SIGNAL': return 'Erfüllt die Regel einer Methode' + research;
+    case 'SUPERTRADER_SIGNAL/VALID_SIGNAL_ENDED': return 'Erfüllt die Regel einer Methode nicht mehr' + research;
+    case 'SUPERTRADER_SIGNAL/STATE_CHANGED': return 'Zustand bei einer Methode hat gewechselt' + research;
+    case 'QUANT_CHANGE/FACTOR_BAND_UP': case 'QUANT_CHANGE/FACTOR_BAND_DOWN': return 'Eine Quant-Eigenschaft hat sich um mindestens zwei Stufen verändert';
+    case 'QUANT_CHANGE/DATA_QUALITY_CHANGED': return 'Datenqualität in Quant hat gewechselt';
+    default: return null;
+  }
+}
+export function alertThresholdText(t) {
+  const cur = /^[A-Z]{3}$/.test(String(t.currency || '')) ? ' ' + t.currency : '';
+  return `Tagesschluss ${deNumber(t.close)}${cur} liegt ${t.direction === 'below' ? 'unter' : 'über'} deiner Schwelle ${deNumber(t.threshold)}${cur}`;
+}
+
+// events: validierte Ereignisse (ticker, type, subtype, asOf, evidence); thresholds: ausgeloeste Kursschwellen
+// ({ticker, direction, threshold, currency, close, date}); day: Versandtag (JJJJ-MM-TT); unsubscribeUrl: signierter Link.
+// -> {subject, text, html, lines} oder null, wenn nichts Zeigbares uebrig bleibt.
+export function alertDigest({events = [], thresholds = [], day, unsubscribeUrl}) {
+  const TICKER = /^[A-Z0-9.\-]{1,24}$/;
+  const rows = [];
+  for (const t of thresholds) {
+    if (TICKER.test(String(t.ticker || '')) && Number(t.close) > 0 && Number(t.threshold) > 0)
+      rows.push({ticker: t.ticker, text: alertThresholdText(t), asOf: String(t.date || '')});
+  }
+  for (const e of events) {
+    const text = TICKER.test(String(e.ticker || '')) ? alertEventText(e) : null;
+    if (text) rows.push({ticker: e.ticker, text, asOf: String(e.asOf || '')});
+  }
+  if (!rows.length || !/^https:\/\//.test(String(unsubscribeUrl || ''))) return null;
+  rows.sort((a, b) => (a.ticker < b.ticker ? -1 : a.ticker > b.ticker ? 1 : 0));
+  const shown = rows.slice(0, ALERT_MAIL_LINES), more = rows.length - shown.length;
+  const groups = new Map();
+  for (const r of shown) groups.set(r.ticker, [...(groups.get(r.ticker) || []), r]);
+  const settingsUrl = `${SITE}/konto/einstellungen/#alarme`, watchlistUrl = `${SITE}/konto/watchlist/`;
+  const subject = `Watchlist: ${rows.length} ${rows.length === 1 ? 'Ereignis' : 'Ereignisse'} · ${deDate(day)}`;
+  const intro = `das ist deine Sammelmail vom ${deDate(day)} mit den Ereignissen zu Titeln deiner Watchlist. Jede Zeile beschreibt, was eine Regel festgestellt hat, mit dem Stichtag der Daten.`;
+  const why = 'Du bekommst diese E-Mail, weil du in deinem Konto bei Vision Universe den Zustellweg E-Mail für Alarme eingeschaltet hast. Sie kommt höchstens einmal am Tag und ist kein Newsletter.';
+  const moreText = more > 0 ? `Weitere ${more} Ereignisse stehen in deiner Watchlist: ${watchlistUrl}` : '';
+  const company = `${COMPANY.name}, ${COMPANY.street}, ${COMPANY.city}`;
+  const text = ['Hallo,', '', intro, '',
+    ...[...groups].flatMap(([ticker, list]) => [`${ticker} · ${stockUrl(ticker)}`, ...list.map(r => `  - ${r.text} (Stand ${deDate(r.asOf)})`), '']),
+    ...(moreText ? [moreText, ''] : []),
+    ALERT_LEGAL_NOTICE, '',
+    why, `Alarm-Arten ändern: ${settingsUrl}`, `Alle E-Mail-Alarme abmelden: ${unsubscribeUrl}`, '',
+    'Vision Universe', company, `Impressum: ${LEGAL_BASE}/rechtliches/impressum · Datenschutz: ${LEGAL_BASE}/rechtliches/datenschutz · Risikohinweise: ${LEGAL_BASE}/rechtliches/risikohinweise`].join('\n');
+  const html = `<!doctype html><html lang="de"><body style="font-family:system-ui,sans-serif;line-height:1.5;color:#111">
+<p>Hallo,</p><p>${esc(intro)}</p>
+${[...groups].map(([ticker, list]) => `<p style="margin:14px 0 4px"><a href="${esc(stockUrl(ticker))}"><strong>${esc(ticker)}</strong></a></p>
+<ul style="margin:0;padding-left:20px">${list.map(r => `<li>${esc(r.text)} <span style="color:#555">(Stand ${esc(deDate(r.asOf))})</span></li>`).join('')}</ul>`).join('\n')}
+${moreText ? `<p>Weitere ${more} Ereignisse stehen in deiner <a href="${watchlistUrl}">Watchlist</a>.</p>` : ''}
+<p style="color:#555;font-size:13px">${esc(ALERT_LEGAL_NOTICE)}</p>
+<p style="color:#555;font-size:13px">${esc(why)}<br><a href="${settingsUrl}">Alarm-Arten ändern</a> · <a href="${esc(unsubscribeUrl)}">Alle E-Mail-Alarme abmelden</a></p>
+<p style="color:#555;font-size:13px">Vision Universe · ${esc(company)}<br><a href="${LEGAL_BASE}/rechtliches/impressum">Impressum</a> · <a href="${LEGAL_BASE}/rechtliches/datenschutz">Datenschutz</a> · <a href="${LEGAL_BASE}/rechtliches/risikohinweise">Risikohinweise</a></p>
+</body></html>`;
+  return {subject, text, html, lines: rows.length};
 }

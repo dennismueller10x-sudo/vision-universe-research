@@ -73,7 +73,8 @@ test('builder rejects contaminated destinations and symlink inputs without delet
   await assert.rejects(readFile(join(output,'quant/data/sec/canonical/private.json')),/ENOENT/);
   await assert.rejects(readFile(join(output,'quant/data/sec/consumer/private.json')),/ENOENT/);
   await assert.rejects(buildRelease({root,output}),/OUTPUT_NOT_EMPTY/);
-  await symlink(join(root,'quant/data/sec/canonical/private.json'),join(root,'leak.json'));execFileSync('git',['add','leak.json'],{cwd:root,env:isolatedGitEnv()});
+  // Positivliste (29.11.2026): eine Datei ausserhalb der erlaubten Verzeichnisse wird gar nicht erst kopiert; der Symlink liegt deshalb in einem erlaubten.
+  await symlink(join(root,'quant/data/sec/canonical/private.json'),join(root,'quant/leak.json'));execFileSync('git',['add','quant/leak.json'],{cwd:root,env:isolatedGitEnv()});
   await assert.rejects(buildRelease({root,output:join(tmp,'symlink-site')}),/NON_FILE_INPUT/);
  }finally{await rm(tmp,{recursive:true,force:true});}
 });

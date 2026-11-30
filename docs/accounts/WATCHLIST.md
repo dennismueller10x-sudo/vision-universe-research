@@ -101,7 +101,7 @@ Migration `supabase/migrations/20261028000100_watchlist_personal.sql`. Sie baut 
 | Tariflogik | dieselbe Funktion `enforce_watchlist_limits` (nur um eine Transaktionssperre erweitert); Grenzen aus `plan_features` |
 | Herabstufung (Plus → Free) | nichts wird gelöscht; alles bleibt lesbar und entfernbar; neu hinzu kommt erst unter der Grenze (SQL-Test) |
 | Kontolöschung, Export | unverändert über #926: Cascade bzw. `exportData` enthält Listen und Einträge (mit `alerts`) |
-| Benachrichtigungen | `alerts` je Titel ergänzt `user_settings.notification_settings`; versendet wird nur, wenn **beide** zustimmen. Lesart (Z4, 06.11.2026): Das Konto muss die Art einschalten; der Eintrag stimmt zu, solange er sie nicht ausdrücklich ausschaltet (fehlender Schlüssel = Konto gilt). Versand nur als App-Push (`20261107000100_push_preferences.sql`), keine E-Mail |
+| Benachrichtigungen | `alerts` je Titel ergänzt `user_settings.notification_settings`; versendet wird nur, wenn **beide** zustimmen. Lesart (Z4, 06.11.2026): Das Konto muss die Art einschalten; der Eintrag stimmt zu, solange er sie nicht ausdrücklich ausschaltet (fehlender Schlüssel = Konto gilt). Versand nur als App-Push (`20261107000100_push_preferences.sql`), keine E-Mail (E-Mail-Sammelmail gebaut 29.11.2026, ausgeschaltet: §7a) |
 | Datenvertrag | `core/contracts/user-data.schema.json` um `alerts` ergänzt |
 | Migrationsreihenfolge | `20261028000100` nach allen Migrationen aus #926; `apply-migrations.mjs` spielt sie mit ein |
 
@@ -328,6 +328,49 @@ oder Pushes versendet, und kein kostenpflichtiger Dienst ist aktiviert. In der O
 Nachtrag Z4 (06.11.2026, Owner-Auftrag Push über #1525): Der Versandweg App-Push ist freigegeben. Die Seiten D08, T02, T04, W04 und V08 stellen die Arten im Konto ein (`konto/push-settings.js`). Ohne FCM-Zugang, App oder Anmeldung sagt jede Seite „Benachrichtigungen kommen über die App“ und warum nichts kommt. Arten ohne Erzeuger (±5 %, Quartalszahlen, 13F, Suchtreffer, Elliott, ETF-Änderungen) bleiben gesperrt mit „noch keine Daten“.
 Aktivierung nur in eigenen PRs mit Owner-Freigabe (FREIGABEN.md): erst Erzeugung im Release-Bau (`ACTIVATING`), getrennt davon jede Zustellung.
 
+## 7a. Alarme zustellbar: E-Mail-Sammelmail und Kursschwellen (gebaut 29.11.2026, ausgeschaltet)
+
+Owner 29.11.2026: Alarme erreichten den Nutzer nicht (nur App-Push, höchstens eine Nachricht am Tag, App nicht
+veröffentlicht, keine frei wählbaren Kursschwellen). Gebaut ist deshalb ein zweiter Zustellweg und eine neue Alarm-Art;
+beides bleibt **aus**, bis die E-Mail-Abnahme vorliegt ([BREVO.md](BREVO.md) Abschnitt C, Schritte und Freigaben dort).
+Schalter: `VU_WATCHLIST_ALERTS_ENABLED` (Worker), `ALARME_KONTO` (`konto/alarme.js`), Migration
+`supabase/prepared/watchlist_alerts.sql`; sie schalten nur gemeinsam (`workers/vu-account/tests/alerts.test.mjs`, ALARME-3).
+Aus heißt: `/v1/alerts*` und `/alarme/abmelden` antworten 404, der Cron liest und verschickt nichts, der Abschnitt im Konto
+bleibt verborgen, der App-Push (`push_claim_daily`) läuft unverändert.
+
+**Zustellweg je Alarm-Art.** „App“ bleibt `user_settings.notification_settings` (Formular „Benachrichtigungen“); „E-Mail“
+ist `alert_email_settings.types` (Abschnitt „Alarme per E-Mail und Kursschwellen“ auf `/konto/einstellungen/#alarme`).
+Beide sind unabhängig, also App, E-Mail oder beides. Die Ausnahme am Eintrag (`watchlist_items.alerts`, Art ausdrücklich aus)
+gilt für beide Wege. E-Mail-Arten: `PRICE_MOVE`, `PRICE_EVENT`, `EARNINGS`, `SUPERTRADER_SIGNAL`, `QUANT_CHANGE`,
+`FUND_13F`, `ELLIOTT_CHANGE` (dieselben Ereignisse wie der App-Push, Regel `watchlist-events-1.5.0`) und `PRICE_THRESHOLD`.
+
+**Sammelmail.** Der Worker-Cron (alle 10 Minuten, kein neuer Zeitplan) liest ab `VU_ALERT_MAIL_HOUR_UTC` die ausgelieferte
+Ereignisdatei, prüft sie wie der App-Push (48-Stunden-Fenster) und lässt die Datenbank je Konto reservieren
+(`alert_email_claim_daily`): Ereignisse × Watchlist × gewünschte Arten, dazu ausgelöste Kursschwellen. Je Konto und UTC-Tag
+höchstens eine Mail (`alert_email_log`, Reservierung vor dem Versand, kein zweiter Versuch am selben Tag); ein Ereignis
+kommt je Konto nur einmal. Nur bestätigte Kontoadressen. Je Lauf höchstens 10 Mails (Cloudflare Workers Free: 50
+Unteranfragen je Aufruf), je Tag höchstens `VU_ALERT_MAIL_DAILY_CAP`.
+
+**Kursschwellen.** „Kurs über X“ / „Kurs unter X“ je Watchlist-Titel, in der Währung des Listings.
+
+| Punkt | Regel |
+|---|---|
+| Kurs | veröffentlichter Tagesschluss aus der ausgelieferten Watchlist-Übersicht (`rows/<shardKey>.json`, Felder `c`, `cd`, `pu`; Quelle `quant/engines/published-close.js`, ADR-002). Der Worker leitet keinen Kurs ab und rechnet nichts um |
+| Vergleich | streng über bzw. unter dem Wert; nur ein Schluss **nach** dem zuletzt geprüften Stichtag (`checked_date`), also nie rückwirkend beim Anlegen |
+| Split | Die Schwelle bezieht sich auf den veröffentlichten Schluss. Nach einem Split steht der Kurs auf neuer Basis; die Schwelle wird nicht umgerechnet und kann dadurch auslösen. Das steht so in der Oberfläche. Entscheidung (Empfehlung): keine eigene Split-Erkennung im Worker, weil das eine zweite Preiswahrheit wäre |
+| Einmalig | Eine Schwelle löst einmal aus und ruht (`active = false`, Schluss und Stichtag festgehalten), bis das Konto sie wieder aktiviert; derselbe Schluss löst danach nicht noch einmal aus |
+| Eingabe | Zahl > 0, höchstens 1.000.000, höchstens vier Nachkommastellen; Titel muss auf der eigenen Watchlist stehen und in der Übersicht ein aktives Listing mit Schluss haben (Produktumfang); Kürzel, Währung und Stichtag kommen aus der Übersicht, nicht vom Client |
+| Grenze je Tarif | `alert_plan_limits.price_thresholds`: Free, Plus und Pro je 100 (Early Access: derselbe Umfang in allen Tarifen wie bei den Watchlist-Grenzen aus `20261028000200_free_pro.sql`); die Datenbank prüft mit Transaktionssperre. Der Tarifkatalog (`plan_features`, `/v1/plans`) bleibt unverändert |
+| Aufräumen | Verlässt ein Titel die Watchlist ganz, gehen seine Schwellen mit; Kontolöschung löscht alles per Cascade; der Export enthält Einstellungen und Schwellen |
+| Zustellung | in der Sammelmail (Art `PRICE_THRESHOLD`) und als Zustand im Konto („Ausgelöst am … bei Schluss …“). Kein App-Push für Schwellen in diesem Schritt |
+
+API (nur mit Schalter): `GET /v1/alerts`, `PATCH /v1/alerts/email {types, consent}`, `POST /v1/alerts/thresholds
+{instrumentId, ticker, direction, value}`, `…/remove {id}`, `…/reactivate {id}`; 60 Schreibaufrufe je Minute und Konto.
+Öffentlich: `GET/POST /alarme/abmelden?u=…&t=…` (HMAC-Signatur mit `VU_ALERT_LINK_SECRET`).
+
+Offen: App-Push für Kursschwellen; Datenschutztext (Owner-Freigabe, BREVO.md Abschnitt C Schritt 2); `/mein-dashboard/`
+und `/konto/watchlist/` zeigen Schwellen noch nicht am Titel (nur `/konto/einstellungen/#alarme`).
+
 ## 8. Tests
 
 | Suite | Inhalt |
@@ -340,6 +383,7 @@ Aktivierung nur in eigenen PRs mit Owner-Freigabe (FREIGABEN.md): erst Erzeugung
 | `konto/tests/konto.test.mjs` | Seitenstruktur, kein `innerHTML`, kein Gesamtscore im Browser, Unternavigation |
 | `scripts/account/watchlist-qa.mjs` | Browser (Chromium und WebKit/iPhone, hell/dunkel): Übernahme, Suche, Kennzahlen, Details, Notiz, Alerts, Filter/Sortierung/Gruppen, Entfernen, Lesezeichen angemeldet/abgemeldet/ohne Freigabe |
 | `scripts/account/watchlist-load.mjs` | Speicher und Abfragezeiten (CI: 1.000 Nutzer; Bericht: 10.000) |
+| `workers/vu-account/tests/alerts.test.mjs`, `konto/tests/alarme.test.mjs`, `supabase/tests/17_watchlist_alerts.sql` | Alarme (§7a): Schalter aus = keine Wirkung, Schalterkette, Auswahl je Konto und Zustellweg, Schwellenlogik (über/unter, einmalig, Wiederaktivierung, Split-Fall), Sammelmail-Aufbau (Pflicht-Hinweis, Abmeldelink, Wortwahl), Idempotenz, Abmeldelink; Brevo nur als Attrappe; RLS und Reservierung gegen PostgreSQL |
 
 ## 9. Offen
 
