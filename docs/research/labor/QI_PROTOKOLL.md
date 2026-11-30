@@ -19,9 +19,18 @@ Registriert am 30.11.2026, vor dem ersten Lauf. Forschung, nicht zertifiziert. E
 - Depotbau, Liquidität, Kosten (10 + 10 bp plus halber Spread), Cash-Verzinsung, Endwerte delisteter Titel, Daten und
   Sichtbarkeit unverändert nach `PROTOKOLL.md` §§ 4–5. Der Code dazu ist `run-labor.cjs`, Phase `qi`.
 
-## 3. Fenster
+## 3. Fenster (festgelegt nach dem Rauchtest, ohne Blick auf Renditen; Freigabe Bedingung 1)
 
-- Holdout `2008-01-01` bis `2015-12-31`, Training des Labors unverändert.
+- Rauchtest 46353741989 (`runs/qi-smoke-public.json`): Anteil der Titel mit Qualitätsdaten im Mittel je Jahr.
+
+  | Jahr | 2008 | 2009 | 2010 | 2011 | 2012 | 2013 | 2014 | 2015 |
+  |---|---|---|---|---|---|---|---|---|
+  | Anteil | 0 % | 0 % | 11 % | 29 % | 62 % | 68 % | 69 % | 69 % |
+
+  Insiderdaten sind durchgehend vorhanden: 77 Quartale, rund 800 Titel mit Kauf in 26 Wochen.
+- **Regel:** Das Fenster beginnt im ersten Kalenderjahr, in dem mindestens 50 % der Titel Qualitätsdaten haben.
+  **Fenster: `2012-01-01` bis `2015-12-31`.** Die Jahre 2008 bis 2011 werden nicht gerechnet.
+- Vier Jahre sind wenig; das senkt die Teststärke weiter und wird im Urteil genannt.
 - Genau ein Lauf. Danach liegt `runs/qi-public.json` im Repository, und die Phase verweigert jeden weiteren Lauf.
 
 ## 4. Urteil je Variante

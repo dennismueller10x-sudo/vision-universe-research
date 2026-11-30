@@ -79,7 +79,7 @@ function blockedReason(v, ctx, window) {
 }
 
 function runOne(v, ctx, phase, opts = {}) {
-  const window = Pr.WINDOWS[phase];
+  const window = opts.window || Pr.WINDOWS[phase];
   const reason = blockedReason(v, ctx, window);
   if (reason) return { id: v.id, family: v.family, state: 'BLOCKED', reason };
   const t0 = Date.now();
@@ -172,6 +172,8 @@ function phaseHoldout(a) {
 
 // --- Studie Q+I (docs/research/labor/QI_PROTOKOLL.md, 30.11.2026): Qualitaet + Insider-Kaeufe (K6) einmalig auf dem Holdout 2008-2015.
 const QI_FILE = path.join(ROOT, 'docs/research/labor/QI_PROTOKOLL.md');
+// Fenster nach QI_PROTOKOLL.md §3 (Rauchtest 46353741989: erstes Jahr mit >= 50 % der Titel mit Qualitaetsdaten ist 2012).
+const QI_WINDOW = Object.freeze(['2012-01-01', '2015-12-31']);
 const QI_VARIANTS = Object.freeze(['K6-F0-W13-N25', 'K6-F0-W26-N25', 'K6-F1-W13-N25', 'K6-F1-W26-N25']);
 function qiVariants() { const byId = new Map(Pr.variants().map(v => [v.id, v])); return QI_VARIANTS.map(id => { const v = byId.get(id); if (!v) throw Error('QI_VARIANT_UNKNOWN ' + id); return v; }); }
 
@@ -203,7 +205,7 @@ function phaseQiSmoke(a) {
 }
 
 // Final: genau einmal; verlangt eingefrorenes QI_PROTOKOLL.md (Hash in QI_PROTOCOL_SHA256) und QI_FREIGABE.md der Steuerung.
-const QI_PROTOCOL_SHA256 = null; // wird mit der Festlegung gesetzt; null = Final gesperrt
+const QI_PROTOCOL_SHA256 = 'd1b82454c4d793f97f00b5a3cdaa65969bae7066cc3a15d41481f1c522f555a3'; // QI_PROTOKOLL.md, eingefroren 30.11.2026
 function phaseQi(a) {
   Pr.protocolGuard();
   if (!QI_PROTOCOL_SHA256) throw Error('QI_PROTOCOL_NOT_FROZEN');
@@ -213,8 +215,8 @@ function phaseQi(a) {
   if (readJson('qi-public.json')) throw Error('QI_ALREADY_RUN');
   const ctx = context(a), out = [];
   for (const v of qiVariants()) {
-    const main = runOne(v, ctx, 'holdout');
-    const sens = { CASH_UNVERZINST: runOne(v, ctx, 'holdout', { cashInterest: false }), ENGINE_KOSTEN_1_5: runOne(v, ctx, 'holdout', { engineCosts: true }), ENDWERT_STRENG: runOne(v, ctx, 'holdout', { terminal: Pr.TERMINAL_HARSH }) };
+    const main = runOne(v, ctx, 'holdout', { window: QI_WINDOW });
+    const sens = { CASH_UNVERZINST: runOne(v, ctx, 'holdout', { window: QI_WINDOW, cashInterest: false }), ENGINE_KOSTEN_1_5: runOne(v, ctx, 'holdout', { window: QI_WINDOW, engineCosts: true }), ENDWERT_STRENG: runOne(v, ctx, 'holdout', { window: QI_WINDOW, terminal: Pr.TERMINAL_HARSH }) };
     const e = evalOf(main), p = e ? St.pairedTest(e.returns, e.spyReturns) : null;
     const beats = e ? e.strategy.totalReturn > e.SPY.totalReturn : null;
     out.push({ id: v.id, result: main, test: p, beats, sensitivity: Object.fromEntries(Object.entries(sens).map(([k, r]) => [k, r.state === 'RUN' ? { strategy: r.evaluation.strategy, SPY: r.evaluation.SPY, beats: r.evaluation.strategy.totalReturn > r.evaluation.SPY.totalReturn } : { state: r.state }])) });
@@ -227,7 +229,7 @@ function phaseQi(a) {
     x.verdict = x.result.state !== 'RUN' ? 'NICHT_BESTIMMBAR' : !x.beats ? 'BESTEHT_NICHT'
       : (x.holmP <= 0.05 && sensOk ? 'BESTEHT_GESICHERT' : 'BESTEHT_NICHT_GESICHERT');
   });
-  const plain = sealTo('qi.sealed.json', { schemaVersion: VERSION, phase: 'qi', protocolSha256: Pr.PROTOCOL_SHA256, qiProtocolSha256: h, window: Pr.WINDOWS.holdout, data: ctx.data, variants: out }, a);
+  const plain = sealTo('qi.sealed.json', { schemaVersion: VERSION, phase: 'qi', protocolSha256: Pr.PROTOCOL_SHA256, qiProtocolSha256: h, window: QI_WINDOW, data: ctx.data, variants: out }, a);
   writeJson('qi-public.json', { schemaVersion: VERSION, phase: 'qi', label: 'Forschung, nicht zertifiziert', qiProtocolSha256: h, qiPlaintextSha256: plain,
     variants: out.map(x => ({ id: x.id, state: x.result.state, holdoutBeatsSpy: x.beats, holmBelow005: x.result.state === 'RUN' ? x.holmP <= 0.05 : null, verdict: x.verdict })) });
 }
@@ -245,4 +247,4 @@ if (require.main === module) {
   if (!fn) throw Error('PHASE ' + a.phase);
   fn(a);
 }
-module.exports = { insiderCovered, blockedReason, runOne, VERSION, QI_VARIANTS, qiVariants, qiCoverage };
+module.exports = { insiderCovered, blockedReason, runOne, VERSION, QI_WINDOW, QI_VARIANTS, qiVariants, qiCoverage };
