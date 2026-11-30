@@ -32,7 +32,7 @@ function fixtureIndex(asOf) {
   return { schema: 'fixture', entries: [us('NVDA', 'NVIDIA'), us('PLTR', 'Palantir Technologies'), eu('RHM_DE_XETR', 'Rheinmetall', 'RHM'), eu('ALV_DE_XETR', 'Allianz', 'ALV'), eu('SAP_DE_XETR', 'SAP', 'SAP'), eu('2GB_DE_XETR', '2G Energy', '2GB')] };
 }
 
-/** Browser-aehnlicher Kontext mit den echten Dateien core/identity.js, core/discover-universe.js, core/client.js und global-universe.js. */
+/** Browser-aehnlicher Kontext mit den echten Dateien core/identity.js, core/search.js, core/discover-universe.js, core/client.js und global-universe.js. */
 function browser({ index, ensure, loader, late }) {
   const loads = [];
   const D = {};
@@ -45,7 +45,7 @@ function browser({ index, ensure, loader, late }) {
   context.window = context;
   context.globalThis = context;
   vm.createContext(context);
-  for (const file of ['core/identity.js', 'core/discover-universe.js', 'core/client.js']) vm.runInContext(read(file), context, { filename: file });
+  for (const file of ['core/identity.js', 'core/search.js', 'core/discover-universe.js', 'core/client.js']) vm.runInContext(read(file), context, { filename: file });
   if (ensure && late) setTimeout(() => { D.EuropeBootstrap = { ensure: () => ensure(D) }; }, late);
   else if (ensure) D.EuropeBootstrap = { ensure: () => ensure(D) };
   if (loader) D.europePublicLoader = loader;

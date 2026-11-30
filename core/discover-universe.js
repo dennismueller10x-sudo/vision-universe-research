@@ -1,18 +1,27 @@
 /* One canonical search document per security and primary listing. No rankings,
  * analytics admission, price-provider calls or identity inference from names. */
-(function(root,factory){'use strict';var api=factory();if(typeof module==='object'&&module.exports)module.exports=api;root.VUCore=root.VUCore||{};root.VUCore.DiscoverUniverse=api;})(typeof globalThis!=='undefined'?globalThis:this,function(){
+/* Die Suche selbst (Rangfolge, Tippfehler, Kennungen) steht in core/search.js – eine Logik für alle Suchfelder. */
+(function(root,factory){'use strict';var api=factory(typeof module==='object'&&module.exports?require('./search.js'):root.VUCore&&root.VUCore.Search);if(typeof module==='object'&&module.exports)module.exports=api;root.VUCore=root.VUCore||{};root.VUCore.DiscoverUniverse=api;})(typeof globalThis!=='undefined'?globalThis:this,function(Search){
  'use strict';
- function normalize(v){return String(v||'').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/ß/g,'ss').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();}
- function companyKey(v){return normalize(v).replace(/(?:\s+(?:se|ag|aktiengesellschaft|sa|s a|nv|n v|inc|incorporated|corp|corporation|plc|holding|holdings|technologies|class [ab]))+$/g,'').trim();}
- function near(a,b){if(a.length<4||Math.abs(a.length-b.length)>2)return false;var max=a.length>=8?2:1,row=Array.from({length:b.length+1},function(_,i){return i;});for(var i=1;i<=a.length;i++){var next=[i];for(var j=1;j<=b.length;j++)next[j]=Math.min(next[j-1]+1,row[j]+1,row[j-1]+(a[i-1]===b[j-1]?0:1));row=next;}return row[b.length]<=max;}
- function score(doc,q){var n=normalize(doc.n),brand=companyKey(doc.n),ticker=normalize(doc.ticker||doc.s);if(n===q||brand===q)return 0;if(ticker===q)return 1;if(n.startsWith(q)||brand.startsWith(q)||ticker.startsWith(q))return 2;if((doc.aliases||[]).concat(doc.isin||[]).some(function(a){return normalize(a)===q||normalize(a).startsWith(q);}))return 3;if(n.includes(q)||ticker.includes(q))return 4;if(near(q,brand)||brand.split(' ').some(function(w){return near(q,w);}))return 5;return null;}
+ var normalize=Search.normalize,companyKey=Search.companyKey;
  // Calendars are immutable, hash-bound contract inputs. Cache only within the
  // exact interval between exchange closes, never across a session boundary.
  var schedules=new WeakMap();
  function sessionState(c,ms){var state=schedules.get(c);if(state&&ms>=state.at&&ms<state.until)return state;var completed=[],dates=new Set(),until=Infinity;for(var row of c.sessions){dates.add(row.date);var close=Date.parse(row.close);if(close<=ms)completed.push(row.date);else if(close<until)until=close;}state={at:ms,until:until,completed:completed,dates:dates,lags:new Map()};schedules.set(c,state);return state;}
  function eligible(doc,authority,now){if(doc.region!=='EUROPE')return true;if(doc.publicationBlocked===true)return false;if(!authority||authority.catalogSha256!==doc.catalogSha256||!authority.allowed)return false;var c=authority.calendar&&authority.calendar.calendars[doc.mic],ms=Date.parse(now||new Date().toISOString());if(!Number.isFinite(ms))return false;var today=new Date(ms).toISOString().slice(0,10);if(!c||c.mic!==doc.mic||c.coverageFrom>today||c.coverageTo<today||!Array.isArray(c.sessions))return false;var state=sessionState(c,ms);if(!state.dates.has(doc.asOf)||!state.completed.length||!Number.isFinite(state.until)||state.completed[state.completed.length-1]<doc.asOf)return false;if(!state.lags.has(doc.asOf))state.lags.set(doc.asOf,state.completed.filter(function(d){return d>doc.asOf;}).length);return state.lags.get(doc.asOf)<=3;}
 
- function search(index,query,options){var o=options||{},q=normalize(query),seen=new Set(),hits=[];if(!q)return[];(index.entries||[]).forEach(function(d){if(!d.securityId||!d.listingId||seen.has(d.securityId)||!eligible(d,o.authority,o.now))return;var rank=score(d,q);if(rank===null)return;seen.add(d.securityId);hits.push({doc:d,rank:rank});});hits.sort(function(a,b){return a.rank-b.rank||Number(!!b.doc.homePrimary)-Number(!!a.doc.homePrimary)||a.doc.n.localeCompare(b.doc.n,'de')||a.doc.securityId.localeCompare(b.doc.securityId);});return hits.slice(0,o.limit||14).map(function(h){return h.doc;});}
+ /* Reihenfolge bei gleichem Rang: Heimatbörse, dann Titel mit Kurzbeschreibung (bekannte Namen), dann Name; ohne Namen zählt das Kürzel. */
+ function label(d){return d.n||d.displaySymbol||d.ticker||d.s||'';}
+ function order(a,b){return Number(!!b.homePrimary)-Number(!!a.homePrimary)||Number(!!b.a)-Number(!!a.a)||label(a).localeCompare(label(b),'de')||String(a.securityId).localeCompare(String(b.securityId));}
+ function fields(d){return{name:d.n,ticker:d.ticker||d.s,ids:(d.aliases||[]).concat(d.isin||[]),wkn:Search.wknFromIsin(d.isin)};}
+ var NOTICE={ISIN:'Zu dieser ISIN ist kein Titel hinterlegt. ISINs liegen derzeit nur für die Europa-Titel vor; US-Aktien findest du über Name oder Kürzel.',WKN:'Zu dieser WKN ist kein Titel hinterlegt. WKNs liegen nur für deutsche Titel vor (aus der ISIN abgeleitet); andere Aktien findest du über Name oder Kürzel.'};
+ /** Treffer mit Zusatzangaben: marks[i].fuzzy = ähnliche Schreibweise, marks[i].twin = derselbe Firmenname steht
+  *  mit einer zweiten Notierung (anderer Markt) in der Liste; notice = ehrlicher Hinweis bei ISIN/WKN ohne Treffer. */
+ function query(index,text,options){var o=options||{},seen=new Set(),entries=index&&index.entries||[];
+  var r=Search.find(entries,text,{get:fields,order:order,limit:o.limit||14,fuzzy:o.fuzzy,accept:function(d){if(!d.securityId||!d.listingId||seen.has(d.securityId)||!eligible(d,o.authority,o.now))return false;seen.add(d.securityId);return true;}});
+  var docs=r.hits.map(function(h){return h.item;}),keys=docs.map(function(d){return companyKey(d.n);});
+  return{entries:docs,marks:r.hits.map(function(h,i){return{fuzzy:h.fuzzy,twin:!!keys[i]&&docs.some(function(d,j){return j!==i&&keys[j]===keys[i]&&d.region!==docs[i].region;})};}),fuzzyOnly:r.hits.length>0&&r.exact===0,kind:r.kind,notice:!r.hits.length&&r.kind?NOTICE[r.kind]:null};}
+ function search(index,text,options){return query(index,text,options).entries;}
  function homeCardQuality(c){var hard=[],limited=[],p=c.price&&c.price.value,series=c.priceSeries||{},points=series.points||[],visual=c.visualQualityStatus||c.homeCardQuality&&c.homeCardQuality.visualQualityStatus;
   if(!c.companyName||!c.symbol||!c.securityId)hard.push('IDENTITY_REQUIRED');
   if(!(typeof p==='number'&&Number.isFinite(p)&&p>0)||!c.asOf)hard.push('LATEST_PRICE_REQUIRED');
@@ -24,5 +33,5 @@
   if(!c.was&&!c.sector&&!c.plain?.story&&!c.cardFundamentals?.metrics?.length)limited.push('ADDITIONAL_CONTENT_REQUIRED');
   return {status:hard.length?'HOME_CARD_BLOCKED':limited.length?'HOME_CARD_LIMITED':'HOME_CARD_READY',reasonCodes:hard.concat(limited),visualQualityStatus:visual||'EXISTING_US_CANONICAL_CHART'};
  }
- return {normalize:normalize,companyKey:companyKey,search:search,eligible:eligible,homeCardQuality:homeCardQuality};
+ return {normalize:normalize,companyKey:companyKey,search:search,query:query,eligible:eligible,homeCardQuality:homeCardQuality};
 });
