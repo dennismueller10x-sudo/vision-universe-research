@@ -679,6 +679,21 @@ Eingefroren in `docs/research/backtest2/mom2-protocol.json`; der Final-Lauf schr
   Keine der bisher geprüften Regeln schlägt SPY gesichert. Der Vorwärtstest von Fassung B (§4e) bleibt der einzige offene Weg.
   Es wird keine Zelle als Hinweis registriert.
 
+## 4s. Studie Q+I: Qualität + Insider-Käufe (30.11.2026, Labor-Mechanik, eigene Registrierung)
+
+- Regeln und Freigabe: `docs/research/labor/QI_PROTOKOLL.md`, eingefroren, sha256 `d1b82454…`. Dazu
+  `docs/research/labor/QI_FREIGABE.md`, die Bestätigung der Steuerung mit vier Bedingungen.
+- Hypothese: Labor-Variante K6 in vier Fassungen (13 oder 26 Wochen, jeweils mit und ohne SPY-Filter, 25 Titel).
+  Fenster 2012–2015, festgelegt nach dem Rauchtest 46353741989 ohne Blick auf Renditen.
+- **Ergebnis (Lauf 46372419247, Forschung, nicht zertifiziert): keine Variante besteht gesichert.**
+  - `K6-F0-W26-N25` lag im Fenster nach Kosten über SPY. Holm-p über die vier Fassungen > 0,05, also „besteht,
+    nicht gesichert“: ein Hinweis, kein Beleg.
+  - Die drei übrigen Fassungen lagen nicht über SPY.
+  - Öffentlich: `docs/research/labor/runs/qi-public.json`. Die Zahlen liegen nur versiegelt an den Owner vor:
+    `runs/qi.sealed.json`, Klartext-sha256 `ee4efbe5…`.
+- Folge: Es startet kein Papiertrack (Protokoll §4). Der Holdout 2012–2015 ist verbraucht, ein zweiter Lauf ist gesperrt
+  (`QI_ALREADY_RUN`). Damit ist auch die letzte offene Labor-Hypothese ohne Nachweis.
+
 ## 5. Ausführung und Veröffentlichung
 
 - Umsetzung: `scripts/research/backtest2/` (Markt, Signale, Depotführung, Suche, Lauf mit Workern). Workflow `research.yml`, Teil

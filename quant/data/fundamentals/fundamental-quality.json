@@ -2,30 +2,30 @@
   "note": "Drei Ebenen, drei Nenner. Sie duerfen NICHT addiert werden - die erste zaehlt aufgeloeste Werte, die zweite rohe XBRL-Fakten, die dritte Titel.",
   "values": {
     "denominator": {
-      "RESOLVED_VALUES": 1901296,
+      "RESOLVED_VALUES": 1901305,
       "ISSUERS_WITH_VALUES": 5349
     },
     "byState": {
-      "VALID": 1730727,
-      "WARNING": 170569
+      "VALID": 1730735,
+      "WARNING": 170570
     },
     "note": "Zustand je aufgeloestem Wert. VALID entspricht der internen Stufe HIGH, WARNING der Stufe MEDIUM."
   },
   "findings": {
     "denominator": {
-      "RAW_XBRL_FACTS_WITH_FINDING": 50411840
+      "RAW_XBRL_FACTS_WITH_FINDING": 50412134
     },
     "byState": {
-      "AMBIGUOUS": 1264743,
-      "RESTATED": 304298,
+      "AMBIGUOUS": 1264754,
+      "RESTATED": 304301,
       "NON_COMPARABLE": 71106,
-      "MISSING": 48753741,
+      "MISSING": 48754021,
       "WARNING": 17952
     },
     "byCode": {
-      "UNKNOWN_CONCEPT": 48753741,
-      "CONCEPT_DISAGREEMENT": 1254130,
-      "RESTATEMENT_CONFLICT": 304298,
+      "UNKNOWN_CONCEPT": 48754021,
+      "CONCEPT_DISAGREEMENT": 1254141,
+      "RESTATEMENT_CONFLICT": 304301,
       "UNEXPECTED_DURATION": 54920,
       "PERIOD_MISMATCH": 14925,
       "FISCAL_PERIOD_CONFLICT": 12522,
@@ -116,5 +116,5 @@
       "mapping_version": "1.8.0"
     }
   },
-  "generatedAtUtc": "2026-11-29T06:01:35+00:00"
+  "generatedAtUtc": "2026-11-30T06:31:37+00:00"
 }

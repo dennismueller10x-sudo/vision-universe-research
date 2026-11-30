@@ -201,7 +201,8 @@
     async function getDiscoverSearch(query, options) {
       var o=options||{},result=await tryLoad(PATHS.globalDiscoverSearch());
       if(!result.ok)return unavailable('SOURCE_MISSING',PATHS.globalDiscoverSearch());
-      return available(PATHS.globalDiscoverSearch(),null,{universeId:'GLOBAL',universeLabel:'Alle Aktien',entries:globalUniverse().search(result.data,query,o)});
+      var found=globalUniverse().query(result.data,query,o);
+      return available(PATHS.globalDiscoverSearch(),null,{universeId:'GLOBAL',universeLabel:'Alle Aktien',entries:found.entries,marks:found.marks,fuzzyOnly:found.fuzzyOnly,notice:found.notice});
     }
     async function getDiscoverHome(options) {
       var o=options||{},result=await tryLoad(PATHS.globalDiscoverHome());
