@@ -75,9 +75,12 @@ test("US5 · Das Repository loest heute auf eine echte Quelle auf - keine Zahl i
   assert.equal(r.handover.status, "INTEGRATED");
   const datei = JSON.parse(readFileSync(join(root, r.file), "utf8"));
   assert.equal(r.counts.productUniverse, datei.counts.productUniverse, "Zaehlung = Quelle");
-  // Keine Vorfuehrliste: mindestens drei Viertel der Mitgliedsliste (vorher feste Zahl 6500; die Bereinigung vom
-  // 05.11.2026 nahm belegte ETFs heraus, 6577 -> 6308 von 7803).
-  assert.ok(r.counts.productUniverse >= 0.75 * datei.counts.universeMembers, "Produktuniversum ist keine Vorfuehrliste");
+  // Keine Vorfuehrliste: mindestens zwei Drittel der Mitgliedsliste (vorher feste Zahl 6500, dann drei Viertel; die
+  // Bereinigung vom 05.11.2026 nahm belegte ETFs heraus, 6577 -> 6308 von 7803; die vom 30.11.2026 (Owner: tote Titel und
+  // Pfennigwerte, Freigabeliste eligibility-dormant-2026-11-30) 202 ruhende bzw. beendete Notierungen, 5998 -> 5795 von 7835
+  // = 74,0 %). Jede Bereinigung ist je Titel begruendet (eligibility.json); die Grenze faengt weiter den Fall, dass statt
+  // des Bestands nur eine kleine Auswahl ausgeliefert wuerde.
+  assert.ok(r.counts.productUniverse >= (2 / 3) * datei.counts.universeMembers, "Produktuniversum ist keine Vorfuehrliste");
   assert.ok(r.securities.every((s) => s.securityId && s.ticker));
   assert.equal(new Set(r.securities.map((s) => s.ticker)).size, r.securities.length, "kein Ticker doppelt");
   /* Der Uebergabepunkt ist entweder eingeloest oder exakt benannt. */
