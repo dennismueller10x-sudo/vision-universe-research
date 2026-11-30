@@ -68,7 +68,7 @@ export function universeChanges(directory,previous,{masterRows,successions}={}){
  const oldManifestPath=join(previous,'manifest.json');
  let oldManifest;try{oldManifest=read(oldManifestPath);}catch{throw Error('PREVIOUS_VERIFIED_MANIFEST_REQUIRED');}
  for(const path of Object.keys(oldManifest.assets))if(path!=='index.json'&&!path.includes('/lookup/'))oldPaths[path.split('/').at(-1).replace(/\.json$/,'')]=path;
- const counts={profiles:0,news:0,financials:0},oldCounts={profiles:0,news:0,financials:0},changed=[],removed=[],remapped=[],approvedPrunes=[],approvedSuccessions=[];
+ const counts={profiles:0,news:0,financials:0},oldCounts={profiles:0,news:0,financials:0},changed=[],removed=[],remapped=[],remappedDetail=[],approvedPrunes=[],approvedSuccessions=[];
  for(const [cid,path] of Object.entries(oldPaths)){
   const p=read(join(previous,path));oldCounts.profiles+=Boolean(p.companyProfile);oldCounts.news+=p.news.length;oldCounts.financials+=p.latestFinancials.state==='AVAILABLE';
   const current=m.eligibility[cid];if(!current){removed.push(cid);continue;}
@@ -78,11 +78,15 @@ export function universeChanges(directory,previous,{masterRows,successions}={}){
    masterRows??=masterInstruments();successions??=loadSuccessions();
    if(approvedNonEquityPrune(cid,p.listings,q.listings,masterRows))approvedPrunes.push({issuer:cid,removedListings:p.listings.length-q.listings.length});
    else if(approvedSuccession(cid,p.listings,q.listings,masterRows,successions))approvedSuccessions.push({issuer:cid,removedListings:p.listings.map(l=>l.symbol).filter(x=>!q.listings.some(n=>n.symbol===x)),addedListings:q.listings.map(l=>l.symbol).filter(x=>!p.listings.some(n=>n.symbol===x))});
-   else remapped.push(cid);
+   else{remapped.push(cid);remappedDetail.push({issuer:cid,before:p.listings.map(l=>l.symbol).sort(),after:q.listings.map(l=>l.symbol).sort()});}
   }
   if(p.latestFinancials.state==='AVAILABLE'&&q.latestFinancials.state==='AVAILABLE'&&(q.latestFinancials.reportingPeriod||'')<(p.latestFinancials.reportingPeriod||''))throw Error('FINANCIAL_PERIOD_REGRESSION');
  }
- if(remapped.length)throw Error('UNEXPLAINED_PUBLIC_IDENTITY_REMAPPING');
+ if(remapped.length){
+  // Nur Diagnose (Steuerung 30.11.2026): Der Code in der Meldung bleibt unveraendert (refresh-run.mjs leitet failureCode aus ihr ab);
+  // die betroffenen Emittenten und ihre Notierungen vorher/nachher haengen am Fehler (error.detail) und gelangen als failureDetail in den Bericht.
+  const error=Error('UNEXPLAINED_PUBLIC_IDENTITY_REMAPPING');error.detail={remappedIssuers:remapped.length,issuers:remappedDetail.slice(0,20)};throw error;
+ }
  for(const cid of Object.keys(m.eligibility)){
   const p=read(join(directory,`snapshots/${m.generation}/${cid}.json`));counts.profiles+=Boolean(p.companyProfile);counts.news+=p.news.length;counts.financials+=p.latestFinancials.state==='AVAILABLE';
   if(!oldPaths[cid])changed.push(cid);else{const q=read(join(previous,oldPaths[cid]));delete p.generatedAt;delete q.generatedAt;if(digest(p)!==digest(q))changed.push(cid);}
