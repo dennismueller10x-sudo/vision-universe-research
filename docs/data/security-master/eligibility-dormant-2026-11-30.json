@@ -1,0 +1,3772 @@
+{
+ "schema": "vu-eligibility-catchup-1",
+ "id": "eligibility-dormant-2026-11-30",
+ "prevSha256": "d247e7d084194a2b8d948b1a03ae2d2afcd5e5f72ae700e88c929e1661e57151",
+ "sourceRun": "46412720969",
+ "productUniverseBefore": 5998,
+ "productUniverseAfter": 5796,
+ "counts": {
+  "changes": 202,
+  "leaveProduct": 202,
+  "enterProduct": 0
+ },
+ "leaveReasons": {
+  "DORMANT_LISTING:PENNY_PRICE": 40,
+  "DORMANT_LISTING:FROZEN_CLOSE": 156,
+  "CONFIRMED_LISTING_ENDED:MASTER_INACTIVE": 6
+ },
+ "enterReasons": {},
+ "impact": {
+  "discover": {
+   "before": 5499,
+   "removed": 167,
+   "addedWithPage": 0
+  },
+  "elliott": {
+   "before": 4879,
+   "removed": 71,
+   "addedWithPage": 0
+  },
+  "fundamental": {
+   "before": 5242,
+   "removed": 47,
+   "addedWithPage": 0
+  },
+  "hedgefonds": {
+   "before": 4505,
+   "removed": 5,
+   "addedWithPage": 0
+  },
+  "quant": {
+   "before": 5995,
+   "removed": 202,
+   "addedWithPage": 0
+  },
+  "supertrader": {
+   "before": 1683,
+   "removed": 0,
+   "addedWithPage": 0
+  },
+  "technical": {
+   "before": 5449,
+   "removed": 113,
+   "addedWithPage": 0
+  },
+  "technik": {
+   "before": 4879,
+   "removed": 71,
+   "addedWithPage": 0
+  }
+ },
+ "changes": [
+  {
+   "securityId": "ref_ACH",
+   "ticker": "ACH",
+   "from": "ELIGIBLE",
+   "to": "EXCLUDED",
+   "reasonBefore": "US_COMMON_EQUITY_ON_PRIMARY_VENUE",
+   "reasonAfter": "DORMANT_LISTING:PENNY_PRICE"
+  },
+  {
+   "securityId": "ref_ODP",
+   "ticker": "ODP",
+   "from": "REVIEW",
+   "to": "EXCLUDED",
+   "reasonBefore": "UNCONFIRMED:LISTING_INACTIVE",
+   "reasonAfter": "DORMANT_LISTING:FROZEN_CLOSE"
+  },
+  {
+   "securityId": "ref_ELME",
+   "ticker": "ELME",
+   "from": "ELIGIBLE",
+   "to": "EXCLUDED",
+   "reasonBefore": "US_COMMON_EQUITY_ON_PRIMARY_VENUE",
+   "reasonAfter": "DORMANT_LISTING:PENNY_PRICE"
+  },
+  {
+   "securityId": "ref_GV",
+   "ticker": "GV",
+   "from": "ELIGIBLE",
+   "to": "EXCLUDED",
+   "reasonBefore": "US_COMMON_EQUITY_ON_PRIMARY_VENUE",
+   "reasonAfter": "DORMANT_LISTING:FROZEN_CLOSE"
+  },
+  {
+   "securityId": "ref_DDC",
+   "ticker": "DDC",
+   "from": "ELIGIBLE",
+   "to": "EXCLUDED",
+   "reasonBefore": "US_COMMON_EQUITY_ON_PRIMARY_VENUE",
+   "reasonAfter": "DORMANT_LISTING:PENNY_PRICE"
+  },
+  {
+   "securityId": "ref_NATH",
+   "ticker": "NATH",
+   "from": "REVIEW",
+   "to": "EXCLUDED",
+   "reasonBefore": "UNCONFIRMED:LISTING_INACTIVE",
+   "reasonAfter": "CONFIRMED_LISTING_ENDED:MASTER_INACTIVE"
+  },
+  {
+   "securityId": "ref_SCKT",
+   "ticker": "SCKT",
+   "from": "REVIEW",
+   "to": "EXCLUDED",
+   "reasonBefore": "UNCONFIRMED:OTC_VENUE_OUT_OF_CURRENT_POLICY",
+   "reasonAfter": "DORMANT_LISTING:PENNY_PRICE"
+  },
+  {
+   "securityId": "ref_GIFI",
+   "ticker": "GIFI",
+   "from": "REVIEW",
+   "to": "EXCLUDED",
+   "reasonBefore": "UNCONFIRMED:LISTING_INACTIVE",
+   "reasonAfter": "DORMANT_LISTING:FROZEN_CLOSE"
+  },
+  {
+   "securityId": "ref_DENN",
+   "ticker": "DENN",
+   "from": "ELIGIBLE",
+   "to": "EXCLUDED",
+   "reasonBefore": "US_COMMON_EQUITY_ON_PRIMARY_VENUE",
+   "reasonAfter": "DORMANT_LISTING:FROZEN_CLOSE"
+  },
+  {
+   "securityId": "ref_UBFO",
+   "ticker": "UBFO",
+   "from": "REVIEW",
+   "to": "EXCLUDED",
+   "reasonBefore": "UNCONFIRMED:LISTING_INACTIVE",
+   "reasonAfter": "DORMANT_LISTING:FROZEN_CLOSE"
+  },
+  {
+   "securityId": "ref_SVA",
+   "ticker": "SVA",
+   "from": "ELIGIBLE",
+   "to": "EXCLUDED",
+   "reasonBefore": "US_COMMON_EQUITY_ON_PRIMARY_VENUE",
+   "reasonAfter": "DORMANT_LISTING:FROZEN_CLOSE"
+  },
+  {
+   "securityId": "ref_ONCT",
+   "ticker": "ONCT",
+   "from": "REVIEW",
+   "to": "EXCLUDED",
+   "reasonBefore": "UNCONFIRMED:LISTING_INACTIVE",
+   "reasonAfter": "DORMANT_LISTING:FROZEN_CLOSE"
+  },
+  {
+   "securityId": "ref_EBTC",
+   "ticker": "EBTC",
+   "from": "REVIEW",
+   "to": "EXCLUDED",
+   "reasonBefore": "UNCONFIRMED:LISTING_INACTIVE",
+   "reasonAfter": "DORMANT_LISTING:FROZEN_CLOSE"
+  },
+  {
+   "securityId": "ref_TOVX",
+   "ticker": "TOVX",
+   "from": "ELIGIBLE",
+   "to": "EXCLUDED",
+   "reasonBefore": "US_COMMON_EQUITY_ON_PRIMARY_VENUE",
+   "reasonAfter": "DORMANT_LISTING:PENNY_PRICE"
+  },
+  {
+   "securityId": "ref_FFNW",
+   "ticker": "FFNW",
+   "from": "ELIGIBLE",
+   "to": "EXCLUDED",
+   "reasonBefore": "US_COMMON_EQUITY_ON_PRIMARY_VENUE",
+   "reasonAfter": "DORMANT_LISTING:FROZEN_CLOSE"
+  },
+  {
+   "securityId": "ref_CMRX",
+   "ticker": "CMRX",
+   "from": "REVIEW",
+   "to": "EXCLUDED",
+   "reasonBefore": "UNCONFIRMED:LISTING_INACTIVE",
+   "reasonAfter": "DORMANT_LISTING:FROZEN_CLOSE"
+  },
+  {
+   "securityId": "ref_SOBR",
+   "ticker": "SOBR",
+   "from": "REVIEW",
+   "to": "EXCLUDED",
+   "reasonBefore": "UNCONFIRMED:OTC_VENUE_OUT_OF_CURRENT_POLICY",
+   "reasonAfter": "DORMANT_LISTING:PENNY_PRICE"
+  },
+  {
+   "securityId": "ref_KPTI",
+   "ticker": "KPTI",
+   "from": "ELIGIBLE",
+   "to": "EXCLUDED",
+   "reasonBefore": "US_COMMON_EQUITY_ON_PRIMARY_VENUE",
+   "reasonAfter": "DORMANT_LISTING:PENNY_PRICE"
+  },
+  {
+   "securityId": "ref_SLAIY",
+   "ticker": "SLAIY",
+   "from": "ELIGIBLE",
+   "to": "EXCLUDED",
+   "reasonBefore": "US_COMMON_EQUITY_ON_PRIMARY_VENUE",
+   "reasonAfter": "DORMANT_LISTING:PENNY_PRICE"
+  },
+  {
+   "securityId": "ref_RVNC",
+   "ticker": "RVNC",
+   "from": "REVIEW",
+   "to": "EXCLUDED",
+   "reasonBefore": "UNCONFIRMED:LISTING_INACTIVE",
+   "reasonAfter": "DORMANT_LISTING:FROZEN_CLOSE"
+  },
+  {
+   "securityId": "ref_CORX",
+   "ticker": "CORX",
+   "from": "ELIGIBLE",
+   "to": "EXCLUDED",
+   "reasonBefore": "US_COMMON_EQUITY_ON_PRIMARY_VENUE",
+   "reasonAfter": "DORMANT_LISTING:FROZEN_CLOSE"
+  },
+  {
+   "securityId": "ref_EBR_B",
+   "ticker": "EBR-B",
+   "from": "REVIEW",
+   "to": "EXCLUDED",
+   "reasonBefore": "UNCONFIRMED:LISTING_INACTIVE",
+   "reasonAfter": "DORMANT_LISTING:FROZEN_CLOSE"
+  },
+  {
+   "securityId": "ref_LXP_P_C",
+   "ticker": "LXP-P-C",
+   "from": "SEPARATE_CLASS",
+   "to": "EXCLUDED",
+   "reasonBefore": "CONFIRMED_SEPARATE_CLASS:PREFERRED",
+   "reasonAfter": "CONFIRMED_LISTING_ENDED:MASTER_INACTIVE"
+  },
+  {
+   "securityId": "ref_FNGR",
+   "ticker": "FNGR",
+   "from": "ELIGIBLE",
+   "to": "EXCLUDED",
+   "reasonBefore": "US_COMMON_EQUITY_ON_PRIMARY_VENUE",
+   "reasonAfter": "DORMANT_LISTING:PENNY_PRICE"
+  },
+  {
+   "securityId": "ref_LILAV",
+   "ticker": "LILAV",
+   "from": "ELIGIBLE",
+   "to": "EXCLUDED",
+   "reasonBefore": "US_COMMON_EQUITY_ON_PRIMARY_VENUE",
+   "reasonAfter": "DORMANT_LISTING:FROZEN_CLOSE"
+  },
+  {
+   "securityId": "ref_LILKV",
+   "ticker": "LILKV",
+   "from": "ELIGIBLE",
+   "to": "EXCLUDED",
+   "reasonBefore": "US_COMMON_EQUITY_ON_PRIMARY_VENUE",
+   "reasonAfter": "DORMANT_LISTING:FROZEN_CLOSE"
+  },
+  {
+   "securityId": "ref_CCLDP",
+   "ticker": "CCLDP",
+   "from": "SEPARATE_CLASS",
+   "to": "EXCLUDED",
+   "reasonBefore": "CONFIRMED_SEPARATE_CLASS:PREFERRED",
+   "reasonAfter": "DORMANT_LISTING:FROZEN_CLOSE"
+  },
+  {
+   "securityId": "ref_RCM",
+   "ticker": "RCM",
+   "from": "ELIGIBLE",
+   "to": "EXCLUDED",
+   "reasonBefore": "US_COMMON_EQUITY_ON_PRIMARY_VENUE",
+   "reasonAfter": "DORMANT_LISTING:FROZEN_CLOSE"
+  },
+  {
+   "securityId": "ref_CETH",
+   "ticker": "CETH",
+   "from": "ELIGIBLE",
+   "to": "EXCLUDED",
+   "reasonBefore": "US_COMMON_EQUITY_ON_PRIMARY_VENUE",
+   "reasonAfter": "DORMANT_LISTING:FROZEN_CLOSE"
+  },
+  {
+   "securityId": "ref_GROM",
+   "ticker": "GROM",
+   "from": "ELIGIBLE",
+   "to": "EXCLUDED",
+   "reasonBefore": "US_COMMON_EQUITY_ON_PRIMARY_VENUE",
+   "reasonAfter": "DORMANT_LISTING:PENNY_PRICE"
+  },
+  {
+   "securityId": "ref_CHAI",
+   "ticker": "CHAI",
+   "from": "ELIGIBLE",
+   "to": "EXCLUDED",
+   "reasonBefore": "US_COMMON_EQUITY_ON_PRIMARY_VENUE",
+   "reasonAfter": "DORMANT_LISTING:PENNY_PRICE"
+  },
+  {
+   "securityId": "ref_DCPH",
+   "ticker": "DCPH",
+   "from": "ELIGIBLE",
+   "to": "EXCLUDED",
+   "reasonBefore": "US_COMMON_EQUITY_ON_PRIMARY_VENUE",
+   "reasonAfter": "DORMANT_LISTING:FROZEN_CLOSE"
+  },
+  {
+   "securityId": "ref_AREB",
+   "ticker": "AREB",
+   "from": "ELIGIBLE",
+   "to": "EXCLUDED",
+   "reasonBefore": "US_COMMON_EQUITY_ON_PRIMARY_VENUE",
+   "reasonAfter": "DORMANT_LISTING:PENNY_PRICE"
+  },
+  {
+   "securityId": "ref_CBCY",
+   "ticker": "CBCY",
+   "from": "ELIGIBLE",
+   "to": "EXCLUDED",
+   "reasonBefore": "US_COMMON_EQUITY_ON_PRIMARY_VENUE",
+   "reasonAfter": "DORMANT_LISTING:FROZEN_CLOSE"
+  },
+  {
+   "securityId": "ref_DVLT",
+   "ticker": "DVLT",
+   "from": "ELIGIBLE",
+   "to": "EXCLUDED",
+   "reasonBefore": "US_COMMON_EQUITY_ON_PRIMARY_VENUE",
+   "reasonAfter": "DORMANT_LISTING:PENNY_PRICE"
+  },
+  {
+   "securityId": "ref_XTKG",
+   "ticker": "XTKG",
+   "from": "REVIEW",
+   "to": "EXCLUDED",
+   "reasonBefore": "UNCONFIRMED:LISTING_INACTIVE",
+   "reasonAfter": "DORMANT_LISTING:FROZEN_CLOSE"
+  },
+  {
+   "securityId": "ref_OXSQZ",
+   "ticker": "OXSQZ",
+   "from": "REVIEW",
+   "to": "EXCLUDED",
+   "reasonBefore": "UNCONFIRMED:LISTING_INACTIVE",
+   "reasonAfter": "DORMANT_LISTING:FROZEN_CLOSE"
+  },
+  {
+   "securityId": "ref_CBO_P_A",
+   "ticker": "CBO-P-A",
+   "from": "SEPARATE_CLASS",
+   "to": "EXCLUDED",
+   "reasonBefore": "CONFIRMED_SEPARATE_CLASS:PREFERRED",
+   "reasonAfter": "DORMANT_LISTING:FROZEN_CLOSE"
+  },
+  {
+   "securityId": "ref_ILLRW",
+   "ticker": "ILLRW",
+   "from": "REVIEW",
+   "to": "EXCLUDED",
+   "reasonBefore": "UNCONFIRMED:CLASS_WARRANT_NOT_AN_EQUITY",
+   "reasonAfter": "DORMANT_LISTING:PENNY_PRICE"
+  },
+  {
+   "securityId": "ref_CFB",
+   "ticker": "CFB",
+   "from": "REVIEW",
+   "to": "EXCLUDED",
+   "reasonBefore": "UNCONFIRMED:LISTING_INACTIVE",
+   "reasonAfter": "DORMANT_LISTING:FROZEN_CLOSE"
+  },
+  {
+   "securityId": "ref_FTAIP",
+   "ticker": "FTAIP",
+   "from": "SEPARATE_CLASS",
+   "to": "EXCLUDED",
+   "reasonBefore": "CONFIRMED_SEPARATE_CLASS:PREFERRED",
+   "reasonAfter": "DORMANT_LISTING:FROZEN_CLOSE"
+  },
+  {
+   "securityId": "ref_NHPAP",
+   "ticker": "NHPAP",
+   "from": "REVIEW",
+   "to": "EXCLUDED",
+   "reasonBefore": "UNCONFIRMED:CLASS_PREFERRED_SEPARATE_FROM_PRIMARY_COMMON_EQUITY",
+   "reasonAfter": "DORMANT_LISTING:FROZEN_CLOSE"
+  },
+  {
+   "securityId": "ref_MBNKP",
+   "ticker": "MBNKP",
+   "from": "REVIEW",
+   "to": "EXCLUDED",
+   "reasonBefore": "UNCONFIRMED:CLASS_PREFERRED_SEPARATE_FROM_PRIMARY_COMMON_EQUITY",
+   "reasonAfter": "DORMANT_LISTING:FROZEN_CLOSE"
+  },
+  {
+   "securityId": "ref_MDRRP",
+   "ticker": "MDRRP",
+   "from": "SEPARATE_CLASS",
+   "to": "EXCLUDED",
+   "reasonBefore": "CONFIRMED_SEPARATE_CLASS:PREFERRED",
+   "reasonAfter": "DORMANT_LISTING:FROZEN_CLOSE"
+  },
+  {
+   "securityId": "ref_ZZK",
+   "ticker": "ZZK",
+   "from": "ELIGIBLE",
+   "to": "EXCLUDED",
+   "reasonBefore": "US_COMMON_EQUITY_ON_PRIMARY_VENUE",
+   "reasonAfter": "DORMANT_LISTING:FROZEN_CLOSE"
+  },
+  {
+   "securityId": "ref_FTHM",
+   "ticker": "FTHM",
+   "from": "ELIGIBLE",
+   "to": "EXCLUDED",
+   "reasonBefore": "US_COMMON_EQUITY_ON_PRIMARY_VENUE",
+   "reasonAfter": "DORMANT_LISTING:PENNY_PRICE"
+  },
+  {
+   "securityId": "ref_CVAC",
+   "ticker": "CVAC",
+   "from": "REVIEW",
+   "to": "EXCLUDED",
+   "reasonBefore": "UNCONFIRMED:LISTING_INACTIVE",
+   "reasonAfter": "DORMANT_LISTING:FROZEN_CLOSE"
+  },
+  {
+   "securityId": "ref_SCCC",
+   "ticker": "SCCC",
+   "from": "REVIEW",
+   "to": "EXCLUDED",
+   "reasonBefore": "UNCONFIRMED:LISTING_INACTIVE",
+   "reasonAfter": "DORMANT_LISTING:FROZEN_CLOSE"
+  },
+  {
+   "securityId": "ref_GETY",
+   "ticker": "GETY",
+   "from": "ELIGIBLE",
+   "to": "EXCLUDED",
+   "reasonBefore": "US_COMMON_EQUITY_ON_PRIMARY_VENUE",
+   "reasonAfter": "DORMANT_LISTING:PENNY_PRICE"
+  },
+  {
+   "securityId": "ref_OZON",
+   "ticker": "OZON",
+   "from": "ELIGIBLE",
+   "to": "EXCLUDED",
+   "reasonBefore": "US_COMMON_EQUITY_ON_PRIMARY_VENUE",
+   "reasonAfter": "DORMANT_LISTING:FROZEN_CLOSE"
+  },
+  {
+   "securityId": "ref_VVOS",
+   "ticker": "VVOS",
+   "from": "ELIGIBLE",
+   "to": "EXCLUDED",
+   "reasonBefore": "US_COMMON_EQUITY_ON_PRIMARY_VENUE",
+   "reasonAfter": "DORMANT_LISTING:PENNY_PRICE"
+  },
+  {
+   "securityId": "ref_HYZN",
+   "ticker": "HYZN",
+   "from": "REVIEW",
+   "to": "EXCLUDED",
+   "reasonBefore": "UNCONFIRMED:LISTING_INACTIVE",
+   "reasonAfter": "DORMANT_LISTING:FROZEN_CLOSE"
+  },
+  {
+   "securityId": "ref_GRCL",
+   "ticker": "GRCL",
+   "from": "ELIGIBLE",
+   "to": "EXCLUDED",
+   "reasonBefore": "US_COMMON_EQUITY_ON_PRIMARY_VENUE",
+   "reasonAfter": "DORMANT_LISTING:FROZEN_CLOSE"
+  },
+  {
+   "securityId": "ref_LANDM",
+   "ticker": "LANDM",
+   "from": "SEPARATE_CLASS",
+   "to": "EXCLUDED",
+   "reasonBefore": "CONFIRMED_SEPARATE_CLASS:PREFERRED",
+   "reasonAfter": "DORMANT_LISTING:FROZEN_CLOSE"
+  },
+  {
+   "securityId": "ref_TIRX",
+   "ticker": "TIRX",
+   "from": "REVIEW",
+   "to": "EXCLUDED",
+   "reasonBefore": "UNCONFIRMED:LISTING_INACTIVE",
+   "reasonAfter": "DORMANT_LISTING:FROZEN_CLOSE"
+  },
+  {
+   "securityId": "ref_ATCH",
+   "ticker": "ATCH",
+   "from": "ELIGIBLE",
+   "to": "EXCLUDED",
+   "reasonBefore": "US_COMMON_EQUITY_ON_PRIMARY_VENUE",
+   "reasonAfter": "DORMANT_LISTING:PENNY_PRICE"
+  },
+  {
+   "securityId": "ref_FTAIN",
+   "ticker": "FTAIN",
+   "from": "SEPARATE_CLASS",
+   "to": "EXCLUDED",
+   "reasonBefore": "CONFIRMED_SEPARATE_CLASS:PREFERRED",
+   "reasonAfter": "DORMANT_LISTING:FROZEN_CLOSE"
+  },
+  {
+   "securityId": "ref_OLK",
+   "ticker": "OLK",
+   "from": "ELIGIBLE",
+   "to": "EXCLUDED",
+   "reasonBefore": "US_COMMON_EQUITY_ON_PRIMARY_VENUE",
+   "reasonAfter": "DORMANT_LISTING:FROZEN_CLOSE"
+  },
+  {
+   "securityId": "ref_ACHL",
+   "ticker": "ACHL",
+   "from": "REVIEW",
+   "to": "EXCLUDED",
+   "reasonBefore": "UNCONFIRMED:LISTING_INACTIVE",
+   "reasonAfter": "DORMANT_LISTING:FROZEN_CLOSE"
+  },
+  {
+   "securityId": "ref_CVII",
+   "ticker": "CVII",
+   "from": "ELIGIBLE",
+   "to": "EXCLUDED",
+   "reasonBefore": "US_COMMON_EQUITY_ON_PRIMARY_VENUE",
+   "reasonAfter": "DORMANT_LISTING:FROZEN_CLOSE"
+  },
+  {
+   "securityId": "ref_VECT",
+   "ticker": "VECT",
+   "from": "ELIGIBLE",
+   "to": "EXCLUDED",
+   "reasonBefore": "US_COMMON_EQUITY_ON_PRIMARY_VENUE",
+   "reasonAfter": "DORMANT_LISTING:FROZEN_CLOSE"
+  },
+  {
+   "securityId": "ref_FSNB",
+   "ticker": "FSNB",
+   "from": "SEPARATE_CLASS",
+   "to": "EXCLUDED",
+   "reasonBefore": "CONFIRMED_SEPARATE_CLASS:SPAC",
+   "reasonAfter": "DORMANT_LISTING:FROZEN_CLOSE"
+  },
+  {
+   "securityId": "ref_AILE",
+   "ticker": "AILE",
+   "from": "ELIGIBLE",
+   "to": "EXCLUDED",
+   "reasonBefore": "US_COMMON_EQUITY_ON_PRIMARY_VENUE",
+   "reasonAfter": "DORMANT_LISTING:FROZEN_CLOSE"
+  },
+  {
+   "securityId": "ref_BRNS",
+   "ticker": "BRNS",
+   "from": "ELIGIBLE",
+   "to": "EXCLUDED",
+   "reasonBefore": "US_COMMON_EQUITY_ON_PRIMARY_VENUE",
+   "reasonAfter": "DORMANT_LISTING:FROZEN_CLOSE"
+  },
+  {
+   "securityId": "ref_ROSS",
+   "ticker": "ROSS",
+   "from": "SEPARATE_CLASS",
+   "to": "EXCLUDED",
+   "reasonBefore": "CONFIRMED_SEPARATE_CLASS:SPAC",
+   "reasonAfter": "DORMANT_LISTING:FROZEN_CLOSE"
+  },
+  {
+   "securityId": "ref_ATCOL",
+   "ticker": "ATCOL",
+   "from": "REVIEW",
+   "to": "EXCLUDED",
+   "reasonBefore": "UNCONFIRMED:LISTING_INACTIVE",
+   "reasonAfter": "DORMANT_LISTING:FROZEN_CLOSE"
+  },
+  {
+   "securityId": "ref_SNCRL",
+   "ticker": "SNCRL",
+   "from": "REVIEW",
+   "to": "EXCLUDED",
+   "reasonBefore": "UNCONFIRMED:LISTING_INACTIVE",
+   "reasonAfter": "DORMANT_LISTING:FROZEN_CLOSE"
+  },
+  {
+   "securityId": "ref_SHFS",
+   "ticker": "SHFS",
+   "from": "REVIEW",
+   "to": "EXCLUDED",
+   "reasonBefore": "UNCONFIRMED:OTC_VENUE_OUT_OF_CURRENT_POLICY",
+   "reasonAfter": "DORMANT_LISTING:PENNY_PRICE"
+  },
+  {
+   "securityId": "ref_NOVV",
+   "ticker": "NOVV",
+   "from": "SEPARATE_CLASS",
+   "to": "EXCLUDED",
+   "reasonBefore": "CONFIRMED_SEPARATE_CLASS:SPAC",
+   "reasonAfter": "DORMANT_LISTING:FROZEN_CLOSE"
+  },
+  {
+   "securityId": "ref_NHPBP",
+   "ticker": "NHPBP",
+   "from": "REVIEW",
+   "to": "EXCLUDED",
+   "reasonBefore": "UNCONFIRMED:CLASS_PREFERRED_SEPARATE_FROM_PRIMARY_COMMON_EQUITY",
+   "reasonAfter": "DORMANT_LISTING:FROZEN_CLOSE"
+  },
+  {
+   "securityId": "ref_XPVVV",
+   "ticker": "XPVVV",
+   "from": "ELIGIBLE",
+   "to": "EXCLUDED",
+   "reasonBefore": "US_COMMON_EQUITY_ON_PRIMARY_VENUE",
+   "reasonAfter": "DORMANT_LISTING:FROZEN_CLOSE"
+  },
+  {
+   "securityId": "ref_VLCN",
+   "ticker": "VLCN",
+   "from": "ELIGIBLE",
+   "to": "EXCLUDED",
+   "reasonBefore": "US_COMMON_EQUITY_ON_PRIMARY_VENUE",
+   "reasonAfter": "DORMANT_LISTING:FROZEN_CLOSE"
+  },
+  {
+   "securityId": "ref_EICA",
+   "ticker": "EICA",
+   "from": "REVIEW",
+   "to": "EXCLUDED",
+   "reasonBefore": "UNCONFIRMED:LISTING_INACTIVE",
+   "reasonAfter": "CONFIRMED_LISTING_ENDED:MASTER_INACTIVE"
+  },
+  {
+   "securityId": "ref_FOSLL",
+   "ticker": "FOSLL",
+   "from": "REVIEW",
+   "to": "EXCLUDED",
+   "reasonBefore": "UNCONFIRMED:LISTING_INACTIVE",
+   "reasonAfter": "DORMANT_LISTING:FROZEN_CLOSE"
+  },
+  {
+   "securityId": "ref_PIK",
+   "ticker": "PIK",
+   "from": "ELIGIBLE",
+   "to": "EXCLUDED",
+   "reasonBefore": "US_COMMON_EQUITY_ON_PRIMARY_VENUE",
+   "reasonAfter": "DORMANT_LISTING:FROZEN_CLOSE"
+  },
+  {
+   "securityId": "ref_WEAV",
+   "ticker": "WEAV",
+   "from": "REVIEW",
+   "to": "EXCLUDED",
+   "reasonBefore": "UNCONFIRMED:LISTING_INACTIVE",
+   "reasonAfter": "CONFIRMED_LISTING_ENDED:MASTER_INACTIVE"
+  },
+  {
+   "securityId": "ref_BMAC",
+   "ticker": "BMAC",
+   "from": "SEPARATE_CLASS",
+   "to": "EXCLUDED",
+   "reasonBefore": "CONFIRMED_SEPARATE_CLASS:SPAC",
+   "reasonAfter": "DORMANT_LISTING:FROZEN_CLOSE"
+  },
+  {
+   "securityId": "ref_ARBKL",
+   "ticker": "ARBKL",
+   "from": "REVIEW",
+   "to": "EXCLUDED",
+   "reasonBefore": "UNCONFIRMED:LISTING_INACTIVE",
+   "reasonAfter": "DORMANT_LISTING:FROZEN_CLOSE"
+  },
+  {
+   "securityId": "ref_AMZE",
+   "ticker": "AMZE",
+   "from": "ELIGIBLE",
+   "to": "EXCLUDED",
+   "reasonBefore": "US_COMMON_EQUITY_ON_PRIMARY_VENUE",
+   "reasonAfter": "DORMANT_LISTING:PENNY_PRICE"
+  },
+  {
+   "securityId": "ref_BWNB",
+   "ticker": "BWNB",
+   "from": "REVIEW",
+   "to": "EXCLUDED",
+   "reasonBefore": "UNCONFIRMED:LISTING_INACTIVE",
+   "reasonAfter": "DORMANT_LISTING:FROZEN_CLOSE"
+  },
+  {
+   "securityId": "ref_VSEE",
+   "ticker": "VSEE",
+   "from": "REVIEW",
+   "to": "EXCLUDED",
+   "reasonBefore": "UNCONFIRMED:OTC_VENUE_OUT_OF_CURRENT_POLICY",
+   "reasonAfter": "DORMANT_LISTING:PENNY_PRICE"
+  },
+  {
+   "securityId": "ref_FRBN",
+   "ticker": "FRBN",
+   "from": "SEPARATE_CLASS",
+   "to": "EXCLUDED",
+   "reasonBefore": "CONFIRMED_SEPARATE_CLASS:SPAC",
+   "reasonAfter": "DORMANT_LISTING:FROZEN_CLOSE"
+  },
+  {
+   "securityId": "ref_CCLDO",
+   "ticker": "CCLDO",
+   "from": "SEPARATE_CLASS",
+   "to": "EXCLUDED",
+   "reasonBefore": "CONFIRMED_SEPARATE_CLASS:PREFERRED",
+   "reasonAfter": "DORMANT_LISTING:FROZEN_CLOSE"
+  },
+  {
+   "securityId": "ref_DRCT",
+   "ticker": "DRCT",
+   "from": "ELIGIBLE",
+   "to": "EXCLUDED",
+   "reasonBefore": "US_COMMON_EQUITY_ON_PRIMARY_VENUE",
+   "reasonAfter": "DORMANT_LISTING:PENNY_PRICE"
+  },
+  {
+   "securityId": "ref_TETE",
+   "ticker": "TETE",
+   "from": "SEPARATE_CLASS",
+   "to": "EXCLUDED",
+   "reasonBefore": "CONFIRMED_SEPARATE_CLASS:SPAC",
+   "reasonAfter": "DORMANT_LISTING:FROZEN_CLOSE"
+  },
+  {
+   "securityId": "ref_DUET",
+   "ticker": "DUET",
+   "from": "SEPARATE_CLASS",
+   "to": "EXCLUDED",
+   "reasonBefore": "CONFIRMED_SEPARATE_CLASS:SPAC",
+   "reasonAfter": "DORMANT_LISTING:FROZEN_CLOSE"
+  },
+  {
+   "securityId": "ref_CLRCU",
+   "ticker": "CLRCU",
+   "from": "REVIEW",
+   "to": "EXCLUDED",
+   "reasonBefore": "UNCONFIRMED:CLASS_UNIT_NOT_AN_EQUITY",
+   "reasonAfter": "DORMANT_LISTING:FROZEN_CLOSE"
+  },
+  {
+   "securityId": "ref_MCACU",
+   "ticker": "MCACU",
+   "from": "REVIEW",
+   "to": "EXCLUDED",
+   "reasonBefore": "UNCONFIRMED:CLASS_UNIT_NOT_AN_EQUITY",
+   "reasonAfter": "DORMANT_LISTING:FROZEN_CLOSE"
+  },
+  {
+   "securityId": "ref_ASNS",
+   "ticker": "ASNS",
+   "from": "ELIGIBLE",
+   "to": "EXCLUDED",
+   "reasonBefore": "US_COMMON_EQUITY_ON_PRIMARY_VENUE",
+   "reasonAfter": "DORMANT_LISTING:PENNY_PRICE"
+  },
+  {
+   "securityId": "ref_MCACR",
+   "ticker": "MCACR",
+   "from": "REVIEW",
+   "to": "EXCLUDED",
+   "reasonBefore": "UNCONFIRMED:CLASS_RIGHT_NOT_AN_EQUITY",
+   "reasonAfter": "DORMANT_LISTING:FROZEN_CLOSE"
+  },
+  {
+   "securityId": "ref_RENE",
+   "ticker": "RENE",
+   "from": "ELIGIBLE",
+   "to": "EXCLUDED",
+   "reasonBefore": "US_COMMON_EQUITY_ON_PRIMARY_VENUE",
+   "reasonAfter": "DORMANT_LISTING:FROZEN_CLOSE"
+  },
+  {
+   "securityId": "ref_STBX",
+   "ticker": "STBX",
+   "from": "ELIGIBLE",
+   "to": "EXCLUDED",
+   "reasonBefore": "US_COMMON_EQUITY_ON_PRIMARY_VENUE",
+   "reasonAfter": "DORMANT_LISTING:FROZEN_CLOSE"
+  },
+  {
+   "securityId": "ref_THRD",
+   "ticker": "THRD",
+   "from": "ELIGIBLE",
+   "to": "EXCLUDED",
+   "reasonBefore": "US_COMMON_EQUITY_ON_PRIMARY_VENUE",
+   "reasonAfter": "DORMANT_LISTING:FROZEN_CLOSE"
+  },
+  {
+   "securityId": "ref_ATMC",
+   "ticker": "ATMC",
+   "from": "SEPARATE_CLASS",
+   "to": "EXCLUDED",
+   "reasonBefore": "CONFIRMED_SEPARATE_CLASS:SPAC",
+   "reasonAfter": "DORMANT_LISTING:FROZEN_CLOSE"
+  },
+  {
+   "securityId": "ref_TOROV",
+   "ticker": "TOROV",
+   "from": "ELIGIBLE",
+   "to": "EXCLUDED",
+   "reasonBefore": "US_COMMON_EQUITY_ON_PRIMARY_VENUE",
+   "reasonAfter": "DORMANT_LISTING:FROZEN_CLOSE"
+  },
+  {
+   "securityId": "ref_CHSN",
+   "ticker": "CHSN",
+   "from": "ELIGIBLE",
+   "to": "EXCLUDED",
+   "reasonBefore": "US_COMMON_EQUITY_ON_PRIMARY_VENUE",
+   "reasonAfter": "DORMANT_LISTING:PENNY_PRICE"
+  },
+  {
+   "securityId": "ref_SHLT",
+   "ticker": "SHLT",
+   "from": "SEPARATE_CLASS",
+   "to": "EXCLUDED",
+   "reasonBefore": "CONFIRMED_SEPARATE_CLASS:ADR",
+   "reasonAfter": "DORMANT_LISTING:FROZEN_CLOSE"
+  },
+  {
+   "securityId": "ref_GDHG",
+   "ticker": "GDHG",
+   "from": "ELIGIBLE",
+   "to": "EXCLUDED",
+   "reasonBefore": "US_COMMON_EQUITY_ON_PRIMARY_VENUE",
+   "reasonAfter": "DORMANT_LISTING:PENNY_PRICE"
+  },
+  {
+   "securityId": "ref_SLRN",
+   "ticker": "SLRN",
+   "from": "REVIEW",
+   "to": "EXCLUDED",
+   "reasonBefore": "UNCONFIRMED:LISTING_INACTIVE",
+   "reasonAfter": "DORMANT_LISTING:FROZEN_CLOSE"
+  },
+  {
+   "securityId": "ref_PBK",
+   "ticker": "PBK",
+   "from": "ELIGIBLE",
+   "to": "EXCLUDED",
+   "reasonBefore": "US_COMMON_EQUITY_ON_PRIMARY_VENUE",
+   "reasonAfter": "DORMANT_LISTING:PENNY_PRICE"
+  },
+  {
+   "securityId": "ref_FRES",
+   "ticker": "FRES",
+   "from": "ELIGIBLE",
+   "to": "EXCLUDED",
+   "reasonBefore": "US_COMMON_EQUITY_ON_PRIMARY_VENUE",
+   "reasonAfter": "DORMANT_LISTING:FROZEN_CLOSE"
+  },
+  {
+   "securityId": "ref_PHXM",
+   "ticker": "PHXM",
+   "from": "SEPARATE_CLASS",
+   "to": "EXCLUDED",
+   "reasonBefore": "CONFIRMED_SEPARATE_CLASS:ADR",
+   "reasonAfter": "DORMANT_LISTING:FROZEN_CLOSE"
+  },
+  {
+   "securityId": "ref_ESHA",
+   "ticker": "ESHA",
+   "from": "SEPARATE_CLASS",
+   "to": "EXCLUDED",
+   "reasonBefore": "CONFIRMED_SEPARATE_CLASS:SPAC",
+   "reasonAfter": "DORMANT_LISTING:FROZEN_CLOSE"
+  },
+  {
+   "securityId": "ref_PXDT",
+   "ticker": "PXDT",
+   "from": "ELIGIBLE",
+   "to": "EXCLUDED",
+   "reasonBefore": "US_COMMON_EQUITY_ON_PRIMARY_VENUE",
+   "reasonAfter": "DORMANT_LISTING:FROZEN_CLOSE"
+  },
+  {
+   "securityId": "ref_AACB",
+   "ticker": "AACB",
+   "from": "REVIEW",
+   "to": "EXCLUDED",
+   "reasonBefore": "UNCONFIRMED:LISTING_INACTIVE",
+   "reasonAfter": "DORMANT_LISTING:FROZEN_CLOSE"
+  },
+  {
+   "securityId": "ref_AAPGV",
+   "ticker": "AAPGV",
+   "from": "SEPARATE_CLASS",
+   "to": "EXCLUDED",
+   "reasonBefore": "CONFIRMED_SEPARATE_CLASS:ADR",
+   "reasonAfter": "DORMANT_LISTING:FROZEN_CLOSE"
+  },
+  {
+   "securityId": "ref_ABL",
+   "ticker": "ABL",
+   "from": "ELIGIBLE",
+   "to": "EXCLUDED",
+   "reasonBefore": "US_COMMON_EQUITY_ON_PRIMARY_VENUE",
+   "reasonAfter": "DORMANT_LISTING:FROZEN_CLOSE"
+  },
+  {
+   "securityId": "ref_ADBT",
+   "ticker": "ADBT",
+   "from": "ELIGIBLE",
+   "to": "EXCLUDED",
+   "reasonBefore": "US_COMMON_EQUITY_ON_PRIMARY_VENUE",
+   "reasonAfter": "DORMANT_LISTING:PENNY_PRICE"
+  },
+  {
+   "securityId": "ref_ADEX",
+   "ticker": "ADEX",
+   "from": "ELIGIBLE",
+   "to": "EXCLUDED",
+   "reasonBefore": "US_COMMON_EQUITY_ON_PRIMARY_VENUE",
+   "reasonAfter": "DORMANT_LISTING:FROZEN_CLOSE"
+  },
+  {
+   "securityId": "ref_AMPGZ",
+   "ticker": "AMPGZ",
+   "from": "ELIGIBLE",
+   "to": "EXCLUDED",
+   "reasonBefore": "US_COMMON_EQUITY_ON_PRIMARY_VENUE",
+   "reasonAfter": "DORMANT_LISTING:PENNY_PRICE"
+  },
+  {
+   "securityId": "ref_ANABV",
+   "ticker": "ANABV",
+   "from": "ELIGIBLE",
+   "to": "EXCLUDED",
+   "reasonBefore": "US_COMMON_EQUITY_ON_PRIMARY_VENUE",
+   "reasonAfter": "DORMANT_LISTING:FROZEN_CLOSE"
+  },
+  {
+   "securityId": "ref_ANGIV",
+   "ticker": "ANGIV",
+   "from": "ELIGIBLE",
+   "to": "EXCLUDED",
+   "reasonBefore": "US_COMMON_EQUITY_ON_PRIMARY_VENUE",
+   "reasonAfter": "DORMANT_LISTING:FROZEN_CLOSE"
+  },
+  {
+   "securityId": "ref_APAD",
+   "ticker": "APAD",
+   "from": "REVIEW",
+   "to": "EXCLUDED",
+   "reasonBefore": "UNCONFIRMED:LISTING_INACTIVE",
+   "reasonAfter": "DORMANT_LISTING:FROZEN_CLOSE"
+  },
+  {
+   "securityId": "ref_ATMV",
+   "ticker": "ATMV",
+   "from": "ELIGIBLE",
+   "to": "EXCLUDED",
+   "reasonBefore": "US_COMMON_EQUITY_ON_PRIMARY_VENUE",
+   "reasonAfter": "DORMANT_LISTING:FROZEN_CLOSE"
+  },
+  {
+   "securityId": "ref_BAYA",
+   "ticker": "BAYA",
+   "from": "SEPARATE_CLASS",
+   "to": "EXCLUDED",
+   "reasonBefore": "CONFIRMED_SEPARATE_CLASS:SPAC",
+   "reasonAfter": "DORMANT_LISTING:FROZEN_CLOSE"
+  },
+  {
+   "securityId": "ref_BBCQ",
+   "ticker": "BBCQ",
+   "from": "SEPARATE_CLASS",
+   "to": "EXCLUDED",
+   "reasonBefore": "CONFIRMED_SEPARATE_CLASS:SPAC",
+   "reasonAfter": "DORMANT_LISTING:FROZEN_CLOSE"
+  },
+  {
+   "securityId": "ref_BFIIW",
+   "ticker": "BFIIW",
+   "from": "REVIEW",
+   "to": "EXCLUDED",
+   "reasonBefore": "UNCONFIRMED:CLASS_WARRANT_NOT_AN_EQUITY",
+   "reasonAfter": "DORMANT_LISTING:FROZEN_CLOSE"
+  },
+  {
+   "securityId": "ref_BGL",
+   "ticker": "BGL",
+   "from": "ELIGIBLE",
+   "to": "EXCLUDED",
+   "reasonBefore": "US_COMMON_EQUITY_ON_PRIMARY_VENUE",
+   "reasonAfter": "DORMANT_LISTING:PENNY_PRICE"
+  },
+  {
+   "securityId": "ref_BIOR",
+   "ticker": "BIOR",
+   "from": "ELIGIBLE",
+   "to": "EXCLUDED",
+   "reasonBefore": "US_COMMON_EQUITY_ON_PRIMARY_VENUE",
+   "reasonAfter": "DORMANT_LISTING:FROZEN_CLOSE"
+  },
+  {
+   "securityId": "ref_BLAC",
+   "ticker": "BLAC",
+   "from": "SEPARATE_CLASS",
+   "to": "EXCLUDED",
+   "reasonBefore": "CONFIRMED_SEPARATE_CLASS:SPAC",
+   "reasonAfter": "DORMANT_LISTING:FROZEN_CLOSE"
+  },
+  {
+   "securityId": "ref_BNZI",
+   "ticker": "BNZI",
+   "from": "ELIGIBLE",
+   "to": "EXCLUDED",
+   "reasonBefore": "US_COMMON_EQUITY_ON_PRIMARY_VENUE",
+   "reasonAfter": "DORMANT_LISTING:FROZEN_CLOSE"
+  },
+  {
+   "securityId": "ref_CCCX",
+   "ticker": "CCCX",
+   "from": "REVIEW",
+   "to": "EXCLUDED",
+   "reasonBefore": "UNCONFIRMED:LISTING_INACTIVE",
+   "reasonAfter": "DORMANT_LISTING:FROZEN_CLOSE"
+  },
+  {
+   "securityId": "ref_CCCXW",
+   "ticker": "CCCXW",
+   "from": "REVIEW",
+   "to": "EXCLUDED",
+   "reasonBefore": "UNCONFIRMED:CLASS_WARRANT_NOT_AN_EQUITY",
+   "reasonAfter": "DORMANT_LISTING:FROZEN_CLOSE"
+  },
+  {
+   "securityId": "ref_CERO",
+   "ticker": "CERO",
+   "from": "ELIGIBLE",
+   "to": "EXCLUDED",
+   "reasonBefore": "US_COMMON_EQUITY_ON_PRIMARY_VENUE",
+   "reasonAfter": "DORMANT_LISTING:PENNY_PRICE"
+  },
+  {
+   "securityId": "ref_CMCSV",
+   "ticker": "CMCSV",
+   "from": "ELIGIBLE",
+   "to": "EXCLUDED",
+   "reasonBefore": "US_COMMON_EQUITY_ON_PRIMARY_VENUE",
+   "reasonAfter": "DORMANT_LISTING:FROZEN_CLOSE"
+  },
+  {
+   "securityId": "ref_CMPOV",
+   "ticker": "CMPOV",
+   "from": "ELIGIBLE",
+   "to": "EXCLUDED",
+   "reasonBefore": "US_COMMON_EQUITY_ON_PRIMARY_VENUE",
+   "reasonAfter": "DORMANT_LISTING:FROZEN_CLOSE"
+  },
+  {
+   "securityId": "ref_COLA",
+   "ticker": "COLA",
+   "from": "SEPARATE_CLASS",
+   "to": "EXCLUDED",
+   "reasonBefore": "CONFIRMED_SEPARATE_CLASS:SPAC",
+   "reasonAfter": "DORMANT_LISTING:FROZEN_CLOSE"
+  },
+  {
+   "securityId": "ref_CONN",
+   "ticker": "CONN",
+   "from": "ELIGIBLE",
+   "to": "EXCLUDED",
+   "reasonBefore": "US_COMMON_EQUITY_ON_PRIMARY_VENUE",
+   "reasonAfter": "DORMANT_LISTING:FROZEN_CLOSE"
+  },
+  {
+   "securityId": "ref_CPNX",
+   "ticker": "CPNX",
+   "from": "REVIEW",
+   "to": "EXCLUDED",
+   "reasonBefore": "UNCONFIRMED:LISTING_INACTIVE",
+   "reasonAfter": "CONFIRMED_LISTING_ENDED:MASTER_INACTIVE"
+  },
+  {
+   "securityId": "ref_CPTAF",
+   "ticker": "CPTAF",
+   "from": "ELIGIBLE",
+   "to": "EXCLUDED",
+   "reasonBefore": "US_COMMON_EQUITY_ON_PRIMARY_VENUE",
+   "reasonAfter": "DORMANT_LISTING:PENNY_PRICE"
+  },
+  {
+   "securityId": "ref_CSWI",
+   "ticker": "CSWI",
+   "from": "ELIGIBLE",
+   "to": "EXCLUDED",
+   "reasonBefore": "US_COMMON_EQUITY_ON_PRIMARY_VENUE",
+   "reasonAfter": "DORMANT_LISTING:FROZEN_CLOSE"
+  },
+  {
+   "securityId": "ref_DMN",
+   "ticker": "DMN",
+   "from": "ELIGIBLE",
+   "to": "EXCLUDED",
+   "reasonBefore": "US_COMMON_EQUITY_ON_PRIMARY_VENUE",
+   "reasonAfter": "DORMANT_LISTING:FROZEN_CLOSE"
+  },
+  {
+   "securityId": "ref_DRNL",
+   "ticker": "DRNL",
+   "from": "ELIGIBLE",
+   "to": "EXCLUDED",
+   "reasonBefore": "US_COMMON_EQUITY_ON_PRIMARY_VENUE",
+   "reasonAfter": "DORMANT_LISTING:FROZEN_CLOSE"
+  },
+  {
+   "securityId": "ref_DYCQ",
+   "ticker": "DYCQ",
+   "from": "SEPARATE_CLASS",
+   "to": "EXCLUDED",
+   "reasonBefore": "CONFIRMED_SEPARATE_CLASS:SPAC",
+   "reasonAfter": "DORMANT_LISTING:FROZEN_CLOSE"
+  },
+  {
+   "securityId": "ref_EFTY",
+   "ticker": "EFTY",
+   "from": "ELIGIBLE",
+   "to": "EXCLUDED",
+   "reasonBefore": "US_COMMON_EQUITY_ON_PRIMARY_VENUE",
+   "reasonAfter": "DORMANT_LISTING:FROZEN_CLOSE"
+  },
+  {
+   "securityId": "ref_ESEAV",
+   "ticker": "ESEAV",
+   "from": "ELIGIBLE",
+   "to": "EXCLUDED",
+   "reasonBefore": "US_COMMON_EQUITY_ON_PRIMARY_VENUE",
+   "reasonAfter": "DORMANT_LISTING:FROZEN_CLOSE"
+  },
+  {
+   "securityId": "ref_EZFL",
+   "ticker": "EZFL",
+   "from": "ELIGIBLE",
+   "to": "EXCLUDED",
+   "reasonBefore": "US_COMMON_EQUITY_ON_PRIMARY_VENUE",
+   "reasonAfter": "DORMANT_LISTING:FROZEN_CLOSE"
+  },
+  {
+   "securityId": "ref_FATAV",
+   "ticker": "FATAV",
+   "from": "ELIGIBLE",
+   "to": "EXCLUDED",
+   "reasonBefore": "US_COMMON_EQUITY_ON_PRIMARY_VENUE",
+   "reasonAfter": "DORMANT_LISTING:FROZEN_CLOSE"
+  },
+  {
+   "securityId": "ref_FATBV",
+   "ticker": "FATBV",
+   "from": "ELIGIBLE",
+   "to": "EXCLUDED",
+   "reasonBefore": "US_COMMON_EQUITY_ON_PRIMARY_VENUE",
+   "reasonAfter": "DORMANT_LISTING:FROZEN_CLOSE"
+  },
+  {
+   "securityId": "ref_FCHL",
+   "ticker": "FCHL",
+   "from": "ELIGIBLE",
+   "to": "EXCLUDED",
+   "reasonBefore": "US_COMMON_EQUITY_ON_PRIMARY_VENUE",
+   "reasonAfter": "DORMANT_LISTING:PENNY_PRICE"
+  },
+  {
+   "securityId": "ref_FITBI",
+   "ticker": "FITBI",
+   "from": "SEPARATE_CLASS",
+   "to": "EXCLUDED",
+   "reasonBefore": "CONFIRMED_SEPARATE_CLASS:PREFERRED",
+   "reasonAfter": "DORMANT_LISTING:FROZEN_CLOSE"
+  },
+  {
+   "securityId": "ref_FITBM",
+   "ticker": "FITBM",
+   "from": "SEPARATE_CLASS",
+   "to": "EXCLUDED",
+   "reasonBefore": "CONFIRMED_SEPARATE_CLASS:PREFERRED",
+   "reasonAfter": "DORMANT_LISTING:FROZEN_CLOSE"
+  },
+  {
+   "securityId": "ref_FITBO",
+   "ticker": "FITBO",
+   "from": "SEPARATE_CLASS",
+   "to": "EXCLUDED",
+   "reasonBefore": "CONFIRMED_SEPARATE_CLASS:PREFERRED",
+   "reasonAfter": "DORMANT_LISTING:FROZEN_CLOSE"
+  },
+  {
+   "securityId": "ref_FITBP",
+   "ticker": "FITBP",
+   "from": "SEPARATE_CLASS",
+   "to": "EXCLUDED",
+   "reasonBefore": "CONFIRMED_SEPARATE_CLASS:PREFERRED",
+   "reasonAfter": "DORMANT_LISTING:FROZEN_CLOSE"
+  },
+  {
+   "securityId": "ref_FTRK",
+   "ticker": "FTRK",
+   "from": "REVIEW",
+   "to": "EXCLUDED",
+   "reasonBefore": "UNCONFIRMED:LISTING_INACTIVE",
+   "reasonAfter": "DORMANT_LISTING:FROZEN_CLOSE"
+  },
+  {
+   "securityId": "ref_GLBAV",
+   "ticker": "GLBAV",
+   "from": "ELIGIBLE",
+   "to": "EXCLUDED",
+   "reasonBefore": "US_COMMON_EQUITY_ON_PRIMARY_VENUE",
+   "reasonAfter": "DORMANT_LISTING:FROZEN_CLOSE"
+  },
+  {
+   "securityId": "ref_GLIBR",
+   "ticker": "GLIBR",
+   "from": "REVIEW",
+   "to": "EXCLUDED",
+   "reasonBefore": "UNCONFIRMED:CLASS_RIGHT_NOT_AN_EQUITY",
+   "reasonAfter": "DORMANT_LISTING:FROZEN_CLOSE"
+  },
+  {
+   "securityId": "ref_GLT",
+   "ticker": "GLT",
+   "from": "ELIGIBLE",
+   "to": "EXCLUDED",
+   "reasonBefore": "US_COMMON_EQUITY_ON_PRIMARY_VENUE",
+   "reasonAfter": "DORMANT_LISTING:FROZEN_CLOSE"
+  },
+  {
+   "securityId": "ref_GRTS",
+   "ticker": "GRTS",
+   "from": "ELIGIBLE",
+   "to": "EXCLUDED",
+   "reasonBefore": "US_COMMON_EQUITY_ON_PRIMARY_VENUE",
+   "reasonAfter": "DORMANT_LISTING:FROZEN_CLOSE"
+  },
+  {
+   "securityId": "ref_HCHL",
+   "ticker": "HCHL",
+   "from": "ELIGIBLE",
+   "to": "EXCLUDED",
+   "reasonBefore": "US_COMMON_EQUITY_ON_PRIMARY_VENUE",
+   "reasonAfter": "DORMANT_LISTING:FROZEN_CLOSE"
+  },
+  {
+   "securityId": "ref_HXHX",
+   "ticker": "HXHX",
+   "from": "ELIGIBLE",
+   "to": "EXCLUDED",
+   "reasonBefore": "US_COMMON_EQUITY_ON_PRIMARY_VENUE",
+   "reasonAfter": "DORMANT_LISTING:PENNY_PRICE"
+  },
+  {
+   "securityId": "ref_IACVV",
+   "ticker": "IACVV",
+   "from": "ELIGIBLE",
+   "to": "EXCLUDED",
+   "reasonBefore": "US_COMMON_EQUITY_ON_PRIMARY_VENUE",
+   "reasonAfter": "DORMANT_LISTING:FROZEN_CLOSE"
+  },
+  {
+   "securityId": "ref_ILMNV",
+   "ticker": "ILMNV",
+   "from": "ELIGIBLE",
+   "to": "EXCLUDED",
+   "reasonBefore": "US_COMMON_EQUITY_ON_PRIMARY_VENUE",
+   "reasonAfter": "DORMANT_LISTING:FROZEN_CLOSE"
+  },
+  {
+   "securityId": "ref_JDZG",
+   "ticker": "JDZG",
+   "from": "ELIGIBLE",
+   "to": "EXCLUDED",
+   "reasonBefore": "US_COMMON_EQUITY_ON_PRIMARY_VENUE",
+   "reasonAfter": "DORMANT_LISTING:PENNY_PRICE"
+  },
+  {
+   "securityId": "ref_JFB",
+   "ticker": "JFB",
+   "from": "REVIEW",
+   "to": "EXCLUDED",
+   "reasonBefore": "UNCONFIRMED:LISTING_INACTIVE",
+   "reasonAfter": "DORMANT_LISTING:FROZEN_CLOSE"
+  },
+  {
+   "securityId": "ref_KNRX",
+   "ticker": "KNRX",
+   "from": "ELIGIBLE",
+   "to": "EXCLUDED",
+   "reasonBefore": "US_COMMON_EQUITY_ON_PRIMARY_VENUE",
+   "reasonAfter": "DORMANT_LISTING:PENNY_PRICE"
+  },
+  {
+   "securityId": "ref_KNWND",
+   "ticker": "KNWND",
+   "from": "ELIGIBLE",
+   "to": "EXCLUDED",
+   "reasonBefore": "US_COMMON_EQUITY_ON_PRIMARY_VENUE",
+   "reasonAfter": "DORMANT_LISTING:FROZEN_CLOSE"
+  },
+  {
+   "securityId": "ref_LAWR",
+   "ticker": "LAWR",
+   "from": "ELIGIBLE",
+   "to": "EXCLUDED",
+   "reasonBefore": "US_COMMON_EQUITY_ON_PRIMARY_VENUE",
+   "reasonAfter": "DORMANT_LISTING:FROZEN_CLOSE"
+  },
+  {
+   "securityId": "ref_LBDAV",
+   "ticker": "LBDAV",
+   "from": "ELIGIBLE",
+   "to": "EXCLUDED",
+   "reasonBefore": "US_COMMON_EQUITY_ON_PRIMARY_VENUE",
+   "reasonAfter": "DORMANT_LISTING:FROZEN_CLOSE"
+  },
+  {
+   "securityId": "ref_LBDKV",
+   "ticker": "LBDKV",
+   "from": "ELIGIBLE",
+   "to": "EXCLUDED",
+   "reasonBefore": "US_COMMON_EQUITY_ON_PRIMARY_VENUE",
+   "reasonAfter": "DORMANT_LISTING:FROZEN_CLOSE"
+  },
+  {
+   "securityId": "ref_LC",
+   "ticker": "LC",
+   "from": "ELIGIBLE",
+   "to": "EXCLUDED",
+   "reasonBefore": "US_COMMON_EQUITY_ON_PRIMARY_VENUE",
+   "reasonAfter": "DORMANT_LISTING:FROZEN_CLOSE"
+  },
+  {
+   "securityId": "ref_MAGH",
+   "ticker": "MAGH",
+   "from": "ELIGIBLE",
+   "to": "EXCLUDED",
+   "reasonBefore": "US_COMMON_EQUITY_ON_PRIMARY_VENUE",
+   "reasonAfter": "DORMANT_LISTING:FROZEN_CLOSE"
+  },
+  {
+   "securityId": "ref_MAMK",
+   "ticker": "MAMK",
+   "from": "ELIGIBLE",
+   "to": "EXCLUDED",
+   "reasonBefore": "US_COMMON_EQUITY_ON_PRIMARY_VENUE",
+   "reasonAfter": "DORMANT_LISTING:FROZEN_CLOSE"
+  },
+  {
+   "securityId": "ref_MAYA",
+   "ticker": "MAYA",
+   "from": "SEPARATE_CLASS",
+   "to": "EXCLUDED",
+   "reasonBefore": "CONFIRMED_SEPARATE_CLASS:SPAC",
+   "reasonAfter": "DORMANT_LISTING:FROZEN_CLOSE"
+  },
+  {
+   "securityId": "ref_MBIEL",
+   "ticker": "MBIEL",
+   "from": "ELIGIBLE",
+   "to": "EXCLUDED",
+   "reasonBefore": "US_COMMON_EQUITY_ON_PRIMARY_VENUE",
+   "reasonAfter": "DORMANT_LISTING:FROZEN_CLOSE"
+  },
+  {
+   "securityId": "ref_MCTA",
+   "ticker": "MCTA",
+   "from": "ELIGIBLE",
+   "to": "EXCLUDED",
+   "reasonBefore": "US_COMMON_EQUITY_ON_PRIMARY_VENUE",
+   "reasonAfter": "DORMANT_LISTING:FROZEN_CLOSE"
+  },
+  {
+   "securityId": "ref_MGKX",
+   "ticker": "MGKX",
+   "from": "ELIGIBLE",
+   "to": "EXCLUDED",
+   "reasonBefore": "US_COMMON_EQUITY_ON_PRIMARY_VENUE",
+   "reasonAfter": "DORMANT_LISTING:FROZEN_CLOSE"
+  },
+  {
+   "securityId": "ref_MIDDV",
+   "ticker": "MIDDV",
+   "from": "ELIGIBLE",
+   "to": "EXCLUDED",
+   "reasonBefore": "US_COMMON_EQUITY_ON_PRIMARY_VENUE",
+   "reasonAfter": "DORMANT_LISTING:FROZEN_CLOSE"
+  },
+  {
+   "securityId": "ref_NIVF",
+   "ticker": "NIVF",
+   "from": "ELIGIBLE",
+   "to": "EXCLUDED",
+   "reasonBefore": "US_COMMON_EQUITY_ON_PRIMARY_VENUE",
+   "reasonAfter": "DORMANT_LISTING:PENNY_PRICE"
+  },
+  {
+   "securityId": "ref_NTBL",
+   "ticker": "NTBL",
+   "from": "ELIGIBLE",
+   "to": "EXCLUDED",
+   "reasonBefore": "US_COMMON_EQUITY_ON_PRIMARY_VENUE",
+   "reasonAfter": "DORMANT_LISTING:FROZEN_CLOSE"
+  },
+  {
+   "securityId": "ref_ORIS",
+   "ticker": "ORIS",
+   "from": "REVIEW",
+   "to": "EXCLUDED",
+   "reasonBefore": "UNCONFIRMED:OTC_VENUE_OUT_OF_CURRENT_POLICY",
+   "reasonAfter": "DORMANT_LISTING:FROZEN_CLOSE"
+  },
+  {
+   "securityId": "ref_PC",
+   "ticker": "PC",
+   "from": "ELIGIBLE",
+   "to": "EXCLUDED",
+   "reasonBefore": "US_COMMON_EQUITY_ON_PRIMARY_VENUE",
+   "reasonAfter": "DORMANT_LISTING:FROZEN_CLOSE"
+  },
+  {
+   "securityId": "ref_PLT",
+   "ticker": "PLT",
+   "from": "ELIGIBLE",
+   "to": "EXCLUDED",
+   "reasonBefore": "US_COMMON_EQUITY_ON_PRIMARY_VENUE",
+   "reasonAfter": "DORMANT_LISTING:FROZEN_CLOSE"
+  },
+  {
+   "securityId": "ref_PLTS",
+   "ticker": "PLTS",
+   "from": "ELIGIBLE",
+   "to": "EXCLUDED",
+   "reasonBefore": "US_COMMON_EQUITY_ON_PRIMARY_VENUE",
+   "reasonAfter": "DORMANT_LISTING:FROZEN_CLOSE"
+  },
+  {
+   "securityId": "ref_PMNT",
+   "ticker": "PMNT",
+   "from": "ELIGIBLE",
+   "to": "EXCLUDED",
+   "reasonBefore": "US_COMMON_EQUITY_ON_PRIMARY_VENUE",
+   "reasonAfter": "DORMANT_LISTING:PENNY_PRICE"
+  },
+  {
+   "securityId": "ref_QMMM",
+   "ticker": "QMMM",
+   "from": "ELIGIBLE",
+   "to": "EXCLUDED",
+   "reasonBefore": "US_COMMON_EQUITY_ON_PRIMARY_VENUE",
+   "reasonAfter": "DORMANT_LISTING:FROZEN_CLOSE"
+  },
+  {
+   "securityId": "ref_QRTEA",
+   "ticker": "QRTEA",
+   "from": "REVIEW",
+   "to": "EXCLUDED",
+   "reasonBefore": "UNCONFIRMED:LISTING_INACTIVE",
+   "reasonAfter": "DORMANT_LISTING:FROZEN_CLOSE"
+  },
+  {
+   "securityId": "ref_QRTEB",
+   "ticker": "QRTEB",
+   "from": "ELIGIBLE",
+   "to": "EXCLUDED",
+   "reasonBefore": "US_COMMON_EQUITY_ON_PRIMARY_VENUE",
+   "reasonAfter": "DORMANT_LISTING:FROZEN_CLOSE"
+  },
+  {
+   "securityId": "ref_QRTEP",
+   "ticker": "QRTEP",
+   "from": "SEPARATE_CLASS",
+   "to": "EXCLUDED",
+   "reasonBefore": "CONFIRMED_SEPARATE_CLASS:PREFERRED",
+   "reasonAfter": "DORMANT_LISTING:FROZEN_CLOSE"
+  },
+  {
+   "securityId": "ref_REEDD",
+   "ticker": "REEDD",
+   "from": "ELIGIBLE",
+   "to": "EXCLUDED",
+   "reasonBefore": "US_COMMON_EQUITY_ON_PRIMARY_VENUE",
+   "reasonAfter": "DORMANT_LISTING:FROZEN_CLOSE"
+  },
+  {
+   "securityId": "ref_RHLDV",
+   "ticker": "RHLDV",
+   "from": "ELIGIBLE",
+   "to": "EXCLUDED",
+   "reasonBefore": "US_COMMON_EQUITY_ON_PRIMARY_VENUE",
+   "reasonAfter": "DORMANT_LISTING:FROZEN_CLOSE"
+  },
+  {
+   "securityId": "ref_SAFX",
+   "ticker": "SAFX",
+   "from": "ELIGIBLE",
+   "to": "EXCLUDED",
+   "reasonBefore": "US_COMMON_EQUITY_ON_PRIMARY_VENUE",
+   "reasonAfter": "DORMANT_LISTING:PENNY_PRICE"
+  },
+  {
+   "securityId": "ref_SAVA",
+   "ticker": "SAVA",
+   "from": "ELIGIBLE",
+   "to": "EXCLUDED",
+   "reasonBefore": "US_COMMON_EQUITY_ON_PRIMARY_VENUE",
+   "reasonAfter": "DORMANT_LISTING:FROZEN_CLOSE"
+  },
+  {
+   "securityId": "ref_SDST",
+   "ticker": "SDST",
+   "from": "ELIGIBLE",
+   "to": "EXCLUDED",
+   "reasonBefore": "US_COMMON_EQUITY_ON_PRIMARY_VENUE",
+   "reasonAfter": "DORMANT_LISTING:PENNY_PRICE"
+  },
+  {
+   "securityId": "ref_SMZ",
+   "ticker": "SMZ",
+   "from": "REVIEW",
+   "to": "EXCLUDED",
+   "reasonBefore": "UNCONFIRMED:LISTING_INACTIVE",
+   "reasonAfter": "CONFIRMED_LISTING_ENDED:MASTER_INACTIVE"
+  },
+  {
+   "securityId": "ref_SPI",
+   "ticker": "SPI",
+   "from": "ELIGIBLE",
+   "to": "EXCLUDED",
+   "reasonBefore": "US_COMMON_EQUITY_ON_PRIMARY_VENUE",
+   "reasonAfter": "DORMANT_LISTING:FROZEN_CLOSE"
+  },
+  {
+   "securityId": "ref_STAF",
+   "ticker": "STAF",
+   "from": "ELIGIBLE",
+   "to": "EXCLUDED",
+   "reasonBefore": "US_COMMON_EQUITY_ON_PRIMARY_VENUE",
+   "reasonAfter": "DORMANT_LISTING:FROZEN_CLOSE"
+  },
+  {
+   "securityId": "ref_SVAC",
+   "ticker": "SVAC",
+   "from": "REVIEW",
+   "to": "EXCLUDED",
+   "reasonBefore": "UNCONFIRMED:LISTING_INACTIVE",
+   "reasonAfter": "DORMANT_LISTING:FROZEN_CLOSE"
+  },
+  {
+   "securityId": "ref_SVMHW",
+   "ticker": "SVMHW",
+   "from": "REVIEW",
+   "to": "EXCLUDED",
+   "reasonBefore": "UNCONFIRMED:CLASS_WARRANT_NOT_AN_EQUITY",
+   "reasonAfter": "DORMANT_LISTING:FROZEN_CLOSE"
+  },
+  {
+   "securityId": "ref_TBHC",
+   "ticker": "TBHC",
+   "from": "REVIEW",
+   "to": "EXCLUDED",
+   "reasonBefore": "UNCONFIRMED:LISTING_INACTIVE",
+   "reasonAfter": "DORMANT_LISTING:FROZEN_CLOSE"
+  },
+  {
+   "securityId": "ref_TRAXV",
+   "ticker": "TRAXV",
+   "from": "ELIGIBLE",
+   "to": "EXCLUDED",
+   "reasonBefore": "US_COMMON_EQUITY_ON_PRIMARY_VENUE",
+   "reasonAfter": "DORMANT_LISTING:FROZEN_CLOSE"
+  },
+  {
+   "securityId": "ref_TWOU",
+   "ticker": "TWOU",
+   "from": "ELIGIBLE",
+   "to": "EXCLUDED",
+   "reasonBefore": "US_COMMON_EQUITY_ON_PRIMARY_VENUE",
+   "reasonAfter": "DORMANT_LISTING:FROZEN_CLOSE"
+  },
+  {
+   "securityId": "ref_UCFI",
+   "ticker": "UCFI",
+   "from": "ELIGIBLE",
+   "to": "EXCLUDED",
+   "reasonBefore": "US_COMMON_EQUITY_ON_PRIMARY_VENUE",
+   "reasonAfter": "DORMANT_LISTING:FROZEN_CLOSE"
+  },
+  {
+   "securityId": "ref_UMBFP",
+   "ticker": "UMBFP",
+   "from": "SEPARATE_CLASS",
+   "to": "EXCLUDED",
+   "reasonBefore": "CONFIRMED_SEPARATE_CLASS:PREFERRED",
+   "reasonAfter": "DORMANT_LISTING:FROZEN_CLOSE"
+  },
+  {
+   "securityId": "ref_VBIV",
+   "ticker": "VBIV",
+   "from": "ELIGIBLE",
+   "to": "EXCLUDED",
+   "reasonBefore": "US_COMMON_EQUITY_ON_PRIMARY_VENUE",
+   "reasonAfter": "DORMANT_LISTING:FROZEN_CLOSE"
+  },
+  {
+   "securityId": "ref_VBX",
+   "ticker": "VBX",
+   "from": "ELIGIBLE",
+   "to": "EXCLUDED",
+   "reasonBefore": "US_COMMON_EQUITY_ON_PRIMARY_VENUE",
+   "reasonAfter": "DORMANT_LISTING:FROZEN_CLOSE"
+  },
+  {
+   "securityId": "ref_VOOX",
+   "ticker": "VOOX",
+   "from": "ELIGIBLE",
+   "to": "EXCLUDED",
+   "reasonBefore": "US_COMMON_EQUITY_ON_PRIMARY_VENUE",
+   "reasonAfter": "DORMANT_LISTING:FROZEN_CLOSE"
+  },
+  {
+   "securityId": "ref_VWAV",
+   "ticker": "VWAV",
+   "from": "ELIGIBLE",
+   "to": "EXCLUDED",
+   "reasonBefore": "US_COMMON_EQUITY_ON_PRIMARY_VENUE",
+   "reasonAfter": "DORMANT_LISTING:PENNY_PRICE"
+  },
+  {
+   "securityId": "ref_WDCVV",
+   "ticker": "WDCVV",
+   "from": "ELIGIBLE",
+   "to": "EXCLUDED",
+   "reasonBefore": "US_COMMON_EQUITY_ON_PRIMARY_VENUE",
+   "reasonAfter": "DORMANT_LISTING:FROZEN_CLOSE"
+  },
+  {
+   "securityId": "ref_WTMA",
+   "ticker": "WTMA",
+   "from": "ELIGIBLE",
+   "to": "EXCLUDED",
+   "reasonBefore": "US_COMMON_EQUITY_ON_PRIMARY_VENUE",
+   "reasonAfter": "DORMANT_LISTING:FROZEN_CLOSE"
+  },
+  {
+   "securityId": "ref_XVO",
+   "ticker": "XVO",
+   "from": "ELIGIBLE",
+   "to": "EXCLUDED",
+   "reasonBefore": "US_COMMON_EQUITY_ON_PRIMARY_VENUE",
+   "reasonAfter": "DORMANT_LISTING:FROZEN_CLOSE"
+  },
+  {
+   "securityId": "ref_XVUG",
+   "ticker": "XVUG",
+   "from": "ELIGIBLE",
+   "to": "EXCLUDED",
+   "reasonBefore": "US_COMMON_EQUITY_ON_PRIMARY_VENUE",
+   "reasonAfter": "DORMANT_LISTING:FROZEN_CLOSE"
+  }
+ ],
+ "leave": [
+  {
+   "ticker": "ACH",
+   "securityId": "ref_ACH",
+   "reason": "DORMANT_LISTING:PENNY_PRICE",
+   "products": [
+    "discover",
+    "elliott",
+    "fundamental",
+    "quant",
+    "technical",
+    "technik"
+   ]
+  },
+  {
+   "ticker": "ODP",
+   "securityId": "ref_ODP",
+   "reason": "DORMANT_LISTING:FROZEN_CLOSE",
+   "products": [
+    "discover",
+    "elliott",
+    "quant",
+    "technical",
+    "technik"
+   ]
+  },
+  {
+   "ticker": "ELME",
+   "securityId": "ref_ELME",
+   "reason": "DORMANT_LISTING:PENNY_PRICE",
+   "products": [
+    "elliott",
+    "hedgefonds",
+    "quant",
+    "technical",
+    "technik"
+   ]
+  },
+  {
+   "ticker": "GV",
+   "securityId": "ref_GV",
+   "reason": "DORMANT_LISTING:FROZEN_CLOSE",
+   "products": [
+    "discover",
+    "quant"
+   ]
+  },
+  {
+   "ticker": "DDC",
+   "securityId": "ref_DDC",
+   "reason": "DORMANT_LISTING:PENNY_PRICE",
+   "products": [
+    "discover",
+    "quant",
+    "technical"
+   ]
+  },
+  {
+   "ticker": "NATH",
+   "securityId": "ref_NATH",
+   "reason": "CONFIRMED_LISTING_ENDED:MASTER_INACTIVE",
+   "products": [
+    "elliott",
+    "hedgefonds",
+    "quant",
+    "technical",
+    "technik"
+   ]
+  },
+  {
+   "ticker": "SCKT",
+   "securityId": "ref_SCKT",
+   "reason": "DORMANT_LISTING:PENNY_PRICE",
+   "products": [
+    "discover",
+    "elliott",
+    "fundamental",
+    "quant",
+    "technical",
+    "technik"
+   ]
+  },
+  {
+   "ticker": "GIFI",
+   "securityId": "ref_GIFI",
+   "reason": "DORMANT_LISTING:FROZEN_CLOSE",
+   "products": [
+    "discover",
+    "elliott",
+    "quant",
+    "technical",
+    "technik"
+   ]
+  },
+  {
+   "ticker": "DENN",
+   "securityId": "ref_DENN",
+   "reason": "DORMANT_LISTING:FROZEN_CLOSE",
+   "products": [
+    "discover",
+    "elliott",
+    "quant",
+    "technical",
+    "technik"
+   ]
+  },
+  {
+   "ticker": "UBFO",
+   "securityId": "ref_UBFO",
+   "reason": "DORMANT_LISTING:FROZEN_CLOSE",
+   "products": [
+    "discover",
+    "elliott",
+    "quant",
+    "technical",
+    "technik"
+   ]
+  },
+  {
+   "ticker": "SVA",
+   "securityId": "ref_SVA",
+   "reason": "DORMANT_LISTING:FROZEN_CLOSE",
+   "products": [
+    "discover",
+    "fundamental",
+    "hedgefonds",
+    "quant",
+    "technical"
+   ]
+  },
+  {
+   "ticker": "ONCT",
+   "securityId": "ref_ONCT",
+   "reason": "DORMANT_LISTING:FROZEN_CLOSE",
+   "products": [
+    "discover",
+    "elliott",
+    "quant",
+    "technical",
+    "technik"
+   ]
+  },
+  {
+   "ticker": "EBTC",
+   "securityId": "ref_EBTC",
+   "reason": "DORMANT_LISTING:FROZEN_CLOSE",
+   "products": [
+    "discover",
+    "elliott",
+    "quant",
+    "technical",
+    "technik"
+   ]
+  },
+  {
+   "ticker": "TOVX",
+   "securityId": "ref_TOVX",
+   "reason": "DORMANT_LISTING:PENNY_PRICE",
+   "products": [
+    "discover",
+    "elliott",
+    "fundamental",
+    "quant",
+    "technical",
+    "technik"
+   ]
+  },
+  {
+   "ticker": "FFNW",
+   "securityId": "ref_FFNW",
+   "reason": "DORMANT_LISTING:FROZEN_CLOSE",
+   "products": [
+    "discover",
+    "elliott",
+    "quant",
+    "technical",
+    "technik"
+   ]
+  },
+  {
+   "ticker": "CMRX",
+   "securityId": "ref_CMRX",
+   "reason": "DORMANT_LISTING:FROZEN_CLOSE",
+   "products": [
+    "discover",
+    "elliott",
+    "quant",
+    "technical",
+    "technik"
+   ]
+  },
+  {
+   "ticker": "SOBR",
+   "securityId": "ref_SOBR",
+   "reason": "DORMANT_LISTING:PENNY_PRICE",
+   "products": [
+    "discover",
+    "elliott",
+    "fundamental",
+    "quant",
+    "technical",
+    "technik"
+   ]
+  },
+  {
+   "ticker": "KPTI",
+   "securityId": "ref_KPTI",
+   "reason": "DORMANT_LISTING:PENNY_PRICE",
+   "products": [
+    "elliott",
+    "hedgefonds",
+    "quant",
+    "technical",
+    "technik"
+   ]
+  },
+  {
+   "ticker": "SLAIY",
+   "securityId": "ref_SLAIY",
+   "reason": "DORMANT_LISTING:PENNY_PRICE",
+   "products": [
+    "discover",
+    "elliott",
+    "fundamental",
+    "quant",
+    "technical",
+    "technik"
+   ]
+  },
+  {
+   "ticker": "RVNC",
+   "securityId": "ref_RVNC",
+   "reason": "DORMANT_LISTING:FROZEN_CLOSE",
+   "products": [
+    "discover",
+    "elliott",
+    "quant",
+    "technical",
+    "technik"
+   ]
+  },
+  {
+   "ticker": "CORX",
+   "securityId": "ref_CORX",
+   "reason": "DORMANT_LISTING:FROZEN_CLOSE",
+   "products": [
+    "discover",
+    "quant",
+    "technical"
+   ]
+  },
+  {
+   "ticker": "EBR-B",
+   "securityId": "ref_EBR_B",
+   "reason": "DORMANT_LISTING:FROZEN_CLOSE",
+   "products": [
+    "discover",
+    "elliott",
+    "quant",
+    "technical",
+    "technik"
+   ]
+  },
+  {
+   "ticker": "LXP-P-C",
+   "securityId": "ref_LXP_P_C",
+   "reason": "CONFIRMED_LISTING_ENDED:MASTER_INACTIVE",
+   "products": [
+    "elliott",
+    "quant",
+    "technical",
+    "technik"
+   ]
+  },
+  {
+   "ticker": "FNGR",
+   "securityId": "ref_FNGR",
+   "reason": "DORMANT_LISTING:PENNY_PRICE",
+   "products": [
+    "discover",
+    "elliott",
+    "fundamental",
+    "quant",
+    "technical",
+    "technik"
+   ]
+  },
+  {
+   "ticker": "LILAV",
+   "securityId": "ref_LILAV",
+   "reason": "DORMANT_LISTING:FROZEN_CLOSE",
+   "products": [
+    "discover",
+    "quant"
+   ]
+  },
+  {
+   "ticker": "LILKV",
+   "securityId": "ref_LILKV",
+   "reason": "DORMANT_LISTING:FROZEN_CLOSE",
+   "products": [
+    "discover",
+    "quant"
+   ]
+  },
+  {
+   "ticker": "CCLDP",
+   "securityId": "ref_CCLDP",
+   "reason": "DORMANT_LISTING:FROZEN_CLOSE",
+   "products": [
+    "elliott",
+    "quant",
+    "technical",
+    "technik"
+   ]
+  },
+  {
+   "ticker": "RCM",
+   "securityId": "ref_RCM",
+   "reason": "DORMANT_LISTING:FROZEN_CLOSE",
+   "products": [
+    "discover",
+    "quant"
+   ]
+  },
+  {
+   "ticker": "CETH",
+   "securityId": "ref_CETH",
+   "reason": "DORMANT_LISTING:FROZEN_CLOSE",
+   "products": [
+    "discover",
+    "quant"
+   ]
+  },
+  {
+   "ticker": "GROM",
+   "securityId": "ref_GROM",
+   "reason": "DORMANT_LISTING:PENNY_PRICE",
+   "products": [
+    "discover",
+    "elliott",
+    "quant",
+    "technical",
+    "technik"
+   ]
+  },
+  {
+   "ticker": "CHAI",
+   "securityId": "ref_CHAI",
+   "reason": "DORMANT_LISTING:PENNY_PRICE",
+   "products": [
+    "discover",
+    "elliott",
+    "fundamental",
+    "quant",
+    "technical",
+    "technik"
+   ]
+  },
+  {
+   "ticker": "DCPH",
+   "securityId": "ref_DCPH",
+   "reason": "DORMANT_LISTING:FROZEN_CLOSE",
+   "products": [
+    "discover",
+    "quant"
+   ]
+  },
+  {
+   "ticker": "AREB",
+   "securityId": "ref_AREB",
+   "reason": "DORMANT_LISTING:PENNY_PRICE",
+   "products": [
+    "discover",
+    "elliott",
+    "fundamental",
+    "quant",
+    "technical",
+    "technik"
+   ]
+  },
+  {
+   "ticker": "CBCY",
+   "securityId": "ref_CBCY",
+   "reason": "DORMANT_LISTING:FROZEN_CLOSE",
+   "products": [
+    "discover",
+    "elliott",
+    "quant",
+    "technical",
+    "technik"
+   ]
+  },
+  {
+   "ticker": "DVLT",
+   "securityId": "ref_DVLT",
+   "reason": "DORMANT_LISTING:PENNY_PRICE",
+   "products": [
+    "discover",
+    "elliott",
+    "fundamental",
+    "quant",
+    "technical",
+    "technik"
+   ]
+  },
+  {
+   "ticker": "XTKG",
+   "securityId": "ref_XTKG",
+   "reason": "DORMANT_LISTING:FROZEN_CLOSE",
+   "products": [
+    "discover",
+    "elliott",
+    "quant",
+    "technical",
+    "technik"
+   ]
+  },
+  {
+   "ticker": "OXSQZ",
+   "securityId": "ref_OXSQZ",
+   "reason": "DORMANT_LISTING:FROZEN_CLOSE",
+   "products": [
+    "discover",
+    "elliott",
+    "quant",
+    "technical",
+    "technik"
+   ]
+  },
+  {
+   "ticker": "CBO-P-A",
+   "securityId": "ref_CBO_P_A",
+   "reason": "DORMANT_LISTING:FROZEN_CLOSE",
+   "products": [
+    "quant",
+    "technical"
+   ]
+  },
+  {
+   "ticker": "ILLRW",
+   "securityId": "ref_ILLRW",
+   "reason": "DORMANT_LISTING:PENNY_PRICE",
+   "products": [
+    "elliott",
+    "quant",
+    "technical",
+    "technik"
+   ]
+  },
+  {
+   "ticker": "CFB",
+   "securityId": "ref_CFB",
+   "reason": "DORMANT_LISTING:FROZEN_CLOSE",
+   "products": [
+    "discover",
+    "elliott",
+    "quant",
+    "technical",
+    "technik"
+   ]
+  },
+  {
+   "ticker": "FTAIP",
+   "securityId": "ref_FTAIP",
+   "reason": "DORMANT_LISTING:FROZEN_CLOSE",
+   "products": [
+    "quant"
+   ]
+  },
+  {
+   "ticker": "NHPAP",
+   "securityId": "ref_NHPAP",
+   "reason": "DORMANT_LISTING:FROZEN_CLOSE",
+   "products": [
+    "elliott",
+    "quant",
+    "technical",
+    "technik"
+   ]
+  },
+  {
+   "ticker": "MBNKP",
+   "securityId": "ref_MBNKP",
+   "reason": "DORMANT_LISTING:FROZEN_CLOSE",
+   "products": [
+    "elliott",
+    "quant",
+    "technical",
+    "technik"
+   ]
+  },
+  {
+   "ticker": "MDRRP",
+   "securityId": "ref_MDRRP",
+   "reason": "DORMANT_LISTING:FROZEN_CLOSE",
+   "products": [
+    "quant"
+   ]
+  },
+  {
+   "ticker": "ZZK",
+   "securityId": "ref_ZZK",
+   "reason": "DORMANT_LISTING:FROZEN_CLOSE",
+   "products": [
+    "discover",
+    "quant",
+    "technical"
+   ]
+  },
+  {
+   "ticker": "FTHM",
+   "securityId": "ref_FTHM",
+   "reason": "DORMANT_LISTING:PENNY_PRICE",
+   "products": [
+    "discover",
+    "elliott",
+    "fundamental",
+    "quant",
+    "technical",
+    "technik"
+   ]
+  },
+  {
+   "ticker": "CVAC",
+   "securityId": "ref_CVAC",
+   "reason": "DORMANT_LISTING:FROZEN_CLOSE",
+   "products": [
+    "discover",
+    "elliott",
+    "quant",
+    "technical",
+    "technik"
+   ]
+  },
+  {
+   "ticker": "SCCC",
+   "securityId": "ref_SCCC",
+   "reason": "DORMANT_LISTING:FROZEN_CLOSE",
+   "products": [
+    "discover",
+    "elliott",
+    "quant",
+    "technical",
+    "technik"
+   ]
+  },
+  {
+   "ticker": "GETY",
+   "securityId": "ref_GETY",
+   "reason": "DORMANT_LISTING:PENNY_PRICE",
+   "products": [
+    "elliott",
+    "quant",
+    "technical",
+    "technik"
+   ]
+  },
+  {
+   "ticker": "OZON",
+   "securityId": "ref_OZON",
+   "reason": "DORMANT_LISTING:FROZEN_CLOSE",
+   "products": [
+    "discover",
+    "quant",
+    "technical"
+   ]
+  },
+  {
+   "ticker": "VVOS",
+   "securityId": "ref_VVOS",
+   "reason": "DORMANT_LISTING:PENNY_PRICE",
+   "products": [
+    "discover",
+    "elliott",
+    "fundamental",
+    "quant",
+    "technical",
+    "technik"
+   ]
+  },
+  {
+   "ticker": "HYZN",
+   "securityId": "ref_HYZN",
+   "reason": "DORMANT_LISTING:FROZEN_CLOSE",
+   "products": [
+    "discover",
+    "elliott",
+    "quant",
+    "technical",
+    "technik"
+   ]
+  },
+  {
+   "ticker": "GRCL",
+   "securityId": "ref_GRCL",
+   "reason": "DORMANT_LISTING:FROZEN_CLOSE",
+   "products": [
+    "discover",
+    "quant"
+   ]
+  },
+  {
+   "ticker": "LANDM",
+   "securityId": "ref_LANDM",
+   "reason": "DORMANT_LISTING:FROZEN_CLOSE",
+   "products": [
+    "elliott",
+    "quant",
+    "technical",
+    "technik"
+   ]
+  },
+  {
+   "ticker": "TIRX",
+   "securityId": "ref_TIRX",
+   "reason": "DORMANT_LISTING:FROZEN_CLOSE",
+   "products": [
+    "discover",
+    "elliott",
+    "quant",
+    "technical",
+    "technik"
+   ]
+  },
+  {
+   "ticker": "ATCH",
+   "securityId": "ref_ATCH",
+   "reason": "DORMANT_LISTING:PENNY_PRICE",
+   "products": [
+    "discover",
+    "elliott",
+    "fundamental",
+    "quant",
+    "technical",
+    "technik"
+   ]
+  },
+  {
+   "ticker": "FTAIN",
+   "securityId": "ref_FTAIN",
+   "reason": "DORMANT_LISTING:FROZEN_CLOSE",
+   "products": [
+    "elliott",
+    "quant",
+    "technical",
+    "technik"
+   ]
+  },
+  {
+   "ticker": "OLK",
+   "securityId": "ref_OLK",
+   "reason": "DORMANT_LISTING:FROZEN_CLOSE",
+   "products": [
+    "discover",
+    "quant"
+   ]
+  },
+  {
+   "ticker": "ACHL",
+   "securityId": "ref_ACHL",
+   "reason": "DORMANT_LISTING:FROZEN_CLOSE",
+   "products": [
+    "discover",
+    "elliott",
+    "quant",
+    "technical",
+    "technik"
+   ]
+  },
+  {
+   "ticker": "CVII",
+   "securityId": "ref_CVII",
+   "reason": "DORMANT_LISTING:FROZEN_CLOSE",
+   "products": [
+    "discover",
+    "quant"
+   ]
+  },
+  {
+   "ticker": "VECT",
+   "securityId": "ref_VECT",
+   "reason": "DORMANT_LISTING:FROZEN_CLOSE",
+   "products": [
+    "discover",
+    "elliott",
+    "quant",
+    "technical",
+    "technik"
+   ]
+  },
+  {
+   "ticker": "FSNB",
+   "securityId": "ref_FSNB",
+   "reason": "DORMANT_LISTING:FROZEN_CLOSE",
+   "products": [
+    "discover",
+    "elliott",
+    "quant",
+    "technical",
+    "technik"
+   ]
+  },
+  {
+   "ticker": "AILE",
+   "securityId": "ref_AILE",
+   "reason": "DORMANT_LISTING:FROZEN_CLOSE",
+   "products": [
+    "discover",
+    "quant"
+   ]
+  },
+  {
+   "ticker": "BRNS",
+   "securityId": "ref_BRNS",
+   "reason": "DORMANT_LISTING:FROZEN_CLOSE",
+   "products": [
+    "discover",
+    "elliott",
+    "fundamental",
+    "quant",
+    "technical",
+    "technik"
+   ]
+  },
+  {
+   "ticker": "ROSS",
+   "securityId": "ref_ROSS",
+   "reason": "DORMANT_LISTING:FROZEN_CLOSE",
+   "products": [
+    "discover",
+    "elliott",
+    "fundamental",
+    "quant",
+    "technical",
+    "technik"
+   ]
+  },
+  {
+   "ticker": "ATCOL",
+   "securityId": "ref_ATCOL",
+   "reason": "DORMANT_LISTING:FROZEN_CLOSE",
+   "products": [
+    "discover",
+    "elliott",
+    "quant",
+    "technical",
+    "technik"
+   ]
+  },
+  {
+   "ticker": "SNCRL",
+   "securityId": "ref_SNCRL",
+   "reason": "DORMANT_LISTING:FROZEN_CLOSE",
+   "products": [
+    "discover",
+    "elliott",
+    "quant",
+    "technical",
+    "technik"
+   ]
+  },
+  {
+   "ticker": "SHFS",
+   "securityId": "ref_SHFS",
+   "reason": "DORMANT_LISTING:PENNY_PRICE",
+   "products": [
+    "discover",
+    "elliott",
+    "fundamental",
+    "quant",
+    "technical",
+    "technik"
+   ]
+  },
+  {
+   "ticker": "NOVV",
+   "securityId": "ref_NOVV",
+   "reason": "DORMANT_LISTING:FROZEN_CLOSE",
+   "products": [
+    "discover",
+    "quant"
+   ]
+  },
+  {
+   "ticker": "NHPBP",
+   "securityId": "ref_NHPBP",
+   "reason": "DORMANT_LISTING:FROZEN_CLOSE",
+   "products": [
+    "elliott",
+    "quant",
+    "technical",
+    "technik"
+   ]
+  },
+  {
+   "ticker": "XPVVV",
+   "securityId": "ref_XPVVV",
+   "reason": "DORMANT_LISTING:FROZEN_CLOSE",
+   "products": [
+    "discover",
+    "quant",
+    "technical"
+   ]
+  },
+  {
+   "ticker": "VLCN",
+   "securityId": "ref_VLCN",
+   "reason": "DORMANT_LISTING:FROZEN_CLOSE",
+   "products": [
+    "discover",
+    "elliott",
+    "quant",
+    "technical",
+    "technik"
+   ]
+  },
+  {
+   "ticker": "EICA",
+   "securityId": "ref_EICA",
+   "reason": "CONFIRMED_LISTING_ENDED:MASTER_INACTIVE",
+   "products": [
+    "elliott",
+    "quant",
+    "technical",
+    "technik"
+   ]
+  },
+  {
+   "ticker": "FOSLL",
+   "securityId": "ref_FOSLL",
+   "reason": "DORMANT_LISTING:FROZEN_CLOSE",
+   "products": [
+    "discover",
+    "elliott",
+    "quant",
+    "technical",
+    "technik"
+   ]
+  },
+  {
+   "ticker": "PIK",
+   "securityId": "ref_PIK",
+   "reason": "DORMANT_LISTING:FROZEN_CLOSE",
+   "products": [
+    "discover",
+    "quant"
+   ]
+  },
+  {
+   "ticker": "WEAV",
+   "securityId": "ref_WEAV",
+   "reason": "CONFIRMED_LISTING_ENDED:MASTER_INACTIVE",
+   "products": [
+    "elliott",
+    "hedgefonds",
+    "quant",
+    "technical",
+    "technik"
+   ]
+  },
+  {
+   "ticker": "BMAC",
+   "securityId": "ref_BMAC",
+   "reason": "DORMANT_LISTING:FROZEN_CLOSE",
+   "products": [
+    "discover",
+    "elliott",
+    "quant",
+    "technical",
+    "technik"
+   ]
+  },
+  {
+   "ticker": "ARBKL",
+   "securityId": "ref_ARBKL",
+   "reason": "DORMANT_LISTING:FROZEN_CLOSE",
+   "products": [
+    "discover",
+    "elliott",
+    "quant",
+    "technical",
+    "technik"
+   ]
+  },
+  {
+   "ticker": "AMZE",
+   "securityId": "ref_AMZE",
+   "reason": "DORMANT_LISTING:PENNY_PRICE",
+   "products": [
+    "discover",
+    "elliott",
+    "fundamental",
+    "quant",
+    "technical",
+    "technik"
+   ]
+  },
+  {
+   "ticker": "BWNB",
+   "securityId": "ref_BWNB",
+   "reason": "DORMANT_LISTING:FROZEN_CLOSE",
+   "products": [
+    "discover",
+    "elliott",
+    "quant",
+    "technical",
+    "technik"
+   ]
+  },
+  {
+   "ticker": "VSEE",
+   "securityId": "ref_VSEE",
+   "reason": "DORMANT_LISTING:PENNY_PRICE",
+   "products": [
+    "discover",
+    "elliott",
+    "fundamental",
+    "quant",
+    "technical",
+    "technik"
+   ]
+  },
+  {
+   "ticker": "FRBN",
+   "securityId": "ref_FRBN",
+   "reason": "DORMANT_LISTING:FROZEN_CLOSE",
+   "products": [
+    "discover",
+    "quant"
+   ]
+  },
+  {
+   "ticker": "CCLDO",
+   "securityId": "ref_CCLDO",
+   "reason": "DORMANT_LISTING:FROZEN_CLOSE",
+   "products": [
+    "elliott",
+    "quant",
+    "technical",
+    "technik"
+   ]
+  },
+  {
+   "ticker": "DRCT",
+   "securityId": "ref_DRCT",
+   "reason": "DORMANT_LISTING:PENNY_PRICE",
+   "products": [
+    "discover",
+    "elliott",
+    "fundamental",
+    "quant",
+    "technical",
+    "technik"
+   ]
+  },
+  {
+   "ticker": "TETE",
+   "securityId": "ref_TETE",
+   "reason": "DORMANT_LISTING:FROZEN_CLOSE",
+   "products": [
+    "discover",
+    "quant"
+   ]
+  },
+  {
+   "ticker": "DUET",
+   "securityId": "ref_DUET",
+   "reason": "DORMANT_LISTING:FROZEN_CLOSE",
+   "products": [
+    "discover",
+    "quant"
+   ]
+  },
+  {
+   "ticker": "CLRCU",
+   "securityId": "ref_CLRCU",
+   "reason": "DORMANT_LISTING:FROZEN_CLOSE",
+   "products": [
+    "elliott",
+    "quant",
+    "technical",
+    "technik"
+   ]
+  },
+  {
+   "ticker": "MCACU",
+   "securityId": "ref_MCACU",
+   "reason": "DORMANT_LISTING:FROZEN_CLOSE",
+   "products": [
+    "quant"
+   ]
+  },
+  {
+   "ticker": "ASNS",
+   "securityId": "ref_ASNS",
+   "reason": "DORMANT_LISTING:PENNY_PRICE",
+   "products": [
+    "discover",
+    "elliott",
+    "fundamental",
+    "quant",
+    "technical",
+    "technik"
+   ]
+  },
+  {
+   "ticker": "MCACR",
+   "securityId": "ref_MCACR",
+   "reason": "DORMANT_LISTING:FROZEN_CLOSE",
+   "products": [
+    "quant"
+   ]
+  },
+  {
+   "ticker": "RENE",
+   "securityId": "ref_RENE",
+   "reason": "DORMANT_LISTING:FROZEN_CLOSE",
+   "products": [
+    "discover",
+    "elliott",
+    "quant",
+    "technical",
+    "technik"
+   ]
+  },
+  {
+   "ticker": "STBX",
+   "securityId": "ref_STBX",
+   "reason": "DORMANT_LISTING:FROZEN_CLOSE",
+   "products": [
+    "discover",
+    "quant"
+   ]
+  },
+  {
+   "ticker": "THRD",
+   "securityId": "ref_THRD",
+   "reason": "DORMANT_LISTING:FROZEN_CLOSE",
+   "products": [
+    "discover",
+    "elliott",
+    "quant",
+    "technical",
+    "technik"
+   ]
+  },
+  {
+   "ticker": "ATMC",
+   "securityId": "ref_ATMC",
+   "reason": "DORMANT_LISTING:FROZEN_CLOSE",
+   "products": [
+    "discover",
+    "elliott",
+    "quant",
+    "technical",
+    "technik"
+   ]
+  },
+  {
+   "ticker": "TOROV",
+   "securityId": "ref_TOROV",
+   "reason": "DORMANT_LISTING:FROZEN_CLOSE",
+   "products": [
+    "discover",
+    "quant"
+   ]
+  },
+  {
+   "ticker": "CHSN",
+   "securityId": "ref_CHSN",
+   "reason": "DORMANT_LISTING:PENNY_PRICE",
+   "products": [
+    "discover",
+    "elliott",
+    "fundamental",
+    "quant",
+    "technical",
+    "technik"
+   ]
+  },
+  {
+   "ticker": "SHLT",
+   "securityId": "ref_SHLT",
+   "reason": "DORMANT_LISTING:FROZEN_CLOSE",
+   "products": [
+    "discover",
+    "quant",
+    "technical"
+   ]
+  },
+  {
+   "ticker": "GDHG",
+   "securityId": "ref_GDHG",
+   "reason": "DORMANT_LISTING:PENNY_PRICE",
+   "products": [
+    "discover",
+    "elliott",
+    "fundamental",
+    "quant",
+    "technical",
+    "technik"
+   ]
+  },
+  {
+   "ticker": "SLRN",
+   "securityId": "ref_SLRN",
+   "reason": "DORMANT_LISTING:FROZEN_CLOSE",
+   "products": [
+    "discover",
+    "quant",
+    "technical"
+   ]
+  },
+  {
+   "ticker": "PBK",
+   "securityId": "ref_PBK",
+   "reason": "DORMANT_LISTING:PENNY_PRICE",
+   "products": [
+    "discover",
+    "elliott",
+    "fundamental",
+    "quant",
+    "technical",
+    "technik"
+   ]
+  },
+  {
+   "ticker": "FRES",
+   "securityId": "ref_FRES",
+   "reason": "DORMANT_LISTING:FROZEN_CLOSE",
+   "products": [
+    "discover",
+    "quant"
+   ]
+  },
+  {
+   "ticker": "PHXM",
+   "securityId": "ref_PHXM",
+   "reason": "DORMANT_LISTING:FROZEN_CLOSE",
+   "products": [
+    "discover",
+    "quant"
+   ]
+  },
+  {
+   "ticker": "ESHA",
+   "securityId": "ref_ESHA",
+   "reason": "DORMANT_LISTING:FROZEN_CLOSE",
+   "products": [
+    "discover",
+    "elliott",
+    "quant",
+    "technical",
+    "technik"
+   ]
+  },
+  {
+   "ticker": "PXDT",
+   "securityId": "ref_PXDT",
+   "reason": "DORMANT_LISTING:FROZEN_CLOSE",
+   "products": [
+    "discover",
+    "quant"
+   ]
+  },
+  {
+   "ticker": "AACB",
+   "securityId": "ref_AACB",
+   "reason": "DORMANT_LISTING:FROZEN_CLOSE",
+   "products": [
+    "discover",
+    "quant",
+    "technical"
+   ]
+  },
+  {
+   "ticker": "AAPGV",
+   "securityId": "ref_AAPGV",
+   "reason": "DORMANT_LISTING:FROZEN_CLOSE",
+   "products": [
+    "discover",
+    "quant"
+   ]
+  },
+  {
+   "ticker": "ABL",
+   "securityId": "ref_ABL",
+   "reason": "DORMANT_LISTING:FROZEN_CLOSE",
+   "products": [
+    "discover",
+    "quant"
+   ]
+  },
+  {
+   "ticker": "ADBT",
+   "securityId": "ref_ADBT",
+   "reason": "DORMANT_LISTING:PENNY_PRICE",
+   "products": [
+    "discover",
+    "fundamental",
+    "quant"
+   ]
+  },
+  {
+   "ticker": "ADEX",
+   "securityId": "ref_ADEX",
+   "reason": "DORMANT_LISTING:FROZEN_CLOSE",
+   "products": [
+    "discover",
+    "quant",
+    "technical"
+   ]
+  },
+  {
+   "ticker": "AMPGZ",
+   "securityId": "ref_AMPGZ",
+   "reason": "DORMANT_LISTING:PENNY_PRICE",
+   "products": [
+    "discover",
+    "fundamental",
+    "quant"
+   ]
+  },
+  {
+   "ticker": "ANABV",
+   "securityId": "ref_ANABV",
+   "reason": "DORMANT_LISTING:FROZEN_CLOSE",
+   "products": [
+    "discover",
+    "quant"
+   ]
+  },
+  {
+   "ticker": "ANGIV",
+   "securityId": "ref_ANGIV",
+   "reason": "DORMANT_LISTING:FROZEN_CLOSE",
+   "products": [
+    "discover",
+    "quant"
+   ]
+  },
+  {
+   "ticker": "APAD",
+   "securityId": "ref_APAD",
+   "reason": "DORMANT_LISTING:FROZEN_CLOSE",
+   "products": [
+    "discover",
+    "quant",
+    "technical"
+   ]
+  },
+  {
+   "ticker": "ATMV",
+   "securityId": "ref_ATMV",
+   "reason": "DORMANT_LISTING:FROZEN_CLOSE",
+   "products": [
+    "discover",
+    "quant"
+   ]
+  },
+  {
+   "ticker": "BAYA",
+   "securityId": "ref_BAYA",
+   "reason": "DORMANT_LISTING:FROZEN_CLOSE",
+   "products": [
+    "discover",
+    "quant",
+    "technical"
+   ]
+  },
+  {
+   "ticker": "BBCQ",
+   "securityId": "ref_BBCQ",
+   "reason": "DORMANT_LISTING:FROZEN_CLOSE",
+   "products": [
+    "discover",
+    "quant"
+   ]
+  },
+  {
+   "ticker": "BFIIW",
+   "securityId": "ref_BFIIW",
+   "reason": "DORMANT_LISTING:FROZEN_CLOSE",
+   "products": [
+    "quant"
+   ]
+  },
+  {
+   "ticker": "BGL",
+   "securityId": "ref_BGL",
+   "reason": "DORMANT_LISTING:PENNY_PRICE",
+   "products": [
+    "discover",
+    "fundamental",
+    "quant"
+   ]
+  },
+  {
+   "ticker": "BIOR",
+   "securityId": "ref_BIOR",
+   "reason": "DORMANT_LISTING:FROZEN_CLOSE",
+   "products": [
+    "discover",
+    "quant"
+   ]
+  },
+  {
+   "ticker": "BLAC",
+   "securityId": "ref_BLAC",
+   "reason": "DORMANT_LISTING:FROZEN_CLOSE",
+   "products": [
+    "discover",
+    "quant"
+   ]
+  },
+  {
+   "ticker": "BNZI",
+   "securityId": "ref_BNZI",
+   "reason": "DORMANT_LISTING:FROZEN_CLOSE",
+   "products": [
+    "quant"
+   ]
+  },
+  {
+   "ticker": "CCCX",
+   "securityId": "ref_CCCX",
+   "reason": "DORMANT_LISTING:FROZEN_CLOSE",
+   "products": [
+    "discover",
+    "quant",
+    "technical"
+   ]
+  },
+  {
+   "ticker": "CCCXW",
+   "securityId": "ref_CCCXW",
+   "reason": "DORMANT_LISTING:FROZEN_CLOSE",
+   "products": [
+    "quant",
+    "technical"
+   ]
+  },
+  {
+   "ticker": "CERO",
+   "securityId": "ref_CERO",
+   "reason": "DORMANT_LISTING:PENNY_PRICE",
+   "products": [
+    "discover",
+    "fundamental",
+    "quant",
+    "technical"
+   ]
+  },
+  {
+   "ticker": "CMCSV",
+   "securityId": "ref_CMCSV",
+   "reason": "DORMANT_LISTING:FROZEN_CLOSE",
+   "products": [
+    "discover",
+    "quant"
+   ]
+  },
+  {
+   "ticker": "CMPOV",
+   "securityId": "ref_CMPOV",
+   "reason": "DORMANT_LISTING:FROZEN_CLOSE",
+   "products": [
+    "discover",
+    "quant",
+    "technical"
+   ]
+  },
+  {
+   "ticker": "COLA",
+   "securityId": "ref_COLA",
+   "reason": "DORMANT_LISTING:FROZEN_CLOSE",
+   "products": [
+    "discover",
+    "fundamental",
+    "quant",
+    "technical"
+   ]
+  },
+  {
+   "ticker": "CONN",
+   "securityId": "ref_CONN",
+   "reason": "DORMANT_LISTING:FROZEN_CLOSE",
+   "products": [
+    "discover",
+    "quant"
+   ]
+  },
+  {
+   "ticker": "CPNX",
+   "securityId": "ref_CPNX",
+   "reason": "CONFIRMED_LISTING_ENDED:MASTER_INACTIVE",
+   "products": [
+    "quant"
+   ]
+  },
+  {
+   "ticker": "CPTAF",
+   "securityId": "ref_CPTAF",
+   "reason": "DORMANT_LISTING:PENNY_PRICE",
+   "products": [
+    "discover",
+    "fundamental",
+    "quant",
+    "technical"
+   ]
+  },
+  {
+   "ticker": "CSWI",
+   "securityId": "ref_CSWI",
+   "reason": "DORMANT_LISTING:FROZEN_CLOSE",
+   "products": [
+    "discover",
+    "quant"
+   ]
+  },
+  {
+   "ticker": "DMN",
+   "securityId": "ref_DMN",
+   "reason": "DORMANT_LISTING:FROZEN_CLOSE",
+   "products": [
+    "discover",
+    "quant"
+   ]
+  },
+  {
+   "ticker": "DRNL",
+   "securityId": "ref_DRNL",
+   "reason": "DORMANT_LISTING:FROZEN_CLOSE",
+   "products": [
+    "discover",
+    "quant"
+   ]
+  },
+  {
+   "ticker": "DYCQ",
+   "securityId": "ref_DYCQ",
+   "reason": "DORMANT_LISTING:FROZEN_CLOSE",
+   "products": [
+    "discover",
+    "quant",
+    "technical"
+   ]
+  },
+  {
+   "ticker": "EFTY",
+   "securityId": "ref_EFTY",
+   "reason": "DORMANT_LISTING:FROZEN_CLOSE",
+   "products": [
+    "discover",
+    "fundamental",
+    "quant",
+    "technical"
+   ]
+  },
+  {
+   "ticker": "ESEAV",
+   "securityId": "ref_ESEAV",
+   "reason": "DORMANT_LISTING:FROZEN_CLOSE",
+   "products": [
+    "discover",
+    "quant"
+   ]
+  },
+  {
+   "ticker": "EZFL",
+   "securityId": "ref_EZFL",
+   "reason": "DORMANT_LISTING:FROZEN_CLOSE",
+   "products": [
+    "discover",
+    "quant"
+   ]
+  },
+  {
+   "ticker": "FATAV",
+   "securityId": "ref_FATAV",
+   "reason": "DORMANT_LISTING:FROZEN_CLOSE",
+   "products": [
+    "discover",
+    "quant"
+   ]
+  },
+  {
+   "ticker": "FATBV",
+   "securityId": "ref_FATBV",
+   "reason": "DORMANT_LISTING:FROZEN_CLOSE",
+   "products": [
+    "discover",
+    "quant"
+   ]
+  },
+  {
+   "ticker": "FCHL",
+   "securityId": "ref_FCHL",
+   "reason": "DORMANT_LISTING:PENNY_PRICE",
+   "products": [
+    "discover",
+    "fundamental",
+    "quant",
+    "technical"
+   ]
+  },
+  {
+   "ticker": "FITBI",
+   "securityId": "ref_FITBI",
+   "reason": "DORMANT_LISTING:FROZEN_CLOSE",
+   "products": [
+    "quant"
+   ]
+  },
+  {
+   "ticker": "FITBM",
+   "securityId": "ref_FITBM",
+   "reason": "DORMANT_LISTING:FROZEN_CLOSE",
+   "products": [
+    "quant"
+   ]
+  },
+  {
+   "ticker": "FITBO",
+   "securityId": "ref_FITBO",
+   "reason": "DORMANT_LISTING:FROZEN_CLOSE",
+   "products": [
+    "quant"
+   ]
+  },
+  {
+   "ticker": "FITBP",
+   "securityId": "ref_FITBP",
+   "reason": "DORMANT_LISTING:FROZEN_CLOSE",
+   "products": [
+    "quant"
+   ]
+  },
+  {
+   "ticker": "FTRK",
+   "securityId": "ref_FTRK",
+   "reason": "DORMANT_LISTING:FROZEN_CLOSE",
+   "products": [
+    "discover",
+    "quant"
+   ]
+  },
+  {
+   "ticker": "GLBAV",
+   "securityId": "ref_GLBAV",
+   "reason": "DORMANT_LISTING:FROZEN_CLOSE",
+   "products": [
+    "discover",
+    "quant"
+   ]
+  },
+  {
+   "ticker": "GLIBR",
+   "securityId": "ref_GLIBR",
+   "reason": "DORMANT_LISTING:FROZEN_CLOSE",
+   "products": [
+    "quant"
+   ]
+  },
+  {
+   "ticker": "GLT",
+   "securityId": "ref_GLT",
+   "reason": "DORMANT_LISTING:FROZEN_CLOSE",
+   "products": [
+    "discover",
+    "quant"
+   ]
+  },
+  {
+   "ticker": "GRTS",
+   "securityId": "ref_GRTS",
+   "reason": "DORMANT_LISTING:FROZEN_CLOSE",
+   "products": [
+    "discover",
+    "quant"
+   ]
+  },
+  {
+   "ticker": "HCHL",
+   "securityId": "ref_HCHL",
+   "reason": "DORMANT_LISTING:FROZEN_CLOSE",
+   "products": [
+    "discover",
+    "fundamental",
+    "quant",
+    "technical"
+   ]
+  },
+  {
+   "ticker": "HXHX",
+   "securityId": "ref_HXHX",
+   "reason": "DORMANT_LISTING:PENNY_PRICE",
+   "products": [
+    "discover",
+    "fundamental",
+    "quant",
+    "technical"
+   ]
+  },
+  {
+   "ticker": "IACVV",
+   "securityId": "ref_IACVV",
+   "reason": "DORMANT_LISTING:FROZEN_CLOSE",
+   "products": [
+    "discover",
+    "quant"
+   ]
+  },
+  {
+   "ticker": "ILMNV",
+   "securityId": "ref_ILMNV",
+   "reason": "DORMANT_LISTING:FROZEN_CLOSE",
+   "products": [
+    "discover",
+    "quant"
+   ]
+  },
+  {
+   "ticker": "JDZG",
+   "securityId": "ref_JDZG",
+   "reason": "DORMANT_LISTING:PENNY_PRICE",
+   "products": [
+    "discover",
+    "fundamental",
+    "quant",
+    "technical"
+   ]
+  },
+  {
+   "ticker": "JFB",
+   "securityId": "ref_JFB",
+   "reason": "DORMANT_LISTING:FROZEN_CLOSE",
+   "products": [
+    "discover",
+    "fundamental",
+    "quant",
+    "technical"
+   ]
+  },
+  {
+   "ticker": "KNRX",
+   "securityId": "ref_KNRX",
+   "reason": "DORMANT_LISTING:PENNY_PRICE",
+   "products": [
+    "quant"
+   ]
+  },
+  {
+   "ticker": "KNWND",
+   "securityId": "ref_KNWND",
+   "reason": "DORMANT_LISTING:FROZEN_CLOSE",
+   "products": [
+    "discover",
+    "quant"
+   ]
+  },
+  {
+   "ticker": "LAWR",
+   "securityId": "ref_LAWR",
+   "reason": "DORMANT_LISTING:FROZEN_CLOSE",
+   "products": [
+    "discover",
+    "fundamental",
+    "quant",
+    "technical"
+   ]
+  },
+  {
+   "ticker": "LBDAV",
+   "securityId": "ref_LBDAV",
+   "reason": "DORMANT_LISTING:FROZEN_CLOSE",
+   "products": [
+    "discover",
+    "quant"
+   ]
+  },
+  {
+   "ticker": "LBDKV",
+   "securityId": "ref_LBDKV",
+   "reason": "DORMANT_LISTING:FROZEN_CLOSE",
+   "products": [
+    "discover",
+    "quant"
+   ]
+  },
+  {
+   "ticker": "LC",
+   "securityId": "ref_LC",
+   "reason": "DORMANT_LISTING:FROZEN_CLOSE",
+   "products": [
+    "discover",
+    "quant"
+   ]
+  },
+  {
+   "ticker": "MAGH",
+   "securityId": "ref_MAGH",
+   "reason": "DORMANT_LISTING:FROZEN_CLOSE",
+   "products": [
+    "discover",
+    "fundamental",
+    "quant",
+    "technical"
+   ]
+  },
+  {
+   "ticker": "MAMK",
+   "securityId": "ref_MAMK",
+   "reason": "DORMANT_LISTING:FROZEN_CLOSE",
+   "products": [
+    "discover",
+    "fundamental",
+    "quant",
+    "technical"
+   ]
+  },
+  {
+   "ticker": "MAYA",
+   "securityId": "ref_MAYA",
+   "reason": "DORMANT_LISTING:FROZEN_CLOSE",
+   "products": [
+    "discover",
+    "quant"
+   ]
+  },
+  {
+   "ticker": "MBIEL",
+   "securityId": "ref_MBIEL",
+   "reason": "DORMANT_LISTING:FROZEN_CLOSE",
+   "products": [
+    "discover",
+    "quant"
+   ]
+  },
+  {
+   "ticker": "MCTA",
+   "securityId": "ref_MCTA",
+   "reason": "DORMANT_LISTING:FROZEN_CLOSE",
+   "products": [
+    "discover",
+    "fundamental",
+    "quant"
+   ]
+  },
+  {
+   "ticker": "MGKX",
+   "securityId": "ref_MGKX",
+   "reason": "DORMANT_LISTING:FROZEN_CLOSE",
+   "products": [
+    "discover",
+    "quant"
+   ]
+  },
+  {
+   "ticker": "MIDDV",
+   "securityId": "ref_MIDDV",
+   "reason": "DORMANT_LISTING:FROZEN_CLOSE",
+   "products": [
+    "discover",
+    "quant"
+   ]
+  },
+  {
+   "ticker": "NIVF",
+   "securityId": "ref_NIVF",
+   "reason": "DORMANT_LISTING:PENNY_PRICE",
+   "products": [
+    "discover",
+    "fundamental",
+    "quant",
+    "technical"
+   ]
+  },
+  {
+   "ticker": "NTBL",
+   "securityId": "ref_NTBL",
+   "reason": "DORMANT_LISTING:FROZEN_CLOSE",
+   "products": [
+    "discover",
+    "quant"
+   ]
+  },
+  {
+   "ticker": "ORIS",
+   "securityId": "ref_ORIS",
+   "reason": "DORMANT_LISTING:FROZEN_CLOSE",
+   "products": [
+    "discover",
+    "quant",
+    "technical"
+   ]
+  },
+  {
+   "ticker": "PC",
+   "securityId": "ref_PC",
+   "reason": "DORMANT_LISTING:FROZEN_CLOSE",
+   "products": [
+    "discover",
+    "fundamental",
+    "quant",
+    "technical"
+   ]
+  },
+  {
+   "ticker": "PLT",
+   "securityId": "ref_PLT",
+   "reason": "DORMANT_LISTING:FROZEN_CLOSE",
+   "products": [
+    "discover",
+    "quant",
+    "technical"
+   ]
+  },
+  {
+   "ticker": "PLTS",
+   "securityId": "ref_PLTS",
+   "reason": "DORMANT_LISTING:FROZEN_CLOSE",
+   "products": [
+    "discover",
+    "fundamental",
+    "quant",
+    "technical"
+   ]
+  },
+  {
+   "ticker": "PMNT",
+   "securityId": "ref_PMNT",
+   "reason": "DORMANT_LISTING:PENNY_PRICE",
+   "products": [
+    "discover",
+    "fundamental",
+    "quant",
+    "technical"
+   ]
+  },
+  {
+   "ticker": "QMMM",
+   "securityId": "ref_QMMM",
+   "reason": "DORMANT_LISTING:FROZEN_CLOSE",
+   "products": [
+    "discover",
+    "quant",
+    "technical"
+   ]
+  },
+  {
+   "ticker": "QRTEA",
+   "securityId": "ref_QRTEA",
+   "reason": "DORMANT_LISTING:FROZEN_CLOSE",
+   "products": [
+    "discover",
+    "quant"
+   ]
+  },
+  {
+   "ticker": "QRTEB",
+   "securityId": "ref_QRTEB",
+   "reason": "DORMANT_LISTING:FROZEN_CLOSE",
+   "products": [
+    "discover",
+    "quant"
+   ]
+  },
+  {
+   "ticker": "QRTEP",
+   "securityId": "ref_QRTEP",
+   "reason": "DORMANT_LISTING:FROZEN_CLOSE",
+   "products": [
+    "quant"
+   ]
+  },
+  {
+   "ticker": "REEDD",
+   "securityId": "ref_REEDD",
+   "reason": "DORMANT_LISTING:FROZEN_CLOSE",
+   "products": [
+    "discover",
+    "quant"
+   ]
+  },
+  {
+   "ticker": "RHLDV",
+   "securityId": "ref_RHLDV",
+   "reason": "DORMANT_LISTING:FROZEN_CLOSE",
+   "products": [
+    "discover",
+    "quant"
+   ]
+  },
+  {
+   "ticker": "SAFX",
+   "securityId": "ref_SAFX",
+   "reason": "DORMANT_LISTING:PENNY_PRICE",
+   "products": [
+    "discover",
+    "fundamental",
+    "quant",
+    "technical"
+   ]
+  },
+  {
+   "ticker": "SAVA",
+   "securityId": "ref_SAVA",
+   "reason": "DORMANT_LISTING:FROZEN_CLOSE",
+   "products": [
+    "discover",
+    "quant"
+   ]
+  },
+  {
+   "ticker": "SDST",
+   "securityId": "ref_SDST",
+   "reason": "DORMANT_LISTING:PENNY_PRICE",
+   "products": [
+    "discover",
+    "fundamental",
+    "quant",
+    "technical"
+   ]
+  },
+  {
+   "ticker": "SMZ",
+   "securityId": "ref_SMZ",
+   "reason": "CONFIRMED_LISTING_ENDED:MASTER_INACTIVE",
+   "products": [
+    "quant"
+   ]
+  },
+  {
+   "ticker": "SPI",
+   "securityId": "ref_SPI",
+   "reason": "DORMANT_LISTING:FROZEN_CLOSE",
+   "products": [
+    "discover",
+    "quant"
+   ]
+  },
+  {
+   "ticker": "STAF",
+   "securityId": "ref_STAF",
+   "reason": "DORMANT_LISTING:FROZEN_CLOSE",
+   "products": [
+    "discover",
+    "quant"
+   ]
+  },
+  {
+   "ticker": "SVAC",
+   "securityId": "ref_SVAC",
+   "reason": "DORMANT_LISTING:FROZEN_CLOSE",
+   "products": [
+    "discover",
+    "quant"
+   ]
+  },
+  {
+   "ticker": "SVMHW",
+   "securityId": "ref_SVMHW",
+   "reason": "DORMANT_LISTING:FROZEN_CLOSE",
+   "products": [
+    "quant"
+   ]
+  },
+  {
+   "ticker": "TBHC",
+   "securityId": "ref_TBHC",
+   "reason": "DORMANT_LISTING:FROZEN_CLOSE",
+   "products": [
+    "discover",
+    "quant",
+    "technical"
+   ]
+  },
+  {
+   "ticker": "TRAXV",
+   "securityId": "ref_TRAXV",
+   "reason": "DORMANT_LISTING:FROZEN_CLOSE",
+   "products": [
+    "discover",
+    "quant"
+   ]
+  },
+  {
+   "ticker": "TWOU",
+   "securityId": "ref_TWOU",
+   "reason": "DORMANT_LISTING:FROZEN_CLOSE",
+   "products": [
+    "discover",
+    "quant"
+   ]
+  },
+  {
+   "ticker": "UCFI",
+   "securityId": "ref_UCFI",
+   "reason": "DORMANT_LISTING:FROZEN_CLOSE",
+   "products": [
+    "discover",
+    "fundamental",
+    "quant",
+    "technical"
+   ]
+  },
+  {
+   "ticker": "UMBFP",
+   "securityId": "ref_UMBFP",
+   "reason": "DORMANT_LISTING:FROZEN_CLOSE",
+   "products": [
+    "quant",
+    "technical"
+   ]
+  },
+  {
+   "ticker": "VBIV",
+   "securityId": "ref_VBIV",
+   "reason": "DORMANT_LISTING:FROZEN_CLOSE",
+   "products": [
+    "discover",
+    "quant"
+   ]
+  },
+  {
+   "ticker": "VBX",
+   "securityId": "ref_VBX",
+   "reason": "DORMANT_LISTING:FROZEN_CLOSE",
+   "products": [
+    "discover",
+    "quant"
+   ]
+  },
+  {
+   "ticker": "VOOX",
+   "securityId": "ref_VOOX",
+   "reason": "DORMANT_LISTING:FROZEN_CLOSE",
+   "products": [
+    "discover",
+    "quant"
+   ]
+  },
+  {
+   "ticker": "VWAV",
+   "securityId": "ref_VWAV",
+   "reason": "DORMANT_LISTING:PENNY_PRICE",
+   "products": [
+    "discover",
+    "fundamental",
+    "quant",
+    "technical"
+   ]
+  },
+  {
+   "ticker": "WDCVV",
+   "securityId": "ref_WDCVV",
+   "reason": "DORMANT_LISTING:FROZEN_CLOSE",
+   "products": [
+    "discover",
+    "quant"
+   ]
+  },
+  {
+   "ticker": "WTMA",
+   "securityId": "ref_WTMA",
+   "reason": "DORMANT_LISTING:FROZEN_CLOSE",
+   "products": [
+    "discover",
+    "quant"
+   ]
+  },
+  {
+   "ticker": "XVO",
+   "securityId": "ref_XVO",
+   "reason": "DORMANT_LISTING:FROZEN_CLOSE",
+   "products": [
+    "discover",
+    "quant"
+   ]
+  },
+  {
+   "ticker": "XVUG",
+   "securityId": "ref_XVUG",
+   "reason": "DORMANT_LISTING:FROZEN_CLOSE",
+   "products": [
+    "discover",
+    "quant"
+   ]
+  }
+ ],
+ "enter": []
+}
