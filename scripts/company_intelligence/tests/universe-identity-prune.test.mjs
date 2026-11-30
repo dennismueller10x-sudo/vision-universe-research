@@ -36,6 +36,9 @@ test('beendete Notierung (Teil B3, CONFIRMED_LISTING_ENDED) erklaert den Abgang 
  assert(approvedNonEquityPrune(cid,[common,note],[common],[{...ended,productEligibilityReason:'CONFIRMED_LISTING_ENDED:ACQUISITION'}]));
  for(const alteration of [{issuerId:'iss_cik_0000320193'},{cik:'0000320193'},{productEligibility:'ELIGIBLE'},{productEligibilityReason:'CONFIRMED_LISTING_ENDED:OTHER'},{productEligibilityReason:'UNCONFIRMED:LISTING_INACTIVE'},{instrumentId:'vu_00000000000000'}])
   assert(!approvedNonEquityPrune(cid,[common,note],[common],[{...ended,...alteration}]));
+ // Ruhende Notierung (Owner 29.11.2026, scripts/market/apply-dormant-listings.mjs): toter Titel und Pfennigwert sind erklaert, sonst nichts
+ for(const reason of ['DORMANT_LISTING:FROZEN_CLOSE','DORMANT_LISTING:PENNY_PRICE'])assert(approvedNonEquityPrune(cid,[common,note],[common],[{...ended,productEligibilityReason:reason}]));
+ for(const reason of ['DORMANT_LISTING:CARRIED','DORMANT_LISTING:OTHER','DORMANT_LISTING:'])assert(!approvedNonEquityPrune(cid,[common,note],[common],[{...ended,productEligibilityReason:reason}]));
  // Verbleibende Notierung muss unveraendert sein: Neuzugang oder ID-Wechsel bleibt gesperrt, ebenso Abgang ALLER Notierungen
  assert(!approvedNonEquityPrune(cid,[common,note],[common,{symbol:'NEW',instrumentId:'vu_11111111111111'}],[ended]));
  assert(!approvedNonEquityPrune(cid,[common,note],[{...common,instrumentId:'vu_11111111111111'}],[ended]));
