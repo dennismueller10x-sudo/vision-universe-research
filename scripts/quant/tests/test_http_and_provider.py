@@ -303,6 +303,18 @@ class ProviderTests(unittest.TestCase):
                     "acc-2", "10-K", None)
         self.assertEqual(list(self._provider().iter_raw_facts(builder.company_facts())), [])
 
+    def test_companyfacts_without_cik_uses_requested_cik(self):
+        """SEC companyfacts ohne Feld cik (30.11.2026): die angefragte CIK gilt, ohne beide bleibt der Fehler."""
+        builder = FactsBuilder(1790169)
+        builder.add("us-gaap", "Revenues", "USD", 100.0, "2023-12-31", "2023-01-01",
+                    "acc-1", "10-K", "2024-02-20")
+        payload = builder.company_facts()
+        payload.pop("cik", None)
+        facts = list(self._provider().iter_raw_facts(payload, cik="1790169"))
+        self.assertEqual(facts[0].cik, "0001790169")
+        with self.assertRaises(ValueError):
+            list(self._provider().iter_raw_facts(payload))
+
     def test_availability_map_is_attached_to_raw_facts(self):
         builder = FactsBuilder(1045810)
         builder.add("us-gaap", "Revenues", "USD", 100.0, "2023-12-31", "2023-01-01",

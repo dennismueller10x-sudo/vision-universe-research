@@ -79,7 +79,7 @@ function blockedReason(v, ctx, window) {
 }
 
 function runOne(v, ctx, phase, opts = {}) {
-  const window = Pr.WINDOWS[phase];
+  const window = opts.window || Pr.WINDOWS[phase];
   const reason = blockedReason(v, ctx, window);
   if (reason) return { id: v.id, family: v.family, state: 'BLOCKED', reason };
   const t0 = Date.now();
@@ -170,6 +170,70 @@ function phaseHoldout(a) {
     finalists: out.map(x => ({ id: x.id, state: x.result.state, holdoutBeatsSpy: x.result.state === 'RUN' ? x.result.evaluation.strategy.totalReturn > x.result.evaluation.SPY.totalReturn : null })) });
 }
 
+// --- Studie Q+I (docs/research/labor/QI_PROTOKOLL.md, 30.11.2026): Qualitaet + Insider-Kaeufe (K6) einmalig auf dem Holdout 2008-2015.
+const QI_FILE = path.join(ROOT, 'docs/research/labor/QI_PROTOKOLL.md');
+// Fenster nach QI_PROTOKOLL.md §3 (Rauchtest 46353741989: erstes Jahr mit >= 50 % der Titel mit Qualitaetsdaten ist 2012).
+const QI_WINDOW = Object.freeze(['2012-01-01', '2015-12-31']);
+const QI_VARIANTS = Object.freeze(['K6-F0-W13-N25', 'K6-F0-W26-N25', 'K6-F1-W13-N25', 'K6-F1-W26-N25']);
+function qiVariants() { const byId = new Map(Pr.variants().map(v => [v.id, v])); return QI_VARIANTS.map(id => { const v = byId.get(id); if (!v) throw Error('QI_VARIANT_UNKNOWN ' + id); return v; }); }
+
+// Rauchtest: nur Abdeckung je Jahr (Universum, mit Score, liquide, mit Insiderkauf in 26 Wochen, Depot gebaut). Keine Renditen.
+function qiCoverage(ctx, window) {
+  const SE = require('./stock-engine.cjs');
+  const sel = SE.createSelector(ctx.panel, { insider: ctx.ins ? ctx.ins.map : null, sue: null });
+  const v = qiVariants()[0], cal = ctx.panel.calendar, years = {};
+  const idx = [...cal.keys()].filter(i => cal[i] >= window[0] && cal[i] <= window[1]);
+  for (let k = 0; k < idx.length; k += 13) {
+    const t = idx[k], y = cal[t].slice(0, 4), d = sel.select(t, v, 0), { rows, sig } = sel.rowsAt(t);
+    const Y = years[y] ||= { samples: 0, universe: 0, scored: 0, liquid: 0, withInsiderBuy26: 0, withQuality: 0, constructed: 0 };
+    Y.samples++; Y.universe += d.universe || 0; Y.scored += d.scored || 0; Y.liquid += d.liquid || 0;
+    Y.withInsiderBuy26 += rows.filter(r => r.ins26 >= 1).length;
+    Y.withQuality += sig.QUAL.filter(x => typeof x === 'number' && Number.isFinite(x)).length;
+    if (d.built && d.built.state === 'CONSTRUCTED') Y.constructed++;
+  }
+  for (const Y of Object.values(years)) for (const k of ['universe', 'scored', 'liquid', 'withInsiderBuy26', 'withQuality']) Y[k] = Math.round(Y[k] / Y.samples);
+  return years;
+}
+function phaseQiSmoke(a) {
+  Pr.protocolGuard();
+  const ctx = context(a), window = Pr.WINDOWS.holdout;
+  const doc = { schemaVersion: VERSION, phase: 'qi-smoke', label: 'Forschung, nicht zertifiziert', window, variants: QI_VARIANTS,
+    insiderCovered: insiderCovered(ctx.ins && ctx.ins.meta, window), insiderQuarters: ctx.ins ? (ctx.ins.meta.quarters || []).length : 0,
+    panelFirstWeek: ctx.panel ? ctx.panel.calendar[0] : null, byYear: ctx.panel ? qiCoverage(ctx, window) : null };
+  writeJson('qi-smoke-public.json', doc);
+  console.log(JSON.stringify(doc));
+}
+
+// Final: genau einmal; verlangt eingefrorenes QI_PROTOKOLL.md (Hash in QI_PROTOCOL_SHA256) und QI_FREIGABE.md der Steuerung.
+const QI_PROTOCOL_SHA256 = 'd1b82454c4d793f97f00b5a3cdaa65969bae7066cc3a15d41481f1c522f555a3'; // QI_PROTOKOLL.md, eingefroren 30.11.2026
+function phaseQi(a) {
+  Pr.protocolGuard();
+  if (!QI_PROTOCOL_SHA256) throw Error('QI_PROTOCOL_NOT_FROZEN');
+  const h = Pr.sha256(fs.readFileSync(QI_FILE)); if (h !== QI_PROTOCOL_SHA256) throw Error('QI_PROTOCOL_CHANGED ' + h);
+  const ff = path.join(ROOT, 'docs/research/labor/QI_FREIGABE.md');
+  if (!fs.existsSync(ff) || !/Bestätigung der Steuerung/.test(fs.readFileSync(ff, 'utf8'))) throw Error('QI_NOT_CONFIRMED');
+  if (readJson('qi-public.json')) throw Error('QI_ALREADY_RUN');
+  const ctx = context(a), out = [];
+  for (const v of qiVariants()) {
+    const main = runOne(v, ctx, 'holdout', { window: QI_WINDOW });
+    const sens = { CASH_UNVERZINST: runOne(v, ctx, 'holdout', { window: QI_WINDOW, cashInterest: false }), ENGINE_KOSTEN_1_5: runOne(v, ctx, 'holdout', { window: QI_WINDOW, engineCosts: true }), ENDWERT_STRENG: runOne(v, ctx, 'holdout', { window: QI_WINDOW, terminal: Pr.TERMINAL_HARSH }) };
+    const e = evalOf(main), p = e ? St.pairedTest(e.returns, e.spyReturns) : null;
+    const beats = e ? e.strategy.totalReturn > e.SPY.totalReturn : null;
+    out.push({ id: v.id, result: main, test: p, beats, sensitivity: Object.fromEntries(Object.entries(sens).map(([k, r]) => [k, r.state === 'RUN' ? { strategy: r.evaluation.strategy, SPY: r.evaluation.SPY, beats: r.evaluation.strategy.totalReturn > r.evaluation.SPY.totalReturn } : { state: r.state }])) });
+    console.log(JSON.stringify({ id: v.id, state: main.state }));
+  }
+  const holm = St.holm(out.map(x => (x.test ? x.test.pLog : 1)));
+  out.forEach((x, i) => {
+    x.holmP = holm[i];
+    const sensOk = Object.values(x.sensitivity).every(s => s.beats === true);
+    x.verdict = x.result.state !== 'RUN' ? 'NICHT_BESTIMMBAR' : !x.beats ? 'BESTEHT_NICHT'
+      : (x.holmP <= 0.05 && sensOk ? 'BESTEHT_GESICHERT' : 'BESTEHT_NICHT_GESICHERT');
+  });
+  const plain = sealTo('qi.sealed.json', { schemaVersion: VERSION, phase: 'qi', protocolSha256: Pr.PROTOCOL_SHA256, qiProtocolSha256: h, window: QI_WINDOW, data: ctx.data, variants: out }, a);
+  writeJson('qi-public.json', { schemaVersion: VERSION, phase: 'qi', label: 'Forschung, nicht zertifiziert', qiProtocolSha256: h, qiPlaintextSha256: plain,
+    variants: out.map(x => ({ id: x.id, state: x.result.state, holdoutBeatsSpy: x.beats, holmBelow005: x.result.state === 'RUN' ? x.holmP <= 0.05 : null, verdict: x.verdict })) });
+}
+
 function phaseOpen(a) {
   if (!a.privateKey || !a.in || !a.out) throw Error('--private-key, --in, --out');
   if (path.resolve(a.out).startsWith(ROOT)) throw Error('OUT_INSIDE_REPOSITORY');
@@ -179,8 +243,8 @@ function phaseOpen(a) {
 if (require.main === module) {
   const a = args(process.argv);
   if (a.outDir) OUT = path.resolve(a.outDir); // Tests: eigener Ordner statt docs/research/labor/runs
-  const fn = { dev: phaseDev, test: phaseTest, holdout: phaseHoldout, open: phaseOpen }[a.phase];
+  const fn = { dev: phaseDev, test: phaseTest, holdout: phaseHoldout, open: phaseOpen, 'qi-smoke': phaseQiSmoke, qi: phaseQi }[a.phase];
   if (!fn) throw Error('PHASE ' + a.phase);
   fn(a);
 }
-module.exports = { insiderCovered, blockedReason, runOne, VERSION };
+module.exports = { insiderCovered, blockedReason, runOne, VERSION, QI_WINDOW, QI_VARIANTS, qiVariants, qiCoverage };
