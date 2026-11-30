@@ -4,13 +4,24 @@
 // Aufruf (pages-release.yml, letzter Schritt vor dem Hochladen):
 //   node scripts/vu2/delivery-allowlist.mjs --site=<Paket> [--out=<Paket>/release-package.json]
 // Misst das fertige Paket, schreibt den Bericht und endet mit 1, wenn die Obergrenze ueberschritten ist (fail closed).
-import {readFileSync, readdirSync, lstatSync, writeFileSync} from 'node:fs';
+import {readFileSync, readdirSync, lstatSync, writeFileSync, existsSync} from 'node:fs';
 import {join, resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
 
 const read = (rel) => JSON.parse(readFileSync(new URL(rel, import.meta.url), 'utf8'));
 export const ALLOWLIST = read('./delivery-allowlist.json');
 const MODULES = read('../../core/registry/modules.json');
+/* Herkunft grosser Datenbaeume (core/registry/data-origin.json, Owner 30.11.2026). Nur mit enabled UND strip liegen die Baeume
+   nicht mehr im Paket: dann gilt die engere Grenze sizeLimitWhenStripped, und ein Rest eines Baums im Paket ist ein Fehler. */
+export const DATA_ORIGIN = read('../../core/registry/data-origin.json');
+export const dataOriginStripped = (registry = DATA_ORIGIN) => !!registry && registry.enabled === true && registry.strip === true;
+export function effectiveSizeLimit(registry = DATA_ORIGIN, limit = ALLOWLIST.sizeLimit) {
+  return dataOriginStripped(registry) ? {...limit, maxBytes: registry.sizeLimitWhenStripped.maxBytes, warnBytes: registry.sizeLimitWhenStripped.warnBytes} : limit;
+}
+function hasFile(dir) {
+  if (!existsSync(dir)) return false;
+  return readdirSync(dir, {withFileTypes: true}).some((e) => (e.isDirectory() ? hasFile(join(dir, e.name)) : true));
+}
 
 /** Oberste Verzeichnisse der Module (erste Stufe der Route) und der begruendeten Seiten. */
 export function moduleDirectories(modules = MODULES) {
@@ -65,12 +76,18 @@ export function assessSize(measured, limit = ALLOWLIST.sizeLimit) {
 }
 
 /** Bericht des fertigen Pakets (release-package.json). Felder files, bytes, largestFileBytes, sourceCommit wie bisher. */
-export function packageReport(site, {except = null, sourceCommit = null} = {}) {
+export function packageReport(site, {except = null, sourceCommit = null, dataOrigin = DATA_ORIGIN} = {}) {
   const measured = measurePackage(site, {except});
-  const limit = ALLOWLIST.sizeLimit;
+  const stripped = dataOriginStripped(dataOrigin), limit = effectiveSizeLimit(dataOrigin);
+  let size = assessSize(measured, limit), extra = {};
+  if (stripped) {
+    const left = dataOrigin.trees.filter((t) => hasFile(join(site, t.prefix))).map((t) => t.prefix);
+    if (left.length && size.status !== 'FAIL') size = {status: 'FAIL', reason: 'EXTERNALIZED_TREE_IN_PACKAGE', detail: left.join(', ')};
+    extra = {dataOrigin: {stripped: true, treesLeftInPackage: left}};
+  }
   return {schema: 2, scope: 'FINAL_PUBLIC_PACKAGE_EXCLUDING_THIS_REPORT', ...measured, sourceCommit,
     maxBytes: limit.maxBytes, warnBytes: limit.warnBytes, maxFiles: limit.maxFiles, pagesGuidelineBytes: limit.pagesGuidelineBytes,
-    overPagesGuideline: measured.bytes > limit.pagesGuidelineBytes, size: assessSize(measured, limit)};
+    overPagesGuideline: measured.bytes > limit.pagesGuidelineBytes, size, ...extra};
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
