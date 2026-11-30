@@ -184,7 +184,7 @@ export async function runRefresh(driver,{temporary,identityRoot,verification=fal
   stage='GOOD_POINTER';
   await commitGood(driver,{namespace:consumerNamespace,payloadNamespace:result.payloadNamespace,manifest:result.manifest,health,inventory,expectedGood:good});
   report.published=true;report.retainedLastGood=false;report.publication={generation:result.generation,status:result.status,uploadedObjects:result.uploadedObjects,uploadedBytes:result.uploadedBytes,unchangedObjects:result.unchangedObjects};report.status='SUCCESS';report.failureStage=null;
- }catch(error){report.status='PIPELINE_FAILURE';report.failureStage=stage;report.failureCode=/^[A-Z0-9_:-]+$/.test(error.message)?error.message:'REFRESH_STAGE_FAILED';if(error?.detail&&typeof error.detail==='object')report.failureDetail=error.detail;
+ }catch(error){report.status='PIPELINE_FAILURE';report.failureStage=stage;report.failureCode=/^[A-Z0-9_:-]+$/.test(error.message)?error.message:'REFRESH_STAGE_FAILED';
   if(error.consumerDiagnostic)report.consumerDiagnostic=error.consumerDiagnostic;
   if(stage==='CANDIDATE_QA'&&existsSync(join(root,'candidate-qa.json')))report.candidateQA=json(join(root,'candidate-qa.json'));
  }

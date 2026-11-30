@@ -84,8 +84,10 @@ export function universeChanges(directory,previous,{masterRows,successions}={}){
  }
  if(remapped.length){
   // Nur Diagnose (Steuerung 30.11.2026): Der Code in der Meldung bleibt unveraendert (refresh-run.mjs leitet failureCode aus ihr ab);
-  // die betroffenen Emittenten und ihre Notierungen vorher/nachher haengen am Fehler (error.detail) und gelangen als failureDetail in den Bericht.
-  const error=Error('UNEXPLAINED_PUBLIC_IDENTITY_REMAPPING');error.detail={remappedIssuers:remapped.length,issuers:remappedDetail.slice(0,20)};throw error;
+  // die betroffenen Emittenten und ihre Notierungen vorher/nachher haengen am Fehler (error.detail) und stehen als Zeile IDENTITY_REMAPPING_DETAIL im Job-Log.
+  const error=Error('UNEXPLAINED_PUBLIC_IDENTITY_REMAPPING');error.detail={remappedIssuers:remapped.length,issuers:remappedDetail.slice(0,20)};
+  // refresh-run.mjs (Quittungsdatei, unveraendert) uebernimmt nur den Code: die Details gehen deshalb als eine Zeile ins Job-Log.
+  console.error('IDENTITY_REMAPPING_DETAIL '+JSON.stringify(error.detail));throw error;
  }
  for(const cid of Object.keys(m.eligibility)){
   const p=read(join(directory,`snapshots/${m.generation}/${cid}.json`));counts.profiles+=Boolean(p.companyProfile);counts.news+=p.news.length;counts.financials+=p.latestFinancials.state==='AVAILABLE';

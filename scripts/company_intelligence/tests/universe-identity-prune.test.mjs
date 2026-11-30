@@ -28,7 +28,9 @@ test('publication accepts the observed Master cleanup but refuses unexplained li
   const result=universeChanges(current,old,{masterRows:[master]});assert.equal(result.identityRemappings,0);assert.deepEqual(result.approvedNonEquityPrunes,[{issuer:cid,removedListings:1}]);
   assert.throws(()=>universeChanges(current,old,{masterRows:[]}),/UNEXPLAINED_PUBLIC_IDENTITY_REMAPPING/);
   // Diagnose: Emittent und Notierungen vorher/nachher am Fehler, die Meldung bleibt der reine Code
+  const logged=[];const orig=console.error;console.error=(...a)=>logged.push(a.join(' '));
   try{universeChanges(current,old,{masterRows:[]});assert.fail('muss werfen');}catch(error){
+   console.error=orig;assert.match(logged.join('\n'),/^IDENTITY_REMAPPING_DETAIL \{.*"issuer":"/);
    assert.equal(error.message,'UNEXPLAINED_PUBLIC_IDENTITY_REMAPPING');
    assert.deepEqual(error.detail,{remappedIssuers:1,issuers:[{issuer:cid,before:[common.symbol,note.symbol].sort(),after:[common.symbol]}]});
   }
