@@ -121,6 +121,22 @@ jobs:
           node scripts/company_intelligence/profile-source-run.mjs --temporary "$RUNNER_TEMP/ci-profile-source" --identity-root .accepted-identities "${options[@]}"
       # Der fruehere Sammelschritt "live" ist in vier Schritte geteilt, damit der Fehlerpfad (failure-gate-decision.mjs) zwischen
       # Dispatch-/Auslieferungsfehlern und einer roten Live-QA der eigenen Veroeffentlichung unterscheiden kann.
+      # Marker fuer die eigene, veroeffentlichte und zurueckgelesene Generation (Steuerung/BG 30.11.2026): Ein dauerhaftes Zeichen auf
+      # main, damit pages-release die Auslieferung im Boersenfenster bis zum Sammelrelease 21:30 aufschieben kann (BG: Weiche dort).
+      # Nur bei Erfolg des Schritts "run" (er endet erst nach frischem R2-Restore und Verbraucher-Readback) UND Bericht mit
+      # status SUCCESS, published true und gueltiger consumerGeneration; kein Marker bei failure/cancelled oder Verifikationslauf.
+      # Ein Fehler nach dem R2-Schreiben bleibt fail-closed (Schritte unten, failure-gate-decision); der Schritt selbst bricht nie ab.
+      - name: Pages release marker for the own verified generation
+        id: marker
+        if: ${{ !cancelled() && steps.run.outcome == 'success' && (inputs.publish || inputs.zeitplan != '') }}
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -uo pipefail
+          ok="$(node -e "const h=JSON.parse(require('fs').readFileSync(process.env.RUNNER_TEMP+'/ci-profile-source/health.json','utf8'));process.stdout.write(h.status==='SUCCESS'&&h.published===true&&/^[0-9a-f]{24}\$/.test(String(h.consumerGeneration))?'yes':'no')" 2>/dev/null || echo no)"
+          if [ "$ok" != yes ]; then echo "::notice::No Pages release marker: generation not published and read back."; exit 0; fi
+          node scripts/company_intelligence/pages-release-marker.mjs --dispatch --reason profile-source || echo "::warning::Pages release marker not written; delivery needs a new commit on main."
       - name: Dispatch existing Pages deployment
         id: dispatch
         if: inputs.publish
