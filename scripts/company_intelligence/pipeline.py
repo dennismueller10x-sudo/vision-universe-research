@@ -3,6 +3,7 @@ import atexit
 import json
 import logging
 import re
+import sys
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from urllib.parse import urlencode
@@ -38,6 +39,7 @@ def read_optional(path):
 # obwohl sie nach drei Fehlschlaegen eine Woche ruhen (#2481)? SOURCE_DIAG nennt je Quellenart die Ausgaenge: ok, blockiert (robots 403/401) nach
 # Zahl der Fehlschlaege in Folge (1, 2, ab 3 = Wochenruhe), tot (404/410), robots_disallowed, sonstige Fehler. Eine Zeile am Prozessende, nur Zahlen.
 SOURCE_DIAG = {}
+SOURCE_DIAG_MIN = 20
 _SOURCE_DIAG_REGISTERED = []
 
 
@@ -59,7 +61,8 @@ def source_diag_record(source_type, outcome):
         SOURCE_DIAG[key] = SOURCE_DIAG.get(key, 0) + 1
         if not _SOURCE_DIAG_REGISTERED:
             _SOURCE_DIAG_REGISTERED.append(True)
-            atexit.register(lambda: print(source_diag_line(SOURCE_DIAG), flush=True))
+            # stderr wie HOST_DIAG (refresh-run.mjs nimmt stdout als JSON-Ergebnis); nur bei nennenswert vielen Quellen (nicht fuer Tests und Hilfslaeufe)
+            atexit.register(lambda: sum(SOURCE_DIAG.values()) >= SOURCE_DIAG_MIN and print(source_diag_line(SOURCE_DIAG), file=sys.stderr, flush=True))
     except Exception:
         pass  # Messung darf nie einen Abruf brechen
 
