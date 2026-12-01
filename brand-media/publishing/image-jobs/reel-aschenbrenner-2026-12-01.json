@@ -1,0 +1,22 @@
+{
+  "job_id": "reel-aschenbrenner-2026-12-01",
+  "purpose": "Zwei Bilder für das Reel zum KI-Brief von Leopold Aschenbrenner (These Speicherchips und These Roboter/Asteroiden). Owner-Freigabe 01.12.2026 (Bilder für das Reel), Budget höchstens 0,20 USD.",
+  "images": [
+    {
+      "id": "speicherchip-wafer",
+      "model": "qwen-image-3",
+      "aspect_ratio": "9:16",
+      "resolution": "2k",
+      "negative_prompt": "text, letters, words, numbers, logo, brand name, watermark, signature, caption, cartoon, illustration, blurry, deformed, face, glitch, particles, sparkles",
+      "prompt": "Macro photograph of a silicon wafer full of memory chips held by a gloved hand in a clean room, cool blue light with subtle lime-green reflections, shallow depth of field, calm premium editorial photograph for a finance magazine, photorealistic, deep dark background, no text."
+    },
+    {
+      "id": "asteroiden-bergbau",
+      "model": "qwen-image-3",
+      "aspect_ratio": "9:16",
+      "resolution": "2k",
+      "negative_prompt": "text, letters, words, numbers, logo, brand name, watermark, signature, caption, cartoon, illustration, blurry, deformed, face, person, glitch, particles, sparkles",
+      "prompt": "Robotic mining machines working on the dark rocky surface of an asteroid in space, Earth small in the distance, thin veins of gold in the rock reflecting sunlight, calm majestic cinematic photograph, photorealistic, deep black space, no text."
+    }
+  ]
+}
