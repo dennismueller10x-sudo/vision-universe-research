@@ -155,12 +155,16 @@ test("UF-7 · nur Umfangsfolgen: committete Eignung, keine Neuberechnung und kei
 test("UF-8 · die Umfangsfolge legt Quellen ausgeschiedener Emittenten still, im selben Lauf (Steuerung 30.11.2026)", () => {
   assert.ok(FOLLOW);
   const aufruf = "python3 scripts/company_intelligence/retire_exited_sources.py --apply";
-  assert.ok(FOLLOW.body.includes(aufruf), "Folge-Schritt ruft retire_exited_sources.py nicht");
+  const lauf = FOLLOW.body.split("run: |")[1] || "";
+  assert.ok(lauf.includes(aufruf), "Folge-Schritt ruft retire_exited_sources.py nicht");
   // nach dem Company Master (load_universe liest quant/data/universe/instruments) und vor dem Commit
-  assert.ok(FOLLOW.body.indexOf(aufruf) > FOLLOW.body.indexOf("scripts/universe/verify-company-master.mjs"), "nach dem Company Master");
-  assert.ok(FOLLOW.body.indexOf(aufruf) < FOLLOW.body.indexOf("git commit -q -m"), "vor dem Commit der Umfangsfolge");
-  assert.ok(ownedPaths(FOLLOW.body).includes("company-intelligence/config/sources.json"), "sources.json gehoert zu den Pfaden des Folge-Schritts");
-  assert.ok(FOLLOW.body.lastIndexOf(aufruf) > FOLLOW.body.indexOf("git pull -q --rebase origin \"${GITHUB_REF_NAME}\"\n            node scripts/discover/build-discover-data.mjs"), "Stilllegung nach dem Rebase erneut (idempotent)");
+  assert.ok(lauf.indexOf(aufruf) > lauf.indexOf("scripts/universe/verify-company-master.mjs"), "nach dem Company Master");
+  assert.ok(lauf.indexOf(aufruf) < lauf.indexOf("git commit -q -m"), "vor dem Commit der Umfangsfolge");
+  // sources.json wird auch von Hand geaendert: nicht "Lauf gewinnt" (PUSH_OWNED_PATHS), sondern Neubau nach dem Rebase (RB-Vertrag)
+  assert.ok(!ownedPaths(FOLLOW.body).includes("company-intelligence/config/sources.json"), "sources.json darf nicht zu PUSH_OWNED_PATHS gehoeren");
+  assert.match(FOLLOW.body, /PUSH_REGENERATE_PATHS: "company-intelligence\/config\/sources\.json"/);
+  assert.match(FOLLOW.body, /PUSH_REGENERATE: "python3 scripts\/company_intelligence\/retire_exited_sources\.py --apply"/);
+  assert.ok(lauf.lastIndexOf(aufruf) > lauf.indexOf("git pull -q --rebase origin \"${GITHUB_REF_NAME}\"\n            node scripts/discover/build-discover-data.mjs"), "Stilllegung nach dem Rebase erneut (idempotent)");
   // der Erzeuger legt nur still: kein Loeschen, kein Abruf, kein Schreiben ausserhalb von sources.json
   const code = readFileSync(join(ROOT, "scripts/company_intelligence/retire_exited_sources.py"), "utf8").replace(/"""[\s\S]*?"""/g, "");
   assert.doesNotMatch(code, /urllib|requests|\.unlink\(|\.pop\(|\bdel \w/, "keine Abrufe, kein Loeschen");
