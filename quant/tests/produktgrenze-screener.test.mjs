@@ -212,7 +212,12 @@ test("der Seitentitel nennt Bereich und Produkt", () => {
 test("die Produkte teilen keinen Speicherschluessel", () => {
   /* Gemessenes Inventar: /screener/ schreibt vu-screener-v1, Quant
      schreibt vu2.* und vu.quant.*. Ein gemeinsamer Schluessel hiesse,
-     dass ein Filter des einen Produkts den des anderen ueberschreibt. */
+     dass ein Filter des einen Produkts den des anderen ueberschreibt.
+     Genau EINE Ausnahme, und die ist gewollt (Owner 30.11.2026, „eine
+     Watchlist fuer alle Welten“): die gemeinsame Watchlist
+     vu-discover-watchlist-v1 - eine Ticker-Liste, kein Filterzustand
+     (quant/tests/shared-watchlist.test.mjs). */
+  const WATCHLIST = "vu-discover-watchlist-v1";
   const dateien = {
     "screener/engine/store.js": readFileSync(join(ROOT, "screener/engine/store.js"), "utf8"),
     "quant/app/*.js": QUANT,
@@ -228,8 +233,9 @@ test("die Produkte teilen keinen Speicherschluessel", () => {
   /* Die Auswertung muss die Schluessel der neuen Oberflaeche ueberhaupt
      sehen - sonst prueft sie nichts. */
   assert.ok(b.has("vu.quant.watchlist.v1") && b.has("vu.quant.recent.v1"), "die Quant-Schluessel wurden nicht gefunden");
-  for (const k of b) assert.match(k, /^vu\.quant\.|^vu2\./, "der Schluessel " + k + " ordnet sich nicht Quant zu");
-  const gemeinsam = [...a].filter((k) => b.has(k));
+  assert.ok(a.has(WATCHLIST) && b.has(WATCHLIST), "beide Produkte nutzen die gemeinsame Watchlist");
+  for (const k of b) if (k !== WATCHLIST) assert.match(k, /^vu\.quant\.|^vu2\./, "der Schluessel " + k + " ordnet sich nicht Quant zu");
+  const gemeinsam = [...a].filter((k) => b.has(k) && k !== WATCHLIST);
   assert.deepEqual(gemeinsam, [],
     "beide Produkte schreiben unter demselben Schluessel: " + gemeinsam.join(", ") +
     " - ein Filter des einen ueberschriebe den des anderen");

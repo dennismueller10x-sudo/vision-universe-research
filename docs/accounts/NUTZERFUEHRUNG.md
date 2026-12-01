@@ -32,7 +32,7 @@ sondern abgesetzt „Mein Dashboard →“.
 | Begrüßung, Tarif | `GET /v1/me` (Profil, `effective_entitlements`) |
 | Watchlist | `GET /v1/watchlist`, `POST /v1/watchlist/items`, `…/items/remove`, `…/import` – dieselben Aufrufe wie Lesezeichen und Detailansicht (RLS, Tarifgrenze in der Datenbank) |
 | Kurse | gemeinsame Watchlist-Übersicht `/core/data/watchlist-summary-v1/` über `core/watchlist-view.js` (veröffentlichter Schluss, Datum, „veraltet“) |
-| Auf diesem Gerät gemerkt | `vu-discover-watchlist-v1`, `vu.quant.watchlist.v1`, `vu2.watchlist.selection.v1` (nur gelesen, `W.legacyTickers`/`planMerge`), Europa-Liste nur gezählt |
+| Auf diesem Gerät gemerkt | `vu-discover-watchlist-v1` (die eine gemeinsame Liste aller Welten, seit 30.11.2026 auch Quant), dazu Altbestände `vu.quant.watchlist.v1`, `vu2.watchlist.selection.v1` (nur gelesen, `W.legacyTickers`/`planMerge`), Europa-Liste nur gezählt |
 | Was sich getan hat | `mein-dashboard/events.js`, nur gelesen: Technical-Tagesbefund vom Stichtag oder Vortag (`/technical/data/stock/<shard>.json`), Quant-Anlagestil neu/nicht mehr erfüllt (`strategy-index-v1`, `historicalEvidence.transitions`), Supertrader-Regel neu erfüllt laut Methode (`sf-candidates`, `changes.added`; Forschung, nicht zertifiziert; ohne Short-Methode); als Zusatz ohne Zählung: 13F-Neupositionen großer Fonds im jüngsten Quartal (Watchlist-Übersicht) und bester Platz in einer Discover-Reihe |
 | Weiter lernen | `/willkommen/config/stories.json`, Gesehen-Merker `vu-welcome-seen-v1` (nur gelesen) |
 
