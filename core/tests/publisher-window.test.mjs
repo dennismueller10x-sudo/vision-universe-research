@@ -59,6 +59,30 @@ test("PW-3 · kein Workflow, dessen laufender Lauf einen Voll-Release erzwingt, 
   }
 });
 
+/* profile-source im Boersenfenster (Steuerung 30.11.2026, Befund 17:22 UTC): Fehlschlag loest keinen Voll-Release aus, Erfolg nur ohne Marker. */
+import { zaehlt } from "../../scripts/ci/profile-source-zaehlt.mjs";
+const BASE = "2026-11-30T16:58:14Z";
+const lauf = (conclusion, created, updated) => ({ status: "completed", conclusion, created_at: created, updated_at: updated });
+const marker = (conclusion, updated) => ({ status: "completed", conclusion, created_at: updated, updated_at: updated, display_title: "Pages-Release-Marker (profile-source)" });
+test("PW-5 · profile-source: ausserhalb des Fensters zaehlt jeder fertige Lauf nach dem Basis-Paket (wie bisher), im Fenster nur ein Erfolg ohne Marker", () => {
+  const fehl = lauf("failure", "2026-11-30T16:47:09Z", "2026-11-30T17:22:00Z"), ok = lauf("success", "2026-11-30T16:47:09Z", "2026-11-30T17:40:00Z");
+  const alt = lauf("success", "2026-11-30T12:00:00Z", "2026-11-30T12:50:00Z"), laeuft = { status: "in_progress", conclusion: null, created_at: "2026-11-30T16:47:09Z", updated_at: "2026-11-30T17:00:00Z" };
+  assert.equal(zaehlt({ runs: [fehl], marker: [], baseAt: BASE, fenster: false }), 1, "ausserhalb: Fehlschlag zaehlt");
+  assert.equal(zaehlt({ runs: [fehl, ok, alt, laeuft], marker: [], baseAt: BASE, fenster: false }), 2, "alt vor Basis und laufender zaehlen nicht");
+  assert.equal(zaehlt({ runs: [fehl], marker: [], baseAt: BASE, fenster: true }), 0, "Fenster: Fehlschlag ist fail-closed, kein Voll-Release");
+  assert.equal(zaehlt({ runs: [lauf("cancelled", "2026-11-30T16:47:09Z", "2026-11-30T17:22:00Z")], marker: [], baseAt: BASE, fenster: true }), 0, "Fenster: abgebrochen zaehlt nicht");
+  assert.equal(zaehlt({ runs: [ok], marker: [marker("success", "2026-11-30T17:41:00Z")], baseAt: BASE, fenster: true }), 0, "Fenster: Erfolg mit Marker wartet bis 21:30 im Diff");
+  assert.equal(zaehlt({ runs: [ok], marker: [], baseAt: BASE, fenster: true }), 1, "Fenster: Erfolg OHNE Marker bleibt Voll-Release (Rueckfall, nichts geht verloren)");
+  assert.equal(zaehlt({ runs: [ok], marker: [marker("failure", "2026-11-30T17:41:00Z")], baseAt: BASE, fenster: true }), 1, "Marker gescheitert: Rueckfall");
+  assert.equal(zaehlt({ runs: [ok], marker: [marker("success", "2026-11-30T15:00:00Z")], baseAt: BASE, fenster: true }), 1, "Marker eines frueheren Laufs gilt nicht");
+});
+test("PW-6 · pages-release.yml: Fenster wird mit imFenster() bestimmt, profile-source zaehlt ueber das Modul, der Marker von profile-source nicht im Fenster", () => {
+  assert.match(JOB, /imFenster\(\)\?"ja":"nein"/);
+  assert.match(JOB, /scripts\/ci\/profile-source-zaehlt\.mjs --runs=.*--marker=.*--base="\$BASE_AT" --fenster="\$FENSTER"/);
+  assert.match(JOB, /elif \[ "\$wf" = pages-release-marker \]/);
+  assert.match(JOB, /test\(\\"profile-source\\"\) \| not/);
+  assert.ok(PUBLISHERS.includes("pages-release-marker") && PUBLISHERS.includes("company-intelligence-profile-source"), "beide bleiben Veroeffentlicher");
+});
 /* Deploy-Frist des Schnellwegs (Steuerung 30.11.2026): Am 30.11. hing "Deploy intraday fast path" 17:14:31-17:24:30 (10 min, bis zum
    Job-Timeout), die Auslieferung lag 15 min hinter dem Repository (Waechter 17:15 rot). Vertrag: eigene Frist (deploy-pages: timeout) kuerzer
    als der Job-Timeout; ein zweiter Versuch nur nach schnellem Scheitern, nie nach ausgeschoepfter Frist. */
