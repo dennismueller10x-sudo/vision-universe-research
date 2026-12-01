@@ -92,14 +92,38 @@ export function rememberedRevisions(sources) {
   }
   return ids;
 }
-/** Gedaechtnis-Eintraege ohne Beleg: IDs, die weder ein eingefrorener Beleg noch der laufende Bericht nennt (Haertung 01.12.2026).
-    Das Gedaechtnis soll nur wachsen, was je ein Beleg oder Bericht genannt hat; eine falsch eingetragene Ausnahme faellt hier auf
-    und bleibt nicht fuer immer. Verlaesst ein Titel den Bericht, wird sein Schnitt vorher als eingefrorener Beleg
-    (quant/config/listing-cut-evidence-<datum>.json) gesichert. */
-export function unverifiedMemory(memory, evidenceRows, reportRows) {
-  const known = new Set();
-  for (const rows of [...(evidenceRows || []), reportRows || []]) for (const r of rows || []) if (r && typeof r[0] === "string") known.add(r[0]);
-  return (memory || []).map((m) => m && m[0]).filter((id) => typeof id === "string" && !known.has(id)).sort();
+/* HERKUNFT JE GEDAECHTNISEINTRAG (01.12.2026, Haertung von #2558 nach Quants Vorschlag).
+   parity.revisedSeries haelt [securityId, firstCutAt, herkunft]. Herkunft ist der eingefrorene Beleg
+   ("listing-cut-evidence-<datum>.json") oder der Bericht, in dem der Titel zuerst stand
+   ("listing-continuity-v1.json <Tag>"). Neu aufnehmen darf das Gedaechtnis nur aus Belegen oder dem laufenden Bericht, nie aus
+   sich selbst: Eintraege des vorigen Artefakts gelten nur mit gueltiger Herkunft (Beleg-Datei da und nennt die ID, oder Berichtsform);
+   aeltere Eintraege ohne Herkunft (Stand vor der Haertung) nur, wenn Beleg oder Bericht die ID nennen - dann tragen sie deren Herkunft.
+   Alles andere wird nicht uebernommen und im Befund ausgewiesen (rejected). Verlaesst ein Titel den Bericht, ohne dass sein Schnitt
+   eingefroren ist, bleibt der Eintrag (sonst haelt der Nachtlauf an wie am 30.11./01.12.), steht aber in unfrozen: Alarm "Beleg einfrieren", kein Stopp. */
+export const REPORT_ORIGIN = /^listing-continuity-v1\.json \d{4}-\d{2}-\d{2}$/;
+export function memoryWithOrigin({ evidence, report, previous }) {
+  const out = new Map(), rejected = [];
+  const day = (x) => typeof x === "string" && /^\d{4}-\d{2}-\d{2}$/.test(x);
+  const offer = (id, at, origin) => { if (typeof id !== "string" || !day(at)) return; const cur = out.get(id); if (!cur || at < cur.at) out.set(id, { at, origin }); };
+  const evidenceIds = new Map();
+  for (const e of evidence || []) for (const [id, at] of e.rows || []) { offer(id, at, e.file); (evidenceIds.get(id) || evidenceIds.set(id, new Set()).get(id)).add(e.file); }
+  const reportIds = new Set();
+  const reportOrigin = report && report.at ? "listing-continuity-v1.json " + report.at : null;
+  for (const [id, at] of (report && report.rows) || []) { reportIds.add(id); if (reportOrigin) offer(id, at, reportOrigin); }
+  for (const r of previous || []) {
+    const id = r && r[0], at = r && r[1], origin = r && r[2];
+    if (typeof id !== "string" || !day(at)) continue;
+    if (origin === undefined || origin === null) {
+      const fromEvidence = evidenceIds.has(id) ? [...evidenceIds.get(id)].sort()[0] : null;
+      if (fromEvidence) offer(id, at, fromEvidence);
+      else if (reportIds.has(id) && reportOrigin) offer(id, at, reportOrigin);
+      else rejected.push({ id, reason: "NO_ORIGIN" });
+    } else if (evidenceIds.has(id) && evidenceIds.get(id).has(origin)) offer(id, at, origin);
+    else if (typeof origin === "string" && REPORT_ORIGIN.test(origin)) offer(id, at, origin);
+    else rejected.push({ id, reason: "ORIGIN_INVALID", origin: String(origin) });
+  }
+  const unfrozen = [...out.entries()].filter(([id, v]) => REPORT_ORIGIN.test(v.origin) && !evidenceIds.has(id) && !reportIds.has(id)).map(([id]) => id).sort();
+  return { memory: out, rejected, unfrozen };
 }
 /** Zeilen [securityId, firstCutAt] eines Berichts oder eingefrorenen Belegs. */
 export function cutRows(block) {
@@ -207,9 +231,14 @@ function main() {
   const lcReport = existsSync(LC) ? JSON.parse(readFileSync(LC, "utf8")) : null;
   const revisions = seriesRevisions(lcReport);
   const CFG = join(ROOT, "quant/config");
-  const frozen = readdirSync(CFG).filter((f) => /^listing-cut-evidence-.*\.json$/.test(f)).sort().map((f) => cutRows(JSON.parse(readFileSync(join(CFG, f), "utf8"))));
+  const frozenFiles = readdirSync(CFG).filter((f) => /^listing-cut-evidence-.*\.json$/.test(f)).sort();
+  const frozen = frozenFiles.map((f) => cutRows(JSON.parse(readFileSync(join(CFG, f), "utf8"))));
   const previous = existsSync(OUT) ? ((JSON.parse(readFileSync(OUT, "utf8")).parity || {}).revisedSeries || []) : [];
-  const remembered = rememberedRevisions([...frozen, previous, cutRows(lcReport && lcReport.productUniverse)]);
+  const reportRows = cutRows(lcReport && lcReport.productUniverse);
+  const mem = memoryWithOrigin({ evidence: frozenFiles.map((file, k) => ({ file, rows: frozen[k] })), report: { at: revisions.at, rows: reportRows }, previous });
+  const remembered = new Map([...mem.memory].map(([id, v]) => [id, v.at]));
+  if (mem.rejected.length) console.log("::warning::Paritaet-Gedaechtnis: " + mem.rejected.length + " Eintraege ohne gueltige Herkunft nicht uebernommen: " + mem.rejected.slice(0, 10).map((x) => x.id + " " + x.reason).join(", "));
+  if (mem.unfrozen.length) console.log("::warning title=Beleg einfrieren::Gekuerzte Titel haben den Listing-Schutz-Bericht verlassen, ihr Schnitt ist nicht eingefroren (quant/config/listing-cut-evidence-<datum>.json): " + mem.unfrozen.join(", "));
   const publishedByTicker = new Map();
   if (existsSync(HIST)) for (const f of readdirSync(HIST).filter((x) => x.endsWith(".json.gz"))) {
     const h = JSON.parse(gunzipSync(readFileSync(join(HIST, f))).toString("utf8"));
@@ -398,7 +427,7 @@ function main() {
       staleRepeats: parityStaleRepeats,
       staleRepeatRule: "Veroeffentlichte Zeile seit Stichtag E unveraendert und an E exakt nachgerechnet: wiederholte Alt-Beobachtung (Veraltung), kein PIT-Verstoss; seit 04.10.2026 nimmt die Beobachtung veraltete Bundles nicht mehr auf.",
       excludedSeriesRevised: parityRevised, excludedBySeriesMark: parityRevisedBySeriesMark, excludedByMemory: parityRevisedByMemory,
-      revisedSeries: [...remembered.entries()].sort((x, y) => (x[0] < y[0] ? -1 : 1)), revisionSource: revisions.at ? "listing-continuity-v1.json " + revisions.at : null },
+      revisedSeries: [...remembered.entries()].sort((x, y) => (x[0] < y[0] ? -1 : 1)).map(([id, at]) => [id, at, mem.memory.get(id).origin]), revisedSeriesRejected: mem.rejected, revisedSeriesUnfrozen: mem.unfrozen, revisionSource: revisions.at ? "listing-continuity-v1.json " + revisions.at : null },
     pitViolations, trustRule: SB.TRUST_RULE, trustChecks: SB.TRUST_CHECKS,
     certification, certificationSource: "quant/methodology/setup-state-v1.json requirements.backtestCertification",
     certificationPlain: "Die Setup-Methodik gibt Ausgangszahlen erst nach ihrer Zertifizierung frei. Die Zertifizierung ist eine Owner-Entscheidung auf Grundlage dieser Messung.",
