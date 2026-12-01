@@ -1,6 +1,6 @@
 {
  "schemaVersion": "vu-vorsorge-failed-ingest-1.0.0",
- "count": 33,
+ "count": 34,
  "failed": [
   {
    "symbol": "526080",
@@ -236,6 +236,14 @@
   },
   {
    "symbol": "YANT",
+   "endpoint": "prices",
+   "status": 200,
+   "reason": "NO_PRICES",
+   "retryable": false,
+   "attempts": 1
+  },
+  {
+   "symbol": "YCSHF",
    "endpoint": "prices",
    "status": 200,
    "reason": "NO_PRICES",
