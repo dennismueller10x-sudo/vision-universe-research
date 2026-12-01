@@ -226,6 +226,30 @@ if (existsSync(instruments)) {
    Browser-R2-Pfad. Erlaubt ist ausschliesslich das intern berechnete,
    komprimierte 1Y-Anzeigefenster fuer denselben aufgeloesten Produktumfang.
    Die volle Analysehistorie bleibt nur als Anzahlen/Hashes in der Provenienz. */
+/* UEBERGANG NACH EINEM EIGNUNGSLAUF (Steuerung 01.12.2026, Quants Variante; Anlass: DH1 war nach jedem Eignungslauf etwa eine Stunde rot,
+   weil die Shards bis zur Materialisierung noch Ausgeschiedene tragen, und blockierte jeden PR). Kein zweiter Schreiber auf den Daten:
+   nur die Pruefung kennt den Zwischenstand. Ein Ticker ausserhalb des Umfangs ist eine WARNUNG "Materialisierung ausstehend", wenn
+     1. der Shard VOR dem Eignungsstand entstand (shard.generatedAt < eligibility.json generatedAt),
+     2. der Ticker in der Eignung als EXCLUDED mit derselben securityId steht (er war also ein bekannter Titel, nicht erfunden), und
+     3. der Eignungsstand hoechstens 6 Stunden alt ist (--now=<ISO> nur fuer Tests).
+   Rot bleiben: ein Ticker, der nie im Umfang war (nicht in der Eignung, anderer Titel unter demselben Kuerzel), ein Shard, der NACH dem
+   Eignungsstand entstand und Ausgeschiedene traegt (der Erzeuger hat versagt), und ein Uebergang ueber 6 Stunden (die Materialisierung haengt). */
+export const TRANSITION_HOURS = 6;
+const nowArg = process.argv.find((a) => a.startsWith("--now="));
+const nowMs = nowArg ? Date.parse(nowArg.slice(6)) : Date.now();
+const eligibilityDoc = json("quant/data/market/security-master/eligibility.json");
+const eligibilityAt = eligibilityDoc && eligibilityDoc.generatedAt ? Date.parse(eligibilityDoc.generatedAt) : NaN;
+const excludedBySecurityId = new Map(((eligibilityDoc && eligibilityDoc.decisions) || [])
+  .filter((d) => d && d.product_eligibility === "EXCLUDED" && d.ticker).map((d) => [d.ticker, d.securityId]));
+const pendingMaterialization = [];
+function transitionVerdict(shard, ticker, payload) {
+  if (!Number.isFinite(eligibilityAt)) return "no eligibility state";
+  const shardAt = Date.parse(shard.generatedAt);
+  if (!Number.isFinite(shardAt) || shardAt >= eligibilityAt) return "shard is newer than the eligibility state: the producer should have removed it";
+  if (excludedBySecurityId.get(ticker) !== payload.securityId || !payload.securityId) return "never part of the product scope";
+  if (nowMs - eligibilityAt > TRANSITION_HOURS * 3600e3) return "transition longer than " + TRANSITION_HOURS + " h: materialization is stuck";
+  return null;
+}
 const productTechnical = join(root, "quant", "data", "product", "technical-signals-v1");
 if (existsSync(productTechnical)) {
   let productScope = new Set();
@@ -242,7 +266,9 @@ if (existsSync(productTechnical)) {
     for (const [ticker, payload] of Object.entries(shard.instruments || {})) {
       const bars = payload && payload.bars;
       if (!productScope.has(ticker) || payload.instrumentId !== ticker || payload.securityId !== productIds.get(ticker)) {
-        findings.push(`quant/data/product/technical-signals-v1/${name}: '${ticker}' outside canonical product scope`);
+        const why = payload && payload.instrumentId === ticker ? transitionVerdict(shard, ticker, payload) : "instrument id mismatch";
+        if (why === null) pendingMaterialization.push(ticker);
+        else findings.push(`quant/data/product/technical-signals-v1/${name}: '${ticker}' outside canonical product scope (${why})`);
       }
       if (!bars || !Array.isArray(bars.timestamps) || bars.timestamps.length < 2 || bars.timestamps.length > 270 ||
           !["open", "high", "low", "close", "volume"].every((key) => Array.isArray(bars[key]) && bars[key].length === bars.timestamps.length)) {
@@ -467,4 +493,7 @@ if (findings.length) {
   process.exit(1);
 }
 
+if (pendingMaterialization.length) {
+  console.log("::warning title=Materialisierung ausstehend::" + pendingMaterialization.length + " ausgeschiedene Titel stehen noch in technical-signals-v1 (Eignungsstand vom " + eligibilityDoc.generatedAt + ", Uebergang bis " + TRANSITION_HOURS + " h): " + pendingMaterialization.slice(0, 12).join(", "));
+}
 console.log("Public data hygiene: no commercial-provider raw bars or provider-derived symbol outputs in delivered paths.");
