@@ -40,11 +40,14 @@ export const ROOT = join(HERE, "..", "..");
 
 const CODE = /\.(m?js|cjs|py)$/;
 const LITERAL = /['"`]((?:\/|(?:\.{1,2}\/)+)?[A-Za-z0-9_@][A-Za-z0-9_@.\/-]*\.(?:m?js|cjs|json|py|ya?ml|html|css|sh))['"`]/g;
+/* Workflow-Dateien (30.11.2026): Produkttests lesen .github/workflows/*.yml (quant/tests/production-check.test.mjs las pages-release.yml, #2543 machte ihn
+   unbemerkt rot, weil quant-ci.yml auf die Datei nicht ausloeste). Die Dateien zaehlen als Lesebezug wie jede andere Datei. */
+const WORKFLOW = /(?:^|[^A-Za-z0-9_.\/-])(?:\.\/)?(\.github\/workflows\/[A-Za-z0-9_.-]+\.ya?ml)(?=$|[^A-Za-z0-9_.-])/gm;
 const IMPORT = /(?:\bfrom\s*|\bimport\s*\(?\s*|\brequire\s*\(\s*)['"`]([^'"`]+)['"`]/g;
 /** Erzeugte Daten: Datenlaeufe schreiben sie direkt nach main und sollen keine Produkt-CI ausloesen. */
 /* scripts/supertrader/source-faithful/ darf ausserhalb seiner selbst nirgends stehen (SF2-LEGACY-ISOLATION prueft ci.yml, quant-ci.yml und die Registry
    auf diesen Pfad); Bezuege dorthin sind kein Fall fuer Filtereintraege. */
-const GENERATED = [/^scripts\/supertrader\/source-faithful\//, /(^|\/)data\//, /^discover\/logos\//, /^landing\//, /^docs\//, /^status\/data-quality\.json$/, /\/fixtures\//, /^\.github\//];
+const GENERATED = [/^scripts\/supertrader\/source-faithful\//, /(^|\/)data\//, /^discover\/logos\//, /^landing\//, /^docs\//, /^status\/data-quality\.json$/, /\/fixtures\//];
 
 export function trackedFiles(root = ROOT) {
   return new Set(execFileSync("git", ["ls-files", "-z"], { cwd: root, encoding: "utf8", maxBuffer: 256 * 1024 * 1024 }).split("\0").filter(Boolean));
@@ -90,6 +93,7 @@ export function referencesOf(root, file, tracked, text) {
     if (!/^\.{1,2}\//.test(s)) continue; // Pakete und node:-Module sind keine Repo-Dateien
     const hit = tryPath(posix.join(dir, s)); if (hit) refs.add(hit);
   }
+  for (const m of text.matchAll(WORKFLOW)) if (tracked.has(m[1])) refs.add(m[1]);
   for (const m of text.matchAll(LITERAL)) {
     const s = m[1];
     let hit = null;
@@ -126,6 +130,7 @@ export function productGaps(root, id, product, tracked = trackedFiles(root)) {
     let text; try { text = readFileSync(join(root, f), "utf8"); } catch { continue; }
     for (const r of referencesOf(root, f, tracked, text)) {
       if (r === f || covered(r) || GENERATED.some((g) => g.test(r))) continue;
+      if (r.startsWith(".github/") && f.startsWith("scripts/supertrader/source-faithful/")) continue; // die Forschungsablage steht nirgends in Filtern (SF2-LEGACY-ISOLATION)
       if (!gaps.has(r)) gaps.set(r, f);
     }
   }
