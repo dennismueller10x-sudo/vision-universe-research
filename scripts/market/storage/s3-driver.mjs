@@ -291,6 +291,8 @@ export function createS3Driver(cfg) {
     async put(key, buffer, opts) {
       const extra = metaHeaders(opts && opts.metadata);
       if (opts && opts.contentType) extra["content-type"] = opts.contentType;
+      /* Fuer Objekte, die ein Browser direkt liest (scripts/vu2/data-origin.mjs). */
+      if (opts && opts.cacheControl) extra["cache-control"] = opts.cacheControl;
       await request("PUT", key, { body: buffer, extraHeaders: extra });
       return { key, bytes: buffer.length };
     },
