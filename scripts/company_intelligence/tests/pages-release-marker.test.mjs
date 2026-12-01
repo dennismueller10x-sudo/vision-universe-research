@@ -99,7 +99,7 @@ test('PM-9 pages-release.yml: kein wirkungsloses env GITHUB_SHA mehr am Deploy-S
 test('PM-10 Marker-Workflow: nur Dispatch auf main, einziges Schreibrecht, GITHUB_TOKEN, feste Gruende ueber env',()=>{
  const wf=loadYamlFile(here('../../../.github/workflows/pages-release-marker.yml'));
  assert.deepEqual(Object.keys(wf.on),['workflow_dispatch']);
- assert.deepEqual(wf.on.workflow_dispatch.inputs.reason.options,['refresh','universe-release','universe-recovery']);
+ assert.deepEqual(wf.on.workflow_dispatch.inputs.reason.options,['refresh','universe-release','universe-recovery','profile-source']);
  assert.deepEqual(wf.permissions,{contents:'write'});
  assert.match(wf.concurrency.group,/-\$\{\{ github\.ref_name \}\}$/);
  const job=wf.jobs.marker;assert.equal(job.if,"github.ref == 'refs/heads/main'");
@@ -124,4 +124,23 @@ test('PM-12 dispatchMarker: eigenen Lauf finden und auf success warten; Fehler, 
  s=mk('never');r=await M.dispatchMarker({wf:s.wf,reason:'refresh',now:s.now,sleep:s.sleep});assert.equal(r.status,'MARKER_RUN_TIMEOUT','der alte erfolgreiche Lauf zaehlt nicht');
  s=mk('dispatch-fails');r=await M.dispatchMarker({wf:s.wf,reason:'refresh',now:s.now,sleep:s.sleep});assert.equal(r.status,'DISPATCH_FAILED');
  assert.equal((await M.dispatchMarker({wf:s.wf,reason:'boese'})).status,'REASON_INVALID');
+});
+
+test('PM-12 profile-source: Marker nur bei Erfolg des Laufschritts und gueltigem Bericht, nie bei failure/cancelled/Verifikationslauf',async()=>{
+ const wf=loadYamlFile(here('../../../.github/workflows/company-intelligence-profile-source.yml'));
+ const steps=wf.jobs.upgrade.steps,names=steps.map(s=>s.name||'');
+ const i=names.indexOf('Pages release marker for the own verified generation');
+ assert.ok(i>=0,'Marker-Schritt fehlt');
+ const step=steps[i];
+ // direkt nach dem Laufschritt (frischer R2-Restore und Verbraucher-Readback) und vor dem eigenen Pages-Dispatch
+ assert.ok(i>names.indexOf('Full private restore, bounded upgrade, eligibility, fresh R2 restore and consumer readback'));
+ assert.ok(i<names.indexOf('Dispatch existing Pages deployment'));
+ assert.match(step.if,/steps\.run\.outcome == 'success'/);assert.match(step.if,/!cancelled\(\)/);
+ assert.match(step.if,/inputs\.publish \|\| inputs\.zeitplan != ''/,'Verifikationslaeufe schreiben keinen Marker');
+ assert.equal(step['continue-on-error'],true,'der Schritt bricht nie ab');
+ assert.equal(step.env.GH_TOKEN,'${{ secrets.GITHUB_TOKEN }}');
+ assert.match(step.run,/h\.status==='SUCCESS'&&h\.published===true/);
+ assert.match(step.run,/pages-release-marker\.mjs --dispatch --reason profile-source \|\| echo "::warning::/);
+ assert.equal((await M.writeMarker({gh:fakeGh().gh,reason:'profile-source',runId:7})).status,'WRITTEN');
+ assert.equal(wf.permissions.actions,'write');
 });
