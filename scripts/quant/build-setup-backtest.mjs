@@ -56,6 +56,21 @@ export function seriesRevisions(report) {
   const ids = new Map((pu.rows || []).map((r) => [r[0], col >= 0 && r[col] ? r[col] : fallback]));
   return { at: fallback, ids };
 }
+/* DER VERMERK IN DER REIHE IST DER BELEG, NICHT DIE MITGLIEDSCHAFT (01.12.2026).
+   Der Bericht des Listing-Schutzes fuehrt nur Titel des Produktuniversums. Scheidet
+   ein gekuerzter Titel dort aus (OZON, Bereinigung ruhender Notierungen 30.11.2026),
+   verschwand seine Zeile aus dem Bericht, sein Replay und seine veroeffentlichten
+   Staende blieben aber - die sieben Staende vor dem Schnitt zaehlten ueber Nacht als
+   Abweichung und hielten die ganze Materialisierung an. Der Schnitt selbst steht
+   weiter in der Reihe (listingContinuity, kumulativ ueber previous); dieser Vermerk
+   gilt deshalb gleichrangig, mit demselben Tag des ersten Schnitts wie im Bericht.
+   Ohne Vermerk bleibt jede Abweichung ein Fehler. */
+export function seriesMarkCutAt(payload) {
+  let first = payload && payload.listingContinuity;
+  if (!first) return null;
+  while (first.previous) first = first.previous;
+  return first.at ? String(first.at).slice(0, 10) : null;
+}
 /** Wurde die Reihe nach dem Stichtag dieses veroeffentlichten Stands korrigiert? */
 export function revisedSincePublication(revisions, securityId, asOf) {
   const cutAt = revisions && revisions.ids ? revisions.ids.get(securityId) : null;
@@ -129,8 +144,9 @@ function dailyOf(securityId, workDir, opts = {}) {
   const candidates = [workDir ? join(workDir, "tiingo", "daily", securityId + ".json") : null, join(ROOT, "quant/data/market/golden-preview/daily", securityId + ".json")].filter(Boolean);
   const file = candidates.find((f) => existsSync(f));
   if (!file) return null;
-  const d = workingStoreFromBars(JSON.parse(readFileSync(file, "utf8")), opts);
-  return { rows: d.dates.map((date, i) => [date, d.close[i], d.high[i], d.tr ? d.tr[i] : null]), totalReturn: d.totalReturn, legacyTotalReturn: d.legacyTotalReturn, trVerdict: d.trVerdict };
+  const payload = JSON.parse(readFileSync(file, "utf8"));
+  const d = workingStoreFromBars(payload, opts);
+  return { seriesCutAt: seriesMarkCutAt(payload), rows: d.dates.map((date, i) => [date, d.close[i], d.high[i], d.tr ? d.tr[i] : null]), totalReturn: d.totalReturn, legacyTotalReturn: d.legacyTotalReturn, trVerdict: d.trVerdict };
 }
 
 function main() {
@@ -150,7 +166,7 @@ function main() {
   const regimeAt = (d) => { const i = spyIdx.get(d); if (i === undefined || i < 126) return null; const r = spyPts[i][1] / spyPts[i - 126][1] - 1; return r > 0.05 ? "UP" : r < -0.05 ? "DOWN" : "SIDEWAYS"; };
 
   /* Paritaet: dieselben Stichtage wie die veroeffentlichte Setup-Historie. */
-  let parityChecked = 0, parityMismatch = 0, parityRevised = 0;
+  let parityChecked = 0, parityMismatch = 0, parityRevised = 0, parityRevisedBySeriesMark = 0;
   const parityRows = [];
   const LC = join(ROOT, "quant/data/market/listing-continuity-v1.json");
   const revisions = seriesRevisions(existsSync(LC) ? JSON.parse(readFileSync(LC, "utf8")) : null);
@@ -163,6 +179,7 @@ function main() {
       const pub = h.rows[r.ticker], mine = (r.parity || []).find((x) => x[0] === h.asOf);
       if (!pub || !mine) continue;
       if (revisedSincePublication(revisions, r.securityId, h.asOf)) { parityRevised++; continue; }
+      if (r.daily.seriesCutAt && h.asOf <= r.daily.seriesCutAt) { parityRevised++; parityRevisedBySeriesMark++; continue; }
       const same = pub[0] === mine[1] && pub[1] === mine[4] && pub[2] === mine[5];
       parityChecked++; if (!same) parityMismatch++;
       parityRows.push({ ticker: r.ticker, asOf: h.asOf, published: pub, replay: [mine[1], mine[4], mine[5]], same });
@@ -339,7 +356,7 @@ function main() {
     parity: { checked: parityChecked, mismatches: parityMismatch, rows: parityRows,
       staleRepeats: parityStaleRepeats,
       staleRepeatRule: "Veroeffentlichte Zeile seit Stichtag E unveraendert und an E exakt nachgerechnet: wiederholte Alt-Beobachtung (Veraltung), kein PIT-Verstoss; seit 04.10.2026 nimmt die Beobachtung veraltete Bundles nicht mehr auf.",
-      excludedSeriesRevised: parityRevised, revisionSource: revisions.at ? "listing-continuity-v1.json " + revisions.at : null },
+      excludedSeriesRevised: parityRevised, excludedBySeriesMark: parityRevisedBySeriesMark, revisionSource: revisions.at ? "listing-continuity-v1.json " + revisions.at : null },
     pitViolations, trustRule: SB.TRUST_RULE, trustChecks: SB.TRUST_CHECKS,
     certification, certificationSource: "quant/methodology/setup-state-v1.json requirements.backtestCertification",
     certificationPlain: "Die Setup-Methodik gibt Ausgangszahlen erst nach ihrer Zertifizierung frei. Die Zertifizierung ist eine Owner-Entscheidung auf Grundlage dieser Messung.",
@@ -351,7 +368,7 @@ function main() {
   if (errors.length) { console.error(errors); process.exit(1); }
   writeFileSync(OUT, JSON.stringify(out) + "\n");
   for (const s of studies) console.log(s.id.padEnd(16), "occ", s.occurrences, "titles", s.titles, "m6", s.horizons.m6.n, s.horizons.m6.positiveShare, s.horizons.m6.median, "trade", s.contractTrade.n ?? "-", "rev", s.reversalNextObservation, "trust", s.trust, s.trustReasons.map((x) => x.id).join(","));
-  console.log("parity", parityChecked, "mismatch", parityMismatch, "staleRepeats", parityStaleRepeats, "excludedSeriesRevised", parityRevised, "pitViolations", pitViolations);
+  console.log("parity", parityChecked, "mismatch", parityMismatch, "staleRepeats", parityStaleRepeats, "excludedSeriesRevised", parityRevised, "(davon nur ueber den Vermerk in der Reihe " + parityRevisedBySeriesMark + ")", "pitViolations", pitViolations);
   for (const x of parityRows.filter((x) => !x.same)) console.log(x.staleRepeatOf ? "  staleRepeat" : "  mismatch", x.ticker, x.asOf, x.staleRepeatOf ? "(seit " + x.staleRepeatOf + ")" : "", JSON.stringify(x.published), JSON.stringify(x.replay));
 }
 
