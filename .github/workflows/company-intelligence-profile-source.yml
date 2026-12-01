@@ -200,9 +200,13 @@ jobs:
           node scripts/company_intelligence/refresh-run.mjs observe --health "$RUNNER_TEMP/ci-profile-source/health.json"
       - name: Decide whether a failure may touch the production gate
         id: decide
-        if: always() && inputs.publish && (failure() || cancelled())
+        # Auch Wecker-Laeufe (publish leer, zeitplan gesetzt): Der Laufschritt schreibt dort mit --publish den GOOD-Zeiger, Dispatch/Served/
+        # Live-QA/Observe sind uebersprungen. Scheitert oder bricht der Lauf nach dem Zeiger ab, setzt ROLLBACK_ONLY (nur die eigene
+        # Generation, --expect-generation) den Zeiger zurueck, damit der naechste Voll-Release nichts Unverifiziertes ausliefert (30.11.2026).
+        if: always() && (inputs.publish || inputs.zeitplan != '') && (failure() || cancelled())
         env:
           PUBLISH: ${{ inputs.publish }}
+          WECKER: ${{ !inputs.publish && inputs.zeitplan != '' }}
           RECOVER_FULL_SCOPE: ${{ inputs.recover_full_scope }}
           REPORT_ROOT: ${{ runner.temp }}/ci-profile-source
           OUTCOME_RUN: ${{ steps.run.outcome }}
@@ -218,7 +222,7 @@ jobs:
         run: node scripts/company_intelligence/failure-gate-decision.mjs decide
       - name: Roll back the own unverified GOOD pointer; gate stays untouched
         id: rollback
-        if: always() && steps.decide.outputs.decision == 'ROLLBACK_ONLY'
+        if: always() && inputs.publish && steps.decide.outputs.decision == 'ROLLBACK_ONLY'
         env:
           EXPECT_GENERATION: ${{ steps.decide.outputs.generation }}
           VU_HISTORY_S3_ENDPOINT: ${{ secrets.VU_HISTORY_S3_ENDPOINT }}
@@ -228,6 +232,18 @@ jobs:
         run: |
           # Gate und Pages bleiben unberuehrt: Das Gate war legitim offen. Im Universe-Namespace setzt der Rollback zusaetzlich ROLLBACK_46.
           node scripts/company_intelligence/refresh-run.mjs rollback --expect-generation "$EXPECT_GENERATION"
+      - name: Roll back the own unverified GOOD pointer after a failed scheduled run; activation and gate stay untouched
+        id: rollback_scheduled
+        if: always() && !inputs.publish && inputs.zeitplan != '' && steps.decide.outputs.decision == 'ROLLBACK_ONLY'
+        env:
+          EXPECT_GENERATION: ${{ steps.decide.outputs.generation }}
+          VU_HISTORY_S3_ENDPOINT: ${{ secrets.VU_HISTORY_S3_ENDPOINT }}
+          VU_HISTORY_S3_BUCKET: ${{ secrets.VU_HISTORY_S3_BUCKET }}
+          VU_HISTORY_S3_ACCESS_KEY_ID: ${{ secrets.VU_HISTORY_S3_ACCESS_KEY_ID }}
+          VU_HISTORY_S3_SECRET_ACCESS_KEY: ${{ secrets.VU_HISTORY_S3_SECRET_ACCESS_KEY }}
+        # Nur der Zeiger auf die vorherige verifizierte Generation (scheduled-pointer-rollback.mjs), NICHT refresh-run rollback:
+        # Dieses schreibt im Universe-Namespace ROLLBACK_46 (Legacy-46 ausgeliefert), fuer einen seltenen Abbruch nach commitGood zu hart.
+        run: node scripts/company_intelligence/scheduled-pointer-rollback.mjs --expect-generation "$EXPECT_GENERATION"
       - name: Fail closed on a material production regression
         if: always() && (steps.decide.outputs.decision == 'CLOSE_GATE' || (steps.decide.outcome == 'failure' && steps.run.outcome == 'success'))
         env:
