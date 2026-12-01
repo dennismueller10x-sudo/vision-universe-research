@@ -20,6 +20,12 @@
       "harteWerte": 0
     },
     {
+      "file": "core/tests/data-origin.test.mjs",
+      "kategorie": "scan-fehlalarm",
+      "grund": "30.11.2026: baut ein Wegwerf-Paket unter tmpdir und nennt die Datenbaeume der Registry nur als Pfade darin (Dateisystem-Treiber); gelesen wird aus dem Repository nur die Liste der eingecheckten Dateinamen (git ls-files), kein Inhalt unter */data.",
+      "harteWerte": 1
+    },
+    {
       "file": "core/tests/eligibility-gate.test.mjs",
       "kategorie": "schema-vertrag",
       "liest": [

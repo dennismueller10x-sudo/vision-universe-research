@@ -251,26 +251,61 @@
   }
 
   /* ----------------------------------------------------------- Merkliste
-     Der Schluessel ist Quants eigener (vu.quant.watchlist.v1) - nicht
-     geteilt mit dem eigenstaendigen Screener. */
-  var WATCH_KEY = "vu.quant.watchlist.v1", RECENT_KEY = "vu.quant.recent.v1";
-  /* Die frueheren Mehrseiten-Quant-Seiten schrieben unter demselben
-     Merklisten-Schluessel ein Objekt ({ securityIds: ["sec_VU0001", ...] },
-     synthetisches Modelluniversum). Alles, was keine Liste ist, gilt als
-     leer und wird einmal als leere Liste ueberschrieben - sonst bliebe der
-     Altbestand liegen und jede Leseoperation stiesse erneut darauf. */
-  function readList(key) {
+     EINE Watchlist fuer alle Welten (Owner 30.11.2026): Quant liest und schreibt dieselbe lokale Liste wie Aktienseite,
+     Discover, Screener und Insights (Schluessel vu-discover-watchlist-v1; Ticker-Liste, neueste zuerst, hoechstens 100,
+     Kuerzel bis 24 Zeichen - dieselben Regeln wie discover/app.js, screener/engine/store.js, assets/vu-stock-sheet.js).
+     Angemeldet koppelt assets/watchlist-button.js#couple QX.watch an die Konto-Watchlist (docs/accounts/WATCHLIST.md §5).
+     Der fruehere eigene Schluessel vu.quant.watchlist.v1 wird nicht mehr geschrieben; sein Bestand wird einmal uebernommen
+     (adoptLegacyWatch). „Zuletzt angesehen“ bleibt Quants eigener Schluessel. */
+  var WATCH_KEY = "vu-discover-watchlist-v1", LEGACY_WATCH_KEY = "vu.quant.watchlist.v1", RECENT_KEY = "vu.quant.recent.v1", WATCH_MAX = 100;
+  var WATCH_TICKER = /^[A-Z0-9.\-]{1,24}$/;
+  function writeList(key, list) { try { global.localStorage.setItem(key, JSON.stringify(list)); } catch (e) { /* privat oder voll */ } }
+  /* Alles, was keine Liste ist (z. B. der Altbestand { securityIds: [...] } der frueheren Mehrseiten-Quant-Seiten), gilt als leer. */
+  function parseList(key, pattern) {
     var v;
     try { v = JSON.parse(global.localStorage.getItem(key) || "[]"); }
     catch (e) { v = null; }
-    if (!Array.isArray(v)) { writeList(key, []); return []; }
-    return v.filter(function (x) { return typeof x === "string" && /^[A-Z0-9.-]{1,12}$/.test(x); });
+    if (!Array.isArray(v)) return null;
+    return v.filter(function (x, i) { return typeof x === "string" && pattern.test(x) && v.indexOf(x) === i; });
   }
-  function writeList(key, list) { try { global.localStorage.setItem(key, JSON.stringify(list)); } catch (e) { /* privat oder voll */ } }
+  function readList(key) {
+    var v = parseList(key, /^[A-Z0-9.-]{1,12}$/);
+    if (!v) { writeList(key, []); return []; }
+    return v;
+  }
+  /* Die gemeinsame Liste wird nie „aufgeraeumt“: kaputter Inhalt liest sich leer, bleibt aber liegen, bis ein Klick schreibt
+     (so halten es auch die anderen Welten). */
+  function watchAll() { return parseList(WATCH_KEY, WATCH_TICKER) || []; }
+  function watchList() { return watchAll().slice(0, WATCH_MAX); }
+  /* Einmalige Uebernahme des alten Quant-Speichers in die gemeinsame Liste: Vereinigung, die gemeinsame Liste behaelt ihre
+     Reihenfolge, die Quant-Titel folgen in ihrer Reihenfolge. Idempotent: uebernommene Titel verlassen den alten Schluessel;
+     ist er leer, wird er entfernt und danach nie wieder geschrieben. Passt nicht alles unter die Grenze der gemeinsamen
+     Liste (100), bleibt der Rest unveraendert im alten Schluessel stehen - nichts wird verworfen: die Uebernahme laeuft beim
+     naechsten Laden weiter, sobald Platz ist, und /konto/watchlist/ bietet die Titel weiter zur Uebernahme ins Konto an
+     (core/watchlist-view.js#legacyTickers liest beide Schluessel). Das Konto wird hier nicht beschrieben. */
+  function adoptLegacyWatch() {
+    var ls = global.localStorage, raw;
+    try { raw = ls.getItem(LEGACY_WATCH_KEY); } catch (e) { return; }
+    if (raw == null) return;
+    var old = parseList(LEGACY_WATCH_KEY, WATCH_TICKER);
+    try {
+      if (!old || !old.length) { ls.removeItem(LEGACY_WATCH_KEY); return; }
+      var cur = watchAll(), add = old.filter(function (t) { return cur.indexOf(t) < 0; });
+      var take = add.slice(0, Math.max(0, WATCH_MAX - cur.length)), rest = add.slice(take.length);
+      if (take.length) {
+        ls.setItem(WATCH_KEY, JSON.stringify(cur.concat(take)));
+        var now = watchAll();
+        if (take.some(function (t) { return now.indexOf(t) < 0; })) return;   /* nicht gespeichert: alter Bestand bleibt */
+      }
+      if (rest.length) { if (rest.length !== old.length) ls.setItem(LEGACY_WATCH_KEY, JSON.stringify(rest)); }
+      else ls.removeItem(LEGACY_WATCH_KEY);
+    } catch (e) { /* privat oder voll: alter Bestand bleibt, naechstes Laden versucht es erneut */ }
+  }
+  adoptLegacyWatch();
   var watch = {
-    list: function () { return readList(WATCH_KEY); },
-    has: function (t) { return readList(WATCH_KEY).indexOf(t) >= 0; },
-    toggle: function (t) { var l = readList(WATCH_KEY), i = l.indexOf(t); if (i >= 0) l.splice(i, 1); else l.unshift(t); writeList(WATCH_KEY, l.slice(0, 50)); return i < 0; }
+    list: function () { return watchList(); },
+    has: function (t) { return watchList().indexOf(t) >= 0; },
+    toggle: function (t) { var l = watchList(), i = l.indexOf(t); if (i >= 0) l.splice(i, 1); else l.unshift(t); writeList(WATCH_KEY, l.slice(0, WATCH_MAX)); return i < 0; }
   };
   var recent = {
     list: function () { return readList(RECENT_KEY); },

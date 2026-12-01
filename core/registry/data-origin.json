@@ -1,0 +1,52 @@
+{
+  "schema": "vu-data-origin-1",
+  "purpose": "EINE Stelle, an der je Datenbaum entschieden wird, von welcher Basis-URL der Browser ihn laedt (Owner 30.11.2026: Auslieferung unter 1 GB durch Umzug grosser Datenbaeume auf einen Objektspeicher). Die Daten bleiben im Repository und bei ihren Erzeugern; umgezogen wird nur die AUSLIEFERUNG. Werkzeug: scripts/vu2/data-origin.mjs, Browser: core/data-origin.js, Vertragstest DX: core/tests/data-origin.test.mjs, Betrieb: docs/operations/RUNBOOK.md §14.",
+  "enabled": false,
+  "strip": false,
+  "mode": "cross-origin",
+  "base": "",
+  "keyPrefix": "site/",
+  "slots": 2,
+  "cacheControl": "public, max-age=600",
+  "switches": {
+    "enabled": "false = alles wie heute: kein Hochladen, kein Zeiger, keine Aenderung an einer Seite, die Baeume liegen im Pages-Paket. true = der Release laedt die Baeume in den Objektspeicher, prueft sie und schreibt den Zeiger core/data-origin.json ins Paket.",
+    "strip": "nur mit enabled. false = Probebetrieb: die Baeume liegen ZUSAETZLICH weiter im Pages-Paket, der Browser faellt bei einem Fehler des Objektspeichers auf den heutigen Pfad zurueck. true = die Baeume werden nach der Pruefung aus dem Paket genommen; erst dann sinkt die Paketgroesse, und die Groessengrenze sizeLimitWhenStripped gilt.",
+    "mode": "cross-origin = eigene Datendomain (base = https://<domain>); der Bau setzt in jede Seite den Umleiter core/data-origin.js. same-origin = dieselbe Herkunft (research.visionuniverse.de liegt hinter Cloudflare, eine Regel oder ein Worker bedient die Pfade der Baeume aus dem Objektspeicher); base bleibt leer, keine Seite aendert sich.",
+    "base": "nur cross-origin: https-Herkunft ohne Pfad und ohne Schraegstrich am Ende. Die Entscheidung trifft der Owner (Domain, Bucket, Kosten); leer, solange enabled false ist.",
+    "slots": "zwei unveraenderlich benannte Ablagen (site/slot-0, site/slot-1). Ein Release schreibt in die Ablage, die NICHT live ist, prueft sie und veroeffentlicht erst dann den Zeiger mit dem Pages-Paket; offene Tabs lesen bis zum uebernaechsten Release die alte Ablage weiter.",
+    "cacheControl": "wie GitHub Pages heute (max-age=600): gleiche Frische wie bisher."
+  },
+  "sizeLimitWhenStripped": {
+    "maxBytes": 1000000000,
+    "warnBytes": 900000000,
+    "why": "Richtwert von GitHub Pages (1 GB) als harte Grenze, Warnung ab 0,90 GB. Gilt nur mit enabled und strip (scripts/vu2/delivery-allowlist.mjs#packageReport); sonst gilt sizeLimit aus scripts/vu2/delivery-allowlist.json unveraendert."
+  },
+  "measured": {
+    "at": "2026-11-30",
+    "what": "lokaler Bau (node scripts/vu2/build-release.mjs) von main 059c63517a, ohne Datenzweig, Company Intelligence und Zugangssperre",
+    "buildBytes": 1963969531,
+    "buildFiles": 84254,
+    "livePackageBytes": 2200000000,
+    "livePackageFiles": 100828
+  },
+  "trees": [
+    {"id": "technicalSignals", "prefix": "quant/data/product/technical-signals-v1/", "bytes": 372410342, "files": 6000, "domain": "technical", "why": "Scherben und Ausschnitte je Ticker (der Bau schreibt by-ticker/); die Seiten laden je Aktie eine Datei"},
+    {"id": "discoverStocks", "prefix": "discover/data/stocks/", "bytes": 330435070, "files": 5499, "domain": "discover", "why": "Aktienseite je Ticker; Listen und Suche lesen die Indizes, die im Paket bleiben"},
+    {"id": "technicalIntelligenceV3", "prefix": "quant/data/technical-intelligence/v3/", "bytes": 112959211, "files": 645, "domain": "technicalIntelligenceV3", "why": "Scherben je Tickergruppe und Elliott-Ansichten"},
+    {"id": "longSeries", "prefix": "quant/data/market/discover-series-long/", "bytes": 102146568, "files": 5765, "domain": "longSeries", "why": "Wochenreihe je Aktie, nur fuer lange Zeitraeume geladen"},
+    {"id": "vorsorgeEtf", "prefix": "vorsorge/data/etf/", "bytes": 80474683, "files": 7571, "domain": "vorsorge", "why": "ein Dokument je ETF"},
+    {"id": "vorsorgeSeries", "prefix": "vorsorge/data/series/", "bytes": 75222085, "files": 7815, "domain": "vorsorge", "why": "eine Reihe je ETF"},
+    {"id": "vorsorgeHoldings", "prefix": "vorsorge/data/holdings/", "bytes": 68285412, "files": 4376, "domain": "vorsorge", "why": "Bestaende je ETF"},
+    {"id": "discoverEurope", "prefix": "discover/data/europe/", "bytes": 78866390, "files": 901, "domain": "europeDiscoverDisplay", "why": "Europa-Katalog und Reihen"},
+    {"id": "dailySeries", "prefix": "quant/data/market/discover-series/", "bytes": 38178685, "files": 5989, "domain": "eodPrices", "why": "Tagesreihe je Aktie (5.989 Dateien)"},
+    {"id": "supertraderStock", "prefix": "supertrader/data/stock/", "bytes": 35404766, "files": 1616, "domain": "supertrader", "why": "ein Dokument je Aktie"},
+    {"id": "marketFactors", "prefix": "quant/data/market/factors/", "bytes": 30536087, "files": 649, "domain": "eodPrices", "why": "Faktor-Scherben"},
+    {"id": "hedgefondsFunds", "prefix": "hedgefonds/data/funds/", "bytes": 27913906, "files": 1039, "domain": "hedgefonds", "why": "ein Dokument je Fonds"}
+  ],
+  "neverMove": [
+    {"prefix": "quant/data/market/intraday/", "why": "Intraday-Schnellweg tauscht diese Dateien im Minutentakt im Basis-Paket (scripts/ci/intraday-fastpath.mjs); ein Umzug braeuchte einen eigenen Weg"},
+    {"prefix": "supertrader/data/sf-candidates/", "why": "der Konto-Worker liest den Index ueber die feste Adresse (workers/vu-account/src/st-notices.mjs)"},
+    {"prefix": "company-intelligence/", "why": "eigene Auslieferung aus R2 mit eigenem Zeiger (scripts/company_intelligence/download-public.mjs)"},
+    {"prefix": "discover/logos/", "why": "Bilder (img), kein fetch: der Umleiter greift dort nicht"}
+  ]
+}

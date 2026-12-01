@@ -155,16 +155,26 @@ Zustände abgebildet; nichts sonst aus der Datenbank erreicht den Browser.
 
 ### Zusammenführung der lokalen „Beobachten“-Listen
 
-Bisher merken sich Discover und Quant Aktien nur im Browser:
+Ohne Anmeldung merken sich die Produkte Aktien nur im Browser:
 
 | Schlüssel | Format | Welt |
 |---|---|---|
-| `vu-discover-watchlist-v1` | Ticker-Liste | Discover und Screener |
-| `vu.quant.watchlist.v1` | Ticker-Liste | Quant |
+| `vu-discover-watchlist-v1` | Ticker-Liste (neueste zuerst, höchstens 100, Kürzel bis 24 Zeichen) | **die eine gemeinsame Liste:** Aktienseite `/aktie/` und Aktien-Fenster (`assets/vu-stock-sheet.js`), Herz im einheitlichen Aktienkopf (`assets/stock-navigator.js`: Technical, Fundamental, Hedgefonds, Elliott, Supertrader), Discover, Screener, Insights und seit 30.11.2026 Quant (`quant/app/ui.js#QX.watch`) |
+| `vu.quant.watchlist.v1` | Ticker-Liste | früherer eigener Quant-Speicher; wird nicht mehr geschrieben, nur noch übernommen (siehe unten) |
 | `vu2.watchlist.selection.v1` | `{version: "1.0.0", tickers}` | Quant-Watchlist |
 
 Die europäische Discover-Liste (`vu.core.europe.watchlist.v1`, `securityId`) wird nicht übernommen. Für europäische Listings gibt es
 im Company Master noch keine `instrumentId`.
+
+**Eine Watchlist für alle Welten (Owner 30.11.2026):** Quant führte bis dahin eine eigene Liste; ein Herz auf `/aktie/` erschien in
+Discover und im Screener, aber nicht in Quant, und „Beobachten“ in Quant nur dort. Quant liest und schreibt jetzt die gemeinsame Liste.
+Der Bestand des alten Schlüssels wird beim ersten Laden von Quant einmal übernommen (`quant/app/ui.js#adoptLegacyWatch`,
+`quant/tests/shared-watchlist.test.mjs`): Vereinigung, die gemeinsame Liste behält ihre Reihenfolge, die Quant-Titel folgen in ihrer
+Reihenfolge; übernommene Titel verlassen den alten Schlüssel, ein leerer alter Schlüssel wird entfernt (damit idempotent: ein später
+entfernter Titel kommt nicht zurück). Passt nicht alles unter die Grenze von 100, bleibt der Rest unverändert im alten Schlüssel, rückt
+beim nächsten Laden nach, sobald Platz ist, und wird auf `/konto/watchlist/` weiter zur Übernahme ins Konto angeboten. Das Konto wird
+dabei nicht beschrieben. Eigene Speicher behalten nur die europäische Discover-Liste (`securityId` statt Ticker, siehe nächster Absatz)
+und die frühere Quant-Watchlist-Auswahl `vu2.watchlist.selection.v1` (keine Oberfläche schreibt sie mehr).
 
 Ablauf nach der Anmeldung (`core/watchlist-view.js#legacyTickers`/`planMerge`, Seite `/konto/watchlist/`):
 
@@ -195,10 +205,10 @@ legt sich um die lokale Liste des Produkts (`{has, toggle}`), ohne deren Speiche
   der Konto-API lassen die lokalen Listen unverändert; nicht angemeldete Nutzer behalten ihre Einträge.
 - **Fehler im Konto** (z. B. Tarifgrenze): Die lokale Liste bleibt wie geklickt, das Ereignis `vu-watchlist-sync` nennt den Grund,
   und `/konto/watchlist/` bietet den Titel weiter zur Übernahme an.
-- Die Listenansichten der Produkte (Discover „Watchlist“, Quant „Merkliste“) zeigen weiter die Liste dieses Geräts; die vereinigte
+- Die Listenansichten der Produkte (Discover „Watchlist“, Quant „Merkliste“) zeigen weiter die Liste dieses Geräts (seit 30.11.2026 dieselbe); die vereinigte
   Liste mit Kurs, Quant und Supertrader steht auf `/konto/watchlist/`.
 - Nur US-Listings mit genau einem aktiven `instrumentId`. Die europäische Discover-Liste bleibt rein lokal.
-- Quant: `quant/app/ui.js` (`QX.watch`) und `quant/app/page-stock.js` sind byte-gesperrt und bleiben unverändert. Die Kopplung legt
+- Quant: `quant/app/page-stock.js` ist byte-gesperrt und bleibt unverändert (`quant/app/ui.js` mit `QX.watch` ist seit 11.11.2026 entsperrt). Die Kopplung legt
   sich zur Laufzeit um `QX.watch`, geladen über `assets/watchlist-button.js`, das #951 in `quant/index.html` einbindet. Ein Titel,
   der nur im Konto steht, erscheint im Quant-Knopf ab dem nächsten Zeichnen der Seite.
 
