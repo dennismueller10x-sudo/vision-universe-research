@@ -536,6 +536,19 @@ test("LS-25 Nachrichten ganz ohne Semantik (aelterer ausgelieferter Worker) gelt
   assert.equal(a.letzte().live.price, 201.5);
 });
 
+test("LS-26 Rahmen ohne Typfeld (UNSPECIFIED/iexNoTypeField, Worker seit 30.11.) zaehlen wie vor dem Deploy; ein ausdrueckliches QUOTE bleibt verworfen", async () => {
+  const h = weltOhneHeute(OFFEN, STROM, true);
+  const a = await aufAktienseite(h);
+  h.sockets[0].oeffnen();
+  const ohneTyp = (preis, ms) => ({ op: "u", schemaVersion: "vu-live-update-1.1.0", t: ms, v: [["AAPL", preis, ms, preis, preis, preis, preis, ms - 50]], semantics: [{ priceType: "UNSPECIFIED", messageForm: "iexNoTypeField", candlePriceType: "REALTIME_REFERENCE" }] });
+  h.sockets[0].sagt(ohneTyp(200.1, Date.parse(OFFEN) + 2 * MIN));
+  assert.equal(a.letzte().live.price, 200.1, "Rahmen ohne Typfeld bewegt den Kopf");
+  h.sockets[0].sagt(quote("AAPL", 9999, Date.parse(OFFEN) + 3 * MIN));
+  assert.equal(a.letzte().live.price, 200.1, "ein QUOTE aendert nichts");
+  h.sockets[0].sagt(tick("AAPL", 201.5, Date.parse(OFFEN) + 4 * MIN));
+  assert.equal(a.letzte().live.price, 201.5, "ein TRADE zaehlt weiter");
+});
+
 test("LS-21 die Detailseite beschriftet den Verlauf aus dem Strom ehrlich und holt die Startlinie aus der Tagesreihe", () => {
   const d = src("discover/ui/detail.js");
   assert.match(d, /Verlauf ab " \+ snap\.fromStreamSince \+ " aus dem Live-Strom/);

@@ -3,12 +3,14 @@
 (function(g){
 'use strict';
 const Transport=typeof module!=='undefined'&&module.exports?require('../engines/realtime/transport.js'):g.VURealtime.Transport;
+/* Zaehlt: bestaetigter TRADE (iexTyped) oder ein IEX-Rahmen ohne Typfeld (UNSPECIFIED/iexNoTypeField), wie vor dem Worker-Deploy 30.11.; ein ausdrueckliches QUOTE bleibt verworfen. */
+function zaehlt(sem){return !!sem&&((sem.priceType==='TRADE'&&sem.messageForm==='iexTyped')||(sem.priceType==='UNSPECIFIED'&&sem.messageForm==='iexNoTypeField'));}
 function decode(message,ticker,now,freshMs=90000){
  if(message?.op!=='u'||message.schemaVersion!=='vu-live-update-1.1.0'||!Array.isArray(message.v)||!Array.isArray(message.semantics)||message.v.length!==message.semantics.length)return [];
  const result=[];
  for(let i=0;i<message.v.length;i++){
   const row=message.v[i],sem=message.semantics[i];
-  if(!Array.isArray(row)||row.length!==8||row[0]!==ticker||sem?.priceType!=='TRADE'||sem.messageForm!=='iexTyped'||sem.candlePriceType!=='REALTIME_REFERENCE')continue;
+  if(!Array.isArray(row)||row.length!==8||row[0]!==ticker||!zaehlt(sem)||sem.candlePriceType!=='REALTIME_REFERENCE')continue;
   const price=row[1],received=row[2],at=row[7];
   if(!Number.isFinite(price)||price<=0||!Number.isFinite(at)||!Number.isFinite(received)||at>now||received>now||at>received||now-at>freshMs||now-received>freshMs)continue;
   result.push({ticker,price,timestamp:at,receivedAt:received,priceType:'TRADE',source:'VISION_UNIVERSE_RELAY'});
