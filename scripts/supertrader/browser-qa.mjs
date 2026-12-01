@@ -73,7 +73,23 @@ async function main() {
   const csSym = signals.partialChecks?.CANSLIM?.candidates?.[0]?.symbol;
   // Teilpruefung steht hinter vollstaendigen Modellen; sichtbar als eigener Tab.
   if (csSym) routes.push(['lens-partial', `/supertrader/stock/${csSym}/`, '.st-critlist']);
-  routes.push(['lens-empty', '/supertrader/stock/?s=ZZZZ', '.st-r-answer']);
+  // Unbekanntes Kuerzel fuer den Leerzustand: es muss in einem Abschnitt der Verfuegbarkeit liegen, den es gibt
+  // (core/data/stock-availability/<zwei Zeichen>.json), sonst ist der Abruf des Abschnitts ein 404 und die Pruefung
+  // misst den fehlenden Abschnitt statt des Leerzustands. 30.11.2026: ZZK schied als letzter Titel des Abschnitts ZZ aus,
+  // das feste Kuerzel ZZZZ lief danach ins Leere. Gewaehlt wird nach der Auslieferung, nie nach einer festen Liste.
+  const unknownSymbol = (() => {
+    const dir = path.join(SITE, 'core/data/stock-availability');
+    const shards = fs.existsSync(dir) ? fs.readdirSync(dir).filter((f) => /^[A-Z]{2}\.json$/.test(f)).map((f) => f.slice(0, 2)).sort().reverse() : [];
+    for (const shard of shards) {
+      const body = fs.readFileSync(path.join(dir, shard + '.json'), 'utf8');
+      for (const tail of ['ZZ', 'ZQ', 'QZ', 'QQ']) if (!body.includes('"' + shard + tail + '"')) return shard + tail;
+    }
+    // Ohne ausgelieferten Ordner (Monitor gegen Produktion): der Abschnitt eines Titels mit offenem Signal existiert,
+    // weil der Titel im Universum steht; fuenf Zeichen mit ZQZ am Ende traegt kein gelisteter Titel.
+    const real = Object.values(signals.strategies).flatMap((st) => (st.open || []).map((x) => String(x.symbol || ''))).find((t) => /^[A-Z]{2}/.test(t));
+    return real ? real.slice(0, 2) + 'ZQZ' : 'ZZZZ';
+  })();
+  routes.push(['lens-empty', `/supertrader/stock/?s=${unknownSymbol}`, '.st-r-answer']);
   // Supertrader 8.0: quellentreue Research-Kandidaten (Start, Methoden, Strategie- und Aktienansicht)
   const sfSummaryFile = SF_DIR ? path.join(SF_DIR, 'summary.json') : path.join(SITE, 'supertrader/data/sf-candidates/summary.json');
   const SF = fs.existsSync(sfSummaryFile) ? JSON.parse(fs.readFileSync(sfSummaryFile, 'utf8')) : null;
@@ -87,7 +103,7 @@ async function main() {
   routes.push(['sf-strategy', `/supertrader/strategies/?sf=${sfCid}`, SF ? '#sf .sf-r.sf-t' : '#sf .sf-empty']);
   routes.push(['sf-strategy-empty', '/supertrader/strategies/?sf=C10', SF ? '#sf .sf-card, #sf .sf-r, #sf .sf-empty' : '#sf .sf-empty']);
   routes.push(['sf-stock', `/supertrader/stock/?s=${encodeURIComponent(sfModel ? sfModel.t : 'AAPL')}#sf`, '.st-r-answer']);
-  routes.push(['sf-stock-none', '/supertrader/stock/?s=ZZZZ', '.st-r-answer']);
+  routes.push(['sf-stock-none', `/supertrader/stock/?s=${unknownSymbol}`, '.st-r-answer']);
   // App-Konzept 2: die drei Stufen stehen als Trichter mit den Zahlen des Kandidatenstands (vorher Ablauf-Leiste .st-flow in derselben Karte).
   const SF_ROUTE_SELECTOR = SF ? { home: '.st-x-today .st-k-fn[data-stage]', strategies: '.st-x-mr2' } : { home: '.st-r .vu-blank', strategies: '.st-r .vu-blank' };
   // Runde 12: Modelldepot VU Trendfolge 52W - Methode mit Marktampel/Rangliste, Einzelwert mit Status
