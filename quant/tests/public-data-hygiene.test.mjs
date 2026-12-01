@@ -141,6 +141,8 @@ test("DH6 · gelb: Ausgeschiedener in einem Shard VOR dem Eignungsstand, bis 6 h
     assert.equal(r.status, 0, r.stdout + r.stderr);
     assert.match(r.stdout, /Materialisierung ausstehend/);
     assert.ok(r.stdout.includes(AUS));
+    assert.match(r.stdout, /1 ausgeschiedene Titel/, "Zahl der betroffenen Ticker");
+    assert.match(r.stdout, /ist 0\.5 h alt/, "Alter des Eignungsstands (Hinweis auf eine haengende Materialisierung)");
   });
 });
 
@@ -179,5 +181,19 @@ test("DH10 · ohne Ausgeschiedene bleibt alles still: keine Warnung, kein Fehler
     const r = lauf(dir, JETZT_OK);
     assert.equal(r.status, 0, r.stdout + r.stderr);
     assert.doesNotMatch(r.stdout, /Materialisierung ausstehend/);
+  });
+});
+
+test("DH11 · REVIEW gehoert zum Produktumfang (UF-1: alles ausser EXCLUDED): ein REVIEW-Titel im Umfang ist weder Warnung noch Fehler (Fall VAL vom 30.11.)", () => {
+  const review = [{ ticker: IM_UMFANG, securityId: "ref_" + IM_UMFANG, product_eligibility: "REVIEW" }];
+  uebergang({ shardAt: T_SHARD, tickers: [[IM_UMFANG, "ref_" + IM_UMFANG]], eligibility: review }, (dir) => {
+    const r = lauf(dir, JETZT_OK);
+    assert.equal(r.status, 0, r.stdout + r.stderr);
+    assert.doesNotMatch(r.stdout, /Materialisierung ausstehend/);
+  });
+  /* Gegenprobe: ein REVIEW-Titel AUSSERHALB des aufgeloesten Umfangs ist ein Widerspruch (nicht EXCLUDED), also rot */
+  const ausserhalb = [{ ticker: AUS, securityId: "ref_" + AUS, product_eligibility: "REVIEW" }];
+  uebergang({ shardAt: T_SHARD, tickers: beide, eligibility: ausserhalb }, (dir) => {
+    assert.equal(lauf(dir, JETZT_OK).status, 1);
   });
 });

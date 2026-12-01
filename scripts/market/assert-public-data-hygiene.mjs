@@ -494,6 +494,7 @@ if (findings.length) {
 }
 
 if (pendingMaterialization.length) {
-  console.log("::warning title=Materialisierung ausstehend::" + pendingMaterialization.length + " ausgeschiedene Titel stehen noch in technical-signals-v1 (Eignungsstand vom " + eligibilityDoc.generatedAt + ", Uebergang bis " + TRANSITION_HOURS + " h): " + pendingMaterialization.slice(0, 12).join(", "));
+  const ageH = ((nowMs - eligibilityAt) / 3600e3).toFixed(1);
+  console.log("::warning title=Materialisierung ausstehend::" + pendingMaterialization.length + " ausgeschiedene Titel stehen noch in technical-signals-v1; Eignungsstand " + eligibilityDoc.generatedAt + " ist " + ageH + " h alt (rot ab " + TRANSITION_HOURS + " h): " + pendingMaterialization.slice(0, 12).join(", "));
 }
 console.log("Public data hygiene: no commercial-provider raw bars or provider-derived symbol outputs in delivered paths.");
