@@ -21,7 +21,7 @@ import {execFile} from 'node:child_process';
 import {pathToFileURL} from 'node:url';
 
 export const MARKER_PATH='company-intelligence/release-marker.json';
-const REASONS=new Set(['refresh','universe-release','universe-recovery']);
+const REASONS=new Set(['refresh','universe-release','universe-recovery','profile-source']);
 
 export function markerBody({reason,runId,at,sha}){
  const content={schema:1,purpose:'Neue Pages-Build-Version vor dem eigenen Dispatch (deploy-pages nimmt den Commit als Version)',reason,runId:String(runId||'local'),at};

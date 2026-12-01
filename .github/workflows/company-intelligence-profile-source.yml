@@ -121,6 +121,22 @@ jobs:
           node scripts/company_intelligence/profile-source-run.mjs --temporary "$RUNNER_TEMP/ci-profile-source" --identity-root .accepted-identities "${options[@]}"
       # Der fruehere Sammelschritt "live" ist in vier Schritte geteilt, damit der Fehlerpfad (failure-gate-decision.mjs) zwischen
       # Dispatch-/Auslieferungsfehlern und einer roten Live-QA der eigenen Veroeffentlichung unterscheiden kann.
+      # Marker fuer die eigene, veroeffentlichte und zurueckgelesene Generation (Steuerung/BG 30.11.2026): Ein dauerhaftes Zeichen auf
+      # main, damit pages-release die Auslieferung im Boersenfenster bis zum Sammelrelease 21:30 aufschieben kann (BG: Weiche dort).
+      # Nur bei Erfolg des Schritts "run" (er endet erst nach frischem R2-Restore und Verbraucher-Readback) UND Bericht mit
+      # status SUCCESS, published true und gueltiger consumerGeneration; kein Marker bei failure/cancelled oder Verifikationslauf.
+      # Ein Fehler nach dem R2-Schreiben bleibt fail-closed (Schritte unten, failure-gate-decision); der Schritt selbst bricht nie ab.
+      - name: Pages release marker for the own verified generation
+        id: marker
+        if: ${{ !cancelled() && steps.run.outcome == 'success' && (inputs.publish || inputs.zeitplan != '') }}
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -uo pipefail
+          ok="$(node -e "const h=JSON.parse(require('fs').readFileSync(process.env.RUNNER_TEMP+'/ci-profile-source/health.json','utf8'));process.stdout.write(h.status==='SUCCESS'&&h.published===true&&/^[0-9a-f]{24}\$/.test(String(h.consumerGeneration))?'yes':'no')" 2>/dev/null || echo no)"
+          if [ "$ok" != yes ]; then echo "::notice::No Pages release marker: generation not published and read back."; exit 0; fi
+          node scripts/company_intelligence/pages-release-marker.mjs --dispatch --reason profile-source || echo "::warning::Pages release marker not written; delivery needs a new commit on main."
       - name: Dispatch existing Pages deployment
         id: dispatch
         if: inputs.publish
@@ -184,9 +200,13 @@ jobs:
           node scripts/company_intelligence/refresh-run.mjs observe --health "$RUNNER_TEMP/ci-profile-source/health.json"
       - name: Decide whether a failure may touch the production gate
         id: decide
-        if: always() && inputs.publish && (failure() || cancelled())
+        # Auch Wecker-Laeufe (publish leer, zeitplan gesetzt): Der Laufschritt schreibt dort mit --publish den GOOD-Zeiger, Dispatch/Served/
+        # Live-QA/Observe sind uebersprungen. Scheitert oder bricht der Lauf nach dem Zeiger ab, setzt ROLLBACK_ONLY (nur die eigene
+        # Generation, --expect-generation) den Zeiger zurueck, damit der naechste Voll-Release nichts Unverifiziertes ausliefert (30.11.2026).
+        if: always() && (inputs.publish || inputs.zeitplan != '') && (failure() || cancelled())
         env:
           PUBLISH: ${{ inputs.publish }}
+          WECKER: ${{ !inputs.publish && inputs.zeitplan != '' }}
           RECOVER_FULL_SCOPE: ${{ inputs.recover_full_scope }}
           REPORT_ROOT: ${{ runner.temp }}/ci-profile-source
           OUTCOME_RUN: ${{ steps.run.outcome }}
@@ -202,7 +222,7 @@ jobs:
         run: node scripts/company_intelligence/failure-gate-decision.mjs decide
       - name: Roll back the own unverified GOOD pointer; gate stays untouched
         id: rollback
-        if: always() && steps.decide.outputs.decision == 'ROLLBACK_ONLY'
+        if: always() && inputs.publish && steps.decide.outputs.decision == 'ROLLBACK_ONLY'
         env:
           EXPECT_GENERATION: ${{ steps.decide.outputs.generation }}
           VU_HISTORY_S3_ENDPOINT: ${{ secrets.VU_HISTORY_S3_ENDPOINT }}
@@ -212,6 +232,18 @@ jobs:
         run: |
           # Gate und Pages bleiben unberuehrt: Das Gate war legitim offen. Im Universe-Namespace setzt der Rollback zusaetzlich ROLLBACK_46.
           node scripts/company_intelligence/refresh-run.mjs rollback --expect-generation "$EXPECT_GENERATION"
+      - name: Roll back the own unverified GOOD pointer after a failed scheduled run; activation and gate stay untouched
+        id: rollback_scheduled
+        if: always() && !inputs.publish && inputs.zeitplan != '' && steps.decide.outputs.decision == 'ROLLBACK_ONLY'
+        env:
+          EXPECT_GENERATION: ${{ steps.decide.outputs.generation }}
+          VU_HISTORY_S3_ENDPOINT: ${{ secrets.VU_HISTORY_S3_ENDPOINT }}
+          VU_HISTORY_S3_BUCKET: ${{ secrets.VU_HISTORY_S3_BUCKET }}
+          VU_HISTORY_S3_ACCESS_KEY_ID: ${{ secrets.VU_HISTORY_S3_ACCESS_KEY_ID }}
+          VU_HISTORY_S3_SECRET_ACCESS_KEY: ${{ secrets.VU_HISTORY_S3_SECRET_ACCESS_KEY }}
+        # Nur der Zeiger auf die vorherige verifizierte Generation (scheduled-pointer-rollback.mjs), NICHT refresh-run rollback:
+        # Dieses schreibt im Universe-Namespace ROLLBACK_46 (Legacy-46 ausgeliefert), fuer einen seltenen Abbruch nach commitGood zu hart.
+        run: node scripts/company_intelligence/scheduled-pointer-rollback.mjs --expect-generation "$EXPECT_GENERATION"
       - name: Fail closed on a material production regression
         if: always() && (steps.decide.outputs.decision == 'CLOSE_GATE' || (steps.decide.outcome == 'failure' && steps.run.outcome == 'success'))
         env:
