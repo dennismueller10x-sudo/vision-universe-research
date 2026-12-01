@@ -150,3 +150,39 @@ test('probeProduction: Gate fehlt / Treiber wirft => available=false; es wird nu
  assert.equal(broken.available,false);assert.equal(broken.reason,"GATE_READ_FAILED");
  assert(calls.length>0);
 });
+
+/* --- Wecker-Lauf (publish leer): Zeiger nach Fehler/Abbruch zuruecksetzen (BG/Steuerung 30.11.2026) --- */
+const sched=(o={})=>decide({publish:false,scheduled:true,runId:'7',health:health(),probe:probe(),outcomes:{run:'failure',...o.outcomes},...o,outcomes:{run:'failure',...o.outcomes}});
+
+test('Wecker-Lauf: Fehler nach dem GOOD-Schreiben => ROLLBACK_ONLY, nie CLOSE_GATE',()=>{
+ for(const run of ['failure','cancelled']){
+  const r=sched({outcomes:{run}});
+  assert.deepEqual([r.decision,r.reason,r.rollback,r.mutation],[DECISION.ROLLBACK,'SCHEDULED_RUN_FAILED_AFTER_GOOD_POINTER',true,MUTATION.YES]);
+ }
+ // auch bei unlesbarer Probe: --expect-generation schuetzt in refresh-run (GENERATION_MISMATCH schreibt nichts)
+ assert.equal(sched({probe:{available:false,reason:'R2_PROBE_FAILED'}}).decision,DECISION.ROLLBACK);
+ assert.equal(sched({probe:null}).decision,DECISION.ROLLBACK);
+ // jede Probe-Lage: nie das Gate schliessen
+ for(const gate of ['AVAILABLE','DISABLED','STAGED'])assert.notEqual(sched({probe:probe({gateState:gate,served:{status:'ERROR'}})}).decision,DECISION.CLOSE);
+});
+test('Wecker-Lauf: nichts zurueckzunehmen => NO_ACTION',()=>{
+ // Fehler vor dem Zeiger (GENERATION_REGRESSION wie 12:10 und 16:47): published false
+ assert.deepEqual([sched({health:health({published:false})}).decision,sched({health:health({published:false})}).reason],[DECISION.NONE,'PRE_MUTATION_FAILURE']);
+ assert.equal(sched({health:null}).reason,'PRE_MUTATION_FAILURE');
+ assert.equal(sched({health:null,outcomes:{run:'cancelled'}}).reason,'CANCELLED_WITHOUT_PUBLICATION_EVIDENCE');
+ assert.equal(sched({health:health({runId:'99'})}).decision,DECISION.NONE,'fremde health.json belegt nichts');
+ assert.equal(sched({health:health({verification:true})}).decision,DECISION.NONE,'Verifikationslauf');
+ assert.equal(sched({health:health({consumerGeneration:null})}).reason,'NO_EXPECTED_GENERATION');
+ assert.equal(sched({probe:probe({goodGeneration:'gen-fremd'})}).reason,'POINTER_NOT_OURS','Zeiger traegt schon eine andere Generation');
+ assert.equal(sched({outcomes:{run:'success'}}).reason,'NO_RELEVANT_STEP_FAILURE');
+ // ohne scheduled bleibt publish=false wirkungslos (altes Verhalten)
+ assert.equal(decide({publish:false,runId:'7',health:health(),probe:probe(),outcomes:{run:'failure'}}).reason,'NO_PRODUCTION_PUBLICATION');
+});
+test('main Wecker: ROLLBACK_ONLY mit Generation fuer den Rollback-Schritt; Probe-Fehler bleibt Rollback, nie Schliessen',async()=>{
+ const r=await runMain({health:health(),vars:{PUBLISH:'false',WECKER:'true',OUTCOME_RUN:'failure',OUTCOME_DISPATCH:'skipped',OUTCOME_SERVED:'skipped',OUTCOME_LIVEQA:'skipped',OUTCOME_OBSERVE:'skipped'}},{probe:async()=>probe()});
+ assert.match(r.output,/decision=ROLLBACK_ONLY\nreason=SCHEDULED_RUN_FAILED_AFTER_GOOD_POINTER\nrollback=true\ngeneration=gen-new/);rmSync(r.dir,{recursive:true});
+ const e=await runMain({health:health(),vars:{PUBLISH:'false',WECKER:'true',OUTCOME_RUN:'failure'}},{probe:async()=>{throw Error('R2 down');}});
+ assert.match(e.output,/decision=ROLLBACK_ONLY\nreason=SCHEDULED_RUN_FAILED_AFTER_GOOD_POINTER_PROBE_ERROR\nrollback=true\ngeneration=gen-new/);rmSync(e.dir,{recursive:true});
+ const pre=await runMain({health:health({published:false}),vars:{PUBLISH:'false',WECKER:'true',OUTCOME_RUN:'failure'}},{probe:async()=>{throw Error('unnoetig');},driverFactory:async()=>{throw Error('kein Treiber');}});
+ assert.match(pre.output,/decision=NO_ACTION\nreason=PRE_MUTATION_FAILURE/);rmSync(pre.dir,{recursive:true});
+});
