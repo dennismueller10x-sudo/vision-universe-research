@@ -1,13 +1,13 @@
 {
  "schema": 1,
- "asOf": "2026-11-30T20:57:42.892Z",
- "reportAsOf": "2026-11-30T12:16:59Z",
- "status": "WARNING",
+ "asOf": "2026-12-01T00:58:11.051Z",
+ "reportAsOf": "2026-11-30T20:47:21Z",
+ "status": "CRITICAL",
  "refreshBasis": "BACKLOG_RATIO_FULL_SCOPE",
  "refreshSLO": "WARNING",
  "backlogSLO": "WARNING",
- "backlogRatio": 0.224,
- "dueOverSevenDays": 1185,
+ "backlogRatio": 0.229,
+ "dueOverSevenDays": 1210,
  "eligibleSources": 5294,
  "blockedByOperator": {
   "sources": 953,
@@ -15,37 +15,35 @@
   "share": 0.1779,
   "basis": "ROBOTS_TXT_HTTP_403_OR_401"
  },
- "buildSLO": "WARNING",
+ "buildSLO": "CRITICAL",
  "publicationSLO": "HEALTHY",
  "freezeSLO": "HEALTHY",
  "rollbackFreeze": {
   "state": "VALID",
-  "hoursToExpiry": 126.5,
+  "hoursToExpiry": 122.5,
   "expiresAt": "2026-12-06T03:24:28.000Z"
  },
  "statusDrivers": [
-  "refreshSLO",
-  "buildSLO",
-  "blockedByOperatorSLO"
+  "buildSLO"
  ],
  "blockedByOperatorSLO": "WARNING",
  "blockedByOperatorState": "MEASURED",
  "blockedByOperatorAsOf": "2026-11-30T03:56:50.525Z",
- "pythonRuntimeSeconds": 1109.082,
+ "pythonRuntimeSeconds": 1116.978,
  "runtimeSLO": "HEALTHY",
- "newsLaneSLO": "WARNING",
- "secLaneSLO": "WARNING",
+ "newsLaneSLO": "HEALTHY",
+ "secLaneSLO": "HEALTHY",
  "robotsRun": {
-  "failed": 27,
-  "checked": 131,
-  "share": 0.2061,
+  "failed": 0,
+  "checked": 123,
+  "share": 0,
   "basis": "ROBOTS_TEMPORARY_FAILURE_OF_CHECKED_SOURCES_IN_RUN"
  },
  "robotsRolling3": {
   "runs": 3,
   "failed": 64,
-  "checked": 420,
-  "share": 0.1524,
+  "checked": 413,
+  "share": 0.155,
   "slo": "HEALTHY"
  },
  "history": [
@@ -177,6 +175,18 @@
    "robotsFailed": 27,
    "robotsChecked": 131,
    "robotsShare": 0.2061
+  },
+  {
+   "asOf": "2026-11-30T20:47:21Z",
+   "status": "CRITICAL",
+   "backlogRatio": 0.229,
+   "dueOverSevenDays": 1210,
+   "eligibleSources": 5294,
+   "blockedByOperatorShare": 0.1779,
+   "blockedByOperatorSources": 953,
+   "robotsFailed": 0,
+   "robotsChecked": 123,
+   "robotsShare": 0
   }
  ],
  "privateOperationalRowsIncluded": false,
