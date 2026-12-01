@@ -260,6 +260,10 @@ jobs:
         if: steps.commit.outputs.changed == 'true' || inputs.umfangsfolgen == true
         env:
           PUSH_OWNED_PATHS: quant/data/market/discover-series/ quant/data/market/discover-series-kurz/ quant/data/market/discover-series-long/ quant/data/market/intraday/ quant/data/universe/ quant/data/market/capabilities/ quant/data/product/capabilities-v1.json quant/data/product/capabilities-summary-v1.json quant/data/market/security-master/company-names.json quant/data/market/security-master/company-names-summary.json quant/data/fundamentals/
+          # sources.json wird auch von Hand per PR geaendert (#2541, #2480, #2351): kein "Lauf gewinnt", sondern RB-Vertrag fuer abgeleitete Pfade.
+          # Nach jedem Rebase gilt der Stand von main, die Stilllegung laeuft darauf neu (Quant 01.12.2026).
+          PUSH_REGENERATE_PATHS: "company-intelligence/config/sources.json"
+          PUSH_REGENERATE: "python3 scripts/company_intelligence/retire_exited_sources.py --apply"
           VU_HISTORY_S3_ENDPOINT: ${{ secrets.VU_HISTORY_S3_ENDPOINT }}
           VU_HISTORY_S3_BUCKET: ${{ secrets.VU_HISTORY_S3_BUCKET }}
           VU_HISTORY_S3_ACCESS_KEY_ID: ${{ secrets.VU_HISTORY_S3_ACCESS_KEY_ID }}
@@ -277,6 +281,10 @@ jobs:
           node scripts/universe/build-universe-indexes.mjs
           node scripts/universe/build-issuer-master.mjs
           node scripts/universe/verify-company-master.mjs
+          # Quellen ausgeschiedener Emittenten stilllegen (Steuerung 30.11.2026, Folgeglied; Erzeuger scripts/company_intelligence/
+          # retire_exited_sources.py): active/verified false plus retiredReason, nichts loeschen. Im selben Lauf, damit main nie im
+          # Halbstand steht (test_coverage_cost war nach den Eignungslaeufen #2351, #2480, #2549 rot).
+          python3 scripts/company_intelligence/retire_exited_sources.py --apply
           # SEC-Abdeckung zum neuen Universum (18.11.2026): Aggregate und Abgleich aus den committeten Emittenten-Scherben,
           # ohne Abruf und ohne Faktenspeicher. Sonst sind sie bis zum naechsten SEC-Tageslauf vom alten Universum (test_daily rot).
           python3 scripts/quant/cli.py universe-follow
@@ -306,7 +314,7 @@ jobs:
             cp "$sicherung" "docs/data/security-master/series-backup/$(date -u +%F)-${GITHUB_RUN_ID}.json"
             git add docs/data/security-master/series-backup
           fi
-          for pfad in $PUSH_OWNED_PATHS discover/data; do
+          for pfad in $PUSH_OWNED_PATHS $PUSH_REGENERATE_PATHS discover/data; do
             if [ -e "$pfad" ] || git ls-files --error-unmatch -- "$pfad" >/dev/null 2>&1; then git add -A -- "$pfad"; fi
           done
           if git diff --cached --quiet; then echo "nichts ausserhalb des Umfangs"; else
@@ -315,7 +323,9 @@ jobs:
             git pull -q --rebase origin "${GITHUB_REF_NAME}"
             node scripts/discover/build-discover-data.mjs
             node scripts/discover/verify-discover-data.mjs
-            git add -A discover/data
+            # Stilllegung nach dem Rebase erneut (idempotent): sonst bliebe sources.json eine Generation hinter dem zusammengefuehrten Master
+            python3 scripts/company_intelligence/retire_exited_sources.py --apply
+            git add -A discover/data company-intelligence/config/sources.json
             if ! git diff --cached --quiet; then git commit -q --amend --no-edit; fi
             scripts/ci/push-with-retry.sh "${GITHUB_REF_NAME}"
           fi
