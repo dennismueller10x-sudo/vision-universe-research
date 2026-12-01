@@ -128,3 +128,21 @@ test("LC8 · Paritaet veroeffentlichter Setup-Staende: nur belegt korrigierte Re
   const alt = seriesRevisions({ generatedAt: "2026-10-03T05:32:19Z", productUniverse: { columns: ["securityId"], rows: [["ref_FEXD"]] } });
   assert.equal(revisedSincePublication(alt, "ref_FEXD", "2026-10-03"), true);
 });
+
+test("LC9 · Paritaet: der Vermerk in der Reihe belegt den Schnitt auch fuer Titel ausserhalb des Produktuniversums (OZON, 30.11.2026)", async () => {
+  const { seriesMarkCutAt, seriesRevisions, revisedSincePublication } = await import("../../scripts/quant/build-setup-backtest.mjs");
+  /* Der Bericht fuehrt den ausgeschiedenen Titel nicht mehr ... */
+  const rev = seriesRevisions({ generatedAt: "2026-11-30T23:40:44Z", productUniverse: { columns: ["securityId", "firstCutAt"], rows: [] } });
+  assert.equal(revisedSincePublication(rev, "ref_OZON", "2026-10-02"), false);
+  /* ... der Vermerk in der Reihe nennt den Tag des ERSTEN Schnitts, auch nach spaeteren Laeufen (previous). */
+  const mark = { gapDays: 900, droppedBars: 400, at: "2026-11-30T23:40:44Z", previous: { gapDays: 900, droppedBars: 400, at: "2026-10-03T05:32:19Z" } };
+  assert.equal(seriesMarkCutAt({ bars: [], listingContinuity: mark }), "2026-10-03");
+  /* Gegenprobe: ohne Vermerk keine Ausnahme - jede Abweichung bleibt ein Fehler. */
+  assert.equal(seriesMarkCutAt({ bars: [] }), null);
+  assert.equal(seriesMarkCutAt(null), null);
+  assert.equal(seriesMarkCutAt({ listingContinuity: { gapDays: 1 } }), null, "Vermerk ohne Tag belegt nichts");
+  /* Die Nachrechnung nimmt nur Staende bis zum Schnitt aus und weist sie eigens aus. */
+  const src = (await import("node:fs")).readFileSync(new URL("../../scripts/quant/build-setup-backtest.mjs", import.meta.url), "utf8");
+  assert.match(src, /r\.daily\.seriesCutAt && h\.asOf <= r\.daily\.seriesCutAt\) \{ parityRevised\+\+; parityRevisedBySeriesMark\+\+; continue; \}/);
+  assert.match(src, /excludedBySeriesMark: parityRevisedBySeriesMark/);
+});
