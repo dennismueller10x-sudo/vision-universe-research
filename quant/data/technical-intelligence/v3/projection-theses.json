@@ -436021,6 +436021,76 @@
     }
    ]
   },
+  "LAB|1W|FLAT|2025-05-23|1|WAVE_C|C": {
+   "id": "LAB|1W|FLAT|2025-05-23|1|WAVE_C|C",
+   "symbol": "LAB",
+   "timeframe": "1W",
+   "key": "FLAT|2025-05-23|1|WAVE_C|C",
+   "type": "WAVE_C",
+   "label": "Mögliche Welle C · Wochenchart",
+   "direction": "UP",
+   "source": "EXPLORE",
+   "role": "EXPLORE_HIGHLIGHT",
+   "createdAt": "2026-11-30",
+   "rev": 1,
+   "state": "DEVELOPING",
+   "checkedAt": "2026-11-30",
+   "revisions": [
+    {
+     "rev": 1,
+     "frozenAt": "2026-11-30",
+     "signature": "FLAT|2025-05-23|1|WAVE_C|C|30.99|0|24.79||7.47|57.05|BASE:65.24978-71.10022,EXTENDED:71.10022-95.89022",
+     "anchor": {
+      "price": 30.99,
+      "time": "2026-04-10",
+      "provisional": false,
+      "text": "Ende der Vorwelle"
+     },
+     "reference": {
+      "label": "Länge von Welle A",
+      "length": 24.79,
+      "net13": null
+     },
+     "zones": [
+      {
+       "tier": "BASE",
+       "low": 65.24978,
+       "high": 71.10022,
+       "stateAtFreeze": "OPEN"
+      },
+      {
+       "tier": "EXTENDED",
+       "low": 71.10022,
+       "high": 95.89022,
+       "stateAtFreeze": "OPEN"
+      }
+     ],
+     "invalidation": {
+      "price": 7.47,
+      "direction": "below",
+      "ruleId": "FLAT_B_NOT_EXCESSIVE"
+     },
+     "confirmation": {
+      "price": 57.05,
+      "ruleId": "C_BEYOND_A_END"
+     },
+     "confirmationPassedAtFreeze": false,
+     "versions": {
+      "projection": "elliott-projection-1.3.0",
+      "elliott": "elliott-3.4.0",
+      "ruleSet": "elliott-rules-3.1.0",
+      "api": "vu-ti-api-3.0.0"
+     }
+    }
+   ],
+   "events": [
+    {
+     "d": "2026-11-30",
+     "type": "CREATED",
+     "rev": 1
+    }
+   ]
+  },
   "LAB|1W|ZIGZAG|2023-09-01|-1|WAVE_C|C": {
    "id": "LAB|1W|ZIGZAG|2023-09-01|-1|WAVE_C|C",
    "symbol": "LAB",
