@@ -1,6 +1,6 @@
 {
  "schemaVersion": "evidence-status-1.0.0",
- "generatedAt": "2026-12-01T04:23:44.905Z",
+ "generatedAt": "2026-12-01T07:19:46.039Z",
  "kinds": [
   {
    "id": "HISTORICAL_REPLAY",
@@ -35,9 +35,9 @@
     "outOfSample": "nicht anwendbar - beschreibt, prüft keine Regel"
    },
    "coverage": {
-    "universe": 5339,
-    "covered": 5047,
-    "available": 4202,
+    "universe": 5338,
+    "covered": 5046,
+    "available": 4201,
     "sufficient": {
      "m1": 2081,
      "m3": 2023,
@@ -78,10 +78,10 @@
     }
    },
    "trust": {
-    "sample": 924701,
+    "sample": 924650,
     "period": [
      "1992-01-31",
-     "2026-11-27"
+     "2026-11-30"
     ],
     "costs": {
      "roundTripBps": 20,
@@ -130,7 +130,7 @@
      "id": "PIT_FUNDAMENTALS",
      "label": "Fundamentaldaten zeitpunktgenau",
      "required": "datierbar je Wert",
-     "measured": "4951 von 5795 Titeln",
+     "measured": "4950 von 5793 Titeln",
      "state": "PASS"
     },
     {
@@ -263,8 +263,8 @@
     {
      "id": "MOMENTUM_IMPROVED",
      "trust": "LIMITED",
-     "n": 87000,
-     "titles": 4866,
+     "n": 87057,
+     "titles": 4871,
      "displayAllowed": true,
      "failed": [
       "survivorship",
@@ -274,8 +274,8 @@
     {
      "id": "MOMENTUM_DETERIORATED",
      "trust": "LIMITED",
-     "n": 86587,
-     "titles": 4856,
+     "n": 86733,
+     "titles": 4866,
      "displayAllowed": true,
      "failed": [
       "oos",
@@ -287,8 +287,8 @@
     {
      "id": "TREND_UP",
      "trust": "LIMITED",
-     "n": 84220,
-     "titles": 4839,
+     "n": 84338,
+     "titles": 4846,
      "displayAllowed": true,
      "failed": [
       "survivorship",
@@ -298,8 +298,8 @@
     {
      "id": "TREND_DOWN",
      "trust": "LIMITED",
-     "n": 83776,
-     "titles": 4826,
+     "n": 83826,
+     "titles": 4829,
      "displayAllowed": true,
      "failed": [
       "oos",
@@ -312,8 +312,8 @@
     {
      "id": "NEW_52W_HIGH",
      "trust": "LIMITED",
-     "n": 55118,
-     "titles": 4632,
+     "n": 55198,
+     "titles": 4635,
      "displayAllowed": true,
      "failed": [
       "oos",
@@ -337,9 +337,9 @@
    "setupRules": 9
   },
   "HISTORICAL_REPLAY_COVERAGE": {
-   "universe": 5339,
-   "covered": 5047,
-   "available": 4202,
+   "universe": 5338,
+   "covered": 5046,
+   "available": 4201,
    "sufficient": {
     "m1": 2081,
     "m3": 2023,
