@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {resolve} from 'node:path';
 import {isAuditTakt,buildBlocked,validBlocked,pickCoverage,COVERAGE_KEYS,BLOCKED_MAX_AGE_HOURS,AUDIT_HOUR_UTC} from '../blocked-audit.mjs';
-import {applyBlocked,pickBlocked,applyBacklog} from '../backlog-slo.mjs';
+import {availableBacklog,applyBlocked,pickBlocked,applyBacklog} from '../backlog-slo.mjs';
 import {buildAggregate} from '../refresh-slo-aggregate.mjs';
 
 const at=(iso)=>Math.floor(Date.parse(iso)/1000);
@@ -127,4 +127,47 @@ test('BA-8 Abdeckung der blockierten Emittenten: nur die Zahlen aus dem Audit ge
  // ohne oder mit unvollstaendiger Abdeckung bleibt die Datei wie vorher
  assert.equal(buildBlocked({blockedByOperator:audit.blockedByOperator},new Date('2026-11-30T03:20:00Z')).issuerCoverage,undefined);
  assert.equal(pickCoverage({...cov,withoutAnyCurrentCoverage:null}),null);assert.equal(pickCoverage(null),null);
+});
+
+/* --- "Gesund" misst den abrufbaren Teil, der blockierte steht daneben (Steuerung 01.12.2026) --- */
+const NOW8=Date.parse('2026-12-01T05:00:00Z');
+const fullReport=(over,total=5324)=>({verification:false,scope:'PER_ISSUER_ELIGIBILITY',cohortIssuers:5016,eligibleSources:total,asOf:new Date(NOW8).toISOString(),scheduler:{dueOverSevenDays:over},health:{lastSuccessfulNewsRefresh:new Date(NOW8-3600e3).toISOString(),lastSuccessfulSecRefresh:new Date(NOW8-3600e3).toISOString()}});
+const blockedDay=(o={})=>({schema:1,asOf:new Date(NOW8-3600e3).toISOString(),sources:929,activeApprovedSources:5357,share:0.1734,basis:'X',overdueSevenDays:700,...o});
+const baseVerdict=()=>({status:'WARNING',refreshSLO:'WARNING',buildSLO:'HEALTHY',publicationSLO:'HEALTHY'});
+
+test('BA-9 abrufbarer Rueckstand: blockierte, laenger als 7 Tage faellige Quellen werden aus Zaehler und Nenner genommen, die rohe Quote bleibt sichtbar',()=>{
+ const a=availableBacklog(fullReport(1191),blockedDay(),NOW8);
+ assert.deepEqual([a.over,a.total,a.blockedOver,a.blockedSources],[491,4395,700,929]);
+ const v=applyBacklog(baseVerdict(),fullReport(1191),NOW8,blockedDay());
+ assert.equal(v.backlogBasis,'AVAILABLE_SOURCES_EXCL_BLOCKED_BY_OPERATOR');
+ assert.equal(v.backlogRatio,Math.round(491/4395*1000)/1000);assert.equal(v.backlogRatioRaw,Math.round(1191/5324*1000)/1000,'nichts versteckt: rohe Quote bleibt');
+ assert.deepEqual([v.dueOverSevenDaysAvailable,v.eligibleSourcesAvailable,v.dueOverSevenDaysBlocked,v.dueOverSevenDays,v.eligibleSources],[491,4395,700,1191,5324]);
+ assert.equal(v.backlogSLO,'WARNING');
+ // gleiche Lage ohne Tageswert: rohe Quote wie bisher
+ const raw=applyBacklog(baseVerdict(),fullReport(1191),NOW8,null);
+ assert.equal(raw.backlogBasis,'ALL_ELIGIBLE_SOURCES');assert.equal(raw.backlogRatio,raw.backlogRatioRaw);
+});
+test('BA-10 abrufbar: nur mit gueltigem, aktuellem Tageswert samt Feld; sonst streng wie bisher',()=>{
+ const r=fullReport(1191);
+ assert.equal(availableBacklog(r,blockedDay({overdueSevenDays:undefined}),NOW8),null,'Feld fehlt (alter Tageswert)');
+ assert.equal(availableBacklog(r,blockedDay({asOf:new Date(NOW8-40*3600e3).toISOString()}),NOW8),null,'aelter als 36 h');
+ assert.equal(availableBacklog(r,null,NOW8),null);
+ assert.equal(availableBacklog(fullReport(100),blockedDay({overdueSevenDays:700}),NOW8).over,0,'nie negativ');
+ assert.equal(availableBacklog(fullReport(1191,900),blockedDay({sources:929}),NOW8),null,'Nenner nie <= 0');
+ // Schwelle: abrufbar unter 10 % ist HEALTHY, auch wenn die rohe Quote 22 % betraegt
+ const ok=applyBacklog(baseVerdict(),fullReport(1191),NOW8,blockedDay({overdueSevenDays:900}));
+ assert.equal(ok.backlogSLO,'HEALTHY');assert.ok(ok.backlogRatioRaw>0.2);
+});
+test('BA-11 Alarm ueber 15 % blockiert bleibt, Aggregat und Verlauf tragen beide Zahlen',()=>{
+ const v=applyBlocked(applyBacklog({...baseVerdict(),status:'HEALTHY',refreshSLO:'HEALTHY'},fullReport(500),NOW8,blockedDay({sources:1000,share:0.19,overdueSevenDays:450})),blockedDay({sources:1000,share:0.19,overdueSevenDays:450}),NOW8);
+ assert.equal(v.blockedByOperatorSLO,'WARNING');assert.equal(v.status,'WARNING');assert.equal(v.blockedByOperator.overdueSevenDays,450);
+ const agg=buildAggregate({...v,reportAsOf:'2026-12-01T05:00:00Z'},null,new Date(NOW8));
+ assert.equal(agg.backlogBasis,'AVAILABLE_SOURCES_EXCL_BLOCKED_BY_OPERATOR');assert.equal(agg.dueOverSevenDaysBlocked,450);assert.equal(agg.blockedByOperator.overdueSevenDays,450);
+ const h=agg.history.at(-1);assert.deepEqual([h.dueOverSevenDaysAvailable,h.dueOverSevenDaysBlocked,h.blockedByOperatorSources,h.blockedByOperatorOverdue],[50,450,1000,450]);
+ assert.ok(Number.isFinite(h.backlogRatioRaw));
+ // buildBlocked uebernimmt das Feld nur, wenn es plausibel ist
+ const audit={blockedByOperator:{sources:929,activeApprovedSources:5357,overdueSevenDays:700}};
+ assert.equal(buildBlocked(audit,new Date(NOW8)).overdueSevenDays,700);
+ assert.equal(buildBlocked({blockedByOperator:{...audit.blockedByOperator,overdueSevenDays:5000}},new Date(NOW8)).overdueSevenDays,undefined,'mehr als blockierte Quellen: verworfen');
+ assert.equal(buildBlocked({blockedByOperator:{sources:929,activeApprovedSources:5357}},new Date(NOW8)).overdueSevenDays,undefined);
 });

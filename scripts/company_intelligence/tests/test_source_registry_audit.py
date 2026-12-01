@@ -75,3 +75,23 @@ class SourceRegistryAuditTests(unittest.TestCase):
       s.set_state('profileQaIssuerMetadata:'+c['companyId'],{'addresses':{'business':{'stateOrCountry':'CH','stateOrCountryDescription':'Switzerland'}}})
       self.assertEqual(issuer_region(s,c),'EUROPE')
      finally:s.close()
+
+
+class BlockedOverdueTest(unittest.TestCase):
+    """Blockierte Quellen, die laenger als 7 Tage faellig sind (Steuerung 01.12.2026: abrufbarer Rueckstand)."""
+
+    def test_counts_only_blocked_sources_overdue_for_more_than_seven_days(self):
+        from company_intelligence.source_registry_audit import blocked_overdue_over_seven_days as f
+        stamp = '2026-12-01T04:00:00Z'
+        blocked = 'ROBOTS_UNAVAILABLE:HTTP_403'
+        self.assertEqual(1, f({'lastError': blocked, 'failureCount': 5, 'nextCheck': '2026-11-20T00:00:00Z'}, stamp))
+        self.assertEqual(0, f({'lastError': blocked, 'failureCount': 5, 'nextCheck': '2026-11-28T00:00:00Z'}, stamp), 'nur 3 Tage faellig')
+        self.assertEqual(0, f({'lastError': blocked, 'failureCount': 5, 'nextCheck': '2026-12-05T00:00:00Z'}, stamp), 'ruht noch')
+        self.assertEqual(0, f({'lastError': 'HTTP_503', 'failureCount': 5, 'nextCheck': '2026-11-01T00:00:00Z'}, stamp), 'nicht blockiert')
+        self.assertEqual(0, f({'lastError': blocked, 'failureCount': 0, 'nextCheck': '2026-11-01T00:00:00Z'}, stamp), 'ohne Fehlschlag gilt lastSuccess+Intervall')
+        self.assertEqual(0, f({'lastError': blocked, 'failureCount': 2}, stamp), 'ohne nextCheck nicht zaehlen')
+        self.assertEqual(0, f({'lastError': blocked, 'failureCount': 2, 'nextCheck': 'kaputt'}, stamp))
+
+    def test_audit_report_carries_the_count(self):
+        text = (Path(__file__).resolve().parents[1] / 'source_registry_audit.py').read_text(encoding='utf-8')
+        self.assertIn("'overdueSevenDays':blocked_overdue7}", text)

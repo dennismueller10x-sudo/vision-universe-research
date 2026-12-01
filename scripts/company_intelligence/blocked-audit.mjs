@@ -34,6 +34,7 @@ export function buildBlocked(audit,now=new Date()){
  if(!b||!Number.isFinite(b.sources)||!Number.isFinite(b.activeApprovedSources)||!(b.activeApprovedSources>0))return null;
  const out={schema:1,asOf:now.toISOString(),sources:b.sources,activeApprovedSources:b.activeApprovedSources,
   share:Math.round(b.sources/b.activeApprovedSources*10000)/10000,basis:b.basis||'ROBOTS_TXT_HTTP_403_OR_401'};
+ if(Number.isFinite(b.overdueSevenDays)&&b.overdueSevenDays>=0&&b.overdueSevenDays<=b.sources)out.overdueSevenDays=b.overdueSevenDays;
  const cov=pickCoverage(audit.issuerCoverage);if(cov)out.issuerCoverage=cov;
  return out;
 }
