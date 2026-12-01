@@ -148,3 +148,30 @@ test("LC9 · Paritaet: der Vermerk in der Reihe belegt den Schnitt auch fuer Tit
   assert.match(src, /r\.daily\.seriesCutAt && h\.asOf <= r\.daily\.seriesCutAt\) \{ parityRevised\+\+; parityRevisedBySeriesMark\+\+; continue; \}/);
   assert.match(src, /excludedBySeriesMark: parityRevisedBySeriesMark/);
 });
+
+test("LC10 · Paritaet: ein je berichteter Schnitt bleibt bekannt, auch wenn der Titel das Produktuniversum verlaesst", async () => {
+  const { rememberedRevisions, cutRows } = await import("../../scripts/quant/build-setup-backtest.mjs");
+  const { readFileSync, readdirSync } = await import("node:fs");
+  const cfg = new URL("../../quant/config/", import.meta.url);
+  const files = readdirSync(cfg).filter((f) => /^listing-cut-evidence-.*\.json$/.test(f));
+  assert.ok(files.length >= 1, "eingefrorener Beleg fehlt");
+  for (const f of files) {
+    const e = JSON.parse(readFileSync(new URL(f, cfg), "utf8"));
+    assert.equal(e.frozen, true);
+    assert.match(e.source.sha256, /^[0-9a-f]{64}$/); assert.ok(e.source.commit && e.source.generatedAt && e.source.file);
+    const rows = cutRows(e);
+    assert.equal(rows.length, e.rows.length); assert.ok(rows.length > 0);
+    for (const [id, at] of rows) { assert.match(id, /^ref_/); assert.match(at, /^\d{4}-\d{2}-\d{2}$/); assert.ok(at <= e.source.generatedAt.slice(0, 10), id + ": Schnitt nach dem Bericht"); }
+  }
+  /* Gedaechtnis: fruehester Tag gewinnt, kaputte Zeilen zaehlen nicht, nichts geht verloren. */
+  const a = "ref_A", b = "ref_B", early = new Date(Date.UTC(2026, 9, 3)).toISOString().slice(0, 10), late = new Date(Date.UTC(2026, 10, 30)).toISOString().slice(0, 10);
+  const m = rememberedRevisions([[[a, late], [b, late]], [[a, early]], [[null, early], [b, "kein Datum"], ["ref_C"]], null]);
+  assert.deepEqual([...m.entries()].sort(), [[a, early], [b, late]]);
+  assert.equal(rememberedRevisions(null).size, 0);
+  assert.deepEqual(cutRows({ columns: ["ticker"], rows: [["X"]] }), [], "ohne Spalten kein Beleg");
+  /* Die Nachrechnung schreibt ihr Gedaechtnis in den Stand und liest es beim naechsten Lauf wieder. */
+  const src = readFileSync(new URL("../../scripts/quant/build-setup-backtest.mjs", import.meta.url), "utf8");
+  assert.match(src, /remembered\.has\(r\.securityId\) && h\.asOf <= remembered\.get\(r\.securityId\)\) \{ parityRevised\+\+; parityRevisedByMemory\+\+; continue; \}/);
+  assert.match(src, /revisedSeries: \[\.\.\.remembered\.entries\(\)\]/);
+  assert.match(src, /\.parity \|\| \{\}\)\.revisedSeries \|\| \[\]/);
+});
