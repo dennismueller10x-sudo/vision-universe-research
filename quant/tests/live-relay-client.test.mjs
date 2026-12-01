@@ -56,3 +56,9 @@ test('the Quant chart moves only on the TRADE-only relay client, never on the Di
  const stock=readFileSync(new URL('../app/page-stock.js',import.meta.url),'utf8');
  assert.match(stock,/realtime: function \(\) \{ return api\.getRealtimeCapability\(ticker\); \}/);
 });
+test('IEX frame without type field (UNSPECIFIED/iexNoTypeField, production worker since 2026-11-30) counts; an explicit QUOTE never does',()=>{
+ const ohneTyp=message({semantics:[{priceType:'UNSPECIFIED',messageForm:'iexNoTypeField',candlePriceType:'REALTIME_REFERENCE'}]});
+ assert.deepEqual(Client.decode(ohneTyp,'TSLA',now),[{ticker:'TSLA',price:240,timestamp:now-1000,receivedAt:now,priceType:'TRADE',source:'VISION_UNIVERSE_RELAY'}]);
+ const quote=message({semantics:[{priceType:'QUOTE',messageForm:'iexNoTypeField',candlePriceType:'REALTIME_REFERENCE'}]});
+ assert.deepEqual(Client.decode(quote,'TSLA',now),[]);
+});

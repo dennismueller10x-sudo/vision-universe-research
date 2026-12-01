@@ -596,11 +596,12 @@
     return true;
   }
 
-  /* Mit Semantik (Schema 1.1.0) zaehlt nur ein TRADE wie in quant/api/live-relay-client.js#decode; ohne Semantik (aelterer Worker) wie bisher. */
+  /* Mit Semantik (Schema 1.1.0) zaehlt nur ein TRADE wie in quant/api/live-relay-client.js#decode; ebenso ein IEX-Rahmen ohne Typfeld (UNSPECIFIED/iexNoTypeField, so sendet der Worker seit 30.11.); ein QUOTE nie; ohne Semantik (aelterer Worker) wie bisher. */
   function zeileZaehlt(n, i) {
     if (!Array.isArray(n.semantics)) return true;
     var sem = n.semantics[i];
-    return n.schemaVersion === "vu-live-update-1.1.0" && !!sem && sem.priceType === "TRADE" && sem.messageForm === "iexTyped";
+    return n.schemaVersion === "vu-live-update-1.1.0" && !!sem &&
+      ((sem.priceType === "TRADE" && sem.messageForm === "iexTyped") || (sem.priceType === "UNSPECIFIED" && sem.messageForm === "iexNoTypeField"));
   }
 
   function stromNachricht(n) {
