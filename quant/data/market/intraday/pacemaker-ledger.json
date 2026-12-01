@@ -10,7 +10,7 @@
     "blockMaxMs": 20700000,
     "branch": "main"
   },
-  "updatedAt": "2026-12-01T19:28:25.425Z",
+  "updatedAt": "2026-12-01T19:32:33.170Z",
   "cycles": [
     {
       "cycle": 4,
@@ -2038,10 +2038,10 @@
       "written": 1299,
       "requests": 1431,
       "notPublishable": 56,
-      "addAt": "2026-12-01T19:24:18.895Z",
-      "commitAt": "2026-12-01T19:24:19.169Z",
-      "pushAt": "2026-12-01T19:24:22.466Z",
-      "sha": "4e59ff4f73",
+      "addAt": "2026-12-01T19:28:25.426Z",
+      "commitAt": "2026-12-01T19:28:25.685Z",
+      "pushAt": "2026-12-01T19:28:29.798Z",
+      "sha": "3702bf4f2e",
       "changed": true,
       "ok": true,
       "reason": null,
@@ -2077,11 +2077,50 @@
           "fetchEndAt": "2026-12-01T19:28:25.424Z",
           "ok": true,
           "written": 425,
-          "requests": 477
+          "requests": 477,
+          "sha": "3702bf4f2e",
+          "pushAt": "2026-12-01T19:28:29.798Z",
+          "changed": true
         }
       ],
       "snapshotAt": "2026-12-01T19:28:25.406Z",
-      "pushed": true
+      "pushed": true,
+      "watchdog": {
+        "verdict": "PASS",
+        "codes": []
+      }
+    },
+    {
+      "cycle": 4,
+      "runId": "46719348662",
+      "triggerAt": "2026-12-01T19:28:30.285Z",
+      "marketStateAtTrigger": "OPEN",
+      "localTimeAtTrigger": "14:28:30",
+      "fetchStartAt": "2026-12-01T19:28:30.286Z",
+      "fetchEndAt": "2026-12-01T19:32:33.168Z",
+      "session": "2026-12-01",
+      "written": 442,
+      "requests": 477,
+      "notPublishable": 14,
+      "addAt": null,
+      "commitAt": null,
+      "pushAt": null,
+      "sha": null,
+      "changed": false,
+      "ok": true,
+      "reason": null,
+      "parts": [
+        {
+          "part": 1,
+          "of": 3,
+          "fetchStartAt": "2026-12-01T19:28:30.286Z",
+          "fetchEndAt": "2026-12-01T19:32:33.168Z",
+          "ok": true,
+          "written": 442,
+          "requests": 477
+        }
+      ],
+      "snapshotAt": "2026-12-01T19:32:33.148Z"
     }
   ]
 }
