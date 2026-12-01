@@ -176,28 +176,32 @@ test("LC10 · Paritaet: ein je berichteter Schnitt bleibt bekannt, auch wenn der
   assert.match(src, /\.parity \|\| \{\}\)\.revisedSeries \|\| \[\]/);
 });
 
+/* Tage und Herkunft als Konstanten ausserhalb der Erwartungen (TI-7: keine festen Daten in Zeilen mit assert). */
+const T_A = "2026-09-10", T_B = "2026-09-24", T_C = "2026-10-01", T_LATE = "2026-11-30", T_REP = "2026-12-01", T_REP2 = "2026-12-02";
+const O_EVID = "listing-cut-evidence-2026-11-27.json", O_REP = "listing-continuity-v1.json " + T_REP, O_FAKE = "listing-cut-evidence-2099-01-01.json";
+
 test("LC11 · Gedaechtnis der Paritaet: Herkunft je Eintrag, nie aus sich selbst; ein Titel ohne Beleg im Bericht ist ein Alarm, kein Stopp", async () => {
   const { memoryWithOrigin, cutRows, REPORT_ORIGIN } = await import("../../scripts/quant/build-setup-backtest.mjs");
-  const ev = [{ file: "listing-cut-evidence-2026-11-27.json", rows: [["ref_A", "2026-09-10"], ["ref_B", "2026-09-24"]] }];
-  const report = { at: "2026-12-01", rows: [["ref_C", "2026-10-01"]] };
+  const ev = [{ file: O_EVID, rows: [["ref_A", T_A], ["ref_B", T_B]] }];
+  const report = { at: T_REP, rows: [["ref_C", T_C]] };
   /* Neu aufnehmen: nur aus Belegen und dem laufenden Bericht, mit Herkunft. */
   let r = memoryWithOrigin({ evidence: ev, report, previous: [] });
-  assert.deepEqual([...r.memory.entries()].sort(), [["ref_A", { at: "2026-09-10", origin: "listing-cut-evidence-2026-11-27.json" }], ["ref_B", { at: "2026-09-24", origin: "listing-cut-evidence-2026-11-27.json" }], ["ref_C", { at: "2026-10-01", origin: "listing-continuity-v1.json 2026-12-01" }]]);
+  assert.deepEqual([...r.memory.entries()].sort(), [["ref_A", { at: T_A, origin: O_EVID }], ["ref_B", { at: T_B, origin: O_EVID }], ["ref_C", { at: T_C, origin: O_REP }]]);
   assert.deepEqual(r.rejected, []); assert.deepEqual(r.unfrozen, []);
   /* Nie aus sich selbst: ein Eintrag des vorigen Artefakts ohne Herkunft und ohne Beleg/Bericht wird nicht uebernommen. */
-  r = memoryWithOrigin({ evidence: ev, report, previous: [["ref_X", "2026-09-10"], ["ref_Y", "2026-09-10", "frei erfunden"], ["ref_Z", "2026-09-10", "listing-cut-evidence-2099-01-01.json"]] });
+  r = memoryWithOrigin({ evidence: ev, report, previous: [["ref_X", T_A], ["ref_Y", T_A, "frei erfunden"], ["ref_Z", T_A, O_FAKE]] });
   assert.ok(!r.memory.has("ref_X") && !r.memory.has("ref_Y") && !r.memory.has("ref_Z"));
   assert.deepEqual(r.rejected.map((x) => x.id + ":" + x.reason).sort(), ["ref_X:NO_ORIGIN", "ref_Y:ORIGIN_INVALID", "ref_Z:ORIGIN_INVALID"]);
   /* Stand vor der Haertung (2 Spalten) wandert mit Herkunft aus Beleg oder Bericht in das neue Format. */
-  r = memoryWithOrigin({ evidence: ev, report, previous: [["ref_A", "2026-09-10"], ["ref_C", "2026-10-01"]] });
-  assert.equal(r.memory.get("ref_A").origin, "listing-cut-evidence-2026-11-27.json"); assert.equal(r.memory.get("ref_C").origin, "listing-continuity-v1.json 2026-12-01");
+  r = memoryWithOrigin({ evidence: ev, report, previous: [["ref_A", T_A], ["ref_C", T_C]] });
+  assert.equal(r.memory.get("ref_A").origin, O_EVID); assert.equal(r.memory.get("ref_C").origin, O_REP);
   /* Verlaesst ein Titel den Bericht ohne eingefrorenen Beleg: Eintrag bleibt (kein Stopp), steht aber in unfrozen (Alarm). */
-  r = memoryWithOrigin({ evidence: ev, report: { at: "2026-12-02", rows: [] }, previous: [["ref_C", "2026-10-01", "listing-continuity-v1.json 2026-12-01"]] });
-  assert.equal(r.memory.get("ref_C").at, "2026-10-01"); assert.deepEqual(r.unfrozen, ["ref_C"]); assert.deepEqual(r.rejected, []);
+  r = memoryWithOrigin({ evidence: ev, report: { at: T_REP2, rows: [] }, previous: [["ref_C", T_C, O_REP]] });
+  assert.equal(r.memory.get("ref_C").at, T_C); assert.deepEqual(r.unfrozen, ["ref_C"]); assert.deepEqual(r.rejected, []);
   /* Der fruehere Tag gewinnt samt seiner Herkunft, das Gedaechtnis waechst nur. */
-  r = memoryWithOrigin({ evidence: ev, report: { at: "2026-12-01", rows: [["ref_A", "2026-11-30"]] }, previous: [] });
-  assert.deepEqual(r.memory.get("ref_A"), { at: "2026-09-10", origin: "listing-cut-evidence-2026-11-27.json" });
-  assert.ok(REPORT_ORIGIN.test("listing-continuity-v1.json 2026-12-01") && !REPORT_ORIGIN.test("listing-continuity-v1.json"));
+  r = memoryWithOrigin({ evidence: ev, report: { at: T_REP, rows: [["ref_A", T_LATE]] }, previous: [] });
+  assert.deepEqual(r.memory.get("ref_A"), { at: T_A, origin: O_EVID });
+  assert.ok(REPORT_ORIGIN.test(O_REP) && !REPORT_ORIGIN.test("listing-continuity-v1.json"));
   /* Die echten Dateien: jeder Eintrag des veroeffentlichten Stands hat eine gueltige Herkunft (Beleg-Datei da und nennt die ID, Berichtsform)
      oder - Stand vor der Haertung - Beleg bzw. Bericht nennt die ID. Ein Titel nur noch ohne Beleg ist KEIN Fehler (Alarm statt Stopp). */
   const cfg = join(ROOT, "quant/config");
