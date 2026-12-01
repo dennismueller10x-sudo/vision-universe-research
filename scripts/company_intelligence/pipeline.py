@@ -1,4 +1,5 @@
 """One-company failure isolation, bounded source scheduling, resumable operations."""
+import atexit
 import json
 import logging
 import re
@@ -31,6 +32,44 @@ def advance(now, hours):
 
 def read_optional(path):
     return json.loads(path.read_text()) if path.is_file() else None
+
+
+# Messung je Spur und Ausgang (Steuerung 01.12.2026, nur Zaehler, keine Verhaltensaenderung): Warum belegen robots-blockierte Quellen Pruefplaetze,
+# obwohl sie nach drei Fehlschlaegen eine Woche ruhen (#2481)? SOURCE_DIAG nennt je Quellenart die Ausgaenge: ok, blockiert (robots 403/401) nach
+# Zahl der Fehlschlaege in Folge (1, 2, ab 3 = Wochenruhe), tot (404/410), robots_disallowed, sonstige Fehler. Eine Zeile am Prozessende, nur Zahlen.
+SOURCE_DIAG = {}
+_SOURCE_DIAG_REGISTERED = []
+
+
+def source_diag_class(error_text, failure_count):
+    """Ausgangsklasse eines fehlgeschlagenen Abrufs; failure_count = Fehlschlaege in Folge einschliesslich dieses."""
+    text = str(error_text)
+    if blocked_by_operator(text):
+        return 'blocked_1' if failure_count <= 1 else 'blocked_2' if failure_count == 2 else 'blocked_3plus'
+    if 'ROBOTS_DISALLOWED' in text:
+        return 'robots_disallowed'
+    if 'HTTP_404' in text or 'HTTP_410' in text:
+        return 'dead'
+    return 'other_failure'
+
+
+def source_diag_record(source_type, outcome):
+    try:
+        key = (re.sub(r'[^A-Z0-9_]', '', str(source_type).upper())[:24] or 'UNKNOWN', outcome)
+        SOURCE_DIAG[key] = SOURCE_DIAG.get(key, 0) + 1
+        if not _SOURCE_DIAG_REGISTERED:
+            _SOURCE_DIAG_REGISTERED.append(True)
+            atexit.register(lambda: print(source_diag_line(SOURCE_DIAG), flush=True))
+    except Exception:
+        pass  # Messung darf nie einen Abruf brechen
+
+
+def source_diag_line(counts):
+    """Eine Zeile, nur Quellenart und Zaehler: SOURCE_DIAG IR_FEED:ok=3,blocked_3plus=1 IR_MATERIALS:ok=2"""
+    lanes = {}
+    for (lane, outcome), n in sorted(counts.items()):
+        lanes.setdefault(lane, []).append('%s=%d' % (outcome, n))
+    return 'SOURCE_DIAG ' + ' '.join('%s:%s' % (lane, ','.join(parts)) for lane, parts in sorted(lanes.items())) if lanes else 'SOURCE_DIAG none'
 
 
 class Pipeline:
@@ -369,6 +408,7 @@ class Pipeline:
             if wordpress and not accepted:source['nextCheck']=advance(self.now,max(24,source.get('intervalHours',6)))
             self.store.source(source)
             log('SOURCE_SUCCESS', sourceId=sid, items=source['lastItemCount'])
+            source_diag_record(source.get('type'), 'ok')
         except BudgetExhausted:
             raise
         except Exception as exc:
@@ -388,6 +428,7 @@ class Pipeline:
             self.store.source(source)
             self.store.audit(self.now, sid, 'SOURCE_FAILURE', errorType=type(exc).__name__, reason=str(exc)[:250])
             self.run['sourceFailures'] += 1
+            source_diag_record(source.get('type'), source_diag_class(error_text, failure_count))
             log('SOURCE_FAILURE', sourceId=sid, reason=str(exc)[:250])
         finally:
             # Source polling also runs without SEC/company refresh. Reconcile
