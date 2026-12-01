@@ -92,6 +92,15 @@ export function rememberedRevisions(sources) {
   }
   return ids;
 }
+/** Gedaechtnis-Eintraege ohne Beleg: IDs, die weder ein eingefrorener Beleg noch der laufende Bericht nennt (Haertung 01.12.2026).
+    Das Gedaechtnis soll nur wachsen, was je ein Beleg oder Bericht genannt hat; eine falsch eingetragene Ausnahme faellt hier auf
+    und bleibt nicht fuer immer. Verlaesst ein Titel den Bericht, wird sein Schnitt vorher als eingefrorener Beleg
+    (quant/config/listing-cut-evidence-<datum>.json) gesichert. */
+export function unverifiedMemory(memory, evidenceRows, reportRows) {
+  const known = new Set();
+  for (const rows of [...(evidenceRows || []), reportRows || []]) for (const r of rows || []) if (r && typeof r[0] === "string") known.add(r[0]);
+  return (memory || []).map((m) => m && m[0]).filter((id) => typeof id === "string" && !known.has(id)).sort();
+}
 /** Zeilen [securityId, firstCutAt] eines Berichts oder eingefrorenen Belegs. */
 export function cutRows(block) {
   const cols = (block && block.columns) || [], i = cols.indexOf("securityId"), j = cols.indexOf("firstCutAt");

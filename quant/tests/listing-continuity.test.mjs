@@ -175,3 +175,19 @@ test("LC10 · Paritaet: ein je berichteter Schnitt bleibt bekannt, auch wenn der
   assert.match(src, /revisedSeries: \[\.\.\.remembered\.entries\(\)\]/);
   assert.match(src, /\.parity \|\| \{\}\)\.revisedSeries \|\| \[\]/);
 });
+
+test("LC11 · Gedaechtnis der Paritaet: parity.revisedSeries ist eine Teilmenge der eingefrorenen Belege und des laufenden Berichts", async () => {
+  const { unverifiedMemory, cutRows } = await import("../../scripts/quant/build-setup-backtest.mjs");
+  /* Gegenprobe mit eigener Eingabe: ein Eintrag ohne Beleg faellt auf, belegte nicht. */
+  const ev = [[["ref_A", "2026-09-10"], ["ref_B", "2026-09-24"]]], rep = [["ref_C", "2026-10-01"]];
+  assert.deepEqual(unverifiedMemory([["ref_A", "2026-09-10"], ["ref_C", "2026-10-01"], ["ref_X", "2026-09-10"]], ev, rep), ["ref_X"]);
+  assert.deepEqual(unverifiedMemory([["ref_A", "2026-09-10"]], ev, rep), []);
+  assert.deepEqual(unverifiedMemory(null, null, null), []);
+  /* Die echten Dateien: jeder Gedaechtnis-Eintrag des veroeffentlichten Stands hat einen Beleg oder steht im laufenden Bericht. */
+  const cfg = join(ROOT, "quant/config");
+  const evidence = readdirSync(cfg).filter((f) => /^listing-cut-evidence-.*\.json$/.test(f)).sort().map((f) => cutRows(JSON.parse(readFileSync(join(cfg, f), "utf8"))));
+  const lc = JSON.parse(readFileSync(join(ROOT, "quant/data/market/listing-continuity-v1.json"), "utf8"));
+  const setup = JSON.parse(readFileSync(join(ROOT, "quant/data/product/setup-backtest-v1.json"), "utf8"));
+  const lose = unverifiedMemory(setup.parity.revisedSeries, evidence, cutRows(lc.productUniverse));
+  assert.deepEqual(lose, [], "Gedaechtnis-Eintrag ohne Beleg: den Schnitt vor dem Austritt aus dem Bericht als quant/config/listing-cut-evidence-<datum>.json einfrieren (Kopie des Berichts mit Commit und Pruefsumme)");
+});
