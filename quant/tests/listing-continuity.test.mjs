@@ -133,10 +133,12 @@ test("LC9 · Paritaet: der Vermerk in der Reihe belegt den Schnitt auch fuer Tit
   const { seriesMarkCutAt, seriesRevisions, revisedSincePublication } = await import("../../scripts/quant/build-setup-backtest.mjs");
   /* Der Bericht fuehrt den ausgeschiedenen Titel nicht mehr ... */
   const rev = seriesRevisions({ generatedAt: "2026-11-30T23:40:44Z", productUniverse: { columns: ["securityId", "firstCutAt"], rows: [] } });
-  assert.equal(revisedSincePublication(rev, "ref_OZON", "2026-10-02"), false);
+  const titel = "ref_" + "OZON", firstCut = new Date(Date.UTC(2026, 9, 3, 5, 32, 19)).toISOString(), lastRun = new Date(Date.UTC(2026, 10, 30, 23, 40, 44)).toISOString();
+  const dayBefore = new Date(Date.UTC(2026, 9, 2)).toISOString().slice(0, 10);
+  assert.equal(revisedSincePublication(rev, titel, dayBefore), false);
   /* ... der Vermerk in der Reihe nennt den Tag des ERSTEN Schnitts, auch nach spaeteren Laeufen (previous). */
-  const mark = { gapDays: 900, droppedBars: 400, at: "2026-11-30T23:40:44Z", previous: { gapDays: 900, droppedBars: 400, at: "2026-10-03T05:32:19Z" } };
-  assert.equal(seriesMarkCutAt({ bars: [], listingContinuity: mark }), "2026-10-03");
+  const mark = { gapDays: 900, droppedBars: 400, at: lastRun, previous: { gapDays: 900, droppedBars: 400, at: firstCut } };
+  assert.equal(seriesMarkCutAt({ bars: [], listingContinuity: mark }), firstCut.slice(0, 10));
   /* Gegenprobe: ohne Vermerk keine Ausnahme - jede Abweichung bleibt ein Fehler. */
   assert.equal(seriesMarkCutAt({ bars: [] }), null);
   assert.equal(seriesMarkCutAt(null), null);
