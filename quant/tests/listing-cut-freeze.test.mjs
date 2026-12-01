@@ -89,3 +89,19 @@ test("LF4 · der Erzeuger friert nur ein: kein Abruf, keine Eignung, nur eine Sc
   assert.equal(r.status, 0, r.stderr);
   assert.ok(frozenIdsOf(ROOT).size > 0);
 });
+
+test("LF5 · Nachtrag der Titel vom 30.11.: --ref liest den Bericht vor dem Eignungslauf, alle Ausgeschiedenen sind schon belegt (OZON)", () => {
+  /* Stand vor dem Eignungslauf 30.11. 21:08 (abb9cacb50): der letzte Commit davor, der den Bericht aenderte. Nur mit voller Historie. */
+  const vor = spawnSync("git", ["rev-parse", "--verify", "-q", "abb9cacb50^{commit}"], { cwd: ROOT, encoding: "utf8" });
+  if (vor.status !== 0) return; // flacher Checkout ohne Historie: nichts zu pruefen
+  const bericht = execFileSync("git", ["log", "-1", "--format=%H", "abb9cacb50~1", "--", REPORT], { cwd: ROOT, encoding: "utf8" }).trim();
+  const r = freeze(ROOT, { today: HEUTE, ref: bericht });
+  assert.equal(r.count, 0, "alle Ausgeschiedenen (32, darunter OZON) stehen schon in listing-cut-evidence-2026-11-27.json: " + r.ids.join(","));
+  const ids = frozenIdsOf(ROOT);
+  assert.ok(ids.has("ref_OZON"), "OZON ist belegt");
+  /* Gegenprobe: ohne die Belege waeren es 32 */
+  const lc = JSON.parse(execFileSync("git", ["show", bericht + ":" + REPORT], { cwd: ROOT, encoding: "utf8", maxBuffer: 1e8 }));
+  const u = new Set(JSON.parse(readFileSync(join(ROOT, UNIVERSE), "utf8")).securities.map((s) => s.securityId));
+  const { rows } = departedRows(lc, u, new Set());
+  assert.ok(rows.length >= 32 && rows.some((x) => x[0] === "ref_OZON"), "ohne Beleg waeren es mindestens die 32 vom 30.11.");
+});
