@@ -2,7 +2,7 @@
  "schemaVersion": "vu-market-pulse-1.1.0",
  "methodVersion": "market-pulse-1.0.0",
  "configVersion": "vu-market-pulse-config-1.0.0",
- "generatedAt": "2026-12-01T03:23:22.339Z",
+ "generatedAt": "2026-12-01T06:23:15.437Z",
  "kind": "DESCRIPTIVE_MARKET_PULSE",
  "notes": {
   "quantMarketRegime": "FAIL_CLOSED - nicht verwendet, nicht imitiert",
@@ -84,7 +84,7 @@
      "dimension": "CROSS_ASSET",
      "state": "OBSERVED",
      "label": "Auffällige Bewegungen",
-     "text": "Der Ölpreis ist deutlich gefallen. Der Euro ist zum Dollar deutlich schwächer."
+     "text": "Gold ist deutlich gefallen. Der Ölpreis ist deutlich gefallen. Der Euro ist zum Dollar deutlich schwächer."
     }
    ]
   },
@@ -105,7 +105,7 @@
   "disclaimer": "Einordnung des Marktumfelds aus festen Regeln – keine Anlageberatung, keine Kauf- oder Verkaufsempfehlung, keine Prognose."
  },
  "evaluation": {
-  "generatedAt": "2026-12-01T03:23:22.340Z",
+  "generatedAt": "2026-12-01T06:23:15.437Z",
   "dataAsOf": "2026-11-30",
   "previousDataAsOf": "2026-11-27",
   "schedule": {
@@ -280,13 +280,13 @@
   },
   {
    "dimension": "CROSS_ASSET",
-   "title": "Kontext: Der Ölpreis ist deutlich gefallen",
+   "title": "Kontext: Gold ist deutlich gefallen",
    "state": "OBSERVED",
    "stateLabel": "Auffällige Bewegungen",
-   "why": "Energiepreise wirken auf Kosten von Unternehmen und Verbrauchern und werden mit Blick auf die Inflation beobachtet.",
+   "why": "Gold wird oft als defensiver Baustein beobachtet. Ob es in dieser Phase so wirkt, zeigt erst der Verlauf.",
    "watch": [],
    "symbols": [
-    "WTI"
+    "XAUUSD"
    ],
    "near": false,
    "anchor": "maerkte-crossasset"
@@ -430,13 +430,13 @@
    "previousDate": "2026-11-27"
   },
   "CROSS_ASSET": {
-   "value": 2,
+   "value": 3,
    "min": 0,
    "max": 6,
    "unit": "COUNT",
    "context": true,
    "marks": [],
-   "valueText": "2 von 6 Anlageklassen deutlich bewegt",
+   "valueText": "3 von 6 Anlageklassen deutlich bewegt",
    "zones": [
     {
      "from": 0,
@@ -660,7 +660,7 @@
    "id": "CROSS_ASSET",
    "state": "OBSERVED",
    "label": "Auffällige Bewegungen",
-   "summary": "Der Ölpreis ist deutlich gefallen. Der Euro ist zum Dollar deutlich schwächer.",
+   "summary": "Gold ist deutlich gefallen. Der Ölpreis ist deutlich gefallen. Der Euro ist zum Dollar deutlich schwächer.",
    "evidence": [
     {
      "key": "EQUITY",
@@ -685,10 +685,10 @@
     {
      "key": "GOLD",
      "label": "Gold",
-     "text": "−5,1 % · 0,9-fach typisch",
-     "change": -5.09,
-     "ratio": -0.94,
-     "notable": false,
+     "text": "−6,5 % · 1,2-fach typisch (deutlich)",
+     "change": -6.536,
+     "ratio": -1.21,
+     "notable": true,
      "asOf": "2026-11-30",
      "kind": "PERCENT"
     },
@@ -726,6 +726,13 @@
    "explanation": "Anlageklassen hängen oft zusammen, aber nicht immer gleich. Hier steht, was sich gleichzeitig bewegt hat – nicht, warum.",
    "methodology": "Veränderung über einen Monat (21 Beobachtungen) je Anlageklasse, verglichen mit der typischen Veränderung desselben Zeitraums in den letzten 10 Jahren (Standardabweichung). Deutlich ab 1,0-fach typisch. Beschrieben werden nur gleichzeitige deutliche Bewegungen – keine Ursache, keine Bewertung. Steigende Renditen, steigendes Gold oder Bitcoin gelten nicht automatisch als gut oder schlecht.",
    "observations": [
+    {
+     "id": "GOLD_DOWN",
+     "text": "Gold ist deutlich gefallen.",
+     "symbols": [
+      "XAUUSD"
+     ]
+    },
     {
      "id": "OIL_DOWN",
      "text": "Der Ölpreis ist deutlich gefallen.",
@@ -861,12 +868,12 @@
   "XAUUSD": {
    "kind": "PRICE",
    "asOf": "2026-11-30",
-   "last": 3675.88,
+   "last": 3619.88,
    "observations": 1531,
    "changes": {
-    "1M": -5.09,
-    "3M": -17.44,
-    "1Y": -12.93
+    "1M": -6.54,
+    "3M": -18.7,
+    "1Y": -14.26
    },
    "high52w": {
     "date": "2026-01-28",
@@ -876,12 +883,12 @@
     "date": "2026-11-20",
     "value": 3526.34
    },
-   "rangePosition": 7.5,
-   "dist50": -7.09,
-   "dist200": -13.78,
+   "rangePosition": 4.7,
+   "dist50": -8.48,
+   "dist200": -15.09,
    "trend": "NEGATIVE",
-   "drawdown52w": -33.32,
-   "vol20": 27.84,
+   "drawdown52w": -34.34,
+   "vol20": 28.36,
    "volContext": {
     "median": 13.9,
     "p25": 10.7,
@@ -895,19 +902,19 @@
      "dimension": "CROSS_ASSET",
      "state": "OBSERVED",
      "stateLabel": "Auffällige Bewegungen",
-     "text": "Teil des Cross-Asset-Kontexts. Über einen Monat: −5,1 % – das 0,9-Fache einer typischen Monatsbewegung, also im üblichen Rahmen."
+     "text": "Teil des Cross-Asset-Kontexts. Über einen Monat: −6,5 % – das 1,2-Fache einer typischen Monatsbewegung, also deutlich."
     }
    ]
   },
   "XAGUSD": {
    "kind": "PRICE",
    "asOf": "2026-11-30",
-   "last": 44.437,
+   "last": 42.945,
    "observations": 1531,
    "changes": {
-    "1M": -9.44,
-    "3M": -33.28,
-    "1Y": -22.06
+    "1M": -12.48,
+    "3M": -35.52,
+    "1Y": -24.68
    },
    "high52w": {
     "date": "2026-01-28",
@@ -917,12 +924,12 @@
     "date": "2026-11-24",
     "value": 40.9295
    },
-   "rangePosition": 4.6,
-   "dist50": -14.41,
-   "dist200": -30.14,
+   "rangePosition": 2.6,
+   "dist50": -17.24,
+   "dist200": -32.48,
    "trend": "NEGATIVE",
-   "drawdown52w": -62.27,
-   "vol20": 49.8,
+   "drawdown52w": -63.54,
+   "vol20": 50.39,
    "volContext": {
     "median": 25.9,
     "p25": 20.6,
@@ -936,12 +943,12 @@
   "XPTUSD": {
    "kind": "PRICE",
    "asOf": "2026-11-30",
-   "last": 1357.06,
+   "last": 1311.46,
    "observations": 1524,
    "changes": {
-    "1M": -5.46,
-    "3M": -24.5,
-    "1Y": -19.16
+    "1M": -8.64,
+    "3M": -27.04,
+    "1Y": -21.88
    },
    "high52w": {
     "date": "2026-01-23",
@@ -951,12 +958,12 @@
     "date": "2026-11-24",
     "value": 1273.9
    },
-   "rangePosition": 5.5,
-   "dist50": -10.57,
-   "dist200": -21.82,
+   "rangePosition": 2.5,
+   "dist50": -13.52,
+   "dist200": -24.44,
    "trend": "NEGATIVE",
-   "drawdown52w": -51.25,
-   "vol20": 35.17,
+   "drawdown52w": -52.89,
+   "vol20": 36.35,
    "volContext": {
     "median": 24.4,
     "p25": 20.3,
@@ -970,12 +977,12 @@
   "XPDUSD": {
    "kind": "PRICE",
    "asOf": "2026-11-30",
-   "last": 907.335,
+   "last": 890.23,
    "observations": 1513,
    "changes": {
-    "1M": -8.49,
-    "3M": -33.71,
-    "1Y": -38.45
+    "1M": -10.21,
+    "3M": -34.96,
+    "1Y": -39.61
    },
    "high52w": {
     "date": "2026-01-28",
@@ -985,12 +992,12 @@
     "date": "2026-11-24",
     "value": 857.84
    },
-   "rangePosition": 4.1,
-   "dist50": -13.94,
-   "dist200": -29.31,
+   "rangePosition": 2.7,
+   "dist50": -15.54,
+   "dist200": -30.64,
    "trend": "NEGATIVE",
-   "drawdown52w": -55.83,
-   "vol20": 45.23,
+   "drawdown52w": -56.66,
+   "vol20": 44.86,
    "volContext": {
     "median": 33.2,
     "p25": 27.6,
