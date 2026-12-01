@@ -18,6 +18,7 @@
      smoke --repo=<dir> --site=<dir> [--list=<datei>]             Pruefsumme, Schema, JSON, ein Seitenaufruf
    ========================================================================= */
 import {refreshHeroPreview} from './discover-hero-preview.mjs';
+import {externalized} from '../vu2/data-origin.mjs';
 import {execFileSync, spawn} from 'node:child_process';
 import {createHash} from 'node:crypto';
 import {existsSync, readFileSync} from 'node:fs';
@@ -70,6 +71,9 @@ export function isDatenzweig(path) {
 }
 export function isFastData(path) {
   if (!FAST_DIRS.some((d) => path.startsWith(d))) return false;
+  // Baeume, die der Objektspeicher ausliefert (core/registry/data-origin.json, nur bei eingeschaltetem Schalter): der Schnellweg legt
+  // Dateien nur ueber das Pages-Paket und laedt nichts hoch, also erzwingt eine Aenderung dort den Voll-Release.
+  if (externalized(path)) return false;
   if (FAST_EXCLUDE.some((d) => path.startsWith(d))) return false;
   return !isDatenzweig(path);
 }

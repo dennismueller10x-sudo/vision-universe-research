@@ -4,7 +4,9 @@
 //   node scripts/account/dev-server.mjs --port=8790 &      (lokale Simulation, braucht PG_TEST_URL)
 //   node scripts/account/quant-watch-coupling-qa.mjs --url=http://localhost:8790 [--engine=webkit]
 //
-// Quant-Dateien bleiben byte-gesperrt; die Kopplung legt sich zur Laufzeit um QX.watch.
+// Die Kopplung legt sich zur Laufzeit um QX.watch. Seit 30.11.2026 ist QX.watch die gemeinsame Liste aller Welten
+// (vu-discover-watchlist-v1); der Bestand des frueheren Quant-Schluessels wird beim ersten Laden uebernommen - hier mitgeprueft:
+// vorbelegt wird der ALTE Schluessel, gelesen die gemeinsame Liste.
 // Abgemeldet: der Knopf arbeitet rein lokal, vorhandene Eintraege bleiben. Angemeldet: ein Klick schreibt lokal und Konto,
 // ein nur lokaler Eintrag wird nicht von selbst hochgeladen, nach dem Abmelden zeigt der Knopf wieder nur den lokalen Stand.
 import {createRequire} from 'node:module';
@@ -16,10 +18,10 @@ const pw = createRequire(import.meta.url)(process.env.PLAYWRIGHT_PATH || 'playwr
 const browser = await pw[engine].launch();
 const problems = [];
 const check = (ok, what) => { if (!ok) problems.push(what); console.log(`${ok ? 'ok  ' : 'FEHL'} ${what}`); };
-const KEY = 'vu.quant.watchlist.v1';
+const KEY = 'vu-discover-watchlist-v1', OLD_KEY = 'vu.quant.watchlist.v1';
 
 const context = await browser.newContext({viewport: {width: 1280, height: 900}});
-await context.addInitScript(k => { try { if (!sessionStorage.getItem('qa-seeded')) { localStorage.setItem(k, '["AAPL"]'); sessionStorage.setItem('qa-seeded', '1'); } } catch (e) {} }, KEY);
+await context.addInitScript(k => { try { if (!sessionStorage.getItem('qa-seeded')) { localStorage.setItem(k, '["AAPL"]'); sessionStorage.setItem('qa-seeded', '1'); } } catch (e) {} }, OLD_KEY);
 const page = await context.newPage();
 const errors = [];
 page.on('pageerror', e => errors.push(String(e)));
@@ -42,7 +44,8 @@ async function stock(t) {
 let btn = await stock('NVDA');
 check(await btn.getAttribute('aria-pressed') === 'false', 'abgemeldet: NVDA nicht beobachtet');
 await btn.click();
-check(JSON.stringify(await local()) === '["NVDA","AAPL"]', 'abgemeldet: lokal gespeichert, AAPL bleibt');
+check(await page.evaluate(k => localStorage.getItem(k), OLD_KEY) === null, 'alter Quant-Speicher uebernommen und geraeumt');
+check(JSON.stringify(await local()) === '["NVDA","AAPL"]', 'abgemeldet: lokal gespeichert, AAPL (aus dem alten Quant-Speicher) bleibt');
 await btn.click();
 check(JSON.stringify(await local()) === '["AAPL"]', 'abgemeldet: lokal entfernt, AAPL bleibt');
 

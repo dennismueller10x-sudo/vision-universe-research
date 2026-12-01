@@ -151,3 +151,20 @@ test("EG-11 · Dauerregel: genannte Zugaenge bis autoMembersAdded zaehlen nicht,
   const r5 = evaluate({ prev: doc(base), next: doc(next.slice(1)), prevUniverse: uni(900), nextUniverse: uni(904), limits: LIMITS, autoAdded: { added: neu } });
   assert.match(r5.failures.join(), /universeMembersChanged 1 > 0/);
 });
+
+test("EG-NE · Rueckfall belegter Nicht-Aktie (Fall ATLCL, 30.11.2026): EXCLUDED:CONFIRMED_NON_EQUITY -> ELIGIBLE haelt an, mit Freigabe nicht", () => {
+  const row = (id, s, r) => ({ securityId: id, product_eligibility: s, product_eligibility_reason: r });
+  const d = (rows) => ({ counts: { universeMembers: rows.length }, decisions: rows });
+  const rest = base.map(([id, s]) => row(id, s, s === "ELIGIBLE" ? "US_COMMON_EQUITY_ON_PRIMARY_VENUE" : "UNCONFIRMED:LISTING_INACTIVE"));
+  const prev = d([...rest, row("ref_ATLCL", "EXCLUDED", "CONFIRMED_NON_EQUITY:DEBT"), row("ref_ETFX", "EXCLUDED", "CONFIRMED_NON_EQUITY:ETF")]);
+  const next = d([...rest, row("ref_ATLCL", "ELIGIBLE", "US_COMMON_EQUITY_ON_PRIMARY_VENUE"), row("ref_ETFX", "EXCLUDED", "CONFIRMED_NON_EQUITY:ETF")]);
+  const r = evaluate({ prev, next, prevUniverse: uni(900), nextUniverse: uni(901), limits: LIMITS });
+  assert.equal(r.decision, "BLOCKED", "ein einzelner Rueckfall liegt unter allen Grenzen und muss trotzdem anhalten");
+  assert.match(r.failures.join(), /Rueckfall belegter Nicht-Aktie.*ref_ATLCL \(CONFIRMED_NON_EQUITY:DEBT\)/);
+  /* ein anderer Wiederaufnahme-Grund (z. B. Notierung wieder aktiv) bleibt ohne Freigabe moeglich */
+  const prev2 = d([...rest, row("ref_X", "EXCLUDED", "UNCONFIRMED:LISTING_INACTIVE")]), next2 = d([...rest, row("ref_X", "ELIGIBLE", "US_COMMON_EQUITY_ON_PRIMARY_VENUE")]);
+  assert.equal(evaluate({ prev: prev2, next: next2, prevUniverse: uni(900), nextUniverse: uni(901), limits: LIMITS }).decision, "COMMIT");
+  /* mit Freigabeliste fuer genau diesen Wechsel: COMMIT */
+  const approval = { id: "t", prevSha256: "x", productUniverseAfter: 901, changes: [{ securityId: "ref_ATLCL", from: "EXCLUDED", to: "ELIGIBLE" }] };
+  assert.equal(evaluate({ prev, next, prevUniverse: uni(900), nextUniverse: uni(901), limits: LIMITS, approval, prevSha256: "x" }).decision, "COMMIT");
+});
