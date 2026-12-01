@@ -170,3 +170,23 @@ test("UF-8 · die Umfangsfolge legt Quellen ausgeschiedener Emittenten still, im
   assert.doesNotMatch(code, /urllib|requests|\.unlink\(|\.pop\(|\bdel \w/, "keine Abrufe, kein Loeschen");
   assert.equal([...code.matchAll(/write_text/g)].length, 1, "genau ein Schreibzugriff");
 });
+
+test("UF-9 · die Umfangsfolge friert den Beleg gekuerzter Titel ein, vor dem Commit und nach dem Rebase erneut (Steuerung 01.12.2026)", () => {
+  assert.ok(FOLLOW);
+  const lauf = FOLLOW.body.split("run: |")[1] || "";
+  const aufruf = "node scripts/market/freeze-listing-cut-evidence.mjs --write";
+  const alle = [...lauf.matchAll(new RegExp(aufruf.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "g"))].map((m) => m.index);
+  assert.equal(alle.length, 2, "einmal vor dem Commit, einmal nach dem Rebase");
+  assert.ok(alle[0] > lauf.indexOf("scripts/universe/verify-company-master.mjs"), "nach dem Company Master");
+  assert.ok(alle[0] < lauf.indexOf("scripts/market/backup-series.mjs"), "vor dem Loeschen der Reihen, bevor der naechste Marktlauf den Bericht neu schreibt");
+  assert.ok(alle[0] < lauf.indexOf("git commit -q -m"), "vor dem Commit der Umfangsfolge");
+  assert.ok(alle[1] > lauf.indexOf("git pull -q --rebase origin \"${GITHUB_REF_NAME}\"\n            node scripts/discover/build-discover-data.mjs"), "nach dem Rebase erneut");
+  assert.ok(alle[1] < lauf.indexOf("git commit -q --amend --no-edit"), "vor dem Amend");
+  // nur neue Belegdateien werden aufgenommen; bestehende (eingefrorene) bleiben unangetastet
+  assert.equal([...lauf.matchAll(/git ls-files --others --exclude-standard -- 'quant\/config\/listing-cut-evidence-\*\.json'/g)].length, 2);
+  // der Beleg ist unveraenderlich: kein "Lauf gewinnt", kein Neubau nach dem Rebase (BAs PUSH_REGENERATE bleibt unveraendert)
+  assert.ok(!ownedPaths(FOLLOW.body).some((p) => p.startsWith("quant/config")), "quant/config gehoert nicht zu PUSH_OWNED_PATHS");
+  assert.match(FOLLOW.body, /PUSH_REGENERATE: "python3 scripts\/company_intelligence\/retire_exited_sources\.py --apply"/);
+  // der Erzeuger entscheidet nichts ueber die Eignung: der Folge-Schritt ruft ihn, er liest nicht den neu gerechneten Stand
+  assert.doesNotMatch(lauf.slice(alle[0], alle[0] + 200), /RUNNER_TEMP\/elig/);
+});

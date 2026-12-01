@@ -285,6 +285,12 @@ jobs:
           # retire_exited_sources.py): active/verified false plus retiredReason, nichts loeschen. Im selben Lauf, damit main nie im
           # Halbstand steht (test_coverage_cost war nach den Eignungslaeufen #2351, #2480, #2549 rot).
           python3 scripts/company_intelligence/retire_exited_sources.py --apply
+          # Belege gekuerzter Titel, die das Produktuniversum verlassen (Steuerung 01.12.2026, Quant): der Bericht des Listing-Schutzes
+          # fuehrt nur das Produktuniversum, die Nachrechnung der Setup-Staende braucht den Tag des ersten Schnitts weiter (OZON, Test 287).
+          # Der Erzeuger friert NUR ein (keine Eignung, keine Zahl, kein Abruf), aus dem committeten Bericht, mit Commit und Pruefsumme,
+          # bevor der naechste Marktlauf den Bericht neu schreibt. Der Beleg ist unveraenderlich und braucht deshalb keinen Neubau nach
+          # einem Rebase (kein PUSH_REGENERATE); nach dem Rebase laeuft er unten idempotent erneut.
+          node scripts/market/freeze-listing-cut-evidence.mjs --write
           # SEC-Abdeckung zum neuen Universum (18.11.2026): Aggregate und Abgleich aus den committeten Emittenten-Scherben,
           # ohne Abruf und ohne Faktenspeicher. Sonst sind sie bis zum naechsten SEC-Tageslauf vom alten Universum (test_daily rot).
           python3 scripts/quant/cli.py universe-follow
@@ -317,6 +323,8 @@ jobs:
           for pfad in $PUSH_OWNED_PATHS $PUSH_REGENERATE_PATHS discover/data; do
             if [ -e "$pfad" ] || git ls-files --error-unmatch -- "$pfad" >/dev/null 2>&1; then git add -A -- "$pfad"; fi
           done
+          # neu eingefrorene Belege (nur neue Dateien quant/config/listing-cut-evidence-*.json, bestehende bleiben unveraendert)
+          for beleg in $(git ls-files --others --exclude-standard -- 'quant/config/listing-cut-evidence-*.json'); do git add -- "$beleg"; done
           if git diff --cached --quiet; then echo "nichts ausserhalb des Umfangs"; else
             git commit -q -m "Umfangsfolgen: Reihen ausserhalb des Produktuniversums entfernt, Discover neu gebaut (Erzeuger)"
             # wie long-series.yml: nach dem Rebase Discover auf dem zusammengefuehrten Stand neu bauen und pruefen
@@ -325,7 +333,10 @@ jobs:
             node scripts/discover/verify-discover-data.mjs
             # Stilllegung nach dem Rebase erneut (idempotent): sonst bliebe sources.json eine Generation hinter dem zusammengefuehrten Master
             python3 scripts/company_intelligence/retire_exited_sources.py --apply
+            # Beleg gekuerzter Titel nach dem Rebase erneut (idempotent; der Bericht kann inzwischen neu geschrieben sein, bestehende Belege bleiben)
+            node scripts/market/freeze-listing-cut-evidence.mjs --write
             git add -A discover/data company-intelligence/config/sources.json
+            for beleg in $(git ls-files --others --exclude-standard -- 'quant/config/listing-cut-evidence-*.json'); do git add -- "$beleg"; done
             if ! git diff --cached --quiet; then git commit -q --amend --no-edit; fi
             scripts/ci/push-with-retry.sh "${GITHUB_REF_NAME}"
           fi
