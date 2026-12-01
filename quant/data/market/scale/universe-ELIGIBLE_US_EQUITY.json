@@ -1,18 +1,18 @@
 {
- "generatedAt": "2026-11-30T21:08:38.973Z",
+ "generatedAt": "2026-12-01T06:21:22.181Z",
  "gate": "ELIGIBLE_US_EQUITY",
  "derivedFrom": "quant/data/market/scale/universe-FULL_UNIVERSE.json",
  "derivedFromSha256": "cb1203a26108baddb3923f3afd313b795bc64648628fccc027dfdac58c891451",
  "version": "us-security-master-1.3.0",
- "today": "2026-11-30",
+ "today": "2026-12-01",
  "method": "PRODUCT_ELIGIBILITY_LAYER",
  "provider": "tiingo",
- "actualSize": 5795,
+ "actualSize": 5793,
  "counts": {
-  "ELIGIBLE": 5074,
+  "ELIGIBLE": 5071,
   "SEPARATE_CLASS": 686,
-  "REVIEW": 35,
-  "EXCLUDED_NOT_LISTED_HERE": 2040
+  "REVIEW": 36,
+  "EXCLUDED_NOT_LISTED_HERE": 2042
  },
  "note": "Abgeleitet, nicht gepflegt. Die Mitgliedschaft steht in universe-FULL_UNIVERSE.json und bleibt dort vollstaendig. Verdachtsfaelle (REVIEW) sind enthalten und markiert.",
  "securities": [
@@ -15234,7 +15234,7 @@
    "industryStatus": "SOURCE_MISSING",
    "startDate": "1992-03-17",
    "selection": "inheritedFrom:GATE_2000",
-   "productEligibility": "ELIGIBLE"
+   "productEligibility": "REVIEW"
   },
   {
    "securityId": "ref_VIRC",
@@ -77217,26 +77217,6 @@
    "productEligibility": "ELIGIBLE"
   },
   {
-   "securityId": "ref_FFAI",
-   "ticker": "FFAI",
-   "company": null,
-   "exchange": "NASDAQ",
-   "country": "US",
-   "currency": "USD",
-   "assetType": "Stock",
-   "instrumentType": "COMMON_STOCK",
-   "active": true,
-   "providerSymbol": "FFAI",
-   "provider": "tiingo",
-   "sector": null,
-   "sectorStatus": "SOURCE_MISSING",
-   "industry": null,
-   "industryStatus": "SOURCE_MISSING",
-   "startDate": "2020-09-02",
-   "selection": "ruleBased",
-   "productEligibility": "ELIGIBLE"
-  },
-  {
    "securityId": "ref_TNGX",
    "ticker": "TNGX",
    "company": null,
@@ -113653,26 +113633,6 @@
    "industry": null,
    "industryStatus": "SOURCE_MISSING",
    "startDate": "2024-05-01",
-   "selection": "appendedFrom:US_SECURITY_MASTER",
-   "productEligibility": "ELIGIBLE"
-  },
-  {
-   "securityId": "ref_VIVK",
-   "ticker": "VIVK",
-   "company": null,
-   "exchange": "NASDAQ",
-   "country": "US",
-   "currency": "USD",
-   "assetType": "Stock",
-   "instrumentType": "COMMON_STOCK",
-   "active": true,
-   "providerSymbol": "VIVK",
-   "provider": "tiingo",
-   "sector": null,
-   "sectorStatus": "SOURCE_MISSING",
-   "industry": null,
-   "industryStatus": "SOURCE_MISSING",
-   "startDate": "2026-04-27",
    "selection": "appendedFrom:US_SECURITY_MASTER",
    "productEligibility": "ELIGIBLE"
   },
