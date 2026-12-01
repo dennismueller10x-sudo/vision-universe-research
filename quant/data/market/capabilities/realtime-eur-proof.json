@@ -1,18 +1,18 @@
 {
   "schema": "vu-realtime-eur-proof-1.0.0",
-  "generatedAtUtc": "2026-11-30T18:01:36.370Z",
-  "finishedAtUtc": "2026-11-30T18:02:07.425Z",
-  "verdict": "FAIL",
-  "verdictMeaning": "Die Kette verhaelt sich nicht wie zugesagt.",
+  "generatedAtUtc": "2026-12-01T15:01:40.190Z",
+  "finishedAtUtc": "2026-12-01T15:02:10.405Z",
+  "verdict": "PASS",
+  "verdictMeaning": "Realtime-EUR am offenen Markt nachgewiesen: Tick bewegt sich, EUR folgt, Schalter wirkt, ein FX-Stand fuer alle Ticks.",
   "session": {
     "open": true,
-    "localTime": "13:01",
-    "weekday": "Mon",
+    "localTime": "10:01",
+    "weekday": "Tue",
     "source": "America/New_York"
   },
   "fxStore": {
     "dailyPairs": 0,
-    "intradayStates": 1
+    "intradayStates": 2
   },
   "gapSeconds": 30,
   "tickers": [
@@ -25,7 +25,7 @@
       "id": "RT-0",
       "title": "US-Sitzung offen",
       "state": "PASS",
-      "detail": "Ortszeit New York 13:01 (Mon).",
+      "detail": "Ortszeit New York 10:01 (Tue).",
       "rows": null
     },
     {
@@ -38,8 +38,8 @@
     {
       "id": "RT-2",
       "title": "EUR-Anzeigepreis aktualisiert sich",
-      "state": "FAIL",
-      "detail": "Der USD-Tick hat sich bewegt, der EUR-Preis nicht - die Kette ist unterbrochen.",
+      "state": "PASS",
+      "detail": "3 EUR-Preise sind dem Tick gefolgt.",
       "rows": null
     },
     {
@@ -67,7 +67,7 @@
       "id": "RT-6",
       "title": "FX-Freshness ist maschinenlesbar",
       "state": "PASS",
-      "detail": "Zustaende: UNAVAILABLE; Frequenz: .",
+      "detail": "Zustaende: CURRENT; Frequenz: INTRADAY.",
       "rows": null
     },
     {
@@ -92,51 +92,51 @@
       "rows": [
         {
           "ticker": "AAPL",
-          "usdErst": 354.74,
-          "usdZweit": 354.7,
+          "usdErst": 350.26,
+          "usdZweit": 350.475,
           "usdBewegt": true,
-          "eurErst": null,
-          "eurZweit": null,
-          "eurBewegt": false,
-          "usdAnzeige": 354.7,
-          "eurAnzeige": null,
-          "fxFrequenz": null,
-          "fxFrische": "UNAVAILABLE",
-          "fxAsOf": null,
-          "realtimeAnspruch": false,
-          "ausfall": "DEGRADED"
+          "eurErst": 321.9449,
+          "eurZweit": 322.1426,
+          "eurBewegt": true,
+          "usdAnzeige": 350.475,
+          "eurAnzeige": 322.1426,
+          "fxFrequenz": "INTRADAY",
+          "fxFrische": "CURRENT",
+          "fxAsOf": "2026-12-01T15:01:39.178000+00:00",
+          "realtimeAnspruch": true,
+          "ausfall": "OK"
         },
         {
           "ticker": "NVDA",
-          "usdErst": 151.655,
-          "usdZweit": 151.59,
+          "usdErst": 158.745,
+          "usdZweit": 158.62,
           "usdBewegt": true,
-          "eurErst": null,
-          "eurZweit": null,
-          "eurBewegt": false,
-          "usdAnzeige": 151.59,
-          "eurAnzeige": null,
-          "fxFrequenz": null,
-          "fxFrische": "UNAVAILABLE",
-          "fxAsOf": null,
-          "realtimeAnspruch": false,
-          "ausfall": "DEGRADED"
+          "eurErst": 145.912,
+          "eurZweit": 145.7971,
+          "eurBewegt": true,
+          "usdAnzeige": 158.62,
+          "eurAnzeige": 145.7971,
+          "fxFrequenz": "INTRADAY",
+          "fxFrische": "CURRENT",
+          "fxAsOf": "2026-12-01T15:01:39.178000+00:00",
+          "realtimeAnspruch": true,
+          "ausfall": "OK"
         },
         {
           "ticker": "MSFT",
-          "usdErst": 491.43,
-          "usdZweit": 491.51,
+          "usdErst": 481.21,
+          "usdZweit": 480.99,
           "usdBewegt": true,
-          "eurErst": null,
-          "eurZweit": null,
-          "eurBewegt": false,
-          "usdAnzeige": 491.51,
-          "eurAnzeige": null,
-          "fxFrequenz": null,
-          "fxFrische": "UNAVAILABLE",
-          "fxAsOf": null,
-          "realtimeAnspruch": false,
-          "ausfall": "DEGRADED"
+          "eurErst": 442.3089,
+          "eurZweit": 442.1067,
+          "eurBewegt": true,
+          "usdAnzeige": 480.99,
+          "eurAnzeige": 442.1067,
+          "fxFrequenz": "INTRADAY",
+          "fxFrische": "CURRENT",
+          "fxAsOf": "2026-12-01T15:01:39.178000+00:00",
+          "realtimeAnspruch": true,
+          "ausfall": "OK"
         }
       ]
     }
