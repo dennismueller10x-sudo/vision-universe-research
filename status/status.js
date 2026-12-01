@@ -176,7 +176,9 @@
         return (names[k] || k) + (k === "freezeSLO" && r.rollbackFreeze ? " (" + r.rollbackFreeze.state + (Number.isFinite(r.rollbackFreeze.hoursToExpiry) ? ", noch " + r.rollbackFreeze.hoursToExpiry.toLocaleString("de-DE") + " h" : "") + ")" : "");
       }).join(", ") : "";
       stand.textContent = "Stand: " + r.asOf.slice(0, 16).replace("T", " ") + " UTC · Zustand " + (r.status || "–") + why + " · " +
-        (Number.isFinite(r.dueOverSevenDays) && Number.isFinite(r.eligibleSources)
+        (r.backlogBasis === "AVAILABLE_SOURCES_EXCL_BLOCKED_BY_OPERATOR" && Number.isFinite(r.dueOverSevenDaysAvailable) && Number.isFinite(r.eligibleSourcesAvailable)
+          ? "abrufbarer Rückstand: " + r.dueOverSevenDaysAvailable.toLocaleString("de-DE") + " von " + r.eligibleSourcesAvailable.toLocaleString("de-DE") + " abrufbaren Quellen mehr als 7 Tage überfällig (" + pct(r.backlogRatio) + "; gesund bis 10 %, Warnung bis 25 %); dazu " + (Number.isFinite(r.dueOverSevenDaysBlocked) ? r.dueOverSevenDaysBlocked.toLocaleString("de-DE") : "–") + " überfällige Quellen, die der Betreiber sperrt (gesamt roh " + (Number.isFinite(r.dueOverSevenDays) ? r.dueOverSevenDays.toLocaleString("de-DE") : "–") + " von " + (Number.isFinite(r.eligibleSources) ? r.eligibleSources.toLocaleString("de-DE") : "–") + ", " + pct(r.backlogRatioRaw) + ")"
+          : Number.isFinite(r.dueOverSevenDays) && Number.isFinite(r.eligibleSources)
           ? r.dueOverSevenDays.toLocaleString("de-DE") + " von " + r.eligibleSources.toLocaleString("de-DE") + " Quellen mehr als 7 Tage überfällig (" + pct(r.backlogRatio) + "; gesund bis 10 %, Warnung bis 25 %)" : "Rückstand nicht gemessen") +
         (r.robotsRun ? " · Robots-Sperren im letzten Lauf: " + r.robotsRun.failed.toLocaleString("de-DE") + " von " + r.robotsRun.checked.toLocaleString("de-DE") + " geprüften Quellen (" + pct(r.robotsRun.share) + "; Anteil der geprüften Quellen dieses Laufs, nicht der aktiven Quellen)" : "") +
         (r.robotsRolling3 ? " · gleitend über " + r.robotsRolling3.runs + " Läufe: " + pct(r.robotsRolling3.share) + (r.robotsRolling3.slo === "WARNING" ? " (Alarm über 25 %)" : r.robotsRolling3.slo ? " (unter der Alarmgrenze von 25 %)" : " (Alarm erst ab 3 Läufen)") : "") +
@@ -186,7 +188,8 @@
       var body = table.querySelector("tbody"); body.textContent = "";
       r.history.slice(-12).reverse().forEach(function (e) {
         body.appendChild(el("tr", {}, [el("td", { text: String(e.asOf || "").slice(0, 16).replace("T", " ") }), el("td", { text: e.status || "–" }),
-          el("td", { text: Number.isFinite(e.dueOverSevenDays) ? e.dueOverSevenDays.toLocaleString("de-DE") + " (" + pct(e.backlogRatio) + ")" : "–" }),
+          el("td", { text: Number.isFinite(e.dueOverSevenDays) ? e.dueOverSevenDays.toLocaleString("de-DE") + " (" + pct(e.backlogRatio) + (Number.isFinite(e.backlogRatioRaw) && e.backlogRatioRaw !== e.backlogRatio ? ", roh " + pct(e.backlogRatioRaw) : "") + ")" : "–" }),
+          el("td", { text: Number.isFinite(e.blockedByOperatorSources) ? e.blockedByOperatorSources.toLocaleString("de-DE") + " (" + pct(e.blockedByOperatorShare) + ")" : "–" }),
           el("td", { text: Number.isFinite(e.robotsFailed) && Number.isFinite(e.robotsChecked) ? e.robotsFailed.toLocaleString("de-DE") + " von " + e.robotsChecked.toLocaleString("de-DE") + " (" + pct(e.robotsShare) + ")" : "–" })]));
       });
       table.hidden = !body.children.length;

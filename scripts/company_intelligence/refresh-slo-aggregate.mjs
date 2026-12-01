@@ -15,6 +15,7 @@ export function historyEntry(v){
  const b=v.blockedByOperator;
  return {asOf:v.reportAsOf||null,status:v.status||null,backlogRatio:round(v.backlogRatio,4),dueOverSevenDays:num(v.dueOverSevenDays),eligibleSources:num(v.eligibleSources),
   blockedByOperatorShare:b?round(b.share,4):null,blockedByOperatorSources:b?num(b.sources):null,
+  backlogRatioRaw:round(v.backlogRatioRaw,4),dueOverSevenDaysAvailable:num(v.dueOverSevenDaysAvailable),dueOverSevenDaysBlocked:num(v.dueOverSevenDaysBlocked),blockedByOperatorOverdue:b?num(b.overdueSevenDays):null,
   robotsFailed:num(v.robotsRun?.failed),robotsChecked:num(v.robotsRun?.checked),robotsShare:v.robotsRun?round(v.robotsRun.share,4):null};
 }
 /* Gleitend ueber die letzten ROBOTS_ROLLING_RUNS Laeufe (Summe der Fehlschlaege durch Summe der geprueften Quellen); Alarm nur bei voller Laufzahl,
@@ -40,8 +41,9 @@ export function buildAggregate(verdict,previous,now=new Date()){
  const old=Array.isArray(previous?.history)?previous.history.filter(e=>e&&typeof e.asOf==='string'):[];
  const history=(entry.asOf?old.filter(e=>e.asOf!==entry.asOf):old).concat(entry.asOf?[entry]:[]).sort((x,y)=>String(x.asOf).localeCompare(String(y.asOf))).slice(-HISTORY_MAX);
  return {schema:1,asOf:now.toISOString(),reportAsOf:v.reportAsOf||null,status:v.status||null,refreshBasis:v.refreshBasis||null,refreshSLO:v.refreshSLO||null,backlogSLO:v.backlogSLO||null,
-  backlogRatio:round(v.backlogRatio,4),dueOverSevenDays:num(v.dueOverSevenDays),eligibleSources:num(v.eligibleSources),
-  blockedByOperator:b?{sources:num(b.sources),activeApprovedSources:num(b.activeApprovedSources),share:round(b.share,4),basis:b.basis||null}:null,
+  backlogRatio:round(v.backlogRatio,4),backlogBasis:v.backlogBasis||null,backlogRatioRaw:round(v.backlogRatioRaw,4),dueOverSevenDays:num(v.dueOverSevenDays),eligibleSources:num(v.eligibleSources),
+  dueOverSevenDaysAvailable:num(v.dueOverSevenDaysAvailable),eligibleSourcesAvailable:num(v.eligibleSourcesAvailable),dueOverSevenDaysBlocked:num(v.dueOverSevenDaysBlocked),
+  blockedByOperator:b?{sources:num(b.sources),activeApprovedSources:num(b.activeApprovedSources),share:round(b.share,4),...(Number.isFinite(b.overdueSevenDays)?{overdueSevenDays:b.overdueSevenDays}:{}),basis:b.basis||null}:null,
   buildSLO:v.buildSLO||null,publicationSLO:v.publicationSLO||null,freezeSLO:v.freezeSLO||null,
   rollbackFreeze:v.rollbackFreeze?{state:v.rollbackFreeze.state||null,hoursToExpiry:num(v.rollbackFreeze.hoursToExpiry),expiresAt:v.rollbackFreeze.expiresAt||null}:null,
   statusDrivers:statusDrivers(v),

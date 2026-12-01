@@ -43,14 +43,28 @@ export function backlogRatio(r){
  return Number.isFinite(over)&&Number.isFinite(total)&&total>0?over/total:NaN;
 }
 /* verdict: Ausgabe von evaluateHealth. report: juengstes Produktions-health.json. Rein, ohne IO. */
-export function applyBacklog(verdict,report,now=Date.now()){
+/* "Gesund" misst den abrufbaren Teil (Steuerung 01.12.2026): Quellen, die der Betreiber per robots.txt sperrt (403/401), koennen nie abgerufen werden und
+   duerfen den Rueckstand-Alarm nicht dauerhaft hochhalten. Aus dem Tageswert (blocked-by-operator.json, Feld overdueSevenDays = blockierte Quellen, die
+   laenger als 7 Tage faellig sind) wird der abrufbare Rueckstand gerechnet: (dueOverSevenDays - overdueSevenDays) / (eligibleSources - blockierte Quellen).
+   Nichts wird versteckt: die rohe Quote bleibt als backlogRatioRaw im Urteil, der blockierte Anteil steht daneben (blockedByOperator, Alarm ueber 15 %).
+   Ohne gueltigen Tageswert oder ohne das Feld gilt die rohe Quote wie bisher (streng). */
+export function availableBacklog(report,blocked,now=Date.now()){
+ const over=report?.scheduler?.dueOverSevenDays,total=report?.eligibleSources;
+ if(!validBlocked(blocked,now)||!Number.isFinite(blocked.overdueSevenDays)||!Number.isFinite(over)||!Number.isFinite(total))return null;
+ const availOver=Math.max(0,over-blocked.overdueSevenDays),availTotal=total-blocked.sources;
+ if(!(availTotal>0))return null;
+ return {over:availOver,total:availTotal,ratio:availOver/availTotal,blockedOver:blocked.overdueSevenDays,blockedSources:blocked.sources,asOf:blocked.asOf};
+}
+export function applyBacklog(verdict,report,now=Date.now(),blocked=null){
  if(!verdict||!report||!isFullScope(report)||report.verification===true||!report.scheduler)return verdict;
- const ratio=backlogRatio(report),h=report.health||{};
+ const raw=backlogRatio(report),avail=availableBacklog(report,blocked,now),ratio=avail?avail.ratio:raw,h=report.health||{};
  const news=freshness(h.lastSuccessfulNewsRefresh,now),sec=freshness(h.lastSuccessfulSecRefresh,now),backlog=backlogSLO(ratio);
  const reportAge=freshness(report.asOf,now);
  const refreshSLO=worst(backlog,news,sec,reportAge);
  const out={...verdict,refreshBasis:'BACKLOG_RATIO_FULL_SCOPE',stampRefreshSLO:verdict.refreshSLO,
   backlogRatio:Number.isFinite(ratio)?Math.round(ratio*1000)/1000:null,backlogSLO:backlog,
+  backlogBasis:avail?'AVAILABLE_SOURCES_EXCL_BLOCKED_BY_OPERATOR':'ALL_ELIGIBLE_SOURCES',backlogRatioRaw:Number.isFinite(raw)?Math.round(raw*1000)/1000:null,
+  ...(avail?{dueOverSevenDaysAvailable:avail.over,eligibleSourcesAvailable:avail.total,dueOverSevenDaysBlocked:avail.blockedOver}:{}),
   dueOverSevenDays:report.scheduler.dueOverSevenDays??null,eligibleSources:report.eligibleSources??null,
   newsLaneSLO:news,secLaneSLO:sec,reportAsOf:report.asOf||null,refreshSLO};
  const all=[refreshSLO,out.buildSLO,out.publicationSLO];
@@ -70,7 +84,7 @@ export function applyBlocked(verdict,blocked,now=Date.now()){
  if(!verdict||verdict.refreshBasis!=='BACKLOG_RATIO_FULL_SCOPE'||verdict.blockedByOperator)return verdict;
  if(!validBlocked(blocked,now))return {...verdict,blockedByOperatorState:'NOT_MEASURED'};
  const bs=blockedSLO(blocked.share);
- const out={...verdict,blockedByOperator:{sources:blocked.sources,activeApprovedSources:blocked.activeApprovedSources,share:blocked.share,basis:blocked.basis||null},
+ const out={...verdict,blockedByOperator:{sources:blocked.sources,activeApprovedSources:blocked.activeApprovedSources,share:blocked.share,basis:blocked.basis||null,...(Number.isFinite(blocked.overdueSevenDays)?{overdueSevenDays:blocked.overdueSevenDays}:{})},
   blockedByOperatorAsOf:blocked.asOf,blockedByOperatorState:'MEASURED',blockedByOperatorSLO:bs};
  if(bs==='WARNING'&&out.status==='HEALTHY')out.status='WARNING';
  return out;
@@ -122,11 +136,10 @@ if(process.argv[1]&&import.meta.url===new URL('file://'+process.argv[1]).href){
  try{
   const io=readFromGitHub(process.env.GITHUB_REPOSITORY);
   const report=pickReport(io.list(),io.read);
-  final=applyBacklog(verdict,report);
+  let blocked=null;try{blocked=pickBlocked(io.list(),io.readBlocked);}catch{} // Tageswert; ein Fehler hier darf das Urteil nie kippen
+  final=applyBacklog(verdict,report,Date.now(),blocked);
   if(final===verdict)console.log('::notice::Refresh-SLO: Stempel gilt (kein Vollumfang-Bericht lesbar)');
   else{
-   // Tageswert "blockiert": ein Fehler hier darf das Urteil nie kippen (Zustand "nicht erhoben").
-   let blocked=null;try{blocked=pickBlocked(io.list(),io.readBlocked);}catch{}
    final=applyBlocked(final,blocked);
    if(final.blockedByOperatorState==='NOT_MEASURED')console.log('::notice::Company Intelligence: blockedByOperator nicht erhoben (kein gueltiger Tageswert aus dem Takt 03 UTC, hoechstens 36 h alt)');
   }

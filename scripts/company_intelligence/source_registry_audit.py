@@ -69,6 +69,21 @@ def failure_class(source):
     if error:return 'TEMPORARY_FAILURE'
     return None
 
+def blocked_overdue_over_seven_days(source,stamp):
+    """1, wenn die Quelle vom Betreiber blockiert ist UND seit mehr als 7 Tagen faellig (nextCheck aelter als 7 Tage); sonst 0.
+    Dieselbe Faelligkeit wie universe_scheduler.py (Quellen mit failureCount: nextCheck). Dient dazu, den blockierten Anteil aus dem
+    Rueckstand (dueOverSevenDays) herauszurechnen, ohne ihn zu verstecken (Steuerung 01.12.2026)."""
+    if not blocked_by_operator(source.get('lastError') or '') or not source.get('failureCount'):
+        return 0
+    due = source.get('nextCheck') or ''
+    try:
+        due_at = datetime.fromisoformat(due.replace('Z', '+00:00'))
+        now = datetime.fromisoformat(stamp.replace('Z', '+00:00'))
+    except ValueError:
+        return 0
+    return 1 if due_at <= now - timedelta(days=7) else 0
+
+
 def issuer_coverage(rows, has_cik, sec_last_attempt, stamp, sec_days=7):
     """Abdeckung der Emittenten mit vom Betreiber blockierten Quellen (Steuerung 30.11.2026), nur Zahlen.
     rows: {companyId: {'allowed','blocked','current'}} je zugelassene aktive Quelle (current = nicht blockiert, Erfolg in den letzten 7 Tagen);
@@ -119,7 +134,7 @@ def audit(state, identity_root, out, now=None, eligibility_path=None, registry_o
         region_backlog=defaultdict(lambda:{'rows':0,'active':0,'due':0,'statuses':Counter()})
         issuer_group_cache={};issuer_cov=defaultdict(lambda:{'allowed':0,'blocked':0,'current':0})
         age_values=[];latencies=[];measured=Counter();validators=Counter()
-        policy_excluded=Counter();blocked_operator=0;active=0;approved=0;proven=0;provisional=0;never_successful=0;due=0
+        policy_excluded=Counter();blocked_operator=0;blocked_overdue7=0;active=0;approved=0;proven=0;provisional=0;never_successful=0;due=0
         ownership=Counter();pollability=Counter();active_rows=0
         for source in sources:
             cid=source.get('companyId');url=source.get('url','')
@@ -134,6 +149,7 @@ def audit(state, identity_root, out, now=None, eligibility_path=None, registry_o
             if not allowed and status is None:status='POLICY_BLOCKED' if source.get('active') else 'INACTIVE'
             if allowed:
                 active+=1;approved+=1;blocked_operator+=blocked_by_operator(source.get('lastError') or '')
+                blocked_overdue7+=blocked_overdue_over_seven_days(source,stamp)
                 if source.get('lastSuccess'):
                     is_proven=source.get('pollabilityStatus')!='PROVISIONAL'
                     proven+=is_proven
@@ -218,7 +234,7 @@ def audit(state, identity_root, out, now=None, eligibility_path=None, registry_o
             'sourceUsagePolicy':json.loads((ROOT/'company-intelligence/config/source-onboarding-review.json').read_text()).get('sourceUsagePolicy'),
             'eligibilityEvaluated':not registry_only,'publicEligibleIssuers':len(pub) if not registry_only else None,
             'publicEligibleIssuersWithoutProvenPollableSource':public_without_source if not registry_only else None,
-            'blockedByOperator':{'sources':blocked_operator,'activeApprovedSources':active,'share':round(blocked_operator/active,4) if active else None,'basis':'ROBOTS_TXT_HTTP_403_OR_401'},
+            'blockedByOperator':{'sources':blocked_operator,'activeApprovedSources':active,'share':round(blocked_operator/active,4) if active else None,'basis':'ROBOTS_TXT_HTTP_403_OR_401','overdueSevenDays':blocked_overdue7},
             'issuerCoverage':coverage,
             'activeApprovedSources':active,'provenPollableSources':proven,'provisionalFirstFetchSources':provisional,'dueSources':due,
             'ownershipEvidenceStates':dict(ownership),'pollabilityStates':dict(pollability),
