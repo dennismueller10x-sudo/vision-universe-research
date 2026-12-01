@@ -2,18 +2,15 @@
   "schemaVersion": "intraday-pacemaker-ledger-1.1.0",
   "note": "Zeitstempel je Zyklus. Keine Kurse - nur Uhrzeiten, Zahlen und Gruende.",
   "block": {
-    "startedAt": "2026-12-01T13:01:29.993Z",
-    "runId": "46651803711",
-    "runNumber": "1714",
+    "startedAt": "2026-12-01T18:51:30.969Z",
+    "runId": "46719348662",
+    "runNumber": "1715",
     "trigger": "workflow_dispatch",
     "intervalMs": 300000,
     "blockMaxMs": 20700000,
-    "branch": "main",
-    "endedAt": "2026-12-01T18:49:23.606Z",
-    "reason": "blockEnde",
-    "cycles": 21
+    "branch": "main"
   },
-  "updatedAt": "2026-12-01T18:49:23.607Z",
+  "updatedAt": "2026-12-01T18:55:34.366Z",
   "cycles": [
     {
       "cycle": 1,
@@ -2092,6 +2089,38 @@
       ],
       "snapshotAt": "2026-12-01T18:49:19.557Z",
       "pushed": true
+    },
+    {
+      "cycle": 1,
+      "runId": "46719348662",
+      "triggerAt": "2026-12-01T18:51:31.077Z",
+      "marketStateAtTrigger": "OPEN",
+      "localTimeAtTrigger": "13:51:31",
+      "fetchStartAt": "2026-12-01T18:51:31.154Z",
+      "fetchEndAt": "2026-12-01T18:55:34.364Z",
+      "session": "2026-12-01",
+      "written": 441,
+      "requests": 477,
+      "notPublishable": 15,
+      "addAt": null,
+      "commitAt": null,
+      "pushAt": null,
+      "sha": null,
+      "changed": false,
+      "ok": true,
+      "reason": null,
+      "parts": [
+        {
+          "part": 1,
+          "of": 3,
+          "fetchStartAt": "2026-12-01T18:51:31.154Z",
+          "fetchEndAt": "2026-12-01T18:55:34.364Z",
+          "ok": true,
+          "written": 441,
+          "requests": 477
+        }
+      ],
+      "snapshotAt": "2026-12-01T18:55:34.346Z"
     }
   ]
 }
