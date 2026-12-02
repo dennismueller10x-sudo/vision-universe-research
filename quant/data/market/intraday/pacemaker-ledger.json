@@ -10,7 +10,7 @@
     "blockMaxMs": 20700000,
     "branch": "main"
   },
-  "updatedAt": "2026-12-02T17:12:06.428Z",
+  "updatedAt": "2026-12-02T17:16:13.430Z",
   "cycles": [
     {
       "cycle": 15,
@@ -1983,10 +1983,10 @@
       "written": 1295,
       "requests": 1440,
       "notPublishable": 71,
-      "addAt": "2026-12-02T17:08:00.102Z",
-      "commitAt": "2026-12-02T17:08:00.384Z",
-      "pushAt": "2026-12-02T17:08:03.535Z",
-      "sha": "7dc5ced257",
+      "addAt": "2026-12-02T17:12:06.428Z",
+      "commitAt": "2026-12-02T17:12:06.700Z",
+      "pushAt": "2026-12-02T17:12:10.203Z",
+      "sha": "9bfab6fa1e",
       "changed": true,
       "ok": true,
       "reason": null,
@@ -2022,11 +2022,52 @@
           "fetchEndAt": "2026-12-02T17:12:06.427Z",
           "ok": true,
           "written": 428,
-          "requests": 480
+          "requests": 480,
+          "sha": "9bfab6fa1e",
+          "pushAt": "2026-12-02T17:12:10.203Z",
+          "changed": true
         }
       ],
       "snapshotAt": "2026-12-02T17:12:06.410Z",
-      "pushed": true
+      "pushed": true,
+      "watchdog": {
+        "verdict": "FAIL",
+        "codes": [
+          "auslieferungZuWeitHinterher"
+        ]
+      }
+    },
+    {
+      "cycle": 14,
+      "runId": "46886837729",
+      "triggerAt": "2026-12-02T17:12:10.647Z",
+      "marketStateAtTrigger": "OPEN",
+      "localTimeAtTrigger": "12:12:10",
+      "fetchStartAt": "2026-12-02T17:12:10.647Z",
+      "fetchEndAt": "2026-12-02T17:16:13.429Z",
+      "session": "2026-12-02",
+      "written": 421,
+      "requests": 480,
+      "notPublishable": 23,
+      "addAt": null,
+      "commitAt": null,
+      "pushAt": null,
+      "sha": null,
+      "changed": false,
+      "ok": true,
+      "reason": null,
+      "parts": [
+        {
+          "part": 1,
+          "of": 3,
+          "fetchStartAt": "2026-12-02T17:12:10.647Z",
+          "fetchEndAt": "2026-12-02T17:16:13.429Z",
+          "ok": true,
+          "written": 421,
+          "requests": 480
+        }
+      ],
+      "snapshotAt": "2026-12-02T17:16:13.412Z"
     }
   ]
 }
