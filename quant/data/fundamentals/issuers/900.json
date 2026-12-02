@@ -320,9 +320,9 @@
       "cik": "0001567900",
       "name": "REALLOYS INC.",
       "sic": "1000",
-      "rawFacts": 7784,
-      "mappedFacts": 3561,
-      "unmappedFacts": 4449,
+      "rawFacts": 8053,
+      "mappedFacts": 3660,
+      "unmappedFacts": 4714,
       "calendarYears": 13,
       "industry": null,
       "industryMetrics": {},
@@ -332,28 +332,28 @@
       ],
       "status": "INGESTED",
       "annualPeriods": 14,
-      "quarterlyPeriods": 53,
+      "quarterlyPeriods": 54,
       "firstPeriodEnd": "2013-09-30",
-      "lastPeriodEnd": "2026-06-30",
+      "lastPeriodEnd": "2026-09-30",
       "historyYears": 12.0,
       "metrics": {
         "capital_expenditures": {
           "annualPeriods": 9,
-          "quarterlyPeriods": 30,
+          "quarterlyPeriods": 32,
           "firstAvailablePeriod": "2016-12-31",
           "lastAvailablePeriod": "2024-12-31",
           "historyYears": 8.0
         },
         "eps_diluted": {
           "annualPeriods": 0,
-          "quarterlyPeriods": 10,
+          "quarterlyPeriods": 12,
           "firstAvailablePeriod": null,
           "lastAvailablePeriod": null,
           "historyYears": 0.0
         },
         "free_cash_flow": {
           "annualPeriods": 9,
-          "quarterlyPeriods": 30,
+          "quarterlyPeriods": 32,
           "firstAvailablePeriod": "2016-12-31",
           "lastAvailablePeriod": "2024-12-31",
           "historyYears": 8.0,
@@ -366,28 +366,28 @@
         },
         "long_term_debt": {
           "annualPeriods": 4,
-          "quarterlyPeriods": 11,
+          "quarterlyPeriods": 12,
           "firstAvailablePeriod": "2017-12-31",
           "lastAvailablePeriod": "2025-12-31",
           "historyYears": 8.0
         },
         "net_income": {
           "annualPeriods": 13,
-          "quarterlyPeriods": 52,
+          "quarterlyPeriods": 53,
           "firstAvailablePeriod": "2013-12-31",
           "lastAvailablePeriod": "2025-12-31",
           "historyYears": 12.0
         },
         "operating_cash_flow": {
           "annualPeriods": 13,
-          "quarterlyPeriods": 51,
+          "quarterlyPeriods": 52,
           "firstAvailablePeriod": "2013-12-31",
           "lastAvailablePeriod": "2025-12-31",
           "historyYears": 12.0
         },
         "revenue": {
           "annualPeriods": 12,
-          "quarterlyPeriods": 49,
+          "quarterlyPeriods": 50,
           "firstAvailablePeriod": "2013-12-31",
           "lastAvailablePeriod": "2025-12-31",
           "historyYears": 12.0
@@ -401,14 +401,14 @@
         },
         "stockholders_equity": {
           "annualPeriods": 13,
-          "quarterlyPeriods": 49,
+          "quarterlyPeriods": 50,
           "firstAvailablePeriod": "2013-12-31",
           "lastAvailablePeriod": "2025-12-31",
           "historyYears": 12.0
         },
         "total_assets": {
           "annualPeriods": 13,
-          "quarterlyPeriods": 49,
+          "quarterlyPeriods": 50,
           "firstAvailablePeriod": "2013-12-31",
           "lastAvailablePeriod": "2025-12-31",
           "historyYears": 12.0
@@ -431,46 +431,47 @@
         }
       },
       "quality": {
-        "HIGH": 396,
+        "HIGH": 406,
         "MEDIUM": 2
       },
       "pit": {
         "state": "PIT_READY",
-        "datableValues": 398,
-        "resolvedValues": 398
+        "datableValues": 408,
+        "resolvedValues": 408
       },
       "qualitySummary": {
-        "rules_version": "1.0.0",
-        "total": 4630,
+        "rules_version": "1.1.0",
+        "total": 4915,
         "by_severity": {
-          "INFO": 4449,
-          "WARNING": 181
+          "INFO": 4714,
+          "WARNING": 201
         },
         "by_code": {
-          "CONCEPT_DISAGREEMENT": 27,
-          "RESTATEMENT_CONFLICT": 137,
+          "CONCEPT_DISAGREEMENT": 29,
+          "RESTATEMENT_CONFLICT": 155,
           "UNEXPECTED_DURATION": 17,
-          "UNKNOWN_CONCEPT": 4449
+          "UNKNOWN_CONCEPT": 4714
         }
       },
       "latestFiling": {
-        "accession": "0001628280-26-056817",
-        "filing_date": "2026-08-13",
-        "form": "10-Q",
-        "periodic_filings": 50
+        "accession": "0001185185-26-005698",
+        "filing_date": "2026-12-01",
+        "form": "10-Q/A",
+        "periodic_filings": 52,
+        "acceptance_datetime": "2026-12-01T11:15:14.000Z"
       },
       "versions": {
         "normalization_schema": "1.0.0",
-        "normalization_logic": "1.9.0",
-        "formula": "1.2.0",
+        "normalization_logic": "1.15.0",
+        "formula": "1.3.0",
         "provider_adapter": "sec-edgar-1.0.0",
-        "quality_rules": "1.0.0",
+        "quality_rules": "1.1.0",
         "metric_registry": {
           "schema_version": 1,
-          "mapping_version": "1.5.0"
+          "mapping_version": "1.8.0"
         }
       },
-      "sourceDigest": "2e3080103afa1ff84fa93e7a034ba31fd4c6c0c01b8705d7222e576fd0ff95df",
+      "sourceDigest": "ed2c070ad2900b839bd61011bbea29c3bcaa4883d8aaf254cdc19e96135102ec",
       "issuerId": "iss_cik_0001567900"
     },
     {
