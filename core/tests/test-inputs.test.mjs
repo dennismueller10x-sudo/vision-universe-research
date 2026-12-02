@@ -9,7 +9,7 @@ import { mkdtempSync, mkdirSync, writeFileSync, readFileSync, existsSync, readdi
 import { tmpdir } from "node:os";
 import { gunzipSync } from "node:zlib";
 import { join } from "node:path";
-import { ROOT, scanAll, scanFile, loadRegistry } from "../../scripts/quality/test-inputs.mjs";
+import { ROOT, scanAll, scanFile, loadRegistry, MATERIALIZE_WORKFLOW, GATE_FORBIDDEN, gateTestFiles, gateViolations } from "../../scripts/quality/test-inputs.mjs";
 import { bundleFiles, duplicates, orphanBlobs } from "../../scripts/quant/dedupe-frozen-bundles.mjs";
 import { FROZEN_SHARED_DIR } from "../../scripts/quant/lib/data-fixture.mjs";
 
@@ -146,6 +146,46 @@ test("TI-12 · jedes Bündel in fixtures/frozen stammt aus einem vollen Checkout
     if (!c || c.fullCheckout !== true || c.skipped !== 0 || c.missing !== 0 || !(c.pass > 0)) schlecht.push(`${rel}: ${JSON.stringify(c || null)}`);
   }
   assert.deepEqual(schlecht, [], "Neu einfrieren im vollen Checkout: scripts/ci/seed-data-branch.sh alle && node scripts/quant/freeze-frozen-data.mjs --test <datei>");
+});
+
+test("TI-14 · kein Test im Materialisierungsschritt des Marktdaten-Refresh traegt feste Live-Erwartungen oder einen Datenzustand", () => {
+  /* 02.12.2026: Der Schritt "Contract and regression tests" in product-intelligence-materialization.yml entscheidet, ob der ganze
+     Produktstand des Tages committet wird. Am 01.12.2026 fehlte AAPL/JPM ein Handelstag; zwei Tests lasen Live-Daten mit festen
+     Erwartungen und hielten die Tageskurse an (#2580). Ein Datenstand eines einzelnen Titels darf das nicht mehr: Tests dort lesen
+     eingefrorene Kopien (fixture-offen ist verboten) und pruefen keinen Datenzustand (datenzustand-offen gehoert in die
+     Datenqualitaet). Die Liste kommt aus der Workflow-Datei. */
+  const text = readFileSync(join(ROOT, MATERIALIZE_WORKFLOW), "utf8");
+  const files = gateTestFiles(text);
+  assert.ok(files.length >= 10, "Materialisierungsschritt ohne erkennbare Testliste: " + files.length);
+  assert.deepEqual(files.filter((f) => !existsSync(join(ROOT, f))), [], "Testdatei im Workflow fehlt");
+  assert.deepEqual(gateViolations(files, reg), [],
+    "Diese Tests laufen im naechtlichen Marktdaten-Refresh und lesen Live-Daten mit festen Erwartungen oder pruefen den Datenzustand. "
+    + "Feste Erwartungen auf eine eingefrorene Kopie umstellen (<produkt>/tests/fixtures/<name>/ mit README und Quell-Commit), "
+    + "Zustandspruefungen in die Datenqualitaet verlegen (core/product-quality.js), dann die Kategorie in der Allowlist anpassen.");
+
+  /* Gegenprobe 1: derselbe Workflow, ein Eintrag synthetisch auf fixture-offen bzw. datenzustand-offen gesetzt, schlaegt an. */
+  for (const kategorie of GATE_FORBIDDEN) {
+    const sabotiert = { ...reg, eintraege: reg.eintraege.filter((e) => e.file !== files[0]).concat([{ file: files[0], kategorie, grund: "Gegenprobe" }]) };
+    assert.deepEqual(gateViolations(files, sabotiert), [files[0] + ": " + kategorie], kategorie);
+  }
+  /* Gegenprobe 2: der Parser liest die Liste wirklich (Fortsetzungszeile, Glob, Nachbarschritt zaehlt nicht) und bricht ohne Schritt ab. */
+  const yml = [
+    "jobs:", "  m:", "    steps:",
+    "      - name: Contract and regression tests",
+    "        run: |",
+    "          node --test quant/tests/market-calendar.test.mjs \\",
+    "            quant/tests/factor-evidence.test.mjs",
+    "          node --max-old-space-size=4096 --test \"quant/tests/backtest-cert*.test.mjs\"",
+    "          node scripts/vu2/measure-consumer-breadth.mjs",
+    "      - name: Something else",
+    "        run: node --test quant/tests/acceptance.test.mjs"
+  ].join("\n");
+  assert.deepEqual(gateTestFiles(yml).sort(), ["quant/tests/backtest-certification.test.mjs", "quant/tests/backtest-certification-fv1.test.mjs",
+    "quant/tests/factor-evidence.test.mjs", "quant/tests/market-calendar.test.mjs"].sort());
+  const alt = { kategorien: reg.kategorien, eintraege: [{ file: "quant/tests/factor-evidence.test.mjs", kategorie: "datenzustand-offen", grund: "x" },
+    { file: "quant/tests/acceptance.test.mjs", kategorie: "datenzustand-offen", grund: "x" }] };
+  assert.deepEqual(gateViolations(gateTestFiles(yml), alt), ["quant/tests/factor-evidence.test.mjs: datenzustand-offen"], "nur der Materialisierungsschritt zaehlt");
+  assert.throws(() => gateTestFiles("steps:\n  - name: Other\n    run: node --test a.test.mjs\n"), /nicht gefunden/);
 });
 
 test("TI-13 · keine verwaisten geteilten Blobs", () => {

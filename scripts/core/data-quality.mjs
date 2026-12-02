@@ -51,6 +51,7 @@ const lag = (date, exp) => {
 
 const rules = [];
 const only = typeof a.only === "string" ? a.only : null;
+let dailySeries = null; // Tagesreihen fuer die PQ-Regeln (DQ-PQ-13), einmal gelesen
 if (only !== "sf8") {
 /* Identitaet */
 const elig = maybe("quant/data/market/security-master/eligibility.json");
@@ -67,6 +68,7 @@ rules.push(DQ.activeSymbolCollisions(instruments));
 const SERIES = "quant/data/market/discover-series";
 const LONG = "quant/data/market/discover-series-long";
 const daily = dir(SERIES, /^ref_.*\.json$/).map((f) => maybe(SERIES + "/" + f)).filter(Boolean);
+dailySeries = daily;
 rules.push(DQ.seriesIntegrity(daily));
 rules.push(DQ.seriesFreshness(daily, expected, lag, 2));
 const successions = (maybe("quant/config/ticker-successions.json") || {}).successions || [];
@@ -237,7 +239,7 @@ let equity = null;
 if (only !== "sf8") {
   equity = await equityRules({ load: makeLoader({ root }), now, expected });
   rules.push(...equity.rules);
-  rules.push(...productRules({ root, now }));
+  rules.push(...productRules({ root, now, series: dailySeries }));
 }
 const report = Object.assign(DQ.summarize(rules), { checkedAt: now.toISOString(), expectedSession: expected });
 

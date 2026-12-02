@@ -217,5 +217,66 @@
     return result('DQ-PQ-11', title, 1, f, 'Universum ' + n + (c ? ', Technical ' + c.technicalFullBundles + ', Signale ' + c.signalsCapable : '') + (s ? ', Signale 20 T verfuegbar ' + s.available : '') + '.');
   }
 
-  return { universeList, marketStatus, benchmarkNotInUniverse, observationSummary, secUniverse, technicalV3, duplicateResolutionSeries, requiredSearchTitles, totalReturnMeasurement, factorCoverage, serviceCoverage };
+  /** DQ-PQ-12 (aus quant/tests/market-calendar, 02.12.2026): an einem eingetragenen Feiertag traegt keine der fuenf
+      Referenzreihen (golden-preview) eine Bar, an jedem Handelstag in der Deckung mindestens eine. Der Test prueft dieselbe
+      Regel an einer eingefrorenen Kopie; hier laeuft sie am Live-Stand, damit ein fehlender Handelstag einer Reihe den
+      naechtlichen Marktdaten-Refresh nicht anhaelt, aber gemeldet wird. reihen: [{ name, dates: [YYYY-MM-DD] }]. */
+  function calendarReferenceSeries(reihen, calendar) {
+    const title = 'Handelskalender: Referenzreihen ohne Bar an Feiertagen, mit Bar an jedem Handelstag';
+    if (!Array.isArray(reihen) || reihen.length < 5 || !calendar) return result('DQ-PQ-12', title, 0, []);
+    const xnys = calendar.exchanges && calendar.exchanges.XNYS, cov = calendar.coverage || {};
+    const feiertage = new Set((xnys && xnys.holidays) || []);
+    const sets = reihen.map(r => ({ name: r.name, dates: new Set(r.dates), first: r.dates.slice().sort()[0], last: r.dates.slice().sort().at(-1) }));
+    const von = sets.map(r => r.first).sort().at(-1), bis = sets.map(r => r.last).sort()[0];
+    const f = [];
+    let gepruefteFeiertage = 0, geprueftHandelstage = 0;
+    for (let t = Date.parse(von + 'T00:00:00Z'); t <= Date.parse(bis + 'T00:00:00Z'); t += 86400000) {
+      const d = new Date(t), dow = d.getUTCDay();
+      if (dow === 0 || dow === 6) continue;
+      const datum = d.toISOString().slice(0, 10);
+      if (datum < cov.from || datum > cov.to) continue;
+      const mitBar = sets.filter(r => r.dates.has(datum)).map(r => r.name);
+      if (feiertage.has(datum)) { gepruefteFeiertage++; if (mitBar.length) f.push(datum + ' ist als Feiertag eingetragen, aber ' + mitBar.join(',') + ' haben eine Bar'); }
+      else { geprueftHandelstage++; if (!mitBar.length) f.push(datum + ' ist ein Wochentag ohne Feiertagseintrag, aber keine Referenzreihe hat eine Bar'); }
+    }
+    if (gepruefteFeiertage < 40) f.push('nur ' + gepruefteFeiertage + ' Feiertage geprueft');
+    if (geprueftHandelstage < 900) f.push('nur ' + geprueftHandelstage + ' Handelstage geprueft');
+    return result('DQ-PQ-12', title, gepruefteFeiertage + geprueftHandelstage, f, 'Zeitraum ' + von + ' bis ' + bis + ', ' + gepruefteFeiertage + ' Feiertage, ' + geprueftHandelstage + ' Handelstage.');
+  }
+
+  /** DQ-PQ-13 (aus quant/tests/market-calendar, 02.12.2026): das 270-Bar-Fenster, das Technical- und Signalpruefung je Titel
+      durchlaufen, beginnt bei jeder veroeffentlichten Tagesreihe in der Kalenderdeckung; sonst verwerfen beide den Titel.
+      windows: [{ id, from }] mit from = Datum der ersten Bar des Fensters. */
+  function calendarWindowCoverage(windows, calendar) {
+    const title = 'Handelskalender: jedes 270-Bar-Fenster der Tagesreihen liegt in der Deckung';
+    const from = calendar && calendar.coverage && calendar.coverage.from;
+    if (!Array.isArray(windows) || !windows.length || !from) return result('DQ-PQ-13', title, 0, []);
+    const f = windows.filter(w => !(w.from >= from)).map(w => w.id + ': Fenster ab ' + w.from + ', Deckung ab ' + from);
+    if (!(windows.length > 1000)) f.push('zu wenige Reihen geprueft: ' + windows.length);
+    return result('DQ-PQ-13', title, windows.length, f, f.length + ' von ' + windows.length + ' Reihen mit Fenster vor ' + from + '.');
+  }
+
+  /** DQ-PQ-14 (aus quant/tests/factor-evidence, 02.12.2026): Breite der Faktor-Evidenz mit denselben Grenzen, die der
+      Test vorher am Live-Stand pruefte. Der Test prueft weiter jede Zeile (Gate, Mindestkomponenten, Zuordnungsregel).
+      agg: { current, shards, published, checked, available, withReason, withMarketCap, multiListingGroups,
+             singleWithMarketCap, snapshots: [{ asOf, rows }] } (current=false: Artefakt aus einer anderen Methodik). */
+  function factorEvidenceBreadth(agg) {
+    const title = 'Faktor-Evidenz: Breite des veroeffentlichten Standes (Titel, Faktoren, Boersenwerte, Snapshots)';
+    if (!agg) return result('DQ-PQ-14', title, 0, []);
+    if (agg.current === false) return result('DQ-PQ-14', title, 0, [], 'Artefakt aus einer anderen Methodikversion; die Breite wird nach der naechsten Materialisierung bewertet.');
+    const f = [], min = (k, n, text) => { if (!(agg[k] > n)) f.push(text + ' ' + agg[k] + ' (Grenze > ' + n + ')'); };
+    min('shards', 100, 'Shards');
+    min('published', 5000, 'veroeffentlichte Titel (summary)');
+    min('checked', 5000, 'gepruefte Titel');
+    min('available', 10000, 'verfuegbare Faktoren');
+    min('withReason', 0, 'Titel mit SHARE_COUNT_NOT_ATTRIBUTABLE_TO_LISTING');
+    min('withMarketCap', 3000, 'Titel mit Boersenwert');
+    min('multiListingGroups', 50, 'Emittenten mit mehreren Notierungen');
+    min('singleWithMarketCap', 3000, 'Einzelnotierungen mit Boersenwert');
+    for (const s of agg.snapshots || []) if (!(s.rows > 5000)) f.push('Snapshot ' + s.asOf + ': ' + s.rows + ' Zeilen (Grenze > 5000)');
+    return result('DQ-PQ-14', title, 1, f, 'Titel ' + agg.checked + ', Faktoren ' + agg.available + ', Boersenwerte ' + agg.withMarketCap + ', Mehrfachnotierungen ' + agg.multiListingGroups + ', Snapshots ' + (agg.snapshots || []).length + '.');
+  }
+
+  return { universeList, marketStatus, benchmarkNotInUniverse, observationSummary, secUniverse, technicalV3, duplicateResolutionSeries, requiredSearchTitles, totalReturnMeasurement, factorCoverage, serviceCoverage,
+    calendarReferenceSeries, calendarWindowCoverage, factorEvidenceBreadth };
 });

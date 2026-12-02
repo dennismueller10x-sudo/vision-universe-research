@@ -141,3 +141,59 @@ test('PQ-11: Dienste-Deckung des Live-Stands: Breite, Technical, Signale, ein Un
   assert.match(Q.serviceCoverage(cap(0), tech(0, 0), sig(0, 0)).samples.join(), /Faehigkeitsliste leer/);
   assert.equal(Q.serviceCoverage(null).checked, 0);
 });
+
+/* DQ-PQ-12..14 (02.12.2026): aus quant/tests/market-calendar und quant/tests/factor-evidence verlegt, die im naechtlichen
+   Marktdaten-Refresh laufen. Dort pruefen sie jetzt eine eingefrorene Kopie bzw. nur Zeilenvertraege; den Live-Stand meldet die Datenqualitaet. */
+const tage = (from, to) => {
+  const out = [];
+  for (let t = Date.parse(from + 'T00:00:00Z'); t <= Date.parse(to + 'T00:00:00Z'); t += 86400000) {
+    const d = new Date(t), w = d.getUTCDay();
+    if (w && w < 6) out.push(d.toISOString().slice(0, 10));
+  }
+  return out;
+};
+const kalender = (holidays) => ({ coverage: { from: '2022-01-01', to: '2027-12-31' }, exchanges: { XNYS: { holidays } } });
+
+test('PQ-12: Referenzreihen gegen den Kalender: Bar am Feiertag und Handelstag ohne Bar fallen; zu kurzer Zeitraum faellt', () => {
+  /* 45 kuenstliche Feiertage (jeder 20. Wochentag) in einem Zeitraum mit mehr als 900 Handelstagen */
+  const alle = tage('2022-01-03', '2026-11-10'), feiertage = alle.filter((_, i) => i % 20 === 5).slice(0, 45);
+  const handel = alle.filter((d) => !feiertage.includes(d));
+  const reihen = (dates) => ['AAA', 'BBB', 'CCC', 'DDD', 'EEE'].map((name) => ({ name, dates }));
+  const ok = Q.calendarReferenceSeries(reihen(handel), kalender(feiertage));
+  assert.equal(ok.status, 'PASS', ok.samples.join());
+  const amFeiertag = reihen(handel); amFeiertag[1] = { name: 'BBB', dates: handel.concat([feiertage[3]]) };
+  assert.match(Q.calendarReferenceSeries(amFeiertag, kalender(feiertage)).samples.join(), new RegExp(feiertage[3] + ' ist als Feiertag eingetragen, aber BBB'));
+  const luecke = handel[400];
+  assert.match(Q.calendarReferenceSeries(reihen(handel.filter((d) => d !== luecke)), kalender(feiertage)).samples.join(), new RegExp(luecke + ' ist ein Wochentag ohne Feiertagseintrag'));
+  /* Ein Tag, der nur einer Reihe fehlt (AAPL/JPM am 01.12.2026), ist kein Befund. */
+  const eineFehlt = reihen(handel); eineFehlt[0] = { name: 'AAA', dates: handel.filter((d) => d !== luecke) };
+  assert.equal(Q.calendarReferenceSeries(eineFehlt, kalender(feiertage)).status, 'PASS');
+  assert.match(Q.calendarReferenceSeries(reihen(handel.slice(-100)), kalender(feiertage)).samples.join(), /nur \d+ Feiertage geprueft/);
+  assert.equal(Q.calendarReferenceSeries(reihen(handel).slice(0, 4), kalender(feiertage)).checked, 0);
+});
+
+test('PQ-13: ein 270-Bar-Fenster vor der Deckung faellt; zu wenige Reihen fallen; ohne Reihen nichts geprueft', () => {
+  const w = (n, from = '2025-01-02') => Array.from({ length: n }, (_, i) => ({ id: 'ref_T' + i, from }));
+  assert.equal(Q.calendarWindowCoverage(w(1200), kalender([])).status, 'PASS');
+  const vorher = w(1200); vorher[7] = { id: 'ref_DUENN', from: '2021-05-03' };
+  assert.match(Q.calendarWindowCoverage(vorher, kalender([])).samples.join(), /ref_DUENN: Fenster ab 2021-05-03, Deckung ab 2022-01-01/);
+  assert.match(Q.calendarWindowCoverage(w(900), kalender([])).samples.join(), /zu wenige Reihen geprueft: 900/);
+  assert.equal(Q.calendarWindowCoverage([], kalender([])).checked, 0);
+});
+
+test('PQ-14: Faktor-Evidenz-Breite mit den Grenzen des alten Tests; andere Methodik wird nicht bewertet', () => {
+  const agg = (over = {}) => ({ current: true, shards: 637, published: 5734, checked: 5734, available: 30000, withReason: 200, withMarketCap: 3911,
+    multiListingGroups: 110, singleWithMarketCap: 3800, snapshots: [{ asOf: '2026-11-30', rows: 5734 }], ...over });
+  assert.equal(Q.factorEvidenceBreadth(agg()).status, 'PASS');
+  for (const [k, v, re] of [['shards', 100, /Shards 100/], ['published', 5000, /veroeffentlichte Titel/], ['checked', 4999, /gepruefte Titel 4999/],
+    ['available', 10000, /verfuegbare Faktoren 10000/], ['withReason', 0, /SHARE_COUNT_NOT_ATTRIBUTABLE_TO_LISTING 0/], ['withMarketCap', 3000, /Boersenwert 3000/],
+    ['multiListingGroups', 50, /mehreren Notierungen 50/], ['singleWithMarketCap', 2999, /Einzelnotierungen/]]) {
+    const r = Q.factorEvidenceBreadth(agg({ [k]: v }));
+    assert.equal(r.status, 'FAIL', k);
+    assert.match(r.samples.join(), re, k);
+  }
+  assert.match(Q.factorEvidenceBreadth(agg({ snapshots: [{ asOf: '2026-11-30', rows: 4000 }] })).samples.join(), /Snapshot 2026-11-30: 4000 Zeilen/);
+  const alt = Q.factorEvidenceBreadth(agg({ current: false, checked: 0 }));
+  assert.deepEqual([alt.status, alt.checked], ['PASS', 0]);
+  assert.equal(Q.factorEvidenceBreadth(null).checked, 0);
+});
