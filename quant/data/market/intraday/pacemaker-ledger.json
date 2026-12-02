@@ -10,7 +10,7 @@
     "blockMaxMs": 20700000,
     "branch": "main"
   },
-  "updatedAt": "2026-12-02T16:34:49.818Z",
+  "updatedAt": "2026-12-02T16:38:57.246Z",
   "cycles": [
     {
       "cycle": 12,
@@ -1985,10 +1985,10 @@
       "written": 1291,
       "requests": 1440,
       "notPublishable": 80,
-      "addAt": "2026-12-02T16:30:42.925Z",
-      "commitAt": "2026-12-02T16:30:43.190Z",
-      "pushAt": "2026-12-02T16:30:47.107Z",
-      "sha": "cfda8f6ac4",
+      "addAt": "2026-12-02T16:34:49.819Z",
+      "commitAt": "2026-12-02T16:34:50.082Z",
+      "pushAt": "2026-12-02T16:34:54.022Z",
+      "sha": "db1362066c",
       "changed": true,
       "ok": true,
       "reason": null,
@@ -2024,11 +2024,50 @@
           "fetchEndAt": "2026-12-02T16:34:49.818Z",
           "ok": true,
           "written": 431,
-          "requests": 480
+          "requests": 480,
+          "sha": "db1362066c",
+          "pushAt": "2026-12-02T16:34:54.022Z",
+          "changed": true
         }
       ],
       "snapshotAt": "2026-12-02T16:34:49.802Z",
-      "pushed": true
+      "pushed": true,
+      "watchdog": {
+        "verdict": "PASS",
+        "codes": []
+      }
+    },
+    {
+      "cycle": 11,
+      "runId": "46886837729",
+      "triggerAt": "2026-12-02T16:34:54.494Z",
+      "marketStateAtTrigger": "OPEN",
+      "localTimeAtTrigger": "11:34:54",
+      "fetchStartAt": "2026-12-02T16:34:54.494Z",
+      "fetchEndAt": "2026-12-02T16:38:57.245Z",
+      "session": "2026-12-02",
+      "written": 422,
+      "requests": 480,
+      "notPublishable": 28,
+      "addAt": null,
+      "commitAt": null,
+      "pushAt": null,
+      "sha": null,
+      "changed": false,
+      "ok": true,
+      "reason": null,
+      "parts": [
+        {
+          "part": 1,
+          "of": 3,
+          "fetchStartAt": "2026-12-02T16:34:54.494Z",
+          "fetchEndAt": "2026-12-02T16:38:57.245Z",
+          "ok": true,
+          "written": 422,
+          "requests": 480
+        }
+      ],
+      "snapshotAt": "2026-12-02T16:38:57.227Z"
     }
   ]
 }
