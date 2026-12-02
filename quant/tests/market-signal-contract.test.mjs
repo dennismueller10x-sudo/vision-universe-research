@@ -8,7 +8,11 @@ const require=createRequire(import.meta.url),C=require('../api/market-signal-con
    in Folge (18.-23.09.2026), Discover blieb auf dem 18.09. stehen. */
 const CUTOFF='2026-09-18';
 const pin=s=>{if(s&&Array.isArray(s.bars))s.bars=s.bars.filter(b=>b.date<=CUTOFF);return s;};
-const read=p=>JSON.parse(readFileSync(new URL('../..'+p,import.meta.url))),readPinned=p=>p.includes('/golden-preview/daily/')?pin(read(p)):read(p);
+/* Auch das Faktor-Panel ist eingefroren: Am 01.12.2026 fehlte bei AAPL und JPM
+   der neue Handelstag, der Erzeuger setzte marketData auf null, und die Suite
+   wurde am Live-Stand rot (Lauf 46760380742) - wieder ohne Vertragsfehler. */
+const FACTOR_INPUTS='/quant/data/sec/quant-factor-inputs.json',FACTOR_FIXTURE=new URL('./fixtures/signal-contract/quant-factor-inputs.json',import.meta.url);
+const read=p=>JSON.parse(readFileSync(p===FACTOR_INPUTS?FACTOR_FIXTURE:new URL('../..'+p,import.meta.url))),readPinned=p=>p.includes('/golden-preview/daily/')?pin(read(p)):read(p);
 const api=Service.create({loadJSON:p=>Promise.resolve(readPinned(p)),displayPolicy:Policy,queryEngine:Query}),recipes=api.getRecipes();
 const source=t=>pin(JSON.parse(readFileSync(new URL('../data/market/golden-preview/daily/ref_'+t+'.json',import.meta.url))));
 test('real observations reproduce two known MSFT rule transitions and unchanged dates produce no new event',()=>{const r=C.build(source('MSFT'),{ticker:'MSFT',recipes,lookback:60});assert.equal(r.state,'AVAILABLE');assert.deepEqual(r.events.map(e=>[e.asOf,e.definitionId]),[['2026-07-31','positive-momentum'],['2026-07-30','above-long-trend']]);for(const e of r.events){const recipe=recipes.find(r=>r.id===e.definitionId),previous=Object.fromEntries(e.evidence.map(m=>[m.metricId,m.previous])),current=Object.fromEntries(e.evidence.map(m=>[m.metricId,m.current]));assert.equal(e.transition,Rules.transition(previous,current,e.predicate));assert.equal(e.predicateHash,Rules.predicateHash(recipe.predicate));assert.equal(e.queryHash,Query.queryHash(recipe.query));assert.ok(e.expiration.at>e.asOf);assert.equal(e.status,'HISTORICAL');}assert.equal(C.build(source('MSFT'),{ticker:'MSFT',recipes}).events.length,0);});
@@ -33,7 +37,7 @@ test('approved scope is preserved and denied raw display prevents history reads'
 
 test('overflow, insufficient comparison history and pre-close snapshots fail closed',()=>{const overflow=source('MSFT');overflow.bars.at(-1).close=1e100;assert.equal(C.build(overflow,{ticker:'MSFT',recipes}).reason,'INVALID_SIGNAL_PANEL');const short=source('MSFT');short.bars=short.bars.slice(-202);assert.equal(C.build(short,{ticker:'MSFT',recipes,lookback:60}).reason,'INSUFFICIENT_HISTORY');const early=source('MSFT');early.updatedAt=early.bars.at(-1).date+'T13:00:00Z';assert.equal(C.build(early,{ticker:'MSFT',recipes}).reason,'SESSION_NOT_CLOSED_AT_SNAPSHOT');});
 
-test('unavailable coverage retains the requested company identity',async()=>{const broken=Service.create({loadJSON:p=>{const data=JSON.parse(readFileSync(new URL('../..'+p,import.meta.url)));if(p.endsWith('ref_MSFT.json'))data.updatedAt='2099-01-01T00:00:00Z';return Promise.resolve(data);},displayPolicy:Policy,queryEngine:Query});const result=await broken.getSignals();assert.equal(result.partial,true);assert.equal(result.results.find(r=>r.state==='UNAVAILABLE').ticker,'MSFT');});
+test('unavailable coverage retains the requested company identity',async()=>{const broken=Service.create({loadJSON:p=>{const data=readPinned(p);if(p.endsWith('ref_MSFT.json'))data.updatedAt='2099-01-01T00:00:00Z';return Promise.resolve(data);},displayPolicy:Policy,queryEngine:Query});const result=await broken.getSignals();assert.equal(result.partial,true);assert.equal(result.results.find(r=>r.state==='UNAVAILABLE').ticker,'MSFT');});
 
 test('a later daily refresh cannot change the pinned expectations (counter-check: unpinned, it would)',()=>{
   const fresh=JSON.parse(readFileSync(new URL('../data/market/golden-preview/daily/ref_MSFT.json',import.meta.url)));

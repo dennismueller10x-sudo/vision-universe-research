@@ -36,8 +36,14 @@ const Policy = require(join(ROOT, "quant/engines/display-policy.js"));
 const Query = require(join(ROOT, "quant/engines/query.js"));
 const PFAD = join(ROOT, "quant/data/product/universe-list-v1.json.gz");
 
-const apiMit = (loadCompressedJSON) => Service.create({
-  loadJSON: async (p) => JSON.parse(readFileSync(join(ROOT, p), "utf8")),
+/* Fall 2 prueft die Regel "der vorhandene Kurs gewinnt" an AAPL. Ob AAPL im
+   Live-Panel gerade einen Kurs hat, ist Datenstand: am 01.12.2026 fehlte der
+   Handelstag, marketData war null, und die Regel schien gebrochen. Dafuer
+   liest Fall 2 das eingefrorene Panel (fixtures/signal-contract, README). */
+const PANEL = "/quant/data/sec/quant-factor-inputs.json";
+const PANEL_FIXTURE = join(ROOT, "quant/tests/fixtures/signal-contract/quant-factor-inputs.json");
+const apiMit = (loadCompressedJSON, { panelFixture = false } = {}) => Service.create({
+  loadJSON: async (p) => JSON.parse(readFileSync(panelFixture && p === PANEL ? PANEL_FIXTURE : join(ROOT, p), "utf8")),
   loadCompressedJSON: loadCompressedJSON || (async (p) =>
     JSON.parse(gunzipSync(readFileSync(join(ROOT, p))).toString("utf8"))),
   displayPolicy: Policy, queryEngine: Query
@@ -80,7 +86,7 @@ test("a price that already exists is not replaced by the index", async () => {
                entries: [{ s: "AAPL", n: "Falscher Name AG", c: 1.23, d: "2026-09-25", u: "USD" }] };
     }
     return JSON.parse(gunzipSync(readFileSync(join(ROOT, p))).toString("utf8"));
-  });
+  }, { panelFixture: true });
   const universe = await api.getUniverse();
   const aapl = universe.stocks.find((s) => s.ticker === "AAPL");
   assert.notEqual(aapl.price.value, 1.23, "das Verzeichnis hat den veroeffentlichten Kurs ueberschrieben");
