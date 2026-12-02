@@ -139,7 +139,7 @@ const writeJson = (p, o) => { fs.mkdirSync(path.dirname(p), { recursive: true })
 
 /** Der build-Aufruf des Workflows, mit genau seinen Argumenten (plus --tickers für das Teiluniversum). */
 function buildArgs(out, stats, today) {
-  return ['--max-old-space-size=4096', BUILD, '--out', out, '--stats', stats, ...(today ? ['--require-current', today] : []), '--tickers', TICKERS.join(',')];
+  return ['--max-old-space-size=4096', BUILD, '--out', out, '--stats', stats, ...(today ? ['--require-current', today] : []), '--tickers', TICKERS.join(','), '--as-of', W.asOf];
 }
 const spawnAsync = (args) => new Promise((resolve) => {
   const t0 = Date.now(), c = spawn(process.execPath, args, { cwd: ROOT, env: process.env });
@@ -176,7 +176,14 @@ test('SF9-E2E-0 · Erzeugung wie im Workflow: drei Läufe parallel (A, B, Wieder
   for (const s of [S.build, S.rebuild]) assert.match(s.run, /build-candidates\.mjs \\\n\s+--out "\$OUT2?" --stats "[^"]+" --require-current "\$heute" "\$\{prev\[@\]\}"/, s.name);
   // Lauftag = Tag nach dem Marktstand der Repodaten (häufigster letzter Balken, wie eod-adapter#marketAsOf; hier aus
   // einer Stichprobe der Shards, die Erzeugung bestätigt ihn unten)
-  W.asOf = sampleMarketAsOf();
+  /* Marktstand = Stand der veroeffentlichten Kandidaten, aus denen TICKERS stammen (--as-of schneidet neuere Balken ab).
+     Halbstand vom 02.12.2026: Der Marktdaten-Refresh hatte die Kurse schon committet, die Kandidaten standen noch auf dem
+     Vortag; die Stichprobe der Titel lieferte am neueren Stand 0 Kandidaten, DQ-SF8 war ohne Pruefgegenstand rot - auf
+     main und in jedem PR, ohne Codefehler. Ein Stand, an dem die Titel gewaehlt wurden, hat diese Luecke nicht. */
+  const published = fs.existsSync(path.join(PUBLISHED, 'index.json')) ? readJson(path.join(PUBLISHED, 'index.json')).asOf : null;
+  const market = sampleMarketAsOf();
+  W.asOf = published && published < market ? published : market;
+  if (W.asOf !== market) t.diagnostic(`Halbstand: Markt ${market}, veroeffentlichte Kandidaten ${published} - der Test rechnet auf ${W.asOf}`);
   W.today = addDays(W.asOf, 1);
   assert.equal(lastCompletedSession(calendar, W.today), W.asOf, 'Marktstand ist eine XNYS-Sitzung');
   W.now = `${W.today}T12:00:00Z`;
