@@ -167,14 +167,17 @@ test("Woechentliche Gesamtrendite: letzter Handelstag der Woche, Dividenden enth
   const { fromBars, WORKING_STORE_IDENTITY } = await import("../../scripts/quant/lib/daily-prices.mjs");
   assert.equal(weekKey("2026-09-28"), "2026-10-02");
   assert.equal(weekKey("2026-10-02"), "2026-10-02");
-  const d = fromBars(json("quant/data/market/golden-preview/daily/ref_JPM.json"), { identity: WORKING_STORE_IDENTITY });
+  /* Eingefrorene Kopie (quant/tests/fixtures/golden-preview, Quell-Commit in der README) statt der Live-Reihe:
+     der Test laeuft im naechtlichen Marktdaten-Refresh, ein fehlender JPM-Handelstag (01.12.2026) darf ihn nicht anhalten. */
+  const jpm = JSON.parse(readFileSync(new URL("./fixtures/golden-preview/ref_JPM.json", import.meta.url), "utf8"));
+  const d = fromBars(jpm, { identity: WORKING_STORE_IDENTITY });
   assert.ok(d.totalReturn, JSON.stringify(d.trVerdict));
   const keys = [...new Set(d.dates.map(weekKey))].sort(), idx = new Map(keys.map((k, i) => [k, i]));
   const tr = weeklyFromDaily(d.dates, d.tr, idx, keys.length), px = weeklyFromDaily(d.dates, d.close, idx, keys.length);
   const first = tr.findIndex((v) => v > 0), last = tr.length - 1;
   assert.ok(tr[last] / tr[first] > px[last] / px[first], "eine Dividendenaktie hat ueber Jahre mehr Gesamt- als Kursrendite");
   /* Ohne Dividende in einer Woche sind Gesamt- und Kursrendite dieser Woche gleich. */
-  const bars = json("quant/data/market/golden-preview/daily/ref_JPM.json").bars;
+  const bars = jpm.bars;
   const divWeeks = new Set(bars.filter((b) => b.dividend > 0).map((b) => weekKey(b.date)));
   let checked = 0;
   for (let w = first + 1; w < tr.length && checked < 50; w++) {
