@@ -228,8 +228,10 @@ const shards = existsSync(ARTIFACT_DIR)
    und dass ueberhaupt etwas geprueft wurde. Die Breite des heutigen Standes
    (> 5000 Titel, > 10000 Faktoren, > 50 Mehrfachnotierungen ...) ist ein
    Datenzustand und steht mit denselben Grenzen als DQ-PQ-14 in der
-   Datenqualitaet (core/product-quality.js): Alarm statt angehaltener
-   Tageskurse. */
+   Datenqualitaet (core/product-quality.js) - dort als frueher Alarm.
+   Die Mindestbreiten bleiben ZUSAETZLICH hier im Tor: ein einzelner
+   fehlender Titel kann sie nicht reissen, nur ein flaechiger Einbruch,
+   und der darf nicht ausgeliefert werden (Steuerung/BP 02.12.2026). */
 const publishedSummary = JSON.parse(readFileSync(join(ARTIFACT_DIR, "summary.json"), "utf8"));
 const artifactIsCurrent = publishedSummary.methodologyVersion === FactorEvidence.METHODOLOGY_VERSION &&
   publishedSummary.derivedFrom === FactorEvidence.DERIVED_FROM;
@@ -247,12 +249,12 @@ test("the published artifact either matches the engine or says which methodology
 
 test("the materialized factor evidence exists and declares its gates", () => {
   if (!artifactIsCurrent) return;
-  assert.ok(shards.length > 0, "the artifact has no shard at all");
+  assert.ok(shards.length > 100, "expected a sharded broad-universe artifact");
   const summary = JSON.parse(readFileSync(join(ARTIFACT_DIR, "summary.json"), "utf8"));
   assert.ok(FactorEvidence.validSummary(summary));
   assert.equal(summary.publication.compositeAllowed, false);
   assert.equal(summary.publication.rankingAllowed, false);
-  assert.ok(summary.counts.published > 0, "the artifact publishes no security");
+  assert.ok(summary.counts.published > 5000, "the artifact must cover the broad universe, not a sample");
   assert.ok(Array.isArray(summary.openInputGates) && summary.openInputGates.length);
   summary.openInputGates.forEach((gate) => {
     assert.ok(gate.id && Array.isArray(gate.blocks) && gate.blocks.length && gate.owner, "a gate must name what it blocks and who owns it");
@@ -286,8 +288,8 @@ test("every published security passes the publication gate and the contract mini
     }
   }
   /* Nicht gruen ueber nichts; die Breite (> 5000 / > 10000) meldet DQ-PQ-14. */
-  assert.ok(checked > 0, "no security checked");
-  assert.ok(available > 0, "no available factor checked");
+  assert.ok(checked > 5000, "expected broad coverage, got " + checked);
+  assert.ok(available > 10000, "expected a substantial number of available factors, got " + available);
 });
 
 /* ------------------------------------------------- the snapshot history */
@@ -312,7 +314,7 @@ test("the snapshot history has started, is versioned by methodology and is immut
     assert.equal(snapshot.namespace, FactorEvidence.NAMESPACE);
     assert.equal(snapshot.asOf, date, "the file name and the recorded date must agree");
     assert.equal(snapshot.fields.length, FactorEvidence.FACTOR_ORDER.length);
-    assert.ok(Object.keys(snapshot.rows).length > 0, date + ": snapshot without rows (breadth: DQ-PQ-14)");
+    assert.ok(Object.keys(snapshot.rows).length > 5000, date + ": snapshot narrower than the broad universe (also DQ-PQ-14)");
     /* Every snapshot carries a hash over its own content. */
     assert.match(String(snapshot.contentHash), /^[a-f0-9]{16}$/);
   });
@@ -553,7 +555,7 @@ test("keine Bewertung, wo der Anteilsbestand keiner Notierung zuzuordnen ist", a
   /* Die Regel muss irgendwo greifen und Boersenwerte muessen bleiben (sonst prueft dieser Fall nichts);
      die Breite (> 3000 Boersenwerte, > 50 Mehrfachnotierungen) meldet DQ-PQ-14. */
   assert.ok(mitGrund > 0, "kein einziger Titel traegt den Grund - die Regel greift nicht");
-  assert.ok(mitBoersenwert > 0, "die Boersenwerte sind flaechendeckend verschwunden: " + mitBoersenwert);
+  assert.ok(mitBoersenwert > 3000, "die Boersenwerte sind flaechendeckend verschwunden: " + mitBoersenwert);
 
   /* Die Regel selbst: kein Emittent mit mehreren notierten Zeilen traegt noch
      einen Boersenwert, und jede dieser Zeilen nennt den Grund samt ihren
@@ -586,12 +588,12 @@ test("keine Bewertung, wo der Anteilsbestand keiner Notierung zuzuordnen ist", a
       }
     }
   }
-  assert.ok(gruppen > 0, "keine Mehrfachnotierung gefunden - die Messung stimmt nicht");
+  assert.ok(gruppen > 50, "nur " + gruppen + " Mehrfachnotierungen gefunden - die Messung stimmt nicht");
 
   /* Ein Emittent mit genau einer Zeile behaelt seinen Boersenwert: die Regel
      entfernt gezielt das Unzuordenbare und nicht die Bewertung an sich. */
   const einzeln = [...proCik.values()].filter((z) => z.length === 1).map((z) => z[0]);
-  assert.ok(einzeln.filter((r) => Number.isFinite(r.marketCap)).length > 0,
+  assert.ok(einzeln.filter((r) => Number.isFinite(r.marketCap)).length > 3000,
     "die Einzelnotierungen haben ihren Boersenwert verloren");
   for (const row of einzeln) {
     assert.notEqual(row.marketCapReason, "SHARE_COUNT_NOT_ATTRIBUTABLE_TO_LISTING",
@@ -674,5 +676,5 @@ test("veroeffentlichte Position = gezaehlte Position aus dem Screening-Artefakt"
       geprueft++;
     }
   }
-  assert.ok(geprueft > 0, "kein Wert geprueft");
+  assert.ok(geprueft > 500, "zu wenige Werte geprueft: " + geprueft);
 });
