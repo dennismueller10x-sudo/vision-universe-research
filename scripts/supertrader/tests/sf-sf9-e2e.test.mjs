@@ -14,6 +14,9 @@
 //     (abgeleitete Vorsitzung). Der echte Stand unter supertrader/data/sf-candidates wird nur gelesen; seine Bytes
 //     werden am Ende verglichen.
 //   * Die Registry im Arbeitsverzeichnis ist synthetisch (Dauerbetrieb bzw. mit activation).
+//   * Marktstand = Stand der veroeffentlichten Kandidaten (--as-of), DQ-SF8-8 gegen deren auf diesen Stand gekuerzte Reihen
+//     (--sf8-reference-dir, nur in TMP): Im Halbstand zwischen Kurs-Commit und Materialisierung (02.12.2026) bleibt der Test
+//     pruefbar statt rot.
 // Es wird nichts im Repository geschrieben (scripts/quality/check-test-isolation.mjs), kein Netz, kein Lauf ausgelöst.
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -27,12 +30,14 @@ import { fileURLToPath } from 'node:url';
 import { createCalendar, SOURCES } from '../source-faithful/product/eod-adapter.mjs';
 import { checkInputs, lastCompletedSession, AUX_MAX_AGE_DAYS, GATE_STATUS } from '../source-faithful/product/input-gate.mjs';
 import { runPipeline } from '../source-faithful/product/build-candidates.mjs';
+import { createRequire } from 'node:module';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
 const WORKFLOW = path.join(ROOT, '.github/workflows/supertrader-sf8-candidates.yml');
 const BUILD = path.join(ROOT, 'scripts/supertrader/source-faithful/product/build-candidates.mjs');
 const CONTRACT = 'scripts/supertrader/source-faithful/product/publication-contract.mjs';
 const PUBLISHED = path.join(ROOT, 'supertrader/data/sf-candidates');
+const Identity = createRequire(import.meta.url)(path.join(ROOT, 'core/identity.js'));
 const calendar = createCalendar();
 const addDays = (d, n) => calendar.addDays(d, n);
 const prevSession = (d) => { let x = addDays(d, -1); while (!calendar.isSession(x)) x = addDays(x, -1); return x; };
@@ -139,7 +144,7 @@ const writeJson = (p, o) => { fs.mkdirSync(path.dirname(p), { recursive: true })
 
 /** Der build-Aufruf des Workflows, mit genau seinen Argumenten (plus --tickers für das Teiluniversum). */
 function buildArgs(out, stats, today) {
-  return ['--max-old-space-size=4096', BUILD, '--out', out, '--stats', stats, ...(today ? ['--require-current', today] : []), '--tickers', TICKERS.join(',')];
+  return ['--max-old-space-size=4096', BUILD, '--out', out, '--stats', stats, ...(today ? ['--require-current', today] : []), '--tickers', TICKERS.join(','), '--as-of', W.asOf];
 }
 const spawnAsync = (args) => new Promise((resolve) => {
   const t0 = Date.now(), c = spawn(process.execPath, args, { cwd: ROOT, env: process.env });
@@ -176,7 +181,30 @@ test('SF9-E2E-0 · Erzeugung wie im Workflow: drei Läufe parallel (A, B, Wieder
   for (const s of [S.build, S.rebuild]) assert.match(s.run, /build-candidates\.mjs \\\n\s+--out "\$OUT2?" --stats "[^"]+" --require-current "\$heute" "\$\{prev\[@\]\}"/, s.name);
   // Lauftag = Tag nach dem Marktstand der Repodaten (häufigster letzter Balken, wie eod-adapter#marketAsOf; hier aus
   // einer Stichprobe der Shards, die Erzeugung bestätigt ihn unten)
-  W.asOf = sampleMarketAsOf();
+  /* Marktstand = Stand der veroeffentlichten Kandidaten, aus denen TICKERS stammen (--as-of schneidet neuere Balken ab).
+     Halbstand vom 02.12.2026: Der Marktdaten-Refresh hatte die Kurse schon committet, die Kandidaten standen noch auf dem
+     Vortag; die Stichprobe der Titel lieferte am neueren Stand 0 Kandidaten, DQ-SF8 war ohne Pruefgegenstand rot - auf
+     main und in jedem PR, ohne Codefehler. Ein Stand, an dem die Titel gewaehlt wurden, hat diese Luecke nicht. */
+  const published = fs.existsSync(path.join(PUBLISHED, 'index.json')) ? readJson(path.join(PUBLISHED, 'index.json')).asOf : null;
+  const market = sampleMarketAsOf();
+  W.asOf = published && published < market ? published : market;
+  if (W.asOf !== market) t.diagnostic(`Halbstand: Markt ${market}, veroeffentlichte Kandidaten ${published} - der Test rechnet auf ${W.asOf}`);
+  /* Preisreferenz fuer DQ-SF8-8 am selben Stand: Kopien der veroeffentlichten Reihen der Testtitel, auf W.asOf gekuerzt, nur in
+     TMP (data-quality.mjs --sf8-reference-dir, nie produktiv). Liegt die Reihe schon auf W.asOf, ist die Kopie byte-gleich im Inhalt. */
+  W.ref = path.join(TMP, 'sf8-reference');
+  fs.mkdirSync(W.ref, { recursive: true });
+  for (const ticker of TICKERS) {
+    const id = Identity.securityIdForTicker(ticker), src = path.join(ROOT, SOURCES.priceReference, id + '.json');
+    if (!fs.existsSync(src)) continue;
+    const series = readJson(src);
+    if (series.asOf > W.asOf && Array.isArray(series.points)) {
+      series.points = series.points.filter((pt) => (Array.isArray(pt) ? pt[0] : pt.date) <= W.asOf);
+      const last = series.points.at(-1);
+      series.asOf = series.to = last ? (Array.isArray(last) ? last[0] : last.date) : W.asOf;
+      series.barCount = series.points.length;
+    }
+    writeJson(path.join(W.ref, id + '.json'), series);
+  }
   W.today = addDays(W.asOf, 1);
   assert.equal(lastCompletedSession(calendar, W.today), W.asOf, 'Marktstand ist eine XNYS-Sitzung');
   W.now = `${W.today}T12:00:00Z`;
@@ -222,9 +250,9 @@ function budget(pub) { return runStep(S.budget, { env: { PUB: pub } }); }
 function dqStep(pub, tag) {
   const report = path.join(TMP, `dq-${tag}.json`);
   // einzige Änderung am wörtlichen Block: --now des Lauftags (der Workflow nimmt die Uhr des Runners)
-  const script = S.dq.run.replace('--sf8-activated --json > "$REPORT"', '--sf8-activated --json --now="$SF8_E2E_NOW" > "$REPORT"');
+  const script = S.dq.run.replace('--sf8-activated --json > "$REPORT"', '--sf8-activated --json --now="$SF8_E2E_NOW" --sf8-reference-dir="$SF8_E2E_REF" > "$REPORT"');
   assert.notEqual(script, S.dq.run, 'DQ-Aufruf im Workflow unverändert erwartet');
-  return { report, r: runStep(S.dq, { script, env: { PUB: pub, REPORT: report, SF8_E2E_NOW: W.now } }) };
+  return { report, r: runStep(S.dq, { script, env: { PUB: pub, REPORT: report, SF8_E2E_NOW: W.now, SF8_E2E_REF: W.ref } }) };
 }
 const dqVerdictOnly = (report) => {
   const script = S.dq.run.replace(/^node scripts\/core\/data-quality\.mjs [^\n]*\n/m, '');
