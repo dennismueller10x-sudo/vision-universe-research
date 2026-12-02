@@ -1,7 +1,7 @@
 {
   "schemaVersion": "rejection-ledger-1.0.0",
   "auftrag": "Owner 18.09.2026 P0: Rejection-Checkpoint klassifizieren statt loeschen",
-  "checkedAt": "2026-12-02T05:42:22.003Z",
+  "checkedAt": "2026-12-02T22:31:59.401Z",
   "applied": true,
   "staleAfterDays": 7,
   "checkpointsFound": 1,
@@ -19,58 +19,18 @@
         "unexplained_adjustment_step": 1,
         "adjustment_status_contradicted": 3
       },
-      "retryDue": 0,
-      "keptBlocked": 4,
+      "retryDue": 4,
+      "keptBlocked": 0,
       "oldest": "2026-12-01T22:51:00.909Z",
       "newest": "2026-12-01T23:17:09.852Z",
-      "keptExamples": [
-        {
-          "securityId": "ref_FFTT",
-          "codes": [
-            "unexplained_adjustment_step"
-          ],
-          "class": "TEMPORARY_REJECT",
-          "reason": "Anbieter-, Daten- oder Qualitaetszustand, 1-mal gesehen (Frist 20 h)",
-          "at": "2026-12-01T22:51:00.909Z",
-          "confirmations": 1
-        },
-        {
-          "securityId": "ref_NEWTO",
-          "codes": [
-            "adjustment_status_contradicted"
-          ],
-          "class": "TEMPORARY_REJECT",
-          "reason": "Anbieter-, Daten- oder Qualitaetszustand, 1-mal gesehen (Frist 20 h)",
-          "at": "2026-12-01T23:07:06.053Z",
-          "confirmations": 1
-        },
-        {
-          "securityId": "ref_PS",
-          "codes": [
-            "adjustment_status_contradicted"
-          ],
-          "class": "TEMPORARY_REJECT",
-          "reason": "Anbieter-, Daten- oder Qualitaetszustand, 1-mal gesehen (Frist 20 h)",
-          "at": "2026-12-01T23:13:10.711Z",
-          "confirmations": 1
-        },
-        {
-          "securityId": "ref_SCAG",
-          "codes": [
-            "adjustment_status_contradicted"
-          ],
-          "class": "TEMPORARY_REJECT",
-          "reason": "Anbieter-, Daten- oder Qualitaetszustand, 1-mal gesehen (Frist 20 h)",
-          "at": "2026-12-01T23:17:09.852Z",
-          "confirmations": 1
-        }
-      ]
+      "keptExamples": [],
+      "removed": 4
     }
   ],
   "totals": {
     "before": 4,
-    "retryDue": 0,
-    "keptBlocked": 4,
-    "removed": 0
+    "retryDue": 4,
+    "keptBlocked": 0,
+    "removed": 4
   }
 }

@@ -1,6 +1,6 @@
 {
   "version": "capability-matrix-1.0.0",
-  "generatedAt": "2026-12-02T22:36:08.997Z",
+  "generatedAt": "2026-12-02T23:32:44.069Z",
   "master": {
     "file": "quant/data/market/security-master/eligibility.json",
     "version": "us-security-master-1.3.0",
@@ -9,10 +9,10 @@
     "productUniverse": 5793
   },
   "sources": {
-    "ingestStatus": "2026-12-02T06:39:58.376Z",
-    "factors": "2026-12-02T06:42:20.749Z",
+    "ingestStatus": "2026-12-02T23:29:32.198Z",
+    "factors": "2026-12-02T23:30:57.303Z",
     "intradaySession": "2026-12-02",
-    "discover": "2026-12-02T11:28:02.140Z"
+    "discover": "2026-12-02T23:32:39.117Z"
   },
   "counts": {
     "companyMasterTotal": 7835,
@@ -21,40 +21,42 @@
     "tiingoResolved": 5792,
     "tiingoUnresolved": 1,
     "marketDataFetched": 5793,
-    "historicalAvailable": 5401,
+    "historicalAvailable": 5405,
     "historicalQualityAccepted": 5792,
-    "intradayAvailable": 4910,
-    "liveCapable": 1394,
+    "intradayAvailable": 1394,
+    "liveCapable": 1338,
     "factorEligible": 5752,
     "fundamentals": 5314,
     "fundamentals10y": 2302,
     "fundamentals5y": 3549,
     "fundamentalsTtm": 5300,
-    "discoverEligible": 5322,
+    "discoverEligible": 5320,
     "stockPages": 5326,
     "namesMissing": 10,
     "providerMappingsMissing": 1
   },
   "gapReasons": {
-    "NOT_IN_LIVE_SCOPE": 3516,
-    "NO_IEX_BARS": 883,
+    "NO_INTRADAY_SNAPSHOT": 4382,
     "NO_STOCK_PAGE": 467,
     "NOT_CONSUMER_INSTRUMENT:PREFERRED": 409,
-    "INSUFFICIENT_HISTORY": 383,
+    "INSUFFICIENT_HISTORY": 379,
     "NO_FUNDAMENTALS:NO_CIK": 363,
     "NO_FUNDAMENTALS:NOT_IN_COMPANYFACTS": 116,
+    "NOT_IN_LIVE_SCOPE": 56,
     "NO_DISCOVER_CARD": 52,
     "NO_FACTOR_ROW:FAIL": 39,
     "INACTIVE": 30,
+    "NO_IEX_BARS": 17,
     "NAME_MISSING": 10,
     "NO_COMPACT_SERIES": 8,
-    "NOT_TRADING:DATA_QUALITY_REVIEW": 4,
+    "NOT_TRADING:DATA_QUALITY_REVIEW": 5,
     "NO_FACTOR_ROW:SOURCE_MISSING": 2,
     "NOT_CONSUMER_INSTRUMENT:RIGHT": 2,
     "NOT_CONSUMER_INSTRUMENT:UNIT": 2,
     "NOT_CONSUMER_INSTRUMENT:WARRANT": 2,
     "PROVIDER_MAPPING_MISSING": 1,
-    "QUALITY_REJECTED:unexplained_adjustment_step": 1
+    "NOT_TRADING:STALE_SERIES": 1,
+    "QUALITY_REJECTED:adjustmentContradicted": 1
   },
   "spotCheck": [
     {
