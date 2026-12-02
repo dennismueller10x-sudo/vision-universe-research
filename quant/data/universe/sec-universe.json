@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "generated": true,
-  "generated_at_utc": "2026-12-02T06:27:39.283Z",
+  "generated_at_utc": "2026-12-02T11:26:28.225Z",
   "generator": "scripts/universe/build-sec-universe.mjs",
   "description": "SEC-Universum aus dem kanonischen Company Master. NICHT von Hand pflegen - Aenderungen gehoeren in den Master oder in die CIK-Zuordnung. quant/config/sec-universe.json bleibt der handgepflegte Validierungssatz und steht hier an erster Stelle; eine Regression an diesen fuenf Titeln faellt damit weiterhin zuerst auf. Das Feld `cik` ist wie dort ein Hinweis: die Pipeline loest den Ticker gegen die SEC-Ticker-Map auf. Fuer ein generiertes Universum gehoert `--skip-unresolved` dazu - ein Kuerzel, das die SEC nicht kennt, ist hier der Normalfall und kein Konfigurationsfehler.",
   "sources": {
@@ -9,7 +9,7 @@
     "cikMap": {
       "file": "quant/data/universe/cik-map.json",
       "status": "OK",
-      "generatedAt": "2026-11-25T11:25:07.206Z"
+      "generatedAt": "2026-12-02T11:26:24.090Z"
     },
     "validationSet": "quant/config/sec-universe.json",
     "deliveredStockPages": "discover/data/stock-index/US_REAL.json"
@@ -27,13 +27,13 @@
     "candidates": 5478,
     "companies": 5479,
     "validationSet": 5,
-    "withDeliveredStockPage": 5228,
+    "withDeliveredStockPage": 5227,
     "excluded": {
       "noCik": 1200,
       "notUs": 0,
-      "wrongType": 163,
+      "wrongType": 165,
       "inactive": 0,
-      "duplicateCik": 1000
+      "duplicateCik": 998
     }
   },
   "requestBudget": {
@@ -16930,7 +16930,7 @@
     },
     {
       "ticker": "EBMT",
-      "name": "Eagle Bancorp Montana, Inc.",
+      "name": "Opportunity Bancorp, Inc.",
       "cik": "0001478454",
       "instrumentId": "vu_4c32ffe99f19fc",
       "exchange": "NASDAQ",
@@ -21841,7 +21841,7 @@
     },
     {
       "ticker": "GAIN",
-      "name": "Gladstone Investment Corporationde",
+      "name": "Gladstone Investment Corporation\\de",
       "cik": "0001321741",
       "instrumentId": "vu_6990fe1ce77f2f",
       "exchange": "NASDAQ",
@@ -23632,7 +23632,7 @@
     },
     {
       "ticker": "GRDX",
-      "name": "GridAI Technologies Corp.",
+      "name": "GridAI Power Corp.",
       "cik": "0001604191",
       "instrumentId": "vu_98832d0e6267ec",
       "exchange": "NASDAQ",
@@ -30125,7 +30125,7 @@
     },
     {
       "ticker": "KOYN",
-      "name": "First Digital Acquisition Corp Ltd.",
+      "name": "CSLM Digital Asset Acquisition Corp III",
       "cik": "0002068454",
       "instrumentId": "vu_c6b70fbe5b52f1",
       "exchange": "NASDAQ",
@@ -37609,7 +37609,7 @@
     },
     {
       "ticker": "NPCT",
-      "name": "Nuveen Core Plus Impact Fund",
+      "name": "Nuveen Credit & Impact Bond Fund",
       "cik": "0001835068",
       "instrumentId": "vu_00504745608023",
       "exchange": "NYSE",
@@ -39784,9 +39784,7 @@
       "cikSource": "sec:company_tickers_exchange",
       "why": "Traegt heute eine Aktienseite.",
       "alsoTickers": [
-        "OPENL",
-        "OPENW",
-        "OPENZ"
+        "OPENW"
       ],
       "role": "deliveredStockPage"
     },
@@ -40773,17 +40771,6 @@
       "role": "deliveredStockPage"
     },
     {
-      "ticker": "PASG",
-      "name": "Passage BIO, Inc.",
-      "cik": "0001787297",
-      "instrumentId": "vu_ce34227a863f94",
-      "exchange": "NASDAQ",
-      "active": true,
-      "cikSource": "sec:company_tickers_exchange",
-      "why": "Traegt heute eine Aktienseite.",
-      "role": "deliveredStockPage"
-    },
-    {
       "ticker": "PATH",
       "name": "UiPath, Inc.",
       "cik": "0001734722",
@@ -41125,7 +41112,7 @@
     },
     {
       "ticker": "PCRX",
-      "name": "Pacira BioSciences, Inc.",
+      "name": "Pacira BioSciences",
       "cik": "0001396814",
       "instrumentId": "vu_f58df9742969c1",
       "exchange": "NASDAQ",
@@ -50254,7 +50241,7 @@
     },
     {
       "ticker": "SSTI",
-      "name": "Soundthinking, Inc.",
+      "name": "SoundThinking",
       "cik": "0001351636",
       "instrumentId": "vu_2d8a46fab5e2b1",
       "exchange": "NASDAQ",
@@ -59763,7 +59750,7 @@
     },
     {
       "ticker": "ANSS",
-      "name": "Ansys Inc",
+      "name": "Ansys",
       "cik": "0001013462",
       "instrumentId": "vu_acc62c56a7d90d",
       "exchange": "NASDAQ",
@@ -60310,7 +60297,7 @@
     },
     {
       "ticker": "CLGN",
-      "name": "CollPlant Biotechnologies Ltd",
+      "name": "CollPlant Biotechnologies Ltd New",
       "cik": "0001631487",
       "instrumentId": "vu_6bdaf0bdfa0ab3",
       "exchange": "NASDAQ",
@@ -61097,7 +61084,7 @@
     },
     {
       "ticker": "ITGR",
-      "name": "Integer Holdings Corp",
+      "name": "Integer Holdings",
       "cik": "0001114483",
       "instrumentId": "vu_59d324582b0b07",
       "exchange": "NYSE",
@@ -61325,7 +61312,7 @@
     },
     {
       "ticker": "LXFR",
-      "name": "Luxfer Holdings Plc",
+      "name": "Luxfer Holdings",
       "cik": "0001096056",
       "instrumentId": "vu_5ae55ee09d55b1",
       "exchange": "NYSE",
@@ -61347,7 +61334,7 @@
     },
     {
       "ticker": "MACI",
-      "name": "Melar Acquisition Corp. I/Cayman",
+      "name": "Everli Global Holdings Inc.",
       "cik": "0002016221",
       "instrumentId": "vu_0689a3c9859a89",
       "exchange": "NASDAQ",
@@ -61612,7 +61599,7 @@
     },
     {
       "ticker": "NWE",
-      "name": "NorthWestern Energy Group, Inc.",
+      "name": "NorthWestern Energy Group",
       "cik": "0001993004",
       "instrumentId": "vu_1c6e0da17b4fa6",
       "exchange": "NASDAQ",
@@ -61674,6 +61661,17 @@
       "alsoTickers": [
         "PTIV"
       ],
+      "role": "universe"
+    },
+    {
+      "ticker": "PASG",
+      "name": "Remix Therapeutics, Inc.",
+      "cik": "0001787297",
+      "instrumentId": "vu_ce34227a863f94",
+      "exchange": "NASDAQ",
+      "active": true,
+      "cikSource": "sec:company_tickers_exchange",
+      "why": "Aus dem Company Master; US-Emittent mit CIK.",
       "role": "universe"
     },
     {
@@ -61763,7 +61761,7 @@
     },
     {
       "ticker": "PLCE",
-      "name": "Childrens Place, Inc.",
+      "name": "Childrens Place",
       "cik": "0001041859",
       "instrumentId": "vu_91d1ad772df200",
       "exchange": "NASDAQ",
@@ -61873,7 +61871,7 @@
     },
     {
       "ticker": "RLYB",
-      "name": "Rallybio Corp",
+      "name": "Avenzo Therapeutics, Inc.",
       "cik": "0001739410",
       "instrumentId": "vu_c4cff8cadda432",
       "exchange": "NASDAQ",
