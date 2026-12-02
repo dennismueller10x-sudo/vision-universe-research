@@ -120,8 +120,11 @@ jobs:
           # Eingaben nur ueber env: (ADR-005); --initial nur manuell, nie beim Takt.
           INITIAL_ARG: ${{ ((github.event_name == 'workflow_dispatch' && !inputs.zeitplan) && inputs.initial) && '--initial' || '' }}
         run: |
+          # --nachlauf: fehlt mehr als 5 % der Titel die geschlossene Sitzung (01.12.2026: 3.636 von 5.790,
+          # Tiingo lieferte erst ab 23:05 UTC), fragt der Import genau diese Titel nach 30 min einmal neu;
+          # kein Start nach 00:15 UTC des Folgetags, hoechstens 60 min (scripts/market/lib/eod-nachlauf.mjs).
           node scripts/market/ingest-tiingo.mjs $INITIAL_ARG \
-            --scope-from-preview --publish-preview --commercial --request-budget=7500 --concurrency=4
+            --scope-from-preview --publish-preview --commercial --request-budget=7500 --concurrency=4 --nachlauf
 
       # SPY als BENCHMARK_REFERENCE (Owner-Entscheid 02.10.2026): die ganze
       # Reihe ab 1990 in EINER Anfrage, mit einer einzigen Bereinigung. Der
