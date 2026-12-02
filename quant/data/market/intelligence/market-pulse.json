@@ -2,7 +2,7 @@
  "schemaVersion": "vu-market-pulse-1.1.0",
  "methodVersion": "market-pulse-1.0.0",
  "configVersion": "vu-market-pulse-config-1.0.0",
- "generatedAt": "2026-12-02T15:23:42.929Z",
+ "generatedAt": "2026-12-02T18:24:34.672Z",
  "kind": "DESCRIPTIVE_MARKET_PULSE",
  "notes": {
   "quantMarketRegime": "FAIL_CLOSED - nicht verwendet, nicht imitiert",
@@ -105,7 +105,7 @@
   "disclaimer": "Einordnung des Marktumfelds aus festen Regeln – keine Anlageberatung, keine Kauf- oder Verkaufsempfehlung, keine Prognose."
  },
  "evaluation": {
-  "generatedAt": "2026-12-02T15:23:42.929Z",
+  "generatedAt": "2026-12-02T18:24:34.672Z",
   "dataAsOf": "2026-12-01",
   "previousDataAsOf": "2026-11-30",
   "schedule": {
@@ -669,11 +669,11 @@
     {
      "key": "OIL",
      "label": "Öl (WTI)",
-     "text": "−25,0 % · 1,5-fach typisch (deutlich)",
-     "change": -25.046,
-     "ratio": -1.5,
+     "text": "−19,4 % · 1,2-fach typisch (deutlich)",
+     "change": -19.375,
+     "ratio": -1.2,
      "notable": true,
-     "asOf": "2026-11-24",
+     "asOf": "2026-12-01",
      "kind": "PERCENT"
     },
     {
@@ -689,11 +689,11 @@
     {
      "key": "EURUSD",
      "label": "EUR/USD",
-     "text": "−2,4 % · 1,2-fach typisch (deutlich)",
-     "change": -2.372,
-     "ratio": -1.2,
+     "text": "−3,2 % · 1,6-fach typisch (deutlich)",
+     "change": -3.21,
+     "ratio": -1.62,
      "notable": true,
-     "asOf": "2026-12-01",
+     "asOf": "2026-12-02",
      "kind": "PERCENT"
     }
    ],
@@ -984,13 +984,13 @@
   },
   "WTI": {
    "kind": "PRICE",
-   "asOf": "2026-11-24",
-   "last": 82.24,
-   "observations": 9551,
+   "asOf": "2026-12-01",
+   "last": 86.72,
+   "observations": 9555,
    "changes": {
-    "1M": -25.05,
-    "3M": -1.98,
-    "1Y": 39.13
+    "1M": -19.38,
+    "3M": -5.2,
+    "1Y": 45.82
    },
    "high52w": {
     "date": "2026-04-07",
@@ -1000,18 +1000,18 @@
     "date": "2025-12-16",
     "value": 55.44
    },
-   "rangePosition": 45.3,
-   "dist50": -15.25,
-   "dist200": -9.35,
+   "rangePosition": 52.9,
+   "dist50": -9.35,
+   "dist200": -4.84,
    "trend": "NEGATIVE",
-   "drawdown52w": -28.22,
-   "vol20": 53.36,
+   "drawdown52w": -24.31,
+   "vol20": 50.73,
    "volContext": {
     "median": 36.1,
     "p25": 26.6,
     "p75": 45.8,
     "samples": 1247,
-    "from": "2021-11-25",
+    "from": "2021-12-02",
     "state": "HIGHER"
    },
    "roles": [
@@ -1019,19 +1019,19 @@
      "dimension": "CROSS_ASSET",
      "state": "OBSERVED",
      "stateLabel": "Auffällige Bewegungen",
-     "text": "Teil des Cross-Asset-Kontexts. Über einen Monat: −25,0 % – das 1,5-Fache einer typischen Monatsbewegung, also deutlich."
+     "text": "Teil des Cross-Asset-Kontexts. Über einen Monat: −19,4 % – das 1,2-Fache einer typischen Monatsbewegung, also deutlich."
     }
    ]
   },
   "BRENT": {
    "kind": "PRICE",
-   "asOf": "2026-11-24",
-   "last": 91.8,
-   "observations": 9137,
+   "asOf": "2026-12-01",
+   "last": 98.28,
+   "observations": 9142,
    "changes": {
-    "1M": -28.45,
-    "3M": 4.03,
-    "1Y": 41.6
+    "1M": -18.2,
+    "3M": 2.35,
+    "1Y": 53.04
    },
    "high52w": {
     "date": "2026-04-07",
@@ -1041,31 +1041,31 @@
     "date": "2025-12-16",
     "value": 59.93
    },
-   "rangePosition": 40.7,
-   "dist50": -18.7,
-   "dist200": -8.46,
+   "rangePosition": 49,
+   "dist50": -11.26,
+   "dist200": -2.68,
    "trend": "NEGATIVE",
-   "drawdown52w": -33.58,
-   "vol20": 80.55,
+   "drawdown52w": -28.89,
+   "vol20": 72.27,
    "volContext": {
     "median": 33.3,
     "p25": 26.3,
     "p75": 46.4,
     "samples": 1262,
-    "from": "2021-11-25",
+    "from": "2021-12-02",
     "state": "HIGHER"
    },
    "roles": []
   },
   "NATGAS": {
    "kind": "PRICE",
-   "asOf": "2026-11-24",
-   "last": 3.3,
-   "observations": 7505,
+   "asOf": "2026-12-01",
+   "last": 3.14,
+   "observations": 5741,
    "changes": {
-    "1M": 18.71,
-    "3M": 22.22,
-    "1Y": -20.48
+    "1M": 29.75,
+    "3M": 8.28,
+    "1Y": -38.19
    },
    "high52w": {
     "date": "2026-01-23",
@@ -1075,19 +1075,19 @@
     "date": "2026-10-30",
     "value": 2.42
    },
-   "rangePosition": 3.1,
-   "dist50": 10.07,
-   "dist200": 11.68,
+   "rangePosition": 2.5,
+   "dist50": 4.02,
+   "dist200": 6.31,
    "trend": "POSITIVE",
-   "drawdown52w": -89.26,
-   "vol20": 73.98,
+   "drawdown52w": -89.78,
+   "vol20": 58.81,
    "volContext": {
     "median": 88.5,
-    "p25": 67.6,
+    "p25": 67.4,
     "p75": 124.5,
     "samples": 1247,
-    "from": "2021-11-25",
-    "state": "USUAL"
+    "from": "2021-12-02",
+    "state": "LOWER"
    },
    "roles": []
   },
@@ -1236,42 +1236,42 @@
   },
   "EURUSD": {
    "kind": "PRICE",
-   "asOf": "2026-12-01",
-   "last": 1.0907,
-   "observations": 7148,
+   "asOf": "2026-12-02",
+   "last": 1.0856,
+   "observations": 7149,
    "changes": {
-    "1M": -2.37,
-    "3M": -5.89,
-    "1Y": -6.35
+    "1M": -3.21,
+    "3M": -6.24,
+    "1Y": -6.53
    },
    "high52w": {
     "date": "2026-01-28",
     "value": 1.1974
    },
    "low52w": {
-    "date": "2026-11-30",
-    "value": 1.0894
+    "date": "2026-12-02",
+    "value": 1.0856
    },
-   "rangePosition": 1.2,
-   "dist50": -2.26,
-   "dist200": -4.95,
+   "rangePosition": 0,
+   "dist50": -2.62,
+   "dist200": -5.36,
    "trend": "NEGATIVE",
-   "drawdown52w": -8.91,
-   "vol20": 6.06,
+   "drawdown52w": -9.34,
+   "vol20": 5.14,
    "volContext": {
     "median": 6.8,
     "p25": 5.3,
     "p75": 8.6,
     "samples": 1279,
-    "from": "2021-12-02",
-    "state": "USUAL"
+    "from": "2021-12-03",
+    "state": "LOWER"
    },
    "roles": [
     {
      "dimension": "CROSS_ASSET",
      "state": "OBSERVED",
      "stateLabel": "Auffällige Bewegungen",
-     "text": "Teil des Cross-Asset-Kontexts. Über einen Monat: −2,4 % – das 1,2-Fache einer typischen Monatsbewegung, also deutlich."
+     "text": "Teil des Cross-Asset-Kontexts. Über einen Monat: −3,2 % – das 1,6-Fache einer typischen Monatsbewegung, also deutlich."
     }
    ]
   },
@@ -1789,9 +1789,9 @@
    },
    "OIL": {
     "symbol": "WTI",
-    "asOf": "2026-11-24",
-    "horizon": 22,
-    "samples": 2498
+    "asOf": "2026-12-01",
+    "horizon": 21,
+    "samples": 2497
    },
    "BTC": {
     "symbol": "BTCUSD",
@@ -1801,9 +1801,9 @@
    },
    "EURUSD": {
     "symbol": "EURUSD",
-    "asOf": "2026-12-01",
+    "asOf": "2026-12-02",
     "horizon": 22,
-    "samples": 2557
+    "samples": 2558
    }
   },
   "breadth": {
