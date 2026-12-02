@@ -4,7 +4,7 @@
 
 | | |
 |---|---|
-| Stand der Messung | 2026-12-02T07:46:06.000Z |
+| Stand der Messung | 2026-12-02T08:59:19.000Z |
 | Bestand | `CANONICAL_HISTORY` |
 | Studienlogik | `1.0.0` · Reihen `vu-return-series-1.0.0` · Vergleich `vu-return-basis-comparison-1.0.0` |
 | Entscheidung | **PENDING_METHOD_DECISION** |
@@ -95,8 +95,8 @@ Diese Frage stand im Return-Semantics-Vertrag als `UNKNOWN_UNTIL_MEASURED`. Sie 
 | | |
 |---|---|
 | Artefakt | `quant/data/product/factor-evidence-v1` |
-| Einträge | 5.734 |
-| Preisbasis | `close` 5.734 |
+| Einträge | 5.733 |
+| Preisbasis | `close` 5.733 |
 | gemessene Quant-V2-Momentumbasis | **MIXED_OR_UNCONFIRMED** |
 
 **Befund: Methodiktext und Rechnung sagen nicht dasselbe.**
@@ -193,14 +193,14 @@ Klassifikation: **SIC_DIVISION**, aus `quant/data/product/factor-evidence-v1 (pe
 
 | Sektor | Titel | Δ Rendite (Median) | Δ Rang (Median) | Δ Perzentil (Median) | Δ Perzentil (P95) |
 |---|---:|---:|---:|---:|---:|
-| (unclassified) | 461 | 6,17 % | -176 | 3,27 | 8,98 |
+| (unclassified) | 462 | 6,17 % | -176 | 3,26 | 8,98 |
 | REITs | 186 | 5,41 % | -114 | 2,11 | 8,32 |
 | Energy | 147 | 2,27 % | 3 | -0,06 | 4,51 |
 | Utilities | 142 | 2,57 % | 4 | -0,06 | 3,93 |
 | Consumer Staples | 113 | 0,71 % | 4 | -0,07 | 3,41 |
 | Financials | 874 | 1,46 % | 9 | -0,17 | 4,09 |
 | Real Estate | 67 | 0,00 % | 10 | -0,19 | 9,30 |
-| Health Care | 918 | 0,00 % | 20 | -0,37 | 3,66 |
+| Health Care | 917 | 0,00 % | 20 | -0,37 | 3,66 |
 | (other) | 491 | 0,00 % | 22 | -0,41 | 3,76 |
 | Communication | 126 | 0,00 % | 23 | -0,43 | 3,90 |
 | Consumer Discretionary | 424 | 0,00 % | 23 | -0,43 | 3,59 |
@@ -214,11 +214,11 @@ Klassifikation: **SIC_DIVISION**, aus `quant/data/product/factor-evidence-v1 (pe
 
 | Sektor | Titel | Δ Rendite (Median) | Δ Rang (Median) | Δ Perzentil (Median) | Δ Perzentil (P95) |
 |---|---:|---:|---:|---:|---:|
-| (unclassified) | 461 | 6,17 % | -176 | 3,27 | 8,98 |
+| (unclassified) | 462 | 6,17 % | -176 | 3,26 | 8,98 |
 | H · Finance, Insurance, And Real Estate | 1.127 | 1,91 % | 3 | -0,06 | 6,03 |
 | E · Transportation, Communications, Electric, Gas, And Sanitary Services | 389 | 1,35 % | 8 | -0,15 | 4,10 |
 | F · Wholesale Trade | 100 | 0,00 % | 20 | -0,36 | 3,96 |
-| D · Manufacturing | 1.906 | 0,00 % | 21 | -0,39 | 3,67 |
+| D · Manufacturing | 1.905 | 0,00 % | 21 | -0,39 | 3,67 |
 | B · Mining | 239 | 0,00 % | 22 | -0,41 | 4,04 |
 | I · Services | 873 | 0,00 % | 24 | -0,45 | 3,74 |
 | G · Retail Trade | 218 | 0,00 % | 25 | -0,46 | 3,53 |
@@ -234,10 +234,10 @@ Die Momentumnote wird auf beiden Basen aus denselben sechs Komponenten und dense
 | | |
 |---|---:|
 | Grundlage | `EVIDENCE_AT_OR_BEFORE_CUTOFF` |
-| veröffentlichtes Evidence vom | 2026-11-30 (-1 Tage nach dem Stichtag) |
+| veröffentlichtes Evidence vom | 2026-12-01 (0 Tage nach dem Stichtag) |
 | ausgeschlossen, weil Fundamentaldaten erst nach dem Stichtag öffentlich | 0 |
-| ρ Simulation (Gesamtrendite) zur veröffentlichten Note | 0,9397 |
-| ρ Simulation (Kursrendite) zur veröffentlichten Note | 0,9475 |
+| ρ Simulation (Gesamtrendite) zur veröffentlichten Note | 0,9422 |
+| ρ Simulation (Kursrendite) zur veröffentlichten Note | 0,9504 |
 | bewertete Titel: veröffentlicht / Kurs / gesamt | 4.766 / 5.390 / 5.390 |
 
 **Die Momentumnote selbst, Kurs gegen gesamt:** ρ 0,9930 · Median 47,5 Ränge · P95 272,6 · Maximum 5.086 · 274 Titel bewegen sich um mindestens 5 Perzentilpunkte, 56 um mindestens 10.
@@ -245,9 +245,9 @@ Die Momentumnote wird auf beiden Basen aus denselben sechs Komponenten und dense
 | Strategie | Treffer auf Kursrendite | auf Gesamtrendite | fallen heraus | kommen hinzu | Wechselanteil |
 |---|---:|---:|---:|---:|---:|
 | Momentum Leader (`momentum-leader`) | 377 | 366 | 17 | 6 | 6,1 % |
-| Quality Momentum (`quality-momentum`) | 45 | 42 | 3 | 0 | 6,7 % |
+| Quality Momentum (`quality-momentum`) | 44 | 41 | 3 | 0 | 6,8 % |
 | Future Leader (`future-leader`) | 22 | 20 | 2 | 0 | 9,1 % |
-| Value Momentum (`value-momentum`) | 221 | 216 | 9 | 4 | 5,9 % |
+| Value Momentum (`value-momentum`) | 223 | 218 | 9 | 4 | 5,8 % |
 
 Keine Produktionsstrategie wurde dabei überschrieben. Die Simulation läuft neben der Produktion.
 

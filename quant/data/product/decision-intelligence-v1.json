@@ -1,6 +1,6 @@
 {
  "schemaVersion": "decision-intelligence-1.0.0",
- "generatedAt": "2026-12-02T08:28:51.783Z",
+ "generatedAt": "2026-12-02T09:44:06.628Z",
  "asOf": "2026-12-01",
  "measures": {
   "RADAR_EVENTS_TOTAL": 1940,
@@ -29,20 +29,20 @@
   "HISTORICAL_REPLAY_COVERAGE": {
    "universe": 5338,
    "covered": 5052,
-   "available": 4130,
+   "available": 4118,
    "sufficient": {
-    "m1": 2051,
-    "m3": 1968,
-    "m6": 1913,
-    "m12": 1827
+    "m1": 2060,
+    "m3": 1985,
+    "m6": 1931,
+    "m12": 1846
    },
    "broad": {
     "m6": 728
    },
    "reasons": {
     "NOT_COVERED": 286,
-    "NO_PRICE_CONDITION_TODAY": 875,
-    "NO_COMPARABLE_CASE": 47
+    "NO_PRICE_CONDITION_TODAY": 878,
+    "NO_COMPARABLE_CASE": 56
    }
   },
   "WATCHLIST_TRACKABLE_TITLES": 5305,
@@ -77,7 +77,7 @@
   {
    "question": "was historisch bei derselben Lage geschah",
    "pass": true,
-   "measured": "1913 Titel mit ≥ 10 abgeschlossenen 6-Monats-Fällen"
+   "measured": "1931 Titel mit ≥ 10 abgeschlossenen 6-Monats-Fällen"
   },
   {
    "question": "wie belastbar diese Evidenz ist",
@@ -347,11 +347,11 @@
     "direction": "BEARISH"
    },
    "replay": {
-    "episodes": 18,
+    "episodes": 19,
     "horizon": "m6",
     "evidence": "THIN",
-    "positiveShare": 0.6111111111111112,
-    "medianReturn": 0.20684977644753721
+    "positiveShare": 0.5789473684210527,
+    "medianReturn": 0.09596662030598035
    },
    "factors": 6
   },
@@ -439,11 +439,11 @@
     "direction": "BEARISH"
    },
    "replay": {
-    "episodes": 36,
+    "episodes": 38,
     "horizon": "m6",
     "evidence": "BROAD",
-    "positiveShare": 0.6285714285714286,
-    "medianReturn": 0.16770379589296835
+    "positiveShare": 0.5,
+    "medianReturn": -0.00009647807575274836
    },
    "factors": 6
   },
