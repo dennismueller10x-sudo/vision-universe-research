@@ -1,32 +1,37 @@
 {
   "schemaVersion": "intraday-delivery-watchdog-1.0.0",
   "auftrag": "Owner 21.09.2026 §15/§16: unabhaengiger Waechter der Intraday-Auslieferung",
-  "checkedAt": "2026-12-01T20:55:02.184Z",
+  "checkedAt": "2026-12-02T14:43:20.607Z",
   "site": "https://research.visionuniverse.de",
   "session": {
     "marketState": "OPEN",
-    "localTime": "15:55:02",
-    "localDate": "2026-12-01"
+    "localTime": "09:43:20",
+    "localDate": "2026-12-02"
   },
   "delivered": {
     "ok": true,
     "sessionDate": "2026-12-01",
-    "asOfMs": 1796157600000,
-    "generatedAt": "2026-12-01T20:42:39.652Z"
+    "asOfMs": 1796162100000,
+    "generatedAt": "2026-12-02T08:38:40.238Z"
   },
   "verdict": "WARNING",
   "findings": [
     {
       "severity": "WARNING",
-      "code": "auslieferungVerspaetet",
-      "text": "Die Auslieferung ist 10 min hinter dem Repository."
+      "code": "auslieferungHinterher",
+      "text": "Im Repository liegt 2026-12-02, ausgeliefert wird 2026-12-01. (Karenz: erste 20 min nach Boersenstart)"
+    },
+    {
+      "severity": "WARNING",
+      "code": "seiteStandZuAlt",
+      "text": "Der Intraday-Stand auf der veroeffentlichten Seite ist 1008 min alt (Grenze 30 min). (Karenz: erste 20 min nach Boersenstart)"
     }
   ],
   "facts": {
     "marketState": "OPEN",
-    "expectedSession": "2026-12-01",
-    "snapshotSession": "2026-12-01",
-    "snapshotAgeMinutes": 5,
+    "expectedSession": "2026-12-02",
+    "snapshotSession": "2026-12-02",
+    "snapshotAgeMinutes": 3,
     "deliveredSession": "2026-12-01",
     "lastCycleAgeMinutes": 0,
     "intervalMinutes": 5,
