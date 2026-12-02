@@ -52,8 +52,11 @@ test("a title without a bundle carries its reason, with the number behind it", (
   const work = join(dir, "work", "tiingo", "daily"), out = join(dir, "out");
   mkdirSync(work, { recursive: true });
   /* Dieselbe echte Reihe, auf 60 Handelstage gekuerzt: gueltig in jeder
-     Einzelpruefung, zu kurz fuer die Auswertung. Genau der Fall COOL. */
-  const quelle = JSON.parse(readFileSync(join(root, "quant/data/market/golden-preview/daily/ref_NVDA.json"), "utf8"));
+     Einzelpruefung, zu kurz fuer die Auswertung. Genau der Fall COOL.
+     Eingefrorene Kopie (quant/tests/fixtures/golden-preview, Quell-Commit in
+     der README): der Test laeuft im naechtlichen Marktdaten-Refresh, und ein
+     fehlender Handelstag der Live-Reihe darf den Produktstand nicht anhalten. */
+  const quelle = JSON.parse(readFileSync(new URL("./fixtures/golden-preview/ref_NVDA.json", import.meta.url), "utf8"));
   quelle.bars = quelle.bars.slice(0, 60);
   quelle.updatedAt = quelle.bars.at(-1).date + "T21:00:00.000Z";
   delete quelle.durableUpdatedAt;

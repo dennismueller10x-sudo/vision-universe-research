@@ -123,6 +123,48 @@ export function renderTable(rows) {
     `| \`${r.file}\` | ${r.line}${r.firstFix && r.firstFix !== r.line ? " (Erwartung ab " + r.firstFix + ")" : ""} | ${r.art} | ${r.risiko} | ${r.dates}/${r.tickers}/${r.nums} |`).join("\n") + "\n";
 }
 
+/* TI-14 (02.12.2026): Der Schritt "Contract and regression tests" im naechtlichen Marktdaten-Refresh entscheidet, ob der
+   ganze Produktstand committet wird. Am 01.12.2026 fehlte AAPL/JPM ein Handelstag, zwei Tests lasen Live-Daten mit festen
+   Erwartungen und hielten alles an (#2580). Ein Test in diesem Schritt darf deshalb weder feste Erwartungen auf Live-Daten
+   (fixture-offen) noch eine Zustandspruefung des heutigen Standes (datenzustand-offen) tragen. Die Liste wird aus der
+   Workflow-Datei gelesen, nicht abgeschrieben. */
+export const MATERIALIZE_WORKFLOW = ".github/workflows/product-intelligence-materialization.yml";
+export const MATERIALIZE_STEP = "Contract and regression tests";
+export const GATE_FORBIDDEN = ["datenzustand-offen", "fixture-offen"];
+
+const globRe = (g) => new RegExp("^" + g.replace(/[.+^${}()|[\]\\]/g, "\\$&").replace(/\*/g, "[^/]*") + "$");
+
+/** Testdateien aller `node --test`-Aufrufe im genannten Schritt der Workflow-Datei (Globs gegen `files` aufgeloest). */
+export function gateTestFiles(text, step = MATERIALIZE_STEP, files = listTestFiles()) {
+  const lines = text.split("\n");
+  const start = lines.findIndex((l) => new RegExp("^\\s*-\\s+name:\\s*[\"']?" + step.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "[\"']?\\s*$").test(l));
+  if (start < 0) throw new Error("Schritt '" + step + "' nicht gefunden");
+  const indent = lines[start].search(/\S/);
+  const block = [];
+  for (let i = start + 1; i < lines.length; i++) {
+    const l = lines[i];
+    if (l.trim() && l.search(/\S/) <= indent) break;
+    block.push(l);
+  }
+  const out = [];
+  const body = block.join("\n").replace(/\\\n/g, " ");
+  for (const m of body.matchAll(/node\s+(?:--[\w-]+(?:=\S+)?\s+)*--test\b([^\n;&|]*)/g)) {
+    for (const raw of m[1].trim().split(/\s+/)) {
+      const tok = raw.replace(/^["']|["']$/g, "");
+      if (!/\.test\.(mjs|js)$/.test(tok)) continue;
+      if (tok.includes("*")) { const re = globRe(tok); out.push(...files.filter((f) => re.test(f))); }
+      else out.push(tok);
+    }
+  }
+  return [...new Set(out)];
+}
+
+/** Eintraege der Allowlist, die ein Test des Materialisierungsschritts nicht tragen darf. */
+export function gateViolations(files, reg) {
+  const by = new Map(reg.eintraege.map((e) => [e.file, e]));
+  return files.filter((f) => by.has(f) && GATE_FORBIDDEN.includes(by.get(f).kategorie)).map((f) => f + ": " + by.get(f).kategorie);
+}
+
 export const REGISTRY = "core/registry/test-input-allowlist.json";
 export const loadRegistry = (root = ROOT) => JSON.parse(readFileSync(join(root, REGISTRY), "utf8"));
 
