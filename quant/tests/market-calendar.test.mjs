@@ -24,10 +24,18 @@
    Genau diese Gegenprobe hat einen fehlenden Eintrag gefunden, den keine
    Regel hergibt: 2025-01-09, der nationale Trauertag fuer Praesident
    Carter. Er stand nicht in der Liste, obwohl die Boerse geschlossen war.
+
+   EINGEFROREN (02.12.2026): Die Datenprobe liest die Referenzreihen aus
+   quant/tests/fixtures/golden-preview (Quell-Commit in der README), nicht
+   den Live-Stand. Der Test laeuft im naechtlichen Marktdaten-Refresh
+   (product-intelligence-materialization.yml); fehlt dort einer Reihe ein
+   Handelstag, darf das nicht den ganzen Produktstand anhalten. Dieselbe
+   Probe am Live-Stand und die Fensterdeckung aller veroeffentlichten
+   Tagesreihen melden DQ-PQ-12 und DQ-PQ-13 (core/product-quality.js).
    ========================================================================= */
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync, readdirSync, existsSync } from "node:fs";
+import { readFileSync, readdirSync } from "node:fs";
 import { createRequire } from "node:module";
 
 const require = createRequire(import.meta.url);
@@ -36,8 +44,8 @@ const calendar = require("../config/market-calendar.json");
 const XNYS = calendar.exchanges.XNYS;
 const feiertage = new Set(XNYS.holidays);
 
-const ROOT = new URL("../../", import.meta.url);
-const PREVIEW = new URL("quant/data/market/golden-preview/daily/", ROOT);
+/* Eingefrorene Kopie der fuenf Referenzreihen (nie von Hand aendern). */
+const PREVIEW = new URL("./fixtures/golden-preview/", import.meta.url);
 
 /* ------------------------------------------------------- 1. Die Regel */
 
@@ -131,8 +139,7 @@ test("every recurring holiday follows its published rule", () => {
 /* -------------------------------------------------------- 2. Die Daten */
 
 function referenzreihen() {
-  if (!existsSync(PREVIEW)) return [];
-  return readdirSync(PREVIEW).filter((f) => f.endsWith(".json")).map((f) => ({
+  return readdirSync(PREVIEW).filter((f) => /^ref_.*\.json$/.test(f)).map((f) => ({
     name: f.replace(/^ref_|\.json$/g, ""),
     dates: new Set(JSON.parse(readFileSync(new URL(f, PREVIEW), "utf8")).bars.map((b) => b.date))
   }));
@@ -140,7 +147,8 @@ function referenzreihen() {
 
 test("no reference series trades on a listed holiday, and every trading weekday has one", () => {
   const reihen = referenzreihen();
-  if (reihen.length < 5) return;   /* Der Vorschauausschnitt fehlt in manchen Baeumen. */
+  /* Die Fixture liegt immer im Baum: fehlt eine Reihe, ist die Kopie kaputt. */
+  assert.deepEqual(reihen.map((r) => r.name).sort(), ["AAPL", "JPM", "MSFT", "NVDA", "XOM"]);
   const von = reihen.map((r) => [...r.dates].sort()[0]).sort().at(-1);
   const bis = reihen.map((r) => [...r.dates].sort().at(-1)).sort()[0];
 
@@ -175,23 +183,17 @@ test("the window the technical and signal checks walk lies inside the coverage",
   /* Beide Pruefungen laufen die letzten 261 bis 270 Bars durch. Reicht das
      Fenster eines Titels aus der Deckung heraus, verwerfen sie ihn
      vollstaendig. Gemessen: 152 der 6.482 veroeffentlichten Tagesreihen
-     beginnen ihr Fenster vor 2025-01-01, die frueheste am 2023-01-03. */
+     beginnen ihr Fenster vor 2025-01-01, die frueheste am 2023-01-03.
+     Ob heute jede veroeffentlichte Reihe ihr Fenster in der Deckung hat, ist
+     ein Datenzustand und steht als DQ-PQ-13 in der Datenqualitaet
+     (Alarm statt roter Materialisierung). */
   assert.ok(calendar.coverage.from <= "2023-01-03",
     "die Deckung beginnt nach dem fruehesten gemessenen Fensteranfang");
-  const serien = new URL("quant/data/market/discover-series/", ROOT);
-  if (!existsSync(serien)) return;
-  const dateien = readdirSync(serien).filter((f) => f.endsWith(".json") && f !== "index.json");
-  let ausserhalb = 0, geprueft = 0;
-  for (const f of dateien) {
-    const punkte = JSON.parse(readFileSync(new URL(f, serien), "utf8")).points;
-    if (!Array.isArray(punkte) || !punkte.length) continue;
-    geprueft += 1;
-    const fenster = punkte.slice(-270);
-    if (fenster[0][0] < calendar.coverage.from) ausserhalb += 1;
+  /* Dieselbe Regel an den eingefrorenen Referenzreihen: ihr 270-Bar-Fenster liegt in der Deckung. */
+  for (const f of readdirSync(PREVIEW).filter((n) => /^ref_.*\.json$/.test(n))) {
+    const bars = JSON.parse(readFileSync(new URL(f, PREVIEW), "utf8")).bars;
+    assert.ok(bars.slice(-270)[0].date >= calendar.coverage.from, f + ": 270-Bar-Fenster ausserhalb der Deckung");
   }
-  assert.ok(geprueft > 1000, "zu wenige Reihen geprueft: " + geprueft);
-  assert.equal(ausserhalb, 0,
-    ausserhalb + " von " + geprueft + " Reihen haben ihr 270-Bar-Fenster ausserhalb der Deckung");
 });
 
 test("a date inside the coverage answers with certainty, outside it does not", () => {

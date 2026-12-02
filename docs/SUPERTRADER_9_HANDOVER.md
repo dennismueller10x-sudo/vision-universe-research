@@ -23,7 +23,7 @@ Grundregeln des Repositorys: [CLAUDE.md](../CLAUDE.md). Architektur und Datenflu
 7. [docs/quant/QUANT_FINAL_HANDOVER.md](quant/QUANT_FINAL_HANDOVER.md), Abschnitte B2 (Security Master) und F (V13-Archiv).
 
 **Abgeschlossen** (alles auf `main`):
-- **Kandidaten-Tageslauf:** Workflow, Veröffentlichungsvertrag, Core-Dauerbetrieb, E2E-Prüfung und Alarme (#1137, #1146, #1191, #1198, #1218, #1220). Pages liefert nach dem Kandidatenlauf aus (#1199).
+- **Kandidaten-Tageslauf:** Workflow, Veröffentlichungsvertrag, Core-Dauerbetrieb, E2E-Prüfung und Alarme (#1137, #1146, #1191, #1198, #1218, #1220). Pages liefert nach dem Kandidatenlauf aus (#1199). Die E2E-Prüfung (SF9-E2E) rechnet seit 02.12.2026 am Stand der veröffentlichten Kandidaten (`--as-of`) und prüft DQ-SF8-8 gegen deren auf diesen Stand gekürzte Reihen, die nur in ihrem Temp-Verzeichnis liegen (`data-quality.mjs --sf8-reference-dir`, nie in einem Produktionsworkflow); so bleibt sie im Halbstand zwischen Kurs-Commit und Materialisierung prüfbar, die Regel DQ-SF8-8 ist unverändert.
 - **Einmaliger Kandidaten-Refresh:** Commit `b7c4e9e`, Stand 30.10., DQ-SF8 PASS.
 - **Historische Backtest-Infrastruktur:** Datenseite (#1189), Ausführungsseite (#1190).
 - **Zertifizierungsvorbereitung TOP5:** C02, C01, C08, C12, C03 (#1196).

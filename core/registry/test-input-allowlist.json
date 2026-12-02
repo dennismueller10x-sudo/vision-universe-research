@@ -765,11 +765,11 @@
     },
     {
       "file": "quant/tests/backtest-certification.test.mjs",
-      "kategorie": "fixture-offen",
+      "kategorie": "schema-vertrag",
       "liest": [
         "quant/data"
       ],
-      "grund": "Altbestand 10.11.2026 (Inventur Strang S): feste Erwartungen (Datum/Ticker/Zaehlung) in einer Datei, die Live-Artefakte liest; auf Fixture umstellen.",
+      "grund": "02.12.2026 (TI-14, laeuft im Materialisierungsschritt des Marktdaten-Refresh): die JPM-Reihe der Wochenrendite ist eingefroren (quant/tests/fixtures/golden-preview/ref_JPM.json). Live gelesen werden nur die frisch gebauten Zertifizierungs-, Signal- und Setup-Artefakte fuer Vertragsinvarianten (keine Zertifizierung mit offenem Gate, Sabotage-Gegenproben, Builder mit --out); keine Kurswerte, Kuerzel oder Zaehlungen. Die gezaehlten harten Werte sind synthetische Daten in Engine-Faellen ohne Live-Zugriff.",
       "harteWerte": 20,
       "einfrierenVersucht": "22.11.2026 freeze-frozen-data.mjs: Bündel 9.6 MB (> 2 MB)"
     },
@@ -1036,11 +1036,11 @@
     },
     {
       "file": "quant/tests/factor-evidence.test.mjs",
-      "kategorie": "datenzustand-offen",
+      "kategorie": "schema-vertrag",
       "liest": [
         "quant/data"
       ],
-      "grund": "Altbestand 10.11.2026 (Inventur Strang S): prueft Datenstand gegen Uhr/Frische; in die Datenqualitaet verlegen.",
+      "grund": "02.12.2026 (TI-14, laeuft im Materialisierungsschritt des Marktdaten-Refresh): liest das frisch gebaute factor-evidence-v1 und die Snapshot-Historie nur fuer Zeilenvertraege (Veroeffentlichungsgate, Mindestkomponenten, Zuordnungsregel bei Mehrfachnotierung, Position = Screening-Zaehlung) ueber alle Shards; kein fester Shard, kein Uhrvergleich. Die Breitengrenzen des heutigen Standes (> 5000 Titel, > 10000 Faktoren, > 3000 Boersenwerte, > 50 Mehrfachnotierungen, Snapshots > 5000 Zeilen) meldet DQ-PQ-14. Die gezaehlten harten Werte sind synthetische Daten in Engine-Faellen ohne Live-Zugriff.",
       "harteWerte": 3,
       "einfrierenVersucht": "22.11.2026 freeze-frozen-data.mjs: Bündel 11.1 MB (> 2 MB)"
     },
@@ -1173,16 +1173,6 @@
       "grund": "Altbestand 10.11.2026 (Inventur Strang S): feste Erwartungen (Datum/Ticker/Zaehlung) in einer Datei, die Live-Artefakte liest; auf Fixture umstellen.",
       "harteWerte": 11,
       "einfrierenVersucht": "22.11.2026 freeze-frozen-data.mjs: Bündel 31.4 MB (> 2 MB)"
-    },
-    {
-      "file": "quant/tests/market-calendar.test.mjs",
-      "kategorie": "fixture-offen",
-      "liest": [
-        "quant/data"
-      ],
-      "grund": "Altbestand 10.11.2026 (Inventur Strang S): feste Erwartungen (Datum/Ticker/Zaehlung) in einer Datei, die Live-Artefakte liest; auf Fixture umstellen.",
-      "harteWerte": 1,
-      "einfrierenVersucht": "22.11.2026 freeze-frozen-data.mjs: Bündel 7.6 MB (> 2 MB)"
     },
     {
       "file": "quant/tests/market-data-freshness-p0.test.mjs",
@@ -1917,11 +1907,11 @@
     },
     {
       "file": "quant/tests/technical-unavailability.test.mjs",
-      "kategorie": "fixture-offen",
+      "kategorie": "schema-vertrag",
       "liest": [
         "quant/data"
       ],
-      "grund": "Altbestand 10.11.2026 (Inventur Strang S): feste Erwartungen (Datum/Ticker/Zaehlung) in einer Datei, die Live-Artefakte liest; auf Fixture umstellen.",
+      "grund": "02.12.2026 (TI-14, laeuft im Materialisierungsschritt des Marktdaten-Refresh): die Kursreihe des Produzentenfalls ist eingefroren (quant/tests/fixtures/golden-preview/ref_NVDA.json). Live gelesen werden nur Faehigkeitsliste und technical-signals-v1 fuer Vertraege zwischen Artefakt und Dienst (ein veroeffentlichtes Bundle wird ausgeliefert, ohne Bundle steht der Grund je Titel); kein fester Titel. Die gezaehlten harten Werte sind synthetische Daten in splitReason-/Kalenderfaellen ohne Live-Zugriff.",
       "harteWerte": 6
     },
     {

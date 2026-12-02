@@ -219,7 +219,19 @@ const shards = existsSync(ARTIFACT_DIR)
    Diese Unterscheidung wird hier gemessen und nicht angenommen: ist das
    Artefakt aktuell, laufen die Tests vollstaendig; ist es ueberholt,
    pruefen sie stattdessen, dass es sich sauber als ueberholt zu erkennen
-   gibt. Was NICHT passiert: stillschweigend durchwinken. */
+   gibt. Was NICHT passiert: stillschweigend durchwinken.
+
+   LIVE NUR FUER DEN VERTRAG (02.12.2026): Diese Datei laeuft im
+   naechtlichen Marktdaten-Refresh (product-intelligence-materialization.yml)
+   gegen das frisch gebaute Artefakt. Sie prueft dort nur, was fuer jede
+   Zeile gilt (Veroeffentlichungsgate, Mindestkomponenten, Zuordnungsregel)
+   und dass ueberhaupt etwas geprueft wurde. Die Breite des heutigen Standes
+   (> 5000 Titel, > 10000 Faktoren, > 50 Mehrfachnotierungen ...) ist ein
+   Datenzustand und steht mit denselben Grenzen als DQ-PQ-14 in der
+   Datenqualitaet (core/product-quality.js) - dort als frueher Alarm.
+   Die Mindestbreiten bleiben ZUSAETZLICH hier im Tor: ein einzelner
+   fehlender Titel kann sie nicht reissen, nur ein flaechiger Einbruch,
+   und der darf nicht ausgeliefert werden (Steuerung/BP 02.12.2026). */
 const publishedSummary = JSON.parse(readFileSync(join(ARTIFACT_DIR, "summary.json"), "utf8"));
 const artifactIsCurrent = publishedSummary.methodologyVersion === FactorEvidence.METHODOLOGY_VERSION &&
   publishedSummary.derivedFrom === FactorEvidence.DERIVED_FROM;
@@ -275,6 +287,7 @@ test("every published security passes the publication gate and the contract mini
       checked += 1;
     }
   }
+  /* Nicht gruen ueber nichts; die Breite (> 5000 / > 10000) meldet DQ-PQ-14. */
   assert.ok(checked > 5000, "expected broad coverage, got " + checked);
   assert.ok(available > 10000, "expected a substantial number of available factors, got " + available);
 });
@@ -301,7 +314,7 @@ test("the snapshot history has started, is versioned by methodology and is immut
     assert.equal(snapshot.namespace, FactorEvidence.NAMESPACE);
     assert.equal(snapshot.asOf, date, "the file name and the recorded date must agree");
     assert.equal(snapshot.fields.length, FactorEvidence.FACTOR_ORDER.length);
-    assert.ok(Object.keys(snapshot.rows).length > 5000);
+    assert.ok(Object.keys(snapshot.rows).length > 5000, date + ": snapshot narrower than the broad universe (also DQ-PQ-14)");
     /* Every snapshot carries a hash over its own content. */
     assert.match(String(snapshot.contentHash), /^[a-f0-9]{16}$/);
   });
@@ -381,7 +394,7 @@ test("a published snapshot survives a later run that would compute it differentl
      A later run recomputing a past cutoff differently is therefore the
      normal case. The materializer's own rule already says what to do with
      it: a comparison point has to be a value that was PUBLISHED on that
-     date, not one recomputed today. So the published file stands and the
+     date, not one recomputed later. So the published file stands and the
      recomputation is simply not a snapshot - it must not abort the run,
      and it must not pass in silence either. */
   const source = await readFile(new URL("../../scripts/quant/build-factor-evidence.mjs", import.meta.url), "utf8");
@@ -496,10 +509,10 @@ test("ein Titel mit genug Historie bekommt die Handelstag-Begruendung nicht", ()
   assert.equal(risiko.history, null);
 });
 
-test("das Artefakt veroeffentlicht die Tiefe der Geschaeftsjahre", async () => {
-  const shard = JSON.parse(gunzipSync(await readFile(
-    new URL("../data/product/factor-evidence-v1/AA.json.gz", import.meta.url))).toString("utf8"));
-  const zeilen = Object.values(shard.securities);
+test("das Artefakt veroeffentlicht die Tiefe der Geschaeftsjahre", () => {
+  /* Jede Zeile jedes Shards, nicht ein fester Shard: ein bestimmter Anfangsbuchstabe ist kein Vertrag. */
+  const zeilen = shards.flatMap((name) => Object.values(JSON.parse(gunzipSync(readFileSync(join(ARTIFACT_DIR, name))).toString("utf8")).securities));
+  assert.ok(zeilen.length > 0, "keine Zeile gelesen");
   assert.ok(zeilen.every((r) => "fundamentalYears" in r), "fundamentalYears fehlt an einer Zeile");
   const mitTiefe = zeilen.filter((r) => Number.isFinite(r.fundamentalYears) && r.fundamentalYears > 0);
   assert.ok(mitTiefe.length > 0, "kein einziger Titel nennt eine Jahrestiefe");
@@ -539,6 +552,8 @@ test("keine Bewertung, wo der Anteilsbestand keiner Notierung zuzuordnen ist", a
     }
   }
 
+  /* Die Regel muss irgendwo greifen und Boersenwerte muessen bleiben (sonst prueft dieser Fall nichts);
+     die Breite (> 3000 Boersenwerte, > 50 Mehrfachnotierungen) meldet DQ-PQ-14. */
   assert.ok(mitGrund > 0, "kein einziger Titel traegt den Grund - die Regel greift nicht");
   assert.ok(mitBoersenwert > 3000, "die Boersenwerte sind flaechendeckend verschwunden: " + mitBoersenwert);
 
@@ -648,7 +663,8 @@ test("veroeffentlichte Position = gezaehlte Position aus dem Screening-Artefakt"
   const dist = Object.fromEntries(FactorEvidence.FACTOR_ORDER.map((id, i) => [id,
     Object.values(sc.rows).map((r) => r[i]).filter((v) => typeof v === "number").sort((a, b) => a - b)]));
   let geprueft = 0;
-  for (const f of readdirSync(dir).filter((n) => n.endsWith(".json.gz") && !/screening|summary/.test(n)).slice(0, 40)) {
+  /* Alle Shards statt einer festen Stichprobe von 40 (02.12.2026). */
+  for (const f of readdirSync(dir).filter((n) => n.endsWith(".json.gz") && !/screening|summary/.test(n))) {
     const shard = JSON.parse(gunzipSync(readFileSync(join(dir, f))));
     if (!shard.bandSemantics) return;   /* Artefakt vor 2.0.0: der Produktdienst zaehlt selbst */
     assert.equal(shard.bandSemantics.version, FactorEvidence.BAND_SEMANTICS_VERSION);

@@ -9964,7 +9964,7 @@
    "createdAt": "2026-11-27",
    "rev": 1,
    "state": "DEVELOPING",
-   "checkedAt": "2026-11-27",
+   "checkedAt": "2026-11-30",
    "revisions": [
     {
      "rev": 1,
@@ -10115,7 +10115,7 @@
    "createdAt": "2026-11-27",
    "rev": 1,
    "state": "CONFIRMED",
-   "checkedAt": "2026-11-27",
+   "checkedAt": "2026-11-30",
    "revisions": [
     {
      "rev": 1,
@@ -14944,7 +14944,7 @@
    "createdAt": "2026-11-20",
    "rev": 1,
    "state": "CONFIRMED",
-   "checkedAt": "2026-11-27",
+   "checkedAt": "2026-11-30",
    "revisions": [
     {
      "rev": 1,
@@ -17243,7 +17243,7 @@
    "createdAt": "2026-11-20",
    "rev": 1,
    "state": "DEVELOPING",
-   "checkedAt": "2026-11-27",
+   "checkedAt": "2026-11-30",
    "revisions": [
     {
      "rev": 1,
@@ -17695,7 +17695,7 @@
    "createdAt": "2026-10-06",
    "rev": 1,
    "state": "CONFIRMED",
-   "checkedAt": "2026-11-27",
+   "checkedAt": "2026-11-30",
    "revisions": [
     {
      "rev": 1,
@@ -17872,7 +17872,7 @@
    "createdAt": "2026-10-06",
    "rev": 1,
    "state": "DEVELOPING",
-   "checkedAt": "2026-11-27",
+   "checkedAt": "2026-11-30",
    "revisions": [
     {
      "rev": 1,
@@ -25129,7 +25129,7 @@
    "createdAt": "2026-11-20",
    "rev": 1,
    "state": "DEVELOPING",
-   "checkedAt": "2026-11-27",
+   "checkedAt": "2026-11-30",
    "revisions": [
     {
      "rev": 1,
@@ -25212,7 +25212,7 @@
    "createdAt": "2026-10-06",
    "rev": 1,
    "state": "CONFIRMED",
-   "checkedAt": "2026-11-27",
+   "checkedAt": "2026-11-30",
    "revisions": [
     {
      "rev": 1,
@@ -26575,7 +26575,7 @@
    "createdAt": "2026-11-20",
    "rev": 1,
    "state": "DEVELOPING",
-   "checkedAt": "2026-11-27",
+   "checkedAt": "2026-11-30",
    "revisions": [
     {
      "rev": 1,
@@ -26645,7 +26645,7 @@
    "createdAt": "2026-11-20",
    "rev": 1,
    "state": "DEVELOPING",
-   "checkedAt": "2026-11-27",
+   "checkedAt": "2026-11-30",
    "revisions": [
     {
      "rev": 1,
@@ -32738,6 +32738,82 @@
     }
    ]
   },
+  "ALIT|1W|FLAT|297|1|NEXT_MOVE|Folgebewegung": {
+   "id": "ALIT|1W|FLAT|297|1|NEXT_MOVE|Folgebewegung",
+   "symbol": "ALIT",
+   "timeframe": "1W",
+   "key": "FLAT|297|1|NEXT_MOVE|Folgebewegung",
+   "type": "NEXT_MOVE",
+   "label": "Mögliche Folgebewegung nach Korrektur",
+   "direction": "DOWN",
+   "source": "PRIMARY",
+   "role": "PRIMARY",
+   "createdAt": "2026-11-30",
+   "rev": 1,
+   "state": "CONFIRMED",
+   "checkedAt": "2026-11-30",
+   "revisions": [
+    {
+     "rev": 1,
+     "frozenAt": "2026-11-30",
+     "signature": "FLAT|297|1|NEXT_MOVE|Folgebewegung|21.74|0|10.89||21.74|11.38|BASE:10.85-15.00998,EXTENDED:4.11998-10.85",
+     "anchor": {
+      "price": 21.74,
+      "time": "2026-07-17",
+      "provisional": false,
+      "text": "Ende der Vorwelle"
+     },
+     "reference": {
+      "label": "Länge der Korrektur",
+      "length": 10.89,
+      "net13": null
+     },
+     "zones": [
+      {
+       "tier": "BASE",
+       "low": 10.85,
+       "high": 15.00998,
+       "stateAtFreeze": "PASSED"
+      },
+      {
+       "tier": "EXTENDED",
+       "low": 4.11998,
+       "high": 10.85,
+       "stateAtFreeze": "INSIDE"
+      }
+     ],
+     "invalidation": {
+      "price": 21.74,
+      "direction": "above",
+      "ruleId": "PATTERN_END"
+     },
+     "confirmation": {
+      "price": 11.38,
+      "ruleId": "S3_CORRECTION_COMPLETE"
+     },
+     "confirmationPassedAtFreeze": true,
+     "versions": {
+      "projection": "elliott-projection-1.3.0",
+      "elliott": "elliott-3.4.0",
+      "ruleSet": "elliott-rules-3.1.0",
+      "api": "vu-ti-api-3.0.0"
+     }
+    }
+   ],
+   "events": [
+    {
+     "d": "2026-11-30",
+     "type": "CREATED",
+     "rev": 1
+    },
+    {
+     "d": "2026-11-30",
+     "type": "CONFIRMED",
+     "rev": 1,
+     "atCreation": true
+    }
+   ]
+  },
   "ALIT|1W|IMPULSE|2021-09-10|-1|WAVE_3|3": {
    "id": "ALIT|1W|IMPULSE|2021-09-10|-1|WAVE_3|3",
    "symbol": "ALIT",
@@ -32828,6 +32904,82 @@
     {
      "d": "2026-10-16",
      "type": "ARCHIVED",
+     "rev": 1
+    }
+   ]
+  },
+  "ALIT|1W|ZIGZAG|2025-04-04|1|NEXT_MOVE|Folgebewegung": {
+   "id": "ALIT|1W|ZIGZAG|2025-04-04|1|NEXT_MOVE|Folgebewegung",
+   "symbol": "ALIT",
+   "timeframe": "1W",
+   "key": "ZIGZAG|2025-04-04|1|NEXT_MOVE|Folgebewegung",
+   "type": "NEXT_MOVE",
+   "label": "Mögliche Folgebewegung nach Korrektur",
+   "direction": "DOWN",
+   "source": "ALTERNATIVE",
+   "role": "ALTERNATIVE",
+   "createdAt": "2026-11-30",
+   "rev": 1,
+   "state": "DEVELOPING",
+   "checkedAt": "2026-11-30",
+   "revisions": [
+    {
+     "rev": 1,
+     "frozenAt": "2026-11-30",
+     "signature": "ZIGZAG|2025-04-04|1|NEXT_MOVE|Folgebewegung|119.6|0|24||119.6|104|BASE:95.6-104.768,EXTENDED:80.768-95.6,EXTREME:56.768-80.768",
+     "anchor": {
+      "price": 119.6,
+      "time": "2025-07-03",
+      "provisional": false,
+      "text": "Ende der Vorwelle"
+     },
+     "reference": {
+      "label": "Länge der Korrektur",
+      "length": 24,
+      "net13": null
+     },
+     "zones": [
+      {
+       "tier": "BASE",
+       "low": 95.6,
+       "high": 104.768,
+       "stateAtFreeze": "PASSED"
+      },
+      {
+       "tier": "EXTENDED",
+       "low": 80.768,
+       "high": 95.6,
+       "stateAtFreeze": "PASSED"
+      },
+      {
+       "tier": "EXTREME",
+       "low": 56.768,
+       "high": 80.768,
+       "stateAtFreeze": "PASSED"
+      }
+     ],
+     "invalidation": {
+      "price": 119.6,
+      "direction": "above",
+      "ruleId": "PATTERN_END"
+     },
+     "confirmation": {
+      "price": 104,
+      "ruleId": "S3_CORRECTION_COMPLETE"
+     },
+     "confirmationPassedAtFreeze": true,
+     "versions": {
+      "projection": "elliott-projection-1.3.0",
+      "elliott": "elliott-3.4.0",
+      "ruleSet": "elliott-rules-3.1.0",
+      "api": "vu-ti-api-3.0.0"
+     }
+    }
+   ],
+   "events": [
+    {
+     "d": "2026-11-30",
+     "type": "CREATED",
      "rev": 1
     }
    ]
@@ -34453,7 +34605,7 @@
    "createdAt": "2026-11-20",
    "rev": 1,
    "state": "CONFIRMED",
-   "checkedAt": "2026-11-27",
+   "checkedAt": "2026-11-30",
    "revisions": [
     {
      "rev": 1,
@@ -40552,7 +40704,7 @@
    "createdAt": "2026-10-09",
    "rev": 1,
    "state": "DEVELOPING",
-   "checkedAt": "2026-11-27",
+   "checkedAt": "2026-11-30",
    "revisions": [
     {
      "rev": 1,
@@ -48282,8 +48434,8 @@
    "role": "EXPLORE_HIGHLIGHT",
    "createdAt": "2026-11-06",
    "rev": 1,
-   "state": "CONFIRMED",
-   "checkedAt": "2026-11-27",
+   "state": "ARCHIVED",
+   "checkedAt": "2026-11-30",
    "revisions": [
     {
      "rev": 1,
@@ -48337,6 +48489,17 @@
      "type": "CONFIRMED",
      "rev": 1,
      "close": 19.1
+    },
+    {
+     "d": "2026-11-30",
+     "type": "RELABELLED",
+     "rev": 1,
+     "note": "Die Zählung liefert diese These nicht mehr (andere Lesart oder Abschluss)."
+    },
+    {
+     "d": "2026-11-30",
+     "type": "ARCHIVED",
+     "rev": 1
     }
    ]
   },
@@ -52250,7 +52413,7 @@
    "createdAt": "2026-11-27",
    "rev": 1,
    "state": "CONFIRMED",
-   "checkedAt": "2026-11-27",
+   "checkedAt": "2026-11-30",
    "revisions": [
     {
      "rev": 1,
@@ -55201,6 +55364,82 @@
      "d": "2026-10-16",
      "type": "ARCHIVED",
      "rev": 2
+    }
+   ]
+  },
+  "AREC|1W|ZIGZAG|2025-04-04|1|WAVE_C|C": {
+   "id": "AREC|1W|ZIGZAG|2025-04-04|1|WAVE_C|C",
+   "symbol": "AREC",
+   "timeframe": "1W",
+   "key": "ZIGZAG|2025-04-04|1|WAVE_C|C",
+   "type": "WAVE_C",
+   "label": "Mögliche Welle C · Wochenchart",
+   "direction": "UP",
+   "source": "EXPLORE",
+   "role": "EXPLORE_HIGHLIGHT",
+   "createdAt": "2026-11-30",
+   "rev": 1,
+   "state": "DEVELOPING",
+   "checkedAt": "2026-11-30",
+   "revisions": [
+    {
+     "rev": 1,
+     "frozenAt": "2026-11-30",
+     "signature": "ZIGZAG|2025-04-04|1|WAVE_C|C|0.905|0|3.962||0.408|4.37|BASE:3.353516-4.867,EXTENDED:4.867-7.315516,EXTREME:7.315516-11.277516",
+     "anchor": {
+      "price": 0.905,
+      "time": "2026-11-20",
+      "provisional": false,
+      "text": "Ende der Vorwelle"
+     },
+     "reference": {
+      "label": "Länge von Welle A",
+      "length": 3.962,
+      "net13": null
+     },
+     "zones": [
+      {
+       "tier": "BASE",
+       "low": 3.353516,
+       "high": 4.867,
+       "stateAtFreeze": "OPEN"
+      },
+      {
+       "tier": "EXTENDED",
+       "low": 4.867,
+       "high": 7.315516,
+       "stateAtFreeze": "OPEN"
+      },
+      {
+       "tier": "EXTREME",
+       "low": 7.315516,
+       "high": 11.277516,
+       "stateAtFreeze": "OPEN"
+      }
+     ],
+     "invalidation": {
+      "price": 0.408,
+      "direction": "below",
+      "ruleId": "B_NOT_BEYOND_A_ORIGIN"
+     },
+     "confirmation": {
+      "price": 4.37,
+      "ruleId": "C_BEYOND_A_END"
+     },
+     "confirmationPassedAtFreeze": false,
+     "versions": {
+      "projection": "elliott-projection-1.3.0",
+      "elliott": "elliott-3.4.0",
+      "ruleSet": "elliott-rules-3.1.0",
+      "api": "vu-ti-api-3.0.0"
+     }
+    }
+   ],
+   "events": [
+    {
+     "d": "2026-11-30",
+     "type": "CREATED",
+     "rev": 1
     }
    ]
   },
@@ -64520,7 +64759,7 @@
    "createdAt": "2026-11-27",
    "rev": 1,
    "state": "DEVELOPING",
-   "checkedAt": "2026-11-27",
+   "checkedAt": "2026-11-30",
    "revisions": [
     {
      "rev": 1,
@@ -70059,7 +70298,7 @@
    "createdAt": "2026-11-20",
    "rev": 1,
    "state": "DEVELOPING",
-   "checkedAt": "2026-11-27",
+   "checkedAt": "2026-11-30",
    "revisions": [
     {
      "rev": 1,
@@ -70136,7 +70375,7 @@
    "createdAt": "2026-11-20",
    "rev": 1,
    "state": "CONFIRMED",
-   "checkedAt": "2026-11-27",
+   "checkedAt": "2026-11-30",
    "revisions": [
     {
      "rev": 1,
@@ -90353,6 +90592,76 @@
     }
    ]
   },
+  "BCHT|1W|ZIGZAG|2024-03-01|-1|WAVE_C|C": {
+   "id": "BCHT|1W|ZIGZAG|2024-03-01|-1|WAVE_C|C",
+   "symbol": "BCHT",
+   "timeframe": "1W",
+   "key": "ZIGZAG|2024-03-01|-1|WAVE_C|C",
+   "type": "WAVE_C",
+   "label": "Mögliche Welle C · Wochenchart",
+   "direction": "DOWN",
+   "source": "EXPLORE",
+   "role": "EXPLORE_HIGHLIGHT",
+   "createdAt": "2026-11-30",
+   "rev": 1,
+   "state": "CONFIRMED",
+   "checkedAt": "2026-11-30",
+   "revisions": [
+    {
+     "rev": 1,
+     "frozenAt": "2026-11-30",
+     "signature": "ZIGZAG|2024-03-01|-1|WAVE_C|C|4.47|0|3.98||6.25|2.27|BASE:0.49-2.01036",
+     "anchor": {
+      "price": 4.47,
+      "time": "2025-12-12",
+      "provisional": false,
+      "text": "Ende der Vorwelle"
+     },
+     "reference": {
+      "label": "Länge von Welle A",
+      "length": 3.98,
+      "net13": null
+     },
+     "zones": [
+      {
+       "tier": "BASE",
+       "low": 0.49,
+       "high": 2.01036,
+       "stateAtFreeze": "INSIDE"
+      }
+     ],
+     "invalidation": {
+      "price": 6.25,
+      "direction": "above",
+      "ruleId": "B_NOT_BEYOND_A_ORIGIN"
+     },
+     "confirmation": {
+      "price": 2.27,
+      "ruleId": "C_BEYOND_A_END"
+     },
+     "confirmationPassedAtFreeze": true,
+     "versions": {
+      "projection": "elliott-projection-1.3.0",
+      "elliott": "elliott-3.4.0",
+      "ruleSet": "elliott-rules-3.1.0",
+      "api": "vu-ti-api-3.0.0"
+     }
+    }
+   ],
+   "events": [
+    {
+     "d": "2026-11-30",
+     "type": "CREATED",
+     "rev": 1
+    },
+    {
+     "d": "2026-11-30",
+     "type": "CONFIRMED",
+     "rev": 1,
+     "atCreation": true
+    }
+   ]
+  },
   "BCH|1W|IMPULSE|2020-10-16|1|WAVE_3|3": {
    "id": "BCH|1W|IMPULSE|2020-10-16|1|WAVE_3|3",
    "symbol": "BCH",
@@ -99955,7 +100264,7 @@
    "createdAt": "2026-11-20",
    "rev": 1,
    "state": "DEVELOPING",
-   "checkedAt": "2026-11-27",
+   "checkedAt": "2026-11-30",
    "revisions": [
     {
      "rev": 1,
@@ -100026,7 +100335,7 @@
    "createdAt": "2026-11-20",
    "rev": 1,
    "state": "CONFIRMED",
-   "checkedAt": "2026-11-27",
+   "checkedAt": "2026-11-30",
    "revisions": [
     {
      "rev": 1,
@@ -104480,7 +104789,7 @@
    "createdAt": "2026-11-27",
    "rev": 1,
    "state": "CONFIRMED",
-   "checkedAt": "2026-11-27",
+   "checkedAt": "2026-11-30",
    "revisions": [
     {
      "rev": 1,
@@ -104546,8 +104855,15 @@
      "type": "CONFIRMED",
      "rev": 1,
      "atCreation": true
+    },
+    {
+     "d": "2026-11-30",
+     "type": "WITHHELD",
+     "rev": 1,
+     "note": "Die Projektion wird derzeit nicht angezeigt (keine verlässliche Zählung oder Datenproblem); die eingefrorene These wird weiter verfolgt."
     }
-   ]
+   ],
+   "withheld": true
   },
   "BIOX|1W|FLAT|2026-07-02|1|WAVE_C|C": {
    "id": "BIOX|1W|FLAT|2026-07-02|1|WAVE_C|C",
@@ -105001,7 +105317,7 @@
    "createdAt": "2026-11-20",
    "rev": 1,
    "state": "CONFIRMED",
-   "checkedAt": "2026-11-27",
+   "checkedAt": "2026-11-30",
    "revisions": [
     {
      "rev": 1,
@@ -105083,7 +105399,7 @@
    "createdAt": "2026-11-20",
    "rev": 1,
    "state": "CONFIRMED",
-   "checkedAt": "2026-11-27",
+   "checkedAt": "2026-11-30",
    "revisions": [
     {
      "rev": 1,
@@ -105866,7 +106182,7 @@
    "createdAt": "2026-11-13",
    "rev": 1,
    "state": "DEVELOPING",
-   "checkedAt": "2026-11-27",
+   "checkedAt": "2026-11-30",
    "revisions": [
     {
      "rev": 1,
@@ -108912,7 +109228,7 @@
    "createdAt": "2026-11-20",
    "rev": 1,
    "state": "DEVELOPING",
-   "checkedAt": "2026-11-27",
+   "checkedAt": "2026-11-30",
    "revisions": [
     {
      "rev": 1,
@@ -109076,7 +109392,7 @@
    "createdAt": "2026-11-20",
    "rev": 1,
    "state": "DEVELOPING",
-   "checkedAt": "2026-11-27",
+   "checkedAt": "2026-11-30",
    "revisions": [
     {
      "rev": 1,
@@ -110348,6 +110664,70 @@
     }
    ]
   },
+  "BLND|1W|IMPULSE|2024-12-06|-1|WAVE_3|3": {
+   "id": "BLND|1W|IMPULSE|2024-12-06|-1|WAVE_3|3",
+   "symbol": "BLND",
+   "timeframe": "1W",
+   "key": "IMPULSE|2024-12-06|-1|WAVE_3|3",
+   "type": "WAVE_3",
+   "label": "Mögliche Welle 3 · Alternative Lesart",
+   "direction": "DOWN",
+   "source": "MOTIVE_ALTERNATIVE",
+   "role": "MOTIVE_ALTERNATIVE",
+   "createdAt": "2026-11-30",
+   "rev": 1,
+   "state": "DEVELOPING",
+   "checkedAt": "2026-11-30",
+   "revisions": [
+    {
+     "rev": 1,
+     "frozenAt": "2026-11-30",
+     "signature": "IMPULSE|2024-12-06|-1|WAVE_3|3|4.3|1|2.62||5.35|2.73|BASE:0.06084-1.68",
+     "anchor": {
+      "price": 4.3,
+      "time": "2025-09-12",
+      "provisional": true,
+      "text": "vorläufig: laufendes Extrem der Vorwelle"
+     },
+     "reference": {
+      "label": "Länge von Welle 1",
+      "length": 2.62,
+      "net13": null
+     },
+     "zones": [
+      {
+       "tier": "BASE",
+       "low": 0.06084,
+       "high": 1.68,
+       "stateAtFreeze": "INSIDE"
+      }
+     ],
+     "invalidation": {
+      "price": 5.35,
+      "direction": "above",
+      "ruleId": "W2_NOT_BEYOND_W1_ORIGIN"
+     },
+     "confirmation": {
+      "price": 2.73,
+      "ruleId": "W3_BEYOND_W1_END"
+     },
+     "confirmationPassedAtFreeze": true,
+     "versions": {
+      "projection": "elliott-projection-1.3.0",
+      "elliott": "elliott-3.4.0",
+      "ruleSet": "elliott-rules-3.1.0",
+      "api": "vu-ti-api-3.0.0"
+     }
+    }
+   ],
+   "events": [
+    {
+     "d": "2026-11-30",
+     "type": "CREATED",
+     "rev": 1
+    }
+   ]
+  },
   "BLND|1W|TRIPLE_ZIGZAG|93|1|NEXT_MOVE|Folgebewegung": {
    "id": "BLND|1W|TRIPLE_ZIGZAG|93|1|NEXT_MOVE|Folgebewegung",
    "symbol": "BLND",
@@ -110361,7 +110741,7 @@
    "createdAt": "2026-10-06",
    "rev": 1,
    "state": "CONFIRMED",
-   "checkedAt": "2026-11-27",
+   "checkedAt": "2026-11-30",
    "revisions": [
     {
      "rev": 1,
@@ -110449,7 +110829,7 @@
    "createdAt": "2026-10-06",
    "rev": 1,
    "state": "CONFIRMED",
-   "checkedAt": "2026-11-27",
+   "checkedAt": "2026-11-30",
    "revisions": [
     {
      "rev": 1,
@@ -110623,9 +111003,9 @@
    "source": "EXPLORE",
    "role": "EXPLORE_HIGHLIGHT",
    "createdAt": "2026-11-20",
-   "rev": 1,
-   "state": "CONFIRMED",
-   "checkedAt": "2026-11-27",
+   "rev": 2,
+   "state": "DEVELOPING",
+   "checkedAt": "2026-11-30",
    "revisions": [
     {
      "rev": 1,
@@ -110636,6 +111016,52 @@
       "time": "2025-09-12",
       "provisional": false,
       "text": "Ende der Vorwelle"
+     },
+     "reference": {
+      "label": "Länge von Welle A",
+      "length": 2.62,
+      "net13": null
+     },
+     "zones": [
+      {
+       "tier": "BASE",
+       "low": 1.68,
+       "high": 2.68084,
+       "stateAtFreeze": "PASSED"
+      },
+      {
+       "tier": "EXTENDED",
+       "low": 0.06084,
+       "high": 1.68,
+       "stateAtFreeze": "INSIDE"
+      }
+     ],
+     "invalidation": {
+      "price": 5.35,
+      "direction": "above",
+      "ruleId": "B_NOT_BEYOND_A_ORIGIN"
+     },
+     "confirmation": {
+      "price": 2.73,
+      "ruleId": "C_BEYOND_A_END"
+     },
+     "confirmationPassedAtFreeze": true,
+     "versions": {
+      "projection": "elliott-projection-1.3.0",
+      "elliott": "elliott-3.4.0",
+      "ruleSet": "elliott-rules-3.1.0",
+      "api": "vu-ti-api-3.0.0"
+     }
+    },
+    {
+     "rev": 2,
+     "frozenAt": "2026-11-30",
+     "signature": "ZIGZAG|2024-12-06|-1|WAVE_C|C|4.3|1|2.62||5.35|2.73|BASE:1.68-2.68084,EXTENDED:0.06084-1.68",
+     "anchor": {
+      "price": 4.3,
+      "time": "2025-09-12",
+      "provisional": true,
+      "text": "vorläufig: laufendes Extrem der Vorwelle"
      },
      "reference": {
       "label": "Länge von Welle A",
@@ -110685,6 +111111,12 @@
      "type": "CONFIRMED",
      "rev": 1,
      "atCreation": true
+    },
+    {
+     "d": "2026-11-30",
+     "type": "REVISED",
+     "rev": 2,
+     "note": "Anker oder Grenzen der Zählung haben sich geändert – neue Revision, die vorige bleibt erhalten."
     }
    ]
   },
@@ -116959,7 +117391,7 @@
    "createdAt": "2026-10-06",
    "rev": 1,
    "state": "DEVELOPING",
-   "checkedAt": "2026-11-27",
+   "checkedAt": "2026-11-30",
    "revisions": [
     {
      "rev": 1,
@@ -117291,7 +117723,7 @@
    "createdAt": "2026-11-13",
    "rev": 1,
    "state": "EXTENDED_PROJECTION_REACHED",
-   "checkedAt": "2026-11-27",
+   "checkedAt": "2026-11-30",
    "revisions": [
     {
      "rev": 1,
@@ -118174,7 +118606,7 @@
    "createdAt": "2026-11-20",
    "rev": 1,
    "state": "DEVELOPING",
-   "checkedAt": "2026-11-27",
+   "checkedAt": "2026-11-30",
    "revisions": [
     {
      "rev": 1,
@@ -118350,7 +118782,7 @@
    "createdAt": "2026-11-20",
    "rev": 1,
    "state": "DEVELOPING",
-   "checkedAt": "2026-11-27",
+   "checkedAt": "2026-11-30",
    "revisions": [
     {
      "rev": 1,
@@ -119565,6 +119997,152 @@
     }
    ]
   },
+  "BRAG|1W|TRIANGLE|168|1|THRUST|Ausbruch": {
+   "id": "BRAG|1W|TRIANGLE|168|1|THRUST|Ausbruch",
+   "symbol": "BRAG",
+   "timeframe": "1W",
+   "key": "TRIANGLE|168|1|THRUST|Ausbruch",
+   "type": "THRUST",
+   "label": "Möglicher Ausbruch aus dem Dreieck",
+   "direction": "DOWN",
+   "source": "PRIMARY",
+   "role": "PRIMARY",
+   "createdAt": "2026-11-30",
+   "rev": 1,
+   "state": "DEVELOPING",
+   "checkedAt": "2026-11-30",
+   "revisions": [
+    {
+     "rev": 1,
+     "frozenAt": "2026-11-30",
+     "signature": "TRIANGLE|168|1|THRUST|Ausbruch|4.65|0|2.47||4.65|4.17|BASE:2.18-3.12354,EXTENDED:0.65354-2.18",
+     "anchor": {
+      "price": 4.65,
+      "time": "2025-07-18",
+      "provisional": false,
+      "text": "Ende der Vorwelle"
+     },
+     "reference": {
+      "label": "Breite von Welle A",
+      "length": 2.47,
+      "net13": null
+     },
+     "zones": [
+      {
+       "tier": "BASE",
+       "low": 2.18,
+       "high": 3.12354,
+       "stateAtFreeze": "PASSED"
+      },
+      {
+       "tier": "EXTENDED",
+       "low": 0.65354,
+       "high": 2.18,
+       "stateAtFreeze": "PASSED"
+      }
+     ],
+     "invalidation": {
+      "price": 4.65,
+      "direction": "above",
+      "ruleId": "PATTERN_END"
+     },
+     "confirmation": {
+      "price": 4.17,
+      "ruleId": "S4_TRIANGLE_THRUST"
+     },
+     "confirmationPassedAtFreeze": true,
+     "versions": {
+      "projection": "elliott-projection-1.3.0",
+      "elliott": "elliott-3.4.0",
+      "ruleSet": "elliott-rules-3.1.0",
+      "api": "vu-ti-api-3.0.0"
+     }
+    }
+   ],
+   "events": [
+    {
+     "d": "2026-11-30",
+     "type": "CREATED",
+     "rev": 1
+    }
+   ]
+  },
+  "BRAG|1W|ZIGZAG|2026-03-13|1|NEXT_MOVE|Folgebewegung": {
+   "id": "BRAG|1W|ZIGZAG|2026-03-13|1|NEXT_MOVE|Folgebewegung",
+   "symbol": "BRAG",
+   "timeframe": "1W",
+   "key": "ZIGZAG|2026-03-13|1|NEXT_MOVE|Folgebewegung",
+   "type": "NEXT_MOVE",
+   "label": "Mögliche Folgebewegung nach Korrektur",
+   "direction": "DOWN",
+   "source": "ALTERNATIVE",
+   "role": "ALTERNATIVE",
+   "createdAt": "2026-11-30",
+   "rev": 1,
+   "state": "DEVELOPING",
+   "checkedAt": "2026-11-30",
+   "revisions": [
+    {
+     "rev": 1,
+     "frozenAt": "2026-11-30",
+     "signature": "ZIGZAG|2026-03-13|1|NEXT_MOVE|Folgebewegung|2.01|0|0.51||2.01|1.62|BASE:1.5-1.69482,EXTENDED:1.18482-1.5,EXTREME:0.67482-1.18482",
+     "anchor": {
+      "price": 2.01,
+      "time": "2026-07-10",
+      "provisional": false,
+      "text": "Ende der Vorwelle"
+     },
+     "reference": {
+      "label": "Länge der Korrektur",
+      "length": 0.51,
+      "net13": null
+     },
+     "zones": [
+      {
+       "tier": "BASE",
+       "low": 1.5,
+       "high": 1.69482,
+       "stateAtFreeze": "PASSED"
+      },
+      {
+       "tier": "EXTENDED",
+       "low": 1.18482,
+       "high": 1.5,
+       "stateAtFreeze": "PASSED"
+      },
+      {
+       "tier": "EXTREME",
+       "low": 0.67482,
+       "high": 1.18482,
+       "stateAtFreeze": "PASSED"
+      }
+     ],
+     "invalidation": {
+      "price": 2.01,
+      "direction": "above",
+      "ruleId": "PATTERN_END"
+     },
+     "confirmation": {
+      "price": 1.62,
+      "ruleId": "S3_CORRECTION_COMPLETE"
+     },
+     "confirmationPassedAtFreeze": true,
+     "versions": {
+      "projection": "elliott-projection-1.3.0",
+      "elliott": "elliott-3.4.0",
+      "ruleSet": "elliott-rules-3.1.0",
+      "api": "vu-ti-api-3.0.0"
+     }
+    }
+   ],
+   "events": [
+    {
+     "d": "2026-11-30",
+     "type": "CREATED",
+     "rev": 1
+    }
+   ]
+  },
   "BRBR|1W|FLAT|2026-05-29|1|WAVE_C|C": {
    "id": "BRBR|1W|FLAT|2026-05-29|1|WAVE_C|C",
    "symbol": "BRBR",
@@ -119799,7 +120377,7 @@
    "createdAt": "2026-11-20",
    "rev": 1,
    "state": "CONFIRMED",
-   "checkedAt": "2026-11-27",
+   "checkedAt": "2026-11-30",
    "revisions": [
     {
      "rev": 1,
@@ -119962,7 +120540,7 @@
    "createdAt": "2026-11-20",
    "rev": 1,
    "state": "DEVELOPING",
-   "checkedAt": "2026-11-27",
+   "checkedAt": "2026-11-30",
    "revisions": [
     {
      "rev": 1,
@@ -129108,7 +129686,7 @@
    "createdAt": "2026-10-06",
    "rev": 1,
    "state": "DEVELOPING",
-   "checkedAt": "2026-11-27",
+   "checkedAt": "2026-11-30",
    "revisions": [
     {
      "rev": 1,
@@ -129284,7 +129862,7 @@
    "createdAt": "2026-10-06",
    "rev": 1,
    "state": "DEVELOPING",
-   "checkedAt": "2026-11-27",
+   "checkedAt": "2026-11-30",
    "revisions": [
     {
      "rev": 1,
@@ -131192,7 +131770,7 @@
    "createdAt": "2026-11-20",
    "rev": 1,
    "state": "CONFIRMED",
-   "checkedAt": "2026-11-27",
+   "checkedAt": "2026-11-30",
    "revisions": [
     {
      "rev": 1,
@@ -131281,7 +131859,7 @@
    "createdAt": "2026-11-20",
    "rev": 1,
    "state": "DEVELOPING",
-   "checkedAt": "2026-11-27",
+   "checkedAt": "2026-11-30",
    "revisions": [
     {
      "rev": 1,
@@ -133259,7 +133837,7 @@
    "createdAt": "2026-11-27",
    "rev": 1,
    "state": "CONFIRMED",
-   "checkedAt": "2026-11-27",
+   "checkedAt": "2026-11-30",
    "revisions": [
     {
      "rev": 1,
@@ -133435,7 +134013,7 @@
    "createdAt": "2026-11-27",
    "rev": 1,
    "state": "CONFIRMED",
-   "checkedAt": "2026-11-27",
+   "checkedAt": "2026-11-30",
    "revisions": [
     {
      "rev": 1,
@@ -134195,7 +134773,7 @@
    "createdAt": "2026-11-20",
    "rev": 1,
    "state": "CONFIRMED",
-   "checkedAt": "2026-11-27",
+   "checkedAt": "2026-11-30",
    "revisions": [
     {
      "rev": 1,
@@ -136671,7 +137249,7 @@
    "createdAt": "2026-11-20",
    "rev": 1,
    "state": "DEVELOPING",
-   "checkedAt": "2026-11-27",
+   "checkedAt": "2026-11-30",
    "revisions": [
     {
      "rev": 1,
@@ -136747,7 +137325,7 @@
    "createdAt": "2026-11-20",
    "rev": 1,
    "state": "DEVELOPING",
-   "checkedAt": "2026-11-27",
+   "checkedAt": "2026-11-30",
    "revisions": [
     {
      "rev": 1,
@@ -141067,7 +141645,7 @@
    "createdAt": "2026-11-20",
    "rev": 1,
    "state": "DEVELOPING",
-   "checkedAt": "2026-11-27",
+   "checkedAt": "2026-11-30",
    "revisions": [
     {
      "rev": 1,
@@ -141150,7 +141728,7 @@
    "createdAt": "2026-11-20",
    "rev": 1,
    "state": "CONFIRMED",
-   "checkedAt": "2026-11-27",
+   "checkedAt": "2026-11-30",
    "revisions": [
     {
      "rev": 1,
@@ -146734,7 +147312,7 @@
    "createdAt": "2026-10-06",
    "rev": 1,
    "state": "CONFIRMED",
-   "checkedAt": "2026-11-27",
+   "checkedAt": "2026-11-30",
    "revisions": [
     {
      "rev": 1,
@@ -147010,7 +147588,7 @@
    "createdAt": "2026-11-20",
    "rev": 1,
    "state": "DEVELOPING",
-   "checkedAt": "2026-11-27",
+   "checkedAt": "2026-11-30",
    "revisions": [
     {
      "rev": 1,
@@ -159527,7 +160105,7 @@
    "createdAt": "2026-10-06",
    "rev": 10,
    "state": "DEVELOPING",
-   "checkedAt": "2026-11-27",
+   "checkedAt": "2026-11-30",
    "revisions": [
     {
      "rev": 1,
@@ -169909,7 +170487,7 @@
    "createdAt": "2026-10-06",
    "rev": 1,
    "state": "CONFIRMED",
-   "checkedAt": "2026-11-27",
+   "checkedAt": "2026-11-30",
    "revisions": [
     {
      "rev": 1,
@@ -170091,7 +170669,7 @@
    "createdAt": "2026-10-06",
    "rev": 1,
    "state": "CONFIRMED",
-   "checkedAt": "2026-11-27",
+   "checkedAt": "2026-11-30",
    "revisions": [
     {
      "rev": 1,
@@ -180603,6 +181181,76 @@
     }
    ]
   },
+  "CNTN|1W|WXY|2025-04-17|1|NEXT_MOVE|Folgebewegung": {
+   "id": "CNTN|1W|WXY|2025-04-17|1|NEXT_MOVE|Folgebewegung",
+   "symbol": "CNTN",
+   "timeframe": "1W",
+   "key": "WXY|2025-04-17|1|NEXT_MOVE|Folgebewegung",
+   "type": "NEXT_MOVE",
+   "label": "Mögliche Folgebewegung nach Korrektur",
+   "direction": "DOWN",
+   "source": "ALTERNATIVE",
+   "role": "ALTERNATIVE",
+   "createdAt": "2026-11-30",
+   "rev": 1,
+   "state": "CONFIRMED",
+   "checkedAt": "2026-11-30",
+   "revisions": [
+    {
+     "rev": 1,
+     "frozenAt": "2026-11-30",
+     "signature": "WXY|2025-04-17|1|NEXT_MOVE|Folgebewegung|5.07|0|3.94||5.07|2.87|BASE:1.13-2.63508",
+     "anchor": {
+      "price": 5.07,
+      "time": "2026-02-27",
+      "provisional": false,
+      "text": "Ende der Vorwelle"
+     },
+     "reference": {
+      "label": "Länge der Korrektur",
+      "length": 3.94,
+      "net13": null
+     },
+     "zones": [
+      {
+       "tier": "BASE",
+       "low": 1.13,
+       "high": 2.63508,
+       "stateAtFreeze": "INSIDE"
+      }
+     ],
+     "invalidation": {
+      "price": 5.07,
+      "direction": "above",
+      "ruleId": "PATTERN_END"
+     },
+     "confirmation": {
+      "price": 2.87,
+      "ruleId": "S3_CORRECTION_COMPLETE"
+     },
+     "confirmationPassedAtFreeze": true,
+     "versions": {
+      "projection": "elliott-projection-1.3.0",
+      "elliott": "elliott-3.4.0",
+      "ruleSet": "elliott-rules-3.1.0",
+      "api": "vu-ti-api-3.0.0"
+     }
+    }
+   ],
+   "events": [
+    {
+     "d": "2026-11-30",
+     "type": "CREATED",
+     "rev": 1
+    },
+    {
+     "d": "2026-11-30",
+     "type": "CONFIRMED",
+     "rev": 1,
+     "atCreation": true
+    }
+   ]
+  },
   "CNTN|1W|ZIGZAG|2026-02-27|-1|WAVE_C|C": {
    "id": "CNTN|1W|ZIGZAG|2026-02-27|-1|WAVE_C|C",
    "symbol": "CNTN",
@@ -182400,7 +183048,7 @@
    "createdAt": "2026-10-06",
    "rev": 1,
    "state": "CONFIRMED",
-   "checkedAt": "2026-11-27",
+   "checkedAt": "2026-11-30",
    "revisions": [
     {
      "rev": 1,
@@ -182482,7 +183130,7 @@
    "createdAt": "2026-10-06",
    "rev": 1,
    "state": "CONFIRMED",
-   "checkedAt": "2026-11-27",
+   "checkedAt": "2026-11-30",
    "revisions": [
     {
      "rev": 1,
@@ -184491,7 +185139,7 @@
    "createdAt": "2026-11-27",
    "rev": 1,
    "state": "CONFIRMED",
-   "checkedAt": "2026-11-27",
+   "checkedAt": "2026-11-30",
    "revisions": [
     {
      "rev": 1,
@@ -188779,6 +189427,82 @@
     }
    ]
   },
+  "CPHC|1W|IMPULSE|2025-12-19|1|WAVE_3|3": {
+   "id": "CPHC|1W|IMPULSE|2025-12-19|1|WAVE_3|3",
+   "symbol": "CPHC",
+   "timeframe": "1W",
+   "key": "IMPULSE|2025-12-19|1|WAVE_3|3",
+   "type": "WAVE_3",
+   "label": "Mögliche Welle 3 · Alternative Lesart",
+   "direction": "UP",
+   "source": "MOTIVE_ALTERNATIVE",
+   "role": "MOTIVE_ALTERNATIVE",
+   "createdAt": "2026-11-30",
+   "rev": 1,
+   "state": "DEVELOPING",
+   "checkedAt": "2026-11-30",
+   "revisions": [
+    {
+     "rev": 1,
+     "frozenAt": "2026-11-30",
+     "signature": "IMPULSE|2025-12-19|1|WAVE_3|3|15.3|0|2.34||14.5|16.84|BASE:17.64-19.08612,EXTENDED:19.08612-21.42612,EXTREME:21.42612-25.21224",
+     "anchor": {
+      "price": 15.3,
+      "time": "2026-07-31",
+      "provisional": false,
+      "text": "Ende der Vorwelle"
+     },
+     "reference": {
+      "label": "Länge von Welle 1",
+      "length": 2.34,
+      "net13": null
+     },
+     "zones": [
+      {
+       "tier": "BASE",
+       "low": 17.64,
+       "high": 19.08612,
+       "stateAtFreeze": "OPEN"
+      },
+      {
+       "tier": "EXTENDED",
+       "low": 19.08612,
+       "high": 21.42612,
+       "stateAtFreeze": "OPEN"
+      },
+      {
+       "tier": "EXTREME",
+       "low": 21.42612,
+       "high": 25.21224,
+       "stateAtFreeze": "OPEN"
+      }
+     ],
+     "invalidation": {
+      "price": 14.5,
+      "direction": "below",
+      "ruleId": "W2_NOT_BEYOND_W1_ORIGIN"
+     },
+     "confirmation": {
+      "price": 16.84,
+      "ruleId": "W3_BEYOND_W1_END"
+     },
+     "confirmationPassedAtFreeze": false,
+     "versions": {
+      "projection": "elliott-projection-1.3.0",
+      "elliott": "elliott-3.4.0",
+      "ruleSet": "elliott-rules-3.1.0",
+      "api": "vu-ti-api-3.0.0"
+     }
+    }
+   ],
+   "events": [
+    {
+     "d": "2026-11-30",
+     "type": "CREATED",
+     "rev": 1
+    }
+   ]
+  },
   "CPHC|1W|LEADING_DIAGONAL|2025-12-19|1|WAVE_5|5": {
    "id": "CPHC|1W|LEADING_DIAGONAL|2025-12-19|1|WAVE_5|5",
    "symbol": "CPHC",
@@ -188950,6 +189674,82 @@
     {
      "d": "2026-11-04",
      "type": "ARCHIVED",
+     "rev": 1
+    }
+   ]
+  },
+  "CPHC|1W|ZIGZAG|2025-12-19|1|WAVE_C|C": {
+   "id": "CPHC|1W|ZIGZAG|2025-12-19|1|WAVE_C|C",
+   "symbol": "CPHC",
+   "timeframe": "1W",
+   "key": "ZIGZAG|2025-12-19|1|WAVE_C|C",
+   "type": "WAVE_C",
+   "label": "Mögliche Welle C · Wochenchart",
+   "direction": "UP",
+   "source": "EXPLORE",
+   "role": "EXPLORE_HIGHLIGHT",
+   "createdAt": "2026-11-30",
+   "rev": 1,
+   "state": "DEVELOPING",
+   "checkedAt": "2026-11-30",
+   "revisions": [
+    {
+     "rev": 1,
+     "frozenAt": "2026-11-30",
+     "signature": "ZIGZAG|2025-12-19|1|WAVE_C|C|15.3|0|2.34||14.5|16.84|BASE:16.74612-17.64,EXTENDED:17.64-19.08612,EXTREME:19.08612-21.42612",
+     "anchor": {
+      "price": 15.3,
+      "time": "2026-07-31",
+      "provisional": false,
+      "text": "Ende der Vorwelle"
+     },
+     "reference": {
+      "label": "Länge von Welle A",
+      "length": 2.34,
+      "net13": null
+     },
+     "zones": [
+      {
+       "tier": "BASE",
+       "low": 16.74612,
+       "high": 17.64,
+       "stateAtFreeze": "OPEN"
+      },
+      {
+       "tier": "EXTENDED",
+       "low": 17.64,
+       "high": 19.08612,
+       "stateAtFreeze": "OPEN"
+      },
+      {
+       "tier": "EXTREME",
+       "low": 19.08612,
+       "high": 21.42612,
+       "stateAtFreeze": "OPEN"
+      }
+     ],
+     "invalidation": {
+      "price": 14.5,
+      "direction": "below",
+      "ruleId": "B_NOT_BEYOND_A_ORIGIN"
+     },
+     "confirmation": {
+      "price": 16.84,
+      "ruleId": "C_BEYOND_A_END"
+     },
+     "confirmationPassedAtFreeze": false,
+     "versions": {
+      "projection": "elliott-projection-1.3.0",
+      "elliott": "elliott-3.4.0",
+      "ruleSet": "elliott-rules-3.1.0",
+      "api": "vu-ti-api-3.0.0"
+     }
+    }
+   ],
+   "events": [
+    {
+     "d": "2026-11-30",
+     "type": "CREATED",
      "rev": 1
     }
    ]
@@ -189745,7 +190545,7 @@
    "createdAt": "2026-10-06",
    "rev": 1,
    "state": "BASE_PROJECTION_REACHED",
-   "checkedAt": "2026-11-27",
+   "checkedAt": "2026-11-30",
    "revisions": [
     {
      "rev": 1,
@@ -190268,7 +191068,7 @@
    "createdAt": "2026-11-20",
    "rev": 1,
    "state": "BASE_PROJECTION_REACHED",
-   "checkedAt": "2026-11-27",
+   "checkedAt": "2026-11-30",
    "revisions": [
     {
      "rev": 1,
@@ -201603,7 +202403,7 @@
    "createdAt": "2026-11-20",
    "rev": 2,
    "state": "DEVELOPING",
-   "checkedAt": "2026-11-27",
+   "checkedAt": "2026-11-30",
    "revisions": [
     {
      "rev": 1,
@@ -201737,7 +202537,7 @@
    "createdAt": "2026-11-27",
    "rev": 1,
    "state": "DEVELOPING",
-   "checkedAt": "2026-11-27",
+   "checkedAt": "2026-11-30",
    "revisions": [
     {
      "rev": 1,
@@ -201813,7 +202613,7 @@
    "createdAt": "2026-11-20",
    "rev": 1,
    "state": "DEVELOPING",
-   "checkedAt": "2026-11-27",
+   "checkedAt": "2026-11-30",
    "revisions": [
     {
      "rev": 1,
@@ -206403,7 +207203,7 @@
    "createdAt": "2026-11-20",
    "rev": 1,
    "state": "DEVELOPING",
-   "checkedAt": "2026-11-27",
+   "checkedAt": "2026-11-30",
    "revisions": [
     {
      "rev": 1,
@@ -206760,7 +207560,7 @@
    "createdAt": "2026-10-06",
    "rev": 1,
    "state": "DEVELOPING",
-   "checkedAt": "2026-11-27",
+   "checkedAt": "2026-11-30",
    "revisions": [
     {
      "rev": 1,
@@ -217177,7 +217977,7 @@
    "createdAt": "2026-11-02",
    "rev": 1,
    "state": "BASE_PROJECTION_REACHED",
-   "checkedAt": "2026-11-27",
+   "checkedAt": "2026-11-30",
    "revisions": [
     {
      "rev": 1,
@@ -222111,6 +222911,82 @@
     {
      "d": "2026-11-27",
      "type": "ARCHIVED",
+     "rev": 1
+    }
+   ]
+  },
+  "DG|1W|IMPULSE|2025-01-17|1|WAVE_3|3#2": {
+   "id": "DG|1W|IMPULSE|2025-01-17|1|WAVE_3|3#2",
+   "symbol": "DG",
+   "timeframe": "1W",
+   "key": "IMPULSE|2025-01-17|1|WAVE_3|3",
+   "type": "WAVE_3",
+   "label": "Mögliche Welle 3 · Alternative Lesart",
+   "direction": "UP",
+   "source": "MOTIVE_ALTERNATIVE",
+   "role": "MOTIVE_ALTERNATIVE",
+   "createdAt": "2026-11-30",
+   "rev": 1,
+   "state": "DEVELOPING",
+   "checkedAt": "2026-11-30",
+   "revisions": [
+    {
+     "rev": 1,
+     "frozenAt": "2026-11-30",
+     "signature": "IMPULSE|2025-01-17|1|WAVE_3|3|102.38|0|87.8||68.44|156.24|BASE:190.18-244.4404,EXTENDED:244.4404-332.2404,EXTREME:332.2404-474.3008",
+     "anchor": {
+      "price": 102.38,
+      "time": "2026-05-15",
+      "provisional": false,
+      "text": "Ende der Vorwelle"
+     },
+     "reference": {
+      "label": "Länge von Welle 1",
+      "length": 87.8,
+      "net13": null
+     },
+     "zones": [
+      {
+       "tier": "BASE",
+       "low": 190.18,
+       "high": 244.4404,
+       "stateAtFreeze": "OPEN"
+      },
+      {
+       "tier": "EXTENDED",
+       "low": 244.4404,
+       "high": 332.2404,
+       "stateAtFreeze": "OPEN"
+      },
+      {
+       "tier": "EXTREME",
+       "low": 332.2404,
+       "high": 474.3008,
+       "stateAtFreeze": "OPEN"
+      }
+     ],
+     "invalidation": {
+      "price": 68.44,
+      "direction": "below",
+      "ruleId": "W2_NOT_BEYOND_W1_ORIGIN"
+     },
+     "confirmation": {
+      "price": 156.24,
+      "ruleId": "W3_BEYOND_W1_END"
+     },
+     "confirmationPassedAtFreeze": false,
+     "versions": {
+      "projection": "elliott-projection-1.3.0",
+      "elliott": "elliott-3.4.0",
+      "ruleSet": "elliott-rules-3.1.0",
+      "api": "vu-ti-api-3.0.0"
+     }
+    }
+   ],
+   "events": [
+    {
+     "d": "2026-11-30",
+     "type": "CREATED",
      "rev": 1
     }
    ]
@@ -238514,7 +239390,7 @@
    "createdAt": "2026-11-27",
    "rev": 1,
    "state": "DEVELOPING",
-   "checkedAt": "2026-11-27",
+   "checkedAt": "2026-11-30",
    "revisions": [
     {
      "rev": 1,
@@ -239825,6 +240701,76 @@
     {
      "d": "2026-10-16",
      "type": "ARCHIVED",
+     "rev": 1
+    }
+   ]
+  },
+  "DVA|1W|FLAT|2025-01-31|-1|WAVE_C|C#2": {
+   "id": "DVA|1W|FLAT|2025-01-31|-1|WAVE_C|C#2",
+   "symbol": "DVA",
+   "timeframe": "1W",
+   "key": "FLAT|2025-01-31|-1|WAVE_C|C",
+   "type": "WAVE_C",
+   "label": "Mögliche Welle C · Wochenchart",
+   "direction": "DOWN",
+   "source": "EXPLORE",
+   "role": "EXPLORE_HIGHLIGHT",
+   "createdAt": "2026-11-30",
+   "rev": 1,
+   "state": "DEVELOPING",
+   "checkedAt": "2026-11-30",
+   "revisions": [
+    {
+     "rev": 1,
+     "frozenAt": "2026-11-30",
+     "signature": "FLAT|2025-01-31|-1|WAVE_C|C|240.09|0|71.46||247.66|104.74|BASE:124.46772-141.33228,EXTENDED:53.00772-124.46772",
+     "anchor": {
+      "price": 240.09,
+      "time": "2026-07-31",
+      "provisional": false,
+      "text": "Ende der Vorwelle"
+     },
+     "reference": {
+      "label": "Länge von Welle A",
+      "length": 71.46,
+      "net13": null
+     },
+     "zones": [
+      {
+       "tier": "BASE",
+       "low": 124.46772,
+       "high": 141.33228,
+       "stateAtFreeze": "OPEN"
+      },
+      {
+       "tier": "EXTENDED",
+       "low": 53.00772,
+       "high": 124.46772,
+       "stateAtFreeze": "OPEN"
+      }
+     ],
+     "invalidation": {
+      "price": 247.66,
+      "direction": "above",
+      "ruleId": "FLAT_B_NOT_EXCESSIVE"
+     },
+     "confirmation": {
+      "price": 104.74,
+      "ruleId": "C_BEYOND_A_END"
+     },
+     "confirmationPassedAtFreeze": false,
+     "versions": {
+      "projection": "elliott-projection-1.3.0",
+      "elliott": "elliott-3.4.0",
+      "ruleSet": "elliott-rules-3.1.0",
+      "api": "vu-ti-api-3.0.0"
+     }
+    }
+   ],
+   "events": [
+    {
+     "d": "2026-11-30",
+     "type": "CREATED",
      "rev": 1
     }
    ]
@@ -243392,7 +244338,7 @@
    "createdAt": "2026-11-20",
    "rev": 1,
    "state": "CONFIRMED",
-   "checkedAt": "2026-11-27",
+   "checkedAt": "2026-11-30",
    "revisions": [
     {
      "rev": 1,
@@ -247618,7 +248564,7 @@
    "createdAt": "2026-10-23",
    "rev": 1,
    "state": "BASE_PROJECTION_REACHED",
-   "checkedAt": "2026-11-27",
+   "checkedAt": "2026-11-30",
    "revisions": [
     {
      "rev": 1,
@@ -250326,6 +251272,70 @@
     }
    ]
   },
+  "EFXT|1W|LEADING_DIAGONAL|2026-05-15|-1|WAVE_5|5": {
+   "id": "EFXT|1W|LEADING_DIAGONAL|2026-05-15|-1|WAVE_5|5",
+   "symbol": "EFXT",
+   "timeframe": "1W",
+   "key": "LEADING_DIAGONAL|2026-05-15|-1|WAVE_5|5",
+   "type": "WAVE_5",
+   "label": "Mögliche Welle 5",
+   "direction": "DOWN",
+   "source": "ALTERNATIVE",
+   "role": "ALTERNATIVE",
+   "createdAt": "2026-11-30",
+   "rev": 1,
+   "state": "DEVELOPING",
+   "checkedAt": "2026-11-30",
+   "revisions": [
+    {
+     "rev": 1,
+     "frozenAt": "2026-11-30",
+     "signature": "LEADING_DIAGONAL|2026-05-15|-1|WAVE_5|5|20.39|1|7.12|10.09|22.72|17.78|BASE:13.27-15.98984",
+     "anchor": {
+      "price": 20.39,
+      "time": "2026-11-30",
+      "provisional": true,
+      "text": "vorläufig: laufendes Extrem der Vorwelle"
+     },
+     "reference": {
+      "label": "Länge von Welle 3",
+      "length": 7.12,
+      "net13": 10.09
+     },
+     "zones": [
+      {
+       "tier": "BASE",
+       "low": 13.27,
+       "high": 15.98984,
+       "stateAtFreeze": "OPEN"
+      }
+     ],
+     "invalidation": {
+      "price": 22.72,
+      "direction": "above",
+      "ruleId": "DIAGONAL_W4_VS_W2"
+     },
+     "confirmation": {
+      "price": 17.78,
+      "ruleId": "THROW_OVER"
+     },
+     "confirmationPassedAtFreeze": false,
+     "versions": {
+      "projection": "elliott-projection-1.3.0",
+      "elliott": "elliott-3.4.0",
+      "ruleSet": "elliott-rules-3.1.0",
+      "api": "vu-ti-api-3.0.0"
+     }
+    }
+   ],
+   "events": [
+    {
+     "d": "2026-11-30",
+     "type": "CREATED",
+     "rev": 1
+    }
+   ]
+  },
   "EFXT|1W|ZIGZAG|2026-05-15|-1|WAVE_C|C": {
    "id": "EFXT|1W|ZIGZAG|2026-05-15|-1|WAVE_C|C",
    "symbol": "EFXT",
@@ -250416,6 +251426,82 @@
     {
      "d": "2026-10-16",
      "type": "ARCHIVED",
+     "rev": 1
+    }
+   ]
+  },
+  "EFXT|1W|ZIGZAG|778|-1|NEXT_MOVE|Folgebewegung": {
+   "id": "EFXT|1W|ZIGZAG|778|-1|NEXT_MOVE|Folgebewegung",
+   "symbol": "EFXT",
+   "timeframe": "1W",
+   "key": "ZIGZAG|778|-1|NEXT_MOVE|Folgebewegung",
+   "type": "NEXT_MOVE",
+   "label": "Mögliche Folgebewegung nach Korrektur",
+   "direction": "UP",
+   "source": "PRIMARY",
+   "role": "PRIMARY",
+   "createdAt": "2026-11-30",
+   "rev": 1,
+   "state": "DEVELOPING",
+   "checkedAt": "2026-11-30",
+   "revisions": [
+    {
+     "rev": 1,
+     "frozenAt": "2026-11-30",
+     "signature": "ZIGZAG|778|-1|NEXT_MOVE|Folgebewegung|17.78|0|10.09||17.78|24.9|BASE:24.01562-27.87,EXTENDED:27.87-34.10562,EXTREME:34.10562-44.19562",
+     "anchor": {
+      "price": 17.78,
+      "time": "2026-11-20",
+      "provisional": false,
+      "text": "Ende der Vorwelle"
+     },
+     "reference": {
+      "label": "Länge der Korrektur",
+      "length": 10.09,
+      "net13": null
+     },
+     "zones": [
+      {
+       "tier": "BASE",
+       "low": 24.01562,
+       "high": 27.87,
+       "stateAtFreeze": "OPEN"
+      },
+      {
+       "tier": "EXTENDED",
+       "low": 27.87,
+       "high": 34.10562,
+       "stateAtFreeze": "OPEN"
+      },
+      {
+       "tier": "EXTREME",
+       "low": 34.10562,
+       "high": 44.19562,
+       "stateAtFreeze": "OPEN"
+      }
+     ],
+     "invalidation": {
+      "price": 17.78,
+      "direction": "below",
+      "ruleId": "PATTERN_END"
+     },
+     "confirmation": {
+      "price": 24.9,
+      "ruleId": "S3_CORRECTION_COMPLETE"
+     },
+     "confirmationPassedAtFreeze": false,
+     "versions": {
+      "projection": "elliott-projection-1.3.0",
+      "elliott": "elliott-3.4.0",
+      "ruleSet": "elliott-rules-3.1.0",
+      "api": "vu-ti-api-3.0.0"
+     }
+    }
+   ],
+   "events": [
+    {
+     "d": "2026-11-30",
+     "type": "CREATED",
      "rev": 1
     }
    ]
@@ -251535,7 +252621,7 @@
    "createdAt": "2026-10-06",
    "rev": 1,
    "state": "BASE_PROJECTION_REACHED",
-   "checkedAt": "2026-11-27",
+   "checkedAt": "2026-11-30",
    "revisions": [
     {
      "rev": 1,
@@ -251630,7 +252716,7 @@
    "createdAt": "2026-10-06",
    "rev": 1,
    "state": "BASE_PROJECTION_REACHED",
-   "checkedAt": "2026-11-27",
+   "checkedAt": "2026-11-30",
    "revisions": [
     {
      "rev": 1,
@@ -254183,6 +255269,170 @@
      "d": "2026-11-27",
      "type": "ARCHIVED",
      "rev": 1
+    }
+   ]
+  },
+  "ELC|1W|IMPULSE|2024-10-18|-1|WAVE_3|3": {
+   "id": "ELC|1W|IMPULSE|2024-10-18|-1|WAVE_3|3",
+   "symbol": "ELC",
+   "timeframe": "1W",
+   "key": "IMPULSE|2024-10-18|-1|WAVE_3|3",
+   "type": "WAVE_3",
+   "label": "Mögliche Welle 3 · Wochenchart",
+   "direction": "DOWN",
+   "source": "EXPLORE",
+   "role": "EXPLORE_HIGHLIGHT",
+   "createdAt": "2026-11-30",
+   "rev": 1,
+   "state": "CONFIRMED",
+   "checkedAt": "2026-11-30",
+   "revisions": [
+    {
+     "rev": 1,
+     "frozenAt": "2026-11-30",
+     "signature": "IMPULSE|2024-10-18|-1|WAVE_3|3|21.79|0|3.45||23.36|19.91|BASE:16.2079-18.34,EXTENDED:12.7579-16.2079,EXTREME:7.1758-12.7579",
+     "anchor": {
+      "price": 21.79,
+      "time": "2025-09-12",
+      "provisional": false,
+      "text": "Ende der Vorwelle"
+     },
+     "reference": {
+      "label": "Länge von Welle 1",
+      "length": 3.45,
+      "net13": null
+     },
+     "zones": [
+      {
+       "tier": "BASE",
+       "low": 16.2079,
+       "high": 18.34,
+       "stateAtFreeze": "INSIDE"
+      },
+      {
+       "tier": "EXTENDED",
+       "low": 12.7579,
+       "high": 16.2079,
+       "stateAtFreeze": "OPEN"
+      },
+      {
+       "tier": "EXTREME",
+       "low": 7.1758,
+       "high": 12.7579,
+       "stateAtFreeze": "OPEN"
+      }
+     ],
+     "invalidation": {
+      "price": 23.36,
+      "direction": "above",
+      "ruleId": "W2_NOT_BEYOND_W1_ORIGIN"
+     },
+     "confirmation": {
+      "price": 19.91,
+      "ruleId": "W3_BEYOND_W1_END"
+     },
+     "confirmationPassedAtFreeze": true,
+     "versions": {
+      "projection": "elliott-projection-1.3.0",
+      "elliott": "elliott-3.4.0",
+      "ruleSet": "elliott-rules-3.1.0",
+      "api": "vu-ti-api-3.0.0"
+     }
+    }
+   ],
+   "events": [
+    {
+     "d": "2026-11-30",
+     "type": "CREATED",
+     "rev": 1
+    },
+    {
+     "d": "2026-11-30",
+     "type": "CONFIRMED",
+     "rev": 1,
+     "atCreation": true
+    }
+   ]
+  },
+  "ELC|1W|ZIGZAG|2024-10-18|-1|WAVE_C|C": {
+   "id": "ELC|1W|ZIGZAG|2024-10-18|-1|WAVE_C|C",
+   "symbol": "ELC",
+   "timeframe": "1W",
+   "key": "ZIGZAG|2024-10-18|-1|WAVE_C|C",
+   "type": "WAVE_C",
+   "label": "Mögliche Welle C · Wochenchart",
+   "direction": "DOWN",
+   "source": "EXPLORE",
+   "role": "EXPLORE_HIGHLIGHT",
+   "createdAt": "2026-11-30",
+   "rev": 1,
+   "state": "CONFIRMED",
+   "checkedAt": "2026-11-30",
+   "revisions": [
+    {
+     "rev": 1,
+     "frozenAt": "2026-11-30",
+     "signature": "ZIGZAG|2024-10-18|-1|WAVE_C|C|21.79|0|3.45||23.36|19.91|BASE:18.34-19.6579,EXTENDED:16.2079-18.34,EXTREME:12.7579-16.2079",
+     "anchor": {
+      "price": 21.79,
+      "time": "2025-09-12",
+      "provisional": false,
+      "text": "Ende der Vorwelle"
+     },
+     "reference": {
+      "label": "Länge von Welle A",
+      "length": 3.45,
+      "net13": null
+     },
+     "zones": [
+      {
+       "tier": "BASE",
+       "low": 18.34,
+       "high": 19.6579,
+       "stateAtFreeze": "PASSED"
+      },
+      {
+       "tier": "EXTENDED",
+       "low": 16.2079,
+       "high": 18.34,
+       "stateAtFreeze": "INSIDE"
+      },
+      {
+       "tier": "EXTREME",
+       "low": 12.7579,
+       "high": 16.2079,
+       "stateAtFreeze": "OPEN"
+      }
+     ],
+     "invalidation": {
+      "price": 23.36,
+      "direction": "above",
+      "ruleId": "B_NOT_BEYOND_A_ORIGIN"
+     },
+     "confirmation": {
+      "price": 19.91,
+      "ruleId": "C_BEYOND_A_END"
+     },
+     "confirmationPassedAtFreeze": true,
+     "versions": {
+      "projection": "elliott-projection-1.3.0",
+      "elliott": "elliott-3.4.0",
+      "ruleSet": "elliott-rules-3.1.0",
+      "api": "vu-ti-api-3.0.0"
+     }
+    }
+   ],
+   "events": [
+    {
+     "d": "2026-11-30",
+     "type": "CREATED",
+     "rev": 1
+    },
+    {
+     "d": "2026-11-30",
+     "type": "CONFIRMED",
+     "rev": 1,
+     "atCreation": true
     }
    ]
   },
@@ -257249,6 +258499,88 @@
     }
    ]
   },
+  "EME|1W|FLAT|1506|-1|NEXT_MOVE|Folgebewegung": {
+   "id": "EME|1W|FLAT|1506|-1|NEXT_MOVE|Folgebewegung",
+   "symbol": "EME",
+   "timeframe": "1W",
+   "key": "FLAT|1506|-1|NEXT_MOVE|Folgebewegung",
+   "type": "NEXT_MOVE",
+   "label": "Mögliche Folgebewegung nach Korrektur",
+   "direction": "UP",
+   "source": "PRIMARY",
+   "role": "PRIMARY",
+   "createdAt": "2026-11-30",
+   "rev": 1,
+   "state": "CONFIRMED",
+   "checkedAt": "2026-11-30",
+   "revisions": [
+    {
+     "rev": 1,
+     "frozenAt": "2026-11-30",
+     "signature": "FLAT|1506|-1|NEXT_MOVE|Folgebewegung|342.02|0|172.13||342.02|531.65|BASE:448.39634-514.15,EXTENDED:514.15-620.52634,EXTREME:620.52634-792.65634",
+     "anchor": {
+      "price": 342.02,
+      "time": "2025-04-04",
+      "provisional": false,
+      "text": "Ende der Vorwelle"
+     },
+     "reference": {
+      "label": "Länge der Korrektur",
+      "length": 172.13,
+      "net13": null
+     },
+     "zones": [
+      {
+       "tier": "BASE",
+       "low": 448.39634,
+       "high": 514.15,
+       "stateAtFreeze": "PASSED"
+      },
+      {
+       "tier": "EXTENDED",
+       "low": 514.15,
+       "high": 620.52634,
+       "stateAtFreeze": "PASSED"
+      },
+      {
+       "tier": "EXTREME",
+       "low": 620.52634,
+       "high": 792.65634,
+       "stateAtFreeze": "INSIDE"
+      }
+     ],
+     "invalidation": {
+      "price": 342.02,
+      "direction": "below",
+      "ruleId": "PATTERN_END"
+     },
+     "confirmation": {
+      "price": 531.65,
+      "ruleId": "S3_CORRECTION_COMPLETE"
+     },
+     "confirmationPassedAtFreeze": true,
+     "versions": {
+      "projection": "elliott-projection-1.3.0",
+      "elliott": "elliott-3.4.0",
+      "ruleSet": "elliott-rules-3.1.0",
+      "api": "vu-ti-api-3.0.0"
+     }
+    }
+   ],
+   "events": [
+    {
+     "d": "2026-11-30",
+     "type": "CREATED",
+     "rev": 1
+    },
+    {
+     "d": "2026-11-30",
+     "type": "CONFIRMED",
+     "rev": 1,
+     "atCreation": true
+    }
+   ]
+  },
   "EME|1W|FLAT|2026-05-08|-1|WAVE_C|C": {
    "id": "EME|1W|FLAT|2026-05-08|-1|WAVE_C|C",
    "symbol": "EME",
@@ -257477,6 +258809,82 @@
     {
      "d": "2026-10-16",
      "type": "ARCHIVED",
+     "rev": 1
+    }
+   ]
+  },
+  "EME|1W|WXY|2026-05-08|-1|NEXT_MOVE|Folgebewegung": {
+   "id": "EME|1W|WXY|2026-05-08|-1|NEXT_MOVE|Folgebewegung",
+   "symbol": "EME",
+   "timeframe": "1W",
+   "key": "WXY|2026-05-08|-1|NEXT_MOVE|Folgebewegung",
+   "type": "NEXT_MOVE",
+   "label": "Mögliche Folgebewegung nach Korrektur",
+   "direction": "UP",
+   "source": "ALTERNATIVE",
+   "role": "ALTERNATIVE",
+   "createdAt": "2026-11-30",
+   "rev": 1,
+   "state": "DEVELOPING",
+   "checkedAt": "2026-11-30",
+   "revisions": [
+    {
+     "rev": 1,
+     "frozenAt": "2026-11-30",
+     "signature": "WXY|2026-05-08|-1|NEXT_MOVE|Folgebewegung|603.32|0|318.32||603.32|789.45|BASE:800.04176-921.64,EXTENDED:921.64-1118.3618,EXTREME:1118.3618-1436.6818",
+     "anchor": {
+      "price": 603.32,
+      "time": "2026-11-20",
+      "provisional": false,
+      "text": "Ende der Vorwelle"
+     },
+     "reference": {
+      "label": "Länge der Korrektur",
+      "length": 318.32,
+      "net13": null
+     },
+     "zones": [
+      {
+       "tier": "BASE",
+       "low": 800.04176,
+       "high": 921.64,
+       "stateAtFreeze": "OPEN"
+      },
+      {
+       "tier": "EXTENDED",
+       "low": 921.64,
+       "high": 1118.3618,
+       "stateAtFreeze": "OPEN"
+      },
+      {
+       "tier": "EXTREME",
+       "low": 1118.3618,
+       "high": 1436.6818,
+       "stateAtFreeze": "OPEN"
+      }
+     ],
+     "invalidation": {
+      "price": 603.32,
+      "direction": "below",
+      "ruleId": "PATTERN_END"
+     },
+     "confirmation": {
+      "price": 789.45,
+      "ruleId": "S3_CORRECTION_COMPLETE"
+     },
+     "confirmationPassedAtFreeze": false,
+     "versions": {
+      "projection": "elliott-projection-1.3.0",
+      "elliott": "elliott-3.4.0",
+      "ruleSet": "elliott-rules-3.1.0",
+      "api": "vu-ti-api-3.0.0"
+     }
+    }
+   ],
+   "events": [
+    {
+     "d": "2026-11-30",
+     "type": "CREATED",
      "rev": 1
     }
    ]
@@ -265697,6 +267105,82 @@
     {
      "d": "2026-10-16",
      "type": "ARCHIVED",
+     "rev": 1
+    }
+   ]
+  },
+  "ERAS|1W|ZIGZAG|2025-04-04|1|WAVE_C|C": {
+   "id": "ERAS|1W|ZIGZAG|2025-04-04|1|WAVE_C|C",
+   "symbol": "ERAS",
+   "timeframe": "1W",
+   "key": "ZIGZAG|2025-04-04|1|WAVE_C|C",
+   "type": "WAVE_C",
+   "label": "Mögliche Welle C · Wochenchart",
+   "direction": "UP",
+   "source": "EXPLORE",
+   "role": "EXPLORE_HIGHLIGHT",
+   "createdAt": "2026-11-30",
+   "rev": 1,
+   "state": "DEVELOPING",
+   "checkedAt": "2026-11-30",
+   "revisions": [
+    {
+     "rev": 1,
+     "frozenAt": "2026-11-30",
+     "signature": "ZIGZAG|2025-04-04|1|WAVE_C|C|10.03|0|20.33||1.16|21.49|BASE:22.59394-30.36,EXTENDED:30.36-42.92394,EXTREME:42.92394-63.25394",
+     "anchor": {
+      "price": 10.03,
+      "time": "2026-05-01",
+      "provisional": false,
+      "text": "Ende der Vorwelle"
+     },
+     "reference": {
+      "label": "Länge von Welle A",
+      "length": 20.33,
+      "net13": null
+     },
+     "zones": [
+      {
+       "tier": "BASE",
+       "low": 22.59394,
+       "high": 30.36,
+       "stateAtFreeze": "OPEN"
+      },
+      {
+       "tier": "EXTENDED",
+       "low": 30.36,
+       "high": 42.92394,
+       "stateAtFreeze": "OPEN"
+      },
+      {
+       "tier": "EXTREME",
+       "low": 42.92394,
+       "high": 63.25394,
+       "stateAtFreeze": "OPEN"
+      }
+     ],
+     "invalidation": {
+      "price": 1.16,
+      "direction": "below",
+      "ruleId": "B_NOT_BEYOND_A_ORIGIN"
+     },
+     "confirmation": {
+      "price": 21.49,
+      "ruleId": "C_BEYOND_A_END"
+     },
+     "confirmationPassedAtFreeze": false,
+     "versions": {
+      "projection": "elliott-projection-1.3.0",
+      "elliott": "elliott-3.4.0",
+      "ruleSet": "elliott-rules-3.1.0",
+      "api": "vu-ti-api-3.0.0"
+     }
+    }
+   ],
+   "events": [
+    {
+     "d": "2026-11-30",
+     "type": "CREATED",
      "rev": 1
     }
    ]
@@ -283928,8 +285412,8 @@
    "role": "PRIMARY",
    "createdAt": "2026-11-20",
    "rev": 1,
-   "state": "DEVELOPING",
-   "checkedAt": "2026-11-27",
+   "state": "CONFIRMED",
+   "checkedAt": "2026-11-30",
    "revisions": [
     {
      "rev": 1,
@@ -283989,6 +285473,12 @@
      "d": "2026-11-20",
      "type": "CREATED",
      "rev": 1
+    },
+    {
+     "d": "2026-11-30",
+     "type": "CONFIRMED",
+     "rev": 1,
+     "close": 28.62
     }
    ]
   },
@@ -284184,8 +285674,8 @@
    "role": "MOTIVE_ALTERNATIVE",
    "createdAt": "2026-11-27",
    "rev": 1,
-   "state": "CONFIRMED",
-   "checkedAt": "2026-11-27",
+   "state": "ARCHIVED",
+   "checkedAt": "2026-11-30",
    "revisions": [
     {
      "rev": 1,
@@ -284245,6 +285735,17 @@
      "type": "CONFIRMED",
      "rev": 1,
      "atCreation": true
+    },
+    {
+     "d": "2026-11-30",
+     "type": "RELABELLED",
+     "rev": 1,
+     "note": "Die Zählung liefert diese These nicht mehr (andere Lesart oder Abschluss)."
+    },
+    {
+     "d": "2026-11-30",
+     "type": "ARCHIVED",
+     "rev": 1
     }
    ]
   },
@@ -284260,8 +285761,8 @@
    "role": "ALTERNATIVE",
    "createdAt": "2026-11-20",
    "rev": 1,
-   "state": "CONFIRMED",
-   "checkedAt": "2026-11-27",
+   "state": "EXTENDED_PROJECTION_REACHED",
+   "checkedAt": "2026-11-30",
    "revisions": [
     {
      "rev": 1,
@@ -284327,6 +285828,12 @@
      "type": "CONFIRMED",
      "rev": 1,
      "atCreation": true
+    },
+    {
+     "d": "2026-11-30",
+     "type": "EXTENDED_PROJECTION_REACHED",
+     "rev": 1,
+     "close": 28.62
     }
    ]
   },
@@ -284852,11 +286359,11 @@
    "label": "Mögliche Welle C · Wochenchart",
    "direction": "DOWN",
    "source": "EXPLORE",
-   "role": "EXPLORE_HIGHLIGHT",
+   "role": "EXPLORE_CANDIDATE",
    "createdAt": "2026-11-27",
    "rev": 1,
-   "state": "CONFIRMED",
-   "checkedAt": "2026-11-27",
+   "state": "ARCHIVED",
+   "checkedAt": "2026-11-30",
    "revisions": [
     {
      "rev": 1,
@@ -284922,6 +286429,24 @@
      "type": "CONFIRMED",
      "rev": 1,
      "atCreation": true
+    },
+    {
+     "d": "2026-11-30",
+     "type": "ROLE_CHANGED",
+     "rev": 1,
+     "from": "EXPLORE_HIGHLIGHT",
+     "to": "EXPLORE_CANDIDATE"
+    },
+    {
+     "d": "2026-11-30",
+     "type": "NOT_PROMOTED",
+     "rev": 1,
+     "note": "Die Zählung besteht weiter, wird aber nicht mehr als Explore-Highlight gezeigt (nur noch im Candidate Explorer, dort nicht verfolgt)."
+    },
+    {
+     "d": "2026-11-30",
+     "type": "ARCHIVED",
+     "rev": 1
     }
    ]
   },
@@ -287108,7 +288633,7 @@
    "createdAt": "2026-11-27",
    "rev": 1,
    "state": "DEVELOPING",
-   "checkedAt": "2026-11-27",
+   "checkedAt": "2026-11-30",
    "revisions": [
     {
      "rev": 1,
@@ -287184,7 +288709,7 @@
    "createdAt": "2026-11-27",
    "rev": 1,
    "state": "DEVELOPING",
-   "checkedAt": "2026-11-27",
+   "checkedAt": "2026-11-30",
    "revisions": [
     {
      "rev": 1,
@@ -296475,9 +298000,9 @@
    "source": "EXPLORE",
    "role": "EXPLORE_HIGHLIGHT",
    "createdAt": "2026-11-20",
-   "rev": 1,
+   "rev": 2,
    "state": "DEVELOPING",
-   "checkedAt": "2026-11-27",
+   "checkedAt": "2026-11-30",
    "revisions": [
     {
      "rev": 1,
@@ -296530,6 +298055,58 @@
       "ruleSet": "elliott-rules-3.1.0",
       "api": "vu-ti-api-3.0.0"
      }
+    },
+    {
+     "rev": 2,
+     "frozenAt": "2026-11-30",
+     "signature": "IMPULSE|2024-07-05|1|WAVE_3|3|9.51|1|25.01||4.8|29.81|BASE:34.52-49.97618,EXTENDED:49.97618-74.98618,EXTREME:74.98618-115.45236",
+     "anchor": {
+      "price": 9.51,
+      "time": "2026-11-30",
+      "provisional": true,
+      "text": "vorläufig: laufendes Extrem der Vorwelle"
+     },
+     "reference": {
+      "label": "Länge von Welle 1",
+      "length": 25.01,
+      "net13": null
+     },
+     "zones": [
+      {
+       "tier": "BASE",
+       "low": 34.52,
+       "high": 49.97618,
+       "stateAtFreeze": "OPEN"
+      },
+      {
+       "tier": "EXTENDED",
+       "low": 49.97618,
+       "high": 74.98618,
+       "stateAtFreeze": "OPEN"
+      },
+      {
+       "tier": "EXTREME",
+       "low": 74.98618,
+       "high": 115.45236,
+       "stateAtFreeze": "OPEN"
+      }
+     ],
+     "invalidation": {
+      "price": 4.8,
+      "direction": "below",
+      "ruleId": "W2_NOT_BEYOND_W1_ORIGIN"
+     },
+     "confirmation": {
+      "price": 29.81,
+      "ruleId": "W3_BEYOND_W1_END"
+     },
+     "confirmationPassedAtFreeze": false,
+     "versions": {
+      "projection": "elliott-projection-1.3.0",
+      "elliott": "elliott-3.4.0",
+      "ruleSet": "elliott-rules-3.1.0",
+      "api": "vu-ti-api-3.0.0"
+     }
     }
    ],
    "events": [
@@ -296537,6 +298114,12 @@
      "d": "2026-11-20",
      "type": "CREATED",
      "rev": 1
+    },
+    {
+     "d": "2026-11-30",
+     "type": "REVISED",
+     "rev": 2,
+     "note": "Anker oder Grenzen der Zählung haben sich geändert – neue Revision, die vorige bleibt erhalten."
     }
    ]
   },
@@ -299985,7 +301568,7 @@
    "createdAt": "2026-10-06",
    "rev": 1,
    "state": "CONFIRMED",
-   "checkedAt": "2026-11-27",
+   "checkedAt": "2026-11-30",
    "revisions": [
     {
      "rev": 1,
@@ -300068,7 +301651,7 @@
    "createdAt": "2026-10-06",
    "rev": 1,
    "state": "BASE_PROJECTION_REACHED",
-   "checkedAt": "2026-11-27",
+   "checkedAt": "2026-11-30",
    "revisions": [
     {
      "rev": 1,
@@ -308527,7 +310110,7 @@
    "createdAt": "2026-10-06",
    "rev": 1,
    "state": "DEVELOPING",
-   "checkedAt": "2026-11-27",
+   "checkedAt": "2026-11-30",
    "revisions": [
     {
      "rev": 1,
@@ -308786,7 +310369,7 @@
    "createdAt": "2026-10-06",
    "rev": 1,
    "state": "CONFIRMED",
-   "checkedAt": "2026-11-27",
+   "checkedAt": "2026-11-30",
    "revisions": [
     {
      "rev": 1,
@@ -328737,7 +330320,7 @@
    "createdAt": "2026-10-23",
    "rev": 2,
    "state": "DEVELOPING",
-   "checkedAt": "2026-11-27",
+   "checkedAt": "2026-11-30",
    "revisions": [
     {
      "rev": 1,
@@ -333652,7 +335235,7 @@
    "createdAt": "2026-10-06",
    "rev": 1,
    "state": "DEVELOPING",
-   "checkedAt": "2026-11-27",
+   "checkedAt": "2026-11-30",
    "revisions": [
     {
      "rev": 1,
@@ -333887,7 +335470,7 @@
    "createdAt": "2026-10-09",
    "rev": 1,
    "state": "CONFIRMED",
-   "checkedAt": "2026-11-27",
+   "checkedAt": "2026-11-30",
    "revisions": [
     {
      "rev": 1,
@@ -336786,7 +338369,7 @@
    "createdAt": "2026-11-20",
    "rev": 1,
    "state": "DEVELOPING",
-   "checkedAt": "2026-11-27",
+   "checkedAt": "2026-11-30",
    "revisions": [
     {
      "rev": 1,
@@ -337032,7 +338615,7 @@
    "createdAt": "2026-11-20",
    "rev": 1,
    "state": "DEVELOPING",
-   "checkedAt": "2026-11-27",
+   "checkedAt": "2026-11-30",
    "revisions": [
     {
      "rev": 1,
@@ -339518,7 +341101,7 @@
    "createdAt": "2026-11-05",
    "rev": 1,
    "state": "DEVELOPING",
-   "checkedAt": "2026-11-27",
+   "checkedAt": "2026-11-30",
    "revisions": [
     {
      "rev": 1,
@@ -339595,7 +341178,7 @@
    "createdAt": "2026-11-05",
    "rev": 1,
    "state": "EXTENDED_PROJECTION_REACHED",
-   "checkedAt": "2026-11-27",
+   "checkedAt": "2026-11-30",
    "revisions": [
     {
      "rev": 1,
@@ -342477,11 +344060,11 @@
    "label": "Mögliche Welle 3 · Wochenchart",
    "direction": "UP",
    "source": "EXPLORE",
-   "role": "EXPLORE_HIGHLIGHT",
+   "role": "EXPLORE_CANDIDATE",
    "createdAt": "2026-11-27",
    "rev": 1,
-   "state": "DEVELOPING",
-   "checkedAt": "2026-11-27",
+   "state": "ARCHIVED",
+   "checkedAt": "2026-11-30",
    "revisions": [
     {
      "rev": 1,
@@ -342540,6 +344123,24 @@
     {
      "d": "2026-11-27",
      "type": "CREATED",
+     "rev": 1
+    },
+    {
+     "d": "2026-11-30",
+     "type": "ROLE_CHANGED",
+     "rev": 1,
+     "from": "EXPLORE_HIGHLIGHT",
+     "to": "EXPLORE_CANDIDATE"
+    },
+    {
+     "d": "2026-11-30",
+     "type": "NOT_PROMOTED",
+     "rev": 1,
+     "note": "Die Zählung besteht weiter, wird aber nicht mehr als Explore-Highlight gezeigt (nur noch im Candidate Explorer, dort nicht verfolgt)."
+    },
+    {
+     "d": "2026-11-30",
+     "type": "ARCHIVED",
      "rev": 1
     }
    ]
@@ -344183,7 +345784,7 @@
    "createdAt": "2026-11-27",
    "rev": 1,
    "state": "DEVELOPING",
-   "checkedAt": "2026-11-27",
+   "checkedAt": "2026-11-30",
    "revisions": [
     {
      "rev": 1,
@@ -366582,7 +368183,7 @@
    "createdAt": "2026-11-20",
    "rev": 1,
    "state": "DEVELOPING",
-   "checkedAt": "2026-11-27",
+   "checkedAt": "2026-11-30",
    "revisions": [
     {
      "rev": 1,
@@ -366659,7 +368260,7 @@
    "createdAt": "2026-11-20",
    "rev": 1,
    "state": "DEVELOPING",
-   "checkedAt": "2026-11-27",
+   "checkedAt": "2026-11-30",
    "revisions": [
     {
      "rev": 1,
@@ -368774,7 +370375,7 @@
    "createdAt": "2026-11-20",
    "rev": 1,
    "state": "CONFIRMED",
-   "checkedAt": "2026-11-27",
+   "checkedAt": "2026-11-30",
    "revisions": [
     {
      "rev": 1,
@@ -369525,7 +371126,7 @@
    "createdAt": "2026-11-20",
    "rev": 1,
    "state": "DEVELOPING",
-   "checkedAt": "2026-11-27",
+   "checkedAt": "2026-11-30",
    "revisions": [
     {
      "rev": 1,
@@ -369690,7 +371291,7 @@
    "createdAt": "2026-11-20",
    "rev": 1,
    "state": "CONFIRMED",
-   "checkedAt": "2026-11-27",
+   "checkedAt": "2026-11-30",
    "revisions": [
     {
      "rev": 1,
@@ -370967,11 +372568,11 @@
    "label": "Mögliche Welle C · Wochenchart",
    "direction": "UP",
    "source": "EXPLORE",
-   "role": "EXPLORE_HIGHLIGHT",
+   "role": "EXPLORE_CANDIDATE",
    "createdAt": "2026-11-27",
    "rev": 1,
-   "state": "DEVELOPING",
-   "checkedAt": "2026-11-27",
+   "state": "ARCHIVED",
+   "checkedAt": "2026-11-30",
    "revisions": [
     {
      "rev": 1,
@@ -371024,6 +372625,24 @@
     {
      "d": "2026-11-27",
      "type": "CREATED",
+     "rev": 1
+    },
+    {
+     "d": "2026-11-30",
+     "type": "ROLE_CHANGED",
+     "rev": 1,
+     "from": "EXPLORE_HIGHLIGHT",
+     "to": "EXPLORE_CANDIDATE"
+    },
+    {
+     "d": "2026-11-30",
+     "type": "NOT_PROMOTED",
+     "rev": 1,
+     "note": "Die Zählung besteht weiter, wird aber nicht mehr als Explore-Highlight gezeigt (nur noch im Candidate Explorer, dort nicht verfolgt)."
+    },
+    {
+     "d": "2026-11-30",
+     "type": "ARCHIVED",
      "rev": 1
     }
    ]
@@ -372276,7 +373895,7 @@
    "createdAt": "2026-10-06",
    "rev": 1,
    "state": "EXTREME_PROJECTION_REACHED",
-   "checkedAt": "2026-11-27",
+   "checkedAt": "2026-11-30",
    "revisions": [
     {
      "rev": 1,
@@ -372551,7 +374170,7 @@
    "createdAt": "2026-11-27",
    "rev": 1,
    "state": "CONFIRMED",
-   "checkedAt": "2026-11-27",
+   "checkedAt": "2026-11-30",
    "revisions": [
     {
      "rev": 1,
@@ -375065,7 +376684,7 @@
    "createdAt": "2026-11-20",
    "rev": 1,
    "state": "DEVELOPING",
-   "checkedAt": "2026-11-27",
+   "checkedAt": "2026-11-30",
    "revisions": [
     {
      "rev": 1,
@@ -375281,7 +376900,7 @@
    "createdAt": "2026-11-20",
    "rev": 1,
    "state": "CONFIRMED",
-   "checkedAt": "2026-11-27",
+   "checkedAt": "2026-11-30",
    "revisions": [
     {
      "rev": 1,
@@ -377382,7 +379001,7 @@
    "createdAt": "2026-11-20",
    "rev": 1,
    "state": "CONFIRMED",
-   "checkedAt": "2026-11-27",
+   "checkedAt": "2026-11-30",
    "revisions": [
     {
      "rev": 1,
@@ -380742,6 +382361,82 @@
     {
      "d": "2026-10-16",
      "type": "ARCHIVED",
+     "rev": 1
+    }
+   ]
+  },
+  "IE|1W|ZIGZAG|2025-04-04|1|WAVE_C|C": {
+   "id": "IE|1W|ZIGZAG|2025-04-04|1|WAVE_C|C",
+   "symbol": "IE",
+   "timeframe": "1W",
+   "key": "ZIGZAG|2025-04-04|1|WAVE_C|C",
+   "type": "WAVE_C",
+   "label": "Mögliche Welle C · Wochenchart",
+   "direction": "UP",
+   "source": "EXPLORE",
+   "role": "EXPLORE_HIGHLIGHT",
+   "createdAt": "2026-11-30",
+   "rev": 1,
+   "state": "DEVELOPING",
+   "checkedAt": "2026-11-30",
+   "revisions": [
+    {
+     "rev": 1,
+     "frozenAt": "2026-11-30",
+     "signature": "ZIGZAG|2025-04-04|1|WAVE_C|C|10.87|0|15.12||4.74|19.86|BASE:20.21416-25.99,EXTENDED:25.99-35.33416,EXTREME:35.33416-50.45416",
+     "anchor": {
+      "price": 10.87,
+      "time": "2026-03-27",
+      "provisional": false,
+      "text": "Ende der Vorwelle"
+     },
+     "reference": {
+      "label": "Länge von Welle A",
+      "length": 15.12,
+      "net13": null
+     },
+     "zones": [
+      {
+       "tier": "BASE",
+       "low": 20.21416,
+       "high": 25.99,
+       "stateAtFreeze": "OPEN"
+      },
+      {
+       "tier": "EXTENDED",
+       "low": 25.99,
+       "high": 35.33416,
+       "stateAtFreeze": "OPEN"
+      },
+      {
+       "tier": "EXTREME",
+       "low": 35.33416,
+       "high": 50.45416,
+       "stateAtFreeze": "OPEN"
+      }
+     ],
+     "invalidation": {
+      "price": 4.74,
+      "direction": "below",
+      "ruleId": "B_NOT_BEYOND_A_ORIGIN"
+     },
+     "confirmation": {
+      "price": 19.86,
+      "ruleId": "C_BEYOND_A_END"
+     },
+     "confirmationPassedAtFreeze": false,
+     "versions": {
+      "projection": "elliott-projection-1.3.0",
+      "elliott": "elliott-3.4.0",
+      "ruleSet": "elliott-rules-3.1.0",
+      "api": "vu-ti-api-3.0.0"
+     }
+    }
+   ],
+   "events": [
+    {
+     "d": "2026-11-30",
+     "type": "CREATED",
      "rev": 1
     }
    ]
@@ -386721,11 +388416,11 @@
    "label": "Mögliche Welle 3 · Wochenchart",
    "direction": "UP",
    "source": "EXPLORE",
-   "role": "EXPLORE_HIGHLIGHT",
+   "role": "EXPLORE_CANDIDATE",
    "createdAt": "2026-11-27",
    "rev": 1,
-   "state": "DEVELOPING",
-   "checkedAt": "2026-11-27",
+   "state": "ARCHIVED",
+   "checkedAt": "2026-11-30",
    "revisions": [
     {
      "rev": 1,
@@ -386784,6 +388479,24 @@
     {
      "d": "2026-11-27",
      "type": "CREATED",
+     "rev": 1
+    },
+    {
+     "d": "2026-11-30",
+     "type": "ROLE_CHANGED",
+     "rev": 1,
+     "from": "EXPLORE_HIGHLIGHT",
+     "to": "EXPLORE_CANDIDATE"
+    },
+    {
+     "d": "2026-11-30",
+     "type": "NOT_PROMOTED",
+     "rev": 1,
+     "note": "Die Zählung besteht weiter, wird aber nicht mehr als Explore-Highlight gezeigt (nur noch im Candidate Explorer, dort nicht verfolgt)."
+    },
+    {
+     "d": "2026-11-30",
+     "type": "ARCHIVED",
      "rev": 1
     }
    ]
@@ -387819,7 +389532,7 @@
    "createdAt": "2026-11-20",
    "rev": 1,
    "state": "DEVELOPING",
-   "checkedAt": "2026-11-27",
+   "checkedAt": "2026-11-30",
    "revisions": [
     {
      "rev": 1,
@@ -387889,7 +389602,7 @@
    "createdAt": "2026-11-20",
    "rev": 1,
    "state": "DEVELOPING",
-   "checkedAt": "2026-11-27",
+   "checkedAt": "2026-11-30",
    "revisions": [
     {
      "rev": 1,
@@ -390479,7 +392192,7 @@
    "createdAt": "2026-10-06",
    "rev": 1,
    "state": "CONFIRMED",
-   "checkedAt": "2026-11-27",
+   "checkedAt": "2026-11-30",
    "revisions": [
     {
      "rev": 1,
@@ -392059,6 +393772,82 @@
     {
      "d": "2026-10-16",
      "type": "ARCHIVED",
+     "rev": 1
+    }
+   ]
+  },
+  "INSG|1W|IMPULSE|2024-01-19|1|WAVE_3|3#2": {
+   "id": "INSG|1W|IMPULSE|2024-01-19|1|WAVE_3|3#2",
+   "symbol": "INSG",
+   "timeframe": "1W",
+   "key": "IMPULSE|2024-01-19|1|WAVE_3|3",
+   "type": "WAVE_3",
+   "label": "Mögliche Welle 3 · Wochenchart",
+   "direction": "UP",
+   "source": "EXPLORE",
+   "role": "EXPLORE_HIGHLIGHT",
+   "createdAt": "2026-11-30",
+   "rev": 1,
+   "state": "DEVELOPING",
+   "checkedAt": "2026-11-30",
+   "revisions": [
+    {
+     "rev": 1,
+     "frozenAt": "2026-11-30",
+     "signature": "IMPULSE|2024-01-19|1|WAVE_3|3|3|0|18.49||1.8|20.29|BASE:21.49-32.91682,EXTENDED:32.91682-51.40682,EXTREME:51.40682-81.32364",
+     "anchor": {
+      "price": 3,
+      "time": "2026-11-20",
+      "provisional": false,
+      "text": "Ende der Vorwelle"
+     },
+     "reference": {
+      "label": "Länge von Welle 1",
+      "length": 18.49,
+      "net13": null
+     },
+     "zones": [
+      {
+       "tier": "BASE",
+       "low": 21.49,
+       "high": 32.91682,
+       "stateAtFreeze": "OPEN"
+      },
+      {
+       "tier": "EXTENDED",
+       "low": 32.91682,
+       "high": 51.40682,
+       "stateAtFreeze": "OPEN"
+      },
+      {
+       "tier": "EXTREME",
+       "low": 51.40682,
+       "high": 81.32364,
+       "stateAtFreeze": "OPEN"
+      }
+     ],
+     "invalidation": {
+      "price": 1.8,
+      "direction": "below",
+      "ruleId": "W2_NOT_BEYOND_W1_ORIGIN"
+     },
+     "confirmation": {
+      "price": 20.29,
+      "ruleId": "W3_BEYOND_W1_END"
+     },
+     "confirmationPassedAtFreeze": false,
+     "versions": {
+      "projection": "elliott-projection-1.3.0",
+      "elliott": "elliott-3.4.0",
+      "ruleSet": "elliott-rules-3.1.0",
+      "api": "vu-ti-api-3.0.0"
+     }
+    }
+   ],
+   "events": [
+    {
+     "d": "2026-11-30",
+     "type": "CREATED",
      "rev": 1
     }
    ]
@@ -395891,7 +397680,7 @@
    "createdAt": "2026-11-27",
    "rev": 1,
    "state": "DEVELOPING",
-   "checkedAt": "2026-11-27",
+   "checkedAt": "2026-11-30",
    "revisions": [
     {
      "rev": 1,
@@ -405801,7 +407590,7 @@
    "createdAt": "2026-10-30",
    "rev": 1,
    "state": "DEVELOPING",
-   "checkedAt": "2026-11-27",
+   "checkedAt": "2026-11-30",
    "revisions": [
     {
      "rev": 1,
@@ -406524,7 +408313,7 @@
    "createdAt": "2026-10-30",
    "rev": 1,
    "state": "CONFIRMED",
-   "checkedAt": "2026-11-27",
+   "checkedAt": "2026-11-30",
    "revisions": [
     {
      "rev": 1,
@@ -413240,6 +415029,82 @@
     {
      "d": "2026-10-09",
      "type": "ARCHIVED",
+     "rev": 1
+    }
+   ]
+  },
+  "JMIA|1W|IMPULSE|2025-04-04|1|WAVE_3|3": {
+   "id": "JMIA|1W|IMPULSE|2025-04-04|1|WAVE_3|3",
+   "symbol": "JMIA",
+   "timeframe": "1W",
+   "key": "IMPULSE|2025-04-04|1|WAVE_3|3",
+   "type": "WAVE_3",
+   "label": "Mögliche Welle 3 · Wochenchart",
+   "direction": "UP",
+   "source": "EXPLORE",
+   "role": "EXPLORE_HIGHLIGHT",
+   "createdAt": "2026-11-30",
+   "rev": 1,
+   "state": "DEVELOPING",
+   "checkedAt": "2026-11-30",
+   "revisions": [
+    {
+     "rev": 1,
+     "frozenAt": "2026-11-30",
+     "signature": "IMPULSE|2025-04-04|1|WAVE_3|3|2.55|0|12.48||1.78|14.26|BASE:15.03-22.74264,EXTENDED:22.74264-35.22264,EXTREME:35.22264-55.41528",
+     "anchor": {
+      "price": 2.55,
+      "time": "2026-11-20",
+      "provisional": false,
+      "text": "Ende der Vorwelle"
+     },
+     "reference": {
+      "label": "Länge von Welle 1",
+      "length": 12.48,
+      "net13": null
+     },
+     "zones": [
+      {
+       "tier": "BASE",
+       "low": 15.03,
+       "high": 22.74264,
+       "stateAtFreeze": "OPEN"
+      },
+      {
+       "tier": "EXTENDED",
+       "low": 22.74264,
+       "high": 35.22264,
+       "stateAtFreeze": "OPEN"
+      },
+      {
+       "tier": "EXTREME",
+       "low": 35.22264,
+       "high": 55.41528,
+       "stateAtFreeze": "OPEN"
+      }
+     ],
+     "invalidation": {
+      "price": 1.78,
+      "direction": "below",
+      "ruleId": "W2_NOT_BEYOND_W1_ORIGIN"
+     },
+     "confirmation": {
+      "price": 14.26,
+      "ruleId": "W3_BEYOND_W1_END"
+     },
+     "confirmationPassedAtFreeze": false,
+     "versions": {
+      "projection": "elliott-projection-1.3.0",
+      "elliott": "elliott-3.4.0",
+      "ruleSet": "elliott-rules-3.1.0",
+      "api": "vu-ti-api-3.0.0"
+     }
+    }
+   ],
+   "events": [
+    {
+     "d": "2026-11-30",
+     "type": "CREATED",
      "rev": 1
     }
    ]
@@ -425523,7 +427388,7 @@
    "createdAt": "2026-11-20",
    "rev": 2,
    "state": "DEVELOPING",
-   "checkedAt": "2026-11-27",
+   "checkedAt": "2026-11-30",
    "revisions": [
     {
      "rev": 1,
@@ -435174,7 +437039,7 @@
    "createdAt": "2026-11-27",
    "rev": 1,
    "state": "DEVELOPING",
-   "checkedAt": "2026-11-27",
+   "checkedAt": "2026-11-30",
    "revisions": [
     {
      "rev": 1,
@@ -438823,11 +440688,11 @@
    "label": "Mögliche Welle C · Wochenchart",
    "direction": "UP",
    "source": "EXPLORE",
-   "role": "EXPLORE_HIGHLIGHT",
+   "role": "EXPLORE_CANDIDATE",
    "createdAt": "2026-11-27",
    "rev": 1,
-   "state": "DEVELOPING",
-   "checkedAt": "2026-11-27",
+   "state": "ARCHIVED",
+   "checkedAt": "2026-11-30",
    "revisions": [
     {
      "rev": 1,
@@ -438886,6 +440751,24 @@
     {
      "d": "2026-11-27",
      "type": "CREATED",
+     "rev": 1
+    },
+    {
+     "d": "2026-11-30",
+     "type": "ROLE_CHANGED",
+     "rev": 1,
+     "from": "EXPLORE_HIGHLIGHT",
+     "to": "EXPLORE_CANDIDATE"
+    },
+    {
+     "d": "2026-11-30",
+     "type": "NOT_PROMOTED",
+     "rev": 1,
+     "note": "Die Zählung besteht weiter, wird aber nicht mehr als Explore-Highlight gezeigt (nur noch im Candidate Explorer, dort nicht verfolgt)."
+    },
+    {
+     "d": "2026-11-30",
+     "type": "ARCHIVED",
      "rev": 1
     }
    ]
@@ -442220,7 +444103,7 @@
    "createdAt": "2026-11-13",
    "rev": 1,
    "state": "CONFIRMED",
-   "checkedAt": "2026-11-27",
+   "checkedAt": "2026-11-30",
    "revisions": [
     {
      "rev": 1,
@@ -442391,7 +444274,7 @@
    "createdAt": "2026-11-20",
    "rev": 1,
    "state": "CONFIRMED",
-   "checkedAt": "2026-11-27",
+   "checkedAt": "2026-11-30",
    "revisions": [
     {
      "rev": 1,
@@ -442781,7 +444664,7 @@
    "createdAt": "2026-11-13",
    "rev": 1,
    "state": "CONFIRMED",
-   "checkedAt": "2026-11-27",
+   "checkedAt": "2026-11-30",
    "revisions": [
     {
      "rev": 1,
@@ -442952,7 +444835,7 @@
    "createdAt": "2026-11-20",
    "rev": 1,
    "state": "CONFIRMED",
-   "checkedAt": "2026-11-27",
+   "checkedAt": "2026-11-30",
    "revisions": [
     {
      "rev": 1,
@@ -443709,7 +445592,7 @@
    "createdAt": "2026-11-20",
    "rev": 1,
    "state": "DEVELOPING",
-   "checkedAt": "2026-11-27",
+   "checkedAt": "2026-11-30",
    "revisions": [
     {
      "rev": 1,
@@ -446792,7 +448675,7 @@
    "createdAt": "2026-11-27",
    "rev": 1,
    "state": "DEVELOPING",
-   "checkedAt": "2026-11-27",
+   "checkedAt": "2026-11-30",
    "revisions": [
     {
      "rev": 1,
@@ -448597,6 +450480,82 @@
     {
      "d": "2026-10-16",
      "type": "ARCHIVED",
+     "rev": 1
+    }
+   ]
+  },
+  "LITB|1W|ZIGZAG|2025-02-28|1|WAVE_C|C": {
+   "id": "LITB|1W|ZIGZAG|2025-02-28|1|WAVE_C|C",
+   "symbol": "LITB",
+   "timeframe": "1W",
+   "key": "ZIGZAG|2025-02-28|1|WAVE_C|C",
+   "type": "WAVE_C",
+   "label": "Mögliche Welle C · Wochenchart",
+   "direction": "UP",
+   "source": "EXPLORE",
+   "role": "EXPLORE_HIGHLIGHT",
+   "createdAt": "2026-11-30",
+   "rev": 1,
+   "state": "DEVELOPING",
+   "checkedAt": "2026-11-30",
+   "revisions": [
+    {
+     "rev": 1,
+     "frozenAt": "2026-11-30",
+     "signature": "ZIGZAG|2025-02-28|1|WAVE_C|C|1.84|0|2.7||1.02|3.72|BASE:3.5086-4.54,EXTENDED:4.54-6.2086,EXTREME:6.2086-8.9086",
+     "anchor": {
+      "price": 1.84,
+      "time": "2025-12-12",
+      "provisional": false,
+      "text": "Ende der Vorwelle"
+     },
+     "reference": {
+      "label": "Länge von Welle A",
+      "length": 2.7,
+      "net13": null
+     },
+     "zones": [
+      {
+       "tier": "BASE",
+       "low": 3.5086,
+       "high": 4.54,
+       "stateAtFreeze": "OPEN"
+      },
+      {
+       "tier": "EXTENDED",
+       "low": 4.54,
+       "high": 6.2086,
+       "stateAtFreeze": "OPEN"
+      },
+      {
+       "tier": "EXTREME",
+       "low": 6.2086,
+       "high": 8.9086,
+       "stateAtFreeze": "OPEN"
+      }
+     ],
+     "invalidation": {
+      "price": 1.02,
+      "direction": "below",
+      "ruleId": "B_NOT_BEYOND_A_ORIGIN"
+     },
+     "confirmation": {
+      "price": 3.72,
+      "ruleId": "C_BEYOND_A_END"
+     },
+     "confirmationPassedAtFreeze": false,
+     "versions": {
+      "projection": "elliott-projection-1.3.0",
+      "elliott": "elliott-3.4.0",
+      "ruleSet": "elliott-rules-3.1.0",
+      "api": "vu-ti-api-3.0.0"
+     }
+    }
+   ],
+   "events": [
+    {
+     "d": "2026-11-30",
+     "type": "CREATED",
      "rev": 1
     }
    ]
@@ -461122,6 +463081,82 @@
     }
    ]
   },
+  "LUNR|1W|IMPULSE|2024-01-05|1|WAVE_3|3#3": {
+   "id": "LUNR|1W|IMPULSE|2024-01-05|1|WAVE_3|3#3",
+   "symbol": "LUNR",
+   "timeframe": "1W",
+   "key": "IMPULSE|2024-01-05|1|WAVE_3|3",
+   "type": "WAVE_3",
+   "label": "Mögliche Welle 3 · Wochenchart",
+   "direction": "UP",
+   "source": "EXPLORE",
+   "role": "EXPLORE_HIGHLIGHT",
+   "createdAt": "2026-11-30",
+   "rev": 1,
+   "state": "DEVELOPING",
+   "checkedAt": "2026-11-30",
+   "revisions": [
+    {
+     "rev": 1,
+     "frozenAt": "2026-11-30",
+     "signature": "IMPULSE|2024-01-05|1|WAVE_3|3|8.78|0|41.53||2.3|43.83|BASE:50.31-75.97554,EXTENDED:75.97554-117.50554,EXTREME:117.50554-184.70108",
+     "anchor": {
+      "price": 8.78,
+      "time": "2026-11-20",
+      "provisional": false,
+      "text": "Ende der Vorwelle"
+     },
+     "reference": {
+      "label": "Länge von Welle 1",
+      "length": 41.53,
+      "net13": null
+     },
+     "zones": [
+      {
+       "tier": "BASE",
+       "low": 50.31,
+       "high": 75.97554,
+       "stateAtFreeze": "OPEN"
+      },
+      {
+       "tier": "EXTENDED",
+       "low": 75.97554,
+       "high": 117.50554,
+       "stateAtFreeze": "OPEN"
+      },
+      {
+       "tier": "EXTREME",
+       "low": 117.50554,
+       "high": 184.70108,
+       "stateAtFreeze": "OPEN"
+      }
+     ],
+     "invalidation": {
+      "price": 2.3,
+      "direction": "below",
+      "ruleId": "W2_NOT_BEYOND_W1_ORIGIN"
+     },
+     "confirmation": {
+      "price": 43.83,
+      "ruleId": "W3_BEYOND_W1_END"
+     },
+     "confirmationPassedAtFreeze": false,
+     "versions": {
+      "projection": "elliott-projection-1.3.0",
+      "elliott": "elliott-3.4.0",
+      "ruleSet": "elliott-rules-3.1.0",
+      "api": "vu-ti-api-3.0.0"
+     }
+    }
+   ],
+   "events": [
+    {
+     "d": "2026-11-30",
+     "type": "CREATED",
+     "rev": 1
+    }
+   ]
+  },
   "LUNR|1W|ZIGZAG|2024-01-05|1|WAVE_C|C": {
    "id": "LUNR|1W|ZIGZAG|2024-01-05|1|WAVE_C|C",
    "symbol": "LUNR",
@@ -461692,7 +463727,7 @@
    "createdAt": "2026-10-06",
    "rev": 1,
    "state": "DEVELOPING",
-   "checkedAt": "2026-11-27",
+   "checkedAt": "2026-11-30",
    "revisions": [
     {
      "rev": 1,
@@ -462160,7 +464195,7 @@
    "createdAt": "2026-10-30",
    "rev": 1,
    "state": "CONFIRMED",
-   "checkedAt": "2026-11-27",
+   "checkedAt": "2026-11-30",
    "revisions": [
     {
      "rev": 1,
@@ -463741,7 +465776,7 @@
    "createdAt": "2026-11-20",
    "rev": 1,
    "state": "DEVELOPING",
-   "checkedAt": "2026-11-27",
+   "checkedAt": "2026-11-30",
    "revisions": [
     {
      "rev": 1,
@@ -470356,7 +472391,7 @@
    "createdAt": "2026-10-06",
    "rev": 1,
    "state": "DEVELOPING",
-   "checkedAt": "2026-11-27",
+   "checkedAt": "2026-11-30",
    "revisions": [
     {
      "rev": 1,
@@ -470625,7 +472660,7 @@
    "createdAt": "2026-10-06",
    "rev": 1,
    "state": "DEVELOPING",
-   "checkedAt": "2026-11-27",
+   "checkedAt": "2026-11-30",
    "revisions": [
     {
      "rev": 1,
@@ -477675,7 +479710,7 @@
    "createdAt": "2026-11-20",
    "rev": 1,
    "state": "CONFIRMED",
-   "checkedAt": "2026-11-27",
+   "checkedAt": "2026-11-30",
    "revisions": [
     {
      "rev": 1,
@@ -477751,7 +479786,7 @@
    "createdAt": "2026-11-20",
    "rev": 1,
    "state": "CONFIRMED",
-   "checkedAt": "2026-11-27",
+   "checkedAt": "2026-11-30",
    "revisions": [
     {
      "rev": 1,
@@ -487000,6 +489035,82 @@
     }
    ]
   },
+  "MITQ|1W|IMPULSE|2024-03-28|1|WAVE_3|3#3": {
+   "id": "MITQ|1W|IMPULSE|2024-03-28|1|WAVE_3|3#3",
+   "symbol": "MITQ",
+   "timeframe": "1W",
+   "key": "IMPULSE|2024-03-28|1|WAVE_3|3",
+   "type": "WAVE_3",
+   "label": "Mögliche Welle 3 · Wochenchart",
+   "direction": "UP",
+   "source": "EXPLORE",
+   "role": "EXPLORE_HIGHLIGHT",
+   "createdAt": "2026-11-30",
+   "rev": 1,
+   "state": "DEVELOPING",
+   "checkedAt": "2026-11-30",
+   "revisions": [
+    {
+     "rev": 1,
+     "frozenAt": "2026-11-30",
+     "signature": "IMPULSE|2024-03-28|1|WAVE_3|3|0.524|0|0.454||0.476|0.93|BASE:0.978-1.258572,EXTENDED:1.258572-1.712572,EXTREME:1.712572-2.447144",
+     "anchor": {
+      "price": 0.524,
+      "time": "2025-03-28",
+      "provisional": false,
+      "text": "Ende der Vorwelle"
+     },
+     "reference": {
+      "label": "Länge von Welle 1",
+      "length": 0.454,
+      "net13": null
+     },
+     "zones": [
+      {
+       "tier": "BASE",
+       "low": 0.978,
+       "high": 1.258572,
+       "stateAtFreeze": "OPEN"
+      },
+      {
+       "tier": "EXTENDED",
+       "low": 1.258572,
+       "high": 1.712572,
+       "stateAtFreeze": "OPEN"
+      },
+      {
+       "tier": "EXTREME",
+       "low": 1.712572,
+       "high": 2.447144,
+       "stateAtFreeze": "OPEN"
+      }
+     ],
+     "invalidation": {
+      "price": 0.476,
+      "direction": "below",
+      "ruleId": "W2_NOT_BEYOND_W1_ORIGIN"
+     },
+     "confirmation": {
+      "price": 0.93,
+      "ruleId": "W3_BEYOND_W1_END"
+     },
+     "confirmationPassedAtFreeze": false,
+     "versions": {
+      "projection": "elliott-projection-1.3.0",
+      "elliott": "elliott-3.4.0",
+      "ruleSet": "elliott-rules-3.1.0",
+      "api": "vu-ti-api-3.0.0"
+     }
+    }
+   ],
+   "events": [
+    {
+     "d": "2026-11-30",
+     "type": "CREATED",
+     "rev": 1
+    }
+   ]
+  },
   "MKC-V|1W|FLAT|2026-06-18|1|WAVE_C|C": {
    "id": "MKC-V|1W|FLAT|2026-06-18|1|WAVE_C|C",
    "symbol": "MKC-V",
@@ -492545,7 +494656,7 @@
    "createdAt": "2026-10-06",
    "rev": 1,
    "state": "EXTREME_PROJECTION_REACHED",
-   "checkedAt": "2026-11-27",
+   "checkedAt": "2026-11-30",
    "revisions": [
     {
      "rev": 1,
@@ -492651,7 +494762,7 @@
    "createdAt": "2026-10-06",
    "rev": 1,
    "state": "DEVELOPING",
-   "checkedAt": "2026-11-27",
+   "checkedAt": "2026-11-30",
    "revisions": [
     {
      "rev": 1,
@@ -493096,7 +495207,7 @@
    "createdAt": "2026-10-09",
    "rev": 1,
    "state": "CONFIRMED",
-   "checkedAt": "2026-11-27",
+   "checkedAt": "2026-11-30",
    "revisions": [
     {
      "rev": 1,
@@ -493260,7 +495371,7 @@
    "createdAt": "2026-10-06",
    "rev": 1,
    "state": "CONFIRMED",
-   "checkedAt": "2026-11-27",
+   "checkedAt": "2026-11-30",
    "revisions": [
     {
      "rev": 1,
@@ -502121,7 +504232,7 @@
    "createdAt": "2026-11-20",
    "rev": 1,
    "state": "DEVELOPING",
-   "checkedAt": "2026-11-27",
+   "checkedAt": "2026-11-30",
    "revisions": [
     {
      "rev": 1,
@@ -502730,7 +504841,7 @@
    "createdAt": "2026-11-27",
    "rev": 1,
    "state": "DEVELOPING",
-   "checkedAt": "2026-11-27",
+   "checkedAt": "2026-11-30",
    "revisions": [
     {
      "rev": 1,
@@ -516917,6 +519028,82 @@
     {
      "d": "2026-10-16",
      "type": "ARCHIVED",
+     "rev": 1
+    }
+   ]
+  },
+  "NB|1W|IMPULSE|2024-11-29|1|WAVE_3|3": {
+   "id": "NB|1W|IMPULSE|2024-11-29|1|WAVE_3|3",
+   "symbol": "NB",
+   "timeframe": "1W",
+   "key": "IMPULSE|2024-11-29|1|WAVE_3|3",
+   "type": "WAVE_3",
+   "label": "Mögliche Welle 3 · Wochenchart",
+   "direction": "UP",
+   "source": "EXPLORE",
+   "role": "EXPLORE_HIGHLIGHT",
+   "createdAt": "2026-11-30",
+   "rev": 1,
+   "state": "DEVELOPING",
+   "checkedAt": "2026-11-30",
+   "revisions": [
+    {
+     "rev": 1,
+     "frozenAt": "2026-11-30",
+     "signature": "IMPULSE|2024-11-29|1|WAVE_3|3|2.19|0|9.06||1.33|10.39|BASE:11.25-16.84908,EXTENDED:16.84908-25.90908,EXTREME:25.90908-40.56816",
+     "anchor": {
+      "price": 2.19,
+      "time": "2026-11-20",
+      "provisional": false,
+      "text": "Ende der Vorwelle"
+     },
+     "reference": {
+      "label": "Länge von Welle 1",
+      "length": 9.06,
+      "net13": null
+     },
+     "zones": [
+      {
+       "tier": "BASE",
+       "low": 11.25,
+       "high": 16.84908,
+       "stateAtFreeze": "OPEN"
+      },
+      {
+       "tier": "EXTENDED",
+       "low": 16.84908,
+       "high": 25.90908,
+       "stateAtFreeze": "OPEN"
+      },
+      {
+       "tier": "EXTREME",
+       "low": 25.90908,
+       "high": 40.56816,
+       "stateAtFreeze": "OPEN"
+      }
+     ],
+     "invalidation": {
+      "price": 1.33,
+      "direction": "below",
+      "ruleId": "W2_NOT_BEYOND_W1_ORIGIN"
+     },
+     "confirmation": {
+      "price": 10.39,
+      "ruleId": "W3_BEYOND_W1_END"
+     },
+     "confirmationPassedAtFreeze": false,
+     "versions": {
+      "projection": "elliott-projection-1.3.0",
+      "elliott": "elliott-3.4.0",
+      "ruleSet": "elliott-rules-3.1.0",
+      "api": "vu-ti-api-3.0.0"
+     }
+    }
+   ],
+   "events": [
+    {
+     "d": "2026-11-30",
+     "type": "CREATED",
      "rev": 1
     }
    ]
@@ -532056,7 +534243,7 @@
    "createdAt": "2026-11-20",
    "rev": 1,
    "state": "DEVELOPING",
-   "checkedAt": "2026-11-27",
+   "checkedAt": "2026-11-30",
    "revisions": [
     {
      "rev": 1,
@@ -534932,7 +537119,7 @@
    "createdAt": "2026-10-23",
    "rev": 1,
    "state": "EXTENDED_PROJECTION_REACHED",
-   "checkedAt": "2026-11-27",
+   "checkedAt": "2026-11-30",
    "revisions": [
     {
      "rev": 1,
@@ -542359,7 +544546,7 @@
    "createdAt": "2026-10-06",
    "rev": 1,
    "state": "DEVELOPING",
-   "checkedAt": "2026-11-27",
+   "checkedAt": "2026-11-30",
    "revisions": [
     {
      "rev": 1,
@@ -542436,7 +544623,7 @@
    "createdAt": "2026-10-06",
    "rev": 1,
    "state": "CONFIRMED",
-   "checkedAt": "2026-11-27",
+   "checkedAt": "2026-11-30",
    "revisions": [
     {
      "rev": 1,
@@ -545338,6 +547525,76 @@
     {
      "d": "2026-10-16",
      "type": "ARCHIVED",
+     "rev": 1
+    }
+   ]
+  },
+  "NWL|1W|FLAT|2024-07-05|1|WAVE_C|C": {
+   "id": "NWL|1W|FLAT|2024-07-05|1|WAVE_C|C",
+   "symbol": "NWL",
+   "timeframe": "1W",
+   "key": "FLAT|2024-07-05|1|WAVE_C|C",
+   "type": "WAVE_C",
+   "label": "Mögliche Welle C · Wochenchart",
+   "direction": "UP",
+   "source": "EXPLORE",
+   "role": "EXPLORE_HIGHLIGHT",
+   "createdAt": "2026-11-30",
+   "rev": 1,
+   "state": "DEVELOPING",
+   "checkedAt": "2026-11-30",
+   "revisions": [
+    {
+     "rev": 1,
+     "frozenAt": "2026-11-30",
+     "signature": "FLAT|2024-07-05|1|WAVE_C|C|4.7|0|4.6||1.46|10.66|BASE:11.0572-12.1428,EXTENDED:12.1428-16.7428",
+     "anchor": {
+      "price": 4.7,
+      "time": "2025-04-17",
+      "provisional": false,
+      "text": "Ende der Vorwelle"
+     },
+     "reference": {
+      "label": "Länge von Welle A",
+      "length": 4.6,
+      "net13": null
+     },
+     "zones": [
+      {
+       "tier": "BASE",
+       "low": 11.0572,
+       "high": 12.1428,
+       "stateAtFreeze": "OPEN"
+      },
+      {
+       "tier": "EXTENDED",
+       "low": 12.1428,
+       "high": 16.7428,
+       "stateAtFreeze": "OPEN"
+      }
+     ],
+     "invalidation": {
+      "price": 1.46,
+      "direction": "below",
+      "ruleId": "FLAT_B_NOT_EXCESSIVE"
+     },
+     "confirmation": {
+      "price": 10.66,
+      "ruleId": "C_BEYOND_A_END"
+     },
+     "confirmationPassedAtFreeze": false,
+     "versions": {
+      "projection": "elliott-projection-1.3.0",
+      "elliott": "elliott-3.4.0",
+      "ruleSet": "elliott-rules-3.1.0",
+      "api": "vu-ti-api-3.0.0"
+     }
+    }
+   ],
+   "events": [
+    {
+     "d": "2026-11-30",
+     "type": "CREATED",
      "rev": 1
     }
    ]
@@ -553076,7 +555333,7 @@
    "createdAt": "2026-10-06",
    "rev": 1,
    "state": "DEVELOPING",
-   "checkedAt": "2026-11-27",
+   "checkedAt": "2026-11-30",
    "revisions": [
     {
      "rev": 1,
@@ -553253,7 +555510,7 @@
    "createdAt": "2026-10-06",
    "rev": 1,
    "state": "EXTREME_PROJECTION_REACHED",
-   "checkedAt": "2026-11-27",
+   "checkedAt": "2026-11-30",
    "revisions": [
     {
      "rev": 1,
@@ -554309,7 +556566,7 @@
    "createdAt": "2026-10-06",
    "rev": 4,
    "state": "DEVELOPING",
-   "checkedAt": "2026-11-27",
+   "checkedAt": "2026-11-30",
    "revisions": [
     {
      "rev": 1,
@@ -555629,7 +557886,7 @@
    "createdAt": "2026-11-20",
    "rev": 1,
    "state": "CONFIRMED",
-   "checkedAt": "2026-11-27",
+   "checkedAt": "2026-11-30",
    "revisions": [
     {
      "rev": 1,
@@ -556069,7 +558326,7 @@
    "createdAt": "2026-10-06",
    "rev": 1,
    "state": "DEVELOPING",
-   "checkedAt": "2026-11-27",
+   "checkedAt": "2026-11-30",
    "revisions": [
     {
      "rev": 1,
@@ -562450,8 +564707,8 @@
    "role": "EXPLORE_HIGHLIGHT",
    "createdAt": "2026-11-20",
    "rev": 1,
-   "state": "DEVELOPING",
-   "checkedAt": "2026-11-27",
+   "state": "ARCHIVED",
+   "checkedAt": "2026-11-30",
    "revisions": [
     {
      "rev": 1,
@@ -562510,6 +564767,17 @@
     {
      "d": "2026-11-20",
      "type": "CREATED",
+     "rev": 1
+    },
+    {
+     "d": "2026-11-30",
+     "type": "RELABELLED",
+     "rev": 1,
+     "note": "Die Zählung liefert diese These nicht mehr (andere Lesart oder Abschluss)."
+    },
+    {
+     "d": "2026-11-30",
+     "type": "ARCHIVED",
      "rev": 1
     }
    ]
@@ -564470,7 +566738,7 @@
    "createdAt": "2026-10-06",
    "rev": 1,
    "state": "EXTENDED_PROJECTION_REACHED",
-   "checkedAt": "2026-11-27",
+   "checkedAt": "2026-11-30",
    "revisions": [
     {
      "rev": 1,
@@ -564658,7 +566926,7 @@
    "createdAt": "2026-10-06",
    "rev": 1,
    "state": "CONFIRMED",
-   "checkedAt": "2026-11-27",
+   "checkedAt": "2026-11-30",
    "revisions": [
     {
      "rev": 1,
@@ -571308,7 +573576,7 @@
    "createdAt": "2026-10-30",
    "rev": 1,
    "state": "DEVELOPING",
-   "checkedAt": "2026-11-27",
+   "checkedAt": "2026-11-30",
    "revisions": [
     {
      "rev": 1,
@@ -571402,7 +573670,7 @@
    "createdAt": "2026-10-30",
    "rev": 1,
    "state": "CONFIRMED",
-   "checkedAt": "2026-11-27",
+   "checkedAt": "2026-11-30",
    "revisions": [
     {
      "rev": 1,
@@ -576841,6 +579109,70 @@
     {
      "d": "2026-11-27",
      "type": "ARCHIVED",
+     "rev": 1
+    }
+   ]
+  },
+  "PAY|1W|FLAT|2025-05-16|-1|WAVE_C|C#5": {
+   "id": "PAY|1W|FLAT|2025-05-16|-1|WAVE_C|C#5",
+   "symbol": "PAY",
+   "timeframe": "1W",
+   "key": "FLAT|2025-05-16|-1|WAVE_C|C",
+   "type": "WAVE_C",
+   "label": "Mögliche Welle C · Wochenchart",
+   "direction": "DOWN",
+   "source": "EXPLORE",
+   "role": "EXPLORE_HIGHLIGHT",
+   "createdAt": "2026-11-30",
+   "rev": 1,
+   "state": "DEVELOPING",
+   "checkedAt": "2026-11-30",
+   "revisions": [
+    {
+     "rev": 1,
+     "frozenAt": "2026-11-30",
+     "signature": "FLAT|2025-05-16|-1|WAVE_C|C|41.86|0|18.03||56.96|20.9|BASE:12.68746-16.94254",
+     "anchor": {
+      "price": 41.86,
+      "time": "2026-08-14",
+      "provisional": false,
+      "text": "Ende der Vorwelle"
+     },
+     "reference": {
+      "label": "Länge von Welle A",
+      "length": 18.03,
+      "net13": null
+     },
+     "zones": [
+      {
+       "tier": "BASE",
+       "low": 12.68746,
+       "high": 16.94254,
+       "stateAtFreeze": "OPEN"
+      }
+     ],
+     "invalidation": {
+      "price": 56.96,
+      "direction": "above",
+      "ruleId": "FLAT_B_NOT_EXCESSIVE"
+     },
+     "confirmation": {
+      "price": 20.9,
+      "ruleId": "C_BEYOND_A_END"
+     },
+     "confirmationPassedAtFreeze": false,
+     "versions": {
+      "projection": "elliott-projection-1.3.0",
+      "elliott": "elliott-3.4.0",
+      "ruleSet": "elliott-rules-3.1.0",
+      "api": "vu-ti-api-3.0.0"
+     }
+    }
+   ],
+   "events": [
+    {
+     "d": "2026-11-30",
+     "type": "CREATED",
      "rev": 1
     }
    ]
@@ -583284,7 +585616,7 @@
    "createdAt": "2026-11-20",
    "rev": 1,
    "state": "DEVELOPING",
-   "checkedAt": "2026-11-27",
+   "checkedAt": "2026-11-30",
    "revisions": [
     {
      "rev": 1,
@@ -583452,8 +585784,8 @@
    "role": "ALTERNATIVE",
    "createdAt": "2026-11-27",
    "rev": 1,
-   "state": "DEVELOPING",
-   "checkedAt": "2026-11-27",
+   "state": "ARCHIVED",
+   "checkedAt": "2026-11-30",
    "revisions": [
     {
      "rev": 1,
@@ -583513,6 +585845,87 @@
      "d": "2026-11-27",
      "type": "CREATED",
      "rev": 1
+    },
+    {
+     "d": "2026-11-30",
+     "type": "RELABELLED",
+     "rev": 1,
+     "note": "Die Zählung liefert diese These nicht mehr (andere Lesart oder Abschluss)."
+    },
+    {
+     "d": "2026-11-30",
+     "type": "ARCHIVED",
+     "rev": 1
+    }
+   ]
+  },
+  "PEB-P-F|1W|FLAT|2026-10-09|1|WAVE_C|C": {
+   "id": "PEB-P-F|1W|FLAT|2026-10-09|1|WAVE_C|C",
+   "symbol": "PEB-P-F",
+   "timeframe": "1W",
+   "key": "FLAT|2026-10-09|1|WAVE_C|C",
+   "type": "WAVE_C",
+   "label": "Mögliche Welle C",
+   "direction": "UP",
+   "source": "ALTERNATIVE",
+   "role": "ALTERNATIVE",
+   "createdAt": "2026-11-30",
+   "rev": 1,
+   "state": "DEVELOPING",
+   "checkedAt": "2026-11-30",
+   "revisions": [
+    {
+     "rev": 1,
+     "frozenAt": "2026-11-30",
+     "signature": "FLAT|2026-10-09|1|WAVE_C|C|19.74|1|0.72||18.58|20.02|BASE:20.46-20.62992,EXTENDED:20.62992-20.90496",
+     "anchor": {
+      "price": 19.74,
+      "time": "2026-11-30",
+      "provisional": true,
+      "text": "vorläufig: laufendes Extrem der Vorwelle"
+     },
+     "reference": {
+      "label": "Länge von Welle A",
+      "length": 0.72,
+      "net13": null
+     },
+     "zones": [
+      {
+       "tier": "BASE",
+       "low": 20.46,
+       "high": 20.62992,
+       "stateAtFreeze": "OPEN"
+      },
+      {
+       "tier": "EXTENDED",
+       "low": 20.62992,
+       "high": 20.90496,
+       "stateAtFreeze": "OPEN"
+      }
+     ],
+     "invalidation": {
+      "price": 18.58,
+      "direction": "below",
+      "ruleId": "FLAT_B_NOT_EXCESSIVE"
+     },
+     "confirmation": {
+      "price": 20.02,
+      "ruleId": "C_BEYOND_A_END"
+     },
+     "confirmationPassedAtFreeze": false,
+     "versions": {
+      "projection": "elliott-projection-1.3.0",
+      "elliott": "elliott-3.4.0",
+      "ruleSet": "elliott-rules-3.1.0",
+      "api": "vu-ti-api-3.0.0"
+     }
+    }
+   ],
+   "events": [
+    {
+     "d": "2026-11-30",
+     "type": "CREATED",
+     "rev": 1
     }
    ]
   },
@@ -583529,7 +585942,7 @@
    "createdAt": "2026-11-20",
    "rev": 1,
    "state": "DEVELOPING",
-   "checkedAt": "2026-11-27",
+   "checkedAt": "2026-11-30",
    "revisions": [
     {
      "rev": 1,
@@ -583686,7 +586099,7 @@
    "createdAt": "2026-10-06",
    "rev": 1,
    "state": "DEVELOPING",
-   "checkedAt": "2026-11-27",
+   "checkedAt": "2026-11-30",
    "revisions": [
     {
      "rev": 1,
@@ -583769,7 +586182,7 @@
    "createdAt": "2026-10-06",
    "rev": 1,
    "state": "CONFIRMED",
-   "checkedAt": "2026-11-27",
+   "checkedAt": "2026-11-30",
    "revisions": [
     {
      "rev": 1,
@@ -585514,7 +587927,7 @@
    "createdAt": "2026-11-27",
    "rev": 1,
    "state": "CONFIRMED",
-   "checkedAt": "2026-11-27",
+   "checkedAt": "2026-11-30",
    "revisions": [
     {
      "rev": 1,
@@ -585596,7 +588009,7 @@
    "createdAt": "2026-11-20",
    "rev": 1,
    "state": "CONFIRMED",
-   "checkedAt": "2026-11-27",
+   "checkedAt": "2026-11-30",
    "revisions": [
     {
      "rev": 1,
@@ -586022,7 +588435,7 @@
    "createdAt": "2026-11-20",
    "rev": 1,
    "state": "CONFIRMED",
-   "checkedAt": "2026-11-27",
+   "checkedAt": "2026-11-30",
    "revisions": [
     {
      "rev": 1,
@@ -586279,7 +588692,7 @@
    "createdAt": "2026-11-20",
    "rev": 1,
    "state": "CONFIRMED",
-   "checkedAt": "2026-11-27",
+   "checkedAt": "2026-11-30",
    "revisions": [
     {
      "rev": 1,
@@ -587307,7 +589720,7 @@
    "createdAt": "2026-10-06",
    "rev": 1,
    "state": "DEVELOPING",
-   "checkedAt": "2026-11-27",
+   "checkedAt": "2026-11-30",
    "revisions": [
     {
      "rev": 1,
@@ -587390,7 +589803,7 @@
    "createdAt": "2026-10-06",
    "rev": 1,
    "state": "DEVELOPING",
-   "checkedAt": "2026-11-27",
+   "checkedAt": "2026-11-30",
    "revisions": [
     {
      "rev": 1,
@@ -610714,7 +613127,7 @@
    "createdAt": "2026-11-20",
    "rev": 1,
    "state": "CONFIRMED",
-   "checkedAt": "2026-11-27",
+   "checkedAt": "2026-11-30",
    "revisions": [
     {
      "rev": 1,
@@ -612591,7 +615004,7 @@
    "createdAt": "2026-11-20",
    "rev": 1,
    "state": "CONFIRMED",
-   "checkedAt": "2026-11-27",
+   "checkedAt": "2026-11-30",
    "revisions": [
     {
      "rev": 1,
@@ -612673,7 +615086,7 @@
    "createdAt": "2026-11-20",
    "rev": 1,
    "state": "DEVELOPING",
-   "checkedAt": "2026-11-27",
+   "checkedAt": "2026-11-30",
    "revisions": [
     {
      "rev": 1,
@@ -615762,7 +618175,7 @@
    "createdAt": "2026-10-06",
    "rev": 1,
    "state": "CONFIRMED",
-   "checkedAt": "2026-11-27",
+   "checkedAt": "2026-11-30",
    "revisions": [
     {
      "rev": 1,
@@ -615989,7 +618402,7 @@
    "createdAt": "2026-10-06",
    "rev": 1,
    "state": "CONFIRMED",
-   "checkedAt": "2026-11-27",
+   "checkedAt": "2026-11-30",
    "revisions": [
     {
      "rev": 1,
@@ -618908,7 +621321,7 @@
    "createdAt": "2026-11-27",
    "rev": 1,
    "state": "DEVELOPING",
-   "checkedAt": "2026-11-27",
+   "checkedAt": "2026-11-30",
    "revisions": [
     {
      "rev": 1,
@@ -620685,7 +623098,7 @@
    "createdAt": "2026-10-06",
    "rev": 1,
    "state": "CONFIRMED",
-   "checkedAt": "2026-11-27",
+   "checkedAt": "2026-11-30",
    "revisions": [
     {
      "rev": 1,
@@ -620768,9 +623181,15 @@
      "d": "2026-11-20",
      "type": "SHOWN_AGAIN",
      "rev": 1
+    },
+    {
+     "d": "2026-11-30",
+     "type": "WITHHELD",
+     "rev": 1,
+     "note": "Die Projektion wird derzeit nicht angezeigt (keine verlässliche Zählung oder Datenproblem); die eingefrorene These wird weiter verfolgt."
     }
    ],
-   "withheld": false
+   "withheld": true
   },
   "QRHC|1W|IMPULSE|2026-03-20|1|WAVE_3|3": {
    "id": "QRHC|1W|IMPULSE|2026-03-20|1|WAVE_3|3",
@@ -620959,7 +623378,7 @@
    "createdAt": "2026-10-16",
    "rev": 1,
    "state": "EXTENDED_PROJECTION_REACHED",
-   "checkedAt": "2026-11-27",
+   "checkedAt": "2026-11-30",
    "revisions": [
     {
      "rev": 1,
@@ -621042,9 +623461,15 @@
      "d": "2026-11-20",
      "type": "SHOWN_AGAIN",
      "rev": 1
+    },
+    {
+     "d": "2026-11-30",
+     "type": "WITHHELD",
+     "rev": 1,
+     "note": "Die Projektion wird derzeit nicht angezeigt (keine verlässliche Zählung oder Datenproblem); die eingefrorene These wird weiter verfolgt."
     }
    ],
-   "withheld": false
+   "withheld": true
   },
   "QRHC|1W|ZIGZAG|2026-03-20|1|WAVE_C|C": {
    "id": "QRHC|1W|ZIGZAG|2026-03-20|1|WAVE_C|C",
@@ -621961,7 +624386,7 @@
    "createdAt": "2026-11-02",
    "rev": 1,
    "state": "EXTENDED_PROJECTION_REACHED",
-   "checkedAt": "2026-11-27",
+   "checkedAt": "2026-11-30",
    "revisions": [
     {
      "rev": 1,
@@ -622027,8 +624452,15 @@
      "type": "EXTENDED_PROJECTION_REACHED",
      "rev": 1,
      "close": 8.34
+    },
+    {
+     "d": "2026-11-30",
+     "type": "WITHHELD",
+     "rev": 1,
+     "note": "Die Projektion wird derzeit nicht angezeigt (keine verlässliche Zählung oder Datenproblem); die eingefrorene These wird weiter verfolgt."
     }
-   ]
+   ],
+   "withheld": true
   },
   "QTTB|1W|IMPULSE|2025-07-03|1|WAVE_3|3": {
    "id": "QTTB|1W|IMPULSE|2025-07-03|1|WAVE_3|3",
@@ -622977,7 +625409,7 @@
    "createdAt": "2026-11-20",
    "rev": 1,
    "state": "DEVELOPING",
-   "checkedAt": "2026-11-27",
+   "checkedAt": "2026-11-30",
    "revisions": [
     {
      "rev": 1,
@@ -623053,7 +625485,7 @@
    "createdAt": "2026-11-20",
    "rev": 1,
    "state": "DEVELOPING",
-   "checkedAt": "2026-11-27",
+   "checkedAt": "2026-11-30",
    "revisions": [
     {
      "rev": 1,
@@ -631016,6 +633448,82 @@
     }
    ]
   },
+  "REAL|1W|IMPULSE|2026-03-27|1|WAVE_3|3": {
+   "id": "REAL|1W|IMPULSE|2026-03-27|1|WAVE_3|3",
+   "symbol": "REAL",
+   "timeframe": "1W",
+   "key": "IMPULSE|2026-03-27|1|WAVE_3|3",
+   "type": "WAVE_3",
+   "label": "Mögliche Welle 3 · Wochenchart",
+   "direction": "UP",
+   "source": "EXPLORE",
+   "role": "EXPLORE_HIGHLIGHT",
+   "createdAt": "2026-11-30",
+   "rev": 1,
+   "state": "DEVELOPING",
+   "checkedAt": "2026-11-30",
+   "revisions": [
+    {
+     "rev": 1,
+     "frozenAt": "2026-11-30",
+     "signature": "IMPULSE|2026-03-27|1|WAVE_3|3|10.78|0|5.96||8.57|14.53|BASE:16.74-20.42328,EXTENDED:20.42328-26.38328,EXTREME:26.38328-36.02656",
+     "anchor": {
+      "price": 10.78,
+      "time": "2026-11-20",
+      "provisional": false,
+      "text": "Ende der Vorwelle"
+     },
+     "reference": {
+      "label": "Länge von Welle 1",
+      "length": 5.96,
+      "net13": null
+     },
+     "zones": [
+      {
+       "tier": "BASE",
+       "low": 16.74,
+       "high": 20.42328,
+       "stateAtFreeze": "OPEN"
+      },
+      {
+       "tier": "EXTENDED",
+       "low": 20.42328,
+       "high": 26.38328,
+       "stateAtFreeze": "OPEN"
+      },
+      {
+       "tier": "EXTREME",
+       "low": 26.38328,
+       "high": 36.02656,
+       "stateAtFreeze": "OPEN"
+      }
+     ],
+     "invalidation": {
+      "price": 8.57,
+      "direction": "below",
+      "ruleId": "W2_NOT_BEYOND_W1_ORIGIN"
+     },
+     "confirmation": {
+      "price": 14.53,
+      "ruleId": "W3_BEYOND_W1_END"
+     },
+     "confirmationPassedAtFreeze": false,
+     "versions": {
+      "projection": "elliott-projection-1.3.0",
+      "elliott": "elliott-3.4.0",
+      "ruleSet": "elliott-rules-3.1.0",
+      "api": "vu-ti-api-3.0.0"
+     }
+    }
+   ],
+   "events": [
+    {
+     "d": "2026-11-30",
+     "type": "CREATED",
+     "rev": 1
+    }
+   ]
+  },
   "REAL|1W|ZIGZAG|2022-12-23|1|WAVE_C|C": {
    "id": "REAL|1W|ZIGZAG|2022-12-23|1|WAVE_C|C",
    "symbol": "REAL",
@@ -631268,6 +633776,82 @@
     {
      "d": "2026-10-16",
      "type": "ARCHIVED",
+     "rev": 1
+    }
+   ]
+  },
+  "REAL|1W|ZIGZAG|2026-03-27|1|WAVE_C|C": {
+   "id": "REAL|1W|ZIGZAG|2026-03-27|1|WAVE_C|C",
+   "symbol": "REAL",
+   "timeframe": "1W",
+   "key": "ZIGZAG|2026-03-27|1|WAVE_C|C",
+   "type": "WAVE_C",
+   "label": "Mögliche Welle C · Wochenchart",
+   "direction": "UP",
+   "source": "EXPLORE",
+   "role": "EXPLORE_HIGHLIGHT",
+   "createdAt": "2026-11-30",
+   "rev": 1,
+   "state": "DEVELOPING",
+   "checkedAt": "2026-11-30",
+   "revisions": [
+    {
+     "rev": 1,
+     "frozenAt": "2026-11-30",
+     "signature": "ZIGZAG|2026-03-27|1|WAVE_C|C|10.78|0|5.96||8.57|14.53|BASE:14.46328-16.74,EXTENDED:16.74-20.42328,EXTREME:20.42328-26.38328",
+     "anchor": {
+      "price": 10.78,
+      "time": "2026-11-20",
+      "provisional": false,
+      "text": "Ende der Vorwelle"
+     },
+     "reference": {
+      "label": "Länge von Welle A",
+      "length": 5.96,
+      "net13": null
+     },
+     "zones": [
+      {
+       "tier": "BASE",
+       "low": 14.46328,
+       "high": 16.74,
+       "stateAtFreeze": "OPEN"
+      },
+      {
+       "tier": "EXTENDED",
+       "low": 16.74,
+       "high": 20.42328,
+       "stateAtFreeze": "OPEN"
+      },
+      {
+       "tier": "EXTREME",
+       "low": 20.42328,
+       "high": 26.38328,
+       "stateAtFreeze": "OPEN"
+      }
+     ],
+     "invalidation": {
+      "price": 8.57,
+      "direction": "below",
+      "ruleId": "B_NOT_BEYOND_A_ORIGIN"
+     },
+     "confirmation": {
+      "price": 14.53,
+      "ruleId": "C_BEYOND_A_END"
+     },
+     "confirmationPassedAtFreeze": false,
+     "versions": {
+      "projection": "elliott-projection-1.3.0",
+      "elliott": "elliott-3.4.0",
+      "ruleSet": "elliott-rules-3.1.0",
+      "api": "vu-ti-api-3.0.0"
+     }
+    }
+   ],
+   "events": [
+    {
+     "d": "2026-11-30",
+     "type": "CREATED",
      "rev": 1
     }
    ]
@@ -631621,6 +634205,76 @@
      "d": "2026-11-13",
      "type": "ARCHIVED",
      "rev": 1
+    }
+   ]
+  },
+  "REAX|1W|IMPULSE|2024-08-23|-1|WAVE_3|3#4": {
+   "id": "REAX|1W|IMPULSE|2024-08-23|-1|WAVE_3|3#4",
+   "symbol": "REAX",
+   "timeframe": "1W",
+   "key": "IMPULSE|2024-08-23|-1|WAVE_3|3",
+   "type": "WAVE_3",
+   "label": "Mögliche Welle 3 · Alternative Lesart",
+   "direction": "DOWN",
+   "source": "MOTIVE_ALTERNATIVE",
+   "role": "MOTIVE_ALTERNATIVE",
+   "createdAt": "2026-11-30",
+   "rev": 1,
+   "state": "CONFIRMED",
+   "checkedAt": "2026-11-30",
+   "revisions": [
+    {
+     "rev": 1,
+     "frozenAt": "2026-11-30",
+     "signature": "IMPULSE|2024-08-23|-1|WAVE_3|3|53.8|0|28.2||66.6|38.4|BASE:8.1724-25.6",
+     "anchor": {
+      "price": 53.8,
+      "time": "2025-08-29",
+      "provisional": false,
+      "text": "Ende der Vorwelle"
+     },
+     "reference": {
+      "label": "Länge von Welle 1",
+      "length": 28.2,
+      "net13": null
+     },
+     "zones": [
+      {
+       "tier": "BASE",
+       "low": 8.1724,
+       "high": 25.6,
+       "stateAtFreeze": "INSIDE"
+      }
+     ],
+     "invalidation": {
+      "price": 66.6,
+      "direction": "above",
+      "ruleId": "W2_NOT_BEYOND_W1_ORIGIN"
+     },
+     "confirmation": {
+      "price": 38.4,
+      "ruleId": "W3_BEYOND_W1_END"
+     },
+     "confirmationPassedAtFreeze": true,
+     "versions": {
+      "projection": "elliott-projection-1.3.0",
+      "elliott": "elliott-3.4.0",
+      "ruleSet": "elliott-rules-3.1.0",
+      "api": "vu-ti-api-3.0.0"
+     }
+    }
+   ],
+   "events": [
+    {
+     "d": "2026-11-30",
+     "type": "CREATED",
+     "rev": 1
+    },
+    {
+     "d": "2026-11-30",
+     "type": "CONFIRMED",
+     "rev": 1,
+     "atCreation": true
     }
    ]
   },
@@ -635495,7 +638149,7 @@
    "createdAt": "2026-10-09",
    "rev": 1,
    "state": "CONFIRMED",
-   "checkedAt": "2026-11-27",
+   "checkedAt": "2026-11-30",
    "revisions": [
     {
      "rev": 1,
@@ -635595,7 +638249,7 @@
    "createdAt": "2026-10-09",
    "rev": 1,
    "state": "CONFIRMED",
-   "checkedAt": "2026-11-27",
+   "checkedAt": "2026-11-30",
    "revisions": [
     {
      "rev": 1,
@@ -642235,7 +644889,7 @@
    "createdAt": "2026-10-06",
    "rev": 1,
    "state": "CONFIRMED",
-   "checkedAt": "2026-11-27",
+   "checkedAt": "2026-11-30",
    "revisions": [
     {
      "rev": 1,
@@ -643226,8 +645880,18 @@
      "d": "2026-10-06",
      "type": "CREATED",
      "rev": 1
+    },
+    {
+     "d": "2026-12-01",
+     "type": "WITHHELD_STALE_DATA",
+     "rev": 1,
+     "freshness": "STALE",
+     "lastBar": "2026-11-20",
+     "ageTradingDays": 6,
+     "reason": "REFRESH_STOPPED"
     }
-   ]
+   ],
+   "visibility": "WITHHELD"
   },
   "RLYB|1W|IMPULSE|2025-04-11|1|WAVE_3|3": {
    "id": "RLYB|1W|IMPULSE|2025-04-11|1|WAVE_3|3",
@@ -643302,8 +645966,18 @@
      "d": "2026-11-20",
      "type": "CREATED",
      "rev": 1
+    },
+    {
+     "d": "2026-12-01",
+     "type": "WITHHELD_STALE_DATA",
+     "rev": 1,
+     "freshness": "STALE",
+     "lastBar": "2026-11-20",
+     "ageTradingDays": 6,
+     "reason": "REFRESH_STOPPED"
     }
-   ]
+   ],
+   "visibility": "WITHHELD"
   },
   "RLYB|1W|IMPULSE|2026-09-18|-1|WAVE_3|3": {
    "id": "RLYB|1W|IMPULSE|2026-09-18|-1|WAVE_3|3",
@@ -643540,8 +646214,18 @@
      "d": "2026-10-30",
      "type": "CREATED",
      "rev": 1
+    },
+    {
+     "d": "2026-12-01",
+     "type": "WITHHELD_STALE_DATA",
+     "rev": 1,
+     "freshness": "STALE",
+     "lastBar": "2026-11-20",
+     "ageTradingDays": 6,
+     "reason": "REFRESH_STOPPED"
     }
-   ]
+   ],
+   "visibility": "WITHHELD"
   },
   "RLYB|1W|WXY|2022-01-14|1|NEXT_MOVE|Folgebewegung": {
    "id": "RLYB|1W|WXY|2022-01-14|1|NEXT_MOVE|Folgebewegung",
@@ -647304,7 +649988,7 @@
    "createdAt": "2026-10-06",
    "rev": 1,
    "state": "CONFIRMED",
-   "checkedAt": "2026-11-27",
+   "checkedAt": "2026-11-30",
    "revisions": [
     {
      "rev": 1,
@@ -647398,7 +650082,7 @@
    "createdAt": "2026-10-06",
    "rev": 1,
    "state": "CONFIRMED",
-   "checkedAt": "2026-11-27",
+   "checkedAt": "2026-11-30",
    "revisions": [
     {
      "rev": 1,
@@ -652285,7 +654969,7 @@
    "createdAt": "2026-10-06",
    "rev": 1,
    "state": "DEVELOPING",
-   "checkedAt": "2026-11-27",
+   "checkedAt": "2026-11-30",
    "revisions": [
     {
      "rev": 1,
@@ -652431,7 +655115,7 @@
    "createdAt": "2026-10-06",
    "rev": 1,
    "state": "DEVELOPING",
-   "checkedAt": "2026-11-27",
+   "checkedAt": "2026-11-30",
    "revisions": [
     {
      "rev": 1,
@@ -658211,7 +660895,7 @@
    "createdAt": "2026-11-27",
    "rev": 1,
    "state": "CONFIRMED",
-   "checkedAt": "2026-11-27",
+   "checkedAt": "2026-11-30",
    "revisions": [
     {
      "rev": 1,
@@ -658271,8 +660955,15 @@
      "type": "CONFIRMED",
      "rev": 1,
      "atCreation": true
+    },
+    {
+     "d": "2026-11-30",
+     "type": "WITHHELD",
+     "rev": 1,
+     "note": "Die Projektion wird derzeit nicht angezeigt (keine verlässliche Zählung oder Datenproblem); die eingefrorene These wird weiter verfolgt."
     }
-   ]
+   ],
+   "withheld": true
   },
   "RYAAY|1W|ZIGZAG|1490|-1|NEXT_MOVE|Folgebewegung": {
    "id": "RYAAY|1W|ZIGZAG|1490|-1|NEXT_MOVE|Folgebewegung",
@@ -658287,7 +660978,7 @@
    "createdAt": "2026-11-04",
    "rev": 1,
    "state": "DEVELOPING",
-   "checkedAt": "2026-11-27",
+   "checkedAt": "2026-11-30",
    "revisions": [
     {
      "rev": 1,
@@ -658358,9 +661049,15 @@
      "d": "2026-11-27",
      "type": "SHOWN_AGAIN",
      "rev": 1
+    },
+    {
+     "d": "2026-11-30",
+     "type": "WITHHELD",
+     "rev": 1,
+     "note": "Die Projektion wird derzeit nicht angezeigt (keine verlässliche Zählung oder Datenproblem); die eingefrorene These wird weiter verfolgt."
     }
    ],
-   "withheld": false
+   "withheld": true
   },
   "RYAAY|1W|ZIGZAG|2026-05-15|1|WAVE_C|C": {
    "id": "RYAAY|1W|ZIGZAG|2026-05-15|1|WAVE_C|C",
@@ -666785,7 +669482,7 @@
    "createdAt": "2026-10-06",
    "rev": 1,
    "state": "CONFIRMED",
-   "checkedAt": "2026-11-27",
+   "checkedAt": "2026-11-30",
    "revisions": [
     {
      "rev": 1,
@@ -666874,7 +669571,7 @@
    "createdAt": "2026-10-06",
    "rev": 1,
    "state": "CONFIRMED",
-   "checkedAt": "2026-11-27",
+   "checkedAt": "2026-11-30",
    "revisions": [
     {
      "rev": 1,
@@ -681565,7 +684262,7 @@
    "createdAt": "2026-10-06",
    "rev": 1,
    "state": "DEVELOPING",
-   "checkedAt": "2026-11-27",
+   "checkedAt": "2026-11-30",
    "revisions": [
     {
      "rev": 1,
@@ -691768,7 +694465,7 @@
    "createdAt": "2026-10-06",
    "rev": 1,
    "state": "CONFIRMED",
-   "checkedAt": "2026-11-27",
+   "checkedAt": "2026-11-30",
    "revisions": [
     {
      "rev": 1,
@@ -692107,7 +694804,7 @@
    "createdAt": "2026-10-06",
    "rev": 1,
    "state": "CONFIRMED",
-   "checkedAt": "2026-11-27",
+   "checkedAt": "2026-11-30",
    "revisions": [
     {
      "rev": 1,
@@ -698004,7 +700701,7 @@
    "createdAt": "2026-10-06",
    "rev": 1,
    "state": "DEVELOPING",
-   "checkedAt": "2026-11-27",
+   "checkedAt": "2026-11-30",
    "revisions": [
     {
      "rev": 1,
@@ -698070,9 +700767,14 @@
      "type": "WITHHELD",
      "rev": 1,
      "note": "Die Projektion wird derzeit nicht angezeigt (keine verlässliche Zählung oder Datenproblem); die eingefrorene These wird weiter verfolgt."
+    },
+    {
+     "d": "2026-11-30",
+     "type": "SHOWN_AGAIN",
+     "rev": 1
     }
    ],
-   "withheld": true
+   "withheld": false
   },
   "SN|1W|IMPULSE|2026-08-28|-1|WAVE_3|3": {
    "id": "SN|1W|IMPULSE|2026-08-28|-1|WAVE_3|3",
@@ -698239,7 +700941,7 @@
    "createdAt": "2026-10-06",
    "rev": 1,
    "state": "DEVELOPING",
-   "checkedAt": "2026-11-27",
+   "checkedAt": "2026-11-30",
    "revisions": [
     {
      "rev": 1,
@@ -698299,9 +701001,14 @@
      "type": "WITHHELD",
      "rev": 1,
      "note": "Die Projektion wird derzeit nicht angezeigt (keine verlässliche Zählung oder Datenproblem); die eingefrorene These wird weiter verfolgt."
+    },
+    {
+     "d": "2026-11-30",
+     "type": "SHOWN_AGAIN",
+     "rev": 1
     }
    ],
-   "withheld": true
+   "withheld": false
   },
   "SN|1W|ZIGZAG|2025-04-04|1|WAVE_C|C": {
    "id": "SN|1W|ZIGZAG|2025-04-04|1|WAVE_C|C",
@@ -705834,6 +708541,76 @@
     }
    ]
   },
+  "SRG|1W|FLAT|2025-04-11|1|WAVE_C|C": {
+   "id": "SRG|1W|FLAT|2025-04-11|1|WAVE_C|C",
+   "symbol": "SRG",
+   "timeframe": "1W",
+   "key": "FLAT|2025-04-11|1|WAVE_C|C",
+   "type": "WAVE_C",
+   "label": "Mögliche Welle C · Wochenchart",
+   "direction": "UP",
+   "source": "EXPLORE",
+   "role": "EXPLORE_HIGHLIGHT",
+   "createdAt": "2026-11-30",
+   "rev": 1,
+   "state": "DEVELOPING",
+   "checkedAt": "2026-11-30",
+   "revisions": [
+    {
+     "rev": 1,
+     "frozenAt": "2026-11-30",
+     "signature": "FLAT|2025-04-11|1|WAVE_C|C|1.47|0|1.62||1.03|4.27|BASE:3.70884-4.09116,EXTENDED:4.09116-5.71116",
+     "anchor": {
+      "price": 1.47,
+      "time": "2026-11-20",
+      "provisional": false,
+      "text": "Ende der Vorwelle"
+     },
+     "reference": {
+      "label": "Länge von Welle A",
+      "length": 1.62,
+      "net13": null
+     },
+     "zones": [
+      {
+       "tier": "BASE",
+       "low": 3.70884,
+       "high": 4.09116,
+       "stateAtFreeze": "OPEN"
+      },
+      {
+       "tier": "EXTENDED",
+       "low": 4.09116,
+       "high": 5.71116,
+       "stateAtFreeze": "OPEN"
+      }
+     ],
+     "invalidation": {
+      "price": 1.03,
+      "direction": "below",
+      "ruleId": "FLAT_B_NOT_EXCESSIVE"
+     },
+     "confirmation": {
+      "price": 4.27,
+      "ruleId": "C_BEYOND_A_END"
+     },
+     "confirmationPassedAtFreeze": false,
+     "versions": {
+      "projection": "elliott-projection-1.3.0",
+      "elliott": "elliott-3.4.0",
+      "ruleSet": "elliott-rules-3.1.0",
+      "api": "vu-ti-api-3.0.0"
+     }
+    }
+   ],
+   "events": [
+    {
+     "d": "2026-11-30",
+     "type": "CREATED",
+     "rev": 1
+    }
+   ]
+  },
   "SRI|1W|FLAT|2025-02-21|1|WAVE_C|C": {
    "id": "SRI|1W|FLAT|2025-02-21|1|WAVE_C|C",
    "symbol": "SRI",
@@ -706228,7 +709005,7 @@
    "createdAt": "2026-11-20",
    "rev": 1,
    "state": "CONFIRMED",
-   "checkedAt": "2026-11-27",
+   "checkedAt": "2026-11-30",
    "revisions": [
     {
      "rev": 1,
@@ -712281,7 +715058,7 @@
    "createdAt": "2026-11-27",
    "rev": 1,
    "state": "DEVELOPING",
-   "checkedAt": "2026-11-27",
+   "checkedAt": "2026-11-30",
    "revisions": [
     {
      "rev": 1,
@@ -718373,7 +721150,7 @@
    "createdAt": "2026-10-06",
    "rev": 1,
    "state": "EXTENDED_PROJECTION_REACHED",
-   "checkedAt": "2026-11-27",
+   "checkedAt": "2026-11-30",
    "revisions": [
     {
      "rev": 1,
@@ -722725,8 +725502,8 @@
    "role": "EXPLORE_HIGHLIGHT",
    "createdAt": "2026-11-20",
    "rev": 1,
-   "state": "DEVELOPING",
-   "checkedAt": "2026-11-27",
+   "state": "ARCHIVED",
+   "checkedAt": "2026-11-30",
    "revisions": [
     {
      "rev": 1,
@@ -722773,6 +725550,17 @@
     {
      "d": "2026-11-20",
      "type": "CREATED",
+     "rev": 1
+    },
+    {
+     "d": "2026-11-30",
+     "type": "RELABELLED",
+     "rev": 1,
+     "note": "Die Zählung liefert diese These nicht mehr (andere Lesart oder Abschluss)."
+    },
+    {
+     "d": "2026-11-30",
+     "type": "ARCHIVED",
      "rev": 1
     }
    ]
@@ -734731,6 +737519,70 @@
     }
    ]
   },
+  "TFIN|1W|ZIGZAG|2024-11-29|-1|WAVE_C|C": {
+   "id": "TFIN|1W|ZIGZAG|2024-11-29|-1|WAVE_C|C",
+   "symbol": "TFIN",
+   "timeframe": "1W",
+   "key": "ZIGZAG|2024-11-29|-1|WAVE_C|C",
+   "type": "WAVE_C",
+   "label": "Mögliche Welle C · Wochenchart",
+   "direction": "DOWN",
+   "source": "EXPLORE",
+   "role": "EXPLORE_HIGHLIGHT",
+   "createdAt": "2026-11-30",
+   "rev": 1,
+   "state": "DEVELOPING",
+   "checkedAt": "2026-11-30",
+   "revisions": [
+    {
+     "rev": 1,
+     "frozenAt": "2026-11-30",
+     "signature": "ZIGZAG|2024-11-29|-1|WAVE_C|C|80.61|0|60.14||107.09|46.95|BASE:20.47-43.44348",
+     "anchor": {
+      "price": 80.61,
+      "time": "2026-07-17",
+      "provisional": false,
+      "text": "Ende der Vorwelle"
+     },
+     "reference": {
+      "label": "Länge von Welle A",
+      "length": 60.14,
+      "net13": null
+     },
+     "zones": [
+      {
+       "tier": "BASE",
+       "low": 20.47,
+       "high": 43.44348,
+       "stateAtFreeze": "OPEN"
+      }
+     ],
+     "invalidation": {
+      "price": 107.09,
+      "direction": "above",
+      "ruleId": "B_NOT_BEYOND_A_ORIGIN"
+     },
+     "confirmation": {
+      "price": 46.95,
+      "ruleId": "C_BEYOND_A_END"
+     },
+     "confirmationPassedAtFreeze": false,
+     "versions": {
+      "projection": "elliott-projection-1.3.0",
+      "elliott": "elliott-3.4.0",
+      "ruleSet": "elliott-rules-3.1.0",
+      "api": "vu-ti-api-3.0.0"
+     }
+    }
+   ],
+   "events": [
+    {
+     "d": "2026-11-30",
+     "type": "CREATED",
+     "rev": 1
+    }
+   ]
+  },
   "TFPM|1W|FLAT|2026-06-05|1|WAVE_C|C": {
    "id": "TFPM|1W|FLAT|2026-06-05|1|WAVE_C|C",
    "symbol": "TFPM",
@@ -735610,6 +738462,82 @@
     {
      "d": "2026-10-16",
      "type": "ARCHIVED",
+     "rev": 1
+    }
+   ]
+  },
+  "TGEN|1W|IMPULSE|2024-04-19|1|WAVE_3|3#2": {
+   "id": "TGEN|1W|IMPULSE|2024-04-19|1|WAVE_3|3#2",
+   "symbol": "TGEN",
+   "timeframe": "1W",
+   "key": "IMPULSE|2024-04-19|1|WAVE_3|3",
+   "type": "WAVE_3",
+   "label": "Mögliche Welle 3 · Wochenchart",
+   "direction": "UP",
+   "source": "EXPLORE",
+   "role": "EXPLORE_HIGHLIGHT",
+   "createdAt": "2026-11-30",
+   "rev": 1,
+   "state": "DEVELOPING",
+   "checkedAt": "2026-11-30",
+   "revisions": [
+    {
+     "rev": 1,
+     "frozenAt": "2026-11-30",
+     "signature": "IMPULSE|2024-04-19|1|WAVE_3|3|1.54|0|9.3501||0.6299|9.98|BASE:10.8901-16.668462,EXTENDED:16.668462-26.018562,EXTREME:26.018562-41.147024",
+     "anchor": {
+      "price": 1.54,
+      "time": "2026-11-20",
+      "provisional": false,
+      "text": "Ende der Vorwelle"
+     },
+     "reference": {
+      "label": "Länge von Welle 1",
+      "length": 9.3501,
+      "net13": null
+     },
+     "zones": [
+      {
+       "tier": "BASE",
+       "low": 10.8901,
+       "high": 16.668462,
+       "stateAtFreeze": "OPEN"
+      },
+      {
+       "tier": "EXTENDED",
+       "low": 16.668462,
+       "high": 26.018562,
+       "stateAtFreeze": "OPEN"
+      },
+      {
+       "tier": "EXTREME",
+       "low": 26.018562,
+       "high": 41.147024,
+       "stateAtFreeze": "OPEN"
+      }
+     ],
+     "invalidation": {
+      "price": 0.6299,
+      "direction": "below",
+      "ruleId": "W2_NOT_BEYOND_W1_ORIGIN"
+     },
+     "confirmation": {
+      "price": 9.98,
+      "ruleId": "W3_BEYOND_W1_END"
+     },
+     "confirmationPassedAtFreeze": false,
+     "versions": {
+      "projection": "elliott-projection-1.3.0",
+      "elliott": "elliott-3.4.0",
+      "ruleSet": "elliott-rules-3.1.0",
+      "api": "vu-ti-api-3.0.0"
+     }
+    }
+   ],
+   "events": [
+    {
+     "d": "2026-11-30",
+     "type": "CREATED",
      "rev": 1
     }
    ]
@@ -750139,7 +753067,7 @@
    "createdAt": "2026-11-27",
    "rev": 1,
    "state": "CONFIRMED",
-   "checkedAt": "2026-11-27",
+   "checkedAt": "2026-11-30",
    "revisions": [
     {
      "rev": 1,
@@ -755297,7 +758225,7 @@
    "createdAt": "2026-10-06",
    "rev": 1,
    "state": "CONFIRMED",
-   "checkedAt": "2026-11-27",
+   "checkedAt": "2026-11-30",
    "revisions": [
     {
      "rev": 1,
@@ -755386,7 +758314,7 @@
    "createdAt": "2026-10-06",
    "rev": 1,
    "state": "EXTENDED_PROJECTION_REACHED",
-   "checkedAt": "2026-11-27",
+   "checkedAt": "2026-11-30",
    "revisions": [
     {
      "rev": 1,
@@ -755481,7 +758409,7 @@
    "createdAt": "2026-10-16",
    "rev": 1,
    "state": "DEVELOPING",
-   "checkedAt": "2026-11-27",
+   "checkedAt": "2026-11-30",
    "revisions": [
     {
      "rev": 1,
@@ -755575,7 +758503,7 @@
    "createdAt": "2026-10-16",
    "rev": 1,
    "state": "DEVELOPING",
-   "checkedAt": "2026-11-27",
+   "checkedAt": "2026-11-30",
    "revisions": [
     {
      "rev": 1,
@@ -757376,7 +760304,7 @@
    "createdAt": "2026-11-20",
    "rev": 1,
    "state": "DEVELOPING",
-   "checkedAt": "2026-11-27",
+   "checkedAt": "2026-11-30",
    "revisions": [
     {
      "rev": 1,
@@ -757446,7 +760374,7 @@
    "createdAt": "2026-11-20",
    "rev": 1,
    "state": "DEVELOPING",
-   "checkedAt": "2026-11-27",
+   "checkedAt": "2026-11-30",
    "revisions": [
     {
      "rev": 1,
@@ -767611,7 +770539,7 @@
    "createdAt": "2026-10-06",
    "rev": 1,
    "state": "CONFIRMED",
-   "checkedAt": "2026-11-27",
+   "checkedAt": "2026-11-30",
    "revisions": [
     {
      "rev": 1,
@@ -767781,7 +770709,7 @@
    "createdAt": "2026-10-06",
    "rev": 1,
    "state": "CONFIRMED",
-   "checkedAt": "2026-11-27",
+   "checkedAt": "2026-11-30",
    "revisions": [
     {
      "rev": 1,
@@ -770524,7 +773452,7 @@
    "createdAt": "2026-11-20",
    "rev": 1,
    "state": "DEVELOPING",
-   "checkedAt": "2026-11-27",
+   "checkedAt": "2026-11-30",
    "revisions": [
     {
      "rev": 1,
@@ -770588,7 +773516,7 @@
    "createdAt": "2026-11-20",
    "rev": 1,
    "state": "DEVELOPING",
-   "checkedAt": "2026-11-27",
+   "checkedAt": "2026-11-30",
    "revisions": [
     {
      "rev": 1,
@@ -777023,7 +779951,7 @@
    "createdAt": "2026-11-20",
    "rev": 1,
    "state": "DEVELOPING",
-   "checkedAt": "2026-11-27",
+   "checkedAt": "2026-11-30",
    "revisions": [
     {
      "rev": 1,
@@ -780672,7 +783600,7 @@
    "createdAt": "2026-11-20",
    "rev": 1,
    "state": "DEVELOPING",
-   "checkedAt": "2026-11-27",
+   "checkedAt": "2026-11-30",
    "revisions": [
     {
      "rev": 1,
@@ -783850,7 +786778,7 @@
    "createdAt": "2026-10-06",
    "rev": 1,
    "state": "CONFIRMED",
-   "checkedAt": "2026-11-27",
+   "checkedAt": "2026-11-30",
    "revisions": [
     {
      "rev": 1,
@@ -783933,7 +786861,7 @@
    "createdAt": "2026-10-06",
    "rev": 1,
    "state": "CONFIRMED",
-   "checkedAt": "2026-11-27",
+   "checkedAt": "2026-11-30",
    "revisions": [
     {
      "rev": 1,
@@ -787155,7 +790083,7 @@
    "createdAt": "2026-11-20",
    "rev": 1,
    "state": "DEVELOPING",
-   "checkedAt": "2026-11-27",
+   "checkedAt": "2026-11-30",
    "revisions": [
     {
      "rev": 1,
@@ -790418,7 +793346,7 @@
    "createdAt": "2026-10-06",
    "rev": 1,
    "state": "DEVELOPING",
-   "checkedAt": "2026-11-27",
+   "checkedAt": "2026-11-30",
    "revisions": [
     {
      "rev": 1,
@@ -790501,7 +793429,7 @@
    "createdAt": "2026-10-06",
    "rev": 1,
    "state": "DEVELOPING",
-   "checkedAt": "2026-11-27",
+   "checkedAt": "2026-11-30",
    "revisions": [
     {
      "rev": 1,
@@ -799947,7 +802875,7 @@
    "createdAt": "2026-11-27",
    "rev": 1,
    "state": "DEVELOPING",
-   "checkedAt": "2026-11-27",
+   "checkedAt": "2026-11-30",
    "revisions": [
     {
      "rev": 1,
@@ -800023,7 +802951,7 @@
    "createdAt": "2026-11-27",
    "rev": 1,
    "state": "DEVELOPING",
-   "checkedAt": "2026-11-27",
+   "checkedAt": "2026-11-30",
    "revisions": [
     {
      "rev": 1,
@@ -800764,6 +803692,70 @@
     {
      "d": "2026-10-16",
      "type": "ARCHIVED",
+     "rev": 1
+    }
+   ]
+  },
+  "VRSK|1W|FLAT|2025-06-06|-1|WAVE_C|C": {
+   "id": "VRSK|1W|FLAT|2025-06-06|-1|WAVE_C|C",
+   "symbol": "VRSK",
+   "timeframe": "1W",
+   "key": "FLAT|2025-06-06|-1|WAVE_C|C",
+   "type": "WAVE_C",
+   "label": "Mögliche Welle C · Wochenchart",
+   "direction": "DOWN",
+   "source": "EXPLORE",
+   "role": "EXPLORE_HIGHLIGHT",
+   "createdAt": "2026-11-30",
+   "rev": 1,
+   "state": "DEVELOPING",
+   "checkedAt": "2026-11-30",
+   "revisions": [
+    {
+     "rev": 1,
+     "frozenAt": "2026-11-30",
+     "signature": "FLAT|2025-06-06|-1|WAVE_C|C|207.82|1|157.05||476.65|162.55|BASE:13.7062-50.77",
+     "anchor": {
+      "price": 207.82,
+      "time": "2026-11-13",
+      "provisional": true,
+      "text": "vorläufig: laufendes Extrem der Vorwelle"
+     },
+     "reference": {
+      "label": "Länge von Welle A",
+      "length": 157.05,
+      "net13": null
+     },
+     "zones": [
+      {
+       "tier": "BASE",
+       "low": 13.7062,
+       "high": 50.77,
+       "stateAtFreeze": "OPEN"
+      }
+     ],
+     "invalidation": {
+      "price": 476.65,
+      "direction": "above",
+      "ruleId": "FLAT_B_NOT_EXCESSIVE"
+     },
+     "confirmation": {
+      "price": 162.55,
+      "ruleId": "C_BEYOND_A_END"
+     },
+     "confirmationPassedAtFreeze": false,
+     "versions": {
+      "projection": "elliott-projection-1.3.0",
+      "elliott": "elliott-3.4.0",
+      "ruleSet": "elliott-rules-3.1.0",
+      "api": "vu-ti-api-3.0.0"
+     }
+    }
+   ],
+   "events": [
+    {
+     "d": "2026-11-30",
+     "type": "CREATED",
      "rev": 1
     }
    ]
@@ -808560,7 +811552,7 @@
    "createdAt": "2026-11-20",
    "rev": 2,
    "state": "DEVELOPING",
-   "checkedAt": "2026-11-27",
+   "checkedAt": "2026-11-30",
    "revisions": [
     {
      "rev": 1,
@@ -809708,7 +812700,7 @@
    "createdAt": "2026-11-20",
    "rev": 1,
    "state": "CONFIRMED",
-   "checkedAt": "2026-11-27",
+   "checkedAt": "2026-11-30",
    "revisions": [
     {
      "rev": 1,
@@ -809784,7 +812776,7 @@
    "createdAt": "2026-11-20",
    "rev": 1,
    "state": "CONFIRMED",
-   "checkedAt": "2026-11-27",
+   "checkedAt": "2026-11-30",
    "revisions": [
     {
      "rev": 1,
@@ -811854,7 +814846,7 @@
    "createdAt": "2026-11-20",
    "rev": 1,
    "state": "EXTENDED_PROJECTION_REACHED",
-   "checkedAt": "2026-11-27",
+   "checkedAt": "2026-11-30",
    "revisions": [
     {
      "rev": 1,
@@ -811942,7 +814934,7 @@
    "createdAt": "2026-11-20",
    "rev": 2,
    "state": "DEVELOPING",
-   "checkedAt": "2026-11-27",
+   "checkedAt": "2026-11-30",
    "revisions": [
     {
      "rev": 1,
@@ -816444,7 +819436,7 @@
    "createdAt": "2026-11-13",
    "rev": 1,
    "state": "CONFIRMED",
-   "checkedAt": "2026-11-27",
+   "checkedAt": "2026-11-30",
    "revisions": [
     {
      "rev": 1,
@@ -819096,7 +822088,7 @@
    "createdAt": "2026-10-16",
    "rev": 1,
    "state": "CONFIRMED",
-   "checkedAt": "2026-11-27",
+   "checkedAt": "2026-11-30",
    "revisions": [
     {
      "rev": 1,
@@ -821110,7 +824102,7 @@
    "createdAt": "2026-10-06",
    "rev": 1,
    "state": "DEVELOPING",
-   "checkedAt": "2026-11-27",
+   "checkedAt": "2026-11-30",
    "revisions": [
     {
      "rev": 1,
@@ -821193,7 +824185,7 @@
    "createdAt": "2026-10-06",
    "rev": 1,
    "state": "DEVELOPING",
-   "checkedAt": "2026-11-27",
+   "checkedAt": "2026-11-30",
    "revisions": [
     {
      "rev": 1,
@@ -823034,7 +826026,7 @@
    "createdAt": "2026-11-20",
    "rev": 1,
    "state": "DEVELOPING",
-   "checkedAt": "2026-11-27",
+   "checkedAt": "2026-11-30",
    "revisions": [
     {
      "rev": 1,
@@ -829660,7 +832652,7 @@
    "createdAt": "2026-11-20",
    "rev": 1,
    "state": "CONFIRMED",
-   "checkedAt": "2026-11-27",
+   "checkedAt": "2026-11-30",
    "revisions": [
     {
      "rev": 1,
@@ -829720,8 +832712,15 @@
      "type": "CONFIRMED",
      "rev": 1,
      "atCreation": true
+    },
+    {
+     "d": "2026-11-30",
+     "type": "WITHHELD",
+     "rev": 1,
+     "note": "Die Projektion wird derzeit nicht angezeigt (keine verlässliche Zählung oder Datenproblem); die eingefrorene These wird weiter verfolgt."
     }
-   ]
+   ],
+   "withheld": true
   },
   "XELB|1W|FLAT|2025-08-08|1|WAVE_C|C": {
    "id": "XELB|1W|FLAT|2025-08-08|1|WAVE_C|C",
@@ -829970,7 +832969,7 @@
    "createdAt": "2026-11-20",
    "rev": 1,
    "state": "DEVELOPING",
-   "checkedAt": "2026-11-27",
+   "checkedAt": "2026-11-30",
    "revisions": [
     {
      "rev": 1,
@@ -830030,8 +833029,15 @@
      "d": "2026-11-20",
      "type": "CREATED",
      "rev": 1
+    },
+    {
+     "d": "2026-11-30",
+     "type": "WITHHELD",
+     "rev": 1,
+     "note": "Die Projektion wird derzeit nicht angezeigt (keine verlässliche Zählung oder Datenproblem); die eingefrorene These wird weiter verfolgt."
     }
-   ]
+   ],
+   "withheld": true
   },
   "XEL|1W|IMPULSE|2026-02-27|-1|WAVE_3|3": {
    "id": "XEL|1W|IMPULSE|2026-02-27|-1|WAVE_3|3",
@@ -832785,7 +835791,7 @@
    "createdAt": "2026-11-27",
    "rev": 1,
    "state": "DEVELOPING",
-   "checkedAt": "2026-11-27",
+   "checkedAt": "2026-11-30",
    "revisions": [
     {
      "rev": 1,
@@ -834989,7 +837995,7 @@
    "createdAt": "2026-11-27",
    "rev": 1,
    "state": "DEVELOPING",
-   "checkedAt": "2026-11-27",
+   "checkedAt": "2026-11-30",
    "revisions": [
     {
      "rev": 1,
@@ -835059,7 +838065,7 @@
    "createdAt": "2026-11-27",
    "rev": 1,
    "state": "DEVELOPING",
-   "checkedAt": "2026-11-27",
+   "checkedAt": "2026-11-30",
    "revisions": [
     {
      "rev": 1,
@@ -836751,7 +839757,7 @@
    "createdAt": "2026-11-20",
    "rev": 1,
    "state": "DEVELOPING",
-   "checkedAt": "2026-11-27",
+   "checkedAt": "2026-11-30",
    "revisions": [
     {
      "rev": 1,
@@ -836986,7 +839992,7 @@
    "createdAt": "2026-10-06",
    "rev": 1,
    "state": "DEVELOPING",
-   "checkedAt": "2026-11-27",
+   "checkedAt": "2026-11-30",
    "revisions": [
     {
      "rev": 1,
@@ -837063,7 +840069,7 @@
    "createdAt": "2026-10-06",
    "rev": 1,
    "state": "DEVELOPING",
-   "checkedAt": "2026-11-27",
+   "checkedAt": "2026-11-30",
    "revisions": [
     {
      "rev": 1,
@@ -844240,7 +847246,7 @@
    "createdAt": "2026-11-20",
    "rev": 1,
    "state": "DEVELOPING",
-   "checkedAt": "2026-11-27",
+   "checkedAt": "2026-11-30",
    "revisions": [
     {
      "rev": 1,

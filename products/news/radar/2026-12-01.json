@@ -1,0 +1,290 @@
+{
+ "note": "Termine von Hand recherchiert (Owner 23.11.2026); Prüfregeln in engine.js#cardAgenda. Uhrzeiten deutscher Zeit.",
+ "agenda": [
+  {
+   "kind": "daten",
+   "label": "ISM-Dienstleistungsindex November",
+   "time": "16:00 Uhr",
+   "source": "ISM",
+   "url": "https://www.ismworld.org/supply-management-news-and-reports/reports/rob-report-calendar/",
+   "date": "2026-12-03"
+  },
+  {
+   "kind": "daten",
+   "label": "US-Arbeitsmarktbericht November",
+   "time": "14:30 Uhr",
+   "source": "BLS",
+   "url": "https://www.bls.gov/schedule/news_release/empsit.htm",
+   "date": "2026-12-04"
+  }
+ ],
+ "editorial": {
+  "title": "Abschied von Warren Buffett",
+  "sub": "Berkshire Hathaway meldete am Dienstagabend den Tod des Investors im Alter von 96 Jahren. An der Börse fiel der Angstindex VIX auf 19,3 – sechs Handelstage zuvor stand er noch bei 35,9."
+ },
+ "items": [
+  {
+   "kicker": "Nachruf",
+   "lead": true,
+   "title": "Warren Buffett ist tot",
+   "sub": "Berkshire Hathaway meldete am Dienstagabend den Tod des Investors im Alter von 96 Jahren. Über 61 Jahre erzielte Berkshire unter Buffett fast die doppelte jährliche Rendite des S&P 500 einschließlich Dividenden.",
+   "stats": [
+    {
+     "label": "Berkshire pro Jahr",
+     "value": 19.7,
+     "unit": "%",
+     "sub": "1965–2025"
+    },
+    {
+     "label": "S&P 500 pro Jahr",
+     "value": 10.5,
+     "unit": "%",
+     "sub": "mit Dividenden"
+    }
+   ],
+   "publisher": "X",
+   "source": "X · @KobeissiLetter (Berkshire-Daten), Tod bestätigt durch Bloomberg",
+   "published": "2026-12-01",
+   "url": "https://x.com/KobeissiLetter/status/2127906244971417646"
+  },
+  {
+   "kicker": "Stimme",
+   "title": "El-Erian: „Einer der allerbesten“",
+   "sub": "Der Ökonom Mohamed El-Erian im Gespräch mit CNBC über Buffetts Vermächtnis.",
+   "quote": "Die Investmentwelt hat einen großen Investor verloren, und die Welt einen der allerbesten Menschen. Er hat uns immer an die Stärke der amerikanischen Wirtschaft erinnert.",
+   "speaker": "Mohamed El-Erian, Ökonom (übersetzt)",
+   "publisher": "CNBC",
+   "source": "CNBC, via X · @elerianm",
+   "published": "2026-12-01",
+   "url": "https://x.com/elerianm/status/2128003580364001325"
+  },
+  {
+   "kicker": "Chartvergleich",
+   "title": "Angst verfliegt: VIX halbiert sich fast",
+   "sub": "Der Volatilitätsindex VIX fiel binnen sechs Handelstagen von 35,9 auf 19,3 – ein Minus von 46 %, laut Charlie Bilello der zweitstärkste Einbruch der Geschichte. Der S&P 500 erholte sich im selben Zeitraum.",
+   "compare": {
+    "label": "S&P 500 und VIX seit 2. November",
+    "rebase": true,
+    "series": [
+     {
+      "label": "VIX",
+      "points": [
+       [
+        "2026-11-02",
+        21.15
+       ],
+       [
+        "2026-11-03",
+        20.83
+       ],
+       [
+        "2026-11-04",
+        16.61
+       ],
+       [
+        "2026-11-05",
+        28.18
+       ],
+       [
+        "2026-11-06",
+        25.64
+       ],
+       [
+        "2026-11-09",
+        19.92
+       ],
+       [
+        "2026-11-10",
+        19.46
+       ],
+       [
+        "2026-11-11",
+        17.49
+       ],
+       [
+        "2026-11-12",
+        18.7
+       ],
+       [
+        "2026-11-13",
+        19.3
+       ],
+       [
+        "2026-11-16",
+        22.91
+       ],
+       [
+        "2026-11-17",
+        25.46
+       ],
+       [
+        "2026-11-18",
+        24.56
+       ],
+       [
+        "2026-11-19",
+        28.44
+       ],
+       [
+        "2026-11-20",
+        35.89
+       ],
+       [
+        "2026-11-23",
+        26.62
+       ],
+       [
+        "2026-11-24",
+        26.36
+       ],
+       [
+        "2026-11-25",
+        28.29
+       ],
+       [
+        "2026-11-27",
+        23.81
+       ],
+       [
+        "2026-11-30",
+        21.96
+       ]
+      ]
+     },
+     {
+      "label": "S&P 500",
+      "points": [
+       [
+        "2026-11-02",
+        7541.4
+       ],
+       [
+        "2026-11-03",
+        7568.92
+       ],
+       [
+        "2026-11-04",
+        7688.62
+       ],
+       [
+        "2026-11-05",
+        7353.73
+       ],
+       [
+        "2026-11-06",
+        7376.86
+       ],
+       [
+        "2026-11-09",
+        7549.94
+       ],
+       [
+        "2026-11-10",
+        7520.93
+       ],
+       [
+        "2026-11-11",
+        7619.38
+       ],
+       [
+        "2026-11-12",
+        7592.4
+       ],
+       [
+        "2026-11-13",
+        7561.67
+       ],
+       [
+        "2026-11-16",
+        7416.59
+       ],
+       [
+        "2026-11-17",
+        7340.53
+       ],
+       [
+        "2026-11-18",
+        7323.63
+       ],
+       [
+        "2026-11-19",
+        7175.83
+       ],
+       [
+        "2026-11-20",
+        6910.39
+       ],
+       [
+        "2026-11-23",
+        7237.17
+       ],
+       [
+        "2026-11-24",
+        7201.09
+       ],
+       [
+        "2026-11-25",
+        7182.78
+       ],
+       [
+        "2026-11-27",
+        7297.49
+       ],
+       [
+        "2026-11-30",
+        7344.73
+       ]
+      ]
+     }
+    ]
+   },
+   "publisher": "Cboe",
+   "source": "Cboe (VIX-Historie), FRED (SP500), Einordnung via X · @charliebilello",
+   "published": "2026-12-01",
+   "url": "https://www.cboe.com/tradable_products/vix/"
+  },
+  {
+   "kicker": "Konjunktur",
+   "title": "Atlanta Fed: Wachstumsschätzung springt auf 3,1 %",
+   "sub": "Das GDPNow-Modell der Atlanta Fed schätzt das US-Wachstum im vierten Quartal jetzt auf 3,1 % aufs Jahr gerechnet, nach 1,9 % am 27. November. Es ist eine laufende Schätzung aus den neuesten Daten, keine Prognose.",
+   "bars": {
+    "unit": "%",
+    "rows": [
+     {
+      "label": "Schätzung 27.11.",
+      "value": 1.9
+     },
+     {
+      "label": "Schätzung 01.12.",
+      "value": 3.1
+     }
+    ]
+   },
+   "publisher": "Federal Reserve",
+   "source": "Federal Reserve Bank of Atlanta (GDPNow), via X · @LizAnnSonders",
+   "published": "2026-12-01",
+   "url": "https://www.atlantafed.org/cqer/research/gdpnow"
+  },
+  {
+   "kicker": "Positionierung",
+   "title": "Trendfolger haben Aktien verkauft",
+   "sub": "Systematische Trendfolge-Fonds (CTAs) haben laut Goldman Sachs in der Vorwoche weltweit Aktien für 64 Mrd. Dollar verkauft und sind jetzt netto short.",
+   "stats": [
+    {
+     "label": "Verkäufe Vorwoche",
+     "text": "64 Mrd. $",
+     "sub": "weltweite Aktien"
+    },
+    {
+     "label": "Netto-Position",
+     "text": "−43 Mrd. $",
+     "sub": "short"
+    }
+   ],
+   "publisher": "Goldman Sachs",
+   "source": "Goldman Sachs (Robbie Stankard), via X · @dailychartbook",
+   "published": "2026-12-01",
+   "url": "https://x.com/dailychartbook/status/2127934123054678360"
+  }
+ ]
+}

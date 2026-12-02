@@ -1,18 +1,18 @@
 {
   "version": "capability-matrix-1.0.0",
-  "generatedAt": "2026-12-01T23:33:01.426Z",
+  "generatedAt": "2026-12-02T08:38:39.192Z",
   "master": {
     "file": "quant/data/market/security-master/eligibility.json",
     "version": "us-security-master-1.3.0",
-    "generatedAt": "2026-12-01T06:21:22.181Z",
+    "generatedAt": "2026-12-02T08:38:23.698Z",
     "total": 7835,
     "productUniverse": 5793
   },
   "sources": {
-    "ingestStatus": "2026-12-01T23:29:33.090Z",
-    "factors": "2026-12-01T23:31:01.272Z",
+    "ingestStatus": "2026-12-02T06:39:58.376Z",
+    "factors": "2026-12-02T06:42:20.749Z",
     "intradaySession": "2026-12-01",
-    "discover": "2026-12-01T23:32:56.493Z"
+    "discover": "2026-12-02T07:47:02.157Z"
   },
   "counts": {
     "companyMasterTotal": 7835,
@@ -21,32 +21,31 @@
     "tiingoResolved": 5792,
     "tiingoUnresolved": 1,
     "marketDataFetched": 5793,
-    "historicalAvailable": 5399,
+    "historicalAvailable": 5401,
     "historicalQualityAccepted": 5792,
-    "intradayAvailable": 1383,
-    "liveCapable": 1349,
-    "factorEligible": 5753,
+    "intradayAvailable": 4959,
+    "liveCapable": 1398,
+    "factorEligible": 5752,
     "fundamentals": 5314,
     "fundamentals10y": 2302,
     "fundamentals5y": 3549,
     "fundamentalsTtm": 5300,
-    "discoverEligible": 5323,
-    "stockPages": 5327,
+    "discoverEligible": 5322,
+    "stockPages": 5326,
     "namesMissing": 10,
     "providerMappingsMissing": 1
   },
   "gapReasons": {
-    "NO_INTRADAY_SNAPSHOT": 4395,
-    "NO_STOCK_PAGE": 466,
+    "NOT_IN_LIVE_SCOPE": 3561,
+    "NO_IEX_BARS": 834,
+    "NO_STOCK_PAGE": 467,
     "NOT_CONSUMER_INSTRUMENT:PREFERRED": 409,
-    "INSUFFICIENT_HISTORY": 385,
+    "INSUFFICIENT_HISTORY": 383,
     "NO_FUNDAMENTALS:NO_CIK": 363,
     "NO_FUNDAMENTALS:NOT_IN_COMPANYFACTS": 116,
-    "NO_DISCOVER_CARD": 51,
-    "NO_FACTOR_ROW:FAIL": 38,
-    "NOT_IN_LIVE_SCOPE": 34,
+    "NO_DISCOVER_CARD": 52,
+    "NO_FACTOR_ROW:FAIL": 39,
     "INACTIVE": 30,
-    "NO_IEX_BARS": 15,
     "NAME_MISSING": 10,
     "NO_COMPACT_SERIES": 8,
     "NOT_TRADING:DATA_QUALITY_REVIEW": 4,
@@ -55,7 +54,7 @@
     "NOT_CONSUMER_INSTRUMENT:UNIT": 2,
     "NOT_CONSUMER_INSTRUMENT:WARRANT": 2,
     "PROVIDER_MAPPING_MISSING": 1,
-    "QUALITY_REJECTED:adjustmentContradicted": 1
+    "QUALITY_REJECTED:unexplained_adjustment_step": 1
   },
   "spotCheck": [
     {
@@ -265,8 +264,8 @@
         "HAS_PROVIDER_MAPPING": true,
         "HAS_MARKET_DATA": true,
         "HAS_HISTORICAL": true,
-        "HAS_INTRADAY": false,
-        "HAS_LIVE": false,
+        "HAS_INTRADAY": true,
+        "HAS_LIVE": true,
         "HAS_FACTORS": true,
         "HAS_FUNDAMENTALS": true,
         "HAS_FUNDAMENTALS_5Y": true,
@@ -276,9 +275,7 @@
         "DISCOVER_ELIGIBLE": true,
         "HAS_STOCK_PAGE": true
       },
-      "gaps": [
-        "NO_INTRADAY_SNAPSHOT"
-      ]
+      "gaps": []
     },
     {
       "name": "Eli Lilly",

@@ -13,6 +13,8 @@
                                                    nur die Supertrader-8-Regeln, gegen ein
                                                    Laufergebnis ausserhalb des Repositorys
                                                    (Tageslauf vor dem Commit, #973)
+     ... --sf8-reference-dir=PFAD                  nur E2E-Test SF9: Preisreferenz fuer DQ-SF8-8
+                                                   aus PFAD statt discover-series (nie produktiv)
 
    Liest nur committete Artefakte, ruft keinen Anbieter, schreibt nichts
    ins Repository. Laufzeit: einige Sekunden (alle Kursreihen werden
@@ -51,6 +53,7 @@ const lag = (date, exp) => {
 
 const rules = [];
 const only = typeof a.only === "string" ? a.only : null;
+let dailySeries = null; // Tagesreihen fuer die PQ-Regeln (DQ-PQ-13), einmal gelesen
 if (only !== "sf8") {
 /* Identitaet */
 const elig = maybe("quant/data/market/security-master/eligibility.json");
@@ -67,6 +70,7 @@ rules.push(DQ.activeSymbolCollisions(instruments));
 const SERIES = "quant/data/market/discover-series";
 const LONG = "quant/data/market/discover-series-long";
 const daily = dir(SERIES, /^ref_.*\.json$/).map((f) => maybe(SERIES + "/" + f)).filter(Boolean);
+dailySeries = daily;
 rules.push(DQ.seriesIntegrity(daily));
 rules.push(DQ.seriesFreshness(daily, expected, lag, 2));
 const successions = (maybe("quant/config/ticker-successions.json") || {}).successions || [];
@@ -215,9 +219,17 @@ if (twArt && twArt.cols) {
     if (!["summary.json", "index.json", "strategy", "ticker", "records"].includes(n)) bundle.unreadable.push(SF8 + "/" + n + " (unerwartete Datei)");
   }
   const PublishedClose = require(join(REPO_ROOT, "quant", "engines", "published-close.js"));
+  /* --sf8-reference-dir=PFAD: NUR fuer den E2E-Test SF9 (scripts/supertrader/tests/sf-sf9-e2e.test.mjs), nie in einem
+     Produktionsworkflow. Der Test rechnet auf einem verankerten Stand und legt dafuer gekuerzte Kopien der veroeffentlichten
+     Reihen in sein Temp-Verzeichnis; sonst stoppt DQ-SF8-8 ihn im Halbstand zwischen Kurs-Commit und Materialisierung
+     (02.12.2026). Die Regel bleibt unveraendert; ohne die Option liest sie wie bisher die committete Reihe. */
+  const refDir = typeof a["sf8-reference-dir"] === "string" ? a["sf8-reference-dir"] : null;
+  const sf8ReferenceOf = refDir
+    ? (id) => { try { return JSON.parse(readFileSync(join(refDir, id + ".json"), "utf8")); } catch (e) { return null; } }
+    : (id) => maybe("quant/data/market/discover-series/" + id + ".json");
   rules.push(...DQ.sf8Rules(bundle, {
     expectedSession: expected, lagFn: lag, maxLag: 2, Identity, PublishedClose,
-    referenceOf: (id) => maybe("quant/data/market/discover-series/" + id + ".json")
+    referenceOf: sf8ReferenceOf
   }));
 }
 
@@ -237,7 +249,7 @@ let equity = null;
 if (only !== "sf8") {
   equity = await equityRules({ load: makeLoader({ root }), now, expected });
   rules.push(...equity.rules);
-  rules.push(...productRules({ root, now }));
+  rules.push(...productRules({ root, now, series: dailySeries }));
 }
 const report = Object.assign(DQ.summarize(rules), { checkedAt: now.toISOString(), expectedSession: expected });
 

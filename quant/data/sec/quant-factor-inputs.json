@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAtUtc": "2026-12-01T23:31:02.607Z",
+  "generatedAtUtc": "2026-12-02T06:42:22.075Z",
   "note": "Praekomputierte SEC- und (wenn veroeffentlicht) Tiingo-basierte Faktor-Rohwerte fuer das Golden Universe (Phase 5). Kein VU Quant Score: eine Peer-Perzentilierung ueber fuenf Titel aus vier Sektoren waere scheinpraezise, keine echte Kennzahl (normalization.js verlangt eine Mindest-Peergroesse von 12). Value/Momentum/Risk nutzen echte Tiingo-EOD-Kurse, wenn quant/data/market/golden-preview/daily/ eine Reihe fuer den Titel enthaelt, sonst bleiben sie UNAVAILABLE statt einen Kurs zu erfinden. beta/relativeStrength bleiben immer UNAVAILABLE: der gleichgewichtete Durchschnitt dieser fuenf Titel ist kein echter Marktindex.",
   "methodologyReference": "quant/methodology/quant-v1.json",
   "source": "providers/sec/adapter.js + quant/data/market/golden-preview/ -> quant/engines/{sec-fact-panel,panel-builder}.js -> quant/engines/factors.js",
@@ -32,23 +32,28 @@
       "reason": null,
       "asOfPeriodEnd": "2026-09-26",
       "restatementStatus": "original",
-      "marketData": null,
+      "marketData": {
+        "provider": "tiingo",
+        "scope": "development_preview",
+        "asOf": "2026-12-01",
+        "note": "Echter Tiingo-EOD-Schlusskurs, Development Preview (Eigentuemerentscheidung, siehe quant/config/development-preview.json). Momentum/Risk direkt aus der Kursreihe; Value nutzt denselben Schlusskurs fuer die Marktkapitalisierung."
+      },
       "fundamentals": {
         "revenue": 478834,
         "freeCashFlow": 136056,
         "netIncome": 132175,
-        "marketCap": null,
+        "marketCap": 5103557,
         "roic": 81.136,
         "grossProfitability": 0.5774,
         "fcfMargin": 28.414,
         "operatingMargin": 33.01,
         "balanceSheetQuality": 79.82,
         "leverage": 0.244,
-        "earningsYield": null,
-        "fcfYield": null,
-        "evToEbitda": null,
-        "evToSales": null,
-        "priceToFcf": null,
+        "earningsYield": 2.59,
+        "fcfYield": 2.666,
+        "evToEbitda": 30.005,
+        "evToSales": 10.746,
+        "priceToFcf": 37.511,
         "revenueGrowth": 15.06,
         "epsGrowth": 19.96,
         "fcfGrowth": 37.755,
@@ -58,7 +63,19 @@
         "_asOfPeriodEnd": "2026-09-26",
         "_asOfAvailableAt": "2026-11-03",
         "_restatementStatus": "original",
-        "_revisionId": 0
+        "_revisionId": 0,
+        "price": 351.19,
+        "momentum3m": 8.015,
+        "momentum6m": 11.516,
+        "momentum12m": 26.288,
+        "momentum12m1m": 23.929,
+        "distanceTo52wHigh": 2.05,
+        "priceTo50dma": 2.067,
+        "priceTo200dma": 14.86,
+        "volatility": 24.962,
+        "downsideVolatility": 24.456,
+        "maxDrawdown": 13.799,
+        "avgDollarVolume": 14909.296
       },
       "coverage": {
         "quality": {
@@ -149,38 +166,38 @@
           "components": [
             {
               "fieldId": "earningsYield",
-              "real": false,
-              "value": null,
+              "real": true,
+              "value": 2.59,
               "notApplicable": false,
-              "reason": "Value braucht Marktdaten (Kurs/Marktkapitalisierung). Keine veroeffentlichte Golden-Five-Kursreihe gefunden (quant/data/market/golden-preview/daily/) — vor der ersten Ausfuehrung von scripts/market/ingest-tiingo.mjs --publish-preview ist das der Normalzustand, kein Fehler."
+              "reason": null
             },
             {
               "fieldId": "fcfYield",
-              "real": false,
-              "value": null,
+              "real": true,
+              "value": 2.666,
               "notApplicable": false,
-              "reason": "Value braucht Marktdaten (Kurs/Marktkapitalisierung). Keine veroeffentlichte Golden-Five-Kursreihe gefunden (quant/data/market/golden-preview/daily/) — vor der ersten Ausfuehrung von scripts/market/ingest-tiingo.mjs --publish-preview ist das der Normalzustand, kein Fehler."
+              "reason": null
             },
             {
               "fieldId": "evToEbitda",
-              "real": false,
-              "value": null,
+              "real": true,
+              "value": 30.005,
               "notApplicable": false,
-              "reason": "Value braucht Marktdaten (Kurs/Marktkapitalisierung). Keine veroeffentlichte Golden-Five-Kursreihe gefunden (quant/data/market/golden-preview/daily/) — vor der ersten Ausfuehrung von scripts/market/ingest-tiingo.mjs --publish-preview ist das der Normalzustand, kein Fehler."
+              "reason": null
             },
             {
               "fieldId": "evToSales",
-              "real": false,
-              "value": null,
+              "real": true,
+              "value": 10.746,
               "notApplicable": false,
-              "reason": "Value braucht Marktdaten (Kurs/Marktkapitalisierung). Keine veroeffentlichte Golden-Five-Kursreihe gefunden (quant/data/market/golden-preview/daily/) — vor der ersten Ausfuehrung von scripts/market/ingest-tiingo.mjs --publish-preview ist das der Normalzustand, kein Fehler."
+              "reason": null
             },
             {
               "fieldId": "priceToFcf",
-              "real": false,
-              "value": null,
+              "real": true,
+              "value": 37.511,
               "notApplicable": false,
-              "reason": "Value braucht Marktdaten (Kurs/Marktkapitalisierung). Keine veroeffentlichte Golden-Five-Kursreihe gefunden (quant/data/market/golden-preview/daily/) — vor der ersten Ausfuehrung von scripts/market/ingest-tiingo.mjs --publish-preview ist das der Normalzustand, kein Fehler."
+              "reason": null
             },
             {
               "fieldId": "dividendYield",
@@ -190,100 +207,100 @@
               "reason": "Value braucht Marktdaten (Kurs/Marktkapitalisierung). Keine veroeffentlichte Golden-Five-Kursreihe gefunden (quant/data/market/golden-preview/daily/) — vor der ersten Ausfuehrung von scripts/market/ingest-tiingo.mjs --publish-preview ist das der Normalzustand, kein Fehler."
             }
           ],
-          "realCount": 0,
+          "realCount": 5,
           "totalCount": 6,
-          "status": "UNAVAILABLE"
+          "status": "PARTIAL"
         },
         "momentum": {
           "components": [
             {
               "fieldId": "momentum12m1m",
-              "real": false,
-              "value": null,
+              "real": true,
+              "value": 23.929,
               "notApplicable": false,
-              "reason": "Momentum braucht Marktdaten (Kurs/Marktkapitalisierung). Keine veroeffentlichte Golden-Five-Kursreihe gefunden (quant/data/market/golden-preview/daily/) — vor der ersten Ausfuehrung von scripts/market/ingest-tiingo.mjs --publish-preview ist das der Normalzustand, kein Fehler."
+              "reason": null
             },
             {
               "fieldId": "momentum6m",
-              "real": false,
-              "value": null,
+              "real": true,
+              "value": 11.516,
               "notApplicable": false,
-              "reason": "Momentum braucht Marktdaten (Kurs/Marktkapitalisierung). Keine veroeffentlichte Golden-Five-Kursreihe gefunden (quant/data/market/golden-preview/daily/) — vor der ersten Ausfuehrung von scripts/market/ingest-tiingo.mjs --publish-preview ist das der Normalzustand, kein Fehler."
+              "reason": null
             },
             {
               "fieldId": "momentum3m",
-              "real": false,
-              "value": null,
+              "real": true,
+              "value": 8.015,
               "notApplicable": false,
-              "reason": "Momentum braucht Marktdaten (Kurs/Marktkapitalisierung). Keine veroeffentlichte Golden-Five-Kursreihe gefunden (quant/data/market/golden-preview/daily/) — vor der ersten Ausfuehrung von scripts/market/ingest-tiingo.mjs --publish-preview ist das der Normalzustand, kein Fehler."
+              "reason": null
             },
             {
               "fieldId": "relativeStrength",
               "real": false,
               "value": null,
               "notApplicable": false,
-              "reason": "Momentum braucht Marktdaten (Kurs/Marktkapitalisierung). Keine veroeffentlichte Golden-Five-Kursreihe gefunden (quant/data/market/golden-preview/daily/) — vor der ersten Ausfuehrung von scripts/market/ingest-tiingo.mjs --publish-preview ist das der Normalzustand, kein Fehler."
+              "reason": "Braucht einen echten Marktindex als Vergleichsgroesse. Der gleichgewichtete Durchschnitt der fuenf Golden-Five-Titel selbst waere keine echte Benchmark, sondern eine scheinpraezise Ersatzgroesse - deshalb bleibt diese Kennzahl UNAVAILABLE, nicht angenaehert."
             },
             {
               "fieldId": "distanceTo52wHigh",
-              "real": false,
-              "value": null,
+              "real": true,
+              "value": 2.05,
               "notApplicable": false,
-              "reason": "Momentum braucht Marktdaten (Kurs/Marktkapitalisierung). Keine veroeffentlichte Golden-Five-Kursreihe gefunden (quant/data/market/golden-preview/daily/) — vor der ersten Ausfuehrung von scripts/market/ingest-tiingo.mjs --publish-preview ist das der Normalzustand, kein Fehler."
+              "reason": null
             },
             {
               "fieldId": "priceTo50dma",
-              "real": false,
-              "value": null,
+              "real": true,
+              "value": 2.067,
               "notApplicable": false,
-              "reason": "Momentum braucht Marktdaten (Kurs/Marktkapitalisierung). Keine veroeffentlichte Golden-Five-Kursreihe gefunden (quant/data/market/golden-preview/daily/) — vor der ersten Ausfuehrung von scripts/market/ingest-tiingo.mjs --publish-preview ist das der Normalzustand, kein Fehler."
+              "reason": null
             },
             {
               "fieldId": "priceTo200dma",
-              "real": false,
-              "value": null,
+              "real": true,
+              "value": 14.86,
               "notApplicable": false,
-              "reason": "Momentum braucht Marktdaten (Kurs/Marktkapitalisierung). Keine veroeffentlichte Golden-Five-Kursreihe gefunden (quant/data/market/golden-preview/daily/) — vor der ersten Ausfuehrung von scripts/market/ingest-tiingo.mjs --publish-preview ist das der Normalzustand, kein Fehler."
+              "reason": null
             }
           ],
-          "realCount": 0,
+          "realCount": 6,
           "totalCount": 7,
-          "status": "UNAVAILABLE"
+          "status": "PARTIAL"
         },
         "risk": {
           "components": [
             {
               "fieldId": "volatility",
-              "real": false,
-              "value": null,
+              "real": true,
+              "value": 24.962,
               "notApplicable": false,
-              "reason": "Risk (Volatilitaet, Drawdown) braucht eine Kursreihe. Keine veroeffentlichte Golden-Five-Kursreihe gefunden (quant/data/market/golden-preview/daily/) — vor der ersten Ausfuehrung von scripts/market/ingest-tiingo.mjs --publish-preview ist das der Normalzustand, kein Fehler."
+              "reason": null
             },
             {
               "fieldId": "downsideVolatility",
-              "real": false,
-              "value": null,
+              "real": true,
+              "value": 24.456,
               "notApplicable": false,
-              "reason": "Risk (Volatilitaet, Drawdown) braucht eine Kursreihe. Keine veroeffentlichte Golden-Five-Kursreihe gefunden (quant/data/market/golden-preview/daily/) — vor der ersten Ausfuehrung von scripts/market/ingest-tiingo.mjs --publish-preview ist das der Normalzustand, kein Fehler."
+              "reason": null
             },
             {
               "fieldId": "maxDrawdown",
-              "real": false,
-              "value": null,
+              "real": true,
+              "value": 13.799,
               "notApplicable": false,
-              "reason": "Risk (Volatilitaet, Drawdown) braucht eine Kursreihe. Keine veroeffentlichte Golden-Five-Kursreihe gefunden (quant/data/market/golden-preview/daily/) — vor der ersten Ausfuehrung von scripts/market/ingest-tiingo.mjs --publish-preview ist das der Normalzustand, kein Fehler."
+              "reason": null
             },
             {
               "fieldId": "beta",
               "real": false,
               "value": null,
               "notApplicable": false,
-              "reason": "Risk (Volatilitaet, Drawdown) braucht eine Kursreihe. Keine veroeffentlichte Golden-Five-Kursreihe gefunden (quant/data/market/golden-preview/daily/) — vor der ersten Ausfuehrung von scripts/market/ingest-tiingo.mjs --publish-preview ist das der Normalzustand, kein Fehler."
+              "reason": "Braucht einen echten Marktindex als Vergleichsgroesse. Der gleichgewichtete Durchschnitt der fuenf Golden-Five-Titel selbst waere keine echte Benchmark, sondern eine scheinpraezise Ersatzgroesse - deshalb bleibt diese Kennzahl UNAVAILABLE, nicht angenaehert."
             }
           ],
-          "realCount": 0,
+          "realCount": 3,
           "totalCount": 4,
-          "status": "UNAVAILABLE"
+          "status": "PARTIAL"
         },
         "revisions": {
           "components": [],
@@ -930,7 +947,12 @@
       "reason": null,
       "asOfPeriodEnd": "2026-09-30",
       "restatementStatus": "original",
-      "marketData": null,
+      "marketData": {
+        "provider": "tiingo",
+        "scope": "development_preview",
+        "asOf": "2026-12-01",
+        "note": "Echter Tiingo-EOD-Schlusskurs, Development Preview (Eigentuemerentscheidung, siehe quant/config/development-preview.json). Momentum/Risk direkt aus der Kursreihe; Value nutzt denselben Schlusskurs fuer die Marktkapitalisierung."
+      },
       "fundamentals": {
         "revenue": null,
         "freeCashFlow": null,
@@ -956,7 +978,19 @@
         "_asOfPeriodEnd": "2026-09-30",
         "_asOfAvailableAt": "2026-11-03",
         "_restatementStatus": "original",
-        "_revisionId": 0
+        "_revisionId": 0,
+        "price": 324.11,
+        "momentum3m": -8.234,
+        "momentum6m": 8.709,
+        "momentum12m": 5.502,
+        "momentum12m1m": 9.711,
+        "distanceTo52wHigh": 11.247,
+        "priceTo50dma": -2.873,
+        "priceTo200dma": -0.397,
+        "volatility": 23.029,
+        "downsideVolatility": 24.738,
+        "maxDrawdown": 15.472,
+        "avgDollarVolume": 2500.609
       },
       "coverage": {
         "quality": {
@@ -1096,92 +1130,92 @@
           "components": [
             {
               "fieldId": "momentum12m1m",
-              "real": false,
-              "value": null,
+              "real": true,
+              "value": 9.711,
               "notApplicable": false,
-              "reason": "Momentum braucht Marktdaten (Kurs/Marktkapitalisierung). Keine veroeffentlichte Golden-Five-Kursreihe gefunden (quant/data/market/golden-preview/daily/) — vor der ersten Ausfuehrung von scripts/market/ingest-tiingo.mjs --publish-preview ist das der Normalzustand, kein Fehler."
+              "reason": null
             },
             {
               "fieldId": "momentum6m",
-              "real": false,
-              "value": null,
+              "real": true,
+              "value": 8.709,
               "notApplicable": false,
-              "reason": "Momentum braucht Marktdaten (Kurs/Marktkapitalisierung). Keine veroeffentlichte Golden-Five-Kursreihe gefunden (quant/data/market/golden-preview/daily/) — vor der ersten Ausfuehrung von scripts/market/ingest-tiingo.mjs --publish-preview ist das der Normalzustand, kein Fehler."
+              "reason": null
             },
             {
               "fieldId": "momentum3m",
-              "real": false,
-              "value": null,
+              "real": true,
+              "value": -8.234,
               "notApplicable": false,
-              "reason": "Momentum braucht Marktdaten (Kurs/Marktkapitalisierung). Keine veroeffentlichte Golden-Five-Kursreihe gefunden (quant/data/market/golden-preview/daily/) — vor der ersten Ausfuehrung von scripts/market/ingest-tiingo.mjs --publish-preview ist das der Normalzustand, kein Fehler."
+              "reason": null
             },
             {
               "fieldId": "relativeStrength",
               "real": false,
               "value": null,
               "notApplicable": false,
-              "reason": "Momentum braucht Marktdaten (Kurs/Marktkapitalisierung). Keine veroeffentlichte Golden-Five-Kursreihe gefunden (quant/data/market/golden-preview/daily/) — vor der ersten Ausfuehrung von scripts/market/ingest-tiingo.mjs --publish-preview ist das der Normalzustand, kein Fehler."
+              "reason": "Braucht einen echten Marktindex als Vergleichsgroesse. Der gleichgewichtete Durchschnitt der fuenf Golden-Five-Titel selbst waere keine echte Benchmark, sondern eine scheinpraezise Ersatzgroesse - deshalb bleibt diese Kennzahl UNAVAILABLE, nicht angenaehert."
             },
             {
               "fieldId": "distanceTo52wHigh",
-              "real": false,
-              "value": null,
+              "real": true,
+              "value": 11.247,
               "notApplicable": false,
-              "reason": "Momentum braucht Marktdaten (Kurs/Marktkapitalisierung). Keine veroeffentlichte Golden-Five-Kursreihe gefunden (quant/data/market/golden-preview/daily/) — vor der ersten Ausfuehrung von scripts/market/ingest-tiingo.mjs --publish-preview ist das der Normalzustand, kein Fehler."
+              "reason": null
             },
             {
               "fieldId": "priceTo50dma",
-              "real": false,
-              "value": null,
+              "real": true,
+              "value": -2.873,
               "notApplicable": false,
-              "reason": "Momentum braucht Marktdaten (Kurs/Marktkapitalisierung). Keine veroeffentlichte Golden-Five-Kursreihe gefunden (quant/data/market/golden-preview/daily/) — vor der ersten Ausfuehrung von scripts/market/ingest-tiingo.mjs --publish-preview ist das der Normalzustand, kein Fehler."
+              "reason": null
             },
             {
               "fieldId": "priceTo200dma",
-              "real": false,
-              "value": null,
+              "real": true,
+              "value": -0.397,
               "notApplicable": false,
-              "reason": "Momentum braucht Marktdaten (Kurs/Marktkapitalisierung). Keine veroeffentlichte Golden-Five-Kursreihe gefunden (quant/data/market/golden-preview/daily/) — vor der ersten Ausfuehrung von scripts/market/ingest-tiingo.mjs --publish-preview ist das der Normalzustand, kein Fehler."
+              "reason": null
             }
           ],
-          "realCount": 0,
+          "realCount": 6,
           "totalCount": 7,
-          "status": "UNAVAILABLE"
+          "status": "PARTIAL"
         },
         "risk": {
           "components": [
             {
               "fieldId": "volatility",
-              "real": false,
-              "value": null,
+              "real": true,
+              "value": 23.029,
               "notApplicable": false,
-              "reason": "Risk (Volatilitaet, Drawdown) braucht eine Kursreihe. Keine veroeffentlichte Golden-Five-Kursreihe gefunden (quant/data/market/golden-preview/daily/) — vor der ersten Ausfuehrung von scripts/market/ingest-tiingo.mjs --publish-preview ist das der Normalzustand, kein Fehler."
+              "reason": null
             },
             {
               "fieldId": "downsideVolatility",
-              "real": false,
-              "value": null,
+              "real": true,
+              "value": 24.738,
               "notApplicable": false,
-              "reason": "Risk (Volatilitaet, Drawdown) braucht eine Kursreihe. Keine veroeffentlichte Golden-Five-Kursreihe gefunden (quant/data/market/golden-preview/daily/) — vor der ersten Ausfuehrung von scripts/market/ingest-tiingo.mjs --publish-preview ist das der Normalzustand, kein Fehler."
+              "reason": null
             },
             {
               "fieldId": "maxDrawdown",
-              "real": false,
-              "value": null,
+              "real": true,
+              "value": 15.472,
               "notApplicable": false,
-              "reason": "Risk (Volatilitaet, Drawdown) braucht eine Kursreihe. Keine veroeffentlichte Golden-Five-Kursreihe gefunden (quant/data/market/golden-preview/daily/) — vor der ersten Ausfuehrung von scripts/market/ingest-tiingo.mjs --publish-preview ist das der Normalzustand, kein Fehler."
+              "reason": null
             },
             {
               "fieldId": "beta",
               "real": false,
               "value": null,
               "notApplicable": false,
-              "reason": "Risk (Volatilitaet, Drawdown) braucht eine Kursreihe. Keine veroeffentlichte Golden-Five-Kursreihe gefunden (quant/data/market/golden-preview/daily/) — vor der ersten Ausfuehrung von scripts/market/ingest-tiingo.mjs --publish-preview ist das der Normalzustand, kein Fehler."
+              "reason": "Braucht einen echten Marktindex als Vergleichsgroesse. Der gleichgewichtete Durchschnitt der fuenf Golden-Five-Titel selbst waere keine echte Benchmark, sondern eine scheinpraezise Ersatzgroesse - deshalb bleibt diese Kennzahl UNAVAILABLE, nicht angenaehert."
             }
           ],
-          "realCount": 0,
+          "realCount": 3,
           "totalCount": 4,
-          "status": "UNAVAILABLE"
+          "status": "PARTIAL"
         },
         "revisions": {
           "components": [],

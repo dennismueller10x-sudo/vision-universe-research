@@ -33,6 +33,7 @@ import { fileURLToPath } from "node:url";
 import { createRequire } from "node:module";
 import { loadPreviewConfig, resolveScope, expandPreviewConfig } from "./preview-scope.mjs";
 import { publishDiscoverSeries } from "./publish-discover-series.mjs";
+import { entscheideNachlauf } from "./lib/eod-nachlauf.mjs";
 
 const require = createRequire(import.meta.url);
 const root = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
@@ -94,6 +95,12 @@ const SCOPE_FROM_PREVIEW = args.has("--scope-from-preview");
    Umschaltung, die run-scale-gate.mjs benutzt - kein zweiter Adapter. */
 const COMMERCIAL = args.has("--commercial") || process.env.TIINGO_PLAN === "commercial";
 const REQUEST_BUDGET = parseInt((process.argv.find((a) => a.startsWith("--request-budget=")) || "").slice(17), 10) || 0;
+/* --nachlauf: Titel ohne die zuletzt geschlossene Sitzung einmal neu fragen,
+   wenn es mehr als 5 Prozent sind (scripts/market/lib/eod-nachlauf.mjs).
+   --nachlauf-wartezeit=<min> nur fuer Tests und Handlaeufe. */
+const NACHLAUF = args.has("--nachlauf");
+const NACHLAUF_WARTEZEIT_ARG = process.argv.find((a) => a.startsWith("--nachlauf-wartezeit="));
+const NACHLAUF_WARTEZEIT = NACHLAUF_WARTEZEIT_ARG ? Number(NACHLAUF_WARTEZEIT_ARG.slice(21)) : null;
 const CONCURRENCY = parseInt((process.argv.find((a) => a.startsWith("--concurrency=")) || "").slice(14), 10) || 0;
 const PREVIEW_SCOPE = (PUBLISH_PREVIEW || SCOPE_FROM_PREVIEW)
   ? resolveScope(root, JSON.parse(readFileSync(PREVIEW_CONFIG_PATH, "utf8"))) : null;
@@ -312,7 +319,14 @@ let recoveredAfterRejection = 0;
    ist - und das ist eine Einschraenkung, keine Reparatur. */
 let reconstructibleFallback = 0;
 
-for (const security of SECURITIES) {
+/* Durchgang 1 ist der ganze Umfang, Durchgang 2 der Nachlauf (unten). */
+let durchgang = 1, liste = SECURITIES, kontingentErschoepft = false, nachlaufEnde = Infinity;
+while (liste) {
+for (const security of liste) {
+  if (durchgang === 2 && Date.now() > nachlaufEnde) {
+    console.log(`\n  Nachlauf an der Zeitgrenze beendet; die uebrigen Titel bleiben auf ihrem Stand.`);
+    break;
+  }
   const id = security.securityId;
   const label = `  ${security.ticker.padEnd(6)}`;
 
@@ -391,6 +405,7 @@ for (const security of SECURITIES) {
        Checkpoint steht, der naechste Lauf setzt hier an. */
     if (res.reason === "rateLimited" || res.reason === "quotaExceeded") {
       console.log(`\n  Kontingent erschoepft. Der Lauf setzt beim naechsten Start hier fort.`);
+      kontingentErschoepft = true;
       break;
     }
     continue;
@@ -659,6 +674,35 @@ for (const security of SECURITIES) {
               `${merged.first} → ${merged.last}` +
               (perSecurity[id].splits ? `  ${perSecurity[id].splits} Split(s)` : "") +
               (perSecurity[id].dividends ? `  ${perSecurity[id].dividends} Div.` : ""));
+}
+/* Nach dem ersten Durchgang: Fehlt einem grossen Teil die zuletzt
+   geschlossene Sitzung, liefert der Anbieter noch nach (01.12.2026: 3.636
+   von 5.790 bis 23:05 UTC). Dann genau diese Titel einmal neu fragen -
+   Regel und Grenzen in lib/eod-nachlauf.mjs. */
+liste = null;
+if (durchgang === 1 && NACHLAUF && !DRY_RUN && !STRICT_INCREMENTAL && !INITIAL && !kontingentErschoepft) {
+  const sitzung = EodGate.latestClosedSession(new Date(),
+    JSON.parse(readFileSync(join(root, "quant", "config", "market-calendar.json"), "utf8")));
+  const e = entscheideNachlauf({ securities: SECURITIES, perSecurity,
+    lastStoredDate: (id) => store.lastStoredDate(id), session: sitzung, now: new Date(),
+    optionen: NACHLAUF_WARTEZEIT === null ? {} : { warteMinuten: NACHLAUF_WARTEZEIT } });
+  const zahl = e.gefragt ? `${e.fehlend} von ${e.gefragt} ohne ${e.sitzung} (${(e.anteil * 100).toFixed(1)} %)` : "";
+  if (e.nachlauf) {
+    console.log(`\n  NACHLAUF: ${zahl}. Neue Frage um ${e.startAt}, Ende spaetestens ${e.endeAt}.`);
+    await new Promise((r) => setTimeout(r, Math.max(0, Date.parse(e.startAt) - Date.now())));
+    nachlaufEnde = Date.parse(e.endeAt);
+    /* Die leere Antwort des ersten Durchgangs liegt sechs Stunden im
+       Cache des Adapters (ttl.dailyBars); ohne Leeren fragte der Nachlauf
+       nur den Cache und nicht Tiingo. */
+    provider.clearCache();
+    const nochmal = new Set(e.ids);
+    ok -= nochmal.size; // im ersten Durchgang als "keine neuen Tage" gezaehlt
+    liste = SECURITIES.filter((s) => nochmal.has(s.securityId));
+    durchgang = 2;
+  } else {
+    console.log(`\n  Kein Nachlauf (${e.grund})${zahl ? ": " + zahl : ""}.`);
+  }
+}
 }
 
 /* ------------------------------------------------------ Abschluss */

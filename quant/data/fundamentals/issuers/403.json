@@ -796,23 +796,23 @@
     },
     {
       "cik": "0001879403",
-      "name": "La Rosa Holdings Corp.",
+      "name": "Stratum Holdings Corp.",
       "sic": "6531",
-      "rawFacts": 3781,
-      "mappedFacts": 1131,
-      "unmappedFacts": 2572,
+      "rawFacts": 4170,
+      "mappedFacts": 1236,
+      "unmappedFacts": 2876,
       "calendarYears": 4,
       "industry": null,
       "industryMetrics": {},
       "fiscalYearEnd": "1231",
       "tickers": [
-        "LRHC"
+        "SRTM"
       ],
       "status": "INGESTED",
       "annualPeriods": 5,
-      "quarterlyPeriods": 18,
+      "quarterlyPeriods": 19,
       "firstPeriodEnd": "2021-12-31",
-      "lastPeriodEnd": "2026-06-30",
+      "lastPeriodEnd": "2026-09-30",
       "historyYears": 4.0,
       "metrics": {
         "capital_expenditures": {
@@ -844,28 +844,28 @@
         },
         "long_term_debt": {
           "annualPeriods": 3,
-          "quarterlyPeriods": 11,
+          "quarterlyPeriods": 12,
           "firstAvailablePeriod": "2023-12-31",
           "lastAvailablePeriod": "2025-12-31",
           "historyYears": 2.0
         },
         "net_income": {
           "annualPeriods": 4,
-          "quarterlyPeriods": 16,
+          "quarterlyPeriods": 17,
           "firstAvailablePeriod": "2022-12-31",
           "lastAvailablePeriod": "2025-12-31",
           "historyYears": 3.0
         },
         "operating_cash_flow": {
           "annualPeriods": 4,
-          "quarterlyPeriods": 15,
+          "quarterlyPeriods": 16,
           "firstAvailablePeriod": "2022-12-31",
           "lastAvailablePeriod": "2025-12-31",
           "historyYears": 3.0
         },
         "revenue": {
           "annualPeriods": 4,
-          "quarterlyPeriods": 16,
+          "quarterlyPeriods": 17,
           "firstAvailablePeriod": "2022-12-31",
           "lastAvailablePeriod": "2025-12-31",
           "historyYears": 3.0
@@ -879,14 +879,14 @@
         },
         "stockholders_equity": {
           "annualPeriods": 5,
-          "quarterlyPeriods": 18,
+          "quarterlyPeriods": 19,
           "firstAvailablePeriod": "2021-12-31",
           "lastAvailablePeriod": "2025-12-31",
           "historyYears": 4.0
         },
         "total_assets": {
           "annualPeriods": 4,
-          "quarterlyPeriods": 13,
+          "quarterlyPeriods": 14,
           "firstAvailablePeriod": "2022-12-31",
           "lastAvailablePeriod": "2025-12-31",
           "historyYears": 3.0
@@ -909,47 +909,48 @@
         }
       },
       "quality": {
-        "HIGH": 120,
-        "MEDIUM": 15
+        "HIGH": 124,
+        "MEDIUM": 17
       },
       "pit": {
         "state": "PIT_READY",
-        "datableValues": 135,
-        "resolvedValues": 135
+        "datableValues": 141,
+        "resolvedValues": 141
       },
       "qualitySummary": {
-        "rules_version": "1.0.0",
-        "total": 2776,
+        "rules_version": "1.1.0",
+        "total": 3100,
         "by_severity": {
-          "INFO": 2572,
-          "WARNING": 204
+          "INFO": 2876,
+          "WARNING": 224
         },
         "by_code": {
-          "CONCEPT_DISAGREEMENT": 111,
-          "EXTREME_VALUE": 2,
+          "CONCEPT_DISAGREEMENT": 121,
+          "EXTREME_VALUE": 4,
           "PERIOD_MISMATCH": 10,
-          "RESTATEMENT_CONFLICT": 81,
-          "UNKNOWN_CONCEPT": 2572
+          "RESTATEMENT_CONFLICT": 89,
+          "UNKNOWN_CONCEPT": 2876
         }
       },
       "latestFiling": {
-        "accession": "0001437749-26-028725",
-        "filing_date": "2026-08-21",
+        "accession": "0001437749-26-038491",
+        "filing_date": "2026-12-01",
         "form": "10-Q",
-        "periodic_filings": 12
+        "periodic_filings": 13,
+        "acceptance_datetime": "2026-12-01T11:03:13.000Z"
       },
       "versions": {
         "normalization_schema": "1.0.0",
-        "normalization_logic": "1.9.0",
-        "formula": "1.2.0",
+        "normalization_logic": "1.15.0",
+        "formula": "1.3.0",
         "provider_adapter": "sec-edgar-1.0.0",
-        "quality_rules": "1.0.0",
+        "quality_rules": "1.1.0",
         "metric_registry": {
           "schema_version": 1,
-          "mapping_version": "1.5.0"
+          "mapping_version": "1.8.0"
         }
       },
-      "sourceDigest": "e8781f7160be61a0803ccbc9647ec5eb4a7c9e1d912d773e102e7769363c9397",
+      "sourceDigest": "b9c3ee7244b4030cf5af905ab32ce3f159cf29b4a7245ab306e347aa1e48e20d",
       "issuerId": "iss_cik_0001879403"
     },
     {

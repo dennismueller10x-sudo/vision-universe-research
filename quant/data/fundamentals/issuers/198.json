@@ -6,10 +6,10 @@
       "cik": "0000109198",
       "name": "TJX COMPANIES INC /DE/",
       "sic": "5651",
-      "rawFacts": 24654,
-      "mappedFacts": 7880,
-      "unmappedFacts": 17123,
-      "calendarYears": 20,
+      "rawFacts": 24987,
+      "mappedFacts": 8020,
+      "unmappedFacts": 17533,
+      "calendarYears": 19,
       "industry": null,
       "industryMetrics": {},
       "fiscalYearEnd": "0201",
@@ -17,29 +17,29 @@
         "TJX"
       ],
       "status": "INGESTED",
-      "annualPeriods": 21,
-      "quarterlyPeriods": 75,
+      "annualPeriods": 20,
+      "quarterlyPeriods": 76,
       "firstPeriodEnd": "2007-01-27",
-      "lastPeriodEnd": "2026-08-01",
+      "lastPeriodEnd": "2026-10-31",
       "historyYears": 19.0,
       "metrics": {
         "capital_expenditures": {
-          "annualPeriods": 19,
-          "quarterlyPeriods": 69,
-          "firstAvailablePeriod": "2008-01-26",
-          "lastAvailablePeriod": "2026-01-31",
-          "historyYears": 18.0
-        },
-        "eps_diluted": {
           "annualPeriods": 19,
           "quarterlyPeriods": 73,
           "firstAvailablePeriod": "2008-01-26",
           "lastAvailablePeriod": "2026-01-31",
           "historyYears": 18.0
         },
+        "eps_diluted": {
+          "annualPeriods": 19,
+          "quarterlyPeriods": 74,
+          "firstAvailablePeriod": "2008-01-26",
+          "lastAvailablePeriod": "2026-01-31",
+          "historyYears": 18.0
+        },
         "free_cash_flow": {
           "annualPeriods": 19,
-          "quarterlyPeriods": 69,
+          "quarterlyPeriods": 73,
           "firstAvailablePeriod": "2008-01-26",
           "lastAvailablePeriod": "2026-01-31",
           "historyYears": 18.0,
@@ -52,56 +52,56 @@
         },
         "long_term_debt": {
           "annualPeriods": 18,
-          "quarterlyPeriods": 72,
+          "quarterlyPeriods": 74,
           "firstAvailablePeriod": "2009-01-31",
           "lastAvailablePeriod": "2026-01-31",
           "historyYears": 17.0
         },
         "net_income": {
           "annualPeriods": 19,
-          "quarterlyPeriods": 73,
+          "quarterlyPeriods": 74,
           "firstAvailablePeriod": "2008-01-26",
           "lastAvailablePeriod": "2026-01-31",
           "historyYears": 18.0
         },
         "operating_cash_flow": {
           "annualPeriods": 19,
-          "quarterlyPeriods": 69,
+          "quarterlyPeriods": 73,
           "firstAvailablePeriod": "2008-01-26",
           "lastAvailablePeriod": "2026-01-31",
           "historyYears": 18.0
         },
         "revenue": {
           "annualPeriods": 19,
-          "quarterlyPeriods": 73,
+          "quarterlyPeriods": 74,
           "firstAvailablePeriod": "2008-01-26",
           "lastAvailablePeriod": "2026-01-31",
           "historyYears": 18.0
         },
         "short_term_debt": {
           "annualPeriods": 9,
-          "quarterlyPeriods": 37,
+          "quarterlyPeriods": 39,
           "firstAvailablePeriod": "2009-01-31",
           "lastAvailablePeriod": "2026-01-31",
           "historyYears": 17.0
         },
         "stockholders_equity": {
           "annualPeriods": 20,
-          "quarterlyPeriods": 74,
+          "quarterlyPeriods": 76,
           "firstAvailablePeriod": "2007-01-27",
           "lastAvailablePeriod": "2026-01-31",
           "historyYears": 19.0
         },
         "total_assets": {
           "annualPeriods": 18,
-          "quarterlyPeriods": 72,
+          "quarterlyPeriods": 74,
           "firstAvailablePeriod": "2009-01-31",
           "lastAvailablePeriod": "2026-01-31",
           "historyYears": 17.0
         },
         "total_debt": {
-          "annualPeriods": 8,
-          "quarterlyPeriods": 36,
+          "annualPeriods": 9,
+          "quarterlyPeriods": 39,
           "firstAvailablePeriod": "2009-01-31",
           "lastAvailablePeriod": "2026-01-31",
           "historyYears": 17.0,
@@ -117,47 +117,48 @@
         }
       },
       "quality": {
-        "HIGH": 766,
+        "HIGH": 785,
         "MEDIUM": 6
       },
       "pit": {
         "state": "PIT_READY",
-        "datableValues": 772,
-        "resolvedValues": 772
+        "datableValues": 791,
+        "resolvedValues": 791
       },
       "qualitySummary": {
-        "rules_version": "1.0.0",
-        "total": 17365,
+        "rules_version": "1.1.0",
+        "total": 17712,
         "by_severity": {
-          "INFO": 17123,
+          "INFO": 17533,
           "ERROR": 1,
-          "WARNING": 241
+          "WARNING": 178
         },
         "by_code": {
-          "CONCEPT_DISAGREEMENT": 119,
+          "CONCEPT_DISAGREEMENT": 76,
           "FUTURE_DATA_LEAK": 1,
-          "RESTATEMENT_CONFLICT": 122,
-          "UNKNOWN_CONCEPT": 17123
+          "RESTATEMENT_CONFLICT": 102,
+          "UNKNOWN_CONCEPT": 17533
         }
       },
       "latestFiling": {
-        "accession": "0000109198-26-000048",
-        "filing_date": "2026-08-28",
+        "accession": "0000109198-26-000062",
+        "filing_date": "2026-12-01",
         "form": "10-Q",
-        "periodic_filings": 126
+        "periodic_filings": 127,
+        "acceptance_datetime": "2026-12-01T16:37:09.000Z"
       },
       "versions": {
         "normalization_schema": "1.0.0",
-        "normalization_logic": "1.9.0",
-        "formula": "1.2.0",
+        "normalization_logic": "1.15.0",
+        "formula": "1.3.0",
         "provider_adapter": "sec-edgar-1.0.0",
-        "quality_rules": "1.0.0",
+        "quality_rules": "1.1.0",
         "metric_registry": {
           "schema_version": 1,
-          "mapping_version": "1.5.0"
+          "mapping_version": "1.8.0"
         }
       },
-      "sourceDigest": "3af39635e737fbaa2d6b243ccda5fdcd2c228598a4e80c27e11dab86ed088123",
+      "sourceDigest": "3d9d162c3715d74f6074b32f8067e690e48065e0c868460642ce3b6e182a9b1b",
       "issuerId": "iss_cik_0000109198"
     },
     {
