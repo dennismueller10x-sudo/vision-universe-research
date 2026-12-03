@@ -2,7 +2,7 @@
  "schemaVersion": "vu-market-pulse-1.1.0",
  "methodVersion": "market-pulse-1.0.0",
  "configVersion": "vu-market-pulse-config-1.0.0",
- "generatedAt": "2026-12-02T21:23:46.905Z",
+ "generatedAt": "2026-12-03T00:23:36.519Z",
  "kind": "DESCRIPTIVE_MARKET_PULSE",
  "notes": {
   "quantMarketRegime": "FAIL_CLOSED - nicht verwendet, nicht imitiert",
@@ -105,9 +105,9 @@
   "disclaimer": "Einordnung des Marktumfelds aus festen Regeln – keine Anlageberatung, keine Kauf- oder Verkaufsempfehlung, keine Prognose."
  },
  "evaluation": {
-  "generatedAt": "2026-12-02T21:23:46.905Z",
-  "dataAsOf": "2026-12-01",
-  "previousDataAsOf": "2026-11-30",
+  "generatedAt": "2026-12-03T00:23:36.519Z",
+  "dataAsOf": "2026-12-02",
+  "previousDataAsOf": "2026-12-01",
   "schedule": {
    "workflow": ".github/workflows/multi-asset-data.yml",
    "cron": "20 */3 * * *",
@@ -118,22 +118,22 @@
  },
  "comparison": {
   "state": "AVAILABLE",
-  "previousDate": "2026-11-30",
-  "currentDate": "2026-12-01",
+  "previousDate": "2026-12-01",
+  "currentDate": "2026-12-02",
   "rows": [
    {
     "key": "ENVIRONMENT",
     "label": "Marktumfeld",
-    "from": "Defensiv",
+    "from": "Vorsichtig",
     "to": "Vorsichtig",
-    "change": "BETTER"
+    "change": "UNCHANGED"
    },
    {
     "key": "TREND",
     "label": "Trend",
-    "from": "Abwärtstrend",
+    "from": "Trend noch nicht bestätigt",
     "to": "Trend noch nicht bestätigt",
-    "change": "BETTER",
+    "change": "UNCHANGED",
     "fromValue": "0 von 4 über beiden Linien",
     "toValue": "0 von 4 über beiden Linien",
     "delta": 0
@@ -145,8 +145,8 @@
     "to": "Schmale Beteiligung",
     "change": "UNCHANGED",
     "fromValue": "36 % über 50 Tage",
-    "toValue": "36 % über 50 Tage",
-    "delta": 0.51
+    "toValue": "38 % über 50 Tage",
+    "delta": 1.89
    },
    {
     "key": "MOMENTUM",
@@ -154,9 +154,9 @@
     "from": "Negative Dynamik",
     "to": "Negative Dynamik",
     "change": "UNCHANGED",
-    "fromValue": "−5,7 % (3 Monate)",
-    "toValue": "−4,4 % (3 Monate)",
-    "delta": 1.38
+    "fromValue": "−4,4 % (3 Monate)",
+    "toValue": "−4,6 % (3 Monate)",
+    "delta": -0.27
    },
    {
     "key": "RISK",
@@ -164,9 +164,9 @@
     "from": "Hohes Risiko",
     "to": "Hohes Risiko",
     "change": "UNCHANGED",
-    "fromValue": "32,1 % Schwankung",
+    "fromValue": "32,2 % Schwankung",
     "toValue": "32,2 % Schwankung",
-    "delta": 0.16
+    "delta": -0.03
    },
    {
     "key": "US10Y",
@@ -180,11 +180,11 @@
    }
   ],
   "biggest": {
-   "key": "ENVIRONMENT",
-   "change": "BETTER",
-   "text": "Das Marktumfeld hat sich verbessert: Defensiv → Vorsichtig. Auslöser: Trend (Abwärtstrend → Trend noch nicht bestätigt)."
+   "key": null,
+   "change": "UNCHANGED",
+   "text": "Marktbild seit der letzten Bewertung weitgehend unverändert."
   },
-  "stateChanges": 2
+  "stateChanges": 0
  },
  "recentEvents": [
   {
@@ -240,11 +240,12 @@
     "toLabel": "Abwärtstrend",
     "level": 0,
     "levelLabel": "Defensiv",
-    "text": "wenn mindestens 3 der 4 großen US-Markt-Tracker unter ihre 50- und 200-Tage-Linie fallen (derzeit 2). Am knappsten: DIA (0,3 % darüber)",
+    "text": "wenn mindestens 3 der 4 großen US-Markt-Tracker unter ihre 50- und 200-Tage-Linie fallen (derzeit 1). Am knappsten: IWM (0,2 % darüber), SPY (0,6 % darüber)",
     "symbols": [
-     "DIA"
+     "IWM",
+     "SPY"
     ],
-    "distance": 0.28
+    "distance": 0.64
    }
   ],
   "level": 1
@@ -257,10 +258,11 @@
    "stateLabel": "Kein klarer Trend",
    "why": "Der Trend ist die Basis der Einordnung. Eine Bestätigung würde das Marktbild verbessern, ein Bruch es verschlechtern.",
    "watch": [
-    "Schlechter: wenn mindestens 3 der 4 großen US-Markt-Tracker unter ihre 50- und 200-Tage-Linie fallen (derzeit 2). Am knappsten: DIA (0,3 % darüber)."
+    "Schlechter: wenn mindestens 3 der 4 großen US-Markt-Tracker unter ihre 50- und 200-Tage-Linie fallen (derzeit 1). Am knappsten: IWM (0,2 % darüber), SPY (0,6 % darüber)."
    ],
    "symbols": [
-    "DIA"
+    "IWM",
+    "SPY"
    ],
    "near": true,
    "anchor": "puls-trend"
@@ -305,10 +307,10 @@
     }
    ],
    "previous": 0,
-   "previousDate": "2026-11-30"
+   "previousDate": "2026-12-01"
   },
   "BREADTH": {
-   "value": 36.46,
+   "value": 38.35,
    "min": 0,
    "max": 100,
    "unit": "PERCENT",
@@ -319,7 +321,7 @@
      "label": "Mehrheit"
     }
    ],
-   "valueText": "36 % über der 50-Tage-Linie",
+   "valueText": "38 % über der 50-Tage-Linie",
    "zones": [
     {
      "from": 0,
@@ -332,11 +334,11 @@
      "tone": "support"
     }
    ],
-   "previous": 35.95,
-   "previousDate": "2026-11-30"
+   "previous": 36.46,
+   "previousDate": "2026-12-01"
   },
   "MOMENTUM": {
-   "value": -4.35,
+   "value": -4.62,
    "min": -10,
    "max": 10,
    "unit": "PERCENT",
@@ -346,7 +348,7 @@
      "label": "0 %"
     }
    ],
-   "valueText": "−4,4 % über 3 Monate (Median)",
+   "valueText": "−4,6 % über 3 Monate (Median)",
    "zones": [
     {
      "from": -10,
@@ -359,11 +361,11 @@
      "tone": "support"
     }
    ],
-   "previous": -5.73,
-   "previousDate": "2026-11-30"
+   "previous": -4.35,
+   "previousDate": "2026-12-01"
   },
   "RISK": {
-   "value": 32.23,
+   "value": 32.2,
    "min": 0,
    "max": 40,
    "unit": "PERCENT",
@@ -400,8 +402,8 @@
      "tone": "strong-headwind"
     }
    ],
-   "previous": 32.07,
-   "previousDate": "2026-11-30"
+   "previous": 32.23,
+   "previousDate": "2026-12-01"
   },
   "CROSS_ASSET": {
    "value": 3,
@@ -422,8 +424,8 @@
  },
  "history": {
   "path": "/quant/data/market/intelligence/market-pulse-history.json",
-  "from": "2025-09-23",
-  "to": "2026-12-01",
+  "from": "2025-09-24",
+  "to": "2026-12-02",
   "days": 300,
   "method": "POINT_IN_TIME"
  },
@@ -437,49 +439,49 @@
     {
      "key": "SPY",
      "label": "S&P 500 (Tracker SPY)",
-     "text": "unter 50-Tage-Linie (−2,2 %), über 200-Tage-Linie (+0,7 %)",
+     "text": "unter 50-Tage-Linie (−2,2 %), über 200-Tage-Linie (+0,6 %)",
      "above50": false,
      "above200": true,
-     "dist50": -2.23,
-     "dist200": 0.7,
-     "asOf": "2026-12-01"
+     "dist50": -2.17,
+     "dist200": 0.64,
+     "asOf": "2026-12-02"
     },
     {
      "key": "QQQ",
      "label": "Nasdaq 100 (Tracker QQQ)",
-     "text": "unter 50-Tage-Linie (−4,7 %), unter 200-Tage-Linie (−2,1 %)",
+     "text": "unter 50-Tage-Linie (−5,0 %), unter 200-Tage-Linie (−2,7 %)",
      "above50": false,
      "above200": false,
-     "dist50": -4.7,
-     "dist200": -2.09,
-     "asOf": "2026-12-01"
+     "dist50": -5.01,
+     "dist200": -2.68,
+     "asOf": "2026-12-02"
     },
     {
      "key": "DIA",
      "label": "Dow Jones (Tracker DIA)",
-     "text": "unter 50-Tage-Linie (−1,1 %), über 200-Tage-Linie (+0,3 %)",
+     "text": "unter 50-Tage-Linie (−0,4 %), über 200-Tage-Linie (+0,9 %)",
      "above50": false,
      "above200": true,
-     "dist50": -1.07,
-     "dist200": 0.28,
-     "asOf": "2026-12-01"
+     "dist50": -0.38,
+     "dist200": 0.94,
+     "asOf": "2026-12-02"
     },
     {
      "key": "IWM",
      "label": "Russell 2000 (Tracker IWM)",
-     "text": "unter 50-Tage-Linie (−0,4 %), unter 200-Tage-Linie (−1,5 %)",
-     "above50": false,
+     "text": "über 50-Tage-Linie (+0,2 %), unter 200-Tage-Linie (−1,0 %)",
+     "above50": true,
      "above200": false,
-     "dist50": -0.36,
-     "dist200": -1.52,
-     "asOf": "2026-12-01"
+     "dist50": 0.24,
+     "dist200": -1.02,
+     "asOf": "2026-12-02"
     }
    ],
    "explanation": "Liegen die Kurse über ihren gleitenden Durchschnitten, ist der Markt über Wochen und Monate gestiegen. Das beschreibt die Vergangenheit, keine Vorhersage.",
    "methodology": "Je Markt-Tracker (SPY, QQQ, DIA, IWM): Schlusskurs über bzw. unter seinem 50- und 200-Tage-Durchschnitt. Positiv, wenn mindestens 3 der Tracker über beiden Linien liegen; negativ, wenn mindestens 3 unter beiden liegen; sonst gemischt. Die Tracker sind ETF-Kurse, keine Indexstände.",
    "counts": {
     "above": 0,
-    "below": 2,
+    "below": 1,
     "of": 4
    }
   },
@@ -487,119 +489,119 @@
    "id": "BREADTH",
    "state": "NARROW",
    "label": "Schmal",
-   "summary": "36 % der beobachteten Aktien liegen über ihrem 50-Tage-Trend, 34 % über dem 200-Tage-Trend.",
+   "summary": "38 % der beobachteten Aktien liegen über ihrem 50-Tage-Trend, 35 % über dem 200-Tage-Trend.",
    "evidence": [
     {
      "key": "above50",
      "label": "Über 50-Tage-Linie",
-     "text": "36,5 % (1852 von 5079)",
-     "value": 36.46,
-     "matched": 1852,
+     "text": "38,4 % (1948 von 5079)",
+     "value": 38.35,
+     "matched": 1948,
      "evaluated": 5079,
-     "asOf": "2026-12-01",
+     "asOf": "2026-12-02",
      "current": true
     },
     {
      "key": "above200",
      "label": "Über 200-Tage-Linie",
-     "text": "34,4 % (1677 von 4877)",
-     "value": 34.39,
-     "matched": 1677,
+     "text": "35,2 % (1716 von 4877)",
+     "value": 35.19,
+     "matched": 1716,
      "evaluated": 4877,
-     "asOf": "2026-12-01",
+     "asOf": "2026-12-02",
      "current": true
     },
     {
      "key": "newHighs",
      "label": "Schluss auf 52-Wochen-Hoch",
-     "text": "8 von 4810",
-     "value": 8,
+     "text": "6 von 4810",
+     "value": 6,
      "evaluated": 4810,
-     "asOf": "2026-12-01",
+     "asOf": "2026-12-02",
      "current": true
     },
     {
      "key": "newLows",
      "label": "Schluss auf 52-Wochen-Tief",
-     "text": "4 von 4810",
-     "value": 4,
+     "text": "7 von 4810",
+     "value": 7,
      "evaluated": 4810,
-     "asOf": "2026-12-01",
+     "asOf": "2026-12-02",
      "current": true
     },
     {
      "key": "advDecl",
      "label": "Gestiegen / gefallen",
-     "text": "2675 / 2229 von 5073 (53 % gestiegen)",
-     "advancers": 2675,
-     "decliners": 2229,
-     "unchanged": 169,
-     "evaluated": 5073,
-     "session": "2026-12-01",
-     "previousSession": "2026-11-30",
+     "text": "2765 / 2115 von 5066 (55 % gestiegen)",
+     "advancers": 2765,
+     "decliners": 2115,
+     "unchanged": 186,
+     "evaluated": 5066,
+     "session": "2026-12-02",
+     "previousSession": "2026-12-01",
      "complete": true,
-     "asOf": "2026-12-01",
+     "asOf": "2026-12-02",
      "current": true
     }
    ],
    "explanation": "Eine Bewegung ist breiter getragen, wenn viele Aktien gleichzeitig mitziehen. Steigen die großen Indizes, während nur wenige Aktien zulegen, hängt der Anstieg an wenigen Titeln.",
    "methodology": "Grundlage: US-Aktienuniversum von Vision Universe (Stammaktien, ADR und REIT mit Faktorzeile). Anteil der Titel mit Schlusskurs über dem 50- bzw. 200-Tage-Durchschnitt (Nenner: Titel mit ausreichender Historie). Breit, wenn jeweils mehr als die Hälfte darüber liegt; schmal, wenn jeweils weniger als die Hälfte; sonst gemischt. Die 50-%-Schwelle ist die Mehrheit, keine optimierte Zahl. Neue 52-Wochen-Hochs/-Tiefs und steigende/fallende Titel werden gezeigt, fließen aber nicht in den Zustand ein; neue Hochs und Tiefs zählen beide den Schlusskurs am höchsten Tageshoch bzw. tiefsten Tagestief der letzten 252 Handelstage. Veraltete Daten ergeben keinen Zustand.",
    "raw": {
-    "above50Pct": 36.46,
-    "above200Pct": 34.39,
+    "above50Pct": 38.35,
+    "above200Pct": 35.19,
     "state": "NARROW"
    },
-   "asOf": "2026-12-01",
-   "expectedAsOf": "2026-12-01"
+   "asOf": "2026-12-02",
+   "expectedAsOf": "2026-12-02"
   },
   "MOMENTUM": {
    "id": "MOMENTUM",
    "state": "FALLING",
    "label": "Abwärtsdynamik",
-   "summary": "Abwärtsdynamik über 3 und 6 Monate. Der letzte Monat war schwächer als der Schnitt.",
+   "summary": "Abwärtsdynamik über 3 und 6 Monate. Der letzte Monat war besser als der Schnitt – der Abwärtsdruck lässt nach.",
    "evidence": [
     {
      "key": "median1M",
      "label": "Median 1 Monat",
-     "text": "−1,9 %",
-     "value": -1.87
+     "text": "−1,5 %",
+     "value": -1.53
     },
     {
      "key": "median3M",
      "label": "Median 3 Monate",
-     "text": "−4,4 %",
-     "value": -4.35
+     "text": "−4,6 %",
+     "value": -4.62
     },
     {
      "key": "median6M",
      "label": "Median 6 Monate",
-     "text": "−4,1 %",
-     "value": -4.12
+     "text": "−2,9 %",
+     "value": -2.88
     },
     {
      "key": "SPY",
      "label": "S&P 500 (Tracker SPY)",
-     "text": "1M −2,2 % · 3M −3,0 % · 6M −2,7 %"
+     "text": "1M −1,8 % · 3M −3,4 % · 6M −2,0 %"
     },
     {
      "key": "QQQ",
      "label": "Nasdaq 100 (Tracker QQQ)",
-     "text": "1M −3,0 % · 3M −5,3 % · 6M −10,2 %"
+     "text": "1M −2,2 % · 3M −6,1 % · 6M −10,5 %"
     },
     {
      "key": "DIA",
      "label": "Dow Jones (Tracker DIA)",
-     "text": "1M −1,5 % · 3M −3,5 % · 6M −1,0 %"
+     "text": "1M −1,3 % · 3M −3,4 % · 6M +0,9 %"
     },
     {
      "key": "IWM",
      "label": "Russell 2000 (Tracker IWM)",
-     "text": "1M −1,4 % · 3M −5,2 % · 6M −5,5 %"
+     "text": "1M −0,8 % · 3M −5,8 % · 6M −3,7 %"
     }
    ],
    "explanation": "Momentum beschreibt, wie kräftig sich die Märkte zuletzt bewegt haben. Es ist eng mit dem Trend verwandt und zählt deshalb nicht doppelt.",
    "methodology": "Median der Kursveränderung der Tracker über 3 und 6 Monate (63/126 Handelstage). Steigend, wenn beide Mediane positiv sind; fallend, wenn beide negativ sind; sonst uneinheitlich. Tempo: Vergleich des 1-Monats-Medians mit dem durchschnittlichen Monat der letzten 3 Monate.",
-   "pace": "SLOWING"
+   "pace": "ACCELERATING"
   },
   "RISK": {
    "id": "RISK",
@@ -611,16 +613,16 @@
      "key": "vol20",
      "label": "Schwankung von SPY (S&P-500-Markttracker), 20 Tage annualisiert",
      "text": "32,2 %",
-     "value": 32.23,
+     "value": 32.2,
      "context": "Median von SPY (S&P-500-Markttracker) seit 1995-02-01: 13,9 %",
-     "asOf": "2026-12-01"
+     "asOf": "2026-12-02"
     },
     {
      "key": "drawdown52w",
      "label": "Abstand von SPY (S&P-500-Markttracker) zum 52-Wochen-Hoch",
-     "text": "−5,1 %",
-     "value": -5.14,
-     "asOf": "2026-12-01"
+     "text": "−5,2 %",
+     "value": -5.16,
+     "asOf": "2026-12-02"
     }
    ],
    "explanation": "Starke Schwankungen bedeuten größere Tagesbewegungen in beide Richtungen. Das ist kein Signal zum Kaufen oder Verkaufen.",
@@ -639,11 +641,11 @@
     {
      "key": "EQUITY",
      "label": "Aktien (S&P-500-Tracker SPY)",
-     "text": "−2,2 % · 0,5-fach typisch",
-     "change": -2.206,
-     "ratio": -0.47,
+     "text": "−1,8 % · 0,4-fach typisch",
+     "change": -1.76,
+     "ratio": -0.37,
      "notable": false,
-     "asOf": "2026-12-01",
+     "asOf": "2026-12-02",
      "kind": "PERCENT"
     },
     {
@@ -659,11 +661,11 @@
     {
      "key": "GOLD",
      "label": "Gold",
-     "text": "−7,8 % · 1,4-fach typisch (deutlich)",
-     "change": -7.777,
-     "ratio": -1.44,
+     "text": "−8,8 % · 1,6-fach typisch (deutlich)",
+     "change": -8.785,
+     "ratio": -1.63,
      "notable": true,
-     "asOf": "2026-12-01",
+     "asOf": "2026-12-02",
      "kind": "PERCENT"
     },
     {
@@ -679,11 +681,11 @@
     {
      "key": "BTC",
      "label": "Bitcoin",
-     "text": "−23,8 % · 1,0-fach typisch",
-     "change": -23.784,
-     "ratio": -0.98,
+     "text": "−23,2 % · 1,0-fach typisch",
+     "change": -23.235,
+     "ratio": -0.95,
      "notable": false,
-     "asOf": "2026-12-01",
+     "asOf": "2026-12-02",
      "kind": "PERCENT"
     },
     {
@@ -732,10 +734,10 @@
   "CROSS_ASSET": "OBSERVED"
  },
  "movers": {
-  "session": "2026-12-01",
-  "previousSession": "2026-11-30",
+  "session": "2026-12-02",
+  "previousSession": "2026-12-01",
   "complete": true,
-  "asOf": "2026-12-01",
+  "asOf": "2026-12-02",
   "methodVersion": "movers-eod-1.0.0",
   "basis": "EOD_PUBLISHED_SERIES",
   "universe": "Discover-Aktienuniversum (stock-index US_REAL)",
@@ -743,59 +745,59 @@
    "minAvgDollarVolume20d": 20000000,
    "minPrice": 5
   },
-  "eligible": 1939,
+  "eligible": 1935,
   "gainers": [
    {
-    "symbol": "OMH",
-    "name": "Ohmyswift",
-    "changePercent": 162.15
+    "symbol": "EZGO",
+    "name": "EZGO Technologies",
+    "changePercent": 329.03
    },
    {
-    "symbol": "BNAI",
-    "name": "Brand Engagement Network",
-    "changePercent": 53.68
+    "symbol": "SMMT",
+    "name": "Summit Therapeutics",
+    "changePercent": 17.93
    },
    {
-    "symbol": "SLGL",
-    "name": "Sol-Gel Technologies",
-    "changePercent": 36.71
+    "symbol": "NWL",
+    "name": "Newell Brands",
+    "changePercent": 17.75
    },
    {
-    "symbol": "FCEL",
-    "name": "Fuelcell Energy",
-    "changePercent": 24.04
+    "symbol": "UMAC",
+    "name": "Unusual Machines",
+    "changePercent": 16.12
    },
    {
-    "symbol": "SHAZ",
-    "name": "SharonAI Holdings Class A",
-    "changePercent": 20.21
+    "symbol": "ARGX",
+    "name": "Argen X",
+    "changePercent": 16.1
    }
   ],
   "losers": [
    {
-    "symbol": "PCVX",
-    "name": "Vaxcyte",
-    "changePercent": -23.12
+    "symbol": "MDB",
+    "name": "MongoDB Class A",
+    "changePercent": -19.38
    },
    {
-    "symbol": "AEHL",
-    "name": "Antelope Enterprise Holdings Class A",
-    "changePercent": -14.46
+    "symbol": "M",
+    "name": "Macy`s",
+    "changePercent": -15.38
    },
    {
-    "symbol": "RBRK",
-    "name": "Rubrik Class A",
-    "changePercent": -13.6
+    "symbol": "SHLS",
+    "name": "Shoals Technologies Group Class A",
+    "changePercent": -9.91
    },
    {
-    "symbol": "CNR",
-    "name": "Core Natural Resources",
-    "changePercent": -11.05
+    "symbol": "DNTH",
+    "name": "Dianthus Therapeutics",
+    "changePercent": -9.49
    },
    {
-    "symbol": "GO",
-    "name": "Grocery Outlet Holding",
-    "changePercent": -9.11
+    "symbol": "LAB",
+    "name": "Standard BioTools",
+    "changePercent": -9.23
    }
   ],
   "method": "Tagesaenderung = Schluss der letzten Sitzung gegen Schluss der Vorsitzung aus der veroeffentlichten Tagesreihe (split-bereinigt, dieselbe Definition wie Discover-Karte und Aktienseite). Titel mit Luecke zaehlen nicht. Nur liquide Titel (Dollarumsatz 20 Tage >= 20 Mio., Kurs >= 5 USD). Vor movers-eod-1.0.0: letzter IEX-5-Minuten-Kurs zweier Sitzungen."
@@ -841,13 +843,13 @@
   },
   "XAUUSD": {
    "kind": "PRICE",
-   "asOf": "2026-12-01",
-   "last": 3595.23,
+   "asOf": "2026-12-02",
+   "last": 3601.22,
    "observations": 1531,
    "changes": {
-    "1M": -7.78,
-    "3M": -16.87,
-    "1Y": -14.96
+    "1M": -8.79,
+    "3M": -17.89,
+    "1Y": -14.52
    },
    "high52w": {
     "date": "2026-01-28",
@@ -857,18 +859,18 @@
     "date": "2026-11-20",
     "value": 3526.34
    },
-   "rangePosition": 3.5,
-   "dist50": -8.85,
-   "dist200": -15.56,
+   "rangePosition": 3.8,
+   "dist50": -8.45,
+   "dist200": -15.3,
    "trend": "NEGATIVE",
-   "drawdown52w": -34.79,
-   "vol20": 28.33,
+   "drawdown52w": -34.68,
+   "vol20": 26.77,
    "volContext": {
     "median": 13.9,
     "p25": 10.7,
     "p75": 18.7,
     "samples": 1510,
-    "from": "2021-12-02",
+    "from": "2021-12-03",
     "state": "HIGHER"
    },
    "roles": [
@@ -876,19 +878,19 @@
      "dimension": "CROSS_ASSET",
      "state": "OBSERVED",
      "stateLabel": "Auffällige Bewegungen",
-     "text": "Teil des Cross-Asset-Kontexts. Über einen Monat: −7,8 % – das 1,4-Fache einer typischen Monatsbewegung, also deutlich."
+     "text": "Teil des Cross-Asset-Kontexts. Über einen Monat: −8,8 % – das 1,6-Fache einer typischen Monatsbewegung, also deutlich."
     }
    ]
   },
   "XAGUSD": {
    "kind": "PRICE",
-   "asOf": "2026-12-01",
-   "last": 42.935,
+   "asOf": "2026-12-02",
+   "last": 43.0945,
    "observations": 1531,
    "changes": {
-    "1M": -13.72,
-    "3M": -33.06,
-    "1Y": -25.48
+    "1M": -14.88,
+    "3M": -34.06,
+    "1Y": -26.52
    },
    "high52w": {
     "date": "2026-01-28",
@@ -898,31 +900,31 @@
     "date": "2026-11-24",
     "value": 40.9295
    },
-   "rangePosition": 2.6,
-   "dist50": -16.69,
-   "dist200": -32.33,
+   "rangePosition": 2.8,
+   "dist50": -15.8,
+   "dist200": -31.91,
    "trend": "NEGATIVE",
-   "drawdown52w": -63.55,
-   "vol20": 50.47,
+   "drawdown52w": -63.41,
+   "vol20": 48.13,
    "volContext": {
-    "median": 25.9,
+    "median": 26,
     "p25": 20.6,
     "p75": 34.9,
     "samples": 1510,
-    "from": "2021-12-02",
+    "from": "2021-12-03",
     "state": "HIGHER"
    },
    "roles": []
   },
   "XPTUSD": {
    "kind": "PRICE",
-   "asOf": "2026-12-01",
-   "last": 1304.06,
+   "asOf": "2026-12-02",
+   "last": 1319.69,
    "observations": 1524,
    "changes": {
-    "1M": -10.2,
-    "3M": -24.96,
-    "1Y": -21.79
+    "1M": -8.6,
+    "3M": -25.19,
+    "1Y": -19.67
    },
    "high52w": {
     "date": "2026-01-23",
@@ -932,31 +934,31 @@
     "date": "2026-11-24",
     "value": 1273.9
    },
-   "rangePosition": 2,
-   "dist50": -13.55,
-   "dist200": -24.71,
+   "rangePosition": 3,
+   "dist50": -12.04,
+   "dist200": -23.64,
    "trend": "NEGATIVE",
-   "drawdown52w": -53.15,
-   "vol20": 36.28,
+   "drawdown52w": -52.59,
+   "vol20": 34.57,
    "volContext": {
     "median": 24.4,
     "p25": 20.3,
     "p75": 30.4,
     "samples": 1503,
-    "from": "2021-12-02",
+    "from": "2021-12-03",
     "state": "HIGHER"
    },
    "roles": []
   },
   "XPDUSD": {
    "kind": "PRICE",
-   "asOf": "2026-12-01",
-   "last": 914.11,
+   "asOf": "2026-12-02",
+   "last": 907.225,
    "observations": 1513,
    "changes": {
-    "1M": -7.8,
-    "3M": -30.1,
-    "1Y": -36.41
+    "1M": -6.35,
+    "3M": -32.78,
+    "1Y": -38.36
    },
    "high52w": {
     "date": "2026-01-28",
@@ -966,19 +968,19 @@
     "date": "2026-11-24",
     "value": 857.84
    },
-   "rangePosition": 4.7,
-   "dist50": -12.71,
-   "dist200": -28.62,
+   "rangePosition": 4.1,
+   "dist50": -12.85,
+   "dist200": -28.99,
    "trend": "NEGATIVE",
-   "drawdown52w": -55.5,
-   "vol20": 44.78,
+   "drawdown52w": -55.83,
+   "vol20": 35.95,
    "volContext": {
     "median": 33.2,
     "p25": 27.6,
     "p75": 42.3,
     "samples": 1492,
-    "from": "2021-12-02",
-    "state": "HIGHER"
+    "from": "2021-12-03",
+    "state": "USUAL"
    },
    "roles": []
   },
@@ -1093,13 +1095,13 @@
   },
   "BTCUSD": {
    "kind": "PRICE",
-   "asOf": "2026-12-01",
-   "last": 59630.411986,
-   "observations": 5550,
+   "asOf": "2026-12-02",
+   "last": 58864.445343,
+   "observations": 5551,
    "changes": {
-    "1M": -23.78,
-    "3M": -22.96,
-    "1Y": -30.9
+    "1M": -23.23,
+    "3M": -23.86,
+    "1Y": -35.53
    },
    "high52w": {
     "date": "2026-01-14",
@@ -1109,18 +1111,18 @@
     "date": "2026-06-30",
     "value": 58532.412697
    },
-   "rangePosition": 2.9,
-   "dist50": -17.64,
-   "dist200": -16.49,
+   "rangePosition": 0.9,
+   "dist50": -18.15,
+   "dist200": -17.46,
    "trend": "NEGATIVE",
-   "drawdown52w": -38.49,
-   "vol20": 45.59,
+   "drawdown52w": -39.28,
+   "vol20": 44.27,
    "volContext": {
     "median": 44.7,
     "p25": 33.8,
     "p75": 56.9,
     "samples": 1825,
-    "from": "2021-12-02",
+    "from": "2021-12-03",
     "state": "USUAL"
    },
    "roles": [
@@ -1128,19 +1130,19 @@
      "dimension": "CROSS_ASSET",
      "state": "OBSERVED",
      "stateLabel": "Auffällige Bewegungen",
-     "text": "Teil des Cross-Asset-Kontexts. Über einen Monat: −23,8 % – das 1,0-Fache einer typischen Monatsbewegung, also im üblichen Rahmen."
+     "text": "Teil des Cross-Asset-Kontexts. Über einen Monat: −23,2 % – das 1,0-Fache einer typischen Monatsbewegung, also im üblichen Rahmen."
     }
    ]
   },
   "ETHUSD": {
    "kind": "PRICE",
-   "asOf": "2026-12-01",
-   "last": 1661.575968,
-   "observations": 4114,
+   "asOf": "2026-12-02",
+   "last": 1645.028699,
+   "observations": 4115,
    "changes": {
-    "1M": -26.88,
-    "3M": -31.27,
-    "1Y": -40.63
+    "1M": -26.89,
+    "3M": -31.23,
+    "1Y": -45.11
    },
    "high52w": {
     "date": "2026-01-14",
@@ -1150,31 +1152,31 @@
     "date": "2026-06-25",
     "value": 1565.338975
    },
-   "rangePosition": 5.4,
-   "dist50": -20.28,
-   "dist200": -20.66,
+   "rangePosition": 4.5,
+   "dist50": -20.42,
+   "dist200": -21.35,
    "trend": "NEGATIVE",
-   "drawdown52w": -50.47,
-   "vol20": 60.61,
+   "drawdown52w": -50.96,
+   "vol20": 60.52,
    "volContext": {
     "median": 60.3,
     "p25": 46.2,
     "p75": 77.3,
     "samples": 1825,
-    "from": "2021-12-02",
+    "from": "2021-12-03",
     "state": "USUAL"
    },
    "roles": []
   },
   "SOLUSD": {
    "kind": "PRICE",
-   "asOf": "2026-12-01",
-   "last": 72.452676,
-   "observations": 2253,
+   "asOf": "2026-12-02",
+   "last": 70.469424,
+   "observations": 2254,
    "changes": {
     "1M": -23.27,
-    "3M": -27.52,
-    "1Y": -42.8
+    "3M": -29.82,
+    "1Y": -49.19
    },
    "high52w": {
     "date": "2026-01-14",
@@ -1184,31 +1186,31 @@
     "date": "2026-06-06",
     "value": 62.169687
    },
-   "rangePosition": 12.2,
-   "dist50": -17.24,
-   "dist200": -17.07,
+   "rangePosition": 9.8,
+   "dist50": -18.83,
+   "dist200": -19.26,
    "trend": "NEGATIVE",
-   "drawdown52w": -50.61,
-   "vol20": 67.23,
+   "drawdown52w": -51.96,
+   "vol20": 67.63,
    "volContext": {
-    "median": 78,
+    "median": 77.9,
     "p25": 61.7,
-    "p75": 101,
+    "p75": 100.8,
     "samples": 1825,
-    "from": "2021-12-02",
+    "from": "2021-12-03",
     "state": "USUAL"
    },
    "roles": []
   },
   "XRPUSD": {
    "kind": "PRICE",
-   "asOf": "2026-12-01",
-   "last": 0.946307,
-   "observations": 4109,
+   "asOf": "2026-12-02",
+   "last": 0.926109,
+   "observations": 4110,
    "changes": {
-    "1M": -24.24,
-    "3M": -29.97,
-    "1Y": -53.38
+    "1M": -25.8,
+    "3M": -31.44,
+    "1Y": -57
    },
    "high52w": {
     "date": "2026-01-05",
@@ -1218,18 +1220,18 @@
     "date": "2026-11-20",
     "value": 0.908724
    },
-   "rangePosition": 2.6,
-   "dist50": -16.69,
-   "dist200": -22.2,
+   "rangePosition": 1.2,
+   "dist50": -17.83,
+   "dist200": -23.71,
    "trend": "NEGATIVE",
-   "drawdown52w": -59.7,
-   "vol20": 62.48,
+   "drawdown52w": -60.56,
+   "vol20": 62.84,
    "volContext": {
     "median": 59.3,
     "p25": 45.1,
     "p75": 83.2,
     "samples": 1825,
-    "from": "2021-12-02",
+    "from": "2021-12-03",
     "state": "USUAL"
    },
    "roles": []
@@ -1468,13 +1470,13 @@
   },
   "QQQ": {
    "kind": "PRICE",
-   "asOf": "2026-12-01",
-   "last": 670.01,
-   "observations": 6976,
+   "asOf": "2026-12-02",
+   "last": 666.26,
+   "observations": 6977,
    "changes": {
-    "1M": -2.97,
-    "3M": -5.32,
-    "1Y": 8.56
+    "1M": -2.18,
+    "3M": -6.06,
+    "1Y": 7.12
    },
    "high52w": {
     "date": "2026-10-06",
@@ -1484,18 +1486,18 @@
     "date": "2026-03-30",
     "value": 558.28
    },
-   "rangePosition": 55.5,
-   "dist50": -4.7,
-   "dist200": -2.09,
+   "rangePosition": 53.6,
+   "dist50": -5.01,
+   "dist200": -2.68,
    "trend": "NEGATIVE",
-   "drawdown52w": -11.8,
-   "vol20": 48.34,
+   "drawdown52w": -12.29,
+   "vol20": 48.29,
    "volContext": {
     "median": 19,
     "p25": 15.5,
     "p75": 26.4,
     "samples": 1253,
-    "from": "2021-12-02",
+    "from": "2021-12-03",
     "state": "HIGHER"
    },
    "roles": [
@@ -1509,13 +1511,13 @@
   },
   "SPY": {
    "kind": "PRICE",
-   "asOf": "2026-12-01",
-   "last": 739.05,
-   "observations": 8032,
+   "asOf": "2026-12-02",
+   "last": 738.86,
+   "observations": 8033,
    "changes": {
-    "1M": -2.21,
-    "3M": -2.98,
-    "1Y": 8.64
+    "1M": -1.76,
+    "3M": -3.44,
+    "1Y": 8.41
    },
    "high52w": {
     "date": "2026-10-06",
@@ -1525,18 +1527,18 @@
     "date": "2026-03-30",
     "value": 631.97
    },
-   "rangePosition": 72.8,
-   "dist50": -2.23,
-   "dist200": 0.7,
+   "rangePosition": 72.7,
+   "dist50": -2.17,
+   "dist200": 0.64,
    "trend": "MIXED",
-   "drawdown52w": -5.14,
-   "vol20": 32.23,
+   "drawdown52w": -5.16,
+   "vol20": 32.2,
    "volContext": {
     "median": 13.7,
     "p25": 10.7,
     "p75": 18.9,
     "samples": 1253,
-    "from": "2021-12-02",
+    "from": "2021-12-03",
     "state": "HIGHER"
    },
    "roles": [
@@ -1556,19 +1558,19 @@
      "dimension": "CROSS_ASSET",
      "state": "OBSERVED",
      "stateLabel": "Auffällige Bewegungen",
-     "text": "Teil des Cross-Asset-Kontexts. Über einen Monat: −2,2 % – das 0,5-Fache einer typischen Monatsbewegung, also im üblichen Rahmen."
+     "text": "Teil des Cross-Asset-Kontexts. Über einen Monat: −1,8 % – das 0,4-Fache einer typischen Monatsbewegung, also im üblichen Rahmen."
     }
    ]
   },
   "DIA": {
    "kind": "PRICE",
-   "asOf": "2026-12-01",
-   "last": 509.16,
-   "observations": 7262,
+   "asOf": "2026-12-02",
+   "last": 512.61,
+   "observations": 7263,
    "changes": {
-    "1M": -1.54,
-    "3M": -3.52,
-    "1Y": 7.57
+    "1M": -1.3,
+    "3M": -3.39,
+    "1Y": 7.86
    },
    "high52w": {
     "date": "2026-08-05",
@@ -1578,18 +1580,18 @@
     "date": "2026-03-27",
     "value": 451.39
    },
-   "rangePosition": 63.2,
-   "dist50": -1.07,
-   "dist200": 0.28,
+   "rangePosition": 67,
+   "dist50": -0.38,
+   "dist200": 0.94,
    "trend": "MIXED",
-   "drawdown52w": -6.2,
-   "vol20": 26.73,
+   "drawdown52w": -5.56,
+   "vol20": 26.84,
    "volContext": {
     "median": 12.3,
     "p25": 10.2,
     "p75": 16.1,
     "samples": 1253,
-    "from": "2021-12-02",
+    "from": "2021-12-03",
     "state": "HIGHER"
    },
    "roles": [
@@ -1603,13 +1605,13 @@
   },
   "IWM": {
    "kind": "PRICE",
-   "asOf": "2026-12-01",
-   "last": 275.52,
-   "observations": 6668,
+   "asOf": "2026-12-02",
+   "last": 276.97,
+   "observations": 6669,
    "changes": {
-    "1M": -1.36,
-    "3M": -5.18,
-    "1Y": 12.17
+    "1M": -0.78,
+    "3M": -5.8,
+    "1Y": 12.97
    },
    "high52w": {
     "date": "2026-08-14",
@@ -1619,18 +1621,18 @@
     "date": "2026-03-30",
     "value": 239.61
    },
-   "rangePosition": 54.8,
-   "dist50": -0.36,
-   "dist200": -1.52,
-   "trend": "NEGATIVE",
-   "drawdown52w": -9.69,
-   "vol20": 31.46,
+   "rangePosition": 57.1,
+   "dist50": 0.24,
+   "dist200": -1.02,
+   "trend": "MIXED",
+   "drawdown52w": -9.22,
+   "vol20": 31.52,
    "volContext": {
     "median": 20.8,
     "p25": 16.7,
     "p75": 25.1,
     "samples": 1253,
-    "from": "2021-12-02",
+    "from": "2021-12-03",
     "state": "HIGHER"
    },
    "roles": [
@@ -1644,13 +1646,13 @@
   },
   "FEZ": {
    "kind": "PRICE",
-   "asOf": "2026-12-01",
-   "last": 63.53,
-   "observations": 6067,
+   "asOf": "2026-12-02",
+   "last": 64.13,
+   "observations": 6068,
    "changes": {
-    "1M": -2.31,
-    "3M": -9.23,
-    "1Y": 0.87
+    "1M": -1.93,
+    "3M": -8.59,
+    "1Y": 1.02
    },
    "high52w": {
     "date": "2026-08-14",
@@ -1660,31 +1662,31 @@
     "date": "2026-03-27",
     "value": 59.8
    },
-   "rangePosition": 30.3,
-   "dist50": -3.41,
-   "dist200": -5.15,
+   "rangePosition": 35.2,
+   "dist50": -2.35,
+   "dist200": -4.22,
    "trend": "NEGATIVE",
-   "drawdown52w": -11.89,
-   "vol20": 27.63,
+   "drawdown52w": -11.05,
+   "vol20": 27.89,
    "volContext": {
     "median": 16.9,
     "p25": 14.1,
-    "p75": 22.8,
+    "p75": 22.9,
     "samples": 1253,
-    "from": "2021-12-02",
+    "from": "2021-12-03",
     "state": "HIGHER"
    },
    "roles": []
   },
   "URTH": {
    "kind": "PRICE",
-   "asOf": "2026-12-01",
-   "last": 200.02,
-   "observations": 3743,
+   "asOf": "2026-12-02",
+   "last": 200.55,
+   "observations": 3744,
    "changes": {
-    "1M": -2.26,
-    "3M": -3.39,
-    "1Y": 8.22
+    "1M": -1.76,
+    "3M": -3.58,
+    "1Y": 8.24
    },
    "high52w": {
     "date": "2026-08-13",
@@ -1694,31 +1696,31 @@
     "date": "2026-03-30",
     "value": 174.94
    },
-   "rangePosition": 68.6,
-   "dist50": -2.13,
-   "dist200": 0.06,
+   "rangePosition": 70,
+   "dist50": -1.78,
+   "dist200": 0.29,
    "trend": "MIXED",
-   "drawdown52w": -5.43,
-   "vol20": 29.92,
+   "drawdown52w": -5.18,
+   "vol20": 29.95,
    "volContext": {
     "median": 13.1,
     "p25": 10.8,
     "p75": 18.1,
     "samples": 1253,
-    "from": "2021-12-02",
+    "from": "2021-12-03",
     "state": "HIGHER"
    },
    "roles": []
   },
   "EEM": {
    "kind": "PRICE",
-   "asOf": "2026-12-01",
-   "last": 60.42,
-   "observations": 5948,
+   "asOf": "2026-12-02",
+   "last": 59.96,
+   "observations": 5949,
    "changes": {
-    "1M": -1.02,
-    "3M": -9.51,
-    "1Y": 11.31
+    "1M": -1.88,
+    "3M": -10.71,
+    "1Y": 10.42
    },
    "high52w": {
     "date": "2026-06-22",
@@ -1728,18 +1730,18 @@
     "date": "2025-12-17",
     "value": 52.6
    },
-   "rangePosition": 42,
-   "dist50": -3.65,
-   "dist200": -5.36,
+   "rangePosition": 39.5,
+   "dist50": -4.11,
+   "dist200": -6.07,
    "trend": "NEGATIVE",
-   "drawdown52w": -15.15,
-   "vol20": 48.25,
+   "drawdown52w": -15.8,
+   "vol20": 48.32,
    "volContext": {
     "median": 17.2,
     "p25": 14.2,
-    "p75": 21.8,
+    "p75": 21.9,
     "samples": 1253,
-    "from": "2021-12-02",
+    "from": "2021-12-03",
     "state": "HIGHER"
    },
    "roles": []
@@ -1748,32 +1750,32 @@
  "inputs": {
   "trackers": {
    "SPY": {
-    "asOf": "2026-12-01",
-    "observations": 8032,
+    "asOf": "2026-12-02",
+    "observations": 8033,
     "path": "/quant/data/market/multi-asset/series/SPY.json"
    },
    "QQQ": {
-    "asOf": "2026-12-01",
-    "observations": 6976,
+    "asOf": "2026-12-02",
+    "observations": 6977,
     "path": "/quant/data/market/multi-asset/series/QQQ.json"
    },
    "DIA": {
-    "asOf": "2026-12-01",
-    "observations": 7262,
+    "asOf": "2026-12-02",
+    "observations": 7263,
     "path": "/quant/data/market/multi-asset/series/DIA.json"
    },
    "IWM": {
-    "asOf": "2026-12-01",
-    "observations": 6668,
+    "asOf": "2026-12-02",
+    "observations": 6669,
     "path": "/quant/data/market/multi-asset/series/IWM.json"
    }
   },
   "crossAsset": {
    "EQUITY": {
     "symbol": "SPY",
-    "asOf": "2026-12-01",
+    "asOf": "2026-12-02",
     "horizon": 21,
-    "samples": 2511
+    "samples": 2512
    },
    "US10Y": {
     "symbol": "US10Y",
@@ -1783,7 +1785,7 @@
    },
    "GOLD": {
     "symbol": "XAUUSD",
-    "asOf": "2026-12-01",
+    "asOf": "2026-12-02",
     "horizon": 26,
     "samples": 1505
    },
@@ -1795,7 +1797,7 @@
    },
    "BTC": {
     "symbol": "BTCUSD",
-    "asOf": "2026-12-01",
+    "asOf": "2026-12-02",
     "horizon": 30,
     "samples": 3650
    },
@@ -1807,15 +1809,15 @@
    }
   },
   "breadth": {
-   "asOf": "2026-12-01",
-   "expectedAsOf": "2026-12-01",
+   "asOf": "2026-12-02",
+   "expectedAsOf": "2026-12-02",
    "universeSize": 5080,
    "source": "quant/data/market/factors/factors-FULL_UNIVERSE.json"
   },
   "eodMoves": {
-   "session": "2026-12-01",
-   "previousSession": "2026-11-30",
-   "asOf": "2026-12-01",
+   "session": "2026-12-02",
+   "previousSession": "2026-12-01",
+   "asOf": "2026-12-02",
    "methodVersion": "movers-eod-1.0.0",
    "source": "quant/data/market/discover-series"
   }
