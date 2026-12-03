@@ -700,6 +700,12 @@ jobs:
       # p95 127 s, Maximum 370 s. Jetzt hat der Deploy eine eigene Frist von 4 min (deploy-pages: timeout, Millisekunden); danach
       # endet der Lauf rot und der naechste Takt liefert (Schnellweg ist idempotent). Ein zweiter Versuch folgt nur, wenn der erste
       # SCHNELL scheiterte (unter 90 s, "in progress deployment" wird sofort abgewiesen), nie nach einer ausgeschoepften Frist.
+      # 03.12.2026 (Steuerung, Befund 02.12.): Die Regel "nie nach ausgeschoepfter Frist" war zu eng. Am 02.12. scheiterten 12 von 54 Deploys
+      # nach der vollen Frist (14:35-19:50 UTC, Wächter rot 15:45-20:00): GitHub Pages blieb in "syncing_files" haengen, bei gleichem Paket
+      # (944 MB wie am 01.12.). Die Laufzeiten sind zweigipflig: 42 Erfolge zu 12-91 s (3 Ausreisser 155/210/221 s), 12 Haenger ueber 240 s,
+      # und der naechste Deploy danach lief fast immer in 50-60 s durch. Ein Haenger ist also Pages-seitig und trifft nur diesen Deploy.
+      # Jetzt: erster Versuch 150 s, danach IMMER ein zweiter Versuch mit eigener Frist 210 s (nach schnellem Scheitern unter 90 s weiter
+      # 120 s Wartezeit, nach ausgeschoepfter Frist 15 s, der Haenger ist dann abgebrochen). Schlimmster Fall 375 s, unter dem Job-Timeout.
       - name: Zeitmarke
         id: t0
         run: echo "t=$(date +%s)" >> "$GITHUB_OUTPUT"
@@ -707,7 +713,7 @@ jobs:
         id: deployment
         uses: actions/deploy-pages@v4
         with:
-          timeout: 240000
+          timeout: 150000
         continue-on-error: true
       - name: Dauer des ersten Versuchs
         id: dauer
@@ -717,19 +723,21 @@ jobs:
         run: |
           d=$(( $(date +%s) - T0 ))
           echo "d=$d" >> "$GITHUB_OUTPUT"
-          if [ "$d" -lt 90 ]; then echo "retry=true" >> "$GITHUB_OUTPUT"; else echo "::error::Deploy intraday fast path nach ${d} s ohne Erfolg (Frist 240 s): kein zweiter Versuch, der naechste Takt liefert."; fi
-      - name: Warten, dann erneut (ein anderes Deployment lief noch)
+          echo "retry=true" >> "$GITHUB_OUTPUT"
+          # unter 90 s: ein anderes Deployment lief noch (lange warten); sonst Frist ausgeschoepft, der Haenger ist abgebrochen (kurz warten)
+          if [ "$d" -lt 90 ]; then echo "wait=120" >> "$GITHUB_OUTPUT"; else echo "wait=15" >> "$GITHUB_OUTPUT"; fi
+          echo "::warning::Deploy intraday fast path nach ${d} s ohne Erfolg (Frist 150 s): zweiter Versuch."
+      - name: Warten, dann erneut (ein anderes Deployment lief noch oder die Frist war ausgeschoepft)
         if: steps.dauer.outputs.retry == 'true'
-        run: sleep 120
+        env:
+          WAIT: ${{ steps.dauer.outputs.wait }}
+        run: sleep "$WAIT"
       - name: Deploy intraday fast path (zweiter Versuch)
         id: deployment2
         if: steps.dauer.outputs.retry == 'true'
         uses: actions/deploy-pages@v4
         with:
-          timeout: 240000
-      - name: Erster Versuch ohne Erfolg und kein zweiter
-        if: steps.deployment.outcome == 'failure' && steps.dauer.outputs.retry != 'true'
-        run: exit 1
+          timeout: 210000
 
   # IndexNow: neue und geaenderte Insights-Adressen nach dem Ausrollen melden (Bing und alle IndexNow-Suchen).
   # Nur lesend; ein Fehler bei IndexNow ist eine Warnung, kein roter Lauf.
