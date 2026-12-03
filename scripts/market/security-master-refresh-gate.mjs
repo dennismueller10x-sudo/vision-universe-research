@@ -7,7 +7,7 @@
  *
  *   node scripts/market/security-master-refresh-gate.mjs --prev <dir> --next <dir>
  *        [--prev-names <file>] [--next-names <file>] [--today YYYY-MM-DD] [--allow-version-change]
- *        [--thresholds <json-file>] [--out <report.json>]
+ *        [--thresholds <json-file>] [--approved-changes <datei> | --approved-reclassifications <datei>] [--out <report.json>]
  *
  * Fail closed (Exit 4, nichts wird übernommen):
  *   G1  Anbieterliste nicht erhoben (summary.status != OK, providerFetch != FETCHED)
@@ -25,6 +25,12 @@
  * Schema 1.1.0 trägt zusätzlich exakte Listen für Deaktivierungen, canonical_id-, Ticker- und Namenswechsel sowie neue
  * doppelte canonical_ids (G6, G7, G9). Beide gebunden an Quell-/Zielversion, SHA-256 des Ausgangsstamms und
  * --allow-version-change; nicht gelistete Wechsel zählen gegen die unveränderten Grenzen.
+ *
+ * Umklassifizierungsfreigabe (--approved-reclassifications <datei>, Steuerung 03.12.2026): für Typwechsel, die der
+ * Anbieter bei GLEICHER Klassifikator-Version liefert (02.12.2026: 106 Titel EQUITY_COMMON → ETF). Nimmt genau die
+ * gelisteten (securityId, von, nach) aus der G7-Zählung, je Eintrag mit Beleg; einen Eignungswechsel nur zusammen mit
+ * dem gelisteten Typwechsel derselben securityId. Gebunden an die Version (kein Versionswechsel) und den SHA-256 des
+ * Ausgangsstamms; nicht mit --approved-changes kombinierbar. Grenzen, G8 und alle anderen Wechselarten unverändert.
  *
  * Entscheidung bei bestandenem Gate (Idempotenz und Datenwachstum): COMMIT, wenn sich fachlich etwas geändert hat
  * oder der letzte Stand mindestens maxAgeDays alt ist; sonst SKIP_NO_MATERIAL_CHANGE (der Erzeuger schreibt je
@@ -218,7 +224,42 @@ function applyApprovalV11(lists, approved, ctx, fail) {
   return { lists: out, applied, unused };
 }
 
-export function evaluateRefresh(inputs, { today, allowVersionChange = false, thresholds = DEFAULT_THRESHOLDS, approvedChanges = null, prevMasterSha256 = null } = {}) {
+/**
+ * Umklassifizierungsfreigabe 1.0.0 (Steuerung 03.12.2026): Typwechsel bei gleicher Klassifikator-Version. Eintrag:
+ * {securityId, ticker, from, to, eligibility: {from, to} | null, evidence: {source, ref}}; ticker und securityId müssen
+ * nach core/identity.js zusammenpassen. Erzeugt von scripts/market/build-security-master-reclassification-list.mjs.
+ */
+export const APPROVED_RECLASSIFICATIONS_SCHEMA = "security-master-approved-reclassifications-1.0.0";
+function applyReclassifications(cmp, approved, ctx, fail) {
+  const list = approved && approved.schema === APPROVED_RECLASSIFICATIONS_SCHEMA && Array.isArray(approved.reclassifications) ? approved.reclassifications : null;
+  if (!list) { fail.push("G10 Umklassifizierungsfreigabe unlesbar oder falsches Schema"); return null; }
+  const seen = new Set();
+  for (const x of list) {
+    const ev = x && x.evidence, el = x && x.eligibility;
+    let idOk = false;
+    try { idOk = !!x && typeof x.ticker === "string" && Identity.consistent(x.ticker, x.securityId); } catch { idOk = false; }
+    const elOk = el === null || (!!el && typeof el.from === "boolean" && typeof el.to === "boolean" && el.from !== el.to);
+    if (!x || typeof x.securityId !== "string" || !idOk || typeof x.from !== "string" || typeof x.to !== "string" || !x.from || !x.to || x.from === x.to || !elOk
+      || !ev || typeof ev.source !== "string" || !ev.source.trim() || typeof ev.ref !== "string" || !ev.ref.trim()) { fail.push("G10 Umklassifizierungsfreigabe: ungültiger Eintrag"); return null; }
+    if (seen.has(x.securityId)) { fail.push(`G10 Umklassifizierungsfreigabe: doppelte securityId ${x.securityId}`); return null; }
+    seen.add(x.securityId);
+  }
+  if (ctx.prevVersion !== ctx.nextVersion) fail.push(`G8 Umklassifizierungsfreigabe nur ohne Versionswechsel (${ctx.prevVersion} → ${ctx.nextVersion})`);
+  if (approved.version !== ctx.prevVersion) fail.push(`G8 Umklassifizierungsfreigabe gilt für ${approved.version}, nicht für ${ctx.prevVersion}`);
+  if (!ctx.prevMasterSha256 || approved.prevMasterSha256 !== ctx.prevMasterSha256) fail.push("G8 Umklassifizierungsfreigabe gehört zu einem anderen Ausgangsstamm (SHA-256)");
+  const typeKey = (x) => `${x.securityId}|${x.from}|${x.to}`;
+  const allowType = new Set(list.map(typeKey));
+  const hitType = new Set(cmp.instrumentTypeChanges.filter((x) => allowType.has(typeKey(x))).map((x) => x.securityId));
+  // Eignung nur, wo derselbe Eintrag die Richtung nennt UND sein Typwechsel tatsächlich getroffen wurde
+  const allowElig = new Set(list.filter((x) => x.eligibility && hitType.has(x.securityId)).map((x) => `${x.securityId}|${x.eligibility.from}|${x.eligibility.to}`));
+  const out = { ...cmp };
+  out.instrumentTypeChanges = cmp.instrumentTypeChanges.filter((x) => !hitType.has(x.securityId) || !allowType.has(typeKey(x)));
+  out.eligibilityFlips = cmp.eligibilityFlips.filter((x) => !allowElig.has(`${x.securityId}|${x.from}|${x.to}`));
+  const applied = { instrumentTypeChanges: cmp.instrumentTypeChanges.length - out.instrumentTypeChanges.length, eligibilityFlips: cmp.eligibilityFlips.length - out.eligibilityFlips.length };
+  return { cmp: out, applied, unused: { instrumentTypeChanges: list.length - applied.instrumentTypeChanges, eligibilityFlips: list.filter((x) => x.eligibility).length - applied.eligibilityFlips } };
+}
+
+export function evaluateRefresh(inputs, { today, allowVersionChange = false, thresholds = DEFAULT_THRESHOLDS, approvedChanges = null, approvedReclassifications = null, prevMasterSha256 = null } = {}) {
   const t = { ...DEFAULT_THRESHOLDS, ...thresholds }, fail = [], { prevMaster, nextMaster, prevSummary, nextSummary, nextReconciliation } = inputs;
   if (!prevMaster || !nextMaster || !prevSummary || !nextSummary || !nextReconciliation) return { version: GATE_VERSION, pass: false, decision: "BLOCKED", failures: ["G10 Eingaben fehlen"], report: null };
   // Grenzen nur als endliche, nicht negative Zahlen (sonst gingen Vergleiche wie n > "x" still durch)
@@ -249,8 +290,10 @@ export function evaluateRefresh(inputs, { today, allowVersionChange = false, thr
   if (countedDup.length) fail.push(`G6 ${countedDup.length} neue doppelte canonical_id (z. B. ${countedDup.slice(0, 5).join(", ")})${v11 && v11.applied.newDuplicateCanonicalIds ? " (ohne die freigegebenen)" : ""}`);
   const lim = [["canonicalIdChanges", "maxCanonicalIdChanges", "canonical_id-Wechsel"], ["instrumentTypeChanges", "maxInstrumentTypeChanges", "Instrumenttyp-Wechsel"], ["deactivations", "maxDeactivations", "aktiv → inaktiv (Delistings)"], ["eligibilityFlips", "maxEligibilityFlips", "Eignungswechsel"], ["tickerChanges", "maxTickerChanges", "Tickerwechsel je securityId"]];
   const approval = approvedChanges && !isV11 ? applyApproval(cmp, approvedChanges, ctx, fail) : null;
-  const counted = v11 ? { ...cmp, ...v11.lists } : approval ? approval.cmp : cmp;
-  for (const [k, tk, label] of lim) if (counted[k].length > t[tk]) fail.push(`G7 ${counted[k].length} ${label} (Grenze ${t[tk]}${v11 || (approval && (k === "instrumentTypeChanges" || k === "eligibilityFlips")) ? ", ohne die freigegebenen" : ""})`);
+  if (approvedReclassifications && approvedChanges) fail.push("G10 Umklassifizierungsfreigabe nicht zusammen mit einer Sonderfreigabe");
+  const reclass = approvedReclassifications && !approvedChanges ? applyReclassifications(cmp, approvedReclassifications, ctx, fail) : null;
+  const counted = v11 ? { ...cmp, ...v11.lists } : approval ? approval.cmp : reclass ? reclass.cmp : cmp;
+  for (const [k, tk, label] of lim) if (counted[k].length > t[tk]) fail.push(`G7 ${counted[k].length} ${label} (Grenze ${t[tk]}${v11 || ((approval || reclass) && (k === "instrumentTypeChanges" || k === "eligibilityFlips")) ? ", ohne die freigegebenen" : ""})`);
   const versionChanged = prevMaster.version !== nextMaster.version;
   if (versionChanged && !allowVersionChange) fail.push(`G8 Klassifikator-Version ${prevMaster.version} → ${nextMaster.version}: nur mit --allow-version-change nach Vorher/Nachher-Prüfung`);
   let names = null;
@@ -277,7 +320,10 @@ export function evaluateRefresh(inputs, { today, allowVersionChange = false, thr
       next: { version: nextMaster.version, generatedAt: nextMaster.generatedAt, rowsDelivered: nextMaster.rowsDelivered, providerRows: nr, newProviderListings: h.NEW_ELIGIBLE_ADDITIONS ?? null, redistribution: nextMaster.redistribution ?? null },
       ageDays, materialChanges: material, versionChanged,
       approval: v11 ? { schema: APPROVED_CHANGES_SCHEMA_V11, fromVersion: approvedChanges.fromVersion, toVersion: approvedChanges.toVersion, prevMasterSha256: approvedChanges.prevMasterSha256, applied: v11.applied, unused: v11.unused, counted: Object.fromEntries(Object.entries(v11.lists).map(([k, v]) => [k, v.length])) }
-        : approval && { fromVersion: approvedChanges.fromVersion, toVersion: approvedChanges.toVersion, prevMasterSha256: approvedChanges.prevMasterSha256, applied: approval.applied, unused: approval.unused },
+        : approval ? { fromVersion: approvedChanges.fromVersion, toVersion: approvedChanges.toVersion, prevMasterSha256: approvedChanges.prevMasterSha256, applied: approval.applied, unused: approval.unused } : null,
+      // nur mit Umklassifizierungsfreigabe (ohne sie bleibt der Bericht byte-gleich, SMA-1)
+      ...(reclass ? { reclassification: { schema: APPROVED_RECLASSIFICATIONS_SCHEMA, version: approvedReclassifications.version, prevMasterSha256: approvedReclassifications.prevMasterSha256, applied: reclass.applied, unused: reclass.unused,
+        counted: { instrumentTypeChanges: reclass.cmp.instrumentTypeChanges.length, eligibilityFlips: reclass.cmp.eligibilityFlips.length } } } : {}),
       counts: Object.fromEntries(Object.entries(cmp).map(([k, v]) => [k, v.length])),
       samples: Object.fromEntries(Object.entries(cmp).map(([k, v]) => [k, s(v)])),
       identity: { nonCanonicalIds: s(idf.nonCanonicalIds), duplicateCanonicalIds: s(idf.duplicateCanonicalIds), newDuplicateCanonicalIds: s(newDup) },
@@ -295,6 +341,14 @@ function main() {
   const loadFile = (p) => { try { return p && existsSync(p) ? readJson(p) : null; } catch { return null; } };
   let thresholds = DEFAULT_THRESHOLDS, res;
   // Sonderfreigabe: Datei unlesbar → G10; der SHA-256 kommt aus den Bytes des Ausgangsstamms, nicht aus der Datei selbst
+  const sha = (pm) => (pm && existsSync(pm) ? createHash("sha256").update(readFileSync(pm)).digest("hex") : null);
+  const reclassArgs = () => {
+    if (!argv.includes("--approved-reclassifications")) return {};
+    const f = arg("--approved-reclassifications");
+    if (!f || f.startsWith("--")) throw new Error("G10 --approved-reclassifications ohne Datei");
+    const a = loadFile(f); if (!a) throw new Error("G10 --approved-reclassifications nicht lesbar");
+    return { approvedReclassifications: a, prevMasterSha256: sha(prev && join(prev, "us-security-master.json")) };
+  };
   const approvalArgs = () => {
     if (!argv.includes("--approved-changes")) return {};
     if (!arg("--approved-changes") || arg("--approved-changes").startsWith("--")) throw new Error("G10 --approved-changes ohne Datei");
@@ -310,7 +364,7 @@ function main() {
     prevSummary: load(prev, "summary.json"), nextSummary: load(next, "summary.json"), nextReconciliation: load(next, "reconciliation.json"),
     prevNames: arg("--prev-names") ? loadFile(arg("--prev-names")) ?? undefined : undefined,
     nextNames: arg("--next-names") ? loadFile(arg("--next-names")) ?? undefined : undefined,
-  }, { today: arg("--today"), allowVersionChange: argv.includes("--allow-version-change"), thresholds, ...approvalArgs() });
+  }, { today: arg("--today"), allowVersionChange: argv.includes("--allow-version-change"), thresholds, ...reclassArgs(), ...approvalArgs() });
   if (arg("--prev-names") && !res.report?.names && res.pass) { res.pass = false; res.decision = "BLOCKED"; res.failures.push("G10 Firmennamen angegeben, aber nicht lesbar"); }
   } catch (e) { res = blocked(String(e && e.message || e).startsWith("G10") ? String(e.message) : `G10 Ausnahme im Gate: ${e && e.message}`); }
   if (arg("--out")) writeFileSync(arg("--out"), JSON.stringify(res, null, 2) + "\n");
