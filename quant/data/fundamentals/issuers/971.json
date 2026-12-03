@@ -695,11 +695,13 @@
       "tickers": [
         "BMO",
         "FNGD",
+        "BRZL",
         "AIQD",
         "AIQU",
         "BERZ",
         "BNKD",
         "BNKU",
+        "BRZD",
         "BULZ",
         "CARD",
         "CARU",
@@ -711,21 +713,31 @@
         "FNGU",
         "GDXD",
         "GDXU",
+        "GLLD",
         "HYGD",
         "HYGU",
         "JETD",
         "JETU",
+        "JPND",
+        "JPNU",
         "LQDD",
         "LQDU",
+        "MNGU",
         "NRGD",
         "NRGU",
         "OILD",
         "OILU",
-        "SHNY",
         "SMHD",
         "SMHU",
+        "SPYU",
+        "TAWN",
+        "TPEI",
         "WTID",
-        "WTIU"
+        "WTIU",
+        "XLCD",
+        "XLCU",
+        "XLPD",
+        "XLPU"
       ],
       "status": "INGESTED",
       "annualPeriods": 10,
@@ -836,7 +848,7 @@
         "resolvedValues": 86
       },
       "qualitySummary": {
-        "rules_version": "1.0.0",
+        "rules_version": "1.1.0",
         "total": 3153,
         "by_severity": {
           "INFO": 3132,
@@ -851,23 +863,24 @@
         }
       },
       "latestFiling": {
-        "accession": "0001193125-25-321328",
-        "filing_date": "2025-12-17",
-        "form": "40-F/A",
-        "periodic_filings": 31
+        "accession": "0001193125-26-485117",
+        "filing_date": "2026-12-02",
+        "form": "40-F",
+        "periodic_filings": 32,
+        "acceptance_datetime": "2026-12-02T20:42:04.000Z"
       },
       "versions": {
         "normalization_schema": "1.0.0",
-        "normalization_logic": "1.9.0",
-        "formula": "1.2.0",
+        "normalization_logic": "1.15.0",
+        "formula": "1.3.0",
         "provider_adapter": "sec-edgar-1.0.0",
-        "quality_rules": "1.0.0",
+        "quality_rules": "1.1.0",
         "metric_registry": {
           "schema_version": 1,
-          "mapping_version": "1.5.0"
+          "mapping_version": "1.8.0"
         }
       },
-      "sourceDigest": "738d8638865db4f5cd613cdef191d06b6b5bca7c1b02ed2e1e092e6abfebbd45",
+      "sourceDigest": "c08e42eabb1e3a3ddad4bf021aef30cb52a8e0b691a22a30cd3e22d06d4999d9",
       "issuerId": "iss_cik_0000927971"
     },
     {

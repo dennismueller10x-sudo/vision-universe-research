@@ -6,9 +6,9 @@
       "cik": "0000103595",
       "name": "VILLAGE SUPER MARKET INC",
       "sic": "5411",
-      "rawFacts": 15857,
-      "mappedFacts": 5031,
-      "unmappedFacts": 11254,
+      "rawFacts": 16043,
+      "mappedFacts": 5104,
+      "unmappedFacts": 11368,
       "calendarYears": 17,
       "industry": null,
       "industryMetrics": {},
@@ -18,14 +18,14 @@
       ],
       "status": "INGESTED",
       "annualPeriods": 17,
-      "quarterlyPeriods": 67,
+      "quarterlyPeriods": 68,
       "firstPeriodEnd": "2009-07-25",
-      "lastPeriodEnd": "2026-07-25",
+      "lastPeriodEnd": "2026-10-24",
       "historyYears": 16.0,
       "metrics": {
         "capital_expenditures": {
           "annualPeriods": 17,
-          "quarterlyPeriods": 64,
+          "quarterlyPeriods": 65,
           "firstAvailablePeriod": "2010-07-31",
           "lastAvailablePeriod": "2026-07-25",
           "historyYears": 16.0
@@ -39,7 +39,7 @@
         },
         "free_cash_flow": {
           "annualPeriods": 17,
-          "quarterlyPeriods": 64,
+          "quarterlyPeriods": 65,
           "firstAvailablePeriod": "2010-07-31",
           "lastAvailablePeriod": "2026-07-25",
           "historyYears": 16.0,
@@ -52,56 +52,56 @@
         },
         "long_term_debt": {
           "annualPeriods": 16,
-          "quarterlyPeriods": 51,
+          "quarterlyPeriods": 52,
           "firstAvailablePeriod": "2011-07-30",
           "lastAvailablePeriod": "2026-07-25",
           "historyYears": 15.0
         },
         "net_income": {
           "annualPeriods": 17,
-          "quarterlyPeriods": 64,
+          "quarterlyPeriods": 65,
           "firstAvailablePeriod": "2010-07-31",
           "lastAvailablePeriod": "2026-07-25",
           "historyYears": 16.0
         },
         "operating_cash_flow": {
           "annualPeriods": 17,
-          "quarterlyPeriods": 64,
+          "quarterlyPeriods": 65,
           "firstAvailablePeriod": "2010-07-31",
           "lastAvailablePeriod": "2026-07-25",
           "historyYears": 16.0
         },
         "revenue": {
           "annualPeriods": 17,
-          "quarterlyPeriods": 64,
+          "quarterlyPeriods": 65,
           "firstAvailablePeriod": "2010-07-31",
           "lastAvailablePeriod": "2026-07-25",
           "historyYears": 16.0
         },
         "short_term_debt": {
           "annualPeriods": 8,
-          "quarterlyPeriods": 26,
+          "quarterlyPeriods": 27,
           "firstAvailablePeriod": "2019-07-27",
           "lastAvailablePeriod": "2026-07-25",
           "historyYears": 7.0
         },
         "stockholders_equity": {
           "annualPeriods": 17,
-          "quarterlyPeriods": 63,
+          "quarterlyPeriods": 64,
           "firstAvailablePeriod": "2010-07-31",
           "lastAvailablePeriod": "2026-07-25",
           "historyYears": 16.0
         },
         "total_assets": {
           "annualPeriods": 16,
-          "quarterlyPeriods": 61,
+          "quarterlyPeriods": 62,
           "firstAvailablePeriod": "2011-07-30",
           "lastAvailablePeriod": "2026-07-25",
           "historyYears": 15.0
         },
         "total_debt": {
           "annualPeriods": 8,
-          "quarterlyPeriods": 26,
+          "quarterlyPeriods": 27,
           "firstAvailablePeriod": "2019-07-27",
           "lastAvailablePeriod": "2026-07-25",
           "historyYears": 7.0,
@@ -117,48 +117,48 @@
         }
       },
       "quality": {
-        "HIGH": 542,
-        "MEDIUM": 40
+        "HIGH": 546,
+        "MEDIUM": 44
       },
       "pit": {
         "state": "PIT_READY",
-        "datableValues": 582,
-        "resolvedValues": 582
+        "datableValues": 590,
+        "resolvedValues": 590
       },
       "qualitySummary": {
-        "rules_version": "1.0.0",
-        "total": 11461,
+        "rules_version": "1.1.0",
+        "total": 11584,
         "by_severity": {
-          "INFO": 11254,
+          "INFO": 11368,
           "ERROR": 22,
-          "WARNING": 185
+          "WARNING": 194
         },
         "by_code": {
-          "CONCEPT_DISAGREEMENT": 162,
+          "CONCEPT_DISAGREEMENT": 169,
           "FUTURE_DATA_LEAK": 22,
-          "RESTATEMENT_CONFLICT": 23,
-          "UNKNOWN_CONCEPT": 11254
+          "RESTATEMENT_CONFLICT": 25,
+          "UNKNOWN_CONCEPT": 11368
         }
       },
       "latestFiling": {
-        "accession": "0000103595-26-000018",
-        "filing_date": "2026-10-08",
-        "form": "10-K",
-        "periodic_filings": 135,
-        "acceptance_datetime": "2026-10-08T20:48:11.000Z"
+        "accession": "0000103595-26-000022",
+        "filing_date": "2026-12-02",
+        "form": "10-Q",
+        "periodic_filings": 136,
+        "acceptance_datetime": "2026-12-02T19:20:31.000Z"
       },
       "versions": {
         "normalization_schema": "1.0.0",
-        "normalization_logic": "1.10.0",
-        "formula": "1.2.0",
+        "normalization_logic": "1.15.0",
+        "formula": "1.3.0",
         "provider_adapter": "sec-edgar-1.0.0",
-        "quality_rules": "1.0.0",
+        "quality_rules": "1.1.0",
         "metric_registry": {
           "schema_version": 1,
-          "mapping_version": "1.6.0"
+          "mapping_version": "1.8.0"
         }
       },
-      "sourceDigest": "e16c86954b426fbdc7fc9632f2b31ea2ffd67a90268a5343052ccc3f25b71316",
+      "sourceDigest": "91fa19ed05dbc0cc54a94d6c0f80e339e297c81d13e67d5782d88535fdc57cc5",
       "issuerId": "iss_cik_0000103595"
     },
     {
