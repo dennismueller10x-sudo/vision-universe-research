@@ -35,6 +35,8 @@ export function buildBlocked(audit,now=new Date()){
  const out={schema:1,asOf:now.toISOString(),sources:b.sources,activeApprovedSources:b.activeApprovedSources,
   share:Math.round(b.sources/b.activeApprovedSources*10000)/10000,basis:b.basis||'ROBOTS_TXT_HTTP_403_OR_401'};
  if(Number.isFinite(b.overdueSevenDays)&&b.overdueSevenDays>=0&&b.overdueSevenDays<=b.sources)out.overdueSevenDays=b.overdueSevenDays;
+ // 28-Tage-Ruhe (ab dem 6. Fehlschlag in Folge, Steuerung 03.12.2026): getrennt ausgewiesen, nie aus der Blockzahl herausgerechnet
+ if(Number.isFinite(b.longRestSources)&&b.longRestSources>=0&&b.longRestSources<=b.sources)out.longRestSources=b.longRestSources;
  const cov=pickCoverage(audit.issuerCoverage);if(cov)out.issuerCoverage=cov;
  return out;
 }

@@ -19,6 +19,7 @@ from company_intelligence.model import timestamp
 from company_intelligence.store import Store, atomic_json
 from company_intelligence.top46_content import identities
 from company_intelligence.transport import blocked_by_operator
+from company_intelligence.pipeline import BLOCKED_LONG_REST_AFTER
 from company_intelligence.universe_scheduler import source_queue, effective_interval_hours
 from company_intelligence.earnings import valid_date
 
@@ -68,6 +69,12 @@ def failure_class(source):
     if any(token in error for token in ('PARSE_','PARSEERROR','JSONDECODEERROR','MALFORMED','NOT_FEED','INVALID_Q4','Q4_SCHEMA')):return 'PARSE_FAILURE'
     if error:return 'TEMPORARY_FAILURE'
     return None
+
+def blocked_in_long_rest(source):
+    """1, wenn die Quelle vom Betreiber blockiert ist und in der 28-Tage-Ruhe steht (ab dem 6. Fehlschlag in Folge; Steuerung 03.12.2026).
+    Diese Quellen bleiben in der Zahl der blockierten Quellen und in der Abdeckungszaehlung als nicht aktuell; sie werden nur getrennt ausgewiesen."""
+    return 1 if blocked_by_operator(source.get('lastError') or '') and (source.get('failureCount') or 0) >= BLOCKED_LONG_REST_AFTER else 0
+
 
 def blocked_overdue_over_seven_days(source,stamp):
     """1, wenn die Quelle vom Betreiber blockiert ist UND seit mehr als 7 Tagen faellig (nextCheck aelter als 7 Tage); sonst 0.
@@ -134,7 +141,7 @@ def audit(state, identity_root, out, now=None, eligibility_path=None, registry_o
         region_backlog=defaultdict(lambda:{'rows':0,'active':0,'due':0,'statuses':Counter()})
         issuer_group_cache={};issuer_cov=defaultdict(lambda:{'allowed':0,'blocked':0,'current':0})
         age_values=[];latencies=[];measured=Counter();validators=Counter()
-        policy_excluded=Counter();blocked_operator=0;blocked_overdue7=0;active=0;approved=0;proven=0;provisional=0;never_successful=0;due=0
+        policy_excluded=Counter();blocked_operator=0;blocked_overdue7=0;blocked_long_rest=0;active=0;approved=0;proven=0;provisional=0;never_successful=0;due=0
         ownership=Counter();pollability=Counter();active_rows=0
         for source in sources:
             cid=source.get('companyId');url=source.get('url','')
@@ -150,6 +157,7 @@ def audit(state, identity_root, out, now=None, eligibility_path=None, registry_o
             if allowed:
                 active+=1;approved+=1;blocked_operator+=blocked_by_operator(source.get('lastError') or '')
                 blocked_overdue7+=blocked_overdue_over_seven_days(source,stamp)
+                blocked_long_rest+=blocked_in_long_rest(source)
                 if source.get('lastSuccess'):
                     is_proven=source.get('pollabilityStatus')!='PROVISIONAL'
                     proven+=is_proven
@@ -234,7 +242,7 @@ def audit(state, identity_root, out, now=None, eligibility_path=None, registry_o
             'sourceUsagePolicy':json.loads((ROOT/'company-intelligence/config/source-onboarding-review.json').read_text()).get('sourceUsagePolicy'),
             'eligibilityEvaluated':not registry_only,'publicEligibleIssuers':len(pub) if not registry_only else None,
             'publicEligibleIssuersWithoutProvenPollableSource':public_without_source if not registry_only else None,
-            'blockedByOperator':{'sources':blocked_operator,'activeApprovedSources':active,'share':round(blocked_operator/active,4) if active else None,'basis':'ROBOTS_TXT_HTTP_403_OR_401','overdueSevenDays':blocked_overdue7},
+            'blockedByOperator':{'sources':blocked_operator,'activeApprovedSources':active,'share':round(blocked_operator/active,4) if active else None,'basis':'ROBOTS_TXT_HTTP_403_OR_401','overdueSevenDays':blocked_overdue7,'longRestSources':blocked_long_rest},
             'issuerCoverage':coverage,
             'activeApprovedSources':active,'provenPollableSources':proven,'provisionalFirstFetchSources':provisional,'dueSources':due,
             'ownershipEvidenceStates':dict(ownership),'pollabilityStates':dict(pollability),
