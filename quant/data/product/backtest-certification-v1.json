@@ -1,7 +1,7 @@
 {
  "schemaVersion": "backtest-certification-1.0.0",
- "generatedAt": "2026-12-02T09:43:33.404Z",
- "asOf": "2026-12-02",
+ "generatedAt": "2026-12-03T00:51:54.392Z",
+ "asOf": "2026-12-03",
  "methodology": "backtest-certification-1.1.0",
  "kinds": [
   {
@@ -334,7 +334,7 @@
        "label": "Unabhängigkeit der Fälle",
        "category": "QUALITY",
        "state": "PASS",
-       "value": "1846 Wochen, 142 Quartale, effektiv ≈ 20905 unabhängige Fälle",
+       "value": "1846 Wochen, 142 Quartale, effektiv ≈ 20902 unabhängige Fälle",
        "required": null,
        "reason": null
       },
@@ -401,8 +401,8 @@
       "uniquePeriods": 1846,
       "independentClusters": 142,
       "clusterUnit": "Quartal",
-      "effectiveN": 20905,
-      "designEffect": 4.16
+      "effectiveN": 20902,
+      "designEffect": 4.17
      },
      "returnType": "TOTAL_RETURN",
      "baseRate": {
@@ -522,7 +522,7 @@
        "label": "Unabhängigkeit der Fälle",
        "category": "QUALITY",
        "state": "PASS",
-       "value": "1847 Wochen, 142 Quartale, effektiv ≈ 25403 unabhängige Fälle",
+       "value": "1847 Wochen, 142 Quartale, effektiv ≈ 25376 unabhängige Fälle",
        "required": null,
        "reason": null
       },
@@ -549,7 +549,7 @@
        "label": "Vorteil gegenüber der Base Rate im Testzeitraum",
        "category": "QUALITY",
        "state": "FAIL",
-       "value": "Δ -0.0028",
+       "value": "Δ -0.0029",
        "required": null,
        "reason": "EDGE_NOT_CONFIRMED_OUT_OF_SAMPLE"
       }
@@ -597,7 +597,7 @@
        "id": "edgeOutOfSample",
        "category": "QUALITY",
        "reason": "EDGE_NOT_CONFIRMED_OUT_OF_SAMPLE",
-       "value": "Δ -0.0028",
+       "value": "Δ -0.0029",
        "required": null
       }
      ],
@@ -610,17 +610,17 @@
       "uniquePeriods": 1847,
       "independentClusters": 142,
       "clusterUnit": "Quartal",
-      "effectiveN": 25403,
-      "designEffect": 3.41
+      "effectiveN": 25376,
+      "designEffect": 3.42
      },
      "returnType": "TOTAL_RETURN",
      "baseRate": {
       "positiveShare": 0.5684,
-      "base": 0.5712,
-      "delta": -0.0028,
+      "base": 0.5713,
+      "delta": -0.0029,
       "ci": [
-       -0.0085,
-       0.0029
+       -0.0086,
+       0.0028
       ]
      }
     },
@@ -731,7 +731,7 @@
        "label": "Unabhängigkeit der Fälle",
        "category": "QUALITY",
        "state": "PASS",
-       "value": "1846 Wochen, 142 Quartale, effektiv ≈ 27999 unabhängige Fälle",
+       "value": "1846 Wochen, 142 Quartale, effektiv ≈ 28010 unabhängige Fälle",
        "required": null,
        "reason": null
       },
@@ -805,7 +805,7 @@
       "uniquePeriods": 1846,
       "independentClusters": 142,
       "clusterUnit": "Quartal",
-      "effectiveN": 27999,
+      "effectiveN": 28010,
       "designEffect": 3.01
      },
      "returnType": "TOTAL_RETURN",
@@ -1142,7 +1142,7 @@
        "label": "Unabhängigkeit der Fälle",
        "category": "QUALITY",
        "state": "PASS",
-       "value": "1840 Wochen, 142 Quartale, effektiv ≈ 11697 unabhängige Fälle",
+       "value": "1840 Wochen, 142 Quartale, effektiv ≈ 11700 unabhängige Fälle",
        "required": null,
        "reason": null
       },
@@ -1230,7 +1230,7 @@
       "uniquePeriods": 1840,
       "independentClusters": 142,
       "clusterUnit": "Quartal",
-      "effectiveN": 11697,
+      "effectiveN": 11700,
       "designEffect": 4.72
      },
      "returnType": "TOTAL_RETURN",
@@ -1240,14 +1240,14 @@
       "delta": 0.0132,
       "ci": [
        0.0048,
-       0.0217
+       0.0216
       ]
      }
     }
    ],
    "source": {
     "asOf": "2026-12-04",
-    "generatedAt": "2026-12-02T09:40:14.872Z",
+    "generatedAt": "2026-12-03T00:49:16.840Z",
     "returnType": "TOTAL_RETURN",
     "studySchemaVersion": "signal-backtest-study-2.0.0",
     "studyEngineVersion": "signal-backtest-2.0.0",
@@ -1333,7 +1333,7 @@
      "label": "Stände unverändert (contentHash)",
      "category": "HARD",
      "state": "PASS",
-     "value": "45 von 45 geprüft",
+     "value": "46 von 46 geprüft",
      "required": null,
      "reason": null
     },
@@ -1351,7 +1351,7 @@
      "label": "veröffentlichte Stichtage",
      "category": "HISTORY",
      "state": "FAIL",
-     "value": 45,
+     "value": 46,
      "required": 120,
      "reason": "SETUP_HISTORY_TOO_SHORT"
     },
@@ -1360,7 +1360,7 @@
      "label": "Spanne der Historie",
      "category": "HISTORY",
      "state": "FAIL",
-     "value": "82 Tage",
+     "value": "83 Tage",
      "required": "180 Tage",
      "reason": "SETUP_HISTORY_SPAN_TOO_SHORT"
     },
@@ -1444,14 +1444,14 @@
      "id": "historyDates",
      "category": "HISTORY",
      "reason": "SETUP_HISTORY_TOO_SHORT",
-     "value": 45,
+     "value": 46,
      "required": 120
     },
     {
      "id": "historySpan",
      "category": "HISTORY",
      "reason": "SETUP_HISTORY_SPAN_TOO_SHORT",
-     "value": "82 Tage",
+     "value": "83 Tage",
      "required": "180 Tage"
     },
     {
@@ -1499,7 +1499,7 @@
    ],
    "eta": {
     "historyDates": {
-     "remaining": 75,
+     "remaining": 74,
      "date": "2027-03-16"
     },
     "firstCompletedM6": "2027-03-26"
@@ -1536,19 +1536,19 @@
     }
    },
    "progress": {
-    "historyDates": 45,
-    "spanDays": 82,
+    "historyDates": 46,
+    "spanDays": 83,
     "transitions": {
-     "SETUP_CONFIRMED": 288,
-     "SETUP_NEW": 3641,
-     "SETUP_WEAKENED": 4184
+     "SETUP_CONFIRMED": 294,
+     "SETUP_NEW": 3719,
+     "SETUP_WEAKENED": 4247
     },
     "completedM6": 0,
-    "contractTradesCompleted": 3007
+    "contractTradesCompleted": 3071
    },
    "replay": {
     "role": "PIT-Nachweis der Engine (rekonstruiert, keine Ergebnisquelle)",
-    "parity": "6960/6960",
+    "parity": "7109/7109",
     "mismatches": 0
    }
   },
@@ -1589,7 +1589,7 @@
      "label": "Monate mit Faktor-Snapshots",
      "category": "HISTORY",
      "state": "FAIL",
-     "value": "4 (45 Stände seit 2026-09-23)",
+     "value": "4 (46 Stände seit 2026-09-23)",
      "required": 24,
      "reason": "FACTOR_HISTORY_TOO_SHORT"
     },
@@ -1643,7 +1643,7 @@
      "id": "factorHistory",
      "category": "HISTORY",
      "reason": "FACTOR_HISTORY_TOO_SHORT",
-     "value": "4 (45 Stände seit 2026-09-23)",
+     "value": "4 (46 Stände seit 2026-09-23)",
      "required": 24
     }
    ],
@@ -1655,7 +1655,7 @@
      "latest": "2026-11-21",
      "maxGapDays": 11,
      "medianGapDays": 7,
-     "staleDays": 11
+     "staleDays": 12
     },
     "NDX": {
      "snapshots": 10,
@@ -1664,7 +1664,7 @@
      "latest": "2026-11-21",
      "maxGapDays": 11,
      "medianGapDays": 7,
-     "staleDays": 11
+     "staleDays": 12
     },
     "DJIA": {
      "snapshots": 10,
@@ -1673,15 +1673,15 @@
      "latest": "2026-11-21",
      "maxGapDays": 11,
      "medianGapDays": 7,
-     "staleDays": 11
+     "staleDays": 12
     }
    },
    "factor": {
     "version": "vu-factor-evidence-2.0.0",
-    "snapshots": 45,
+    "snapshots": 46,
     "months": 4,
     "earliest": "2026-09-23",
-    "latest": "2026-12-01",
+    "latest": "2026-12-02",
     "maxGapDays": 3,
     "medianGapDays": 1,
     "staleDays": 1
@@ -1693,7 +1693,7 @@
     },
     "factor": {
      "remaining": 20,
-     "date": "2028-07-31"
+     "date": "2028-08-01"
     }
    }
   },
@@ -1793,7 +1793,7 @@
    "eta": {
     "factor": {
      "remaining": 20,
-     "date": "2028-07-31"
+     "date": "2028-08-01"
     }
    }
   }
