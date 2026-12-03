@@ -27,6 +27,11 @@
                               <= 30 Tage vor dem Bezug, Reihe beginnt genau
                               dort): die Messung am Bezugstag sah < 2 Bars,
                               die fruehen Kerzen wurden danach nachgeladen
+       SUCCESSOR_BACKFILLED   Nachfolger-Ticker derselben Aktie (Register
+                              quant/config/ticker-successions.json, ADR-009):
+                              die eigene Reihe beginnt genau am Stichtag des
+                              Wechsels (<= 90 Tage vor dem Bezug) und wurde
+                              nach der Aufnahme ins Produkt nachgeladen
        LISTING_CUT / DEBT_EXCLUDED / UNEXPLAINED wie oben
 
    Bezug Technik: der technische Skalierungsbericht (perSymbol fuehrt
@@ -60,6 +65,9 @@ export const BACKFILL_WINDOW_DAYS = 30;
 const tageZwischen = (a, b) => (Date.parse(b) - Date.parse(a)) / 86400000;
 const nextDay = (d) => new Date(Date.parse(d) + 86400000).toISOString().slice(0, 10);
 export const LAST_DATA_DAY_WINDOW_DAYS = 7;
+/* Nachfolger-Ticker kommen erst nach dem Registereintrag ins Produkt, oft Wochen nach dem Stichtag des Wechsels
+   (AETR: Stichtag 26.10., Aufnahme 30.11.2026, Lauf 46843798788). Das Fenster gilt ab dem Stichtag. */
+export const SUCCESSOR_BACKFILL_WINDOW_DAYS = 90;
 /* Letzter Datentag der Technik-Messung, aus der Messung selbst abgeleitet: der spaeteste Tag, an dem jeder damals
    als zu kurz gefuehrte Titel (mit lesbarer Reihe) noch unter der Schwelle lag. Hoechstens LAST_DATA_DAY_WINDOW_DAYS
    vor dem Stichtag, sonst null (dann gilt der Stichtag wie bisher). seriesOf(t) -> sortierte Tage oder null. */
@@ -97,6 +105,9 @@ export function classify(input) {
       const first = input.seriesFirst ? input.seriesFirst(t) : null;
       if (kind === "chart" && start && first === start && tageZwischen(start, baseDate) >= 0 &&
           tageZwischen(start, baseDate) <= BACKFILL_WINDOW_DAYS) return "NEW_LISTING_BACKFILLED";
+      const eff = input.successorStart ? input.successorStart(t) : null;
+      if (kind === "chart" && eff && first === eff && tageZwischen(eff, baseDate) >= 0 &&
+          tageZwischen(eff, baseDate) <= SUCCESSOR_BACKFILL_WINDOW_DAYS) return "SUCCESSOR_BACKFILLED";
       return "UNEXPLAINED";
     }
     return null;
@@ -250,11 +261,15 @@ async function main() {
   const startByTicker = new Map(elig.decisions.map((d) => [d.ticker.toUpperCase(), d.start_date || null]));
   const listingStart = (t) => startByTicker.get(t) || null;
   const seriesFirst = (t) => { const d = series.get(t); return d && d.length ? d[0] : null; };
+  const Succession = require(join(root, "core", "ticker-succession.js"));
+  const nachfolger = new Map(Object.values(Succession.tickerSuccessions(read("quant/config/ticker-successions.json")))
+    .map((e) => [String(e.toTicker || e.to.replace(/^ref_/, "")).toUpperCase(), e.effective]));
+  const successorStart = (t) => nachfolger.get(t) || null;
 
   const techLastDataDay = lastDataDayOfMeasurement([...techShortBefore].filter((t) => series.has(t)), (t) => series.get(t), techBaseDate, TECH_MIN);
   if (techLastDataDay) console.log(`  Letzter Datentag der Technik-Messung (aus der Messung abgeleitet): ${techLastDataDay}`);
   const res = classify({ productNow, productBefore, debt, excludedReason, cut, techShortNow, techShortBefore, techBaseDate, techLastDataDay,
-    chartShortNow, chartShortBefore, chartBaseDate, barsBefore, listingStart, seriesFirst });
+    chartShortNow, chartShortBefore, chartBaseDate, barsBefore, listingStart, seriesFirst, successorStart });
 
   const count = (rows) => rows.reduce((a, r) => ((a[r.cls] = (a[r.cls] || 0) + 1), a), {});
   const techBeforeOk = b.techBeforeOk;

@@ -59,6 +59,20 @@ test("neues Listing, nach dem Bezug nachgeladen (BRTM 04.10.2026): erklaert, eng
   }
 });
 
+test("Nachfolger-Ticker, nach der Aufnahme nachgeladen (AETR, Lauf 46843798788): erklaert, eng begrenzt", () => {
+  const aetr = basis({
+    chartShortBefore: new Set(["E"]), chartBaseDate: "2026-11-30", barsBefore: (t) => ({ C: 290, E: 24 })[t] ?? null,
+    listingStart: (t) => (t === "E" ? "2026-10-26" : null), seriesFirst: (t) => (t === "E" ? "2026-10-26" : null),
+    successorStart: (t) => (t === "E" ? "2026-10-26" : null)
+  });
+  assert.equal(classify(aetr).chart.find((x) => x.ticker === "E").cls, "SUCCESSOR_BACKFILLED");
+  // Gegenproben: kein Registereintrag, Reihe beginnt nicht am Stichtag, Stichtag zu alt, Stichtag nach dem Bezug
+  for (const [eff, first] of [[null, "2026-10-26"], ["2026-10-26", "2026-10-20"], ["2026-08-01", "2026-08-01"], ["2026-12-01", "2026-12-01"]]) {
+    const r = classify(Object.assign({}, aetr, { successorStart: () => eff, seriesFirst: () => first, listingStart: () => first }));
+    assert.equal(r.chart.find((x) => x.ticker === "E").cls, "UNEXPLAINED", eff + " / " + first);
+  }
+});
+
 test("Bilanz: Bezug - Abgaenge + Zugaenge = gemessen", () => {
   const r = classify(basis());
   // Bezug Technik READY: A, B, E, X = 4. Jetzt READY: A, C, E = 3.
