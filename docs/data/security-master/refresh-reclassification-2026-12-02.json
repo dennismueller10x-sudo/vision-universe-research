@@ -1,0 +1,2768 @@
+{
+ "schema": "security-master-approved-reclassifications-1.0.0",
+ "version": "us-security-master-1.3.0",
+ "prevMasterSha256": "92c4c65840c00ab89caa41e92cada2b79660a2d8fa4ea855f530ca242589a6c9",
+ "sourceRun": "security-master-weekly.yml, Lauf 46853480969 (02.12.2026), Gate G7 BLOCKED: 106 Typ- und 105 Eignungswechsel bei gleicher Version us-security-master-1.3.0",
+ "decidedBy": "Steuerung 03.12.2026: Variante Freigabedatei, Schwellen unveraendert; jeder Eintrag einzeln belegt (Nasdaq-Trader-Symbolverzeichnis ETF=Y bzw. SEC-Anteilsklasse einer registrierten Investmentgesellschaft)",
+ "counts": {
+  "instrumentTypeChanges": 106,
+  "eligibilityFlips": 105,
+  "reclassifications": 106,
+  "withEligibility": 105,
+  "unbelegt": 0
+ },
+ "reclassifications": [
+  {
+   "securityId": "ref_AAAC",
+   "ticker": "AAAC",
+   "from": "EQUITY_COMMON",
+   "to": "ETF",
+   "eligibility": {
+    "from": true,
+    "to": false
+   },
+   "evidence": {
+    "source": "NASDAQTRADER_SYMBOL_DIRECTORY",
+    "ref": "nasdaqtraded.txt, File Creation Time 1202202618:02",
+    "name": "Columbia AAA CLO ETF",
+    "line": "Y|AAAC|Columbia AAA CLO ETF|P| |Y|100|N||AAAC|AAAC|N",
+    "provider": {
+     "source": "TIINGO_SUPPORTED_TICKERS",
+     "assetType": {
+      "from": "Stock",
+      "to": "ETF"
+     },
+     "canonicalIds": [
+      "tiingo:NYSE:AAAC:2025-12-11"
+     ]
+    }
+   }
+  },
+  {
+   "securityId": "ref_AAAD",
+   "ticker": "AAAD",
+   "from": "EQUITY_COMMON",
+   "to": "ETF",
+   "eligibility": {
+    "from": true,
+    "to": false
+   },
+   "evidence": {
+    "source": "NASDAQTRADER_SYMBOL_DIRECTORY",
+    "ref": "nasdaqtraded.txt, File Creation Time 1202202618:02",
+    "name": "PGIM AAA CLO Aggregate Duration ETF",
+    "line": "Y|AAAD|PGIM AAA CLO Aggregate Duration ETF|P| |Y|100|N||AAAD|AAAD|N",
+    "provider": {
+     "source": "TIINGO_SUPPORTED_TICKERS",
+     "assetType": {
+      "from": "Stock",
+      "to": "ETF"
+     },
+     "canonicalIds": [
+      "tiingo:NYSE ARCA:AAAD:2026-06-03"
+     ]
+    }
+   }
+  },
+  {
+   "securityId": "ref_ACYN",
+   "ticker": "ACYN",
+   "from": "EQUITY_COMMON",
+   "to": "ETF",
+   "eligibility": {
+    "from": true,
+    "to": false
+   },
+   "evidence": {
+    "source": "NASDAQTRADER_SYMBOL_DIRECTORY",
+    "ref": "nasdaqtraded.txt, File Creation Time 1202202618:02",
+    "name": "FT Vest Laddered Autocallable Barrier & Income ETF",
+    "line": "Y|ACYN|FT Vest Laddered Autocallable Barrier & Income ETF|P| |Y|100|N||ACYN|ACYN|N",
+    "provider": {
+     "source": "TIINGO_SUPPORTED_TICKERS",
+     "assetType": {
+      "from": "Stock",
+      "to": "ETF"
+     },
+     "canonicalIds": [
+      "tiingo:NYSE:ACYN:2026-02-25"
+     ]
+    }
+   }
+  },
+  {
+   "securityId": "ref_ACYS",
+   "ticker": "ACYS",
+   "from": "EQUITY_COMMON",
+   "to": "ETF",
+   "eligibility": {
+    "from": true,
+    "to": false
+   },
+   "evidence": {
+    "source": "NASDAQTRADER_SYMBOL_DIRECTORY",
+    "ref": "nasdaqtraded.txt, File Creation Time 1202202618:02",
+    "name": "FT Vest Laddered Autocallable Barrier & Resilient Income ETF",
+    "line": "Y|ACYS|FT Vest Laddered Autocallable Barrier & Resilient Income ETF|P| |Y|100|N||ACYS|ACYS|N",
+    "provider": {
+     "source": "TIINGO_SUPPORTED_TICKERS",
+     "assetType": {
+      "from": "Stock",
+      "to": "ETF"
+     },
+     "canonicalIds": [
+      "tiingo:NYSE:ACYS:2026-04-23"
+     ]
+    }
+   }
+  },
+  {
+   "securityId": "ref_AGIQ",
+   "ticker": "AGIQ",
+   "from": "EQUITY_COMMON",
+   "to": "ETF",
+   "eligibility": {
+    "from": true,
+    "to": false
+   },
+   "evidence": {
+    "source": "NASDAQTRADER_SYMBOL_DIRECTORY",
+    "ref": "nasdaqtraded.txt, File Creation Time 1202202618:02",
+    "name": "SoFi Agentic AI ETF",
+    "line": "Y|AGIQ|SoFi Agentic AI ETF|P| |Y|100|N||AGIQ|AGIQ|N",
+    "provider": {
+     "source": "TIINGO_SUPPORTED_TICKERS",
+     "assetType": {
+      "from": "Stock",
+      "to": "ETF"
+     },
+     "canonicalIds": [
+      "tiingo:NYSE:AGIQ:2025-09-03"
+     ]
+    }
+   }
+  },
+  {
+   "securityId": "ref_AHD",
+   "ticker": "AHD",
+   "from": "EQUITY_COMMON",
+   "to": "ETF",
+   "eligibility": {
+    "from": true,
+    "to": false
+   },
+   "evidence": {
+    "source": "NASDAQTRADER_SYMBOL_DIRECTORY",
+    "ref": "nasdaqtraded.txt, File Creation Time 1202202618:02",
+    "name": "GraniteShares Autocallable HOOD ETF",
+    "line": "Y|AHD|GraniteShares Autocallable HOOD ETF|Q|G|Y|100|N|N||AHD|N",
+    "provider": {
+     "source": "TIINGO_SUPPORTED_TICKERS",
+     "assetType": {
+      "from": "Stock",
+      "to": "ETF"
+     },
+     "canonicalIds": [
+      "tiingo:NASDAQ:AHD:2026-05-19"
+     ]
+    }
+   }
+  },
+  {
+   "securityId": "ref_AMKL",
+   "ticker": "AMKL",
+   "from": "EQUITY_COMMON",
+   "to": "ETF",
+   "eligibility": {
+    "from": true,
+    "to": false
+   },
+   "evidence": {
+    "source": "NASDAQTRADER_SYMBOL_DIRECTORY",
+    "ref": "nasdaqtraded.txt, File Creation Time 1202202618:02",
+    "name": "Defiance Daily Target 2X Long AMKR ETF",
+    "line": "Y|AMKL|Defiance Daily Target 2X Long AMKR ETF|Z| |Y|100|N||AMKL|AMKL|N",
+    "provider": {
+     "source": "TIINGO_SUPPORTED_TICKERS",
+     "assetType": {
+      "from": "Stock",
+      "to": "ETF"
+     },
+     "canonicalIds": [
+      "tiingo:BATS:AMKL:2026-05-05"
+     ]
+    }
+   }
+  },
+  {
+   "securityId": "ref_APHU",
+   "ticker": "APHU",
+   "from": "EQUITY_COMMON",
+   "to": "ETF",
+   "eligibility": {
+    "from": true,
+    "to": false
+   },
+   "evidence": {
+    "source": "NASDAQTRADER_SYMBOL_DIRECTORY",
+    "ref": "nasdaqtraded.txt, File Creation Time 1202202618:02",
+    "name": "T-REX 2X Long APH Daily Target ETF",
+    "line": "Y|APHU|T-REX 2X Long APH Daily Target ETF|Z| |Y|100|N||APHU|APHU|N",
+    "provider": {
+     "source": "TIINGO_SUPPORTED_TICKERS",
+     "assetType": {
+      "from": "Stock",
+      "to": "ETF"
+     },
+     "canonicalIds": [
+      "tiingo:BATS:APHU:2026-02-18"
+     ]
+    }
+   }
+  },
+  {
+   "securityId": "ref_AQLG",
+   "ticker": "AQLG",
+   "from": "EQUITY_COMMON",
+   "to": "ETF",
+   "eligibility": {
+    "from": true,
+    "to": false
+   },
+   "evidence": {
+    "source": "NASDAQTRADER_SYMBOL_DIRECTORY",
+    "ref": "nasdaqtraded.txt, File Creation Time 1202202618:02",
+    "name": "HCM Large Cap Growth ETF",
+    "line": "Y|AQLG|HCM Large Cap Growth ETF|Q|G|Y|100|N|N||AQLG|N",
+    "provider": {
+     "source": "TIINGO_SUPPORTED_TICKERS",
+     "assetType": {
+      "from": "Stock",
+      "to": "ETF"
+     },
+     "canonicalIds": [
+      "tiingo:NASDAQ:AQLG:2026-06-08"
+     ]
+    }
+   }
+  },
+  {
+   "securityId": "ref_BCEM",
+   "ticker": "BCEM",
+   "from": "EQUITY_COMMON",
+   "to": "ETF",
+   "eligibility": {
+    "from": true,
+    "to": false
+   },
+   "evidence": {
+    "source": "NASDAQTRADER_SYMBOL_DIRECTORY",
+    "ref": "nasdaqtraded.txt, File Creation Time 1202202618:02",
+    "name": "Baron Emerging Markets Select ETF",
+    "line": "Y|BCEM|Baron Emerging Markets Select ETF|N| |Y|100|N||BCEM|BCEM|N",
+    "provider": {
+     "source": "TIINGO_SUPPORTED_TICKERS",
+     "assetType": {
+      "from": "Stock",
+      "to": "ETF"
+     },
+     "canonicalIds": [
+      "tiingo:NYSE:BCEM:2026-04-09"
+     ]
+    }
+   }
+  },
+  {
+   "securityId": "ref_BCGD",
+   "ticker": "BCGD",
+   "from": "EQUITY_COMMON",
+   "to": "ETF",
+   "eligibility": {
+    "from": true,
+    "to": false
+   },
+   "evidence": {
+    "source": "NASDAQTRADER_SYMBOL_DIRECTORY",
+    "ref": "nasdaqtraded.txt, File Creation Time 1202202618:02",
+    "name": "Baron Global Durable Advantage ETF",
+    "line": "Y|BCGD|Baron Global Durable Advantage ETF|N| |Y|100|N||BCGD|BCGD|N",
+    "provider": {
+     "source": "TIINGO_SUPPORTED_TICKERS",
+     "assetType": {
+      "from": "Stock",
+      "to": "ETF"
+     },
+     "canonicalIds": [
+      "tiingo:NYSE:BCGD:2025-12-15"
+     ]
+    }
+   }
+  },
+  {
+   "securityId": "ref_BCOR",
+   "ticker": "BCOR",
+   "from": "EQUITY_COMMON",
+   "to": "ETF",
+   "eligibility": {
+    "from": true,
+    "to": false
+   },
+   "evidence": {
+    "source": "NASDAQTRADER_SYMBOL_DIRECTORY",
+    "ref": "nasdaqtraded.txt, File Creation Time 1202202618:02",
+    "name": "Grayscale Bitcoin Adopters ETF",
+    "line": "Y|BCOR|Grayscale Bitcoin Adopters ETF|P| |Y|100|N||BCOR|BCOR|N",
+    "provider": {
+     "source": "TIINGO_SUPPORTED_TICKERS",
+     "assetType": {
+      "from": "Stock",
+      "to": "ETF"
+     },
+     "canonicalIds": [
+      "tiingo:NYSE:BCOR:2025-04-30"
+     ]
+    }
+   }
+  },
+  {
+   "securityId": "ref_BCSM",
+   "ticker": "BCSM",
+   "from": "EQUITY_COMMON",
+   "to": "ETF",
+   "eligibility": {
+    "from": true,
+    "to": false
+   },
+   "evidence": {
+    "source": "NASDAQTRADER_SYMBOL_DIRECTORY",
+    "ref": "nasdaqtraded.txt, File Creation Time 1202202618:02",
+    "name": "Baron SMID Cap ETF",
+    "line": "Y|BCSM|Baron SMID Cap ETF|N| |Y|100|N||BCSM|BCSM|N",
+    "provider": {
+     "source": "TIINGO_SUPPORTED_TICKERS",
+     "assetType": {
+      "from": "Stock",
+      "to": "ETF"
+     },
+     "canonicalIds": [
+      "tiingo:NYSE:BCSM:2025-12-15"
+     ]
+    }
+   }
+  },
+  {
+   "securityId": "ref_BFEW",
+   "ticker": "BFEW",
+   "from": "EQUITY_COMMON",
+   "to": "ETF",
+   "eligibility": {
+    "from": true,
+    "to": false
+   },
+   "evidence": {
+    "source": "NASDAQTRADER_SYMBOL_DIRECTORY",
+    "ref": "nasdaqtraded.txt, File Creation Time 1202202618:02",
+    "name": "FT Vest Laddered U.S. Equity Equal Weight Buffer ETF",
+    "line": "Y|BFEW|FT Vest Laddered U.S. Equity Equal Weight Buffer ETF|Z| |Y|100|N||BFEW|BFEW|N",
+    "provider": {
+     "source": "TIINGO_SUPPORTED_TICKERS",
+     "assetType": {
+      "from": "Stock",
+      "to": "ETF"
+     },
+     "canonicalIds": [
+      "tiingo:BATS:BFEW:2026-04-08"
+     ]
+    }
+   }
+  },
+  {
+   "securityId": "ref_BFLX",
+   "ticker": "BFLX",
+   "from": "EQUITY_COMMON",
+   "to": "ETF",
+   "eligibility": {
+    "from": true,
+    "to": false
+   },
+   "evidence": {
+    "source": "NASDAQTRADER_SYMBOL_DIRECTORY",
+    "ref": "nasdaqtraded.txt, File Creation Time 1202202618:02",
+    "name": "iShares Flexible Equity Active ETF",
+    "line": "Y|BFLX|iShares Flexible Equity Active ETF|Q|G|Y|100|N|N||BFLX|N",
+    "provider": {
+     "source": "TIINGO_SUPPORTED_TICKERS",
+     "assetType": {
+      "from": "Stock",
+      "to": "ETF"
+     },
+     "canonicalIds": [
+      "tiingo:NASDAQ:BFLX:2026-05-20"
+     ]
+    }
+   }
+  },
+  {
+   "securityId": "ref_BFXU",
+   "ticker": "BFXU",
+   "from": "EQUITY_COMMON",
+   "to": "ETF",
+   "eligibility": {
+    "from": true,
+    "to": false
+   },
+   "evidence": {
+    "source": "NASDAQTRADER_SYMBOL_DIRECTORY",
+    "ref": "nasdaqtraded.txt, File Creation Time 1202202618:02",
+    "name": "FT Vest Laddered U.S. Equity Uncapped Accelerator ETF",
+    "line": "Y|BFXU|FT Vest Laddered U.S. Equity Uncapped Accelerator ETF|Z| |Y|100|N||BFXU|BFXU|N",
+    "provider": {
+     "source": "TIINGO_SUPPORTED_TICKERS",
+     "assetType": {
+      "from": "Stock",
+      "to": "ETF"
+     },
+     "canonicalIds": [
+      "tiingo:BATS:BFXU:2026-04-08"
+     ]
+    }
+   }
+  },
+  {
+   "securityId": "ref_BRCE",
+   "ticker": "BRCE",
+   "from": "EQUITY_COMMON",
+   "to": "ETF",
+   "eligibility": {
+    "from": true,
+    "to": false
+   },
+   "evidence": {
+    "source": "NASDAQTRADER_SYMBOL_DIRECTORY",
+    "ref": "nasdaqtraded.txt, File Creation Time 1202202618:02",
+    "name": "MFS Blended Research Core Equity ETF",
+    "line": "Y|BRCE|MFS Blended Research Core Equity ETF|N| |Y|100|N||BRCE|BRCE|N",
+    "provider": {
+     "source": "TIINGO_SUPPORTED_TICKERS",
+     "assetType": {
+      "from": "Stock",
+      "to": "ETF"
+     },
+     "canonicalIds": [
+      "tiingo:NYSE:BRCE:2025-10-22"
+     ]
+    }
+   }
+  },
+  {
+   "securityId": "ref_BRIB",
+   "ticker": "BRIB",
+   "from": "EQUITY_COMMON",
+   "to": "ETF",
+   "eligibility": {
+    "from": true,
+    "to": false
+   },
+   "evidence": {
+    "source": "NASDAQTRADER_SYMBOL_DIRECTORY",
+    "ref": "nasdaqtraded.txt, File Creation Time 1202202618:02",
+    "name": "FIS Bright Portfolios Core Bond ETF",
+    "line": "Y|BRIB|FIS Bright Portfolios Core Bond ETF|P| |Y|100|N||BRIB|BRIB|N",
+    "provider": {
+     "source": "TIINGO_SUPPORTED_TICKERS",
+     "assetType": {
+      "from": "Stock",
+      "to": "ETF"
+     },
+     "canonicalIds": [
+      "tiingo:NYSE:BRIB:2026-03-19"
+     ]
+    }
+   }
+  },
+  {
+   "securityId": "ref_BRIE",
+   "ticker": "BRIE",
+   "from": "EQUITY_COMMON",
+   "to": "ETF",
+   "eligibility": {
+    "from": true,
+    "to": false
+   },
+   "evidence": {
+    "source": "NASDAQTRADER_SYMBOL_DIRECTORY",
+    "ref": "nasdaqtraded.txt, File Creation Time 1202202618:02",
+    "name": "MFS Blended Research International Equity ETF",
+    "line": "Y|BRIE|MFS Blended Research International Equity ETF|N| |Y|100|N||BRIE|BRIE|N",
+    "provider": {
+     "source": "TIINGO_SUPPORTED_TICKERS",
+     "assetType": {
+      "from": "Stock",
+      "to": "ETF"
+     },
+     "canonicalIds": [
+      "tiingo:NYSE:BRIE:2025-10-22"
+     ]
+    }
+   }
+  },
+  {
+   "securityId": "ref_BTOT",
+   "ticker": "BTOT",
+   "from": "EQUITY_COMMON",
+   "to": "ETF",
+   "eligibility": {
+    "from": true,
+    "to": false
+   },
+   "evidence": {
+    "source": "NASDAQTRADER_SYMBOL_DIRECTORY",
+    "ref": "nasdaqtraded.txt, File Creation Time 1202202618:02",
+    "name": "iShares Total USD Fixed Income Market ETF",
+    "line": "Y|BTOT|iShares Total USD Fixed Income Market ETF|P| |Y|100|N||BTOT|BTOT|N",
+    "provider": {
+     "source": "TIINGO_SUPPORTED_TICKERS",
+     "assetType": {
+      "from": "Stock",
+      "to": "ETF"
+     },
+     "canonicalIds": [
+      "tiingo:NYSE:BTOT:2025-12-11"
+     ]
+    }
+   }
+  },
+  {
+   "securityId": "ref_BUFE",
+   "ticker": "BUFE",
+   "from": "EQUITY_COMMON",
+   "to": "ETF",
+   "eligibility": {
+    "from": true,
+    "to": false
+   },
+   "evidence": {
+    "source": "NASDAQTRADER_SYMBOL_DIRECTORY",
+    "ref": "nasdaqtraded.txt, File Creation Time 1202202618:02",
+    "name": "FT Vest Laddered Emerging Markets Buffer ETF",
+    "line": "Y|BUFE|FT Vest Laddered Emerging Markets Buffer ETF|Z| |Y|100|N||BUFE|BUFE|N",
+    "provider": {
+     "source": "TIINGO_SUPPORTED_TICKERS",
+     "assetType": {
+      "from": "Stock",
+      "to": "ETF"
+     },
+     "canonicalIds": [
+      "tiingo:BATS:BUFE:2026-04-08"
+     ]
+    }
+   }
+  },
+  {
+   "securityId": "ref_CCRP",
+   "ticker": "CCRP",
+   "from": "EQUITY_COMMON",
+   "to": "ETF",
+   "eligibility": {
+    "from": true,
+    "to": false
+   },
+   "evidence": {
+    "source": "NASDAQTRADER_SYMBOL_DIRECTORY",
+    "ref": "nasdaqtraded.txt, File Creation Time 1202202618:02",
+    "name": "Columbia Corporate Bond ETF",
+    "line": "Y|CCRP|Columbia Corporate Bond ETF|P| |Y|100|N||CCRP|CCRP|N",
+    "provider": {
+     "source": "TIINGO_SUPPORTED_TICKERS",
+     "assetType": {
+      "from": "Stock",
+      "to": "ETF"
+     },
+     "canonicalIds": [
+      "tiingo:NYSE:CCRP:2025-12-11"
+     ]
+    }
+   }
+  },
+  {
+   "securityId": "ref_CJUN",
+   "ticker": "CJUN",
+   "from": "EQUITY_COMMON",
+   "to": "ETF",
+   "eligibility": {
+    "from": true,
+    "to": false
+   },
+   "evidence": {
+    "source": "NASDAQTRADER_SYMBOL_DIRECTORY",
+    "ref": "nasdaqtraded.txt, File Creation Time 1202202618:02",
+    "name": "Corgi U.S. Equities 15% Structured Buffer ETF - June Series",
+    "line": "Y|CJUN|Corgi U.S. Equities 15% Structured Buffer ETF - June Series|Z| |Y|100|N||CJUN|CJUN|N",
+    "provider": {
+     "source": "TIINGO_SUPPORTED_TICKERS",
+     "assetType": {
+      "from": "Stock",
+      "to": "ETF"
+     },
+     "canonicalIds": [
+      "tiingo:BATS:CJUN:2026-06-02"
+     ]
+    }
+   }
+  },
+  {
+   "securityId": "ref_CMAY",
+   "ticker": "CMAY",
+   "from": "EQUITY_COMMON",
+   "to": "ETF",
+   "eligibility": {
+    "from": true,
+    "to": false
+   },
+   "evidence": {
+    "source": "NASDAQTRADER_SYMBOL_DIRECTORY",
+    "ref": "nasdaqtraded.txt, File Creation Time 1202202618:02",
+    "name": "Corgi U.S. Equities 15% Structured Buffer ETF - May Series",
+    "line": "Y|CMAY|Corgi U.S. Equities 15% Structured Buffer ETF - May Series|Z| |Y|100|N||CMAY|CMAY|N",
+    "provider": {
+     "source": "TIINGO_SUPPORTED_TICKERS",
+     "assetType": {
+      "from": "Stock",
+      "to": "ETF"
+     },
+     "canonicalIds": [
+      "tiingo:BATS:CMAY:2026-05-01"
+     ]
+    }
+   }
+  },
+  {
+   "securityId": "ref_CRUX",
+   "ticker": "CRUX",
+   "from": "EQUITY_COMMON",
+   "to": "ETF",
+   "eligibility": {
+    "from": true,
+    "to": false
+   },
+   "evidence": {
+    "source": "NASDAQTRADER_SYMBOL_DIRECTORY",
+    "ref": "nasdaqtraded.txt, File Creation Time 1202202618:02",
+    "name": "Columbia Core Bond ETF",
+    "line": "Y|CRUX|Columbia Core Bond ETF|P| |Y|100|N||CRUX|CRUX|N",
+    "provider": {
+     "source": "TIINGO_SUPPORTED_TICKERS",
+     "assetType": {
+      "from": "Stock",
+      "to": "ETF"
+     },
+     "canonicalIds": [
+      "tiingo:NYSE:CRUX:2026-03-16"
+     ]
+    }
+   }
+  },
+  {
+   "securityId": "ref_CRXP",
+   "ticker": "CRXP",
+   "from": "EQUITY_COMMON",
+   "to": "ETF",
+   "eligibility": {
+    "from": true,
+    "to": false
+   },
+   "evidence": {
+    "source": "NASDAQTRADER_SYMBOL_DIRECTORY",
+    "ref": "nasdaqtraded.txt, File Creation Time 1202202618:02",
+    "name": "Columbia Core Plus Bond ETF",
+    "line": "Y|CRXP|Columbia Core Plus Bond ETF|P| |Y|100|N||CRXP|CRXP|N",
+    "provider": {
+     "source": "TIINGO_SUPPORTED_TICKERS",
+     "assetType": {
+      "from": "Stock",
+      "to": "ETF"
+     },
+     "canonicalIds": [
+      "tiingo:NYSE:CRXP:2025-12-11"
+     ]
+    }
+   }
+  },
+  {
+   "securityId": "ref_CSIO",
+   "ticker": "CSIO",
+   "from": "EQUITY_COMMON",
+   "to": "ETF",
+   "eligibility": {
+    "from": true,
+    "to": false
+   },
+   "evidence": {
+    "source": "NASDAQTRADER_SYMBOL_DIRECTORY",
+    "ref": "nasdaqtraded.txt, File Creation Time 1202202618:02",
+    "name": "Cohen & Steers Infrastructure Opportunities Active ETF",
+    "line": "Y|CSIO|Cohen & Steers Infrastructure Opportunities Active ETF|P| |Y|100|N||CSIO|CSIO|N",
+    "provider": {
+     "source": "TIINGO_SUPPORTED_TICKERS",
+     "assetType": {
+      "from": "Stock",
+      "to": "ETF"
+     },
+     "canonicalIds": [
+      "tiingo:NYSE:CSIO:2025-12-10"
+     ]
+    }
+   }
+  },
+  {
+   "securityId": "ref_CSSD",
+   "ticker": "CSSD",
+   "from": "EQUITY_COMMON",
+   "to": "ETF",
+   "eligibility": {
+    "from": true,
+    "to": false
+   },
+   "evidence": {
+    "source": "NASDAQTRADER_SYMBOL_DIRECTORY",
+    "ref": "nasdaqtraded.txt, File Creation Time 1202202618:02",
+    "name": "Cohen & Steers Short Duration Preferred and Income Active ETF",
+    "line": "Y|CSSD|Cohen & Steers Short Duration Preferred and Income Active ETF|P| |Y|100|N||CSSD|CSSD|N",
+    "provider": {
+     "source": "TIINGO_SUPPORTED_TICKERS",
+     "assetType": {
+      "from": "Stock",
+      "to": "ETF"
+     },
+     "canonicalIds": [
+      "tiingo:NYSE:CSSD:2025-12-10"
+     ]
+    }
+   }
+  },
+  {
+   "securityId": "ref_CTJN",
+   "ticker": "CTJN",
+   "from": "EQUITY_COMMON",
+   "to": "ETF",
+   "eligibility": {
+    "from": true,
+    "to": false
+   },
+   "evidence": {
+    "source": "NASDAQTRADER_SYMBOL_DIRECTORY",
+    "ref": "nasdaqtraded.txt, File Creation Time 1202202618:02",
+    "name": "Corgi U.S. Equities 30% Structured Buffer ETF - June Series",
+    "line": "Y|CTJN|Corgi U.S. Equities 30% Structured Buffer ETF - June Series|Z| |Y|100|N||CTJN|CTJN|N",
+    "provider": {
+     "source": "TIINGO_SUPPORTED_TICKERS",
+     "assetType": {
+      "from": "Stock",
+      "to": "ETF"
+     },
+     "canonicalIds": [
+      "tiingo:BATS:CTJN:2026-06-02"
+     ]
+    }
+   }
+  },
+  {
+   "securityId": "ref_CTMA",
+   "ticker": "CTMA",
+   "from": "EQUITY_COMMON",
+   "to": "ETF",
+   "eligibility": {
+    "from": true,
+    "to": false
+   },
+   "evidence": {
+    "source": "NASDAQTRADER_SYMBOL_DIRECTORY",
+    "ref": "nasdaqtraded.txt, File Creation Time 1202202618:02",
+    "name": "Corgi U.S. Equities 30% Structured Buffer ETF - May Series",
+    "line": "Y|CTMA|Corgi U.S. Equities 30% Structured Buffer ETF - May Series|Z| |Y|100|N||CTMA|CTMA|N",
+    "provider": {
+     "source": "TIINGO_SUPPORTED_TICKERS",
+     "assetType": {
+      "from": "Stock",
+      "to": "ETF"
+     },
+     "canonicalIds": [
+      "tiingo:BATS:CTMA:2026-05-06"
+     ]
+    }
+   }
+  },
+  {
+   "securityId": "ref_DDFY",
+   "ticker": "DDFY",
+   "from": "EQUITY_COMMON",
+   "to": "ETF",
+   "eligibility": {
+    "from": true,
+    "to": false
+   },
+   "evidence": {
+    "source": "NASDAQTRADER_SYMBOL_DIRECTORY",
+    "ref": "nasdaqtraded.txt, File Creation Time 1202202618:02",
+    "name": "Innovator Equity Dual Directional 15 Buffer ETF - May",
+    "line": "Y|DDFY|Innovator Equity Dual Directional 15 Buffer ETF - May|Z| |Y|100|N||DDFY|DDFY|N",
+    "provider": {
+     "source": "TIINGO_SUPPORTED_TICKERS",
+     "assetType": {
+      "from": "Stock",
+      "to": "ETF"
+     },
+     "canonicalIds": [
+      "tiingo:BATS:DDFY:2026-05-01"
+     ]
+    }
+   }
+  },
+  {
+   "securityId": "ref_DDFZ",
+   "ticker": "DDFZ",
+   "from": "EQUITY_COMMON",
+   "to": "ETF",
+   "eligibility": {
+    "from": true,
+    "to": false
+   },
+   "evidence": {
+    "source": "NASDAQTRADER_SYMBOL_DIRECTORY",
+    "ref": "nasdaqtraded.txt, File Creation Time 1202202618:02",
+    "name": "Innovator Equity Dual Directional 15 Buffer ETF - June",
+    "line": "Y|DDFZ|Innovator Equity Dual Directional 15 Buffer ETF - June|Z| |Y|100|N||DDFZ|DDFZ|N",
+    "provider": {
+     "source": "TIINGO_SUPPORTED_TICKERS",
+     "assetType": {
+      "from": "Stock",
+      "to": "ETF"
+     },
+     "canonicalIds": [
+      "tiingo:BATS:DDFZ:2026-06-01"
+     ]
+    }
+   }
+  },
+  {
+   "securityId": "ref_DDTY",
+   "ticker": "DDTY",
+   "from": "EQUITY_COMMON",
+   "to": "ETF",
+   "eligibility": {
+    "from": true,
+    "to": false
+   },
+   "evidence": {
+    "source": "NASDAQTRADER_SYMBOL_DIRECTORY",
+    "ref": "nasdaqtraded.txt, File Creation Time 1202202618:02",
+    "name": "Innovator Equity Dual Directional 10 Buffer ETF - May",
+    "line": "Y|DDTY|Innovator Equity Dual Directional 10 Buffer ETF - May|Z| |Y|100|N||DDTY|DDTY|N",
+    "provider": {
+     "source": "TIINGO_SUPPORTED_TICKERS",
+     "assetType": {
+      "from": "Stock",
+      "to": "ETF"
+     },
+     "canonicalIds": [
+      "tiingo:BATS:DDTY:2026-05-01"
+     ]
+    }
+   }
+  },
+  {
+   "securityId": "ref_DDTZ",
+   "ticker": "DDTZ",
+   "from": "EQUITY_COMMON",
+   "to": "ETF",
+   "eligibility": {
+    "from": true,
+    "to": false
+   },
+   "evidence": {
+    "source": "NASDAQTRADER_SYMBOL_DIRECTORY",
+    "ref": "nasdaqtraded.txt, File Creation Time 1202202618:02",
+    "name": "Innovator Equity Dual Directional 10 Buffer ETF - June",
+    "line": "Y|DDTZ|Innovator Equity Dual Directional 10 Buffer ETF - June|Z| |Y|100|N||DDTZ|DDTZ|N",
+    "provider": {
+     "source": "TIINGO_SUPPORTED_TICKERS",
+     "assetType": {
+      "from": "Stock",
+      "to": "ETF"
+     },
+     "canonicalIds": [
+      "tiingo:BATS:DDTZ:2026-06-01"
+     ]
+    }
+   }
+  },
+  {
+   "securityId": "ref_DLMY",
+   "ticker": "DLMY",
+   "from": "EQUITY_COMMON",
+   "to": "ETF",
+   "eligibility": {
+    "from": true,
+    "to": false
+   },
+   "evidence": {
+    "source": "NASDAQTRADER_SYMBOL_DIRECTORY",
+    "ref": "nasdaqtraded.txt, File Creation Time 1202202618:02",
+    "name": "FT Vest U.S. Equity Dual Directional Buffer ETF - May",
+    "line": "Y|DLMY|FT Vest U.S. Equity Dual Directional Buffer ETF - May|Z| |Y|100|N||DLMY|DLMY|N",
+    "provider": {
+     "source": "TIINGO_SUPPORTED_TICKERS",
+     "assetType": {
+      "from": "Stock",
+      "to": "ETF"
+     },
+     "canonicalIds": [
+      "tiingo:BATS:DLMY:2026-05-18"
+     ]
+    }
+   }
+  },
+  {
+   "securityId": "ref_DLUX",
+   "ticker": "DLUX",
+   "from": "EQUITY_COMMON",
+   "to": "ETF",
+   "eligibility": {
+    "from": true,
+    "to": false
+   },
+   "evidence": {
+    "source": "NASDAQTRADER_SYMBOL_DIRECTORY",
+    "ref": "nasdaqtraded.txt, File Creation Time 1202202618:02",
+    "name": "DoubleLine Ultrashort Income ETF",
+    "line": "Y|DLUX|DoubleLine Ultrashort Income ETF|P| |Y|100|N||DLUX|DLUX|N",
+    "provider": {
+     "source": "TIINGO_SUPPORTED_TICKERS",
+     "assetType": {
+      "from": "Stock",
+      "to": "ETF"
+     },
+     "canonicalIds": [
+      "tiingo:NYSE:DLUX:2026-04-01"
+     ]
+    }
+   }
+  },
+  {
+   "securityId": "ref_DPRE",
+   "ticker": "DPRE",
+   "from": "EQUITY_COMMON",
+   "to": "ETF",
+   "eligibility": {
+    "from": true,
+    "to": false
+   },
+   "evidence": {
+    "source": "NASDAQTRADER_SYMBOL_DIRECTORY",
+    "ref": "nasdaqtraded.txt, File Creation Time 1202202618:02",
+    "name": "Virtus Duff & Phelps Real Estate Income ETF",
+    "line": "Y|DPRE|Virtus Duff & Phelps Real Estate Income ETF|P| |Y|100|N||DPRE|DPRE|N",
+    "provider": {
+     "source": "TIINGO_SUPPORTED_TICKERS",
+     "assetType": {
+      "from": "Stock",
+      "to": "ETF"
+     },
+     "canonicalIds": [
+      "tiingo:NYSE:DPRE:2026-04-15"
+     ]
+    }
+   }
+  },
+  {
+   "securityId": "ref_DUSG",
+   "ticker": "DUSG",
+   "from": "EQUITY_COMMON",
+   "to": "ETF",
+   "eligibility": {
+    "from": true,
+    "to": false
+   },
+   "evidence": {
+    "source": "NASDAQTRADER_SYMBOL_DIRECTORY",
+    "ref": "nasdaqtraded.txt, File Creation Time 1202202618:02",
+    "name": "U.S. Small Cap Growth Portfolio: ETF Class Shares",
+    "line": "Y|DUSG|U.S. Small Cap Growth Portfolio: ETF Class Shares|Q|G|Y|100|N|N||DUSG|N",
+    "provider": {
+     "source": "TIINGO_SUPPORTED_TICKERS",
+     "assetType": {
+      "from": "Stock",
+      "to": "ETF"
+     },
+     "canonicalIds": [
+      "tiingo:NASDAQ:DUSG:2026-05-06"
+     ]
+    }
+   }
+  },
+  {
+   "securityId": "ref_ECHX",
+   "ticker": "ECHX",
+   "from": "EQUITY_COMMON",
+   "to": "ETF",
+   "eligibility": {
+    "from": true,
+    "to": false
+   },
+   "evidence": {
+    "source": "NASDAQTRADER_SYMBOL_DIRECTORY",
+    "ref": "nasdaqtraded.txt, File Creation Time 1202202618:02",
+    "name": "Leverage Shares 2X Long ECHO Daily ETF",
+    "line": "Y|ECHX|Leverage Shares 2X Long ECHO Daily ETF|Q|G|Y|100|N|N||ECHX|N",
+    "provider": {
+     "source": "TIINGO_SUPPORTED_TICKERS",
+     "assetType": {
+      "from": "Stock",
+      "to": "ETF"
+     },
+     "canonicalIds": [
+      "tiingo:NASDAQ:ECHX:2026-06-30"
+     ]
+    }
+   }
+  },
+  {
+   "securityId": "ref_EMJN",
+   "ticker": "EMJN",
+   "from": "EQUITY_COMMON",
+   "to": "ETF",
+   "eligibility": {
+    "from": true,
+    "to": false
+   },
+   "evidence": {
+    "source": "NASDAQTRADER_SYMBOL_DIRECTORY",
+    "ref": "nasdaqtraded.txt, File Creation Time 1202202618:02",
+    "name": "Corgi Emerging Markets Equities 15% Structured Buffer ETF - June Series",
+    "line": "Y|EMJN|Corgi Emerging Markets Equities 15% Structured Buffer ETF - June Series|Z| |Y|100|N||EMJN|EMJN|N",
+    "provider": {
+     "source": "TIINGO_SUPPORTED_TICKERS",
+     "assetType": {
+      "from": "Stock",
+      "to": "ETF"
+     },
+     "canonicalIds": [
+      "tiingo:BATS:EMJN:2026-06-02"
+     ]
+    }
+   }
+  },
+  {
+   "securityId": "ref_EMMY",
+   "ticker": "EMMY",
+   "from": "EQUITY_COMMON",
+   "to": "ETF",
+   "eligibility": {
+    "from": true,
+    "to": false
+   },
+   "evidence": {
+    "source": "NASDAQTRADER_SYMBOL_DIRECTORY",
+    "ref": "nasdaqtraded.txt, File Creation Time 1202202618:02",
+    "name": "Corgi Emerging Markets Equities 15% Structured Buffer ETF - May Series",
+    "line": "Y|EMMY|Corgi Emerging Markets Equities 15% Structured Buffer ETF - May Series|Z| |Y|100|N||EMMY|EMMY|N",
+    "provider": {
+     "source": "TIINGO_SUPPORTED_TICKERS",
+     "assetType": {
+      "from": "Stock",
+      "to": "ETF"
+     },
+     "canonicalIds": [
+      "tiingo:BATS:EMMY:2026-05-06"
+     ]
+    }
+   }
+  },
+  {
+   "securityId": "ref_ETCO",
+   "ticker": "ETCO",
+   "from": "EQUITY_COMMON",
+   "to": "ETF",
+   "eligibility": {
+    "from": true,
+    "to": false
+   },
+   "evidence": {
+    "source": "NASDAQTRADER_SYMBOL_DIRECTORY",
+    "ref": "nasdaqtraded.txt, File Creation Time 1202202618:02",
+    "name": "Grayscale Ethereum High Income ETF",
+    "line": "Y|ETCO|Grayscale Ethereum High Income ETF|P| |Y|100|N||ETCO|ETCO|N",
+    "provider": {
+     "source": "TIINGO_SUPPORTED_TICKERS",
+     "assetType": {
+      "from": "Stock",
+      "to": "ETF"
+     },
+     "canonicalIds": [
+      "tiingo:NYSE:ETCO:2025-09-04"
+     ]
+    }
+   }
+  },
+  {
+   "securityId": "ref_FBDC",
+   "ticker": "FBDC",
+   "from": "EQUITY_COMMON",
+   "to": "ETF",
+   "eligibility": {
+    "from": true,
+    "to": false
+   },
+   "evidence": {
+    "source": "NASDAQTRADER_SYMBOL_DIRECTORY",
+    "ref": "nasdaqtraded.txt, File Creation Time 1202202618:02",
+    "name": "FT Confluence BDC & Specialty Finance Income ETF",
+    "line": "Y|FBDC|FT Confluence BDC & Specialty Finance Income ETF|P| |Y|100|N||FBDC|FBDC|N",
+    "provider": {
+     "source": "TIINGO_SUPPORTED_TICKERS",
+     "assetType": {
+      "from": "Stock",
+      "to": "ETF"
+     },
+     "canonicalIds": [
+      "tiingo:NYSE:FBDC:2025-06-30"
+     ]
+    }
+   }
+  },
+  {
+   "securityId": "ref_FSML",
+   "ticker": "FSML",
+   "from": "EQUITY_COMMON",
+   "to": "ETF",
+   "eligibility": {
+    "from": true,
+    "to": false
+   },
+   "evidence": {
+    "source": "NASDAQTRADER_SYMBOL_DIRECTORY",
+    "ref": "nasdaqtraded.txt, File Creation Time 1202202618:02",
+    "name": "Franklin Small Cap Enhanced ETF",
+    "line": "Y|FSML|Franklin Small Cap Enhanced ETF|P| |Y|100|N||FSML|FSML|N",
+    "provider": {
+     "source": "TIINGO_SUPPORTED_TICKERS",
+     "assetType": {
+      "from": "Stock",
+      "to": "ETF"
+     },
+     "canonicalIds": [
+      "tiingo:NYSE:FSML:2025-12-11"
+     ]
+    }
+   }
+  },
+  {
+   "securityId": "ref_FTHB",
+   "ticker": "FTHB",
+   "from": "EQUITY_COMMON",
+   "to": "ETF",
+   "eligibility": {
+    "from": true,
+    "to": false
+   },
+   "evidence": {
+    "source": "NASDAQTRADER_SYMBOL_DIRECTORY",
+    "ref": "nasdaqtraded.txt, File Creation Time 1202202618:02",
+    "name": "FIS Faith Income ETF",
+    "line": "Y|FTHB|FIS Faith Income ETF|P| |Y|100|N||FTHB|FTHB|N",
+    "provider": {
+     "source": "TIINGO_SUPPORTED_TICKERS",
+     "assetType": {
+      "from": "Stock",
+      "to": "ETF"
+     },
+     "canonicalIds": [
+      "tiingo:NYSE:FTHB:2026-03-19"
+     ]
+    }
+   }
+  },
+  {
+   "securityId": "ref_GIEQ",
+   "ticker": "GIEQ",
+   "from": "EQUITY_COMMON",
+   "to": "ETF",
+   "eligibility": {
+    "from": true,
+    "to": false
+   },
+   "evidence": {
+    "source": "NASDAQTRADER_SYMBOL_DIRECTORY",
+    "ref": "nasdaqtraded.txt, File Creation Time 1202202618:02",
+    "name": "Goldman Sachs Data Enhanced International Equity ETF",
+    "line": "Y|GIEQ|Goldman Sachs Data Enhanced International Equity ETF|Q|G|Y|100|N|N||GIEQ|N",
+    "provider": {
+     "source": "TIINGO_SUPPORTED_TICKERS",
+     "assetType": {
+      "from": "Stock",
+      "to": "ETF"
+     },
+     "canonicalIds": [
+      "tiingo:NASDAQ:GIEQ:2026-05-21"
+     ]
+    }
+   }
+  },
+  {
+   "securityId": "ref_GOLI",
+   "ticker": "GOLI",
+   "from": "EQUITY_COMMON",
+   "to": "ETF",
+   "eligibility": {
+    "from": true,
+    "to": false
+   },
+   "evidence": {
+    "source": "NASDAQTRADER_SYMBOL_DIRECTORY",
+    "ref": "nasdaqtraded.txt, File Creation Time 1202202618:02",
+    "name": "Defiance Gold Enhanced Options Income ETF",
+    "line": "Y|GOLI|Defiance Gold Enhanced Options Income ETF|Q|G|Y|100|N|N||GOLI|N",
+    "provider": {
+     "source": "TIINGO_SUPPORTED_TICKERS",
+     "assetType": {
+      "from": "Stock",
+      "to": "ETF"
+     },
+     "canonicalIds": [
+      "tiingo:NASDAQ:GOLI:2026-06-30"
+     ]
+    }
+   }
+  },
+  {
+   "securityId": "ref_GOVM",
+   "ticker": "GOVM",
+   "from": "EQUITY_COMMON",
+   "to": "ETF",
+   "eligibility": {
+    "from": true,
+    "to": false
+   },
+   "evidence": {
+    "source": "NASDAQTRADER_SYMBOL_DIRECTORY",
+    "ref": "nasdaqtraded.txt, File Creation Time 1202202618:02",
+    "name": "iShares 1-10 Year Treasury Bond ETF",
+    "line": "Y|GOVM|iShares 1-10 Year Treasury Bond ETF|Z| |Y|100|N||GOVM|GOVM|N",
+    "provider": {
+     "source": "TIINGO_SUPPORTED_TICKERS",
+     "assetType": {
+      "from": "Stock",
+      "to": "ETF"
+     },
+     "canonicalIds": [
+      "tiingo:BATS:GOVM:2026-05-13"
+     ]
+    }
+   }
+  },
+  {
+   "securityId": "ref_GQGU",
+   "ticker": "GQGU",
+   "from": "EQUITY_COMMON",
+   "to": "ETF",
+   "eligibility": {
+    "from": true,
+    "to": false
+   },
+   "evidence": {
+    "source": "NASDAQTRADER_SYMBOL_DIRECTORY",
+    "ref": "nasdaqtraded.txt, File Creation Time 1202202618:02",
+    "name": "GQG US Equity ETF",
+    "line": "Y|GQGU|GQG US Equity ETF|P| |Y|100|N||GQGU|GQGU|N",
+    "provider": {
+     "source": "TIINGO_SUPPORTED_TICKERS",
+     "assetType": {
+      "from": "Stock",
+      "to": "ETF"
+     },
+     "canonicalIds": [
+      "tiingo:NYSE:GQGU:2025-07-14"
+     ]
+    }
+   }
+  },
+  {
+   "securityId": "ref_HJUN",
+   "ticker": "HJUN",
+   "from": "EQUITY_COMMON",
+   "to": "ETF",
+   "eligibility": {
+    "from": true,
+    "to": false
+   },
+   "evidence": {
+    "source": "NASDAQTRADER_SYMBOL_DIRECTORY",
+    "ref": "nasdaqtraded.txt, File Creation Time 1202202618:02",
+    "name": "Corgi U.S. Equities 100% Structured Buffer ETF - June Series",
+    "line": "Y|HJUN|Corgi U.S. Equities 100% Structured Buffer ETF - June Series|Z| |Y|100|N||HJUN|HJUN|N",
+    "provider": {
+     "source": "TIINGO_SUPPORTED_TICKERS",
+     "assetType": {
+      "from": "Stock",
+      "to": "ETF"
+     },
+     "canonicalIds": [
+      "tiingo:BATS:HJUN:2026-06-02"
+     ]
+    }
+   }
+  },
+  {
+   "securityId": "ref_HMAY",
+   "ticker": "HMAY",
+   "from": "EQUITY_COMMON",
+   "to": "ETF",
+   "eligibility": {
+    "from": true,
+    "to": false
+   },
+   "evidence": {
+    "source": "NASDAQTRADER_SYMBOL_DIRECTORY",
+    "ref": "nasdaqtraded.txt, File Creation Time 1202202618:02",
+    "name": "Corgi U.S. Equities 100% Structured Buffer ETF - May Series",
+    "line": "Y|HMAY|Corgi U.S. Equities 100% Structured Buffer ETF - May Series|Z| |Y|100|N||HMAY|HMAY|N",
+    "provider": {
+     "source": "TIINGO_SUPPORTED_TICKERS",
+     "assetType": {
+      "from": "Stock",
+      "to": "ETF"
+     },
+     "canonicalIds": [
+      "tiingo:BATS:HMAY:2026-05-06"
+     ]
+    }
+   }
+  },
+  {
+   "securityId": "ref_HOLA",
+   "ticker": "HOLA",
+   "from": "EQUITY_COMMON",
+   "to": "ETF",
+   "eligibility": {
+    "from": true,
+    "to": false
+   },
+   "evidence": {
+    "source": "NASDAQTRADER_SYMBOL_DIRECTORY",
+    "ref": "nasdaqtraded.txt, File Creation Time 1202202618:02",
+    "name": "JPMorgan International Hedged Equity Laddered Overlay ETF",
+    "line": "Y|HOLA|JPMorgan International Hedged Equity Laddered Overlay ETF|P| |Y|100|N||HOLA|HOLA|N",
+    "provider": {
+     "source": "TIINGO_SUPPORTED_TICKERS",
+     "assetType": {
+      "from": "Stock",
+      "to": "ETF"
+     },
+     "canonicalIds": [
+      "tiingo:NYSE:HOLA:2025-07-14"
+     ]
+    }
+   }
+  },
+  {
+   "securityId": "ref_IBHM",
+   "ticker": "IBHM",
+   "from": "EQUITY_COMMON",
+   "to": "ETF",
+   "eligibility": {
+    "from": true,
+    "to": false
+   },
+   "evidence": {
+    "source": "NASDAQTRADER_SYMBOL_DIRECTORY",
+    "ref": "nasdaqtraded.txt, File Creation Time 1202202618:02",
+    "name": "iShares iBonds 2033 Term High Yield and Income ETF",
+    "line": "Y|IBHM|iShares iBonds 2033 Term High Yield and Income ETF|Z| |Y|100|N||IBHM|IBHM|N",
+    "provider": {
+     "source": "TIINGO_SUPPORTED_TICKERS",
+     "assetType": {
+      "from": "Stock",
+      "to": "ETF"
+     },
+     "canonicalIds": [
+      "tiingo:BATS:IBHM:2026-03-26"
+     ]
+    }
+   }
+  },
+  {
+   "securityId": "ref_IBMW",
+   "ticker": "IBMW",
+   "from": "EQUITY_COMMON",
+   "to": "ETF",
+   "eligibility": {
+    "from": true,
+    "to": false
+   },
+   "evidence": {
+    "source": "NASDAQTRADER_SYMBOL_DIRECTORY",
+    "ref": "nasdaqtraded.txt, File Creation Time 1202202618:02",
+    "name": "iShares iBonds Dec 2034 Term Muni Bond ETF",
+    "line": "Y|IBMW|iShares iBonds Dec 2034 Term Muni Bond ETF|Z| |Y|100|N||IBMW|IBMW|N",
+    "provider": {
+     "source": "TIINGO_SUPPORTED_TICKERS",
+     "assetType": {
+      "from": "Stock",
+      "to": "ETF"
+     },
+     "canonicalIds": [
+      "tiingo:BATS:IBMW:2026-04-08"
+     ]
+    }
+   }
+  },
+  {
+   "securityId": "ref_IBMX",
+   "ticker": "IBMX",
+   "from": "EQUITY_COMMON",
+   "to": "ETF",
+   "eligibility": {
+    "from": true,
+    "to": false
+   },
+   "evidence": {
+    "source": "NASDAQTRADER_SYMBOL_DIRECTORY",
+    "ref": "nasdaqtraded.txt, File Creation Time 1202202618:02",
+    "name": "iShares iBonds Dec 2035 Term Muni Bond ETF",
+    "line": "Y|IBMX|iShares iBonds Dec 2035 Term Muni Bond ETF|Z| |Y|100|N||IBMX|IBMX|N",
+    "provider": {
+     "source": "TIINGO_SUPPORTED_TICKERS",
+     "assetType": {
+      "from": "Stock",
+      "to": "ETF"
+     },
+     "canonicalIds": [
+      "tiingo:BATS:IBMX:2026-04-15"
+     ]
+    }
+   }
+  },
+  {
+   "securityId": "ref_IDJN",
+   "ticker": "IDJN",
+   "from": "EQUITY_COMMON",
+   "to": "ETF",
+   "eligibility": {
+    "from": true,
+    "to": false
+   },
+   "evidence": {
+    "source": "NASDAQTRADER_SYMBOL_DIRECTORY",
+    "ref": "nasdaqtraded.txt, File Creation Time 1202202618:02",
+    "name": "Corgi International Developed Equities 15% Structured Buffer ETF - June Series",
+    "line": "Y|IDJN|Corgi International Developed Equities 15% Structured Buffer ETF - June Series|Z| |Y|100|N||IDJN|IDJN|N",
+    "provider": {
+     "source": "TIINGO_SUPPORTED_TICKERS",
+     "assetType": {
+      "from": "Stock",
+      "to": "ETF"
+     },
+     "canonicalIds": [
+      "tiingo:BATS:IDJN:2026-06-02"
+     ]
+    }
+   }
+  },
+  {
+   "securityId": "ref_IDMY",
+   "ticker": "IDMY",
+   "from": "EQUITY_COMMON",
+   "to": "ETF",
+   "eligibility": {
+    "from": true,
+    "to": false
+   },
+   "evidence": {
+    "source": "NASDAQTRADER_SYMBOL_DIRECTORY",
+    "ref": "nasdaqtraded.txt, File Creation Time 1202202618:02",
+    "name": "Corgi International Developed Equities 15% Structured Buffer ETF - May Series",
+    "line": "Y|IDMY|Corgi International Developed Equities 15% Structured Buffer ETF - May Series|Z| |Y|100|N||IDMY|IDMY|N",
+    "provider": {
+     "source": "TIINGO_SUPPORTED_TICKERS",
+     "assetType": {
+      "from": "Stock",
+      "to": "ETF"
+     },
+     "canonicalIds": [
+      "tiingo:BATS:IDMY:2026-05-06"
+     ]
+    }
+   }
+  },
+  {
+   "securityId": "ref_JIDE",
+   "ticker": "JIDE",
+   "from": "EQUITY_COMMON",
+   "to": "ETF",
+   "eligibility": {
+    "from": true,
+    "to": false
+   },
+   "evidence": {
+    "source": "NASDAQTRADER_SYMBOL_DIRECTORY",
+    "ref": "nasdaqtraded.txt, File Creation Time 1202202618:02",
+    "name": "JPMorgan International Dynamic ETF",
+    "line": "Y|JIDE|JPMorgan International Dynamic ETF|P| |Y|100|N||JIDE|JIDE|N",
+    "provider": {
+     "source": "TIINGO_SUPPORTED_TICKERS",
+     "assetType": {
+      "from": "Stock",
+      "to": "ETF"
+     },
+     "canonicalIds": [
+      "tiingo:NYSE:JIDE:2026-01-28"
+     ]
+    }
+   }
+  },
+  {
+   "securityId": "ref_JMMF",
+   "ticker": "JMMF",
+   "from": "EQUITY_COMMON",
+   "to": "ETF",
+   "eligibility": {
+    "from": true,
+    "to": false
+   },
+   "evidence": {
+    "source": "NASDAQTRADER_SYMBOL_DIRECTORY",
+    "ref": "nasdaqtraded.txt, File Creation Time 1202202618:02",
+    "name": "JPMorgan 100% U.S. Treasury Securities Money Market ETF",
+    "line": "Y|JMMF|JPMorgan 100% U.S. Treasury Securities Money Market ETF|P| |Y|100|N||JMMF|JMMF|N",
+    "provider": {
+     "source": "TIINGO_SUPPORTED_TICKERS",
+     "assetType": {
+      "from": "Stock",
+      "to": "ETF"
+     },
+     "canonicalIds": [
+      "tiingo:NYSE:JMMF:2025-12-11"
+     ]
+    }
+   }
+  },
+  {
+   "securityId": "ref_JMTG",
+   "ticker": "JMTG",
+   "from": "EQUITY_COMMON",
+   "to": "ETF",
+   "eligibility": {
+    "from": true,
+    "to": false
+   },
+   "evidence": {
+    "source": "NASDAQTRADER_SYMBOL_DIRECTORY",
+    "ref": "nasdaqtraded.txt, File Creation Time 1202202618:02",
+    "name": "JPMorgan Mortgage-Backed Securities ETF",
+    "line": "Y|JMTG|JPMorgan Mortgage-Backed Securities ETF|P| |Y|100|N||JMTG|JMTG|N",
+    "provider": {
+     "source": "TIINGO_SUPPORTED_TICKERS",
+     "assetType": {
+      "from": "Stock",
+      "to": "ETF"
+     },
+     "canonicalIds": [
+      "tiingo:NYSE:JMTG:2025-06-30"
+     ]
+    }
+   }
+  },
+  {
+   "securityId": "ref_JUNC",
+   "ticker": "JUNC",
+   "from": "EQUITY_COMMON",
+   "to": "ETF",
+   "eligibility": {
+    "from": true,
+    "to": false
+   },
+   "evidence": {
+    "source": "NASDAQTRADER_SYMBOL_DIRECTORY",
+    "ref": "nasdaqtraded.txt, File Creation Time 1202202618:02",
+    "name": "Corgi U.S. Equities 10% Structured Buffer ETF - June Series",
+    "line": "Y|JUNC|Corgi U.S. Equities 10% Structured Buffer ETF - June Series|Z| |Y|100|N||JUNC|JUNC|N",
+    "provider": {
+     "source": "TIINGO_SUPPORTED_TICKERS",
+     "assetType": {
+      "from": "Stock",
+      "to": "ETF"
+     },
+     "canonicalIds": [
+      "tiingo:BATS:JUNC:2026-06-02"
+     ]
+    }
+   }
+  },
+  {
+   "securityId": "ref_KEEX",
+   "ticker": "KEEX",
+   "from": "EQUITY_COMMON",
+   "to": "ETF",
+   "eligibility": {
+    "from": true,
+    "to": false
+   },
+   "evidence": {
+    "source": "SEC_COMPANY_TICKERS_MF",
+    "ref": "company_tickers_mf.json: CIK 1924868, Serie S000099441, Klasse C000269217 (Anteilsklasse einer registrierten Investmentgesellschaft)",
+    "name": "Tidal Trust II",
+    "provider": {
+     "source": "TIINGO_SUPPORTED_TICKERS",
+     "assetType": {
+      "from": "Stock",
+      "to": "ETF"
+     },
+     "canonicalIds": [
+      "tiingo:BATS:KEEX:2026-04-27"
+     ]
+    }
+   }
+  },
+  {
+   "securityId": "ref_KPHO",
+   "ticker": "KPHO",
+   "from": "EQUITY_COMMON",
+   "to": "ETF",
+   "eligibility": {
+    "from": true,
+    "to": false
+   },
+   "evidence": {
+    "source": "NASDAQTRADER_SYMBOL_DIRECTORY",
+    "ref": "nasdaqtraded.txt, File Creation Time 1202202618:02",
+    "name": "KraneShares Dragon Capital Growth of Vietnam Index ETF",
+    "line": "Y|KPHO|KraneShares Dragon Capital Growth of Vietnam Index ETF|P| |Y|100|N||KPHO|KPHO|N",
+    "provider": {
+     "source": "TIINGO_SUPPORTED_TICKERS",
+     "assetType": {
+      "from": "Stock",
+      "to": "ETF"
+     },
+     "canonicalIds": [
+      "tiingo:NYSE:KPHO:2025-12-04"
+     ]
+    }
+   }
+  },
+  {
+   "securityId": "ref_LEUX",
+   "ticker": "LEUX",
+   "from": "EQUITY_COMMON",
+   "to": "ETF",
+   "eligibility": {
+    "from": true,
+    "to": false
+   },
+   "evidence": {
+    "source": "NASDAQTRADER_SYMBOL_DIRECTORY",
+    "ref": "nasdaqtraded.txt, File Creation Time 1202202618:02",
+    "name": "Tradr 2X Long LEU Daily ETF",
+    "line": "Y|LEUX|Tradr 2X Long LEU Daily ETF|Z| |Y|100|N||LEUX|LEUX|N",
+    "provider": {
+     "source": "TIINGO_SUPPORTED_TICKERS",
+     "assetType": {
+      "from": "Stock",
+      "to": "ETF"
+     },
+     "canonicalIds": [
+      "tiingo:BATS:LEUX:2026-02-19"
+     ]
+    }
+   }
+  },
+  {
+   "securityId": "ref_MAYC",
+   "ticker": "MAYC",
+   "from": "EQUITY_COMMON",
+   "to": "ETF",
+   "eligibility": {
+    "from": true,
+    "to": false
+   },
+   "evidence": {
+    "source": "NASDAQTRADER_SYMBOL_DIRECTORY",
+    "ref": "nasdaqtraded.txt, File Creation Time 1202202618:02",
+    "name": "Corgi U.S. Equities 10% Structured Buffer ETF - May Series",
+    "line": "Y|MAYC|Corgi U.S. Equities 10% Structured Buffer ETF - May Series|Z| |Y|100|N||MAYC|MAYC|N",
+    "provider": {
+     "source": "TIINGO_SUPPORTED_TICKERS",
+     "assetType": {
+      "from": "Stock",
+      "to": "ETF"
+     },
+     "canonicalIds": [
+      "tiingo:BATS:MAYC:2026-05-01"
+     ]
+    }
+   }
+  },
+  {
+   "securityId": "ref_MMID",
+   "ticker": "MMID",
+   "from": "EQUITY_COMMON",
+   "to": "ETF",
+   "eligibility": {
+    "from": true,
+    "to": false
+   },
+   "evidence": {
+    "source": "NASDAQTRADER_SYMBOL_DIRECTORY",
+    "ref": "nasdaqtraded.txt, File Creation Time 1202202618:02",
+    "name": "MFS Active Mid Cap ETF",
+    "line": "Y|MMID|MFS Active Mid Cap ETF|N| |Y|100|N||MMID|MMID|N",
+    "provider": {
+     "source": "TIINGO_SUPPORTED_TICKERS",
+     "assetType": {
+      "from": "Stock",
+      "to": "ETF"
+     },
+     "canonicalIds": [
+      "tiingo:NYSE:MMID:2025-09-24"
+     ]
+    }
+   }
+  },
+  {
+   "securityId": "ref_MMK",
+   "ticker": "MMK",
+   "from": "EQUITY_COMMON",
+   "to": "ETF",
+   "eligibility": {
+    "from": true,
+    "to": false
+   },
+   "evidence": {
+    "source": "NASDAQTRADER_SYMBOL_DIRECTORY",
+    "ref": "nasdaqtraded.txt, File Creation Time 1202202618:02",
+    "name": "State Street Prime Money Market ETF",
+    "line": "Y|MMK|State Street Prime Money Market ETF|N| |Y|100|N||MMK|MMK|N",
+    "provider": {
+     "source": "TIINGO_SUPPORTED_TICKERS",
+     "assetType": {
+      "from": "Stock",
+      "to": "ETF"
+     },
+     "canonicalIds": [
+      "tiingo:NYSE:MMK:2026-02-12"
+     ]
+    }
+   }
+  },
+  {
+   "securityId": "ref_NGIF",
+   "ticker": "NGIF",
+   "from": "EQUITY_COMMON",
+   "to": "ETF",
+   "eligibility": {
+    "from": true,
+    "to": false
+   },
+   "evidence": {
+    "source": "NASDAQTRADER_SYMBOL_DIRECTORY",
+    "ref": "nasdaqtraded.txt, File Creation Time 1202202618:02",
+    "name": "Nuveen Global Infrastructure Fund: ETF Class Shares",
+    "line": "Y|NGIF|Nuveen Global Infrastructure Fund: ETF Class Shares|P| |Y|100|N||NGIF|NGIF|N",
+    "provider": {
+     "source": "TIINGO_SUPPORTED_TICKERS",
+     "assetType": {
+      "from": "Stock",
+      "to": "ETF"
+     },
+     "canonicalIds": [
+      "tiingo:NYSE ARCA:NGIF:2026-06-03"
+     ]
+    }
+   }
+  },
+  {
+   "securityId": "ref_NPFE",
+   "ticker": "NPFE",
+   "from": "EQUITY_COMMON",
+   "to": "ETF",
+   "eligibility": {
+    "from": true,
+    "to": false
+   },
+   "evidence": {
+    "source": "NASDAQTRADER_SYMBOL_DIRECTORY",
+    "ref": "nasdaqtraded.txt, File Creation Time 1202202618:02",
+    "name": "NPF Core Equity ETF",
+    "line": "Y|NPFE|NPF Core Equity ETF|Z| |Y|100|N||NPFE|NPFE|N",
+    "provider": {
+     "source": "TIINGO_SUPPORTED_TICKERS",
+     "assetType": {
+      "from": "Stock",
+      "to": "ETF"
+     },
+     "canonicalIds": [
+      "tiingo:BATS:NPFE:2026-03-11"
+     ]
+    }
+   }
+  },
+  {
+   "securityId": "ref_NUDG",
+   "ticker": "NUDG",
+   "from": "EQUITY_COMMON",
+   "to": "ETF",
+   "eligibility": {
+    "from": true,
+    "to": false
+   },
+   "evidence": {
+    "source": "NASDAQTRADER_SYMBOL_DIRECTORY",
+    "ref": "nasdaqtraded.txt, File Creation Time 1202202618:02",
+    "name": "Nuveen Dividend Growth Fund: ETF Class Shares",
+    "line": "Y|NUDG|Nuveen Dividend Growth Fund: ETF Class Shares|P| |Y|100|N||NUDG|NUDG|N",
+    "provider": {
+     "source": "TIINGO_SUPPORTED_TICKERS",
+     "assetType": {
+      "from": "Stock",
+      "to": "ETF"
+     },
+     "canonicalIds": [
+      "tiingo:NYSE ARCA:NUDG:2026-06-03"
+     ]
+    }
+   }
+  },
+  {
+   "securityId": "ref_NUIF",
+   "ticker": "NUIF",
+   "from": "EQUITY_COMMON",
+   "to": "ETF",
+   "eligibility": {
+    "from": true,
+    "to": false
+   },
+   "evidence": {
+    "source": "NASDAQTRADER_SYMBOL_DIRECTORY",
+    "ref": "nasdaqtraded.txt, File Creation Time 1202202618:02",
+    "name": "Nuveen US Infrastructure ETF",
+    "line": "Y|NUIF|Nuveen US Infrastructure ETF|Q|G|Y|100|N|N||NUIF|N",
+    "provider": {
+     "source": "TIINGO_SUPPORTED_TICKERS",
+     "assetType": {
+      "from": "Stock",
+      "to": "ETF"
+     },
+     "canonicalIds": [
+      "tiingo:NASDAQ:NUIF:2026-06-18"
+     ]
+    }
+   }
+  },
+  {
+   "securityId": "ref_PJUS",
+   "ticker": "PJUS",
+   "from": "EQUITY_COMMON",
+   "to": "ETF",
+   "eligibility": {
+    "from": true,
+    "to": false
+   },
+   "evidence": {
+    "source": "NASDAQTRADER_SYMBOL_DIRECTORY",
+    "ref": "nasdaqtraded.txt, File Creation Time 1202202618:02",
+    "name": "PGIM Jennison U.S. Core Equity ETF",
+    "line": "Y|PJUS|PGIM Jennison U.S. Core Equity ETF|Z| |Y|100|N||PJUS|PJUS|N",
+    "provider": {
+     "source": "TIINGO_SUPPORTED_TICKERS",
+     "assetType": {
+      "from": "Stock",
+      "to": "ETF"
+     },
+     "canonicalIds": [
+      "tiingo:BATS:PJUS:2026-05-21"
+     ]
+    }
+   }
+  },
+  {
+   "securityId": "ref_POEL",
+   "ticker": "POEL",
+   "from": "EQUITY_COMMON",
+   "to": "ETF",
+   "eligibility": {
+    "from": true,
+    "to": false
+   },
+   "evidence": {
+    "source": "NASDAQTRADER_SYMBOL_DIRECTORY",
+    "ref": "nasdaqtraded.txt, File Creation Time 1202202618:02",
+    "name": "Defiance Daily Target 2X Long POET ETF",
+    "line": "Y|POEL|Defiance Daily Target 2X Long POET ETF|Z| |Y|100|N||POEL|POEL|N",
+    "provider": {
+     "source": "TIINGO_SUPPORTED_TICKERS",
+     "assetType": {
+      "from": "Stock",
+      "to": "ETF"
+     },
+     "canonicalIds": [
+      "tiingo:BATS:POEL:2026-05-01"
+     ]
+    }
+   }
+  },
+  {
+   "securityId": "ref_PONX",
+   "ticker": "PONX",
+   "from": "EQUITY_COMMON",
+   "to": "ETF",
+   "eligibility": null,
+   "evidence": {
+    "source": "SEC_COMPANY_TICKERS_MF",
+    "ref": "company_tickers_mf.json: CIK 1587982, Serie S000095059, Klasse C000263646 (Anteilsklasse einer registrierten Investmentgesellschaft)",
+    "name": "Investment Managers Series Trust II",
+    "provider": {
+     "source": "TIINGO_SUPPORTED_TICKERS",
+     "assetType": {
+      "from": "Stock",
+      "to": "ETF"
+     },
+     "canonicalIds": [
+      "tiingo:BATS:PONX:2025-09-09"
+     ]
+    }
+   }
+  },
+  {
+   "securityId": "ref_PRAB",
+   "ticker": "PRAB",
+   "from": "EQUITY_COMMON",
+   "to": "ETF",
+   "eligibility": {
+    "from": true,
+    "to": false
+   },
+   "evidence": {
+    "source": "NASDAQTRADER_SYMBOL_DIRECTORY",
+    "ref": "nasdaqtraded.txt, File Creation Time 1202202618:02",
+    "name": "State Street IG Public & Private ABS ETF",
+    "line": "Y|PRAB|State Street IG Public & Private ABS ETF|P| |Y|100|N||PRAB|PRAB|N",
+    "provider": {
+     "source": "TIINGO_SUPPORTED_TICKERS",
+     "assetType": {
+      "from": "Stock",
+      "to": "ETF"
+     },
+     "canonicalIds": [
+      "tiingo:NYSE:PRAB:2026-03-11"
+     ]
+    }
+   }
+  },
+  {
+   "securityId": "ref_PRSD",
+   "ticker": "PRSD",
+   "from": "EQUITY_COMMON",
+   "to": "ETF",
+   "eligibility": {
+    "from": true,
+    "to": false
+   },
+   "evidence": {
+    "source": "NASDAQTRADER_SYMBOL_DIRECTORY",
+    "ref": "nasdaqtraded.txt, File Creation Time 1202202618:02",
+    "name": "State Street Short Duration IG Public & Private Credit ETF",
+    "line": "Y|PRSD|State Street Short Duration IG Public & Private Credit ETF|P| |Y|100|N||PRSD|PRSD|N",
+    "provider": {
+     "source": "TIINGO_SUPPORTED_TICKERS",
+     "assetType": {
+      "from": "Stock",
+      "to": "ETF"
+     },
+     "canonicalIds": [
+      "tiingo:NYSE:PRSD:2025-09-10"
+     ]
+    }
+   }
+  },
+  {
+   "securityId": "ref_QJN",
+   "ticker": "QJN",
+   "from": "EQUITY_COMMON",
+   "to": "ETF",
+   "eligibility": {
+    "from": true,
+    "to": false
+   },
+   "evidence": {
+    "source": "NASDAQTRADER_SYMBOL_DIRECTORY",
+    "ref": "nasdaqtraded.txt, File Creation Time 1202202618:02",
+    "name": "Corgi Growth & Technology 10% Structured Buffer ETF - June Series",
+    "line": "Y|QJN|Corgi Growth & Technology 10% Structured Buffer ETF - June Series|Z| |Y|100|N||QJN|QJN|N",
+    "provider": {
+     "source": "TIINGO_SUPPORTED_TICKERS",
+     "assetType": {
+      "from": "Stock",
+      "to": "ETF"
+     },
+     "canonicalIds": [
+      "tiingo:BATS:QJN:2026-06-02"
+     ]
+    }
+   }
+  },
+  {
+   "securityId": "ref_QMY",
+   "ticker": "QMY",
+   "from": "EQUITY_COMMON",
+   "to": "ETF",
+   "eligibility": {
+    "from": true,
+    "to": false
+   },
+   "evidence": {
+    "source": "NASDAQTRADER_SYMBOL_DIRECTORY",
+    "ref": "nasdaqtraded.txt, File Creation Time 1202202618:02",
+    "name": "Corgi Growth & Technology 10% Structured Buffer ETF - May Series",
+    "line": "Y|QMY|Corgi Growth & Technology 10% Structured Buffer ETF - May Series|Z| |Y|100|N||QMY|QMY|N",
+    "provider": {
+     "source": "TIINGO_SUPPORTED_TICKERS",
+     "assetType": {
+      "from": "Stock",
+      "to": "ETF"
+     },
+     "canonicalIds": [
+      "tiingo:BATS:QMY:2026-05-06"
+     ]
+    }
+   }
+  },
+  {
+   "securityId": "ref_QQJN",
+   "ticker": "QQJN",
+   "from": "EQUITY_COMMON",
+   "to": "ETF",
+   "eligibility": {
+    "from": true,
+    "to": false
+   },
+   "evidence": {
+    "source": "NASDAQTRADER_SYMBOL_DIRECTORY",
+    "ref": "nasdaqtraded.txt, File Creation Time 1202202618:02",
+    "name": "Corgi Growth & Technology 15% Structured Buffer ETF - June Series",
+    "line": "Y|QQJN|Corgi Growth & Technology 15% Structured Buffer ETF - June Series|Z| |Y|100|N||QQJN|QQJN|N",
+    "provider": {
+     "source": "TIINGO_SUPPORTED_TICKERS",
+     "assetType": {
+      "from": "Stock",
+      "to": "ETF"
+     },
+     "canonicalIds": [
+      "tiingo:BATS:QQJN:2026-06-02"
+     ]
+    }
+   }
+  },
+  {
+   "securityId": "ref_QQMY",
+   "ticker": "QQMY",
+   "from": "EQUITY_COMMON",
+   "to": "ETF",
+   "eligibility": {
+    "from": true,
+    "to": false
+   },
+   "evidence": {
+    "source": "NASDAQTRADER_SYMBOL_DIRECTORY",
+    "ref": "nasdaqtraded.txt, File Creation Time 1202202618:02",
+    "name": "Corgi Growth & Technology 15% Structured Buffer ETF - May Series",
+    "line": "Y|QQMY|Corgi Growth & Technology 15% Structured Buffer ETF - May Series|Z| |Y|100|N||QQMY|QQMY|N",
+    "provider": {
+     "source": "TIINGO_SUPPORTED_TICKERS",
+     "assetType": {
+      "from": "Stock",
+      "to": "ETF"
+     },
+     "canonicalIds": [
+      "tiingo:BATS:QQMY:2026-05-01"
+     ]
+    }
+   }
+  },
+  {
+   "securityId": "ref_RAAA",
+   "ticker": "RAAA",
+   "from": "EQUITY_COMMON",
+   "to": "ETF",
+   "eligibility": {
+    "from": true,
+    "to": false
+   },
+   "evidence": {
+    "source": "NASDAQTRADER_SYMBOL_DIRECTORY",
+    "ref": "nasdaqtraded.txt, File Creation Time 1202202618:02",
+    "name": "Reckoner Yield Enhanced AAA CLO ETF",
+    "line": "Y|RAAA|Reckoner Yield Enhanced AAA CLO ETF|P| |Y|100|N||RAAA|RAAA|N",
+    "provider": {
+     "source": "TIINGO_SUPPORTED_TICKERS",
+     "assetType": {
+      "from": "Stock",
+      "to": "ETF"
+     },
+     "canonicalIds": [
+      "tiingo:NYSE:RAAA:2025-07-09"
+     ]
+    }
+   }
+  },
+  {
+   "securityId": "ref_REGS",
+   "ticker": "REGS",
+   "from": "EQUITY_COMMON",
+   "to": "ETF",
+   "eligibility": {
+    "from": true,
+    "to": false
+   },
+   "evidence": {
+    "source": "NASDAQTRADER_SYMBOL_DIRECTORY",
+    "ref": "nasdaqtraded.txt, File Creation Time 1202202618:02",
+    "name": "Columbia Large Cap Growth ETF",
+    "line": "Y|REGS|Columbia Large Cap Growth ETF|P| |Y|100|N||REGS|REGS|N",
+    "provider": {
+     "source": "TIINGO_SUPPORTED_TICKERS",
+     "assetType": {
+      "from": "Stock",
+      "to": "ETF"
+     },
+     "canonicalIds": [
+      "tiingo:NYSE:REGS:2026-03-16"
+     ]
+    }
+   }
+  },
+  {
+   "securityId": "ref_RESM",
+   "ticker": "RESM",
+   "from": "EQUITY_COMMON",
+   "to": "ETF",
+   "eligibility": {
+    "from": true,
+    "to": false
+   },
+   "evidence": {
+    "source": "NASDAQTRADER_SYMBOL_DIRECTORY",
+    "ref": "nasdaqtraded.txt, File Creation Time 1202202618:02",
+    "name": "Columbia Research Enhanced Small Cap ETF",
+    "line": "Y|RESM|Columbia Research Enhanced Small Cap ETF|P| |Y|100|N||RESM|RESM|N",
+    "provider": {
+     "source": "TIINGO_SUPPORTED_TICKERS",
+     "assetType": {
+      "from": "Stock",
+      "to": "ETF"
+     },
+     "canonicalIds": [
+      "tiingo:NYSE:RESM:2025-12-11"
+     ]
+    }
+   }
+  },
+  {
+   "securityId": "ref_RONB",
+   "ticker": "RONB",
+   "from": "EQUITY_COMMON",
+   "to": "ETF",
+   "eligibility": {
+    "from": true,
+    "to": false
+   },
+   "evidence": {
+    "source": "NASDAQTRADER_SYMBOL_DIRECTORY",
+    "ref": "nasdaqtraded.txt, File Creation Time 1202202618:02",
+    "name": "Baron First Principles ETF",
+    "line": "Y|RONB|Baron First Principles ETF|N| |Y|100|N||RONB|RONB|N",
+    "provider": {
+     "source": "TIINGO_SUPPORTED_TICKERS",
+     "assetType": {
+      "from": "Stock",
+      "to": "ETF"
+     },
+     "canonicalIds": [
+      "tiingo:NYSE:RONB:2025-12-15"
+     ]
+    }
+   }
+  },
+  {
+   "securityId": "ref_SCJN",
+   "ticker": "SCJN",
+   "from": "EQUITY_COMMON",
+   "to": "ETF",
+   "eligibility": {
+    "from": true,
+    "to": false
+   },
+   "evidence": {
+    "source": "NASDAQTRADER_SYMBOL_DIRECTORY",
+    "ref": "nasdaqtraded.txt, File Creation Time 1202202618:02",
+    "name": "Corgi U.S. Small-Cap 15% Structured Buffer ETF - June Series",
+    "line": "Y|SCJN|Corgi U.S. Small-Cap 15% Structured Buffer ETF - June Series|Z| |Y|100|N||SCJN|SCJN|N",
+    "provider": {
+     "source": "TIINGO_SUPPORTED_TICKERS",
+     "assetType": {
+      "from": "Stock",
+      "to": "ETF"
+     },
+     "canonicalIds": [
+      "tiingo:BATS:SCJN:2026-06-02"
+     ]
+    }
+   }
+  },
+  {
+   "securityId": "ref_SCMY",
+   "ticker": "SCMY",
+   "from": "EQUITY_COMMON",
+   "to": "ETF",
+   "eligibility": {
+    "from": true,
+    "to": false
+   },
+   "evidence": {
+    "source": "NASDAQTRADER_SYMBOL_DIRECTORY",
+    "ref": "nasdaqtraded.txt, File Creation Time 1202202618:02",
+    "name": "Corgi U.S. Small-Cap 15% Structured Buffer ETF - May Series",
+    "line": "Y|SCMY|Corgi U.S. Small-Cap 15% Structured Buffer ETF - May Series|Z| |Y|100|N||SCMY|SCMY|N",
+    "provider": {
+     "source": "TIINGO_SUPPORTED_TICKERS",
+     "assetType": {
+      "from": "Stock",
+      "to": "ETF"
+     },
+     "canonicalIds": [
+      "tiingo:BATS:SCMY:2026-05-06"
+     ]
+    }
+   }
+  },
+  {
+   "securityId": "ref_SITX",
+   "ticker": "SITX",
+   "from": "EQUITY_COMMON",
+   "to": "ETF",
+   "eligibility": {
+    "from": true,
+    "to": false
+   },
+   "evidence": {
+    "source": "NASDAQTRADER_SYMBOL_DIRECTORY",
+    "ref": "nasdaqtraded.txt, File Creation Time 1202202618:02",
+    "name": "Tradr 2X Long SITM Daily ETF",
+    "line": "Y|SITX|Tradr 2X Long SITM Daily ETF|Z| |Y|100|N||SITX|SITX|N",
+    "provider": {
+     "source": "TIINGO_SUPPORTED_TICKERS",
+     "assetType": {
+      "from": "Stock",
+      "to": "ETF"
+     },
+     "canonicalIds": [
+      "tiingo:BATS:SITX:2026-08-11"
+     ]
+    }
+   }
+  },
+  {
+   "securityId": "ref_SLWS",
+   "ticker": "SLWS",
+   "from": "EQUITY_COMMON",
+   "to": "ETF",
+   "eligibility": {
+    "from": true,
+    "to": false
+   },
+   "evidence": {
+    "source": "NASDAQTRADER_SYMBOL_DIRECTORY",
+    "ref": "nasdaqtraded.txt, File Creation Time 1202202618:02",
+    "name": "Wisdom Short Duration Income ETF",
+    "line": "Y|SLWS|Wisdom Short Duration Income ETF|P| |Y|100|N||SLWS|SLWS|N",
+    "provider": {
+     "source": "TIINGO_SUPPORTED_TICKERS",
+     "assetType": {
+      "from": "Stock",
+      "to": "ETF"
+     },
+     "canonicalIds": [
+      "tiingo:NYSE ARCA:SLWS:2026-06-08"
+     ]
+    }
+   }
+  },
+  {
+   "securityId": "ref_SQLT",
+   "ticker": "SQLT",
+   "from": "EQUITY_COMMON",
+   "to": "ETF",
+   "eligibility": {
+    "from": true,
+    "to": false
+   },
+   "evidence": {
+    "source": "NASDAQTRADER_SYMBOL_DIRECTORY",
+    "ref": "nasdaqtraded.txt, File Creation Time 1202202618:02",
+    "name": "iShares MSCI USA Small-Cap Quality Factor ETF",
+    "line": "Y|SQLT|iShares MSCI USA Small-Cap Quality Factor ETF|Z| |Y|100|N||SQLT|SQLT|N",
+    "provider": {
+     "source": "TIINGO_SUPPORTED_TICKERS",
+     "assetType": {
+      "from": "Stock",
+      "to": "ETF"
+     },
+     "canonicalIds": [
+      "tiingo:BATS:SQLT:2026-04-01"
+     ]
+    }
+   }
+  },
+  {
+   "securityId": "ref_SSCP",
+   "ticker": "SSCP",
+   "from": "EQUITY_COMMON",
+   "to": "ETF",
+   "eligibility": {
+    "from": true,
+    "to": false
+   },
+   "evidence": {
+    "source": "NASDAQTRADER_SYMBOL_DIRECTORY",
+    "ref": "nasdaqtraded.txt, File Creation Time 1202202618:02",
+    "name": "SMART Small Cap ETF",
+    "line": "Y|SSCP|SMART Small Cap ETF|P| |Y|100|N||SSCP|SSCP|N",
+    "provider": {
+     "source": "TIINGO_SUPPORTED_TICKERS",
+     "assetType": {
+      "from": "Stock",
+      "to": "ETF"
+     },
+     "canonicalIds": [
+      "tiingo:NYSE:SSCP:2026-05-12"
+     ]
+    }
+   }
+  },
+  {
+   "securityId": "ref_SSMG",
+   "ticker": "SSMG",
+   "from": "EQUITY_COMMON",
+   "to": "ETF",
+   "eligibility": {
+    "from": true,
+    "to": false
+   },
+   "evidence": {
+    "source": "NASDAQTRADER_SYMBOL_DIRECTORY",
+    "ref": "nasdaqtraded.txt, File Creation Time 1202202618:02",
+    "name": "Virtus Silvant Small/Mid Growth ETF",
+    "line": "Y|SSMG|Virtus Silvant Small/Mid Growth ETF|P| |Y|100|N||SSMG|SSMG|N",
+    "provider": {
+     "source": "TIINGO_SUPPORTED_TICKERS",
+     "assetType": {
+      "from": "Stock",
+      "to": "ETF"
+     },
+     "canonicalIds": [
+      "tiingo:NYSE:SSMG:2026-04-22"
+     ]
+    }
+   }
+  },
+  {
+   "securityId": "ref_UCOP",
+   "ticker": "UCOP",
+   "from": "EQUITY_COMMON",
+   "to": "ETF",
+   "eligibility": {
+    "from": true,
+    "to": false
+   },
+   "evidence": {
+    "source": "NASDAQTRADER_SYMBOL_DIRECTORY",
+    "ref": "nasdaqtraded.txt, File Creation Time 1202202618:02",
+    "name": "ProShares Ultra Copper K-1 Free ETF",
+    "line": "Y|UCOP|ProShares Ultra Copper K-1 Free ETF|P| |Y|100|N||UCOP|UCOP|N",
+    "provider": {
+     "source": "TIINGO_SUPPORTED_TICKERS",
+     "assetType": {
+      "from": "Stock",
+      "to": "ETF"
+     },
+     "canonicalIds": [
+      "tiingo:NYSE:UCOP:2026-04-21"
+     ]
+    }
+   }
+  },
+  {
+   "securityId": "ref_UPAL",
+   "ticker": "UPAL",
+   "from": "EQUITY_COMMON",
+   "to": "ETF",
+   "eligibility": {
+    "from": true,
+    "to": false
+   },
+   "evidence": {
+    "source": "NASDAQTRADER_SYMBOL_DIRECTORY",
+    "ref": "nasdaqtraded.txt, File Creation Time 1202202618:02",
+    "name": "ProShares Ultra Palladium K-1 Free ETF",
+    "line": "Y|UPAL|ProShares Ultra Palladium K-1 Free ETF|P| |Y|100|N||UPAL|UPAL|N",
+    "provider": {
+     "source": "TIINGO_SUPPORTED_TICKERS",
+     "assetType": {
+      "from": "Stock",
+      "to": "ETF"
+     },
+     "canonicalIds": [
+      "tiingo:NYSE:UPAL:2026-04-21"
+     ]
+    }
+   }
+  },
+  {
+   "securityId": "ref_UPLT",
+   "ticker": "UPLT",
+   "from": "EQUITY_COMMON",
+   "to": "ETF",
+   "eligibility": {
+    "from": true,
+    "to": false
+   },
+   "evidence": {
+    "source": "NASDAQTRADER_SYMBOL_DIRECTORY",
+    "ref": "nasdaqtraded.txt, File Creation Time 1202202618:02",
+    "name": "ProShares Ultra Platinum K-1 Free ETF",
+    "line": "Y|UPLT|ProShares Ultra Platinum K-1 Free ETF|P| |Y|100|N||UPLT|UPLT|N",
+    "provider": {
+     "source": "TIINGO_SUPPORTED_TICKERS",
+     "assetType": {
+      "from": "Stock",
+      "to": "ETF"
+     },
+     "canonicalIds": [
+      "tiingo:NYSE:UPLT:2026-04-21"
+     ]
+    }
+   }
+  },
+  {
+   "securityId": "ref_USLN",
+   "ticker": "USLN",
+   "from": "EQUITY_COMMON",
+   "to": "ETF",
+   "eligibility": {
+    "from": true,
+    "to": false
+   },
+   "evidence": {
+    "source": "NASDAQTRADER_SYMBOL_DIRECTORY",
+    "ref": "nasdaqtraded.txt, File Creation Time 1202202618:02",
+    "name": "iShares Broad USD Floating Rate Loan ETF",
+    "line": "Y|USLN|iShares Broad USD Floating Rate Loan ETF|Z| |Y|100|N||USLN|USLN|N",
+    "provider": {
+     "source": "TIINGO_SUPPORTED_TICKERS",
+     "assetType": {
+      "from": "Stock",
+      "to": "ETF"
+     },
+     "canonicalIds": [
+      "tiingo:BATS:USLN:2026-03-04"
+     ]
+    }
+   }
+  },
+  {
+   "securityId": "ref_VDG",
+   "ticker": "VDG",
+   "from": "EQUITY_COMMON",
+   "to": "ETF",
+   "eligibility": {
+    "from": true,
+    "to": false
+   },
+   "evidence": {
+    "source": "NASDAQTRADER_SYMBOL_DIRECTORY",
+    "ref": "nasdaqtraded.txt, File Creation Time 1202202618:02",
+    "name": "Vanguard Developed Markets ex-US Growth Index ETF",
+    "line": "Y|VDG|Vanguard Developed Markets ex-US Growth Index ETF|Z| |Y|100|N||VDG|VDG|N",
+    "provider": {
+     "source": "TIINGO_SUPPORTED_TICKERS",
+     "assetType": {
+      "from": "Stock",
+      "to": "ETF"
+     },
+     "canonicalIds": [
+      "tiingo:BATS:VDG:2026-04-16"
+     ]
+    }
+   }
+  },
+  {
+   "securityId": "ref_VDV",
+   "ticker": "VDV",
+   "from": "EQUITY_COMMON",
+   "to": "ETF",
+   "eligibility": {
+    "from": true,
+    "to": false
+   },
+   "evidence": {
+    "source": "NASDAQTRADER_SYMBOL_DIRECTORY",
+    "ref": "nasdaqtraded.txt, File Creation Time 1202202618:02",
+    "name": "Vanguard Developed Markets ex-US Value Index ETF",
+    "line": "Y|VDV|Vanguard Developed Markets ex-US Value Index ETF|Z| |Y|100|N||VDV|VDV|N",
+    "provider": {
+     "source": "TIINGO_SUPPORTED_TICKERS",
+     "assetType": {
+      "from": "Stock",
+      "to": "ETF"
+     },
+     "canonicalIds": [
+      "tiingo:BATS:VDV:2026-04-16"
+     ]
+    }
+   }
+  },
+  {
+   "securityId": "ref_VEM",
+   "ticker": "VEM",
+   "from": "EQUITY_COMMON",
+   "to": "ETF",
+   "eligibility": {
+    "from": true,
+    "to": false
+   },
+   "evidence": {
+    "source": "NASDAQTRADER_SYMBOL_DIRECTORY",
+    "ref": "nasdaqtraded.txt, File Creation Time 1202202618:02",
+    "name": "Virtus Emerging Markets Dividend ETF",
+    "line": "Y|VEM|Virtus Emerging Markets Dividend ETF|P| |Y|100|N||VEM|VEM|N",
+    "provider": {
+     "source": "TIINGO_SUPPORTED_TICKERS",
+     "assetType": {
+      "from": "Stock",
+      "to": "ETF"
+     },
+     "canonicalIds": [
+      "tiingo:NYSE:VEM:2026-02-04"
+     ]
+    }
+   }
+  },
+  {
+   "securityId": "ref_VGVT",
+   "ticker": "VGVT",
+   "from": "EQUITY_COMMON",
+   "to": "ETF",
+   "eligibility": {
+    "from": true,
+    "to": false
+   },
+   "evidence": {
+    "source": "NASDAQTRADER_SYMBOL_DIRECTORY",
+    "ref": "nasdaqtraded.txt, File Creation Time 1202202618:02",
+    "name": "Vanguard Government Securities Active ETF",
+    "line": "Y|VGVT|Vanguard Government Securities Active ETF|P| |Y|100|N||VGVT|VGVT|N",
+    "provider": {
+     "source": "TIINGO_SUPPORTED_TICKERS",
+     "assetType": {
+      "from": "Stock",
+      "to": "ETF"
+     },
+     "canonicalIds": [
+      "tiingo:NYSE:VGVT:2025-07-09"
+     ]
+    }
+   }
+  },
+  {
+   "securityId": "ref_VOXP",
+   "ticker": "VOXP",
+   "from": "EQUITY_COMMON",
+   "to": "ETF",
+   "eligibility": {
+    "from": true,
+    "to": false
+   },
+   "evidence": {
+    "source": "NASDAQTRADER_SYMBOL_DIRECTORY",
+    "ref": "nasdaqtraded.txt, File Creation Time 1202202618:02",
+    "name": "Vox Populi ETF",
+    "line": "Y|VOXP|Vox Populi ETF|Z| |Y|100|N||VOXP|VOXP|N",
+    "provider": {
+     "source": "TIINGO_SUPPORTED_TICKERS",
+     "assetType": {
+      "from": "Stock",
+      "to": "ETF"
+     },
+     "canonicalIds": [
+      "tiingo:BATS:VOXP:2026-03-27"
+     ]
+    }
+   }
+  },
+  {
+   "securityId": "ref_VTP",
+   "ticker": "VTP",
+   "from": "EQUITY_COMMON",
+   "to": "ETF",
+   "eligibility": {
+    "from": true,
+    "to": false
+   },
+   "evidence": {
+    "source": "NASDAQTRADER_SYMBOL_DIRECTORY",
+    "ref": "nasdaqtraded.txt, File Creation Time 1202202618:02",
+    "name": "Vanguard Total Inflation-Protected Securities ETF",
+    "line": "Y|VTP|Vanguard Total Inflation-Protected Securities ETF|P| |Y|100|N||VTP|VTP|N",
+    "provider": {
+     "source": "TIINGO_SUPPORTED_TICKERS",
+     "assetType": {
+      "from": "Stock",
+      "to": "ETF"
+     },
+     "canonicalIds": [
+      "tiingo:NYSE:VTP:2025-07-09"
+     ]
+    }
+   }
+  },
+  {
+   "securityId": "ref_WCMG",
+   "ticker": "WCMG",
+   "from": "EQUITY_COMMON",
+   "to": "ETF",
+   "eligibility": {
+    "from": true,
+    "to": false
+   },
+   "evidence": {
+    "source": "NASDAQTRADER_SYMBOL_DIRECTORY",
+    "ref": "nasdaqtraded.txt, File Creation Time 1202202618:02",
+    "name": "First Trust WCM Global Equity ETF",
+    "line": "Y|WCMG|First Trust WCM Global Equity ETF|P| |Y|100|N||WCMG|WCMG|N",
+    "provider": {
+     "source": "TIINGO_SUPPORTED_TICKERS",
+     "assetType": {
+      "from": "Stock",
+      "to": "ETF"
+     },
+     "canonicalIds": [
+      "tiingo:NYSE:WCMG:2026-04-22"
+     ]
+    }
+   }
+  },
+  {
+   "securityId": "ref_WRTH",
+   "ticker": "WRTH",
+   "from": "EQUITY_COMMON",
+   "to": "ETF",
+   "eligibility": {
+    "from": true,
+    "to": false
+   },
+   "evidence": {
+    "source": "NASDAQTRADER_SYMBOL_DIRECTORY",
+    "ref": "nasdaqtraded.txt, File Creation Time 1202202618:02",
+    "name": "Worth Charting Options Income ETF",
+    "line": "Y|WRTH|Worth Charting Options Income ETF|Q|G|Y|100|N|N||WRTH|N",
+    "provider": {
+     "source": "TIINGO_SUPPORTED_TICKERS",
+     "assetType": {
+      "from": "Stock",
+      "to": "ETF"
+     },
+     "canonicalIds": [
+      "tiingo:NASDAQ:WRTH:2026-04-28"
+     ]
+    }
+   }
+  },
+  {
+   "securityId": "ref_WSDB",
+   "ticker": "WSDB",
+   "from": "EQUITY_COMMON",
+   "to": "ETF",
+   "eligibility": {
+    "from": true,
+    "to": false
+   },
+   "evidence": {
+    "source": "NASDAQTRADER_SYMBOL_DIRECTORY",
+    "ref": "nasdaqtraded.txt, File Creation Time 1202202618:02",
+    "name": "Weitz Short Duration Bond ETF",
+    "line": "Y|WSDB|Weitz Short Duration Bond ETF|P| |Y|100|N||WSDB|WSDB|N",
+    "provider": {
+     "source": "TIINGO_SUPPORTED_TICKERS",
+     "assetType": {
+      "from": "Stock",
+      "to": "ETF"
+     },
+     "canonicalIds": [
+      "tiingo:NYSE:WSDB:2026-04-01"
+     ]
+    }
+   }
+  },
+  {
+   "securityId": "ref_XEY",
+   "ticker": "XEY",
+   "from": "EQUITY_COMMON",
+   "to": "ETF",
+   "eligibility": {
+    "from": true,
+    "to": false
+   },
+   "evidence": {
+    "source": "NASDAQTRADER_SYMBOL_DIRECTORY",
+    "ref": "nasdaqtraded.txt, File Creation Time 1202202618:02",
+    "name": "GraniteShares YieldBOOST Ether ETF",
+    "line": "Y|XEY|GraniteShares YieldBOOST Ether ETF|Q|G|Y|100|N|N||XEY|N",
+    "provider": {
+     "source": "TIINGO_SUPPORTED_TICKERS",
+     "assetType": {
+      "from": "Stock",
+      "to": "ETF"
+     },
+     "canonicalIds": [
+      "tiingo:NASDAQ:XEY:2026-04-28"
+     ]
+    }
+   }
+  },
+  {
+   "securityId": "ref_XOEF",
+   "ticker": "XOEF",
+   "from": "EQUITY_COMMON",
+   "to": "ETF",
+   "eligibility": {
+    "from": true,
+    "to": false
+   },
+   "evidence": {
+    "source": "NASDAQTRADER_SYMBOL_DIRECTORY",
+    "ref": "nasdaqtraded.txt, File Creation Time 1202202618:02",
+    "name": "iShares S&P 500 ex S&P 100 ETF",
+    "line": "Y|XOEF|iShares S&P 500 ex S&P 100 ETF|P| |Y|100|N||XOEF|XOEF|N",
+    "provider": {
+     "source": "TIINGO_SUPPORTED_TICKERS",
+     "assetType": {
+      "from": "Stock",
+      "to": "ETF"
+     },
+     "canonicalIds": [
+      "tiingo:NYSE:XOEF:2025-07-09"
+     ]
+    }
+   }
+  }
+ ],
+ "unbelegt": []
+}

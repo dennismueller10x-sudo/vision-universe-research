@@ -8,7 +8,7 @@ import { tmpdir } from "node:os";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { spawnSync } from "node:child_process";
-import { evaluateRefresh, compareMasters, DEFAULT_THRESHOLDS, APPROVED_CHANGES_SCHEMA } from "../../scripts/market/security-master-refresh-gate.mjs";
+import { evaluateRefresh, compareMasters, DEFAULT_THRESHOLDS, APPROVED_CHANGES_SCHEMA, APPROVED_RECLASSIFICATIONS_SCHEMA } from "../../scripts/market/security-master-refresh-gate.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 const WF = join(ROOT, ".github", "workflows", "security-master-weekly.yml");
@@ -281,4 +281,94 @@ test("SMW-11 · Metadaten-Korrektur nur von Hand mit commit, nie geplant, nur be
   const c = code();
   assert.match(c, /metadaten_korrektur:\n\s+description:[^\n]*\n\s+type: boolean\n\s+default: false/);
   assert.match(c, /if: inputs\.zeitplan == '' && inputs\.commit == true && inputs\.metadaten_korrektur == true && steps\.gate\.outputs\.decision == 'SKIP_NO_MATERIAL_CHANGE'/);
+});
+
+// Umklassifizierung bei gleicher Version (Steuerung 03.12.2026, Lauf 46853480969: 106 Titel EQUITY_COMMON -> ETF)
+const etfCase = (n = 30) => {
+  const ids = Array.from({ length: n }, (_, i) => `E${String(i).padStart(2, "0")}`);
+  const x = base();
+  x.prevMaster = master([...IDS, ...ids].map((i) => row(i)));
+  x.nextMaster = master([...IDS.map((i) => row(i)), ...ids.map((i) => row(i, { instrument_type: "ETF", eligible_us_equity: false }))], { generatedAt: "2026-10-28T00:00:00Z" });
+  x.prevSummary = summary(3 + n); x.nextSummary = summary(3 + n);
+  const ok = { schema: APPROVED_RECLASSIFICATIONS_SCHEMA, version: "us-security-master-1.3.0", prevMasterSha256: SHA,
+    reclassifications: ids.map((i) => ({ securityId: `ref_${i}`, ticker: i, from: "EQUITY_COMMON", to: "ETF", eligibility: { from: true, to: false }, evidence: { source: "NASDAQTRADER_SYMBOL_DIRECTORY", ref: "nasdaqtraded.txt" } })) };
+  return { x, ids, ok };
+};
+
+test("SMW-12 · Umklassifizierungsfreigabe: genau die gelisteten Typwechsel bei gleicher Version, sonst nichts", () => {
+  const { x, ok } = etfCase(), o = { prevMasterSha256: SHA };
+  const plain = run(x);
+  assert.deepEqual(plain.failures, ["G7 30 Instrumenttyp-Wechsel (Grenze 25)"]);
+  const r = run(x, { ...o, approvedReclassifications: ok });
+  assert.equal(r.pass, true, r.failures.join("|")); assert.equal(r.decision, "COMMIT");
+  assert.equal(r.report.counts.instrumentTypeChanges, 30, "Bericht zählt weiter vollständig");
+  assert.deepEqual(r.report.reclassification.applied, { instrumentTypeChanges: 30, eligibilityFlips: 30 });
+  assert.deepEqual(r.report.reclassification.counted, { instrumentTypeChanges: 0, eligibilityFlips: 0 });
+  const fails = (approved, opts = o) => { const z = run(x, { ...opts, approvedReclassifications: approved }); assert.equal(z.pass, false); return z.failures.join("|"); };
+  // nicht gelistet zählt gegen die unveränderten Grenzen: 4 gelistet weniger -> 26 rot, 5 weniger -> 25 zulässig
+  const part = (n) => ({ ...ok, reclassifications: ok.reclassifications.slice(n) });
+  assert.match(fails(part(26)), /^G7 26 Instrumenttyp-Wechsel \(Grenze 25, ohne die freigegebenen\)$/);
+  assert.equal(run(x, { ...o, approvedReclassifications: part(25) }).pass, true);
+  // exakt: anderes Ziel greift nicht; Eignung nur zusammen mit dem getroffenen Typwechsel
+  assert.match(fails({ ...ok, reclassifications: ok.reclassifications.map((c) => ({ ...c, to: "PREFERRED" })) }), /G7 30 Instrumenttyp/);
+  const noElig = run(x, { ...o, approvedReclassifications: { ...ok, reclassifications: ok.reclassifications.map((c) => ({ ...c, eligibility: null })) }, thresholds: { ...DEFAULT_THRESHOLDS, maxEligibilityFlips: 25 } });
+  assert.ok(noElig.failures.includes("G7 30 Eignungswechsel (Grenze 25, ohne die freigegebenen)"), noElig.failures.join("|"));
+  // Bindung: gleiche Version, Ausgangsstamm, Schema; nicht mit Sonderfreigabe; strenge Einträge
+  const v = etfCase(); v.x.nextMaster.version = "us-security-master-1.4.0";
+  assert.match(run(v.x, { allowVersionChange: true, ...o, approvedReclassifications: v.ok }).failures.join("|"), /G8 Umklassifizierungsfreigabe nur ohne Versionswechsel/);
+  assert.match(fails({ ...ok, version: "us-security-master-1.1.0" }), /G8 Umklassifizierungsfreigabe gilt für/);
+  assert.match(fails(ok, { prevMasterSha256: "b".repeat(64) }), /anderen Ausgangsstamm/);
+  assert.match(fails(ok, { prevMasterSha256: null }), /anderen Ausgangsstamm/);
+  assert.match(fails({ ...ok, schema: "x" }), /G10 Umklassifizierungsfreigabe unlesbar/);
+  assert.match(fails(ok, { ...o, approvedChanges: approval() }), /G10 Umklassifizierungsfreigabe nicht zusammen/);
+  for (const bad of [{ ticker: "E01" }, { evidence: { source: "", ref: "x" } }, { eligibility: { from: true, to: true } }, { from: "ETF" }])
+    assert.match(fails({ ...ok, reclassifications: [{ ...ok.reclassifications[0], ...bad }, ...ok.reclassifications.slice(1)] }), /G10 Umklassifizierungsfreigabe: ungültiger Eintrag/, JSON.stringify(bad));
+  assert.match(fails({ ...ok, reclassifications: [...ok.reclassifications, ok.reclassifications[0]] }), /doppelte securityId/);
+  // andere Wechselarten bleiben unberührt
+  const y = etfCase(); for (const r of y.x.nextMaster.rows.filter((r) => r.ticker.startsWith("E"))) r.active_status = "INACTIVE";
+  const rd = run(y.x, { ...o, approvedReclassifications: y.ok, thresholds: { ...DEFAULT_THRESHOLDS, maxDeactivations: 25 } });
+  assert.ok(rd.failures.includes("G7 30 aktiv → inaktiv (Delistings) (Grenze 25)"), rd.failures.join("|"));
+  assert.deepEqual([DEFAULT_THRESHOLDS.maxInstrumentTypeChanges, DEFAULT_THRESHOLDS.maxEligibilityFlips], [25, 50]);
+});
+
+test("SMW-13 · Freigabedatei 02.12.2026: 106 Einträge, jeder mit unabhängigem ETF-Beleg; Workflow nur über Dateinamen", async () => {
+  const { parseNasdaqDirectory } = await import("../../scripts/market/build-security-master-reclassification-list.mjs");
+  const d = JSON.parse(readFileSync(join(ROOT, "docs/data/security-master/refresh-reclassification-2026-12-02.json"), "utf8"));
+  assert.equal(d.schema, APPROVED_RECLASSIFICATIONS_SCHEMA); assert.equal(d.version, "us-security-master-1.3.0");
+  assert.match(d.prevMasterSha256, /^[0-9a-f]{64}$/);
+  assert.equal(d.reclassifications.length, 106); assert.equal(d.unbelegt.length, 0);
+  assert.equal(d.reclassifications.filter((x) => x.eligibility).length, 105);
+  const head = "Nasdaq Traded|Symbol|Security Name|Listing Exchange|Market Category|ETF|Round Lot Size|Test Issue|Financial Status|CQS Symbol|NASDAQ Symbol|NextShares";
+  for (const x of d.reclassifications) {
+    assert.deepEqual([x.from, x.to], ["EQUITY_COMMON", "ETF"], x.ticker);
+    assert.equal(x.securityId, `ref_${x.ticker}`);
+    assert.deepEqual(x.evidence.provider.assetType, { from: "Stock", to: "ETF" }, x.ticker);
+    if (x.evidence.source === "NASDAQTRADER_SYMBOL_DIRECTORY") {
+      const e = parseNasdaqDirectory(head + "\n" + x.evidence.line).by.get(x.ticker);
+      assert.ok(e && e.etf === "Y" && e.test === "N" && e.name === x.evidence.name, x.ticker);
+    } else {
+      assert.equal(x.evidence.source, "SEC_COMPANY_TICKERS_MF", x.ticker);
+      assert.match(x.evidence.ref, /CIK \d+, Serie S\d{9}, Klasse C\d{9}/, x.ticker);
+    }
+  }
+  const c = code();
+  assert.match(c, /umklassifizierung:\n\s+description:[^\n]*\n\s+type: string\n\s+default: ''/);
+  assert.match(c, /IN_UMKLASS: \$\{\{ inputs\.umklassifizierung \}\}/);
+  assert.match(c, /--approved-reclassifications "docs\/data\/security-master\/\$IN_UMKLASS"/);
+});
+
+test("SMW-14 · Erzeuger der Umklassifizierungsliste: nur Ziel ETF mit unabhängigem Beleg, alles andere unbelegt", async () => {
+  const { buildReclassifications, parseNasdaqDirectory } = await import("../../scripts/market/build-security-master-reclassification-list.mjs");
+  const ids = ["E00", "E01", "E02", "E03", "E04"];
+  const prev = master(ids.map((i) => row(i, { asset_type: "Stock" })));
+  const next = master([row("E00", { instrument_type: "ETF", eligible_us_equity: false, asset_type: "ETF" }), row("E01", { instrument_type: "ETF", eligible_us_equity: false, asset_type: "ETF" }),
+    row("E02", { instrument_type: "ETF", eligible_us_equity: false, asset_type: "ETF" }), row("E03", { instrument_type: "PREFERRED", eligible_us_equity: false }), row("E04", { instrument_type: "ETF", eligible_us_equity: false, asset_type: "ETF" })]);
+  const directory = parseNasdaqDirectory(["Nasdaq Traded|Symbol|Security Name|Listing Exchange|Market Category|ETF|Round Lot Size|Test Issue|Financial Status|CQS Symbol|NASDAQ Symbol|NextShares",
+    "Y|E00|Alpha Buffer ETF|Z| |Y|100|N||E00|E00|N", "Y|E02|Beta Inc. Common Stock|N| |N|100|N||E02|E02|N", "Y|E03|Gamma ETF|Z| |Y|100|N||E03|E03|N", "Y|E04|Delta Test ETF|Z| |Y|100|Y||E04|E04|N", "File Creation Time: 1202202618:02|||||"].join("\n"));
+  const secMf = new Map([["E01", { cik: 1, seriesId: "S000000001", classId: "C000000001" }], ["E02", { cik: 2, seriesId: "S000000002", classId: "C000000002" }]]);
+  const d = buildReclassifications({ prev, next, prevSha256: SHA, directory, secMf, sourceRun: "t", decidedBy: "t" });
+  assert.deepEqual(d.reclassifications.map((x) => [x.ticker, x.evidence.source]), [["E00", "NASDAQTRADER_SYMBOL_DIRECTORY"], ["E01", "SEC_COMPANY_TICKERS_MF"]]);
+  // E02: Verzeichnis sagt Stammaktie (SEC-Treffer zählt dann nicht); E03: Ziel nicht ETF; E04: Testemission
+  assert.deepEqual(d.unbelegt.map((x) => x.ticker), ["E02", "E03", "E04"]);
+  assert.throws(() => buildReclassifications({ prev, next: { ...next, version: "us-security-master-1.4.0" }, prevSha256: SHA, directory, sourceRun: "t", decidedBy: "t" }), /Versionswechsel/);
 });

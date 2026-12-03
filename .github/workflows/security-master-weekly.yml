@@ -48,6 +48,10 @@ on:
         description: 'Freigabeliste unter docs/data/security-master/ (nur Dateiname, nur mit approved_changes)'
         type: string
         default: 'v130-approved-changes-1.1.0.json'
+      umklassifizierung:
+        description: 'Umklassifizierungsfreigabe unter docs/data/security-master/ (nur Dateiname; Typwechsel bei gleicher Version, gebunden an SHA-256 des Ausgangsstamms; leer = keine)'
+        type: string
+        default: ''
 
 permissions:
   contents: write
@@ -108,6 +112,7 @@ jobs:
           IN_ALLOW_VERSION: ${{ inputs.allow_version_change }}
           IN_APPROVED: ${{ inputs.approved_changes }}
           IN_FREIGABE: ${{ inputs.freigabe }}
+          IN_UMKLASS: ${{ inputs.umklassifizierung }}
         run: |
           set -euo pipefail
           heute="$(date -u +%F)"
@@ -116,6 +121,10 @@ jobs:
           if [ "$IN_APPROVED" = "true" ]; then
             case "${IN_FREIGABE:-}" in ''|*/*|*..*) echo "::error::freigabe: nur ein Dateiname"; exit 2;; esac
             extra+=(--approved-changes "docs/data/security-master/$IN_FREIGABE")
+          fi
+          if [ -n "${IN_UMKLASS:-}" ]; then
+            case "$IN_UMKLASS" in */*|*..*) echo "::error::umklassifizierung: nur ein Dateiname"; exit 2;; esac
+            extra+=(--approved-reclassifications "docs/data/security-master/$IN_UMKLASS")
           fi
           node scripts/market/security-master-refresh-gate.mjs --prev "$PREV" --next "$NEXT" \
             --prev-names "$PREV/company-names.json" --next-names quant/data/market/security-master/company-names.json \

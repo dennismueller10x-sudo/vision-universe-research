@@ -53,7 +53,7 @@ Bisher gab es für den Master keinen Workflow; der letzte Lauf war 34611793308 a
 | G4 | ausgelieferte Zeilen fallen | höchstens −50 |
 | G5 | eine Bestands-`securityId` fehlt oder folgt nicht `core/identity.js` | 0 |
 | G6 | **neue** doppelte `canonical_id` (7 bekannte Doppelungen der Anbieterliste werden ausgewiesen) | 0 |
-| G7 | Wechsel je stabiler `securityId`: `canonical_id` / Instrumenttyp / aktiv → inaktiv / Eignung / Ticker; ausgenommen nur die Paare einer gebundenen Sonderfreigabe (P3) | 25 / 25 / 50 / 50 / 25 |
+| G7 | Wechsel je stabiler `securityId`: `canonical_id` / Instrumenttyp / aktiv → inaktiv / Eignung / Ticker; ausgenommen nur die Paare einer gebundenen Sonderfreigabe (P3) oder Umklassifizierungsfreigabe (gleiche Version, `--approved-reclassifications`, Steuerung 03.12.2026) | 25 / 25 / 50 / 50 / 25 |
 | G8 | Klassifikator-Version wechselt ohne ausdrückliche Freigabe (`allow_version_change`) | – |
 | G9 | Namensschicht: Produktuniversum anders, `securityId` fehlt, Abdeckung fällt, zu viele Namenswechsel | −20 Namen / 200 Wechsel |
 | G10 | Eingaben fehlen, sind unlesbar, Grenzen sind keine endlichen Zahlen ≥ 0, oder das Gate wirft eine Ausnahme (jeder Ausgang schreibt `decision=BLOCKED`) | – |
