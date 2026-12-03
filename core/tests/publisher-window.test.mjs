@@ -87,13 +87,16 @@ test("PW-6 · pages-release.yml: Fenster wird mit imFenster() bestimmt, profile-
    Job-Timeout), die Auslieferung lag 15 min hinter dem Repository (Waechter 17:15 rot). Vertrag: eigene Frist (deploy-pages: timeout) kuerzer
    als der Job-Timeout; ein zweiter Versuch nur nach schnellem Scheitern, nie nach ausgeschoepfter Frist. */
 const DEPLOY_JOB = WF.slice(WF.indexOf("\n  deploy-schnell:\n"), WF.indexOf("\n  indexnow:\n"));
-test("PW-4 · deploy-schnell: Frist je Deploy unter dem Job-Timeout, zweiter Versuch nur nach schnellem Scheitern", () => {
+test("PW-4 · deploy-schnell: Fristen unter dem Job-Timeout, zweiter Versuch auch nach ausgeschoepfter Frist (03.12.2026)", () => {
   const jobTimeout = Number((DEPLOY_JOB.match(/timeout-minutes: (\d+)/) || [])[1]);
   const fristen = [...DEPLOY_JOB.matchAll(/uses: actions\/deploy-pages@v4\s+with:\s+timeout: (\d+)/g)].map((m) => Number(m[1]));
   assert.equal(fristen.length, 2, "beide Deploy-Versuche haben eine eigene Frist");
-  for (const f of fristen) assert.ok(f >= 120000 && f <= 300000, "Frist " + f + " ms: nicht kuerzer als p95 (127 s) und nicht laenger als 5 min");
-  assert.ok(fristen[0] / 60000 + 2 < jobTimeout, "erster Versuch + 2 min Wartezeit passen vor dem Job-Timeout (" + jobTimeout + " min)");
-  assert.match(DEPLOY_JOB, /if \[ "\$d" -lt 90 \]; then echo "retry=true"/, "zweiter Versuch nur, wenn der erste unter 90 s scheiterte");
+  for (const f of fristen) assert.ok(f >= 120000 && f <= 300000, "Frist " + f + " ms: nicht kuerzer als 2 min und nicht laenger als 5 min");
+  const wait = Math.max(...[...DEPLOY_JOB.matchAll(/echo "wait=(\d+)"/g)].map((m) => Number(m[1])));
+  assert.ok((fristen[0] + fristen[1]) / 60000 + wait / 60 + 1 < jobTimeout, "beide Fristen + laengste Wartezeit + 1 min passen vor dem Job-Timeout (" + jobTimeout + " min)");
+  assert.match(DEPLOY_JOB, /echo "retry=true" >> "\$GITHUB_OUTPUT"/, "zweiter Versuch immer, auch nach ausgeschoepfter Frist");
+  assert.doesNotMatch(DEPLOY_JOB, /if \[ "\$d" -lt 90 \]; then echo "retry=true"/, "kein zweiter Versuch mehr nur nach schnellem Scheitern");
   assert.match(DEPLOY_JOB, /steps\.dauer\.outputs\.retry == 'true'/);
-  assert.match(DEPLOY_JOB, /if: steps\.deployment\.outcome == 'failure' && steps\.dauer\.outputs\.retry != 'true'\s+run: exit 1/, "ausgeschoepfte Frist endet rot, ohne zweiten Versuch");
+  assert.match(DEPLOY_JOB, /id: deployment2\n\s+if: steps\.dauer\.outputs\.retry == 'true'/);
+  assert.doesNotMatch(DEPLOY_JOB.slice(DEPLOY_JOB.indexOf("id: deployment2")), /continue-on-error/, "scheitert auch der zweite Versuch, endet der Lauf rot");
 });
