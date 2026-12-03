@@ -4,7 +4,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
-import {applyDeferral,deliveryDeferral,inExchangeWindow,deferralDeadline,readMarker,DEFER_MAX_GOOD_AGE_HOURS} from '../backlog-slo.mjs';
+import {applyDeferral,deliveryDeferral,inExchangeWindow,deferralDeadline,readMarker,DEFER_MAX_GOOD_AGE_HOURS,applyTaktDeferral,listRunningTakts} from '../backlog-slo.mjs';
 import {buildAggregate} from '../refresh-slo-aggregate.mjs';
 
 const T=s=>Date.parse(s);
@@ -63,6 +63,46 @@ test('DD-7 Aggregat traegt den Aufschub; Marker lesen scheitert still; Verdrahtu
  const body=Buffer.from(JSON.stringify(marker())).toString('base64');
  assert.equal(readMarker('o/r',()=>Buffer.from(JSON.stringify({content:body}))).reason,'profile-source');
  const src=readFileSync(fileURLToPath(new URL('../backlog-slo.mjs',import.meta.url)),'utf8');
- assert.match(src,/applyDeferral\(final,readMarker\(process\.env\.GITHUB_REPOSITORY\)\)/);
+ assert.match(src,/applyDeferral\(final,marker\)/);assert.match(src,/applyTaktDeferral\(final,marker,/);
  assert.doesNotMatch(applyDeferral.toString()+deliveryDeferral.toString(),/writeFile|execFile|rollback|disable|workflow run/,'die Entscheidung ist rein und ohne Schreibzugriff');
+});
+
+/* --- Takt-Lauf selbst (enge Regel, Steuerung 03.12.2026): 12:57 am 02.12., GOOD 12:48, Pages-Deploy ~13:10, Takt 12:10 lief bis 13:11 --- */
+const TB='2026-12-02T12:48:26.417Z',NOW_1257=T('2026-12-02T12:57:23Z');
+const taktV=(o={})=>verdict({lastSuccessfulConsumerBuild:TB,consumerBuildAgeHours:0.1,...o});
+const taktMarker=(o={})=>({schema:1,reason:'refresh',runId:'46878390743',at:'2026-12-02T12:51:00Z',...o});
+const running=(o={})=>[{created_at:'2026-12-02T12:10:10Z',status:'in_progress',...o}];
+
+test('DT-1 Takt-Marker juenger als 45 min zur GOOD-Generation: WARNING; aelter: CRITICAL',()=>{
+ const v=applyTaktDeferral(taktV(),taktMarker(),[],NOW_1257);
+ assert.deepEqual([v.publicationSLO,v.status,v.exitCode,v.deliveryDeferred.basis],['WARNING','WARNING',0,'TAKT_MARKER']);
+ assert.equal(applyTaktDeferral(taktV(),taktMarker(),[],T('2026-12-02T13:36:01Z')).status,'CRITICAL','Marker 45 min alt');
+ assert.equal(applyTaktDeferral(taktV(),taktMarker(),[],T('2026-12-02T13:35:59Z')).status,'WARNING','knapp unter 45 min');
+});
+test('DT-2 Takt-Lauf laeuft noch (auf main, seit hoechstens 3 h, GOOD aus diesem Lauf): WARNING; sonst CRITICAL',()=>{
+ const v=applyTaktDeferral(taktV(),null,running(),NOW_1257);
+ assert.deepEqual([v.status,v.deliveryDeferred.basis],['WARNING','TAKT_RUN_IN_PROGRESS']);
+ assert.equal(applyTaktDeferral(taktV(),null,running({created_at:'2026-12-02T09:50:00Z'}),NOW_1257).status,'CRITICAL','Lauf haengt laenger als 3 h');
+ assert.equal(applyTaktDeferral(taktV(),null,running({status:'completed'}),NOW_1257).status,'CRITICAL','Lauf ist fertig');
+ assert.equal(applyTaktDeferral(taktV(),null,running({created_at:'2026-12-02T12:55:00Z'}),NOW_1257).status,'CRITICAL','GOOD stammt nicht aus diesem Lauf (frueher gebaut)');
+ assert.equal(applyTaktDeferral(taktV(),null,[],NOW_1257).status,'CRITICAL','kein Lauf, kein Marker');
+});
+test('DT-3 Gegenproben: GOOD aelter als 2,5 h, falscher Grund/Schema, Marker passt nicht zum Bau, andere Ursachen',()=>{
+ assert.equal(applyTaktDeferral(taktV({consumerBuildAgeHours:2.6}),taktMarker(),running(),NOW_1257).status,'CRITICAL');
+ assert.equal(applyTaktDeferral(taktV({consumerBuildAgeHours:2.5}),taktMarker(),[],NOW_1257).status,'WARNING','genau 2,5 h gilt noch');
+ assert.equal(applyTaktDeferral(taktV(),taktMarker({reason:'profile-source'}),[],NOW_1257).status,'CRITICAL','profile-source-Marker faellt unter die andere Regel');
+ assert.equal(applyTaktDeferral(taktV(),taktMarker({schema:2}),[],NOW_1257).status,'CRITICAL');
+ assert.equal(applyTaktDeferral(taktV(),taktMarker({at:'2026-12-02T12:30:00Z'}),[],NOW_1257).status,'CRITICAL','Marker vor dem Bau');
+ assert.equal(applyTaktDeferral(taktV(),taktMarker({at:'2026-12-02T14:30:00Z'}),[],T('2026-12-02T14:40:00Z')).status,'CRITICAL','Marker lange nach dem Bau');
+ assert.equal(applyTaktDeferral(taktV({productionState:'VERIFIED'}),taktMarker(),running(),NOW_1257).status,'CRITICAL');
+ assert.equal(applyTaktDeferral(taktV({productionReason:'DELIVERY_ABSENT'}),taktMarker(),running(),NOW_1257).status,'CRITICAL');
+ const other=applyTaktDeferral(taktV({freezeSLO:'CRITICAL'}),taktMarker(),[],NOW_1257);
+ assert.equal(other.publicationSLO,'WARNING');assert.equal(other.status,'CRITICAL');assert.equal(other.exitCode,1);
+ const same=taktV();assert.equal(applyTaktDeferral(same,null,[],NOW_1257),same);
+});
+test('DT-4 Laufliste lesen: Fehler liefern nichts (streng); nur laufende Laeufe von main',()=>{
+ assert.deepEqual(listRunningTakts('o/r',()=>{throw Error('x');}),[]);
+ const calls=[];const r=listRunningTakts('o/r',p=>{calls.push(p);return Buffer.from(JSON.stringify({workflow_runs:[{created_at:'2026-12-02T12:10:10Z',status:'in_progress',id:1,secret:'x'}]}));});
+ assert.deepEqual(r,[{created_at:'2026-12-02T12:10:10Z',status:'in_progress'}]);
+ assert.match(calls[0],/company-intelligence-refresh\.yml\/runs\?branch=main&status=in_progress/);
 });

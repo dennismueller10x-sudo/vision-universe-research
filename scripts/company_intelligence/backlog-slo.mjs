@@ -107,7 +107,7 @@ export function deliveryDeferral(verdict,marker,now=Date.now()){
  if(at<build-10*60e3||at>build+90*60e3||now<at)return null;
  const deadline=deferralDeadline(at);
  if(now>deadline)return null;
- return {state:'DELIVERY_DEFERRED',markerAt:new Date(at).toISOString(),markerRunId:typeof marker.runId==='string'?marker.runId.slice(0,24):null,deadline:new Date(deadline).toISOString(),goodAgeHours:age};
+ return {state:'DELIVERY_DEFERRED',basis:'PROFILE_SOURCE_MARKER',markerAt:new Date(at).toISOString(),markerRunId:typeof marker.runId==='string'?marker.runId.slice(0,24):null,deadline:new Date(deadline).toISOString(),goodAgeHours:age};
 }
 const SLO_KEYS=['refreshSLO','buildSLO','publicationSLO','freezeSLO','runtimeSLO','blockedByOperatorSLO'];
 export function applyDeferral(verdict,marker,now=Date.now()){
@@ -117,6 +117,35 @@ export function applyDeferral(verdict,marker,now=Date.now()){
  // Gesamturteil nur senken, wenn keine andere Komponente CRITICAL ist (sonst bleibt es, wie es ist)
  if(verdict.status==='CRITICAL'&&!SLO_KEYS.some(k=>k!=='publicationSLO'&&verdict[k]==='CRITICAL')){out.status='WARNING';out.exitCode=0;}
  return out;
+}
+/* Takt-Lauf selbst (Steuerung 03.12.2026, enge Regel): Ein Health-Lauf im Raster :57 kann in den Pages-Schritt eines Takts fallen (12:57 am 02.12.: GOOD 12:48, Pages-Deploy ~13:10).
+   Das ist ein kurzer, beabsichtigter Mismatch und WARNING, aber nur solange der Takt-Lauf selbst noch laeuft (Lauf auf main, seit hoechstens 3 h, GOOD wurde in diesem Lauf gebaut)
+   ODER sein Marker (reason refresh) juenger als 45 min ist und zur GOOD-Generation gehoert (-10 min bis +90 min um den Bau); GOOD hoechstens 2,5 h alt. Danach CRITICAL.
+   Ohne Lauf und ohne Marker bleibt es CRITICAL. runs: laufende Laeufe von company-intelligence-refresh.yml auf main [{created_at,status}]. */
+export const TAKT_MARKER_MAX_MINUTES=45,TAKT_RUN_MAX_HOURS=3,TAKT_MAX_GOOD_AGE_HOURS=2.5;
+export function taktDeferral(verdict,marker,runs,now=Date.now()){
+ if(!verdict||verdict.productionState!=='MISMATCH'||verdict.productionReason!=='DELIVERY_GENERATION_OR_SCOPE_MISMATCH'||verdict.publicationSLO!=='CRITICAL')return null;
+ const build=Date.parse(verdict.lastSuccessfulConsumerBuild),age=verdict.consumerBuildAgeHours;
+ if(!Number.isFinite(build)||!Number.isFinite(age)||age>TAKT_MAX_GOOD_AGE_HOURS)return null;
+ const at=Date.parse(marker?.at);
+ if(marker?.schema===1&&marker.reason==='refresh'&&Number.isFinite(at)&&at>=build-10*60e3&&at<=build+90*60e3&&now>=at&&now-at<TAKT_MARKER_MAX_MINUTES*60e3)
+  return {state:'DELIVERY_DEFERRED',basis:'TAKT_MARKER',markerAt:new Date(at).toISOString(),deadline:new Date(at+TAKT_MARKER_MAX_MINUTES*60e3).toISOString(),goodAgeHours:age};
+ for(const r of Array.isArray(runs)?runs:[]){
+  const started=Date.parse(r?.created_at);
+  if(r?.status==='in_progress'&&Number.isFinite(started)&&started<=now&&now-started<=TAKT_RUN_MAX_HOURS*3600e3&&build>=started-5*60e3)
+   return {state:'DELIVERY_DEFERRED',basis:'TAKT_RUN_IN_PROGRESS',markerAt:null,deadline:new Date(started+TAKT_RUN_MAX_HOURS*3600e3).toISOString(),goodAgeHours:age};
+ }
+ return null;
+}
+export function applyTaktDeferral(verdict,marker,runs,now=Date.now()){
+ const d=taktDeferral(verdict,marker,runs,now);
+ if(!d)return verdict;
+ const out={...verdict,publicationSLO:'WARNING',deliveryDeferred:d};
+ if(verdict.status==='CRITICAL'&&!SLO_KEYS.some(k=>k!=='publicationSLO'&&verdict[k]==='CRITICAL')){out.status='WARNING';out.exitCode=0;}
+ return out;
+}
+export function listRunningTakts(repo,ghApi=gh){
+ try{return (JSON.parse(Buffer.from(ghApi(`repos/${repo}/actions/workflows/${REFRESH_WORKFLOW}/runs?branch=main&status=in_progress&per_page=5`)).toString('utf8')).workflow_runs||[]).map(r=>({created_at:r.created_at,status:r.status}));}catch{return [];}
 }
 export function readMarker(repo,ghApi=gh){
  try{const r=JSON.parse(Buffer.from(ghApi(`repos/${repo}/contents/company-intelligence/release-marker.json?ref=main`)).toString('utf8'));
@@ -179,7 +208,9 @@ if(process.argv[1]&&import.meta.url===new URL('file://'+process.argv[1]).href){
  }catch(e){console.log('::warning::Rueckstandsquote nicht lesbar, Stempel-Urteil bleibt: '+String(e?.message||e).slice(0,120));}
  // Aufgeschobene Auslieferung: unabhaengig vom Rueckstandsurteil; ein Fehler beim Lesen des Markers laesst das strenge Urteil stehen.
  try{
-  const deferred=applyDeferral(final,readMarker(process.env.GITHUB_REPOSITORY));
+  const marker=readMarker(process.env.GITHUB_REPOSITORY);
+  let deferred=applyDeferral(final,marker);
+  if(deferred===final)deferred=applyTaktDeferral(final,marker,deferred===final&&final.productionState==='MISMATCH'?listRunningTakts(process.env.GITHUB_REPOSITORY):[]);
   if(deferred!==final){final=deferred;console.log(`::notice::Company Intelligence: Auslieferung aufgeschoben (DELIVERY_DEFERRED) bis zum Sammelrelease, Marker ${final.deliveryDeferred.markerAt}, spaetestens ${final.deliveryDeferred.deadline}`);}
  }catch{}
  writeFileSync(file,JSON.stringify(final,null,2)+'\n');console.log(JSON.stringify(final));
