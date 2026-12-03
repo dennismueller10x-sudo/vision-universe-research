@@ -1,11 +1,11 @@
 {
   "schemaVersion": "vu-realtime-browser-qa-1.1.0",
   "auftrag": "Owner 17.09.2026 §19/§20: Realtime auf der Aktienseite, im echten Browser",
-  "checkedAt": "2026-12-03T14:43:48.127Z",
+  "checkedAt": "2026-12-03T14:59:20.723Z",
   "origin": "https://research.visionuniverse.de",
   "session": {
     "phase": "REGULAR",
-    "localTime": "09:43:48",
+    "localTime": "09:59:20",
     "isOpen": true
   },
   "mode": "WORKTREE",
@@ -15,9 +15,9 @@
     {
       "symbol": "AAPL",
       "prices": {
-        "kopf": 309.8,
-        "chart": 345.89,
-        "kopfText": "309,80 €−1,44 % heute",
+        "kopf": 309.08,
+        "chart": 345.09,
+        "kopfText": "309,08 €−1,67 % heute",
         "deviation": null
       },
       "connected": true,
@@ -25,9 +25,9 @@
       "subscribed": [
         "AAPL"
       ],
-      "ticks": 24,
-      "firstTickMs": 249,
-      "chartUpdatesAfterLoad": 23,
+      "ticks": 32,
+      "firstTickMs": 2746,
+      "chartUpdatesAfterLoad": 30,
       "surface": {
         "intradayChart": true,
         "aktiverZeitraum": "1T",
@@ -38,26 +38,27 @@
         "quellenText": "Tagesverlauf heute: seit Vortagesschluss 350,95 $ · 5-Minuten-Kurse, fortgeschrieben mit dem laufenden Kurs"
       },
       "labels": [
+        "Heute · Stand 09:35 · nicht aktuell",
         "Markt geöffnet · Live"
       ],
       "latencyMs": {
-        "samples": 24,
-        "providerToCloudflare": 31,
-        "cloudflareToClient": 884,
-        "endToEnd": 915,
-        "max": 1158
+        "samples": 32,
+        "providerToCloudflare": 26,
+        "cloudflareToClient": 644,
+        "endToEnd": 670,
+        "max": 1134
       },
       "consoleErrors": [
-        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+        "Failed to load resource: the server responded with a status of 404 (Not Found) [https://research.visionuniverse.de/discover/logos/credits/AA.json]"
       ],
       "verdict": "TICKS"
     },
     {
       "symbol": "NVDA",
       "prices": {
-        "kopf": 132.58,
-        "chart": 148.02,
-        "kopfText": "132,58 €−2,44 % heute",
+        "kopf": 133.32,
+        "chart": 148.85,
+        "kopfText": "133,32 €−1,89 % heute",
         "deviation": null
       },
       "connected": true,
@@ -65,9 +66,9 @@
       "subscribed": [
         "NVDA"
       ],
-      "ticks": 32,
+      "ticks": 25,
       "firstTickMs": 249,
-      "chartUpdatesAfterLoad": 7,
+      "chartUpdatesAfterLoad": 20,
       "surface": {
         "intradayChart": true,
         "aktiverZeitraum": "1T",
@@ -75,56 +76,143 @@
         "eintagGrund": null,
         "sourceState": "REALTIME",
         "sourceReason": "freshTick",
-        "quellenText": "Tagesverlauf heute: seit Vortagesschluss 151,72 $ · Live-Kurse im Minutentakt (Kursreferenz aus einem Teilmarkt)"
+        "quellenText": "Tagesverlauf heute: seit Vortagesschluss 151,72 $ · 5-Minuten-Kurse, fortgeschrieben mit dem laufenden Kurs"
       },
       "labels": [
         "Markt geöffnet · Live"
       ],
       "latencyMs": {
-        "samples": 32,
-        "providerToCloudflare": 5637,
-        "cloudflareToClient": 566,
-        "endToEnd": 6203,
-        "max": 7413
+        "samples": 25,
+        "providerToCloudflare": 5094,
+        "cloudflareToClient": 720,
+        "endToEnd": 5814,
+        "max": 8043
       },
       "consoleErrors": [
-        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+        "Failed to load resource: the server responded with a status of 404 (Not Found) [https://research.visionuniverse.de/discover/logos/credits/NV.json]"
       ],
       "verdict": "TICKS"
     },
     {
-      "symbol": "AFG",
+      "symbol": "MSFT",
       "prices": {
-        "kopf": 141.27,
-        "chart": 157.75,
-        "kopfText": "141,27 €−0,13 % zum Vortag",
+        "kopf": 419.15,
+        "chart": 467.98,
+        "kopfText": "419,15 €−1,80 % heute",
         "deviation": null
       },
       "connected": true,
       "streamState": "OPEN",
       "subscribed": [
-        "AFG"
+        "MSFT"
       ],
-      "ticks": 0,
-      "firstTickMs": null,
-      "chartUpdatesAfterLoad": 0,
+      "ticks": 33,
+      "firstTickMs": 250,
+      "chartUpdatesAfterLoad": 32,
       "surface": {
         "intradayChart": true,
         "aktiverZeitraum": "1T",
         "eintagVerfuegbar": true,
         "eintagGrund": null,
-        "sourceState": "STALE",
-        "sourceReason": "currentSessionMissing",
-        "quellenText": "Tagesverlauf heute: seit Vortagesschluss 157,94 $ · 5-Minuten-Kurse"
+        "sourceState": "REALTIME",
+        "sourceReason": "freshTick",
+        "quellenText": "Tagesverlauf heute: seit Vortagesschluss 476,54 $ · 5-Minuten-Kurse, fortgeschrieben mit dem laufenden Kurs"
       },
       "labels": [
-        "Letzter Handelstag · 2026-12-02 · heutige Kurse fehlen"
+        "Markt geöffnet · Live"
       ],
-      "latencyMs": null,
+      "latencyMs": {
+        "samples": 33,
+        "providerToCloudflare": 5956,
+        "cloudflareToClient": 989,
+        "endToEnd": 6945,
+        "max": 7707
+      },
       "consoleErrors": [
-        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+        "Failed to load resource: the server responded with a status of 404 (Not Found) [https://research.visionuniverse.de/discover/logos/credits/MS.json]"
       ],
-      "verdict": "CONNECTED_NO_TRADE"
+      "verdict": "TICKS"
+    },
+    {
+      "symbol": "VLO",
+      "prices": {
+        "kopf": 317.24,
+        "chart": 354.2,
+        "kopfText": "317,24 €−0,71 % heute",
+        "deviation": null
+      },
+      "connected": true,
+      "streamState": "OPEN",
+      "subscribed": [
+        "VLO"
+      ],
+      "ticks": 5,
+      "firstTickMs": 249,
+      "chartUpdatesAfterLoad": 4,
+      "surface": {
+        "intradayChart": true,
+        "aktiverZeitraum": "1T",
+        "eintagVerfuegbar": true,
+        "eintagGrund": null,
+        "sourceState": "REALTIME",
+        "sourceReason": "freshTick",
+        "quellenText": "Tagesverlauf heute: seit Vortagesschluss 356,72 $ · 5-Minuten-Kurse, fortgeschrieben mit dem laufenden Kurs"
+      },
+      "labels": [
+        "Markt geöffnet · Live"
+      ],
+      "latencyMs": {
+        "samples": 5,
+        "providerToCloudflare": 5622,
+        "cloudflareToClient": 1125,
+        "endToEnd": 6747,
+        "max": 7644
+      },
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found) [https://research.visionuniverse.de/discover/logos/credits/VL.json]"
+      ],
+      "verdict": "TICKS"
+    },
+    {
+      "symbol": "PANW",
+      "prices": {
+        "kopf": 416.66,
+        "chart": 465.2,
+        "kopfText": "416,66 €+14,98 % heute",
+        "deviation": null
+      },
+      "connected": true,
+      "streamState": "OPEN",
+      "subscribed": [
+        "PANW"
+      ],
+      "ticks": 24,
+      "firstTickMs": 1999,
+      "chartUpdatesAfterLoad": 22,
+      "surface": {
+        "intradayChart": true,
+        "aktiverZeitraum": "1T",
+        "eintagVerfuegbar": true,
+        "eintagGrund": null,
+        "sourceState": "REALTIME",
+        "sourceReason": "freshTick",
+        "quellenText": "Tagesverlauf heute: seit Vortagesschluss 404,58 $ · 5-Minuten-Kurse, fortgeschrieben mit dem laufenden Kurs"
+      },
+      "labels": [
+        "Heute · Stand 09:40 · nicht aktuell",
+        "Markt geöffnet · Live"
+      ],
+      "latencyMs": {
+        "samples": 24,
+        "providerToCloudflare": 6049,
+        "cloudflareToClient": 878,
+        "endToEnd": 6927,
+        "max": 8375
+      },
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found) [https://research.visionuniverse.de/discover/logos/credits/PA.json]"
+      ],
+      "verdict": "TICKS"
     }
   ],
   "reconnect": {
@@ -134,7 +222,7 @@
       "label": "Markt geöffnet · Live"
     },
     "nachAbriss": {
-      "state": "RECONNECTING",
+      "state": "IDLE",
       "connected": false,
       "label": "Markt geöffnet · Live",
       "chartDa": true
@@ -144,18 +232,18 @@
       "connected": true,
       "label": "Markt geöffnet · Live",
       "stats": {
-        "opens": 2,
+        "opens": 3,
         "closes": 1,
         "errors": 0,
-        "messages": 12,
-        "ticks": 8,
+        "messages": 11,
+        "ticks": 6,
         "denied": 0,
         "retries": 1,
         "subscribes": 1,
         "unsubscribes": 0,
         "notifications": 13,
-        "lastMessageAt": "2026-12-03T14:48:48.224Z",
-        "lastTickAt": "2026-12-03T14:48:48.224Z",
+        "lastMessageAt": "2026-12-03T15:06:01.747Z",
+        "lastTickAt": "2026-12-03T15:06:01.747Z",
         "state": "OPEN",
         "reason": null,
         "symbols": 1,
@@ -185,8 +273,8 @@
       "question": "jede Aktienseite verbindet sich mit dem Strom",
       "ok": true,
       "detail": {
-        "verbunden": 3,
-        "von": 3
+        "verbunden": 5,
+        "von": 5
       }
     },
     {
@@ -194,8 +282,8 @@
       "question": "AAPL und NVDA liefern Kurse ohne Neuladen",
       "ok": true,
       "detail": [
-        "AAPL:24",
-        "NVDA:32"
+        "AAPL:32",
+        "NVDA:25"
       ]
     },
     {
@@ -211,7 +299,10 @@
       "detail": {
         "charts": [
           "AAPL",
-          "NVDA"
+          "NVDA",
+          "MSFT",
+          "VLO",
+          "PANW"
         ],
         "ohneTagesverlauf": []
       }
@@ -221,42 +312,18 @@
       "question": "Kopf und Chart zeigen denselben Kurs",
       "ok": true,
       "detail": [
-        "AAPL: {\"kopf\":309.8,\"chart\":345.89,\"kopfText\":\"309,80 €−1,44 % heute\",\"deviation\":null}",
-        "NVDA: {\"kopf\":132.58,\"chart\":148.02,\"kopfText\":\"132,58 €−2,44 % heute\",\"deviation\":null}",
-        "AFG: {\"kopf\":141.27,\"chart\":157.75,\"kopfText\":\"141,27 €−0,13 % zum Vortag\",\"deviation\":null}"
+        "AAPL: {\"kopf\":309.08,\"chart\":345.09,\"kopfText\":\"309,08 €−1,67 % heute\",\"deviation\":null}",
+        "NVDA: {\"kopf\":133.32,\"chart\":148.85,\"kopfText\":\"133,32 €−1,89 % heute\",\"deviation\":null}",
+        "MSFT: {\"kopf\":419.15,\"chart\":467.98,\"kopfText\":\"419,15 €−1,80 % heute\",\"deviation\":null}",
+        "VLO: {\"kopf\":317.24,\"chart\":354.2,\"kopfText\":\"317,24 €−0,71 % heute\",\"deviation\":null}",
+        "PANW: {\"kopf\":416.66,\"chart\":465.2,\"kopfText\":\"416,66 €+14,98 % heute\",\"deviation\":null}"
       ]
     },
     {
       "id": "dreiWelten",
       "question": "Technical, Quant und Discover zeigen denselben Live-Kurs und 1T-Verlauf (AFG, NVDA)",
-      "ok": false,
-      "detail": [
-        {
-          "symbol": "NVDA",
-          "gleicheProben": 20,
-          "proben": 20,
-          "letzteProbe": {
-            "discover": "151,72",
-            "quant": "151,72",
-            "technical": "151,72"
-          },
-          "eintag": {
-            "discover": {
-              "frei": true,
-              "punkte": 2
-            },
-            "quant": {
-              "frei": true,
-              "punkte": 78
-            },
-            "technical": {
-              "frei": true,
-              "punkte": 78
-            }
-          },
-          "ok": false
-        }
-      ]
+      "ok": true,
+      "detail": []
     },
     {
       "id": "keineFehler",
@@ -265,7 +332,9 @@
       "detail": [
         "AAPL",
         "NVDA",
-        "AFG"
+        "MSFT",
+        "VLO",
+        "PANW"
       ]
     },
     {
@@ -273,9 +342,11 @@
       "question": "ein Titel mit bestaetigtem Trade zeigt 'Markt geoeffnet · Live' (ohne Trade: 'heutige Kurse fehlen')",
       "ok": true,
       "detail": [
-        "AAPL: [\"Markt geöffnet · Live\"]",
+        "AAPL: [\"Heute · Stand 09:35 · nicht aktuell\",\"Markt geöffnet · Live\"]",
         "NVDA: [\"Markt geöffnet · Live\"]",
-        "AFG: [\"Letzter Handelstag · 2026-12-02 · heutige Kurse fehlen\"]"
+        "MSFT: [\"Markt geöffnet · Live\"]",
+        "VLO: [\"Markt geöffnet · Live\"]",
+        "PANW: [\"Heute · Stand 09:40 · nicht aktuell\",\"Markt geöffnet · Live\"]"
       ]
     },
     {
@@ -289,7 +360,7 @@
       "question": "nach dem Abriss ist der Strom nicht mehr verbunden",
       "ok": true,
       "detail": {
-        "state": "RECONNECTING",
+        "state": "IDLE",
         "connected": false,
         "label": "Markt geöffnet · Live",
         "chartDa": true
@@ -300,7 +371,7 @@
       "question": "der Chart bleibt nach dem Abriss stehen (kein leerer Chart)",
       "ok": true,
       "detail": {
-        "state": "RECONNECTING",
+        "state": "IDLE",
         "connected": false,
         "label": "Markt geöffnet · Live",
         "chartDa": true
@@ -315,18 +386,18 @@
         "connected": true,
         "label": "Markt geöffnet · Live",
         "stats": {
-          "opens": 2,
+          "opens": 3,
           "closes": 1,
           "errors": 0,
-          "messages": 12,
-          "ticks": 8,
+          "messages": 11,
+          "ticks": 6,
           "denied": 0,
           "retries": 1,
           "subscribes": 1,
           "unsubscribes": 0,
           "notifications": 13,
-          "lastMessageAt": "2026-12-03T14:48:48.224Z",
-          "lastTickAt": "2026-12-03T14:48:48.224Z",
+          "lastMessageAt": "2026-12-03T15:06:01.747Z",
+          "lastTickAt": "2026-12-03T15:06:01.747Z",
           "state": "OPEN",
           "reason": null,
           "symbols": 1,
@@ -373,54 +444,29 @@
     }
   ],
   "result": "FAIL",
-  "reason": "dreiWelten,keineFehler",
+  "reason": "keineFehler",
   "dreiWelten": [
     {
       "symbol": "NVDA",
-      "gleicheProben": 20,
+      "gleicheProben": 1,
       "proben": 20,
       "letzteProbe": {
         "discover": "151,72",
-        "quant": "151,72",
-        "technical": "151,72"
+        "quant": "148,90",
+        "technical": "148,90"
       },
       "eintag": {
         "discover": {
           "frei": true,
-          "punkte": 2
+          "punkte": 5
         },
         "quant": {
           "frei": true,
-          "punkte": 78
+          "punkte": 5
         },
         "technical": {
           "frei": true,
-          "punkte": 78
-        }
-      },
-      "ok": false
-    },
-    {
-      "symbol": "AFG",
-      "gleicheProben": 20,
-      "proben": 20,
-      "letzteProbe": {
-        "discover": "157,73",
-        "quant": "157,73",
-        "technical": "157,73"
-      },
-      "eintag": {
-        "discover": {
-          "frei": true,
-          "punkte": 78
-        },
-        "quant": {
-          "frei": true,
-          "punkte": 78
-        },
-        "technical": {
-          "frei": true,
-          "punkte": 78
+          "punkte": 5
         }
       },
       "ok": true
