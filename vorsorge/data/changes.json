@@ -1,6 +1,6 @@
 {
  "version": "vorsorge-monitor-1.0.0",
- "asOf": "2026-12-01",
+ "asOf": "2026-12-02",
  "events": [
   {
    "type": "COST_CHANGE",
@@ -74,13 +74,31 @@
    "category": "PRODUCT_CHANGE"
   },
   {
+   "type": "CLOSED_OR_DELISTED",
+   "symbol": "PONX",
+   "from": "ACTIVE",
+   "to": "INACTIVE",
+   "text": "PONX wird nicht mehr gehandelt (geschlossen oder delistet).",
+   "asOf": "2026-12-02",
+   "category": "PRODUCT_CHANGE",
+   "relevance": "LOW"
+  },
+  {
    "type": "NEW_LISTING",
+   "symbol": "SST",
+   "text": "SST ist neu im ETF-Verzeichnis.",
+   "asOf": "2026-12-02",
+   "category": "PRODUCT_CHANGE",
+   "relevance": "LOW"
+  },
+  {
+   "type": "DATA_REVIEW",
    "symbol": null,
-   "count": 23,
+   "count": 4,
    "relevance": "LOW",
-   "asOf": "2026-12-01",
-   "text": "23 weitere Listings neu im Verzeichnis (z. B. AMUTF, DGLEF, GXDFF, IABUF, ICLUF).",
-   "category": "PRODUCT_CHANGE"
+   "asOf": "2026-12-02",
+   "text": "4 Listings haben die Datenprüfung bestanden und sind jetzt vollständig analysierbar (z. B. DPRE, NPFE, SSMG, VEM).",
+   "category": "DATA_UPDATE"
   }
  ],
  "unmonitored": [
@@ -110,164 +128,55 @@
  },
  "rawEvents": [
   {
-   "type": "NEW_LISTING",
-   "symbol": "AMUTF",
-   "text": "AMUTF ist neu im ETF-Verzeichnis.",
-   "asOf": "2026-12-01",
+   "type": "STATUS_CHANGE",
+   "symbol": "DPRE",
+   "from": "REVIEW",
+   "to": "ACTIVE",
+   "text": "Status von DPRE: REVIEW → ACTIVE.",
+   "asOf": "2026-12-02",
+   "category": "PRODUCT_CHANGE"
+  },
+  {
+   "type": "STATUS_CHANGE",
+   "symbol": "NPFE",
+   "from": "REVIEW",
+   "to": "ACTIVE",
+   "text": "Status von NPFE: REVIEW → ACTIVE.",
+   "asOf": "2026-12-02",
+   "category": "PRODUCT_CHANGE"
+  },
+  {
+   "type": "CLOSED_OR_DELISTED",
+   "symbol": "PONX",
+   "from": "ACTIVE",
+   "to": "INACTIVE",
+   "text": "PONX wird nicht mehr gehandelt (geschlossen oder delistet).",
+   "asOf": "2026-12-02",
+   "category": "PRODUCT_CHANGE"
+  },
+  {
+   "type": "STATUS_CHANGE",
+   "symbol": "SSMG",
+   "from": "REVIEW",
+   "to": "ACTIVE",
+   "text": "Status von SSMG: REVIEW → ACTIVE.",
+   "asOf": "2026-12-02",
    "category": "PRODUCT_CHANGE"
   },
   {
    "type": "NEW_LISTING",
-   "symbol": "DGLEF",
-   "text": "DGLEF ist neu im ETF-Verzeichnis.",
-   "asOf": "2026-12-01",
+   "symbol": "SST",
+   "text": "SST ist neu im ETF-Verzeichnis.",
+   "asOf": "2026-12-02",
    "category": "PRODUCT_CHANGE"
   },
   {
-   "type": "NEW_LISTING",
-   "symbol": "GXDFF",
-   "text": "GXDFF ist neu im ETF-Verzeichnis.",
-   "asOf": "2026-12-01",
-   "category": "PRODUCT_CHANGE"
-  },
-  {
-   "type": "NEW_LISTING",
-   "symbol": "IABUF",
-   "text": "IABUF ist neu im ETF-Verzeichnis.",
-   "asOf": "2026-12-01",
-   "category": "PRODUCT_CHANGE"
-  },
-  {
-   "type": "NEW_LISTING",
-   "symbol": "ICLUF",
-   "text": "ICLUF ist neu im ETF-Verzeichnis.",
-   "asOf": "2026-12-01",
-   "category": "PRODUCT_CHANGE"
-  },
-  {
-   "type": "NEW_LISTING",
-   "symbol": "IDCIF",
-   "text": "IDCIF ist neu im ETF-Verzeichnis.",
-   "asOf": "2026-12-01",
-   "category": "PRODUCT_CHANGE"
-  },
-  {
-   "type": "NEW_LISTING",
-   "symbol": "IESGF",
-   "text": "IESGF ist neu im ETF-Verzeichnis.",
-   "asOf": "2026-12-01",
-   "category": "PRODUCT_CHANGE"
-  },
-  {
-   "type": "NEW_LISTING",
-   "symbol": "IGLIF",
-   "text": "IGLIF ist neu im ETF-Verzeichnis.",
-   "asOf": "2026-12-01",
-   "category": "PRODUCT_CHANGE"
-  },
-  {
-   "type": "NEW_LISTING",
-   "symbol": "IHTOF",
-   "text": "IHTOF ist neu im ETF-Verzeichnis.",
-   "asOf": "2026-12-01",
-   "category": "PRODUCT_CHANGE"
-  },
-  {
-   "type": "NEW_LISTING",
-   "symbol": "IMLPF",
-   "text": "IMLPF ist neu im ETF-Verzeichnis.",
-   "asOf": "2026-12-01",
-   "category": "PRODUCT_CHANGE"
-  },
-  {
-   "type": "NEW_LISTING",
-   "symbol": "IPREF",
-   "text": "IPREF ist neu im ETF-Verzeichnis.",
-   "asOf": "2026-12-01",
-   "category": "PRODUCT_CHANGE"
-  },
-  {
-   "type": "NEW_LISTING",
-   "symbol": "ISORF",
-   "text": "ISORF ist neu im ETF-Verzeichnis.",
-   "asOf": "2026-12-01",
-   "category": "PRODUCT_CHANGE"
-  },
-  {
-   "type": "NEW_LISTING",
-   "symbol": "IUMCF",
-   "text": "IUMCF ist neu im ETF-Verzeichnis.",
-   "asOf": "2026-12-01",
-   "category": "PRODUCT_CHANGE"
-  },
-  {
-   "type": "NEW_LISTING",
-   "symbol": "IUSIF",
-   "text": "IUSIF ist neu im ETF-Verzeichnis.",
-   "asOf": "2026-12-01",
-   "category": "PRODUCT_CHANGE"
-  },
-  {
-   "type": "NEW_LISTING",
-   "symbol": "IVUBF",
-   "text": "IVUBF ist neu im ETF-Verzeichnis.",
-   "asOf": "2026-12-01",
-   "category": "PRODUCT_CHANGE"
-  },
-  {
-   "type": "NEW_LISTING",
-   "symbol": "JAADF",
-   "text": "JAADF ist neu im ETF-Verzeichnis.",
-   "asOf": "2026-12-01",
-   "category": "PRODUCT_CHANGE"
-  },
-  {
-   "type": "NEW_LISTING",
-   "symbol": "KSMMF",
-   "text": "KSMMF ist neu im ETF-Verzeichnis.",
-   "asOf": "2026-12-01",
-   "category": "PRODUCT_CHANGE"
-  },
-  {
-   "type": "NEW_LISTING",
-   "symbol": "MWRDF",
-   "text": "MWRDF ist neu im ETF-Verzeichnis.",
-   "asOf": "2026-12-01",
-   "category": "PRODUCT_CHANGE"
-  },
-  {
-   "type": "NEW_LISTING",
-   "symbol": "REMEF",
-   "text": "REMEF ist neu im ETF-Verzeichnis.",
-   "asOf": "2026-12-01",
-   "category": "PRODUCT_CHANGE"
-  },
-  {
-   "type": "NEW_LISTING",
-   "symbol": "SPZZF",
-   "text": "SPZZF ist neu im ETF-Verzeichnis.",
-   "asOf": "2026-12-01",
-   "category": "PRODUCT_CHANGE"
-  },
-  {
-   "type": "NEW_LISTING",
-   "symbol": "TBNPF",
-   "text": "TBNPF ist neu im ETF-Verzeichnis.",
-   "asOf": "2026-12-01",
-   "category": "PRODUCT_CHANGE"
-  },
-  {
-   "type": "NEW_LISTING",
-   "symbol": "UEMMF",
-   "text": "UEMMF ist neu im ETF-Verzeichnis.",
-   "asOf": "2026-12-01",
-   "category": "PRODUCT_CHANGE"
-  },
-  {
-   "type": "NEW_LISTING",
-   "symbol": "VPNGF",
-   "text": "VPNGF ist neu im ETF-Verzeichnis.",
-   "asOf": "2026-12-01",
+   "type": "STATUS_CHANGE",
+   "symbol": "VEM",
+   "from": "REVIEW",
+   "to": "ACTIVE",
+   "text": "Status von VEM: REVIEW → ACTIVE.",
+   "asOf": "2026-12-02",
    "category": "PRODUCT_CHANGE"
   }
  ],
