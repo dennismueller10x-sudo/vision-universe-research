@@ -359,7 +359,9 @@
     var f = stock && stock.fundamentals, v = f && f.valuation, gz = stock && stock.geschaeftszahlen, out = { reasons: {} };
     var pick = function (o) { return o && isNum(o.value) ? o.value : null; };
     if (v && v.available) { out.pe = pick(v.pe); out.ps = pick(v.ps); out.fcfYield = pick(v.fcfYield); out.mcap = pick(v.marketCap); out.price = isNum(v.price) ? v.price : null; out.peBasis = v.pe && v.pe.basis || null; out.peMedian = v.context && v.context.peMedian; out.psMedian = v.context && v.context.psMedian; }
-    if (v && !isNum(out.pe)) out.reasons.pe = v.peReason || (f.latest && f.latest.ttm && f.latest.ttm.net_income && f.latest.ttm.net_income.v < 0 ? 'LOSS' : 'SOURCE_MISSING');
+    var ttmLoss = !!(f && f.latest && f.latest.ttm && f.latest.ttm.net_income && f.latest.ttm.net_income.v < 0);
+    // Discover meldet bei Verlust oft nur SOURCE_MISSING; der Verlust ist der eigentliche Grund.
+    if (v && !isNum(out.pe)) out.reasons.pe = ttmLoss && (!v.peReason || v.peReason === 'SOURCE_MISSING') ? 'LOSS' : v.peReason || (ttmLoss ? 'LOSS' : 'SOURCE_MISSING');
     if (urow) ['pb', 'ev', 'evSales', 'evEbitda', 'pFcf', 'peg'].forEach(function (k) { out[k] = isNum(urow[k]) ? urow[k] : null; });
     if (urow && !isNum(out.mcap) && isNum(urow.mcap)) out.mcap = urow.mcap;
     out.earningsYield = isNum(out.pe) && out.pe > 0 ? 1 / out.pe : null;
