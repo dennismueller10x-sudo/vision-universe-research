@@ -35,6 +35,18 @@ def read_optional(path):
     return json.loads(path.read_text()) if path.is_file() else None
 
 
+# Stufung der Ruhe fuer vom Betreiber blockierte Quellen (robots.txt 403/401; Steuerung 03.12.2026, nach SOURCE_DIAG: im Gleichgewicht kosteten die
+# woechentlichen Wiederholungen von ~1.170 blockierten Quellen rund 18 % der Pruefplaetze). Fehlschlag 1 und 2: kurze Wiederholung (2 h, 4 h, #2481);
+# ab dem 3.: 7 Tage; ab dem 6.: 28 Tage. Ein Erfolg setzt failureCount auf 0 (Zeile SOURCE_SUCCESS), dann beginnt die Stufung von vorn.
+BLOCKED_LONG_REST_AFTER = 6
+BLOCKED_REST_HOURS = 7 * 24
+BLOCKED_LONG_REST_HOURS = 28 * 24
+
+
+def blocked_rest_hours(failure_count):
+    return BLOCKED_LONG_REST_HOURS if failure_count >= BLOCKED_LONG_REST_AFTER else BLOCKED_REST_HOURS
+
+
 # Messung je Spur und Ausgang (Steuerung 01.12.2026, nur Zaehler, keine Verhaltensaenderung): Warum belegen robots-blockierte Quellen Pruefplaetze,
 # obwohl sie nach drei Fehlschlaegen eine Woche ruhen (#2481)? SOURCE_DIAG nennt je Quellenart die Ausgaenge: ok, blockiert (robots 403/401) nach
 # Zahl der Fehlschlaege in Folge (1, 2, ab 3 = Wochenruhe), tot (404/410), robots_disallowed, sonstige Fehler. Eine Zeile am Prozessende, nur Zahlen.
@@ -421,8 +433,9 @@ class Pipeline:
             error_text=str(exc)
             if blocked_by_operator(error_text) and failure_count >= BLOCKED_BY_OPERATOR_AFTER:
                 # Der Betreiber weist robots.txt dauerhaft ab (WAF/CDN): nach drei Fehlschlaegen in Folge
-                # eine Woche Ruhe, damit die Quelle keine Pruefplaetze belegt. robots.txt wird nie umgangen.
-                delay = 7 * 24
+                # eine Woche Ruhe, nach dem sechsten 28 Tage (Steuerung 03.12.2026), damit die Quelle keine
+                # Pruefplaetze belegt. Ein Erfolg setzt failureCount auf 0. robots.txt wird nie umgangen.
+                delay = blocked_rest_hours(failure_count)
             elif 'ROBOTS_UNAVAILABLE' in error_text or ('HTTP_403' in error_text and 'ROBOTS_DISALLOWED' not in error_text):
                 delay = min(72, 2 ** min(failure_count, 6))
             else:

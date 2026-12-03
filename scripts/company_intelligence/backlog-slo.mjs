@@ -84,7 +84,7 @@ export function applyBlocked(verdict,blocked,now=Date.now()){
  if(!verdict||verdict.refreshBasis!=='BACKLOG_RATIO_FULL_SCOPE'||verdict.blockedByOperator)return verdict;
  if(!validBlocked(blocked,now))return {...verdict,blockedByOperatorState:'NOT_MEASURED'};
  const bs=blockedSLO(blocked.share);
- const out={...verdict,blockedByOperator:{sources:blocked.sources,activeApprovedSources:blocked.activeApprovedSources,share:blocked.share,basis:blocked.basis||null,...(Number.isFinite(blocked.overdueSevenDays)?{overdueSevenDays:blocked.overdueSevenDays}:{})},
+ const out={...verdict,blockedByOperator:{sources:blocked.sources,activeApprovedSources:blocked.activeApprovedSources,share:blocked.share,basis:blocked.basis||null,...(Number.isFinite(blocked.overdueSevenDays)?{overdueSevenDays:blocked.overdueSevenDays}:{}),...(Number.isFinite(blocked.longRestSources)?{longRestSources:blocked.longRestSources}:{})},
   blockedByOperatorAsOf:blocked.asOf,blockedByOperatorState:'MEASURED',blockedByOperatorSLO:bs};
  if(bs==='WARNING'&&out.status==='HEALTHY')out.status='WARNING';
  return out;

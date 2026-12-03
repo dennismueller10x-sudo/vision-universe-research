@@ -94,4 +94,25 @@ class BlockedOverdueTest(unittest.TestCase):
 
     def test_audit_report_carries_the_count(self):
         text = (Path(__file__).resolve().parents[1] / 'source_registry_audit.py').read_text(encoding='utf-8')
-        self.assertIn("'overdueSevenDays':blocked_overdue7}", text)
+        self.assertIn("'overdueSevenDays':blocked_overdue7,'longRestSources':blocked_long_rest}", text)
+
+
+class LongRestTest(unittest.TestCase):
+    """28-Tage-Ruhe getrennt ausgewiesen, Abdeckung nicht schoengerechnet (Steuerung 03.12.2026, Bedingungen 1 und 2)."""
+
+    def test_long_rest_counts_blocked_sources_from_the_sixth_failure(self):
+        from company_intelligence.source_registry_audit import blocked_in_long_rest as f
+        blocked = 'ROBOTS_UNAVAILABLE:HTTP_403'
+        self.assertEqual([f({'lastError': blocked, 'failureCount': n}) for n in (0, 3, 5, 6, 7)], [0, 0, 0, 1, 1])
+        self.assertEqual(0, f({'lastError': 'ROBOTS_UNAVAILABLE:HTTP_503', 'failureCount': 9}), 'nur robots 403/401')
+        self.assertEqual(0, f({'lastError': 'ROBOTS_DISALLOWED', 'failureCount': 9}))
+        self.assertEqual(0, f({}))
+
+    def test_issuers_whose_only_sources_rest_stay_visible_as_without_current_source(self):
+        from company_intelligence.source_registry_audit import issuer_coverage
+        # Quellen in 28-Tage-Ruhe sind blockiert und damit nie "aktuell": der Emittent bleibt ohne aktuelle Quelle (und ohne SEC-Spur ohne jede Abdeckung)
+        rows = {'only_rest': {'allowed': 2, 'blocked': 2, 'current': 0}, 'mixed': {'allowed': 3, 'blocked': 1, 'current': 2}}
+        cov = issuer_coverage(rows, {'only_rest': True, 'mixed': True}, {}, '2026-12-03T05:00:00Z')
+        self.assertEqual(1, cov['blockedIssuersWithoutCurrentSource'])
+        self.assertEqual(1, cov['withoutAnyCurrentCoverage'])
+        self.assertEqual(1, cov['blockedIssuersWithOtherCurrentSource'])

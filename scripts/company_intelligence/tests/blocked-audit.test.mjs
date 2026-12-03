@@ -171,3 +171,18 @@ test('BA-11 Alarm ueber 15 % blockiert bleibt, Aggregat und Verlauf tragen beide
  assert.equal(buildBlocked({blockedByOperator:{...audit.blockedByOperator,overdueSevenDays:5000}},new Date(NOW8)).overdueSevenDays,undefined,'mehr als blockierte Quellen: verworfen');
  assert.equal(buildBlocked({blockedByOperator:{sources:929,activeApprovedSources:5357}},new Date(NOW8)).overdueSevenDays,undefined);
 });
+
+test('BA-12 28-Tage-Ruhe wird getrennt ausgewiesen und nicht aus der Blockzahl oder der Abdeckung herausgerechnet (Steuerung 03.12.2026)',()=>{
+ const audit={blockedByOperator:{sources:1168,activeApprovedSources:5357,overdueSevenDays:73,longRestSources:410},issuerCoverage:null};
+ const b=buildBlocked(audit,new Date(NOW8));
+ assert.equal(b.longRestSources,410);assert.equal(b.sources,1168,'blockierte Quellen bleiben vollstaendig gezaehlt');
+ assert.equal(buildBlocked({blockedByOperator:{...audit.blockedByOperator,longRestSources:5000}},new Date(NOW8)).longRestSources,undefined,'mehr als blockierte Quellen: verworfen');
+ assert.equal(buildBlocked({blockedByOperator:{sources:1168,activeApprovedSources:5357}},new Date(NOW8)).longRestSources,undefined);
+ const v=applyBlocked(applyBacklog(baseVerdict(),fullReport(806),NOW8,blockedDay({longRestSources:410})),blockedDay({longRestSources:410}),NOW8);
+ assert.equal(v.blockedByOperator.longRestSources,410);
+ // der abrufbare Rueckstand rechnet nur die ueberfaelligen Blockierten heraus, nicht die ruhenden: Nenner und Zaehler wie in BA-9
+ assert.equal(v.backlogBasis,'AVAILABLE_SOURCES_EXCL_BLOCKED_BY_OPERATOR');
+ const agg=buildAggregate({...v,reportAsOf:'2026-12-03T05:00:00Z'},null,new Date(NOW8));
+ assert.equal(agg.blockedByOperator.longRestSources,410);assert.equal(agg.history.at(-1).blockedByOperatorLongRest,410);
+ assert.equal(agg.blockedByOperator.sources,v.blockedByOperator.sources,'Blockzahl unveraendert, die Ruhe ist nur eine Teilmenge');
+});
