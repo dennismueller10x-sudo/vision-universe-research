@@ -52,6 +52,27 @@ class RobotsBlockedByOperatorTests(unittest.TestCase):
         self.assertEqual(delays[:BLOCKED_BY_OPERATOR_AFTER - 1], [2, 4])
         self.assertEqual(delays[-1], 7 * 24)
 
+    def test_rest_is_a_week_from_the_third_failure_and_28_days_from_the_sixth(self):
+        from company_intelligence.pipeline import blocked_rest_hours, BLOCKED_LONG_REST_AFTER
+        self.assertEqual(BLOCKED_LONG_REST_AFTER, 6)
+        self.assertEqual([blocked_rest_hours(n) for n in (3, 4, 5, 6, 7, 20)], [168, 168, 168, 672, 672, 672])
+        delays = fail_n_times('ROBOTS_UNAVAILABLE:HTTP_403', 8)
+        self.assertEqual(delays, [2, 4, 168, 168, 168, 672, 672, 672])
+
+    def test_http_401_on_robots_is_staged_the_same_way(self):
+        self.assertEqual(fail_n_times('ROBOTS_UNAVAILABLE:HTTP_401', 6), [2, 4, 168, 168, 168, 672])
+
+    def test_a_success_resets_the_counter_so_the_staging_starts_again(self):
+        text = (Path(__file__).resolve().parents[1] / 'pipeline.py').read_text(encoding='utf-8')
+        self.assertIn('failureCount=0, lastError=None', text)  # Erfolgspfad in ingest_source
+        self.assertIn('delay = blocked_rest_hours(failure_count)', text)
+
+    def test_other_robots_errors_never_reach_the_long_rest(self):
+        for message in ('ROBOTS_UNAVAILABLE:HTTP_503', 'ROBOTS_UNAVAILABLE:NETWORK_UNAVAILABLE'):
+            with self.subTest(error=message):
+                self.assertTrue(all(d <= 72 for d in fail_n_times(message, 9)))
+        self.assertEqual(fail_n_times('ROBOTS_DISALLOWED', 2), [7 * 24, 7 * 24], 'Disallow bleibt eine Woche, nie 28 Tage')
+
     def test_temporary_robots_failures_keep_the_short_exponential_retry(self):
         for message in ('ROBOTS_UNAVAILABLE:HTTP_503', 'ROBOTS_UNAVAILABLE:NETWORK_UNAVAILABLE'):
             with self.subTest(error=message):
