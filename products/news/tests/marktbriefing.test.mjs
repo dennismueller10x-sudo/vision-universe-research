@@ -449,3 +449,12 @@ test('MB-21 Chartvergleich: zwei Reihen, auf Wunsch Start = 100, eigene Szene un
   inp.radar.items[0].compare.series.pop();
   assert.ok(!Engine.buildBriefing(inp).cards.some((x) => x.compare), 'eine Reihe allein ist kein Vergleich');
 });
+
+test('Instagram-Folie: negative Kennzahlen behalten ihr Minuszeichen', () => {
+  const Social = require('../briefing/social.js');
+  const S = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
+  const b = JSON.parse(fs.readFileSync(path.join(S, 'products/news/tests/fixtures/neg-stats.json'), 'utf8'));
+  const html = Social.slides(b).join('');
+  assert.match(html, /−3,1 %/);
+  assert.match(html, /−0,9 %/);
+});
