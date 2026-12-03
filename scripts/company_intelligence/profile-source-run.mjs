@@ -12,7 +12,7 @@ import {universeActive} from './refresh-storage.mjs';
 import {prepareProfileRecovery,finishProfileRecovery} from './profile-release-recovery.mjs';
 // Fehlt die Option, ist der Wert undefined (frueher args[0] = '--temporary': wurde als --run-id an das Onboarding gereicht, argparse Exit 2).
 const args=process.argv.slice(2),arg=k=>{const i=args.indexOf(k);return i<0?undefined:args[i+1];};
-const verification=!args.includes('--publish'),driver=diagnoseDriver(createS3DriverFromEnv()); // Speicherfehler werden mit Operation und Code protokolliert (driver-diagnostics.mjs)
+const verification=!args.includes('--publish'),driver=diagnoseDriver(createS3DriverFromEnv(),undefined,{redact:[process.env.VU_HISTORY_S3_ENDPOINT,process.env.VU_HISTORY_S3_BUCKET,process.env.VU_HISTORY_S3_ACCESS_KEY_ID,process.env.VU_HISTORY_S3_SECRET_ACCESS_KEY,process.env.VU_HISTORY_S3_REGION]}); // Speicherfehler werden mit Operation und Code protokolliert (driver-diagnostics.mjs)
 const recover=args.includes('--recover-full-scope');
 if(recover&&verification)throw Error('RECOVERY_REQUIRES_EXPLICIT_PRODUCTION_PUBLICATION');
 const recovery=recover?await prepareProfileRecovery(driver,resolve(arg('--temporary'))):null;

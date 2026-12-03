@@ -29,6 +29,27 @@ test('DD-3 Zusammenfassung kuerzt und bereinigt (nur sichere Zeichen, keine Schl
 });
 test('DD-4 profile-source-run nutzt den Wrapper, refresh-run.mjs bleibt unveraendert (Quittungsdatei)',()=>{
  const src=readFileSync(fileURLToPath(new URL('../profile-source-run.mjs',import.meta.url)),'utf8');
- assert.match(src,/driver=diagnoseDriver\(createS3DriverFromEnv\(\)\)/);
+ assert.match(src,/driver=diagnoseDriver\(createS3DriverFromEnv\(\),undefined,\{redact:\[process\.env\.VU_HISTORY_S3_ENDPOINT,process\.env\.VU_HISTORY_S3_BUCKET,process\.env\.VU_HISTORY_S3_ACCESS_KEY_ID,process\.env\.VU_HISTORY_S3_SECRET_ACCESS_KEY/);
  assert.match(src,/from '\.\/driver-diagnostics\.mjs'/);
+});
+
+test('DD-5 Endpoint, Bucket-Name, Key-ID und Signatur landen nie in der DRIVER_ERROR-Zeile (Steuerung 03.12.2026)',async()=>{
+ const secrets={endpoint:'https://a1b2c3d4e5f6.eu.r2.cloudflarestorage.com',bucket:'vu-private-history-prod',keyId:'0f9e8d7c6b5a4f3e2d1c0b9a8f7e6d5c',secret:'S3cr3tK3yValue-ABCDEF0123456789xyz',region:'weur'};
+ const messages=[
+  `connect ECONNRESET ${secrets.endpoint}/${secrets.bucket}/company-intelligence/x`,
+  `SignatureDoesNotMatch: Signature=4f1c9c8b7a6d5e4f3a2b1c0d9e8f7a6b5c4d3e2f1a0b9c8d7e6f5a4b3c2d1e0f Credential=${secrets.keyId}/20261203/auto/s3/aws4_request`,
+  `AccessDenied for bucket ${secrets.bucket} with key ${secrets.keyId} secret=${secrets.secret}`,
+  `X-Amz-Credential=AKIAIOSFODNN7EXAMPLE&X-Amz-Signature=deadbeefdeadbeefdeadbeefdeadbeefdeadbeef region ${secrets.region}`,
+  `Authorization: AWS4-HMAC-SHA256 Credential=AKIAIOSFODNN7EXAMPLE, SignedHeaders=host, Signature=abc123`];
+ for(const message of messages){
+  const lines=[];const d=diagnoseDriver({put:async()=>{throw Object.assign(Error(message),{name:'S3Error',code:'Err'});}},l=>lines.push(l),{redact:Object.values(secrets)});
+  await assert.rejects(()=>d.put('company-intelligence/universe/consumer-a/x.json'));
+  const line=lines.join('\n');
+  for(const [name,value] of Object.entries(secrets))assert.equal(line.includes(value),false,name+' in: '+line);
+  assert.doesNotMatch(line,/AKIA[A-Z0-9]{8,}|Signature=[0-9a-f]{8,}|cloudflarestorage|eu\.r2/i,message);
+  assert.match(line,/^DRIVER_ERROR op=put /);
+ }
+ // auch ohne bekannte Werte greifen die Muster (Schluessel, Signatur, Adressen)
+ const lines=[];const d=diagnoseDriver({get:async()=>{throw Error(messages[1]+' '+messages[3]);}},l=>lines.push(l));
+ await assert.rejects(()=>d.get('k'));assert.doesNotMatch(lines[0],/AKIA|Signature=[0-9a-f]{8,}/i);
 });
