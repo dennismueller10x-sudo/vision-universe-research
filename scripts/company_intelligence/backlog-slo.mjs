@@ -89,6 +89,39 @@ export function applyBlocked(verdict,blocked,now=Date.now()){
  if(bs==='WARNING'&&out.status==='HEALTHY')out.status='WARNING';
  return out;
 }
+/* Aufgeschobene Auslieferung (Steuerung 03.12.2026, DELIVERY_DEFERRED): Im Boersenfenster (Mo-Fr 13:30-21:30 UTC) wartet die Auslieferung einer profile-source-Generation
+   bis zum Sammelrelease 21:30 (Weiche in pages-release.yml, Marker company-intelligence/release-marker.json mit reason profile-source). Bis dahin ist GOOD != ausgeliefert
+   (productionState MISMATCH), und publicationSLO stand auf CRITICAL (Health 20:57 am 02.12.). Das ist beabsichtigt und wird WARNING, aber nur wenn ALLE gelten:
+   (1) der Marker ist nachweisbar: schema 1, reason profile-source, `at` im Boersenfenster, zeitlich beim Bau der GOOD-Generation (-10 min bis +90 min um lastSuccessfulConsumerBuild);
+   (2) GOOD ist juenger als 6 h (consumerBuildAgeHours); (3) jetzt ist spaetestens 23:30 UTC des Markertags (danach wieder CRITICAL, auch wenn GOOD juenger als 6 h ist).
+   Ein Mismatch ohne Marker, mit anderem Grund oder mit anderer Fehlerursache bleibt CRITICAL. Rein, ohne IO; veraendert nur publicationSLO und den daraus folgenden Status. */
+export const DEFER_MAX_GOOD_AGE_HOURS=6,DEFER_DEADLINE_MINUTES=23*60+30;
+const minutesOfDay=t=>{const d=new Date(t);return d.getUTCHours()*60+d.getUTCMinutes();};
+export function inExchangeWindow(t){const d=new Date(t);if(!Number.isFinite(d.getTime()))return false;const day=d.getUTCDay(),m=minutesOfDay(t);return day>=1&&day<=5&&m>=13*60+30&&m<21*60+30;}
+export function deferralDeadline(markerAt){const d=new Date(markerAt);return Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate(),23,30);}
+export function deliveryDeferral(verdict,marker,now=Date.now()){
+ if(!verdict||verdict.productionState!=='MISMATCH'||verdict.productionReason!=='DELIVERY_GENERATION_OR_SCOPE_MISMATCH'||verdict.publicationSLO!=='CRITICAL')return null;
+ if(!marker||marker.schema!==1||marker.reason!=='profile-source')return null;
+ const at=Date.parse(marker.at),build=Date.parse(verdict.lastSuccessfulConsumerBuild),age=verdict.consumerBuildAgeHours;
+ if(!Number.isFinite(at)||!Number.isFinite(build)||!Number.isFinite(age)||age>DEFER_MAX_GOOD_AGE_HOURS||!inExchangeWindow(at))return null;
+ if(at<build-10*60e3||at>build+90*60e3||now<at)return null;
+ const deadline=deferralDeadline(at);
+ if(now>deadline)return null;
+ return {state:'DELIVERY_DEFERRED',markerAt:new Date(at).toISOString(),markerRunId:typeof marker.runId==='string'?marker.runId.slice(0,24):null,deadline:new Date(deadline).toISOString(),goodAgeHours:age};
+}
+const SLO_KEYS=['refreshSLO','buildSLO','publicationSLO','freezeSLO','runtimeSLO','blockedByOperatorSLO'];
+export function applyDeferral(verdict,marker,now=Date.now()){
+ const d=deliveryDeferral(verdict,marker,now);
+ if(!d)return verdict;
+ const out={...verdict,publicationSLO:'WARNING',deliveryDeferred:d};
+ // Gesamturteil nur senken, wenn keine andere Komponente CRITICAL ist (sonst bleibt es, wie es ist)
+ if(verdict.status==='CRITICAL'&&!SLO_KEYS.some(k=>k!=='publicationSLO'&&verdict[k]==='CRITICAL')){out.status='WARNING';out.exitCode=0;}
+ return out;
+}
+export function readMarker(repo,ghApi=gh){
+ try{const r=JSON.parse(Buffer.from(ghApi(`repos/${repo}/contents/company-intelligence/release-marker.json?ref=main`)).toString('utf8'));
+  return JSON.parse(Buffer.from(String(r.content||''),'base64').toString('utf8'));}catch{return null;}
+}
 /* Juengster gueltiger Tageswert aus den Produktionsartefakten (wie pickReport: nur main, nur eigene Herkunft, nicht abgelaufen). read(a)->Wert|null */
 export function pickBlocked(artifacts,read,now=Date.now()){
  const list=(artifacts||[]).filter(a=>a&&!a.expired&&fromMain(a)&&String(a.name).startsWith(ARTIFACT_PREFIX)).sort((a,b)=>Date.parse(b.created_at)-Date.parse(a.created_at));
@@ -144,6 +177,11 @@ if(process.argv[1]&&import.meta.url===new URL('file://'+process.argv[1]).href){
    if(final.blockedByOperatorState==='NOT_MEASURED')console.log('::notice::Company Intelligence: blockedByOperator nicht erhoben (kein gueltiger Tageswert aus dem Takt 03 UTC, hoechstens 36 h alt)');
   }
  }catch(e){console.log('::warning::Rueckstandsquote nicht lesbar, Stempel-Urteil bleibt: '+String(e?.message||e).slice(0,120));}
+ // Aufgeschobene Auslieferung: unabhaengig vom Rueckstandsurteil; ein Fehler beim Lesen des Markers laesst das strenge Urteil stehen.
+ try{
+  const deferred=applyDeferral(final,readMarker(process.env.GITHUB_REPOSITORY));
+  if(deferred!==final){final=deferred;console.log(`::notice::Company Intelligence: Auslieferung aufgeschoben (DELIVERY_DEFERRED) bis zum Sammelrelease, Marker ${final.deliveryDeferred.markerAt}, spaetestens ${final.deliveryDeferred.deadline}`);}
+ }catch{}
  writeFileSync(file,JSON.stringify(final,null,2)+'\n');console.log(JSON.stringify(final));
  if(final.runtimeSLO==='WARNING')console.log(`::warning::Company Intelligence Python-Laufzeit ${final.pythonRuntimeSeconds} s (Warnung ab ${RUNTIME_WARN_SECONDS} s, fester Prozess-Timeout ${PROCESS_TIMEOUT_SECONDS} s in refresh-run.mjs)`);
  if(final.blockedByOperatorSLO==='WARNING')console.log(`::warning::Company Intelligence: ${final.blockedByOperator.sources} von ${final.blockedByOperator.activeApprovedSources} aktiven Quellen (${Math.round(final.blockedByOperator.share*1000)/10} %) sind vom Betreiber blockiert (robots.txt HTTP 403/401), Alarm ab ${BLOCKED_SHARE_WARN*100} %`);
