@@ -47,6 +47,7 @@ export function buildAggregate(verdict,previous,now=new Date()){
   buildSLO:v.buildSLO||null,publicationSLO:v.publicationSLO||null,freezeSLO:v.freezeSLO||null,
   rollbackFreeze:v.rollbackFreeze?{state:v.rollbackFreeze.state||null,hoursToExpiry:num(v.rollbackFreeze.hoursToExpiry),expiresAt:v.rollbackFreeze.expiresAt||null}:null,
   statusDrivers:statusDrivers(v),
+  deliveryDeferred:v.deliveryDeferred?{state:v.deliveryDeferred.state||null,markerAt:v.deliveryDeferred.markerAt||null,deadline:v.deliveryDeferred.deadline||null}:null,
   blockedByOperatorSLO:v.blockedByOperatorSLO||null,
   blockedByOperatorState:v.blockedByOperatorState||(b?'MEASURED':null),blockedByOperatorAsOf:v.blockedByOperatorAsOf||(b?v.reportAsOf||null:null),pythonRuntimeSeconds:num(v.pythonRuntimeSeconds),runtimeSLO:v.runtimeSLO||null,
   newsLaneSLO:v.newsLaneSLO||null,secLaneSLO:v.secLaneSLO||null,

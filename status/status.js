@@ -184,6 +184,7 @@
         (r.robotsRolling3 ? " · gleitend über " + r.robotsRolling3.runs + " Läufe: " + pct(r.robotsRolling3.share) + (r.robotsRolling3.slo === "WARNING" ? " (Alarm über 25 %)" : r.robotsRolling3.slo ? " (unter der Alarmgrenze von 25 %)" : " (Alarm erst ab 3 Läufen)") : "") +
         (b ? " · vom Betreiber blockiert (Tageswert aus dem Quellen-Audit" + (r.blockedByOperatorAsOf ? ", Stand " + String(r.blockedByOperatorAsOf).slice(0, 16).replace("T", " ") + " UTC" : "") + "): " + b.sources.toLocaleString("de-DE") + " (" + pct(b.share) + " der aktiven Quellen)"
           : r.blockedByOperatorState === "NOT_MEASURED" ? " · vom Betreiber blockiert: nicht erhoben (der tägliche Audit im Takt 03 UTC liegt noch nicht oder nicht gültig vor)" : "") +
+        (r.deliveryDeferred ? " · Auslieferung aufgeschoben bis zum Sammelrelease (Marker " + String(r.deliveryDeferred.markerAt || "").slice(0, 16).replace("T", " ") + " UTC; spätestens bis " + String(r.deliveryDeferred.deadline || "").slice(0, 16).replace("T", " ") + " UTC, danach wieder kritisch)" : "") +
         (Number.isFinite(r.pythonRuntimeSeconds) ? " · Laufzeit " + Math.round(r.pythonRuntimeSeconds) + " s" : "");
       var body = table.querySelector("tbody"); body.textContent = "";
       r.history.slice(-12).reverse().forEach(function (e) {
