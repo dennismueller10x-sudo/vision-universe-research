@@ -1060,9 +1060,9 @@
       "cik": "0002063196",
       "name": "Netskope Inc",
       "sic": "7372",
-      "rawFacts": 1546,
-      "mappedFacts": 427,
-      "unmappedFacts": 1134,
+      "rawFacts": 1923,
+      "mappedFacts": 539,
+      "unmappedFacts": 1396,
       "calendarYears": 3,
       "industry": null,
       "industryMetrics": {},
@@ -1072,28 +1072,28 @@
       ],
       "status": "INGESTED",
       "annualPeriods": 4,
-      "quarterlyPeriods": 12,
+      "quarterlyPeriods": 13,
       "firstPeriodEnd": "2023-01-31",
-      "lastPeriodEnd": "2026-07-31",
+      "lastPeriodEnd": "2026-10-31",
       "historyYears": 3.0,
       "metrics": {
         "capital_expenditures": {
-          "annualPeriods": 3,
-          "quarterlyPeriods": 7,
-          "firstAvailablePeriod": "2024-01-31",
-          "lastAvailablePeriod": "2026-01-31",
-          "historyYears": 2.0
-        },
-        "eps_diluted": {
           "annualPeriods": 3,
           "quarterlyPeriods": 8,
           "firstAvailablePeriod": "2024-01-31",
           "lastAvailablePeriod": "2026-01-31",
           "historyYears": 2.0
         },
+        "eps_diluted": {
+          "annualPeriods": 3,
+          "quarterlyPeriods": 9,
+          "firstAvailablePeriod": "2024-01-31",
+          "lastAvailablePeriod": "2026-01-31",
+          "historyYears": 2.0
+        },
         "free_cash_flow": {
           "annualPeriods": 3,
-          "quarterlyPeriods": 7,
+          "quarterlyPeriods": 8,
           "firstAvailablePeriod": "2024-01-31",
           "lastAvailablePeriod": "2026-01-31",
           "historyYears": 2.0,
@@ -1113,21 +1113,21 @@
         },
         "net_income": {
           "annualPeriods": 3,
-          "quarterlyPeriods": 10,
+          "quarterlyPeriods": 11,
           "firstAvailablePeriod": "2024-01-31",
           "lastAvailablePeriod": "2026-01-31",
           "historyYears": 2.0
         },
         "operating_cash_flow": {
           "annualPeriods": 3,
-          "quarterlyPeriods": 7,
+          "quarterlyPeriods": 8,
           "firstAvailablePeriod": "2024-01-31",
           "lastAvailablePeriod": "2026-01-31",
           "historyYears": 2.0
         },
         "revenue": {
           "annualPeriods": 3,
-          "quarterlyPeriods": 8,
+          "quarterlyPeriods": 9,
           "firstAvailablePeriod": "2024-01-31",
           "lastAvailablePeriod": "2026-01-31",
           "historyYears": 2.0
@@ -1141,14 +1141,14 @@
         },
         "stockholders_equity": {
           "annualPeriods": 4,
-          "quarterlyPeriods": 12,
+          "quarterlyPeriods": 13,
           "firstAvailablePeriod": "2023-01-31",
           "lastAvailablePeriod": "2026-01-31",
           "historyYears": 3.0
         },
         "total_assets": {
           "annualPeriods": 2,
-          "quarterlyPeriods": 5,
+          "quarterlyPeriods": 6,
           "firstAvailablePeriod": "2025-01-31",
           "lastAvailablePeriod": "2026-01-31",
           "historyYears": 1.0
@@ -1171,43 +1171,44 @@
         }
       },
       "quality": {
-        "HIGH": 78
+        "HIGH": 85
       },
       "pit": {
         "state": "PIT_READY",
-        "datableValues": 78,
-        "resolvedValues": 78
+        "datableValues": 85,
+        "resolvedValues": 85
       },
       "qualitySummary": {
-        "rules_version": "1.0.0",
-        "total": 1162,
+        "rules_version": "1.1.0",
+        "total": 1429,
         "by_severity": {
-          "INFO": 1134,
-          "WARNING": 28
+          "INFO": 1396,
+          "WARNING": 33
         },
         "by_code": {
-          "CONCEPT_DISAGREEMENT": 28,
-          "UNKNOWN_CONCEPT": 1134
+          "CONCEPT_DISAGREEMENT": 33,
+          "UNKNOWN_CONCEPT": 1396
         }
       },
       "latestFiling": {
-        "accession": "0001193125-26-380428",
-        "filing_date": "2026-09-02",
+        "accession": "0001193125-26-485434",
+        "filing_date": "2026-12-02",
         "form": "10-Q",
-        "periodic_filings": 4
+        "periodic_filings": 5,
+        "acceptance_datetime": "2026-12-02T22:10:39.000Z"
       },
       "versions": {
         "normalization_schema": "1.0.0",
-        "normalization_logic": "1.9.0",
-        "formula": "1.2.0",
+        "normalization_logic": "1.15.0",
+        "formula": "1.3.0",
         "provider_adapter": "sec-edgar-1.0.0",
-        "quality_rules": "1.0.0",
+        "quality_rules": "1.1.0",
         "metric_registry": {
           "schema_version": 1,
-          "mapping_version": "1.5.0"
+          "mapping_version": "1.8.0"
         }
       },
-      "sourceDigest": "c4e1afb89e5a816195f735116c29a545822fa02644392c6f73ad65ca67ec8b84",
+      "sourceDigest": "ebc3c7658d6e0a502825052143083d018806b77c9d068485a20398cf8cb6d190",
       "issuerId": "iss_cik_0002063196"
     }
   ]

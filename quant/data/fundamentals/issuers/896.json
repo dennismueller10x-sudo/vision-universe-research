@@ -639,9 +639,9 @@
       "cik": "0001943896",
       "name": "Rubrik, Inc.",
       "sic": "7372",
-      "rawFacts": 3420,
-      "mappedFacts": 1086,
-      "unmappedFacts": 2427,
+      "rawFacts": 3739,
+      "mappedFacts": 1204,
+      "unmappedFacts": 2634,
       "calendarYears": 4,
       "industry": null,
       "industryMetrics": {},
@@ -651,28 +651,28 @@
       ],
       "status": "INGESTED",
       "annualPeriods": 5,
-      "quarterlyPeriods": 16,
+      "quarterlyPeriods": 17,
       "firstPeriodEnd": "2022-01-31",
-      "lastPeriodEnd": "2026-07-31",
+      "lastPeriodEnd": "2026-10-31",
       "historyYears": 4.0,
       "metrics": {
         "capital_expenditures": {
           "annualPeriods": 4,
-          "quarterlyPeriods": 14,
+          "quarterlyPeriods": 15,
           "firstAvailablePeriod": "2023-01-31",
           "lastAvailablePeriod": "2026-01-31",
           "historyYears": 3.0
         },
         "eps_diluted": {
           "annualPeriods": 4,
-          "quarterlyPeriods": 14,
+          "quarterlyPeriods": 15,
           "firstAvailablePeriod": "2023-01-31",
           "lastAvailablePeriod": "2026-01-31",
           "historyYears": 3.0
         },
         "free_cash_flow": {
           "annualPeriods": 4,
-          "quarterlyPeriods": 14,
+          "quarterlyPeriods": 15,
           "firstAvailablePeriod": "2023-01-31",
           "lastAvailablePeriod": "2026-01-31",
           "historyYears": 3.0,
@@ -692,21 +692,21 @@
         },
         "net_income": {
           "annualPeriods": 4,
-          "quarterlyPeriods": 14,
+          "quarterlyPeriods": 15,
           "firstAvailablePeriod": "2023-01-31",
           "lastAvailablePeriod": "2026-01-31",
           "historyYears": 3.0
         },
         "operating_cash_flow": {
           "annualPeriods": 4,
-          "quarterlyPeriods": 14,
+          "quarterlyPeriods": 15,
           "firstAvailablePeriod": "2023-01-31",
           "lastAvailablePeriod": "2026-01-31",
           "historyYears": 3.0
         },
         "revenue": {
           "annualPeriods": 4,
-          "quarterlyPeriods": 14,
+          "quarterlyPeriods": 15,
           "firstAvailablePeriod": "2023-01-31",
           "lastAvailablePeriod": "2026-01-31",
           "historyYears": 3.0
@@ -720,14 +720,14 @@
         },
         "stockholders_equity": {
           "annualPeriods": 5,
-          "quarterlyPeriods": 16,
+          "quarterlyPeriods": 17,
           "firstAvailablePeriod": "2022-01-31",
           "lastAvailablePeriod": "2026-01-31",
           "historyYears": 4.0
         },
         "total_assets": {
           "annualPeriods": 3,
-          "quarterlyPeriods": 11,
+          "quarterlyPeriods": 12,
           "firstAvailablePeriod": "2024-01-31",
           "lastAvailablePeriod": "2026-01-31",
           "historyYears": 2.0
@@ -750,43 +750,44 @@
         }
       },
       "quality": {
-        "HIGH": 133
+        "HIGH": 140
       },
       "pit": {
         "state": "PIT_READY",
-        "datableValues": 133,
-        "resolvedValues": 133
+        "datableValues": 140,
+        "resolvedValues": 140
       },
       "qualitySummary": {
-        "rules_version": "1.0.0",
-        "total": 2478,
+        "rules_version": "1.1.0",
+        "total": 2690,
         "by_severity": {
-          "INFO": 2427,
-          "WARNING": 51
+          "INFO": 2634,
+          "WARNING": 56
         },
         "by_code": {
-          "CONCEPT_DISAGREEMENT": 51,
-          "UNKNOWN_CONCEPT": 2427
+          "CONCEPT_DISAGREEMENT": 56,
+          "UNKNOWN_CONCEPT": 2634
         }
       },
       "latestFiling": {
-        "accession": "0001943896-26-000060",
-        "filing_date": "2026-09-01",
+        "accession": "0001943896-26-000068",
+        "filing_date": "2026-12-02",
         "form": "10-Q",
-        "periodic_filings": 10
+        "periodic_filings": 11,
+        "acceptance_datetime": "2026-12-02T22:14:50.000Z"
       },
       "versions": {
         "normalization_schema": "1.0.0",
-        "normalization_logic": "1.9.0",
-        "formula": "1.2.0",
+        "normalization_logic": "1.15.0",
+        "formula": "1.3.0",
         "provider_adapter": "sec-edgar-1.0.0",
-        "quality_rules": "1.0.0",
+        "quality_rules": "1.1.0",
         "metric_registry": {
           "schema_version": 1,
-          "mapping_version": "1.5.0"
+          "mapping_version": "1.8.0"
         }
       },
-      "sourceDigest": "3e774c87a060d658826ff5f18d521c81221ff535a7fafa8a7458bbb9db59e942",
+      "sourceDigest": "b35400ff170c453570efc66e1f9169781905e3e157eb039f9a3b632b499db089",
       "issuerId": "iss_cik_0001943896"
     },
     {

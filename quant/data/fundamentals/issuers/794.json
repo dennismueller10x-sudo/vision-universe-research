@@ -165,9 +165,9 @@
       "cik": "0001807794",
       "name": "Credo Technology Group Holding Ltd",
       "sic": "3674",
-      "rawFacts": 5742,
-      "mappedFacts": 1946,
-      "unmappedFacts": 3930,
+      "rawFacts": 6015,
+      "mappedFacts": 2061,
+      "unmappedFacts": 4133,
       "calendarYears": 7,
       "industry": null,
       "industryMetrics": {},
@@ -177,28 +177,28 @@
       ],
       "status": "INGESTED",
       "annualPeriods": 8,
-      "quarterlyPeriods": 27,
+      "quarterlyPeriods": 28,
       "firstPeriodEnd": "2019-04-30",
-      "lastPeriodEnd": "2026-08-01",
+      "lastPeriodEnd": "2026-10-31",
       "historyYears": 7.08,
       "metrics": {
         "capital_expenditures": {
-          "annualPeriods": 7,
-          "quarterlyPeriods": 22,
-          "firstAvailablePeriod": "2020-04-30",
-          "lastAvailablePeriod": "2026-05-02",
-          "historyYears": 6.08
-        },
-        "eps_diluted": {
           "annualPeriods": 7,
           "quarterlyPeriods": 23,
           "firstAvailablePeriod": "2020-04-30",
           "lastAvailablePeriod": "2026-05-02",
           "historyYears": 6.08
         },
+        "eps_diluted": {
+          "annualPeriods": 7,
+          "quarterlyPeriods": 24,
+          "firstAvailablePeriod": "2020-04-30",
+          "lastAvailablePeriod": "2026-05-02",
+          "historyYears": 6.08
+        },
         "free_cash_flow": {
           "annualPeriods": 7,
-          "quarterlyPeriods": 22,
+          "quarterlyPeriods": 23,
           "firstAvailablePeriod": "2020-04-30",
           "lastAvailablePeriod": "2026-05-02",
           "historyYears": 6.08,
@@ -218,21 +218,21 @@
         },
         "net_income": {
           "annualPeriods": 7,
-          "quarterlyPeriods": 23,
+          "quarterlyPeriods": 24,
           "firstAvailablePeriod": "2020-04-30",
           "lastAvailablePeriod": "2026-05-02",
           "historyYears": 6.08
         },
         "operating_cash_flow": {
           "annualPeriods": 7,
-          "quarterlyPeriods": 22,
+          "quarterlyPeriods": 23,
           "firstAvailablePeriod": "2020-04-30",
           "lastAvailablePeriod": "2026-05-02",
           "historyYears": 6.08
         },
         "revenue": {
           "annualPeriods": 7,
-          "quarterlyPeriods": 23,
+          "quarterlyPeriods": 24,
           "firstAvailablePeriod": "2020-04-30",
           "lastAvailablePeriod": "2026-05-02",
           "historyYears": 6.08
@@ -246,14 +246,14 @@
         },
         "stockholders_equity": {
           "annualPeriods": 8,
-          "quarterlyPeriods": 27,
+          "quarterlyPeriods": 28,
           "firstAvailablePeriod": "2019-04-30",
           "lastAvailablePeriod": "2026-05-02",
           "historyYears": 7.08
         },
         "total_assets": {
           "annualPeriods": 6,
-          "quarterlyPeriods": 20,
+          "quarterlyPeriods": 21,
           "firstAvailablePeriod": "2021-04-30",
           "lastAvailablePeriod": "2026-05-02",
           "historyYears": 5.08
@@ -276,46 +276,47 @@
         }
       },
       "quality": {
-        "HIGH": 208,
+        "HIGH": 215,
         "MEDIUM": 1
       },
       "pit": {
         "state": "PIT_READY",
-        "datableValues": 209,
-        "resolvedValues": 209
+        "datableValues": 216,
+        "resolvedValues": 216
       },
       "qualitySummary": {
-        "rules_version": "1.0.0",
-        "total": 3948,
+        "rules_version": "1.1.0",
+        "total": 4152,
         "by_severity": {
-          "INFO": 3930,
-          "WARNING": 18
+          "INFO": 4133,
+          "WARNING": 19
         },
         "by_code": {
-          "CONCEPT_DISAGREEMENT": 13,
+          "CONCEPT_DISAGREEMENT": 14,
           "RESTATEMENT_CONFLICT": 2,
           "UNEXPECTED_DURATION": 3,
-          "UNKNOWN_CONCEPT": 3930
+          "UNKNOWN_CONCEPT": 4133
         }
       },
       "latestFiling": {
-        "accession": "0001628280-26-060111",
-        "filing_date": "2026-09-02",
+        "accession": "0001628280-26-076748",
+        "filing_date": "2026-12-02",
         "form": "10-Q",
-        "periodic_filings": 20
+        "periodic_filings": 21,
+        "acceptance_datetime": "2026-12-02T21:14:04.000Z"
       },
       "versions": {
         "normalization_schema": "1.0.0",
-        "normalization_logic": "1.9.0",
-        "formula": "1.2.0",
+        "normalization_logic": "1.15.0",
+        "formula": "1.3.0",
         "provider_adapter": "sec-edgar-1.0.0",
-        "quality_rules": "1.0.0",
+        "quality_rules": "1.1.0",
         "metric_registry": {
           "schema_version": 1,
-          "mapping_version": "1.5.0"
+          "mapping_version": "1.8.0"
         }
       },
-      "sourceDigest": "160c4fa5b9b6c1be43cc0c43239ef04a7fa26e367bf09d904ee2e71659e402ff",
+      "sourceDigest": "6a33749e50e4703c5cf6087ba56378110147e65bd4be90d076ad793907caa299",
       "issuerId": "iss_cik_0001807794"
     },
     {

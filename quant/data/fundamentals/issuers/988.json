@@ -167,9 +167,9 @@
       "cik": "0000832988",
       "name": "SIGNET JEWELERS LTD",
       "sic": "5944",
-      "rawFacts": 33067,
-      "mappedFacts": 8422,
-      "unmappedFacts": 24867,
+      "rawFacts": 33552,
+      "mappedFacts": 8556,
+      "unmappedFacts": 25248,
       "calendarYears": 19,
       "industry": null,
       "industryMetrics": {},
@@ -179,28 +179,28 @@
       ],
       "status": "INGESTED",
       "annualPeriods": 21,
-      "quarterlyPeriods": 71,
+      "quarterlyPeriods": 72,
       "firstPeriodEnd": "2008-02-02",
-      "lastPeriodEnd": "2026-08-01",
+      "lastPeriodEnd": "2026-10-31",
       "historyYears": 17.92,
       "metrics": {
         "capital_expenditures": {
           "annualPeriods": 18,
-          "quarterlyPeriods": 64,
+          "quarterlyPeriods": 65,
           "firstAvailablePeriod": "2009-01-31",
           "lastAvailablePeriod": "2026-01-31",
           "historyYears": 17.0
         },
         "eps_diluted": {
           "annualPeriods": 18,
-          "quarterlyPeriods": 66,
+          "quarterlyPeriods": 67,
           "firstAvailablePeriod": "2009-01-31",
           "lastAvailablePeriod": "2026-01-31",
           "historyYears": 17.0
         },
         "free_cash_flow": {
           "annualPeriods": 18,
-          "quarterlyPeriods": 64,
+          "quarterlyPeriods": 65,
           "firstAvailablePeriod": "2009-01-31",
           "lastAvailablePeriod": "2026-01-31",
           "historyYears": 17.0,
@@ -220,21 +220,21 @@
         },
         "net_income": {
           "annualPeriods": 18,
-          "quarterlyPeriods": 66,
+          "quarterlyPeriods": 67,
           "firstAvailablePeriod": "2009-01-31",
           "lastAvailablePeriod": "2026-01-31",
           "historyYears": 17.0
         },
         "operating_cash_flow": {
           "annualPeriods": 18,
-          "quarterlyPeriods": 64,
+          "quarterlyPeriods": 65,
           "firstAvailablePeriod": "2009-01-31",
           "lastAvailablePeriod": "2026-01-31",
           "historyYears": 17.0
         },
         "revenue": {
           "annualPeriods": 18,
-          "quarterlyPeriods": 66,
+          "quarterlyPeriods": 67,
           "firstAvailablePeriod": "2009-01-31",
           "lastAvailablePeriod": "2026-01-31",
           "historyYears": 17.0
@@ -248,14 +248,14 @@
         },
         "stockholders_equity": {
           "annualPeriods": 19,
-          "quarterlyPeriods": 68,
+          "quarterlyPeriods": 69,
           "firstAvailablePeriod": "2008-02-02",
           "lastAvailablePeriod": "2026-01-31",
           "historyYears": 17.92
         },
         "total_assets": {
           "annualPeriods": 17,
-          "quarterlyPeriods": 66,
+          "quarterlyPeriods": 67,
           "firstAvailablePeriod": "2010-01-30",
           "lastAvailablePeriod": "2026-01-31",
           "historyYears": 16.0
@@ -278,49 +278,50 @@
         }
       },
       "quality": {
-        "HIGH": 705,
+        "HIGH": 712,
         "MEDIUM": 31
       },
       "pit": {
         "state": "PIT_READY",
-        "datableValues": 736,
-        "resolvedValues": 736
+        "datableValues": 743,
+        "resolvedValues": 743
       },
       "qualitySummary": {
-        "rules_version": "1.0.0",
-        "total": 25635,
+        "rules_version": "1.1.0",
+        "total": 26014,
         "by_severity": {
-          "INFO": 24867,
-          "WARNING": 768
+          "INFO": 25248,
+          "WARNING": 766
         },
         "by_code": {
-          "CONCEPT_DISAGREEMENT": 612,
+          "CONCEPT_DISAGREEMENT": 610,
           "FISCAL_PERIOD_CONFLICT": 1,
           "PERIOD_MISMATCH": 4,
           "RESTATEMENT_CONFLICT": 141,
           "UNEXPECTED_DURATION": 6,
           "UNIT_MISMATCH": 4,
-          "UNKNOWN_CONCEPT": 24867
+          "UNKNOWN_CONCEPT": 25248
         }
       },
       "latestFiling": {
-        "accession": "0000832988-26-000229",
-        "filing_date": "2026-09-09",
+        "accession": "0000832988-26-000291",
+        "filing_date": "2026-12-02",
         "form": "10-Q",
-        "periodic_filings": 77
+        "periodic_filings": 78,
+        "acceptance_datetime": "2026-12-02T13:30:47.000Z"
       },
       "versions": {
         "normalization_schema": "1.0.0",
-        "normalization_logic": "1.9.0",
-        "formula": "1.2.0",
+        "normalization_logic": "1.15.0",
+        "formula": "1.3.0",
         "provider_adapter": "sec-edgar-1.0.0",
-        "quality_rules": "1.0.0",
+        "quality_rules": "1.1.0",
         "metric_registry": {
           "schema_version": 1,
-          "mapping_version": "1.5.0"
+          "mapping_version": "1.8.0"
         }
       },
-      "sourceDigest": "c0f46a7e241d8d47bc33d3adf2aefc32b197e199a295f85c019fdf0ea6d22da5",
+      "sourceDigest": "f4e59756fe367a64079c3791a2a3f562f306f5f98817445c18086d7eba3aa429",
       "issuerId": "iss_cik_0000832988"
     },
     {

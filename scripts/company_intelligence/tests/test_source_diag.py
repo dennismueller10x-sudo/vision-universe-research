@@ -46,6 +46,8 @@ class SourceDiagTest(unittest.TestCase):
         self.assertIn("source_diag_record(source.get('type'), 'ok')", text)
         self.assertIn("source_diag_record(source.get('type'), source_diag_class(error_text, failure_count))", text)
         self.assertIn('delay = 7 * 24', text)  # Verzoegerungsregeln (#2481) unveraendert
+        self.assertIn('file=sys.stderr', text, 'stderr wie HOST_DIAG, stdout ist das JSON-Ergebnis')
+        self.assertIn('SOURCE_DIAG_MIN', text)
 
 
 if __name__ == '__main__':
