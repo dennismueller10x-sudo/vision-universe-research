@@ -1,0 +1,195 @@
+{
+  "note": "Termine von Hand recherchiert (Owner 23.11.2026); Prüfregeln in engine.js#cardAgenda. Uhrzeiten deutscher Zeit.",
+  "agenda": [
+    {
+      "kind": "daten",
+      "label": "ISM-Dienstleistungsindex November",
+      "time": "16:00 Uhr",
+      "source": "ISM",
+      "url": "https://www.ismworld.org/supply-management-news-and-reports/reports/rob-report-calendar/",
+      "date": "2026-12-03"
+    },
+    {
+      "kind": "daten",
+      "label": "US-Arbeitsmarktbericht November",
+      "time": "14:30 Uhr",
+      "source": "BLS",
+      "url": "https://www.bls.gov/schedule/news_release/empsit.htm",
+      "date": "2026-12-04"
+    }
+  ],
+  "editorial": {
+    "title": "Der Dow zieht davon, Tech bleibt zurück",
+    "sub": "Der Dow Jones stieg den siebten Handelstag in Folge, der Nasdaq 100 gab 0,6 % nach. Nach einem schwachen Oktober und November richtet sich der Blick auf den Dezember."
+  },
+  "items": [
+    {
+      "kicker": "Chartvergleich",
+      "lead": true,
+      "title": "Dow Jones: sieben Gewinntage in Folge",
+      "sub": "Seit dem Tief am 20. November schloss der Dow Jones an jedem Handelstag höher, zuletzt bei 51.257 Punkten (+6,5 %). Der S&P 500 legte im selben Zeitraum 7,1 % zu, hatte aber zwischendurch Verlusttage.",
+      "compare": {
+        "label": "Dow Jones und S&P 500 seit 20. November",
+        "rebase": true,
+        "series": [
+          {
+            "label": "Dow Jones",
+            "points": [
+              [
+                "2026-11-20",
+                48147.33
+              ],
+              [
+                "2026-11-23",
+                49595.31
+              ],
+              [
+                "2026-11-24",
+                50018.7
+              ],
+              [
+                "2026-11-25",
+                50182.95
+              ],
+              [
+                "2026-11-27",
+                50774.94
+              ],
+              [
+                "2026-11-30",
+                50823.73
+              ],
+              [
+                "2026-12-01",
+                50935.33
+              ],
+              [
+                "2026-12-02",
+                51257.32
+              ]
+            ]
+          },
+          {
+            "label": "S&P 500",
+            "points": [
+              [
+                "2026-11-20",
+                6910.39
+              ],
+              [
+                "2026-11-23",
+                7237.17
+              ],
+              [
+                "2026-11-24",
+                7201.09
+              ],
+              [
+                "2026-11-25",
+                7182.78
+              ],
+              [
+                "2026-11-27",
+                7297.49
+              ],
+              [
+                "2026-11-30",
+                7344.73
+              ],
+              [
+                "2026-12-01",
+                7404.2
+              ],
+              [
+                "2026-12-02",
+                7401.26
+              ]
+            ]
+          }
+        ]
+      },
+      "publisher": "FRED",
+      "source": "FRED (Dow Jones, S&P 500), Anlass: X · @KobeissiLetter",
+      "published": "2026-12-02",
+      "url": "https://fred.stlouisfed.org/series/DJIA"
+    },
+    {
+      "kicker": "Stimme",
+      "title": "„Sie waren Partner“",
+      "sub": "Der Kolumnist Jason Zweig erinnert im Wall Street Journal an Warren Buffett und Charlie Munger.",
+      "quote": "Munger starb am Dienstag nach Thanksgiving 2023. Buffett starb am Dienstag nach Thanksgiving 2026. Im Geschäft, im Leben und sogar im Tod waren sie Partner.",
+      "speaker": "Jason Zweig, Wall Street Journal (übersetzt)",
+      "publisher": "Wall Street Journal",
+      "source": "Wall Street Journal, via X · @GunjanJS",
+      "published": "2026-12-02",
+      "url": "https://x.com/GunjanJS/status/2128221120545595560"
+    },
+    {
+      "kicker": "Rückblick",
+      "title": "Ein November zum Vergessen",
+      "sub": "Mohamed El-Erian nannte den November einen Monat, an den sich Anleger nicht gern erinnern. Fast alle großen Anlageklassen verloren, Bitcoin am stärksten.",
+      "bars": {
+        "unit": "%",
+        "rows": [
+          {
+            "label": "Nasdaq 100",
+            "value": -4.6
+          },
+          {
+            "label": "S&P 500",
+            "value": -3.1
+          },
+          {
+            "label": "Dow Jones",
+            "value": -1.8
+          },
+          {
+            "label": "Bitcoin",
+            "value": -23.3
+          }
+        ]
+      },
+      "publisher": "FRED",
+      "source": "FRED (Monatsschluss), Anlass: Tabelle von X · @elerianm",
+      "published": "2026-12-02",
+      "url": "https://fred.stlouisfed.org/series/SP500"
+    },
+    {
+      "kicker": "Saisonalität",
+      "title": "Nach zwei Minusmonaten folgte immer ein Plus",
+      "sub": "Der S&P 500 schloss Oktober und November im Minus. Laut Citadel Securities kam das seit 1943 zehnmal vor – der Dezember danach war jedes Mal höher, im Schnitt um 4 %. Vergangene Muster sind keine Prognose.",
+      "stats": [
+        {
+          "label": "S&P 500 Oktober",
+          "value": -0.9,
+          "unit": "%",
+          "sub": "Monatsschluss"
+        },
+        {
+          "label": "S&P 500 November",
+          "value": -3.1,
+          "unit": "%",
+          "sub": "Monatsschluss"
+        },
+        {
+          "label": "Dezember danach höher",
+          "text": "10 von 10",
+          "sub": "seit 1943, laut Citadel"
+        }
+      ],
+      "publisher": "X",
+      "source": "X · @MikeZaccardi (Citadel Securities, Scott Rubner)",
+      "published": "2026-12-03",
+      "url": "https://x.com/MikeZaccardi/status/2128302199088337290"
+    },
+    {
+      "kicker": "Bewertung",
+      "title": "Tech so günstig wie lange nicht im Vergleich",
+      "sub": "Laut Citadel Securities kostete der Nasdaq 100 am 26. November nur noch das 1,01-Fache des S&P 500, gemessen am erwarteten Kurs-Gewinn-Verhältnis – der kleinste Aufschlag in Daten seit 2007.",
+      "publisher": "X",
+      "source": "X · @MikeZaccardi (Citadel Securities, Scott Rubner)",
+      "published": "2026-12-03",
+      "url": "https://x.com/MikeZaccardi/status/2128316039549067522"
+    }
+  ]
+}
