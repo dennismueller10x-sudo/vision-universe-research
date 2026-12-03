@@ -372,3 +372,18 @@ test("SMW-14 · Erzeuger der Umklassifizierungsliste: nur Ziel ETF mit unabhäng
   assert.deepEqual(d.unbelegt.map((x) => x.ticker), ["E02", "E03", "E04"]);
   assert.throws(() => buildReclassifications({ prev, next: { ...next, version: "us-security-master-1.4.0" }, prevSha256: SHA, directory, sourceRun: "t", decidedBy: "t" }), /Versionswechsel/);
 });
+
+test("SMW-15 · Nach einem uebernommenen Stamm stoesst der Lauf die Materialisierung an, sonst nie (Steuerung 03.12.2026)", () => {
+  const c = code();
+  assert.match(c, /^permissions:\n\s+contents: write\n\s+actions: write/m);
+  const commit = c.indexOf("- name: Commit (nur mit commit=true und Gate-Entscheidung COMMIT)\n        id: commit\n");
+  const step = c.indexOf("- name: Folgen - Materialisierung neu anstossen");
+  assert.ok(commit > 0 && step > commit, "Anstoss nach dem Commit-Schritt");
+  const body = c.slice(step, c.indexOf("\n      - name:", step + 10));
+  assert.match(body, /if: steps\.commit\.outputs\.uebernommen == 'ja' && github\.ref == 'refs\/heads\/main'/);
+  assert.match(body, /gh workflow run product-intelligence-materialization\.yml --ref main -f force=true/);
+  assert.match(body, /select\(\.status=="queued" or \.status=="in_progress"/, "kein zweiter Anstoss neben einem offenen Lauf");
+  const commitBody = c.slice(commit, step);
+  assert.ok(commitBody.indexOf('echo "uebernommen=ja" >> "$GITHUB_OUTPUT"') > commitBody.indexOf('push-with-retry.sh'), "Marke erst nach dem Push");
+  assert.match(commitBody, /if git diff --cached --quiet; then echo "unveraendert"; exit 0; fi/, "unveraendert: keine Marke");
+});

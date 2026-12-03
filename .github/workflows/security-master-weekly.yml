@@ -55,6 +55,8 @@ on:
 
 permissions:
   contents: write
+  # Folgelauf: nach einem uebernommenen Stamm die Materialisierung anstossen (wie security-master-eligibility.yml)
+  actions: write
 
 concurrency:
   # dieselbe Gruppe wie Marktdaten-Refresh und Company-Namen: kein paralleler Lauf auf denselben Quellen
@@ -167,6 +169,7 @@ jobs:
           retention-days: 30
 
       - name: Commit (nur mit commit=true und Gate-Entscheidung COMMIT)
+        id: commit
         if: ((github.event_name == 'schedule' || inputs.zeitplan != '') || inputs.commit == true) && steps.gate.outputs.decision == 'COMMIT'
         env:
           PUSH_OWNED_PATHS: quant/data/market/security-master/us-security-master.json quant/data/market/security-master/summary.json quant/data/market/security-master/reconciliation.json quant/data/market/security-master/backfill-estimate.json quant/data/market/security-master/company-names.json quant/data/market/security-master/company-names-summary.json
@@ -193,6 +196,23 @@ jobs:
           stand=$(node -e 'const s=require("./quant/data/market/security-master/summary.json");console.log(s.today+" "+s.version)')
           git commit -q -m "Security Master + Firmennamen: Stand ${stand} (woechentliche Aktualisierung)"
           scripts/ci/push-with-retry.sh "${GITHUB_REF_NAME}"
+          echo "uebernommen=ja" >> "$GITHUB_OUTPUT"
+
+      - name: Folgen - Materialisierung neu anstossen (Survivorship in der Backtest-Zertifizierung)
+        # Steuerung 03.12.2026: Ein neuer Stamm aendert die Survivorship-Zaehlung (neue Delistings). Ohne Neu-Materialisierung
+        # weicht quant/data/product/backtest-certification-v1.json bis zur naechsten Nacht vom Erzeuger ab, und
+        # pattern-return-basis-check.test.mjs ist auf main rot (Lauf 47058451807). Gleicher Weg wie security-master-eligibility.yml;
+        # nur wenn das Gate uebernommen und der Lauf geschoben hat (nicht bei SKIP, BLOCKED oder Metadaten-Korrektur).
+        if: steps.commit.outputs.uebernommen == 'ja' && github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          # ein wartender oder laufender Lauf baut ohnehin auf dem neuen Stand - kein zweiter
+          offen="$(gh run list --workflow product-intelligence-materialization.yml --branch main --limit 10 --json status \
+            --jq '[.[] | select(.status=="queued" or .status=="in_progress" or .status=="waiting" or .status=="pending")] | length')"
+          if [ "$offen" != "0" ]; then echo "Materialisierung laeuft schon ($offen) - kein zweiter Anstoss"; exit 0; fi
+          gh workflow run product-intelligence-materialization.yml --ref main -f force=true
 
       # Metadaten-Korrektur (17.11.2026): Der Erweiterungslauf 44083852257 hat den Stamm mit dem Runner-Pfad als
       # Bestandsdatei (reconciliation.baselineFile) committet; fachlich ist alles gleich, das Gate meldet deshalb SKIP und
