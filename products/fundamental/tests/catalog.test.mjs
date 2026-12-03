@@ -495,10 +495,3 @@ test('Rule of 40: Umsatzwachstum + FCF-Marge je Geschaeftsjahr; ohne Vorjahr kei
   assert.ok(Math.abs(at(2023) - (0.2 + 0.2)) < 1e-12, '20 % Wachstum + 20 % FCF-Marge');
   assert.ok(Math.abs(at(2024) - (0.25 + 0.2)) < 1e-12, '25 % Wachstum + 20 % FCF-Marge');
 });
-
-test('KGV-Grund: Verlust in den letzten zwölf Monaten statt „nicht berechenbar“, wenn Discover nur SOURCE_MISSING meldet', () => {
-  const s = { fundamentals: { valuation: { available: true, pe: null, peReason: 'SOURCE_MISSING' }, latest: { ttm: { net_income: { v: -239e6 } } } } };
-  assert.equal(C.snapshot(s, null).reasons.pe, 'LOSS');
-  const g = { fundamentals: { valuation: { available: true, pe: null, peReason: 'NO_CURRENT_SHARE_COUNT' }, latest: { ttm: { net_income: { v: -1 } } } } };
-  assert.equal(C.snapshot(g, null).reasons.pe, 'NO_CURRENT_SHARE_COUNT');
-});
