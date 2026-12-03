@@ -3,7 +3,7 @@
  "method": "market-briefing-1.0.0",
  "kind": "CLOSE",
  "session": "2026-12-02",
- "generatedAt": "2026-12-03T04:18:41.627Z",
+ "generatedAt": "2026-12-03T04:29:53.078Z",
  "fresh": {
   "ok": true,
   "session": "2026-12-02",
@@ -14,8 +14,8 @@
    "id": "overview",
    "type": "MARKET",
    "kicker": "Wall Street am Mittwoch",
-   "title": "Wall Street kaum verändert",
-   "sub": null,
+   "title": "Der Dow zieht davon, Tech bleibt zurück",
+   "sub": "Der Dow Jones stieg den siebten Handelstag in Folge, der Nasdaq 100 gab 0,6 % nach. Nach einem schwachen Oktober und November richtet sich der Blick auf den Dezember.",
    "stats": [
     {
      "label": "Nasdaq 100",
@@ -859,6 +859,105 @@
     }
    },
    "source": "Indizes über ETF-Proxies (QQQ, SPY) · Tagesverlauf in 5-Minuten-Schritten, verzögert"
+  },
+  {
+   "id": "third-1",
+   "type": "THIRD",
+   "kicker": "Chartvergleich",
+   "title": "Dow Jones: sieben Gewinntage in Folge",
+   "sub": "Seit dem Tief am 20. November schloss der Dow Jones an jedem Handelstag höher, zuletzt bei 51.257 Punkten (+6,5 %). Der S&P 500 legte im selben Zeitraum 7,1 % zu, hatte aber zwischendurch Verlusttage.",
+   "columns": null,
+   "bars": null,
+   "quote": null,
+   "stats": null,
+   "line": null,
+   "compare": {
+    "label": "Dow Jones und S&P 500 seit 20. November",
+    "unit": "",
+    "rebase": true,
+    "digits": 1,
+    "series": [
+     {
+      "label": "Dow Jones",
+      "points": [
+       [
+        "2026-11-20",
+        100
+       ],
+       [
+        "2026-11-23",
+        103.01
+       ],
+       [
+        "2026-11-24",
+        103.89
+       ],
+       [
+        "2026-11-25",
+        104.23
+       ],
+       [
+        "2026-11-27",
+        105.46
+       ],
+       [
+        "2026-11-30",
+        105.56
+       ],
+       [
+        "2026-12-01",
+        105.79
+       ],
+       [
+        "2026-12-02",
+        106.46
+       ]
+      ]
+     },
+     {
+      "label": "S&P 500",
+      "points": [
+       [
+        "2026-11-20",
+        100
+       ],
+       [
+        "2026-11-23",
+        104.73
+       ],
+       [
+        "2026-11-24",
+        104.21
+       ],
+       [
+        "2026-11-25",
+        103.94
+       ],
+       [
+        "2026-11-27",
+        105.6
+       ],
+       [
+        "2026-11-30",
+        106.29
+       ],
+       [
+        "2026-12-01",
+        107.15
+       ],
+       [
+        "2026-12-02",
+        107.1
+       ]
+      ]
+     }
+    ]
+   },
+   "speaker": null,
+   "lead": true,
+   "source": "FRED (Dow Jones, S&P 500), Anlass: X · @KobeissiLetter · 02.12.2026",
+   "url": "https://fred.stlouisfed.org/series/DJIA",
+   "publisher": "FRED"
   },
   {
    "id": "indices",
@@ -3705,6 +3804,24 @@
    "source": "SEC EDGAR (Gewinn je Aktie, verwässert) · eigene Rechnung"
   },
   {
+   "id": "third-2",
+   "type": "THIRD",
+   "kicker": "Stimme",
+   "title": "„Sie waren Partner“",
+   "sub": "Der Kolumnist Jason Zweig erinnert im Wall Street Journal an Warren Buffett und Charlie Munger.",
+   "columns": null,
+   "bars": null,
+   "quote": "Munger starb am Dienstag nach Thanksgiving 2023. Buffett starb am Dienstag nach Thanksgiving 2026. Im Geschäft, im Leben und sogar im Tod waren sie Partner.",
+   "stats": null,
+   "line": null,
+   "compare": null,
+   "speaker": "Jason Zweig, Wall Street Journal (übersetzt)",
+   "lead": false,
+   "source": "Wall Street Journal, via X · @GunjanJS · 02.12.2026",
+   "url": "https://x.com/GunjanJS/status/2128221120545595560",
+   "publisher": "Wall Street Journal"
+  },
+  {
    "id": "breadth",
    "type": "OWN",
    "kicker": "Marktbreite",
@@ -3955,6 +4072,44 @@
    "source": "Vision Universe Technical (S&P 500, Tagesschluss 02.12.)"
   },
   {
+   "id": "third-3",
+   "type": "THIRD",
+   "kicker": "Rückblick",
+   "title": "Ein November zum Vergessen",
+   "sub": "Mohamed El-Erian nannte den November einen Monat, an den sich Anleger nicht gern erinnern. Fast alle großen Anlageklassen verloren, Bitcoin am stärksten.",
+   "columns": null,
+   "bars": {
+    "unit": "%",
+    "rows": [
+     {
+      "label": "Nasdaq 100",
+      "value": -4.6
+     },
+     {
+      "label": "S&P 500",
+      "value": -3.1
+     },
+     {
+      "label": "Dow Jones",
+      "value": -1.8
+     },
+     {
+      "label": "Bitcoin",
+      "value": -23.3
+     }
+    ]
+   },
+   "quote": null,
+   "stats": null,
+   "line": null,
+   "compare": null,
+   "speaker": null,
+   "lead": false,
+   "source": "FRED (Monatsschluss), Anlass: Tabelle von X · @elerianm · 02.12.2026",
+   "url": "https://fred.stlouisfed.org/series/SP500",
+   "publisher": "FRED"
+  },
+  {
    "kicker": "Thema · Momentum",
    "title": "13 Aktien auf neuem 52-Wochen-Hoch",
    "sub": "Aktien aus dem S&P 500 mit neuem Jahreshoch und hoher relativer Stärke. Die Zahl daneben zeigt das Plus der letzten drei Monate.",
@@ -4103,6 +4258,60 @@
    "source": "Liquide US-Aktien (≥ 20 Mio. USD Umsatz, ≥ 5 USD) · Tagesschluss"
   },
   {
+   "id": "third-4",
+   "type": "THIRD",
+   "kicker": "Saisonalität",
+   "title": "Nach zwei Minusmonaten folgte immer ein Plus",
+   "sub": "Der S&P 500 schloss Oktober und November im Minus. Laut Citadel Securities kam das seit 1943 zehnmal vor – der Dezember danach war jedes Mal höher, im Schnitt um 4 %. Vergangene Muster sind keine Prognose.",
+   "columns": null,
+   "bars": null,
+   "quote": null,
+   "stats": [
+    {
+     "label": "S&P 500 Oktober",
+     "value": -0.9,
+     "unit": "%",
+     "sub": "Monatsschluss"
+    },
+    {
+     "label": "S&P 500 November",
+     "value": -3.1,
+     "unit": "%",
+     "sub": "Monatsschluss"
+    },
+    {
+     "label": "Dezember danach höher",
+     "text": "10 von 10",
+     "sub": "seit 1943, laut Citadel"
+    }
+   ],
+   "line": null,
+   "compare": null,
+   "speaker": null,
+   "lead": false,
+   "source": "X · @MikeZaccardi (Citadel Securities, Scott Rubner) · 03.12.2026",
+   "url": "https://x.com/MikeZaccardi/status/2128302199088337290",
+   "publisher": "X"
+  },
+  {
+   "id": "third-5",
+   "type": "THIRD",
+   "kicker": "Bewertung",
+   "title": "Tech so günstig wie lange nicht im Vergleich",
+   "sub": "Laut Citadel Securities kostete der Nasdaq 100 am 26. November nur noch das 1,01-Fache des S&P 500, gemessen am erwarteten Kurs-Gewinn-Verhältnis – der kleinste Aufschlag in Daten seit 2007.",
+   "columns": null,
+   "bars": null,
+   "quote": null,
+   "stats": null,
+   "line": null,
+   "compare": null,
+   "speaker": null,
+   "lead": false,
+   "source": "X · @MikeZaccardi (Citadel Securities, Scott Rubner) · 03.12.2026",
+   "url": "https://x.com/MikeZaccardi/status/2128316039549067522",
+   "publisher": "X"
+  },
+  {
    "id": "picture",
    "type": "OWN",
    "kicker": "Unser Marktbild",
@@ -4151,6 +4360,63 @@
    ],
    "note": "Das Marktbild beschreibt den beobachteten Zustand aus festen Regeln. Es ist keine Prognose und keine Anlageberatung.",
    "source": "Vision Universe Market Pulse · Tagesschluss"
+  },
+  {
+   "id": "agenda",
+   "type": "AGENDA",
+   "kicker": "Ausblick",
+   "title": "Die nächsten Tage",
+   "sub": null,
+   "agenda": {
+    "days": [
+     {
+      "date": "2026-12-03",
+      "weekday": "Donnerstag",
+      "items": [
+       {
+        "kind": "daten",
+        "kindLabel": "Wirtschaftsdaten",
+        "label": "ISM-Dienstleistungsindex November",
+        "time": "16:00 Uhr",
+        "sub": null,
+        "source": "ISM",
+        "url": "https://www.ismworld.org/supply-management-news-and-reports/reports/rob-report-calendar/"
+       }
+      ]
+     },
+     {
+      "date": "2026-12-04",
+      "weekday": "Freitag",
+      "items": [
+       {
+        "kind": "daten",
+        "kindLabel": "Wirtschaftsdaten",
+        "label": "US-Arbeitsmarktbericht November",
+        "time": "14:30 Uhr",
+        "sub": null,
+        "source": "BLS",
+        "url": "https://www.bls.gov/schedule/news_release/empsit.htm"
+       }
+      ]
+     }
+    ],
+    "counts": {
+     "daten": 2
+    }
+   },
+   "source": "Termine laut ISM, BLS",
+   "sources": [
+    {
+     "label": "ISM-Dienstleistungsindex November",
+     "source": "ISM",
+     "url": "https://www.ismworld.org/supply-management-news-and-reports/reports/rob-report-calendar/"
+    },
+    {
+     "label": "US-Arbeitsmarktbericht November",
+     "source": "BLS",
+     "url": "https://www.bls.gov/schedule/news_release/empsit.htm"
+    }
+   ]
   }
  ],
  "dropped": [],
@@ -4208,14 +4474,16 @@
  "counts": {
   "MARKET": 5,
   "OWN": 6,
-  "THIRD": 0,
-  "AGENDA": 0
+  "THIRD": 5,
+  "AGENDA": 1
  },
  "summary": [
   "Am Mittwoch, 2. Dezember 2026 bewegten sich der Nasdaq 100 −0,6 %, der S&P 500 −0,0 % und der Dow Jones +0,7 % (Tagesschluss).",
+  "Dow Jones: sieben Gewinntage in Folge (FRED).",
   "Größte Bewegung unter den Schwergewichten: NVDA −3,2 %.",
   "42 % von 5.066 US-Aktien schlossen im Minus; 7 neuen 52-Wochen-Tiefs standen 6 Hochs gegenüber.",
   "Drei Tage mit über 2 % Minus in drei Wochen.",
-  "5 Golden Cross, 3 Death Cross."
+  "5 Golden Cross, 3 Death Cross.",
+  "Als Nächstes: Donnerstag ISM-Dienstleistungsindex November; Freitag US-Arbeitsmarktbericht November."
  ]
 }
