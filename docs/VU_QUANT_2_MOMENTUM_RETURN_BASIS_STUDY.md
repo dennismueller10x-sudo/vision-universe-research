@@ -4,7 +4,7 @@
 
 | | |
 |---|---|
-| Stand der Messung | 2026-12-03T00:17:22.000Z |
+| Stand der Messung | 2026-12-03T07:58:36.000Z |
 | Bestand | `CANONICAL_HISTORY` |
 | Studienlogik | `1.0.0` · Reihen `vu-return-series-1.0.0` · Vergleich `vu-return-basis-comparison-1.0.0` |
 | Entscheidung | **PENDING_METHOD_DECISION** |
@@ -234,10 +234,10 @@ Die Momentumnote wird auf beiden Basen aus denselben sechs Komponenten und dense
 | | |
 |---|---:|
 | Grundlage | `EVIDENCE_AT_OR_BEFORE_CUTOFF` |
-| veröffentlichtes Evidence vom | 2026-12-01 (-1 Tage nach dem Stichtag) |
+| veröffentlichtes Evidence vom | 2026-12-02 (0 Tage nach dem Stichtag) |
 | ausgeschlossen, weil Fundamentaldaten erst nach dem Stichtag öffentlich | 0 |
-| ρ Simulation (Gesamtrendite) zur veröffentlichten Note | 0,9402 |
-| ρ Simulation (Kursrendite) zur veröffentlichten Note | 0,9481 |
+| ρ Simulation (Gesamtrendite) zur veröffentlichten Note | 0,9440 |
+| ρ Simulation (Kursrendite) zur veröffentlichten Note | 0,9520 |
 | bewertete Titel: veröffentlicht / Kurs / gesamt | 4.765 / 5.389 / 5.389 |
 
 **Die Momentumnote selbst, Kurs gegen gesamt:** ρ 0,9930 · Median 48 Ränge · P95 268,6 · Maximum 5.057 · 269 Titel bewegen sich um mindestens 5 Perzentilpunkte, 54 um mindestens 10.
@@ -247,7 +247,7 @@ Die Momentumnote wird auf beiden Basen aus denselben sechs Komponenten und dense
 | Momentum Leader (`momentum-leader`) | 383 | 374 | 24 | 15 | 10,2 % |
 | Quality Momentum (`quality-momentum`) | 44 | 41 | 3 | 0 | 6,8 % |
 | Future Leader (`future-leader`) | 23 | 22 | 1 | 0 | 4,4 % |
-| Value Momentum (`value-momentum`) | 221 | 216 | 8 | 3 | 5,0 % |
+| Value Momentum (`value-momentum`) | 223 | 219 | 7 | 3 | 4,5 % |
 
 Keine Produktionsstrategie wurde dabei überschrieben. Die Simulation läuft neben der Produktion.
 
