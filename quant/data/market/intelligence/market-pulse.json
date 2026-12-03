@@ -2,7 +2,7 @@
  "schemaVersion": "vu-market-pulse-1.1.0",
  "methodVersion": "market-pulse-1.0.0",
  "configVersion": "vu-market-pulse-config-1.0.0",
- "generatedAt": "2026-12-03T12:23:49.650Z",
+ "generatedAt": "2026-12-03T15:23:58.558Z",
  "kind": "DESCRIPTIVE_MARKET_PULSE",
  "notes": {
   "quantMarketRegime": "FAIL_CLOSED - nicht verwendet, nicht imitiert",
@@ -105,7 +105,7 @@
   "disclaimer": "Einordnung des Marktumfelds aus festen Regeln – keine Anlageberatung, keine Kauf- oder Verkaufsempfehlung, keine Prognose."
  },
  "evaluation": {
-  "generatedAt": "2026-12-03T12:23:49.650Z",
+  "generatedAt": "2026-12-03T15:23:58.558Z",
   "dataAsOf": "2026-12-02",
   "previousDataAsOf": "2026-12-01",
   "schedule": {
@@ -809,13 +809,13 @@
  "instruments": {
   "N225": {
    "kind": "PRICE",
-   "asOf": "2026-12-02",
-   "last": 60632.73,
-   "observations": 19251,
+   "asOf": "2026-12-03",
+   "last": 61609.9,
+   "observations": 19252,
    "changes": {
-    "1M": -3.88,
-    "3M": -5.74,
-    "1Y": 22.98
+    "1M": -2.33,
+    "3M": -4.06,
+    "1Y": 23.55
    },
    "high52w": {
     "date": "2026-06-25",
@@ -825,18 +825,18 @@
     "date": "2025-12-18",
     "value": 49001.5
    },
-   "rangePosition": 49.8,
-   "dist50": -4.17,
-   "dist200": -2.92,
+   "rangePosition": 54,
+   "dist50": -2.55,
+   "dist200": -1.41,
    "trend": "NEGATIVE",
-   "drawdown52w": -16.21,
-   "vol20": 41.03,
+   "drawdown52w": -14.86,
+   "vol20": 41.23,
    "volContext": {
     "median": 18.8,
     "p25": 15.7,
     "p75": 24.4,
-    "samples": 1219,
-    "from": "2021-12-03",
+    "samples": 1220,
+    "from": "2021-12-04",
     "state": "HIGHER"
    },
    "roles": []
@@ -1447,16 +1447,16 @@
   },
   "US_EFFR": {
    "kind": "RATE",
-   "asOf": "2026-12-01",
+   "asOf": "2026-12-02",
    "last": 3.89,
-   "observations": 6637,
+   "observations": 6638,
    "changes": {
     "1M": 1,
     "3M": 26,
     "1Y": 0
    },
    "high52w": {
-    "date": "2026-12-01",
+    "date": "2026-12-02",
     "value": 3.89
    },
    "low52w": {
@@ -1464,8 +1464,8 @@
     "value": 3.62
    },
    "rangePosition": 100,
-   "vs200": 19.4,
-   "vs50": 1,
+   "vs200": 19.3,
+   "vs50": 0.9,
    "roles": []
   },
   "QQQ": {
