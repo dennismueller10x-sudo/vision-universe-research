@@ -1,7 +1,7 @@
 {
   "version": "company-master-1.0.0",
   "masterId": "VU_COMPANY_MASTER",
-  "generatedAt": "2026-12-04T06:29:15.613Z",
+  "generatedAt": "2026-12-04T07:29:28.124Z",
   "asOf": "2026-12-04",
   "provider": "tiingo",
   "source": {
@@ -24,7 +24,7 @@
       {
         "file": "quant/data/market/scale/universe-ELIGIBLE_US_EQUITY.json",
         "gate": "ELIGIBLE_US_EQUITY",
-        "securities": 5793
+        "securities": 5790
       },
       {
         "file": "quant/data/market/scale/universe-FULL_UNIVERSE.json",
@@ -2692,18 +2692,18 @@
     ]
   },
   "previousState": {
-    "from": "workingStore",
-    "instruments": 7842
+    "from": "publishedShards",
+    "instruments": 7841
   },
   "run": {
     "source": "github-actions",
-    "runId": "47279870111",
-    "commit": "bf2371a5be3ebb05a28b03d093b40875f4d510b2",
-    "normalizeMs": 79,
-    "syncMs": 103,
-    "shardsWritten": 0,
-    "shardsUnchanged": 646,
-    "publishedBytes": 10148807
+    "runId": "47289435382",
+    "commit": "97280a742d174c2da9e4e6bc1e0e034288c43496",
+    "normalizeMs": 69,
+    "syncMs": 89,
+    "shardsWritten": 7,
+    "shardsUnchanged": 639,
+    "publishedBytes": 10148793
   },
   "identifiers": {
     "cikMap": {
@@ -2775,13 +2775,13 @@
       "inactive": 15,
       "noFirstTradeDate": 0,
       "symbolWithWhitespace": [],
-      "classificationDisagreement": 1597,
+      "classificationDisagreement": 1596,
       "classificationDisagreementByClass": {
         "RIGHT->COMMON_STOCK": 129,
         "UNIT->COMMON_STOCK": 290,
         "WARRANT->COMMON_STOCK": 445,
         "ETF->COMMON_STOCK": 262,
-        "TRUST->COMMON_STOCK": 84,
+        "TRUST->COMMON_STOCK": 83,
         "PREFERRED->COMMON_STOCK": 143,
         "EQUITY_COMMON->ADR": 2,
         "DEBT->COMMON_STOCK": 154,
