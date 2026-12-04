@@ -363,7 +363,7 @@ var series = detail.series || {}; if (detail.region === "EUROPE" && series.sourc
      einen Sprung im Layout ergaebe - werden die beiden Zahlen darin
      nachgefuehrt. */
   function heroNachfuehren(detail, state) {
-    var knoten = state && state.heroPreisKnoten;
+    var knoten = state && state.heroPreisKnoten; if (state && state.chartKopfLive) state.chartKopfLive();   /* eine Zeile: das Waehrungsregister verweist auf Zeilen ab 836 */
     if (!knoten) return;
     var k = heroKurs(detail, state);
     if (!k.hat) return;
@@ -1198,6 +1198,7 @@ var series = detail.series || {}; if (detail.region === "EUROPE" && series.sourc
   function zeichneVerbraucher(state, chartBox, paneHost, controls, redraw) {
     var SS = global.VUQuant && global.VUQuant.SeriesSampling, MC = D.MicroChart;
     S.clear(chartBox); S.clear(paneHost); S.clear(controls);
+    state.chartKopfLive = null;
     var z = VERBRAUCHER_ZEITRAEUME.filter(function (x) { return x.id === state.range; })[0] || VERBRAUCHER_ZEITRAEUME.filter(function (x) { return x.id === "1Y"; })[0];
     /* Quelle nach derselben Regel wie Quant und Supertrader (Chartstandard): traegt die
        Tagesreihe den Zeitraum (Golden-Titel: Tageskurse ueber Jahre), bleibt es bei
@@ -1278,6 +1279,23 @@ var series = detail.series || {}; if (detail.region === "EUROPE" && series.sourc
       ].concat(euroDaneben ? [el("span", { class: "dx-chart-hero-eur", text: "≈ " + euroDaneben })] : []))
     ]);
     chartBox.appendChild(kopf);
+    /* Ein Kopfkurs in allen drei Welten (Steuerung 04.12.2026): Bei offener Boerse und frischem Tick steht im Kopf des
+       Zeitraum-Charts der Live-Kurs mit dem Etikett der Quelle, in jedem Zeitraum (nicht nur 1T); sonst der veroeffentlichte Schluss. */
+    var kopfPreis = kopf.querySelector(".dx-chart-hero-preis > b"), kopfMeta = kopf.querySelector(".dx-chart-hero-meta");
+    state.chartKopfLive = kopfPreis ? function () {
+      var k = heroKurs(state.detail, state);
+      if (!k.hat || !isNum(k.preis)) return;
+      kopfPreis.textContent = alsAngezeigt(k.preis, waehrung);
+      var SS = global.VURealtime && global.VURealtime.SourceState, p = state.intraday;
+      if (!kopfMeta || !SS || !p || !p.snapshot) return;
+      var quelle = SS.bestimme({ resolution: D.LiveHub && D.LiveHub.resolution ? D.LiveHub.resolution() : null, snapshot: p.snapshot, live: p.live, now: new Date() });
+      var alt = kopfMeta.querySelector("[data-kopf-live]");
+      var neu = C().liveLabel({ label: quelle.label, tone: quelle.tone, state: quelle.state, timezoneNote: "Uhrzeiten in New Yorker Zeit" }, p.snapshot);
+      if (!neu) return;
+      neu.setAttribute("data-kopf-live", "1");
+      if (alt) kopfMeta.replaceChild(neu, alt); else kopfMeta.insertBefore(neu, kopfMeta.firstChild);
+    } : null;
+    if (state.chartKopfLive) state.chartKopfLive();
     /* V4.1 §5: der Chart ist die Hauptflaeche. Die viewBox ist pixelgenau
        (Breite des Kastens, Hoehe als Anteil des Bildschirms), damit die
        Schrift nicht mitskaliert und die Linie auf dem Telefon so hoch ist
@@ -1403,6 +1421,7 @@ var series = detail.series || {}; if (detail.region === "EUROPE" && series.sourc
   function ueberblickUS(state) { return !!(state && state.detail && state.detail.region !== "EUROPE" && D.Overview && D.Reihen); }
 
   function zeichneIntraday(state, chartBox, paneHost, controls) {
+    state.chartKopfLive = null;   /* der 1T-Kopf fuehrt sich selbst nach */
     var MC = D.MicroChart;
     var p = state.intraday;
     S.clear(chartBox); S.clear(paneHost); S.clear(controls);
