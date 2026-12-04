@@ -10,7 +10,7 @@
     "blockMaxMs": 20700000,
     "branch": "main"
   },
-  "updatedAt": "2026-12-04T19:29:12.122Z",
+  "updatedAt": "2026-12-04T19:33:21.223Z",
   "cycles": [
     {
       "cycle": 4,
@@ -1983,10 +1983,10 @@
       "written": 1289,
       "requests": 1436,
       "notPublishable": 65,
-      "addAt": "2026-12-04T19:25:00.820Z",
-      "commitAt": "2026-12-04T19:25:01.140Z",
-      "pushAt": "2026-12-04T19:25:08.897Z",
-      "sha": "35d02262b9",
+      "addAt": "2026-12-04T19:29:12.123Z",
+      "commitAt": "2026-12-04T19:29:12.453Z",
+      "pushAt": "2026-12-04T19:29:17.249Z",
+      "sha": "0cbbc990ee",
       "changed": true,
       "ok": true,
       "reason": null,
@@ -2022,11 +2022,50 @@
           "fetchEndAt": "2026-12-04T19:29:12.121Z",
           "ok": true,
           "written": 427,
-          "requests": 478
+          "requests": 478,
+          "sha": "0cbbc990ee",
+          "pushAt": "2026-12-04T19:29:17.249Z",
+          "changed": true
         }
       ],
       "snapshotAt": "2026-12-04T19:29:12.099Z",
-      "pushed": true
+      "pushed": true,
+      "watchdog": {
+        "verdict": "PASS",
+        "codes": []
+      }
+    },
+    {
+      "cycle": 4,
+      "runId": "47401924702",
+      "triggerAt": "2026-12-04T19:29:17.862Z",
+      "marketStateAtTrigger": "OPEN",
+      "localTimeAtTrigger": "14:29:17",
+      "fetchStartAt": "2026-12-04T19:29:17.862Z",
+      "fetchEndAt": "2026-12-04T19:33:21.221Z",
+      "session": "2026-12-04",
+      "written": 429,
+      "requests": 479,
+      "notPublishable": 23,
+      "addAt": null,
+      "commitAt": null,
+      "pushAt": null,
+      "sha": null,
+      "changed": false,
+      "ok": true,
+      "reason": null,
+      "parts": [
+        {
+          "part": 1,
+          "of": 3,
+          "fetchStartAt": "2026-12-04T19:29:17.862Z",
+          "fetchEndAt": "2026-12-04T19:33:21.221Z",
+          "ok": true,
+          "written": 429,
+          "requests": 479
+        }
+      ],
+      "snapshotAt": "2026-12-04T19:33:21.200Z"
     }
   ]
 }
