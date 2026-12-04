@@ -552,7 +552,7 @@ test("LS-26 Rahmen ohne Typfeld (UNSPECIFIED/iexNoTypeField, Worker seit 30.11.)
 test("LS-27 der Kopf des Zeitraum-Charts (1J usw.) fuehrt bei offener Boerse und frischem Tick den Live-Kurs mit Etikett nach, der Schluss bleibt sonst", () => {
   const d = src("discover/ui/detail.js");
   /* Haken im Tick-Weg: heroNachfuehren ruft den Kopf des Zeitraum-Charts mit */
-  assert.match(d, /function heroNachfuehren\(detail, state\) \{\s*if \(state && state\.chartKopfLive\) state\.chartKopfLive\(\);/);
+  assert.match(d, /function heroNachfuehren\(detail, state\) \{\s*var knoten = state && state\.heroPreisKnoten; if \(state && state\.chartKopfLive\) state\.chartKopfLive\(\);/);
   /* der Kopf nimmt heroKurs (nur frischer Tick bei offener Boerse) und die Quelle aus SourceState */
   assert.match(d, /state\.chartKopfLive = kopfPreis \? function \(\) \{\s*var k = heroKurs\(state\.detail, state\);\s*if \(!k\.hat \|\| !isNum\(k\.preis\)\) return;/);
   assert.match(d, /SS\.bestimme\(\{ resolution: D\.LiveHub/);

@@ -363,8 +363,7 @@ var series = detail.series || {}; if (detail.region === "EUROPE" && series.sourc
      einen Sprung im Layout ergaebe - werden die beiden Zahlen darin
      nachgefuehrt. */
   function heroNachfuehren(detail, state) {
-    if (state && state.chartKopfLive) state.chartKopfLive();
-    var knoten = state && state.heroPreisKnoten;
+    var knoten = state && state.heroPreisKnoten; if (state && state.chartKopfLive) state.chartKopfLive();   /* eine Zeile: das Waehrungsregister verweist auf Zeilen ab 836 */
     if (!knoten) return;
     var k = heroKurs(detail, state);
     if (!k.hat) return;
