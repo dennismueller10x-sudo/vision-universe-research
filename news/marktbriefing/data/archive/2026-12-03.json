@@ -3,7 +3,7 @@
  "method": "market-briefing-1.0.0",
  "kind": "CLOSE",
  "session": "2026-12-03",
- "generatedAt": "2026-12-04T05:31:22.176Z",
+ "generatedAt": "2026-12-04T05:42:52.252Z",
  "fresh": {
   "ok": true,
   "session": "2026-12-03",
@@ -14,8 +14,8 @@
    "id": "overview",
    "type": "MARKET",
    "kicker": "Wall Street am Donnerstag",
-   "title": "Wall Street kaum verändert",
-   "sub": null,
+   "title": "Bitcoin bricht ein, Tech hält stand",
+   "sub": "Bitcoin verlor an einem Tag 10,7 % und liegt jetzt 57 % unter seinem Hoch vom Oktober 2025. Der Nasdaq 100 legte zu, die Rendite zehnjähriger US-Anleihen steht vor dem Arbeitsmarktbericht über 5 %.",
    "stats": [
     {
      "label": "Nasdaq 100",
@@ -859,6 +859,37 @@
     }
    },
    "source": "Indizes über ETF-Proxies (QQQ, SPY) · Tagesverlauf in 5-Minuten-Schritten, verzögert"
+  },
+  {
+   "id": "third-1",
+   "type": "THIRD",
+   "kicker": "Krypto",
+   "title": "Bitcoin fällt um 10,7 % an einem Tag",
+   "sub": "Bitcoin schloss am Donnerstag bei 52.950 Dollar (Coinbase). Laut Charlie Bilello ist es die längste Talfahrt vom Hoch bis zum Tief in der Geschichte der Kryptowährung. Mohamed El-Erian verweist auf Warnungen von Sicherheitsbehörden und Tech-Konzernen zu Risiken von KI für die Verschlüsselung.",
+   "columns": null,
+   "bars": null,
+   "quote": null,
+   "stats": [
+    {
+     "label": "Donnerstag",
+     "value": -10.7,
+     "unit": "%",
+     "sub": "Tagesschluss"
+    },
+    {
+     "label": "seit dem Hoch",
+     "value": -57.5,
+     "unit": "%",
+     "sub": "Hoch 05.10.2025"
+    }
+   ],
+   "line": null,
+   "compare": null,
+   "speaker": null,
+   "lead": true,
+   "source": "FRED (Coinbase-Kurs), Anlass: X · @charliebilello und @elerianm · 03.12.2026",
+   "url": "https://fred.stlouisfed.org/series/CBBTCUSD",
+   "publisher": "FRED"
   },
   {
    "id": "indices",
@@ -3393,6 +3424,521 @@
    "source": "SEC EDGAR (Gewinn je Aktie, verwässert) · eigene Rechnung"
   },
   {
+   "id": "third-2",
+   "type": "THIRD",
+   "kicker": "Chartvergleich",
+   "title": "Bitcoin und Nasdaq 100 gehen getrennte Wege",
+   "sub": "Seit Bitcoins Rekord im Oktober 2025 hat sich der Kurs mehr als halbiert, während der Nasdaq 100 im selben Zeitraum gestiegen ist.",
+   "columns": null,
+   "bars": null,
+   "quote": null,
+   "stats": null,
+   "line": null,
+   "compare": {
+    "label": "Bitcoin und Nasdaq 100 seit 6. Oktober 2025",
+    "unit": "",
+    "rebase": true,
+    "digits": 1,
+    "series": [
+     {
+      "label": "Bitcoin",
+      "points": [
+       [
+        "2025-10-06",
+        100
+       ],
+       [
+        "2025-10-13",
+        93.14
+       ],
+       [
+        "2025-10-20",
+        89.26
+       ],
+       [
+        "2025-10-27",
+        93.01
+       ],
+       [
+        "2025-11-03",
+        83.59
+       ],
+       [
+        "2025-11-10",
+        87.38
+       ],
+       [
+        "2025-11-17",
+        75.67
+       ],
+       [
+        "2025-11-24",
+        72.48
+       ],
+       [
+        "2025-12-02",
+        75.4
+       ],
+       [
+        "2025-12-09",
+        75.99
+       ],
+       [
+        "2025-12-16",
+        72.16
+       ],
+       [
+        "2025-12-23",
+        72.16
+       ],
+       [
+        "2025-12-31",
+        72.24
+       ],
+       [
+        "2026-01-08",
+        75.17
+       ],
+       [
+        "2026-01-15",
+        78.73
+       ],
+       [
+        "2026-01-23",
+        73.62
+       ],
+       [
+        "2026-01-30",
+        69.18
+       ],
+       [
+        "2026-02-06",
+        57.61
+       ],
+       [
+        "2026-02-13",
+        56.82
+       ],
+       [
+        "2026-02-23",
+        53.33
+       ],
+       [
+        "2026-03-02",
+        56.85
+       ],
+       [
+        "2026-03-09",
+        56.41
+       ],
+       [
+        "2026-03-16",
+        61.58
+       ],
+       [
+        "2026-03-23",
+        58.41
+       ],
+       [
+        "2026-03-30",
+        54.93
+       ],
+       [
+        "2026-04-07",
+        59.21
+       ],
+       [
+        "2026-04-14",
+        61.28
+       ],
+       [
+        "2026-04-21",
+        62.96
+       ],
+       [
+        "2026-04-28",
+        62.9
+       ],
+       [
+        "2026-05-05",
+        66.75
+       ],
+       [
+        "2026-05-12",
+        66.24
+       ],
+       [
+        "2026-05-19",
+        63.26
+       ],
+       [
+        "2026-05-27",
+        61.31
+       ],
+       [
+        "2026-06-03",
+        52.93
+       ],
+       [
+        "2026-06-10",
+        50.72
+       ],
+       [
+        "2026-06-17",
+        53.16
+       ],
+       [
+        "2026-06-25",
+        49.24
+       ],
+       [
+        "2026-07-02",
+        50.6
+       ],
+       [
+        "2026-07-10",
+        52.77
+       ],
+       [
+        "2026-07-17",
+        52.64
+       ],
+       [
+        "2026-07-24",
+        52.81
+       ],
+       [
+        "2026-07-31",
+        51.8
+       ],
+       [
+        "2026-08-07",
+        53.44
+       ],
+       [
+        "2026-08-14",
+        51.87
+       ],
+       [
+        "2026-08-21",
+        64.36
+       ],
+       [
+        "2026-08-28",
+        64.12
+       ],
+       [
+        "2026-09-04",
+        65.62
+       ],
+       [
+        "2026-09-14",
+        64.42
+       ],
+       [
+        "2026-09-21",
+        71.17
+       ],
+       [
+        "2026-09-28",
+        68.77
+       ],
+       [
+        "2026-10-05",
+        70.7
+       ],
+       [
+        "2026-10-12",
+        67.37
+       ],
+       [
+        "2026-10-19",
+        67.39
+       ],
+       [
+        "2026-10-26",
+        65.95
+       ],
+       [
+        "2026-11-02",
+        63.48
+       ],
+       [
+        "2026-11-09",
+        61.86
+       ],
+       [
+        "2026-11-16",
+        53.16
+       ],
+       [
+        "2026-11-23",
+        50.5
+       ],
+       [
+        "2026-12-01",
+        49.21
+       ],
+       [
+        "2026-12-03",
+        43.62
+       ]
+      ]
+     },
+     {
+      "label": "Nasdaq 100",
+      "points": [
+       [
+        "2025-10-06",
+        100
+       ],
+       [
+        "2025-10-13",
+        99.09
+       ],
+       [
+        "2025-10-20",
+        100.65
+       ],
+       [
+        "2025-10-27",
+        103.37
+       ],
+       [
+        "2025-11-03",
+        103.98
+       ],
+       [
+        "2025-11-10",
+        102.53
+       ],
+       [
+        "2025-11-17",
+        99.28
+       ],
+       [
+        "2025-11-24",
+        99.58
+       ],
+       [
+        "2025-12-02",
+        102.31
+       ],
+       [
+        "2025-12-09",
+        102.76
+       ],
+       [
+        "2025-12-16",
+        100.62
+       ],
+       [
+        "2025-12-23",
+        102.44
+       ],
+       [
+        "2025-12-31",
+        101.09
+       ],
+       [
+        "2026-01-08",
+        102.12
+       ],
+       [
+        "2026-01-15",
+        102.28
+       ],
+       [
+        "2026-01-23",
+        102.51
+       ],
+       [
+        "2026-01-30",
+        102.3
+       ],
+       [
+        "2026-02-06",
+        100.39
+       ],
+       [
+        "2026-02-13",
+        99.02
+       ],
+       [
+        "2026-02-23",
+        98.92
+       ],
+       [
+        "2026-03-02",
+        100.06
+       ],
+       [
+        "2026-03-09",
+        99.95
+       ],
+       [
+        "2026-03-16",
+        98.71
+       ],
+       [
+        "2026-03-23",
+        96.84
+       ],
+       [
+        "2026-03-30",
+        91.89
+       ],
+       [
+        "2026-04-07",
+        96.89
+       ],
+       [
+        "2026-04-14",
+        103.46
+       ],
+       [
+        "2026-04-21",
+        106.01
+       ],
+       [
+        "2026-04-28",
+        108.21
+       ],
+       [
+        "2026-05-05",
+        112.16
+       ],
+       [
+        "2026-05-12",
+        116.36
+       ],
+       [
+        "2026-05-19",
+        115.37
+       ],
+       [
+        "2026-05-27",
+        120
+       ],
+       [
+        "2026-06-03",
+        122.39
+       ],
+       [
+        "2026-06-10",
+        114.13
+       ],
+       [
+        "2026-06-17",
+        118.79
+       ],
+       [
+        "2026-06-25",
+        117.86
+       ],
+       [
+        "2026-07-02",
+        117.42
+       ],
+       [
+        "2026-07-10",
+        119.4
+       ],
+       [
+        "2026-07-17",
+        114.47
+       ],
+       [
+        "2026-07-24",
+        112.61
+       ],
+       [
+        "2026-07-31",
+        113.19
+       ],
+       [
+        "2026-08-07",
+        118.99
+       ],
+       [
+        "2026-08-14",
+        120.29
+       ],
+       [
+        "2026-08-21",
+        117.34
+       ],
+       [
+        "2026-08-28",
+        117.83
+       ],
+       [
+        "2026-09-04",
+        118.28
+       ],
+       [
+        "2026-09-14",
+        116.61
+       ],
+       [
+        "2026-09-21",
+        122.03
+       ],
+       [
+        "2026-09-28",
+        121.21
+       ],
+       [
+        "2026-10-05",
+        124.41
+       ],
+       [
+        "2026-10-12",
+        122.76
+       ],
+       [
+        "2026-10-19",
+        118.22
+       ],
+       [
+        "2026-10-26",
+        117.19
+       ],
+       [
+        "2026-11-02",
+        112.06
+       ],
+       [
+        "2026-11-09",
+        111.73
+       ],
+       [
+        "2026-11-16",
+        108.88
+       ],
+       [
+        "2026-11-23",
+        107.08
+       ],
+       [
+        "2026-12-01",
+        110.19
+       ],
+       [
+        "2026-12-03",
+        110.54
+       ]
+      ]
+     }
+    ]
+   },
+   "speaker": null,
+   "lead": false,
+   "source": "FRED (Coinbase, Nasdaq 100) · 03.12.2026",
+   "url": "https://fred.stlouisfed.org/series/NASDAQ100",
+   "publisher": "FRED"
+  },
+  {
    "id": "breadth",
    "type": "OWN",
    "kicker": "Marktbreite",
@@ -3581,6 +4127,24 @@
    "source": "Vision Universe Marktbreite · US-Aktienuniversum · Tagesschluss"
   },
   {
+   "id": "third-3",
+   "type": "THIRD",
+   "kicker": "Stimme",
+   "title": "Trump: „Jetzt müssen wir die Zinsen erhöhen“",
+   "sub": "US-Präsident Donald Trump über einen Anruf von Fed-Chef Kevin Warsh, berichtet vom Wall Street Journal.",
+   "columns": null,
+   "bars": null,
+   "quote": "Das war ein wirklich sehr netter Anruf. Der schlechte Teil ist: Er wird sagen, jetzt müssen wir die Zinsen erhöhen.",
+   "stats": null,
+   "line": null,
+   "compare": null,
+   "speaker": "Donald Trump über Fed-Chef Kevin Warsh (übersetzt)",
+   "lead": false,
+   "source": "Wall Street Journal, via X · @NickTimiraos · 03.12.2026",
+   "url": "https://x.com/NickTimiraos/status/2128589107299565891",
+   "publisher": "Wall Street Journal"
+  },
+  {
    "id": "rates",
    "type": "MARKET",
    "kicker": "Zinsen und Sachwerte",
@@ -3698,6 +4262,300 @@
    "source": "Liquide US-Aktien (≥ 20 Mio. USD Umsatz, ≥ 5 USD) · Tagesschluss"
   },
   {
+   "id": "third-4",
+   "type": "THIRD",
+   "kicker": "Zinsen",
+   "title": "Zehnjährige US-Rendite wieder über 5 %",
+   "sub": "Die Rendite zehnjähriger US-Staatsanleihen stieg seit Ende November von 4,85 % auf 5,07 %. Am Freitag folgt der Arbeitsmarktbericht für November.",
+   "columns": null,
+   "bars": null,
+   "quote": null,
+   "stats": null,
+   "line": {
+    "label": "Rendite 10 Jahre",
+    "unit": "%",
+    "digits": 2,
+    "points": [
+     [
+      "2026-09-01",
+      4.79
+     ],
+     [
+      "2026-09-02",
+      4.79
+     ],
+     [
+      "2026-09-03",
+      4.77
+     ],
+     [
+      "2026-09-04",
+      4.78
+     ],
+     [
+      "2026-09-08",
+      4.8
+     ],
+     [
+      "2026-09-09",
+      4.83
+     ],
+     [
+      "2026-09-10",
+      4.95
+     ],
+     [
+      "2026-09-11",
+      4.96
+     ],
+     [
+      "2026-09-14",
+      4.97
+     ],
+     [
+      "2026-09-15",
+      5
+     ],
+     [
+      "2026-09-16",
+      5.01
+     ],
+     [
+      "2026-09-17",
+      4.94
+     ],
+     [
+      "2026-09-18",
+      5.01
+     ],
+     [
+      "2026-09-21",
+      4.96
+     ],
+     [
+      "2026-09-22",
+      4.96
+     ],
+     [
+      "2026-09-23",
+      5.11
+     ],
+     [
+      "2026-09-24",
+      5.18
+     ],
+     [
+      "2026-09-25",
+      5.17
+     ],
+     [
+      "2026-09-28",
+      5.24
+     ],
+     [
+      "2026-09-29",
+      5.26
+     ],
+     [
+      "2026-09-30",
+      5.29
+     ],
+     [
+      "2026-10-01",
+      5.24
+     ],
+     [
+      "2026-10-02",
+      5.28
+     ],
+     [
+      "2026-10-05",
+      5.31
+     ],
+     [
+      "2026-10-06",
+      5.27
+     ],
+     [
+      "2026-10-07",
+      5.28
+     ],
+     [
+      "2026-10-08",
+      5.22
+     ],
+     [
+      "2026-10-09",
+      5.24
+     ],
+     [
+      "2026-10-13",
+      5.21
+     ],
+     [
+      "2026-10-14",
+      5.19
+     ],
+     [
+      "2026-10-15",
+      5.1
+     ],
+     [
+      "2026-10-16",
+      5.09
+     ],
+     [
+      "2026-10-19",
+      5.15
+     ],
+     [
+      "2026-10-20",
+      5.12
+     ],
+     [
+      "2026-10-21",
+      5.13
+     ],
+     [
+      "2026-10-22",
+      4.96
+     ],
+     [
+      "2026-10-23",
+      5
+     ],
+     [
+      "2026-10-26",
+      5
+     ],
+     [
+      "2026-10-27",
+      4.99
+     ],
+     [
+      "2026-10-28",
+      5.05
+     ],
+     [
+      "2026-10-29",
+      4.98
+     ],
+     [
+      "2026-10-30",
+      4.94
+     ],
+     [
+      "2026-11-02",
+      4.91
+     ],
+     [
+      "2026-11-03",
+      4.95
+     ],
+     [
+      "2026-11-04",
+      4.9
+     ],
+     [
+      "2026-11-05",
+      4.84
+     ],
+     [
+      "2026-11-06",
+      4.86
+     ],
+     [
+      "2026-11-09",
+      4.88
+     ],
+     [
+      "2026-11-10",
+      4.98
+     ],
+     [
+      "2026-11-12",
+      5.1
+     ],
+     [
+      "2026-11-13",
+      5.15
+     ],
+     [
+      "2026-11-16",
+      5.12
+     ],
+     [
+      "2026-11-17",
+      5.1
+     ],
+     [
+      "2026-11-18",
+      5.07
+     ],
+     [
+      "2026-11-19",
+      5.04
+     ],
+     [
+      "2026-11-20",
+      4.92
+     ],
+     [
+      "2026-11-23",
+      4.92
+     ],
+     [
+      "2026-11-24",
+      4.91
+     ],
+     [
+      "2026-11-25",
+      4.85
+     ],
+     [
+      "2026-11-27",
+      4.94
+     ],
+     [
+      "2026-11-30",
+      4.93
+     ],
+     [
+      "2026-12-01",
+      5.06
+     ],
+     [
+      "2026-12-02",
+      5.07
+     ]
+    ]
+   },
+   "compare": null,
+   "speaker": null,
+   "lead": false,
+   "source": "US-Finanzministerium (Daten über FRED), Anlass: X · @MikeZaccardi · 03.12.2026",
+   "url": "https://fred.stlouisfed.org/series/DGS10",
+   "publisher": "Treasury"
+  },
+  {
+   "id": "third-5",
+   "type": "THIRD",
+   "kicker": "Research",
+   "title": "Deutsche Bank: Wann der KI-Höhepunkt käme",
+   "sub": "Jim Reid von der Deutschen Bank hat frühere Technikwellen ausgewertet. Würde sich der historische Median genau wiederholen – was er selbst für unwahrscheinlich hält –, erreichte der KI-Sektor seinen Höhepunkt gegenüber dem Gesamtmarkt am 1. Mai 2028 und gäbe bis 2032 die Hälfte dieser Gewinne wieder ab.",
+   "columns": null,
+   "bars": null,
+   "quote": null,
+   "stats": null,
+   "line": null,
+   "compare": null,
+   "speaker": null,
+   "lead": false,
+   "source": "Deutsche Bank (Jim Reid), via X · @dailychartbook · 03.12.2026",
+   "url": "https://x.com/dailychartbook/status/2128620395096109235",
+   "publisher": "Deutsche Bank"
+  },
+  {
    "id": "picture",
    "type": "OWN",
    "kicker": "Unser Marktbild",
@@ -3746,6 +4604,43 @@
    ],
    "note": "Das Marktbild beschreibt den beobachteten Zustand aus festen Regeln. Es ist keine Prognose und keine Anlageberatung.",
    "source": "Vision Universe Market Pulse · Tagesschluss"
+  },
+  {
+   "id": "agenda",
+   "type": "AGENDA",
+   "kicker": "Ausblick",
+   "title": "Die nächsten Tage",
+   "sub": null,
+   "agenda": {
+    "days": [
+     {
+      "date": "2026-12-04",
+      "weekday": "Freitag",
+      "items": [
+       {
+        "kind": "daten",
+        "kindLabel": "Wirtschaftsdaten",
+        "label": "US-Arbeitsmarktbericht November",
+        "time": "14:30 Uhr",
+        "sub": null,
+        "source": "BLS",
+        "url": "https://www.bls.gov/schedule/news_release/empsit.htm"
+       }
+      ]
+     }
+    ],
+    "counts": {
+     "daten": 1
+    }
+   },
+   "source": "Termine laut BLS",
+   "sources": [
+    {
+     "label": "US-Arbeitsmarktbericht November",
+     "source": "BLS",
+     "url": "https://www.bls.gov/schedule/news_release/empsit.htm"
+    }
+   ]
   }
  ],
  "dropped": [],
@@ -3765,14 +4660,16 @@
  "counts": {
   "MARKET": 5,
   "OWN": 4,
-  "THIRD": 0,
-  "AGENDA": 0
+  "THIRD": 5,
+  "AGENDA": 1
  },
  "summary": [
   "Am Donnerstag, 3. Dezember 2026 bewegten sich der Nasdaq 100 +0,9 %, der S&P 500 +0,0 % und der Dow Jones −0,2 % (Tagesschluss).",
+  "Bitcoin fällt um 10,7 % an einem Tag (FRED).",
   "Größte Bewegung unter den Schwergewichten: META −2,9 %.",
   "50 % von 5.067 US-Aktien schlossen im Minus; 9 neuen 52-Wochen-Tiefs standen 4 Hochs gegenüber.",
   "Zwei Tage mit über 2 % Plus in drei Wochen.",
-  "Die Rendite zehnjähriger US-Staatsanleihen stieg um 1 Basispunkte auf 5,08 %."
+  "Die Rendite zehnjähriger US-Staatsanleihen stieg um 1 Basispunkte auf 5,08 %.",
+  "Als Nächstes: Freitag US-Arbeitsmarktbericht November."
  ]
 }
