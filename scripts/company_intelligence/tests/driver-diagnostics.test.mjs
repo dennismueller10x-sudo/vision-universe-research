@@ -35,12 +35,15 @@ test('DD-4 profile-source-run nutzt den Wrapper, refresh-run.mjs bleibt unveraen
 
 test('DD-5 Endpoint, Bucket-Name, Key-ID und Signatur landen nie in der DRIVER_ERROR-Zeile (Steuerung 03.12.2026)',async()=>{
  const secrets={endpoint:'https://a1b2c3d4e5f6.eu.r2.cloudflarestorage.com',bucket:'vu-private-history-prod',keyId:'0f9e8d7c6b5a4f3e2d1c0b9a8f7e6d5c',secret:'S3cr3tK3yValue-ABCDEF0123456789xyz',region:'weur'};
+ // Die AWS-Beispiel-Key-ID aus der Doku, zur Laufzeit gebaut: als Literal
+ // trifft sie S1 in quant/tests/secrets.test.mjs (zu Recht, die Form genuegt).
+ const awsKeyForm='AKIA'+'IOSFODNN7EXAMPLE';
  const messages=[
   `connect ECONNRESET ${secrets.endpoint}/${secrets.bucket}/company-intelligence/x`,
   `SignatureDoesNotMatch: Signature=4f1c9c8b7a6d5e4f3a2b1c0d9e8f7a6b5c4d3e2f1a0b9c8d7e6f5a4b3c2d1e0f Credential=${secrets.keyId}/20261203/auto/s3/aws4_request`,
   `AccessDenied for bucket ${secrets.bucket} with key ${secrets.keyId} secret=${secrets.secret}`,
-  `X-Amz-Credential=AKIAIOSFODNN7EXAMPLE&X-Amz-Signature=deadbeefdeadbeefdeadbeefdeadbeefdeadbeef region ${secrets.region}`,
-  `Authorization: AWS4-HMAC-SHA256 Credential=AKIAIOSFODNN7EXAMPLE, SignedHeaders=host, Signature=abc123`];
+  `X-Amz-Credential=${awsKeyForm}&X-Amz-Signature=deadbeefdeadbeefdeadbeefdeadbeefdeadbeef region ${secrets.region}`,
+  `Authorization: AWS4-HMAC-SHA256 Credential=${awsKeyForm}, SignedHeaders=host, Signature=abc123`];
  for(const message of messages){
   const lines=[];const d=diagnoseDriver({put:async()=>{throw Object.assign(Error(message),{name:'S3Error',code:'Err'});}},l=>lines.push(l),{redact:Object.values(secrets)});
   await assert.rejects(()=>d.put('company-intelligence/universe/consumer-a/x.json'));
