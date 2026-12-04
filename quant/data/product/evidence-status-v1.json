@@ -1,6 +1,6 @@
 {
  "schemaVersion": "evidence-status-1.0.0",
- "generatedAt": "2026-12-03T08:42:26.823Z",
+ "generatedAt": "2026-12-04T05:08:43.918Z",
  "kinds": [
   {
    "id": "HISTORICAL_REPLAY",
@@ -35,22 +35,22 @@
     "outOfSample": "nicht anwendbar - beschreibt, prüft keine Regel"
    },
    "coverage": {
-    "universe": 5338,
+    "universe": 5339,
     "covered": 5052,
-    "available": 4118,
+    "available": 4140,
     "sufficient": {
-     "m1": 2060,
-     "m3": 1985,
-     "m6": 1931,
-     "m12": 1846
+     "m1": 2080,
+     "m3": 2008,
+     "m6": 1951,
+     "m12": 1866
     },
     "broad": {
-     "m6": 728
+     "m6": 754
     },
     "reasons": {
-     "NOT_COVERED": 286,
-     "NO_PRICE_CONDITION_TODAY": 878,
-     "NO_COMPARABLE_CASE": 56
+     "NOT_COVERED": 287,
+     "NO_PRICE_CONDITION_TODAY": 857,
+     "NO_COMPARABLE_CASE": 55
     }
    }
   },
@@ -116,7 +116,7 @@
      "id": "SURVIVORSHIP",
      "label": "Dekotierte Titel mit Kurshistorie, Überlebenden-Kontrolle",
      "required": "Kontrolle aktiv",
-     "measured": "219 Titel mit Historie, Kontrolle nicht aktiv",
+     "measured": "220 Titel mit Historie, Kontrolle nicht aktiv",
      "state": "FAIL"
     },
     {
@@ -169,7 +169,7 @@
      "id": "PIT",
      "label": "Stände unverändert (contentHash)",
      "required": "bestanden",
-     "measured": "46 von 46 geprüft",
+     "measured": "47 von 47 geprüft",
      "state": "PASS"
     },
     {
@@ -183,14 +183,14 @@
      "id": "HISTORYDATES",
      "label": "veröffentlichte Stichtage",
      "required": "120",
-     "measured": "46",
+     "measured": "47",
      "state": "FAIL"
     },
     {
      "id": "HISTORYSPAN",
      "label": "Spanne der Historie",
      "required": "180 Tage",
-     "measured": "83 Tage",
+     "measured": "84 Tage",
      "state": "FAIL"
     },
     {
@@ -337,22 +337,22 @@
    "setupRules": 9
   },
   "HISTORICAL_REPLAY_COVERAGE": {
-   "universe": 5338,
+   "universe": 5339,
    "covered": 5052,
-   "available": 4118,
+   "available": 4140,
    "sufficient": {
-    "m1": 2060,
-    "m3": 1985,
-    "m6": 1931,
-    "m12": 1846
+    "m1": 2080,
+    "m3": 2008,
+    "m6": 1951,
+    "m12": 1866
    },
    "broad": {
-    "m6": 728
+    "m6": 754
    },
    "reasons": {
-    "NOT_COVERED": 286,
-    "NO_PRICE_CONDITION_TODAY": 878,
-    "NO_COMPARABLE_CASE": 56
+    "NOT_COVERED": 287,
+    "NO_PRICE_CONDITION_TODAY": 857,
+    "NO_COMPARABLE_CASE": 55
    }
   }
  }
