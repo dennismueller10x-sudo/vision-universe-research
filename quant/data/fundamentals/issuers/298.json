@@ -6,9 +6,9 @@
       "cik": "0000813298",
       "name": "DESTINATION XL GROUP, INC.",
       "sic": "5651",
-      "rawFacts": 15960,
-      "mappedFacts": 5991,
-      "unmappedFacts": 10349,
+      "rawFacts": 16200,
+      "mappedFacts": 5925,
+      "unmappedFacts": 10612,
       "calendarYears": 18,
       "industry": null,
       "industryMetrics": {},
@@ -18,13 +18,13 @@
       ],
       "status": "INGESTED",
       "annualPeriods": 17,
-      "quarterlyPeriods": 69,
+      "quarterlyPeriods": 70,
       "firstPeriodEnd": "2010-01-30",
-      "lastPeriodEnd": "2026-08-01",
+      "lastPeriodEnd": "2026-10-31",
       "historyYears": 16.0,
       "metrics": {
         "capital_expenditures": {
-          "annualPeriods": 17,
+          "annualPeriods": 16,
           "quarterlyPeriods": 64,
           "firstAvailablePeriod": "2010-01-30",
           "lastAvailablePeriod": "2026-01-31",
@@ -32,13 +32,13 @@
         },
         "eps_diluted": {
           "annualPeriods": 12,
-          "quarterlyPeriods": 42,
+          "quarterlyPeriods": 43,
           "firstAvailablePeriod": "2010-01-30",
           "lastAvailablePeriod": "2026-01-31",
           "historyYears": 16.0
         },
         "free_cash_flow": {
-          "annualPeriods": 17,
+          "annualPeriods": 16,
           "quarterlyPeriods": 64,
           "firstAvailablePeriod": "2010-01-30",
           "lastAvailablePeriod": "2026-01-31",
@@ -59,13 +59,13 @@
         },
         "net_income": {
           "annualPeriods": 17,
-          "quarterlyPeriods": 65,
+          "quarterlyPeriods": 66,
           "firstAvailablePeriod": "2010-01-30",
           "lastAvailablePeriod": "2026-01-31",
           "historyYears": 16.0
         },
         "operating_cash_flow": {
-          "annualPeriods": 17,
+          "annualPeriods": 16,
           "quarterlyPeriods": 64,
           "firstAvailablePeriod": "2010-01-30",
           "lastAvailablePeriod": "2026-01-31",
@@ -73,7 +73,7 @@
         },
         "revenue": {
           "annualPeriods": 17,
-          "quarterlyPeriods": 65,
+          "quarterlyPeriods": 66,
           "firstAvailablePeriod": "2010-01-30",
           "lastAvailablePeriod": "2026-01-31",
           "historyYears": 16.0
@@ -87,14 +87,14 @@
         },
         "stockholders_equity": {
           "annualPeriods": 16,
-          "quarterlyPeriods": 63,
+          "quarterlyPeriods": 64,
           "firstAvailablePeriod": "2010-01-30",
           "lastAvailablePeriod": "2026-01-31",
           "historyYears": 16.0
         },
         "total_assets": {
           "annualPeriods": 15,
-          "quarterlyPeriods": 62,
+          "quarterlyPeriods": 63,
           "firstAvailablePeriod": "2011-01-29",
           "lastAvailablePeriod": "2026-01-31",
           "historyYears": 15.0
@@ -117,47 +117,49 @@
         }
       },
       "quality": {
-        "HIGH": 574,
+        "HIGH": 577,
         "MEDIUM": 25
       },
       "pit": {
         "state": "PIT_READY",
-        "datableValues": 599,
-        "resolvedValues": 599
+        "datableValues": 602,
+        "resolvedValues": 602
       },
       "qualitySummary": {
-        "rules_version": "1.0.0",
-        "total": 10604,
+        "rules_version": "1.1.0",
+        "total": 10818,
         "by_severity": {
-          "INFO": 10349,
-          "WARNING": 255
+          "INFO": 10612,
+          "WARNING": 206
         },
         "by_code": {
-          "CONCEPT_DISAGREEMENT": 173,
+          "CONCEPT_DISAGREEMENT": 97,
           "FISCAL_PERIOD_CONFLICT": 30,
           "PERIOD_MISMATCH": 2,
-          "RESTATEMENT_CONFLICT": 50,
-          "UNKNOWN_CONCEPT": 10349
+          "RESTATEMENT_CONFLICT": 19,
+          "UNKNOWN_CONCEPT": 10612,
+          "UNPLACEABLE_PERIOD": 58
         }
       },
       "latestFiling": {
-        "accession": "0001193125-26-386417",
-        "filing_date": "2026-09-09",
+        "accession": "0001193125-26-486994",
+        "filing_date": "2026-12-03",
         "form": "10-Q",
-        "periodic_filings": 152
+        "periodic_filings": 153,
+        "acceptance_datetime": "2026-12-03T21:17:47.000Z"
       },
       "versions": {
         "normalization_schema": "1.0.0",
-        "normalization_logic": "1.9.0",
-        "formula": "1.2.0",
+        "normalization_logic": "1.15.0",
+        "formula": "1.3.0",
         "provider_adapter": "sec-edgar-1.0.0",
-        "quality_rules": "1.0.0",
+        "quality_rules": "1.1.0",
         "metric_registry": {
           "schema_version": 1,
-          "mapping_version": "1.5.0"
+          "mapping_version": "1.8.0"
         }
       },
-      "sourceDigest": "523f8f30e811913ee96bb172ffb4a7d372e88939acad5c1ce2370f1dfd0f1a98",
+      "sourceDigest": "5d5693ec85f942336974f1c0cb1637327932a7ca0d7f8b4fe075d16b63ae4fa7",
       "issuerId": "iss_cik_0000813298"
     },
     {
