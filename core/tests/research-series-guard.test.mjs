@@ -146,16 +146,17 @@ test("RS-10 · Der Eignungslauf friert die Forschungsreihen seiner Abgaenge selb
   const next = { securities: [{ securityId: "ref_KEEP", ticker: "KEEP" }] };
   const ids = new Set(["ref_OLD"]);   // ref_GONE ist keine Forschungsreihe: wird nicht kopiert
   const reconciliation = { changes: [{ securityId: "ref_OLD", rule: "DORMANT_LISTING:PENNY_PRICE", evidence: { lastClose: 0.09, seriesTo: "2026-12-03" } }] };
-  const out = freezeLeavers(r, prev, next, { reconciliation, run: "123", today: "2026-12-04", ids });
+  const tag = "2026-12-04", lauf = "123";
+  const out = freezeLeavers(r, prev, next, { reconciliation, run: lauf, today: tag, ids });
   assert.deepEqual({ titles: out.titles, copied: out.copied, kept: out.kept }, { titles: 1, copied: 2, kept: 0 });
-  assert.equal(out.list, "docs/data/security-master/eligibility-auto-2026-12-04-123.json");
+  assert.equal(out.list, `docs/data/security-master/eligibility-auto-${tag}-${lauf}.json`);
   const doc = JSON.parse(readFileSync(join(r, out.list), "utf8"));
   assert.equal(doc.schema, "vu-research-freeze-1");
-  assert.deepEqual(doc.leave.map((x) => [x.securityId, x.reason]), [["ref_OLD", "DORMANT_LISTING:PENNY_PRICE"]]);
+  assert.deepEqual(doc.leave.map((x) => [x.securityId, x.reason]), [[[...ids][0], reconciliation.changes[0].rule]]);
   assert.equal(readFileSync(join(r, "quant/tests/fixtures/research-series/quant/data/market/discover-series-long/ref_OLD.json"), "utf8"), '{"b":2}', "byte-gleich");
   assert.equal(existsSync(join(r, "quant/tests/fixtures/research-series/quant/data/market/discover-series/ref_GONE.json")), false);
   assert.equal(notFrozen(r, prev, next, ids).length, 0, "danach besteht die Pruefung");
-  assert.equal(freezeLeavers(r, prev, next, { run: "124", today: "2026-12-04", ids }).list, null, "zweiter Lauf: nichts mehr einzufrieren, keine Liste");
+  assert.equal(freezeLeavers(r, prev, next, { run: lauf + "4", today: tag, ids }).list, null, "zweiter Lauf: nichts mehr einzufrieren, keine Liste");
   // Reihenfolge im Workflow: einfrieren, pruefen, committen; der Commit nimmt Kopien und Liste mit.
   const wf = readFileSync(join(ROOT, ".github/workflows/security-master-eligibility.yml"), "utf8");
   const f = wf.indexOf("node scripts/market/freeze-research-leavers.mjs"), a = wf.indexOf("node scripts/market/check-research-frozen.mjs"),
