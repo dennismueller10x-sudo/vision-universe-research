@@ -2,7 +2,7 @@
  "schemaVersion": "vu-market-pulse-1.1.0",
  "methodVersion": "market-pulse-1.0.0",
  "configVersion": "vu-market-pulse-config-1.0.0",
- "generatedAt": "2026-12-04T00:23:40.533Z",
+ "generatedAt": "2026-12-04T03:23:34.678Z",
  "kind": "DESCRIPTIVE_MARKET_PULSE",
  "notes": {
   "quantMarketRegime": "FAIL_CLOSED - nicht verwendet, nicht imitiert",
@@ -106,7 +106,7 @@
   "disclaimer": "Einordnung des Marktumfelds aus festen Regeln – keine Anlageberatung, keine Kauf- oder Verkaufsempfehlung, keine Prognose."
  },
  "evaluation": {
-  "generatedAt": "2026-12-04T00:23:40.533Z",
+  "generatedAt": "2026-12-04T03:23:34.678Z",
   "dataAsOf": "2026-12-03",
   "previousDataAsOf": "2026-12-02",
   "schedule": {
@@ -172,11 +172,11 @@
    {
     "key": "US10Y",
     "label": "US-Rendite 10 Jahre",
-    "from": "4,93 %",
-    "to": "4,93 %",
+    "from": "5,07 %",
+    "to": "5,08 %",
     "change": "CONTEXT",
-    "delta": 0,
-    "deltaText": "±0 bp",
+    "delta": 1,
+    "deltaText": "+1 bp",
     "symbol": "US10Y"
    }
   ],
@@ -651,11 +651,11 @@
     {
      "key": "US10Y",
      "label": "US-Rendite 10 Jahre",
-     "text": "−1 bp · 0,0-fach typisch",
-     "change": -1,
-     "ratio": -0.04,
+     "text": "+13 bp · 0,6-fach typisch",
+     "change": 13,
+     "ratio": 0.55,
      "notable": false,
-     "asOf": "2026-11-30",
+     "asOf": "2026-12-03",
      "kind": "BP"
     },
     {
@@ -682,7 +682,7 @@
      "key": "BTC",
      "label": "Bitcoin",
      "text": "−31,8 % · 1,3-fach typisch (deutlich)",
-     "change": -31.792,
+     "change": -31.785,
      "ratio": -1.31,
      "notable": true,
      "asOf": "2026-12-03",
@@ -1038,12 +1038,12 @@
   "BTCUSD": {
    "kind": "PRICE",
    "asOf": "2026-12-03",
-   "last": 52758.976173,
+   "last": 52764.500349,
    "observations": 5552,
    "changes": {
-    "1M": -31.79,
-    "3M": -35.08,
-    "1Y": -43.55
+    "1M": -31.78,
+    "3M": -35.07,
+    "1Y": -43.54
    },
    "high52w": {
     "date": "2026-01-14",
@@ -1051,14 +1051,14 @@
    },
    "low52w": {
     "date": "2026-12-03",
-    "value": 52758.976173
+    "value": 52764.500349
    },
    "rangePosition": 0,
-   "dist50": -26.05,
-   "dist200": -25.89,
+   "dist50": -26.04,
+   "dist200": -25.88,
    "trend": "NEGATIVE",
    "drawdown52w": -45.57,
-   "vol20": 59.96,
+   "vol20": 59.93,
    "volContext": {
     "median": 44.7,
     "p25": 33.8,
@@ -1079,7 +1079,7 @@
   "ETHUSD": {
    "kind": "PRICE",
    "asOf": "2026-12-03",
-   "last": 1611.696153,
+   "last": 1611.849645,
    "observations": 4116,
    "changes": {
     "1M": -29.06,
@@ -1095,8 +1095,8 @@
     "value": 1565.338975
    },
    "rangePosition": 2.6,
-   "dist50": -21.42,
-   "dist200": -22.85,
+   "dist50": -21.41,
+   "dist200": -22.84,
    "trend": "NEGATIVE",
    "drawdown52w": -51.95,
    "vol20": 58.66,
@@ -1113,7 +1113,7 @@
   "SOLUSD": {
    "kind": "PRICE",
    "asOf": "2026-12-03",
-   "last": 68.662763,
+   "last": 68.663946,
    "observations": 2255,
    "changes": {
     "1M": -25.95,
@@ -1147,10 +1147,10 @@
   "XRPUSD": {
    "kind": "PRICE",
    "asOf": "2026-12-03",
-   "last": 0.849295,
+   "last": 0.849354,
    "observations": 4111,
    "changes": {
-    "1M": -33.39,
+    "1M": -33.38,
     "3M": -41.48,
     "1Y": -61.36
    },
@@ -1160,14 +1160,14 @@
    },
    "low52w": {
     "date": "2026-12-03",
-    "value": 0.849295
+    "value": 0.849354
    },
    "rangePosition": 0,
-   "dist50": -24,
-   "dist200": -29.88,
+   "dist50": -23.99,
+   "dist200": -29.87,
    "trend": "NEGATIVE",
    "drawdown52w": -63.83,
-   "vol20": 71.16,
+   "vol20": 71.15,
    "volContext": {
     "median": 59.3,
     "p25": 45.1,
@@ -1221,13 +1221,13 @@
   },
   "US2Y": {
    "kind": "YIELD",
-   "asOf": "2026-11-30",
-   "last": 4.74,
-   "observations": 9233,
+   "asOf": "2026-12-03",
+   "last": 4.86,
+   "observations": 9236,
    "changes": {
-    "1M": 18,
-    "3M": 40,
-    "1Y": 127
+    "1M": 25,
+    "3M": 52,
+    "1Y": 137
    },
    "high52w": {
     "date": "2026-09-28",
@@ -1237,20 +1237,20 @@
     "date": "2026-02-27",
     "value": 3.38
    },
-   "rangePosition": 88.3,
-   "vs200": 55.5,
-   "vs50": 0.7,
+   "rangePosition": 96.1,
+   "vs200": 65.4,
+   "vs50": 12,
    "roles": []
   },
   "US5Y": {
    "kind": "YIELD",
-   "asOf": "2026-11-30",
-   "last": 4.76,
-   "observations": 9233,
+   "asOf": "2026-12-03",
+   "last": 4.92,
+   "observations": 9236,
    "changes": {
-    "1M": 5,
-    "3M": 27,
-    "1Y": 117
+    "1M": 18,
+    "3M": 40,
+    "1Y": 130
    },
    "high52w": {
     "date": "2026-09-30",
@@ -1260,20 +1260,20 @@
     "date": "2026-02-27",
     "value": 3.51
    },
-   "rangePosition": 79.1,
-   "vs200": 43.7,
-   "vs50": -11.2,
+   "rangePosition": 89.2,
+   "vs200": 57.8,
+   "vs50": 4.3,
    "roles": []
   },
   "US10Y": {
    "kind": "YIELD",
-   "asOf": "2026-11-30",
-   "last": 4.93,
-   "observations": 9233,
+   "asOf": "2026-12-03",
+   "last": 5.08,
+   "observations": 9236,
    "changes": {
-    "1M": -1,
-    "3M": 18,
-    "1Y": 91
+    "1M": 13,
+    "3M": 31,
+    "1Y": 102
    },
    "high52w": {
     "date": "2026-10-05",
@@ -1283,27 +1283,27 @@
     "date": "2026-02-27",
     "value": 3.97
    },
-   "rangePosition": 71.6,
-   "vs200": 31.5,
-   "vs50": -13.5,
+   "rangePosition": 82.8,
+   "vs200": 45,
+   "vs50": 0.9,
    "roles": [
     {
      "dimension": "CROSS_ASSET",
      "state": "OBSERVED",
      "stateLabel": "Auffällige Bewegungen",
-     "text": "Teil des Cross-Asset-Kontexts. Über einen Monat: −1 bp – das 0,0-Fache einer typischen Monatsbewegung, also im üblichen Rahmen."
+     "text": "Teil des Cross-Asset-Kontexts. Über einen Monat: +13 bp – das 0,6-Fache einer typischen Monatsbewegung, also im üblichen Rahmen."
     }
    ]
   },
   "US30Y": {
    "kind": "YIELD",
-   "asOf": "2026-11-30",
-   "last": 5.31,
-   "observations": 8239,
+   "asOf": "2026-12-03",
+   "last": 5.42,
+   "observations": 8242,
    "changes": {
-    "1M": 0,
-    "3M": 6,
-    "1Y": 64
+    "1M": 10,
+    "3M": 17,
+    "1Y": 69
    },
    "high52w": {
     "date": "2026-10-07",
@@ -1313,9 +1313,9 @@
     "date": "2026-02-27",
     "value": 4.64
    },
-   "rangePosition": 65,
-   "vs200": 20.2,
-   "vs50": -10.3,
+   "rangePosition": 75.7,
+   "vs200": 30.1,
+   "vs50": 0,
    "roles": []
   },
   "DE2Y": {
@@ -1721,9 +1721,9 @@
    },
    "US10Y": {
     "symbol": "US10Y",
-    "asOf": "2026-11-30",
-    "horizon": 19,
-    "samples": 2496
+    "asOf": "2026-12-03",
+    "horizon": 20,
+    "samples": 2498
    },
    "GOLD": {
     "symbol": "XAUUSD",
