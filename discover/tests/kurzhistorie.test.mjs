@@ -58,7 +58,9 @@ test("ausgelieferte Kurzhistorie-Seiten: kein Score, kein Rang, keine Reihe, im 
     /* Ab 2 veroeffentlichten Schlusskursen traegt die Seite den Chart aus der Kurzreihe (839078db, 21.11.2026), davor keine Reihe. */
     if (d.kurzhistorie.bars >= 2) { assert.equal(d.series.available, true, f); assert.equal(d.series.source, "discover-series", f); assert.match(d.series.path, /^\/quant\/data\/market\/discover-series-kurz\/ref_/, f); }
     else assert.equal(d.series.available, false, f);
-    assert.equal(d.priceSeries.status, "INSUFFICIENT_HISTORY", f);
+    /* Die Micro-Kursreihe (build-discover-data.mjs#microSeries) braucht 10 Schlusskurse: darunter INSUFFICIENT_HISTORY, ab 10 CALCULATED
+       (echte Kurzreihe, kein Score; ANT seit 03.12.2026 mit 10 Bars). Kennzahlen und Scores bleiben bis 30 Handelstage leer. */
+    assert.equal(d.priceSeries.status, d.kurzhistorie.bars >= 10 ? "CALCULATED" : "INSUFFICIENT_HISTORY", f);
     assert.equal(d.geschaeftszahlen.status, "INSUFFICIENT_HISTORY", f);
     for (const k of ["return1M", "return3M", "return6M", "return12M"]) assert.equal(d.metrics[k], null, f + " " + k);
   }
