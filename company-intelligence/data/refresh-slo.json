@@ -1,10 +1,10 @@
 {
  "schema": 1,
- "asOf": "2026-12-04T12:57:50.242Z",
+ "asOf": "2026-12-04T16:57:49.608Z",
  "reportAsOf": "2026-12-04T03:16:36Z",
  "status": "CRITICAL",
  "refreshBasis": "BACKLOG_RATIO_FULL_SCOPE",
- "refreshSLO": "WARNING",
+ "refreshSLO": "CRITICAL",
  "backlogSLO": "WARNING",
  "backlogRatio": 0.145,
  "backlogBasis": "AVAILABLE_SOURCES_EXCL_BLOCKED_BY_OPERATOR",
@@ -27,10 +27,11 @@
  "freezeSLO": "HEALTHY",
  "rollbackFreeze": {
   "state": "VALID",
-  "hoursToExpiry": 136.2,
+  "hoursToExpiry": 132.2,
   "expiresAt": "2026-12-10T05:11:40.000Z"
  },
  "statusDrivers": [
+  "refreshSLO",
   "buildSLO"
  ],
  "deliveryDeferred": null,
@@ -39,8 +40,8 @@
  "blockedByOperatorAsOf": "2026-12-04T03:56:46.424Z",
  "pythonRuntimeSeconds": 1112.844,
  "runtimeSLO": "HEALTHY",
- "newsLaneSLO": "WARNING",
- "secLaneSLO": "WARNING",
+ "newsLaneSLO": "CRITICAL",
+ "secLaneSLO": "CRITICAL",
  "robotsRun": {
   "failed": 29,
   "checked": 122,
