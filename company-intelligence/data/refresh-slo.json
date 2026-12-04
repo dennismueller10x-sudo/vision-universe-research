@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "asOf": "2026-12-04T08:57:45.321Z",
+ "asOf": "2026-12-04T12:57:50.242Z",
  "reportAsOf": "2026-12-04T03:16:36Z",
  "status": "CRITICAL",
  "refreshBasis": "BACKLOG_RATIO_FULL_SCOPE",
@@ -27,7 +27,7 @@
  "freezeSLO": "HEALTHY",
  "rollbackFreeze": {
   "state": "VALID",
-  "hoursToExpiry": 140.2,
+  "hoursToExpiry": 136.2,
   "expiresAt": "2026-12-10T05:11:40.000Z"
  },
  "statusDrivers": [
@@ -39,8 +39,8 @@
  "blockedByOperatorAsOf": "2026-12-04T03:56:46.424Z",
  "pythonRuntimeSeconds": 1112.844,
  "runtimeSLO": "HEALTHY",
- "newsLaneSLO": "HEALTHY",
- "secLaneSLO": "HEALTHY",
+ "newsLaneSLO": "WARNING",
+ "secLaneSLO": "WARNING",
  "robotsRun": {
   "failed": 29,
   "checked": 122,
