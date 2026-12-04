@@ -142,7 +142,11 @@ jobs:
           # FINANCIAL=false (Schedule-Urteil oder Dispatch-Eingabe) schaltet ihn aus;
           # jede Unklarheit (leere Ausgabe, Gate-Fehler) laesst ihn an.
           if [ "$FINANCIAL" != false ]; then options+=(--financial); fi
-          node scripts/company_intelligence/refresh-run.mjs --temporary "$RUNNER_TEMP/ci-refresh" --identity-root .accepted-identities "${options[@]}"
+          # Speicherfehler-Diagnose (Steuerung 04.12.2026; Takt 00:17 CONSUMER_UPLOAD ohne Ursache): der Vorlader meldet fehlgeschlagene Speicher-Antworten als DRIVER_ERROR-Zeile
+          # und in driver-diag.txt (Artefakt); refresh-run.mjs bleibt unveraendert, nur Lesen/Melden, kein Eingriff in Anfragen.
+          export VU_DRIVER_DIAG=1 VU_DRIVER_DIAG_FILE="$RUNNER_TEMP/driver-diag.txt"
+          NODE_OPTIONS="${NODE_OPTIONS:-} --require $GITHUB_WORKSPACE/scripts/company_intelligence/storage-fetch-diag.cjs" \
+            node scripts/company_intelligence/refresh-run.mjs --temporary "$RUNNER_TEMP/ci-refresh" --identity-root .accepted-identities "${options[@]}"
       - name: Record financial refresh decision
         if: ${{ !cancelled() }}
         env:
@@ -257,6 +261,7 @@ jobs:
             ${{ runner.temp }}/ci-refresh/candidate-qa.json-failure.png
             ${{ runner.temp }}/ci-refresh/live-qa.json
             ${{ runner.temp }}/ci-refresh/live-qa.json.verify.json
+            ${{ runner.temp }}/driver-diag.txt
             ${{ runner.temp }}/ci-refresh/dispatch-wait.json
             ${{ runner.temp }}/ci-refresh/blocked-by-operator.json
           retention-days: 14
