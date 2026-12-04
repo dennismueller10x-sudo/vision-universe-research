@@ -481,9 +481,9 @@
       "cik": "0001328792",
       "name": "TECHPRECISION CORP",
       "sic": "3440",
-      "rawFacts": 16492,
-      "mappedFacts": 5514,
-      "unmappedFacts": 10911,
+      "rawFacts": 16774,
+      "mappedFacts": 5575,
+      "unmappedFacts": 11201,
       "calendarYears": 18,
       "industry": null,
       "industryMetrics": {},
@@ -493,13 +493,13 @@
       ],
       "status": "INGESTED",
       "annualPeriods": 17,
-      "quarterlyPeriods": 63,
+      "quarterlyPeriods": 64,
       "firstPeriodEnd": "2010-03-31",
-      "lastPeriodEnd": "2026-06-30",
+      "lastPeriodEnd": "2026-09-30",
       "historyYears": 16.0,
       "metrics": {
         "capital_expenditures": {
-          "annualPeriods": 16,
+          "annualPeriods": 15,
           "quarterlyPeriods": 60,
           "firstAvailablePeriod": "2011-03-31",
           "lastAvailablePeriod": "2026-03-31",
@@ -507,13 +507,13 @@
         },
         "eps_diluted": {
           "annualPeriods": 16,
-          "quarterlyPeriods": 63,
+          "quarterlyPeriods": 64,
           "firstAvailablePeriod": "2011-03-31",
           "lastAvailablePeriod": "2026-03-31",
           "historyYears": 15.0
         },
         "free_cash_flow": {
-          "annualPeriods": 16,
+          "annualPeriods": 15,
           "quarterlyPeriods": 60,
           "firstAvailablePeriod": "2011-03-31",
           "lastAvailablePeriod": "2026-03-31",
@@ -527,20 +527,20 @@
         },
         "long_term_debt": {
           "annualPeriods": 4,
-          "quarterlyPeriods": 11,
+          "quarterlyPeriods": 12,
           "firstAvailablePeriod": "2021-03-31",
           "lastAvailablePeriod": "2025-03-31",
           "historyYears": 4.0
         },
         "net_income": {
           "annualPeriods": 16,
-          "quarterlyPeriods": 63,
+          "quarterlyPeriods": 64,
           "firstAvailablePeriod": "2011-03-31",
           "lastAvailablePeriod": "2026-03-31",
           "historyYears": 15.0
         },
         "operating_cash_flow": {
-          "annualPeriods": 16,
+          "annualPeriods": 15,
           "quarterlyPeriods": 60,
           "firstAvailablePeriod": "2011-03-31",
           "lastAvailablePeriod": "2026-03-31",
@@ -548,7 +548,7 @@
         },
         "revenue": {
           "annualPeriods": 16,
-          "quarterlyPeriods": 63,
+          "quarterlyPeriods": 64,
           "firstAvailablePeriod": "2011-03-31",
           "lastAvailablePeriod": "2026-03-31",
           "historyYears": 15.0
@@ -562,14 +562,14 @@
         },
         "stockholders_equity": {
           "annualPeriods": 16,
-          "quarterlyPeriods": 60,
+          "quarterlyPeriods": 61,
           "firstAvailablePeriod": "2010-03-31",
           "lastAvailablePeriod": "2026-03-31",
           "historyYears": 16.0
         },
         "total_assets": {
           "annualPeriods": 15,
-          "quarterlyPeriods": 59,
+          "quarterlyPeriods": 60,
           "firstAvailablePeriod": "2011-03-31",
           "lastAvailablePeriod": "2026-03-31",
           "historyYears": 15.0
@@ -592,47 +592,49 @@
         }
       },
       "quality": {
-        "HIGH": 562,
+        "HIGH": 566,
         "MEDIUM": 2
       },
       "pit": {
         "state": "PIT_READY",
-        "datableValues": 564,
-        "resolvedValues": 564
+        "datableValues": 568,
+        "resolvedValues": 568
       },
       "qualitySummary": {
-        "rules_version": "1.0.0",
-        "total": 11167,
+        "rules_version": "1.1.0",
+        "total": 11507,
         "by_severity": {
-          "INFO": 10911,
+          "INFO": 11201,
           "ERROR": 3,
-          "WARNING": 253
+          "WARNING": 303
         },
         "by_code": {
-          "CONCEPT_DISAGREEMENT": 151,
+          "CONCEPT_DISAGREEMENT": 152,
           "FUTURE_DATA_LEAK": 3,
           "RESTATEMENT_CONFLICT": 102,
-          "UNKNOWN_CONCEPT": 10911
+          "UNKNOWN_CONCEPT": 11201,
+          "UNPLACEABLE_PERIOD": 49
         }
       },
       "latestFiling": {
-        "accession": "0001104659-26-095944",
-        "filing_date": "2026-08-13",
+        "accession": "0001104659-26-134346",
+        "filing_date": "2026-12-03",
         "form": "10-Q",
-        "periodic_filings": 86
+        "periodic_filings": 87,
+        "acceptance_datetime": "2026-12-03T21:19:16.000Z"
       },
       "versions": {
         "normalization_schema": "1.0.0",
-        "normalization_logic": "1.9.0",
-        "formula": "1.2.0",
+        "normalization_logic": "1.15.0",
+        "formula": "1.3.0",
         "provider_adapter": "sec-edgar-1.0.0",
-        "quality_rules": "1.0.0",
+        "quality_rules": "1.1.0",
         "metric_registry": {
           "schema_version": 1,
-          "mapping_version": "1.5.0"
+          "mapping_version": "1.8.0"
         }
       },
-      "sourceDigest": "ca431af817d0fc41dd1388b2605b31ef493d0c79f94958f4394697adb1b19f6f",
+      "sourceDigest": "e184110d6f459483185b2654bda1849343fd84ff66baffd37eb081cd3073d7c6",
       "issuerId": "iss_cik_0001328792"
     },
     {
