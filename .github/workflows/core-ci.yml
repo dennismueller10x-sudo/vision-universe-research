@@ -99,8 +99,14 @@ jobs:
 
       # node --test laeuft bereits dateiweise parallel (Prozess je Datei,
       # Standard-Nebenlaeufigkeit = Kerne - 1); --test-concurrency braeuchte es nicht.
+      # quant/tests/secrets.test.mjs liest das ganze Repository (S1: kein
+      # Anbieterschluessel in einer committeten Datei). Er lief nur in der
+      # Quant-CI (Quant-Pfade) und erst im Datenlauf (Gate B): #2623 brachte eine
+      # schluesselfoermige Testeingabe unter scripts/company_intelligence/ mit,
+      # und erst der Marktdaten-Refresh vom 03.12. wurde rot. Ein Test ueber
+      # alle Dateien gehoert in die CI, die auf jedem PR laeuft.
       - name: Core-Tests
-        run: node --test "core/tests/*.test.mjs" "products/*/tests/*.test.mjs" "worker-waker/tests/*.test.mjs" quant/tests/push-with-retry.test.mjs quant/tests/intraday-scope.test.mjs quant/tests/published-close-rounding.test.mjs
+        run: node --test "core/tests/*.test.mjs" "products/*/tests/*.test.mjs" "worker-waker/tests/*.test.mjs" quant/tests/push-with-retry.test.mjs quant/tests/intraday-scope.test.mjs quant/tests/published-close-rounding.test.mjs quant/tests/secrets.test.mjs
 
       # Die Registry darf den Supertrader-8-Produktpfad nur im einen, festgeschriebenen
       # Eintrag nennen. Diese Schutztests liegen in der Supertrader-Welt (Gate A) und
