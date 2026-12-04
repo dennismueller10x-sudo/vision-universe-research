@@ -1,12 +1,12 @@
 {
   "schemaVersion": "freshness-health-1.0.0",
   "contractVersion": "freshness-contract-1.0.0",
-  "checkedAt": "2026-12-03T22:35:49.475Z",
+  "checkedAt": "2026-12-04T03:58:33.978Z",
   "target": "repository",
   "market": {
-    "state": "AFTER_HOURS",
+    "state": "CLOSED",
     "localDate": "2026-12-03",
-    "localTime": "17:35:49",
+    "localTime": "22:58:33",
     "lastCompletedSession": "2026-12-03",
     "currentSession": "2026-12-03",
     "expectedIntradaySession": "2026-12-03"
@@ -64,13 +64,13 @@
     "state": "OK"
   },
   "daily": {
-    "universeAsOf": "2026-12-02",
-    "generatedAt": "2026-12-03T07:49:01.885Z",
+    "universeAsOf": "2026-12-03",
+    "generatedAt": "2026-12-04T03:58:30.144Z",
     "state": "LAST_SESSION",
     "basis": "series",
     "summaryState": "LAST_SESSION",
-    "reason": "closePendingWithinGrace",
-    "label": "Schluss Mi., 02.12. · Donnerstag folgt",
+    "reason": "lastCompletedSession",
+    "label": "Schluss Heute",
     "seriesState": "LAST_SESSION",
     "summaryContradictsSeries": false,
     "expectedSession": "2026-12-03",
@@ -83,8 +83,8 @@
         "UNAVAILABLE": 0
       },
       "byReason": {
-        "closePendingWithinGrace": 39,
-        "olderThanLastSession": 1
+        "lastCompletedSession": 39,
+        "lastSessionMissing": 1
       },
       "staleSample": [
         "AES"
