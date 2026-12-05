@@ -71,6 +71,8 @@
   function fmt(v, d) { return v.toLocaleString("de-DE", { minimumFractionDigits: d, maximumFractionDigits: d }).replace("-", "−"); }
   function sign(v, d) { return (v > 0 ? "+" : "") + fmt(v, d); }
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  /* Beträge über den zentralen Currency Layer (quant/engines/fx/money-format.js), nie von Hand. */
+  function money(v) { var F = window.VUFx && window.VUFx.Format; return F ? F.formatPrice(v, "USD", { decimals: 2 }) : fmt(v, 2) + " USD"; }
   function dateDe(iso) { var p = String(iso || "").split("-"); return p.length === 3 ? p[2] + "." + p[1] + "." : ""; }
   function el(tag, cls, html) { var n = document.createElement(tag); if (cls) n.className = cls; if (html != null) n.innerHTML = html; return n; }
   function getJSON(u) { return fetch(u, { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error(u + " " + r.status); return r.json(); }); }
@@ -261,7 +263,7 @@
         '<path d="' + p.d + " L" + (W - 6) + " " + H + " L6 " + H + ' Z" class="dk-chart-fill"/><path d="' + p.d + '" class="dk-chart-line"/>' +
         (k >= 0 ? '<circle cx="' + p.x(k).toFixed(1) + '" cy="' + p.y(pts[k][1]).toFixed(1) + '" r="5" class="dk-chart-mark"/>' : "") +
         '<circle cx="' + p.x(pts.length - 1).toFixed(1) + '" cy="' + p.y(last[1]).toFixed(1) + '" r="4" class="dk-chart-dot"/></svg>' +
-        '<div class="dk-chart-legend"><span>12 Monate · Hoch ' + fmt(p.hi, 2) + " $</span>" +
+        '<div class="dk-chart-legend"><span>12 Monate · Hoch ' + money(p.hi) + "</span>" +
         (c.firstSeen ? "<span><i></i>in der Reihe seit " + dateDe(c.firstSeen) + (since != null ? " · seitdem " + sign(since * 100, 1) + " %" : "") + "</span>" : "") + "</div>";
     });
   }
@@ -283,7 +285,7 @@
       '<button type="button" class="dk-round dk-close" aria-label="Schließen">✕</button></div>' +
       (round ? '<div class="dk-progress" aria-hidden="true">' + list.map(function (_, k) { return "<i" + (k <= i ? ' class="on"' : "") + "></i>"; }).join("") + "</div>" : "") +
       '<div class="dk-sheet-head"></div>' +
-      '<div class="dk-price"><b>' + (c.price && num(c.price.value) ? fmt(c.price.value, 2) + " $" : "–") + "</b>" + pill(c.changePercent && c.changePercent.value, 1) + "<small>Schluss " + dateDe(c.asOf) + "</small></div>" +
+      '<div class="dk-price"><b>' + (c.price && num(c.price.value) ? money(c.price.value) : "–") + "</b>" + pill(c.changePercent && c.changePercent.value, 1) + "<small>Schluss " + dateDe(c.asOf) + "</small></div>" +
       '<div class="dk-chart"></div>' +
       '<p class="dk-story"><b>' + esc((c.plain && c.plain.story) || "") + ".</b> " + (c.plain && c.plain.zusatz ? esc(c.plain.zusatz) + ". " : "") + (c.hook && c.hook.text ? esc(c.hook.text) : "") + "</p>" +
       '<div class="dk-checks">' + ck.map(function (x) {
