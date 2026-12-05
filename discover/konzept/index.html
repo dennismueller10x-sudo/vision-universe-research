@@ -2,181 +2,21 @@
 <html lang="de">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="robots" content="noindex, nofollow">
-<title>Discover 2027 · Konzeptstudie — Vision Universe®</title>
-<meta name="description" content="Interne Konzeptstudie für Vision Universe Discover: Feed, Schnell-Check, Tagesrunde und Bilanz. Entwurf, keine Anlageberatung.">
-<link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="icon" href="data:,">
-<link rel="stylesheet" href="/assets/site-navigation.css">
-<link rel="stylesheet" href="/assets/vu-ui.css">
-<link rel="stylesheet" href="/discover/konzept/konzept.css">
-<!-- Farbschema wie Discover: dunkel, außer die helle Wahl ist gemerkt (discover/engines/theme.js). -->
-<script>(function(){var w="dark";try{if(localStorage.getItem("vu-discover-theme-v1")==="light")w="light";}catch(e){}var h=document.documentElement;h.setAttribute("data-theme",w);h.setAttribute("data-theme-mode",w);})();</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Discover 2027 · Konzeptstudie</title>
+<style>html{background:#000}</style>
 </head>
-<body class="dk vu-ui"><vu-navigation theme="dark" theme-switch no-preview></vu-navigation><script>document.querySelector("vu-navigation").setAttribute("theme",document.documentElement.getAttribute("data-theme")||"dark");</script><script src="/assets/site-navigation.js"></script>
-
-<main id="dk-main">
-  <div class="dk-topbar">
-    <div class="dk-topbar-title"><b>Discover 2027 · Konzeptstudie</b><small>Entwurf mit echten Discover-Daten · nicht im Menü</small></div>
-    <div class="dk-seg" role="tablist" aria-label="Ansicht der Studie">
-      <button type="button" role="tab" data-tab="studie" aria-selected="true">Studie</button>
-      <button type="button" role="tab" data-tab="konzept" aria-selected="false">Konzept</button>
-    </div>
-    <div class="dk-seg" role="group" aria-label="Lesetiefe">
-      <button type="button" data-mode="einfach" aria-pressed="true">Einfach</button>
-      <button type="button" data-mode="profi" aria-pressed="false">Profi</button>
-    </div>
-  </div>
-
-  <!-- ============================ STUDIE ============================ -->
-  <div id="dk-studie" class="dk-layout">
-    <div>
-      <section class="dk-today" aria-label="Heute in 60 Sekunden">
-        <h1>Heute in 60 Sekunden</h1>
-        <p id="dk-date">Daten werden geladen …</p>
-        <div id="dk-facts" class="dk-facts"></div>
-        <div class="dk-h"><h2>Neu seit dem letzten Handelstag</h2></div>
-        <div id="dk-stories" class="dk-stories"></div>
-        <div class="dk-h"><h2>Mein Filter</h2><small>gilt für alle Reihen</small></div>
-        <div id="dk-filter" class="dk-filter" role="group" aria-label="Mein Filter"></div>
-      </section>
-
-      <section id="dk-hero" class="dk-hero" aria-label="Nr. 1 heute" hidden></section>
-      <section id="dk-round" class="dk-roundcard" aria-label="Tagesrunde"></section>
-
-      <div id="dk-feed"></div>
-
-      <section id="dk-meine" class="dk-meine" aria-label="Meine Bilanz"></section>
-      <p class="dk-legal" style="margin-top:22px">Diese Seite ist eine Konzeptstudie. Sie zeigt regelbasierte Beschreibungen aus den Discover-Daten, keine Anlageberatung und keine Empfehlung. Vergangene Kursentwicklung sagt nichts über die Zukunft. <a href="/discover/#/">Zum heutigen Discover</a></p>
-    </div>
-    <aside id="dk-panel" hidden aria-live="polite"></aside>
-  </div>
-
-  <!-- ============================ KONZEPT ============================ -->
-  <article id="dk-konzept" class="dk-doc" hidden>
-    <span class="dk-tag">Konzept · Stand 05.12.2026</span>
-    <h1>Discover wird der tägliche Sichtungsraum für Aktien</h1>
-    <p class="dk-lead">In 60 Sekunden wissen, was am Markt los ist. In 10 Sekunden je Aktie sehen, ob sie einen zweiten Blick lohnt. Und über Monate ablesen, ob die eigene Auswahl trägt.</p>
-    <p>Discover hat heute schon 23 Regel-Reihen, 54 Themen, den Swipe-Modus, die Aktie des Tages und eine Aktienseite mit Story. Was fehlt, ist kein weiteres Regal, sondern der Ablauf dazwischen: ein Anfang (was ist heute neu), eine schnelle Prüfung ohne Seitenwechsel, ein Ende (Runde fertig) und ein Nachweis (was aus den Reihen und aus der eigenen Auswahl wurde). Der Reiter „Studie“ zeigt diesen Ablauf mit den echten Daten von heute.</p>
-
-    <h2>1. Befund: wo Discover heute Zeit kostet</h2>
-    <div class="dk-table-wrap"><table>
-      <thead><tr><th>Stelle</th><th>Heute</th><th>Folge</th></tr></thead>
-      <tbody>
-        <tr><td>Karten</td><td>Fast jede Reihe zeigt dieselbe Zahl (Kurs über 12 Monate). Nur „Fallen Angels“ zeigt ihren eigenen Grund („−59 % vom Hoch“).</td><td>Die Reihen sehen gleich aus. Warum eine Aktie in „Neue Jahreshochs“ steht, sagt die Karte nicht.</td></tr>
-        <tr><td>Prüfen</td><td>Ein Tipp öffnet die volle Aktienseite mit sieben Kapiteln.</td><td>Zehn Aktien sichten heißt zehnmal Seite wechseln und zurück. Der Feed reißt ab.</td></tr>
-        <tr><td>Anfang</td><td>Die Startseite beginnt mit einer Aktie. Was sich seit gestern geändert hat, steht verstreut als „Neu“-Etikett.</td><td>Kein Grund, täglich zu kommen, und kein schneller Überblick.</td></tr>
-        <tr><td>Ende</td><td>Rund 30 Schienen untereinander, ohne Abschluss.</td><td>Man hört irgendwo auf und weiß nicht, was man verpasst hat.</td></tr>
-        <tr><td>Tiefe</td><td>Eine Darstellung für alle.</td><td>Anfängern fehlt die Erklärung an der Reihe, Profis fehlen Spalten, Sortierung und Tastatur.</td></tr>
-        <tr><td>Desktop</td><td>Die mobile Ansicht, zentriert.</td><td>Der Platz für eine Arbeitsansicht (Liste links, Prüfung rechts) bleibt ungenutzt.</td></tr>
-        <tr><td>Nachweis</td><td>Jede Reihe nennt ihre Regel, aber nicht, was aus früheren Treffern wurde.</td><td>Die Frage „bringt mir das etwas?“ bleibt offen.</td></tr>
-        <tr><td>Daten</td><td>Marktkapitalisierung fehlt auf allen 1.978 Karten, der Sektor auf neun von zehn.</td><td>Kein Filter nach Größe oder Branche, keine Reihe „klein und stark“.</td></tr>
-      </tbody>
-    </table></div>
-
-    <h2>2. Markt: was es gibt und was niemand hat</h2>
-    <p>Recherche vom 05.12.2026. Preise stammen überwiegend von Drittseiten und sind vor einer Verwendung nach außen beim Anbieter zu prüfen.</p>
-    <div class="dk-table-wrap"><table>
-      <thead><tr><th>Anbieter</th><th>Stärke beim Entdecken</th><th>Lücke</th></tr></thead>
-      <tbody>
-        <tr><td>TraderFox</td><td>Scanner, Ranglisten, Qualitäts-Check; rund 29 bis 99 € im Monat</td><td>Ein Terminal für Geübte. Keine Erklärung für Einsteiger, kein Feed, keine Bilanz der Listen.</td></tr>
-        <tr><td>Bloomberg Terminal</td><td>Alles, rund 32.000 $ im Jahr</td><td>Für Privatanleger unerreichbar und ohne Führung.</td></tr>
-        <tr><td>MarketSurge (IBD)</td><td>RS-Rating, Leader-Listen; rund 150 $ im Monat</td><td>Nur USA, englisch, teuer, ohne Fundamentalgeschichte in einfachen Worten.</td></tr>
-        <tr><td>Seeking Alpha, TipRanks, Danelfin</td><td>Noten und Ranglisten je Aktie</td><td>Eine Zahl ohne nachvollziehbare Regel; textlastig, englisch.</td></tr>
-        <tr><td>Simply Wall St</td><td>Schöne Fundamentalbilder, Ideenlisten</td><td>Keine Kursstärke, keine Ausbrüche, keine Jahreshochs.</td></tr>
-        <tr><td>TradingView, Finviz</td><td>Screener, Heatmaps</td><td>Man muss wissen, was man sucht. Keine Einordnung.</td></tr>
-        <tr><td>Robinhood, Public, eToro, Webull</td><td>KI-Zusammenfassungen, Themen, Listen der meistgehandelten Aktien</td><td>Entdecken dient dem Handel. Listen der Tagesbewegungen lösen nachweislich Herdenkäufe mit schlechtem Ergebnis aus (Barber u. a. 2022).</td></tr>
-        <tr><td>Trade Republic, Scalable, finanzen.net</td><td>Suche, Tops und Flops</td><td>Keine Methode, keine Erklärung.</td></tr>
-        <tr><td>aktien.guide, AlleAktien, Parqet</td><td>Scores, lange Analysen, Depot-Tracking</td><td>Tabellen oder Texte, kein tägliches Sichten.</td></tr>
-        <tr><td>Swipe-Apps (Tickup, Prophit)</td><td>„Tinder für Aktien“</td><td>Spiel ohne Substanz und ohne Methode.</td></tr>
-      </tbody>
-    </table></div>
-
-    <h2>3. Alleinstellung: fünf Dinge, die zusammen niemand bietet</h2>
-    <div class="dk-pillars">
-      <div><b>1 · Jede Reihe mit Regel, Forschung und Grenze</b><span>„Was heißt das?“ an jeder Reihe: ein Satz für Einsteiger, die Studie dahinter, und was die Regel nicht kann. Kursstärke und Geschäftszahlen stehen auf derselben Karte.</span></div>
-      <div><b>2 · Schnell-Check ohne Seitenwechsel</b><span>Chart, drei Sätze, sieben Bereiche, Merken, Weiter. Zehn Aktien in zwei Minuten, mit Daumen oder Pfeiltasten.</span></div>
-      <div><b>3 · Zwei Lesetiefen, ein Produkt</b><span>„Einfach“ spricht in Worten. „Profi“ zeigt Perzentile, Spalten und eine sortierbare Tabelle je Reihe. Derselbe Feed, dieselben Daten.</span></div>
-      <div><b>4 · Die Bilanz, auch wenn sie unbequem ist</b><span>Je Reihe: was aus früheren Treffern wurde, mit Verlierern und Vergleich zum S&amp;P 500. Je Nutzer: was aus den gemerkten Aktien wurde.</span></div>
-      <div><b>5 · Ein Feed mit Ende</b><span>Die Tagesrunde hat sieben Karten und einen Schluss. Bindung entsteht durch den täglichen Überblick und durch Lernen, nicht durch Reize zum Handeln.</span></div>
-      <div><b>Und: kein Kauf-Knopf</b><span>Vision Universe verdient nichts am Handel. Das macht eine ehrliche Bilanz und einen Feed mit Ende glaubwürdig, was ein Broker nicht kann.</span></div>
-    </div>
-
-    <h2>4. Frontend: was sich ändert</h2>
-    <div class="dk-table-wrap"><table>
-      <thead><tr><th>Nr.</th><th>Maßnahme</th><th>In der Studie</th></tr></thead>
-      <tbody>
-        <tr><td>F1</td><td><b>Heute in 60 Sekunden.</b> Börsenlage, Zahl der Jahreshochs, Ausbrüche und Fallen Angels, darunter Ringe für jede Reihe mit neuen Aktien.</td><td>Kopf der Seite, echte Zahlen</td></tr>
-        <tr><td>F2</td><td><b>Beweis-Zahl je Reihe.</b> Die Karte zeigt die Zahl, wegen der die Aktie in der Reihe steht („Am Hoch“, „2,3× Handel“, „Top 1 %“), nicht überall die 12-Monats-Zahl.</td><td>alle Karten</td></tr>
-        <tr><td>F3</td><td><b>Schnell-Check.</b> Blatt von unten (mobil) oder feste Spalte rechts (Desktop). Weiter, Zurück, Merken, Ganz öffnen. Kein Gesamturteil, nur „4 von 5 Bereichen im oberen Drittel“.</td><td>Tipp auf eine Karte</td></tr>
-        <tr><td>F4</td><td><b>Einfach / Profi.</b> Ein Schalter für die ganze Seite. Profi bringt Kennzahlen auf die Karte und eine sortierbare Tabelle je Reihe.</td><td>Schalter oben, „Tabelle“ je Reihe</td></tr>
-        <tr><td>F5</td><td><b>Mein Filter.</b> Eine eigene Einstellung, die für alle Reihen gilt (Indexmitglieder, nur mit Gewinn, ruhige Aktien; später Größe, Branche, Land).</td><td>Chips unter dem Kopf</td></tr>
-        <tr><td>F6</td><td><b>Tagesrunde.</b> Aus jeder Reihe die erste Aktie, sieben Karten, Fortschritt, Abschluss „Fertig für heute“.</td><td>grüne Karte</td></tr>
-        <tr><td>F7</td><td><b>„Was heißt das?“</b> an jeder Reihe: einfach gesagt, Forschung, Grenze. Daraus wird der Lernpfad (jede geöffnete Erklärung zählt, nicht jeder Klick auf eine Aktie).</td><td>Zeile unter dem Reihentitel</td></tr>
-        <tr><td>F8</td><td><b>Seit wann in der Reihe.</b> Markierung im Chart und „seitdem +x %“ je Aktie.</td><td>Schnell-Check, wenn das Datum vorliegt</td></tr>
-        <tr><td>F9</td><td><b>Meine Bilanz.</b> Gemerkte Aktien seit dem Tag des Merkens, Herkunft nach Reihe, Hinweis bei einseitiger Auswahl.</td><td>Kasten am Ende, rechnet auf dem Gerät</td></tr>
-        <tr><td>F10</td><td><b>Desktop als Arbeitsplatz.</b> Feed links, Schnell-Check rechts, Pfeiltasten und „M“.</td><td>ab 1100 px Breite</td></tr>
-      </tbody>
-    </table></div>
-    <p>Was bleibt: Farben, Schrift, Karten, Kopf und Dock der App, die Aktienseite, Swipen, Themen und Märkte. Die Studie nutzt nur Weiß, Schwarz, Neongrün und die drei Graustufen aus dem gemeinsamen Baukasten.</p>
-
-    <h2>5. Backend: was dafür fehlt</h2>
-    <div class="dk-table-wrap"><table>
-      <thead><tr><th>Nr.</th><th>Baustein</th><th>Stand und Aufwand</th></tr></thead>
-      <tbody>
-        <tr><td>B1</td><td><b>Beweis-Zahl und Eintrittsdatum je Karte.</b> Der Erzeuger schreibt je Reihe das Feld, das die Karte zeigt, und das Datum der Aufnahme für alle Karten.</td><td>Klein. Das Datum gibt es schon für 104 von 1.978 Karten, die Kennzahlen liegen vor.</td></tr>
-        <tr><td>B2</td><td><b>Bilanz je Reihe.</b> Tägliches Archiv der Reihenmitglieder; daraus Median, Anteil im Plus und schwächstes Zehntel nach 1, 3, 6 und 12 Monaten, neben dem S&amp;P 500 (Gesamtrendite). Rückwirkend aus den Kursreihen nachrechenbar, soweit die Regel nur Kurse braucht.</td><td>Mittel. Eigener PR als Forschung („nicht zertifiziert“). Die öffentliche Anzeige ist eine Aussage über Rendite und braucht deine Freigabe.</td></tr>
-        <tr><td>B3</td><td><b>Tagesbriefing als eine Datei.</b> Zahl der Treffer und der Neuzugänge je Reihe, Wechsel der Börsenlage, drei Sätze aus der Klartext-Engine.</td><td>Klein. Die Zahlen stehen schon in <code>meta.json</code>.</td></tr>
-        <tr><td>B4</td><td><b>Größe und Branche auf jeder Karte.</b> Marktkapitalisierung aus Schlusskurs und Aktienzahl (SEC), Branche aus der Klassifikation des Company Master.</td><td>Mittel. Schaltet Filter und neue Reihen frei.</td></tr>
-        <tr><td>B5</td><td><b>Ereignis-Reihen.</b> „Zahlen diese Woche“, „Nach den Zahlen gestiegen“ (Termine aus SEC-Einreichungen), „Insider haben gekauft“ (Form 4, Daten vorhanden), „Was große Fonds gemeldet haben“ (13F, vorhanden).</td><td>Mittel. Insider und 13F müssen nur angeschlossen werden; Termine sind neu.</td></tr>
-        <tr><td>B6</td><td><b>Themen-Übersicht als eine Datei.</b> Je Thema Anteil der Aktien im Plus und mittlere Entwicklung, statt 54 einzelner Abrufe.</td><td>Klein. Grundlage für ein Themen-Radar.</td></tr>
-        <tr><td>B7</td><td><b>Merk-Journal im Konto.</b> Datum, Schlusskurs und Reihe beim Merken; daraus „Meine Bilanz“ über Geräte hinweg, mit dem S&amp;P 500 über dieselben Tage.</td><td>Klein bis mittel. Die Watchlist im Konto gibt es; es fehlen drei Felder.</td></tr>
-        <tr><td>B8</td><td><b>„Weil du … angesehen hast“ auf der Startseite.</b> Ähnlichkeit nach Kursverhalten und Geschäftszahlen statt nach Beliebtheit.</td><td>Klein. Nachbarn je Aktie und der Vertrag dafür (<code>recommendation.js</code>) sind gebaut.</td></tr>
-        <tr><td>B9</td><td><b>Discover Weekly.</b> Samstags eine Mail und eine Seite: was neu in die Reihen kam, was herausfiel, die eigene Bilanz der Woche.</td><td>Mittel. Versand über Brevo ist angeschlossen.</td></tr>
-      </tbody>
-    </table></div>
-
-    <h2>6. „Nachweislich bessere Renditen“: was wir sagen können</h2>
-    <p>Kein Produkt kann bessere Renditen zusagen, und eine solche Aussage dürften wir auch nicht machen. Was Discover leisten kann, ist messbar und belegbar:</p>
-    <ol>
-      <li><b>Regeln mit Forschung dahinter.</b> Kursstärke (Jegadeesh &amp; Titman 1993), Nähe zum 52-Wochen-Hoch (George &amp; Hwang 2004), Qualität (Novy-Marx 2013), geringe Schwankung (Ang u. a. 2006). Dazu steht an jeder Reihe die Grenze: Es sind Durchschnittseffekte, sie werden nach Veröffentlichung schwächer (McLean &amp; Pontiff 2016) und sagen nichts über die einzelne Aktie.</li>
-      <li><b>Die Bilanz jeder Reihe</b>, offen mit Verlierern, als Forschung beschriftet. Wenn eine Reihe über Jahre nichts bringt, steht das da.</li>
-      <li><b>Die eigene Bilanz.</b> Jeder sieht, wie sich seine gemerkten Aktien seit dem Merken gegen den Index entwickelt haben. Das ist der Nachweis, der für den Einzelnen zählt.</li>
-      <li><b>Weniger teure Fehler.</b> Belegt ist, dass Listen der Tagesbewegungen, Push-Nachrichten und Belohnungen zu mehr und riskanterem Handel führen (FCA-Experiment mit über 9.000 Teilnehmern; Barber u. a. 2022). Discover verzichtet darauf und zeigt stattdessen, wenn eine Auswahl an einer einzigen Regel oder einem Thema hängt.</li>
-    </ol>
-    <div class="dk-note">Für die Außendarstellung heißt das: nicht „bessere Rendite“, sondern „du siehst, wie sich deine Auswahl neben dem Index entwickelt hat, und warum eine Aktie in einer Liste steht“. Jede Zahl zur Wertentwicklung nach außen bleibt bei dir zur Freigabe.</div>
-
-    <h2>7. Leitplanken für Verweildauer</h2>
-    <ul>
-      <li>Keine Punkte, Abzeichen oder Ranglisten für Aktivität, keine künstliche Verknappung, keine Push-Meldung zu Kursbewegungen. Die europäische Aufsicht (ESMA 2023) und die britische FCA nennen genau diese Mittel als schädlich.</li>
-      <li>Serien und Fortschritt nur für Lernen (geöffnete Erklärungen, abgeschlossene Tagesrunde), nie für Handeln oder Merken.</li>
-      <li>Der Tagesrhythmus folgt den Daten: einmal am Tag neu, nach US-Börsenschluss. Kein Echtzeit-Reiz auf der Startseite.</li>
-      <li>Wortwahl wie bisher: Die Reihe beschreibt eine Regel. Kein Gesamturteil, keine Kursziele, kein „für dich“; „Mein Filter“ ist die eigene Einstellung der Nutzerin.</li>
-    </ul>
-
-    <h2>8. Reihenfolge</h2>
-    <div class="dk-table-wrap"><table>
-      <thead><tr><th>Etappe</th><th>Inhalt</th><th>Ergebnis</th></tr></thead>
-      <tbody>
-        <tr><td>1 · Sichten</td><td>F2 Beweis-Zahl, F3 Schnell-Check, F7 „Was heißt das?“, F10 Desktop; B1</td><td>Zehn Aktien in zwei Minuten. Größter Gewinn für jeden Besuch, kaum neue Daten nötig.</td></tr>
-        <tr><td>2 · Rhythmus</td><td>F1 Heute in 60 Sekunden, F6 Tagesrunde, F4 Einfach/Profi, F5 Mein Filter; B3, B4, B6</td><td>Ein Grund, täglich zu kommen, und ein klares Ende.</td></tr>
-        <tr><td>3 · Nachweis</td><td>F8, F9 Meine Bilanz; B2 Bilanz je Reihe, B7 Merk-Journal, B5 Ereignis-Reihen, B8, B9</td><td>Das, was Discover von allen anderen trennt.</td></tr>
-      </tbody>
-    </table></div>
-
-    <h2>9. Was du entscheiden musst</h2>
-    <ol>
-      <li><b>Bilanz je Reihe öffentlich zeigen?</b> Empfehlung: ja, als „Forschung, nicht zertifiziert“ mit Zeitraum, Vergleich und Verlierern, nach Prüfung durch den Anwalt. Das ist eine öffentliche Aussage über Rendite.</li>
-      <li><b>„Meine Bilanz“ mit Hinweisen zur eigenen Auswahl?</b> Empfehlung: ja, rein beschreibend („8 von 10 aus einer Reihe“). Der Anwalt sollte bestätigen, dass das keine persönliche Empfehlung ist.</li>
-      <li><b>Startseite umbauen oder daneben stellen?</b> Empfehlung: Etappe 1 direkt in die bestehende Startseite, weil sie nichts wegnimmt. Etappe 2 ändert den ersten Bildschirm und sollte erst als Studie von dir abgenommen werden.</li>
-    </ol>
-    <p class="dk-legal" style="margin-top:28px">Quellen der Recherche: Anbieterseiten und Fachpresse (Abruf 05.12.2026), FCA Research Note „Digital engagement practices“, ESMA-Leitlinien zur Product Governance (2023), IOSCO-Bericht 2025, Barber, Huang, Odean &amp; Schwarz (Journal of Finance 2022). Die Jahreszahlen der Faktorstudien sind nach Literaturstand zitiert.</p>
-  </article>
-</main>
-
-<script src="/quant/engines/fx/currency-registry.js" defer></script>
-<script src="/quant/engines/fx/money-format.js" defer></script>
-<script src="/discover/konzept/konzept.js" defer></script>
+<body>
+<!-- Konzeptstudie „Discover 2027“, Fassung 2 (Entwurf, nicht im Menü): lädt die bestehende Discover-Startseite
+     unverändert und ergänzt sie um die Module aus einbau.js/einbau.css. Das geschriebene Konzept: text.html. -->
+<script>
+fetch("/discover/index.html", { cache: "no-cache" }).then(function (r) { return r.text(); }).then(function (h) {
+  h = h.replace("</head>", '<meta name="robots" content="noindex"><link rel="stylesheet" href="/discover/konzept/einbau.css"></head>')
+       .replace("</body>", '<script src="/discover/konzept/einbau.js"><\/script></body>');
+  document.open(); document.write(h); document.close();
+});
+</script>
+<noscript><a href="/discover/">Zu Discover</a></noscript>
 </body>
 </html>
