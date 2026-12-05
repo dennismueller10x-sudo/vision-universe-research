@@ -8,7 +8,7 @@
 <link rel="stylesheet" href="/assets/vu-ui.css">
 <style>
 :root{--lime:#c8f531;--mut:#8c8c8c;--card:#151516;--pill:#232325;--hair:#2a2a2d}
-*{box-sizing:border-box}html,body{margin:0;background:#000;color:#fff;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+*{box-sizing:border-box;align-self:flex-start}html,body{margin:0;background:#000;color:#fff;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
 .app{max-width:520px;margin:0 auto;padding-bottom:110px}
 .top{display:flex;align-items:center;gap:10px;padding:12px 14px}
 .brand{display:flex;align-items:center;gap:8px;background:#111;border-radius:99px;padding:6px 14px 6px 6px;font-weight:800;font-size:17px}
@@ -26,8 +26,8 @@
 .st-f1{flex:1;min-width:0}.st-kick{font-size:13px;font-weight:600;color:var(--mut)}
 .st-big{margin-top:2px;font-size:clamp(32px,9.5vw,46px);font-weight:900;line-height:1.02;letter-spacing:-.025em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .st-sub{margin-top:8px;font-size:15px;font-weight:700;line-height:1.35}.st-sub b{color:#fff}.st-sub span{color:var(--mut);font-weight:600}
-.st-score{flex:none;width:58px;height:58px;border-radius:50%;background:var(--lime);color:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
-.st-score b{font-size:22px;font-weight:900}.st-score small{font-size:8.5px;font-weight:800;margin-top:2px;text-align:center}
+.st-score{flex:none;min-width:64px;border-radius:16px;background:var(--lime);color:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.05;padding:8px 10px 9px;box-sizing:border-box}
+.st-score b{font-size:24px;font-weight:900;display:block;width:100%;text-align:center}.st-score small{font-size:10px;font-weight:800;margin-top:3px;text-align:center;white-space:nowrap}
 svg{display:block;width:100%}
 .ax{fill:#5e5e5e;font-size:10.5px;font-weight:600}.gl{stroke:#161616}
 .price{fill:none;stroke:#d9d9d9;stroke-width:1.4;stroke-linejoin:round}
@@ -116,10 +116,10 @@ function chart(x,W,H,st){const F=Math.min(78,x.P.length),o=x.P.length-F,P=x.P.sl
  x.rsiSvg=`<svg viewBox="0 0 ${W} ${rh}" style="height:${rh}px;display:block"><rect x="0" y="${ry(70)}" width="${W}" height="${ry(30)-ry(70)}" fill="#fff" fill-opacity=".04"/><line x1="0" x2="${W}" y1="${ry(70)}" y2="${ry(70)}" stroke="#333" stroke-dasharray="3 3"/><line x1="0" x2="${W}" y1="${ry(30)}" y2="${ry(30)}" stroke="#333" stroke-dasharray="3 3"/><path d="${rp}" fill="none" stroke="#c8f531" stroke-width="1.6"/><text class="lab" x="14" y="14" fill="#8c8c8c">RSI 14 Wochen · ${Math.round(R2.at(-1))}</text><text class="ax" x="${W-10}" y="${ry(70)-3}" text-anchor="end">70</text><text class="ax" x="${W-10}" y="${ry(30)-3}" text-anchor="end">30</text></svg>`;
  return `<svg viewBox="0 0 ${W} ${H}" style="height:${H}px">${g}${z}${L}<path class="price" d="${d}"/>${pl}<line x1="${xe}" x2="${xe}" y1="${top-6}" y2="${H-bot}" stroke="#2e2e2e" stroke-dasharray="2 4"/><circle cx="${xe}" cy="${Y(x.close)}" r="6" fill="#c8f531" opacity=".35"><animate attributeName="r" values="5;12;5" dur="2s" repeatCount="indefinite"/></circle><circle cx="${xe}" cy="${Y(x.close)}" r="4.5" fill="#fff" stroke="#000" stroke-width="2"/>${T}</svg>`}
 function stage(){const x=Z.ideas[cur],W=Math.min(520,innerWidth),H=Math.round(Math.max(520,Math.min(680,innerHeight*0.78))),S=steps(x),st=story>=0?S[story]:null;
- document.getElementById("st").innerHTML=`<div class="st-head"><div class="st-f1"><div class="st-kick">Idee Nr. ${x.regel.rang} · ${x.tpl}</div><div class="st-big">${x.name}</div><div class="st-sub"><b>Zone ${num(x.entry.lo)}–${num(x.entry.hi)} $</b> <span>· Kurs ${num(x.close)} $ (${pc(x.entry.hi,x.close)})</span></div></div><div class="st-score"><b>${x.hits}</b><small>Quellen<br>in der Zone</small></div></div>
+ document.getElementById("st").innerHTML=`<div class="st-head"><div class="st-f1"><div class="st-kick">Idee Nr. ${x.regel.rang} · ${x.tpl}</div><div class="st-big">${x.name}</div><div class="st-sub"><b>Zone ${num(x.entry.lo)}–${num(x.entry.hi)} $</b> <span style="white-space:nowrap">· Kurs ${num(x.close)} $ (${pc(x.entry.hi,x.close)})</span></div></div><div class="st-score"><b>${x.hits}</b><small>Quellen<br>in der Zone</small></div></div>
  ${story<0?`<button class="play" style="top:122px">▶ Story: so entsteht die Zone</button>`:""}${chart(x,W,H,st)}${x.rsiSvg||""}
  ${st?`<div class="story ${paused?"paused":""}"><div class="bars">${S.map((_,i)=>`<i data-i="${i}" class="${i<story?"done":i===story?"on":""}"><b></b></i>`).join("")}</div><div class="sctl"><button data-s="prev" ${story===0?"disabled":""}>‹ Zurück</button><button data-s="pause">${paused?"▶":"❚❚"}</button><button data-s="next">${story===S.length-1?"Fertig":"Weiter ›"}</button><button class="x" data-s="x">Beenden</button></div><p class="cap">${st.s}</p></div>`:""}`;
- const p=document.querySelector(".play");if(p)p.onclick=()=>go(0);
+ const p=document.querySelector(".play");if(p){p.onclick=()=>go(0);const hd=document.querySelector(".st-head");p.style.top=(hd.offsetTop+hd.offsetHeight+14)+"px";}
  document.querySelectorAll(".story [data-s]").forEach(b=>b.onclick=()=>{const a=b.dataset.s;if(a==="prev"){paused=true;go(story-1)}else if(a==="next")go(story+1);else if(a==="pause"){paused=!paused;go(story)}else stop()});
  document.querySelectorAll(".bars i").forEach(b=>b.onclick=()=>{paused=true;go(+b.dataset.i)})}
 function go(i){const S=steps(Z.ideas[cur]);clearTimeout(timer);if(i>=S.length)return stop();story=Math.max(0,i);stage();if(!paused)timer=setTimeout(()=>go(story+1),5200)}
