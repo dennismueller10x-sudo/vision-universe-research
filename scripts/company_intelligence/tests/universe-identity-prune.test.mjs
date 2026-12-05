@@ -96,3 +96,37 @@ test('loadSuccessions liest das echte Register (ADR-009): ANY->DRK und fünf wei
  assert.ok(list.some(e=>e.fromTicker==='ANY'&&e.toTicker==='DRK'&&e.cik==='0001591956'));
  assert.ok(list.every(e=>e.retirePredecessor!==false));
 });
+
+test('belegter Zuwachs (Steuerung 05.12.2026): neue Notierung beim selben Emittenten nur mit Master-Zeile und Eintrag im Eignungs-Commit',async()=>{
+ const {approvedAddition}=await import('../universe-regression.mjs');
+ const own={symbol:'TXCP',instrumentId:'vu_f0d3bce4e8662d'},neu={symbol:'TCBIO',instrumentId:'vu_3ea36736b0ea9a'};
+ const tc='iss_cik_0001077428',row={...neu,issuerId:tc,cik:'0001077428',productEligibility:'SEPARATE_CLASS',productEligibilityReason:'CONFIRMED_SEPARATE_CLASS:PREFERRED',securityClass:'PREFERRED'};
+ const adm=[{ticker:'TCBIO',to:'SEPARATE_CLASS',from:'EXCLUDED'}];
+ assert(approvedAddition(tc,[own],[own,neu],[row],adm));
+ assert(approvedAddition(tc,[own],[own,{...neu}],[{...row,productEligibility:'ELIGIBLE'}],[{...adm[0],to:'ELIGIBLE'}]),'ELIGIBLE ebenso');
+ for(const [name,a] of Object.entries({'ohne Eignungs-Eintrag':[],'anderes Kuerzel':[{...adm[0],ticker:'XXX'}],'anderes Ziel':[{...adm[0],to:'ELIGIBLE'}]}))
+  assert(!approvedAddition(tc,[own],[own,neu],[row],a),name);
+ for(const [name,rows] of Object.entries({'Master fehlt':[],'anderer Emittent':[{...row,issuerId:'iss_cik_0000320193'}],'andere CIK':[{...row,cik:'0000320193'}],
+  'nicht im Produkt':[{...row,productEligibility:'REVIEW'}],'ausgeschlossen':[{...row,productEligibility:'EXCLUDED'}],'andere ID':[{...row,instrumentId:'vu_11111111111111'}],'doppelt':[row,{...row}]}))
+  assert(!approvedAddition(tc,[own],[own,neu],rows,adm),name);
+ assert(!approvedAddition(tc,[own],[neu],[row],adm),'Ersatz statt Zuwachs');
+ assert(!approvedAddition(tc,[own],[{...own,instrumentId:'vu_11111111111111'},neu],[row],adm),'bisherige Notierung wechselt die ID');
+ assert(!approvedAddition(tc,[],[neu],[row],adm),'neuer Emittent ist keine Umbelegung');
+ assert(!approvedAddition(tc,[own],[own],[row],adm),'nichts geaendert');
+});
+
+test('Veroeffentlichung akzeptiert den belegten Zuwachs und verweigert ihn ohne Eignungs-Eintrag',()=>{
+ const root=mkdtempSync(join(tmpdir(),'ci-addition-')),old=join(root,'old'),current=join(root,'current');
+ const write=(base,path,value)=>{const p=join(base,path);mkdirSync(join(p,'..'),{recursive:true});writeFileSync(p,JSON.stringify(value));};
+ try{
+  const tc='iss_cik_0001077428',a={symbol:'TXCP',instrumentId:'vu_f0d3bce4e8662d'},b={symbol:'TCBIO',instrumentId:'vu_3ea36736b0ea9a'};
+  const oldPath=`snapshots/old/${tc}.json`,newPath=`snapshots/new/${tc}.json`,payload={companyId:tc,news:[],latestFinancials:{state:'UNAVAILABLE'}};
+  write(old,'index.json',{generation:'old'});write(old,'manifest.json',{assets:{[oldPath]:{}}});write(old,oldPath,{...payload,listings:[a]});
+  write(current,'manifest.json',{generation:'new',eligibility:{[tc]:{}}});write(current,newPath,{...payload,listings:[a,b]});
+  const rows=[{...a,issuerId:tc,cik:'0001077428',productEligibility:'ELIGIBLE'},{...b,issuerId:tc,cik:'0001077428',productEligibility:'SEPARATE_CLASS'}];
+  const adm=[{ticker:'TCBIO',to:'SEPARATE_CLASS',from:'EXCLUDED'}];
+  const result=universeChanges(current,old,{masterRows:rows,successions:[],admissions:adm});
+  assert.equal(result.identityRemappings,0);assert.deepEqual(result.approvedAdditions,[{issuer:tc,addedListings:['TCBIO']}]);
+  assert.throws(()=>universeChanges(current,old,{masterRows:rows,successions:[],admissions:[]}),/UNEXPLAINED_PUBLIC_IDENTITY_REMAPPING/);
+ }finally{rmSync(root,{recursive:true,force:true});}
+});
