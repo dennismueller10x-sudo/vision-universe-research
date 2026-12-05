@@ -218,10 +218,11 @@ class FactTimeline:
 class CompanyFactBook:
     """Every timeline for one company, addressable by (metric, fy, fp)."""
 
-    def __init__(self, cik, timelines=None, calendar=None, profile=None):
+    def __init__(self, cik, timelines=None, calendar=None, profile=None, industry=None):
         self.cik = cik
         self.calendar = calendar
         self.profile = profile
+        self.industry = industry  # Registry-Branche (BANK, INSURER, REIT) oder None
         self.timelines = dict(timelines or {})
 
     def add_observation(self, metric, fiscal_year, fiscal_period, observation):
