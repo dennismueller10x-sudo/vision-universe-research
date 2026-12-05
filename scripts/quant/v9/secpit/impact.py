@@ -94,6 +94,7 @@ def main():
     registry = MetricRegistry.load()
     hints = consumer_module.load_fiscal_year_end_hints(ROOT / "quant/data/fundamentals/issuers")
     industries = consumer_module.load_issuer_industries(ROOT / "quant/data/fundamentals/issuers")
+    sics = consumer_module.load_issuer_sics(ROOT / "quant/data/fundamentals/issuers")
     z = zipfile.ZipFile(PRIVATE / "bulk/companyfacts.zip")
     summary = {}
     for variant in ("BASE", "P1", "P2", "P12"):
@@ -107,7 +108,7 @@ def main():
             bundle = consumer_module.build_consumer_bundle(
                 cik, payload, registry, as_of=AS_OF, tickers=meta.get("tickers") or [],
                 security_ids=meta.get("securityIds") or [], name=meta.get("name"),
-                fiscal_year_end_hint=hints.get(cik), industry=industries.get(cik))
+                fiscal_year_end_hint=hints.get(cik), industry=industries.get(cik), sic=sics.get(cik))
             if bundle is not None:
                 (vdir / ("CIK%s.json" % cik)).write_text(json.dumps(bundle, separators=(",", ":")))
         summary[variant] = len(list(vdir.glob("CIK*.json")))
