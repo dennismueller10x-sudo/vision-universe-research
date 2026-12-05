@@ -110,6 +110,8 @@ test('belegter Zuwachs (Steuerung 05.12.2026): neue Notierung beim selben Emitte
   'nicht im Produkt':[{...row,productEligibility:'REVIEW'}],'ausgeschlossen':[{...row,productEligibility:'EXCLUDED'}],'andere ID':[{...row,instrumentId:'vu_11111111111111'}],'doppelt':[row,{...row}]}))
   assert(!approvedAddition(tc,[own],[own,neu],rows,adm),name);
  assert(!approvedAddition(tc,[own],[neu],[row],adm),'Ersatz statt Zuwachs');
+ const weg={symbol:'TXCP-OLD',instrumentId:'vu_22222222222222'};
+ assert(!approvedAddition(tc,[own,weg],[own,neu],[row],adm),'Zuwachs und Abgang gemischt bleibt gesperrt');
  assert(!approvedAddition(tc,[own],[{...own,instrumentId:'vu_11111111111111'},neu],[row],adm),'bisherige Notierung wechselt die ID');
  assert(!approvedAddition(tc,[],[neu],[row],adm),'neuer Emittent ist keine Umbelegung');
  assert(!approvedAddition(tc,[own],[own],[row],adm),'nichts geaendert');
