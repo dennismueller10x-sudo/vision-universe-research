@@ -1097,7 +1097,9 @@
         return done();
       }
       main.setAttribute('data-fu-source', co.book.source);
-      var ctx = { snap: C.snapshot(co.raw, null), others: el('div', { class: 'fu-others' }) };
+      /* Universum aus einem frueheren Aufruf (co ist gecacht) gleich nutzen: sonst zeichnet withUniverse sofort mit einer
+         Bewertung ohne Universumszeile, und KBV, EV, EV/EBITDA, PEG stehen faelschlich als „Vergleichsdaten nicht geladen“. */
+      var ctx = { snap: C.snapshot(co.raw, co.U ? co.U.get(t) : null), others: el('div', { class: 'fu-others' }) };
       var views = { '': overview, kennzahlen: catalogView, kennzahl: metricView, vergleich: compareView, branche: compareView, finanzen: financeView, mehr: moreView };
       var fn = views[sub] || (AREAS[sub] ? areaView : overview);
       var content = fn(co, r, ctx);

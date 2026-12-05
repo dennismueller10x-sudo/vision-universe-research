@@ -22,7 +22,7 @@ import { valueAt } from "../backtest2/search.mjs";
 const require = createRequire(import.meta.url);
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "../../..");
 const PIT = require(path.join(ROOT, "quant/engines/pit-fundamental-history.js"));
-const a = parseArgs(process.argv);
+const a = parseArgs(process.argv.filter((x) => x !== "--universen"));
 const TOP = 20, BUF = 40, SPERRE = 12, isNum = (x) => typeof x === "number" && Number.isFinite(x);
 const log = (...x) => console.error(new Date().toISOString().slice(11, 19), ...x);
 const { m, bench, counts, diagnostics, bundleOf } = loadInputs(a);
@@ -44,12 +44,12 @@ function fund(b, date, raw, ersatz) {
   return ff;
 }
 const ends = monthEnds(D, 2013);
-function selection(ersatz) {
+function selection(ersatz, maxRank = 1000, minAdv = 0) {
   const sel = []; let held = new Set(), cover = 0, n = 0;
   for (const t of ends) {
     const rows = [];
     for (let s = 0; s < m.S; s++) {
-      const i = s * T + t; if (!(m.rank[i] <= 1000 && m.rc[i] >= 5)) continue;
+      const i = s * T + t; if (!(m.rank[i] <= maxRank && m.rc[i] >= 5 && !(m.adv[i] < minAdv))) continue;
       const pf = priceFeatures(m, s, t); if (!pf) continue;
       const ff = fund(bundleOf(s), D[t], m.rc[i], ersatz) || {};
       rows.push({ s, mom: pf.momentum12_1, gpa: ff.gpa, bb: ff.buyback });
@@ -115,6 +115,19 @@ function sim(sel, id, from, to) {
 }
 function bm(sym, from, to) { const r = []; let eq = 1, peak = 1, mdd = 0; const yr = {}; for (let j = 1; j < WE.length; j++) { const t0 = WE[j - 1], t1 = WE[j]; if (t1 < from || t0 > to) continue; const x = valueAt(bench[sym], D[t1]) / valueAt(bench[sym], D[t0]) - 1; if (!isNum(x)) continue; eq *= 1 + x; peak = Math.max(peak, eq); mdd = Math.min(mdd, eq / peak - 1); const y = D[t1].slice(0, 4); yr[y] = (yr[y] ?? 1) * (1 + x); r.push(x); if (t1 >= to) break; } return { cagr: +((Math.pow(eq, 52.18 / Math.max(1, r.length)) - 1) * 100).toFixed(1), maxVerlust: +(mdd * 100).toFixed(1), jahre: Object.fromEntries(Object.entries(yr).map(([k, v]) => [k, +((v - 1) * 100).toFixed(1)])) }; }
 
+/* --universen (Owner 06.12.2026): dieselbe Regel (neue Lesart, Top 20, Puffer 40) auf größeren Universen, vorab festgelegt:
+   1.000 / 2.000 / 3.000 umsatzstärkste Titel ≥ 5 $ und alle Titel ≥ 5 $ mit Ø Dollarumsatz ≥ 2 Mio. $ (20 Tage). Nur die Regel, keine Bausteine. */
+if (process.argv.includes("--universen")) {
+  const from = D.findIndex((d) => d >= "2014-01-01"), lockT = ends[ends.length - 1 - SPERRE], last = T - 1, res = {};
+  for (const [name, mr, ma] of [["1.000 umsatzstärkste", 1000, 0], ["2.000 umsatzstärkste", 2000, 0], ["3.000 umsatzstärkste", 3000, 0], ["alle ab 2 Mio. $ Umsatz", 65534, 2e6]]) {
+    const u = selection(true, mr, ma); res[name] = { abdeckung: u.abdeckung, pruef: sim(u.sel, null, from, lockT), gesperrt: sim(u.sel, null, lockT, last) }; log(name, JSON.stringify(res[name].pruef).slice(0, 100));
+  }
+  res.SPY = { pruef: bm("SPY", from, lockT), gesperrt: bm("SPY", lockT, last) }; res.QQQ = { pruef: bm("QQQ", from, lockT), gesperrt: bm("QQQ", lockT, last) }; res.RSP = { pruef: bm("RSP", from, lockT), gesperrt: bm("RSP", lockT, last) };
+  const spyY = res.SPY.pruef.jahre; for (const v of Object.values(res)) v.jahreVorSpy = Object.entries(v.pruef.jahre).filter(([y, x]) => x > (spyY[y] ?? Infinity)).length + "/" + Object.keys(v.pruef.jahre).length;
+  fs.mkdirSync(a.out, { recursive: true }); fs.writeFileSync(path.join(a.out, "ideen-universen.json"), JSON.stringify({ schema: "vu-technical-ideen-universen-1", label: "Forschung, nicht zertifiziert", daten: counts, fingerabdruck: diagnostics.dataFingerprint, pruefAb: D[from], gesperrtAb: D[lockT], ergebnis: res }, null, 1));
+  console.log("UNIVERSEN " + JSON.stringify(Object.fromEntries(Object.entries(res).map(([k, v]) => [k, [v.pruef.cagr, v.pruef.maxVerlust, v.jahreVorSpy, v.pruef.tradesJeJahr, v.gesperrt.cagr, v.gesperrt.maxVerlust, v.abdeckung ?? null, v.pruef.jahre]]))));
+  process.exit(0);
+}
 const neu = selection(true), alt = selection(false);
 log("Auswahl: Abdeckung neu", neu.abdeckung, "% alt", alt.abdeckung, "%");
 const from = D.findIndex((d) => d >= "2014-01-01"), lockT = ends[ends.length - 1 - SPERRE], last = T - 1;
