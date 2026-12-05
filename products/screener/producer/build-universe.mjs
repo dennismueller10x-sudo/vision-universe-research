@@ -144,6 +144,10 @@ export const COLUMNS = [
 // Geschaeft, Zinsaufwand ist operativ; Unternehmenswert, EV/Umsatz, EV/EBITDA, Nettoschulden/EBITDA sind nicht definiert.
 const FIN_NA_SIC = [[6020, 6036], [6099, 6099], [6111, 6111], [6141, 6141], [6153, 6153], [6159, 6163], [6311, 6399], [6411, 6411]];
 export const FIN_NA_COLUMNS = ['ev', 'evSales', 'evEbitda', 'netDebtEbitda'];
+// Kreditgeber (6199), Broker-Haendler (6211), Investmentgesellschaften/BDCs (6726): Zinsaufwand operativ, kein
+// EBITDA aus dem Vorsteuerergebnis (SEC-Formel 1.5.2); EV/EBITDA und Nettoschulden/EBITDA tragen diesen Grund.
+const LENDER_SIC = [6199, 6211, 6726];
+export function lender(sic4) { return !!sic4 && LENDER_SIC.includes(Number(sic4)); }
 export function bankOrInsurer(sic4) { const n = Number(sic4); return !!sic4 && FIN_NA_SIC.some(([a, b]) => n >= a && n <= b); }
 export function negativeValues(row, x) {
   const out = [];
@@ -159,6 +163,7 @@ export function negativeValues(row, x) {
   if (row.pe && row.pe > 0 && x.epsCagr3 === null) why('peg', 'NO_EPS_GROWTH');
   // Banken und Versicherer: Unternehmenswert und seine Verhaeltnisse sind nicht definiert (Spalten sind leer).
   if (x.finNa) for (const c of FIN_NA_COLUMNS) why(c, 'FIN_NA');
+  if (x.lender) { why('evEbitda', 'LENDER_NA'); why('netDebtEbitda', 'LENDER_NA'); }
   // Ohne gemeldete Schulden (Bilanz sonst vorhanden, nicht Finanzsektor): Grund statt 0; der Unternehmenswert
   // rechnet mit 0 Schulden und ist als geschaetzt markiert. Banken: Einlagen sind das Geschaeft, kein EV.
   const est = x.totalDebt === null && x.cash !== null && row.sec !== 'fin';
@@ -487,7 +492,7 @@ export async function buildUniverse({ root = process.cwd(), log = () => {} } = {
     }
     const finNa = bankOrInsurer(sic4);
     if (finNa) for (const c of FIN_NA_COLUMNS) row[c] = null;
-    row.nv = negativeValues(row, { finNa, price, mcap, ev: finNa ? null : ev, equity, totalDebt, cash, ebitda, ebitdaEst, fcfTtm, ni, ocf, epsCagr3, revTtm });
+    row.nv = negativeValues(row, { finNa, lender: lender(sic4), price, mcap, ev: finNa ? null : ev, equity, totalDebt, cash, ebitda, ebitdaEst, fcfTtm, ni, ocf, epsCagr3, revTtm });
     if (vq !== 'OK') for (const c of SHARE_BASIS_COLUMNS) row[c] = null;
     if (!currencyOk) for (const c of CURRENCY_COLUMNS) row[c] = null;
     if (vq !== 'OK' || !currencyOk) row.nv = null;
