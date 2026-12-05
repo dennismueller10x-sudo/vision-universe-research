@@ -77,6 +77,22 @@ export function applyBacklog(verdict,report,now=Date.now(),blocked=null){
  out.exitCode=out.status==='CRITICAL'?1:0;
  return out;
 }
+/* Ohne lesbaren Vollumfang-Bericht (Steuerung 05.12.2026): Das strenge Stempel-Urteil (lastSuccessfulGoodRefresh, seit 23.11. im Vollumfang bewusst nicht mehr gesetzt)
+   ist dann ein Dauer-Fehlalarm. Stattdessen gilt: war der letzte Vollumfang-Takt erfolgreich (Consumer-Build jung, hoechstens MISSING_REPORT_MAX_BUILD_HOURS, Produktion
+   VERIFIED, Build und Publication nicht CRITICAL), meldet das SLO WARNING "Audit-Bericht fehlt" statt CRITICAL. Ist der Takt aelter als die Frische-Grenze oder die Produktion nicht
+   verifiziert, bleibt das strenge Urteil. Nichts wird versteckt: refreshBasis=AUDIT_REPORT_MISSING, stampRefreshSLO traegt das strenge Urteil. Rein, ohne IO. */
+export const MISSING_REPORT_MAX_BUILD_HOURS=12;
+export function applyMissingReport(verdict){
+ if(!verdict||verdict.refreshBasis==='BACKLOG_RATIO_FULL_SCOPE'||verdict.refreshSLO!=='CRITICAL')return verdict;
+ const age=verdict.consumerBuildAgeHours;
+ if(!Number.isFinite(age)||age<0||age>MISSING_REPORT_MAX_BUILD_HOURS)return verdict;
+ if(verdict.productionState!=='VERIFIED'||verdict.buildSLO==='CRITICAL'||verdict.publicationSLO==='CRITICAL')return verdict;
+ const out={...verdict,refreshBasis:'AUDIT_REPORT_MISSING',stampRefreshSLO:verdict.refreshSLO,refreshSLO:'WARNING'};
+ const all=[out.refreshSLO,out.buildSLO,out.publicationSLO,out.freezeSLO].filter(Boolean);
+ out.status=all.includes('CRITICAL')?'CRITICAL':'WARNING';
+ out.exitCode=out.status==='CRITICAL'?1:0;
+ return out;
+}
 /* Tageswert "vom Betreiber blockiert" (Steuerung 29.11.2026): der Takt 03 UTC legt blocked-by-operator.json ins Gesundheitsartefakt (blocked-audit.mjs).
    Gilt, wenn gueltig und hoechstens 36 h alt; sonst "nicht erhoben" (kein Fehler, der Takt bleibt gruen). Ein Audit im selben Bericht (Verifikation)
    hat Vorrang und wird nicht ueberschrieben. Hebt den Gesamtstatus nur von HEALTHY auf WARNING (Anteil ueber 15 %), nie auf CRITICAL. Rein, ohne IO. */
@@ -208,7 +224,10 @@ if(process.argv[1]&&import.meta.url===new URL('file://'+process.argv[1]).href){
   const report=pickReport(io.list(),io.read);
   let blocked=null;try{blocked=pickBlocked(io.list(),io.readBlocked);}catch{} // Tageswert; ein Fehler hier darf das Urteil nie kippen
   final=applyBacklog(verdict,report,Date.now(),blocked);
-  if(final===verdict)console.log('::notice::Refresh-SLO: Stempel gilt (kein Vollumfang-Bericht lesbar)');
+  if(final===verdict){
+   final=applyMissingReport(verdict);
+   console.log(final===verdict?'::notice::Refresh-SLO: Stempel gilt (kein Vollumfang-Bericht lesbar, letzter Takt nicht jung genug oder Produktion nicht verifiziert)':'::warning::Refresh-SLO: Audit-Bericht fehlt (kein Vollumfang-Bericht lesbar); letzter Takt jung und Produktion verifiziert, daher WARNING statt CRITICAL');
+  }
   else{
    final=applyBlocked(final,blocked);
    if(final.blockedByOperatorState==='NOT_MEASURED')console.log('::notice::Company Intelligence: blockedByOperator nicht erhoben (kein gueltiger Tageswert aus dem Takt 03 UTC, hoechstens 36 h alt)');
