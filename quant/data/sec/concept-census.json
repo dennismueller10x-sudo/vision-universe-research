@@ -1,11 +1,11 @@
 {
   "schema": "sec-concept-census-1.0.0",
-  "generated_at_utc": "2026-12-05T06:55:39+00:00",
+  "generated_at_utc": "2026-12-05T11:21:35+00:00",
   "versions": {
     "census_logic": "1.1.0",
     "metric_registry": {
       "schema_version": 1,
-      "mapping_version": "1.8.0"
+      "mapping_version": "1.9.0"
     }
   },
   "metrics": [
@@ -30,11 +30,32 @@
       "issuers": 2320
     },
     {
+      "concept": "us-gaap:LongTermNotesPayable",
+      "servesMetrics": [
+        "long_term_debt"
+      ],
+      "issuers": 538
+    },
+    {
       "concept": "us-gaap:DebtLongtermAndShorttermCombinedAmount",
       "servesMetrics": [
         "total_debt"
       ],
       "issuers": 520
+    },
+    {
+      "concept": "us-gaap:LongTermLineOfCredit",
+      "servesMetrics": [
+        "long_term_debt"
+      ],
+      "issuers": 406
+    },
+    {
+      "concept": "us-gaap:ConvertibleLongTermNotesPayable",
+      "servesMetrics": [
+        "long_term_debt"
+      ],
+      "issuers": 378
     },
     {
       "concept": "ifrs-full:Borrowings",
@@ -49,6 +70,48 @@
         "long_term_debt"
       ],
       "issuers": 336
+    },
+    {
+      "concept": "us-gaap:ConvertibleDebtNoncurrent",
+      "servesMetrics": [
+        "long_term_debt"
+      ],
+      "issuers": 331
+    },
+    {
+      "concept": "us-gaap:OtherLongTermDebtNoncurrent",
+      "servesMetrics": [
+        "long_term_debt"
+      ],
+      "issuers": 300
+    },
+    {
+      "concept": "us-gaap:LongTermLoansPayable",
+      "servesMetrics": [
+        "long_term_debt"
+      ],
+      "issuers": 267
+    },
+    {
+      "concept": "us-gaap:SecuredLongTermDebt",
+      "servesMetrics": [
+        "long_term_debt"
+      ],
+      "issuers": 215
+    },
+    {
+      "concept": "us-gaap:SeniorLongTermNotes",
+      "servesMetrics": [
+        "long_term_debt"
+      ],
+      "issuers": 150
+    },
+    {
+      "concept": "us-gaap:UnsecuredLongTermDebt",
+      "servesMetrics": [
+        "long_term_debt"
+      ],
+      "issuers": 104
     }
   ],
   "unmapped": [
@@ -153,11 +216,11 @@
       "issuers": 1370
     },
     {
-      "concept": "us-gaap:FinanceLeaseLiabilityNoncurrent",
+      "concept": "us-gaap:FinanceLeaseLiabilityCurrent",
       "issuers": 1358
     },
     {
-      "concept": "us-gaap:FinanceLeaseLiabilityCurrent",
+      "concept": "us-gaap:FinanceLeaseLiabilityNoncurrent",
       "issuers": 1358
     },
     {

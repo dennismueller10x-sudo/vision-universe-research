@@ -53,12 +53,12 @@
       "ttm": 5142
     },
     "total_debt": {
-      "annual": 2729,
-      "quarterly": 2264,
-      "ttm": 3103
+      "annual": 4253,
+      "quarterly": 3918,
+      "ttm": 3272
     },
     "long_term_debt": {
-      "annual": 3394,
+      "annual": 3755,
       "quarterly": 0,
       "ttm": 0
     },
@@ -123,9 +123,9 @@
       "ttm": 2893
     },
     "net_debt": {
-      "annual": 2715,
+      "annual": 4224,
       "quarterly": 0,
-      "ttm": 2170
+      "ttm": 2443
     },
     "ebitda": {
       "annual": 3584,
@@ -160,8 +160,8 @@
       ]
     },
     "futurePeriodEnd": {
-      "issuers": 420,
-      "quarantined": 1101
+      "issuers": 425,
+      "quarantined": 1114
     }
   },
   "failures": [
@@ -704,7 +704,7 @@
     "dir": "consumer-history",
     "shards": 64,
     "issuers": 2517,
-    "years": 14263,
+    "years": 14266,
     "maxYears": 22
   },
   "withoutCikTickers": [
@@ -1108,16 +1108,16 @@
     "0001961592"
   ],
   "asOf": "2026-12-05",
-  "generated_at_utc": "2026-12-05T06:53:39+00:00",
+  "generated_at_utc": "2026-12-05T11:19:27+00:00",
   "versions": {
     "normalization_schema": "1.0.0",
-    "normalization_logic": "1.15.0",
-    "formula": "1.3.0",
+    "normalization_logic": "1.16.0",
+    "formula": "1.4.0",
     "provider_adapter": "sec-edgar-1.0.0",
     "quality_rules": "1.1.0",
     "metric_registry": {
       "schema_version": 1,
-      "mapping_version": "1.8.0"
+      "mapping_version": "1.9.0"
     }
   },
   "namesLayer": "quant/data/market/security-master/company-names.json"
