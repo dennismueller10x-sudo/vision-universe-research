@@ -1,6 +1,6 @@
 {
  "schemaVersion": "backtest-certification-1.0.0",
- "generatedAt": "2026-12-05T10:36:26.611Z",
+ "generatedAt": "2026-12-05T16:42:22.497Z",
  "asOf": "2026-12-05",
  "methodology": "backtest-certification-1.1.0",
  "kinds": [
@@ -253,7 +253,7 @@
        "label": "Stichprobe",
        "category": "QUALITY",
        "state": "PASS",
-       "value": "87051 Fälle mit 6-Monats-Ergebnis aus 4869 Titeln",
+       "value": "87033 Fälle mit 6-Monats-Ergebnis aus 4866 Titeln",
        "required": null,
        "reason": null
       },
@@ -334,7 +334,7 @@
        "label": "Unabhängigkeit der Fälle",
        "category": "QUALITY",
        "state": "PASS",
-       "value": "1846 Wochen, 142 Quartale, effektiv ≈ 20824 unabhängige Fälle",
+       "value": "1846 Wochen, 142 Quartale, effektiv ≈ 20888 unabhängige Fälle",
        "required": null,
        "reason": null
       },
@@ -393,21 +393,21 @@
       }
      ],
      "sample": {
-      "n": 87051,
-      "titles": 4869
+      "n": 87033,
+      "titles": 4866
      },
      "independence": {
-      "uniqueTitles": 4869,
+      "uniqueTitles": 4866,
       "uniquePeriods": 1846,
       "independentClusters": 142,
       "clusterUnit": "Quartal",
-      "effectiveN": 20824,
-      "designEffect": 4.18
+      "effectiveN": 20888,
+      "designEffect": 4.17
      },
      "returnType": "TOTAL_RETURN",
      "baseRate": {
-      "positiveShare": 0.5541,
-      "base": 0.5679,
+      "positiveShare": 0.5542,
+      "base": 0.568,
       "delta": -0.0138,
       "ci": [
        -0.0201,
@@ -441,7 +441,7 @@
        "label": "Stichprobe",
        "category": "QUALITY",
        "state": "PASS",
-       "value": "86725 Fälle mit 6-Monats-Ergebnis aus 4864 Titeln",
+       "value": "86706 Fälle mit 6-Monats-Ergebnis aus 4861 Titeln",
        "required": null,
        "reason": null
       },
@@ -522,7 +522,7 @@
        "label": "Unabhängigkeit der Fälle",
        "category": "QUALITY",
        "state": "PASS",
-       "value": "1847 Wochen, 142 Quartale, effektiv ≈ 25421 unabhängige Fälle",
+       "value": "1847 Wochen, 142 Quartale, effektiv ≈ 25497 unabhängige Fälle",
        "required": null,
        "reason": null
       },
@@ -549,7 +549,7 @@
        "label": "Vorteil gegenüber der Base Rate im Testzeitraum",
        "category": "QUALITY",
        "state": "FAIL",
-       "value": "Δ -0.0028",
+       "value": "Δ -0.0029",
        "required": null,
        "reason": "EDGE_NOT_CONFIRMED_OUT_OF_SAMPLE"
       }
@@ -597,30 +597,30 @@
        "id": "edgeOutOfSample",
        "category": "QUALITY",
        "reason": "EDGE_NOT_CONFIRMED_OUT_OF_SAMPLE",
-       "value": "Δ -0.0028",
+       "value": "Δ -0.0029",
        "required": null
       }
      ],
      "sample": {
-      "n": 86725,
-      "titles": 4864
+      "n": 86706,
+      "titles": 4861
      },
      "independence": {
-      "uniqueTitles": 4864,
+      "uniqueTitles": 4861,
       "uniquePeriods": 1847,
       "independentClusters": 142,
       "clusterUnit": "Quartal",
-      "effectiveN": 25421,
-      "designEffect": 3.41
+      "effectiveN": 25497,
+      "designEffect": 3.4
      },
      "returnType": "TOTAL_RETURN",
      "baseRate": {
       "positiveShare": 0.5685,
-      "base": 0.5713,
-      "delta": -0.0028,
+      "base": 0.5714,
+      "delta": -0.0029,
       "ci": [
        -0.0086,
-       0.0029
+       0.0028
       ]
      }
     },
@@ -650,7 +650,7 @@
        "label": "Stichprobe",
        "category": "QUALITY",
        "state": "PASS",
-       "value": "84328 Fälle mit 6-Monats-Ergebnis aus 4844 Titeln",
+       "value": "84312 Fälle mit 6-Monats-Ergebnis aus 4841 Titeln",
        "required": null,
        "reason": null
       },
@@ -731,7 +731,7 @@
        "label": "Unabhängigkeit der Fälle",
        "category": "QUALITY",
        "state": "PASS",
-       "value": "1846 Wochen, 142 Quartale, effektiv ≈ 28092 unabhängige Fälle",
+       "value": "1846 Wochen, 142 Quartale, effektiv ≈ 28107 unabhängige Fälle",
        "required": null,
        "reason": null
       },
@@ -758,7 +758,7 @@
        "label": "Vorteil gegenüber der Base Rate im Testzeitraum",
        "category": "QUALITY",
        "state": "FAIL",
-       "value": "Δ -0.0118",
+       "value": "Δ -0.0119",
        "required": null,
        "reason": "EDGE_NOT_CONFIRMED_OUT_OF_SAMPLE"
       }
@@ -792,27 +792,27 @@
        "id": "edgeOutOfSample",
        "category": "QUALITY",
        "reason": "EDGE_NOT_CONFIRMED_OUT_OF_SAMPLE",
-       "value": "Δ -0.0118",
+       "value": "Δ -0.0119",
        "required": null
       }
      ],
      "sample": {
-      "n": 84328,
-      "titles": 4844
+      "n": 84312,
+      "titles": 4841
      },
      "independence": {
-      "uniqueTitles": 4844,
+      "uniqueTitles": 4841,
       "uniquePeriods": 1846,
       "independentClusters": 142,
       "clusterUnit": "Quartal",
-      "effectiveN": 28092,
+      "effectiveN": 28107,
       "designEffect": 3
      },
      "returnType": "TOTAL_RETURN",
      "baseRate": {
-      "positiveShare": 0.5578,
-      "base": 0.5696,
-      "delta": -0.0118,
+      "positiveShare": 0.5579,
+      "base": 0.5698,
+      "delta": -0.0119,
       "ci": [
        -0.0173,
        -0.0064
@@ -827,7 +827,7 @@
        "label": "Point-in-Time",
        "category": "HARD",
        "state": "PASS",
-       "value": "301 Fälle mit abgeschnittener und verfälschter Zukunft geprüft, 0 Abweichungen",
+       "value": "302 Fälle mit abgeschnittener und verfälschter Zukunft geprüft, 0 Abweichungen",
        "required": null,
        "reason": null
       },
@@ -845,7 +845,7 @@
        "label": "Stichprobe",
        "category": "QUALITY",
        "state": "PASS",
-       "value": "83817 Fälle mit 6-Monats-Ergebnis aus 4827 Titeln",
+       "value": "83798 Fälle mit 6-Monats-Ergebnis aus 4824 Titeln",
        "required": null,
        "reason": null
       },
@@ -926,7 +926,7 @@
        "label": "Unabhängigkeit der Fälle",
        "category": "QUALITY",
        "state": "PASS",
-       "value": "1845 Wochen, 142 Quartale, effektiv ≈ 27372 unabhängige Fälle",
+       "value": "1845 Wochen, 142 Quartale, effektiv ≈ 27496 unabhängige Fälle",
        "required": null,
        "reason": null
       },
@@ -1013,16 +1013,16 @@
       }
      ],
      "sample": {
-      "n": 83817,
-      "titles": 4827
+      "n": 83798,
+      "titles": 4824
      },
      "independence": {
-      "uniqueTitles": 4827,
+      "uniqueTitles": 4824,
       "uniquePeriods": 1845,
       "independentClusters": 142,
       "clusterUnit": "Quartal",
-      "effectiveN": 27372,
-      "designEffect": 3.06
+      "effectiveN": 27496,
+      "designEffect": 3.05
      },
      "returnType": "TOTAL_RETURN",
      "baseRate": {
@@ -1061,7 +1061,7 @@
        "label": "Stichprobe",
        "category": "QUALITY",
        "state": "PASS",
-       "value": "55190 Fälle mit 6-Monats-Ergebnis aus 4633 Titeln",
+       "value": "55186 Fälle mit 6-Monats-Ergebnis aus 4631 Titeln",
        "required": null,
        "reason": null
       },
@@ -1142,7 +1142,7 @@
        "label": "Unabhängigkeit der Fälle",
        "category": "QUALITY",
        "state": "PASS",
-       "value": "1840 Wochen, 142 Quartale, effektiv ≈ 11715 unabhängige Fälle",
+       "value": "1840 Wochen, 142 Quartale, effektiv ≈ 11723 unabhängige Fälle",
        "required": null,
        "reason": null
       },
@@ -1222,21 +1222,21 @@
       }
      ],
      "sample": {
-      "n": 55190,
-      "titles": 4633
+      "n": 55186,
+      "titles": 4631
      },
      "independence": {
-      "uniqueTitles": 4633,
+      "uniqueTitles": 4631,
       "uniquePeriods": 1840,
       "independentClusters": 142,
       "clusterUnit": "Quartal",
-      "effectiveN": 11715,
+      "effectiveN": 11723,
       "designEffect": 4.71
      },
      "returnType": "TOTAL_RETURN",
      "baseRate": {
-      "positiveShare": 0.5816,
-      "base": 0.5684,
+      "positiveShare": 0.5817,
+      "base": 0.5685,
       "delta": 0.0132,
       "ci": [
        0.0048,
@@ -1247,7 +1247,7 @@
    ],
    "source": {
     "asOf": "2026-12-04",
-    "generatedAt": "2026-12-05T10:34:12.236Z",
+    "generatedAt": "2026-12-05T16:39:58.172Z",
     "returnType": "TOTAL_RETURN",
     "studySchemaVersion": "signal-backtest-study-2.0.0",
     "studyEngineVersion": "signal-backtest-2.0.0",
@@ -1257,8 +1257,8 @@
     "benchmarkContract": "benchmark-contract-1.0.0",
     "totalReturnCoverage": {
      "unit": "SECURITY_PRICE_SERIES",
-     "titles": 5605,
-     "withTotalReturn": 5489,
+     "titles": 5601,
+     "withTotalReturn": 5485,
      "share": 0.979,
      "minimumShare": 0.95
     },
