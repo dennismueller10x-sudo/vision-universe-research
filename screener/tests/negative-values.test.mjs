@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
-import { negativeValues, marginValues, grossMarginEstimates, ebitdaEstimate } from '../../products/screener/producer/build-universe.mjs';
+import { negativeValues, marginValues, grossMarginEstimates, ebitdaEstimate, bankOrInsurer } from '../../products/screener/producer/build-universe.mjs';
 const require = createRequire(import.meta.url);
 const Query = require('../engine/query.js');
 const Engine = require('../engine/engine.js');
@@ -14,7 +14,7 @@ const x0 = { price: 50, mcap: 5e9, ev: 6e9, equity: -1e9, totalDebt: 2e9, cash: 
 
 test('Negativer Nenner: nur der Grund, keine Zahl', () => {
   assert.deepEqual(triples(negativeValues(base, x0)), { pe: [null, 'LOSS'], pFcf: [null, 'NEG_FCF'], pb: [null, 'NEG_EQUITY'], debtToEquity: [null, 'NEG_EQUITY'],
-    cashConversion: [null, 'LOSS'], evEbitda: [null, 'NEG_EBITDA'], netDebtEbitda: [null, 'NEG_EBITDA'] });
+    cashConversion: [null, 'LOSS'], evEbitda: [null, 'NEG_EBITDA'], netDebtEbitda: [null, 'NEG_EBITDA'], peg: [null, 'LOSS'] });
   const full = { ...base, eps: 2, pe: 25, evEbitda: 20, pFcf: 25, pb: 5, debtToEquity: 2, netDebtEbitda: 3.3, cashConversion: 1.25, peg: 2.5 };
   assert.equal(negativeValues(full, { ...x0, equity: 1e9, ebitda: 3e8, fcfTtm: 2e8, ni: 4e8, ocf: 5e8, epsCagr3: 0.1 }), null);
   assert.deepEqual(negativeValues({ ...base, eps: 2, pe: 25 }, { price: 50, mcap: null, ev: null, equity: null, totalDebt: null, cash: null, ebitda: null, fcfTtm: null, ni: null, ocf: null, epsCagr3: -0.05, revTtm: null }), ['peg', null, 'EPS_SHRINK']);
@@ -27,6 +27,13 @@ test('Ohne gemeldete Schulden: Grund statt 0; EV mit Schulden 0 als geschaetzt; 
     evSales: [73.25, 'EST_NO_DEBT'], evEbitda: [293, 'EST_NO_DEBT'], netDebtEbitda: [-7, 'EST_NO_DEBT'] });
   assert.equal(negativeValues(row, { ...x, cash: null }), null, 'ohne Bilanz keine Schaetzung');
   assert.equal(negativeValues({ ...row, sec: 'fin' }, x), null, 'Banken: kein EV');
+});
+
+test('Banken und Versicherer: EV und EV-Verhaeltnisse nur mit Grund; PEG ohne Wachstum mit Grund', () => {
+  assert.equal(bankOrInsurer('6021'), true); assert.equal(bankOrInsurer('6331'), true); assert.equal(bankOrInsurer('6282'), false); assert.equal(bankOrInsurer(null), false);
+  const row = { ...base, sec: 'fin', eps: 5, pe: 12, peg: null, ev: null, evSales: null, evEbitda: null, netDebtEbitda: null };
+  assert.deepEqual(triples(negativeValues(row, { finNa: true, price: 60, mcap: 1e11, ev: null, equity: 5e10, totalDebt: 3e11, cash: 2e11, ebitda: null, fcfTtm: null, ni: 1e10, ocf: null, epsCagr3: null, revTtm: 1e11 })),
+    { peg: [null, 'NO_EPS_GROWTH'], ev: [null, 'FIN_NA'], evSales: [null, 'FIN_NA'], evEbitda: [null, 'FIN_NA'], netDebtEbitda: [null, 'FIN_NA'] });
 });
 
 test('Anzeige: Wert, Naeherung mit Grund oder nur Grund; Filter sehen nichts davon', () => {
