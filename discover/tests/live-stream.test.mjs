@@ -549,6 +549,17 @@ test("LS-26 Rahmen ohne Typfeld (UNSPECIFIED/iexNoTypeField, Worker seit 30.11.)
   assert.equal(a.letzte().live.price, 201.5, "ein TRADE zaehlt weiter");
 });
 
+test("LS-27 der Kopf des Zeitraum-Charts (1J usw.) fuehrt bei offener Boerse und frischem Tick den Live-Kurs mit Etikett nach, der Schluss bleibt sonst", () => {
+  const d = src("discover/ui/detail.js");
+  /* Haken im Tick-Weg: heroNachfuehren ruft den Kopf des Zeitraum-Charts mit */
+  assert.match(d, /function heroNachfuehren\(detail, state\) \{\s*var knoten = state && state\.heroPreisKnoten; if \(state && state\.chartKopfLive\) state\.chartKopfLive\(\);/);
+  /* der Kopf nimmt heroKurs (nur frischer Tick bei offener Boerse) und die Quelle aus SourceState */
+  assert.match(d, /state\.chartKopfLive = kopfPreis \? function \(\) \{\s*var k = heroKurs\(state\.detail, state\);\s*if \(!k\.hat \|\| !isNum\(k\.preis\)\) return;/);
+  assert.match(d, /SS\.bestimme\(\{ resolution: D\.LiveHub/);
+  /* Zeitraumwechsel: beide Zeichner setzen den Haken zurueck, 1T fuehrt sich selbst nach */
+  assert.equal((d.match(/state\.chartKopfLive = null;/g) || []).length, 2);
+});
+
 test("LS-21 die Detailseite beschriftet den Verlauf aus dem Strom ehrlich und holt die Startlinie aus der Tagesreihe", () => {
   const d = src("discover/ui/detail.js");
   assert.match(d, /Verlauf ab " \+ snap\.fromStreamSince \+ " aus dem Live-Strom/);

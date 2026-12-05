@@ -1,11 +1,11 @@
 {
   "schemaVersion": "vu-realtime-browser-qa-1.1.0",
   "auftrag": "Owner 17.09.2026 §19/§20: Realtime auf der Aktienseite, im echten Browser",
-  "checkedAt": "2026-11-18T14:46:07.171Z",
+  "checkedAt": "2026-12-04T14:42:19.275Z",
   "origin": "https://research.visionuniverse.de",
   "session": {
     "phase": "REGULAR",
-    "localTime": "09:46:07",
+    "localTime": "09:42:19",
     "isOpen": true
   },
   "mode": "WORKTREE",
@@ -13,49 +13,11 @@
   "honesty": "Ein Titel ohne Marktereignis liefert keinen Kurs. Das ist kein Systemfehler und wird hier auch nicht als Latenz gezaehlt.",
   "symbols": [
     {
-      "symbol": "NVDA",
-      "prices": {
-        "kopf": 138.48,
-        "chart": 154.62,
-        "kopfText": "138,48 €−0,54 % heute",
-        "deviation": null
-      },
-      "connected": true,
-      "streamState": "OPEN",
-      "subscribed": [
-        "NVDA"
-      ],
-      "ticks": 42,
-      "firstTickMs": 247,
-      "chartUpdatesAfterLoad": 6,
-      "surface": {
-        "intradayChart": true,
-        "aktiverZeitraum": "1T",
-        "eintagVerfuegbar": true,
-        "eintagGrund": null,
-        "sourceState": "REALTIME",
-        "sourceReason": "freshTick",
-        "quellenText": "Tagesverlauf heute: seit Vortagesschluss 155,46 $ · Live-Kurse im Minutentakt (Kursreferenz aus einem Teilmarkt)"
-      },
-      "labels": [
-        "Markt geöffnet · Live"
-      ],
-      "latencyMs": {
-        "samples": 42,
-        "providerToCloudflare": 7016,
-        "cloudflareToClient": 490,
-        "endToEnd": 7506,
-        "max": 8659
-      },
-      "consoleErrors": [],
-      "verdict": "TICKS"
-    },
-    {
       "symbol": "AAPL",
       "prices": {
-        "kopf": 317.09,
-        "chart": 354.03,
-        "kopfText": "317,09 €+0,60 % heute",
+        "kopf": 313.65,
+        "chart": 350.19,
+        "kopfText": "313,65 €+0,96 % heute",
         "deviation": null
       },
       "connected": true,
@@ -64,8 +26,8 @@
         "AAPL"
       ],
       "ticks": 37,
-      "firstTickMs": 750,
-      "chartUpdatesAfterLoad": 35,
+      "firstTickMs": 248,
+      "chartUpdatesAfterLoad": 13,
       "surface": {
         "intradayChart": true,
         "aktiverZeitraum": "1T",
@@ -73,18 +35,55 @@
         "eintagGrund": null,
         "sourceState": "REALTIME",
         "sourceReason": "freshTick",
-        "quellenText": "Tagesverlauf heute: seit Vortagesschluss 351,91 $ · 5-Minuten-Kurse, fortgeschrieben mit dem laufenden Kurs"
+        "quellenText": "Tagesverlauf heute: seit Vortagesschluss 346,85 $ · Live-Kurse im Minutentakt (Kursreferenz aus einem Teilmarkt)"
       },
       "labels": [
-        "Heute · Stand 09:35",
         "Markt geöffnet · Live"
       ],
       "latencyMs": {
         "samples": 37,
-        "providerToCloudflare": 216,
-        "cloudflareToClient": 625,
-        "endToEnd": 841,
-        "max": 2184
+        "providerToCloudflare": 99,
+        "cloudflareToClient": 674,
+        "endToEnd": 773,
+        "max": 1542
+      },
+      "consoleErrors": [],
+      "verdict": "TICKS"
+    },
+    {
+      "symbol": "NVDA",
+      "prices": {
+        "kopf": 124.63,
+        "chart": 139.15,
+        "kopfText": "124,63 €−7,58 % heute",
+        "deviation": null
+      },
+      "connected": true,
+      "streamState": "OPEN",
+      "subscribed": [
+        "NVDA"
+      ],
+      "ticks": 40,
+      "firstTickMs": 249,
+      "chartUpdatesAfterLoad": 37,
+      "surface": {
+        "intradayChart": true,
+        "aktiverZeitraum": "1T",
+        "eintagVerfuegbar": true,
+        "eintagGrund": null,
+        "sourceState": "REALTIME",
+        "sourceReason": "freshTick",
+        "quellenText": "Tagesverlauf heute: seit Vortagesschluss 150,57 $ · 5-Minuten-Kurse, fortgeschrieben mit dem laufenden Kurs"
+      },
+      "labels": [
+        "Markt geöffnet · Live"
+      ],
+      "latencyMs": {
+        "samples": 40,
+        "providerToCloudflare": 5351,
+        "cloudflareToClient": 586,
+        "endToEnd": 5937,
+        "max": 6989
       },
       "consoleErrors": [],
       "verdict": "TICKS"
@@ -92,9 +91,9 @@
     {
       "symbol": "AFG",
       "prices": {
-        "kopf": 142.41,
-        "chart": 158.94,
-        "kopfText": "142,41 €−0,28 % zum Vortag",
+        "kopf": 137.9,
+        "chart": 154.04,
+        "kopfText": "137,90 €−2,38 % zum Vortag",
         "deviation": null
       },
       "connected": true,
@@ -112,52 +111,14 @@
         "eintagGrund": null,
         "sourceState": "STALE",
         "sourceReason": "currentSessionMissing",
-        "quellenText": "Tagesverlauf heute: seit Vortagesschluss 159,45 $ · 5-Minuten-Kurse"
+        "quellenText": "Tagesverlauf heute: seit Vortagesschluss 157,73 $ · 5-Minuten-Kurse"
       },
       "labels": [
-        "Letzter Handelstag · 2026-11-17 · heutige Kurse fehlen"
+        "Letzter Handelstag · 2026-12-03 · heutige Kurse fehlen"
       ],
       "latencyMs": null,
       "consoleErrors": [],
       "verdict": "CONNECTED_NO_TRADE"
-    },
-    {
-      "symbol": "VLO",
-      "prices": {
-        "kopf": 310.37,
-        "chart": 346.53,
-        "kopfText": "310,37 €−4,74 % heute",
-        "deviation": null
-      },
-      "connected": true,
-      "streamState": "OPEN",
-      "subscribed": [
-        "VLO"
-      ],
-      "ticks": 10,
-      "firstTickMs": 249,
-      "chartUpdatesAfterLoad": 9,
-      "surface": {
-        "intradayChart": true,
-        "aktiverZeitraum": "1T",
-        "eintagVerfuegbar": true,
-        "eintagGrund": null,
-        "sourceState": "REALTIME",
-        "sourceReason": "freshTick",
-        "quellenText": "Tagesverlauf heute: seit Vortagesschluss 363,77 $ · 5-Minuten-Kurse, fortgeschrieben mit dem laufenden Kurs"
-      },
-      "labels": [
-        "Markt geöffnet · Live"
-      ],
-      "latencyMs": {
-        "samples": 10,
-        "providerToCloudflare": 6994,
-        "cloudflareToClient": 1052,
-        "endToEnd": 8045,
-        "max": 8799
-      },
-      "consoleErrors": [],
-      "verdict": "TICKS"
     }
   ],
   "reconnect": {
@@ -180,15 +141,15 @@
         "opens": 2,
         "closes": 1,
         "errors": 0,
-        "messages": 15,
-        "ticks": 11,
+        "messages": 14,
+        "ticks": 10,
         "denied": 0,
         "retries": 1,
         "subscribes": 1,
         "unsubscribes": 0,
-        "notifications": 16,
-        "lastMessageAt": "2026-11-18T14:52:09.149Z",
-        "lastTickAt": "2026-11-18T14:52:09.149Z",
+        "notifications": 15,
+        "lastMessageAt": "2026-12-04T14:47:18.599Z",
+        "lastTickAt": "2026-12-04T14:47:18.599Z",
         "state": "OPEN",
         "reason": null,
         "symbols": 1,
@@ -203,13 +164,13 @@
       "live": true
     },
     "nachher": {
-      "label": "Heute · Stand 09:35 · nicht aktuell",
+      "label": "Letzter Handelstag · 2026-12-03 · heutige Kurse fehlen",
       "connected": false,
       "state": "RECONNECTING",
       "chartDa": true,
       "chartHatLinie": true,
-      "fussnote": "5-Minuten-Kurse · Uhrzeiten New York · Startlinie: Vortagesschluss · der Verlauf ist vom laufenden Handelstag, aber stehen geblieben (Stand 09:35); neuere Kurse folgen mit dem nächsten Datenlauf",
-      "kopf": "354,57 $"
+      "fussnote": "5-Minuten-Kurse · Uhrzeiten New York · Startlinie: Vortagesschluss · dieser Stand ist nicht der letzte Handelstag; neuere Kurse folgen mit dem nächsten Datenlauf",
+      "kopf": "346,83 $"
     }
   },
   "checks": [
@@ -218,8 +179,8 @@
       "question": "jede Aktienseite verbindet sich mit dem Strom",
       "ok": true,
       "detail": {
-        "verbunden": 4,
-        "von": 4
+        "verbunden": 3,
+        "von": 3
       }
     },
     {
@@ -227,8 +188,8 @@
       "question": "AAPL und NVDA liefern Kurse ohne Neuladen",
       "ok": true,
       "detail": [
-        "NVDA:42",
-        "AAPL:37"
+        "AAPL:37",
+        "NVDA:40"
       ]
     },
     {
@@ -243,9 +204,8 @@
       "ok": true,
       "detail": {
         "charts": [
-          "NVDA",
           "AAPL",
-          "VLO"
+          "NVDA"
         ],
         "ohneTagesverlauf": []
       }
@@ -255,10 +215,9 @@
       "question": "Kopf und Chart zeigen denselben Kurs",
       "ok": true,
       "detail": [
-        "NVDA: {\"kopf\":138.48,\"chart\":154.62,\"kopfText\":\"138,48 €−0,54 % heute\",\"deviation\":null}",
-        "AAPL: {\"kopf\":317.09,\"chart\":354.03,\"kopfText\":\"317,09 €+0,60 % heute\",\"deviation\":null}",
-        "AFG: {\"kopf\":142.41,\"chart\":158.94,\"kopfText\":\"142,41 €−0,28 % zum Vortag\",\"deviation\":null}",
-        "VLO: {\"kopf\":310.37,\"chart\":346.53,\"kopfText\":\"310,37 €−4,74 % heute\",\"deviation\":null}"
+        "AAPL: {\"kopf\":313.65,\"chart\":350.19,\"kopfText\":\"313,65 €+0,96 % heute\",\"deviation\":null}",
+        "NVDA: {\"kopf\":124.63,\"chart\":139.15,\"kopfText\":\"124,63 €−7,58 % heute\",\"deviation\":null}",
+        "AFG: {\"kopf\":137.9,\"chart\":154.04,\"kopfText\":\"137,90 €−2,38 % zum Vortag\",\"deviation\":null}"
       ]
     },
     {
@@ -268,50 +227,25 @@
       "detail": [
         {
           "symbol": "NVDA",
-          "gleicheProben": 20,
+          "gleicheProben": 0,
           "proben": 20,
           "letzteProbe": {
-            "discover": "155,46",
-            "quant": "155,46",
-            "technical": "155,46"
+            "discover": "150,57",
+            "quant": "139,10",
+            "technical": "139,10"
           },
           "eintag": {
             "discover": {
               "frei": true,
-              "punkte": 2
+              "punkte": 3
             },
             "quant": {
               "frei": true,
-              "punkte": 78
+              "punkte": 3
             },
             "technical": {
               "frei": true,
-              "punkte": 78
-            }
-          },
-          "ok": false
-        },
-        {
-          "symbol": "AFG",
-          "gleicheProben": 20,
-          "proben": 20,
-          "letzteProbe": {
-            "discover": "159,00",
-            "quant": "159,00",
-            "technical": "159,00"
-          },
-          "eintag": {
-            "discover": {
-              "frei": true,
-              "punkte": 0
-            },
-            "quant": {
-              "frei": true,
-              "punkte": 78
-            },
-            "technical": {
-              "frei": true,
-              "punkte": 78
+              "punkte": 3
             }
           },
           "ok": false
@@ -326,13 +260,12 @@
     },
     {
       "id": "liveEtikett",
-      "question": "ein Titel mit frischen Kursen zeigt 'Markt geoeffnet · Live'",
+      "question": "ein Titel mit bestaetigtem Trade zeigt 'Markt geoeffnet · Live' (ohne Trade: 'heutige Kurse fehlen')",
       "ok": true,
       "detail": [
+        "AAPL: [\"Markt geöffnet · Live\"]",
         "NVDA: [\"Markt geöffnet · Live\"]",
-        "AAPL: [\"Heute · Stand 09:35\",\"Markt geöffnet · Live\"]",
-        "AFG: [\"Letzter Handelstag · 2026-11-17 · heutige Kurse fehlen\"]",
-        "VLO: [\"Markt geöffnet · Live\"]"
+        "AFG: [\"Letzter Handelstag · 2026-12-03 · heutige Kurse fehlen\"]"
       ]
     },
     {
@@ -375,15 +308,15 @@
           "opens": 2,
           "closes": 1,
           "errors": 0,
-          "messages": 15,
-          "ticks": 11,
+          "messages": 14,
+          "ticks": 10,
           "denied": 0,
           "retries": 1,
           "subscribes": 1,
           "unsubscribes": 0,
-          "notifications": 16,
-          "lastMessageAt": "2026-11-18T14:52:09.149Z",
-          "lastTickAt": "2026-11-18T14:52:09.149Z",
+          "notifications": 15,
+          "lastMessageAt": "2026-12-04T14:47:18.599Z",
+          "lastTickAt": "2026-12-04T14:47:18.599Z",
           "state": "OPEN",
           "reason": null,
           "symbols": 1,
@@ -396,13 +329,13 @@
       "question": "nach 90 s ohne frischen Kurs sagt die Seite nicht mehr 'Live'",
       "ok": true,
       "detail": {
-        "label": "Heute · Stand 09:35 · nicht aktuell",
+        "label": "Letzter Handelstag · 2026-12-03 · heutige Kurse fehlen",
         "connected": false,
         "state": "RECONNECTING",
         "chartDa": true,
         "chartHatLinie": true,
-        "fussnote": "5-Minuten-Kurse · Uhrzeiten New York · Startlinie: Vortagesschluss · der Verlauf ist vom laufenden Handelstag, aber stehen geblieben (Stand 09:35); neuere Kurse folgen mit dem nächsten Datenlauf",
-        "kopf": "354,57 $"
+        "fussnote": "5-Minuten-Kurse · Uhrzeiten New York · Startlinie: Vortagesschluss · dieser Stand ist nicht der letzte Handelstag; neuere Kurse folgen mit dem nächsten Datenlauf",
+        "kopf": "346,83 $"
       }
     },
     {
@@ -410,13 +343,13 @@
       "question": "der Snapshot uebernimmt: ehrlicher Stand mit Uhrzeit, Chart bleibt gezeichnet",
       "ok": true,
       "detail": {
-        "label": "Heute · Stand 09:35 · nicht aktuell",
+        "label": "Letzter Handelstag · 2026-12-03 · heutige Kurse fehlen",
         "connected": false,
         "state": "RECONNECTING",
         "chartDa": true,
         "chartHatLinie": true,
-        "fussnote": "5-Minuten-Kurse · Uhrzeiten New York · Startlinie: Vortagesschluss · der Verlauf ist vom laufenden Handelstag, aber stehen geblieben (Stand 09:35); neuere Kurse folgen mit dem nächsten Datenlauf",
-        "kopf": "354,57 $"
+        "fussnote": "5-Minuten-Kurse · Uhrzeiten New York · Startlinie: Vortagesschluss · dieser Stand ist nicht der letzte Handelstag; neuere Kurse folgen mit dem nächsten Datenlauf",
+        "kopf": "346,83 $"
       }
     },
     {
@@ -424,8 +357,8 @@
       "question": "die Fussnote widerspricht dem Etikett nicht (Stand von heute bleibt von heute)",
       "ok": true,
       "detail": {
-        "label": "Heute · Stand 09:35 · nicht aktuell",
-        "fussnote": "5-Minuten-Kurse · Uhrzeiten New York · Startlinie: Vortagesschluss · der Verlauf ist vom laufenden Handelstag, aber stehen geblieben (Stand 09:35); neuere Kurse folgen mit dem nächsten Datenlauf"
+        "label": "Letzter Handelstag · 2026-12-03 · heutige Kurse fehlen",
+        "fussnote": "5-Minuten-Kurse · Uhrzeiten New York · Startlinie: Vortagesschluss · dieser Stand ist nicht der letzte Handelstag; neuere Kurse folgen mit dem nächsten Datenlauf"
       }
     }
   ],
@@ -434,25 +367,25 @@
   "dreiWelten": [
     {
       "symbol": "NVDA",
-      "gleicheProben": 20,
+      "gleicheProben": 0,
       "proben": 20,
       "letzteProbe": {
-        "discover": "155,46",
-        "quant": "155,46",
-        "technical": "155,46"
+        "discover": "150,57",
+        "quant": "139,10",
+        "technical": "139,10"
       },
       "eintag": {
         "discover": {
           "frei": true,
-          "punkte": 2
+          "punkte": 3
         },
         "quant": {
           "frei": true,
-          "punkte": 78
+          "punkte": 3
         },
         "technical": {
           "frei": true,
-          "punkte": 78
+          "punkte": 3
         }
       },
       "ok": false
@@ -462,14 +395,14 @@
       "gleicheProben": 20,
       "proben": 20,
       "letzteProbe": {
-        "discover": "159,00",
-        "quant": "159,00",
-        "technical": "159,00"
+        "discover": "153,97",
+        "quant": "153,97",
+        "technical": "153,97"
       },
       "eintag": {
         "discover": {
           "frei": true,
-          "punkte": 0
+          "punkte": 78
         },
         "quant": {
           "frei": true,
@@ -480,7 +413,7 @@
           "punkte": 78
         }
       },
-      "ok": false
+      "ok": true
     }
   ],
   "realtimeVerified": false

@@ -133,3 +133,37 @@ test("RS-9 · Vor dem Commit einer Eignung: jede Forschungsreihe eines Abgangs l
   assert.ok(a > 0 && c > a, "Pruefung steht vor dem Commit");
   rmSync(r, { recursive: true, force: true });
 });
+
+test("RS-10 · Der Eignungslauf friert die Forschungsreihen seiner Abgaenge selbst ein, dann prueft er (04.12.2026)", async () => {
+  const { notFrozen } = await import("../../scripts/market/check-research-frozen.mjs");
+  const { freezeLeavers } = await import("../../scripts/market/freeze-research-leavers.mjs");
+  const r = mkdtempSync(join(tmpdir(), "vu-rl-"));
+  const put = (p, c) => { mkdirSync(dirname(join(r, p)), { recursive: true }); writeFileSync(join(r, p), c); };
+  put("quant/data/market/discover-series/ref_OLD.json", '{"a":1}');
+  put("quant/data/market/discover-series-long/ref_OLD.json", '{"b":2}');
+  put("quant/data/market/discover-series/ref_GONE.json", "{}");
+  const prev = { securities: [{ securityId: "ref_OLD", ticker: "OLD" }, { securityId: "ref_GONE", ticker: "GONE" }, { securityId: "ref_KEEP", ticker: "KEEP" }] };
+  const next = { securities: [{ securityId: "ref_KEEP", ticker: "KEEP" }] };
+  const ids = new Set(["ref_OLD"]);   // ref_GONE ist keine Forschungsreihe: wird nicht kopiert
+  const reconciliation = { changes: [{ securityId: "ref_OLD", rule: "DORMANT_LISTING:PENNY_PRICE", evidence: { lastClose: 0.09, seriesTo: "2026-12-03" } }] };
+  const tag = "2026-12-04", lauf = "123";
+  const out = freezeLeavers(r, prev, next, { reconciliation, run: lauf, today: tag, ids });
+  assert.deepEqual({ titles: out.titles, copied: out.copied, kept: out.kept }, { titles: 1, copied: 2, kept: 0 });
+  assert.equal(out.list, `docs/data/security-master/eligibility-auto-${tag}-${lauf}.json`);
+  const doc = JSON.parse(readFileSync(join(r, out.list), "utf8"));
+  assert.equal(doc.schema, "vu-research-freeze-1");
+  assert.deepEqual(doc.leave.map((x) => [x.securityId, x.reason]), [[[...ids][0], reconciliation.changes[0].rule]]);
+  assert.equal(readFileSync(join(r, "quant/tests/fixtures/research-series/quant/data/market/discover-series-long/ref_OLD.json"), "utf8"), '{"b":2}', "byte-gleich");
+  assert.equal(existsSync(join(r, "quant/tests/fixtures/research-series/quant/data/market/discover-series/ref_GONE.json")), false);
+  assert.equal(notFrozen(r, prev, next, ids).length, 0, "danach besteht die Pruefung");
+  assert.equal(freezeLeavers(r, prev, next, { run: lauf + "4", today: tag, ids }).list, null, "zweiter Lauf: nichts mehr einzufrieren, keine Liste");
+  // Reihenfolge im Workflow: einfrieren, pruefen, committen; der Commit nimmt Kopien und Liste mit.
+  const wf = readFileSync(join(ROOT, ".github/workflows/security-master-eligibility.yml"), "utf8");
+  const f = wf.indexOf("node scripts/market/freeze-research-leavers.mjs"), a = wf.indexOf("node scripts/market/check-research-frozen.mjs"),
+    c = wf.indexOf("- name: Commit (nur mit commit=true und Gate COMMIT)");
+  assert.ok(f > 0 && a > f && c > a, "Einfrieren vor der Pruefung, beide vor dem Commit");
+  const commit = wf.slice(c, wf.indexOf("- name: Umfangsfolgen"));
+  assert.match(commit, /quant\/tests\/fixtures\/research-series/, "Commit nimmt die Kopien mit");
+  assert.match(commit, /eligibility-auto-\*\.json/, "Commit nimmt die Einfrierliste mit");
+  rmSync(r, { recursive: true, force: true });
+});

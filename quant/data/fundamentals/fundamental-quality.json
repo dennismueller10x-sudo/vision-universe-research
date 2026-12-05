@@ -2,49 +2,49 @@
   "note": "Drei Ebenen, drei Nenner. Sie duerfen NICHT addiert werden - die erste zaehlt aufgeloeste Werte, die zweite rohe XBRL-Fakten, die dritte Titel.",
   "values": {
     "denominator": {
-      "RESOLVED_VALUES": 1901714,
+      "RESOLVED_VALUES": 1902033,
       "ISSUERS_WITH_VALUES": 5350
     },
     "byState": {
-      "VALID": 1731114,
-      "WARNING": 170600
+      "VALID": 1731416,
+      "WARNING": 170617
     },
     "note": "Zustand je aufgeloestem Wert. VALID entspricht der internen Stufe HIGH, WARNING der Stufe MEDIUM."
   },
   "findings": {
     "denominator": {
-      "RAW_XBRL_FACTS_WITH_FINDING": 50424004
+      "RAW_XBRL_FACTS_WITH_FINDING": 50434699
     },
     "byState": {
-      "AMBIGUOUS": 1264059,
-      "RESTATED": 304242,
-      "NON_COMPARABLE": 71108,
-      "MISSING": 48766662,
-      "WARNING": 17933
+      "AMBIGUOUS": 1263159,
+      "RESTATED": 304088,
+      "NON_COMPARABLE": 71111,
+      "MISSING": 48778405,
+      "WARNING": 17936
     },
     "byCode": {
-      "UNKNOWN_CONCEPT": 48766662,
-      "CONCEPT_DISAGREEMENT": 1253420,
-      "RESTATEMENT_CONFLICT": 304242,
-      "UNEXPECTED_DURATION": 54921,
-      "PERIOD_MISMATCH": 14926,
-      "FISCAL_PERIOD_CONFLICT": 12499,
+      "UNKNOWN_CONCEPT": 48778405,
+      "CONCEPT_DISAGREEMENT": 1252394,
+      "RESTATEMENT_CONFLICT": 304088,
+      "UNEXPECTED_DURATION": 54922,
+      "PERIOD_MISMATCH": 14928,
+      "FISCAL_PERIOD_CONFLICT": 12498,
       "FUTURE_DATA_LEAK": 7513,
-      "UNPLACEABLE_PERIOD": 3126,
+      "UNPLACEABLE_PERIOD": 3252,
       "NEGATIVE_WHERE_IMPOSSIBLE": 2577,
       "EXTREME_VALUE": 2215,
       "UNIT_MISMATCH": 1261,
-      "FUTURE_PERIOD_END": 628,
-      "IMPLAUSIBLE_FILING_FY": 14
+      "FUTURE_PERIOD_END": 631,
+      "IMPLAUSIBLE_FILING_FY": 15
     },
     "note": "Befunde je ROHEM Fakt. UNKNOWN_CONCEPT heisst 'von der Registry nicht gemappt' und nicht 'fehlerhaft' - ein Emittent meldet Tausende Konzepte, von denen die wenigsten gebraucht werden."
   },
   "titles": {
     "denominator": {
-      "PRODUCT_TITLES": 5793
+      "PRODUCT_TITLES": 5790
     },
     "byState": {
-      "AVAILABLE": 4867,
+      "AVAILABLE": 4864,
       "PARTIAL": 457,
       "MISSING": 82,
       "NOT_APPLICABLE": 53,
@@ -116,5 +116,5 @@
       "mapping_version": "1.8.0"
     }
   },
-  "generatedAtUtc": "2026-12-03T08:49:30+00:00"
+  "generatedAtUtc": "2026-12-05T06:26:14+00:00"
 }

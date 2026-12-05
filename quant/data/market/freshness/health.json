@@ -1,115 +1,108 @@
 {
   "schemaVersion": "freshness-health-1.0.0",
   "contractVersion": "freshness-contract-1.0.0",
-  "checkedAt": "2026-12-02T23:32:45.380Z",
+  "checkedAt": "2026-12-04T22:35:06.496Z",
   "target": "repository",
   "market": {
     "state": "AFTER_HOURS",
-    "localDate": "2026-12-02",
-    "localTime": "18:32:45",
-    "lastCompletedSession": "2026-12-02",
-    "currentSession": "2026-12-02",
-    "expectedIntradaySession": "2026-12-02"
+    "localDate": "2026-12-04",
+    "localTime": "17:35:06",
+    "lastCompletedSession": "2026-12-04",
+    "currentSession": "2026-12-04",
+    "expectedIntradaySession": "2026-12-04"
   },
   "intraday": {
-    "indexGeneratedAt": "2026-12-02T21:04:47.213Z",
+    "indexGeneratedAt": "2026-12-04T22:34:52.555Z",
     "indexSchema": "intraday-index-1.1.0",
     "displaySession": {
-      "sessionDate": "2026-12-02",
+      "sessionDate": "2026-12-04",
       "kind": "current",
       "isRunning": false,
       "isComplete": true
     },
     "dataSession": {
-      "sessionDate": "2026-12-02",
-      "asOf": "2026-12-02T21:00:00.000Z",
-      "asOfLocal": "16:00",
+      "sessionDate": "2026-12-04",
+      "asOf": "2026-12-04T21:55:00.000Z",
+      "asOfLocal": "16:55",
       "regularComplete": false,
-      "snapshots": 1394,
-      "fetchedAfterClose": false,
-      "afterCloseSnapshots": 463,
-      "finalSlotSnapshots": 454,
-      "universe": false
+      "snapshots": 4795,
+      "fetchedAfterClose": true,
+      "afterCloseSnapshots": 4795,
+      "finalSlotSnapshots": 4367,
+      "universe": true
     },
-    "dataState": "STALE",
-    "dataReason": "closeMissing",
-    "dataLabel": "Heute · Stand 16:00 · nicht aktuell",
-    "entries": 1405,
+    "dataState": "LAST_SESSION",
+    "dataReason": "sessionCompleteNoLateTrades",
+    "dataLabel": "Heute · Schluss · letzter Kurs 16:55",
+    "entries": 1403,
     "byState": {
       "LIVE": 0,
-      "LAST_SESSION": 463,
-      "STALE": 942,
+      "LAST_SESSION": 1385,
+      "STALE": 18,
       "UNAVAILABLE": 0
     },
     "byReason": {
-      "closeMissing": 931,
-      "lastCompletedSession": 454,
-      "sessionCompleteNoLateTrades": 9,
-      "lastSessionMissing": 11
+      "lastCompletedSession": 1363,
+      "sessionCompleteNoLateTrades": 22,
+      "lastSessionMissing": 18
     },
     "staleSample": [
-      "A",
-      "AAMI",
-      "AAPL",
-      "ABBV",
-      "ABLV",
-      "ABNB",
-      "ABTC",
-      "ABX",
-      "ACEL",
-      "ACHC",
-      "ACM",
-      "ACMR",
-      "ACOG",
-      "ACTG",
-      "AD",
-      "ADBE",
-      "ADI",
-      "ADM",
-      "ADP",
-      "ADPT",
-      "ADSK",
-      "ADT",
-      "AEE",
-      "AEG",
-      "AEHR"
+      "AERT",
+      "AIFA",
+      "AIRI",
+      "ASRV",
+      "CDRO",
+      "CKX",
+      "CLIK",
+      "COHN",
+      "CPHC",
+      "CRWS",
+      "GROV",
+      "HOUR",
+      "ONEG",
+      "PDC",
+      "ROLR",
+      "SMXT",
+      "VCIG",
+      "WSBK"
     ],
     "universeSessions": [
-      "2026-12-01"
+      "2026-12-03",
+      "2026-12-04"
     ],
-    "universeCoversLastSession": false,
-    "state": "STALE"
+    "universeCoversLastSession": true,
+    "state": "OK"
   },
   "daily": {
-    "universeAsOf": "2026-12-02",
-    "generatedAt": "2026-12-02T23:32:39.117Z",
+    "universeAsOf": "2026-12-03",
+    "generatedAt": "2026-12-04T07:46:06.411Z",
     "state": "LAST_SESSION",
     "basis": "series",
     "summaryState": "LAST_SESSION",
-    "reason": "lastCompletedSession",
-    "label": "Schluss Heute",
+    "reason": "closePendingWithinGrace",
+    "label": "Schluss Do., 03.12. · Freitag folgt",
     "seriesState": "LAST_SESSION",
     "summaryContradictsSeries": false,
-    "expectedSession": "2026-12-02",
+    "expectedSession": "2026-12-04",
     "sample": {
       "sample": 40,
       "byState": {
         "LIVE": 0,
-        "LAST_SESSION": 40,
-        "STALE": 0,
+        "LAST_SESSION": 39,
+        "STALE": 1,
         "UNAVAILABLE": 0
       },
       "byReason": {
-        "lastCompletedSession": 39,
-        "closePendingWithinGrace": 1
+        "closePendingWithinGrace": 39,
+        "olderThanLastSession": 1
       },
-      "staleSample": [],
-      "seriesIndexCount": 5785
+      "staleSample": [
+        "AES"
+      ],
+      "seriesIndexCount": 5781
     }
   },
-  "overall": "STALE",
-  "findings": [
-    "Intraday STALE: Datenstand 2026-12-02, erwartet 2026-12-02 (closeMissing)"
-  ],
+  "overall": "OK",
+  "findings": [],
   "note": "Health-Check des Freshness-Vertrags (quant/engines/realtime/freshness.js). Keine Kurse - nur Zustaende, Zaehlungen, Gruende."
 }

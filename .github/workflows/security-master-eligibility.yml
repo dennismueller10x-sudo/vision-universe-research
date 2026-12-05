@@ -221,12 +221,17 @@ jobs:
           path: ${{ runner.temp }}/elig
           retention-days: 30
 
-      - name: Forschungsreihen der Abgaenge eingefroren? (vor dem Commit)
+      - name: Forschungsreihen der Abgaenge einfrieren (Erzeuger) und pruefen (vor dem Commit)
         # Steuerung 22.11.2026: die Umfangsfolge entfernt die Reihen jedes Abgangs. Forschungs-Tests lesen Forschungsreihen
         # dann aus quant/tests/fixtures/research-series/ - fehlt die Kopie, waere main nach dem Lauf rot. Abbruch vor dem Commit.
+        # Steuerung 04.12.2026: der Lauf friert die Kopien selbst ein (freeze-research-leavers.mjs -> freeze-research-series-fixture.mjs,
+        # Einfrierliste als Beleg) statt abzubrechen und auf einen Einfrier-PR zu warten; die Pruefung bleibt das Tor danach.
         if: (github.event_name == 'workflow_run' || inputs.commit == true) && steps.gate.outputs.decision == 'COMMIT'
         run: |
           set -euo pipefail
+          node scripts/market/freeze-research-leavers.mjs --prev-universe quant/data/market/scale/universe-ELIGIBLE_US_EQUITY.json \
+            --next-universe "$RUNNER_TEMP/elig/scale/universe-ELIGIBLE_US_EQUITY.json" \
+            --reconciliation "$RUNNER_TEMP/elig/out/eligibility-reconciliation.json" --run "${GITHUB_RUN_ID}"
           node scripts/market/check-research-frozen.mjs --prev-universe quant/data/market/scale/universe-ELIGIBLE_US_EQUITY.json \
             --next-universe "$RUNNER_TEMP/elig/scale/universe-ELIGIBLE_US_EQUITY.json"
 
@@ -250,6 +255,9 @@ jobs:
           git config user.name "vision-universe-bot"
           git config user.email "actions@users.noreply.github.com"
           git add $PUSH_OWNED_PATHS
+          # eingefrorene Forschungsreihen und ihre Einfrierliste (Schritt davor) im selben Commit wie die Eignung: die Umfangsfolge
+          # loescht die Reihen erst danach. Nur neue Dateien; Kopien und Listen sind unveraenderlich (kein Neubau nach einem Rebase).
+          for kopie in $(git ls-files --others --exclude-standard -- quant/tests/fixtures/research-series 'docs/data/security-master/eligibility-auto-*.json'); do git add -- "$kopie"; done
           if git diff --cached --quiet; then echo "unveraendert"; exit 0; fi
           git commit -q -m "Produktuniversum: Eignung neu aus dem Security Master (Gate COMMIT)"
           scripts/ci/push-with-retry.sh "${GITHUB_REF_NAME}"

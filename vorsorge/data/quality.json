@@ -1,50 +1,50 @@
 {
  "schemaVersion": "vu-vorsorge-data-qa-2.0.0",
- "asOf": "2026-12-01",
+ "asOf": "2026-12-03",
  "scope": "TIINGO_ETF_INGEST",
  "ingest": {
   "status": "COMPLETE",
   "report": {
    "schemaVersion": "vu-vorsorge-ingest-report-1.0.0",
    "ingest": "vorsorge-ingest-2.0.0",
-   "activeTickers": 341,
+   "activeTickers": 335,
    "extraEtfs": 282,
    "onlyExtra": true,
-   "universeRows": 7574,
-   "keptFromPreviousRuns": 7270,
-   "processedOk": 304,
+   "universeRows": 7588,
+   "keptFromPreviousRuns": 7293,
+   "processedOk": 295,
    "notFound": 0,
-   "noPrices": 37,
-   "failed": 37,
+   "noPrices": 40,
+   "failed": 40,
    "pending": 0,
    "complete": true,
    "stoppedBecause": null,
    "thisRun": {
-    "requests": 53,
+    "requests": 35,
     "rateLimited": 0,
-    "minutes": 1,
-    "newlyAttempted": 26
+    "minutes": 0,
+    "newlyAttempted": 17
    }
   },
   "catalog": {
    "schemaVersion": "vu-vorsorge-catalog-stats-1.0.0",
    "source": "https://apimedia.tiingo.com/docs/tiingo/daily/supported_tickers.zip",
-   "catalogRows": 109445,
-   "etfRows": 10157,
-   "malformedRows": 179,
-   "activeRows": 7329,
-   "inactiveRows": 2649,
+   "catalogRows": 109485,
+   "etfRows": 10178,
+   "malformedRows": 184,
+   "activeRows": 7346,
+   "inactiveRows": 2648,
    "rowsWithoutPriceDates": 0,
-   "uniqueTickers": 9760,
+   "uniqueTickers": 9776,
    "tickersWithMultipleRows": 214,
-   "activeUniqueTickers": 7329,
+   "activeUniqueTickers": 7346,
    "byExchange": {
     "SHE": 436,
-    "SHG": 440,
-    "NYSE": 2977,
-    "BATS": 1870,
-    "NYSE ARCA": 1643,
-    "NASDAQ": 1662,
+    "SHG": 441,
+    "NYSE": 2976,
+    "BATS": 1878,
+    "NYSE ARCA": 1646,
+    "NASDAQ": 1667,
     "NYSE MKT": 24,
     "PINK": 554,
     "OTCMKTS": 137,
@@ -58,17 +58,17 @@
     "OTCCE": 1
    },
    "byCurrency": {
-    "USD": 9222,
+    "USD": 9238,
     "CNY": 754,
     "AUD": 2
    },
    "activeByExchange": {
     "SHE": 408,
-    "SHG": 440,
-    "NYSE": 2667,
-    "BATS": 1530,
-    "NYSE ARCA": 305,
-    "NASDAQ": 1335,
+    "SHG": 441,
+    "NYSE": 2666,
+    "BATS": 1538,
+    "NYSE ARCA": 309,
+    "NASDAQ": 1340,
     "PINK": 454,
     "OTCMKTS": 115,
     "AMEX": 31,
@@ -79,55 +79,55 @@
     "NMFQS": 1
    },
    "otherAssetTypes": {
-    "Stock": 49406,
+    "Stock": 49425,
     "Mutual Fund": 49882
    },
-   "staleBefore": "2026-11-01",
-   "maxEndDate": "2026-12-01"
+   "staleBefore": "2026-11-03",
+   "maxEndDate": "2026-12-03"
   },
-  "failedCount": 37
+  "failedCount": 40
  },
  "layers": {
-  "raw": 10157,
-  "canonical": 7567,
-  "listings": 7584,
-  "publicAnalysis": 3969,
-  "complex": 2131,
-  "archive": 8,
-  "review": 1476
+  "raw": 10178,
+  "canonical": 7582,
+  "listings": 7599,
+  "publicAnalysis": 3976,
+  "complex": 2139,
+  "archive": 9,
+  "review": 1475
  },
  "counts": {
-  "rowsRead": 15441,
-  "listings": 7584,
-  "canonicalFunds": 7567,
-  "shareClasses": 7567,
-  "uniqueTickers": 7583,
-  "publicAnalysis": 3969,
-  "complex": 2131,
-  "archive": 8,
-  "review": 1476,
-  "consumerVisible": 6100,
-  "withPriceHistory": 7574,
-  "withHistory1Y": 5113,
-  "withHistory3Y": 3455,
-  "withHistory5Y": 2721,
+  "rowsRead": 15562,
+  "listings": 7599,
+  "canonicalFunds": 7582,
+  "shareClasses": 7582,
+  "uniqueTickers": 7598,
+  "publicAnalysis": 3976,
+  "complex": 2139,
+  "archive": 9,
+  "review": 1475,
+  "consumerVisible": 6115,
+  "withPriceHistory": 7589,
+  "withHistory1Y": 5114,
+  "withHistory3Y": 3456,
+  "withHistory5Y": 2722,
   "withHistory10Y": 1610,
-  "withTotalReturn": 7188,
-  "leveragedOrInverse": 842,
-  "inactive": 8
+  "withTotalReturn": 7202,
+  "leveragedOrInverse": 848,
+  "inactive": 9
  },
  "priceCoverage": {
-  "withAnyHistory": 7574,
-  "ratio": 0.9986814345991561,
-  "y1": 5113,
-  "y3": 3455,
-  "y5": 2721,
+  "withAnyHistory": 7589,
+  "ratio": 0.9986840373733386,
+  "y1": 5114,
+  "y3": 3456,
+  "y5": 2722,
   "y10": 1610,
-  "totalReturn": 7188
+  "totalReturn": 7202
  },
  "metadataCoverage": {
   "symbol": 1,
-  "name": 0.999,
+  "name": 0.998,
   "exchange": 1,
   "currency": 1,
   "country": 1,
@@ -135,12 +135,12 @@
   "issuer": 0.566,
   "index": 0.148,
   "category": 1,
-  "region": 0.447,
+  "region": 0.446,
   "sector": 0,
   "theme": 0.206,
   "leverage": 1,
   "inverse": 1,
-  "distributionPolicy": 0.648,
+  "distributionPolicy": 0.647,
   "replicationMethod": 0,
   "ter": 0,
   "fundSize": 0,
@@ -153,24 +153,24 @@
   "priceHistoryAvailable": 1
  },
  "missingMetadata": {
-  "issuer": 3290,
-  "sector": 7584,
-  "theme": 6020,
-  "distributionPolicy": 2671,
-  "replicationMethod": 7584,
-  "ter": 7584,
-  "fundSize": 7584,
-  "inceptionDate": 7584,
-  "holdingsCount": 7584,
-  "isin": 7584,
-  "wkn": 7584,
-  "index": 6464,
-  "benchmark": 6464,
-  "assetClass": 894,
-  "region": 4196,
-  "name": 11
+  "issuer": 3299,
+  "sector": 7599,
+  "theme": 6030,
+  "distributionPolicy": 2686,
+  "replicationMethod": 7599,
+  "ter": 7599,
+  "fundSize": 7599,
+  "inceptionDate": 7599,
+  "holdingsCount": 7599,
+  "isin": 7599,
+  "wkn": 7599,
+  "index": 6478,
+  "benchmark": 6478,
+  "assetClass": 897,
+  "region": 4209,
+  "name": 12
  },
- "missingName": 11,
+ "missingName": 12,
  "missingPrice": 10,
  "noSourceFields": [
   "distributionPolicy",
@@ -1004,14 +1004,6 @@
    "conflict": "NAME_SUGGESTS_OPERATING_COMPANY",
    "names": [
     "Duff & Phelps Utility and Infrastructure Fund Inc"
-   ]
-  },
-  {
-   "symbol": "DPRE",
-   "exchange": "NYSE",
-   "conflict": "NAME_WITHOUT_FUND_EVIDENCE",
-   "names": [
-    "Virtus Duff & Phelps Real Estate Income"
    ]
   },
   {
@@ -2235,14 +2227,6 @@
    ]
   },
   {
-   "symbol": "NPFE",
-   "exchange": "BATS",
-   "conflict": "NAME_WITHOUT_FUND_EVIDENCE",
-   "names": [
-    "NPF Core Equity"
-   ]
-  },
-  {
    "symbol": "NRO",
    "exchange": "AMEX",
    "conflict": "NAME_SUGGESTS_OPERATING_COMPANY",
@@ -2723,14 +2707,6 @@
    ]
   },
   {
-   "symbol": "SSMG",
-   "exchange": "NYSE",
-   "conflict": "NAME_WITHOUT_FUND_EVIDENCE",
-   "names": [
-    "Virtus Silvant SmallMid Growth"
-   ]
-  },
-  {
    "symbol": "SSS",
    "exchange": "NASDAQ",
    "conflict": "NAME_WITHOUT_FUND_EVIDENCE",
@@ -3008,14 +2984,6 @@
    "conflict": "NAME_WITHOUT_FUND_EVIDENCE",
    "names": [
     "VegaShares US Equity Autocallable Income"
-   ]
-  },
-  {
-   "symbol": "VEM",
-   "exchange": "NYSE",
-   "conflict": "NAME_WITHOUT_FUND_EVIDENCE",
-   "names": [
-    "Virtus Emerging Markets Dividend"
    ]
   },
   {
@@ -3482,41 +3450,41 @@
   }
  ],
  "productTypes": {
-  "ETF": 7486,
+  "ETF": 7501,
   "ETN": 20,
   "CEF": 37,
   "ETP": 33,
   "ETC": 8
  },
  "strategies": {
-  "EQUITY": 3079,
-  "THEMATIC": 513,
+  "EQUITY": 3081,
+  "THEMATIC": 515,
   "MULTI_ASSET": 68,
-  "BOND": 1153,
+  "BOND": 1154,
   "COMMODITY": 141,
-  "UNKNOWN": 775,
+  "UNKNOWN": 778,
   "ALTERNATIVE": 154,
-  "LEVERAGED": 636,
-  "LEVERAGED_INVERSE": 159,
+  "LEVERAGED": 641,
+  "LEVERAGED_INVERSE": 160,
   "INVERSE": 47,
   "SINGLE_STOCK": 77,
   "BUFFER": 356,
   "DEFINED_OUTCOME": 74,
   "OPTION_INCOME": 146,
-  "CRYPTO": 133,
+  "CRYPTO": 134,
   "COVERED_CALL": 45,
   "MONEY_MARKET": 28
  },
  "retirementClasses": {
-  "STANDARD": 4600,
-  "KOMPLEX": 1375,
-  "NICHT_EINORDENBAR": 690,
-  "SEHR_KOMPLEX": 919
+  "STANDARD": 4603,
+  "KOMPLEX": 1378,
+  "NICHT_EINORDENBAR": 693,
+  "SEHR_KOMPLEX": 925
  },
- "leveragedInverse": 842,
- "singleStock": 441,
+ "leveragedInverse": 848,
+ "singleStock": 445,
  "currencies": {
-  "USD": 6856,
+  "USD": 6871,
   "CNY": 726,
   "AUD": 2
  },
@@ -3524,9 +3492,9 @@
   "SHE": 408,
   "SHG": 434,
   "NYSE": 2807,
-  "BATS": 1678,
-  "NYSE ARCA": 255,
-  "NASDAQ": 1360,
+  "BATS": 1686,
+  "NYSE ARCA": 258,
+  "NASDAQ": 1364,
   "PINK": 492,
   "OTCMKTS": 71,
   "AMEX": 31,
@@ -3539,26 +3507,26 @@
  },
  "countries": {
   "CN": 842,
-  "US": 6742
+  "US": 6757
  },
  "assetClasses": {
-  "EQUITY": 4708,
+  "EQUITY": 4718,
   "MULTI_ASSET": 293,
-  "BOND": 1203,
+  "BOND": 1204,
   "COMMODITY": 176,
-  "UNKNOWN": 894,
+  "UNKNOWN": 897,
   "REAL_ESTATE": 75,
-  "CRYPTO": 182,
+  "CRYPTO": 183,
   "MONEY_MARKET": 53
  },
  "regions": {
   "CHINA": 894,
   "GERMANY": 6,
-  "USA": 1457,
-  "UNKNOWN": 4196,
+  "USA": 1458,
+  "UNKNOWN": 4209,
   "GLOBAL": 425,
   "JAPAN": 41,
-  "INTERNATIONAL": 220,
+  "INTERNATIONAL": 221,
   "EMERGING_MARKETS": 171,
   "EUROPE": 76,
   "INDIA": 23,
@@ -3566,7 +3534,7 @@
   "VIETNAM": 2
  },
  "issuers": {
-  "UNKNOWN": 3290,
+  "UNKNOWN": 3299,
   "Invesco": 313,
   "UBS": 16,
   "Corgi": 205,
@@ -3575,7 +3543,7 @@
   "Pacer": 74,
   "Goldman Sachs": 49,
   "Leverage Shares": 112,
-  "Tradr": 82,
+  "Tradr": 88,
   "GraniteShares": 88,
   "Direxion": 143,
   "Innovator": 181,
@@ -3622,33 +3590,33 @@
   "T. Rowe Price": 36
  },
  "statuses": {
-  "ACTIVE": 7224,
-  "REVIEW": 352,
-  "INACTIVE": 8
+  "ACTIVE": 7242,
+  "REVIEW": 348,
+  "INACTIVE": 9
  },
- "unknownClassification": 894,
+ "unknownClassification": 897,
  "intelligence": {
-  "publicUniverse": 6100,
+  "publicUniverse": 6115,
   "coverage": {
    "costs": {
-    "count": 3934,
-    "ratio": 0.6449
+    "count": 3933,
+    "ratio": 0.6432
    },
    "aum": {
-    "count": 3960,
-    "ratio": 0.6492
+    "count": 3963,
+    "ratio": 0.6481
    },
    "holdings": {
-    "count": 3960,
-    "ratio": 0.6492
+    "count": 3963,
+    "ratio": 0.6481
    },
    "domicile": {
-    "count": 3960,
-    "ratio": 0.6492
+    "count": 3963,
+    "ratio": 0.6481
    },
    "ucitsStatus": {
-    "count": 3960,
-    "ratio": 0.6492
+    "count": 3963,
+    "ratio": 0.6481
    },
    "isin": {
     "count": 0,
@@ -3758,8 +3726,8 @@
     "id": "TIINGO",
     "type": "MARKET_DATA_PROVIDER",
     "status": "HEALTHY",
-    "lastSuccessfulFetch": "2026-12-01",
-    "items": 7574,
+    "lastSuccessfulFetch": "2026-12-03",
+    "items": 7589,
     "fields": "Kurse, Ausschüttungen, Splits, Namen"
    },
    {

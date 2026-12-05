@@ -1359,7 +1359,13 @@ function buildRow(universe, config) {
       return !cik || jeCik.get(cik) === s;
     });
   }
-  const auswahl = bereinigt.slice(0, isNum(config.limit) ? config.limit : bereinigt.length);
+  /* Eine Karte braucht eine Aussage (verify-discover-data.mjs: "traegt eine Karte ohne Aussage"). Junge Titel mit Kurszahl, aber ohne
+     Zwoelfmonatskurs und ohne Abschluesse (HYNE, 252 Tagesschluesse, 04.12.2026) erfuellen keine Geschichte der Klartext-Engine; sie
+     bleiben aus den Karten der Reihe, bis eine Aussage moeglich ist - ein erfundener Satz waere schlimmer als gar keiner. Die Zahl der
+     Treffer der Reihe ("von N", matched) bleibt unveraendert: der Titel gehoert zur Reihe, er hat nur keine Karte. */
+  const darstellbar = bereinigt.filter((s) => !!Klartext.karte(s, { rowId: config.id }).story);
+  const platz = new Map(bereinigt.map((s, i) => [s, i + 1]));   /* Rang in der ganzen Reihe, auch wenn ein Titel davor keine Karte hat */
+  const auswahl = darstellbar.slice(0, isNum(config.limit) ? config.limit : darstellbar.length);
   /* Die Uebersetzung kennt die ganze Reihe, nicht nur die einzelne Karte -
      sonst steht derselbe wahre Satz zwoelfmal untereinander. */
   const texte = Klartext.reihe(auswahl, config.id);
@@ -1369,7 +1375,7 @@ function buildRow(universe, config) {
     /* Der Verweis auf die Reihe, nicht die Reihe: geladen wird, was
        sichtbar wird. */
     priceSeries: seriesRef(s.priceSeries, config.microRange || "6M", universe.universeId, s.symbol, s.seriesPath),
-    rankingReason: rankingReason(s, config, i + 1, bereinigt.length, scoreKey)
+    rankingReason: rankingReason(s, config, platz.get(s), bereinigt.length, scoreKey)
   }));
   /* Die Karte muss sich selbst erklaeren koennen: der Klartext wird aus
      der KARTE nachgerechnet, nicht aus dem Titel im Speicher. Was die
@@ -1445,10 +1451,11 @@ function buildMemberships(universe) {
   const perSymbol = new Map();
   for (const config of ROWS) {
     const row = buildRow(universe, Object.assign({}, config, { limit: Infinity }));
-    row.cards.forEach((card, index) => {
+    /* Die Zugehoerigkeit zaehlt die ganze Reihe (row.members, Rang = Platz in der Reihe), auch Titel, deren Karte keine Aussage traegt. */
+    row.members.forEach((symbol, index) => {
       if (index >= MEMBERSHIP_RANK_LIMIT) return;
-      if (!perSymbol.has(card.symbol)) perSymbol.set(card.symbol, []);
-      perSymbol.get(card.symbol).push({
+      if (!perSymbol.has(symbol)) perSymbol.set(symbol, []);
+      perSymbol.get(symbol).push({
         rowId: config.id, title: config.title, rank: index + 1, of: row.coverage.matched
       });
     });

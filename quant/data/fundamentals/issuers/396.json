@@ -483,9 +483,9 @@
       "cik": "0001528396",
       "name": "Guidewire Software, Inc.",
       "sic": "7372",
-      "rawFacts": 24432,
-      "mappedFacts": 6639,
-      "unmappedFacts": 18125,
+      "rawFacts": 24658,
+      "mappedFacts": 6722,
+      "unmappedFacts": 18330,
       "calendarYears": 17,
       "industry": null,
       "industryMetrics": {},
@@ -495,28 +495,28 @@
       ],
       "status": "INGESTED",
       "annualPeriods": 18,
-      "quarterlyPeriods": 65,
+      "quarterlyPeriods": 66,
       "firstPeriodEnd": "2009-07-31",
-      "lastPeriodEnd": "2026-07-31",
+      "lastPeriodEnd": "2026-10-31",
       "historyYears": 17.0,
       "metrics": {
         "capital_expenditures": {
-          "annualPeriods": 17,
-          "quarterlyPeriods": 62,
-          "firstAvailablePeriod": "2010-07-31",
-          "lastAvailablePeriod": "2026-07-31",
-          "historyYears": 16.0
-        },
-        "eps_diluted": {
           "annualPeriods": 17,
           "quarterlyPeriods": 63,
           "firstAvailablePeriod": "2010-07-31",
           "lastAvailablePeriod": "2026-07-31",
           "historyYears": 16.0
         },
+        "eps_diluted": {
+          "annualPeriods": 17,
+          "quarterlyPeriods": 64,
+          "firstAvailablePeriod": "2010-07-31",
+          "lastAvailablePeriod": "2026-07-31",
+          "historyYears": 16.0
+        },
         "free_cash_flow": {
           "annualPeriods": 17,
-          "quarterlyPeriods": 62,
+          "quarterlyPeriods": 63,
           "firstAvailablePeriod": "2010-07-31",
           "lastAvailablePeriod": "2026-07-31",
           "historyYears": 16.0,
@@ -536,21 +536,21 @@
         },
         "net_income": {
           "annualPeriods": 17,
-          "quarterlyPeriods": 63,
+          "quarterlyPeriods": 64,
           "firstAvailablePeriod": "2010-07-31",
           "lastAvailablePeriod": "2026-07-31",
           "historyYears": 16.0
         },
         "operating_cash_flow": {
           "annualPeriods": 17,
-          "quarterlyPeriods": 62,
+          "quarterlyPeriods": 63,
           "firstAvailablePeriod": "2010-07-31",
           "lastAvailablePeriod": "2026-07-31",
           "historyYears": 16.0
         },
         "revenue": {
           "annualPeriods": 17,
-          "quarterlyPeriods": 63,
+          "quarterlyPeriods": 64,
           "firstAvailablePeriod": "2010-07-31",
           "lastAvailablePeriod": "2026-07-31",
           "historyYears": 16.0
@@ -564,14 +564,14 @@
         },
         "stockholders_equity": {
           "annualPeriods": 18,
-          "quarterlyPeriods": 62,
+          "quarterlyPeriods": 63,
           "firstAvailablePeriod": "2009-07-31",
           "lastAvailablePeriod": "2026-07-31",
           "historyYears": 17.0
         },
         "total_assets": {
           "annualPeriods": 16,
-          "quarterlyPeriods": 60,
+          "quarterlyPeriods": 61,
           "firstAvailablePeriod": "2011-07-31",
           "lastAvailablePeriod": "2026-07-31",
           "historyYears": 15.0
@@ -594,45 +594,46 @@
         }
       },
       "quality": {
-        "HIGH": 561,
+        "HIGH": 568,
         "MEDIUM": 7
       },
       "pit": {
         "state": "PIT_READY",
-        "datableValues": 568,
-        "resolvedValues": 568
+        "datableValues": 575,
+        "resolvedValues": 575
       },
       "qualitySummary": {
-        "rules_version": "1.0.0",
-        "total": 18460,
+        "rules_version": "1.1.0",
+        "total": 18661,
         "by_severity": {
-          "INFO": 18125,
-          "WARNING": 335
+          "INFO": 18330,
+          "WARNING": 331
         },
         "by_code": {
-          "CONCEPT_DISAGREEMENT": 247,
+          "CONCEPT_DISAGREEMENT": 243,
           "RESTATEMENT_CONFLICT": 88,
-          "UNKNOWN_CONCEPT": 18125
+          "UNKNOWN_CONCEPT": 18330
         }
       },
       "latestFiling": {
-        "accession": "0001528396-26-000046",
-        "filing_date": "2026-09-11",
-        "form": "10-K",
-        "periodic_filings": 62
+        "accession": "0001528396-26-000081",
+        "filing_date": "2026-12-04",
+        "form": "10-Q",
+        "periodic_filings": 63,
+        "acceptance_datetime": "2026-12-03T23:53:24.000Z"
       },
       "versions": {
         "normalization_schema": "1.0.0",
-        "normalization_logic": "1.9.0",
-        "formula": "1.2.0",
+        "normalization_logic": "1.15.0",
+        "formula": "1.3.0",
         "provider_adapter": "sec-edgar-1.0.0",
-        "quality_rules": "1.0.0",
+        "quality_rules": "1.1.0",
         "metric_registry": {
           "schema_version": 1,
-          "mapping_version": "1.5.0"
+          "mapping_version": "1.8.0"
         }
       },
-      "sourceDigest": "6d5b25edb5476bbfce6a5e7f65d9ff8cce435a7efb9ab2a5a9a701ecb73a744b",
+      "sourceDigest": "88f960379f6967192629dfab67d6c98a244cdb5237483c141c4bab81de4cfd9e",
       "issuerId": "iss_cik_0001528396"
     },
     {
