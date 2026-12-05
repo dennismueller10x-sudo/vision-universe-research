@@ -420,9 +420,9 @@
       "cik": "0001327688",
       "name": "OOMA INC",
       "sic": "7374",
-      "rawFacts": 13148,
-      "mappedFacts": 4544,
-      "unmappedFacts": 8932,
+      "rawFacts": 13445,
+      "mappedFacts": 4665,
+      "unmappedFacts": 9180,
       "calendarYears": 13,
       "industry": null,
       "industryMetrics": {},
@@ -432,28 +432,28 @@
       ],
       "status": "INGESTED",
       "annualPeriods": 14,
-      "quarterlyPeriods": 51,
+      "quarterlyPeriods": 52,
       "firstPeriodEnd": "2013-01-31",
-      "lastPeriodEnd": "2026-07-31",
+      "lastPeriodEnd": "2026-10-31",
       "historyYears": 13.0,
       "metrics": {
         "capital_expenditures": {
           "annualPeriods": 13,
-          "quarterlyPeriods": 48,
+          "quarterlyPeriods": 49,
           "firstAvailablePeriod": "2014-01-31",
           "lastAvailablePeriod": "2026-01-31",
           "historyYears": 12.0
         },
         "eps_diluted": {
           "annualPeriods": 6,
-          "quarterlyPeriods": 22,
+          "quarterlyPeriods": 23,
           "firstAvailablePeriod": "2021-01-31",
           "lastAvailablePeriod": "2026-01-31",
           "historyYears": 5.0
         },
         "free_cash_flow": {
           "annualPeriods": 13,
-          "quarterlyPeriods": 48,
+          "quarterlyPeriods": 49,
           "firstAvailablePeriod": "2014-01-31",
           "lastAvailablePeriod": "2026-01-31",
           "historyYears": 12.0,
@@ -466,56 +466,56 @@
         },
         "long_term_debt": {
           "annualPeriods": 4,
-          "quarterlyPeriods": 12,
+          "quarterlyPeriods": 13,
           "firstAvailablePeriod": "2015-01-31",
           "lastAvailablePeriod": "2026-01-31",
           "historyYears": 11.0
         },
         "net_income": {
           "annualPeriods": 13,
-          "quarterlyPeriods": 49,
+          "quarterlyPeriods": 50,
           "firstAvailablePeriod": "2014-01-31",
           "lastAvailablePeriod": "2026-01-31",
           "historyYears": 12.0
         },
         "operating_cash_flow": {
           "annualPeriods": 13,
-          "quarterlyPeriods": 48,
+          "quarterlyPeriods": 49,
           "firstAvailablePeriod": "2014-01-31",
           "lastAvailablePeriod": "2026-01-31",
           "historyYears": 12.0
         },
         "revenue": {
           "annualPeriods": 13,
-          "quarterlyPeriods": 49,
+          "quarterlyPeriods": 50,
           "firstAvailablePeriod": "2014-01-31",
           "lastAvailablePeriod": "2026-01-31",
           "historyYears": 12.0
         },
         "short_term_debt": {
           "annualPeriods": 2,
-          "quarterlyPeriods": 6,
+          "quarterlyPeriods": 7,
           "firstAvailablePeriod": "2015-01-31",
           "lastAvailablePeriod": "2026-01-31",
           "historyYears": 11.0
         },
         "stockholders_equity": {
           "annualPeriods": 14,
-          "quarterlyPeriods": 48,
+          "quarterlyPeriods": 49,
           "firstAvailablePeriod": "2013-01-31",
           "lastAvailablePeriod": "2026-01-31",
           "historyYears": 13.0
         },
         "total_assets": {
           "annualPeriods": 12,
-          "quarterlyPeriods": 46,
+          "quarterlyPeriods": 47,
           "firstAvailablePeriod": "2015-01-31",
           "lastAvailablePeriod": "2026-01-31",
           "historyYears": 11.0
         },
         "total_debt": {
           "annualPeriods": 2,
-          "quarterlyPeriods": 6,
+          "quarterlyPeriods": 7,
           "firstAvailablePeriod": "2015-01-31",
           "lastAvailablePeriod": "2026-01-31",
           "historyYears": 11.0,
@@ -532,46 +532,48 @@
       },
       "quality": {
         "MEDIUM": 1,
-        "HIGH": 417
+        "HIGH": 426
       },
       "pit": {
         "state": "PIT_READY",
-        "datableValues": 418,
-        "resolvedValues": 418
+        "datableValues": 427,
+        "resolvedValues": 427
       },
       "qualitySummary": {
-        "rules_version": "1.0.0",
-        "total": 9039,
+        "rules_version": "1.1.0",
+        "total": 9286,
         "by_severity": {
           "ERROR": 3,
-          "INFO": 8932,
-          "WARNING": 104
+          "INFO": 9180,
+          "WARNING": 103
         },
         "by_code": {
-          "CONCEPT_DISAGREEMENT": 100,
+          "CONCEPT_DISAGREEMENT": 99,
           "FUTURE_DATA_LEAK": 3,
-          "RESTATEMENT_CONFLICT": 4,
-          "UNKNOWN_CONCEPT": 8932
+          "FUTURE_PERIOD_END": 1,
+          "RESTATEMENT_CONFLICT": 3,
+          "UNKNOWN_CONCEPT": 9180
         }
       },
       "latestFiling": {
-        "accession": "0001327688-26-000020",
-        "filing_date": "2026-09-04",
+        "accession": "0001327688-26-000025",
+        "filing_date": "2026-12-04",
         "form": "10-Q",
-        "periodic_filings": 49
+        "periodic_filings": 50,
+        "acceptance_datetime": "2026-12-04T22:01:16.000Z"
       },
       "versions": {
         "normalization_schema": "1.0.0",
-        "normalization_logic": "1.9.0",
-        "formula": "1.2.0",
+        "normalization_logic": "1.15.0",
+        "formula": "1.3.0",
         "provider_adapter": "sec-edgar-1.0.0",
-        "quality_rules": "1.0.0",
+        "quality_rules": "1.1.0",
         "metric_registry": {
           "schema_version": 1,
-          "mapping_version": "1.5.0"
+          "mapping_version": "1.8.0"
         }
       },
-      "sourceDigest": "4200f73f081d3db1aea23abc3d68c95c4b3b150e0306a118adacaafbeb6f67a9",
+      "sourceDigest": "d681233a8c0221b6dcb6a7bb364561ef910aa7f8166e4753b6bb650b43cb504f",
       "issuerId": "iss_cik_0001327688"
     },
     {
