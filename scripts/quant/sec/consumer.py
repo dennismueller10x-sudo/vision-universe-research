@@ -25,6 +25,7 @@ from datetime import date, datetime, timezone
 from .derived import reconstruct
 from .fiscal import REJECTED_IMPLAUSIBLE_FILING_FY, FiscalCalendar
 from .normalize import ISSUE_FUTURE_PERIOD_END, normalize_company
+from .model import MISSING_XBRL_CONCEPT
 from .periods import PeriodResolver
 from .provider import PERIODIC_FORMS, SECProvider, normalize_cik
 from .registry import KIND_INSTANT
@@ -200,6 +201,18 @@ def _ttm(resolver, registry, as_of, policy):
         out["ebitda"] = {"fp": "TTM", "end": op["end"], "v": op["v"] + da["v"], "unit": op["unit"],
                          "through": op.get("through"), "kind": "TTM", "derived": True,
                          "inputs": ["operating_income", "depreciation_and_amortization"]}
+    # EBIT aus dem Ergebnis vor Steuern (05.12.2026, derived.py Formel 1.5.0), nur aus demselben TTM-Fenster.
+    elif "operating_income" not in out and "pretax_income" in out and "depreciation_and_amortization" in out \
+            and out["pretax_income"].get("through") == out["depreciation_and_amortization"].get("through"):
+        pt, da = out["pretax_income"], out["depreciation_and_amortization"]
+        ie = resolver.ttm("interest_expense", as_of, policy=policy)
+        tag = next((f for f in (ie.flags or []) if f.startswith("TTM_THROUGH")), None) if ie.available else None
+        same = tag is not None and tag.replace("TTM_THROUGH_", "") == pt.get("through")
+        if same or (not ie.available and ie.reason == MISSING_XBRL_CONCEPT):
+            out["ebitda"] = {"fp": "TTM", "end": pt["end"], "v": pt["v"] + (abs(ie.value) if same else 0) + da["v"],
+                             "unit": pt["unit"], "through": pt.get("through"), "kind": "TTM", "derived": True,
+                             "inputs": ["pretax_income"] + (["interest_expense"] if same else []) + ["depreciation_and_amortization"],
+                             "flags": ["EBIT_FROM_PRETAX"]}
     # Abgeleitete Zeilen, die ein Emittent nicht selbst meldet (Plausibilitaetspruefung 13.11.2026, b6):
     # AMZN, GOOGL, META, WMT, PG, XOM melden keinen Rohertrag und keine Gesamtschulden als eigene Zeile.
     # Die Quartalsreihe leitet beide schon ab (derived.py); das TTM-Fenster folgt denselben Formeln,

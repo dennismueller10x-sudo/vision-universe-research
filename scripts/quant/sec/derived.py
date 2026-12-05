@@ -38,7 +38,7 @@ FORMULAS = {
     # ohne sie ist EBITDA nicht ableitbar. Mit der Registry-Version 1.1.0
     # ist depreciation_and_amortization gemappt - erst deshalb steht die
     # Formel hier und nicht als Annahme.
-    "ebitda": "operating_income + depreciation_and_amortization",
+    "ebitda": "operating_income + depreciation_and_amortization (ohne operatives Ergebnis: pretax_income + interest_expense + depreciation_and_amortization)",
     "free_cash_flow": "operating_cash_flow - capital_expenditures",
     "total_debt": "long_term_debt + short_term_debt",
     # Befund c (16.11.2026): kurzfristige Wertpapiere zaehlen wie Bargeld, wenn der Emittent sie fuer DENSELBEN Stichtag
@@ -238,8 +238,27 @@ def reconstruct(resolver, fiscal_year, fiscal_period, as_of,
     # nicht ableitbar. Wo ein Emittent sie nicht meldet, bleibt EBITDA
     # unavailable mit Grund; das operative Ergebnis als EBITDA auszugeben waere
     # eine Behauptung ueber eine Groesse, die nie gemessen wurde.
-    emit("ebitda", ("operating_income", "depreciation_and_amortization"),
-         lambda op, da: op + da)
+    # EBIT aus dem Ergebnis vor Steuern (05.12.2026, Formel 1.5.0): Viele grosse Emittenten weisen keine Zeile
+    # "operatives Ergebnis" aus (Eli Lilly, J&J, Merck, IBM, Chevron, Deere, Schlumberger ...), nur das Ergebnis vor
+    # Steuern. Dann ist EBIT = Ergebnis vor Steuern + Zinsaufwand (hat der Emittent kein Zinsaufwand-Konzept, ist
+    # er 0 - wie bei den Schulden, Owner 05.12.2026) und EBITDA = EBIT + Abschreibungen, markiert EBIT_FROM_PRETAX.
+    # Das operative Ergebnis selbst wird NICHT ersetzt (keine operative Marge aus dem Vorsteuerergebnis).
+    if read("operating_income").available:
+        emit("ebitda", ("operating_income", "depreciation_and_amortization"),
+             lambda op, da: op + da)
+    else:
+        interest = read("interest_expense")
+        if interest.available:
+            fact = emit("ebitda", ("pretax_income", "interest_expense", "depreciation_and_amortization"),
+                        lambda pt, ie, da: pt + abs(ie) + da)
+        elif interest.reason == MISSING_XBRL_CONCEPT:
+            fact = emit("ebitda", ("pretax_income", "depreciation_and_amortization"),
+                        lambda pt, da: pt + da)
+        else:  # Zinsaufwand gemeldet, aber nicht verwendbar (Einheit, Periode): Luecke mit Grund
+            fact = emit("ebitda", ("operating_income", "depreciation_and_amortization"),
+                        lambda op, da: op + da)
+        if fact is not None:
+            fact.flags.append("EBIT_FROM_PRETAX")
 
     emit("free_cash_flow", ("operating_cash_flow", "capital_expenditures"),
          lambda ocf, capex: ocf - capex)
