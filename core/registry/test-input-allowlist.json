@@ -26,6 +26,21 @@
       "harteWerte": 1
     },
     {
+      "file": "products/aktie/tests/factor-moves.test.mjs",
+      "kategorie": "schema-vertrag",
+      "liest": [
+        "quant/data"
+      ],
+      "grund": "05.12.2026: FM-5 prueft den Vertrag zwischen eingefrorener Faktor-Historie und Live-Datei (Stufe aus dem Tagesstand = Stufe der Live-Datei bei gleichem Tag und gleicher Methodik); FM-6 baut nur ins Temp-Verzeichnis. Keine festen Datenwerte aus der Live-Datei, nur Struktur und Gleichheit (der eine feste Wert ist ein erfundenes Datum der Regeltests FM-1 bis FM-4).",
+      "harteWerte": 1
+    },
+    {
+      "file": "products/aktie/tests/short-data.test.mjs",
+      "kategorie": "scan-fehlalarm",
+      "grund": "05.12.2026: SD-7 baut ein Wegwerf-Repository unter tmpdir (discover/data/stock-index darin) und nennt den Pfad nur dort; aus dem echten Repository wird nichts unter */data gelesen, das Netz ist nachgebildet. Die festen Kuerzel und Daten sind die der nachgebildeten Quellen, keine Live-Werte.",
+      "harteWerte": 31
+    },
+    {
       "file": "core/tests/eligibility-gate.test.mjs",
       "kategorie": "schema-vertrag",
       "liest": [
