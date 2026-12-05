@@ -89,7 +89,10 @@ test("SU-3 252 Bars: Fuehrerschafts-Felder (52W-Abstand, Drawdown) sind da, der 
   assert.equal(typeof f(253).returns["12M"], "number");
   /* Der Erzeuger laesst Karten ohne Klartext-Aussage aus der Reihe (#2650) - unabhaengig davon, WARUM die Aussage fehlt. Ohne diese
      Regel wird jeder Titel im Fenster 252 Bars (und jeder andere Titel ohne passende Geschichte) zu einem roten verify-discover-data. */
-  assert.match(BUILD, /const darstellbar = bereinigt\.filter\(\(s\) => !!Klartext\.karte\(s, \{ rowId: config\.id \}\)\.story\);/);
+  assert.match(BUILD, /\.filter\(\(s\) => !!Klartext\.karte\(s, \{ rowId: config\.id \}\)\.story\)/);
+  /* Ob der Filter auch Rang, Trefferzahl und Zugehoerigkeit richtig mitnimmt (Lauf 47486122946, Titel ohne Aussage VOR einer Karte),
+     prueft kein Regex, sondern der Erzeuger selbst: scripts/discover/schwellen-harness.mjs erzwingt in jeder Reihe Titel ohne Aussage
+     auf Platz 1, 2, 4, 8, 30, 31 und laesst Bau und Nachrechnung laufen (ci.yml, Job discover). */
 });
 
 test("SU-4 eine Schwelle fuer 'neu an der Boerse': Qualitaet, Kurzreihe/kompakte Reihe, Kurzhistorie-Seite und Kartenindex sagen alle 30", () => {
