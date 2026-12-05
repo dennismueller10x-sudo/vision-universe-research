@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
-import { negativeValues, marginValues, grossMarginEstimates, ebitdaEstimate, bankOrInsurer } from '../../products/screener/producer/build-universe.mjs';
+import { negativeValues, marginValues, grossMarginEstimates, ebitdaEstimate, bankOrInsurer, lender } from '../../products/screener/producer/build-universe.mjs';
 const require = createRequire(import.meta.url);
 const Query = require('../engine/query.js');
 const Engine = require('../engine/engine.js');
@@ -79,3 +79,10 @@ test('EBITDA ohne Abschreibungen: Quartale hochgerechnet, sonst EBIT; negativ nu
   assert.deepEqual(triples(negativeValues(row, { ...x0, equity: 5e9, ebitda: null, ebitdaEst: { v: -1e8, est: 'EST_EBITDA_EBIT' }, fcfTtm: 1e9, ni: 1e9 })).evEbitda, [null, 'NEG_EBITDA']);
 });
 const round = (v) => Number(v.toPrecision(5));
+
+test('Kreditgeber und Broker: EV/EBITDA nur mit Grund', () => {
+  assert.equal(lender('6199'), true); assert.equal(lender('6211'), true); assert.equal(lender('6282'), false);
+  const row = { ...base, eps: 1, pe: 20, peg: 1, evEbitda: null, netDebtEbitda: null };
+  assert.deepEqual(triples(negativeValues(row, { lender: true, price: 20, mcap: 1e9, ev: 2e9, equity: 5e8, totalDebt: 1.5e9, cash: 5e8, ebitda: null, fcfTtm: null, ni: 5e7, ocf: null, epsCagr3: 0.2, revTtm: 1e9 })),
+    { evEbitda: [null, 'LENDER_NA'], netDebtEbitda: [null, 'LENDER_NA'] });
+});
