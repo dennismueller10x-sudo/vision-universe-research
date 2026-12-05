@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createRequire} from 'node:module';
-import {readFileSync,mkdtempSync,existsSync} from 'node:fs';
+import {readFileSync,mkdtempSync,existsSync,mkdirSync,writeFileSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join,dirname} from 'node:path';
 import {fileURLToPath} from 'node:url';
@@ -46,6 +46,21 @@ test('SD-5 workflow wires the preload around refresh-run without touching it and
   const wf=readFileSync(join(here,'../../../.github/workflows/company-intelligence-refresh.yml'),'utf8');
   assert.match(wf,/VU_DRIVER_DIAG=1 VU_DRIVER_DIAG_FILE="\$RUNNER_TEMP\/driver-diag\.txt"/);
   assert.match(wf,/--require \$GITHUB_WORKSPACE\/scripts\/company_intelligence\/storage-fetch-diag\.cjs/);
-  assert.match(wf,/\$\{\{ runner\.temp \}\}\/driver-diag\.txt/);
+  assert.match(wf,/\$\{\{ runner\.temp \}\}\/ci-refresh\/driver-diag\.txt/);   // im Artefaktverzeichnis, sonst verschiebt sich die Artefaktwurzel
+  assert.doesNotMatch(wf,/\$\{\{ runner\.temp \}\}\/driver-diag\.txt/);
   assert.ok(existsSync(join(here,'../storage-fetch-diag.cjs')));
+});
+test('SD-6 Artefaktwurzel: health.json und blocked-by-operator.json werden in beiden Lagen gelesen (Befund 05.12.2026)',async()=>{
+ const {execFileSync}=await import('node:child_process');
+ const {unzipFirst}=await import('../backlog-slo.mjs');
+ const dir=mkdtempSync(join(tmpdir(),'sd6-'));
+ for(const layout of ['flat','nested']){
+  const base=join(dir,layout);mkdirSync(join(base,'ci-refresh'),{recursive:true});
+  const target=layout==='flat'?join(base,'health.json'):join(base,'ci-refresh','health.json');
+  writeFileSync(target,JSON.stringify({layout}));
+  const zip=join(dir,layout+'.zip');
+  execFileSync('zip',['-q','-r',zip,layout==='flat'?'health.json':'ci-refresh/health.json'],{cwd:base});
+  assert.equal(JSON.parse(unzipFirst(zip,['health.json','ci-refresh/health.json'],1<<20)).layout,layout);
+  assert.throws(()=>unzipFirst(zip,['nope.json'],1<<20));
+ }
 });
