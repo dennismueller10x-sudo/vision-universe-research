@@ -22,7 +22,7 @@ import json
 import logging
 from datetime import date, datetime, timezone
 
-from .derived import reconstruct
+from .derived import FINANCIAL_INDUSTRIES, reconstruct
 from .fiscal import REJECTED_IMPLAUSIBLE_FILING_FY, FiscalCalendar
 from .normalize import ISSUE_FUTURE_PERIOD_END, normalize_company
 from .model import MISSING_XBRL_CONCEPT
@@ -203,6 +203,7 @@ def _ttm(resolver, registry, as_of, policy):
                          "inputs": ["operating_income", "depreciation_and_amortization"]}
     # EBIT aus dem Ergebnis vor Steuern (05.12.2026, derived.py Formel 1.5.0), nur aus demselben TTM-Fenster.
     elif "operating_income" not in out and "pretax_income" in out and "depreciation_and_amortization" in out \
+            and getattr(resolver.factbook, "industry", None) not in FINANCIAL_INDUSTRIES \
             and out["pretax_income"].get("through") == out["depreciation_and_amortization"].get("through"):
         pt, da = out["pretax_income"], out["depreciation_and_amortization"]
         ie = resolver.ttm("interest_expense", as_of, policy=policy)
