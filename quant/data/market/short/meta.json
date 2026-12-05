@@ -1,0 +1,108 @@
+{
+ "schemaVersion": "short-data-1.0.0",
+ "generatedAt": "2026-12-05T12:45:31.606Z",
+ "asOf": "2026-12-04",
+ "shortInterestAsOf": "2026-11-13",
+ "label": "Short-Daten (Angaben Dritter: FINRA, Nasdaq, NYSE). Keine Empfehlung.",
+ "sources": {
+  "shortVolume": {
+   "name": "FINRA Reg SHO Daily Short Sale Volume",
+   "dates": [
+    "2026-12-04",
+    "2026-12-03",
+    "2026-12-02",
+    "2026-12-01",
+    "2026-11-30",
+    "2026-11-27",
+    "2026-11-25",
+    "2026-11-24",
+    "2026-11-23",
+    "2026-11-20",
+    "2026-11-19",
+    "2026-11-18",
+    "2026-11-17",
+    "2026-11-16",
+    "2026-11-13",
+    "2026-11-12",
+    "2026-11-11",
+    "2026-11-10",
+    "2026-11-09",
+    "2026-11-06"
+   ],
+   "note": "Anteil der als Leerverkauf gemeldeten Umsätze an FINRA-Meldestellen; enthält Market-Maker-Geschäfte."
+  },
+  "shortInterest": {
+   "name": "FINRA Consolidated Short Interest",
+   "dates": [
+    "2026-11-13",
+    "2026-10-30",
+    "2026-10-15",
+    "2026-09-30",
+    "2026-09-15",
+    "2026-08-31"
+   ],
+   "note": "Offene Short-Position zum Stichtag, zweimal im Monat, mit Days to Cover."
+  },
+  "threshold": {
+   "name": "Reg SHO Threshold Lists (Nasdaq, NYSE, NYSE American, NYSE Arca)",
+   "dates": [
+    "2026-12-04",
+    "2026-12-03",
+    "2026-12-02",
+    "2026-12-01",
+    "2026-11-30",
+    "2026-11-27",
+    "2026-11-25",
+    "2026-11-24",
+    "2026-11-23",
+    "2026-11-20"
+   ],
+   "lists": {
+    "nasdaq": 92,
+    "nyse": 0,
+    "american": 2,
+    "arca": 27
+   }
+  },
+  "shares": {
+   "name": "Aktienbasis der Discover-Aktiendatei (SEC, split-bestätigt)",
+   "path": "discover/data/stocks/US_REAL/<T>.json#fundamentals.valuation.marketCap"
+  }
+ },
+ "levels": [
+  {
+   "min": 0.2,
+   "id": "VERY_HIGH",
+   "label": "Sehr hoch"
+  },
+  {
+   "min": 0.1,
+   "id": "HIGH",
+   "label": "Hoch"
+  },
+  {
+   "min": 0.05,
+   "id": "ELEVATED",
+   "label": "Erhöht"
+  },
+  {
+   "min": 0,
+   "id": "LOW",
+   "label": "Gering"
+  }
+ ],
+ "shardBy": "core/identity.js#shardKey",
+ "counts": {
+  "universe": 5323,
+  "withVolume": 5227,
+  "withShortInterest": 5310,
+  "withQuote": 3773,
+  "onThresholdList": 34,
+  "quoteWithheld": {
+   "NO_SHARE_COUNT": 1289,
+   "SPLIT_AFTER_SHARE_COUNT": 235,
+   "IMPLAUSIBLE_ABOVE_SHARES": 13
+  },
+  "shards": 631
+ }
+}
