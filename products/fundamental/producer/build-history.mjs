@@ -279,7 +279,7 @@ async function peerIndex(root, sic) {
 }
 
 /* SIC-Code je Kuerzel aus derselben Quelle wie das Screener-Universum (quant/data/product/sic-peer-taxonomy-v1.json). */
-async function sicByTicker(root) {
+export async function sicByTicker(root) {
   const out = new Map(), path = join(root, 'quant/data/product/sic-peer-taxonomy-v1.json');
   if (!existsSync(path)) return out;
   const tax = JSON.parse(await readFile(path, 'utf8')), c = tax.rowColumns || [];

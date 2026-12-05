@@ -22,9 +22,10 @@ import json
 import logging
 from datetime import date, datetime, timezone
 
-from .derived import reconstruct
+from .derived import interest_is_operating, reconstruct
 from .fiscal import REJECTED_IMPLAUSIBLE_FILING_FY, FiscalCalendar
 from .normalize import ISSUE_FUTURE_PERIOD_END, normalize_company
+from .model import MISSING_XBRL_CONCEPT
 from .periods import PeriodResolver
 from .provider import PERIODIC_FORMS, SECProvider, normalize_cik
 from .registry import KIND_INSTANT
@@ -200,6 +201,19 @@ def _ttm(resolver, registry, as_of, policy):
         out["ebitda"] = {"fp": "TTM", "end": op["end"], "v": op["v"] + da["v"], "unit": op["unit"],
                          "through": op.get("through"), "kind": "TTM", "derived": True,
                          "inputs": ["operating_income", "depreciation_and_amortization"]}
+    # EBIT aus dem Ergebnis vor Steuern (05.12.2026, derived.py Formel 1.5.0), nur aus demselben TTM-Fenster.
+    elif "operating_income" not in out and "pretax_income" in out and "depreciation_and_amortization" in out \
+            and not interest_is_operating(resolver.factbook) \
+            and out["pretax_income"].get("through") == out["depreciation_and_amortization"].get("through"):
+        pt, da = out["pretax_income"], out["depreciation_and_amortization"]
+        ie = resolver.ttm("interest_expense", as_of, policy=policy)
+        tag = next((f for f in (ie.flags or []) if f.startswith("TTM_THROUGH")), None) if ie.available else None
+        same = tag is not None and tag.replace("TTM_THROUGH_", "") == pt.get("through")
+        if same or (not ie.available and ie.reason == MISSING_XBRL_CONCEPT):
+            out["ebitda"] = {"fp": "TTM", "end": pt["end"], "v": pt["v"] + (abs(ie.value) if same else 0) + da["v"],
+                             "unit": pt["unit"], "through": pt.get("through"), "kind": "TTM", "derived": True,
+                             "inputs": ["pretax_income"] + (["interest_expense"] if same else []) + ["depreciation_and_amortization"],
+                             "flags": ["EBIT_FROM_PRETAX"]}
     # Abgeleitete Zeilen, die ein Emittent nicht selbst meldet (Plausibilitaetspruefung 13.11.2026, b6):
     # AMZN, GOOGL, META, WMT, PG, XOM melden keinen Rohertrag und keine Gesamtschulden als eigene Zeile.
     # Die Quartalsreihe leitet beide schon ab (derived.py); das TTM-Fenster folgt denselben Formeln,
@@ -281,7 +295,7 @@ def quality_block(calendar, result):
 def build_consumer_bundle(cik, company_facts, registry, as_of=None, tickers=(), security_ids=(),
                           name=None, fiscal_year_end_hint=None, annual_years=DEFAULT_ANNUAL_YEARS,
                           quarters=DEFAULT_QUARTERS, policy=POLICY_AS_OF_LATEST, provider=None,
-                          industry=None, with_history=False):
+                          industry=None, with_history=False, sic=None):
     """The compact consumer bundle for one company from a companyfacts payload.
 
     with_history=True returns (bundle, history): history holds the fiscal years
@@ -296,7 +310,7 @@ def build_consumer_bundle(cik, company_facts, registry, as_of=None, tickers=(), 
         return (None, None) if with_history else None
     calendar = FiscalCalendar.from_raw_facts(cik, raw_facts, fiscal_year_end_hint=fiscal_year_end_hint)
     result = normalize_company(cik, raw_facts, registry, profile=None, filing_metadata=None,
-                               calendar=calendar, industry=industry)
+                               calendar=calendar, industry=industry, sic=sic)
     factbook = result.factbook
     resolver = PeriodResolver(factbook, registry)
 
@@ -631,6 +645,24 @@ def load_issuer_industries(issuers_dir):
             if row.get("cik") and row.get("industry"):
                 industries[normalize_cik(row["cik"])] = row["industry"]
     return industries
+
+
+def load_issuer_sics(issuers_dir):
+    """SIC-Code je CIK aus denselben Emittenten-Shards (fuer interest_is_operating)."""
+    from pathlib import Path
+    sics = {}
+    directory = Path(issuers_dir)
+    if not directory.is_dir():
+        return sics
+    for path in sorted(directory.glob("*.json")):
+        try:
+            payload = json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            continue
+        for row in payload.get("issuers") or []:
+            if row.get("cik") and row.get("sic"):
+                sics[normalize_cik(row["cik"])] = str(row["sic"])
+    return sics
 
 
 def summarize_bundle(bundle):
