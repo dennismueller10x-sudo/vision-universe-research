@@ -178,16 +178,24 @@ export function listRefreshArtifacts(repo,ghApi=gh){
  const runs=JSON.parse(Buffer.from(ghApi(`repos/${repo}/actions/workflows/${REFRESH_WORKFLOW}/runs?branch=main&per_page=20`)).toString('utf8')).workflow_runs||[];
  return runs.flatMap(r=>{try{return JSON.parse(Buffer.from(ghApi(`repos/${repo}/actions/runs/${r.id}/artifacts?per_page=30`)).toString('utf8')).artifacts||[];}catch{return [];}});
 }
+/* Die Artefaktwurzel hing am 05.12.2026 kurzzeitig an ci-refresh/ (ein Pfad ausserhalb des Verzeichnisses verschob die gemeinsame Wurzel, #2630): beide Lagen lesen. */
+export function unzipFirst(file,names,maxBuffer){
+ let last=null;
+ for(const name of names){
+  try{const out=execFileSync('unzip',['-p',file,name],{encoding:'utf8',maxBuffer,stdio:['ignore','pipe','ignore']});if(out&&out.trim())return out;}catch(error){last=error;}
+ }
+ throw last||Error('ARTIFACT_FILE_NOT_FOUND');
+}
 function readFromGitHub(repo){
  return {
   list:()=>listRefreshArtifacts(repo),
   read:a=>{const zip=gh(`repos/${repo}/actions/artifacts/${a.id}/zip`);
    const dir=mkdtempSync(join(tmpdir(),'ci-backlog-'));
-   try{const f=join(dir,'a.zip');writeFileSync(f,zip);return JSON.parse(execFileSync('unzip',['-p',f,'health.json'],{encoding:'utf8',maxBuffer:64*1024*1024}));}
+   try{const f=join(dir,'a.zip');writeFileSync(f,zip);return JSON.parse(unzipFirst(f,['health.json','ci-refresh/health.json'],64*1024*1024));}
    finally{rmSync(dir,{recursive:true,force:true});}},
   readBlocked:a=>{const zip=gh(`repos/${repo}/actions/artifacts/${a.id}/zip`);
    const dir=mkdtempSync(join(tmpdir(),'ci-blocked-'));
-   try{const f=join(dir,'a.zip');writeFileSync(f,zip);return JSON.parse(execFileSync('unzip',['-p',f,BLOCKED_FILE],{encoding:'utf8',maxBuffer:1024*1024,stdio:['ignore','pipe','ignore']}));}
+   try{const f=join(dir,'a.zip');writeFileSync(f,zip);return JSON.parse(unzipFirst(f,[BLOCKED_FILE,'ci-refresh/'+BLOCKED_FILE],1024*1024));}
    finally{rmSync(dir,{recursive:true,force:true});}}
  };
 }
