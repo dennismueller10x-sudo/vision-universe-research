@@ -1,10 +1,10 @@
 {
  "schemaVersion": "journey-coverage-1.1.0",
- "generatedAt": "2026-12-04T08:36:29.000Z",
+ "generatedAt": "2026-12-05T10:37:54.000Z",
  "universe": 5790,
  "sample": 500,
  "sampling": "jeder 11. Titel der alphabetisch sortierten Liste - deterministisch, damit zwei Laeufe vergleichbar sind",
- "evidenceAsOf": "2026-12-03",
+ "evidenceAsOf": "2026-12-04",
  "evidenceMethodologyVersion": "vu-factor-evidence-2.0.0",
  "stations": [
   {
@@ -44,25 +44,25 @@
   {
    "id": "change",
    "label": "Was hat sich veraendert",
-   "answered": 494,
+   "answered": 495,
    "findings": 0,
    "findingReasons": {},
-   "withheld": 6,
-   "share": 0.988,
+   "withheld": 5,
+   "share": 0.99,
    "reasons": {
-    "NO_COMPARABLE_OBSERVATION": 6
+    "NO_COMPARABLE_OBSERVATION": 5
    }
   },
   {
    "id": "setup",
    "label": "Baut sich eine Situation auf",
-   "answered": 466,
+   "answered": 467,
    "findings": 0,
    "findingReasons": {},
-   "withheld": 34,
-   "share": 0.932,
+   "withheld": 33,
+   "share": 0.934,
    "reasons": {
-    "INSUFFICIENT_HISTORY": 32,
+    "INSUFFICIENT_HISTORY": 31,
     "TECHNICAL_WINDOW_OUTSIDE_CALENDAR": 1,
     "SOURCE_MISSING": 1
    }
@@ -70,13 +70,13 @@
   {
    "id": "setupChange",
    "label": "Was diesen Zustand aendern wuerde",
-   "answered": 466,
+   "answered": 467,
    "findings": 0,
    "findingReasons": {},
-   "withheld": 34,
-   "share": 0.932,
+   "withheld": 33,
+   "share": 0.934,
    "reasons": {
-    "INSUFFICIENT_HISTORY": 32,
+    "INSUFFICIENT_HISTORY": 31,
     "TECHNICAL_WINDOW_OUTSIDE_CALENDAR": 1,
     "SOURCE_MISSING": 1
    }
@@ -99,9 +99,9 @@
    "id": "strategy",
    "label": "Welcher Anlagestil passt",
    "answered": 413,
-   "findings": 132,
+   "findings": 131,
    "findingReasons": {
-    "NO_PROFILE_FITS_WELL": 132
+    "NO_PROFILE_FITS_WELL": 131
    },
    "withheld": 87,
    "share": 0.826,
@@ -114,9 +114,9 @@
    "id": "assignmentChange",
    "label": "Hat sich die Zuordnung geaendert",
    "answered": 500,
-   "findings": 492,
+   "findings": 496,
    "findingReasons": {
-    "NO_ASSIGNMENT_CHANGE": 492
+    "NO_ASSIGNMENT_CHANGE": 496
    },
    "withheld": 0,
    "share": 1,
@@ -125,13 +125,13 @@
   {
    "id": "technical",
    "label": "Kursstruktur",
-   "answered": 466,
+   "answered": 467,
    "findings": 0,
    "findingReasons": {},
-   "withheld": 34,
-   "share": 0.932,
+   "withheld": 33,
+   "share": 0.934,
    "reasons": {
-    "INSUFFICIENT_HISTORY": 32,
+    "INSUFFICIENT_HISTORY": 31,
     "TECHNICAL_WINDOW_OUTSIDE_CALENDAR": 1,
     "SOURCE_MISSING": 1
    }
@@ -149,11 +149,10 @@
  ],
  "answeredStationsPerTitle": {
   "3": 2,
-  "5": 1,
   "6": 22,
   "7": 11,
   "8": 1,
-  "9": 7,
+  "9": 8,
   "10": 66,
   "11": 390
  },
@@ -161,20 +160,19 @@
   "full": 456,
   "reduced": 42,
   "minimal": 2,
-  "noticeBoxesBefore": 352,
+  "noticeBoxesBefore": 349,
   "noticeBoxesAfter": 209,
   "worstPageNoticeBoxes": 4,
   "dataPoorPages": 44,
-  "dataPoorNoticeBoxesBefore": 234,
+  "dataPoorNoticeBoxesBefore": 231,
   "dataPoorNoticeBoxesAfter": 91,
   "substantiveStationsPerTitle": {
    "1": 2,
-   "3": 1,
-   "4": 6,
+   "4": 7,
    "5": 14,
-   "6": 3,
+   "6": 2,
    "7": 11,
-   "8": 7,
+   "8": 8,
    "9": 52,
    "10": 14,
    "11": 390

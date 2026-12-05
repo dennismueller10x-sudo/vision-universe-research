@@ -3,8 +3,8 @@
  "engineVersion": "vu-setup-1.0.0",
  "mappingVersion": "setup-mapping-1.0.0",
  "methodologyVersion": "setup-state-v1.0.0",
- "generatedAt": "2026-12-04T08:08:50.000Z",
- "asOf": "2026-12-03",
+ "generatedAt": "2026-12-05T10:18:20.000Z",
+ "asOf": "2026-12-04",
  "approval": {
   "state": "APPROVED",
   "approvedBy": "info@visionuniverse.de",
@@ -323,25 +323,25 @@
    "predicateHash": null
   }
  ],
- "universe": 5336,
- "observed": 5336,
+ "universe": 5337,
+ "observed": 5337,
  "unavailable": 0,
  "stateCounts": {
-  "NO_SETUP": 4339,
-  "WATCH": 458,
-  "SETUP_FORMING": 525,
-  "CONFIRMED": 14,
+  "NO_SETUP": 4312,
+  "WATCH": 442,
+  "SETUP_FORMING": 562,
+  "CONFIRMED": 21,
   "ACTIVE": 0,
   "RISK_RISING": 0,
   "INVALIDATED": 0,
   "EXIT": 0
  },
  "ruleCounts": {
-  "setup.forming.complete-setup-awaiting-trigger": 525,
-  "setup.none.fallback": 4339,
-  "setup.watch.bullish-trend": 318,
-  "setup.watch.confirmed-structure-near-high": 140,
-  "setup.confirmed.structure-trend-volume": 14
+  "setup.watch.bullish-trend": 312,
+  "setup.none.fallback": 4312,
+  "setup.forming.complete-setup-awaiting-trigger": 562,
+  "setup.watch.confirmed-structure-near-high": 130,
+  "setup.confirmed.structure-trend-volume": 21
  },
  "pathTier": {
   "states": [
@@ -406,14 +406,15 @@
    "2026-11-30",
    "2026-12-01",
    "2026-12-02",
-   "2026-12-03"
+   "2026-12-03",
+   "2026-12-04"
   ],
   "minimumRequired": 2
  },
  "inputs": {
   "technical": {
    "artifact": "technical-product-artifact-1.0.0",
-   "instruments": 5336
+   "instruments": 5337
   }
  },
  "shards": [
@@ -1046,24 +1047,14 @@
   "ZY",
   "Z_"
  ],
- "observationDrift": {
-  "asOf": "2026-12-03",
-  "publishedHash": "3128d4a2d1b6adbde25835929a0d0091",
-  "recomputedHash": "072ef01a361fa01c59b6e370e64cd8a8",
-  "rowsPublished": 5301,
-  "rowsToday": 5298,
-  "rowsAdded": 0,
-  "rowsChanged": 3,
-  "addedOnly": false,
-  "columnsDiffer": false,
-  "note": "Die veroeffentlichte Beobachtung bleibt unveraendert. Sie wurde an diesem Stichtag veroeffentlicht und wird nicht durch eine heutige Neuberechnung ersetzt - auch nicht durch eine, die nur Zeilen hinzufuegen wuerde."
- },
+ "observationDrift": null,
  "staleBundles": {
-  "count": 38,
-  "cutoff": "2026-12-03",
+  "count": 40,
+  "cutoff": "2026-12-04",
   "rule": "Bundles mit dataCutoff vor dem Stichtag gehen nicht in die Beobachtung dieses Stichtags ein.",
   "byDataCutoff": {
    "2026-12-02": 5,
+   "2026-12-03": 3,
    "2026-11-13": 2,
    "2026-11-20": 4,
    "2026-11-27": 4,
@@ -1080,7 +1071,6 @@
    "2026-11-24": 1,
    "2026-09-10": 1,
    "2026-10-29": 2,
-   "2026-11-06": 1,
    "2026-10-16": 1,
    "2026-11-16": 1
   },
@@ -1088,6 +1078,10 @@
    {
     "ticker": "AES",
     "dataCutoff": "2026-12-02"
+   },
+   {
+    "ticker": "ALCYF",
+    "dataCutoff": "2026-12-03"
    },
    {
     "ticker": "BKH",
@@ -1128,6 +1122,10 @@
    {
     "ticker": "EBMT",
     "dataCutoff": "2026-12-02"
+   },
+   {
+    "ticker": "GPMT-P-A",
+    "dataCutoff": "2026-12-03"
    },
    {
     "ticker": "GWH",
@@ -1211,7 +1209,7 @@
    },
    {
     "ticker": "TCBIO",
-    "dataCutoff": "2026-11-06"
+    "dataCutoff": "2026-12-03"
    },
    {
     "ticker": "UTZ",
