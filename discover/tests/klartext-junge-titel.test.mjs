@@ -21,9 +21,14 @@ test("KJ-1 junger Titel ohne Zwoelfmonatskurs und ohne Abschluesse: die Engine l
   assert.equal(k.storyId, null);
 });
 
-test("KJ-2 der Erzeuger laesst Titel ohne Aussage aus der Reihe, damit verify-discover-data keine Karte ohne Aussage findet", () => {
+test("KJ-2 der Erzeuger laesst Titel ohne Aussage aus den Karten der Reihe (Trefferzahl unveraendert), damit verify-discover-data keine Karte ohne Aussage findet", () => {
   const src = readFileSync(new URL("../../scripts/discover/build-discover-data.mjs", import.meta.url), "utf8");
-  assert.match(src, /bereinigt = bereinigt\.filter\(\(s\) => !!Klartext\.karte\(s, \{ rowId: config\.id \}\)\.story\);\s*const auswahl = bereinigt\.slice/);
+  assert.match(src, /const darstellbar = bereinigt\.filter\(\(s\) => !!Klartext\.karte\(s, \{ rowId: config\.id \}\)\.story\);[\s\S]*?const auswahl = darstellbar\.slice/);
+  /* matched und members zaehlen weiter die ganze Reihe (der Titel gehoert dazu, er hat nur keine Karte) */
+  assert.match(src, /matched: bereinigt\.length/);
+  /* Ränge und Zugehörigkeiten bleiben die der ganzen Reihe (Memberships ändern sich nicht) */
+  assert.match(src, /row\.members\.forEach\(\(symbol, index\) => \{\s*if \(index >= MEMBERSHIP_RANK_LIMIT\) return;/);
+  assert.match(src, /rankingReason\(s, config, platz\.get\(s\), bereinigt\.length, scoreKey\)/);
 });
 
 test("KJ-3 mit Zwoelfmonatskurs bekommt derselbe Titel wieder eine Aussage (kein Dauerausschluss)", () => {
