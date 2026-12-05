@@ -445,7 +445,7 @@
       "role": "Indizes, Zinsen, Rohstoffe, FX und Market Pulse.",
       "producer": "scripts/market/ingest-multi-asset.mjs, build-market-pulse.mjs",
       "workflow": "multi-asset-data.yml",
-      "schedule": "alle 3 Stunden",
+      "schedule": "alle 3 Stunden und nach jedem gruenen Marktdaten-Refresh (workflow_run, nur main)",
       "freshness": { "kind": "hours", "warnAfter": 8, "staleAfter": 26 },
       "consumers": ["Discover (Maerkte)", "Startseite"]
     },
