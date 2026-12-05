@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Report Studio – Konzept (Hochformat)</title>
+<style>
+@font-face{font-family:Inter;src:url(inter-latin.woff2) format("woff2");font-weight:100 900;font-display:block}
+:root{--lime:#c8f531;--ink:#000;--g1:#f4f5f0;--g2:#e4e5e0;--g3:#8c8c8c;--g4:#5c5c5c}
+@page{size:A4;margin:0}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#d6d7d2}
+body{font-family:Inter,system-ui,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased;font-feature-settings:"tnum" 1}
+.fit{width:210mm;margin:0 auto;transform-origin:top left}
+.page{width:210mm;height:297mm;background:#fff;position:relative;overflow:hidden;margin:0 0 5mm;break-after:page;page-break-after:always;font-size:10.5pt;line-height:1.45}
+.page.dark{background:#0a0a0b;color:#f4f5f1}
+.page.grey{background:var(--g1)}
+.pad{position:absolute;inset:19mm 15mm 17mm}
+.run{position:absolute;left:15mm;right:15mm;top:8mm;display:flex;justify-content:space-between;font-size:7.5pt;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+.run i{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--lime);margin-right:6px}
+.foot{position:absolute;left:15mm;right:15mm;bottom:7mm;display:flex;justify-content:space-between;font-size:7pt;color:var(--g3)}
+.kick{font-size:8.5pt;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
+.kick.l{background:var(--lime);color:#000;display:inline-block;padding:3px 8px;border-radius:3px}
+h1{font-size:64pt;font-weight:900;letter-spacing:-.05em;line-height:.88}
+h2{font-size:34pt;font-weight:900;letter-spacing:-.045em;line-height:.95;margin:4mm 0 5mm}
+h3{font-size:13pt;font-weight:800;letter-spacing:-.02em;line-height:1.15}
+.lead{font-size:13.5pt;line-height:1.38;font-weight:500;max-width:165mm}
+.mu{color:var(--g4)}.dark .mu{color:#a1a7af}
+.sm{font-size:9pt;line-height:1.45}
+.lime{color:var(--lime)}
+.grid{display:grid;gap:5mm}
+.c2{grid-template-columns:1fr 1fr}.c3{grid-template-columns:repeat(3,1fr)}.c4{grid-template-columns:repeat(4,1fr)}
+.card{background:var(--g1);border-radius:12px;padding:5.5mm}
+.grey .card{background:#fff}
+.card.k{background:#000;color:#fff}.card.g{background:var(--lime)}
+.dark .card{background:#151516}
+.card h3{margin-bottom:2mm}
+.card p{font-size:9.6pt;line-height:1.45}
+.num{font-size:34pt;font-weight:900;letter-spacing:-.045em;line-height:.95}
+.no{width:9mm;height:9mm;border-radius:50%;background:#000;color:#fff;display:grid;place-items:center;font-weight:800;font-size:10pt;margin-bottom:3mm}
+.card.g .no{background:#000}.dark .no{background:var(--lime);color:#000}
+.phone{border:2.5px solid #000;border-radius:9mm;overflow:hidden;background:#0a0a0b;line-height:0}
+.dark .phone{border-color:#3a3a3d}
+.phone img{width:100%;display:block}
+.sheet{border:1px solid var(--g2);line-height:0;background:#fff}
+.sheet img{width:100%;display:block}
+.cap{font-size:8.6pt;line-height:1.4;margin-top:3mm}
+.cap b{display:block;font-size:10pt}
+ul.l{list-style:none}
+ul.l li{padding:2.6mm 0 2.6mm 7mm;border-bottom:1px solid var(--g2);position:relative;font-size:10pt}
+.dark ul.l li{border-color:rgba(255,255,255,.12)}
+ul.l li::before{content:"";position:absolute;left:0;top:4.4mm;width:3mm;height:3mm;border-radius:50%;background:var(--lime);border:1.5px solid #000}
+ul.l li b{font-weight:800}
+.flow{display:grid;grid-template-columns:1fr 8mm 1fr 8mm 1fr 8mm 1fr;align-items:stretch}
+.flow .ar{display:grid;place-items:center;font-weight:900;font-size:14pt}
+.flow .card{padding:4.5mm}
+.flow .card p{font-size:8.6pt}
+table{width:100%;border-collapse:collapse;font-size:9.6pt}
+td,th{padding:2.6mm 2mm;border-bottom:1px solid var(--g2);text-align:left;vertical-align:top}
+th{font-size:7pt;letter-spacing:.1em;text-transform:uppercase;color:var(--g4);border-bottom:2px solid #000}
+td:first-child{font-weight:800;width:42mm}
+.tag{display:inline-block;font-size:7pt;font-weight:800;letter-spacing:.08em;text-transform:uppercase;border-radius:999px;padding:2px 8px;background:var(--lime);white-space:nowrap}
+.tag.k{background:#000;color:#fff}.tag.o{background:none;border:1px solid #000}
+.mono{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:7.6pt;line-height:1.5;word-break:break-all;background:#000;color:var(--lime);border-radius:10px;padding:4mm}
+@media print{html,body{background:#fff}.page{margin:0}.fit{transform:none!important;height:auto!important}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<div class="fit" id="fit">
+
+<!-- 1 -->
+<section class="page dark">
+  <div class="run"><span><i></i>Vision Universe</span><span>Konzept · Dezember 2026</span></div>
+  <div class="pad">
+    <span class="kick l">Report Studio</span>
+    <h1 style="margin-top:9mm">Dein Report.<br><span class="lime">Auf Knopfdruck.</span></h1>
+    <p class="lead mu" style="margin-top:8mm">Listen und Ranglisten aus Discover, Quant und dem Screener. In der App zusammenstellen, als PDF im Heft-Design ausgeben. Ohne dass je ein Report eines Kunden bei uns gespeichert wird.</p>
+    <div style="position:absolute;left:0;bottom:0;width:62mm" class="phone"><img src="img/handy-bibliothek.jpg" alt="Report-Bibliothek in der App"></div>
+    <div style="position:absolute;right:0;bottom:0;width:106mm" class="sheet"><img src="img/pdf-nasdaq-100-bewertung-1.jpg" alt="Deckblatt eines Report-PDFs"></div>
+  </div>
+  <div class="foot"><span>Klickbarer Prototyp mit echten Daten vom 04.12.2026</span><span>1 / 10</span></div>
+</section>
+
+<!-- 2 -->
+<section class="page">
+  <div class="run"><span><i></i>Report Studio</span><span>Die Idee</span></div>
+  <div class="pad">
+    <span class="kick">Die Idee</span>
+    <h2>Ein Rezept statt<br>einer Datei.</h2>
+    <p class="lead">Heft und Aktienreport schreibt die Redaktion. Der dritte Weg gehört dem Kunden: Er wählt eine Liste, stellt Bedingungen und Kennzahlen ein und bekommt sein PDF. Jeder Kunde nutzt dieselben Bausteine und denselben Datenstand, aber seine eigene Zusammenstellung.</p>
+    <div class="grid c3" style="margin-top:9mm">
+      <div class="card"><div class="no">1</div><h3>Bibliothek</h3><p>Fertige Reports für alle: Fallen Angels, neue Jahreshochs, Quant-Faktoren, Bewertung im Jahresvergleich, Themen. Ein Tipp öffnet den Report.</p></div>
+      <div class="card"><div class="no">2</div><h3>Baukasten</h3><p>Fünf Schritte: Grundmenge, Bedingungen, Kennzahlen, Reihenfolge, Seiten. Die Trefferzahl rechnet bei jeder Änderung sofort mit.</p></div>
+      <div class="card g"><div class="no">3</div><h3>PDF</h3><p>A4 im Design des Aktienmagazins: Deckblatt, Grafiken, Tabelle, Steckbriefe, Regeln. Jeder Aktienname führt zurück in die App.</p></div>
+    </div>
+    <h3 style="margin:10mm 0 2mm">Was der Kunde damit sagen kann</h3>
+    <ul class="l">
+      <li><b>„Alle Aktien mit Quant-Faktor Qualität ab 70.“</b> <span class="mu">Grundmenge alle US-Aktien, eine Bedingung, sortiert nach dem Faktor.</span></li>
+      <li><b>„Der Nasdaq-100, dahinter KGV und KUV heute und vor einem Jahr.“</b> <span class="mu">Grundmenge Index, sechs Kennzahlen, sortiert nach der Veränderung.</span></li>
+      <li><b>„Die Fallen Angels aus Discover, aber mit meinen Kennzahlen.“</b> <span class="mu">Grundmenge ist die Discover-Liste, Spalten frei gewählt.</span></li>
+      <li><b>„Meine Watchlist als Bericht.“</b> <span class="mu">Grundmenge sind die gemerkten Aktien, daraus ein Überblick mit Bewertung und Quant-Faktoren.</span></li>
+    </ul>
+    <div class="card k" style="position:absolute;left:0;right:0;bottom:0"><p style="font-size:11pt"><b>Die Regel dahinter:</b> Gespeichert wird nur das Rezept, wenige hundert Zeichen. Die Trefferliste entsteht bei jedem Öffnen neu aus dem Datenstand des Abends.</p></div>
+  </div>
+  <div class="foot"><span>Vision Universe · Report Studio · Konzept</span><span>2 / 10</span></div>
+</section>
+
+<!-- 3 -->
+<section class="page dark">
+  <div class="run"><span><i></i>Report Studio</span><span>In der App · Bibliothek</span></div>
+  <div class="pad">
+    <span class="kick lime">In der App · 1</span>
+    <h2>Die Bibliothek:<br>fertig für alle.</h2>
+    <p class="lead mu">Der Bildschirm „Reports“. Jede Karte ist ein fertiges Rezept, sortiert nach Herkunft. Die Zahl der Aktien wird beim Öffnen aus dem Datenstand gerechnet.</p>
+    <div class="grid c2" style="margin-top:8mm;gap:8mm;align-items:start">
+      <div><div class="phone"><img src="img/handy-bibliothek.jpg" alt="Bibliothek, Einstieg"></div></div>
+      <div>
+        <div class="card" style="margin-bottom:4mm"><h3>Sechs Regale im Prototyp</h3><p class="mu">Aus Discover · Aus Quant · Bewertung im Zeitvergleich · Eigene Filter (Screener) · Themen · Meine Aktien. 16 Reports, alle auf echten Daten.</p></div>
+        <div class="card" style="margin-bottom:4mm"><h3>Einstieg von überall</h3><p class="mu">Später trägt jede Liste in Discover, Quant, Screener und der Watchlist eine Schaltfläche „Als Report“. Sie öffnet denselben Baukasten mit der Liste als Grundmenge.</p></div>
+        <div class="card" style="margin-bottom:4mm"><h3>Meine Reports</h3><p class="mu">Gespeicherte Rezepte stehen oben. Im Prototyp im Gerät, im Produkt im Konto neben der Watchlist.</p></div>
+        <div class="card"><h3>Stichtag sichtbar</h3><p class="mu">Oben rechts steht der Datenstand. Derselbe Stichtag steht in jeder Fußzeile des PDFs.</p></div>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>Bildschirmfoto des Prototyps, 390 × 844</span><span>3 / 10</span></div>
+</section>
+
+<!-- 4 -->
+<section class="page">
+  <div class="run"><span><i></i>Report Studio</span><span>In der App · Baukasten</span></div>
+  <div class="pad">
+    <span class="kick">In der App · 2</span>
+    <h2>Der Baukasten:<br>fünf Schritte.</h2>
+    <div class="grid c3" style="gap:6mm;align-items:start;margin-top:6mm">
+      <div><div class="phone"><img src="img/handy-baukasten.jpg" alt="Baukasten: Grundmenge und Bedingungen"></div><p class="cap"><b>Grundmenge und Bedingungen</b>Die grüne Zahl ist die Trefferzahl. Sie ändert sich mit jedem Tipp.</p></div>
+      <div><div class="phone"><img src="img/handy-kennzahlen.jpg" alt="Baukasten: Kennzahlen"></div><p class="cap"><b>Kennzahlen</b>Bis zu sechs je Report. Die Nummer zeigt die Spalte im PDF.</p></div>
+      <div><div class="phone"><img src="img/handy-treffer.jpg" alt="Trefferliste"></div><p class="cap"><b>Treffer</b>Dieselbe Liste, die im PDF steht. Ein Tipp öffnet die Aktienseite.</p></div>
+    </div>
+    <table style="margin-top:7mm">
+      <tr><th>Schritt</th><th>Auswahl im Prototyp</th></tr>
+      <tr><td>1 · Grundmenge</td><td>Alle US-Aktien, S&amp;P 500, Nasdaq-100, Dow Jones, Watchlist oder eine von 78 Discover-Listen</td></tr>
+      <tr><td>2 · Bedingungen</td><td>Beliebig viele, je Kennzahl „ab“ oder „bis“ einem Wert</td></tr>
+      <tr><td>3 · Kennzahlen</td><td>33 Kennzahlen in vier Gruppen: Kurs, Bewertung, Geschäft, Quant</td></tr>
+      <tr><td>4 · Reihenfolge</td><td>Sortierung nach einer Kennzahl, die ersten 10, 25, 50 oder 100</td></tr>
+      <tr><td>5 · Seiten</td><td>Deckblatt, Grafiken, Tabelle, Steckbriefe, Regeln. Jede Seite lässt sich abwählen</td></tr>
+    </table>
+  </div>
+  <div class="foot"><span>Bildschirmfotos des Prototyps, Report „Nasdaq-100: KGV und KUV im Jahresvergleich“</span><span>4 / 10</span></div>
+</section>
+
+<!-- 5 -->
+<section class="page grey">
+  <div class="run"><span><i></i>Report Studio</span><span>Am großen Bildschirm</span></div>
+  <div class="pad">
+    <span class="kick">Am großen Bildschirm</span>
+    <h2>Links bauen,<br>rechts das fertige Blatt.</h2>
+    <p class="lead">Im Browser steht der Baukasten neben dem PDF. Jede Änderung baut die Seiten sofort neu. Was rechts zu sehen ist, kommt genau so aus dem Drucker oder in die Datei.</p>
+    <div class="sheet" style="margin-top:8mm;border-radius:8px;overflow:hidden"><img src="img/desktop-baukasten.jpg" alt="Baukasten und PDF-Vorschau nebeneinander"></div>
+    <div class="grid c3" style="margin-top:8mm">
+      <div class="card"><h3>PDF erstellen</h3><p class="mu">Ein Knopf. Der Browser erzeugt das PDF im Gerät, mit anklickbaren Links.</p></div>
+      <div class="card"><h3>Speichern</h3><p class="mu">Legt das Rezept unter „Meine Reports“ ab, nicht die Trefferliste.</p></div>
+      <div class="card"><h3>Link kopieren</h3><p class="mu">Das Rezept steckt in der Adresse. Wer den Link öffnet, sieht denselben Report mit aktuellem Stand.</p></div>
+    </div>
+  </div>
+  <div class="foot"><span>Bildschirmfoto des Prototyps, 1440 × 900</span><span>5 / 10</span></div>
+</section>
+
+<!-- 6 -->
+<section class="page">
+  <div class="run"><span><i></i>Report Studio</span><span>Das PDF</span></div>
+  <div class="pad">
+    <span class="kick">Das PDF</span>
+    <h2>Fünf Seitentypen,<br>ein Design.</h2>
+    <p class="lead">Weiß, Schwarz, Neongrün, Inter: dieselbe Handschrift wie Aktienmagazin und Aktienreport. Der Kunde wählt, welche Seiten er braucht.</p>
+    <div class="grid c4" style="margin-top:8mm;gap:4mm;align-items:start">
+      <div><div class="sheet"><img src="img/pdf-nasdaq-100-bewertung-1.jpg" alt="Deckblatt"></div><p class="cap"><b>Deckblatt</b>Titel, Regel in einem Satz, Mediane, die ersten zehn.</p></div>
+      <div><div class="sheet"><img src="img/pdf-nasdaq-100-bewertung-2.jpg" alt="Grafiken"></div><p class="cap"><b>Grafiken</b>Rangfolge, Vergleich heute und vor einem Jahr, Sektoren.</p></div>
+      <div><div class="sheet"><img src="img/pdf-nasdaq-100-bewertung-3.jpg" alt="Tabelle"></div><p class="cap"><b>Tabelle</b>22 Zeilen je Seite, bis zu sechs Kennzahlen.</p></div>
+      <div><div class="sheet"><img src="img/pdf-fallen-angels-5.jpg" alt="Steckbriefe"></div><p class="cap"><b>Steckbriefe</b>Die ersten sechs mit Kennzahlen und Quant-Faktoren.</p></div>
+    </div>
+    <div class="grid c2" style="margin-top:8mm;gap:6mm;align-items:start">
+      <div class="sheet"><img src="img/pdf-nasdaq-100-bewertung-7.jpg" alt="Regeln, Definitionen, Hinweise" style="height:92mm;object-fit:cover;object-position:top"></div>
+      <div>
+        <h3 style="margin-bottom:2mm">Die letzte Seite erklärt den Report</h3>
+        <ul class="l">
+          <li><b>Die Regel in einem Satz.</b> Bei Discover-Listen zusätzlich die Regel der Liste im Wortlaut.</li>
+          <li><b>Jede Kennzahl mit Definition.</b> Eigene Rechnungen sind als solche markiert.</li>
+          <li><b>Datenstand und Quellen.</b> Ein Strich heißt: kein belastbarer Wert, nichts geschätzt.</li>
+          <li><b>Hinweise.</b> Trefferliste nach eingestellten Regeln, keine Anlageberatung, keine Empfehlung, kein Kursziel.</li>
+          <li><b>Das Rezept.</b> Abgedruckt und als Link „Neu berechnen“.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>Seiten aus den Beispiel-PDFs im Repo (beispiel/)</span><span>6 / 10</span></div>
+</section>
+
+<!-- 7 -->
+<section class="page">
+  <div class="run"><span><i></i>Report Studio</span><span>Beispiel</span></div>
+  <div class="pad">
+    <span class="kick">Beispiel aus dem Prototyp</span>
+    <h2>Nasdaq-100: KGV und KUV<br>im Jahresvergleich.</h2>
+    <div class="grid" style="grid-template-columns:118mm 1fr;gap:7mm;align-items:start;margin-top:6mm">
+      <div class="sheet"><img src="img/pdf-nasdaq-100-bewertung-3.jpg" alt="Tabellenseite des Reports"></div>
+      <div>
+        <div class="card g" style="margin-bottom:4mm"><div class="num">81</div><p><b>Treffer</b> im Nasdaq-100 mit KGV ab 5. Im PDF stehen die ersten 50.</p></div>
+        <div class="card" style="margin-bottom:4mm"><div class="num">25,5</div><p><b>Median-KGV</b> der Aktien im Report, Datenstand 04.12.2026.</p></div>
+        <div class="card" style="margin-bottom:4mm"><h3>Sechs Spalten</h3><p class="mu">KGV, KGV vor einem Jahr, Veränderung. Dasselbe für das KUV. Sortiert nach der KGV-Veränderung.</p></div>
+        <div class="card k"><h3>Ehrlich gerechnet</h3><p>Der Vorjahreswert ist im Prototyp eine eigene Rechnung aus heutiger Kennzahl, Wachstum und Kurs. Im PDF steht das an der Kennzahl. Im Produkt rechnet der Nachtlauf den Wert exakt aus der Berichts- und Kurshistorie.</p></div>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>Seite 3 von 7 des Beispiel-PDFs „nasdaq-100-bewertung.pdf“</span><span>7 / 10</span></div>
+</section>
+
+<!-- 8 -->
+<section class="page dark">
+  <div class="run"><span><i></i>Report Studio</span><span>Technik</span></div>
+  <div class="pad">
+    <span class="kick lime">Warum das keine Daten aufbläht</span>
+    <h2>Kein Server.<br>Kein Report je Kunde.</h2>
+    <p class="lead mu">Der Nachtlauf rechnet wie heute einmal für alle. Das Rezept des Kunden wird erst in seinem Gerät auf diese eine Tabelle angewendet. Auch das PDF entsteht im Gerät.</p>
+    <div class="flow" style="margin-top:9mm">
+      <div class="card"><div class="no">1</div><h3>Nachtlauf</h3><p class="mu">Ein Datenstand für alle: Screener-Universum mit rund 150 Kennzahlen je Aktie, dazu die Discover-Listen.</p></div>
+      <div class="ar lime">→</div>
+      <div class="card"><div class="no">2</div><h3>Rezept</h3><p class="mu">Grundmenge, Bedingungen, Kennzahlen, Reihenfolge, Seiten. In der Adresse oder im Konto.</p></div>
+      <div class="ar lime">→</div>
+      <div class="card"><div class="no">3</div><h3>Browser</h3><p class="mu">Filtert, sortiert und setzt die A4-Seiten. Bei jeder Änderung neu, in Millisekunden.</p></div>
+      <div class="ar lime">→</div>
+      <div class="card"><div class="no">4</div><h3>PDF</h3><p class="mu">Druckfunktion des Geräts. Keine Datei liegt bei uns, nichts muss gelöscht werden.</p></div>
+    </div>
+    <div class="grid c3" style="margin-top:9mm">
+      <div class="card"><div class="num lime">280–420</div><p class="mu" style="margin-top:2mm">Zeichen hat ein Rezept im Prototyp (16 Reports der Bibliothek gemessen).</p></div>
+      <div class="card"><div class="num lime">0</div><p class="mu" style="margin-top:2mm">Reports, PDFs oder Trefferlisten, die je Kunde gespeichert werden.</p></div>
+      <div class="card"><div class="num lime">1</div><p class="mu" style="margin-top:2mm">Datenstand je Abend für alle Kunden. Kein zusätzlicher Datenlauf im Prototyp.</p></div>
+    </div>
+    <h3 style="margin:9mm 0 3mm">So sieht ein ganzes Rezept aus</h3>
+    <div class="mono">{"t":"Nasdaq-100: KGV und KUV im Jahresvergleich","b":"NDX","f":[["pe","gte",5]],"c":["pe","pe1y","dpe","ps","ps1y","dps"],"s":["dpe",1],"n":50,"k":["cover","chart","table","cards","method"]}</div>
+    <p class="sm mu" style="margin-top:4mm">Folge: 100 oder 100.000 Kunden kosten dieselbe Datenmenge. Im Konto liegt je gespeichertem Report eine Zeile, so klein wie ein Watchlist-Eintrag.</p>
+  </div>
+  <div class="foot"><span>Rezeptlängen gemessen am Prototyp, 05.12.2026</span><span>8 / 10</span></div>
+</section>
+
+<!-- 9 -->
+<section class="page">
+  <div class="run"><span><i></i>Report Studio</span><span>Was es besonders macht</span></div>
+  <div class="pad">
+    <span class="kick">Was es besonders macht</span>
+    <h2>Fünf Dinge, die<br>zusammenkommen.</h2>
+    <div class="grid c2" style="margin-top:6mm">
+      <div class="card"><div class="no">1</div><h3>Das PDF aktualisiert sich selbst</h3><p class="mu">Jedes PDF trägt sein Rezept als Link. Ein Tipp öffnet denselben Report mit dem Stand von heute. Ein PDF von letzter Woche ist damit nie eine Sackgasse.</p></div>
+      <div class="card"><div class="no">2</div><h3>Ein Baukasten für alle Module</h3><p class="mu">Discover-Liste, Quant-Faktor, Screener-Filter, Index und Watchlist sind nur verschiedene Grundmengen. Der Kunde lernt eine Bedienung.</p></div>
+      <div class="card"><div class="no">3</div><h3>Zeitvergleich als Spalte</h3><p class="mu">„Wie hat sich das KGV verändert?“ ist eine Kennzahl wie jede andere, mit Grafik heute gegen vor einem Jahr.</p></div>
+      <div class="card"><div class="no">4</div><h3>Jede Zahl erklärt sich</h3><p class="mu">Regel, Definitionen, Stichtag und Hinweise stehen in jedem PDF. Das passt zur Linie „Analyse-Software ohne Empfehlungen“.</p></div>
+      <div class="card g" style="grid-column:1/3"><div class="no">5</div><h3>Von der App bis aufs Papier ein Design</h3><p>Der Report sieht aus wie eine Seite aus dem Aktienmagazin. Jeder Aktienname im PDF führt in die App zurück. Jedes weitergereichte PDF ist damit auch Werbung für Vision Universe.</p></div>
+    </div>
+    <div class="card k" style="position:absolute;left:0;right:0;bottom:0">
+      <h3>Zum Anspruch „Alleinstellungsmerkmal“</h3>
+      <p>Die Kombination aus Rezept statt Datei, selbst aktualisierendem PDF und einem Baukasten über alle Module ist die Wette dieses Konzepts. Ein Vergleich mit TraderFox und internationalen Anbietern ist noch nicht gemacht. Er gehört vor jede öffentliche Aussage wie „einzigartig“ oder „weltweit“.</p>
+    </div>
+  </div>
+  <div class="foot"><span>Vision Universe · Report Studio · Konzept</span><span>9 / 10</span></div>
+</section>
+
+<!-- 10 -->
+<section class="page grey">
+  <div class="run"><span><i></i>Report Studio</span><span>Fahrplan</span></div>
+  <div class="pad">
+    <span class="kick">Fahrplan und offene Punkte</span>
+    <h2>Vom Prototyp<br>zum Produkt.</h2>
+    <table style="margin-top:4mm">
+      <tr><th>Stufe</th><th>Inhalt</th><th>Stand</th></tr>
+      <tr><td>1 · Bibliothek</td><td>Bildschirm „Reports“ unter <b>/reports/</b>, fertige Reports, PDF-Ausgabe. Schaltfläche „Als Report“ an Discover-Listen.</td><td><span class="tag">Prototyp läuft</span></td></tr>
+      <tr><td>2 · Baukasten</td><td>Fünf Schritte, „Meine Reports“ im Konto (eine Zeile je Rezept), Einstieg aus Quant, Screener und Watchlist.</td><td><span class="tag">Prototyp läuft</span></td></tr>
+      <tr><td>3 · Zeitvergleich</td><td>KGV, KUV und weitere Kennzahlen „vor einem Jahr“ exakt im Nachtlauf, statt der Näherung im Prototyp.</td><td><span class="tag o">eigener PR</span></td></tr>
+      <tr><td>4 · Abo</td><td>Ein gespeicherter Report kommt wöchentlich als PDF per E-Mail. Möglicher Pro-Baustein.</td><td><span class="tag o">Idee</span></td></tr>
+    </table>
+    <h3 style="margin:8mm 0 3mm">Vier Punkte, die du entscheidest oder kennen solltest</h3>
+    <div class="grid c2">
+      <div class="card"><h3>Quant-Gesamtwert</h3><p class="mu">„Quantwert über 80“ geht heute nicht: Der Gesamtscore ist im Repo gesperrt (Quant V2 nicht aktiv). Der Prototyp filtert die sechs Einzelfaktoren. Sobald der Gesamtwert frei ist, ist er eine Kennzahl mehr.</p></div>
+      <div class="card"><h3>Kurse im PDF</h3><p class="mu">Für Aktienreports gilt: Kursniveaus des Datenanbieters nicht weitergeben. Ein PDF ist Weitergabe. Vorschlag: Im PDF nur Veränderungen und Kennzahlen, die Spalte „Kurs“ nur in der App. Lizenzfrage, vor dem Start klären.</p></div>
+      <div class="card"><h3>Free und Pro</h3><p class="mu">Vorschlag: Bibliothek und PDF der fertigen Reports frei, Baukasten, Speichern und Abo für Pro. Preisfrage, deine Entscheidung.</p></div>
+      <div class="card"><h3>Datenqualität</h3><p class="mu">Reports machen Ausreißer sichtbar. Beispiel im Datenstand: Booking Holdings mit KGV 0,9. Vor dem Start braucht die Bibliothek Plausibilitätsgrenzen je Kennzahl.</p></div>
+    </div>
+    <div class="card k" style="position:absolute;left:0;right:0;bottom:0"><p style="font-size:11pt"><b>Ausprobieren:</b> im Repo <span class="lime">docs/design/report-studio-2026-12/</span> öffnen, einen Report wählen, „PDF erstellen“. Zwei fertige PDFs liegen unter <span class="lime">beispiel/</span>.</p></div>
+  </div>
+  <div class="foot"><span>Keine Anlageberatung. Konzept, kein veröffentlichtes Produkt.</span><span>10 / 10</span></div>
+</section>
+
+</div>
+<script>
+(function(){var f=document.getElementById('fit');function fit(){var w=document.documentElement.clientWidth,s=Math.min(1,w/f.offsetWidth);f.style.transform=s<1?'scale('+s+')':'';f.style.marginLeft=s<1?'0':'';document.body.style.height=s<1?(f.offsetHeight*s)+'px':'';document.body.style.overflowX='hidden'}window.addEventListener('resize',fit);fit();window.addEventListener('load',fit)})();
+</script>
+</body>
+</html>
