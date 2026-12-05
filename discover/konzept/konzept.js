@@ -296,7 +296,7 @@
       '<button type="button" class="dk-btn dk-mark" aria-pressed="' + (marked(c.symbol) >= 0) + '">♡ <span>' + (marked(c.symbol) >= 0 ? "Gemerkt" : "Merken") + "</span></button>" +
       '<a class="dk-btn dk-btn--ghost" href="/discover/#/s/US_REAL/' + encodeURIComponent(c.symbol) + '">Ganz öffnen</a>' +
       '<button type="button" class="dk-btn dk-btn--lime dk-next">' + (i < list.length - 1 ? "Weiter →" : (round ? "Fertig ✓" : "Schließen")) + "</button></div>" +
-      '<p class="dk-legal">Regelbasierte Beschreibung, Stand ' + dateDe(c.asOf) + ". Keine Anlageberatung, keine Empfehlung.</p></div>";
+      '<p class="dk-legal">Regelbasierte Beschreibung, Stand ' + dateDe(c.asOf) + " Keine Anlageberatung, keine Empfehlung.</p></div>";
     var head = $(".dk-sheet-head", panel); head.appendChild(logo(c));
     head.appendChild(el("div", "", "<h3>" + esc(name(c)) + "</h3><small>" + esc(c.symbol) + " · " + esc(c.exchange || "") + ((c.indexMemberships || []).length ? " · " + esc(c.indexMemberships.map(function (x) { return x.label || x.name || x.id || x; }).join(", ")) : "") + "</small>"));
     chart($(".dk-chart", panel), c);
