@@ -1,12 +1,12 @@
-/* Technical Ideen-Engine (scripts/technical/ideen/lib.mjs): Auswahlregel mit Haltepuffer, Ersatz-Lesart der Fundamentaldaten,
+/* Technical Ideen-Engine (technical/engine/ideen.js): Auswahlregel mit Haltepuffer, Ersatz-Lesart der Fundamentaldaten,
    Zonen ohne Fibonacci. Synthetische Daten, keine Produktionsdateien. */
 import test from "node:test";
 import assert from "node:assert/strict";
 import { createRequire } from "node:module";
-import { pctRank, select, fundamentals, momentum, zones, RULE } from "../../scripts/technical/ideen/lib.mjs";
 
 const require = createRequire(import.meta.url);
 const PIT = require("../../quant/engines/pit-fundamental-history.js");
+const { pctRank, select, fundamentals, momentum, zones, RULE } = require("../engine/ideen.js");
 
 test("ID-1 · Rang = Mittel der Perzentile, Top 20, Haltepuffer 40", () => {
   const rows = Array.from({ length: 100 }, (_, i) => ({ t: "T" + String(i).padStart(3, "0"), size: 1e9 + i, close: 50, mom: i, gpa: i, buyback: i }));
