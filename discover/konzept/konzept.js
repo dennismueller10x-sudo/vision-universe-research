@@ -72,7 +72,7 @@
   function sign(v, d) { return (v > 0 ? "+" : "") + fmt(v, d); }
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   /* Beträge über den zentralen Currency Layer (quant/engines/fx/money-format.js), nie von Hand. */
-  function money(v) { var F = window.VUFx && window.VUFx.Format; return F ? F.formatPrice(v, "USD", { decimals: 2 }) : fmt(v, 2) + " USD"; }
+  function money(v) { var F = window.VUFx && window.VUFx.Format; return F ? F.formatPrice(v, "USD", { decimals: 2, numberLocale: "de-DE" }) : fmt(v, 2) + " USD"; }
   function dateDe(iso) { var p = String(iso || "").split("-"); return p.length === 3 ? p[2] + "." + p[1] + "." : ""; }
   function el(tag, cls, html) { var n = document.createElement(tag); if (cls) n.className = cls; if (html != null) n.innerHTML = html; return n; }
   function getJSON(u) { return fetch(u, { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error(u + " " + r.status); return r.json(); }); }
