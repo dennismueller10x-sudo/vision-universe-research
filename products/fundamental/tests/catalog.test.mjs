@@ -7,7 +7,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { gunzipSync } from 'node:zlib';
 import { createRequire } from 'node:module';
-import { projectHistory, writeHistory, industryMedians, publicationDates, annualReportDates, pendingFiling, SCHEMA, INDUSTRY_MIN, PEERS_SCHEMA } from '../producer/build-history.mjs';
+import { projectHistory, writeHistory, industryMedians, publicationDates, annualReportDates, pendingFiling, sicByTicker, SCHEMA, INDUSTRY_MIN, PEERS_SCHEMA } from '../producer/build-history.mjs';
 import { pendingIssuers, consumerLatest, classify } from '../producer/sec-freshness.mjs';
 import { check as checkPublication } from '../producer/verify-publication.mjs';
 const require = createRequire(import.meta.url);
@@ -21,9 +21,11 @@ let tenK = null;
 const bookOf = (t) => {
   const s = stock(t), p = projectHistory(consumer(s.fundamentals.cik), t);
   p.published = publicationDates(p, tenK.get(s.fundamentals.cik));
+  p.sic4 = sics.get(t) || null; // wie writeHistory
   return C.fromHistory(p, s);
 };
-test.before(async () => { tenK = await annualReportDates(new URL('.', root).pathname); });
+let sics = new Map();
+test.before(async () => { tenK = await annualReportDates(new URL('.', root).pathname); sics = await sicByTicker(new URL('.', root).pathname); });
 
 /* Kleine synthetische Verbraucherdatei im echten Schema. */
 const row = (fy, fp, end, v, accn = '0000000001-25-000001', filed = '2025-03-01', derived = 0) => [fy, fp, end, v, filed, accn, derived];

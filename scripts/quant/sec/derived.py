@@ -57,6 +57,10 @@ FORMULAS = {
 PASS_THROUGH_METRICS = ("gross_profit", "total_debt")
 
 
+# Registry-Branchen, deren Zinsaufwand operativ ist (kein EBIT aus dem Vorsteuerergebnis).
+FINANCIAL_INDUSTRIES = ("BANK", "INSURER")
+
+
 def _quality(inputs):
     order = (QUALITY_HIGH, QUALITY_MEDIUM, QUALITY_LOW)
     worst = QUALITY_HIGH
@@ -243,7 +247,11 @@ def reconstruct(resolver, fiscal_year, fiscal_period, as_of,
     # Steuern. Dann ist EBIT = Ergebnis vor Steuern + Zinsaufwand (hat der Emittent kein Zinsaufwand-Konzept, ist
     # er 0 - wie bei den Schulden, Owner 05.12.2026) und EBITDA = EBIT + Abschreibungen, markiert EBIT_FROM_PRETAX.
     # Das operative Ergebnis selbst wird NICHT ersetzt (keine operative Marge aus dem Vorsteuerergebnis).
-    if read("operating_income").available:
+    # Nicht fuer Banken und Versicherer (Formel 1.5.1): Dort ist der Zinsaufwand Kosten des Kerngeschaefts
+    # (Einlagen, Policen), ein EBIT "vor Zinsen" waere kein operatives Ergebnis, und EV/EBITDA ist fuer sie
+    # nicht definiert. Ihr EBITDA bleibt ohne gemeldetes operatives Ergebnis unavailable.
+    financial = getattr(resolver.factbook, "industry", None) in FINANCIAL_INDUSTRIES
+    if read("operating_income").available or financial:
         emit("ebitda", ("operating_income", "depreciation_and_amortization"),
              lambda op, da: op + da)
     else:
