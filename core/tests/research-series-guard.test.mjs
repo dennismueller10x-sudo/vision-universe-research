@@ -106,10 +106,16 @@ test("RS-7 · B2b: Forschungslaeufe legen die Kopien in den Checkout, die festge
 test("RS-8 · B3: jede Reihe der Bereinigung vom 21.11. liegt byte-gleich im Forschungs-Fixture", async () => {
   const { RESEARCH_SERIES_FIXTURE } = await import("../../scripts/quant/lib/data-fixture.mjs");
   const c = JSON.parse(readFileSync(join(ROOT, "docs/data/security-master/eligibility-cleanup-2026-11-21.json"), "utf8"));
+  /* Zustandsabhaengig (05.12.2026): ein Abgang, der wieder im Produktuniversum steht (TCBIO), hat wieder eine LEBENDE Reihe, die der
+     Marktdaten-Refresh taeglich fortschreibt - byte-gleich mit dem Einfrierstand kann sie nicht bleiben. Fuer ihn zaehlt nur, dass die
+     eingefrorene Kopie im Fixture liegt (unten, n). Die Pflicht "eingefroren" gilt fuer jeden Titel, der draussen ist. */
+  const imUniversum = new Set(JSON.parse(readFileSync(join(ROOT, "quant/data/market/scale/universe-ELIGIBLE_US_EQUITY.json"), "utf8"))
+    .securities.map((s) => s.securityId));
   let n = 0;
   for (const { securityId } of c.leave) for (const d of ["quant/data/market/discover-series", "quant/data/market/discover-series-long"]) {
     const repo = join(ROOT, d, securityId + ".json"), fx = join(ROOT, RESEARCH_SERIES_FIXTURE, d, securityId + ".json");
-    if (existsSync(repo)) assert.ok(existsSync(fx) && readFileSync(repo).equals(readFileSync(fx)), "nicht eingefroren: " + d + "/" + securityId);
+    if (existsSync(repo) && imUniversum.has(securityId)) assert.ok(existsSync(fx), "Wiederkehrer ohne eingefrorene Kopie: " + d + "/" + securityId);
+    else if (existsSync(repo)) assert.ok(existsSync(fx) && readFileSync(repo).equals(readFileSync(fx)), "nicht eingefroren: " + d + "/" + securityId);
     if (existsSync(fx)) n++;
   }
   assert.ok(n >= c.leave.length, "Fixture haelt mindestens eine Reihe je Titel (" + n + ")");
