@@ -363,6 +363,8 @@
     // Discover meldet bei Verlust oft nur SOURCE_MISSING; der Verlust ist der eigentliche Grund.
     if (v && !isNum(out.pe)) out.reasons.pe = ttmLoss && (!v.peReason || v.peReason === 'SOURCE_MISSING') ? 'LOSS' : v.peReason || (ttmLoss ? 'LOSS' : 'SOURCE_MISSING');
     if (urow) ['pb', 'ev', 'evSales', 'evEbitda', 'pFcf', 'peg'].forEach(function (k) { out[k] = isNum(urow[k]) ? urow[k] : null; });
+    // Ohne gemeldete Schulden kein Unternehmenswert (Methodik fundamentals-debt-v1.1.0: keine erfundene 0) - Grund statt „keine Angabe“.
+    if (urow && !isNum(urow.totalDebt)) ['ev', 'evSales', 'evEbitda'].forEach(function (k) { if (!isNum(out[k])) out.reasons[k] = 'NO_DEBT_REPORTED'; });
     if (urow && !isNum(out.mcap) && isNum(urow.mcap)) out.mcap = urow.mcap;
     out.earningsYield = isNum(out.pe) && out.pe > 0 ? 1 / out.pe : null;
     out.dividendYield = gz && gz.dividendenRenditeStatus === 'CALCULATED' && isNum(gz.dividendenRendite) ? gz.dividendenRendite : null;
@@ -782,7 +784,7 @@
   var REASON = { LOSS: 'Verlust in den letzten 12 Monaten', SOURCE_MISSING: 'nicht berechenbar', NON_USD_REPORTING: 'Meldung nicht in US-Dollar', FOREIGN_FILER: 'ausländischer Emittent',
     IMPLAUSIBLE_SHARE_BASIS: 'Aktienanzahl nicht plausibel', NO_CURRENT_SHARE_COUNT: 'keine aktuelle Aktienanzahl', UNIVERSE_MISSING: 'Vergleichsdaten gerade nicht geladen', NO_DIVIDEND: 'keine Dividende',
     SPLIT: 'Aktiensplit ohne Rückrechnung', CHECK_FAILED: 'Gegenprobe nicht bestanden', QUARTER_MISMATCH: 'Quartale ergeben nicht den Jahreswert', SHARE_BASIS_JUMP: 'Aktienbasis springt', NO_PRICE: 'kein Kurs nach dem Jahresbericht', NO_CHECK: 'keine Gegenprobe möglich', NO_SPLIT_EVIDENCE: 'kein Split-Beleg', NO_EPS: 'kein Gewinn je Aktie', NO_VERIFIED_YEAR: 'kein geprüftes Jahr', NOT_POSITIVE: 'Vorwert ≤ 0', TOO_SHORT: 'zu kurze Reihe', NO_DATA: 'keine Angabe',
-    NO_SHARES: 'keine Aktienzahl', SHARE_CHECK_FAILED: 'Aktienzahl-Gegenprobe nicht bestanden', NO_DEBT_DATA: 'Schulden oder Kasse fehlen', NEGATIVE_EV: 'Unternehmenswert ≤ 0',
+    NO_SHARES: 'keine Aktienzahl', SHARE_CHECK_FAILED: 'Aktienzahl-Gegenprobe nicht bestanden', NO_DEBT_DATA: 'Schulden oder Kasse fehlen', NO_DEBT_REPORTED: 'keine Schulden gemeldet', NEGATIVE_EV: 'Unternehmenswert ≤ 0',
     NO_PUBLICATION_DATE: 'kein Datum des Jahresberichts', DERIVED_PER_SHARE: 'nur als Jahres- minus Neunmonatswert, je Aktie nicht exakt',
     NEGATIVE_EQUITY: 'Eigenkapital ≤ 0', LOSS_FY: 'Verlust im Geschäftsjahr', NO_DIVIDEND_REPORTED: 'keine Dividende gemeldet', NOT_POSITIVE_BASE: 'Bezugsgröße ≤ 0', NO_BASE: 'Bezugsgröße fehlt' };
   function reason(code) { return REASON[code] || 'keine Angabe'; }

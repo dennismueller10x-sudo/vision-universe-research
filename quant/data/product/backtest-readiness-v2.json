@@ -1,9 +1,9 @@
 {
  "schemaVersion": "backtest-readiness-2.0.0",
- "generatedAt": "2026-12-04T08:34:41.564Z",
+ "generatedAt": "2026-12-05T10:36:27.191Z",
  "signalStudy": {
   "asOf": "2026-12-04",
-  "generatedAt": "2026-12-04T08:31:25.021Z",
+  "generatedAt": "2026-12-05T10:34:12.236Z",
   "returnType": "TOTAL_RETURN",
   "studySchemaVersion": "signal-backtest-study-2.0.0",
   "studyEngineVersion": "signal-backtest-2.0.0",
@@ -17,8 +17,8 @@
    "contract": "canonical-total-return-1.0.0",
    "coverage": {
     "unit": "SECURITY_PRICE_SERIES",
-    "titles": 5604,
-    "withTotalReturn": 5488,
+    "titles": 5605,
+    "withTotalReturn": 5489,
     "share": 0.979,
     "minimumShare": 0.95
    }
@@ -49,10 +49,10 @@
   {
    "id": "setupObservations",
    "label": "Setup-Beobachtungen und Wechsel",
-   "count": 47,
+   "count": 48,
    "from": "2026-09-10",
-   "to": "2026-12-03",
-   "spanDays": 84,
+   "to": "2026-12-04",
+   "spanDays": 85,
    "replay": {
     "titles": 164,
     "observations": 131470,
@@ -62,27 +62,27 @@
   {
    "id": "factorSnapshots",
    "label": "Faktor-Snapshots",
-   "count": 47,
+   "count": 48,
    "from": "2026-09-23",
-   "to": "2026-12-03",
-   "spanDays": 71
+   "to": "2026-12-04",
+   "spanDays": 72
   },
   {
    "id": "strategyAssignments",
    "label": "Strategie-Zuordnungen und Wechsel",
-   "count": 47,
-   "from": "2026-12-02",
-   "to": "2026-12-03",
+   "count": 48,
+   "from": "2026-12-03",
+   "to": "2026-12-04",
    "spanDays": 1
   },
   {
    "id": "membershipSnapshots",
    "label": "Index-Zugehörigkeit (historisch)",
-   "count": 10,
+   "count": 11,
    "byIndex": {
-    "SP500": 10,
-    "NDX": 10,
-    "DJIA": 10
+    "SP500": 11,
+    "NDX": 11,
+    "DJIA": 11
    },
    "from": "2026-09-15"
   },
@@ -90,14 +90,14 @@
    "id": "priceSplitAdjusted",
    "label": "Kurshistorie splitbereinigt",
    "weekly": {
-    "titles": 5604,
+    "titles": 5605,
     "from": "1990-01-05",
     "grain": "WEEKLY",
     "endedBeforeMarch2026": 0
    },
    "daily": {
     "titlesFullHistory": 5,
-    "titlesLastYear": 5781
+    "titlesLastYear": 5782
    }
   },
   {
@@ -105,14 +105,14 @@
    "label": "Kurshistorie Gesamtrendite",
    "weekly": {
     "unit": "SECURITY_PRICE_SERIES",
-    "titles": 5488,
-    "eligibleTitles": 5604,
+    "titles": 5489,
+    "eligibleTitles": 5605,
     "share": 0.979,
     "state": "AVAILABLE",
     "reason": null,
     "contract": "canonical-total-return-1.0.0",
     "asOf": "2026-12-04",
-    "generatedAt": "2026-12-04T08:31:25.021Z"
+    "generatedAt": "2026-12-05T10:34:12.236Z"
    },
    "daily": {
     "titles": 5,
@@ -128,7 +128,7 @@
   {
    "id": "regimeHistory",
    "label": "Marktphasen-Historie",
-   "count": 47,
+   "count": 48,
    "from": "2026-09-10",
    "derivable": {
     "from": "1995-01-03",
@@ -154,7 +154,7 @@
   {
    "id": "levels",
    "label": "Einstieg, Invalidierung, Ziele",
-   "publishedSnapshots": 47,
+   "publishedSnapshots": 48,
    "reconstructible": {
     "titles": 5
    }
@@ -186,14 +186,14 @@
   {
    "id": "pitFundamentals",
    "label": "Fundamentaldaten point-in-time",
-   "ready": 4947,
+   "ready": 4948,
    "of": 5790
   },
   {
    "id": "survivorship",
    "label": "Überlebende-Kontrolle",
    "delistedInUniverse": 0,
-   "membershipSnapshots": 10,
+   "membershipSnapshots": 11,
    "state": "NOT_CONTROLLED",
    "sensitivityDelisted": 3057,
    "sensitivityFrom": "2016-01-08"
@@ -210,7 +210,7 @@
      "id": "history",
      "label": "Wochenhistorie",
      "state": "PASS",
-     "value": "5604 Titel seit 1990-01-05",
+     "value": "5605 Titel seit 1990-01-05",
      "reason": null
     },
     {
@@ -242,7 +242,7 @@
      "id": "pit",
      "label": "Point-in-Time-Wiederholung",
      "state": "PASS",
-     "value": "7306 veröffentlichte Stände exakt nachgerechnet, 0 Verstöße",
+     "value": "7456 veröffentlichte Stände exakt nachgerechnet, 0 Verstöße",
      "reason": null
     },
     {
@@ -317,14 +317,14 @@
      "id": "history",
      "label": "Wochenhistorie",
      "state": "PASS",
-     "value": "5604 Titel seit 1990-01-05",
+     "value": "5605 Titel seit 1990-01-05",
      "reason": null
     },
     {
      "id": "totalReturn",
      "label": "Gesamtrendite",
      "state": "PASS",
-     "value": "5488 von 5604 Wertpapier-Zeitreihen (97.9 %), canonical-total-return-1.0.0",
+     "value": "5489 von 5605 Wertpapier-Zeitreihen (97.9 %), canonical-total-return-1.0.0",
      "reason": null
     },
     {
@@ -346,40 +346,40 @@
     {
      "id": "MOMENTUM_IMPROVED",
      "trust": "LIMITED",
-     "n": 87044,
-     "titles": 4868,
+     "n": 87051,
+     "titles": 4869,
      "displayAllowed": true,
      "returnType": "TOTAL_RETURN"
     },
     {
      "id": "MOMENTUM_DETERIORATED",
      "trust": "LIMITED",
-     "n": 86718,
-     "titles": 4863,
+     "n": 86725,
+     "titles": 4864,
      "displayAllowed": true,
      "returnType": "TOTAL_RETURN"
     },
     {
      "id": "TREND_UP",
      "trust": "LIMITED",
-     "n": 84322,
-     "titles": 4843,
+     "n": 84328,
+     "titles": 4844,
      "displayAllowed": true,
      "returnType": "TOTAL_RETURN"
     },
     {
      "id": "TREND_DOWN",
      "trust": "LIMITED",
-     "n": 83810,
-     "titles": 4826,
+     "n": 83817,
+     "titles": 4827,
      "displayAllowed": true,
      "returnType": "TOTAL_RETURN"
     },
     {
      "id": "NEW_52W_HIGH",
      "trust": "LIMITED",
-     "n": 55187,
-     "titles": 4632,
+     "n": 55190,
+     "titles": 4633,
      "displayAllowed": true,
      "returnType": "TOTAL_RETURN"
     }
@@ -400,7 +400,7 @@
      "id": "membership",
      "label": "historische Index-Zugehörigkeit",
      "state": "FAIL",
-     "value": "10 Stichtage je Index (nötig 24 Monatsstände)",
+     "value": "11 Stichtage je Index (nötig 24 Monatsstände)",
      "reason": "HISTORICAL_UNIVERSE_MEMBERSHIP_MISSING"
     },
     {
@@ -414,7 +414,7 @@
      "id": "pitFactors",
      "label": "Faktorhistorie point-in-time",
      "state": "PASS",
-     "value": "47 Faktor-Snapshots seit 2026-09-23",
+     "value": "48 Faktor-Snapshots seit 2026-09-23",
      "reason": null
     },
     {
@@ -456,14 +456,14 @@
      "id": "factorHistory",
      "label": "Faktorhistorie",
      "state": "PASS",
-     "value": "47 Snapshots über 71 Tage",
+     "value": "48 Snapshots über 72 Tage",
      "reason": null
     },
     {
      "id": "pitFundamentals",
      "label": "Fundamentaldaten datierbar",
      "state": "PASS",
-     "value": "4947 von 5790 Titeln",
+     "value": "4948 von 5790 Titeln",
      "reason": null
     },
     {

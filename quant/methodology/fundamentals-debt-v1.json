@@ -1,6 +1,6 @@
 {
  "schemaVersion": "fundamentals-debt-1.0.0",
- "methodologyVersion": "fundamentals-debt-v1.0.0",
+ "methodologyVersion": "fundamentals-debt-v1.1.0",
  "status": "APPROVED",
  "effectiveFrom": "2026-09-23",
  "purpose": "Die kanonische Definition von total_debt, als Vertrag statt als Notiz. Option B war bereits das Verhalten des Codes; was fehlte, war eine geschriebene, versionierte, maschinell geprüfte Entscheidung. Ohne die driftet eine Registry-Änderung oder eine neue Ableitungsregel irgendwann still in eine andere Bedeutung, und niemandem fällt es auf, weil die Kennzahl weiter denselben Namen trägt.",
@@ -10,11 +10,22 @@
   "approvedAt": "2026-09-23",
   "approvedOption": "OPTION_B",
   "basis": "docs/VU_QUANT_2_TOTAL_DEBT_CENSUS.md, gemessen über 5.148 Emittenten (census_logic 1.1.0, Registry-Mapping 1.5.0)",
-  "scope": "Freigegeben ist die Definition der Kennzahl. Freigegeben ist damit KEINE Erwartung an ihre Abdeckung: 2.929 Emittenten sind das gemessene Ergebnis dieser Definition, nicht ihr Ziel."
+  "scope": "Freigegeben ist die Definition der Kennzahl. Freigegeben ist damit KEINE Erwartung an ihre Abdeckung: 2.929 Emittenten sind das gemessene Ergebnis dieser Definition, nicht ihr Ziel.",
+  "amendments": [
+   {
+    "version": "fundamentals-debt-v1.1.0",
+    "approvedBy": "info@visionuniverse.de",
+    "approvedAt": "2026-12-05",
+    "decision": "ONE_SIDE_AS_ZERO",
+    "plain": "Meldet ein Emittent zu einem Stichtag nur die lang- oder nur die kurzfristige Schuld und für die andere Seite überhaupt kein Konzept, zählt die fehlende Seite als 0. Firmen lassen einen leeren Bilanzposten weg (Snowflake: nur langfristige Wandelanleihen 2,28 Mrd. $, CrowdStrike: nur langfristige Schuld 745 Mio. $). Der Wert trägt die Marke ONE_SIDE_REPORTED:<seite>. Ohne jeden Schuldenposten bleibt total_debt leer (keine 0).",
+    "measured": "2.149 Produkttitel ohne total_debt mit US-GAAP-10-K (SEC companyfacts, letzter Jahresstichtag, 03.12.2026): 593 nur langfristig, 294 nur kurzfristig, 1.027 ohne Schuldenposten."
+   }
+  ]
  },
  "gateStatus": {
   "TOTAL_DEBT_METHOD": "OPTION_B",
-  "LONG_TERM_DEBT_FALLBACK": false,
+  "ONE_SIDE_AS_ZERO": true,
+  "NO_DEBT_CONCEPT_AS_ZERO": false,
   "FINANCE_LEASE_SILENT_MERGE": false,
   "note": "Maschinenlesbar, damit kein Konsument den Zustand aus Prosa ableiten muss."
  },
@@ -25,7 +36,10 @@
    {
     "step": 1,
     "source": "REPORTED",
-    "concepts": ["us-gaap:DebtLongtermAndShorttermCombinedAmount", "ifrs-full:Borrowings"],
+    "concepts": [
+     "us-gaap:DebtLongtermAndShorttermCombinedAmount",
+     "ifrs-full:Borrowings"
+    ],
     "plain": "Die gemeldete Sammelangabe, wenn der Emittent sie taggt."
    },
    {
@@ -34,6 +48,14 @@
     "formula": "long_term_debt + short_term_debt",
     "implementation": "scripts/quant/sec/derived.py",
     "plain": "Sonst die Summe aus langfristiger und kurzfristiger Schuld. Jede Zeile trägt ein derived-Flag, das sagt, ob der Wert gemeldet oder gerechnet ist — die Ableitung ist damit sichtbar und keine stille Ersetzung."
+   },
+   {
+    "step": 3,
+    "source": "DERIVED",
+    "formula": "long_term_debt (short_term_debt ohne Konzept = 0) bzw. short_term_debt (long_term_debt ohne Konzept = 0)",
+    "implementation": "scripts/quant/sec/derived.py",
+    "flag": "ONE_SIDE_REPORTED",
+    "plain": "Nur eine Seite gemeldet, die andere hat kein Konzept: die gemeldete Seite ist die Gesamtschuld, sichtbar markiert."
    }
   ],
   "measured": {
@@ -46,9 +68,9 @@
  },
  "forbidden": [
   {
-   "id": "LONG_TERM_DEBT_FALLBACK",
-   "rule": "total_debt darf NIE auf long_term_debt allein zurückfallen.",
-   "why": "Gemessen erreicht die langfristige Schuld allein 3.456 statt 2.929 Emittenten. Die 527 zusätzlichen sind kein geschlossenes Abdeckungsloch, sondern eine andere Kennzahl unter demselben Namen: die kurzfristigen Schulden fehlen darin. Der Preis dieser Ablehnung ist gemessen und beträgt 527 Emittenten.",
+   "id": "NO_DEBT_CONCEPT_AS_ZERO",
+   "rule": "Ein Emittent ohne jedes Schuldenkonzept bekommt keine Gesamtschuld 0.",
+   "why": "Gemessen melden 1.027 von 2.149 Produkttiteln ohne total_debt keinen einzigen Schuldenposten: überwiegend schuldenfreie Kleinwerte und Biotech, aber auch Banken und Emittenten mit unbekannten Begriffen. Eine 0 wäre für einen Teil davon falsch; die Lücke bleibt mit Grund sichtbar (Owner 05.12.2026).",
    "enforcedBy": "quant/tests/fundamentals-debt-contract.test.mjs"
   },
   {
@@ -56,7 +78,11 @@
    "rule": "Finanzierungsleasing-Verbindlichkeiten dürfen nicht still in total_debt einfließen — weder als verlangter noch als optionaler Summand.",
    "why": "Als VERLANGTER Bestandteil kostet Leasing Reichweite: 1.281 statt 2.929 Emittenten, also 1.648 weniger. Als OPTIONALER Summand bliebe die Abdeckung bei 2.929, aber total_debt hieße dann für die 1.281 leasenden Emittenten etwas anderes als für die übrigen 1.648. Ein Name für zwei Definitionen ist schlechter als eine engere Definition.",
    "enforcedBy": "quant/tests/fundamentals-debt-contract.test.mjs",
-   "concepts": ["us-gaap:FinanceLeaseLiability", "us-gaap:FinanceLeaseLiabilityCurrent", "us-gaap:FinanceLeaseLiabilityNoncurrent"]
+   "concepts": [
+    "us-gaap:FinanceLeaseLiability",
+    "us-gaap:FinanceLeaseLiabilityCurrent",
+    "us-gaap:FinanceLeaseLiabilityNoncurrent"
+   ]
   }
  ],
  "financeLeaseOption": {
@@ -71,16 +97,55 @@
   "state": "NOT_MEASURED",
   "question": "Welche Konzepte benutzen die Emittenten, die keines der langfristigen Schuldenkonzepte taggen?",
   "note": "Die naheliegende Erklärung trägt nicht: die Kohorte enthält die erwarteten Banken und Versicherer, aber Lumen Technologies und MasTec tragen im Export ebenfalls keine Schuldenkennzahl. Ausdrücklich nicht blockierend für den laufenden Produktmeilenstein.",
-  "blocksProduct": false
+  "blocksProduct": false,
+  "partialAnswer": {
+   "measuredAt": "2026-12-03",
+   "mappingVersion": "1.9.0",
+   "population": "2.149 Produkttitel mit Börsenwert, ohne total_debt, mit US-GAAP-10-K (SEC companyfacts, letzter Jahresstichtag)",
+   "finding": "Viele melden ihre Schuld als Wandelanleihe, Note, Darlehen oder Kreditlinie (u. a. Cloudflare ConvertibleDebtNoncurrent/-Current). Mapping 1.9.0 nimmt diese Konzepte in long_term_debt und short_term_debt auf (nur seitenreine Konzepte, kein Leasing, keine Gesamtbeträge über beide Seiten).",
+   "effect": "total_debt am Jahresstichtag: 51 vorher, 235 mit Mapping 1.9.0, bis zu 1.122 zusammen mit ONE_SIDE_AS_ZERO (v1.1.0).",
+   "remaining": {
+    "noDebtConcept": 1027,
+    "note": "Kein Schuldenposten: überwiegend schuldenfrei, Banken, unbekannte Begriffe. Bleibt leer (NO_DEBT_CONCEPT_AS_ZERO = false, Owner 05.12.2026)."
+   }
+  }
  },
  "semanticTraps": {
   "note": "Abdeckung ohne Semantik hätte hier direkt danebengegriffen. Diese fünf Konzepte reichen alle weiter als die heutige Abbildung und sind trotzdem keine Bilanzgröße. Sie stehen hier, damit der nächste Leser nicht dieselbe Prüfung noch einmal machen muss.",
   "entries": [
-   {"concept": "us-gaap:LongTermDebtMaturitiesRepaymentsOfPrincipalInYearTwo", "issuers": 2347, "why": "Fälligkeitsplan, undiskontierte Tilgung je Jahr — nicht der Buchwert."},
-   {"concept": "us-gaap:GainsLossesOnExtinguishmentOfDebt", "issuers": 2291, "why": "Ergebnisposten aus Schuldentilgung, keine Bestandsgröße."},
-   {"concept": "us-gaap:RepaymentsOfLongTermDebt", "issuers": 2040, "why": "Kapitalflussgröße einer Periode, kein Bestand."},
-   {"concept": "us-gaap:DebtInstrumentCarryingAmount", "issuers": 1840, "why": "Angabe je Instrument mit dimensionalen Achsen. Eine Summe darüber doppelt oder unterschlägt, je nach Gliederung."},
-   {"concept": "us-gaap:DebtInstrumentFaceAmount", "issuers": 1268, "why": "Nominalbetrag je Instrument, nicht der Buchwert."}
+   {
+    "concept": "us-gaap:LongTermDebtMaturitiesRepaymentsOfPrincipalInYearTwo",
+    "issuers": 2347,
+    "why": "Fälligkeitsplan, undiskontierte Tilgung je Jahr — nicht der Buchwert."
+   },
+   {
+    "concept": "us-gaap:GainsLossesOnExtinguishmentOfDebt",
+    "issuers": 2291,
+    "why": "Ergebnisposten aus Schuldentilgung, keine Bestandsgröße."
+   },
+   {
+    "concept": "us-gaap:RepaymentsOfLongTermDebt",
+    "issuers": 2040,
+    "why": "Kapitalflussgröße einer Periode, kein Bestand."
+   },
+   {
+    "concept": "us-gaap:DebtInstrumentCarryingAmount",
+    "issuers": 1840,
+    "why": "Angabe je Instrument mit dimensionalen Achsen. Eine Summe darüber doppelt oder unterschlägt, je nach Gliederung."
+   },
+   {
+    "concept": "us-gaap:DebtInstrumentFaceAmount",
+    "issuers": 1268,
+    "why": "Nominalbetrag je Instrument, nicht der Buchwert."
+   }
   ]
- }
+ },
+ "supersededRules": [
+  {
+   "id": "LONG_TERM_DEBT_FALLBACK",
+   "until": "2026-12-05",
+   "replacedBy": "ONE_SIDE_AS_ZERO",
+   "note": "Verbot galt einem Rückfall auf die langfristige Schuld, auch wenn kurzfristige Konzepte gemeldet waren. ONE_SIDE_AS_ZERO greift nur, wenn die andere Seite überhaupt kein Konzept hat."
+  }
+ ]
 }

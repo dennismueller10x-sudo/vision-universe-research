@@ -14,58 +14,58 @@
    "id": "above200",
    "label": "Anteil über der 200-Tage-Linie",
    "why": "Die breiteste und langsamste der sechs. Sie sagt, wie viele Titel überhaupt in einem langfristig aufwärts gerichteten Kursbild stehen.",
-   "share": 0.33264617691154424,
-   "hits": 1775,
-   "observed": 5336,
+   "share": 0.3305227655986509,
+   "hits": 1764,
+   "observed": 5337,
    "coverage": 1
   },
   {
    "id": "above50",
    "label": "Anteil über der 50-Tage-Linie",
    "why": "Dieselbe Frage auf kürzerer Sicht. Weicht sie stark von above200 ab, ist die Lage im Umbruch - was hier beschrieben, aber nicht bewertet wird.",
-   "share": 0.37987256371814093,
-   "hits": 2027,
-   "observed": 5336,
+   "share": 0.3753044781712573,
+   "hits": 2003,
+   "observed": 5337,
    "coverage": 1
   },
   {
    "id": "trendBullish",
    "label": "Anteil mit aufwärts gerichtetem Trend",
    "why": "Die Trendklassifikation der bestehenden technischen Engine, nicht neu gerechnet.",
-   "share": 0.1606071964017991,
-   "hits": 857,
-   "observed": 5336,
+   "share": 0.16769720816938355,
+   "hits": 895,
+   "observed": 5337,
    "coverage": 1
   },
   {
    "id": "trendBearish",
    "label": "Anteil mit abwärts gerichtetem Trend",
    "why": "Die Gegenseite, immer mitveröffentlicht.",
-   "share": 0.5620314842578711,
-   "hits": 2999,
-   "observed": 5336,
+   "share": 0.5632377740303541,
+   "hits": 3006,
+   "observed": 5337,
    "coverage": 1
   },
   {
    "id": "near52wHigh",
    "label": "Anteil höchstens 10 % unter dem 52-Wochen-Hoch",
    "why": "Misst, ob die Stärke von vielen Titeln getragen wird oder von wenigen.",
-   "share": 0.1707271364317841,
-   "hits": 911,
-   "observed": 5336,
+   "share": 0.178752107925801,
+   "hits": 954,
+   "observed": 5337,
    "coverage": 1
   },
   {
    "id": "volatilityHigh",
    "label": "Anteil in hohem Volatilitätsregime",
    "why": "Steht neben den Trendmaßen, weil eine breite Aufwärtslage bei hoher Volatilität etwas anderes ist als bei ruhiger.",
-   "share": 0.4443403298350825,
-   "hits": 2371,
-   "observed": 5336,
+   "share": 0.44144650552744985,
+   "hits": 2356,
+   "observed": 5337,
    "coverage": 1
   }
  ],
- "universe": 5336,
+ "universe": 5337,
  "evaluatedRules": [
   {
    "ruleId": "regime.broad-weakness",
@@ -78,8 +78,8 @@
  },
  "notAForecast": "Dies ist eine Zustandsbeschreibung der Gegenwart. Es ist kein Timing-Signal, keine Empfehlung, keine Prognose und keine Aussage darüber, ob ein Einstieg jetzt günstig ist. Wer daraus eine Handlung ableitet, tut das ohne Grundlage in dieser Methodik.",
  "schemaVersion": "market-regime-1.0.0",
- "generatedAt": "2026-12-04T08:17:29.000Z",
- "asOf": "2026-12-03",
+ "generatedAt": "2026-12-05T10:24:33.000Z",
+ "asOf": "2026-12-04",
  "scope": {
   "universe": "Die Titel der veröffentlichten technischen Materialisierung. Das ist NICHT der Gesamtmarkt und kein Index: es ist das gemessene Produktuniversum, und die Zahlen beziehen sich ausschließlich darauf.",
   "source": "quant/data/product/technical-signals-v1",
@@ -134,12 +134,10 @@
   "minimumRequired": 12
  },
  "publishedObservation": {
-  "asOf": "2026-12-03",
+  "asOf": "2026-12-04",
   "rewritten": false,
-  "publishedRegime": "BROAD_WEAKNESS",
-  "publishedUniverse": 5339,
-  "measuredNowOver": 5336,
-  "note": "Die veroeffentlichte Beobachtung dieses Stichtags bleibt unveraendert. Heute wuerde derselbe Tag ueber eine andere Grundgesamtheit gemessen - ein Anteil laesst sich nicht erweitern, und ein veroeffentlichter Vergangenheitswert wird nicht umgeschrieben."
+  "written": true,
+  "measuredNowOver": 5337
  },
  "history": {
   "measure": "above200",
@@ -378,6 +376,11 @@
     "asOf": "2026-12-03",
     "share": 0.33245926203408876,
     "observed": 5339
+   },
+   {
+    "asOf": "2026-12-04",
+    "share": 0.3305227655986509,
+    "observed": 5337
    }
   ]
  }
