@@ -107,6 +107,36 @@
   }
   function mfoot(href, name) { return '<a class="k-btn k-mt16 k-tap" style="width:100%" href="' + esc(href) + '">Im Modul ' + name + " öffnen</a>"; }
   function dateDe(iso) { return iso ? F.dateShort(iso) + String(iso).slice(0, 4) : ""; }
+  function mio(x) { return x >= 1e9 ? num(x / 1e9, 2) + " Mrd." : x >= 1e6 ? num(x / 1e6, 1) + " Mio." : num(x, 0); }
+  /* Leerverkäufe: Zeilen des Abschnitts und des Fensters (dieselben Aussagen, im Fenster mit Erklärung). */
+  function shortRows(sd, explain) {
+    var r = [];
+    if (sd.shares != null) r.push(["Leer verkaufte Aktien", mio(sd.shares) + (sd.change != null ? " · " + F.pct(sd.change, 1) + " zum Stichtag davor" : ""),
+      "Offene Short-Position zum Stichtag " + dateDe(sd.siDate) + " (FINRA, zweimal im Monat)."]);
+    if (sd.daysToCover != null) r.push(["Days to Cover", num(sd.daysToCover, 1) + (sd.daysToCover === 1 ? " Tag" : " Tage"),
+      "So viele Handelstage bräuchte es, die offene Short-Position mit dem durchschnittlichen Tagesumsatz zurückzukaufen (FINRA, mindestens 1)."]);
+    if (sd.volume) r.push(["Short-Anteil am Umsatz", num(sd.volume.ratio, 0) + " %" + (sd.volume.avg20 != null && sd.volume.days > 1 ? " · Ø " + sd.volume.days + " Tage " + num(sd.volume.avg20, 0) + " %" : ""),
+      "Anteil der als Leerverkauf gemeldeten Umsätze an den FINRA-Meldestellen am " + dateDe(sd.volume.date) + ". Enthält Geschäfte von Market Makern; 40–50 % sind üblich und für sich keine Aussage."]);
+    if (sd.threshold) r.push(["Reg-SHO-Liste", sd.threshold.on ? "Ja, seit " + sd.threshold.days + (sd.threshold.days === 1 ? " Handelstag" : " Handelstagen") : "Nein",
+      "Liste der Börse für Aktien mit anhaltenden Lieferausfällen bei Leerverkäufen (Stand " + dateDe(sd.threshold.date) + ")."]);
+    return r.map(function (x) { return '<div class="k-row" style="align-items:flex-start;flex-direction:column;gap:2px"><div class="k-fl k-g8" style="width:100%"><b class="k-sm k-f1">' + x[0] + '</b><span class="k-sm k-b7" style="text-align:right">' + esc(x[1]) + "</span></div>" + (explain ? '<p class="k-xs k-mut">' + esc(x[2]) + "</p>" : "") + "</div>"; }).join("");
+  }
+  function shortHead(sd) {
+    return sd.pct != null
+      ? '<div class="k-fl k-g10 k-mt4" style="align-items:center;flex-wrap:wrap"><span class="k-num" style="font-size:38px">' + num(sd.pct, 1) + " %</span>" + (sd.level ? tonePill(sd.level.word, "mid") : "") + '</div><div class="k-xs k-mut k-b7">der ausstehenden Aktien · Stichtag ' + esc(dateDe(sd.siDate)) + "</div>"
+      : '<p class="k-sm k-sec k-mt4">Short-Quote nicht berechnet: ' + (sd.quoteReason === "SPLIT_AFTER_SHARE_COUNT" ? "Nach dem Stichtag der gemeldeten Aktienzahl gab es einen Split." : "Keine geprüfte Zahl ausstehender Aktien.") + "</p>";
+  }
+  /* Stufen im Verlauf (core/data/factor-moves-v1): seit wann jede Stufe gilt, und die bestätigten Wechsel. */
+  function movesHtml(mv) {
+    if (!mv) return "";
+    return '<div class="k-eb k-mt16">Stufen im Verlauf</div>' + mv.items.map(function (x) {
+      return '<div class="k-row" style="gap:8px"><span class="k-sm k-f1" style="min-width:0">' + esc(x.label) + '</span><span class="k-pill sm ' + (x.strong ? "" : "dk") + '" style="text-transform:none;letter-spacing:0">' + esc(x.word) + '</span><span class="k-xs k-mut" style="width:92px;text-align:right">' + (x.sinceStart ? "seit mind. " : "seit ") + esc(F.dateShort(x.since)) + (x.prev && !x.sinceStart ? "<br>vorher " + esc(x.prev) : "") + "</span></div>";
+    }).join("") +
+      (mv.events.length ? '<div class="k-eb k-mt12">Wechsel</div>' + mv.events.map(function (e) {
+        return '<div class="k-fl k-g8 k-mt4 k-sm"><span class="k-mut" style="width:48px">' + esc(F.dateShort(e.date)) + '</span><span class="k-f1">' + esc(e.label) + '</span><span class="k-b7' + (e.up ? " k-lc" : "") + '">' + esc(e.from) + " → " + esc(e.to) + "</span></div>";
+      }).join("") : "") +
+      '<p class="k-xs k-mut k-mt8">Verlauf ab ' + esc(dateDe(mv.firstDay)) + '. Ein Wechsel zählt, wenn eine Aktie drei Tagesstände in Folge in einer anderen Stufe liegt; kurzes Pendeln an einer Grenze zählt nicht. Beschreibung, keine Empfehlung.</p>';
+  }
   var SHEETS = {
     fundamental: function (v) {
       var m = v.modules.fundamental, tr = v.tracks[0];
@@ -122,7 +152,7 @@
       return mhead(v, "quant", "Quant", m.word, "mid") + '<div class="k-fl k-g12 k-mt12">' + D.radar(K.map(function (k) { return m.profile[k]; }), 140) + '<div class="k-f1" style="min-width:0">' + rows.map(function (k) {
         var x = m.profile[k];
         return '<div class="k-mt4"><div class="k-fl k-sb k-xs k-b7 k-g6"><span>' + esc(L[k]) + "</span><span>" + x + '</span></div><div class="k-bar ' + (m.strongKeys && m.strongKeys[k] ? "l" : "") + '" style="height:6px;margin-top:2px"><i style="width:' + x + '%"></i></div></div>';
-      }).join("") + '</div></div><p class="k-xs k-mut k-mt12">Werte 0–100 je Eigenschaft. Stark heißt: höher als ' + S.model.STRONG + " % der bewerteten US-Aktien bei dieser Eigenschaft (Rang, nicht der Wert selbst). Eine Gesamtnote gibt es bewusst nicht.</p>" + mfoot(m.href, "Quant");
+      }).join("") + '</div></div><p class="k-xs k-mut k-mt12">Werte 0–100 je Eigenschaft. Stark heißt: höher als ' + S.model.STRONG + " % der bewerteten US-Aktien bei dieser Eigenschaft (Rang, nicht der Wert selbst). Eine Gesamtnote gibt es bewusst nicht.</p>" + movesHtml(m.moves) + mfoot(m.href, "Quant");
     },
     technical: function (v) {
       var m = v.modules.technical, vals = (state.daily || []).map(function (p) { return p[1]; }), p = v.price && v.price.value, rows = [];
@@ -180,9 +210,17 @@
           return '<div class="k-fl k-g10 k-mt8"><span class="k-num k-lc" style="font-size:28px;width:56px">' + r.rank + '.</span><div class="k-f1" style="min-width:0"><b class="k-sm">' + esc(titleCase(r.title)) + '</b><div class="k-bar l k-mt4" style="height:6px"><i style="width:' + Math.max(3, Math.round((1 - (r.rank - 1) / r.of) * 100)) + '%"></i></div></div><span class="k-xs k-mut">von ' + num(r.of, 0) + "</span></div>";
         }).join("") + '<p class="k-xs k-mut k-mt12">Platz nach der Regel der Reihe. Die Wörter oben sind Discovers Story. Keine Empfehlung.</p>' : '<p class="k-sm k-sec k-mt12">Anlass, Kurs und Unternehmen im Überblick.</p>') + mfoot(m.href, "Discover");
     },
+    short: function (v) {
+      var sd = v.shortData;
+      return '<div class="k-fl k-g10"><h2 class="k-f1" style="font-size:24px">Leerverkäufe</h2>' + xbtn() + "</div>" + shortHead(sd) +
+        (sd.history.length > 1 ? '<div class="k-mt12 ak-bars">' + D.bars(sd.history.map(function (p) { return p[1]; }), 358, 90) + '</div><div class="k-fl k-sb k-xs k-mut k-b7 k-mt4"><span>' + esc(F.dateShort(sd.history[0][0])) + "</span><span>" + esc(F.dateShort(sd.history[sd.history.length - 1][0])) + "</span></div>" : "") +
+        '<div class="k-mt8">' + shortRows(sd, true) + "</div>" +
+        '<p class="k-xs k-mut k-mt12">Short-Quote: offene Short-Position geteilt durch die ausstehenden Aktien' + (sd.sharesBase ? " (" + mio(sd.sharesBase.sh) + " laut Bericht zum " + esc(dateDe(sd.sharesBase.end)) + ")" : "") +
+        ". Einordnung der Höhe: unter 5 % gering, ab 5 % erhöht, ab 10 % hoch, ab 20 % sehr hoch. Angaben Dritter (FINRA, Nasdaq, NYSE). Beschreibung, keine Empfehlung.</p>";
+    },
     hinweise: function (v) {
       var rows = [["Kurse", v.asOf.kurs ? "Schluss " + F.dateShort(v.asOf.kurs) + v.asOf.kurs.slice(0, 4) : null], ["Geschäftszahlen", v.asOf.zahlen ? "Pflichtmeldungen bis " + F.dateShort(v.asOf.zahlen) : null],
-        ["Eigenschaften (Quant)", v.asOf.quant ? F.dateShort(v.asOf.quant) + v.asOf.quant.slice(0, 4) : null], ["Methoden", v.asOf.supertrader ? F.dateShort(v.asOf.supertrader) + v.asOf.supertrader.slice(0, 4) : null], ["Investoren", v.asOf.fonds ? "Depots zum " + F.dateShort(v.asOf.fonds) + v.asOf.fonds.slice(0, 4) : null]];
+        ["Eigenschaften (Quant)", v.asOf.quant ? F.dateShort(v.asOf.quant) + v.asOf.quant.slice(0, 4) : null], ["Leerverkäufe (FINRA)", v.asOf.short ? "Stichtag " + F.dateShort(v.asOf.short) + v.asOf.short.slice(0, 4) : null], ["Methoden", v.asOf.supertrader ? F.dateShort(v.asOf.supertrader) + v.asOf.supertrader.slice(0, 4) : null], ["Investoren", v.asOf.fonds ? "Depots zum " + F.dateShort(v.asOf.fonds) + v.asOf.fonds.slice(0, 4) : null]];
       var N = root.VUUI && root.VUUI.legalNotice && root.VUUI.legalNotice("stock");
       return '<div class="k-fl k-g10"><h2 class="k-f1" style="font-size:24px">Daten &amp; Hinweise</h2>' + xbtn() + "</div>" + (N ? '<p class="k-sm k-sec k-mt8">' + esc(N.text) + "</p>" : "") +
         rows.filter(function (r) { return r[1]; }).map(function (r) { return '<div class="k-row"><div style="width:8px;height:8px;border-radius:9px;background:#c8f531;flex:none"></div><b class="k-f1">' + r[0] + '</b><span class="k-sm k-mut">' + esc(r[1]) + "</span></div>"; }).join("") +
@@ -193,7 +231,7 @@
       kehrt die Adresse auf /aktie/#/<T> zurück – ohne neuen Eintrag im Verlauf und ohne Neuladen. */
   function openSheet(id) {
     var v = state && state.view;
-    if (!v || !SHEETS[id] || (id !== "hinweise" && !v.modules[id])) return null;
+    if (!v || !SHEETS[id] || (id === "short" ? !v.shortData : id !== "hinweise" && !v.modules[id])) return null;
     /* Erst das leere Fenster, dann der Inhalt: die Grafik des Technical-Fensters richtet sich nach seiner Breite. */
     var el = S.ui.popup("vsk-m", "");
     if (!el) return null;
@@ -237,6 +275,12 @@
       return '<div data-ak-pane="' + tr.id + '"' + (i ? " hidden" : "") + '><div class="k-fl k-g10 k-mt12" style="align-items:flex-end"><span class="k-num" style="font-size:38px">' + esc(F.compact(tr.value, "USD")) + "</span>" + chg(tr.growthPct) + '</div><div class="k-mt12 ak-bars">' + D.bars(p.map(function (x) { return x.v; }), 374, 130) + '</div><div class="k-fl k-sb k-xs k-mut k-b7 k-mt4"><span>' + p[0].fy + "</span>" + (p.length > 3 ? "<span>" + mid.fy + "</span><span>" + mid2.fy + "</span>" : "") + "<span>" + tr.fy + "</span></div></div>";
     }).join("") + "</div></div>";
   }
+  function shortHtml(v) {
+    var sd = v.shortData;
+    if (!sd) return "";
+    return sh("Leerverkäufe", "Erklärung", 'data-ak-sheet="short"') + '<div class="k-px"><button type="button" class="k-tile k-tap" data-ak-sheet="short" aria-haspopup="dialog" style="width:100%;text-align:left;display:block" id="ak-short"><div class="k-eb">Short-Quote</div>' + shortHead(sd) +
+      (sd.history.length > 1 ? '<div class="k-mt8 ak-bars">' + D.bars(sd.history.map(function (p) { return p[1]; }), 374, 70) + "</div>" : "") + '<div class="k-mt8">' + shortRows(sd, false) + '</div><p class="k-xs k-mut k-mt8">Angaben Dritter (FINRA, Börsen). Keine Empfehlung.</p></button></div>';
+  }
   function poster(c) {
     var up = isNum(c.return12M) ? c.return12M >= 0 : true;
     return '<a class="k-tile k-tap" style="width:128px;padding:12px" href="/aktie/#/' + encodeURIComponent(c.ticker) + '" data-vu-stock="' + esc(c.ticker) + '" data-vu-stock-name="' + esc(c.name) + '">' + D.logo(c.ticker) + '<div class="k-b8 k-mt8" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">' + esc(c.name) + '</div><div class="k-mt8" style="height:38px" data-ak-spark="' + esc(c.ticker) + '" data-up="' + up + '">' + D.line(c.path, 104, 38, { dot: false, sw: 2, fill: up }) + '</div><div class="k-mt8">' + chg(c.return12M) + "</div></a>";
@@ -251,7 +295,7 @@
       storyHtml(v) +
       (n ? sh("Analyse aus " + n + " Modulen", "") .replace("</h2>", "</h2>" + (note ? "<span>" + esc(note) + "</span>" : "")) + '<div class="k-px" id="ak-mods" style="display:grid;grid-template-columns:1fr 1fr;gap:10px">' + modulesHtml(v) + "</div>" : "") +
       (d ? '<div class="k-px k-mt8"><button type="button" class="k-tile k-tap k-fl k-g10" data-ak-sheet="discover" aria-haspopup="dialog" style="padding:12px 14px;text-align:left"><div class="k-hud" style="width:30px;height:30px;border-radius:9px">' + D.icon("discover", 17) + '</div><div class="k-f1"><b class="k-sm">Discover</b><div class="k-xs k-mut" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">' + (d.best ? "Platz " + d.best.rank + " · " + esc(titleCase(d.best.title)) : "Anlass, Kurs und Unternehmen im Überblick") + "</div></div>" + (d.rows ? '<span class="k-pill">' + d.rows + (d.rows === 1 ? " Reihe" : " Reihen") + "</span>" : "") + "</button></div>" : "") +
-      businessHtml(v) +
+      businessHtml(v) + shortHtml(v) +
       (v.news.length ? '<div class="k-sh"><h2>Aus den News</h2><a class="k-tap" href="/insights/"><span>Alle ›</span></a></div><div class="k-rail">' + v.news.map(function (a) {
         return '<a class="k-cover k-tap" href="' + esc(a.href) + '" style="width:270px;height:170px">' + (a.image ? '<img data-src="' + esc(a.image) + '" alt="" decoding="async">' : "") + '<div class="sc"></div><div class="ct2">' + (a.tag ? '<span class="k-pill sm">' + esc(a.tag) + "</span>" : "") + '<div class="k-b8 k-mt4" style="line-height:1.1">' + esc(a.title) + "</div></div></a>";
       }).join("") + "</div>" : "") +
