@@ -354,7 +354,7 @@
     return { dir: dir, pct: prev !== 0 && !flip ? (v - prev) / Math.abs(prev) : null, signFlip: flip };
   }
   /* Gruende der Screener-Spalte nv (products/screener/producer/build-universe.mjs#negativeValues). */
-  var NV_NOTE = { LOSS: 'Verlust', NEG_EBITDA: 'EBITDA negativ', NEG_FCF: 'FCF negativ', NEG_EQUITY: 'Eigenkapital negativ', EPS_SHRINK: 'Gewinn schrumpft', NO_EPS: 'kein Gewinn je Aktie gemeldet',
+  var NV_NOTE = { LOSS: 'Verlust', NEG_EBITDA: 'EBITDA negativ', NEG_FCF: 'FCF negativ', NEG_EQUITY: 'Eigenkapital negativ', EPS_SHRINK: 'Gewinn schrumpft', NO_EPS: 'kein Gewinn je Aktie gemeldet', NO_EPS_GROWTH: 'kein vergleichbarer Gewinn vor 3 Jahren', FIN_NA: 'für Banken und Versicherer nicht definiert',
     NO_DEBT_REPORTED: 'keine Schulden gemeldet',
     EST_NO_DEBT: 'geschätzt, keine Schulden gemeldet', EST_EBITDA_DA_QUARTERS: 'EBITDA geschätzt: Abschreibungen aus Quartalen hochgerechnet', EST_EBITDA_EBIT: 'EBITDA geschätzt: EBIT, Abschreibungen nicht gemeldet',
     SMALL_REVENUE: 'Umsatz unter 50 Mio. $', OUT_OF_BAND: 'Extremwert', FINANCIAL: 'Bilanzgeschäft', REVENUE_FRAGMENT: 'Umsatz unvollständig gemeldet', CHECK_FAILED: 'Prüfung nicht bestanden',
@@ -512,7 +512,7 @@
     pb: { calc: function (x) { return x.equity > 0 ? x.mcap / x.equity : null; }, miss: function (x) { return isNum(x.equity) ? 'NEGATIVE_EQUITY' : 'NO_BASE'; } },
     ev_sales: { needs: 'ev', calc: function (x) { return x.ev > 0 && x.revenue > 0 ? x.ev / x.revenue : null; }, miss: function (x) { return !(x.ev > 0) ? 'NEGATIVE_EV' : isNum(x.revenue) ? 'NOT_POSITIVE_BASE' : 'NO_BASE'; } },
     ev_ebitda: { needs: 'ev', calc: function (x) { return x.ev > 0 && x.ebitda > 0 ? x.ev / x.ebitda : null; }, miss: function (x) { return x.financial ? 'NOT_APPLICABLE_FINANCIAL' : !(x.ev > 0) ? 'NEGATIVE_EV' : isNum(x.ebitda) ? 'NOT_POSITIVE_BASE' : 'NO_BASE'; } },
-    fcf_yield: { calc: function (x) { return isNum(x.fcf) ? x.fcf / x.mcap : null; }, miss: function () { return 'NO_BASE'; } },
+    fcf_yield: { calc: function (x) { return isNum(x.fcf) ? x.fcf / x.mcap : null; }, miss: function () { return 'NO_FCF_REPORTED'; } },
     dividend_yield: { calc: function (x) { return x.dividends > 0 ? x.dividends / x.mcap : null; }, miss: function (x) { return isNum(x.dividends) ? 'NO_DIVIDEND' : 'NO_DIVIDEND_REPORTED'; } }
   };
   /* Banken und Versicherer (SIC-Bereiche der Registry-Branchen BANK und INSURER, quant/config/sec-metric-registry.json):
@@ -561,7 +561,8 @@
           filed: x.src ? x.src.filed : null, accn: x.src ? x.src.accn : null };
         if (h.from === 'pe') { var p = peBy[x.fy]; if (!p) { r.reason = 'NO_EPS'; return r; } r.v = p.v; r.reason = p.reason; r.price = p.price; r.priceDate = p.priceDate; r.eps = p.eps; r.epsReported = p.epsReported; r.factor = p.factor; r.filed = p.filed; r.accn = p.accn; return r; }
         if (x.reason) { r.reason = x.reason; return r; }
-        if (h.needs === 'ev' && !isNum(x.ev)) { r.reason = 'NO_DEBT_DATA'; return r; }
+        if (h.needs === 'ev' && x.financial) { r.reason = 'NOT_APPLICABLE_FINANCIAL'; return r; }
+        if (h.needs === 'ev' && !isNum(x.ev)) { r.reason = !isNum(x.debt) && isNum(x.cash) ? 'NO_DEBT_REPORTED' : 'NO_DEBT_DATA'; return r; }
         var v = h.calc(x);
         if (isNum(v)) r.v = v; else r.reason = h.miss ? h.miss(x) : 'NO_BASE';
         return r;
@@ -814,7 +815,7 @@
     SPLIT: 'Aktiensplit ohne Rückrechnung', CHECK_FAILED: 'Gegenprobe nicht bestanden', QUARTER_MISMATCH: 'Quartale ergeben nicht den Jahreswert', SHARE_BASIS_JUMP: 'Aktienbasis springt', NO_PRICE: 'kein Kurs nach dem Jahresbericht', NO_CHECK: 'keine Gegenprobe möglich', NO_SPLIT_EVIDENCE: 'kein Split-Beleg', NO_EPS: 'kein Gewinn je Aktie', NO_VERIFIED_YEAR: 'kein geprüftes Jahr', NOT_POSITIVE: 'Vorwert ≤ 0', TOO_SHORT: 'zu kurze Reihe', NO_DATA: 'keine Angabe',
     NO_SHARES: 'keine Aktienzahl', SHARE_CHECK_FAILED: 'Aktienzahl-Gegenprobe nicht bestanden', NO_DEBT_DATA: 'Schulden oder Kasse fehlen', NO_DEBT_REPORTED: 'keine Schulden gemeldet', NEGATIVE_EV: 'Unternehmenswert ≤ 0',
     NO_PUBLICATION_DATE: 'kein Datum des Jahresberichts', DERIVED_PER_SHARE: 'nur als Jahres- minus Neunmonatswert, je Aktie nicht exakt',
-    NEGATIVE_EQUITY: 'Eigenkapital ≤ 0', LOSS_FY: 'Verlust im Geschäftsjahr', NO_DIVIDEND_REPORTED: 'keine Dividende gemeldet', NOT_POSITIVE_BASE: 'Bezugsgröße ≤ 0', NO_BASE: 'Bezugsgröße fehlt', NOT_APPLICABLE_FINANCIAL: 'für Banken und Versicherer nicht definiert' };
+    NEGATIVE_EQUITY: 'Eigenkapital ≤ 0', LOSS_FY: 'Verlust im Geschäftsjahr', NO_DIVIDEND_REPORTED: 'keine Dividende gemeldet', NOT_POSITIVE_BASE: 'Bezugsgröße ≤ 0', NO_BASE: 'Bezugsgröße fehlt', NO_FCF_REPORTED: 'kein Free Cashflow gemeldet', NOT_APPLICABLE_FINANCIAL: 'für Banken und Versicherer nicht definiert' };
   /* Grundcodes, auch verbundene aus der Screener-Spalte nv ("A+B"); ohne Code der allgemeine Grund. */
   function reason(code) {
     if (!code) return 'nicht in den SEC-Meldungen';
