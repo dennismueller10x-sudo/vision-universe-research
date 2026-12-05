@@ -151,8 +151,8 @@
   function basisText(c) {
     if (!c) return '';
     if (c.basis === 'TTM') return 'LTM';
-    if (c.basis === 'MARKET') return 'aktuell';
-    return c.label || '';
+    if (c.basis === 'MARKET') return 'aktuell' + (c.note ? ', ' + c.note : '');
+    return (c.label || '') + (c.note ? ', ' + c.note : '');
   }
   /* Achsen-Skala: eine Einheit fuer alle Balken (z. B. "Mrd. $"), Zahlen ohne Einheit. */
   function scaleFor(def, vals, currency) {
@@ -1170,6 +1170,7 @@
   function stripSub(id, c, ctx) {
     if (!isNum(c.v)) return C.reason(c.reason);
     if (id === 'market_cap') return 'heute';
+    if (c.note) return c.note;
     if (id === 'pe') return isNum(ctx.snap.peMedian) ? 'Markt ' + C.fmt({ kind: 'multiple' }, ctx.snap.peMedian) : 'zum Schlusskurs';
     if (id === 'roic') return 'ROIC, ' + (c.label || '');
     return c.basis === 'TTM' ? '12 Monate' : c.label || '';
@@ -1452,7 +1453,7 @@
       /* Grosse Zahl, kleine Erklaerung (FX03): Zeitraum direkt daneben; Veraenderung und Stichtag in der Zeile darunter. */
       var chTxt = c.change ? C.changeText(def, c.change, cu).replace(/^[▲▼■◆]\s*/, '') : null;
       put(head, el('strong', { class: 'fu-big fu-num' + (none ? ' is-none' : ''), text: none ? 'keine Angabe' : val(def, c.v, cu) }),
-        el('span', { class: 'fu-mhead-s', text: none ? C.reason(c.reason) : c.basis === 'TTM' ? 'letzte 12 Monate' : c.basis === 'MARKET' ? c.label : c.label }),
+        el('span', { class: 'fu-mhead-s', text: none ? C.reason(c.reason) : c.basis === 'TTM' ? 'letzte 12 Monate' : c.note ? c.note + ' · ' + c.label : c.label }),
         !none && c.change ? el('p', { class: 'fu-mhead-c' }, [signPill(chTxt.replace(/^[+−]/, ''), c.change.dir === 'up' ? 1 : c.change.dir === 'down' ? -1 : 0), ' ggü. ' + (c.basis === 'TTM' ? 'Vorjahreszeitraum' : c.prevLabel || 'Vorjahr') + (c.basis === 'TTM' && c.through ? ' · bis ' + c.through.replace(/^FY(\d{4})Q(\d)$/, 'Q$2 GJ $1') : '')]) : null,
         asOfLine(def, c), c.split ? el('p', { class: 'vu-alert', role: 'note', text: 'Aktiensplit ohne Rückrechnung zwischen den Jahren – keine Veränderung berechnet.' }) : '');
     }
