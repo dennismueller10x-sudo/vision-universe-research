@@ -1,0 +1,191 @@
+{
+  "note": "Termine von Hand recherchiert (Owner 23.11.2026); Prüfregeln in engine.js#cardAgenda. Uhrzeiten deutscher Zeit.",
+  "agenda": [],
+  "editorial": {
+    "title": "Weniger Jobs, Bitcoin im freien Fall",
+    "sub": "Die US-Wirtschaft verlor im November 6.000 Stellen, die Arbeitslosenquote sank trotzdem auf 4,0 %. Bitcoin brach um 17 % ein, der Nasdaq 100 fiel um 2,6 %."
+  },
+  "items": [
+    {
+      "kicker": "Arbeitsmarkt",
+      "lead": true,
+      "title": "Stellenabbau statt Zuwachs",
+      "sub": "Erwartet waren rund 90.000 neue Stellen, tatsächlich gingen im November 6.000 verloren. September und Oktober wurden zusammen um 78.000 Stellen nach unten korrigiert. Die Arbeitslosenquote sank auf 4,0 %, den tiefsten Stand seit Januar 2025.",
+      "bars": {
+        "unit": "Tsd.",
+        "rows": [
+          {
+            "label": "Prognose November",
+            "value": 90
+          },
+          {
+            "label": "Ergebnis November",
+            "value": -6
+          },
+          {
+            "label": "Korrektur Sep./Okt.",
+            "value": -78
+          }
+        ]
+      },
+      "publisher": "BLS",
+      "source": "BLS (Arbeitsmarktbericht), Prognose laut X · @elerianm",
+      "published": "2026-12-04",
+      "url": "https://www.bls.gov/news.release/empsit.nr0.htm"
+    },
+    {
+      "kicker": "Stimme",
+      "title": "„Die Inflation gibt weiter den Ton an“",
+      "sub": "Nick Timiraos, Fed-Reporter des Wall Street Journal, zum Arbeitsmarktbericht.",
+      "quote": "Ein rätselhafter Arbeitsmarktbericht: Die Zahl der Stellen sank, aber auch die Arbeitslosenquote. Für die Fed ist die Quote der bessere Maßstab, also gibt weiter die Inflation den Ton an.",
+      "speaker": "Nick Timiraos, Wall Street Journal (übersetzt)",
+      "publisher": "Wall Street Journal",
+      "source": "Wall Street Journal, via X · @NickTimiraos",
+      "published": "2026-12-04",
+      "url": "https://x.com/NickTimiraos/status/2128865683492450607"
+    },
+    {
+      "kicker": "Krypto",
+      "title": "Bitcoin verliert fast zwei Drittel",
+      "sub": "Bitcoin fiel am Freitag auf 43.878 Dollar (Coinbase). Laut Bespoke lag der Absturz von 2022 bei 77 %, frühere Einbrüche bei rund 80 %. Charlie Bilello spricht von Panikverkäufen.",
+      "stats": [
+        {
+          "label": "Freitag",
+          "value": -17.1,
+          "unit": "%",
+          "sub": "Tagesschluss"
+        },
+        {
+          "label": "seit dem Hoch",
+          "value": -64.8,
+          "unit": "%",
+          "sub": "Hoch 05.10.2025"
+        },
+        {
+          "label": "Tiefpunkt 2022",
+          "value": -77,
+          "unit": "%",
+          "sub": "laut Bespoke"
+        }
+      ],
+      "publisher": "FRED",
+      "source": "FRED (Coinbase-Kurs), Anlass: X · @bespokeinvest und @charliebilello",
+      "published": "2026-12-04",
+      "url": "https://fred.stlouisfed.org/series/CBBTCUSD"
+    },
+    {
+      "kicker": "Chartvergleich",
+      "title": "Tech verliert Vorsprung auf den Dow",
+      "sub": "Seit dem Tief am 20. November liegt der Nasdaq 100 mit +7,5 % noch vor dem Dow Jones (+5,4 %), doch der Abstand schrumpft. Am Freitag verlor der Nasdaq 100 2,6 %, der Dow nur 0,8 %.",
+      "compare": {
+        "label": "Nasdaq 100 und Dow Jones seit 20. November",
+        "rebase": true,
+        "series": [
+          {
+            "label": "Nasdaq 100",
+            "points": [
+              [
+                "2026-11-20",
+                25028.98
+              ],
+              [
+                "2026-11-23",
+                26746.1
+              ],
+              [
+                "2026-11-24",
+                26214.17
+              ],
+              [
+                "2026-11-25",
+                26046.9
+              ],
+              [
+                "2026-11-27",
+                26726.39
+              ],
+              [
+                "2026-11-30",
+                27065.43
+              ],
+              [
+                "2026-12-01",
+                27523.77
+              ],
+              [
+                "2026-12-02",
+                27367.56
+              ],
+              [
+                "2026-12-03",
+                27610.99
+              ],
+              [
+                "2026-12-04",
+                26895.39
+              ]
+            ]
+          },
+          {
+            "label": "Dow Jones",
+            "points": [
+              [
+                "2026-11-20",
+                48147.33
+              ],
+              [
+                "2026-11-23",
+                49595.31
+              ],
+              [
+                "2026-11-24",
+                50018.7
+              ],
+              [
+                "2026-11-25",
+                50182.95
+              ],
+              [
+                "2026-11-27",
+                50774.94
+              ],
+              [
+                "2026-11-30",
+                50823.73
+              ],
+              [
+                "2026-12-01",
+                50935.33
+              ],
+              [
+                "2026-12-02",
+                51257.32
+              ],
+              [
+                "2026-12-03",
+                51156.87
+              ],
+              [
+                "2026-12-04",
+                50760.79
+              ]
+            ]
+          }
+        ]
+      },
+      "publisher": "FRED",
+      "source": "FRED (Nasdaq 100, Dow Jones)",
+      "published": "2026-12-04",
+      "url": "https://fred.stlouisfed.org/series/NASDAQ100"
+    },
+    {
+      "kicker": "Bewertung",
+      "title": "Bewertung des S&P 500 um 21 % gesunken",
+      "sub": "Laut Larry Adam von Raymond James ist das Kurs-Gewinn-Verhältnis des S&P 500 auf Sicht von zwölf Monaten seit Jahresbeginn um 21 % gefallen. Seit 2000 ist das erst das fünfte Jahr mit einem Rückgang von mehr als 20 %.",
+      "publisher": "X",
+      "source": "X · @dailychartbook (Raymond James, Larry Adam)",
+      "published": "2026-12-04",
+      "url": "https://x.com/dailychartbook/status/2128972770075894001"
+    }
+  ]
+}
