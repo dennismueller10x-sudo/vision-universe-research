@@ -249,7 +249,7 @@ def normalize_company(cik, raw_facts, registry, profile=None, filing_metadata=No
                                else {fiscal_period}):
                     observed_period_ends[(fiscal_year, period)][fact.end] += 1
 
-    factbook = CompanyFactBook(cik, calendar=calendar, profile=profile)
+    factbook = CompanyFactBook(cik, calendar=calendar, profile=profile, industry=industry)
     registry_version = registry.version
 
     for (metric_name, fiscal_year, fiscal_period, accession), entries in candidates.items():

@@ -159,7 +159,9 @@ NORMALIZATION_SCHEMA_VERSION = "1.0.0"
 #          (Owner 05.12.2026, Methodik fundamentals-debt-v1.1.0; Formel 1.4.0, Marke ONE_SIDE_REPORTED).
 # 1.17.0 — derived.py: EBITDA ohne operatives Ergebnis aus Ergebnis vor Steuern + Zinsaufwand + Abschreibungen
 #          (Marke EBIT_FROM_PRETAX; Formel 1.5.0).
-NORMALIZATION_LOGIC_VERSION = "1.17.0"
+# 1.18.0 — derived.py: nicht fuer Banken und Versicherer (Zinsaufwand ist dort operativ; Formel 1.5.1).
+#          Die Factbook kennt dafuer die Registry-Branche (normalize.py).
+NORMALIZATION_LOGIC_VERSION = "1.18.0"
 
 # Bumped by quant/config/sec-metric-registry.json itself; this is the minimum the
 # code understands.
@@ -172,7 +174,8 @@ METRIC_REGISTRY_MIN_VERSION = 1
 #         (Befund c, 16.11.2026), wo der Emittent sie meldet.
 # 1.4.0 — total_debt: fehlt einer Seite jedes Konzept, zaehlt sie als 0 (Owner 05.12.2026).
 # 1.5.0 — EBITDA: ohne operatives Ergebnis pretax_income + interest_expense + D&A (05.12.2026).
-FORMULA_VERSION = "1.5.0"
+# 1.5.1 — ... ausser fuer Banken und Versicherer (BANK, INSURER).
+FORMULA_VERSION = "1.5.1"
 
 # The SEC access adapter (endpoints, fair-access behaviour).
 PROVIDER_ADAPTER_VERSION = "sec-edgar-1.0.0"
@@ -196,7 +199,7 @@ NORMALIZATION_SOURCES = (
 # sha256 over NORMALIZATION_SOURCES, recorded when the version above was last
 # bumped. Update BOTH together.
 NORMALIZATION_SOURCE_DIGEST = (
-    "5cdf71f4cae5db6ce0831fbad67bee7f8e13741f14d61f7fc47c04cf44262c89"
+    "e86f66a84977d18e9961a096fedc3794952c0b5c5b5e34160377d8c9215ecfd6"
 )
 
 
