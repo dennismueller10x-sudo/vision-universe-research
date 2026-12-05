@@ -1,14 +1,14 @@
 {
   "schemaVersion": "freshness-health-1.0.0",
   "contractVersion": "freshness-contract-1.0.0",
-  "checkedAt": "2026-12-04T22:35:06.496Z",
+  "checkedAt": "2026-12-05T09:25:38.994Z",
   "target": "repository",
   "market": {
-    "state": "AFTER_HOURS",
-    "localDate": "2026-12-04",
-    "localTime": "17:35:06",
+    "state": "CLOSED",
+    "localDate": "2026-12-05",
+    "localTime": "04:25:38",
     "lastCompletedSession": "2026-12-04",
-    "currentSession": "2026-12-04",
+    "currentSession": null,
     "expectedIntradaySession": "2026-12-04"
   },
   "intraday": {
@@ -33,7 +33,7 @@
     },
     "dataState": "LAST_SESSION",
     "dataReason": "sessionCompleteNoLateTrades",
-    "dataLabel": "Heute · Schluss · letzter Kurs 16:55",
+    "dataLabel": "Letzter Handelstag · Freitag",
     "entries": 1403,
     "byState": {
       "LIVE": 0,
@@ -74,13 +74,13 @@
     "state": "OK"
   },
   "daily": {
-    "universeAsOf": "2026-12-03",
-    "generatedAt": "2026-12-04T07:46:06.411Z",
+    "universeAsOf": "2026-12-04",
+    "generatedAt": "2026-12-05T09:25:32.677Z",
     "state": "LAST_SESSION",
     "basis": "series",
     "summaryState": "LAST_SESSION",
-    "reason": "closePendingWithinGrace",
-    "label": "Schluss Do., 03.12. · Freitag folgt",
+    "reason": "lastCompletedSession",
+    "label": "Schluss Freitag",
     "seriesState": "LAST_SESSION",
     "summaryContradictsSeries": false,
     "expectedSession": "2026-12-04",
@@ -93,13 +93,13 @@
         "UNAVAILABLE": 0
       },
       "byReason": {
-        "closePendingWithinGrace": 39,
+        "lastCompletedSession": 39,
         "olderThanLastSession": 1
       },
       "staleSample": [
         "AES"
       ],
-      "seriesIndexCount": 5781
+      "seriesIndexCount": 5782
     }
   },
   "overall": "OK",
