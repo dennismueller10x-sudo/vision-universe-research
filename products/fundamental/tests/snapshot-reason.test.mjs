@@ -14,3 +14,10 @@ test('KGV-Grund: andere Gründe von Discover bleiben', () => {
   assert.equal(C.snapshot(stock('NO_CURRENT_SHARE_COUNT', -1), null).reasons.pe, 'NO_CURRENT_SHARE_COUNT');
   assert.equal(C.snapshot(stock('SOURCE_MISSING', 1), null).reasons.pe, 'SOURCE_MISSING');
 });
+test('Unternehmenswert ohne gemeldete Schulden: Grund „keine Schulden gemeldet“', () => {
+  const s = C.snapshot(stock('SOURCE_MISSING', 1), { totalDebt: null, ev: null, evSales: null, evEbitda: null, pb: 2 });
+  for (const k of ['ev', 'evSales', 'evEbitda']) assert.equal(C.reason(s.reasons[k]), 'keine Schulden gemeldet');
+  assert.equal(s.reasons.pb, undefined);
+  const t = C.snapshot(stock('SOURCE_MISSING', 1), { totalDebt: 5, ev: 10, evSales: 1, evEbitda: null });
+  assert.equal(t.reasons.ev, undefined);
+});

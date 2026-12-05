@@ -19,6 +19,7 @@ from .model import (
     NormalizedFact, Provenance, SOURCE_DERIVED, TRANSFORM_FORMULA,
     QUALITY_HIGH, QUALITY_MEDIUM, QUALITY_LOW,
     MISSING_INPUT, DIVISION_BY_ZERO, MIXED_CURRENCY, NOT_APPLICABLE_FOR_SECTOR,
+    MISSING_XBRL_CONCEPT,
 )
 from .restatements import POLICY_AS_OF_LATEST, to_instant
 from .version import FORMULA_VERSION
@@ -247,8 +248,21 @@ def reconstruct(resolver, fiscal_year, fiscal_period, as_of,
     if reported_debt.available:
         out["total_debt"] = reported_debt
     else:
-        emit("total_debt", ("long_term_debt", "short_term_debt"),
-             lambda lt, st: lt + st)
+        # Eine Seite als 0 (Owner 05.12.2026, Methodik fundamentals-debt-v1.1.0): Meldet der Emittent fuer diesen
+        # Stichtag nur die lang- ODER nur die kurzfristige Schuld und kennt die andere Seite ueberhaupt kein Konzept
+        # (MISSING_XBRL_CONCEPT), ist sie leer und zaehlt als 0 - Firmen lassen einen leeren Posten weg (Snowflake,
+        # CrowdStrike). Jeder andere Grund (Einheit, Periode, Branche) bleibt eine Luecke. Der Wert traegt die Marke
+        # ONE_SIDE_REPORTED:<seite>, damit er von einer vollstaendigen Summe unterscheidbar bleibt.
+        sides = {name: read(name) for name in ("long_term_debt", "short_term_debt")}
+        present = [name for name, fact in sides.items() if fact.available]
+        absent = [name for name, fact in sides.items() if not fact.available]
+        if len(present) == 1 and sides[absent[0]].reason == MISSING_XBRL_CONCEPT:
+            fact = emit("total_debt", (present[0],), lambda debt: debt)
+            if fact is not None:
+                fact.flags.append(f"ONE_SIDE_REPORTED:{present[0]}")
+        else:
+            emit("total_debt", ("long_term_debt", "short_term_debt"),
+                 lambda lt, st: lt + st)
 
     if read("short_term_investments").available:
         emit("net_debt", ("total_debt", "cash_and_equivalents", "short_term_investments"),
