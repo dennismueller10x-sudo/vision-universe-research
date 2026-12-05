@@ -1,58 +1,58 @@
 {
  "schemaVersion": "decision-intelligence-1.0.0",
- "generatedAt": "2026-12-04T08:35:14.461Z",
- "asOf": "2026-12-03",
+ "generatedAt": "2026-12-05T10:36:51.411Z",
+ "asOf": "2026-12-04",
  "measures": {
-  "RADAR_EVENTS_TOTAL": 1297,
+  "RADAR_EVENTS_TOTAL": 1446,
   "RADAR_EVENTS_BY_TYPE": {
-   "SETUP_CONFIRMED": 3,
-   "SETUP_NEW": 56,
-   "STRATEGY_MATCH_NEW": 29,
-   "NEW_52W_HIGH": 114,
-   "MOMENTUM_IMPROVED": 43,
-   "TREND_UP": 73,
-   "PATTERN_MATCH_NEW": 245,
-   "FACTOR_CHANGED": 178,
-   "RISK_RISING": 5,
-   "SETUP_WEAKENED": 72,
+   "SETUP_CONFIRMED": 10,
+   "SETUP_NEW": 93,
+   "STRATEGY_MATCH_NEW": 45,
+   "NEW_52W_HIGH": 171,
+   "MOMENTUM_IMPROVED": 127,
+   "TREND_UP": 54,
+   "PATTERN_MATCH_NEW": 372,
+   "FACTOR_CHANGED": 193,
+   "RISK_RISING": 2,
+   "SETUP_WEAKENED": 55,
    "SETUP_INVALIDATED": 0,
-   "STRATEGY_MATCH_LOST": 35,
-   "MOMENTUM_DETERIORATED": 177,
-   "TREND_DOWN": 94,
+   "STRATEGY_MATCH_LOST": 30,
+   "MOMENTUM_DETERIORATED": 54,
+   "TREND_DOWN": 67,
    "EVIDENCE_CHANGED": 173
   },
-  "SETUPS_TRACKED": 986,
-  "SETUP_TRANSITIONS": 11871,
-  "SETUP_TRANSITIONS_LATEST": 167,
+  "SETUPS_TRACKED": 1014,
+  "SETUP_TRANSITIONS": 12079,
+  "SETUP_TRANSITIONS_LATEST": 208,
   "BACKTEST_ELIGIBLE_RULES": 97,
   "BACKTEST_WITHHELD_RULES": 83,
   "HISTORICAL_REPLAY_COVERAGE": {
-   "universe": 5336,
-   "covered": 5048,
-   "available": 4136,
+   "universe": 5337,
+   "covered": 5049,
+   "available": 4124,
    "sufficient": {
-    "m1": 2078,
-    "m3": 2006,
-    "m6": 1949,
-    "m12": 1864
+    "m1": 2057,
+    "m3": 1985,
+    "m6": 1928,
+    "m12": 1842
    },
    "broad": {
-    "m6": 754
+    "m6": 737
    },
    "reasons": {
     "NOT_COVERED": 288,
-    "NO_PRICE_CONDITION_TODAY": 857,
-    "NO_COMPARABLE_CASE": 55
+    "NO_PRICE_CONDITION_TODAY": 860,
+    "NO_COMPARABLE_CASE": 65
    }
   },
-  "WATCHLIST_TRACKABLE_TITLES": 5301,
-  "ALERT_READY_EVENTS": 1297
+  "WATCHLIST_TRACKABLE_TITLES": 5297,
+  "ALERT_READY_EVENTS": 1446
  },
  "criteria": [
   {
    "question": "welche Aktien heute interessant werden",
    "pass": true,
-   "measured": "1021 Karten aus 1297 Ereignissen"
+   "measured": "1112 Karten aus 1446 Ereignissen"
   },
   {
    "question": "warum",
@@ -62,7 +62,7 @@
   {
    "question": "welches Setup vorliegt",
    "pass": true,
-   "measured": "5301 Titel mit Setup-Zustand"
+   "measured": "5297 Titel mit Setup-Zustand"
   },
   {
    "question": "wo Trigger / Invalidation / Ziele liegen",
@@ -72,12 +72,12 @@
   {
    "question": "wie sich der Zustand verändert",
    "pass": true,
-   "measured": "11871 gemessene Setup-Wechsel, 167 zum letzten Stand"
+   "measured": "12079 gemessene Setup-Wechsel, 208 zum letzten Stand"
   },
   {
    "question": "was historisch bei derselben Lage geschah",
    "pass": true,
-   "measured": "1949 Titel mit ≥ 10 abgeschlossenen 6-Monats-Fällen"
+   "measured": "1928 Titel mit ≥ 10 abgeschlossenen 6-Monats-Fällen"
   },
   {
    "question": "wie belastbar diese Evidenz ist",
@@ -103,27 +103,27 @@
    },
    "levels": {
     "entry": [
-     177,
-     198
+     150,
+     158
     ],
-    "stop": 249,
-    "invalidation": 249,
+    "stop": 177,
+    "invalidation": 177,
     "targets": [
      [
-      136,
-      150
+      124,
+      137
      ],
      [
-      123,
-      135
+      113,
+      123
      ]
     ],
     "trigger": "Kurs scheitert an der Entry Zone bzw. dem letzten Strukturhoch und erzeugt ein neues Lower Low.",
     "rr": {
-     "low": 0.38,
-     "high": 1.22,
-     "target2Low": 0.58,
-     "target2High": 1.47
+     "low": 0.48,
+     "high": 1.79,
+     "target2Low": 1,
+     "target2High": 2.37
     },
     "direction": "BEARISH"
    },
@@ -135,12 +135,14 @@
   {
    "ticker": "AAPL",
    "kind": "Großwert",
-   "radarEvents": [],
+   "radarEvents": [
+    "SETUP_WEAKENED"
+   ],
    "setup": {
-    "state": "SETUP_FORMING",
-    "since": "2026-11-23",
+    "state": "WATCH",
+    "since": "2026-12-04",
     "sinceIsLowerBound": false,
-    "previous": "WATCH"
+    "previous": "SETUP_FORMING"
    },
    "levels": {
     "entry": [
@@ -189,27 +191,27 @@
    },
    "levels": {
     "entry": [
-     505,
-     521
+     489,
+     501
     ],
     "stop": 567,
     "invalidation": 567,
     "targets": [
      [
-      441,
-      451
+      417,
+      442
      ],
      [
-      415,
-      439
+      294,
+      318
      ]
     ],
     "trigger": "Kurs scheitert an der Entry Zone bzw. dem letzten Strukturhoch und erzeugt ein neues Lower Low.",
     "rr": {
-     "low": 0.87,
-     "high": 1.74,
-     "target2Low": 1.06,
-     "target2High": 2.3
+     "low": 0.6,
+     "high": 1.27,
+     "target2Low": 2.19,
+     "target2High": 3.14
     },
     "direction": "BEARISH"
    },
@@ -237,8 +239,8 @@
      330,
      340
     ],
-    "stop": 364,
-    "invalidation": 364,
+    "stop": 363,
+    "invalidation": 363,
     "targets": [
      [
       308,
@@ -251,10 +253,10 @@
     ],
     "trigger": "Kurs scheitert an der Entry Zone bzw. dem letzten Strukturhoch und erzeugt ein neues Lower Low.",
     "rr": {
-     "low": 0.53,
-     "high": 1.33,
-     "target2Low": 0.68,
-     "target2High": 1.63
+     "low": 0.55,
+     "high": 1.39,
+     "target2Low": 0.7,
+     "target2High": 1.7
     },
     "direction": "BEARISH"
    },
@@ -311,9 +313,7 @@
   {
    "ticker": "AMD",
    "kind": "Großwert",
-   "radarEvents": [
-    "PATTERN_MATCH_NEW"
-   ],
+   "radarEvents": [],
    "setup": {
     "state": "NO_SETUP",
     "since": "2026-11-13",
@@ -323,7 +323,7 @@
    "levels": {
     "entry": [
      460,
-     500
+     510
     ],
     "stop": 610,
     "invalidation": 610,
@@ -340,9 +340,9 @@
     "trigger": "Kurs scheitert an der Entry Zone bzw. dem letzten Strukturhoch und erzeugt ein neues Lower Low.",
     "rr": {
      "low": 0.4,
-     "high": 1.27,
+     "high": 1.5,
      "target2Low": 1.47,
-     "target2High": 2.64
+     "target2High": 3
     },
     "direction": "BEARISH"
    },
@@ -359,7 +359,8 @@
    "ticker": "META",
    "kind": "Großwert",
    "radarEvents": [
-    "MOMENTUM_DETERIORATED"
+    "TREND_DOWN",
+    "MOMENTUM_IMPROVED"
    ],
    "setup": {
     "state": "NO_SETUP",
@@ -372,24 +373,24 @@
      596,
      608
     ],
-    "stop": 547,
-    "invalidation": 547,
+    "stop": 546,
+    "invalidation": 546,
     "targets": [
      [
       653,
-      699
+      707
      ],
      [
-      705,
-      731
+      747,
+      783
      ]
     ],
     "trigger": "Kurs haelt die Entry Zone bzw. das letzte Strukturtief und erzeugt ein neues Higher High.",
     "rr": {
-     "low": 0.74,
-     "high": 2.1,
-     "target2Low": 1.59,
-     "target2High": 2.76
+     "low": 0.73,
+     "high": 2.22,
+     "target2Low": 2.24,
+     "target2High": 3.74
     },
     "direction": "BULLISH"
    },
@@ -405,9 +406,7 @@
   {
    "ticker": "DXPE",
    "kind": "Small Cap",
-   "radarEvents": [
-    "PATTERN_MATCH_NEW"
-   ],
+   "radarEvents": [],
    "setup": {
     "state": "NO_SETUP",
     "since": "2026-10-20",
@@ -427,7 +426,7 @@
       142
      ],
      [
-      69,
+      70,
       81
      ]
     ],
@@ -436,7 +435,7 @@
      "low": 0.47,
      "high": 1.22,
      "target2Low": 2.5,
-     "target2High": 4.09
+     "target2High": 4.04
     },
     "direction": "BEARISH"
    },
@@ -468,20 +467,20 @@
     "invalidation": 87,
     "targets": [
      [
-      71.9,
-      73.8
-     ],
-     [
       67.8,
       69.6
+     ],
+     [
+      64,
+      65.6
      ]
     ],
     "trigger": "Kurs scheitert an der Entry Zone bzw. dem letzten Strukturhoch und erzeugt ein neues Lower Low.",
     "rr": {
-     "low": 0.19,
-     "high": 0.61,
-     "target2Low": 0.57,
-     "target2High": 1.04
+     "low": 0.57,
+     "high": 1.04,
+     "target2Low": 0.93,
+     "target2High": 1.45
     },
     "direction": "BEARISH"
    },
@@ -502,8 +501,8 @@
    },
    "levels": {
     "entry": [
-     58.7,
-     60.2
+     59.6,
+     60.7
     ],
     "stop": 67.6,
     "invalidation": 67.6,
@@ -513,16 +512,16 @@
       57.3
      ],
      [
-      35.4,
-      36.7
+      36.3,
+      37.6
      ]
     ],
     "trigger": "Kurs scheitert an der Entry Zone bzw. dem letzten Strukturhoch und erzeugt ein neues Lower Low.",
     "rr": {
-     "low": 0.16,
-     "high": 0.51,
-     "target2Low": 2.47,
-     "target2High": 3.35
+     "low": 0.29,
+     "high": 0.62,
+     "target2Low": 2.75,
+     "target2High": 3.54
     },
     "direction": "BEARISH"
    },
@@ -543,27 +542,27 @@
    },
    "levels": {
     "entry": [
-     50,
-     54
+     47,
+     52
     ],
     "stop": 65,
     "invalidation": 65,
     "targets": [
      [
-      39,
-      42
-     ],
-     [
       34,
       38
+     ],
+     [
+      2,
+      12
      ]
     ],
     "trigger": "Kurs scheitert an der Entry Zone bzw. dem letzten Strukturhoch und erzeugt ein neues Lower Low.",
     "rr": {
-     "low": 0.53,
-     "high": 1.36,
-     "target2Low": 0.8,
-     "target2High": 1.82
+     "low": 0.5,
+     "high": 1.38,
+     "target2Low": 1.94,
+     "target2High": 3.85
     },
     "direction": "BEARISH"
    },
