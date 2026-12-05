@@ -310,6 +310,10 @@
     var ltm = ltmOf(b, def);
     if (ltm && isNum(ltm.v)) { out.v = ltm.v; out.basis = 'TTM'; out.label = 'LTM'; out.end = ltm.end; out.prev = isNum(ltm.prev) ? ltm.prev : null; out.prevLabel = isNum(ltm.prev) ? 'Vorjahreszeitraum' : null; out.through = ltm.through; }
     out.change = changeOf(def, out.prev, out.v);
+    // Ohne Wert aus der Historie: Wert mit Grund aus der Screener-Spalte nv (zurueckgehaltene Marge, Schaetzung; Owner 05.12.2026).
+    var alt = !isNum(out.v) && def.u && ctx.snap && ctx.snap.nvAll ? ctx.snap.nvAll[def.u] : null;
+    if (alt && alt.v === null) { out.reason = alt.code; return out; } // nur der Grund, keine Ersatzzahl
+    if (alt) return { v: alt.v, basis: 'FY', label: 'letztes GJ', end: null, prev: null, prevLabel: null, fy: null, change: null, reason: null, note: nvNote(alt.code), estimated: alt.code.indexOf('EST_') >= 0 };
     return out;
   }
   function ltmPair(b, metric) {
@@ -349,9 +353,20 @@
     var flip = prev !== 0 && v !== 0 && (prev > 0) !== (v > 0);
     return { dir: dir, pct: prev !== 0 && !flip ? (v - prev) / Math.abs(prev) : null, signFlip: flip };
   }
+  /* Gruende der Screener-Spalte nv (products/screener/producer/build-universe.mjs#negativeValues). */
+  var NV_NOTE = { LOSS: 'Verlust', NEG_EBITDA: 'EBITDA negativ', NEG_FCF: 'FCF negativ', NEG_EQUITY: 'Eigenkapital negativ', EPS_SHRINK: 'Gewinn schrumpft', NO_EPS: 'kein Gewinn je Aktie gemeldet',
+    NO_DEBT_REPORTED: 'keine Schulden gemeldet',
+    EST_NO_DEBT: 'geschätzt, keine Schulden gemeldet', EST_EBITDA_DA_QUARTERS: 'EBITDA geschätzt: Abschreibungen aus Quartalen hochgerechnet', EST_EBITDA_EBIT: 'EBITDA geschätzt: EBIT, Abschreibungen nicht gemeldet',
+    SMALL_REVENUE: 'Umsatz unter 50 Mio. $', OUT_OF_BAND: 'Extremwert', FINANCIAL: 'Bilanzgeschäft', REVENUE_FRAGMENT: 'Umsatz unvollständig gemeldet', CHECK_FAILED: 'Prüfung nicht bestanden',
+    EST_INDUSTRY_MEDIAN: 'geschätzt: Branchenmedian, keine Herstellungskosten gemeldet',
+    EST_EBIT_FROM_PRETAX: 'geschätzt: Vorsteuerergebnis + Zinsen', EST_PRETAX_MARGIN: 'geschätzt: Vorsteuermarge' };
+  function nvNote(code) { var p = String(code || '').split('+'), out = []; for (var k = 0; k < p.length; k++) { if (!NV_NOTE[p[k]]) return null; out.push(NV_NOTE[p[k]]); } return out.join('; '); }
   function snapValue(def, ctx) {
     var s = ctx.snap || {}, v = s[def.snap];
     var d = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s.priceDate || '');
+    var alt = !isNum(v) && s.neg ? s.neg[def.snap] : null;
+    if (alt && alt.v === null) return { v: null, basis: 'MARKET', label: null, change: null, reason: alt.code };
+    if (alt) return { v: alt.v, basis: 'MARKET', label: d ? 'Schlusskurs vom ' + d[3] + '.' + d[2] + '.' + d[1] : 'aktueller Kurs', change: null, reason: null, note: nvNote(alt.code), estimated: alt.code.indexOf('EST_') >= 0 };
     return { v: isNum(v) ? v : null, basis: 'MARKET', label: d ? 'Schlusskurs vom ' + d[3] + '.' + d[2] + '.' + d[1] : 'aktueller Kurs', change: null, reason: isNum(v) ? null : (s.reasons && s.reasons[def.snap]) || null };
   }
   /** Bewertungsgrundlage: Discover-Bewertung (KGV, KUV, FCF-Rendite, Boersenwert) und Screener-Universum (KBV, EV ...). */
@@ -370,6 +385,15 @@
     out.dividendYield = gz && gz.dividendenRenditeStatus === 'CALCULATED' && isNum(gz.dividendenRendite) ? gz.dividendenRendite : null;
     if (gz && !isNum(out.dividendYield)) out.reasons.dividendYield = 'NO_DIVIDEND';
     if (!urow) ['pb', 'ev', 'evSales', 'evEbitda', 'pFcf', 'peg'].forEach(function (k) { out.reasons[k] = 'UNIVERSE_MISSING'; });
+    // Leere Bewertung: rechnerischer Wert mit Grund aus der Screener-Spalte nv (negativer Nenner, geschaetzte Schulden; Owner 05.12.2026).
+    out.neg = {};
+    var nv = urow && Array.isArray(urow.nv) ? urow.nv : [];
+    out.nvAll = {};
+    for (var j = 0; j + 2 < nv.length; j += 3) {
+      if (!nvNote(nv[j + 2]) || !(isNum(nv[j + 1]) || nv[j + 1] === null)) continue;
+      out.nvAll[nv[j]] = { v: nv[j + 1], code: nv[j + 2] };
+      if (['pe', 'pb', 'ev', 'evSales', 'evEbitda', 'peg'].indexOf(nv[j]) >= 0 && !isNum(out[nv[j]])) out.neg[nv[j]] = out.nvAll[nv[j]];
+    }
     out.priceDate = stock && typeof stock.asOf === 'string' ? stock.asOf.slice(0, 10) : null;
     return out;
   }
@@ -791,7 +815,13 @@
     NO_SHARES: 'keine Aktienzahl', SHARE_CHECK_FAILED: 'Aktienzahl-Gegenprobe nicht bestanden', NO_DEBT_DATA: 'Schulden oder Kasse fehlen', NO_DEBT_REPORTED: 'keine Schulden gemeldet', NEGATIVE_EV: 'Unternehmenswert ≤ 0',
     NO_PUBLICATION_DATE: 'kein Datum des Jahresberichts', DERIVED_PER_SHARE: 'nur als Jahres- minus Neunmonatswert, je Aktie nicht exakt',
     NEGATIVE_EQUITY: 'Eigenkapital ≤ 0', LOSS_FY: 'Verlust im Geschäftsjahr', NO_DIVIDEND_REPORTED: 'keine Dividende gemeldet', NOT_POSITIVE_BASE: 'Bezugsgröße ≤ 0', NO_BASE: 'Bezugsgröße fehlt', NOT_APPLICABLE_FINANCIAL: 'für Banken und Versicherer nicht definiert' };
-  function reason(code) { return REASON[code] || 'keine Angabe'; }
+  /* Grundcodes, auch verbundene aus der Screener-Spalte nv ("A+B"); ohne Code der allgemeine Grund. */
+  function reason(code) {
+    if (!code) return 'nicht in den SEC-Meldungen';
+    if (REASON[code]) return REASON[code];
+    var parts = String(code).split('+').map(function (c) { return REASON[c] || NV_NOTE[c]; });
+    return parts.every(Boolean) ? parts.join('; ') : 'nicht in den SEC-Meldungen';
+  }
 
   /* Monat des Geschaeftsjahresendes ("endet Ende Januar"), aus dem letzten Jahresstichtag. */
   var MONTHS = ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'];
