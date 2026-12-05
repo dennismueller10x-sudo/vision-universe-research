@@ -157,7 +157,9 @@ NORMALIZATION_SCHEMA_VERSION = "1.0.0"
 #          Stichtags ab, wo der Emittent sie meldet (Befund c, 16.11.2026; Formel 1.3.0).
 # 1.16.0 — derived.py: Gesamtschulden aus EINER gemeldeten Seite, wenn die andere kein Konzept hat
 #          (Owner 05.12.2026, Methodik fundamentals-debt-v1.1.0; Formel 1.4.0, Marke ONE_SIDE_REPORTED).
-NORMALIZATION_LOGIC_VERSION = "1.16.0"
+# 1.17.0 — derived.py: EBITDA ohne operatives Ergebnis aus Ergebnis vor Steuern + Zinsaufwand + Abschreibungen
+#          (Marke EBIT_FROM_PRETAX; Formel 1.5.0).
+NORMALIZATION_LOGIC_VERSION = "1.17.0"
 
 # Bumped by quant/config/sec-metric-registry.json itself; this is the minimum the
 # code understands.
@@ -169,7 +171,8 @@ METRIC_REGISTRY_MIN_VERSION = 1
 # 1.3.0 — Nettoverschuldung zieht kurzfristige Wertpapiere desselben Stichtags ab
 #         (Befund c, 16.11.2026), wo der Emittent sie meldet.
 # 1.4.0 — total_debt: fehlt einer Seite jedes Konzept, zaehlt sie als 0 (Owner 05.12.2026).
-FORMULA_VERSION = "1.4.0"
+# 1.5.0 — EBITDA: ohne operatives Ergebnis pretax_income + interest_expense + D&A (05.12.2026).
+FORMULA_VERSION = "1.5.0"
 
 # The SEC access adapter (endpoints, fair-access behaviour).
 PROVIDER_ADAPTER_VERSION = "sec-edgar-1.0.0"
@@ -193,7 +196,7 @@ NORMALIZATION_SOURCES = (
 # sha256 over NORMALIZATION_SOURCES, recorded when the version above was last
 # bumped. Update BOTH together.
 NORMALIZATION_SOURCE_DIGEST = (
-    "258965fd1c89f77ec478e2463cb032360ab96eb61ecfc4b160211d80d15df957"
+    "5cdf71f4cae5db6ce0831fbad67bee7f8e13741f14d61f7fc47c04cf44262c89"
 )
 
 
