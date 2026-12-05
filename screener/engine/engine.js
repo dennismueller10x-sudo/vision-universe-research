@@ -24,6 +24,18 @@
   var QE = (global.VUCore && global.VUCore.QueryEngine) || (typeof require === 'function' ? require('../../core/query-engine.js') : null);
 
   // ------------------------------------------------------------ Dataset
+  /* Gruende der Spalte nv (products/screener/producer/build-universe.mjs#negativeValues). */
+  var NV_HINT = { LOSS: 'Verlust', NEG_EBITDA: 'EBITDA negativ', NEG_FCF: 'FCF negativ', NEG_EQUITY: 'Eigenkapital negativ', EPS_SHRINK: 'Gewinn schrumpft', NO_EPS: 'kein Gewinn je Aktie gemeldet', NO_EPS_GROWTH: 'kein vergleichbarer Gewinn vor 3 Jahren', FIN_NA: 'für Banken und Versicherer nicht definiert',
+    NO_DEBT_REPORTED: 'keine Schulden gemeldet',
+    EST_NO_DEBT: 'geschätzt, keine Schulden gemeldet', EST_EBITDA_DA_QUARTERS: 'EBITDA geschätzt: Abschreibungen aus Quartalen hochgerechnet', EST_EBITDA_EBIT: 'EBITDA geschätzt: EBIT, Abschreibungen nicht gemeldet',
+    SMALL_REVENUE: 'Umsatz unter 50 Mio. $', OUT_OF_BAND: 'Extremwert', FINANCIAL: 'Bilanzgeschäft', REVENUE_FRAGMENT: 'Umsatz unvollständig gemeldet', CHECK_FAILED: 'Prüfung nicht bestanden',
+    EST_INDUSTRY_MEDIAN: 'geschätzt: Branchenmedian, keine Herstellungskosten gemeldet',
+    EST_EBIT_FROM_PRETAX: 'geschätzt: Vorsteuerergebnis + Zinsen', EST_PRETAX_MARGIN: 'geschätzt: Vorsteuermarge' };
+  /* Zurueckgehaltene Bewertung (Spalte vq, products/screener/producer/build-universe.mjs#SHARE_BASIS_COLUMNS). */
+  var VQ_WITHHELD = ['mcap', 'ev', 'pe', 'peg', 'ps', 'pb', 'evSales', 'evEbitda', 'pFcf', 'fcfYield', 'eps'];
+  var VQ_HINT = { FOREIGN_FILER: 'zurückgehalten: ausländischer Emittent', NON_USD_REPORTING: 'zurückgehalten: Meldung nicht in US-Dollar', IMPLAUSIBLE_SHARE_BASIS: 'zurückgehalten: Aktienzahl nicht plausibel' };
+  /* Mehrere Gruende sind mit "+" verbunden (z. B. EST_NO_DEBT+NEG_EBITDA); unbekannte Codes -> kein Hinweis. */
+  function nvHint(code) { var p = String(code || '').split('+'), out = []; for (var k = 0; k < p.length; k++) { if (!NV_HINT[p[k]]) return null; out.push(NV_HINT[p[k]]); } return out.join('; '); }
   function createDataset(artifact) {
     if (!artifact || !artifact.cols || !Array.isArray(artifact.cols.s)) throw Error('INVALID_DATASET');
     var cols = artifact.cols;
@@ -38,6 +50,27 @@
     var n = ds.size, column = ds.column;
     ds.name = function (i) { return cols.n[i]; };
     ds.value = function (fieldId, i) { var c = column(fieldId); return c ? c[i] : null; };
+    /* Leere Kennzahl: rechnerischer Wert mit Grund aus der Spalte nv (negativer Nenner,
+       geschaetzte Schulden; nur Anzeige, Owner 05.12.2026). Filter und Ranglisten lesen ds.value. */
+    ds.alt = function (fieldId, i) {
+      var f = Fields.field(fieldId), nv = cols.nv && cols.nv[i];
+      if (!f || !f.col || !nv) return null;
+      for (var j = 0; j + 2 < nv.length; j += 3) if (nv[j] === f.col && (nv[j + 1] === null || typeof nv[j + 1] === 'number') && nvHint(nv[j + 2])) return { v: nv[j + 1], code: nv[j + 2], hint: nvHint(nv[j + 2]) };
+      return null;
+    };
+    /* Wert; sonst Naeherung mit Grund oder nur der Grund (nie ein Minus oder eine 0 als Ersatz, Owner 05.12.2026);
+       ohne bekannten Grund der allgemeine (zurueckgehaltene Bewertung, nicht in den SEC-Meldungen). */
+    var noFundamentals = function (i) { return ['revenue', 'cash', 'eps', 'netMargin'].every(function (c) { return !cols[c] || cols[c][i] === null || cols[c][i] === undefined; }); };
+    ds.text = function (fieldId, i, opts) {
+      var v = ds.value(fieldId, i);
+      if (v !== null && v !== undefined) return Fields.format(fieldId, v, opts);
+      var a = ds.alt(fieldId, i);
+      if (a) return a.v === null ? a.hint : Fields.format(fieldId, a.v, opts).replace(/^-/, '\u2212') + ' (' + a.hint + ')';
+      var f = Fields.field(fieldId), vq = cols.vq && cols.vq[i];
+      if (f && vq && vq !== 'OK' && VQ_WITHHELD.indexOf(f.col) >= 0) return VQ_HINT[vq] || 'Bewertung zurückgehalten';
+      if (f && f.source === 'fundamentals') return noFundamentals(i) ? 'keine SEC-Fundamentaldaten' : 'nicht in den SEC-Meldungen';
+      return Fields.format(fieldId, null);
+    };
     ds.coverage = function (fieldId) {
       var c = column(fieldId); if (!c) return 0;
       var k = 0; for (var j = 0; j < n; j++) if (c[j] !== null && c[j] !== undefined) k++; return k;

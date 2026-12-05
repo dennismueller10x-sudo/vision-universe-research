@@ -277,6 +277,26 @@
     return result('DQ-PQ-14', title, 1, f, 'Titel ' + agg.checked + ', Faktoren ' + agg.available + ', Boersenwerte ' + agg.withMarketCap + ', Mehrfachnotierungen ' + agg.multiListingGroups + ', Snapshots ' + (agg.snapshots || []).length + '.');
   }
 
+  /** DQ-PQ-15 (05.12.2026): Deckung je SEC-Kennzahl (Jahreswert) am Bestand mit aktuellen Fundamentaldaten.
+      Anlass: Gesamtschulden fehlten bei 47 % der Emittenten (Cloudflare, Snowflake, CrowdStrike ...), weil Wandelanleihen und
+      Schuldscheine nicht gemappt waren und eine fehlende Seite den Wert leerte (2.729 von 5.155; nach der Korrektur 4.253).
+      Nichts hat das gemeldet. Grenzen = Stand 05.12.2026 minus rund 5 Prozentpunkte (EBITDA nach Formel 1.5.1 ohne
+      Banken und Versicherer); faellt eine Kennzahl darunter, ist eine Zuordnung oder Ableitung kaputt. */
+  var SEC_FLOORS = { revenue: 0.78, net_income: 0.90, operating_income: 0.75, pretax_income: 0.81, ebitda: 0.68, depreciation_and_amortization: 0.75,
+    total_debt: 0.77, cash_and_equivalents: 0.93, stockholders_equity: 0.93, total_assets: 0.94, operating_cash_flow: 0.89, free_cash_flow: 0.80,
+    capital_expenditures: 0.80, eps_diluted: 0.84, shares_outstanding: 0.82, gross_profit: 0.50 };
+  function secMetricCoverage(coverage) {
+    var title = 'SEC-Kennzahlen: Deckung je Kennzahl nicht unter der Grenze (Stand 05.12.2026 minus 5 Pp.)';
+    var base = coverage && coverage.latestFundamentals, per = coverage && coverage.perMetric;
+    if (!(base > 0) || !per) return result('DQ-PQ-15', title, 0, []);
+    var f = [];
+    Object.keys(SEC_FLOORS).forEach(function (m) {
+      var n = per[m] && per[m].annual, share = (n || 0) / base;
+      if (share < SEC_FLOORS[m]) f.push(m + ' ' + (n || 0) + ' von ' + base + ' (' + pct(share) + ', Grenze ' + pct(SEC_FLOORS[m]) + ')');
+    });
+    return result('DQ-PQ-15', title, Object.keys(SEC_FLOORS).length, f, 'Bestand mit aktuellen Fundamentaldaten ' + base + '.');
+  }
+
   return { universeList, marketStatus, benchmarkNotInUniverse, observationSummary, secUniverse, technicalV3, duplicateResolutionSeries, requiredSearchTitles, totalReturnMeasurement, factorCoverage, serviceCoverage,
-    calendarReferenceSeries, calendarWindowCoverage, factorEvidenceBreadth };
+    calendarReferenceSeries, calendarWindowCoverage, factorEvidenceBreadth, secMetricCoverage, SEC_FLOORS };
 });

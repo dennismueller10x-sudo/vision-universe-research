@@ -128,12 +128,123 @@ export const COLUMNS = [
   'fQuality', 'fGrowth', 'fMomentum', 'fValue', 'fProfitability', 'fRevisions', 'fRisk', 'vq',
   'tiOut', 'tiStr', 'tiEw',
   'twAtr', 'twAdx', 'twSt', 'twPsar', 'twCloud', 'twAroon', 'twWr', 'twCmf', 'twStoch', 'twCci', 'twMfi', 'twSqz', 'twSpike', 'twObv', 'twForm', 'twFormC', 'twEma200', 'twDistEma200', 'twFormO',
-  'stMeth', 'stV1', 'stStage', 'fAvail',
+  'stMeth', 'stV1', 'stStage', 'fAvail', 'nv',
   /* Alle Technical-Kriterien (Tageschart) auch im Hauptscreener (Owner 09.11.2026), aus technical/data/screener-v1.json uebernommen */
   'tqAboveSma150', 'tqSma150AboveSma200', 'tqSma50AboveSma150', 'tqDistSma150', 'tqSma200Rising', 'tqSma200Slope21', 'tqAboveEma20', 'tqAboveEma50', 'tqStructure', 'tqNewLow52w', 'tqNewHigh200w', 'tqDistHigh200w', 'tqRoc21', 'tqRoc63', 'tqRoc126', 'tqRoc252', 'tqConnorsRsi', 'tqZScore20', 'tqElderImpulse', 'tqVortexBull', 'tqHmaRising', 'tqDistChandelierLong', 'tqNewHigh20d', 'tqNewLow20d', 'tqChoppiness14', 'tqHistVol20', 'tqUlcer14', 'tqRs3m', 'tqRs6m', 'tqRsPositive', 'tqVolAboveAvg', 'tqInsideBar', 'tqNr7', 'tqCandleBullish', 'tqCandleBearish', 'tqCandleNeutral', 'tqFormationConfirmedUp', 'tqFormationConfirmedDown', 'tqGoldenCrossDays', 'tqDeathCrossDays', 'tqCrossAboveSma200Days', 'tqCrossBelowSma200Days', 'tqRsiExitOversoldDays', 'tqRsiExitOverboughtDays', 'tqNewHigh52wDays', 'tqFormationNewDays', 'tqCandleBullDays', 'tqCandleBearDays', 'tqHasVolume', 'tqFresh'
 ];
+// Kennzahlen, die ihre Spalte leer laesst, als Tripel [spalte, wert, code, ...] (Owner 05.12.2026: nie ein
+// leeres Feld ohne Erklaerung). Zwei Arten:
+//   wert = null: die Zahl waere nicht aussagekraeftig (negativer Nenner, Schulden nicht gemeldet) - die Anzeige
+//     schreibt nur den Grund, nie ein Minus oder eine 0 (LOSS, NEG_FCF, NEG_EQUITY, NEG_EBITDA, EPS_SHRINK,
+//     NO_DEBT_REPORTED);
+//   wert = Zahl: positive Naeherung, klar markiert (EST_NO_DEBT: EV mit nicht gemeldeten Schulden = 0;
+//     EBITDA-Naeherungen aus ebitdaEstimate). Mehrere Gruende mit "+" verbunden.
+// Die Spalten selbst (Filter, Ranglisten, Scores) bleiben unveraendert; Methodik fundamentals-debt-v1 gilt weiter.
+// Banken und Versicherer (SIC-Bereiche der Registry-Branchen BANK und INSURER): Einlagen und Policen sind das
+// Geschaeft, Zinsaufwand ist operativ; Unternehmenswert, EV/Umsatz, EV/EBITDA, Nettoschulden/EBITDA sind nicht definiert.
+const FIN_NA_SIC = [[6020, 6036], [6099, 6099], [6111, 6111], [6141, 6141], [6153, 6153], [6159, 6163], [6311, 6399], [6411, 6411]];
+export const FIN_NA_COLUMNS = ['ev', 'evSales', 'evEbitda', 'netDebtEbitda'];
+export function bankOrInsurer(sic4) { const n = Number(sic4); return !!sic4 && FIN_NA_SIC.some(([a, b]) => n >= a && n <= b); }
+export function negativeValues(row, x) {
+  const out = [];
+  const put = (col, v, code) => { if (row[col] === null && typeof v === 'number' && isFinite(v)) out.push(col, round(v), code); };
+  const why = (col, code) => { if (row[col] === null) out.push(col, null, code); };
+  if (row.eps !== null && row.eps < 0) why('pe', 'LOSS');
+  if (row.eps === null && x.ni !== null) why('pe', 'NO_EPS');
+  if (x.fcfTtm !== null && x.fcfTtm < 0) why('pFcf', 'NEG_FCF');
+  if (x.equity !== null && x.equity < 0) { why('pb', 'NEG_EQUITY'); why('debtToEquity', 'NEG_EQUITY'); }
+  if (x.ni !== null && x.ni < 0) why('cashConversion', 'LOSS');
+  if (row.pe && row.pe > 0 && x.epsCagr3 !== null && x.epsCagr3 <= 0) why('peg', 'EPS_SHRINK');
+  if (row.eps !== null && row.eps < 0) why('peg', 'LOSS');
+  if (row.pe && row.pe > 0 && x.epsCagr3 === null) why('peg', 'NO_EPS_GROWTH');
+  // Banken und Versicherer: Unternehmenswert und seine Verhaeltnisse sind nicht definiert (Spalten sind leer).
+  if (x.finNa) for (const c of FIN_NA_COLUMNS) why(c, 'FIN_NA');
+  // Ohne gemeldete Schulden (Bilanz sonst vorhanden, nicht Finanzsektor): Grund statt 0; der Unternehmenswert
+  // rechnet mit 0 Schulden und ist als geschaetzt markiert. Banken: Einlagen sind das Geschaeft, kein EV.
+  const est = x.totalDebt === null && x.cash !== null && row.sec !== 'fin';
+  const debt = est ? 0 : x.totalDebt;
+  const ev = x.ev !== null ? x.ev : (est && x.mcap ? x.mcap - x.cash : null);
+  if (est) { why('totalDebt', 'NO_DEBT_REPORTED'); put('netCash', x.cash, 'EST_NO_DEBT'); put('ev', ev, 'EST_NO_DEBT'); }
+  if (est && x.equity !== null && x.equity > 0) why('debtToEquity', 'NO_DEBT_REPORTED');
+  if (est && ev !== null && x.revTtm && x.revTtm > 0) put('evSales', ev / x.revTtm, 'EST_NO_DEBT');
+  // EBITDA gemeldet oder (fehlende Abschreibungen) geschaetzt (ebitdaEstimate).
+  const eb = x.ebitda !== null ? { v: x.ebitda, est: null } : x.ebitdaEst || null;
+  if (eb && eb.v < 0) { why('evEbitda', 'NEG_EBITDA'); why('netDebtEbitda', 'NEG_EBITDA'); }
+  else if (eb && eb.v > 0) {
+    const code = [est ? 'EST_NO_DEBT' : null, eb.est].filter(Boolean).join('+');
+    if (code && ev !== null) put('evEbitda', ev / eb.v, code);
+    if (code && debt !== null && x.cash !== null) put('netDebtEbitda', (debt - x.cash) / eb.v, code);
+  }
+  return out.length ? out : null;
+}
+
+// EBITDA ohne gemeldete Abschreibungen (nur Anzeige, Owner 05.12.2026: Naeherung, klar markiert):
+// operatives Ergebnis (TTM, sonst GJ) + Abschreibungen der im TTM-Fenster gemeldeten Quartale,
+// auf vier Quartale hochgerechnet (EST_EBITDA_DA_QUARTERS; z. B. CrowdStrike meldet sie nur fuer Q2/Q3),
+// ohne ein einziges Quartal das operative Ergebnis selbst als Untergrenze (EST_EBITDA_EBIT).
+export function ebitdaEstimate(f, consumer) {
+  const t = f?.latest?.ttm?.operating_income, oi = num(t?.v) ?? annual(f, 'operating_income');
+  if (oi === null) return null;
+  const m = /^FY(\d{4})Q([1-4])$/.exec(t?.through || '');
+  const rows = m ? (consumer?.quarterly?.depreciation_and_amortization || []) : [];
+  const last = m ? Number(m[1]) * 4 + Number(m[2]) : 0;
+  const inWindow = rows.filter((r) => { const q = /^Q([1-4])$/.exec(r[1] || ''); const k = q ? r[0] * 4 + Number(q[1]) : NaN; return k > last - 4 && k <= last && typeof r[3] === 'number'; });
+  if (inWindow.length) return { v: oi + inWindow.reduce((a, r) => a + r[3], 0) * 4 / inWindow.length, est: 'EST_EBITDA_DA_QUARTERS' };
+  return { v: oi, est: 'EST_EBITDA_EBIT' };
+}
+
+// Margen, die Discover zurueckhaelt (Umsatz unter 50 Mio $, |Marge| > 150 %, Bilanzgeschaeft,
+// Umsatzfragment): bei kleinem Umsatz und Marge im Band der Wert des letzten Geschaeftsjahres mit Grund,
+// sonst nur der Grund (wert null). Codes SMALL_REVENUE,
+// OUT_OF_BAND, FINANCIAL, REVENUE_FRAGMENT. Die Spalten selbst bleiben bei der Discover-Regel.
+const MARGIN_SOURCES = [['grossMargin', 'gross_profit'], ['opMargin', 'operating_income'], ['netMargin', 'net_income'], ['fcfMargin', 'free_cash_flow']];
+const OMITTED_CODE = { REVENUE_TOO_SMALL: 'SMALL_REVENUE', MARGIN_OUT_OF_BAND: 'OUT_OF_BAND', NOT_APPLICABLE_FINANCIAL: 'FINANCIAL', REVENUE_FRAGMENT_SUSPECTED: 'REVENUE_FRAGMENT' };
+export function marginValues(row, f) {
+  const rev = annual(f, 'revenue'), omitted = f?.latest?.omitted || {};
+  if (!(rev > 0)) return [];
+  const out = [];
+  for (const [col, key] of MARGIN_SOURCES) {
+    const x = annual(f, key);
+    if (row[col] !== null || x === null) continue;
+    const v = x / rev, why = omitted[col]?.reason;
+    const code = OMITTED_CODE[why] || (rev < 50e6 ? 'SMALL_REVENUE' : Math.abs(v) > (col === 'grossMargin' ? 1 : 1.5) ? 'OUT_OF_BAND' : 'CHECK_FAILED');
+    // Zahl nur, wenn sie aussagekraeftig ist (kleiner Umsatz, Marge im Band); sonst nur der Grund.
+    if (isFinite(v)) out.push(col, code === 'SMALL_REVENUE' && Math.abs(v) <= 1.5 ? round(v) : null, code);
+  }
+  // Ohne Zeile "operatives Ergebnis" (Eli Lilly, J&J, Merck ...): EBIT = EBITDA - Abschreibungen (das EBITDA
+  // dieser Emittenten ist Vorsteuerergebnis + Zinsaufwand + Abschreibungen, SEC-Formel 1.5.x), sonst die
+  // Vorsteuermarge. Nicht fuer Finanzwerte; markiert als geschaetzt.
+  if (row.opMargin === null && annual(f, 'operating_income') === null && row.sec !== 'fin' && !out.includes('opMargin')) {
+    const ebitda = annual(f, 'ebitda'), da = annual(f, 'depreciation_and_amortization'), pretax = annual(f, 'pretax_income');
+    if (ebitda !== null && da !== null) out.push('opMargin', round((ebitda - da) / rev), 'EST_EBIT_FROM_PRETAX');
+    else if (pretax !== null) out.push('opMargin', round(pretax / rev), 'EST_PRETAX_MARGIN');
+  }
+  return out;
+}
+
+// Bruttomarge ohne gemeldete Herstellungskosten: Median der Branche (SIC-Hauptgruppe, mind. 5
+// Titel mit Bruttomarge), Code EST_INDUSTRY_MEDIAN (Owner 05.12.2026: Naeherung, klar markiert).
+// Nicht fuer Finanzwerte (dort gibt es keine Herstellungskosten).
+export function grossMarginEstimates(cols, eligible) {
+  const bySic = new Map();
+  cols.grossMargin.forEach((v, i) => { if (v !== null && cols.sic2[i]) (bySic.get(cols.sic2[i]) || bySic.set(cols.sic2[i], []).get(cols.sic2[i])).push(v); });
+  const median = new Map([...bySic].filter(([, a]) => a.length >= 5).map(([k, a]) => { a.sort((x, y) => x - y); const m = a.length >> 1; return [k, a.length % 2 ? a[m] : (a[m - 1] + a[m]) / 2]; }));
+  let n = 0;
+  for (const i of eligible) {
+    const m = median.get(cols.sic2[i]);
+    if (m === undefined || cols.grossMargin[i] !== null) continue;
+    const nv = cols.nv[i] || [];
+    if (nv.some((x, j) => j % 3 === 0 && x === 'grossMargin')) continue;
+    cols.nv[i] = nv.concat(['grossMargin', round(m), 'EST_INDUSTRY_MEDIAN']); n++;
+  }
+  return n;
+}
+
 // Listen-Spalten (je Titel ein Array oder null), wie idx.
-const LIST = new Set(['idx', 'stMeth', 'stV1']);
+// nv: Werte, die eine Kennzahlenspalte leer laesst (negativer Nenner, geschaetzte
+// Schulden), als Tripel [spalte, wert, code] (negativeValues). Nur die Anzeige
+// liest sie (Owner 05.12.2026); Filter, Ranglisten und Scores lesen die Spalte.
+const LIST = new Set(['idx', 'stMeth', 'stV1', 'nv']);
 const TEXT = new Set(['s', 'n', 'ex', 'co', 'cls', 'sec', 'sic2', 'ipo', 'was', 'vq', 'tiOut', 'tiStr', 'tiEw', 'twForm', 'twFormC', 'twFormO', 'stStage', 'tqStructure', 'tqCandleBullish', 'tqCandleBearish', 'tqCandleNeutral', 'tqFormationConfirmedUp', 'tqFormationConfirmedDown']);
 
 // CHARTBILD (Technical Intelligence)
@@ -279,6 +390,7 @@ export async function buildUniverse({ root = process.cwd(), log = () => {} } = {
   const plausibleGross = (v) => { if (v !== null && v > 1) { sanitized.grossMarginAbove100++; return null; } return v; };
   const excluded = {};
   let asOf = null, fundamentalsAsOf = null, withSeries = 0;
+  const noCogs = []; // Zeilen ohne Herstellungskosten (grossMarginEstimates)
   for (const file of files) {
     const d = await loadJson(join(stocksDir, file));
     const inst = instruments.get(d.symbol);
@@ -368,8 +480,19 @@ export async function buildUniverse({ root = process.cwd(), log = () => {} } = {
     };
     /* Wie im Quant-Screener (quantV2.factorEvidence.availableFactors): Anzahl der Faktoren mit Wert; ohne Faktorevidenz leer. */
     { const fs7 = [row.fQuality, row.fGrowth, row.fMomentum, row.fValue, row.fProfitability, row.fRevisions, row.fRisk]; row.fAvail = factors.has(d.symbol) ? fs7.filter((v) => v !== null).length : null; }
+    let ebitdaEst = null;
+    if (ebitda === null && f?.cik && row.sec !== 'fin') {
+      const consumer = await loadJson(join(root, 'quant/data/sec/consumer/CIK' + String(f.cik).padStart(10, '0') + '.json')).catch(() => null);
+      ebitdaEst = ebitdaEstimate(f, consumer);
+    }
+    const finNa = bankOrInsurer(sic4);
+    if (finNa) for (const c of FIN_NA_COLUMNS) row[c] = null;
+    row.nv = negativeValues(row, { finNa, price, mcap, ev: finNa ? null : ev, equity, totalDebt, cash, ebitda, ebitdaEst, fcfTtm, ni, ocf, epsCagr3, revTtm });
     if (vq !== 'OK') for (const c of SHARE_BASIS_COLUMNS) row[c] = null;
     if (!currencyOk) for (const c of CURRENCY_COLUMNS) row[c] = null;
+    if (vq !== 'OK' || !currencyOk) row.nv = null;
+    { const mv = marginValues(row, f); if (mv.length) row.nv = (row.nv || []).concat(mv); }
+    if (row.grossMargin === null && annual(f, 'revenue') > 0 && annual(f, 'gross_profit') === null && annual(f, 'cost_of_revenue') === null && row.sec !== 'fin') noCogs.push(cols.s.length);
     row.vq = vq;
     Object.assign(row, ti.byTicker.get(d.symbol) || { tiOut: null, tiStr: null, tiEw: null });
     Object.assign(row, tw.byTicker.get(d.symbol) || TW_EMPTY);
@@ -380,8 +503,9 @@ export async function buildUniverse({ root = process.cwd(), log = () => {} } = {
     }
   }
   const count = cols.s.length;
+  const grossEstimated = grossMarginEstimates(cols, noCogs);
   const coverage = Object.fromEntries(COLUMNS.map((c) => [c, cols[c].filter((v) => v !== null).length]));
-  log(`${count} Titel, ${withSeries} mit Tagesreihe`);
+  log(`${count} Titel, ${withSeries} mit Tagesreihe, Bruttomarge geschaetzt (Branchenmedian) ${grossEstimated}`);
   return {
     schema: SCHEMA, universeId: UNIVERSE, universeLabel: 'US-Aktien', asOf, fundamentalsAsOf,
     generatedAt: new Date().toISOString(), count, excluded, sanitized,

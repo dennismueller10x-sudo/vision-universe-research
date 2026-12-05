@@ -287,3 +287,48 @@ test("AK-15 Supertrader-Fenster: Pille nur „Regel erfüllt laut Methode“, di
   assert.ok(app.includes("Stand im Ablauf: "), "Stufe als Stand im Ablauf");
   assert.doesNotThrow(() => new (require("node:vm").Script)(app, { filename: "aktie/app.js" }), "aktie/app.js ist gültiges JavaScript");
 });
+
+/* Leerverkäufe und Stufen im Verlauf (Owner-Auftrag 05.12.2026): Datenarten shortData und factorMoves. */
+const shortRow = () => ({ vol: { d: "2026-12-04", r: 0.48, r5: 0.5, r20: 0.54, n: 20 }, lvl: "ELEVATED", sho: { on: false, days: 0, d: "2026-12-04" },
+  si: { d: "2026-11-13", sh: 41054446, prev: 42393750, chg: -0.0316, dtc: 6.87, mkt: "NYSE", pct: 0.0916, base: { sh: 448300000, end: "2026-01-31" }, hist: [["2026-10-30", 42393750], ["2026-11-13", 41054446]] } });
+const movesSrc = () => ({ firstDay: "2026-09-23", asOf: "2026-11-13", row: { f: {
+  growth: { b: "VERY_STRONG", s: "2026-09-23", p: null }, momentum: { b: "NEUTRAL", s: "2026-11-23", p: "STRONG" }, value: { b: "WEAK", s: "2026-11-01", p: "NEUTRAL" } },
+  ev: [["2026-11-23", "momentum", "STRONG", "NEUTRAL"], ["2026-10-02", "value", "WEAK", "STRONG"]] } });
+
+test("AK-16 · Leerverkäufe: Quote, Stufe, Days to Cover, Umsatzanteil und Reg-SHO-Stand nur aus der Zeile; ohne Quote keine Vorschau-Karte", async () => {
+  const v = M.summarize({ ticker: "TEST", detail: detail(), watch: watch(), short: shortRow() });
+  const sd = v.shortData;
+  assert.equal(Math.round(sd.pct * 100) / 100, 9.16);
+  assert.deepEqual(sd.level, { id: "ELEVATED", word: "Erhöht" });
+  assert.equal(sd.daysToCover, 6.87);
+  assert.equal(Math.round(sd.volume.ratio), 48);
+  assert.deepEqual(sd.threshold, { on: false, days: 0, date: "2026-12-04" });
+  assert.equal(v.asOf.short, "2026-11-13");
+  const ohne = shortRow(); delete ohne.si.pct; delete ohne.lvl; ohne.si.pctReason = "SPLIT_AFTER_SHARE_COUNT";
+  const w = M.summarize({ ticker: "TEST", detail: detail(), watch: watch(), short: ohne });
+  assert.equal(w.shortData.pct, null); assert.equal(w.shortData.level, null); assert.equal(w.shortData.quoteReason, "SPLIT_AFTER_SHARE_COUNT");
+  assert.equal(M.summarize({ ticker: "TEST", detail: detail(), watch: watch() }).shortData, null);
+  const SD = await import("../producer/short-data.mjs");
+  assert.deepEqual(M.SHORT_LEVEL, Object.fromEntries(SD.LEVELS.map((l) => [l.id, l.label])), "Stufenwörter wie der Erzeuger");
+});
+
+test("AK-17 · Stufen im Verlauf: Wörter der Engine, nur Eigenschaften, deren Stufe der Übersicht entspricht, Wechsel mit Richtung", () => {
+  const FE = require(join(ROOT, "quant", "engines", "factor-evidence.js"));
+  assert.deepEqual(M.BAND_LABEL, Object.fromEntries(FE.BANDS.map((b) => [b.id, b.label])));
+  const mv = M.summarize({ ticker: "TEST", detail: detail(), watch: watch(), moves: movesSrc() }).modules.quant.moves;
+  /* growth VERY_STRONG und momentum NEUTRAL stimmen mit der Übersicht; value WEAK nicht (Übersicht: STRONG) -> entfällt */
+  assert.deepEqual(mv.items.map((x) => [x.key, x.word, x.sinceStart]), [["growth", "Sehr stark", true], ["momentum", "Durchschnittlich", false]]);
+  assert.equal(mv.items[1].prev, "Stark");
+  assert.deepEqual(mv.events.map((e) => [e.key, e.from, e.to, e.up]), [["momentum", "Stark", "Durchschnittlich", false], ["value", "Schwach", "Stark", true]]);
+  assert.equal(M.summarize({ ticker: "TEST", detail: detail(), watch: watch() }).modules.quant.moves, null);
+});
+
+test("AK-18 · Seite /aktie/: Abschnitt Leerverkäufe mit Fenster, Stufen im Verlauf im Quant-Fenster, Angaben Dritter und keine Empfehlung", () => {
+  const app = read("aktie/app.js");
+  assert.match(app, /shortHtml\(v\)/);
+  assert.match(app, /short: function \(v\)/);
+  assert.match(app, /movesHtml\(m\.moves\)/);
+  assert.match(app, /Angaben Dritter \(FINRA/);
+  assert.match(app, /id === "short" \? !v\.shortData/, "Fenster nur mit Daten");
+  for (const bad of [/Short-Squeeze/i, /Kaufsignal|Verkaufssignal/i, /\bempfehlen\b|wir empfehlen/i]) assert.doesNotMatch(app, bad);
+});

@@ -207,6 +207,8 @@ Offen, braucht eine UI-Schutz-Revision mit Owner-Freigabe (`scripts/vu2/browser-
 
 **Nebenbefund:** Die Universums-Bereinigung (#2054) löste `UNEXPLAINED_PUBLIC_IDENTITY_REMAPPING` aus und wurde mit #2055 zurückgenommen; der Schutz in `universe-regression.mjs` bleibt unverändert.
 
+**Belegter Zuwachs (Steuerung 05.12.2026):** Wiederherstellung 47506895672 rot mit `UNEXPLAINED_PUBLIC_IDENTITY_REMAPPING`: iss_cik_0001077428 [TXCP] → [TCBIO, TXCP]. Am 03.12. war es dieselbe Klasse mit ATLCL. TCBIO ist der Series-B-Vorzug von Texas Capital (SEPARATE_CLASS) und kam mit dem Eignungslauf 47289435382 zurück. `universe-regression.mjs#approvedAddition` erklärt jetzt einen reinen Zuwachs beim selben Emittenten. Alle bisherigen Notierungen müssen dabei identisch bleiben. Jede neue Notierung braucht genau eine Master-Zeile mit gleichem Emittenten und gleicher CIK, ELIGIBLE oder SEPARATE_CLASS, und einen Wechsel nach dieser Eignung in der committeten `eligibility-reconciliation.json` (Eignungs-Commit). Ohne diesen Eintrag bleibt die Sperre bestehen, auch dann, wenn ein späterer Eignungslauf die Reconciliation schon neu geschrieben hat. `refresh-run.mjs` bleibt unverändert.
+
 **Live belegen:** `company-intelligence/data/index.json` mit `state:AVAILABLE`, `company-intelligence/config/rollout.js` mit `stage:1` und ohne `productionOff`.
 
 ## 17. Ladezeit live messen (Monitor-Auswahl `ladezeit`, ab 23.11.2026)
