@@ -9,7 +9,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { createRequire } from "node:module";
 import zlib from "node:zlib";
-import { VERSION, RULE, fundamentals, momentum, select, zones, techCheck } from "./lib.mjs";
+import { VERSION, RULE, fundamentals, momentum, select, zones, techCheck, pctRank } from "./lib.mjs";
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "../../..");
 const require = createRequire(import.meta.url);
@@ -33,10 +33,11 @@ for (const f of fs.readdirSync(DC).filter((x) => x.endsWith(".json")).sort()) {
   }
 }
 const fresh = rows.filter((r) => (Date.parse(asOf) - Date.parse(r.P.at(-1)[0])) / 864e5 <= 10);
-const cand = [];
+const cand = [], allF = new Map();
 for (const r of fresh) {
   const close = r.P.at(-1)[1], f = fundamentals(PIT, r.b, asOf, close); if (!f) continue;
-  cand.push({ t: r.t, close, size: f.size, gpa: f.gpa, buyback: f.buyback, mom: momentum(r.P.map((x) => x[1])), src: f.src });
+  const c = { t: r.t, close, size: f.size, gpa: f.gpa, buyback: f.buyback, mom: momentum(r.P.map((x) => x[1])), src: f.src };
+  cand.push(c); allF.set(r.t, c);
 }
 
 /* Auswahl: einmal je Monat, danach eingefroren */
@@ -81,8 +82,27 @@ const vorwaerts = all.map((a, i) => {
   return { monat: a.monat, von: a.asOf, bis: end, ideen: a.picks.length, gemessen: r.length, rendite: r.length ? +(r.reduce((x, y) => x + y, 0) / r.length).toFixed(4) : null, spy: s0 > 0 && s1 > 0 ? +(s1 / s0 - 1).toFixed(4) : null, offen: i === all.length - 1 };
 });
 
+/* Engine für alle Aktien (Owner 06.12.2026): je Aktie Perzentile der drei Bausteine (über alle bewertbaren Werte ≥ 5 $), Rang heute
+   unter den 1.000 größten, ob sie Idee des Monats ist, Technik-Check und Kurzfassung der Zonen; die Zonenbühne rechnet die Seite aus
+   der Kursreihe mit demselben Rechenkern (technical/engine/ideen.js). Je Shard (core/identity.js#shardKey des Tickers). */
+const SH = path.join(OUT, "ideen"); fs.mkdirSync(SH, { recursive: true });
+const ok5 = cand.filter((c) => c.close >= RULE.minPrice), qm = pctRank(ok5.map((c) => c.mom)), qg = pctRank(ok5.map((c) => c.gpa)), qb = pctRank(ok5.map((c) => c.buyback));
+const pAll = new Map(ok5.map((c, i) => [c.t, { pm: qm[i], pg: qg[i], pb: qb[i] }]));
+const U1000 = new Set(cand.filter((r) => r.size > 0 && r.close >= RULE.minPrice).sort((a, b) => b.size - a.size).slice(0, RULE.universe).map((r) => r.t));
+const rankAll = (() => { const m = new Map(); const U = cand.filter((r) => U1000.has(r.t)); const pm = pctRank(U.map((r) => r.mom)), pg = pctRank(U.map((r) => r.gpa)), pb = pctRank(U.map((r) => r.buyback));
+  U.map((r, i) => [r.t, pm[i] != null && pg[i] != null && pb[i] != null ? (pm[i] + pg[i] + pb[i]) / 3 : null]).filter((x) => x[1] != null).sort((a, b) => b[1] - a[1]).forEach(([t], i) => m.set(t, i + 1)); return m; })();
+const ideenSet = new Set(sel.picks.map((p) => p.t)), byShard = {}, r3 = (x) => (x == null || !Number.isFinite(x) ? null : +x.toFixed(4));
+for (const r of fresh) {
+  let k; try { k = ID.shardKey(r.t); } catch { continue; }
+  const z = zones(r.P), tech = techCheck(colOf(r.t), z), c = allF.get(r.t), q = pAll.get(r.t) || {};
+  (byShard[k] = byShard[k] || {})[r.t] = { n: names[r.t] || r.t, close: r.P.at(-1)[1], asOf: r.P.at(-1)[0],
+    regel: { pm: r3(q.pm), pg: r3(q.pg), pb: r3(q.pb), mom: r3(c?.mom), gpa: r3(c?.gpa), buyback: r3(c?.buyback), ersatz: c?.src || {}, imUniversum: U1000.has(r.t), rangHeute: rankAll.get(r.t) || null, idee: ideenSet.has(r.t), bewertbar: !!c && c.gpa != null && c.buyback != null && c.mom != null },
+    zone: { entry: z.entry, inZone: z.inZone, inv: z.inv, tg: z.tg, hits: z.hits }, tech };
+}
+for (const f of fs.readdirSync(SH)) if (f.endsWith(".json")) fs.unlinkSync(path.join(SH, f));
+for (const [k, v] of Object.entries(byShard)) fs.writeFileSync(path.join(SH, k + ".json"), JSON.stringify({ schemaVersion: "vu-technical-ideen-aktie-1", version: VERSION, asOf, auswahlMonat: monat, aktien: v }));
 const out = { schemaVersion: "vu-technical-ideen-1", version: VERSION, generatedAt: new Date().toISOString(), asOf, monat, label: "Forschung, nicht zertifiziert",
   regel: { ...RULE, text: "Unter den 1.000 größten US-Werten (Schluss ≥ 5 $) die 20 mit dem besten Mittel aus Kurstrend (12 Monate ohne den letzten), Profitabilität (Bruttogewinn je Bilanzsumme) und Rückkäufen; gehaltene Werte bleiben, solange sie unter den besten 40 liegen." },
   universum: sel.universum, bewertbar: sel.bewertbar, auswahlAm: sel.asOf, ideas, vorwaerts };
 fs.mkdirSync(OUT, { recursive: true }); fs.writeFileSync(path.join(OUT, "ideen-v1.json"), JSON.stringify(out));
-console.log(JSON.stringify({ asOf, monat, universum: sel.universum, bewertbar: sel.bewertbar, ideen: ideas.map((i) => i.t).join(","), vorwaerts: vorwaerts.length }));
+console.log(JSON.stringify({ aktien: Object.values(byShard).reduce((a, v) => a + Object.keys(v).length, 0), shards: Object.keys(byShard).length, asOf, monat, universum: sel.universum, bewertbar: sel.bewertbar, ideen: ideas.map((i) => i.t).join(","), vorwaerts: vorwaerts.length }));
