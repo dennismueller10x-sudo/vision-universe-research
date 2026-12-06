@@ -2,7 +2,7 @@
    15-min-Abstand über commits?sha=main, pages-frei entscheidet Fenster/Dispatch/Nachziehen, Label weg mit Kommentar bei Rot/Konflikt. */
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { takt, pruefe, letzterMerge, abstand, labelZeit, deutePagesFrei, sperrGrund, LABEL, STOP } from "../merge-queue.mjs";
+import { nimmLease, gibLease, leseLease, LEASE, takt, pruefe, letzterMerge, abstand, labelZeit, deutePagesFrei, sperrGrund, LABEL, STOP } from "../merge-queue.mjs";
 
 const JETZT = Date.parse("2026-12-06T12:00:00Z");
 const min = (m) => new Date(JETZT - m * 60_000).toISOString();
@@ -147,4 +147,64 @@ test("MQ-14 neuer Head nach dem Label: grünes Gate am alten Head zählt nicht, 
   const r = await lauf({ prs: { 1: pr(1, { head: { sha: "neu1" } }) }, gates: { sha1: gruen("sha1") }, label: { 1: 5 }, commits: [] });
   assert.equal(r.gemergt, null);
   assert.equal(r.w.schreibend().length, 0);
+});
+
+test("MQ-15 GitHub nicht lesbar: ein einzelner Takt endet mit Exit 2, nicht 0 (geplante Sitzung ohne Repo-Zugriff, 06.12.2026)", async () => {
+  const { spawnSync } = await import("node:child_process");
+  const { mkdtempSync, writeFileSync, chmodSync, rmSync } = await import("node:fs");
+  const { tmpdir } = await import("node:os");
+  const { join, dirname } = await import("node:path");
+  const { fileURLToPath } = await import("node:url");
+  const dir = mkdtempSync(join(tmpdir(), "vu-mq-"));
+  try {
+    writeFileSync(join(dir, "gh"), "#!/bin/sh\necho 'gh: GitHub access to this repository is not enabled' >&2\nexit 1\n"); chmodSync(join(dir, "gh"), 0o755);
+    const skript = join(dirname(fileURLToPath(import.meta.url)), "..", "merge-queue.mjs");
+    const r = spawnSync(process.execPath, [skript, "--dry-run"], { encoding: "utf8", env: { ...process.env, PATH: dir + ":" + process.env.PATH } });
+    assert.equal(r.status, 2, r.stdout + r.stderr);
+    assert.match(r.stderr, /Takt fehlgeschlagen/);
+  } finally { rmSync(dir, { recursive: true, force: true }); }
+});
+
+/** Fake-Issues für den Lease: ein gemeinsamer Speicher, zwei Läufer schreiben hinein. */
+function leaseWelt(start = null) {
+  const s = { issue: start, posts: 0 };
+  const api = (pfad, { methode = "GET", body } = {}) => {
+    if (methode === "GET" && pfad.includes(`labels=${LEASE}`)) return s.issue ? [s.issue] : [];
+    if (methode === "GET" && /\/issues\/\d+$/.test(pfad)) return s.issue;
+    if (methode === "POST") { s.posts += 1; s.issue = { number: 500, body: body.body }; return s.issue; }
+    if (methode === "PATCH") { s.issue = { ...s.issue, body: body.body ?? s.issue.body }; return s.issue; }
+    return null;
+  };
+  return { s, api };
+}
+
+test("MQ-16 Lease: erster Läufer legt das Issue an und hält es; zweiter Läufer mit gültigem fremdem Lease schreibt nichts", async () => {
+  const w = leaseWelt();
+  const a = await nimmLease({ api: w.api, lauf: "A", dauerMs: 300_000, jetzt: () => JETZT, warte: async () => {} });
+  assert.equal(a.ok, true); assert.equal(w.s.posts, 1); assert.equal(leseLease(w.s.issue.body).lauf, "A");
+  const b = await nimmLease({ api: w.api, lauf: "B", dauerMs: 300_000, jetzt: () => JETZT + 60_000, warte: async () => {} });
+  assert.equal(b.ok, false); assert.match(b.grund, /anderer Lauf A aktiv/);
+  assert.equal(leseLease(w.s.issue.body).lauf, "A", "B hat nichts geschrieben");
+  const a2 = await nimmLease({ api: w.api, lauf: "A", dauerMs: 300_000, jetzt: () => JETZT + 120_000, warte: async () => {} });
+  assert.equal(a2.ok, true, "eigener Lease wird verlängert"); assert.equal(w.s.posts, 1, "kein zweites Issue");
+});
+
+test("MQ-17 Lease: abgelaufener oder freigegebener Lease wird übernommen; Wettlauf: wer zuletzt schreibt, gewinnt, der andere verliert", async () => {
+  const w = leaseWelt();
+  await nimmLease({ api: w.api, lauf: "A", dauerMs: 300_000, jetzt: () => JETZT, warte: async () => {} });
+  const b = await nimmLease({ api: w.api, lauf: "B", dauerMs: 300_000, jetzt: () => JETZT + 301_000, warte: async () => {} });
+  assert.equal(b.ok, true, "abgelaufen");
+  gibLease({ api: w.api, lauf: "B", issue: 500, jetzt: () => JETZT + 302_000 });
+  assert.ok(leseLease(w.s.issue.body).bis <= JETZT + 302_000, "freigegeben");
+  // Wettlauf: C schreibt, während C wartet, schreibt D -> C verliert
+  const r = await nimmLease({ api: w.api, lauf: "C", dauerMs: 300_000, jetzt: () => JETZT + 303_000, warte: async () => { w.api("x/issues/500", { methode: "PATCH", body: { body: `lauf: D\nbis: ${new Date(JETZT + 900_000).toISOString()}\n` } }); } });
+  assert.equal(r.ok, false); assert.match(r.grund, /an Lauf D verloren/);
+  gibLease({ api: w.api, lauf: "C", issue: 500, jetzt: () => JETZT + 304_000 });
+  assert.equal(leseLease(w.s.issue.body).lauf, "D", "fremden Lease nie freigeben");
+});
+
+test("MQ-18 Lease im dry-run: nur lesen, nie schreiben", async () => {
+  const w = leaseWelt();
+  const r = await nimmLease({ api: w.api, lauf: "A", dauerMs: 300_000, jetzt: () => JETZT, warte: async () => {}, dryRun: true });
+  assert.equal(r.ok, true); assert.equal(w.s.issue, null);
 });
