@@ -179,6 +179,18 @@
     chipWahl(f, function (b) { zeig(+b.getAttribute('data-j')); });
   }
 
+  // Indexliste: zuerst 20 Zeilen, „Alle zeigen“ klappt auf; die Suche filtert über alle Zeilen. Ohne Skript steht die ganze Liste da.
+  function idxliste(f) {
+    var q = $(f, '[data-i="q"]'), alle = $(f, '[data-i="alle"]'), leer = $(f, '.rg-il-leer'), rows = $$(f, 'tbody tr');
+    f.classList.add('zu'); alle.hidden = false;
+    alle.addEventListener('click', function () { f.classList.remove('zu'); alle.hidden = true; });
+    q.addEventListener('input', function () {
+      var t = q.value.trim().toLowerCase(), n = 0;
+      rows.forEach(function (r) { var ok = !t || r.children[1].textContent.toLowerCase().indexOf(t) >= 0; r.hidden = !ok; if (ok) n++; });
+      f.classList.toggle('sucht', !!t); leer.hidden = n > 0; alle.hidden = !!t || !f.classList.contains('zu');
+    });
+  }
+
   function rente(f) {
     var n = $(f, '[data-i="n"]'), a = $(f, '[data-i="a"]'), r = $(f, '[data-i="r"]'), j = $(f, '[data-i="j"]');
     function run() {
@@ -189,7 +201,7 @@
     [n, a, r, j].forEach(function (e) { e.addEventListener('input', run); });
   }
 
-  var init = {'kgv-rechner': kgv, anteil: anteil, zulage: zulage, sparplan: sparplan, bruch: bruch, streuung: streuung, marge: marge, eps: eps, split: split, order: order, cashflow: cashflow, kosten: kosten, thes: thes, chart: chart, elliott: elliott, fonds: fonds, idx: idx, ichart: ichart, rente: rente};
+  var init = {'kgv-rechner': kgv, anteil: anteil, zulage: zulage, sparplan: sparplan, bruch: bruch, streuung: streuung, marge: marge, eps: eps, split: split, order: order, cashflow: cashflow, kosten: kosten, thes: thes, chart: chart, elliott: elliott, fonds: fonds, idx: idx, ichart: ichart, idxliste: idxliste, rente: rente};
   $$(document, '[data-g]').forEach(function (f) { var fn = init[f.getAttribute('data-g')]; if (fn) try { fn(f); } catch (e) { /* Grafik bleibt statisch */ } });
 
   // Balken erst animieren, wenn sie ins Bild kommen.
