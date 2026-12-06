@@ -1,0 +1,48 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "ARM",
+  "stand": "2026-12-06",
+  "hook": "350 Milliarden Chips, und Arm hat keinen davon *gebaut*.",
+  "satz": "Arm entwirft die Baupläne für Prozessoren und kassiert Lizenzgebühren von den Firmen, die daraus Chips bauen.",
+  "karte": "Baupläne für Prozessoren",
+  "bausteine": [
+    { "icon": "brain", "name": "Chip-Design" },
+    { "icon": "key", "name": "Lizenzen" },
+    { "icon": "coin", "name": "Stückgebühren" }
+  ],
+  "segmente": {
+    "gj": 2026,
+    "einheit": "Mrd. $",
+    "items": [
+      { "name": "Stückgebühren", "icon": "coin", "umsatz": 2.61, "text": "Für jeden verkauften Chip mit Arm-Technik fließt eine Gebühr. 2,61 Mrd. $, 21 % mehr als im Vorjahr." },
+      { "name": "Lizenzen", "icon": "key", "umsatz": 2.31, "text": "Chipfirmen zahlen für den Zugang zu den Bauplänen. 2,31 Mrd. $, 25 % mehr als im Vorjahr." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent der Stückgebühren kommen aus Prozessoren für Mobilgeräte?",
+    "antwort": 43,
+    "einheit": "%",
+    "text": "Laut Jahresbericht rund 43 % im Geschäftsjahr 2026. Am schnellsten wächst das Geschäft mit Rechenzentren."
+  },
+  "staerken": [
+    { "icon": "phone", "titel": "Standard im Smartphone", "kurz": "Über 350 Mrd. Chips mit Arm-Technik.", "text": "Bis heute wurden nach Angaben von Arm mehr als 350 Milliarden Chips mit seiner Technik ausgeliefert. Mobilgeräte sind der größte einzelne Markt." },
+    { "icon": "cloud", "titel": "Wachstum im Rechenzentrum", "kurz": "Stückgebühren dort mehr als verdoppelt.", "text": "Große Cloud-Anbieter bauen eigene Server-Chips auf Arm-Basis. Die Stückgebühren aus Rechenzentren haben sich im letzten Quartal mehr als verdoppelt." },
+    { "icon": "loop", "titel": "Gebühren über viele Jahre", "kurz": "Ein Entwurf verdient lange mit.", "text": "Ist ein Bauplan einmal lizenziert, fließt für jeden damit gebauten Chip eine Gebühr, oft über viele Jahre und ohne eigene Fabrik." }
+  ],
+  "risiken": [
+    { "icon": "users", "titel": "Wenige große Kunden", "kurz": "Ein großer Teil des Umsatzes von wenigen.", "text": "Laut Jahresbericht stammt ein erheblicher Teil des Umsatzes von einer begrenzten Zahl von Kunden. Fällt einer weg, fehlt viel." },
+    { "icon": "code", "titel": "Offene Alternative RISC-V", "kurz": "Eine Architektur ohne Lizenzgebühr.", "text": "Mit RISC-V gibt es eine offene Prozessor-Architektur, für die keine Lizenzgebühren an Arm anfallen. Kunden können darauf ausweichen." },
+    { "icon": "building", "titel": "Ein Großaktionär bestimmt", "kurz": "SoftBank kontrolliert Arm.", "text": "Der japanische Konzern SoftBank ist beherrschender Aktionär. Seine Interessen müssen nicht immer mit denen der übrigen Aktionäre übereinstimmen." }
+  ],
+  "quiz": {
+    "frage": "Was verkauft Arm?",
+    "optionen": ["Fertige Chips", "Baupläne für Prozessoren", "Maschinen für Chipfabriken"],
+    "richtig": 1,
+    "text": "Arm baut selbst keine Chips. Der Umsatz von 4,92 Mrd. $ besteht aus Lizenzen und Stückgebühren."
+  },
+  "belege": [
+    { "titel": "Arm: Ergebnisse viertes Quartal und Geschäftsjahr 2026 (Arm Newsroom)", "url": "https://newsroom.arm.com/news/arm-q4-fye26-results", "abgerufen": "2026-12-06" },
+    { "titel": "Arm Holdings: Jahresbericht Form 20-F für das Geschäftsjahr bis 31.03.2026", "url": "https://www.sec.gov/Archives/edgar/data/0001973239/000197323926000097/arm-20260331.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Arm Holdings Q4 fiscal 2026 earnings beat on AI demand (Yahoo Finance)", "url": "https://finance.yahoo.com/sectors/technology/articles/arm-holdings-q4-fiscal-2026-120711475.html", "abgerufen": "2026-12-06" }
+  ]
+}
