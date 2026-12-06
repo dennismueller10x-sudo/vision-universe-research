@@ -1,0 +1,49 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "ERIE",
+  "stand": "2026-12-06",
+  "hook": "Eine Versicherungsfirma, die selbst keine *Schäden* bezahlt.",
+  "satz": "Erie Indemnity führt die Geschäfte der Versicherung Erie Insurance Exchange und bekommt dafür einen festen Anteil an deren Prämien.",
+  "karte": "Verwalter einer Versicherung",
+  "bausteine": [
+    { "icon": "shield", "name": "Policen" },
+    { "icon": "users", "name": "Agenturen" },
+    { "icon": "pct", "name": "Gebühr" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Gebühr für Policen", "icon": "pct", "anteil": 77, "text": "Verwaltungsgebühr für Vertrieb, Ausstellung und Verlängerung der Policen. 3,13 Mrd. $." },
+      { "name": "Kostenerstattung", "icon": "loop", "anteil": 21, "text": "Die Exchange erstattet Kosten für Schadenbearbeitung und Verwaltung, ohne Aufschlag. 0,84 Mrd. $." },
+      { "name": "Gebühr für Verwaltung", "icon": "gear", "anteil": 2, "text": "Verwaltungsgebühr für Schaden-, Lebens- und Anlagedienste. 74 Mio. $." },
+      { "name": "Servicegebühren", "icon": "card", "anteil": 1, "text": "Gebühren der Kunden, zum Beispiel für Ratenzahlung. 25 Mio. $." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Von 100 $ Versicherungsprämie: Wie viele Dollar darf Erie Indemnity höchstens als Gebühr nehmen?",
+    "antwort": 25,
+    "einheit": "$",
+    "text": "Die Gebühr ist auf 25 % der Prämien begrenzt. 2025 lag der Satz bei genau 25 %."
+  },
+  "staerken": [
+    { "icon": "pct", "titel": "Gebühr statt Schadenrisiko", "kurz": "Einnahmen hängen an den Prämien.", "text": "Die Schäden trägt die Erie Insurance Exchange. Erie Indemnity bekommt einen Anteil an den Prämien, 2025 waren das 3,13 Mrd. $ bei rund 13,0 Mrd. $ Prämien." },
+    { "icon": "users", "titel": "Unabhängige Agenturen", "kurz": "Der einzige Vertriebsweg.", "text": "Verkauft wird ausschließlich über unabhängige Agenturen vor Ort. Rund 71 % der Kosten für das Policengeschäft sind Vergütung für diese Agenturen." },
+    { "icon": "clock", "titel": "Hundert Jahre dieselbe Rolle", "kurz": "Seit 1925 Verwalter der Exchange.", "text": "Erie Indemnity handelt seit 1925 als Bevollmächtigter der Versicherten der Exchange. Die Exchange hat keine eigenen Mitarbeiter und arbeitet nur über Erie Indemnity." }
+  ],
+  "risiken": [
+    { "icon": "key", "titel": "Nur ein Kunde", "kurz": "Alles hängt an der Exchange.", "text": "Die Erie Insurance Exchange ist der einzige Kunde. Sinken ihre Prämien oder wird sie finanziell schwächer, sinken auch die Einnahmen von Erie Indemnity." },
+    { "icon": "down", "titel": "Gebührensatz kann sinken", "kurz": "Der Verwaltungsrat legt ihn fest.", "text": "Der Satz wird mindestens einmal im Jahr neu festgelegt und liegt bereits an der Obergrenze von 25 %. Er kann also nur gleich bleiben oder sinken." },
+    { "icon": "pin", "titel": "Regional konzentriert", "kurz": "71 % Privatkunden, wenige Staaten.", "text": "Die Exchange ist nur in einem Teil der USA aktiv, vor allem mit Auto- und Hausversicherungen für Privatleute. Unwetter in dieser Region oder schärferer Wettbewerb treffen sie direkt." }
+  ],
+  "quiz": {
+    "frage": "Wer bezahlt die Schäden der Erie-Versicherten?",
+    "optionen": ["Erie Indemnity", "Erie Insurance Exchange", "Die Agenturen"],
+    "richtig": 1,
+    "text": "Die Exchange trägt das Versicherungsrisiko. Erie Indemnity führt die Geschäfte und erhält dafür eine Gebühr."
+  },
+  "belege": [
+    { "titel": "Erie Indemnity: Form 10-K für das Geschäftsjahr 2025 (Erlösarten, Gebührensatz, Geschäftsmodell)", "url": "https://www.sec.gov/Archives/edgar/data/922621/000162828026010666/erie-20251231.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Erie Indemnity: Ergebnisse Gesamtjahr und viertes Quartal 2025 (Form 8-K, Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/922621/000162828026010640/ex-99112312025.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Erie Indemnity Reports Full Year and Fourth Quarter 2025 Results (Pressemitteilung)", "url": "https://erieindemnitycompany.gcs-web.com/news-releases/news-release-details/erie-indemnity-reports-full-year-and-fourth-quarter-2025-results", "abgerufen": "2026-12-06" }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "UPS",
+  "stand": "2026-12-06",
+  "hook": "UPS liefert absichtlich *weniger* Pakete für Amazon.",
+  "satz": "UPS holt Pakete ab, sortiert sie in einem eigenen Netz aus Lkw und Flugzeugen und stellt sie in den USA und weltweit zu.",
+  "karte": "Paketdienst mit eigenem Flugnetz",
+  "bausteine": [
+    { "icon": "box", "name": "Pakete" },
+    { "icon": "truck", "name": "Zustellung" },
+    { "icon": "plane", "name": "Luftfracht" }
+  ],
+  "segmente": {
+    "gj": 2025,
+    "einheit": "Mrd. $",
+    "items": [
+      { "name": "Pakete USA", "icon": "truck", "umsatz": 59.52, "gewinn": 3.93, "text": "Abholung und Zustellung von Paketen innerhalb der USA. 59,52 Mrd. $ Umsatz, 3,93 Mrd. $ operativer Gewinn." },
+      { "name": "Pakete International", "icon": "globe", "umsatz": 18.58, "gewinn": 2.87, "text": "Paketversand außerhalb der USA und über Grenzen hinweg. 18,58 Mrd. $ Umsatz, 2,87 Mrd. $ operativer Gewinn." },
+      { "name": "Lieferketten", "icon": "box", "umsatz": 10.57, "gewinn": 1.07, "text": "Fracht, Lagerhaltung und Logistik für Firmen, etwa im Gesundheitswesen. 10,57 Mrd. $ Umsatz, 1,07 Mrd. $ operativer Gewinn." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Das US-Paketgeschäft bringt 67 % vom Umsatz. Wie viel vom operativen Gewinn?",
+    "antwort": 50,
+    "einheit": "%",
+    "text": "3,93 von 7,87 Mrd. $ operativem Gewinn kamen 2025 aus den USA. Das Auslandsgeschäft ist deutlich rentabler."
+  },
+  "staerken": [
+    { "icon": "truck", "titel": "Dichtes eigenes Netz", "kurz": "17,5 Mio. Pakete pro Tag in den USA.", "text": "2025 stellte UPS in den USA im Schnitt rund 17,5 Millionen Pakete je Arbeitstag zu. Ein solches Netz aus Depots, Lkw und Flugzeugen ist schwer nachzubauen." },
+    { "icon": "globe", "titel": "Rentables Auslandsgeschäft", "kurz": "15,5 % operative Marge.", "text": "Die internationale Paketsparte behielt 2025 von 100 $ Umsatz 15,50 $ als operativen Gewinn, in den USA waren es 6,60 $." },
+    { "icon": "gear", "titel": "Netz wird verschlankt", "kurz": "93 Gebäude im Jahr 2025 geschlossen.", "text": "UPS legt Sortierzentren zusammen und automatisiert. Das Unternehmen beziffert die Einsparungen daraus für 2025 auf rund 3,5 Mrd. $." }
+  ],
+  "risiken": [
+    { "icon": "down", "titel": "Weniger Pakete", "kurz": "Das Amazon-Geschäft wird abgebaut.", "text": "UPS fährt die Mengen seines größten Kunden Amazon gezielt herunter. Die tägliche Paketmenge in den USA sank 2025 von 19,2 auf 17,5 Millionen." },
+    { "icon": "users", "titel": "Hohe Personalkosten", "kurz": "Löhne sind tariflich festgelegt.", "text": "Ein großer Teil der Beschäftigten in den USA ist gewerkschaftlich organisiert. 2025 fielen rund 48.000 Stellen im Betrieb weg, um die Kosten zu senken." },
+    { "icon": "scale", "titel": "Zölle und Welthandel", "kurz": "Handelsregeln lenken Paketströme.", "text": "Neue Zölle und geänderte Einfuhrregeln verschieben, wie viele Pakete über Grenzen laufen. Das trifft die rentabelste Sparte." }
+  ],
+  "quiz": {
+    "frage": "Welche Sparte von UPS hat die höchste Marge?",
+    "optionen": ["Pakete USA", "Pakete International", "Lieferketten"],
+    "richtig": 1,
+    "text": "International blieben 2025 15,5 % vom Umsatz als operativer Gewinn, in den USA 6,6 %."
+  },
+  "belege": [
+    { "titel": "UPS: Ergebnisse viertes Quartal 2025 und Ausblick 2026 (Pressemitteilung, PDF)", "url": "https://investors.ups.com/_assets/_1a37c6d5c45d5c21b81313da46733de4/ups/news/2026-01-27_UPS_Releases_4Q_2025_Earnings_and_Provides_2026_2154.pdf", "abgerufen": "2026-12-06" },
+    { "titel": "UPS Releases 4Q 2025 Earnings and Provides 2026 Guidance", "url": "https://about.ups.com/ae/en/newsroom/press-releases/financials/ups-releases-4q-2025-earnings-and-provides-2026-guidance.html", "abgerufen": "2026-12-06" }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "FITB",
+  "stand": "2026-12-06",
+  "hook": "Eine Bank, die nach zwei *Brüchen* benannt ist.",
+  "satz": "Eine große US-Regionalbank aus Cincinnati mit Konten, Krediten, Zahlungsverkehr für Firmen und Vermögensverwaltung, seit 2026 mit Comerica unter einem Dach.",
+  "karte": "US-Regionalbank aus Ohio",
+  "bausteine": [
+    { "icon": "home", "name": "Privatkunden" },
+    { "icon": "building", "name": "Firmenkunden" },
+    { "icon": "wallet", "name": "Vermögen" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Zinsüberschuss", "icon": "pct", "anteil": 66, "text": "Zinsen aus Krediten und Wertpapieren minus Zinsen für Einlagen und Schulden. 6,0 Mrd. $." },
+      { "name": "Vermögensverwaltung", "icon": "wallet", "anteil": 8, "text": "Gebühren für die Verwaltung von Vermögen und Depots. 704 Mio. $." },
+      { "name": "Zahlungsverkehr Firmen", "icon": "card", "anteil": 7, "text": "Gebühren dafür, dass Firmen ihre Zahlungen über die Bank abwickeln. 630 Mio. $." },
+      { "name": "Privatkundengebühren", "icon": "home", "anteil": 6, "text": "Konto- und Kartengebühren der Privatkunden. 571 Mio. $." },
+      { "name": "Kapitalmarktgeschäft", "icon": "chart", "anteil": 5, "text": "Gebühren für Absicherungen, Anleihen und Beratung von Firmen. 415 Mio. $." },
+      { "name": "Firmenkreditgebühren", "icon": "building", "anteil": 4, "text": "Gebühren rund um Firmenkredite und Leasing. 349 Mio. $." },
+      { "name": "Hypotheken, Sonstiges", "icon": "dots", "anteil": 4, "text": "Hypothekengeschäft (227 Mio. $) und übrige Erträge. Zusammen 366 Mio. $." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Von 100 $ Ertrag: Wie viele Dollar gehen bei Fifth Third für den laufenden Betrieb drauf?",
+    "antwort": 57,
+    "einheit": "$",
+    "text": "5,1 Mrd. $ Betriebskosten standen 2025 Erträgen von 9,0 Mrd. $ gegenüber, also rund 57 $ je 100 $."
+  },
+  "staerken": [
+    { "icon": "up", "titel": "Rekord beim Zinsüberschuss", "kurz": "6,0 Mrd. $ im Jahr 2025.", "text": "Der Zinsüberschuss erreichte 2025 mit rund 6,0 Mrd. $ einen Höchstwert. Unter dem Strich blieben 2,5 Mrd. $ Gewinn." },
+    { "icon": "pin", "titel": "Filialnetz wächst", "kurz": "50 neue Filialen im Jahr 2025.", "text": "Fifth Third eröffnete 2025 50 Filialen und hatte zum Jahresende 1.130. Neue Standorte entstehen vor allem im Südosten der USA." },
+    { "icon": "scale", "titel": "Größe durch Comerica", "kurz": "Rund 294 Mrd. $ Bilanzsumme.", "text": "Am 2. Februar 2026 schloss Fifth Third die Fusion mit Comerica ab. Nach eigenen Angaben ist die Bank damit die neuntgrößte der USA mit rund 294 Mrd. $ Bilanzsumme." }
+  ],
+  "risiken": [
+    { "icon": "pct", "titel": "Abhängig vom Zinsniveau", "kurz": "66 % der Erträge sind Zinsüberschuss.", "text": "Ändern sich die Zinsen oder verlangen Kunden mehr Zins auf ihre Einlagen, verändert sich die Spanne zwischen Kredit- und Einlagenzins und damit der größte Ertragsposten." },
+    { "icon": "loop", "titel": "Comerica einbinden", "kurz": "Systeme und Marke werden umgestellt.", "text": "Die Zusammenführung von Systemen, Filialen und Kunden kostet Geld und Zeit. Verläuft sie holprig, können Kunden und Mitarbeiter abwandern." },
+    { "icon": "down", "titel": "Kreditausfälle", "kurz": "Rund 123 Mrd. $ Kredite im Schnitt.", "text": "2025 hatte Fifth Third im Schnitt rund 123 Mrd. $ an Krediten und Leasing vergeben. In einer schwachen Konjunktur werden mehr davon nicht zurückgezahlt." }
+  ],
+  "quiz": {
+    "frage": "Woher kommt der größte Teil der Erträge von Fifth Third?",
+    "optionen": ["Vermögensverwaltung", "Zinsüberschuss", "Hypotheken"],
+    "richtig": 1,
+    "text": "Rund 66 % der Erträge sind Zinsüberschuss: 6,0 von 9,0 Mrd. $ im Jahr 2025."
+  },
+  "belege": [
+    { "titel": "Fifth Third Bancorp: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung)", "url": "https://ir.53.com/news/news-details/2026/Fifth-Third-Bancorp-Reports-Fourth-Quarter-2025-Diluted-Earnings-Per-Share-of-1-04/default.aspx", "abgerufen": "2026-12-06" },
+    { "titel": "Fifth Third Completes Merger with Comerica to Become 9th Largest U.S. Bank (Pressemitteilung, 02.02.2026)", "url": "https://www.nasdaq.com/press-release/fifth-third-completes-merger-comerica-become-9th-largest-us-bank-2026-02-02", "abgerufen": "2026-12-06" },
+    { "titel": "American Banker: Fifth Third closes Comerica acquisition in under four months", "url": "https://www.americanbanker.com/news/fifth-third-closes-comerica-acquisition-in-under-four-months", "abgerufen": "2026-12-06" }
+  ]
+}
