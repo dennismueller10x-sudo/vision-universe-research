@@ -1,0 +1,48 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "ASML",
+  "stand": "2026-12-06",
+  "hook": "Ohne diese *eine* Firma gäbe es keine modernen Chips.",
+  "satz": "ASML aus den Niederlanden baut die Belichtungsmaschinen, mit denen Chiphersteller winzige Strukturen auf Silizium bringen.",
+  "karte": "Maschinenbauer der Chipindustrie",
+  "bausteine": [
+    { "icon": "chip", "name": "EUV-Anlagen" },
+    { "icon": "factory", "name": "DUV-Anlagen" },
+    { "icon": "gear", "name": "Service" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Übrige Anlagen", "icon": "factory", "anteil": 39, "text": "Ältere Belichtungstechnik (DUV) und Messgeräte, wichtig für einfachere Chips. Rund 12,9 Mrd. € Umsatz." },
+      { "name": "EUV-Anlagen", "icon": "chip", "anteil": 36, "text": "Die modernsten Maschinen für die feinsten Chips. 48 Anlagen brachten 2025 rund 11,6 Mrd. €." },
+      { "name": "Service und Upgrades", "icon": "gear", "anteil": 25, "text": "Wartung, Ersatzteile und Aufrüstung der Maschinen, die schon bei Kunden stehen. Rund 8,2 Mrd. €." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Von 100 € Umsatz: Wie viel blieb 2025 nach den Herstellkosten übrig?",
+    "antwort": 53,
+    "einheit": "%",
+    "text": "Die Bruttomarge lag 2025 bei 52,8 %, bei 32,7 Mrd. € Umsatz und 9,6 Mrd. € Gewinn."
+  },
+  "staerken": [
+    { "icon": "key", "titel": "Einziger EUV-Anbieter", "kurz": "Niemand sonst baut diese Maschinen.", "text": "Für die feinsten Chips braucht es EUV-Belichtung, und die liefert nur ASML. Chiphersteller kommen an der Firma nicht vorbei." },
+    { "icon": "loop", "titel": "Einnahmen nach der Lieferung", "kurz": "Service: 8,2 Mrd. € im Jahr 2025.", "text": "Jede gelieferte Maschine braucht über viele Jahre Wartung und Upgrades. Dieser Bereich wuchs 2025 um 26 %." },
+    { "icon": "cal", "titel": "Volle Auftragsbücher", "kurz": "38,8 Mrd. € Bestand Ende 2025.", "text": "Die Kunden bestellen lange im Voraus. Der Auftragsbestand war Ende 2025 größer als der gesamte Jahresumsatz." }
+  ],
+  "risiken": [
+    { "icon": "globe", "titel": "Exportregeln für China", "kurz": "Der Staat entscheidet mit.", "text": "Die modernsten Anlagen darf ASML nicht nach China liefern. Für 2026 erwartet die Firma einen China-Anteil von rund 20 % am Umsatz." },
+    { "icon": "users", "titel": "Wenige große Kunden", "kurz": "Eine Handvoll Chiphersteller.", "text": "Nur wenige Konzerne können sich diese Maschinen leisten. Verschiebt einer von ihnen seine Investitionen, fehlt schnell viel Umsatz." },
+    { "icon": "chart", "titel": "Schwankende Chipkonjunktur", "kurz": "Kunden investieren in Wellen.", "text": "Chiphersteller bauen neue Fabriken, wenn die Nachfrage hoch ist, und bremsen im Abschwung. Das Geschäft außerhalb der Spitzenchips blieb 2025 schwach." }
+  ],
+  "quiz": {
+    "frage": "Wie viele EUV-Anlagen stehen hinter 11,6 Mrd. € Umsatz 2025?",
+    "optionen": ["48", "480", "4.800"],
+    "richtig": 0,
+    "text": "Nur 48 Anlagen. Eine einzelne Maschine kostet damit im Schnitt weit über 200 Mio. €."
+  },
+  "belege": [
+    { "titel": "ASML reports €32.7 billion total net sales and €9.6 billion net income in 2025 (Pressemitteilung)", "url": "https://www.asml.com/en/news/press-releases/2026/q4-2025-financial-results", "abgerufen": "2026-12-06" },
+    { "titel": "ASML Geschäftsbericht 2025: Message from our CFO (Umsatz nach Bereichen)", "url": "https://www.asml.com/en/investors/annual-report/2025/financials", "abgerufen": "2026-12-06" },
+    { "titel": "ASML: Q4 2025 and full-year financial results", "url": "https://www.asml.com/en/investors/financial-results/q4-2025", "abgerufen": "2026-12-06" }
+  ]
+}

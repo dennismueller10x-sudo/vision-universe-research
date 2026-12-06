@@ -1,0 +1,48 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "FER",
+  "stand": "2026-12-06",
+  "hook": "Hier verdient der Baukonzern vor allem an der *Maut*.",
+  "satz": "Ferrovial baut Straßen, Brücken und Flughäfen und betreibt eigene Mautautobahnen, vor allem in den USA und Kanada.",
+  "karte": "Baukonzern mit Mautstraßen",
+  "bausteine": [
+    { "icon": "building", "name": "Bau" },
+    { "icon": "car", "name": "Mautstraßen" },
+    { "icon": "plane", "name": "Flughäfen" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Bau", "icon": "building", "anteil": 80, "text": "Straßen, Brücken, Tunnel und Gebäude im Auftrag. Rund 7,7 Mrd. € Umsatz, aber nur 4,6 % Marge." },
+      { "name": "Autobahnen", "icon": "car", "anteil": 15, "text": "Mauteinnahmen eigener Strecken, vor allem in Nordamerika. Rund 1,4 Mrd. € Umsatz." },
+      { "name": "Energie", "icon": "bolt", "anteil": 4, "text": "Stromnetze und Anlagen für erneuerbare Energie. 339 Mio. € Umsatz." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Autobahnen bringen 15 % vom Umsatz. Wie viel vom bereinigten Betriebsgewinn?",
+    "antwort": 68,
+    "einheit": "%",
+    "text": "990 von 1.457 Mio. € bereinigtem EBITDA kamen 2025 aus der Autobahn-Sparte."
+  },
+  "staerken": [
+    { "icon": "car", "titel": "Mautstraßen in Nordamerika", "kurz": "Einnahmen über Jahrzehnte.", "text": "Die Konzessionen laufen sehr lange. 2025 flossen aus den Projekten 968 Mio. € Dividenden an Ferrovial, davon 880 Mio. € aus Nordamerika." },
+    { "icon": "cal", "titel": "Rekord im Auftragsbuch", "kurz": "17,4 Mrd. € Bestand im Bau.", "text": "Der Auftragsbestand der Bausparte lag Ende 2025 auf einem Höchststand. 46 % davon entfallen auf Nordamerika." },
+    { "icon": "wallet", "titel": "Finanzieller Spielraum", "kurz": "Mehr Geld als Schulden im Kern.", "text": "Ohne die Schulden der Infrastrukturprojekte hatte Ferrovial Ende 2025 netto 1,3 Mrd. € mehr flüssige Mittel als Schulden." }
+  ],
+  "risiken": [
+    { "icon": "pct", "titel": "Dünne Marge im Bau", "kurz": "Rund 80 % Umsatz, wenig Gewinn.", "text": "Die Bausparte kam 2025 auf 4,6 % bereinigte Marge. Wird ein Großprojekt teurer als kalkuliert, ist der Gewinn schnell aufgezehrt." },
+    { "icon": "pin", "titel": "Wenige große Strecken", "kurz": "Viel hängt an einzelnen Autobahnen.", "text": "Ein großer Teil des Gewinns kommt von wenigen Strecken wie der 407 ETR bei Toronto. 2025 kam ein weiterer Anteil von 5,06 % für 1,3 Mrd. € dazu." },
+    { "icon": "scale", "titel": "Verkehr, Zinsen und Politik", "kurz": "Maut hängt an Regeln und Konjunktur.", "text": "Weniger Verkehr, höhere Zinsen oder geänderte Mautregeln verändern den Wert der Konzessionen. Dazu kommen Wechselkurse von Dollar und kanadischem Dollar." }
+  ],
+  "quiz": {
+    "frage": "Welche Sparte bringt bei Ferrovial den meisten Umsatz?",
+    "optionen": ["Autobahnen", "Bau", "Energie"],
+    "richtig": 1,
+    "text": "Der Bau bringt rund 80 % vom Umsatz. Der größte Teil des Betriebsgewinns kommt aber von den Autobahnen."
+  },
+  "belege": [
+    { "titel": "Ferrovial: Pressemitteilung zu den Ergebnissen 2025 (PDF)", "url": "https://static.newsroom.ferrovial.com/wp-content/uploads/2026/02/25215545/press-release-fy25-financial-results-ferrovial.pdf", "abgerufen": "2026-12-06" },
+    { "titel": "Ferrovial reports strong full-year 2025 results, boosted by robust performance in all businesses", "url": "https://finviz.com/news/322596/ferrovial-reports-strong-full-year-2025-results-boosted-by-robust-performance-in-all-businesses", "abgerufen": "2026-12-06" },
+    { "titel": "Ferrovial: Integrierter Geschäftsbericht 2025, Geschäftsentwicklung (PDF)", "url": "https://static-iai.ferrovial.com/wp-content/uploads/sites/14/2026/02/25214727/ferrovial-integrated-annual-report-2025-business-performance.pdf", "abgerufen": "2026-12-06" }
+  ]
+}
