@@ -694,6 +694,20 @@ Eingefroren in `docs/research/backtest2/mom2-protocol.json`; der Final-Lauf schr
 - Folge: Es startet kein Papiertrack (Protokoll §4). Der Holdout 2012–2015 ist verbraucht, ein zweiter Lauf ist gesperrt
   (`QI_ALREADY_RUN`). Damit ist auch die letzte offene Labor-Hypothese ohne Nachweis.
 
+## 4t. Faktor-Monitor und marktlageabhängige Gewichte (06.12.2026, Owner „Ok sehr gut, setze das um“; vor dem ersten Lauf festgelegt)
+
+Regel, Klartext und Prüfprotokoll: [docs/quant/MODELLPFLEGE.md](../../quant/MODELLPFLEGE.md). Werkzeuge:
+`scripts/research/quantscore/variant-pit.cjs --set monitor` (research.yml Teil `quality-marge-pit`, Modus `quant-monitor`) und
+`scripts/research/vorwaerts/faktor-monitor.mjs`. Festgelegt:
+- **Monitor:** jeder Faktor allein auf denselben PIT-Dokumenten wie §4c; je Halbjahresprüfung (30.06./31.12., seit 2014) IC und
+  oberes Fünftel − SPY über 12/24/36 Monate rollierend aus den Signalen, deren 12-Monats-Ergebnis am Prüftag feststand, dazu das
+  Langfristmittel. Alarm: IC 24 M < 0. Signal AB: IC 36 M < 0 zweimal in Folge (−5 Pp höchstens). Signal AUF: IC 36 M der höchste
+  aller Faktoren und über dem Langfristmittel, zweimal in Folge (+5 Pp höchstens). Änderungen nur als neue Version mit Vorher/Nachher.
+- **Marktlage-Gewichte (`regime`):** Abschwung = SPY unter dem Mittel seiner letzten 40 Wochenschlüsse am Stichtag; dann Q .25,
+  P .25, R .20, V .15, M .10, G .05, sonst die Gewichte von quant-v2.5.0 ohne Revisionen (`tilt`). Vergleich nur `regime` − `tilt`.
+  Übernahme nur bei IC 3 und 12 Monate nicht kleiner, oberem Fünftel − SPY (12 Monate) größer und mindestens 15 % Abschwung-Stichtagen.
+- Die erste Halbjahresprüfung (31.12.2026) wird am 06.12.2026 vorgezogen; ihr Ergebnis steht danach hier und in MODELLPFLEGE §6.
+
 ## 5. Ausführung und Veröffentlichung
 
 - Umsetzung: `scripts/research/backtest2/` (Markt, Signale, Depotführung, Suche, Lauf mit Workern). Workflow `research.yml`, Teil
