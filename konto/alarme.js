@@ -73,9 +73,10 @@
   /** Rein: eine Schwelle → {label, status, active}. */
   function thresholdLine(t) {
     var cur = t.currency ? ' ' + t.currency : '';
-    var label = t.ticker + ' · Kurs ' + (t.direction === 'below' ? 'unter' : 'über') + ' ' + deNumber(t.threshold) + cur;
-    if (t.active) return { label: label, status: 'Aktiv. Löst beim nächsten Tagesschluss jenseits der Schwelle einmal aus.', active: true };
-    return { label: label, status: 'Ausgelöst am ' + deDate(t.triggeredDate) + (t.triggeredClose != null ? ' bei Schluss ' + deNumber(t.triggeredClose) + cur : '') + '. Ruht, bis du sie wieder aktivierst.', active: false };
+    var condition = 'Kurs ' + (t.direction === 'below' ? 'unter' : 'über') + ' ' + deNumber(t.threshold) + cur;
+    var label = t.ticker + ' · ' + condition;
+    if (t.active) return { label: label, condition: condition, status: 'Aktiv. Löst beim nächsten Tagesschluss jenseits der Schwelle einmal aus.', active: true };
+    return { label: label, condition: condition, status: 'Ausgelöst am ' + deDate(t.triggeredDate) + (t.triggeredClose != null ? ' bei Schluss ' + deNumber(t.triggeredClose) + cur : '') + '. Ruht, bis du sie wieder aktivierst.', active: false };
   }
   /** Rein: Antworten von GET /v1/alerts und GET /v1/watchlist → was der Abschnitt zeigt. */
   function model(alerts, watch) {
@@ -91,7 +92,7 @@
     return {
       email: { enabled: e.enabled === true, available: e.available === true, address: e.address || null, consent: e.consent || null, status: status,
         rows: TYPES.map(function (t) { return { key: t.key, title: t.title, sub: t.sub, on: types[t.key] === true }; }) },
-      thresholds: ((alerts && alerts.thresholds) || []).map(function (t) { var l = thresholdLine(t); return { id: t.id, ticker: t.ticker, label: l.label, status: l.status, active: l.active }; }),
+      thresholds: ((alerts && alerts.thresholds) || []).map(function (t) { var l = thresholdLine(t); return { id: t.id, ticker: t.ticker, label: l.label, condition: l.condition, status: l.status, active: l.active }; }),
       titles: titles,
       fired: ((alerts && alerts.thresholds) || []).filter(function (t) { return t.active !== true; }).length,
       limit: (alerts && alerts.limits && alerts.limits.thresholds) || 0
@@ -144,34 +145,58 @@
     }
     tl.textContent = '';
     if (!m.thresholds.length) tl.append(el(doc, 'li', 'ka-muted', TEXT.noThresholds));
+    /* Die Seite kann Namen, letzten Schluss und Logo beisteuern (Owner 06.12.2026: Unternehmen ausschreiben, keine Kürzel).
+       Ohne Angabe bleibt das Kürzel stehen. hooks = {name(ticker) -> Text, priceText(ticker) -> Text, decorate(node, ticker)}. */
+    var hooks = root.VUAlarmeHooks || {};
+    var nameOf = function (ticker) { var n = hooks.name ? hooks.name(ticker) : null; return n ? String(n) : ticker; };
     m.thresholds.forEach(function (t) {
-      var li = el(doc, 'li', 'ka-st-row'), txt = el(doc, 'span', 'ka-st-t'), a = el(doc, 'a', 'ka-link', t.label);
+      var li = el(doc, 'li', 'ka-st-row' + (t.active ? '' : ' is-fired')), txt = el(doc, 'span', 'ka-st-t'), name = nameOf(t.ticker);
+      var a = el(doc, 'a', 'ka-link', name === t.ticker ? t.label : name);
       a.href = '/aktie/#/' + encodeURIComponent(t.ticker);
-      txt.append(a, el(doc, 'small', 'ka-muted', t.status)); li.append(txt);
+      if (name !== t.ticker) txt.append(a, el(doc, 'span', 'ka-st-cond', t.condition), el(doc, 'small', 'ka-muted', t.status));
+      else txt.append(a, el(doc, 'small', 'ka-muted', t.status));
+      if (hooks.decorate) { var slot = el(doc, 'span', 'ka-st-logo'); slot.setAttribute('aria-hidden', 'true'); hooks.decorate(slot, t.ticker); li.append(slot); }
+      li.append(txt);
+      var acts = el(doc, 'span', 'ka-st-acts');
       var act = function (path, done) { return function (ev) { ev.target.disabled = true; A.post(path, { id: t.id }).then(function (r) { if (r.ok) done(r); else { ev.target.disabled = false; tstatus.textContent = message(A, r.state); } }); }; };
       if (!t.active) {
         var re = el(doc, 'button', 'ka-btn ka-btn--secondary ka-st-btn', TEXT.reactivate); re.type = 'button';
         re.addEventListener('click', act('/v1/alerts/thresholds/reactivate', function (r) {
           data.thresholds = data.thresholds.map(function (x) { return x.id === t.id ? r.data.threshold : x; }); again(data);
         }));
-        li.append(re);
+        acts.append(re);
       }
       var rm = el(doc, 'button', 'ka-btn ka-btn--secondary ka-st-btn', TEXT.remove); rm.type = 'button';
       rm.addEventListener('click', act('/v1/alerts/thresholds/remove', function () {
         data.thresholds = data.thresholds.filter(function (x) { return x.id !== t.id; }); again(data);
       }));
-      li.append(rm); tl.append(li);
+      acts.append(rm); li.append(acts); tl.append(li);
     });
     var sel = doc.getElementById('alarme-threshold-title'), dir = doc.getElementById('alarme-threshold-direction'), val = doc.getElementById('alarme-threshold-value');
     sel.textContent = '';
-    m.titles.forEach(function (x) { var o = el(doc, 'option', '', x.ticker); o.value = x.instrumentId; o.setAttribute('data-ticker', x.ticker); sel.append(o); });
+    m.titles.map(function (x) { return { id: x.instrumentId, ticker: x.ticker, name: nameOf(x.ticker) }; })
+      .sort(function (x, y) { return x.name.localeCompare(y.name, 'de'); })
+      .forEach(function (x) { var o = el(doc, 'option', '', x.name); o.value = x.id; o.setAttribute('data-ticker', x.ticker); sel.append(o); });
+    /* Letzter veröffentlichter Schluss der gewählten Aktie als Anhalt für den Wert (nur wenn die Seite ihn kennt). */
+    var last = doc.getElementById('alarme-threshold-last');
+    var showLast = function () {
+      if (!last) return;
+      var o = sel.options[sel.selectedIndex], p = o && hooks.priceText ? hooks.priceText(o.getAttribute('data-ticker')) : null;
+      last.textContent = p ? 'Letzter Schluss: ' + p : '';
+    };
+    sel.onchange = showLast; showLast();
+    /* Richtung: Auswahlfeld (Einstellungen) oder zwei Schalter „über / unter“ (Dashboard). */
+    var direction = function () {
+      var r = form.querySelector('input[name="alarme-threshold-direction"]:checked');
+      return (r ? r.value : dir && dir.value) === 'below' ? 'below' : 'above';
+    };
     form.hidden = !m.titles.length;
     tstatus.textContent = !m.titles.length ? TEXT.noTitles : m.thresholds.length + ' von ' + m.limit + ' Kursschwellen angelegt.';
     form.onsubmit = function (ev) {
       ev.preventDefault();
       var n = parseValue(val.value), opt = sel.options[sel.selectedIndex];
       if (n === null || !opt) { tstatus.textContent = TEXT.invalid; return; }
-      A.post('/v1/alerts/thresholds', { instrumentId: opt.value, ticker: opt.getAttribute('data-ticker'), direction: dir.value === 'below' ? 'below' : 'above', value: n }).then(function (r) {
+      A.post('/v1/alerts/thresholds', { instrumentId: opt.value, ticker: opt.getAttribute('data-ticker'), direction: direction(), value: n }).then(function (r) {
         if (!r.ok) { tstatus.textContent = message(A, r.state); return; }
         if (r.data.state === 'ADDED') data.thresholds = [r.data.threshold].concat(data.thresholds || []);
         val.value = ''; again(data);
@@ -189,9 +214,11 @@
       return A.get('/v1/watchlist').then(function (w) { render(doc, A, a.data, w.ok ? w.data : { items: [] }); return true; });
     }).then(null, function () { return false; });
   }
+  /* Eine Seite, die Namen und Kurse beisteuert (Dashboard), startet selbst, sobald sie beides hat: data-alarme-manual. */
+  function auto(doc) { var box = doc.getElementById('alarme'); if (!box || !box.hasAttribute('data-alarme-manual')) start(doc); }
   if (typeof module !== 'object' && root.document) {
-    if (root.document.readyState === 'loading') root.document.addEventListener('DOMContentLoaded', function () { start(root.document); });
-    else start(root.document);
+    if (root.document.readyState === 'loading') root.document.addEventListener('DOMContentLoaded', function () { auto(root.document); });
+    else auto(root.document);
   }
   return Object.freeze({ TYPES: TYPES, TEXT: TEXT, MESSAGES: MESSAGES, model: model, parseValue: parseValue, thresholdLine: thresholdLine, emailPatch: emailPatch, start: start });
 });
