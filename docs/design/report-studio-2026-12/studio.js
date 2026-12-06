@@ -218,7 +218,7 @@
   var link = function (i, inner) { return '<a href="' + APP + '/aktie/#/' + C.s[i] + '">' + inner + '</a>'; };
   /* Logo und Kursform (ein Jahr, ohne Kursniveau) für das PDF */
   var A62 = '0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ';
-  function plogo(i, cls) { return '<span class="plg ' + (cls || '') + '"><img src="../../../discover/logos/files/' + encodeURIComponent(C.s[i]) + '.png" alt="" onerror="this.remove()"></span>'; }
+  function plogo(i, cls) { return '<span class="plg ' + (cls || '') + '">' + (window.VUR_LOGO ? window.VUR_LOGO(C.s[i]) : '<img src="../../../discover/logos/files/' + encodeURIComponent(C.s[i]) + '.png" alt="" onerror="this.remove()">') + '</span>'; }
   function pspark(i, w, h) {
     var sp = D.spark && D.spark[i]; if (!sp) return '';
     var d = '', n = sp.length, x = 0, y = 0;

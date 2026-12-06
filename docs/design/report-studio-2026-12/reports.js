@@ -6,7 +6,9 @@
   var V = window.VUR, D = V.D, C = V.C, F = V.F, nf = V.nf, store = V.store;
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (m) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[m]; }); };
-  var ROOT = '../../../', A62 = '0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ';
+  /* Live-Seite (live.py): Logos als ein Bild, eigene Bildpfade, Navigation ohne Adresszeile, kein Drucken */
+  var LIVE = !!window.VUR_LIVE, H = '', ROOT = '../../../', THEMEN = window.VUR_THEMEN || ROOT + 'assets/themen/', AKTIE = window.VUR_AKTIE || ROOT + 'aktie/#/';
+  var A62 = '0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ';
 
   /* ---------- Symbole ---------- */
   var sv = function (p, s, w) { return '<svg width="' + (s || 18) + '" height="' + (s || 18) + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="' + (w || 2.3) + '" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + p + '</svg>'; };
@@ -21,7 +23,7 @@
   };
 
   /* ---------- Logo und Kurslinie (echte Verläufe aus data.js, ohne Kursniveau) ---------- */
-  function logo(i, cls) { var t = C.s[i]; return '<span class="lo ' + (cls || '') + '">' + esc(t.slice(0, 4)) + '<img src="' + ROOT + 'discover/logos/files/' + encodeURIComponent(t) + '.png" alt="" loading="lazy" onerror="this.remove()"></span>'; }
+  function logo(i, cls) { var t = C.s[i]; return '<span class="lo ' + (cls || '') + '">' + esc(t.slice(0, 4)) + (window.VUR_LOGO ? window.VUR_LOGO(t) : '<img src="' + ROOT + 'discover/logos/files/' + encodeURIComponent(t) + '.png" alt="" loading="lazy" onerror="this.remove()">') + '</span>'; }
   function stack(ids, cls, n) { return '<span class="stack ' + (cls || '') + '">' + ids.slice(0, n || 5).map(function (i) { return logo(i, 's'); }).join('') + '</span>'; }
   var gid = 0;
   function spark(i, w, h, o) {
@@ -54,7 +56,7 @@
     { q: 'Verdient es Geld?', bw: 'qualitaet', items: [['mar', 'Hohe Marge', 'netMargin', 'gte', [10, 15, 25], 'die Marge hoch ist'], ['roic', 'Hohe Kapitalrendite', 'roic', 'gte', [10, 20, 30], 'die Kapitalrendite hoch ist'], ['debt', 'Wenig Schulden', 'debtToEquity', 'lte', [1, 0.5, 0.2], 'die Schulden niedrig sind'], ['qq', 'Quant: Qualität hoch', 'fQuality', 'gte', [60, 70, 80], 'der Quant-Faktor Qualität hoch ist'], ['qp', 'Quant: Profitabilität hoch', 'fProfitability', 'gte', [60, 75, 90], 'der Quant-Faktor Profitabilität hoch ist']] },
     { q: 'Was kostet es?', bw: 'bewertung', items: [['pe', 'Niedriges KGV', 'pe', 'lte', [25, 18, 12], 'das KGV niedrig ist'], ['ps', 'Niedriges KUV', 'ps', 'lte', [5, 3, 1.5], 'das KUV niedrig ist'], ['dpe', 'KGV gesunken', 'dpe', 'lte', [-10, -25, -40], 'das KGV gesunken ist', 'zeit'], ['dps', 'KUV gesunken', 'dps', 'lte', [-10, -25, -40], 'das KUV gesunken ist', 'zeit'], ['fcf', 'Hohe FCF-Rendite', 'fcfYield', 'gte', [3, 5, 8], 'die FCF-Rendite hoch ist']] },
     { q: 'Wie läuft der Kurs?', bw: 'kurs', items: [['up', 'Im Aufwind', 'perf6m', 'gte', [10, 25, 50], 'der Kurs im Aufwind ist'], ['hi', 'Nahe am Hoch', 'dist52wH', 'gte', [-10, -5, -2], 'der Kurs nahe am Hoch steht'], ['lo', 'Weit unter dem Hoch', 'dist52wH', 'lte', [-20, -35, -50], 'der Kurs weit unter dem Hoch steht'], ['rs', 'Stärker als der Markt', 'rsPct', 'gte', [70, 80, 90], 'der Kurs stärker läuft als der Markt'], ['dn', 'Ein Jahr im Minus', 'perf1y', 'lte', [0, -20, -40], 'der Kurs seit einem Jahr im Minus ist']] },
-    { q: 'Wie groß?', bw: 'bewertung', items: [['big', 'Groß', 'mcap', 'gte', [10, 50, 200], 'das Unternehmen groß ist'], ['small', 'Klein', 'mcap', 'lte', [10, 5, 2], 'das Unternehmen klein ist']] }
+    { q: 'Wie groß?', bw: 'ueberblick', items: [['big', 'Groß', 'mcap', 'gte', [10, 50, 200], 'das Unternehmen groß ist'], ['small', 'Klein', 'mcap', 'lte', [10, 5, 2], 'das Unternehmen klein ist']] }
   ];
   var LENS = {}; GROUPS.forEach(function (gr) { gr.items.forEach(function (x) { LENS[x[0]] = { id: x[0], l: x[1], f: x[2], op: x[3], v: x[4], p: x[5], bw: x[6] || gr.bw }; }); });
   var BW = {
@@ -131,7 +133,7 @@
     h += '<div class="sh"><h2>Beliebte Reports</h2><span>Alle ' + (POP.length + QUANT.length + THEMES.length) + ' ›</span></div><div class="rail">' + POP.map(poster).join('') + '</div>';
     h += '<div class="sh"><h2>Themen als Report</h2><span>' + D.lists.filter(function (l) { return l.id.indexOf('thema-') === 0; }).length + ' Themen ›</span></div><div class="rail">' + THEMES.map(function (t) {
       var s = mk(t[1], 'list:thema-' + t[0], {}, 'wachstum', 30), n = count(s);
-      return '<a class="th tap" href="' + link('r', s) + '"><img src="' + ROOT + 'assets/themen/' + t[2] + '.webp" alt="" loading="lazy"><span class="sd"></span><span class="pill up">Report</span><span class="tx"><b>' + esc(t[1]) + '</b><span>' + n + ' Aktien</span></span></a>';
+      return '<a class="th tap" href="' + link('r', s) + '"><img src="' + THEMEN + t[2] + '.webp" alt="" loading="lazy"><span class="sd"></span><span class="pill up">Report</span><span class="tx"><b>' + esc(t[1]) + '</b><span>' + n + ' Aktien</span></span></a>';
     }).join('') + '</div>';
     h += '<div class="sh"><h2>Aus Quant</h2><span>Einzelfaktoren</span></div><div class="qg">' + QUANT.map(function (s, k) {
       var n = count(s), hs = [10, 16, 13, 22, 18, 30].map(function (x, j) { return '<i style="height:' + ((x + k * 7 + j * 3) % 24 + 8) + 'px"></i>'; }).join('');
@@ -141,7 +143,7 @@
       var a2 = runS(s).all;
       return '<div class="tile mine"><a class="fl g12 f1" href="' + link('r', s) + '">' + stack(a2, '', 3) + '<span class="f1"><b style="display:block;font-size:15.5px">' + esc(s.t || autoTitle(s)) + '</b><span class="sm mut">' + a2.length + ' Aktien · neu gerechnet</span></span></a><button class="x" data-del="' + k + '" aria-label="Entfernen">' + sv(I.x, 14, 2.8) + '</button></div>';
     }).join('') : '<div class="tile mut" style="font-size:14px">Noch nichts gemerkt. Das Herz an einem Report legt ihn hier ab. Gemerkt wird nur die Einstellung, gerechnet wird jedes Mal neu.</div>') + '</div>';
-    h += '<p class="legal">Trefferlisten nach eingestellten Regeln auf dem Datenstand vom ' + V.dateDe(D.asOf) + '. Keine Anlageberatung, keine Empfehlung. <a href="profi.html">Profi-Modus</a></p>';
+    h += '<p class="legal">Trefferlisten nach eingestellten Regeln auf dem Datenstand vom ' + V.dateDe(D.asOf) + '. Keine Anlageberatung, keine Empfehlung.' + (LIVE ? '' : ' <a href="profi.html">Profi-Modus</a>') + '</p>';
     paint('bleed', hdr(), h, '', false);
     V.pdf(recipe(d[3]));
   }
@@ -156,7 +158,7 @@
     if (!all.length) h += '<div class="zero">Keine Aktie erfüllt alle Bedingungen. Nimm eine Bedingung heraus oder stelle sie lockerer.</div>';
     else {
       h += '<div class="sh"><h2>Die ersten drei</h2><span>nach ' + esc(F[sf].l) + '</span></div><div class="rail" style="gap:4px">' + rows.slice(0, 3).map(function (i, n) {
-        return '<div class="pod"><span class="nr">' + (n + 1) + '</span><a class="tile tap" href="' + ROOT + 'aktie/#/' + C.s[i] + '">' + logo(i) + '<div class="nm">' + esc(C.n[i]) + '</div><div class="c">' + spark(i, 100, 36, { fill: .3 }) + '</div>' + val(sf, C[sf][i]) + '</a></div>';
+        return '<div class="pod"><span class="nr">' + (n + 1) + '</span><a class="tile tap" href="' + AKTIE + C.s[i] + '">' + logo(i) + '<div class="nm">' + esc(C.n[i]) + '</div><div class="c">' + spark(i, 100, 36, { fill: .3 }) + '</div>' + val(sf, C[sf][i]) + '</a></div>';
       }).join('') + '</div>';
       h += '<div class="st3 mt16"><div class="tile"><div class="num">' + rows.length + '</div><div class="xs">im Report' + (all.length > rows.length ? ' von ' + all.length : '') + '</div></div>' + cols.filter(function (k) { return k !== 'mcap'; }).slice(0, 2).map(function (k) {
         return '<div class="tile"><div class="num">' + V.fmt(k, median(rows.map(function (i) { return C[k][i]; }))).replace(' %', '&#8239;%') + '</div><div class="xs mut">Median ' + esc(F[k].l) + '</div></div>';
@@ -165,7 +167,7 @@
       var mx = Math.max.apply(null, rows.map(function (i) { return Math.abs(C[sf][i] || 0); })) || 1, sub = cols.filter(function (k) { return k !== sf; }).slice(0, 2);
       h += '<div class="px"><div class="tile rk">' + rows.map(function (i, n) {
         var v = C[sf][i];
-        return '<a class="rr" href="' + ROOT + 'aktie/#/' + C.s[i] + '"><span class="no">' + (n + 1) + '</span>' + logo(i, 's') + '<span class="f1"><span class="nm" style="display:block">' + esc(C.n[i]) + '</span><span class="sub" style="display:block">' + sub.map(function (k) { return esc(F[k].l) + ' ' + V.fmt(k, C[k][i]); }).join(' · ') + '</span><span class="mb"><i class="' + (v < 0 ? 'neg' : '') + '" style="width:' + (v == null ? 0 : Math.max(3, Math.abs(v) / mx * 100)).toFixed(1) + '%"></i></span></span><span class="c">' + spark(i, 46, 26, { sw: 1.6, color: '#fff' }) + '</span>' + val(sf, v) + '</a>';
+        return '<a class="rr" href="' + AKTIE + C.s[i] + '"><span class="no">' + (n + 1) + '</span>' + logo(i, 's') + '<span class="f1"><span class="nm" style="display:block">' + esc(C.n[i]) + '</span><span class="sub" style="display:block">' + sub.map(function (k) { return esc(F[k].l) + ' ' + V.fmt(k, C[k][i]); }).join(' · ') + '</span><span class="mb"><i class="' + (v < 0 ? 'neg' : '') + '" style="width:' + (v == null ? 0 : Math.max(3, Math.abs(v) / mx * 100)).toFixed(1) + '%"></i></span></span><span class="c">' + spark(i, 46, 26, { sw: 1.6, color: '#fff' }) + '</span>' + val(sf, v) + '</a>';
       }).join('') + '</div></div>';
       var sec = {}; rows.forEach(function (i) { var s = D.sectors[C.sec[i]] || 'Sonstige'; sec[s] = (sec[s] || 0) + 1; });
       var sl = Object.keys(sec).sort(function (a, b) { return sec[b] - sec[a]; }), top = sl.slice(0, 4), rest = sl.slice(4).reduce(function (a, s) { return a + sec[s]; }, 0), col = ['#c8f531', '#ffffff', '#8f959d', '#5d636b', '#2f3134'];
@@ -246,7 +248,7 @@
     paint('acts', hdr(link('r', S), 'Dein Report'), h, act, false);
     document.body.className = 'pv'; window.dispatchEvent(new Event('resize'));
   }
-  function develop(s) { var d = $('#dev'); d.classList.add('on'); buzz(20); setTimeout(function () { d.classList.remove('on'); location.hash = link('p', s); }, 1100); }
+  function develop(s) { var d = $('#dev'); d.classList.add('on'); buzz(20); setTimeout(function () { d.classList.remove('on'); nav(link('p', s)); }, 1100); }
 
   /* ---------- Überrasch mich: zufälliger Ort und zwei bis drei Bedingungen mit 5 bis 60 Treffern ---------- */
   function dice() {
@@ -258,17 +260,19 @@
       var n = count(s); if (n >= 5 && n <= 60) best = s;
     }
     if (!best) return toast('Kein Wurf gefunden. Noch einmal?');
-    buzz(25); location.hash = link('b', best);
+    buzz(25); nav(link('b', best));
   }
 
   /* ---------- Bedienung ---------- */
-  function setS(s, v) { S = s; history.replaceState(null, '', link(v || view, S)); if ((v || view) === 'b') build(true); else report(true); }
+  function nav(h) { if (LIVE) { H = h; route(); } else location.hash = h; }
+  function mark(h) { if (LIVE) H = h; else history.replaceState(null, '', h); }
+  function setS(s, v) { S = s; mark(link(v || view, S)); if ((v || view) === 'b') build(true); else report(true); }
   document.addEventListener('click', function (e) {
     var t = e.target.closest('button,[data-wo],[data-lens]'); if (e.target.id === 'sheetbg') return closeSheet(); if (!t) return;
     var d = t.dataset;
     if (t.id === 'dice' || t.id === 'dice2') return dice();
-    if (t.id === 'print') { document.title = recipe(S).t + ' · Vision Universe Report'; window.print(); return; }
-    if (t.id === 'share') { try { navigator.clipboard.writeText(location.href); } catch (x) { } return toast('Link kopiert'); }
+    if (t.id === 'print') { document.title = recipe(S).t + ' · Vision Universe Report'; if (LIVE) return toast('Sichern geht in der App. Hier: alle Seiten in der Vorschau.'); window.print(); return; }
+    if (t.id === 'share') { try { navigator.clipboard.writeText(LIVE ? H : location.href); } catch (x) { } return toast('Link kopiert'); }
     if (t.id === 'keep') { var sh = store.get('vu-rs-shelf', []), en = V.enc(S), at = -1; sh.forEach(function (s, k) { if (V.enc(s) === en) at = k; }); if (at >= 0) { sh.splice(at, 1); toast('Entfernt'); } else { var c = clone(S); c.t = recipe(S).t; sh.unshift(c); toast('Gemerkt unter „Meine Reports“'); buzz(20); } store.set('vu-rs-shelf', sh.slice(0, 24)); t.classList.toggle('on', at < 0); return; }
     if (d.del != null) { var a = store.get('vu-rs-shelf', []); a.splice(+d.del, 1); store.set('vu-rs-shelf', a); return home(); }
     if (d.sheet === 'wo') return sheetWo(); if (d.sheet === 'add') return sheetAdd(); if (d.sheet === 'lens') return sheetLens(d.id);
@@ -280,13 +284,13 @@
     if (d.bw) { var s6 = clone(S); s6.bw = d.bw; return setS(s6); }
     if (d.n) { var s7 = clone(S); s7.n = +d.n; return setS(s7); }
   });
-  document.addEventListener('click', function (e) { var a = e.target.closest('a[href^="#/p/"]'); if (!a || view === 'p') return; e.preventDefault(); develop(V.dec(a.getAttribute('href').slice(4))); });
-  document.addEventListener('focusout', function (e) { if (e.target.id !== 'title' || !S) return; var t = e.target.textContent.trim(); if (t && t !== recipe(S).t) { S.t = t.slice(0, 70); history.replaceState(null, '', link('r', S)); V.pdf(recipe(S)); } });
+  document.addEventListener('click', function (e) { var a = e.target.closest('a[href^="#/"]'); if (!a) return; var h = a.getAttribute('href'); if (h.indexOf('#/p/') === 0 && view !== 'p') { e.preventDefault(); return develop(V.dec(h.slice(4))); } if (LIVE) { e.preventDefault(); nav(h); } });
+  document.addEventListener('focusout', function (e) { if (e.target.id !== 'title' || !S) return; var t = e.target.textContent.trim(); if (t && t !== recipe(S).t) { S.t = t.slice(0, 70); mark(link('r', S)); V.pdf(recipe(S)); } });
   document.addEventListener('keydown', function (e) { if (e.target.id === 'title' && e.key === 'Enter') { e.preventDefault(); e.target.blur(); } if (e.key === 'Escape') closeSheet(); });
 
   function route() {
     closeSheet();
-    var m = location.hash.match(/^#\/([rbp])\/(.+)$/), s = m && V.dec(m[2]);
+    var m = (LIVE ? H : location.hash).match(/^#\/([rbp])\/(.+)$/), s = m && V.dec(m[2]);
     if (!s || !s.L) { S = null; return home(); }
     S = s; if (m[1] === 'b') { last = view === 'b' ? last : 0; build(false); } else if (m[1] === 'p') pdfView(); else report(false);
   }

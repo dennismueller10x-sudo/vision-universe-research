@@ -18,6 +18,7 @@ Ansehen: `index.html` direkt im Browser öffnen (lädt nichts nach außer Logos 
 | `pdf.css` | Das PDF (A4 hoch, Heft-Design), von App und Profi-Modus gemeinsam genutzt. |
 | `data.js` | Eingefrorener Datenschnappschuss, erzeugt von `build-data.mjs` aus dem Screener-Universum (lokal mit `node products/screener/producer/build-universe.mjs --out=<tmp>` gebaut), den Discover-Reihen und den Discover-Kursreihen (je Aktie 32 Punkte Kursform über ein Jahr, ohne Kursniveau). 2.567 von 5.031 Titeln (ab 300 Mio. $ Börsenwert), 78 Discover-Listen (je die ersten 30). |
 | `aufnahmen-app.mjs`, `aufnahmen.mjs` | Bildschirmfotos und Beispiel-PDFs (Playwright) für App und Profi-Modus; melden JS-Fehler und Überlauf je PDF-Seite. `--out=<ordner> --base=file://<pfad zu diesem Ordner>`. |
+| `live.py` | Baut die Live-Seite in einen Ordner (`--out=<ordner>`): Logos als ein Bild, Themenbilder beigelegt, Navigation ohne Adresszeile, kein Drucken. Zum Veröffentlichen als durchklickbare Seite. |
 | `beispiel/*.pdf` | Beispiel-Reports: `report-nasdaq-100.pdf` aus der App, aus dem Profi-Modus Nasdaq-100 und Fallen Angels. |
 | `praesentation/` | Konzeptpräsentation, zehn A4-Seiten hoch (`index.html`; `pdf.mjs` rendert und prüft, gleiche Schalter). |
 
