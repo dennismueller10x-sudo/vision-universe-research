@@ -375,6 +375,16 @@ html body #v2-main .dp-home .dp-tabs .dp-tab.on{background:var(--vu-ink);color:v
 .dp-poster .dr-poster__v{display:flex;margin-top:8px}
 .dp-poster .dr-poster__v{flex-wrap:wrap;gap:4px}
 .dp-poster .dr-poster__v small{flex-basis:100%;font-size:11px}
+/* Überblick in Sätzen (Owner 06.12.2026): breite Karte mit einem Satz; Logo und Name oben, Satz, darunter Zahl mit Zeitraum und Verlauf. */
+.dp-poster.dp-poster--s{width:268px}
+.dp-poster--s .dr-poster__a{display:grid;grid-template-columns:44px 1fr auto;grid-template-areas:"logo name name" "satz satz satz" "zahl zahl chart";align-items:center;column-gap:10px;row-gap:10px;height:100%;padding:14px;box-sizing:border-box}
+.dp-poster--s .vu-logo-tile{grid-area:logo}
+.dp-poster--s .dr-poster__n{grid-area:name;margin-top:0;font-size:16px;line-height:1.2;text-align:left;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.dp-poster--s .dr-poster__s{grid-area:satz;align-self:start;min-height:3.9em;font-size:14px;font-weight:600;line-height:1.3;color:var(--vu-ink);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.dp-poster--s .dr-poster__v{grid-area:zahl;flex-direction:column;align-items:flex-start;gap:3px;margin-top:0}
+.dp-poster--s .dr-poster__v small{flex-basis:auto;font-weight:700;color:var(--vu-mute);white-space:nowrap}
+.dp-poster--s .dr-poster__ch{grid-area:chart;justify-self:end;width:104px;margin:0}
+@media (min-width:900px){.dp-poster.dp-poster--s{width:300px}}
 .dp-seen{display:block;margin-top:8px;font-size:11px;font-weight:700;color:var(--vu-mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
 /* Top 10 heute (Prototyp „top10“): Ziffer 104 px als Umriss, Poster davor */
@@ -382,6 +392,7 @@ html body #v2-main .dp-home .dp-tabs .dp-tab.on{background:var(--vu-ink);color:v
 .dp-home .dr-t10__n{margin-right:-10px;padding:0 0 0 4px;font-size:104px;font-weight:900;letter-spacing:-.045em;line-height:.82;color:var(--vu-inv);-webkit-text-stroke:2.5px var(--vu-ink)}
 :root[data-theme=dark] .dp-home .dr-t10__n{color:#000;-webkit-text-stroke-color:#c8f531}
 .dp-home .dr-t10 .dr-poster{width:128px}
+.dp-home .dr-t10 .dr-poster.dp-poster--s{width:248px}
 
 /* Themen (Prototyp „tposter“): 150 × 204, Symbol 74, Name, Balken, „x von y im Plus“ */
 .dp-theme{flex:none;width:150px;height:204px;display:flex;flex-direction:column;justify-content:space-between;scroll-snap-align:start}
