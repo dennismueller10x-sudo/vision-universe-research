@@ -2,7 +2,7 @@
    15-min-Abstand über commits?sha=main, pages-frei entscheidet Fenster/Dispatch/Nachziehen, Label weg mit Kommentar bei Rot/Konflikt. */
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { takt, pruefe, letzterMerge, abstand, labelZeit, deutePagesFrei, LABEL } from "../merge-queue.mjs";
+import { takt, pruefe, letzterMerge, abstand, labelZeit, deutePagesFrei, sperrGrund, LABEL, STOP } from "../merge-queue.mjs";
 
 const JETZT = Date.parse("2026-12-06T12:00:00Z");
 const min = (m) => new Date(JETZT - m * 60_000).toISOString();
@@ -18,6 +18,9 @@ function welt(z) {
     aufrufe.push({ methode, pfad, body });
     for (const [teil, f] of Object.entries(z.fehler || {})) if (pfad.includes(teil) && methode !== "GET") { const e = new Error(f); e.stderr = f; throw e; }
     let m;
+    if (methode === "GET" && pfad.includes(`/issues?labels=${STOP}`)) return z.stop || [];
+    if (methode === "GET" && (m = pfad.match(/\/pulls\/(\d+)\/files/))) return (z.dateien || {})[m[1]] || [{ filename: "docs/x.md" }];
+    if (methode === "GET" && (m = pfad.match(/\/contents\/(.+)\?ref=/))) return { content: Buffer.from(JSON.stringify((z.inhalte || {})[m[1]] || {})).toString("base64") };
     if (methode === "GET" && pfad.includes("/issues?labels=")) return Object.keys(z.label).map((nr) => ({ number: Number(nr), pull_request: {} }));
     if (methode === "GET" && (m = pfad.match(/\/issues\/(\d+)\/events/))) return [{ event: "labeled", label: { name: LABEL }, created_at: min(z.label[m[1]]) }];
     if (methode === "GET" && (m = pfad.match(/\/pulls\/(\d+)$/))) return z.prs[m[1]];
@@ -28,7 +31,7 @@ function welt(z) {
   return { api, aufrufe, schreibend: () => aufrufe.filter((a) => a.methode !== "GET") };
 }
 const pf = (status = 0, text = "pages-production frei") => () => ({ status, text });
-const lauf = (z, o = {}) => { const w = welt(z); const log = []; return takt({ api: w.api, pagesFrei: o.pf || pf(), jetzt: () => JETZT, log: (l) => log.push(l), dryRun: o.dryRun }).then((r) => ({ ...r, w, log })); };
+const lauf = (z, o = {}) => { const w = welt(z); const log = []; return takt({ api: w.api, pagesFrei: o.pf || pf(), jetzt: () => JETZT, log: (l) => log.push(l), dryRun: o.dryRun, sperre: async () => new Set(o.gesperrt || []) }).then((r) => ({ ...r, w, log })); };
 
 test("MQ-1 grün, Abstand frei, pages frei: Squash-Merge mit sha = geprüfter Head, Kommentar; Reihenfolge nach Label-Zeit", async () => {
   const r = await lauf({ prs: { 7: pr(7), 5: pr(5) }, gates: { sha7: gruen("sha7"), sha5: gruen("sha5") }, label: { 7: 30, 5: 10 }, commits: [daten(1), merge(40)] });
@@ -94,7 +97,7 @@ test("MQ-8 Head ändert sich zwischen Prüfung und Merge: kein Merge; 409 beim M
   const z = { prs: { 1: pr(1) }, gates: { sha1: gruen("sha1") }, label: { 1: 5 }, commits: [] };
   const w = welt(z); let n = 0;
   const api = (p, o) => { if (/\/pulls\/1$/.test(p) && ++n === 2) return pr(1, { head: { sha: "neu" } }); return w.api(p, o); };
-  const r = await takt({ api, pagesFrei: pf(), jetzt: () => JETZT, log: () => {} });
+  const r = await takt({ api, pagesFrei: pf(), jetzt: () => JETZT, log: () => {}, sperre: async () => new Set() });
   assert.equal(r.gemergt, null);
   const r2 = await lauf({ ...z, fehler: { "/merge": "HTTP 409" } });
   assert.equal(r2.gemergt, null);
@@ -112,4 +115,36 @@ test("MQ-10 Einzelfunktionen: pruefe, labelZeit, deutePagesFrei", () => {
   assert.equal(deutePagesFrei(0, "frei").aktion, "mergen");
   assert.equal(deutePagesFrei(1, "Branch von main aktualisieren und Gate neu abwarten").aktion, "aktualisieren");
   assert.equal(deutePagesFrei(2, "x").aktion, "warten");
+});
+
+test("MQ-11 Not-Aus: offenes Issue mit Label merge-queue-stop -> kein Merge, nichts geschrieben, Protokoll nennt es", async () => {
+  const r = await lauf({ stop: [{ number: 99 }], prs: { 1: pr(1, { draft: true }), 2: pr(2) }, gates: { sha2: gruen("sha2") }, label: { 1: 9, 2: 5 }, commits: [] });
+  assert.equal(r.gemergt, null);
+  assert.equal(r.notAus, true);
+  assert.equal(r.w.schreibend().length, 0);
+  assert.match(r.log.join("\n"), /Not-Aus.*#99/);
+});
+
+test("MQ-12 Beleg-Dateien: PR, der eine der sechs ändert (auch per Umbenennung), verliert das Label", async () => {
+  const r = await lauf({ prs: { 1: pr(1) }, gates: { sha1: gruen("sha1") }, label: { 1: 5 }, commits: [], dateien: { 1: [{ filename: "x.md" }, { filename: "neu.mjs", previous_filename: "scripts/company_intelligence/refresh-run.mjs" }] } });
+  assert.equal(r.gemergt, null);
+  assert.ok(r.w.schreibend().some((a) => a.pfad.endsWith("/issues/1/comments") && /Beleg-Dateien/.test(a.body.body)));
+});
+
+test("MQ-13 UI-Sperre: gesperrte Datei ohne Revision -> Label weg; mit Revision (file + ownerApproval) im PR -> Merge", async () => {
+  const datei = "quant/app/score.js", rev = "docs/quality/ui-protection-revisions/score-fix.json";
+  const ohne = await lauf({ prs: { 1: pr(1) }, gates: { sha1: gruen("sha1") }, label: { 1: 5 }, commits: [], dateien: { 1: [{ filename: datei }] } }, { gesperrt: [datei] });
+  assert.equal(ohne.gemergt, null);
+  assert.ok(ohne.w.schreibend().some((a) => /UI-geschützte/.test(a.body?.body || "")));
+  const ohneFreigabe = await lauf({ prs: { 1: pr(1) }, gates: { sha1: gruen("sha1") }, label: { 1: 5 }, commits: [], dateien: { 1: [{ filename: datei }, { filename: rev, status: "added" }] }, inhalte: { [rev]: { file: datei, ownerApproval: "" } } }, { gesperrt: [datei] });
+  assert.equal(ohneFreigabe.gemergt, null, "leere ownerApproval zählt nicht");
+  const mit = await lauf({ prs: { 1: pr(1) }, gates: { sha1: gruen("sha1") }, label: { 1: 5 }, commits: [], dateien: { 1: [{ filename: datei }, { filename: rev, status: "added" }] }, inhalte: { [rev]: { file: datei, ownerApproval: "Owner 06.12.2026 in Sitzung X" } } }, { gesperrt: [datei] });
+  assert.equal(mit.gemergt, 1);
+  assert.equal(sperrGrund([{ filename: "docs/a.md" }], new Set([datei])), null);
+});
+
+test("MQ-14 neuer Head nach dem Label: grünes Gate am alten Head zählt nicht, erneut warten", async () => {
+  const r = await lauf({ prs: { 1: pr(1, { head: { sha: "neu1" } }) }, gates: { sha1: gruen("sha1") }, label: { 1: 5 }, commits: [] });
+  assert.equal(r.gemergt, null);
+  assert.equal(r.w.schreibend().length, 0);
 });
