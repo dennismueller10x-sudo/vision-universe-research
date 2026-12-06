@@ -1,0 +1,50 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "DE",
+  "stand": "2026-12-06",
+  "hook": "Der Traktorbauer, der nebenbei eine *Bank* betreibt.",
+  "satz": "John Deere baut Traktoren, Mähdrescher, Rasenmäher und Baumaschinen und finanziert sie seinen Kunden gleich selbst.",
+  "karte": "Landmaschinen mit eigener Bank",
+  "bausteine": [
+    { "icon": "leaf", "name": "Landtechnik" },
+    { "icon": "factory", "name": "Baumaschinen" },
+    { "icon": "bank", "name": "Finanzierung" }
+  ],
+  "segmente": {
+    "gj": 2025,
+    "einheit": "Mrd. $",
+    "items": [
+      { "name": "Große Landtechnik", "icon": "leaf", "umsatz": 17.31, "gewinn": 2.67, "text": "Große Traktoren, Mähdrescher und Präzisionstechnik. 17,3 Mrd. $ Umsatz, 2,7 Mrd. $ operativer Gewinn." },
+      { "name": "Bau und Forst", "icon": "factory", "umsatz": 11.38, "gewinn": 1.03, "text": "Bagger, Radlader, Straßenbau- und Forstmaschinen. 11,4 Mrd. $ Umsatz, 1,0 Mrd. $ operativer Gewinn." },
+      { "name": "Kleine Landtechnik", "icon": "home", "umsatz": 10.22, "gewinn": 1.21, "text": "Kleinere Traktoren, Rasen- und Gartengeräte. 10,2 Mrd. $ Umsatz, 1,2 Mrd. $ operativer Gewinn." },
+      { "name": "Finanzdienste", "icon": "bank", "umsatz": 5.82, "gewinn": 1.11, "text": "Kredite und Leasing für Maschinen von Deere. 5,8 Mrd. $ Erlöse, 1,1 Mrd. $ operativer Gewinn." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent der Erlöse kommen aus Krediten und Leasing statt aus Maschinen?",
+    "antwort": 13,
+    "einheit": "%",
+    "text": "5,8 von 45,7 Mrd. $ Erlösen stammten im Geschäftsjahr 2025 aus den Finanzdiensten."
+  },
+  "staerken": [
+    { "icon": "star", "titel": "Starke Marke", "kurz": "Grün-gelb kennt jeder Landwirt.", "text": "John Deere ist seit Generationen auf den Höfen vertreten. Viele Betriebe bleiben bei der Marke, weil Geräte, Software und Werkstatt zusammenpassen." },
+    { "icon": "store", "titel": "Dichtes Händlernetz", "kurz": "Werkstatt und Ersatzteile in der Nähe.", "text": "In der Ernte zählt jede Stunde. Händler mit Werkstatt und Ersatzteilen in der Nähe sind für Landwirte ein wichtiger Grund für die Marke." },
+    { "icon": "bank", "titel": "Finanzierung aus einer Hand", "kurz": "Die eigene Bank hilft beim Absatz.", "text": "Deere bietet Kredite und Leasing für die eigenen Maschinen an. Das erleichtert teure Anschaffungen und brachte 2025 rund 1,1 Mrd. $ operativen Gewinn." }
+  ],
+  "risiken": [
+    { "icon": "down", "titel": "Abhängig vom Agrarzyklus", "kurz": "Umsatz 2025 um 12 % gesunken.", "text": "Verdienen Landwirte weniger, schieben sie neue Maschinen auf. Im Geschäftsjahr 2025 sanken die Erlöse um 12 % auf 45,7 Mrd. $." },
+    { "icon": "pct", "titel": "Zölle erhöhen die Kosten", "kurz": "Höhere Abgaben drücken den Gewinn.", "text": "Deere nennt höhere Zölle als einen Grund für den geringeren operativen Gewinn. Viele Teile und Maschinen überqueren Grenzen." },
+    { "icon": "wallet", "titel": "Kreditrisiko der Kunden", "kurz": "Die Bank trägt Ausfälle selbst.", "text": "Weil Deere seine Maschinen selbst finanziert, treffen Zahlungsausfälle von Landwirten und Händlern das Unternehmen direkt." }
+  ],
+  "quiz": {
+    "frage": "Welche Sparte bringt bei Deere den meisten Umsatz?",
+    "optionen": ["Bau und Forst", "Finanzdienste", "Große Landtechnik"],
+    "richtig": 2,
+    "text": "Große Landtechnik brachte 17,3 Mrd. $, mehr als jede andere Sparte."
+  },
+  "belege": [
+    { "titel": "Deere & Company: Mitteilung zum vierten Quartal und Geschäftsjahr 2025 (26.11.2025)", "url": "https://s22.q4cdn.com/253594569/files/doc_financials/2025/q4/DE-Q425-News-Release.pdf", "abgerufen": "2026-12-06" },
+    { "titel": "Deere Reports Net Income of $1.065 Billion for Fourth Quarter, $5.027 Billion for Fiscal Year (Abdruck der Mitteilung)", "url": "https://finviz.com/news/239322/deere-reports-net-income-of-1065-billion-for-fourth-quarter-5027-billion-for-fiscal-year", "abgerufen": "2026-12-06" },
+    { "titel": "Deere & Company: Geschäftsbericht 2025", "url": "https://s22.q4cdn.com/253594569/files/doc_financials/2025/ar/2025-Deere-Company-Annual-Report.pdf", "abgerufen": "2026-12-06" }
+  ]
+}
