@@ -758,6 +758,28 @@ Regeln (Code: `scripts/research/backtest2/quant-stufen.mjs`, Lauf `merkmale-quan
 - Kennzahlen: Rendite je Stufe; oberste Stufe nach Kosten gegen SPY (Block-Bootstrap, auffällig bei Vorsprung und p < 0,10); Abstand oben minus unten; Trefferquote (Anteil der besten 10 % der Aktien der folgenden 12 Monate, die in der obersten Stufe lagen; Zufall 20 %); Anteil der Titel mit Daten je Merkmal.
 - Folge für das Produkt: keine in diesem Schritt. Ein Umbau des Quant-Scores ist ein Fachmodell und käme als eigener PR mit Vorher/Nachher.
 
+**Ergebnis (Lauf 47656217685, 06.12.2026, 01/2017 bis 09/2026, SPY 15,0 % p. a., Datenstand `15ec104e…`): Der Quant-Score trennt schwache Aktien ab, findet aber die besten nicht.**
+
+| Score | 80–100 | 60–80 | 40–60 | 20–40 | 0–20 | oberste Stufe nach Kosten vs. SPY | p | Trefferquote (Zufall 20 %) |
+|---|---|---|---|---|---|---|---|---|
+| Quant-Score heute (Näherung) | 14,7 % | 12,3 % | 12,5 % | 10,7 % | 7,3 % | −0,8 Pp | 0,60 | 21,5 % |
+| Block Momentum | 17,2 % | 12,7 % | 10,0 % | 9,6 % | 5,3 % | +1,5 Pp | 0,26 | 26,7 % |
+| Block Qualität | 12,8 % | 12,0 % | 9,6 % | 11,3 % | 11,8 % | −2,4 Pp | 0,64 | 27,9 % |
+| Block Wachstum | 11,2 % | 12,0 % | 11,7 % | 9,9 % | 12,6 % | −4,0 Pp | 0,63 | 28,6 % |
+| Block Bewertung | 10,7 % | 10,6 % | 10,3 % | 11,3 % | 13,2 % | −4,6 Pp | 0,82 | 16,5 % |
+| Block Profitabilität | 13,1 % | 10,8 % | 11,0 % | 11,4 % | 11,0 % | −2,1 Pp | 0,85 | 19,9 % |
+| Block Risiko (niedrige Schwankung) | 8,6 % | 10,3 % | 10,7 % | 11,8 % | 12,1 % | −6,6 Pp | 0,99 | 8,8 % |
+| B3 fest (Momentum + Bruttogewinn/Bilanz + Rückkäufe) | 16,6 % | 15,0 % | 13,5 % | 11,0 % | 6,0 % | +1,2 Pp | 0,30 | 23,1 % |
+| G1 gelernt auf Blöcken | 9,2 % | 10,4 % | 10,6 % | 11,6 % | 12,8 % | −6,1 Pp | 0,99 | 10,3 % |
+| G2 gelernt auf Merkmalen | 11,3 % | 11,2 % | 11,6 % | 12,0 % | 10,5 % | −4,1 Pp | 0,98 | 15,7 % |
+| G3 im Nachhinein angepasst | 13,2 % | 12,0 % | 12,2 % | 11,6 % | 7,7 % | −2,2 Pp | 0,90 | 15,6 % |
+
+- Quant-Score heute: Die unterste Stufe ist klar schwächer (7,3 % gegen 14,7 %), die oberste liegt gut 3 Pp über dem Mittel aller 1.000 Titel (rund 11,5 %), aber nicht vor SPY. Die späteren Top-Aktien liegen nicht häufiger in der obersten Stufe als durch Zufall.
+- Blöcke: Nur Momentum ordnet die Stufen sauber. Bewertung, Wachstum und Risiko zeigen in diesem Zeitraum in die falsche Richtung; niedrige Schwankung schließt die späteren Top-Aktien fast aus (Trefferquote 8,8 %).
+- B3 ordnet am besten, deckt aber nur 57,3 % der Titel ab. Datenlücken: Bruttogewinn bei 65,8 % der Titel, Free-Cashflow-Rendite 79,1 %, Rückkäufe 79,3 %, Börsenwert 84,2 %.
+- Die gelernten Scores sind gescheitert, und zwar an der Lernregel: Der Rangzusammenhang misst die typische Aktie, die Stufenrendite hängt an wenigen großen Gewinnern. Niedrige Schwankung hat einen positiven Rangzusammenhang (0,017) und trotzdem die schwächste oberste Stufe. Auch die Anpassung im Nachhinein (G3) bleibt hinter SPY. Daraus folgt nicht, dass ein Umbau nichts bringt, sondern dass diese Lernregel ungeeignet war. Ein nächster Versuch müsste auf die Stufenrendite (oben minus unten) lernen; er wäre ein neuer Versuch mit eigener Festlegung.
+- Folge: kein Umbau des Quant-Scores aus diesem Lauf. Ein Vorschlag (mehr Momentum, Risiko und Bewertung nicht als Pluspunkt für die Auswahl von Top-Aktien, Rückkäufe aufnehmen, Bruttogewinn-Lücke schließen) käme als eigener PR mit Vorher/Nachher.
+
 ## 5. Ausführung und Veröffentlichung
 
 - Umsetzung: `scripts/research/backtest2/` (Markt, Signale, Depotführung, Suche, Lauf mit Workern). Workflow `research.yml`, Teil
