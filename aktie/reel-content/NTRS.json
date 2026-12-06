@@ -1,0 +1,133 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "NTRS",
+  "stand": "2026-12-06",
+  "hook": "Diese Bank verwahrt *Billionen*, die ihr gar nicht gehören.",
+  "satz": "Eine 1889 gegründete Bank aus Chicago, die Wertpapiere für Großanleger verwahrt und das Vermögen wohlhabender Familien verwaltet.",
+  "karte": "Verwahrbank und Vermögensverwalter",
+  "bausteine": [
+    {
+      "icon": "lock",
+      "name": "Verwahrung"
+    },
+    {
+      "icon": "gem",
+      "name": "Vermögen"
+    },
+    {
+      "icon": "pct",
+      "name": "Zinsen"
+    }
+  ],
+  "segmente": {
+    "gj": 2025,
+    "einheit": "Mio. $",
+    "items": [
+      {
+        "name": "Asset Servicing",
+        "icon": "lock",
+        "umsatz": 4764.7,
+        "gewinn": 882.6,
+        "text": "Verwahrung, Abwicklung und Verwaltung für Pensionskassen und Fonds. 4.764,7 Mio. $ Erträge, 882,6 Mio. $ Nettogewinn."
+      },
+      {
+        "name": "Wealth Management",
+        "icon": "gem",
+        "umsatz": 3376.7,
+        "gewinn": 980.7,
+        "text": "Vermögensverwaltung und Bankdienste für wohlhabende Familien. 3.376,7 Mio. $ Erträge, 980,7 Mio. $ Nettogewinn."
+      }
+    ]
+  },
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      {
+        "name": "Verwahrgebühren",
+        "icon": "lock",
+        "anteil": 62,
+        "text": "Laufende Gebühren für Verwahrung, Fondsverwaltung und Vermögensverwaltung: 5.017,8 Mio. $."
+      },
+      {
+        "name": "Zinsüberschuss",
+        "icon": "pct",
+        "anteil": 30,
+        "text": "Zinsen auf Kundeneinlagen, die die Bank anlegt oder verleiht: 2.411,0 Mio. $."
+      },
+      {
+        "name": "Übrige Erträge",
+        "icon": "dots",
+        "anteil": 8,
+        "text": "Unter anderem Devisenhandel für Kunden und weitere Dienstleistungen."
+      }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wealth Management bringt 41 % der Sparten-Erträge. Wie viel vom Konzerngewinn?",
+    "antwort": 56,
+    "einheit": "%",
+    "text": "980,7 von 1.736,9 Mio. $ Nettogewinn kamen 2025 aus Wealth Management."
+  },
+  "staerken": [
+    {
+      "icon": "lock",
+      "titel": "Riesige verwahrte Vermögen",
+      "kurz": "17,4 Billionen $ in Verwahrung.",
+      "text": "Im Asset Servicing verwahrte und verwaltete die Bank Ende 2025 Kundenvermögen von 17,4 Billionen $. Ein Wechsel der Verwahrbank ist für Kunden aufwendig."
+    },
+    {
+      "icon": "loop",
+      "titel": "Laufende Gebühren",
+      "kurz": "62 % der Erträge sind Gebühren.",
+      "text": "Der größte Teil der Erträge sind wiederkehrende Gebühren auf verwahrtes und verwaltetes Vermögen, nicht Zinsen auf Kredite."
+    },
+    {
+      "icon": "gem",
+      "titel": "Ertragreiche Vermögensverwaltung",
+      "kurz": "Kleinere Sparte, größerer Gewinn.",
+      "text": "Wealth Management verwaltete Ende 2025 507,2 Mrd. $ und erzielte mit weniger Erträgen mehr Nettogewinn als das Asset Servicing."
+    }
+  ],
+  "risiken": [
+    {
+      "icon": "down",
+      "titel": "Gebühren hängen an den Märkten",
+      "kurz": "Fallende Kurse, weniger Gebühren.",
+      "text": "Viele Gebühren bemessen sich am Wert der verwahrten und verwalteten Vermögen. Sinken die Börsenkurse, sinken auch die Gebühren."
+    },
+    {
+      "icon": "pct",
+      "titel": "Zinsüberschuss schwankt",
+      "kurz": "30 % der Erträge sind Zinsen.",
+      "text": "2.411,0 Mio. $ Zinsüberschuss hängen am Zinsniveau und daran, wie viel Geld Kunden als Einlage bei der Bank liegen lassen."
+    },
+    {
+      "icon": "users",
+      "titel": "Große Wettbewerber",
+      "kurz": "Preisdruck im Verwahrgeschäft.",
+      "text": "Im Verwahrgeschäft konkurriert Northern Trust mit deutlich größeren Banken. Großkunden verhandeln Gebühren hart, 30 % der Erträge kommen aus dem Ausland."
+    }
+  ],
+  "quiz": {
+    "frage": "Welche Sparte brachte 2025 mehr Nettogewinn?",
+    "optionen": [
+      "Asset Servicing",
+      "Wealth Management",
+      "Beide gleich viel"
+    ],
+    "richtig": 1,
+    "text": "Wealth Management: 980,7 Mio. $, Asset Servicing: 882,6 Mio. $."
+  },
+  "belege": [
+    {
+      "titel": "Northern Trust: Geschäftsbericht 2025 (Form ARS, Spartenbericht)",
+      "url": "https://www.sec.gov/Archives/edgar/data/73124/000007312426000024/ntrsannualreport_2025.pdf",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "Northern Trust: Jahresbericht 2025 (Form 10-K)",
+      "url": "https://www.sec.gov/Archives/edgar/data/73124/000007312426000016/ntrs-20251231.htm",
+      "abgerufen": "2026-12-06"
+    }
+  ]
+}

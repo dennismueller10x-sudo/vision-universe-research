@@ -1,0 +1,131 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "MTB",
+  "stand": "2026-12-06",
+  "hook": "Diese Bank lebt zu fast drei Vierteln vom *Zins*.",
+  "satz": "Eine Regionalbank im Nordosten der USA, die Einlagen einsammelt, Kredite an Firmen und Privatleute vergibt und Vermögen treuhänderisch verwaltet.",
+  "karte": "Regionalbank im US-Nordosten",
+  "bausteine": [
+    {
+      "icon": "bank",
+      "name": "Einlagen"
+    },
+    {
+      "icon": "building",
+      "name": "Kredite"
+    },
+    {
+      "icon": "lock",
+      "name": "Treuhand"
+    }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      {
+        "name": "Zinsüberschuss",
+        "icon": "pct",
+        "anteil": 72,
+        "text": "Kreditzinsen minus Zinsen, die die Bank auf Einlagen zahlt: 6.948 Mio. $."
+      },
+      {
+        "name": "Treuhandgeschäft",
+        "icon": "lock",
+        "anteil": 7,
+        "text": "Gebühren für Vermögensverwaltung und Treuhanddienste: 724 Mio. $."
+      },
+      {
+        "name": "Kontogebühren",
+        "icon": "card",
+        "anteil": 6,
+        "text": "Gebühren rund um Girokonten und Zahlungsverkehr: 551 Mio. $."
+      },
+      {
+        "name": "Hypothekengeschäft",
+        "icon": "home",
+        "anteil": 6,
+        "text": "Erträge aus Vergabe und Verwaltung von Immobilienkrediten: 550 Mio. $."
+      },
+      {
+        "name": "Wertpapiervermittlung",
+        "icon": "chart",
+        "anteil": 1,
+        "text": "Provisionen aus dem Wertpapiergeschäft mit Kunden: 131 Mio. $."
+      },
+      {
+        "name": "Sonstiges",
+        "icon": "dots",
+        "anteil": 8,
+        "text": "Übrige Erträge, darunter Handelsergebnis und weitere Dienstleistungen: 786 Mio. $."
+      }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel der Erträge von M&T kam 2025 aus dem Zinsgeschäft?",
+    "antwort": 72,
+    "einheit": "%",
+    "text": "6.948 Mio. $ Zinsüberschuss stehen 2.742 Mio. $ übrigen Erträgen gegenüber."
+  },
+  "staerken": [
+    {
+      "icon": "pin",
+      "titel": "Dichtes Filialnetz",
+      "kurz": "942 Filialen von Maine bis Virginia.",
+      "text": "Ende 2025 betrieb M&T 942 Filialen im Osten der USA. Das bringt viele Kundeneinlagen, mit denen die Bank ihre Kredite finanziert."
+    },
+    {
+      "icon": "pct",
+      "titel": "Solide Zinsmarge",
+      "kurz": "3,67 % im Jahr 2025.",
+      "text": "Zwischen dem, was M&T an Zinsen einnimmt und zahlt, blieben 2025 im Schnitt 3,67 %. Der Nettogewinn lag bei 2.851 Mio. $."
+    },
+    {
+      "icon": "shield",
+      "titel": "Kapitalpolster",
+      "kurz": "Harte Kernkapitalquote 10,84 %.",
+      "text": "Die harte Kernkapitalquote lag Ende 2025 nach vorläufiger Angabe der Bank bei 10,84 %. Eigenkapital fängt Kreditausfälle auf."
+    }
+  ],
+  "risiken": [
+    {
+      "icon": "pct",
+      "titel": "Abhängig vom Zinsgeschäft",
+      "kurz": "72 % der Erträge sind Zinsüberschuss.",
+      "text": "Ändern sich die Zinsen oder verlangen Sparer höhere Zinsen auf ihre Einlagen, trifft das den mit Abstand größten Ertragsblock."
+    },
+    {
+      "icon": "building",
+      "titel": "Gewerbeimmobilien",
+      "kurz": "23,8 Mrd. $ Kredite.",
+      "text": "Von 138,7 Mrd. $ Krediten entfielen Ende 2025 23,8 Mrd. $ auf Gewerbeimmobilien. Leerstand oder fallende Preise erhöhen dort das Ausfallrisiko."
+    },
+    {
+      "icon": "pin",
+      "titel": "Regionale Konzentration",
+      "kurz": "Geschäft im Osten der USA.",
+      "text": "Filialen und Kunden liegen zwischen Maine und Virginia. Schwächelt die Wirtschaft dort, spürt M&T das stärker als eine landesweite Bank."
+    }
+  ],
+  "quiz": {
+    "frage": "Womit verdient M&T das meiste Geld?",
+    "optionen": [
+      "Kontogebühren",
+      "Zinsüberschuss",
+      "Wertpapierhandel"
+    ],
+    "richtig": 1,
+    "text": "Der Zinsüberschuss brachte 2025 6.948 Mio. $, rund 72 % der Erträge."
+  },
+  "belege": [
+    {
+      "titel": "M&T Bank Corporation: Ergebnisse 4. Quartal und Gesamtjahr 2025 (Pressemitteilung, 16.01.2026)",
+      "url": "https://newsroom.mtb.com/2026-01-16-M-T-Bank-Corporation-NYSE-MTB-announces-fourth-quarter-and-full-year-2025-results",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "M&T Bank Investor Relations: Mitteilung zu den Ergebnissen 2025",
+      "url": "https://ir.mtb.com/node/40906",
+      "abgerufen": "2026-12-06"
+    }
+  ]
+}

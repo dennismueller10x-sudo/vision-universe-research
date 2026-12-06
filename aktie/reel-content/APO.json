@@ -1,0 +1,50 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "APO",
+  "stand": "2026-12-06",
+  "hook": "Ein Finanzinvestor, der vor allem von *Renten* lebt.",
+  "satz": "Ein Vermögensverwalter für Kredite und Firmenbeteiligungen, dem der Rentenversicherer Athene gehört und der dessen Kundengelder anlegt.",
+  "karte": "Vermögensverwalter mit Athene",
+  "bausteine": [
+    { "icon": "wallet", "name": "Fonds" },
+    { "icon": "shield", "name": "Renten" },
+    { "icon": "bank", "name": "Kredite" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Kapitalerträge Athene", "icon": "chart", "anteil": 60, "text": "Zinsen und Erträge aus den angelegten Geldern der Rentenkunden. 19,2 Mrd. $." },
+      { "name": "Übrige Athene-Erträge", "icon": "dots", "anteil": 13, "text": "Anlagegewinne und Erlöse aus mitgezählten Fondsgesellschaften. Rund 4,0 Mrd. $." },
+      { "name": "Prämien und Gebühren", "icon": "shield", "anteil": 12, "text": "Prämien und Produktgebühren der Kunden des Rentenversicherers. Rund 3,8 Mrd. $." },
+      { "name": "Verwaltungsgebühren", "icon": "dollar", "anteil": 7, "text": "Laufende Gebühren der Anleger auf das verwaltete Geld. 2,4 Mrd. $." },
+      { "name": "Transaktionsgebühren", "icon": "key", "anteil": 4, "text": "Gebühren für Beratung und das Einfädeln von Finanzierungen. 1,2 Mrd. $." },
+      { "name": "Erfolgsbeteiligung", "icon": "up", "anteil": 4, "text": "Anteil an Gewinnen der Fonds und Erträge aus eigenen Anlagen. Rund 1,4 Mrd. $." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent der Erlöse von Apollo kommen vom Rentenversicherer Athene?",
+    "antwort": 84,
+    "einheit": "%",
+    "text": "Rund 27,0 von 32,0 Mrd. $ Erlösen stammten 2025 aus dem Rentengeschäft von Athene."
+  },
+  "staerken": [
+    { "icon": "wallet", "titel": "Sehr viel verwaltetes Geld", "kurz": "938 Mrd. $ Ende 2025.", "text": "Das verwaltete Vermögen wuchs 2025 um 25 % auf 938 Mrd. $. Auf 709 Mrd. $ davon fließen laufende Gebühren. Das Gebührenergebnis lag bei 2,5 Mrd. $." },
+    { "icon": "shield", "titel": "Athene liefert Anlagegeld", "kurz": "Rentenkunden zahlen laufend ein.", "text": "Athene nahm 2025 brutto 83,4 Mrd. $ neue Gelder ein. Apollo legt sie an und verdient an der Spanne zwischen Anlageertrag und zugesagter Verzinsung, 2025 rund 3,4 Mrd. $." },
+    { "icon": "bank", "titel": "Eigene Kreditvergabe", "kurz": "309 Mrd. $ neue Finanzierungen 2025.", "text": "Apollo vergibt Kredite an Firmen und für Sachwerte selbst, statt sie nur am Markt zu erwerben. 2025 kamen so nach eigenen Angaben 309 Mrd. $ an neuen Finanzierungen zusammen." }
+  ],
+  "risiken": [
+    { "icon": "pct", "titel": "Abhängig von der Zinsspanne", "kurz": "Zusagen an Rentenkunden sind fest.", "text": "Athene hat Kunden Zahlungen zugesagt. Sinken die Erträge der Anlagen oder steigen die Kosten für neue Kundengelder, schrumpft die Spanne, an der Apollo verdient." },
+    { "icon": "down", "titel": "Kreditausfälle", "kurz": "Viel Geld steckt in privaten Krediten.", "text": "Ein großer Teil der Anlagen sind Kredite, die nicht an der Börse gehandelt werden. In einem Abschwung können mehr Schuldner ausfallen, und der Wert ist schwerer zu prüfen." },
+    { "icon": "scale", "titel": "Aufsicht über Versicherer", "kurz": "Regeln für Kapital und Anlagen.", "text": "Versicherer müssen Kapitalpuffer vorhalten. Strengere Vorgaben für Anlagen in privaten Krediten oder für Rückversicherung im Ausland können das Modell verteuern." }
+  ],
+  "quiz": {
+    "frage": "Wie heißt der Rentenversicherer, der zu Apollo gehört?",
+    "optionen": ["Global Atlantic", "MetLife", "Athene"],
+    "richtig": 2,
+    "text": "Athene gehört zu Apollo und brachte 2025 den größten Teil der Erlöse."
+  },
+  "belege": [
+    { "titel": "Apollo Global Management: Ergebnis-Mitteilung viertes Quartal und Gesamtjahr 2025 (Form 8-K)", "url": "https://ir.apollo.com/sec-filings/content/0001858681-26-000007/agmearningsrelease4q2025.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Apollo Reports Fourth Quarter and Full Year 2025 Results (Mitteilung)", "url": "https://ir.apollo.com/news-events/press-releases/detail/604/apollo-reports-fourth-quarter-and-full-year-2025-results", "abgerufen": "2026-12-06" }
+  ]
+}
