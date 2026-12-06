@@ -359,10 +359,11 @@ html body #v2-main .dp-home .dp-tabs .dp-tab.on{background:var(--vu-ink);color:v
 .dp-home .dp-moves .dp-sh h2{white-space:nowrap}
 .dp-home .dp-sh .dp-asof{margin-left:auto;font-size:11px;font-weight:700;color:var(--vu-mute);white-space:nowrap}
 .dp-home .dp-sh p{margin:4px 0 0;font-size:12.5px}
-/* Ladezeit 06.12.2026: Blocksatz im Kopf der Top-10-Reihe (LCP-Element). Ohne ihn war die Textbreite der zwei Zeilen schriftabhaengig: der erste Text stand in der schmaleren
-   Ersatzschrift, und nach dem Tausch (oder beim Zeichnen der Startseite) meldete der Browser einen groesseren Kandidaten (3,7-4,7 s statt 1,6 s). Mit Blocksatz fuellt die
-   erste Zeile immer die Spaltenbreite, die Flaeche ist mit jeder Schrift gleich gross und der erste Kandidat bleibt der letzte. */
-.dp-home .dr-sec--top10 .dp-sh p{text-align:justify}
+/* Ladezeit 06.12.2026: Der Absatz im Kopf der Top-10-Reihe (LCP-Element) bleibt versteckt, bis Inter geladen ist, hoechstens 0,6 s nach DOMContentLoaded (Kopfskript in
+   index.html setzt html.dx-fw und nimmt es wieder weg; ohne JS oder bei Fehlern wird es nie gesetzt oder entfernt). Grund: Steht der Text in der schmaleren Ersatzschrift, folgt
+   nach dem Tausch ein groesserer LCP-Kandidat (3,7-4,7 s statt 1,6 s). Die Animation ist der zweite Notanker; prefers-reduced-motion (app.css) schaltet sie ab, das Skript nicht. */
+.dx-fw .dp-home .dr-sec--top10 .dp-sh p{visibility:hidden;animation:dx-fw-off 0s linear 3s forwards}
+@keyframes dx-fw-off{to{visibility:visible}}
 .dp-home .dr-rail{gap:10px;margin:-8px 0 0;padding:8px 14px 0;scroll-padding:0 14px}
 .dp-home .dr-skel{width:128px;height:170px;border-radius:22px}
 
