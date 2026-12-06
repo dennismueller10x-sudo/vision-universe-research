@@ -158,9 +158,15 @@ ENTFERNTE_DEBT_TITEL = {
     "MFICL", "MHNC", "PRHIZ", "RWTN", "SAX", "SRJN", "SSSSL", "TMUSI",
     "TMUSL", "TMUSZ", "TPTS", "TRINI", "TRINZ", "UNMA",
 }
-CHART_AUSNAHMEN = {"GLMD", "BNRG", "JAB"} | ZUGANG_NICHT_DARSTELLBAR_1911 | ZUGANG_2011
+CHART_AUSNAHMEN_2011 = {"GLMD", "BNRG", "JAB"} | ZUGANG_NICHT_DARSTELLBAR_1911 | ZUGANG_2011
 # BRTM stand am 20.09. hier (Listing 10.09., < 2 Bars abgelegt); heute 17 Bars.
-CHART_AUSNAHMEN_0920 = CHART_AUSNAHMEN | {"BRTM"}
+CHART_AUSNAHMEN_0920 = CHART_AUSNAHMEN_2011 | {"BRTM"}
+# Stand 20.11.2026 als Ende der bisherigen Kette (Abnahme #2152). Die Neuabnahme 06.12.2026 setzt hier an; ihre Herleitung je Titel
+# steht in quant/config/product-universe-acceptance.json#herleitung und wird in NeuabnahmeTests geprueft.
+STAND_2011 = {"PRODUCT_TITLES": 6340, "HISTORICAL_CHART_AVAILABLE": 6335, "TECHNICAL_HISTORY_ELIGIBLE": 5700}
+VERZEICHNIS_2011 = 433
+HERLEITUNG = ABNAHME.get("herleitung") or {}
+CHART_AUSNAHMEN = set(ABNAHME.get("chartAusnahmen") or CHART_AUSNAHMEN_2011)
 
 
 
@@ -318,7 +324,10 @@ class AusnahmelistenSindVollstaendigTests(unittest.TestCase):
         self.assertEqual(len(raus), VERZEICHNIS_AUSGESCHLOSSEN_0611)
         self.assertEqual(VERZEICHNIS_AUSGESCHLOSSEN - len(VERZEICHNIS_WIEDER_STAMMAKTIE) + VERZEICHNIS_ETF_0611
                          + len(VERZEICHNIS_WARRANT_0611) - len(VERZEICHNIS_WIEDER_STAMMAKTIE_1111)
-                         - len(VERZEICHNIS_WIEDER_STAMMAKTIE_1911), VERZEICHNIS_AUSGESCHLOSSEN_0611)
+                         - len(VERZEICHNIS_WIEDER_STAMMAKTIE_1911), VERZEICHNIS_2011)
+        v = HERLEITUNG.get("verzeichnis") or {"wegJetztRegister": [], "neu": []}
+        self.assertEqual(VERZEICHNIS_2011 - len(v["wegJetztRegister"]) + len(v["neu"]), VERZEICHNIS_AUSGESCHLOSSEN_0611)
+        self.assertFalse(set(v["wegJetztRegister"]) & raus); self.assertTrue(set(v["neu"]) <= raus)
         self.assertFalse((VERZEICHNIS_WIEDER_STAMMAKTIE | VERZEICHNIS_WIEDER_STAMMAKTIE_1111
                           | VERZEICHNIS_WIEDER_STAMMAKTIE_1911) & raus)
         self.assertTrue(VERZEICHNIS_WARRANT_0611 <= raus)
@@ -347,14 +356,14 @@ class AusnahmelistenSindVollstaendigTests(unittest.TestCase):
         self.assertEqual(POLICY_STAND_1010, {k: ABGENOMMEN_1010[k] for k in POLICY_STAND_1010})
         # Uebergang 10.10. -> 06.11. (Eignungs-Bereinigung, Deltabericht Lauf 42201411281)
         self.assertEqual(POLICY_STAND_1010["PRODUCT_TITLES"] - ETF_RAUS_0611 + NEU_0611 + WTIB_1111 + ZUGANG_1911 - len(ETF_RAUS_1911)
-                         + len(ZUGANG_2011), AKTUELLER_POLICY_STAND["PRODUCT_TITLES"])
+                         + len(ZUGANG_2011), STAND_2011["PRODUCT_TITLES"])
         self.assertEqual(POLICY_STAND_1010["HISTORICAL_CHART_AVAILABLE"] - ETF_RAUS_0611 + NEU_0611 + WTIB_1111
                          + ZUGANG_1911 - len(ZUGANG_NICHT_DARSTELLBAR_1911) - len(ETF_RAUS_1911),
-                         AKTUELLER_POLICY_STAND["HISTORICAL_CHART_AVAILABLE"])
+                         STAND_2011["HISTORICAL_CHART_AVAILABLE"])
         self.assertTrue(ETF_RAUS_1911 <= ZUGANG_ZU_KURZ_1911, "MEMY war technisch zu kurz: kein Abgang aus der Technik-Zahl")
         self.assertEqual(POLICY_STAND_1010["TECHNICAL_HISTORY_ELIGIBLE"] - ETF_TECHNISCH_BEREIT_0611 + GEALTERT_0611 + GEALTERT_1111
                          + len(GEALTERT_1611) + len(GEALTERT_1911) + ZUGANG_1911 - len(ZUGANG_ZU_KURZ_1911) + len(GEALTERT_2011),
-                         AKTUELLER_POLICY_STAND["TECHNICAL_HISTORY_ELIGIBLE"])
+                         STAND_2011["TECHNICAL_HISTORY_ELIGIBLE"])
         eignung = lade(ROOT / "quant/data/market/security-master/eligibility.json")
         etf_raus = [d for d in eignung["decisions"] if d["product_eligibility"] == "EXCLUDED"
                     and d.get("product_eligibility_reason") == "CONFIRMED_NON_EQUITY:ETF"]
@@ -492,6 +501,50 @@ class DieRechnungTrifftDenStandTests(unittest.TestCase):
             if isinstance(wert, int):
                 self.assertLessEqual(wert, AKTUELLER_POLICY_STAND["PRODUCT_TITLES"],
                                      f"{schluessel} ist groesser als das Produktuniversum")
+
+
+class NeuabnahmeTests(unittest.TestCase):
+    """Neuabnahme 06.12.2026: vom Stand 20.11. (STAND_2011) zum heutigen Stand, je Titel erklaert
+    (quant/config/product-universe-acceptance.json#herleitung). Die Rechnung laeuft in jedem PR; die Pruefung gegen die
+    Eignung und die Messung nur in der Datenstand-Abnahme."""
+
+    def test_die_herleitung_geht_auf(self):
+        h, a = HERLEITUNG, ABNAHME["aktuellerPolicyStand"]
+        self.assertEqual(h["bezug"]["PRODUCT_TITLES"], STAND_2011["PRODUCT_TITLES"])
+        raus = [i for ids in h["abgaengeNachGrund"].values() for i in ids]
+        self.assertEqual(len(raus), len(set(raus)), "Abgang doppelt gezaehlt")
+        self.assertFalse(set(raus) & set(h["zugaenge"]))
+        self.assertEqual(STAND_2011["PRODUCT_TITLES"] - len(raus) + len(h["zugaenge"]), a["PRODUCT_TITLES"])
+        darstellbar_raus = len(raus) - len(h["abgaengeNichtDarstellbar"])
+        self.assertEqual(STAND_2011["HISTORICAL_CHART_AVAILABLE"] - darstellbar_raus + len(h["neuDarstellbar"])
+                         + len(h["zugaengeDarstellbar"]), a["HISTORICAL_CHART_AVAILABLE"])
+        self.assertEqual(STAND_2011["TECHNICAL_HISTORY_ELIGIBLE"] - h["abgaengeTechnischBereit"] + len(h["gealtert"])
+                         - len(h["neuZuKurz"]) + len(h["zugaengeTechnischBereit"]), a["TECHNICAL_HISTORY_ELIGIBLE"])
+        self.assertEqual(h["bezug"]["R2_SERIES_AVAILABLE"] + len(h["ablageNeu"]), ABGENOMMEN["R2_SERIES_AVAILABLE"])
+        self.assertTrue(set(h["abgaengeNichtDarstellbar"]) <= set(h["bezug"]["chartAusnahmen"]))
+        # Alle Zugaenge sind darstellbar (zugaengeDarstellbar == zugaenge): die Ausnahmen sind der Bezug ohne Abgaenge und neu Darstellbare.
+        self.assertEqual(len(h["zugaengeDarstellbar"]), len(h["zugaenge"]))
+        self.assertEqual(set(h["bezug"]["chartAusnahmen"]) - set(h["abgaengeNichtDarstellbar"]) - set(h["neuDarstellbar"]),
+                         CHART_AUSNAHMEN)
+        self.assertEqual(len(ABNAHME["technischZuKurz"]), a["PRODUCT_TITLES"] - a["TECHNICAL_HISTORY_ELIGIBLE"])
+
+    def test_nur_belegte_abgangsgruende(self):
+        belegt = ("CONFIRMED_LISTING_ENDED:", "CONFIRMED_NON_EQUITY:", "DORMANT_LISTING:")
+        for grund in HERLEITUNG["abgaengeNachGrund"]:
+            self.assertTrue(grund.startswith(belegt), "unbelegter Abgangsgrund " + grund)
+
+    @nur_datenstand
+    def test_jeder_abgang_ist_heute_mit_seinem_grund_ausgeschlossen(self):
+        e = {d["securityId"]: d for d in lade(ROOT / "quant/data/market/security-master/eligibility.json")["decisions"]}
+        for grund, ids in HERLEITUNG["abgaengeNachGrund"].items():
+            for i in ids:
+                self.assertEqual(e[i]["product_eligibility"], "EXCLUDED", i)
+                self.assertEqual(e[i]["product_eligibility_reason"], grund, i)
+        for i in HERLEITUNG["zugaenge"]:
+            self.assertNotEqual(e[i]["product_eligibility"], "EXCLUDED", i)
+        kurz = set(lade(METRIKEN)["TECHNICAL_HISTORY_ELIGIBILITY"]["tooShortSymbols"])
+        self.assertFalse(set(HERLEITUNG["gealtert"]) & kurz)
+        self.assertFalse(set(HERLEITUNG["neuDarstellbar"]) & set(lade(METRIKEN)["CHART_AVAILABILITY"]["notRenderableSymbols"]))
 
 
 if __name__ == "__main__":
