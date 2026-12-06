@@ -240,10 +240,15 @@ jobs:
         id: commit
         if: (github.event_name == 'workflow_run' || inputs.commit == true) && steps.gate.outputs.decision == 'COMMIT'
         env:
-          PUSH_OWNED_PATHS: quant/data/market/security-master/eligibility.json quant/data/market/security-master/eligibility-reconciliation.json quant/data/market/scale/universe-ELIGIBLE_US_EQUITY.json
+          PUSH_OWNED_PATHS: quant/data/market/security-master/eligibility.json quant/data/market/security-master/eligibility-reconciliation.json quant/data/market/security-master/eligibility-admissions.json quant/data/market/scale/universe-ELIGIBLE_US_EQUITY.json
         run: |
           set -euo pipefail
           cp "$RUNNER_TEMP/elig/out/eligibility.json" "$RUNNER_TEMP/elig/out/eligibility-reconciliation.json" quant/data/market/security-master/
+          # Aufnahmen des Laufs (Nacharbeit A, 05./06.12.2026): die Reconciliation haelt nur das letzte Delta; Company Intelligence
+          # erklaert einen Zuwachs gegen alle Laeufe seit der Vergleichsgeneration. Eine Datei, Laeufe ausserhalb des Fensters
+          # fasst der Erzeuger zusammen (universe-regression.mjs#loadAdmissions, Schnittstelle securityMasterAdmissions).
+          node scripts/market/record-eligibility-admissions.mjs --reconciliation quant/data/market/security-master/eligibility-reconciliation.json \
+            --run "${GITHUB_RUN_ID}"
           cp "$RUNNER_TEMP/elig/scale/universe-ELIGIBLE_US_EQUITY.json" quant/data/market/scale/
           if [ -n "${ELIG_UNIVERSE:-}" ]; then
             # Erweiterung: Mitgliedschaft und Wertpapierstamm desselben Laufs (Stamm-Gate oben bestanden)
