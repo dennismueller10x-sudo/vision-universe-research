@@ -8,12 +8,12 @@
 <style>html{background:#000}</style>
 </head>
 <body>
-<!-- Konzeptstudie „Discover 2027“, Fassung 2 (Entwurf, nicht im Menü): lädt die bestehende Discover-Startseite
-     unverändert und ergänzt sie um die Module aus einbau.js/einbau.css. Das geschriebene Konzept: text.html. -->
+<!-- Konzeptstudie „Discover 2027“, Fassung 3 (Entwurf, nicht im Menü): lädt die bestehende Discover-Startseite,
+     ergänzt die Module (einbau.js/.css) und legt die neue Bildsprache darüber (tv.js/.css). Das geschriebene Konzept: text.html. -->
 <script>
 fetch("/discover/index.html", { cache: "no-cache" }).then(function (r) { return r.text(); }).then(function (h) {
-  h = h.replace("</head>", '<meta name="robots" content="noindex"><link rel="stylesheet" href="/discover/konzept/einbau.css"></head>')
-       .replace("</body>", '<script src="/discover/konzept/einbau.js"><\/script></body>');
+  h = h.replace("</head>", '<meta name="robots" content="noindex"><link rel="stylesheet" href="/discover/konzept/einbau.css"><link rel="stylesheet" href="/discover/konzept/tv.css"></head>')
+       .replace("</body>", '<script src="/discover/konzept/einbau.js"><\/script><script src="/discover/konzept/tv.js"><\/script></body>');
   document.open(); document.write(h); document.close();
 });
 </script>

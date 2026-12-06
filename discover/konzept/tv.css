@@ -1,0 +1,116 @@
+/* Konzeptstudie „Discover 2027“, Fassung 3: Bildsprache im Stil einer Streaming-Startseite auf dem bestehenden Gerüst.
+   Gilt nur unter html.ek-tv (setzt tv.js). Schwarz, Lime, Schrift, Kopf und Dock bleiben; neu sind farbige Bildflächen,
+   zwei Kartenformate, „Als Nächstes“ und Nahaufnahmen. */
+html.ek-tv{--tv-a:#3a3a41;--tv-b:#17171a;--tv-g:#5a5a62;--tv-w:150px;--tv-ww:250px;--tv-r:18px}
+@media (min-width:900px){html.ek-tv{--tv-w:186px;--tv-ww:320px;--tv-r:20px}}
+
+/* Bühne: Farbschein aus dem Logo, mehr Höhe */
+html.ek-tv .dp-home .dp-hero__slide{background-image:radial-gradient(130% 62% at 50% 0%,color-mix(in srgb,var(--tv-g) 55%,transparent) 0%,transparent 72%)}
+
+/* Reihenköpfe: ruhiger, Titel trägt */
+html.ek-tv .dp-home .dr-sec{position:relative}
+html.ek-tv .dp-home .dr-sec[data-row] .dp-sh>p,html.ek-tv .dp-home .tv-next .dp-sh>p{display:none}
+html.ek-tv .dp-home .dr-sec[data-row] .dr-rail,html.ek-tv .dp-home .tv-next .dr-rail{gap:12px;padding-bottom:6px;scroll-snap-type:x proximity}
+
+/* Karten: Bildfläche oben, Name und Begründung darunter */
+html.ek-tv #v2-main .dr-sec[data-row] .dr-poster.dp-poster:not(.ek-bil){flex:0 0 var(--tv-w);width:var(--tv-w);height:auto;background:none;border-radius:0;overflow:visible;scroll-snap-align:start}
+html.ek-tv #v2-main .dr-sec.tv-wide .dr-poster.dp-poster:not(.ek-bil){flex-basis:var(--tv-ww);width:var(--tv-ww)}
+html.ek-tv #v2-main .dr-poster .dr-poster__a{display:block;height:auto;padding:0;background:none;color:inherit;text-decoration:none}
+html.ek-tv #v2-main .tv-art{display:block;position:relative;aspect-ratio:3/4;border-radius:var(--tv-r);overflow:hidden;background:linear-gradient(165deg,var(--tv-a) 0%,var(--tv-b) 78%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.07);transition:transform .22s ease,box-shadow .22s ease}
+html.ek-tv #v2-main .tv-wide .tv-art{aspect-ratio:16/10}
+html.ek-tv #v2-main .tv-art::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,transparent 45%,rgba(0,0,0,.45) 100%)}
+html.ek-tv #v2-main .tv-art .vu-logo-tile{position:absolute;left:12px;top:12px;z-index:2;margin:0;box-shadow:0 6px 18px rgba(0,0,0,.35)}
+html.ek-tv #v2-main .tv-art .dr-poster__ch{position:absolute;left:0;right:0;bottom:0;height:56%;margin:0;padding:0;display:block}
+html.ek-tv #v2-main .tv-wide .tv-art .dr-poster__ch{height:66%}
+html.ek-tv #v2-main .tv-art .dv3-spark{display:block;width:100%;height:100%}
+html.ek-tv #v2-main .tv-art svg.vu-spark{display:block;width:100%;height:100%}
+html.ek-tv #v2-main .tv-art svg.vu-spark path[stroke]{stroke:#fff;stroke-width:1.6;vector-effect:non-scaling-stroke}
+html.ek-tv #v2-main .tv-art svg.vu-spark stop{stop-color:#fff}
+html.ek-tv #v2-main .tv-art .dr-poster__v{position:absolute;left:12px;bottom:12px;z-index:2;margin:0;padding:0;display:block}
+html.ek-tv #v2-main .tv-wide .tv-art .dr-poster__v{left:auto;right:12px;top:14px;bottom:auto}
+html.ek-tv #v2-main .dr-poster .dr-poster__n{display:block;margin:9px 2px 0;padding:0;font-size:14.5px;font-weight:800;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--vu-ink)}
+html.ek-tv #v2-main .dr-poster small.ek-proof{display:block;margin:2px 2px 0;font-size:12px;font-weight:600;line-height:1.3;color:var(--vu-mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (hover:hover){
+  html.ek-tv #v2-main .dr-poster__a:hover .tv-art,html.ek-tv #v2-main .tv-up:hover .tv-up__art{transform:scale(1.035);box-shadow:inset 0 0 0 1px rgba(255,255,255,.16),0 18px 40px rgba(0,0,0,.5)}
+}
+html.ek-tv #v2-main .dr-poster__a:focus-visible .tv-art,html.ek-tv #v2-main .tv-up:focus-visible .tv-up__art,html.ek-tv #v2-main .tv-spot__a:focus-visible{outline:2px solid var(--vu-focus-ring);outline-offset:3px}
+
+/* Top 10: große Ziffer bleibt, Karte wird Bildfläche */
+html.ek-tv #v2-main .dr-sec--top10 .dr-poster.dp-poster{flex-basis:132px;width:132px}
+
+/* Karte „Bilanz dieser Reihe“ am Reihenende */
+html.ek-tv #v2-main .dr-sec[data-row] .dp-poster.ek-bil{flex:0 0 var(--tv-w);width:var(--tv-w);height:auto;aspect-ratio:3/4;align-self:flex-start;border-radius:var(--tv-r)}
+html.ek-tv #v2-main .dr-sec.tv-wide .dp-poster.ek-bil{aspect-ratio:auto;height:calc(var(--tv-ww)*.625)}
+
+/* Blättern mit der Maus */
+html.ek-tv #v2-main .tv-pad{display:none}
+@media (hover:hover) and (min-width:900px){
+  html.ek-tv #v2-main .tv-pad{position:absolute;top:50%;z-index:5;display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:99px;background:rgba(30,30,34,.86);color:#fff;font:800 22px/1 var(--vu-font);cursor:pointer;opacity:0;transition:opacity .18s ease;backdrop-filter:blur(12px)}
+  html.ek-tv #v2-main .tv-pad--l{left:6px}
+  html.ek-tv #v2-main .tv-pad--r{right:6px}
+  html.ek-tv #v2-main .dr-sec:hover>.tv-pad{opacity:1}
+}
+
+/* Als Nächstes */
+html.ek-tv .dp-home .ek-round,html.ek-tv .dp-home .ek-neu{display:none}
+html.ek-tv .dp-home .tv-next{margin-top:18px}
+html.ek-tv #v2-main .tv-up{flex:0 0 var(--tv-ww);width:var(--tv-ww);min-height:0;padding:0;border:0;background:none;color:var(--vu-ink);font:inherit;text-align:left;text-decoration:none;cursor:pointer;scroll-snap-align:start}
+html.ek-tv #v2-main .tv-up__art{display:block;position:relative;aspect-ratio:16/9;border-radius:var(--tv-r);overflow:hidden;background:linear-gradient(165deg,var(--tv-a) 0%,var(--tv-b) 80%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.07);transition:transform .22s ease,box-shadow .22s ease}
+html.ek-tv #v2-main .tv-up>b{display:block;margin:9px 2px 0;font-size:14.5px;font-weight:800;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html.ek-tv #v2-main .tv-up>small{display:block;margin:2px 2px 0;font-size:12px;font-weight:600;color:var(--vu-mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html.ek-tv #v2-main .tv-up--round .tv-up__art{background:linear-gradient(150deg,var(--vu-lime) 0%,#7fa312 100%);color:#101318}
+html.ek-tv #v2-main .tv-up__big{position:absolute;left:16px;bottom:2px;font-size:92px;font-weight:900;line-height:1;letter-spacing:-.05em}
+html.ek-tv #v2-main .tv-up__play{position:absolute;right:14px;bottom:14px;display:grid;place-items:center;width:44px;height:44px;border-radius:99px;background:#101318;color:var(--vu-lime);font-size:15px;padding-left:3px}
+html.ek-tv #v2-main .tv-up__art .vu-logo-tile{position:absolute;left:12px;top:12px;z-index:2;box-shadow:0 6px 18px rgba(0,0,0,.35)}
+html.ek-tv #v2-main .tv-up__v{position:absolute;right:12px;top:14px;z-index:2;padding:5px 10px;border-radius:99px;background:rgba(0,0,0,.45);color:#fff;font-size:13px;font-weight:800}
+html.ek-tv #v2-main .tv-up__v.up{background:var(--vu-lime);color:#101318}
+html.ek-tv #v2-main .tv-up__ch{position:absolute;left:0;right:0;bottom:0;height:60%}
+html.ek-tv #v2-main .tv-up--neu .tv-up__art{display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;padding:14px}
+html.ek-tv #v2-main .tv-up__logos{position:absolute;right:12px;top:12px;display:flex}
+html.ek-tv #v2-main .tv-up__logos .vu-logo-tile{position:static;width:34px;height:34px;margin-left:-10px;border-radius:10px;box-shadow:0 0 0 2px rgba(0,0,0,.35)}
+html.ek-tv #v2-main .tv-up__logos img{width:100%;height:100%}
+html.ek-tv #v2-main .tv-up__t{font-size:22px;font-weight:800;line-height:1.1;letter-spacing:-.02em}
+html.ek-tv .tv-chart{display:block;width:100%;height:100%}
+html.ek-tv .tv-chart .l{fill:none;stroke:#fff;stroke-width:1.8;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+html.ek-tv .tv-chart .f{fill:rgba(255,255,255,.16);stroke:none}
+
+/* Nahaufnahme */
+html.ek-tv .dp-home .tv-spot{margin-top:26px;padding:0 14px}
+html.ek-tv #v2-main .tv-spot__a{position:relative;display:block;min-height:400px;border-radius:26px;overflow:hidden;background:linear-gradient(160deg,var(--tv-a) 0%,var(--tv-b) 70%);color:#fff;text-decoration:none;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+html.ek-tv #v2-main .tv-spot__chart{position:absolute;left:0;right:0;top:5%;height:46%;opacity:.9}
+html.ek-tv #v2-main .tv-spot__a::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,0) 34%,rgba(0,0,0,.6) 58%,rgba(0,0,0,.86) 100%)}
+html.ek-tv #v2-main .tv-spot__body{position:absolute;left:0;right:0;bottom:0;z-index:2;display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:18px}
+html.ek-tv #v2-main .tv-spot__k{font-size:10.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.78)}
+html.ek-tv #v2-main .tv-spot__id{display:flex;align-items:center;gap:12px}
+html.ek-tv #v2-main .tv-spot__id b{font-size:30px;font-weight:800;line-height:1.05;letter-spacing:-.03em}
+html.ek-tv #v2-main .tv-spot__s{font-size:16px;font-weight:800;line-height:1.25}
+html.ek-tv #v2-main .tv-spot__z{font-size:12.5px;font-weight:600;color:rgba(255,255,255,.78)}
+html.ek-tv #v2-main .tv-spot__btn{flex:none;display:grid;place-items:center;margin-top:8px;width:auto;min-width:160px;height:48px;min-height:0;padding:0 22px;border-radius:99px}
+@media (min-width:900px){
+  html.ek-tv #v2-main .tv-spot__a{min-height:380px}
+  html.ek-tv #v2-main .tv-spot__chart{left:38%;top:8%;height:auto;bottom:0}
+  html.ek-tv #v2-main .tv-spot__a::after{background:linear-gradient(90deg,rgba(0,0,0,.72) 0%,rgba(0,0,0,0) 62%)}
+  html.ek-tv #v2-main .tv-spot__body{top:0;justify-content:center;max-width:46%;padding:34px;gap:10px}
+  html.ek-tv #v2-main .tv-spot__id b{font-size:44px}
+  html.ek-tv #v2-main .tv-spot__s{font-size:20px}
+}
+
+/* Themen: farbige Kacheln wie Kanäle */
+html.ek-tv #v2-main .dp-theme{--tv-h:265;background:linear-gradient(160deg,hsl(var(--tv-h) 58% 36%) 0%,hsl(var(--tv-h) 50% 13%) 85%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.07)}
+html.ek-tv #v2-main .dp-theme:nth-child(6n+2){--tv-h:205}
+html.ek-tv #v2-main .dp-theme:nth-child(6n+3){--tv-h:28}
+html.ek-tv #v2-main .dp-theme:nth-child(6n+4){--tv-h:335}
+html.ek-tv #v2-main .dp-theme:nth-child(6n+5){--tv-h:160}
+html.ek-tv #v2-main .dp-theme:nth-child(6n){--tv-h:48}
+html.ek-tv #v2-main .dp-theme .vu-hud{background:rgba(255,255,255,.14);color:#fff;border-color:transparent}
+html.ek-tv #v2-main .dp-theme .dp-bar{background:rgba(255,255,255,.22)}
+html.ek-tv #v2-main .dp-theme .dp-bar i{background:#fff}
+html.ek-tv #v2-main .dp-theme small{color:rgba(255,255,255,.8)}
+
+/* Aktien-Vorschau: Farbschein oben */
+html.ek-tv #vsk-stock .vsk{position:relative}
+html.ek-tv #vsk-stock .vsk::before{content:"";position:absolute;left:-20px;right:-20px;top:-40px;height:260px;pointer-events:none;background:radial-gradient(90% 100% at 50% 0%,var(--tv-g,transparent) 0%,transparent 75%);opacity:.38}
+html.ek-tv #vsk-stock .vsk>*{position:relative}
+@media (prefers-reduced-motion:reduce){html.ek-tv #v2-main .tv-art,html.ek-tv #v2-main .tv-up__art{transition:none}}
+html.ek-tv #v2-main .tv-art .dr-poster__v{display:flex;flex-direction:column;align-items:flex-start;gap:3px}
+html.ek-tv #v2-main .tv-art .dr-poster__v small{position:static;margin:0;font-size:11px;font-weight:700;color:rgba(255,255,255,.85);white-space:nowrap}
