@@ -1,0 +1,62 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "WFC",
+  "stand": "2026-12-06",
+  "hook": "Eine Bank, die jahrelang nicht *wachsen* durfte.",
+  "satz": "Eine der größten US-Banken: Konten, Karten und Hypotheken für Privatleute, Kredite für Firmen, Investmentbanking und Vermögensverwaltung.",
+  "karte": "US-Großbank für Privat und Firmen",
+  "bausteine": [
+    { "icon": "home", "name": "Privatkunden" },
+    { "icon": "building", "name": "Firmenkunden" },
+    { "icon": "wallet", "name": "Vermögen" }
+  ],
+  "segmente": {
+    "gj": 2025,
+    "einheit": "Mrd. $",
+    "items": [
+      { "name": "Privatkunden", "icon": "home", "umsatz": 37.4, "gewinn": 7.9, "text": "Konten, Kreditkarten, Hypotheken und Autokredite für Privatleute und kleine Firmen. 37,4 Mrd. $ Erträge, 7,9 Mrd. $ Gewinn." },
+      { "name": "Investmentbank", "icon": "chart", "umsatz": 19.2, "gewinn": 7.3, "text": "Kredite, Kapitalmarkt und Handel für Konzerne und Großanleger. 19,2 Mrd. $ Erträge, 7,3 Mrd. $ Gewinn." },
+      { "name": "Vermögensverwaltung", "icon": "wallet", "umsatz": 16.3, "gewinn": 2.1, "text": "Berater und Depots für vermögende Kunden. 16,3 Mrd. $ Erträge, 2,1 Mrd. $ Gewinn." },
+      { "name": "Mittelstandsbank", "icon": "building", "umsatz": 12.0, "gewinn": 4.2, "text": "Kredite und Zahlungsverkehr für mittelgroße Firmen. 12,0 Mrd. $ Erträge, 4,2 Mrd. $ Gewinn." }
+    ]
+  },
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Zinsüberschuss", "icon": "pct", "anteil": 57, "text": "Zinsen aus Krediten und Wertpapieren minus Zinsen für Einlagen und Schulden. 47,5 Mrd. $." },
+      { "name": "Vermögensgebühren", "icon": "wallet", "anteil": 13, "text": "Gebühren, die sich nach dem verwalteten Vermögen der Kunden richten. 10,5 Mrd. $." },
+      { "name": "Handel", "icon": "chart", "anteil": 6, "text": "Gewinne aus dem Wertpapierhandel für Kunden. 5,1 Mrd. $." },
+      { "name": "Kontogebühren", "icon": "bank", "anteil": 6, "text": "Gebühren rund um Konten und Einlagen. 5,1 Mrd. $." },
+      { "name": "Kartengebühren", "icon": "card", "anteil": 5, "text": "Gebühren aus Kredit- und Debitkarten und der Zahlungsabwicklung für Händler. 4,6 Mrd. $." },
+      { "name": "Investmentbanking", "icon": "building", "anteil": 4, "text": "Gebühren für Beratung bei Übernahmen und für Aktien- und Anleiheausgaben. 3,0 Mrd. $." },
+      { "name": "Sonstiges", "icon": "dots", "anteil": 9, "text": "Maklergebühren, Kreditgebühren, Hypothekengeschäft und übrige Erträge. 7,9 Mrd. $." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Von 100 $ Ertrag: Wie viele Dollar gehen bei Wells Fargo für den laufenden Betrieb drauf?",
+    "antwort": 66,
+    "einheit": "$",
+    "text": "54,8 Mrd. $ Betriebskosten standen 2025 Erträgen von 83,7 Mrd. $ gegenüber, also rund 66 $ je 100 $."
+  },
+  "staerken": [
+    { "icon": "bank", "titel": "Sehr viele Einlagen", "kurz": "Rund 1,35 Billionen $ im Schnitt.", "text": "Kunden hatten 2025 im Schnitt 1.347 Mrd. $ bei Wells Fargo liegen, mehr als die Hälfte davon Privatkunden. Einlagen sind für eine Bank meist die günstigste Geldquelle." },
+    { "icon": "key", "titel": "Wachstumsgrenze ist weg", "kurz": "Die Aufsicht hob die Auflage 2025 auf.", "text": "Die US-Notenbank hatte die Bilanzsumme der Bank gedeckelt. 2025 fiel diese Grenze, mehrere weitere Auflagen der Aufsicht wurden beendet. Die Bank darf wieder wachsen." },
+    { "icon": "gear", "titel": "Kosten im Griff", "kurz": "Kosten stiegen 2025 um unter 1 %.", "text": "Die Erträge stiegen 2025 von 82,3 auf 83,7 Mrd. $, die Kosten von 54,6 auf 54,8 Mrd. $. Die Mitarbeiterzahl sank auf rund 205.000." }
+  ],
+  "risiken": [
+    { "icon": "pct", "titel": "Abhängig vom Zinsniveau", "kurz": "57 % der Erträge sind Zinsüberschuss.", "text": "Sinken die Zinsen oder verlangen Kunden mehr Zins auf ihre Einlagen, verändert sich die Spanne zwischen Kredit- und Einlagenzins. 2025 blieb der Zinsüberschuss mit 47,5 Mrd. $ fast gleich." },
+    { "icon": "down", "titel": "Kreditausfälle", "kurz": "4,0 Mrd. $ Abschreibungen im Jahr 2025.", "text": "Bei im Schnitt 928 Mrd. $ Krediten schrieb die Bank 2025 netto 4,0 Mrd. $ ab. In einer schwachen Konjunktur steigen diese Ausfälle." },
+    { "icon": "scale", "titel": "Aufsicht und Vertrauen", "kurz": "Die Auflagen hatten eine Vorgeschichte.", "text": "Die Wachstumsgrenze war eine Folge früherer Verstöße im Umgang mit Kunden. Neue Mängel bei Kontrollen oder Regeln können wieder Strafen und Auflagen nach sich ziehen." }
+  ],
+  "quiz": {
+    "frage": "Welche Sparte bringt bei Wells Fargo die höchsten Erträge?",
+    "optionen": ["Investmentbank", "Vermögensverwaltung", "Privatkunden"],
+    "richtig": 2,
+    "text": "Das Privatkundengeschäft brachte 2025 37,4 Mrd. $ Erträge und 7,9 Mrd. $ Gewinn."
+  },
+  "belege": [
+    { "titel": "Wells Fargo: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung, 14.01.2026)", "url": "https://www.wellsfargo.com/assets/pdf/about/investor-relations/earnings/fourth-quarter-2025-earnings.pdf", "abgerufen": "2026-12-06" },
+    { "titel": "Wells Fargo: Zahlenanhang viertes Quartal 2025 (Sparten und Ertragsarten für das Gesamtjahr)", "url": "https://www.wellsfargo.com/assets/pdf/about/investor-relations/earnings/fourth-quarter-2025-earnings-supplement.pdf", "abgerufen": "2026-12-06" },
+    { "titel": "American Banker: Strong consumer results push Wells Fargo profits higher", "url": "https://www.americanbanker.com/news/strong-consumer-results-push-wells-fargo-profits-higher", "abgerufen": "2026-12-06" }
+  ]
+}

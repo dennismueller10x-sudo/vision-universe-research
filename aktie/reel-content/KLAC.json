@@ -1,0 +1,47 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "KLAC",
+  "stand": "2026-12-06",
+  "hook": "KLA baut keine Chips. KLA findet ihre *Fehler*.",
+  "satz": "KLA baut Mess- und Prüfmaschinen, mit denen Chipfabriken winzige Fehler auf ihren Siliziumscheiben finden.",
+  "karte": "Fehlersucher der Chipfabriken",
+  "bausteine": [
+    { "icon": "search", "name": "Inspektion" },
+    { "icon": "scale", "name": "Messtechnik" },
+    { "icon": "gear", "name": "Service" }
+  ],
+  "geldquellen": {
+    "gj": 2026,
+    "items": [
+      { "name": "Prozesskontrolle Chips", "icon": "search", "anteil": 90, "text": "Maschinen und Service, die Chips während der Fertigung prüfen und vermessen. 12,2 Mrd. $." },
+      { "name": "Leiterplatten, Bauteile", "icon": "eye", "anteil": 6, "text": "Prüftechnik für Leiterplatten und elektronische Bauteile. 0,75 Mrd. $." },
+      { "name": "Spezial-Halbleiter", "icon": "flask", "anteil": 4, "text": "Fertigungsanlagen für besondere Chips, etwa für Leistungselektronik. 0,58 Mrd. $." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent vom Umsatz verdient KLA mit Service statt mit neuen Maschinen?",
+    "antwort": 23,
+    "einheit": "%",
+    "text": "3,1 von 13,6 Mrd. $ Umsatz kamen im Geschäftsjahr 2026 aus Service, also rund 23 %."
+  },
+  "staerken": [
+    { "icon": "search", "titel": "Spezialist für Prozesskontrolle", "kurz": "Neun von zehn Dollar aus einem Feld.", "text": "KLA konzentriert sich auf das Prüfen und Vermessen in der Chipfertigung. 90 % des Umsatzes kommen aus diesem einen Gebiet." },
+    { "icon": "loop", "titel": "Service läuft weiter", "kurz": "Wartung für verkaufte Maschinen.", "text": "Jede ausgelieferte Maschine braucht Wartung und Ersatzteile. Dieser Service brachte im Geschäftsjahr 2026 rund 3,1 Mrd. $." },
+    { "icon": "pct", "titel": "Hoher Gewinn je Umsatz-Dollar", "kurz": "Gut ein Drittel bleibt als Gewinn.", "text": "Aus 13,6 Mrd. $ Umsatz blieben im Geschäftsjahr 2026 4,8 Mrd. $ Gewinn nach Steuern." }
+  ],
+  "risiken": [
+    { "icon": "users", "titel": "Wenige große Kunden", "kurz": "Eine Handvoll Chipfabriken bestellt.", "text": "Modernste Chips fertigen nur wenige Konzerne. Verschiebt einer von ihnen seine Investitionen, fehlt KLA ein großer Auftrag." },
+    { "icon": "globe", "titel": "Exportregeln für China", "kurz": "Der Staat bestimmt, was geliefert wird.", "text": "Die USA beschränken den Verkauf von Chip-Fertigungstechnik nach China. Strengere Regeln können Umsatz in einem wichtigen Markt kosten." },
+    { "icon": "down", "titel": "Zyklisches Geschäft", "kurz": "Fabriken investieren in Wellen.", "text": "Chipfabriken bauen in guten Jahren stark aus und sparen in schwachen. Der Umsatz der Ausrüster schwankt deshalb deutlich." }
+  ],
+  "quiz": {
+    "frage": "Was machen die Maschinen von KLA in der Chipfabrik?",
+    "optionen": ["Chips belichten", "Fehler finden und messen", "Chips verpacken"],
+    "richtig": 1,
+    "text": "KLA liefert Inspektions- und Messtechnik. 90 % des Umsatzes kommen aus der Prozesskontrolle."
+  },
+  "belege": [
+    { "titel": "KLA: Ergebnisse viertes Quartal und Geschäftsjahr 2026 (Form 8-K, Anlage 99.1, Umsatz nach Sparten)", "url": "https://www.sec.gov/Archives/edgar/data/0000319201/000031920126000024/exhibit991earningsrelease7.htm", "abgerufen": "2026-12-06" },
+    { "titel": "KLA Corporation Reports Fiscal 2026 Fourth Quarter and Full Year Results (PR Newswire über Finviz)", "url": "https://finviz.com/news/373613/kla-corporation-reports-fiscal-2026-fourth-quarter-and-full-year-results", "abgerufen": "2026-12-06" }
+  ]
+}
