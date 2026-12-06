@@ -47,9 +47,13 @@ export async function bundleDiscover({root,output,readSource = p => readFile(res
  // eingehaengt (dx-start-Weiche in index.html), also nach dem parserblockierenden site-navigation.js. Ein Preload im
  // Kopf startet ihre Uebertragung zusammen mit dem CSS; Reihenfolge und Ausfuehrung bleiben unveraendert, die
  // Request-Zahl ebenfalls (der Preload wird vom spaeteren Skript-Tag verbraucht). Nur dx-start, nie die lazy-Gruppen.
+ // Niedrige Prioritaet (Ladezeit 06.12.2026): Die vier Buendel (~300 KB uebertragen) teilten sich die Leitung mit CSS, Schrift und dem
+ // parserblockierenden site-navigation.js; der Inhalt unter diesem Skript stand erst nach 2,0-2,6 s, die Schrift kam nach dem ersten Bild
+ // (Tausch, groesserer LCP-Kandidat, Live 3,4 s). Mit fetchpriority="low" kommen CSS, Schrift und Navigation zuerst; die Buendel
+ // laufen erst nach dem Parse-Ende und kommen trotzdem rechtzeitig (Labor, Moto-G-Profil: LCP 2,6-2,8 s -> 1,9-2,0 s, vu-home-drawn unveraendert).
  const startPreload=chunks.filter(c=>/^discover\/delivery\/dx-start-\d+\.js$/.test(c.path)).map(c=>{
   const tag=html.match(new RegExp('<script src="(/'+c.path.replace(/[.]/g,'\\.')+'\\?v=[0-9a-f]+)"></script>'));
-  return tag?'<link rel="preload" href="'+tag[1]+'" as="script">':'';
+  return tag?'<link rel="preload" href="'+tag[1]+'" as="script" fetchpriority="low">':'';
  }).join('');
  if(startPreload&&!/rel="preload" href="\/discover\/delivery\//.test(html)){
   const at=html.indexOf('<link rel="stylesheet"');
