@@ -22,3 +22,27 @@ export function lies(summary) {
 export async function ladeShards(readFile, basis) {
   try { return lies(JSON.parse(await readFile(new URL("../../supertrader/data/sf-candidates/summary.json", basis), "utf8"))); } catch (e) { return null; }
 }
+
+/* Datenzweig vor dem ersten Lauf (Steuerung 06.12.2026): Eine Datenart, die core/registry/data-branch.json als BRANCH_ONLY und
+   pendingFirstRun fuehrt, liegt noch nicht im Arbeitsbaum der QA und ist auf der Seite als "Abschnitt fehlt" beschrieben (shortData:
+   die Aktienseite zeigt den Abschnitt dann nicht). Ein 404 unter einem solchen Praefix ist kein Befund; jeder andere 404 bleibt einer.
+   Sobald der erste Lauf die Datenart liefert, entfaellt pendingFirstRun, und die Toleranz endet mit ihm. */
+export function datenzweigPraefixe(registry) {
+  const domains = Array.isArray(registry && registry.domains) ? registry.domains : [];
+  return domains.filter((d) => d && d.phase === "BRANCH_ONLY" && d.pendingFirstRun === true)
+    .flatMap((d) => (Array.isArray(d.prefixes) ? d.prefixes : []))
+    .filter((p) => typeof p === "string" && p.length > 0 && p.endsWith("/"));
+}
+
+/** @param {{status:number,url:string}} antwort @param {string[]} praefixe @returns {boolean} true = kein Befund */
+export function istErlaubterDatenzweig404(antwort, praefixe) {
+  if (!antwort || antwort.status !== 404 || !Array.isArray(praefixe) || !praefixe.length) return false;
+  let pfad;
+  try { pfad = new URL(String(antwort.url || "")).pathname; } catch (e) { return false; }
+  return praefixe.some((p) => pfad.startsWith("/" + p));
+}
+
+/** Laedt die Praefixe aus der Registry im Arbeitsbaum; leere Liste, wenn nicht lesbar (dann keine Toleranz). */
+export async function ladeDatenzweigPraefixe(readFile, basis) {
+  try { return datenzweigPraefixe(JSON.parse(await readFile(new URL("../../core/registry/data-branch.json", basis), "utf8"))); } catch (e) { return []; }
+}
