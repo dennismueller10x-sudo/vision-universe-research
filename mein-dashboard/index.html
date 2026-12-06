@@ -64,9 +64,29 @@
 </div></div>
 </section>
 
+<!-- Kursschwellen (Owner 06.12.2026: im Dashboard statt per E-Mail): derselbe Abschnitt wie /konto/einstellungen/#alarme
+     (konto/alarme.js, gleiche Kennungen), hier ohne den Zustellweg E-Mail. Verborgen, bis der Konto-Dienst antwortet. -->
+<section class="md-only-watch ka-st" id="alarme" hidden aria-labelledby="alarme-title">
+<div class="md-sh"><h2 id="alarme-title">Kursschwellen</h2><span class="md-sh-n" id="alarme-fired"></span></div>
+<div class="md-px"><div class="md-card md-alarm">
+<ul class="ka-st-list" id="alarme-thresholds"></ul>
+<form class="md-alarm-form" id="alarme-threshold-form" novalidate hidden>
+<div class="ka-field"><label for="alarme-threshold-title">Aktie deiner Watchlist</label><select class="ka-input" id="alarme-threshold-title"></select></div>
+<div class="ka-field"><label for="alarme-threshold-direction">Bedingung</label><select class="ka-input" id="alarme-threshold-direction"><option value="above">Kurs über</option><option value="below">Kurs unter</option></select></div>
+<div class="ka-field"><label for="alarme-threshold-value">Kurs (Währung des Listings)</label><input class="ka-input" id="alarme-threshold-value" type="text" inputmode="decimal" autocomplete="off" maxlength="14"></div>
+<div class="ka-actions"><button class="ka-btn ka-btn--secondary" type="submit">Schwelle anlegen</button></div>
+</form>
+<p class="ka-muted" id="alarme-threshold-status" role="status" aria-live="polite"></p>
+</div>
+<p class="md-fine">Verglichen wird der veröffentlichte Tagesschluss in der Währung des Listings. Eine Schwelle löst einmal aus und ruht dann, bis du sie wieder aktivierst. Bei einem Aktiensplit wird sie nicht umgerechnet. Keine Empfehlung.</p>
+</div>
+</section>
+
 <section class="md-only-watch" id="md-events" aria-labelledby="md-events-title">
 <div class="md-sh"><h2 id="md-events-title">Was sich getan hat</h2><span class="md-sh-n" id="md-events-count"></span></div>
 <div class="md-px">
+<!-- Auswahl, welche Welten hier erscheinen (Owner 06.12.2026): Schalter je Welt, gemerkt auf diesem Gerät. -->
+<div class="md-filter" id="md-filter" role="group" aria-label="Welche Ereignisse du sehen willst" hidden></div>
 <ul class="md-card md-feed" id="md-feed"></ul>
 <p class="md-card md-none" id="md-feed-none" hidden></p>
 <p class="md-fine" id="md-feed-help">Ereignisse aus den veröffentlichten Daten der Welten, ohne neue Speicherung. Keine Empfehlung.</p>
@@ -115,5 +135,6 @@
 <script src="/supertrader/assets/st-names.js"></script>
 <script src="/mein-dashboard/events.js"></script>
 <script src="/mein-dashboard/dashboard.js"></script>
+<script src="/konto/alarme.js"></script>
 </body>
 </html>
