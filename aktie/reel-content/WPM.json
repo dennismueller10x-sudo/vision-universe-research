@@ -1,0 +1,49 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "WPM",
+  "stand": "2026-12-06",
+  "hook": "Ein Edelmetall-Konzern, der keine einzige *Mine* betreibt.",
+  "satz": "Wheaton gibt Minenbetreibern vorab Geld und bekommt dafür über Jahre einen Teil des geförderten Goldes und Silbers zu niedrigen Festpreisen.",
+  "karte": "Geldgeber für Gold- und Silberminen",
+  "bausteine": [
+    { "icon": "wallet", "name": "Vorauszahlung" },
+    { "icon": "gem", "name": "Gold & Silber" },
+    { "icon": "key", "name": "Lieferrechte" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Gold", "icon": "gem", "anteil": 62, "text": "Gold aus Lieferverträgen mit Minen wie Salobo in Brasilien." },
+      { "name": "Silber", "icon": "coin", "anteil": 36, "text": "Silber, unter anderem aus den Minen Antamina in Peru und Peñasquito in Mexiko." },
+      { "name": "Palladium", "icon": "flask", "anteil": 1, "text": "Ein kleiner Anteil stammt aus Palladium-Lieferungen." },
+      { "name": "Kobalt", "icon": "bolt", "anteil": 1, "text": "Ein kleiner Anteil stammt aus Kobalt, einem Rohstoff für Batterien." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Die Firma hieß früher Silver Wheaton. Wie viel Prozent vom Umsatz kamen 2025 aus Gold?",
+    "antwort": 62,
+    "einheit": "%",
+    "text": "62 % des Umsatzes von 2,3 Mrd. $ kamen 2025 aus Gold, 36 % aus Silber."
+  },
+  "staerken": [
+    { "icon": "pct", "titel": "Niedrige, feste Kosten", "kurz": "Rund 514 $ Kosten je Unze.", "text": "Wheaton zahlte 2025 im Schnitt 514 $ je Unze Goldäquivalent an die Minen. Je Unze blieben 3.040 $ Marge, 53 % mehr als 2024." },
+    { "icon": "box", "titel": "Breit gestreutes Portfolio", "kurz": "23 Minen in Betrieb, 25 Projekte.", "text": "Die Verträge laufen über 23 produzierende Minen und 25 Entwicklungs- und andere Projekte. Fällt eine Mine aus, liefern die anderen weiter." },
+    { "icon": "shield", "titel": "Kein eigener Minenbetrieb", "kurz": "Kosten der Mine trägt der Betreiber.", "text": "Wheaton baut und betreibt die Minen nicht selbst. Steigende Löhne oder Energiekosten treffen zuerst den Betreiber, nicht Wheaton." }
+  ],
+  "risiken": [
+    { "icon": "chart", "titel": "Abhängig von Metallpreisen", "kurz": "Gold und Silber bestimmen den Umsatz.", "text": "98 % des Umsatzes kamen 2025 aus Gold und Silber. Fallen deren Preise, sinken Umsatz und Gewinn fast im gleichen Maß." },
+    { "icon": "users", "titel": "Abhängig von Betreibern", "kurz": "Wheaton steuert die Minen nicht.", "text": "Ob und wie viel gefördert wird, entscheiden die Minenbetreiber. Streiks, Unfälle oder Stilllegungen kann Wheaton nicht selbst beheben." },
+    { "icon": "pin", "titel": "Wenige große Minen", "kurz": "Salobo, Antamina und Peñasquito.", "text": "Ein großer Teil der Lieferungen stammt aus wenigen Minen in Brasilien, Peru und Mexiko. Probleme dort schlagen spürbar auf das Ergebnis durch." }
+  ],
+  "quiz": {
+    "frage": "Wie kommt Wheaton an sein Gold und Silber?",
+    "optionen": ["Eigene Minen", "Lieferverträge mit Minen", "Recycling von Schmuck"],
+    "richtig": 1,
+    "text": "Wheaton zahlt Minen vorab Geld und erhält dafür einen Teil der Förderung zu festen, niedrigen Preisen."
+  },
+  "belege": [
+    { "titel": "Wheaton Precious Metals: Rekordumsatz, -gewinn und -cashflow 2025 (Pressemitteilung)", "url": "https://finviz.com/news/337108/wheaton-precious-metals-announces-record-annual-revenue-earnings-and-cash-flow-for-2025", "abgerufen": "2026-12-06" },
+    { "titel": "Wheaton Precious Metals: Q4 2025 Results (PDF)", "url": "https://s203.q4cdn.com/976005377/files/doc_news/2026/Mar/12/Q4-2025-Results-Master-Final.pdf", "abgerufen": "2026-12-06" },
+    { "titel": "Wheaton Precious Metals: Form 40-F Geschäftsjahr 2025 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1323404/000119312526134908/d56281dex992.htm", "abgerufen": "2026-12-06" }
+  ]
+}

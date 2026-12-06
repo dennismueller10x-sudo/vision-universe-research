@@ -1,0 +1,42 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "TPG",
+  "stand": "2026-12-06",
+  "hook": "303 Milliarden Dollar verwaltet, fast alles davon ist *fremdes* Geld.",
+  "satz": "TPG sammelt Geld von Pensionskassen und anderen Großanlegern ein, kauft damit Firmen, Kredite und Immobilien und erhält dafür Gebühren und Gewinnanteile.",
+  "karte": "Verwalter für Großanleger",
+  "bausteine": [
+    { "icon": "building", "name": "Firmenkäufe" },
+    { "icon": "bank", "name": "Kredite" },
+    { "icon": "home", "name": "Immobilien" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Gewinnanteile", "icon": "up", "anteil": 43, "text": "Anteil am Wertzuwachs der Fonds, großenteils noch nicht ausgezahlt. Rund 2,01 Mrd. $." },
+      { "name": "Verwaltungsgebühren", "icon": "loop", "anteil": 39, "text": "Feste jährliche Gebühr auf das verwaltete Geld der Anleger. Rund 1,83 Mrd. $." },
+      { "name": "Übrige Gebühren", "icon": "card", "anteil": 13, "text": "Gebühren für Transaktionen und Betreuung, dazu erstattete Kosten. Rund 0,59 Mrd. $." },
+      { "name": "Eigenes Kapital", "icon": "coin", "anteil": 5, "text": "Ertrag aus Geld, das TPG selbst in seine Fonds gesteckt hat. Rund 0,23 Mrd. $." }
+    ]
+  },
+  "staerken": [
+    { "icon": "loop", "titel": "Planbare Gebühren", "kurz": "Geld ist oft für Jahre gebunden.", "text": "Anleger sagen ihr Geld meist für viele Jahre zu. Die Verwaltungsgebühren darauf fließen in dieser Zeit regelmäßig." },
+    { "icon": "up", "titel": "Rekord beim Einsammeln", "kurz": "51,5 Mrd. $ neues Geld in 2025.", "text": "2025 sammelte TPG 51,5 Mrd. $ ein. Das verwaltete Vermögen stieg um 23 % auf 303 Mrd. $." },
+    { "icon": "dots", "titel": "Mehrere Standbeine", "kurz": "Sechs Plattformen statt einer.", "text": "Größte Plattform war Ende 2025 Kredit mit 93,1 Mrd. $, knapp vor den klassischen Firmenbeteiligungen mit 90,9 Mrd. $." }
+  ],
+  "risiken": [
+    { "icon": "down", "titel": "Schwankende Gewinnanteile", "kurz": "Hängen am Wert der Beteiligungen.", "text": "Gewinnanteile richten sich nach dem Wert der Fondsanlagen. Fallen die Märkte, schrumpft dieser Posten stark oder dreht ins Minus." },
+    { "icon": "lock", "titel": "Rückzahlung möglich", "kurz": "Zu viel erhaltene Anteile fließen zurück.", "text": "Laufen Fonds später schlechter, muss TPG bereits erhaltene Gewinnanteile unter Umständen zurückgeben. Der Jahresbericht nennt diese Pflicht ausdrücklich." },
+    { "icon": "users", "titel": "Wettbewerb um Anlegergeld", "kurz": "Große Rivalen werben um dieselben Kunden.", "text": "Andere große Verwalter werben um dieselben Großanleger. Bleiben neue Zusagen aus, wachsen die Gebühren langsamer." }
+  ],
+  "quiz": {
+    "frage": "Welche Plattform von TPG verwaltete Ende 2025 am meisten Geld?",
+    "optionen": ["Immobilien", "Kredit", "Wachstumsfirmen"],
+    "richtig": 1,
+    "text": "Kredit kam auf 93,1 Mrd. $, Immobilien auf 38,2 Mrd. $ und Wachstum auf 32,2 Mrd. $."
+  },
+  "belege": [
+    { "titel": "TPG Inc.: Jahresbericht Form 10-K für 2025 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/0001880661/000188066126000011/tpg-20251231.htm", "abgerufen": "2026-12-06" },
+    { "titel": "TPG Reports Fourth Quarter and Full Year 2025 Results (Business Wire)", "url": "https://www.businesswire.com/news/home/20260204149020/en/", "abgerufen": "2026-12-06" }
+  ]
+}

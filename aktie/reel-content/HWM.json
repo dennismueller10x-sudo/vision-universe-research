@@ -1,0 +1,60 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "HWM",
+  "stand": "2026-12-06",
+  "hook": "Mehr als die Hälfte vom Umsatz hängt an *Verkehrsflugzeugen*.",
+  "satz": "Ein Zulieferer, der hoch belastbare Metallteile baut: Schaufeln für Triebwerke, Verbindungselemente, Strukturteile und Lkw-Räder.",
+  "karte": "Metallteile für Triebwerke",
+  "bausteine": [
+    { "icon": "plane", "name": "Triebwerke" },
+    { "icon": "gear", "name": "Verbinder" },
+    { "icon": "truck", "name": "Lkw-Räder" }
+  ],
+  "segmente": {
+    "gj": 2025,
+    "einheit": "Mio. $",
+    "items": [
+      { "name": "Triebwerksteile", "icon": "plane", "umsatz": 4320, "gewinn": 1438, "text": "Schaufeln und Gussteile für Flugzeugtriebwerke und Gasturbinen. 4.320 Mio. $ Umsatz, 1.438 Mio. $ bereinigtes EBITDA." },
+      { "name": "Verbindungselemente", "icon": "gear", "umsatz": 1745, "gewinn": 530, "text": "Spezialbolzen und Niete, die Flugzeuge zusammenhalten. 1.745 Mio. $ Umsatz, 530 Mio. $ bereinigtes EBITDA." },
+      { "name": "Strukturteile", "icon": "factory", "umsatz": 1148, "gewinn": 243, "text": "Geschmiedete Teile aus Titan und Aluminium für Rumpf und Tragflächen. 1.148 Mio. $ Umsatz, 243 Mio. $ EBITDA." },
+      { "name": "Schmiederäder", "icon": "truck", "umsatz": 1039, "gewinn": 296, "text": "Geschmiedete Aluminiumräder für Lkw und Anhänger. 1.039 Mio. $ Umsatz, 296 Mio. $ bereinigtes EBITDA." }
+    ]
+  },
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Zivile Luftfahrt", "icon": "plane", "anteil": 52, "text": "Teile für Verkehrsflugzeuge und ihre Triebwerke, neu und als Ersatzteil." },
+      { "name": "Militärische Luftfahrt", "icon": "shield", "anteil": 17, "text": "Teile für Kampfflugzeuge und andere Militärmaschinen." },
+      { "name": "Nutzfahrzeuge", "icon": "truck", "anteil": 15, "text": "Vor allem Aluminiumräder für Lkw. 2025 ging dieser Markt um 5 % zurück." },
+      { "name": "Gasturbinen", "icon": "bolt", "anteil": 11, "text": "Schaufeln für Turbinen, die Strom erzeugen. 2025 um 25 % gewachsen." },
+      { "name": "Sonstiges", "icon": "dots", "anteil": 4, "text": "Übrige Industriekunden." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel vom Umsatz bleibt in der Triebwerks-Sparte als bereinigtes EBITDA?",
+    "antwort": 33,
+    "einheit": "%",
+    "text": "1.438 Mio. $ bereinigtes EBITDA bei 4.320 Mio. $ Umsatz: eine Marge von 33,3 % im Jahr 2025."
+  },
+  "staerken": [
+    { "icon": "plane", "titel": "Teile für heiße Zonen", "kurz": "Schwer zu ersetzen.", "text": "Turbinenschaufeln müssen extreme Hitze aushalten und werden für jedes Triebwerk einzeln zugelassen. Ein Wechsel des Lieferanten ist aufwendig." },
+    { "icon": "up", "titel": "Rekordjahr 2025", "kurz": "Umsatz plus 11 % auf 8,25 Mrd. $.", "text": "Howmet meldete für 2025 Rekorde bei Umsatz und Ergebnis. Das bereinigte EBITDA stieg um 26 % auf rund 2,4 Mrd. $." },
+    { "icon": "bolt", "titel": "Zweites Standbein Gasturbinen", "kurz": "Strombedarf treibt die Nachfrage.", "text": "Dieselbe Gusstechnik wie bei Flugzeugtriebwerken steckt in Turbinen für Kraftwerke. Dieser Markt wuchs 2025 um 25 %." }
+  ],
+  "risiken": [
+    { "icon": "plane", "titel": "Abhängig von der Luftfahrt", "kurz": "Rund 70 % vom Umsatz.", "text": "Zivile und militärische Luftfahrt bringen zusammen etwa 70 % des Umsatzes. Bauen die Flugzeughersteller weniger, trifft das Howmet direkt." },
+    { "icon": "users", "titel": "Wenige große Abnehmer", "kurz": "Flugzeug- und Triebwerksbauer.", "text": "Die Branche besteht aus wenigen großen Herstellern. Produktionsstopps oder Streiks bei einem von ihnen verschieben Bestellungen." },
+    { "icon": "truck", "titel": "Schwankender Lkw-Markt", "kurz": "2025 minus 5 %.", "text": "Das Geschäft mit Nutzfahrzeugen folgt der Konjunktur. 2025 ging der Umsatz in diesem Markt um 5 % zurück." }
+  ],
+  "quiz": {
+    "frage": "Welche Sparte von Howmet ist die größte?",
+    "optionen": ["Schmiederäder", "Verbindungselemente", "Triebwerksteile"],
+    "richtig": 2,
+    "text": "Triebwerksteile brachten 2025 mit 4.320 Mio. $ gut die Hälfte des Umsatzes."
+  },
+  "belege": [
+    { "titel": "Howmet Aerospace: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Form 8-K, Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/4281/000110465926013832/tm266060d1_ex99-1.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Howmet Aerospace: Segment- und Marktangaben aus dem Jahresbericht 2025", "url": "https://app.edgar.tools/companies/HWM/disclosures/segments", "abgerufen": "2026-12-06" },
+    { "titel": "Howmet Aerospace Reports Fourth Quarter and Full Year 2025 Results", "url": "https://finviz.com/news/308729/howmet-aerospace-reports-fourth-quarter-and-full-year-2025-results", "abgerufen": "2026-12-06" }
+  ]
+}

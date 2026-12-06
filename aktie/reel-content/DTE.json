@@ -1,0 +1,50 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "DTE",
+  "stand": "2026-12-06",
+  "hook": "Viel Umsatz mit *Handel*, aber der Gewinn kommt aus Strom und Gas.",
+  "satz": "Ein Energieversorger aus Detroit: Strom für 2,3 Millionen und Erdgas für 1,4 Millionen Kunden in Michigan, dazu Energiehandel und Energieprojekte für Firmen.",
+  "karte": "Strom und Gas für Michigan",
+  "bausteine": [
+    { "icon": "bolt", "name": "Strom" },
+    { "icon": "drop", "name": "Erdgas" },
+    { "icon": "chart", "name": "Energiehandel" }
+  ],
+  "segmente": {
+    "gj": 2025,
+    "einheit": "Mio. $",
+    "items": [
+      { "name": "Strom (DTE Electric)", "icon": "bolt", "umsatz": 6935, "gewinn": 1158, "text": "Kraftwerke und Stromnetz im Südosten Michigans. 6.935 Mio. $ Umsatz, 1.158 Mio. $ Gewinn." },
+      { "name": "Energiehandel", "icon": "chart", "umsatz": 6477, "gewinn": 123, "text": "Handel mit Strom und Erdgas für Großkunden. 6.477 Mio. $ Umsatz, aber nur 123 Mio. $ Gewinn." },
+      { "name": "Erdgas (DTE Gas)", "icon": "drop", "umsatz": 2052, "gewinn": 295, "text": "Gasnetz und Gasspeicher in ganz Michigan. 2.052 Mio. $ Umsatz, 295 Mio. $ Gewinn." },
+      { "name": "DTE Vantage", "icon": "leaf", "umsatz": 696, "gewinn": 154, "text": "Energieanlagen für Industriekunden und Biogas. 696 Mio. $ Umsatz, 154 Mio. $ Gewinn." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Der Energiehandel bringt rund 40 % vom Sparten-Umsatz. Wie viel Prozent vom Sparten-Gewinn?",
+    "antwort": 7,
+    "einheit": "%",
+    "text": "123 von 1.730 Mio. $ Sparten-Gewinn kamen 2025 aus dem Handel. Rund zwei Drittel kamen aus dem Stromgeschäft."
+  },
+  "staerken": [
+    { "icon": "lock", "titel": "Reguliertes Gebietsmonopol", "kurz": "Preise genehmigt die Aufsicht.", "text": "Strom- und Gasnetz haben in ihrem Gebiet keinen direkten Wettbewerber. Die Aufsicht in Michigan genehmigt die Tarife. Diese beiden Sparten brachten 2025 zusammen 1.453 Mio. $ Gewinn." },
+    { "icon": "building", "titel": "Rechenzentrum als Großkunde", "kurz": "1,4 Gigawatt für Oracle.", "text": "DTE schloss Verträge über 1,4 Gigawatt Leistung für ein neues Rechenzentrum von Oracle in Michigan. Laut DTE decken die Einnahmen die Kosten, andere Kunden zahlen nicht mit." },
+    { "icon": "gear", "titel": "Hohe Investitionen ins Netz", "kurz": "Über 4,3 Mrd. $ im Jahr 2025.", "text": "2025 investierte DTE mehr als 4,3 Mrd. $, davon über 3,6 Mrd. $ in Stromnetz und Erzeugung und 661 Mio. $ ins Gasnetz. Genehmigte Investitionen fließen in die Tarife ein." }
+  ],
+  "risiken": [
+    { "icon": "scale", "titel": "Abhängig von der Aufsicht", "kurz": "Tarife müssen genehmigt werden.", "text": "Genehmigt die Aufsicht Tarife oder Kosten nicht wie beantragt, bleibt DTE darauf sitzen. 2025 erkannte sie verbuchte Stromkosten nicht an, das kostete 33 Mio. $ vor Steuern." },
+    { "icon": "factory", "titel": "Umbau der Kraftwerke", "kurz": "Kohleausstieg bis 2032 geplant.", "text": "DTE will 2032 keine Kohle mehr verstromen. Ein einziges Kraftwerk lieferte 2025 noch 36 % des selbst erzeugten Stroms. Der Ersatz kostet Milliarden und muss rechtzeitig fertig werden." },
+    { "icon": "pct", "titel": "Zinsen und Schulden", "kurz": "Investitionen sind kreditfinanziert.", "text": "Die hohen Investitionen werden zum Teil mit Schulden bezahlt. Höhere Zinsen verteuern das. 2025 fiel das Ergebnis der Konzernzentrale auch wegen höherer Zinskosten schwächer aus." }
+  ],
+  "quiz": {
+    "frage": "Welche Sparte brachte DTE 2025 den meisten Gewinn?",
+    "optionen": ["Energiehandel", "Strom (DTE Electric)", "Erdgas (DTE Gas)"],
+    "richtig": 1,
+    "text": "Das Stromgeschäft verdiente 1.158 Mio. $. Der Energiehandel hat fast so viel Umsatz, aber nur 123 Mio. $ Gewinn."
+  },
+  "belege": [
+    { "titel": "DTE Energy: Ergebnisse und Investitionen 2025 (Pressemitteilung, 17.02.2026, Sparten-Gewinne)", "url": "https://s24.q4cdn.com/970999156/files/doc_financials/2025/q4/Earnings-Release-FINAL.pdf", "abgerufen": "2026-12-06" },
+    { "titel": "DTE Energy: Form 10-K für das Geschäftsjahr 2025 (Sparten-Umsätze, Kunden, Kraftwerke)", "url": "https://www.sec.gov/Archives/edgar/data/28385/000093634026000054/dte-20251231.htm", "abgerufen": "2026-12-06" },
+    { "titel": "DTE Energy reports 2025 accomplishments, earnings and investments (PR Newswire)", "url": "https://www.prnewswire.com/news-releases/dte-energy-reports-2025-accomplishments-earnings-and-investments-302688995.html", "abgerufen": "2026-12-06" }
+  ]
+}

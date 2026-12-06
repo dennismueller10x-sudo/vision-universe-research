@@ -1,0 +1,61 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "RF",
+  "stand": "2026-12-06",
+  "hook": "Diese Bank hat in *Florida* mehr Filialen als in ihrer Heimat Alabama.",
+  "satz": "Eine Regionalbank aus Birmingham, Alabama, mit Filialen im Süden und Mittleren Westen der USA: Konten, Kredite, Firmengeschäft und Vermögensverwaltung.",
+  "karte": "Regionalbank im Süden der USA",
+  "bausteine": [
+    { "icon": "home", "name": "Privatkunden" },
+    { "icon": "building", "name": "Firmenkunden" },
+    { "icon": "wallet", "name": "Vermögen" }
+  ],
+  "segmente": {
+    "gj": 2025,
+    "einheit": "Mio. $",
+    "items": [
+      { "name": "Privatkundenbank", "icon": "home", "umsatz": 4006, "gewinn": 914, "text": "Filialen, Konten, Karten und Hypotheken. 4.006 Mio. $ Erträge, 914 Mio. $ Gewinn." },
+      { "name": "Firmenkundenbank", "icon": "building", "umsatz": 2832, "gewinn": 926, "text": "Kredite, Immobilienfinanzierung und Kapitalmarkt für Firmen. 2.832 Mio. $ Erträge, 926 Mio. $ Gewinn." },
+      { "name": "Vermögensverwaltung", "icon": "wallet", "umsatz": 729, "gewinn": 179, "text": "Treuhand, Anlageberatung und Vermögensplanung. 729 Mio. $ Erträge, 179 Mio. $ Gewinn." }
+    ]
+  },
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Zinsüberschuss", "icon": "pct", "anteil": 66, "text": "Zinsen aus Krediten und Wertpapieren minus Zinsen für Einlagen und Schulden. 4.991 Mio. $." },
+      { "name": "Kontogebühren", "icon": "bank", "anteil": 8, "text": "Gebühren für Konten, Überziehungen und den Zahlungsverkehr von Firmen. 635 Mio. $." },
+      { "name": "Vermögensgebühren", "icon": "wallet", "anteil": 7, "text": "Gebühren für Vermögensverwaltung, Treuhand und Anlageberatung. 544 Mio. $." },
+      { "name": "Karten und Automaten", "icon": "card", "anteil": 6, "text": "Gebühren aus Kartenzahlungen und Geldautomaten. 487 Mio. $." },
+      { "name": "Kapitalmarktgeschäft", "icon": "chart", "anteil": 5, "text": "Erlöse aus Anleiheplatzierungen, Kreditkonsortien, Absicherungen und Beratung. 347 Mio. $." },
+      { "name": "Hypothekengeschäft", "icon": "home", "anteil": 2, "text": "Vergabe und Verwaltung von Wohnbaukrediten für Investoren. 158 Mio. $." },
+      { "name": "Sonstiges", "icon": "dots", "anteil": 5, "text": "Kreditgebühren, Lebensversicherungen der Bank und übrige Posten. 364 Mio. $." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Von 100 $ Ertrag: Wie viele Dollar gehen bei Regions für den laufenden Betrieb drauf?",
+    "antwort": 57,
+    "einheit": "$",
+    "text": "4,3 Mrd. $ Betriebskosten standen 2025 Erträgen von 7,5 Mrd. $ gegenüber, also rund 57 $ je 100 $."
+  },
+  "staerken": [
+    { "icon": "bank", "titel": "Günstige Einlagen", "kurz": "131 Mrd. $ Kundengelder.", "text": "Ende 2025 lagen 131 Mrd. $ Einlagen bei Regions, gut 80 Mrd. $ davon von Privatkunden. Auf verzinste Einlagen zahlte die Bank im vierten Quartal 1,85 %." },
+    { "icon": "pin", "titel": "Dichtes Filialnetz im Süden", "kurz": "1.247 Filialen, 270 davon in Florida.", "text": "Regions betreibt 1.247 Filialen und 1.786 Geldautomaten. Die meisten Filialen stehen in Florida (270), Tennessee (194) und Alabama (184)." },
+    { "icon": "up", "titel": "Gebühren auf Rekordniveau", "kurz": "Vermögen und Zahlungsverkehr legen zu.", "text": "Die Erträge aus Vermögensverwaltung und aus dem Zahlungsverkehr für Firmen erreichten 2025 Höchstwerte. Die Erträge außerhalb des Zinsgeschäfts stiegen auf 2,5 Mrd. $." }
+  ],
+  "risiken": [
+    { "icon": "pct", "titel": "Abhängig vom Zinsniveau", "kurz": "66 % der Erträge sind Zinsüberschuss.", "text": "Ändern sich die Zinsen oder verlangen Kunden mehr Zins auf ihre Einlagen, verändert sich die Spanne zwischen Kredit- und Einlagenzins und damit der größte Ertragsposten." },
+    { "icon": "down", "titel": "Kreditausfälle", "kurz": "Auch Büroimmobilien im Bestand.", "text": "Regions hatte Ende 2025 rund 96 Mrd. $ Kredite vergeben, mehr als die Hälfte an Firmen. 2025 legte die Bank 470 Mio. $ für Ausfälle zurück. Büroimmobilien bleiben laut Bericht schwierig." },
+    { "icon": "drop", "titel": "Regionale Konzentration", "kurz": "Süden, Mittlerer Westen und Texas.", "text": "Das Geschäft liegt fast ganz in wenigen Regionen der USA. Eine schwache Wirtschaft dort oder Naturereignisse wie Hurrikane an der Golfküste treffen Kunden und Kredite direkt." }
+  ],
+  "quiz": {
+    "frage": "In welchem Bundesstaat hat Regions die meisten Filialen?",
+    "optionen": ["Alabama", "Florida", "Texas"],
+    "richtig": 1,
+    "text": "Florida liegt mit 270 Filialen vorn, vor Tennessee (194) und dem Heimatstaat Alabama (184)."
+  },
+  "belege": [
+    { "titel": "Regions Financial: Form 10-K für das Geschäftsjahr 2025 (Gewinn- und Verlustrechnung, Sparten in Anmerkung 22)", "url": "https://s202.q4cdn.com/476346942/files/doc_downloads/2026/03/23/RF-2025-12-31-10-K-For-Print.pdf", "abgerufen": "2026-12-06" },
+    { "titel": "Regions Financial: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung, 16.01.2026)", "url": "https://s202.q4cdn.com/476346942/files/doc_financials/2025/q4/4Q25-Earnings-Press-Release_For-Website.pdf", "abgerufen": "2026-12-06" },
+    { "titel": "Regions Financial: Form 10-K 2025 bei der SEC", "url": "https://www.sec.gov/Archives/edgar/data/1281761/000128176126000019/rf-20251231.htm", "abgerufen": "2026-12-06" }
+  ]
+}

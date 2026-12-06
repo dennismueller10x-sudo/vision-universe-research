@@ -1,0 +1,47 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "LNG",
+  "stand": "2026-12-06",
+  "hook": "Macht Erdgas flüssig und schickt es per *Schiff* um die Welt.",
+  "satz": "Der größte US-Exporteur von Flüssigerdgas: Zwei riesige Anlagen an der Golfküste verflüssigen Erdgas und verladen es auf Tanker.",
+  "karte": "US-Exporteur von Flüssigerdgas",
+  "bausteine": [
+    { "icon": "bolt", "name": "Erdgas" },
+    { "icon": "factory", "name": "Verflüssigung" },
+    { "icon": "globe", "name": "Export" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Flüssigerdgas (LNG)", "icon": "drop", "anteil": 97, "text": "Verkauf von verflüssigtem Erdgas, meist über langfristige Verträge. 19,4 von 20,0 Mrd. $ Umsatz." },
+      { "name": "Sonstiges", "icon": "dots", "anteil": 2, "text": "Übrige Erlöse, zusammen rund 0,4 Mrd. $." },
+      { "name": "Regasifizierung", "icon": "factory", "anteil": 1, "text": "Gebühren für die Rückverwandlung von Flüssiggas in Gas, rund 0,1 Mrd. $." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent vom Umsatz blieben 2025 als Betriebsgewinn?",
+    "antwort": 46,
+    "einheit": "%",
+    "text": "9,1 Mrd. $ Betriebsgewinn bei 20,0 Mrd. $ Umsatz im Jahr 2025."
+  },
+  "staerken": [
+    { "icon": "factory", "titel": "Zwei Großanlagen", "kurz": "Über 51 Mio. Tonnen Kapazität.", "text": "Sabine Pass in Louisiana kommt auf über 30 Mio. Tonnen im Jahr, Corpus Christi in Texas auf über 21 Mio. Tonnen. Solche Anlagen zu bauen dauert Jahre." },
+    { "icon": "up", "titel": "Rekordmenge exportiert", "kurz": "670 Schiffsladungen in 2025.", "text": "2025 verließen 670 Ladungen die Anlagen, nach 646 im Vorjahr. Der Umsatz stieg um 27 % auf 20,0 Mrd. $." },
+    { "icon": "dollar", "titel": "Geld zurück an Aktionäre", "kurz": "2,7 Mrd. $ Aktienrückkäufe.", "text": "2025 kaufte Cheniere rund 12,1 Mio. eigene Aktien für etwa 2,7 Mrd. $ zurück und zahlte 2,055 $ Dividende je Aktie." }
+  ],
+  "risiken": [
+    { "icon": "pin", "titel": "Zwei Standorte am Golf", "kurz": "Hurrikane und Ausfälle treffen hart.", "text": "Fast der ganze Umsatz hängt an zwei Anlagen an der US-Golfküste. Stürme, Störungen oder Wartung können Lieferungen stoppen." },
+    { "icon": "chart", "titel": "Ergebnis schwankt stark", "kurz": "Bewertung von Verträgen wirkt mit.", "text": "Der ausgewiesene Gewinn enthält Wertänderungen langfristiger Lieferverträge. Er kann sich deshalb von Jahr zu Jahr stark bewegen." },
+    { "icon": "users", "titel": "Neue Konkurrenz", "kurz": "Weltweit entstehen neue Anlagen.", "text": "In den USA und in Katar gehen viele neue LNG-Anlagen in Betrieb. Mehr Angebot kann die Preise für nicht fest verkaufte Mengen drücken." }
+  ],
+  "quiz": {
+    "frage": "Wie viele Schiffsladungen exportierte Cheniere 2025?",
+    "optionen": ["67", "670", "6.700"],
+    "richtig": 1,
+    "text": "670 Ladungen im Jahr 2025, also fast zwei pro Tag."
+  },
+  "belege": [
+    { "titel": "Cheniere Energy: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Form 8-K, Anlage 99.1)", "url": "https://sec.gov/Archives/edgar/data/3570/000000357026000006/cei20254thqtrerex991.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Cheniere Reports Fourth Quarter and Full Year 2025 Results", "url": "https://lngir.cheniere.com/news-events/press-releases/detail/333/cheniere-reports-fourth-quarter-and-full-year-2025-results/", "abgerufen": "2026-12-06" }
+  ]
+}

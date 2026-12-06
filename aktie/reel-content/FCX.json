@@ -1,0 +1,48 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "FCX",
+  "stand": "2026-12-06",
+  "hook": "Ein Kupferkonzern, der fast sein ganzes *Gold* aus einem Revier holt.",
+  "satz": "Ein Bergbaukonzern, der in den USA, Südamerika und Indonesien Kupfer fördert und dabei Gold und Molybdän mitgewinnt.",
+  "karte": "Kupferförderer mit Goldmine",
+  "bausteine": [
+    { "icon": "bolt", "name": "Kupfer" },
+    { "icon": "gem", "name": "Gold" },
+    { "icon": "factory", "name": "Verarbeitung" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Kupfer", "icon": "bolt", "anteil": 75, "text": "Kathoden, Konzentrat und Draht. Kupfer steckt in Stromkabeln, Motoren und Elektronik." },
+      { "name": "Gold", "icon": "gem", "anteil": 15, "text": "Fällt fast vollständig im Grasberg-Revier in Indonesien zusammen mit dem Kupfer an." },
+      { "name": "Molybdän", "icon": "gear", "anteil": 8, "text": "Ein Metall, das Stahl härter und hitzefester macht. Kommt vor allem aus den USA." },
+      { "name": "Silber und Sonstiges", "icon": "dots", "anteil": 3, "text": "Silber und weitere Nebenprodukte aus den Minen." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel der Goldförderung von Freeport kam 2025 aus Indonesien?",
+    "antwort": 98,
+    "einheit": "%",
+    "text": "98 % der Goldförderung und 30 % der Kupferförderung kamen 2025 aus Indonesien."
+  },
+  "staerken": [
+    { "icon": "pin", "titel": "Minen auf drei Kontinenten", "kurz": "USA, Südamerika, Indonesien.", "text": "2025 kamen 39 % der Kupferförderung aus den USA, 31 % aus Südamerika und 30 % aus Indonesien. Das verteilt das Risiko einzelner Standorte." },
+    { "icon": "factory", "titel": "Führender US-Kupferlieferant", "kurz": "Mine, Hütte und Drahtwerk.", "text": "Freeport stellt nach eigenen Angaben rund 70 % des in den USA erzeugten raffinierten Kupfers her, von der Mine bis zum Draht." },
+    { "icon": "gem", "titel": "Gold als Nebenprodukt", "kurz": "3,9 Mrd. $ Erlös im Jahr 2025.", "text": "Im Grasberg-Revier fällt beim Kupferabbau Gold an. 2025 brachte es 3,9 Mrd. $ Erlös und senkt rechnerisch die Kosten je Pfund Kupfer." }
+  ],
+  "risiken": [
+    { "icon": "shield", "titel": "Unglück im Grasberg-Revier", "kurz": "Schlammeinbruch im September 2025.", "text": "Am 8. September 2025 drangen rund 800.000 Tonnen nasses Material in die Mine ein, sieben Beschäftigte starben. Der Abbau dort ruhte, der Neustart läuft in Stufen." },
+    { "icon": "chart", "titel": "Abhängig vom Kupferpreis", "kurz": "Der Erlös schwankt mit der Börse.", "text": "Drei Viertel der Erlöse kommen aus Kupfer. Fällt der Weltmarktpreis, sinkt der Gewinn schnell, weil die Kosten der Minen kaum mitfallen." },
+    { "icon": "scale", "titel": "Auflagen der Staaten", "kurz": "Lizenzen, Abgaben, Exportregeln.", "text": "In Indonesien zahlte Freeport bis September 2025 Exportzölle von 7,5 % auf Konzentrat. Regeln zu Lizenzen und Abgaben können sich ändern." }
+  ],
+  "quiz": {
+    "frage": "Welches Metall bringt Freeport am meisten Geld?",
+    "optionen": ["Gold", "Kupfer", "Molybdän"],
+    "richtig": 1,
+    "text": "Kupfer brachte 2025 rund 75 % der Erlöse, Gold rund 15 %."
+  },
+  "belege": [
+    { "titel": "Freeport-McMoRan: Jahresbericht Form 10-K für 2025 (Produkterlöse, Förderung nach Regionen, Risiken)", "url": "https://s22.q4cdn.com/529358580/files/doc_financials/10-K/10_k2025.pdf", "abgerufen": "2026-12-06" },
+    { "titel": "Freeport: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Mitteilung)", "url": "https://www.businesswire.com/news/home/20260121517105/en/Freeport-Fourth-Quarter-and-Year-Ended-2025-Financial-and-Operating-Results-Release-Available-on-Its-Website", "abgerufen": "2026-12-06" }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "MEDP",
+  "stand": "2026-12-06",
+  "hook": "Wer kein eigenes Labor hat, lässt hier seine *Studien* machen.",
+  "satz": "Medpace plant und führt klinische Studien im Auftrag von Pharma- und Biotechfirmen durch, vom ersten Test am Menschen bis zur Zulassung.",
+  "karte": "Auftragsforscher für Biotech",
+  "bausteine": [
+    { "icon": "flask", "name": "Studien" },
+    { "icon": "search", "name": "Labore" },
+    { "icon": "users", "name": "Fachärzte" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Kleine Biopharma-Firmen", "icon": "flask", "anteil": 82, "text": "Junge Firmen ohne eigene Studienabteilung geben die ganze Studie in Auftrag." },
+      { "name": "Mittelgroße Firmen", "icon": "building", "anteil": 13, "text": "Mittelgroße Biopharma-Unternehmen mit einzelnen ausgelagerten Studien." },
+      { "name": "Übrige Kunden", "icon": "dots", "anteil": 5, "text": "Der Rest, darunter große Pharmakonzerne. Rechnerisch aus den beiden anderen Angaben." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent vom Umsatz kommen von kleinen Biopharma-Firmen?",
+    "antwort": 82,
+    "einheit": "%",
+    "text": "82 % laut Jahresbericht 2025. Weitere 13 % kamen von mittelgroßen Biopharma-Firmen."
+  },
+  "staerken": [
+    { "icon": "up", "titel": "Kräftiges Wachstum", "kurz": "Umsatz 2025 plus 20 %.", "text": "Der Umsatz stieg 2025 um 20,0 % auf 2.530 Mio. $. Laut Bericht trugen Stoffwechsel, Krebs und Nervensystem besonders bei." },
+    { "icon": "box", "titel": "Volles Auftragsbuch", "kurz": "Gut 3 Mrd. $ Auftragsbestand.", "text": "Ende 2025 lagen Aufträge über 3.027 Mio. $ vor. Rund 1,9 Mrd. $ davon sollen binnen zwölf Monaten Umsatz werden." },
+    { "icon": "users", "titel": "Viele Kunden, keiner dominiert", "kurz": "Kein Kunde über 10 % vom Umsatz.", "text": "2025 brachte kein einzelner Kunde 10 % oder mehr vom Umsatz. Die zehn größten Kunden kamen zusammen auf rund 35 %." }
+  ],
+  "risiken": [
+    { "icon": "dollar", "titel": "Kunden brauchen frisches Geld", "kurz": "Biotech lebt von Investoren.", "text": "82 % vom Umsatz kommen von kleinen Biopharma-Firmen. Bekommen sie weniger Geld von Investoren, starten sie weniger Studien." },
+    { "icon": "down", "titel": "Stornierte Aufträge", "kurz": "Studien können abgebrochen werden.", "text": "Im vierten Quartal 2025 lagen die Stornierungen laut Unternehmen so hoch wie seit über einem Jahr nicht. Abgebrochene Studien bringen keinen Umsatz mehr." },
+    { "icon": "key", "titel": "Gründer mit großem Anteil", "kurz": "Der Chef kontrolliert rund 19 %.", "text": "Gründer und Chef August Troendle kontrolliert laut Jahresbericht rund 19,0 % der Aktien und hat damit großen Einfluss auf Abstimmungen." }
+  ],
+  "quiz": {
+    "frage": "Was macht Medpace für seine Kunden?",
+    "optionen": ["Medikamente herstellen", "Klinische Studien führen", "Apotheken beliefern"],
+    "richtig": 1,
+    "text": "Medpace führt klinische Studien im Auftrag durch. Die Medikamente gehören den Kunden."
+  },
+  "belege": [
+    { "titel": "Medpace Holdings: Jahresbericht Form 10-K für 2025 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1668397/000166839726000006/medp-20251231.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Medpace Holdings, Inc. Reports Fourth Quarter and Full Year 2025 Results (Business Wire)", "url": "https://www.businesswire.com/news/home/20260209247649/en/Medpace-Holdings-Inc.-Reports-Fourth-Quarter-and-Full-Year-2025-Results", "abgerufen": "2026-12-06" }
+  ]
+}

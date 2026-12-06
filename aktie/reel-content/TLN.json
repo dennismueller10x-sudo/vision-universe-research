@@ -1,0 +1,40 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "TLN",
+  "stand": "2026-12-06",
+  "hook": "Dieses *Atomkraftwerk* liefert Strom direkt an Amazon.",
+  "satz": "Ein US-Stromerzeuger mit Kernkraft-, Gas- und Kohlekraftwerken, der Strom am Großmarkt und per Langfristvertrag an Rechenzentren von Amazon liefert.",
+  "karte": "Stromerzeuger für Rechenzentren",
+  "bausteine": [
+    { "icon": "bolt", "name": "Kernkraft" },
+    { "icon": "factory", "name": "Gaskraftwerke" },
+    { "icon": "cloud", "name": "Rechenzentren" }
+  ],
+  "schaetzfrage": {
+    "frage": "Wie viel vom erzeugten Strom von Talen war 2025 CO2-frei?",
+    "antwort": 42,
+    "einheit": "%",
+    "text": "42 % der 39,9 Terawattstunden waren 2025 CO2-frei, nach 50 % im Vorjahr. Der Rest stammt vor allem aus Gas und Kohle."
+  },
+  "staerken": [
+    { "icon": "cloud", "titel": "Langfristvertrag mit Amazon", "kurz": "Bis zu 1.920 Megawatt zugesagt.", "text": "Talen hat den Liefervertrag mit Amazon auf 1.920 Megawatt ausgeweitet. Der Strom für die Rechenzentren kommt aus dem Kernkraftwerk Susquehanna." },
+    { "icon": "bolt", "titel": "Großer Kraftwerkspark", "kurz": "Rund 13,1 Gigawatt Leistung.", "text": "Zum Park gehören rund 13,1 Gigawatt, davon 2,2 Gigawatt Kernkraft. Zwei im November 2025 zugekaufte Gaskraftwerke brachten etwa 2,8 Gigawatt dazu." },
+    { "icon": "up", "titel": "Mehr Geld fürs Bereithalten", "kurz": "Kapazitätserlöse: 485 nach 192 Mio. $.", "text": "Der Netzbetreiber zahlt dafür, dass Kraftwerke verfügbar sind. Diese Erlöse stiegen 2025 auf 485 Mio. $ nach 192 Mio. $ im Vorjahr." }
+  ],
+  "risiken": [
+    { "icon": "chart", "titel": "Schwankende Strompreise", "kurz": "Der Großmarkt bestimmt den Erlös.", "text": "Ein großer Teil des Stroms geht zu Marktpreisen weg. Fallen Strompreise oder steigt der Gaspreis, sinkt die Spanne. 2025 stand unter dem Strich ein Verlust von 219 Mio. $." },
+    { "icon": "gear", "titel": "Ausfälle im Kernkraftwerk", "kurz": "Ein Standort trägt viel.", "text": "Susquehanna ist die wichtigste Anlage. Ein verlängerter Stillstand zum Brennstoffwechsel kostete 2025 zusätzliches Geld für Investitionen." },
+    { "icon": "scale", "titel": "Regulierung", "kurz": "Behörden reden beim Netz mit.", "text": "Wie Rechenzentren direkt an Kraftwerke angeschlossen werden dürfen und wie der Kapazitätsmarkt funktioniert, entscheiden Aufsicht und Netzbetreiber. Regeln können sich ändern." }
+  ],
+  "quiz": {
+    "frage": "Welcher Konzern bezieht Strom direkt von Talen?",
+    "optionen": ["Amazon", "Tesla", "Walmart"],
+    "richtig": 0,
+    "text": "Amazon hat mit Talen einen Liefervertrag über bis zu 1.920 Megawatt für seine Rechenzentren."
+  },
+  "belege": [
+    { "titel": "Talen Energy Reports Fourth Quarter and Full Year 2025 Results (Pressemitteilung, Seeking Alpha)", "url": "https://seekingalpha.com/pr/20416592", "abgerufen": "2026-12-06" },
+    { "titel": "Talen Energy Reports Fourth Quarter and Full Year 2025 Results (Investor Relations)", "url": "https://ir.talenenergy.com/node/9101/pdf", "abgerufen": "2026-12-06" },
+    { "titel": "Talen Energy Reports Fourth Quarter and Full Year 2025 Results (Finviz, Pressemitteilung)", "url": "https://finviz.com/news/324221/talen-energy-reports-fourth-quarter-and-full-year-2025-results", "abgerufen": "2026-12-06" }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "STLD",
+  "stand": "2026-12-06",
+  "hook": "Ein Stahlhersteller, der jetzt auch *Aluminium* walzt.",
+  "satz": "Ein US-Stahlkonzern, der Schrott sammelt, daraus Stahl macht, Bauteile fertigt und neu auch Aluminiumbleche herstellt.",
+  "karte": "Stahl, Schrott und Aluminium",
+  "bausteine": [
+    { "icon": "factory", "name": "Stahl" },
+    { "icon": "loop", "name": "Schrott" },
+    { "icon": "building", "name": "Bauteile" }
+  ],
+  "segmente": {
+    "gj": 2025,
+    "einheit": "Mio. $",
+    "items": [
+      { "name": "Stahl", "icon": "factory", "umsatz": 13022.0, "gewinn": 1432.4, "text": "Bleche, Träger und Schienen aus eigenen Stahlwerken. 13.022 Mio. $ Umsatz, 1.432 Mio. $ operativer Gewinn." },
+      { "name": "Metallrecycling", "icon": "loop", "umsatz": 2041.6, "gewinn": 97.2, "text": "Sammeln und Aufbereiten von Schrott, auch für die eigenen Öfen. 2.042 Mio. $ Umsatz, 97 Mio. $ operativer Gewinn." },
+      { "name": "Stahlbauteile", "icon": "building", "umsatz": 1417.9, "gewinn": 407.4, "text": "Dachträger und Decken für Hallen und Gewerbebauten. 1.418 Mio. $ Umsatz, 407 Mio. $ operativer Gewinn." },
+      { "name": "Aluminium", "icon": "box", "umsatz": 361.1, "gewinn": -173.0, "text": "Neues Walzwerk für Aluminiumbleche, noch im Anlauf. 361 Mio. $ Umsatz, 173 Mio. $ operativer Verlust." },
+      { "name": "Sonstiges", "icon": "dots", "umsatz": 1334.0, "gewinn": -137.1, "text": "Übrige Geschäfte außerhalb der Sparten. 1.334 Mio. $ Umsatz, 137 Mio. $ operativer Verlust." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel vom Umsatz bringt die Stahlsparte?",
+    "antwort": 72,
+    "einheit": "%",
+    "text": "13.022 von 18.177 Mio. $ Umsatz kamen 2025 aus der Stahlsparte, also rund 72 %."
+  },
+  "staerken": [
+    { "icon": "loop", "titel": "Eigener Schrott für die Öfen", "kurz": "Rohstoff aus dem eigenen Haus.", "text": "Die Recycling-Sparte sammelt Schrott und beliefert damit auch die eigenen Stahlwerke. Das sichert einen Teil der Rohstoffversorgung." },
+    { "icon": "building", "titel": "Ertragsstarke Bauteile", "kurz": "407 Mio. $ aus 1.418 Mio. $ Umsatz.", "text": "Die Sparte Stahlbauteile verdiente 2025 rund 29 Cent je Dollar Umsatz und verarbeitet Stahl aus den eigenen Werken weiter." },
+    { "icon": "box", "titel": "Neues Standbein Aluminium", "kurz": "Bleche für Dosen und Industrie.", "text": "Steel Dynamics hat 2025 begonnen, Aluminiumbleche für Getränkedosen und Industriekunden zu fertigen. Das Werk wird noch hochgefahren." }
+  ],
+  "risiken": [
+    { "icon": "chart", "titel": "Stahlpreis schwankt stark", "kurz": "Gewinn fiel 2025 um rund 24 %.", "text": "Der operative Gewinn sank 2025 auf rund 1,5 Mrd. $, obwohl der Umsatz leicht stieg. Niedrigere Preisspannen schlagen direkt durch." },
+    { "icon": "down", "titel": "Anlaufverluste bei Aluminium", "kurz": "173 Mio. $ Verlust im Jahr 2025.", "text": "Das neue Aluminiumgeschäft schrieb 2025 einen operativen Verlust von 173 Mio. $. Ob und wann es die Kosten deckt, hängt vom Hochlauf ab." },
+    { "icon": "home", "titel": "Abhängig von Bau und Industrie", "kurz": "Nachfrage folgt der Konjunktur.", "text": "Stahl und Bauteile gehen vor allem in Gebäude, Autos und Maschinen. Wird weniger gebaut und produziert, sinken Mengen und Preise." }
+  ],
+  "quiz": {
+    "frage": "Welche Sparte schrieb 2025 einen Verlust?",
+    "optionen": ["Stahl", "Aluminium", "Stahlbauteile"],
+    "richtig": 1,
+    "text": "Das neue Aluminiumgeschäft machte im Anlauf 173 Mio. $ operativen Verlust."
+  },
+  "belege": [
+    { "titel": "Steel Dynamics Reports Fourth Quarter and Annual 2025 Results (Pressemitteilung)", "url": "https://finviz.com/news/286639/steel-dynamics-reports-fourth-quarter-and-annual-2025-results", "abgerufen": "2026-12-06" },
+    { "titel": "Steel Dynamics: Ergebnisse 2025 (Mitteilung, Form 8-K)", "url": "https://fortune.com/company-assets/1903/quartr/earnings-release-8-k-1a543-2026-01-26-12-14-05.pdf", "abgerufen": "2026-12-06" }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "NSC",
+  "stand": "2026-12-06",
+  "hook": "Eine Eisenbahn, die keinen einzigen *Fahrgast* braucht.",
+  "satz": "Eine Güterbahn im Osten der USA, die Container, Chemikalien, Autos und Kohle über rund 19.100 Streckenmeilen fährt.",
+  "karte": "Güterbahn im Osten der USA",
+  "bausteine": [
+    { "icon": "factory", "name": "Industriegüter" },
+    { "icon": "box", "name": "Container" },
+    { "icon": "bolt", "name": "Kohle" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Container (Intermodal)", "icon": "box", "anteil": 25, "text": "Container und Lkw-Auflieger auf der Schiene, oft im Wechsel mit Schiff und Lkw. 4,1 Millionen Einheiten im Jahr." },
+      { "name": "Agrar, Holz, Konsum", "icon": "leaf", "anteil": 21, "text": "Getreide, Futtermittel, Holz, Papier und Konsumgüter." },
+      { "name": "Chemie", "icon": "flask", "anteil": 18, "text": "Chemikalien, Kunststoffe und Erdölprodukte, darunter auch Gefahrgut." },
+      { "name": "Metalle und Bau", "icon": "building", "anteil": 14, "text": "Stahl, Schrott, Zement, Sand und Kies für Industrie und Bau." },
+      { "name": "Kohle", "icon": "bolt", "anteil": 12, "text": "Kohle für Kraftwerke, Stahlwerke und den Export. 78 Millionen Tonnen im Jahr." },
+      { "name": "Autos", "icon": "car", "anteil": 10, "text": "Neuwagen und Autoteile zwischen Werken, Häfen und Händlern." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Von 100 $ Umsatz: Wie viele Dollar gingen 2025 für den Bahnbetrieb drauf?",
+    "antwort": 64,
+    "einheit": "$",
+    "text": "Die Betriebsquote lag 2025 bei 64,2 %. Von 12,2 Mrd. $ Umsatz blieben 4,4 Mrd. $ Betriebsgewinn."
+  },
+  "staerken": [
+    { "icon": "pin", "titel": "Schienennetz als Schutz", "kurz": "Rund 19.100 Meilen in 22 Staaten.", "text": "Ein Schienennetz dieser Größe lässt sich praktisch nicht neu bauen. Im Osten der USA gibt es mit CSX nur einen weiteren großen Güterbahn-Betreiber." },
+    { "icon": "pct", "titel": "Hohe Betriebsmarge", "kurz": "Rund 36 $ Gewinn je 100 $ Umsatz.", "text": "Die Betriebsquote verbesserte sich 2025 von 66,4 % auf 64,2 %. Der Betriebsgewinn stieg um 7 % auf 4,4 Mrd. $, obwohl der Umsatz kaum wuchs." },
+    { "icon": "scale", "titel": "Breiter Gütermix", "kurz": "Kein Bereich über ein Viertel.", "text": "Container, Agrargüter, Chemie, Metalle, Kohle und Autos verteilen den Umsatz auf viele Branchen. Schwäche in einem Bereich trifft nicht das ganze Geschäft." }
+  ],
+  "risiken": [
+    { "icon": "scale", "titel": "Fusion mit Union Pacific offen", "kurz": "Die Bahnaufsicht muss zustimmen.", "text": "Im Juli 2025 wurde die Übernahme durch Union Pacific vereinbart: je Aktie eine Union-Pacific-Aktie plus 88,82 $ in bar. Ohne Zustimmung der Behörde STB kommt sie nicht zustande." },
+    { "icon": "shield", "titel": "Unfälle mit Gefahrgut", "kurz": "Entgleisung in Ohio 2023.", "text": "Die Bahn muss Gefahrgut befördern. Die Entgleisung in East Palestine im Februar 2023 hat laut Jahresbericht erhebliche Kosten verursacht, weitere sind möglich." },
+    { "icon": "down", "titel": "Kohle und Container unter Druck", "kurz": "Sinkende Mengen, mehr Konkurrenz.", "text": "Im vierten Quartal 2025 sank die Transportmenge um 4 %. Kohle hängt an Exportpreisen, das Containergeschäft steht im Wettbewerb mit Lkw und anderen Bahnen." }
+  ],
+  "quiz": {
+    "frage": "Welche Güterart bringt Norfolk Southern den größten Umsatzanteil?",
+    "optionen": ["Kohle", "Container (Intermodal)", "Autos"],
+    "richtig": 1,
+    "text": "Container brachten 2025 rund 25 % des Umsatzes, Kohle 12 % und Autos 10 %."
+  },
+  "belege": [
+    { "titel": "Norfolk Southern: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung)", "url": "https://www.norfolksouthern.com/en/newsroom/news-releases/norfolk-southern-reports-fourth-quarter-and-full-year-2025-results", "abgerufen": "2026-12-06" },
+    { "titel": "Norfolk Southern: Jahresbericht 2025 (Form 10-K, Umsatz nach Güterarten, Netz, Fusion)", "url": "https://www.sec.gov/Archives/edgar/data/702165/000162828026006268/nsc-20251231.htm", "abgerufen": "2026-12-06" }
+  ]
+}

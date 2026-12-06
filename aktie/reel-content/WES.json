@@ -1,0 +1,48 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "WES",
+  "stand": "2026-12-06",
+  "hook": "Verdient am Öl- und Gasboom, ohne selbst zu *bohren*.",
+  "satz": "Western Midstream sammelt Erdgas, Öl und Förderwasser an den Bohrlöchern ein, bereitet sie auf und leitet sie gegen Gebühr weiter.",
+  "karte": "Pipelines gegen Gebühr",
+  "bausteine": [
+    { "icon": "bolt", "name": "Erdgas" },
+    { "icon": "drop", "name": "Öl" },
+    { "icon": "loop", "name": "Förderwasser" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Gebühren für Dienste", "icon": "dollar", "anteil": 90, "text": "Feste Gebühren je Menge für Sammeln, Aufbereiten und Transport. 3,45 von 3,84 Mrd. $ Umsatz." },
+      { "name": "Dienste gegen Ware", "icon": "box", "anteil": 5, "text": "Bei manchen Verträgen behält Western Midstream als Bezahlung einen Teil der Ware. 194 Mio. $." },
+      { "name": "Produktverkauf", "icon": "truck", "anteil": 5, "text": "Verkauf von Erdgas, Kondensat und Flüssiggasen auf eigene Rechnung. 195 Mio. $." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel vom Erdgas an den Bohrlöchern lief 2025 über Verträge mit fester Gebühr?",
+    "antwort": 97,
+    "einheit": "%",
+    "text": "Laut Jahresbericht 97 % beim Erdgas, bei Öl und Förderwasser sogar 100 % (ohne Beteiligungen)."
+  },
+  "staerken": [
+    { "icon": "lock", "titel": "Gebühren statt Rohstoffpreis", "kurz": "Bezahlt wird je durchgeleiteter Menge.", "text": "Rund 90 % des Umsatzes 2025 waren feste Gebühren. Der Öl- oder Gaspreis schlägt deshalb nur wenig direkt auf die Einnahmen durch." },
+    { "icon": "pin", "titel": "Netz im Delaware-Becken", "kurz": "Leitungen dort, wo viel gefördert wird.", "text": "Der größte Teil des Durchsatzes kommt aus dem Delaware-Becken in Westtexas und New Mexico, dazu das DJ-Becken in Colorado und das Powder-River-Becken." },
+    { "icon": "drop", "titel": "Wassergeschäft ausgebaut", "kurz": "Übernahme von Aris im Oktober 2025.", "text": "Mit Aris Water Solutions (Transaktionswert 2,0 Mrd. $) stieg der Durchsatz an Förderwasser im vierten Quartal 2025 um 121 % gegenüber dem Vorquartal." }
+  ],
+  "risiken": [
+    { "icon": "users", "titel": "Abhängig von Occidental", "kurz": "Großkunde und Eigentümer des Lenkers.", "text": "Occidental gehört die Gesellschaft, die die Partnerschaft führt. 2025 kamen etwa 43 % des Durchsatzes im Westtexas-Komplex und 56 % im DJ-Becken von Occidental." },
+    { "icon": "down", "titel": "Mengen hängen an den Förderern", "kurz": "Weniger Bohrungen, weniger Durchsatz.", "text": "Western Midstream bohrt nicht selbst. Fördern die Kunden weniger, sinkt die Menge: Im vierten Quartal 2025 ging der Erdgas-Durchsatz um 4 % zum Vorquartal zurück." },
+    { "icon": "gear", "titel": "Hohe Investitionen", "kurz": "Leitungen und Anlagen kosten viel Geld.", "text": "Für 2026 plant das Unternehmen Investitionen von 850 Mio. bis 1,0 Mrd. $. Das Geld ist gebunden, bevor die Anlagen Gebühren einbringen." }
+  ],
+  "quiz": {
+    "frage": "Womit verdient Western Midstream das meiste Geld?",
+    "optionen": ["Benzin an Tankstellen", "Gebühren für Durchleitung", "Eigene Ölförderung"],
+    "richtig": 1,
+    "text": "Rund 90 % des Umsatzes 2025 waren Gebühren für Sammeln, Aufbereiten und Transport."
+  },
+  "belege": [
+    { "titel": "Western Midstream: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Form 8-K, Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/1423902/000142390226000029/wes2025q4xex991xearningsre.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Western Midstream Partners: Jahresbericht 2025 (Form 10-K)", "url": "https://www.sec.gov/Archives/edgar/data/1423902/000142390226000030/wes-20251231.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Western Midstream Announces Record Fourth-Quarter and Full-Year 2025 Results (PR Newswire)", "url": "https://www.prnewswire.com/news-releases/western-midstream-announces-record-fourth-quarter-and-full-year-2025-results-302691686.html", "abgerufen": "2026-12-06" }
+  ]
+}

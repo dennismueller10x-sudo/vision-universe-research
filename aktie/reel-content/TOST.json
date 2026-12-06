@@ -1,0 +1,47 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "TOST",
+  "stand": "2026-12-06",
+  "hook": "Die Restaurant-Kasse, die an jeder *Kartenzahlung* mitverdient.",
+  "satz": "Toast stattet Restaurants mit Kasse, Software und Kartenzahlung aus und erhält einen kleinen Anteil von jeder bezahlten Rechnung.",
+  "karte": "Kassensystem für Restaurants",
+  "bausteine": [
+    { "icon": "card", "name": "Zahlungen" },
+    { "icon": "code", "name": "Software" },
+    { "icon": "food", "name": "Restaurants" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Zahlungsabwicklung", "icon": "card", "anteil": 82, "text": "Gebühren auf Kartenzahlungen der Gäste, dazu Kredite an Restaurants. 5,04 Mrd. $." },
+      { "name": "Software-Abos", "icon": "code", "anteil": 15, "text": "Monatliche Gebühren für Kasse, Bestellungen, Lohnabrechnung und mehr. 936 Mio. $." },
+      { "name": "Geräte und Einrichtung", "icon": "box", "anteil": 3, "text": "Kassen, Kartenleser und die Einrichtung vor Ort. 180 Mio. $." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent des Umsatzes von Toast stammt aus der Zahlungsabwicklung?",
+    "antwort": 82,
+    "einheit": "%",
+    "text": "5,04 von 6,15 Mrd. $ Umsatz kamen 2025 aus Zahlungen und Finanzdiensten. Davon geht ein großer Teil an Kartenfirmen weiter."
+  },
+  "staerken": [
+    { "icon": "up", "titel": "Viele neue Standorte", "kurz": "Rund 164.000 Restaurants Ende 2025.", "text": "2025 kamen netto rund 30.000 Standorte dazu, so viele wie nie zuvor. Über Toast liefen im Jahr Zahlungen von 195,1 Mrd. $." },
+    { "icon": "loop", "titel": "Wiederkehrende Erlöse", "kurz": "Über 2 Mrd. $ im Jahr.", "text": "Abos und Zahlungsgebühren fallen laufend an. Die jährlich wiederkehrenden Erlöse lagen Ende 2025 bei über 2,0 Mrd. $, 26 % mehr als im Vorjahr." },
+    { "icon": "lock", "titel": "Alles aus einer Hand", "kurz": "Kasse, Küche, Lieferung, Löhne.", "text": "Wer Bestellungen, Küchenbildschirme, Lohnabrechnung und Zahlungen über ein System führt, wechselt den Anbieter nicht leicht." }
+  ],
+  "risiken": [
+    { "icon": "food", "titel": "Abhängig von Restaurants", "kurz": "Eine Branche trägt das ganze Geschäft.", "text": "Gehen Gäste seltener essen oder schließen Lokale, sinken die abgewickelten Zahlungen und damit der größte Teil des Umsatzes." },
+    { "icon": "users", "titel": "Viele Wettbewerber", "kurz": "Kassensysteme gibt es reichlich.", "text": "Andere Anbieter von Kassen und Zahlungsdiensten werben um dieselben Restaurants. Das begrenzt, wie viel Toast je Zahlung verlangen kann." },
+    { "icon": "chip", "titel": "Teurere Geräte", "kurz": "Speicherchips kosten mehr.", "text": "Für 2026 rechnete Toast mit einer Belastung aus höheren Preisen für Speicherchips in seinen Geräten. Geräte bringen nur 3 % vom Umsatz." }
+  ],
+  "quiz": {
+    "frage": "Womit erzielt Toast den meisten Umsatz?",
+    "optionen": ["Verkauf von Kassen", "Software-Abos", "Zahlungsabwicklung"],
+    "richtig": 2,
+    "text": "Rund 82 % des Umsatzes kamen 2025 aus Zahlungen und Finanzdiensten, 15 % aus Abos, 3 % aus Geräten."
+  },
+  "belege": [
+    { "titel": "Toast: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Business Wire)", "url": "https://www.businesswire.com/news/home/20260212058106/en/Toast-Announces-Fourth-Quarter-and-Full-Year-2025-Financial-Results", "abgerufen": "2026-12-06" },
+    { "titel": "Toast, Inc.: Jahresbericht 2025 (Form 10-K, SEC), Umsatz nach Erlösarten", "url": "https://www.sec.gov/Archives/edgar/data/1650164/000165016426000057/tost-20251231.htm", "abgerufen": "2026-12-06" }
+  ]
+}

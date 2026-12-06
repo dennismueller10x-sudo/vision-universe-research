@@ -1,0 +1,48 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "INTU",
+  "stand": "2026-12-06",
+  "hook": "Ein Konzern lebt davon, dass *Steuern* kompliziert sind.",
+  "satz": "Intuit bietet Software für Steuererklärung, Buchhaltung und Finanzen, mit der Privatleute und kleine Firmen ihr Geld verwalten.",
+  "karte": "Steuer- und Buchhaltungssoftware",
+  "bausteine": [
+    { "icon": "bank", "name": "Buchhaltung" },
+    { "icon": "pct", "name": "Steuern" },
+    { "icon": "card", "name": "Kreditportal" }
+  ],
+  "geldquellen": {
+    "gj": 2026,
+    "items": [
+      { "name": "Firmenkunden", "icon": "bank", "anteil": 60, "text": "QuickBooks und Mailchimp: Buchhaltung, Lohn, Zahlungen und Marketing für kleine Firmen. 12,9 Mrd. $." },
+      { "name": "TurboTax", "icon": "pct", "anteil": 25, "text": "Software und Experten-Hilfe für die Steuererklärung von Privatleuten. 5,3 Mrd. $." },
+      { "name": "Credit Karma", "icon": "card", "anteil": 12, "text": "Vergleichsportal für Kredite und Karten. Banken zahlen für vermittelte Kunden. 2,6 Mrd. $." },
+      { "name": "ProTax", "icon": "users", "anteil": 3, "text": "Steuersoftware für Steuerberater und Buchhalter. 647 Mio. $." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel vom TurboTax-Umsatz kommt aus Angeboten mit Experten-Hilfe?",
+    "antwort": 53,
+    "einheit": "%",
+    "text": "TurboTax Live, also die Erklärung mit Hilfe von Steuerexperten, brachte 53 % des TurboTax-Umsatzes."
+  },
+  "staerken": [
+    { "icon": "lock", "titel": "Buchhaltung wechselt man selten", "kurz": "Alle Geschäftsdaten liegen im System.", "text": "Rechnungen, Löhne und Bankdaten einer Firma stecken in QuickBooks. Ein Umzug zu einem anderen Programm kostet Zeit und birgt Fehler." },
+    { "icon": "loop", "titel": "Steuern kommen jedes Jahr", "kurz": "Die Nachfrage kehrt verlässlich wieder.", "text": "Die Steuererklärung ist Pflicht, unabhängig von der Wirtschaftslage. Viele Nutzer kehren zu dem Programm zurück, das ihre Daten vom Vorjahr kennt." },
+    { "icon": "up", "titel": "Wachstum im Online-Geschäft", "kurz": "Umsatz im Geschäftsjahr: plus 14 %.", "text": "Der Konzernumsatz stieg im Geschäftsjahr 2026 um 14 % auf 21,4 Mrd. $. Die Online-Angebote für Firmenkunden wuchsen um 19 % auf 9,9 Mrd. $." }
+  ],
+  "risiken": [
+    { "icon": "scale", "titel": "Steuerrecht und Politik", "kurz": "Der Staat bestimmt die Spielregeln.", "text": "Vereinfacht der Staat die Steuererklärung oder bietet er sie selbst kostenlos an, brauchen weniger Menschen eine bezahlte Software." },
+    { "icon": "cal", "titel": "Geschäft hängt an der Saison", "kurz": "Der Großteil fällt ins Frühjahr.", "text": "TurboTax verdient sein Geld vor allem in den Monaten vor der Abgabefrist. Läuft diese eine Saison schwach, lässt sich das im Jahr kaum aufholen." },
+    { "icon": "shield", "titel": "Sensible Finanzdaten", "kurz": "Ein Datenleck wäre teuer.", "text": "Intuit speichert Steuer-, Bank- und Lohndaten von Millionen Kunden. Angriffe oder Pannen können Vertrauen und Geld kosten." }
+  ],
+  "quiz": {
+    "frage": "Welcher Bereich bringt Intuit den meisten Umsatz?",
+    "optionen": ["TurboTax", "Credit Karma", "Firmenkunden (QuickBooks)"],
+    "richtig": 2,
+    "text": "Das Geschäft mit kleinen Firmen brachte 12,9 von 21,4 Mrd. $ Umsatz, TurboTax 5,3 Mrd. $."
+  },
+  "belege": [
+    { "titel": "Intuit: Ergebnisse viertes Quartal und Geschäftsjahr 2026 (Pressemitteilung, Form 8-K, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/0000896878/000089687826000029/fy26q4earningspressrelease.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Intuit Reports Fourth Quarter and Full Year Fiscal 2026 Results (Investing News)", "url": "https://investingnews.com/intuit-reports-fourth-quarter-and-full-year-fiscal-2026-results-sets-fiscal-2027-guidance/", "abgerufen": "2026-12-06" }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "JBHT",
+  "stand": "2026-12-06",
+  "hook": "Die Lkw-Firma, deren halber Umsatz auf der *Schiene* rollt.",
+  "satz": "J.B. Hunt bringt Fracht durch Nordamerika: mit Containern auf der Bahn, mit eigenen Lkw-Flotten für Kunden und als Vermittler von Laderaum.",
+  "karte": "Fracht auf Schiene und Straße",
+  "bausteine": [
+    { "icon": "box", "name": "Container" },
+    { "icon": "truck", "name": "Lkw-Flotten" },
+    { "icon": "search", "name": "Vermittlung" }
+  ],
+  "segmente": {
+    "gj": 2025,
+    "einheit": "Mio. $",
+    "items": [
+      { "name": "Intermodal", "icon": "box", "umsatz": 5975.4, "gewinn": 450.6, "text": "Container fahren die lange Strecke per Bahn, die letzten Kilometer per Lkw. 5,98 Mrd. $ Umsatz, 451 Mio. $ operativer Gewinn." },
+      { "name": "Dedicated", "icon": "truck", "umsatz": 3376.1, "gewinn": 376.6, "text": "Lkw und Fahrer, die fest für einzelne Kunden fahren. 3,38 Mrd. $ Umsatz, 377 Mio. $ operativer Gewinn." },
+      { "name": "Vermittlung (ICS)", "icon": "search", "umsatz": 1109.2, "gewinn": -10.3, "text": "Integrated Capacity Solutions vermittelt Fracht an fremde Spediteure. 1,11 Mrd. $ Umsatz, 10 Mio. $ operativer Verlust." },
+      { "name": "Final Mile", "icon": "home", "umsatz": 823.6, "gewinn": 27.1, "text": "Lieferung großer Waren wie Möbel und Geräte bis ins Haus. 824 Mio. $ Umsatz, 27 Mio. $ operativer Gewinn." },
+      { "name": "Truckload", "icon": "car", "umsatz": 733.6, "gewinn": 21.3, "text": "Klassische Komplettladungen im Lkw-Auflieger. 734 Mio. $ Umsatz, 21 Mio. $ operativer Gewinn." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel vom Umsatz macht J.B. Hunt mit Containern auf der Schiene (Intermodal)?",
+    "antwort": 50,
+    "einheit": "%",
+    "text": "5,98 von 12,0 Mrd. $ Umsatz kamen 2025 aus der Sparte Intermodal, also rund 50 %."
+  },
+  "staerken": [
+    { "icon": "box", "titel": "Stark im Bahn-Container", "kurz": "Größte Sparte mit 5,98 Mrd. $.", "text": "Intermodal ist die größte Sparte und brachte 2025 mit 451 Mio. $ auch den höchsten operativen Gewinn. Auf langen Strecken spart die Bahn Fahrer und Diesel." },
+    { "icon": "lock", "titel": "Feste Kundenflotten", "kurz": "Planbares Geschäft bei Dedicated.", "text": "Bei Dedicated fahren Lkw und Fahrer fest für einzelne Kunden. Die Sparte kam 2025 auf 377 Mio. $ operativen Gewinn bei 3,38 Mrd. $ Umsatz." },
+    { "icon": "up", "titel": "Mehr Gewinn bei weniger Umsatz", "kurz": "Operatives Ergebnis plus 4 %.", "text": "2025 sank der Umsatz um 1 % auf 12,0 Mrd. $, der operative Gewinn stieg trotzdem um 4 % auf 865 Mio. $." }
+  ],
+  "risiken": [
+    { "icon": "down", "titel": "Schwacher Frachtmarkt", "kurz": "Umsatz 2025 leicht gesunken.", "text": "Wird weniger transportiert, sinken Mengen und Preise. Im vierten Quartal 2025 ging das Intermodal-Volumen um 2 % zurück." },
+    { "icon": "search", "titel": "Vermittlung schreibt Verluste", "kurz": "ICS operativ im Minus.", "text": "Die Sparte Integrated Capacity Solutions machte 2025 einen operativen Verlust von 10 Mio. $ bei 1,11 Mrd. $ Umsatz." },
+    { "icon": "users", "titel": "Abhängig von Bahnen", "kurz": "Die Schiene gehört anderen.", "text": "Für Intermodal braucht J.B. Hunt die Güterbahnen als Partner. Deren Preise, Pünktlichkeit und Störungen wirken direkt auf die größte Sparte." }
+  ],
+  "quiz": {
+    "frage": "Welche Sparte von J.B. Hunt machte 2025 Verlust?",
+    "optionen": ["Truckload", "Vermittlung (ICS)", "Final Mile"],
+    "richtig": 1,
+    "text": "Integrated Capacity Solutions schloss 2025 mit 10 Mio. $ operativem Verlust ab."
+  },
+  "belege": [
+    { "titel": "J.B. Hunt: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Investor Relations, 15.01.2026)", "url": "https://investor.jbhunt.com/news/2026/01-15-2026-210531501", "abgerufen": "2026-12-06" },
+    { "titel": "J.B. Hunt Q4 2025 Earnings Release (Newsroom)", "url": "https://www.jbhunt.com/our-company/newsroom/2026/01/jbhunt-q4-2025-earnings-release", "abgerufen": "2026-12-06" },
+    { "titel": "J.B. Hunt: Mitteilung zum Geschäftsjahr 2025 (Business Wire)", "url": "https://www.businesswire.com/news/home/20260115148495/en/J.B.-Hunt-Transport-Services-Inc.-Reports-U.S.-GAAP-Revenues-Net-Earnings-and-Earnings-Per-Share-for-Both-the-Fourth-Quarter-and-Year-Ended-December-31-2025", "abgerufen": "2026-12-06" }
+  ]
+}

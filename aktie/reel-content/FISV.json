@@ -1,0 +1,49 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "FISV",
+  "stand": "2026-12-06",
+  "hook": "Kaum jemand kennt die Firma, aber sie steckt hinter vielen *Kassen*.",
+  "satz": "Fiserv wickelt Kartenzahlungen für Händler ab und liefert Banken die Software für Konten, Karten und Überweisungen.",
+  "karte": "Technik hinter Kasse und Konto",
+  "bausteine": [
+    { "icon": "card", "name": "Zahlungen" },
+    { "icon": "store", "name": "Kassen" },
+    { "icon": "bank", "name": "Bank-Software" }
+  ],
+  "segmente": {
+    "gj": 2025,
+    "einheit": "Mrd. $",
+    "items": [
+      { "name": "Merchant Solutions", "icon": "store", "umsatz": 10.14, "gewinn": 3.502, "text": "Zahlungsabwicklung und Kassensysteme für Händler, etwa Clover. 10,14 Mrd. $ Umsatz, 3,50 Mrd. $ operativer Gewinn." },
+      { "name": "Financial Solutions", "icon": "bank", "umsatz": 9.664, "gewinn": 4.38, "text": "Kernsoftware, Karten und digitale Zahlungen für Banken. 9,66 Mrd. $ Umsatz, 4,38 Mrd. $ operativer Gewinn." },
+      { "name": "Zentrale & Sonstiges", "icon": "dots", "umsatz": 1.389, "gewinn": -2.064, "text": "Vor allem weitergereichte Portokosten als Umsatz, dazu die Kosten der Zentrale. Operativ minus 2,06 Mrd. $." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel von 100 $ Umsatz bleiben in der Banken-Sparte als operativer Gewinn?",
+    "antwort": 45,
+    "einheit": "$",
+    "text": "Financial Solutions kam 2025 auf eine operative Marge von 45,3 %: 4,38 Mrd. $ Gewinn bei 9,66 Mrd. $ Umsatz."
+  },
+  "staerken": [
+    { "icon": "lock", "titel": "Banken wechseln selten", "kurz": "Kernsoftware tauscht man ungern.", "text": "An der Kontosoftware hängt der ganze Bankbetrieb. Ein Umzug zu einem anderen Anbieter dauert lange und birgt Ausfallrisiken." },
+    { "icon": "loop", "titel": "Gebühr je Vorgang", "kurz": "Einnahmen fließen laufend.", "text": "Rund 16,9 von 21,2 Mrd. $ Umsatz kamen 2025 aus Abwicklung und Dienstleistungen, also aus laufenden Gebühren statt aus einmaligen Erlösen." },
+    { "icon": "pct", "titel": "Hohe Margen", "kurz": "Beide Sparten über 34 %.", "text": "Merchant Solutions kam 2025 auf 34,5 % operative Marge, Financial Solutions auf 45,3 %." }
+  ],
+  "risiken": [
+    { "icon": "down", "titel": "Margen gesunken", "kurz": "2025 schwächer als 2024.", "text": "Die operative Marge fiel 2025 in Merchant Solutions von 37,0 % auf 34,5 % und in Financial Solutions von 47,3 % auf 45,3 %." },
+    { "icon": "users", "titel": "Viel Wettbewerb an der Kasse", "kurz": "Neue Anbieter drängen hinein.", "text": "Im Geschäft mit Händlern treten viele Zahlungsfirmen und Kassenanbieter gegeneinander an. Das drückt auf Preise und verlangt laufend neue Technik." },
+    { "icon": "clock", "titel": "Wachstum fast zum Stillstand", "kurz": "Ende 2025 kein organisches Plus.", "text": "Im vierten Quartal 2025 wuchs der Umsatz organisch nicht mehr; Financial Solutions schrumpfte um 2 %. Für 2026 nennt Fiserv 1 bis 3 % als Ziel." }
+  ],
+  "quiz": {
+    "frage": "Welche Sparte bringt Fiserv den meisten operativen Gewinn?",
+    "optionen": ["Merchant Solutions", "Financial Solutions", "Zentrale & Sonstiges"],
+    "richtig": 1,
+    "text": "Financial Solutions: 4,38 Mrd. $ gegenüber 3,50 Mrd. $ bei Merchant Solutions."
+  },
+  "belege": [
+    { "titel": "Fiserv Reports Fourth Quarter and Full Year 2025 Results (Abdruck der Mitteilung)", "url": "https://finviz.com/news/305351/fiserv-reports-fourth-quarter-and-full-year-2025-results", "abgerufen": "2026-12-06" },
+    { "titel": "Fiserv Investor Relations: Mitteilung zum vierten Quartal und Gesamtjahr 2025", "url": "https://investors.fiserv.com/node/52116/html", "abgerufen": "2026-12-06" },
+    { "titel": "Fiserv Reports Fourth Quarter and Full Year 2025 Results (Barchart)", "url": "https://www.barchart.com/story/news/126602/fiserv-reports-fourth-quarter-and-full-year-2025-results", "abgerufen": "2026-12-06" }
+  ]
+}

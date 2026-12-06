@@ -1,0 +1,55 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "SNPS",
+  "stand": "2026-12-06",
+  "hook": "Chips werden am *Bildschirm* gebaut, lange vor der Fabrik.",
+  "satz": "Synopsys liefert Software und fertige Schaltungsbausteine, mit denen Halbleiterfirmen ihre Chips entwerfen und prüfen.",
+  "karte": "Software für den Chip-Entwurf",
+  "bausteine": [
+    { "icon": "code", "name": "Entwurf" },
+    { "icon": "chip", "name": "Chip-Bausteine" },
+    { "icon": "flask", "name": "Simulation" }
+  ],
+  "segmente": {
+    "gj": 2025,
+    "einheit": "Mrd. $",
+    "items": [
+      { "name": "Design Automation", "icon": "code", "umsatz": 5.3, "gewinn": 2.21, "text": "Software und Prüf-Hardware für den Chip-Entwurf, seit 2025 mit Ansys. 5,30 Mrd. $ Umsatz, 2,21 Mrd. $ bereinigtes Ergebnis." },
+      { "name": "Design IP", "icon": "chip", "umsatz": 1.75, "gewinn": 0.42, "text": "Lizenzen für fertige Schaltungsteile, die Kunden in ihre Chips einbauen. 1,75 Mrd. $ Umsatz, 0,42 Mrd. $ bereinigtes Ergebnis." }
+    ]
+  },
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Lizenzen auf Zeit", "icon": "loop", "anteil": 49, "text": "Kunden zahlen über die Laufzeit für die Nutzung der Software. 3,49 Mrd. $." },
+      { "name": "Einmal-Erlöse", "icon": "box", "anteil": 29, "text": "Produkte, deren Umsatz sofort gebucht wird, etwa Hardware und Bausteine. 2,01 Mrd. $." },
+      { "name": "Wartung und Service", "icon": "gear", "anteil": 22, "text": "Updates, Betreuung und Entwicklungsdienste. 1,55 Mrd. $." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel vom Umsatz bringt die größere Sparte Design Automation?",
+    "antwort": 75,
+    "einheit": "%",
+    "text": "5,30 von 7,05 Mrd. $ Umsatz kamen im Geschäftsjahr 2025 aus Design Automation, das sind rund 75 %."
+  },
+  "staerken": [
+    { "icon": "lock", "titel": "Fest im Entwicklungsablauf", "kurz": "Ein Wechsel mitten im Projekt ist teuer.", "text": "Chip-Entwickler arbeiten jahrelang mit denselben Werkzeugen. Abläufe, Bibliotheken und Wissen hängen daran, das bindet Kunden." },
+    { "icon": "cal", "titel": "Hoher Auftragsbestand", "kurz": "11,4 Mrd. $ zum Geschäftsjahresende.", "text": "Der Auftragsbestand lag Ende des Geschäftsjahres 2025 bei 11,4 Mrd. $ und damit über einem Jahresumsatz." },
+    { "icon": "flask", "titel": "Ansys erweitert das Angebot", "kurz": "Vom Chip zum ganzen Gerät.", "text": "Mit der 2025 abgeschlossenen Übernahme von Ansys kommt Simulationssoftware für ganze Systeme dazu. Ansys trug im Geschäftsjahr 757 Mio. $ Umsatz bei." }
+  ],
+  "risiken": [
+    { "icon": "globe", "titel": "Exportregeln für China", "kurz": "Sie haben das IP-Geschäft gebremst.", "text": "Das Unternehmen nennt US-Exportbeschränkungen gegenüber China als einen Grund für das schwächere Geschäft mit Chip-Bausteinen im Geschäftsjahr 2025." },
+    { "icon": "users", "titel": "Abhängig von Großkunden", "kurz": "Ein Auftragsfertiger fragte weniger nach.", "text": "Laut Jahresbericht belastete eine schwächere Nachfrage eines großen Auftragsfertigers die Sparte Design IP. Für 2026 erwartet Synopsys dort wenig Wachstum." },
+    { "icon": "gear", "titel": "Große Übernahme zu verdauen", "kurz": "Ansys muss eingegliedert werden.", "text": "Die Eingliederung von Ansys bindet Geld und Aufmerksamkeit. Der operative Gewinn nach US-Bilanzregeln lag im Geschäftsjahr 2025 bei 0,91 Mrd. $." }
+  ],
+  "quiz": {
+    "frage": "Welche Sparte bringt bei Synopsys den meisten Umsatz?",
+    "optionen": ["Design IP", "Design Automation", "Chip-Fertigung"],
+    "richtig": 1,
+    "text": "Design Automation brachte 5,30 von 7,05 Mrd. $ Umsatz. Synopsys fertigt selbst keine Chips."
+  },
+  "belege": [
+    { "titel": "Synopsys: Ergebnisse viertes Quartal und Geschäftsjahr 2025 (Pressemitteilung, Sparten)", "url": "https://news.synopsys.com/2025-12-10-Synopsys-Posts-Financial-Results-for-Fourth-Quarter-and-Fiscal-Year-2025", "abgerufen": "2026-12-06" },
+    { "titel": "Synopsys: Jahresbericht Geschäftsjahr 2025 (Form 10-K, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/883241/000088324125000028/snps-20251031.htm", "abgerufen": "2026-12-06" }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "ORLY",
+  "stand": "2026-12-06",
+  "hook": "Je *älter* die Autos, desto voller der Laden.",
+  "satz": "O'Reilly verkauft in über 6.500 Läden Autoteile, Werkzeug und Zubehör an Selbstschrauber und an Werkstätten.",
+  "karte": "Autoteile-Händler",
+  "bausteine": [
+    { "icon": "car", "name": "Autoteile" },
+    { "icon": "store", "name": "Läden" },
+    { "icon": "truck", "name": "Teilelager" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Selbstschrauber", "icon": "gear", "anteil": 49, "text": "Privatkunden, die ihr Auto selbst reparieren und pflegen. 8,77 Mrd. $." },
+      { "name": "Werkstätten", "icon": "car", "anteil": 49, "text": "Profis, die Teile bestellen und schnell geliefert bekommen. 8,65 Mrd. $." },
+      { "name": "Sonstiges", "icon": "dots", "anteil": 2, "text": "Übrige Verkäufe und Verrechnungen, darunter Verkäufe an freie Teilehändler." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel von 100 $ Umsatz bleiben nach dem Einkauf der Ware als Rohgewinn?",
+    "antwort": 51.6,
+    "einheit": "$",
+    "text": "Der Rohgewinn lag 2025 bei 51,6 % vom Umsatz: 9,17 von 17,78 Mrd. $."
+  },
+  "staerken": [
+    { "icon": "users", "titel": "Zwei Kundengruppen", "kurz": "Privatleute und Werkstätten.", "text": "Beide Gruppen bringen je rund die Hälfte vom Umsatz. Dieselben Läden und Lager bedienen beide, das lastet das Netz gut aus." },
+    { "icon": "truck", "titel": "Teile schnell verfügbar", "kurz": "Lager beliefern die Läden laufend.", "text": "Werkstätten brauchen das passende Teil sofort. Regionale Lager versorgen die Läden häufig nach, im Schnitt liegt Ware für 870.000 $ je Laden bereit." },
+    { "icon": "store", "titel": "Stetiges Wachstum", "kurz": "207 neue Läden netto in 2025.", "text": "Ende 2025 gab es 6.585 Läden in den USA, Mexiko und Kanada. Der Umsatz in bestehenden Läden stieg 2025 um 4,7 %." }
+  ],
+  "risiken": [
+    { "icon": "bolt", "titel": "Mehr Elektroautos", "kurz": "Weniger Verschleißteile.", "text": "Elektroautos haben keinen Auspuff, keine Zündkerzen und keinen Ölwechsel. Wächst ihr Anteil am Bestand, schrumpft langfristig der Bedarf an manchen Teilen." },
+    { "icon": "users", "titel": "Harter Wettbewerb", "kurz": "AutoZone, Advance, Amazon.", "text": "Andere Ketten und Onlinehändler bieten ähnliche Teile an. Bei gleichen Produkten zählen Preis, Verfügbarkeit und Lieferzeit." },
+    { "icon": "globe", "titel": "Zölle auf Importteile", "kurz": "Viele Teile kommen aus dem Ausland.", "text": "Ein großer Teil der Ware wird importiert. Zölle verteuern den Einkauf und müssen über höhere Preise an die Kunden weitergegeben werden." }
+  ],
+  "quiz": {
+    "frage": "Wer kauft bei O'Reilly mehr: Privatleute oder Werkstätten?",
+    "optionen": ["Fast gleich viel", "Fast nur Werkstätten", "Fast nur Privatleute"],
+    "richtig": 0,
+    "text": "2025 kamen 8,77 Mrd. $ von Selbstschraubern und 8,65 Mrd. $ von Werkstätten."
+  },
+  "belege": [
+    { "titel": "O'Reilly Automotive: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Form 8-K, Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/898173/000089817326000006/orly-20260204xex99d1.htm", "abgerufen": "2026-12-06" },
+    { "titel": "O'Reilly Automotive, Inc. Reports Fourth Quarter and Full-Year 2025 Results", "url": "https://corporate.oreillyauto.com/2026/02/05/oreilly-automotive-inc-reports-fourth-quarter-2025-results/", "abgerufen": "2026-12-06" }
+  ]
+}

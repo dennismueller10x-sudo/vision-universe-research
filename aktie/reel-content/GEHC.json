@@ -1,0 +1,48 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "GEHC",
+  "stand": "2026-12-06",
+  "hook": "Ein Drittel des Umsatzes kommt erst *nach* dem Verkauf.",
+  "satz": "GE HealthCare baut MRT-, CT- und Ultraschallgeräte für Kliniken, wartet sie und liefert die Kontrastmittel dazu.",
+  "karte": "Geräte für die Klinik-Diagnose",
+  "bausteine": [
+    { "icon": "eye", "name": "Bildgebung" },
+    { "icon": "gear", "name": "Wartung" },
+    { "icon": "drop", "name": "Kontrastmittel" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Bildgebung", "icon": "eye", "anteil": 45, "text": "Große Geräte wie MRT, CT und Röntgen samt Wartung. 9,2 Mrd. $ Umsatz im Jahr 2025." },
+      { "name": "Ultraschall und Eingriff", "icon": "heart", "anteil": 26, "text": "Ultraschall und Bildführung bei Eingriffen (Advanced Visualization). 5,4 Mrd. $ Umsatz." },
+      { "name": "Patientenüberwachung", "icon": "health", "anteil": 15, "text": "Monitore, Narkose- und Beatmungsgeräte am Krankenbett. 3,1 Mrd. $ Umsatz." },
+      { "name": "Kontrastmittel", "icon": "drop", "anteil": 14, "text": "Mittel, die Organe auf dem Bild sichtbar machen (Pharmaceutical Diagnostics). 2,9 Mrd. $." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel vom Umsatz kommt aus Service statt aus dem Verkauf von Produkten?",
+    "antwort": 34,
+    "einheit": "%",
+    "text": "7,0 von 20,6 Mrd. $ Umsatz kamen 2025 aus Dienstleistungen wie Wartung, also rund 34 %."
+  },
+  "staerken": [
+    { "icon": "gear", "titel": "Verkaufte Geräte bringen Service", "kurz": "Wartung läuft über viele Jahre.", "text": "Ein MRT oder CT steht viele Jahre in der Klinik. In dieser Zeit verdient der Hersteller an Wartung, Ersatzteilen und Software-Updates." },
+    { "icon": "drop", "titel": "Kontrastmittel als Dauergeschäft", "kurz": "Jede Untersuchung verbraucht Material.", "text": "Kontrastmittel werden bei jeder Untersuchung neu gebraucht. Die Sparte wuchs im vierten Quartal 2025 um 22 % und hatte dort die höchste Marge im Konzern." },
+    { "icon": "building", "titel": "Fest verankert in Kliniken", "kurz": "Personal ist auf die Geräte geschult.", "text": "Ärzte und Fachkräfte sind auf Bedienung und Software eines Herstellers eingearbeitet. Ein Wechsel kostet Zeit und Schulung." }
+  ],
+  "risiken": [
+    { "icon": "globe", "titel": "Zölle und Lieferketten", "kurz": "Fertigung und Kunden weltweit.", "text": "Geräte und Bauteile überqueren viele Grenzen. Zölle und Handelsstreit verteuern Einkauf und Verkauf und können die Marge drücken." },
+    { "icon": "bank", "titel": "Budgets der Kliniken", "kurz": "Großgeräte sind teure Anschaffungen.", "text": "Wenn Krankenhäuser sparen müssen oder staatliche Programme stocken, werden Käufe von Großgeräten verschoben. Das trifft den Auftragseingang direkt." },
+    { "icon": "users", "titel": "Starke Wettbewerber", "kurz": "Siemens Healthineers und Philips.", "text": "In der Bildgebung konkurriert GE HealthCare mit großen Anbietern wie Siemens Healthineers und Philips, dazu kommen günstigere Hersteller aus China." }
+  ],
+  "quiz": {
+    "frage": "Welcher Bereich bringt GE HealthCare den meisten Umsatz?",
+    "optionen": ["Kontrastmittel", "Bildgebung", "Patientenüberwachung"],
+    "richtig": 1,
+    "text": "Die Bildgebung mit MRT, CT und Röntgen brachte 2025 rund 45 % des Umsatzes."
+  },
+  "belege": [
+    { "titel": "GE HealthCare: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung, SEC 8-K)", "url": "https://www.sec.gov/Archives/edgar/data/1932393/000193239326000006/release4q25earnings.htm", "abgerufen": "2026-12-06" },
+    { "titel": "GE HealthCare reports fourth quarter and full year 2025 financial results (Investor Relations)", "url": "https://investor.gehealthcare.com/news-releases/news-release-details/ge-healthcare-reports-fourth-quarter-and-full-year-2025", "abgerufen": "2026-12-06" }
+  ]
+}

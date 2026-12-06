@@ -1,0 +1,49 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "DOC",
+  "stand": "2026-12-06",
+  "hook": "Ein Vermieter, dessen Mieter *Ärzte* und Forscher sind.",
+  "satz": "Healthpeak besitzt Ärztehäuser, Laborgebäude für Biotech-Firmen und Seniorenwohnanlagen in den USA und lebt von Mieten und Bewohnerentgelten.",
+  "karte": "Vermieter für Medizin und Labore",
+  "bausteine": [
+    { "icon": "health", "name": "Ärztehäuser" },
+    { "icon": "flask", "name": "Labore" },
+    { "icon": "heart", "name": "Seniorenwohnen" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Ärztehäuser", "icon": "health", "anteil": 45, "text": "Gebäude für Praxen und ambulante Behandlung, oft auf Klinikgeländen. 1.273,5 Mio. $ Umsatz." },
+      { "name": "Labore", "icon": "flask", "anteil": 30, "text": "Labor- und Bürogebäude für Biotech- und Pharmafirmen. 860,0 Mio. $ Umsatz." },
+      { "name": "Seniorenwohnen", "icon": "heart", "anteil": 21, "text": "Wohnanlagen für Senioren. Hier zahlen die Bewohner Entgelte: 604,0 Mio. $ Umsatz." },
+      { "name": "Sonstiges", "icon": "dots", "anteil": 3, "text": "Zinserträge und übrige Objekte außerhalb der drei Sparten." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent des Umsatzes kommen aus Seniorenwohnanlagen?",
+    "antwort": 21,
+    "einheit": "%",
+    "text": "604,0 von 2.822,5 Mio. $ Umsatz stammten 2025 aus Entgelten der Bewohner."
+  },
+  "staerken": [
+    { "icon": "health", "titel": "Drei Standbeine", "kurz": "Ärzte, Labore, Senioren.", "text": "Der Umsatz verteilt sich auf Ärztehäuser, Labore und Seniorenwohnen. Schwächelt eine Sparte, tragen die anderen weiter." },
+    { "icon": "up", "titel": "Gefragte Ärztehäuser", "kurz": "Rekord bei neuen Mietverträgen.", "text": "Bei Ärztehäusern wurden 2025 neue Mietverträge über 1 Million Quadratfuß geschlossen, laut Unternehmen ein Rekord. Verlängert wurden 3,9 Millionen Quadratfuß." },
+    { "icon": "heart", "titel": "Seniorenwohnen wächst", "kurz": "Plus 12,6 % im Bestand.", "text": "Das Ergebnis der vergleichbaren Seniorenwohnanlagen stieg 2025 um 12,6 %. Bei Ärztehäusern waren es 3,9 %, bei Laboren 1,5 %." }
+  ],
+  "risiken": [
+    { "icon": "flask", "titel": "Schwäche bei Laborflächen", "kurz": "Biotech-Firmen mieten vorsichtiger.", "text": "Das Ergebnis der vergleichbaren Labore wuchs 2025 nur um 1,5 %. Ein Laborcampus (Gateway Crossing) war laut Mitteilung nur zu 63 % belegt." },
+    { "icon": "building", "titel": "Abhängig von Kliniken", "kurz": "Ärztehäuser stehen bei Kliniken.", "text": "Viele Ärztehäuser liegen auf Klinikgeländen. Geht es der Klinik wirtschaftlich schlecht, leidet auch die Nachfrage nach den Praxisflächen." },
+    { "icon": "loop", "titel": "Umbau des Konzerns", "kurz": "Seniorenwohnen soll an die Börse.", "text": "Im Januar 2026 kündigte Healthpeak an, das Seniorenwohngeschäft als eigene Firma Janus Living an die Börse zu bringen. Das verändert die Zusammensetzung des Geschäfts." }
+  ],
+  "quiz": {
+    "frage": "Welche Sparte bringt bei Healthpeak den meisten Umsatz?",
+    "optionen": ["Labore", "Seniorenwohnen", "Ärztehäuser"],
+    "richtig": 2,
+    "text": "Ärztehäuser brachten 2025 mit 1.273,5 Mio. $ rund 45 % des Umsatzes."
+  },
+  "belege": [
+    { "titel": "Healthpeak Properties: Strategic Initiatives Update and Fourth Quarter 2025 Results (Pressemitteilung)", "url": "https://ir.healthpeak.com/news/news-details/2026/Healthpeak-Properties-Provides-Strategic-Initiatives-Update-and-Reports-Fourth-Quarter-2025-Results/default.aspx", "abgerufen": "2026-12-06" },
+    { "titel": "Healthpeak Properties: Sparten-Angaben aus dem Jahresbericht 2025 (SEC-Daten)", "url": "https://app.edgar.tools/companies/DOC/disclosures/segments", "abgerufen": "2026-12-06" },
+    { "titel": "Healthpeak Properties: Form 10-K für 2025 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/765880/0001628280-26-005044-index.html", "abgerufen": "2026-12-06" }
+  ]
+}
