@@ -129,11 +129,12 @@
         "scripts/market/storage/fs-driver.mjs",
         "scripts/mobile/bundle-discover.mjs",
         "server/http.js",
+        "scripts/market/record-eligibility-admissions.mjs",
         "status/status.js"
       ],
       "ci": "company-intelligence.yml",
       "contractTests": ["scripts/company_intelligence/tests/*.test.mjs"],
-      "consumes": ["marketCapability"],
+      "consumes": ["marketCapability", "securityMasterAdmissions"],
       "replacesGate": "Company Intelligence 'Reject changes to protected production paths' (company-intelligence.yml, validate)"
     },
     "quant": {
@@ -281,6 +282,7 @@
   "interfaces": {
     "technicalSignals": { "artifact": "quant/data/product/technical-signals-v1/summary.json", "schemaField": "schemaVersion", "schema": "technical-signals-product-summary-1.0.0", "provider": "quant" },
     "securityMasterEligibility": { "artifact": "quant/data/market/security-master/eligibility.json", "schemaField": "version", "schema": "us-security-master-1.3.0", "provider": "quant" },
+    "securityMasterAdmissions": { "artifact": "quant/data/market/security-master/eligibility-admissions.json", "schemaField": "schema", "schema": "vu-eligibility-admissions-1", "provider": "quant" },
     "discoverSeries": { "artifact": "quant/data/market/discover-series/index.json", "schemaField": "schemaVersion", "schema": "discover-series-1.1.0", "provider": "quant" },
     "marketCapability": { "artifact": "quant/data/universe/market-capability.json", "schemaField": "version", "schema": "company-master-1.0.0", "provider": "quant" },
     "technicalScreener": { "artifact": "technical/data/screener-v1.json", "schemaField": "schemaVersion", "schema": "vu-technical-screener-1.0.0", "provider": "technical" },
