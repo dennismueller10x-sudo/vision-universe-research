@@ -1,0 +1,58 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "CBOE",
+  "stand": "2026-12-06",
+  "hook": "Diese Börse verdient an der *Angst* der Anleger mit.",
+  "satz": "Ein Börsenbetreiber, der vor allem am Handel mit Optionen verdient, darunter Optionen auf den S&P 500 und das Angstbarometer VIX.",
+  "karte": "Börse für Optionen",
+  "bausteine": [
+    { "icon": "chart", "name": "Optionen" },
+    { "icon": "scale", "name": "Aktienhandel" },
+    { "icon": "antenna", "name": "Marktdaten" }
+  ],
+  "segmente": {
+    "gj": 2025,
+    "einheit": "Mio. $",
+    "items": [
+      { "name": "Optionen", "icon": "chart", "umsatz": 2433.6, "gewinn": 1113.3, "text": "Handel mit Optionen auf Indizes und Aktien, etwa auf den S&P 500. 2.434 Mio. $ Umsatz, 1.113 Mio. $ operativer Gewinn." },
+      { "name": "Aktien Nordamerika", "icon": "scale", "umsatz": 1672.3, "gewinn": 188.1, "text": "Aktienbörsen in den USA und Kanada. 1.672 Mio. $ Umsatz, 188 Mio. $ operativer Gewinn." },
+      { "name": "Europa & Asien-Pazifik", "icon": "globe", "umsatz": 378.6, "gewinn": 53.9, "text": "Aktien- und Derivatehandel sowie Abwicklung in Europa und im Raum Asien-Pazifik. 379 Mio. $ Umsatz, 54 Mio. $ Gewinn." },
+      { "name": "Futures", "icon": "clock", "umsatz": 135.9, "gewinn": 73.9, "text": "Terminkontrakte, vor allem auf den Schwankungsindex VIX. 136 Mio. $ Umsatz, 74 Mio. $ operativer Gewinn." },
+      { "name": "Devisen", "icon": "coin", "umsatz": 93.8, "gewinn": 46.0, "text": "Handelsplattformen für Währungen. 94 Mio. $ Umsatz, 46 Mio. $ operativer Gewinn." }
+    ]
+  },
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Derivatemärkte", "icon": "chart", "anteil": 48, "text": "Gebühren aus dem Handel mit Optionen und Futures." },
+      { "name": "Kassa- und Spotmärkte", "icon": "scale", "anteil": 39, "text": "Gebühren aus dem Handel mit Aktien und Währungen. Ein großer Teil fließt als Rabatt an Händler zurück." },
+      { "name": "Daten & Zugang", "icon": "antenna", "anteil": 13, "text": "Marktdaten, Indizes und Anschlüsse an die Handelssysteme (Data Vantage)." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Optionen bringen 52 % vom Umsatz. Wie viel vom operativen Gewinn?",
+    "antwort": 76,
+    "einheit": "%",
+    "text": "1.113 von 1.467 Mio. $ operativem Konzerngewinn kamen 2025 aus der Optionssparte."
+  },
+  "staerken": [
+    { "icon": "key", "titel": "Exklusive Produkte", "kurz": "S&P-500-Optionen nur bei Cboe.", "text": "Cboe hält exklusive Lizenzen für Indexoptionen auf den S&P 500 und besitzt die Methode des VIX. Diese Produkte lassen sich nirgends sonst handeln." },
+    { "icon": "pct", "titel": "Hohe Marge bei Optionen", "kurz": "Fast die Hälfte bleibt hängen.", "text": "Die Optionssparte machte 2025 aus 2.434 Mio. $ Umsatz 1.113 Mio. $ operativen Gewinn. Das sind rund 46 Cent je Dollar Umsatz." },
+    { "icon": "antenna", "titel": "Daten als zweites Standbein", "kurz": "636 Mio. $ Umsatz mit Daten.", "text": "Marktdaten und Zugänge zu den Handelssystemen werden laufend bezahlt und hängen weniger am täglichen Handelsvolumen als die Handelsgebühren." }
+  ],
+  "risiken": [
+    { "icon": "down", "titel": "Abhängig vom Handelsvolumen", "kurz": "Ruhige Märkte, weniger Gebühren.", "text": "Der größte Teil der Einnahmen fällt je gehandeltem Kontrakt an. Lässt die Handelslust nach, sinken Umsatz und Gewinn." },
+    { "icon": "key", "titel": "Lizenzen können enden", "kurz": "Wenige Produkte tragen viel.", "text": "Laut Jahresbericht könnten Indexanbieter eine Lizenz nicht oder nicht exklusiv verlängern. Dann dürften auch andere Börsen diese Optionen anbieten." },
+    { "icon": "users", "titel": "Wettbewerb und Aufsicht", "kurz": "Marktanteil bei Optionen: 30,3 %.", "text": "Im US-Optionshandel sank der Marktanteil 2025 von 30,8 auf 30,3 %. Zudem kann die Börsenaufsicht Gebühren und Regeln ändern." }
+  ],
+  "quiz": {
+    "frage": "Was misst der VIX von Cboe?",
+    "optionen": ["Erwartete Kursschwankung", "Den Ölpreis", "Die Inflation"],
+    "richtig": 0,
+    "text": "Der VIX zeigt, wie stark der S&P 500 nach Erwartung des Optionsmarkts schwanken wird."
+  },
+  "belege": [
+    { "titel": "Cboe Global Markets: Jahresbericht 2025 (Form 10-K, Sparten und Umsatzgruppen)", "url": "https://www.sec.gov/Archives/edgar/data/1374310/000162828026010013/cboe-20251231.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Cboe Global Markets: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Mitteilung)", "url": "https://ir.cboe.com/news/news-details/2026/Cboe-Global-Markets-Reports-Results-for-Fourth-Quarter-2025-and-Full-Year/default.aspx", "abgerufen": "2026-12-06" }
+  ]
+}

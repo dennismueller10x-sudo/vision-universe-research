@@ -1,0 +1,56 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "STE",
+  "stand": "2026-12-06",
+  "hook": "Diese Firma lebt davon, dass im OP alles *keimfrei* ist.",
+  "satz": "Steris liefert Krankenhäusern und Medizintechnik-Herstellern Geräte, Verbrauchsmaterial und Dienste rund um Sterilisation und Hygiene.",
+  "karte": "Sterilisation für Klinik und Industrie",
+  "bausteine": [
+    { "icon": "health", "name": "Klinik" },
+    { "icon": "shield", "name": "Sterilisation" },
+    { "icon": "flask", "name": "Pharma" }
+  ],
+  "segmente": {
+    "gj": 2026,
+    "einheit": "Mio. $",
+    "items": [
+      { "name": "Krankenhäuser", "icon": "health", "umsatz": 4208.6, "gewinn": 1036.4, "text": "Sterilisatoren, OP-Ausstattung, Verbrauchsmaterial und Wartung für Kliniken. 4.208,6 Mio. $ Umsatz, 1.036,4 Mio. $ Sparten-Gewinn." },
+      { "name": "Auftrags-Sterilisation", "icon": "shield", "umsatz": 1138.5, "gewinn": 524.7, "text": "Steris sterilisiert Produkte für Medizintechnik-Hersteller. 1.138,5 Mio. $ Umsatz, 524,7 Mio. $ Sparten-Gewinn." },
+      { "name": "Life Sciences", "icon": "flask", "umsatz": 588.8, "gewinn": 251.0, "text": "Geräte und Reinigungsmittel für die Pharmaproduktion. 588,8 Mio. $ Umsatz, 251,0 Mio. $ Sparten-Gewinn." }
+    ]
+  },
+  "geldquellen": {
+    "gj": 2026,
+    "items": [
+      { "name": "Service", "icon": "gear", "anteil": 48, "text": "Wartung, Reparatur und Sterilisation als Dienstleistung." },
+      { "name": "Verbrauchsmaterial", "icon": "box", "anteil": 30, "text": "Reinigungsmittel, Testmittel und Zubehör, die laufend nachgekauft werden." },
+      { "name": "Geräte", "icon": "factory", "anteil": 21, "text": "Sterilisatoren, Waschanlagen, OP-Tische und Leuchten als einmaliger Kauf." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Von 100 $ Umsatz der Auftrags-Sterilisation: Wie viel bleibt als Sparten-Gewinn?",
+    "antwort": 46,
+    "einheit": "$",
+    "text": "524,7 Mio. $ Sparten-Gewinn bei 1.138,5 Mio. $ Umsatz: rund 46 $ je 100 $, vor Konzernkosten."
+  },
+  "staerken": [
+    { "icon": "loop", "titel": "Wiederkehrende Erlöse", "kurz": "Service und Material: fast 80 %.", "text": "Service und Verbrauchsmaterial brachten im Geschäftsjahr 2026 zusammen 4.684,2 von 5.935,9 Mio. $ Umsatz. Der einmalige Gerätekauf macht nur gut ein Fünftel aus." },
+    { "icon": "shield", "titel": "Pflicht, kein Extra", "kurz": "Ohne Sterilisation kein Eingriff.", "text": "Instrumente und Implantate müssen keimfrei sein, bevor sie zum Patienten kommen. Der Bedarf hängt deshalb an der Zahl der Eingriffe, nicht an Moden." },
+    { "icon": "chart", "titel": "Drei Sparten mit Gewinn", "kurz": "Alle drei verdienen Geld.", "text": "Krankenhäuser, Auftrags-Sterilisation und Life Sciences erzielten im Geschäftsjahr 2026 jeweils ein positives Sparten-Ergebnis, zusammen 1.812,1 Mio. $." }
+  ],
+  "risiken": [
+    { "icon": "scale", "titel": "Strengere Regeln für Gase", "kurz": "Ethylenoxid steht unter Aufsicht.", "text": "Ein Teil der Sterilisation arbeitet mit dem Gas Ethylenoxid. Die US-Umweltbehörde hat die Vorgaben für Emissionen verschärft, das kann Umbauten und Kosten bedeuten." },
+    { "icon": "bank", "titel": "Budgets der Kliniken", "kurz": "Geräte werden auch mal verschoben.", "text": "Rund 21 % vom Umsatz sind Geräte. Sparen Krankenhäuser bei Investitionen, verschieben sie solche Käufe." },
+    { "icon": "users", "titel": "Abhängig von Eingriffszahlen", "kurz": "Weniger OPs, weniger Bedarf.", "text": "Werden weniger Operationen durchgeführt oder weniger Medizinprodukte hergestellt, sinkt der Bedarf an Material und Sterilisation." }
+  ],
+  "quiz": {
+    "frage": "Womit macht Steris den meisten Umsatz?",
+    "optionen": ["Geräte", "Service", "Verbrauchsmaterial"],
+    "richtig": 1,
+    "text": "Service bringt 48 % vom Umsatz, Verbrauchsmaterial 30 % und Geräte 21 %."
+  },
+  "belege": [
+    { "titel": "STERIS: Ergebnisse viertes Quartal und Geschäftsjahr 2026 (Pressemitteilung, SEC Form 8-K)", "url": "https://www.sec.gov/Archives/edgar/data/0001757898/000162828026033580/ste03312026ex991.htm", "abgerufen": "2026-12-06" },
+    { "titel": "STERIS Announces Financial Results for Fiscal 2026 Fourth Quarter and Full Year (GlobeNewswire)", "url": "https://www.globenewswire.com/news-release/2026/05/11/3292377/0/en/STERIS-FY26-Q4.html", "abgerufen": "2026-12-06" }
+  ]
+}

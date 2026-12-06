@@ -1,0 +1,56 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "WTW",
+  "stand": "2026-12-06",
+  "hook": "Ein Versicherungsriese, der selbst *kein* Risiko versichert.",
+  "satz": "Ein Makler und Berater, der Unternehmen Versicherungen vermittelt und sie bei Betriebsrenten, Gesundheitsleistungen und Vergütung berät.",
+  "karte": "Versicherungsmakler und Berater",
+  "bausteine": [
+    { "icon": "shield", "name": "Makler" },
+    { "icon": "users", "name": "Beratung" },
+    { "icon": "gear", "name": "Verwaltung" }
+  ],
+  "segmente": {
+    "gj": 2025,
+    "einheit": "Mrd. $",
+    "items": [
+      { "name": "Gesundheit & Vorsorge", "icon": "users", "umsatz": 5.3, "gewinn": 1.7, "text": "Beratung und Verwaltung rund um Betriebsrenten, Gesundheitsleistungen und Vergütung. 5,3 Mrd. $ Umsatz, 1,7 Mrd. $ operatives Ergebnis." },
+      { "name": "Risiko & Makler", "icon": "shield", "umsatz": 4.3, "gewinn": 1.1, "text": "Vermittlung von Firmenversicherungen sowie Risikoberatung und Software für Versicherer. 4,3 Mrd. $ Umsatz, 1,1 Mrd. $ Ergebnis." }
+    ]
+  },
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Maklergeschäft", "icon": "shield", "anteil": 45, "text": "Provisionen und Honorare für vermittelte Versicherungen, 4,3 Mrd. $." },
+      { "name": "Beratung", "icon": "users", "anteil": 34, "text": "Honorare, etwa für Berechnungen zu Betriebsrenten und für Vergütungsfragen, 3,3 Mrd. $." },
+      { "name": "Ausgelagerte Verwaltung", "icon": "gear", "anteil": 12, "text": "WTW verwaltet für Firmen Betriebsrenten und Zusatzleistungen, 1,2 Mrd. $." },
+      { "name": "Sonstiges", "icon": "dots", "anteil": 10, "text": "Übrige Leistungen, Zinserträge und weiterberechnete Auslagen." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent des Umsatzes stammen aus dem Maklergeschäft?",
+    "antwort": 45,
+    "einheit": "%",
+    "text": "4,3 von 9,7 Mrd. $ Umsatz waren 2025 Provisionen und Honorare aus der Vermittlung."
+  },
+  "staerken": [
+    { "icon": "shield", "titel": "Kein eigenes Schadenrisiko", "kurz": "WTW vermittelt nur.", "text": "WTW ist laut Jahresbericht kein Versicherer und trägt keine versicherten Risiken auf eigene Rechnung. Ein Sturm trifft die Versicherer, nicht den Makler." },
+    { "icon": "globe", "titel": "Weltweites Netz", "kurz": "Rund 47.000 Beschäftigte.", "text": "Die Beschäftigten betreuen Kunden in mehr als 140 Ländern und Märkten. Internationale Konzerne bekommen so alles aus einer Hand." },
+    { "icon": "loop", "titel": "Wiederkehrendes Geschäft", "kurz": "Policen laufen jedes Jahr neu.", "text": "Versicherungen werden meist jährlich erneuert, Betriebsrenten müssen jedes Jahr neu berechnet werden. Das bringt regelmäßige Aufträge." }
+  ],
+  "risiken": [
+    { "icon": "pct", "titel": "Abhängig vom Prämienniveau", "kurz": "Sinkende Prämien, weniger Provision.", "text": "Provisionen richten sich meist nach der Prämie, die WTW nicht selbst festlegt. Fallen die Versicherungspreise, sinken auch die Provisionen." },
+    { "icon": "users", "titel": "Geschäft hängt an Köpfen", "kurz": "Teams können zur Konkurrenz gehen.", "text": "Kundenbeziehungen liegen bei einzelnen Maklern und Beratern. Wechseln sie zu einem Wettbewerber, können Kunden folgen." },
+    { "icon": "scale", "titel": "Haftung für Beratungsfehler", "kurz": "Fehler können teuer werden.", "text": "Als Berater und Makler kann WTW für Fehler haften, etwa bei falscher Berechnung oder lückenhafter Deckung. Solche Klagen können hohe Summen erreichen." }
+  ],
+  "quiz": {
+    "frage": "Was macht WTW nicht?",
+    "optionen": ["Versicherungen vermitteln", "Schäden selbst versichern", "Betriebsrenten berechnen"],
+    "richtig": 1,
+    "text": "WTW vermittelt und berät. Das versicherte Risiko tragen die Versicherer."
+  },
+  "belege": [
+    { "titel": "WTW: Jahresbericht 2025 (Form 10-K, Sparten und Umsatz nach Leistung)", "url": "https://www.sec.gov/Archives/edgar/data/1140536/000119312526069307/wtw-20251231.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Insurance Journal: WTW-Ergebnisse viertes Quartal und Gesamtjahr 2025", "url": "https://www.insurancejournal.com/news/international/2026/02/06/857241.htm", "abgerufen": "2026-12-06" }
+  ]
+}
