@@ -21,9 +21,10 @@
      dem Kurs (Ladezeit 06.12.2026: 164 KB teilten sich die Leitung mit Skripten und Kurs, LCP 3,7 s). -->
 <script>if(!/^#\/?chart\//.test(location.hash)){var l=document.createElement("link");l.rel="preload";l.as="fetch";l.crossOrigin="anonymous";l.href="/technical/data/index-v1.json";document.head.appendChild(l);}</script>
 <link rel="stylesheet" href="/technical/academy/academy.css">
-<!-- Ladezeit 06.12.2026 (ersetzt K3 vom 07.11.2026, Instrument sofort aus dem Kopf): Der Kopfkurs steht jetzt aus dem veroeffentlichten Schluss
-     (kleine Datei, siehe Skript nach core/identity.js); das grosse Instrument-Dokument (~115 KB uebertragen) startet erst mit app.js und konkurriert nicht mehr
-     mit Skripten und Kurs um die 1,6-Mbit/s-Leitung. Labor mit den Live-Dateien (Moto-G 4x): LCP 3,5 s -> 2,3 s, Kerzenchart etwa 0,4 s spaeter. -->
+<!-- K3 (Owner 07.11.2026, Tempo): ein Chart-Deep-Link holt sein Instrument vor den Seitenskripten (gleiche Adresse wie technical/engine/model.js technicalPaths()[0]).
+     Ladezeit 06.12.2026: erst im zweiten Animationsbild, also nach dem ersten Bild. Vorher konkurrierten die ~115 KB mit CSS, Skripten und Kurs um die 1,6-Mbit/s-Leitung
+     (LCP 3,7 s); der Kopfkurs kommt jetzt aus dem veroeffentlichten Schluss (Skript nach core/identity.js). Labor (Live-Dateien, Moto-G): LCP 3,5 s -> 2,5 s, Chart-Daten wie bisher. -->
+<script>(function(){var m=/^#\/?chart\/([^\/?]+)/.exec(location.hash),t=m?decodeURIComponent(m[1]).toUpperCase():"";if(!/^[A-Z0-9.-]{1,12}$/.test(t))return;requestAnimationFrame(function(){requestAnimationFrame(function(){var l=document.createElement("link");l.rel="preload";l.as="fetch";l.crossOrigin="anonymous";l.href="/quant/data/product/technical-signals-v1/by-ticker/"+t+".json.gz";document.head.appendChild(l);});});})();</script>
 </head>
 <body class="tc-body"><vu-navigation theme="light" theme-switch no-preview></vu-navigation><script>document.querySelector("vu-navigation").setAttribute("theme",document.documentElement.getAttribute("data-theme")||"light");</script><script src="/assets/site-navigation.js"></script>
 <a class="tc-skip" href="#tc-main">Zum Inhalt</a>
