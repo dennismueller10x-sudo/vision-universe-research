@@ -170,7 +170,8 @@ jobs:
           # nicht in der Eignung (Multi-Asset-Segment).
           node scripts/market/apply-exchange-directory.mjs --classes DEBT,ETN,PREFERRED,WARRANT,RIGHT,UNIT,ETF \
             --dir "$E/exchange-directory" --eligibility "$E/out/eligibility.json" \
-            --reconciliation "$E/out/eligibility-reconciliation.json" --product-universe "$E/scale/universe-ELIGIBLE_US_EQUITY.json"
+            --reconciliation "$E/out/eligibility-reconciliation.json" --product-universe "$E/scale/universe-ELIGIBLE_US_EQUITY.json" \
+            --previous "$N/eligibility.json"
           # Beendete Notierungen (scripts/market/apply-ended-listings.mjs, #2054): Stamm INACTIVE und Tagesreihe zu Ende bzw.
           # belegte Uebernahme -> EXCLUDED. Am 17.11.2026 zurueckgestellt (Entscheidung A), seit Teil B3 (21.11.2026) wieder an:
           # die Forschung liest fehlende Reihen aus der privaten Kopie (B2b) bzw. dem Fixture (B2c), und die Umfangsfolge
