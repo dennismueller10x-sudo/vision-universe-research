@@ -805,6 +805,19 @@ Regeln (Code: `scripts/research/backtest2/quant-stufen.mjs`, Lauf `merkmale-quan
 - Die gelernten Scores sind gescheitert, und zwar an der Lernregel: Der Rangzusammenhang misst die typische Aktie, die Stufenrendite hängt an wenigen großen Gewinnern. Niedrige Schwankung hat einen positiven Rangzusammenhang (0,017) und trotzdem die schwächste oberste Stufe. Auch die Anpassung im Nachhinein (G3) bleibt hinter SPY. Daraus folgt nicht, dass ein Umbau nichts bringt, sondern dass diese Lernregel ungeeignet war. Ein nächster Versuch müsste auf die Stufenrendite (oben minus unten) lernen; er wäre ein neuer Versuch mit eigener Festlegung.
 - Folge: kein Umbau des Quant-Scores aus diesem Lauf. Ein Vorschlag (mehr Momentum, Risiko und Bewertung nicht als Pluspunkt für die Auswahl von Top-Aktien, Rückkäufe aufnehmen, Bruttogewinn-Lücke schließen) käme als eigener PR mit Vorher/Nachher.
 
+## 4z. Stufe 16: Quant-Score v2.5.0 in Stufen, Lernen nach Stufenrendite, Ersatz bei Datenlücken (06.12.2026, vor dem ersten Lauf festgelegt)
+
+Anlass (Owner 06.12.2026): die drei Folgepunkte aus Stufe 15 umsetzen. Berichtigung zu §4y: Die Zeile „Quant-Score heute“ trug dort die Gewichte von quant-v2.4.1. Im Produkt gilt seit dem 22.11.2026 quant-v2.5.0 (Momentum 38,25 %, Profitabilität 25,5 %, Qualität 8,5 %, Wachstum, Bewertung und Risiko je 4,25 %, Revisionen 15 %). Stufe 15 hat also die alte Fassung geprüft.
+
+Regeln (Code: `scripts/research/backtest2/quant-stufen.mjs` 1.1.0, Lauf `merkmale-quantstufen`; Universum, Fenster, Stufen und Kennzahlen wie §4y):
+
+- **Q25:** Blockgewichte von quant-v2.5.0 ohne Revisionen, Bausteine wie in der Näherung. Das ist die Zeile für den Quant-Score heute.
+- **B3F:** Momentum + Profitabilität + Rückkäufe, rechenbar ab zwei von drei Bausteinen; fehlt der Bruttogewinn je Bilanzsumme, steht die Eigenkapitalrendite an seiner Stelle.
+- **S1, S2:** Gewichte gelernt nach Stufenrendite: positiver Teil des bisherigen mittleren Abstands oberstes minus unterstes Fünftel (Monatsrendite), nur aus Monaten vor dem Stichtag, mindestens 36 Monate; S1 auf den sechs Blöcken, S2 auf den 22 Merkmalen. **S3** nutzt den ganzen Zeitraum und ist nur die Obergrenze.
+- Urteil wie §4y: auffällig bei Vorsprung der obersten Stufe zu SPY nach Kosten und p < 0,10. Mit Stufe 15 sind es jetzt 16 geprüfte Scores; ein einzelner auffälliger Wert ist kein Beleg.
+- Folge für das Produkt: Eine Gewichtsänderung am Quant-Score läuft nur über die Prüfregel in [docs/quant/MODELLPFLEGE.md](../../quant/MODELLPFLEGE.md) (zwei Prüfungen in Folge, höchstens 5 Pp, eigene Version mit Vorher/Nachher). Dieser Lauf liefert dafür Material, keine Änderung.
+- Datenlücke Bruttogewinn: Ursachen und Erweiterung der SEC-Zuordnung (IFRS) stehen in [docs/quant/QUANT_FINAL_HANDOVER.md](../../quant/QUANT_FINAL_HANDOVER.md), Registry 1.10.0.
+
 ## 5. Ausführung und Veröffentlichung
 
 - Umsetzung: `scripts/research/backtest2/` (Markt, Signale, Depotführung, Suche, Lauf mit Workern). Workflow `research.yml`, Teil

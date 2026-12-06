@@ -3,7 +3,8 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { FEATURES } from './merkmale.mjs';
 import { SIGNALS } from './faktor-wf.mjs';
-import { R, BLOCKS, rankIc, weightsFrom, combine, study, report } from './quant-stufen.mjs';
+import fs from 'node:fs';
+import { R, BLOCKS, WEIGHTS_V25, rankIc, weightsFrom, combine, quintileSpread, study, report } from './quant-stufen.mjs';
 
 const K = SIGNALS.length, FI = Object.fromEntries(FEATURES.map((f, i) => [f[0], i])), QCOL = SIGNALS.findIndex((s) => s[0] === 'quantApprox');
 /** Künstliche Querschnitte: Merkmal `good` sagt die Rendite voraus, der Quant-Score (Spalte) ist reines Rauschen. */
@@ -19,6 +20,9 @@ function fake(E, n, good) {
 
 test('Vorab fest: Stufen, Lernfrist, Schwelle; sechs Blöcke', () => {
   assert.deepEqual([...R.bands], [0.8, 0.6, 0.4, 0.2, 0]); assert.equal(R.learnMonths, 36); assert.equal(R.pBeat, 0.10); assert.equal(R.horizon, 12); assert.equal(BLOCKS.length, 6);
+  /* Q25 trägt die Blockgewichte der geltenden Methodik */
+  const fw = JSON.parse(fs.readFileSync(new URL('../../../quant/methodology/quant-v2.json', import.meta.url), 'utf8')).factorWeights;
+  for (const b of BLOCKS) assert.equal(WEIGHTS_V25[b], fw[b], b);
 });
 
 test('Bausteine: Rangzusammenhang, Gewichte nur aus positivem Zusammenhang, Mindestabdeckung', () => {
@@ -31,7 +35,9 @@ test('Bausteine: Rangzusammenhang, Gewichte nur aus positivem Zusammenhang, Mind
 test('Ein Merkmal mit echter Wirkung: gelernte Scores finden es, der verrauschte Quant-Score nicht; kein Blick voraus', () => {
   const xs = fake(84, 300, 'gpa'), res = study(xs, xs.map(() => 0.008), { draws: 199 });
   const by = Object.fromEntries(res.rows.map((r) => [r.key, r]));
-  assert.equal(res.months, 84 - 36); assert.equal(res.rows.length, 1 + 6 + 4);
+  assert.equal(res.months, 84 - 36); assert.equal(res.rows.length, 2 + 6 + 2 + 3 + 3);
+  assert.ok(by.S2.spread > 0.3 && by.S2.monotone && by.S2.notable, `S2 ${by.S2.spread}`); assert.ok(res.learned.S2.find((w) => w.name.startsWith('Bruttogewinn je Bilanzsumme')).weight > 0.5);
+  assert.ok(by.B3F.coverage >= by.B3.coverage); assert.ok(Math.abs(quintileSpread(Array.from({ length: 50 }, (_, i) => i / 50), Array.from({ length: 50 }, (_, i) => i / 100)) - 0.4) < 1e-9);
   assert.ok(Math.abs(by.Q0.spread) < 0.06, `Quant-Spanne ${by.Q0.spread}`); assert.ok(by.Q0.capture > 0.1 && by.Q0.capture < 0.3);
   assert.ok(by.G2.spread > 0.3 && by.G2.monotone, `G2 ${by.G2.spread}`); assert.ok(by.G2.capture > 0.3 && by.G2.capture > by.Q0.capture); assert.ok(by.G2.notable);
   const g2 = res.learned.G2.find((w) => w.name.startsWith('Bruttogewinn je Bilanzsumme')); assert.ok(g2.weight > 0.5, `Gewicht ${g2.weight}`);

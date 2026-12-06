@@ -12,6 +12,12 @@
  *   G1  gelernt auf den sechs Blöcken: Gewicht = bisheriger mittlerer Zusammenhang mit der Folgerendite, nur aus Monaten davor
  *   G2  gelernt auf den 22 Merkmalen, sonst wie G1
  *   G3  im Nachhinein angepasst (Gewichte aus dem ganzen Zeitraum) – zeigt die Obergrenze, ist nicht übertragbar
+ * Stufe 16 (Protokoll §4z, 06.12.2026): Q0 trägt die Gewichte von quant-v2.4.1; im Produkt gilt seit 22.11.2026 quant-v2.5.0.
+ *   Q25  Quant-Score heute: Blockgewichte von quant-v2.5.0 (ohne Revisionen), Bausteine wie Q0
+ *   B3F  wie B3, aber rechenbar mit zwei von drei Bausteinen; fehlt der Bruttogewinn, steht die Eigenkapitalrendite an seiner Stelle
+ *   S1   gelernt auf den sechs Blöcken nach Stufenrendite: Gewicht = bisheriger mittlerer Abstand oberstes minus unterstes Fünftel
+ *   S2   gelernt auf den 22 Merkmalen nach Stufenrendite, sonst wie S1
+ *   S3   wie S2, aber im Nachhinein angepasst – Obergrenze, nicht übertragbar
  * Stufen: 80–100, 60–80, 40–60, 20–40, 0–20. Je Stufe das gleich gewichtete Depot, monatlich neu.
  * Kennzahlen: Rendite je Stufe, oberste Stufe nach Kosten gegen SPY, Abstand oben–unten, Trefferquote
  * (Anteil der besten 10 % der Aktien der folgenden 12 Monate, die in der obersten Stufe lagen; Zufall wäre 20 %), Abdeckung der Daten.
@@ -25,8 +31,10 @@ import { crossSections, windowStats, QUANT_APPROX, SIGNALS } from './faktor-wf.m
 import { sideBps } from './engine.mjs';
 import { valueAt, bootstrapP } from './search.mjs';
 
-export const VERSION = 'backtest2-quant-stufen-1.0.0';
+export const VERSION = 'backtest2-quant-stufen-1.1.0';
 export const R = Object.freeze({ fromYear: 2014, learnMonths: 36, bands: [0.8, 0.6, 0.4, 0.2, 0], minWeight: 0.6, winnersShare: 0.1, horizon: 12, pBeat: 0.10 });
+/** Blockgewichte von quant-v2.5.0 (quant/methodology/quant-v2.json, factorWeights); Revisionen fehlen hier. */
+export const WEIGHTS_V25 = Object.freeze({ momentum: 0.3825, quality: 0.085, growth: 0.0425, value: 0.0425, profitability: 0.255, risk: 0.0425 });
 const BLOCK_NAME = { momentum: 'Momentum', quality: 'Qualität', growth: 'Wachstum', value: 'Bewertung', profitability: 'Profitabilität', risk: 'Risiko' };
 export const BLOCKS = Object.freeze(Object.keys(QUANT_APPROX));
 const FI = Object.fromEntries(FEATURES.map((f, i) => [f[0], i])), QCOL = SIGNALS.findIndex((s) => s[0] === 'quantApprox');
@@ -57,17 +65,27 @@ export function combine(cols, w, minWeight = R.minWeight) {
   const n = cols[0].length;
   return pctRank(Array.from({ length: n }, (_, r) => { let sw = 0, sv = 0; for (let k = 0; k < cols.length; k++) { const v = cols[k][r]; if (v != null && w[k] > 0) { sw += w[k]; sv += w[k] * v; } } return sw >= minWeight ? sv / sw : null; }));
 }
+/** Abstand oberstes minus unterstes Fünftel (mittlere Folgerendite) einer Spalte; null bei zu wenig Zeilen. */
+export function quintileSpread(col, r) {
+  const idx = []; for (let i = 0; i < col.length; i++) if (col[i] != null) idx.push(i);
+  if (idx.length < 30) return null;
+  idx.sort((a, b) => col[b] - col[a] || a - b); const k = Math.floor(idx.length / 5); let top = 0, bot = 0;
+  for (let i = 0; i < k; i++) { top += r[idx[i]]; bot += r[idx[idx.length - 1 - i]]; }
+  return (top - bot) / k;
+}
 const bandOf = (v, bands) => { for (let k = 0; k < bands.length; k++) if (v >= bands[k]) return k; return bands.length - 1; };
 
 export function study(xs0, spyM0, { rules = R, draws = 4999 } = {}) {
   const from = xs0.findIndex((x) => +x.date.slice(0, 4) >= rules.fromYear), xs = xs0.slice(from), spyM = spyM0.slice(from), E = xs.length, NB = rules.bands.length;
-  const names = ['Q0', ...BLOCKS, 'B3', 'G1', 'G2', 'G3'];
-  const label = { Q0: 'Quant-Score heute (Näherung)', B3: 'Momentum + Bruttogewinn/Bilanz + Rückkäufe (fest)', G1: 'gelernt auf den sechs Blöcken', G2: 'gelernt auf den 22 Merkmalen', G3: 'im Nachhinein angepasst (nicht übertragbar)', ...BLOCK_NAME };
+  const names = ['Q25', 'Q0', ...BLOCKS, 'B3', 'B3F', 'S1', 'S2', 'S3', 'G1', 'G2', 'G3'];
+  const label = { Q25: 'Quant-Score heute (quant-v2.5.0, Näherung)', Q0: 'Quant-Score alt (quant-v2.4.1, Näherung)', B3F: 'Momentum + Profitabilität + Rückkäufe (fest, mit Ersatz bei Lücken)', S1: 'gelernt nach Stufenrendite, sechs Blöcke', S2: 'gelernt nach Stufenrendite, 22 Merkmale', S3: 'Stufenrendite im Nachhinein angepasst (nicht übertragbar)', B3: 'Momentum + Bruttogewinn/Bilanz + Rückkäufe (fest)', G1: 'gelernt auf den sechs Blöcken', G2: 'gelernt auf den 22 Merkmalen', G3: 'im Nachhinein angepasst (nicht übertragbar)', ...BLOCK_NAME };
   /* 1. Spalten und Zusammenhang je Monat */
   const blocks = xs.map(blockColumns), feats = xs.map(featureColumns), rr = xs.map((x) => pctRank(Array.from(x.r)));
   const icB = blocks.map((cols, e) => cols.map((c) => rankIc(c, rr[e]))), icF = feats.map((cols, e) => cols.map((c) => rankIc(c, rr[e])));
   const acc = (ics, upto) => { const K = ics[0].length, sum = new Array(K).fill(0), cnt = new Array(K).fill(0); for (let e = 0; e < upto; e++) for (let k = 0; k < K; k++) if (ics[e][k] != null) { sum[k] += ics[e][k]; cnt[k]++; } return [sum, cnt]; };
   const wAllB = weightsFrom(...acc(icB, E)), wAllF = weightsFrom(...acc(icF, E));
+  const spB = blocks.map((cols, e) => cols.map((c) => quintileSpread(c, xs[e].r))), spF = feats.map((cols, e) => cols.map((c) => quintileSpread(c, xs[e].r)));
+  const wAllSF = weightsFrom(...acc(spF, E)), w25 = BLOCKS.map((b) => WEIGHTS_V25[b]);
   /* 2. Scores je Monat; gelernte Gewichte nur aus Monaten davor (der Zusammenhang des Monats e ist erst am Ende von e bekannt) */
   const scores = {}, weightsLast = {}; for (const k of names) scores[k] = new Array(E).fill(null);
   for (let e = 0; e < E; e++) {
@@ -76,7 +94,13 @@ export function study(xs0, spyM0, { rules = R, draws = 4999 } = {}) {
     BLOCKS.forEach((b, k) => { scores[b][e] = pctRank(blocks[e][k]); });
     scores.B3[e] = combine([feats[e][FI.momentum12_1], feats[e][FI.gpa], feats[e][FI.buyback]], [1 / 3, 1 / 3, 1 / 3], 0.99);
     scores.G3[e] = combine(feats[e], wAllF);
-    if (e >= rules.learnMonths) { const wB = weightsFrom(...acc(icB, e)), wF = weightsFrom(...acc(icF, e)); scores.G1[e] = combine(blocks[e], wB); scores.G2[e] = combine(feats[e], wF); weightsLast.G1 = wB; weightsLast.G2 = wF; }
+    scores.Q25[e] = combine(blocks[e], w25);
+    /* Ersatz: fehlt der Bruttogewinn je Bilanzsumme, zählt die Eigenkapitalrendite; rechenbar ab zwei von drei Bausteinen */
+    const prof = feats[e][FI.gpa].map((v, r) => (v != null ? v : feats[e][FI.roe][r]));
+    scores.B3F[e] = combine([feats[e][FI.momentum12_1], prof, feats[e][FI.buyback]], [1 / 3, 1 / 3, 1 / 3], 0.6);
+    scores.S3[e] = combine(feats[e], wAllSF);
+    if (e >= rules.learnMonths) { const wB = weightsFrom(...acc(icB, e)), wF = weightsFrom(...acc(icF, e)); scores.G1[e] = combine(blocks[e], wB); scores.G2[e] = combine(feats[e], wF); weightsLast.G1 = wB; weightsLast.G2 = wF;
+      const sB = weightsFrom(...acc(spB, e)), sF = weightsFrom(...acc(spF, e)); scores.S1[e] = combine(blocks[e], sB); scores.S2[e] = combine(feats[e], sF); weightsLast.S1 = sB; weightsLast.S2 = sF; }
   }
   /* 3. Sieger der folgenden 12 Monate je Stichtag (Verkettung der Monatsrenditen, solange der Titel im Universum bleibt) */
   const rowOf = xs.map((x) => new Map(Array.from(x.s, (s, r) => [s, r])));
@@ -105,30 +129,31 @@ export function study(xs0, spyM0, { rules = R, draws = 4999 } = {}) {
   const coverage = FEATURES.map(([k, name], j) => { let have = 0, all = 0; for (const e of idx) { const x = xs[e]; all += x.s.length; for (let r = 0; r < x.s.length; r++) if (P(x, r, j) != null) have++; } return { key: k, name, share: have / all, inQuant: BLOCKS.some((b) => QUANT_APPROX[b][1].some(([p]) => p === k)) }; });
   const icMean = (ics) => { const [s, c] = acc(ics.slice(t0), E - t0); return s.map((v, i) => (c[i] ? v / c[i] : null)); };
   return { window: [months[0], months.at(-1)], months: months.length, spy: Math.exp(spy.reduce((s, r) => s + Math.log(1 + r), 0) / spy.length * 12) - 1, rows, coverage,
-    quantWeights: BLOCKS.map((b) => ({ block: BLOCK_NAME[b], weight: QUANT_APPROX[b][0] })), icBlocks: BLOCKS.map((b, i) => ({ block: BLOCK_NAME[b], ic: icMean(icB)[i] })),
-    icFeatures: FEATURES.map(([, name], i) => ({ name, ic: icMean(icF)[i] })), learned: { G1: BLOCKS.map((b, i) => ({ name: BLOCK_NAME[b], weight: weightsLast.G1?.[i] ?? null })), G2: FEATURES.map(([, name], i) => ({ name, weight: weightsLast.G2?.[i] ?? null })), G3: FEATURES.map(([, name], i) => ({ name, weight: wAllF[i] })) }, wAllB };
+    quantWeights: BLOCKS.map((b) => ({ block: BLOCK_NAME[b], weight: QUANT_APPROX[b][0], weight25: WEIGHTS_V25[b] })), spreadBlocks: (() => { const [sm, c] = acc(spB.slice(t0), E - t0); return sm.map((v, i) => (c[i] ? v / c[i] : null)); })(), spreadFeatures: (() => { const [sm, c] = acc(spF.slice(t0), E - t0); return sm.map((v, i) => (c[i] ? v / c[i] : null)); })(), icBlocks: BLOCKS.map((b, i) => ({ block: BLOCK_NAME[b], ic: icMean(icB)[i] })),
+    icFeatures: FEATURES.map(([, name], i) => ({ name, ic: icMean(icF)[i] })), learned: { S1: BLOCKS.map((b, i) => ({ name: BLOCK_NAME[b], weight: weightsLast.S1?.[i] ?? null })), S2: FEATURES.map(([, name], i) => ({ name, weight: weightsLast.S2?.[i] ?? null })), S3: FEATURES.map(([, name], i) => ({ name, weight: wAllSF[i] })), G1: BLOCKS.map((b, i) => ({ name: BLOCK_NAME[b], weight: weightsLast.G1?.[i] ?? null })), G2: FEATURES.map(([, name], i) => ({ name, weight: weightsLast.G2?.[i] ?? null })), G3: FEATURES.map(([, name], i) => ({ name, weight: wAllF[i] })) }, wAllB };
 }
 
 const pct = (x) => (x == null || !Number.isFinite(x) ? '–' : (x * 100).toFixed(1).replace('.', ',') + ' %');
 const pp = (x) => (x == null || !Number.isFinite(x) ? '–' : (x >= 0 ? '+' : '−') + Math.abs(x * 100).toFixed(1).replace('.', ',') + ' Pp');
 const f3 = (x) => (x == null || !Number.isFinite(x) ? '–' : x.toFixed(3).replace('.', ','));
 export function report(res) {
-  const e = res.result, q = e.rows[0], T = ['# Quant-Score in Stufen (Backtest 2.0, Stufe 15)' + (res.smoke ? ' – RAUCHTEST, kein Ergebnis' : ''), '',
+  const e = res.result, q = e.rows.find((r) => r.key === 'Q25'), T = ['# Quant-Score in Stufen (Backtest 2.0, Stufe 15 und 16)' + (res.smoke ? ' – RAUCHTEST, kein Ergebnis' : ''), '',
     `**Forschung, nicht zertifiziert.** Nur für den Owner. ${e.window[0]} bis ${e.window[1]} (${e.months} Monate), die 1.000 größten Titel, delistete enthalten. SPY ${pct(e.spy)} p. a. Datenstand-Fingerabdruck \`${res.dataFingerprint}\`.`, '',
-    `**Kurz: Quant-Score heute, Stufe 80–100: ${pct(q.top.cagr)} p. a. nach Kosten (${pp(q.top.excess)} zu SPY, p ${f3(q.top.pBootstrap)}); Stufe 0–20: ${pct(q.bandCagr.at(-1))}. Trefferquote ${pct(q.capture)} (Zufall 20 %).**`, '',
+    `**Kurz: Quant-Score heute (quant-v2.5.0), Stufe 80–100: ${pct(q.top.cagr)} p. a. nach Kosten (${pp(q.top.excess)} zu SPY, p ${f3(q.top.pBootstrap)}); Stufe 0–20: ${pct(q.bandCagr.at(-1))}. Trefferquote ${pct(q.capture)} (Zufall 20 %).**`, '',
     '## 1. Rendite je Score-Stufe (gleich gewichtet, monatlich neu, vor Kosten)', '', '| Score | 80–100 | 60–80 | 40–60 | 20–40 | 0–20 | oben minus unten | geordnet |', '|---|---|---|---|---|---|---|---|'];
   for (const r of e.rows) T.push(`| ${r.label} | ${r.bandCagr.map(pct).join(' | ')} | ${pp(r.spread)} | ${r.monotone ? 'ja' : 'nein'} |`);
   T.push('', '## 2. Oberste Stufe (80–100) nach Kosten gegen SPY', '', '| Score | Rendite p. a. | vs. SPY | max. Verlust | Jahre vor SPY | p | Titel im Mittel | Trefferquote 80–100 | Trefferquote 60–100 | Daten vorhanden |', '|---|---|---|---|---|---|---|---|---|---|');
   for (const r of e.rows) T.push(`| ${r.label} | ${pct(r.top.cagr)} | ${pp(r.top.excess)} | ${pct(r.top.maxDrawdown)} | ${r.top.yearsAhead}/${r.top.years} | ${f3(r.top.pBootstrap)} | ${Math.round(r.top.names)} | ${pct(r.capture)} | ${pct(r.capture2)} | ${pct(r.coverage)} |`);
-  T.push('', '## 3. Gewichte: heute und gelernt', '', '| Block | Gewicht im Quant-Score | Zusammenhang mit der Folgerendite | gelerntes Gewicht (G1, letzter Stand) |', '|---|---|---|---|');
-  e.quantWeights.forEach((w, i) => T.push(`| ${w.block} | ${pct(w.weight)} | ${f3(e.icBlocks[i].ic)} | ${pct(e.learned.G1[i].weight)} |`));
-  T.push('', '| Merkmal | im Quant-Score | Daten vorhanden | Zusammenhang | gelernt (G2, letzter Stand) | im Nachhinein (G3) |', '|---|---|---|---|---|---|');
-  e.coverage.forEach((c, i) => T.push(`| ${c.name} | ${c.inQuant ? 'ja' : 'nein'} | ${pct(c.share)} | ${f3(e.icFeatures[i].ic)} | ${pct(e.learned.G2[i].weight)} | ${pct(e.learned.G3[i].weight)} |`));
+  T.push('', '## 3. Gewichte: heute und gelernt', '', '| Block | Gewicht v2.4.1 | Gewicht v2.5.0 (heute) | Abstand oben–unten je Monat | Rangzusammenhang | gelernt nach Stufenrendite (S1) | gelernt nach Rang (G1) |', '|---|---|---|---|---|---|---|');
+  e.quantWeights.forEach((w, i) => T.push(`| ${w.block} | ${pct(w.weight)} | ${pct(w.weight25)} | ${pp(e.spreadBlocks[i])} | ${f3(e.icBlocks[i].ic)} | ${pct(e.learned.S1[i].weight)} | ${pct(e.learned.G1[i].weight)} |`));
+  T.push('', '| Merkmal | im Quant-Score | Daten vorhanden | Abstand oben–unten je Monat | Rangzusammenhang | gelernt nach Stufenrendite (S2) | im Nachhinein (S3) |', '|---|---|---|---|---|---|---|');
+  e.coverage.forEach((c, i) => T.push(`| ${c.name} | ${c.inQuant ? 'ja' : 'nein'} | ${pct(c.share)} | ${pp(e.spreadFeatures[i])} | ${f3(e.icFeatures[i].ic)} | ${pct(e.learned.S2[i].weight)} | ${pct(e.learned.S3[i].weight)} |`));
   T.push('', '## Lesehilfe', '',
     '- Die Näherung deckt 85 % der Gewichte des Quant-Scores ab; Schätzungsrevisionen fehlen, weil es dafür keine Stände von damals gibt.',
     '- „Zusammenhang“ ist der mittlere Rangzusammenhang zwischen Wert und Rendite des Folgemonats (0 = keiner; 0,02 bis 0,05 gilt als brauchbar).',
     '- Trefferquote: Anteil der besten 10 % der Aktien der folgenden 12 Monate, die am Stichtag in der Stufe lagen. Zufall wäre 20 % (80–100) bzw. 40 % (60–100).',
-    '- G1 und G2 lernen nur aus Monaten davor und sind damit übertragbar. G3 kennt den ganzen Zeitraum und zeigt nur, was Anpassen an die Vergangenheit höchstens vortäuscht.');
+    '- S1, S2, G1 und G2 lernen nur aus Monaten davor und sind damit übertragbar. S3 und G3 kennen den ganzen Zeitraum und zeigen nur, was Anpassen an die Vergangenheit höchstens vortäuscht.',
+    '- „Abstand oben–unten je Monat“: mittlere Monatsrendite des obersten minus des untersten Fünftels.');
   return T.join('\n') + '\n';
 }
 
