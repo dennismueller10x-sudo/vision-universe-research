@@ -1,0 +1,58 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "LVS",
+  "stand": "2026-12-06",
+  "hook": "Las Vegas steht im Namen, das Geld kommt aus *Asien*.",
+  "satz": "Las Vegas Sands betreibt große Casino-Resorts mit Hotels, Einkaufszentren und Kongressflächen in Macau und Singapur.",
+  "karte": "Casino-Resorts in Macau und Singapur",
+  "bausteine": [
+    { "icon": "coin", "name": "Casinos" },
+    { "icon": "building", "name": "Hotels" },
+    { "icon": "store", "name": "Einkaufsmeilen" }
+  ],
+  "segmente": {
+    "gj": 2025,
+    "einheit": "Mrd. $",
+    "items": [
+      { "name": "Macau", "icon": "building", "umsatz": 7.47, "gewinn": 2.31, "text": "Mehrere Resorts, darunter The Venetian und The Londoner. 7,47 Mrd. $ Umsatz, 2,31 Mrd. $ bereinigtes Resort-Ergebnis (EBITDA)." },
+      { "name": "Singapur", "icon": "star", "umsatz": 5.59, "gewinn": 2.92, "text": "Ein einziges Resort: Marina Bay Sands. 5,59 Mrd. $ Umsatz, 2,92 Mrd. $ bereinigtes Resort-Ergebnis (EBITDA)." }
+    ]
+  },
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Casino", "icon": "coin", "anteil": 75, "text": "Spieltische und Automaten bringen mit 9,79 Mrd. $ den Großteil des Umsatzes." },
+      { "name": "Hotelzimmer", "icon": "building", "anteil": 11, "text": "Übernachtungen in den eigenen Hotels: 1,42 Mrd. $." },
+      { "name": "Einkaufszentren", "icon": "store", "anteil": 6, "text": "Mieten von Läden in den Einkaufsmeilen der Resorts: 0,80 Mrd. $." },
+      { "name": "Essen und Getränke", "icon": "food", "anteil": 5, "text": "Restaurants und Bars in den Resorts: 0,64 Mrd. $." },
+      { "name": "Kongresse, Sonstiges", "icon": "users", "anteil": 3, "text": "Messen, Veranstaltungen, Handel und übrige Erlöse: 0,36 Mrd. $." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Ein Resort in Singapur bringt 43 % vom Umsatz. Wie viel vom Resort-Ergebnis?",
+    "antwort": 56,
+    "einheit": "%",
+    "text": "2,92 von 5,23 Mrd. $ bereinigtem Resort-Ergebnis (EBITDA) kamen 2025 aus Marina Bay Sands, also rund 56 %."
+  },
+  "staerken": [
+    { "icon": "key", "titel": "Knappe Lizenzen", "kurz": "Casinos darf nicht jeder betreiben.", "text": "In Macau und Singapur vergibt der Staat nur wenige Casino-Lizenzen. Neue Wettbewerber können deshalb nicht einfach ein Resort daneben bauen." },
+    { "icon": "star", "titel": "Marina Bay Sands", "kurz": "Über die Hälfte des Resort-Ergebnisses.", "text": "Das Resort in Singapur erzielte 2025 ein bereinigtes Ergebnis von 2,92 Mrd. $ bei 5,59 Mrd. $ Umsatz, also mehr als 50 Cent je Dollar Umsatz." },
+    { "icon": "store", "titel": "Mehr als Glücksspiel", "kurz": "Hotels, Läden und Kongresse.", "text": "Zimmer, Einkaufszentren, Gastronomie und Kongresse brachten 2025 zusammen rund 3,2 Mrd. $ Umsatz und ziehen auch Gäste an, die nicht spielen." }
+  ],
+  "risiken": [
+    { "icon": "scale", "titel": "Abhängig von zwei Regierungen", "kurz": "Lizenzen, Steuern und Auflagen.", "text": "Macau und Singapur bestimmen Laufzeit der Lizenzen und Höhe der Abgaben. In Singapur kostete eine höhere Steuerstufe im vierten Quartal 2025 rund 44 Mio. $." },
+    { "icon": "globe", "titel": "Abhängig von China", "kurz": "Macau lebt von Gästen vom Festland.", "text": "Reiseregeln, Konjunktur und Politik in China bestimmen, wie viele Gäste nach Macau kommen und wie viel sie dort ausgeben." },
+    { "icon": "down", "titel": "Sinkende Marge in Macau", "kurz": "Mehr Wettbewerb um Spieler.", "text": "Die Ergebnismarge in Macau fiel im vierten Quartal 2025 auf 29,5 % nach 32,2 % im Vorjahr. Das Management nannte das Ergebnis enttäuschend." }
+  ],
+  "quiz": {
+    "frage": "Wo steht das ertragsstärkste Resort von Las Vegas Sands?",
+    "optionen": ["Las Vegas", "Singapur", "Macau"],
+    "richtig": 1,
+    "text": "Marina Bay Sands in Singapur brachte 2025 rund 56 % des bereinigten Resort-Ergebnisses."
+  },
+  "belege": [
+    { "titel": "Las Vegas Sands: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung, Form 8-K)", "url": "https://www.sec.gov/Archives/edgar/data/1300514/000130051426000004/lvs_ex991x12312025.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Las Vegas Sands: 4Q 2025 Earnings Release (PDF)", "url": "https://s28.q4cdn.com/640198178/files/doc_financials/2025/q4/LVS-4Q-2025-Earnings-Release.pdf", "abgerufen": "2026-12-06" },
+    { "titel": "CDC Gaming: Las Vegas Sands reports increases across the board", "url": "https://cdcgaming.com/las-vegas-sands-reports-increases-across-the-board/", "abgerufen": "2026-12-06" }
+  ]
+}
