@@ -300,11 +300,11 @@
   },
   "market-data-refresh.yml": {
    "bundle": "pipeline-daily",
-   "ausnahme": "Kettenkopf der Nacht: pipeline-daily, pipeline-weekly, home-refresh, pages-release und die Materialisierung hoeren per workflow_run auf seinen Namen."
+   "ausnahme": "Kettenkopf der Nacht: pipeline-daily, pipeline-weekly, home-refresh, multi-asset-data, pages-release und die Materialisierung hoeren per workflow_run auf seinen Namen."
   },
   "multi-asset-data.yml": {
    "bundle": "pipeline-daily",
-   "ausnahme": "Market Pulse auf dem Datenzweig, pull_request-Pruefung und Wecker-Takt (Strang O)."
+   "ausnahme": "Market Pulse auf dem Datenzweig, pull_request-Pruefung, Wecker-Takt und Folge auf jeden gruenen Marktdaten-Refresh per workflow_run (Strang O)."
   },
   "ownership-signals.yml": {
    "bundle": "pipeline-weekly",

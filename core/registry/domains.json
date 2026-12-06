@@ -445,7 +445,7 @@
       "role": "Indizes, Zinsen, Rohstoffe, FX und Market Pulse.",
       "producer": "scripts/market/ingest-multi-asset.mjs, build-market-pulse.mjs",
       "workflow": "multi-asset-data.yml",
-      "schedule": "alle 3 Stunden",
+      "schedule": "alle 3 Stunden und nach jedem gruenen Marktdaten-Refresh (workflow_run, nur main)",
       "freshness": { "kind": "hours", "warnAfter": 8, "staleAfter": 26 },
       "consumers": ["Discover (Maerkte)", "Startseite"]
     },
@@ -713,6 +713,69 @@
         "kind": "none"
       },
       "consumers": []
+    },
+    {
+      "id": "shortData",
+      "label": "Leerverkaeufe je Aktie (FINRA, Reg SHO)",
+      "layer": "PRODUCT",
+      "group": "Products",
+      "critical": false,
+      "artifact": "/quant/data/market/short/meta.json",
+      "timestamp": [
+        "generatedAt"
+      ],
+      "asOf": [
+        "asOf"
+      ],
+      "records": "counts.withShortInterest",
+      "role": "Je Aktie der Aktienseite (Discover-Aktienkreis): offene Short-Position zum FINRA-Stichtag (zweimal im Monat) mit Veraenderung, Days to Cover und Verlauf; Short-Quote = Short-Position / ausstehende Aktien (Aktienbasis der Discover-Aktiendatei, gesperrt bei nicht eingerechnetem Split); Anteil des als Leerverkauf gemeldeten Umsatzes (FINRA Reg SHO Daily, letzter Tag, Durchschnitt 5 und 20 Tage); Stand auf der Reg-SHO-Threshold-Liste der Boerse (Nasdaq, NYSE, NYSE American, NYSE Arca). Angaben Dritter, oeffentliche Quellen ohne Schluessel. Kein Score und keine Wertung der Aktie: die Stufe ordnet nur die Hoehe der Short-Quote ein. Scherben je core/identity.js#shardKey unter rows/.",
+      "producer": "products/aktie/producer/build-short-data.mjs --out=quant/data/market/short",
+      "workflow": "pipeline-daily.yml (Teil short)",
+      "schedule": "Di-Sa 02:19 UTC (Teil short), nach der FINRA-Veroeffentlichung des Vortags; nur im Datenzweig data/live",
+      "freshness": {
+        "kind": "sessions",
+        "warnAfter": 2,
+        "staleAfter": 5
+      },
+      "activation": {
+        "state": "ACTIVATING",
+        "decision": "Owner-Auftrag 05.12.2026 (Short-Quoten fuer alle Aktien). Bis zum ersten Lauf auf main fehlt das Artefakt; danach Feld entfernen."
+      },
+      "consumers": [
+        "Aktienseite /aktie/ (Abschnitt Leerverkaeufe) und Aktien-Vorschau (assets/vu-stock-sheet.js#shortOf)"
+      ],
+      "knownGaps": [
+        "Short-Quote nur mit gepruefter Aktienbasis (rund 70 % des Kreises); ohne SEC-Aktienzahl oder bei nicht bestaetigtem Split bleibt sie leer, Short-Position und Days to Cover stehen trotzdem.",
+        "Bezug sind die ausstehenden Aktien, nicht der Free Float (der liegt in keiner Quelle dieses Repositorys vor).",
+        "Reg-SHO-Stand nur fuer Aktien an Boersen, deren Liste gelesen wird; Cboe-Listungen haben keinen Stand.",
+        "FINRA schreibt Aktienklassen zusammen (BRK-B als BRKB); ist das zusammengeschriebene Kuerzel selbst eine Aktie des Kreises, bleibt der Short Interest leer."
+      ]
+    },
+    {
+      "id": "factorMoves",
+      "label": "Stufen der Quant-Eigenschaften im Verlauf",
+      "layer": "PRODUCT",
+      "group": "Quant",
+      "critical": false,
+      "artifact": "/core/data/factor-moves-v1/meta.json",
+      "releaseOnly": true,
+      "timestamp": [
+        "asOf"
+      ],
+      "asOf": [
+        "asOf"
+      ],
+      "records": "counts.tickers",
+      "role": "Je Aktie und Eigenschaft (Verdient gut, Ist gewachsen, Solide Bilanz, Kurs lief gut, Preis im Branchenvergleich, Ruhig fuer die Branche): Stufe des letzten Tagesstands, seit wann sie gilt und die Stufe davor, dazu bestaetigte Wechsel (3 Tagesstaende in Folge auf derselben Seite der bisherigen Stufe). Stufen genau wie die Live-Seite (FactorEvidence.positionOf/bandForPosition) aus den eingefrorenen Tagesstaenden quant/data/product/factor-evidence-history, nur innerhalb einer Methodikversion. feed.json: bestaetigte Wechsel in die Spitzengruppe (Stark/Sehr stark) und aus ihr heraus, letzte 10 Tagesstaende. Keine neue Rechnung am Modell, Beschreibung, keine Empfehlung. Erzeugt im Release-Bau, nur in der Auslieferung, nie im Repository.",
+      "producer": "products/aktie/producer/build-factor-moves.mjs --out=<Verzeichnis>",
+      "workflow": "pages-release.yml (Schritt des Release-Baus, scripts/vu2/build-release.mjs)",
+      "schedule": "mit jeder Auslieferung der Seite",
+      "freshness": {
+        "kind": "none"
+      },
+      "consumers": [
+        "Aktienseite /aktie/ (Quant-Fenster, Stufen im Verlauf; assets/vu-stock-sheet.js#movesOf)"
+      ]
     },
     {
       "id": "dataQualityReport",

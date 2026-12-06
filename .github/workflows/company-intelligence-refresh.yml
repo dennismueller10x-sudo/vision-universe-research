@@ -250,6 +250,11 @@ jobs:
           fi
           node scripts/company_intelligence/production-release.mjs disable || true
           gh workflow run pages-release.yml --ref main -f company_intelligence_off=true
+      # Die Diagnose-Datei kommt in das Artefaktverzeichnis, NICHT als eigener Pfad in die Liste: ein Pfad ausserhalb von ci-refresh/ verschiebt die
+      # gemeinsame Wurzel des Artefakts, health.json liegt dann unter ci-refresh/ und der Refresh-SLO findet keinen Bericht (Befund 05.12.2026, #2630).
+      - name: Driver diagnostics into the artifact directory (best effort)
+        if: always()
+        run: cp "$RUNNER_TEMP/driver-diag.txt" "$RUNNER_TEMP/ci-refresh/driver-diag.txt" 2>/dev/null || true
       - name: Aggregate health only; private state never uploaded as artifact
         if: always()
         uses: actions/upload-artifact@v4
@@ -261,7 +266,7 @@ jobs:
             ${{ runner.temp }}/ci-refresh/candidate-qa.json-failure.png
             ${{ runner.temp }}/ci-refresh/live-qa.json
             ${{ runner.temp }}/ci-refresh/live-qa.json.verify.json
-            ${{ runner.temp }}/driver-diag.txt
+            ${{ runner.temp }}/ci-refresh/driver-diag.txt
             ${{ runner.temp }}/ci-refresh/dispatch-wait.json
             ${{ runner.temp }}/ci-refresh/blocked-by-operator.json
           retention-days: 14

@@ -730,10 +730,32 @@
   }
 
   /**
+   * Handelstage zwischen zwei Datumsangaben nach Boersenkalender: Wochentage
+   * ohne die Feiertage der Boerse (quant/config/market-calendar.json, XNYS).
+   * Dieselbe Zaehlung wie assert-daily-lifecycle-health.mjs (Sitzungen nach
+   * XNYS-Kalender). Vorher zaehlte die Staleness-Regel nur Wochentage: in
+   * einer Feiertagswoche war ein Titel nach 5 Sitzungen schon "6 Tage alt",
+   * verlor fuer einen Tag Faktorzeile, Karte und Seite, waehrend die
+   * Lebenszyklus-Pruefung denselben Stand als aktuell sah (Steuerung
+   * 05.12.2026). Ohne Feiertagsliste bleibt es bei weekdaysBetween.
+   */
+  function sessionsBetween(fromDate, toDate, holidays) {
+    var n = weekdaysBetween(fromDate, toDate);
+    if (!holidays || !holidays.length || n === 0) return n;
+    for (var i = 0; i < holidays.length; i++) {
+      var h = holidays[i], w = new Date(Date.parse(h + "T00:00:00Z")).getUTCDay();
+      if (h > fromDate && h <= toDate && w !== 0 && w !== 6) n--;
+    }
+    return n;
+  }
+
+  /**
    * Beurteilt eine gespeicherte Kursreihe.
    *
    * @param {object} payload  {bars, adjustmentStatus, provenance, ticker, ...}
-   * @param {object} [options] {today, config, tradingDays, expectFactors}
+   * @param {object} [options] {today, config, tradingDays, expectFactors, holidays}
+   *   holidays: Feiertage der Boerse (ISO-Daten); dann zaehlt die
+   *   Staleness-Regel Handelstage statt Wochentage (sessionsBetween).
    * @returns {object} {status, statusReason, findings, metrics}
    */
   function assessSeries(payload, options) {
@@ -764,7 +786,7 @@
 
     /* --- Veraltete letzte Bar ------------------------------------- */
     var last = bars[bars.length - 1] && bars[bars.length - 1].date;
-    var stale = last ? weekdaysBetween(last, today) : null;
+    var stale = last ? sessionsBetween(last, today, options.holidays) : null;
     if (stale !== null && stale > cfg.maxStaleTradingDays) {
       findings.push(finding("error", "stale_last_bar",
         "Die letzte Bar ist vom " + last + " - rund " + stale + " Handelstage alt " +
@@ -961,7 +983,7 @@
       classifyCorporateActions: classifyCorporateActions,
               totalReturnVerdict: totalReturnVerdict, TR_CONTRACT_VERSION: TR_CONTRACT_VERSION,
               TR_DIVIDEND_BAND: TR_DIVIDEND_BAND,
-              weekdaysBetween: weekdaysBetween,
+              weekdaysBetween: weekdaysBetween, sessionsBetween: sessionsBetween,
               assessSeries: assessSeries, assessBatch: assessBatch };
 
   if (isNode) module.exports = api;
