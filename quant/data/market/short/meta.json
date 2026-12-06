@@ -1,6 +1,6 @@
 {
- "schemaVersion": "short-data-1.0.0",
- "generatedAt": "2026-12-05T12:45:31.606Z",
+ "schemaVersion": "short-data-1.1.0",
+ "generatedAt": "2026-12-06T21:31:44.483Z",
  "asOf": "2026-12-04",
  "shortInterestAsOf": "2026-11-13",
  "label": "Short-Daten (Angaben Dritter: FINRA, Nasdaq, NYSE). Keine Empfehlung.",
@@ -91,18 +91,56 @@
    "label": "Gering"
   }
  ],
+ "pressure": {
+  "label": "Short-Druck 0–100: Rang unter den US-Aktien mit Short-Quote und Days to Cover. Beschreibung, keine Empfehlung, kein Quant-Faktor.",
+  "weights": {
+   "q": 0.4,
+   "d": 0.3,
+   "g": 0.2,
+   "v": 0.1
+  },
+  "bands": [
+   {
+    "id": "VERY_HIGH",
+    "min": 90,
+    "label": "Sehr hoch"
+   },
+   {
+    "id": "HIGH",
+    "min": 75,
+    "label": "Hoch"
+   },
+   {
+    "id": "MID",
+    "min": 45,
+    "label": "Mittel"
+   },
+   {
+    "id": "LOW",
+    "min": 0,
+    "label": "Niedrig"
+   }
+  ],
+  "parts": {
+   "q": "Short-Quote",
+   "d": "Days to Cover",
+   "g": "Veränderung zum Stichtag davor",
+   "v": "Short-Anteil am Umsatz, Ø 20 Tage"
+  }
+ },
  "shardBy": "core/identity.js#shardKey",
  "counts": {
-  "universe": 5323,
-  "withVolume": 5227,
-  "withShortInterest": 5310,
-  "withQuote": 3773,
+  "universe": 5320,
+  "withVolume": 5225,
+  "withShortInterest": 5308,
+  "withQuote": 3770,
   "onThresholdList": 34,
   "quoteWithheld": {
    "NO_SHARE_COUNT": 1289,
-   "SPLIT_AFTER_SHARE_COUNT": 235,
+   "SPLIT_AFTER_SHARE_COUNT": 236,
    "IMPLAUSIBLE_ABOVE_SHARES": 13
   },
-  "shards": 631
+  "withPressure": 3770,
+  "shards": 630
  }
 }
