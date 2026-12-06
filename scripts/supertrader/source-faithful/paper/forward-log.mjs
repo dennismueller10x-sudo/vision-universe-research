@@ -4,7 +4,8 @@
  * come out; no network, no file, no clock (the caller passes recordedAt).
  *
  * Record of session t (protocol PIT: only data up to the close of t):
- *   every one of the 11 references runs UNCHANGED (research/sf6-references.mjs, REFERENCE_COSTS = research-v1 costs) on
+ *   every one of the 12 references runs UNCHANGED (paper/paper-references.mjs: the 11 of research/sf6-references.mjs and,
+ *   since 1.3.0, Turtle S2 with correlation limit; REFERENCE_COSTS = research-v1 costs) on
  *   the dataset as known at the close of t, from the window start to t. The record keeps, per reference,
  *     public  counts and hashes only (no ticker, no price, no P&L; interim = counts only): open positions, closed trades,
  *             cumulative setups seen / orders armed / entries (the orders armed at the close of t for t + 1 are the
@@ -21,13 +22,15 @@
  * re-evaluated on the bar).
  */
 import { canonicalJson, sha256 } from '../../snapshot/contract.mjs';
-import { SF6_REFERENCES, REFERENCE_COSTS } from '../research/sf6-references.mjs';
-import { currentPaperProtocol } from '../completion/sf6-paper-protocol-2027-v1_2_0.mjs';
+import { REFERENCE_COSTS } from '../research/sf6-references.mjs';
+import { PAPER_REFERENCES } from './paper-references.mjs';
+import { currentPaperProtocol } from '../completion/sf6-paper-protocol-2027-v1_3_0.mjs';
 import { DQ_POLICIES, PRIMARY_POLICY, quarantineDataset } from '../integrity/discontinuity.mjs';
 import { datasetFromPit } from '../runner/snapshot-input.mjs';
 
-// The log refers to the current protocol version (1.2.0 when present, completion/sf6-paper-protocol-2027-v1_2_0.mjs);
-// window, recording and the four checks are the same in 1.1.0 and 1.2.0, only the pins and the forward path differ.
+// The log refers to the current protocol version (1.3.0, completion/sf6-paper-protocol-2027-v1_3_0.mjs); window,
+// recording and the four checks are the same in 1.1.0, 1.2.0 and 1.3.0; 1.2.0 added the forward path, 1.3.0 the twelfth
+// reference (paper/paper-references.mjs).
 const SF6_PAPER_PROTOCOL = currentPaperProtocol().protocol, sf6PaperProtocolSha256 = currentPaperProtocol().sha256;
 
 export const FORWARD_LOG_VERSION = 'sf6-paper-forward-log-1.0.0';
@@ -110,7 +113,7 @@ function runRef(ref, ds, from, to) {
 }
 
 /** Record of one session: public part (counts and hashes) and sealed part (ids, trade keys). */
-export function sessionRecord(dsAtT, session, { from = SF6_PAPER_PROTOCOL.window.start, refs = SF6_REFERENCES } = {}) {
+export function sessionRecord(dsAtT, session, { from = SF6_PAPER_PROTOCOL.window.start, refs = PAPER_REFERENCES } = {}) {
   const pub = {}, sealed = {};
   for (const ref of refs) {
     const x = runRef(ref, dsAtT, from, session);
@@ -206,7 +209,7 @@ const nextOpenOf = (sessions, t) => { const i = sessions.indexOf(t); return i >=
  *              SINGLE_RUN_PREFIX (fast pre-check: one run to the last session, ledger prefix per session; equal to the
  *              authoritative mode only when no corporate action after t re-scales the adjusted history)
  */
-export function integrityChecks(log, frozen, { from = SF6_PAPER_PROTOCOL.window.start, to = null, refs = SF6_REFERENCES, mode = 'PIT_PER_SESSION', sealedOf = null } = {}) {
+export function integrityChecks(log, frozen, { from = SF6_PAPER_PROTOCOL.window.start, to = null, refs = PAPER_REFERENCES, mode = 'PIT_PER_SESSION', sealedOf = null } = {}) {
   const chain = verifyChain(log);
   const eff = effectiveEntries(log);
   const last = to ?? [...eff.keys()].sort().at(-1) ?? from;
