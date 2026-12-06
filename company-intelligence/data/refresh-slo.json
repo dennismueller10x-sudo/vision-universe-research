@@ -1,18 +1,18 @@
 {
  "schema": 1,
- "asOf": "2026-12-06T17:03:02.759Z",
- "reportAsOf": "2026-12-06T15:26:41Z",
+ "asOf": "2026-12-06T20:58:14.153Z",
+ "reportAsOf": "2026-12-06T18:35:11Z",
  "status": "WARNING",
  "refreshBasis": "BACKLOG_RATIO_FULL_SCOPE",
  "refreshSLO": "WARNING",
  "backlogSLO": "WARNING",
- "backlogRatio": 0.186,
+ "backlogRatio": 0.175,
  "backlogBasis": "AVAILABLE_SOURCES_EXCL_BLOCKED_BY_OPERATOR",
- "backlogRatioRaw": 0.167,
- "dueOverSevenDays": 879,
- "eligibleSources": 5252,
- "dueOverSevenDaysAvailable": 746,
- "eligibleSourcesAvailable": 4004,
+ "backlogRatioRaw": 0.159,
+ "dueOverSevenDays": 835,
+ "eligibleSources": 5251,
+ "dueOverSevenDaysAvailable": 702,
+ "eligibleSourcesAvailable": 4003,
  "dueOverSevenDaysBlocked": 133,
  "blockedByOperator": {
   "sources": 1248,
@@ -27,7 +27,7 @@
  "freezeSLO": "HEALTHY",
  "rollbackFreeze": {
   "state": "VALID",
-  "hoursToExpiry": 84.2,
+  "hoursToExpiry": 80.2,
   "expiresAt": "2026-12-10T05:11:40.000Z"
  },
  "statusDrivers": [
@@ -38,21 +38,21 @@
  "blockedByOperatorSLO": "WARNING",
  "blockedByOperatorState": "MEASURED",
  "blockedByOperatorAsOf": "2026-12-06T04:04:26.539Z",
- "pythonRuntimeSeconds": 1101.856,
+ "pythonRuntimeSeconds": 1100.509,
  "runtimeSLO": "HEALTHY",
  "newsLaneSLO": "HEALTHY",
  "secLaneSLO": "HEALTHY",
  "robotsRun": {
   "failed": 0,
-  "checked": 119,
+  "checked": 103,
   "share": 0,
   "basis": "ROBOTS_TEMPORARY_FAILURE_OF_CHECKED_SOURCES_IN_RUN"
  },
  "robotsRolling3": {
   "runs": 3,
-  "failed": 56,
-  "checked": 394,
-  "share": 0.1421,
+  "failed": 1,
+  "checked": 336,
+  "share": 0.003,
   "slo": "HEALTHY"
  },
  "history": [
@@ -554,6 +554,23 @@
    "blockedByOperatorLongRest": 11,
    "robotsFailed": 0,
    "robotsChecked": 119,
+   "robotsShare": 0
+  },
+  {
+   "asOf": "2026-12-06T18:35:11Z",
+   "status": "WARNING",
+   "backlogRatio": 0.175,
+   "dueOverSevenDays": 835,
+   "eligibleSources": 5251,
+   "blockedByOperatorShare": 0.233,
+   "blockedByOperatorSources": 1248,
+   "backlogRatioRaw": 0.159,
+   "dueOverSevenDaysAvailable": 702,
+   "dueOverSevenDaysBlocked": 133,
+   "blockedByOperatorOverdue": 133,
+   "blockedByOperatorLongRest": 11,
+   "robotsFailed": 0,
+   "robotsChecked": 103,
    "robotsShare": 0
   }
  ],
