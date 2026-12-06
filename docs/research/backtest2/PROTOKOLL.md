@@ -737,6 +737,14 @@ Regeln (Code: `scripts/research/backtest2/monatslauf.mjs`, Lauf `merkmale-monats
 - Kein Produkt, keine Empfehlung, nichts im Frontend. Der Lauf wird je Monat von Hand ausgelöst.
 - Hinweis zu Stufe 2 bis 14: Dort endet die Rechnung mit dem Stichtag 30.09.2026, und dessen Folgemonat reicht nur bis 02.10.2026 (Ende der Gesamtrendite-Reihe). Das betrifft einen von 153 Monaten und ändert kein Urteil.
 
+Mitschrift (Prüfsummen der Listen; Renditen werden je abgeschlossenem Monat nachgetragen):
+
+| Stichtag | Lauf | K5: Regel, Titel | K5 Prüfsumme | MIX: Titel, Kasse | MIX Prüfsumme |
+|---|---|---|---|---|---|
+| 30.11.2026 | 47655911364 | Eigenkapitalquote + günstig nach Free Cashflow + Größe · Pocket Pivot · Top 500 · Käufe nur bei SPY über Linie; 4 Titel | `166108f1…18161` | 71 Titel, 4,6 % | `834356fd…54da2` |
+
+Befund zum ersten Stichtag: Das K5-Depot ist die Fortsetzung des gerechneten Depots, nicht ein Neustart. Weil es Gewinner laufen lässt und nie zurückstellt, liegt ein einzelner Titel bei 93,9 % des Depotwerts; im MIX hat derselbe Titel 31,3 %. Die Rendite von K5 im Rückblick (Stufe 14, A2 mit 5 Titeln) ist damit im Kern die Rendite weniger früh gekaufter Einzeltitel. Das stützt die Einordnung „auffällig, nicht belegt“.
+
 ## 4v. Stufe 15: Quant-Score in Stufen und gelernte Gewichte (06.12.2026, vor dem ersten Lauf festgelegt)
 
 Anlass (Owner 06.12.2026): Ein hoher Quant-Score soll im Rückblick die besten Aktien treffen. Fehlen Daten oder trifft er nicht, soll geprüft werden, wie ein umgebauter Score aussähe. Bekannt aus Stufe 3: Das Depot aus der Näherung des Quant-Scores lag bei 12,6 % p. a. (−1,4 Pp zu SPY).
