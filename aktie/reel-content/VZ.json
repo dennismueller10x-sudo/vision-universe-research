@@ -6,16 +6,35 @@
   "satz": "Einer der drei großen Mobilfunkanbieter der USA, der Privat- und Firmenkunden Handyverträge, Internet und Geräte verkauft.",
   "karte": "Mobilfunknetz der USA",
   "bausteine": [
-    { "icon": "antenna", "name": "Mobilfunk" },
-    { "icon": "home", "name": "Internet" },
-    { "icon": "phone", "name": "Geräte" }
+    {
+      "icon": "antenna",
+      "name": "Mobilfunk"
+    },
+    {
+      "icon": "home",
+      "name": "Internet"
+    },
+    {
+      "icon": "phone",
+      "name": "Geräte"
+    }
   ],
   "segmente": {
     "gj": 2025,
     "einheit": "Mrd. $",
     "items": [
-      { "name": "Privatkunden", "icon": "users", "umsatz": 106.8, "gewinn": 29.6, "text": "Handyverträge, Heim-Internet und Geräte für Haushalte. 106,8 Mrd. $ Umsatz, 29,6 Mrd. $ operativer Gewinn." },
-      { "name": "Geschäftskunden", "icon": "building", "umsatz": 29.1, "gewinn": 2.5, "text": "Mobilfunk, Netze und Datenleitungen für Firmen und Behörden. 29,1 Mrd. $ Umsatz, 2,5 Mrd. $ operativer Gewinn." }
+      {
+        "name": "Privatkunden",
+        "icon": "users",
+        "umsatz": 106.8,
+        "text": "Handyverträge, Heim-Internet und Geräte für Haushalte. 106,8 Mrd. $ Umsatz."
+      },
+      {
+        "name": "Geschäftskunden",
+        "icon": "building",
+        "umsatz": 29.1,
+        "text": "Mobilfunk, Netze und Datenleitungen für Firmen und Behörden. 29,1 Mrd. $ Umsatz."
+      }
     ]
   },
   "schaetzfrage": {
@@ -25,23 +44,65 @@
     "text": "106,8 von 138,2 Mrd. $ Umsatz kamen 2025 aus der Privatkunden-Sparte. Das sind rund 77 %."
   },
   "staerken": [
-    { "icon": "loop", "titel": "Monatliche Verträge", "kurz": "Einnahmen kommen Monat für Monat.", "text": "Der Großteil der Privatkunden hat einen Laufzeitvertrag: 83 % der rund 116 Millionen Anschlüsse der Sparte waren Ende 2025 Vertragsanschlüsse." },
-    { "icon": "home", "titel": "Internet über das Handynetz", "kurz": "5,7 Millionen Funk-Internetkunden.", "text": "Verizon verkauft Heim-Internet über sein Mobilfunknetz. Ende 2025 nutzten das über 5,7 Millionen Kunden." },
-    { "icon": "dollar", "titel": "Hoher Mittelzufluss", "kurz": "20,1 Mrd. $ freier Cashflow 2025.", "text": "Nach Investitionen von 17,0 Mrd. $ blieben 2025 rund 20,1 Mrd. $ freier Cashflow, aus dem Dividende und Schuldendienst bezahlt werden." }
+    {
+      "icon": "loop",
+      "titel": "Monatliche Verträge",
+      "kurz": "Einnahmen kommen Monat für Monat.",
+      "text": "Der Großteil der Privatkunden hat einen Laufzeitvertrag: 83 % der rund 116 Millionen Anschlüsse der Sparte waren Ende 2025 Vertragsanschlüsse."
+    },
+    {
+      "icon": "home",
+      "titel": "Internet über das Handynetz",
+      "kurz": "5,7 Millionen Funk-Internetkunden.",
+      "text": "Verizon verkauft Heim-Internet über sein Mobilfunknetz. Ende 2025 nutzten das über 5,7 Millionen Kunden."
+    },
+    {
+      "icon": "dollar",
+      "titel": "Hoher Mittelzufluss",
+      "kurz": "20,1 Mrd. $ freier Cashflow 2025.",
+      "text": "Nach Investitionen von 17,0 Mrd. $ blieben 2025 rund 20,1 Mrd. $ freier Cashflow, aus dem Dividende und Schuldendienst bezahlt werden."
+    }
   ],
   "risiken": [
-    { "icon": "bank", "titel": "Hohe Schulden", "kurz": "131,1 Mrd. $ unbesicherte Schulden.", "text": "Ende 2025 hatte Verizon 131,1 Mrd. $ unbesicherte Schulden. Steigende Zinsen machen die Refinanzierung teurer." },
-    { "icon": "users", "titel": "Harter Wettbewerb", "kurz": "T-Mobile, AT&T und Kabelfirmen.", "text": "Der US-Mobilfunkmarkt ist weitgehend verteilt. Neue Kunden kommen oft nur über Rabatte und Gerätezuschüsse, das drückt die Marge." },
-    { "icon": "gear", "titel": "Teures Netz, große Übernahme", "kurz": "17,0 Mrd. $ Investitionen im Jahr.", "text": "Das Netz verlangt dauerhaft hohe Investitionen. Dazu kommt die im Januar 2026 abgeschlossene Übernahme des Glasfaseranbieters Frontier, die eingegliedert werden muss." }
+    {
+      "icon": "bank",
+      "titel": "Hohe Schulden",
+      "kurz": "131,1 Mrd. $ unbesicherte Schulden.",
+      "text": "Ende 2025 hatte Verizon 131,1 Mrd. $ unbesicherte Schulden. Steigende Zinsen machen die Refinanzierung teurer."
+    },
+    {
+      "icon": "users",
+      "titel": "Harter Wettbewerb",
+      "kurz": "T-Mobile, AT&T und Kabelfirmen.",
+      "text": "Der US-Mobilfunkmarkt ist weitgehend verteilt. Neue Kunden kommen oft nur über Rabatte und Gerätezuschüsse, das drückt die Marge."
+    },
+    {
+      "icon": "gear",
+      "titel": "Teures Netz, große Übernahme",
+      "kurz": "17,0 Mrd. $ Investitionen im Jahr.",
+      "text": "Das Netz verlangt dauerhaft hohe Investitionen. Dazu kommt die im Januar 2026 abgeschlossene Übernahme des Glasfaseranbieters Frontier, die eingegliedert werden muss."
+    }
   ],
   "quiz": {
     "frage": "Welche Sparte bringt bei Verizon den meisten Umsatz?",
-    "optionen": ["Geschäftskunden", "Privatkunden", "Beide gleich viel"],
+    "optionen": [
+      "Geschäftskunden",
+      "Privatkunden",
+      "Beide gleich viel"
+    ],
     "richtig": 1,
     "text": "Privatkunden brachten 2025 mit 106,8 Mrd. $ mehr als dreimal so viel Umsatz wie Geschäftskunden (29,1 Mrd. $)."
   },
   "belege": [
-    { "titel": "Verizon: Jahresbericht 2025 (Form 10-K, Sparten-Umsätze und Sparten-Ergebnisse)", "url": "https://www.sec.gov/Archives/edgar/data/0000732712/000073271226000007/vz-20251231.htm", "abgerufen": "2026-12-06" },
-    { "titel": "Verizon: Mitteilung zum vierten Quartal und Gesamtjahr 2025", "url": "https://www.verizon.com/about/sites/default/files/verizon-4Q25-earnings-press-release.pdf", "abgerufen": "2026-12-06" }
+    {
+      "titel": "Verizon: Jahresbericht 2025 (Form 10-K, Sparten-Umsätze und Sparten-Ergebnisse)",
+      "url": "https://www.sec.gov/Archives/edgar/data/0000732712/000073271226000007/vz-20251231.htm",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "Verizon: Mitteilung zum vierten Quartal und Gesamtjahr 2025",
+      "url": "https://www.verizon.com/about/sites/default/files/verizon-4Q25-earnings-press-release.pdf",
+      "abgerufen": "2026-12-06"
+    }
   ]
 }

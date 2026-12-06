@@ -1,0 +1,58 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "HPQ",
+  "stand": "2026-12-06",
+  "hook": "Computer bringen den Umsatz, *Tinte* bringt den Gewinn.",
+  "satz": "HP baut Notebooks, PCs und Drucker für Firmen und Privatleute und verdient besonders gut an Tinte und Toner zum Nachfüllen.",
+  "karte": "PCs, Drucker und Tinte",
+  "bausteine": [
+    { "icon": "chip", "name": "Computer" },
+    { "icon": "box", "name": "Drucker" },
+    { "icon": "drop", "name": "Tinte & Toner" }
+  ],
+  "segmente": {
+    "gj": 2026,
+    "einheit": "Mrd. $",
+    "items": [
+      { "name": "Computer", "icon": "chip", "umsatz": 43.98, "gewinn": 1.93, "text": "Notebooks, PCs und Zubehör für Firmen und Privatkunden. 43,98 Mrd. $ Umsatz, 1,93 Mrd. $ operativer Gewinn." },
+      { "name": "Druck", "icon": "box", "umsatz": 16.55, "gewinn": 3.08, "text": "Drucker sowie Tinte und Toner. 16,55 Mrd. $ Umsatz, 3,08 Mrd. $ operativer Gewinn." }
+    ]
+  },
+  "geldquellen": {
+    "gj": 2026,
+    "items": [
+      { "name": "Firmen-Computer", "icon": "building", "anteil": 53, "text": "Notebooks und PCs für Unternehmen und Behörden. 32,2 Mrd. $ Umsatz." },
+      { "name": "Privat-Computer", "icon": "home", "anteil": 20, "text": "Notebooks und PCs für Privatleute. 11,8 Mrd. $ Umsatz." },
+      { "name": "Tinte und Toner", "icon": "drop", "anteil": 18, "text": "Nachfüllware für Drucker, die schon beim Kunden stehen. 10,8 Mrd. $ Umsatz." },
+      { "name": "Firmen-Drucker", "icon": "box", "anteil": 8, "text": "Bürodrucker und große Druckmaschinen für Betriebe. 4,6 Mrd. $ Umsatz." },
+      { "name": "Privat-Drucker", "icon": "store", "anteil": 2, "text": "Drucker für zu Hause. 1,1 Mrd. $ Umsatz." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Druck bringt 27 % vom Umsatz. Wie viel vom Gewinn der beiden Sparten?",
+    "antwort": 61,
+    "einheit": "%",
+    "text": "3,08 von 5,0 Mrd. $ operativem Gewinn der beiden Sparten kamen im Geschäftsjahr 2026 aus dem Druck, rund 61 %."
+  },
+  "staerken": [
+    { "icon": "drop", "titel": "Nachfüllgeschäft", "kurz": "Jeder Drucker braucht Nachschub.", "text": "Tinte und Toner brachten im Geschäftsjahr 2026 mit 10,8 Mrd. $ fast zwei Drittel vom Umsatz der Drucksparte." },
+    { "icon": "building", "titel": "Firmenkunden tragen", "kurz": "Über die Hälfte vom Umsatz.", "text": "Computer für Unternehmen und Behörden brachten 32,2 von 60,5 Mrd. $ Umsatz. Firmen ersetzen ihre Geräte in festen Abständen." },
+    { "icon": "up", "titel": "Umsatz gewachsen", "kurz": "Plus 9,5 % im Geschäftsjahr 2026.", "text": "Der Konzernumsatz stieg im Geschäftsjahr bis Ende Oktober 2026 um 9,5 % auf 60,5 Mrd. $, getragen vom Computergeschäft." }
+  ],
+  "risiken": [
+    { "icon": "pct", "titel": "Dünne Marge bei Computern", "kurz": "Gut 4 $ je 100 $ Umsatz.", "text": "Im Computergeschäft blieben 1,93 Mrd. $ operativer Gewinn bei 43,98 Mrd. $ Umsatz. Höhere Kosten für Bauteile oder Zölle schlagen schnell durch." },
+    { "icon": "down", "titel": "Weniger gedruckt", "kurz": "Die Menge an Tinte und Toner sinkt.", "text": "Der Umsatz der Drucksparte ging im vierten Quartal um 1 % zurück. HP nennt geringere Mengen bei Tinte und Toner als Grund." },
+    { "icon": "users", "titel": "Harter Wettbewerb", "kurz": "Lenovo, Dell und Apple.", "text": "PCs verschiedener Hersteller sind technisch ähnlich. Kunden vergleichen stark über den Preis, das begrenzt den Spielraum bei den Margen." }
+  ],
+  "quiz": {
+    "frage": "Welche Sparte bringt bei HP mehr operativen Gewinn?",
+    "optionen": ["Computer", "Druck", "Beide gleich"],
+    "richtig": 1,
+    "text": "Druck brachte 3,08 Mrd. $ operativen Gewinn, Computer 1,93 Mrd. $, bei viel mehr Umsatz."
+  },
+  "belege": [
+    { "titel": "HP Inc.: Ergebnisse Geschäftsjahr 2026 und viertes Quartal (Form 8-K, Anlage 99.1, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/0000047217/000004721726000054/hp103126exhibit991q426.htm", "abgerufen": "2026-12-06" },
+    { "titel": "HP Inc. Reports Fiscal 2026 Full Year and Fourth Quarter Results (Pressemitteilung, Finviz)", "url": "https://finviz.com/news/427100/hp-inc-reports-fiscal-2026-full-year-and-fourth-quarter-results-announces-dividend-increase", "abgerufen": "2026-12-06" },
+    { "titel": "HP Inc.: Mitschrift der Telefonkonferenz zum vierten Quartal 2026 (PDF)", "url": "https://s203.q4cdn.com/918857832/files/content_files/Q4-2026_HP-Inc_Earnings-Transcript.pdf", "abgerufen": "2026-12-06" }
+  ]
+}
