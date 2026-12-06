@@ -165,3 +165,19 @@ html[data-md-view=gespeichert] .md-only-watch,html[data-md-view=watchlist] .md-o
 .md a:focus-visible,.md button:focus-visible,.md-undo:focus-visible{outline:2px solid var(--vu-focus-ring,#101318);outline-offset:2px;border-radius:10px}
 .md-wl,.md-tile,.md-learn,.md-fd-h,.md-fd-r,.md-row{transition:transform .12s;-webkit-tap-highlight-color:transparent}
 .md-tile:active,.md-learn:active,.md-row:active{transform:scale(.97)}
+
+/* Auswahl der Welten über „Was sich getan hat“ und Kursschwellen (Owner 06.12.2026). Schalter 44 px hoch, an = gefüllt. */
+.md-filter{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}
+.md-filter .md-chip{min-height:44px;padding:0 14px;border-radius:99px;border:1px solid var(--md-box);background:transparent;color:var(--md-mut);font:inherit;font-weight:700;font-size:13px;display:inline-flex;align-items:center;cursor:pointer}
+.md-filter .md-chip.is-on{background:var(--md-box);color:inherit}
+.md-filter .md-chip:not(.is-on){text-decoration:line-through}
+.md-alarm .ka-st-list{list-style:none;margin:0;padding:0}
+.md-alarm-form{margin-top:12px;display:grid;gap:10px}
+.md-alarm .ka-muted{margin:10px 0 0;font-size:13px}
+/* .md button setzt Schaltflächen zurück; im Abschnitt Kursschwellen sind sie echte Schaltflächen (44 px, erkennbar). */
+.md .md-alarm .ka-btn{min-height:44px;padding:0 16px;border-radius:99px;background:var(--md-box);font-weight:700;font-size:14px;display:inline-flex;align-items:center;justify-content:center;text-align:center}
+.md .md-alarm .md-alarm-form .ka-btn{width:100%;background:var(--md-on);color:var(--md-onink)}
+.md-alarm .ka-st-t .ka-link{text-decoration:underline;text-underline-offset:3px}
+.md-alarm label{display:block;font-size:12px;font-weight:700;color:var(--md-mut);margin:0 0 6px}
+.md-filter-h{align-self:center;font-size:12px;font-weight:700;color:var(--md-mut);margin-right:2px}
+@media (min-width:760px){.md-alarm-form{grid-template-columns:1.2fr 1fr 1fr auto;align-items:end}.md-alarm-form .ka-actions{margin:0}}

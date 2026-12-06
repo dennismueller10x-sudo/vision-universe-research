@@ -9,8 +9,10 @@
    Kontos, mit Abmeldelink in jeder Mail. Eigener, ausdrücklicher Wunsch (Wortlaut vom Worker, CONSENT) – kein Newsletter.
    Kursschwelle: veröffentlichter Tagesschluss in der Währung des Listings; löst einmal aus und ruht, bis das Konto sie
    wieder aktiviert.
-   Eingebaut, AUS bis zur E-Mail-Abnahme (docs/accounts/BREVO.md Abschnitt C): ALARME_KONTO schaltet gemeinsam mit dem
-   Worker (VU_WATCHLIST_ALERTS_ENABLED) und der Migration (supabase/prepared/watchlist_alerts.sql). Aus: keine Anfrage,
+   Seit 06.12.2026 AN fuer die Kursschwellen (Owner: Auswertung im Dashboard, keine E-Mail); der Zustellweg E-Mail bleibt
+   verborgen, solange der Konto-Dienst ihn nicht anbietet (email.enabled, VU_ALERT_EMAIL_ENABLED). Dieselbe Datei zeichnet den
+   Abschnitt in /konto/einstellungen/ und in /mein-dashboard/ (gleiche Kennungen). ALARME_KONTO schaltet gemeinsam mit dem
+   Worker (VU_WATCHLIST_ALERTS_ENABLED) und der Migration (supabase/migrations/20261206120000_watchlist_alerts.sql). Aus: keine Anfrage,
    Abschnitt verborgen. Texte nach docs/legal/WORTWAHL.md: beschreiben, keine Aufforderung.
    UMD: Browser globalThis.VUAlarme, Node module.exports (konto/tests/alarme.test.mjs).
    ========================================================================= */
@@ -22,7 +24,7 @@
 })(typeof globalThis !== 'undefined' ? globalThis : this, function (root) {
   'use strict';
   /* Frontend-Schalter (Vertragstest workers/vu-account/tests/alerts.test.mjs: nur gemeinsam mit dem Worker). */
-  var ALARME_KONTO = false;
+  var ALARME_KONTO = true;
   /* key = Art in alert_email_settings.types (workers/vu-account/src/alerts.mjs#EMAIL_TYPES); Titel wie konto/push-settings.js. */
   var TYPES = [
     { key: 'PRICE_THRESHOLD', title: 'Kursschwellen', sub: 'Tagesschluss über oder unter deinem Wert' },
@@ -45,6 +47,7 @@
     noTitles: 'Kursschwellen gibt es für Titel deiner Watchlist. Merke zuerst eine Aktie.',
     noThresholds: 'Noch keine Kursschwelle angelegt.',
     invalid: 'Bitte gib einen Kurs größer als 0 ein (höchstens 1.000.000, höchstens vier Nachkommastellen).',
+    title: 'Kursschwellen', titleMail: 'Alarme per E-Mail und Kursschwellen',
     reactivate: 'Wieder aktivieren', remove: 'Entfernen'
   };
   var MESSAGES = {
@@ -86,10 +89,11 @@
     var status = !on ? TEXT.off : e.available !== true ? TEXT.notReady
       : 'Sammelmail an ' + (e.address || 'die Adresse deines Kontos') + ', höchstens eine am Tag.';
     return {
-      email: { available: e.available === true, address: e.address || null, consent: e.consent || null, status: status,
+      email: { enabled: e.enabled === true, available: e.available === true, address: e.address || null, consent: e.consent || null, status: status,
         rows: TYPES.map(function (t) { return { key: t.key, title: t.title, sub: t.sub, on: types[t.key] === true }; }) },
       thresholds: ((alerts && alerts.thresholds) || []).map(function (t) { var l = thresholdLine(t); return { id: t.id, ticker: t.ticker, label: l.label, status: l.status, active: l.active }; }),
       titles: titles,
+      fired: ((alerts && alerts.thresholds) || []).filter(function (t) { return t.active !== true; }).length,
       limit: (alerts && alerts.limits && alerts.limits.thresholds) || 0
     };
   }
@@ -110,7 +114,15 @@
     var save = doc.getElementById('alarme-email-save'), tl = doc.getElementById('alarme-thresholds'), form = doc.getElementById('alarme-threshold-form');
     var tstatus = doc.getElementById('alarme-threshold-status');
     var again = function (next) { render(doc, A, next, watch); };
-    status.textContent = m.email.status;
+    /* Zustellweg E-Mail (Owner 06.12.2026: ausgeschaltet, Kursschwellen im Dashboard): Der Teil erscheint nur, wenn der
+       Konto-Dienst ihn anbietet (email.enabled) und die Seite ihn traegt. Das Dashboard traegt nur die Kursschwellen. */
+    var mail = m.email.enabled && !!list, part = doc.getElementById('alarme-email-part'), title = doc.getElementById('alarme-title');
+    if (part) part.hidden = !mail;
+    if (title && part) title.textContent = mail ? TEXT.titleMail : TEXT.title;
+    if (status) { status.textContent = mail ? m.email.status : ''; status.hidden = !mail; }
+    var fired = doc.getElementById('alarme-fired');
+    if (fired) fired.textContent = m.fired ? m.fired + ' ausgelöst' : '';
+    if (mail) {
     consent.textContent = m.email.consent ? m.email.consent.text : '';
     list.textContent = '';
     m.email.rows.forEach(function (r) {
@@ -129,6 +141,7 @@
         data.email = r.data.email; again(data); doc.getElementById('alarme-status').textContent = TEXT.saved + ' ' + model(data, watch).email.status;
       });
     };
+    }
     tl.textContent = '';
     if (!m.thresholds.length) tl.append(el(doc, 'li', 'ka-muted', TEXT.noThresholds));
     m.thresholds.forEach(function (t) {

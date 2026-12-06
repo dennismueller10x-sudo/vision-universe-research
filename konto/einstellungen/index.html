@@ -51,14 +51,16 @@
 <p class="ka-hint">Meldungen beschreiben Regel-Ergebnisse der Methode, für alle gleich. Forschung, nicht zertifiziert. Keine Empfehlung. <a class="ka-link" href="/supertrader/">Zum Supertrader</a></p>
 </section>
 <section class="ka-card ka-st" id="alarme" hidden aria-labelledby="alarme-title">
-<h2 id="alarme-title">Alarme per E-Mail und Kursschwellen</h2>
-<p class="ka-muted" id="alarme-status" role="status" aria-live="polite"></p>
+<h2 id="alarme-title">Kursschwellen</h2>
+<p class="ka-muted" id="alarme-status" role="status" aria-live="polite" hidden></p>
+<div id="alarme-email-part" hidden>
 <h3 class="ka-legend">Zustellweg E-Mail je Alarm-Art</h3>
 <div id="alarme-email"></div>
 <p class="ka-hint" id="alarme-consent"></p>
 <div class="ka-actions"><button class="ka-btn ka-btn--secondary" type="button" id="alarme-email-save">E-Mail-Zustellung speichern</button></div>
 <p class="ka-hint">Höchstens eine Sammelmail am Tag mit allen Ereignissen zu Titeln deiner Watchlist, mit Stichtag und Abmeldelink. Kein Newsletter. Eine Nachricht beschreibt, dass eine Regel erfüllt ist oder sich Daten geändert haben, und ist keine Kauf- oder Verkaufsaufforderung. Den Zustellweg App stellst du oben unter „Benachrichtigungen“ ein.</p>
 <h3 class="ka-legend">Kursschwellen</h3>
+</div>
 <ul class="ka-st-list" id="alarme-thresholds"></ul>
 <form id="alarme-threshold-form" novalidate hidden>
 <div class="ka-field"><label for="alarme-threshold-title">Titel deiner Watchlist</label><select class="ka-input" id="alarme-threshold-title"></select></div>

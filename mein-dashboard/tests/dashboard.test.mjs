@@ -29,7 +29,12 @@ test('nur nach Anmeldung, nur bestehende Schnittstellen, keine eigene Datenhaltu
   // Abmelden liegt seit dem Redesign im Konto (E07, Platz 3 der Leiste), nicht mehr in einer Link-Zeile hier.
   assert.deepEqual([...new Set(calls)], ['/v1/me', '/v1/session', '/v1/watchlist', '/v1/watchlist/import',
     '/v1/watchlist/items', '/v1/watchlist/items/remove'], 'nur die vorhandenen Konto- und Watchlist-Aufrufe');
-  assert.ok(!/localStorage\.setItem/.test(code), 'schreibt nichts in den Browser-Speicher (liest nur die lokalen Listen)');
+  // Eine einzige Ausnahme (Owner 06.12.2026): die Auswahl, welche Welten unter „Was sich getan hat“ erscheinen, eine reine
+  // Anzeige-Einstellung wie das Erscheinungsbild. Keine Aktie, kein Kurs, keine Liste; die lokalen Listen bleiben nur gelesen.
+  const writes = [...code.matchAll(/localStorage\.setItem\(([A-Z_]+|'[^']*')/g)].map(m => m[1]);
+  assert.deepEqual(writes, ['FILTER_KEY'], 'schreibt nur die Welten-Auswahl in den Browser-Speicher');
+  assert.match(code, /FILTER_KEY = 'vu-dashboard-event-filter-v1'/);
+  assert.match(code, /localStorage\.setItem\(FILTER_KEY, JSON\.stringify\(E\.hiddenWorlds\(hidden\)\)\)/, 'gespeichert wird nur die geprüfte Liste der Welten');
   assert.match(code, /W\.legacyTickers/, 'lokale Listen ueber dieselbe Leseregel wie /konto/watchlist/');
   assert.ok(!/insertAdjacentHTML|document\.write|outerHTML/.test(code), 'kein freies HTML');
   // innerHTML nur an einer Stelle (markup) und nur mit Ausgabe der Bausteine (VUUI maskiert jede Eingabe; VUChart.sparkline nur Zahlen).
