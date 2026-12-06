@@ -43,17 +43,11 @@ export async function bundleDiscover({root,output,readSource = p => readFile(res
   }
   await flush();html=html.replace(template[0],template[0].replace(template[2],body));
  }
- // Vorladen der Startbuendel (Ladezeit 21.11.2026): die Skripte des Starts werden erst nach dem Parse-Ende
- // eingehaengt (dx-start-Weiche in index.html), also nach dem parserblockierenden site-navigation.js. Ein Preload im
- // Kopf startet ihre Uebertragung zusammen mit dem CSS; Reihenfolge und Ausfuehrung bleiben unveraendert, die
- // Request-Zahl ebenfalls (der Preload wird vom spaeteren Skript-Tag verbraucht). Nur dx-start, nie die lazy-Gruppen.
- const startPreload=chunks.filter(c=>/^discover\/delivery\/dx-start-\d+\.js$/.test(c.path)).map(c=>{
-  const tag=html.match(new RegExp('<script src="(/'+c.path.replace(/[.]/g,'\\.')+'\\?v=[0-9a-f]+)"></script>'));
-  return tag?'<link rel="preload" href="'+tag[1]+'" as="script">':'';
- }).join('');
- if(startPreload&&!/rel="preload" href="\/discover\/delivery\//.test(html)){
-  const at=html.indexOf('<link rel="stylesheet"');
-  if(at>=0)html=html.slice(0,at)+startPreload+html.slice(at);
- }
+ // KEIN Vorladen der Startbuendel (Ladezeit 06.12.2026, Rueckbau des Preloads vom 21.11.): Die Skripte des Starts werden erst nach dem Parse-Ende
+ // eingehaengt (dx-start-Weiche in index.html), also nach dem parserblockierenden site-navigation.js. Ein Preload im Kopf startete ihre
+ // Uebertragung zusammen mit CSS, Schrift und Navigationsskript; die vier Buendel (~300 KB uebertragen) teilten sich die 1,6-Mbit/s-Leitung,
+ // der Inhalt stand erst nach 2,0 s, die Schrift kam danach (Tausch, groesserer LCP-Kandidat, Live 3,46 s). fetchpriority="low" half live nicht
+ // (Messung 06.12. 07:21: Zeiten unveraendert; der Rand ordnet die Uebertragung nicht nach Prioritaet). Ohne Preload holen die Buendel erst
+ // nach dem Parse-Ende, wenn CSS, Schrift und Navigation da sind; die Leitung bleibt voll, das letzte Buendel kommt nicht spaeter.
  await writeFile(page,html);return chunks;
 }
