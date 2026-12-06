@@ -36,6 +36,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { createRequire } from "node:module";
 import { ohneKarte } from "./not-delivered.mjs";
+import { loadThemeMembership } from "./theme-membership-input.mjs";
 import { MAJOR_GROUPS, SECTORS, sectorFromSic } from "../../products/screener/producer/sic.mjs";
 
 const require = createRequire(import.meta.url);
@@ -104,26 +105,35 @@ const THEMES = readJSON(join(root, "discover", "config", "themes.json"));
    ist das die vollstaendige, ranglose Zugehoerigkeit: die Grundlage fuer
    einen spaeteren Filter/Screener nach Themenwelt, der jeden Titel
    findet und nicht nur die Spitze einer Reihe. */
+/* Zugehoerigkeit nach Regel (Owner 06.12.2026, discover/engines/theme-membership.js): zwei Stufen. "kern" = Liste,
+   Branchencode oder tragender Bezug in der Geschaeftsbeschreibung; "erweitert" = deutlicher Bezug. Ein Feld je Aktie
+   (stock.themes mit tier), das Discover, Screener und alle weiteren Bereiche lesen. */
+const THEME_MEMBERSHIP = loadThemeMembership(root);
 const THEME_INDEX = (function () {
-  const map = new Map();
-  for (const t of THEMES.themes || []) {
-    for (const symbol of t.tickers || []) {
-      if (!map.has(symbol)) map.set(symbol, []);
-      map.get(symbol).push({ id: t.id, rowId: "thema-" + t.id, title: t.title, world: t.world || null });
-    }
+  const map = new Map(), byId = new Map((THEMES.themes || []).map((t) => [t.id, t]));
+  for (const symbol of Object.keys(THEME_MEMBERSHIP.byTicker)) {
+    /* Kern vor erweitert, sonst Reihenfolge der Themenliste. */
+    const ms = THEME_MEMBERSHIP.byTicker[symbol];
+    map.set(symbol, ms.filter((m) => m.tier === "kern").concat(ms.filter((m) => m.tier !== "kern")).map((m) => {
+      const t = byId.get(m.id);
+      return { id: t.id, rowId: "thema-" + t.id, title: t.title, world: t.world || null, tier: m.tier };
+    }));
   }
   return map;
 })();
 
 /* Die Reihen: die der Methodik plus eine je Themenwelt. Themenreihen
    entstehen aus derselben Maschine wie alle anderen (buildRow) - mit
-   einer Aufnahmeregel, die "steht in der Themenliste" heisst, und einer
-   Sortierung nach Kennzahl. Was auf der Karte steht, ist gerechnet. */
+   einer Aufnahmeregel, die "gehoert zum Kern des Themas" heisst, und einer
+   Sortierung nach Kennzahl. Was auf der Karte steht, ist gerechnet. Die Reihe
+   liefert die ersten THEME_ROW_LIMIT Karten; coverage.matched und
+   themeMembers zaehlen alle, die vollstaendige Liste zeigt der Screener. */
+const THEME_ROW_LIMIT = 50;
 function themeRows() {
   return (THEMES.themes || []).map((t) => ({
     id: "thema-" + t.id, title: t.title, subtitle: t.lead, theme: t.id, editorial: true,
-    sort: "leadershipScore", direction: "desc", limit: 30, require: ["leadershipScore"],
-    filter: "thema", tickers: t.tickers, world: t.world || "sectors", microRange: "6M",
+    sort: "leadershipScore", direction: "desc", limit: THEME_ROW_LIMIT, require: ["leadershipScore"],
+    filter: "thema", tickers: THEME_MEMBERSHIP.byTheme[t.id].kern, erweitert: THEME_MEMBERSHIP.byTheme[t.id].erweitert, world: t.world || "sectors", microRange: "6M",
     minMembers: isNum(THEMES.minMembers) ? THEMES.minMembers : 5
   }));
 }
@@ -1295,6 +1305,12 @@ function rowMembers(universe, rowId) {
   }
   return MEMBER_CACHE.get(key);
 }
+function themeMemberCounts(universe, config) {
+  const kern = new Set(config.tickers || []), erw = new Set(config.erweitert || []);
+  let k = 0, e = 0;
+  for (const s of universe.stocks) { if (kern.has(s.symbol)) k++; else if (erw.has(s.symbol)) e++; }
+  return { kern: k, erweitert: e, rule: THEME_MEMBERSHIP.version };
+}
 function buildRow(universe, config) {
   const sets = (config.memberOf || []).map((id) => rowMembers(universe, id));
   const memberCount = (sym) => sets.reduce((n, set) => n + (set.has(sym) ? 1 : 0), 0);
@@ -1399,6 +1415,8 @@ function buildRow(universe, config) {
     microRange: config.microRange || "6M",
     rule: config.rule || null,
     theme: config.theme || null,
+    /* Themenreihen: alle Aktien des Universums je Stufe (nicht nur die mit Karte). */
+    ...(config.filter === "thema" ? { themeMembers: themeMemberCounts(universe, config) } : {}),
     editorial: config.editorial === true,
     coverage: {
       universeSize: universe.stocks.length,
@@ -2254,7 +2272,7 @@ for (const universe of universes) {
     rowsById.set(config.id, Object.assign({}, row, { config }));
     rows.push({ rowId: row.rowId, title: row.title, subtitle: row.subtitle,
                 returned: row.coverage.returned, matched: row.coverage.matched,
-                theme: config.theme || null,
+                theme: config.theme || null, ...(row.themeMembers ? { themeMembers: row.themeMembers } : {}),
                 /* Karten, die mit dem letzten Handelstag neu in der Reihe stehen (Regel 3 der Startseite). */
                 neu: row.cards.filter((c) => c.firstSeen && c.firstSeen === universe.asOf).length });
   }
@@ -2624,8 +2642,10 @@ const meta = {
   home: homeIndex,
   editorial: {
     recognition: { entries: Object.keys(RECOGNITION).length, source: "discover/config/company-recognition.json" },
-    themes: (THEMES.themes || []).map((t) => ({ id: t.id, title: t.title, members: t.tickers.length })),
-    note: "Bekanntheit und Themen sind redaktionelle Zuordnungen. Sie entscheiden nie, ob ein Titel " +
+    themes: (THEMES.themes || []).map((t) => ({ id: t.id, title: t.title, members: t.tickers.length,
+      kern: THEME_MEMBERSHIP.byTheme[t.id].kern.length, erweitert: THEME_MEMBERSHIP.byTheme[t.id].erweitert.length })),
+    themeRule: { version: THEME_MEMBERSHIP.version, rules: "discover/config/theme-rules.json" },
+    note: "Bekanntheit ist eine redaktionelle Zuordnung, Themen folgen der Regel in themeRule (Liste, Branchencode, Geschäftsbeschreibung). Sie entscheiden nie, ob ein Titel " +
           "in einer Reihe steht - nur, wie weit vorn er innerhalb der qualifizierten Titel gezeigt wird."
   },
   generatedAt: new Date().toISOString(),

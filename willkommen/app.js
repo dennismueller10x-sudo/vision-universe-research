@@ -172,7 +172,7 @@
     var cards = ((row && row.cards) || []).filter(function (c) { return c && c.changePercent && isNum(c.changePercent.value); });
     if (cards.length < 3) return null;
     var up = cards.filter(function (c) { return c.changePercent.value > 0; }).length;
-    return { up: up, total: cards.length, text: up + ' von ' + cards.length + ' Aktien im Thema lagen am ' + formatShort(row.asOf).slice(0, 6) + ' im Plus.' };
+    return { up: up, total: cards.length, text: up + ' von ' + cards.length + ' gezeigten Aktien im Thema lagen am ' + formatShort(row.asOf).slice(0, 6) + ' im Plus.' };
   }
   function validBriefing(b) {
     if (!b || b.schema !== 'vu-marktbriefing-app-1' || !/^\d{4}-\d{2}-\d{2}$/.test(b.session || '') || !b.title) return false;

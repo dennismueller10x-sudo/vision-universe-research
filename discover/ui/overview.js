@@ -151,7 +151,8 @@
     var EX = global.VUCore && global.VUCore.Exchanges, exchange = d.exchange && EX && EX.label ? EX.label(d.exchange) : d.exchange;
     var meta = [d.sector, exchange ? (d.sector ? exchange : "Börse: " + exchange) : null, isNum(shares) ? num(shares / 1e9, 1) + " Mrd. Aktien" : null].filter(Boolean).join(" · ");
     var chips = (d.themes || []).slice(0, 8).map(function (th, i) {
-      return '<a class="vu-chip' + (i ? "" : " vu-chip--lime") + '" href="#/c/' + esc(universe) + "/" + esc(th.rowId) + '">' + esc(titleCase(th.title)) + "</a>";
+      var erw = th.tier === "erweitert"; /* erweiterter Kreis: Bezug in der Geschäftsbeschreibung, nicht tragend */
+      return '<a class="vu-chip' + (i || erw ? "" : " vu-chip--lime") + '"' + (erw ? ' title="Erweiterter Kreis: Das Thema steht in der Geschäftsbeschreibung, trägt das Geschäft aber nicht."' : "") + ' href="#/c/' + esc(universe) + "/" + esc(th.rowId) + '">' + esc(titleCase(th.title)) + "</a>";
     }).join("");
     var text = d.description || d.was;
     if (!text && !meta) return "";
