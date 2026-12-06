@@ -1,0 +1,48 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "TDG",
+  "stand": "2026-12-06",
+  "hook": "Von 100 Dollar Umsatz bleiben über 50 als *Ergebnis* hängen.",
+  "satz": "Ein Hersteller spezieller Flugzeugteile wie Pumpen, Ventile und Verriegelungen, der vor allem am Ersatzteilgeschäft verdient.",
+  "karte": "Spezialteile für Flugzeuge",
+  "bausteine": [
+    { "icon": "plane", "name": "Flugzeugteile" },
+    { "icon": "loop", "name": "Ersatzteile" },
+    { "icon": "shield", "name": "Rüstung" }
+  ],
+  "segmente": {
+    "gj": 2026,
+    "einheit": "Mio. $",
+    "items": [
+      { "name": "Power & Control", "icon": "bolt", "umsatz": 5773, "gewinn": 3098, "text": "Teile, die Energie erzeugen und steuern: Pumpen, Ventile, Antriebe, Elektronik. 5.773 Mio. $ Umsatz, 3.098 Mio. $ EBITDA laut Firma." },
+      { "name": "Airframe", "icon": "plane", "umsatz": 4603, "gewinn": 2499, "text": "Teile für Rumpf und Kabine: Verriegelungen, Gurte, Cockpit-Technik. 4.603 Mio. $ Umsatz, 2.499 Mio. $ EBITDA laut Firma." },
+      { "name": "Non-aviation", "icon": "factory", "umsatz": 181, "gewinn": 79, "text": "Teile für Kunden außerhalb der Luftfahrt. 181 Mio. $ Umsatz, 79 Mio. $ EBITDA laut Firma." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent vom Umsatz stammen aus Teilen, die TransDigm selbst entwickelt hat?",
+    "antwort": 90,
+    "einheit": "%",
+    "text": "Rund 90 % des Umsatzes im Geschäftsjahr 2026 kamen laut Jahresbericht aus eigenen, geschützten Produkten."
+  },
+  "staerken": [
+    { "icon": "key", "titel": "Eigene, geschützte Teile", "kurz": "Rund 90 % vom Umsatz.", "text": "Die meisten Teile hat TransDigm selbst entwickelt. Ein Flugzeugteil muss zugelassen sein. Ein Wechsel zu einem anderen Lieferanten ist deshalb aufwendig." },
+    { "icon": "loop", "titel": "Ersatzteile über Jahrzehnte", "kurz": "Rund 55 % kommen aus dem Ersatzteilmarkt.", "text": "Ein Flugzeug fliegt oft 25 Jahre und länger. So lange braucht es Ersatzteile. Rund 55 % des Umsatzes kamen 2026 aus diesem Geschäft." },
+    { "icon": "pct", "titel": "Sehr hohe Marge", "kurz": "52,7 % EBITDA-Marge laut Firma.", "text": "Das von der Firma definierte EBITDA lag 2026 bei 5.563 Mio. $ auf 10.557 Mio. $ Umsatz. Der Umsatz stieg um 20 %, auch durch Zukäufe." }
+  ],
+  "risiken": [
+    { "icon": "bank", "titel": "Sehr hohe Schulden", "kurz": "Rund 34,8 Mrd. $ Schulden.", "text": "Die Schulden sind mehr als dreimal so hoch wie der Jahresumsatz. Allein die Zinsen kosteten 2026 rund 2,0 Mrd. $, also 19 % vom Umsatz." },
+    { "icon": "plane", "titel": "Abhängig vom Flugverkehr", "kurz": "Weniger Flüge, weniger Ersatzteile.", "text": "Wird weniger geflogen oder bauen Boeing und Airbus weniger Flugzeuge, sinkt die Nachfrage. Die zehn größten Kunden stehen für rund 45 % des Umsatzes." },
+    { "icon": "scale", "titel": "Preise im Blick der Behörden", "kurz": "Rüstung ist ein großer Kunde.", "text": "Rund 35 bis 40 % des Umsatzes kommen aus der Rüstung. Die Preise für Ersatzteile an das US-Militär wurden von Prüfern der Regierung mehrfach untersucht." }
+  ],
+  "quiz": {
+    "frage": "Womit verdient TransDigm den größeren Teil seines Umsatzes?",
+    "optionen": ["Ersatzteile", "Teile für neue Flugzeuge", "Flugzeug-Leasing"],
+    "richtig": 0,
+    "text": "Rund 55 % des Umsatzes kamen 2026 aus dem Ersatzteilgeschäft für Flugzeuge, die schon fliegen."
+  },
+  "belege": [
+    { "titel": "TransDigm Group: Jahresbericht Geschäftsjahr 2026 (Form 10-K, Sparten, Schulden)", "url": "https://www.sec.gov/Archives/edgar/data/0001260221/000126022126000077/tdg-20260930.htm", "abgerufen": "2026-12-06" },
+    { "titel": "TransDigm Group Reports Fiscal 2026 Fourth Quarter and Year-End Results (Pressemitteilung)", "url": "https://finviz.com/news/419784/transdigm-group-reports-fiscal-2026-fourth-quarter-and-year-end-results", "abgerufen": "2026-12-06" }
+  ]
+}

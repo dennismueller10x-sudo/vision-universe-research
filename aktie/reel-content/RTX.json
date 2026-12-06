@@ -1,0 +1,49 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "RTX",
+  "stand": "2026-12-06",
+  "hook": "Der Rüstungsriese, dessen Auftragsbuch zu 60 % *zivil* ist.",
+  "satz": "Ein US-Konzern, der Triebwerke und Flugzeugtechnik für Airlines baut und zugleich Raketen, Radare und Luftabwehr für Armeen liefert.",
+  "karte": "Luftfahrt und Rüstung",
+  "bausteine": [
+    { "icon": "plane", "name": "Flugsysteme" },
+    { "icon": "gear", "name": "Triebwerke" },
+    { "icon": "shield", "name": "Rüstung" }
+  ],
+  "segmente": {
+    "gj": 2025,
+    "einheit": "Mrd. $",
+    "items": [
+      { "name": "Pratt & Whitney", "icon": "gear", "umsatz": 32.9, "gewinn": 2.6, "text": "Triebwerke für Passagier- und Militärflugzeuge samt Wartung. 32,9 Mrd. $ Umsatz, 2,6 Mrd. $ operativer Gewinn." },
+      { "name": "Collins Aerospace", "icon": "plane", "umsatz": 30.2, "gewinn": 4.9, "text": "Bordelektronik, Fahrwerke, Kabinen und weitere Systeme für Flugzeuge. 30,2 Mrd. $ Umsatz, 4,9 Mrd. $ operativer Gewinn." },
+      { "name": "Raytheon", "icon": "shield", "umsatz": 28.0, "gewinn": 3.2, "text": "Raketen, Radare und Luftabwehr wie das Patriot-System. 28,0 Mrd. $ Umsatz, 3,2 Mrd. $ operativer Gewinn." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent des Auftragsbestands von RTX sind zivile Aufträge?",
+    "antwort": 60,
+    "einheit": "%",
+    "text": "161 von 268 Mrd. $ Auftragsbestand waren zivil, 107 Mrd. $ kamen aus der Rüstung."
+  },
+  "staerken": [
+    { "icon": "box", "titel": "Volles Auftragsbuch", "kurz": "268 Mrd. $ Auftragsbestand.", "text": "Der Auftragsbestand lag zur Vorlage der Jahreszahlen 2025 bei 268 Mrd. $. Das entspricht rund dem Dreifachen eines Jahresumsatzes von 88,6 Mrd. $." },
+    { "icon": "scale", "titel": "Zwei Standbeine", "kurz": "Zivile Luftfahrt und Rüstung.", "text": "Airlines und Armeen bestellen aus unterschiedlichen Gründen und zu unterschiedlichen Zeiten. Schwächelt ein Bereich, kann der andere das abfedern." },
+    { "icon": "loop", "titel": "Wartung über Jahrzehnte", "kurz": "Nach der Lieferung folgt Service.", "text": "Triebwerke und Flugzeugsysteme bleiben Jahrzehnte im Einsatz. Ersatzteile und Wartung bringen in dieser Zeit laufend Erlöse." }
+  ],
+  "risiken": [
+    { "icon": "gear", "titel": "Mängel am GTF-Triebwerk", "kurz": "Flugzeuge mussten am Boden bleiben.", "text": "Wegen eines Materialfehlers im Pulvermetall müssen seit 2023 viele GTF-Triebwerke von Pratt & Whitney vorzeitig in die Werkstatt. Das verursacht hohe Kosten." },
+    { "icon": "bank", "titel": "Abhängig vom Staat", "kurz": "Rüstung hängt an Haushalten.", "text": "Rüstungsaufträge hängen von Verteidigungshaushalten und Exportgenehmigungen ab. Politische Entscheidungen können Programme verschieben oder streichen." },
+    { "icon": "truck", "titel": "Lieferketten und Zölle", "kurz": "Teile und Material sind knapp.", "text": "Die Fertigung braucht Spezialmetalle und tausende Zulieferteile. Engpässe und Zölle erhöhen die Kosten und verzögern Auslieferungen." }
+  ],
+  "quiz": {
+    "frage": "Welche RTX-Sparte baut das Patriot-Luftabwehrsystem?",
+    "optionen": ["Collins Aerospace", "Pratt & Whitney", "Raytheon"],
+    "richtig": 2,
+    "text": "Raytheon ist die Rüstungssparte. Sie setzte 2025 rund 28,0 Mrd. $ um."
+  },
+  "belege": [
+    { "titel": "RTX: Ergebnisse 2025 und Ausblick 2026 (Pressemitteilung vom 27.01.2026, Spartentabelle)", "url": "https://raytheon.mediaroom.com/2026-01-27-RTX-Reports-2025-Results-and-Announces-2026-Outlook", "abgerufen": "2026-12-06" },
+    { "titel": "RTX reports 2025 results and announces 2026 outlook (RTX News Center)", "url": "https://www.rtx.com/news/news-center/2026/01/27/rtx-reports-2025-results-and-announces-2026-outlook", "abgerufen": "2026-12-06" },
+    { "titel": "Motley Fool: RTX (RTX) Q4 2025 Earnings Call Transcript", "url": "https://www.fool.com/earnings/call-transcripts/2026/01/27/rtx-rtx-q4-2025-earnings-call-transcript/", "abgerufen": "2026-12-06" }
+  ]
+}
