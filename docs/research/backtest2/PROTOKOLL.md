@@ -818,6 +818,31 @@ Regeln (Code: `scripts/research/backtest2/quant-stufen.mjs` 1.1.0, Lauf `merkmal
 - Folge für das Produkt: Eine Gewichtsänderung am Quant-Score läuft nur über die Prüfregel in [docs/quant/MODELLPFLEGE.md](../../quant/MODELLPFLEGE.md) (zwei Prüfungen in Folge, höchstens 5 Pp, eigene Version mit Vorher/Nachher). Dieser Lauf liefert dafür Material, keine Änderung.
 - Datenlücke Bruttogewinn: Ursachen und Erweiterung der SEC-Zuordnung (IFRS) stehen in [docs/quant/QUANT_FINAL_HANDOVER.md](../../quant/QUANT_FINAL_HANDOVER.md), Registry 1.10.0.
 
+**Ergebnis (Lauf 47664539594, 06.12.2026, 01/2017 bis 09/2026, SPY 15,0 % p. a., Datenstand `15ec104e…`): Die geltende Fassung v2.5.0 ordnet besser als die alte; kein umgebauter Score übertrifft sie.**
+
+| Score | 80–100 | 60–80 | 40–60 | 20–40 | 0–20 | oben − unten | oberste Stufe nach Kosten vs. SPY | p | Trefferquote | Daten vorhanden |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Q25 Quant-Score heute (v2.5.0) | 15,8 % | 13,0 % | 13,3 % | 10,3 % | 4,9 % | +10,9 Pp | +0,2 Pp | 0,43 | 21,4 % | 91,2 % |
+| Q0 Quant-Score alt (v2.4.1) | 14,7 % | 12,3 % | 12,5 % | 10,7 % | 7,3 % | +7,3 Pp | −0,8 Pp | 0,60 | 21,5 % | 91,2 % |
+| B3 fest | 16,6 % | 15,0 % | 13,5 % | 11,0 % | 6,0 % | +10,6 Pp | +1,2 Pp | 0,30 | 23,1 % | 57,3 % |
+| B3F fest, mit Ersatz bei Lücken | 15,9 % | 14,7 % | 13,0 % | 10,0 % | 4,4 % | +11,4 Pp | +0,4 Pp | 0,36 | 22,5 % | 91,3 % |
+| S1 gelernt nach Stufenrendite, Blöcke | 13,7 % | 12,4 % | 11,3 % | 11,3 % | 6,4 % | +7,3 Pp | −1,9 Pp | 0,63 | 18,1 % | 97,5 % |
+| S2 gelernt nach Stufenrendite, Merkmale | 13,3 % | 14,2 % | 12,7 % | 9,6 % | 7,0 % | +6,3 Pp | −2,3 Pp | 0,74 | 21,6 % | 90,8 % |
+| S3 im Nachhinein angepasst (Obergrenze) | 16,7 % | 13,8 % | 10,1 % | 10,0 % | 4,4 % | +12,3 Pp | +1,0 Pp | 0,30 | 25,7 % | 97,9 % |
+
+- v2.5.0 gegen v2.4.1: oberste Stufe +1,1 Pp, unterste −2,4 Pp, Abstand 10,9 statt 7,3 Pp. Einschränkung: Die Gewichte von v2.5.0 wurden am 22.11.2026 auf denselben Jahren festgelegt; das ist keine Prüfung auf fremden Daten.
+- Gelernte Gewichte (S1, S2) bleiben hinter v2.5.0. S1 legt fast alles auf Momentum (95,8 %). Selbst die Anpassung im Nachhinein (S3) bringt nur +1,0 Pp zu SPY. Mit diesen Bausteinen ist also kaum mehr zu holen; ein Umbau der Gewichte ist nicht belegt.
+- Der Ersatz bei Lücken wirkt: B3F deckt 91,3 % statt 57,3 % der Titel ab und ordnet die Stufen weiter sauber.
+- Die späteren Top-Aktien sagt kein Score voraus (Trefferquote 18 bis 26 %, Zufall 20 %). Der Score sortiert Schwache aus; er findet die Besten nicht.
+- Folge: keine Änderung an quant-v2.5.0. Die Zahlen gehen als Material in die Halbjahresprüfung nach MODELLPFLEGE.
+
+**Für spätere Außenkommunikation vorgemerkt (Owner 06.12.2026; noch nicht freigegeben).** Verwendbar wäre nur mit Zeitraum, Kosten, Vergleich und dem Hinweis „Forschung, nicht zertifiziert“ ([WORTWAHL](../../legal/WORTWAHL.md)); jede Renditezahl nach außen braucht Owner-Freigabe und die rechtliche Abnahme:
+
+- Kernaussage: Unter den 1.000 größten US-Aktien lag die Gruppe mit Score 0–20 von 01/2017 bis 09/2026 bei 4,9 % p. a., die Gruppe mit Score 80–100 bei 15,8 % p. a. (gleich gewichtet, monatlich neu, vor Kosten; Näherung des Scores ohne Analysten-Revisionen).
+- Pflichtzusätze: Nach Kosten lag die oberste Gruppe bei 15,2 % p. a., der S&P 500 (SPY) bei 15,0 %; der Vorsprung ist statistisch nicht gesichert. Die Gewichte wurden im November 2026 auf diesen Jahren festgelegt. Rückrechnung, keine Prognose, keine Empfehlung.
+- Nicht verwendbar: Aussagen, der Score schlage den Markt oder finde die besten Aktien; die 34,6 % des konzentrierten Depots (§4w, §4x).
+- Belastbarer wird die Aussage mit dem Vorwärtstest ab 12/2026 (§4e, §4x) und der Vorwärtsmessung des Faktor-Monitors.
+
 ## 5. Ausführung und Veröffentlichung
 
 - Umsetzung: `scripts/research/backtest2/` (Markt, Signale, Depotführung, Suche, Lauf mit Workern). Workflow `research.yml`, Teil
