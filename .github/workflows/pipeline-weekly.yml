@@ -1052,9 +1052,15 @@ jobs:
               exit 1
             fi
           done
-          oversized="$(find quant/data -type f -size +2M -not -path 'quant/data/sec/raw/*' -not -path 'quant/data/sec/facts/*' || true)"
+          # Nur Dateien messen, die dieser Lauf schreibt: andere Erzeuger legen bewusst
+          # grosse Artefakte unter quant/data ab (Universum, Namen, Eignung).
+          oversized=""
+          while IFS= read -r f; do
+            case "$f" in quant/data/sec/raw/*|quant/data/sec/facts/*) continue ;; esac
+            if [ -f "$f" ] && [ "$(stat -c %s "$f")" -gt 2097152 ]; then oversized="$oversized$f"$'\n'; fi
+          done < <(git status --porcelain --untracked-files=all -- quant/data | awk '{print $NF}')
           if [ -n "$oversized" ]; then
-            echo "::error::generated artifact over 2MB:"; echo "$oversized"; exit 1
+            echo "::error::generated artifact over 2MB:"; printf '%s' "$oversized"; exit 1
           fi
 
       - name: Fail the run if any value disagrees with SEC primary data
