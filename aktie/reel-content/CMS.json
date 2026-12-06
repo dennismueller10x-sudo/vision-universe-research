@@ -1,0 +1,49 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "CMS",
+  "stand": "2026-12-06",
+  "hook": "Das letzte *Kohlekraftwerk* sollte 2025 vom Netz. Washington sagte Nein.",
+  "satz": "Der Mutterkonzern von Consumers Energy, der 6,8 der 10 Millionen Einwohner Michigans mit Strom, Erdgas oder beidem versorgt.",
+  "karte": "Strom und Gas für Michigan",
+  "bausteine": [
+    { "icon": "bolt", "name": "Strom" },
+    { "icon": "drop", "name": "Erdgas" },
+    { "icon": "leaf", "name": "Ökostrom" }
+  ],
+  "segmente": {
+    "gj": 2025,
+    "einheit": "Mio. $",
+    "items": [
+      { "name": "Strom", "icon": "bolt", "umsatz": 5638, "gewinn": 1099, "text": "Kraftwerke und Stromnetz für 1,9 Millionen Kunden. 5.638 Mio. $ Umsatz, 1.099 Mio. $ operativer Gewinn." },
+      { "name": "Erdgas", "icon": "drop", "umsatz": 2493, "gewinn": 671, "text": "Gasnetz und Gasspeicher für 1,8 Millionen Kunden. 2.493 Mio. $ Umsatz, 671 Mio. $ operativer Gewinn." },
+      { "name": "NorthStar Clean Energy", "icon": "leaf", "umsatz": 408, "gewinn": -28, "text": "Kraftwerke und Ökostromprojekte außerhalb der Regulierung. 408 Mio. $ Umsatz, 28 Mio. $ operativer Verlust." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent des Stroms von Consumers Energy kam 2025 noch aus eigener Kohle?",
+    "antwort": 20,
+    "einheit": "%",
+    "text": "20 % der Stromversorgung stammten 2025 aus den eigenen Kohleblöcken. Geplant war der Ausstieg schon für 2025."
+  },
+  "staerken": [
+    { "icon": "lock", "titel": "Reguliertes Gebietsmonopol", "kurz": "Tarife genehmigt die Aufsicht.", "text": "Strom- und Gasnetz von Consumers Energy haben in ihrem Gebiet keinen direkten Wettbewerber. Beide Sparten brachten 2025 zusammen 1.770 Mio. $ operativen Gewinn." },
+    { "icon": "scale", "titel": "Zwei Standbeine", "kurz": "Strom und Gas aus einer Hand.", "text": "Das Stromgeschäft bringt rund zwei Drittel des Umsatzes, das Gasgeschäft knapp ein Drittel. Der Konzern hängt damit nicht an einem einzigen Energieträger." },
+    { "icon": "up", "titel": "Umsatz 2025 gewachsen", "kurz": "8,5 nach 7,5 Mrd. $.", "text": "Der Konzernumsatz stieg 2025 auf 8.539 Mio. $ nach 7.515 Mio. $ im Vorjahr. Der operative Gewinn stieg von 1.487 auf 1.727 Mio. $." }
+  ],
+  "risiken": [
+    { "icon": "factory", "titel": "Kohleausstieg verzögert", "kurz": "Notverfügung aus Washington.", "text": "Das Kraftwerk J.H. Campbell sollte im Mai 2025 schließen. Notverfügungen des US-Energieministers halten es am Netz. Der Ersatz der Kosten dafür ist laut Jahresbericht noch nicht geregelt." },
+    { "icon": "scale", "titel": "Abhängig von der Aufsicht", "kurz": "Tarife müssen genehmigt werden.", "text": "Die Aufsicht in Michigan entscheidet über Tarife und anerkannte Kosten. Genehmigt sie weniger als beantragt, bleibt die Differenz beim Unternehmen." },
+    { "icon": "down", "titel": "Verlust im freien Geschäft", "kurz": "NorthStar schrieb operativ rot.", "text": "Die nicht regulierte Sparte NorthStar Clean Energy machte 2025 einen operativen Verlust von 28 Mio. $ nach 10 Mio. $ Verlust im Vorjahr." }
+  ],
+  "quiz": {
+    "frage": "Welche Sparte brachte CMS 2025 den meisten Umsatz?",
+    "optionen": ["Erdgas", "NorthStar Clean Energy", "Strom"],
+    "richtig": 2,
+    "text": "Das Stromgeschäft brachte 5.638 von 8.539 Mio. $ Umsatz, also rund zwei Drittel."
+  },
+  "belege": [
+    { "titel": "CMS Energy: Form 10-K für das Geschäftsjahr 2025 (Kunden, Kohleanteil, J.H. Campbell)", "url": "https://www.sec.gov/Archives/edgar/data/201533/000081115626000004/cms-20251231.htm", "abgerufen": "2026-12-06" },
+    { "titel": "CMS Energy: Ergebnis-Mitteilung viertes Quartal und Gesamtjahr 2025 (Sparten-Umsatz und operativer Gewinn)", "url": "https://s26.q4cdn.com/888045447/files/doc_financials/2025/q4/CMS-Energy-4Q25-Earnings-Release-Combined-Final.pdf", "abgerufen": "2026-12-06" },
+    { "titel": "CMS Energy: Geschäftsbericht 2025", "url": "https://s26.q4cdn.com/888045447/files/doc_financials/2025/ar/AnnualReport2025_Full_WEB-ready.pdf", "abgerufen": "2026-12-06" }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "NRG",
+  "stand": "2026-12-06",
+  "hook": "Ein Stromkonzern, der auch *Alarmanlagen* fürs Zuhause vertreibt.",
+  "satz": "Ein Energieanbieter ohne Gebietsmonopol: Strom, Erdgas und Smart-Home-Technik für rund 8 Millionen Privatkunden, dazu eigene Kraftwerke.",
+  "karte": "Strom, Gas und Smart Home",
+  "bausteine": [
+    { "icon": "users", "name": "Endkunden" },
+    { "icon": "factory", "name": "Kraftwerke" },
+    { "icon": "home", "name": "Smart Home" }
+  ],
+  "segmente": {
+    "gj": 2025,
+    "einheit": "Mio. $",
+    "items": [
+      { "name": "Osten", "icon": "pin", "umsatz": 14263, "gewinn": 706, "text": "Strom und Erdgas für Kunden im Osten der USA. 14.263 Mio. $ Umsatz, 706 Mio. $ operativer Gewinn." },
+      { "name": "Texas", "icon": "bolt", "umsatz": 11139, "gewinn": 1113, "text": "Stromvertrieb und Kraftwerke in Texas. 11.139 Mio. $ Umsatz, 1.113 Mio. $ operativer Gewinn." },
+      { "name": "Westen und Sonstiges", "icon": "globe", "umsatz": 3202, "gewinn": 149, "text": "Übrige Regionen und Aktivitäten. 3.202 Mio. $ Umsatz, 149 Mio. $ operativer Gewinn." },
+      { "name": "Vivint Smart Home", "icon": "home", "umsatz": 2144, "gewinn": 53, "text": "Alarmanlagen, Kameras und Haussteuerung im Abo. 2.144 Mio. $ Umsatz, 53 Mio. $ operativer Gewinn." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Texas bringt 36 % vom Umsatz. Wie viel Prozent vom operativen Gewinn des Konzerns?",
+    "antwort": 60,
+    "einheit": "%",
+    "text": "1.113 von 1.845 Mio. $ operativem Gewinn kamen 2025 aus Texas. Der Osten hat mehr Umsatz, aber weniger Gewinn."
+  },
+  "staerken": [
+    { "icon": "users", "titel": "Große Kundenbasis", "kurz": "Rund 8 Millionen Privatkunden.", "text": "NRG beliefert rund 6 Millionen Energiekunden und 2 Millionen Smart-Home-Kunden, unter Marken wie Reliant, Direct Energy, Green Mountain Energy und Vivint." },
+    { "icon": "factory", "titel": "Kraftwerkspark verdoppelt", "kurz": "13 Gigawatt von LS Power.", "text": "Ende Januar 2026 übernahm NRG 18 Gas- und Zweistoff-Kraftwerke mit rund 13 Gigawatt von LS Power. Ende 2025 besaß NRG selbst rund 12 Gigawatt." },
+    { "icon": "loop", "titel": "Abo-Geschäft mit Vivint", "kurz": "Monatliche Gebühren fürs Zuhause.", "text": "Vivint Smart Home brachte 2025 einen Umsatz von 2.144 Mio. $ mit Sicherheits- und Haustechnik. Das Geschäft hängt nicht am Strompreis." }
+  ],
+  "risiken": [
+    { "icon": "chart", "titel": "Schwankende Energiepreise", "kurz": "Kein Tarif von der Aufsicht.", "text": "NRG verdient im freien Markt. Absicherungsgeschäfte werden zum Marktwert bewertet, das bewegt das Ergebnis stark: Der Gewinn fiel 2025 auf 864 Mio. $ nach 1.125 Mio. $ im Vorjahr." },
+    { "icon": "pct", "titel": "Schulden für die Übernahme", "kurz": "6,4 Mrd. $ in bar an LS Power.", "text": "Für die Kraftwerke von LS Power zahlte NRG 6,4 Mrd. $ in bar und 24,25 Millionen eigene Aktien. Das Geld stammt aus neuen Anleihen und Kreditlinien." },
+    { "icon": "gear", "titel": "Große Integration", "kurz": "Doppelt so viele Kraftwerke.", "text": "Die Übernahme ist laut Jahresbericht groß und komplex. Gelingt die Eingliederung der neuen Anlagen nicht wie geplant, bleiben erwartete Vorteile aus." }
+  ],
+  "quiz": {
+    "frage": "Welche Sparte brachte NRG 2025 den meisten operativen Gewinn?",
+    "optionen": ["Texas", "Osten", "Vivint Smart Home"],
+    "richtig": 0,
+    "text": "Texas verdiente operativ 1.113 Mio. $. Der Osten hat mit 14.263 Mio. $ den meisten Umsatz."
+  },
+  "belege": [
+    { "titel": "NRG Energy: Form 10-K für das Geschäftsjahr 2025 (Sparten, Kunden, Übernahme von LS Power)", "url": "https://www.sec.gov/Archives/edgar/data/1013871/000101387126000004/nrg-20251231.htm", "abgerufen": "2026-12-06" },
+    { "titel": "NRG Energy, Inc. Reports Full Year 2025 Financial Results (Business Wire)", "url": "https://www.businesswire.com/news/home/20260223415324/en/NRG-Energy-Inc.-Reports-Full-Year-2025-Financial-Results", "abgerufen": "2026-12-06" },
+    { "titel": "NRG Energy: Mitteilung zum Gesamtjahr 2025 (Investor Relations)", "url": "https://investors.nrg.com/node/45311", "abgerufen": "2026-12-06" }
+  ]
+}
