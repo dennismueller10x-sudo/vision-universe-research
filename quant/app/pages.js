@@ -524,7 +524,8 @@
       stilHost = el("div", { id: "qp-stile" }), askHost = el("div", { id: "qp-scr" }), forHost = el("div", { id: "qp-for" }),
       tiAlertHost = el("div"), newHost = el("div"), moveHost = el("div", { id: "qp-wechsel" }), setupHost = el("div"), howHost = el("div"), findHost = el("div", { class: "qp-px qp-find" });
     regimeHost.innerHTML = '<div class="qp-tile qp-skel">' + U().skeleton("card") + "</div>"; todayHost.setAttribute("aria-busy", "true");
-    page.append(regimeHost, watchHost, todayHost, moveHost, mapHost, stilHost, askHost, forHost, findHost, tiAlertHost, newHost, setupHost, howHost);
+    page.append(regimeHost, watchHost, todayHost, mapHost, stilHost, askHost, forHost, findHost, tiAlertHost, newHost, setupHost, howHost);
+    todayHost.after(moveHost);
     /* Stufenwechsel im Markt (factor-moves-v1/feed.json, ~45 KB): erst geladen, wenn der Block in Sicht kommt (Ladebudget home). */
     if (ctx.loadMoves) qpWhenSeen(moveHost, function () { ctx.loadMoves().then(function (M) { return M.home(moveHost, { sh: qpSh, name: function (t) { return qName(ctx, t); }, more: "#/aktien/wechsel" }); }).catch(function () {}); });
     /* Suche der bisherigen Startseite (Quant-eigene Aktiensuche): bleibt als Block unter den Prototyp-Bereichen. */
