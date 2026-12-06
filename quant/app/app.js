@@ -94,7 +94,7 @@
       case "screener": r.view = "screener"; r.pro = parts[1] === "profi"; break;
       case "stile": r.view = "strategien"; r.id = parts[1] || null; break;
       case "strategien": r.view = "renamed"; break;
-      case "aktien": r.view = parts[1] === "rangliste" ? "rangliste" : "aktien"; break;
+      case "aktien": r.view = parts[1] === "rangliste" ? "rangliste" : parts[1] === "wechsel" ? "wechsel" : "aktien"; break;
       case "elliott":
         r.ticker = String(parts[1] || "").toUpperCase();
         r.view = !parts[1] ? "elliottHome" : /^[A-Z0-9.-]{1,12}$/.test(r.ticker) ? "elliott" : "notfound";
@@ -114,8 +114,8 @@
     }
     return r;
   }
-  var SECTION = { home: "home", radar: "home", renamed: "home", backtest: "methodik", screener: "screener", strategien: "strategien", aktien: "aktien", rangliste: "aktien", aktie: "aktien", technik: "aktien", chartbild: "aktien", chart: "aktien", elliott: "elliott", chartlagen: "aktien", zahlen: "aktien", vergleich: "aktien", methodik: "methodik" };
-  var TITLE = { home: "Quant – Aktien verstehen", radar: "Meldungen", backtest: "Forschung", screener: "Quant Screener", strategien: "Anlagestile", aktien: "Aktien", rangliste: "Rangliste nach Gesamtwert", aktie: "Aktienanalyse", technik: "Kursstruktur", chartbild: "Chartbild", chart: "Chartbild", elliott: "Elliott", chartlagen: "Technische Lagen", zahlen: "Unternehmenszahlen", vergleich: "Vergleich", methodik: "Methodik", notfound: "Nicht gefunden" };
+  var SECTION = { home: "home", radar: "home", renamed: "home", backtest: "methodik", screener: "screener", strategien: "strategien", aktien: "aktien", rangliste: "aktien", wechsel: "home", aktie: "aktien", technik: "aktien", chartbild: "aktien", chart: "aktien", elliott: "elliott", chartlagen: "aktien", zahlen: "aktien", vergleich: "aktien", methodik: "methodik" };
+  var TITLE = { home: "Quant – Aktien verstehen", radar: "Meldungen", backtest: "Forschung", screener: "Quant Screener", strategien: "Anlagestile", aktien: "Aktien", rangliste: "Rangliste nach Gesamtwert", wechsel: "Stufenwechsel im Markt", aktie: "Aktienanalyse", technik: "Kursstruktur", chartbild: "Chartbild", chart: "Chartbild", elliott: "Elliott", chartlagen: "Technische Lagen", zahlen: "Unternehmenszahlen", vergleich: "Vergleich", methodik: "Methodik", notfound: "Nicht gefunden" };
 
   /* -------------------------------------------------------- Kontext */
   /* CHARTBILD (Technical Intelligence v3) LAEDT NUR, WO ES GEBRAUCHT WIRD.
@@ -224,6 +224,8 @@
     startStock: function (ticker) { global.QXLoadStockCss(); ctx.routeStock = { ticker: ticker, stock: api.getStockIntelligence(ticker).catch(function () { return null; }) }; },
     takePrefetched: function (ticker) { var p = ctx.routeStock || ctx.prefetched; ctx.routeStock = null; ctx.prefetched = null; return p && p.ticker === ticker ? p.stock : null; },
     routeStock: null,
+    /* Stufenwechsel im Markt (page-moves.js): nur auf dem Start (wenn der Block in Sicht kommt) und unter #/aktien/wechsel. */
+    loadMoves: function () { return global.QXMoves ? Promise.resolve(global.QXMoves) : loadScript("/quant/app/page-moves.js").then(function (ok) { if (!ok || !global.QXMoves) throw new Error("MOVES_LOAD_FAILED"); return global.QXMoves; }); },
     prefetched: null,
     /* Im Release liegt neben der Liste eine Namensansicht (s, n, t, il; 78 statt 126 KB gzip, scripts/vu2/build-release.mjs,
        universeListViews) - dieselben Namen und Arten. Lokal und in aelteren Staenden: die volle Liste. ctx.entries traegt aus
@@ -450,6 +452,7 @@
         case "strategien": await ctx.loadNames(); await global.QXPages.strategies(main, ctx, r.id); break;
         case "aktien": await global.QXPages.stocks(main, ctx); break;
         case "rangliste": await ctx.loadNames(); if (!global.QXRanking) await loadScript("/quant/app/page-ranking.js"); await global.QXRanking.render(main, ctx); break;
+        case "wechsel": await Promise.all([ctx.loadNames(), ctx.loadMoves()]); await global.QXMoves.render(main, ctx); break;
         case "aktie": await Promise.all([ctx.loadBacktestView(), viewPack]); dispose = await global.QXStock.render(main, r.ticker, ctx); break;
         /* Mission IV §55: die V1-Technikseite ist abgeloest — die Route bleibt (Links, Lesezeichen), zeigt aber das Chartbild;
            der alte Elliott-Link oeffnet die Profi-Ansicht. Keine zweite, widerspruechliche Szenario-Darstellung mehr. */
