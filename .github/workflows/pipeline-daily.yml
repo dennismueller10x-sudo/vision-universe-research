@@ -14,8 +14,6 @@ name: Pipeline taeglich (Buendel pipeline-daily)
 #                 beruehrten Ledger-/Exportpfaden; Dispatch mit Eingabe today; nur auf main (wie vorher)
 #   datenqualitaet  neu (E8-Nachlauf, docs/data/DATA_QUALITY.md): Datenqualitaetsbericht fuer /status/,
 #                 nur in den Datenzweig data/live, 13 7 * * 2-6 (nach dem naechtlichen Kurslauf)
-#   short         neu (Owner-Auftrag 05.12.2026): Short-Daten je Aktie (FINRA Short Interest und Short-Volumen,
-#                 Reg-SHO-Listen) fuer /aktie/, nur in den Datenzweig data/live, 19 2 * * 2-6
 # Der Job `auswahl` entscheidet, welcher Teil laeuft:
 #   schedule           der Teil, dem der ausloesende Zeitplan gehoert (inputs.zeitplan)
 #   workflow_dispatch  genau der gewaehlte Teil (`teil`)
@@ -58,7 +56,6 @@ on:
           - hausstrategie
           - marktvalidierung
           - datenqualitaet
-          - short
           - ki-depots
           - technical-world
           - technical-intelligence
@@ -105,7 +102,6 @@ jobs:
       hausstrategie: ${{ steps.wahl.outputs.hausstrategie }}
       marktvalidierung: ${{ steps.wahl.outputs.marktvalidierung }}
       datenqualitaet: ${{ steps.wahl.outputs.datenqualitaet }}
-      short: ${{ steps.wahl.outputs.short }}
       ki_depots: ${{ steps.wahl.outputs.ki_depots }}
       technical_world: ${{ steps.wahl.outputs.technical_world }}
       technical_intelligence: ${{ steps.wahl.outputs.technical_intelligence }}
@@ -150,7 +146,6 @@ jobs:
               '30 1 * * 2-6'|'15 3 25 * *') echo hausstrategie ;;
               '37 6 16 * *') echo marktvalidierung ;;
               '13 7 * * 2-6') echo datenqualitaet ;;
-              '19 2 * * 2-6') echo short ;;
               '41 1 * * 2-6') echo ki-depots ;;
               '10 5 * * 2-6') echo technical-world ;;
               '35 5 * * *') echo technical-intelligence ;;
@@ -176,7 +171,7 @@ jobs:
               elif [[ "$REF" == refs/heads/claude/* && "${MSG:-}" == *"[house-live:"* ]]; then gewaehlt=hausstrategie
               elif [[ "$REF" == refs/heads/claude/* && "${MSG:-}" == *"[mv-data]"* ]] && touched '.github/workflows/pipeline-daily.yml' 'scripts/market/build-validation-sources.mjs' 'scripts/market/validate-market-pulse.mjs' 'scripts/market/lib/market-validation.mjs'; then gewaehlt=marktvalidierung; fi ;;
           esac
-          for k in ezb vorsorge hausstrategie marktvalidierung datenqualitaet short ki_depots technical_world technical_intelligence; do
+          for k in ezb vorsorge hausstrategie marktvalidierung datenqualitaet ki_depots technical_world technical_intelligence; do
             v=false; case " $gewaehlt " in *" ${k//_/-} "*) v=true ;; esac; setze "$k" "$v"; done
 
   # --- ezb: vormals fx-ecb-daily.yml (EZB-Referenzkurse taeglich (EUR-Anzeige))
@@ -579,53 +574,6 @@ jobs:
           set -euo pipefail
           scripts/ci/push-data-branch.sh data/live status/data-quality.json
 
-  # --- short: neu (Owner-Auftrag 05.12.2026), Datenart shortData (core/registry/domains.json)
-  # Short-Daten je Aktie der Aktienseite aus oeffentlichen Quellen ohne Schluessel: FINRA Reg SHO Daily Short Sale Volume
-  # (letzte 20 Handelstage), FINRA Consolidated Short Interest (letzte 6 Stichtage), Reg-SHO-Threshold-Listen von Nasdaq
-  # und NYSE (letzte 10 Handelstage). Erzeuger: products/aktie/producer/build-short-data.mjs. Liest discover/data (main)
-  # fuer Aktienkreis und Aktienbasis. Schreibt nur in den Datenzweig data/live (BRANCH_ONLY), nie nach main.
-  # Fehlt eine Pflichtquelle oder sind zu wenige Aktien abgedeckt, bricht der Lauf ohne Veroeffentlichung ab; der
-  # bisherige Stand bleibt ausgeliefert. Unveraenderter Stand: push-data-branch.sh committet nichts.
-  short:
-    needs: auswahl
-    if: needs.auswahl.outputs.short == 'true'
-    name: Short-Daten je Aktie (nur Datenzweig)
-    permissions:
-      contents: write
-    concurrency:
-      group: short-data-${{ github.ref_name }}
-      cancel-in-progress: false
-    runs-on: ubuntu-latest
-    timeout-minutes: 20
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: ${{ github.ref }}
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '22'
-      - name: Tests des Erzeugers
-        run: node --test products/aktie/tests/short-data.test.mjs
-      - name: Short-Daten holen und bauen
-        run: node products/aktie/producer/build-short-data.mjs --out=quant/data/market/short
-      - name: Plausibilitaet
-        run: |
-          set -euo pipefail
-          node -e '
-            const m = require(process.argv[1]);
-            const c = m.counts || {};
-            if (m.schemaVersion !== "short-data-1.0.0") throw Error("SCHEMA");
-            if (!(c.universe > 1000)) throw Error("UNIVERSE_TOO_SMALL " + c.universe);
-            if (c.withShortInterest < 0.8 * c.universe) throw Error("SHORT_INTEREST_COVERAGE " + c.withShortInterest + "/" + c.universe);
-            if (c.withVolume < 0.8 * c.universe) throw Error("VOLUME_COVERAGE " + c.withVolume + "/" + c.universe);
-            if (c.withQuote < 0.5 * c.universe) throw Error("QUOTE_COVERAGE " + c.withQuote + "/" + c.universe);
-            console.log("Short-Daten " + m.asOf + ", Stichtag " + m.shortInterestAsOf + ": " + JSON.stringify(c));' "$PWD/quant/data/market/short/meta.json"
-      - name: In den Datenzweig schreiben (nicht nach main; nur Laeufe auf main)
-        if: github.ref == 'refs/heads/main'
-        run: |
-          set -euo pipefail
-          scripts/ci/push-data-branch.sh data/live quant/data/market/short
-
   # --- ki-depots: vormals ki-depots-daily.yml (KI-Depots - taeglicher Kursstand, Rechenmodell, kein echtes Geld)
   # Schreibt quant/data/product/ki-depots-v1.json aus den Ledgern docs/research/edge2/ki/ledger-{A,B}.jsonl und den
   # veroeffentlichten Schlusskursen (quant/engines/published-close.js). Erzeuger: scripts/research/edge2/ki-export.cjs.
@@ -700,12 +648,6 @@ jobs:
 
       - name: Screener-Datensatz bauen
         run: node --max-old-space-size=4096 scripts/technical/world/build-screener.mjs
-
-      # Ideen-Engine (Owner 05.12.2026): Ideen des Monats nach Momentum + Profitabilität + Rückkäufen, Zonen und Technik-Check
-      # täglich neu; die Auswahl eines Monats wird beim ersten Lauf in technical/data/ideen-archiv/<JJJJ-MM>.json festgehalten
-      # und danach nicht mehr verändert (Vorwärtstest).
-      - name: Ideen-Engine
-        run: node scripts/technical/ideen/build-ideen.mjs
 
       - name: Datensatzvertrag
         run: node --test technical/tests/*.test.mjs

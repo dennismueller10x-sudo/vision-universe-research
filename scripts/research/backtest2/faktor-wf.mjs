@@ -66,16 +66,15 @@ export function neighborsOf(list) {
 export const specLabel = (c) => `${SIGNALS.find((s) => s[0] === c.signal)[1]} · bestes ${c.top === 0.1 ? 'Zehntel' : 'Fünftel'} · Top ${c.maxRank} · ${c.weight === 'EW' ? 'gleich gewichtet' : 'nach Börsenwert'} · ${c.filter === 'NONE' ? 'ohne Marktfilter' : 'Marktfilter SPY 200 Tage'}`;
 
 /** Querschnitte je Monat: Titel, Rendite bis zum nächsten Ultimo, Rang, Börsenwert, Perzentile je Signal (NaN = fehlt). */
-export function crossSections(m, bundleOf, { from = START_YEAR, universe = UNIVERSE, openLast = false } = {}) {
+export function crossSections(m, bundleOf, { from = START_YEAR, universe = UNIVERSE } = {}) {
   const ends = monthEnds(m.dates, from), K = SIGNALS.length, out = [];
   const featIdx = Object.fromEntries(FEATURES.map((f, i) => [f[0], i]));
-  /* openLast (Monatslauf): auch der letzte Stichtag bekommt einen Querschnitt, mit Rendite 0, weil der Folgemonat noch offen ist */
-  for (let e = 0; e + (openLast ? 0 : 1) < ends.length; e++) {
-    const open = e + 1 === ends.length, t = ends[e], tn = open ? t : ends[e + 1], date = m.dates[t], rows = [];
+  for (let e = 0; e + 1 < ends.length; e++) {
+    const t = ends[e], tn = ends[e + 1], date = m.dates[t], rows = [];
     for (let s = 0; s < m.S; s++) {
       const i = s * m.T + t;
       if (!(m.rank[i] <= universe.maxRank && m.rc[i] >= universe.minPrice)) continue;
-      const r = open ? 0 : forwardReturn(m, s, t, tn); if (!isNum(r)) continue;
+      const r = forwardReturn(m, s, t, tn); if (!isNum(r)) continue;
       const pf = priceFeatures(m, s, t), ff = fundamentalFeatures(bundleOf(s), date, m.rc[i]);
       rows.push({ s, r, adv: m.adv[i], rank: m.rank[i], ...(pf || {}), ...(ff || {}) });
     }

@@ -117,10 +117,9 @@ async function findExactSlot(driver,namespace,frozen){
    Namespace mit den wenigsten Daten in slot-0 (leer zuerst, dann der mit aelterem Manifest). Was dort an Daten einer
    anderen (unreferenzierten) Generation liegt, wird im Evidence-JSON ausgewiesen; die Bytes des ersetzten
    Namespace-manifest.json werden vorher im Legacy-Praefix archiviert. */
-async function planFreshWrite(driver,namespace,generation,exclude=null){
+async function planFreshWrite(driver,namespace,generation){
  const plans=[];
  for(const n of [namespace+'-a',namespace+'-b']){
-  if(n===exclude)continue;   // Ersatz eines abgelaufenen Zeigers: dessen Nutzdaten (Rueckweg bei Fehler) nie ueberschreiben
   const cur=await readManifest(driver,prefixFor(n)+'manifest.json'),prev=await readManifest(driver,prefixFor(n)+'previous.json');
   const holders=[cur,prev].filter(x=>x.manifest&&(x.manifest.slot||0)===0&&x.manifest.generation!==generation).map(x=>x.manifest.generation);
   plans.push({namespace:n,holders:[...new Set(holders)],currentRaw:cur.raw,at:Number.isFinite(Date.parse(cur.manifest?.generatedAt))?Date.parse(cur.manifest.generatedAt):0});
@@ -167,11 +166,7 @@ export async function frozenComparisonBaseline(driver,{output,now=Date.now}={}){
  assert(index.generation===frozen.generation,'FROZEN_BASELINE_INDEX_MISMATCH');
  return {namespace:rollback,generation:frozen.generation,generatedAt:frozen.manifest.generatedAt,validUntil,freezeMarker:marker,pointerBefore:pointer};
 }
-/* replaceExpired (Steuerung 05.12.2026, Sackgasse "Abschaltung laenger als 7 Tage"): Ein vorhandener, nachweislich ABGELAUFENER Legacy-Zeiger (GOOD, generatedAt aelter als 7 Tage oder
-   in der Zukunft) darf durch den verifizierten eingefrorenen Rollback ersetzt werden. Nie ersetzt wird ein gueltiger oder defekter Zeiger (ALREADY_PRESENT / INVALID_REFRESH_GOOD_POINTER bleiben).
-   Das Schreiben geht in den ANDEREN Slot (die Nutzdaten des alten Zeigers bleiben als Rueckweg), der Zeiger wird per CAS gegen genau den gelesenen Stand gesetzt, und bei jedem Fehler
-   stellt die vorhandene Rueckstellung die alten Zeigerbytes wieder her. Alles andere (Aktivierung, Gate, Universe-GOOD, Rollback, privater Stand) bleibt byte-gleich. */
-export async function restoreLegacyGood(rawDriver,{temporary,expectGeneration=null,now=Date.now,replaceExpired=false}={}){
+export async function restoreLegacyGood(rawDriver,{temporary,expectGeneration=null,now=Date.now}={}){
  const legacy=refreshConfig.consumerNamespace,rollback=universeConfig.rollbackNamespace;
  // Erwartung ist Pflicht und explizit: genau die Generation, die der Operator im Freeze erwartet.
  assert(hex24.test(expectGeneration||''),'LEGACY_RESTORE_EXPECT_GENERATION_REQUIRED');
@@ -181,14 +176,12 @@ export async function restoreLegacyGood(rawDriver,{temporary,expectGeneration=nu
  const before=await snapshot(driver);
  // 1. Nur wirklich fehlendes Legacy-GOOD wird repariert; ein vorhandenes, gueltiges bleibt unberuehrt.
  const legacyBytes=await bytesOf(driver,goodKey(legacy)),pointerState=classifyPointer(legacyBytes);
- let replacing=null;
  if(pointerState==='GOOD'||pointerState==='INVALID'){
   const present=await goodState(driver,legacy);   // wirft INVALID_REFRESH_GOOD_POINTER bei defektem Zeiger: nie ueberschreiben
   assert(present,'LEGACY_RESTORE_POINTER_STATE_UNEXPECTED');
   // Vorhanden heisst nicht brauchbar: ein abgelaufenes GOOD ist kein Erfolg (CONSUMER_EXPIRED in jedem Download).
   const t=Date.parse(present.manifest.generatedAt),ok=Number.isFinite(t)&&t<=now()+300000&&now()-t<=7*DAY;
-  if(!ok&&replaceExpired&&pointerState==='GOOD')replacing=present;
-  else return {status:ok?'ALREADY_PRESENT':'PRESENT_BUT_EXPIRED',generation:present.generation,generatedAt:present.manifest.generatedAt,validUntil:Number.isFinite(t)?new Date(t+7*DAY).toISOString():null,stockCount:present.manifest.tickers.length,...computedFlags(before,await snapshot(driver))};
+  return {status:ok?'ALREADY_PRESENT':'PRESENT_BUT_EXPIRED',generation:present.generation,generatedAt:present.manifest.generatedAt,validUntil:Number.isFinite(t)?new Date(t+7*DAY).toISOString():null,stockCount:present.manifest.tickers.length,...computedFlags(before,await snapshot(driver))};
  }
  // 2. Universum darf nicht (teilweise) live sein: nur die geschlossene ROLLBACK_46-Welt wird repariert.
  const activation=await bytesOf(driver,activationKey());
@@ -222,8 +215,7 @@ export async function restoreLegacyGood(rawDriver,{temporary,expectGeneration=nu
  const exact=await findExactSlot(driver,legacy,frozen);
  if(exact){target=exact.namespace;manifest=exact.manifest;reuse={mode:'EXACT_SLOT',namespace:target,slot:exact.slot,source:exact.source};}
  else{
-  if(replacing)assert([legacy+'-a',legacy+'-b'].includes(replacing.payloadNamespace),'LEGACY_RESTORE_REPLACE_PAYLOAD_NAMESPACE_INVALID');
-  const plan=await planFreshWrite(driver,legacy,frozen.generation,replacing?replacing.payloadNamespace:null);target=plan.namespace;
+  const plan=await planFreshWrite(driver,legacy,frozen.generation);target=plan.namespace;
   // Bytes des Namespace-manifest.json, das publish() ersetzt, bleiben als Beleg im Legacy-Praefix erhalten.
   if(plan.currentRaw){
    const key=prefixFor(legacy)+`restore-legacy/${target.slice(legacy.length+1)}-manifest-${sha(plan.currentRaw).slice(0,16)}.json`;
@@ -240,19 +232,7 @@ export async function restoreLegacyGood(rawDriver,{temporary,expectGeneration=nu
  const legacyAgain=await bytesOf(driver,goodKey(legacy)),frozenAgain=await bytesOf(driver,goodKey(rollback));
  assert((legacyBytes===null?legacyAgain===null:legacyAgain&&legacyAgain.equals(legacyBytes))&&frozenAgain&&frozenAgain.equals(frozenBytes),'LEGACY_RESTORE_CONCURRENT_POINTER_CHANGE');
  // 6. CAS: expectedGood=null. commitGood liest jedes Asset per Hash, schreibt den Zeiger, liest nach und stellt bei Teilfehler selbst zurueck.
- const commit=()=>commitGood(driver,{namespace:legacy,payloadNamespace:target,manifest,health:frozen.health,inventory:frozen.inventory,expectedGood:null});
- let next;
- if(replacing){
-  // Der abgelaufene Zeiger darf nicht als "previous" im neuen stehen (downloadGood laedt previous zuerst und scheitert an CONSUMER_EXPIRED):
-  // erst per Zeigerwechsel auf LEGACY_FALLBACK (wie nach einem Rollback ohne Vorgaenger), dann der normale CAS mit expectedGood=null.
-  await driver.put(goodKey(legacy),FALLBACK_BYTES());
-  try{next=await commit();}
-  catch(error){
-   const cur=await bytesOf(driver,goodKey(legacy));
-   if(cur&&cur.equals(FALLBACK_BYTES())){await driver.put(goodKey(legacy),legacyBytes);const back=await bytesOf(driver,goodKey(legacy));assert(back&&back.equals(legacyBytes),'LEGACY_RESTORE_RECOVERY_FAILED');}
-   throw error;
-  }
- }else next=await commit();
+ const next=await commitGood(driver,{namespace:legacy,payloadNamespace:target,manifest,health:frozen.health,inventory:frozen.inventory,expectedGood:null});
  const nextBytes=Buffer.from(JSON.stringify(next));
  // 7. Nachlesen/Verify aus leerem Verzeichnis; bei jeder Abweichung den vorherigen Zustand byte-genau zurueck.
  let after;
@@ -274,6 +254,6 @@ export async function restoreLegacyGood(rawDriver,{temporary,expectGeneration=nu
   }
   throw error;
  }
- return {status:'RESTORED',generation:frozen.generation,payloadNamespace:target,pointerBefore:pointerState,...(replacing?{replacedExpired:{generation:replacing.generation,generatedAt:replacing.manifest.generatedAt}}:{}),freezeMarker:marker,validUntil,stockCount:46,issuerCount:45,
+ return {status:'RESTORED',generation:frozen.generation,payloadNamespace:target,pointerBefore:pointerState,freezeMarker:marker,validUntil,stockCount:46,issuerCount:45,
   slot:reuse,overwrittenUnreferencedData:overwrites,archivedManifests:archived,...computedFlags(before,after)};
 }

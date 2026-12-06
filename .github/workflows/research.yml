@@ -63,7 +63,7 @@ on:
         required: false
         default: portfolios
         type: choice
-        options: [portfolios, holdout-quant, ema-cluster-dev, ema-cluster-archive, ema-cluster-complete, backtest2-smoke, backtest2, backtest2-survivors, merkmale-smoke, merkmale, merkmale-wf-smoke, merkmale-wf, quant-varianten, quant-monitor, merkmale-trader-smoke, merkmale-trader, merkmale-familie-smoke, merkmale-familie, merkmale-ereignis-smoke, merkmale-ereignis, merkmale-traderwf-smoke, merkmale-traderwf, merkmale-rueckkauf-smoke, merkmale-rueckkauf, merkmale-laufen-smoke, merkmale-laufen, merkmale-laufenwf-smoke, merkmale-laufenwf, merkmale-nachlauf-smoke, merkmale-nachlauf, merkmale-ziel20-smoke, merkmale-ziel20, merkmale-grosssuche-smoke, merkmale-grosssuche, merkmale-konzentriert-smoke, merkmale-konzentriert, merkmale-monatslauf-smoke, merkmale-monatslauf, merkmale-quantstufen-smoke, merkmale-quantstufen, merkmale-mom2-smoke, merkmale-mom2-final, merkmale-ki-smoke, merkmale-ki, merkmale-bausteine, merkmale-universen, elliott-depot, elliott-lernrunde, elliott-ki]
+        options: [portfolios, holdout-quant, ema-cluster-dev, ema-cluster-archive, ema-cluster-complete, backtest2-smoke, backtest2, backtest2-survivors, merkmale-smoke, merkmale, merkmale-wf-smoke, merkmale-wf, quant-varianten, merkmale-trader-smoke, merkmale-trader, merkmale-familie-smoke, merkmale-familie, merkmale-ereignis-smoke, merkmale-ereignis, merkmale-traderwf-smoke, merkmale-traderwf, merkmale-rueckkauf-smoke, merkmale-rueckkauf, merkmale-laufen-smoke, merkmale-laufen, merkmale-laufenwf-smoke, merkmale-laufenwf, merkmale-nachlauf-smoke, merkmale-nachlauf, merkmale-ziel20-smoke, merkmale-ziel20, merkmale-grosssuche-smoke, merkmale-grosssuche, merkmale-mom2-smoke, merkmale-mom2-final, merkmale-ki-smoke, merkmale-ki, merkmale-bausteine, elliott-depot, elliott-lernrunde, elliott-ki]
       ema_archive_metadata: {description: 'EMA-Archiv/Vervollstaendigung: Pruefsummen und verschluesselte Dateischluessel, keine Klartextschluessel', required: false, default: '', type: string}
       reviewer_public_key_b64: {description: 'portfolio: Nur holdout-quant: oeffentlicher RSA-Schluessel (PEM, base64 in einer Zeile) der Steuerung', required: false, default: '', type: string}
       phase: {description: 'labor: dev, test, holdout, qi-smoke oder qi (Studie Qualitaet + Insider)', required: false, default: dev}
@@ -271,7 +271,7 @@ jobs:
             printf '%s' "$REVIEWER_B64" | base64 -d > "$RUNNER_TEMP/holdout/reviewer.pem"
             openssl pkey -pubin -in "$RUNNER_TEMP/holdout/reviewer.pem" -noout || { echo "REVIEWER_KEY_NOT_A_PUBLIC_KEY"; exit 2; }
           fi
-          case "${IN_MODE:-}" in ema-cluster-dev|ema-cluster-archive|ema-cluster-complete|backtest2-smoke|backtest2|backtest2-survivors|merkmale-smoke|merkmale|merkmale-wf-smoke|merkmale-wf|merkmale-trader-smoke|merkmale-trader|merkmale-familie-smoke|merkmale-familie|merkmale-ereignis-smoke|merkmale-ereignis|merkmale-traderwf-smoke|merkmale-traderwf|merkmale-rueckkauf-smoke|merkmale-rueckkauf|merkmale-laufen-smoke|merkmale-laufen|merkmale-laufenwf-smoke|merkmale-laufenwf|merkmale-nachlauf-smoke|merkmale-nachlauf|merkmale-ziel20-smoke|merkmale-ziel20|merkmale-grosssuche-smoke|merkmale-grosssuche|merkmale-konzentriert-smoke|merkmale-konzentriert|merkmale-monatslauf-smoke|merkmale-monatslauf|merkmale-quantstufen-smoke|merkmale-quantstufen|merkmale-mom2-smoke|merkmale-mom2-final|merkmale-ki-smoke|merkmale-ki|merkmale-bausteine|merkmale-universen|elliott-depot|elliott-lernrunde|elliott-ki) m="$IN_MODE";; esac
+          case "${IN_MODE:-}" in ema-cluster-dev|ema-cluster-archive|ema-cluster-complete|backtest2-smoke|backtest2|backtest2-survivors|merkmale-smoke|merkmale|merkmale-wf-smoke|merkmale-wf|merkmale-trader-smoke|merkmale-trader|merkmale-familie-smoke|merkmale-familie|merkmale-ereignis-smoke|merkmale-ereignis|merkmale-traderwf-smoke|merkmale-traderwf|merkmale-rueckkauf-smoke|merkmale-rueckkauf|merkmale-laufen-smoke|merkmale-laufen|merkmale-laufenwf-smoke|merkmale-laufenwf|merkmale-nachlauf-smoke|merkmale-nachlauf|merkmale-ziel20-smoke|merkmale-ziel20|merkmale-grosssuche-smoke|merkmale-grosssuche|merkmale-mom2-smoke|merkmale-mom2-final|merkmale-ki-smoke|merkmale-ki|merkmale-bausteine|elliott-depot|elliott-lernrunde|elliott-ki) m="$IN_MODE";; esac
           echo "mode=${m:-portfolios}" >> "$GITHUB_OUTPUT"
           echo "Modus: ${m:-portfolios}"
 
@@ -490,7 +490,7 @@ jobs:
           MODE: ${{ steps.m.outputs.mode }}
         run: |
           set -euo pipefail
-          node --test scripts/technical/ki-engine/gbm.test.mjs scripts/research/backtest2/merkmale.test.mjs scripts/research/backtest2/faktor-wf.test.mjs scripts/research/backtest2/trader-faktor.test.mjs scripts/research/backtest2/trader-familie.test.mjs scripts/research/backtest2/trader-ereignis.test.mjs scripts/research/backtest2/trader-wf.test.mjs scripts/research/backtest2/rueckkauf-hypothese.test.mjs scripts/research/backtest2/laufen-lassen.test.mjs scripts/research/backtest2/laufen-wf.test.mjs scripts/research/backtest2/ereignis-studie.test.mjs scripts/research/backtest2/ziel20.test.mjs scripts/research/backtest2/grosssuche.test.mjs scripts/research/backtest2/konzentriert.test.mjs scripts/research/backtest2/monatslauf.test.mjs scripts/research/backtest2/quant-stufen.test.mjs
+          node --test scripts/technical/ki-engine/gbm.test.mjs scripts/research/backtest2/merkmale.test.mjs scripts/research/backtest2/faktor-wf.test.mjs scripts/research/backtest2/trader-faktor.test.mjs scripts/research/backtest2/trader-familie.test.mjs scripts/research/backtest2/trader-ereignis.test.mjs scripts/research/backtest2/trader-wf.test.mjs scripts/research/backtest2/rueckkauf-hypothese.test.mjs scripts/research/backtest2/laufen-lassen.test.mjs scripts/research/backtest2/laufen-wf.test.mjs scripts/research/backtest2/ereignis-studie.test.mjs scripts/research/backtest2/ziel20.test.mjs scripts/research/backtest2/grosssuche.test.mjs
           mkdir -p "$RUNNER_TEMP/backtest2/upload"
           # Forschungsplan 29.11.2026 (merkmale-mom2-*): Urteilszellen T1-T3. Rauchtest nur bis 2021-12 ohne Renditezahlen;
           # Final nur mit eingefrorenem Protokoll und ohne vorhandenen Verbrauchsbeleg (mom2-run.mjs verweigert sonst).
@@ -500,13 +500,6 @@ jobs:
           # nur Kurs und Volumen, ohne Volumen). Rauchtest: 400 Titel, wenige Bäume, kein Ergebnis.
           # Ideen-Engine Stufe 3 (Owner 03.12.2026, Forschung): feste Auswahlregel (Momentum + Bruttogewinn/Bilanz + Rückkäufe) und fünf
           # vorab festgelegte charttechnische Bausteine A–E einzeln, ab 2014, letzte 12 Monate gesperrt.
-          if [ "$MODE" = merkmale-universen ]; then
-            node --max-old-space-size=12288 scripts/research/ki-engine/stufe3.mjs --universen --work-dir "$RUNNER_TEMP/canonical-history" \
-              --delisted-dir "$DELISTED_DIR" --delisted-raw-dir "$DELISTED_RAW_DIR" --fundamentals "$RUNNER_TEMP/pit-fundamentals" \
-              --out "$RUNNER_TEMP/backtest2/upload/universen" | grep '^UNIVERSEN '
-            rm -rf "$RUNNER_TEMP/priv" "$RUNNER_TEMP/canonical-history"
-            exit 0
-          fi
           if [ "$MODE" = merkmale-bausteine ]; then
             node --max-old-space-size=12288 scripts/research/ki-engine/stufe3.mjs --work-dir "$RUNNER_TEMP/canonical-history" \
               --delisted-dir "$DELISTED_DIR" --delisted-raw-dir "$DELISTED_RAW_DIR" --fundamentals "$RUNNER_TEMP/pit-fundamentals" \
@@ -538,7 +531,7 @@ jobs:
           esac
           smoke=""; case "$MODE" in *-smoke) smoke="--smoke";; esac
           # Stufe 3 (merkmale-wf*): Faktor-Depots im Walk-forward; Stufe 4 (merkmale-trader*): Trader-Muster mit Faktoren; sonst Stufe 2
-          script=merkmale.mjs; case "$MODE" in merkmale-wf*) script=faktor-wf.mjs;; merkmale-traderwf*) script=trader-wf.mjs;; merkmale-trader*) script=trader-faktor.mjs;; merkmale-familie*) script=trader-familie.mjs;; merkmale-ereignis*) script=trader-ereignis.mjs;; merkmale-rueckkauf*) script=rueckkauf-hypothese.mjs;; merkmale-laufenwf*) script=laufen-wf.mjs;; merkmale-nachlauf*) script=ereignis-studie.mjs;; merkmale-ziel20*) script=ziel20.mjs;; merkmale-grosssuche*) script=grosssuche.mjs;; merkmale-konzentriert*) script=konzentriert.mjs;; merkmale-monatslauf*) script=monatslauf.mjs;; merkmale-quantstufen*) script=quant-stufen.mjs;; merkmale-laufen*) script=laufen-lassen.mjs;; esac
+          script=merkmale.mjs; case "$MODE" in merkmale-wf*) script=faktor-wf.mjs;; merkmale-traderwf*) script=trader-wf.mjs;; merkmale-trader*) script=trader-faktor.mjs;; merkmale-familie*) script=trader-familie.mjs;; merkmale-ereignis*) script=trader-ereignis.mjs;; merkmale-rueckkauf*) script=rueckkauf-hypothese.mjs;; merkmale-laufenwf*) script=laufen-wf.mjs;; merkmale-nachlauf*) script=ereignis-studie.mjs;; merkmale-ziel20*) script=ziel20.mjs;; merkmale-grosssuche*) script=grosssuche.mjs;; merkmale-laufen*) script=laufen-lassen.mjs;; esac
           node --max-old-space-size=12288 "scripts/research/backtest2/$script" \
             --work-dir "$RUNNER_TEMP/canonical-history" --delisted-dir "$DELISTED_DIR" --delisted-raw-dir "$DELISTED_RAW_DIR" \
             --fundamentals "$RUNNER_TEMP/pit-fundamentals" --out "$RUNNER_TEMP/backtest2/upload" $smoke
@@ -2105,7 +2098,7 @@ jobs:
       # Satz iv (18.11.2026, Steuerung nach Owner-Ja): Einbruch ueber drei Geschaeftsjahre (iv) gegen das bisherige Fenster
       # (ii) und ohne Margenkomponente. Der Satz vom 16.11. (i-iii) steht in docs/quant/QUANT_FINAL_HANDOVER.md.
       - name: Margenformen rechnen (nur Zaehlungen im Log)
-        if: inputs.mode != 'quant-varianten' && inputs.mode != 'quant-monitor'
+        if: inputs.mode != 'quant-varianten'
         run: |
           set -euo pipefail
           node --max-old-space-size=12288 scripts/quant/research/quality-margin-pit.cjs --docs "$RUNNER_TEMP/v10/docs" \
@@ -2118,14 +2111,6 @@ jobs:
           set -euo pipefail
           node --max-old-space-size=12288 scripts/research/quantscore/variant-pit.cjs --docs "$RUNNER_TEMP/v10/docs" \
             --out "$RUNNER_TEMP/quality-margin-pit/quant-varianten.json"
-      # Modus quant-monitor (06.12.2026, Halbjahresprüfung nach docs/quant/MODELLPFLEGE.md, PROTOKOLL §4t): Faktor-Monitor
-      # (jeder Faktor allein, rollierend je Prüfung) und marktlageabhängige Gewichte (regime) gegen die heutigen (tilt).
-      - name: Faktor-Monitor rechnen (nur Zaehlungen und Mittelwerte)
-        if: inputs.mode == 'quant-monitor'
-        run: |
-          set -euo pipefail
-          node --max-old-space-size=12288 scripts/research/quantscore/variant-pit.cjs --docs "$RUNNER_TEMP/v10/docs" \
-            --set monitor --out "$RUNNER_TEMP/quality-margin-pit/faktor-monitor.json"
       - uses: actions/upload-artifact@v4
         with:
           name: quality-margin-pit-${{ github.run_id }}

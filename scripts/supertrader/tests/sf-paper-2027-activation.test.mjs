@@ -4,23 +4,21 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { SF6_PAPER_PROTOCOL, sf6PaperProtocolSha256 } from '../source-faithful/completion/sf6-paper-protocol-2027.mjs';
-import { currentPaperProtocol } from '../source-faithful/completion/sf6-paper-protocol-2027-v1_3_0.mjs';
+import { currentPaperProtocol } from '../source-faithful/completion/sf6-paper-protocol-2027-v1_2_0.mjs';
 import { SF6_PAPER_ACTIVATION, ACTIVATED_PROTOCOL_SHA256, DECISION_OPTIONS, FORWARD_DATA_PATHS, activationState, pinCheck } from '../source-faithful/paper/activation-2027.mjs';
 import { nextEntry, verifyChain, verifyAppendOnly, sealedFileName, effectiveEntries, integrityChecks, sessionRecord, datasetSource, truncatePit, truncateDataset, INTEGRITY_CHECK_IDS, GENESIS, parseJsonl, toJsonlLine } from '../source-faithful/paper/forward-log.mjs';
 import { syntheticPit, dryRun, simulateLog } from '../source-faithful/paper/run-paper-2027.mjs';
-import { SF6_REFERENCE_KEYS, SF6_REFERENCES, REFERENCE_COSTS } from '../source-faithful/research/sf6-references.mjs';
-import { PAPER_REFERENCES, PAPER_REFERENCE_KEYS, TURTLE_S2_CORR_LIMIT_REFERENCE } from '../source-faithful/paper/paper-references.mjs';
+import { SF6_REFERENCE_KEYS } from '../source-faithful/research/sf6-references.mjs';
 import { datasetFromPit } from '../source-faithful/runner/snapshot-input.mjs';
 
 const PINNED_PAPER_PROTOCOL = 'e623b336cd24a49e04b4588ab5b06c06d6226a323b368d4c659f2d7ce4b64f66';
-// 1.2.0 (forward data path, sf-paper-2027-forward.test.mjs), 1.3.0 (twelfth reference, 2026-12-06): the activation and
-// the log name the current version
+// 1.2.0 (forward data path, sf-paper-2027-forward.test.mjs): the activation and the log name the current version
 const CURRENT_PROTOCOL_SHA256 = currentPaperProtocol().sha256();
 const WF = new URL('../../../.github/workflows/supertrader-paper-2027.yml', import.meta.url);
 const pinsOk = { pass: true, rows: [] };
 const on = (over = {}) => ({ ...SF6_PAPER_ACTIVATION, activated: true, approval: { by: 'owner', on: '2026-12-15', pr: 1 }, decisions: { sampleCount: 'COUNT_ONLY', retention: 'RAISE_CAP_TO_4_FORWARD_GENERATION', dataSource: 'RESEARCH_FORWARD_WINDOW' }, ...over });
 
-test('PAPER-2027-SWITCH: aus (dieser PR) oder nur mit vollstaendiger Owner-Freigabe an; Protokoll 1.1.0 unveraendert, Aktivierung nennt die aktuelle Version (1.3.0), Pins gleich', async () => {
+test('PAPER-2027-SWITCH: aus (dieser PR) oder nur mit vollstaendiger Owner-Freigabe an; Protokoll 1.1.0 unveraendert, Aktivierung nennt 1.2.0, Pins gleich 1.2.0', async () => {
   assert.equal(sf6PaperProtocolSha256(), PINNED_PAPER_PROTOCOL, 'das Protokoll wird durch die Aktivierung nicht bearbeitet');
   assert.equal(ACTIVATED_PROTOCOL_SHA256, CURRENT_PROTOCOL_SHA256, 'die Aktivierung nennt die aktuelle Protokollversion');
   assert.notEqual(ACTIVATED_PROTOCOL_SHA256, PINNED_PAPER_PROTOCOL, '1.1.0 ist durch 1.2.0 ersetzt (nie aktiviert)');
@@ -107,7 +105,7 @@ test('PAPER-2027-DRY-RUN: vier Pruefungen bestehen auf unveraendertem Protokoll,
   const sessions = src.sessions.filter((d) => d >= '2027-01-04').slice(0, 8);
   const { log, report } = dryRun(src, sessions);
   assert.equal(log.length, 8); assert.equal(log[0].session, '2027-01-04');
-  assert.deepEqual(Object.keys(log[0].references).sort(), [...PAPER_REFERENCE_KEYS].sort(), 'alle 12 Referenzen je Sitzung (1.3.0)');
+  assert.deepEqual(Object.keys(log[0].references).sort(), [...SF6_REFERENCE_KEYS].sort(), 'alle 11 Referenzen je Sitzung');
   for (const e of log) assert.equal(e.dryRun, true);
   for (const [mode, r] of Object.entries(report.clean)) assert.equal(r.allPass, true, `${mode} ${JSON.stringify(r.checks)}`);
   for (const s of report.tamper) assert.equal(s.caught, true, `${s.id} ${JSON.stringify(s.checks)}`);
@@ -153,27 +151,4 @@ test('PAPER-2027-WORKFLOW: vorhanden, bewacht, ADR-005, nur Supertrader-Pfade', 
   assert.ok(!/git push/.test(wf), 'Push nur ueber push-with-retry.sh');
   for (const line of wf.split('\n').filter((l) => l.includes('${{ inputs.') && !l.startsWith('run-name: '))) assert.match(line, /^\s+[A-Z_]+: \$\{\{ inputs\.[a-z_]+ \}\}$/, 'Eingaben nur ueber env: ' + line);
   for (const m of wf.matchAll(/git add ([^\n]+)/g)) for (const p of m[1].trim().split(/\s+/)) assert.match(p, /^scripts\/supertrader\//, p);
-});
-
-test('PAPER-2027-V13-REF12: zwoelfte Referenz = Turtle S2 plus Korrelationsgrenze; die elf Referenzen unveraendert', () => {
-  assert.equal(PAPER_REFERENCES.length, 12);
-  assert.deepEqual(PAPER_REFERENCE_KEYS.slice(0, 11), [...SF6_REFERENCE_KEYS], 'die elf Referenzen in gleicher Reihenfolge');
-  assert.equal(PAPER_REFERENCE_KEYS[11], 'TURTLE_S2_CORR_LIMIT'); assert.equal(TURTLE_S2_CORR_LIMIT_REFERENCE.candidateId, 'C02');
-  const ds = datasetFromPit(syntheticPit({ securities: 24 }));
-  const from = ds.calendar[260], to = ds.calendar.at(-1);
-  const s2 = SF6_REFERENCES.find((r) => r.key === 'TURTLE_S2').run(ds, { from, to, costs: REFERENCE_COSTS });
-  // ohne bekannte Gruppe (REPORT_ONLY, null) ist sie TURTLE_S2 exakt
-  const none = TURTLE_S2_CORR_LIMIT_REFERENCE.run(ds, { from, to, costs: REFERENCE_COSTS, groupsOf: () => null });
-  assert.deepEqual(none.run.ledger, s2.run.ledger);
-  assert.ok(s2.run.positionTrades.length >= 3, `S2-Trades: ${s2.run.positionTrades.length}`);
-  // die Gruppenquelle erreicht die Engine: unbekannte Gruppen werden gezaehlt (REPORT_ONLY), TURTLE_S2 fragt nie
-  assert.ok(none.run.counts.correlationGroupMissing > 0, JSON.stringify(none.run.counts));
-  assert.equal(s2.run.counts.correlationGroupMissing, 0);
-  // alle Titel eng korreliert: die Grenze wird geprueft, die Buchung bleibt abgestimmt (die Mechanik der Grenze selbst
-  // testet sf-turtle-correlation-research)
-  const one = TURTLE_S2_CORR_LIMIT_REFERENCE.run(ds, { from, to, costs: REFERENCE_COSTS, groupsOf: () => ({ closely: 'ALL', loosely: 'ALL' }) });
-  assert.equal(one.run.reconciliation.pass, true); assert.equal(one.run.counts.correlationGroupMissing, 0);
-  // die echte Gruppenquelle der Referenz (prep) laeuft durch und bucht abgestimmt
-  const real = TURTLE_S2_CORR_LIMIT_REFERENCE.run(ds, { from, to, costs: REFERENCE_COSTS, ...TURTLE_S2_CORR_LIMIT_REFERENCE.prep(ds, { from }) });
-  assert.equal(real.run.reconciliation.pass, true);
 });

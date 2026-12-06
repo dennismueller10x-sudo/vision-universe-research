@@ -44,8 +44,6 @@ const engines = join(root, "quant", "engines");
 
 const SymbolMapping = require(join(engines, "symbol-mapping.js"));
 const MarketQuality = require(join(engines, "market-quality.js"));
-/* Feiertage der NYSE (quant/config/market-calendar.json): die Staleness-Regel zaehlt Handelstage wie die Lebenszyklus-Pruefung. */
-const XNYS_HOLIDAYS = JSON.parse(readFileSync(join(root, "quant", "config", "market-calendar.json"), "utf8")).exchanges.XNYS.holidays;
 const MarketStore = require(join(engines, "market-store.js"));
 const DisplayPolicy = require(join(engines, "display-policy.js"));
 const Tiingo = require(join(root, "providers", "tiingo", "adapter.js"));
@@ -365,7 +363,7 @@ async function fetchAndAssess(sec, opts) {
   if (from > today) {
     const stored = store.readBars(sec.securityId, "working");
     return { ticker: sec.ticker, securityId: sec.securityId, fetched: false,
-             reason: "upToDate", assessment: MarketQuality.assessSeries(stored, { today, holidays: XNYS_HOLIDAYS, explainedSteps: STEP_EVIDENCE.get(sec.securityId) }) };
+             reason: "upToDate", assessment: MarketQuality.assessSeries(stored, { today, explainedSteps: STEP_EVIDENCE.get(sec.securityId) }) };
   }
 
   const started = Date.now();
@@ -396,7 +394,7 @@ async function fetchAndAssess(sec, opts) {
   }
 
   const stored = store.readBars(sec.securityId, "working");
-  const assessment = MarketQuality.assessSeries(stored, { today, holidays: XNYS_HOLIDAYS, explainedSteps: STEP_EVIDENCE.get(sec.securityId) });
+  const assessment = MarketQuality.assessSeries(stored, { today, explainedSteps: STEP_EVIDENCE.get(sec.securityId) });
   return { ticker: sec.ticker, securityId: sec.securityId, fetched: true,
            added: merged ? merged.added : 0, total: merged ? merged.total : (stored ? stored.bars.length : 0),
            first: merged ? merged.first : null, last: merged ? merged.last : null,
@@ -664,7 +662,7 @@ async function main() {
       ausBestand.push({
         ticker: sec.ticker, securityId: sec.securityId, fetched: false,
         fromCheckpoint: true,
-        assessment: MarketQuality.assessSeries(stored, { today, holidays: XNYS_HOLIDAYS, explainedSteps: STEP_EVIDENCE.get(sec.securityId) })
+        assessment: MarketQuality.assessSeries(stored, { today, explainedSteps: STEP_EVIDENCE.get(sec.securityId) })
       });
     }
     if (ausBestand.length) {

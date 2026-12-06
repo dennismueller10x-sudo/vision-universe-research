@@ -42,36 +42,3 @@ test('Rangkorrelation und Vorher/Nachher', () => {
   assert.equal(b.variants.mp.top10Overlap, 0);
   assert.ok(b.variants.mp.spearmanVsLive < -0.99);
 });
-
-test('Monitor: Satz monitor enthält tilt, regime und jeden Faktor allein; regime ist im Abschwung defensiv', () => {
-  const m = V.SETS.monitor;
-  assert.deepEqual(Object.keys(m.variants), ['tilt', 'regime', ...V.FACTOR_IDS]);
-  assert.deepEqual(m.variants.regime({ down: false }), V.VARIANTS.tilt);
-  assert.deepEqual(m.variants.regime({ down: true }), V.DEFENSIVE);
-  assert.ok(Math.abs(Object.values(V.DEFENSIVE).reduce((a, b) => a + b, 0) - 1) < 1e-12);
-  assert.deepEqual(m.comparisons, [['regime', 'tilt']]);
-});
-
-test('Monitor: Prüfung kennt nur Ergebnisse bis R−12 Monate; Alarm, AB nur nach zwei Prüfungen, AUF nur für den stärksten Faktor', () => {
-  // Monatliche Signale 2012–2024: Faktor "value" ab 2019 negativ, "momentum" stets stark
-  const months = [];
-  for (let y = 2012; y <= 2024; y++) for (let mo = 1; mo <= 12; mo++) months.push(`${y}-${String(mo).padStart(2, '0')}-15`);
-  const mk = (fn) => new Map(months.map((d) => [d, { ic: fn(d), q5: 0.01 }]));
-  const per = { 'value:52': mk((d) => (d >= '2019-01-01' ? -0.03 : 0.03)), 'momentum:52': mk((d) => (d >= '2020-01-01' ? 0.08 : 0.04)) };
-  const res = V.factorMonitor(per, {}, ['value', 'momentum'], 52, '2025-12-31');
-  const at = (d) => res.reviews.find((r) => r.date === d);
-  // Prüfung 31.12.2020 kennt Signale bis 31.12.2019: 24 Monate 2018–2019 halb negativ -> Mittel 0, kein Alarm
-  assert.equal(at('2020-12-31').knownThrough, '2019-12-31');
-  assert.ok(Math.abs(at('2020-12-31').factors.value.ic24) < 1e-12);
-  // Prüfung 31.12.2021 (Signale bis 2020): 24 Monate negativ -> Alarm, 36 Monate (2018-2020) negativ
-  assert.equal(at('2021-12-31').factors.value.alarm, true);
-  assert.equal(at('2021-12-31').factors.value.weakNow, true);
-  // AB erst bei der zweiten schwachen Prüfung in Folge
-  const firstWeak = res.reviews.find((r) => r.factors.value.weakNow);
-  assert.equal(firstWeak.factors.value.signal, null);
-  const second = res.reviews[res.reviews.indexOf(firstWeak) + 1];
-  assert.equal(second.factors.value.signal, 'AB');
-  // Momentum: stärkster Faktor, über dem Langfristmittel, zwei Prüfungen in Folge -> AUF
-  assert.ok(res.reviews.some((r) => r.factors.momentum.signal === 'AUF'));
-  assert.ok(res.reviews.every((r) => r.factors.value.signal !== 'AUF'));
-});

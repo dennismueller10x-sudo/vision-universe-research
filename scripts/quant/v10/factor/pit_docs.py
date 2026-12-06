@@ -68,7 +68,6 @@ def _init(zip_path):
     _STATE["registry"] = MetricRegistry.load()
     _STATE["hints"] = consumer.load_fiscal_year_end_hints(ROOT / "quant/data/fundamentals/issuers")
     _STATE["industries"] = consumer.load_issuer_industries(ROOT / "quant/data/fundamentals/issuers")
-    _STATE["sics"] = consumer.load_issuer_sics(ROOT / "quant/data/fundamentals/issuers")
     _STATE["successors"] = consumer.load_successor_issuers(ROOT / "quant/config/sec-successor-issuers.json")
     _STATE["names"] = set(_STATE["zip"].namelist())
 
@@ -133,7 +132,7 @@ def process(job):
             return {"cik": cik, "state": "NO_PERIODIC_FACTS"}
         calendar = FiscalCalendar.from_raw_facts(cik, raw, fiscal_year_end_hint=_STATE["hints"].get(cik))
         result = normalize_company(cik, raw, registry, profile=None, filing_metadata=None, calendar=calendar,
-                                   industry=_STATE["industries"].get(cik), sic=_STATE["sics"].get(cik))
+                                   industry=_STATE["industries"].get(cik))
         resolver = PeriodResolver(result.factbook, registry)
         years = result.factbook.fiscal_years()
         filed = sorted({f.filed[:10] for f in raw if f.filed})

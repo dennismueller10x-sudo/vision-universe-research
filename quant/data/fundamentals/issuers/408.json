@@ -320,9 +320,9 @@
       "cik": "0001412408",
       "name": "Phreesia, Inc.",
       "sic": "7389",
-      "rawFacts": 13160,
-      "mappedFacts": 3112,
-      "unmappedFacts": 10232,
+      "rawFacts": 12625,
+      "mappedFacts": 3036,
+      "unmappedFacts": 9757,
       "calendarYears": 9,
       "industry": null,
       "industryMetrics": {},
@@ -332,28 +332,28 @@
       ],
       "status": "INGESTED",
       "annualPeriods": 10,
-      "quarterlyPeriods": 37,
+      "quarterlyPeriods": 36,
       "firstPeriodEnd": "2017-01-31",
-      "lastPeriodEnd": "2026-10-31",
+      "lastPeriodEnd": "2026-07-31",
       "historyYears": 9.0,
       "metrics": {
         "capital_expenditures": {
           "annualPeriods": 9,
-          "quarterlyPeriods": 33,
+          "quarterlyPeriods": 32,
           "firstAvailablePeriod": "2018-01-31",
           "lastAvailablePeriod": "2026-01-31",
           "historyYears": 8.0
         },
         "eps_diluted": {
           "annualPeriods": 7,
-          "quarterlyPeriods": 26,
+          "quarterlyPeriods": 25,
           "firstAvailablePeriod": "2020-01-31",
           "lastAvailablePeriod": "2026-01-31",
           "historyYears": 6.0
         },
         "free_cash_flow": {
           "annualPeriods": 9,
-          "quarterlyPeriods": 33,
+          "quarterlyPeriods": 32,
           "firstAvailablePeriod": "2018-01-31",
           "lastAvailablePeriod": "2026-01-31",
           "historyYears": 8.0,
@@ -366,28 +366,28 @@
         },
         "long_term_debt": {
           "annualPeriods": 8,
-          "quarterlyPeriods": 31,
+          "quarterlyPeriods": 30,
           "firstAvailablePeriod": "2019-01-31",
           "lastAvailablePeriod": "2026-01-31",
           "historyYears": 7.0
         },
         "net_income": {
           "annualPeriods": 9,
-          "quarterlyPeriods": 35,
+          "quarterlyPeriods": 34,
           "firstAvailablePeriod": "2018-01-31",
           "lastAvailablePeriod": "2026-01-31",
           "historyYears": 8.0
         },
         "operating_cash_flow": {
           "annualPeriods": 9,
-          "quarterlyPeriods": 33,
+          "quarterlyPeriods": 32,
           "firstAvailablePeriod": "2018-01-31",
           "lastAvailablePeriod": "2026-01-31",
           "historyYears": 8.0
         },
         "revenue": {
           "annualPeriods": 9,
-          "quarterlyPeriods": 35,
+          "quarterlyPeriods": 34,
           "firstAvailablePeriod": "2018-01-31",
           "lastAvailablePeriod": "2026-01-31",
           "historyYears": 8.0
@@ -401,14 +401,14 @@
         },
         "stockholders_equity": {
           "annualPeriods": 10,
-          "quarterlyPeriods": 36,
+          "quarterlyPeriods": 35,
           "firstAvailablePeriod": "2017-01-31",
           "lastAvailablePeriod": "2026-01-31",
           "historyYears": 9.0
         },
         "total_assets": {
           "annualPeriods": 8,
-          "quarterlyPeriods": 31,
+          "quarterlyPeriods": 30,
           "firstAvailablePeriod": "2019-01-31",
           "lastAvailablePeriod": "2026-01-31",
           "historyYears": 7.0
@@ -431,46 +431,45 @@
         }
       },
       "quality": {
-        "HIGH": 324,
+        "HIGH": 316,
         "MEDIUM": 12
       },
       "pit": {
         "state": "PIT_READY",
-        "datableValues": 336,
-        "resolvedValues": 336
+        "datableValues": 328,
+        "resolvedValues": 328
       },
       "qualitySummary": {
-        "rules_version": "1.1.0",
-        "total": 10345,
+        "rules_version": "1.0.0",
+        "total": 9890,
         "by_severity": {
-          "INFO": 10232,
-          "WARNING": 113
+          "INFO": 9757,
+          "WARNING": 133
         },
         "by_code": {
-          "CONCEPT_DISAGREEMENT": 106,
+          "CONCEPT_DISAGREEMENT": 126,
           "RESTATEMENT_CONFLICT": 7,
-          "UNKNOWN_CONCEPT": 10232
+          "UNKNOWN_CONCEPT": 9757
         }
       },
       "latestFiling": {
-        "accession": "0001412408-26-000276",
-        "filing_date": "2026-12-03",
+        "accession": "0001412408-26-000223",
+        "filing_date": "2026-09-03",
         "form": "10-Q",
-        "periodic_filings": 31,
-        "acceptance_datetime": "2026-12-03T21:06:56.000Z"
+        "periodic_filings": 30
       },
       "versions": {
         "normalization_schema": "1.0.0",
-        "normalization_logic": "1.15.0",
-        "formula": "1.3.0",
+        "normalization_logic": "1.9.0",
+        "formula": "1.2.0",
         "provider_adapter": "sec-edgar-1.0.0",
-        "quality_rules": "1.1.0",
+        "quality_rules": "1.0.0",
         "metric_registry": {
           "schema_version": 1,
-          "mapping_version": "1.8.0"
+          "mapping_version": "1.5.0"
         }
       },
-      "sourceDigest": "21632dffb0d605d3f6eecc32899443740f57736f03e5e8b6e82e1146b97a2037",
+      "sourceDigest": "a2db6447b39d1550af9fe326ea184683f86333da7c90f6b478abd65183cd0d2b",
       "issuerId": "iss_cik_0001412408"
     },
     {

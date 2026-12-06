@@ -14,10 +14,6 @@ on:
         description: 'refreeze: optional guard (exact current legacy GOOD generation). restore-legacy: REQUIRED, exact generation of the frozen rollback to restore as legacy GOOD'
         type: string
         required: false
-      replace_expired:
-        description: 'restore-legacy only: also replace an existing but EXPIRED (older than 7 days) legacy GOOD pointer; a valid or defective pointer is never replaced'
-        type: boolean
-        default: false
 permissions:
   contents: read
   actions: write
@@ -148,12 +144,9 @@ jobs:
         if: inputs.mode == 'restore-legacy'
         env:
           EXPECT_GENERATION: ${{ inputs.expect_generation }}
-          REPLACE_EXPIRED: ${{ inputs.replace_expired }}
         run: |
           set -euo pipefail
-          extra=()
-          if [ "$REPLACE_EXPIRED" = true ]; then extra+=(--replace-expired); fi
-          node scripts/company_intelligence/universe-release.mjs restore-legacy --temporary "$RUNNER_TEMP/universe-release" --expect-generation "$EXPECT_GENERATION" "${extra[@]}"
+          node scripts/company_intelligence/universe-release.mjs restore-legacy --temporary "$RUNNER_TEMP/universe-release" --expect-generation "$EXPECT_GENERATION"
       - name: Require untouched gate, activation, universe GOOD and rollback after restore-legacy
         if: inputs.mode == 'restore-legacy'
         env:

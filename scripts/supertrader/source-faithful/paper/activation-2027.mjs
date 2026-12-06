@@ -2,8 +2,7 @@
  * SF6-PAPER-2027 – the owner switch (package FP-ST-02 / CC-8; docs/SUPERTRADER_PAPER_2027_ACTIVATION.md).
  *
  * The protocol (1.1.0: completion/sf6-paper-protocol-2027.mjs, fingerprint e623b336… pinned in sf-sf6-readiness;
- * 1.2.0 with the forward data path: completion/sf6-paper-protocol-2027-v1_2_0.mjs; 1.3.0 with the twelfth reference:
- * completion/sf6-paper-protocol-2027-v1_3_0.mjs) is NOT edited by the activation: it
+ * 1.2.0 with the forward data path: completion/sf6-paper-protocol-2027-v1_2_0.mjs) is NOT edited by the activation: it
  * stays the fixed object the window is evaluated against, and CC-8 evidence counts only under its fingerprint. The activation is this separate record. It names the protocol fingerprint it activates and
  * the owner decisions the protocol leaves open (retention, PS-C02-SAMPLE-COUNT, forward data path).
  *
@@ -13,21 +12,20 @@
 import crypto from 'node:crypto';
 import { canonicalJson } from '../../snapshot/contract.mjs';
 import * as L from '../../validation/lib.mjs';
-import { SF6_PAPER_PROTOCOL_VERSIONS, currentPaperProtocol, referenceIdentityShown } from '../completion/sf6-paper-protocol-2027-v1_3_0.mjs';
+import { SF6_PAPER_PROTOCOL_VERSIONS, currentPaperProtocol, referenceIdentityShown } from '../completion/sf6-paper-protocol-2027-v1_2_0.mjs';
 
 // 1.2.0 (FP-ST-02 V5, docs/SUPERTRADER_PAPER_2027_FORWARD_PATH.md): the guard knows every protocol version
-// (SF6_PAPER_PROTOCOL_VERSIONS) and accepts only the current one (1.3.0 since 2026-12-06). An activation naming 1.1.0 is
+// (SF6_PAPER_PROTOCOL_VERSIONS) and accepts only the current one (1.2.0 when present). An activation naming 1.1.0 is
 // PROTOCOL_SUPERSEDED; a version without shown reference identity would be REFERENCE_IDENTITY_NOT_SHOWN (1.2.0: shown, R1-R6).
 const CURRENT = currentPaperProtocol(), SF6_PAPER_PROTOCOL = CURRENT.protocol, sf6PaperProtocolSha256 = CURRENT.sha256;
 
 export const ACTIVATION_SCHEMA = 'sf6-paper-activation-1.0.0';
 /**
- * The protocol fingerprint this activation is for: 1.3.0 as fixed on 2026-12-06 (twelfth reference Turtle S2 with
- * correlation limit; the eleven references and their pins unchanged from 1.2.0, reference identity R1-R6 carried over).
- * A change of the current version changes this constant in the same commit (test PAPER-2027-SWITCH fails otherwise).
- * 1.1.0 (e623b336…) and 1.2.0 (fde5283e…, activated 2026-11-04, window not started) are superseded before the window.
+ * The protocol fingerprint this activation is for: 1.2.0 as fixed on 2026-11-04 (reference identity R1-R6 shown). A change
+ * of 1.2.0 changes this constant in the same commit (test PAPER-2027-SWITCH fails otherwise).
+ * 1.1.0 (e623b336…) is superseded and never activated.
  */
-export const ACTIVATED_PROTOCOL_SHA256 = 'd051e42b1796cc0c87a2707b8f420cc1410fc367d31df1c3b48db6588d951fe7';
+export const ACTIVATED_PROTOCOL_SHA256 = 'fde5283e927eb52be2f23b76c3791f6ab31b5e60a721e60093708f05e669e5cc';
 
 /** Allowed answers of the owner decisions (docs/SUPERTRADER_PAPER_2027_ACTIVATION.md, section "Entscheidungen"). */
 export const DECISION_OPTIONS = Object.freeze({
@@ -66,8 +64,6 @@ export const SF6_PAPER_ACTIVATION = Object.freeze({
   // die Antworten folgen den dokumentierten Empfehlungen (docs/SUPERTRADER_PAPER_2027_ACTIVATION.md §6).
   activated: true,
   approval: Object.freeze({ by: 'Owner (Neustart-Freigabe vom 04.11.2026, umgesetzt von Claude, Strang B)', on: '2026-11-04', pr: 1354 }),
-  // Protokoll 1.3.0 (zwölfte Referenz Turtle S2 mit Korrelationsgrenze): Owner-Zustimmung im Chat vom 06.12.2026, vor dem Fensterbeginn
-  protocolUpdates: Object.freeze([Object.freeze({ version: '1.3.0', by: 'Owner (Chat 06.12.2026, umgesetzt von Claude)', on: '2026-12-06' })]),
   decisions: Object.freeze({ sampleCount: 'COUNT_ONLY', retention: 'RAISE_CAP_TO_4_FORWARD_GENERATION', dataSource: 'RESEARCH_FORWARD_WINDOW' }),
   // ---------------------------------------------------------------------------------------------------------------
   recording: Object.freeze({
@@ -90,10 +86,8 @@ export async function pinCheck() {
   const { researchCodeSha256 } = await import('../research/run-sf4-lifecycle.mjs');
   const { variantRegistrySha256 } = await import('../research/minervini-lifecycle.mjs');
   const { sf5VariantRegistrySha256 } = await import('../research/sf5-lifecycles.mjs');
-  const P = SF6_PAPER_PROTOCOL.references.pinned; // pins of the current protocol version (1.3.0)
-  const { turtleCorrelationCodeSha256 } = await import('../completion/sf6-paper-protocol-2027-v1_3_0.mjs');
+  const P = SF6_PAPER_PROTOCOL.references.pinned; // pins of the current protocol version (1.2.0 when present)
   const now = { turtleEngineCodeSha256: codeSha256(), minerviniResearchCodeSha256: researchCodeSha256(), minerviniVariantRegistrySha256: variantRegistrySha256(), sf5VariantRegistrySha256: sf5VariantRegistrySha256() };
-  if (P.turtleCorrelationCodeSha256) now.turtleCorrelationCodeSha256 = turtleCorrelationCodeSha256(); // 1.3.0: groups of the twelfth reference
   const rows = Object.entries(now).map(([k, v]) => ({ pin: k, pinned: P[k], current: v, equal: P[k] === v }));
   return { pass: rows.every((r) => r.equal), rows };
 }

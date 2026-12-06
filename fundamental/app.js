@@ -151,8 +151,8 @@
   function basisText(c) {
     if (!c) return '';
     if (c.basis === 'TTM') return 'LTM';
-    if (c.basis === 'MARKET') return 'aktuell' + (c.note ? ', ' + c.note : '');
-    return (c.label || '') + (c.note ? ', ' + c.note : '');
+    if (c.basis === 'MARKET') return 'aktuell';
+    return c.label || '';
   }
   /* Achsen-Skala: eine Einheit fuer alle Balken (z. B. "Mrd. $"), Zahlen ohne Einheit. */
   function scaleFor(def, vals, currency) {
@@ -1097,9 +1097,7 @@
         return done();
       }
       main.setAttribute('data-fu-source', co.book.source);
-      /* Universum aus einem frueheren Aufruf (co ist gecacht) gleich nutzen: sonst zeichnet withUniverse sofort mit einer
-         Bewertung ohne Universumszeile, und KBV, EV, EV/EBITDA, PEG stehen faelschlich als „Vergleichsdaten nicht geladen“. */
-      var ctx = { snap: C.snapshot(co.raw, co.U ? co.U.get(t) : null), others: el('div', { class: 'fu-others' }) };
+      var ctx = { snap: C.snapshot(co.raw, null), others: el('div', { class: 'fu-others' }) };
       var views = { '': overview, kennzahlen: catalogView, kennzahl: metricView, vergleich: compareView, branche: compareView, finanzen: financeView, mehr: moreView };
       var fn = views[sub] || (AREAS[sub] ? areaView : overview);
       var content = fn(co, r, ctx);
@@ -1170,7 +1168,6 @@
   function stripSub(id, c, ctx) {
     if (!isNum(c.v)) return C.reason(c.reason);
     if (id === 'market_cap') return 'heute';
-    if (c.note) return c.note;
     if (id === 'pe') return isNum(ctx.snap.peMedian) ? 'Markt ' + C.fmt({ kind: 'multiple' }, ctx.snap.peMedian) : 'zum Schlusskurs';
     if (id === 'roic') return 'ROIC, ' + (c.label || '');
     return c.basis === 'TTM' ? '12 Monate' : c.label || '';
@@ -1453,7 +1450,7 @@
       /* Grosse Zahl, kleine Erklaerung (FX03): Zeitraum direkt daneben; Veraenderung und Stichtag in der Zeile darunter. */
       var chTxt = c.change ? C.changeText(def, c.change, cu).replace(/^[▲▼■◆]\s*/, '') : null;
       put(head, el('strong', { class: 'fu-big fu-num' + (none ? ' is-none' : ''), text: none ? 'keine Angabe' : val(def, c.v, cu) }),
-        el('span', { class: 'fu-mhead-s', text: none ? C.reason(c.reason) : c.basis === 'TTM' ? 'letzte 12 Monate' : c.note ? c.note + ' · ' + c.label : c.label }),
+        el('span', { class: 'fu-mhead-s', text: none ? C.reason(c.reason) : c.basis === 'TTM' ? 'letzte 12 Monate' : c.basis === 'MARKET' ? c.label : c.label }),
         !none && c.change ? el('p', { class: 'fu-mhead-c' }, [signPill(chTxt.replace(/^[+−]/, ''), c.change.dir === 'up' ? 1 : c.change.dir === 'down' ? -1 : 0), ' ggü. ' + (c.basis === 'TTM' ? 'Vorjahreszeitraum' : c.prevLabel || 'Vorjahr') + (c.basis === 'TTM' && c.through ? ' · bis ' + c.through.replace(/^FY(\d{4})Q(\d)$/, 'Q$2 GJ $1') : '')]) : null,
         asOfLine(def, c), c.split ? el('p', { class: 'vu-alert', role: 'note', text: 'Aktiensplit ohne Rückrechnung zwischen den Jahren – keine Veränderung berechnet.' }) : '');
     }
@@ -1935,25 +1932,18 @@
     var box = el('div', {}, skel(220));
     valuationOf(co).then(function (v) {
       if (!v || v.state !== 'AVAILABLE') { put(box, sec('Bewertung zum Geschäftsjahresende', {}, [notice('Kein geprüfter Verlauf', v && v.reason === 'NON_USD_REPORTING' ? co.name + ' berichtet in ' + cur(co) + '; ohne Wechselkurs je Stichtag wird kein Verhältnis zum Dollarkurs gebildet.' : C.reason(v && v.reason) + '. Es wird kein ungeprüfter Wert gezeigt.')])); return; }
-      // Volle Jahresreihe je Kennzahl (v.full), damit auch Jahre ausserhalb der Wertespanne ihren Grund tragen.
-      var series = {}; VAL_ROWS.forEach(function (id) { var m = {}; ((v.full && v.full[id]) || C.seriesOf(co.book, C.BY_ID[id], 'annual')).forEach(function (x) { m[x.key] = x; }); series[id] = m; });
+      var series = {}; VAL_ROWS.forEach(function (id) { var m = {}; C.seriesOf(co.book, C.BY_ID[id], 'annual').forEach(function (x) { m[x.key] = x; }); series[id] = m; });
       var years = co.book.years.filter(function (y) { return VAL_ROWS.some(function (id) { return series[id][y] && isNum(series[id][y].v); }); }).reverse().slice(0, 6);
-      // Jede Kennzahl als Zeile, auch ohne einen Wert; jede Luecke traegt einen Fussnotenbuchstaben mit Grund (Owner 05.12.2026).
-      var defs = VAL_ROWS.map(function (id) { return C.BY_ID[id]; });
-      var notes = [], noteOf = function (code) { var text = C.reason(code || null), i = notes.indexOf(text); if (i < 0) { notes.push(text); i = notes.length - 1; } return String.fromCharCode(97 + i); };
-      var gap = function (x) { var k = noteOf(x && x.reason); return ['–', el('sup', { class: 'fu-gapnote', text: k })]; };
-      var body = defs.map(function (d) {
-        return el('tr', { class: d.kind === 'money' ? '' : 'is-sub' }, [el('th', { scope: 'row' }, el('a', { href: href(co.t, 'kennzahl', '&k=' + d.id) }, short(d.label)))].concat(years.map(function (y) {
-          var x = series[d.id][y]; if (x && isNum(x.v)) return el('td', { class: 'r fu-num', text: d.kind === 'money' ? compactVal(d, x.v, 'USD') : val(d, x.v, 'USD') });
-          return el('td', { class: 'r fu-num is-none', title: C.reason(x && x.reason || null) }, gap(x));
-        })));
-      });
-      put(box, sec('Bewertung nach jedem Jahresbericht', { sub: 'Kurs nach Veröffentlichung des 10-K, Aktienzahl und Bilanz dieses Geschäftsjahres · Grund jeder Lücke unter der Tabelle' }, [
+      var defs = VAL_ROWS.map(function (id) { return C.BY_ID[id]; }).filter(function (d) { return years.some(function (y) { return series[d.id][y] && isNum(series[d.id][y].v); }); });
+      put(box, sec('Bewertung nach jedem Jahresbericht', { sub: 'Kurs nach Veröffentlichung des 10-K, Aktienzahl und Bilanz dieses Geschäftsjahres · Lücke = Prüfung nicht bestanden' }, [
         el('div', { class: 'fu-table-wrap fu-stmt-wrap' }, el('table', { class: 'fu-table fu-stmt' }, [
           el('thead', {}, el('tr', {}, [el('th', { scope: 'col', text: 'Kennzahl' })].concat(years.map(function (y) { return el('th', { scope: 'col', class: 'r', text: String(y) }); })))),
-          el('tbody', {}, body)])),
-        notes.length ? el('ul', { class: 'fu-gapnotes' }, notes.map(function (t, i) { return el('li', {}, [el('sup', { class: 'fu-gapnote', text: String.fromCharCode(97 + i) }), ' ' + t]); })) : null,
-        el('p', { class: 'fu-note', text: 'Zeile antippen für Verlauf und Tabelle mit Kurs je Jahr.' })]));
+          el('tbody', {}, defs.map(function (d) {
+            return el('tr', { class: d.kind === 'money' ? '' : 'is-sub' }, [el('th', { scope: 'row' }, el('a', { href: href(co.t, 'kennzahl', '&k=' + d.id) }, short(d.label)))].concat(years.map(function (y) {
+              var x = series[d.id][y]; return el('td', { class: 'r fu-num' + (x && isNum(x.v) ? '' : ' is-none'), title: x && !isNum(x.v) && x.reason ? C.reason(x.reason) : null, text: x && isNum(x.v) ? (d.kind === 'money' ? compactVal(d, x.v, 'USD') : val(d, x.v, 'USD')) : '–' });
+            })));
+          }))])),
+        el('p', { class: 'fu-note', text: 'Zeile antippen für Verlauf, Tabelle mit Kurs und Grund jeder Lücke.' })]));
     });
     return box;
   }

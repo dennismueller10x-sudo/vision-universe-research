@@ -42,8 +42,6 @@ const engines = join(root, "quant", "engines");
 const MarketFactors = require(join(engines, "market-factors.js"));
 const Semantics = require(join(engines, "return-semantics.js"));
 const MarketQuality = require(join(engines, "market-quality.js"));
-/* Feiertage der NYSE (quant/config/market-calendar.json): die Staleness-Regel zaehlt Handelstage wie die Lebenszyklus-Pruefung. */
-const XNYS_HOLIDAYS = JSON.parse(readFileSync(join(root, "quant", "config", "market-calendar.json"), "utf8")).exchanges.XNYS.holidays;
 const MarketStore = require(join(engines, "market-store.js"));
 const RankingHygiene = require(join(engines, "ranking-hygiene.js"));
 const RankingPopulation = require(join(engines, "ranking-population.js"));
@@ -194,7 +192,7 @@ for (const sec of universe.securities) {
      keine Faktoren. Faktoren auf einer als FAIL beurteilten Reihe waeren
      rechenbar und wertlos - und im Screener nicht von guten zu
      unterscheiden. */
-  const assessment = MarketQuality.assessSeries(payload, { today, holidays: XNYS_HOLIDAYS, explainedSteps: STEP_EVIDENCE.get(sec.securityId) });
+  const assessment = MarketQuality.assessSeries(payload, { today, explainedSteps: STEP_EVIDENCE.get(sec.securityId) });
   if (assessment.status === "FAIL" || assessment.status === "UNAVAILABLE") {
     skipped.push({ ticker: sec.ticker, reason: assessment.status,
                    message: assessment.statusReason });

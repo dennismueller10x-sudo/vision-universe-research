@@ -3,8 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { sf6ReadinessCriteriaSha256, DIMENSIONS, COMPLETION_STATES, CERTIFICATION_CRITERIA, CC5, SF6_OWNER_DECISIONS } from '../source-faithful/completion/sf6-readiness-criteria.mjs';
 import { SF6_PAPER_PROTOCOL as SF6_PAPER_PROTOCOL_1_1_0, sf6PaperProtocolSha256 as sf6PaperProtocol110Sha256 } from '../source-faithful/completion/sf6-paper-protocol-2027.mjs';
-import { sf6PaperProtocol120Sha256 } from '../source-faithful/completion/sf6-paper-protocol-2027-v1_2_0.mjs';
-import { SF6_PAPER_PROTOCOL_1_3_0 as SF6_PAPER_PROTOCOL, sf6PaperProtocol130Sha256 as sf6PaperProtocolSha256, currentPaperProtocol, turtleCorrelationCodeSha256 } from '../source-faithful/completion/sf6-paper-protocol-2027-v1_3_0.mjs';
+import { SF6_PAPER_PROTOCOL_1_2_0 as SF6_PAPER_PROTOCOL, sf6PaperProtocol120Sha256 as sf6PaperProtocolSha256, currentPaperProtocol } from '../source-faithful/completion/sf6-paper-protocol-2027-v1_2_0.mjs';
 
 // 1.0.0 469ea7d1… -> 1.1.0 (source review, before results) -> 1.2.0 (owner decisions E1-E6, only stricter)
 const PINNED_CRITERIA = '4fb413783c04d0c45058e81683a9c606a5a72a23b57c7df2c9a834633fee8342';
@@ -14,10 +13,7 @@ const PINNED_PAPER_PROTOCOL_1_0_0 = 'c90c30bcf0186549aeb672ffc124b3b24d7b321288f
 const PINNED_PAPER_PROTOCOL_1_1_0 = 'e623b336cd24a49e04b4588ab5b06c06d6226a323b368d4c659f2d7ce4b64f66';
 // -> 1.2.0 (fixed 2026-11-04, FP-ST-02 V5: forward window in validation/lib.mjs, new Turtle engine fingerprint; reference
 // identity shown by R1-R6, docs/SUPERTRADER_PAPER_2027_FORWARD_PATH.md); 1.1.0 superseded, never activated
-const PINNED_PAPER_PROTOCOL_1_2_0 = 'fde5283e927eb52be2f23b76c3791f6ab31b5e60a721e60093708f05e669e5cc';
-// -> 1.3.0 (fixed 2026-12-06, owner: twelfth reference Turtle S2 with correlation limit TUR-LIMIT6/10; the eleven
-// references and their pins unchanged, identity R1-R6 carried over); 1.2.0 superseded before the window
-const PINNED_PAPER_PROTOCOL = 'd051e42b1796cc0c87a2707b8f420cc1410fc367d31df1c3b48db6588d951fe7';
+const PINNED_PAPER_PROTOCOL = 'fde5283e927eb52be2f23b76c3791f6ab31b5e60a721e60093708f05e669e5cc';
 
 test('SF6-READINESS-CRITERIA-PINNED: 15 Dimensionen, Zustaende und harte Kriterien vor den Ergebnissen festgeschrieben', () => {
   assert.equal(sf6ReadinessCriteriaSha256(), PINNED_CRITERIA);
@@ -30,19 +26,16 @@ test('SF6-READINESS-CRITERIA-PINNED: 15 Dimensionen, Zustaende und harte Kriteri
 
 test('SF6-PAPER-PROTOCOL-2027: prospektiv, festgeschrieben vor dem Fenster, nicht aktiviert (E2)', async () => {
   assert.equal(sf6PaperProtocolSha256(), PINNED_PAPER_PROTOCOL);
-  assert.equal(currentPaperProtocol().version, '1.3.0');
-  assert.equal(sf6PaperProtocol120Sha256(), PINNED_PAPER_PROTOCOL_1_2_0, '1.2.0 stays byte-identical (superseded)');
+  assert.equal(currentPaperProtocol().version, '1.2.0');
   assert.equal(sf6PaperProtocol110Sha256(), PINNED_PAPER_PROTOCOL_1_1_0, '1.1.0 stays byte-identical (superseded)');
   assert.equal(SF6_PAPER_PROTOCOL_1_1_0.supersedes.sha256, PINNED_PAPER_PROTOCOL_1_0_0);
   assert.equal(SF6_PAPER_PROTOCOL.window.start, '2027-01-01');
   assert.ok(SF6_PAPER_PROTOCOL.fixedOn < SF6_PAPER_PROTOCOL.window.start);
   assert.equal(SF6_PAPER_PROTOCOL.status, 'PREPARED_NOT_ACTIVE');
-  assert.equal(SF6_PAPER_PROTOCOL.version, '1.3.0'); assert.equal(SF6_PAPER_PROTOCOL.activation.status, 'NOT_ACTIVATED');
+  assert.equal(SF6_PAPER_PROTOCOL.version, '1.2.0'); assert.equal(SF6_PAPER_PROTOCOL.activation.status, 'NOT_ACTIVATED');
   assert.equal(SF6_PAPER_PROTOCOL.references.referenceIdentity.status, 'SHOWN');
-  assert.equal(SF6_PAPER_PROTOCOL.supersedes.version, '1.2.0'); assert.equal(SF6_PAPER_PROTOCOL.supersedes.sha256, PINNED_PAPER_PROTOCOL_1_2_0);
-  assert.equal(SF6_PAPER_PROTOCOL.supersedes.status, 'SUPERSEDED_BY_1_3_0_BEFORE_WINDOW_START');
-  assert.equal(SF6_PAPER_PROTOCOL.references.count, 12); assert.equal(SF6_PAPER_PROTOCOL.references.added.key, 'TURTLE_S2_CORR_LIMIT');
-  assert.equal(SF6_PAPER_PROTOCOL.references.pinned.turtleCorrelationCodeSha256, turtleCorrelationCodeSha256());
+  assert.equal(SF6_PAPER_PROTOCOL.supersedes.version, '1.1.0'); assert.equal(SF6_PAPER_PROTOCOL.supersedes.sha256, PINNED_PAPER_PROTOCOL_1_1_0);
+  assert.equal(SF6_PAPER_PROTOCOL.supersedes.status, 'SUPERSEDED_BY_1_2_0_NEVER_ACTIVATED');
   // the pins are the current code (E7-3): Turtle engine, Minervini research code, both variant registries
   const { codeSha256 } = await import('../source-faithful/runner/run-research.mjs');
   const { researchCodeSha256 } = await import('../source-faithful/research/run-sf4-lifecycle.mjs');

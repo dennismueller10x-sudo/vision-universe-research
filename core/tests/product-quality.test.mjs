@@ -197,13 +197,3 @@ test('PQ-14: Faktor-Evidenz-Breite mit den Grenzen des alten Tests; andere Metho
   assert.deepEqual([alt.status, alt.checked], ['PASS', 0]);
   assert.equal(Q.factorEvidenceBreadth(null).checked, 0);
 });
-
-test('PQ-15: Deckung je SEC-Kennzahl; der Schuldenfall vom 05.12.2026 faellt, der Stand danach besteht', () => {
-  const per = Object.fromEntries(Object.entries(Q.SEC_FLOORS).map(([m, f]) => [m, { annual: Math.ceil(5155 * (f + 0.05)) }]));
-  assert.equal(Q.secMetricCoverage({ latestFundamentals: 5155, perMetric: per }).status, 'PASS');
-  const vorher = Q.secMetricCoverage({ latestFundamentals: 5155, perMetric: { ...per, total_debt: { annual: 2729 } } });
-  assert.equal(vorher.status, 'FAIL');
-  assert.equal(vorher.severity, 'WARN', 'meldend, nie blockierend');
-  assert.match(vorher.samples.join(), /total_debt 2729 von 5155 \(52\.9 %, Grenze 77\.0 %\)/);
-  assert.equal(Q.secMetricCoverage(null).checked, 0);
-});

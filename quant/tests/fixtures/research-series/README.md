@@ -9,4 +9,3 @@ solange das Repo jede Reihe fuehrt, ist das die Repo-Wurzel; fehlt eine, kommt s
 gleicher `sourceBytesHash`. Die private Sicherung fuer Forschungslaeufe liegt in R2 (Teil B2a/B2b).
 
 Neue Bereinigung: `node scripts/quant/freeze-research-series-fixture.mjs --cleanup <Freigabeliste>` vor dem Lauf (vorhandene Kopien bleiben).
-Abgänge des Eignungslaufs friert der Lauf selbst ein: `scripts/market/freeze-research-leavers.mjs`, seit 04.12.2026, mit der Liste `docs/data/security-master/eligibility-auto-*.json`.

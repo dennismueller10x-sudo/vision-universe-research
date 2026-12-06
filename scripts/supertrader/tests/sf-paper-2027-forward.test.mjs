@@ -23,8 +23,7 @@ import { SF6_REFERENCES, REFERENCE_COSTS } from '../source-faithful/research/sf6
 import { datasetFingerprint, replayFingerprint } from '../snapshot/replay.mjs';
 import { codeSha256 } from '../source-faithful/runner/run-research.mjs';
 import { SF6_PAPER_PROTOCOL, sf6PaperProtocolSha256 } from '../source-faithful/completion/sf6-paper-protocol-2027.mjs';
-import { SF6_PAPER_PROTOCOL_1_2_0, sf6PaperProtocol120Sha256, SUPERSEDED_1_1_0_SHA256 } from '../source-faithful/completion/sf6-paper-protocol-2027-v1_2_0.mjs';
-import { SF6_PAPER_PROTOCOL_VERSIONS, currentPaperProtocol, referenceIdentityShown } from '../source-faithful/completion/sf6-paper-protocol-2027-v1_3_0.mjs';
+import { SF6_PAPER_PROTOCOL_1_2_0, SF6_PAPER_PROTOCOL_VERSIONS, currentPaperProtocol, referenceIdentityShown, sf6PaperProtocol120Sha256, SUPERSEDED_1_1_0_SHA256 } from '../source-faithful/completion/sf6-paper-protocol-2027-v1_2_0.mjs';
 import { SF6_PAPER_ACTIVATION, ACTIVATED_PROTOCOL_SHA256, FORWARD_DATA_PATHS, activationState, pinCheck } from '../source-faithful/paper/activation-2027.mjs';
 import { loadForwardSource, assertForwardWindow, FORWARD_SOURCE_KIND } from '../source-faithful/paper/forward-source.mjs';
 import { simulateLog } from '../source-faithful/paper/run-paper-2027.mjs';
@@ -190,10 +189,9 @@ test('PAPER-2027-FWD-PROTOCOL: 1.2.0 neben 1.1.0 (1.1.0 bytegleich), nur der Tur
   assert.equal(referenceIdentityShown(P), true); assert.equal(referenceIdentityShown(SF6_PAPER_PROTOCOL), true);
   assert.equal(referenceIdentityShown({ ...P, status: 'DRAFT_PENDING_REFERENCE_IDENTITY', references: { ...P.references, referenceIdentity: { ...P.references.referenceIdentity, status: 'PENDING_OWNER_RUNS' } } }), false);
   assert.equal(referenceIdentityShown({ ...P, status: 'PREPARED_NOT_ACTIVE', references: { ...P.references, referenceIdentity: { ...P.references.referenceIdentity, status: 'SHOWN' } } }), true);
-  assert.deepEqual(SF6_PAPER_PROTOCOL_VERSIONS.map((v) => v.version), ['1.1.0', '1.2.0', '1.3.0']);
-  assert.equal(currentPaperProtocol().version, '1.3.0', '1.3.0 (zwoelfte Referenz, 06.12.2026) ersetzt 1.2.0 vor dem Fenster');
-  assert.equal(sf6PaperProtocol120Sha256(), 'fde5283e927eb52be2f23b76c3791f6ab31b5e60a721e60093708f05e669e5cc', '1.2.0 nicht bearbeitet');
-  assert.equal(ACTIVATED_PROTOCOL_SHA256, currentPaperProtocol().sha256(), 'die Aktivierung nennt die aktuelle Fassung (1.3.0)');
+  assert.deepEqual(SF6_PAPER_PROTOCOL_VERSIONS.map((v) => v.version), ['1.1.0', '1.2.0']);
+  assert.equal(currentPaperProtocol().version, '1.2.0');
+  assert.equal(ACTIVATED_PROTOCOL_SHA256, sf6PaperProtocol120Sha256(), 'die Aktivierung nennt die aktuelle 1.2.0-Fassung');
 });
 
 test('PAPER-2027-FWD-GUARD: Datenpfad implementiert; Referenzgleichheit gezeigt, eingeschaltet aktiv; 1.1.0 ist ersetzt', async () => {

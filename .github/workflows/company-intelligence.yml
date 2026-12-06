@@ -2,7 +2,7 @@ name: Company Intelligence (isolated preview)
 on:
   # Legacy isolated lanes are dispatch-only; production has one scoped scheduler.
   pull_request:
-    paths: ['company-intelligence/**', 'scripts/company_intelligence/**', 'core/registry/schedule.json', 'scripts/market/storage/s3-driver.mjs', 'docs/COMPANY_INTELLIGENCE.md', '.github/workflows/company-intelligence.yml', 'core/chart-history.js', 'core/registry/data-branch.json', 'core/ticker-succession.js', 'discover/*', 'discover/engines/narrative.js', 'discover/tests/company-intelligence-master-detail.test.mjs', 'discover/ui/detail.js', 'index.html', 'package.json', 'providers/tiingo/adapter.js', 'quant/app/page-stock.js', 'quant/app/pages.js', 'quant/config/sec-successor-issuers.json', 'quant/engines/multi-asset/market-pulse.js', 'quant/index.html', 'quant/ui/charts.js', 'quant/ui/quant.css', 'scripts/access-gate/build.mjs', 'scripts/ci/isolated-git-env.mjs', 'scripts/ci/scrub-git-env.mjs', 'scripts/market/storage/fs-driver.mjs', 'scripts/mobile/bundle-discover.mjs', 'server/http.js', 'quant/config/ticker-successions.json', 'scripts/market/record-eligibility-admissions.mjs', 'status/status.js', '.github/workflows/company-intelligence-health.yml', '.github/workflows/company-intelligence-profile-source.yml', '.github/workflows/company-intelligence-refreeze-auto.yml', '.github/workflows/company-intelligence-refresh-watchdog.yml', '.github/workflows/company-intelligence-refresh.yml', '.github/workflows/monitor.yml']
+    paths: ['company-intelligence/**', 'scripts/company_intelligence/**', 'core/registry/schedule.json', 'scripts/market/storage/s3-driver.mjs', 'docs/COMPANY_INTELLIGENCE.md', '.github/workflows/company-intelligence.yml', 'core/chart-history.js', 'core/registry/data-branch.json', 'core/ticker-succession.js', 'discover/*', 'discover/engines/narrative.js', 'discover/tests/company-intelligence-master-detail.test.mjs', 'discover/ui/detail.js', 'index.html', 'package.json', 'providers/tiingo/adapter.js', 'quant/app/page-stock.js', 'quant/app/pages.js', 'quant/config/sec-successor-issuers.json', 'quant/engines/multi-asset/market-pulse.js', 'quant/index.html', 'quant/ui/charts.js', 'quant/ui/quant.css', 'scripts/access-gate/build.mjs', 'scripts/ci/isolated-git-env.mjs', 'scripts/ci/scrub-git-env.mjs', 'scripts/market/storage/fs-driver.mjs', 'scripts/mobile/bundle-discover.mjs', 'server/http.js', 'quant/config/ticker-successions.json', 'status/status.js', '.github/workflows/company-intelligence-health.yml', '.github/workflows/company-intelligence-profile-source.yml', '.github/workflows/company-intelligence-refreeze-auto.yml', '.github/workflows/company-intelligence-refresh-watchdog.yml', '.github/workflows/company-intelligence-refresh.yml', '.github/workflows/monitor.yml']
   push:
     branches: [main]
     paths: ['company-intelligence/**', 'scripts/company_intelligence/**', 'core/registry/schedule.json', 'scripts/market/storage/s3-driver.mjs', 'docs/COMPANY_INTELLIGENCE.md', '.github/workflows/company-intelligence.yml']
@@ -423,26 +423,24 @@ jobs:
       # Vertragstests (core/registry/product-contracts.json); die Pruefung der Currency-Befunde bleibt.
       - name: Produktvertraege (statt Pfadverbot)
         run: node --test core/tests/product-contracts.test.mjs
-      - name: Currency-Befunde unveraendert (nur Zeilenverweise und Erzeugungszeit duerfen wandern)
+      - name: Currency-Befunde unveraendert (nur Zeilenverweise duerfen wandern)
         if: github.event_name == 'pull_request'
         env:
           BASE_REF: ${{ github.base_ref }}
         run: |
           git fetch origin "$BASE_REF"
-          # Verglichen werden Regel, Klasse, Label, Aktion, Text und Datei jedes Befunds. Ausgenommen sind nur die Erzeugungszeit
-          # (generatedAtUtc, aendert sich bei jedem Neubau) und die Zeilennummer (verschiebt sich mit jeder Aenderung davor, in jeder Datei).
           python3 - <<'PY_AUDIT'
           import json, os, subprocess
           from pathlib import Path
           path = 'quant/data/market/fx/currency-debt-register.json'
           old = json.loads(subprocess.check_output(['git', 'show', 'origin/' + os.environ['BASE_REF'] + ':' + path]))
           new = json.loads(Path(path).read_text())
-          assert len(old['entries']) == len(new['entries']), 'Currency audit: number of findings changed'
-          for doc in (old, new):
-              doc.pop('generatedAtUtc', None)
-              for entry in doc['entries']:
-                  entry.pop('line', None)
-          assert old == new, 'Currency audit findings changed beyond source-line references and generation time'
+          assert len(old['entries']) == len(new['entries'])
+          for a, b in zip(old['entries'], new['entries']):
+              if a != b:
+                  assert a['file'] == b['file'] == 'discover/ui/detail.js'
+                  a.pop('line'); b.pop('line')
+          assert old == new, 'Currency audit findings changed beyond source-line references'
           PY_AUDIT
   preview:
     if: always() && (inputs.continuous_refresh == '' || inputs.continuous_refresh == 'none') && !inputs.current_restore_only && (inputs.production_release == '' || inputs.production_release == 'none') && (inputs.accepted_handoff == '' || inputs.accepted_handoff == 'none') && ((github.event_name == 'workflow_dispatch' && !inputs.acceptance && !inputs.pilot && needs.validate.result == 'success') || (github.event_name == 'schedule' && github.event.schedule == '17 */4 * * *' && vars.COMPANY_INTELLIGENCE_ENABLED == 'true' && vars.COMPANY_INTELLIGENCE_PILOT_ENABLED != 'true' && vars.COMPANY_INTELLIGENCE_STATE_READY == 'true'))

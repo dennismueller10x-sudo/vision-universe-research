@@ -61,74 +61,23 @@ export function approvedSuccession(cid,before,after,master,successions=[]){
   &&removed.every(l=>successions.some(e=>e.fromTicker===l.symbol&&cid==='iss_cik_'+e.cik&&added.some(a=>a.symbol===e.toTicker)))
   &&added.every(a=>successions.some(e=>e.toTicker===a.symbol&&cid==='iss_cik_'+e.cik&&removed.some(l=>l.symbol===e.fromTicker)));
 }
-/* Belegter Zuwachs (Steuerung 05.12.2026; TCBIO bei iss_cik_0001077428 am 05.12., ATLCL am 03.12.): Eine neue Notierung beim SELBEN
-   Emittenten ist erklaert, wenn der Eignungslauf sie belegt aufgenommen hat. Zwei Nachweise, beide nur gelesen:
-   (1) Master: genau eine Zeile (instrumentId und Symbol), issuerId === Emittent und CIK, productEligibility ELIGIBLE oder SEPARATE_CLASS;
-   (2) Eignungs-Commit: die committete Reconciliation (quant/data/market/security-master/eligibility-reconciliation.json, Erzeuger
-       security-master-eligibility.yml) fuehrt fuer dieses Kuerzel einen Wechsel NACH ELIGIBLE oder SEPARATE_CLASS.
-   Nur reiner Zuwachs: alle bisherigen Notierungen bleiben identisch, keine entfaellt und keine wechselt die ID. Fehlt der
-   Eintrag in der Reconciliation UND in jeder Aufnahmeliste seit der Vergleichsgeneration (loadAdmissions), bleibt es
-   UNEXPLAINED_PUBLIC_IDENTITY_REMAPPING (fail closed). */
-const ADMITTED=new Set(['ELIGIBLE','SEPARATE_CLASS']);
-const eligibilityOf=v=>v&&typeof v==='object'?v.productEligibility??v.product_eligibility:v;
-/* Seit der Vergleichsgeneration (Nacharbeit A, Steuerung 05./06.12.2026): Liegt zwischen der letzten gueltigen Generation (Freeze)
-   und heute ein zweiter Eignungslauf, hat er die Reconciliation neu geschrieben. Darum zaehlen zusaetzlich die Laeufe in
-   quant/data/market/security-master/eligibility-admissions.json (Erzeuger scripts/market/record-eligibility-admissions.mjs,
-   Schnittstelle securityMasterAdmissions), deren generatedAt nicht vor `since` (generatedAt der Vergleichsgeneration) und
-   innerhalb des Fensters der Datei (windowDays) liegt. Zusammengefasste aeltere Laeufe (compacted) zaehlen nie. Ohne `since`
-   nur die heutige Reconciliation (wie bisher, fail closed). */
-const ADMISSIONS_FILE=fileURLToPath(new URL('../../quant/data/market/security-master/eligibility-admissions.json',import.meta.url));
-export function loadAdmissions({since=null,ledger=ADMISSIONS_FILE,reconciliation=null,now=new Date().toISOString()}={}){
- const out=[];
- try{
-  const doc=read(reconciliation||fileURLToPath(new URL('../../quant/data/market/security-master/eligibility-reconciliation.json',import.meta.url)));
-  for(const c of doc.changes||[])if(c&&typeof c.ticker==='string'&&ADMITTED.has(eligibilityOf(c.to))&&eligibilityOf(c.from)!==eligibilityOf(c.to))
-   out.push({ticker:c.ticker,to:eligibilityOf(c.to),from:eligibilityOf(c.from)??null,reason:c.reason??null,generatedAt:doc.generatedAt??null});
- }catch{}
- const from=Date.parse(since);
- if(!Number.isFinite(from))return out;
- let doc;try{doc=read(ledger);}catch{return out;}
- const days=Number(doc?.windowDays);
- if(doc?.schema!=='vu-eligibility-admissions-1'||!Number.isFinite(days)||days<=0)return out;
- const floor=Math.max(from,Date.parse(now)-days*86400000);
- for(const r of doc.runs||[]){
-  const at=Date.parse(r&&r.generatedAt);
-  if(!Number.isFinite(at)||at<floor)continue;
-  for(const a of r.admissions||[])if(a&&typeof a.ticker==='string'&&ADMITTED.has(a.to))out.push({ticker:a.ticker,to:a.to,from:a.from??null,reason:a.reason??null,generatedAt:r.generatedAt,run:r.sourceRun});
- }
- return out;
-}
-export function approvedAddition(cid,before,after,master,admissions=[]){
- const key=l=>JSON.stringify([l.symbol,l.instrumentId]),old=new Set(before.map(key)),current=new Set(after.map(key));
- if(!before.length||old.size!==before.length||current.size!==after.length)return false;
- if(before.some(l=>!current.has(key(l))))return false;
- const added=after.filter(l=>!old.has(key(l)));
- if(!added.length)return false;
- return added.every(l=>{
-  const m=master.filter(r=>r.instrumentId===l.instrumentId||r.symbol===l.symbol);
-  return m.length===1&&m[0].instrumentId===l.instrumentId&&m[0].symbol===l.symbol&&m[0].issuerId===cid&&cid==='iss_cik_'+m[0].cik
-   &&ADMITTED.has(m[0].productEligibility)
-   &&admissions.some(a=>a.ticker===l.symbol&&a.to===m[0].productEligibility);
- });
-}
-export function universeChanges(directory,previous,{masterRows,successions,admissions}={}){
+export function universeChanges(directory,previous,{masterRows,successions}={}){
  const m=read(join(directory,'manifest.json')),prior=read(join(previous,'index.json'));
  const oldPaths={};
  // An initial universe release compares every preserved existing cohort issuer.
  const oldManifestPath=join(previous,'manifest.json');
  let oldManifest;try{oldManifest=read(oldManifestPath);}catch{throw Error('PREVIOUS_VERIFIED_MANIFEST_REQUIRED');}
  for(const path of Object.keys(oldManifest.assets))if(path!=='index.json'&&!path.includes('/lookup/'))oldPaths[path.split('/').at(-1).replace(/\.json$/,'')]=path;
- const counts={profiles:0,news:0,financials:0},oldCounts={profiles:0,news:0,financials:0},changed=[],removed=[],remapped=[],remappedDetail=[],approvedPrunes=[],approvedSuccessions=[],approvedAdditions=[];
+ const counts={profiles:0,news:0,financials:0},oldCounts={profiles:0,news:0,financials:0},changed=[],removed=[],remapped=[],remappedDetail=[],approvedPrunes=[],approvedSuccessions=[];
  for(const [cid,path] of Object.entries(oldPaths)){
   const p=read(join(previous,path));oldCounts.profiles+=Boolean(p.companyProfile);oldCounts.news+=p.news.length;oldCounts.financials+=p.latestFinancials.state==='AVAILABLE';
   const current=m.eligibility[cid];if(!current){removed.push(cid);continue;}
   const q=read(join(directory,`snapshots/${m.generation}/${cid}.json`));
   const identities=v=>v.listings.map(l=>[l.symbol,l.instrumentId]).sort();
   if(JSON.stringify(identities(p))!==JSON.stringify(identities(q))){
-   masterRows??=masterInstruments();successions??=loadSuccessions();admissions??=loadAdmissions({since:oldManifest.generatedAt??null});
+   masterRows??=masterInstruments();successions??=loadSuccessions();
    if(approvedNonEquityPrune(cid,p.listings,q.listings,masterRows))approvedPrunes.push({issuer:cid,removedListings:p.listings.length-q.listings.length});
    else if(approvedSuccession(cid,p.listings,q.listings,masterRows,successions))approvedSuccessions.push({issuer:cid,removedListings:p.listings.map(l=>l.symbol).filter(x=>!q.listings.some(n=>n.symbol===x)),addedListings:q.listings.map(l=>l.symbol).filter(x=>!p.listings.some(n=>n.symbol===x))});
-   else if(approvedAddition(cid,p.listings,q.listings,masterRows,admissions))approvedAdditions.push({issuer:cid,addedListings:q.listings.map(l=>l.symbol).filter(x=>!p.listings.some(n=>n.symbol===x))});
    else{remapped.push(cid);remappedDetail.push({issuer:cid,before:p.listings.map(l=>l.symbol).sort(),after:q.listings.map(l=>l.symbol).sort()});}
   }
   if(p.latestFinancials.state==='AVAILABLE'&&q.latestFinancials.state==='AVAILABLE'&&(q.latestFinancials.reportingPeriod||'')<(p.latestFinancials.reportingPeriod||''))throw Error('FINANCIAL_PERIOD_REGRESSION');
@@ -148,5 +97,5 @@ export function universeChanges(directory,previous,{masterRows,successions,admis
  for(const key of Object.keys(counts))if(oldCounts[key]-counts[key]>Math.max(key==='news'?100:5,oldCounts[key]*0.1))throw Error('MODULE_COVERAGE_COLLAPSE_REFUSED');
  return {status:'PASS',...counts,newsIssuers:Object.keys(m.eligibility).filter(cid=>read(join(directory,`snapshots/${m.generation}/${cid}.json`)).news.length>0).length,
   changedIssuers:changed,removedIssuers:removed,identityRemappings:remapped.length,
-  approvedNonEquityPrunes:approvedPrunes,approvedSuccessions,approvedAdditions,previousGeneration:prior.generation};
+  approvedNonEquityPrunes:approvedPrunes,approvedSuccessions,previousGeneration:prior.generation};
 }

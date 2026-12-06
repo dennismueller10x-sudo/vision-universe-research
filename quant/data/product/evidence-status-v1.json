@@ -1,6 +1,6 @@
 {
  "schemaVersion": "evidence-status-1.0.0",
- "generatedAt": "2026-12-05T16:42:47.138Z",
+ "generatedAt": "2026-12-04T05:08:43.918Z",
  "kinds": [
   {
    "id": "HISTORICAL_REPLAY",
@@ -35,22 +35,22 @@
     "outOfSample": "nicht anwendbar - beschreibt, prüft keine Regel"
    },
    "coverage": {
-    "universe": 5334,
-    "covered": 5046,
-    "available": 4122,
+    "universe": 5339,
+    "covered": 5052,
+    "available": 4140,
     "sufficient": {
-     "m1": 2057,
-     "m3": 1985,
-     "m6": 1928,
-     "m12": 1842
+     "m1": 2080,
+     "m3": 2008,
+     "m6": 1951,
+     "m12": 1866
     },
     "broad": {
-     "m6": 737
+     "m6": 754
     },
     "reasons": {
-     "NOT_COVERED": 288,
-     "NO_PRICE_CONDITION_TODAY": 859,
-     "NO_COMPARABLE_CASE": 65
+     "NOT_COVERED": 287,
+     "NO_PRICE_CONDITION_TODAY": 857,
+     "NO_COMPARABLE_CASE": 55
     }
    }
   },
@@ -78,10 +78,10 @@
     }
    },
    "trust": {
-    "sample": 929129,
+    "sample": 929665,
     "period": [
      "1992-01-31",
-     "2026-12-03"
+     "2026-12-02"
     ],
     "costs": {
      "roundTripBps": 20,
@@ -109,14 +109,14 @@
      "id": "HISTORICAL_UNIVERSE",
      "label": "Historische Index-Zugehörigkeit (Point-in-Time)",
      "required": "mindestens 24 Stichtage",
-     "measured": "11 Stichtage",
+     "measured": "10 Stichtage",
      "state": "FAIL"
     },
     {
      "id": "SURVIVORSHIP",
      "label": "Dekotierte Titel mit Kurshistorie, Überlebenden-Kontrolle",
      "required": "Kontrolle aktiv",
-     "measured": "219 Titel mit Historie, Kontrolle nicht aktiv",
+     "measured": "220 Titel mit Historie, Kontrolle nicht aktiv",
      "state": "FAIL"
     },
     {
@@ -130,7 +130,7 @@
      "id": "PIT_FUNDAMENTALS",
      "label": "Fundamentaldaten zeitpunktgenau",
      "required": "datierbar je Wert",
-     "measured": "4945 von 5786 Titeln",
+     "measured": "4950 von 5793 Titeln",
      "state": "PASS"
     },
     {
@@ -169,7 +169,7 @@
      "id": "PIT",
      "label": "Stände unverändert (contentHash)",
      "required": "bestanden",
-     "measured": "48 von 48 geprüft",
+     "measured": "47 von 47 geprüft",
      "state": "PASS"
     },
     {
@@ -183,14 +183,14 @@
      "id": "HISTORYDATES",
      "label": "veröffentlichte Stichtage",
      "required": "120",
-     "measured": "48",
+     "measured": "47",
      "state": "FAIL"
     },
     {
      "id": "HISTORYSPAN",
      "label": "Spanne der Historie",
      "required": "180 Tage",
-     "measured": "85 Tage",
+     "measured": "84 Tage",
      "state": "FAIL"
     },
     {
@@ -263,8 +263,8 @@
     {
      "id": "MOMENTUM_IMPROVED",
      "trust": "LIMITED",
-     "n": 87033,
-     "titles": 4866,
+     "n": 87057,
+     "titles": 4871,
      "displayAllowed": true,
      "failed": [
       "survivorship",
@@ -274,8 +274,8 @@
     {
      "id": "MOMENTUM_DETERIORATED",
      "trust": "LIMITED",
-     "n": 86706,
-     "titles": 4861,
+     "n": 86733,
+     "titles": 4866,
      "displayAllowed": true,
      "failed": [
       "oos",
@@ -287,8 +287,8 @@
     {
      "id": "TREND_UP",
      "trust": "LIMITED",
-     "n": 84312,
-     "titles": 4841,
+     "n": 84338,
+     "titles": 4846,
      "displayAllowed": true,
      "failed": [
       "survivorship",
@@ -298,8 +298,8 @@
     {
      "id": "TREND_DOWN",
      "trust": "LIMITED",
-     "n": 83798,
-     "titles": 4824,
+     "n": 83825,
+     "titles": 4829,
      "displayAllowed": true,
      "failed": [
       "oos",
@@ -312,8 +312,8 @@
     {
      "id": "NEW_52W_HIGH",
      "trust": "LIMITED",
-     "n": 55186,
-     "titles": 4631,
+     "n": 55198,
+     "titles": 4635,
      "displayAllowed": true,
      "failed": [
       "oos",
@@ -337,22 +337,22 @@
    "setupRules": 9
   },
   "HISTORICAL_REPLAY_COVERAGE": {
-   "universe": 5334,
-   "covered": 5046,
-   "available": 4122,
+   "universe": 5339,
+   "covered": 5052,
+   "available": 4140,
    "sufficient": {
-    "m1": 2057,
-    "m3": 1985,
-    "m6": 1928,
-    "m12": 1842
+    "m1": 2080,
+    "m3": 2008,
+    "m6": 1951,
+    "m12": 1866
    },
    "broad": {
-    "m6": 737
+    "m6": 754
    },
    "reasons": {
-    "NOT_COVERED": 288,
-    "NO_PRICE_CONDITION_TODAY": 859,
-    "NO_COMPARABLE_CASE": 65
+    "NOT_COVERED": 287,
+    "NO_PRICE_CONDITION_TODAY": 857,
+    "NO_COMPARABLE_CASE": 55
    }
   }
  }

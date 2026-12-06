@@ -99,10 +99,6 @@ export function loadConfig(env = {}) {
     // /v1/alerts* und /alarme/abmelden antworten 404, der Cron liest und verschickt nichts, der Export liest die Tabellen nicht.
     alerts: {
       enabled: flag(env.VU_WATCHLIST_ALERTS_ENABLED),
-      // Zustellweg E-Mail, eigener Schalter (Owner 06.12.2026: Kursschwellen im Dashboard, KEINE E-Mail). Aus: die
-      // Kursschwellen laufen, PATCH /v1/alerts/email und /alarme/abmelden antworten 404, es wird keine Sammelmail
-      // gelesen oder verschickt - auch nicht, wenn das Secret gesetzt ist. Einschalten: BREVO.md Abschnitt C.
-      emailEnabled: flag(env.VU_WATCHLIST_ALERTS_ENABLED) && flag(env.VU_ALERT_EMAIL_ENABLED),
       // Signiert die Abmeldelinks (Worker-Secret, mindestens 32 Zeichen). Ohne Secret wird keine Mail verschickt.
       linkSecret: String(env.VU_ALERT_LINK_SECRET || '').length >= 32 ? String(env.VU_ALERT_LINK_SECRET) : '',
       // Sammelmail fruehestens ab dieser UTC-Stunde (Vorgabe 6: nach US-Schluss und den Datenlaeufen, morgens in Europa).

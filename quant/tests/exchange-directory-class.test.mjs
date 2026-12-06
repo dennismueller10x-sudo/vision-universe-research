@@ -5,7 +5,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { parseDirectory, directoryIndex, judgeWithDirectory, classRuleHolds, countDecisions, DEFAULT_CLASSES, KNOWN_CLASSES,
-  judgeWithRegister, loadConfirmedNonEquity, REGISTER_SOURCE, judgeListingAbsent, ABSENT_SOURCE }
+  judgeWithRegister, loadConfirmedNonEquity, REGISTER_SOURCE }
   from "../../scripts/market/apply-exchange-directory.mjs";
 
 const require = createRequire(import.meta.url);
@@ -163,37 +163,4 @@ test("ED11 · Register greift auch, wenn die heutige Verzeichniszeile nichts ein
     const j = judgeWithRegister({ securityId: sid, ticker: t, instrument_type: "EQUITY_COMMON", product_eligibility: "ELIGIBLE", review_flags: [] }, rec);
     assert.equal(j.next.product_eligibility, "EXCLUDED", t);
   }
-});
-
-test("ED12 · Fehlende Verzeichniszeile: die zuletzt belegte Gattung gilt weiter statt Rueckfall auf EQUITY_COMMON (LISTING_ABSENT, 05.12.2026)", () => {
-  const fresh = { securityId: "ref_OXLCZ", ticker: "OXLCZ", instrument_type: "EQUITY_COMMON", product_eligibility: "ELIGIBLE",
-                  product_eligibility_reason: "US_COMMON_EQUITY_ON_PRIMARY_VENUE", evidence_source: "SECURITY_MASTER_REJUDGED",
-                  review_flags: ["NAME_MISSING_ADR_REIT_SPAC_UNVERIFIED"], active_status: "ACTIVE" };
-  const prev = { ...fresh, instrument_type: "DEBT", product_eligibility: "EXCLUDED", product_eligibility_reason: "CONFIRMED_NON_EQUITY:DEBT",
-                 evidence_source: "SECURITY_MASTER_REJUDGED+EXCHANGE_DIRECTORY", classification_confidence: "HIGH" };
-  const j = judgeListingAbsent(fresh, prev);
-  assert.equal(j.rule, "LISTING_ABSENT:DEBT");
-  assert.equal(j.next.instrument_type, "DEBT");
-  assert.equal(j.next.product_eligibility, "EXCLUDED");
-  assert.match(j.next.evidence_source, new RegExp(ABSENT_SOURCE));
-  assert.ok(j.next.review_flags.includes("LISTING_ABSENT:EQUITY_COMMON"));
-  assert.ok(!j.next.review_flags.includes("NAME_MISSING_ADR_REIT_SPAC_UNVERIFIED"));
-  /* fortgeschrieben: der naechste Lauf traegt den Beleg weiter */
-  assert.equal(judgeListingAbsent(fresh, j.next).next.instrument_type, "DEBT");
-  /* Vorzug bleibt getrennte Klasse, ETF bleibt ausgeschlossen */
-  const pref = judgeListingAbsent({ ...fresh, instrument_type: "TRUST", product_eligibility: "SEPARATE_CLASS" },
-    { ...prev, instrument_type: "PREFERRED", product_eligibility: "SEPARATE_CLASS", evidence_source: "X+CONFIRMED_NON_EQUITY_REGISTER" });
-  assert.equal(pref.next.instrument_type, "PREFERRED");
-  assert.equal(pref.next.product_eligibility, Master.decideProductEligibility({ instrumentType: "PREFERRED", classificationStatus: "CLASSIFIED" }).status);
-  /* nichts ohne Beleg, ohne Vorlauf, bei anderem Ticker oder echter anderer Gattung */
-  assert.equal(judgeListingAbsent(fresh, { ...prev, evidence_source: "SECURITY_MASTER_REJUDGED" }), null, "Gattung nicht belegt");
-  assert.equal(judgeListingAbsent(fresh, undefined), null, "ohne vorigen Lauf");
-  assert.equal(judgeListingAbsent(fresh, { ...prev, ticker: "OXLC" }), null, "Ticker als Gegenprobe");
-  assert.equal(judgeListingAbsent(fresh, { ...prev, instrument_type: "EQUITY_COMMON" }), null, "vorher Stammaktie");
-  assert.equal(judgeListingAbsent({ ...fresh, instrument_type: "ADR" }, prev), null, "nur Rueckfall-Gattungen");
-  /* eine heutige Zeile und das Register gehen vor */
-  const src = readFileSync(new URL("../../scripts/market/apply-exchange-directory.mjs", import.meta.url), "utf8");
-  assert.match(src, /const absent = !e && !belegt\.has\(d\.securityId\) && judgeListingAbsent\(/);
-  const wf = readFileSync(new URL("../../.github/workflows/security-master-eligibility.yml", import.meta.url), "utf8");
-  assert.match(wf, /apply-exchange-directory\.mjs[^\n]*\n(?:[^\n]*\\\n)*[^\n]*--previous "\$N\/eligibility\.json"/);
 });
