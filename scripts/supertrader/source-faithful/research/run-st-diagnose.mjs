@@ -42,7 +42,7 @@ import { REFERENCE_CONFIG as MIN_REFERENCE_CONFIG } from './minervini-lifecycle.
 import { GROUP_VARIANTS, buildGroupStrength, groupEvidence, maRelation } from './industry-strength.mjs';
 import { industryLeadership } from './context-evidence.mjs';
 import { fundamentalEvidence } from './minervini-components.mjs';
-import { fundamentalEvidenceSf6 } from './minervini-fundamentals-sf6.mjs';
+import { fundamentalEvidenceSf6, splitAdjAt } from './minervini-fundamentals-sf6.mjs';
 import { isoWeekKey } from '../../engine/indicators.mjs';
 import { makeWeinsteinGroupMembership, cikCandidatesFromSegments } from '../adapters/industry-groups.mjs';
 import { marketOn as kkMarketOn } from './kk-breakout-fidelity.mjs';
@@ -342,15 +342,26 @@ export function compareTechno(ds, key, { built, window = L.WINDOW, log = () => {
  *  - RAW    fundamentalEvidence wie bei Darvas/BGU (erstgemeldeter Wert; über einen Split hinweg verzerrt);
  *  - SPLIT  fundamentalEvidenceSf6: Vorjahres-EPS split-konsistent; nicht bestimmbar = nicht erfüllt. Das entspricht den
  *           Daten des Tageslaufs (quant/data/sec/consumer trägt die zuletzt gemeldeten, split-bereinigten Vergleichswerte).
+ *  - SPLIT_Q4 (nachgetragen vor dem zweiten Lauf, Lauf 47664000084 zeigte 32 % nicht bestimmbare Prüfungen): wie SPLIT, aber
+ *           ein abgeleitetes Q4 (FY - Q1..Q3) gilt als einheitlich, wenn in den 760 Tagen bis zur aktuellen Meldung kein
+ *           Split liegt (splitAdj unverändert; deckt alle Meldungen beider Geschäftsjahre); dann ist der erstgemeldete
+ *           Vorjahresvergleich unverzerrt. Mit Split bleibt es nicht bestimmbar.
  * Erfüllt: EPS und Umsatz des letzten vor dem Setup-Tag gemeldeten Quartals über dem Vorjahresquartal (TECHNO_CONVENTIONS).
  */
-export const MINERVINI_EARNINGS_READINGS = Object.freeze(['RAW', 'SPLIT']);
+export const MINERVINI_EARNINGS_READINGS = Object.freeze(['RAW', 'SPLIT', 'SPLIT_Q4']);
+const noSplitBetween = (bars, a, b) => { const x = splitAdjAt(bars, a), y = splitAdjAt(bars, b); return fin(x) && fin(y) && Math.abs(x / y - 1) < 1e-9; };
+const minusDays = (d, n) => new Date(Date.parse(d + 'T00:00:00Z') - n * 864e5).toISOString().slice(0, 10);
 export function minerviniEarningsCheck(sec, date, reading = 'SPLIT') {
   const C = TECHNO_CONVENTIONS;
   if (reading === 'RAW') return technoCheck(sec, date, null, ['EARNINGS']);
   const f = fundamentalEvidenceSf6(sec.fund, date, sec.bars);
   if (f.status !== 'EVIDENCE_ONLY') return { pass: false, failed: [`EARNINGS_${f.status}`] };
-  const eps = f.epsSplitConsistent?.latestYoy, rev = f.revenue?.latestYoy;
+  let eps = f.epsSplitConsistent?.latestYoy;
+  const q0 = f.epsSplitConsistent?.quarters?.[0], v0 = f.eps?.quarters?.[0];
+  if (reading === 'SPLIT_Q4' && !fin(eps) && q0?.status === 'UNDETERMINABLE_DERIVED_Q4' && v0 && fin(v0.yoy)) {
+    if (q0.filed && noSplitBetween(sec.bars, minusDays(q0.filed, 760), q0.filed)) eps = v0.yoy;
+  }
+  const rev = f.revenue?.latestYoy;
   if (!fin(eps)) return { pass: false, failed: ['EARNINGS_EPS_UNDETERMINABLE'] };
   const ok = eps > C.epsYoyAbove && fin(rev) && rev > C.revenueYoyAbove;
   return { pass: ok, failed: ok ? [] : ['EARNINGS_NOT_GROWING'] };
@@ -380,8 +391,8 @@ export function compareMinerviniTechno(ds, key, { window = L.WINDOW, log = () =>
     const r = runMinerviniLifecycle(d, { strategy, setupIndex, config, policy: { ...EQUITY_RESEARCH_PORTFOLIO_POLICY, ...COSTS.LOW }, from: window.from, to: window.to });
     return { ...pick(summarizeRun({ run: r, trades: r.trades, metricTrades: r.trades.filter((t) => t.status === 'CLOSED') }, d), r), ...(reading ? { reading, filter: counts } : {}) };
   };
-  const out = { key, rules: spec.rules, source: spec.source, conventions: TECHNO_CONVENTIONS, before: run(ds, null), afterRaw: run(ds, 'RAW'), after: run(ds, 'SPLIT'), beforeTop1000: run(top, null), afterTop1000: run(top, 'SPLIT') };
-  log(`${key} TECHNO: ${out.before.trades} -> RAW ${out.afterRaw.trades} / SPLIT ${out.after.trades} trades`);
+  const out = { key, rules: spec.rules, source: spec.source, conventions: TECHNO_CONVENTIONS, before: run(ds, null), afterRaw: run(ds, 'RAW'), after: run(ds, 'SPLIT'), afterSplitQ4: run(ds, 'SPLIT_Q4'), beforeTop1000: run(top, null), afterTop1000: run(top, 'SPLIT'), afterTop1000SplitQ4: run(top, 'SPLIT_Q4') };
+  log(`${key} TECHNO: ${out.before.trades} -> RAW ${out.afterRaw.trades} / SPLIT ${out.after.trades} / SPLIT_Q4 ${out.afterSplitQ4.trades} trades`);
   return out;
 }
 export const TECHNO_METHODS = Object.freeze(Object.keys(TECHNO_RULES));

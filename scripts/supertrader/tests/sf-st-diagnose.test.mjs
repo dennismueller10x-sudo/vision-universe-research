@@ -194,9 +194,14 @@ test('DIAG-12: Minervini SEPA Gewinnbedingung: Filter auf den Setup-Index, Split
   assert.equal(D.minerviniEarningsCheck(split, date, 'SPLIT').pass, true);
   const noBars = { ...split, bars: split.bars.map((b) => ({ ...b, splitAdj: null })) };
   assert.deepEqual(D.minerviniEarningsCheck(noBars, date, 'SPLIT').failed, ['EARNINGS_EPS_UNDETERMINABLE'], 'nicht bestimmbar = nicht erfüllt');
+  // abgeleitetes Q4: SPLIT nicht bestimmbar; SPLIT_Q4 erfüllt ohne Split in 760 Tagen, mit Split nicht
+  const q4 = { ...s, fund: { ...s.fund, eps: [['2015-12-31', 1, '2016-02-01', 0], ['2016-12-31', 1.5, '2017-02-01', 1]] } };
+  assert.deepEqual(D.minerviniEarningsCheck(q4, date, 'SPLIT').failed, ['EARNINGS_EPS_UNDETERMINABLE']);
+  assert.equal(D.minerviniEarningsCheck(q4, date, 'SPLIT_Q4').pass, true);
+  assert.equal(D.minerviniEarningsCheck({ ...q4, bars: split.bars }, date, 'SPLIT_Q4').pass, false);
   const r = D.compareTechno(ds(), 'MINERVINI_SEPA', { window: WIN });
   assert.ok(r.after.trades <= r.before.trades && r.afterRaw.trades <= r.before.trades);
   assert.equal(r.after.filter.checked ?? 0, Object.entries(r.after.filter).filter(([x]) => x !== 'checked').reduce((a, [, v]) => a + v, 0));
-  for (const x of [r.before, r.after, r.afterRaw, r.beforeTop1000, r.afterTop1000]) assert.notEqual(x.reconciliation, false);
+  for (const x of [r.before, r.after, r.afterRaw, r.afterSplitQ4, r.beforeTop1000, r.afterTop1000, r.afterTop1000SplitQ4]) assert.notEqual(x.reconciliation, false);
   assert.deepEqual(D.publicPart({ receipt: {}, methods: { MINERVINI_SEPA: r } }).methods.MINERVINI_SEPA, { rules: ['EARNINGS'], tradesBefore: r.before.trades, tradesAfter: r.after.trades });
 });
