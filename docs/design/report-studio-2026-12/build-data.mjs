@@ -3,7 +3,8 @@
 //   node products/screener/producer/build-universe.mjs --out=/tmp/uni
 //   node docs/design/report-studio-2026-12/build-data.mjs --universe=/tmp/uni/universe-US_REAL.json
 // Es wird nichts erfunden: fehlt ein Wert, bleibt er null. Zwei Spalten sind eigene Rechnungen (pe1y, ps1y), siehe README.
-import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -34,6 +35,20 @@ const prior = (mult, growth, perf) => (mult > 0 && growth != null && growth > -0
 cols.pe1y = keep.map((i) => prior(c.pe[i], c.niGrowthTtm[i], c.perf1y[i]));
 cols.ps1y = keep.map((i) => prior(c.ps[i], c.revGrowth[i], c.perf1y[i]));
 
+// Kursverlauf je Aktie (ein Jahr) als Form ohne Kursniveau: 32 Punkte, je 0 bis 61 zwischen Tief und Hoch, ein Zeichen je Punkt.
+const { securityIdForTicker } = createRequire(import.meta.url)(join(root, 'core/identity.js'));
+const A62 = '0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ';
+const spark = cols.s.map((t) => {
+  const f = join(root, 'quant/data/market/discover-series', securityIdForTicker(t) + '.json');
+  if (!existsSync(f)) return null;
+  const p = (JSON.parse(readFileSync(f, 'utf8')).points || []).map((x) => x[1]).filter((v) => typeof v === 'number');
+  if (p.length < 40) return null;
+  const mn = Math.min(...p), mx = Math.max(...p);
+  let o = '';
+  for (let i = 0; i < 32; i++) o += A62[Math.round(((p[Math.round(i * (p.length - 1) / 31)] - mn) / (mx - mn || 1)) * 61)];
+  return o;
+});
+
 const inUni = new Set(cols.s);
 const rowDir = join(root, 'discover/data/rows/US_REAL');
 const lists = [];
@@ -48,7 +63,7 @@ for (const f of readdirSync(rowDir).sort()) {
 const data = {
   schema: 'vu-report-studio-prototyp-1', asOf: uni.asOf, fundamentalsAsOf: uni.fundamentalsAsOf,
   universe: { total: uni.count, shown: keep.length, minMcap: MIN_MCAP },
-  quantComposite: uni.factorPublication, sectors: uni.dict.sectors, cols, lists
+  quantComposite: uni.factorPublication, sectors: uni.dict.sectors, cols, spark, lists
 };
 writeFileSync(out, 'window.VU_REPORT_DATA=' + JSON.stringify(data) + ';\n');
 console.log(`${keep.length} von ${uni.count} Titeln, ${lists.length} Discover-Reihen -> ${out} (${(readFileSync(out).length / 1024).toFixed(0)} KiB)`);

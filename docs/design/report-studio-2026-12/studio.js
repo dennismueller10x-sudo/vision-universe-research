@@ -4,7 +4,7 @@
 (function () {
   'use strict';
   var D = window.VU_REPORT_DATA, C = D.cols, N = C.s.length;
-  var EMBED = !!window.VUR_EMBED; /* index.html (Teleskop) nutzt nur Rechnen und PDF; profi.html die ganze Oberfläche */
+  var EMBED = !!window.VUR_EMBED; /* index.html (Reports) nutzt nur Rechnen und PDF; profi.html die ganze Oberfläche */
   var APP = 'https://research.visionuniverse.de';
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (m) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[m]; }); };
@@ -216,17 +216,26 @@
     return fmt(k, v);
   }
   var link = function (i, inner) { return '<a href="' + APP + '/aktie/#/' + C.s[i] + '">' + inner + '</a>'; };
+  /* Logo und Kursform (ein Jahr, ohne Kursniveau) für das PDF */
+  var A62 = '0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ';
+  function plogo(i, cls) { return '<span class="plg ' + (cls || '') + '"><img src="../../../discover/logos/files/' + encodeURIComponent(C.s[i]) + '.png" alt="" onerror="this.remove()"></span>'; }
+  function pspark(i, w, h) {
+    var sp = D.spark && D.spark[i]; if (!sp) return '';
+    var d = '', n = sp.length, x = 0, y = 0;
+    for (var k = 0; k < n; k++) { x = k / (n - 1) * w; y = h - 3 - A62.indexOf(sp[k]) / 61 * (h - 6); d += (k ? 'L' : 'M') + x.toFixed(1) + ' ' + y.toFixed(1); }
+    return '<svg viewBox="0 0 ' + w + ' ' + h + '" preserveAspectRatio="none"><path d="' + d + 'L' + w + ' ' + h + 'L0 ' + h + 'Z" fill="#c8f531" opacity=".55"/><path d="' + d + '" fill="none" stroke="#000" stroke-width="1.6" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg>';
+  }
   function renderPdf() {
     var r = cur, rows = res.rows, pages = [], has = function (k) { return r.k.indexOf(k) >= 0; };
     var open = APP + '/reports/studio/#/r/' + enc(r), sf = r.s[0], today = new Date().toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit', year: 'numeric' });
-    var TOPN = window.VUR_COVER_ART ? 5 : 10;
+    var TOPN = 10;
     var run_ = '<div class="run"><span class="wm"><i class="dot"></i>Vision Universe · Report</span><span>' + esc(r.t) + '</span></div>';
     var foot = function () { return '<div class="foot"><span><b>Datenstand ' + dateDe(D.asOf) + '</b> · erstellt am ' + today + ' · Keine Anlageberatung, keine Empfehlung</span><span>Seite <b class="pn"></b></span></div>'; };
     var stats = r.c.filter(function (k) { return rows.some(function (i) { return C[k][i] != null; }); }).slice(0, 3).map(function (k) { return '<div class="stat"><div class="v">' + plain(k, median(rows.map(function (i) { return C[k][i]; }))) + '</div><div class="l">Median ' + esc(F[k].l) + '</div></div>'; }).join('');
     if (has('cover')) pages.push('<div class="page cover">' + run_ + '<div class="pad"><span class="kick l">Report auf Knopfdruck</span><div class="h1">' + esc(r.t) + '</div><p class="lead">' + esc(ruleText(r)) + '.</p>' +
-      (window.VUR_COVER_ART ? '<div class="art">' + window.VUR_COVER_ART(rows) + '</div>' : '') +
       '<div class="stats"><div class="stat lime"><div class="v">' + rows.length + '</div><div class="l">Aktien im Report' + (res.all.length > rows.length ? ' (von ' + res.all.length + ' Treffern)' : '') + '</div></div>' + stats + '</div>' +
-      '<div class="h3">Die ersten ' + Math.min(TOPN, rows.length) + ' nach ' + esc(F[sf].l) + '</div><table class="t top8"><tbody>' + rows.slice(0, TOPN).map(function (i, n) { return '<tr><td class="rk">' + (n + 1) + '</td><td>' + link(i, '<b>' + esc(C.n[i]) + '</b> <span class="tk">' + C.s[i] + '</span>') + '</td><td class="mu">' + esc(D.sectors[C.sec[i]] || '') + '</td><td class="r">' + pill(sf, C[sf][i]) + '</td></tr>'; }).join('') + '</tbody></table>' +
+      '<div class="pod3">' + rows.slice(0, 3).map(function (i, n) { return '<div class="pc"><div class="pr"><span class="pn2">' + (n + 1) + '</span>' + plogo(i, 'b') + '</div>' + link(i, '<b>' + esc(C.n[i]) + '</b>') + '<span class="tk">' + C.s[i] + ' · ' + esc(D.sectors[C.sec[i]] || '') + '</span><div class="psp">' + pspark(i, 200, 46) + '</div><div class="pv"><span class="mu">' + esc(F[sf].l) + '</span>' + pill(sf, C[sf][i]) + '</div></div>'; }).join('') + '</div>' +
+      (rows.length > 3 ? '<div class="h3">Plätze 4 bis ' + Math.min(TOPN, rows.length) + ' nach ' + esc(F[sf].l) + '</div><table class="t top8"><tbody>' + rows.slice(3, TOPN).map(function (i, n) { return '<tr><td class="rk">' + (n + 4) + '</td><td>' + link(i, plogo(i) + '<b>' + esc(C.n[i]) + '</b> <span class="tk">' + C.s[i] + '</span>') + '</td><td class="mu">' + esc(D.sectors[C.sec[i]] || '') + '</td><td class="r">' + pill(sf, C[sf][i]) + '</td></tr>'; }).join('') + '</tbody></table>' : '') +
       '<div class="open"><div><b>Dieser Report aktualisiert sich selbst.</b><br>Der Link öffnet dasselbe Rezept in der App mit dem Datenstand von heute. Jeder Aktienname im PDF führt zur Aktienseite.</div><a class="cta" href="' + open + '">In der App öffnen →</a></div></div>' + foot() + '</div>');
     if (has('chart') && rows.length > 1) {
       var top = rows.filter(function (i) { return C[sf][i] != null; }).slice(0, 12), mx = Math.max.apply(null, top.map(function (i) { return Math.abs(C[sf][i]); })) || 1;
@@ -251,10 +260,10 @@
     if (has('table')) for (var p = 0; p < rows.length; p += PER) {
       pages.push('<div class="page">' + run_ + '<div class="pad"><span class="kick">Tabelle' + (rows.length > PER ? ' · ' + (p + 1) + ' bis ' + Math.min(p + PER, rows.length) : '') + '</span><div class="h2 s">' + esc(r.t) + '</div>' +
         '<table class="t main"><thead><tr><th>#</th><th>Aktie</th>' + r.c.map(function (k) { return '<th class="r' + (k === sf ? ' srt' : '') + '">' + esc(F[k].s || F[k].l) + '</th>'; }).join('') + '</tr></thead><tbody>' +
-        rows.slice(p, p + PER).map(function (i, n) { return '<tr><td class="rk">' + (p + n + 1) + '</td><td class="nm">' + link(i, '<b>' + esc(C.n[i]) + '</b><span class="tk">' + C.s[i] + ' · ' + esc(D.sectors[C.sec[i]] || '') + '</span>') + '</td>' + r.c.map(function (k) { return '<td class="r">' + pill(k, C[k][i]) + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table></div>' + foot() + '</div>');
+        rows.slice(p, p + PER).map(function (i, n) { return '<tr><td class="rk">' + (p + n + 1) + '</td><td class="nm">' + link(i, plogo(i) + '<span><b>' + esc(C.n[i]) + '</b><span class="tk">' + C.s[i] + ' · ' + esc(D.sectors[C.sec[i]] || '') + '</span></span>') + '</td>' + r.c.map(function (k) { return '<td class="r">' + pill(k, C[k][i]) + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table></div>' + foot() + '</div>');
     }
     if (has('cards') && rows.length) pages.push('<div class="page">' + run_ + '<div class="pad"><span class="kick">Steckbriefe</span><div class="h2">Die ersten ' + Math.min(6, rows.length) + ' im Profil</div><div class="cards">' + rows.slice(0, 6).map(function (i, n) {
-      return '<div class="card"><div class="ch"><span class="rk">' + (n + 1) + '</span><div>' + link(i, '<b>' + esc(C.n[i]) + '</b>') + '<span class="tk">' + C.s[i] + ' · ' + esc(D.sectors[C.sec[i]] || '') + ' · ' + fmt('mcap', C.mcap[i]) + '</span></div></div>' + (C.was[i] ? '<p class="was">' + esc(C.was[i]) + '</p>' : '') +
+      return '<div class="card"><div class="ch"><span class="rk">' + (n + 1) + '</span>' + plogo(i, 'b') + '<div>' + link(i, '<b>' + esc(C.n[i]) + '</b>') + '<span class="tk">' + C.s[i] + ' · ' + esc(D.sectors[C.sec[i]] || '') + ' · ' + fmt('mcap', C.mcap[i]) + '</span></div></div>' + (C.was[i] ? '<p class="was">' + esc(C.was[i]) + '</p>' : '') +
         '<div class="kv">' + r.c.slice(0, 6).map(function (k) { return '<div><span>' + esc(F[k].s || F[k].l) + '</span><b>' + fmt(k, C[k][i]) + '</b></div>'; }).join('') + '</div>' +
         '<div class="qf">' + QF.map(function (k) { var v = C[k][i]; return '<div><span>' + F[k].s + '</span><span class="sc"><i style="width:' + (v || 0) + '%"></i></span><b>' + (v == null ? '–' : nf(v, 0)) + '</b></div>'; }).join('') + '</div></div>';
     }).join('') + '</div></div>' + foot() + '</div>');
