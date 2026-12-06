@@ -369,7 +369,7 @@
           return '<button type="button" class="vr-seg ' + (x === lead ? "vr-c-acc" : x === big ? "vr-c-fg" : "vr-c-mid") + '" data-vr="seg:' + i + '" aria-pressed="' + (x === sel) + '" style="flex-grow:' + Math.max(v, 0.01) + '">' + svg(x.icon, 26) + "<span>" + esc(x.name) + "</span><b>" + v + " %</b></button>";
         }).join("") + "</div>" +
         '<p class="vr-sm" id="vr-seltext"><b>' + esc(sel.name) + ":</b> " + esc(sel.text) + "</p>" +
-        '<p class="vr-xs">Geschäftsjahr ' + s.gj + (s.profit ? " · Gewinn = operativer Gewinn der Sparten" : "") + "</p>";
+        '<p class="vr-xs">Geschäftsjahr ' + s.gj + (s.profit ? " · Gewinn = Ergebnis der Sparten laut Bericht" : "") + "</p>";
     },
     verlauf: function (s, st) {
       var t = s.tracks[st.track] || s.tracks[0], p = t.points, max = Math.max.apply(null, p.map(function (x) { return Math.abs(x.v); })) || 1, last = p[p.length - 1], first = p[0];
