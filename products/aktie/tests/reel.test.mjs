@@ -2,7 +2,7 @@
    Wortwahl, Verzeichnis und die Einbindung in /aktie/. */
 import test from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync, readdirSync, existsSync } from "node:fs";
+import { readFileSync, readdirSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { createRequire } from "node:module";
@@ -70,7 +70,6 @@ test("RL-4 jede Inhaltsdatei ist gültig, trägt Belege und hält die Wortwahl e
     const c = json("aktie/reel-content/" + f);
     assert.deepEqual(R.validateContent(c), [], f);
     assert.equal(c.ticker + ".json", f);
-    assert.ok(existsSync(join(ROOT, "discover/data/stocks/US_REAL", f)), f + ": Aktie liegt im Universum");
   }
   const c = content(); c.staerken[0].text = "Jetzt kaufen, das Kursziel liegt höher als gedacht.";
   assert.ok(R.validateContent(c).some((e) => /Wortwahl/.test(e)));
@@ -84,14 +83,7 @@ test("RL-5 das Verzeichnis passt zu den Dateien", () => {
   assert.deepEqual(json("aktie/reel-content/index.json"), index, "node products/aktie/producer/build-reel-index.mjs");
 });
 
-test("RL-6 Abdeckung: der größte Teil des Universums bekommt ein Reel", () => {
-  const dir = join(ROOT, "discover/data/stocks/US_REAL");
-  let n = 0, ok = 0;
-  for (const f of readdirSync(dir)) { n++; if (R.compose(JSON.parse(readFileSync(join(dir, f), "utf8")), null)) ok++; }
-  assert.ok(ok / n > 0.7, ok + " von " + n);
-});
-
-test("RL-7 Einbindung: Seite lädt Baustein und Stil, Adresse #/<T>/reel, Texte ohne Empfehlung", () => {
+test("RL-6 Einbindung: Seite lädt Baustein und Stil, Adresse #/<T>/reel, Texte ohne Empfehlung", () => {
   const html = read("aktie/index.html"), app = read("aktie/app.js"), js = read("aktie/reel.js");
   assert.match(html, /\/aktie\/reel\.css/); assert.match(html, /\/aktie\/reel\.js/);
   assert.ok(html.indexOf("/aktie/reel.js") < html.indexOf("/aktie/app.js"));

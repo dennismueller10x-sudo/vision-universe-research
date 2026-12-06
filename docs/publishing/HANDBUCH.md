@@ -511,7 +511,7 @@ Schätzfrage, Wissensfrage und eine Firmenkarte für die eigene Sammlung (Punkte
 
 | Schicht | Woher | Umfang |
 |---|---|---|
-| Automatisch | `aktie/reel.js#compose` baut die Szenen im Browser aus der Discover-Aktiendatei (Umsatz, Gewinn, Verlauf, „Von 100 $ bleiben“, Zahlen-Check, Bewertung). Kein eigenes Datenartefakt. | jede Aktie mit Geschäftszahlen (rund 4.200 von 5.300; Test RL-6) |
+| Automatisch | `aktie/reel.js#compose` baut die Szenen im Browser aus der Discover-Aktiendatei (Umsatz, Gewinn, Verlauf, „Von 100 $ bleiben“, Zahlen-Check, Bewertung). Kein eigenes Datenartefakt. | jede Aktie mit Geschäftszahlen (rund 4.200 von 5.300, Stand 06.12.2026; `reel-queue.mjs` zählt) |
 | Recherchiert | `aktie/reel-content/<T>.json` (Schema `vu-reel-content-1`): Hook, Satz, Sparten nach Umsatz und Gewinn (Geldkarte), Geldquellen, Stärken, Risiken, Fragen, Belege. | wächst je Lauf; Reihenfolge `node products/aktie/producer/reel-queue.mjs` |
 
 Regeln für recherchierte Inhalte: Zahlen nur aus Bericht oder Mitteilung des Unternehmens, mindestens zwei Belege mit Adresse
