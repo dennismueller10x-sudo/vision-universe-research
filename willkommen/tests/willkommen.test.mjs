@@ -82,7 +82,8 @@ test('Home: Aufbau des Prototyps, Bausteine und alles Bisherige erreichbar',()=>
   assert(!/wk-sheet-panel|wk-sheet-close/.test(code),'kein eigenes Blatt mehr');
   // Aktien tragen data-vu-stock (Vorschau-Fenster des Rahmens) und einen normalen Link
   assert(code.includes('data-vu-stock="')&&code.includes('data-vu-stock-name="')&&code.includes('class="wk-st wk-tap" href="'));
-  assert.equal(W.PRODUCTS.length,10,'alle zehn Module bleiben (hinter „Alle Module“)');
+  assert.equal(W.PRODUCTS.length,11,'alle Module bleiben (hinter „Alle Module“), seit 06.12.2026 mit Reports');
+  assert(html.indexOf('id="wk-reports"')>html.indexOf('id="wk-products"')&&html.indexOf('id="wk-reports"')<html.indexOf('id="wk-read"')&&html.includes('href="/reports/"'),'Reports-Karte nach „Dein Universe“ (Owner 06.12.2026)');
   assert.deepEqual(W.HOME_MODULES,['quant','supertrader','technical','fundamental','hedgefonds','screener']);
   for(const id of W.HOME_MODULES)assert(W.PRODUCTS.some(p=>p.id===id),id);
   // dieselben Konto-Aufrufe wie bisher; gelesen werden sonst nur veröffentlichte Dateien

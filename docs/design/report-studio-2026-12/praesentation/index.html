@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Reports – Konzept 3 (Hochformat)</title>
+<style>
+@font-face{font-family:Inter;src:url(inter-latin.woff2) format("woff2");font-weight:100 900;font-display:block}
+:root{--lime:#c8f531;--ink:#000;--g1:#f4f5f0;--g2:#e4e5e0;--g3:#8c8c8c;--g4:#5c5c5c}
+@page{size:A4;margin:0}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#d6d7d2}
+body{font-family:Inter,system-ui,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased;font-feature-settings:"tnum" 1}
+.fit{width:210mm;margin:0 auto;transform-origin:top left}
+.page{width:210mm;height:297mm;background:#fff;position:relative;overflow:hidden;margin:0 0 5mm;break-after:page;page-break-after:always;font-size:10.5pt;line-height:1.45}
+.page.dark{background:#0a0a0b;color:#f4f5f1}
+.page.grey{background:var(--g1)}
+.pad{position:absolute;inset:19mm 15mm 17mm}
+.run{position:absolute;left:15mm;right:15mm;top:8mm;display:flex;justify-content:space-between;font-size:7.5pt;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+.run i{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--lime);margin-right:6px}
+.foot{position:absolute;left:15mm;right:15mm;bottom:7mm;display:flex;justify-content:space-between;font-size:7pt;color:var(--g3)}
+.kick{font-size:8.5pt;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
+.kick.l{background:var(--lime);color:#000;display:inline-block;padding:3px 8px;border-radius:3px}
+h1{font-size:64pt;font-weight:900;letter-spacing:-.05em;line-height:.88}
+h2{font-size:34pt;font-weight:900;letter-spacing:-.045em;line-height:.95;margin:4mm 0 5mm}
+h3{font-size:13pt;font-weight:800;letter-spacing:-.02em;line-height:1.15}
+.lead{font-size:13.5pt;line-height:1.38;font-weight:500;max-width:165mm}
+.mu{color:var(--g4)}.dark .mu{color:#a1a7af}
+.sm{font-size:9pt;line-height:1.45}
+.lime{color:var(--lime)}
+.grid{display:grid;gap:5mm}
+.c2{grid-template-columns:1fr 1fr}.c3{grid-template-columns:repeat(3,1fr)}.c4{grid-template-columns:repeat(4,1fr)}
+.card{background:var(--g1);border-radius:12px;padding:5.5mm}
+.grey .card{background:#fff}
+.card.k{background:#000;color:#fff}.card.g{background:var(--lime)}
+.dark .card{background:#151516}
+.card h3{margin-bottom:2mm}
+.card p{font-size:9.6pt;line-height:1.45}
+.num{font-size:34pt;font-weight:900;letter-spacing:-.045em;line-height:.95}
+.no{width:9mm;height:9mm;border-radius:50%;background:#000;color:#fff;display:grid;place-items:center;font-weight:800;font-size:10pt;margin-bottom:3mm}
+.card.g .no{background:#000}.dark .no{background:var(--lime);color:#000}
+.phone{border:2.5px solid #000;border-radius:9mm;overflow:hidden;background:#0a0a0b;line-height:0}
+.dark .phone{border-color:#3a3a3d}
+.phone img{width:100%;display:block}
+.sheet{border:1px solid var(--g2);line-height:0;background:#fff}
+.sheet img{width:100%;display:block}
+.cap{font-size:8.6pt;line-height:1.4;margin-top:3mm}
+.cap b{display:block;font-size:10pt}
+ul.l{list-style:none}
+ul.l li{padding:2.6mm 0 2.6mm 7mm;border-bottom:1px solid var(--g2);position:relative;font-size:10pt}
+.dark ul.l li{border-color:rgba(255,255,255,.12)}
+ul.l li::before{content:"";position:absolute;left:0;top:4.4mm;width:3mm;height:3mm;border-radius:50%;background:var(--lime);border:1.5px solid #000}
+ul.l li b{font-weight:800}
+.flow{display:grid;grid-template-columns:1fr 8mm 1fr 8mm 1fr 8mm 1fr;align-items:stretch}
+.flow .ar{display:grid;place-items:center;font-weight:900;font-size:14pt}
+.flow .card{padding:4.5mm}
+.flow .card p{font-size:8.6pt}
+table{width:100%;border-collapse:collapse;font-size:9.6pt}
+td,th{padding:2.6mm 2mm;border-bottom:1px solid var(--g2);text-align:left;vertical-align:top}
+th{font-size:7pt;letter-spacing:.1em;text-transform:uppercase;color:var(--g4);border-bottom:2px solid #000}
+td:first-child{font-weight:800;width:42mm}
+.tag{display:inline-block;font-size:7pt;font-weight:800;letter-spacing:.08em;text-transform:uppercase;border-radius:999px;padding:2px 8px;background:var(--lime);white-space:nowrap}
+.tag.k{background:#000;color:#fff}.tag.o{background:none;border:1px solid #000}
+.mono{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:7.6pt;line-height:1.5;word-break:break-all;background:#000;color:var(--lime);border-radius:10px;padding:4mm}
+@media print{html,body{background:#fff}.page{margin:0}.fit{transform:none!important;height:auto!important}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<div class="fit" id="fit">
+
+<!-- 1 -->
+<section class="page dark">
+  <div class="run"><span><i></i>Vision Universe</span><span>Konzept 3 · Dezember 2026</span></div>
+  <div class="pad">
+    <span class="kick l">Neues Modul · Reports</span>
+    <h1 style="margin-top:9mm">Dein Report.<br><span class="lime">In einem Satz.</span></h1>
+    <p class="lead mu" style="margin-top:8mm">Ein Modul in der Vision-Universe-App: Report des Tages ansehen, eigenen Report in einem Satz bauen, als PDF im Heft-Design sichern. Gebaut mit den Bausteinen der freigegebenen App.</p>
+    <div style="position:absolute;left:0;bottom:0;width:66mm" class="phone"><img src="img/a-start.jpg" alt="Startbildschirm des Moduls Reports"></div>
+    <div style="position:absolute;right:0;bottom:0;width:104mm" class="sheet"><img src="img/a-pdf-1.jpg" alt="Deckblatt eines Report-PDFs"></div>
+  </div>
+  <div class="foot"><span>Klickbarer Prototyp mit echten Daten vom 04.12.2026</span><span>1 / 10</span></div>
+</section>
+
+<!-- 2 -->
+<section class="page">
+  <div class="run"><span><i></i>Reports</span><span>Der neue Ansatz</span></div>
+  <div class="pad">
+    <span class="kick">Der neue Ansatz</span>
+    <h2>Kein eigenes Werkzeug.<br>Ein Teil der App.</h2>
+    <p class="lead">Die ersten beiden Entwürfe waren eigene Welten: erst ein Formular, dann ein Sternenhimmel. Beides passte nicht zur App. Der dritte Entwurf nimmt, was in der App schon begeistert, und baut daraus die Reports: Firmenlogos, leuchtende Kurslinien, große grüne Zahlen, Ranglisten mit Platzziffern, der Satz zum Antippen aus dem Screener.</p>
+    <div class="flow" style="margin-top:8mm">
+      <div class="card"><div class="no">1</div><h3>Ansehen</h3><p class="mu">Report des Tages und fertige Reports. Ein Tipp, und die Rangliste steht da.</p></div>
+      <div class="ar">→</div>
+      <div class="card"><div class="no">2</div><h3>Bauen</h3><p class="mu">Ein Satz mit grünen Wörtern. Antippen, auswählen, die Trefferzahl läuft mit.</p></div>
+      <div class="ar">→</div>
+      <div class="card"><div class="no">3</div><h3>Report</h3><p class="mu">Die ersten drei groß, dann die Rangliste mit Logo, Kurslinie und Kennzahl.</p></div>
+      <div class="ar">→</div>
+      <div class="card g"><div class="no">4</div><h3>PDF</h3><p>Ein Knopf. Das Heft-Design mit Logos, fertig zum Sichern oder Teilen.</p></div>
+    </div>
+    <div class="grid c3" style="margin-top:8mm;gap:5mm;align-items:start">
+      <div><div class="phone"><img src="img/a-start.jpg" alt="Start"></div></div>
+      <div><div class="phone"><img src="img/a-bauen.jpg" alt="Bauen"></div></div>
+      <div><div class="phone"><img src="img/a-report.jpg" alt="Report"></div></div>
+    </div>
+  </div>
+  <div class="foot"><span>Bildschirmfotos des Prototyps, 390 × 844</span><span>2 / 10</span></div>
+</section>
+
+<!-- 3 -->
+<section class="page dark">
+  <div class="run"><span><i></i>Reports</span><span>In der App · Start</span></div>
+  <div class="pad">
+    <span class="kick lime">So sieht die App aus · 1</span>
+    <h2>Der Start: jeden Tag<br>ein fertiger Report.</h2>
+    <div class="grid c3" style="gap:6mm;align-items:start;margin-top:6mm">
+      <div><div class="phone"><img src="img/a-start.jpg" alt="Bühne mit Report des Tages"></div><p class="cap mu"><b style="color:#f4f5f1">Die Bühne</b>Report des Tages mit der Kurslinie des Spitzenreiters, Logos der Treffer und drei Knöpfen: Ansehen, PDF, Überrasch mich.</p></div>
+      <div><div class="phone"><img src="img/a-start-2.jpg" alt="Beliebte Reports und Themen"></div><p class="cap mu"><b style="color:#f4f5f1">Fertige Reports</b>Jede Karte zeigt die heutige Trefferzahl. Themen kommen mit den Bildern aus Discover.</p></div>
+      <div><div class="phone"><img src="img/a-start-3.jpg" alt="Quant und Meine Reports"></div><p class="cap mu"><b style="color:#f4f5f1">Quant und Meine Reports</b>Die Quant-Faktoren als Kacheln. Gemerkte Reports liegen unten und werden bei jedem Öffnen neu gerechnet.</p></div>
+    </div>
+    <div class="grid c3" style="margin-top:7mm">
+      <div class="card"><h3>Gleicher Rahmen</h3><p class="mu">Kopfzeile mit Modulwahl, Datenstand, Suche und Profil. Unten das Dock. Reports ist ein Modul wie Discover oder Quant.</p></div>
+      <div class="card"><h3>Nie ein leeres Blatt</h3><p class="mu">Der Einstieg zeigt immer etwas Fertiges. Wer nichts Bestimmtes sucht, tippt auf den Würfel.</p></div>
+      <div class="card"><h3>Einstieg von überall</h3><p class="mu">Später trägt jede Liste in Discover, Quant, Screener und Watchlist den Knopf „Als Report“.</p></div>
+    </div>
+  </div>
+  <div class="foot"><span>Bildschirmfotos des Prototyps, 390 × 844</span><span>3 / 10</span></div>
+</section>
+
+<!-- 4 -->
+<section class="page">
+  <div class="run"><span><i></i>Reports</span><span>In der App · Bauen</span></div>
+  <div class="pad">
+    <span class="kick">So sieht die App aus · 2</span>
+    <h2>Bauen: ein Satz<br>statt einer Maske.</h2>
+    <div class="grid c3" style="gap:6mm;align-items:start;margin-top:6mm">
+      <div><div class="phone"><img src="img/a-bauen.jpg" alt="Der Satz mit zwei Bedingungen"></div><p class="cap"><b>Der Satz</b>Grüne Wörter sind antippbar. Darunter läuft die Trefferzahl mit, samt den ersten Treffern.</p></div>
+      <div><div class="phone"><img src="img/a-bedingung.jpg" alt="Bedingung hinzufügen"></div><p class="cap"><b>Bedingung dazu</b>20 Bedingungen unter fünf Fragen. Jede zeigt vorab, wie viele Treffer bleiben.</p></div>
+      <div><div class="phone"><img src="img/a-staerke.jpg" alt="Stärke wählen"></div><p class="cap"><b>Stärke</b>Locker, mittel oder streng. Die Schwelle steht klein dabei, die Trefferzahl groß.</p></div>
+    </div>
+    <div class="grid" style="grid-template-columns:1fr 1fr;gap:5mm;margin-top:7mm">
+      <div class="card"><h3>Bekannt aus dem Screener</h3><p class="mu">Der freigegebene Screener-Bildschirm spricht schon so: „Zeig mir Aktien, die …“. Reports nutzt dieselbe Form. Der Kunde lernt eine Bedienung.</p></div>
+      <div class="card g"><h3>Wo suchen?</h3><p>Ganzer US-Markt, S&amp;P 500, Nasdaq-100, Dow Jones, die eigene Watchlist, Listen aus Discover wie Fallen Angels oder neue Jahreshochs, und Themen.</p></div>
+    </div>
+  </div>
+  <div class="foot"><span>Beispiel: Nasdaq-100, KGV gesunken (mittel), Umsatz wächst (locker)</span><span>4 / 10</span></div>
+</section>
+
+<!-- 5 -->
+<section class="page dark">
+  <div class="run"><span><i></i>Reports</span><span>In der App · Report</span></div>
+  <div class="pad">
+    <span class="kick lime">So sieht die App aus · 3</span>
+    <h2>Der Report: Rangliste<br>mit Gesicht.</h2>
+    <div class="grid c3" style="gap:6mm;align-items:start;margin-top:6mm">
+      <div><div class="phone"><img src="img/a-report.jpg" alt="Kopf des Reports mit den ersten drei"></div><p class="cap mu"><b style="color:#f4f5f1">Kopf und Podium</b>Titel zum Überschreiben, Trefferzahl, die ersten drei mit Platzziffer, Logo und Kurslinie.</p></div>
+      <div><div class="phone"><img src="img/a-report-2.jpg" alt="Rangliste"></div><p class="cap mu"><b style="color:#f4f5f1">Rangliste</b>Sechs Blickwinkel wechseln die Kennzahlen. Jede Zeile führt zur Aktienseite.</p></div>
+      <div><div class="phone"><img src="img/a-thema.jpg" alt="Thema KI als Report"></div><p class="cap mu"><b style="color:#f4f5f1">Thema als Report</b>Dieselbe Ansicht für jede Discover-Liste, hier das Thema KI nach Umsatzwachstum.</p></div>
+    </div>
+    <div class="grid c3" style="margin-top:7mm">
+      <div class="card"><h3>Als PDF</h3><p class="mu">Der grüne Knopf setzt den Report als Heft. Eine kurze Animation, dann liegt das PDF bereit.</p></div>
+      <div class="card"><h3>Anpassen</h3><p class="mu">Öffnet den Satz mit genau dieser Einstellung. Jeder fertige Report ist ein Startpunkt.</p></div>
+      <div class="card"><h3>Merken</h3><p class="mu">Das Herz legt den Report unter „Meine Reports“. Gemerkt wird nur die Einstellung.</p></div>
+    </div>
+  </div>
+  <div class="foot"><span>Bildschirmfotos des Prototyps, 390 × 844</span><span>5 / 10</span></div>
+</section>
+
+<!-- 6 -->
+<section class="page">
+  <div class="run"><span><i></i>Reports</span><span>In der App · PDF</span></div>
+  <div class="pad">
+    <span class="kick">So sieht die App aus · 4</span>
+    <h2>Auf Knopfdruck<br>zum PDF.</h2>
+    <div class="grid c3" style="gap:6mm;align-items:start;margin-top:6mm">
+      <div><div class="phone"><img src="img/a-report-3.jpg" alt="Rangliste mit Knopf Als PDF"></div><p class="cap"><b>Ein Knopf</b>„Als PDF“ steht immer über dem Dock.</p></div>
+      <div><div class="phone"><img src="img/a-setzen.jpg" alt="Report wird gesetzt"></div><p class="cap"><b>Der Report wird gesetzt</b>Eine Sekunde Animation. Das PDF entsteht im Gerät.</p></div>
+      <div><div class="phone"><img src="img/a-pdf.jpg" alt="PDF-Vorschau in der App"></div><p class="cap"><b>Vorschau</b>Alle Seiten zum Durchblättern, dann sichern oder den Link teilen.</p></div>
+    </div>
+    <h3 style="margin:7mm 0 2mm">Was Lust macht, ohne zu spielen</h3>
+    <ul class="l">
+      <li><b>Die Zahl läuft mit.</b> Jede Bedingung verändert die Trefferzahl sichtbar, auf dem Handy mit kurzem Vibrieren.</li>
+      <li><b>Vorschau vor dem Tipp.</b> Jede Auswahl zeigt vorab ihre Trefferzahl. Niemand landet in einer leeren Liste.</li>
+      <li><b>Überrasch mich.</b> Der Würfel mischt Markt und Bedingungen zu einem Report mit 5 bis 60 Aktien.</li>
+      <li><b>Report des Tages.</b> Ein Grund, täglich hereinzuschauen.</li>
+    </ul>
+  </div>
+  <div class="foot"><span>Stufen, Abzeichen und Serien sind bewusst nicht enthalten (im App-Konzept zurückgestellt)</span><span>6 / 10</span></div>
+</section>
+
+<!-- 7 -->
+<section class="page grey">
+  <div class="run"><span><i></i>Reports</span><span>Das PDF</span></div>
+  <div class="pad">
+    <span class="kick">Das PDF</span>
+    <h2>Das Heft-Design, jetzt mit Logos und Kurslinien.</h2>
+    <div class="grid" style="grid-template-columns:86mm 1fr;gap:7mm;align-items:start">
+      <div class="sheet"><img src="img/a-pdf-1.jpg" alt="Deckblatt"></div>
+      <div>
+        <p class="lead" style="font-size:12pt">Weiß, Schwarz, Neongrün, Inter: die Handschrift von Aktienmagazin und Aktienreport. Neu sind die Firmenlogos und die drei Spitzenreiter mit Kurslinie auf dem Deckblatt.</p>
+        <ul class="l" style="margin-top:4mm">
+          <li><b>Deckblatt.</b> Titel, Regel in einem Satz, Mediane, die ersten drei, Plätze 4 bis 10.</li>
+          <li><b>Grafiken.</b> Rangfolge, heute gegen vor einem Jahr, Sektoren.</li>
+          <li><b>Tabelle.</b> 22 Zeilen je Seite, sechs Kennzahlen, Logo je Aktie.</li>
+          <li><b>Steckbriefe.</b> Die ersten sechs mit Kennzahlen und Quant-Faktoren.</li>
+          <li><b>Regeln.</b> Definitionen, Datenstand, Hinweise, Link „Neu berechnen“.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="grid c4" style="margin-top:7mm;gap:4mm;align-items:start">
+      <div><div class="sheet"><img src="img/a-pdf-2.jpg" alt="Grafiken"></div><p class="cap"><b>Grafiken</b></p></div>
+      <div><div class="sheet"><img src="img/a-pdf-3.jpg" alt="Tabelle"></div><p class="cap"><b>Tabelle</b></p></div>
+      <div><div class="sheet"><img src="img/a-pdf-5.jpg" alt="Steckbriefe"></div><p class="cap"><b>Steckbriefe</b></p></div>
+      <div><div class="sheet"><img src="img/a-pdf-6.jpg" alt="Regeln"></div><p class="cap"><b>Regeln und Hinweise</b></p></div>
+    </div>
+    <p class="sm mu" style="margin-top:4mm">Jeder Aktienname im PDF führt zurück in die App. Das PDF trägt seine Einstellung als Link: Ein Tipp öffnet denselben Report mit dem Stand von heute.</p>
+  </div>
+  <div class="foot"><span>Seiten aus dem Beispiel-PDF im Repo (beispiel/report-nasdaq-100.pdf)</span><span>7 / 10</span></div>
+</section>
+
+<!-- 8 -->
+<section class="page dark">
+  <div class="run"><span><i></i>Reports</span><span>Technik</span></div>
+  <div class="pad">
+    <span class="kick lime">Warum das keine Daten aufbläht</span>
+    <h2>Kein Server.<br>Kein Report je Kunde.</h2>
+    <p class="lead mu">Der Nachtlauf rechnet wie heute einmal für alle. Die Einstellung des Kunden wird erst in seinem Gerät auf diese eine Tabelle angewendet. Auch das PDF entsteht im Gerät.</p>
+    <div class="flow" style="margin-top:9mm">
+      <div class="card"><div class="no">1</div><h3>Nachtlauf</h3><p class="mu">Ein Datenstand für alle: Screener-Universum, Discover-Listen, Kursverläufe.</p></div>
+      <div class="ar lime">→</div>
+      <div class="card"><div class="no">2</div><h3>Einstellung</h3><p class="mu">Markt, Bedingungen mit Stärke, Blickwinkel, Anzahl, Titel.</p></div>
+      <div class="ar lime">→</div>
+      <div class="card"><div class="no">3</div><h3>Browser</h3><p class="mu">Filtert, sortiert, zeichnet und setzt die A4-Seiten.</p></div>
+      <div class="ar lime">→</div>
+      <div class="card"><div class="no">4</div><h3>PDF</h3><p class="mu">Druckfunktion des Geräts. Keine Datei liegt bei uns.</p></div>
+    </div>
+    <div class="grid c3" style="margin-top:9mm">
+      <div class="card"><div class="num lime">78–155</div><p class="mu" style="margin-top:2mm">Zeichen hat eine Einstellung im Link (zwei Beispiele gemessen).</p></div>
+      <div class="card"><div class="num lime">0</div><p class="mu" style="margin-top:2mm">Reports, PDFs oder Trefferlisten, die je Kunde gespeichert werden.</p></div>
+      <div class="card"><div class="num lime">1</div><p class="mu" style="margin-top:2mm">Datenstand je Abend für alle Kunden. Kein zusätzlicher Datenlauf im Prototyp.</p></div>
+    </div>
+    <h3 style="margin:9mm 0 3mm">So sieht eine ganze Einstellung aus</h3>
+    <div class="mono">{"wo":"NDX","L":{"dpe":1,"rev":0},"bw":null,"n":25,"t":""}</div>
+    <p class="sm mu" style="margin-top:4mm">Lies: Nasdaq-100, „KGV gesunken“ mittel, „Umsatz wächst“ locker, Blickwinkel automatisch, 25 Aktien. „Meine Reports“ liegt im Prototyp im Gerät, im Produkt im Konto: je Report eine Zeile, so klein wie ein Watchlist-Eintrag. 100 oder 100.000 Kunden kosten dieselbe Datenmenge.</p>
+  </div>
+  <div class="foot"><span>Längen gemessen am Prototyp, 06.12.2026</span><span>8 / 10</span></div>
+</section>
+
+<!-- 9 -->
+<section class="page grey">
+  <div class="run"><span><i></i>Reports</span><span>Großer Bildschirm</span></div>
+  <div class="pad">
+    <span class="kick">Am großen Bildschirm</span>
+    <h2>Links die App,<br>rechts das fertige Blatt.</h2>
+    <p class="lead">Im Browser steht das PDF neben der App. Jede Änderung am Satz baut die Seiten sofort neu.</p>
+    <div class="sheet" style="margin-top:6mm;border-radius:8px;overflow:hidden"><img src="img/a-desktop.jpg" alt="App und PDF nebeneinander"></div>
+    <div class="grid c3" style="margin-top:6mm">
+      <div class="card"><h3>Profi-Modus</h3><p class="mu">Der Baukasten aus Entwurf 1 bleibt für alle, die jede der 33 Kennzahlen und eigene Schwellen wollen (profi.html).</p></div>
+      <div class="card"><h3>Ein Rechenkern</h3><p class="mu">App und Profi-Modus erzeugen dasselbe Rezept und dasselbe PDF. Es gibt nur eine Stelle, die rechnet.</p></div>
+      <div class="card"><h3>Echte Bausteine</h3><p class="mu">Logos, Themen-Icons und Kursverläufe kommen aus dem Repo. Nichts im Prototyp ist gemalt oder erfunden.</p></div>
+    </div>
+    <div class="card k" style="position:absolute;left:0;right:0;bottom:0">
+      <h3>Zum Anspruch „Alleinstellungsmerkmal“</h3>
+      <p>Die Wette: Reports, die man in einem Satz baut, die so gut aussehen wie die App, und ein PDF im Heft-Design, ohne gespeicherte Kundenreports. Ein Vergleich mit TraderFox und internationalen Anbietern ist noch nicht gemacht. Er gehört vor jede öffentliche Aussage wie „einzigartig“ oder „weltweit“.</p>
+    </div>
+  </div>
+  <div class="foot"><span>Bildschirmfoto des Prototyps, 1440 × 900</span><span>9 / 10</span></div>
+</section>
+
+<!-- 10 -->
+<section class="page">
+  <div class="run"><span><i></i>Reports</span><span>Fahrplan</span></div>
+  <div class="pad">
+    <span class="kick">Fahrplan und offene Punkte</span>
+    <h2>Vom Prototyp<br>zum Produkt.</h2>
+    <table style="margin-top:2mm">
+      <tr><th>Stufe</th><th>Inhalt</th><th>Stand</th></tr>
+      <tr><td>1 · Modul</td><td>Start, Satz, Report, PDF als eigenes Modul (Vorschlag <b>/reports/studio/</b>). Knopf „Als Report“ an Discover-Listen.</td><td><span class="tag">Prototyp läuft</span></td></tr>
+      <tr><td>2 · Konto</td><td>„Meine Reports“ im Konto statt im Gerät. Einstieg aus Quant, Screener, Watchlist.</td><td><span class="tag o">Bau</span></td></tr>
+      <tr><td>3 · Zeitvergleich</td><td>KGV und KUV „vor einem Jahr“ exakt im Nachtlauf, statt der Näherung im Prototyp.</td><td><span class="tag o">eigener PR</span></td></tr>
+      <tr><td>4 · Abo</td><td>Ein gemerkter Report kommt wöchentlich als PDF per E-Mail. Möglicher Pro-Baustein.</td><td><span class="tag o">Idee</span></td></tr>
+    </table>
+    <h3 style="margin:6mm 0 3mm">Sechs Punkte, die du entscheidest oder kennen solltest</h3>
+    <div class="grid c2" style="gap:4mm">
+      <div class="card"><h3>Quant-Gesamtwert</h3><p class="mu">„Quantwert über 80“ geht heute nicht: Der Gesamtscore ist gesperrt. Es gibt Bedingungen für die Einzelfaktoren.</p></div>
+      <div class="card"><h3>Kurse im PDF</h3><p class="mu">Kursniveaus des Datenanbieters dürfen nicht weitergegeben werden. Die Kurslinien zeigen nur die Form, ohne Skala. Lizenzfrage, vor dem Start klären.</p></div>
+      <div class="card"><h3>Logos im PDF</h3><p class="mu">Ob Firmenlogos in ein weitergegebenes PDF dürfen, ist eine Rechtefrage. Ohne Logos bleibt das Layout gleich.</p></div>
+      <div class="card"><h3>Free und Pro</h3><p class="mu">Vorschlag: fertige Reports und ihr PDF frei, eigener Satz, Merken und Abo für Pro. Preisfrage.</p></div>
+      <div class="card"><h3>Zeitvergleich</h3><p class="mu">„KGV vor einem Jahr“ ist im Prototyp eine Näherung und im PDF so markiert.</p></div>
+      <div class="card"><h3>Datenqualität</h3><p class="mu">Ausreißer werden sichtbar (Beispiel: Booking Holdings mit KGV 0,9). Vor dem Start braucht es Plausibilitätsgrenzen.</p></div>
+    </div>
+    <div class="card k" style="position:absolute;left:0;right:0;bottom:0"><p style="font-size:11pt"><b>Ausprobieren:</b> im Repo <span class="lime">docs/design/report-studio-2026-12/index.html</span> öffnen, Report des Tages ansehen oder einen Satz bauen, „Als PDF“.</p></div>
+  </div>
+  <div class="foot"><span>Keine Anlageberatung. Konzept, kein veröffentlichtes Produkt.</span><span>10 / 10</span></div>
+</section>
+
+</div>
+<script>
+(function(){var f=document.getElementById('fit');function fit(){var w=document.documentElement.clientWidth,s=Math.min(1,w/f.offsetWidth);f.style.transform=s<1?'scale('+s+')':'';f.style.marginLeft=s<1?'0':'';document.body.style.height=s<1?(f.offsetHeight*s)+'px':'';document.body.style.overflowX='hidden'}window.addEventListener('resize',fit);fit();window.addEventListener('load',fit)})();
+</script>
+</body>
+</html>

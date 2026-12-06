@@ -3,10 +3,32 @@
  "id": "reports",
  "label": "Reports",
  "status": "LIVE",
- "route": "/reports/xpeng/",
+ "route": "/reports/",
  "access": "free",
- "navigation": null,
+ "navigation": {
+  "group": "products",
+  "order": 12,
+  "label": "Reports",
+  "href": "/reports/",
+  "icon": "reports",
+  "claim": "Eigene Listen als PDF",
+  "entries": [
+   ["Übersicht", "/reports/", "⌂"],
+   ["Report bauen", "/reports/#/b/eyJ3byI6ImFsbCIsIkwiOnt9LCJidyI6bnVsbCwibiI6MjUsInQiOiIifQ", "⧩"]
+  ]
+ },
  "data": [],
- "reads": [],
- "tests": []
+ "reads": [
+  "discover",
+  "eodPrices",
+  "fundamentalsConsumer",
+  "indexMembership",
+  "companyNames"
+ ],
+ "producers": [
+  "products/reports/producer/build-data.mjs"
+ ],
+ "tests": [
+  "products/reports/tests/*.test.mjs"
+ ]
 }

@@ -61,6 +61,7 @@
     {id:'vorsorge', label:'Vorsorge', href:'/vorsorge/#/', icon:'vorsorge', claim:'Sparplan und Rente', entries:[['Vorsorge Home','/vorsorge/#/','☂'],['Planer','/vorsorge/#/plan','◬'],['ETFs','/vorsorge/#/etfs','◫'],['Portfolio','/vorsorge/#/portfolio','◎'],['Vergleichen','/vorsorge/#/vergleichen','⧩'],['Förderung','/vorsorge/#/foerderung','✧'],['Veränderungen','/vorsorge/#/monitor','≋'],['Wissen','/vorsorge/#/wissen','▤']]},
     {id:'portfolios', label:'Portfolios', href:'/portfolios/', icon:'portfolios', claim:'Alle Musterdepots: Supertrader, Quant, KI', entries:[['Übersicht','/portfolios/','⌂'],['Supertrader','/portfolios/#/supertrader','⚑'],['Quant','/portfolios/#/quant','⧩'],['KI-Depots','/portfolios/#/ki','✧']]},
     {id:'insights', label:'Insights', href:'/insights/', icon:'insights', claim:'Marktbriefing, Tagesthemen, Magazin und Reports', entries:[['Artikel','/insights/','▤'],['Marktbriefing','/insights/marktbriefing/','◆'],['Aktienmagazin','/insights/magazin/','▣'],['Reports','/insights/reports/','▥']]},
+    {id:'reports', label:'Reports', href:'/reports/', icon:'reports', claim:'Eigene Listen als PDF', entries:[['Übersicht','/reports/','⌂'],['Report bauen','/reports/#/b/eyJ3byI6ImFsbCIsIkwiOnt9LCJidyI6bnVsbCwibiI6MjUsInQiOiIifQ','⧩']]},
     {id:'more', label:'Weitere Produkte', href:null, icon:'layers', claim:'', entries:[['Analysten','/analysten/','◇'],['News','/news/','▤'],['Academy','/academy/','✧']]}
   ];
   /* Mein Bereich im Menue (Mockup N3). */
@@ -130,6 +131,9 @@
         if (loc.pathname.startsWith('/vorsorge/etf/')) return 'etfs';
         return {'': 'vorsorge', home: 'vorsorge', plan: 'plan', luecke: 'plan', etfs: 'etfs', etf: 'etfs', watchlist: 'etfs', europa: 'etfs', portfolio: 'portfolio', xray: 'portfolio', szenarien: 'portfolio'}[hashPart(loc, 0)] || null;
       }},
+    {id: 'reports', label: 'Reports', match: p => p === '/reports/' || p === '/reports/index.html',
+      items: [['reports','Reports','/reports/','reports'],['bauen','Bauen','/reports/#/b/eyJ3byI6ImFsbCIsIkwiOnt9LCJidyI6bnVsbCwibiI6MjUsInQiOiIifQ','plus'],['themen','Themen','/reports/#/themen','worlds'],['meine','Meine','/reports/#/meine','saved']],
+      active: loc => { const k = hashPart(loc, 0); return !k ? 'reports' : {b: 'bauen', themen: 'themen', meine: 'meine'}[k] || null; }},
     {id: 'screener', label: 'Screener', match: p => p.startsWith('/screener/'), late: p => p !== '/screener/',
       items: [['screener','Screener','/screener/','screener'],['filter','Filter','/screener/?view=build','plus'],['treffer','Treffer','/screener/?view=results','hits'],['gespeichert','Gespeichert','/screener/?view=saved','saved']],
       active: loc => {
@@ -190,6 +194,7 @@
   "hedgefonds": "<g fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"6\" r=\"2.4\"/><circle class=\"dim\" opacity=\".45\" cx=\"5\" cy=\"8\" r=\"1.8\"/><circle class=\"dim\" opacity=\".45\" cx=\"19\" cy=\"8\" r=\"1.8\"/><path d=\"M8 19v-5a4 4 0 0 1 8 0v5\"/><path class=\"dim\" opacity=\".45\" d=\"M2 19v-4a3 3 0 0 1 5-2.2M22 19v-4a3 3 0 0 0-5-2.2M3 22h18\"/><path d=\"M12 13v6\"/><circle class=\"fill\" fill=\"currentColor\" stroke=\"none\" cx=\"12\" cy=\"22\" r=\"1\"/></g>",
   "portfolios": "<g fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M11 3.5a8.5 8.5 0 1 0 9.5 9.5H11z\"/><path class=\"fill\" fill=\"currentColor\" stroke=\"none\" opacity=\".28\" d=\"M14 2.5a8 8 0 0 1 7.5 7.5H14z\"/><path d=\"M14 2.5a8 8 0 0 1 7.5 7.5H14z\"/><path class=\"dim\" opacity=\".45\" d=\"M5.5 13h3M5.5 16h5\"/></g>",
   "insights": "<g fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"3.5\" y=\"4\" width=\"13\" height=\"16\" rx=\"2.2\"/><path d=\"M16.5 8h3a1 1 0 0 1 1 1v9a2 2 0 0 1-4 0\"/><path class=\"fill\" fill=\"currentColor\" stroke=\"none\" opacity=\".28\" d=\"M6.5 7.5h7v4h-7z\"/><path d=\"M6.5 7.5h7v4h-7z\"/><path class=\"dim\" opacity=\".45\" d=\"M6.5 14.5h7M6.5 17h4.5\"/></g>",
+  "reports": "<g fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M7 3.5h7l4.5 4.5v10.3a2.2 2.2 0 0 1-2.2 2.2H7a2.2 2.2 0 0 1-2.2-2.2V5.7A2.2 2.2 0 0 1 7 3.5z\"/><path class=\"dim\" opacity=\".45\" d=\"M14 3.5V8h4.5\"/><path class=\"fill\" fill=\"currentColor\" stroke=\"none\" opacity=\".28\" d=\"M8 16.5h2.2v-3H8zM11 16.5h2.2v-5.5H11zM14 16.5h2.2v-4H14z\"/><path d=\"M8.2 16.5v-3M11.7 16.5V11M15.2 16.5v-4\"/></g>",
   "chartbild": "<g fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5.5 8v2M5.5 16v3M12 4v3M12 14v3M18.5 2.5v2M18.5 10v3\"/><rect x=\"4\" y=\"10\" width=\"3\" height=\"6\" rx=\".5\"/><rect x=\"10.5\" y=\"7\" width=\"3\" height=\"7\" rx=\".5\"/><rect x=\"17\" y=\"4.5\" width=\"3\" height=\"5.5\" rx=\".5\"/><path class=\"dim\" opacity=\".45\" d=\"M2 20c5-1.5 9-5 20-11\"/></g>",
   "layers": "<g fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m12 2.5 9.5 5-9.5 5-9.5-5z\"/><path class=\"dim\" opacity=\".45\" d=\"m2.5 12 9.5 5 9.5-5\"/><path d=\"m2.5 16.5 9.5 5 9.5-5\"/></g>"
 };
@@ -404,7 +409,7 @@
      Ihre Kachel traegt „Vision Universe“ als kleine Dachzeile ueber „KI“ (Owner 16.11.2026: „Vision Universe dann klein
      schreiben, damit das KI sofort ersichtlich ist“). Ein Produkt ohne Gruppe landet in der letzten, damit keines fehlt. */
   const ATLAS = {id: 'atlas', label: 'KI', kicker: 'Vision Universe', badge: 'Beta', href: '/ask/', icon: 'layers', claim: 'Frag in deinen Worten'};
-  const MENU_GROUPS = [['Entdecken', ['discover', 'insights']], ['Analysieren', ['quant', 'fundamental', 'technical', 'hedgefonds', 'elliott']], ['Nach Regeln', ['supertrader', 'portfolios']], ['Finden und vorsorgen', ['screener', 'vorsorge', 'atlas']]];
+  const MENU_GROUPS = [['Entdecken', ['discover', 'insights']], ['Analysieren', ['quant', 'fundamental', 'technical', 'hedgefonds', 'elliott']], ['Nach Regeln', ['supertrader', 'portfolios']], ['Finden und vorsorgen', ['screener', 'reports', 'vorsorge', 'atlas']]];
   const menuGroups = () => {
     const all = groups.filter(g => g.href).concat([ATLAS]), used = new Set(MENU_GROUPS.flatMap(([, ids]) => ids));
     const out = MENU_GROUPS.map(([title, ids]) => ({title, tiles: ids.map(id => all.find(g => g.id === id)).filter(Boolean)}));
