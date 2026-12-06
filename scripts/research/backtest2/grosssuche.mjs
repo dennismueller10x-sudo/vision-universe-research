@@ -129,6 +129,7 @@ export function seriesOf(D, c, lists = null) {
 }
 
 /** Alle Depots: Jahres-Logrenditen und größter Verlust je Depot. */
+export const quantOf = (sorted, q) => sorted[Math.min(sorted.length - 1, Math.floor(q * sorted.length))];
 export function sweep(D, sets, { log = () => {} } = {}) {
   const Y = D.years.length, nCfg = sets.length * PER_SCORE, yl = new Float32Array(nCfg * Y), dd = new Float32Array(nCfg), out = new Float64Array(D.E);
   const t0 = Date.now();
@@ -147,26 +148,48 @@ export function sweep(D, sets, { log = () => {} } = {}) {
   return { yl, dd, nCfg, Y };
 }
 
-const topK = (score, k) => { const idx = []; let min = -Infinity; /* einfache Auswahl der k größten */
+export const topK = (score, k) => { const idx = []; let min = -Infinity; /* einfache Auswahl der k größten */
   const n = score.length, arr = new Int32Array(n); let c = 0; for (let i = 0; i < n; i++) if (score[i] === score[i]) arr[c++] = i;
   const a = Array.from(arr.subarray(0, c)); a.sort((x, y) => score[y] - score[x] || x - y); void idx; void min; return a.slice(0, k); };
 
 /** Auswahl je Prüfjahr nur aus Vorjahren. Liefert je Regel und Jahr die gewählten Depots. */
-export function adaptive(sw, D, spyYearLog, { rules = R } = {}) {
+export function adaptive(sw, D, spyYearLog, { rules = R, mask = null, ruleList = RULES_ADAPTIVE, small = 5 } = {}) {
   const { yl, nCfg, Y } = sw, months = new Int16Array(Y); for (let e = 0; e < D.E; e++) months[D.yIdx[e]]++;
-  const picks = Object.fromEntries(RULES_ADAPTIVE.map((r) => [r, []]));
+  const picks = Object.fromEntries(ruleList.map((r) => [r, []]));
   for (let y = 0; y < Y; y++) {
     if (D.years[y] < rules.firstTestYear) continue;
     const all = new Float32Array(nCfg), tr = new Float32Array(nCfg), worst = new Float32Array(nCfg), lo = Math.max(0, y - rules.trailingYears);
-    for (let i = 0; i < nCfg; i++) { let a = 0, t = 0, w = Infinity; for (let k = 0; k < y; k++) { const v = yl[i * Y + k]; a += v; if (k >= lo) t += v; const ex = v - spyYearLog[k]; if (ex < w) w = ex; } all[i] = a; tr[i] = t; worst[i] = w; }
+    for (let i = 0; i < nCfg; i++) { let a = 0, t = 0, w = Infinity; for (let k = 0; k < y; k++) { const v = yl[i * Y + k]; a += v; if (k >= lo) t += v; const ex = v - spyYearLog[k]; if (ex < w) w = ex; } if (mask && !mask[i]) { all[i] = tr[i] = worst[i] = NaN; continue; } all[i] = a; tr[i] = t; worst[i] = w; }
     const tA = topK(all, rules.ensemble), tT = topK(tr, rules.ensemble);
     picks.A1.push({ year: D.years[y], y, ids: tA.slice(0, 1) }); picks.A2.push({ year: D.years[y], y, ids: tT.slice(0, 1) });
     picks.A3.push({ year: D.years[y], y, ids: topK(worst, 1) }); picks.A4.push({ year: D.years[y], y, ids: tA }); picks.A5.push({ year: D.years[y], y, ids: tT });
+    if (picks.A6) picks.A6.push({ year: D.years[y], y, ids: tA.slice(0, small) });
   }
   return picks;
 }
 
-const ann = (rs) => (rs.length ? Math.exp(rs.reduce((a, r) => a + Math.log(1 + r), 0) / rs.length * 12) - 1 : null);
+/** Adaptive Regeln nachrechnen: Monatsreihen der gewählten Depots, Kosten für den Wechsel, Vergleich mit SPY. */
+export function adaptiveRows(sw, D, sets, spyM, spyYearLog, { rules = R, draws = 4999, mask = null, ruleList = RULES_ADAPTIVE, names = RULE_NAME, log = () => {} } = {}) {
+  const cfg = (id) => decode(id, sets);
+  const picks = adaptive(sw, D, spyYearLog, { rules, mask, ruleList }), need = new Map();
+  for (const r of ruleList) for (const p of picks[r]) for (const id of p.ids) { const sc = Math.floor(id / PER_SCORE); if (!need.has(sc)) need.set(sc, new Set()); need.get(sc).add(id); }
+  const series = new Map(); let done = 0;
+  for (const [sc, ids] of need) { const lists = prepScore(D, sets[sc]); for (const id of ids) series.set(id, seriesOf(D, cfg(id), lists)); if (++done % 200 === 0) log(`Nachrechnen ${done}/${need.size}`); }
+  const testIdx = D.months.map((_, e) => e).filter((e) => D.years[D.yIdx[e]] >= rules.firstTestYear), spyT = testIdx.map((e) => spyM[e]), monthsT = testIdx.map((e) => D.months[e]);
+  const rows = ruleList.map((r) => {
+    let prev = null; const net = [], chosen = [];
+    for (const p of picks[r]) {
+      const es = testIdx.filter((e) => D.yIdx[e] === p.y), changed = p.ids.length > 1 || prev !== p.ids[0];
+      es.forEach((e, k) => { let v = 0; for (const id of p.ids) v += series.get(id)[e]; v /= p.ids.length; if (k === 0 && changed) v = (1 + v) * (1 - rules.switchCost) - 1; net.push(v); });
+      prev = p.ids[0]; chosen.push({ year: p.year, label: p.ids.length > 1 ? `${p.ids.length} Depots, z. B. ${labelOf(cfg(p.ids[0]))}` : labelOf(cfg(p.ids[0])), learnCagr: null, ret: Math.exp(es.reduce((a, e) => { let v = 0; for (const id of p.ids) v += series.get(id)[e]; return a + Math.log(1 + v / p.ids.length); }, 0)) - 1, spy: Math.exp(es.reduce((a, e) => a + Math.log(1 + spyM[e]), 0)) - 1 });
+    }
+    const st = windowStats(net, spyT, monthsT, monthsT.map((_, i) => i)), p = bootstrapP(net.map((v, i) => v - spyT[i]), draws);
+    return { rule: r, name: names[r], ...st, pBootstrap: p, pass: st.excess > 0 && p < rules.pBeat, chosen };
+  });
+  return { rows, spyT, monthsT };
+}
+
+export const ann = (rs) => (rs.length ? Math.exp(rs.reduce((a, r) => a + Math.log(1 + r), 0) / rs.length * 12) - 1 : null);
 const quant = (sorted, q) => sorted[Math.min(sorted.length - 1, Math.floor(q * sorted.length))];
 
 export function evaluate(D, sets, spyM, { rules = R, draws = 4999, log = () => {} } = {}) {
@@ -185,23 +208,8 @@ export function evaluate(D, sets, spyM, { rules = R, draws = 4999, log = () => {
   const persistence = { n: bestFirst.length, firstMedian: med(bestFirst.map((i) => first[i])), secondMedian: med(bestFirst.map((i) => second[i])), secondAll: med(second), spyFirst, spySecond,
     aheadSecond: bestFirst.filter((i) => second[i] > spySecond).length / bestFirst.length, bothHalvesAhead: (() => { let c = 0; for (let i = 0; i < nCfg; i++) if (first[i] > spyFirst && second[i] > spySecond) c++; return c / nCfg; })(),
     bestFirstExample: bestFirst.slice(0, 5).map(row) };
-  /* Adaptiv: Monatsreihen der gewählten Depots nachrechnen */
-  const picks = adaptive(sw, D, spyYearLog, { rules }), need = new Map();
-  for (const r of RULES_ADAPTIVE) for (const p of picks[r]) for (const id of p.ids) { const sc = Math.floor(id / PER_SCORE); if (!need.has(sc)) need.set(sc, new Set()); need.get(sc).add(id); }
-  const series = new Map(); let done = 0;
-  for (const [sc, ids] of need) { const lists = prepScore(D, sets[sc]); for (const id of ids) series.set(id, seriesOf(D, cfg(id), lists)); if (++done % 200 === 0) log(`Nachrechnen ${done}/${need.size}`); }
-  const testIdx = D.months.map((_, e) => e).filter((e) => D.years[D.yIdx[e]] >= rules.firstTestYear), spyT = testIdx.map((e) => spyM[e]), monthsT = testIdx.map((e) => D.months[e]);
-  const adaptiveRows = RULES_ADAPTIVE.map((r) => {
-    let prev = null; const net = [], chosen = [];
-    for (const p of picks[r]) {
-      const es = testIdx.filter((e) => D.yIdx[e] === p.y), changed = p.ids.length > 1 || prev !== p.ids[0];
-      es.forEach((e, k) => { let v = 0; for (const id of p.ids) v += series.get(id)[e]; v /= p.ids.length; if (k === 0 && changed) v = (1 + v) * (1 - rules.switchCost) - 1; net.push(v); });
-      prev = p.ids[0]; chosen.push({ year: p.year, label: p.ids.length > 1 ? `${p.ids.length} Depots, z. B. ${labelOf(cfg(p.ids[0]))}` : labelOf(cfg(p.ids[0])), learnCagr: null, ret: Math.exp(es.reduce((a, e) => { let v = 0; for (const id of p.ids) v += series.get(id)[e]; return a + Math.log(1 + v / p.ids.length); }, 0)) - 1, spy: Math.exp(es.reduce((a, e) => a + Math.log(1 + spyM[e]), 0)) - 1 });
-    }
-    const st = windowStats(net, spyT, monthsT, monthsT.map((_, i) => i)), p = bootstrapP(net.map((v, i) => v - spyT[i]), draws);
-    return { rule: r, name: RULE_NAME[r], ...st, pBootstrap: p, pass: st.excess > 0 && p < rules.pBeat, chosen };
-  });
-  return { window: [D.months[0], D.months.at(-1)], months: nM, configs: nCfg, scores: sets.length, spy: { full: spyFull, first: spyFirst, second: spySecond, test: ann(spyT) }, dist, hindsight, persistence, adaptive: adaptiveRows, proven: adaptiveRows.some((a) => a.pass), testWindow: [monthsT[0], monthsT.at(-1)] };
+  const { rows: adaptiveRows_, spyT, monthsT } = adaptiveRows(sw, D, sets, spyM, spyYearLog, { rules, draws, log });
+  return { window: [D.months[0], D.months.at(-1)], months: nM, configs: nCfg, scores: sets.length, spy: { full: spyFull, first: spyFirst, second: spySecond, test: ann(spyT) }, dist, hindsight, persistence, adaptive: adaptiveRows_, proven: adaptiveRows_.some((a) => a.pass), testWindow: [monthsT[0], monthsT.at(-1)] };
 }
 
 const pct = (x) => (x == null || !Number.isFinite(x) ? '–' : (x * 100).toFixed(1).replace('.', ',') + ' %');

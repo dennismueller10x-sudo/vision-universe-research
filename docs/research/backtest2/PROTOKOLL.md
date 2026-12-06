@@ -694,6 +694,19 @@ Eingefroren in `docs/research/backtest2/mom2-protocol.json`; der Final-Lauf schr
 - Folge: Es startet kein Papiertrack (Protokoll §4). Der Holdout 2012–2015 ist verbraucht, ein zweiter Lauf ist gesperrt
   (`QI_ALREADY_RUN`). Damit ist auch die letzte offene Labor-Hypothese ohne Nachweis.
 
+## 4t. Stufe 14: Konzentrierte Depots (06.12.2026, vor dem ersten Lauf festgelegt)
+
+Anlass (Owner 06.12.2026): Ein Depot mit wenigen Aktien ist recht, wenn die Rendite stimmt. Stufe 13 hat die Auswahl nur über alle Depotgrößen gemischt geprüft. Offen ist, ob sich unter den konzentrierten Depots allein vorab eine Regel wählen lässt, die danach hält.
+
+Regeln (Code: `scripts/research/backtest2/konzentriert.mjs`, Lauf `merkmale-konzentriert`):
+
+- Suchraum, Daten, Kosten und Zeitraum unverändert aus Stufe 13 (2.689.500 Depots, 2014 bis 09/2026).
+- Getrennt je Depotgröße: 5, 10, 15, 25 und 40 Titel (je 537.900 Depots).
+- Je Größe: Verteilung im Nachhinein; Beständigkeit (die 200 Besten aus 2014–2019, Ergebnis ab 2020); adaptiv ab 2018 mit Auswahl nur aus den Vorjahren und nur innerhalb der Größe.
+- Adaptive Regeln: A1 bis A5 wie Stufe 13, dazu A6 (Mischung der 5 besten aller Vorjahre, also höchstens 25 Titel bei Größe 5). Wechselkosten 0,5 %.
+- Urteil: „bestanden“ nur bei Vorsprung zu SPY und p < 0,02 (0,10 geteilt durch fünf Größen, Block-Bootstrap); p < 0,10 heißt „auffällig“ und ist kein Beleg. Bei 30 Prüfungen wären etwa drei allein durch Zufall auffällig.
+- Was auch herauskommt, wird berichtet. Der größte zwischenzeitliche Verlust steht neben jeder Rendite.
+
 ## 5. Ausführung und Veröffentlichung
 
 - Umsetzung: `scripts/research/backtest2/` (Markt, Signale, Depotführung, Suche, Lauf mit Workern). Workflow `research.yml`, Teil
