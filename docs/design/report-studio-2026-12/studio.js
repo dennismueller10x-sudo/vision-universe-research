@@ -281,9 +281,17 @@
     [].forEach.call(document.querySelectorAll('#pdf .pn'), function (e, i, a) { e.textContent = (i + 1) + ' / ' + a.length; });
     fit();
   }
-  function fit() { var s = $('#pdf .sheets'); if (!s) return; var w = $('#pdf').clientWidth - 24; s.style.zoom = Math.min(1, w / 794); }
+  /* Verkleinern per transform, nicht per zoom: iOS-Safari skaliert mit zoom Schrift und Maße verschieden */
+  function fit() {
+    var s = $('#pdf .sheets'), box = $('#pdf'); if (!s) return;
+    var cs = getComputedStyle(box), w = box.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+    s.style.transform = ''; s.style.margin = '';
+    var k = Math.min(1, w / s.offsetWidth); if (k >= 1) return;
+    s.style.transformOrigin = '0 0'; s.style.transform = 'scale(' + k + ')';
+    s.style.margin = '0 ' + (-(s.offsetWidth * (1 - k))) + 'px ' + (-(s.offsetHeight * (1 - k))) + 'px 0';
+  }
   window.addEventListener('resize', fit);
-  window.addEventListener('beforeprint', function () { var s = $('#pdf .sheets'); if (s) s.style.zoom = 1; });
+  window.addEventListener('beforeprint', function () { var s = $('#pdf .sheets'); if (s) { s.style.transform = ''; s.style.margin = ''; } });
   window.addEventListener('afterprint', fit);
 
   if (EMBED) {

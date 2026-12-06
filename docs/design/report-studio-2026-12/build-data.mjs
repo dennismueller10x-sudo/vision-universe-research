@@ -60,10 +60,14 @@ for (const f of readdirSync(rowDir).sort()) {
   lists.push({ id: r.rowId, title: r.title, sub: r.subtitle, rule: r.rule || null, matched: r.coverage?.matched ?? null, symbols });
 }
 
+// Themen-Icons aus assets/theme-icons.svg (dieselben wie in Discover): id -> [viewBox, Inhalt]
+const themeIcons = {};
+for (const m of readFileSync(join(root, 'assets/theme-icons.svg'), 'utf8').matchAll(/<symbol id="([^"]+)" viewBox="([^"]+)">(.*?)<\/symbol>/gs)) themeIcons[m[1]] = [m[2], m[3]];
+
 const data = {
   schema: 'vu-report-studio-prototyp-1', asOf: uni.asOf, fundamentalsAsOf: uni.fundamentalsAsOf,
   universe: { total: uni.count, shown: keep.length, minMcap: MIN_MCAP },
-  quantComposite: uni.factorPublication, sectors: uni.dict.sectors, cols, spark, lists
+  quantComposite: uni.factorPublication, sectors: uni.dict.sectors, cols, spark, lists, themeIcons
 };
 writeFileSync(out, 'window.VU_REPORT_DATA=' + JSON.stringify(data) + ';\n');
 console.log(`${keep.length} von ${uni.count} Titeln, ${lists.length} Discover-Reihen -> ${out} (${(readFileSync(out).length / 1024).toFixed(0)} KiB)`);

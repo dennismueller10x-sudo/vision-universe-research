@@ -1,5 +1,6 @@
 /* Reports – Konzept 3 (12/2026): das Modul im Rahmen und in der Formensprache des freigegebenen App-Konzepts 2
    (Kopf, Dock, Logos, Kurslinien, große Zahlen). Stile nach docs/design/app-konzept-2-2026-11/prototyp/quelle. PDF: pdf.css. */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 html,body{margin:0;height:100%;background:#0a0a0b;color:#f4f5f1;font:500 15px/1.35 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 body{display:flex;justify-content:center;overflow:hidden}
 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:inherit}
@@ -193,7 +194,7 @@ h3{font-size:16px;line-height:1.15;font-weight:800;letter-spacing:-.015em;margin
 /* PDF */
 .pvh{padding:64px 14px 0}
 #pdf{display:none}
-body.pv #pdf{display:block;position:fixed;left:0;right:0;top:150px;bottom:176px;overflow:auto;background:#000;padding:0 12px;z-index:4;max-width:430px;margin:0 auto}
+body.pv #pdf{display:block;position:fixed;left:0;right:0;top:176px;bottom:176px;overflow:auto;-webkit-overflow-scrolling:touch;background:#000;padding:0 12px;z-index:4;max-width:430px;margin:0 auto}
 #dev{position:absolute;inset:0;z-index:30;background:rgba(0,0,0,.94);display:none;place-items:center;align-content:center;gap:26px;text-align:center}
 #dev.on{display:grid}
 #dev b{font-size:18px;font-weight:800;letter-spacing:-.02em}
@@ -214,3 +215,39 @@ body.pv #pdf{display:block;position:fixed;left:0;right:0;top:150px;bottom:176px;
   #pdf,body.pv #pdf{display:block;position:static;flex:1;max-width:760px;height:calc(100vh - 48px);overflow:auto;background:none;padding:0;margin:0;border-radius:14px}
 }
 @media print{.ph{display:none!important}body{padding:0!important}#pdf{max-width:none!important;height:auto!important;position:static!important}}
+
+/* Kopf wie live, Zurück im Inhalt */
+.mod .mt{display:flex;flex-direction:column;line-height:1.05}.mod .mt b{font-size:16px;font-weight:800}.mod .mt small{font-size:11px;font-weight:600;color:#a1a7af;letter-spacing:0}
+.ki{display:flex;align-items:center;gap:5px;height:38px;padding:0 14px;border-radius:99px;background:#c8f531;color:#101318;font-weight:800;font-size:14.5px;flex:none}
+.bk{display:inline-flex;align-items:center;gap:4px;height:32px;padding:0 13px 0 9px;border-radius:99px;background:rgba(35,35,37,.9);font-weight:700;font-size:13px;color:#c3c7cc;margin-bottom:14px}
+.rtop{padding-top:66px}.pvh{padding-top:8px}
+/* Kopf-Entwürfe */
+.varsw{display:flex;align-items:center;gap:6px;padding:12px 14px 0}
+.varsw .eb{margin-right:4px}
+.varsw button{width:34px;height:30px;border-radius:99px;background:#151516;font-weight:800;font-size:13px;text-align:center}
+.varsw button.on{background:#fff;color:#000}
+.hA{margin:8px 14px 0;background:#c8f531;color:#101318;border-radius:28px;padding:18px}
+.hA .eb{color:#101318}
+.hA .q{font-size:28px;font-weight:900;letter-spacing:-.04em;line-height:1.06;margin:8px 0 14px}
+.hA .btn{margin-top:16px;height:54px}
+.hA .stack{margin-left:4px}
+.stor{display:flex;gap:10px;overflow-x:auto;padding:16px 14px 0;scrollbar-width:none}
+.stor::-webkit-scrollbar{display:none}
+.so{flex:none;width:70px;text-align:center;font-size:11.5px;font-weight:700;line-height:1.2}
+.so i{display:grid;place-items:center;width:64px;height:64px;border-radius:50%;border:2.5px solid #c8f531;margin:0 auto 6px;background:#151516;color:#c8f531;font-style:normal;overflow:hidden}
+.so i .lo{width:100%;height:100%;border-radius:50%}
+.hB{margin:8px 14px 0;background:#151516;border-radius:28px;padding:18px}
+.hB .eb{text-align:center}
+.hB .big{font-size:92px;color:#c8f531}
+.hB h2{font-size:24px}
+.hB .top3{margin:12px 0 14px;border-top:1px solid rgba(255,255,255,.09)}
+.hB .cta2{display:flex;gap:8px}.hB .cta2 .btn{flex:1}
+.rhero{height:500px}
+.rhero .bg{top:86px}.rhero .bg svg{height:210px}
+.rhero .tr{position:absolute;right:14px;top:66px;z-index:1}.rhero .tr span{display:inline-flex;align-items:center;height:28px;padding:0 12px;border-radius:99px;background:rgba(21,21,22,.92);font-size:12px;font-weight:700}
+.pill.xl{height:42px;font-size:20px;padding:0 16px}
+/* Themen als Icon-Kacheln */
+.tm{width:142px;padding:14px}
+.tm .ti{display:grid;place-items:center;width:58px;height:58px;border-radius:18px;background:#c8f531;color:#101318;margin-bottom:22px}
+.tm b{display:block;font-size:16px;font-weight:800;letter-spacing:-.02em;line-height:1.12;min-height:36px}
+.tm .mb{margin:10px 0 7px}

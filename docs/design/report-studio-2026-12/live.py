@@ -2,12 +2,11 @@
 
     python3 docs/design/report-studio-2026-12/live.py --out=<ordner>
 
-Unterschiede zur Fassung im Repo: Die Firmenlogos liegen als ein Bild bei (logos.webp), Themenbilder im Ordner themen/,
+Unterschiede zur Fassung im Repo: Die Firmenlogos liegen als ein Bild bei (logos.webp),
 die Navigation kommt ohne Adresszeile aus und „PDF sichern“ zeigt einen Hinweis (Drucken ist dort gesperrt).
 """
 import json
 import math
-import re
 import shutil
 import sys
 from pathlib import Path
@@ -20,15 +19,11 @@ out = next((a.split('=', 1)[1] for a in sys.argv if a.startswith('--out=')), Non
 if not out:
     sys.exit('--out=<ordner> fehlt')
 OUT = Path(out)
-(OUT / 'themen').mkdir(parents=True, exist_ok=True)
-(OUT / 'fonts').mkdir(exist_ok=True)
+(OUT / 'fonts').mkdir(parents=True, exist_ok=True)
 
 for f in ['pdf.css', 'reports.css', 'data.js', 'studio.js', 'reports.js']:
     shutil.copy(HERE / f, OUT / f)
 shutil.copy(HERE / 'fonts/inter-latin.woff2', OUT / 'fonts/inter-latin.woff2')
-for m in re.finditer(r"'(\d\d-[a-z-]+)'\]", (HERE / 'reports.js').read_text(encoding='utf8')):
-    shutil.copy(ROOT / 'assets/themen' / (m.group(1) + '.webp'), OUT / 'themen' / (m.group(1) + '.webp'))
-
 # Logos der Aktien im Datenschnappschuss als ein Bild (Kacheln 64 px, weißer Grund)
 data = json.loads((HERE / 'data.js').read_text(encoding='utf8').split('=', 1)[1].rstrip().rstrip(';'))
 have = [t for t in data['cols']['s'] if (ROOT / 'discover/logos/files' / (t + '.png')).exists()]
@@ -44,7 +39,7 @@ for k, t in enumerate(have):
 sheet.save(OUT / 'logos.webp', quality=82, method=6)
 
 live_js = (
-    'window.VUR_LIVE=true;window.VUR_EMBED=true;window.VUR_THEMEN="themen/";window.VUR_AKTIE="https://research.visionuniverse.de/aktie/#/";'
+    'window.VUR_LIVE=true;window.VUR_EMBED=true;window.VUR_AKTIE="https://research.visionuniverse.de/aktie/#/";'
     '(function(){var L=' + json.dumps({t: k for k, t in enumerate(have)}, separators=(',', ':')) + ',C=' + str(COLS) + ',R=' + str(rows) + ';'
     'window.VUR_LOGO=function(t){var k=L[t];if(k==null)return"";return\'<i class="spl" style="--x:\'+((k%C)/(C-1)*100).toFixed(3)+\'%;--y:\'+(Math.floor(k/C)/(R-1)*100).toFixed(3)+\'%"></i>\';};})();\n'
 )

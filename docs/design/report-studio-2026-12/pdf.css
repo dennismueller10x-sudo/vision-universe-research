@@ -2,7 +2,7 @@
 @font-face{font-family:Inter;src:url(fonts/inter-latin.woff2) format("woff2");font-weight:100 900;font-display:block}
 *{box-sizing:border-box}
 @page{size:A4;margin:0}
-.sheets{width:210mm;margin:0 auto;color:#000;font-feature-settings:"tnum" 1}
+.sheets{-webkit-text-size-adjust:100%;text-size-adjust:100%;width:210mm;margin:0 auto;color:#000;font-feature-settings:"tnum" 1}
 .page{width:210mm;height:297mm;background:#fff;position:relative;overflow:hidden;margin:0 0 12px;break-after:page;page-break-after:always;font-size:9pt;line-height:1.4}
 .page a{color:inherit}
 .pad{position:absolute;inset:17mm 14mm 16mm}
@@ -85,7 +85,7 @@ td.nm a{display:flex;align-items:center}td.nm a>span:last-child{min-width:0}
   html,body{background:#fff!important;display:block!important;height:auto!important;overflow:visible!important}
   #app,#toast{display:none!important}
   #pdf{display:block!important;padding:0!important;background:#fff!important;overflow:visible!important}
-  .sheets{zoom:1!important}
+  .sheets{transform:none!important;margin:0 auto!important}
   .page{margin:0}
   *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }

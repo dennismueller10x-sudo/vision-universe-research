@@ -16,7 +16,7 @@ const page = async (ctx) => {
   const p = await ctx.newPage();
   p.on('pageerror', (e) => errors.push(String(e)));
   await p.addInitScript(() => { window.Date.now = () => 1796428800000; }); // fester Tag: derselbe Report des Tages in jeder Aufnahme
-  await p.goto(base + '/index.html#/'); await p.waitForSelector('.rhero'); await p.evaluate(() => document.fonts.ready);
+  await p.goto(base + '/index.html#/'); await p.waitForSelector('.varsw'); await p.evaluate(() => document.fonts.ready);
   return p;
 };
 const go = async (p, v, s) => { await p.evaluate(([v, s]) => { location.hash = '#/' + v + '/' + window.VUR.enc(s); }, [v, s]); await p.waitForTimeout(1100); };
@@ -41,8 +41,8 @@ await top(p, 1250); await shot(p, 'a-report-3');
 await top(p, 0); await p.click('#keep'); await p.click('.act a.btn'); await p.waitForTimeout(500); await p.screenshot({ path: `${out}/a-setzen.jpg`, quality: 90 });
 await p.waitForTimeout(1500); await shot(p, 'a-pdf');
 await go(p, 'r', { wo: 'list:thema-ki', L: {}, bw: 'wachstum', n: 30, t: 'KI' }); await shot(p, 'a-thema');
-const missing = await p.$$eval('.th img', (is) => is.filter((i) => i.complete && !i.naturalWidth).map((i) => i.src));
-if (missing.length) errors.push('fehlende Bilder: ' + missing.join(', '));
+for (const k of ['A', 'B', 'C']) { await p.evaluate(() => { location.hash = '#/'; }); await p.waitForSelector('.varsw'); await p.click('[data-var=' + k + ']'); await top(p, 0); await shot(p, 'a-kopf-' + k.toLowerCase()); }
+await p.click('[data-var=A]');
 
 const desk = await b.newContext({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 2 });
 const d = await page(desk);

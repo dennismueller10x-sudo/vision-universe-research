@@ -9,7 +9,7 @@ entfernt. Entwurf 3 baut das Modul **im Rahmen und mit den Bausteinen des freige
 (`docs/design/app-konzept-2-2026-11`): Kopf, Dock, Firmenlogos, Kurslinien, große Zahlen, Platzziffern, der Satz zum Antippen
 aus dem Screener. Der Baukasten bleibt als Profi-Modus (`profi.html`). Rechenkern und PDF sind dieselben.
 
-Ansehen: `index.html` direkt im Browser öffnen (lädt nichts nach außer Logos und Themenbildern aus dem Repo, kein Server nötig).
+Ansehen: `index.html` direkt im Browser öffnen (lädt nichts nach außer Logos aus dem Repo, kein Server nötig).
 
 | Datei | Zweck |
 |---|---|
@@ -18,15 +18,16 @@ Ansehen: `index.html` direkt im Browser öffnen (lädt nichts nach außer Logos 
 | `pdf.css` | Das PDF (A4 hoch, Heft-Design), von App und Profi-Modus gemeinsam genutzt. |
 | `data.js` | Eingefrorener Datenschnappschuss, erzeugt von `build-data.mjs` aus dem Screener-Universum (lokal mit `node products/screener/producer/build-universe.mjs --out=<tmp>` gebaut), den Discover-Reihen und den Discover-Kursreihen (je Aktie 32 Punkte Kursform über ein Jahr, ohne Kursniveau). 2.567 von 5.031 Titeln (ab 300 Mio. $ Börsenwert), 78 Discover-Listen (je die ersten 30). |
 | `aufnahmen-app.mjs`, `aufnahmen.mjs` | Bildschirmfotos und Beispiel-PDFs (Playwright) für App und Profi-Modus; melden JS-Fehler und Überlauf je PDF-Seite. `--out=<ordner> --base=file://<pfad zu diesem Ordner>`. |
-| `live.py` | Baut die Live-Seite in einen Ordner (`--out=<ordner>`): Logos als ein Bild, Themenbilder beigelegt, Navigation ohne Adresszeile, kein Drucken. Zum Veröffentlichen als durchklickbare Seite. |
+| `live.py` | Baut die Live-Seite in einen Ordner (`--out=<ordner>`): Logos als ein Bild, Navigation ohne Adresszeile, kein Drucken. Zum Veröffentlichen als durchklickbare Seite. |
 | `beispiel/*.pdf` | Beispiel-Reports: `report-nasdaq-100.pdf` aus der App, aus dem Profi-Modus Nasdaq-100 und Fallen Angels. |
 | `praesentation/` | Konzeptpräsentation, zehn A4-Seiten hoch (`index.html`; `pdf.mjs` rendert und prüft, gleiche Schalter). |
 
 ## Leitidee
 
-- **Ein Modul der App, kein eigenes Werkzeug.** Logos aus `discover/logos/files`, Themenbilder aus `assets/themen`, Kursformen aus
+- **Ein Modul der App, kein eigenes Werkzeug.** Logos aus `discover/logos/files`, Themen-Icons aus `assets/theme-icons.svg` (wie Discover), Kursformen aus
   `quant/data/market/discover-series`; Formensprache 1:1 nach dem App-Prototyp.
-- **Start:** Report des Tages als Bühne (Kurslinie des Spitzenreiters, Logos, Ansehen / PDF / Überrasch mich), darunter fertige
+- **Kopf wie in den Live-Modulen** (Modul mit Unterzeile, KI, Bereiche, Suche); Zurück steht im Inhalt.
+- **Start:** Report des Tages in drei Kopf-Entwürfen zum Umschalten (A Tageskarte, B Zahl und Podium, C Nr. 1 im Report; Entscheidung des Owners offen), darunter fertige
   Reports mit heutiger Trefferzahl, Themen, Quant-Einzelfaktoren, Meine Reports.
 - **Bauen in einem Satz:** „Zeig mir Aktien aus [dem Nasdaq-100], bei denen [das KGV gesunken ist] und [der Umsatz wächst].“
   Grüne Wörter sind antippbar. 20 Bedingungen unter fünf Fragen, je drei Stärken (locker, mittel, streng); jede Auswahl zeigt
