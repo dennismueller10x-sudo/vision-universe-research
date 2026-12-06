@@ -707,6 +707,22 @@ Regeln (Code: `scripts/research/backtest2/konzentriert.mjs`, Lauf `merkmale-konz
 - Urteil: „bestanden“ nur bei Vorsprung zu SPY und p < 0,02 (0,10 geteilt durch fünf Größen, Block-Bootstrap); p < 0,10 heißt „auffällig“ und ist kein Beleg. Bei 30 Prüfungen wären etwa drei allein durch Zufall auffällig.
 - Was auch herauskommt, wird berichtet. Der größte zwischenzeitliche Verlust steht neben jeder Rendite.
 
+**Ergebnis (Lauf 47650199377, 06.12.2026, Datenstand `15ec104e…`, SPY 14,1 % p. a.): keine Regel besteht; eine ist auffällig.**
+
+| Titel | Median | bestes Hundertstel ab | Maximum | vor SPY | max. Verlust (Median) | Beste 200 aus 2014–2019, ab 2020 (SPY 15,2 %) |
+|---|---|---|---|---|---|---|
+| 5 | 9,2 % | 23,7 % | 46,6 % | 17,3 % | −33,1 % | 10,4 % |
+| 10 | 9,9 % | 21,2 % | 39,2 % | 15,7 % | −28,4 % | 9,7 % |
+| 15 | 10,2 % | 19,9 % | 35,6 % | 14,4 % | −26,5 % | 9,5 % |
+| 25 | 10,4 % | 18,3 % | 31,2 % | 12,0 % | −24,8 % | 9,0 % |
+| 40 | 10,4 % | 17,0 % | 27,9 % | 8,9 % | −23,4 % | 10,1 % |
+
+- Konzentration verbreitert die Streuung, nicht die Mitte: Mit 5 Titeln gibt es mehr Depots über 30 % (813 gegen 0 bei 40 Titeln), der Median ist aber niedriger und der Verlust größer.
+- Beständigkeit fehlt in jeder Größe: Die Besten der ersten Hälfte lagen danach bei 9 bis 10 % und damit hinter SPY.
+- Adaptiv 12/2017 bis 09/2026 (SPY 14,5 %), 30 Prüfungen: 29 ohne Befund (−9,7 bis +4,2 Pp, p ≥ 0,2). Auffällig ist allein **5 Titel, A2 (bestes Depot der letzten 3 Jahre): 34,6 % p. a., +20,1 Pp, größter Verlust −29,3 %, 6 von 10 Jahren vor SPY, p 0,025** (Schwelle 0,02 verfehlt).
+- Einordnung von A2/5: Der Vorsprung stammt aus zwei Jahren (2020 +160,3 %, 2025 +103,2 %); 2024 lag das Depot bei −8,7 % gegen +26,8 %. Die Nachbarn stützen den Wert nicht: dieselbe Regel mit 10 Titeln 16,1 %, die Mischung der 100 besten der letzten 3 Jahre (A5, 5 Titel) 17,2 %. Bei 30 Prüfungen ist ein Wert mit p 0,025 durch Zufall zu erwarten.
+- Folge: A2 mit 5 Titeln geht als Depot in den Vorwärtstest (Prüfung in echter Zeit), nicht ins Produkt.
+
 ## 5. Ausführung und Veröffentlichung
 
 - Umsetzung: `scripts/research/backtest2/` (Markt, Signale, Depotführung, Suche, Lauf mit Workern). Workflow `research.yml`, Teil
