@@ -1,0 +1,51 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "KKR",
+  "stand": "2026-12-06",
+  "hook": "Der Firmenaufkäufer, der heute vor allem *Versicherer* ist.",
+  "satz": "Ein Finanzinvestor, der für Pensionskassen und Vermögende Geld in Firmen, Kredite und Infrastruktur steckt und den Versicherer Global Atlantic besitzt.",
+  "karte": "Finanzinvestor mit Versicherer",
+  "bausteine": [
+    { "icon": "wallet", "name": "Fonds" },
+    { "icon": "shield", "name": "Versicherung" },
+    { "icon": "building", "name": "Beteiligungen" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Kapitalanlage Versich.", "icon": "chart", "anteil": 34, "text": "Erträge aus den angelegten Kundengeldern des Versicherers, nach Abzug von Anlageverlusten." },
+      { "name": "Gebühren", "icon": "dollar", "anteil": 21, "text": "Anleger zahlen laufende Gebühren auf das verwaltete Geld, dazu kommen Gebühren für Transaktionen." },
+      { "name": "Gewinnbeteiligung", "icon": "up", "anteil": 19, "text": "Anteil an den Gewinnen der Fonds und Erträge aus eigenem Geld, das KKR mit anlegt." },
+      { "name": "Versicherungsprämien", "icon": "shield", "anteil": 17, "text": "Prämien, die Kunden und Partner an den Versicherer Global Atlantic zahlen." },
+      { "name": "Policengebühren", "icon": "card", "anteil": 7, "text": "Laufende Gebühren aus Lebens- und Rentenversicherungen." },
+      { "name": "Sonstiges", "icon": "dots", "anteil": 1, "text": "Übrige Erträge des Versicherungsgeschäfts." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent der Erlöse von KKR kommen aus dem Versicherungsgeschäft?",
+    "antwort": 60,
+    "einheit": "%",
+    "text": "11,6 von 19,5 Mrd. $ Erlösen stammten 2025 vom Versicherer, 7,8 Mrd. $ aus Vermögensverwaltung und Beteiligungen."
+  },
+  "staerken": [
+    { "icon": "wallet", "titel": "Sehr viel verwaltetes Geld", "kurz": "744 Mrd. $ Ende 2025.", "text": "Das verwaltete Vermögen stieg 2025 um 17 % auf 744 Mrd. $. Auf einen großen Teil davon fließen laufende Gebühren, unabhängig davon, wann eine Beteiligung wieder abgegeben wird." },
+    { "icon": "lock", "titel": "Geld ist lange gebunden", "kurz": "Anleger können nicht einfach raus.", "text": "Kapital in Beteiligungs- und Infrastrukturfonds ist meist für viele Jahre zugesagt. 2025 sammelte KKR nach eigenen Angaben 129 Mrd. $ neues Kapital ein, so viel wie in keinem Jahr zuvor." },
+    { "icon": "shield", "titel": "Versicherer als Dauerquelle", "kurz": "Global Atlantic liefert Anlagegeld.", "text": "Die Prämien der Versicherungskunden müssen angelegt werden. KKR verwaltet dieses Geld selbst und verdient so an Anlage und Gebühren. Das Versicherungsergebnis lag 2025 bei 1,1 Mrd. $." }
+  ],
+  "risiken": [
+    { "icon": "down", "titel": "Schwankende Gewinnbeteiligung", "kurz": "Hängt an Börse und Firmenwerten.", "text": "Die Gewinnbeteiligung fällt nur an, wenn Beteiligungen im Wert steigen. In schwachen Marktphasen kann dieser Posten stark schrumpfen oder negativ werden." },
+    { "icon": "pct", "titel": "Zins- und Anlagerisiko", "kurz": "Der Versicherer trägt Verpflichtungen.", "text": "Global Atlantic hat Kunden langfristige Zahlungen zugesagt. 2025 standen im Versicherungsgeschäft Anlageverluste von rund 1,0 Mrd. $ in den Büchern." },
+    { "icon": "users", "titel": "Abhängig von neuen Zusagen", "kurz": "Anleger müssen wiederkommen.", "text": "Das Geschäft wächst nur, wenn Großanleger immer wieder Geld für neue Fonds zusagen. Bei schwachen Ergebnissen oder knappen Kassen der Anleger wird das schwieriger." }
+  ],
+  "quiz": {
+    "frage": "Wie heißt der Versicherer, der zu KKR gehört?",
+    "optionen": ["Athene", "Global Atlantic", "Allstate"],
+    "richtig": 1,
+    "text": "Global Atlantic gehört zu KKR. Athene gehört zum Wettbewerber Apollo."
+  },
+  "belege": [
+    { "titel": "KKR & Co. Inc. Reports Fourth Quarter 2025 Results (Mitteilung, Business Wire)", "url": "https://www.businesswire.com/news/home/20260205483801/en/", "abgerufen": "2026-12-06" },
+    { "titel": "KKR: Earnings Release viertes Quartal 2025 (PDF mit Erlösposten und Kennzahlen)", "url": "https://mms.businesswire.com/media/20260205483801/en/2712583/1/KKR_Q425_Earnings_Release.pdf?download=1", "abgerufen": "2026-12-06" },
+    { "titel": "KKR: Form 8-K mit Ergebnis-Mitteilung zum Geschäftsjahr 2025 (Abschrift)", "url": "https://last10k.com/sec-filings/kkr/0001404912-26-000007.htm", "abgerufen": "2026-12-06" }
+  ]
+}

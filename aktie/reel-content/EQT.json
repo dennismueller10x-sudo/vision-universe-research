@@ -1,0 +1,47 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "EQT",
+  "stand": "2026-12-06",
+  "hook": "Fördert fast nur *Erdgas*, und das mitten im Osten der USA.",
+  "satz": "EQT fördert Erdgas in den Appalachen im Osten der USA und betreibt dazu eigene Sammelleitungen und Pipelines.",
+  "karte": "Erdgasförderer der Appalachen",
+  "bausteine": [
+    { "icon": "bolt", "name": "Erdgas" },
+    { "icon": "truck", "name": "Pipelines" },
+    { "icon": "pin", "name": "Appalachen" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Gas, Flüssiggase, Öl", "icon": "bolt", "anteil": 89, "text": "Verkauf der eigenen Förderung, fast alles davon Erdgas. 7,73 Mrd. $ Umsatz." },
+      { "name": "Pipelines und Sonstiges", "icon": "truck", "anteil": 7, "text": "Gebühren von Dritten, die die Leitungen von EQT nutzen. 0,63 Mrd. $." },
+      { "name": "Preisabsicherung", "icon": "shield", "anteil": 3, "text": "Gewinn aus Geschäften, die den Gaspreis im Voraus festschreiben. 0,29 Mrd. $." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel der verkauften Menge von EQT ist Erdgas, der Rest Flüssiggase und Öl?",
+    "antwort": 94,
+    "einheit": "%",
+    "text": "2.239 von 2.382 Mrd. Kubikfuß Gasäquivalent waren 2025 Erdgas, rund 94 %."
+  },
+  "staerken": [
+    { "icon": "truck", "titel": "Eigene Leitungen", "kurz": "Förderung und Transport in einer Hand.", "text": "EQT besitzt neben den Gasquellen auch Sammelleitungen und Pipelines. Das spart Gebühren an Dritte und bringt zusätzliche Einnahmen." },
+    { "icon": "up", "titel": "Mehr Menge, höherer Preis", "kurz": "2025 stieg beides.", "text": "Die verkaufte Menge stieg 2025 von 2.228 auf 2.382 Mrd. Kubikfuß Gasäquivalent, der erzielte Preis von 2,74 auf 3,19 $ je Tausend Kubikfuß." },
+    { "icon": "pin", "titel": "Großes Gasgebiet", "kurz": "Die Appalachen liefern viel US-Gas.", "text": "Die Förderung liegt im Marcellus-Gebiet in den Appalachen, einem der größten Erdgasvorkommen der USA, nahe an den Großstädten der Ostküste." }
+  ],
+  "risiken": [
+    { "icon": "down", "titel": "Abhängig vom Gaspreis", "kurz": "Fast alles hängt an einem Rohstoff.", "text": "Der Gaspreis schwankt stark, etwa mit dem Wetter. Bei niedrigen Preisen drosselt EQT zeitweise die Förderung, weil sich der Verkauf dann weniger lohnt." },
+    { "icon": "bank", "titel": "Schulden", "kurz": "Knapp 7,7 Mrd. $ Ende 2025.", "text": "Die Nettoschulden lagen Ende 2025 laut Unternehmen bei knapp 7,7 Mrd. $. Zinsen müssen auch in Jahren mit niedrigem Gaspreis gezahlt werden." },
+    { "icon": "scale", "titel": "Genehmigungen für Pipelines", "kurz": "Neue Leitungen sind umstritten.", "text": "Neue Pipelines aus den Appalachen stoßen oft auf Klagen und lange Verfahren. Fehlen Leitungen, lässt sich das Gas schlechter in andere Regionen bringen." }
+  ],
+  "quiz": {
+    "frage": "Welchen Rohstoff fördert EQT fast ausschließlich?",
+    "optionen": ["Rohöl", "Erdgas", "Kohle"],
+    "richtig": 1,
+    "text": "Rund 94 % der verkauften Menge waren 2025 Erdgas."
+  },
+  "belege": [
+    { "titel": "EQT: Ergebnisse viertes Quartal und Gesamtjahr 2025 und Ausblick 2026 (Investor Relations)", "url": "https://ir.eqt.com/newsroom/news-releases/news-release-details/2026/EQT-Reports-Fourth-Quarter-and-Full-Year-2025-Results-and-Provides-2026-Guidance/default.aspx", "abgerufen": "2026-12-06" },
+    { "titel": "EQT Q4 2025 Earnings Release (PDF)", "url": "https://s205.q4cdn.com/630272887/files/doc_financials/2025/q4/EQT-Q4-2025-Earnings-Release.pdf", "abgerufen": "2026-12-06" }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "DVN",
+  "stand": "2026-12-06",
+  "hook": "Fast ein Drittel vom Umsatz ist *Handel*, nicht eigene Förderung.",
+  "satz": "Devon Energy fördert Öl, Erdgas und Flüssiggase in mehreren Gebieten der USA, vor allem im Delaware-Becken in Texas und New Mexico.",
+  "karte": "Öl- und Gasförderer in den USA",
+  "bausteine": [
+    { "icon": "drop", "name": "Ölförderung" },
+    { "icon": "bolt", "name": "Erdgas" },
+    { "icon": "truck", "name": "Vermarktung" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Eigenes Öl und Gas", "icon": "drop", "anteil": 65, "text": "Verkauf von selbst gefördertem Öl, Erdgas und Flüssiggasen. 11,22 Mrd. $ Umsatz." },
+      { "name": "Vermarktung, Transport", "icon": "truck", "anteil": 32, "text": "Handel mit Öl und Gas sowie Einnahmen aus Leitungen. 5,56 Mrd. $ Umsatz." },
+      { "name": "Preisabsicherung", "icon": "shield", "anteil": 2, "text": "Ergebnis aus Geschäften, die Öl- und Gaspreise im Voraus festschreiben. 0,40 Mrd. $." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel der Förderung von Devon kommt aus einem einzigen Gebiet, dem Delaware-Becken?",
+    "antwort": 59,
+    "einheit": "%",
+    "text": "493 von 840 Tausend Fass Öläquivalent pro Tag kamen 2025 aus dem Delaware-Becken, rund 59 %."
+  },
+  "staerken": [
+    { "icon": "pin", "titel": "Mehrere Fördergebiete", "kurz": "Delaware, Rockies, Eagle Ford, Anadarko.", "text": "Devon fördert in vier Regionen der USA. Das verteilt Risiken wie Leitungsengpässe oder regionale Preisabschläge auf mehrere Gebiete." },
+    { "icon": "box", "titel": "Drei Rohstoffe", "kurz": "Öl, Erdgas und Flüssiggase.", "text": "2025 förderte Devon pro Tag 389 Tausend Fass Öl, 221 Tausend Fass Flüssiggase und 1,38 Mrd. Kubikfuß Erdgas. Öl bringt davon den höchsten Preis." },
+    { "icon": "up", "titel": "Umsatz gestiegen", "kurz": "17,2 nach 15,9 Mrd. $.", "text": "Der Umsatz stieg 2025 von 15,94 auf 17,19 Mrd. $. Die Förderung lag im Schnitt bei 840 Tausend Fass Öläquivalent pro Tag." }
+  ],
+  "risiken": [
+    { "icon": "down", "titel": "Abhängig von Rohstoffpreisen", "kurz": "Öl- und Gaspreis bestimmen den Gewinn.", "text": "Im Delaware-Becken erzielte Devon 2025 nur 1,54 $ je Tausend Kubikfuß Erdgas, in den Rockies 0,22 $. Solche Preise kann das Unternehmen nicht beeinflussen." },
+    { "icon": "pin", "titel": "Schwerpunkt Delaware-Becken", "kurz": "Rund 59 % der Förderung.", "text": "Mehr als die Hälfte der Förderung kommt aus einem Gebiet. Probleme dort, etwa fehlende Pipelines für Erdgas, treffen einen großen Teil des Geschäfts." },
+    { "icon": "scale", "titel": "Auflagen für Bohrungen", "kurz": "Teils auf staatlichem Land.", "text": "Ein Teil der Flächen liegt auf Land der US-Bundesregierung. Änderungen bei Genehmigungen, Abgaben oder Umweltregeln können Bohrungen verteuern oder verzögern." }
+  ],
+  "quiz": {
+    "frage": "Aus welchem Gebiet kommt der größte Teil der Förderung?",
+    "optionen": ["Eagle Ford", "Delaware-Becken", "Anadarko-Becken"],
+    "richtig": 1,
+    "text": "Das Delaware-Becken lieferte 2025 rund 59 % der Förderung von Devon."
+  },
+  "belege": [
+    { "titel": "Devon Energy: Ergänzende Tabellen viertes Quartal und Gesamtjahr 2025 (Umsatz, Förderung, Preise)", "url": "https://s2.q4cdn.com/462548525/files/doc_financials/quarterly/2025/q4/Q4-2025-DVN-Supplemental-Tables.pdf", "abgerufen": "2026-12-06" },
+    { "titel": "Devon Energy: Jahresbericht 2025 (Form 10-K)", "url": "https://s2.q4cdn.com/462548525/files/doc_financials/quarterly/2025/q4/Q4-2025-DVN-10-K.pdf", "abgerufen": "2026-12-06" }
+  ]
+}
