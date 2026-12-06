@@ -41,8 +41,8 @@ await top(p, 1250); await shot(p, 'a-report-3');
 await top(p, 0); await p.click('#keep'); await p.click('.act a.btn'); await p.waitForTimeout(500); await p.screenshot({ path: `${out}/a-setzen.jpg`, quality: 90 });
 await p.waitForTimeout(1500); await shot(p, 'a-pdf');
 await go(p, 'r', { wo: 'list:thema-ki', L: {}, bw: 'wachstum', n: 30, t: 'KI' }); await shot(p, 'a-thema');
-for (const k of ['A', 'B', 'C']) { await p.evaluate(() => { location.hash = '#/'; }); await p.waitForSelector('.varsw'); await p.click('[data-var=' + k + ']'); await top(p, 0); await shot(p, 'a-kopf-' + k.toLowerCase()); }
-await p.click('[data-var=A]');
+for (const k of ['1', '2', '3']) { await p.evaluate(() => { location.hash = '#/'; }); await p.waitForSelector('.varsw'); await p.click('[data-var="' + k + '"]'); await top(p, 0); await shot(p, 'a-kopf-' + k); }
+await p.click('[data-var="1"]');
 
 const desk = await b.newContext({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 2 });
 const d = await page(desk);

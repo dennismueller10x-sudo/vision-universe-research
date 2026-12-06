@@ -27,7 +27,7 @@ Ansehen: `index.html` direkt im Browser öffnen (lädt nichts nach außer Logos 
 - **Ein Modul der App, kein eigenes Werkzeug.** Logos aus `discover/logos/files`, Themen-Icons aus `assets/theme-icons.svg` (wie Discover), Kursformen aus
   `quant/data/market/discover-series`; Formensprache 1:1 nach dem App-Prototyp.
 - **Kopf wie in den Live-Modulen** (Modul mit Unterzeile, KI, Bereiche, Suche); Zurück steht im Inhalt.
-- **Start:** Report des Tages in drei Kopf-Entwürfen zum Umschalten (A Tageskarte, B Zahl und Podium, C Nr. 1 im Report; Entscheidung des Owners offen), darunter fertige
+- **Start:** Report des Tages in drei Kopf-Entwürfen zum Umschalten (1 Live-Satz: der Satz rechnet vor den Augen und wechselt durch sechs Reports; 2 Das Heft: der Report als aufgefächertes Deckblatt; 3 Plakat; Entscheidung des Owners offen), darunter fertige
   Reports mit heutiger Trefferzahl, Themen, Quant-Einzelfaktoren, Meine Reports.
 - **Bauen in einem Satz:** „Zeig mir Aktien aus [dem Nasdaq-100], bei denen [das KGV gesunken ist] und [der Umsatz wächst].“
   Grüne Wörter sind antippbar. 20 Bedingungen unter fünf Fragen, je drei Stärken (locker, mittel, streng); jede Auswahl zeigt

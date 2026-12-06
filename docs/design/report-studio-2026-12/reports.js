@@ -111,7 +111,7 @@
     return '<header class="hdr" id="hdr"><span class="mod"><span class="mi">' + sv(I.rep, 16) + '</span><span class="mt"><b>Reports</b><small>' + esc(sub || 'Start') + '</small></span>' + sv(I.down, 13, 2.8) + '</span><span class="sp"></span>' +
       '<span class="ki">' + sv(I.ki, 14, 0) + 'KI</span><span class="hb w">' + sv(I.grid, 17, 2.4) + '</span><span class="hb">' + sv(I.search, 16, 2.6) + '</span></header>';
   }
-  var back = function (href, label) { return '<a class="bk" href="' + href + '">' + sv(I.back, 13, 3) + esc(label) + '</a>'; };
+  var back = function (href, label) { return '<a class="bkc" href="' + href + '">' + sv(I.back, 13, 3) + esc(label) + '</a>'; };
   var DOCK = '<nav class="dock"><span>' + sv(I.home, 20, 2.2) + 'Home</span><span>' + sv(I.disc, 20, 2.2) + 'Discover</span><span class="uni">' + sv(I.layers, 26, 2.2) + '</span><span>' + sv(I.news, 20, 2.2) + 'News</span><span>' + sv(I.user, 20, 2.2) + 'Ich</span></nav>';
   function paint(cls, head, body, act, keep) {
     var old = $('#view'), top = keep && old ? old.scrollTop : 0;
@@ -125,30 +125,49 @@
     var r = runS(s), a = r.all;
     return '<a class="tile tap rp" href="' + link('r', s) + '">' + stack(a, '', 3) + '<div class="num n">' + a.length + '<small>Aktien</small></div><div class="t">' + esc(s.t) + '</div><div class="c">' + (a.length ? spark(a[0], 140, 40, { fill: .3 }) : '') + '</div></a>';
   }
-  /* Kopf des Starts in drei Entwürfen: A Tageskarte (wie Home), B Zahl und Podium (wie Quant), C Nr. 1 im Report (wie Discover) */
-  var HV = store.get('vu-rs-hero', 'A');
+  /* Kopf des Starts in drei Entwürfen: 1 Live-Satz (rechnet vor den Augen), 2 Heft (der Report als Gegenstand), 3 Plakat */
+  var HV = store.get('vu-rs-hero2', '1'), HT = 0;
+  var SHOW = DAILY.map(function (d) { return d[3]; }).concat([POP[0], POP[1]]);
+  function sentence(s) {
+    var ids = lensIds(s);
+    return 'Zeig mir Aktien aus <u>' + esc(woPhrase(s.wo)) + '</u>' + (ids.length ? ', bei denen ' + ids.map(function (k, n) { return (n ? (n === ids.length - 1 ? ' und ' : ', ') : '') + '<u>' + esc(LENS[k].p) + '</u>'; }).join('') : '') + '.';
+  }
+  function marq(ids, cls) { var x = ids.slice(0, 14).map(function (i) { return logo(i, 's'); }).join(''); return '<div class="marq ' + (cls || '') + '"><div>' + x + x + '</div></div>'; }
+  function countUp(e, to) {
+    if (!e) return; if (window.matchMedia && matchMedia('(prefers-reduced-motion:reduce)').matches) { e.textContent = to; return; }
+    var t0 = performance.now(); (function f(t) { var p = Math.min(1, (t - t0) / 700), q = 1 - Math.pow(1 - p, 3); e.textContent = Math.round(to * q); if (p < 1) requestAnimationFrame(f); })(t0);
+  }
+  function live(k) {
+    var s = SHOW[k], r = runS(s), a = r.all;
+    return '<a class="q" href="' + link('b', s) + '">' + sentence(s) + '</a><div class="res"><div class="num" id="hcnt" data-to="' + a.length + '">' + a.length + '</div><div class="l">Treffer<small>von ' + nf(r.base, 0) + ' · gerade gerechnet</small></div></div>' + marq(a) +
+      '<div class="cta2"><a class="btn tap go" href="' + link('r', s) + '">Report ansehen</a><a class="btn dk tap" href="' + link('b', s) + '">Satz ändern</a></div><div class="dots">' + SHOW.map(function (_, j) { return '<i class="' + (j === k ? 'on' : '') + '"></i>'; }).join('') + '</div>';
+  }
+  function heroRun() {
+    clearInterval(HT); var box = $('#hlive'); if (!box) return;
+    var k = 0; countUp($('#hcnt'), +$('#hcnt').getAttribute('data-to'));
+    if (window.matchMedia && matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+    HT = setInterval(function () {
+      var bx = $('#hlive'); if (!bx) return clearInterval(HT);
+      k = (k + 1) % SHOW.length; bx.classList.add('out');
+      setTimeout(function () { bx.innerHTML = live(k); bx.classList.remove('out'); countUp($('#hcnt'), +$('#hcnt').getAttribute('data-to')); }, 260);
+    }, 4200);
+  }
   function hero(d, r) {
     var a = r.all, s = d[3], rc = recipe(s), sf = rc.s[0], go = link('r', s);
     var btns = '<a class="rnd tap" href="' + link('p', s) + '" aria-label="Als PDF">' + sv(I.pdf, 20) + '</a><button class="rnd tap" id="dice" aria-label="Überrasch mich">' + sv(I.dice, 20) + '</button>';
-    if (HV === 'A') {
-      var circ = [['<button class="so" id="dice2"><i>' + sv(I.dice, 24, 2) + '</i>Würfeln</button>']].concat(POP.slice(0, 5).map(function (x) { var q = runS(x).all; return '<a class="so" href="' + link('r', x) + '"><i>' + (q.length ? logo(q[0]) : '') + '</i>' + esc(x.t.split(':')[0]) + '</a>'; }));
-      return '<section class="hA"><div class="eb">Report des Tages · ' + esc(d[0]) + '</div><div class="q">' + esc(d[2]) + '</div><div class="fl g8" style="flex-wrap:wrap"><span class="pill bk">' + a.length + ' Aktien</span><span class="pill bk">' + esc(d[1]) + '</span>' + stack(a, 'g', 5) + '</div><a class="btn bk tap" href="' + go + '">Report ansehen ' + sv(I.chev, 15, 2.8) + '</a></section><div class="stor">' + circ.join('') + '</div>';
+    if (HV === '1') return '<section class="hero h1v"><div class="eb">Reports · Frag den Markt in einem Satz</div><div id="hlive">' + live(0) + '</div></section>';
+    if (HV === '2') {
+      var top = r.rows.slice(0, 3).map(function (i, n) { return '<span class="hr"><b>' + (n + 1) + '</b>' + logo(i, 's') + '<span>' + esc(C.n[i]) + '</span><em>' + V.fmt(sf, C[sf][i]) + '</em></span>'; }).join('');
+      return '<section class="hero h2v"><div class="eb">Report des Tages · ' + esc(d[0]) + '</div><a class="desk" href="' + go + '"><span class="sh3 s3"></span><span class="sh3 s2"></span><span class="sh3 s1"><span class="k"><i></i>Vision Universe · Report</span><span class="tg">Heute neu</span><span class="tt">' + esc(d[1]) + '</span><span class="nn"><b>' + a.length + '</b>Aktien</span>' + top + '</span></a>' +
+        '<h1>' + esc(d[2]) + '</h1><div class="cta2"><a class="btn tap go" href="' + go + '">Aufschlagen</a>' + btns + '</div></section>';
     }
-    if (HV === 'B') {
-      return '<section class="hB"><div class="eb">Report des Tages · ' + esc(d[0]) + '</div><div class="fl g12" style="align-items:flex-end;margin-top:6px"><div class="num big">' + a.length + '</div><div class="f1"><h2>' + esc(d[1]) + '</h2><p class="sm mut mt4">' + esc(d[2]) + '</p></div></div>' +
-        '<div class="top3">' + r.rows.slice(0, 3).map(function (i, n) { return '<a class="rr" href="' + go + '"><span class="no">' + (n + 1) + '</span>' + logo(i, 's') + '<span class="f1"><span class="nm" style="display:block">' + esc(C.n[i]) + '</span><span class="sub" style="display:block">' + esc(D.sectors[C.sec[i]] || '') + '</span></span><span class="c">' + spark(i, 54, 28, { sw: 1.8, fill: .3 }) + '</span>' + val(sf, C[sf][i]) + '</a>'; }).join('') + '</div>' +
-        '<div class="cta2"><a class="btn tap" href="' + go + '">Alle ' + a.length + ' ansehen</a>' + btns + '</div></section>';
-    }
-    var i0 = r.rows[0];
-    return '<section class="rhero"><div class="tr"><span>Report des Tages · ' + a.length + ' Aktien</span></div><div class="bg">' + (a.length ? spark(i0, 390, 210, { fill: .34, sw: 2.5, pad: 10, dot: 1 }) : '') + '</div><div class="fade"></div><div class="in">' +
-      '<div class="kick2"><span class="pill up">Nr. 1 im Report</span><span>' + esc(d[1]) + '</span></div><div class="fl g12" style="margin:12px 0 12px">' + logo(i0, 'b') + '<div class="f1"><h1 style="margin:0;font-size:34px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">' + esc(C.n[i0]) + '</h1><span class="sm mut">' + esc(C.s[i0]) + ' · ' + esc(D.sectors[C.sec[i0]] || '') + '</span></div></div>' +
-      '<div class="fl g12" style="margin-bottom:14px">' + val(sf, C[sf][i0]).replace('class="pill', 'class="pill xl') + '<span class="f1"><b style="display:block">' + esc(F[sf].l) + '</b><span class="sm mut">' + esc(d[2]) + '</span></span></div>' +
-      '<div class="cta2"><a class="btn tap" href="' + go + '">Alle ' + a.length + ' ansehen</a>' + btns + '</div></div></section>';
+    return '<section class="hero h3v"><div class="eb">Report des Tages · ' + esc(d[0]) + '</div><div class="big">' + a.length + '</div><div class="q">' + esc(d[2]) + '</div>' + marq(a, 'band') +
+      '<div class="cta2"><a class="btn bk tap go" href="' + go + '">Report ansehen ' + sv(I.chev, 15, 2.8) + '</a><a class="rnd on tap" href="' + link('p', s) + '" aria-label="Als PDF">' + sv(I.pdf, 20) + '</a><button class="rnd on tap" id="dice" aria-label="Überrasch mich">' + sv(I.dice, 20) + '</button></div></section>';
   }
   function home(keep) {
     document.body.className = ''; view = 'home';
     var d = daily(), r = runS(d[3]), a = r.all, shelf = store.get('vu-rs-shelf', []);
-    var h = hero(d, r) + '<div class="varsw"><span class="eb">Kopf-Entwurf</span>' + ['A', 'B', 'C'].map(function (k) { return '<button class="' + (k === HV ? 'on' : '') + '" data-var="' + k + '">' + k + '</button>'; }).join('') + '<span class="sm mut">' + { A: 'Tageskarte', B: 'Zahl und Podium', C: 'Nr. 1 im Report' }[HV] + '</span></div>';
+    var h = hero(d, r) + '<div class="varsw"><span class="eb">Kopf-Entwurf</span>' + ['1', '2', '3'].map(function (k) { return '<button class="' + (k === HV ? 'on' : '') + '" data-var="' + k + '">' + k + '</button>'; }).join('') + '<span class="sm mut">' + { 1: 'Live-Satz', 2: 'Das Heft', 3: 'Plakat' }[HV] + '</span></div>';
     h += '<div class="tabs2"><span class="tab on">Start</span><span class="tab">Fertige Reports</span><span class="tab">Themen</span><span class="tab">Quant</span><span class="tab">Meine</span></div>';
     h += '<section class="build"><div class="eb">Dein eigener Report · in einem Satz</div><div class="s">Zeig mir Aktien aus <u>dem S&amp;P 500</u>, bei denen <u>der Umsatz wächst</u> und <u>das KGV gesunken ist</u>.</div><div class="bb"><a class="btn bk tap" href="' + link('b', fresh('all')) + '">Report bauen</a><button class="btn o tap" id="dice2">' + sv(I.dice, 18) + 'Überrasch mich</button></div></section>';
     h += '<div class="sh"><h2>Beliebte Reports</h2><span>Alle ' + (POP.length + QUANT.length + THEMES.length) + ' ›</span></div><div class="rail">' + POP.map(poster).join('') + '</div>';
@@ -158,14 +177,14 @@
     }).join('') + '</div>';
     h += '<div class="sh"><h2>Aus Quant</h2><span>Einzelfaktoren</span></div><div class="qg">' + QUANT.map(function (s, k) {
       var n = count(s), hs = [10, 16, 13, 22, 18, 30].map(function (x, j) { return '<i style="height:' + ((x + k * 7 + j * 3) % 24 + 8) + 'px"></i>'; }).join('');
-      return '<a class="tile tap qt" href="' + link('r', s) + '"><span class="hud">' + sv(I.q, 20, 2.2) + '</span><span class="a">' + sv(I.chev, 14, 2.8) + '</span><div class="num n">' + n + '</div><div class="t">' + esc(s.t) + '</div><div class="xs mut">Aktien heute</div><div class="bars">' + hs + '</div></a>';
+      return '<a class="tile tap qt" href="' + link('r', s) + '"><span class="hud">' + sv(I.q, 20, 2.2) + '</span><div class="num n">' + n + '</div><div class="t">' + esc(s.t) + '</div><div class="xs mut">Aktien heute</div><div class="bars">' + hs + '</div></a>';
     }).join('') + '</div>';
     h += '<div class="sh"><h2>Meine Reports</h2><span>' + shelf.length + ' gemerkt</span></div><div class="px">' + (shelf.length ? shelf.map(function (s, k) {
       var a2 = runS(s).all;
       return '<div class="tile mine"><a class="fl g12 f1" href="' + link('r', s) + '">' + stack(a2, '', 3) + '<span class="f1"><b style="display:block;font-size:15.5px">' + esc(s.t || autoTitle(s)) + '</b><span class="sm mut">' + a2.length + ' Aktien · neu gerechnet</span></span></a><button class="x" data-del="' + k + '" aria-label="Entfernen">' + sv(I.x, 14, 2.8) + '</button></div>';
     }).join('') : '<div class="tile mut" style="font-size:14px">Noch nichts gemerkt. Das Herz an einem Report legt ihn hier ab. Gemerkt wird nur die Einstellung, gerechnet wird jedes Mal neu.</div>') + '</div>';
     h += '<p class="legal">Trefferlisten nach eingestellten Regeln auf dem Datenstand vom ' + V.dateDe(D.asOf) + '. Keine Anlageberatung, keine Empfehlung.' + (LIVE ? '' : ' <a href="profi.html">Profi-Modus</a>') + '</p>';
-    paint(HV === 'C' ? 'bleed' : '', hdr('Start'), h, '', keep === true);
+    paint('', hdr('Start'), h, '', keep === true); heroRun();
     V.pdf(recipe(d[3]));
   }
 
@@ -295,7 +314,7 @@
     if (t.id === 'print') { document.title = recipe(S).t + ' · Vision Universe Report'; if (LIVE) return toast('Sichern geht in der App. Hier: alle Seiten in der Vorschau.'); window.print(); return; }
     if (t.id === 'share') { try { navigator.clipboard.writeText(LIVE ? H : location.href); } catch (x) { } return toast('Link kopiert'); }
     if (t.id === 'keep') { var sh = store.get('vu-rs-shelf', []), en = V.enc(S), at = -1; sh.forEach(function (s, k) { if (V.enc(s) === en) at = k; }); if (at >= 0) { sh.splice(at, 1); toast('Entfernt'); } else { var c = clone(S); c.t = recipe(S).t; sh.unshift(c); toast('Gemerkt unter „Meine Reports“'); buzz(20); } store.set('vu-rs-shelf', sh.slice(0, 24)); t.classList.toggle('on', at < 0); return; }
-    if (d.var) { HV = d.var; store.set('vu-rs-hero', HV); return home(true); }
+    if (d.var) { HV = d.var; store.set('vu-rs-hero2', HV); return home(true); }
     if (d.del != null) { var a = store.get('vu-rs-shelf', []); a.splice(+d.del, 1); store.set('vu-rs-shelf', a); return home(); }
     if (d.sheet === 'wo') return sheetWo(); if (d.sheet === 'add') return sheetAdd(); if (d.sheet === 'lens') return sheetLens(d.id);
     if (d.wo) { var s1 = clone(S); s1.wo = d.wo; s1.t = ''; closeSheet(); return setS(s1); }
