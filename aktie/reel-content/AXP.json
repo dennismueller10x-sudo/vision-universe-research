@@ -1,0 +1,124 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "AXP",
+  "stand": "2026-12-06",
+  "hook": "Diese Karte verdient vor allem am *Händler*, nicht am Zins.",
+  "satz": "Ein Kreditkartenkonzern, der Karten selbst ausgibt, das Zahlungsnetz betreibt und an Händlergebühren, Kartengebühren und Zinsen verdient.",
+  "karte": "Kreditkarten mit eigenem Netz",
+  "bausteine": [
+    {
+      "icon": "card",
+      "name": "Karten"
+    },
+    {
+      "icon": "store",
+      "name": "Händlernetz"
+    },
+    {
+      "icon": "star",
+      "name": "Prämien"
+    }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      {
+        "name": "Händlergebühren",
+        "icon": "store",
+        "anteil": 52,
+        "text": "Bei jeder Zahlung mit der Karte zahlt der Händler einen Anteil an American Express."
+      },
+      {
+        "name": "Zinsüberschuss",
+        "icon": "pct",
+        "anteil": 24,
+        "text": "Zinsen von Kunden, die ihre Kartenrechnung nicht sofort voll bezahlen."
+      },
+      {
+        "name": "Kartengebühren",
+        "icon": "card",
+        "anteil": 14,
+        "text": "Jahresgebühren, etwa für Gold- und Platinum-Karten."
+      },
+      {
+        "name": "Service und Sonstiges",
+        "icon": "dots",
+        "anteil": 10,
+        "text": "Unter anderem Gebühren für Auslandsumsätze, Reisen und Dienste für Partnerbanken."
+      }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent der Erträge zahlen die Händler als Gebühr?",
+    "antwort": 52,
+    "einheit": "%",
+    "text": "37,4 von 72,2 Mrd. $ Erträgen waren 2025 Händlergebühren (Discount Revenue)."
+  },
+  "staerken": [
+    {
+      "icon": "loop",
+      "titel": "Geschlossenes System",
+      "kurz": "Karte und Netz aus einer Hand.",
+      "text": "American Express gibt Karten aus und betreibt das Netz selbst. So verdient der Konzern an beiden Seiten einer Zahlung und kennt die Daten dazu."
+    },
+    {
+      "icon": "gem",
+      "titel": "Zahlungskräftige Kunden",
+      "kurz": "Hohe Umsätze je Karte.",
+      "text": "2025 liefen 1,67 Billionen $ über die Karten. Kunden zahlen dafür Jahresgebühren, die 2025 um 18 % auf rund 10 Mrd. $ stiegen."
+    },
+    {
+      "icon": "card",
+      "titel": "Gebühren statt nur Zinsen",
+      "kurz": "Drei Viertel ohne Zinsgeschäft.",
+      "text": "Rund 76 % der Erträge sind Gebühren und nur 24 % Zinsüberschuss. Das macht das Geschäft weniger abhängig von Kreditzinsen."
+    }
+  ],
+  "risiken": [
+    {
+      "icon": "down",
+      "titel": "Kreditausfälle",
+      "kurz": "Die Bank trägt das Risiko selbst.",
+      "text": "Anders als reine Zahlungsnetze vergibt American Express die Kredite selbst. Zahlen Kunden in einem Abschwung nicht zurück, trifft das den Gewinn direkt."
+    },
+    {
+      "icon": "star",
+      "titel": "Teure Prämien",
+      "kurz": "Punkte und Vorteile kosten Geld.",
+      "text": "Um Kunden zu halten, zahlt der Konzern hohe Summen für Prämien, Lounges und Partnerangebote. Diese Kosten wachsen mit den Umsätzen."
+    },
+    {
+      "icon": "users",
+      "titel": "Starker Wettbewerb",
+      "kurz": "Banken werben um dieselben Kunden.",
+      "text": "Große Banken bieten eigene Premiumkarten mit ähnlichen Vorteilen an. Dazu kommen politische Debatten über die Höhe von Händlergebühren."
+    }
+  ],
+  "quiz": {
+    "frage": "Was ist die größte Ertragsquelle von American Express?",
+    "optionen": [
+      "Zinsen",
+      "Jahresgebühren",
+      "Händlergebühren"
+    ],
+    "richtig": 2,
+    "text": "Händlergebühren brachten 2025 rund 52 % der Erträge, der Zinsüberschuss 24 %."
+  },
+  "belege": [
+    {
+      "titel": "American Express: Ergebnisse Gesamtjahr und viertes Quartal 2025 (Exhibit 99.2, Tabellen)",
+      "url": "https://www.sec.gov/Archives/edgar/data/4962/000000496226000037/q425exhibit992.htm",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "American Express: Ergebnistabellen viertes Quartal 2025",
+      "url": "https://s26.q4cdn.com/747928648/files/doc_earnings/2025/q4/supplemental-info/Q4-2025-Earnings-Tables.pdf",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "American Express: Ergebnisse Gesamtjahr und viertes Quartal 2025 (Pressemitteilung)",
+      "url": "https://ir.americanexpress.com/news/investor-relations-news/investor-relations-news-details/2026/American-Express-Reports-Full-Year-and-Fourth-Quarter-2025-Financial-Results/default.aspx",
+      "abgerufen": "2026-12-06"
+    }
+  ]
+}

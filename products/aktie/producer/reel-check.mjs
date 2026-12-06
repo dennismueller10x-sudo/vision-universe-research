@@ -15,7 +15,11 @@ const UNIT = { "Mrd. $": 1e9, "Mio. $": 1e6 };
 const detail = (t) => { const p = join(STOCKS, t + ".json"); return existsSync(p) ? JSON.parse(readFileSync(p, "utf8")) : null; };
 const facts = (d) => {
   const f = d.fundamentals || {}, a = (f.latest && f.latest.annual) || {}, v = (k) => (a[k] && typeof a[k].v === "number" ? a[k].v : null);
-  return { ticker: d.symbol, name: d.companyName, was: d.was || "", branche: [d.sectorLabel, d.industry].filter(Boolean).join(" · "), geschaeftsjahr: (f.latest && f.latest.fiscalYear) || null,
+  const gj = (f.latest && f.latest.fiscalYear) || null;
+  /* Veraltete Jahreszahlen der Aktiendatei (älter als zwei Jahre) binden die Recherche nicht: dann gilt das jüngste berichtete Jahr. */
+  if (gj && gj < new Date().getFullYear() - 2) return { ticker: d.symbol, name: d.companyName, was: d.was || "", branche: [d.sectorLabel, d.industry].filter(Boolean).join(" · "), geschaeftsjahr: null,
+    hinweis: "Jahreszahlen der Aktiendatei sind veraltet (" + gj + "): jüngstes berichtetes Geschäftsjahr recherchieren" };
+  return { ticker: d.symbol, name: d.companyName, was: d.was || "", branche: [d.sectorLabel, d.industry].filter(Boolean).join(" · "), geschaeftsjahr: gj,
     geschaeftsjahrEnde: a.revenue && a.revenue.end, umsatz: v("revenue"), operativerGewinn: v("operating_income"), gewinn: v("net_income") };
 };
 export function check(t) {
@@ -36,7 +40,7 @@ export function check(t) {
       else if (Math.abs(dev) > 0.06) e.push("Sparten-Umsätze ergeben " + R.usd(sum) + ", Konzernumsatz " + R.usd(k.umsatz) + " (" + (dev * 100).toFixed(1) + " %)");
     }
   }
-  if (c.geldquellen && c.geldquellen.gj !== k.geschaeftsjahr) e.push("geldquellen.gj " + c.geldquellen.gj + " ist nicht das Geschäftsjahr der Aktiendatei (" + k.geschaeftsjahr + ")");
+  if (c.geldquellen && k.geschaeftsjahr && c.geldquellen.gj !== k.geschaeftsjahr) e.push("geldquellen.gj " + c.geldquellen.gj + " ist nicht das Geschäftsjahr der Aktiendatei (" + k.geschaeftsjahr + ")");
   if (!e.length && !R.compose(d, c).deep) e.push("Reel nimmt die Datei nicht an");
   return e;
 }
