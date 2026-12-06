@@ -99,8 +99,28 @@ test('Zustellweg E-Mail aus (ausgeliefert): die Seite zeigt nur Kursschwellen; d
   assert.match(src, /if \(part\) part\.hidden = !mail;/);
   // Dashboard: derselbe Abschnitt (gleiche Kennungen, gleiche Datei), aber ohne jedes E-Mail-Element.
   assert.match(dash, /<script src="\/konto\/alarme\.js"><\/script>/);
-  for (const id of ['alarme', 'alarme-thresholds', 'alarme-threshold-form', 'alarme-threshold-title', 'alarme-threshold-direction', 'alarme-threshold-value', 'alarme-threshold-status', 'alarme-fired'])
+  for (const id of ['alarme', 'alarme-thresholds', 'alarme-threshold-form', 'alarme-threshold-title', 'alarme-threshold-value', 'alarme-threshold-status', 'alarme-fired', 'alarme-threshold-last'])
     assert.ok(dash.includes('id="' + id + '"'), 'Dashboard: ' + id);
   for (const id of ['alarme-email', 'alarme-consent', 'alarme-email-save', 'alarme-email-part']) assert.equal(dash.includes('id="' + id + '"'), false, 'Dashboard ohne ' + id);
   assert.doesNotMatch(dash.slice(dash.indexOf('id="alarme"'), dash.indexOf('id="md-events"')), /E-Mail|Sammelmail|Newsletter/);
+});
+
+test('Dashboard (Owner 06.12.2026): Unternehmen ausgeschrieben statt Kürzel, zwei Schalter über/unter, letzter Schluss als Anhalt', () => {
+  const src = read('konto/alarme.js'), dash = read('mein-dashboard/index.html'), js = read('mein-dashboard/dashboard.js');
+  // Die Bedingung steht getrennt vom Kürzel bereit, damit die Zeile den Namen zeigen kann.
+  const line = A.thresholdLine({ticker: 'AMZN', direction: 'below', threshold: 250, currency: 'USD', active: true});
+  assert.equal(line.condition, 'Kurs unter 250,00 USD'); assert.equal(line.label, 'AMZN · Kurs unter 250,00 USD');
+  assert.equal(A.model({thresholds: [{id: 'a', ticker: 'AMZN', direction: 'above', threshold: 1, currency: 'USD', active: true}]}, {items: []}).thresholds[0].condition, 'Kurs über 1,00 USD');
+  // Das Dashboard steuert Name, letzten Schluss und Logo bei und startet den Abschnitt selbst (kein Start ohne Namen).
+  assert.ok(dash.includes('id="alarme" data-alarme-manual'), 'Dashboard startet selbst');
+  assert.match(src, /if \(!box \|\| !box\.hasAttribute\('data-alarme-manual'\)\) start\(doc\);/);
+  assert.match(js, /root\.VUAlarmeHooks = \{\s*name: function/); assert.match(js, /M\.start\(document\);/);
+  assert.match(src, /var nameOf = function \(ticker\) \{ var n = hooks\.name \? hooks\.name\(ticker\) : null; return n \? String\(n\) : ticker; \};/, 'ohne Namen bleibt das Kürzel');
+  // Richtung: zwei Schalter statt Auswahlfeld; die Einstellungsseite behält ihr Auswahlfeld, beide führen zu above/below.
+  assert.equal((dash.match(/type="radio" name="alarme-threshold-direction"/g) || []).length, 2);
+  assert.ok(dash.includes('value="above" checked') && dash.includes('value="below"'));
+  assert.ok(read('konto/einstellungen/index.html').includes('<select class="ka-input" id="alarme-threshold-direction">'));
+  assert.match(src, /form\.querySelector\('input\[name="alarme-threshold-direction"\]:checked'\)/);
+  // Kein Kürzel als sichtbares Etikett im Formular des Dashboards.
+  assert.doesNotMatch(dash.slice(dash.indexOf('id="alarme"'), dash.indexOf('id="md-events"')), /Titel deiner Watchlist|Kürzel/);
 });

@@ -208,6 +208,20 @@
     return out;
   }
 
+  /* Kursschwellen (konto/alarme.js, Owner 06.12.2026): Das Dashboard steuert bei, was der Abschnitt nicht selbst kennt -
+     den ausgeschriebenen Unternehmensnamen, den letzten veröffentlichten Schluss und das Logo - und startet ihn erst dann. */
+  function startAlarms() {
+    var M = root.VUAlarme;
+    if (!M || !M.start) return;
+    var by = {};
+    views().forEach(function (v) { if (v.ticker) by[v.ticker] = v; });
+    root.VUAlarmeHooks = {
+      name: function (t) { var v = by[t]; return v ? cleanName(v.name) || t : t; },
+      priceText: function (t) { var v = by[t]; return v && v.price ? fmtPrice(v.price) : null; },
+      decorate: function (node, t) { node.appendChild(markup(el('span', {className: 'md-wl-logo'}), U.logo(t))); }
+    };
+    M.start(document);
+  }
   /* Kachel oben (Prototyp: Ring 150 px mit Kennzeile und Wort, Satz, drei Zahlenfelder): wie viele der gezeigten Aktien im Plus
      schlossen (today.js#summary, wie auf /willkommen/), die größte Bewegung, dazu auf der Watchlist, neue Ereignisse, Aktien betroffen. */
   MODULES.push({id: 'today', render: function () {
@@ -507,6 +521,7 @@
         // Offene Pro-Bestellung: dezenter Hinweis, keine Umleitung (die Pro-Bestaetigung hat Vorrang nur direkt nach der Anmeldung).
         if (ctx.me && A.proPending(ctx.me, null)) notice('Deine Pro-Bestellung ist noch offen.', 'info', {label: 'Fortsetzen', run: function () { go(A.PRO_CONFIRM); }});
         render();
+        startAlarms();
       });
     });
   }
