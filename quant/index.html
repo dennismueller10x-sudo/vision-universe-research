@@ -12,6 +12,11 @@
      geladen und nicht erst nach seiner Ausfuehrung; quant/ui/shell.js#loadJSON uebernimmt diesen Abruf (gleiche Anfrage,
      gleiche Wiederholungen bei einem Fehler). -->
 <script>(function(){try{
+ /* Ladezeit 06.12.2026: Alte Links #/aktie/<T>/chartbild und /technik gehen sofort nach /elliott/#/<T> (gleiche Regel wie quant/app/app.js#canonicalElliott, Test quant/tests/early-elliott-redirect.test.mjs).
+    Vorher lud /quant/ erst Stile, Buendel und Daten (~14 Anfragen), bevor das Buendel dieselbe Weiterleitung machte (Produktionscheck 76 Anfragen, Budget 75). */
+ var rm=/^#\/aktie\/([^\/?]+)\/(chartbild|technik)(?:[\/?]|$)/.exec(location.hash);
+ if(rm){var rt;try{rt=decodeURIComponent(rm[1]).toUpperCase()}catch(e){rt=""}
+  if(/^[A-Z0-9.-]{1,12}$/.test(rt)){var qi=location.hash.indexOf("?"),rq=new URLSearchParams(qi>=0?location.hash.slice(qi+1):"");if(rq.get("elliott")==="1")rq.set("ansicht","profi");rq.delete("elliott");var rs=rq.toString();location.replace("/elliott/#/"+encodeURIComponent(rt)+(rs?"?"+rs:""));return}}
  function early(p,priority){var map=window.__vuEarly=window.__vuEarly||{};if(map[p])return;var f=fetch(p,{cache:"no-cache",priority:priority||"low"});f.catch(function(){});map[p]=f;setTimeout(function(){if(map[p]===f)delete map[p]},30000)}
  early("/quant/methodology/product-language-v1.json");
  if((!location.hash||/^#\/?$/.test(location.hash))&&!/[?&]view=/.test(location.search)){early("/quant/data/product/market-regime-v1.json");
