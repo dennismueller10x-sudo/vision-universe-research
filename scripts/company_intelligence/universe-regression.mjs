@@ -71,13 +71,14 @@ export function approvedSuccession(cid,before,after,master,successions=[]){
    UNEXPLAINED_PUBLIC_IDENTITY_REMAPPING (fail closed). */
 const ADMITTED=new Set(['ELIGIBLE','SEPARATE_CLASS']);
 const eligibilityOf=v=>v&&typeof v==='object'?v.productEligibility??v.product_eligibility:v;
-/* Seit der Vergleichsgeneration (05.12.2026, Nacharbeit A): Liegt zwischen der letzten gueltigen Generation (Freeze) und heute ein
-   zweiter Eignungslauf, hat er die Reconciliation neu geschrieben. Darum zaehlen zusaetzlich die Aufnahmelisten jedes Laufs
-   (docs/data/security-master/eligibility-admitted-<Tag>-<Lauf>.json, Erzeuger scripts/market/record-eligibility-admissions.mjs,
-   im Eignungs-Commit), deren generatedAt nicht vor `since` (generatedAt der Vergleichsgeneration) liegt. Ohne `since` nur die
-   heutige Reconciliation (wie bisher, fail closed). */
-const ADMISSION_LISTS=fileURLToPath(new URL('../../docs/data/security-master/',import.meta.url));
-export function loadAdmissions({since=null,listDir=ADMISSION_LISTS,reconciliation=null}={}){
+/* Seit der Vergleichsgeneration (Nacharbeit A, Steuerung 05./06.12.2026): Liegt zwischen der letzten gueltigen Generation (Freeze)
+   und heute ein zweiter Eignungslauf, hat er die Reconciliation neu geschrieben. Darum zaehlen zusaetzlich die Laeufe in
+   quant/data/market/security-master/eligibility-admissions.json (Erzeuger scripts/market/record-eligibility-admissions.mjs,
+   Schnittstelle securityMasterAdmissions), deren generatedAt nicht vor `since` (generatedAt der Vergleichsgeneration) und
+   innerhalb des Fensters der Datei (windowDays) liegt. Zusammengefasste aeltere Laeufe (compacted) zaehlen nie. Ohne `since`
+   nur die heutige Reconciliation (wie bisher, fail closed). */
+const ADMISSIONS_FILE=fileURLToPath(new URL('../../quant/data/market/security-master/eligibility-admissions.json',import.meta.url));
+export function loadAdmissions({since=null,ledger=ADMISSIONS_FILE,reconciliation=null,now=new Date().toISOString()}={}){
  const out=[];
  try{
   const doc=read(reconciliation||fileURLToPath(new URL('../../quant/data/market/security-master/eligibility-reconciliation.json',import.meta.url)));
@@ -86,12 +87,14 @@ export function loadAdmissions({since=null,listDir=ADMISSION_LISTS,reconciliatio
  }catch{}
  const from=Date.parse(since);
  if(!Number.isFinite(from))return out;
- let names=[];try{names=readdirSync(listDir).filter(n=>/^eligibility-admitted-.*\.json$/.test(n)).sort();}catch{return out;}
- for(const n of names){
-  let doc;try{doc=read(join(listDir,n));}catch{continue;}
-  const at=Date.parse(doc&&doc.generatedAt);
-  if(doc?.schema!=='vu-eligibility-admissions-1'||!Number.isFinite(at)||at<from)continue;
-  for(const a of doc.admissions||[])if(a&&typeof a.ticker==='string'&&ADMITTED.has(a.to))out.push({ticker:a.ticker,to:a.to,from:a.from??null,reason:a.reason??null,generatedAt:doc.generatedAt,list:n});
+ let doc;try{doc=read(ledger);}catch{return out;}
+ const days=Number(doc?.windowDays);
+ if(doc?.schema!=='vu-eligibility-admissions-1'||!Number.isFinite(days)||days<=0)return out;
+ const floor=Math.max(from,Date.parse(now)-days*86400000);
+ for(const r of doc.runs||[]){
+  const at=Date.parse(r&&r.generatedAt);
+  if(!Number.isFinite(at)||at<floor)continue;
+  for(const a of r.admissions||[])if(a&&typeof a.ticker==='string'&&ADMITTED.has(a.to))out.push({ticker:a.ticker,to:a.to,from:a.from??null,reason:a.reason??null,generatedAt:r.generatedAt,run:r.sourceRun});
  }
  return out;
 }
