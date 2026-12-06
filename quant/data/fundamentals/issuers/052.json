@@ -705,9 +705,9 @@
       "cik": "0001393052",
       "name": "VEEVA SYSTEMS INC",
       "sic": "7372",
-      "rawFacts": 19418,
-      "mappedFacts": 5829,
-      "unmappedFacts": 13908,
+      "rawFacts": 19064,
+      "mappedFacts": 5723,
+      "unmappedFacts": 13652,
       "calendarYears": 15,
       "industry": null,
       "industryMetrics": {},
@@ -717,9 +717,9 @@
       ],
       "status": "INGESTED",
       "annualPeriods": 16,
-      "quarterlyPeriods": 61,
+      "quarterlyPeriods": 60,
       "firstPeriodEnd": "2011-01-31",
-      "lastPeriodEnd": "2026-10-31",
+      "lastPeriodEnd": "2026-07-31",
       "historyYears": 15.0,
       "metrics": {
         "capital_expenditures": {
@@ -731,7 +731,7 @@
         },
         "eps_diluted": {
           "annualPeriods": 15,
-          "quarterlyPeriods": 57,
+          "quarterlyPeriods": 56,
           "firstAvailablePeriod": "2012-01-31",
           "lastAvailablePeriod": "2026-01-31",
           "historyYears": 14.0
@@ -758,21 +758,21 @@
         },
         "net_income": {
           "annualPeriods": 15,
-          "quarterlyPeriods": 59,
+          "quarterlyPeriods": 58,
           "firstAvailablePeriod": "2012-01-31",
           "lastAvailablePeriod": "2026-01-31",
           "historyYears": 14.0
         },
         "operating_cash_flow": {
           "annualPeriods": 15,
-          "quarterlyPeriods": 57,
+          "quarterlyPeriods": 56,
           "firstAvailablePeriod": "2012-01-31",
           "lastAvailablePeriod": "2026-01-31",
           "historyYears": 14.0
         },
         "revenue": {
           "annualPeriods": 15,
-          "quarterlyPeriods": 59,
+          "quarterlyPeriods": 58,
           "firstAvailablePeriod": "2012-01-31",
           "lastAvailablePeriod": "2026-01-31",
           "historyYears": 14.0
@@ -786,14 +786,14 @@
         },
         "stockholders_equity": {
           "annualPeriods": 16,
-          "quarterlyPeriods": 56,
+          "quarterlyPeriods": 55,
           "firstAvailablePeriod": "2011-01-31",
           "lastAvailablePeriod": "2026-01-31",
           "historyYears": 15.0
         },
         "total_assets": {
           "annualPeriods": 14,
-          "quarterlyPeriods": 54,
+          "quarterlyPeriods": 53,
           "firstAvailablePeriod": "2013-01-31",
           "lastAvailablePeriod": "2026-01-31",
           "historyYears": 13.0
@@ -816,46 +816,45 @@
         }
       },
       "quality": {
-        "HIGH": 472
+        "HIGH": 466
       },
       "pit": {
         "state": "PIT_READY",
-        "datableValues": 472,
-        "resolvedValues": 472
+        "datableValues": 466,
+        "resolvedValues": 466
       },
       "qualitySummary": {
-        "rules_version": "1.1.0",
-        "total": 14034,
+        "rules_version": "1.0.0",
+        "total": 13778,
         "by_severity": {
-          "INFO": 13908,
+          "INFO": 13652,
           "WARNING": 126
         },
         "by_code": {
           "CONCEPT_DISAGREEMENT": 109,
           "NEGATIVE_WHERE_IMPOSSIBLE": 1,
           "RESTATEMENT_CONFLICT": 16,
-          "UNKNOWN_CONCEPT": 13908
+          "UNKNOWN_CONCEPT": 13652
         }
       },
       "latestFiling": {
-        "accession": "0001393052-26-000050",
-        "filing_date": "2026-12-04",
+        "accession": "0001393052-26-000036",
+        "filing_date": "2026-08-27",
         "form": "10-Q",
-        "periodic_filings": 53,
-        "acceptance_datetime": "2026-12-04T21:06:36.000Z"
+        "periodic_filings": 52
       },
       "versions": {
         "normalization_schema": "1.0.0",
-        "normalization_logic": "1.15.0",
-        "formula": "1.3.0",
+        "normalization_logic": "1.9.0",
+        "formula": "1.2.0",
         "provider_adapter": "sec-edgar-1.0.0",
-        "quality_rules": "1.1.0",
+        "quality_rules": "1.0.0",
         "metric_registry": {
           "schema_version": 1,
-          "mapping_version": "1.8.0"
+          "mapping_version": "1.5.0"
         }
       },
-      "sourceDigest": "a39d34874294682d180d1ce03fe48b6a2be68cfb8d6d2605c96daf8fea059a2b",
+      "sourceDigest": "aaeb61d4d1f608a75d830afd38b1edd7b6c7bcb48f151bc735020492dd8e9e41",
       "issuerId": "iss_cik_0001393052"
     },
     {

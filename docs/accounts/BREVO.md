@@ -84,15 +84,10 @@ Lokal: `node scripts/account/dev-server.mjs --newsletter` simuliert Brevo (`POST
 
 ## C Watchlist-Alarme per E-Mail (Sammelmail, ausgeschaltet bis zur Abnahme)
 
-**Stand 06.12.2026 (Owner: keine E-Mail, Kursschwellen im Dashboard):** Die Kursschwellen sind eingeschaltet
-(`VU_WATCHLIST_ALERTS_ENABLED = "true"`, Migration `supabase/migrations/20261206120000_watchlist_alerts.sql`), der Zustellweg E-Mail bleibt **aus** über den eigenen Schalter
-`VU_ALERT_EMAIL_ENABLED = "false"`: keine Sammelmail, kein Abmeldelink, kein Mailwunsch speicherbar, auch mit gesetztem Secret
-(Test ALARME-16). Es wurde keine Alarm-Mail verschickt. Wer die E-Mail später einschaltet, setzt zusätzlich zu den Schritten
-unten `VU_ALERT_EMAIL_ENABLED = "true"` (Schritt 4); Migration und Hauptschalter sind dann schon da.
-
-Stand 29.11.2026 (Owner: „Alarme zustellbar machen“): gebaut, zunächst ganz ausgeschaltet. Fachliche Beschreibung:
+Stand 29.11.2026 (Owner: „Alarme zustellbar machen“). Gebaut, **ausgeschaltet** (`VU_WATCHLIST_ALERTS_ENABLED = "false"` in
+Entwicklung und Produktion); es wurde keine Mail verschickt und keine Migration angewendet. Fachliche Beschreibung:
 [WATCHLIST.md](WATCHLIST.md) §7a. Code: `workers/vu-account/src/alerts.mjs`, Vorlage `src/mail.mjs#alertDigest`,
-Oberfläche `konto/alarme.js`, Migration `supabase/migrations/20261206120000_watchlist_alerts.sql`.
+Oberfläche `konto/alarme.js`, Migration `supabase/prepared/watchlist_alerts.sql`.
 
 **Trennung von A und B.** Die Sammelmail ist eine transaktionale Benachrichtigung auf ausdrücklichen Wunsch des Kontos,
 kein Newsletter und keine Werbung:
@@ -126,7 +121,7 @@ Versandnachweis `public.alert_email_log` (Konto, Tag, Stand; keine Adresse, kein
 | 1 | Absender prüfen: `konto@visionuniverse.de` in Brevo verifiziert, Domain authentifiziert (SPF, DKIM, DMARC); Tageskontingent des Brevo-Tarifs gegen `VU_ALERT_MAIL_DAILY_CAP` halten | Betrieb | keine (lesend) |
 | 2 | Recht: Datenschutzhinweise um die Alarm-Mail ergänzen (Zweck, Rechtsgrundlage, Brevo als Versender, Speicherdauer des Versandnachweises, Abmeldung) und Wortlaut `vu-alarm-mail-v1` sowie die Mailvorlage bestätigen; Frage, ob der Wunsch im Konto ohne zweiten Bestätigungsklick genügt | Owner + Rechtsberatung | **Owner (Rechtstexte)**: neue Fassung in `src/legal/texts.mjs`, `VU_LEGAL_APPROVED` |
 | 3 | Secret `VU_ALERT_LINK_SECRET` (zufällig, mindestens 32 Zeichen) als Worker-Secret setzen; dazu reicht `account.yml` (Teil `ausrollen`) es wie `FCM_SERVICE_ACCOUNT` durch (Zeile im Einschalt-PR ergänzen) | Owner | **Owner (Secrets)**, `account-production` |
-| 4 | Einschalt-PR für die E-Mail: `VU_ALERT_EMAIL_ENABLED = "true"` (Migration `supabase/migrations/20261206120000_watchlist_alerts.sql`, `VU_WATCHLIST_ALERTS_ENABLED = "true"` und `ALARME_KONTO = true` sind seit 06.12.2026 für die Kursschwellen gesetzt); dazu die Sätze „Keine E-Mail“ nachziehen (`konto/push-settings.js` `RULES` mit Test, Kommentar in `src/account.mjs`, Rolle der Datenart `watchlistEvents` in `core/registry/domains.json`). Der Vertragstest ALARME-3 lässt keinen Teil allein umschalten | Claude | grüne CI; der Versand an Nutzer setzt Schritt 2 und 3 voraus |
+| 4 | Einschalt-PR: `supabase/prepared/watchlist_alerts.sql` nach `supabase/migrations/<Zeitstempel>_watchlist_alerts.sql` verschieben (nicht destruktiv, läuft über `migrationen` automatisch), `VU_WATCHLIST_ALERTS_ENABLED = "true"`, `ALARME_KONTO = true` in `konto/alarme.js`; dazu die Sätze „Keine E-Mail“ nachziehen (`konto/push-settings.js` `RULES` mit Test, Kommentar in `src/account.mjs`, Rolle der Datenart `watchlistEvents` in `core/registry/domains.json`). Der Vertragstest ALARME-3 lässt keinen Teil allein umschalten | Claude | grüne CI; der Versand an Nutzer setzt Schritt 2 und 3 voraus |
 | 5 | Testversand: ein internes Konto schaltet eine Art und eine Kursschwelle ein; nächste Sammelmail prüfen (Darstellung in zwei Mailprogrammen, Links zur Aktie, Abmeldelink per Klick und Ein-Klick, kein zweiter Versand am selben Tag, `alert_email_log` = `sent`), danach abmelden und prüfen, dass nichts mehr kommt | Betrieb | keine |
 | 6 | Zurückschalten jederzeit: beide Schalter auf aus (eigener PR, ohne Freigabe); die Tabellen dürfen bleiben | Claude | keine |
 

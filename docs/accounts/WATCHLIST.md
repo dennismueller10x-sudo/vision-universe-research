@@ -338,25 +338,13 @@ oder Pushes versendet, und kein kostenpflichtiger Dienst ist aktiviert. In der O
 Nachtrag Z4 (06.11.2026, Owner-Auftrag Push über #1525): Der Versandweg App-Push ist freigegeben. Die Seiten D08, T02, T04, W04 und V08 stellen die Arten im Konto ein (`konto/push-settings.js`). Ohne FCM-Zugang, App oder Anmeldung sagt jede Seite „Benachrichtigungen kommen über die App“ und warum nichts kommt. Arten ohne Erzeuger (±5 %, Quartalszahlen, 13F, Suchtreffer, Elliott, ETF-Änderungen) bleiben gesperrt mit „noch keine Daten“.
 Aktivierung nur in eigenen PRs mit Owner-Freigabe (FREIGABEN.md): erst Erzeugung im Release-Bau (`ACTIVATING`), getrennt davon jede Zustellung.
 
-## 7a. Alarme: Kursschwellen im Dashboard (ein seit 06.12.2026), E-Mail-Sammelmail (gebaut, ausgeschaltet)
-
-**Stand 06.12.2026 (Owner: keine E-Mail, Auswertung im eigenen Dashboard).** Eingeschaltet sind die **Kursschwellen**
-(„Kurs über X“ / „Kurs unter X“ je Watchlist-Titel): anlegen, ansehen, wieder aktivieren und entfernen unter
-`/mein-dashboard/` (Abschnitt „Kursschwellen“ mit der Zahl der ausgelösten) und unter `/konto/einstellungen/#alarme`,
-beides aus `konto/alarme.js`. Der Konto-Dienst prüft sie gegen den veröffentlichten Tagesschluss und hält fest, wann eine
-ausgelöst hat; zugestellt wird nichts. Der **Zustellweg E-Mail bleibt aus** und hat einen eigenen Schalter
-(`VU_ALERT_EMAIL_ENABLED = "false"`): keine Sammelmail, `PATCH /v1/alerts/email` und `/alarme/abmelden` antworten 404, der
-E-Mail-Teil der Oberfläche bleibt verborgen (Test ALARME-16). Dazu im Dashboard eine **Auswahl der Welten** über „Was sich
-getan hat“ (Schalter je Welt, gemerkt auf dem Gerät unter `vu-dashboard-event-filter-v1`, `mein-dashboard/events.js#compose`
-mit `hidden`); die Zahlen der Kachel oben folgen der Auswahl. Der folgende Text beschreibt den gesamten Bau einschließlich
-des ausgeschalteten E-Mail-Wegs.
-
+## 7a. Alarme zustellbar: E-Mail-Sammelmail und Kursschwellen (gebaut 29.11.2026, ausgeschaltet)
 
 Owner 29.11.2026: Alarme erreichten den Nutzer nicht (nur App-Push, höchstens eine Nachricht am Tag, App nicht
 veröffentlicht, keine frei wählbaren Kursschwellen). Gebaut ist deshalb ein zweiter Zustellweg und eine neue Alarm-Art;
 beides bleibt **aus**, bis die E-Mail-Abnahme vorliegt ([BREVO.md](BREVO.md) Abschnitt C, Schritte und Freigaben dort).
 Schalter: `VU_WATCHLIST_ALERTS_ENABLED` (Worker), `ALARME_KONTO` (`konto/alarme.js`), Migration
-`supabase/migrations/20261206120000_watchlist_alerts.sql` (bis 06.12.2026 `supabase/prepared/watchlist_alerts.sql`); sie schalten nur gemeinsam (`workers/vu-account/tests/alerts.test.mjs`, ALARME-3).
+`supabase/prepared/watchlist_alerts.sql`; sie schalten nur gemeinsam (`workers/vu-account/tests/alerts.test.mjs`, ALARME-3).
 Aus heißt: `/v1/alerts*` und `/alarme/abmelden` antworten 404, der Cron liest und verschickt nichts, der Abschnitt im Konto
 bleibt verborgen, der App-Push (`push_claim_daily`) läuft unverändert.
 

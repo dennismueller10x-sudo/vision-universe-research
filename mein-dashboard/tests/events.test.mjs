@@ -91,22 +91,3 @@ test('Wortwahl: keine Begriffe aus wording.avoid, kein Speichern', () => {
   for (const a of avoid) assert.ok(!new RegExp('(^|[^a-zäöüß])' + a.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '($|[^a-zäöüß])').test(strings), 'vermeiden: ' + a);
   assert.ok(!/localStorage|sessionStorage|A\.post|fetch\(/.test(code.replace(/\/\*[\s\S]*?\*\//g, '')), 'liest nur ueber die uebergebenen Lader');
 });
-
-test('Auswahl der Welten (Owner 06.12.2026): ausgeblendete Welten liefern keine Zeile, Zählung und Karten folgen der Auswahl', () => {
-  const data = {technical: {NVDA: tech([{tf: '1D', type: 'GAP_DOWN', text: 'erkannt am 05.11.2026.'}])}, quant, stSummary, stViews, stNames: names, membership, fundsPeriod: '2026-06-30'};
-  const stocks = [{ticker: 'NVDA', name: 'NVIDIA', funds13f: funds}];
-  const all = E.compose(stocks, data), none = E.compose(stocks, data, {hidden: []});
-  assert.deepEqual(none.cards[0].rows.map(r => r.world), all.cards[0].rows.map(r => r.world), 'ohne Auswahl unverändert');
-  const some = E.compose(stocks, data, {hidden: ['technical', 'hedgefonds']});
-  assert.deepEqual(some.cards[0].rows.map(r => r.world), ['quant', 'supertrader', 'discover']);
-  assert.equal(some.events, 2, 'Technical zählt nicht mehr mit');
-  // Bleibt kein Ereignis von heute, entfällt die Karte – Zustände allein (13F, Reihe) tragen keine.
-  const states = E.compose(stocks, data, {hidden: ['technical', 'quant', 'supertrader']});
-  assert.deepEqual([states.cards.length, states.events, states.stocks], [0, 0, 0]);
-  assert.deepEqual([E.compose(stocks, data, {hidden: E.WORLDS}).cards.length], [0]);
-  // Gemerkt wird nur eine geprüfte Liste bekannter Welten, in fester Reihenfolge und ohne Dubletten.
-  assert.deepEqual(E.hiddenWorlds(['quant', 'unbekannt', 'technical', 'quant', 7, null]), ['technical', 'quant']);
-  for (const bad of [null, undefined, 'quant', {quant: true}, 5]) assert.deepEqual(E.hiddenWorlds(bad), []);
-  assert.deepEqual(E.compose(stocks, data, {hidden: 'technical'}).events, all.events, 'eine kaputte Auswahl blendet nichts aus');
-  assert.deepEqual(Object.keys(E.LABEL).sort(), [...E.WORLDS].sort(), 'jede Welt hat einen Namen für ihren Schalter');
-});

@@ -353,13 +353,6 @@ export async function buildRelease({root,output}){
    }catch(e){console.warn('WATCHLIST_EVENTS_SKIPPED',String(e&&e.message||e).slice(0,200));}
   }
  }catch(e){console.warn('WATCHLIST_SUMMARY_SKIPPED',String(e&&e.message||e).slice(0,200));}
- /* Stufen der Quant-Eigenschaften im Zeitverlauf (Datenart factorMoves, products/aktie/producer/build-factor-moves.mjs): aus den
-    eingefrorenen Tagesstaenden der Faktor-Historie, nur in der Auslieferung, nie committet. Faellt er aus, zeigt /aktie/ den
-    Abschnitt "Stufen im Verlauf" nicht; die Website bleibt ausgeliefert. */
- try{
-  const {write:writeFactorMoves,MOVES_DIR}=await import('../../products/aktie/producer/build-factor-moves.mjs');
-  writeFactorMoves({root,out:resolve(output,MOVES_DIR),log:(x)=>console.log(x)});
- }catch(e){console.warn('FACTOR_MOVES_SKIPPED',String(e&&e.message||e).slice(0,200));}
  /* Welten je Aktie (Datenart worldStatus, scripts/core/build-world-status.mjs): liest nur veroeffentlichte Artefakte dieser
     Auslieferung; ein Fehler haelt die Auslieferung nicht an, die Datei fehlt dann. */
  try{

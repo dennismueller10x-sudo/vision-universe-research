@@ -33,7 +33,6 @@ import * as L from '../../validation/lib.mjs';
 import { datasetFromPit } from '../runner/snapshot-input.mjs';
 import { canonicalJson, sha256 } from '../../snapshot/contract.mjs';
 import { SF6_PAPER_ACTIVATION, FORWARD_DATA_PATHS, activationState, activationSha256, pinCheck } from './activation-2027.mjs';
-import { PAPER_REFERENCES } from './paper-references.mjs';
 import { sessionRecord, nextEntry, verifyChain, verifyAppendOnly, sealedFileName, integrityChecks, datasetSource, datasetSha256, parseJsonl, toJsonlLine, entryHash, NEXT_OPEN_UTC } from './forward-log.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
@@ -118,7 +117,7 @@ export function dryRun(source, sessions, { refs } = {}) {
   // T5 a record claiming an unreconciled ledger: RESEARCH_V1_RECONCILED fails
   { const t = reseal(log, mid, (e) => { e.references[busiest].reconciliation = false; }); const r = integrityChecks(t, source, { from, to, refs, mode: 'SINGLE_RUN_PREFIX' }); scenarios.push({ id: 'T5_UNRECONCILED_RECORD', expect: 'RESEARCH_V1_RECONCILED=false', checks: summary(r), caught: !r.checks.RESEARCH_V1_RECONCILED.pass }); }
   const totals = Object.fromEntries(Object.entries(log.at(-1).references).map(([k, v]) => [k, { openPositions: v.openPositions, closedTrades: v.closedTrades, ledgerRows: v.ledgerRows }]));
-  return { log, sealed, report: { schema: 'sf6-paper-dry-run-1.0.0', dryRun: true, source: source.kind, pitCorporateActions: source.pitCorporateActions, window: { from, to }, sessions: sessions.length, references: refs?.length ?? PAPER_REFERENCES.length, chainHead: log.at(-1).hash, countsAtLastSession: totals, clean: { PIT_PER_SESSION: clean, SINGLE_RUN_PREFIX: fast }, tamper: scenarios, allCleanPass: clean.allPass && fast.allPass, allTamperCaught: scenarios.every((s) => s.caught) } };
+  return { log, sealed, report: { schema: 'sf6-paper-dry-run-1.0.0', dryRun: true, source: source.kind, pitCorporateActions: source.pitCorporateActions, window: { from, to }, sessions: sessions.length, references: refs?.length ?? 11, chainHead: log.at(-1).hash, countsAtLastSession: totals, clean: { PIT_PER_SESSION: clean, SINGLE_RUN_PREFIX: fast }, tamper: scenarios, allCleanPass: clean.allPass && fast.allPass, allTamperCaught: scenarios.every((s) => s.caught) } };
 }
 
 // ------------------------------------------------------------------------------------------------ CLI

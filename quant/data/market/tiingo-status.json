@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-05T09:22:15.646Z",
+  "generatedAt": "2026-12-04T03:56:21.648Z",
   "provider": "tiingo",
   "universeId": "TIINGO_PHASE4A_TESTSET",
   "boundary": "Diese Titel erhalten AUSSCHLIESSLICH echte Kursdaten von Tiingo. Sie bekommen keine Fundamentaldaten und damit keinen vollstaendigen VU Quant Score. Reale Unternehmen mit synthetischen Fundamentalzahlen zu verbinden bleibt ausgeschlossen - das ist seit Phase 1 die Grenze und aendert sich hier nicht.",
@@ -168,29 +168,29 @@
     "message": "Status: available"
   },
   "quota": {
-    "minuteUsed": 87,
+    "minuteUsed": 90,
     "minuteLimit": 100,
-    "hourUsed": 5787,
+    "hourUsed": 5790,
     "hourLimit": 7500,
-    "dayUsed": 5787,
+    "dayUsed": 5790,
     "dayLimit": 50000,
-    "minuteRemaining": 13,
-    "hourRemaining": 1713,
-    "dayRemaining": 44213,
-    "bytesUsed": 1263219,
+    "minuteRemaining": 10,
+    "hourRemaining": 1710,
+    "dayRemaining": 44210,
+    "bytesUsed": 1264990,
     "bytesLimit": null,
     "bytesRemaining": null
   },
   "summary": {
-    "requested": 5791,
-    "ok": 5787,
+    "requested": 5794,
+    "ok": 5790,
     "failed": 0,
     "rejected": 4,
     "skipped": 4,
-    "requests": 5787,
+    "requests": 5790,
     "cacheHits": 0,
     "retries": 0,
-    "bytesReceived": 1263219,
+    "bytesReceived": 1264990,
     "deferredByClass": {
       "TEMPORARY_REJECT": 4
     },
@@ -423,6 +423,12 @@
     },
     "ref_ABTC": {
       "ticker": "ABTC",
+      "ok": true,
+      "added": 0,
+      "reason": "keineNeuenTage"
+    },
+    "ref_ABTS": {
+      "ticker": "ABTS",
       "ok": true,
       "added": 0,
       "reason": "keineNeuenTage"
@@ -2049,6 +2055,12 @@
     },
     "ref_AMN": {
       "ticker": "AMN",
+      "ok": true,
+      "added": 0,
+      "reason": "keineNeuenTage"
+    },
+    "ref_AMOD": {
+      "ticker": "AMOD",
       "ok": true,
       "added": 0,
       "reason": "keineNeuenTage"
@@ -7588,8 +7600,23 @@
     "ref_CNO_P_A": {
       "ticker": "CNO-P-A",
       "ok": true,
-      "added": 0,
-      "reason": "keineNeuenTage"
+      "added": 1,
+      "replaced": 0,
+      "total": 984,
+      "first": "2023-01-03",
+      "last": "2026-12-03",
+      "warnings": 0,
+      "splits": 0,
+      "dividends": 0,
+      "adjustment": {
+        "claimed": "TOTAL_RETURN",
+        "inferred": "UNKNOWN",
+        "declared": "adjusted",
+        "basis": "no_events",
+        "splitEvents": 0,
+        "dividendEvents": 0,
+        "splitAdjustedFallback": null
+      }
     },
     "ref_CNOB": {
       "ticker": "CNOB",
@@ -11464,8 +11491,23 @@
     "ref_F_P_B": {
       "ticker": "F-P-B",
       "ok": true,
-      "added": 0,
-      "reason": "keineNeuenTage"
+      "added": 1,
+      "replaced": 0,
+      "total": 981,
+      "first": "2023-01-03",
+      "last": "2026-12-03",
+      "warnings": 0,
+      "splits": 0,
+      "dividends": 0,
+      "adjustment": {
+        "claimed": "TOTAL_RETURN",
+        "inferred": "UNKNOWN",
+        "declared": "adjusted",
+        "basis": "no_events",
+        "splitEvents": 0,
+        "dividendEvents": 0,
+        "splitAdjustedFallback": null
+      }
     },
     "ref_F_P_C": {
       "ticker": "F-P-C",
@@ -11476,8 +11518,23 @@
     "ref_F_P_D": {
       "ticker": "F-P-D",
       "ok": true,
-      "added": 0,
-      "reason": "keineNeuenTage"
+      "added": 1,
+      "replaced": 0,
+      "total": 984,
+      "first": "2023-01-03",
+      "last": "2026-12-03",
+      "warnings": 0,
+      "splits": 0,
+      "dividends": 0,
+      "adjustment": {
+        "claimed": "TOTAL_RETURN",
+        "inferred": "UNKNOWN",
+        "declared": "adjusted",
+        "basis": "no_events",
+        "splitEvents": 0,
+        "dividendEvents": 0,
+        "splitAdjustedFallback": null
+      }
     },
     "ref_FA": {
       "ticker": "FA",
@@ -11895,7 +11952,7 @@
       "rejectionClass": "TEMPORARY_REJECT",
       "rejectionReason": "Anbieter-, Daten- oder Qualitaetszustand, 1-mal gesehen (Frist 20 h)",
       "message": "unexplained_adjustment_step",
-      "rejectedAt": "2026-12-04T22:50:56.376Z"
+      "rejectedAt": "2026-12-03T22:51:06.229Z"
     },
     "ref_FG": {
       "ticker": "FG",
@@ -13550,8 +13607,23 @@
     "ref_GL_P_D": {
       "ticker": "GL-P-D",
       "ok": true,
-      "added": 0,
-      "reason": "keineNeuenTage"
+      "added": 1,
+      "replaced": 0,
+      "total": 984,
+      "first": "2023-01-03",
+      "last": "2026-12-03",
+      "warnings": 0,
+      "splits": 0,
+      "dividends": 0,
+      "adjustment": {
+        "claimed": "TOTAL_RETURN",
+        "inferred": "UNKNOWN",
+        "declared": "adjusted",
+        "basis": "no_events",
+        "splitEvents": 0,
+        "dividendEvents": 0,
+        "splitAdjustedFallback": null
+      }
     },
     "ref_GLAD": {
       "ticker": "GLAD",
@@ -16478,8 +16550,23 @@
     "ref_IPFX": {
       "ticker": "IPFX",
       "ok": true,
-      "added": 0,
-      "reason": "keineNeuenTage"
+      "added": 1,
+      "replaced": 0,
+      "total": 139,
+      "first": "2026-05-18",
+      "last": "2026-12-03",
+      "warnings": 0,
+      "splits": 0,
+      "dividends": 0,
+      "adjustment": {
+        "claimed": "TOTAL_RETURN",
+        "inferred": "UNKNOWN",
+        "declared": "adjusted",
+        "basis": "no_events",
+        "splitEvents": 0,
+        "dividendEvents": 0,
+        "splitAdjustedFallback": null
+      }
     },
     "ref_IPGP": {
       "ticker": "IPGP",
@@ -21571,7 +21658,7 @@
       "rejectionClass": "TEMPORARY_REJECT",
       "rejectionReason": "Anbieter-, Daten- oder Qualitaetszustand, 1-mal gesehen (Frist 20 h)",
       "message": "adjustment_status_contradicted",
-      "rejectedAt": "2026-12-04T23:06:58.452Z"
+      "rejectedAt": "2026-12-03T23:07:10.329Z"
     },
     "ref_NEWTP": {
       "ticker": "NEWTP",
@@ -23387,6 +23474,12 @@
     },
     "ref_OPTH": {
       "ticker": "OPTH",
+      "ok": true,
+      "added": 0,
+      "reason": "keineNeuenTage"
+    },
+    "ref_OPTT": {
+      "ticker": "OPTT",
       "ok": true,
       "added": 0,
       "reason": "keineNeuenTage"
@@ -25355,7 +25448,7 @@
       "rejectionClass": "TEMPORARY_REJECT",
       "rejectionReason": "Anbieter-, Daten- oder Qualitaetszustand, 1-mal gesehen (Frist 20 h)",
       "message": "adjustment_status_contradicted",
-      "rejectedAt": "2026-12-04T23:13:01.989Z"
+      "rejectedAt": "2026-12-03T23:13:17.223Z"
     },
     "ref_PSA": {
       "ticker": "PSA",
@@ -27711,7 +27804,7 @@
       "rejectionClass": "TEMPORARY_REJECT",
       "rejectionReason": "Anbieter-, Daten- oder Qualitaetszustand, 1-mal gesehen (Frist 20 h)",
       "message": "adjustment_status_contradicted",
-      "rejectedAt": "2026-12-04T23:17:01.037Z"
+      "rejectedAt": "2026-12-03T23:17:15.637Z"
     },
     "ref_SCCO": {
       "ticker": "SCCO",
@@ -30005,6 +30098,12 @@
       "added": 0,
       "reason": "keineNeuenTage"
     },
+    "ref_SWKHL": {
+      "ticker": "SWKHL",
+      "ok": true,
+      "added": 0,
+      "reason": "keineNeuenTage"
+    },
     "ref_SWKS": {
       "ticker": "SWKS",
       "ok": true,
@@ -30289,12 +30388,6 @@
     },
     "ref_TC": {
       "ticker": "TC",
-      "ok": true,
-      "added": 0,
-      "reason": "keineNeuenTage"
-    },
-    "ref_TCBIO": {
-      "ticker": "TCBIO",
       "ok": true,
       "added": 0,
       "reason": "keineNeuenTage"
@@ -33866,20 +33959,65 @@
     "ref_WRB_P_F": {
       "ticker": "WRB-P-F",
       "ok": true,
-      "added": 0,
-      "reason": "keineNeuenTage"
+      "added": 1,
+      "replaced": 0,
+      "total": 1748,
+      "first": "2019-12-19",
+      "last": "2026-12-03",
+      "warnings": 0,
+      "splits": 0,
+      "dividends": 0,
+      "adjustment": {
+        "claimed": "TOTAL_RETURN",
+        "inferred": "UNKNOWN",
+        "declared": "adjusted",
+        "basis": "no_events",
+        "splitEvents": 0,
+        "dividendEvents": 0,
+        "splitAdjustedFallback": null
+      }
     },
     "ref_WRB_P_G": {
       "ticker": "WRB-P-G",
       "ok": true,
-      "added": 0,
-      "reason": "keineNeuenTage"
+      "added": 1,
+      "replaced": 0,
+      "total": 1556,
+      "first": "2020-09-24",
+      "last": "2026-12-03",
+      "warnings": 0,
+      "splits": 0,
+      "dividends": 0,
+      "adjustment": {
+        "claimed": "TOTAL_RETURN",
+        "inferred": "UNKNOWN",
+        "declared": "adjusted",
+        "basis": "no_events",
+        "splitEvents": 0,
+        "dividendEvents": 0,
+        "splitAdjustedFallback": null
+      }
     },
     "ref_WRB_P_H": {
       "ticker": "WRB-P-H",
       "ok": true,
-      "added": 0,
-      "reason": "keineNeuenTage"
+      "added": 1,
+      "replaced": 0,
+      "total": 1455,
+      "first": "2021-02-19",
+      "last": "2026-12-03",
+      "warnings": 0,
+      "splits": 0,
+      "dividends": 0,
+      "adjustment": {
+        "claimed": "TOTAL_RETURN",
+        "inferred": "UNKNOWN",
+        "declared": "adjusted",
+        "basis": "no_events",
+        "splitEvents": 0,
+        "dividendEvents": 0,
+        "splitAdjustedFallback": null
+      }
     },
     "ref_WRBY": {
       "ticker": "WRBY",

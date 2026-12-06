@@ -125,10 +125,6 @@
      nicht nach dem Wert selbst (Owner 30.11.2026: Kachel „2 von 6 stark“ gegen „3 Stärken“ auf der Quant-Seite). Die Stufe steht je
      Eigenschaft in der Watchlist-Übersicht (core/watchlist-view.js, band aus FactorEvidence.bandForPosition). */
   var STRONG_BANDS = ["VERY_STRONG", "STRONG"];
-  /* Wörter der Stufen: quant/engines/factor-evidence.js#BANDS (Test hält sie gleich). */
-  var BAND_LABEL = { VERY_STRONG: "Sehr stark", STRONG: "Stark", NEUTRAL: "Durchschnittlich", WEAK: "Schwach", VERY_WEAK: "Sehr schwach" };
-  /* Stufen der Short-Quote: products/aktie/producer/short-data.mjs#LEVELS (Test hält sie gleich). Nur Einordnung der Höhe. */
-  var SHORT_LEVEL = { LOW: "Gering", ELEVATED: "Erhöht", HIGH: "Hoch", VERY_HIGH: "Sehr hoch" };
   var TRACKS = [["revenue", "Umsatz"], ["net_income", "Gewinn"], ["free_cash_flow", "Cashflow"]];
 
   /* ---------------------------------------------- Lesarten der Module (Klickentwurf 17.11.2026)
@@ -243,47 +239,10 @@
   }
 
   /**
-   * Short-Daten einer Aktie (Zeile aus quant/data/market/short/rows/<Schlüssel>.json, products/aktie/producer/short-data.mjs).
-   * Nur, was die Quelle trägt: Quote nur mit geprüfter Aktienbasis, Reg-SHO-Stand nur für Börsen mit gelesener Liste.
-   */
-  function shortOf(row) {
-    if (!row || (!row.si && !row.vol)) return null;
-    var si = row.si || null, vol = row.vol || null;
-    return {
-      pct: si && isNum(si.pct) ? si.pct * 100 : null, level: row.lvl && SHORT_LEVEL[row.lvl] ? { id: row.lvl, word: SHORT_LEVEL[row.lvl] } : null,
-      shares: si && isNum(si.sh) ? si.sh : null, change: si && isNum(si.chg) ? si.chg * 100 : null, daysToCover: si && isNum(si.dtc) ? si.dtc : null,
-      siDate: si ? si.d : null, sharesBase: si && si.base ? si.base : null, quoteReason: si && si.pctReason || null,
-      history: si && Array.isArray(si.hist) ? si.hist.filter(function (p) { return p && isNum(p[1]); }) : [],
-      volume: vol && isNum(vol.r) ? { ratio: vol.r * 100, avg5: isNum(vol.r5) ? vol.r5 * 100 : null, avg20: isNum(vol.r20) ? vol.r20 * 100 : null, days: vol.n || null, date: vol.d } : null,
-      threshold: row.sho ? { on: !!row.sho.on, days: row.sho.days || 0, date: row.sho.d || null } : null
-    };
-  }
-  /**
-   * Stufenverlauf der sechs Eigenschaften (Zeile aus core/data/factor-moves-v1/<Schlüssel>.json). Je Eigenschaft nur, wenn die
-   * Stufe des Verlaufs der Stufe der Übersicht entspricht (sonst zeigt die Seite eine Stufe und der Verlauf eine andere).
-   */
-  function movesOf(src, watch) {
-    var row = src && src.row, q = watch && watch.quant;
-    if (!row || !row.f || !q || q.state !== "AVAILABLE") return null;
-    var live = {};
-    (q.factors || []).forEach(function (f) { if (f && f.state === "AVAILABLE" && f.band) live[f.id] = f.band; });
-    var items = PROFILE_KEYS.filter(function (k) { return row.f[k] && BAND_LABEL[row.f[k].b] && live[k] === row.f[k].b; }).map(function (k) {
-      var x = row.f[k];
-      return { key: k, label: PROFILE_LABEL[k], band: x.b, word: BAND_LABEL[x.b], since: x.s, sinceStart: x.s === src.firstDay, prev: x.p && BAND_LABEL[x.p] ? BAND_LABEL[x.p] : null, strong: STRONG_BANDS.indexOf(x.b) >= 0 };
-    });
-    var events = (row.ev || []).filter(function (e) { return e && PROFILE_LABEL[e[1]] && BAND_LABEL[e[2]] && BAND_LABEL[e[3]]; }).map(function (e) {
-      var up = Object.keys(BAND_LABEL).indexOf(e[3]) < Object.keys(BAND_LABEL).indexOf(e[2]);
-      return { date: e[0], key: e[1], label: PROFILE_LABEL[e[1]], from: BAND_LABEL[e[2]], to: BAND_LABEL[e[3]], up: up };
-    });
-    return items.length ? { items: items, events: events, firstDay: src.firstDay || null, asOf: src.asOf || null } : null;
-  }
-
-  /**
    * Ansicht einer Aktie. src: {ticker, name?, detail (Discover-Aktiendatei), watch (WatchlistView.view),
    * tech (Eintrag aus technical/data/stock/<Schlüssel>.json), sf (supertrader/data/sf-candidates/ticker/<Schlüssel>.json), stNames (STNames),
    * ew (quant/data/technical-intelligence/v3/elliott-home.json), ewModel (VUElliottHome), avail (core/data/stock-availability/<Schlüssel>.json),
-   * hedge (Eintrag aus hedgefonds/data/stocks), articles (insights/artikel.json#artikel),
-   * short (Zeile aus quant/data/market/short/rows/<Schlüssel>.json), moves ({row, firstDay, asOf} aus core/data/factor-moves-v1/<Schlüssel>.json)}.
+   * hedge (Eintrag aus hedgefonds/data/stocks), articles (insights/artikel.json#artikel)}.
    */
   function summarize(src) {
     var s = src || {}, d = s.detail || null, w = s.watch || null, t = String(s.ticker || (d && d.symbol) || "").toUpperCase();
@@ -331,12 +290,9 @@
     var profile = profileOf(w);
     if (profile) {
       var isStrong = strongOf(w), have = PROFILE_KEYS.filter(function (k) { return profile[k] != null; }), strong = have.filter(function (k) { return isStrong[k] === true; }).length;
-      mod.quant = { profile: profile, strongKeys: isStrong, strong: strong, of: have.length, word: strong + " von " + have.length + " stark", href: "/quant/#/aktie/" + enc, moves: movesOf(s.moves, w) };
+      mod.quant = { profile: profile, strongKeys: isStrong, strong: strong, of: have.length, word: strong + " von " + have.length + " stark", href: "/quant/#/aktie/" + enc };
       if (w.quant.asOf) out.asOf.quant = w.quant.asOf;
     }
-    /* Leerverkäufe (Angaben Dritter: FINRA, Börsen) */
-    out.shortData = shortOf(s.short);
-    if (out.shortData) out.asOf.short = out.shortData.siDate || (out.shortData.volume && out.shortData.volume.date) || null;
     if (tv) {
       var sr = ti.supportResistance && ti.supportResistance.status === "available" ? ti.supportResistance : null, zone = function (z, tone) { return z && isNum(z.zoneLow) && isNum(z.zoneHigh) ? { lo: z.zoneLow, hi: z.zoneHigh, tone: tone } : null; };
       mod.technical = { word: tv[0], tone: tv[1], support: zone(sr && sr.nearestSupport, "up"), resistance: zone(sr && sr.nearestResistance, "down"),
@@ -428,7 +384,6 @@
     if (v.business) cards.push(["Geschäft", v.business]);
     if (v.chart) cards.push(["Chart", v.chart]);
     if (v.valuation) cards.push(["Bewertung", v.valuation]);
-    if (v.shortData && isNum(v.shortData.pct)) cards.push(["Short-Quote", { word: num(v.shortData.pct, 1) + " %", tone: "mid" }]);
     return '<div class="k-fl k-g12">' + logo(v.ticker, "b") + '<div class="k-f1"><h2 class="k-h2" style="font-size:24px">' + esc(v.name) + '</h2><div class="k-sm k-mut">' + esc(v.ticker) + "</div></div>" +
       '<button type="button" class="k-rnd k-tap k-heart" data-vsk-heart="' + esc(v.ticker) + '" aria-pressed="' + (opt.saved ? "true" : "false") + '" aria-label="' + esc(v.ticker) + ' merken" style="width:44px;height:44px">' + HEART + "</button></div>" +
       /* Owner 18.11.2026: Kurs mit Pille über dem Chart; die Pille folgt dem Zeitraum der Leiste darunter. */
@@ -581,16 +536,14 @@
   function loadTech(ticker) { return getJSON("/technical/data/stock/" + shard(ticker) + ".json").then(function (j) { var x = j && j.stocks && j.stocks[ticker]; return x || null; }); }
   function loadSf(ticker) { return Promise.all([getJSON("/supertrader/data/sf-candidates/ticker/" + shard(ticker) + ".json"), root.STNames ? null : script("/supertrader/assets/st-names.js")]).then(function (r) { return r[0] ? { views: (r[0].views || []).filter(function (v) { return v && v.ticker === ticker; }), asOf: r[0].asOf || null } : null; }); }
   function loadEw() { return Promise.all([getJSON(EW_INDEX), root.VUElliottHome ? null : script("/elliott/engine/home-model.js")]).then(function (r) { return r[0]; }); }
-  function loadShort(ticker) { return getJSON("/quant/data/market/short/rows/" + shard(ticker) + ".json").then(function (j) { return (j && j.rows && j.rows[ticker]) || null; }); }
-  function loadMoves(ticker) { return getJSON("/core/data/factor-moves-v1/" + shard(ticker) + ".json").then(function (j) { var r = j && j.rows && j.rows[ticker]; return r ? { row: r, firstDay: j.firstDay || null, asOf: j.asOf || null } : null; }); }
   function loadAvail(ticker) { var SC = root.VUCore && root.VUCore.StockContext; try { return SC ? getJSON(SC.availabilityUrl(SC.fromUs(ticker))) : Promise.resolve(null); } catch (e) { return Promise.resolve(null); } }
   /** Alles für die Vorschau und die Aktienseite. */
   function load(ticker, o) {
     return ready().then(function () {
-      return Promise.all([loadDetail(ticker), loadWatch(ticker), loadTech(ticker), loadSf(ticker), loadEw(), loadAvail(ticker), loadShort(ticker), loadMoves(ticker)]);
+      return Promise.all([loadDetail(ticker), loadWatch(ticker), loadTech(ticker), loadSf(ticker), loadEw(), loadAvail(ticker)]);
     }).then(function (r) {
       return { ticker: ticker, name: o && o.name, detail: r[0], watch: r[1] && r[1].view, strategies: r[1] && r[1].strategies, meta: r[1] && r[1].meta,
-        tech: r[2], sf: r[3], stNames: root.STNames || null, ew: r[4], ewModel: root.VUElliottHome || null, avail: r[5], short: r[6], moves: r[7] };
+        tech: r[2], sf: r[3], stNames: root.STNames || null, ew: r[4], ewModel: root.VUElliottHome || null, avail: r[5] };
     });
   }
 
@@ -702,8 +655,8 @@
 
   return Object.freeze({
     VERSION: VERSION, open: open, bind: bind, moduleContext: moduleContext, aktieHref: aktieHref, CONTEXT_MODULES: CONTEXT_MODULES,
-    model: Object.freeze({ summarize: summarize, shortName: shortName, nameRest: nameRest, compare: compare, balance: balance, valuationWord: valuationWord, businessVerdict: businessVerdict, shortOf: shortOf, movesOf: movesOf, chartSummary: chartSummary, techVerdict: techVerdict, supertraderOf: supertraderOf, elliottOf: elliottOf,
-      PROFILE_KEYS: PROFILE_KEYS, PROFILE_LABEL: PROFILE_LABEL, BAND_LABEL: BAND_LABEL, SHORT_LEVEL: SHORT_LEVEL, STRONG: STRONG, STRONG_BANDS: STRONG_BANDS, GRADE: GRADE, TREND: TREND, F_GRADE: F_GRADE, F_GROW: F_GROW, F_PROF: F_PROF, ST_STAGES: ST_STAGES, ST_STAGE_TXT: ST_STAGE_TXT }),
+    model: Object.freeze({ summarize: summarize, shortName: shortName, nameRest: nameRest, compare: compare, balance: balance, valuationWord: valuationWord, businessVerdict: businessVerdict, chartSummary: chartSummary, techVerdict: techVerdict, supertraderOf: supertraderOf, elliottOf: elliottOf,
+      PROFILE_KEYS: PROFILE_KEYS, PROFILE_LABEL: PROFILE_LABEL, STRONG: STRONG, STRONG_BANDS: STRONG_BANDS, GRADE: GRADE, TREND: TREND, F_GRADE: F_GRADE, F_GROW: F_GROW, F_PROF: F_PROF, ST_STAGES: ST_STAGES, ST_STAGE_TXT: ST_STAGE_TXT }),
     draw: Object.freeze({ line: line, bars: bars, radar: radar, ring: ring, move: move, icon: icon, logo: logo, HEART: HEART, CHEV: CHEV }),
     fmt: Object.freeze({ num: num, pct: pct, money: money, compact: compact, dateShort: dateShort, esc: esc }),
     html: Object.freeze({ preview: previewHtml, compare: compareHtml }),

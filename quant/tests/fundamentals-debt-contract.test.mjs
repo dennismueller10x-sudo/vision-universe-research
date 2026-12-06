@@ -17,7 +17,7 @@ const LONG_TERM_ONLY = [
 test("the owner decision is written down machine-readably, not only in prose", () => {
   assert.deepEqual(
     { ...methodology.gateStatus, note: undefined },
-    { TOTAL_DEBT_METHOD: "OPTION_B", ONE_SIDE_AS_ZERO: true, NO_DEBT_CONCEPT_AS_ZERO: false,
+    { TOTAL_DEBT_METHOD: "OPTION_B", LONG_TERM_DEBT_FALLBACK: false,
       FINANCE_LEASE_SILENT_MERGE: false, note: undefined });
   assert.equal(methodology.approval.state, "APPROVED");
   assert.equal(methodology.approval.approvedOption, "OPTION_B");
@@ -88,14 +88,4 @@ test("finance leases stay unmodelled and the open cohort stays non-blocking", ()
     assert.ok(entry.why.length > 30, entry.concept);
     assert.equal(qualified("total_debt").includes(entry.concept), false, entry.concept);
   }
-});
-
-test("one side counts as zero only when the other side has no concept at all (Owner 05.12.2026)", () => {
-  const amendment = methodology.approval.amendments.find((a) => a.decision === "ONE_SIDE_AS_ZERO");
-  assert.ok(amendment && amendment.approvedBy && /^\d{4}-\d{2}-\d{2}$/.test(amendment.approvedAt));
-  assert.equal(methodology.definition.order[2].flag, "ONE_SIDE_REPORTED");
-  /* Aus dem Code, der rechnet: nur MISSING_XBRL_CONCEPT der anderen Seite, nie Einheit/Periode/Branche. */
-  assert.match(derived, /len\(present\) == 1 and sides\[absent\[0\]\]\.reason == MISSING_XBRL_CONCEPT/);
-  assert.match(derived, /ONE_SIDE_REPORTED:\{present\[0\]\}/);
-  assert.ok(methodology.supersededRules.some((r) => r.id === "LONG_TERM_DEBT_FALLBACK"));
 });

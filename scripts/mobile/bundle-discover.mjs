@@ -43,21 +43,17 @@ export async function bundleDiscover({root,output,readSource = p => readFile(res
   }
   await flush();html=html.replace(template[0],template[0].replace(template[2],body));
  }
- // Vorladen der Startbuendel ERST NACH DEM ERSTEN BILD (Ladezeit 06.12.2026). Geschichte: Ein Preload im Kopf (21.11.) startete alle vier Buendel
- // (~300 KB uebertragen) zusammen mit CSS, Schrift und dem parserblockierenden site-navigation.js; die 1,6-Mbit/s-Leitung wird ohne Rangfolge geteilt,
- // der Inhalt stand erst nach ~2,0 s (Live-LCP 3,46 s). fetchpriority="low" half live nicht (der Rand ordnet nicht nach Prioritaet, Messung 06.12.
- // 07:21). Ganz ohne Preload (#2686) sank das LCP auf 1,68 s, aber vu-home-drawn kam 0,2-0,4 s spaeter. Jetzt: ein kleines Kopfskript haengt
- // die Preloads im zweiten Animationsbild ein, also direkt nach dem ersten Bild. CSS, Schrift und Navigation haben die Leitung bis dahin allein;
- // die Buendel starten, bevor das Parse-Ende sie sonst anstoesst. Labor (Live-Dateien, Zugangshuelle, HTTP/2, Moto-G 4x, 5 Laeufe, Median):
- // ohne Preload LCP 1612 ms / drawn 4253 ms, Kopf-Preload 2044 / 3683, nach dem ersten Bild 1608 / 3969.
- const startUrls=chunks.filter(c=>/^discover\/delivery\/dx-start-\d+\.js$/.test(c.path)).map(c=>{
+ // Vorladen der Startbuendel (Ladezeit 21.11.2026): die Skripte des Starts werden erst nach dem Parse-Ende
+ // eingehaengt (dx-start-Weiche in index.html), also nach dem parserblockierenden site-navigation.js. Ein Preload im
+ // Kopf startet ihre Uebertragung zusammen mit dem CSS; Reihenfolge und Ausfuehrung bleiben unveraendert, die
+ // Request-Zahl ebenfalls (der Preload wird vom spaeteren Skript-Tag verbraucht). Nur dx-start, nie die lazy-Gruppen.
+ const startPreload=chunks.filter(c=>/^discover\/delivery\/dx-start-\d+\.js$/.test(c.path)).map(c=>{
   const tag=html.match(new RegExp('<script src="(/'+c.path.replace(/[.]/g,'\\.')+'\\?v=[0-9a-f]+)"></script>'));
-  return tag?tag[1]:null;
- }).filter(Boolean);
- if(startUrls.length&&!/data-dx-preload/.test(html)){
-  const script='<script data-dx-preload>requestAnimationFrame(function(){requestAnimationFrame(function(){'+JSON.stringify(startUrls)+'.forEach(function(h){var l=document.createElement("link");l.rel="preload";l.as="script";l.href=h;document.head.appendChild(l)})})})</script>';
-  const at=html.indexOf('</head>');
-  if(at>=0)html=html.slice(0,at)+script+html.slice(at);
+  return tag?'<link rel="preload" href="'+tag[1]+'" as="script">':'';
+ }).join('');
+ if(startPreload&&!/rel="preload" href="\/discover\/delivery\//.test(html)){
+  const at=html.indexOf('<link rel="stylesheet"');
+  if(at>=0)html=html.slice(0,at)+startPreload+html.slice(at);
  }
  await writeFile(page,html);return chunks;
 }

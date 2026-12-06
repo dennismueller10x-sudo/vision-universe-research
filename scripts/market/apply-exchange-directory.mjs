@@ -43,11 +43,6 @@
    Die Form aus dem Tickerkennzeichen (-P-, W, U, R) steht weiter ueber
    dem Namen (dieselbe Vorrangregel wie build-us-eligibility.mjs).
 
-   FEHLENDE ZEILE (LISTING_ABSENT, 05.12.2026)
-   Ohne heutige Zeile und ohne Registereintrag gilt die im vorigen Lauf
-   belegte Gattung weiter (--previous, Standard: committete eligibility.json),
-   statt dass das Papier als EQUITY_COMMON ins Produkt faellt.
-
    AKTIVITAET
    Eine Entscheidung "UNCONFIRMED:LISTING_INACTIVE", deren Ticker im
    heutigen Verzeichnis als handelbares Papier (kein Testpapier) steht,
@@ -59,7 +54,7 @@
    Regel in eligibility-reconciliation.json.
 
    Ausfuehren:
-     node scripts/market/apply-exchange-directory.mjs [--dir <ordner>] [--previous <eligibility.json>] [--today JJJJ-MM-TT] [--dry-run]
+     node scripts/market/apply-exchange-directory.mjs [--dir <ordner>] [--today JJJJ-MM-TT] [--dry-run]
        --dir: Ordner mit nasdaqlisted.txt und otherlisted.txt; fehlen sie,
               werden sie von nasdaqtrader.com geladen (nicht committet).
    ========================================================================= */
@@ -189,25 +184,6 @@ export function judgeWithRegister(decision, rec) {
     review_flags: (decision.review_flags || []).filter((f) => f !== "NAME_MISSING_ADR_REIT_SPAC_UNVERIFIED").concat(["CONFIRMED_NON_EQUITY_REGISTER:" + decision.instrument_type]) } };
 }
 
-/* Fehlende Verzeichniszeile (LISTING_ABSENT, Steuerung 05.12.2026): Verschwindet die Zeile eines Papiers, dessen Gattung im
-   vorigen Eignungslauf belegt war (Verzeichnis, Register oder schon fortgeschrieben), fuehrt der Stamm es ohne Namen als
-   EQUITY_COMMON (oder TRUST), und es rutschte als Stammaktie ins Produkt (OXLCZ 05.12., MEMY 17.11.). Ohne heutige Zeile
-   und ohne Registereintrag gilt die zuletzt belegte Gattung weiter; die Eignung entscheidet dieselbe Funktion
-   (decideProductEligibility). Eine heutige Zeile entscheidet immer selbst (auch bei Ticker-Wiederverwendung). */
-export const ABSENT_SOURCE = "LISTING_ABSENT";
-const ABSENT_FROM = ["EQUITY_COMMON", "TRUST"];
-const BELEGT = /EXCHANGE_DIRECTORY|CONFIRMED_NON_EQUITY_REGISTER|LISTING_ABSENT/;
-export function judgeListingAbsent(decision, previous) {
-  if (!decision || !previous || previous.ticker !== decision.ticker) return null;
-  if (!ABSENT_FROM.includes(decision.instrument_type) || !KNOWN_CLASSES.includes(previous.instrument_type)) return null;
-  if (previous.instrument_type === decision.instrument_type || !BELEGT.test(String(previous.evidence_source || ""))) return null;
-  const d = Master.decideProductEligibility({ instrumentType: previous.instrument_type, classificationStatus: "CLASSIFIED" });
-  return { rule: "LISTING_ABSENT:" + previous.instrument_type, next: { ...decision, instrument_type: previous.instrument_type, classification_status: "CLASSIFIED",
-    classification_confidence: previous.classification_confidence || "HIGH", product_eligibility: d.status, product_eligibility_reason: d.reason,
-    evidence_source: String(decision.evidence_source || "") + "+" + ABSENT_SOURCE,
-    review_flags: (decision.review_flags || []).filter((f) => f !== "NAME_MISSING_ADR_REIT_SPAC_UNVERIFIED").concat(["LISTING_ABSENT:" + decision.instrument_type]) } };
-}
-
 /** Zaehler aus den Entscheidungen (nicht fortgeschrieben) — wie apply-name-layer-class.mjs. */
 export function countDecisions(decisions) {
   const counts = { universeMembers: decisions.length, ELIGIBLE: 0, SEPARATE_CLASS: 0, EXCLUDED: 0, REVIEW: 0 }, excludedByClass = {}, separateByClass = {};
@@ -264,8 +240,6 @@ async function main() {
   const reuse = loadTickerReuseQuarantine(root);
   const reuseIds = reuse ? reuse.records : new Map();
   const belegt = loadConfirmedNonEquity(root);
-  const PREV = arg("--previous", join(SM, "eligibility.json"));
-  const previous = new Map((existsSync(PREV) ? JSON.parse(readFileSync(PREV, "utf8")).decisions || [] : []).map((d) => [d.securityId, d]));
   let matched = 0, skippedReuse = 0;
   elig.decisions = elig.decisions.map((d) => {
     if (reuseIds.has(d.securityId)) { skippedReuse++; return d; }
@@ -280,15 +254,6 @@ async function main() {
         to: { instrumentType: reg.next.instrument_type, productEligibility: reg.next.product_eligibility, activeStatus: reg.next.active_status },
         source: REGISTER_SOURCE, evidence: belegt.get(d.securityId).evidence, approval: belegt.get(d.securityId).approval, rule: reg.rule, ruleVersion: RULE_VERSION, classifier: Master.VERSION });
       return reg.next;
-    }
-    const absent = !e && !belegt.has(d.securityId) && judgeListingAbsent(d, previous.get(d.securityId));
-    if (absent) {
-      const p = previous.get(d.securityId);
-      changes.push({ securityId: d.securityId, ticker: d.ticker, from: { instrumentType: d.instrument_type, productEligibility: d.product_eligibility, activeStatus: d.active_status },
-        to: { instrumentType: absent.next.instrument_type, productEligibility: absent.next.product_eligibility, activeStatus: absent.next.active_status },
-        source: ABSENT_SOURCE, evidence: { previousInstrumentType: p.instrument_type, previousEvidenceSource: p.evidence_source, previousReason: p.product_eligibility_reason },
-        rule: absent.rule, ruleVersion: RULE_VERSION, classifier: Master.VERSION });
-      return absent.next;
     }
     const j = jRow;
     if (!j) return d;

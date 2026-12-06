@@ -1359,12 +1359,6 @@ function buildRow(universe, config) {
       return !cik || jeCik.get(cik) === s;
     });
   }
-  /* Eine Karte braucht eine Aussage (verify-discover-data.mjs: "traegt eine Karte ohne Aussage"). Junge Titel mit Kurszahl, aber ohne
-     Zwoelfmonatskurs und ohne Abschluesse (HYNE, 252 Tagesschluesse, 04.12.2026) erfuellen keine Geschichte der Klartext-Engine:
-     Eine Karte ohne Klartext-Aussage kommt nicht in eine Reihe. Der Titel zaehlt dann auch nicht zu den Treffern (matched), nicht zu
-     den Mitgliedern und nicht zu den Raengen - Platz = Position (verify-discover-data.mjs, discover/tests/v3.test.mjs). Er kommt
-     zurueck, sobald eine Geschichte passt. Ein erfundener Satz waere schlimmer als gar keiner. */
-  bereinigt = bereinigt.filter((s) => !!Klartext.karte(s, { rowId: config.id }).story);
   const auswahl = bereinigt.slice(0, isNum(config.limit) ? config.limit : bereinigt.length);
   /* Die Uebersetzung kennt die ganze Reihe, nicht nur die einzelne Karte -
      sonst steht derselbe wahre Satz zwoelfmal untereinander. */

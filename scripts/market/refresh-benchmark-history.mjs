@@ -47,8 +47,6 @@ const root = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 const engines = join(root, "quant", "engines");
 const SymbolMapping = require(join(engines, "symbol-mapping.js"));
 const MarketQuality = require(join(engines, "market-quality.js"));
-/* Feiertage der NYSE (quant/config/market-calendar.json): die Staleness-Regel zaehlt Handelstage wie die Lebenszyklus-Pruefung. */
-const XNYS_HOLIDAYS = JSON.parse(readFileSync(join(root, "quant", "config", "market-calendar.json"), "utf8")).exchanges.XNYS.holidays;
 const CanonicalTR = require(join(engines, "canonical-total-return.js"));
 const MarketStore = require(join(engines, "market-store.js"));
 const DisplayPolicy = require(join(engines, "display-policy.js"));
@@ -147,7 +145,7 @@ async function main() {
     provider: Tiingo.PROVIDER_ID, fetchedAt: new Date().toISOString(), role: BENCHMARK_ROLE
   });
   const stored = store.readBars(bm.securityId, "working");
-  const assessment = MarketQuality.assessSeries(stored, { today, holidays: XNYS_HOLIDAYS });
+  const assessment = MarketQuality.assessSeries(stored, { today });
   const actions = (stored.bars || []).reduce((a, b) => {
     if (b.dividend > 0) a.dividends++;
     if (b.splitFactor !== null && b.splitFactor !== undefined && b.splitFactor !== 1) a.splits++;

@@ -372,16 +372,6 @@
    }
   },
   {
-   "id": "pipeline-daily-short",
-   "workflow": "pipeline-daily.yml",
-   "cron": "19 2 * * 2-6",
-   "timer": "waker",
-   "note": "short",
-   "inputs": {
-    "teil": "short"
-   }
-  },
-  {
    "id": "pipeline-daily-ezb",
    "workflow": "pipeline-daily.yml",
    "cron": "47 15 * * 1-5",

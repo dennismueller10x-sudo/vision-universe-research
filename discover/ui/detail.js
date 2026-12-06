@@ -363,7 +363,7 @@ var series = detail.series || {}; if (detail.region === "EUROPE" && series.sourc
      einen Sprung im Layout ergaebe - werden die beiden Zahlen darin
      nachgefuehrt. */
   function heroNachfuehren(detail, state) {
-    var knoten = state && state.heroPreisKnoten; if (state && state.chartKopfLive) state.chartKopfLive();   /* eine Zeile: das Waehrungsregister verweist auf Zeilen ab 836 */
+    var knoten = state && state.heroPreisKnoten;
     if (!knoten) return;
     var k = heroKurs(detail, state);
     if (!k.hat) return;
@@ -1198,7 +1198,6 @@ var series = detail.series || {}; if (detail.region === "EUROPE" && series.sourc
   function zeichneVerbraucher(state, chartBox, paneHost, controls, redraw) {
     var SS = global.VUQuant && global.VUQuant.SeriesSampling, MC = D.MicroChart;
     S.clear(chartBox); S.clear(paneHost); S.clear(controls);
-    state.chartKopfLive = null;
     var z = VERBRAUCHER_ZEITRAEUME.filter(function (x) { return x.id === state.range; })[0] || VERBRAUCHER_ZEITRAEUME.filter(function (x) { return x.id === "1Y"; })[0];
     /* Quelle nach derselben Regel wie Quant und Supertrader (Chartstandard): traegt die
        Tagesreihe den Zeitraum (Golden-Titel: Tageskurse ueber Jahre), bleibt es bei
@@ -1279,23 +1278,6 @@ var series = detail.series || {}; if (detail.region === "EUROPE" && series.sourc
       ].concat(euroDaneben ? [el("span", { class: "dx-chart-hero-eur", text: "≈ " + euroDaneben })] : []))
     ]);
     chartBox.appendChild(kopf);
-    /* Ein Kopfkurs in allen drei Welten (Steuerung 04.12.2026): Bei offener Boerse und frischem Tick steht im Kopf des
-       Zeitraum-Charts der Live-Kurs mit dem Etikett der Quelle, in jedem Zeitraum (nicht nur 1T); sonst der veroeffentlichte Schluss. */
-    var kopfPreis = kopf.querySelector(".dx-chart-hero-preis > b"), kopfMeta = kopf.querySelector(".dx-chart-hero-meta");
-    state.chartKopfLive = kopfPreis ? function () {
-      var k = heroKurs(state.detail, state);
-      if (!k.hat || !isNum(k.preis)) return;
-      kopfPreis.textContent = alsAngezeigt(k.preis, waehrung);
-      var SS = global.VURealtime && global.VURealtime.SourceState, p = state.intraday;
-      if (!kopfMeta || !SS || !p || !p.snapshot) return;
-      var quelle = SS.bestimme({ resolution: D.LiveHub && D.LiveHub.resolution ? D.LiveHub.resolution() : null, snapshot: p.snapshot, live: p.live, now: new Date() });
-      var alt = kopfMeta.querySelector("[data-kopf-live]");
-      var neu = C().liveLabel({ label: quelle.label, tone: quelle.tone, state: quelle.state, timezoneNote: "Uhrzeiten in New Yorker Zeit" }, p.snapshot);
-      if (!neu) return;
-      neu.setAttribute("data-kopf-live", "1");
-      if (alt) kopfMeta.replaceChild(neu, alt); else kopfMeta.insertBefore(neu, kopfMeta.firstChild);
-    } : null;
-    if (state.chartKopfLive) state.chartKopfLive();
     /* V4.1 §5: der Chart ist die Hauptflaeche. Die viewBox ist pixelgenau
        (Breite des Kastens, Hoehe als Anteil des Bildschirms), damit die
        Schrift nicht mitskaliert und die Linie auf dem Telefon so hoch ist
@@ -1421,7 +1403,6 @@ var series = detail.series || {}; if (detail.region === "EUROPE" && series.sourc
   function ueberblickUS(state) { return !!(state && state.detail && state.detail.region !== "EUROPE" && D.Overview && D.Reihen); }
 
   function zeichneIntraday(state, chartBox, paneHost, controls) {
-    state.chartKopfLive = null;   /* der 1T-Kopf fuehrt sich selbst nach */
     var MC = D.MicroChart;
     var p = state.intraday;
     S.clear(chartBox); S.clear(paneHost); S.clear(controls);
@@ -1432,8 +1413,6 @@ var series = detail.series || {}; if (detail.region === "EUROPE" && series.sourc
     }
     var mobil = global.innerWidth < 860;
     var snapNativ = vortagAusReihe(mitLaufendemKurs(p), state.dailyPoints);
-    var eintag = eintagSicht(p, snapNativ);
-    if (eintag && eintag.available) snapNativ = eintag.snap;
     /* EINMAL UMRECHNEN, DANN NUR NOCH DAMIT RECHNEN.
 
        Kopf, Achse und Tooltip muessen dieselbe Waehrung benutzen. Die
@@ -1474,14 +1453,13 @@ var series = detail.series || {}; if (detail.region === "EUROPE" && series.sourc
       : p.label;
     var quellenText = quelle && quelle.sourceText ? quelle.sourceText : "5-Minuten-Kurse";
     if (snap.fromStream) quellenText = "Live-Kurse im Minutentakt (Kursreferenz aus einem Teilmarkt)";
-    var eingefroren = !!(quelle && quelle.isFrozen) || !!(eintag && eintag.mode === "last");
-    var letzteSitzung = eintag && eintag.mode === "last" ? eintag.label : null;
+    var eingefroren = !!(quelle && quelle.isFrozen);
 
     var kopf = dollarKopf ? el("div", { class: "dx-chart-hero dx-chart-hero--c04", "data-range": "1D" }, [
       el("div", { class: "dx-chart-hero-preis" }, [
         el("b", { class: "num", text: isNum(letzterKurs) ? alsAngezeigt(letzterKurs, waehrung) : "" }),
         el("span", { class: "num " + C().toneClass(tagesDelta), title: isNum(snap.previousClose) ? "seit Vortagesschluss" : "seit dem ersten Kurs des Tages", text: isNum(tagesDelta) ? prozentGross(tagesDelta) : "" }),
-        el("span", { class: "dx-chart-hero-wort", text: letzteSitzung || "" })
+        el("span", { class: "dx-chart-hero-wort" })
       ]),
       el("div", { class: "dx-chart-hero-meta" }, [
         C().liveLabel(etikett, snap),
@@ -1492,7 +1470,7 @@ var series = detail.series || {}; if (detail.region === "EUROPE" && series.sourc
       el("div", { class: "dx-chart-hero-preis" }, [
         el("b", { class: "num", text: isNum(letzterKurs) ? alsAngezeigt(letzterKurs, waehrung) : "" }),
         el("span", { class: "num " + C().toneClass(tagesDelta), text: isNum(tagesDelta) ? prozentGross(tagesDelta) : "" }),
-        el("span", { class: "dx-chart-hero-wort", text: letzteSitzung || (eingefroren ? "am " + C().dateShort(snap.sessionDate) : "heute") })
+        el("span", { class: "dx-chart-hero-wort", text: eingefroren ? "am " + C().dateShort(snap.sessionDate) : "heute" })
       ]),
       el("div", { class: "dx-chart-hero-meta" }, [
         el("span", { class: "dx-chart-hero-span", text: (isNum(snap.previousClose) ? "seit Vortagesschluss " + alsAngezeigt(snap.previousClose, waehrung) : "seit dem ersten Kurs des Tages") + " · " + quellenText }),
@@ -1671,18 +1649,9 @@ var series = detail.series || {}; if (detail.region === "EUROPE" && series.sourc
     svgNode.addEventListener("touchend", ende, { passive: true });
   }
 
-  /* Die 1T-Regel steht in core/chart-standard.js#intradayView (eine Funktion fuer Discover, Quant und Technical). */
-  function eintagSicht(p, snap) {
-    var CS = CStd();
-    if (!CS || !CS.intradayView || !snap) return null;
-    var res = (p && p.resolution) || (D.LiveHub && D.LiveHub.resolution ? D.LiveHub.resolution() : null);
-    return CS.intradayView(snap, { today: res && ((res.displaySession && res.displaySession.sessionDate) || res.localDate) || null, prev: p && p.snapshotVorStrom || null });
-  }
-
   function intradayAlsZeilen(p) {
     if (!p || !p.snapshot || !Array.isArray(p.snapshot.points)) return [];
-    var snap = p.snapshot, sicht = eintagSicht(p, snap);
-    if (sicht) { if (sicht.available) snap = sicht.snap; else if (sicht.mode !== "thin") return []; }
+    var snap = p.snapshot;
     return snap.points.map(function (pt) {
       return { date: snap.sessionDate, timestamp: snap.sessionDate + "T" + pt[0], close: pt[1],
                open: pt[1], high: pt[1], low: pt[1], volume: null };

@@ -6,9 +6,9 @@
       "cik": "0000028917",
       "name": "DILLARD'S, INC.",
       "sic": "5311",
-      "rawFacts": 19527,
-      "mappedFacts": 6440,
-      "unmappedFacts": 13351,
+      "rawFacts": 19242,
+      "mappedFacts": 6339,
+      "unmappedFacts": 13175,
       "calendarYears": 18,
       "industry": null,
       "industryMetrics": {},
@@ -19,28 +19,28 @@
       ],
       "status": "INGESTED",
       "annualPeriods": 19,
-      "quarterlyPeriods": 72,
+      "quarterlyPeriods": 71,
       "firstPeriodEnd": "2008-02-02",
-      "lastPeriodEnd": "2026-10-31",
+      "lastPeriodEnd": "2026-08-01",
       "historyYears": 17.92,
       "metrics": {
         "capital_expenditures": {
           "annualPeriods": 18,
-          "quarterlyPeriods": 69,
+          "quarterlyPeriods": 68,
           "firstAvailablePeriod": "2009-01-31",
           "lastAvailablePeriod": "2026-01-31",
           "historyYears": 17.0
         },
         "eps_diluted": {
           "annualPeriods": 18,
-          "quarterlyPeriods": 66,
+          "quarterlyPeriods": 65,
           "firstAvailablePeriod": "2009-01-31",
           "lastAvailablePeriod": "2026-01-31",
           "historyYears": 17.0
         },
         "free_cash_flow": {
           "annualPeriods": 18,
-          "quarterlyPeriods": 69,
+          "quarterlyPeriods": 68,
           "firstAvailablePeriod": "2009-01-31",
           "lastAvailablePeriod": "2026-01-31",
           "historyYears": 17.0,
@@ -60,21 +60,21 @@
         },
         "net_income": {
           "annualPeriods": 18,
-          "quarterlyPeriods": 70,
+          "quarterlyPeriods": 69,
           "firstAvailablePeriod": "2009-01-31",
           "lastAvailablePeriod": "2026-01-31",
           "historyYears": 17.0
         },
         "operating_cash_flow": {
           "annualPeriods": 18,
-          "quarterlyPeriods": 69,
+          "quarterlyPeriods": 68,
           "firstAvailablePeriod": "2009-01-31",
           "lastAvailablePeriod": "2026-01-31",
           "historyYears": 17.0
         },
         "revenue": {
           "annualPeriods": 18,
-          "quarterlyPeriods": 70,
+          "quarterlyPeriods": 69,
           "firstAvailablePeriod": "2009-01-31",
           "lastAvailablePeriod": "2026-01-31",
           "historyYears": 17.0
@@ -88,14 +88,14 @@
         },
         "stockholders_equity": {
           "annualPeriods": 19,
-          "quarterlyPeriods": 72,
+          "quarterlyPeriods": 71,
           "firstAvailablePeriod": "2008-02-02",
           "lastAvailablePeriod": "2026-01-31",
           "historyYears": 17.92
         },
         "total_assets": {
           "annualPeriods": 17,
-          "quarterlyPeriods": 70,
+          "quarterlyPeriods": 69,
           "firstAvailablePeriod": "2010-01-30",
           "lastAvailablePeriod": "2026-01-31",
           "historyYears": 16.0
@@ -118,49 +118,47 @@
         }
       },
       "quality": {
-        "HIGH": 679,
-        "MEDIUM": 48
+        "HIGH": 673,
+        "MEDIUM": 47
       },
       "pit": {
         "state": "PIT_READY",
-        "datableValues": 727,
-        "resolvedValues": 727
+        "datableValues": 720,
+        "resolvedValues": 720
       },
       "qualitySummary": {
-        "rules_version": "1.1.0",
-        "total": 13581,
+        "rules_version": "1.0.0",
+        "total": 13447,
         "by_severity": {
-          "INFO": 13351,
+          "INFO": 13175,
           "ERROR": 1,
-          "WARNING": 229
+          "WARNING": 271
         },
         "by_code": {
-          "CONCEPT_DISAGREEMENT": 218,
+          "CONCEPT_DISAGREEMENT": 261,
           "FUTURE_DATA_LEAK": 1,
           "RESTATEMENT_CONFLICT": 10,
-          "UNEXPECTED_DURATION": 1,
-          "UNKNOWN_CONCEPT": 13351
+          "UNKNOWN_CONCEPT": 13175
         }
       },
       "latestFiling": {
-        "accession": "0000028917-26-000032",
-        "filing_date": "2026-12-04",
+        "accession": "0000028917-26-000027",
+        "filing_date": "2026-09-04",
         "form": "10-Q",
-        "periodic_filings": 132,
-        "acceptance_datetime": "2026-12-04T22:04:54.000Z"
+        "periodic_filings": 131
       },
       "versions": {
         "normalization_schema": "1.0.0",
-        "normalization_logic": "1.15.0",
-        "formula": "1.3.0",
+        "normalization_logic": "1.9.0",
+        "formula": "1.2.0",
         "provider_adapter": "sec-edgar-1.0.0",
-        "quality_rules": "1.1.0",
+        "quality_rules": "1.0.0",
         "metric_registry": {
           "schema_version": 1,
-          "mapping_version": "1.8.0"
+          "mapping_version": "1.5.0"
         }
       },
-      "sourceDigest": "de77670bd7a96ef6716a58f0729cf458eed5fe9c40a2bcbabf1ea0106386c479",
+      "sourceDigest": "7ad154bec2244515828b12305a645c1ac012959363b9bb4965f0aa189839e212",
       "issuerId": "iss_cik_0000028917"
     },
     {

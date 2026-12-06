@@ -167,7 +167,6 @@ on:
       - 'company-intelligence/api/contract.js'
       - 'company-intelligence/ui/stock-section.js'
       - 'core/*'
-      - 'core/registry/data-branch.json'
       - 'core/registry/domains.json'
       - 'core/registry/product-contracts.json'
       - 'core/registry/workflow-bundles.json'
@@ -862,12 +861,6 @@ jobs:
             exit 1
           fi
           echo "Build reproduzierbar (nur meta.json traegt einen Zeitstempel)."
-
-      - name: Grenztitel - Bau und Nachrechnung auf erzwungenen Grenzfaellen
-        # Steuerung 05.12.2026 (ANT #2634, HYNE #2650, Lauf 47486122946 "ohne passende rankingReason"): in einer Schattenkopie
-        # (git worktree, Temp-Verzeichnis) bekommen Titel 1-254 Bars, Penny-Kurse, eingefrorene/veraltete Reihen und Splits; in jeder Reihe
-        # verlieren die Titel auf Platz 1, 2, 4, 8, 30, 31 ihre Klartext-Aussage. Dann Bau und Nachrechnung. Schreibt nicht in den Checkout.
-        run: node scripts/discover/schwellen-harness.mjs --ref HEAD
 
       - name: Discover-Seite bindet die gemeinsame Shell und die Navigation ein
         run: |

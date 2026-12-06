@@ -283,13 +283,6 @@ Fotos im Ratgeber (Owner 24.11.2026, „visuell brutal stark“): `aufmacher` je
 Dateien unter `landing/web/img/ratgeber/` (1600 px, offizielles Pressematerial mit Bildnachweis `quelle`, keine Privatpersonen;
 Test RG-10). Junge Börsengänge zeigt `kursverlauf` aus `daten.json` (`serien`, `--serie SPCX`); weitere Aktien zum selben
 Stichtag mit `--ergaenzen T1,T2`. Alte Report-Adressen mit Suchnachfrage (SpaceX, KI) leiten auf `spacex-aktie` und `ki-aktien` um.
-Themenwelt „Indizes: Was steckt drin?“ (Owner 06.12.2026): zehn Seiten `/ratgeber/<index>-aktien/` (MSCI World, S&P 500,
-Nasdaq 100, MSCI ACWI, MSCI EM, DAX, Euro Stoxx 50, Russell 2000, MSCI India, MSCI China) mit Top 10, Ländern, Branchen,
-Änderungen zum Vorquartal und durchsuchbarer Liste der größten Aktien. Gemessen an je einem US-ETF, der den Index nachbildet
-(SEC Form N-PORT, öffentlicher Teil, aus `vorsorge/data/holdings`); nur Aktien, gleiche Firmen zusammengefasst. Daten neu
-einfrieren mit `node landing/scripts/indizes-daten.mjs` (schreibt `ratgeber-inhalt/indizes.json`), Texte in
-`ratgeber-inhalt/indizes-texte.json`; die Seiten entstehen im Bau (`indexArtikel` in `landing/scripts/ratgeber.mjs`).
-Keine Kurse auf diesen Seiten (Lizenz der Kursdaten für öffentliche Anzeige ungeprüft).
 
 **Alte Shop-Adressen** (24.11.2026): Der frühere Shopify-Shop lief unter derselben Domain. Seine Adressen (`/pages/*`,
 `/products/*`, `/collections/*`, `/blogs/*`, `/cart`, `/account`, `/search`) leitet `_redirects` dauerhaft (301) auf die

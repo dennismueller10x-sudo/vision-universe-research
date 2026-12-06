@@ -67,5 +67,11 @@ export const SF6_PAPER_PROTOCOL_1_2_0 = Object.freeze({
 
 export function sf6PaperProtocol120Sha256() { return crypto.createHash('sha256').update(JSON.stringify(SF6_PAPER_PROTOCOL_1_2_0)).digest('hex'); }
 
-// The version list (SF6_PAPER_PROTOCOL_VERSIONS, currentPaperProtocol, referenceIdentityShown) lives in the newest
-// version file, completion/sf6-paper-protocol-2027-v1_3_0.mjs (1.3.0 since 2026-12-06).
+/** Versions of SF6-PAPER-2027 in order; the last one is the version an activation and the forward log refer to. */
+export const SF6_PAPER_PROTOCOL_VERSIONS = Object.freeze([
+  Object.freeze({ version: V110.version, protocol: V110, sha256: v110Sha256 }),
+  Object.freeze({ version: SF6_PAPER_PROTOCOL_1_2_0.version, protocol: SF6_PAPER_PROTOCOL_1_2_0, sha256: sf6PaperProtocol120Sha256 }),
+]);
+export const currentPaperProtocol = () => SF6_PAPER_PROTOCOL_VERSIONS.at(-1);
+/** referenceIdentity shown (owner runs recorded) and the version fixed: the precondition of an activation. */
+export const referenceIdentityShown = (p) => p.status === 'PREPARED_NOT_ACTIVE' && (!p.references.referenceIdentity.status || p.references.referenceIdentity.status === 'SHOWN');

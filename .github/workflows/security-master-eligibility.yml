@@ -170,8 +170,7 @@ jobs:
           # nicht in der Eignung (Multi-Asset-Segment).
           node scripts/market/apply-exchange-directory.mjs --classes DEBT,ETN,PREFERRED,WARRANT,RIGHT,UNIT,ETF \
             --dir "$E/exchange-directory" --eligibility "$E/out/eligibility.json" \
-            --reconciliation "$E/out/eligibility-reconciliation.json" --product-universe "$E/scale/universe-ELIGIBLE_US_EQUITY.json" \
-            --previous "$N/eligibility.json"
+            --reconciliation "$E/out/eligibility-reconciliation.json" --product-universe "$E/scale/universe-ELIGIBLE_US_EQUITY.json"
           # Beendete Notierungen (scripts/market/apply-ended-listings.mjs, #2054): Stamm INACTIVE und Tagesreihe zu Ende bzw.
           # belegte Uebernahme -> EXCLUDED. Am 17.11.2026 zurueckgestellt (Entscheidung A), seit Teil B3 (21.11.2026) wieder an:
           # die Forschung liest fehlende Reihen aus der privaten Kopie (B2b) bzw. dem Fixture (B2c), und die Umfangsfolge
@@ -222,17 +221,12 @@ jobs:
           path: ${{ runner.temp }}/elig
           retention-days: 30
 
-      - name: Forschungsreihen der Abgaenge einfrieren (Erzeuger) und pruefen (vor dem Commit)
+      - name: Forschungsreihen der Abgaenge eingefroren? (vor dem Commit)
         # Steuerung 22.11.2026: die Umfangsfolge entfernt die Reihen jedes Abgangs. Forschungs-Tests lesen Forschungsreihen
         # dann aus quant/tests/fixtures/research-series/ - fehlt die Kopie, waere main nach dem Lauf rot. Abbruch vor dem Commit.
-        # Steuerung 04.12.2026: der Lauf friert die Kopien selbst ein (freeze-research-leavers.mjs -> freeze-research-series-fixture.mjs,
-        # Einfrierliste als Beleg) statt abzubrechen und auf einen Einfrier-PR zu warten; die Pruefung bleibt das Tor danach.
         if: (github.event_name == 'workflow_run' || inputs.commit == true) && steps.gate.outputs.decision == 'COMMIT'
         run: |
           set -euo pipefail
-          node scripts/market/freeze-research-leavers.mjs --prev-universe quant/data/market/scale/universe-ELIGIBLE_US_EQUITY.json \
-            --next-universe "$RUNNER_TEMP/elig/scale/universe-ELIGIBLE_US_EQUITY.json" \
-            --reconciliation "$RUNNER_TEMP/elig/out/eligibility-reconciliation.json" --run "${GITHUB_RUN_ID}"
           node scripts/market/check-research-frozen.mjs --prev-universe quant/data/market/scale/universe-ELIGIBLE_US_EQUITY.json \
             --next-universe "$RUNNER_TEMP/elig/scale/universe-ELIGIBLE_US_EQUITY.json"
 
@@ -240,15 +234,10 @@ jobs:
         id: commit
         if: (github.event_name == 'workflow_run' || inputs.commit == true) && steps.gate.outputs.decision == 'COMMIT'
         env:
-          PUSH_OWNED_PATHS: quant/data/market/security-master/eligibility.json quant/data/market/security-master/eligibility-reconciliation.json quant/data/market/security-master/eligibility-admissions.json quant/data/market/scale/universe-ELIGIBLE_US_EQUITY.json
+          PUSH_OWNED_PATHS: quant/data/market/security-master/eligibility.json quant/data/market/security-master/eligibility-reconciliation.json quant/data/market/scale/universe-ELIGIBLE_US_EQUITY.json
         run: |
           set -euo pipefail
           cp "$RUNNER_TEMP/elig/out/eligibility.json" "$RUNNER_TEMP/elig/out/eligibility-reconciliation.json" quant/data/market/security-master/
-          # Aufnahmen des Laufs (Nacharbeit A, 05./06.12.2026): die Reconciliation haelt nur das letzte Delta; Company Intelligence
-          # erklaert einen Zuwachs gegen alle Laeufe seit der Vergleichsgeneration. Eine Datei, Laeufe ausserhalb des Fensters
-          # fasst der Erzeuger zusammen (universe-regression.mjs#loadAdmissions, Schnittstelle securityMasterAdmissions).
-          node scripts/market/record-eligibility-admissions.mjs --reconciliation quant/data/market/security-master/eligibility-reconciliation.json \
-            --run "${GITHUB_RUN_ID}"
           cp "$RUNNER_TEMP/elig/scale/universe-ELIGIBLE_US_EQUITY.json" quant/data/market/scale/
           if [ -n "${ELIG_UNIVERSE:-}" ]; then
             # Erweiterung: Mitgliedschaft und Wertpapierstamm desselben Laufs (Stamm-Gate oben bestanden)
@@ -261,9 +250,6 @@ jobs:
           git config user.name "vision-universe-bot"
           git config user.email "actions@users.noreply.github.com"
           git add $PUSH_OWNED_PATHS
-          # eingefrorene Forschungsreihen und ihre Einfrierliste (Schritt davor) im selben Commit wie die Eignung: die Umfangsfolge
-          # loescht die Reihen erst danach. Nur neue Dateien; Kopien und Listen sind unveraenderlich (kein Neubau nach einem Rebase).
-          for kopie in $(git ls-files --others --exclude-standard -- quant/tests/fixtures/research-series 'docs/data/security-master/eligibility-auto-*.json'); do git add -- "$kopie"; done
           if git diff --cached --quiet; then echo "unveraendert"; exit 0; fi
           git commit -q -m "Produktuniversum: Eignung neu aus dem Security Master (Gate COMMIT)"
           scripts/ci/push-with-retry.sh "${GITHUB_REF_NAME}"

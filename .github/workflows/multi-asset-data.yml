@@ -60,15 +60,6 @@ on:
         type: string
         default: ''
 
-  # Folgekette (Steuerung 05.12.2026): der Marktpuls (movers) liest die Tagesreihen des Marktdaten-Refresh. Lief der Refresh
-  # verspaetet oder als Neustart, stand "movers UNAVAILABLE" bis zum naechsten Wecker-Takt oder Handstart (4.12., 5.12.).
-  # Jeder gruene Refresh auf main (Takt, Neustart, Dispatch) stoesst deshalb den Datenlauf an; kein zusaetzlicher Cron.
-  workflow_run:
-    workflows:
-      - "Marktdaten-Refresh (Produktuniversum, Tageskurse + Faktoren + Discover)"
-    types: [completed]
-    branches: [main]
-
   pull_request:
     paths:
       - 'quant/engines/multi-asset/**'
@@ -117,14 +108,11 @@ permissions:
 
 concurrency:
   # PR-Laeufe: eigene Gruppe je PR, ueberholte werden abgebrochen (Runner-Engpass 08.11.2026). Datenlaeufe bleiben seriell.
-  # Ein nicht gruener Refresh bekommt eine eigene Gruppe: er darf keinen wartenden Datenlauf verdraengen.
-  group: ${{ github.event_name == 'pull_request' && format('multi-asset-data-pr-{0}', github.event.pull_request.number) || (github.event_name == 'workflow_run' && github.event.workflow_run.conclusion != 'success') && format('multi-asset-data-ignoriert-{0}', github.run_id) || format('multi-asset-data-{0}', github.ref_name) }}
+  group: ${{ github.event_name == 'pull_request' && format('multi-asset-data-pr-{0}', github.event.pull_request.number) || format('multi-asset-data-{0}', github.ref_name) }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   contract:
-    # Folge auf einen nicht gruenen Refresh: nichts tun (alle Jobs uebersprungen).
-    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -138,8 +126,6 @@ jobs:
         run: node scripts/quality/assert-no-local-fx.mjs
 
   marker:
-    # Folge auf einen nicht gruenen Refresh: nichts tun (alle Jobs uebersprungen).
-    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     outputs:
@@ -159,7 +145,6 @@ jobs:
           IN_INDEX: ${{ inputs.run_index_probe }}
           IN_FREE: ${{ inputs.run_free_probe }}
           IN_TRACKER: ${{ inputs.run_tracker_probe }}
-          WR_CONCLUSION: ${{ github.event.workflow_run.conclusion }}
         run: |
           probe=false; ingest=false; index_probe=false; free_probe=false; tracker_probe=false
           if [ "$EVENT_NAME" = "workflow_dispatch" ]; then
@@ -170,9 +155,6 @@ jobs:
             [ "$IN_TRACKER" = "true" ] && tracker_probe=true
           elif [ "$EVENT_NAME" = "schedule" ]; then
             ingest=true
-          elif [ "$EVENT_NAME" = "workflow_run" ]; then
-            # Folge auf den Marktdaten-Refresh: nur nach gruenem Abschluss Daten holen und den Marktpuls neu bauen
-            [ "$WR_CONCLUSION" = "success" ] && ingest=true
           elif [ "$EVENT_NAME" = "push" ]; then
             subject=$(printf '%s\n' "$COMMIT_MESSAGE" | head -n 1)
             echo "Betreffzeile: $subject"

@@ -64,37 +64,9 @@
 </div></div>
 </section>
 
-<!-- Kursschwellen (Owner 06.12.2026: im Dashboard statt per E-Mail): derselbe Abschnitt wie /konto/einstellungen/#alarme
-     (konto/alarme.js, gleiche Kennungen), hier ohne den Zustellweg E-Mail. Verborgen, bis der Konto-Dienst antwortet. -->
-<section class="md-only-watch ka-st" id="alarme" data-alarme-manual hidden aria-labelledby="alarme-title">
-<div class="md-sh"><h2 id="alarme-title">Kursschwellen</h2><span class="md-sh-n" id="alarme-fired"></span></div>
-<div class="md-px"><div class="md-card md-alarm">
-<ul class="ka-st-list md-alarm-list" id="alarme-thresholds"></ul>
-<form class="md-alarm-form" id="alarme-threshold-form" novalidate hidden>
-<p class="md-eb md-alarm-eb">Neue Schwelle</p>
-<div class="md-alarm-field md-alarm-stock"><label for="alarme-threshold-title">Aktie</label>
-<span class="md-alarm-select"><select id="alarme-threshold-title"></select><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></div>
-<div class="md-alarm-field"><span class="md-alarm-label" id="alarme-dir-label">Melden, wenn der Schlusskurs</span>
-<div class="md-seg" role="radiogroup" aria-labelledby="alarme-dir-label">
-<label><input type="radio" name="alarme-threshold-direction" value="above" checked><span>über</span></label>
-<label><input type="radio" name="alarme-threshold-direction" value="below"><span>unter</span></label>
-</div></div>
-<div class="md-alarm-field"><label for="alarme-threshold-value">diesem Wert liegt</label>
-<input id="alarme-threshold-value" type="text" inputmode="decimal" autocomplete="off" maxlength="14" placeholder="z. B. 250,00">
-<small class="md-alarm-last" id="alarme-threshold-last"></small></div>
-<button class="md-alarm-go" type="submit">Schwelle anlegen</button>
-</form>
-<p class="md-alarm-status" id="alarme-threshold-status" role="status" aria-live="polite"></p>
-</div>
-<p class="md-fine">Verglichen wird der veröffentlichte Tagesschluss in der Währung des Listings. Eine Schwelle löst einmal aus und ruht dann, bis du sie wieder aktivierst. Bei einem Aktiensplit wird sie nicht umgerechnet. Du siehst sie hier; eine Nachricht wird dafür nicht verschickt. Keine Empfehlung.</p>
-</div>
-</section>
-
 <section class="md-only-watch" id="md-events" aria-labelledby="md-events-title">
 <div class="md-sh"><h2 id="md-events-title">Was sich getan hat</h2><span class="md-sh-n" id="md-events-count"></span></div>
 <div class="md-px">
-<!-- Auswahl, welche Welten hier erscheinen (Owner 06.12.2026): Schalter je Welt, gemerkt auf diesem Gerät. -->
-<div class="md-filter" id="md-filter" role="group" aria-label="Welche Ereignisse du sehen willst" hidden></div>
 <ul class="md-card md-feed" id="md-feed"></ul>
 <p class="md-card md-none" id="md-feed-none" hidden></p>
 <p class="md-fine" id="md-feed-help">Ereignisse aus den veröffentlichten Daten der Welten, ohne neue Speicherung. Keine Empfehlung.</p>
@@ -143,6 +115,5 @@
 <script src="/supertrader/assets/st-names.js"></script>
 <script src="/mein-dashboard/events.js"></script>
 <script src="/mein-dashboard/dashboard.js"></script>
-<script src="/konto/alarme.js"></script>
 </body>
 </html>

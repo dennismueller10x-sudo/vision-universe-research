@@ -52,14 +52,14 @@ export function closeOnOrBefore(points, date) { let v = null; for (const [d, c] 
  * Rechnet alle Monate. snaps: [{asOf, rows: {ticker: {factor: wert}}}], priceOf(ticker) -> points|null, spy: points.
  * Ergebnis je Monat: Entscheidungstag, Einstiegstag, Ausstiegstag, Rendite je Variante (nach Kosten), SPY, Titelzahl.
  */
-export function evaluate(snaps, priceOf, spy, { top = TOP, costBps = COST_BPS, variants = VARIANTS } = {}) {
-  const months = [], prev = Object.fromEntries(Object.keys(variants).map((k) => [k, new Set()]));
+export function evaluate(snaps, priceOf, spy, { top = TOP, costBps = COST_BPS } = {}) {
+  const months = [], prev = Object.fromEntries(Object.keys(VARIANTS).map((k) => [k, new Set()]));
   for (let m = 0; m + 1 < snaps.length; m++) {
     const s = snaps[m], next = snaps[m + 1];
     const e0 = closeAfter(spy, s.asOf), e1 = closeAfter(spy, next.asOf);
     if (!e0 || !e1) continue; // Ausstieg noch nicht erreicht
     const row = { decision: s.asOf, entry: e0.date, exit: e1.date, spy: e1.close / e0.close - 1, variants: {} };
-    for (const [name, w] of Object.entries(variants)) {
+    for (const [name, w] of Object.entries(VARIANTS)) {
       const cand = [];
       for (const [t, f] of Object.entries(s.rows)) { const v = score(w, f); if (isNum(v)) cand.push([v, t]); }
       cand.sort((a, b) => b[0] - a[0] || (a[1] < b[1] ? -1 : 1));
@@ -81,10 +81,10 @@ export function evaluate(snaps, priceOf, spy, { top = TOP, costBps = COST_BPS, v
 }
 
 /** Verkettung ab einem Monat (JJJJ-MM): Rendite je Variante und SPY, Monate vor SPY. */
-export function chain(months, fromMonth, variants = VARIANTS) {
+export function chain(months, fromMonth) {
   const sel = months.filter((m) => m.decision.slice(0, 7) >= fromMonth);
   const out = { from: fromMonth, months: sel.length, spy: sel.length ? sel.reduce((a, m) => a * (1 + m.spy), 1) - 1 : null, variants: {} };
-  for (const k of Object.keys(variants)) {
+  for (const k of Object.keys(VARIANTS)) {
     const v = sel.map((m) => m.variants[k].net);
     out.variants[k] = { total: v.length && v.every(isNum) ? v.reduce((a, r) => a * (1 + r), 1) - 1 : null, monthsAheadSpy: sel.filter((m) => m.variants[k].net > m.spy).length };
   }
@@ -104,10 +104,10 @@ export function report(res) {
   return L.join('\n') + '\n';
 }
 
-export function loadSnapshots(ns = 'vu-factor-evidence-2.0.0', from = PRE_FROM) {
+function loadSnapshots(ns = 'vu-factor-evidence-2.0.0') {
   const dir = path.join(ROOT, 'quant/data/product/factor-evidence-history', ns);
   const idx = JSON.parse(fs.readFileSync(path.join(ROOT, 'quant/data/product/factor-evidence-history/index.json'), 'utf8')).series[ns];
-  return monthlyDecisions(idx.filter((d) => d.slice(0, 7) >= from)).map((d) => {
+  return monthlyDecisions(idx.filter((d) => d.slice(0, 7) >= PRE_FROM)).map((d) => {
     const j = JSON.parse(zlib.gunzipSync(fs.readFileSync(path.join(dir, d + '.json.gz'))));
     const keys = j.fields.map((f) => f.split('.').pop());
     if (keys.join() !== FIELDS.join()) throw new Error('SNAPSHOT_FIELDS ' + keys.join());
@@ -116,7 +116,7 @@ export function loadSnapshots(ns = 'vu-factor-evidence-2.0.0', from = PRE_FROM) 
     return { asOf: j.asOf, rows };
   });
 }
-export function series(ticker) {
+function series(ticker) {
   let id; try { id = Identity.securityIdForTicker(ticker); } catch { return null; }
   const f = path.join(ROOT, 'quant/data/market/discover-series', id + '.json');
   if (!fs.existsSync(f)) return null;

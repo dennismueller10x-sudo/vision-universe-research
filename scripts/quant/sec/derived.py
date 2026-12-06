@@ -19,7 +19,6 @@ from .model import (
     NormalizedFact, Provenance, SOURCE_DERIVED, TRANSFORM_FORMULA,
     QUALITY_HIGH, QUALITY_MEDIUM, QUALITY_LOW,
     MISSING_INPUT, DIVISION_BY_ZERO, MIXED_CURRENCY, NOT_APPLICABLE_FOR_SECTOR,
-    MISSING_XBRL_CONCEPT,
 )
 from .restatements import POLICY_AS_OF_LATEST, to_instant
 from .version import FORMULA_VERSION
@@ -38,7 +37,7 @@ FORMULAS = {
     # ohne sie ist EBITDA nicht ableitbar. Mit der Registry-Version 1.1.0
     # ist depreciation_and_amortization gemappt - erst deshalb steht die
     # Formel hier und nicht als Annahme.
-    "ebitda": "operating_income + depreciation_and_amortization (ohne operatives Ergebnis: pretax_income + interest_expense + depreciation_and_amortization)",
+    "ebitda": "operating_income + depreciation_and_amortization",
     "free_cash_flow": "operating_cash_flow - capital_expenditures",
     "total_debt": "long_term_debt + short_term_debt",
     # Befund c (16.11.2026): kurzfristige Wertpapiere zaehlen wie Bargeld, wenn der Emittent sie fuer DENSELBEN Stichtag
@@ -55,24 +54,6 @@ FORMULAS = {
 # exists only as a computation, and an SEC label on one would be a false claim
 # about where the number came from -- which is what DERIVED_SEPARATION checks.
 PASS_THROUGH_METRICS = ("gross_profit", "total_debt")
-
-
-# Registry-Branchen, deren Zinsaufwand operativ ist (kein EBIT aus dem Vorsteuerergebnis).
-FINANCIAL_INDUSTRIES = ("BANK", "INSURER")
-# Formel 1.5.2: Kreditgeber (SIC 6199), Broker-Haendler (6211) und Investmentgesellschaften/BDCs (6726)
-# haben Zinsaufwand im operativen Geschaeft wie Banken; kein EBITDA aus "Vorsteuerergebnis + Zinsen".
-INTEREST_OPERATING_SIC = ((6199, 6199), (6211, 6211), (6726, 6726))
-
-
-def interest_is_operating(factbook):
-    """Bank, Versicherer oder SIC mit operativem Zinsaufwand (INTEREST_OPERATING_SIC)."""
-    if getattr(factbook, "industry", None) in FINANCIAL_INDUSTRIES:
-        return True
-    try:
-        code = int(str(getattr(factbook, "sic", None) or "").strip())
-    except ValueError:
-        return False
-    return any(low <= code <= high for low, high in INTEREST_OPERATING_SIC)
 
 
 def _quality(inputs):
@@ -256,31 +237,8 @@ def reconstruct(resolver, fiscal_year, fiscal_period, as_of,
     # nicht ableitbar. Wo ein Emittent sie nicht meldet, bleibt EBITDA
     # unavailable mit Grund; das operative Ergebnis als EBITDA auszugeben waere
     # eine Behauptung ueber eine Groesse, die nie gemessen wurde.
-    # EBIT aus dem Ergebnis vor Steuern (05.12.2026, Formel 1.5.0): Viele grosse Emittenten weisen keine Zeile
-    # "operatives Ergebnis" aus (Eli Lilly, J&J, Merck, IBM, Chevron, Deere, Schlumberger ...), nur das Ergebnis vor
-    # Steuern. Dann ist EBIT = Ergebnis vor Steuern + Zinsaufwand (hat der Emittent kein Zinsaufwand-Konzept, ist
-    # er 0 - wie bei den Schulden, Owner 05.12.2026) und EBITDA = EBIT + Abschreibungen, markiert EBIT_FROM_PRETAX.
-    # Das operative Ergebnis selbst wird NICHT ersetzt (keine operative Marge aus dem Vorsteuerergebnis).
-    # Nicht fuer Banken und Versicherer (Formel 1.5.1): Dort ist der Zinsaufwand Kosten des Kerngeschaefts
-    # (Einlagen, Policen), ein EBIT "vor Zinsen" waere kein operatives Ergebnis, und EV/EBITDA ist fuer sie
-    # nicht definiert. Ihr EBITDA bleibt ohne gemeldetes operatives Ergebnis unavailable.
-    financial = interest_is_operating(resolver.factbook)
-    if read("operating_income").available or financial:
-        emit("ebitda", ("operating_income", "depreciation_and_amortization"),
-             lambda op, da: op + da)
-    else:
-        interest = read("interest_expense")
-        if interest.available:
-            fact = emit("ebitda", ("pretax_income", "interest_expense", "depreciation_and_amortization"),
-                        lambda pt, ie, da: pt + abs(ie) + da)
-        elif interest.reason == MISSING_XBRL_CONCEPT:
-            fact = emit("ebitda", ("pretax_income", "depreciation_and_amortization"),
-                        lambda pt, da: pt + da)
-        else:  # Zinsaufwand gemeldet, aber nicht verwendbar (Einheit, Periode): Luecke mit Grund
-            fact = emit("ebitda", ("operating_income", "depreciation_and_amortization"),
-                        lambda op, da: op + da)
-        if fact is not None:
-            fact.flags.append("EBIT_FROM_PRETAX")
+    emit("ebitda", ("operating_income", "depreciation_and_amortization"),
+         lambda op, da: op + da)
 
     emit("free_cash_flow", ("operating_cash_flow", "capital_expenditures"),
          lambda ocf, capex: ocf - capex)
@@ -289,21 +247,8 @@ def reconstruct(resolver, fiscal_year, fiscal_period, as_of,
     if reported_debt.available:
         out["total_debt"] = reported_debt
     else:
-        # Eine Seite als 0 (Owner 05.12.2026, Methodik fundamentals-debt-v1.1.0): Meldet der Emittent fuer diesen
-        # Stichtag nur die lang- ODER nur die kurzfristige Schuld und kennt die andere Seite ueberhaupt kein Konzept
-        # (MISSING_XBRL_CONCEPT), ist sie leer und zaehlt als 0 - Firmen lassen einen leeren Posten weg (Snowflake,
-        # CrowdStrike). Jeder andere Grund (Einheit, Periode, Branche) bleibt eine Luecke. Der Wert traegt die Marke
-        # ONE_SIDE_REPORTED:<seite>, damit er von einer vollstaendigen Summe unterscheidbar bleibt.
-        sides = {name: read(name) for name in ("long_term_debt", "short_term_debt")}
-        present = [name for name, fact in sides.items() if fact.available]
-        absent = [name for name, fact in sides.items() if not fact.available]
-        if len(present) == 1 and sides[absent[0]].reason == MISSING_XBRL_CONCEPT:
-            fact = emit("total_debt", (present[0],), lambda debt: debt)
-            if fact is not None:
-                fact.flags.append(f"ONE_SIDE_REPORTED:{present[0]}")
-        else:
-            emit("total_debt", ("long_term_debt", "short_term_debt"),
-                 lambda lt, st: lt + st)
+        emit("total_debt", ("long_term_debt", "short_term_debt"),
+             lambda lt, st: lt + st)
 
     if read("short_term_investments").available:
         emit("net_debt", ("total_debt", "cash_and_equivalents", "short_term_investments"),
