@@ -74,6 +74,13 @@
    "instrumentType": "DEBT",
    "evidence": "SEC N-23C-2 0001213900-26-115925 vom 04.11.2026 (Oxford Lane Capital Corp., CIK 0001495222): \"5.00% Notes due 2027 (CUSIP: 691543 888; NasdaqGS: OXLCZ)\" werden am 04.12.2026 getilgt; SEC Form 25-NSE 0001354457-26-001136 vom 03.12.2026: Streichung der \"5.00% Notes due 2027\" von der Notierung. Boersenverzeichnis bis 04.12.2026 (Eignungslaeufe 47049247871, 47280515308, 47289435382): \"OXLCZ|Oxford Lane Capital Corp. - 5.00% Notes due 2027\", im Stamm DEBT (CONFIRMED_NON_EQUITY:DEBT). Am 05.12. fuehrte das Verzeichnis die Zeile nicht mehr, der Titel rutschte als EQUITY_COMMON ins Produkt; das Gate sperrte (Lauf 47488386014).",
    "approval": "Steuerung 19.11.2026 (Register-Regel: belegtes Nicht-Aktien-Papier bleibt EXCLUDED, wenn das Verzeichnis die Zeile nicht mehr fuehrt); Steuerung 05.12.2026"
+  },
+  {
+   "securityId": "ref_WTIB",
+   "ticker": "WTIB",
+   "instrumentType": "ETF",
+   "evidence": "Boersenverzeichnis (NASDAQ_TRADER_SYMBOL_DIRECTORY, Stand 05.11.2026): \"WTIB|USCF Oil Plus Bitcoin Strategy Fund\", NYSE ARCA, ETF = Y; angewendet im Eignungslauf vom 06.11.2026 (Commit 1af989e, DIRECTORY_NAME:ETF, ETF/EXCLUDED). Ab dem Lauf vom 11.11.2026 (Commit d8b890f) fehlte die Verzeichniszeile, und der Stamm fuehrte WTIB ohne Namen als EQUITY_COMMON/ELIGIBLE.",
+   "approval": "Register-Regel vom 19.11.2026: belegtes Nicht-Aktien-Papier bleibt EXCLUDED, wenn das Verzeichnis die Zeile nicht mehr fuehrt (Beleg genuegt, s. evidence)"
   }
  ]
 }
