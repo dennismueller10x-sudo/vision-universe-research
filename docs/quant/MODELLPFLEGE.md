@@ -72,9 +72,17 @@ Geprüft wird, ob ein Score, der im Abschwung (SPY unter seiner 40-Wochen-Linie 
 künftigen Gewinner besser ordnet. Regel wie bei quant-v2.5.0: Übernahme nur, wenn der IC bei 3 und 12 Monaten nicht kleiner
 ist und das obere Fünftel über 12 Monate weiter vor SPY liegt; dazu müssen mindestens 15 % der Stichtage im Abschwung liegen.
 
+## 5a. Was der erste Lauf über die Regel selbst zeigt
+
+Im Rückblick (Prüfungen 2016–2026) hätte die Regel häufig ausgelöst und dieselben Faktoren in beide Richtungen bewegt: Bewertung
+AB 2018–2022, dann AUF Ende 2023; Risiko AUF 2016–2018, dann AB 2022–2023; Wachstum AUF 2019–2022, dann AB 2024–2025. Das ist
+genau das Hinterherlaufen, vor dem Abschnitt 2 warnt. Ob die Regel einem festen Gewicht trotzdem überlegen gewesen wäre, prüft ein
+eigener Rückblick-Test (die Regel angewendet ab 2016 gegen feste Gewichte, gleiche Daten). Bis zu dessen Ergebnis gilt: Signale
+werden eingetragen, eine Gewichtsänderung braucht zusätzlich, dass der Rückblick-Test die Regel stützt.
+
 ## 6. Prüfprotokoll
 
 | Prüfung | Grundlage | Befund | Folge |
 |---|---|---|---|
 | 22.11.2026 | Variantenprüfung §4c (Lauf 45054479353) | Momentum und Profitabilität tragen mehr als gewichtet | quant-v2.5.0 |
-| 31.12.2026 (vorgezogen 06.12.2026) | Faktor-Monitor §4t | wird nach dem Lauf eingetragen | – |
+| 31.12.2026 (vorgezogen 06.12.2026) | Faktor-Monitor §4t, Lauf 47649505988 (176 Stichtage 2012–2025, Median 903 Titel); jüngste rechenbare Prüfung mit Ergebnissen bis 06/2025 | Momentum: Signal AUF (IC 36 M 0,108, höchster Faktor, über dem Langfristmittel 0,033, zweimal in Folge). Quality: Alarm (IC 24 M −0,014), IC 36 M weiter positiv. Übrige unverändert. Marktlage-Gewichte: nicht übernommen (Δ IC 3 M −0,0007, oberes Fünftel − SPY 12 M +0,86 % statt +1,23 %) | **unverändert quant-v2.5.0.** Das Momentum-Signal ist mit v2.5.0 (+13 Pp am 22.11.2026, auf denselben Jahren) bereits vorweggenommen; eine zweite Erhöhung würde denselben Befund doppelt zählen. Quality-Alarm: Hinweis, Wiedervorlage 30.06.2027 |

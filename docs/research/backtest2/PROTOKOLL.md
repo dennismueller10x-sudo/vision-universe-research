@@ -708,6 +708,17 @@ Regel, Klartext und Prüfprotokoll: [docs/quant/MODELLPFLEGE.md](../../quant/MOD
   Übernahme nur bei IC 3 und 12 Monate nicht kleiner, oberem Fünftel − SPY (12 Monate) größer und mindestens 15 % Abschwung-Stichtagen.
 - Die erste Halbjahresprüfung (31.12.2026) wird am 06.12.2026 vorgezogen; ihr Ergebnis steht danach hier und in MODELLPFLEGE §6.
 
+**Ergebnis** (Lauf 47649505988; 176 Stichtage 2012–2025, Median 903 Titel, Kursrendite ohne Kosten, heutige Survivors):
+- `regime` − `tilt`: Δ IC 3 M −0,0007 (t −0,34), 12 M +0,0025 (t 1,27); oberes Fünftel − SPY 12 M +0,86 % statt +1,23 %;
+  Abschwung-Anteil 18,8 %. **Nicht übernommen** (3-Monats-IC kleiner, oberes Fünftel schwächer).
+- Einzelfaktoren über den ganzen Zeitraum, IC 12 M: Profitabilität 0,040, Risiko 0,046, Momentum 0,033, Qualität 0,026,
+  Wachstum 0,020, Bewertung 0,004; oberes Fünftel − SPY 12 M: Wachstum +4,7 %, Momentum +3,5 %, Qualität +1,7 %, Profitabilität
+  −0,0 %, Bewertung −0,8 %, Risiko −2,2 %.
+- Jüngste rechenbare Prüfung (30.06.2026, Ergebnisse bis 06/2025): Momentum AUF, Qualität Alarm, übrige unverändert.
+  Entscheidung: quant-v2.5.0 bleibt (Momentum-Erhöhung mit v2.5.0 vorweggenommen). Im Rückblick löst die Regel oft aus und
+  wechselt die Richtung (Bewertung, Risiko, Wachstum); vor der nächsten Gewichtsänderung prüft ein Rückblick-Test die Regel gegen
+  feste Gewichte (MODELLPFLEGE §5a).
+
 ## 5. Ausführung und Veröffentlichung
 
 - Umsetzung: `scripts/research/backtest2/` (Markt, Signale, Depotführung, Suche, Lauf mit Workern). Workflow `research.yml`, Teil
