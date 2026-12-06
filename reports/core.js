@@ -56,19 +56,25 @@
 
   /* ---------- Zahlenformat ---------- */
   var nf = function (v, d) { return v.toLocaleString('de-DE', { minimumFractionDigits: d, maximumFractionDigits: d }); };
+  // Beträge nur über den gemeinsamen Formatierer (quant/engines/fx/money-format.js); dec = Nachkommastellen der Kurzform, ohne dec der volle Kurs
+  var usd = function (v, dec) {
+    var M = window.VUFx && window.VUFx.Format;
+    if (!M) return nf(v, dec == null ? 2 : 0) + ' USD';
+    return dec == null ? M.formatPrice(v, 'USD', { numberLocale: 'de-DE' }) : M.formatCompact(v, 'USD', { numberLocale: 'de-DE', decimals: dec, trimZeros: dec === 1 });
+  };
+  var limit = function (k, v) { var u = F[k].u; return u === 'big' ? usd(v * 1e9, 1) : u === 'usd' ? usd(v) : nf(v, v % 1 ? 1 : 0) + (u === 'pct' ? ' %' : ''); };
   function fmt(k, v) {
     if (v == null || !isFinite(v)) return '–';
     var u = F[k].u;
     if (u === 'pct') { var p = v * 100, a = Math.abs(p); return (p > 0 ? '+' : p < 0 ? '−' : '') + nf(a, a >= 100 ? 0 : 1) + ' %'; }
     if (u === 'x') return nf(v, v >= 100 ? 0 : 1);
-    if (u === 'usd') return nf(v, 2) + ' $';
-    if (u === 'big') return v >= 1e12 ? nf(v / 1e12, 2) + ' Bio. $' : v >= 1e9 ? nf(v / 1e9, 1) + ' Mrd. $' : nf(v / 1e6, 0) + ' Mio. $';
+    if (u === 'usd') return usd(v);
+    if (u === 'big') return usd(v, v >= 1e12 ? 2 : v >= 1e9 ? 1 : 0);
     if (u === 'score') return nf(v, 0);
     return nf(v, 1);
   }
   var plain = function (k, v) { return fmt(k, v).replace(/^\+/, ''); };
   var toRaw = function (k, v) { return F[k].u === 'pct' ? v / 100 : F[k].u === 'big' ? v * 1e9 : v; };
-  var unitHint = function (k) { return { pct: '%', big: 'Mrd. $', usd: '$', x: '', score: '0–100', num: '' }[F[k].u]; };
   function median(a) { a = a.filter(function (x) { return x != null; }).sort(function (x, y) { return x - y; }); if (!a.length) return null; var m = a.length >> 1; return a.length % 2 ? a[m] : (a[m - 1] + a[m]) / 2; }
   var dateDe = function (iso) { var p = iso.split('-'); return p[2] + '.' + p[1] + '.' + p[0]; };
 
@@ -102,7 +108,7 @@
   }
   function ruleText(r) {
     var p = [baseLabel(r.b)];
-    r.f.forEach(function (c) { if (F[c[0]] && c[2] !== '' && c[2] != null) p.push(F[c[0]].l + (c[1] === 'gte' ? ' ab ' : ' bis ') + nf(+c[2], (+c[2]) % 1 ? 1 : 0) + (unitHint(c[0]) && F[c[0]].u !== 'score' ? ' ' + unitHint(c[0]) : '')); });
+    r.f.forEach(function (c) { if (F[c[0]] && c[2] !== '' && c[2] != null) p.push(F[c[0]].l + (c[1] === 'gte' ? ' ab ' : ' bis ') + limit(c[0], +c[2])); });
     return p.join(' · ') + ' · sortiert nach ' + F[r.s[0]].l + (r.s[1] < 0 ? ' (höchste zuerst)' : ' (niedrigste zuerst)');
   }
 
@@ -195,6 +201,6 @@
   window.addEventListener('beforeprint', function () { var s = $('#pdf .sheets'); if (s) { s.style.transform = ''; s.style.margin = ''; } });
   window.addEventListener('afterprint', fit);
 
-  window.VUR = { F: F, C: C, D: D, run: run, enc: enc, dec: dec, fmt: fmt, nf: nf, ruleText: ruleText, baseLabel: baseLabel, dateDe: dateDe, watchlist: watchlist, store: store,
+  window.VUR = { F: F, C: C, D: D, run: run, enc: enc, dec: dec, fmt: fmt, limit: limit, nf: nf, ruleText: ruleText, baseLabel: baseLabel, dateDe: dateDe, watchlist: watchlist, store: store,
     pdf: function (r) { cur = r; res = run(r); renderPdf(); return res; } };
 })();

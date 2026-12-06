@@ -72,7 +72,7 @@
     quant: ['Quant-Faktoren', ['fQuality', 'fGrowth', 'fProfitability', 'fValue', 'fMomentum', 'fRisk'], ['fQuality', -1]]
   };
   var STR = ['locker', 'mittel', 'streng'];
-  function thr(x, lv) { var v = x.v[lv], u = F[x.f].u; return (x.op === 'gte' ? 'ab ' : 'bis ') + nf(v, v % 1 ? 1 : 0) + (u === 'pct' ? ' %' : u === 'big' ? ' Mrd. $' : ''); }
+  function thr(x, lv) { var v = x.v[lv], u = F[x.f].u; return (x.op === 'gte' ? 'ab ' : 'bis ') + V.limit(x.f, v); }
 
   /* ---------- Zustand ---------- */
   var S = null, view = '', R = null, last = 0;

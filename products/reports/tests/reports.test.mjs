@@ -49,7 +49,7 @@ function core(storage = {}) {
   const win = { VU_REPORT_DATA: JSON.parse(JSON.stringify(data)), addEventListener() {}, localStorage: { getItem: (k) => (k in storage ? storage[k] : null), setItem: (k, v) => { storage[k] = v; } } };
   const ctx = vm.createContext({ window: win, localStorage: win.localStorage, document: { querySelector: () => null }, btoa: (s) => Buffer.from(s, 'binary').toString('base64'), atob: (s) => Buffer.from(s, 'base64').toString('binary'),
     escape, unescape, encodeURIComponent, decodeURIComponent, getComputedStyle: () => ({}), console });
-  vm.runInContext(read('reports/core.js'), ctx);
+  for (const f of ['quant/engines/fx/currency-registry.js', 'quant/engines/fx/money-format.js', 'reports/core.js']) vm.runInContext(read(f), ctx);
   return win.VUR;
 }
 
@@ -66,6 +66,7 @@ test('RP-2 · Rechenkern: Rezept filtert und sortiert, Link trägt das Rezept, W
   assert.deepEqual(Array.from(V.run({ ...r, b: 'wl', f: [] }).all, (i) => V.C.s[i]), ['AAPL']);
   assert.equal(core().watchlist().length, 0, 'ohne Watchlist keine erfundene Vorgabe');
   assert.match(V.ruleText(r), /Nasdaq-100 · Nettomarge ab 30/);
+  assert.equal(V.fmt('mcap', 3e12) + ' | ' + V.fmt('price', 100) + ' | ' + V.limit('mcap', 10), '3,00 Bio. $ | 100,00 $ | 10 Mrd. $', 'Beträge über den gemeinsamen Formatierer');
 });
 
 test('RP-3 · Seite: Rahmen, Skript-Reihenfolge, PDF-Regeln nur in #pdf, Release-Bau schreibt den Datenstand', () => {
