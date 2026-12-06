@@ -184,9 +184,22 @@ class ConsumerBundleTest(unittest.TestCase):
         self.assertGreater(ttm["ebitda"]["v"], ttm["operating_income"]["v"],
                            "EBITDA ohne Aufschlag waere das operative Ergebnis")
 
+    def test_extra_items_are_annual_only_and_industry_items_need_an_industry(self):
+        # cost_of_revenue ist eine der neuen Jahresreihen; kein neuer Posten bekommt Quartale oder TTM.
+        self.assertIn("cost_of_revenue", self.bundle["annual"])
+        for metric in consumer.REPORTED_METRICS[consumer.REPORTED_METRICS.index("interest_expense"):]:
+            self.assertNotIn(metric, self.bundle["quarterly"])
+            self.assertNotIn(metric, self.bundle["ttm"])
+        # Ein Emittent ohne Branche (Bank, Versicherer, REIT) bekommt keine Branchenposten.
+        for metric in consumer.INDUSTRY_REPORTED:
+            if metric != "dividends_declared_per_share":
+                self.assertNotIn(metric, self.bundle["annual"])
+
     def test_bundle_is_compact(self):
         size = len(json.dumps(self.bundle, separators=(",", ":")))
-        self.assertLess(size, 30000, f"bundle too large for 6,000 companies: {size} bytes")
+        # 06.12.2026: 40.000 statt 30.000 - zwoelf Bilanz- und Cashflow-Posten als Jahresreihen
+        # (Zinsdeckung, Liquiditaet, Goodwill, Rueckkaeufe, Qualitaetswerte) kosten je Emittent rund ein Viertel mehr.
+        self.assertLess(size, 40000, f"bundle too large for 6,000 companies: {size} bytes")
 
 
 class ProductUniverseTest(unittest.TestCase):
