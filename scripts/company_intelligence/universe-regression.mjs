@@ -66,17 +66,34 @@ export function approvedSuccession(cid,before,after,master,successions=[]){
    (1) Master: genau eine Zeile (instrumentId und Symbol), issuerId === Emittent und CIK, productEligibility ELIGIBLE oder SEPARATE_CLASS;
    (2) Eignungs-Commit: die committete Reconciliation (quant/data/market/security-master/eligibility-reconciliation.json, Erzeuger
        security-master-eligibility.yml) fuehrt fuer dieses Kuerzel einen Wechsel NACH ELIGIBLE oder SEPARATE_CLASS.
-   Nur reiner Zuwachs: alle bisherigen Notierungen bleiben identisch, keine entfaellt und keine wechselt die ID. Fehlt die
-   Reconciliation oder der Eintrag (z. B. weil ein spaeterer Eignungslauf sie neu geschrieben hat), bleibt es
+   Nur reiner Zuwachs: alle bisherigen Notierungen bleiben identisch, keine entfaellt und keine wechselt die ID. Fehlt der
+   Eintrag in der Reconciliation UND in jeder Aufnahmeliste seit der Vergleichsgeneration (loadAdmissions), bleibt es
    UNEXPLAINED_PUBLIC_IDENTITY_REMAPPING (fail closed). */
 const ADMITTED=new Set(['ELIGIBLE','SEPARATE_CLASS']);
 const eligibilityOf=v=>v&&typeof v==='object'?v.productEligibility??v.product_eligibility:v;
-export function loadAdmissions(){
+/* Seit der Vergleichsgeneration (05.12.2026, Nacharbeit A): Liegt zwischen der letzten gueltigen Generation (Freeze) und heute ein
+   zweiter Eignungslauf, hat er die Reconciliation neu geschrieben. Darum zaehlen zusaetzlich die Aufnahmelisten jedes Laufs
+   (docs/data/security-master/eligibility-admitted-<Tag>-<Lauf>.json, Erzeuger scripts/market/record-eligibility-admissions.mjs,
+   im Eignungs-Commit), deren generatedAt nicht vor `since` (generatedAt der Vergleichsgeneration) liegt. Ohne `since` nur die
+   heutige Reconciliation (wie bisher, fail closed). */
+const ADMISSION_LISTS=fileURLToPath(new URL('../../docs/data/security-master/',import.meta.url));
+export function loadAdmissions({since=null,listDir=ADMISSION_LISTS,reconciliation=null}={}){
+ const out=[];
  try{
-  const doc=read(fileURLToPath(new URL('../../quant/data/market/security-master/eligibility-reconciliation.json',import.meta.url)));
-  return (doc.changes||[]).filter(c=>c&&typeof c.ticker==='string'&&ADMITTED.has(eligibilityOf(c.to))&&eligibilityOf(c.from)!==eligibilityOf(c.to))
-   .map(c=>({ticker:c.ticker,to:eligibilityOf(c.to),from:eligibilityOf(c.from)??null,reason:c.reason??null,generatedAt:doc.generatedAt??null}));
- }catch{return [];}
+  const doc=read(reconciliation||fileURLToPath(new URL('../../quant/data/market/security-master/eligibility-reconciliation.json',import.meta.url)));
+  for(const c of doc.changes||[])if(c&&typeof c.ticker==='string'&&ADMITTED.has(eligibilityOf(c.to))&&eligibilityOf(c.from)!==eligibilityOf(c.to))
+   out.push({ticker:c.ticker,to:eligibilityOf(c.to),from:eligibilityOf(c.from)??null,reason:c.reason??null,generatedAt:doc.generatedAt??null});
+ }catch{}
+ const from=Date.parse(since);
+ if(!Number.isFinite(from))return out;
+ let names=[];try{names=readdirSync(listDir).filter(n=>/^eligibility-admitted-.*\.json$/.test(n)).sort();}catch{return out;}
+ for(const n of names){
+  let doc;try{doc=read(join(listDir,n));}catch{continue;}
+  const at=Date.parse(doc&&doc.generatedAt);
+  if(doc?.schema!=='vu-eligibility-admissions-1'||!Number.isFinite(at)||at<from)continue;
+  for(const a of doc.admissions||[])if(a&&typeof a.ticker==='string'&&ADMITTED.has(a.to))out.push({ticker:a.ticker,to:a.to,from:a.from??null,reason:a.reason??null,generatedAt:doc.generatedAt,list:n});
+ }
+ return out;
 }
 export function approvedAddition(cid,before,after,master,admissions=[]){
  const key=l=>JSON.stringify([l.symbol,l.instrumentId]),old=new Set(before.map(key)),current=new Set(after.map(key));
@@ -105,7 +122,7 @@ export function universeChanges(directory,previous,{masterRows,successions,admis
   const q=read(join(directory,`snapshots/${m.generation}/${cid}.json`));
   const identities=v=>v.listings.map(l=>[l.symbol,l.instrumentId]).sort();
   if(JSON.stringify(identities(p))!==JSON.stringify(identities(q))){
-   masterRows??=masterInstruments();successions??=loadSuccessions();admissions??=loadAdmissions();
+   masterRows??=masterInstruments();successions??=loadSuccessions();admissions??=loadAdmissions({since:oldManifest.generatedAt??null});
    if(approvedNonEquityPrune(cid,p.listings,q.listings,masterRows))approvedPrunes.push({issuer:cid,removedListings:p.listings.length-q.listings.length});
    else if(approvedSuccession(cid,p.listings,q.listings,masterRows,successions))approvedSuccessions.push({issuer:cid,removedListings:p.listings.map(l=>l.symbol).filter(x=>!q.listings.some(n=>n.symbol===x)),addedListings:q.listings.map(l=>l.symbol).filter(x=>!p.listings.some(n=>n.symbol===x))});
    else if(approvedAddition(cid,p.listings,q.listings,masterRows,admissions))approvedAdditions.push({issuer:cid,addedListings:q.listings.map(l=>l.symbol).filter(x=>!p.listings.some(n=>n.symbol===x))});

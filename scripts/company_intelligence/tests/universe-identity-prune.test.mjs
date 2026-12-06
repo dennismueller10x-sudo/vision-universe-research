@@ -3,7 +3,8 @@ import assert from 'node:assert/strict';
 import {mkdtempSync,mkdirSync,writeFileSync,rmSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
-import {approvedNonEquityPrune,universeChanges} from '../universe-regression.mjs';
+import {approvedNonEquityPrune,universeChanges,loadAdmissions} from '../universe-regression.mjs';
+import {recordAdmissions,admittedChanges} from '../../market/record-eligibility-admissions.mjs';
 const cid='iss_cik_0000007789',common={symbol:'ASB',instrumentId:'vu_eedf5a6036188e'},note={symbol:'ASBA',instrumentId:'vu_47fcc13d40f235'};
 const master={...note,issuerId:cid,cik:'0000007789',securityClass:'DEBT',productEligibility:'EXCLUDED',productEligibilityReason:'CONFIRMED_NON_EQUITY:DEBT'};
 test('exact same-owner non-equity Master exclusion permits pruning, never a new mapping',()=>{
@@ -130,5 +131,29 @@ test('Veroeffentlichung akzeptiert den belegten Zuwachs und verweigert ihn ohne 
   const result=universeChanges(current,old,{masterRows:rows,successions:[],admissions:adm});
   assert.equal(result.identityRemappings,0);assert.deepEqual(result.approvedAdditions,[{issuer:tc,addedListings:['TCBIO']}]);
   assert.throws(()=>universeChanges(current,old,{masterRows:rows,successions:[],admissions:[]}),/UNEXPLAINED_PUBLIC_IDENTITY_REMAPPING/);
+ }finally{rmSync(root,{recursive:true,force:true});}
+});
+
+test('Aufnahmen seit der Vergleichsgeneration: auch aus frueheren Eignungslaeufen, nie aus der Zeit davor (Nacharbeit A, 05.12.2026)',()=>{
+ const root=mkdtempSync(join(tmpdir(),'ci-admissions-')),dir=join(root,'docs/data/security-master'),recPath=join(root,'rec.json');
+ try{
+  const rec=(at,changes)=>({generatedAt:at,changes});
+  const early=rec('2026-12-01T06:00:00Z',[{ticker:'OLD',from:'EXCLUDED',to:{productEligibility:'ELIGIBLE'}}]);
+  const first=rec('2026-12-04T07:29:00Z',[{ticker:'TCBIO',securityId:'ref_TCBIO',from:{productEligibility:'EXCLUDED'},to:{productEligibility:'SEPARATE_CLASS'},rule:'R'},
+   {ticker:'GONE',from:'ELIGIBLE',to:'EXCLUDED'},{ticker:'SAME',from:'ELIGIBLE',to:'ELIGIBLE'}]);
+  assert.deepEqual(admittedChanges(first).map(a=>[a.ticker,a.to]),[['TCBIO','SEPARATE_CLASS']]);
+  assert.equal(recordAdmissions(root,early,{run:'1',today:'2026-12-01'}).admissions,1);
+  const r=recordAdmissions(root,first,{run:'2',today:'2026-12-04'});
+  assert.equal(r.list,'docs/data/security-master/eligibility-admitted-2026-12-04-2.json');
+  assert.deepEqual(recordAdmissions(root,rec('x',[]),{run:'3'}),{admissions:0,list:null},'ohne Aufnahme keine Liste');
+  /* der spaetere Lauf hat die Reconciliation neu geschrieben: TCBIO steht nur noch in der Liste */
+  writeFileSync(recPath,JSON.stringify(rec('2026-12-05T15:48:00Z',[{ticker:'OXLCZ',from:'ELIGIBLE',to:'EXCLUDED'}])));
+  const t=(o)=>loadAdmissions({listDir:dir,reconciliation:recPath,...o}).map(a=>a.ticker).sort();
+  assert.deepEqual(t({since:'2026-12-03T00:00:00Z'}),['TCBIO'],'Liste seit der Vergleichsgeneration zaehlt');
+  assert.deepEqual(t({since:'2026-12-04T08:00:00Z'}),[],'Liste vor der Vergleichsgeneration zaehlt nicht');
+  assert.deepEqual(t({since:'2026-11-30T00:00:00Z'}),['OLD','TCBIO']);
+  assert.deepEqual(t({}),[],'ohne Vergleichsdatum nur die heutige Reconciliation (fail closed)');
+  writeFileSync(join(dir,'eligibility-admitted-falsch.json'),JSON.stringify({schema:'anders',generatedAt:'2026-12-04T09:00:00Z',admissions:[{ticker:'X',to:'ELIGIBLE'}]}));
+  assert.deepEqual(t({since:'2026-12-03T00:00:00Z'}),['TCBIO'],'fremdes Schema zaehlt nicht');
  }finally{rmSync(root,{recursive:true,force:true});}
 });
