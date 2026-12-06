@@ -6,6 +6,23 @@
   var W = window, D = document, R = D.documentElement;
   R.classList.add("ek-tv");
 
+  /* Stilproben: Umschalter nur in der Studie */
+  var STIL = [["kino", "Kino"], ["schein", "Farbschein"], ["farbig", "Farbig"]], stil = "kino";
+  try { var sv = localStorage.getItem("vu-discover-konzept-stil"); if (sv && STIL.some(function (x) { return x[0] === sv; })) stil = sv; } catch (e) { /* ohne Speicher */ }
+  function setStil(v) {
+    stil = v; STIL.forEach(function (x) { R.classList.toggle("tv-" + x[0], x[0] === v); });
+    try { localStorage.setItem("vu-discover-konzept-stil", v); } catch (e) { /* ohne Speicher */ }
+    D.querySelectorAll(".tv-stil button").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-v") === v)); });
+  }
+  setStil(stil);
+  function switcher() {
+    if (!D.body || D.querySelector(".tv-stil")) return;
+    var n = D.createElement("div"); n.className = "tv-stil"; n.setAttribute("role", "group"); n.setAttribute("aria-label", "Stilprobe");
+    n.innerHTML = "<span>Stil</span>" + STIL.map(function (x) { return '<button type="button" data-v="' + x[0] + '" aria-pressed="' + (x[0] === stil) + '">' + x[1] + "</button>"; }).join("");
+    n.addEventListener("click", function (e) { var b = e.target.closest("button"); if (b) setStil(b.getAttribute("data-v")); });
+    D.body.appendChild(n);
+  }
+
   var WIDE = { "new-52-week-highs": 1, "breakout-watch": 1, "momentum-leaders": 1, "ueberraschungen": 1, "bekannte-namen": 1 };
   var SPOT = ["langfristige-compounder", "fallen-angels", "comeback"];
 
@@ -148,6 +165,7 @@
   var queued = false;
   function pass() {
     queued = false;
+    switcher();
     var sheet = D.getElementById("vsk-stock");
     if (sheet && !sheet.__tv) { var li = sheet.querySelector(".vsk img"); if (li) { sheet.__tv = 1; tint(li, sheet); } }
     var home = D.querySelector(".dp-home"); if (!home) return;

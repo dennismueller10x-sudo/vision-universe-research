@@ -114,3 +114,35 @@ html.ek-tv #vsk-stock .vsk>*{position:relative}
 @media (prefers-reduced-motion:reduce){html.ek-tv #v2-main .tv-art,html.ek-tv #v2-main .tv-up__art{transition:none}}
 html.ek-tv #v2-main .tv-art .dr-poster__v{display:flex;flex-direction:column;align-items:flex-start;gap:3px}
 html.ek-tv #v2-main .tv-art .dr-poster__v small{position:static;margin:0;font-size:11px;font-weight:700;color:rgba(255,255,255,.85);white-space:nowrap}
+
+/* ---- Stilproben (Umschalter nur in der Studie): „Kino“ = ohne Farbe, „Farbschein“ = dezenter Schein, „Farbig“ = Stand oben ---- */
+html.ek-tv:is(.tv-kino,.tv-schein) #v2-main .tv-art,html.ek-tv:is(.tv-kino,.tv-schein) #v2-main .tv-up__art{background:linear-gradient(180deg,#1c1c1f 0%,#0f0f11 100%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}
+html.ek-tv.tv-schein #v2-main .tv-art,html.ek-tv.tv-schein #v2-main .tv-up:not(.tv-up--round) .tv-up__art{background:radial-gradient(130% 90% at 0% 0%,color-mix(in srgb,var(--tv-g) 38%,transparent) 0%,transparent 62%),linear-gradient(180deg,#1b1b1e 0%,#0e0e10 100%)}
+html.ek-tv:is(.tv-kino,.tv-schein) #v2-main .tv-art::after{background:none}
+html.ek-tv.tv-kino #v2-main .tv-art svg.vu-spark path[stroke]{stroke:var(--vu-lime)}
+html.ek-tv.tv-kino #v2-main .tv-art svg.vu-spark stop{stop-color:var(--vu-lime)}
+html.ek-tv.tv-kino .tv-chart .l{stroke:var(--vu-lime)}
+html.ek-tv.tv-kino .tv-chart .f{fill:color-mix(in srgb,var(--vu-lime) 14%,transparent)}
+html.ek-tv:is(.tv-kino,.tv-schein) #v2-main .tv-art .vu-logo-tile,html.ek-tv:is(.tv-kino,.tv-schein) #v2-main .tv-up__art .vu-logo-tile{box-shadow:none}
+html.ek-tv.tv-kino .dp-home .dp-hero__slide{background-image:none}
+html.ek-tv.tv-schein .dp-home .dp-hero__slide{background-image:radial-gradient(130% 62% at 50% 0%,color-mix(in srgb,var(--tv-g) 30%,transparent) 0%,transparent 72%)}
+/* Tagesrunde: dunkle Karte, Ziffer als Kontur wie bei „Top 10“ */
+html.ek-tv:is(.tv-kino,.tv-schein) #v2-main .tv-up--round .tv-up__art{background:linear-gradient(180deg,#1c1c1f 0%,#0f0f11 100%);color:var(--vu-lime)}
+html.ek-tv:is(.tv-kino,.tv-schein) #v2-main .tv-up__big{color:transparent;-webkit-text-stroke:2px var(--vu-lime)}
+html.ek-tv:is(.tv-kino,.tv-schein) #v2-main .tv-up__play{background:var(--vu-lime);color:#101318}
+/* Nahaufnahme: schwarze Bühne wie der Hero */
+html.ek-tv:is(.tv-kino,.tv-schein) #v2-main .tv-spot__a{background:linear-gradient(180deg,#18181b 0%,#0b0b0c 100%)}
+html.ek-tv.tv-schein #v2-main .tv-spot__a{background:radial-gradient(110% 80% at 80% 0%,color-mix(in srgb,var(--tv-g) 40%,transparent) 0%,transparent 65%),linear-gradient(180deg,#18181b 0%,#0b0b0c 100%)}
+/* Themen: wieder im Bestand (Lime-Zeichen auf dunkler Kachel) */
+html.ek-tv:is(.tv-kino,.tv-schein) #v2-main .dp-theme{background:var(--vu-card);box-shadow:none}
+html.ek-tv:is(.tv-kino,.tv-schein) #v2-main .dp-theme .vu-hud{background:revert-layer;color:revert-layer;border-color:revert-layer}
+html.ek-tv:is(.tv-kino,.tv-schein) #v2-main .dp-theme .dp-bar{background:revert-layer}
+html.ek-tv:is(.tv-kino,.tv-schein) #v2-main .dp-theme .dp-bar i{background:revert-layer}
+html.ek-tv:is(.tv-kino,.tv-schein) #v2-main .dp-theme small{color:revert-layer}
+html.ek-tv:is(.tv-kino,.tv-schein) #vsk-stock .vsk::before{opacity:0}
+html.ek-tv.tv-schein #vsk-stock .vsk::before{opacity:.22}
+/* Umschalter */
+.tv-stil{position:fixed;left:50%;top:70px;transform:translateX(-50%);z-index:60;display:flex;align-items:center;gap:2px;padding:3px;border-radius:99px;background:rgba(28,28,31,.88);backdrop-filter:blur(14px);box-shadow:0 0 0 1px rgba(255,255,255,.1)}
+.tv-stil span{padding:0 8px 0 10px;font:800 10.5px/1 var(--vu-font,Inter,sans-serif);letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.6)}
+html body .tv-stil button{min-width:0!important;min-height:0!important;height:28px;padding:0 12px;border:0;border-radius:99px;background:none;color:#fff;font:800 12px/1 var(--vu-font,Inter,sans-serif);cursor:pointer}
+html body .tv-stil button[aria-pressed=true]{background:#fff;color:#000}
