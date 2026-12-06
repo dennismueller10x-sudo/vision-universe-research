@@ -2,7 +2,7 @@
 
 Konzept vom 05./06.12.2026 (Owner-Auftrag): neben Aktienmagazin und Aktienreport ein dritter Weg, bei dem der Kunde Listen und
 Ranglisten selbst zusammenstellt und als PDF im Heft-Design ausgibt. Klickbarer Prototyp mit echten Daten (Stand 04.12.2026).
-**Noch nicht freigegeben, kein Produktcode.** Präsentation im Hochformat: `praesentation/` (PDF `praesentation/Report-Studio-Konzept.pdf`).
+**Umgesetzt und live seit 06.12.2026** unter `/reports/` (Owner: Kopf-Entwurf 2 „Das Heft“); der Stand des Moduls steht in `docs/publishing/HANDBUCH.md` §11, dieser Ordner bleibt der Entwurf mit eingefrorenen Daten. Präsentation im Hochformat: `praesentation/` (PDF `praesentation/Report-Studio-Konzept.pdf`).
 
 Entwurf 1 (Baukasten mit fünf Schritten) fand der Owner „zu technisch“, Entwurf 2 (Teleskop, Sternenhimmel) trug nicht und ist
 entfernt. Entwurf 3 baut das Modul **im Rahmen und mit den Bausteinen des freigegebenen App-Konzepts 2**

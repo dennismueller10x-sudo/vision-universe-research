@@ -17,7 +17,8 @@ Plan Neustart §3: `products/<id>/{module.json, producer/, tests/}`. Die **Seite
 | fundamental | ✓ | ✓ | ✓ | – |
 | screener | ✓ | ✓ | – | `screener/tests`: Die Regressionsklassifikation der Company Intelligence führt `screener/` als geschützten Pfad |
 | company-intelligence | ✓ | – | – | Ein Umzug von `scripts/company_intelligence/` löst die Regressionsklassifikation der eigenen CI aus |
-| academy, budget, dashboard, elliott, etf, guide, macro, magazin, portfolios, reports, status | ✓ | – | – | reine Web-Produkte ohne eigenen Erzeuger (Status: `scripts/core/`, Elliott: technische Intelligenz) |
+| reports | ✓ | ✓ | ✓ | – (06.12.2026: Modul „Reports“ unter `/reports/`, Datenstand im Release-Bau) |
+| academy, budget, dashboard, elliott, etf, guide, macro, magazin, portfolios, status | ✓ | – | – | reine Web-Produkte ohne eigenen Erzeuger (Status: `scripts/core/`, Elliott: technische Intelligenz) |
 | ask | ✓ | – | – | kein eigener Erzeuger; `ask/tests` ruft auch `company-intelligence.yml` auf, und die Company-Intelligence-Workflows bleiben unangetastet (Auftrag Steuerung) |
 | social | ✓ | ✓ | ✓ | – (08.11.2026: `scripts/social` → `producer/`, `social/tests` → `tests/`; Engines, Daten und Seite bleiben unter `/social/`) |
 | vorsorge | ✓ | ✓ | ✓ | – (08.11.2026: `scripts/vorsorge` → `producer/`, `vorsorge/tests` → `tests/`; Engines und Daten bleiben unter `/vorsorge/`) |
