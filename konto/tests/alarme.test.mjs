@@ -9,9 +9,9 @@ const A = require('../alarme.js');
 const read = p => readFileSync(new URL('../../' + p, import.meta.url), 'utf8');
 const CONSENT = {version: 'vu-alarm-mail-v1', text: 'Wortlaut'};
 
-test('Schalter aus (ausgeliefert): keine Anfrage, Abschnitt bleibt verborgen; an: erst /v1/alerts, bei 404 nichts weiter', async () => {
+test('Schalter (ausgeliefert: Kursschwellen an, Owner 06.12.2026): aus keine Anfrage; an erst /v1/alerts, bei 404 nichts weiter', async () => {
   const src = read('konto/alarme.js'), html = read('konto/einstellungen/index.html');
-  assert.match(src, /^ {2}var ALARME_KONTO = false;$/m, 'ausgeliefert: aus');
+  assert.match(src, /^ {2}var ALARME_KONTO = true;$/m, 'ausgeliefert: an');
   assert.ok(html.includes('<section class="ka-card ka-st" id="alarme" hidden'), 'im HTML verborgen');
   assert.match(html, /<script src="\/konto\/alarme\.js"><\/script>/);
   const calls = [];
@@ -20,7 +20,6 @@ test('Schalter aus (ausgeliefert): keine Anfrage, Abschnitt bleibt verborgen; an
   const saved = globalThis.VUAccount;
   try {
     globalThis.VUAccount = api(() => ({ok: true, data: {}}));
-    assert.equal(await A.start(doc), false, 'Vorgabe aus');
     assert.equal(await A.start(doc, {enabled: false}), false);
     assert.deepEqual(calls, [], 'aus: keine Anfrage an die Konto-API');
     globalThis.VUAccount = api(() => ({ok: false, status: 404, state: 'ALERTS_NOT_ACTIVATED'}));
@@ -82,4 +81,26 @@ test('Wortwahl und Oberfläche: beschreiben, keine Aufforderung; kein innerHTML;
     assert.ok(section.includes('id="' + id + '"'), id);
   // Der Zustellweg App (Formular „Benachrichtigungen“) bleibt, wie er war.
   assert.match(html, /data-notification="PRICE_EVENT"/);
+});
+
+test('Zustellweg E-Mail aus (ausgeliefert): die Seite zeigt nur Kursschwellen; das Dashboard trägt denselben Abschnitt ohne E-Mail-Teil', () => {
+  const src = read('konto/alarme.js'), html = read('konto/einstellungen/index.html'), dash = read('mein-dashboard/index.html');
+  // Modell: der Zustellweg kommt vom Konto-Dienst (email.enabled); ohne die Angabe gilt er als aus.
+  const base = {thresholds: [{id: 'a', ticker: 'NVDA', direction: 'above', threshold: 200, currency: 'USD', active: true},
+    {id: 'b', ticker: 'AAPL', direction: 'below', threshold: 180.5, currency: 'USD', active: false, triggeredDate: '2026-12-02', triggeredClose: 179.84}], limits: {thresholds: 100}};
+  const off = A.model({...base, email: {available: false, types: {}}}, {items: []});
+  assert.equal(off.email.enabled, false); assert.equal(off.fired, 1, 'eine Schwelle hat ausgelöst');
+  assert.equal(A.model({...base, email: {enabled: true, available: true, types: {}}}, {items: []}).email.enabled, true);
+  // Einstellungen: der E-Mail-Teil steht in einem eigenen, im HTML verborgenen Block; die Überschrift nennt ohne ihn nur die Kursschwellen.
+  assert.ok(html.includes('<div id="alarme-email-part" hidden>'), 'E-Mail-Teil verborgen ausgeliefert');
+  assert.ok(html.includes('<h2 id="alarme-title">Kursschwellen</h2>'));
+  assert.ok(html.indexOf('id="alarme-email"') > html.indexOf('id="alarme-email-part"') && html.indexOf('id="alarme-thresholds"') > html.indexOf('</div>', html.indexOf('id="alarme-email-save"')), 'Kursschwellen stehen außerhalb des E-Mail-Teils');
+  assert.match(src, /var mail = m\.email\.enabled && !!list/);
+  assert.match(src, /if \(part\) part\.hidden = !mail;/);
+  // Dashboard: derselbe Abschnitt (gleiche Kennungen, gleiche Datei), aber ohne jedes E-Mail-Element.
+  assert.match(dash, /<script src="\/konto\/alarme\.js"><\/script>/);
+  for (const id of ['alarme', 'alarme-thresholds', 'alarme-threshold-form', 'alarme-threshold-title', 'alarme-threshold-direction', 'alarme-threshold-value', 'alarme-threshold-status', 'alarme-fired'])
+    assert.ok(dash.includes('id="' + id + '"'), 'Dashboard: ' + id);
+  for (const id of ['alarme-email', 'alarme-consent', 'alarme-email-save', 'alarme-email-part']) assert.equal(dash.includes('id="' + id + '"'), false, 'Dashboard ohne ' + id);
+  assert.doesNotMatch(dash.slice(dash.indexOf('id="alarme"'), dash.indexOf('id="md-events"')), /E-Mail|Sammelmail|Newsletter/);
 });

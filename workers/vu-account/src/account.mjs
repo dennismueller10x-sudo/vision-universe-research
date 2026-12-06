@@ -157,7 +157,7 @@ export async function exportData(ctx) {
     ctx.sb.user.select(t, 'watchlists', f), ctx.sb.user.select(t, 'watchlist_items', f), ctx.sb.user.select(t, 'saved_searches', f),
     // Nur mit eingeschaltetem Supertrader-Folgen (Tabelle aus der vorbereiteten Migration, supabase/prepared/).
     ctx.cfg.supertraderAlerts?.enabled === true ? ctx.sb.user.select(t, 'supertrader_follows', f) : null,
-    // Nur mit eingeschalteten Alarmen (Tabellen aus supabase/prepared/watchlist_alerts.sql).
+    // Nur mit eingeschalteten Alarmen (Tabellen aus supabase/migrations/20261206120000_watchlist_alerts.sql).
     alertsOn ? ctx.sb.user.select(t, 'alert_email_settings', f) : null, alertsOn ? ctx.sb.user.select(t, 'price_thresholds', f) : null,
     ctx.sb.user.select(t, 'subscriptions', f), ctx.sb.user.select(t, 'invoices', f), ctx.sb.user.rpc(t, 'my_entitlements')]);
   const body = {schemaVersion: 'vu-account-export-1', exportedAt: new Date(ctx.now()).toISOString(),
