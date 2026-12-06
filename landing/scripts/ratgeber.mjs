@@ -28,6 +28,12 @@ export function laden(base = root) {
     if (a.slug + '.json' !== f) throw new Error(`Ratgeber ${f}: slug passt nicht zum Dateinamen`);
     artikel[a.slug] = a;
   }
+  // Indizes „Was steckt drin?“: Welt und Seiten entstehen aus den eingefrorenen Bestandsdaten.
+  if (existsSync(resolve(dir, 'indizes-texte.json')) && existsSync(resolve(dir, 'indizes.json'))) {
+    const T = JSON.parse(readFileSync(resolve(dir, 'indizes-texte.json'), 'utf8')), D = JSON.parse(readFileSync(resolve(dir, 'indizes.json'), 'utf8'));
+    welten.welten.push({...T.welt, artikel: T.indizes.map((t) => [`${t.id}-aktien`, `${t.name}: Welche Aktien sind drin?`])});
+    for (const t of T.indizes) artikel[`${t.id}-aktien`] = indexArtikel(t, D.indizes.find((x) => x.id === t.id), D.erzeugt);
+  }
   for (const a of Object.values(artikel)) if (!welten.welten.some((w) => w.id === a.welt)) throw new Error(`Ratgeber ${a.slug}: unbekannte Welt ${a.welt}`);
   return {welten, daten, artikel};
 }
@@ -381,6 +387,81 @@ G['fotos'] = (g) => `<div class="rg-fotos">${g.bilder.map((b) => fotoFig(b, ' kl
 // Insider: vom Kauf bis zur Meldung.
 G['insider-weg'] = () => `<figure class="rg-g"><figcaption class="rg-gk">Vom Kauf bis zur Meldung</figcaption><ol class="rg-zeit wagerecht"><li class="on"><b>Tag 0</b><p>Ein Vorstand kauft Aktien der eigenen Firma an der Börse.</p></li><li><b>bis 2 Werktage</b><p>Meldung an die SEC auf Formular 4, Code „P“ für einen Kauf am Markt.</p></li><li><b>sofort öffentlich</b><p>Die Meldung steht für alle sichtbar in der SEC-Datenbank EDGAR.</p></li></ol><p class="rg-src">Section 16 Securities Exchange Act; Formular 4 innerhalb von zwei Geschäftstagen.</p></figure>`;
 
+// Indizes „Was steckt drin?“ (Owner 06.12.2026): Seiten aus ratgeber-inhalt/indizes.json (eingefroren von
+// scripts/indizes-daten.mjs, Pflichtmeldung N-PORT je Index-ETF) und indizes-texte.json (Einleitung, Regeln, Suchbegriffe).
+const LAND = {US: 'USA', JP: 'Japan', CA: 'Kanada', GB: 'Großbritannien', CH: 'Schweiz', DE: 'Deutschland', FR: 'Frankreich', NL: 'Niederlande', AU: 'Australien',
+  IE: 'Irland', ES: 'Spanien', SE: 'Schweden', IT: 'Italien', SG: 'Singapur', DK: 'Dänemark', HK: 'Hongkong', FI: 'Finnland', BE: 'Belgien', NO: 'Norwegen', IL: 'Israel',
+  AT: 'Österreich', PT: 'Portugal', NZ: 'Neuseeland', TW: 'Taiwan', KR: 'Südkorea', CN: 'China', IN: 'Indien', BR: 'Brasilien', SA: 'Saudi-Arabien', ZA: 'Südafrika',
+  MX: 'Mexiko', KY: 'Kaimaninseln', BM: 'Bermuda', AE: 'Ver. Arab. Emirate', ID: 'Indonesien', TH: 'Thailand', MY: 'Malaysia', PL: 'Polen', QA: 'Katar', KW: 'Kuwait',
+  TR: 'Türkei', CL: 'Chile', PH: 'Philippinen', GR: 'Griechenland', LU: 'Luxemburg', JE: 'Jersey', PE: 'Peru', CO: 'Kolumbien', HU: 'Ungarn', CZ: 'Tschechien', EG: 'Ägypten', CW: 'Curaçao', PR: 'Puerto Rico', UY: 'Uruguay', AR: 'Argentinien', GG: 'Guernsey', VG: 'Brit. Jungferninseln', PA: 'Panama'};
+const BRANCHE = {TECH: 'Technologie', HEALTH: 'Gesundheit', FIN: 'Finanzen', RE: 'Immobilien', ENERGY: 'Energie', MAT: 'Grundstoffe', IND: 'Industrie', DISC: 'Zyklischer Konsum', STAPLES: 'Basiskonsum', COMM: 'Kommunikation', UTIL: 'Versorger'};
+const p1 = (x, d = 1) => `${zahl(x * 100, d)} %`;
+const idxQuelle = (I) => `<p class="rg-src">Gemessen am ETF ${esc(I.etf.symbol)} (${esc(I.etf.name)}), der den Index nachbildet: Pflichtmeldung an die US-Börsenaufsicht (Form N-PORT) zum ${datum(I.stichtag)}, veröffentlicht am ${datum(I.veroeffentlicht)}. Nur Aktien; Gewichte können leicht vom Index abweichen.</p>`;
+const top10 = (I) => I.top.slice(0, 10).reduce((a, x) => a + x[1], 0);
+
+G['idx-top'] = (g) => {
+  const I = g.i, t = I.top.slice(0, 10), max = t[0][1];
+  return `<figure class="rg-g rg-it"><figcaption class="rg-gk">Die zehn größten Aktien im ${esc(g.name)}</figcaption><ol class="rg-it-l">${t.map(([n, w, l], i) => `<li><i>${i + 1}</i><span><b>${esc(n)}</b><small>${esc(LAND[l] || l || '')}</small></span><em><u style="--w:${(w / max * 100).toFixed(1)}"></u></em><strong>${p1(w)}</strong></li>`).join('')}</ol>
+<p class="rg-it-sum">Zusammen: <b>${p1(top10(I))}</b> des ${esc(g.name)}</p>${idxQuelle(I)}</figure>`;
+};
+G['idx-balken'] = (g) => {
+  const I = g.i, laender = g.art === 'laender', roh = laender ? I.laender : I.branchen;
+  const rows = roh, top = rows.slice(0, 8), rest = Math.max(0, 1 - top.reduce((a, x) => a + x[1], 0)), max = top[0][1];
+  const alle = rest > 0.005 ? [...top, ['_', rest]] : top, lab = laender ? LAND : BRANCHE;
+  return `<figure class="rg-g rg-ib"><figcaption class="rg-gk">${laender ? 'Anteil nach Ländern' : 'Anteil nach Branchen'}</figcaption><ul class="rg-ib-l">${alle.map(([k, w], i) => `<li class="${i === 0 ? 'eins' : ''}${k === '_' ? ' rest' : ''}"><span>${k === '_' ? (laender ? 'Übrige' : 'Übrige und ohne Zuordnung') : esc(lab[k] || k)}</span><i><u style="--w:${(w / max * 100).toFixed(1)}"></u></i><b>${p1(w)}</b></li>`).join('')}</ul>
+${laender ? '<p class="rg-src">Anteile am Aktienvermögen des ETFs, auf 100 % gerechnet.</p>' : '<p class="rg-src">Branchen nach der Einordnung der US-Börsenaufsicht (SIC-Code). Nicht zugeordnet sind vor allem Firmen außerhalb der USA.</p>'}</figure>`;
+};
+G['idx-wechsel'] = (g) => {
+  const A = g.i.aenderungen;
+  return `<div class="rg-check-b rg-iw"><p class="rg-check-t">Vom ${datum(A.von)} zum ${datum(A.bis)}</p><ul class="rg-checks">${A.liste.map((x) => (x[0] === 'branche'
+    ? `<li class="${x[3] > x[2] ? 'ok' : 'nein'}"><span>${icn(x[3] > x[2] ? 'pfeil' : 'warnung', 16)}</span><p><b>${esc(BRANCHE[x[1]] || x[1])}</b>: Anteil ${p1(x[2])} → ${p1(x[3])}</p></li>`
+    : `<li class="${x[0] === 'rein' ? 'ok' : 'nein'}"><span>${icn(x[0] === 'rein' ? 'check' : 'x', 16)}</span><p><b>${esc(x[1])}</b> ${x[0] === 'rein' ? 'ist neu unter den zehn größten Aktien' : 'ist aus den zehn größten Aktien gefallen'}</p></li>`)).join('')}</ul></div>`;
+};
+G['idx-liste'] = (g) => {
+  const I = g.i, br = !!I.branchen;
+  return `<figure class="rg-g rg-il" data-g="idxliste"><figcaption class="rg-gk">Die ${I.top.length} größten Aktien im ${esc(g.name)}</figcaption>
+<input class="rg-il-q" type="search" placeholder="Firma suchen, z. B. ${esc(I.top[Math.min(4, I.top.length - 1)][0])}" aria-label="Firma in der Liste suchen" data-i="q">
+<div class="rg-il-w"><table><thead><tr><th>#</th><th>Firma</th><th>Land</th>${br ? '<th class="br">Branche</th>' : ''}<th>Gewicht</th></tr></thead><tbody>${I.top.map(([n, w, l, s], i) => `<tr${i >= 20 ? ' class="mehr"' : ''}><td>${i + 1}</td><td>${esc(n)}</td><td>${esc(LAND[l] || l || '–')}</td>${br ? `<td class="br">${esc(BRANCHE[s] || '–')}</td>` : ''}<td>${zahl(w * 100, 2)} %</td></tr>`).join('')}</tbody></table></div>
+<p class="rg-il-leer" hidden>Keine Firma mit diesem Namen unter den ${I.top.length} größten.</p><button type="button" class="rg-btn" data-i="alle" hidden>Alle ${I.top.length} zeigen</button>${idxQuelle(I)}</figure>`;
+};
+
+function indexArtikel(t, I, stand) {
+  const slug = `${t.id}-aktien`, n = t.name, eins = I.top[0], t10 = top10(I);
+  const us = (I.laender.find(([k]) => k === 'US') || [0, 0])[1];
+  const abschnitte = [
+    {id: 'was-ist', h2: `Was ist der ${n}?`, html: t.intro, grafiken: [{typ: 'check', items: t.regeln}]},
+    {id: 'top-10', h2: `Die zehn größten Aktien im ${n}`, html: `<p>Diese zehn Firmen hatten am ${datum(I.stichtag)} das größte Gewicht. Je höher der Börsenwert einer Firma, desto größer ihr Anteil am Index.</p>`,
+      grafiken: [{typ: 'idx-top', i: I, name: n}, {typ: 'fakten', items: [{icon: 'schichten', zahl: `rund ${zahl(I.positionen)}`, text: `Positionen im ETF ${esc(I.etf.symbol)}`}, {icon: 'ziel', zahl: p1(t10), text: 'Anteil der zehn größten Aktien'}, {icon: 'chart', zahl: p1(eins[1]), text: `größte Position: ${esc(eins[0])}`}]}]},
+  ];
+  if (t.laender) abschnitte.push({id: 'laender', h2: 'Aus welchen Ländern die Firmen kommen', html: `<p>Das Land richtet sich nach dem Sitz der Firma, nicht nach der Börse, an der sie gehandelt wird.${t.id === 'msci-china' || t.id === 'msci-emerging-markets' ? ' Viele chinesische Konzerne sind auf den Kaimaninseln registriert und werden deshalb dort gezählt.' : ''}</p>`, grafiken: [{typ: 'idx-balken', art: 'laender', i: I}]});
+  if (I.branchen) abschnitte.push({id: 'branchen', h2: `Welche Branchen den ${n} prägen`, html: `<p>Die Branche zeigt, womit die Firmen ihr Geld verdienen. So siehst du, wie stark der Index von einzelnen Bereichen wie Technologie abhängt.</p>`, grafiken: [{typ: 'idx-balken', art: 'branchen', i: I}]});
+  if (I.aenderungen.liste.length) abschnitte.push({id: 'aenderungen', h2: 'Was sich zum Vorquartal geändert hat', html: '<p>Die Zusammensetzung ändert sich laufend: Kurse steigen und fallen, und bei Überprüfungen kommen Firmen hinzu oder fallen heraus.</p>', grafiken: [{typ: 'idx-wechsel', i: I}]});
+  abschnitte.push({id: 'liste', h2: `Liste: die größten Aktien im ${n}`, html: `<p>Alle ${I.top.length} größten Aktien mit ihrem Gewicht. Über das Suchfeld findest du eine bestimmte Firma.</p>`, grafiken: [{typ: 'idx-liste', i: I, name: n}]});
+  abschnitte.push({id: 'investieren', h2: `So investiert man in den ${n}`, html: `<p>Einen Index selbst kann man nicht kaufen. Man kauft einen <a href="../etf/">ETF</a>, der ihn möglichst genau nachbildet. In Deutschland sind das meist ETFs nach EU-Regeln (UCITS), erkennbar an einer ISIN, die mit IE oder LU beginnt. Sie lassen sich einmalig kaufen oder mit einem <a href="../etf-sparplan/">ETF-Sparplan</a> jeden Monat besparen. Was ein Depot ist und wie man eins eröffnet, steht im Artikel <a href="../depot/">Aktiendepot eröffnen</a>.</p>`,
+    grafiken: [{typ: 'merke', text: `Die Zahlen hier zeigen, was in einem ${n}-ETF steckt. Sie sagen nichts darüber, wie sich der Index künftig entwickelt.`}]});
+  const faq = [
+    {f: `Wie viele Aktien sind im ${n}?`, a: `Der ETF ${esc(I.etf.symbol)}, der den ${n} nachbildet, hielt laut seiner Pflichtmeldung zum ${datum(I.stichtag)} rund ${zahl(I.positionen)} Positionen.`},
+    {f: `Welche Aktie hat das größte Gewicht im ${n}?`, a: `Am ${datum(I.stichtag)} war das ${esc(eins[0])} mit ${p1(eins[1])}, gefolgt von ${esc(I.top[1][0])} (${p1(I.top[1][1])}) und ${esc(I.top[2][0])} (${p1(I.top[2][1])}).`},
+    {f: `Wie viel machen die zehn größten Aktien im ${n} aus?`, a: `Zusammen ${p1(t10)} (Stand ${datum(I.stichtag)}). Je höher dieser Anteil, desto stärker hängt der Index von wenigen Firmen ab.`},
+  ];
+  if (t.laender && us > 0.2) faq.push({f: `Wie hoch ist der USA-Anteil im ${n}?`, a: `Rund ${p1(us, 0)} des Gewichts entfielen am ${datum(I.stichtag)} auf Firmen aus den USA.`});
+  faq.push({f: `Wie kann ich in den ${n} investieren?`, a: `Über einen ETF, der den ${n} nachbildet, in einem <a href="../depot/">Depot</a>: einmalig oder mit einem <a href="../etf-sparplan/">Sparplan</a>. Den Index selbst kann man nicht kaufen.`});
+  return {
+    slug, welt: 'indizes', titel: `${n}: Welche Aktien sind drin?`, kurztitel: `${n}-Aktien`,
+    seitentitel: `${n} Aktien: Liste, Gewichtung, Top 10${t.laender ? ', Länder' : ''} · Vision Universe`,
+    h1: `${esc(n)}: <mark>Welche Aktien sind drin?</mark>`,
+    untertitel: `Die größten Firmen im ${n}, ihr Gewicht${t.laender ? ', Länder' : ''}${I.branchen ? ' und Branchen' : ''}, mit Liste zum Durchsuchen. Stand ${datum(I.stichtag)}.`,
+    teaser: `Top 10, Gewichtung und die Liste der größten Aktien im ${n}, Stand ${datum(I.stichtag)}.`,
+    beschreibung: `Welche Aktien sind im ${n}? Die ${I.top.length} größten Positionen mit Gewichtung, Top 10${t.laender ? ', Länder' : ''}${I.branchen ? ', Branchen' : ''} und durchsuchbarer Liste. Stand ${datum(I.stichtag)}.`,
+    suchbegriffe: t.suchbegriffe, stand,
+    kurz: `Der <strong>${esc(n)}</strong> ${t.satz}. Die größte Position war am ${datum(I.stichtag)} <strong>${esc(eins[0])}</strong> mit ${p1(eins[1])}. Die zehn größten Aktien machten zusammen <strong>${p1(t10)}</strong> aus.${t.laender && us > 0.2 ? ` Firmen aus den USA hatten einen Anteil von rund ${p1(us, 0)}.` : ''} Gemessen am ETF ${esc(I.etf.symbol)}, der den Index nachbildet.`,
+    abschnitte, faq,
+    app: {bild: t.bild, alt: 'Vision Universe App', titel: 'Jeden ETF in der App: was drin ist und was sich ändert.', text: 'Die App zeigt für ETFs die Positionen, Länder und Branchen aus den Pflichtmeldungen und welche Aktien neu dazugekommen sind.'},
+    quellen: [{titel: `SEC Form N-PORT: ${I.etf.name}, Stichtag ${datum(I.stichtag)}`, url: I.quelle}],
+    weiter: t.weiter,
+  };
+}
+
 function grafik(g, D) {
   const f = G[g.typ];
   if (!f) throw new Error(`Ratgeber: unbekannte Grafik ${g.typ}`);
@@ -500,7 +581,7 @@ ${weiter ? `<section class="rg-weiter w"><h2>Weiterlesen</h2><div class="rg-grid
   return {pfad, stand: a.stand, html: seite({pfad, titel: a.seitentitel || `${a.titel} · Vision Universe Ratgeber`, beschreibung: a.beschreibung, ld, body, newsHtml})};
 }
 
-const WELT_BILD = {altersvorsorge: 'vorsorge', einstieg: 'discover', 'aktien-verstehen': 'apple', kennzahlen: 'fundamental', 'etf-sparplan': 'portfolios', investoren: 'hedgefonds'};
+const WELT_BILD = {indizes: 'vorsorge', altersvorsorge: 'vorsorge', einstieg: 'discover', 'aktien-verstehen': 'apple', kennzahlen: 'fundamental', 'etf-sparplan': 'portfolios', investoren: 'hedgefonds'};
 const anzahlFertig = (w, artikel) => w.artikel.filter(([s]) => artikel[s]).length;
 
 // Lange Einzelwörter (z. B. Marktkapitalisierung) bekommen eine kleinere Kachelschrift statt Silbentrennung.
@@ -520,7 +601,7 @@ function uebersicht(ctx) {
   const {welten, artikel, daten, newsHtml} = ctx, pre = '../', W = welten.welten;
   const auf = artikel[welten.aufmacher];
   const anzahl = W.reduce((n, w) => n + w.artikel.length, 0), fertig = Object.keys(artikel).length;
-  const tiles = W.map((w, i) => `<a class="vw-tile${['', ' dark', '', ' dark', '', ' dark'][i]}" href="${pre}ratgeber/thema/${w.id}/"><span class="vw-ti">${ic(w.icon, 22)}</span><b${langesWort(w.name)}>${esc(w.name)}</b><small>${esc(w.satz)}</small><span class="rg-tile-n">${anzahlFertig(w, artikel) ? (anzahlFertig(w, artikel) === w.artikel.length ? `${w.artikel.length} Artikel` : `${anzahlFertig(w, artikel)} von ${w.artikel.length} Artikeln`) : 'Bald'}</span><span class="vw-shot"><img src="${pre}web/img/app/${WELT_BILD[w.id]}.jpg" alt="" loading="lazy"></span></a>`).join('');
+  const tiles = W.map((w, i) => `<a class="vw-tile${i % 2 ? ' dark' : ''}" href="${pre}ratgeber/thema/${w.id}/"><span class="vw-ti">${ic(w.icon, 22)}</span><b${langesWort(w.name)}>${esc(w.name)}</b><small>${esc(w.satz)}</small><span class="rg-tile-n">${anzahlFertig(w, artikel) ? (anzahlFertig(w, artikel) === w.artikel.length ? `${w.artikel.length} Artikel` : `${anzahlFertig(w, artikel)} von ${w.artikel.length} Artikeln`) : 'Bald'}</span><span class="vw-shot"><img src="${pre}web/img/app/${WELT_BILD[w.id]}.jpg" alt="" loading="lazy"></span></a>`).join('');
   const start = welten.startHier.map((s, i) => { const a = artikel[s]; const t = a ? a.titel : W.flatMap((w) => w.artikel).find((x) => x[0] === s)?.[1];
     return a ? `<a class="rg-step" href="${pre}ratgeber/${s}/"><i>${i + 1}</i><b>${esc(t)}</b><span class="rg-more">Lesen <span aria-hidden="true">→</span></span></a>` : `<div class="rg-step bald"><i>${i + 1}</i><b>${esc(t)}</b><span class="rg-bald">Bald</span></div>`; }).join('');
   const liste = W.map((w) => `<section class="rg-welt" id="${w.id}"><div class="rg-welt-h"><a href="${pre}ratgeber/thema/${w.id}/"><span class="rg-welt-ic">${ic(w.icon, 24)}</span><span><b>${esc(w.name)}</b><small>${esc(w.satz)}</small></span></a></div><div class="rg-grid">${w.artikel.filter(([s]) => artikel[s]).map(([s]) => karte(artikel[s], w, pre)).join('')}</div>${w.artikel.some(([s]) => !artikel[s]) ? `<p class="rg-bald-l"><span class="rg-bald">Bald</span> ${w.artikel.filter(([s]) => !artikel[s]).map(([, t]) => esc(t)).join(' · ')}</p>` : ''}</section>`).join('');
