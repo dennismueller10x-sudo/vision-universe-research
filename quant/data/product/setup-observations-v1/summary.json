@@ -3,7 +3,7 @@
  "engineVersion": "vu-setup-1.0.0",
  "mappingVersion": "setup-mapping-1.0.0",
  "methodologyVersion": "setup-state-v1.0.0",
- "generatedAt": "2026-12-05T10:18:20.000Z",
+ "generatedAt": "2026-12-05T16:22:59.000Z",
  "asOf": "2026-12-04",
  "approval": {
   "state": "APPROVED",
@@ -323,11 +323,11 @@
    "predicateHash": null
   }
  ],
- "universe": 5337,
- "observed": 5337,
+ "universe": 5334,
+ "observed": 5334,
  "unavailable": 0,
  "stateCounts": {
-  "NO_SETUP": 4312,
+  "NO_SETUP": 4309,
   "WATCH": 442,
   "SETUP_FORMING": 562,
   "CONFIRMED": 21,
@@ -338,7 +338,7 @@
  },
  "ruleCounts": {
   "setup.watch.bullish-trend": 312,
-  "setup.none.fallback": 4312,
+  "setup.none.fallback": 4309,
   "setup.forming.complete-setup-awaiting-trigger": 562,
   "setup.watch.confirmed-structure-near-high": 130,
   "setup.confirmed.structure-trend-volume": 21
@@ -414,7 +414,7 @@
  "inputs": {
   "technical": {
    "artifact": "technical-product-artifact-1.0.0",
-   "instruments": 5337
+   "instruments": 5334
   }
  },
  "shards": [
@@ -1027,7 +1027,6 @@
   "YX",
   "YY",
   "ZB",
-  "ZC",
   "ZD",
   "ZE",
   "ZG",
@@ -1047,14 +1046,25 @@
   "ZY",
   "Z_"
  ],
- "observationDrift": null,
+ "observationDrift": {
+  "asOf": "2026-12-04",
+  "publishedHash": "cb7c0cea0ff4bbf4558e362ce692db4c",
+  "recomputedHash": "6ae1b8dc4d1c8cdd988ab35f16250f6a",
+  "rowsPublished": 5297,
+  "rowsToday": 5295,
+  "rowsAdded": 0,
+  "rowsChanged": 2,
+  "addedOnly": false,
+  "columnsDiffer": false,
+  "note": "Die veroeffentlichte Beobachtung bleibt unveraendert. Sie wurde an diesem Stichtag veroeffentlicht und wird nicht durch eine heutige Neuberechnung ersetzt - auch nicht durch eine, die nur Zeilen hinzufuegen wuerde."
+ },
  "staleBundles": {
-  "count": 40,
+  "count": 39,
   "cutoff": "2026-12-04",
   "rule": "Bundles mit dataCutoff vor dem Stichtag gehen nicht in die Beobachtung dieses Stichtags ein.",
   "byDataCutoff": {
    "2026-12-02": 5,
-   "2026-12-03": 3,
+   "2026-12-03": 2,
    "2026-11-13": 2,
    "2026-11-20": 4,
    "2026-11-27": 4,
@@ -1206,10 +1216,6 @@
    {
     "ticker": "SSTI",
     "dataCutoff": "2026-11-27"
-   },
-   {
-    "ticker": "TCBIO",
-    "dataCutoff": "2026-12-03"
    },
    {
     "ticker": "UTZ",

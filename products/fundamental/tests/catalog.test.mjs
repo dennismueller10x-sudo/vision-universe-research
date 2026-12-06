@@ -285,7 +285,8 @@ test('Historische Bewertung: Aktienbasis, Kurs, Waehrung und fehlende Schulden s
   assert.equal(b.years.find((x) => x.fy === 2024).reason, 'NO_PRICE');
   // Ohne Finanzschulden kein Unternehmenswert (fehlend ist nicht null)
   const c = C.historicalValuation(valBook({ total_debt: null }), longOf([], vpts));
-  assert.deepEqual(c.series.ev_ebitda, []); assert.equal(c.missing.ev_ebitda, 'NO_DEBT_DATA');
+  assert.deepEqual(c.series.ev_ebitda, []); assert.equal(c.missing.ev_ebitda, 'NO_DEBT_REPORTED', 'Kasse gemeldet, Schulden nicht');
+  assert.equal(C.historicalValuation(valBook({ total_debt: null, cash_and_equivalents: null }), longOf([], vpts)).missing.ev_ebitda, 'NO_DEBT_DATA');
   // Split nach dem Meldedatum: Aktienzahl wird wie der Gewinn je Aktie bereinigt
   const d = C.historicalValuation(valBook(), longOf([['2025-06-01', 2]], vpts));
   assert.equal(d.series.market_cap.find((r) => r.fy === 2022).v, 200, 'Kurs (heutige Basis) × 20 bereinigte Aktien');
