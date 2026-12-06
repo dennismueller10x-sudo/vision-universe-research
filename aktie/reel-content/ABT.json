@@ -1,0 +1,48 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "ABT",
+  "stand": "2026-12-06",
+  "hook": "Ein *Sensor* am Oberarm ist hier größer als manche ganze Sparte.",
+  "satz": "Ein Gesundheitskonzern mit vier Standbeinen: Medizintechnik, Labortests, Spezialnahrung und Marken-Medikamente für Schwellenländer.",
+  "karte": "Medizintechnik, Tests, Nahrung",
+  "bausteine": [
+    { "icon": "heart", "name": "Medizintechnik" },
+    { "icon": "search", "name": "Diagnostik" },
+    { "icon": "food", "name": "Nahrung" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Medizintechnik", "icon": "heart", "anteil": 48, "text": "Herzklappen, Katheter, Schrittmacher und Zuckersensoren. 21,4 Mrd. $, davon Diabetes 8,0 Mrd. $." },
+      { "name": "Diagnostik", "icon": "search", "anteil": 20, "text": "Geräte und Tests für Labore, Kliniken und Schnelltests. 8,9 Mrd. $ Umsatz." },
+      { "name": "Ernährung", "icon": "food", "anteil": 19, "text": "Babynahrung (Similac) und Trinknahrung für Erwachsene (Ensure). 8,5 Mrd. $." },
+      { "name": "Marken-Generika", "icon": "health", "anteil": 12, "text": "Bewährte Medikamente unter eigener Marke, nur außerhalb der USA. 5,5 Mrd. $." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Abbott sitzt in Illinois. Wie viel vom Umsatz kommt von außerhalb der USA?",
+    "antwort": 61,
+    "einheit": "%",
+    "text": "27,2 von 44,3 Mrd. $ Umsatz stammten 2025 aus dem Ausland."
+  },
+  "staerken": [
+    { "icon": "up", "titel": "Zuckersensor FreeStyle Libre", "kurz": "Diabetes-Sparte bei 8,0 Mrd. $.", "text": "Der Sensor misst den Blutzucker dauerhaft, ohne Stechen. Der Umsatz mit solchen Sensoren wuchs 2025 um 17 % auf über 7,5 Mrd. $." },
+    { "icon": "chart", "titel": "Vier Standbeine", "kurz": "Kein Bereich über die Hälfte.", "text": "Technik, Tests, Nahrung und Medikamente laufen unterschiedlich. Schwächen in einem Bereich lassen sich so eher ausgleichen." },
+    { "icon": "loop", "titel": "Wiederkehrender Bedarf", "kurz": "Sensoren und Tests werden verbraucht.", "text": "Ein Zuckersensor hält rund zwei Wochen, dann braucht der Patient einen neuen. Auch Labore bestellen Testmaterial laufend nach." }
+  ],
+  "risiken": [
+    { "icon": "down", "titel": "Diagnostik schrumpft", "kurz": "Weniger Covid-Tests, Druck in China.", "text": "Im vierten Quartal 2025 sank der Diagnostik-Umsatz um 2,5 %. Covid-Tests werden kaum noch gebraucht, in China sinken die Preise." },
+    { "icon": "scale", "titel": "Klagen wegen Babynahrung", "kurz": "Verfahren um Frühchen-Nahrung.", "text": "In den USA laufen Klagen, die Spezialnahrung für Frühgeborene mit einer schweren Darmerkrankung in Verbindung bringen. Der Ausgang ist offen." },
+    { "icon": "users", "titel": "Wettbewerb bei Zuckersensoren", "kurz": "Dexcom ist der direkte Rivale.", "text": "Der wichtigste Wachstumstreiber hat einen starken Konkurrenten. Dazu kommen Währungsschwankungen, weil 61 % des Umsatzes aus dem Ausland stammen." }
+  ],
+  "quiz": {
+    "frage": "Welcher Bereich ist bei Abbott der größte?",
+    "optionen": ["Ernährung", "Diagnostik", "Medizintechnik"],
+    "richtig": 2,
+    "text": "Medizintechnik bringt mit 21,4 Mrd. $ rund 48 % des Umsatzes."
+  },
+  "belege": [
+    { "titel": "Abbott: Ergebnisse viertes Quartal und Gesamtjahr 2025, Ausblick 2026 (Pressemitteilung, 22.01.2026)", "url": "https://abbott.mediaroom.com/2026-01-22-Abbott-Reports-Fourth-Quarter-and-Full-Year-2025-Results-Issues-2026-Financial-Outlook", "abgerufen": "2026-12-06" },
+    { "titel": "Abbott: 2025 results – Abbott achieves double-digit earnings growth", "url": "https://www.abbott.com/en-us/corpnewsroom/strategy-and-strength/2025-results-abbott-achieves-double-digit-earnings-growth", "abgerufen": "2026-12-06" }
+  ]
+}

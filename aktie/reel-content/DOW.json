@@ -1,0 +1,57 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "DOW",
+  "stand": "2026-12-06",
+  "hook": "40 Milliarden Dollar Umsatz und trotzdem ein *Verlust*.",
+  "satz": "Dow stellt in riesigen Anlagen Kunststoffe, Chemikalien und Silikone her, aus denen andere Firmen Verpackungen, Dämmstoffe und Lacke machen.",
+  "karte": "Kunststoffe und Chemie in Masse",
+  "bausteine": [
+    { "icon": "box", "name": "Kunststoffe" },
+    { "icon": "flask", "name": "Chemikalien" },
+    { "icon": "drop", "name": "Silikone" }
+  ],
+  "segmente": {
+    "gj": 2025,
+    "einheit": "Mrd. $",
+    "items": [
+      { "name": "Verpackungskunststoffe", "icon": "box", "umsatz": 19.97, "gewinn": 0.83, "text": "Polyethylen für Folien und Verpackungen. 19,97 Mrd. $ Umsatz, 0,83 Mrd. $ operatives Ergebnis." },
+      { "name": "Industrie-Vorprodukte", "icon": "factory", "umsatz": 11.16, "gewinn": -0.56, "text": "Grundstoffe für Dämmung, Schaum und Industrie. 11,16 Mrd. $ Umsatz, 0,56 Mrd. $ operativer Verlust." },
+      { "name": "Silikone und Lacke", "icon": "drop", "umsatz": 8.13, "gewinn": 0.31, "text": "Silikone und Rohstoffe für Lacke. 8,13 Mrd. $ Umsatz, 0,31 Mrd. $ operatives Ergebnis." }
+    ]
+  },
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "USA und Kanada", "icon": "pin", "anteil": 40, "text": "Der größte Markt mit 15,8 Mrd. $ Umsatz." },
+      { "name": "Europa, Nahost, Indien", "icon": "building", "anteil": 31, "text": "Europa, Naher Osten, Afrika und Indien: 12,6 Mrd. $." },
+      { "name": "Asien-Pazifik", "icon": "globe", "anteil": 18, "text": "Kunden in Asien und im Pazifikraum: 7,2 Mrd. $." },
+      { "name": "Lateinamerika", "icon": "leaf", "anteil": 11, "text": "Mittel- und Südamerika: 4,4 Mrd. $." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent vom Umsatz bringen Kunststoffe für Verpackungen?",
+    "antwort": 50,
+    "einheit": "%",
+    "text": "19,97 von 39,97 Mrd. $ Umsatz kamen 2025 aus der Sparte Verpackung und Spezialkunststoffe."
+  },
+  "staerken": [
+    { "icon": "bolt", "titel": "Günstiges Erdgas in den USA", "kurz": "Der Rohstoff ist dort billiger.", "text": "Viele große Anlagen stehen an der US-Golfküste und nutzen Erdgas-Bestandteile als Rohstoff. Das ist oft günstiger als Rohöl-Produkte in Europa." },
+    { "icon": "factory", "titel": "Sehr große Anlagen", "kurz": "Masse senkt die Kosten je Tonne.", "text": "Dow gehört zu den größten Herstellern von Polyethylen weltweit. Große Anlagen verteilen die Fixkosten auf viele Tonnen." },
+    { "icon": "globe", "titel": "Weltweit verteilt", "kurz": "60 % des Umsatzes außerhalb Nordamerikas.", "text": "Der Umsatz verteilt sich auf vier Weltregionen. USA und Kanada bringen 40 %, der Rest kommt aus Europa, Asien und Lateinamerika." }
+  ],
+  "risiken": [
+    { "icon": "down", "titel": "Preise im Abschwung", "kurz": "Zu viel Angebot drückt die Preise.", "text": "Kunststoffe sind Massenware. 2025 sanken die Preise, das operative Ergebnis fiel auf 0,4 Mrd. $ nach 2,6 Mrd. $ im Vorjahr." },
+    { "icon": "dollar", "titel": "Verlust im Jahr 2025", "kurz": "2,4 Mrd. $ Minus unter dem Strich.", "text": "Dow schloss 2025 mit einem Nettoverlust von 2,4 Mrd. $ ab. Im Vorjahr stand noch ein Gewinn von 1,2 Mrd. $." },
+    { "icon": "building", "titel": "Teures Europa", "kurz": "Hohe Energiekosten belasten Anlagen.", "text": "Die Sparte Industrie-Vorprodukte schrieb 2025 einen operativen Verlust von 561 Mio. $. Hohe Energiekosten in Europa gelten in der Branche als Belastung für solche Anlagen." }
+  ],
+  "quiz": {
+    "frage": "Welche Dow-Sparte schrieb 2025 einen operativen Verlust?",
+    "optionen": ["Verpackungskunststoffe", "Industrie-Vorprodukte", "Silikone und Lacke"],
+    "richtig": 1,
+    "text": "Industrie-Vorprodukte: 561 Mio. $ operativer Verlust bei 11,16 Mrd. $ Umsatz."
+  },
+  "belege": [
+    { "titel": "Dow reports fourth quarter 2025 results (Pressemitteilung mit Jahreszahlen)", "url": "https://investors.dow.com/en/news/news-details/2026/Dow-reports-fourth-quarter-2025-results/default.aspx", "abgerufen": "2026-12-06" },
+    { "titel": "Dow Inc.: Abschrift der Telefonkonferenz zum vierten Quartal 2025 (PDF)", "url": "https://s23.q4cdn.com/981382065/files/doc_financials/2025/q4/Dow-Inc-_4Q25-Earnings-Call_Transcript_FINAL.pdf", "abgerufen": "2026-12-06" }
+  ]
+}
