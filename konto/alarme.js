@@ -9,8 +9,10 @@
    Kontos, mit Abmeldelink in jeder Mail. Eigener, ausdrücklicher Wunsch (Wortlaut vom Worker, CONSENT) – kein Newsletter.
    Kursschwelle: veröffentlichter Tagesschluss in der Währung des Listings; löst einmal aus und ruht, bis das Konto sie
    wieder aktiviert.
-   Eingebaut, AUS bis zur E-Mail-Abnahme (docs/accounts/BREVO.md Abschnitt C): ALARME_KONTO schaltet gemeinsam mit dem
-   Worker (VU_WATCHLIST_ALERTS_ENABLED) und der Migration (supabase/prepared/watchlist_alerts.sql). Aus: keine Anfrage,
+   Seit 06.12.2026 AN fuer die Kursschwellen (Owner: Auswertung im Dashboard, keine E-Mail); der Zustellweg E-Mail bleibt
+   verborgen, solange der Konto-Dienst ihn nicht anbietet (email.enabled, VU_ALERT_EMAIL_ENABLED). Dieselbe Datei zeichnet den
+   Abschnitt in /konto/einstellungen/ und in /mein-dashboard/ (gleiche Kennungen). ALARME_KONTO schaltet gemeinsam mit dem
+   Worker (VU_WATCHLIST_ALERTS_ENABLED) und der Migration (supabase/migrations/20261206120000_watchlist_alerts.sql). Aus: keine Anfrage,
    Abschnitt verborgen. Texte nach docs/legal/WORTWAHL.md: beschreiben, keine Aufforderung.
    UMD: Browser globalThis.VUAlarme, Node module.exports (konto/tests/alarme.test.mjs).
    ========================================================================= */
@@ -22,7 +24,7 @@
 })(typeof globalThis !== 'undefined' ? globalThis : this, function (root) {
   'use strict';
   /* Frontend-Schalter (Vertragstest workers/vu-account/tests/alerts.test.mjs: nur gemeinsam mit dem Worker). */
-  var ALARME_KONTO = false;
+  var ALARME_KONTO = true;
   /* key = Art in alert_email_settings.types (workers/vu-account/src/alerts.mjs#EMAIL_TYPES); Titel wie konto/push-settings.js. */
   var TYPES = [
     { key: 'PRICE_THRESHOLD', title: 'Kursschwellen', sub: 'Tagesschluss über oder unter deinem Wert' },
@@ -45,6 +47,7 @@
     noTitles: 'Kursschwellen gibt es für Titel deiner Watchlist. Merke zuerst eine Aktie.',
     noThresholds: 'Noch keine Kursschwelle angelegt.',
     invalid: 'Bitte gib einen Kurs größer als 0 ein (höchstens 1.000.000, höchstens vier Nachkommastellen).',
+    title: 'Kursschwellen', titleMail: 'Alarme per E-Mail und Kursschwellen',
     reactivate: 'Wieder aktivieren', remove: 'Entfernen'
   };
   var MESSAGES = {
@@ -70,9 +73,10 @@
   /** Rein: eine Schwelle → {label, status, active}. */
   function thresholdLine(t) {
     var cur = t.currency ? ' ' + t.currency : '';
-    var label = t.ticker + ' · Kurs ' + (t.direction === 'below' ? 'unter' : 'über') + ' ' + deNumber(t.threshold) + cur;
-    if (t.active) return { label: label, status: 'Aktiv. Löst beim nächsten Tagesschluss jenseits der Schwelle einmal aus.', active: true };
-    return { label: label, status: 'Ausgelöst am ' + deDate(t.triggeredDate) + (t.triggeredClose != null ? ' bei Schluss ' + deNumber(t.triggeredClose) + cur : '') + '. Ruht, bis du sie wieder aktivierst.', active: false };
+    var condition = 'Kurs ' + (t.direction === 'below' ? 'unter' : 'über') + ' ' + deNumber(t.threshold) + cur;
+    var label = t.ticker + ' · ' + condition;
+    if (t.active) return { label: label, condition: condition, status: 'Aktiv. Löst beim nächsten Tagesschluss jenseits der Schwelle einmal aus.', active: true };
+    return { label: label, condition: condition, status: 'Ausgelöst am ' + deDate(t.triggeredDate) + (t.triggeredClose != null ? ' bei Schluss ' + deNumber(t.triggeredClose) + cur : '') + '. Ruht, bis du sie wieder aktivierst.', active: false };
   }
   /** Rein: Antworten von GET /v1/alerts und GET /v1/watchlist → was der Abschnitt zeigt. */
   function model(alerts, watch) {
@@ -86,10 +90,11 @@
     var status = !on ? TEXT.off : e.available !== true ? TEXT.notReady
       : 'Sammelmail an ' + (e.address || 'die Adresse deines Kontos') + ', höchstens eine am Tag.';
     return {
-      email: { available: e.available === true, address: e.address || null, consent: e.consent || null, status: status,
+      email: { enabled: e.enabled === true, available: e.available === true, address: e.address || null, consent: e.consent || null, status: status,
         rows: TYPES.map(function (t) { return { key: t.key, title: t.title, sub: t.sub, on: types[t.key] === true }; }) },
-      thresholds: ((alerts && alerts.thresholds) || []).map(function (t) { var l = thresholdLine(t); return { id: t.id, ticker: t.ticker, label: l.label, status: l.status, active: l.active }; }),
+      thresholds: ((alerts && alerts.thresholds) || []).map(function (t) { var l = thresholdLine(t); return { id: t.id, ticker: t.ticker, label: l.label, condition: l.condition, status: l.status, active: l.active }; }),
       titles: titles,
+      fired: ((alerts && alerts.thresholds) || []).filter(function (t) { return t.active !== true; }).length,
       limit: (alerts && alerts.limits && alerts.limits.thresholds) || 0
     };
   }
@@ -110,7 +115,15 @@
     var save = doc.getElementById('alarme-email-save'), tl = doc.getElementById('alarme-thresholds'), form = doc.getElementById('alarme-threshold-form');
     var tstatus = doc.getElementById('alarme-threshold-status');
     var again = function (next) { render(doc, A, next, watch); };
-    status.textContent = m.email.status;
+    /* Zustellweg E-Mail (Owner 06.12.2026: ausgeschaltet, Kursschwellen im Dashboard): Der Teil erscheint nur, wenn der
+       Konto-Dienst ihn anbietet (email.enabled) und die Seite ihn traegt. Das Dashboard traegt nur die Kursschwellen. */
+    var mail = m.email.enabled && !!list, part = doc.getElementById('alarme-email-part'), title = doc.getElementById('alarme-title');
+    if (part) part.hidden = !mail;
+    if (title && part) title.textContent = mail ? TEXT.titleMail : TEXT.title;
+    if (status) { status.textContent = mail ? m.email.status : ''; status.hidden = !mail; }
+    var fired = doc.getElementById('alarme-fired');
+    if (fired) fired.textContent = m.fired ? m.fired + ' ausgelöst' : '';
+    if (mail) {
     consent.textContent = m.email.consent ? m.email.consent.text : '';
     list.textContent = '';
     m.email.rows.forEach(function (r) {
@@ -129,36 +142,61 @@
         data.email = r.data.email; again(data); doc.getElementById('alarme-status').textContent = TEXT.saved + ' ' + model(data, watch).email.status;
       });
     };
+    }
     tl.textContent = '';
     if (!m.thresholds.length) tl.append(el(doc, 'li', 'ka-muted', TEXT.noThresholds));
+    /* Die Seite kann Namen, letzten Schluss und Logo beisteuern (Owner 06.12.2026: Unternehmen ausschreiben, keine Kürzel).
+       Ohne Angabe bleibt das Kürzel stehen. hooks = {name(ticker) -> Text, priceText(ticker) -> Text, decorate(node, ticker)}. */
+    var hooks = root.VUAlarmeHooks || {};
+    var nameOf = function (ticker) { var n = hooks.name ? hooks.name(ticker) : null; return n ? String(n) : ticker; };
     m.thresholds.forEach(function (t) {
-      var li = el(doc, 'li', 'ka-st-row'), txt = el(doc, 'span', 'ka-st-t'), a = el(doc, 'a', 'ka-link', t.label);
+      var li = el(doc, 'li', 'ka-st-row' + (t.active ? '' : ' is-fired')), txt = el(doc, 'span', 'ka-st-t'), name = nameOf(t.ticker);
+      var a = el(doc, 'a', 'ka-link', name === t.ticker ? t.label : name);
       a.href = '/aktie/#/' + encodeURIComponent(t.ticker);
-      txt.append(a, el(doc, 'small', 'ka-muted', t.status)); li.append(txt);
+      if (name !== t.ticker) txt.append(a, el(doc, 'span', 'ka-st-cond', t.condition), el(doc, 'small', 'ka-muted', t.status));
+      else txt.append(a, el(doc, 'small', 'ka-muted', t.status));
+      if (hooks.decorate) { var slot = el(doc, 'span', 'ka-st-logo'); slot.setAttribute('aria-hidden', 'true'); hooks.decorate(slot, t.ticker); li.append(slot); }
+      li.append(txt);
+      var acts = el(doc, 'span', 'ka-st-acts');
       var act = function (path, done) { return function (ev) { ev.target.disabled = true; A.post(path, { id: t.id }).then(function (r) { if (r.ok) done(r); else { ev.target.disabled = false; tstatus.textContent = message(A, r.state); } }); }; };
       if (!t.active) {
         var re = el(doc, 'button', 'ka-btn ka-btn--secondary ka-st-btn', TEXT.reactivate); re.type = 'button';
         re.addEventListener('click', act('/v1/alerts/thresholds/reactivate', function (r) {
           data.thresholds = data.thresholds.map(function (x) { return x.id === t.id ? r.data.threshold : x; }); again(data);
         }));
-        li.append(re);
+        acts.append(re);
       }
       var rm = el(doc, 'button', 'ka-btn ka-btn--secondary ka-st-btn', TEXT.remove); rm.type = 'button';
       rm.addEventListener('click', act('/v1/alerts/thresholds/remove', function () {
         data.thresholds = data.thresholds.filter(function (x) { return x.id !== t.id; }); again(data);
       }));
-      li.append(rm); tl.append(li);
+      acts.append(rm); li.append(acts); tl.append(li);
     });
     var sel = doc.getElementById('alarme-threshold-title'), dir = doc.getElementById('alarme-threshold-direction'), val = doc.getElementById('alarme-threshold-value');
     sel.textContent = '';
-    m.titles.forEach(function (x) { var o = el(doc, 'option', '', x.ticker); o.value = x.instrumentId; o.setAttribute('data-ticker', x.ticker); sel.append(o); });
+    m.titles.map(function (x) { return { id: x.instrumentId, ticker: x.ticker, name: nameOf(x.ticker) }; })
+      .sort(function (x, y) { return x.name.localeCompare(y.name, 'de'); })
+      .forEach(function (x) { var o = el(doc, 'option', '', x.name); o.value = x.id; o.setAttribute('data-ticker', x.ticker); sel.append(o); });
+    /* Letzter veröffentlichter Schluss der gewählten Aktie als Anhalt für den Wert (nur wenn die Seite ihn kennt). */
+    var last = doc.getElementById('alarme-threshold-last');
+    var showLast = function () {
+      if (!last) return;
+      var o = sel.options[sel.selectedIndex], p = o && hooks.priceText ? hooks.priceText(o.getAttribute('data-ticker')) : null;
+      last.textContent = p ? 'Letzter Schluss: ' + p : '';
+    };
+    sel.onchange = showLast; showLast();
+    /* Richtung: Auswahlfeld (Einstellungen) oder zwei Schalter „über / unter“ (Dashboard). */
+    var direction = function () {
+      var r = form.querySelector('input[name="alarme-threshold-direction"]:checked');
+      return (r ? r.value : dir && dir.value) === 'below' ? 'below' : 'above';
+    };
     form.hidden = !m.titles.length;
     tstatus.textContent = !m.titles.length ? TEXT.noTitles : m.thresholds.length + ' von ' + m.limit + ' Kursschwellen angelegt.';
     form.onsubmit = function (ev) {
       ev.preventDefault();
       var n = parseValue(val.value), opt = sel.options[sel.selectedIndex];
       if (n === null || !opt) { tstatus.textContent = TEXT.invalid; return; }
-      A.post('/v1/alerts/thresholds', { instrumentId: opt.value, ticker: opt.getAttribute('data-ticker'), direction: dir.value === 'below' ? 'below' : 'above', value: n }).then(function (r) {
+      A.post('/v1/alerts/thresholds', { instrumentId: opt.value, ticker: opt.getAttribute('data-ticker'), direction: direction(), value: n }).then(function (r) {
         if (!r.ok) { tstatus.textContent = message(A, r.state); return; }
         if (r.data.state === 'ADDED') data.thresholds = [r.data.threshold].concat(data.thresholds || []);
         val.value = ''; again(data);
@@ -176,9 +214,11 @@
       return A.get('/v1/watchlist').then(function (w) { render(doc, A, a.data, w.ok ? w.data : { items: [] }); return true; });
     }).then(null, function () { return false; });
   }
+  /* Eine Seite, die Namen und Kurse beisteuert (Dashboard), startet selbst, sobald sie beides hat: data-alarme-manual. */
+  function auto(doc) { var box = doc.getElementById('alarme'); if (!box || !box.hasAttribute('data-alarme-manual')) start(doc); }
   if (typeof module !== 'object' && root.document) {
-    if (root.document.readyState === 'loading') root.document.addEventListener('DOMContentLoaded', function () { start(root.document); });
-    else start(root.document);
+    if (root.document.readyState === 'loading') root.document.addEventListener('DOMContentLoaded', function () { auto(root.document); });
+    else auto(root.document);
   }
   return Object.freeze({ TYPES: TYPES, TEXT: TEXT, MESSAGES: MESSAGES, model: model, parseValue: parseValue, thresholdLine: thresholdLine, emailPatch: emailPatch, start: start });
 });

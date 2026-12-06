@@ -95,11 +95,14 @@ VU_BACKTEST_REVIEW_ENABLED = "false"
 # per eigenem PR zusammen mit der vorbereiteten Migration (supabase/prepared/) und dem Frontend-Schalter.
 VU_SUPERTRADER_ALERTS_ENABLED = "false"
 # Alarme zustellbar (Owner 29.11.2026): E-Mail-Sammelmail fuer Watchlist-Ereignisse und frei waehlbare Kursschwellen
-# (/v1/alerts*, /alarme/abmelden, Cron). Eingebaut, AUS bis zur E-Mail-Abnahme (docs/accounts/BREVO.md Abschnitt C,
-# docs/accounts/FREIGABEN.md). Einschalten nur per eigenem PR zusammen mit der vorbereiteten Migration
-# (supabase/prepared/watchlist_alerts.sql) und dem Frontend-Schalter ALARME_KONTO (konto/alarme.js).
+# (/v1/alerts*, /alarme/abmelden, Cron). Seit 06.12.2026 AN fuer die Kursschwellen (Owner: Auswertung im Dashboard),
+# gemeinsam mit der Migration (supabase/migrations/20261206120000_watchlist_alerts.sql) und dem Frontend-Schalter ALARME_KONTO
+# (konto/alarme.js); docs/accounts/WATCHLIST.md 7a, docs/accounts/BREVO.md Abschnitt C, docs/accounts/FREIGABEN.md.
 # Zusaetzlich noetig: Worker-Secret VU_ALERT_LINK_SECRET (signiert die Abmeldelinks; ohne es wird keine Mail verschickt).
-VU_WATCHLIST_ALERTS_ENABLED = "false"
+VU_WATCHLIST_ALERTS_ENABLED = "true"
+# Zustellweg E-Mail der Alarme: AUS (Owner 06.12.2026: Kursschwellen im Dashboard, keine E-Mail). Aus: keine Sammelmail,
+# PATCH /v1/alerts/email und /alarme/abmelden antworten 404 - auch mit gesetztem VU_ALERT_LINK_SECRET.
+VU_ALERT_EMAIL_ENABLED = "false"
 # Sammelmail fruehestens ab dieser UTC-Stunde; Obergrenze je UTC-Tag (Brevo-Kontingent).
 VU_ALERT_MAIL_HOUR_UTC = "6"
 VU_ALERT_MAIL_DAILY_CAP = "250"
@@ -183,6 +186,9 @@ VU_BACKTEST_REVIEW_ENABLED = "true"
 # Supertrader „Folgen“/„Melden“: AUS bis zur Anwaltspruefung (siehe [vars], docs/accounts/FREIGABEN.md).
 VU_SUPERTRADER_ALERTS_ENABLED = "false"
 # Alarme zustellbar (E-Mail-Sammelmail, Kursschwellen): AUS bis zur E-Mail-Abnahme (siehe [vars], docs/accounts/BREVO.md Abschnitt C).
-VU_WATCHLIST_ALERTS_ENABLED = "false"
+VU_WATCHLIST_ALERTS_ENABLED = "true"
+# Zustellweg E-Mail der Alarme: AUS (Owner 06.12.2026: Kursschwellen im Dashboard, keine E-Mail). Aus: keine Sammelmail,
+# PATCH /v1/alerts/email und /alarme/abmelden antworten 404 - auch mit gesetztem VU_ALERT_LINK_SECRET.
+VU_ALERT_EMAIL_ENABLED = "false"
 VU_ALERT_MAIL_HOUR_UTC = "6"
 VU_ALERT_MAIL_DAILY_CAP = "250"

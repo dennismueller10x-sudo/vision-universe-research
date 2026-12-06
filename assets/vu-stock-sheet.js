@@ -129,6 +129,8 @@
   var BAND_LABEL = { VERY_STRONG: "Sehr stark", STRONG: "Stark", NEUTRAL: "Durchschnittlich", WEAK: "Schwach", VERY_WEAK: "Sehr schwach" };
   /* Stufen der Short-Quote: products/aktie/producer/short-data.mjs#LEVELS (Test hält sie gleich). Nur Einordnung der Höhe. */
   var SHORT_LEVEL = { LOW: "Gering", ELEVATED: "Erhöht", HIGH: "Hoch", VERY_HIGH: "Sehr hoch" };
+  /* Short-Druck (short-data-1.1.0, products/aktie/producer/short-data.mjs#addPressure): Rang 0–99 unter den US-Aktien mit Short-Daten. */
+  var PRESSURE = { LOW: "Niedrig", MID: "Mittel", HIGH: "Hoch", VERY_HIGH: "Sehr hoch" };
   var TRACKS = [["revenue", "Umsatz"], ["net_income", "Gewinn"], ["free_cash_flow", "Cashflow"]];
 
   /* ---------------------------------------------- Lesarten der Module (Klickentwurf 17.11.2026)
@@ -255,7 +257,8 @@
       siDate: si ? si.d : null, sharesBase: si && si.base ? si.base : null, quoteReason: si && si.pctReason || null,
       history: si && Array.isArray(si.hist) ? si.hist.filter(function (p) { return p && isNum(p[1]); }) : [],
       volume: vol && isNum(vol.r) ? { ratio: vol.r * 100, avg5: isNum(vol.r5) ? vol.r5 * 100 : null, avg20: isNum(vol.r20) ? vol.r20 * 100 : null, days: vol.n || null, date: vol.d } : null,
-      threshold: row.sho ? { on: !!row.sho.on, days: row.sho.days || 0, date: row.sho.d || null } : null
+      threshold: row.sho ? { on: !!row.sho.on, days: row.sho.days || 0, date: row.sho.d || null } : null,
+      pressure: row.sp && isNum(row.sp.s) && PRESSURE[row.sp.b] ? { score: row.sp.s, id: row.sp.b, word: PRESSURE[row.sp.b], parts: row.sp.c || {} } : null
     };
   }
   /**
@@ -703,7 +706,7 @@
   return Object.freeze({
     VERSION: VERSION, open: open, bind: bind, moduleContext: moduleContext, aktieHref: aktieHref, CONTEXT_MODULES: CONTEXT_MODULES,
     model: Object.freeze({ summarize: summarize, shortName: shortName, nameRest: nameRest, compare: compare, balance: balance, valuationWord: valuationWord, businessVerdict: businessVerdict, shortOf: shortOf, movesOf: movesOf, chartSummary: chartSummary, techVerdict: techVerdict, supertraderOf: supertraderOf, elliottOf: elliottOf,
-      PROFILE_KEYS: PROFILE_KEYS, PROFILE_LABEL: PROFILE_LABEL, BAND_LABEL: BAND_LABEL, SHORT_LEVEL: SHORT_LEVEL, STRONG: STRONG, STRONG_BANDS: STRONG_BANDS, GRADE: GRADE, TREND: TREND, F_GRADE: F_GRADE, F_GROW: F_GROW, F_PROF: F_PROF, ST_STAGES: ST_STAGES, ST_STAGE_TXT: ST_STAGE_TXT }),
+      PROFILE_KEYS: PROFILE_KEYS, PROFILE_LABEL: PROFILE_LABEL, BAND_LABEL: BAND_LABEL, SHORT_LEVEL: SHORT_LEVEL, PRESSURE: PRESSURE, STRONG: STRONG, STRONG_BANDS: STRONG_BANDS, GRADE: GRADE, TREND: TREND, F_GRADE: F_GRADE, F_GROW: F_GROW, F_PROF: F_PROF, ST_STAGES: ST_STAGES, ST_STAGE_TXT: ST_STAGE_TXT }),
     draw: Object.freeze({ line: line, bars: bars, radar: radar, ring: ring, move: move, icon: icon, logo: logo, HEART: HEART, CHEV: CHEV }),
     fmt: Object.freeze({ num: num, pct: pct, money: money, compact: compact, dateShort: dateShort, esc: esc }),
     html: Object.freeze({ preview: previewHtml, compare: compareHtml }),

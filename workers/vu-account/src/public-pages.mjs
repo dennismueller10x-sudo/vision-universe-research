@@ -13,7 +13,7 @@ import {DOCS, LINKS, LEGAL_STATUS, LEGAL_VERSION, COMPANY} from './legal/texts.m
 import {receivePublicCancellation, receivePublicWithdrawal} from './cancellation.mjs';
 import * as v from './validate.mjs';
 import {contactMessage} from './mail.mjs';
-import {enabled as alertsEnabled, verifyUnsubscribe} from './alerts.mjs';
+import {emailEnabled as alertsEnabled, verifyUnsubscribe} from './alerts.mjs';
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
 

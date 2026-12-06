@@ -22,10 +22,17 @@ const read = f => fs.readFileSync(path.join(ROOT, f), 'utf8');
 const SUPA = 'https://proj.supabase.co';
 const API = 'https://konto.example.test';
 const USER = '0d3a3c3e-4444-4222-8333-444455556666';
+// Die Migration liegt vorbereitet (AUS) oder ausgerollt in supabase/migrations/ (AN, Owner 06.12.2026: Kursschwellen).
+const ALERT_SQL = (() => {
+  const prepared = 'supabase/prepared/watchlist_alerts.sql';
+  if (fs.existsSync(path.join(ROOT, prepared))) return prepared;
+  const f = fs.readdirSync(path.join(ROOT, 'supabase/migrations')).find(n => /_watchlist_alerts\.sql$/.test(n));
+  return f ? 'supabase/migrations/' + f : prepared;
+})();
 const SECRET = 'test-link-secret-0123456789abcdef-0123456789';
 const ENV = {SUPABASE_URL: SUPA, SUPABASE_PUBLISHABLE_KEY: 'sb_publishable_test', SUPABASE_SECRET_KEY: 'sb_secret_test',
   VU_ACCOUNT_API_ORIGIN: API, VU_SITE_ORIGIN: 'https://research.visionuniverse.de'};
-const ON = {...ENV, VU_WATCHLIST_ALERTS_ENABLED: 'true', VU_ALERT_LINK_SECRET: SECRET, BREVO_API_KEY: 'brevo-test', VU_MAIL_SENDER: 'konto@example.test'};
+const ON = {...ENV, VU_WATCHLIST_ALERTS_ENABLED: 'true', VU_ALERT_EMAIL_ENABLED: 'true', VU_ALERT_LINK_SECRET: SECRET, BREVO_API_KEY: 'brevo-test', VU_MAIL_SENDER: 'konto@example.test'};
 const NOW = Date.parse('2026-11-27T08:00:00Z');
 const ROUTES = [['GET', '/v1/alerts'], ['PATCH', '/v1/alerts/email', {types: {PRICE_MOVE: true}, consent: 'vu-alarm-mail-v1'}],
   ['POST', '/v1/alerts/thresholds', {instrumentId: 'vu_abcdef', ticker: 'NVDA', direction: 'above', value: 200}],
@@ -115,7 +122,38 @@ test('ALARME-2 AUS: der Cron ruft nichts von den Alarmen auf und meldet kein Fel
   assert.match(account, /alertsOn \? ctx\.sb\.user\.select\(t, 'alert_email_settings', f\) : null/);
 });
 
-test('ALARME-3 Schalterkette: Worker, Frontend und Migration stehen gemeinsam (ausgeliefert: AUS)', () => {
+test('ALARME-16 Zustellweg E-Mail AUS (ausgeliefert, Owner 06.12.2026): Kursschwellen laufen, keine Mail, kein Abmeldelink - auch mit Secret', async () => {
+  // Der Mailschalter gilt nur zusammen mit dem Hauptschalter und nur bei genau "true".
+  for (const [main, mail, want] of [['true', undefined, false], ['true', 'false', false], ['true', '1', false], ['true', 'ja', false], ['false', 'true', false], ['true', 'true', true]]) {
+    const cfg = loadConfig({...ENV, VU_WATCHLIST_ALERTS_ENABLED: main, ...(mail === undefined ? {} : {VU_ALERT_EMAIL_ENABLED: mail}), VU_ALERT_LINK_SECRET: SECRET});
+    assert.equal(alerts.emailEnabled(cfg), want, `${main}/${mail}`);
+    assert.equal(alerts.mailReady(cfg, {configured: true}), want, 'ohne Zustellweg ist die Mail nie bereit, auch mit Secret und Absender');
+  }
+  const off = {...ON, VU_ALERT_EMAIL_ENABLED: 'false'};
+  const a = app(off);
+  assert.equal(a.cfg.alerts.enabled, true); assert.equal(a.cfg.alerts.emailEnabled, false);
+  // Uebersicht und Kursschwellen antworten; die Uebersicht sagt, dass es den Zustellweg nicht gibt.
+  const o = await call(a, 'GET', '/v1/alerts');
+  assert.equal(o.status, 200); assert.equal(o.body.email.enabled, false); assert.equal(o.body.email.available, false);
+  const t = await call(a, 'POST', '/v1/alerts/thresholds', {instrumentId: 'vu_abcdef', ticker: 'NVDA', direction: 'above', value: 250});
+  assert.ok([200, 201].includes(t.status), 'Kursschwelle anlegen: ' + t.status);
+  // Zustellweg E-Mail: nicht waehlbar, kein Abmeldelink.
+  const e = await call(a, 'PATCH', '/v1/alerts/email', {types: {PRICE_MOVE: true}, consent: 'vu-alarm-mail-v1'});
+  assert.deepEqual([e.status, e.body], [404, {state: 'ALERT_EMAIL_NOT_ACTIVATED'}]);
+  assert.equal(a.rpcs.some(([fn]) => fn === 'alert_email_set'), false, 'kein Wunsch gespeichert');
+  const link = `/alarme/abmelden?u=${USER}&t=${await alerts.unsubscribeToken(SECRET, USER)}`;
+  for (const method of ['GET', 'POST']) assert.equal((await a.handle(new Request(API + link, {method}))).status, 404, method + ' Abmeldelink');
+  assert.equal(await alerts.verifyUnsubscribe(a.cfg, USER, await alerts.unsubscribeToken(SECRET, USER)), null);
+  // Cron: Schwellen werden geprueft, die Sammelmail nicht einmal gelesen.
+  const none = () => { throw new Error('darf nicht aufgerufen werden'); };
+  const mails = await alerts.runAlertMails({cfg: a.cfg, service: {rpc: none}, mailer: {configured: true, send: none}, fetchImpl: none, now: () => NOW});
+  assert.deepEqual(mails, {skipped: 'ALERT_MAIL_NOT_CONFIGURED'});
+  // Ausgeliefert: Hauptschalter AN, Zustellweg E-Mail AUS, in Entwicklung und Produktion.
+  const toml = read('workers/vu-account/wrangler.toml');
+  assert.deepEqual([...toml.matchAll(/^VU_ALERT_EMAIL_ENABLED = "(true|false)"$/gm)].map(m => m[1]), ['false', 'false']);
+});
+
+test('ALARME-3 Schalterkette: Worker, Frontend und Migration stehen gemeinsam (ausgeliefert: Kursschwellen AN)', () => {
   const toml = read('workers/vu-account/wrangler.toml');
   const values = [...toml.matchAll(/^VU_WATCHLIST_ALERTS_ENABLED = "(true|false)"$/gm)].map(m => m[1]);
   assert.equal(values.length, 2, 'Entwicklung und Produktion setzen den Schalter ausdruecklich');
@@ -131,7 +169,7 @@ test('ALARME-3 Schalterkette: Worker, Frontend und Migration stehen gemeinsam (a
   }
   assert.doesNotMatch(toml, /^VU_ALERT_LINK_SECRET\s*=/m, 'der Signaturschluessel ist ein Secret und steht nicht in wrangler.toml');
   // Der App-Push bleibt unberuehrt: die vorbereitete Migration fasst push_claim_daily und bestehende Tabellen nicht an.
-  const sql = read('supabase/prepared/watchlist_alerts.sql').replace(/--[^\n]*/g, '');
+  const sql = read(ALERT_SQL).replace(/--[^\n]*/g, '');
   assert.doesNotMatch(sql, /push_claim_daily|alter table public\.(user_settings|watchlist_items|plan_features)|insert into public\.plan_features/);
   for (const doc of ['docs/accounts/BREVO.md', 'docs/accounts/WATCHLIST.md', 'docs/accounts/FREIGABEN.md']) assert.match(read(doc), /VU_WATCHLIST_ALERTS_ENABLED/, doc);
 });
@@ -147,7 +185,7 @@ test('ALARME-4 Eingaben: Schwelle ist eine Zahl > 0 mit Obergrenze und hoechsten
   for (const bad of [null, [], 'x', {NEWSLETTER: true}, {PRICE_MOVE: 'ja'}, {WATCHLIST_NEWS: true}, {MARKET_REGIME_CHANGE: true}])
     assert.throws(() => alerts.emailTypes(bad), e => e.state === 'ALERT_TYPES_INVALID');
   // Dieselben Arten kennt die Datenbank (vorbereitete Migration) und die Oberflaeche.
-  const sql = read('supabase/prepared/watchlist_alerts.sql'), ui = require('../../../konto/alarme.js');
+  const sql = read(ALERT_SQL), ui = require('../../../konto/alarme.js');
   for (const k of alerts.EMAIL_TYPES) assert.match(sql, new RegExp("'" + k + "'"), k);
   assert.deepEqual(ui.TYPES.map(t => t.key).sort(), [...alerts.EMAIL_TYPES].sort());
 });
@@ -503,7 +541,7 @@ test('ALARME-14 AN: Zustellweg E-Mail nur mit ausdruecklicher Bestaetigung; Kurs
 });
 
 test('ALARME-15 Trennung vom Newsletter und Datenschutz: eigener Wunsch, keine Brevo-Liste, keine Adresse in Protokollen oder im Repository', () => {
-  const src = read('workers/vu-account/src/alerts.mjs'), sql = read('supabase/prepared/watchlist_alerts.sql').replace(/--[^\n]*/g, '');
+  const src = read('workers/vu-account/src/alerts.mjs'), sql = read(ALERT_SQL).replace(/--[^\n]*/g, '');
   // Kein Kontakt, keine Liste, keine Newsletter-Einwilligung: nur die Transaktionsmail ueber createMailer.
   assert.doesNotMatch(src.replace(/\/\/[^\n]*/g, ''), /brevo\.|marketing|newsletter(?!\.)|listIds|doubleOptin/i);
   assert.doesNotMatch(sql, /marketing_consents|marketing_emails|brevo_/);

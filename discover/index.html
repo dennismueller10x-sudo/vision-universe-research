@@ -54,6 +54,12 @@ d.addEventListener("keydown",function(v){if(v.key==="/"&&!/^(INPUT|TEXTAREA|SELE
 <!-- Farbschema vor dem ersten Bild: Hell oder die ausdruecklich gemerkte dunkle Wahl.
      Dieselbe Logik lebt in /discover/engines/theme.js. -->
 <script>(function(){var w="dark";try{if(localStorage.getItem("vu-discover-theme-v1")==="light")w="light";}catch(e){}var h=document.documentElement;h.setAttribute("data-theme",w);h.setAttribute("data-theme-mode",w);var t=document.querySelector('meta[name="theme-color"]');if(t)t.setAttribute("content",w==="dark"?"#08080a":"#ffffff");})();</script>
+<!-- dx-fw: Absatz im Top-10-Kopf bis zur Schrift verstecken (Ladezeit 06.12.2026, Regeln in discover/ui/reihen.css). Nie bei bekannter Schrift im Cache (Merker 10 min = max-age der Schrift),
+     nie ohne JS, nie laenger als 0,6 s nach DOMContentLoaded (= Seite gezeichnet; die Zugangshuelle schreibt das Dokument, requestAnimationFrame laeuft dort schon vorher) und 3 s absolut; Fehler und fehlendes document.fonts nehmen die Klasse sofort weg. -->
+<script>(function(d,w){var h=d.documentElement,K="vu-inter-seen-v1",gone=false;try{var s=+w.localStorage.getItem(K);if(s&&Date.now()-s<6e5)return}catch(e){}
+function off(ok){if(gone)return;gone=true;h.classList.remove("dx-fw");if(ok){try{w.localStorage.setItem(K,String(Date.now()))}catch(e){}}}
+try{h.classList.add("dx-fw");w.setTimeout(off,3000);if(d.readyState==="loading")d.addEventListener("DOMContentLoaded",function(){w.setTimeout(off,600)});else w.setTimeout(off,600);
+if(d.fonts&&d.fonts.load)d.fonts.load("400 12.5px Inter").then(function(){off(true)},function(){off()});else off()}catch(e){off()}})(document,window);</script>
 <link rel="stylesheet" href="/discover/app.css">
 <link rel="stylesheet" href="/discover/home.css">
 <link rel="stylesheet" href="/discover/ui/featured.css">
@@ -62,7 +68,6 @@ d.addEventListener("keydown",function(v){if(v.key==="/"&&!/^(INPUT|TEXTAREA|SELE
 <link rel="stylesheet" href="/assets/vu-ui.css">
 <link rel="stylesheet" href="/discover/ui/v3.css">
 <link rel="stylesheet" href="/discover/ui/reihen.css">
-<style>/* Ladezeit 06.12.2026: Inter fuer den Discover-Start mit font-display optional statt swap (Schrift ist vorgeladen). Kommt sie nach dem ersten Bild, bleibt es in dieser Ansicht bei der Ersatzschrift: kein Tausch, kein spaeterer groesserer LCP-Kandidat (Live 2x: erster Text 1,56 s, Tausch-Kandidat 3,72 s). Ohne Verzoegerung der Schrift (Cache, schnelle Leitung) bleibt Inter. Die Regel steht nach site-navigation.css und quant.css und gewinnt dadurch. */@font-face{font-family:Inter;src:url(/assets/fonts/inter-latin.woff2) format("woff2");font-weight:100 900;font-display:optional;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}</style>
 <style>.dv2-stock-sk{display:block;width:100%;box-sizing:border-box}.dv2-stock-sk i{display:block;border-radius:16px;background:var(--vu-surface,rgba(127,127,127,.12));margin-top:14px}.dv2-stock-sk .sk-head{height:60px;margin-top:0}.dv2-stock-sk .sk-nav{height:76px}.dv2-stock-sk .sk-chart{height:457px}@media(min-width:768px){.dv2-stock-sk .sk-chart{height:494px}}</style>
 <!-- Maerkte-Stile: erst auf einer #/maerkte-Route geladen (discover/ui/markets.js#ensureStyles), an dieser Stelle der Kaskade. -->
 <template id="dx-markets-css"><link rel="stylesheet" href="/discover/markets.css"></template>

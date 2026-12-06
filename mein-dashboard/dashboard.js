@@ -34,7 +34,7 @@
   var POPULAR = ['NVDA', 'AAPL', 'MSFT', 'AMZN', 'GOOGL', 'META'];
   var SHOWN = 12;
   // Erklärvideos der Willkommensseite und ihr Gesehen-Merker (nur gelesen; geschrieben wird er nur auf /willkommen/).
-  var STORIES = '/willkommen/config/stories.json', SEEN_KEY = 'vu-welcome-seen-v1';
+  var STORIES = '/willkommen/config/stories.json', SEEN_KEY = 'vu-welcome-seen-v1', FILTER_KEY = 'vu-dashboard-event-filter-v1';
 
   // Produktwelten (Reihenfolge wie die Willkommensseite; nur freigegebene Welten).
   var SHORTCUTS = [
@@ -143,7 +143,22 @@
     var period = ctx.meta && ctx.meta.sources && ctx.meta.sources.funds13f && ctx.meta.sources.funds13f.asOf;
     var names = root.STNames && root.STNames.method ? function (cid) { var m = root.STNames.method(cid); return m && m.name; } : null;
     return E.load(fetchJson, fetchGz, Id, stocks, {fundsPeriod: period, names: names})
-      .then(function (data) { ctx.events = E.compose(stocks, data); }, function () { ctx.events = null; });
+      .then(function (data) { ctx.eventSource = {stocks: stocks, data: data}; composeEvents(); }, function () { ctx.eventSource = null; ctx.events = null; });
+  }
+  /* Auswahl, welche Welten unter „Was sich getan hat“ erscheinen (Owner 06.12.2026): gemerkt auf diesem Gerät, wie das
+     Erscheinungsbild; nichts davon geht an den Konto-Dienst. Die Zahlen der Kachel oben folgen der Auswahl. */
+  function hiddenWorlds() {
+    try { return E.hiddenWorlds(JSON.parse(root.localStorage.getItem(FILTER_KEY) || '[]')); } catch (e) { return []; }
+  }
+  function composeEvents() {
+    ctx.events = ctx.eventSource ? E.compose(ctx.eventSource.stocks, ctx.eventSource.data, {hidden: hiddenWorlds()}) : null;
+  }
+  function toggleWorld(world) {
+    var hidden = hiddenWorlds(), i = hidden.indexOf(world);
+    if (i >= 0) hidden.splice(i, 1); else hidden.push(world);
+    try { root.localStorage.setItem(FILTER_KEY, JSON.stringify(E.hiddenWorlds(hidden))); } catch (e) { /* privater Modus: Auswahl gilt bis zum Neuladen nicht */ }
+    composeEvents();
+    MODULES.forEach(function (m) { if (m.id === 'today' || m.id === 'events') m.render(); });
   }
   function loadStories() {
     return fetchJson(STORIES).then(function (d) { ctx.stories = (d && d.stories || []).filter(function (s) { return s && s.id && s.rev; }); }, function () { ctx.stories = null; });
@@ -193,6 +208,20 @@
     return out;
   }
 
+  /* Kursschwellen (konto/alarme.js, Owner 06.12.2026): Das Dashboard steuert bei, was der Abschnitt nicht selbst kennt -
+     den ausgeschriebenen Unternehmensnamen, den letzten veröffentlichten Schluss und das Logo - und startet ihn erst dann. */
+  function startAlarms() {
+    var M = root.VUAlarme;
+    if (!M || !M.start) return;
+    var by = {};
+    views().forEach(function (v) { if (v.ticker) by[v.ticker] = v; });
+    root.VUAlarmeHooks = {
+      name: function (t) { var v = by[t]; return v ? cleanName(v.name) || t : t; },
+      priceText: function (t) { var v = by[t]; return v && v.price ? fmtPrice(v.price) : null; },
+      decorate: function (node, t) { node.appendChild(markup(el('span', {className: 'md-wl-logo'}), U.logo(t))); }
+    };
+    M.start(document);
+  }
   /* Kachel oben (Prototyp: Ring 150 px mit Kennzeile und Wort, Satz, drei Zahlenfelder): wie viele der gezeigten Aktien im Plus
      schlossen (today.js#summary, wie auf /willkommen/), die größte Bewegung, dazu auf der Watchlist, neue Ereignisse, Aktien betroffen. */
   MODULES.push({id: 'today', render: function () {
@@ -283,11 +312,22 @@
     var ul = $('md-feed'), none = $('md-feed-none'), ev = ctx.events, all = views();
     $('md-events').hidden = !all.length;
     ul.textContent = '';
+    var bar = $('md-filter'), hidden = hiddenWorlds();
+    bar.textContent = '';
+    bar.hidden = !ev;
+    if (ev) bar.appendChild(el('span', {className: 'md-filter-h', text: 'Anzeigen:'}));
+    if (ev) E.WORLDS.forEach(function (w) {
+      var on = hidden.indexOf(w) < 0;
+      var b = el('button', {className: 'md-chip' + (on ? ' is-on' : ''), type: 'button', text: E.LABEL[w], 'aria-pressed': on ? 'true' : 'false', 'data-md-world': w});
+      b.addEventListener('click', function () { toggleWorld(w); var again = $('md-filter').querySelector('[data-md-world="' + w + '"]'); if (again) again.focus(); });
+      bar.appendChild(b);
+    });
     if (!ev) { ul.hidden = true; none.hidden = false; none.textContent = 'Die Ereignisse der Welten sind gerade nicht verfügbar.'; $('md-events-count').textContent = ''; return; }
     $('md-events-count').textContent = ev.events ? ev.events + (ev.events === 1 ? ' Ereignis' : ' Ereignisse') : '';
     ul.hidden = !ev.cards.length;
     none.hidden = ev.cards.length > 0;
-    none.textContent = 'Heute gibt es bei deinen Aktien nichts Neues aus den Welten.';
+    none.textContent = hidden.length === E.WORLDS.length ? 'Du hast alle Welten ausgeblendet. Tippe oben auf eine Welt, um ihre Ereignisse wieder zu sehen.'
+      : hidden.length ? 'Heute gibt es bei deinen Aktien nichts Neues aus den gewählten Welten.' : 'Heute gibt es bei deinen Aktien nichts Neues aus den Welten.';
     ev.cards.forEach(function (c) {
       var v = all.filter(function (x) { return x.ticker === c.ticker; })[0] || {ticker: c.ticker}, a = stockAttrs(v, c.name, 'md-fd-h');
       var head = el(a.href ? 'a' : 'div', a, [markup(el('span', {className: 'md-wl-logo'}), U.logo(c.ticker)),
@@ -481,6 +521,7 @@
         // Offene Pro-Bestellung: dezenter Hinweis, keine Umleitung (die Pro-Bestaetigung hat Vorrang nur direkt nach der Anmeldung).
         if (ctx.me && A.proPending(ctx.me, null)) notice('Deine Pro-Bestellung ist noch offen.', 'info', {label: 'Fortsetzen', run: function () { go(A.PRO_CONFIRM); }});
         render();
+        startAlarms();
       });
     });
   }
