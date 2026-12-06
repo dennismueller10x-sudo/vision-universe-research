@@ -2,7 +2,7 @@
  "schemaVersion": "vu-ti-api-3.0.0",
  "resultSchema": "vu-technical-analysis-2.0.0",
  "bundle": "ti-bundle-2.0.0",
- "generatedAt": "2026-12-05T06:13:01.375Z",
+ "generatedAt": "2026-12-06T06:00:01.304Z",
  "methodology": "quant/methodology/technical-intelligence-v2.json",
  "elliott": {
   "engine": "v3",
@@ -12,9 +12,9 @@
  },
  "counts": {
   "daily": 5,
-  "weekly": 4802,
-  "skipped": 785,
-  "shards": 617,
+  "weekly": 4799,
+  "skipped": 784,
+  "shards": 616,
   "identityQuarantined": 13
  },
  "sources": {
@@ -45,17 +45,17 @@
   "markets": "/quant/data/technical-intelligence/v3/markets/index.json"
  },
  "migration": "docs/technical-intelligence/API_V3_MIGRATION.md",
- "runtimeSec": 2194,
+ "runtimeSec": 1418,
  "projection": {
   "version": "elliott-projection-1.3.0",
   "store": "vu-elliott-projection-theses-1.0.0",
   "status": {
    "ABSTAIN": 4474,
-   "NO_PROJECTION": 87,
+   "NO_PROJECTION": 85,
    "AVAILABLE": 32,
    "DATA_INVALID": 195,
    "UNAVAILABLE": 6,
-   "WITHHELD": 18
+   "WITHHELD": 17
   },
   "consumerVisible": 32,
   "types": {
@@ -115,8 +115,8 @@
     },
     "extremeMove": {
      "UP 50-100%": 4,
-     "UP >1000%": 5,
      "DOWN 50-100%": 1,
+     "UP >1000%": 5,
      "UP <50%": 3,
      "UP 500-1000%": 7,
      "UP 100-250%": 9,
@@ -136,8 +136,8 @@
      "6": 1427
     },
     "direction": {
-     "DOWN": 9005,
-     "UP": 7633
+     "UP": 7633,
+     "DOWN": 9005
     },
     "type": {
      "WAVE_C": 11127,
@@ -145,17 +145,17 @@
      "WAVE_5": 485
     },
     "failedSet": {
-     "G2+G3+G4": 4482,
      "G2+G3": 1460,
+     "G2+G3+G4": 4482,
      "G2+G3+G5": 844,
-     "G2+G4+G5": 486,
      "G3+G4+G5": 1181,
      "G2+G3+G4+G5": 2013,
+     "G2+G4+G5": 486,
      "G3+G4": 3004,
      "G4": 503,
-     "G3": 982,
      "G2+G4": 559,
      "G3+G5": 595,
+     "G3": 982,
      "G4+G5": 319,
      "G2+G5": 103,
      "G5": 45,
@@ -163,7 +163,7 @@
     }
    }
   },
-  "splitResolved": 132,
+  "splitResolved": 131,
   "normalAlternative": 32,
   "motiveAlternative": 11,
   "motiveDOWN": 8,
@@ -179,21 +179,21 @@
     "calendar": "US_EQUITY"
    },
    "reference": "2026-12-04",
-   "titles": 4807,
+   "titles": 4804,
    "states": {
-    "FRESH": 4779,
+    "FRESH": 4777,
     "DELAYED": 10,
-    "STALE": 17,
+    "STALE": 16,
     "NON_TRADING": 1
    },
    "reasons": {
-    "REFRESH_STOPPED": 27,
+    "REFRESH_STOPPED": 26,
     "SECURITY_INACTIVE": 1
    },
    "reasonsKnown": 1,
    "delayedWithNotice": 10,
    "affected": {
-    "titles": 18,
+    "titles": 17,
     "primary": 14,
     "alternative": 12,
     "motiveAlternative": 1,
@@ -202,8 +202,8 @@
     "consumerVisibleProjections": 0
    },
    "ageBuckets": {
-    "0-3": 4785,
-    "11-20": 5,
+    "0-3": 4783,
+    "11-20": 4,
     ">40": 4,
     "4-5": 5,
     "21-40": 3,
@@ -219,23 +219,22 @@
     "MSGS",
     "NWE",
     "PASG",
-    "PHGE",
     "PLCE",
+    "PHGE",
     "RLYB",
-    "TCBIO",
-    "UTZ",
     "UUU",
     "VBNK",
     "VAL",
-    "WALD"
+    "WALD",
+    "UTZ"
    ],
    "systemic": {
-    "share": 0.0037,
+    "share": 0.0035,
     "maxShare": 0.2,
     "systemic": false
    }
   },
-  "lifecycleEvents": 70,
+  "lifecycleEvents": 0,
   "tracked": 478
  },
  "markets": {

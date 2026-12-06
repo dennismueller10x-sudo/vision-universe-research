@@ -52,7 +52,19 @@ test("FM-5 · Stufen des jüngsten Tagesstands = Stufen der Live-Datei (gleiche 
   const first = JSON.parse(gunzipSync(readFileSync(join(live, sample[0]))));
   const day = list.includes(first.asOf) ? first.asOf : null;
   if (!day || first.methodologyVersion !== series) return; /* Historie und Live-Datei auf anderem Stand: nichts zu vergleichen */
-  const bands = FM.bandsOf(JSON.parse(gunzipSync(readFileSync(join(ROOT, FM.HISTORY_DIR, series, day + ".json.gz")))));
+  const snap = JSON.parse(gunzipSync(readFileSync(join(ROOT, FM.HISTORY_DIR, series, day + ".json.gz"))));
+  /* Ein veroeffentlichter Tagesstand wird nie ueberschrieben (build-factor-evidence.mjs). Rechnet ein spaeterer Lauf denselben
+     Stichtag anders (neues Produktuniversum oder neue Fundamentaldaten verschieben die Perzentile; 05.12.2026: Eignungslauf 15:48,
+     4635 von 5727 Zeilen), weicht die Live-Datei bewusst ab und der Erzeuger weist das als recomputationDrift aus. Dann gilt: die
+     Abweichung ist ausgewiesen und betrifft genau diesen Tagesstand - Gleichheit der Stufen gilt erst wieder ab dem naechsten Stichtag. */
+  const drift = JSON.parse(readFileSync(join(live, "summary.json"), "utf8")).snapshotHistory?.recomputationDrift;
+  if (drift && drift.asOf === day) {
+    assert.equal(drift.publishedHash, snap.contentHash, "ausgewiesene Abweichung bezieht sich auf den committeten Tagesstand");
+    assert.notEqual(drift.recomputedHash, snap.contentHash);
+    assert.ok(drift.rowsDiffering > 0 && drift.rowsDiffering <= drift.rowsTotal);
+    return;
+  }
+  const bands = FM.bandsOf(snap);
   let n = 0;
   for (const f of sample) {
     const j = JSON.parse(gunzipSync(readFileSync(join(live, f))));

@@ -31,12 +31,13 @@ class _NullClient:
         raise AssertionError("no network in tests")
 
 
-def derived_for(cik, flows):
+def derived_for(cik, flows, industry=None, sic=None):
     registry = MetricRegistry.load()
     builder, _ = standard_company(cik, build_year_ends(date(2018, 12, 31), 8),
                                   lambda year: 1000.0 * (year - 2017), flow_concepts=flows)
     raw = list(SECProvider(client=_NullClient()).iter_raw_facts(builder.company_facts()))
-    result = normalize_company(str(cik).zfill(10), raw, registry, filing_metadata=builder.filings)
+    result = normalize_company(str(cik).zfill(10), raw, registry, filing_metadata=builder.filings,
+                               industry=industry, sic=sic)
     return reconstruct(PeriodResolver(result.factbook, registry), 2025, "FY", date(2026, 3, 1))
 
 
@@ -60,6 +61,19 @@ class EbitdaFromPretaxTests(unittest.TestCase):
     def test_without_depreciation_still_no_ebitda(self):
         d = derived_for(3200000004, NO_OI + (INTEREST,))
         self.assertFalse(d["ebitda"].available)
+
+    def test_not_for_banks_and_insurers(self):
+        # Formel 1.5.1: Zinsaufwand ist bei Banken und Versicherern operativ (JPM hatte so ein EV/EBITDA).
+        for industry in ("BANK", "INSURER"):
+            d = derived_for(3200000005, NO_OI + (DA, INTEREST), industry=industry)
+            self.assertFalse(d["ebitda"].available, industry)
+        self.assertTrue(derived_for(3200000006, NO_OI + (DA, INTEREST), industry="REIT")["ebitda"].available)
+
+    def test_not_for_lenders_brokers_and_bdcs(self):
+        # Formel 1.5.2: Kreditgeber (6199), Broker-Haendler (6211), Investmentgesellschaften/BDCs (6726).
+        for sic in ("6199", "6211", "6726"):
+            self.assertFalse(derived_for(3200000007, NO_OI + (DA, INTEREST), sic=sic)["ebitda"].available, sic)
+        self.assertTrue(derived_for(3200000008, NO_OI + (DA, INTEREST), sic="6282")["ebitda"].available)
 
 
 if __name__ == "__main__":
@@ -85,3 +99,22 @@ class EbitdaFromPretaxConsumerTests(unittest.TestCase):
             + ttm["pretax_income"]["v"] / 0.24 * 0.02
         self.assertAlmostEqual(ttm["ebitda"]["v"], expected, places=4)
         self.assertIn("ebitda", bundle["annual"])
+
+    def test_ttm_not_for_banks(self):
+        from quant.sec import consumer
+        registry = MetricRegistry.load()
+        builder, _ = standard_company(2000000092, build_year_ends(date(2013, 12, 31), 13),
+                                      lambda year: 1000.0 * (year - 2010), flow_concepts=NO_OI + (DA, INTEREST))
+        bundle = consumer.build_consumer_bundle(2000000092, builder.company_facts("BANK"), registry,
+                                                as_of="2026-09-14", tickers=["BNKX"], industry="BANK")
+        self.assertNotIn("ebitda", bundle["ttm"])
+        self.assertNotIn("ebitda", bundle["annual"])
+
+    def test_ttm_not_for_lenders(self):
+        from quant.sec import consumer
+        registry = MetricRegistry.load()
+        builder, _ = standard_company(2000000093, build_year_ends(date(2013, 12, 31), 13),
+                                      lambda year: 1000.0 * (year - 2010), flow_concepts=NO_OI + (DA, INTEREST))
+        bundle = consumer.build_consumer_bundle(2000000093, builder.company_facts("LENDER"), registry,
+                                                as_of="2026-09-14", tickers=["LNDX"], sic="6199")
+        self.assertNotIn("ebitda", bundle["ttm"])

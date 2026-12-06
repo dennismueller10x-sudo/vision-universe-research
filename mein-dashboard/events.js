@@ -148,8 +148,18 @@
    * data:   {technical: {T: {rec, labels}}, technicalAsOf, quant, stSummary, stViews: {T: views}, stNames(cid), membership, fundsPeriod}
    * Eine Karte nur, wenn die Aktie mindestens ein Ereignis mit Datum hat; Discover ergänzt nur.
    */
-  function compose(stocks, data) {
-    var d = data || {}, cards = [];
+  /** Rein: gemerkte Auswahl -> Liste ausgeblendeter Welten (nur bekannte, jede einmal). Alles andere zählt nicht. */
+  function hiddenWorlds(value) {
+    var list = Array.isArray(value) ? value : [];
+    return WORLDS.filter(function (w) { return list.indexOf(w) >= 0; });
+  }
+  /**
+   * compose(stocks, data, {hidden: [Welt, ...]}): Ausgeblendete Welten (Auswahl im Dashboard, Owner 06.12.2026) liefern
+   * keine Zeile; eine Aktie, der danach kein Ereignis von heute bleibt, bekommt keine Karte und zählt nicht.
+   */
+  function compose(stocks, data, opts) {
+    var d = data || {}, cards = [], hidden = hiddenWorlds(opts && opts.hidden);
+    var shown = function (r) { return hidden.indexOf(r.world) < 0; };
     (stocks || []).forEach(function (s) {
       var t = s && s.ticker;
       if (!t) return;
@@ -158,9 +168,9 @@
         technical(tech && tech.rec, tech && tech.labels, d.technicalAsOf),
         elliott(d.elliott, t),
         quant(d.quant, t),
-        supertrader(d.stSummary, d.stViews && d.stViews[t], t, d.stNames));
+        supertrader(d.stSummary, d.stViews && d.stViews[t], t, d.stNames)).filter(shown);
       if (!rows.length) return;
-      rows = rows.concat(hedgefonds(s.funds13f, d.fundsPeriod), discover(d.membership, t));
+      rows = rows.concat(hedgefonds(s.funds13f, d.fundsPeriod), discover(d.membership, t)).filter(shown);
       rows.sort(function (a, b) { return WORLDS.indexOf(a.world) - WORLDS.indexOf(b.world); });
       rows.forEach(function (r) { r.label = LABEL[r.world]; });
       cards.push({ ticker: t, name: s.name || t, priceText: s.priceText || '', changePct: s.changePct, href: s.href || null, rows: rows });
@@ -209,6 +219,6 @@
     });
   }
 
-  return Object.freeze({ PATHS: PATHS, WORLDS: WORLDS, ROW_TITLES: ROW_TITLES, weekdaysBetween: weekdaysBetween,
+  return Object.freeze({ PATHS: PATHS, WORLDS: WORLDS, LABEL: LABEL, hiddenWorlds: hiddenWorlds, ROW_TITLES: ROW_TITLES, weekdaysBetween: weekdaysBetween,
     technical: technical, elliott: elliott, quant: quant, supertrader: supertrader, hedgefonds: hedgefonds, discover: discover, compose: compose, load: load });
 });

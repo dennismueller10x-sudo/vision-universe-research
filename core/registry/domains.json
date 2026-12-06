@@ -22,11 +22,11 @@
       "timestamp": ["generatedAt"],
       "records": "decisions",
       "role": "Produktuniversum: je Ticker eine Eignungsentscheidung (securityId, Klasse, Boerse, aktiv). Kanonische Universumsquelle (scripts/market/universe-source.mjs).",
-      "producer": "scripts/market/build-us-eligibility.mjs (aus us-security-master.json)",
+      "producer": "scripts/market/build-us-eligibility.mjs (aus us-security-master.json); Aufnahmen je Lauf (eligibility-admissions.json): scripts/market/record-eligibility-admissions.mjs",
       "workflow": "security-master-eligibility.yml",
       "schedule": "nach dem Security-Master-Lauf (mittwochs), mit Gate (scripts/core/eligibility-gate.mjs); manuell per workflow_dispatch",
       "freshness": { "kind": "hours", "warnAfter": 336, "staleAfter": 840 },
-      "consumers": ["market-data-refresh (Abrufumfang)", "build-market-factors", "build-discover-data", "build-capability-matrix", "screener", "supertrader (indirekt ueber Discover)"],
+      "consumers": ["market-data-refresh (Abrufumfang)", "build-market-factors", "build-discover-data", "build-capability-matrix", "screener", "supertrader (indirekt ueber Discover)", "company-intelligence universe-regression (belegter Zuwachs, eligibility-admissions.json)"],
       "knownGaps": ["Identitaet ist tickerbasiert (ADR-001)."]
     },
     {
@@ -445,7 +445,7 @@
       "role": "Indizes, Zinsen, Rohstoffe, FX und Market Pulse.",
       "producer": "scripts/market/ingest-multi-asset.mjs, build-market-pulse.mjs",
       "workflow": "multi-asset-data.yml",
-      "schedule": "alle 3 Stunden",
+      "schedule": "alle 3 Stunden und nach jedem gruenen Marktdaten-Refresh (workflow_run, nur main)",
       "freshness": { "kind": "hours", "warnAfter": 8, "staleAfter": 26 },
       "consumers": ["Discover (Maerkte)", "Startseite"]
     },
