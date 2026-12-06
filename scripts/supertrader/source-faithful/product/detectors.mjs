@@ -31,8 +31,9 @@ import { HOLY_GRAIL_RESEARCH_ADAPTER, HG_REFERENCE_CONFIG } from '../research/ho
 import { sepaSetupAt, powerPlaySetupAt, entryEligibility, REFERENCE_CONFIG as MIN_REFERENCE_CONFIG, MODEL_ASSUMPTIONS as MIN_MODEL_ASSUMPTIONS } from '../research/minervini-lifecycle.mjs';
 import { epChartCandidate, EP_REFERENCE_CONFIG } from '../research/kk-ep-lifecycle.mjs';
 import { psChartCandidate, PS_REFERENCE_CONFIG } from '../research/kk-ps-study.mjs';
+import { technoGate } from './techno-rules.mjs';
 
-export const DETECTORS_VERSION = 'sf8-detectors-1.1.0'; // 1.1.0 (Owner 29.11.2026): Weinstein mit Gruppenregel WEIN-SF-GROUP
+export const DETECTORS_VERSION = 'sf8-detectors-1.2.0'; // 1.1.0 (Owner 29.11.2026): Weinstein mit Gruppenregel WEIN-SF-GROUP; 1.2.0 (Owner 06.12.2026): Auswahl und Marktlage bei Darvas, BGU, Kullamägi Breakout (product/techno-rules.mjs)
 /**
  * KK-SF-BO-MOMENTUM ist im Vertrag eine RANGFOLGE (gate: false, GC-KK-MOMENTUM-RANK-NOT-GATE). Owner-Entscheidung O-6
  * (26.10.2026): ein bestes 1/3/6-Monats-Perzentil >= 98 im Forschungsuniversum darf als GETRENNTE, ausdrücklich
@@ -357,13 +358,26 @@ function detectHolyGrail(sec) {
   };
 }
 
+/**
+ * Quellregeln Auswahl und Marktlage (1.2.0, product/techno-rules.mjs): ein erkanntes Muster wird nur Kandidat, wenn die
+ * Regeln der Strategie erfüllt sind; sonst NONE mit dem ersten verfehlten Kriterium. Der Tageslauf (runPipeline) gibt
+ * ctx.techno immer mit (fehlende Daten = nicht erfüllt); ein Aufruf ohne ctx.techno prüft nur das Muster (Detektor-Tests).
+ */
+const withTechno = (strategyId, detect) => (sec, ctx) => {
+  const det = detect(sec, ctx);
+  if (!det.detected || !ctx?.techno) return det;
+  const g = technoGate(strategyId, { ...ctx.techno, groupTrend: ctx.groupTrend ?? null, asOf: ctx.asOf });
+  if (!g.pass) return NONE(strategyId, `TECHNO_${g.failed[0]}`, { technoFailed: g.failed });
+  return { ...det, setupRules: [...det.setupRules, ...g.ruleIds.map((ruleId) => ({ ruleId, met: true }))] };
+};
+
 /** Strategie -> Detektor (Reihenfolge C01 … C13). */
 export const DETECTORS = Object.freeze({
-  SF_TURTLE_S1: detectTurtle('S1'), SF_TURTLE_S2: detectTurtle('S2'), SF_DARVAS_BOX: detectDarvas,
+  SF_TURTLE_S1: detectTurtle('S1'), SF_TURTLE_S2: detectTurtle('S2'), SF_DARVAS_BOX: withTechno('SF_DARVAS_BOX', detectDarvas),
   SF_WEINSTEIN_INVESTOR: detectWeinstein('INVESTOR'), SF_WEINSTEIN_TRADER: detectWeinstein('TRADER'),
   SF_MINERVINI_SEPA_VCP: detectSepa, SF_MINERVINI_POWER_PLAY: detectPowerPlay,
-  SF_KK_BREAKOUT: detectKkBreakout, SF_KK_EPISODIC_PIVOT: detectEp, SF_KK_PARABOLIC_SHORT: detectPs,
-  SF_MOKA_POCKET_PIVOT: detectPocketPivot, SF_MOKA_BUYABLE_GAP_UP: detectBgu, SF_RASCHKE_HOLY_GRAIL: detectHolyGrail,
+  SF_KK_BREAKOUT: withTechno('SF_KK_BREAKOUT', detectKkBreakout), SF_KK_EPISODIC_PIVOT: detectEp, SF_KK_PARABOLIC_SHORT: detectPs,
+  SF_MOKA_POCKET_PIVOT: detectPocketPivot, SF_MOKA_BUYABLE_GAP_UP: withTechno('SF_MOKA_BUYABLE_GAP_UP', detectBgu), SF_RASCHKE_HOLY_GRAIL: detectHolyGrail,
 });
 
 /** KK-005-Querschnitt am Stichtag über alle bewertbaren Titel (Rangfolge, kein Ausschluss). */

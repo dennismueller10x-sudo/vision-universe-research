@@ -37,6 +37,7 @@ import { checkInputs, GATE_STATUS } from './input-gate.mjs';
 import { loadPriceReference, truncateReference } from './price-parity.mjs';
 const Identity = createRequire(import.meta.url)('../../../../core/identity.js');
 import { benchmarkWeekly } from '../methods/weinstein.mjs';
+import { leadershipIndex, marketStates, loadFundamentals, TECHNO_LIVE_RULES } from './techno-rules.mjs';
 
 export const PIPELINE_VERSION = 'sf8-candidate-pipeline-1.0.0';
 export const OUTPUT_SCHEMA = 'supertrader-sf8-candidates-1.0.0';
@@ -49,12 +50,21 @@ function loadBenchmark(root, asOf) {
   const daily = pts.map(([d, c]) => ({ date: String(d).slice(0, 10), open: c, high: c, low: c, close: c, volume: 0 }));
   return daily.length ? benchmarkWeekly(daily) : null;
 }
+/**
+ * SPY-Tagesschlüsse für die Marktlage (product/techno-rules.mjs#marketStates): veröffentlichte Tagesreihe des Benchmarks
+ * (discover-series, Identität über core/identity.js, ADR-001/002); die Multi-Asset-Reihe ist nicht täglich aktuell.
+ */
+function loadBenchmarkDaily(asOf) {
+  const ref = truncateReference(loadPriceReference(Identity.securityIdForTicker('SPY')), asOf);
+  if (!ref || !Array.isArray(ref.points)) return null;
+  return ref.points.map((p) => (Array.isArray(p) ? { date: String(p[0]).slice(0, 10), close: p[1] } : { date: String(p.date).slice(0, 10), close: p.close }));
+}
 
 /**
  * Reiner Kern der Pipeline (ohne Schreiben): liefert { index, strategies } für eine geladene Eingabe.
  * Eingabe: securities (Research-Form mit meta), asOf, calendar, continuity, weeklyOf(id), bench, readiness.
  */
-export function runPipeline({ securities: input, rejectedInputs = [], asOf, calendar, continuity, weeklyOf = () => null, priceReferenceOf, bench = null, readiness = loadSf6Readiness(), sourceFiles = [], universeInfo = null }) {
+export function runPipeline({ securities: input, rejectedInputs = [], asOf, calendar, continuity, weeklyOf = () => null, priceReferenceOf, bench = null, benchDaily = null, fundamentalsOf = () => null, technoRules = true, readiness = loadSf6Readiness(), sourceFiles = [], universeInfo = null }) {
   // kanonische Reihenfolge (Ticker), damit Hashes und Zählungen nicht von der Ladereihenfolge abhängen
   // V4: ohne Quelle der veröffentlichten Preiswahrheit läuft keine Bewertung (fail closed, kein stiller Pass)
   if (typeof priceReferenceOf !== 'function') throw new Error('SF8_PRICE_REFERENCE_SOURCE_REQUIRED');
@@ -71,15 +81,20 @@ export function runPipeline({ securities: input, rejectedInputs = [], asOf, cale
   // KK-005-Querschnitt nur über bewertbare Titel mit Balken am Stichtag (fail closed: veraltete Titel zählen nicht mit)
   const momentum = momentumIndex(evaluable.filter((s) => dqById.get(s.id).checks.some((c) => c.id === 'LIQUIDITY_RESEARCH_UNIVERSE' && c.status === 'PASS')), asOf);
   const groupTrend = groupTrendIndex(evaluable, weeklyOf, { decisionWeek: isoWeekKey(nextSession) });
+  // Auswahl und Marktlage (detectors 1.2.0): Branchenführung über die bewertbaren Titel, Marktlage aus SPY am Stichtag,
+  // Quartalszahlen je Emittent; fehlt etwas, ist die Regel nicht erfüllt (fail closed). technoRules: false nur für die
+  // Muster-Tests der eingefrorenen Golden-Reihen (ohne Branche, SPY und SEC-Zahlen); der Tageslauf prüft immer.
+  const leadership = leadershipIndex(evaluable, asOf), market = marketStates(benchDaily, asOf);
   const views = new Map(STRATEGY_CATALOG.map((c) => [c.strategyId, []])), records = new Map(STRATEGY_CATALOG.map((c) => [c.strategyId, []]));
-  const rejected = [], historyShort = {}, detectedCount = {}, readingsOf = new Map();
+  const rejected = [], historyShort = {}, detectedCount = {}, readingsOf = new Map(), technoBlocked = {};
+  const fundCache = new Map(), fundOf = (s) => { if (!fundCache.has(s.id)) fundCache.set(s.id, fundamentalsOf(s) ?? null); return fundCache.get(s.id); };
   for (const s of evaluable) {
     const dq = dqById.get(s.id), weekly = weeklyOf(s.id), common = commonFeatures(s.bars), ish = inputsSha256(s);
     for (const c of STRATEGY_CATALOG) {
       const h = assessStrategyHistory(c.strategyId, s.bars);
       if (h.status !== 'PASS') { historyShort[c.strategyId] = (historyShort[c.strategyId] || 0) + 1; continue; }
-      const det = DETECTORS[c.strategyId](s, { dq, weekly, momentum, nextSession, benchWeekly: bench, asOf, listingStart: s.meta?.listingStart ?? null, groupTrend: groupTrend.get(s.id) ?? null });
-      if (!det.detected) continue;
+      const det = DETECTORS[c.strategyId](s, { dq, weekly, momentum, nextSession, benchWeekly: bench, asOf, listingStart: s.meta?.listingStart ?? null, groupTrend: groupTrend.get(s.id) ?? null, techno: technoRules ? { leadership: leadership.get(s.id) ?? null, market, get fund() { return fundOf(s); } } : null });
+      if (!det.detected) { if (det.technoFailed) { const t = (technoBlocked[c.strategyId] ||= {}); t[det.technoFailed[0]] = (t[det.technoFailed[0]] || 0) + 1; } continue; }
       detectedCount[c.strategyId] = (detectedCount[c.strategyId] || 0) + 1;
       const r = buildCandidate({ det, sec: s, dq, asOf, nextSession, inputsSha256: ish, readiness, ceilings, common, meta: s.meta });
       if (!r) continue;
@@ -97,9 +112,10 @@ export function runPipeline({ securities: input, rejectedInputs = [], asOf, cale
     strategies.push({
       ...c, ceiling: ceilings.get(c.strategyId), primaryState: cand.primaryState ?? null, measurementClass: cand.measurementClass ?? null, liveReadiness: 'LIVE_NOT_APPROVED',
       engine: ENGINES[c.strategyId], dataNeeds: STRATEGY_DATA_NEEDS[c.strategyId], sortOrder: order,
+      ...(technoRules && TECHNO_LIVE_RULES[c.strategyId] ? { marketGate: { rule: TECHNO_LIVE_RULES[c.strategyId].market, on: market[TECHNO_LIVE_RULES[c.strategyId].market] === true, asOf: market.asOf, status: market.status } } : {}),
       rules: (({ mechanicalSetupRules, discretionaryRules, ambiguousRules, dataBlockedRules }) => ({ mechanicalSetupRules, discretionaryRules, ambiguousRules, dataBlockedRules }))(ruleClasses(c.strategyId)),
       readings: readingsOf.get(c.strategyId) ?? [],
-      counts: { detected: detectedCount[c.strategyId] || 0, published: ranked.length, byStage, historyTooShort: historyShort[c.strategyId] || 0, rejected: rejected.filter((r) => r.strategyId === c.strategyId).length },
+      counts: { detected: detectedCount[c.strategyId] || 0, published: ranked.length, byStage, historyTooShort: historyShort[c.strategyId] || 0, ...(technoBlocked[c.strategyId] ? { technoBlocked: technoBlocked[c.strategyId] } : {}), rejected: rejected.filter((r) => r.strategyId === c.strategyId).length },
       detail: { asOf, views: ranked, records: ranked.map((v) => recById.get(v.recordId)) },
     });
     for (const v of ranked) rows.push({ c: v.candidateId, t: v.ticker, n: v.companyName, s: v.stage, r: v.rank, pd: v.pivot?.distance ?? null, v: v.trend?.volumeVs50d ?? null, m: v.trend?.ret63 ?? null, q: v.dataQuality.status, sh: v.shard, x: v.close });
@@ -180,7 +196,7 @@ async function main() {
     console.log(`[sf8-candidates] Eingangsprüfung ${gate.status}: Stand ${gate.asOf}, erwartet ${gate.expectedSession}${gate.missing.length ? ', fehlt ' + gate.missing.join(',') : ''}${gate.staleSources?.length ? ', veraltet ' + gate.staleSources.map((x) => `${x.source} (${x.generatedAt ?? 'ohne Datum'}, max. ${x.maxDays} Tage)`).join(', ') : ''}`);
     if (gate.status !== GATE_STATUS.CURRENT) process.exit(3);
   }
-  const res = runPipeline({ securities, rejectedInputs: loaded.rejected, asOf, calendar, continuity, weeklyOf: (id) => loadWeeklyCloses(id), priceReferenceOf: arg('--as-of') ? (id) => truncateReference(loadPriceReference(id), asOf) : (id) => loadPriceReference(id), bench: loadBenchmark(ROOT, asOf), sourceFiles: loaded.sourceFiles, universeInfo: { id: universe.universeId, symbols: universe.symbols.size, excludedNonStock: universe.excluded.length, withDailySeries: loaded.securities.length } });
+  const res = runPipeline({ securities, rejectedInputs: loaded.rejected, asOf, calendar, continuity, weeklyOf: (id) => loadWeeklyCloses(id), priceReferenceOf: arg('--as-of') ? (id) => truncateReference(loadPriceReference(id), asOf) : (id) => loadPriceReference(id), bench: loadBenchmark(ROOT, asOf), benchDaily: loadBenchmarkDaily(asOf), fundamentalsOf: (s) => loadFundamentals(s.meta?.cik, { root: ROOT }), sourceFiles: loaded.sourceFiles, universeInfo: { id: universe.universeId, symbols: universe.symbols.size, excludedNonStock: universe.excluded.length, withDailySeries: loaded.securities.length } });
   lap.pipeline = Date.now() - t0 - lap.load;
   const prev = arg('--previous') && fs.existsSync(path.join(arg('--previous'), 'index.json')) ? JSON.parse(fs.readFileSync(path.join(arg('--previous'), 'index.json'), 'utf8')) : null;
   res.index.changes = diffAgainst(prev, res.index);

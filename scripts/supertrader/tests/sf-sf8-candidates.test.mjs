@@ -35,7 +35,8 @@ const WEEKLY = new Map(F.securities.map((s) => [s.id, s.weekly.map(([date, close
 // veröffentlichte Preiswahrheit (V4) aus den eingefrorenen, unveränderten Reihen; Abweichungen testet sf-sf8-price-parity
 const REFERENCE = new Map(securities().map((s) => [s.id, referenceFromBars(s)]));
 const refAt = (asOf) => (id) => truncateReference(REFERENCE.get(id) ?? null, asOf);
-const run = (secs = securities(), asOf = F.asOf) => runPipeline({ securities: secs, asOf, calendar: CAL, continuity: { bySecurityId: new Map() }, weeklyOf: (id) => WEEKLY.get(id) ?? null, priceReferenceOf: refAt(asOf), readiness: READINESS });
+const run = (secs = securities(), asOf = F.asOf) => runPipeline({ securities: secs, asOf, calendar: CAL, continuity: { bySecurityId: new Map() }, weeklyOf: (id) => WEEKLY.get(id) ?? null, priceReferenceOf: refAt(asOf), readiness: READINESS, technoRules: false });
+// technoRules: false - die Golden-Reihen pruefen die Muster; Auswahl und Marktlage (detectors 1.2.0) prueft SF8-TECHNO
 const RES = run();
 const views = () => RES.strategies.flatMap((s) => s.detail.views);
 const records = () => RES.strategies.flatMap((s) => s.detail.records);
