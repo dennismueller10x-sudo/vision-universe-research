@@ -42,8 +42,11 @@ const TICKER = /^[A-Z0-9.\-]{1,24}$/;
 
 export const enabled = cfg => cfg?.alerts?.enabled === true;
 function assertEnabled(ctx) { if (!enabled(ctx.cfg)) throw new HttpError(404, 'ALERTS_NOT_ACTIVATED'); }
-// Mail geht nur mit Absender, Brevo-Schluessel und Signaturschluessel fuer den Abmeldelink.
-export const mailReady = (cfg, mailer) => Boolean(mailer?.configured && cfg?.alerts?.linkSecret);
+// Zustellweg E-Mail: eigener Schalter (VU_ALERT_EMAIL_ENABLED). Aus (Owner 06.12.2026): nur Kursschwellen, keine Mail.
+export const emailEnabled = cfg => enabled(cfg) && cfg?.alerts?.emailEnabled === true;
+function assertEmailEnabled(ctx) { if (!emailEnabled(ctx.cfg)) throw new HttpError(404, 'ALERT_EMAIL_NOT_ACTIVATED'); }
+// Mail geht nur mit eingeschaltetem Zustellweg, Absender, Brevo-Schluessel und Signaturschluessel fuer den Abmeldelink.
+export const mailReady = (cfg, mailer) => Boolean(emailEnabled(cfg) && mailer?.configured && cfg?.alerts?.linkSecret);
 
 // ------------------------------------------------------------------ Eingaben
 export function emailTypes(value) {
@@ -121,7 +124,7 @@ const thresholdOut = t => ({id: t.id, instrumentId: t.instrument_id ?? t.instrum
   triggeredAt: (t.triggered_at ?? t.triggeredAt) || null, triggeredDate: (t.triggered_date ?? t.triggeredDate) || null,
   triggeredClose: (t.triggered_close ?? t.triggeredClose) == null ? null : Number(t.triggered_close ?? t.triggeredClose),
   createdAt: (t.created_at ?? t.createdAt) || null});
-const emailOut = (ctx, user, s) => ({available: mailReady(ctx.cfg, ctx.mailer), address: user.email || null,
+const emailOut = (ctx, user, s) => ({enabled: emailEnabled(ctx.cfg), available: mailReady(ctx.cfg, ctx.mailer), address: user.email || null,
   types: (s && (s.types || {})) || {}, consentedAt: (s && (s.consented_at ?? s.consentedAt)) || null,
   unsubscribedAt: (s && (s.unsubscribed_at ?? s.unsubscribedAt)) || null,
   consent: CONSENT, maxPerDay: 1, hourUtc: ctx.cfg.alerts.mailHourUtc});
@@ -149,6 +152,7 @@ export async function overview(ctx) {
 // Wortlauts (CONSENT.text) in derselben Anfrage; Ausschalten geht immer.
 export async function setEmail(ctx) {
   assertEnabled(ctx);
+  assertEmailEnabled(ctx);
   const user = await requireUser(ctx);
   await ctx.limit('alerts', user.id);
   const body = await readJson(ctx.request);
@@ -201,7 +205,7 @@ export async function unsubscribeUrl(cfg, userId) {
 }
 // -> Konto-Kennung, wenn Kennung und Signatur stimmen, sonst null.
 export async function verifyUnsubscribe(cfg, userId, token) {
-  if (!cfg?.alerts?.linkSecret || typeof userId !== 'string' || !UUID.test(userId) || typeof token !== 'string' || !/^[a-f0-9]{64}$/.test(token)) return null;
+  if (!emailEnabled(cfg) || !cfg?.alerts?.linkSecret || typeof userId !== 'string' || !UUID.test(userId) || typeof token !== 'string' || !/^[a-f0-9]{64}$/.test(token)) return null;
   return timingSafeEqual(await unsubscribeToken(cfg.alerts.linkSecret, userId), token) ? userId : null;
 }
 

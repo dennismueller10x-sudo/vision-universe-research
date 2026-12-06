@@ -34,7 +34,10 @@ const newsletter = process.argv.includes('--newsletter')
 // In Produktion bleibt der Schalter in wrangler.toml "false"; Rolle backtest_reviewer nur ueber /__dev/backtest-reviewer.
 const backtestReview = process.argv.includes('--backtest-review') ? {VU_BACKTEST_REVIEW_ENABLED: 'true'} : {};
 const env = await createEnvironment({site: origin, api: origin, checkoutBase: `${origin}/__dev/checkout`, portalBase: `${origin}/__dev/portal`,
+  // Kursschwellen wie in Produktion (wrangler.toml seit 06.12.2026): an, Zustellweg E-Mail aus. Ohne das fragte die
+  // Oberflaeche (ALARME_KONTO) einen ausgeschalteten Dienst und der Browser meldete je Seite einen 404.
   envOverrides: {VU_COOKIE_SECURE: 'false', VU_ALLOWED_ORIGINS: origin, STRIPE_CHECKOUT_HOSTS: 'localhost',
+    VU_WATCHLIST_ALERTS_ENABLED: 'true', VU_ALERT_EMAIL_ENABLED: 'false',
     ...(['public', 'testers', 'off'].includes(checkoutAccess) ? {VU_CHECKOUT_ACCESS: checkoutAccess} : {}), ...newsletter, ...backtestReview}});
 const {sim} = env.stripe;
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));

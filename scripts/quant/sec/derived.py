@@ -59,6 +59,20 @@ PASS_THROUGH_METRICS = ("gross_profit", "total_debt")
 
 # Registry-Branchen, deren Zinsaufwand operativ ist (kein EBIT aus dem Vorsteuerergebnis).
 FINANCIAL_INDUSTRIES = ("BANK", "INSURER")
+# Formel 1.5.2: Kreditgeber (SIC 6199), Broker-Haendler (6211) und Investmentgesellschaften/BDCs (6726)
+# haben Zinsaufwand im operativen Geschaeft wie Banken; kein EBITDA aus "Vorsteuerergebnis + Zinsen".
+INTEREST_OPERATING_SIC = ((6199, 6199), (6211, 6211), (6726, 6726))
+
+
+def interest_is_operating(factbook):
+    """Bank, Versicherer oder SIC mit operativem Zinsaufwand (INTEREST_OPERATING_SIC)."""
+    if getattr(factbook, "industry", None) in FINANCIAL_INDUSTRIES:
+        return True
+    try:
+        code = int(str(getattr(factbook, "sic", None) or "").strip())
+    except ValueError:
+        return False
+    return any(low <= code <= high for low, high in INTEREST_OPERATING_SIC)
 
 
 def _quality(inputs):
@@ -250,7 +264,7 @@ def reconstruct(resolver, fiscal_year, fiscal_period, as_of,
     # Nicht fuer Banken und Versicherer (Formel 1.5.1): Dort ist der Zinsaufwand Kosten des Kerngeschaefts
     # (Einlagen, Policen), ein EBIT "vor Zinsen" waere kein operatives Ergebnis, und EV/EBITDA ist fuer sie
     # nicht definiert. Ihr EBITDA bleibt ohne gemeldetes operatives Ergebnis unavailable.
-    financial = getattr(resolver.factbook, "industry", None) in FINANCIAL_INDUSTRIES
+    financial = interest_is_operating(resolver.factbook)
     if read("operating_income").available or financial:
         emit("ebitda", ("operating_income", "depreciation_and_amortization"),
              lambda op, da: op + da)

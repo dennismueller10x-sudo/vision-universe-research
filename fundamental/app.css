@@ -1225,3 +1225,6 @@ html[data-theme=dark] #fu-main[data-view=company] .fu-fin-per [data-p]:not([aria
   #fu-main[data-view=company] .fu-chap.fu-k2-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:28px}
   #fu-main[data-view=company] .fu-k2-list li:nth-last-child(2):nth-child(odd) a{border-bottom:0}
 }
+/* Bewertungstabelle: Fussnote je Luecke mit Grund (Owner 05.12.2026: kein leeres Feld ohne Erklaerung) */
+.fu-gapnote { font-size: .7em; margin-left: 2px; color: var(--vu-muted); }
+.fu-gapnotes { list-style: none; margin: 8px 0 0; padding: 0; font-size: 13px; color: var(--vu-muted); display: flex; flex-wrap: wrap; gap: 4px 16px; }
