@@ -148,3 +148,19 @@ test("MQ-14 neuer Head nach dem Label: grünes Gate am alten Head zählt nicht, 
   assert.equal(r.gemergt, null);
   assert.equal(r.w.schreibend().length, 0);
 });
+
+test("MQ-15 GitHub nicht lesbar: ein einzelner Takt endet mit Exit 2, nicht 0 (geplante Sitzung ohne Repo-Zugriff, 06.12.2026)", async () => {
+  const { spawnSync } = await import("node:child_process");
+  const { mkdtempSync, writeFileSync, chmodSync, rmSync } = await import("node:fs");
+  const { tmpdir } = await import("node:os");
+  const { join, dirname } = await import("node:path");
+  const { fileURLToPath } = await import("node:url");
+  const dir = mkdtempSync(join(tmpdir(), "vu-mq-"));
+  try {
+    writeFileSync(join(dir, "gh"), "#!/bin/sh\necho 'gh: GitHub access to this repository is not enabled' >&2\nexit 1\n"); chmodSync(join(dir, "gh"), 0o755);
+    const skript = join(dirname(fileURLToPath(import.meta.url)), "..", "merge-queue.mjs");
+    const r = spawnSync(process.execPath, [skript, "--dry-run"], { encoding: "utf8", env: { ...process.env, PATH: dir + ":" + process.env.PATH } });
+    assert.equal(r.status, 2, r.stdout + r.stderr);
+    assert.match(r.stderr, /Takt fehlgeschlagen/);
+  } finally { rmSync(dir, { recursive: true, force: true }); }
+});

@@ -198,5 +198,7 @@ async function main() {
     if (Date.now() + taktS * 1000 >= ende) break;
     await new Promise((r) => setTimeout(r, taktS * 1000));
   }
+  // Letzter Takt fehlgeschlagen (z. B. Sitzung ohne GitHub-Zugriff, 06.12.2026 08:39): Exit 2, nie still 0.
+  if (fehler > 0) process.exit(2);
 }
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) main();
