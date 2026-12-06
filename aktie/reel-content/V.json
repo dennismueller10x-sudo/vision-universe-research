@@ -1,0 +1,48 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "V",
+  "stand": "2026-12-06",
+  "hook": "Visa verleiht kein Geld. Visa betreibt die *Leitung*.",
+  "satz": "Ein weltweites Zahlungsnetz, das Banken, Händler und Karteninhaber verbindet und an jeder Zahlung eine kleine Gebühr verdient.",
+  "karte": "Mautstelle für Kartenzahlungen",
+  "bausteine": [
+    { "icon": "card", "name": "Karten" },
+    { "icon": "loop", "name": "Zahlungsnetz" },
+    { "icon": "globe", "name": "Ausland" }
+  ],
+  "geldquellen": {
+    "gj": 2026,
+    "items": [
+      { "name": "Datenverarbeitung", "icon": "chip", "anteil": 36, "text": "Gebühren für das Prüfen, Verrechnen und Abwickeln jeder einzelnen Zahlung. 23,4 Mrd. $ vor Kundenrabatten." },
+      { "name": "Servicegebühren", "icon": "card", "anteil": 31, "text": "Banken zahlen für die Nutzung der Marke Visa, bemessen am Zahlungsvolumen. 19,9 Mrd. $." },
+      { "name": "Auslandszahlungen", "icon": "globe", "anteil": 24, "text": "Gebühren für Zahlungen über Ländergrenzen und Währungsumrechnung. 15,3 Mrd. $." },
+      { "name": "Sonstiges", "icon": "dots", "anteil": 9, "text": "Beratung, Lizenzen und weitere Zusatzdienste für Banken und Händler. 5,7 Mrd. $." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Von 100 $ Umsatz: Wie viel blieb Visa im Geschäftsjahr 2026 als operativer Gewinn?",
+    "antwort": 61,
+    "einheit": "%",
+    "text": "28,1 von 45,9 Mrd. $ Umsatz blieben als operativer Gewinn. Das sind rund 61 %."
+  },
+  "staerken": [
+    { "icon": "loop", "titel": "Netzwerk-Effekt", "kurz": "Viele Karten ziehen viele Händler an.", "text": "Je mehr Menschen eine Visa-Karte haben, desto mehr Händler nehmen sie an, und umgekehrt. Im Geschäftsjahr 2026 liefen 281,3 Milliarden Zahlungen über das Netz." },
+    { "icon": "shield", "titel": "Kein Kreditrisiko", "kurz": "Das Geld verleihen die Banken.", "text": "Visa gibt selbst keine Kredite aus. Fällt ein Karteninhaber aus, trägt den Schaden die Bank, die die Karte ausgegeben hat." },
+    { "icon": "pct", "titel": "Sehr hohe Marge", "kurz": "Das Netz steht, jede Zahlung kostet wenig.", "text": "Das Netz ist gebaut. Eine zusätzliche Zahlung verursacht kaum Mehrkosten. Rund 61 % des Umsatzes blieben 2026 als operativer Gewinn." }
+  ],
+  "risiken": [
+    { "icon": "scale", "titel": "Kartellklagen und Gebührenregeln", "kurz": "Behörden und Händler greifen Gebühren an.", "text": "Das US-Justizministerium hat Visa 2024 wegen seiner Stellung bei Debitkarten verklagt. Gesetze oder Urteile können die Gebühren begrenzen." },
+    { "icon": "users", "titel": "Neue Zahlungswege", "kurz": "Echtzeit-Überweisungen umgehen Karten.", "text": "Staatliche Sofortzahlungssysteme, Bezahl-Apps und digitale Währungen können Zahlungen am Kartennetz vorbei leiten." },
+    { "icon": "dollar", "titel": "Hohe Rabatte an Banken", "kurz": "18,3 Mrd. $ Kundenanreize im Jahr.", "text": "Visa zahlt Banken und Händlern Anreize, damit sie das Netz nutzen. 2026 waren das 18,3 Mrd. $, 16 % mehr als im Vorjahr." }
+  ],
+  "quiz": {
+    "frage": "Wer trägt den Schaden, wenn ein Karteninhaber nicht zahlt?",
+    "optionen": ["Visa", "Die ausgebende Bank", "Der Händler"],
+    "richtig": 1,
+    "text": "Visa betreibt nur das Netz. Den Kredit vergibt die Bank, die die Karte ausgibt, und sie trägt das Ausfallrisiko."
+  },
+  "belege": [
+    { "titel": "Visa: Ergebnisse viertes Quartal und Geschäftsjahr 2026 (Mitteilung als SEC-Einreichung)", "url": "https://last10k.com/sec-filings/v/0001403161-26-000126.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Digital Transactions: Visa Posts a Robust Final Quarter to Fiscal 2026", "url": "https://www.digitaltransactions.net/visa-posts-a-robust-final-quarter-to-fiscal-2026/", "abgerufen": "2026-12-06" }
+  ]
+}
