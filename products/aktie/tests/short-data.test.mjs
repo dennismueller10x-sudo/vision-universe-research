@@ -110,3 +110,18 @@ test("SD-7 · ganzer Lauf mit nachgebildetem Netz schreibt meta.json und Scherbe
     assert.ok(readdirSync(join(out, "rows")).every((f) => /^[A-Z0-9_]{1,2}\.json$/.test(f)));
   } finally { rmSync(root, { recursive: true, force: true }); }
 });
+
+test("SD-8 · Short-Druck: Rang 0–99, Pflichtbausteine Quote und Days to Cover, fehlende Bausteine verteilen ihr Gewicht", () => {
+  const row = (pct, dtc, chg, r20) => ({ si: { pct, dtc, chg }, ...(r20 == null ? {} : { vol: { r20 } }) });
+  const rows = { A: row(0.30, 12, 0.2, 0.6), B: row(0.10, 5, 0, 0.5), C: row(0.02, 1, -0.1, 0.4), D: row(0.05, 3, null, null), E: { si: { pct: 0.5, dtc: null } }, F: { vol: { r20: 0.9 } } };
+  assert.equal(SD.addPressure(rows), 4);
+  assert.equal(rows.E.sp, undefined, "ohne Days to Cover kein Wert");
+  assert.equal(rows.F.sp, undefined, "ohne Short Interest kein Wert");
+  assert.ok(rows.A.sp.s > rows.B.sp.s && rows.B.sp.s > rows.D.sp.s && rows.D.sp.s > rows.C.sp.s);
+  assert.ok(Object.values(rows).filter((r) => r.sp).every((r) => r.sp.s >= 0 && r.sp.s <= 99 && SD.pressureBand(r.sp.s).id === r.sp.b));
+  assert.deepEqual(Object.keys(rows.D.sp.c), ["q", "d"]);
+  assert.equal(SD.pressureBand(90).id, "VERY_HIGH");
+  assert.equal(SD.pressureBand(75).id, "HIGH");
+  assert.equal(SD.pressureBand(44).id, "LOW");
+  assert.deepEqual([...SD.midRanks([1, 2, 2, 3]).values()], [0.125, 0.5, 0.875]);
+});
