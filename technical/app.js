@@ -1446,10 +1446,15 @@
     if (tplPanel && route.tab === "studio") templateLayers(route.params);
     put(main, [headHost, tplPanel, body]);
 
-    var instrumentP = loadInstrument(T), publishedP = loadPublishedClose(T);
+    var instrumentP = loadInstrument(T), publishedP = loadPublishedClose(T), headPriced = false;
     /* Kopfkurs = veroeffentlichter Schlusskurs der Tagesreihe, dieselbe Zahl wie in Quant und Discover
        (ADR-002, scripts/quality/chart-worlds-qa.mjs). Die Analyse behaelt ihren eigenen Stichtag; nur ohne
        gueltige Tagesreihe oder wenn sie aelter ist, zeigt der Kopf den letzten Analysebalken. */
+    /* Ladezeit (06.12.2026): Der Kopfkurs steht, sobald der veroeffentlichte Schluss (kleine Datei) da ist, nicht erst nach dem grossen Instrument-Dokument.
+       Zeigt die Tagesreihe spaeter einen neueren Analysebalken, ueberschreibt headP ihn weiter unten (wie bisher). */
+    publishedP.then(function (pub0) {
+      if (pub0 && headHost.isConnected && !headPriced) { headPriced = true; head.setPrice({ value: pub0.value, currency: "USD", changePct: isNum(pub0.changePct) ? pub0.changePct : null, changeLabel: "zum Vortag", kind: "close", at: M.dateDe(pub0.date) }); }
+    });
     var headP = Promise.all([instrumentP, publishedP]).then(function (r) {
       if (!headHost.isConnected) return;
       var b = r[0].inst.bars, t = b.close.length - 1, pub = r[1], bar = String(b.timestamps[t]).slice(0, 10);

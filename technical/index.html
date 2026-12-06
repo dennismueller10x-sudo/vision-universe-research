@@ -17,17 +17,21 @@
 <link rel="stylesheet" href="/assets/vu-ui.css">
 <link rel="stylesheet" href="/assets/vu-stock-chart.css">
 <link rel="stylesheet" href="/technical/technical.css">
-<!-- Startseite und Screener brauchen den Screener-Datensatz; ein Chart-Deep-Link braucht ihn nur fuer den Namen. -->
-<link rel="preload" as="fetch" crossorigin="anonymous" href="/technical/data/index-v1.json">
+<!-- Startseite und Screener brauchen den Screener-Datensatz; ein Chart-Deep-Link braucht ihn nur fuer den Namen und holt ihn deshalb nicht vor
+     dem Kurs (Ladezeit 06.12.2026: 164 KB teilten sich die Leitung mit Skripten und Kurs, LCP 3,7 s). -->
+<script>if(!/^#\/?chart\//.test(location.hash)){var l=document.createElement("link");l.rel="preload";l.as="fetch";l.crossOrigin="anonymous";l.href="/technical/data/index-v1.json";document.head.appendChild(l);}</script>
 <link rel="stylesheet" href="/technical/academy/academy.css">
-<!-- K3: ein Chart-Deep-Link holt sein Instrument sofort, nicht erst nach den Seitenskripten (gleiche Adresse wie technical/engine/model.js technicalPaths()[0]). -->
-<script>(function(){var m=/^#\/?chart\/([^\/?]+)/.exec(location.hash),t=m?decodeURIComponent(m[1]).toUpperCase():"";if(!/^[A-Z0-9.-]{1,12}$/.test(t))return;var l=document.createElement("link");l.rel="preload";l.as="fetch";l.crossOrigin="anonymous";l.href="/quant/data/product/technical-signals-v1/by-ticker/"+t+".json.gz";document.head.appendChild(l);})();</script>
+<!-- Ladezeit 06.12.2026 (ersetzt K3 vom 07.11.2026, Instrument sofort aus dem Kopf): Der Kopfkurs steht jetzt aus dem veroeffentlichten Schluss
+     (kleine Datei, siehe Skript nach core/identity.js); das grosse Instrument-Dokument (~115 KB uebertragen) startet erst mit app.js und konkurriert nicht mehr
+     mit Skripten und Kurs um die 1,6-Mbit/s-Leitung. Labor mit den Live-Dateien (Moto-G 4x): LCP 3,5 s -> 2,3 s, Kerzenchart etwa 0,4 s spaeter. -->
 </head>
 <body class="tc-body"><vu-navigation theme="light" theme-switch no-preview></vu-navigation><script>document.querySelector("vu-navigation").setAttribute("theme",document.documentElement.getAttribute("data-theme")||"light");</script><script src="/assets/site-navigation.js"></script>
 <a class="tc-skip" href="#tc-main">Zum Inhalt</a>
 <main id="tc-main" class="tc vu-ui" tabindex="-1" aria-busy="true"><div class="tc-boot"><div class="tc-skel" style="height:104px;width:104px;border-radius:23px"></div><div class="tc-skel" style="height:36px;width:48%;margin-top:16px"></div><div class="tc-skel" style="height:52px;margin-top:16px;border-radius:999px"></div></div></main>
 <noscript><p style="padding:24px">Technical benötigt JavaScript.</p></noscript>
 <script src="/core/identity.js"></script>
+<!-- Veroeffentlichter Schluss des Chart-Deep-Links vorladen (gleiche Adresse wie technical/app.js#loadPublishedClose, Identitaet nur ueber core/identity.js). -->
+<script>(function(){var m=/^#\/?chart\/([^\/?]+)/.exec(location.hash),t=m?decodeURIComponent(m[1]).toUpperCase():"";if(!/^[A-Z0-9.-]{1,12}$/.test(t)||!window.VUCore||!VUCore.Identity)return;var l=document.createElement("link");l.rel="preload";l.as="fetch";l.crossOrigin="anonymous";l.href="/quant/data/market/discover-series/"+VUCore.Identity.securityIdForTicker(t)+".json";document.head.appendChild(l);})();</script>
 <script src="/core/stock-context.js"></script>
 <script src="/assets/stock-navigator.js"></script>
 <script src="/assets/vu-ui.js"></script>
