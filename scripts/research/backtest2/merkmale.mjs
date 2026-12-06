@@ -229,10 +229,16 @@ function loadBundleIndex(dir) {
 }
 
 /** Lädt Markt, Benchmarks und Fundamentaldaten wie der Workflow-Lauf (auch für faktor-wf.mjs). */
+/** Letzter Monatsschluss im Kalender: der letzte Tag selbst, wenn danach im Monat kein Wochentag mehr folgt, sonst das Ende des Vormonats. */
+export function latestFormation(cal) {
+  const last = cal.at(-1), d = new Date(last + 'T00:00:00Z');
+  for (;;) { d.setUTCDate(d.getUTCDate() + 1); if (d.toISOString().slice(0, 7) !== last.slice(0, 7)) return last; const w = d.getUTCDay(); if (w && w < 6) return lastCompleteMonthEnd(cal); }
+}
 export function loadInputs(a) {
   const bench = loadBenchmarks(), benchEnd = Object.values(bench).map((p) => p.at(-1)[0]).sort()[0];
   const cal = JSON.parse(fs.readFileSync(path.join(ROOT, 'quant/data/market/multi-asset/series/SPY.json'), 'utf8')).points.map((p) => p[0]).filter((d) => d >= '2007-01-01');
-  const end = [lastCompleteMonthEnd(cal), cal.findLast((d) => d <= benchEnd)].sort()[0];
+  /* latest (Monatslauf): bis zum letzten Monatsschluss des Kalenders, unabhängig vom Stand der Gesamtrendite-Reihen */
+  const end = a.latest ? latestFormation(cal) : [lastCompleteMonthEnd(cal), cal.findLast((d) => d <= benchEnd)].sort()[0];
   const { market: m, counts, diagnostics, delistedCik } = loadMarket({ workDir: a.workDir, delistedDir: a.delistedDir, delistedRawDir: a.delistedRawDir, to: end, limit: a.smoke ? 400 : 0 });
   const secCik = loadBundleIndex(a.fundamentals), cache = new Map();
   const bundleOf = (s) => {
@@ -244,7 +250,7 @@ export function loadInputs(a) {
   return { m, bench, counts, diagnostics, bundleOf, cache };
 }
 export function parseArgs(argv) {
-  const a = {}; for (let i = 2; i < argv.length; i++) { const k = argv[i]; if (k === '--smoke') { a.smoke = true; continue; } a[k.slice(2).replace(/-([a-z])/g, (_, c) => c.toUpperCase())] = argv[++i]; }
+  const a = {}; for (let i = 2; i < argv.length; i++) { const k = argv[i]; if (k === '--smoke') { a.smoke = true; continue; } if (k === '--latest') { a.latest = true; continue; } a[k.slice(2).replace(/-([a-z])/g, (_, c) => c.toUpperCase())] = argv[++i]; }
   if (!a.workDir || !a.fundamentals || !a.out) throw new Error('--work-dir, --fundamentals und --out sind Pflicht');
   return a;
 }
