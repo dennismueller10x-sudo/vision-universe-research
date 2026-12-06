@@ -1,0 +1,51 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "EME",
+  "stand": "2026-12-06",
+  "hook": "Diese Firma verlegt die *Kabel*, ohne die kein Rechenzentrum läuft.",
+  "satz": "Ein US-Konzern für Elektro-, Klima- und Rohrinstallationen in Rechenzentren, Fabriken und Kliniken samt späterer Wartung.",
+  "karte": "Handwerk im Milliardenmaßstab",
+  "bausteine": [
+    { "icon": "bolt", "name": "Elektro" },
+    { "icon": "drop", "name": "Klima & Rohre" },
+    { "icon": "gear", "name": "Wartung" }
+  ],
+  "segmente": {
+    "gj": 2025,
+    "einheit": "Mio. $",
+    "items": [
+      { "name": "Mechanik-Bau (USA)", "icon": "drop", "umsatz": 7050.5, "gewinn": 905.3, "text": "Heizung, Klima, Rohre und Brandschutz. 7.050 Mio. $ Umsatz, 905 Mio. $ operativer Gewinn." },
+      { "name": "Elektro-Bau (USA)", "icon": "bolt", "umsatz": 5074.3, "gewinn": 612.0, "text": "Stromversorgung und Verkabelung, viel für Rechenzentren. 5.074 Mio. $ Umsatz, 612 Mio. $ operativer Gewinn." },
+      { "name": "Gebäudeservice (USA)", "icon": "building", "umsatz": 3122.2, "gewinn": 187.2, "text": "Wartung und Betrieb der Gebäudetechnik. 3.122 Mio. $ Umsatz, 187 Mio. $ operativer Gewinn." },
+      { "name": "Industrieservice", "icon": "factory", "umsatz": 1268.1, "gewinn": 25.0, "text": "Wartung für Raffinerien und Chemiewerke. 1.268 Mio. $ Umsatz, 25 Mio. $ operativer Gewinn." },
+      { "name": "Großbritannien", "icon": "globe", "umsatz": 471.3, "gewinn": 21.0, "text": "Gebäudeservice in Großbritannien, 2025 verkauft. 471 Mio. $ Umsatz, 21 Mio. $ operativer Gewinn." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent vom Umsatz kommen aus Elektro- und Mechanik-Bau?",
+    "antwort": 71,
+    "einheit": "%",
+    "text": "12,1 von 17,0 Mrd. $ Umsatz kamen 2025 aus den beiden Bau-Sparten in den USA, rund 71 %."
+  },
+  "staerken": [
+    { "icon": "box", "titel": "Rekord beim Auftragsbestand", "kurz": "13,25 Mrd. $ offene Aufträge.", "text": "Ende 2025 standen fest vereinbarte, noch nicht abgearbeitete Aufträge über 13,25 Mrd. $ in den Büchern. Das war laut EMCOR ein Rekord." },
+    { "icon": "chip", "titel": "Gefragt bei Rechenzentren", "kurz": "Elektro-Sparte 2025 plus 51,8 %.", "text": "Rechenzentren brauchen sehr viel Strom- und Kühltechnik. Der Umsatz der Elektro-Sparte stieg 2025 um 51,8 %, auch durch eine Übernahme." },
+    { "icon": "pct", "titel": "Marge über 12 % im Bau", "kurz": "Für die Baubranche ein hoher Wert.", "text": "Elektro- und Mechanik-Bau kamen 2025 zusammen auf 12,5 % operative Marge. Große, technisch anspruchsvolle Projekte bringen mehr als einfache Bauarbeiten." }
+  ],
+  "risiken": [
+    { "icon": "down", "titel": "Abhängig vom Bauzyklus", "kurz": "Weniger Großprojekte, weniger Arbeit.", "text": "Ein großer Teil des Wachstums kommt aus Rechenzentren und Fabriken. Werden solche Vorhaben gestoppt oder verschoben, fehlen Aufträge." },
+    { "icon": "users", "titel": "Fachkräfte sind knapp", "kurz": "Elektriker und Monteure fehlen.", "text": "Das Geschäft hängt an gut ausgebildeten Handwerkern. Fehlen sie oder steigen die Löhne stark, lassen sich Aufträge nicht wie geplant abarbeiten." },
+    { "icon": "scale", "titel": "Festpreis-Projekte", "kurz": "Mehrkosten trägt oft EMCOR.", "text": "Viele Aufträge laufen zu vorab vereinbarten Preisen. Werden Material oder Arbeit teurer als kalkuliert, schrumpft der Gewinn des Projekts." }
+  ],
+  "quiz": {
+    "frage": "Welche Sparte bringt EMCOR den meisten Umsatz?",
+    "optionen": ["Industrieservice", "Mechanik-Bau (USA)", "Gebäudeservice (USA)"],
+    "richtig": 1,
+    "text": "Mechanik-Bau (Klima, Rohre, Brandschutz) brachte 2025 mit 7.050 Mio. $ rund 42 % des Umsatzes."
+  },
+  "belege": [
+    { "titel": "EMCOR Group: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung, SEC 8-K)", "url": "https://www.sec.gov/Archives/edgar/data/105634/000010563426000027/eme-ex991_20251231xq4.htm", "abgerufen": "2026-12-06" },
+    { "titel": "EMCOR Group: Jahresbericht 2025 (Form 10-K)", "url": "https://www.sec.gov/Archives/edgar/data/105634/000010563426000025/eme-20251231.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Nasdaq: EMCOR's Electrical Segment Surges in Q4", "url": "https://www.nasdaq.com/articles/emcors-electrical-segment-surges-q4-structural-upside", "abgerufen": "2026-12-06" }
+  ]
+}
