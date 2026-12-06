@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Discover 2027 · Konzeptstudie</title>
+<style>html{background:#000}</style>
+<link rel="stylesheet" href="/assets/site-navigation.css"></head>
+<body><vu-navigation></vu-navigation><script src="/assets/site-navigation.js"></script>
+<!-- Konzeptstudie „Discover 2027“, Entwurf, nicht im Menü: lädt die bestehende Discover-Startseite
+     und ergänzt die Module aus einbau.js/einbau.css. Die Satz-Karten sind seit 06.12.2026 Teil der echten Startseite. Das geschriebene Konzept: text.html. -->
+<script>
+fetch("/discover/index.html", { cache: "no-cache" }).then(function (r) { return r.text(); }).then(function (h) {
+  h = h.replace("</head>", '<meta name="robots" content="noindex"><link rel="stylesheet" href="/discover/konzept/einbau.css"></head>')
+       .replace("</body>", '<script src="/discover/konzept/einbau.js"><\/script></body>');
+  document.open(); document.write(h); document.close();
+});
+</script>
+<noscript><a href="/discover/">Zu Discover</a></noscript>
+</body>
+</html>
