@@ -737,6 +737,19 @@ Regeln (Code: `scripts/research/backtest2/monatslauf.mjs`, Lauf `merkmale-monats
 - Kein Produkt, keine Empfehlung, nichts im Frontend. Der Lauf wird je Monat von Hand ausgelöst.
 - Hinweis zu Stufe 2 bis 14: Dort endet die Rechnung mit dem Stichtag 30.09.2026, und dessen Folgemonat reicht nur bis 02.10.2026 (Ende der Gesamtrendite-Reihe). Das betrifft einen von 153 Monaten und ändert kein Urteil.
 
+## 4v. Stufe 15: Quant-Score in Stufen und gelernte Gewichte (06.12.2026, vor dem ersten Lauf festgelegt)
+
+Anlass (Owner 06.12.2026): Ein hoher Quant-Score soll im Rückblick die besten Aktien treffen. Fehlen Daten oder trifft er nicht, soll geprüft werden, wie ein umgebauter Score aussähe. Bekannt aus Stufe 3: Das Depot aus der Näherung des Quant-Scores lag bei 12,6 % p. a. (−1,4 Pp zu SPY).
+
+Regeln (Code: `scripts/research/backtest2/quant-stufen.mjs`, Lauf `merkmale-quantstufen`):
+
+- Universum: die 1.000 größten Titel je Monat, ab 2014, delistete enthalten. Score je Monat als Perzentil 0 bis 100.
+- Scores: Q0 Quant-Score heute (Näherung quant-v2.4.1, 85 % der Gewichte, ohne Revisionen); jeder der sechs Faktorblöcke einzeln; B3 fest (Momentum + Bruttogewinn/Bilanz + Rückkäufe); G1 gelernt auf den sechs Blöcken; G2 gelernt auf den 22 Merkmalen; G3 im Nachhinein angepasst.
+- Lernen (G1, G2): Gewicht = positiver Teil des mittleren Rangzusammenhangs mit der Rendite des Folgemonats, nur aus Monaten vor dem Stichtag, mindestens 36 Monate. G3 nutzt den ganzen Zeitraum und dient nur als Obergrenze; es ist kein Kandidat.
+- Stufen 80–100, 60–80, 40–60, 20–40, 0–20; je Stufe gleich gewichtet, monatlich neu. Prüffenster für alle Scores gleich: ab dem 37. Monat (01/2017).
+- Kennzahlen: Rendite je Stufe; oberste Stufe nach Kosten gegen SPY (Block-Bootstrap, auffällig bei Vorsprung und p < 0,10); Abstand oben minus unten; Trefferquote (Anteil der besten 10 % der Aktien der folgenden 12 Monate, die in der obersten Stufe lagen; Zufall 20 %); Anteil der Titel mit Daten je Merkmal.
+- Folge für das Produkt: keine in diesem Schritt. Ein Umbau des Quant-Scores ist ein Fachmodell und käme als eigener PR mit Vorher/Nachher.
+
 ## 5. Ausführung und Veröffentlichung
 
 - Umsetzung: `scripts/research/backtest2/` (Markt, Signale, Depotführung, Suche, Lauf mit Workern). Workflow `research.yml`, Teil
