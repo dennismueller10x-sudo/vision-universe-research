@@ -1,0 +1,49 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "RMD",
+  "stand": "2026-12-06",
+  "hook": "Diese Firma verdient ihr Geld, während ihre Kunden *schlafen*.",
+  "satz": "Resmed baut Atemgeräte und Masken für Menschen mit Schlafapnoe und vernetzt sie mit Software für Ärzte und Versorger.",
+  "karte": "Atemgeräte für die Nacht",
+  "bausteine": [
+    { "icon": "health", "name": "Geräte" },
+    { "icon": "loop", "name": "Masken" },
+    { "icon": "cloud", "name": "Software" }
+  ],
+  "geldquellen": {
+    "gj": 2026,
+    "items": [
+      { "name": "Geräte Amerika", "icon": "health", "anteil": 31, "text": "Atemgeräte für die Nacht in Nord- und Südamerika. 1,77 Mrd. $ Umsatz im Geschäftsjahr 2026." },
+      { "name": "Masken Amerika", "icon": "loop", "anteil": 27, "text": "Masken und Zubehör, die regelmäßig ersetzt werden. 1,51 Mrd. $ Umsatz." },
+      { "name": "Geräte übrige Welt", "icon": "globe", "anteil": 20, "text": "Atemgeräte in Europa, Asien und anderen Märkten. 1,12 Mrd. $ Umsatz." },
+      { "name": "Masken übrige Welt", "icon": "loop", "anteil": 10, "text": "Masken und Zubehör außerhalb Amerikas. 0,57 Mrd. $ Umsatz." },
+      { "name": "Pflege-Software", "icon": "cloud", "anteil": 12, "text": "Software für Pflegeheime und häusliche Pflege. 0,68 Mrd. $ Umsatz." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel vom Umsatz kommt aus Masken und Zubehör statt aus den Geräten selbst?",
+    "antwort": 37,
+    "einheit": "%",
+    "text": "2,09 von 5,65 Mrd. $ Umsatz kamen im Geschäftsjahr 2026 aus Masken und Zubehör, also rund 37 %."
+  },
+  "staerken": [
+    { "icon": "loop", "titel": "Masken als Nachkaufgeschäft", "kurz": "Verschleißteile werden ersetzt.", "text": "Wer ein Atemgerät nutzt, braucht regelmäßig neue Masken, Schläuche und Filter. Das bringt wiederkehrenden Umsatz von bestehenden Nutzern." },
+    { "icon": "pct", "titel": "Hohe Marge", "kurz": "61 % Bruttomarge im Jahr 2026.", "text": "Im Geschäftsjahr 2026 blieben 61,1 % des Umsatzes nach Herstellkosten übrig. Die operative Marge lag bei 33,4 %." },
+    { "icon": "cloud", "titel": "Vernetzte Geräte", "kurz": "Daten gehen an Arzt und Versorger.", "text": "Die Geräte senden Nutzungsdaten in die Cloud. Ärzte und Versorger sehen, ob die Therapie läuft, und sind an die Resmed-Software gewöhnt." }
+  ],
+  "risiken": [
+    { "icon": "flask", "titel": "Abnehm-Medikamente", "kurz": "Weniger Gewicht, weniger Apnoe?", "text": "Schlafapnoe hängt oft mit Übergewicht zusammen. Wirksame Abnehm-Medikamente könnten langfristig beeinflussen, wie viele Menschen ein Atemgerät brauchen." },
+    { "icon": "bank", "titel": "Erstattung durch Kassen", "kurz": "Versicherer bestimmen die Preise.", "text": "Geräte und Masken werden meist von Krankenversicherungen bezahlt. Senken Kassen oder staatliche Programme ihre Sätze, sinken Preise und Nachfrage." },
+    { "icon": "users", "titel": "Rückkehr eines Wettbewerbers", "kurz": "Philips war lange geschwächt.", "text": "Nach dem großen Rückruf von Philips-Atemgeräten gewann Resmed Marktanteile. Kehren Wettbewerber stärker zurück, wird das Umfeld härter." }
+  ],
+  "quiz": {
+    "frage": "Wogegen helfen die meisten Geräte von Resmed?",
+    "optionen": ["Atemaussetzer im Schlaf", "Bluthochdruck", "Diabetes"],
+    "richtig": 0,
+    "text": "Resmed ist auf Schlafapnoe spezialisiert: Atemaussetzer in der Nacht."
+  },
+  "belege": [
+    { "titel": "Resmed: Ergebnisse viertes Quartal und Geschäftsjahr 2026 (Pressemitteilung, SEC 8-K)", "url": "https://www.sec.gov/Archives/edgar/data/0000943819/000119312526337962/d158732dex991.htm", "abgerufen": "2026-12-06" },
+    { "titel": "HME News: ResMed reports double-digit increase in revenue for full year 2026", "url": "https://www.hmenews.com/article/resmed-reports-double-digit-increase-in-revenue-for-full-year-2026", "abgerufen": "2026-12-06" }
+  ]
+}
