@@ -32,7 +32,7 @@ test('Discover start bundles are preloaded in the head, lazy groups are not',asy
   const tags=(p,n)=>Array.from({length:n},(_,i)=>'<script src="/core/'+p+i+'.js"></script>').join('');
   await writeFile(join(dir,'discover/index.html'),'<head><link rel="stylesheet" href="/a.css"></head><template id="dx-start">'+tags('s',2)+'</template><template id="dx-lazy-x">'+tags('l',2)+'</template>');
   const chunks=await bundleDiscover({root:dir,output:dir,readSource:async()=>'x'}),html=await readFile(join(dir,'discover/index.html'),'utf8');
-  const pre=[...html.matchAll(/<link rel="preload" href="([^"]+)" as="script">/g)].map(m=>m[1]);
+  const pre=[...html.matchAll(/<link rel="preload" href="([^"]+)" as="script" fetchpriority="low">/g)].map(m=>m[1]);
   assert.equal(pre.length,1);assert(/^\/discover\/delivery\/dx-start-1\.js\?v=[0-9a-f]{16}$/.test(pre[0]));
   assert(html.indexOf(pre[0])<html.indexOf('rel="stylesheet"'));
   assert(html.includes('<script src="'+pre[0]+'"></script>'),'derselbe Pfad wird als Skript genutzt');
