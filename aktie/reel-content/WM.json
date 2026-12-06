@@ -1,0 +1,51 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "WM",
+  "stand": "2026-12-06",
+  "hook": "Hier wird aus *Müll* Erdgas gemacht.",
+  "satz": "WM sammelt in den USA und Kanada Müll ein, betreibt Deponien und Recyclinganlagen und gewinnt aus Deponiegas Energie.",
+  "karte": "Müllabfuhr mit eigenen Deponien",
+  "bausteine": [
+    { "icon": "truck", "name": "Müllabfuhr" },
+    { "icon": "pin", "name": "Deponien" },
+    { "icon": "loop", "name": "Recycling" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Müllabfuhr", "icon": "truck", "anteil": 61, "text": "Abholung bei Firmen, Industrie und Haushalten. Der mit Abstand größte Posten." },
+      { "name": "Deponien", "icon": "pin", "anteil": 15, "text": "Gebühren dafür, dass fremde Entsorger ihren Müll auf WM-Deponien abladen." },
+      { "name": "Medizinabfälle", "icon": "health", "anteil": 10, "text": "Entsorgung für Kliniken und Praxen, entstanden aus der Übernahme von Stericycle." },
+      { "name": "Umladestationen", "icon": "box", "anteil": 6, "text": "Hier wird Müll aus Sammelwagen auf große Lkw für den Weg zur Deponie umgeladen." },
+      { "name": "Recycling", "icon": "loop", "anteil": 6, "text": "Sortieren von Papier, Kunststoff und Metall und Weitergabe als Rohstoff." },
+      { "name": "Erneuerbare Energie", "icon": "leaf", "anteil": 2, "text": "Gas und Strom aus Deponiegas. Klein, aber stark gewachsen." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel vom Umsatz bringt die Entsorgung von Medizinabfällen?",
+    "antwort": 10,
+    "einheit": "%",
+    "text": "2,51 von 25,20 Mrd. $ Umsatz kamen 2025 aus der Sparte für Medizinabfälle, die WM mit Stericycle übernommen hat."
+  },
+  "staerken": [
+    { "icon": "pin", "titel": "Eigene Deponien", "kurz": "Neue Standorte sind kaum genehmigbar.", "text": "Eine neue Deponie zu genehmigen dauert Jahre. Wer schon welche besitzt, kassiert auch von Wettbewerbern Gebühren: 2025 waren das 3,78 Mrd. $." },
+    { "icon": "loop", "titel": "Müll fällt immer an", "kurz": "Verträge laufen meist über Jahre.", "text": "Haushalte und Firmen brauchen die Abholung in jeder Wirtschaftslage. Die Preise im Kerngeschäft stiegen 2025 laut Unternehmen um 6,3 %." },
+    { "icon": "dollar", "titel": "Viel freies Geld", "kurz": "2,94 Mrd. $ freier Mittelzufluss.", "text": "2025 blieben 2,94 Mrd. $ als freier Mittelzufluss, laut Unternehmen 26,8 % mehr als im Vorjahr." }
+  ],
+  "risiken": [
+    { "icon": "chart", "titel": "Schwankende Rohstoffpreise", "kurz": "Altpapier und Gas haben Marktpreise.", "text": "Erlöse aus Recycling und erneuerbarem Gas hängen an Marktpreisen. Der Recycling-Umsatz sank 2025 von 1,60 auf 1,49 Mrd. $." },
+    { "icon": "scale", "titel": "Strenge Umweltauflagen", "kurz": "Regeln für Deponien werden schärfer.", "text": "Neue Vorschriften zu Deponiegas oder Schadstoffen können teure Nachrüstungen verlangen. Das nennt WM selbst als Risiko." },
+    { "icon": "bank", "titel": "Große Übernahme", "kurz": "Stericycle muss eingegliedert werden.", "text": "Das Geschäft mit Medizinabfällen kam erst Ende 2024 dazu. Die Eingliederung kostet Geld, die Sparte ist bisher weniger rentabel als das Kerngeschäft." }
+  ],
+  "quiz": {
+    "frage": "Womit macht WM den meisten Umsatz?",
+    "optionen": ["Recycling", "Müllabfuhr", "Erneuerbare Energie"],
+    "richtig": 1,
+    "text": "Die Abholung von Müll brachte 2025 rund 61 % des Umsatzes von 25,2 Mrd. $."
+  },
+  "belege": [
+    { "titel": "WM: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Form 8-K, Pressemitteilung, PDF)", "url": "https://fortune.com/company-assets/742/quartr/earnings-release-8-k-d2347-2026-01-28-10-03-10.pdf", "abgerufen": "2026-12-06" },
+    { "titel": "WM Announces Fourth Quarter and Full-Year 2025 Earnings", "url": "https://www.businesswire.com/news/home/20260128627591/en/", "abgerufen": "2026-12-06" },
+    { "titel": "Recycling Today: WM reports revenue, earnings growth in Q4 and full-year 2025", "url": "https://www.recyclingtoday.com/news/wm-reports-revenue-earnings-growth-in-q4-and-full-year-2025", "abgerufen": "2026-12-06" }
+  ]
+}
