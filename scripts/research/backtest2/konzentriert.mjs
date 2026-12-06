@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Backtest 2.0, Stufe 14 – Konzentrierte Depots: dieselbe Großsuche wie Stufe 13, aber je Depotgröße getrennt geprüft.
- * Forschung, nicht zertifiziert. Protokoll: docs/research/backtest2/PROTOKOLL.md §4t (vor dem ersten Lauf festgelegt).
+ * Forschung, nicht zertifiziert. Protokoll: docs/research/backtest2/PROTOKOLL.md §4w (vor dem ersten Lauf festgelegt).
  *
  * Anlass (Owner 06.12.2026): Ein Depot mit wenigen Aktien ist recht, wenn die Rendite stimmt.
  * Frage: Lässt sich unter den konzentrierten Depots (5 oder 10 Titel) VORAB eine Regel wählen, die danach hält?

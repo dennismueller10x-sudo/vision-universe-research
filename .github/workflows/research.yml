@@ -63,7 +63,7 @@ on:
         required: false
         default: portfolios
         type: choice
-        options: [portfolios, holdout-quant, ema-cluster-dev, ema-cluster-archive, ema-cluster-complete, backtest2-smoke, backtest2, backtest2-survivors, merkmale-smoke, merkmale, merkmale-wf-smoke, merkmale-wf, quant-varianten, merkmale-trader-smoke, merkmale-trader, merkmale-familie-smoke, merkmale-familie, merkmale-ereignis-smoke, merkmale-ereignis, merkmale-traderwf-smoke, merkmale-traderwf, merkmale-rueckkauf-smoke, merkmale-rueckkauf, merkmale-laufen-smoke, merkmale-laufen, merkmale-laufenwf-smoke, merkmale-laufenwf, merkmale-nachlauf-smoke, merkmale-nachlauf, merkmale-ziel20-smoke, merkmale-ziel20, merkmale-grosssuche-smoke, merkmale-grosssuche, merkmale-konzentriert-smoke, merkmale-konzentriert, merkmale-monatslauf-smoke, merkmale-monatslauf, merkmale-quantstufen-smoke, merkmale-quantstufen, merkmale-mom2-smoke, merkmale-mom2-final, merkmale-ki-smoke, merkmale-ki, merkmale-bausteine, merkmale-universen, elliott-depot, elliott-lernrunde, elliott-ki]
+        options: [portfolios, holdout-quant, ema-cluster-dev, ema-cluster-archive, ema-cluster-complete, backtest2-smoke, backtest2, backtest2-survivors, merkmale-smoke, merkmale, merkmale-wf-smoke, merkmale-wf, quant-varianten, quant-monitor, merkmale-trader-smoke, merkmale-trader, merkmale-familie-smoke, merkmale-familie, merkmale-ereignis-smoke, merkmale-ereignis, merkmale-traderwf-smoke, merkmale-traderwf, merkmale-rueckkauf-smoke, merkmale-rueckkauf, merkmale-laufen-smoke, merkmale-laufen, merkmale-laufenwf-smoke, merkmale-laufenwf, merkmale-nachlauf-smoke, merkmale-nachlauf, merkmale-ziel20-smoke, merkmale-ziel20, merkmale-grosssuche-smoke, merkmale-grosssuche, merkmale-konzentriert-smoke, merkmale-konzentriert, merkmale-monatslauf-smoke, merkmale-monatslauf, merkmale-quantstufen-smoke, merkmale-quantstufen, merkmale-mom2-smoke, merkmale-mom2-final, merkmale-ki-smoke, merkmale-ki, merkmale-bausteine, merkmale-universen, elliott-depot, elliott-lernrunde, elliott-ki]
       ema_archive_metadata: {description: 'EMA-Archiv/Vervollstaendigung: Pruefsummen und verschluesselte Dateischluessel, keine Klartextschluessel', required: false, default: '', type: string}
       reviewer_public_key_b64: {description: 'portfolio: Nur holdout-quant: oeffentlicher RSA-Schluessel (PEM, base64 in einer Zeile) der Steuerung', required: false, default: '', type: string}
       phase: {description: 'labor: dev, test, holdout, qi-smoke oder qi (Studie Qualitaet + Insider)', required: false, default: dev}
@@ -2105,7 +2105,7 @@ jobs:
       # Satz iv (18.11.2026, Steuerung nach Owner-Ja): Einbruch ueber drei Geschaeftsjahre (iv) gegen das bisherige Fenster
       # (ii) und ohne Margenkomponente. Der Satz vom 16.11. (i-iii) steht in docs/quant/QUANT_FINAL_HANDOVER.md.
       - name: Margenformen rechnen (nur Zaehlungen im Log)
-        if: inputs.mode != 'quant-varianten'
+        if: inputs.mode != 'quant-varianten' && inputs.mode != 'quant-monitor'
         run: |
           set -euo pipefail
           node --max-old-space-size=12288 scripts/quant/research/quality-margin-pit.cjs --docs "$RUNNER_TEMP/v10/docs" \
@@ -2118,6 +2118,14 @@ jobs:
           set -euo pipefail
           node --max-old-space-size=12288 scripts/research/quantscore/variant-pit.cjs --docs "$RUNNER_TEMP/v10/docs" \
             --out "$RUNNER_TEMP/quality-margin-pit/quant-varianten.json"
+      # Modus quant-monitor (06.12.2026, Halbjahresprüfung nach docs/quant/MODELLPFLEGE.md, PROTOKOLL §4t): Faktor-Monitor
+      # (jeder Faktor allein, rollierend je Prüfung) und marktlageabhängige Gewichte (regime) gegen die heutigen (tilt).
+      - name: Faktor-Monitor rechnen (nur Zaehlungen und Mittelwerte)
+        if: inputs.mode == 'quant-monitor'
+        run: |
+          set -euo pipefail
+          node --max-old-space-size=12288 scripts/research/quantscore/variant-pit.cjs --docs "$RUNNER_TEMP/v10/docs" \
+            --set monitor --out "$RUNNER_TEMP/quality-margin-pit/faktor-monitor.json"
       - uses: actions/upload-artifact@v4
         with:
           name: quality-margin-pit-${{ github.run_id }}

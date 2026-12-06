@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Backtest 2.0 – Monatslauf der zwei Vorwärtstest-Depots aus der Großsuche. Forschung, nicht zertifiziert; nur für den Owner.
- * Protokoll: docs/research/backtest2/PROTOKOLL.md §4u (registriert am 06.12.2026, zählt ab 12/2026).
+ * Protokoll: docs/research/backtest2/PROTOKOLL.md §4x (registriert am 06.12.2026, zählt ab 12/2026).
  *
  * Anlass (Owner 06.12.2026): die auffällige Regel aus Stufe 14 und die Mischung aus Stufe 13 mit aktuellen Aktien mitlaufen lassen.
  *

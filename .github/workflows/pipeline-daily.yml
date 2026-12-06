@@ -701,6 +701,12 @@ jobs:
       - name: Screener-Datensatz bauen
         run: node --max-old-space-size=4096 scripts/technical/world/build-screener.mjs
 
+      # Ideen-Engine (Owner 05.12.2026): Ideen des Monats nach Momentum + Profitabilität + Rückkäufen, Zonen und Technik-Check
+      # täglich neu; die Auswahl eines Monats wird beim ersten Lauf in technical/data/ideen-archiv/<JJJJ-MM>.json festgehalten
+      # und danach nicht mehr verändert (Vorwärtstest).
+      - name: Ideen-Engine
+        run: node scripts/technical/ideen/build-ideen.mjs
+
       - name: Datensatzvertrag
         run: node --test technical/tests/*.test.mjs
 

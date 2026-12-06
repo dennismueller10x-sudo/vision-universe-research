@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Backtest 2.0, Stufe 15 – Quant-Score in Stufen: Liefern hohe Scores die besseren Aktien? Und was brächte ein umgebauter Score?
- * Forschung, nicht zertifiziert. Protokoll: docs/research/backtest2/PROTOKOLL.md §4v (vor dem ersten Lauf festgelegt).
+ * Forschung, nicht zertifiziert. Protokoll: docs/research/backtest2/PROTOKOLL.md §4y (vor dem ersten Lauf festgelegt).
  *
  * Anlass (Owner 06.12.2026): Ein hoher Quant-Score soll im Rückblick die besten Aktien treffen; wenn nicht, den Score umbauen.
  *
