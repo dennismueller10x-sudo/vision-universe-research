@@ -70,7 +70,8 @@ export function prepare(m, xs, flags, nextT, { rules = R } = {}) {
     for (let r = 0; r < x.s.length; r++) { const s = x.s[r]; rank[b + s] = Math.min(65535, x.rank[r]); if (x.rank[r] <= 1000) { n++; if (ok200[b + s]) up++; } }
     DIMS.pattern.slice(1).forEach((p, k) => { const f = flags[p][from + e]; for (let r = 0; r < x.s.length; r++) if (f[r]) pat[k][b + x.s[r]] = 1; });
     spyOk[e] = m.spyOn200[t] === 1 ? 1 : 0; breadthOk[e] = n && up / n >= rules.breadthMin ? 1 : 0;
-    year[e] = +m.dates[tn].slice(0, 4);
+    /* Jahr des Haltemonats; beim offenen letzten Stichtag (tn === t) das Jahr des Folgemonats */
+    year[e] = tn === t ? +x.date.slice(0, 4) + (x.date.slice(5, 7) === '12' ? 1 : 0) : +m.dates[tn].slice(0, 4);
   });
   const years = [...new Set(year)].sort((a, b) => a - b), yIdx = Int16Array.from(year, (y) => years.indexOf(y));
   return { X, E, S, ret, fee, ok200, alive, rank, pat, spyOk, breadthOk, years, yIdx, months: X.map((x) => x.date), inTop: new Uint8Array(N), held: new Uint8Array(S) };
@@ -97,7 +98,7 @@ export function prepScore(D, parts, { rules = R } = {}) {
 
 const posS = new Int32Array(64), posV = new Float64Array(64), posP = new Float64Array(64);
 /** Ein Depot. Schreibt log(1+r) je Monat in out (Float64Array E). */
-export function runOne(D, cand, slots, exit, regime, out, rules = R) {
+export function runOne(D, cand, slots, exit, regime, out, rules = R, snap = null) {
   const { E, S, ret, fee, ok200, alive, inTop, held, spyOk, breadthOk } = D, keep = 1 - rules.trail;
   let cash = 1, n = 0;
   for (let e = 0; e < E; e++) {
@@ -115,6 +116,7 @@ export function runOne(D, cand, slots, exit, regime, out, rules = R) {
         cash -= spend; held[s] = 1; posS[n] = s; posV[n] = v; posP[n] = v; n++;
       }
     }
+    if (snap && e >= snap.from) { const pos = []; for (let i = 0; i < n; i++) pos.push([posS[i], posV[i] / eq]); snap.rows.push({ e, pos, cash: cash / eq }); }
     let tot = cash; for (let i = 0; i < n; i++) { const v = posV[i] * (1 + ret[b + posS[i]]); posV[i] = v; if (v > posP[i]) posP[i] = v; tot += v; }
     out[e] = Math.log(tot / eq);
   }
@@ -161,9 +163,8 @@ export function adaptive(sw, D, spyYearLog, { rules = R, mask = null, ruleList =
     const all = new Float32Array(nCfg), tr = new Float32Array(nCfg), worst = new Float32Array(nCfg), lo = Math.max(0, y - rules.trailingYears);
     for (let i = 0; i < nCfg; i++) { let a = 0, t = 0, w = Infinity; for (let k = 0; k < y; k++) { const v = yl[i * Y + k]; a += v; if (k >= lo) t += v; const ex = v - spyYearLog[k]; if (ex < w) w = ex; } if (mask && !mask[i]) { all[i] = tr[i] = worst[i] = NaN; continue; } all[i] = a; tr[i] = t; worst[i] = w; }
     const tA = topK(all, rules.ensemble), tT = topK(tr, rules.ensemble);
-    picks.A1.push({ year: D.years[y], y, ids: tA.slice(0, 1) }); picks.A2.push({ year: D.years[y], y, ids: tT.slice(0, 1) });
-    picks.A3.push({ year: D.years[y], y, ids: topK(worst, 1) }); picks.A4.push({ year: D.years[y], y, ids: tA }); picks.A5.push({ year: D.years[y], y, ids: tT });
-    if (picks.A6) picks.A6.push({ year: D.years[y], y, ids: tA.slice(0, small) });
+    const sel = { A1: () => tA.slice(0, 1), A2: () => tT.slice(0, 1), A3: () => topK(worst, 1), A4: () => tA, A5: () => tT, A6: () => tA.slice(0, small) };
+    for (const r of ruleList) picks[r].push({ year: D.years[y], y, ids: sel[r]() });
   }
   return picks;
 }

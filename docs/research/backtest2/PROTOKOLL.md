@@ -723,6 +723,20 @@ Regeln (Code: `scripts/research/backtest2/konzentriert.mjs`, Lauf `merkmale-konz
 - Einordnung von A2/5: Der Vorsprung stammt aus zwei Jahren (2020 +160,3 %, 2025 +103,2 %); 2024 lag das Depot bei −8,7 % gegen +26,8 %. Die Nachbarn stützen den Wert nicht: dieselbe Regel mit 10 Titeln 16,1 %, die Mischung der 100 besten der letzten 3 Jahre (A5, 5 Titel) 17,2 %. Bei 30 Prüfungen ist ein Wert mit p 0,025 durch Zufall zu erwarten.
 - Folge: A2 mit 5 Titeln geht als Depot in den Vorwärtstest (Prüfung in echter Zeit), nicht ins Produkt.
 
+## 4u. Monatslauf der Vorwärtstest-Depots K5 und MIX (registriert 06.12.2026, zählt ab Stichtag 30.11.2026)
+
+Anlass (Owner 06.12.2026): die auffällige Regel aus Stufe 14 und die Mischung aus Stufe 13 mit aktuellen Aktien mitlaufen lassen. Ergänzt §4e; dort laufen B1000, B500, M25, R25 und L25 aus Produktdaten.
+
+Regeln (Code: `scripts/research/backtest2/monatslauf.mjs`, Lauf `merkmale-monatslauf`, fest ab heute):
+
+- **K5 „Konzentriert“:** unter allen Depots mit 5 Titeln das mit der besten Rendite der letzten 3 abgeschlossenen Kalenderjahre (Stufe 14, A2). Für 2026 also gewählt aus 2023 bis 2025; im Januar wird neu gewählt.
+- **MIX „Vision Universe Supertrader“:** Mischung der 100 Depots mit der besten Rendite aller abgeschlossenen Vorjahre, alle Depotgrößen (Stufe 13, A4).
+- Stichtag ist der letzte Monatsschluss. Gehandelt wird zur Eröffnung des ersten Handelstags danach, Kosten wie in Stufe 13, Wechselkosten 0,5 % beim Regelwechsel im Januar. Vergleich SPY (Gesamtrendite, solange die Reihe reicht, sonst Kursrendite).
+- Gezählt wird ab dem Stichtag 30.11.2026 (erster Monat: Dezember 2026). Suchraum und Auswahlregeln ändern sich danach nicht mehr; eine Änderung wäre ein neues Depot mit neuem Zählbeginn.
+- Die Aktienliste steht nur im Artefakt des Laufs, nicht im Protokoll und nicht in der Konsole. Je Stichtag hält eine Prüfsumme (sha256 über Stichtag und sortierte Liste) die Liste fest; die Prüfsummen werden hier nachgetragen.
+- Kein Produkt, keine Empfehlung, nichts im Frontend. Der Lauf wird je Monat von Hand ausgelöst.
+- Hinweis zu Stufe 2 bis 14: Dort endet die Rechnung mit dem Stichtag 30.09.2026, und dessen Folgemonat reicht nur bis 02.10.2026 (Ende der Gesamtrendite-Reihe). Das betrifft einen von 153 Monaten und ändert kein Urteil.
+
 ## 5. Ausführung und Veröffentlichung
 
 - Umsetzung: `scripts/research/backtest2/` (Markt, Signale, Depotführung, Suche, Lauf mit Workern). Workflow `research.yml`, Teil
