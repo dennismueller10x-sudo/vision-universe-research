@@ -1,7 +1,7 @@
 {
  "schemaVersion": "vu-ti-api-3.0.0",
  "version": "elliott-markets-1.0.0",
- "generatedAt": "2026-12-05T06:13:15.711Z",
+ "generatedAt": "2026-12-06T06:00:11.158Z",
  "reference": "2026-12-04",
  "rows": [
   {
@@ -1052,25 +1052,25 @@
    "t": "XAUUSD",
    "tf": "1W",
    "asOf": "2026-12-04",
-   "close": 3671.36,
+   "close": 3789.97,
    "outlook": "BEARISH",
-   "structure": "DOWNTREND_ADVANCING",
+   "structure": "RALLY_IN_DOWNTREND",
    "confidence": "LOW",
-   "agreement": -0.8215,
-   "template": "CONTINUATION",
-   "status": "APPROACHING",
+   "agreement": -0.7775,
+   "template": "PULLBACK",
+   "status": "IN_ENTRY_ZONE",
    "direction": "BEARISH",
    "entry": [
-    3730,
-    3925
+    3745,
+    4015
    ],
    "invalidation": 4070,
    "t1": [
     3485,
-    3565
+    3570
    ],
-   "rr": 1.2419,
-   "distAtr": 0.47,
+   "rr": 1.8614,
+   "distAtr": -0.34,
    "elliott": "FLAT:done",
    "elliottClarity": "LOW",
    "elliottApplicable": "LOW",
@@ -1085,27 +1085,27 @@
    "vol": "EXTREME",
    "alignment": "UNAVAILABLE",
    "empirical": {
-    "n": 18722,
-    "hit": 0.3312,
-    "base": 0.3143
+    "n": 6989,
+    "hit": 0.303,
+    "base": 0.2878
    },
    "alerts": {
-    "scenarioId": "tis_33737f4c302d",
+    "scenarioId": "tis_0340a6bc3fbc",
     "outlook": "BEARISH",
     "confidence": "LOW",
     "direction": "BEARISH",
     "levels": {
-     "entryLow": 3730,
-     "entryHigh": 3925,
+     "entryLow": 3745,
+     "entryHigh": 4015,
      "invalidation": 4070,
      "confirmation": null,
      "target1": [
       3485,
-      3565
+      3570
      ]
     },
     "flags": {
-     "inEntryZone": false,
+     "inEntryZone": true,
      "invalidated": false,
      "target1Reached": false,
      "confirmed": false
@@ -1149,11 +1149,11 @@
    "t": "XAGUSD",
    "tf": "1W",
    "asOf": "2026-12-04",
-   "close": 44.178,
+   "close": 46.266,
    "outlook": "NEUTRAL",
    "structure": "CORRECTION_IN_UPTREND",
    "confidence": "LOW",
-   "agreement": -0.0419,
+   "agreement": -0.0038,
    "template": "RANGE",
    "status": "IN_RANGE",
    "direction": "NEUTRAL",
@@ -1191,21 +1191,21 @@
      "below"
     ],
     "e": {
-     "lo": 36.3,
-     "hi": 50.62,
+     "lo": 16.51,
+     "hi": 17.93,
      "dir": "DOWN",
-     "l": "[2]"
+     "l": "(5)"
     },
     "t1": {
-     "lo": 128.7,
-     "hi": 181.3,
+     "lo": 101.7,
+     "hi": 154.4,
      "dir": "UP",
      "l": "[3]"
     },
     "rw": "DOWN",
     "sc": [
-     40,
-     "MIXED"
+     20,
+     "STRONG_DOWN"
     ]
    },
    "proj": {
@@ -1504,14 +1504,6 @@
   }
  ],
  "skipped": [],
- "events": [
-  {
-   "t": "QQQ",
-   "asOf": "2026-12-04",
-   "close": 654.4,
-   "type": "RECOUNT",
-   "text": "Neue Lesart: Welle [4] statt [3]"
-  }
- ],
+ "events": [],
  "note": "Indizes über ETFs (kein lizenzierter Indexkurs), Krypto, Edelmetalle und Energie aus den Multi-Asset-Reihen; Wochenschluss, gleiche Analyse wie bei Aktien."
 }

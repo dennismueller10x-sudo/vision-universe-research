@@ -155,7 +155,15 @@ NORMALIZATION_SCHEMA_VERSION = "1.0.0"
 #              companyfacts 27.10.2026: 1.084 (Fakt, Kennzahl) bei 398 Emittenten.
 # 1.15.0 — derived.py: die Nettoverschuldung zieht kurzfristige Wertpapiere desselben
 #          Stichtags ab, wo der Emittent sie meldet (Befund c, 16.11.2026; Formel 1.3.0).
-NORMALIZATION_LOGIC_VERSION = "1.15.0"
+# 1.16.0 — derived.py: Gesamtschulden aus EINER gemeldeten Seite, wenn die andere kein Konzept hat
+#          (Owner 05.12.2026, Methodik fundamentals-debt-v1.1.0; Formel 1.4.0, Marke ONE_SIDE_REPORTED).
+# 1.17.0 — derived.py: EBITDA ohne operatives Ergebnis aus Ergebnis vor Steuern + Zinsaufwand + Abschreibungen
+#          (Marke EBIT_FROM_PRETAX; Formel 1.5.0).
+# 1.18.0 — derived.py: nicht fuer Banken und Versicherer (Zinsaufwand ist dort operativ; Formel 1.5.1).
+#          Die Factbook kennt dafuer die Registry-Branche (normalize.py).
+# 1.19.0 — derived.py: ebenso nicht fuer SIC 6199 (Kreditgeber), 6211 (Broker-Haendler) und
+#          6726 (Investmentgesellschaften, BDCs); die Factbook kennt dafuer den SIC-Code (Formel 1.5.2).
+NORMALIZATION_LOGIC_VERSION = "1.19.0"
 
 # Bumped by quant/config/sec-metric-registry.json itself; this is the minimum the
 # code understands.
@@ -166,7 +174,11 @@ METRIC_REGISTRY_MIN_VERSION = 1
 #         tragen die Waehrung ihrer Eingangsgroessen statt pauschal USD.
 # 1.3.0 — Nettoverschuldung zieht kurzfristige Wertpapiere desselben Stichtags ab
 #         (Befund c, 16.11.2026), wo der Emittent sie meldet.
-FORMULA_VERSION = "1.3.0"
+# 1.4.0 — total_debt: fehlt einer Seite jedes Konzept, zaehlt sie als 0 (Owner 05.12.2026).
+# 1.5.0 — EBITDA: ohne operatives Ergebnis pretax_income + interest_expense + D&A (05.12.2026).
+# 1.5.1 — ... ausser fuer Banken und Versicherer (BANK, INSURER).
+# 1.5.2 — ... und ausser fuer SIC 6199, 6211, 6726 (Zinsaufwand operativ, INTEREST_OPERATING_SIC).
+FORMULA_VERSION = "1.5.2"
 
 # The SEC access adapter (endpoints, fair-access behaviour).
 PROVIDER_ADAPTER_VERSION = "sec-edgar-1.0.0"
@@ -190,7 +202,7 @@ NORMALIZATION_SOURCES = (
 # sha256 over NORMALIZATION_SOURCES, recorded when the version above was last
 # bumped. Update BOTH together.
 NORMALIZATION_SOURCE_DIGEST = (
-    "c7960e27f6db03c063cdafc20c8be3a81db6cccc89418820544db6c54734a2b7"
+    "ae013bb327a7f439b8bf8739aa394b2c3a57463d56de4aa039952753c7e0c8a2"
 )
 
 

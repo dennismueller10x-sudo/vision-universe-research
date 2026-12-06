@@ -888,7 +888,7 @@
             x.pass === true ? h('span', { class: 'sc-visually-hidden', 'data-verdict': 'strong', text: 'erfüllt' }) : x.pass === false ? verdictEl('weak', 'nicht erfüllt') : verdictEl('none', 'ohne Angabe')]);
         }))) : null,
         chart,
-        h('div', { class: 'sc-peek-nums' }, [['Börsenwert', F.format('marketCap', d.value('marketCap', i)), ''], ['KGV', F.format('pe', d.value('pe', i)), ''], ['Nettomarge', F.format('netMargin', nm), 'GJ']].map(function (x) {
+        h('div', { class: 'sc-peek-nums' }, [['Börsenwert', F.format('marketCap', d.value('marketCap', i)), ''], ['KGV', d.text('pe', i), ''], ['Nettomarge', F.format('netMargin', nm), 'GJ']].map(function (x) {
           return h('div', { class: 'sc-peek-num' }, [h('small', { text: x[0] }), h('b', { class: 'sc-num', text: x[1] }), x[2] ? h('span', { text: x[2] }) : null]);
         })),
         h('div', { class: 'sc-peek-act' }, [h('a', { class: 'vu-btn vu-btn--ink sc-peek-open', href: '/aktie/?t=' + encodeURIComponent(cur) }, 'Aktie öffnen'), watchBtn(cur),
@@ -965,7 +965,7 @@
   }
   function metricEl(fieldId, i, on) {
     var v = ds().value(fieldId, i), f = F.field(fieldId);
-    return h('div', { class: 'sc-metric' + (on ? ' is-on' : '') }, [h('span', { text: shortField(fieldId) }), h('b', { class: 'sc-num', text: F.format(f, v) })]);
+    return h('div', { class: 'sc-metric' + (on ? ' is-on' : '') }, [h('span', { text: shortField(fieldId) }), h('b', { class: 'sc-num', text: ds().text(fieldId, i) })]);
   }
   function selectToggle(sym) {
     var on = state.selected.indexOf(sym) >= 0;
@@ -1040,7 +1040,7 @@
       return h('tr', { tabindex: '0', onclick: function () { if (state.select) toggleSelect(sym); else openQuick(sym); }, onkeydown: function (e) { if (e.key === 'Enter') this.click(); } },
         [h('td', {}, [h('b', { text: (state.select && state.selected.indexOf(sym) >= 0 ? '✓ ' : '') + sym }), h('span', { text: d.name(i) })])]
           .concat(q.ranking.enabled ? [h('td', { text: (function () { var m = E.match(d, q, i).score; return m === null ? '–' : Math.round(m) + ' %'; })() })] : [])
-          .concat(cols.map(function (c) { var v = d.value(c, i); return h('td', { class: c === 'perf1d' ? signCls(v) : null, text: F.format(c, v) }); })));
+          .concat(cols.map(function (c) { var v = d.value(c, i); return h('td', { class: c === 'perf1d' ? signCls(v) : null, text: d.text(c, i) }); })));
     }));
     return h('div', { class: 'sc-tablewrap', role: 'region', 'aria-label': 'Ergebnistabelle, horizontal scrollbar', tabindex: '0' }, h('table', { class: 'sc-table' }, [h('thead', {}, head), body]));
   }
@@ -1495,7 +1495,7 @@
     var ids = metrics.concat(base.filter(function (b) { return metrics.indexOf(b) < 0; })).slice(0, 12);
     var VQ = { FOREIGN_FILER: 'Ausländischer Emittent ohne US-Quartalsberichte: Das Verhältnis des US-Papiers (ADR) zur Stammaktie ist unbekannt.', NON_USD_REPORTING: 'Die Geschäftszahlen sind nicht in US-Dollar berichtet; Kurs und Gewinn je Aktie wären vermischt.', IMPLAUSIBLE_SHARE_BASIS: 'Die gemeldete Aktienzahl passt nicht zum gehandelten Papier.' };
     if (d.cols.vq && d.cols.vq[i] && d.cols.vq[i] !== 'OK') panel.append(h('div', { class: 'sc-card', style: { padding: '12px 14px', margin: '14px 0 0', borderColor: 'var(--sc-warn)' } }, [h('b', { text: 'Bewertung zurückgehalten' }), h('p', { class: 'sc-note', style: { margin: '2px 0 0' }, text: (VQ[d.cols.vq[i]] || '') + ' Marktkapitalisierung, KGV und weitere Bewertungskennzahlen werden deshalb nicht gezeigt. Margen und Wachstum bleiben gültig.' })]));
-    panel.append(h('p', { class: 'sc-label', text: 'Wichtige Kennzahlen' }), kv(ids.map(function (id) { var v = d.value(id, i); return [fieldName(id), F.format(id, v), F.field(id).unit === 'pct' && F.field(id).group !== 'quality' && F.field(id).group !== 'valuation' ? signCls(v) : '']; })));
+    panel.append(h('p', { class: 'sc-label', text: 'Wichtige Kennzahlen' }), kv(ids.map(function (id) { var v = d.value(id, i); return [fieldName(id), d.text(id, i), F.field(id).unit === 'pct' && F.field(id).group !== 'quality' && F.field(id).group !== 'valuation' ? signCls(v) : '']; })));
     // Faktorevidenz
     var fac = [['qualityFactor', 'Qualität'], ['growthFactor', 'Wachstum'], ['momentumFactor', 'Momentum'], ['valueFactor', 'Bewertung'], ['profitabilityFactor', 'Profitabilität'], ['riskFactor', 'Risiko']];
     var facBox = h('div', { class: 'sc-card', style: { padding: '8px 14px' } });
@@ -1760,7 +1760,7 @@
       var vals = syms.map(function (s) { return d.value(row[0], d.indexOf(s)); });
       var best = null;
       if (f.better && syms.length > 1) { var cand = vals.filter(function (v) { return v !== null && (f.id !== 'pe' || v > 0); }); if (cand.length > 1) best = f.better > 0 ? Math.max.apply(null, cand) : Math.min.apply(null, cand); }
-      return h('tr', {}, [h('td', { text: row[1] })].concat(vals.map(function (v) { return h('td', { class: 'sc-num ' + (v !== null && v === best ? 'sc-best' : row[0] === 'perf1d' || row[0] === 'perf6m' ? signCls(v) : ''), text: F.format(f, v) }); })));
+      return h('tr', {}, [h('td', { text: row[1] })].concat(vals.map(function (v, k) { return h('td', { class: 'sc-num ' + (v !== null && v === best ? 'sc-best' : row[0] === 'perf1d' || row[0] === 'perf6m' ? signCls(v) : ''), text: d.text(row[0], d.indexOf(syms[k])) }); })));
     }));
     main.append(h('div', { class: 'sc-cmp', style: { marginTop: '12px' } }, h('table', {}, [h('thead', {}, head), body])));
     main.append(h('p', { class: 'sc-note', text: 'Grün markiert den jeweils günstigeren Wert, wo eine Richtung eindeutig ist. Keine Gesamtwertung.' }));

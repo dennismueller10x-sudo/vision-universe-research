@@ -135,7 +135,7 @@ class NormalizationResult:
 
 
 def normalize_company(cik, raw_facts, registry, profile=None, filing_metadata=None,
-                      calendar=None, industry=None):
+                      calendar=None, industry=None, sic=None):
     """Turn an iterable of RawFact into a CompanyFactBook of PIT timelines.
 
     `industry` is the registry industry id (BANK, INSURER, REIT); without it the
@@ -249,7 +249,7 @@ def normalize_company(cik, raw_facts, registry, profile=None, filing_metadata=No
                                else {fiscal_period}):
                     observed_period_ends[(fiscal_year, period)][fact.end] += 1
 
-    factbook = CompanyFactBook(cik, calendar=calendar, profile=profile)
+    factbook = CompanyFactBook(cik, calendar=calendar, profile=profile, industry=industry, sic=sic)
     registry_version = registry.version
 
     for (metric_name, fiscal_year, fiscal_period, accession), entries in candidates.items():

@@ -15,9 +15,14 @@
   "technicalWorld",
   "technicalIntelligenceV3",
   "supertrader",
-  "fundamentalsConsumer"
+  "fundamentalsConsumer",
+  "shortData",
+  "factorMoves"
  ],
- "producers": [],
+ "producers": [
+  "products/aktie/producer/build-short-data.mjs",
+  "products/aktie/producer/build-factor-moves.mjs"
+ ],
  "tests": [
   "products/aktie/tests/*.test.mjs"
  ]
