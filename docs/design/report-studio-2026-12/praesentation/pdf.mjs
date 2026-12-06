@@ -1,5 +1,5 @@
 // Rendert die Hochformat-Präsentation als PDF und prüft Überlauf und Bilder.
-//   python3 -m http.server 8811 --directory docs/design/report-studio-2026-12
+//   Ohne Server: --base=file://<pfad>/docs/design/report-studio-2026-12
 //   node docs/design/report-studio-2026-12/praesentation/pdf.mjs --out=<ordner> [--bilder]
 import { createRequire } from 'node:module';
 import { mkdirSync } from 'node:fs';

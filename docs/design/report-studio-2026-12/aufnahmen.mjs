@@ -1,5 +1,5 @@
 // Erzeugt Beispiel-PDFs und Bildschirmfotos des Prototyps (Playwright/Chromium).
-//   python3 -m http.server 8811 --directory docs/design/report-studio-2026-12
+//   Ohne Server: --base=file://<pfad>/docs/design/report-studio-2026-12
 //   node docs/design/report-studio-2026-12/aufnahmen.mjs --out=<ordner> [--base=http://127.0.0.1:8811]
 import { createRequire } from 'node:module';
 import { mkdirSync } from 'node:fs';
@@ -17,7 +17,7 @@ const errors = [];
 const open = async (ctx, hash) => {
   const p = await ctx.newPage();
   p.on('pageerror', (e) => errors.push(String(e)));
-  await p.goto(base + '/index.html' + hash);
+  await p.goto(base + '/profi.html' + hash);
   await p.waitForSelector('#app *');
   await p.evaluate(() => document.fonts.ready);
   return p;

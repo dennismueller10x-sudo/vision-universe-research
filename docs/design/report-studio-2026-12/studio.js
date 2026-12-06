@@ -4,6 +4,7 @@
 (function () {
   'use strict';
   var D = window.VU_REPORT_DATA, C = D.cols, N = C.s.length;
+  var EMBED = !!window.VUR_EMBED; /* index.html (Teleskop) nutzt nur Rechnen und PDF; profi.html die ganze Oberfläche */
   var APP = 'https://research.visionuniverse.de';
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (m) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[m]; }); };
@@ -218,12 +219,14 @@
   function renderPdf() {
     var r = cur, rows = res.rows, pages = [], has = function (k) { return r.k.indexOf(k) >= 0; };
     var open = APP + '/reports/studio/#/r/' + enc(r), sf = r.s[0], today = new Date().toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit', year: 'numeric' });
+    var TOPN = window.VUR_COVER_ART ? 5 : 10;
     var run_ = '<div class="run"><span class="wm"><i class="dot"></i>Vision Universe · Report</span><span>' + esc(r.t) + '</span></div>';
     var foot = function () { return '<div class="foot"><span><b>Datenstand ' + dateDe(D.asOf) + '</b> · erstellt am ' + today + ' · Keine Anlageberatung, keine Empfehlung</span><span>Seite <b class="pn"></b></span></div>'; };
     var stats = r.c.filter(function (k) { return rows.some(function (i) { return C[k][i] != null; }); }).slice(0, 3).map(function (k) { return '<div class="stat"><div class="v">' + plain(k, median(rows.map(function (i) { return C[k][i]; }))) + '</div><div class="l">Median ' + esc(F[k].l) + '</div></div>'; }).join('');
     if (has('cover')) pages.push('<div class="page cover">' + run_ + '<div class="pad"><span class="kick l">Report auf Knopfdruck</span><div class="h1">' + esc(r.t) + '</div><p class="lead">' + esc(ruleText(r)) + '.</p>' +
+      (window.VUR_COVER_ART ? '<div class="art">' + window.VUR_COVER_ART(rows) + '</div>' : '') +
       '<div class="stats"><div class="stat lime"><div class="v">' + rows.length + '</div><div class="l">Aktien im Report' + (res.all.length > rows.length ? ' (von ' + res.all.length + ' Treffern)' : '') + '</div></div>' + stats + '</div>' +
-      '<div class="h3">Die ersten ' + Math.min(10, rows.length) + ' nach ' + esc(F[sf].l) + '</div><table class="t top8"><tbody>' + rows.slice(0, 10).map(function (i, n) { return '<tr><td class="rk">' + (n + 1) + '</td><td>' + link(i, '<b>' + esc(C.n[i]) + '</b> <span class="tk">' + C.s[i] + '</span>') + '</td><td class="mu">' + esc(D.sectors[C.sec[i]] || '') + '</td><td class="r">' + pill(sf, C[sf][i]) + '</td></tr>'; }).join('') + '</tbody></table>' +
+      '<div class="h3">Die ersten ' + Math.min(TOPN, rows.length) + ' nach ' + esc(F[sf].l) + '</div><table class="t top8"><tbody>' + rows.slice(0, TOPN).map(function (i, n) { return '<tr><td class="rk">' + (n + 1) + '</td><td>' + link(i, '<b>' + esc(C.n[i]) + '</b> <span class="tk">' + C.s[i] + '</span>') + '</td><td class="mu">' + esc(D.sectors[C.sec[i]] || '') + '</td><td class="r">' + pill(sf, C[sf][i]) + '</td></tr>'; }).join('') + '</tbody></table>' +
       '<div class="open"><div><b>Dieser Report aktualisiert sich selbst.</b><br>Der Link öffnet dasselbe Rezept in der App mit dem Datenstand von heute. Jeder Aktienname im PDF führt zur Aktienseite.</div><a class="cta" href="' + open + '">In der App öffnen →</a></div></div>' + foot() + '</div>');
     if (has('chart') && rows.length > 1) {
       var top = rows.filter(function (i) { return C[sf][i] != null; }).slice(0, 12), mx = Math.max.apply(null, top.map(function (i) { return Math.abs(C[sf][i]); })) || 1;
@@ -274,6 +277,11 @@
   window.addEventListener('beforeprint', function () { var s = $('#pdf .sheets'); if (s) s.style.zoom = 1; });
   window.addEventListener('afterprint', fit);
 
+  if (EMBED) {
+    window.VUR = { F: F, C: C, D: D, run: run, enc: enc, dec: dec, fmt: fmt, nf: nf, ruleText: ruleText, baseLabel: baseLabel, dateDe: dateDe, watchlist: watchlist, store: store,
+      pdf: function (r) { cur = r; res = run(r); renderPdf(); return res; } };
+    return;
+  }
   /* ---------- Bedienung ---------- */
   function toast(t) { var e = $('#toast'); e.textContent = t; e.className = 'on'; setTimeout(function () { e.className = ''; }, 1800); }
   document.addEventListener('click', function (e) {
