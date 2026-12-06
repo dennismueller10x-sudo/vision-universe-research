@@ -98,6 +98,8 @@
   function stockLink(ctx, sym, row) { var x = K().stockHref(ctx, sym); return row && x.charAt(0) === '#' ? x + '?reihe=' + encodeURIComponent(row) : x; }
   /** Poster (Standard-Format jeder Schiene): Logo, Merken, Name, Kuerzel, Mini-Chart 1 Jahr, eine Pille.
       o.proto (Startseite, Prototyp „poster“): Logo, Name, Kurslinie, Pille – ohne Merken und Kürzel. */
+  /** Zeitraum der Pille als lesbare Angabe unter der Zahl: „12 Mon.“ → „in 12 Monaten“. */
+  function pillSpan(l) { return /^\d+ Mon\.$/.test(l) ? 'in ' + l.replace('Mon.', 'Monaten') : l; }
   function poster(c, ctx, o) {
     o = o || {};
     var p = PILLS[o.pill] || PILLS.r12, nm = shortName(c);
@@ -107,11 +109,14 @@
     if (o.proto) {
       var r12 = c.metrics && c.metrics.return12M;
       if (isNum(r12) && r12 < 0) box.classList.add('dp-down');
+      /* Überblick in Sätzen (Owner 06.12.2026): die Karte trägt einen Satz aus dem Klartext der Karte und wird dafür breiter. */
+      var satz = c.plain ? [c.plain.story, c.plain.zusatz].filter(Boolean).join(' · ') : '';
+      if (satz) box.classList.add('dp-poster--s');
       /* Die Pille trägt im Prototyp keine Beschriftung; der Zeitraum steht im Namen des Links. Nur „vom Hoch“ bleibt sichtbar, sonst läse man es als Kursänderung. */
       box.innerHTML = (o.badge ? '<span class="dr-badge">' + esc(o.badge) + '</span>' : '') +
         '<a class="dr-poster__a" href="' + href + '"' + stockAttrs(c) + '>' + U().logo(c.symbol) +
-        '<b class="dr-poster__n">' + esc(nm) + '</b><span class="dr-poster__ch"></span>' +
-        '<span class="dr-poster__v">' + p[0](c) + (o.pill === 'fromHigh' ? '<small>' + esc(p[1]) + '</small>' : '') + '</span>' + (o.extra || '') + '</a>';
+        '<b class="dr-poster__n">' + esc(nm) + '</b>' + (satz ? '<span class="dr-poster__s">' + esc(satz) + '</span>' : '') + '<span class="dr-poster__ch"></span>' +
+        '<span class="dr-poster__v">' + p[0](c) + (o.pill === 'fromHigh' || satz ? '<small>' + esc(o.pill === 'fromHigh' ? p[1] : pillSpan(p[1])) + '</small>' : '') + '</span>' + (o.extra || '') + '</a>';
       box.querySelector('.dr-poster__ch').appendChild(K().spark(c, { width: 104, height: 38 }));
       nameWithVisible(box.querySelector('.dr-poster__a'), c.symbol + ' (Pille: ' + p[1] + ')');
       return box;
