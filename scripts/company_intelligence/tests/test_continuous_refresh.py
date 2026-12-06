@@ -87,7 +87,7 @@ class ContinuousRefreshTests(unittest.TestCase):
                 self.assertEqual(updated['failureCount'],0)
             finally:store.close()
 
-    def test_robots_unavailable_403_uses_exponential_cooldown_not_blocked_or_four_hour_retry(self):
+    def test_robots_unavailable_403_first_failure_waits_24_hours_not_blocked_week(self):
         with tempfile.TemporaryDirectory() as tmp:
             c=company();s=source(c);store=Store(Path(tmp)/'state.sqlite')
             class RobotsHTTP:
@@ -96,7 +96,7 @@ class ContinuousRefreshTests(unittest.TestCase):
                 pipeline=Pipeline(Path(tmp),{c['companyId']:c},store,RobotsHTTP(),NOW)
                 pipeline.ingest_source(s)
                 saved={r['sourceId']:r for r in store.sources()}[s['sourceId']]
-                self.assertEqual(saved['nextCheck'],advance(NOW,2))
+                self.assertEqual(saved['nextCheck'],advance(NOW,24))   # Steuerung 06.12.2026: vorher 2 h
                 self.assertEqual(source_result(saved,NOW),'ROBOTS_TEMPORARY_FAILURE')
             finally:store.close()
     def test_unclassified_http_403_uses_bounded_backoff_until_cause_is_known(self):
