@@ -1,0 +1,60 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "MG",
+  "stand": "2026-12-06",
+  "hook": "Prüfer, die Rohre und Tanks *durchleuchten*, ohne sie aufzuschneiden.",
+  "satz": "Mistras prüft Raffinerien, Pipelines, Flugzeugteile und Kraftwerke mit zerstörungsfreien Verfahren und verwaltet die Prüfdaten in eigener Software.",
+  "karte": "Prüfdienst für Industrieanlagen",
+  "bausteine": [
+    { "icon": "search", "name": "Prüfdienste" },
+    { "icon": "flask", "name": "Labore" },
+    { "icon": "code", "name": "Prüfsoftware" }
+  ],
+  "segmente": {
+    "gj": 2025,
+    "einheit": "Mio. $",
+    "items": [
+      { "name": "Nordamerika", "icon": "pin", "umsatz": 584.1, "gewinn": 62.8, "text": "Prüfdienste und Labore in den USA und Kanada. 584,1 Mio. $ Umsatz, 62,8 Mio. $ operativer Gewinn." },
+      { "name": "International", "icon": "globe", "umsatz": 143.8, "gewinn": 10.4, "text": "Dasselbe Geschäft vor allem in Europa. 143,8 Mio. $ Umsatz, 10,4 Mio. $ operativer Gewinn." },
+      { "name": "Produkte und Systeme", "icon": "gear", "umsatz": 14.0, "gewinn": 2.7, "text": "Eigene Prüfgeräte und Prüftechnik. 14,0 Mio. $ Umsatz, 2,7 Mio. $ operativer Gewinn." }
+    ]
+  },
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Öl und Gas", "icon": "drop", "anteil": 55, "text": "396,8 Mio. $ aus Prüfungen an Raffinerien, Pipelines und Förderanlagen." },
+      { "name": "Luftfahrt, Verteidigung", "icon": "plane", "anteil": 13, "text": "93,8 Mio. $, etwa für die Prüfung von Bauteilen in eigenen Laboren." },
+      { "name": "Industrie", "icon": "factory", "anteil": 11, "text": "80,7 Mio. $ aus Prüfungen für Industriebetriebe." },
+      { "name": "Stromerzeugung", "icon": "bolt", "anteil": 6, "text": "44,2 Mio. $ aus Prüfungen an Kraftwerken und Stromleitungen." },
+      { "name": "Übrige Prozessindustrie", "icon": "flask", "anteil": 6, "text": "40,1 Mio. $ aus weiteren verarbeitenden Industrien." },
+      { "name": "Infrastruktur, Forschung", "icon": "building", "anteil": 5, "text": "37,5 Mio. $ für Brücken, Bauwerke und Ingenieurprojekte." },
+      { "name": "Sonstiges", "icon": "dots", "anteil": 4, "text": "30,9 Mio. $ aus Petrochemie und weiteren Kunden, nach internen Verrechnungen." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel % des Umsatzes von Mistras kommt aus der Öl- und Gasbranche?",
+    "antwort": 55,
+    "einheit": "%",
+    "text": "396,8 von 724,0 Mio. $ Umsatz stammten 2025 von Kunden aus Öl und Gas."
+  },
+  "staerken": [
+    { "icon": "code", "titel": "Verbreitete Software", "kurz": "Rund die Hälfte der US-Raffinerien.", "text": "Die Prüfsoftware PCMS nutzen laut Mistras etwa 50 % der US-Raffinerien. Darin liegen viele Jahre an Prüfdaten der Kunden." },
+    { "icon": "users", "titel": "Viele Fachleute", "kurz": "Rund 4.800 Beschäftigte.", "text": "Mistras beschäftigt etwa 4.800 Menschen an rund 95 Standorten in 11 Ländern, darunter zertifizierte Prüftechniker und Ingenieure." },
+    { "icon": "up", "titel": "Höhere Marge", "kurz": "Bruttomarge 28,2 % statt 26,3 %.", "text": "2025 blieb der Umsatz fast gleich, die Bruttomarge stieg aber von 26,3 % auf 28,2 %." }
+  ],
+  "risiken": [
+    { "icon": "drop", "titel": "Abhängig von Öl und Gas", "kurz": "Mehr als die Hälfte des Umsatzes.", "text": "Sinkt der Ölpreis, verschieben Raffinerien und Pipelinebetreiber Wartungen. Das trifft Mistras direkt." },
+    { "icon": "cal", "titel": "Saisonales Geschäft", "kurz": "Wartung im Frühjahr und Herbst.", "text": "US-Raffinerien warten ihre Anlagen vor allem im Frühjahr und Herbst. Umsatz und Gewinn schwanken daher von Quartal zu Quartal." },
+    { "icon": "bank", "titel": "Auflagen der Banken", "kurz": "Kreditvertrag setzt Grenzen.", "text": "Der Kreditvertrag verlangt bestimmte Kennzahlen. Wegen dieser Auflagen plant Mistras 2026 kaum Zukäufe." }
+  ],
+  "quiz": {
+    "frage": "Was macht Mistras vor allem?",
+    "optionen": ["Pipelines bauen", "Anlagen prüfen", "Öl fördern"],
+    "richtig": 1,
+    "text": "Mistras prüft Anlagen, ohne sie zu zerstören, etwa mit Ultraschall, und wertet die Daten aus."
+  },
+  "belege": [
+    { "titel": "Mistras Group: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung, Exhibit 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/1436126/000162828026014662/a123120258kexhibit991.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Mistras Group: Jahresbericht 2025 (Form 10-K)", "url": "https://www.sec.gov/Archives/edgar/data/1436126/000162828026016765/mg-20251231.htm","abgerufen": "2026-12-06" }
+  ]
+}
