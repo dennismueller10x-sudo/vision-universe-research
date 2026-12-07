@@ -469,14 +469,14 @@ function grafik(g, D) {
 }
 
 /* ------------------------------------------------------------------ Seiten ------------------------------------------------------------------ */
-function chrome(newsHtml, tiefe) {
+function chrome(newsHtml, tiefe, aktiv = 'ratgeber') {
   const bodyStart = newsHtml.indexOf('>', newsHtml.indexOf('<body')) + 1;
   let top = newsHtml.slice(bodyStart, newsHtml.indexOf('<main'));
   let bottom = newsHtml.slice(newsHtml.indexOf('</main>') + 7, newsHtml.lastIndexOf('</body>'));
   const pre = '../'.repeat(tiefe);
   const fix = (s) => s.replace(/<vu-navigation><\/vu-navigation><script src="\/assets\/site-navigation\.js"><\/script>/g, '')
     .replace(/ aria-current="page"/g, '').replace(/(href|src)="\.\.\//g, `$1="${pre}`)
-    .replace(new RegExp(`href="${pre.replace(/\./g, '\\.')}ratgeber/"`, 'g'), `href="${pre}ratgeber/" aria-current="page"`);
+    .replace(new RegExp(`href="${pre.replace(/\./g, '\\.')}${aktiv}/"`, 'g'), `href="${pre}${aktiv}/" aria-current="page"`);
   return {top: fix(top).trim(), bottom: fix(bottom).trim()};
 }
 
@@ -488,9 +488,10 @@ function teilBild(pfad) {
   return null;
 }
 
-function seite({pfad, titel, beschreibung, ld, body, bild, newsHtml}) {
+// Auch für den Aktienreport im Web (scripts/report-mag7.mjs): `aktiv` markiert den Menüpunkt, `kopf` hängt Stil/Skript an.
+export function seite({pfad, titel, beschreibung, ld, body, bild, newsHtml, aktiv = 'ratgeber', kopf = ''}) {
   const tiefe = pfad.split('/').length - 1, pre = '../'.repeat(tiefe), url = `${SITE}/${pfad.replace('index.html', '')}`;
-  const c = chrome(newsHtml, tiefe);
+  const c = chrome(newsHtml, tiefe, aktiv);
   const og = bild || teilBild(pfad) || `${SITE}/assets/share/news.jpg`;
   return `<!doctype html>
 <html lang="de" class="vw">
@@ -521,7 +522,7 @@ function seite({pfad, titel, beschreibung, ld, body, bild, newsHtml}) {
 <script src="${pre}web/site.js" defer></script>
 <script src="${pre}web/consent.js" defer></script>
 <script src="${pre}web/ratgeber.js" defer></script>
-<meta name="vu-ga" content="">
+${kopf}<meta name="vu-ga" content="">
 <script type="application/ld+json">${JSON.stringify({'@context': 'https://schema.org', '@graph': ld}).replace(/</g, '\\u003c')}</script>
 </head>
 <body>
