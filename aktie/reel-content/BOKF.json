@@ -1,0 +1,51 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "BOKF",
+  "stand": "2026-12-06",
+  "hook": "Die Bank aus Tulsa, die fast 4 von 10 Dollar mit *Gebühren* verdient.",
+  "satz": "Eine Regionalbank aus Oklahoma, die Firmenkredite vergibt, Vermögen verwaltet und mit Wertpapieren handelt.",
+  "karte": "Regionalbank mit viel Gebührengeschäft",
+  "bausteine": [
+    { "icon": "bank", "name": "Kredite" },
+    { "icon": "wallet", "name": "Vermögen" },
+    { "icon": "card", "name": "Zahlungen" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Zinsüberschuss", "icon": "bank", "anteil": 62, "text": "Zinsen aus Krediten und Anleihen minus Zinsen für Einlagen: 1,33 Mrd. $." },
+      { "name": "Vermögensverwaltung", "icon": "wallet", "anteil": 12, "text": "Treuhand- und Verwaltungsgebühren für Kunden mit großem Vermögen: 257 Mio. $." },
+      { "name": "Handel und Makler", "icon": "chart", "anteil": 8, "text": "Handel mit Anleihen und anderen Wertpapieren für Kunden: 160 Mio. $." },
+      { "name": "Kontogebühren", "icon": "dollar", "anteil": 6, "text": "Gebühren rund um Konten und Einlagen: 126 Mio. $." },
+      { "name": "Kartenzahlungen", "icon": "card", "anteil": 6, "text": "Abwicklung von Kartenzahlungen für Händler und Banken: 118 Mio. $." },
+      { "name": "Hypotheken", "icon": "home", "anteil": 4, "text": "Vergabe und Betreuung von Baufinanzierungen: 78 Mio. $." },
+      { "name": "Sonstiges", "icon": "dots", "anteil": 3, "text": "Weitere Gebühren und Provisionen: 63 Mio. $." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent aller Kredite gingen Ende 2025 an die Energiebranche?",
+    "antwort": 11,
+    "einheit": "%",
+    "text": "2,9 Mrd. $ von 25,7 Mrd. $ Krediten, also 11 %, gingen an Öl- und Gasfirmen."
+  },
+  "staerken": [
+    { "icon": "loop", "titel": "Viele Gebühren-Standbeine", "kurz": "Nicht nur vom Zins abhängig.", "text": "Gebühren und Provisionen brachten 2025 rund 801 Mio. $, neben 1,33 Mrd. $ Zinsüberschuss. Das macht die Erträge breiter." },
+    { "icon": "shield", "titel": "Wenige Kreditausfälle", "kurz": "0,03 % der Kredite abgeschrieben.", "text": "2025 musste die Bank nur 6,7 Mio. $ an Krediten abschreiben, das sind 0,03 % der durchschnittlichen Kredite." },
+    { "icon": "wallet", "titel": "Großer Vermögensbereich", "kurz": "126,6 Mrd. $ verwaltet.", "text": "Die Bank verwaltet oder betreut für Kunden Vermögen von 126,6 Mrd. $, deutlich mehr als ihre eigene Bilanz." }
+  ],
+  "risiken": [
+    { "icon": "pct", "titel": "Abhängig vom Zinsniveau", "kurz": "Zinsen bringen den Großteil.", "text": "Rund sechs von zehn Dollar Ertrag kommen aus dem Zinsgeschäft. Ändern sich die Zinsen, ändert sich auch dieser Überschuss." },
+    { "icon": "drop", "titel": "Nähe zur Energiebranche", "kurz": "11 % der Kredite an Öl und Gas.", "text": "Ein Teil der Kredite ist durch Öl- und Gasvorkommen besichert. Fällt der Ölpreis stark, können solche Kredite leiden." },
+    { "icon": "chart", "titel": "Schwankender Handel", "kurz": "Handelserträge wechseln stark.", "text": "Der Ertrag aus Handel und Maklergeschäft sank 2025 von 218 auf 160 Mio. $. Dieser Teil schwankt mit den Märkten." }
+  ],
+  "quiz": {
+    "frage": "Woher kommt der größte Teil der Erträge?",
+    "optionen": ["Kartenzahlungen", "Zinsüberschuss", "Vermögensverwaltung"],
+    "richtig": 1,
+    "text": "Der Zinsüberschuss brachte 2025 rund 1,33 Mrd. $, mehr als alle Gebühren zusammen."
+  },
+  "belege": [
+    { "titel": "BOK Financial: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Exhibit 99)", "url": "https://s205.q4cdn.com/952425540/files/doc_financials/2025/q4/2025-12-31-BOKF-EX-99-FINAL.pdf", "abgerufen": "2026-12-06" },
+    { "titel": "BOK Financial: Geschäftsbericht 2025", "url": "https://s205.q4cdn.com/952425540/files/doc_financials/2025/ar/BOKF-2025-Annual-Report.pdf", "abgerufen": "2026-12-06" }
+  ]
+}
