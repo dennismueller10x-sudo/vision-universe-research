@@ -2,7 +2,7 @@
  "schemaVersion": "vu-market-pulse-1.1.0",
  "methodVersion": "market-pulse-1.0.0",
  "configVersion": "vu-market-pulse-config-1.0.0",
- "generatedAt": "2026-12-07T12:28:04.983Z",
+ "generatedAt": "2026-12-07T15:23:50.319Z",
  "kind": "DESCRIPTIVE_MARKET_PULSE",
  "notes": {
   "quantMarketRegime": "FAIL_CLOSED - nicht verwendet, nicht imitiert",
@@ -105,7 +105,7 @@
   "disclaimer": "Einordnung des Marktumfelds aus festen Regeln – keine Anlageberatung, keine Kauf- oder Verkaufsempfehlung, keine Prognose."
  },
  "evaluation": {
-  "generatedAt": "2026-12-07T12:28:04.983Z",
+  "generatedAt": "2026-12-07T15:23:50.319Z",
   "dataAsOf": "2026-12-04",
   "previousDataAsOf": "2026-12-03",
   "schedule": {
@@ -841,13 +841,13 @@
  "instruments": {
   "N225": {
    "kind": "PRICE",
-   "asOf": "2026-12-04",
-   "last": 59944.73,
-   "observations": 19253,
+   "asOf": "2026-12-07",
+   "last": 59623.36,
+   "observations": 19254,
    "changes": {
-    "1M": -3.61,
-    "3M": -7.81,
-    "1Y": 17.47
+    "1M": 3.81,
+    "3M": -10.21,
+    "1Y": 18.09
    },
    "high52w": {
     "date": "2026-06-25",
@@ -857,18 +857,18 @@
     "date": "2025-12-18",
     "value": 49001.5
    },
-   "rangePosition": 46.8,
-   "dist50": -5.06,
-   "dist200": -4.12,
+   "rangePosition": 45.5,
+   "dist50": -5.41,
+   "dist200": -4.66,
    "trend": "NEGATIVE",
-   "drawdown52w": -17.16,
-   "vol20": 41.89,
+   "drawdown52w": -17.61,
+   "vol20": 35.35,
    "volContext": {
-    "median": 18.8,
+    "median": 18.9,
     "p25": 15.7,
     "p75": 24.5,
-    "samples": 1221,
-    "from": "2021-12-05",
+    "samples": 1219,
+    "from": "2021-12-08",
     "state": "HIGHER"
    },
    "roles": []
@@ -1479,16 +1479,16 @@
   },
   "US_EFFR": {
    "kind": "RATE",
-   "asOf": "2026-12-03",
+   "asOf": "2026-12-04",
    "last": 3.89,
-   "observations": 6639,
+   "observations": 6640,
    "changes": {
     "1M": 1,
     "3M": 26,
     "1Y": 0
    },
    "high52w": {
-    "date": "2026-12-03",
+    "date": "2026-12-04",
     "value": 3.89
    },
    "low52w": {
@@ -1496,7 +1496,7 @@
     "value": 3.62
    },
    "rangePosition": 100,
-   "vs200": 19.2,
+   "vs200": 19.1,
    "vs50": 0.9,
    "roles": []
   },
