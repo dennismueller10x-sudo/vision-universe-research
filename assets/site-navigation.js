@@ -62,7 +62,7 @@
     {id:'portfolios', label:'Portfolios', href:'/portfolios/', icon:'portfolios', claim:'Alle Musterdepots: Supertrader, Quant, KI', entries:[['Übersicht','/portfolios/','⌂'],['Supertrader','/portfolios/#/supertrader','⚑'],['Quant','/portfolios/#/quant','⧩'],['KI-Depots','/portfolios/#/ki','✧']]},
     {id:'insights', label:'Insights', href:'/insights/', icon:'insights', claim:'Marktbriefing, Tagesthemen, Magazin und Reports', entries:[['Artikel','/insights/','▤'],['Marktbriefing','/insights/marktbriefing/','◆'],['Aktienmagazin','/insights/magazin/','▣'],['Reports','/insights/reports/','▥']]},
     {id:'reports', label:'Reports', href:'/reports/', icon:'reports', claim:'Eigene Listen als PDF', entries:[['Übersicht','/reports/','⌂'],['Report bauen','/reports/#/b/eyJ3byI6ImFsbCIsIkwiOnt9LCJidyI6bnVsbCwibiI6MjUsInQiOiIifQ','⧩']]},
-    {id:'reels', label:'Reels', href:'/reels/', icon:'reels', claim:'Firmen in zwei Minuten verstehen', entries:[['Übersicht','/reels/','⌂'],['Amazon','/aktie/#/AMZN/reel','▶'],['Tesla','/aktie/#/TSLA/reel','▶']]},
+    {id:'reels', label:'Reels', href:'/reels/', icon:'reels', claim:'Firmen in zwei Minuten verstehen', entries:[['Übersicht','/reels/','⌂'],['Musterbeispiele','/reels/#beispiele','▶'],['Reel suchen','/reels/#suche','⌕'],['So findest du sie','/reels/#finden','▤']]},
     {id:'more', label:'Weitere Produkte', href:null, icon:'layers', claim:'', entries:[['Analysten','/analysten/','◇'],['News','/news/','▤'],['Academy','/academy/','✧']]}
   ];
   /* Mein Bereich im Menue (Mockup N3). */
