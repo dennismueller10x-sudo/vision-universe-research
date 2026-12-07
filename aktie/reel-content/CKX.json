@@ -1,0 +1,47 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "CKX",
+  "stand": "2026-12-07",
+  "hook": "Eine Börsenfirma mit nur *zwei* Teilzeit-Mitarbeitern.",
+  "satz": "Ein Landbesitzer im Südwesten von Louisiana, der von Öl- und Gas-Förderabgaben, Holzverkauf und Pachten für seine Flächen lebt.",
+  "karte": "Landbesitzer in Louisiana",
+  "bausteine": [
+    { "icon": "drop", "name": "Öl & Gas" },
+    { "icon": "leaf", "name": "Holz" },
+    { "icon": "pin", "name": "Land" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Öl und Gas", "icon": "drop", "anteil": 50, "text": "Förderabgaben aus 80 Bohrungen anderer Firmen auf CKX-Land. 415.469 $ im Jahr 2025." },
+      { "name": "Flächennutzung", "icon": "pin", "anteil": 39, "text": "Zahlungen für Wegerechte und Pachten. 328.249 $, nach 1,08 Mio. $ im Vorjahr." },
+      { "name": "Holz", "icon": "leaf", "anteil": 11, "text": "Verkauf von Holz aus eigenen Wäldern. 94.825 $ im Jahr 2025." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Umsatz 2025: 0,84 Mio. $. Wie viele Mio. $ betrug der Gewinn?",
+    "antwort": 3,
+    "einheit": "$",
+    "text": "Rund 3,0 Mio. $ Gewinn – vor allem dank 3,58 Mio. $ Ertrag aus Landverkäufen, nicht aus dem laufenden Geschäft."
+  },
+  "staerken": [
+    { "icon": "pin", "titel": "Eigenes Land", "kurz": "Rund 7.023 Netto-Acres.", "text": "Alle Flächen liegen in Louisiana, vor allem in den Bezirken Calcasieu, Jefferson Davis, Allen und Beauregard." },
+    { "icon": "dots", "titel": "Drei Einnahmequellen", "kurz": "Öl, Holz und Pacht.", "text": "CKX bohrt nicht selbst, sondern erhält kleine Förderabgaben aus 20 Öl- und Gasfeldern und verkauft Holz." },
+    { "icon": "coin", "titel": "Niedrige Kosten", "kurz": "Nur zwei Teilzeitkräfte.", "text": "Die Firma ist sehr schlank aufgestellt. Förderung und Waldpflege übernehmen andere Firmen." }
+  ],
+  "risiken": [
+    { "icon": "down", "titel": "Schwankender Umsatz", "kurz": "Minus 45 % im Jahr 2025.", "text": "Der Umsatz fiel von 1,52 auf 0,84 Mio. $, vor allem weil weniger Geld für Wegerechte floss." },
+    { "icon": "drop", "titel": "Rohstoffpreise", "kurz": "Ölpreis bestimmt Einnahmen.", "text": "Der erzielte Ölpreis sank 2025 von 77,84 auf 68,93 $ je Barrel. Auch Gas- und Holzpreise wirken direkt auf das Ergebnis." },
+    { "icon": "bolt", "titel": "Wetter und Region", "kurz": "Hurrikane treffen Louisiana.", "text": "Stürme und Überschwemmungen können Wald beschädigen. Rund 90 % der Fläche gehören CKX gemeinsam mit anderen Eigentümern." }
+  ],
+  "quiz": {
+    "frage": "Woher kam 2025 der größte Teil des Umsatzes?",
+    "optionen": ["Holzverkauf", "Öl und Gas", "Flächennutzung"],
+    "richtig": 1,
+    "text": "Öl und Gas brachten rund die Hälfte, Flächennutzung 39 % und Holz 11 %."
+  },
+  "belege": [
+    { "titel": "CKX Lands: Jahresbericht 2025 (SEC Form 10-K)", "url": "https://www.sec.gov/Archives/edgar/data/352955/000143774926010434/ckx20251231_10k.htm", "abgerufen": "2026-12-07" },
+    { "titel": "CKX Lands: 10-K 2025 (Boardroom Alpha)", "url": "https://www.boardroomalpha.com/sec/ckx-10-k-2026-03-31-0001437749-26-010434", "abgerufen": "2026-12-07" }
+  ]
+}
