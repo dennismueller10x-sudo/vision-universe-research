@@ -1,0 +1,43 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "CCNE",
+  "stand": "2026-12-06",
+  "hook": "Eine Bank, die unter *sieben* verschiedenen Namen auftritt.",
+  "satz": "Regionalbank aus Pennsylvania, die mit eigenen Marken wie ERIEBANK, BankOnBuffalo und ESSA Bank in vier Bundesstaaten Kredite vergibt.",
+  "karte": "Regionalbank mit vielen Marken",
+  "bausteine": [
+    { "icon": "bank", "name": "Kredite" },
+    { "icon": "wallet", "name": "Einlagen" },
+    { "icon": "gem", "name": "Vermögen" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Zinsüberschuss", "icon": "pct", "anteil": 86, "text": "242,0 Mio. $: Zinsen aus Krediten und Wertpapieren minus Zinsen für Einlagen." },
+      { "name": "Vermögensverwaltung", "icon": "gem", "anteil": 4, "text": "10,2 Mio. $ Gebühren aus Treuhand- und Depotverwaltung." },
+      { "name": "Karten", "icon": "card", "anteil": 3, "text": "9,2 Mio. $ Gebühren aus Zahlungen mit Debit- und Kreditkarten." },
+      { "name": "Kontogebühren", "icon": "bank", "anteil": 3, "text": "9,7 Mio. $ aus Kontoführung und anderen Servicegebühren." },
+      { "name": "Sonstiges", "icon": "dots", "anteil": 4, "text": "Unter anderem Erträge aus Lebensversicherungen der Bank und Wertpapiergewinne." }
+    ]
+  },
+  "staerken": [
+    { "icon": "globe", "titel": "Breite Aufstellung", "kurz": "Pennsylvania, Ohio, New York, Virginia.", "text": "Neben CNB Bank arbeiten Divisionen wie ERIEBANK, FCBank, BankOnBuffalo und Ridge View Bank in vier Bundesstaaten." },
+    { "icon": "up", "titel": "Übernahme von ESSA", "kurz": "20 Filialen dazu.", "text": "Im Juli 2025 kaufte CNB die ESSA Bancorp für rund 202,6 Mio. $ in Aktien und kam so ins Lehigh Valley in Pennsylvania." },
+    { "icon": "users", "titel": "Eigene Nischen", "kurz": "Bank für Unternehmerinnen.", "text": "Mit Impressia Bank betreibt CNB seit 2023 eine Division, die sich an Frauen richtet, die Unternehmen führen." }
+  ],
+  "risiken": [
+    { "icon": "pct", "titel": "Zinsabhängigkeit", "kurz": "86 % der Erträge aus Zinsen.", "text": "Der größte Teil der Erträge ist Zinsüberschuss. Steigen die Kosten für Einlagen schneller als die Kreditzinsen, sinkt der Gewinn." },
+    { "icon": "gear", "titel": "Integration", "kurz": "13,8 Mio. $ Fusionskosten 2025.", "text": "Die Eingliederung von ESSA kostete 2025 rund 13,8 Mio. $. Kunden und Systeme zweier Banken müssen zusammenfinden." },
+    { "icon": "down", "titel": "Kreditausfälle", "kurz": "Konjunktur trifft Kreditnehmer.", "text": "Die Bank vergibt Immobilien-, Firmen- und Verbraucherkredite. In einer schwachen Wirtschaftslage können mehr Kredite ausfallen." }
+  ],
+  "quiz": {
+    "frage": "An wen richtet sich die CNB-Division Impressia Bank?",
+    "optionen": ["Landwirte", "Unternehmerinnen", "Studenten"],
+    "richtig": 1,
+    "text": "Impressia Bank startete 2023 und richtet sich an Frauen, die Unternehmen führen oder leiten."
+  },
+  "belege": [
+    { "titel": "CNB Financial Corporation: Jahresbericht 2025 (Form 10-K)", "url": "https://www.sec.gov/Archives/edgar/data/736772/000073677226000031/ccne-20251231.htm", "abgerufen": "2026-12-06" },
+    { "titel": "CNB Financial Corporation: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung, Exhibit 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/736772/000073677226000009/ccne1-27x2699x1.htm", "abgerufen": "2026-12-06" }
+  ]
+}
