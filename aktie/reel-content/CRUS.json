@@ -1,0 +1,58 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "CRUS",
+  "stand": "2026-12-06",
+  "hook": "Ein Chipentwickler, dessen Umsatz zu 91 % von *einem* Kunden kommt.",
+  "satz": "Entwickelt winzige Audio- und Steuerchips für Smartphones, vor allem für das iPhone, und lässt sie bei Auftragsfertigern herstellen.",
+  "karte": "Klangchips fürs Smartphone",
+  "bausteine": [
+    { "icon": "chip", "name": "Audio-Chips" },
+    { "icon": "phone", "name": "Smartphones" },
+    { "icon": "factory", "name": "Ohne Fabrik" }
+  ],
+  "segmente": {
+    "gj": 2026,
+    "einheit": "Mio. $",
+    "items": [
+      { "name": "Audio", "icon": "play", "umsatz": 1159.9, "text": "Verstärker, Codecs und Wandler, die Ton im Gerät verarbeiten. 1.159,9 Mio. $ Umsatz." },
+      { "name": "HPMS", "icon": "chip", "umsatz": 837.4, "text": "Kamera-Steuerung, Haptik und Sensorik, Batterie- und Strom-Chips. 837,4 Mio. $ Umsatz." }
+    ]
+  },
+  "geldquellen": {
+    "gj": 2026,
+    "items": [
+      { "name": "China", "icon": "globe", "anteil": 53, "text": "Lieferort der Chips, meist Fabriken von Auftragsfertigern, nicht der Endkunde." },
+      { "name": "Indien", "icon": "globe", "anteil": 16, "text": "Stark gewachsen: 313,8 Mio. $ nach 205,9 Mio. $ im Vorjahr." },
+      { "name": "Hongkong", "icon": "globe", "anteil": 11, "text": "Lieferungen an Abnehmer mit Sitz in Hongkong." },
+      { "name": "Vietnam", "icon": "globe", "anteil": 9, "text": "Ebenfalls Montagestandort für Elektronik, 185,1 Mio. $." },
+      { "name": "Südkorea", "icon": "globe", "anteil": 6, "text": "Lieferungen nach Südkorea, 120,0 Mio. $." },
+      { "name": "Übrige Welt", "icon": "dots", "anteil": 4, "text": "Rest der Welt, darunter weniger als 1 % in die USA." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Welcher Anteil am Umsatz von Cirrus Logic kam im Geschäftsjahr 2026 von Apple?",
+    "antwort": 91,
+    "einheit": "%",
+    "text": "Rund 91 % des Umsatzes kamen von Apple, bezogen über mehrere Auftragsfertiger. Zwei Jahre davor waren es 87 %."
+  },
+  "staerken": [
+    { "icon": "phone", "titel": "Fest im iPhone verbaut", "kurz": "Eigene Chips, kaum Zweitquellen.", "text": "Die Bauteile sind weitgehend eigene Entwicklungen und laut Jahresbericht meist nicht von zweiten Anbietern erhältlich." },
+    { "icon": "factory", "titel": "Keine eigene Fabrik", "kurz": "Fertigung bei GlobalFoundries und TSMC.", "text": "Cirrus Logic entwickelt nur und lässt Wafer bei Auftragsfertigern herstellen. Das spart den Bau teurer Chipfabriken." },
+    { "icon": "up", "titel": "Zweites Standbein wächst", "kurz": "HPMS-Umsatz 837 Mio. $.", "text": "Neben Audio wachsen Chips für Kamera, Haptik und Stromversorgung: 837,4 Mio. $ nach 758,9 Mio. $ im Vorjahr." }
+  ],
+  "risiken": [
+    { "icon": "users", "titel": "Ein Großkunde", "kurz": "Apple bringt rund 91 % des Umsatzes.", "text": "Verliert Cirrus Logic einen Platz im iPhone oder sinken dort die Preise, fällt das laut Jahresbericht stark ins Gewicht." },
+    { "icon": "globe", "titel": "Fertigung in Asien", "kurz": "Handelsstreit trifft die Lieferkette.", "text": "Herstellung, Montage und Tests laufen vor allem bei Partnern in Asien. Zölle und Exportregeln, etwa zwischen USA und China, können stören." },
+    { "icon": "lock", "titel": "Abnahmepflicht für Wafer", "kurz": "Feste Mengen bei GlobalFoundries.", "text": "Ein Liefervertrag verpflichtet zum Kauf von Wafern bis Ende 2026. Sinkt der Bedarf, können Kosten für nicht benötigte Mengen entstehen." }
+  ],
+  "quiz": {
+    "frage": "Wie viel Prozent des Umsatzes erzielte Cirrus Logic außerhalb der USA?",
+    "optionen": ["Rund 50 %", "Rund 75 %", "Rund 99 %"],
+    "richtig": 2,
+    "text": "99 % der Umsätze gehen ins Ausland, vor allem an Elektronikfabriken in China, Indien und Vietnam."
+  },
+  "belege": [
+    { "titel": "Cirrus Logic: Jahresbericht Form 10-K, Geschäftsjahr bis 28.03.2026 (Produktlinien, Regionen, Kunden, Risiken)", "url": "https://www.sec.gov/Archives/edgar/data/772406/000077240626000018/crus-20260328.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Cirrus Logic: Ergebnis-Mitteilung zum Geschäftsjahr 2026 (Form 8-K)", "url": "https://www.sec.gov/Archives/edgar/data/772406/000077240626000012/pressrelease_fullyear.htm", "abgerufen": "2026-12-06" }
+  ]
+}

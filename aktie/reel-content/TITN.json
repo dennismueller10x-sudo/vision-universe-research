@@ -1,0 +1,58 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "TITN",
+  "stand": "2026-12-06",
+  "hook": "Ein US-Traktorhändler mit zehn Filialen in der *Ukraine*.",
+  "satz": "Titan Machinery verkauft, repariert und vermietet Land- und Baumaschinen, vor allem der Marken von CNH, in 144 Filialen in den USA, Europa und Australien.",
+  "karte": "Händler für Landmaschinen",
+  "bausteine": [
+    { "icon": "truck", "name": "Maschinen" },
+    { "icon": "gear", "name": "Ersatzteile" },
+    { "icon": "factory", "name": "Werkstatt" }
+  ],
+  "segmente": {
+    "gj": 2026,
+    "einheit": "Mio. $",
+    "items": [
+      { "name": "Landwirtschaft USA", "icon": "leaf", "umsatz": 1557.8, "gewinn": -28.9, "text": "72 Filialen im Mittleren Westen. 1.557,8 Mio. $ Umsatz, 28,9 Mio. $ Verlust vor Steuern." },
+      { "name": "Bau USA", "icon": "building", "umsatz": 311.0, "gewinn": -8.1, "text": "18 Filialen für Baumaschinen, auch zur Miete. 311,0 Mio. $ Umsatz, 8,1 Mio. $ Verlust vor Steuern." },
+      { "name": "Europa", "icon": "globe", "umsatz": 377.7, "gewinn": 15.2, "text": "Rumänien, Bulgarien, Ukraine und Deutschland. 377,7 Mio. $ Umsatz, 15,2 Mio. $ Gewinn vor Steuern." },
+      { "name": "Australien", "icon": "pin", "umsatz": 180.5, "gewinn": -3.9, "text": "15 Filialen im Südosten Australiens. 180,5 Mio. $ Umsatz, 3,9 Mio. $ Verlust vor Steuern." }
+    ]
+  },
+  "geldquellen": {
+    "gj": 2026,
+    "items": [
+      { "name": "Maschinenverkauf", "icon": "truck", "anteil": 73, "text": "Traktoren, Mähdrescher und Bagger. Viel Umsatz, aber nur 7,3 % Bruttomarge." },
+      { "name": "Ersatzteile", "icon": "gear", "anteil": 18, "text": "Teile aus eigenem Lager. Weniger abhängig vom Konjunkturzyklus als der Maschinenverkauf." },
+      { "name": "Werkstatt", "icon": "factory", "anteil": 7, "text": "Wartung und Reparatur in der Filiale oder beim Kunden auf dem Feld." },
+      { "name": "Vermietung und Sonstiges", "icon": "loop", "anteil": 2, "text": "Mietmaschinen, GPS-Abos, Präzisionslandwirtschaft und Transport." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Die Werkstatt bringt 7 % vom Umsatz. Wie viel Prozent vom Bruttogewinn?",
+    "antwort": 29,
+    "einheit": "%",
+    "text": "28,6 % des Bruttogewinns kamen im Geschäftsjahr 2026 aus dem Service, bei 61,5 % Bruttomarge."
+  },
+  "staerken": [
+    { "icon": "gear", "titel": "Teile und Service", "kurz": "Stabiler als der Maschinenverkauf.", "text": "Ersatzteile und Werkstatt brachten zusammen über 60 % des Bruttogewinns. Der Teile-Umsatz blieb mit 428 Mio. $ trotz Agrarflaute stabil." },
+    { "icon": "globe", "titel": "Vier Regionen", "kurz": "USA, Europa, Australien.", "text": "Verschiedene Ernten, Wetter und Märkte gleichen sich teilweise aus. 2025/26 wuchs Europa um 44,7 %, während die US-Landwirtschaft schrumpfte." },
+    { "icon": "pin", "titel": "Dichtes Filialnetz", "kurz": "144 Filialen, über 60 Übernahmen.", "text": "Seit 2003 hat Titan über 60 Händler gekauft. Kunden finden Verkauf, Teile, Werkstatt und Miete an einem Ort." }
+  ],
+  "risiken": [
+    { "icon": "leaf", "titel": "Agrarflaute", "kurz": "US-Landwirtschaft minus 17,5 %.", "text": "Niedrigere Preise für Agrarrohstoffe und höhere Kosten der Bauern drückten die Nachfrage. Der Konzern schrieb im Geschäftsjahr 2026 einen Verlust von 54,2 Mio. $." },
+    { "icon": "factory", "titel": "Abhängig von CNH", "kurz": "Hauptlieferant seit 1980.", "text": "Titan ist seit 1980 Vertragshändler von CNH mit Marken wie Case IH und New Holland. Probleme beim Hersteller treffen direkt den Händler." },
+    { "icon": "shield", "titel": "Krieg in der Ukraine", "kurz": "Zehn Filialen im Land.", "text": "In der Ukraine betreibt Titan zehn Filialen. Kämpfe, Sanktionen und Lieferprobleme können dort das Geschäft stören." }
+  ],
+  "quiz": {
+    "frage": "Welcher Teil von Titan erzielte zuletzt als einziger Gewinn?",
+    "optionen": ["Landwirtschaft USA", "Europa", "Australien"],
+    "richtig": 1,
+    "text": "Europa kam auf 15,2 Mio. $ Gewinn vor Steuern. Die anderen drei Sparten schrieben Verluste."
+  },
+  "belege": [
+    { "titel": "Titan Machinery: Jahresbericht Geschäftsjahr 2026 (Form 10-K, Sparten, Erlösarten, Filialen)", "url": "https://www.sec.gov/Archives/edgar/data/1409171/000162828026022376/titn-20260131.htm", "abgerufen": "2026-12-06" },
+    { "titel": "SEC EDGAR: Jahresberichte von Titan Machinery", "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=TITN&type=10-K", "abgerufen": "2026-12-06" }
+  ]
+}

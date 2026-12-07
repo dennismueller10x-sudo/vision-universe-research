@@ -1,0 +1,48 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "MSDL",
+  "stand": "2026-12-06",
+  "hook": "Eine Aktie, hinter der eigentlich ein *Kreditbuch* mit 227 Firmen steckt.",
+  "satz": "Ein börsennotierter Kreditfonds von Morgan Stanley, der mittelgroßen US-Firmen Geld leiht und die Zinsen an die Aktionäre weiterreicht.",
+  "karte": "Kreditfonds für den Mittelstand",
+  "bausteine": [
+    { "icon": "bank", "name": "Firmenkredite" },
+    { "icon": "pct", "name": "Zinsen" },
+    { "icon": "coin", "name": "Ausschüttung" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Zinsen in bar", "icon": "pct", "anteil": 94, "text": "Laufende Zinsen auf die Kredite an Firmen. 372,0 Mio. $ von 397,3 Mio. $ Erträgen." },
+      { "name": "Zinsen als neue Schuld", "icon": "loop", "anteil": 4, "text": "Payment-in-kind: Die Firma zahlt nicht bar, die Zinsen werden der Kreditsumme zugeschlagen." },
+      { "name": "Dividenden", "icon": "coin", "anteil": 1, "text": "Ausschüttungen aus kleineren Beteiligungen an Firmen." },
+      { "name": "Sonstiges", "icon": "dots", "anteil": 2, "text": "Gebühren und andere Erträge, zusammen 6,6 Mio. $." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent des Portfolios sind erstrangig besicherte Kredite?",
+    "antwort": 96,
+    "einheit": "%",
+    "text": "Ende 2025 waren 96,2 % der Anlagen zum Marktwert erstrangige Kredite, die bei einer Pleite zuerst bedient werden."
+  },
+  "staerken": [
+    { "icon": "shield", "titel": "Vorne in der Rangfolge", "kurz": "96 % erstrangige Kredite.", "text": "Fast alle Kredite sind erstrangig besichert. Muss ein Kreditnehmer aufgeben, werden diese Gläubiger vor anderen bedient." },
+    { "icon": "scale", "titel": "Breit gestreut", "kurz": "227 Firmen in 35 Branchen.", "text": "Das Portfolio im Wert von rund 3,8 Mrd. $ verteilt sich so, dass eine einzelne Anlage im Schnitt nur 0,4 % ausmacht." },
+    { "icon": "building", "titel": "Morgan Stanley dahinter", "kurz": "Externer Verwalter aus dem Konzern.", "text": "Den Fonds steuert eine Tochter von Morgan Stanley, die 2007 gegründet wurde und auf das Netzwerk der Bank zugreifen kann." }
+  ],
+  "risiken": [
+    { "icon": "down", "titel": "Fallende Zinsen", "kurz": "Fast alles variabel verzinst.", "text": "99,6 % der Kredite sind variabel verzinst. Sinken die Leitzinsen, sinken die Erträge. Die Kreditrendite sank von 9,9 % (30.09.) auf 9,5 % (31.12.2025)." },
+    { "icon": "bank", "titel": "Mit Schulden finanziert", "kurz": "1,20 $ Schulden je 1 $ Eigenkapital.", "text": "Der Fonds leiht sich selbst Geld, um mehr Kredite zu vergeben. 2025 kosteten Zinsen und Finanzierung 136,1 Mio. $." },
+    { "icon": "pct", "titel": "Kreditausfälle", "kurz": "Vier Kreditnehmer mit Problemen.", "text": "Ende 2025 lagen Kredite an vier Firmen mit etwa 1,6 % der Anlagen zu Kosten auf „non-accrual“, Zinsen wurden also nicht mehr verbucht." }
+  ],
+  "quiz": {
+    "frage": "Womit verdient der Fonds fast sein ganzes Geld?",
+    "optionen": ["Zinsen auf Kredite", "Aktienkursgewinne", "Mieten"],
+    "richtig": 0,
+    "text": "Rund 98 % der Erträge 2025 waren Zinsen, bar oder als Zuschlag auf die Kreditsumme."
+  },
+  "belege": [
+    { "titel": "Morgan Stanley Direct Lending Fund: Jahresbericht 2025 (Form 10-K)", "url": "https://www.sec.gov/Archives/edgar/data/1782524/000119312526076632/msdl-20251231.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Morgan Stanley Direct Lending Fund: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung)", "url": "https://www.sec.gov/Archives/edgar/data/1782524/000119312526076964/d838021dex991.htm", "abgerufen": "2026-12-06" }
+  ]
+}

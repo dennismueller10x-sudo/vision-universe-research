@@ -1,0 +1,51 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "RUSHA",
+  "stand": "2026-12-06",
+  "hook": "Der Lkw-Händler, der das meiste in der *Werkstatt* verdient.",
+  "satz": "Rush betreibt in den USA und Kanada mehr als 150 Lkw-Zentren: Verkauf neuer und gebrauchter Lkw, Teile, Werkstatt und Vermietung.",
+  "karte": "Lkw-Händler mit großer Werkstatt",
+  "bausteine": [
+    { "icon": "truck", "name": "Lkw-Verkauf" },
+    { "icon": "gear", "name": "Teile, Service" },
+    { "icon": "key", "name": "Vermietung" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Neue schwere Lkw", "icon": "truck", "anteil": 33, "text": "Neue Lkw der Klasse 8, vor allem von Peterbilt und International. 2.425,5 Mio. $ Umsatz." },
+      { "name": "Neue mittlere Lkw", "icon": "truck", "anteil": 17, "text": "Mittelschwere Nutzfahrzeuge ohne Busse, etwa Liefer- und Verteiler-Lkw. 1.271,1 Mio. $ Umsatz." },
+      { "name": "Busse und leichte Lkw", "icon": "car", "anteil": 6, "text": "Neue Busse (239,4 Mio. $) und leichte Nutzfahrzeuge, etwa von Ford (179,1 Mio. $)." },
+      { "name": "Gebrauchte Fahrzeuge", "icon": "loop", "anteil": 5, "text": "Gebrauchte Nutzfahrzeuge, 2025 waren es 6.977 Stück." },
+      { "name": "Teile und Service", "icon": "gear", "anteil": 34, "text": "Ersatzteile, Werkstatt und Unfallreparatur. 2.523,2 Mio. $ Umsatz." },
+      { "name": "Vermietung", "icon": "key", "anteil": 5, "text": "Lkw zum Leasen und Mieten für Firmenkunden. 369,6 Mio. $ Umsatz." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Teile und Service bringen 34 % vom Umsatz. Wie viel vom Bruttogewinn?",
+    "antwort": 64,
+    "einheit": "%",
+    "text": "63,7 % des Bruttogewinns kamen 2025 aus Teilen, Service und Unfallreparatur. Beim Neuwagen bleibt wenig hängen."
+  },
+  "staerken": [
+    { "icon": "gear", "titel": "Werkstatt trägt die Kosten", "kurz": "Service deckt mehr als die Fixkosten.", "text": "Die Kennzahl Absorption lag 2025 bei 130,7 %: Teile und Service verdienten mehr, als der ganze Betrieb an Fixkosten verursacht." },
+    { "icon": "pin", "titel": "Großes Netz", "kurz": "Über 150 Standorte in 23 US-Staaten.", "text": "Rush ist mit mehr als 150 Standorten in 23 US-Bundesstaaten und in Ontario (Kanada) vertreten. Flotten finden fast überall eine Werkstatt." },
+    { "icon": "chart", "titel": "Spürbarer Marktanteil", "kurz": "5,8 % aller neuen schweren Lkw.", "text": "2025 verkaufte Rush 12.432 neue Lkw der Klasse 8, das waren 5,8 % des US-Marktes. Bei mittleren Lkw lag der Anteil bei 5,7 %." }
+  ],
+  "risiken": [
+    { "icon": "factory", "titel": "Abhängig von Herstellern", "kurz": "Peterbilt und International liefern.", "text": "Laut Jahresbericht stammt die Mehrheit des Umsatzes aus Lkw von Peterbilt (Teil von PACCAR). Rush hat keinen Einfluss auf Lieferung, Preise und Finanzierung des Herstellers." },
+    { "icon": "down", "titel": "Schwankende Lkw-Nachfrage", "kurz": "Neue Lkw werden nicht jedes Jahr bestellt.", "text": "2025 sank der Umsatz von 7,8 auf 7,4 Mrd. $. Die Marge bei neuen schweren Lkw fiel wegen der Fracht-Flaute von 9,7 % auf 8,6 %." },
+    { "icon": "scale", "titel": "Unsichere Regeln", "kurz": "Unklare Vorschriften bremsen Käufe.", "text": "Laut Jahresbericht sanken die Verkäufe mittlerer Lkw 2025 wegen schwieriger Marktlage und unklarer Vorschriften." }
+  ],
+  "quiz": {
+    "frage": "Wie viele neue schwere Lkw (Klasse 8) verkaufte Rush 2025?",
+    "optionen": ["Rund 1.200", "Rund 12.400", "Rund 124.000"],
+    "richtig": 1,
+    "text": "Es waren 12.432 Stück, 5,8 % aller neuen Klasse-8-Lkw in den USA."
+  },
+  "belege": [
+    { "titel": "Rush Enterprises: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung)", "url": "https://finviz.com/news/313355/rush-enterprises-inc-reports-fourth-quarter-and-year-end-2025-results-announces-019-per-share-dividend", "abgerufen": "2026-12-06" },
+    { "titel": "Rush Enterprises: Jahresbericht 2025 (Form 10-K, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1012019/000143774926005424/rusha20251231_10k.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Rush Enterprises Investor Relations: Pressemitteilung zum Jahr 2025", "url": "https://investor.rushenterprises.com/node/18736", "abgerufen": "2026-12-06" }
+  ]
+}

@@ -6,7 +6,8 @@
    Chart über die volle Breite · Zeiträume als Pillen · „In drei Sätzen“ ·
    „Analyse aus N Modulen“ (Kachel je Modul, Tipp öffnet ein Fenster mit dem
    Wichtigsten und dem Weg ins Modul) · „Das Geschäft“ · „Aus den News“ ·
-   „Mehr wie …“ · „Vergleichen“ · „Daten & Hinweise“.
+   „Mehr wie …“ · „Vergleichen“ · „Daten & Hinweise“. Unter dem Chart: der Einstieg
+   ins Unternehmens-Reel (aktie/reel.js, /aktie/#/<T>/reel).
 
    Nur Darstellung. Modell, Grafiken und Daten: assets/vu-stock-sheet.js
    (VUStockSheet.model/.draw/.data). Die Aktienseiten der Module bleiben
@@ -39,7 +40,7 @@
     var m = /^#\/([A-Za-z0-9][A-Za-z0-9. _-]{0,11})(?:\/([a-z]{1,16}))?\/?$/.exec(hash), A = root.VUCore && root.VUCore.StockAddress;
     var t = m ? (A && A.normalizeTicker ? A.normalizeTicker(m[1]) : m[1].toUpperCase()) : null;
     if (t && m[1] !== t && US_TICKER.test(t) && root.history && root.history.replaceState) root.history.replaceState(root.history.state, "", root.location.pathname + root.location.search + "#/" + t + (m[2] ? "/" + m[2] : ""));
-    return t && US_TICKER.test(t) ? { ticker: t, mod: m[2] && SHEET_IDS.indexOf(m[2]) >= 0 ? m[2] : null } : null;
+    return t && US_TICKER.test(t) ? { ticker: t, mod: m[2] && (SHEET_IDS.indexOf(m[2]) >= 0 || m[2] === "reel") ? m[2] : null } : null;
   }
   function sh(title, more, attr) { return '<div class="k-sh"><h2>' + esc(title) + "</h2>" + (more ? "<button type=\"button\" class=\"k-tap\" " + (attr || "") + "><span>" + esc(more) + " ›</span></button>" : "") + "</div>"; }
   var MARK = { strong: "▲", weak: "▼", mid: "●" };
@@ -260,8 +261,42 @@
   function openPending() {
     var st = state, mod = st && st.pending;
     if (!mod || !st.view) return;
+    /* Das Reel (/aktie/#/<T>/reel) wartet nur auf seine Inhaltsdatei, nicht auf die Module. */
+    if (mod === "reel") { if (st.reelReady) { st.pending = null; if (!openReel()) clearContext(st.ticker); } return; }
     if (st.view.modules[mod]) { st.pending = null; openSheet(mod); }
     else if (st.settled) { st.pending = null; clearContext(st.ticker); }
+  }
+
+  /* ----------------------------------------------------------------- Reel
+     Das Unternehmens-Reel (aktie/reel.js, Owner 06.12.2026): Szenen aus der Aktiendatei, vertieft durch die recherchierte
+     Inhaltsdatei aktie/reel-content/<T>.json, wenn es sie gibt (Verzeichnis: reel-content/index.json). */
+  var R = root.VUReel;
+  function reelOf(st) { return R && st && st.src && st.src.detail ? R.compose(st.src.detail, st.reelContent || null) : null; }
+  function reelTeaser() {
+    var st = state, slot = doc.getElementById("ak-reel-slot"), reel = reelOf(st);
+    if (!slot) return;
+    if (!reel) { slot.innerHTML = ""; slot.hidden = true; return; }
+    var card = R.cardOf(reel.ticker), n = reel.scenes.length;
+    slot.hidden = false;
+    slot.innerHTML = '<button type="button" class="ak-reel k-tap" data-ak-reel aria-haspopup="dialog"><span class="ak-reel-play"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5l11 7-11 7z"/></svg></span>' +
+      "<span><b>" + esc(reel.short) + " in " + (n >= 8 ? "2 Minuten" : "einer Minute") + " verstehen</b><span>Reel · " + n + " Szenen · Firmenkarte sammeln</span></span>" +
+      (card ? '<span class="ak-reel-badge">✓ ' + card.p + " Punkte</span>" : reel.deep ? '<span class="ak-reel-badge">Tiefenanalyse</span>' : "") + "</button>";
+  }
+  function openReel() {
+    var st = state, reel = reelOf(st);
+    if (!reel) return null;
+    if (root.history && root.history.replaceState) root.history.replaceState(root.history.state, "", root.location.pathname + root.location.search + "#/" + st.ticker + "/reel");
+    return R.open(reel, { onClose: function () { clearContext(st.ticker); if (state === st) reelTeaser(); } });
+  }
+  function loadReelContent(st) {
+    if (!R) { st.reelReady = true; return; }
+    S.data.getJSON("/aktie/reel-content/index.json").then(function (ix) {
+      return ix && ix.tickers && ix.tickers[st.ticker] ? S.data.getJSON("/aktie/reel-content/" + encodeURIComponent(st.ticker) + ".json") : null;
+    }).then(function (c) {
+      if (state !== st) return;
+      st.reelContent = c && !R.validateContent(c).length && c.ticker === st.ticker ? c : null;
+      st.reelReady = true; reelTeaser(); openPending();
+    });
   }
 
   /* ---------------------------------------------------------------- Seite */
@@ -303,6 +338,7 @@
       (v.price ? '<div class="k-px k-fl k-g10 k-mt12" style="align-items:flex-end;flex-wrap:wrap"><span class="k-num" style="font-size:52px">' + esc(F.money(v.price.value, v.price.currency)) + '</span><div style="padding-bottom:4px" id="ak-move">' + D.move(v.price.changePct, true) + "</div></div>" +
         '<div class="k-px k-xs k-b7 k-mut k-mt4" id="ak-since">1 Tag · zum Vortag</div>' : "") +
       '<div id="ak-chart" class="k-px" style="margin-top:6px;position:relative;min-height:230px"></div><span id="ak-chart-note" class="ak-sr" aria-live="polite"></span>' +
+      '<div class="k-px k-mt12" id="ak-reel-slot" hidden></div>' +
       storyHtml(v) +
       (n ? sh("Analyse aus " + n + " Modulen", "") .replace("</h2>", "</h2>" + (note ? "<span>" + esc(note) + "</span>" : "")) + '<div class="k-px" id="ak-mods" style="display:grid;grid-template-columns:1fr 1fr;gap:10px">' + modulesHtml(v) + "</div>" : "") +
       (d ? '<div class="k-px k-mt8"><button type="button" class="k-tile k-tap k-fl k-g10" data-ak-sheet="discover" aria-haspopup="dialog" style="padding:12px 14px;text-align:left"><div class="k-hud" style="width:30px;height:30px;border-radius:9px">' + D.icon("discover", 17) + '</div><div class="k-f1"><b class="k-sm">Discover</b><div class="k-xs k-mut" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">' + (d.best ? "Platz " + d.best.rank + " · " + esc(titleCase(d.best.title)) : "Anlass, Kurs und Unternehmen im Überblick") + "</div></div>" + (d.rows ? '<span class="k-pill">' + d.rows + (d.rows === 1 ? " Reihe" : " Reihen") + "</span>" : "") + "</button></div>" : "") +
@@ -333,7 +369,7 @@
     main.setAttribute("aria-busy", "false");
     doc.title = v.name + " (" + v.ticker + ") · Aktie — Vision Universe®";
     S.ui.bindHearts(main);
-    drawChart(); storyLine(); sparks();
+    drawChart(); storyLine(); sparks(); reelTeaser();
   }
   /* „Mehr wie …“: die Kurslinie jeder Karte aus ihrer kanonischen Jahresreihe (bis sie da ist: der Verlauf der Discover-Karte). */
   function sparks() {
@@ -374,10 +410,11 @@
       if (!src.detail && !src.watch) { st.pending = null; clearContext(ticker); blank("Keine Daten zu " + ticker, "Für dieses Kürzel liegt keine Aktie vor."); return; }
       st.src = src; st.view = S.model.summarize(src);
       fill();
+      loadReelContent(st);
       var hedge = hedgeOf(ticker).then(function (h) { if (state !== st || !h) return; st.src.hedge = h; st.view = S.model.summarize(st.src); refreshModules(); });
       /* Das Technical-Fenster zeichnet die Kurslinie: im Modul-Kontext erst öffnen, wenn sie da ist. */
       var series = S.data.loadSeries(ticker).then(function (p) { if (state !== st) return; st.daily = p; drawChart(); storyLine(); refreshModules(); });
-      if (st.pending && st.pending !== "technical" && st.pending !== "hedgefonds") openPending();
+      if (st.pending && st.pending !== "technical" && st.pending !== "hedgefonds" && st.pending !== "reel") openPending();
       Promise.all([hedge, series]).then(function () { if (state !== st) return; st.settled = true; openPending(); }, function () { if (state === st) { st.settled = true; openPending(); } });
       S.data.getJSON("/insights/artikel.json").then(function (a) {
         if (state !== st || !a || !Array.isArray(a.artikel)) return;
@@ -398,8 +435,9 @@
   }
 
   main.addEventListener("click", function (e) {
-    var n = e.target.closest("[data-ak-sheet],[data-ak-track],[data-ak-compare]");
+    var n = e.target.closest("[data-ak-sheet],[data-ak-track],[data-ak-compare],[data-ak-reel]");
     if (!n || !state || !state.view) return;
+    if (n.hasAttribute("data-ak-reel")) return openReel();
     if (n.hasAttribute("data-ak-sheet")) return openSheet(n.getAttribute("data-ak-sheet"));
     if (n.hasAttribute("data-ak-track")) {
       var id = n.getAttribute("data-ak-track"), box = doc.getElementById("ak-biz");

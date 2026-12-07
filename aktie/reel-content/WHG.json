@@ -1,0 +1,47 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "WHG",
+  "stand": "2026-12-06",
+  "hook": "Ein Vermögensverwalter aus Texas, der 16,5 Mrd. $ *fremdes* Geld anlegt.",
+  "satz": "Ein Vermögensverwalter aus Dallas, der Geld für Pensionskassen, Fonds und wohlhabende Familien anlegt und dafür Gebühren erhält.",
+  "karte": "Vermögensverwalter mit Treuhandbank",
+  "bausteine": [
+    { "icon": "chart", "name": "Fonds" },
+    { "icon": "bank", "name": "Treuhand" },
+    { "icon": "users", "name": "Berater" }
+  ],
+  "segmente": {
+    "gj": 2025,
+    "einheit": "Mio. $",
+    "items": [
+      { "name": "Advisory", "icon": "chart", "umsatz": 75.9, "gewinn": 19.9, "text": "Anlagestrategien für Institutionen, eigene Fonds und ETFs. 75,9 Mio. $ Umsatz, 19,9 Mio. $ Sparten-Gewinn." },
+      { "name": "Trust", "icon": "bank", "umsatz": 21.8, "gewinn": 2.9, "text": "Treuhand- und Depotdienste für wohlhabende Familien. 21,8 Mio. $ Umsatz, 2,9 Mio. $ Sparten-Gewinn." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent der Gebühren kamen 2025 von den zehn größten Kunden?",
+    "antwort": 20,
+    "einheit": "%",
+    "text": "Rund 20 % der Gebühreneinnahmen stammten 2025 von nur zehn Kunden."
+  },
+  "staerken": [
+    { "icon": "loop", "titel": "Laufende Gebühren", "kurz": "Bezahlt wird ein Anteil am Vermögen.", "text": "Die Einnahmen sind meist ein fester Prozentsatz des verwalteten Vermögens und fließen jedes Quartal, solange die Kunden bleiben." },
+    { "icon": "chart", "titel": "Breite Palette", "kurz": "Fünf Strategien über 1 Mrd. $.", "text": "Neben Aktien-Strategien wie LargeCap Value bietet Westwood Mischfonds, Energie-Anlagen, Absolute-Return-Strategien und ETFs an." },
+    { "icon": "bank", "titel": "Eigene Treuhandbank", "kurz": "Westwood Trust betreut Familien.", "text": "Über Westwood Trust betreut die Firma Familien und kleinere Institutionen. Im Bereich Wealth Management lagen Ende 2025 4,3 Mrd. $." }
+  ],
+  "risiken": [
+    { "icon": "down", "titel": "Mittelabflüsse", "kurz": "Kunden zogen 3,5 Mrd. $ ab.", "text": "2025 flossen 3,5 Mrd. $ ab und nur 2,5 Mrd. $ zu, vor allem bei der Strategie LargeCap Value. Ohne Kursgewinne wäre das Vermögen geschrumpft." },
+    { "icon": "users", "titel": "Abhängig von Großkunden", "kurz": "Zehn Kunden, ein Fünftel der Gebühren.", "text": "Die Verträge sind oft kurzfristig kündbar. Verlässt ein großer Kunde die Firma, fehlt ein spürbarer Teil der Einnahmen." },
+    { "icon": "chart", "titel": "Abhängig von Börsen", "kurz": "Fallende Kurse senken die Gebühren.", "text": "Weil die Gebühren am verwalteten Vermögen hängen, sinken die Einnahmen automatisch, wenn die Kurse der verwalteten Anlagen fallen." }
+  ],
+  "quiz": {
+    "frage": "Womit verdient Westwood das meiste Geld?",
+    "optionen": ["Kredite", "Anlageberatung", "Börsenhandel"],
+    "richtig": 1,
+    "text": "Rund 78 % des Umsatzes von 97,8 Mio. $ kamen 2025 aus der Sparte Advisory."
+  },
+  "belege": [
+    { "titel": "Westwood Holdings Group: Jahresbericht 2025 (Form 10-K, Sparten, verwaltetes Vermögen, Risiken)", "url": "https://www.sec.gov/Archives/edgar/data/1165002/000116500226000020/whg-20251231.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Westwood Holdings Group: Ergebnis-Mitteilung viertes Quartal 2025 (Form 8-K)", "url": "https://www.sec.gov/Archives/edgar/data/1165002/000116500226000005/whg-20260213.htm", "abgerufen": "2026-12-06" }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "KVHI",
+  "stand": "2026-12-06",
+  "hook": "Verkauft Internet auf hoher See – oft über *Starlink*, den größten Rivalen.",
+  "satz": "KVH bringt Internet, Telefon und Filme auf Schiffe und verkauft dafür vor allem Satelliten-Datenvolumen anderer Betreiber weiter.",
+  "karte": "Internet für Schiffe",
+  "bausteine": [
+    { "icon": "antenna", "name": "Satelliten" },
+    { "icon": "box", "name": "Antennen" },
+    { "icon": "film", "name": "Bordinhalte" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Satelliten-Airtime", "icon": "antenna", "anteil": 82, "text": "Datenvolumen über Starlink, Eutelsat OneWeb und eigenes VSAT-Netz, weiterverkauft gegen Monats- und Nutzungsgebühren." },
+      { "name": "Geräte", "icon": "box", "anteil": 11, "text": "Antennen und Terminals für Schiffe, darunter Starlink-Geräte. 12,6 Mio. $ Umsatz, 27 % weniger als 2024." },
+      { "name": "Inhalte", "icon": "film", "anteil": 4, "text": "Lizenzierte Filme, Fernsehen, Nachrichten und Musik für Crews auf Handelsschiffen." },
+      { "name": "Weitere Dienste", "icon": "shield", "anteil": 3, "text": "Unter anderem Netzwerk- und Bandbreitensteuerung CommBox Edge mit Cybersicherheit." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent des Umsatzes kamen 2025 aus dem Weiterverkauf von Satelliten-Airtime?",
+    "antwort": 82,
+    "einheit": "%",
+    "text": "82 % der 111,0 Mio. $ Umsatz stammten 2025 aus Airtime, also aus fremden Satellitennetzen, die KVH weiterverkauft."
+  },
+  "staerken": [
+    { "icon": "globe", "titel": "Mehrere Netze in einem Paket", "kurz": "Starlink, OneWeb, VSAT und Mobilfunk.", "text": "KVH bündelt Satelliten in niedriger Umlaufbahn, das eigene VSAT-Netz und 5G/LTE. Reedereien bekommen Verbindung, Verwaltung und Support aus einer Hand." },
+    { "icon": "users", "titel": "Mehr Abonnenten", "kurz": "Zahl stieg in jedem Quartal 2025.", "text": "Getrieben von Starlink- und OneWeb-Kunden wuchs die Abonnentenzahl 2025 in jedem Quartal. LEO-Dienste machten über 30 % der Airtime-Umsätze aus." },
+    { "icon": "wallet", "titel": "Ohne Schulden", "kurz": "17,1 Mio. $ Mittelzufluss aus Betrieb.", "text": "KVH hat laut Ergebnismitteilung keine Schulden. Das operative Geschäft brachte 2025 netto 17,1 Mio. $ ein, nach einem Abfluss von 13,2 Mio. $ im Jahr 2024." }
+  ],
+  "risiken": [
+    { "icon": "users", "titel": "Starlink verkauft auch direkt", "kurz": "Partner und Konkurrent zugleich.", "text": "Starlink und andere Wiederverkäufer werben dieselben Kunden. Das alte VSAT-Geschäft und das Satelliten-TV verlieren deutlich an Nachfrage." },
+    { "icon": "antenna", "titel": "Abhängig von wenigen Anbietern", "kurz": "Keine eigenen Satelliten.", "text": "KVH kauft Kapazität vor allem bei Starlink, SES und Eutelsat OneWeb. Steigen deren Preise oder verlängern sie Verträge nicht, leidet die Marge." },
+    { "icon": "down", "titel": "Operativer Verlust", "kurz": "11,2 Mio. $ Minus im Jahr 2025.", "text": "Die Kosten der Umsätze stiegen 2025 auf 75 % des Umsatzes. Die eigene Fertigung in Rhode Island wird bis Ende 2026 weitgehend eingestellt." }
+  ],
+  "quiz": {
+    "frage": "In welcher Rolle arbeitet KVH mit Starlink zusammen?",
+    "optionen": ["Als Satellitenbauer", "Als Wiederverkäufer", "Gar nicht"],
+    "richtig": 1,
+    "text": "KVH ist ein Tier-1-Wiederverkäufer von Starlink-Terminals und -Diensten und bietet sie Schiffen mit eigenem Service an."
+  },
+  "belege": [
+    { "titel": "KVH Industries: Jahresbericht 2025 (Form 10-K)", "url": "https://www.sec.gov/Archives/edgar/data/1007587/000100758726000004/kvhi-20251231.htm", "abgerufen": "2026-12-06" },
+    { "titel": "KVH Industries: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung)", "url": "https://www.sec.gov/Archives/edgar/data/1007587/000100758726000003/q42025exhibit991.htm", "abgerufen": "2026-12-06" }
+  ]
+}

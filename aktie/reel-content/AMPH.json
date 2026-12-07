@@ -1,0 +1,50 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "AMPH",
+  "stand": "2026-12-06",
+  "hook": "Ein Viertel des Umsatzes kommt aus einem *Nasenspray*.",
+  "satz": "Ein US-Pharmahersteller von Notfall-Spritzen, Nachahmerpräparaten und Marken wie dem Glukagon-Nasenspray BAQSIMI und Primatene MIST.",
+  "karte": "Notfall- und Spritzenpharma",
+  "bausteine": [
+    { "icon": "health", "name": "Notfallmittel" },
+    { "icon": "star", "name": "Eigene Marken" },
+    { "icon": "flask", "name": "Nachahmer" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "BAQSIMI", "icon": "star", "anteil": 26, "text": "185,4 Mio. $ mit dem Glukagon-Nasenspray gegen schwere Unterzuckerung, seit 2025 weltweit selbst vertrieben." },
+      { "name": "Primatene MIST", "icon": "health", "anteil": 15, "text": "108,7 Mio. $ mit dem rezeptfreien Asthma-Spray, plus 7 %." },
+      { "name": "Epinephrin", "icon": "bolt", "anteil": 10, "text": "70,6 Mio. $ mit Adrenalin-Spritzen für Notfälle, minus 25 %." },
+      { "name": "Glukagon", "icon": "drop", "anteil": 10, "text": "69,1 Mio. $ mit Glukagon zum Spritzen, minus 36 % wegen Preisdruck und Wettbewerb." },
+      { "name": "Lidocain", "icon": "health", "anteil": 8, "text": "56,5 Mio. $ mit dem Betäubungsmittel." },
+      { "name": "Sonstige Produkte", "icon": "dots", "anteil": 32, "text": "229,7 Mio. $, etwa Naloxon, Vitamin K und Wirkstoffe." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Um wie viel Prozent fiel 2025 der Umsatz mit Glukagon-Spritzen?",
+    "antwort": 36,
+    "einheit": "%",
+    "text": "Von 108,3 auf 69,1 Mio. $, also minus 36 %. Niedrigere Preise und Wettbewerb drückten den Umsatz."
+  },
+  "staerken": [
+    { "icon": "star", "titel": "BAQSIMI wächst", "kurz": "Plus 46 % im Jahr 2025.", "text": "Seit Amphastar BAQSIMI 2025 weltweit selbst vertreibt, stieg der Umsatz damit um 46 % auf 185,4 Mio. $." },
+    { "icon": "health", "titel": "Rezeptfreies Asthma-Spray", "kurz": "Primatene MIST plus 7 %.", "text": "Primatene MIST brachte 2025 108,7 Mio. $, getragen von mehr verkauften Einheiten." },
+    { "icon": "flask", "titel": "Volle Pipeline", "kurz": "Biosimilars, Generika, Peptide.", "text": "Ein Generikum und ein Insulin-Biosimilar liegen bei der FDA. Dazu kommen weitere Biosimilars und vier einlizenzierte Wirkstoffe." }
+  ],
+  "risiken": [
+    { "icon": "down", "titel": "Preisdruck bei Altprodukten", "kurz": "Glukagon und Epinephrin schrumpfen.", "text": "Glukagon fiel 2025 um 36 %, Epinephrin um 25 %. Das Management erwartet für 2026 eine sinkende Bruttomarge." },
+    { "icon": "pct", "titel": "Leicht sinkender Umsatz", "kurz": "Minus 2 % im Jahr 2025.", "text": "Der Umsatz ging 2025 auf 719,9 Mio. $ zurück, die Bruttomarge sank von 51,1 % auf 49,5 %." },
+    { "icon": "globe", "titel": "Rückzug aus Ländern", "kurz": "BAQSIMI in einigen Märkten weg.", "text": "Amphastar plant, BAQSIMI in mehreren internationalen Märkten nicht mehr zu vertreiben." }
+  ],
+  "quiz": {
+    "frage": "Wogegen hilft BAQSIMI?",
+    "optionen": ["Asthma", "Schwere Unterzuckerung", "Schmerzen"],
+    "richtig": 1,
+    "text": "BAQSIMI ist Glukagon als Nasenspray gegen schwere Unterzuckerung. 2025 brachte es 26 % vom Umsatz."
+  },
+  "belege": [
+    { "titel": "Amphastar: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung, BioSpace)", "url": "https://www.biospace.com/press-releases/amphastar-pharmaceuticals-reports-financial-results-for-the-three-months-and-full-year-ended-december-31-2025", "abgerufen": "2026-12-06" },
+    { "titel": "Amphastar Pharmaceuticals: Jahresbericht 2025 (Form 10-K)", "url": "https://www.sec.gov/Archives/edgar/data/1297184/000129718426000009/amph-20251231x10k.htm", "abgerufen": "2026-12-06" }
+  ]
+}

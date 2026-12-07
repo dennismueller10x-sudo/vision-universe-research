@@ -1,0 +1,58 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "SAH",
+  "stand": "2026-12-06",
+  "hook": "Ein Autohändler, der allein mit der *Werkstatt* 2 Mrd. $ umsetzt.",
+  "satz": "Eine der großen US-Autohandelsketten: Markenhäuser für Neuwagen, Gebrauchtwagen-Läden unter EchoPark und Motorradhändler.",
+  "karte": "US-Autohändler mit drei Sparten",
+  "bausteine": [
+    { "icon": "car", "name": "Neuwagen" },
+    { "icon": "store", "name": "Gebrauchte" },
+    { "icon": "gear", "name": "Werkstatt" }
+  ],
+  "segmente": {
+    "gj": 2025,
+    "einheit": "Mio. $",
+    "items": [
+      { "name": "Markenhäuser", "icon": "car", "umsatz": 12879.1, "gewinn": 316.1, "text": "Vertragshändler großer Automarken mit Werkstatt. 12.879 Mio. $ Umsatz, 316,1 Mio. $ Spartenergebnis vor Steuern." },
+      { "name": "EchoPark", "icon": "store", "umsatz": 2071.6, "gewinn": 28.1, "text": "Eigene Läden für junge Gebrauchtwagen. 2.072 Mio. $ Umsatz, 28,1 Mio. $ Spartenergebnis vor Steuern." },
+      { "name": "Powersports", "icon": "gear", "umsatz": 202.9, "gewinn": 2.3, "text": "Händler für Motorräder und Freizeitfahrzeuge. 202,9 Mio. $ Umsatz, 2,3 Mio. $ Spartenergebnis vor Steuern." }
+    ]
+  },
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Neuwagen", "icon": "car", "anteil": 47, "text": "Verkauf neuer Autos an Privatkunden und Flotten: 7.149 Mio. $." },
+      { "name": "Gebrauchtwagen", "icon": "loop", "anteil": 32, "text": "Gebrauchte Autos im Einzelhandel, in Markenhäusern und bei EchoPark: 4.873 Mio. $." },
+      { "name": "Werkstatt & Teile", "icon": "gear", "anteil": 13, "text": "Wartung, Reparatur, Unfallinstandsetzung und Ersatzteile: 2.019 Mio. $." },
+      { "name": "Finanz & Versicherung", "icon": "card", "anteil": 5, "text": "Provisionen für vermittelte Kredite, Garantien und Versicherungen: 799 Mio. $." },
+      { "name": "Großhandel", "icon": "truck", "anteil": 2, "text": "Weiterverkauf von Inzahlungnahmen an andere Händler: 314 Mio. $." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent vom Umsatz bringt das Geschäft mit Werkstatt und Ersatzteilen?",
+    "antwort": 13,
+    "einheit": "%",
+    "text": "2.019 von 15.154 Mio. $ Umsatz kamen 2025 aus Service, Reparatur und Teilen."
+  },
+  "staerken": [
+    { "icon": "gear", "titel": "Werkstatt läuft immer", "kurz": "2 Mrd. $ Umsatz mit Service und Teilen.", "text": "Autos brauchen Wartung, auch wenn weniger neue verkauft werden. Das Werkstattgeschäft brachte 2025 rund 2,0 Mrd. $ Umsatz." },
+    { "icon": "up", "titel": "Rekordumsatz 2025", "kurz": "15,2 Mrd. $, plus 7 %.", "text": "Sonic erzielte 2025 den höchsten Jahresumsatz seiner Geschichte. Die Markenhäuser allein kamen auf einen Rekord von 12,9 Mrd. $." },
+    { "icon": "store", "titel": "EchoPark legt zu", "kurz": "Bereinigtes EBITDA +78 %.", "text": "Die Gebrauchtwagen-Sparte erreichte 2025 ein bereinigtes EBITDA von 49,2 Mio. $, ein Rekord." }
+  ],
+  "risiken": [
+    { "icon": "pct", "titel": "Dünne Marge", "kurz": "Rund 1 % Gewinn vom Umsatz.", "text": "Vom Umsatz von 15,2 Mrd. $ blieben 2025 nur 118,7 Mio. $ Gewinn. Schon kleine Preisrückgänge wirken sich stark aus." },
+    { "icon": "down", "titel": "Weniger Neuwagen je Haus", "kurz": "Vergleichbare Stückzahl −11 %.", "text": "In bestehenden Häusern sank 2025 die Zahl verkaufter Neuwagen um 11 %. Neuwagen machen fast die Hälfte des Umsatzes aus." },
+    { "icon": "car", "titel": "Abhängig von Herstellern", "kurz": "Markenhäuser brauchen Verträge.", "text": "Die Markenhäuser handeln mit Autos der Hersteller und sind an deren Lieferungen, Modelle und Vorgaben gebunden." }
+  ],
+  "quiz": {
+    "frage": "Wie heißt die Gebrauchtwagen-Kette von Sonic?",
+    "optionen": ["EchoPark", "CarMax", "AutoNation"],
+    "richtig": 0,
+    "text": "EchoPark brachte 2025 2.072 Mio. $ Umsatz. CarMax und AutoNation sind eigene Unternehmen."
+  },
+  "belege": [
+    { "titel": "Sonic Automotive: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung)", "url": "https://ir.sonicautomotive.com/news-events/press-releases/detail/339/sonic-automotive-reports-fourth-quarter-and-full-year/", "abgerufen": "2026-12-06" },
+    { "titel": "Sonic Automotive: Anlage 99.1 zum Formular 8-K, viertes Quartal 2025 (Tabellen)", "url": "https://ir.sonicautomotive.com/sec-filings/all-sec-filings/content/0001628280-26-008808/q420258kexhibit991.htm", "abgerufen": "2026-12-06" }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "ULCC",
+  "stand": "2026-12-06",
+  "hook": "Die Airline, die mit *Extras* mehr verdient als mit dem Ticket selbst.",
+  "satz": "Die US-Billigfluglinie Frontier verkauft sehr günstige Grundtarife und verdient an Gepäck, Sitzplatzwahl und anderen Zusatzleistungen.",
+  "karte": "Billigflieger mit Extra-Gebühren",
+  "bausteine": [
+    { "icon": "plane", "name": "Flüge" },
+    { "icon": "card", "name": "Extras" },
+    { "icon": "leaf", "name": "Sparsame Jets" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Ticketpreis", "icon": "plane", "anteil": 40, "text": "Der reine Flugpreis: im Schnitt 44,60 $ je Fluggast im Jahr 2025." },
+      { "name": "Zusatzleistungen", "icon": "card", "anteil": 57, "text": "Gepäck, Sitzplatzwahl und andere Extras: im Schnitt 63,79 $ je Fluggast." },
+      { "name": "Sonstiges", "icon": "dots", "anteil": 3, "text": "Weitere Erlöse, im Schnitt 3,78 $ je Fluggast." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent vom Umsatz je Fluggast war 2025 der reine Ticketpreis?",
+    "antwort": 40,
+    "einheit": "%",
+    "text": "Von 112,17 $ Umsatz je Fluggast waren 44,60 $ Ticketpreis. 63,79 $ kamen aus Zusatzleistungen."
+  },
+  "staerken": [
+    { "icon": "leaf", "titel": "Sparsame Flotte", "kurz": "85 % moderne A320neo-Jets.", "text": "Ende 2025 flogen 176 Airbus-Jets, 85 % davon aus der sparsamen A320neo-Familie, laut Frontier der höchste Anteil unter den großen US-Airlines." },
+    { "icon": "users", "titel": "Viele Fluggäste", "kurz": "33,2 Mio. Fluggäste 2025.", "text": "Frontier beförderte 2025 rund 33,2 Mio. Menschen. Die Auslastung stieg auf 78,4 % der Sitze." },
+    { "icon": "card", "titel": "Einnahmen aus Extras", "kurz": "63,79 $ je Fluggast.", "text": "Der niedrige Grundpreis lockt Kunden, die Zusatzleistungen bringen den größeren Teil vom Umsatz je Fluggast." }
+  ],
+  "risiken": [
+    { "icon": "down", "titel": "Operativer Verlust", "kurz": "Minus 149 Mio. $ im Jahr 2025.", "text": "2025 lagen die Kosten mit 3.873 Mio. $ über dem Umsatz von 3.724 Mio. $. Unter dem Strich stand ein Nettoverlust von 137 Mio. $." },
+    { "icon": "drop", "titel": "Teurer Treibstoff", "kurz": "929 Mio. $ für Kerosin.", "text": "Treibstoff war 2025 mit 929 Mio. $ rund ein Viertel der Kosten. Steigt der Ölpreis, wird jeder Flug teurer." },
+    { "icon": "plane", "titel": "Hohe Leasingkosten", "kurz": "748 Mio. $ Flugzeugmiete.", "text": "Alle Jets sind geleast. Die Miete stieg 2025 um 11 % auf 748 Mio. $, während die Flugzeuge im Schnitt weniger Stunden am Tag flogen." }
+  ],
+  "quiz": {
+    "frage": "Wie viele Flugzeuge hatte Frontier Ende 2025?",
+    "optionen": ["76", "176", "376"],
+    "richtig": 1,
+    "text": "Ende 2025 bestand die Flotte aus 176 Airbus-Jets, alle über Leasingverträge finanziert."
+  },
+  "belege": [
+    { "titel": "Frontier Airlines: Ergebnisse viertes Quartal 2025 (Pressemitteilung mit Jahreszahlen, PDF)", "url": "https://s21.q4cdn.com/257736825/files/doc_financials/2025/q4/Frontier-Airlines-Reports-Fourth-Quarter-2025-Financial-Results.pdf", "abgerufen": "2026-12-06" },
+    { "titel": "Frontier Airlines Reports Fourth Quarter 2025 Financial Results (PR Newswire)", "url": "https://prnewswire.com/news-releases/frontier-airlines-reports-fourth-quarter-2025-financial-results-302684727.html", "abgerufen": "2026-12-06" }
+  ]
+}

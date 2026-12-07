@@ -1,0 +1,50 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "HPE",
+  "stand": "2026-12-06",
+  "hook": "Die andere Hälfte von *Hewlett-Packard*: Server statt Drucker.",
+  "satz": "Hewlett Packard Enterprise baut Server, Speicher und Netzwerktechnik für Rechenzentren von Unternehmen und Behörden.",
+  "karte": "Server und Netze für Firmen",
+  "bausteine": [
+    { "icon": "chip", "name": "Server" },
+    { "icon": "antenna", "name": "Netzwerke" },
+    { "icon": "cloud", "name": "Hybrid-Cloud" }
+  ],
+  "segmente": {
+    "gj": 2025,
+    "einheit": "Mrd. $",
+    "items": [
+      { "name": "Server", "icon": "chip", "umsatz": 17.75, "gewinn": 1.34, "text": "Rechner für Rechenzentren, auch für KI. 17,7 Mrd. $ Umsatz, 1,3 Mrd. $ Sparten-Ergebnis." },
+      { "name": "Netzwerke", "icon": "antenna", "umsatz": 6.85, "gewinn": 1.6, "text": "WLAN, Switches und Router, seit 2025 mit Juniper Networks. 6,9 Mrd. $ Umsatz, 1,6 Mrd. $ Ergebnis." },
+      { "name": "Hybrid-Cloud", "icon": "cloud", "umsatz": 5.75, "gewinn": 0.34, "text": "Speicher und Cloud-Technik für das eigene Rechenzentrum. 5,8 Mrd. $ Umsatz, 0,3 Mrd. $ Ergebnis." },
+      { "name": "Finanzdienste", "icon": "bank", "umsatz": 3.5, "gewinn": 0.36, "text": "Leasing und Finanzierung der Technik für Kunden. 3,5 Mrd. $ Umsatz, 0,4 Mrd. $ Ergebnis." },
+      { "name": "Sonstiges", "icon": "dots", "umsatz": 0.78, "gewinn": -0.03, "text": "Beteiligungen und kleinere Geschäfte. 0,8 Mrd. $ Umsatz, leichtes Minus." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Netzwerke bringen rund 20 % vom Umsatz. Wie viel vom Sparten-Ergebnis?",
+    "antwort": 44,
+    "einheit": "%",
+    "text": "1,6 von 3,6 Mrd. $ Sparten-Ergebnis kamen im Geschäftsjahr 2025 aus der Netzwerk-Sparte."
+  },
+  "staerken": [
+    { "icon": "antenna", "titel": "Netzwerke als Gewinnbringer", "kurz": "Die Sparte mit dem größten Ergebnis.", "text": "Mit der Übernahme von Juniper Networks ist das Netzwerk-Geschäft stark gewachsen. Es lieferte im Geschäftsjahr 2025 das höchste Sparten-Ergebnis." },
+    { "icon": "up", "titel": "Umsatz gewachsen", "kurz": "34,3 Mrd. $ nach 30,1 Mrd. $.", "text": "Der Konzernumsatz stieg im Geschäftsjahr 2025 von 30,1 auf 34,3 Mrd. $. Im vierten Quartal lag er 14 % über dem Vorjahr." },
+    { "icon": "bank", "titel": "Eigene Finanzierung", "kurz": "Kunden können Technik leasen.", "text": "Die Finanzsparte finanziert Kunden die Technik und bringt mit 3,5 Mrd. $ Umsatz regelmäßige Einnahmen neben dem Verkauf von Geräten." }
+  ],
+  "risiken": [
+    { "icon": "pct", "titel": "Dünne Marge bei Servern", "kurz": "Viel Umsatz, wenig Ergebnis.", "text": "Die Server-Sparte bringt gut die Hälfte des Umsatzes, aber nur rund 8 $ Ergebnis je 100 $ Umsatz. Teure KI-Rechner drücken zusätzlich auf die Marge." },
+    { "icon": "down", "titel": "Hohe Abschreibungen", "kurz": "Operativer Verlust im Geschäftsjahr.", "text": "Wertminderungen von 1,6 Mrd. $, unter anderem auf den Firmenwert der Hybrid-Cloud-Sparte, führten 2025 zu einem operativen Verlust von 437 Mio. $." },
+    { "icon": "users", "titel": "Starke Konkurrenz", "kurz": "Dell, Cisco und andere.", "text": "Bei Servern tritt HPE unter anderem gegen Dell an, bei Netzwerken gegen Cisco. Dazu beziehen große Cloud-Anbieter ihre Technik oft direkt von Auftragsfertigern." }
+  ],
+  "quiz": {
+    "frage": "Welche Sparte bringt bei HPE das größte Ergebnis?",
+    "optionen": ["Server", "Finanzdienste", "Netzwerke"],
+    "richtig": 2,
+    "text": "Netzwerke lieferten 1,6 Mrd. $ Ergebnis, Server trotz mehr Umsatz nur 1,3 Mrd. $."
+  },
+  "belege": [
+    { "titel": "Hewlett Packard Enterprise: Ergebnisse viertes Quartal und Geschäftsjahr 2025 (Form 8-K, Sparten)", "url": "https://www.sec.gov/Archives/edgar/data/1645590/000164559025000126/ex-991x1242025x8k.htm", "abgerufen": "2026-12-06" },
+    { "titel": "HPE Reports Fiscal 2025 Fourth Quarter Results (Business Wire)", "url": "https://www.businesswire.com/news/home/20251204671507/en", "abgerufen": "2026-12-06" }
+  ]
+}

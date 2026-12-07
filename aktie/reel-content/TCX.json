@@ -1,0 +1,59 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "TCX",
+  "stand": "2026-12-06",
+  "hook": "Verwaltet 21,5 Mio. Webadressen, meist ohne dass es jemand *merkt*.",
+  "satz": "Kanadische Firma, die Internet-Domains im Großhandel vergibt, Software für Mobilfunker liefert und Glasfaser-Internet in US-Städten anbietet.",
+  "karte": "Domains, Telko-Software, Glasfaser",
+  "bausteine": [
+    { "icon": "globe", "name": "Domains" },
+    { "icon": "code", "name": "Telko-Software" },
+    { "icon": "antenna", "name": "Glasfaser" }
+  ],
+  "segmente": {
+    "gj": 2025,
+    "einheit": "Mio. $",
+    "items": [
+      { "name": "Tucows Domains", "icon": "globe", "umsatz": 267.1, "gewinn": 48.7, "text": "Domains im Großhandel (OpenSRS, Enom) und für Endkunden (Hover). 267,1 Mio. $ Umsatz, 48,7 Mio. $ bereinigtes EBITDA." },
+      { "name": "Ting (Glasfaser)", "icon": "antenna", "umsatz": 68.2, "gewinn": -6.2, "text": "Glasfaser-Internet in US-Städten. 68,2 Mio. $ Umsatz, −6,2 Mio. $ bereinigtes EBITDA." },
+      { "name": "Wavelo (Software)", "icon": "code", "umsatz": 47.6, "gewinn": 17.5, "text": "Software für Abrechnung und Netzsteuerung von Mobilfunkern. 47,6 Mio. $ Umsatz, 17,5 Mio. $ bereinigtes EBITDA." }
+    ]
+  },
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Domain-Großhandel", "icon": "globe", "anteil": 52, "text": "Wiederverkäufer zahlen Gebühren für neue, verlängerte und umgezogene Domains." },
+      { "name": "Ting Glasfaser", "icon": "antenna", "anteil": 17, "text": "Monatliche Gebühren für schnelles Internet in ausgewählten US-Städten." },
+      { "name": "Wavelo Software", "icon": "code", "anteil": 12, "text": "Mobilfunker zahlen für Plattformen zu Abrechnung und Netzsteuerung." },
+      { "name": "Domains für Endkunden", "icon": "users", "anteil": 10, "text": "Domains und E-Mail für Privatleute und kleine Firmen, vor allem über Hover." },
+      { "name": "Domain-Zusatzdienste", "icon": "star", "anteil": 6, "text": "Versteigerung auslaufender Domains, Zertifikate und weitere Dienste." },
+      { "name": "Mobilfunk und Sonstiges", "icon": "phone", "anteil": 2, "text": "Restgeschäft Ting Mobile, abzüglich interner Verrechnungen." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Domains bringen 70 % des Sparten-Umsatzes. Wie viel vom bereinigten Sparten-EBITDA?",
+    "antwort": 81,
+    "einheit": "%",
+    "text": "48,7 von 59,9 Mio. $ bereinigtem Sparten-EBITDA kamen 2025 aus dem Domain-Geschäft."
+  },
+  "staerken": [
+    { "icon": "globe", "titel": "Großer Domain-Großhändler", "kurz": "21,5 Mio. verwaltete Domains.", "text": "Über die Marken OpenSRS, Enom, EPAG und Ascio verwaltet Tucows 21,5 Mio. Domainnamen für Wiederverkäufer weltweit." },
+    { "icon": "loop", "titel": "Wiederkehrende Umsätze", "kurz": "Domains werden meist verlängert.", "text": "Domains werden für ein bis zehn Jahre registriert und oft verlängert. Das macht den größten Umsatzteil gut planbar." },
+    { "icon": "up", "titel": "Wachsende Software-Sparte", "kurz": "Wavelo-Umsatz plus 19,6 %.", "text": "Wavelo steigerte den Plattform-Umsatz 2025 um 19,6 % auf 47,6 Mio. $ und kam auf 17,5 Mio. $ bereinigtes EBITDA." }
+  ],
+  "risiken": [
+    { "icon": "down", "titel": "Weniger Domains", "kurz": "Minus 3,0 Mio. Domains in 2025.", "text": "Die verwalteten Domains sanken 2025 um 12 %, weil Wiederverkäufer sie selbst übernehmen. Preiserhöhungen glichen das beim Umsatz bisher aus." },
+    { "icon": "bolt", "titel": "Ting braucht Geld", "kurz": "Mittel reichen nur kurz.", "text": "Laut Jahresbericht reichen Tings Mittel ohne Änderungen nur bis ins zweite Quartal 2026. Tings eigene Glasfasernetze sollen an Clearwave gehen." },
+    { "icon": "users", "titel": "Abhängig von EchoStar", "kurz": "Ein Kunde, 11,7 % vom Umsatz.", "text": "Der Mobilfunker EchoStar brachte 2025 11,7 % des Konzernumsatzes. Wavelos externes Plattformgeschäft hängt stark an diesem einen Kunden." }
+  ],
+  "quiz": {
+    "frage": "Welche Sparte hatte 2025 ein negatives bereinigtes EBITDA?",
+    "optionen": ["Tucows Domains", "Wavelo", "Ting"],
+    "richtig": 2,
+    "text": "Ting kam auf −6,2 Mio. $ bereinigtes EBITDA, Domains auf +48,7 Mio. $ und Wavelo auf +17,5 Mio. $."
+  },
+  "belege": [
+    { "titel": "Tucows: Jahresbericht 2025 (Form 10-K, Sparten und Umsatzarten)", "url": "https://www.sec.gov/Archives/edgar/data/909494/000143774926008009/tcx20251231_10k.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Tucows: Ergebnisse Geschäftsjahr 2025 (Pressemitteilung)", "url": "https://tucows.com/news/tucows-reports-strong-fiscal-2025-results-beats-guidance", "abgerufen": "2026-12-06" }
+  ]
+}

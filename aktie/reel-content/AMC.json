@@ -1,0 +1,55 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "AMC",
+  "stand": "2026-12-06",
+  "hook": "Jeder dritte Umsatz-Dollar kommt vom *Snacktresen*, nicht vom Ticket.",
+  "satz": "Die größte Kinokette der Welt mit 855 Kinos und 9.640 Leinwänden in den USA und Europa, die an Tickets, Snacks und Werbung verdient.",
+  "karte": "Kinokette in USA und Europa",
+  "bausteine": [
+    { "icon": "film", "name": "Kinosäle" },
+    { "icon": "food", "name": "Snackbar" },
+    { "icon": "star", "name": "Treueprogramm" }
+  ],
+  "segmente": {
+    "gj": 2025,
+    "einheit": "Mio. $",
+    "items": [
+      { "name": "USA", "icon": "film", "umsatz": 3706.1, "gewinn": 346.0, "text": "533 Kinos in 41 Bundesstaaten. 3.706,1 Mio. $ Umsatz, 346,0 Mio. $ bereinigtes EBITDA (Sparten-Ergebnis)." },
+      { "name": "International", "icon": "globe", "umsatz": 1142.8, "gewinn": 41.5, "text": "322 Kinos in Europa, vor allem Odeon und Nordic. 1.142,8 Mio. $ Umsatz, 41,5 Mio. $ bereinigtes EBITDA." }
+    ]
+  },
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Eintrittskarten", "icon": "film", "anteil": 55, "text": "2.652,8 Mio. $ aus Tickets. Einen großen Teil davon bekommen die Filmverleiher." },
+      { "name": "Essen und Getränke", "icon": "food", "anteil": 34, "text": "1.671,3 Mio. $ aus Popcorn, Getränken und Bars. Pro Besucher 7,62 $." },
+      { "name": "Weitere Kinoerlöse", "icon": "mega", "anteil": 11, "text": "524,8 Mio. $, etwa Werbung vor dem Film, Ticketgebühren und Geschenkkarten." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent vom Snack-Umsatz kostet AMC der Einkauf der Ware?",
+    "antwort": 20,
+    "einheit": "%",
+    "text": "Nur 19,6 %: 327,0 Mio. $ Warenkosten bei 1.671,3 Mio. $ Snack-Umsatz im Jahr 2025."
+  },
+  "staerken": [
+    { "icon": "pin", "titel": "Beste Standorte", "kurz": "Marktführer in New York und L.A.", "text": "8 der 10 umsatzstärksten Kinos der USA gehörten 2025 zu AMC. In New York, Los Angeles und Chicago hält AMC zusammen 45 % Marktanteil." },
+    { "icon": "star", "titel": "Premium-Säle", "kurz": "IMAX, Dolby und Liegesitze.", "text": "Rund 52 % der US-Leinwände haben elektrische Liegesitze. Dazu kommen IMAX- und Dolby-Säle, für die Besucher mehr zahlen." },
+    { "icon": "food", "titel": "Snacks mit hoher Marge", "kurz": "Popcorn kostet wenig im Einkauf.", "text": "Die Warenkosten liegen bei rund einem Fünftel des Snack-Umsatzes. Jeder Besucher gab 2025 im Schnitt 7,62 $ für Essen und Getränke aus." }
+  ],
+  "risiken": [
+    { "icon": "bank", "titel": "Hohe Schulden", "kurz": "Rund 4 Mrd. $ Kredite und Anleihen.", "text": "Ende 2025 standen rund 4,0 Mrd. $ Finanzschulden in der Bilanz, dazu etwa 4,0 Mrd. $ abgezinste Mietzahlungen. 2025 gab es einen Verlust von 632,4 Mio. $." },
+    { "icon": "play", "titel": "Streaming", "kurz": "Filme kommen schneller ins Netz.", "text": "Kürzere Kinofenster und Filme, die direkt bei Streamingdiensten starten, können weniger Besucher in die Säle bringen." },
+    { "icon": "users", "titel": "Abhängig von Studios", "kurz": "Wenige Verleiher liefern die Filme.", "text": "Sieben Filmverleiher standen 2025 für rund 83 % der US-Ticketerlöse. Weniger oder schwächere Filme treffen AMC direkt." }
+  ],
+  "quiz": {
+    "frage": "Wie viele Kinos betrieb AMC Ende 2025?",
+    "optionen": ["312", "855", "1.420"],
+    "richtig": 1,
+    "text": "855 Kinos mit 9.640 Leinwänden in 11 Ländern, davon 533 in den USA."
+  },
+  "belege": [
+    { "titel": "AMC Entertainment: Jahresbericht 2025 (Form 10-K, Sparten und Umsatzarten)", "url": "https://www.sec.gov/Archives/edgar/data/1411579/000141157926000016/amc-20251231x10k.htm", "abgerufen": "2026-12-06" },
+    { "titel": "AMC Entertainment: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung)", "url": "https://investor.amctheatres.com/news-events/press-releases/detail/414/amc-entertainment-holdings-inc-reports-fourth-quarter-and-full-year-2025-results", "abgerufen": "2026-12-06" }
+  ]
+}

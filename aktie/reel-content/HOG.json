@@ -1,0 +1,59 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "HOG",
+  "stand": "2026-12-06",
+  "hook": "Der Motorradbauer, der sein Geld 2025 mit *Krediten* verdiente.",
+  "satz": "Die berühmte Motorradmarke aus Milwaukee: schwere Maschinen, Zubehör und Bekleidung, dazu eine eigene Bank für die Finanzierung.",
+  "karte": "Motorräder mit eigener Bank",
+  "bausteine": [
+    { "icon": "car", "name": "Motorräder" },
+    { "icon": "gear", "name": "Zubehör" },
+    { "icon": "bank", "name": "Finanzierung" }
+  ],
+  "segmente": {
+    "gj": 2025,
+    "einheit": "Mio. $",
+    "items": [
+      { "name": "Motorräder (HDMC)", "icon": "car", "umsatz": 3578.3, "gewinn": -28.7, "text": "Motorräder, Teile, Zubehör und Bekleidung. 3.578 Mio. $ Umsatz, 28,7 Mio. $ operativer Verlust." },
+      { "name": "Finanzierung (HDFS)", "icon": "bank", "umsatz": 869.2, "gewinn": 490.4, "text": "Kredite und Leasing für Kunden und Händler. 869 Mio. $ Umsatz, 490 Mio. $ operativer Gewinn." },
+      { "name": "LiveWire (Elektro)", "icon": "bolt", "umsatz": 25.7, "gewinn": -75.0, "text": "Elektromotorräder unter eigener Marke. 25,7 Mio. $ Umsatz, 75,0 Mio. $ operativer Verlust." }
+    ]
+  },
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Motorräder", "icon": "car", "anteil": 59, "text": "Verkauf neuer Maschinen an Händler, 2025 rund 124.500 Stück weltweit." },
+      { "name": "Finanzierung", "icon": "bank", "anteil": 19, "text": "Zinsen und Gebühren aus Krediten und Leasing für Motorradkäufer und Händler." },
+      { "name": "Teile und Zubehör", "icon": "gear", "anteil": 14, "text": "Umbauteile, Ersatzteile und Zubehör für die eigenen Maschinen." },
+      { "name": "Bekleidung", "icon": "star", "anteil": 5, "text": "Jacken, Shirts und Helme mit dem bekannten Markenlogo." },
+      { "name": "Sonstiges", "icon": "dots", "anteil": 3, "text": "Lizenzen, Elektromarke LiveWire und weitere Erlöse." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent der weltweit verkauften neuen Harleys gingen 2025 nach Nordamerika?",
+    "antwort": 67,
+    "einheit": "%",
+    "text": "89.132 von 132.535 Neumaschinen wurden 2025 in Nordamerika an Kunden verkauft, rund 67 %."
+  },
+  "staerken": [
+    { "icon": "star", "titel": "Sehr bekannte Marke", "kurz": "Name und Logo haben Kultstatus.", "text": "Harley-Davidson baut seit über 120 Jahren Motorräder. Die Marke verkauft sogar Bekleidung und vergibt Lizenzen für ihr Logo." },
+    { "icon": "bank", "titel": "Eigene Finanzierungssparte", "kurz": "Bringt den größten Teil des Gewinns.", "text": "Die Finanzsparte HDFS erzielte 2025 einen operativen Gewinn von 490 Mio. $, mehr als der ganze Konzern mit 387 Mio. $." },
+    { "icon": "loop", "titel": "Zubehör nach dem Kauf", "kurz": "Kunden bauen ihre Maschinen um.", "text": "Teile, Zubehör und Bekleidung brachten 2025 zusammen rund 830 Mio. $ Umsatz, also auch Erlöse nach dem Motorradkauf." }
+  ],
+  "risiken": [
+    { "icon": "down", "titel": "Motorradgeschäft schrumpft", "kurz": "2025 operativer Verlust.", "text": "Der Umsatz der Motorradsparte fiel 2025 von 4,12 auf 3,58 Mrd. $, aus 278 Mio. $ Gewinn wurde ein Verlust von 29 Mio. $." },
+    { "icon": "globe", "titel": "Zölle", "kurz": "Handelsstreit erhöht die Kosten.", "text": "Das Unternehmen nennt Zölle neben Preisen, Rabatten und geringeren Stückzahlen als Grund für das schwächere Ergebnis 2025." },
+    { "icon": "bolt", "titel": "Teurer Weg zum Elektroantrieb", "kurz": "LiveWire macht hohe Verluste.", "text": "Die Elektromarke verkaufte 2025 nur 653 Motorräder und verlor operativ 75 Mio. $ bei 25,7 Mio. $ Umsatz." }
+  ],
+  "quiz": {
+    "frage": "Welche Sparte brachte 2025 den größten operativen Gewinn?",
+    "optionen": ["Motorräder", "Finanzierung", "LiveWire"],
+    "richtig": 1,
+    "text": "Die Finanzierung verdiente operativ 490 Mio. $. Die Motorradsparte schrieb einen kleinen Verlust."
+  },
+  "belege": [
+    { "titel": "Harley-Davidson: Ergebnisse viertes Quartal und Gesamtjahr 2025 (8-K, Exhibit 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/793952/000079395226000004/a8kq42025exhibit991.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Harley-Davidson: Jahresbericht Form 10-K 2025", "url": "https://www.sec.gov/Archives/edgar/data/793952/000079395226000011/hog-20251231.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Harley-Davidson Delivers Fourth Quarter and Full Year Financial Results and 2026 Outlook (Pressemitteilung)", "url": "https://seekingalpha.com/pr/20393401", "abgerufen": "2026-12-06" }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "INVA",
+  "stand": "2026-12-06",
+  "hook": "Mehr als die Hälfte des Umsatzes kommt aus *Lizenzgebühren* für Lungen-Inhalatoren.",
+  "satz": "Ein US-Pharmaunternehmen, das Lizenzgebühren auf zwei Inhalatoren von GSK kassiert und daneben eigene Klinikmedikamente verkauft.",
+  "karte": "Lizenzkassierer mit Klinikmedizin",
+  "bausteine": [
+    { "icon": "coin", "name": "Lizenzen" },
+    { "icon": "health", "name": "Klinikmedizin" },
+    { "icon": "chart", "name": "Beteiligungen" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Lizenzen von GSK", "icon": "coin", "anteil": 57, "text": "Gebühren auf die Inhalatoren Breo/Relvar und Anoro Ellipta: netto 236,5 Mio. $." },
+      { "name": "Medikamente USA", "icon": "health", "anteil": 29, "text": "Klinikmedikamente in den USA: 119,2 Mio. $, davon 71,8 Mio. $ mit Giapreza." },
+      { "name": "Medikamente Ausland", "icon": "globe", "anteil": 13, "text": "Verkäufe außerhalb der USA: 52,9 Mio. $." },
+      { "name": "Lizenz und Sonstiges", "icon": "dots", "anteil": 1, "text": "Übrige Erlöse von 2,7 Mio. $." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent vom Umsatz kamen 2025 aus Lizenzgebühren von GSK?",
+    "antwort": 57,
+    "einheit": "%",
+    "text": "236,5 von 411,3 Mio. $ Umsatz waren Lizenzerlöse, also rund 57 %."
+  },
+  "staerken": [
+    { "icon": "loop", "titel": "Stetige Lizenzerlöse", "kurz": "250,3 Mio. $ brutto von GSK.", "text": "Für die Inhalatoren von GSK flossen 2025 brutto 250,3 Mio. $ an Lizenzgebühren, ohne eigene Vertriebskosten." },
+    { "icon": "up", "titel": "Wachsende Medikamente", "kurz": "Produktumsatz +77 %.", "text": "Die eigenen Medikamente für Intensivstationen und Infektionen setzten 2025 172,1 Mio. $ um, nach 97,5 Mio. $ im Vorjahr." },
+    { "icon": "wallet", "titel": "Viel Bargeld", "kurz": "550,9 Mio. $ Ende 2025.", "text": "Ende 2025 hatte Innoviva 550,9 Mio. $ an liquiden Mitteln." }
+  ],
+  "risiken": [
+    { "icon": "down", "titel": "Lizenzen schrumpfen", "kurz": "GSK-Erlöse leicht rückläufig.", "text": "Die Brutto-Lizenzerlöse sanken 2025 von 255,6 auf 250,3 Mio. $. Ältere Inhalatoren verlieren mit der Zeit an Marktanteil." },
+    { "icon": "users", "titel": "Abhängig von GSK", "kurz": "Ein Partner, zwei Produkte.", "text": "Der größte Teil des Umsatzes hängt an zwei Inhalatoren, die GSK herstellt und verkauft. Innoviva hat darauf kaum Einfluss." },
+    { "icon": "flask", "titel": "Klinikgeschäft im Aufbau", "kurz": "Eigene Produkte brauchen Vertrieb.", "text": "Die eigenen Klinikmedikamente müssen sich gegen große Pharmakonzerne durchsetzen und brauchen dafür Vertrieb und Studien." }
+  ],
+  "quiz": {
+    "frage": "Welches eigene Medikament setzte 2025 in den USA am meisten um?",
+    "optionen": ["Xerava", "Giapreza", "Xacduro"],
+    "richtig": 1,
+    "text": "Giapreza brachte 71,8 Mio. $ US-Umsatz, mehr als Xacduro (33,4) und Xerava (13,3)."
+  },
+  "belege": [
+    { "titel": "Innoviva: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Business Wire)", "url": "https://www.businesswire.com/news/home/20260225055287/en", "abgerufen": "2026-12-06" },
+    { "titel": "Innoviva: Ergebnisse 2025 (Pressemitteilung, BioSpace)", "url": "https://www.biospace.com/press-releases/innoviva-reports-fourth-quarter-and-full-year-2025-financial-results-highlights-recent-company-progress", "abgerufen": "2026-12-06" }
+  ]
+}

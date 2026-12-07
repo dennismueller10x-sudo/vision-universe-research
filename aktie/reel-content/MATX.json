@@ -1,0 +1,47 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "MATX",
+  "stand": "2026-12-06",
+  "hook": "Die Reederei, die seit 1882 *Hawaii* versorgt.",
+  "satz": "Matson verschifft Container zwischen dem US-Festland, Hawaii, Alaska und Guam und betreibt Expressdienste aus China nach Kalifornien.",
+  "karte": "Reederei für Inseln und China-Express",
+  "bausteine": [
+    { "icon": "box", "name": "Schiffe" },
+    { "icon": "pin", "name": "Häfen" },
+    { "icon": "truck", "name": "Logistik" }
+  ],
+  "segmente": {
+    "gj": 2025,
+    "einheit": "Mio. $",
+    "items": [
+      { "name": "Seetransport", "icon": "box", "umsatz": 2735.5, "gewinn": 455.6, "text": "Frachtdienste nach Hawaii, Alaska, Guam und aus China. 2.735,5 Mio. $ Umsatz, 455,6 Mio. $ Betriebsgewinn." },
+      { "name": "Logistik", "icon": "truck", "umsatz": 609.0, "gewinn": 44.2, "text": "Vermittlung von Bahn- und Lkw-Transporten, Sammelfracht nach Alaska. 609,0 Mio. $ Umsatz, 44,2 Mio. $ Gewinn." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent vom Betriebsgewinn kam 2025 aus dem Seetransport?",
+    "antwort": 91,
+    "einheit": "%",
+    "text": "455,6 von 499,8 Mio. $ Betriebsgewinn stammten aus dem Seetransport, nur 44,2 Mio. $ aus der Logistik."
+  },
+  "staerken": [
+    { "icon": "pin", "titel": "Größter Hawaii-Frachter", "kurz": "Fünf Abfahrten pro Woche.", "text": "Matson ist der größte Seefrachtanbieter zwischen der US-Westküste und Hawaii. Feste Wochentage und häufige Abfahrten helfen Kunden, wenig Lager zu halten." },
+    { "icon": "shield", "titel": "Geschützter Inlandsverkehr", "kurz": "Jones Act verlangt US-Schiffe.", "text": "Fracht zwischen US-Häfen dürfen nur Schiffe unter US-Flagge mit US-Bau und US-Crew fahren. Das begrenzt die Zahl der Wettbewerber stark." },
+    { "icon": "clock", "titel": "Schneller China-Express", "kurz": "Eigene Dienste nach Long Beach.", "text": "Die Expressdienste CLX und MAX bringen Waren aus Ningbo und Shanghai schnell nach Kalifornien, an ein exklusives Terminal in Long Beach." }
+  ],
+  "risiken": [
+    { "icon": "scale", "titel": "Jones Act unter Druck", "kurz": "Klage gegen das Gesetz seit 2025.", "text": "Immer wieder wird versucht, das Schutzgesetz zu ändern oder abzuschaffen. Im Februar 2025 wurde dagegen geklagt. Fiele es weg, gäbe es mehr Konkurrenz." },
+    { "icon": "globe", "titel": "Handel mit China schwankt", "kurz": "China-Volumen 2025 um 9,5 % tiefer.", "text": "Zölle und Unsicherheit im Pazifikhandel drückten 2025 die Containermenge aus China. Der Dienst hängt stark von der Handelspolitik ab." },
+    { "icon": "users", "titel": "Abhängig von Inselwirtschaft", "kurz": "Tourismus und Militär zählen.", "text": "Schwächeln Tourismus, Bau oder Militärausgaben auf Hawaii, Alaska oder Guam, werden weniger Waren verschifft." }
+  ],
+  "quiz": {
+    "frage": "In welchem Jahr wurde Matsons Reederei-Tochter gegründet?",
+    "optionen": ["1882", "1952", "1999"],
+    "richtig": 0,
+    "text": "Die Matson Navigation Company wurde 1882 gegründet. Die Holding hat ihren Sitz in Hawaii."
+  },
+  "belege": [
+    { "titel": "Matson: Jahresbericht Form 10-K 2025 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/3453/000110465926020944/matx-20251231x10k.htm", "abgerufen": "2026-12-06" },
+    { "titel": "SEC EDGAR: Einreichungen von Matson", "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=3453&type=10-K", "abgerufen": "2026-12-06" }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "UTMD",
+  "stand": "2026-12-06",
+  "hook": "Eine Medizinfirma mit mehr *Bargeld* als zwei Jahresumsätze.",
+  "satz": "Ein kleiner Hersteller aus Utah, der Spezialgeräte für Geburt, Frauenheilkunde, Frühgeborene und Blutdruckmessung in Kliniken baut.",
+  "karte": "Klinikbedarf für Mutter und Kind",
+  "bausteine": [
+    { "icon": "health", "name": "Gynäkologie" },
+    { "icon": "heart", "name": "Frühgeborene" },
+    { "icon": "chart", "name": "Blutdruck" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Gynäkologie und Urologie", "icon": "health", "anteil": 51, "text": "Werkzeuge für Eingriffe an Gebärmutter und Blase, dazu der Filshie-Clip zur Sterilisation." },
+      { "name": "Frühgeborene", "icon": "heart", "anteil": 21, "text": "Weiche Silikon-Katheter, Ernährungssonden und Sauerstoffhauben für die Intensivstation." },
+      { "name": "Blutdruck und Teile", "icon": "chart", "anteil": 18, "text": "Druckaufnehmer für die Blutdruckmessung und Bauteile, die andere Hersteller einbauen." },
+      { "name": "Geburtshilfe", "icon": "users", "anteil": 10, "text": "Hilfen für Kreißsaal und Entbindung, etwa zur Überwachung von Mutter und Kind." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent vom Umsatz bringt allein der Filshie-Clip zur Sterilisation?",
+    "antwort": 26,
+    "einheit": "%",
+    "text": "26 % des Umsatzes kamen 2025 vom Filshie-Clip samt Zubehör, rund 10,1 Mio. $."
+  },
+  "staerken": [
+    { "icon": "wallet", "titel": "Keine Bankschulden", "kurz": "85,8 Mio. $ Bargeld Ende 2025.", "text": "UTMD hat keine Bankkredite. Ende 2025 lagen 85,8 Mio. $ an Bargeld vor, bei 38,5 Mio. $ Jahresumsatz." },
+    { "icon": "pct", "titel": "Hohe Margen", "kurz": "57 % Bruttomarge 2025.", "text": "Von 100 $ Umsatz blieben 2025 rund 57 $ nach Herstellkosten. Der operative Gewinn lag bei 11,4 Mio. $." },
+    { "icon": "coin", "titel": "Geld fließt an Aktionäre", "kurz": "Dividende und Rückkäufe.", "text": "2025 zahlte UTMD 4,0 Mio. $ Dividende und kaufte für 8,4 Mio. $ eigene Aktien zurück, 4,5 % aller Aktien." }
+  ],
+  "risiken": [
+    { "icon": "scale", "titel": "Klagen um den Filshie-Clip", "kurz": "Klagen wegen gewanderter Clips.", "text": "Seit Ende 2021 laufen in den USA Produkthaftungsklagen zum Filshie-Clip. UTMD ist dafür selbst versichert und trägt die Anwaltskosten." },
+    { "icon": "down", "titel": "Umsatz schrumpft", "kurz": "2025: minus 5,8 %.", "text": "Ein Industriekunde bestellte viel weniger, und ein Händler in China stornierte einen Auftrag. Der Umsatz fiel 2025 um 5,8 %." },
+    { "icon": "globe", "titel": "Zölle und Wechselkurse", "kurz": "41 % des Umsatzes im Ausland.", "text": "Ein großer Teil des Geschäfts läuft außerhalb der USA. Laut Unternehmen machten Gegenzölle die Geräte dort 2025 teurer." }
+  ],
+  "quiz": {
+    "frage": "Wo hat UTMD neben Utah ein eigenes Werk?",
+    "optionen": ["Irland", "Mexiko", "China"],
+    "richtig": 0,
+    "text": "UTMD fertigt seit 1995 auch in Athlone in Irland. Weitere Standorte liegen in Großbritannien, Kanada und Australien."
+  },
+  "belege": [
+    { "titel": "Utah Medical Products: Jahresbericht 2025 (Form 10-K, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/706698/000109690626000395/utmd-20251231_10k.htm", "abgerufen": "2026-12-06" },
+    { "titel": "UTMD Reports Year 2025 and Fourth Quarter Financial Performance (Pressemitteilung)", "url": "https://www.accessnewswire.com/newsroom/en/healthcare-and-pharmaceutical/utmd-reports-year-2025-and-fourth-quarter-financial-performance-1131531", "abgerufen": "2026-12-06" }
+  ]
+}

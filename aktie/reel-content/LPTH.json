@@ -1,0 +1,48 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "LPTH",
+  "stand": "2026-12-06",
+  "hook": "Eine Optikfirma, die eigenes Glas schmilzt, um *Germanium* zu ersetzen.",
+  "satz": "Ein Optikhersteller aus Orlando, der Linsen, Linsensysteme und Wärmebildkameras baut, vor allem für Rüstung, Sicherheit und Industrie.",
+  "karte": "Linsen und Wärmebildkameras",
+  "bausteine": [
+    { "icon": "eye", "name": "Linsen" },
+    { "icon": "flask", "name": "Eigenes Glas" },
+    { "icon": "shield", "name": "Kameras" }
+  ],
+  "geldquellen": {
+    "gj": 2026,
+    "items": [
+      { "name": "Baugruppen & Kameras", "icon": "shield", "anteil": 44, "text": "Linsensysteme und Wärmebildkameras, stark gewachsen durch den Zukauf G5 Infrared." },
+      { "name": "Infrarot-Linsen", "icon": "eye", "anteil": 30, "text": "Linsen und eigenes Spezialglas für Wärmebildtechnik." },
+      { "name": "Linsen für Normallicht", "icon": "search", "anteil": 22, "text": "Gepresste asphärische Glaslinsen, vor allem für Industriekunden." },
+      { "name": "Entwicklungsaufträge", "icon": "gear", "anteil": 4, "text": "Kunden bezahlen die Entwicklung neuer Produkte nach ihren Wünschen." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Um wie viel Prozent wuchs der Umsatz im Geschäftsjahr bis Juni 2026?",
+    "antwort": 93,
+    "einheit": "%",
+    "text": "Von 37,2 auf 71,7 Mio. $, also fast eine Verdopplung, vor allem durch Kameras der zugekauften Firma G5 Infrared."
+  },
+  "staerken": [
+    { "icon": "flask", "titel": "Eigenes Spezialglas", "kurz": "BlackDiamond ersetzt Germanium.", "text": "Wärmebildlinsen brauchen meist Germanium, dessen Ausfuhr China beschränkt. LightPath schmilzt eigenes Glas in den USA, das Germanium in vielen Fällen ersetzt." },
+    { "icon": "clock", "titel": "Großer Auftragsbestand", "kurz": "Rund 110,9 Mio. $ an Aufträgen.", "text": "Ende Juni 2026 lagen Aufträge über rund 110,9 Mio. $ vor, fast dreimal so viel wie ein Jahr zuvor. Rund 85,6 Mio. $ sollen binnen zwölf Monaten geliefert werden." },
+    { "icon": "wallet", "titel": "Gut gefüllte Kasse", "kurz": "93,2 Mio. $ Bargeld.", "text": "Nach einer Aktienausgabe über 50 Mio. $ im Juni 2026 hatte die Firma zum Ende des Geschäftsjahres 93,2 Mio. $ Bargeld." }
+  ],
+  "risiken": [
+    { "icon": "down", "titel": "Noch Verluste", "kurz": "20,5 Mio. $ Nettoverlust.", "text": "Trotz des Wachstums schrieb LightPath im Geschäftsjahr 2026 einen Nettoverlust von 20,5 Mio. $. Der aufgelaufene Verlust lag bei rund 251,3 Mio. $." },
+    { "icon": "users", "titel": "Großkunde", "kurz": "Ein Kunde bringt 24 % vom Umsatz.", "text": "Die drei größten Kunden standen für rund 37 % des Umsatzes, der größte allein für 24 %. Fällt ein Auftrag weg, schlägt das stark durch." },
+    { "icon": "globe", "titel": "Zölle und Rohstoffe", "kurz": "Einige Materialien von wenigen Lieferanten.", "text": "Germanium und Sensoren kommen von wenigen Lieferanten. Zölle zwischen den USA und China können Kosten und Lieferungen belasten." }
+  ],
+  "quiz": {
+    "frage": "Welcher Rohstoff soll durch das BlackDiamond-Glas ersetzt werden?",
+    "optionen": ["Lithium", "Germanium", "Kupfer"],
+    "richtig": 1,
+    "text": "Germanium ist das übliche Material für Wärmebildlinsen. China dominiert das Angebot und beschränkt die Ausfuhr."
+  },
+  "belege": [
+    { "titel": "LightPath Technologies: Jahresbericht Form 10-K für das Geschäftsjahr bis 30.06.2026 (Produktgruppen, Kunden, Risiken)", "url": "https://www.sec.gov/Archives/edgar/data/889971/000143774926030106/lpth20260630_10k.htm", "abgerufen": "2026-12-06" },
+    { "titel": "LightPath Technologies Reports Fiscal 2026 Fourth Quarter and Full Year Financial Results (Pressemitteilung, 10.09.2026)", "url": "https://www.sec.gov/Archives/edgar/data/889971/000143774926030074/ex_922995.htm", "abgerufen": "2026-12-06" }
+  ]
+}

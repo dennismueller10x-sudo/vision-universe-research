@@ -1,0 +1,60 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "SEB",
+  "stand": "2026-12-06",
+  "hook": "Ein Schweinefleisch-Konzern, der mit *Getreide* mehr umsetzt als mit Fleisch.",
+  "satz": "Ein Mischkonzern aus Schweinezucht, Getreidehandel mit Mühlen in Afrika und Südamerika, Containerschiffen, Biodiesel und Kraftwerksschiffen.",
+  "karte": "Agrar-, Schiffs- und Energie-Mix",
+  "bausteine": [
+    { "icon": "food", "name": "Schweine" },
+    { "icon": "globe", "name": "Getreidehandel" },
+    { "icon": "box", "name": "Frachtschiffe" }
+  ],
+  "segmente": {
+    "gj": 2025,
+    "einheit": "Mio. $",
+    "items": [
+      { "name": "Getreidehandel, Mühlen", "icon": "globe", "umsatz": 5173, "gewinn": 143, "text": "Handel mit Getreide und Ölsaaten, Mühlen in 26 Ländern, vor allem Afrika und Südamerika. 143 Mio. $ operativer Gewinn." },
+      { "name": "Schweinefleisch", "icon": "food", "umsatz": 2018, "gewinn": 67, "text": "Eigene Schweinezucht und ein Schlachtbetrieb in Oklahoma. Rund 25 % gehen ins Ausland. 67 Mio. $ operativer Gewinn." },
+      { "name": "Frachtschiffe", "icon": "box", "umsatz": 1605, "gewinn": 165, "text": "Containerverkehr zwischen den USA und 27 Ländern in Karibik und Lateinamerika. 165 Mio. $ operativer Gewinn." },
+      { "name": "Biokraftstoffe", "icon": "drop", "umsatz": 605, "gewinn": -127, "text": "Biodiesel und erneuerbarer Diesel aus Tierfetten und Pflanzenölen. 127 Mio. $ operativer Verlust." },
+      { "name": "Sonstiges", "icon": "bolt", "umsatz": 345, "gewinn": -9, "text": "Zwei Kraftwerksschiffe in der Dominikanischen Republik, Zucker in Argentinien und Zentrale. Zusammen 9 Mio. $ Verlust." }
+    ]
+  },
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Karibik, Lateinamerika", "icon": "globe", "anteil": 45, "text": "4,4 Mrd. $ Umsatz nach Lieferort, vor allem Fracht, Getreide und Strom." },
+      { "name": "Afrika", "icon": "globe", "anteil": 26, "text": "2,5 Mrd. $ Umsatz, vor allem Getreide, Mehl und Futter aus eigenen Mühlen." },
+      { "name": "USA", "icon": "pin", "anteil": 22, "text": "2,1 Mrd. $ Umsatz, vor allem Schweinefleisch und Biokraftstoffe." },
+      { "name": "Kanada und Mexiko", "icon": "pin", "anteil": 4, "text": "341 Mio. $ Umsatz in den Nachbarländern." },
+      { "name": "Rest der Welt", "icon": "dots", "anteil": 3, "text": "Asien, Europa und Sonstige, zusammen 328 Mio. $." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Seaboard ist ein US-Konzern. Wie viel Prozent des Umsatzes entstehen in den USA?",
+    "antwort": 22,
+    "einheit": "%",
+    "text": "Nur 2,1 von 9,7 Mrd. $ Umsatz wurden 2025 in den USA geliefert, 22 %. Der größte Teil geht nach Lateinamerika und Afrika."
+  },
+  "staerken": [
+    { "icon": "loop", "titel": "Alles aus einer Hand", "kurz": "Vom Ferkel bis zum Schlachtbetrieb.", "text": "Die Schweinesparte züchtet, mästet und schlachtet selbst. Die Getreidesparte kauft, verschifft und vermahlt die Ware mit eigenen Schiffen und Mühlen." },
+    { "icon": "scale", "titel": "Breite Aufstellung", "kurz": "Sechs Sparten, viele Märkte.", "text": "Fleisch, Getreide, Fracht, Kraftstoffe und Strom laufen unabhängig voneinander. 2025 machte die Schifffahrt Gewinn, während Biokraftstoffe Verlust brachten." },
+    { "icon": "star", "titel": "Bekannte Marke Butterball", "kurz": "52,5 % am Truthahn-Hersteller.", "text": "Seaboard hält 52,5 % an Butterball, einem großen US-Anbieter von Truthahn. Die Beteiligung wird nur anteilig im Ergebnis erfasst." }
+  ],
+  "risiken": [
+    { "icon": "chart", "titel": "Schwankende Rohstoffpreise", "kurz": "Futter, Getreide und Fette.", "text": "Mais und Sojaschrot sind der größte Kostenblock der Schweinezucht. Steigen sie, ohne dass Fleischpreise mitziehen, sinken die Margen." },
+    { "icon": "health", "titel": "Tierkrankheiten", "kurz": "Seuchen treffen Herde und Export.", "text": "Krankheiten können Schweine und Truthähne treffen, die Produktion senken und Ausfuhren stoppen. 2025 sank der Absatz auch wegen Krankheiten." },
+    { "icon": "globe", "titel": "Länderrisiken", "kurz": "Viel Geschäft in Schwellenländern.", "text": "Mühlen in Afrika und Südamerika und Strom in der Dominikanischen Republik hängen an Währungen, Politik und Zahlungen staatlicher Abnehmer." }
+  ],
+  "quiz": {
+    "frage": "An welcher bekannten Truthahn-Marke hält Seaboard 52,5 %?",
+    "optionen": ["Butterball", "Jennie-O", "Perdue"],
+    "richtig": 0,
+    "text": "Seaboard hält 52,5 % an Butterball und erfasst die Beteiligung als eigene Sparte „Turkey“."
+  },
+  "belege": [
+    { "titel": "Seaboard Corporation: Jahresbericht 2025 (Form 10-K, Sparten und Umsatz nach Regionen)", "url": "https://www.sec.gov/Archives/edgar/data/88121/000008812126000012/seb-20251231x10k.htm", "abgerufen": "2026-12-06" },
+    { "titel": "SEC EDGAR: Seaboard Corporation, Jahresberichte (Form 10-K)", "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0000088121&type=10-K", "abgerufen": "2026-12-06" }
+  ]
+}

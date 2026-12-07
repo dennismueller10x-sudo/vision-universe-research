@@ -1,0 +1,48 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "XEL",
+  "stand": "2026-12-06",
+  "hook": "Ein Stromversorger, bei dem *Rechenzentren* Schlange stehen.",
+  "satz": "Ein Energieversorger aus Minneapolis, der in acht US-Bundesstaaten 3,9 Millionen Kunden mit Strom und 2,2 Millionen mit Erdgas beliefert.",
+  "karte": "Strom und Gas in acht Staaten",
+  "bausteine": [
+    { "icon": "bolt", "name": "Strom" },
+    { "icon": "drop", "name": "Erdgas" },
+    { "icon": "antenna", "name": "Netze" }
+  ],
+  "segmente": {
+    "gj": 2025,
+    "einheit": "Mrd. $",
+    "items": [
+      { "name": "Strom", "icon": "bolt", "umsatz": 12.16, "gewinn": 1.87, "text": "Erzeugung, Leitungen und Verteilung für 3,9 Millionen Kunden. 12,16 Mrd. $ Umsatz, 1,87 Mrd. $ Gewinn." },
+      { "name": "Erdgas", "icon": "drop", "umsatz": 2.45, "gewinn": 0.26, "text": "Gasnetz für 2,2 Millionen Kunden, vor allem in Colorado und Minnesota. 2,45 Mrd. $ Umsatz, 0,26 Mrd. $ Gewinn." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Um wie viel Prozent hat Xcel den CO2-Ausstoß seiner Stromerzeugung seit 2005 gesenkt?",
+    "antwort": 58,
+    "einheit": "%",
+    "text": "Bis Ende 2025 waren es nach eigenen Angaben rund 58 %. Bis Ende 2030 will Xcel ganz aus der Kohle aussteigen."
+  },
+  "staerken": [
+    { "icon": "lock", "titel": "Reguliertes Gebietsmonopol", "kurz": "Preise genehmigt die Aufsicht.", "text": "In ihren Gebieten haben die vier Versorger von Xcel keinen direkten Wettbewerber. Die Aufsichtsbehörden der Bundesstaaten genehmigen die Tarife und damit die Rendite auf das Kapital." },
+    { "icon": "building", "titel": "Nachfrage durch Rechenzentren", "kurz": "Über 2 Gigawatt unter Vertrag.", "text": "Bis Ende 2025 hatte Xcel Verträge über mehr als 2 Gigawatt für neue Rechenzentren. Der Stromabsatz wuchs 2025 laut Xcel stärker als in jedem Jahr des vergangenen Jahrzehnts." },
+    { "icon": "pin", "titel": "Acht Staaten statt einem", "kurz": "Von Minnesota bis Texas.", "text": "Das Geschäft verteilt sich auf acht Bundesstaaten mit je eigener Aufsicht, darunter Minnesota, Colorado und Texas. Eine ungünstige Entscheidung in einem Staat trifft nur einen Teil." }
+  ],
+  "risiken": [
+    { "icon": "drop", "titel": "Waldbrände", "kurz": "296 Mio. $ Aufwand im Jahr 2025.", "text": "Für die Klagen zum Marshall-Brand in Colorado verbuchte Xcel 2025 296 Mio. $. Für Brände 2024 in Texas stellten Behörden Stromleitungen der Tochter SPS als Ursache fest." },
+    { "icon": "gear", "titel": "Sehr hohe Investitionen", "kurz": "60 Mrd. $ in fünf Jahren geplant.", "text": "Von 2026 bis 2030 plant Xcel 60 Mrd. $ für Leitungen, Wind, Solar und Kraftwerke. Das muss finanziert werden, und die Aufsicht muss die Kosten in den Tarifen anerkennen." },
+    { "icon": "scale", "titel": "Abhängig von der Aufsicht", "kurz": "Tarifverfahren in jedem Staat.", "text": "Höhere Tarife müssen in jedem Bundesstaat beantragt werden. Genehmigt eine Behörde weniger als beantragt oder später, sinkt der Gewinn. Steigende Rechnungen erhöhen den politischen Druck." }
+  ],
+  "quiz": {
+    "frage": "Womit macht Xcel Energy den größten Teil seines Umsatzes?",
+    "optionen": ["Erdgas", "Strom", "Fernwärme"],
+    "richtig": 1,
+    "text": "12,16 von 14,67 Mrd. $ Umsatz kamen 2025 aus dem Stromgeschäft, also rund 83 %."
+  },
+  "belege": [
+    { "titel": "Xcel Energy: Geschäftsbericht 2025 mit Form 10-K (Sparten in Anmerkung 14, Kunden, Ziele)", "url": "https://s202.q4cdn.com/586283047/files/doc_financials/2024/ar/Xcel-Energy-2025-Annual-Report.pdf", "abgerufen": "2026-12-06" },
+    { "titel": "Xcel Energy: Ergebnisbericht zum Jahresende 2025 (05.02.2026)", "url": "https://s202.q4cdn.com/586283047/files/doc_financials/2025/q4/Xcel-Energy-Earnings-Release-2025-Q4.pdf", "abgerufen": "2026-12-06" },
+    { "titel": "Xcel Energy 2025 Year End Earnings Report (Business Wire)", "url": "https://www.businesswire.com/news/home/20260205283532/en", "abgerufen": "2026-12-06" }
+  ]
+}

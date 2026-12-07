@@ -1,0 +1,49 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "SIGA",
+  "stand": "2026-12-06",
+  "hook": "Eine Firma mit 49 Vollzeitkräften lebt von einem Mittel gegen *Pocken*.",
+  "satz": "SIGA stellt TPOXX her, ein Medikament gegen Pocken, das vor allem Regierungen für ihre Notfallvorräte bestellen.",
+  "karte": "Pocken-Mittel für Staatsvorräte",
+  "bausteine": [
+    { "icon": "flask", "name": "TPOXX" },
+    { "icon": "shield", "name": "Notfallvorrat" },
+    { "icon": "bank", "name": "Staatsaufträge" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Kapseln an die USA", "icon": "health", "anteil": 56, "text": "TPOXX-Kapseln für den Notfallvorrat der US-Regierung: 53,3 Mio. $." },
+      { "name": "Infusion an die USA", "icon": "shield", "anteil": 27, "text": "TPOXX als Infusion für den US-Notfallvorrat: 25,8 Mio. $." },
+      { "name": "Forschungsaufträge", "icon": "flask", "anteil": 7, "text": "Bezahlte Forschung, vor allem im Auftrag der US-Behörde BARDA: 6,5 Mio. $." },
+      { "name": "Ausland", "icon": "globe", "anteil": 6, "text": "TPOXX-Kapseln für ein Land außerhalb der USA: 5,8 Mio. $." },
+      { "name": "Begleitleistungen", "icon": "box", "anteil": 3, "text": "Unterstützende Dienste rund um die Lieferungen: 3,1 Mio. $." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent vom Umsatz 2025 kamen aus TPOXX-Lieferungen an die US-Regierung?",
+    "antwort": 84,
+    "einheit": "%",
+    "text": "53,3 plus 25,8 Mio. $ von 94,6 Mio. $ Umsatz: rund 84 % kamen aus dem Liefervertrag mit der US-Behörde BARDA."
+  },
+  "staerken": [
+    { "icon": "shield", "titel": "Zulassung in vielen Ländern", "kurz": "USA, EU, Großbritannien, Kanada, Japan.", "text": "Die US-Behörde FDA ließ TPOXX 2018 als Kapsel und 2022 als Infusion gegen Pocken zu. Dazu kommen Zulassungen in der EU, Großbritannien, Kanada und Japan." },
+    { "icon": "bank", "titel": "Großvertrag mit BARDA", "kurz": "Liefert seit 2013 an den US-Vorrat.", "text": "SIGA beliefert den nationalen Notfallvorrat der USA seit 2013. Der Vertrag von 2018 umfasst bis zu 1.488.000 Behandlungen als Kapseln." },
+    { "icon": "gear", "titel": "Schlanke Firma", "kurz": "49 Vollzeitkräfte (Februar 2026).", "text": "Wirkstoff und Kapseln stellen Partner wie Grace und Catalent her. So kommt SIGA mit 49 Vollzeitkräften aus." }
+  ],
+  "risiken": [
+    { "icon": "bank", "titel": "Ein Hauptkunde", "kurz": "Die US-Regierung bestimmt den Umsatz.", "text": "Rund 84 % des Umsatzes 2025 kamen aus Lieferungen an die US-Regierung. Bleiben neue Bestellungen aus, fehlt der größte Teil des Geschäfts." },
+    { "icon": "flask", "titel": "Zweifel bei Mpox", "kurz": "EU prüft die Mpox-Zulassung.", "text": "Nach den Studien PALM007 und STOMP prüft die EU-Arzneimittelbehörde die Wirkung gegen Mpox. SIGA rechnet selbst damit, dass dieses Anwendungsgebiet gestrichen wird." },
+    { "icon": "down", "titel": "Schwankende Umsätze", "kurz": "2025 rund 32 % weniger als 2024.", "text": "Der Umsatz fiel von 138,7 Mio. $ (2024) auf 94,6 Mio. $ (2025), weil Lieferungen je nach Auftrag stark schwanken." }
+  ],
+  "quiz": {
+    "frage": "Gegen welche Krankheit ist TPOXX in den USA zugelassen?",
+    "optionen": ["Grippe", "Pocken", "Masern"],
+    "richtig": 1,
+    "text": "Die FDA ließ TPOXX 2018 als Kapsel und 2022 als Infusion zur Behandlung von Pocken zu."
+  },
+  "belege": [
+    { "titel": "SIGA Technologies: Jahresbericht 2025 (Form 10-K, Umsätze, Zulassungen, Risiken)", "url": "https://www.sec.gov/Archives/edgar/data/1010086/000143774926007557/siga20251231_10k.htm", "abgerufen": "2026-12-06" },
+    { "titel": "SIGA: Ergebnisse für das Gesamtjahr 2025 (Pressemitteilung)", "url": "https://www.sec.gov/Archives/edgar/data/1010086/000114036126008782/ef20067458_ex99-1.htm", "abgerufen": "2026-12-06" }
+  ]
+}

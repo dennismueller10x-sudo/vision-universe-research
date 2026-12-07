@@ -1,0 +1,48 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "LXU",
+  "stand": "2026-12-06",
+  "hook": "Dünger für Felder und *Sprengstoff* für Minen aus denselben Werken.",
+  "satz": "Ein US-Chemiehersteller, der aus Erdgas Ammoniak, Stickstoffdünger und Ammoniumnitrat für Landwirtschaft, Bergbau und Industrie herstellt.",
+  "karte": "Stickstoffchemie aus Erdgas",
+  "bausteine": [
+    { "icon": "factory", "name": "Chemiewerke" },
+    { "icon": "leaf", "name": "Dünger" },
+    { "icon": "bolt", "name": "Sprengmittel" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "AN und Salpetersäure", "icon": "bolt", "anteil": 39, "text": "Ammoniumnitrat für Sprengstoffe im Bergbau und Salpetersäure für die Industrie. 241,5 Mio. $." },
+      { "name": "UAN-Dünger", "icon": "leaf", "anteil": 31, "text": "Flüssiger Stickstoffdünger für Farmer. 191,1 Mio. $." },
+      { "name": "Ammoniak", "icon": "drop", "anteil": 24, "text": "Grundstoff für Dünger und Industrie. 146,6 Mio. $." },
+      { "name": "Sonstiges", "icon": "dots", "anteil": 6, "text": "Weitere Chemieprodukte. 36,0 Mio. $." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent des Umsatzes 2025 entfielen auf nur fünf Kunden?",
+    "antwort": 32,
+    "einheit": "%",
+    "text": "Fünf Kunden brachten 2025 rund 32 % des Umsatzes von 615,2 Mio. $."
+  },
+  "staerken": [
+    { "icon": "bolt", "titel": "Nachfrage aus dem Bergbau", "kurz": "Ammoniumnitrat für Sprengstoff.", "text": "Laut Unternehmen ist die Nachfrage nach Ammoniumnitrat für Sprengstoffe im Bergbau stark, besonders bei Kupfer- und Goldminen." },
+    { "icon": "lock", "titel": "Kostenweitergabe", "kurz": "Rohstoffkosten im Vertrag.", "text": "Viele Industriekunden zahlen nach Verträgen, in denen die Kosten der wichtigsten Rohstoffe im Preis weitergegeben werden." },
+    { "icon": "up", "titel": "Rekordproduktion", "kurz": "Umsatz 2025 plus 18 %.", "text": "2025 erreichte die Produktion von Salpetersäure und Ammoniumnitratlösung Rekorde. Der Umsatz stieg von 522,4 auf 615,2 Mio. $." }
+  ],
+  "risiken": [
+    { "icon": "chart", "titel": "Erdgaspreis", "kurz": "Der wichtigste Rohstoff.", "text": "Erdgas ist der Hauptrohstoff, 2025 kaufte LSB rund 30,5 Mio. MMBtu. Ein erheblicher Teil der Umsätze gibt Rohstoffkosten nicht weiter." },
+    { "icon": "users", "titel": "Wenige Großkunden", "kurz": "Fünf Kunden, 32 % Umsatz.", "text": "Fünf Kunden standen 2025 für rund 32 % des Umsatzes. Fällt einer weg oder kauft weniger, wirkt sich das deutlich aus." },
+    { "icon": "factory", "titel": "Anlagenausfälle", "kurz": "Stillstände kosten Menge.", "text": "Das Unternehmen nennt ungeplante Stillstände seiner Chemiewerke als Risiko. Für 2026 sind Wartungen bei Ammoniak und UAN eingeplant." }
+  ],
+  "quiz": {
+    "frage": "Welche Produktgruppe brachte LSB 2025 den meisten Umsatz?",
+    "optionen": ["Ammoniak", "UAN-Dünger", "AN und Salpetersäure"],
+    "richtig": 2,
+    "text": "AN und Salpetersäure brachten 241,5 Mio. $, UAN 191,1 Mio. $ und Ammoniak 146,6 Mio. $."
+  },
+  "belege": [
+    { "titel": "LSB Industries: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung, SEC 8-K)", "url": "https://www.sec.gov/Archives/edgar/data/60714/000119312526071665/lxu-ex99_1.htm", "abgerufen": "2026-12-06" },
+    { "titel": "LSB Industries: Jahresbericht 2025 (Form 10-K, Umsatz nach Produkten, Risiken)", "url": "https://www.sec.gov/Archives/edgar/data/60714/000119312526076810/lxu-20251231.htm", "abgerufen": "2026-12-06" }
+  ]
+}

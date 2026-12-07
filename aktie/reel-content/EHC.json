@@ -1,0 +1,49 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "EHC",
+  "stand": "2026-12-06",
+  "hook": "Vier von fünf Dollar zahlt am Ende die staatliche *Medicare*-Versicherung.",
+  "satz": "Der Betreiber von 173 Reha-Kliniken in den USA, in denen Patienten nach Schlaganfall, Operation oder Unfall wieder fit werden.",
+  "karte": "Reha-Kliniken in 39 US-Staaten",
+  "bausteine": [
+    { "icon": "health", "name": "Reha-Kliniken" },
+    { "icon": "users", "name": "Therapeuten" },
+    { "icon": "shield", "name": "Medicare" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Medicare", "icon": "shield", "anteil": 65, "text": "Die staatliche Krankenversicherung für Ältere zahlt 65,4 % der Erlöse." },
+      { "name": "Medicare Advantage", "icon": "card", "anteil": 16, "text": "Private Versicherer, die Medicare-Leistungen im Auftrag des Staates abwickeln: 16,4 %." },
+      { "name": "Private Kassen", "icon": "wallet", "anteil": 11, "text": "Verträge mit privaten Krankenversicherern (Managed Care): 10,7 %." },
+      { "name": "Medicaid", "icon": "heart", "anteil": 3, "text": "Das staatliche Programm für Menschen mit geringem Einkommen: 3,1 %." },
+      { "name": "Sonstiges", "icon": "dots", "anteil": 4, "text": "Unfallversicherungen, Selbstzahler, andere Zahler und sonstige Erträge." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent der Erlöse kommen aus Medicare und Medicare Advantage zusammen?",
+    "antwort": 82,
+    "einheit": "%",
+    "text": "65,4 % Medicare plus 16,4 % Medicare Advantage: rund 82 % der Erlöse von 5,9 Mrd. $ im Jahr 2025."
+  },
+  "staerken": [
+    { "icon": "building", "titel": "Größtes Netz an Reha-Kliniken", "kurz": "173 Häuser, 11.465 Betten.", "text": "Ende 2025 betrieb der Konzern 173 Kliniken in 39 Bundesstaaten und Puerto Rico. 2025 wurden dort 263.299 Patienten entlassen." },
+    { "icon": "users", "titel": "Partner sind Krankenhäuser", "kurz": "Über ein Drittel als Gemeinschaftsfirma.", "text": "Mehr als ein Drittel der Kliniken läuft als Gemeinschaftsunternehmen mit Akutkrankenhäusern. Die schicken ihre Patienten nach der Behandlung zur Reha." },
+    { "icon": "up", "titel": "Neue Kliniken jedes Jahr", "kurz": "2025: acht neue Häuser.", "text": "2025 kamen 517 Betten in acht neuen Kliniken dazu, weitere 127 Betten in bestehenden Häusern." }
+  ],
+  "risiken": [
+    { "icon": "scale", "titel": "Ein Zahler bestimmt den Preis", "kurz": "Medicare legt die Vergütung fest.", "text": "Rund zwei Drittel der Erlöse zahlt Medicare. Ändert die Behörde Vergütungssätze oder Aufnahmeregeln, trifft das den Konzern unmittelbar." },
+    { "icon": "users", "titel": "Pflegekräfte sind knapp", "kurz": "Löhne sind der größte Kostenblock.", "text": "Reha braucht viele Pflegekräfte und Therapeuten. Fehlen sie, muss teures Leihpersonal einspringen; allein im vierten Quartal 2025 kostete das 23,8 Mio. $." },
+    { "icon": "search", "titel": "Prüfungen der Abrechnung", "kurz": "Zahler prüfen, ob Reha nötig war.", "text": "Medicare und Versicherer prüfen, ob eine stationäre Reha medizinisch notwendig war. Abgelehnte Fälle werden nicht oder später bezahlt." }
+  ],
+  "quiz": {
+    "frage": "Wer bezahlt den größten Teil der Behandlungen?",
+    "optionen": ["Die Patienten selbst", "Medicare", "Arbeitgeber"],
+    "richtig": 1,
+    "text": "Medicare trug 2025 rund 65 % der Erlöse. Patienten selbst zahlten nur 0,3 %."
+  },
+  "belege": [
+    { "titel": "Encompass Health reports results for fourth quarter 2025 (Pressemitteilung)", "url": "https://www.encompasshealth.com/press-releases/encompass-health-reports-results-for-fourth-quarter-2025", "abgerufen": "2026-12-06" },
+    { "titel": "Encompass Health Corp: Form 10-K für das Geschäftsjahr 2025 (Zahler-Mix, Kliniken, Betten)", "url": "https://www.sec.gov/Archives/edgar/data/785161/000078516126000081/ehc-20251231.htm", "abgerufen": "2026-12-06" }
+  ]
+}

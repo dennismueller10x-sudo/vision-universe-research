@@ -1,0 +1,57 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "ALK",
+  "stand": "2026-12-06",
+  "hook": "Zwei Airlines, für die Luftaufsicht jetzt *eine*: Alaska und Hawaiian.",
+  "satz": "Die Dachgesellschaft von Alaska Airlines, Hawaiian Airlines und Horizon Air, mit Drehkreuzen an der US-Westküste und auf Hawaii.",
+  "karte": "Fluggruppe der US-Westküste",
+  "bausteine": [
+    { "icon": "plane", "name": "Flüge" },
+    { "icon": "star", "name": "Bonusprogramm" },
+    { "icon": "box", "name": "Fracht" }
+  ],
+  "segmente": {
+    "gj": 2025,
+    "einheit": "Mio. $",
+    "items": [
+      { "name": "Alaska Airlines", "icon": "plane", "umsatz": 9090, "gewinn": 526, "text": "Die Hauptmarke mit Boeing-Jets. 9.090 Mio. $ Umsatz, 526 Mio. $ bereinigter Gewinn vor Steuern." },
+      { "name": "Hawaiian Airlines", "icon": "globe", "umsatz": 3283, "gewinn": -189, "text": "Flüge nach und auf Hawaii. 3.283 Mio. $ Umsatz, 189 Mio. $ bereinigter Verlust vor Steuern." },
+      { "name": "Regional (Horizon)", "icon": "pin", "umsatz": 1853, "gewinn": -1, "text": "Kurzstrecken mit kleineren Jets. 1.853 Mio. $ Umsatz, etwa ausgeglichen (−1 Mio. $ bereinigt vor Steuern)." }
+    ]
+  },
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Tickets", "icon": "plane", "anteil": 90, "text": "12.835 Mio. $ aus Flugscheinen der Passagiere." },
+      { "name": "Bonusprogramm", "icon": "card", "anteil": 6, "text": "855 Mio. $, vor allem aus Partnerschaften mit Kreditkarten-Banken, die Meilen vergeben." },
+      { "name": "Fracht und Sonstiges", "icon": "box", "anteil": 4, "text": "549 Mio. $ aus Fracht, Post und weiteren Diensten." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Von 100 $ Umsatz: Wie viele Dollar blieben 2025 als bereinigter Gewinn vor Steuern?",
+    "antwort": 3,
+    "einheit": "$",
+    "text": "Die bereinigte Vorsteuer-Marge lag 2025 bei 2,8 %, also 2,80 $ je 100 $ Umsatz."
+  },
+  "staerken": [
+    { "icon": "star", "titel": "Starkes Bonusprogramm", "kurz": "Atmos Rewards wächst zweistellig.", "text": "Die Erlöse aus dem Bonusprogramm stiegen im vierten Quartal 2025 um 12 %. Laut Firma ist es seit elf Jahren in Folge das bestbewertete Airline-Bonusprogramm." },
+    { "icon": "globe", "titel": "Neue Fernziele", "kurz": "Seattle nach London und Rom.", "text": "Im Frühjahr 2026 sollen erste Flüge von Seattle nach London und Rom starten; Tickets gibt es schon in sechs Fremdwährungen." },
+    { "icon": "plane", "titel": "Große Flugzeugbestellung", "kurz": "105 Boeing 737-10 und 5 Boeing 787.", "text": "Im Januar 2026 bestellte die Gruppe 105 Boeing 737-10 und 5 Boeing 787. Bis 2030 sollen es 475 Flugzeuge sein, heute sind es 413." }
+  ],
+  "risiken": [
+    { "icon": "pct", "titel": "Dünne Marge", "kurz": "2,8 % bereinigte Vorsteuer-Marge.", "text": "2025 blieben vor Steuern nur 2,8 % vom Umsatz (bereinigt). Steigen Kerosinpreise oder Löhne, ist der Puffer schnell aufgebraucht." },
+    { "icon": "drop", "titel": "Kerosinpreis", "kurz": "Rund 2,9 Mrd. $ Treibstoffkosten.", "text": "Treibstoff kostete 2025 rund 2,9 Mrd. $, ein Fünftel der Ausgaben. Hohe Raffineriepreise an der Westküste wirken direkt auf den Gewinn." },
+    { "icon": "gear", "titel": "Hawaiian-Integration", "kurz": "Hawaiian schreibt noch Verlust.", "text": "Die übernommene Hawaiian Airlines verlor 2025 bereinigt vor Steuern 189 Mio. $. Die Zusammenführung von Systemen und Belegschaften kostet weiter Geld." }
+  ],
+  "quiz": {
+    "frage": "Welche Marke der Gruppe brachte 2025 den meisten Umsatz?",
+    "optionen": ["Hawaiian Airlines", "Horizon Air", "Alaska Airlines"],
+    "richtig": 2,
+    "text": "Alaska Airlines brachte 9,09 Mrd. $ der 14,24 Mrd. $ Konzernumsatz, also rund 64 %."
+  },
+  "belege": [
+    { "titel": "Alaska Air Group: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung)", "url": "https://news.alaskaair.com/company/alaska-air-group-reports-fourth-quarter-and-full-year-2025-results/", "abgerufen": "2026-12-06" },
+    { "titel": "Alaska Air Group: Ergebnisbericht 2025 als PDF (Sparten-Tabellen)", "url": "https://news.alaskaair.com/wp-content/uploads/2026/01/Alaska-Air-Group-reports-fourth-quarter-and-full-year-2025-results.pdf", "abgerufen": "2026-12-06" },
+    { "titel": "SEC: Alaska Air Group Form 10-K 2025", "url": "https://www.sec.gov/Archives/edgar/data/766421/0000766421-26-000010-index.html", "abgerufen": "2026-12-06" }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "GABC",
+  "stand": "2026-12-06",
+  "hook": "Eine Bank namens *German American* – zu Hause in Jasper, Indiana.",
+  "satz": "Eine Regionalbank aus Jasper, Indiana, mit 94 Filialen in Indiana, Kentucky und Ohio, die Kredite vergibt, Einlagen sammelt und Vermögen verwaltet.",
+  "karte": "Regionalbank im Mittleren Westen",
+  "bausteine": [
+    { "icon": "bank", "name": "Kredite" },
+    { "icon": "wallet", "name": "Einlagen" },
+    { "icon": "chart", "name": "Vermögen" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Kreditzinsen", "icon": "bank", "anteil": 74, "text": "358,6 Mio. $ Zinsen und Gebühren aus Krediten an Firmen, Landwirte und Privatkunden." },
+      { "name": "Wertpapiere", "icon": "chart", "anteil": 13, "text": "61,5 Mio. $ Zinsen aus Anleihen und kurzfristigen Anlagen." },
+      { "name": "Kartengebühren", "icon": "card", "anteil": 4, "text": "19,6 Mio. $ Gebühren, die Händler bei Kartenzahlungen an die Bank zahlen." },
+      { "name": "Vermögensverwaltung", "icon": "gem", "anteil": 3, "text": "16,8 Mio. $ für Treuhand, Anlageberatung und Altersvorsorge." },
+      { "name": "Kontogebühren", "icon": "wallet", "anteil": 3, "text": "15,1 Mio. $ Gebühren auf Girokonten und Einlagen." },
+      { "name": "Sonstiges", "icon": "dots", "anteil": 3, "text": "Unter anderem Gewinne aus Kreditverkäufen und Lebensversicherungen." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Welcher Anteil der Kredite steckt in Gewerbeimmobilien?",
+    "antwort": 54,
+    "einheit": "%",
+    "text": "54 % der Kredite von rund 5,9 Mrd. $ waren Ende 2025 Gewerbeimmobilien-Kredite. Agrarkredite kamen auf 8 %."
+  },
+  "staerken": [
+    { "icon": "pin", "titel": "Tief verwurzelt vor Ort", "kurz": "94 Filialen in drei Bundesstaaten.", "text": "Die Bank vergibt Kredite vor allem in ihren Heimatregionen in Indiana, Kentucky und Ohio. Außerhalb dieses Gebiets leiht sie nur ausgewählt Geld." },
+    { "icon": "building", "titel": "Zukauf in Ohio", "kurz": "Heartland BancCorp seit Februar 2025.", "text": "Mit der Übernahme kamen 20 Filialen in Columbus und Cincinnati und rund 1,9 Mrd. $ Bilanzsumme dazu. Die Bilanz wuchs auf 8,4 Mrd. $." },
+    { "icon": "up", "titel": "Steigende Dividende", "kurz": "14. Erhöhung in Folge.", "text": "Anfang 2026 hob die Bank die Quartalsdividende um 7 % auf 0,31 $ je Aktie an, die 14. Erhöhung in Folge." }
+  ],
+  "risiken": [
+    { "icon": "building", "titel": "Gewerbeimmobilien", "kurz": "Mehr als die Hälfte der Kredite.", "text": "54 % der Kredite hängen an Gewerbeimmobilien. Fallen dort Mieten oder Preise, können die Ausfälle steigen. Die Vorsorge für Kreditverluste lag 2025 bei 19,4 Mio. $." },
+    { "icon": "pct", "titel": "Zinsabhängigkeit", "kurz": "Zinsüberschuss ist die Hauptquelle.", "text": "Der Zinsüberschuss von 294,1 Mio. $ ist die wichtigste Ertragsquelle. Sinkende Zinsen oder teurere Einlagen können ihn schmälern." },
+    { "icon": "scale", "titel": "10-Mrd.-$-Schwelle", "kurz": "Regulierung kappt Kartengebühren.", "text": "Ab 10 Mrd. $ Bilanzsumme begrenzt die Durbin-Regel die Kartengebühren. Die Bank rechnet damit frühestens 2027 und erwartet dann deutlich weniger Einnahmen daraus." }
+  ],
+  "quiz": {
+    "frage": "Woher kommt der größte Teil der Einnahmen?",
+    "optionen": ["Kontogebühren", "Kreditzinsen", "Vermögensverwaltung"],
+    "richtig": 1,
+    "text": "Rund 74 % der Einnahmen von 487,4 Mio. $ kamen 2025 aus Zinsen auf Kredite."
+  },
+  "belege": [
+    { "titel": "German American Bancorp: Jahresbericht 2025 (Form 10-K)", "url": "https://www.sec.gov/Archives/edgar/data/714395/000071439526000011/gabc-20251231.htm", "abgerufen": "2026-12-06" },
+    { "titel": "German American Bancorp: Rekord im vierten Quartal, Jahresergebnis 2025 und 7 % höhere Dividende (Pressemitteilung)", "url": "https://www.businesswire.com/news/home/20260126295976/en/German-American-Bancorp-Inc.-GABC-Reports-Record-Fourth-Quarter-and-Str", "abgerufen": "2026-12-06" }
+  ]
+}

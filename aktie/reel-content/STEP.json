@@ -1,0 +1,48 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "STEP",
+  "stand": "2026-12-06",
+  "hook": "Berät bei *651 Mrd. $*, die in nicht börsennotierte Firmen fließen.",
+  "satz": "Vermögensverwalter für Privatmärkte: legt für Pensionskassen und Privatanleger Geld in Beteiligungen, Infrastruktur, Immobilien und Kredite an.",
+  "karte": "Verwalter für private Märkte",
+  "bausteine": [
+    { "icon": "building", "name": "Beteiligungen" },
+    { "icon": "users", "name": "Beratung" },
+    { "icon": "star", "name": "Erfolgsanteil" }
+  ],
+  "geldquellen": {
+    "gj": 2026,
+    "items": [
+      { "name": "Verwaltungsgebühren", "icon": "dollar", "anteil": 46, "text": "Laufende Gebühren für Verwaltung und Beratung, 926,5 Mio. $ im Geschäftsjahr bis März 2026." },
+      { "name": "Gewinnbeteiligungen", "icon": "star", "anteil": 36, "text": "Anteil am Gewinn der Fonds (Carried Interest), 708 Mio. $, davon 540 Mio. $ noch nicht realisiert." },
+      { "name": "Erfolgsgebühren", "icon": "up", "anteil": 11, "text": "Zusätzliche Gebühren, wenn Fonds vereinbarte Ziele übertreffen, 220 Mio. $." },
+      { "name": "Altfonds Greenspring", "icon": "clock", "anteil": 7, "text": "Gewinnbeteiligungen aus Fonds des übernommenen Verwalters Greenspring, 139 Mio. $." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent der Gewinnbeteiligungen im Geschäftsjahr 2026 waren nur Buchgewinne?",
+    "antwort": 76,
+    "einheit": "%",
+    "text": "539,7 von 708,3 Mio. $ Carried Interest waren nicht realisiert, rund 76 %. Sie können später wieder sinken."
+  },
+  "staerken": [
+    { "icon": "chart", "titel": "Wachsende Gebühren", "kurz": "Plus 21 % im Geschäftsjahr 2026.", "text": "Die Verwaltungs- und Beratungsgebühren stiegen von 767 auf 926,5 Mio. $. Diese Einnahmen fallen laufend an." },
+    { "icon": "globe", "titel": "Großer Kundenstamm", "kurz": "233 Mrd. $ verwaltetes Vermögen.", "text": "Ende März 2026 verwaltete StepStone 233,3 Mrd. $ und beriet zusätzlich bei 651,8 Mrd. $ Kundengeldern." },
+    { "icon": "lock", "titel": "Langfristig gebundenes Geld", "kurz": "Fonds laufen oft viele Jahre.", "text": "In Privatmarktfonds ist Kapital meist über Jahre gebunden. Die Gebühren darauf sind dadurch gut planbar." }
+  ],
+  "risiken": [
+    { "icon": "down", "titel": "Hoher Buchverlust", "kurz": "536 Mio. $ Verlust nach GAAP.", "text": "Vor allem aktienbasierte Vergütung und Gewinnanteile der Tochter StepStone Private Wealth führten zu einem hohen Bilanzverlust." },
+    { "icon": "chart", "titel": "Schwankende Erfolgsanteile", "kurz": "Hängen an Bewertungen.", "text": "Ein großer Teil des Umsatzes sind unrealisierte Gewinnbeteiligungen. Fallen die Werte der Fonds, sinken diese Beträge wieder." },
+    { "icon": "users", "titel": "Starker Wettbewerb", "kurz": "Viele Anbieter werben um Kapital.", "text": "Große Vermögensverwalter drängen ebenfalls in private Märkte und werben um dieselben Pensionskassen und Privatanleger." }
+  ],
+  "quiz": {
+    "frage": "Was ist die größte Einnahmequelle von StepStone?",
+    "optionen": ["Zinsen", "Verwaltungsgebühren", "Börsengebühren"],
+    "richtig": 1,
+    "text": "46 % des Umsatzes im Geschäftsjahr 2026 waren laufende Verwaltungs- und Beratungsgebühren."
+  },
+  "belege": [
+    { "titel": "StepStone Group Reports Fourth Quarter and Fiscal Year 2026 Results (Pressemitteilung)", "url": "https://finviz.com/news/356072/stepstone-group-reports-fourth-quarter-and-fiscal-year-2026-results", "abgerufen": "2026-12-06" },
+    { "titel": "StepStone Group Q4 Earnings Call Highlights (Nasdaq)", "url": "https://www.nasdaq.com/articles/stepstone-group-q4-earnings-call-highlights", "abgerufen": "2026-12-06" }
+  ]
+}

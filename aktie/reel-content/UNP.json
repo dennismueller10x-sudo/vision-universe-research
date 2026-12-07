@@ -1,0 +1,49 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "UNP",
+  "stand": "2026-12-06",
+  "hook": "Von 100 $ Umsatz bleiben bei dieser Eisenbahn rund *40* $ operativ übrig.",
+  "satz": "Union Pacific betreibt eines der größten Güterbahnnetze der USA und fährt Getreide, Chemie, Autos und Container durch den Westen des Landes.",
+  "karte": "Güterbahn im Westen der USA",
+  "bausteine": [
+    { "icon": "pin", "name": "Schienennetz" },
+    { "icon": "truck", "name": "Güterzüge" },
+    { "icon": "box", "name": "Container" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Industriegüter", "icon": "factory", "anteil": 35, "text": "Chemie, Kunststoffe, Metalle, Holz und Energieprodukte. 8,6 Mrd. $ Frachterlöse." },
+      { "name": "Massengüter", "icon": "leaf", "anteil": 31, "text": "Getreide, Dünger, Lebensmittel und Kohle. 7,6 Mrd. $ Frachterlöse." },
+      { "name": "Container und Autos", "icon": "box", "anteil": 29, "text": "Container im Verbund mit Lkw und Schiff sowie Fahrzeuge. 7,0 Mrd. $ Frachterlöse." },
+      { "name": "Sonstige Erlöse", "icon": "dots", "anteil": 5, "text": "Zusatzleistungen rund um den Transport. 1,3 Mrd. $." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent vom Umsatz bringt der Transport von Kohle noch?",
+    "antwort": 7,
+    "einheit": "%",
+    "text": "Kohle und erneuerbare Energieträger brachten 2025 rund 1,8 von 24,5 Mrd. $ Umsatz."
+  },
+  "staerken": [
+    { "icon": "pin", "titel": "Netz kaum nachbaubar", "kurz": "Neue Strecken baut heute niemand mehr.", "text": "Das Schienennetz ist über mehr als ein Jahrhundert entstanden. Eine zweite Strecke daneben zu bauen wäre extrem teuer und kaum genehmigungsfähig." },
+    { "icon": "pct", "titel": "Hohe operative Marge", "kurz": "Betriebskosten bei 59,8 % vom Umsatz.", "text": "2025 gingen 59,8 % des Umsatzes für den Betrieb drauf. Es blieben 9,8 Mrd. $ operativer Gewinn bei 24,5 Mrd. $ Umsatz." },
+    { "icon": "scale", "titel": "Breit gemischte Fracht", "kurz": "Kein Bereich über 35 % vom Umsatz.", "text": "Massengüter, Industriegüter und Container tragen jeweils rund ein Drittel bei. Schwächelt ein Bereich, fängt ein anderer oft einen Teil auf." }
+  ],
+  "risiken": [
+    { "icon": "down", "titel": "Abhängig von der Konjunktur", "kurz": "Weniger Waren, weniger Züge.", "text": "Wird weniger produziert, gebaut und importiert, sinkt die Frachtmenge. Die Kosten für Netz und Personal laufen trotzdem weiter." },
+    { "icon": "truck", "titel": "Wettbewerb durch Lkw", "kurz": "Vor allem bei Containern.", "text": "Bei Containern und Autos konkurriert die Bahn direkt mit Speditionen. Im vierten Quartal 2025 ging die Menge in diesem Bereich um 10 % zurück." },
+    { "icon": "shield", "titel": "Unfälle und Auflagen", "kurz": "Sicherheit wird streng überwacht.", "text": "Entgleisungen, vor allem mit Gefahrgut, können hohe Kosten und neue Vorschriften nach sich ziehen. Die Branche ist stark reguliert." }
+  ],
+  "quiz": {
+    "frage": "Welche Frachtgruppe bringt den meisten Umsatz?",
+    "optionen": ["Industriegüter", "Container und Autos", "Massengüter"],
+    "richtig": 0,
+    "text": "Industriegüter brachten 8,6 Mrd. $, Massengüter 7,6 Mrd. $, Container und Autos 7,0 Mrd. $."
+  },
+  "belege": [
+    { "titel": "Union Pacific: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Mitteilung bei der SEC, Form 8-K)", "url": "https://www.sec.gov/Archives/edgar/data/100885/000010088526000032/a2026-01x278xkex991earning.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Union Pacific: Pressemitteilung zum vierten Quartal 2025 (27.01.2026)", "url": "https://www.up.com/press-releases/financial/4q25-earnings-announcement-260127", "abgerufen": "2026-12-06" },
+    { "titel": "FreightWaves: Union Pacific reports record financial results", "url": "https://www.freightwaves.com/news/union-pacific-reports-record-financial-results", "abgerufen": "2026-12-06" }
+  ]
+}

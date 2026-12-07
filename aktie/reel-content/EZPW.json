@@ -1,0 +1,56 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "EZPW",
+  "stand": "2026-12-06",
+  "hook": "Fast jeder siebte Dollar kommt aus eingeschmolzenem *Schmuck*.",
+  "satz": "EZCORP betreibt rund 1.590 Pfandhäuser in den USA und Lateinamerika: Es verleiht Geld gegen Pfand und verkauft nicht ausgelöste Ware.",
+  "karte": "Pfandhaus-Kette in zwei Amerikas",
+  "bausteine": [
+    { "icon": "coin", "name": "Pfandkredite" },
+    { "icon": "store", "name": "Gebrauchtware" },
+    { "icon": "gem", "name": "Altgold" }
+  ],
+  "segmente": {
+    "gj": 2026,
+    "einheit": "Mio. $",
+    "items": [
+      { "name": "USA Pfandhäuser", "icon": "store", "umsatz": 1075.2, "gewinn": 280.7, "text": "563 Filialen in den USA. 1.075,2 Mio. $ Umsatz, 280,7 Mio. $ Sparten-Beitrag." },
+      { "name": "Lateinamerika", "icon": "globe", "umsatz": 482.8, "gewinn": 88.5, "text": "922 Filialen in Lateinamerika. 482,8 Mio. $ Umsatz, 88,5 Mio. $ Sparten-Beitrag." },
+      { "name": "SMG (seit 2026)", "icon": "pin", "umsatz": 136.7, "gewinn": 19.0, "text": "Übernommene Kette mit 105 Filialen in der Karibik und Mittelamerika. 136,7 Mio. $ Umsatz, 19,0 Mio. $ Beitrag." }
+    ]
+  },
+  "geldquellen": {
+    "gj": 2026,
+    "items": [
+      { "name": "Warenverkauf", "icon": "basket", "anteil": 50, "text": "Nicht ausgelöste Pfänder und angekaufte Ware werden im Laden weiterverkauft." },
+      { "name": "Pfandgebühren", "icon": "pct", "anteil": 35, "text": "Gebühren, die Kunden für ihren Pfandkredit zahlen." },
+      { "name": "Altgold-Verkauf", "icon": "gem", "anteil": 14, "text": "Schmuck, der nicht verkauft wird, geht zum Einschmelzen an Händler." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent vom Umsatz kommen aus Pfandgebühren?",
+    "antwort": 35,
+    "einheit": "%",
+    "text": "598,2 von 1.694,7 Mio. $ Umsatz waren im Geschäftsjahr 2026 Pfandgebühren, also rund 35 %."
+  },
+  "staerken": [
+    { "icon": "gem", "titel": "Höherer Wert der Pfänder", "kurz": "Teurer Schmuck, größere Kredite.", "text": "Laut Unternehmen stiegen die Pfandkredite in den USA um 15 %, weil höhere Goldpreise den Schmuck als Pfand wertvoller machten." },
+    { "icon": "store", "titel": "Großes Filialnetz", "kurz": "1.590 Filialen in vielen Ländern.", "text": "Ende September 2026 gab es 563 Filialen in den USA, 922 in Lateinamerika und 105 bei SMG in der Karibik und Mittelamerika." },
+    { "icon": "up", "titel": "Wachsende Kreditbestände", "kurz": "Lateinamerika plus 35 %.", "text": "Die ausstehenden Pfandkredite in Lateinamerika stiegen im Jahr bis September 2026 um 35 % auf 99,6 Mio. $." }
+  ],
+  "risiken": [
+    { "icon": "gem", "titel": "Abhängig vom Goldpreis", "kurz": "Fällt Gold, sinkt der Pfandwert.", "text": "Im vierten Quartal sanken die Margen beim Altgold, weil der Goldpreis unter den Stand des Vorquartals fiel." },
+    { "icon": "users", "titel": "Steigende Personalkosten", "kurz": "Mindestlöhne in Lateinamerika.", "text": "Die Filialkosten stiegen im Geschäftsjahr um 25 %, auch wegen höherer Mindestlöhne in Lateinamerika und zusätzlicher Filialen." },
+    { "icon": "globe", "titel": "Fremde Währungen", "kurz": "Umsatz teils nicht in Dollar.", "text": "Ein großer Teil des Geschäfts liegt in Lateinamerika. Schwankende Wechselkurse verändern die Ergebnisse in Dollar." }
+  ],
+  "quiz": {
+    "frage": "Wo hat EZCORP die meisten Filialen?",
+    "optionen": ["USA", "Lateinamerika", "Karibik"],
+    "richtig": 1,
+    "text": "922 Filialen liegen in Lateinamerika, 563 in den USA. Den meisten Umsatz bringen aber die USA."
+  },
+  "belege": [
+    { "titel": "EZCORP: Ergebnisse viertes Quartal Geschäftsjahr 2026 (Form 8-K, Exhibit 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/0000876523/000087652326000074/a2026-q4pressreleaseex991.htm", "abgerufen": "2026-12-06" },
+    { "titel": "EZCORP Reports Fourth Quarter Fiscal 2026 Results (Morningstar/GlobeNewswire)", "url": "https://www.morningstar.com/news/globe-newswire/9875812/ezcorp-reports-fourth-quarter-fiscal-2026-results", "abgerufen": "2026-12-06" }
+  ]
+}

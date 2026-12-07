@@ -1,0 +1,48 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "BILL",
+  "stand": "2026-12-06",
+  "hook": "Fast eine halbe Million Firmen bezahlen ihre *Rechnungen* über diese Software.",
+  "satz": "BILL ist eine Software für kleine und mittlere Firmen, mit der sie Rechnungen bezahlen, Geld einziehen und Firmenkarten samt Spesen verwalten.",
+  "karte": "Buchhaltung und Zahlungen",
+  "bausteine": [
+    { "icon": "card", "name": "Firmenkarten" },
+    { "icon": "dollar", "name": "Zahlungen" },
+    { "icon": "code", "name": "Software" }
+  ],
+  "geldquellen": {
+    "gj": 2026,
+    "items": [
+      { "name": "Rechnungen, Zahlungen", "icon": "dollar", "anteil": 45, "text": "BILL AP/AR: Abo-Gebühren und Gebühren je Zahlung für eingehende und ausgehende Rechnungen." },
+      { "name": "Firmenkarten, Spesen", "icon": "card", "anteil": 41, "text": "BILL Spend and Expense: vor allem Gebühren, die Händler bei Zahlungen mit der BILL-Divvy-Karte zahlen." },
+      { "name": "Zinsen auf Kundengeld", "icon": "pct", "anteil": 9, "text": "Zinsen auf Geld der Kunden, das während einer Zahlung kurz bei BILL liegt." },
+      { "name": "Eingebettet, Sonstiges", "icon": "dots", "anteil": 5, "text": "BILL-Funktionen, die Banken und andere Software-Anbieter in ihre eigenen Angebote einbauen." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel % vom Umsatz kamen im Geschäftsjahr 2026 aus Zinsen auf Kundengeld, das gerade unterwegs ist?",
+    "antwort": 9,
+    "einheit": "%",
+    "text": "148,4 Mio. $, rund 9 %. Zwei Jahre zuvor waren es noch rund 13 %, weil die Zinsen höher lagen."
+  },
+  "staerken": [
+    { "icon": "users", "titel": "Großes Netzwerk", "kurz": "Rund 9,2 Mio. Netzwerkmitglieder.", "text": "Wer über BILL bezahlt, bringt Lieferanten und Kunden mit ins Netz. Rund 9,2 Millionen Mitglieder haben laut Bericht schon Geld über BILL bezahlt oder erhalten." },
+    { "icon": "store", "titel": "Partner als Vertrieb", "kurz": "Steuerberater bringen Kunden.", "text": "Buchhaltungs- und Steuerberatungsbüros, Banken und Software-Partner vermitteln BILL an ihre Kunden. Mit CPA.com gibt es eine exklusive Partnerschaft." },
+    { "icon": "up", "titel": "Wachsende Zahlungen", "kurz": "Umsatz plus 13 %.", "text": "Im Geschäftsjahr 2026 liefen 371,3 Mrd. $ Zahlungen über BILL. Der Umsatz stieg auf 1,65 Mrd. $, die Spesen-Sparte um 22 %." }
+  ],
+  "risiken": [
+    { "icon": "down", "titel": "Noch kein Gewinn", "kurz": "Kleiner Verlust 2026.", "text": "BILL schrieb in den meisten Jahren seit der Gründung Verluste. Im Geschäftsjahr 2026 blieb ein Verlust von 11,2 Mio. $, nach 23,8 Mio. $ Gewinn im Vorjahr." },
+    { "icon": "card", "titel": "Kreditrisiko bei Karten", "kurz": "Kunden müssen Karten abbezahlen.", "text": "Bei der Divvy-Firmenkarte trägt BILL einen großen Teil des Ausfallrisikos. Zahlen Firmen ihre Kartenschulden nicht, entstehen Verluste." },
+    { "icon": "brain", "titel": "Starker Wettbewerb", "kurz": "KI senkt die Hürden.", "text": "Der Markt ist laut Bericht zersplittert und hart umkämpft. Künstliche Intelligenz kann es neuen Anbietern leichter machen, ähnliche Funktionen zu bauen." }
+  ],
+  "quiz": {
+    "frage": "Wie viele Firmen nutzten BILL Mitte 2026 ungefähr?",
+    "optionen": ["Rund 48.000", "Rund 480.000", "Rund 4,8 Mio."],
+    "richtig": 1,
+    "text": "Rund 479.300 Firmen. Zusammen bezahlten sie im Geschäftsjahr 2026 rund 371 Mrd. $ über BILL."
+  },
+  "belege": [
+    { "titel": "BILL Holdings: Jahresbericht Form 10-K für das Geschäftsjahr 2026 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1786352/000162828026058238/bill-20260630.htm", "abgerufen": "2026-12-06" },
+    { "titel": "BILL Holdings: Ergebnisse viertes Quartal Geschäftsjahr 2026 (Pressemitteilung, SEC 8-K)", "url": "https://www.sec.gov/Archives/edgar/data/1786352/000162828026057932/bill-20260630xexx991.htm", "abgerufen": "2026-12-06" }
+  ]
+}

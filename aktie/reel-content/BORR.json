@@ -1,0 +1,47 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "BORR",
+  "stand": "2026-12-06",
+  "hook": "Eine Firma, die *Bohrinseln* tageweise an Ölkonzerne vermietet.",
+  "satz": "Ein Bohrunternehmen, das Hubbohrinseln für flaches Wasser besitzt und sie gegen Tagesmiete an Öl- und Gasfirmen weltweit verleiht.",
+  "karte": "Vermieter von Hubbohrinseln",
+  "bausteine": [
+    { "icon": "drop", "name": "Bohrinseln" },
+    { "icon": "cal", "name": "Tagesmiete" },
+    { "icon": "globe", "name": "Weltweit" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Tagesmieten", "icon": "cal", "anteil": 89, "text": "Kunden zahlen je Einsatztag für Inseln samt Mannschaft: 906,7 Mio. $." },
+      { "name": "Vermietung ohne Crew", "icon": "key", "anteil": 8, "text": "Inseln werden ohne eigene Mannschaft verchartert (Bareboat): 78,2 Mio. $." },
+      { "name": "Betriebsführung", "icon": "gear", "anteil": 4, "text": "Gebühren für den Betrieb von Inseln im Auftrag anderer: 35,9 Mio. $." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent vom Umsatz kamen 2025 aus Tagesmieten?",
+    "antwort": 89,
+    "einheit": "%",
+    "text": "906,7 von 1.020,8 Mio. $ Umsatz waren Tagesmieten, also rund 89 %."
+  },
+  "staerken": [
+    { "icon": "star", "titel": "Junge Flotte", "kurz": "29 Inseln, alle nach 2008 gebaut.", "text": "Borr besitzt laut Bericht 29 moderne Hubbohrinseln, die alle nach 2008 gebaut wurden. Anfang 2026 kamen fünf Inseln von Noble für 360 Mio. $ dazu." },
+    { "icon": "gear", "titel": "Hohe Auslastung", "kurz": "98,8 % technische Verfügbarkeit.", "text": "Im vierten Quartal 2025 waren die eingesetzten Inseln zu 98,8 % technisch einsatzbereit." },
+    { "icon": "globe", "titel": "Viele Regionen", "kurz": "Asien, Nahost, Afrika, Amerika, Europa.", "text": "Die beschäftigten Inseln verteilen sich auf Südostasien, Nahost und Nordafrika, Westafrika, Europa und Amerika." }
+  ],
+  "risiken": [
+    { "icon": "bank", "titel": "Hohe Schulden", "kurz": "2,21 Mrd. $ Ende 2025.", "text": "Ende 2025 hatte Borr Schulden von 2,21 Mrd. $ bei 1,02 Mrd. $ Jahresumsatz. Ein großer Teil wird 2028 fällig." },
+    { "icon": "drop", "titel": "Abhängig vom Ölpreis", "kurz": "Ölfirmen kürzen Bohrprogramme.", "text": "Sinkt der Ölpreis, bohren Kunden weniger und zahlen niedrigere Tagesmieten. 2025 liefen Inseln zu niedrigeren Raten weiter." },
+    { "icon": "scale", "titel": "Sanktionen", "kurz": "Verträge wurden beendet.", "text": "Im vierten Quartal 2025 sank der Umsatz auch wegen Vertragskündigungen im Zusammenhang mit Sanktionen." }
+  ],
+  "quiz": {
+    "frage": "Wo arbeiten Hubbohrinseln?",
+    "optionen": ["In flachem Küstenwasser", "In der Tiefsee", "In der Wüste"],
+    "richtig": 0,
+    "text": "Hubbohrinseln stellen Beine auf den Meeresgrund und heben sich aus dem Wasser. Das geht nur in flachem Wasser."
+  },
+  "belege": [
+    { "titel": "Borr Drilling: Ergebnisse viertes Quartal 2025 (SEC, Form 6-K, Anlage 99.2)", "url": "https://www.sec.gov/Archives/edgar/data/1715497/000114036126006137/ef20066099_ex99-2.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Borr Drilling: Ergebnisse viertes Quartal 2025 (Euronext)", "url": "https://live.euronext.com/en/products/equities/company-news/2026-02-18-borr-drilling-limited-announces-fourth-quarter-2025", "abgerufen": "2026-12-06" }
+  ]
+}

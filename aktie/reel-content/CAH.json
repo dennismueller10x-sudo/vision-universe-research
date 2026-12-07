@@ -1,0 +1,48 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "CAH",
+  "stand": "2026-12-06",
+  "hook": "254 Milliarden Umsatz, aber nur ein *Prozent* bleibt hängen.",
+  "satz": "Ein Großhändler, der Medikamente und Medizinprodukte an Apotheken, Kliniken und Praxen in den USA liefert.",
+  "karte": "Pharmagroßhandel",
+  "bausteine": [
+    { "icon": "truck", "name": "Pharmahandel" },
+    { "icon": "health", "name": "Medizinbedarf" },
+    { "icon": "home", "name": "Heimversorgung" }
+  ],
+  "segmente": {
+    "gj": 2026,
+    "einheit": "Mrd. $",
+    "items": [
+      { "name": "Pharma-Großhandel", "icon": "truck", "umsatz": 234.8, "gewinn": 2.78, "text": "Medikamente und Spezialmedizin für Apotheken, Kliniken und Praxen. 234,8 Mrd. $ Umsatz, 2,78 Mrd. $ Sparten-Gewinn." },
+      { "name": "Medizinprodukte", "icon": "health", "umsatz": 12.7, "gewinn": 0.26, "text": "Handschuhe, OP-Bedarf und andere Produkte für Kliniken. 12,7 Mrd. $ Umsatz, 0,26 Mrd. $ Sparten-Gewinn." },
+      { "name": "Sonstiges", "icon": "dots", "umsatz": 6.8, "gewinn": 0.71, "text": "Nuklearmedizin, Versorgung zu Hause und Frachtlogistik. 6,8 Mrd. $ Umsatz, 0,71 Mrd. $ Sparten-Gewinn." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Die Sparte Sonstiges bringt knapp 3 % vom Umsatz. Wie viel vom Sparten-Gewinn?",
+    "antwort": 19,
+    "einheit": "%",
+    "text": "0,71 von 3,75 Mrd. $ Sparten-Gewinn kamen im Geschäftsjahr 2026 aus den kleinen Geschäften."
+  },
+  "staerken": [
+    { "icon": "truck", "titel": "Enorme Größe", "kurz": "254,2 Mrd. $ Umsatz im Jahr.", "text": "Wenige Großhändler versorgen fast den ganzen US-Markt. Die Menge erlaubt niedrige Kosten je Packung." },
+    { "icon": "up", "titel": "Wachstum im Kerngeschäft", "kurz": "Umsatz plus 14 % im Geschäftsjahr.", "text": "Der Umsatz stieg im Geschäftsjahr 2026 um 14 %. Der Gewinn der Pharma-Sparte legte um 23 % auf 2,78 Mrd. $ zu." },
+    { "icon": "home", "titel": "Kleine Geschäfte, mehr Marge", "kurz": "Rund 10 $ Gewinn je 100 $ Umsatz.", "text": "Nuklearmedizin, Heimversorgung und Frachtlogistik verdienen je Dollar Umsatz ein Vielfaches des Großhandels." }
+  ],
+  "risiken": [
+    { "icon": "pct", "titel": "Sehr dünne Marge", "kurz": "Rund 1 $ je 100 $ Umsatz.", "text": "2,61 von 254,2 Mrd. $ Umsatz blieben als operativer Gewinn. Kleine Änderungen bei Preisen oder Kosten wirken stark." },
+    { "icon": "users", "titel": "Wenige Großkunden", "kurz": "Große Ketten haben Verhandlungsmacht.", "text": "Ein großer Teil des Umsatzes hängt an wenigen Abnehmern wie CVS Health. Geht ein Vertrag verloren, fehlt viel Menge." },
+    { "icon": "globe", "titel": "Zölle und Lieferketten", "kurz": "Medizinprodukte kommen oft aus Asien.", "text": "Die Sparte Medizinprodukte hängt an Importen. Im Geschäftsjahr 2026 stammten 100 Mio. $ ihres Gewinns aus einmaligen Zollerstattungen." }
+  ],
+  "quiz": {
+    "frage": "Womit macht Cardinal Health den meisten Umsatz?",
+    "optionen": ["Medizinprodukte", "Pharma-Großhandel", "Nuklearmedizin"],
+    "richtig": 1,
+    "text": "Der Pharma-Großhandel bringt 234,8 von 254,2 Mrd. $ Umsatz, also rund 92 %."
+  },
+  "belege": [
+    { "titel": "Cardinal Health: Ergebnisse viertes Quartal und Geschäftsjahr 2026 (Form 8-K, Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/0000721371/000072137126000037/a26q4_x063026xex991xnewsre.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Cardinal Health: Pressemitteilung zum vierten Quartal des Geschäftsjahres 2026 (PDF)", "url": "https://s201.q4cdn.com/566741227/files/doc_financials/2026/q4/Q4-FY26-Earnings-Press-Release.pdf", "abgerufen": "2026-12-06" }
+  ]
+}

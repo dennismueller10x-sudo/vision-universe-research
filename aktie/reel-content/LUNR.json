@@ -1,0 +1,48 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "LUNR",
+  "stand": "2026-12-06",
+  "hook": "Eine Firma aus Houston, die schon zweimal auf dem *Mond* gelandet ist.",
+  "satz": "Ein Raumfahrtunternehmen aus Texas, das Mondlandefähren, Satelliten und Funknetze für Missionen im All baut und betreibt.",
+  "karte": "Mondlander und Weltraum-Dienste",
+  "bausteine": [
+    { "icon": "rocket", "name": "Mondlander" },
+    { "icon": "antenna", "name": "Datenfunk" },
+    { "icon": "globe", "name": "Satelliten" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Festpreis-Aufträge", "icon": "dollar", "anteil": 57, "text": "Der Preis steht vorher fest, etwa für Mondmissionen. Mehrkosten trägt die Firma selbst." },
+      { "name": "Kostenerstattung", "icon": "loop", "anteil": 38, "text": "Der Kunde ersetzt die Kosten plus Aufschlag, typisch bei Entwicklungsaufträgen." },
+      { "name": "Zeit und Material", "icon": "clock", "anteil": 3, "text": "Abrechnung nach Arbeitsstunden und Material." },
+      { "name": "Fördergelder", "icon": "bank", "anteil": 2, "text": "Zuschüsse, die 2025 erstmals als eigener Posten auftauchen." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent des Umsatzes kamen 2025 von einem einzigen Großkunden?",
+    "antwort": 78,
+    "einheit": "%",
+    "text": "78 % des Umsatzes von 210,1 Mio. $ kamen 2025 von einem Hauptkunden, 2024 waren es sogar 90 %."
+  },
+  "staerken": [
+    { "icon": "rocket", "titel": "Erfahrung auf dem Mond", "kurz": "Zwei Landungen 2024 und 2025.", "text": "Die Mission IM-1 landete 2024 nahe dem Mondsüdpol, IM-2 folgte 2025. Solche Flugerfahrung haben nur wenige Firmen weltweit." },
+    { "icon": "antenna", "titel": "Funknetz zum Mond", "kurz": "NASA-Aufträge für Datenverbindungen.", "text": "Für das NASA-Netz Near Space Network liefert die Firma Datendienste zum Mond und ist alleiniger Anbieter für ein geplantes Relais-Satellitennetz." },
+    { "icon": "factory", "titel": "Mehr Größe durch Zukauf", "kurz": "Lanteris bringt rund 1.170 Leute.", "text": "Im Januar 2026 wurde der Satellitenbauer Lanteris übernommen. Damit wuchs die Belegschaft auf etwa 1.695 Beschäftigte." }
+  ],
+  "risiken": [
+    { "icon": "users", "titel": "Abhängig von einem Kunden", "kurz": "78 % vom Umsatz aus einer Quelle.", "text": "Fast der ganze Umsatz kommt von einem Hauptkunden. Kürzt er Aufträge oder verschiebt Missionen, fehlt ein großer Teil der Einnahmen." },
+    { "icon": "down", "titel": "Noch Verluste", "kurz": "87,2 Mio. $ operativer Verlust 2025.", "text": "Bei 210,1 Mio. $ Umsatz lag der operative Verlust 2025 bei 87,2 Mio. $. Das Geschäft trägt sich noch nicht selbst." },
+    { "icon": "shield", "titel": "Technisches Missionsrisiko", "kurz": "Landungen gelingen nicht immer.", "text": "Bei IM-2 gab es Probleme bei der Landung, nicht alle Missionsziele wurden erreicht. Pannen können Ruf, Kosten und Aufträge belasten." }
+  ],
+  "quiz": {
+    "frage": "Wie rechnet die Firma die meisten Aufträge ab?",
+    "optionen": ["Zum Festpreis", "Nach Arbeitsstunden", "Über Werbung"],
+    "richtig": 0,
+    "text": "57 % des Umsatzes 2025 kamen aus Festpreis-Aufträgen. Mehrkosten gehen dabei zulasten der Firma."
+  },
+  "belege": [
+    { "titel": "Intuitive Machines: Jahresbericht 2025 (Form 10-K, Umsatz nach Vertragsart, Kundenkonzentration)", "url": "https://www.sec.gov/Archives/edgar/data/1844452/000162828026019865/lunr-20251231.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Intuitive Machines: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung)", "url": "https://investors.intuitivemachines.com/news-releases/news-release-details/intuitive-machines-reports-fourth-quarter-and-full-year-2025", "abgerufen": "2026-12-06" }
+  ]
+}

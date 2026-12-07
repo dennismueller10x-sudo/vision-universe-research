@@ -1,0 +1,47 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "CRK",
+  "stand": "2026-12-06",
+  "hook": "Ein Gasförderer, der Strom für *Rechenzentren* möglich machen will.",
+  "satz": "Fördert Erdgas fast nur aus dem Haynesville-Schiefer in Louisiana und Osttexas und verkauft es an die Märkte der US-Golfküste.",
+  "karte": "Erdgas aus dem Haynesville",
+  "bausteine": [
+    { "icon": "drop", "name": "Erdgas" },
+    { "icon": "pin", "name": "Haynesville" },
+    { "icon": "truck", "name": "Leitungen" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Erdgas und Öl", "icon": "drop", "anteil": 64, "text": "Verkauf des selbst geförderten Gases (und etwas Öl): 1,43 Mrd. $ im Jahr 2025." },
+      { "name": "Gas-Dienste", "icon": "truck", "anteil": 23, "text": "Weiterverkauf von zugekauftem Gas und Gebühren für Sammeln und Aufbereiten: 500 Mio. $." },
+      { "name": "Gewinn aus Verkäufen", "icon": "dollar", "anteil": 13, "text": "Vor allem der Verkauf der Shelby-Trough-Felder in Osttexas: 292 Mio. $ Veräußerungsgewinn." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Bei wie viel Prozent seiner sicheren Reserven ist Comstock selbst der Betreiber?",
+    "antwort": 99,
+    "einheit": "%",
+    "text": "Ende 2025 betrieb Comstock 99 % seiner nachgewiesenen Reserven selbst und steuert so Bohrplan und Kosten."
+  },
+  "staerken": [
+    { "icon": "pin", "titel": "Nah an der Golfküste", "kurz": "Kurzer Weg zu LNG-Terminals.", "text": "Haynesville liegt nahe den Exportterminals für Flüssiggas an der Golfküste. Die Nachfrage dort wächst durch LNG-Exporte und Ausfuhren nach Mexiko." },
+    { "icon": "box", "titel": "Große Reserven", "kurz": "7,0 Tcfe, rund 16 Jahre Reichweite.", "text": "Die nachgewiesenen Reserven lagen Ende 2025 bei 7,0 Billionen Kubikfuß Gasäquivalent, mit rund 16 Jahren Reichweite zum heutigen Förderniveau." },
+    { "icon": "bolt", "titel": "Gas für Rechenzentren", "kurz": "Partnerschaft mit NextEra.", "text": "Mit NextEra plant Comstock Gas für neue Kraftwerke im westlichen Haynesville, die Rechenzentren versorgen sollen: zunächst 2 Gigawatt, ausbaubar auf 8." }
+  ],
+  "risiken": [
+    { "icon": "down", "titel": "Abhängig vom Gaspreis", "kurz": "Fast nur ein Produkt.", "text": "Fast der ganze Förderumsatz ist Erdgas. Der erzielte Preis inklusive Absicherung lag 2024 bei 2,37 $ je Mcf, 2025 bei 3,21 $. Solche Schwankungen treffen Umsatz und Reservewert direkt." },
+    { "icon": "dollar", "titel": "Hohe Investitionen", "kurz": "1,05 Mrd. $ Bohrbudget 2025.", "text": "2025 flossen 1,05 Mrd. $ in Bohrungen, für 2026 plant Comstock 1,4 bis 1,5 Mrd. $. Bleibt der Gaspreis niedrig, rechnen sich manche Bohrungen nicht." },
+    { "icon": "pin", "titel": "Eine Region", "kurz": "Alles in Louisiana und Osttexas.", "text": "Fast alle Reserven liegen im Haynesville- und Bossier-Schiefer. Störungen bei Leitungen oder regionale Regeln treffen das ganze Geschäft." }
+  ],
+  "quiz": {
+    "frage": "Wo fördert Comstock fast sein gesamtes Erdgas?",
+    "optionen": ["Permian-Becken", "Haynesville-Schiefer", "Golf von Mexiko"],
+    "richtig": 1,
+    "text": "Fast alle Reserven liegen im Haynesville- und Bossier-Schiefer in Nord-Louisiana und Osttexas."
+  },
+  "belege": [
+    { "titel": "Comstock Resources: Jahresbericht 2025 (Form 10-K, Erlöse, Reserven, Risiken)", "url": "https://www.sec.gov/Archives/edgar/data/23194/000119312526059001/crk-20251231.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Comstock Resources: Ergebnis-Mitteilung viertes Quartal und Gesamtjahr 2025 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/23194/000119312526046631/crk-ex99_1.htm", "abgerufen": "2026-12-06" }
+  ]
+}

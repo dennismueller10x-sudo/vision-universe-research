@@ -1,0 +1,49 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "NWN",
+  "stand": "2026-12-06",
+  "hook": "Ein Gasversorger, der seit 1859 liefert und jetzt auch *Wasser* verkauft.",
+  "satz": "Northwest Natural versorgt Haushalte und Betriebe in Oregon und Washington mit Erdgas und wächst mit Gasnetzen in Texas und Wasserversorgern.",
+  "karte": "Gas- und Wasserversorger",
+  "bausteine": [
+    { "icon": "bolt", "name": "Gasnetz" },
+    { "icon": "drop", "name": "Wasser" },
+    { "icon": "box", "name": "Gasspeicher" }
+  ],
+  "segmente": {
+    "gj": 2025,
+    "einheit": "Mio. $",
+    "items": [
+      { "name": "NWN Gas (Nordwesten)", "icon": "bolt", "umsatz": 1096.8, "gewinn": 219.9, "text": "Erdgas über rund 810.000 Zähler in Oregon und im Südwesten Washingtons. 219,9 Mio. $ operativer Gewinn." },
+      { "name": "SiEnergy (Texas)", "icon": "pin", "umsatz": 66.0, "gewinn": 26.6, "text": "Gasnetze rund um Dallas, Houston und Austin mit rund 90.000 Zählern." },
+      { "name": "NWN Wasser", "icon": "drop", "umsatz": 65.6, "gewinn": 18.9, "text": "Wasser und Abwasser für rund 81.000 Anschlüsse in sechs Bundesstaaten." },
+      { "name": "Sonstiges", "icon": "dots", "umsatz": 60.9, "gewinn": 15.5, "text": "Erneuerbares Gas, Gasspeicher für Dritte in Mist (Oregon) und weitere Beteiligungen." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent des Spitzenbedarfs an Gas deckt NW Natural aus Speichern in oder nahe seinem Gebiet?",
+    "antwort": 57,
+    "einheit": "%",
+    "text": "Am kältesten Auslegungstag kann NW Natural rund 57 % des festen Bedarfs aus Speichern in oder nahe dem eigenen Gebiet liefern."
+  },
+  "staerken": [
+    { "icon": "shield", "titel": "Regulierte Einnahmen", "kurz": "Tarife von Behörden genehmigt.", "text": "Gas- und Wasserpreise legen Aufsichtsbehörden fest. Gaskosten werden in Oregon und Washington über eigene Tarifmechanismen an Kunden weitergegeben." },
+    { "icon": "box", "titel": "Eigene Gasspeicher", "kurz": "Untergrundspeicher in Mist.", "text": "Mit dem Speicher in Mist und eigenen Flüssiggas-Anlagen kann NW Natural im Winter viel Gas ohne zusätzliche Pipelines liefern." },
+    { "icon": "up", "titel": "Wachstum in Texas", "kurz": "Gas und Wasser in Texas.", "text": "Mit SiEnergy ist der Konzern in den Großräumen Dallas, Houston und Austin vertreten. Der Umsatz der Wassersparte stieg 2025 von 52,0 auf 65,6 Mio. $." }
+  ],
+  "risiken": [
+    { "icon": "leaf", "titel": "Klimapolitik", "kurz": "Oregon begrenzt Emissionen.", "text": "Das Klimaschutzprogramm Oregons und Entscheidungen zugunsten von Strom statt Gas können Absatz und Kundenzahl im Kernmarkt senken." },
+    { "icon": "drop", "titel": "Altlasten in Portland", "kurz": "Sanierung am Hafen von Portland.", "text": "Für Bodenverschmutzung an alten Gaswerks-Standorten am Hafen von Portland hat das Unternehmen Rückstellungen gebildet. Kosten können steigen." },
+    { "icon": "pin", "titel": "Eine einzige Pipeline", "kurz": "Zufuhr hängt an einer Leitung.", "text": "Das Gasnetz im Nordwesten erhält Gas über eine einzige überregionale Pipeline. Ein Ausfall kann die Versorgung stören." }
+  ],
+  "quiz": {
+    "frage": "Seit wann liefert NW Natural mit Vorgängern Gas?",
+    "optionen": ["1859", "1910", "1997"],
+    "richtig": 0,
+    "text": "Seit 1859. 1910 wurde die Firma in Oregon gegründet, seit 1997 heißt sie NW Natural."
+  },
+  "belege": [
+    { "titel": "Northwest Natural Holding: Jahresbericht Form 10-K 2025, Segmentinformationen (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1733998/000173399826000012/nwn-20251231.htm", "abgerufen": "2026-12-06" },
+    { "titel": "SEC EDGAR: Northwest Natural Holding, Übersicht der Jahresberichte", "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=NWN&type=10-K", "abgerufen": "2026-12-06" }
+  ]
+}

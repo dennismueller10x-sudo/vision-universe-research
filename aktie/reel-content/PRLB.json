@@ -1,0 +1,56 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "PRLB",
+  "stand": "2026-12-06",
+  "hook": "Man lädt eine *CAD-Datei* hoch und bekommt fertige Bauteile zurück.",
+  "satz": "Ein digitaler Auftragsfertiger: Ingenieure laden Konstruktionen hoch und erhalten Teile aus Fräsen, Spritzguss, 3D-Druck oder Blech.",
+  "karte": "Fabrik auf Knopfdruck",
+  "bausteine": [
+    { "icon": "code", "name": "Online-Angebot" },
+    { "icon": "factory", "name": "Eigene Werke" },
+    { "icon": "globe", "name": "Partnernetz" }
+  ],
+  "segmente": {
+    "gj": 2025,
+    "einheit": "Mio. $",
+    "items": [
+      { "name": "USA", "icon": "pin", "umsatz": 432.3, "text": "Fertigung und Kunden in den USA. 432,3 Mio. $ Umsatz, 9,1 % mehr als 2024." },
+      { "name": "Europa", "icon": "globe", "umsatz": 100.8, "text": "Fertigung und Kunden in Europa. 100,8 Mio. $ Umsatz, 3,7 % weniger als 2024." }
+    ]
+  },
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "CNC-Fräsen", "icon": "gear", "anteil": 46, "text": "Metall- und Kunststoffteile, aus dem Block gefräst. 243,3 Mio. $ Umsatz, 17,6 % mehr als 2024." },
+      { "name": "Spritzguss", "icon": "factory", "anteil": 36, "text": "Kunststoffteile aus eigens gebauten Formen. 191,5 Mio. $ Umsatz." },
+      { "name": "3D-Druck", "icon": "box", "anteil": 15, "text": "Teile Schicht für Schicht gedruckt, oft für Prototypen. 80,3 Mio. $ Umsatz." },
+      { "name": "Blech und Sonstiges", "icon": "dots", "anteil": 3, "text": "Gebogene und geschnittene Blechteile sowie sonstige Erlöse. 18,0 Mio. $ Umsatz." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent vom Umsatz macht Proto Labs in den USA?",
+    "antwort": 81,
+    "einheit": "%",
+    "text": "432,3 von 533,1 Mio. $ Umsatz kamen 2025 aus den USA, der Rest aus Europa."
+  },
+  "staerken": [
+    { "icon": "brain", "titel": "Erfahrung aus Millionen Teilen", "kurz": "Über 18 Mio. Designs geprüft.", "text": "Die Software prüft hochgeladene Konstruktionen automatisch und erstellt ein Angebot. Seit der Gründung wurden über 18 Millionen Teile-Designs analysiert." },
+    { "icon": "globe", "titel": "Fabrik plus Netzwerk", "kurz": "Eigene Werke und Partnerfirmen.", "text": "Was die eigenen Werke nicht abdecken, fertigen Partner in Nordamerika, Europa und Asien über das Protolabs Network." },
+    { "icon": "up", "titel": "Mehr Umsatz je Kunde", "kurz": "11.012 $ je Kontakt, +13,3 %.", "text": "2025 brachte jeder bestellende Kundenkontakt im Schnitt 11.012 $ Umsatz, 13,3 % mehr als 2024." }
+  ],
+  "risiken": [
+    { "icon": "users", "titel": "Weniger Besteller", "kurz": "48.415 statt 51.552 Kontakte.", "text": "Die Zahl der bestellenden Kundenkontakte sinkt: von 53.464 (2023) auf 48.415 (2025)." },
+    { "icon": "down", "titel": "Spritzguss, 3D-Druck schwächer", "kurz": "Beide 2025 mit Umsatzrückgang.", "text": "Spritzguss verlor 2025 1,4 % Umsatz, 3D-Druck 4,1 %. Das Wachstum kam vor allem aus dem Fräsen." },
+    { "icon": "pin", "titel": "Europa schrumpft", "kurz": "Umsatz dort 3,7 % niedriger.", "text": "In Europa sank der Umsatz 2025 auf 100,8 Mio. $. Auslandsgeschäft bringt zudem Währungs- und Zollrisiken." }
+  ],
+  "quiz": {
+    "frage": "Welches Verfahren bringt den meisten Umsatz?",
+    "optionen": ["3D-Druck", "Spritzguss", "CNC-Fräsen"],
+    "richtig": 2,
+    "text": "CNC-Fräsen brachte 2025 46 % des Umsatzes. 3D-Druck, oft für typisch gehalten, nur 15 %."
+  },
+  "belege": [
+    { "titel": "Proto Labs: Jahresbericht 2025 (Form 10-K, Umsatz nach Verfahren und Region)", "url": "https://www.sec.gov/Archives/edgar/data/1443669/000144366926000010/prlb-20251231.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Protolabs: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung)", "url": "https://investors.protolabs.com/news-releases/news-release-details/protolabs-reports-financial-results-fourth-quarter-and-full-6", "abgerufen": "2026-12-06" }
+  ]
+}

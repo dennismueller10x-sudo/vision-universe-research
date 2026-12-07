@@ -1,0 +1,59 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "IPI",
+  "stand": "2026-12-06",
+  "hook": "Der *einzige* Kali-Hersteller der USA.",
+  "satz": "Fördert Kali und den Spezialdünger Trio in New Mexico und Utah und verkauft nebenbei Wasser und Sole an Ölbohrfirmen.",
+  "karte": "Dünger-Bergbau mit Wasserrechten",
+  "bausteine": [
+    { "icon": "leaf", "name": "Kali" },
+    { "icon": "gem", "name": "Trio-Dünger" },
+    { "icon": "drop", "name": "Ölfeld-Wasser" }
+  ],
+  "segmente": {
+    "gj": 2025,
+    "einheit": "Mio. $",
+    "items": [
+      { "name": "Kali", "icon": "leaf", "umsatz": 139.6, "gewinn": 18.2, "text": "Kali-Dünger aus Solar-Verdunstung, dazu Salz und Sole. 139,6 Mio. $ Umsatz, 18,2 Mio. $ Bruttomarge." },
+      { "name": "Trio", "icon": "gem", "umsatz": 144.5, "gewinn": 33.4, "text": "Dünger mit Kalium, Schwefel und Magnesium aus einer Untertagemine. 144,5 Mio. $ Umsatz, 33,4 Mio. $ Bruttomarge." },
+      { "name": "Ölfeld-Dienste", "icon": "drop", "umsatz": 14.4, "gewinn": 3.2, "text": "Wasser, Sole und Landrechte für Ölfirmen im Permian-Becken. 14,4 Mio. $ Umsatz, 3,2 Mio. $ Bruttomarge." }
+    ]
+  },
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Trio", "icon": "gem", "anteil": 48, "text": "Spezialdünger, auch für Bio-Landbau und chloridempfindliche Pflanzen." },
+      { "name": "Kali", "icon": "leaf", "anteil": 38, "text": "Kali für Landwirtschaft, Tierfutter und Industrie, fast nur in den USA verkauft." },
+      { "name": "Salz", "icon": "box", "anteil": 4, "text": "Nebenprodukt der Förderung: Futter-, Pool- und Streusalz." },
+      { "name": "Sole", "icon": "drop", "anteil": 4, "text": "Salzhaltige Flüssigkeit, vor allem für Arbeiten an Öl- und Gasbohrungen." },
+      { "name": "Magnesiumchlorid", "icon": "car", "anteil": 2, "text": "Wird auf Straßen gegen Eis und Staub verteilt." },
+      { "name": "Wasser und Sonstiges", "icon": "dots", "anteil": 3, "text": "Wasserverkauf, Wegerechte und weitere Dienste für die Ölbranche." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent des US-Kaliverbrauchs deckte Intrepid 2025?",
+    "antwort": 4,
+    "einheit": "%",
+    "text": "Rund 4,0 % des US-Verbrauchs, weltweit nur etwa 0,5 %. Der Großteil kommt aus Kanada."
+  },
+  "staerken": [
+    { "icon": "pin", "titel": "Nah an den Kunden", "kurz": "Kürzere Wege als die Konkurrenz.", "text": "Als einziger US-Produzent liefert Intrepid mit Frachtvorteil in die Mitte und den Westen der USA, während Wettbewerber aus Kanada und Übersee weiter transportieren." },
+    { "icon": "bolt", "titel": "Sonne statt Maschinen", "kurz": "Kali-Gewinnung per Verdunstung.", "text": "Alle Kali-Minen arbeiten mit Solar-Verdunstung. Das braucht laut Bericht weniger Personal, Energie und Geräte als klassischer Untertagebau." },
+    { "icon": "drop", "titel": "Wasserrechte", "kurz": "Wertvoll im trockenen New Mexico.", "text": "Die Firma hält Wasserrechte in New Mexico und verkauft Wasser an die Ölindustrie im Permian-Becken. In Utah wird zudem Lithium aus Sole geprüft." }
+  ],
+  "risiken": [
+    { "icon": "globe", "titel": "Kali aus Belarus zurück", "kurz": "US-Sanktionen im Dez. 2025 aufgehoben.", "text": "Belarus lieferte früher rund 7 % des US-Bedarfs. Mehr Importe können auf die US-Kalipreise drücken; die Folgen sind laut Firma noch unklar." },
+    { "icon": "leaf", "titel": "Abhängig von Farmern", "kurz": "Wetter und Ernten bestimmen den Absatz.", "text": "Düngerkäufe schwanken mit Wetter, Pflanzzeit und Einkommen der Landwirte. Im Jahr 2025 fiel der Kali-Preis je Tonne um 6 %." },
+    { "icon": "down", "titel": "Weniger Wasser gefragt", "kurz": "Ölfeld-Umsatz 2025 minus 42 %.", "text": "Ölfirmen nutzen zunehmend aufbereitetes Wasser statt frischem. Der Wasserverkauf ging 2025 um 10,4 Mio. $ zurück." }
+  ],
+  "quiz": {
+    "frage": "Welche Sparte brachte 2025 den meisten Umsatz?",
+    "optionen": ["Kali", "Trio", "Ölfeld-Dienste"],
+    "richtig": 1,
+    "text": "Trio lag mit 144,5 Mio. $ knapp vor Kali mit 139,6 Mio. $ und verdiente auch am meisten."
+  },
+  "belege": [
+    { "titel": "Intrepid Potash: Jahresbericht 2025 (Form 10-K, Sparten und Umsatz nach Produkten)", "url": "https://www.sec.gov/Archives/edgar/data/1421461/000142146126000008/ipi-20251231.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Intrepid Potash: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung)", "url": "https://www.sec.gov/Archives/edgar/data/1421461/000142146126000005/ex991q42025.htm", "abgerufen": "2026-12-06" }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "CMC",
+  "stand": "2026-12-06",
+  "hook": "Ein Stahlkonzern, der 1915 als *Schrotthändler* anfing.",
+  "satz": "Commercial Metals stellt in den USA und Europa Betonstahl und Stabstahl her und liefert Bauprodukte wie Geogitter und Betonfertigteile.",
+  "karte": "Betonstahl für den Bau",
+  "bausteine": [
+    { "icon": "factory", "name": "Stahlwerke" },
+    { "icon": "loop", "name": "Recycling" },
+    { "icon": "building", "name": "Bauprodukte" }
+  ],
+  "segmente": {
+    "gj": 2026,
+    "einheit": "Mio. $",
+    "items": [
+      { "name": "Stahl Nordamerika", "icon": "factory", "umsatz": 6998, "gewinn": 1135, "text": "Betonstahl, Stabstahl und Rohstoffe aus US-Werken. 6.998 Mio. $ Umsatz, 1.135 Mio. $ bereinigtes EBITDA." },
+      { "name": "Stahl Europa", "icon": "globe", "umsatz": 1020, "gewinn": 60, "text": "Betonstahl und Stabstahl aus Europa. 1.020 Mio. $ Umsatz, nur 60 Mio. $ bereinigtes EBITDA." },
+      { "name": "Bau-Lösungen", "icon": "building", "umsatz": 1339, "gewinn": 292, "text": "Geogitter (Tensar), Fundamente, Betonrohre und Fertigteile. 1.339 Mio. $ Umsatz, 292 Mio. $ bereinigtes EBITDA." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent vom Konzernumsatz bringt der Stahl aus Nordamerika?",
+    "antwort": 74,
+    "einheit": "%",
+    "text": "7,0 von 9,4 Mrd. $ Umsatz kamen im Geschäftsjahr 2026 (bis Ende August) aus der Sparte Stahl Nordamerika."
+  },
+  "staerken": [
+    { "icon": "star", "titel": "Großer Betonstahl-Hersteller", "kurz": "Einer der größten in den USA.", "text": "CMC nennt sich einen der größten US-Hersteller von Betonstahl. Er steckt in Brücken, Straßen, Fabriken und Rechenzentren." },
+    { "icon": "chip", "titel": "Bauboom bei Rechenzentren", "kurz": "Neue Nachfrage aus der Technik.", "text": "Im vierten Quartal nannte CMC Bauprojekte für Rechenzentren als Treiber beim Stabstahl und beim Geogitter-Geschäft Tensar." },
+    { "icon": "pct", "titel": "Bau-Sparte mit hoher Marge", "kurz": "21,8 % bereinigte EBITDA-Marge.", "text": "Die Sparte Bau-Lösungen setzte 2026 rund 1,3 Mrd. $ um und behielt davon 21,8 % als bereinigtes EBITDA, mehr als im Stahl." }
+  ],
+  "risiken": [
+    { "icon": "loop", "titel": "Stahlpreise schwanken", "kurz": "Ergebnis folgt dem Bauzyklus.", "text": "Preise für Betonstahl und Schrott ändern sich mit Konjunktur und Bautätigkeit. Weniger Bauprojekte drücken schnell auf Menge und Marge." },
+    { "icon": "globe", "titel": "Schwaches Europa-Geschäft", "kurz": "Nur 5,9 % EBITDA-Marge.", "text": "Die europäische Sparte verdiente 2026 deutlich weniger als die amerikanische. Im Vorjahresquartal half dort noch eine CO2-Gutschrift." },
+    { "icon": "factory", "titel": "Teure neue Werke", "kurz": "Anlauf kostet Zeit und Geld.", "text": "CMC baut neue Mini-Stahlwerke, etwa in Arizona und West Virginia. Verzögerungen oder ein holpriger Anlauf belasten das Ergebnis." }
+  ],
+  "quiz": {
+    "frage": "Welche Sparte hat die höchste bereinigte EBITDA-Marge?",
+    "optionen": ["Stahl Nordamerika", "Stahl Europa", "Bau-Lösungen"],
+    "richtig": 2,
+    "text": "Bau-Lösungen kam 2026 auf 21,8 %, Stahl Nordamerika auf 16,2 % und Stahl Europa auf 5,9 %."
+  },
+  "belege": [
+    { "titel": "Commercial Metals: Ergebnisse viertes Quartal und Geschäftsjahr 2026 (Form 8-K, Spartentabelle)", "url": "https://www.sec.gov/Archives/edgar/data/0000022444/000002244426000053/cmc-8312026xearningsreleas.htm", "abgerufen": "2026-12-06" },
+    { "titel": "CMC Reports Fourth Quarter and Full Year Fiscal 2026 Results (Pressemitteilung)", "url": "https://www.trivano.com/persbericht/cmc-reports-fourth-quarter-and-full-year-fiscal-2026-results-767691.html", "abgerufen": "2026-12-06" }
+  ]
+}

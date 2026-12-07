@@ -1,0 +1,48 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "FCNCA",
+  "stand": "2026-12-06",
+  "hook": "Die Familienbank, die 2023 die *Silicon Valley Bank* übernahm.",
+  "satz": "First Citizens ist eine große US-Bank aus North Carolina mit Filialen, Firmenkrediten, Geschäft mit Start-ups und vermieteten Güterwagen.",
+  "karte": "US-Bank mit SVB-Geschäft",
+  "bausteine": [
+    { "icon": "bank", "name": "Filialbank" },
+    { "icon": "rocket", "name": "Start-ups" },
+    { "icon": "box", "name": "Güterwagen" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Zinsüberschuss", "icon": "pct", "anteil": 71, "text": "Zinsen aus Krediten und Anlagen minus Zinsen an Sparer: rund 6,81 Mrd. $." },
+      { "name": "Gebühren und Übriges", "icon": "card", "anteil": 17, "text": "Kontoführung, Karten, Vermögensverwaltung und weitere Dienste." },
+      { "name": "Vermietung", "icon": "box", "anteil": 12, "text": "Mieten für Güterwagen und andere Ausrüstung: rund 1,1 Mrd. $." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent der Erträge verdient die Bank mit Zinsen?",
+    "antwort": 71,
+    "einheit": "%",
+    "text": "Rund 6,81 von 9,54 Mrd. $ Erträgen waren 2025 Zinsüberschuss."
+  },
+  "staerken": [
+    { "icon": "building", "titel": "Größe nach Übernahmen", "kurz": "Über 200 Mrd. $ Bilanzsumme.", "text": "Mit dem Kauf von CIT und der Silicon Valley Bank ist die Bank stark gewachsen. Ende 2025 lagen 161,6 Mrd. $ Einlagen bei ihr." },
+    { "icon": "rocket", "titel": "Zugang zur Gründerszene", "kurz": "Das SVB-Geschäft läuft weiter.", "text": "Über das frühere Geschäft der Silicon Valley Bank betreut First Citizens Start-ups, Technologiefirmen und deren Geldgeber." },
+    { "icon": "box", "titel": "Mehr als Zinsen", "kurz": "Mieten für Güterwagen.", "text": "Die Bank vermietet Güterwagen an Bahn- und Industriekunden. Das bringt Einnahmen, die nicht direkt am Zinsniveau hängen." }
+  ],
+  "risiken": [
+    { "icon": "down", "titel": "Abhängig vom Zinsniveau", "kurz": "71 % der Erträge sind Zinsen.", "text": "Sinken die Zinsen, schrumpft die Spanne zwischen Kredit- und Sparzinsen. Im vierten Quartal 2025 ging die Zinsmarge auf 3,20 % zurück." },
+    { "icon": "users", "titel": "Kreditausfälle", "kurz": "Kunden können nicht zurückzahlen.", "text": "Die Bank hatte Ende 2025 Kredite und Leasingforderungen von 147,9 Mrd. $ vergeben. In einem Abschwung steigen die Ausfälle." },
+    { "icon": "rocket", "titel": "Schwankende Tech-Einlagen", "kurz": "Start-up-Gelder fließen schnell.", "text": "Einlagen von Technologiefirmen hängen an der Finanzierungslage der Branche. 2023 zeigte der Fall der Silicon Valley Bank, wie schnell Geld abfließen kann." }
+  ],
+  "quiz": {
+    "frage": "Welche Bank übernahm First Citizens im Jahr 2023?",
+    "optionen": ["Credit Suisse", "Silicon Valley Bank", "Lehman Brothers"],
+    "richtig": 1,
+    "text": "First Citizens übernahm 2023 das Geschäft der zusammengebrochenen Silicon Valley Bank."
+  },
+  "belege": [
+    { "titel": "First Citizens BancShares: Jahresbericht 2025 (Form 10-K)", "url": "https://s25.q4cdn.com/135490573/files/doc_financials/2026/ar/2025_FCB_10K_ADA.pdf", "abgerufen": "2026-12-06" },
+    { "titel": "First Citizens BancShares Reports Fourth Quarter 2025 Earnings", "url": "https://seekingalpha.com/pr/20374300", "abgerufen": "2026-12-06" },
+    { "titel": "First Citizens BancShares: Finanzdaten (Zinsüberschuss, zinsunabhängige Erträge)", "url": "https://stockanalysis.com/stocks/fcnco/financials", "abgerufen": "2026-12-06" }
+  ]
+}

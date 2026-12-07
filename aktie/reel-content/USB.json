@@ -1,0 +1,61 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "USB",
+  "stand": "2026-12-06",
+  "hook": "Eine Bank, bei der jeder vierte Dollar aus dem *Bezahlen* kommt.",
+  "satz": "Eine große US-Bank für Privatleute und Firmen, die neben Krediten und Konten ein starkes Geschäft mit Karten und Kassen-Zahlungen betreibt.",
+  "karte": "Großbank mit Zahlungsgeschäft",
+  "bausteine": [
+    { "icon": "bank", "name": "Kredite" },
+    { "icon": "card", "name": "Zahlungen" },
+    { "icon": "wallet", "name": "Vermögen" }
+  ],
+  "segmente": {
+    "gj": 2025,
+    "einheit": "Mrd. $",
+    "items": [
+      { "name": "Firmen & Vermögen", "icon": "building", "umsatz": 12.1, "gewinn": 4.6, "text": "Firmenkunden, Kapitalmarkt, Vermögensverwaltung und Treuhand. 12,1 Mrd. $ Erträge, 4,6 Mrd. $ Nettogewinn." },
+      { "name": "Privatkunden & Gewerbe", "icon": "home", "umsatz": 8.9, "gewinn": 1.7, "text": "Filialen, Konten, Hypotheken und Kredite für Privatleute und kleine Firmen. 8,9 Mrd. $ Erträge, 1,7 Mrd. $ Nettogewinn." },
+      { "name": "Zahlungsverkehr", "icon": "card", "umsatz": 7.4, "gewinn": 1.3, "text": "Kreditkarten, Firmenkarten und Abwicklung von Kartenzahlungen für Händler. 7,4 Mrd. $ Erträge, 1,3 Mrd. $ Nettogewinn." },
+      { "name": "Treasury & Zentrale", "icon": "gear", "umsatz": 0.3, "gewinn": -0.1, "text": "Eigene Wertpapiere, Refinanzierung und Zentralfunktionen. 0,3 Mrd. $ Erträge, 0,1 Mrd. $ Verlust." }
+    ]
+  },
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Zinsüberschuss", "icon": "pct", "anteil": 59, "text": "Die Bank nimmt für Kredite mehr Zinsen ein, als sie für Einlagen zahlt. Das ist die größte Quelle." },
+      { "name": "Karten und Händler", "icon": "card", "anteil": 15, "text": "Gebühren aus Kreditkarten, Firmenkarten und der Abwicklung von Kartenzahlungen im Handel." },
+      { "name": "Treuhand und Vermögen", "icon": "wallet", "anteil": 10, "text": "Gebühren für die Verwaltung und Verwahrung von Vermögen und Fonds." },
+      { "name": "Kapitalmarkt", "icon": "chart", "anteil": 6, "text": "Gebühren unter anderem für die Platzierung von Firmenanleihen." },
+      { "name": "Kontogebühren", "icon": "bank", "anteil": 5, "text": "Laufende Gebühren für Konten und Dienste rund um das Konto." },
+      { "name": "Hypothekengeschäft", "icon": "home", "anteil": 2, "text": "Erlöse aus der Vergabe und Betreuung von Immobilienkrediten." },
+      { "name": "Sonstiges", "icon": "dots", "anteil": 4, "text": "Unter anderem Gebühren für Anlageprodukte und übrige Erträge." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent der Erträge von U.S. Bancorp kommen aus dem Zinsüberschuss?",
+    "antwort": 59,
+    "einheit": "%",
+    "text": "16,8 von 28,7 Mrd. $ Erträgen waren 2025 Zinsüberschuss. Der Rest sind Gebühren."
+  },
+  "staerken": [
+    { "icon": "card", "titel": "Starkes Zahlungsgeschäft", "kurz": "Gebühren zusätzlich zu den Zinsen.", "text": "Die Sparte Zahlungsverkehr brachte 2025 rund 7,4 Mrd. $ Erträge. Ein Teil davon sind Gebühren, die nicht direkt vom Zinsniveau abhängen." },
+    { "icon": "scale", "titel": "Mehrere Standbeine", "kurz": "Rund 41 % der Erträge sind Gebühren.", "text": "Neben Krediten verdient die Bank an Karten, Treuhand, Vermögensverwaltung und Kapitalmarkt. 2025 kamen 11,9 Mrd. $ aus solchen Gebühren und übrigen Erträgen." },
+    { "icon": "users", "titel": "Viele Einlagen von Privatkunden", "kurz": "Günstige Geldquelle für Kredite.", "text": "Das Unternehmen meldete für das vierte Quartal 2025 rekordhohe Einlagen von Privatkunden. Einlagen sind für eine Bank meist die günstigste Refinanzierung." }
+  ],
+  "risiken": [
+    { "icon": "pct", "titel": "Abhängig vom Zinsniveau", "kurz": "Zinsen bestimmen den größten Posten.", "text": "59 % der Erträge sind Zinsüberschuss. Ändern sich Zinsen oder wandern Kunden in höher verzinste Einlagen, verändert sich diese Spanne." },
+    { "icon": "down", "titel": "Kreditausfälle", "kurz": "Nicht jeder Kredit wird zurückgezahlt.", "text": "Im vierten Quartal 2025 schrieb die Bank aufs Jahr gerechnet 0,54 % ihrer Kredite ab. In einer schwachen Konjunktur steigen solche Ausfälle üblicherweise." },
+    { "icon": "shield", "titel": "Strenge Aufsicht", "kurz": "Kapitalregeln setzen den Rahmen.", "text": "Große US-Banken müssen Kapitalquoten einhalten und Stresstests bestehen. Die harte Kernkapitalquote lag Ende 2025 bei 10,8 %. Neue Vorgaben können das Geschäft einschränken." }
+  ],
+  "quiz": {
+    "frage": "Welche Sparte bringt den meisten Nettogewinn?",
+    "optionen": ["Zahlungsverkehr", "Firmen & Vermögen", "Privatkunden & Gewerbe"],
+    "richtig": 1,
+    "text": "Firmen- und Vermögenskunden brachten 2025 rund 4,6 von 7,6 Mrd. $ Nettogewinn."
+  },
+  "belege": [
+    { "titel": "U.S. Bancorp: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Mitteilung mit Sparten-Tabellen, PDF)", "url": "https://s203.q4cdn.com/711684571/files/doc_news/2026/Jan/20/4Q25-Earnings-Release.pdf", "abgerufen": "2026-12-06" },
+    { "titel": "U.S. Bancorp reports fourth quarter 2025 results (Unternehmensseite)", "url": "https://www.usbank.com/about-us-bank/news-and-stories/article-library/us-bancorp-reports-fourth-quarter-2025-results.html", "abgerufen": "2026-12-06" }
+  ]
+}

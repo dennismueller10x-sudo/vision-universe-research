@@ -1,0 +1,39 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "SHIP",
+  "stand": "2026-12-06",
+  "hook": "Vermietet Riesenfrachter, deren Tagesmiete an einen *Index* gekoppelt ist.",
+  "satz": "Seanergy mit Sitz in Griechenland hat 20 der größten Massengutfrachter und vermietet sie an Charterer, die Erz und Kohle transportieren.",
+  "karte": "Reederei für Riesen-Frachter",
+  "bausteine": [
+    { "icon": "globe", "name": "Frachter" },
+    { "icon": "box", "name": "Erz und Kohle" },
+    { "icon": "chart", "name": "Index-Miete" }
+  ],
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent des Umsatzes brachte 2025 der größte Kunde von Seanergy?",
+    "antwort": 32,
+    "einheit": "%",
+    "text": "Kunde A brachte 32 %, Kunde B 20 %. Zwei Charterer stehen also für mehr als die Hälfte der Einnahmen."
+  },
+  "staerken": [
+    { "icon": "globe", "titel": "Spezialist für große Schiffe", "kurz": "18 Capesize und 2 Newcastlemax.", "text": "Die Flotte besteht aus den größten Massengutfrachtern. Sie fahren vor allem Eisenerz, Kohle und Bauxit." },
+    { "icon": "up", "titel": "Mehr Einsatztage", "kurz": "7.164 Einsatztage 2025.", "text": "2025 waren die Schiffe an 7.164 Tagen im Einsatz, nach 6.447 Tagen im Jahr davor. Das stützte die Einnahmen." },
+    { "icon": "rocket", "titel": "Neue Schiffe im Bau", "kurz": "Fünf Neubauten bestellt.", "text": "Vier Capesize-Frachter und ein Newcastlemax sind laut Jahresbericht derzeit im Bau." }
+  ],
+  "risiken": [
+    { "icon": "loop", "titel": "Schwankende Frachtraten", "kurz": "Tagesmiete hängt am Baltic-Index.", "text": "Fast alle Schiffe laufen mit Mieten, die am Baltic Capesize Index hängen. 2025 sank die Tageseinnahme je Schiff um 16 % auf 20.937 $." },
+    { "icon": "users", "titel": "Wenige große Kunden", "kurz": "Zwei Kunden: über 50 % Umsatz.", "text": "Zwei Charterer brachten 2025 zusammen 52 % der Einnahmen. Fällt einer weg, fehlt ein großer Teil des Umsatzes." },
+    { "icon": "bank", "titel": "Schulden", "kurz": "Im Schnitt 286,4 Mio. $ Schulden.", "text": "Die durchschnittlichen Schulden stiegen 2025 auf 286,4 Mio. $. Sinken die Frachtraten, werden Zinsen und Tilgung schwerer." }
+  ],
+  "quiz": {
+    "frage": "Was transportieren Capesize-Frachter vor allem?",
+    "optionen": ["Container", "Eisenerz und Kohle", "Öl und Gas"],
+    "richtig": 1,
+    "text": "Capesize-Schiffe tragen über 100.000 Tonnen, vor allem Eisenerz, Kohle und Bauxit."
+  },
+  "belege": [
+    { "titel": "Seanergy Maritime: Jahresbericht 2025 (Form 20-F, Flotte, Charter, Kunden, Risiken)", "url": "https://www.sec.gov/Archives/edgar/data/1448397/000114036126012374/ef20060628_20f.htm", "abgerufen": "2026-12-06" },
+    { "titel": "SEC EDGAR: Einreichungen von Seanergy Maritime Holdings", "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1448397&type=20-F", "abgerufen": "2026-12-06" }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "YORW",
+  "stand": "2026-12-06",
+  "hook": "Dieses Wasserwerk arbeitet ohne Pause seit *1816*.",
+  "satz": "Der älteste börsennotierte Wasserversorger der USA: Er staut, reinigt und verteilt Trinkwasser in Pennsylvania und klärt Abwasser.",
+  "karte": "Ältester Wasserversorger der USA",
+  "bausteine": [
+    { "icon": "drop", "name": "Trinkwasser" },
+    { "icon": "factory", "name": "Abwasser" },
+    { "icon": "scale", "name": "Regulierung" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Haushalte", "icon": "home", "anteil": 64, "text": "Private Haushalte zahlen für Trinkwasser und Abwasser. Größter Teil der 77,5 Mio. $ Umsatz." },
+      { "name": "Gewerbe und Industrie", "icon": "factory", "anteil": 29, "text": "Firmen, Läden und Fabriken im Versorgungsgebiet in Süd-Pennsylvania." },
+      { "name": "Sonstiges", "icon": "dots", "anteil": 7, "text": "Vor allem Gebühren für Löschwasser-Anschlüsse, dazu weitere Dienste rund um Wasser und Abwasser." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Welcher Anteil vom Umsatz kommt von privaten Haushalten?",
+    "antwort": 64,
+    "einheit": "%",
+    "text": "64 % kamen 2025 von Haushalten, 29 % von Gewerbe und Industrie, 7 % aus Sonstigem."
+  },
+  "staerken": [
+    { "icon": "lock", "titel": "Exklusives Gebiet", "kurz": "58 Gemeinden in vier Landkreisen.", "text": "Für ihre Wasser- und Abwassersysteme hat York Water ein exklusives Versorgungsrecht. Rund 214.000 Menschen leben im Gebiet." },
+    { "icon": "drop", "titel": "Eigene Stauseen", "kurz": "Rund 2,5 Mrd. Gallonen Speicher.", "text": "Lake Williams und Lake Redman speichern das Wasser, dazu kommt eine 15 Meilen lange Leitung vom Susquehanna-Fluss." },
+    { "icon": "up", "titel": "Mehr Kunden", "kurz": "Von 79.771 auf 81.292 in 2025.", "text": "Die Firma wächst durch Zuzug im Gebiet und durch den Kauf kleiner Wasser- und Abwassersysteme in der Nachbarschaft." }
+  ],
+  "risiken": [
+    { "icon": "scale", "titel": "Preise vom Staat", "kurz": "Die Behörde PPUC legt Tarife fest.", "text": "York Water beantragte 2025 rund 20,3 Mio. $ mehr Wasser-Erlöse pro Jahr. Genehmigt wurden ab März 2026 rund 16,0 Mio. $." },
+    { "icon": "drop", "titel": "Trockenheit", "kurz": "Dürre-Warnung im Februar 2026.", "text": "Pennsylvania rief für York County eine Dürre-Beobachtung aus. Müssen Kunden Wasser sparen, sinken die Erlöse." },
+    { "icon": "pct", "titel": "Hohe Investitionen", "kurz": "48,7 Mio. $ für Anlagen in 2025.", "text": "Leitungen, Dämme und Software kosten viel Geld, oft auf Kredit. 2025 stiegen die Zinskosten, der Gewinn sank leicht auf 20,1 Mio. $." }
+  ],
+  "quiz": {
+    "frage": "Seit welchem Jahr liefert York Water ohne Unterbrechung Wasser?",
+    "optionen": ["1816", "1901", "1952"],
+    "richtig": 0,
+    "text": "Seit 1816. York Water nennt sich den ältesten Wasserversorger der USA in privater Hand mit Anteilseignern."
+  },
+  "belege": [
+    { "titel": "The York Water Company: Jahresbericht 2025 (Form 10-K)", "url": "https://www.sec.gov/Archives/edgar/data/108985/000010898526000015/form10k.htm", "abgerufen": "2026-12-06" },
+    { "titel": "The York Water Company: Ergebnisse 2025 und viertes Quartal (Pressemitteilung, Exhibit 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/108985/000010898526000013/exhibit99_1-03032026.htm", "abgerufen": "2026-12-06" }
+  ]
+}

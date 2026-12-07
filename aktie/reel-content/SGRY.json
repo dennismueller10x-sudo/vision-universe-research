@@ -1,0 +1,49 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "SGRY",
+  "stand": "2026-12-06",
+  "hook": "Ein Klinik-Netz, das Ärzte zu *Mitbesitzern* seiner OP-Zentren macht.",
+  "satz": "Betreibt in den USA ambulante Operationszentren und kleine Fachkliniken, meist gemeinsam mit den Ärzten, die dort operieren.",
+  "karte": "Ambulante OP-Zentren",
+  "bausteine": [
+    { "icon": "health", "name": "OP-Zentren" },
+    { "icon": "building", "name": "Fachkliniken" },
+    { "icon": "users", "name": "Ärzte-Partner" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Private Versicherungen", "icon": "shield", "anteil": 51, "text": "Private Krankenversicherer zahlen 52,3 % der Patientenerlöse." },
+      { "name": "Staat", "icon": "bank", "anteil": 42, "text": "Medicare, Medicaid und andere staatliche Kassen zahlen 42,8 % der Patientenerlöse." },
+      { "name": "Selbstzahler", "icon": "wallet", "anteil": 3, "text": "Patienten, die ihre Behandlung selbst bezahlen: 2,7 % der Patientenerlöse." },
+      { "name": "Sonstige Zahler", "icon": "dots", "anteil": 2, "text": "Weitere Kostenträger: 2,2 % der Patientenerlöse." },
+      { "name": "Management-Gebühren", "icon": "gear", "anteil": 2, "text": "82,4 Mio. $ für die Führung von Zentren, an denen die Firma nicht mehrheitlich beteiligt ist." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent der Patientenerlöse zahlen staatliche Kassen wie Medicare?",
+    "antwort": 43,
+    "einheit": "%",
+    "text": "2025 kamen 42,8 % der Patientenerlöse von staatlichen Kostenträgern, 52,3 % von privaten Versicherern."
+  },
+  "staerken": [
+    { "icon": "pin", "titel": "Großes Netz", "kurz": "Über 200 Standorte in 30 Staaten.", "text": "Ende 2025 betrieb Surgery Partners 176 OP-Einrichtungen, davon 157 ambulante OP-Zentren und 19 Fachkliniken." },
+    { "icon": "users", "titel": "Ärzte als Partner", "kurz": "Mitbesitz für Chirurgen.", "text": "Die Zentren gehören meist Gemeinschaftsfirmen mit Ärzten, Ärztegruppen und Kliniksystemen, die so am Ergebnis der Einrichtung beteiligt sind." },
+    { "icon": "up", "titel": "Wachsende Fallzahlen", "kurz": "Umsatz 2025 plus 6,2 %.", "text": "Der Umsatz stieg 2025 um 6,2 % auf 3,3 Mrd. $. In bestehenden Einrichtungen wuchsen die Fälle um 3,4 %." }
+  ],
+  "risiken": [
+    { "icon": "bank", "titel": "Hohe Schulden", "kurz": "3,7 Mrd. $ Schulden.", "text": "Ende 2025 hatte die Firma 3,7 Mrd. $ Schulden. Unterm Strich stand 2025 ein Verlust von 77,9 Mio. $ für die Aktionäre." },
+    { "icon": "scale", "titel": "Staatliche Erstattung", "kurz": "Fast 43 % vom Staat.", "text": "Ändern Medicare oder Medicaid ihre Sätze oder Regeln, können die Einnahmen je Eingriff sinken. Darauf hat die Firma keinen Einfluss." },
+    { "icon": "key", "titel": "Großaktionär", "kurz": "Bain Capital hält 38,6 %.", "text": "Der Finanzinvestor Bain Capital besitzt rund 38,6 % der Aktien und hat damit großen Einfluss auf wichtige Entscheidungen." }
+  ],
+  "quiz": {
+    "frage": "Wie viele OP-Einrichtungen betrieb Surgery Partners Ende 2025?",
+    "optionen": ["17 Einrichtungen", "176 Einrichtungen", "1.760 Einrichtungen"],
+    "richtig": 1,
+    "text": "Ende 2025 waren es 176 Einrichtungen: 157 ambulante OP-Zentren und 19 als Krankenhaus zugelassene Fachkliniken."
+  },
+  "belege": [
+    { "titel": "Surgery Partners: Jahresbericht 2025 (Form 10-K, Erlöse nach Zahlern, Risiken)", "url": "https://www.sec.gov/Archives/edgar/data/1638833/000163883326000008/sgry-20251231.htm", "abgerufen": "2026-12-06" },
+    { "titel": "SEC EDGAR: Surgery Partners, Jahresberichte (Form 10-K)", "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001638833&type=10-K", "abgerufen": "2026-12-06" }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "OCSL",
+  "stand": "2026-12-06",
+  "hook": "Eine Firma, die wie eine *Bank* Kredite vergibt, aber keine Bank ist.",
+  "satz": "Oaktree Specialty Lending verleiht Geld an mittelgroße Unternehmen und schüttet die Zinserträge größtenteils an die Aktionäre aus.",
+  "karte": "Kreditgeber für den Mittelstand",
+  "bausteine": [
+    { "icon": "bank", "name": "Kredite" },
+    { "icon": "factory", "name": "Mittelstand" },
+    { "icon": "coin", "name": "Ausschüttung" }
+  ],
+  "geldquellen": {
+    "gj": 2026,
+    "items": [
+      { "name": "Zinsen", "icon": "pct", "anteil": 90, "text": "Laufende Zinszahlungen der Kreditnehmer. 253,8 Mio. $ im Geschäftsjahr bis September 2026." },
+      { "name": "Aufgeschobene Zinsen", "icon": "clock", "anteil": 6, "text": "Zinsen, die auf den Kredit aufgeschlagen statt bar gezahlt werden (PIK). 17,3 Mio. $." },
+      { "name": "Gebühren", "icon": "card", "anteil": 2, "text": "Gebühren rund um die Kreditvergabe. 6,9 Mio. $." },
+      { "name": "Dividenden", "icon": "coin", "anteil": 2, "text": "Ausschüttungen aus Beteiligungen. 5,2 Mio. $." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent des Portfolios sind erstrangig besicherte Kredite?",
+    "antwort": 79,
+    "einheit": "%",
+    "text": "79,1 % zum 30. September 2026. Erstrangige Kredite werden bei einer Pleite zuerst bedient."
+  },
+  "staerken": [
+    { "icon": "shield", "titel": "Meist erstrangig besichert", "kurz": "79,1 % First-Lien-Kredite.", "text": "Der Großteil des Portfolios von 2,71 Mrd. $ steht bei einer Pleite des Kreditnehmers ganz vorn in der Reihe." },
+    { "icon": "users", "titel": "Breit gestreut", "kurz": "Kredite an 170 Unternehmen.", "text": "Ende September 2026 war das Geld auf 170 Portfoliounternehmen verteilt. Ein einzelner Ausfall wiegt so weniger schwer." },
+    { "icon": "star", "titel": "Erfahrener Verwalter", "kurz": "Gemanagt von Oaktree.", "text": "Die Firma wird extern von Oaktree Fund Advisors verwaltet, einer Tochter des großen Kreditinvestors Oaktree Capital Management." }
+  ],
+  "risiken": [
+    { "icon": "down", "titel": "Sinkende Erträge", "kurz": "283,1 nach 316,8 Mio. $.", "text": "Die Kapitalerträge fielen im Geschäftsjahr 2026 deutlich, laut Firma wegen eines kleineren Portfolios und weniger Sondererträgen." },
+    { "icon": "pct", "titel": "Abhängig vom Zinsniveau", "kurz": "91 % variabel verzinst.", "text": "Fast alle Kredite sind variabel verzinst. Sinkende Leitzinsen drücken direkt die Zinserträge und damit die Ausschüttung." },
+    { "icon": "scale", "titel": "Kreditausfälle", "kurz": "6 Kredite zahlen keine Zinsen.", "text": "Zum 30. September 2026 waren 6 Kredite ohne Zinszahlung, 1,8 % der Kredite zum Marktwert, nach 3,0 % ein Jahr zuvor." }
+  ],
+  "quiz": {
+    "frage": "Woher kommt der Großteil der Erträge von Oaktree Specialty Lending?",
+    "optionen": ["Mieten", "Zinsen auf Kredite", "Aktienverkäufe"],
+    "richtig": 1,
+    "text": "Rund 90 % der Erträge von 283,1 Mio. $ waren 2026 laufende Zinsen auf Kredite."
+  },
+  "belege": [
+    { "titel": "Oaktree Specialty Lending: Ergebnisse viertes Geschäftsquartal und Geschäftsjahr 2026 (Form 8-K, Anlage 99.1, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/0001414932/000119312526464682/d163826dex991.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Oaktree (OCSL) Q4 2026 Earnings Call Transcript (Nasdaq)", "url": "https://www.nasdaq.com/articles/oaktree-ocsl-q4-2026-earnings-call-transcript", "abgerufen": "2026-12-06" }
+  ]
+}

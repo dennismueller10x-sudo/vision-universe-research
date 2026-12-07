@@ -1,0 +1,48 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "ACDC",
+  "stand": "2026-12-06",
+  "hook": "Ein Fracking-Dienstleister, der seinen *Sand* selbst abbaut.",
+  "satz": "ProFrac bricht für Öl- und Gasfirmen Gesteinsschichten mit Wasser, Sand und Chemie auf und stellt Sand, Pumpen und Chemikalien selbst her.",
+  "karte": "Fracking-Dienste aus einer Hand",
+  "bausteine": [
+    { "icon": "drop", "name": "Fracking" },
+    { "icon": "box", "name": "Frac-Sand" },
+    { "icon": "factory", "name": "Eigene Werke" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Stimulation (Fracking)", "icon": "drop", "anteil": 87, "text": "Frac-Flotten pumpen Wasser, Sand und Chemie in Bohrlöcher: 1.681,8 Mio. $ von externen Kunden." },
+      { "name": "Frac-Sand", "icon": "box", "anteil": 6, "text": "Sandverkauf an fremde Kunden aus Minen in Haynesville, Permian und Eagle Ford: 121,2 Mio. $." },
+      { "name": "Flotek (Chemie)", "icon": "flask", "anteil": 5, "text": "Spezialchemikalien und Datenanalyse für die Förderung: 90,4 Mio. $ von externen Kunden." },
+      { "name": "Fertigung", "icon": "factory", "anteil": 2, "text": "Pumpen, Bauteile und Reparaturen, die meisten für die eigenen Flotten: 37,5 Mio. $ extern." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent vom Umsatz der Sandsparte stammen von ProFrac selbst?",
+    "antwort": 64,
+    "einheit": "%",
+    "text": "214,8 von 336,0 Mio. $ Sparten-Umsatz waren 2025 Lieferungen an die eigenen Frac-Flotten."
+  },
+  "staerken": [
+    { "icon": "loop", "titel": "Alles aus einer Hand", "kurz": "Sand, Chemie, Pumpen im Konzern.", "text": "Sand, Chemikalien, Pumpenteile und Wartung kommen weitgehend aus eigenen Sparten. Das soll Kosten senken und Engpässe bei Zulieferern vermeiden." },
+    { "icon": "truck", "titel": "Große Flotte", "kurz": "22 aktive Frac-Flotten Ende 2025.", "text": "ProFrac zählt sich zu den größten Fracking-Dienstleistern der USA und arbeitet in fast allen großen Schiefer-Becken, etwa Permian, Haynesville und Appalachia." },
+    { "icon": "pin", "titel": "Sand nah am Bohrloch", "kurz": "21,5 Mio. Tonnen Kapazität im Jahr.", "text": "Die acht Sandminen liegen in den Fördergebieten selbst. Kurze Wege senken die Transportkosten für den schweren Sand." }
+  ],
+  "risiken": [
+    { "icon": "drop", "titel": "Abhängig vom Ölpreis", "kurz": "Kunden bohren weniger bei Tiefpreisen.", "text": "Wie viel Öl- und Gasfirmen bohren, hängt vor allem von den erwarteten Rohstoffpreisen ab. Fallen die Preise, sinkt die Nachfrage nach Fracking." },
+    { "icon": "users", "titel": "Preiskampf", "kurz": "Halliburton, Liberty und andere.", "text": "Gibt es mehr Frac-Ausrüstung als Aufträge, drücken Wettbewerber laut Jahresbericht die Preise. Dazu zählen Halliburton, Liberty Energy und ProPetro." },
+    { "icon": "bank", "titel": "Schulden mit Auflagen", "kurz": "Kreditbedingungen für die Sandtochter.", "text": "Für einen Kredit der Sandtochter Alpine Silica gilt ab 2028 eine Höchstgrenze für die Verschuldung im Verhältnis zum Ergebnis. Die Prüfung wurde bereits verschoben." }
+  ],
+  "quiz": {
+    "frage": "Welcher Bereich bringt ProFrac den meisten Umsatz von außen?",
+    "optionen": ["Frac-Sand", "Fracking-Einsätze", "Chemie"],
+    "richtig": 1,
+    "text": "Die Fracking-Einsätze brachten 2025 rund 87 % des Konzernumsatzes von 1.941,8 Mio. $."
+  },
+  "belege": [
+    { "titel": "ProFrac Holding: Jahresbericht 2025 (Form 10-K, Sparten und Umsatz nach Kunden)", "url": "https://www.sec.gov/Archives/edgar/data/1881487/000119312526106120/acdc-20251231.htm", "abgerufen": "2026-12-06" },
+    { "titel": "ProFrac Holding: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung)", "url": "https://www.sec.gov/Archives/edgar/data/1881487/000110465926026624/tm268606d1_ex99-1.htm", "abgerufen": "2026-12-06" }
+  ]
+}

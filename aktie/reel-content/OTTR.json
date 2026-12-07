@@ -1,0 +1,48 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "OTTR",
+  "stand": "2026-12-06",
+  "hook": "Ein Stromversorger, der mehr Gewinn mit *Plastikrohren* macht als mit Strom.",
+  "satz": "Versorgt ländliche Gebiete in Minnesota und den Dakotas mit Strom und besitzt daneben Metallbetriebe und zwei Werke für PVC-Wasserrohre.",
+  "karte": "Stromversorger mit Rohrwerken",
+  "bausteine": [
+    { "icon": "bolt", "name": "Strom" },
+    { "icon": "factory", "name": "Metallteile" },
+    { "icon": "drop", "name": "PVC-Rohre" }
+  ],
+  "segmente": {
+    "gj": 2025,
+    "einheit": "Mio. $",
+    "items": [
+      { "name": "Strom", "icon": "bolt", "umsatz": 566.8, "gewinn": 97.6, "text": "Otter Tail Power, regulierter Versorger. 566,8 Mio. $ Umsatz, 97,6 Mio. $ Reingewinn." },
+      { "name": "Fertigung", "icon": "factory", "umsatz": 314.5, "gewinn": 11.5, "text": "Metall- und Kunststoffteile für Industriekunden. 314,5 Mio. $ Umsatz, 11,5 Mio. $ Reingewinn." },
+      { "name": "Kunststoffrohre", "icon": "drop", "umsatz": 422.8, "gewinn": 170.4, "text": "PVC-Rohre für Wasser und Abwasser aus Werken in North Dakota und Arizona. 422,8 Mio. $ Umsatz, 170,4 Mio. $ Reingewinn." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Die Rohrsparte bringt rund ein Drittel des Umsatzes. Wie viel vom Gewinn der drei Sparten?",
+    "antwort": 61,
+    "einheit": "%",
+    "text": "170,4 von 279,5 Mio. $ Sparten-Reingewinn kamen 2025 aus den PVC-Rohren, nur 97,6 Mio. $ aus Strom."
+  },
+  "staerken": [
+    { "icon": "shield", "titel": "Reguliertes Stromgeschäft", "kurz": "Rund 134.000 Kunden seit 1907.", "text": "Otter Tail Power versorgt ein vor allem ländliches Gebiet von rund 70.000 Quadratmeilen in West-Minnesota, Ost-North-Dakota und Nordost-South-Dakota." },
+    { "icon": "loop", "titel": "Zwei Standbeine", "kurz": "Fabriken finanzieren das Stromnetz mit.", "text": "Das Geld aus Fertigung und Rohren steckt Otter Tail laut Jahresbericht in den Ausbau des Stromgeschäfts, 2025 flossen dorthin 270,6 Mio. $ Investitionen." },
+    { "icon": "drop", "titel": "Rohre für die Wasserversorgung", "kurz": "Gebraucht für Trink- und Abwasser.", "text": "Die PVC-Rohre gehen vor allem in die kommunale Wasserversorgung im Westen der USA und in Kanada, ein Bedarf, der nicht verschwindet." }
+  ],
+  "risiken": [
+    { "icon": "down", "titel": "Fallende Rohrpreise", "kurz": "Rohrgewinn 2025 minus 15 %.", "text": "Die Verkaufspreise für PVC-Rohre fielen 2025 um 15 %. Das Unternehmen erwartet, dass der Rohrgewinn bis 2027 weiter sinkt." },
+    { "icon": "factory", "titel": "Wenige Lieferanten", "kurz": "Nur vier PVC-Hersteller in den USA.", "text": "Das Rohmaterial PVC-Harz kommt von nur vier US-Lieferanten, meist mit Werken an der Golfküste, wo Hurrikane die Produktion stoppen können." },
+    { "icon": "scale", "titel": "Abhängig von Behörden", "kurz": "Tarife brauchen Genehmigung.", "text": "Was der Stromversorger verlangen darf, entscheiden die Aufsichtsbehörden der Bundesstaaten. Auch Klimaschutzregeln können das Stromgeschäft verteuern." }
+  ],
+  "quiz": {
+    "frage": "Welche Sparte brachte Otter Tail 2025 den meisten Umsatz?",
+    "optionen": ["Strom", "Fertigung", "Kunststoffrohre"],
+    "richtig": 0,
+    "text": "Strom brachte 566,8 Mio. $ Umsatz, den meisten Gewinn aber lieferten die Rohre."
+  },
+  "belege": [
+    { "titel": "Otter Tail: Jahresbericht 2025 (Form 10-K, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1466593/000146659326000008/ottr-20251231.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Otter Tail: Jahresergebnis 2025 und Ausblick 2026 (Pressemitteilung)", "url": "https://seekingalpha.com/pr/20400596", "abgerufen": "2026-12-06" }
+  ]
+}

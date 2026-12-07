@@ -1,0 +1,49 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "BTU",
+  "stand": "2026-12-06",
+  "hook": "Sieben von zehn Tonnen bringen nur *drei* von zehn Dollar.",
+  "satz": "Fördert Kohle in den USA und Australien: Kraftwerkskohle für Strom und Kokskohle für die Stahlherstellung.",
+  "karte": "Kohleförderer für Strom und Stahl",
+  "bausteine": [
+    { "icon": "bolt", "name": "Strom-Kohle" },
+    { "icon": "factory", "name": "Stahl-Kohle" },
+    { "icon": "globe", "name": "Export" }
+  ],
+  "segmente": {
+    "gj": 2025,
+    "einheit": "Mio. $",
+    "items": [
+      { "name": "Export Kraftwerkskohle", "icon": "globe", "umsatz": 908.5, "gewinn": 222.2, "text": "Kraftwerkskohle für Kunden in Übersee. 908,5 Mio. $ Umsatz, 222,2 Mio. $ bereinigtes EBITDA." },
+      { "name": "Export Kokskohle", "icon": "factory", "umsatz": 1036.6, "gewinn": 56.4, "text": "Kohle für Hochöfen der Stahlindustrie. 1.036,6 Mio. $ Umsatz, 56,4 Mio. $ bereinigtes EBITDA." },
+      { "name": "Powder River Basin", "icon": "truck", "umsatz": 1153.0, "gewinn": 175.8, "text": "Große Tagebaue im Westen der USA für US-Kraftwerke. 1.153,0 Mio. $ Umsatz, 175,8 Mio. $ bereinigtes EBITDA." },
+      { "name": "Übrige US-Kohle", "icon": "bolt", "umsatz": 707.3, "gewinn": 71.4, "text": "Weitere Kraftwerkskohle aus US-Gruben. 707,3 Mio. $ Umsatz, 71,4 Mio. $ bereinigtes EBITDA." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent der 2025 gelieferten Tonnen kamen aus dem Powder River Basin?",
+    "antwort": 69,
+    "einheit": "%",
+    "text": "84,5 von 122,0 Mio. Tonnen. Beim Umsatz waren es aber nur 30 %."
+  },
+  "staerken": [
+    { "icon": "chart", "titel": "Zwei Kohlearten", "kurz": "Kunden aus Strom und Stahl.", "text": "Peabody liefert Kraftwerkskohle und Kokskohle für die Stahlherstellung. 2025 hatten alle vier Sparten ein positives bereinigtes EBITDA." },
+    { "icon": "factory", "titel": "Neue Grube Centurion", "kurz": "Start früher als geplant.", "text": "Der Strebbau sollte Anfang Februar 2026 beginnen, zwei Monate vor Plan. Ziel: 3,5 Mio. Tonnen 2026 und 4,7 Mio. Tonnen bis 2028." },
+    { "icon": "truck", "titel": "Masse im Powder River Basin", "kurz": "84,5 Mio. Tonnen im Jahr 2025.", "text": "Aus dem Powder River Basin lieferte Peabody 2025 84,5 Mio. Tonnen. Der Umsatz der Sparte stieg um 4,9 %, als einzige der vier Sparten." }
+  ],
+  "risiken": [
+    { "icon": "down", "titel": "Schwankende Kohlepreise", "kurz": "Export-Umsatz 2025 minus 25 %.", "text": "Der Umsatz mit Export-Kraftwerkskohle fiel 2025 um 25,2 %, vor allem wegen niedrigerer Preise (245,0 Mio. $ weniger)." },
+    { "icon": "leaf", "titel": "Abkehr von Kohle", "kurz": "Weniger Kohlestrom weltweit.", "text": "Viele Länder wollen weniger Strom aus Kohle erzeugen. Sinkt die Nachfrage, trifft das vor allem die Kraftwerkskohle." },
+    { "icon": "scale", "titel": "Abgebrochene Übernahme", "kurz": "78,9 Mio. $ Kosten 2025.", "text": "2025 fielen 78,9 Mio. $ Kosten für eine abgebrochene Übernahme an. Für die Aktionäre stand ein Verlust von 52,9 Mio. $." }
+  ],
+  "quiz": {
+    "frage": "Welche Sparte hatte 2025 das höchste bereinigte EBITDA?",
+    "optionen": ["Export Kraftwerkskohle", "Export Kokskohle", "Powder River Basin"],
+    "richtig": 0,
+    "text": "222,2 Mio. $ trotz Preisrückgang, vor dem Powder River Basin mit 175,8 Mio. $."
+  },
+  "belege": [
+    { "titel": "Peabody: Ergebnisse für das Quartal und das Jahr bis 31.12.2025 (Pressemitteilung, Sparten)", "url": "https://peabodyenergy.investorroom.com/2026-02-05-Peabody-Reports-Results-for-the-Quarter-and-Year-Ended-December-31,-2025", "abgerufen": "2026-12-06" },
+    { "titel": "Peabody Energy: Jahresbericht 2025 (Form 10-K)", "url": "https://www.sec.gov/Archives/edgar/data/1064728/000106472826000006/btu-20251231.htm", "abgerufen": "2026-12-06" }
+  ]
+}

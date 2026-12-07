@@ -1,0 +1,122 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "MPC",
+  "stand": "2026-12-06",
+  "hook": "Die *Rohre* bringen mehr Ergebnis als die Raffinerien.",
+  "satz": "Einer der größten Raffineriebetreiber der USA, der aus Rohöl Benzin und Diesel macht und über MPLX ein großes Pipelinenetz betreibt.",
+  "karte": "US-Raffinerien plus Pipelinenetz",
+  "bausteine": [
+    {
+      "icon": "factory",
+      "name": "Raffinerien"
+    },
+    {
+      "icon": "drop",
+      "name": "Pipelines"
+    },
+    {
+      "icon": "leaf",
+      "name": "Biodiesel"
+    }
+  ],
+  "segmente": {
+    "gj": 2025,
+    "einheit": "Mrd. $",
+    "items": [
+      {
+        "name": "Raffinerie & Vertrieb",
+        "icon": "factory",
+        "umsatz": 124.3,
+        "gewinn": 6.1,
+        "text": "Rohöl wird zu Benzin, Diesel und Kerosin und an Händler verkauft. 124,3 Mrd. $ Umsatz, 6,1 Mrd. $ bereinigtes EBITDA."
+      },
+      {
+        "name": "Midstream (Pipelines)",
+        "icon": "drop",
+        "umsatz": 5.6,
+        "gewinn": 6.8,
+        "text": "Pipelines, Lager und Gasaufbereitung, vor allem über MPLX. 5,6 Mrd. $ Außenumsatz, 6,8 Mrd. $ bereinigtes EBITDA."
+      },
+      {
+        "name": "Erneuerbarer Diesel",
+        "icon": "leaf",
+        "umsatz": 2.8,
+        "gewinn": -0.1,
+        "text": "Diesel aus Pflanzenölen und Fetten. 2,8 Mrd. $ Umsatz, bereinigtes EBITDA minus 0,1 Mrd. $."
+      }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Pipelines bringen 4 % vom Umsatz. Wie viel vom bereinigten Sparten-Ergebnis?",
+    "antwort": 53,
+    "einheit": "%",
+    "text": "6,75 von 12,78 Mrd. $ bereinigtem Sparten-EBITDA kamen 2025 aus der Sparte Midstream."
+  },
+  "staerken": [
+    {
+      "icon": "factory",
+      "titel": "Sehr großes Raffinerienetz",
+      "kurz": "Rund 3 Mio. Barrel Rohöl pro Tag.",
+      "text": "Die Raffinerien an Golfküste, im Mittleren Westen und an der Westküste können zusammen 2.986 Tausend Barrel Rohöl pro Tag verarbeiten."
+    },
+    {
+      "icon": "drop",
+      "titel": "Pipelines als zweites Standbein",
+      "kurz": "Gebühren statt Margen.",
+      "text": "Die Sparte Midstream erzielte 2025 ein bereinigtes EBITDA von 6,75 Mrd. $ und schwankte in den letzten drei Jahren deutlich weniger als das Raffineriegeschäft."
+    },
+    {
+      "icon": "gear",
+      "titel": "Hohe Auslastung",
+      "kurz": "Anlagen liefen 2025 zu 94 %.",
+      "text": "Laut Mitteilung zum Gesamtjahr lag die Auslastung der Rohöl-Kapazität 2025 bei 94 %."
+    }
+  ],
+  "risiken": [
+    {
+      "icon": "down",
+      "titel": "Schwankende Raffineriemargen",
+      "kurz": "Ergebnis hängt an der Preisspanne.",
+      "text": "Das bereinigte EBITDA der Raffineriesparte lag 2023 bei 13,7 Mrd. $ und 2025 bei 6,1 Mrd. $. Entscheidend ist die Spanne zwischen Rohöl- und Produktpreis."
+    },
+    {
+      "icon": "leaf",
+      "titel": "Verlust beim Biodiesel",
+      "kurz": "Sparte schreibt rote Zahlen.",
+      "text": "Erneuerbarer Diesel brachte 2023, 2024 und 2025 jeweils ein negatives bereinigtes EBITDA. Das Ergebnis hängt auch an staatlichen Gutschriften."
+    },
+    {
+      "icon": "shield",
+      "titel": "Unfälle und Stillstände",
+      "kurz": "Große Anlagen, großes Risiko.",
+      "text": "Raffinerien brauchen regelmäßig teure Wartungsstillstände. 2025 kosteten geplante Stillstände rund 1,6 Mrd. $."
+    }
+  ],
+  "quiz": {
+    "frage": "Welche Sparte brachte 2025 das größte bereinigte EBITDA?",
+    "optionen": [
+      "Raffinerie & Vertrieb",
+      "Midstream (Pipelines)",
+      "Erneuerbarer Diesel"
+    ],
+    "richtig": 1,
+    "text": "Midstream lag mit 6,75 Mrd. $ vor Raffinerie & Vertrieb mit 6,14 Mrd. $."
+  },
+  "belege": [
+    {
+      "titel": "Marathon Petroleum: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Form 8-K, Mitteilung)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1510295/000151029526000003/mpcq42025earningsrelease.htm",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "Marathon Petroleum: 4Q 2025 Earnings Release (PDF)",
+      "url": "https://s2.q4cdn.com/142437514/files/doc_financials/2025/q4/MPC-4Q-2025-Earnings-Release.pdf",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "Marathon Petroleum: Form 10-K 2025 (Sparten-Umsätze und Sparten-Ergebnis)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1510295/000151029526000009/mpc-20251231.htm",
+      "abgerufen": "2026-12-06"
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "KNX",
+  "stand": "2026-12-06",
+  "hook": "Die größte Lkw-Flotte Nordamerikas für *Komplettladungen*.",
+  "satz": "Eine US-Spedition, die mit eigenen Lkw ganze Ladungen, Stückgut, Containerverkehr mit der Bahn und vermittelte Frachten anbietet.",
+  "karte": "Lkw-Spedition",
+  "bausteine": [
+    { "icon": "truck", "name": "Komplettladung" },
+    { "icon": "box", "name": "Stückgut" },
+    { "icon": "globe", "name": "Vermittlung" }
+  ],
+  "segmente": {
+    "gj": 2025,
+    "einheit": "Mio. $",
+    "items": [
+      { "name": "Truckload", "icon": "truck", "umsatz": 4865.0, "gewinn": 147.2, "text": "Ganze Lkw-Ladungen, auch gekühlt und als fester Fahrdienst. 4.865,0 Mio. $ Umsatz, 147,2 Mio. $ operativer Gewinn." },
+      { "name": "Stückgut (LTL)", "icon": "box", "umsatz": 1478.5, "gewinn": 39.0, "text": "Kleinere Sendungen mehrerer Kunden auf einem Lkw. 1.478,5 Mio. $ Umsatz, 39,0 Mio. $ operativer Gewinn." },
+      { "name": "Logistik", "icon": "globe", "umsatz": 570.3, "gewinn": 23.1, "text": "Vermittlung von Frachten an fremde Fuhrunternehmen. 570,3 Mio. $ Umsatz, 23,1 Mio. $ operativer Gewinn." },
+      { "name": "Intermodal", "icon": "loop", "umsatz": 364.9, "gewinn": -7.6, "text": "Container auf Bahn und Lkw kombiniert. 364,9 Mio. $ Umsatz, 7,6 Mio. $ operativer Verlust." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent vom Umsatz blieben 2025 als operativer Gewinn?",
+    "antwort": 3,
+    "einheit": "%",
+    "text": "216,1 Mio. $ operativer Gewinn bei 7.469,7 Mio. $ Umsatz: knapp 3 %."
+  },
+  "staerken": [
+    { "icon": "truck", "titel": "Größte Komplettladungs-Flotte", "kurz": "Über 21.000 Zugmaschinen im Truckload.", "text": "Knight-Swift betreibt nach eigener Angabe die größte Flotte für Komplettladungen in Nordamerika. Das erlaubt große Aufträge und dichte Netze." },
+    { "icon": "up", "titel": "Wachsendes Stückgut", "kurz": "LTL-Umsatz deutlich gestiegen.", "text": "Das Stückgutgeschäft wuchs 2025 auf 1.478,5 Mio. $ Umsatz, nach 1.235,5 Mio. $ im Vorjahr, auch durch Zukäufe." },
+    { "icon": "dots", "titel": "Mehrere Standbeine", "kurz": "Lkw, Stückgut, Bahn, Vermittlung.", "text": "Vier Sparten bedienen unterschiedliche Kundenwünsche. Kunden können vieles aus einer Hand buchen." }
+  ],
+  "risiken": [
+    { "icon": "down", "titel": "Schwacher Frachtmarkt", "kurz": "Weniger Ladungen, weniger Umsatz.", "text": "Der Truckload-Umsatz sank 2025 auf 4.865,0 Mio. $ nach 5.034,9 Mio. $. Die Nachfrage im Lkw-Markt schwankt mit der Wirtschaft." },
+    { "icon": "pct", "titel": "Dünne Marge", "kurz": "Wenig Puffer bei Kostenanstieg.", "text": "Vom Umsatz blieben 2025 nur knapp 3 % als operativer Gewinn. Höhere Löhne, Diesel- oder Versicherungskosten schlagen schnell durch." },
+    { "icon": "bank", "titel": "Schulden", "kurz": "Rund 2,1 Mrd. $ Nettoschulden.", "text": "Ende 2025 lagen die Nettoschulden bei 2,1 Mrd. $. Zinsen kosteten 2025 rund 161,8 Mio. $." }
+  ],
+  "quiz": {
+    "frage": "Welche Sparte hat 2025 operativ Verlust gemacht?",
+    "optionen": ["Truckload", "Intermodal", "Stückgut (LTL)"],
+    "richtig": 1,
+    "text": "Intermodal (Bahn und Lkw) hatte 7,6 Mio. $ operativen Verlust bei 364,9 Mio. $ Umsatz."
+  },
+  "belege": [
+    { "titel": "Knight-Swift: Ergebnisse viertes Quartal 2025 (Pressemitteilung mit Jahreszahlen je Sparte)", "url": "https://s24.q4cdn.com/286931391/files/doc_earnings/2025/q4/earnings-result/Fourth-Quarter-2025-Earnings.pdf", "abgerufen": "2026-12-06" },
+    { "titel": "Knight-Swift: Telefonkonferenz zum vierten Quartal 2025 (21.01.2026)", "url": "https://s24.q4cdn.com/286931391/files/doc_events/2026/Jan/21/Knight-Swift-Transportation-4th-Quarter-2025-Earnings-Call-January-21-2026.pdf", "abgerufen": "2026-12-06" }
+  ]
+}

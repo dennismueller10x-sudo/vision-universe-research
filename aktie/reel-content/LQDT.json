@@ -1,0 +1,49 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "LQDT",
+  "stand": "2026-12-06",
+  "hook": "Der Online-Marktplatz, auf dem Behörden ihre alten *Fahrzeuge* versteigern.",
+  "satz": "Betreibt Online-Auktionsplätze für Überschussware: Behörden, Händler und Industriefirmen bieten dort Gebrauchtes, Retouren und Maschinen an.",
+  "karte": "Auktionshaus für Überschussware",
+  "bausteine": [
+    { "icon": "building", "name": "Behörden" },
+    { "icon": "box", "name": "Retouren" },
+    { "icon": "gear", "name": "Maschinen" }
+  ],
+  "segmente": {
+    "gj": 2026,
+    "einheit": "Mio. $",
+    "items": [
+      { "name": "GovDeals", "icon": "building", "umsatz": 93.4, "gewinn": 88.6, "text": "Online-Auktionen für Behörden, vor allem gegen Gebühr. 952 Mio. $ Handelsvolumen, 93,4 Mio. $ Umsatz." },
+      { "name": "Handelsware (RSCG)", "icon": "box", "umsatz": 317.1, "gewinn": 90.4, "text": "Retouren und Überbestände von Händlern, oft auf eigene Rechnung übernommen. 317,1 Mio. $ Umsatz." },
+      { "name": "Industrie (CAG)", "icon": "gear", "umsatz": 45.6, "gewinn": 38.9, "text": "Anlagen und Maschinen aus Firmen. 245 Mio. $ Handelsvolumen, 45,6 Mio. $ Umsatz." },
+      { "name": "Machinio & Software", "icon": "code", "umsatz": 21.7, "gewinn": 19.8, "text": "Suchportal für gebrauchte Maschinen und Software für Auktionen. 21,7 Mio. $ Umsatz." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "GovDeals bringt 58 % des Handelsvolumens. Wie viel Prozent vom Umsatz?",
+    "antwort": 20,
+    "einheit": "%",
+    "text": "93,4 von 477,9 Mio. $ Umsatz. GovDeals kassiert meist nur eine Gebühr, die Ware selbst bucht es nicht als Umsatz."
+  },
+  "staerken": [
+    { "icon": "users", "titel": "Viele Bieter", "kurz": "Rund 6,5 Mio. registrierte Nutzer.", "text": "Ende des Geschäftsjahres 2026 waren rund 6,5 Mio. Bieter registriert, 8 % mehr als ein Jahr zuvor. Viele Bieter locken mehr Anbieter an." },
+    { "icon": "pct", "titel": "Gebühren statt Lager", "kurz": "86 % des Volumens auf Kommission.", "text": "Im vierten Quartal liefen 86 % des Handelsvolumens auf Kommission: Liquidity Services vermittelt und kassiert eine Gebühr, ohne die Ware zu besitzen." },
+    { "icon": "dollar", "titel": "Gewinn gestiegen", "kurz": "37,3 Mio. $ Nettogewinn 2026.", "text": "Im Geschäftsjahr bis September 2026 stieg das Handelsvolumen um 5 % auf 1,64 Mrd. $; der Nettogewinn lag bei 37,3 Mio. $." }
+  ],
+  "risiken": [
+    { "icon": "car", "titel": "Gebrauchtwagenpreise", "kurz": "Weniger Wert, weniger Gebühr.", "text": "Viele Behörden versteigern Fahrzeuge. Als Gebrauchtwagenpreise nachgaben, wuchs das Volumen bei GovDeals im vierten Quartal nur noch um 1 %." },
+    { "icon": "down", "titel": "Weniger Handelsware", "kurz": "RSCG-Volumen minus 4 % im Q4.", "text": "Im Handelsgeschäft schrumpfte das Volumen im vierten Quartal um 4 %, weil die Firma bewusst auf margenstärkere Ware umsteuert." },
+    { "icon": "box", "titel": "Ware auf eigene Rechnung", "kurz": "Lagerrisiko bei Retouren.", "text": "Ein Teil der Ware wird selbst übernommen und weiterveräußert. Fallen die Preise, bevor sie verkauft ist, bleibt weniger Marge." }
+  ],
+  "quiz": {
+    "frage": "Welche Sparte bringt Liquidity Services den meisten Umsatz?",
+    "optionen": ["GovDeals", "Handelsware (RSCG)", "Industrie (CAG)"],
+    "richtig": 1,
+    "text": "RSCG brachte 317,1 von 477,9 Mio. $ Umsatz, rund zwei Drittel. GovDeals hat das größte Handelsvolumen."
+  },
+  "belege": [
+    { "titel": "Liquidity Services: Ergebnisse Geschäftsjahr 2026 (Form 8-K, Exhibit 99.1, 19.11.2026)", "url": "https://www.sec.gov/Archives/edgar/data/0001235468/000119312526467778/lqdt-ex99_1.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Liquidity Services Announces Fiscal Year 2026 Financial Results (Finviz)", "url": "https://finviz.com/news/425047/liquidity-services-announces-fiscal-year-2026-financial-results", "abgerufen": "2026-12-06" }
+  ]
+}

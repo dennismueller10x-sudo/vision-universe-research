@@ -1,0 +1,56 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "CVEO",
+  "stand": "2026-12-06",
+  "hook": "Ein Hotelkonzern, dessen Gäste in *Bergwerken* arbeiten.",
+  "satz": "Civeo betreibt Wohndörfer mit Kantine, Zimmern und Reinigung für Arbeiter in abgelegenen Minen und Ölsandgebieten in Australien und Kanada.",
+  "karte": "Unterkünfte für Rohstoff-Arbeiter",
+  "bausteine": [
+    { "icon": "home", "name": "Wohndörfer" },
+    { "icon": "food", "name": "Verpflegung" },
+    { "icon": "factory", "name": "Rohstoffkunden" }
+  ],
+  "segmente": {
+    "gj": 2025,
+    "einheit": "Mio. $",
+    "items": [
+      { "name": "Australien", "icon": "globe", "umsatz": 460.3, "gewinn": 52.0, "text": "Dörfer für Kohle- und Eisenerzminen, dazu Service in Kundenanlagen. 460,3 Mio. $ Umsatz, 52,0 Mio. $ operativer Gewinn." },
+      { "name": "Kanada", "icon": "drop", "umsatz": 178.6, "gewinn": -21.7, "text": "Lodges vor allem im Ölsand von Alberta. 178,6 Mio. $ Umsatz, 21,7 Mio. $ operativer Verlust." }
+    ]
+  },
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Dörfer Australien", "icon": "home", "anteil": 33, "text": "Zimmer und Service in eigenen Dörfern in Australien: 211,8 Mio. $." },
+      { "name": "Service Australien", "icon": "food", "anteil": 39, "text": "Küche, Reinigung und Betrieb in Anlagen, die den Kunden gehören: 248,5 Mio. $." },
+      { "name": "Lodges Kanada", "icon": "home", "anteil": 24, "text": "Zimmer und Service in eigenen Lodges in Kanada: 150,7 Mio. $." },
+      { "name": "Service Kanada", "icon": "food", "anteil": 4, "text": "Betrieb fremder Anlagen und mobile Unterkünfte in Kanada: 27,9 Mio. $." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent seines Umsatzes machte Civeo 2025 in Australien?",
+    "antwort": 72,
+    "einheit": "%",
+    "text": "72 %: 460,3 von 638,8 Mio. $ Umsatz kamen 2025 aus Australien, der Rest aus Kanada."
+  },
+  "staerken": [
+    { "icon": "home", "titel": "Viele eigene Zimmer", "kurz": "26 Dörfer und Lodges.", "text": "Civeo besitzt 26 Dörfer und Lodges mit rund 26.500 Zimmern und betreibt weitere rund 19.500 Zimmer an 24 Standorten der Kunden." },
+    { "icon": "pin", "titel": "Lage an großen Minen", "kurz": "Viele Zimmer im Bowen Basin.", "text": "8.856 der 10.318 eigenen Zimmer in Australien liegen im Bowen Basin in Queensland, einem großen Abbaugebiet für Kokskohle." },
+    { "icon": "cal", "titel": "Lange Verträge", "kurz": "626 Mio. $ vertraglich offen.", "text": "Ende 2025 standen aus Verträgen mit mehr als einem Jahr Laufzeit noch rund 626 Mio. $ Umsatz aus, die in den folgenden Jahren anfallen sollen." }
+  ],
+  "risiken": [
+    { "icon": "chart", "titel": "Abhängig von Rohstoffen", "kurz": "Kunden sparen bei tiefen Preisen.", "text": "Die Kunden fördern Kohle, Eisenerz und Öl. Fallen deren Preise, bauen sie weniger und brauchen weniger Betten." },
+    { "icon": "users", "titel": "Wenige große Kunden", "kurz": "Zwei Kunden je über 10 %.", "text": "Fortescue Metals und Suncor Energy brachten 2025 jeweils mehr als 10 % des Umsatzes. Der Verlust eines solchen Kunden würde deutlich spürbar." },
+    { "icon": "down", "titel": "Schwaches Kanada", "kurz": "Umsatz in zwei Jahren halbiert.", "text": "Der Umsatz in Kanada fiel von 352,8 Mio. $ (2023) auf 178,6 Mio. $ (2025); die Sparte schrieb 2025 einen operativen Verlust." }
+  ],
+  "quiz": {
+    "frage": "Welche Sparte von Civeo machte 2025 einen operativen Verlust?",
+    "optionen": ["Australien", "Kanada", "Beide"],
+    "richtig": 1,
+    "text": "Kanada lag bei minus 21,7 Mio. $, Australien verdiente operativ 52,0 Mio. $."
+  },
+  "belege": [
+    { "titel": "Civeo: Jahresbericht 2025 (Form 10-K, Sparten und Umsatzaufteilung)", "url": "https://www.sec.gov/Archives/edgar/data/1590584/000159058426000021/cveo-20251231.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Civeo: Ergebnis viertes Quartal und Gesamtjahr 2025 (Pressemitteilung)", "url": "https://www.sec.gov/Archives/edgar/data/1590584/000159058426000017/cveo-12312025xrelease.htm", "abgerufen": "2026-12-06" }
+  ]
+}

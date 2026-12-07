@@ -1,0 +1,47 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "TTI",
+  "stand": "2026-12-06",
+  "hook": "Ein Ölfeld-Zulieferer, der *Batterie-Elektrolyt* liefert.",
+  "satz": "TETRA liefert Salzlösungen und Chemie für Bohrungen, kümmert sich um Wasser auf Ölfeldern und baut in Arkansas eine Bromproduktion auf.",
+  "karte": "Ölfeld-Chemie mit Rohstoff-Plänen",
+  "bausteine": [
+    { "icon": "flask", "name": "Fluids" },
+    { "icon": "drop", "name": "Wasser" },
+    { "icon": "factory", "name": "Brom & Lithium" }
+  ],
+  "segmente": {
+    "gj": 2025,
+    "einheit": "Mio. $",
+    "items": [
+      { "name": "Fluids & Produkte", "icon": "flask", "umsatz": 376.5, "gewinn": 115.1, "text": "Salzlösungen für Bohrungen, weitere Produkte und Elektrolyt. 376,5 Mio. $ Umsatz, 115,1 Mio. $ Ergebnis vor Steuern." },
+      { "name": "Wasser & Flowback", "icon": "drop", "umsatz": 254.5, "gewinn": -9.5, "text": "Wasser-Management und Rückfluss-Dienste auf Ölfeldern. 254,5 Mio. $ Umsatz, 9,5 Mio. $ Verlust vor Steuern." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Fluids bringen 60 % vom Umsatz. Welchen Anteil am bereinigten EBITDA der Sparten?",
+    "antwort": 80,
+    "einheit": "%",
+    "text": "124,5 von 154,8 Mio. $ bereinigtem Sparten-EBITDA (vor Konzernkosten) kamen 2025 aus Fluids & Produkte."
+  },
+  "staerken": [
+    { "icon": "pct", "titel": "Hohe Marge bei Fluids", "kurz": "33 % bereinigte EBITDA-Marge.", "text": "Die Fluids-Sparte erreichte 2025 eine bereinigte EBITDA-Marge von 33 % nach 28,9 % im Vorjahr. Umsatz und EBITDA waren die höchsten seit zehn Jahren." },
+    { "icon": "factory", "titel": "Eigenes Brom-Werk", "kurz": "Bis zu 75 Mio. Pfund im Jahr.", "text": "In Arkansas baut TETRA eine Bromanlage. Phase 1 wurde im Dezember 2025 fertig, die erste Produktion ist für 2028 geplant." },
+    { "icon": "bolt", "titel": "Neue Abnehmer", "kurz": "Elektrolyt für Stromspeicher.", "text": "TETRA liefert Elektrolyt an den Batteriehersteller Eos. Dazu kommen Lithium- und Magnesium-Vorkommen in Arkansas." }
+  ],
+  "risiken": [
+    { "icon": "down", "titel": "Verlust im Wassergeschäft", "kurz": "9,5 Mio. $ Minus vor Steuern.", "text": "Die Sparte Wasser & Flowback schrieb 2025 einen Verlust vor Steuern. Sie hängt an der Zahl der Bohrungen und Fracks in den USA." },
+    { "icon": "drop", "titel": "Abhängig von Öl und Gas", "kurz": "Kunden sind vor allem Förderer.", "text": "Bohren die Öl- und Gasfirmen weniger, sinkt die Nachfrage nach Salzlösungen und Wasser-Diensten." },
+    { "icon": "clock", "titel": "Großprojekt Arkansas", "kurz": "Einnahmen erst ab 2028 geplant.", "text": "Bis Ende 2025 flossen 46,5 Mio. $ in das Brom-Werk. Verzögerungen oder höhere Kosten würden die Pläne verschieben." }
+  ],
+  "quiz": {
+    "frage": "Für welchen Zweck liefert TETRA Elektrolyt?",
+    "optionen": ["Batteriespeicher", "Smartphone-Displays", "Autoreifen"],
+    "richtig": 0,
+    "text": "TETRA liefert Elektrolyt an Eos, einen Hersteller von Batteriespeichern für Strom."
+  },
+  "belege": [
+    { "titel": "TETRA Technologies: Viertes Quartal und Gesamtjahr 2025 (Mitteilung, SEC Form 8-K)", "url": "https://www.sec.gov/Archives/edgar/data/844965/000084496526000014/a20251231pressrelease.htm", "abgerufen": "2026-12-06" },
+    { "titel": "TETRA Technologies: Fourth Quarter and Strong Full Year 2025 Results (Investor Relations)", "url": "https://ir.onetetra.com/news/news-details/2026/TETRA-TECHNOLOGIES-INC--ANNOUNCES-FOURTH-QUARTER-AND-STRONG-FULL-YEAR-2025-RESULTS-AND-PROVIDES-UPDATE-ON-STRATEGIC-INITIATIVES/", "abgerufen": "2026-12-06" }
+  ]
+}

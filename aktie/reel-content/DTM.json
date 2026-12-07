@@ -1,0 +1,47 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "DTM",
+  "stand": "2026-12-06",
+  "hook": "Fast die Hälfte des Umsatzes kommt von einem *einzigen* Kunden.",
+  "satz": "Ein Betreiber von Erdgas-Pipelines, Speichern und Sammelnetzen, der Gas von Förderfeldern zu Versorgern und Industrie transportiert.",
+  "karte": "Erdgas-Leitungen und Speicher",
+  "bausteine": [
+    { "icon": "loop", "name": "Pipelines" },
+    { "icon": "box", "name": "Speicher" },
+    { "icon": "bolt", "name": "Gas sammeln" }
+  ],
+  "segmente": {
+    "gj": 2025,
+    "einheit": "Mio. $",
+    "items": [
+      { "name": "Pipelines", "icon": "loop", "umsatz": 687, "gewinn": 370, "text": "Fernleitungen und Speicher, meist mit festen Verträgen. 687 Mio. $ Umsatz, 370 Mio. $ Nettogewinn." },
+      { "name": "Gas sammeln", "icon": "bolt", "umsatz": 556, "gewinn": 71, "text": "Sammelnetze und Aufbereitung direkt an den Bohrfeldern. 556 Mio. $ Umsatz, 71 Mio. $ Nettogewinn." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Die Pipeline-Sparte bringt 55 % vom Umsatz. Wie viel Prozent vom Nettogewinn?",
+    "antwort": 84,
+    "einheit": "%",
+    "text": "370 von 441 Mio. $ Nettogewinn kamen 2025 aus der Pipeline-Sparte."
+  },
+  "staerken": [
+    { "icon": "key", "titel": "Feste Verträge", "kurz": "Rund 92 % fest vereinbarte Erlöse.", "text": "Rund 92 % der Pipeline-Erlöse stammten 2025 aus festen Transportverträgen. Kunden zahlen für reservierte Kapazität, ob sie sie nutzen oder nicht." },
+    { "icon": "up", "titel": "Zukauf ausgebaut", "kurz": "Drei Pipelines von ONEOK übernommen.", "text": "Die Leitungen Guardian, Midwestern und Viking kamen von ONEOK und zählten 2025 erstmals ein volles Jahr. Der Umsatz stieg von 981 auf 1.243 Mio. $." },
+    { "icon": "building", "titel": "Langlebige Anlagen", "kurz": "Leitungen laufen jahrzehntelang.", "text": "Pipelines und Speicher sind teuer zu bauen und schwer zu ersetzen. Neue Wettbewerber brauchen Genehmigungen und viel Kapital." }
+  ],
+  "risiken": [
+    { "icon": "users", "titel": "Ein Großkunde", "kurz": "Expand Energy bringt 45 % des Umsatzes.", "text": "Fördert Expand Energy weniger Gas oder zahlt nicht, trifft das fast die Hälfte der Erlöse. Das nennt der Jahresbericht selbst als Risiko." },
+    { "icon": "scale", "titel": "Regulierung", "kurz": "Behörde FERC prüft die Tarife.", "text": "Die Tarife der zwischenstaatlichen Leitungen überwacht die US-Energiebehörde FERC, die Sicherheit die Behörde PHMSA. Neue Regeln können Kosten erhöhen." },
+    { "icon": "coin", "titel": "Gaspreis und Förderung", "kurz": "Weniger Bohrungen, weniger Gas.", "text": "Das Sammelgeschäft hängt an der Fördermenge seiner Kunden. Sinkt der Gaspreis stark, bohren Förderer weniger." }
+  ],
+  "quiz": {
+    "frage": "Von welchem Konzern wurde DT Midstream 2021 abgespalten?",
+    "optionen": ["DTE Energy", "ExxonMobil", "Duke Energy"],
+    "richtig": 0,
+    "text": "DT Midstream wurde am 1. Juli 2021 vom Versorger DTE Energy abgespalten."
+  },
+  "belege": [
+    { "titel": "DT Midstream: Jahresbericht Form 10-K 2025 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1842022/000184202226000003/dtm-20251231.htm", "abgerufen": "2026-12-06" },
+    { "titel": "DT Midstream: Rekordergebnisse 2025 (Pressemitteilung)", "url": "https://www.nasdaq.com/press-release/dt-midstream-reports-record-2025-results-raises-dividend-and-increases-project", "abgerufen": "2026-12-06" }
+  ]
+}

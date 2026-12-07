@@ -1,0 +1,47 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "UTL",
+  "stand": "2026-12-06",
+  "hook": "Ein Stromversorger, der mehr mit *Gas* umsetzt als mit Strom.",
+  "satz": "Ein kleiner regulierter Versorger, der Strom und Erdgas an Haushalte und Firmen in Maine, New Hampshire und Massachusetts liefert.",
+  "karte": "Strom- und Gasnetz in Neuengland",
+  "bausteine": [
+    { "icon": "bolt", "name": "Stromnetz" },
+    { "icon": "drop", "name": "Gasnetz" },
+    { "icon": "scale", "name": "Reguliert" }
+  ],
+  "segmente": {
+    "gj": 2025,
+    "einheit": "Mio. $",
+    "items": [
+      { "name": "Strom", "icon": "bolt", "umsatz": 236.4, "text": "Rund 110.100 Stromkunden. 236,4 Mio. $ Umsatz, 82,7 Mio. $ Bruttomarge." },
+      { "name": "Gas", "icon": "drop", "umsatz": 299.6, "text": "Rund 105.000 Gaskunden, inklusive der 2025 übernommenen Netze in Maine. 299,6 Mio. $ Umsatz, 142,3 Mio. $ Bruttomarge." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent vom Umsatz 2025 kamen aus dem Gasgeschäft?",
+    "antwort": 56,
+    "einheit": "%",
+    "text": "299,6 von 536,0 Mio. $ Umsatz kamen 2025 aus Gas, also rund 56 %. Strom brachte 236,4 Mio. $."
+  },
+  "staerken": [
+    { "icon": "lock", "titel": "Netz als Monopol", "kurz": "Kunden haben keinen zweiten Anschluss.", "text": "Unitil betreibt die Strom- und Gasleitungen in seinen Gebieten. Die Preise dafür legen Aufsichtsbehörden in Tarifverfahren fest." },
+    { "icon": "scale", "titel": "Entkoppelte Tarife", "kurz": "Fast alle Stromkunden betroffen.", "text": "Bei nahezu allen Stromkunden und rund 52 % der Gaskunden hängt der Erlös nicht von der verkauften Menge ab. Das dämpft Schwankungen durch Wetter." },
+    { "icon": "up", "titel": "Zukäufe in Maine", "kurz": "Gasmarge stieg um 32,2 Mio. $.", "text": "Mit Bangor Natural Gas und Maine Natural Gas kamen 2025 neue Netze dazu. Die bereinigte Gasmarge stieg auf 199,1 Mio. $, davon 16,6 Mio. $ durch die Zukäufe." }
+  ],
+  "risiken": [
+    { "icon": "scale", "titel": "Abhängig von Tarifentscheiden", "kurz": "Behörden bestimmen die Preise.", "text": "Ob Investitionen ins Netz Geld einbringen, entscheiden die Aufsichtsbehörden der drei Bundesstaaten. Kürzen sie Anträge, fällt der Gewinn niedriger aus." },
+    { "icon": "cal", "titel": "Wetter in Maine", "kurz": "Dort gibt es keine Entkopplung.", "text": "Maine ist das einzige Gasgebiet ohne entkoppelte Tarife. Ein milder Winter senkt dort den Gasabsatz und damit die Erlöse." },
+    { "icon": "users", "titel": "Klein und regional", "kurz": "Rund 215.000 Kunden insgesamt.", "text": "Mit etwa 110.100 Strom- und 105.000 Gaskunden ist Unitil ein kleiner Versorger. Stürme oder Entscheidungen in einem Bundesstaat wiegen dadurch schwer." }
+  ],
+  "quiz": {
+    "frage": "In welchen Bundesstaaten ist Unitil tätig?",
+    "optionen": ["Texas und Florida", "Maine, NH und Mass.", "Kalifornien"],
+    "richtig": 1,
+    "text": "Unitil versorgt Kunden in Maine, New Hampshire und Massachusetts im Nordosten der USA."
+  },
+  "belege": [
+    { "titel": "Unitil Reports 2025 Year End Earnings (Form 8-K, Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/755001/000119312526042983/utl-ex99_1.htm", "abgerufen": "2026-12-06" },
+    { "titel": "GlobeNewswire: Unitil Reports 2025 Year End Earnings", "url": "https://www.globenewswire.com/news-release/2026/02/09/3234925/0/en/Unitil-Reports-2025-Year-End-Earnings.html", "abgerufen": "2026-12-06" }
+  ]
+}

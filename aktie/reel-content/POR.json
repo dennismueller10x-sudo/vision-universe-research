@@ -1,0 +1,49 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "POR",
+  "stand": "2026-12-06",
+  "hook": "Nur 286 Industriekunden ziehen mehr Strom als alle *Haushalte* zusammen.",
+  "satz": "Portland General Electric erzeugt, kauft und verteilt Strom für rund 960.000 Kunden in Oregon, rund um die Stadt Portland.",
+  "karte": "Stromversorger in Oregon",
+  "bausteine": [
+    { "icon": "bolt", "name": "Erzeugung" },
+    { "icon": "antenna", "name": "Netz" },
+    { "icon": "home", "name": "Kunden" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Haushalte", "icon": "home", "anteil": 42, "text": "Rund 840.000 Haushaltskunden brachten 1.486 Mio. $ Umsatz." },
+      { "name": "Gewerbe", "icon": "store", "anteil": 28, "text": "Läden, Büros und kleinere Betriebe: 985 Mio. $ Umsatz." },
+      { "name": "Industrie", "icon": "factory", "anteil": 16, "text": "Nur 286 Großkunden wie Chipfabriken und Rechenzentren: 561 Mio. $ Umsatz." },
+      { "name": "Großhandel", "icon": "loop", "anteil": 12, "text": "Überschüssiger Strom wird an andere Versorger verkauft: 418 Mio. $ Umsatz." },
+      { "name": "Sonstiges", "icon": "dots", "anteil": 4, "text": "Weitere Betriebserlöse und von der Aufsicht genehmigte Ausgleichsposten." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent des Stroms für Endkunden gehen an nur 286 Industriekunden?",
+    "antwort": 35,
+    "einheit": "%",
+    "text": "Industriekunden bekamen 2025 35 % des gelieferten Stroms, Haushalte nur 34 %. Beim Umsatz sind es dagegen 18 % zu 48 %."
+  },
+  "staerken": [
+    { "icon": "pin", "titel": "Festes Versorgungsgebiet", "kurz": "4.000 Quadratmeilen in Oregon.", "text": "PGE beliefert ein vom Staat zugeteiltes Gebiet mit 51 Städten. Die Preise genehmigt die Aufsicht OPUC, inklusive einer erlaubten Eigenkapitalrendite." },
+    { "icon": "chip", "titel": "Rechenzentren wachsen", "kurz": "Industrie-Strom plus 14,1 %.", "text": "Neue Rechenzentren und Hightech-Fabriken ließen die Stromlieferungen an Industriekunden 2025 um 14,1 % steigen." },
+    { "icon": "users", "titel": "Mehr Kunden", "kurz": "10.000 neue Kunden in 2025.", "text": "Das Versorgungsgebiet wächst: 2025 kamen rund 10.000 Kunden dazu. Kein einzelner Kunde bringt mehr als 9 % der Endkundenerlöse." }
+  ],
+  "risiken": [
+    { "icon": "leaf", "titel": "Waldbrände", "kurz": "Leitungen können Feuer auslösen.", "text": "Lösen Stromleitungen einen Waldbrand aus, drohen Haftung und Klagen. Nach den Bränden vom Labor Day 2020 musste PGE Anlagen neu aufbauen." },
+    { "icon": "scale", "titel": "Preise vom Staat", "kurz": "Aufsicht entscheidet über Tarife.", "text": "Die Aufsichtsbehörde OPUC muss Preiserhöhungen genehmigen. Werden Kosten nicht anerkannt, bleibt PGE darauf sitzen." },
+    { "icon": "chip", "titel": "Abhängig von Großkunden", "kurz": "Rechenzentren könnten ausbleiben.", "text": "PGE investiert für neue Rechenzentren. Kommen diese nicht oder ziehen weg, lassen sich die Kosten womöglich nicht zurückholen." }
+  ],
+  "quiz": {
+    "frage": "Wie viele Kunden versorgt Portland General Electric mit Strom?",
+    "optionen": ["Rund 96.000", "Rund 960.000", "Rund 9,6 Millionen"],
+    "richtig": 1,
+    "text": "Ende 2025 waren es rund 960.000 Kunden, fast alle davon Haushalte, alle im Bundesstaat Oregon."
+  },
+  "belege": [
+    { "titel": "Portland General Electric: Jahresbericht 2025 (Form 10-K, Kunden, Erlöse, Risiken)", "url": "https://www.sec.gov/Archives/edgar/data/784977/000119312526052750/por-20251231.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Portland General Electric: Ergebnisse Gesamtjahr 2025 (Pressemitteilung)", "url": "https://www.sec.gov/Archives/edgar/data/784977/000119312526052759/por-ex99_1.htm", "abgerufen": "2026-12-06" }
+  ]
+}

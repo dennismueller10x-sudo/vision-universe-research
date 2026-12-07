@@ -1,0 +1,48 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "CORZ",
+  "stand": "2026-12-06",
+  "hook": "Der Bitcoin-Schürfer, der seine Hallen an die *KI* vermietet.",
+  "satz": "Betreibt große Rechenzentren in den USA: Bisher schürft es dort vor allem Bitcoin, künftig vermietet es Platz und Strom für KI-Rechner.",
+  "karte": "Rechenzentren für Bitcoin und KI",
+  "bausteine": [
+    { "icon": "building", "name": "Rechenzentren" },
+    { "icon": "coin", "name": "Bitcoin" },
+    { "icon": "brain", "name": "KI-Miete" }
+  ],
+  "segmente": {
+    "gj": 2025,
+    "einheit": "Mio. $",
+    "items": [
+      { "name": "Colocation (KI)", "icon": "brain", "umsatz": 65.4, "gewinn": 19.7, "text": "Platz, Strom und Kühlung für KI-Rechner von Kunden. 65,4 Mio. $ Umsatz, 19,7 Mio. $ Bruttogewinn." },
+      { "name": "Eigenes Schürfen", "icon": "coin", "umsatz": 229.2, "gewinn": 10.3, "text": "Eigene Rechner schürfen Bitcoin. 229,2 Mio. $ Umsatz, aber nur 10,3 Mio. $ Bruttogewinn." },
+      { "name": "Schürfen für Kunden", "icon": "gear", "umsatz": 24.4, "gewinn": 7.8, "text": "Betrieb fremder Schürf-Rechner gegen Gebühr. 24,4 Mio. $ Umsatz, 7,8 Mio. $ Bruttogewinn." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent vom Umsatz der KI-Colocation kommen von einem einzigen Kunden?",
+    "antwort": 100,
+    "einheit": "%",
+    "text": "100 %: Laut Jahresbericht 2025 stammt der gesamte Colocation-Umsatz von CoreWeave."
+  },
+  "staerken": [
+    { "icon": "bolt", "titel": "Viel gesicherter Strom", "kurz": "920 MW für Kunden nutzbar.", "text": "Ende 2025 hatte Core Scientific zehn Rechenzentren in sieben US-Bundesstaaten mit 920 MW vermietbarer Leistung, brutto 1,4 GW." },
+    { "icon": "cal", "titel": "Lange Mietverträge", "kurz": "Rund 590 MW an CoreWeave vermietet.", "text": "Mit CoreWeave bestehen langfristige Verträge über rund 590 MW. Feste Zahlungen je Leistung machen den Umsatz planbarer als Bitcoin-Schürfen." },
+    { "icon": "chart", "titel": "KI-Sparte wächst", "kurz": "Umsatz fast verdreifacht.", "text": "Der Colocation-Umsatz stieg von 24,4 Mio. $ (2024) auf 65,4 Mio. $ (2025), die Bruttomarge von 11 % auf 30 %." }
+  ],
+  "risiken": [
+    { "icon": "users", "titel": "Ein Großkunde", "kurz": "CoreWeave ist die ganze KI-Sparte.", "text": "Die Colocation hängt laut Jahresbericht vollständig an CoreWeave. Fällt dieser Kunde aus oder zahlt nicht, trifft das den Kern der neuen Strategie." },
+    { "icon": "coin", "titel": "Bitcoin-Preis und Halving", "kurz": "Geschürfte Menge fiel um 65 %.", "text": "2025 schürfte die Firma 2.276 Bitcoin nach 6.595 im Vorjahr. Halving, höhere Schwierigkeit und weniger Rechner drücken den Ertrag." },
+    { "icon": "eye", "titel": "Schwäche in der Kontrolle", "kurz": "Frühere Zahlen wurden korrigiert.", "text": "Das Unternehmen meldet eine wesentliche Schwäche der internen Finanzkontrolle, die zu einer Korrektur früher veröffentlichter Abschlüsse führte." }
+  ],
+  "quiz": {
+    "frage": "Was geschah 2025 mit der geplanten Übernahme durch CoreWeave?",
+    "optionen": ["Sie wurde abgeschlossen", "Aktionäre lehnten sie ab", "Kartellamt verbot sie"],
+    "richtig": 1,
+    "text": "Die Aktionäre lehnten die Fusion am 30.10.2025 ab, der Vertrag wurde beendet. CoreWeave bleibt Kunde."
+  },
+  "belege": [
+    { "titel": "Core Scientific: Jahresbericht 2025 (Form 10-K, Segmente, Risiken)", "url": "https://www.sec.gov/Archives/edgar/data/1839341/000162828026013305/core-20251231.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Core Scientific: Ergebnis-Mitteilung viertes Quartal und Gesamtjahr 2025 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1839341/000162828026013214/q42025corescientificinc-ea.htm", "abgerufen": "2026-12-06" }
+  ]
+}

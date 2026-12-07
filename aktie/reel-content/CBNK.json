@@ -1,0 +1,49 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "CBNK",
+  "stand": "2026-12-06",
+  "hook": "Eine Regionalbank, die landesweit *Kreditkarten* zum Bonitätsaufbau ausgibt.",
+  "satz": "Capital Bancorp aus Rockville (Maryland) betreibt eine Geschäftsbank um Washington, die Kreditkartenmarke OpenSky und einen Dienst für staatlich verbürgte Kredite.",
+  "karte": "Bank mit Kreditkarten-Sparte",
+  "bausteine": [
+    { "icon": "bank", "name": "Geschäftsbank" },
+    { "icon": "card", "name": "OpenSky-Karten" },
+    { "icon": "shield", "name": "SBA-Kredite" }
+  ],
+  "segmente": {
+    "gj": 2025,
+    "einheit": "Mio. $",
+    "items": [
+      { "name": "Geschäftsbank", "icon": "bank", "umsatz": 140.0, "gewinn": 57.9, "text": "Kredite und Einlagen für Firmen von Raleigh bis Delaware. 140,0 Mio. $ Erträge, 57,9 Mio. $ Gewinn vor Steuern." },
+      { "name": "OpenSky", "icon": "card", "umsatz": 78.3, "gewinn": 14.6, "text": "Online-Kreditkarten, oft gegen Sicherheitsleistung. 78,3 Mio. $ Erträge, 14,6 Mio. $ Gewinn vor Steuern." },
+      { "name": "Windsor Advantage", "icon": "shield", "umsatz": 19.6, "gewinn": 5.1, "text": "Bearbeitet SBA- und USDA-Kredite für andere Banken. 19,6 Mio. $ Erträge, 5,1 Mio. $ Gewinn vor Steuern." },
+      { "name": "Baufinanzierung", "icon": "home", "umsatz": 7.3, "gewinn": -2.6, "text": "Vergibt Hypotheken zum Weiterverkauf. 7,3 Mio. $ Erträge, 2,6 Mio. $ Verlust vor Steuern." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "OpenSky hält nur rund 4 % der Bilanzsumme. Wie viel % der Erträge bringt die Kartensparte?",
+    "antwort": 32,
+    "einheit": "%",
+    "text": "78,3 von 245,2 Mio. $ Erträgen kamen 2025 von OpenSky, bei 140,9 Mio. $ von 3,61 Mrd. $ Bilanzsumme."
+  },
+  "staerken": [
+    { "icon": "star", "titel": "Rekordgewinn", "kurz": "57,2 Mio. $ im Jahr 2025.", "text": "Der Gewinn stieg 2025 von 31,0 auf 57,2 Mio. $, das sind 3,41 $ je Aktie." },
+    { "icon": "pct", "titel": "Hohe Zinsspanne", "kurz": "6,10 % Nettozinsmarge 2025.", "text": "Die Nettozinsmarge lag 2025 bei 6,10 %. Die hoch verzinsten Kreditkarten von OpenSky heben sie an." },
+    { "icon": "loop", "titel": "Mehrere Standbeine", "kurz": "Zinsen und Gebühren.", "text": "49,2 Mio. $ der 245,2 Mio. $ Erträge 2025 waren Gebühren, etwa aus Kartengebühren und der Kreditbearbeitung für andere Banken." }
+  ],
+  "risiken": [
+    { "icon": "down", "titel": "Kreditausfälle bei Karten", "kurz": "Kunden mit schwacher Bonität.", "text": "OpenSky richtet sich an Menschen ohne oder mit schlechter Kreditgeschichte. In einer schwachen Wirtschaft fallen mehr Karten aus." },
+    { "icon": "scale", "titel": "Staatliche Programme", "kurz": "Abhängig von SBA und USDA.", "text": "Ändern sich Regeln oder Mittel für staatlich verbürgte Kredite, leidet das Geschäft von Windsor Advantage und der Bank." },
+    { "icon": "lock", "titel": "Kartenbetrug", "kurz": "3,5 Mio. $ Verluste 2025.", "text": "Betrug und operative Fehler kosteten 2025 rund 3,5 Mio. $, fast alles im Kartengeschäft." }
+  ],
+  "quiz": {
+    "frage": "Für wen sind die OpenSky-Kreditkarten vor allem gedacht?",
+    "optionen": ["Firmenkunden", "Bonitätsaufbau", "Vielflieger"],
+    "richtig": 1,
+    "text": "OpenSky bietet Karten für Menschen ohne Bankzugang und für alle, die ihre Kreditwürdigkeit aufbauen wollen."
+  },
+  "belege": [
+    { "titel": "Capital Bancorp: Jahresbericht 2025 (Form 10-K, Segmentangaben)", "url": "https://www.sec.gov/Archives/edgar/data/1419536/000141953626000073/cbnk-20251231.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Capital Bancorp: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung, Exhibit 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/1419536/000141953626000006/earningsrelease12312025.htm", "abgerufen": "2026-12-06" }
+  ]
+}

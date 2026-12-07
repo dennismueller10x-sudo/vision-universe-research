@@ -1,0 +1,49 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "FDUS",
+  "stand": "2026-12-06",
+  "hook": "Eine Börsenfirma, die 103 *Mittelständlern* Geld leiht.",
+  "satz": "Eine US-Beteiligungsgesellschaft (BDC), die kleineren Mittelstandsfirmen Kredite gibt und sich teils an ihnen beteiligt.",
+  "karte": "Kreditgeber für Mittelständler",
+  "bausteine": [
+    { "icon": "bank", "name": "Kredite" },
+    { "icon": "chart", "name": "Beteiligungen" },
+    { "icon": "coin", "name": "Zinsen" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Zinsen", "icon": "pct", "anteil": 81, "text": "Laufende Zinsen auf die Kredite an Portfoliofirmen. 126,4 Mio. $." },
+      { "name": "Gebühren", "icon": "dollar", "anteil": 8, "text": "Gebühren bei Abschluss oder vorzeitiger Rückzahlung von Krediten. 12,2 Mio. $." },
+      { "name": "Zinsen als neue Schuld", "icon": "loop", "anteil": 7, "text": "Zinsen, die nicht bar gezahlt, sondern auf den Kredit aufgeschlagen werden (PIK). 10,9 Mio. $." },
+      { "name": "Zinsen auf Bargeld", "icon": "wallet", "anteil": 2, "text": "Zinsen auf noch nicht angelegtes Geld. 3,4 Mio. $." },
+      { "name": "Dividenden", "icon": "coin", "anteil": 2, "text": "Ausschüttungen aus Firmenbeteiligungen. 3,0 Mio. $." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent des Portfolios sind erstrangig besicherte Kredite?",
+    "antwort": 77,
+    "einheit": "%",
+    "text": "Ende 2025 waren 77,0 % des Portfolios (1.019,2 von 1.324,8 Mio. $ Marktwert) erstrangig besicherte Kredite."
+  },
+  "staerken": [
+    { "icon": "pin", "titel": "Breit gestreut", "kurz": "103 Firmen im Portfolio.", "text": "Ende 2025 hielt Fidus Kredite und Anteile an 103 Firmen aus Branchen wie Unternehmensdienste, Industrie, Handel und Gesundheit." },
+    { "icon": "shield", "titel": "Meist vorne in der Reihe", "kurz": "77 % erstrangige Kredite.", "text": "Erstrangige Kredite werden bei Problemen zuerst bedient. Ihr Anteil stieg von 65,8 % Ende 2024 auf 77,0 % Ende 2025." },
+    { "icon": "bank", "titel": "Günstiges Geld vom Staat", "kurz": "SBA-Darlehen mit festem Zins.", "text": "Zwei Tochterfonds dürfen von der US-Mittelstandsbehörde SBA garantierte Anleihen ausgeben. Diese sind meist günstiger als Bankkredite." }
+  ],
+  "risiken": [
+    { "icon": "down", "titel": "Konjunktur", "kurz": "Kleine Firmen leiden zuerst.", "text": "Ein Abschwung, Zölle oder Lieferprobleme können Portfoliofirmen in Zahlungsnot bringen. Dann drohen Ausfälle bei Zinsen und Rückzahlung." },
+    { "icon": "pct", "titel": "Sinkende Zinsen", "kurz": "75,3 % der Kredite mit variablem Zins.", "text": "Drei Viertel der Kredite sind an den Marktzins gekoppelt. Fällt er, sinken auch die Zinseinnahmen. Die Durchschnittsrendite lag Ende 2025 bei 12,6 %." },
+    { "icon": "users", "titel": "Externe Verwaltung", "kurz": "Gebühren an den Berater.", "text": "Fidus wird von Fidus Investment Advisors verwaltet und zahlt eine Grundgebühr von 1,75 % auf das Vermögen plus Erfolgsgebühren." }
+  ],
+  "quiz": {
+    "frage": "Woher stammt der größte Teil der Erträge?",
+    "optionen": ["Kursgewinne", "Zinsen auf Kredite", "Dividenden"],
+    "richtig": 1,
+    "text": "Laufende Zinsen brachten 2025 126,4 von 155,9 Mio. $ Erträgen, rund 81 %."
+  },
+  "belege": [
+    { "titel": "Fidus Investment: Jahresbericht 2025 (Form 10-K, Erträge und Portfolio)", "url": "https://www.sec.gov/Archives/edgar/data/1513363/000119312526076572/fdus-20251231.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Fidus Investment: Ergebnis viertes Quartal und Gesamtjahr 2025 (Pressemitteilung, Exhibit 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/1513363/000119312526076554/fdus-ex99_1.htm", "abgerufen": "2026-12-06" }
+  ]
+}

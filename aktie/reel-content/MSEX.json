@@ -1,0 +1,58 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "MSEX",
+  "stand": "2026-12-06",
+  "hook": "Ein Wasserversorger, der seit *1897* Leitungswasser liefert.",
+  "satz": "Ein regulierter Wasser- und Abwasserversorger in New Jersey und Delaware, der rund 131.000 Kunden versorgt und fremde Anlagen betreibt.",
+  "karte": "Wasserversorger an der Ostküste",
+  "bausteine": [
+    { "icon": "drop", "name": "Trinkwasser" },
+    { "icon": "factory", "name": "Abwasser" },
+    { "icon": "gear", "name": "Betrieb" }
+  ],
+  "segmente": {
+    "gj": 2025,
+    "einheit": "Mio. $",
+    "items": [
+      { "name": "Reguliert", "icon": "drop", "umsatz": 182.7, "gewinn": 40.3, "text": "Wasser und Abwasser zu staatlich genehmigten Tarifen. 182,7 Mio. $ Umsatz, 40,3 Mio. $ Nettogewinn." },
+      { "name": "Nicht reguliert", "icon": "gear", "umsatz": 13.0, "gewinn": 2.6, "text": "Betrieb fremder Wasseranlagen im Auftrag von Gemeinden und Firmen. 13,0 Mio. $ Umsatz, 2,6 Mio. $ Nettogewinn." }
+    ]
+  },
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Haushalte", "icon": "home", "anteil": 53, "text": "Wasser und Abwasser für Privathaushalte." },
+      { "name": "Gewerbe", "icon": "store", "anteil": 16, "text": "Geschäfte, Büros und andere gewerbliche Kunden." },
+      { "name": "Weiterverkauf", "icon": "truck", "anteil": 11, "text": "Wasserverkauf an andere Versorger und Gemeinden." },
+      { "name": "Feuerschutz", "icon": "shield", "anteil": 8, "text": "Bereitstellung von Löschwasser, etwa für Hydranten und Sprinkleranlagen." },
+      { "name": "Industrie", "icon": "factory", "anteil": 7, "text": "Wasser für Industriebetriebe." },
+      { "name": "Betriebsverträge", "icon": "gear", "anteil": 6, "text": "Betrieb und Wartung von Anlagen, die anderen gehören." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent seines Umsatzes investierte Middlesex 2025 in Leitungen und Anlagen?",
+    "antwort": 49,
+    "einheit": "%",
+    "text": "96,4 Mio. $ Investitionen bei 194,7 Mio. $ Umsatz: fast die Hälfte."
+  },
+  "staerken": [
+    { "icon": "drop", "titel": "Unverzichtbares Produkt", "kurz": "Wasser braucht jeder.", "text": "Haushalte brachten 2025 rund 53 % des Umsatzes. Wasser wird auch in schwachen Jahren gebraucht." },
+    { "icon": "scale", "titel": "Genehmigte Preise", "kurz": "Tarife werden staatlich festgelegt.", "text": "Im Februar 2026 genehmigte die Aufsicht in New Jersey 14,5 Mio. $ höhere Grundtarife, in Delaware gab es 2025 5,5 Mio. $ mehr." },
+    { "icon": "clock", "titel": "Lange Geschichte", "kurz": "Gegründet 1897.", "text": "Middlesex wurde 1897 als Wasserversorger gegründet und betreibt heute Netze in New Jersey und Delaware." }
+  ],
+  "risiken": [
+    { "icon": "scale", "titel": "Abhängig von der Aufsicht", "kurz": "Keine Garantie für höhere Tarife.", "text": "Höhere Preise müssen die Behörden genehmigen. Ob und in welcher Höhe sie das tun, ist laut Jahresbericht nicht sicher." },
+    { "icon": "flask", "titel": "Neue PFAS-Grenzwerte", "kurz": "Strengere Regeln für Chemikalien.", "text": "Die US-Umweltbehörde hat 2024 strengere Grenzwerte für PFAS-Chemikalien im Trinkwasser beschlossen. Das erfordert Messungen und Investitionen." },
+    { "icon": "dollar", "titel": "Hoher Kapitalbedarf", "kurz": "Investitionen fast halber Umsatz.", "text": "2025 flossen 96,4 Mio. $ in Leitungen und Anlagen. Dafür braucht die Firma Kredite: 2025 zahlte sie 14,3 Mio. $ Zinsen." }
+  ],
+  "quiz": {
+    "frage": "Woher stammt mehr als die Hälfte des Umsatzes?",
+    "optionen": ["Industrie", "Privathaushalte", "Betriebsverträge"],
+    "richtig": 1,
+    "text": "Privathaushalte brachten 2025 rund 52,7 % des Umsatzes."
+  },
+  "belege": [
+    { "titel": "Middlesex Water: Jahresbericht Form 10-K für 2025 (Sparten, Umsatzquellen, Tarife)", "url": "https://www.sec.gov/Archives/edgar/data/66004/000162828026009777/msex-20251231.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Middlesex Water: Ergebnisse 2025 (Pressemitteilung)", "url": "https://www.sec.gov/Archives/edgar/data/66004/000162828026009722/msex-202510kexx991.htm", "abgerufen": "2026-12-06" }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "GROY",
+  "stand": "2026-12-06",
+  "hook": "Eine Goldfirma, die selbst *keine* Mine betreibt.",
+  "satz": "Gold Royalty kauft Anteile an den Erlösen fremder Minen: Es zahlt einmal und bekommt dafür einen Teil der geförderten Metalle oder Umsätze.",
+  "karte": "Lizenzgeber für Gold- und Kupferminen",
+  "bausteine": [
+    { "icon": "gem", "name": "Royalties" },
+    { "icon": "loop", "name": "Streams" },
+    { "icon": "pin", "name": "Landverträge" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Royalties", "icon": "gem", "anteil": 40, "text": "Ein fester Prozentsatz vom Erlös fremder Minen, etwa 0,75 % bei Côté Gold." },
+      { "name": "Vorab-Royalties", "icon": "cal", "anteil": 24, "text": "Mindestzahlungen von Minen, die noch nicht oder nicht voll produzieren." },
+      { "name": "Streams", "icon": "loop", "anteil": 18, "text": "Recht auf Metall zu einem festen niedrigen Preis, etwa Kupfer aus Vareš." },
+      { "name": "Landverträge", "icon": "pin", "anteil": 9, "text": "Zahlungen von Firmen, die Grundstücke von Gold Royalty pachten oder erkunden." },
+      { "name": "Zinsen auf Goldkredit", "icon": "pct", "anteil": 9, "text": "Zinsen aus einem an den Goldpreis gekoppelten Darlehen." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Um wie viel % stieg der Gesamterlös (mit Landverträgen und Zinsen) 2025?",
+    "antwort": 38,
+    "einheit": "%",
+    "text": "Plus 38 % auf 17,8 Mio. $, obwohl die Menge in Goldunzen-Äquivalenten von 5.462 auf 5.173 sank."
+  },
+  "staerken": [
+    { "icon": "shield", "titel": "Keine Minenkosten", "kurz": "Andere tragen Bau und Betrieb.", "text": "Gold Royalty bekommt einen Anteil am Erlös, ohne Bergwerke zu bauen oder zu betreiben. Kostensteigerungen in der Mine tragen die Betreiber." },
+    { "icon": "gem", "titel": "Große Minen im Portfolio", "kurz": "Côté Gold: 399.800 Unzen.", "text": "Die Mine Côté Gold, an der Gold Royalty 0,75 % Royalty hält (teilweise Fläche), förderte 2025 rund 399.800 Unzen Gold." },
+    { "icon": "wallet", "titel": "Ohne Schulden", "kurz": "Kreditlinie nicht genutzt.", "text": "Ende 2025 hatte die Firma über 12 Mio. $ Bargeld und keine gezogenen Kredite. Die Kreditlinie wurde 2026 auf 150 Mio. $ erhöht." }
+  ],
+  "risiken": [
+    { "icon": "coin", "titel": "Abhängig vom Goldpreis", "kurz": "Erlös folgt dem Metallpreis.", "text": "Royalties und Streams bringen je Unze mehr oder weniger, je nachdem, wo Gold- und Kupferpreis stehen." },
+    { "icon": "factory", "titel": "Kein Einfluss auf Minen", "kurz": "Betreiber entscheiden allein.", "text": "Läuft eine Mine schlecht, kann Gold Royalty wenig tun. Die Mühle für das Borden-Erz lief 2025 unter Kapazität, Vareš stand bis Januar 2026 still." },
+    { "icon": "down", "titel": "Noch Verlust", "kurz": "4,1 Mio. $ Minus 2025.", "text": "Trotz Rekordumsatz von 15,6 Mio. $ schrieb Gold Royalty 2025 einen Nettoverlust von 4,1 Mio. $." }
+  ],
+  "quiz": {
+    "frage": "Wie verdient Gold Royalty sein Geld?",
+    "optionen": ["Eigene Goldminen", "Anteile an fremden Minen", "Goldhandel"],
+    "richtig": 1,
+    "text": "Gold Royalty hält Royalties und Streams an Minen anderer Firmen und betreibt selbst keine Mine."
+  },
+  "belege": [
+    { "titel": "Gold Royalty: Rekordumsatz und operativer Cashflow 2025 (SEC, Form 6-K, Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/1834026/000149315226011418/ex99-1.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Gold Royalty Reports Record Annual Revenue and Operating Cash Flows for 2025 (Barchart)", "url": "https://www.barchart.com/story/news/832229/gold-royalty-reports-record-annual-revenue-and-operating-cash-flows-for-2025-and-strong-outlook-for-growth-through-2030", "abgerufen": "2026-12-06" }
+  ]
+}

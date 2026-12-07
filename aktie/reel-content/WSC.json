@@ -1,0 +1,48 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "WSC",
+  "stand": "2026-12-06",
+  "hook": "Das Büro auf der Baustelle ist oft nur *gemietet*.",
+  "satz": "WillScot vermietet Bürocontainer, mobile Klassenräume und Lagercontainer in Nordamerika und liefert Möbel, Treppen und Aufbau gleich mit.",
+  "karte": "Vermieter von Containern und Mobilbüros",
+  "bausteine": [
+    { "icon": "building", "name": "Mobilbüros" },
+    { "icon": "box", "name": "Lagercontainer" },
+    { "icon": "truck", "name": "Lieferung" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Miete", "icon": "key", "anteil": 77, "text": "Monatsmiete für Container und Mobilbüros samt Zubehör wie Möbel und Treppen. 1.749,0 Mio. $." },
+      { "name": "Lieferung und Aufbau", "icon": "truck", "anteil": 17, "text": "Anliefern, Aufstellen und späteres Abholen der Einheiten. 388,9 Mio. $." },
+      { "name": "Verkauf neuer Einheiten", "icon": "store", "anteil": 3, "text": "Neue Container und Module, die in den Besitz der Kunden übergehen. 77,9 Mio. $." },
+      { "name": "Verkauf Mietflotte", "icon": "coin", "anteil": 3, "text": "Gebrauchte Einheiten aus der eigenen Mietflotte. 65,6 Mio. $." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent seiner Mobilbüros hatte WillScot 2025 im Schnitt vermietet?",
+    "antwort": 60,
+    "einheit": "%",
+    "text": "Die Auslastung der Mobilbüros lag 2025 bei 59,9 %, nach 61,9 % im Jahr davor."
+  },
+  "staerken": [
+    { "icon": "clock", "titel": "Langlebige Mietflotte", "kurz": "Module halten oft über 20 Jahre.", "text": "Ein Mobilbüro kann über seine Lebensdauer viele Male vermietet werden und behält laut Bericht im Schnitt mehr als die Hälfte seines Werts." },
+    { "icon": "pin", "titel": "Dichtes Netz", "kurz": "Rund 260 Standorte.", "text": "Von etwa 260 Niederlassungen in den USA, Kanada und Mexiko aus beliefert WillScot Baustellen, Schulen, Industrie und Behörden." },
+    { "icon": "up", "titel": "Steigende Mieten", "kurz": "Plus 4,9 % je Mobilbüro.", "text": "Die durchschnittliche Monatsmiete für ein Mobilbüro stieg 2025 auf 1.243 $. Zubehör wie Möbel und Rampen bringt zusätzlich Umsatz." }
+  ],
+  "risiken": [
+    { "icon": "building", "titel": "Abhängig vom Bau", "kurz": "Weniger Baustellen, weniger Miete.", "text": "Weniger neue Gewerbebauten wegen hoher Zinsen senkten 2025 die vermieteten Einheiten um 11,3 %. Der Umsatz fiel um 4,8 %." },
+    { "icon": "bank", "titel": "Hohe Schulden", "kurz": "3,6 Mrd. $ langfristige Kredite.", "text": "Das Geschäft braucht viel Kapital für die Flotte. Ende 2025 standen 3,6 Mrd. $ langfristige Schulden einem Eigenkapital von 0,9 Mrd. $ gegenüber." },
+    { "icon": "down", "titel": "Umbau kostet", "kurz": "Verlust von 53 Mio. $ in 2025.", "text": "WillScot gibt Flächen auf und mustert rund 53.000 Einheiten aus. Darin lagen Kosten von 361,9 Mio. $, die 2025 zu einem Verlust führten." }
+  ],
+  "quiz": {
+    "frage": "Womit verdient WillScot den größten Teil seines Umsatzes?",
+    "optionen": ["Container-Handel", "Container vermieten", "Container bauen"],
+    "richtig": 1,
+    "text": "Rund drei Viertel des Umsatzes kamen 2025 aus der Miete, nur etwa 6 % aus Verkäufen."
+  },
+  "belege": [
+    { "titel": "WillScot Holdings: Jahresbericht 2025 (Form 10-K, Umsatzarten, Auslastung, Netzumbau)", "url": "https://www.sec.gov/Archives/edgar/data/1647088/000164708826000011/wsc-20251231.htm", "abgerufen": "2026-12-06" },
+    { "titel": "SEC EDGAR: Jahresberichte von WillScot (Form 10-K)", "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=WSC&type=10-K", "abgerufen": "2026-12-06" }
+  ]
+}

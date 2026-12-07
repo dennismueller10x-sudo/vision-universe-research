@@ -1,0 +1,48 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "RGR",
+  "stand": "2026-12-06",
+  "hook": "Ein Waffenhersteller, der keine Waffe *selbst* an Endkunden verkauft.",
+  "satz": "Sturm, Ruger & Co. baut Gewehre, Pistolen und Revolver in den USA und verkauft sie über lizenzierte Großhändler an Waffenhändler.",
+  "karte": "Amerikanischer Waffenhersteller",
+  "bausteine": [
+    { "icon": "factory", "name": "Fertigung" },
+    { "icon": "truck", "name": "Großhandel" },
+    { "icon": "gear", "name": "Gussteile" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Gewehre", "icon": "star", "anteil": 62, "text": "338,2 Mio. $, darunter Unterhebelrepetierer der Marke Marlin." },
+      { "name": "Pistolen", "icon": "shield", "anteil": 26, "text": "141,9 Mio. $ mit Selbstladepistolen für Klein- und Zentralfeuer." },
+      { "name": "Revolver", "icon": "loop", "anteil": 7, "text": "39,2 Mio. $, deutlich weniger als 54,8 Mio. $ im Vorjahr." },
+      { "name": "Übriges", "icon": "dots", "anteil": 5, "text": "Weitere Waffenumsätze sowie Gussteile für andere Firmen." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel % der Waffenverkäufe gingen 2025 an die drei größten Großhändler?",
+    "antwort": 67,
+    "einheit": "%",
+    "text": "Lipsey's kam auf 27 %, Sports South auf 22 % und Davidson's auf 18 % der Waffenverkäufe."
+  },
+  "staerken": [
+    { "icon": "star", "titel": "Breite Produktpalette", "kurz": "Gewehre, Pistolen, Revolver.", "text": "Ruger deckt Jagd, Sport und Selbstschutz ab und führt zusätzlich die Marken Marlin und Glenfield." },
+    { "icon": "factory", "titel": "Eigene Gießerei", "kurz": "Teile aus eigenem Guss.", "text": "Ruger stellt Stahlguss- und Spritzgussteile aus Metall selbst her, vor allem für die eigenen Waffen. Das macht unabhängiger von Zulieferern." },
+    { "icon": "up", "titel": "Mehr Gewehre", "kurz": "Gewehrumsatz plus 9 %.", "text": "Der Umsatz mit Gewehren stieg 2025 von 310,2 auf 338,2 Mio. $ und trug damit fast zwei Drittel des Geschäfts." }
+  ],
+  "risiken": [
+    { "icon": "truck", "titel": "Wenige Großkunden", "kurz": "Drei Händler: zwei Drittel.", "text": "Drei Großhändler nahmen 2025 rund 67 % der Waffen ab. Kauft einer davon weniger, fehlt sofort viel Umsatz." },
+    { "icon": "scale", "titel": "Strenge Regeln", "kurz": "Waffenrecht kann sich ändern.", "text": "Herstellung und Verkauf von Waffen sind stark reguliert. Neue Gesetze können Produkte einschränken oder die Nachfrage verändern." },
+    { "icon": "down", "titel": "Operativer Verlust", "kurz": "Minus 12,3 Mio. $ im Jahr 2025.", "text": "2025 drehte das operative Ergebnis von 31,6 Mio. $ Gewinn auf 12,3 Mio. $ Verlust, unter anderem wegen Umbaukosten und eines Zukaufs." }
+  ],
+  "quiz": {
+    "frage": "Was bringt Ruger den meisten Umsatz?",
+    "optionen": ["Pistolen", "Revolver", "Gewehre"],
+    "richtig": 2,
+    "text": "Gewehre brachten 2025 rund 62 % des Umsatzes, Pistolen 26 %."
+  },
+  "belege": [
+    { "titel": "Sturm, Ruger & Co.: Jahresbericht 2025 (Form 10-K, Umsatz nach Waffenart, Großkunden)", "url": "https://www.sec.gov/Archives/edgar/data/95029/000117494726000243/rgr-20251231.htm", "abgerufen": "2026-12-06" },
+    { "titel": "SEC EDGAR: Einreichung Form 10-K 2025 von Sturm, Ruger & Co.", "url": "https://www.sec.gov/Archives/edgar/data/95029/000117494726000243/0001174947-26-000243-index.htm", "abgerufen": "2026-12-06" }
+  ]
+}

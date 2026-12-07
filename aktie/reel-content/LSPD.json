@@ -1,0 +1,47 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "LSPD",
+  "stand": "2026-12-06",
+  "hook": "Die Kasse ist nur der Anfang: Das meiste Geld bringt das *Bezahlen*.",
+  "satz": "Ein kanadischer Software-Anbieter für Kassensysteme, der Läden und Restaurants auch die Kartenzahlung abwickelt.",
+  "karte": "Kassen-Software mit Zahlungsdienst",
+  "bausteine": [
+    { "icon": "store", "name": "Kassensystem" },
+    { "icon": "card", "name": "Zahlungen" },
+    { "icon": "cloud", "name": "Software-Abo" }
+  ],
+  "geldquellen": {
+    "gj": 2026,
+    "items": [
+      { "name": "Transaktionen", "icon": "card", "anteil": 66, "text": "Gebühren für Kartenzahlungen und andere Vorgänge über Lightspeed. 815,1 Mio. $ im Geschäftsjahr bis März 2026." },
+      { "name": "Abos", "icon": "cloud", "anteil": 30, "text": "Monatliche Gebühren für die Kassen- und Verwaltungs-Software. 370,7 Mio. $." },
+      { "name": "Hardware und Sonstiges", "icon": "box", "anteil": 3, "text": "Kassengeräte, Kartenleser und Zubehör. 41,3 Mio. $." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Lightspeed ist als Software-Firma bekannt. Wie viel Prozent vom Umsatz kommen aus Transaktionen?",
+    "antwort": 66,
+    "einheit": "%",
+    "text": "815,1 von 1.227,0 Mio. $ Umsatz kamen im Geschäftsjahr 2026 aus Transaktionen, nur 30 % aus Abos."
+  },
+  "staerken": [
+    { "icon": "loop", "titel": "Fester Abo-Sockel", "kurz": "Kunden zahlen jeden Monat.", "text": "370,7 Mio. $ Abo-Umsatz im Geschäftsjahr 2026, 8 % mehr als im Vorjahr. Wer sein Geschäft auf einer Kasse aufbaut, wechselt selten." },
+    { "icon": "up", "titel": "Zahlungen wachsen schnell", "kurz": "Plus 17 % im Geschäftsjahr 2026.", "text": "Der Transaktionsumsatz stieg auf 815,1 Mio. $. Lightspeed verdient an jedem Einkauf mit, der über seine Kasse bezahlt wird." },
+    { "icon": "users", "titel": "Viele Standorte", "kurz": "Rund 150.000 Kundenstandorte.", "text": "Läden und Restaurants vor allem in Nordamerika und Europa nutzen das System. Davon gehören rund 97.000 zu den Wachstumsfeldern der Firma." }
+  ],
+  "risiken": [
+    { "icon": "down", "titel": "Noch Verluste", "kurz": "144,4 Mio. $ Nettoverlust.", "text": "Im Geschäftsjahr bis März 2026 stand trotz 14 % mehr Umsatz ein Nettoverlust von 144,4 Mio. $. Das bereinigte EBITDA lag bei 72,5 Mio. $." },
+    { "icon": "users", "titel": "Starke Konkurrenz", "kurz": "Viele Kassen- und Zahlungsanbieter.", "text": "Um kleine Händler und Gastronomen werben viele Anbieter von Kassen und Zahlungsdiensten. Das drückt auf Preise und Gebühren." },
+    { "icon": "cart", "titel": "Abhängig vom Konsum", "kurz": "Weniger Einkäufe, weniger Gebühren.", "text": "Transaktionsgebühren hängen davon ab, wie viel in den Läden und Restaurants der Kunden umgesetzt wird. Geben Verbraucher weniger aus, sinkt dieser Umsatz." }
+  ],
+  "quiz": {
+    "frage": "Was bringt Lightspeed den meisten Umsatz?",
+    "optionen": ["Software-Abos", "Zahlungsabwicklung", "Kassengeräte"],
+    "richtig": 1,
+    "text": "Transaktionen wie Kartenzahlungen brachten im Geschäftsjahr 2026 rund zwei Drittel des Umsatzes."
+  },
+  "belege": [
+    { "titel": "Lightspeed: Ergebnisse viertes Quartal und Geschäftsjahr 2026 (Form 6-K, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/0001823306/000182330626000024/earningsreleasefy26q4.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Lightspeed: Fourth Quarter and Full Year 2026 Financial Results (Mitteilung)", "url": "https://www.lightspeedhq.com/news/lightspeed-announces-fourth-quarter-and-full-year-2026-financial-results-and-provides-outlook-for-fiscal-2027/", "abgerufen": "2026-12-06" }
+  ]
+}

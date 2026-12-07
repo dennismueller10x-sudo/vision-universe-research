@@ -1,0 +1,48 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "TCBK",
+  "stand": "2026-12-06",
+  "hook": "Eine Bank mit Filialen *im Supermarkt*.",
+  "satz": "TriCo Bancshares ist die Holding der Tri Counties Bank aus Chico, die in Kalifornien Einlagen sammelt und Kredite an Firmen und Privatleute vergibt.",
+  "karte": "Regionalbank aus Kalifornien",
+  "bausteine": [
+    { "icon": "wallet", "name": "Einlagen" },
+    { "icon": "building", "name": "Kredite" },
+    { "icon": "card", "name": "Gebühren" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Zinsüberschuss", "icon": "pct", "anteil": 84, "text": "Zinsen aus Krediten und Anleihen minus Zinsen auf Einlagen: 350,8 Mio. $." },
+      { "name": "Kontogebühren", "icon": "wallet", "anteil": 7, "text": "Kontogebühren, sonstige Servicegebühren und Hypotheken-Service: 27,9 Mio. $." },
+      { "name": "Karten und Geldautomaten", "icon": "card", "anteil": 6, "text": "Gebühren aus Kartenzahlungen und Geldautomaten: 25,5 Mio. $." },
+      { "name": "Sonstige Erträge", "icon": "dots", "anteil": 4, "text": "Unter anderem Vermögensverwaltung, Kreditverkäufe und Lebensversicherungen: 14,9 Mio. $." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Welcher Anteil aller Kredite von TriCo sind Gewerbeimmobilien-Kredite?",
+    "antwort": 68,
+    "einheit": "%",
+    "text": "Ende 2025 waren 68,3 % der Kredite über 7,1 Mrd. $ an Gewerbeimmobilien vergeben."
+  },
+  "staerken": [
+    { "icon": "pin", "titel": "Dichtes Filialnetz", "kurz": "68 Filialen in 32 Bezirken.", "text": "65 klassische Filialen, 3 Filialen in Supermärkten und 9 Kreditbüros in 32 Bezirken Kaliforniens. Die Bank besteht seit 1975." },
+    { "icon": "wallet", "titel": "Viele zinsfreie Einlagen", "kurz": "2,5 Mrd. $ ohne Zinskosten.", "text": "Von 8,3 Mrd. $ Einlagen lagen Ende 2025 rund 2,5 Mrd. $ auf Konten ohne Verzinsung. Das hält die Finanzierung günstig." },
+    { "icon": "up", "titel": "Höhere Zinsmarge", "kurz": "3,89 % statt 3,71 %.", "text": "Die Zinsmarge stieg 2025 auf 3,89 %, der Zinsüberschuss wuchs um 5,8 % auf 351,9 Mio. $ (steuerbereinigt)." }
+  ],
+  "risiken": [
+    { "icon": "building", "titel": "Gewerbeimmobilien", "kurz": "Gut zwei Drittel der Kredite.", "text": "68,3 % der Kredite sind an Gewerbeimmobilien vergeben. Fallen deren Werte oder Mieten, können Kreditausfälle steigen." },
+    { "icon": "pin", "titel": "Nur Kalifornien", "kurz": "Eine Region, ein Wirtschaftsraum.", "text": "Das Geschäft hängt an der Wirtschaft Kaliforniens. Rezession, Dürre oder Waldbrände dort treffen viele Kunden gleichzeitig." },
+    { "icon": "shield", "titel": "Folgen eines Cyberangriffs", "kurz": "Klagen nach dem Angriff 2023.", "text": "Im Februar 2023 erbeuteten Angreifer Daten aus Systemen der Bank. Daraus folgten Sammelklagen und behördliche Anfragen." }
+  ],
+  "quiz": {
+    "frage": "Woher stammt der größte Teil der Erträge von TriCo?",
+    "optionen": ["Kontogebühren", "Zinsüberschuss", "Vermögensverwaltung"],
+    "richtig": 1,
+    "text": "2025 kamen 350,8 von 419,2 Mio. $ Erträgen aus dem Zinsüberschuss, also rund 84 %."
+  },
+  "belege": [
+    { "titel": "TriCo Bancshares: Jahresbericht Form 10-K für das Geschäftsjahr 2025 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/356171/000035617126000010/tcbk-20251231.htm", "abgerufen": "2026-12-06" },
+    { "titel": "TriCo Bancshares: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Mitteilung, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/356171/000035617126000003/tcbk-202512318xkearningsre.htm", "abgerufen": "2026-12-06" }
+  ]
+}

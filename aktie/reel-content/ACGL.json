@@ -1,0 +1,49 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "ACGL",
+  "stand": "2026-12-06",
+  "hook": "Der Versicherer, der andere *Versicherer* versichert.",
+  "satz": "Ein Spezialversicherer mit Sitz auf Bermuda, der Firmen, andere Versicherer und Hypothekenbanken gegen Schäden absichert.",
+  "karte": "Spezial- und Rückversicherer",
+  "bausteine": [
+    { "icon": "shield", "name": "Versicherung" },
+    { "icon": "loop", "name": "Rückversich." },
+    { "icon": "home", "name": "Hypotheken" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Rückversicherung", "icon": "loop", "anteil": 41, "text": "Übernimmt Risiken anderer Versicherer. 8,1 Mrd. $ verdiente Prämien, 1,56 Mrd. $ Versicherungsergebnis." },
+      { "name": "Versicherung", "icon": "shield", "anteil": 39, "text": "Spezialpolicen für Unternehmen. 7,8 Mrd. $ verdiente Prämien, 0,38 Mrd. $ Versicherungsergebnis." },
+      { "name": "Kapitalerträge", "icon": "bank", "anteil": 8, "text": "Zinsen und Dividenden auf die angelegten Prämiengelder, 1,6 Mrd. $." },
+      { "name": "Hypothekenversicherung", "icon": "home", "anteil": 6, "text": "Schützt Kreditgeber, wenn Hauskäufer ausfallen. 1,2 Mrd. $ Prämien, 1,0 Mrd. $ Versicherungsergebnis." },
+      { "name": "Sonstiges", "icon": "dots", "anteil": 6, "text": "Realisierte Anlagegewinne, Ergebnis aus Beteiligungen und übrige Erträge." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Hypothekensparte: Wie viel von 100 $ Prämie gingen für Schäden und Kosten hinaus?",
+    "antwort": 15,
+    "einheit": "$",
+    "text": "Die Schaden-Kosten-Quote der Hypothekensparte lag 2025 bei 14,6 %. Der Rest blieb als Versicherungsergebnis."
+  },
+  "staerken": [
+    { "icon": "scale", "titel": "Drei Standbeine", "kurz": "Kapital fließt dorthin, wo es lohnt.", "text": "Versicherung, Rückversicherung und Hypothekenversicherung folgen verschiedenen Zyklen. Arch kann das Geschäft dort ausbauen, wo die Preise gerade gut sind." },
+    { "icon": "home", "titel": "Ertragreiche Hypothekensparte", "kurz": "Kleine Sparte, großes Ergebnis.", "text": "Aus 1,2 Mrd. $ Prämien wurden 2025 rund 1,0 Mrd. $ Versicherungsergebnis, bei einer Schaden-Kosten-Quote von nur 14,6 %." },
+    { "icon": "pct", "titel": "Rückversicherung mit Gewinn", "kurz": "Schaden-Kosten-Quote 80,8 %.", "text": "In der Rückversicherung gingen 2025 nur 80,8 % der Prämien für Schäden und Kosten hinaus. Das ergab 1,56 Mrd. $ Versicherungsergebnis." }
+  ],
+  "risiken": [
+    { "icon": "bolt", "titel": "Naturkatastrophen", "kurz": "Ein Hurrikan kann Milliarden kosten.", "text": "Als Rückversicherer trägt Arch große Schäden anderer Versicherer mit. Ein schweres Sturm- oder Erdbebenjahr kann das Ergebnis stark drücken." },
+    { "icon": "home", "titel": "Häusermarkt und Arbeitslosigkeit", "kurz": "Mehr Ausfälle in einer Krise.", "text": "Steigt die Arbeitslosigkeit oder fallen die Hauspreise deutlich, können mehr Kreditnehmer ausfallen. Dann schrumpft das Ergebnis der Hypothekensparte." },
+    { "icon": "down", "titel": "Preiszyklus", "kurz": "Viel Kapital drückt die Prämien.", "text": "Nach guten Jahren drängt mehr Kapital in den Markt und die Preise sinken. 2025 gingen die gebuchten Prämien der Rückversicherung um 1,7 % zurück." }
+  ],
+  "quiz": {
+    "frage": "Welche Sparte hatte 2025 das größte Versicherungsergebnis?",
+    "optionen": ["Versicherung", "Hypotheken", "Rückversicherung"],
+    "richtig": 2,
+    "text": "Die Rückversicherung kam auf 1,56 Mrd. $, die Hypothekensparte auf 1,0 Mrd. $, die Versicherung auf 0,38 Mrd. $."
+  },
+  "belege": [
+    { "titel": "Arch Capital Group: Jahresbericht 2025 (Form 10-K, Sparten und Erlöse)", "url": "https://www.sec.gov/Archives/edgar/data/947484/000094748426000017/acgl-20251231.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Arch Capital Group: Ergebnisse viertes Quartal 2025 (Mitteilung)", "url": "https://www.sec.gov/Archives/edgar/data/947484/000094748426000010/ex-991release123125.htm", "abgerufen": "2026-12-06" }
+  ]
+}

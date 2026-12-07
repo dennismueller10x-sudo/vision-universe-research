@@ -1,0 +1,49 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "MAR",
+  "stand": "2026-12-06",
+  "hook": "Der Hotelriese, dem fast keines seiner Hotels *gehört*.",
+  "satz": "Marriott vergibt seine Hotelmarken an Eigentümer, betreibt Häuser in deren Auftrag und kassiert dafür Gebühren.",
+  "karte": "Hotelmarken gegen Gebühr",
+  "bausteine": [
+    { "icon": "star", "name": "Marken" },
+    { "icon": "key", "name": "Franchise" },
+    { "icon": "users", "name": "Bonvoy" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Erstattete Kosten", "icon": "loop", "anteil": 73, "text": "Hoteleigentümer erstatten Marriott Löhne und andere Kosten. Das läuft durch die Bücher und bringt kaum Gewinn." },
+      { "name": "Franchise-Gebühren", "icon": "key", "anteil": 13, "text": "Eigentümer führen ihr Hotel selbst unter einer Marriott-Marke und zahlen dafür Gebühren." },
+      { "name": "Eigene Hotels u. a.", "icon": "building", "anteil": 6, "text": "Einnahmen aus den wenigen eigenen und gepachteten Häusern und weitere Erlöse." },
+      { "name": "Grundgebühr Betrieb", "icon": "gear", "anteil": 5, "text": "Marriott führt das Hotel im Auftrag des Eigentümers und erhält dafür eine Grundgebühr." },
+      { "name": "Erfolgsgebühr", "icon": "up", "anteil": 3, "text": "Zusätzliche Gebühr, wenn ein von Marriott geführtes Hotel gut verdient." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent vom Umsatz sind nur erstattete Kosten der Hoteleigentümer?",
+    "antwort": 73,
+    "einheit": "%",
+    "text": "19,2 von 26,2 Mrd. $ Umsatz waren 2025 erstattete Kosten. Die Gebühren selbst lagen bei 5,4 Mrd. $."
+  },
+  "staerken": [
+    { "icon": "key", "titel": "Wenig eigenes Kapital nötig", "kurz": "Die Gebäude zahlen andere.", "text": "Von 9.805 Häusern sind nur 51 eigene oder gepachtete. Bau und Unterhalt tragen die Eigentümer, Marriott erhält Gebühren." },
+    { "icon": "users", "titel": "Großes Treueprogramm", "kurz": "Fast 271 Millionen Mitglieder.", "text": "Mitglieder von Marriott Bonvoy buchen oft direkt bei Marriott. Das macht die Marken für Hoteleigentümer attraktiv." },
+    { "icon": "building", "titel": "Viele Hotels in Planung", "kurz": "Fast 610.000 Zimmer in der Pipeline.", "text": "Ende 2025 waren 4.056 weitere Häuser mit fast 610.000 Zimmern vertraglich geplant oder im Bau. Jedes eröffnete Haus bringt neue Gebühren." }
+  ],
+  "risiken": [
+    { "icon": "plane", "titel": "Abhängig von der Reiselust", "kurz": "In Krisen bleiben Zimmer leer.", "text": "Die Gebühren hängen an Zimmerpreisen und Auslastung. In einer Rezession oder Pandemie sinken beide, und damit die Einnahmen." },
+    { "icon": "search", "titel": "Macht der Buchungsportale", "kurz": "Portale verlangen Provision.", "text": "Viele Gäste suchen über Portale wie Booking.com oder Expedia. Buchungen dort kosten die Hotels Provision und lockern die Bindung an die Marke." },
+    { "icon": "lock", "titel": "Gästedaten als Angriffsziel", "kurz": "Hunderte Millionen Kundenkonten.", "text": "Marriott speichert Daten sehr vieler Gäste. Ein Datenleck kann Bußgelder, Klagen und Vertrauensverlust nach sich ziehen." }
+  ],
+  "quiz": {
+    "frage": "Wie viele seiner 9.805 Häuser besitzt oder pachtet Marriott?",
+    "optionen": ["51", "rund 2.000", "rund 7.600"],
+    "richtig": 0,
+    "text": "Nur 51. Rund 7.600 laufen über Franchise und Lizenz, rund 2.000 führt Marriott im Auftrag."
+  },
+  "belege": [
+    { "titel": "Marriott International: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Form 8-K, Anlage 99)", "url": "https://www.sec.gov/Archives/edgar/data/1048286/000104828626000005/mar-2025q4xex99earningsrel.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Marriott International Reports Fourth Quarter and Full Year 2025 Results (Investor Relations)", "url": "https://marriott.gcs-web.com/news-releases/news-release-details/marriott-international-reports-fourth-quarter-and-full-year-2025", "abgerufen": "2026-12-06" }
+  ]
+}

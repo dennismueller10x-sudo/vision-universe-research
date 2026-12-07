@@ -1,0 +1,49 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "MRTN",
+  "stand": "2026-12-06",
+  "hook": "Eine Spedition, die vor allem *gekühlte* Lebensmittel fährt.",
+  "satz": "Ein US-Transportunternehmen aus Wisconsin, das mit rund 2.650 Zugmaschinen temperaturempfindliche Waren wie Lebensmittel und Getränke fährt.",
+  "karte": "Kühltransporte in den USA",
+  "bausteine": [
+    { "icon": "truck", "name": "Lkw-Flotte" },
+    { "icon": "food", "name": "Kühlware" },
+    { "icon": "users", "name": "Feste Kunden" }
+  ],
+  "segmente": {
+    "gj": 2025,
+    "einheit": "Mio. $",
+    "items": [
+      { "name": "Truckload", "icon": "truck", "umsatz": 421.7, "gewinn": 0.8, "text": "Einzelne Ladungen für viele Kunden. 421,7 Mio. $ Umsatz, nur 0,8 Mio. $ operativer Gewinn." },
+      { "name": "Dedicated", "icon": "users", "umsatz": 278.4, "gewinn": 16.7, "text": "Lkw und Fahrer fest für einen Kunden. 278,4 Mio. $ Umsatz, 16,7 Mio. $ operativer Gewinn." },
+      { "name": "Brokerage", "icon": "dots", "umsatz": 149.8, "gewinn": 7.2, "text": "Vermittlung von Ladungen an fremde Spediteure. 149,8 Mio. $ Umsatz, 7,2 Mio. $ operativer Gewinn." },
+      { "name": "Intermodal", "icon": "loop", "umsatz": 33.7, "gewinn": -1.9, "text": "Transport per Bahn und Lkw, zum 30.09.2025 verkauft. 33,7 Mio. $ Umsatz, 1,9 Mio. $ Verlust." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel vom operativen Gewinn 2025 kam aus Dedicated, den festen Kundenflotten?",
+    "antwort": 73,
+    "einheit": "%",
+    "text": "16,7 von 22,9 Mio. $ operativem Gewinn kamen 2025 aus Dedicated, obwohl die Sparte nur 32 % vom Umsatz brachte."
+  },
+  "staerken": [
+    { "icon": "food", "titel": "Spezialgebiet Kühlung", "kurz": "Lebensmittel müssen immer fahren.", "text": "Marten ist auf temperaturgeführte Transporte von Lebensmitteln, Getränken und Konsumgütern spezialisiert. Diese Waren werden auch in schwachen Zeiten gebraucht." },
+    { "icon": "lock", "titel": "Feste Kundenflotten", "kurz": "Dedicated bringt stabile Erträge.", "text": "In der Sparte Dedicated fahren Lkw und Fahrer fest für einzelne Kunden. Sie brachte 2025 den größten Teil des Gewinns." },
+    { "icon": "gear", "titel": "Vier Standbeine", "kurz": "Fahren und Vermitteln.", "text": "Neben eigenen Lkw vermittelt Marten Ladungen an fremde Spediteure. So kann das Unternehmen mehr Aufträge annehmen als die eigene Flotte fährt." }
+  ],
+  "risiken": [
+    { "icon": "down", "titel": "Schwacher Frachtmarkt", "kurz": "Umsatz sank um rund 8 %.", "text": "Der Umsatz fiel 2025 von 963,7 auf 883,7 Mio. $, der Nettogewinn von 26,9 auf 17,4 Mio. $." },
+    { "icon": "pct", "titel": "Dünne Marge", "kurz": "Truckload fast ohne Gewinn.", "text": "Die größte Sparte Truckload verdiente 2025 auf 421,7 Mio. $ Umsatz nur 0,8 Mio. $. Steigende Kosten schlagen schnell durch." },
+    { "icon": "drop", "titel": "Diesel und Löhne", "kurz": "Kosten, die schwer zu steuern sind.", "text": "Treibstoff, Fahrerlöhne, Versicherung und neue Lkw machen den Großteil der Kosten aus und schwanken mit dem Markt." }
+  ],
+  "quiz": {
+    "frage": "Welche Sparte hat Marten 2025 verkauft?",
+    "optionen": ["Truckload", "Intermodal", "Brokerage"],
+    "richtig": 1,
+    "text": "Das Intermodal-Geschäft (Bahn und Lkw) wurde zum 30. September 2025 an Hub Group verkauft."
+  },
+  "belege": [
+    { "titel": "Marten Transport: Ergebnisse viertes Quartal und Gesamtjahr 2025 (8-K, Pressemitteilung mit Sparten)", "url": "https://www.sec.gov/Archives/edgar/data/799167/000143774926002192/ex_910928.htm", "abgerufen": "2026-12-06" },
+    { "titel": "FreightWaves: Marten's fourth quarter was better than the third", "url": "https://www.freightwaves.com/news/martens-fourth-quarter-was-better-than-the-third", "abgerufen": "2026-12-06" }
+  ]
+}

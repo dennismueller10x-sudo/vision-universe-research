@@ -1,0 +1,49 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "TMDX",
+  "stand": "2026-12-06",
+  "hook": "Ein Medizintechniker mit eigener *Flugzeugflotte* für Spenderorgane.",
+  "satz": "TransMedics hält Spenderorgane in einer Maschine warm und durchblutet und bringt sie mit eigenen Flugzeugen und Teams zur Klinik.",
+  "karte": "Organtransport als Komplettdienst",
+  "bausteine": [
+    { "icon": "heart", "name": "Organ-Box OCS" },
+    { "icon": "users", "name": "Entnahmeteams" },
+    { "icon": "plane", "name": "Flugdienst" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Leber", "icon": "health", "anteil": 76, "text": "Transplantationen mit dem Leber-System, fast alle in den USA. 460,5 Mio. $ Umsatz." },
+      { "name": "Herz", "icon": "heart", "anteil": 21, "text": "Spenderherzen, die im Gerät weiterschlagen. 126,0 Mio. $ Umsatz, davon 14,2 Mio. $ außerhalb der USA." },
+      { "name": "Lunge", "icon": "drop", "anteil": 2, "text": "Das älteste, aber kleinste Organ-System. 14,9 Mio. $ Umsatz." },
+      { "name": "Sonstige Dienste", "icon": "dots", "anteil": 1, "text": "Dienstleistungen ohne Bezug zu einer OCS-Transplantation, 4,1 Mio. $." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "TransMedics hat Systeme für Lunge, Herz und Leber. Wie viel Prozent vom Umsatz bringt die Leber?",
+    "antwort": 76,
+    "einheit": "%",
+    "text": "460,5 von 605,5 Mio. $ Umsatz kamen 2025 aus Leber-Transplantationen."
+  },
+  "staerken": [
+    { "icon": "heart", "titel": "Organe bleiben warm", "kurz": "Statt auf Eis zu liegen.", "text": "Das OCS versorgt das Organ während des Transports mit Blut und Nährstoffen. Kühlboxen von Wettbewerbern wie Paragonix setzen dagegen auf Kälte." },
+    { "icon": "plane", "titel": "Alles aus einer Hand", "kurz": "Gerät, Team und Flug.", "text": "Im National OCS Program übernimmt TransMedics Entnahme, Gerät und Transport. Ende 2025 gehörten dem Unternehmen dafür 22 eigene Flugzeuge." },
+    { "icon": "up", "titel": "Schnelles Wachstum", "kurz": "Umsatz plus 37 % in 2025.", "text": "Der Umsatz stieg von 441,5 Mio. $ (2024) auf 605,5 Mio. $. In den USA gab es 5.139 OCS-Fälle nach 3.735 im Vorjahr." }
+  ],
+  "risiken": [
+    { "icon": "box", "titel": "Ein Produkt, ein Organ", "kurz": "Die Leber trägt drei Viertel.", "text": "Fast der ganze Umsatz hängt am OCS und vor allem an Leber-Transplantationen in den USA. Ein Rückschlag dort träfe das ganze Geschäft." },
+    { "icon": "shield", "titel": "Strenge Zulassung", "kurz": "FDA und Behörden im Ausland.", "text": "Medizinprodukte brauchen Zulassungen. Neue Systeme, etwa für Nieren, müssen erst Studien bestehen; Auflagen können Verkauf und Werbung einschränken." },
+    { "icon": "search", "titel": "Leerverkäufer-Bericht", "kurz": "Vorwürfe vom Januar 2025.", "text": "Nach einem kritischen Bericht eines Leerverkäufers ließ das Unternehmen seine Geschäftspraktiken unabhängig prüfen. Das kostete 2025 zusätzliche Rechts- und Beraterkosten." }
+  ],
+  "quiz": {
+    "frage": "Wie viele eigene Flugzeuge hatte TransMedics Ende 2025?",
+    "optionen": ["2 Flugzeuge", "22 Flugzeuge", "220 Flugzeuge"],
+    "richtig": 1,
+    "text": "22 Flugzeuge fliegen Spenderorgane und Ärzteteams durch die USA, gewartet in Dallas."
+  },
+  "belege": [
+    { "titel": "TransMedics: Jahresbericht 2025 (Form 10-K, Umsatz nach Organ und Land, Flugzeuge)", "url": "https://www.sec.gov/Archives/edgar/data/1756262/000119312526067032/tmdx-20251231.htm", "abgerufen": "2026-12-06" },
+    { "titel": "TransMedics: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung)", "url": "https://investors.transmedics.com/news-releases/news-release-details/transmedics-reports-fourth-quarter-and-full-year-2025-financial", "abgerufen": "2026-12-06" },
+    { "titel": "TransMedics Reports Fourth Quarter and Full Year 2025 Financial Results (Seeking Alpha)", "url": "https://seekingalpha.com/pr/20412057", "abgerufen": "2026-12-06" }
+  ]
+}

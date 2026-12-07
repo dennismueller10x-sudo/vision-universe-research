@@ -1,0 +1,59 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "VMI",
+  "stand": "2026-12-06",
+  "hook": "Mehr als ein Drittel des Umsatzes sind *Strommasten*.",
+  "satz": "Ein Stahlverarbeiter aus Nebraska, der Masten für Strom, Licht und Mobilfunk baut und Bewässerungsanlagen für Felder liefert.",
+  "karte": "Masten und Bewässerung",
+  "bausteine": [
+    { "icon": "bolt", "name": "Strommasten" },
+    { "icon": "antenna", "name": "Masten" },
+    { "icon": "drop", "name": "Bewässerung" }
+  ],
+  "segmente": {
+    "gj": 2025,
+    "einheit": "Mio. $",
+    "items": [
+      { "name": "Infrastruktur", "icon": "bolt", "umsatz": 3089.7, "gewinn": 430.2, "text": "Masten für Strom, Licht, Verkehr und Mobilfunk, dazu Verzinkung. 3.089,7 Mio. $ Umsatz, 430,2 Mio. $ Sparten-Gewinn." },
+      { "name": "Landwirtschaft", "icon": "drop", "umsatz": 1014.4, "gewinn": 92.1, "text": "Kreisberegnung der Marke Valley mit Ersatzteilen und Technik. 1.014,4 Mio. $ Umsatz, 92,1 Mio. $ Sparten-Gewinn." }
+    ]
+  },
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Strom-Infrastruktur", "icon": "bolt", "anteil": 37, "text": "Masten und Strukturen für Stromleitungen und Umspannwerke. 1.511 Mio. $ Umsatz." },
+      { "name": "Bewässerung", "icon": "drop", "anteil": 22, "text": "Kreis- und Linearberegnung für Äcker samt Ersatzteilen." },
+      { "name": "Licht und Verkehr", "icon": "car", "anteil": 20, "text": "Masten für Straßenlaternen, Ampeln und Verkehrsschilder." },
+      { "name": "Beschichtung", "icon": "shield", "anteil": 9, "text": "Verzinken und Lackieren von Stahl gegen Rost, auch für fremde Kunden." },
+      { "name": "Mobilfunk", "icon": "antenna", "anteil": 8, "text": "Masten und Bauteile für Funknetze, 2025 um 25 % gewachsen." },
+      { "name": "Agrartechnik", "icon": "chip", "anteil": 2, "text": "Sensoren und Software zur Steuerung der Bewässerung." },
+      { "name": "Solar", "icon": "leaf", "anteil": 2, "text": "Gestelle für Solarparks, 2025 fast halbiert." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent seines Umsatzes macht Valmont außerhalb der USA?",
+    "antwort": 28,
+    "einheit": "%",
+    "text": "Rund 28 % des Umsatzes 2025 kamen von Kunden außerhalb der USA, der Rest aus dem Heimatmarkt."
+  },
+  "staerken": [
+    { "icon": "bolt", "titel": "Ausbau der Stromnetze", "kurz": "Versorger investieren ins Netz.", "text": "Der Umsatz mit Strommasten stieg 2025 um 10,4 %. Versorger bauen Leitungen aus, auch wegen des Strombedarfs neuer Rechenzentren." },
+    { "icon": "users", "titel": "Großes Händlernetz", "kurz": "Rund 400 Standorte im Ausland.", "text": "Die Valley-Bewässerung wird über Händler verkauft, die Anlagen planen, aufbauen und warten. International sind es etwa 400 Standorte in über 60 Ländern." },
+    { "icon": "factory", "titel": "Eigene Verzinkerei", "kurz": "Stahl, Formen und Rostschutz aus einer Hand.", "text": "Valmont formt den Stahl und verzinkt ihn selbst. Das schützt Masten jahrzehntelang vor Rost und bringt zusätzlich Aufträge von fremden Kunden." }
+  ],
+  "risiken": [
+    { "icon": "leaf", "titel": "Abhängig vom Agrarmarkt", "kurz": "Bauern investieren nicht jedes Jahr.", "text": "Der Agrarumsatz sank 2025 auf 1.014 Mio. $ nach 1.077 Mio. $. Bei schwachen Ernteerlösen schieben Landwirte neue Anlagen auf." },
+    { "icon": "scale", "titel": "Rückstellungen in Brasilien", "kurz": "Rechtsstreit und Kreditausfälle.", "text": "Im vierten Quartal 2025 buchte Valmont 27,5 Mio. $ für Rechtsrisiken und Kreditausfälle im brasilianischen Agrargeschäft." },
+    { "icon": "coin", "titel": "Stahl- und Zinkpreise", "kurz": "Rohstoffe und Zölle bestimmen Kosten.", "text": "Wichtigste Rohstoffe sind Stahl und Zink. Laut Jahresbericht können Zölle auf Ware aus Kanada, China und Mexiko die Einkaufspreise erhöhen." }
+  ],
+  "quiz": {
+    "frage": "Welche Produktlinie bringt Valmont den meisten Umsatz?",
+    "optionen": ["Bewässerung", "Strom-Infrastruktur", "Mobilfunkmasten"],
+    "richtig": 1,
+    "text": "Strom-Infrastruktur brachte 2025 rund 1,5 Mrd. $, das sind 37 % vom Umsatz. Bewässerung folgt mit 22 %."
+  },
+  "belege": [
+    { "titel": "Valmont Industries: Jahresbericht 2025 (Form 10-K, Sparten und Produktlinien)", "url": "https://www.sec.gov/Archives/edgar/data/102729/000010272926000007/vmi-20251227x10k.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Valmont: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung)", "url": "https://investors.valmont.com/news-releases/news-release-details/valmont-reports-fourth-quarter-gaap-eps-905-and-adjusted-eps-492", "abgerufen": "2026-12-06" }
+  ]
+}

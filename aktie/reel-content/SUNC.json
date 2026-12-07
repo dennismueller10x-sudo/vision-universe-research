@@ -1,0 +1,49 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "SUNC",
+  "stand": "2026-12-06",
+  "hook": "Über 15 Mrd. Gallonen Sprit im Jahr – und seit 2025 eine eigene *Raffinerie*.",
+  "satz": "Hält Anteile am Treibstoff-Verteiler Sunoco LP und weist dessen Geschäft aus: Sprit für Tankstellen, Pipelines, Tanklager und eine Raffinerie.",
+  "karte": "Treibstoff-Verteiler mit Pipelines",
+  "bausteine": [
+    { "icon": "drop", "name": "Treibstoff" },
+    { "icon": "loop", "name": "Pipelines" },
+    { "icon": "factory", "name": "Tanklager" }
+  ],
+  "segmente": {
+    "gj": 2025,
+    "einheit": "Mio. $",
+    "items": [
+      { "name": "Treibstoff-Verteilung", "icon": "drop", "umsatz": 23862, "gewinn": 990, "text": "Sprit für rund 11.000 Tankstellen, Händler und Firmenkunden in Amerika und Europa. 990 Mio. $ bereinigtes EBITDA." },
+      { "name": "Pipelines", "icon": "loop", "umsatz": 729, "gewinn": 718, "text": "Rund 14.000 Meilen Leitungen für Kraftstoffe, Rohöl und Ammoniak. 718 Mio. $ bereinigtes EBITDA." },
+      { "name": "Tanklager", "icon": "factory", "umsatz": 433, "gewinn": 299, "text": "83 Tanklager, die vor allem für den eigenen Konzern arbeiten. Außenumsatz 433 Mio. $, 299 Mio. $ bereinigtes EBITDA." },
+      { "name": "Raffinerie", "icon": "gear", "umsatz": 177, "gewinn": 40, "text": "Raffinerie Burnaby in Kanada, seit Ende Oktober 2025 im Konzern. 40 Mio. $ bereinigtes EBITDA." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Die Treibstoff-Verteilung bringt 95 % des Umsatzes. Wie viel Prozent vom Sparten-EBITDA?",
+    "antwort": 48,
+    "einheit": "%",
+    "text": "990 von 2.047 Mio. $ bereinigtem Sparten-EBITDA kamen 2025 aus der Verteilung. Pipelines verdienen je Dollar Umsatz viel mehr."
+  },
+  "staerken": [
+    { "icon": "star", "titel": "Größter freier Verteiler", "kurz": "Nach eigenen Angaben Nr. 1 in Amerika.", "text": "Sunoco sieht sich als größten unabhängigen Treibstoff-Verteiler Amerikas und beliefert Marken wie Sunoco, Ultramar und Pioneer." },
+    { "icon": "loop", "titel": "Eigene Infrastruktur", "kurz": "Pipelines und über 160 Tanklager.", "text": "Leitungen bringen Gebühren je transportiertem Barrel, Tanklager Gebühren für Lagerplatz und Durchsatz. 2025 kamen so über 1 Mrd. $ bereinigtes EBITDA zusammen." },
+    { "icon": "users", "titel": "Großer Partner", "kurz": "Energy Transfer steht dahinter.", "text": "Der Pipeline-Konzern Energy Transfer besitzt den Komplementär von Sunoco und kontrolliert die Verwaltung von SunocoCorp." }
+  ],
+  "risiken": [
+    { "icon": "bank", "titel": "Hohe Schulden", "kurz": "13,39 Mrd. $ Schulden bei Sunoco.", "text": "Ende 2025 hatte Sunoco 13,39 Mrd. $ Schulden, davon rund 3,65 Mrd. $ aus der Übernahme von Parkland. 2025 lag der Netto-Zinsaufwand bei 541 Mio. $." },
+    { "icon": "gear", "titel": "Große Übernahme", "kurz": "Parkland muss integriert werden.", "text": "Mit Parkland kamen 26 Länder, eine Raffinerie und neue Gesetze dazu. Die Integration ist laut Bericht komplex, teuer und zeitaufwendig." },
+    { "icon": "key", "titel": "Wenig Mitsprache", "kurz": "Energy Transfer kontrolliert.", "text": "SunocoCorp wird von einer Gesellschaft geführt, die Energy Transfer gehört. Deren Interessen können von denen anderer Anteilseigner abweichen." }
+  ],
+  "quiz": {
+    "frage": "Wie viel Treibstoff verteilt Sunoco pro Jahr?",
+    "optionen": ["über 1,5 Mrd. Gallonen", "über 15 Mrd. Gallonen", "über 150 Mrd. Gallonen"],
+    "richtig": 1,
+    "text": "Sunoco verteilt jährlich über 15 Mrd. Gallonen an rund 11.000 Standorte, Händler und Firmenkunden."
+  },
+  "belege": [
+    { "titel": "SunocoCorp LLC: Jahresbericht 2025 (Form 10-K, Sparten, Schulden, Risiken)", "url": "https://www.sec.gov/Archives/edgar/data/2089661/000208966126000016/sunc-20251231.htm", "abgerufen": "2026-12-06" },
+    { "titel": "SEC EDGAR: SunocoCorp LLC, Jahresberichte (Form 10-K)", "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002089661&type=10-K", "abgerufen": "2026-12-06" }
+  ]
+}

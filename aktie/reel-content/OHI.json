@@ -1,0 +1,48 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "OHI",
+  "stand": "2026-12-06",
+  "hook": "Ein Vermieter, dessen Mieter fast alle *Pflegeheime* sind.",
+  "satz": "Omega Healthcare Investors besitzt Pflegeheime und Seniorenresidenzen in den USA und Großbritannien und vermietet sie langfristig an Betreiber.",
+  "karte": "Vermieter von Pflegeheimen",
+  "bausteine": [
+    { "icon": "health", "name": "Pflegeheime" },
+    { "icon": "key", "name": "Mieten" },
+    { "icon": "bank", "name": "Darlehen" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Mieten", "icon": "key", "anteil": 84, "text": "Miete und weitergereichte Grundsteuer der Betreiber: 1.002,0 Mio. $." },
+      { "name": "Immobilienkredite", "icon": "bank", "anteil": 11, "text": "Zinsen aus Darlehen, die mit Immobilien besichert sind: 134,6 Mio. $." },
+      { "name": "Sonstige Kredite", "icon": "coin", "anteil": 3, "text": "Zinsen aus Darlehen an Betreiber ohne Immobilie als Sicherheit: 40,5 Mio. $." },
+      { "name": "Sonstiges", "icon": "dots", "anteil": 1, "text": "Übrige Erträge: 13,0 Mio. $." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent vom Umsatz 2025 kamen aus Mieten?",
+    "antwort": 84,
+    "einheit": "%",
+    "text": "1.002,0 von 1.190,1 Mio. $ Umsatz waren Mieten und Grundsteuer-Erstattungen. Der Rest kam vor allem aus Zinsen."
+  },
+  "staerken": [
+    { "icon": "up", "titel": "Viel investiert", "kurz": "1,09 Mrd. $ neue Anlagen 2025.", "text": "2025 investierte Omega 1,09 Mrd. $, davon 680,1 Mio. $ in den Kauf von Immobilien." },
+    { "icon": "health", "titel": "Ältere Bevölkerung", "kurz": "Mehr Menschen brauchen Pflege.", "text": "Pflegeheime werden gebraucht, solange Menschen im Alter Hilfe brauchen. Das trägt die Nachfrage nach den Gebäuden." },
+    { "icon": "pct", "titel": "Günstige Schulden", "kurz": "Im Schnitt 4,2 % Zinsen.", "text": "Ende 2025 hatte Omega 4,3 Mrd. $ Schulden zu einem gewichteten Zins von 4,2 % und 1,8 Mrd. $ ungenutzten Kreditrahmen." }
+  ],
+  "risiken": [
+    { "icon": "down", "titel": "Betreiber in Schieflage", "kurz": "Genesis im Insolvenzverfahren.", "text": "Der Betreiber Genesis Healthcare beantragte im Juli 2025 Gläubigerschutz nach Chapter 11. Bis Januar 2026 zahlte er Miete und Zinsen vollständig." },
+    { "icon": "scale", "titel": "Staatliche Kassen", "kurz": "Pflege wird viel öffentlich bezahlt.", "text": "Pflegeheime leben in den USA zu einem großen Teil von Medicaid und Medicare. Kürzen diese, wird es für Betreiber schwerer, die Miete zu zahlen." },
+    { "icon": "bank", "titel": "Zinsen", "kurz": "Wachstum läuft über Kredite.", "text": "Neue Käufe werden mit Schulden und neuen Aktien bezahlt. Steigen die Zinsen, werden Zukäufe und Anschlusskredite teurer." }
+  ],
+  "quiz": {
+    "frage": "Wer betreibt die Pflegeheime von Omega?",
+    "optionen": ["Omega selbst", "Mietende Betreiber", "Der Staat"],
+    "richtig": 1,
+    "text": "Omega besitzt die Gebäude. Betrieben werden sie von Pflegefirmen, die Miete an Omega zahlen."
+  },
+  "belege": [
+    { "titel": "Omega Reports Fourth Quarter and Full Year 2025 Results and Recent Developments (Unternehmensmitteilung)", "url": "https://www.omegahealthcare.com/investors/news-events/press-releases/detail/340", "abgerufen": "2026-12-06" },
+    { "titel": "Omega Reports Fourth Quarter and Full Year 2025 Results (Business Wire)", "url": "https://www.businesswire.com/news/home/20260204217588/en/Omega-Reports-Fourth-Quarter-and-Full-Year-2025-Results-and-Recent-Deve", "abgerufen": "2026-12-06" }
+  ]
+}

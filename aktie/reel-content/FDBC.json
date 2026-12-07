@@ -1,0 +1,49 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "FDBC",
+  "stand": "2026-12-06",
+  "hook": "Eine Bank aus Pennsylvania, die seit *1903* Kredite vergibt.",
+  "satz": "Fidelity D & D Bancorp ist die Holding der Fidelity Deposit and Discount Bank mit 21 Filialen im Nordosten von Pennsylvania.",
+  "karte": "Regionalbank in Pennsylvania",
+  "bausteine": [
+    { "icon": "bank", "name": "Kredite" },
+    { "icon": "wallet", "name": "Einlagen" },
+    { "icon": "key", "name": "Vermögen" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Zinsüberschuss", "icon": "pct", "anteil": 78, "text": "72,7 Mio. $: Zinsen aus Krediten und Anleihen minus Zinsen, die die Bank für Einlagen zahlt." },
+      { "name": "Konto und Kredit", "icon": "card", "anteil": 6, "text": "5,8 Mio. $ aus Gebühren für Girokonten und Kredite." },
+      { "name": "Kartengebühren", "icon": "card", "anteil": 6, "text": "5,3 Mio. $ Gebühren, wenn Kunden mit ihrer Debitkarte bezahlen." },
+      { "name": "Vermögensverwaltung", "icon": "key", "anteil": 6, "text": "5,3 Mio. $ aus Treuhand- und Finanzdienstleistungen." },
+      { "name": "Sonstiges", "icon": "dots", "anteil": 4, "text": "Unter anderem Erträge aus Lebensversicherungen der Bank und Gewinne aus Kreditverkäufen." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent der Erträge kommen aus dem Zinsgeschäft?",
+    "antwort": 78,
+    "einheit": "%",
+    "text": "72,7 von 93,2 Mio. $ Erträgen 2025 waren Zinsüberschuss. Der Rest waren Gebühren und andere Erträge."
+  },
+  "staerken": [
+    { "icon": "clock", "titel": "Lange Geschichte", "kurz": "Bankgeschäft seit 1903.", "text": "Die Bank bietet seit über 120 Jahren Konten und Kredite in der Region Scranton und Wilkes-Barre an." },
+    { "icon": "shield", "titel": "Wenige Problemkredite", "kurz": "0,08 % der Bilanz notleidend.", "text": "Ende 2025 lagen notleidende Vermögenswerte bei nur 0,08 % der Bilanzsumme, nach 0,30 % ein Jahr zuvor." },
+    { "icon": "up", "titel": "Mehr Zinsüberschuss", "kurz": "Plus 10,8 Mio. $ im Jahr 2025.", "text": "Der Zinsüberschuss stieg 2025 von 61,9 auf 72,7 Mio. $. Der Gewinn lag bei 28,2 Mio. $." }
+  ],
+  "risiken": [
+    { "icon": "pin", "titel": "Eine Region", "kurz": "Abhängig von Nordost-Pennsylvania.", "text": "Anders als große Banken ist Fidelity kaum gestreut. Eine Schwäche der Wirtschaft in der Region trifft die Bank direkt." },
+    { "icon": "building", "titel": "Gewerbeimmobilien", "kurz": "43 % der Kredite.", "text": "Kredite für Gewerbeimmobilien machten Ende 2025 43 % aller Kredite aus. Fallen Immobilienwerte, steigen die Ausfallrisiken." },
+    { "icon": "pct", "titel": "Zinsen", "kurz": "Einlagen kosten viel Zins.", "text": "2025 zahlte die Bank 46,8 Mio. $ Zinsen auf Einlagen. Ändern sich die Zinsen, verschiebt sich die Marge." }
+  ],
+  "quiz": {
+    "frage": "Wie viele Filialen hatte die Bank Ende 2025?",
+    "optionen": ["8 Filialen", "21 Filialen", "65 Filialen"],
+    "richtig": 1,
+    "text": "21 Filialen mit vollem Angebot, elf davon im Eigentum, zehn gemietet."
+  },
+  "belege": [
+    { "titel": "Fidelity D & D Bancorp: Jahresbericht 2025 (Form 10-K, Erträge, Filialen, Kredite)", "url": "https://www.sec.gov/Archives/edgar/data/1098151/000143774926008215/fdbc20260301_10k.htm", "abgerufen": "2026-12-06" },
+    { "titel": "SEC EDGAR: Einreichungen von Fidelity D & D Bancorp", "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1098151&type=10-K", "abgerufen": "2026-12-06" }
+  ]
+}

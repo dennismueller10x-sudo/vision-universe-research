@@ -1,0 +1,48 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "VRSK",
+  "stand": "2026-12-06",
+  "hook": "Versicherer rechnen mit *Daten*, die ihnen gar nicht gehören.",
+  "satz": "Verisk sammelt Schadens- und Risikodaten der Versicherungsbranche und vermietet daraus Statistiken, Vertragsmuster und Prüfprogramme.",
+  "karte": "Datenlieferant der Versicherer",
+  "bausteine": [
+    { "icon": "chart", "name": "Risikodaten" },
+    { "icon": "loop", "name": "Abos" },
+    { "icon": "shield", "name": "Betrugsprüfung" }
+  ],
+  "segmente": {
+    "gj": 2025,
+    "einheit": "Mrd. $",
+    "items": [
+      { "name": "Risikoprüfung", "icon": "chart", "umsatz": 2.18, "text": "Daten, Vertragsmuster und Katastrophenmodelle, mit denen Versicherer Risiken einstufen. 2,18 Mrd. $ Umsatz." },
+      { "name": "Schadenbearbeitung", "icon": "shield", "umsatz": 0.89, "text": "Programme für Betrugserkennung und die Schätzung von Gebäudeschäden. 0,89 Mrd. $ Umsatz." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Von 100 $ Umsatz: Wie viele bleiben als bereinigtes Betriebsergebnis (EBITDA)?",
+    "antwort": 56,
+    "einheit": "$",
+    "text": "Die bereinigte EBITDA-Marge lag 2025 bei 56,2 %, nach 54,7 % im Jahr 2024."
+  },
+  "staerken": [
+    { "icon": "gem", "titel": "Daten der ganzen Branche", "kurz": "Schwer nachzubauen.", "text": "Versicherer liefern ihre Schadensdaten an Verisk und bekommen dafür Auswertungen über die ganze Branche. Ein neuer Anbieter müsste diesen Bestand erst aufbauen." },
+    { "icon": "loop", "titel": "Abos statt Einzelaufträge", "kurz": "84 % im vierten Quartal.", "text": "Im vierten Quartal 2025 kamen 84 % vom Umsatz aus Abos. Dieser Teil wuchs um 7,7 %, gerechnet ohne Zukäufe und Währungseffekte." },
+    { "icon": "pct", "titel": "Hohe Marge", "kurz": "56,2 % bereinigte EBITDA-Marge.", "text": "Sind die Daten einmal gesammelt, kostet ein weiterer Kunde wenig. 2025 lag der Umsatz bei 3,07 Mrd. $, 6,6 % über dem Vorjahr." }
+  ],
+  "risiken": [
+    { "icon": "users", "titel": "Eine einzige Kundenbranche", "kurz": "Alles hängt an Versicherern.", "text": "Verisk berichtet nur noch das Versicherungsgeschäft. Schließen sich Versicherer zusammen oder sparen sie, gibt es keinen Ausgleich aus anderen Branchen." },
+    { "icon": "leaf", "titel": "Wetter bewegt den Umsatz", "kurz": "Wenig Stürme, weniger Aufträge.", "text": "Das Geschäft je Schadensfall hängt an Unwettern. Im vierten Quartal 2025 sank dieser Teil des Umsatzes um 6,5 %, das Management nannte sehr wenig Wetterschäden." },
+    { "icon": "scale", "titel": "Regeln für Daten", "kurz": "Strenge Vorgaben zum Datenschutz.", "text": "Das Geschäft beruht auf der Auswertung großer Datenmengen. Schärfere Regeln zu Datenschutz oder zur Nutzung in der Tarifberechnung können es einschränken." }
+  ],
+  "quiz": {
+    "frage": "Wer sind die wichtigsten Kunden von Verisk?",
+    "optionen": ["Banken", "Versicherer", "Autohersteller"],
+    "richtig": 1,
+    "text": "Der gesamte Umsatz von 3,07 Mrd. $ kam 2025 aus dem Versicherungsgeschäft."
+  },
+  "belege": [
+    { "titel": "Verisk: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung)", "url": "https://www.verisk.com/company/newsroom/verisk-reports-fourth-quarter-and-full-year-2025-financial-results/", "abgerufen": "2026-12-06" },
+    { "titel": "Verisk Reports Fourth-Quarter and Full-Year 2025 Financial Results (Seeking Alpha, Pressemitteilung)", "url": "https://seekingalpha.com/pr/20403331", "abgerufen": "2026-12-06" },
+    { "titel": "Verisk: Pressemitteilung zum Gesamtjahr 2025 (PDF)", "url": "https://s29.q4cdn.com/767340216/files/doc_news/Verisk-Reports-Fourth-Quarter-and-Full-Year-2025-Financial-Results-2026.pdf", "abgerufen": "2026-12-06" }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "LGND",
+  "stand": "2026-12-06",
+  "hook": "Verdient an Medikamenten, die *andere* Firmen vermarkten.",
+  "satz": "Ligand finanziert und lizenziert Wirkstoffe und erhält dafür Lizenzgebühren auf Medikamente seiner Partner. Dazu kommt der Hilfsstoff Captisol.",
+  "karte": "Lizenzgeber für Medikamente",
+  "bausteine": [
+    { "icon": "pct", "name": "Lizenzen" },
+    { "icon": "flask", "name": "Captisol" },
+    { "icon": "users", "name": "Partner" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Lizenzgebühren", "icon": "pct", "anteil": 60, "text": "161,0 Mio. $ als Anteil am Umsatz von Medikamenten, die Partner vermarkten." },
+      { "name": "Vertragserlöse", "icon": "key", "anteil": 25, "text": "66,9 Mio. $, vor allem einmalig aus der Abspaltung und Lizenzvergabe rund um Pelthos." },
+      { "name": "Captisol", "icon": "flask", "anteil": 15, "text": "40,2 Mio. $ aus dem Verkauf eines Hilfsstoffs, der Wirkstoffe besser löslich und haltbar macht." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Um wie viel Prozent stiegen Ligands Lizenzgebühren 2025?",
+    "antwort": 48,
+    "einheit": "%",
+    "text": "Die Lizenzgebühren stiegen von 108,8 auf 161,0 Mio. $, ein Plus von 48 %."
+  },
+  "staerken": [
+    { "icon": "users", "titel": "Viele Partner", "kurz": "Andere tragen Vertrieb und Marketing.", "text": "Zum Wachstum 2025 trugen vor allem Filspari von Travere, Qarziba von Recordati sowie Capvaxive und Ohtuvayre von Merck bei." },
+    { "icon": "wallet", "titel": "Schlankes Modell", "kurz": "Kein eigener Medikamentenvertrieb.", "text": "Ligand erhält einen Anteil am Umsatz der Partner, ohne selbst Fabriken oder Vertriebsteams für diese Medikamente zu bezahlen." },
+    { "icon": "flask", "titel": "Captisol als Baustein", "kurz": "Hilfsstoff für fremde Arzneien.", "text": "Captisol ist ein chemisch veränderter Zucker-Ring (Cyclodextrin), der Wirkstoffe löslicher und stabiler macht. Hersteller beziehen ihn von Ligand." }
+  ],
+  "risiken": [
+    { "icon": "users", "titel": "Abhängig von Partnern", "kurz": "Weniger Absatz, weniger Gebühren.", "text": "Ligand hat kaum Einfluss darauf, wie gut Partner ihre Medikamente vermarkten. Schwächere Verkäufe treffen direkt die Lizenzgebühren." },
+    { "icon": "dots", "titel": "Einmaleffekte im Umsatz", "kurz": "2025 half die Pelthos-Abspaltung.", "text": "Ohne den Pelthos-Effekt nennt Ligand für 2025 rund 240 Mio. $ Kernumsatz statt 268,1 Mio. $. Solche Einmalerlöse wiederholen sich nicht." },
+    { "icon": "clock", "titel": "Schwankende Bestellungen", "kurz": "Captisol-Umsatz springt.", "text": "Der Captisol-Umsatz stieg 2025 von 30,9 auf 40,2 Mio. $, laut Ligand wegen des Zeitpunkts von Kundenbestellungen." }
+  ],
+  "quiz": {
+    "frage": "Womit verdient Ligand das meiste Geld?",
+    "optionen": ["Lizenzgebühren", "Eigene Medikamente", "Captisol"],
+    "richtig": 0,
+    "text": "Lizenzgebühren brachten 2025 mit 161,0 Mio. $ rund 60 % des Umsatzes."
+  },
+  "belege": [
+    { "titel": "Ligand: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung, SEC 8-K)", "url": "https://www.sec.gov/Archives/edgar/data/886163/000088616326000003/q42025earningsrelease_ex991.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Barchart: Ligand Reports Fourth Quarter and Full Year 2025 Financial Results", "url": "https://www.barchart.com/story/news/438152/ligand-reports-fourth-quarter-and-full-year-2025-financial-results", "abgerufen": "2026-12-06" }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "HEI-A",
+  "stand": "2026-12-06",
+  "hook": "Flugzeugteile wie vom Hersteller, nur nicht *vom* Hersteller.",
+  "satz": "Heico baut zugelassene Ersatzteile für Flugzeuge, repariert Bauteile für Airlines und fertigt Spezialelektronik für Luftfahrt, Raumfahrt und Verteidigung.",
+  "karte": "Ersatzteile für Flugzeuge",
+  "bausteine": [
+    { "icon": "plane", "name": "Ersatzteile" },
+    { "icon": "gear", "name": "Reparatur" },
+    { "icon": "chip", "name": "Elektronik" }
+  ],
+  "segmente": {
+    "gj": 2025,
+    "einheit": "Mrd. $",
+    "items": [
+      { "name": "Flight Support", "icon": "plane", "umsatz": 3.117, "gewinn": 0.750, "text": "Ersatzteile, Reparaturen und Teilehandel für Flugzeuge. 3,12 Mrd. $ Umsatz, 750 Mio. $ operativer Gewinn." },
+      { "name": "Elektronik (ETG)", "icon": "chip", "umsatz": 1.413, "gewinn": 0.325, "text": "Spezialelektronik für Luftfahrt, Raumfahrt, Verteidigung und Medizin. 1,41 Mrd. $ Umsatz, 325 Mio. $ operativer Gewinn." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel vom Umsatz bringt das Geschäft rund um Flugzeug-Ersatzteile?",
+    "antwort": 70,
+    "einheit": "%",
+    "text": "Die Flight Support Group stand im Geschäftsjahr 2025 für rund 70 % des Umsatzes, die Elektroniksparte für 30 %."
+  },
+  "staerken": [
+    { "icon": "pct", "titel": "Hohe Marge", "kurz": "Rund 23 $ Gewinn je 100 $ Umsatz.", "text": "Aus 4,49 Mrd. $ Umsatz wurden im Geschäftsjahr 2025 rund 1,02 Mrd. $ operativer Gewinn. Die Flugzeugsparte kam auf 24,1 % Marge." },
+    { "icon": "lock", "titel": "Zulassung als Hürde", "kurz": "Jedes Teil braucht eine Genehmigung.", "text": "Ersatzteile für Flugzeuge müssen von der Luftfahrtbehörde zugelassen sein. Das dauert und hält neue Anbieter fern." },
+    { "icon": "loop", "titel": "Flugzeuge brauchen Teile", "kurz": "Solange geflogen wird, wird getauscht.", "text": "Verschleißteile werden über die gesamte Lebensdauer eines Flugzeugs immer wieder ersetzt. Das sorgt für wiederkehrendes Geschäft." }
+  ],
+  "risiken": [
+    { "icon": "plane", "titel": "Abhängig vom Flugverkehr", "kurz": "Weniger Flüge, weniger Ersatzteile.", "text": "Bleiben Flugzeuge am Boden, wie in der Pandemie 2020, brauchen Airlines weniger Teile und Reparaturen." },
+    { "icon": "bank", "titel": "Wachstum durch Übernahmen", "kurz": "Zukäufe müssen sich rechnen.", "text": "Heico übernimmt regelmäßig kleinere Firmen. Zu hohe Preise oder eine schwierige Eingliederung können das Ergebnis belasten." },
+    { "icon": "shield", "titel": "Staatliche Aufträge", "kurz": "Verteidigungsbudgets schwanken.", "text": "Ein Teil der Elektronik geht in Verteidigung und Raumfahrt. Kürzungen oder Verzögerungen im US-Haushalt treffen dieses Geschäft." }
+  ],
+  "quiz": {
+    "frage": "Welche Sparte von Heico bringt den meisten Umsatz?",
+    "optionen": ["Elektronik (ETG)", "Flight Support", "Beide gleich viel"],
+    "richtig": 1,
+    "text": "Die Flight Support Group brachte 3,12 Mrd. $, die Elektroniksparte 1,41 Mrd. $."
+  },
+  "belege": [
+    { "titel": "HEICO: Ergebnisse viertes Quartal und Geschäftsjahr 2025 (Pressemitteilung, SEC 8-K)", "url": "https://www.sec.gov/Archives/edgar/data/46619/000004661925000076/a10312025ex991earningsrele.htm", "abgerufen": "2026-12-06" },
+    { "titel": "HEICO: Annual Report 2025", "url": "https://heico.com/wp-content/uploads/2026/01/AnnualReport_2025.pdf", "abgerufen": "2026-12-06" }
+  ]
+}

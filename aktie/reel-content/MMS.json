@@ -1,0 +1,58 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "MMS",
+  "stand": "2026-12-06",
+  "hook": "Wer *1-800-MEDICARE* anruft, landet oft bei dieser Firma.",
+  "satz": "Maximus betreibt im Auftrag von Behörden Sozial- und Gesundheitsprogramme: Callcenter, Anträge, ärztliche Gutachten und IT.",
+  "karte": "Dienstleister für Behörden",
+  "bausteine": [
+    { "icon": "phone", "name": "Callcenter" },
+    { "icon": "health", "name": "Gutachten" },
+    { "icon": "code", "name": "Behörden-IT" }
+  ],
+  "segmente": {
+    "gj": 2026,
+    "einheit": "Mio. $",
+    "items": [
+      { "name": "US-Bundesbehörden", "icon": "shield", "umsatz": 2992.0, "gewinn": 541.5, "text": "Gutachten für Veteranen, Medicare-Hotline, Studienkredite. 2.992,0 Mio. $ Umsatz, 541,5 Mio. $ operativer Gewinn." },
+      { "name": "US-Bundesstaaten", "icon": "building", "umsatz": 1681.6, "gewinn": 152.8, "text": "Medicaid, Lebensmittelhilfe SNAP und Jobvermittlung für Staaten. 1.681,6 Mio. $ Umsatz, 152,8 Mio. $ operativer Gewinn." },
+      { "name": "Außerhalb der USA", "icon": "globe", "umsatz": 557.2, "gewinn": -5.6, "text": "Gutachten und Jobprogramme in Großbritannien, Kanada und Nahost. 557,2 Mio. $ Umsatz, 5,6 Mio. $ operativer Verlust." }
+    ]
+  },
+  "geldquellen": {
+    "gj": 2026,
+    "items": [
+      { "name": "US-Bundesbehörden", "icon": "shield", "anteil": 56, "text": "Etwa Veteranenministerium, Medicare-Behörde CMS, Bildungsministerium und Steuerbehörde." },
+      { "name": "Staat New York", "icon": "pin", "anteil": 11, "text": "Der einzige Bundesstaat, den Maximus einzeln ausweist. 600,4 Mio. $ Umsatz." },
+      { "name": "Andere Bundesstaaten", "icon": "building", "anteil": 21, "text": "Programme wie Medicaid, Kinderkrankenversicherung und Lebensmittelhilfe." },
+      { "name": "Ausländische Regierungen", "icon": "globe", "anteil": 10, "text": "Vor allem das britische Arbeits- und Rentenministerium DWP." },
+      { "name": "Sonstige", "icon": "dots", "anteil": 1, "text": "Städte, Gemeinden und private Firmenkunden." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Die Bundessparte bringt 57 % vom Umsatz. Wie viel Prozent vom Sparten-Gewinn?",
+    "antwort": 79,
+    "einheit": "%",
+    "text": "541,5 von 688,7 Mio. $ operativem Sparten-Gewinn kamen im Geschäftsjahr 2026 von US-Bundesbehörden."
+  },
+  "staerken": [
+    { "icon": "clock", "titel": "Lange Kundenbeziehungen", "kurz": "Behörden wechseln selten.", "text": "Maximus arbeitet seit Jahren für dieselben Behörden, in Großbritannien etwa seit über zehn Jahren für Gesundheitsgutachten des DWP." },
+    { "icon": "health", "titel": "Gutachten für Veteranen", "kurz": "Großes Netz an Ärzten.", "text": "Für das US-Veteranenministerium VA führt Maximus ärztliche Untersuchungen zu Behinderungen durch. Das stützt die Marge der Bundessparte von 18,1 %." },
+    { "icon": "up", "titel": "Neue Regeln, neue Arbeit", "kurz": "Staaten brauchen Hilfe.", "text": "Neue Medicaid- und SNAP-Regeln aus dem Gesetz von 2025 gelten ab 2027. Die Staaten müssen sie umsetzen, und Maximus betreut solche Programme." }
+  ],
+  "risiken": [
+    { "icon": "bank", "titel": "Abhängig vom Staat", "kurz": "Fast alle Kunden sind Behörden.", "text": "Rund 99 % des Umsatzes kommen von Regierungen. Haushaltskürzungen, neue Gesetze oder Ausschreibungen können Aufträge schnell verändern." },
+    { "icon": "pct", "titel": "Prämien des VA ausgesetzt", "kurz": "Etwa 25 Mio. $ je Quartal.", "text": "Eine Vertragsänderung mit dem VA setzte Bonuszahlungen aus, die zuletzt etwa 25 Mio. $ Umsatz und Gewinn je Quartal brachten." },
+    { "icon": "down", "titel": "Verlust im Ausland", "kurz": "Sparte rutschte ins Minus.", "text": "Außerhalb der USA sank der Umsatz im Geschäftsjahr 2026 um 7,1 %, und aus 22,4 Mio. $ Gewinn wurde ein Verlust von 5,6 Mio. $." }
+  ],
+  "quiz": {
+    "frage": "Wer ist der größte Kunde von Maximus?",
+    "optionen": ["US-Bundesbehörden", "Krankenhäuser", "Die britische Regierung"],
+    "richtig": 0,
+    "text": "US-Bundesbehörden brachten im Geschäftsjahr 2026 rund 56 % vom Umsatz."
+  },
+  "belege": [
+    { "titel": "Maximus: Jahresbericht Geschäftsjahr 2026 (Form 10-K, Sparten, Kundengruppen)", "url": "https://www.sec.gov/Archives/edgar/data/1032220/000103222026000056/mms-20260930.htm", "abgerufen": "2026-12-06" },
+    { "titel": "SEC EDGAR: Jahresberichte von Maximus (Form 10-K)", "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=MMS&type=10-K", "abgerufen": "2026-12-06" }
+  ]
+}

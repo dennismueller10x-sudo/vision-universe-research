@@ -1,0 +1,48 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "PAYS",
+  "stand": "2026-12-06",
+  "hook": "Plasmaspender bekommen ihr Geld auf eine *Karte* von Paysign.",
+  "satz": "Paysign aus Nevada betreibt Prepaid-Karten: für die Vergütung von Plasmaspendern und für Zuzahlungshilfen von Pharmafirmen.",
+  "karte": "Prepaid-Karten für Plasma und Pharma",
+  "bausteine": [
+    { "icon": "drop", "name": "Plasma-Karten" },
+    { "icon": "health", "name": "Pharma-Hilfen" },
+    { "icon": "card", "name": "Plattform" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Plasma-Branche", "icon": "drop", "anteil": 56, "text": "Plasmazentren zahlen Spender über Paysign-Karten aus. 45,6 Mio. $ Umsatz, 595 Zentren Ende 2025." },
+      { "name": "Pharma-Branche", "icon": "health", "anteil": 41, "text": "Zuzahlungshilfen für Patienten im Auftrag von Pharmafirmen. 33,9 Mio. $, 168 % mehr als 2024." },
+      { "name": "Sonstiges", "icon": "dots", "anteil": 3, "text": "Weitere Kartenprogramme und Dienste, zusammen 2,5 Mio. $." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Um wie viel Prozent wuchs der Umsatz von Paysign im Jahr 2025?",
+    "antwort": 40,
+    "einheit": "%",
+    "text": "Der Umsatz stieg 2025 um 40,5 % auf 82,0 Mio. $, getrieben vom Pharma-Geschäft."
+  },
+  "staerken": [
+    { "icon": "up", "titel": "Pharma wächst stark", "kurz": "Umsatz fast verdreifacht.", "text": "Der Pharma-Umsatz stieg 2025 um 168 % auf 33,9 Mio. $. Ende 2025 liefen 131 Programme für mehr als 70 Kunden." },
+    { "icon": "pin", "titel": "Fest im Plasmamarkt", "kurz": "595 Plasmazentren als Kunden.", "text": "Ende 2025 nutzten 595 Plasmazentren Paysign, 115 mehr als ein Jahr zuvor. Spender erhalten ihre Vergütung auf eine Karte." },
+    { "icon": "dollar", "titel": "Höhere Marge", "kurz": "Operative Marge 9,0 %.", "text": "Die operative Marge stieg 2025 von 1,7 % auf 9,0 %. Der Jahresgewinn lag bei rund 7,6 Mio. $." }
+  ],
+  "risiken": [
+    { "icon": "down", "titel": "Weniger Umsatz je Zentrum", "kurz": "Plasma wuchs nur um 4 %.", "text": "Trotz mehr Zentren wuchs der Plasma-Umsatz 2025 nur um 4 %. Der Umsatz je Zentrum und Monat sank im vierten Quartal auf 7.067 $." },
+    { "icon": "bank", "titel": "Abhängig von Partnerbanken", "kurz": "Die Karten geben Banken heraus.", "text": "Die Paysign-Karten werden von Partnerbanken ausgegeben. Regelverstöße von Banken oder Dienstleistern können das Angebot laut Jahresbericht einschränken." },
+    { "icon": "scale", "titel": "Strenge Gesundheitsregeln", "kurz": "Pharma-Hilfen sind reguliert.", "text": "Paysign wickelt Zahlungen ab, die mit Erstattungen durch Medicare, Medicaid und Versicherer zusammenhängen. Dafür gelten strenge Gesetze gegen Betrug." }
+  ],
+  "quiz": {
+    "frage": "Woher kam 2025 der größte Teil des Umsatzes?",
+    "optionen": ["Plasmazentren", "Pharmafirmen", "Banken"],
+    "richtig": 0,
+    "text": "Plasmazentren brachten 2025 rund 56 % des Umsatzes, Pharmafirmen rund 41 %."
+  },
+  "belege": [
+    { "titel": "Paysign: Jahresbericht Form 10-K 2025 (Umsatz nach Branchen, Risiken)", "url": "https://www.sec.gov/Archives/edgar/data/1496443/000168316826002180/paysign_i10k-123125.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Paysign Reports Fourth Quarter and Full Year 2025 Financial Results (Business Wire)", "url": "https://www.businesswire.com/news/home/20260324307491/en/Paysign-Inc.-Reports-Fourth-Quarter-and-Full-Year-2025-Financial-Results-Patient-Affordability-Drives-40-Revenue-Growth-and-Significant-Margin-Expansion", "abgerufen": "2026-12-06" },
+    { "titel": "Paysign (PAYS) Q4 2025 Earnings Call Transcript (Motley Fool)", "url": "https://www.fool.com/earnings/call-transcripts/2026/03/25/paysign-pays-q4-2025-earnings-call-transcript", "abgerufen": "2026-12-06" }
+  ]
+}

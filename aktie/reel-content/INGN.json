@@ -1,0 +1,47 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "INGN",
+  "stand": "2026-12-06",
+  "hook": "Sauerstoff aus der *Umhängetasche* statt aus der schweren Flasche.",
+  "satz": "Inogen baut tragbare Sauerstoffgeräte für Menschen mit chronischen Lungenkrankheiten und verkauft oder vermietet sie weltweit.",
+  "karte": "Tragbare Sauerstoffgeräte",
+  "bausteine": [
+    { "icon": "health", "name": "Sauerstoff" },
+    { "icon": "globe", "name": "Händler" },
+    { "icon": "loop", "name": "Miete" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Verkauf USA", "icon": "health", "anteil": 45, "text": "Geräte für Sanitätshäuser, Händler und Patienten in den USA. 156,5 Mio. $." },
+      { "name": "Verkauf Ausland", "icon": "globe", "anteil": 40, "text": "Geräte für Händler und Anbieter außerhalb der USA, plus 18,4 % zum Vorjahr. 138,8 Mio. $." },
+      { "name": "Miete USA", "icon": "loop", "anteil": 15, "text": "Patienten mieten Geräte, abgerechnet über Medicare und Krankenversicherer. 53,4 Mio. $." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent vom Umsatz kamen 2025 aus dem Ausland?",
+    "antwort": 40,
+    "einheit": "%",
+    "text": "39,8 % – 138,8 von 348,7 Mio. $. Ein Jahr zuvor waren es 34,9 %."
+  },
+  "staerken": [
+    { "icon": "heart", "titel": "Mobil trotz Lungenkrankheit", "kurz": "Leichte Geräte statt Flaschen.", "text": "Die tragbaren Konzentratoren Inogen One und Rove filtern Sauerstoff aus der Luft. Patienten können damit unterwegs sein, ohne Flaschen nachzufüllen." },
+    { "icon": "up", "titel": "Wachstum im Ausland", "kurz": "Plus 18,4 % im Jahr 2025.", "text": "Der Verkauf außerhalb der USA stieg 2025 auf 138,8 Mio. $ und glich den Rückgang im US-Geschäft mehr als aus. Der Gesamtumsatz wuchs um 3,9 %." },
+    { "icon": "users", "titel": "Partner Yuwell", "kurz": "Breiteres Angebot.", "text": "Seit 2025 arbeitet Inogen mit dem chinesischen Medizintechnik-Hersteller Yuwell zusammen und vertreibt dessen Sauerstoffgerät und Masken in den USA." }
+  ],
+  "risiken": [
+    { "icon": "down", "titel": "Rückläufige Miete", "kurz": "Minus 6,3 % im Jahr 2025.", "text": "Die Mieterlöse fielen auf 53,4 Mio. $, weil weniger Patienten versorgt wurden und mehr über Versicherer mit niedrigeren Sätzen abrechnen." },
+    { "icon": "users", "titel": "Wenige große Kunden", "kurz": "Top 10 bringen 38,9 %.", "text": "Die zehn größten Kunden brachten 2025 rund 38,9 % des Umsatzes, 2023 waren es 25,2 %. Bestellt einer weniger oder später, fehlt spürbar Umsatz." },
+    { "icon": "pct", "titel": "Noch Verlust", "kurz": "22,7 Mio. $ Minus im Jahr 2025.", "text": "Inogen schrieb 2025 einen Nettoverlust von 22,7 Mio. $. Der Wechsel zu mehr Verkauf an Händler drückte die Bruttomarge." }
+  ],
+  "quiz": {
+    "frage": "Was macht ein Sauerstoffkonzentrator?",
+    "optionen": ["Füllt Flaschen ab", "Filtert Sauerstoff aus Luft", "Misst nur den Puls"],
+    "richtig": 1,
+    "text": "Er saugt Raumluft an und trennt den Sauerstoff ab – Flaschen nachfüllen entfällt."
+  },
+  "belege": [
+    { "titel": "Inogen: Jahresbericht 2025 (Form 10-K, Umsatz nach Regionen und Miete, Risiken)", "url": "https://www.sec.gov/Archives/edgar/data/1294133/000119312526082630/ingn-20251231.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Inogen: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung)", "url": "https://investor.inogen.com/news-events/press-releases/detail/256/", "abgerufen": "2026-12-06" }
+  ]
+}

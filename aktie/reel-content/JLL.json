@@ -1,0 +1,61 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "JLL",
+  "stand": "2026-12-06",
+  "hook": "Der Immobilienriese, dem kaum ein *Gebäude* gehört.",
+  "satz": "JLL betreibt Bürogebäude für Konzerne, vermittelt Mietverträge und begleitet den Verkauf und die Finanzierung großer Immobilien.",
+  "karte": "Dienstleister rund ums Gebäude",
+  "bausteine": [
+    { "icon": "building", "name": "Betrieb" },
+    { "icon": "key", "name": "Vermietung" },
+    { "icon": "dollar", "name": "Transaktionen" }
+  ],
+  "segmente": {
+    "gj": 2025,
+    "einheit": "Mio. $",
+    "items": [
+      { "name": "Gebäudemanagement", "icon": "building", "umsatz": 20001.2, "gewinn": 437.5, "text": "Betrieb, Umbau und Verwaltung von Gebäuden im Auftrag von Firmen. 20,0 Mrd. $ Umsatz, 438 Mio. $ bereinigtes EBITDA." },
+      { "name": "Vermietung", "icon": "key", "umsatz": 3009.9, "gewinn": 580.1, "text": "Vermittlung von Mietverträgen für Büros, Lager und Läden gegen Provision. 3,0 Mrd. $ Umsatz, 580 Mio. $ bereinigtes EBITDA." },
+      { "name": "Kapitalmärkte", "icon": "dollar", "umsatz": 2422.1, "gewinn": 364.4, "text": "Verkauf, Finanzierung und Bewertung von Immobilien. 2,4 Mrd. $ Umsatz, 364 Mio. $ bereinigtes EBITDA." },
+      { "name": "Investmentmanagement", "icon": "wallet", "umsatz": 450.1, "gewinn": 83.5, "text": "Verwaltung von Immobilienvermögen für Anleger unter der Marke LaSalle. 450 Mio. $ Umsatz, 84 Mio. $ bereinigtes EBITDA." },
+      { "name": "Software", "icon": "code", "umsatz": 232.3, "gewinn": -14.2, "text": "Programme zur Steuerung von Gebäuden und Flächen. 232 Mio. $ Umsatz, 14 Mio. $ Verlust beim bereinigten EBITDA." }
+    ]
+  },
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Betrieb für Konzerne", "icon": "building", "anteil": 53, "text": "JLL betreibt Büros und Werke für Konzerne. Ein großer Teil sind Kosten, die der Kunde erstattet." },
+      { "name": "Projektmanagement", "icon": "gear", "anteil": 15, "text": "Planung und Steuerung von Umbauten und Ausbauten. 2025 um 20 % gewachsen." },
+      { "name": "Mietvermittlung", "icon": "key", "anteil": 11, "text": "Provision, wenn ein Mietvertrag zustande kommt. Schwankt mit der Konjunktur." },
+      { "name": "Kapitalmärkte", "icon": "dollar", "anteil": 9, "text": "Gebühren für Verkauf, Finanzierung und Bewertung von Immobilien." },
+      { "name": "Hausverwaltung", "icon": "home", "anteil": 7, "text": "Verwaltung von Gebäuden im Auftrag der Eigentümer." },
+      { "name": "Sonstiges", "icon": "dots", "anteil": 5, "text": "Investmentmanagement, Software, Beratung und Portfoliodienste." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Das Gebäudemanagement bringt 77 % vom Umsatz. Wie viel vom Ergebnis der Sparten?",
+    "antwort": 30,
+    "einheit": "%",
+    "text": "438 von rund 1.451 Mio. $ bereinigtem EBITDA der Sparten kamen 2025 aus dem Gebäudemanagement."
+  },
+  "staerken": [
+    { "icon": "loop", "titel": "Laufende Verträge", "kurz": "Betrieb läuft auch in Flauten.", "text": "Verträge über den Betrieb von Gebäuden laufen über Jahre und bringen regelmäßige Erlöse. Dieser Teil wuchs 2025 laut JLL um 11 %." },
+    { "icon": "globe", "titel": "Weltweit aufgestellt", "kurz": "Ein Anbieter für viele Länder.", "text": "Konzerne mit Standorten in vielen Ländern können Betrieb, Vermietung und Projekte bei einem Anbieter bündeln. JLL kam 2025 auf 26,1 Mrd. $ Umsatz." },
+    { "icon": "up", "titel": "Ergebnis gestiegen", "kurz": "Bereinigtes EBITDA plus 22 %.", "text": "Das bereinigte EBITDA stieg 2025 um 22 % auf rund 1,45 Mrd. $. Der Umsatz wuchs um 11 %." }
+  ],
+  "risiken": [
+    { "icon": "pct", "titel": "Zinsen bremsen Transaktionen", "kurz": "Weniger Verkäufe, weniger Gebühren.", "text": "Bei hohen Zinsen werden weniger Immobilien verkauft und finanziert. Die Gebühren in den Kapitalmärkten gehen dann spürbar zurück." },
+    { "icon": "building", "titel": "Büromarkt im Wandel", "kurz": "Homeoffice senkt den Flächenbedarf.", "text": "Mieten Unternehmen weniger Bürofläche, sinken Provisionen aus der Vermietung. Dieses Geschäft hängt stark an der Konjunktur." },
+    { "icon": "scale", "titel": "Dünne Marge im Betrieb", "kurz": "Viel Umsatz, wenig Ergebnis.", "text": "Im Gebäudemanagement blieben 2025 rund 2 $ bereinigtes EBITDA je 100 $ Umsatz. Verliert JLL große Verträge, fehlt schnell Auslastung." }
+  ],
+  "quiz": {
+    "frage": "Welche Sparte bringt das größte Ergebnis?",
+    "optionen": ["Gebäudemanagement", "Vermietung", "Kapitalmärkte"],
+    "richtig": 1,
+    "text": "Die Vermietung brachte 580 Mio. $ bereinigtes EBITDA, bei nur 12 % vom Umsatz."
+  },
+  "belege": [
+    { "titel": "JLL: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung, Sparten)", "url": "https://ir.jll.com/news-releases/press-release-details/2026/JLL-Reports-2025-Financial-Results-for-Fourth-Quarter-and-Full-Year/default.aspx", "abgerufen": "2026-12-06" },
+    { "titel": "JLL Reports 2025 financial results for fourth quarter and full year (Newsroom)", "url": "https://www.jll.com/en-de/newsroom/jll-reports-2025-financial-results-for-fourth-quarter-and-full-year", "abgerufen": "2026-12-06" }
+  ]
+}

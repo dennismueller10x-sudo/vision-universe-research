@@ -1,0 +1,49 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "GDRX",
+  "stand": "2026-12-06",
+  "hook": "Ein Rabatt-Code für die Apotheke als *Geschäftsmodell*.",
+  "satz": "GoodRx zeigt US-Patienten günstigere Preise für Rezept-Medikamente und verdient an jedem eingelösten Rabatt-Code, an Abos und an Pharma-Werbung.",
+  "karte": "Preisvergleich für Medikamente",
+  "bausteine": [
+    { "icon": "card", "name": "Rabatt-Codes" },
+    { "icon": "loop", "name": "Abos" },
+    { "icon": "flask", "name": "Pharma Direct" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Rezept-Transaktionen", "icon": "card", "anteil": 68, "text": "Gebühren für eingelöste Rabatt-Codes. 544,0 Mio. $ im Jahr 2025, 6 % weniger als 2024." },
+      { "name": "Pharma Direct", "icon": "flask", "anteil": 19, "text": "Pharmahersteller zahlen für Werbung und Sparangebote zu ihren Marken. 151,4 Mio. $, plus 41 %." },
+      { "name": "Abos", "icon": "loop", "anteil": 11, "text": "Monatliche Sparpläne für Nutzer. 83,8 Mio. $, 3 % weniger." },
+      { "name": "Sonstiges", "icon": "dots", "anteil": 2, "text": "Übrige kleinere Erlöse." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent vom Umsatz 2025 kamen aus eingelösten Rabatt-Codes in Apotheken?",
+    "antwort": 68,
+    "einheit": "%",
+    "text": "544,0 von 796,9 Mio. $ Umsatz kamen 2025 aus Rezept-Transaktionen, also rund 68 %."
+  },
+  "staerken": [
+    { "icon": "up", "titel": "Pharma Direct wächst", "kurz": "Plus 41 % im Jahr 2025.", "text": "Das Geschäft mit Pharmaherstellern wuchs von 107,2 auf 151,4 Mio. $. Es macht GoodRx unabhängiger vom Rabatt-Code allein." },
+    { "icon": "dollar", "titel": "Profitabel", "kurz": "Gewinn trotz kaum Wachstum.", "text": "2025 blieb bei 796,9 Mio. $ Umsatz ein operativer Gewinn von 87,5 Mio. $ und ein Nettogewinn von 30,4 Mio. $." },
+    { "icon": "users", "titel": "Bekannte Marke", "kurz": "Für viele der Weg zum Sparpreis.", "text": "Wer in den USA ohne gute Versicherung Medikamente kauft, sucht oft über GoodRx nach dem günstigsten Preis in der Nähe." }
+  ],
+  "risiken": [
+    { "icon": "store", "titel": "Apotheken schließen", "kurz": "Weniger Läden, weniger Codes.", "text": "Ladenschließungen und die Pleite von Rite Aid drückten 2025 die Zahl der monatlich aktiven Nutzer; der Umsatz mit Rabatt-Codes fiel um 6 %." },
+    { "icon": "users", "titel": "Weniger aktive Nutzer", "kurz": "Minus 14 % im Jahr 2025.", "text": "Laut Unternehmensführung sank die Zahl der monatlich aktiven Nutzer 2025 um 14 % gegenüber dem Vorjahr." },
+    { "icon": "down", "titel": "Geringerer Umsatz geplant", "kurz": "Ausblick 750 bis 780 Mio. $.", "text": "Für 2026 nannte GoodRx eine Umsatzspanne von 750 bis 780 Mio. $, also weniger als die 796,9 Mio. $ aus 2025." }
+  ],
+  "quiz": {
+    "frage": "Welcher Bereich wuchs 2025 am stärksten?",
+    "optionen": ["Abos", "Rabatt-Codes", "Pharma Direct"],
+    "richtig": 2,
+    "text": "Pharma Direct wuchs um 41 % auf 151,4 Mio. $. Abos und Rabatt-Codes schrumpften."
+  },
+  "belege": [
+    { "titel": "GoodRx: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung)", "url": "https://investors.goodrx.com/news-releases/news-release-details/goodrx-reports-fourth-quarter-and-full-year-2025-results", "abgerufen": "2026-12-06" },
+    { "titel": "Business Wire: GoodRx Reports Fourth Quarter and Full Year 2025 Results", "url": "https://www.businesswire.com/news/home/20260225769868/en/GoodRx-Reports-Fourth-Quarter-and-Full-Year-2025-Results", "abgerufen": "2026-12-06" },
+    { "titel": "GoodRx (GDRX) Q4 2025 Earnings Call Transcript", "url": "https://www.aol.com/articles/goodrx-gdrx-q4-2025-earnings-202550527.html", "abgerufen": "2026-12-06" }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "FOR",
+  "stand": "2026-12-06",
+  "hook": "Sie bauen keine Häuser, sondern das *Bauland* für D.R. Horton.",
+  "satz": "Ein Grundstücksentwickler aus Texas, der Land kauft, erschließt und baufertige Grundstücke vor allem an den Hausbauer D.R. Horton verkauft.",
+  "karte": "Bauland-Lieferant für Hausbauer",
+  "bausteine": [
+    { "icon": "pin", "name": "Landkauf" },
+    { "icon": "gear", "name": "Erschließung" },
+    { "icon": "home", "name": "Bauplätze" }
+  ],
+  "geldquellen": {
+    "gj": 2026,
+    "items": [
+      { "name": "Bauplätze: D.R. Horton", "icon": "home", "anteil": 79, "text": "11.629 erschlossene Bauplätze für 1.292,2 Mio. $ an den Großaktionär." },
+      { "name": "Bauplätze: andere", "icon": "users", "anteil": 13, "text": "1.916 Bauplätze an andere Hausbauer, zusammen 214,5 Mio. $." },
+      { "name": "Flächen und Sonstiges", "icon": "pin", "anteil": 8, "text": "Verkauf größerer, unerschlossener Flächen und Sonstiges. 129,1 Mio. $." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent der verkauften Bauplätze gingen an D.R. Horton?",
+    "antwort": 86,
+    "einheit": "%",
+    "text": "11.629 von 13.545 Bauplätzen kaufte D.R. Horton im Geschäftsjahr 2026."
+  },
+  "staerken": [
+    { "icon": "cal", "titel": "Volle Auftragsbücher", "kurz": "21.500 Bauplätze unter Vertrag.", "text": "Ende September 2026 waren 21.500 eigene Bauplätze verkauft, aber noch nicht übergeben. Das entspricht rund 2,2 Mrd. $ künftigem Umsatz." },
+    { "icon": "globe", "titel": "Breite Präsenz", "kurz": "65 Märkte in 24 Bundesstaaten.", "text": "Forestar hält 84.400 Bauplätze, davon 58.200 im Eigentum und 26.200 über Kaufverträge gesichert." },
+    { "icon": "shield", "titel": "Geringe Verschuldung", "kurz": "Netto-Schuldenquote 6,7 %.", "text": "Ende September 2026 standen 794,2 Mio. $ Schulden 657,0 Mio. $ Bargeld gegenüber. Die Liquidität betrug 1,3 Mrd. $." }
+  ],
+  "risiken": [
+    { "icon": "users", "titel": "Ein Großkunde", "kurz": "Abhängig von D.R. Horton.", "text": "Der größte Teil der Bauplätze geht an D.R. Horton. Kauft dieser Kunde weniger, fehlt der mit Abstand größte Abnehmer." },
+    { "icon": "home", "titel": "Hausbau-Nachfrage", "kurz": "Hohe Zinsen bremsen Käufer.", "text": "Laut Unternehmen dämpfen hohe Hauspreise, vorsichtige Käufer und steigende Hypothekenzinsen die Nachfrage nach neuen Häusern." },
+    { "icon": "key", "titel": "Kontrolle durch Großaktionär", "kurz": "D.R. Horton hält rund 62 %.", "text": "D.R. Horton besitzt rund 62 % der Aktien und kann wichtige Beschlüsse prägen. Seine Interessen müssen nicht mit denen anderer Aktionäre übereinstimmen." }
+  ],
+  "quiz": {
+    "frage": "Von welchem Konzern wurde Forestar 2007 abgespalten?",
+    "optionen": ["Temple-Inland", "Exxon Mobil", "Lennar"],
+    "richtig": 0,
+    "text": "Temple-Inland gab Forestar 2007 an die eigenen Aktionäre ab. Seit 2017 ist D.R. Horton Mehrheitsaktionär."
+  },
+  "belege": [
+    { "titel": "Forestar: Ergebnisse viertes Quartal und Geschäftsjahr 2026 (Pressemitteilung, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1406587/000162828026068139/a9302026exhibit991.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Forestar: Jahresbericht Geschäftsjahr 2026 (Form 10-K, Umsätze mit D.R. Horton)", "url": "https://www.sec.gov/Archives/edgar/data/1406587/000162828026074699/for-20260930.htm", "abgerufen": "2026-12-06" }
+  ]
+}

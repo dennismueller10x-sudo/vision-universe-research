@@ -1,0 +1,47 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "IMXI",
+  "stand": "2026-12-06",
+  "hook": "Fast jede *fünfte* Überweisung nach Mexiko läuft über diese Firma.",
+  "satz": "Intermex bringt Geld von Arbeitern in den USA, Kanada und Europa zu ihren Familien, vor allem nach Mexiko und Mittelamerika.",
+  "karte": "Geldtransfer nach Lateinamerika",
+  "bausteine": [
+    { "icon": "store", "name": "Agenturen" },
+    { "icon": "phone", "name": "App" },
+    { "icon": "coin", "name": "Wechselkurs" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Überweisungsgebühren", "icon": "dollar", "anteil": 83, "text": "Kunden zahlen je Überweisung eine Gebühr. 502,2 Mio. $ im Jahr 2025." },
+      { "name": "Währungsgewinn", "icon": "coin", "anteil": 14, "text": "Differenz zwischen dem Kurs für den Kunden und dem eigenen Einkaufskurs. 87,2 Mio. $." },
+      { "name": "Sonstiges", "icon": "dots", "anteil": 3, "text": "Technikdienste für Agenturen, etwa Kartenzahlung, und Scheckeinlösung. 18,5 Mio. $." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent vom Umsatz gehen an Agenturen und Banken, die das Geld annehmen und auszahlen?",
+    "antwort": 64,
+    "einheit": "%",
+    "text": "388,9 von 607,8 Mio. $ Umsatz gingen 2025 als Gebühren an Agenturen und Banken."
+  },
+  "staerken": [
+    { "icon": "pin", "titel": "Starke Stellung in Kernländern", "kurz": "18,6 % nach Mexiko, 24,6 % Guatemala.", "text": "Laut den Zentralbanken liefen 18,6 % aller Überweisungen nach Mexiko und 24,6 % nach Guatemala über Intermex (Angaben im Jahresbericht 2025)." },
+    { "icon": "globe", "titel": "Eigene Auszahlnetze", "kurz": "Auch in abgelegenen Orten.", "text": "In Mexiko und Guatemala betreibt Intermex eigene Netze von Auszahlstellen, die bis in entlegene Gegenden reichen." },
+    { "icon": "code", "titel": "Eigene Technik", "kurz": "Ausfallzeit unter 0,05 %.", "text": "Die Plattform für Agenturen und App ist selbst entwickelt. 2025 lag die Ausfallzeit laut Jahresbericht unter 0,05 %." }
+  ],
+  "risiken": [
+    { "icon": "scale", "titel": "Übernahme in der Schwebe", "kurz": "Western Union will übernehmen.", "text": "Western Union vereinbarte im August 2025 die Übernahme für 16 $ je Aktie in bar. Im Oktober 2026 fehlten noch Behördenfreigaben, darunter aus Kalifornien." },
+    { "icon": "users", "titel": "Abhängig von Einwanderung", "kurz": "Weniger Arbeiter, weniger Transfers.", "text": "Strengere Einwanderungspolitik in den USA kann die Zahl der Kunden senken. 2025 sank der Umsatz um 7,7 %, vor allem wegen weniger Überweisungen." },
+    { "icon": "pct", "titel": "Neue Steuer auf Transfers", "kurz": "1 % auf Bargeld-Überweisungen.", "text": "Seit 2026 gilt in den USA eine Steuer von 1 % auf Überweisungen ins Ausland, die mit Bargeld bezahlt werden. Das kann die Menge der Transfers senken." }
+  ],
+  "quiz": {
+    "frage": "Womit verdient Intermex neben der Gebühr noch Geld?",
+    "optionen": ["Mit Krediten", "Mit dem Wechselkurs", "Mit Werbung"],
+    "richtig": 1,
+    "text": "Der Währungsgewinn brachte 2025 87,2 Mio. $, das sind 14 % vom Umsatz."
+  },
+  "belege": [
+    { "titel": "International Money Express: Jahresbericht 2025 (Form 10-K, Umsatzarten, Marktanteile, Risiken)", "url": "https://www.sec.gov/Archives/edgar/data/1683695/000162828026015647/imxi-20251231.htm", "abgerufen": "2026-12-06" },
+    { "titel": "International Money Express: Mitteilung zum Stand der Übernahme durch Western Union (Form 8-K, Oktober 2026)", "url": "https://www.sec.gov/Archives/edgar/data/1683695/000114036126038416/ef20083225_8k.htm", "abgerufen": "2026-12-06" }
+  ]
+}

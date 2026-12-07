@@ -1,0 +1,47 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "STRS",
+  "stand": "2026-12-06",
+  "hook": "Ein Immobilienentwickler aus Texas, der sich *selbst* auflöst.",
+  "satz": "Ein Immobilienentwickler aus Austin, der Grundstücke erschließt, Wohnungen und Läden vermietet und seit 2026 seinen Besitz verkauft, um sich aufzulösen.",
+  "karte": "Bauland und Mietobjekte in Austin",
+  "bausteine": [
+    { "icon": "pin", "name": "Bauland" },
+    { "icon": "building", "name": "Mietobjekte" },
+    { "icon": "home", "name": "Villen" }
+  ],
+  "segmente": {
+    "gj": 2025,
+    "einheit": "Mio. $",
+    "items": [
+      { "name": "Immobilienentwicklung", "icon": "pin", "umsatz": 10.6, "gewinn": -10.7, "text": "Erschließung von Grundstücken und Bau von Häusern. 10,6 Mio. $ Umsatz, 10,7 Mio. $ Sparten-Verlust." },
+      { "name": "Vermietung", "icon": "building", "umsatz": 19.3, "gewinn": 36.3, "text": "Wohnanlagen und Läden. 19,3 Mio. $ Umsatz, 36,3 Mio. $ Sparten-Gewinn, vor allem aus Objektverkäufen." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent des Umsatzes 2025 kamen aus Mieten?",
+    "antwort": 65,
+    "einheit": "%",
+    "text": "19,3 von 29,9 Mio. $. Ein Jahr zuvor waren es nur 36 %, weil damals mehr Grundstücke verkauft wurden."
+  },
+  "staerken": [
+    { "icon": "pin", "titel": "Viel Land in Austin", "kurz": "Rund 1.500 Acres in Entwicklung.", "text": "Stratus besaß Ende 2025 rund 1.500 Acres Land für Wohnungen und Gewerbe in Entwicklung oder unbebaut, vor allem im Raum Austin." },
+    { "icon": "dollar", "titel": "Erfolgreiche Verkäufe", "kurz": "Lantana Place für 57,5 Mio. $.", "text": "2025 verkaufte Stratus Lantana Place – Retail für 57,5 Mio. $ und West Killeen Market für 13,3 Mio. $, im Januar 2026 Kingwood Place für 60,8 Mio. $." },
+    { "icon": "home", "titel": "Neue Wohnanlagen", "kurz": "The Saint George mit 316 Wohnungen.", "text": "Zum Mietbestand gehören The Saint June mit 182 Wohnungen und The Saint George mit 316 Wohnungen, fertig seit dem zweiten Quartal 2025." }
+  ],
+  "risiken": [
+    { "icon": "clock", "titel": "Abwicklung der Firma", "kurz": "Aktionäre stimmten der Auflösung zu.", "text": "Stratus verkauft nach dem Auflösungsplan nach und nach alles und verteilt den Erlös. Höhe und Zeitpunkt der Ausschüttungen sind ungewiss." },
+    { "icon": "lock", "titel": "Rückzug von der Börse", "kurz": "Abschied von der Nasdaq 2026.", "text": "Im Juli 2026 kündigte Stratus den Rückzug von der Nasdaq und das Ende der Pflichtberichte an die SEC an. Danach gibt es weniger öffentliche Informationen." },
+    { "icon": "pin", "titel": "Abhängig von einer Region", "kurz": "Fast alles liegt in Texas.", "text": "Die meisten Grundstücke und Gebäude liegen im Raum Austin. Ein schwächerer Immobilienmarkt dort drückt direkt auf die Verkaufserlöse." }
+  ],
+  "quiz": {
+    "frage": "Was beschloss Stratus im Jahr 2026?",
+    "optionen": ["Eine Übernahme", "Die Auflösung", "Einen Börsengang"],
+    "richtig": 1,
+    "text": "Der Vorstand legte im März 2026 einen Auflösungsplan vor, die Aktionäre stimmten zu. Im Juli folgte eine erste Ausschüttung von 5 $ je Aktie."
+  },
+  "belege": [
+    { "titel": "Stratus Properties: Jahresbericht 2025 (Form 10-K, Sparten, Objekte, Auflösungsplan)", "url": "https://www.sec.gov/Archives/edgar/data/885508/000088550826000017/strs-20251231.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Stratus Properties: Erste Ausschüttung und Rückzug von der Nasdaq (Form 8-K, 01.07.2026)", "url": "https://www.sec.gov/Archives/edgar/data/885508/000088550826000035/strs-20260701.htm", "abgerufen": "2026-12-06" }
+  ]
+}

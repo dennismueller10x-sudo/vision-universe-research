@@ -1,0 +1,50 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "HGV",
+  "stand": "2026-12-06",
+  "hook": "Ein Hotelkonzern, der Urlaub auf *Raten* verkauft.",
+  "satz": "Verkauft Ferienwohnrechte unter der Marke Hilton, finanziert den Kauf gleich mit und verwaltet danach die Resorts und den Mitgliederclub.",
+  "karte": "Ferienwohnrechte mit Kredit",
+  "bausteine": [
+    { "icon": "home", "name": "Wohnrechte" },
+    { "icon": "bank", "name": "Kredite" },
+    { "icon": "users", "name": "Club" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Verkauf Wohnrechte", "icon": "home", "anteil": 36, "text": "Kunden erwerben das Recht, jedes Jahr Zeit in einem Resort zu verbringen. 1.812 Mio. $ im Jahr 2025." },
+      { "name": "Gebühren und Pakete", "icon": "card", "anteil": 13, "text": "Provisionen für den Vertrieb fremder Projekte, Urlaubspakete und weitere Gebühren." },
+      { "name": "Finanzierung", "icon": "pct", "anteil": 10, "text": "Zinsen auf die Kredite, mit denen Kunden ihre Wohnrechte bezahlen. 513 Mio. $." },
+      { "name": "Resort- und Clubbetrieb", "icon": "users", "anteil": 15, "text": "Verwaltung der Anlagen und Mitgliedsbeiträge des Clubs." },
+      { "name": "Vermietung und Extras", "icon": "store", "anteil": 15, "text": "Freie Zimmer werden vermietet, dazu Einnahmen vor Ort." },
+      { "name": "Kostenerstattungen", "icon": "loop", "anteil": 11, "text": "Eigentümerverbände erstatten Kosten, die HGV für sie auslegt." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent vom Umsatz kommen direkt aus dem Verkauf der Wohnrechte?",
+    "antwort": 36,
+    "einheit": "%",
+    "text": "1.812 von 5.047 Mio. $ Umsatz 2025. Der Rest stammt aus Krediten, Verwaltung, Vermietung und Gebühren."
+  },
+  "staerken": [
+    { "icon": "star", "titel": "Bekannte Marke Hilton", "kurz": "Name schafft Vertrauen.", "text": "HGV vertreibt seine Ferienwohnrechte unter dem Namen Hilton. Eine bekannte Hotelmarke erleichtert den Verkauf eines teuren, langfristigen Produkts." },
+    { "icon": "users", "titel": "Großer Mitgliederstamm", "kurz": "Rund 723.000 Mitglieder.", "text": "Ende 2025 zählte HGV 722.874 Mitglieder. Sie zahlen laufend Beiträge und sind Ansprechpartner für weitere Verkäufe." },
+    { "icon": "loop", "titel": "Wiederkehrende Erlöse", "kurz": "Verwaltung bringt stetige Einnahmen.", "text": "Die Sparte Resort- und Clubverwaltung kam 2025 auf 620 Mio. $ bereinigtes EBITDA bei 1.625 Mio. $ Umsatz." }
+  ],
+  "risiken": [
+    { "icon": "card", "titel": "Ausfälle bei Kundenkrediten", "kurz": "Viele Käufe laufen auf Kredit.", "text": "Ein Teil der Kunden zahlt die Wohnrechte in Raten. Geraten sie in Zahlungsnot, fallen Kredite aus und das Finanzierungsgeschäft leidet." },
+    { "icon": "plane", "titel": "Abhängig von Reiselust", "kurz": "Urlaub wird zuerst gespart.", "text": "Ferienwohnrechte sind ein Luxus. In schwachen Wirtschaftsphasen schließen weniger Menschen solche langfristigen Verträge ab." },
+    { "icon": "key", "titel": "Lizenz für die Marke", "kurz": "Name gehört Hilton, nicht HGV.", "text": "HGV ist ein eigenes Unternehmen und nutzt die Marke Hilton auf Grundlage einer Lizenz. Ändern sich deren Bedingungen, betrifft das den Vertrieb." }
+  ],
+  "quiz": {
+    "frage": "Welche Sparte hatte 2025 die höhere EBITDA-Marge?",
+    "optionen": ["Immobilienverkauf", "Resort und Club", "Beide gleich"],
+    "richtig": 1,
+    "text": "Resort und Club: 620 Mio. $ auf 1.625 Mio. $ Umsatz. Der Immobilienverkauf: 707 Mio. $ auf 2.989 Mio. $."
+  },
+  "belege": [
+    { "titel": "Hilton Grand Vacations: Ergebnisse viertes Quartal und Gesamtjahr 2025 (SEC 8-K, Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/1674168/000167416826000014/hgvq42025earningsreleaseex.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Hilton Grand Vacations: Pressemitteilung zum vierten Quartal 2025", "url": "https://corporate.hgv.com/news/news-details/2026/Hilton-Grand-Vacations-Reports-Fourth-Quarter-2025-Results/default.aspx", "abgerufen": "2026-12-06" }
+  ]
+}

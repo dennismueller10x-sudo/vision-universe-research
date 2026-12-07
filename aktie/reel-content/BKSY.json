@@ -1,0 +1,47 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "BKSY",
+  "stand": "2026-12-06",
+  "hook": "Kunden bestellen ein Satellitenfoto und haben es meist in unter *90 Minuten*.",
+  "satz": "BlackSky betreibt eigene kleine Erdbeobachtungs-Satelliten, verkauft Bilder und KI-Auswertungen vor allem an Regierungen und baut Satelliten für andere Staaten.",
+  "karte": "Satellitenbilder für Regierungen",
+  "bausteine": [
+    { "icon": "rocket", "name": "Satelliten" },
+    { "icon": "eye", "name": "Bilder" },
+    { "icon": "brain", "name": "KI-Analyse" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Bilder & KI-Dienste", "icon": "eye", "anteil": 61, "text": "Abos für Satellitenbilder und automatische Auswertung, etwa von Häfen oder Flugplätzen." },
+      { "name": "Mission Solutions", "icon": "rocket", "anteil": 20, "text": "BlackSky baut Staaten eigene Satelliten samt Bodenstation und Schulung." },
+      { "name": "Technologieprogramme", "icon": "flask", "anteil": 19, "text": "Entwicklungsaufträge von Behörden für neue Technik im All." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent des Umsatzes kamen 2025 von nur vier Großkunden?",
+    "antwort": 89,
+    "einheit": "%",
+    "text": "89 % des Umsatzes kamen von vier Kunden, allein 43 % von US-Bundesbehörden."
+  },
+  "staerken": [
+    { "icon": "clock", "titel": "Viele Bilder am Tag", "kurz": "Fotos von früh bis abends.", "text": "Die kleinen Satelliten können denselben Ort mehrmals täglich aufnehmen. Kunden bestellen per Web oder Schnittstelle und erhalten Ergebnisse meist in unter 90 Minuten." },
+    { "icon": "factory", "titel": "Eigene Satellitenfertigung", "kurz": "Gebaut in Tukwila, Washington.", "text": "BlackSky entwirft und baut seine Satelliten selbst in den USA. Das erlaubt schnelle Verbesserungen und Satelliten für Kunden." },
+    { "icon": "box", "titel": "Volle Auftragsbücher", "kurz": "345 Mio. $ Auftragsbestand.", "text": "Ende 2025 lag der Auftragsbestand bei 345 Mio. $, 32 % mehr als im Vorjahr, vor allem durch Aufträge aus dem Ausland für die neuen Gen-3-Satelliten." }
+  ],
+  "risiken": [
+    { "icon": "users", "titel": "Wenige große Kunden", "kurz": "Vier Kunden, 89 % vom Umsatz.", "text": "Fällt ein großer Regierungskunde weg oder kürzt er sein Budget, trifft das den Umsatz stark. Behörden können Verträge oft vorzeitig kündigen." },
+    { "icon": "rocket", "titel": "Technik im All", "kurz": "Start und Betrieb sind heikel.", "text": "Satelliten können beim Start verloren gehen oder im All ausfallen. Die Gen-3-Satelliten sind noch in einer frühen Phase der Fertigung." },
+    { "icon": "down", "titel": "Laufende Verluste", "kurz": "70,3 Mio. $ Nettoverlust 2025.", "text": "Bei 106,6 Mio. $ Umsatz stand 2025 ein Nettoverlust von 70,3 Mio. $. Neue Satelliten kosten viel Geld, bevor sie Umsatz bringen." }
+  ],
+  "quiz": {
+    "frage": "Woher kam 2025 der größere Teil des Umsatzes von BlackSky?",
+    "optionen": ["USA", "Rest der Welt", "Privatkunden"],
+    "richtig": 1,
+    "text": "60,3 Mio. $ kamen aus dem Ausland, 46,2 Mio. $ aus den USA. Ein Jahr zuvor war es umgekehrt."
+  },
+  "belege": [
+    { "titel": "BlackSky Technology: Jahresbericht 2025 (Form 10-K, Umsatzarten, Kunden, Risiken)", "url": "https://www.sec.gov/Archives/edgar/data/1753539/000175353926000032/bksy-20251231.htm", "abgerufen": "2026-12-06" },
+    { "titel": "BlackSky: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung)", "url": "https://www.sec.gov/Archives/edgar/data/1753539/000175353926000009/exhibit991-blackskyq42025e.htm", "abgerufen": "2026-12-06" }
+  ]
+}

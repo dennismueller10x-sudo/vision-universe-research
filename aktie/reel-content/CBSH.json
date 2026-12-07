@@ -1,0 +1,58 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "CBSH",
+  "stand": "2026-12-06",
+  "hook": "Eine Bank, die seit 32 Jahren jedes Jahr *Gratisaktien* verteilt.",
+  "satz": "Eine Regionalbank aus Missouri mit rund 140 Filialen, die Privatkunden, Firmen und vermögende Kunden betreut.",
+  "karte": "Regionalbank aus dem Mittleren Westen",
+  "bausteine": [
+    { "icon": "bank", "name": "Privatkunden" },
+    { "icon": "building", "name": "Firmenkunden" },
+    { "icon": "gem", "name": "Vermögen" }
+  ],
+  "segmente": {
+    "gj": 2025,
+    "einheit": "Mio. $",
+    "items": [
+      { "name": "Privatkunden", "icon": "bank", "umsatz": 603.0, "gewinn": 226.5, "text": "Filialen, Konten, Baukredite und Kreditkarten. 603 Mio. $ Zins- und Gebührenerträge, 226 Mio. $ Gewinn vor Steuern." },
+      { "name": "Firmenkunden", "icon": "building", "umsatz": 813.6, "gewinn": 381.5, "text": "Kredite, Leasing, Zahlungsverkehr und Kartenzahlungen für Firmen. 814 Mio. $ Erträge, 382 Mio. $ Gewinn vor Steuern." },
+      { "name": "Vermögen", "icon": "gem", "umsatz": 356.9, "gewinn": 190.7, "text": "Treuhand, Nachlassplanung und Vermögensverwaltung. 357 Mio. $ Erträge, 191 Mio. $ Gewinn vor Steuern." }
+    ]
+  },
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Zinsüberschuss", "icon": "pct", "anteil": 63, "text": "Kreditzinsen minus Zinsen für Einlagen: 1,11 Mrd. $." },
+      { "name": "Treuhandgebühren", "icon": "gem", "anteil": 13, "text": "Gebühren für Treuhand und Vermögensverwaltung: 233 Mio. $." },
+      { "name": "Kartengebühren", "icon": "card", "anteil": 10, "text": "Gebühren aus Kartenzahlungen von Firmen und Händlern: 184 Mio. $." },
+      { "name": "Kontogebühren", "icon": "wallet", "anteil": 6, "text": "Gebühren für Konten und Bankdienste: 108 Mio. $." },
+      { "name": "Sonstiges", "icon": "dots", "anteil": 7, "text": "Wertpapierhandel, Kapitalmarkt, Kreditgebühren und andere Erträge." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent der Erträge verdient die Bank nicht mit Zinsen, sondern mit Gebühren?",
+    "antwort": 37,
+    "einheit": "%",
+    "text": "652 Mio. $ von 1,76 Mrd. $ Erträgen waren 2025 Gebühren und andere Nicht-Zins-Erträge, also 37 %."
+  },
+  "staerken": [
+    { "icon": "gem", "titel": "Starkes Gebührengeschäft", "kurz": "Mehr als ein Drittel ohne Zinsen.", "text": "Treuhand, Vermögensverwaltung und Kartenzahlungen bringen 37 % der Erträge. Das macht die Bank weniger abhängig vom Zinsniveau." },
+    { "icon": "shield", "titel": "Viel Eigenkapital", "kurz": "Kapitalquote deutlich über Pflicht.", "text": "Die Gesamtkapitalquote lag Ende 2025 bei 18,2 %. Vorgeschrieben sind 10,5 % einschließlich Puffer." },
+    { "icon": "pin", "titel": "Feste Heimatmärkte", "kurz": "St. Louis und Kansas City.", "text": "Rund 140 Filialen in Missouri, Kansas, Illinois, Oklahoma und Colorado. Seit Januar 2026 gehört auch FineMark mit 13 Büros dazu." }
+  ],
+  "risiken": [
+    { "icon": "pct", "titel": "Zinsniveau", "kurz": "Zinsen bestimmen den Großteil.", "text": "63 % der Erträge kommen aus dem Zinsgeschäft. Sinkende Zinsen oder teurere Einlagen drücken diesen Überschuss." },
+    { "icon": "building", "titel": "Kreditausfälle", "kurz": "Firmenkredite und Immobilien.", "text": "Ein großer Teil der Kredite geht an Firmen und Gewerbeimmobilien. Eine schwache Wirtschaft kann zu mehr Ausfällen führen." },
+    { "icon": "gear", "titel": "Übernahme von FineMark", "kurz": "Zusammenführung kostet Kraft.", "text": "Die Bank FineMark wurde am 1. Januar 2026 gegen 9,9 Mio. neue Aktien übernommen. Systeme und Kunden müssen nun zusammengeführt werden." }
+  ],
+  "quiz": {
+    "frage": "Welche Sparte bringt den höchsten Gewinn vor Steuern?",
+    "optionen": ["Privatkunden", "Firmenkunden", "Vermögen"],
+    "richtig": 1,
+    "text": "Das Firmenkundengeschäft brachte 2025 rund 382 Mio. $ Gewinn vor Steuern, mehr als die beiden anderen Sparten."
+  },
+  "belege": [
+    { "titel": "Commerce Bancshares: Jahresbericht Form 10-K für 2025 (Sparten, Gebührenerträge, Kapital, FineMark)", "url": "https://www.sec.gov/Archives/edgar/data/22356/000002235626000069/cbsh-20251231.htm", "abgerufen": "2026-12-06" },
+    { "titel": "SEC EDGAR: Einreichung des Form 10-K von Commerce Bancshares (24.02.2026)", "url": "https://www.sec.gov/Archives/edgar/data/22356/000002235626000069/0000022356-26-000069-index.htm", "abgerufen": "2026-12-06" }
+  ]
+}

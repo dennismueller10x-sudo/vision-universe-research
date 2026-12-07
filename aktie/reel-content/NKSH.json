@@ -1,0 +1,49 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "NKSH",
+  "stand": "2026-12-06",
+  "hook": "Eine Bank von *1891*, bei der Gemeinden fast ein Viertel der Einlagen halten.",
+  "satz": "Regionalbank aus Blacksburg mit 28 Standorten in Virginia: Kredite für Firmen und Familien, Konten, Vermögensverwaltung.",
+  "karte": "Regionalbank in Virginia",
+  "bausteine": [
+    { "icon": "bank", "name": "Kredite" },
+    { "icon": "wallet", "name": "Einlagen" },
+    { "icon": "key", "name": "Treuhand" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Zinsüberschuss", "icon": "pct", "anteil": 82, "text": "45,6 Mio. $: Zinsen aus Krediten und Wertpapieren minus Zinsen für Einlagen." },
+      { "name": "Kontogebühren", "icon": "card", "anteil": 6, "text": "Gebühren für Konten, Überziehung, Geldautomaten und Überweisungen, zusammen 3,1 Mio. $." },
+      { "name": "Treuhand", "icon": "key", "anteil": 4, "text": "2,5 Mio. $ aus Vermögensverwaltung, Treuhand- und Nachlassdiensten." },
+      { "name": "Kartengebühren", "icon": "card", "anteil": 3, "text": "1,7 Mio. $ netto aus Kredit- und Debitkarten." },
+      { "name": "Sonstiges", "icon": "dots", "anteil": 5, "text": "Erträge aus Lebensversicherungen, Hypothekenverkäufen und weitere Einnahmen." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Welcher Anteil der Kredite ist durch Gewerbeimmobilien besichert?",
+    "antwort": 47,
+    "einheit": "%",
+    "text": "Ende 2025 waren 467,8 Mio. $ der Kredite durch Gewerbeimmobilien besichert, 46,8 % aller Kredite."
+  },
+  "staerken": [
+    { "icon": "clock", "titel": "Lange Geschichte", "kurz": "Gegründet 1891 in Blacksburg.", "text": "Die Bank arbeitet seit über 130 Jahren in ihrer Region. Zuletzt kam 2024 die Frontier Community Bank dazu." },
+    { "icon": "wallet", "titel": "Breite Einlagen", "kurz": "Keine vermittelten Einlagen.", "text": "Das Geld stammt von Privatleuten, Firmen und Gemeinden aus der Region. Gemeindeeinlagen sind zusätzlich durch hinterlegte Anleihen gesichert." },
+    { "icon": "up", "titel": "Mehr Zinsüberschuss", "kurz": "Plus 25 % im Jahr 2025.", "text": "Höhere Kreditzinsen und günstigere Einlagen hoben den Zinsüberschuss 2025 von 36,3 auf 45,6 Mio. $." }
+  ],
+  "risiken": [
+    { "icon": "pct", "titel": "Zinsänderungen", "kurz": "Marge hängt am Zinsniveau.", "text": "Die Bank verdient an der Spanne zwischen Kredit- und Einlagezinsen. Einlagen passen sich laut Jahresbericht schneller an neue Zinsen an als Kredite." },
+    { "icon": "building", "titel": "Viele Gewerbeimmobilien", "kurz": "46,8 % der Kredite.", "text": "Fast die Hälfte der Kredite ist durch Gewerbeimmobilien wie Mehrfamilienhäuser gesichert. Fallen deren Werte, steigen Ausfallrisiken." },
+    { "icon": "pin", "titel": "Eine Region", "kurz": "Fast nur Virginia.", "text": "Alle Standorte liegen im Südwesten, Westen und in der Mitte von Virginia. Ein regionaler Abschwung trifft die Bank direkt." }
+  ],
+  "quiz": {
+    "frage": "Welche große Universität liegt im Heimatmarkt der Bank?",
+    "optionen": ["Harvard", "Virginia Tech", "Stanford"],
+    "richtig": 1,
+    "text": "Der Sitz ist Blacksburg, Heimat von Virginia Tech. Auch die Radford University liegt im Marktgebiet."
+  },
+  "belege": [
+    { "titel": "National Bankshares: Jahresbericht Form 10-K für 2025 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/796534/000119312526128311/nksh-20251231.htm", "abgerufen": "2026-12-06" },
+    { "titel": "National Bankshares: Ergebnisse für das vierte Quartal und Gesamtjahr 2025 (Pressemitteilung, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/796534/000119312526019510/nksh-ex99_1.htm", "abgerufen": "2026-12-06" }
+  ]
+}

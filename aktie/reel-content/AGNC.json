@@ -1,0 +1,39 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "AGNC",
+  "stand": "2026-12-06",
+  "hook": "94,8 Mrd. $ in Hypothekenpapieren, verwaltet von *54* Angestellten.",
+  "satz": "AGNC ist ein Hypotheken-REIT: Er kauft mit viel geliehenem Geld US-Hypothekenpapiere, deren Zahlungen staatsnahe Stellen wie Fannie Mae garantieren.",
+  "karte": "Hypothekenpapiere auf Kredit",
+  "bausteine": [
+    { "icon": "home", "name": "Hypotheken" },
+    { "icon": "bank", "name": "Repo-Kredite" },
+    { "icon": "shield", "name": "Absicherung" }
+  ],
+  "schaetzfrage": {
+    "frage": "Wie viel % der Zinseinnahmen 2025 gingen für eigene Zinskosten drauf?",
+    "antwort": 81,
+    "einheit": "%",
+    "text": "Von 3,52 Mrd. $ Zinseinnahmen gingen 2,85 Mrd. $ an Zinsen für Kredite. Übrig blieben 675 Mio. $."
+  },
+  "staerken": [
+    { "icon": "shield", "titel": "Staatsnahe Garantie", "kurz": "Kaum Ausfallrisiko der Kredite.", "text": "Zins und Tilgung der meisten Papiere garantieren Fannie Mae, Freddie Mac oder Ginnie Mae. Fällt ein Hausbesitzer aus, zahlt der Garant." },
+    { "icon": "users", "titel": "Schlanke Organisation", "kurz": "54 Vollzeitkräfte.", "text": "AGNC wird intern verwaltet. Die Kosten lagen 2025 bei 0,13 % der durchschnittlichen Bilanzsumme." },
+    { "icon": "bank", "titel": "Eigener Zugang zu Krediten", "kurz": "Eigener Broker-Dealer.", "text": "Über die eigene Tochter BES hat AGNC direkten Zugang zu kurzfristigen Repo-Krediten über die Abwicklungsstelle FICC." }
+  ],
+  "risiken": [
+    { "icon": "scale", "titel": "Hoher Hebel", "kurz": "Rund 7,2-fach geliehen.", "text": "Ende 2025 war das Portfolio etwa 7,2-mal so groß wie das Eigenkapital. Kleine Kursverluste der Papiere wirken dadurch stark auf den Buchwert." },
+    { "icon": "pct", "titel": "Zinsen und Spreads", "kurz": "Absicherung schützt nicht alles.", "text": "Steigen die Renditeaufschläge von Hypothekenpapieren gegenüber Staatsanleihen, sinkt der Buchwert. Die Absicherung schützt laut Bericht nicht davor." },
+    { "icon": "loop", "titel": "Kurzfristige Finanzierung", "kurz": "Kredite laufen oft nur kurz.", "text": "Repo-Kredite müssen laufend verlängert werden. Ziehen Geldgeber in Stressphasen Geld ab, kann AGNC zu Notverkäufen gezwungen sein." }
+  ],
+  "quiz": {
+    "frage": "Wer steht bei den meisten AGNC-Papieren für Zins und Tilgung ein?",
+    "optionen": ["Große Banken", "Fannie Mae und Co.", "Die Hausbesitzer"],
+    "richtig": 1,
+    "text": "Staatsnahe Stellen wie Fannie Mae, Freddie Mac und Ginnie Mae garantieren Zins und Tilgung der Agency-Papiere."
+  },
+  "belege": [
+    { "titel": "AGNC Investment Corp.: Jahresbericht Form 10-K 2025 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1423689/000142368926000043/agnc-20251231.htm", "abgerufen": "2026-12-06" },
+    { "titel": "AGNC: Ergebnisse viertes Quartal 2025 (Pressemitteilung, SEC Exhibit 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/1423689/000142368926000024/agnc8kexhibit991123125.htm", "abgerufen": "2026-12-06" }
+  ]
+}

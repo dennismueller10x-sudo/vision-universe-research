@@ -1,0 +1,56 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "QCOM",
+  "stand": "2026-12-06",
+  "hook": "Qualcomm kassiert bei fast jedem Handy mit, auch ohne eigenen *Chip*.",
+  "satz": "Qualcomm entwickelt Chips für Smartphones, Autos und vernetzte Geräte und vergibt Lizenzen auf seine Mobilfunk-Patente.",
+  "karte": "Handy-Chips und Patente",
+  "bausteine": [
+    { "icon": "chip", "name": "Chips" },
+    { "icon": "key", "name": "Patente" },
+    { "icon": "antenna", "name": "Mobilfunk" }
+  ],
+  "segmente": {
+    "gj": 2026,
+    "einheit": "Mrd. $",
+    "items": [
+      { "name": "Chips (QCT)", "icon": "chip", "umsatz": 37.2, "gewinn": 10.1, "text": "Prozessoren und Funkchips für Handys, Autos und andere Geräte. 37,2 Mrd. $ Umsatz, 10,1 Mrd. $ Vorsteuergewinn." },
+      { "name": "Lizenzen (QTL)", "icon": "key", "umsatz": 5.6, "gewinn": 4.0, "text": "Gerätehersteller zahlen für die Nutzung der Mobilfunk-Patente. 5,6 Mrd. $ Umsatz, 4,0 Mrd. $ Vorsteuergewinn." }
+    ]
+  },
+  "geldquellen": {
+    "gj": 2026,
+    "items": [
+      { "name": "Chips für Handys", "icon": "phone", "anteil": 56, "text": "Prozessoren und Modems für Smartphones. 24,1 Mrd. $, weniger als im Vorjahr." },
+      { "name": "Vernetzte Geräte (IoT)", "icon": "antenna", "anteil": 17, "text": "Chips für PCs, Brillen, Industrie- und Haushaltsgeräte. 7,1 Mrd. $." },
+      { "name": "Chips für Autos", "icon": "car", "anteil": 14, "text": "Rechner für Cockpit, Vernetzung und Fahrassistenz. 6,0 Mrd. $." },
+      { "name": "Patent-Lizenzen", "icon": "key", "anteil": 13, "text": "Gebühren der Gerätehersteller für Mobilfunk-Patente. 5,6 Mrd. $." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Von 100 $ Lizenzumsatz: Wie viel bleibt Qualcomm als Gewinn vor Steuern?",
+    "antwort": 72,
+    "einheit": "$",
+    "text": "Die Lizenzsparte kam im Geschäftsjahr 2026 auf 72 % Vorsteuermarge, die Chipsparte auf 27 %."
+  },
+  "staerken": [
+    { "icon": "key", "titel": "Patente auf Mobilfunk", "kurz": "Lizenzgebühren mit 72 % Marge.", "text": "Qualcomm hält grundlegende Patente für Mobilfunkstandards. Die Lizenzsparte machte aus 5,6 Mrd. $ Umsatz 4,0 Mrd. $ Vorsteuergewinn." },
+    { "icon": "car", "titel": "Zweites Standbein Auto", "kurz": "Auto-Chips erreichen 6 Mrd. $.", "text": "Der Umsatz mit Chips für Autos lag im Geschäftsjahr 2026 bei 6,0 Mrd. $ und stieg im letzten Quartal um 89 %." },
+    { "icon": "phone", "titel": "Stark bei Android-Handys", "kurz": "Snapdragon steckt in vielen Geräten.", "text": "Die Snapdragon-Chips arbeiten in vielen Android-Smartphones der oberen Preisklassen. Das Handygeschäft brachte 24,1 Mrd. $." }
+  ],
+  "risiken": [
+    { "icon": "phone", "titel": "Abhängig vom Smartphone", "kurz": "Mehr als die Hälfte vom Umsatz.", "text": "56 % des Umsatzes kommen aus Handy-Chips. Dieser Umsatz sank im Geschäftsjahr 2026 um rund 13 %, der Konzernumsatz um 3 %." },
+    { "icon": "users", "titel": "Kunden bauen eigene Chips", "kurz": "Apple ersetzt Qualcomm-Modems.", "text": "Große Kunden entwickeln eigene Chips. Apple stellt seine Geräte auf eigene Modems um, dadurch fällt Umsatz bei Qualcomm weg." },
+    { "icon": "scale", "titel": "Streit um Lizenzen", "kurz": "Behörden und Kunden klagen immer wieder.", "text": "Das Lizenzmodell war mehrfach Gegenstand von Kartellverfahren und Klagen. Urteile oder Auflagen können die Gebühren verändern." }
+  ],
+  "quiz": {
+    "frage": "Welche Sparte hat bei Qualcomm die höhere Marge?",
+    "optionen": ["Chips (QCT)", "Lizenzen (QTL)", "Beide gleich"],
+    "richtig": 1,
+    "text": "Lizenzen: 72 % Vorsteuermarge. Chips: 27 %. Die Chips bringen aber den größeren Gewinn in Dollar."
+  },
+  "belege": [
+    { "titel": "Qualcomm: Ergebnisse viertes Quartal und Geschäftsjahr 2026 (Form 8-K, Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/0000804328/000080432826000127/qcom092726erex991.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Qualcomm: Jahresbericht Form 10-K für das Geschäftsjahr 2026", "url": "https://www.sec.gov/Archives/edgar/data/0000804328/000080432826000128/qcom-20260927.htm", "abgerufen": "2026-12-06" }
+  ]
+}

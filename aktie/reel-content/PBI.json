@@ -1,0 +1,56 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "PBI",
+  "stand": "2026-12-06",
+  "hook": "Verdient Geld damit, Briefe für die US-Post *vorzusortieren*.",
+  "satz": "Liefert Frankiermaschinen und Versand-Software für Büros und sortiert Geschäftspost vor, damit Kunden bei der US-Post Porto sparen.",
+  "karte": "Frankieren und Post sortieren",
+  "bausteine": [
+    { "icon": "box", "name": "Frankieren" },
+    { "icon": "truck", "name": "Postsortierung" },
+    { "icon": "bank", "name": "Finanzierung" }
+  ],
+  "segmente": {
+    "gj": 2025,
+    "einheit": "Mio. $",
+    "items": [
+      { "name": "SendTech", "icon": "box", "umsatz": 1256.0, "gewinn": 412.2, "text": "Frankiermaschinen, Zubehör, Versand-Software und Leasing. 1.256 Mio. $ Umsatz, 412 Mio. $ bereinigtes Ergebnis." },
+      { "name": "Presort (Sortierung)", "icon": "truck", "umsatz": 636.6, "gewinn": 165.3, "text": "Sortiert Post von Firmen vor, die dafür Rabatt bei der US-Post bekommen. 637 Mio. $ Umsatz, 165 Mio. $ Ergebnis." }
+    ]
+  },
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Dienstleistungen", "icon": "gear", "anteil": 64, "text": "Postsortierung, Wartung, Software und Abos rund um den Versand. 1.206 Mio. $." },
+      { "name": "Produkte", "icon": "box", "anteil": 19, "text": "Verkauf von Frankiermaschinen, Geräten und Zubehör. 365 Mio. $." },
+      { "name": "Finanzierung, Sonstiges", "icon": "pct", "anteil": 17, "text": "Zinsen aus Leasing und Ratenkauf der Geräte und weitere Erlöse. 322 Mio. $." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "SendTech bringt zwei Drittel des Umsatzes. Wie viel Prozent der Sparten-Ergebnisse?",
+    "antwort": 71,
+    "einheit": "%",
+    "text": "412 von 577 Mio. $ bereinigtem Sparten-Ergebnis kamen 2025 aus SendTech, also rund 71 %."
+  },
+  "staerken": [
+    { "icon": "star", "titel": "Größter Sortier-Partner", "kurz": "Nr. 1 bei der Vorsortierung für die Post.", "text": "Laut Jahresbericht ist Presort der größte Workshare-Partner der US-Post. Kunden bekommen dafür Portorabatt." },
+    { "icon": "loop", "titel": "Wiederkehrende Erlöse", "kurz": "Leasing, Wartung und Abos.", "text": "Viele Geräte stehen jahrelang beim Kunden. Leasing, Wartung und Software bringen regelmäßige Zahlungen." },
+    { "icon": "pct", "titel": "Hohe Sparten-Marge", "kurz": "SendTech mit rund 33 % Marge.", "text": "SendTech machte 2025 bei 1.256 Mio. $ Umsatz 412 Mio. $ bereinigtes Ergebnis, auch dank Kostensenkungen." }
+  ],
+  "risiken": [
+    { "icon": "down", "titel": "Weniger Briefe", "kurz": "Die Briefmenge schrumpft.", "text": "Die sortierte Postmenge fiel 2025 um 7 %, durch verlorene Kunden und den Rückgang im Markt." },
+    { "icon": "down", "titel": "Sinkender Umsatz", "kurz": "Umsatz 2025 minus 7 %.", "text": "Der Konzernumsatz fiel 2025 von 2.027 auf 1.893 Mio. $. SendTech verlor 7 %, Presort 4 %." },
+    { "icon": "building", "titel": "Abhängig von der US-Post", "kurz": "Postregeln bestimmen das Geschäft.", "text": "Porto, Rabatte und Vorgaben der US-Post legen fest, wie viel Kunden durch Vorsortierung sparen und wie Frankiermaschinen funktionieren." }
+  ],
+  "quiz": {
+    "frage": "Was macht die Sparte Presort?",
+    "optionen": ["Druckt Briefmarken", "Sortiert Geschäftspost", "Stellt Pakete zu"],
+    "richtig": 1,
+    "text": "Presort sortiert Post von Firmen vor. Dafür gibt die US-Post Rabatt. 2025 waren das 637 Mio. $ Umsatz."
+  },
+  "belege": [
+    { "titel": "Pitney Bowes: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Mitteilung, SEC 8-K)", "url": "https://www.sec.gov/Archives/edgar/data/0000078814/000162828026008604/q42025earningspressrelea.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Pitney Bowes: Jahresbericht 2025 (Form 10-K)", "url": "https://www.sec.gov/Archives/edgar/data/78814/000162828026009650/pbi-20251231.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Business Wire: Pitney Bowes legt Zahlen für 2025 vor", "url": "https://www.businesswire.com/news/home/20260217119288/en", "abgerufen": "2026-12-06" }
+  ]
+}

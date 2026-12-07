@@ -1,0 +1,47 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "BY",
+  "stand": "2026-12-06",
+  "hook": "Eine Bank aus Chicago, die Kredite mit *Staatsgarantie* weiterverkauft.",
+  "satz": "Byline ist eine Regionalbank in Chicago und Milwaukee, die vor allem kleinen und mittleren Firmen Kredite gibt.",
+  "karte": "Mittelstandsbank aus Chicago",
+  "bausteine": [
+    { "icon": "bank", "name": "Kredite" },
+    { "icon": "wallet", "name": "Einlagen" },
+    { "icon": "shield", "name": "SBA-Kredite" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Zinsüberschuss", "icon": "pct", "anteil": 86, "text": "Zinsen aus Krediten minus Zinsen auf Einlagen: 385,3 Mio. $." },
+      { "name": "Kreditverkäufe", "icon": "loop", "anteil": 5, "text": "Gewinne aus dem Verkauf staatlich garantierter Kreditteile: 22,7 Mio. $." },
+      { "name": "Übrige Erträge", "icon": "dots", "anteil": 9, "text": "Gebühren, Kreditverwaltung und weitere Erträge: 38,2 Mio. $." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent der Erträge kamen 2025 aus dem Zinsgeschäft?",
+    "antwort": 86,
+    "einheit": "%",
+    "text": "385,3 von 446,3 Mio. $ Erträgen waren Zinsüberschuss."
+  },
+  "staerken": [
+    { "icon": "shield", "titel": "Starker SBA-Kreditgeber", "kurz": "Kredite mit US-Staatsgarantie.", "text": "Byline zählt nach eigenen Angaben zu den größten Kreditgebern im Programm der US-Mittelstandsbehörde SBA. 2025 verkaufte sie 315 Mio. $ staatlich garantierter Kredite." },
+    { "icon": "up", "titel": "Rekord-Erträge 2025", "kurz": "Zinsüberschuss plus 10,7 %.", "text": "Die Erträge stiegen 2025 auf 446,3 Mio. $, der Gewinn auf 130,1 Mio. $." },
+    { "icon": "pin", "titel": "Klare Region", "kurz": "45 Filialen in Chicago und Milwaukee.", "text": "Die Bank konzentriert sich auf zwei Ballungsräume im Mittleren Westen und kennt ihre Firmenkunden vor Ort." }
+  ],
+  "risiken": [
+    { "icon": "pct", "titel": "Zinsen bestimmen den Ertrag", "kurz": "86 % kommen aus dem Zinsgeschäft.", "text": "Ändern sich die Marktzinsen, ändert sich der Abstand zwischen Kredit- und Einlagenzinsen. Das wirkt direkt auf den Gewinn." },
+    { "icon": "building", "titel": "Kreditausfälle", "kurz": "Kleine Firmen sind krisenanfällig.", "text": "Geraten Firmenkunden in einer schwachen Wirtschaft in Not, muss die Bank mehr Geld für ausfallende Kredite zurücklegen." },
+    { "icon": "pin", "titel": "Eine Region", "kurz": "Abhängig vom Raum Chicago.", "text": "Alle 45 Filialen liegen in den Räumen Chicago und Milwaukee. Eine regionale Wirtschaftsschwäche trifft die Bank voll." }
+  ],
+  "quiz": {
+    "frage": "Wie hoch war die Bilanzsumme Ende 2025 ungefähr?",
+    "optionen": ["0,9 Mrd. $", "9,7 Mrd. $", "97 Mrd. $"],
+    "richtig": 1,
+    "text": "Ende 2025 lag die Bilanzsumme bei 9,65 Mrd. $, die Einlagen bei 7,6 Mrd. $."
+  },
+  "belege": [
+    { "titel": "Byline Bancorp: Ergebnisse viertes Quartal und Gesamtjahr 2025 (8-K, Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/1702750/000119312526019448/by-ex99_1.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Byline Bancorp Inc. Reports Fourth Quarter and Full Year 2025 Financial Results (Business Wire)", "url": "https://www.businesswire.com/news/home/20260122401611/en/Byline-Bancorp-Inc.-Reports-Fourth-Quarter-and-Full-Year-2025-Financial-Results", "abgerufen": "2026-12-06" }
+  ]
+}

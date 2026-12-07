@@ -1,0 +1,55 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "ALRM",
+  "stand": "2026-12-06",
+  "hook": "Die Alarmanlage beim Nachbarn läuft oft über eine Firma, die keiner *kennt*.",
+  "satz": "Software für vernetzte Alarmanlagen, Kameras und Thermostate, verkauft über Sicherheitsfirmen, die monatlich je Kunde zahlen.",
+  "karte": "Cloud-Plattform für Sicherheitstechnik",
+  "bausteine": [
+    { "icon": "cloud", "name": "Plattform" },
+    { "icon": "eye", "name": "Kameras" },
+    { "icon": "bolt", "name": "Energie" }
+  ],
+  "segmente": {
+    "gj": 2025,
+    "einheit": "Mio. $",
+    "items": [
+      { "name": "Alarm.com", "icon": "cloud", "umsatz": 919.7, "gewinn": 141.7, "text": "Die Plattform für Sicherheit, Video und Hausautomation. 919,7 Mio. $ Umsatz, 141,7 Mio. $ operativer Gewinn." },
+      { "name": "Andere", "icon": "bolt", "umsatz": 95.7, "gewinn": -8.2, "text": "Energiesteuerung, Hausverwaltung und Nebenmärkte. 95,7 Mio. $ Umsatz, 8,2 Mio. $ operativer Verlust." }
+    ]
+  },
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Cloud-Abos", "icon": "cloud", "anteil": 66, "text": "Sicherheitsfirmen zahlen monatlich je Kunde für App, Alarmzentrale und Videodienste." },
+      { "name": "Software-Lizenzen", "icon": "key", "anteil": 2, "text": "Firmen betreiben die Software im eigenen Rechenzentrum und zahlen je Kunde." },
+      { "name": "Geräte und Sonstiges", "icon": "eye", "anteil": 32, "text": "Kameras, Rekorder, Funkmodule und Thermostate, dazu Einmal-Lizenzen für Videosoftware." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent der Abo-Umsätze von Bestandskunden blieben 2025 übers Jahr erhalten?",
+    "antwort": 95,
+    "einheit": "%",
+    "text": "Die Erneuerungsquote der SaaS- und Lizenzumsätze lag 2025 bei 95 %, wie schon 2024."
+  },
+  "staerken": [
+    { "icon": "loop", "titel": "Wiederkehrende Umsätze", "kurz": "Zwei Drittel sind Monatsgebühren.", "text": "68 % des Umsatzes 2025 waren SaaS- und Lizenzgebühren, die Partner jeden Monat je angeschlossenem Gebäude zahlen." },
+    { "icon": "users", "titel": "Breites Partnernetz", "kurz": "Verkauf über Sicherheitsfirmen.", "text": "Alarm.com verkauft nicht selbst an Haushalte, sondern über Sicherheitsfirmen, die Technik installieren und betreuen." },
+    { "icon": "chip", "titel": "Viel Entwicklung", "kurz": "Über die Hälfte der Leute in F&E.", "text": "Von 2.058 Beschäftigten arbeiteten Ende 2025 1.150 in Forschung und Entwicklung. 270 Mio. $ flossen 2025 in F&E." }
+  ],
+  "risiken": [
+    { "icon": "users", "titel": "Abhängig von großen Partnern", "kurz": "Zehn Partner bringen 45 %.", "text": "Die zehn größten Partner brachten 2025 45 % des Umsatzes, einer allein 15 bis 20 %. Wechselt ein großer Partner, fehlt viel Umsatz." },
+    { "icon": "shield", "titel": "Starker Wettbewerb", "kurz": "Partner können wechseln.", "text": "Partner können Produkte von Wettbewerbern anbieten oder eigene Lösungen entwickeln. Das nennt der Jahresbericht als Risiko." },
+    { "icon": "pct", "titel": "Geräte mit dünner Marge", "kurz": "Hohe Kosten bei der Hardware.", "text": "Bei Geräten gingen 2025 76 % des Umsatzes für die Herstellkosten drauf, bei den Abos nur 14 %." }
+  ],
+  "quiz": {
+    "frage": "Wie verkauft Alarm.com seine Dienste hauptsächlich?",
+    "optionen": ["Direkt an Haushalte", "Über Sicherheitsfirmen", "Über Baumärkte"],
+    "richtig": 1,
+    "text": "Sicherheitsfirmen vertreiben, installieren und betreuen die Technik und zahlen Alarm.com monatlich je Kunde."
+  },
+  "belege": [
+    { "titel": "Alarm.com Holdings: Jahresbericht 2025 (Form 10-K, Sparten und Umsatzarten)", "url": "https://www.sec.gov/Archives/edgar/data/1459200/000145920026000005/alrm-20251231.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Alarm.com: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung)", "url": "https://www.sec.gov/Archives/edgar/data/1459200/000145920026000004/ex991earningsreleasedecemb.htm", "abgerufen": "2026-12-06" }
+  ]
+}

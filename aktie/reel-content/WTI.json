@@ -1,0 +1,49 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "WTI",
+  "stand": "2026-12-06",
+  "hook": "Die Pflicht zum *Rückbau* der Anlagen ist größer als ein Jahresumsatz.",
+  "satz": "Ein Öl- und Gasförderer, der Felder vor der US-Küste im Golf von Amerika betreibt und Öl, Gas und Flüssiggas verkauft.",
+  "karte": "Öl und Gas aus dem Golf",
+  "bausteine": [
+    { "icon": "drop", "name": "Öl" },
+    { "icon": "bolt", "name": "Erdgas" },
+    { "icon": "pin", "name": "Meeresfelder" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Öl", "icon": "drop", "anteil": 65, "text": "5,1 Mio. Barrel Rohöl brachten 2025 rund 327,8 Mio. $." },
+      { "name": "Erdgas", "icon": "bolt", "anteil": 29, "text": "36,9 Mrd. Kubikfuß Erdgas brachten rund 143,9 Mio. $." },
+      { "name": "Flüssiggas (NGL)", "icon": "gear", "anteil": 4, "text": "Bei der Förderung anfallende Gase wie Propan und Butan." },
+      { "name": "Sonstiges", "icon": "dots", "anteil": 2, "text": "Weitere Erlöse neben dem Verkauf von Öl und Gas." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Öl war 2025 rund 41 % der Fördermenge. Wie viel Prozent vom Umsatz brachte es?",
+    "antwort": 65,
+    "einheit": "%",
+    "text": "5,1 von 12,4 Mio. Barrel Öläquivalent waren Öl, es brachte aber 327,8 von 501,5 Mio. $ Umsatz."
+  },
+  "staerken": [
+    { "icon": "pin", "titel": "Viele Felder", "kurz": "Anteile an 49 Feldern.", "text": "Ende 2025 hielt W&T Anteile an 49 Feldern, 42 in Bundesgewässern und 7 in Gewässern der Bundesstaaten." },
+    { "icon": "up", "titel": "Förderung gesteigert", "kurz": "Jedes Quartal 2025 mehr.", "text": "Die Fördermenge stieg 2025 in jedem Quartal, im vierten Quartal lag sie 13 % über dem Vorjahresquartal." },
+    { "icon": "box", "titel": "Große Reserven", "kurz": "121 Mio. Barrel Öläquivalent.", "text": "Die nachgewiesenen Reserven lagen Ende 2025 bei 121,0 Mio. Barrel Öläquivalent, das entspricht fast zehn Jahren der Förderung von 2025." }
+  ],
+  "risiken": [
+    { "icon": "down", "titel": "Verlust 2025", "kurz": "150,1 Mio. $ Nettoverlust.", "text": "2025 stand trotz 501,5 Mio. $ Umsatz ein Nettoverlust von 150,1 Mio. $." },
+    { "icon": "gear", "titel": "Rückbaupflichten", "kurz": "Über 560 Mio. $ für Rückbau.", "text": "Alte Plattformen und Bohrlöcher müssen stillgelegt werden. Dafür standen Ende 2025 rund 561,8 Mio. $ Verpflichtungen in der Bilanz." },
+    { "icon": "drop", "titel": "Abhängig vom Ölpreis", "kurz": "Preise bestimmen den Umsatz.", "text": "Fast der gesamte Umsatz kommt aus dem Verkauf von Öl und Gas. Fallen die Preise, sinkt der Umsatz, während die Förderkosten bleiben." }
+  ],
+  "quiz": {
+    "frage": "Wo fördert W&T Offshore sein Öl und Gas?",
+    "optionen": ["In der Nordsee", "Im Golf von Amerika", "In Texas an Land"],
+    "richtig": 1,
+    "text": "W&T betreibt Felder vor der US-Küste im Golf von Amerika, in Bundes- und Staatsgewässern."
+  },
+  "belege": [
+    { "titel": "W&T Offshore: Ergebnisse viertes Quartal und Gesamtjahr 2025, Reserven (SEC, Form 8-K, Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/1288403/000110465926028510/wti-20260316xex99d1.htm", "abgerufen": "2026-12-06" },
+    { "titel": "W&T Offshore: Pressemitteilung zum Gesamtjahr 2025", "url": "https://www.wtoffshore.com/news-media/press-releases/detail/503/wt-offshore-announces-final-fourth-quarter-and-full-year", "abgerufen": "2026-12-06" },
+    { "titel": "W&T Offshore: Telefonkonferenz zum vierten Quartal 2025", "url": "https://www.fool.com/earnings/call-transcripts/2026/03/17/wt-offshore-wti-q4-2025-earnings-transcript/", "abgerufen": "2026-12-06" }
+  ]
+}

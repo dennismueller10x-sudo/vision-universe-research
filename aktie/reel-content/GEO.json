@@ -1,0 +1,50 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "GEO",
+  "stand": "2026-12-06",
+  "hook": "Fast die Hälfte des Umsatzes zahlt eine einzige *Behörde*.",
+  "satz": "GEO betreibt im Auftrag von Behörden Haftanstalten und Abschiebezentren, überwacht Menschen per Fußfessel und führt Wiedereingliederungszentren.",
+  "karte": "Privater Betreiber von Haftanstalten",
+  "bausteine": [
+    { "icon": "building", "name": "Anstalten" },
+    { "icon": "antenna", "name": "Fußfesseln" },
+    { "icon": "users", "name": "Reentry" }
+  ],
+  "segmente": {
+    "gj": 2025,
+    "einheit": "Mio. $",
+    "items": [
+      { "name": "Haft und Gewahrsam USA", "icon": "building", "umsatz": 1827.0, "gewinn": 328.6, "text": "Gefängnisse, Abschiebezentren und Gefangenentransporte in den USA. 1.827,0 Mio. $ Umsatz, 328,6 Mio. $ Sparten-Ergebnis." },
+      { "name": "Elektron. Überwachung", "icon": "antenna", "umsatz": 320.9, "gewinn": 125.0, "text": "Fußfesseln, GPS-Ortung und Meldeprogramme über die Tochter BI. 320,9 Mio. $ Umsatz, 125,0 Mio. $ Sparten-Ergebnis." },
+      { "name": "Wiedereingliederung", "icon": "users", "umsatz": 286.5, "gewinn": 61.0, "text": "Übergangsheime und Programme für Entlassene. 286,5 Mio. $ Umsatz, 61,0 Mio. $ Sparten-Ergebnis." },
+      { "name": "International", "icon": "globe", "umsatz": 197.1, "gewinn": 16.5, "text": "Betrieb von Anstalten außerhalb der USA, unter anderem in Australien. 197,1 Mio. $ Umsatz, 16,5 Mio. $ Sparten-Ergebnis." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent des GEO-Umsatzes kamen 2025 von der US-Einwanderungsbehörde ICE?",
+    "antwort": 48,
+    "einheit": "%",
+    "text": "47,6 % des Umsatzes stammten 2025 von ICE, nach 41,5 % im Jahr davor."
+  },
+  "staerken": [
+    { "icon": "clock", "titel": "Lange Kundenbeziehungen", "kurz": "Viele Kunden seit über 30 Jahren.", "text": "US-Bundesbehörden, Kalifornien, Texas, Florida und Australien sind seit über 30 Jahren Kunden. Sie brachten 2025 rund 81 % des Umsatzes." },
+    { "icon": "building", "titel": "Viele eigene Anstalten", "kurz": "Rund 75.000 Plätze in 95 Einrichtungen.", "text": "GEO besitzt oder führt rund 75.000 Plätze. Eigene Anstalten wie Delaney Hall (New Jersey) und North Lake (Michigan) gingen 2025 für neue Aufträge in Betrieb." },
+    { "icon": "pct", "titel": "Hohe Marge bei Fußfesseln", "kurz": "Rund 39 % Sparten-Ergebnis.", "text": "Die elektronische Überwachung brachte 2025 aus 320,9 Mio. $ Umsatz 125,0 Mio. $ Sparten-Ergebnis, mehr als doppelt so viel je Dollar wie die Haft-Sparte." }
+  ],
+  "risiken": [
+    { "icon": "scale", "titel": "Abhängig von der Politik", "kurz": "ICE bringt fast die Hälfte.", "text": "Wie viele Menschen in Abschiebehaft kommen, entscheidet die US-Regierung. Ändert sich die Einwanderungspolitik oder das Budget, ändert sich auch der Bedarf." },
+    { "icon": "bank", "titel": "Hohe Zinslast", "kurz": "151 Mio. $ Zinsen im Jahr 2025.", "text": "GEO zahlte 2025 netto 151,4 Mio. $ Zinsen. Das zehrt einen großen Teil des Sparten-Ergebnisses von 531,0 Mio. $ auf." },
+    { "icon": "eye", "titel": "Rechtsstreit und Kritik", "kurz": "Rückstellung von 37,6 Mio. $.", "text": "Die Haft in privaten Anstalten ist umstritten. 2025 bildete GEO eine Rückstellung von 37,6 Mio. $ für einen möglichen Rechtsstreit." }
+  ],
+  "quiz": {
+    "frage": "Welche Sparte verdiente 2025 je Dollar Umsatz am meisten?",
+    "optionen": ["Haft und Gewahrsam USA", "Elektron. Überwachung", "International"],
+    "richtig": 1,
+    "text": "Fußfesseln und Ortung: rund 39 % Sparten-Ergebnis vom Umsatz, die US-Haft rund 18 %, International rund 8 %."
+  },
+  "belege": [
+    { "titel": "The GEO Group: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/923796/000119312526047556/d88889dex991.htm", "abgerufen": "2026-12-06" },
+    { "titel": "The GEO Group: Jahresbericht 2025 (Form 10-K, SEC, Sparten und Kunden)", "url": "https://www.sec.gov/Archives/edgar/data/923796/000119312526071747/geo-20251231.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Business Wire: The GEO Group Reports Fourth Quarter and Full Year 2025 Results", "url": "https://www.businesswire.com/news/home/20260211984329/en", "abgerufen": "2026-12-06" }
+  ]
+}

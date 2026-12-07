@@ -1,0 +1,57 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "UIS",
+  "stand": "2026-12-06",
+  "hook": "Ein Drittel vom Umsatz, aber 61 % vom *Rohertrag*: eigene Großrechner-Software.",
+  "satz": "IT-Dienstleister aus den USA, der Arbeitsplätze betreut, Clouds verwaltet und eigene Großrechner-Software für Banken und Behörden lizenziert.",
+  "karte": "IT-Dienste plus Großrechner-Software",
+  "bausteine": [
+    { "icon": "users", "name": "Arbeitsplatz" },
+    { "icon": "cloud", "name": "Cloud" },
+    { "icon": "chip", "name": "Großrechner" }
+  ],
+  "segmente": {
+    "gj": 2025,
+    "einheit": "Mio. $",
+    "items": [
+      { "name": "Digitaler Arbeitsplatz", "icon": "users", "umsatz": 508.4, "gewinn": 73.9, "text": "Service-Desk, Vor-Ort-Technik und Geräteverwaltung für Firmen. 508,4 Mio. $ Umsatz, 73,9 Mio. $ Rohertrag." },
+      { "name": "Cloud und Anwendungen", "icon": "cloud", "umsatz": 732.8, "gewinn": 147.8, "text": "Umzug in die Cloud, Betrieb von Anwendungen und IT-Sicherheit. 732,8 Mio. $ Umsatz, 147,8 Mio. $ Rohertrag." },
+      { "name": "Enterprise Computing", "icon": "chip", "umsatz": 628.9, "gewinn": 349.2, "text": "Eigene Großrechner-Software ClearPath Forward samt Betrieb. 628,9 Mio. $ Umsatz, 349,2 Mio. $ Rohertrag." },
+      { "name": "Sonstiges", "icon": "dots", "umsatz": 80.0, "gewinn": -21.5, "text": "Vor allem ein britisches Gemeinschaftsunternehmen für Bürodienste. 80,0 Mio. $ Umsatz, 21,5 Mio. $ Verlust." }
+    ]
+  },
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "USA", "icon": "pin", "anteil": 41, "text": "792,9 Mio. $ Umsatz kamen 2025 aus den Vereinigten Staaten." },
+      { "name": "Großbritannien", "icon": "globe", "anteil": 12, "text": "229,2 Mio. $ Umsatz kamen aus dem Vereinigten Königreich." },
+      { "name": "Übrige Länder", "icon": "globe", "anteil": 48, "text": "928,0 Mio. $ aus allen anderen Ländern; keines davon über 10 % vom Umsatz." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Die Großrechner-Sparte bringt 32 % vom Umsatz. Wie viel vom Sparten-Rohertrag?",
+    "antwort": 61,
+    "einheit": "%",
+    "text": "349,2 von 570,9 Mio. $ Sparten-Rohertrag kamen 2025 aus Enterprise Computing, also rund 61 %."
+  },
+  "staerken": [
+    { "icon": "lock", "titel": "Eigene Software im Kern", "kurz": "ClearPath läuft bei Banken und Ämtern.", "text": "Die Großrechner-Software ClearPath Forward verarbeitet sehr viele Transaktionen für Finanzhäuser, Verkehrsfirmen und Behörden. Ein Wechsel ist für Kunden aufwendig." },
+    { "icon": "pct", "titel": "Hohe Marge bei Lizenzen", "kurz": "Lizenzen und Support: 428,1 Mio. $.", "text": "Lizenzen und Support brachten 2025 laut Bericht 428,1 Mio. $ Umsatz. Die Sparte dazu hat mit Abstand den höchsten Rohertrag je Dollar Umsatz." },
+    { "icon": "globe", "titel": "Breite Kundenbasis", "kurz": "Kein Kunde über 10 % vom Umsatz.", "text": "Unisys arbeitet für große Firmen und Behörden in vielen Ländern. Mehr als die Hälfte des Umsatzes kommt von außerhalb der USA." }
+  ],
+  "risiken": [
+    { "icon": "bank", "titel": "Alte Pensionslasten", "kurz": "Rentenpläne kosten immer wieder Geld.", "text": "2025 übertrug Unisys Pensionspflichten für rund 3.150 Rentner an einen Versicherer und buchte dafür 227,7 Mio. $ Verlust vor Steuern." },
+    { "icon": "cal", "titel": "Schwankende Lizenzerlöse", "kurz": "Verlängerungen kommen ungleichmäßig.", "text": "Lizenzverlängerungen werden beim Abschluss auf einmal verbucht. Umsatz und Rohertrag können deshalb von Quartal zu Quartal stark schwanken." },
+    { "icon": "down", "titel": "Weniger Dienstleistung", "kurz": "Umsatz ohne Lizenzen sank 3,5 %.", "text": "Ohne Lizenzen und Support fiel der Umsatz 2025 von 1.576,9 auf 1.522,0 Mio. $, vor allem durch weniger Aufträge bei Arbeitsplatz- und Cloud-Diensten." }
+  ],
+  "quiz": {
+    "frage": "Welche Sparte bringt den meisten Umsatz?",
+    "optionen": ["Digitaler Arbeitsplatz", "Cloud und Anwendungen", "Enterprise Computing"],
+    "richtig": 1,
+    "text": "Cloud und Anwendungen brachte 2025 732,8 Mio. $. Den meisten Rohertrag liefert aber Enterprise Computing."
+  },
+  "belege": [
+    { "titel": "Unisys: Jahresbericht 2025 (Form 10-K, Note 18 Segmentinformationen)", "url": "https://www.sec.gov/Archives/edgar/data/746838/000074683826000006/uis-20251231.htm", "abgerufen": "2026-12-06" },
+    { "titel": "SEC EDGAR: Unisys, Einreichung Form 10-K für 2025", "url": "https://www.sec.gov/Archives/edgar/data/746838/000074683826000006/0000746838-26-000006-index.htm", "abgerufen": "2026-12-06" }
+  ]
+}

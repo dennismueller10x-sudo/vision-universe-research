@@ -1,0 +1,56 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "DBD",
+  "stand": "2026-12-06",
+  "hook": "Geldautomat und Supermarktkasse kommen oft aus derselben *Firma*.",
+  "satz": "Diebold Nixdorf baut Geldautomaten für Banken und Kassensysteme für Händler und verdient den Großteil mit Wartung und Service.",
+  "karte": "Geldautomaten und Kassen",
+  "bausteine": [
+    { "icon": "bank", "name": "Banken" },
+    { "icon": "store", "name": "Handel" },
+    { "icon": "gear", "name": "Service" }
+  ],
+  "segmente": {
+    "gj": 2025,
+    "einheit": "Mrd. $",
+    "items": [
+      { "name": "Banking", "icon": "bank", "umsatz": 2.797, "gewinn": 0.731, "text": "Geldautomaten, Software und Wartung für Banken. 2,80 Mrd. $ Umsatz, 731 Mio. $ Bruttogewinn." },
+      { "name": "Retail", "icon": "store", "umsatz": 1.009, "gewinn": 0.230, "text": "Kassen und Selbstbedienungskassen für Händler. 1,01 Mrd. $ Umsatz, 230 Mio. $ Bruttogewinn." }
+    ]
+  },
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Service für Banken", "icon": "gear", "anteil": 42, "text": "Wartung, Reparatur und Betrieb von Geldautomaten. 1,61 Mrd. $." },
+      { "name": "Geräte für Banken", "icon": "bank", "anteil": 31, "text": "Verkauf von Geldautomaten und zugehöriger Software. 1,19 Mrd. $." },
+      { "name": "Service für Händler", "icon": "gear", "anteil": 15, "text": "Wartung und Betreuung von Kassensystemen. 560 Mio. $." },
+      { "name": "Geräte für Händler", "icon": "cart", "anteil": 12, "text": "Verkauf von Kassen und Selbstbedienungskassen. 448 Mio. $." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent des Umsatzes stammen aus Service statt aus dem Verkauf von Geräten?",
+    "antwort": 57,
+    "einheit": "%",
+    "text": "2,17 von 3,81 Mrd. $ Umsatz kamen 2025 aus Service, 1,64 Mrd. $ aus Produkten."
+  },
+  "staerken": [
+    { "icon": "loop", "titel": "Laufende Service-Einnahmen", "kurz": "Mehr als die Hälfte ist Service.", "text": "Aufgestellte Geräte müssen über Jahre gewartet werden. Das bringt regelmäßige Einnahmen, auch wenn Kunden weniger neue Geräte bestellen." },
+    { "icon": "globe", "titel": "Großer Gerätebestand", "kurz": "Banken und Händler weltweit.", "text": "Diebold Nixdorf beliefert Banken und Handelsketten in vielen Ländern. Ein Wechsel des Anbieters ist für Kunden aufwendig." },
+    { "icon": "pct", "titel": "Etwas höhere Marge bei Banken", "kurz": "26 % Bruttomarge im Banking.", "text": "Im Bankgeschäft blieben 2025 26,1 % des Umsatzes als Bruttogewinn, im Handelsgeschäft 22,8 %." }
+  ],
+  "risiken": [
+    { "icon": "card", "titel": "Weniger Bargeld", "kurz": "Kartenzahlung verdrängt Scheine.", "text": "Wird weniger mit Bargeld bezahlt, brauchen Banken auf Dauer weniger Geldautomaten. Das trifft das größte Geschäft." },
+    { "icon": "chart", "titel": "Geringes Wachstum", "kurz": "2025 nur plus 1,5 % Umsatz.", "text": "Der Umsatz wuchs 2025 von 3,75 auf 3,81 Mrd. $. Beide Sparten legten nur im niedrigen einstelligen Prozentbereich zu." },
+    { "icon": "users", "titel": "Starker Wettbewerb", "kurz": "Rivalen bei Automaten und Kassen.", "text": "Bei Geldautomaten und Kassensystemen konkurrieren mehrere große Anbieter um dieselben Banken und Handelsketten." }
+  ],
+  "quiz": {
+    "frage": "Welche Sparte bringt den meisten Umsatz?",
+    "optionen": ["Retail (Kassen)", "Banking (Geldautomaten)", "Software-Abos"],
+    "richtig": 1,
+    "text": "Banking brachte 2025 2,80 von 3,81 Mrd. $ Umsatz, also rund 73 %."
+  },
+  "belege": [
+    { "titel": "Diebold Nixdorf: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Form 8-K, Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/28823/000002882326000006/ex-991q42025erlive.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Diebold Nixdorf: Q4 2025 Earnings News Release (PDF)", "url": "https://s27.q4cdn.com/808990265/files/doc_financials/2025/q4/Diebold-Nixdorf-Q4-2025-Earnings-News-Release-Final.pdf", "abgerufen": "2026-12-06" }
+  ]
+}

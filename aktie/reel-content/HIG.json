@@ -1,0 +1,57 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "HIG",
+  "stand": "2026-12-06",
+  "hook": "Privat versichert The Hartford fast nur Menschen *über* 50.",
+  "satz": "Ein US-Versicherer, der vor allem Unternehmen absichert, dazu Belegschaften über den Arbeitgeber und ältere Privatkunden.",
+  "karte": "US-Versicherer für Firmen",
+  "bausteine": [
+    { "icon": "building", "name": "Firmenkunden" },
+    { "icon": "users", "name": "Belegschaften" },
+    { "icon": "car", "name": "Auto & Haus" }
+  ],
+  "segmente": {
+    "gj": 2025,
+    "einheit": "Mrd. $",
+    "items": [
+      { "name": "Firmenversicherung", "icon": "building", "umsatz": 15.8, "gewinn": 2.8, "text": "Unfall-, Sach- und Haftpflichtschutz für kleine bis große Unternehmen. 15,8 Mrd. $ Erlöse, 2,8 Mrd. $ Nettogewinn." },
+      { "name": "Belegschaftsschutz", "icon": "users", "umsatz": 7.1, "gewinn": 0.6, "text": "Lebens- und Berufsunfähigkeitsversicherung über den Arbeitgeber. 7,1 Mrd. $ Erlöse, 0,6 Mrd. $ Nettogewinn." },
+      { "name": "Privatversicherung", "icon": "car", "umsatz": 4.1, "gewinn": 0.4, "text": "Auto- und Hausversicherung, meist für Mitglieder des Seniorenverbands AARP. 4,1 Mrd. $ Erlöse, 0,4 Mrd. $ Nettogewinn." },
+      { "name": "Hartford Funds", "icon": "chart", "umsatz": 1.1, "gewinn": 0.2, "text": "Investmentfonds für Privatanleger. 1,1 Mrd. $ Erlöse, 0,2 Mrd. $ Nettogewinn." }
+    ]
+  },
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Prämien", "icon": "shield", "anteil": 85, "text": "Beiträge der Versicherten, 24,0 Mrd. $ im Jahr 2025." },
+      { "name": "Kapitalerträge", "icon": "bank", "anteil": 10, "text": "Zinsen und Erträge auf die angelegten Prämiengelder, 2,9 Mrd. $." },
+      { "name": "Gebühren", "icon": "chart", "anteil": 5, "text": "Vor allem Verwaltungsgebühren der Fondstochter Hartford Funds, 1,4 Mrd. $." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent der Prämien der Privatsparte kommen von AARP-Mitgliedern?",
+    "antwort": 91,
+    "einheit": "%",
+    "text": "Rund 3,4 von 3,7 Mrd. $ verdienten Prämien der Privatsparte kamen 2025 von Mitgliedern des Seniorenverbands AARP."
+  },
+  "staerken": [
+    { "icon": "building", "titel": "Stark bei Firmenkunden", "kurz": "Schaden-Kosten-Quote 88,3 %.", "text": "In der Firmenversicherung gingen 2025 nur 88,3 % der Prämien für Schäden und Kosten hinaus. Die Sparte lieferte 2,8 von 3,8 Mrd. $ Nettogewinn." },
+    { "icon": "key", "titel": "Exklusiver Zugang zu AARP", "kurz": "Programm nur für Mitglieder.", "text": "Das Auto- und Hausprogramm ist eigens für Mitglieder des Seniorenverbands AARP gemacht. Laut Bericht ist das ein Vorteil in der wachsenden Gruppe über 50." },
+    { "icon": "scale", "titel": "Mehrere Ertragsquellen", "kurz": "Sach, Leben, Fonds.", "text": "Neben der Schadenversicherung verdienen der Belegschaftsschutz und die Fondstochter mit. Kapitalerträge von 2,9 Mrd. $ kommen hinzu." }
+  ],
+  "risiken": [
+    { "icon": "bolt", "titel": "Naturkatastrophen", "kurz": "Stürme, Brände, Überschwemmungen.", "text": "Brände, Hurrikane, Tornados und Fluten können hohe Schäden auslösen. Der Jahresbericht nennt den Klimawandel als möglichen Verstärker." },
+    { "icon": "clock", "titel": "Altlasten", "kurz": "Asbest- und Umweltschäden.", "text": "Policen aus der Zeit vor 1986 verursachen noch immer Asbest- und Umweltschäden. Die Abwicklungssparte schrieb 2025 einen Verlust von 103 Mio. $." },
+    { "icon": "health", "titel": "Mehr Berufsunfähigkeit", "kurz": "Quote im Belegschaftsschutz stieg.", "text": "Im Belegschaftsschutz sank der Nettogewinn 2025 leicht, unter anderem wegen einer höheren Schadenquote bei Berufsunfähigkeit." }
+  ],
+  "quiz": {
+    "frage": "Welche Sparte bringt den meisten Gewinn?",
+    "optionen": ["Privatversicherung", "Firmenversicherung", "Hartford Funds"],
+    "richtig": 1,
+    "text": "Die Firmenversicherung lieferte 2025 rund 2,8 von 3,8 Mrd. $ Nettogewinn."
+  },
+  "belege": [
+    { "titel": "The Hartford: Jahresbericht 2025 (Form 10-K, Spartenbericht)", "url": "https://www.sec.gov/Archives/edgar/data/874766/000087476626000012/hig-20251231.htm", "abgerufen": "2026-12-06" },
+    { "titel": "The Hartford: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Mitteilung)", "url": "https://ir.thehartford.com/news/news-details/2026/The-Hartford-Reports-Outstanding-Fourth-Quarter-Earnings-Of-1-1-Billion-And-Full-Year-2025-Earnings-Of-3-8-Billion", "abgerufen": "2026-12-06" }
+  ]
+}

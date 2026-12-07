@@ -1,0 +1,51 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "AMT",
+  "stand": "2026-12-06",
+  "hook": "Dein Handy funkt über einen Mast, der einem *Vermieter* gehört.",
+  "satz": "American Tower besitzt fast 150.000 Funkmasten auf mehreren Kontinenten und vermietet den Platz daran an Mobilfunkanbieter.",
+  "karte": "Vermieter von Funkmasten",
+  "bausteine": [
+    { "icon": "antenna", "name": "Funkmasten" },
+    { "icon": "key", "name": "Mietverträge" },
+    { "icon": "cloud", "name": "Rechenzentren" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Masten USA und Kanada", "icon": "antenna", "anteil": 49, "text": "Die Mobilfunker T-Mobile, AT&T und Verizon mieten Platz für ihre Antennen." },
+      { "name": "Masten Lateinamerika", "icon": "pin", "anteil": 15, "text": "Standorte unter anderem in Brasilien und Mexiko." },
+      { "name": "Masten Afrika und Asien", "icon": "globe", "anteil": 13, "text": "Standorte in Afrika und im Raum Asien-Pazifik." },
+      { "name": "Rechenzentren", "icon": "cloud", "anteil": 10, "text": "30 Rechenzentren in den USA, vor allem unter der Marke CoreSite." },
+      { "name": "Masten Europa", "icon": "building", "anteil": 9, "text": "Standorte unter anderem in Deutschland, Spanien und Frankreich." },
+      { "name": "Dienstleistungen", "icon": "gear", "anteil": 3, "text": "Planung und Aufbau von Antennen im Auftrag der Mieter." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent vom Umsatz kommen von nur drei Kunden: T-Mobile, AT&T und Verizon?",
+    "antwort": 49,
+    "einheit": "%",
+    "text": "T-Mobile 18 %, AT&T 17 % und Verizon 14 % ergaben 2025 zusammen 49 % des Umsatzes."
+  },
+  "staerken": [
+    { "icon": "antenna", "titel": "Ein Mast, mehrere Mieter", "kurz": "Jeder weitere Mieter kostet wenig.", "text": "Der Mast steht schon. Hängt ein zweiter oder dritter Anbieter seine Antennen daran, kommt zusätzliche Miete bei kaum höheren Kosten." },
+    { "icon": "cal", "titel": "Lange Mietverträge", "kurz": "Verträge laufen meist über viele Jahre.", "text": "Mobilfunkanbieter binden sich langfristig, oft mit festen jährlichen Mieterhöhungen. Das macht die Einnahmen gut planbar." },
+    { "icon": "globe", "titel": "Großes Portfolio", "kurz": "149.686 Standorte Ende 2025.", "text": "Laut Jahresbericht besaß und betrieb American Tower Ende 2025 149.686 Funkstandorte. Eine solche Zahl an genehmigten Standorten ist schwer nachzubauen." }
+  ],
+  "risiken": [
+    { "icon": "users", "titel": "Wenige große Kunden", "kurz": "Drei Kunden, fast die Hälfte.", "text": "T-Mobile, AT&T und Verizon standen 2025 für 49 % des Umsatzes. Schließen sich Anbieter zusammen oder kündigt einer Standorte, fehlt spürbar Miete." },
+    { "icon": "down", "titel": "Zahlungsausfall eines Mieters", "kurz": "DISH zahlt seit 2026 nicht mehr.", "text": "American Tower hat die Erlöse des Mieters DISH, rund 2 % der Mieteinnahmen, wegen Zahlungsverzugs ab Januar 2026 aus seiner Planung genommen." },
+    { "icon": "dollar", "titel": "Währungen und Zinsen", "kurz": "Viel Auslandsgeschäft, viel Schulden.", "text": "Rund die Hälfte des Umsatzes entsteht außerhalb der USA in fremden Währungen. Dazu kommen hohe Schulden, deren Kosten mit den Zinsen steigen." }
+  ],
+  "quiz": {
+    "frage": "Welche Region bringt American Tower den meisten Umsatz?",
+    "optionen": ["Lateinamerika", "USA und Kanada", "Europa"],
+    "richtig": 1,
+    "text": "Die Masten in den USA und Kanada brachten 2025 rund 49 % des Umsatzes, Lateinamerika 15 %."
+  },
+  "belege": [
+    { "titel": "American Tower: Jahresbericht Form 10-K für 2025 (SEC, Umsatzanteile der Sparten, größte Kunden)", "url": "https://www.sec.gov/Archives/edgar/data/1053507/000105350726000035/amt-20251231.htm", "abgerufen": "2026-12-06" },
+    { "titel": "American Tower: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung)", "url": "https://www.businesswire.com/news/home/20260224093650/en/American-Tower-Corporation-Reports-Fourth-Quarter-and-Full-Year-2025-Financial-Results", "abgerufen": "2026-12-06" },
+    { "titel": "American Tower: Mitteilung auf der Investor-Relations-Seite", "url": "https://americantower.gcs-web.com/node/28631", "abgerufen": "2026-12-06" }
+  ]
+}

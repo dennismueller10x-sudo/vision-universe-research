@@ -1,0 +1,40 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "PFLT",
+  "stand": "2026-12-06",
+  "hook": "Ein Kreditgeber, bei dem 99 % der Kredite *variable* Zinsen haben.",
+  "satz": "PennantPark Floating Rate Capital ist eine Beteiligungsgesellschaft (BDC), die mittelgroßen US-Firmen ohne Börsennotierung besicherte Kredite gibt.",
+  "karte": "Kreditgeber für den Mittelstand",
+  "bausteine": [
+    { "icon": "bank", "name": "Kredite" },
+    { "icon": "pct", "name": "Zinsen" },
+    { "icon": "coin", "name": "Ausschüttung" }
+  ],
+  "schaetzfrage": {
+    "frage": "Wie viel % des Portfolios waren am 30.09.2026 erstrangig besicherte Kredite?",
+    "antwort": 89,
+    "einheit": "%",
+    "text": "2.147,8 von 2.424,4 Mio. $ Marktwert. Diese Kredite werden bei einer Pleite zuerst bedient."
+  },
+  "staerken": [
+    { "icon": "users", "titel": "Breit gestreut", "kurz": "159 Firmen im Portfolio.", "text": "Am 30.09.2026 lagen 2,42 Mrd. $ in Krediten und Beteiligungen an 159 Unternehmen, im Schnitt 15,2 Mio. $ je Firma." },
+    { "icon": "shield", "titel": "Vorrang bei Ausfällen", "kurz": "Fast alles erstrangig besichert.", "text": "Der größte Teil sind erstrangig besicherte Kredite. Geht ein Schuldner pleite, werden diese Kredite vor anderen Gläubigern bedient." },
+    { "icon": "pct", "titel": "Hohe Zinserträge", "kurz": "10,2 % Durchschnittsrendite.", "text": "Die Kredite brachten im Schnitt 10,2 % Zinsen. Im Geschäftsjahr 2026 kamen so 266,7 Mio. $ Kapitalerträge zusammen." }
+  ],
+  "risiken": [
+    { "icon": "down", "titel": "Mehr Kreditausfälle", "kurz": "7 Firmen zahlen keine Zinsen.", "text": "Am 30.09.2026 zahlten 7 Firmen keine Zinsen mehr, 1,8 % der Anschaffungskosten. Ein Jahr zuvor waren es 3 Firmen und 0,4 %." },
+    { "icon": "pct", "titel": "Sinkende Zinsen", "kurz": "Weniger Ertrag je Kredit.", "text": "Fast alle Kredite haben variable Zinsen. Fallen die Leitzinsen, sinken die Einnahmen. Der Nettoertrag je Aktie fiel von 1,16 auf 1,04 $." },
+    { "icon": "scale", "titel": "Viel Fremdkapital", "kurz": "1,52 $ Schulden je 1 $ Eigenkapital.", "text": "Die Gesellschaft finanziert ihre Kredite zum Teil mit Schulden. Fallen die Kreditwerte, sinkt der Nettoinventarwert stärker, 2026 von 10,83 auf 10,15 $ je Aktie." }
+  ],
+  "quiz": {
+    "frage": "Wie viel Zins brachten die Kredite von PFLT im Schnitt?",
+    "optionen": ["Rund 4 %", "Rund 10 %", "Rund 20 %"],
+    "richtig": 1,
+    "text": "10,2 % gewichtete Durchschnittsrendite auf die Kredite am 30.09.2026."
+  },
+  "belege": [
+    { "titel": "PennantPark Floating Rate Capital: Ergebnisse Geschäftsjahr bis 30.09.2026 (SEC 8-K, Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/0001504619/000117184326007651/exh_991.htm", "abgerufen": "2026-12-06" },
+    { "titel": "PennantPark Floating Rate Capital: Ergebnisse Geschäftsjahr bis 30.09.2025 (Barchart)", "url": "https://www.barchart.com/story/news/36292583/pennantpark-floating-rate-capital-ltd-announces-financial-results-for-the-fourth-quarter-and-fiscal-year-ended-september-30-2025", "abgerufen": "2026-12-06" },
+    { "titel": "PennantPark Floating Rate Capital: Ergebnisse Geschäftsjahr bis 30.09.2026 (Finviz)", "url": "https://finviz.com/news/426420/pennantpark-floating-rate-capital-ltd-announces-financial-results-for-the-fourth-quarter-and-fiscal-year-ended-september-30-2026", "abgerufen": "2026-12-06" }
+  ]
+}

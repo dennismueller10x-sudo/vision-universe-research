@@ -1,0 +1,39 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "SEVN",
+  "stand": "2026-12-06",
+  "hook": "Ein Immobilien-Kreditgeber mit *null* eigenen Mitarbeitern.",
+  "satz": "Ein Immobilienfonds (REIT), der variabel verzinste Überbrückungskredite für Gewerbeimmobilien vergibt und von einer externen Firma geführt wird.",
+  "karte": "Kreditgeber für Gewerbeimmobilien",
+  "bausteine": [
+    { "icon": "building", "name": "Immobilien" },
+    { "icon": "bank", "name": "Kredite" },
+    { "icon": "pct", "name": "Zinsen" }
+  ],
+  "schaetzfrage": {
+    "frage": "Von 100 $ Zinseinnahmen: Wie viel zahlt Seven Hills selbst wieder an Zinsen?",
+    "antwort": 52,
+    "einheit": "%",
+    "text": "29,5 von 56,3 Mio. $ Zinseinnahmen gingen 2025 als Zinsen an die eigenen Geldgeber."
+  },
+  "staerken": [
+    { "icon": "shield", "titel": "Erstrangige Kredite", "kurz": "Im Ernstfall zuerst bedient.", "text": "Seven Hills vergibt erstrangige Hypotheken. Ziel sind Beleihungsquoten nach Fertigstellung von höchstens 75 % des Immobilienwerts." },
+    { "icon": "pct", "titel": "Variable Zinsen", "kurz": "Zinsen steigen mit dem Markt.", "text": "Die Kredite sind variabel verzinst, viele mit Zinsuntergrenzen. Ende 2025 lag der durchschnittliche Kupon bei 7,52 %." },
+    { "icon": "users", "titel": "Großer Verwalter dahinter", "kurz": "RMR verwaltet über 37 Mrd. $.", "text": "Geführt wird die Firma von Tremont, einer Tochter von RMR. RMR verwaltete Ende 2025 Immobilien von über 37 Mrd. $." }
+  ],
+  "risiken": [
+    { "icon": "pin", "titel": "Wenige große Kredite", "kurz": "24 Kredite, 724,5 Mio. $ Zusagen.", "text": "Das Portfolio besteht aus 24 Krediten. Fällt ein einzelner Kreditnehmer aus, wirkt sich das deutlich auf die Erträge aus." },
+    { "icon": "down", "titel": "Sinkende Zinsen", "kurz": "Zinseinnahmen 2025 um 13 % gesunken.", "text": "Bei variablen Krediten sinken die Einnahmen, wenn die Marktzinsen fallen. 2025 sank der Gewinn von 17,8 auf 15,4 Mio. $." },
+    { "icon": "scale", "titel": "Gebühren an den Verwalter", "kurz": "4,4 Mio. $ Grundgebühr in 2025.", "text": "Tremont erhält eine Grundgebühr unabhängig vom Ergebnis. Der Jahresbericht nennt mögliche Interessenkonflikte mit verbundenen Firmen." }
+  ],
+  "quiz": {
+    "frage": "Wie viele Kredite hatte Seven Hills Ende 2025 im Bestand?",
+    "optionen": ["24", "240", "2.400"],
+    "richtig": 0,
+    "text": "Ende 2025 waren es 24 erstrangige Hypothekenkredite mit 724,5 Mio. $ zugesagter Summe."
+  },
+  "belege": [
+    { "titel": "Seven Hills Realty Trust: Jahresbericht 2025 (Form 10-K)", "url": "https://www.sec.gov/Archives/edgar/data/1452477/000145247726000010/sevn-20251231.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Seven Hills Realty Trust: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung)", "url": "https://www.sec.gov/Archives/edgar/data/1452477/000145247726000009/sevn_123125xpressrelease.htm", "abgerufen": "2026-12-06" }
+  ]
+}

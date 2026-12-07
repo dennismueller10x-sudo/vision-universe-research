@@ -1,0 +1,48 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "AXON",
+  "stand": "2026-12-06",
+  "hook": "Bekannt für den Taser, aber 43 % vom Umsatz sind *Software*.",
+  "satz": "Axon rüstet Polizei und Sicherheitsbehörden mit Tasern, Körperkameras und einer Cloud-Software für Beweisvideos aus.",
+  "karte": "Polizei-Ausrüster mit Cloud-Abo",
+  "bausteine": [
+    { "icon": "bolt", "name": "Taser" },
+    { "icon": "eye", "name": "Kameras" },
+    { "icon": "cloud", "name": "Software" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Software & Services", "icon": "cloud", "anteil": 43, "text": "Cloud-Abos für Beweisvideos, Berichte und Auswertung. 1,20 Mrd. $ Umsatz im Jahr 2025." },
+      { "name": "TASER", "icon": "bolt", "anteil": 33, "text": "Elektroschockgeräte und Kartuschen für Polizei und Behörden. 914 Mio. $ Umsatz." },
+      { "name": "Personal Sensors", "icon": "eye", "anteil": 14, "text": "Vor allem Körperkameras, die Einsätze aufzeichnen. 397 Mio. $ Umsatz." },
+      { "name": "Platform Solutions", "icon": "car", "anteil": 10, "text": "Unter anderem Kameras für Einsatzfahrzeuge und Technik rund um Drohnen. 266 Mio. $ Umsatz." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Axon ist für den Taser bekannt. Wie viel vom Umsatz bringt die Sparte Software & Services?",
+    "antwort": 43,
+    "einheit": "%",
+    "text": "1,20 von 2,78 Mrd. $ Umsatz kamen 2025 aus Software & Services, also rund 43 %."
+  },
+  "staerken": [
+    { "icon": "loop", "titel": "Wiederkehrende Einnahmen", "kurz": "Abos laufen über Jahre.", "text": "Ende 2025 lagen die jährlich wiederkehrenden Erlöse bei 1,35 Mrd. $. Behörden schließen meist mehrjährige Verträge für Geräte und Software ab." },
+    { "icon": "lock", "titel": "Alles aus einer Hand", "kurz": "Gerät, Kamera und Cloud greifen ineinander.", "text": "Die Videos der Kameras landen in Axons eigener Cloud. Wer dort seine Beweise verwaltet, wechselt den Anbieter nur mit viel Aufwand." },
+    { "icon": "cal", "titel": "Volle Auftragsbücher", "kurz": "14,4 Mrd. $ vertraglich zugesagt.", "text": "Ende 2025 meldete Axon künftige, vertraglich vereinbarte Buchungen von 14,4 Mrd. $. Das ist ein Mehrfaches des Jahresumsatzes." }
+  ],
+  "risiken": [
+    { "icon": "bank", "titel": "Abhängig von Behörden", "kurz": "Kunden sind vor allem Polizeien.", "text": "Die meisten Kunden sind staatliche Stellen. Sparen Städte und Staaten bei ihren Haushalten, können Bestellungen später kommen oder kleiner ausfallen." },
+    { "icon": "pct", "titel": "Operativ im Minus", "kurz": "Hohe Kosten trotz Wachstum.", "text": "2025 stand trotz 2,78 Mrd. $ Umsatz ein operativer Verlust von 62 Mio. $ in den Büchern. Der Jahresgewinn von 125 Mio. $ kam nicht aus dem laufenden Betrieb." },
+    { "icon": "scale", "titel": "Heikle Produkte", "kurz": "Waffen, Kameras und Daten.", "text": "Elektroschockgeräte und Überwachungstechnik stehen unter öffentlicher Beobachtung. Klagen oder strengere Regeln zum Datenschutz können das Geschäft belasten." }
+  ],
+  "quiz": {
+    "frage": "Welche Produktgruppe bringt Axon den meisten Umsatz?",
+    "optionen": ["TASER", "Software & Services", "Körperkameras"],
+    "richtig": 1,
+    "text": "Software & Services brachte 2025 rund 1,20 Mrd. $, TASER 914 Mio. $."
+  },
+  "belege": [
+    { "titel": "Axon: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung, 24.02.2026)", "url": "https://www.prnewswire.com/news-releases/axon-reports-q4-2025-revenue-of-797-million-up-39-year-over-year-302696190.html", "abgerufen": "2026-12-06" },
+    { "titel": "Axon reports Q4 2025 revenue of $797 million (Abdruck der Mitteilung)", "url": "https://finviz.com/news/322796/axon-reports-q4-2025-revenue-of-797-million-up-39-year-over-year", "abgerufen": "2026-12-06" }
+  ]
+}

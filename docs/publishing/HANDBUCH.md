@@ -535,3 +535,20 @@ Regeln:
 Offen: „Meine Reports“ ins Konto (wie die Watchlist), Knopf „Als Report“ an Discover-Reihen, Kennzahlen aus
 `screener/engine/fields.js` statt der eigenen Liste in `core.js`, Report-Abo per E-Mail (Pro). Vor einer Weitergabe der PDFs
 außerhalb der App klären: Firmenlogos im PDF (Rechte).
+
+## 12. Unternehmens-Reel der Aktienseite
+
+Owner 06.12.2026: jede Aktie bekommt eine Tiefenanalyse zum Durchtippen (`/aktie/#/<T>/reel`, Einstieg unter dem Chart der
+Aktienseite). Aufbau wie ein Reel: vollflächige Szenen, die von selbst weiterlaufen, Tippen rechts weiter, links zurück;
+Schätzfrage, Wissensfrage und eine Firmenkarte für die eigene Sammlung (Punkte im Browser, `localStorage` `vu-reel-karten-v1`).
+
+| Schicht | Woher | Umfang |
+|---|---|---|
+| Automatisch | `aktie/reel.js#compose` baut die Szenen im Browser aus der Discover-Aktiendatei (Umsatz, Gewinn, Verlauf, „Von 100 $ bleiben“, Zahlen-Check, Bewertung). Kein eigenes Datenartefakt. | jede Aktie mit Geschäftszahlen (rund 4.200 von 5.300, Stand 06.12.2026; `reel-queue.mjs` zählt) |
+| Recherchiert | `aktie/reel-content/<T>.json` (Schema `vu-reel-content-1`): Hook, Satz, Sparten nach Umsatz und Gewinn (Geldkarte), Geldquellen, Stärken, Risiken, Fragen, Belege. | wächst je Lauf; Reihenfolge `node products/aktie/producer/reel-queue.mjs` |
+
+Regeln für recherchierte Inhalte: Zahlen nur aus Bericht oder Mitteilung des Unternehmens, mindestens zwei Belege mit Adresse
+und Abrufdatum, Wortwahl nach `docs/legal/WORTWAHL.md` (die Prüfung in `VUReel.validateContent` lehnt Empfehlungsworte ab).
+Eine ungültige Datei wird nicht gezeigt; die Seite fällt auf das automatische Reel zurück. Nach jeder Änderung:
+`node products/aktie/producer/build-reel-index.mjs` (Verzeichnis `aktie/reel-content/index.json`) und
+`node --test products/aktie/tests/reel.test.mjs`. Ablauf für neue Inhalte: Skill `reel-inhalte`.

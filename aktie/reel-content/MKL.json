@@ -1,0 +1,49 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "MKL",
+  "stand": "2026-12-06",
+  "hook": "Ein Versicherer, dem auch *Pflanzenzüchter* und Fabriken gehören.",
+  "satz": "Markel versichert ungewöhnliche Risiken und steckt das verdiente Geld in Aktien und in eigene Firmen aus Industrie und Dienstleistung.",
+  "karte": "Spezialversicherer mit Firmen",
+  "bausteine": [
+    { "icon": "shield", "name": "Versicherung" },
+    { "icon": "factory", "name": "Eigene Firmen" },
+    { "icon": "chart", "name": "Geldanlage" }
+  ],
+  "segmente": {
+    "gj": 2025,
+    "einheit": "Mrd. $",
+    "items": [
+      { "name": "Markel Insurance", "icon": "shield", "umsatz": 9.35, "gewinn": 1.38, "text": "Spezialversicherungen für Risiken, die Standardversicherer oft nicht nehmen. 9,35 Mrd. $ Erlöse, 1,38 Mrd. $ bereinigtes Ergebnis." },
+      { "name": "Industrial", "icon": "factory", "umsatz": 3.93, "gewinn": 0.34, "text": "Eigene Firmen für Industrieprodukte und Industriedienste. 3,93 Mrd. $ Erlöse, 0,34 Mrd. $ bereinigtes Ergebnis." },
+      { "name": "Consumer and Other", "icon": "leaf", "umsatz": 1.38, "gewinn": 0.17, "text": "Weitere eigene Firmen, etwa Zierpflanzen und Bildungsdienste. 1,38 Mrd. $ Erlöse, 0,17 Mrd. $ bereinigtes Ergebnis." },
+      { "name": "Financial", "icon": "bank", "umsatz": 0.74, "gewinn": 0.33, "text": "Verwaltung von Versicherungs-Anlagen und Dienste für andere Versicherer. 0,74 Mrd. $ Erlöse, 0,33 Mrd. $ Ergebnis." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Von 100 $ Prämie: Wie viel gingen 2025 für Schäden und Kosten wieder raus?",
+    "antwort": 95,
+    "einheit": "$",
+    "text": "Die Schaden-Kosten-Quote von Markel Insurance lag 2025 bei 94,6 %. Rund 5 $ je 100 $ Prämie blieben übrig."
+  },
+  "staerken": [
+    { "icon": "shield", "titel": "Versichern mit Gewinn", "kurz": "Quote unter 100 % heißt Gewinn.", "text": "Die Schaden-Kosten-Quote lag 2025 bei 94,6 % nach 95,5 % im Vorjahr. Das Versicherungsgeschäft selbst verdient also Geld, noch vor den Kapitalerträgen." },
+    { "icon": "factory", "titel": "Mehrere Standbeine", "kurz": "Nicht nur Versicherung.", "text": "Rund 6 Mrd. $ der 15,5 Mrd. $ Erlöse kamen 2025 aus eigenen Firmen und Finanzdiensten. Deren Geschäft hängt nicht an Stürmen oder Schadenfällen." },
+    { "icon": "loop", "titel": "Rückkauf eigener Aktien", "kurz": "429,5 Mio. $ im Jahr 2025.", "text": "Markel kaufte 2025 eigene Aktien für 429,5 Mio. $ zurück. Ende des Jahres gab es nur 12,6 Mio. Aktien." }
+  ],
+  "risiken": [
+    { "icon": "bolt", "titel": "Naturkatastrophen", "kurz": "Ein schweres Jahr kostet viel.", "text": "Stürme, Brände und andere Großschäden treffen einen Versicherer direkt. Wie teuer ein Jahr wird, lässt sich vorher nicht sicher sagen." },
+    { "icon": "chart", "titel": "Ergebnis schwankt mit der Börse", "kurz": "Aktienbestand bewegt den Gewinn.", "text": "Das operative Ergebnis lag 2025 bei 3,2 Mrd. $, bereinigt um Kursbewegungen im Aktienbestand bei 2,3 Mrd. $. Fallen die Kurse, dreht sich der Effekt um." },
+    { "icon": "pct", "titel": "Kostendruck in der Industrie", "kurz": "Spartenergebnis sank um 6 %.", "text": "In der Sparte Industrial sank das bereinigte Ergebnis 2025 um 6 %. Als Gründe nennt Markel höhere Material- und Lohnkosten." }
+  ],
+  "quiz": {
+    "frage": "Welche Sparte bringt bei Markel den meisten Umsatz?",
+    "optionen": ["Industrial", "Financial", "Markel Insurance"],
+    "richtig": 2,
+    "text": "Markel Insurance brachte 2025 rund 9,35 von 15,5 Mrd. $ Erlösen, also etwa 60 %."
+  },
+  "belege": [
+    { "titel": "Markel Group: Ergebnisse 2025 (Pressemitteilung mit Sparten, PDF)", "url": "https://s202.q4cdn.com/749045284/files/doc_news/Markel-Group-reports-2025-financial-results-2026.pdf", "abgerufen": "2026-12-06" },
+    { "titel": "Markel Group reports 2025 financial results (PR Newswire)", "url": "https://tools.prnewswire.com/en-us/live/20823/release/20260204EN78574", "abgerufen": "2026-12-06" }
+  ]
+}

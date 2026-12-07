@@ -1,0 +1,47 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "WT",
+  "stand": "2026-12-06",
+  "hook": "Ein Fondsanbieter, der einen Teil seiner Gebühren in *Goldunzen* bekommt.",
+  "satz": "Ein Anbieter börsengehandelter Fonds (ETFs) aus New York, der an jedem verwalteten Dollar eine kleine jährliche Gebühr verdient.",
+  "karte": "ETF-Anbieter mit Gold und Krypto",
+  "bausteine": [
+    { "icon": "chart", "name": "ETFs" },
+    { "icon": "gem", "name": "Gold" },
+    { "icon": "coin", "name": "Digitalfonds" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Verwaltungsgebühren", "icon": "pct", "anteil": 89, "text": "440,0 Mio. $: im Schnitt 0,35 % pro Jahr auf das Vermögen in den Fonds." },
+      { "name": "Sonstige Erträge", "icon": "dots", "anteil": 8, "text": "41,8 Mio. $, vor allem aus den in Europa gelisteten Produkten." },
+      { "name": "Farmland-Fonds Ceres", "icon": "leaf", "anteil": 2, "text": "12,0 Mio. $ Verwaltungs- und Erfolgsgebühren seit dem Kauf von Ceres im Oktober 2025." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel % des verwalteten Vermögens stecken in Produkten mit Gold?",
+    "antwort": 17,
+    "einheit": "%",
+    "text": "Ende 2025 lagen rund 17 % des Vermögens in goldgedeckten Produkten, weitere 11 % in anderen Rohstoffen."
+  },
+  "staerken": [
+    { "icon": "up", "titel": "Wachsendes Vermögen", "kurz": "Europa von 30,7 auf 53,5 Mrd. $.", "text": "Das Vermögen der europäischen Produkte stieg 2025 von 30,7 auf 53,5 Mrd. $, das der US-ETFs von 79,1 auf 88,5 Mrd. $." },
+    { "icon": "globe", "titel": "USA und Europa", "kurz": "Zwei große Fondsmärkte.", "text": "WisdomTree verkauft ETFs in den USA und börsengehandelte Produkte in Europa, darunter einen Rüstungs-ETF mit 3,9 Mrd. $ Ende 2025." },
+    { "icon": "leaf", "titel": "Neue Standbeine", "kurz": "Farmland und digitale Fonds.", "text": "Mit Ceres kamen 2025 rund 1,8 Mrd. $ Ackerland-Vermögen dazu. Dazu kommen digitale Fonds und die eigene Digital-Wallet WisdomTree Prime." }
+  ],
+  "risiken": [
+    { "icon": "down", "titel": "Abhängig von Börsen", "kurz": "Fallende Kurse, weniger Gebühren.", "text": "Die Gebühren hängen am Wert des verwalteten Vermögens. Fallen Aktien, Gold oder Rohstoffe, sinkt der Umsatz automatisch mit." },
+    { "icon": "gem", "titel": "Goldpreis", "kurz": "17 % des Vermögens in Gold.", "text": "Ein großer Teil hängt an Gold. Fällt der Goldpreis oder sinkt die Nachfrage nach Gold als Anlage, trifft das Vermögen und Gebühren." },
+    { "icon": "pct", "titel": "Gebührendruck", "kurz": "Durchschnitt von 0,36 auf 0,35 %.", "text": "Wettbewerber senken seit Jahren ihre Fondsgebühren. Die durchschnittliche Gebühr von WisdomTree sank 2025 von 0,36 auf 0,35 % pro Jahr." }
+  ],
+  "quiz": {
+    "frage": "Womit verdient WisdomTree den Großteil seines Geldes?",
+    "optionen": ["Kreditzinsen", "Fondsgebühren", "Goldminen"],
+    "richtig": 1,
+    "text": "Rund 89 % des Umsatzes 2025 waren Verwaltungsgebühren der Fonds, zusammen 440,0 Mio. $."
+  },
+  "belege": [
+    { "titel": "WisdomTree: Jahresbericht 2025 (Form 10-K)", "url": "https://www.sec.gov/Archives/edgar/data/880631/000121465926002458/wti-20251231.htm", "abgerufen": "2026-12-06" },
+    { "titel": "WisdomTree: Ergebnisse viertes Quartal 2025 (Pressemitteilung, Exhibit 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/880631/000121465926000967/ex99_1.htm", "abgerufen": "2026-12-06" }
+  ]
+}

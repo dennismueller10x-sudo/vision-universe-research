@@ -1,0 +1,49 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "UVSP",
+  "stand": "2026-12-06",
+  "hook": "Eine Regionalbank, die nebenbei *Versicherungen* vermittelt.",
+  "satz": "Univest ist eine Regionalbank aus Pennsylvania mit 38 Filialen, eigener Vermögensverwaltung und einem Versicherungsgeschäft.",
+  "karte": "Regionalbank mit Versicherungen",
+  "bausteine": [
+    { "icon": "bank", "name": "Kredite" },
+    { "icon": "chart", "name": "Vermögen" },
+    { "icon": "shield", "name": "Versicherung" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Zinsüberschuss", "icon": "bank", "anteil": 73, "text": "Zinsen aus Krediten minus Zinsen für Einlagen: 240,2 Mio. $ im Jahr 2025." },
+      { "name": "Vermögensverwaltung", "icon": "chart", "anteil": 10, "text": "Treuhand- und Beratungsgebühren für betreutes Vermögen: zusammen 31,7 Mio. $." },
+      { "name": "Versicherungen", "icon": "shield", "anteil": 7, "text": "Provisionen aus vermittelten Versicherungspolicen: 22,4 Mio. $." },
+      { "name": "Konto- und Servicegebühr", "icon": "card", "anteil": 6, "text": "Gebühren für Konten und andere Bankdienste: zusammen 19,9 Mio. $." },
+      { "name": "Sonstiges", "icon": "dots", "anteil": 4, "text": "Unter anderem Erträge aus Lebensversicherungen der Bank und dem Hypothekengeschäft." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent der Einlagen bringen den Kunden gar keine Zinsen?",
+    "antwort": 20,
+    "einheit": "%",
+    "text": "Rund 20 % der Einlagen waren Ende 2025 unverzinst, etwa Girokonten. Das ist für die Bank günstiges Geld."
+  },
+  "staerken": [
+    { "icon": "pct", "titel": "Breitere Zinsmarge", "kurz": "3,14 % statt 2,86 %.", "text": "Die Zinsmarge stieg 2025 auf 3,14 %. Der Zinsüberschuss wuchs um 13,7 % auf 240,2 Mio. $." },
+    { "icon": "coin", "titel": "Viele Gebührenquellen", "kurz": "Gut ein Viertel ohne Zinsgeschäft.", "text": "87,9 Mio. $ der Erträge 2025 kamen aus Gebühren, etwa für Vermögensverwaltung, Versicherungen und Konten." },
+    { "icon": "gem", "titel": "Großes betreutes Vermögen", "kurz": "5,9 Mrd. $ verwaltet.", "text": "Ende 2025 verwaltete oder betreute Univest Vermögen von 5,9 Mrd. $. Die Gebühren richten sich meist nach dessen Wert." }
+  ],
+  "risiken": [
+    { "icon": "building", "titel": "Viele Firmenkredite", "kurz": "Rund 80 % gewerblich.", "text": "Ende 2025 waren rund 79,7 % der Kredite Firmen-, Gewerbeimmobilien- und Baukredite. Diese fallen im Abschwung eher aus als private Baukredite." },
+    { "icon": "pin", "titel": "Regionale Ballung", "kurz": "Pennsylvania, New Jersey, Maryland.", "text": "Die Bank arbeitet in wenigen Countys im Osten der USA. Eine schwache Wirtschaft dort trifft sie stärker als landesweite Banken." },
+    { "icon": "loop", "titel": "Zinsänderungen", "kurz": "Marge hängt am Zinsniveau.", "text": "Ändern sich die Zinsen oder wird die Zinskurve flacher, kann der Abstand zwischen Kredit- und Einlagenzinsen schrumpfen." }
+  ],
+  "quiz": {
+    "frage": "In welchem US-Bundesstaat hat Univest die meisten Filialen?",
+    "optionen": ["Kalifornien", "Pennsylvania", "Texas"],
+    "richtig": 1,
+    "text": "27 der 38 Filialen liegen in vier Countys in Pennsylvania, darunter Philadelphia."
+  },
+  "belege": [
+    { "titel": "SEC: Univest Financial, Jahresbericht 2025 (Form 10-K)", "url": "https://www.sec.gov/Archives/edgar/data/102212/000010221226000012/uvsp-20251231.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Univest Financial Corporation Reports Fourth Quarter 2025 Results", "url": "https://finviz.com/news/290751/univest-financial-corporation-reports-fourth-quarter-2025-results", "abgerufen": "2026-12-06" }
+  ]
+}

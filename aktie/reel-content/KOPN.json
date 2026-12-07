@@ -1,0 +1,50 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "KOPN",
+  "stand": "2026-12-06",
+  "hook": "Drei von vier Dollar kommen aus der *Rüstung*.",
+  "satz": "Ein US-Hersteller winziger Bildschirme und Optiken für Zielfernrohre, Pilotenhelme und Datenbrillen.",
+  "karte": "Mikrobildschirme fürs Militär",
+  "bausteine": [
+    { "icon": "eye", "name": "Mikrodisplays" },
+    { "icon": "shield", "name": "Verteidigung" },
+    { "icon": "flask", "name": "Forschung" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Verteidigung", "icon": "shield", "anteil": 75, "text": "Displays für Wärmebild-Zielfernrohre und Pilotenhelme. 29,4 Mio. $." },
+      { "name": "Forschungsaufträge", "icon": "flask", "anteil": 12, "text": "Bezahlte Entwicklung für Kunden und Behörden. 4,6 Mio. $." },
+      { "name": "Industrie", "icon": "factory", "anteil": 8, "text": "Displays für Industrie-Headsets und Prüfgeräte. 3,0 Mio. $." },
+      { "name": "Zuschüsse, Kooperation", "icon": "users", "anteil": 3, "text": "Fördergelder und Partnerschaftsverträge. 1,3 Mio. $." },
+      { "name": "Medizin und Sonstiges", "icon": "health", "anteil": 2, "text": "Medizintechnik, Verbraucher und Sonstiges. 0,7 Mio. $." },
+      { "name": "Lizenzen", "icon": "key", "anteil": 1, "text": "Lizenz- und Patentgebühren. 0,4 Mio. $." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent des Umsatzes 2025 kam von einem einzigen Kunden?",
+    "antwort": 63,
+    "einheit": "%",
+    "text": "Laut Jahresbericht stand DRS Network & Imaging Systems 2025 für 63 % des Umsatzes."
+  },
+  "staerken": [
+    { "icon": "lock", "titel": "Alleinlieferant", "kurz": "Feste Rolle in Militärprogrammen.", "text": "Kopin ist nach eigenen Angaben einziger Lieferant für mehrere feste Programme des US-Verteidigungsministeriums." },
+    { "icon": "chip", "titel": "Breite Technik", "kurz": "Vier Arten von Mikrodisplays.", "text": "Kopin stellt nach eigenen Angaben als einzige Firma vier Arten von Mikrodisplays her und entwickelt zusätzlich MicroLED." },
+    { "icon": "globe", "titel": "Partner in Europa", "kurz": "Zusammenarbeit mit Theon.", "text": "Mit Theon International verkauft Kopin in Europa, Südostasien und an NATO-Länder. Erste Verkäufe laufen." }
+  ],
+  "risiken": [
+    { "icon": "users", "titel": "Ein Großkunde", "kurz": "63 % des Umsatzes von DRS.", "text": "Bestellt der größte Kunde weniger, fehlt sofort ein großer Teil des Umsatzes. Der Jahresbericht nennt das als Risiko." },
+    { "icon": "building", "titel": "Abhängig vom Staat", "kurz": "Haushaltsstreit bremst Aufträge.", "text": "Im vierten Quartal 2025 sank der Umsatz um 42 % auf 8,4 Mio. $, weil der US-Regierungsstillstand Bestellungen verzögerte." },
+    { "icon": "down", "titel": "Operativ im Minus", "kurz": "Umsatz 2025 bei 39,3 Mio. $.", "text": "2025 fiel der Umsatz von 50,3 auf 39,3 Mio. $. Das operative Ergebnis war negativ, der kleine Nettogewinn kam aus nicht-operativen Erträgen." }
+  ],
+  "quiz": {
+    "frage": "Wofür werden Kopins Displays vor allem eingesetzt?",
+    "optionen": ["Smartphones", "Militärische Optik", "Fernseher"],
+    "richtig": 1,
+    "text": "Verteidigung brachte 2025 rund 75 % des Umsatzes, etwa für Zielfernrohre und Pilotenhelme."
+  },
+  "belege": [
+    { "titel": "Kopin: Jahresbericht 2025 (Form 10-K, Umsatz nach Anwendung, Kundenkonzentration)", "url": "https://www.sec.gov/Archives/edgar/data/771266/000149315226016338/form10-k.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Kopin: Ergebnisse viertes Quartal 2025", "url": "https://www.kopin.com/press-releases/kopin-corporation-reports-fourth-quarter-2025-financial-results/", "abgerufen": "2026-12-06" }
+  ]
+}

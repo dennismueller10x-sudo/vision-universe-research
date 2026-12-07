@@ -1,0 +1,59 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "MCS",
+  "stand": "2026-12-06",
+  "hook": "Das Kino, das mit *Popcorn* fast so viel umsetzt wie mit Tickets.",
+  "satz": "Betreibt Kinos mit fast 1.000 Leinwänden in 17 US-Bundesstaaten und dazu eine Kette von Hotels und Resorts.",
+  "karte": "Kinokette mit Hotelsparte",
+  "bausteine": [
+    { "icon": "film", "name": "Kinos" },
+    { "icon": "food", "name": "Snacks" },
+    { "icon": "building", "name": "Hotels" }
+  ],
+  "segmente": {
+    "gj": 2025,
+    "einheit": "Mio. $",
+    "items": [
+      { "name": "Marcus Theatres", "icon": "film", "umsatz": 462.7, "gewinn": 29.4, "text": "78 Kinos mit 985 Leinwänden in 17 Bundesstaaten. 462,7 Mio. $ Umsatz, 29,4 Mio. $ operativer Gewinn." },
+      { "name": "Hotels & Resorts", "icon": "building", "umsatz": 295.3, "gewinn": 14.4, "text": "17 Hotels, Resorts und weitere Häuser in acht Staaten. 295,3 Mio. $ Umsatz, 14,4 Mio. $ operativer Gewinn." }
+    ]
+  },
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Kinotickets", "icon": "film", "anteil": 29, "text": "Eintrittskarten für die Kinos: 220,4 Mio. $." },
+      { "name": "Snacks im Kino", "icon": "food", "anteil": 26, "text": "Popcorn, Getränke und Essen an der Kinotheke: 197,9 Mio. $." },
+      { "name": "Hotelzimmer", "icon": "building", "anteil": 15, "text": "Übernachtungen in eigenen und verwalteten Häusern: 114,5 Mio. $." },
+      { "name": "Gastronomie Hotels", "icon": "star", "anteil": 11, "text": "Restaurants, Bars und Feiern in den Hotels: 84,4 Mio. $." },
+      { "name": "Sonstiges", "icon": "dots", "anteil": 13, "text": "Weitere Erlöse aus Kinos und Hotels: 100,6 Mio. $." },
+      { "name": "Kostenerstattungen", "icon": "loop", "anteil": 5, "text": "Kosten, die Eigentümer verwalteter Hotels erstatten: 40,7 Mio. $." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Welcher Anteil vom Kino-Umsatz kommt aus Snacks und Getränken?",
+    "antwort": 43,
+    "einheit": "%",
+    "text": "197,9 von 462,7 Mio. $ Kino-Umsatz stammten 2025 von der Theke, also rund 43 %."
+  },
+  "staerken": [
+    { "icon": "food", "titel": "Theke als zweite Kasse", "kurz": "Snacks bringen fast so viel wie Tickets.", "text": "2025 brachten Snacks und Getränke 197,9 Mio. $, die Eintrittskarten 220,4 Mio. $. Die Theke macht das Kino weniger abhängig vom Ticketpreis." },
+    { "icon": "building", "titel": "Zwei Standbeine", "kurz": "Kino und Hotel gleichen sich aus.", "text": "Neben den Kinos betreibt Marcus 17 Hotels und Resorts. Die Hotelsparte meldete 2025 einen Rekordumsatz, gestützt durch renovierte Häuser." },
+    { "icon": "pin", "titel": "Dichtes Kinonetz", "kurz": "985 Leinwände in 17 Bundesstaaten.", "text": "Das Netz aus 78 Kinos verteilt das Geschäft auf viele Standorte. Der Kino-Umsatz stieg 2025 um 3,4 % auf 462,7 Mio. $." }
+  ],
+  "risiken": [
+    { "icon": "film", "titel": "Abhängig von Filmen", "kurz": "Schwache Filmjahre leeren die Säle.", "text": "Wie viele Menschen ins Kino gehen, hängt stark vom Angebot der Filmstudios ab. Im vierten Quartal 2025 sank der Besuch vergleichbarer Kinos um 5,7 %." },
+    { "icon": "play", "titel": "Streaming als Konkurrenz", "kurz": "Filme kommen schneller ins Wohnzimmer.", "text": "Streamingdienste zeigen Filme oft kurz nach dem Kinostart. Das kann Besucher kosten, die sonst ins Kino gegangen wären." },
+    { "icon": "pct", "titel": "Dünne Marge", "kurz": "Wenig Gewinn je Dollar Umsatz.", "text": "Auf 758,5 Mio. $ Umsatz kamen 2025 nur 17,1 Mio. $ operativer Gewinn. Wertminderungen im Kinogeschäft drückten das Ergebnis zusätzlich." }
+  ],
+  "quiz": {
+    "frage": "Wie viele Kinoleinwände betreibt Marcus ungefähr?",
+    "optionen": ["Rund 100", "Rund 1.000", "Rund 10.000"],
+    "richtig": 1,
+    "text": "Es sind 985 Leinwände in 78 Kinos, verteilt auf 17 Bundesstaaten."
+  },
+  "belege": [
+    { "titel": "Marcus Corporation: Ergebnisse viertes Quartal und Geschäftsjahr 2025 (SEC 8-K, Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/62234/000006223426000005/mcs-20260226xex991.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Marcus Corporation: Pressemitteilung zum Geschäftsjahr 2025", "url": "https://www.marcuscorp.com/investors/news/news-details/2026/Marcus-Corporation-Reports-Fourth-Quarter-and-Full-Year-Fiscal-2025-Results/default.aspx", "abgerufen": "2026-12-06" },
+    { "titel": "Marcus Corporation: Jahresbericht 2025 (Form 10-K)", "url": "https://www.sec.gov/Archives/edgar/data/62234/000006223426000011/mcs-20251231.htm", "abgerufen": "2026-12-06" }
+  ]
+}

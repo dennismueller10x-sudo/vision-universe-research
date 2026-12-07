@@ -1,0 +1,60 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "MCO",
+  "stand": "2026-12-06",
+  "hook": "Wer sich Geld leiht, zahlt erst für eine *Note*.",
+  "satz": "Eine Ratingagentur, die die Kreditwürdigkeit von Firmen und Staaten benotet und Daten und Software zur Risikoprüfung verkauft.",
+  "karte": "Ratingagentur mit Datengeschäft",
+  "bausteine": [
+    { "icon": "star", "name": "Ratings" },
+    { "icon": "chart", "name": "Daten" },
+    { "icon": "code", "name": "Software" }
+  ],
+  "segmente": {
+    "gj": 2025,
+    "einheit": "Mrd. $",
+    "items": [
+      { "name": "Ratings (MIS)", "icon": "star", "umsatz": 4.12, "gewinn": 2.75, "text": "Bonitätsnoten für Anleihen von Firmen, Banken und Staaten. 4,12 Mrd. $ Umsatz, 2,75 Mrd. $ bereinigter operativer Gewinn." },
+      { "name": "Analytics (MA)", "icon": "chart", "umsatz": 3.6, "gewinn": 1.2, "text": "Daten, Analysen und Software im Abo für Banken und Versicherer. 3,60 Mrd. $ Umsatz, 1,20 Mrd. $ bereinigter operativer Gewinn." }
+    ]
+  },
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Ratings: Unternehmen", "icon": "factory", "anteil": 28, "text": "Noten für Anleihen und Kredite von Unternehmen. 2,13 Mrd. $." },
+      { "name": "Software für Entscheider", "icon": "code", "anteil": 22, "text": "Programme für Banken, Versicherer und die Prüfung von Geschäftspartnern. 1,69 Mrd. $." },
+      { "name": "Analysen & Research", "icon": "search", "anteil": 13, "text": "Kreditanalysen und Wirtschaftsdaten im Abo. 995 Mio. $." },
+      { "name": "Daten", "icon": "chart", "anteil": 12, "text": "Firmen- und Finanzdaten, die Kunden in eigene Systeme einspeisen. 912 Mio. $." },
+      { "name": "Ratings: Banken & Co.", "icon": "bank", "anteil": 10, "text": "Noten für Banken, Versicherer und andere Finanzfirmen. 759 Mio. $." },
+      { "name": "Ratings: Staat, Projekte", "icon": "building", "anteil": 8, "text": "Noten für Staaten, Städte und Infrastrukturprojekte. 635 Mio. $." },
+      { "name": "Ratings: Verbriefungen", "icon": "box", "anteil": 7, "text": "Noten für gebündelte Kredite, etwa Hypotheken oder Autokredite. 558 Mio. $." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Von 100 $ Umsatz im Rating-Geschäft: Wie viel bleibt als bereinigter operativer Gewinn?",
+    "antwort": 64,
+    "einheit": "%",
+    "text": "Die bereinigte operative Marge der Rating-Sparte lag 2025 bei 63,6 %."
+  },
+  "staerken": [
+    { "icon": "star", "titel": "Die Note wird verlangt", "kurz": "Ohne Rating kaum große Anleihen.", "text": "Viele Investoren dürfen nur Anleihen mit Rating halten. Wer sich am Kapitalmarkt Geld leiht, bezahlt deshalb in der Regel für eine Note." },
+    { "icon": "loop", "titel": "Abo-Geschäft bei Analytics", "kurz": "97 % wiederkehrender Umsatz.", "text": "In der Sparte Analytics kamen 2025 rund 97 % vom Umsatz aus Abos und Wartung. Diese Einnahmen kommen Jahr für Jahr wieder." },
+    { "icon": "pct", "titel": "Sehr hohe Marge", "kurz": "Bereinigt 51,1 % im Konzern.", "text": "2025 lag die bereinigte operative Marge bei 51,1 %. Eine Note zu vergeben braucht Analysten, aber keine Fabriken und kaum Material." }
+  ],
+  "risiken": [
+    { "icon": "down", "titel": "Abhängig von neuen Anleihen", "kurz": "Wenig Emissionen, wenig Gebühren.", "text": "Rund 2,7 von 4,1 Mrd. $ Rating-Umsatz hingen 2025 an neuen Emissionen. Leihen sich Firmen bei hohen Zinsen weniger Geld, sinkt dieser Teil." },
+    { "icon": "scale", "titel": "Aufsicht und Haftung", "kurz": "Ratings stehen unter Beobachtung.", "text": "Ratingagenturen werden von Behörden beaufsichtigt. Nach der Finanzkrise 2008 gab es Klagen und Vergleiche wegen zu guter Noten für Verbriefungen." },
+    { "icon": "users", "titel": "Wettbewerb bei Daten", "kurz": "Viele Anbieter für Finanzdaten.", "text": "Im Daten- und Softwaregeschäft konkurriert Moody's mit anderen großen Anbietern. Die Marge der Sparte liegt deutlich unter der des Rating-Geschäfts." }
+  ],
+  "quiz": {
+    "frage": "Welche Sparte von Moody's hat die höhere Marge?",
+    "optionen": ["Ratings (MIS)", "Analytics (MA)", "Beide gleich"],
+    "richtig": 0,
+    "text": "Ratings: 63,6 % bereinigte operative Marge. Analytics: 33,1 %."
+  },
+  "belege": [
+    { "titel": "Moody's Corporation: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung, PDF)", "url": "https://s203.q4cdn.com/694693571/files/doc_financials/2025/q4/4Q25-Earnings-Release-vFINAL.pdf", "abgerufen": "2026-12-06" },
+    { "titel": "Moody's Corporation: Präsentation zum vierten Quartal 2025 (PDF)", "url": "https://s203.q4cdn.com/694693571/files/doc_financials/2025/q4/4Q25-Earnings-Presentation-vFINAL.pdf", "abgerufen": "2026-12-06" },
+    { "titel": "Moody's (MCO) Q4 2025 Earnings Call Transcript", "url": "https://www.fool.com/earnings/call-transcripts/2026/02/18/moodys-mco-q4-2025-earnings-call-transcript/", "abgerufen": "2026-12-06" }
+  ]
+}

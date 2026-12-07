@@ -1,0 +1,57 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "CBAN",
+  "stand": "2026-12-06",
+  "hook": "Eine Bank aus Fitzgerald, Georgia, mit *43* Standorten im Südosten.",
+  "satz": "Colony Bankcorp betreibt die Colony Bank: Kredite und Konten für Privatleute, Firmen und Landwirte in Georgia, Alabama und Florida.",
+  "karte": "Regionalbank aus Georgia",
+  "bausteine": [
+    { "icon": "bank", "name": "Regionalbank" },
+    { "icon": "home", "name": "Baukredite" },
+    { "icon": "store", "name": "Firmenkredite" }
+  ],
+  "segmente": {
+    "gj": 2025,
+    "einheit": "Mio. $",
+    "items": [
+      { "name": "Bank", "icon": "bank", "umsatz": 112.6, "gewinn": 26.3, "text": "Kredite, Konten, Versicherungen und Vermögensberatung. 112,6 Mio. $ Erträge, 26,3 Mio. $ Nettogewinn." },
+      { "name": "Baufinanzierung", "icon": "home", "umsatz": 7.7, "gewinn": 0.4, "text": "Vermittlung und Verkauf von Hauskrediten. 7,7 Mio. $ Erträge, 0,4 Mio. $ Nettogewinn." },
+      { "name": "Kleinfirmen-Kredite", "icon": "store", "umsatz": 11.9, "gewinn": 1.5, "text": "Staatlich verbürgte SBA-Kredite für kleine Firmen. 11,9 Mio. $ Erträge, 1,5 Mio. $ Nettogewinn." }
+    ]
+  },
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Zinsüberschuss", "icon": "pct", "anteil": 70, "text": "Zinsen aus Krediten und Anlagen minus Zinsen für Einlagen: 91,9 Mio. $." },
+      { "name": "Gebühren und Sonstiges", "icon": "card", "anteil": 21, "text": "Kontogebühren, Kartenentgelte, Versicherungsprovisionen und Ähnliches: 27,4 Mio. $." },
+      { "name": "Hypotheken-Gebühren", "icon": "home", "anteil": 6, "text": "Gebühren aus vermittelten und verkauften Hauskrediten: 7,5 Mio. $." },
+      { "name": "Verkauf SBA-Kredite", "icon": "dollar", "anteil": 4, "text": "Gewinne aus dem Weiterverkauf staatlich verbürgter Kleinfirmen-Kredite: 5,4 Mio. $." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent der Kredite gingen Ende 2025 an Gewerbeimmobilien, Firmen und Landwirte?",
+    "antwort": 74,
+    "einheit": "%",
+    "text": "74,4 %: Solche Kredite summierten sich Ende 2025 auf 1,8 Mrd. $ von insgesamt 2,4 Mrd. $."
+  },
+  "staerken": [
+    { "icon": "pin", "titel": "Stark auf dem Land", "kurz": "Oft unter den Top 3 vor Ort.", "text": "In den ländlichen Märkten Georgias gehört Colony nach eigener Angabe meist zu den drei Banken mit dem größten Marktanteil." },
+    { "icon": "building", "titel": "Wachstum durch Zukauf", "kurz": "TC Bancshares übernommen.", "text": "Im Dezember 2025 übernahm Colony die TC Bancshares aus Thomasville. Die Bilanzsumme stieg auf rund 3,7 Mrd. $." },
+    { "icon": "users", "titel": "Mehrere Standbeine", "kurz": "Bank, Hauskredite, SBA-Kredite.", "text": "Neben dem Zinsgeschäft bringen Hauskredite, staatlich verbürgte Kleinfirmen-Kredite und Versicherungen rund 30 % der Erträge." }
+  ],
+  "risiken": [
+    { "icon": "building", "titel": "Viele Gewerbekredite", "kurz": "Drei Viertel Firmen und Immobilien.", "text": "Kredite für Gewerbeimmobilien, Firmen und Landwirtschaft tragen ein höheres Ausfallrisiko als normale Hauskredite." },
+    { "icon": "pin", "titel": "Eine Region", "kurz": "Fast nur Georgia, Alabama, Florida.", "text": "Das Geschäft hängt an der Wirtschaft im Südosten der USA. Ein regionaler Abschwung träfe viele Kunden zugleich." },
+    { "icon": "users", "titel": "Große Konkurrenz", "kurz": "Großbanken und Fintechs.", "text": "Größere Regionalbanken, Großbanken und digitale Anbieter werben um dieselben Einlagen und Kreditkunden." }
+  ],
+  "quiz": {
+    "frage": "Wie viele Vollzeitkräfte hatte Colony Ende 2025?",
+    "optionen": ["Rund 50", "Rund 500", "Rund 5.000"],
+    "richtig": 1,
+    "text": "526 Vollzeitkräfte: 447 in der Bank, 48 in der Baufinanzierung und 31 bei den SBA-Krediten."
+  },
+  "belege": [
+    { "titel": "Colony Bankcorp: Jahresbericht 2025 (Form 10-K, Sparten, Kredite, Risiken)", "url": "https://www.sec.gov/Archives/edgar/data/711669/000071166926000007/cban-20251231.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Colony Bankcorp: Ergebnis viertes Quartal 2025 (Pressemitteilung)", "url": "https://www.sec.gov/Archives/edgar/data/711669/000071166926000004/a4q2025er.htm", "abgerufen": "2026-12-06" }
+  ]
+}

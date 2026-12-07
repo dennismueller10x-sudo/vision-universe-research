@@ -1,0 +1,61 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "CIGI",
+  "stand": "2026-12-06",
+  "hook": "Ein Immobilienmakler, der fast ein Drittel mit *Ingenieuren* umsetzt.",
+  "satz": "Ein kanadischer Dienstleister rund um Gewerbeimmobilien: Vermietung, Verkauf, Verwaltung, dazu Ingenieurbüros und eine Fondsgesellschaft.",
+  "karte": "Makler, Ingenieure, Fonds",
+  "bausteine": [
+    { "icon": "building", "name": "Immobilien" },
+    { "icon": "gear", "name": "Ingenieure" },
+    { "icon": "bank", "name": "Fonds" }
+  ],
+  "segmente": {
+    "gj": 2025,
+    "einheit": "Mio. $",
+    "items": [
+      { "name": "Gewerbeimmobilien", "icon": "building", "umsatz": 3290.6, "gewinn": 366.9, "text": "Vermietung, Verkauf und Verwaltung von Gewerbeimmobilien. 3,29 Mrd. $ Umsatz, 366,9 Mio. $ bereinigtes EBITDA." },
+      { "name": "Engineering", "icon": "gear", "umsatz": 1734.9, "gewinn": 164.7, "text": "Planung und Projektleitung für Bauten, Verkehr, Umwelt und Wasser. 1,73 Mrd. $ Umsatz, 164,7 Mio. $ bereinigtes EBITDA." },
+      { "name": "Investment Management", "icon": "bank", "umsatz": 532.3, "gewinn": 214.8, "text": "Fonds für Immobilien, Infrastruktur und Kredite. 532,3 Mio. $ Umsatz, 214,8 Mio. $ bereinigtes EBITDA." }
+    ]
+  },
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Engineering", "icon": "gear", "anteil": 31, "text": "Ingenieurplanung, Design und Projektleitung." },
+      { "name": "Vermietung", "icon": "key", "anteil": 21, "text": "Provisionen für die Vermittlung von Büro-, Industrie- und Ladenflächen." },
+      { "name": "Kapitalmarkt", "icon": "dollar", "anteil": 16, "text": "Provisionen für Immobilienverkäufe und vermittelte Finanzierungen." },
+      { "name": "Verwaltung", "icon": "building", "anteil": 10, "text": "Laufende Verwaltung von Gebäuden für Eigentümer." },
+      { "name": "Bewertung und Beratung", "icon": "scale", "anteil": 10, "text": "Gutachten über den Wert von Immobilien und Beratung." },
+      { "name": "Fondsgebühren", "icon": "bank", "anteil": 10, "text": "Verwaltungs- und Erfolgsgebühren der Fondssparte." },
+      { "name": "Sonstiges", "icon": "dots", "anteil": 3, "text": "Weitere Erlöse der Immobiliensparte." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Die Fondssparte bringt 10 % vom Umsatz. Wie viel Prozent vom Sparten-EBITDA?",
+    "antwort": 29,
+    "einheit": "%",
+    "text": "214,8 von 746,4 Mio. $ bereinigtem Sparten-EBITDA kamen 2025 aus dem Investment Management."
+  },
+  "staerken": [
+    { "icon": "globe", "titel": "Weltweit vertreten", "kurz": "Eigene Büros in 33 Ländern.", "text": "Colliers arbeitet in 33 Ländern selbst, mit Partnern und Franchisenehmern in 70 Ländern." },
+    { "icon": "loop", "titel": "Mehr feste Gebühren", "kurz": "Nicht nur Maklerprovisionen.", "text": "Ingenieurbüros, Gebäudeverwaltung und Fondsgebühren laufen stetiger als Provisionen aus Verkäufen und Vermietungen." },
+    { "icon": "bank", "titel": "Große Fondssparte", "kurz": "108,2 Mrd. $ verwaltetes Vermögen.", "text": "Die Fondssparte Harrison Street verwaltete Ende 2025 Vermögen von 108,2 Mrd. $, davon 54,2 Mrd. $ mit Gebühren." }
+  ],
+  "risiken": [
+    { "icon": "loop", "titel": "Abhängig vom Immobilienzyklus", "kurz": "Verkäufe schwanken mit dem Markt.", "text": "Umsatz und Gewinn im Kapitalmarktgeschäft hängen an der Zahl der Immobilienverkäufe. Die fällt in schwachen Märkten." },
+    { "icon": "cart", "titel": "Viele Zukäufe", "kurz": "Wachstum über Übernahmen.", "text": "2025 kamen 10 Prozentpunkte des Wachstums aus Zukäufen. Jede Übernahme muss eingegliedert werden und erhöht Abschreibungen und Schulden." },
+    { "icon": "pct", "titel": "Gewinn unter Druck", "kurz": "Mehr Umsatz, weniger Nettogewinn.", "text": "Der Umsatz stieg 2025 um 15 %, der Nettogewinn sank aber von 236,9 auf 224,6 Mio. $, unter anderem wegen höherer Abschreibungen." }
+  ],
+  "quiz": {
+    "frage": "Welche Sparte von Colliers wuchs 2025 am stärksten?",
+    "optionen": ["Gewerbeimmobilien", "Engineering", "Investment Management"],
+    "richtig": 1,
+    "text": "Engineering wuchs um 40 % auf 1,73 Mrd. $, vor allem durch Zukäufe."
+  },
+  "belege": [
+    { "titel": "Colliers: Lagebericht 2025 (MD&A, Exhibit zum Form 40-F)", "url": "https://www.sec.gov/Archives/edgar/data/913353/000117184326000984/ex_922494.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Colliers: Konzernabschluss 2025 (Umsatz nach Leistungsart und Sparte, Anhang 26)", "url": "https://www.sec.gov/Archives/edgar/data/913353/000117184326000984/ex_920918.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Colliers: Annual Information Form 2025", "url": "https://www.sec.gov/Archives/edgar/data/913353/000117184326000984/ex_922493.htm", "abgerufen": "2026-12-06" }
+  ]
+}

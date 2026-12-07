@@ -1,0 +1,49 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "AGRO",
+  "stand": "2026-12-06",
+  "hook": "Ein Bauer, der aus Zuckerrohr *Strom* macht.",
+  "satz": "Agrarkonzern in Südamerika: Zuckerrohr wird in Brasilien zu Zucker, Ethanol und Strom, dazu Ackerbau, Reis und Milch in Argentinien und Uruguay.",
+  "karte": "Agrarkonzern aus Südamerika",
+  "bausteine": [
+    { "icon": "leaf", "name": "Zuckerrohr" },
+    { "icon": "bolt", "name": "Ethanol, Strom" },
+    { "icon": "food", "name": "Reis und Milch" }
+  ],
+  "segmente": {
+    "gj": 2024,
+    "einheit": "Mio. $",
+    "items": [
+      { "name": "Zucker, Ethanol, Strom", "icon": "bolt", "umsatz": 679.6, "gewinn": 364.2, "text": "Zuckerrohr-Mühlen in Brasilien. 679,6 Mio. $ Nettoumsatz, 364,2 Mio. $ bereinigtes EBITDA." },
+      { "name": "Milch", "icon": "drop", "umsatz": 284.1, "gewinn": 33.7, "text": "Milchviehbetriebe und Verarbeitung. 284,1 Mio. $ Umsatz, 33,7 Mio. $ bereinigtes EBITDA." },
+      { "name": "Reis", "icon": "food", "umsatz": 248.2, "gewinn": 50.2, "text": "Anbau und eigene Reismühlen. 248,2 Mio. $ Umsatz, 50,2 Mio. $ bereinigtes EBITDA, ein Rekord." },
+      { "name": "Ackerbau", "icon": "leaf", "umsatz": 236.1, "gewinn": 19.1, "text": "Soja, Mais, Weizen, Erdnüsse. 236,1 Mio. $ Umsatz, 19,1 Mio. $ bereinigtes EBITDA inkl. Farmverkauf." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Zucker, Ethanol und Strom bringen knapp die Hälfte des Umsatzes. Wie viel vom bereinigten EBITDA?",
+    "antwort": 82,
+    "einheit": "%",
+    "text": "364,2 von 444,3 Mio. $ bereinigtem EBITDA kamen 2024 aus dem Geschäft mit Zucker, Ethanol und Strom."
+  },
+  "staerken": [
+    { "icon": "loop", "titel": "Flexible Mühlen", "kurz": "Zucker oder Ethanol, je nach Preis.", "text": "Die Mühlen können das Zuckerrohr zu Zucker oder Ethanol verarbeiten und aus Pflanzenresten Strom erzeugen." },
+    { "icon": "up", "titel": "Rekord beim Mahlen", "kurz": "12,8 Mio. Tonnen Zuckerrohr 2024.", "text": "2024 verarbeiteten die Mühlen 12,8 Millionen Tonnen Zuckerrohr, ein Rekord trotz trockenen Wetters." },
+    { "icon": "leaf", "titel": "Viel eigenes Land", "kurz": "Rund 213.000 Hektar Zuckerrohr.", "text": "Ende 2024 umfassten die Zuckerrohr-Plantagen 212.996 Hektar. Dazu kommen große Flächen für Ackerbau, Reis und Milch." }
+  ],
+  "risiken": [
+    { "icon": "chart", "titel": "Schwankende Preise", "kurz": "Zucker, Reis und Getreide.", "text": "2024 sanken Zuckerpreise in Dollar, Ende 2024 fielen Reispreise, als Indien wieder exportierte. Das drückt direkt auf den Umsatz." },
+    { "icon": "drop", "titel": "Wetter", "kurz": "Trockenheit trifft die Ernte.", "text": "Dürre oder zu viel Regen verändern Erträge bei Zuckerrohr, Getreide und Reis von Jahr zu Jahr deutlich." },
+    { "icon": "globe", "titel": "Währungen in Südamerika", "kurz": "Real und Peso schwanken stark.", "text": "Kosten fallen in brasilianischen Real und argentinischen Peso an, berichtet wird in Dollar. Kursschwankungen verändern die Ergebnisse." }
+  ],
+  "quiz": {
+    "frage": "Was macht Adecoagro außer Zucker aus Zuckerrohr?",
+    "optionen": ["Ethanol und Strom", "Papier", "Kunststoff"],
+    "richtig": 0,
+    "text": "Die Mühlen erzeugen Zucker, Ethanol und Strom. Das brachte 2024 den Großteil des Gewinns."
+  },
+  "belege": [
+    { "titel": "Adecoagro: Ergebnisbericht viertes Quartal und Gesamtjahr 2024 (Earnings Release)", "url": "https://ir.adecoagro.com/wp-content/uploads/2025/03/ER-12.31.2024.pdf", "abgerufen": "2026-12-06" },
+    { "titel": "Adecoagro: Annual Report and Annual Accounts 2024", "url": "https://ir.adecoagro.com/wp-content/uploads/2025/05/Annual-Report-and-Annual-Accounts-2024.pdf", "abgerufen": "2026-12-06" }
+  ]
+}

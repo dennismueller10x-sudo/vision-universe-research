@@ -1,0 +1,49 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "RNST",
+  "stand": "2026-12-06",
+  "hook": "Eine *122* Jahre alte Bank, die 2025 fast um die Hälfte wuchs.",
+  "satz": "Eine Regionalbank im Süden der USA mit 277 Bank-, Kredit- und Hypothekenbüros, die vor allem von Krediten und Einlagen lebt.",
+  "karte": "Regionalbank im US-Süden",
+  "bausteine": [
+    { "icon": "bank", "name": "Kredite" },
+    { "icon": "wallet", "name": "Einlagen" },
+    { "icon": "home", "name": "Hypotheken" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Zinsüberschuss", "icon": "bank", "anteil": 82, "text": "Zinsen aus Krediten und Anlagen minus Zinsen für Einlagen: 804 Mio. $." },
+      { "name": "Kontogebühren", "icon": "card", "anteil": 5, "text": "Gebühren rund ums Konto, größter Posten sind Überziehungsgebühren: 51,9 Mio. $." },
+      { "name": "Hypothekengeschäft", "icon": "home", "anteil": 4, "text": "Vergabe, Verkauf und Verwaltung von Baukrediten: 37,4 Mio. $." },
+      { "name": "Vermögensverwaltung", "icon": "gem", "anteil": 3, "text": "Anlage und Verwaltung von Kundenvermögen: 31,2 Mio. $." },
+      { "name": "Sonstiges", "icon": "dots", "anteil": 6, "text": "Weitere Gebühren und Provisionen (19,8 Mio. $), Erträge aus Lebensversicherungen und Übriges." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent der Erträge 2025 stammen aus dem Zinsgeschäft?",
+    "antwort": 82,
+    "einheit": "%",
+    "text": "804 von rund 986 Mio. $ Erträgen kamen 2025 aus dem Zinsüberschuss, der Rest aus Gebühren und Provisionen."
+  },
+  "staerken": [
+    { "icon": "building", "titel": "Größer durch Fusion", "kurz": "The First seit April 2025 dabei.", "text": "Mit The First kamen 116 Standorte in Louisiana, Mississippi, Alabama, Georgia und Florida hinzu. Die Bilanzsumme stieg auf 26,8 Mrd. $." },
+    { "icon": "wallet", "titel": "Breite Einlagen", "kurz": "21,5 Mrd. $ Kundeneinlagen.", "text": "Ende 2025 lagen 21,5 Mrd. $ Einlagen bei Renasant, davon 5,0 Mrd. $ unverzinst. Das ist eine günstige Geldquelle für Kredite." },
+    { "icon": "clock", "titel": "Lange Geschichte", "kurz": "Seit 122 Jahren im Geschäft.", "text": "Die Renasant Bank besteht seit 122 Jahren und bietet neben Konten und Krediten auch Hypotheken und Vermögensverwaltung." }
+  ],
+  "risiken": [
+    { "icon": "pct", "titel": "Zinsänderungen", "kurz": "Ertrag hängt am Zinsniveau.", "text": "Der Gewinn hängt vor allem an der Spanne zwischen Kredit- und Einlagenzinsen. Ändern sich die Zinsen, kann diese Spanne schrumpfen." },
+    { "icon": "down", "titel": "Kreditausfälle", "kurz": "Ausfälle stiegen 2025.", "text": "Die Netto-Kreditausfälle stiegen 2025 auf 0,15 % der Kredite, nach 0,06 % im Vorjahr." },
+    { "icon": "gear", "titel": "Eingliederung der Fusion", "kurz": "Kosten für den Zusammenschluss.", "text": "Systeme und Filialen von The First müssen eingegliedert werden. Allein im vierten Quartal 2025 kosteten Fusion und Umstellung 10,6 Mio. $." }
+  ],
+  "quiz": {
+    "frage": "Wie viele Standorte brachte die Übernahme von The First mit?",
+    "optionen": ["16", "116", "316"],
+    "richtig": 1,
+    "text": "116 Standorte in fünf Südstaaten kamen am 1. April 2025 mit The First zu Renasant."
+  },
+  "belege": [
+    { "titel": "Renasant: Jahresbericht 2025 (Form 10-K, Erträge, Fusion mit The First)", "url": "https://www.sec.gov/Archives/edgar/data/715072/000071507226000017/rnst-20251231.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Renasant: Ergebnisse viertes Quartal 2025 (Pressemitteilung, Finviz)", "url": "https://finviz.com/news/289067/renasant-corporation-announces-earnings-for-the-fourth-quarter-of-2025", "abgerufen": "2026-12-06" }
+  ]
+}

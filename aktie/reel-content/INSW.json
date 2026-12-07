@@ -1,0 +1,47 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "INSW",
+  "stand": "2026-12-06",
+  "hook": "70 *Tanker*, deren Erlöse vor allem vom Tagespreis der Fracht abhängen.",
+  "satz": "Eine Tankerreederei, die mit rund 70 Schiffen Rohöl und Ölprodukte wie Diesel und Benzin für Ölkonzerne und Händler über die Meere fährt.",
+  "karte": "Tankerreederei für Öl",
+  "bausteine": [
+    { "icon": "drop", "name": "Rohöltanker" },
+    { "icon": "bolt", "name": "Produkttanker" },
+    { "icon": "globe", "name": "Seefracht" }
+  ],
+  "segmente": {
+    "gj": 2025,
+    "einheit": "Mio. $",
+    "items": [
+      { "name": "Rohöltanker", "icon": "drop", "umsatz": 439.6, "gewinn": 213.2, "text": "Große Tanker (VLCC, Suezmax, Aframax) für Rohöl, dazu Umladen von Schiff zu Schiff vor Küsten." },
+      { "name": "Produkttanker", "icon": "bolt", "umsatz": 403.7, "gewinn": 143.4, "text": "Kleinere Tanker für Ölprodukte wie Diesel und Benzin. Gewinn als bereinigtes Ergebnis aus dem Schiffsbetrieb." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent der Charter-Erlöse kamen 2025 aus Fahrten zum Tagespreis?",
+    "antwort": 82,
+    "einheit": "%",
+    "text": "82 % der Erlöse nach Reisekosten kamen 2025 aus Einzelfahrten und Pools am Spotmarkt, der Rest aus festen Zeitchartern."
+  },
+  "staerken": [
+    { "icon": "coin", "titel": "Hohe Ausschüttungen", "kurz": "Über 1 Mrd. $ seit 2020.", "text": "Seit 2020 gab INSW über Dividenden und Aktienrückkäufe mehr als 1 Mrd. $ an die Aktionäre zurück. Die Höhe schwankt mit dem Gewinn." },
+    { "icon": "gear", "titel": "Zwei Tankerarten", "kurz": "Rohöl und Produkte halb-halb.", "text": "Rund 52 % der Charter-Erlöse kamen 2025 aus Rohöl-, 48 % aus Produkttankern. Die Märkte laufen nicht immer im Gleichschritt." },
+    { "icon": "lock", "titel": "Viele lastenfreie Schiffe", "kurz": "31 Schiffe ohne Hypothek.", "text": "Ende 2025 waren 31 Schiffe der Flotte nicht mit Krediten belastet. Das gibt Spielraum bei der Finanzierung." }
+  ],
+  "risiken": [
+    { "icon": "chart", "titel": "Schwankende Frachtraten", "kurz": "Spotpreise ändern sich schnell.", "text": "Der Großteil der Erlöse hängt an Tagespreisen. 2025 sank der Gewinn aus dem Schiffsbetrieb vor allem wegen niedrigerer Raten bei Produkttankern um 109,8 Mio. $." },
+    { "icon": "shield", "titel": "Konflikte auf See", "kurz": "Angriffe etwa im Roten Meer.", "text": "Angriffe auf Handelsschiffe, Sanktionen und Zölle können Routen sperren, Kosten erhöhen oder die Nachfrage verändern." },
+    { "icon": "leaf", "titel": "Umweltauflagen", "kurz": "Klimaregeln verteuern Schiffe.", "text": "Neue Regeln, etwa der EU-Emissionshandel für Schiffe, erhöhen die Kosten. Die Flotte ist im Schnitt 10,9 Jahre alt; ältere Schiffe kosten mehr Instandhaltung." }
+  ],
+  "quiz": {
+    "frage": "Welche Fracht fahren die meisten Schiffe von International Seaways?",
+    "optionen": ["Container", "Öl und Ölprodukte", "Flüssiggas"],
+    "richtig": 1,
+    "text": "Die Flotte besteht aus Rohöl- und Produkttankern. Rohöltanker brachten 2025 knapp 440 Mio. $ Umsatz."
+  },
+  "belege": [
+    { "titel": "International Seaways: Jahresbericht Form 10-K 2025 (Flotte, Sparten, Risiken)", "url": "https://www.sec.gov/Archives/edgar/data/1679049/000110465926020113/insw-20251231x10k.htm", "abgerufen": "2026-12-06" },
+    { "titel": "International Seaways: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung, 26.02.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1679049/000110465926020057/tm267346d1_ex99-1.htm", "abgerufen": "2026-12-06" }
+  ]
+}

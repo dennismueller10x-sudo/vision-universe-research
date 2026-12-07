@@ -1,0 +1,48 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "ESE",
+  "stand": "2026-12-06",
+  "hook": "Macht Kriegsschiffe *unauffälliger* und prüft nebenbei das Stromnetz.",
+  "satz": "US-Industriefirma mit drei Standbeinen: Teile für Luftfahrt und Marine, Prüftechnik für Stromnetze und abgeschirmte Räume für Funktests.",
+  "karte": "Technik für Navy, Netz und Funk",
+  "bausteine": [
+    { "icon": "plane", "name": "Luftfahrt" },
+    { "icon": "bolt", "name": "Stromnetz" },
+    { "icon": "antenna", "name": "Funk-Tests" }
+  ],
+  "segmente": {
+    "gj": 2026,
+    "einheit": "Mio. $",
+    "items": [
+      { "name": "Luftfahrt & Marine", "icon": "shield", "umsatz": 652.5, "gewinn": 187.7, "text": "Filter, Ventile und Marine-Systeme für Flugzeuge und Schiffe. 652,5 Mio. $ Umsatz, 187,7 Mio. $ Sparten-Gewinn." },
+      { "name": "Versorger (Doble)", "icon": "bolt", "umsatz": 395.0, "gewinn": 95.2, "text": "Prüf- und Überwachungstechnik für Hochspannungsanlagen. 395,0 Mio. $ Umsatz, 95,2 Mio. $ Sparten-Gewinn." },
+      { "name": "Funk-Messtechnik", "icon": "antenna", "umsatz": 274.5, "gewinn": 40.9, "text": "Messkammern und abgeschirmte Räume für Funk- und Medizintechnik. 274,5 Mio. $ Umsatz, 40,9 Mio. $ Sparten-Gewinn." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent des Umsatzes gingen direkt oder indirekt an die US-Regierung?",
+    "antwort": 25,
+    "einheit": "%",
+    "text": "Rund 25 % des Umsatzes im Geschäftsjahr 2026 gingen direkt oder über Auftragnehmer an die US-Regierung, vor allem aus Luftfahrt & Marine."
+  },
+  "staerken": [
+    { "icon": "up", "titel": "Starkes Marine-Wachstum", "kurz": "Navy-Umsatz +123 Mio. $.", "text": "Der Umsatz in Luftfahrt & Marine stieg im Geschäftsjahr 2026 um 36,4 %, vor allem durch das 2025 gekaufte Marine-Geschäft von Ultra." },
+    { "icon": "bolt", "titel": "Stromnetz als Markt", "kurz": "Doble prüft Hochspannungstechnik.", "text": "Netzbetreiber prüfen mit Doble-Technik ihre Hochspannungsanlagen. Im Oktober 2026 kam mit Megger ein weiterer großer Anbieter dazu." },
+    { "icon": "shield", "titel": "Spezialnischen", "kurz": "Teile für Schleudersitze und Schiffe.", "text": "ESCO liefert Spezialteile wie Zündelemente für Schleudersitze und Systeme, die die magnetische Signatur von Schiffen verringern." }
+  ],
+  "risiken": [
+    { "icon": "bank", "titel": "Teure Übernahme", "kurz": "Megger für rund 2,3 Mrd. $.", "text": "Für Megger zahlte ESCO 0,9 Mrd. $ in bar und Aktien im Wert von rund 1,4 Mrd. $; dafür nahm die Firma zusätzliche Kredite auf." },
+    { "icon": "shield", "titel": "Abhängig vom US-Etat", "kurz": "Rüstungsausgaben können sich ändern.", "text": "Verzögerte oder gekürzte US-Verteidigungshaushalte können Aufträge verschieben oder streichen, vor allem in Luftfahrt & Marine." },
+    { "icon": "factory", "titel": "Wenige Zulieferer", "kurz": "Ein Lieferant: rund 23 % bei Doble.", "text": "Doble lässt einen großen Teil seiner Produkte von sechs Herstellern fertigen; einer davon liefert rund 23 % der Produkte." }
+  ],
+  "quiz": {
+    "frage": "Welche Sparte brachte im Geschäftsjahr 2026 den meisten Umsatz?",
+    "optionen": ["Luftfahrt & Marine", "Versorger (Doble)", "Funk-Messtechnik"],
+    "richtig": 0,
+    "text": "Luftfahrt & Marine: 652,5 von 1.322,0 Mio. $ Umsatz, also fast die Hälfte."
+  },
+  "belege": [
+    { "titel": "ESCO Technologies: Jahresbericht Geschäftsjahr 2026 (Form 10-K, Sparten)", "url": "https://www.sec.gov/Archives/edgar/data/866706/000110465926132741/ese-20260930x10k.htm", "abgerufen": "2026-12-06" },
+    { "titel": "ESCO Technologies: Ergebnisse Geschäftsjahr 2026 (Pressemitteilung)", "url": "https://www.sec.gov/Archives/edgar/data/866706/000110465926130152/tm2629609d1_ex99-1.htm", "abgerufen": "2026-12-06" }
+  ]
+}

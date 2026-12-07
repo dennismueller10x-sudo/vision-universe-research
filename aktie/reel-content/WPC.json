@@ -1,0 +1,48 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "WPC",
+  "stand": "2026-12-06",
+  "hook": "1.682 Gebäude, und die Nebenkosten zahlt der *Mieter*.",
+  "satz": "W. P. Carey kauft Gewerbeimmobilien wie Lager und Fabriken und vermietet sie langfristig an Unternehmen, die die laufenden Kosten selbst tragen.",
+  "karte": "Vermieter für Unternehmen",
+  "bausteine": [
+    { "icon": "building", "name": "Gebäude" },
+    { "icon": "key", "name": "Mietverträge" },
+    { "icon": "clock", "name": "Lange Dauer" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Mieten", "icon": "key", "anteil": 86, "text": "Mieteinnahmen aus langfristig vermieteten Gewerbeimmobilien: 1,48 Mrd. $." },
+      { "name": "Selbst betrieben", "icon": "home", "anteil": 7, "text": "Lagerabteile, Hotels und ein Studentenwohnheim, die der Konzern selbst betreibt." },
+      { "name": "Finanzierungsleasing", "icon": "bank", "anteil": 5, "text": "Erträge aus Finanzierungsleasing und Darlehen: 91 Mio. $." },
+      { "name": "Sonstiges", "icon": "dots", "anteil": 2, "text": "Übrige Erträge aus Mietverträgen und Gebühren für Vermögensverwaltung." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent der Flächen von W. P. Carey waren Ende 2025 vermietet?",
+    "antwort": 98,
+    "einheit": "%",
+    "text": "Ende 2025 waren 98,0 % der Flächen vermietet, verteilt auf 1.682 Objekte und 371 Mieter."
+  },
+  "staerken": [
+    { "icon": "clock", "titel": "Lange Mietverträge", "kurz": "Im Schnitt noch 12 Jahre.", "text": "Die Mietverträge liefen Ende 2025 im gewichteten Schnitt noch 12,0 Jahre. Das macht die Einnahmen gut planbar." },
+    { "icon": "users", "titel": "Viele Mieter", "kurz": "371 Mieter in 1.682 Objekten.", "text": "Die Mieten kommen von 371 Unternehmen auf 183 Mio. Quadratfuß Fläche. Fällt ein Mieter aus, trifft das nur einen kleinen Teil." },
+    { "icon": "up", "titel": "Mieten steigen laut Vertrag", "kurz": "Plus 2,4 % im Bestand.", "text": "Die vertraglich vereinbarten Mieten im Bestand stiegen 2025 um 2,4 % gegenüber dem Vorjahr." }
+  ],
+  "risiken": [
+    { "icon": "pct", "titel": "Zinsen", "kurz": "Zukäufe werden mit Krediten bezahlt.", "text": "Immobilienkäufe werden zum Teil mit Schulden finanziert. Steigen die Zinsen, werden neue Käufe und die Anschlussfinanzierung teurer." },
+    { "icon": "down", "titel": "Mieter können ausfallen", "kurz": "Eine Pleite hinterlässt Leerstand.", "text": "Viele Gebäude sind an genau einen Mieter vermietet. Wird er zahlungsunfähig, fehlt die Miete, bis ein Nachfolger gefunden ist." },
+    { "icon": "loop", "titel": "Umbau des Bestands", "kurz": "2025 wurden 128 Objekte verkauft.", "text": "2025 verkaufte der Konzern 128 Objekte für 1,5 Mrd. $ und kaufte für 2,1 Mrd. $ neu. Verkäufe senken zunächst die Mieteinnahmen." }
+  ],
+  "quiz": {
+    "frage": "Wie lange laufen die Mietverträge im Schnitt noch?",
+    "optionen": ["3 Jahre", "7 Jahre", "12 Jahre"],
+    "richtig": 2,
+    "text": "Ende 2025 lag die gewichtete Restlaufzeit der Mietverträge bei 12,0 Jahren."
+  },
+  "belege": [
+    { "titel": "W. P. Carey: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung)", "url": "https://ir.wpcarey.com/news/news-details/2026/W--P--Carey-Announces-Fourth-Quarter-and-Full-Year-2025-Financial-Results/default.aspx", "abgerufen": "2026-12-06" },
+    { "titel": "W. P. Carey: Earnings Release viertes Quartal 2025 (PDF)", "url": "https://s29.q4cdn.com/223055717/files/doc_financials/2025/q4/WPC-2025-Q4-Earnings-Release.pdf", "abgerufen": "2026-12-06" }
+  ]
+}

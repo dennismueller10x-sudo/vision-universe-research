@@ -1,0 +1,47 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "UWMC",
+  "stand": "2026-12-06",
+  "hook": "Der Hypothekengeber, mit dem Hauskäufer fast nie *direkt* sprechen.",
+  "satz": "UWM vergibt in den USA Hypotheken über unabhängige Kreditvermittler, nicht an Kunden direkt, und verwaltet viele der Kredite danach selbst.",
+  "karte": "Hypotheken über Vermittler",
+  "bausteine": [
+    { "icon": "home", "name": "Hypotheken" },
+    { "icon": "users", "name": "Vermittler" },
+    { "icon": "loop", "name": "Kreditservice" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Kreditvergabe", "icon": "home", "anteil": 60, "text": "Erträge aus neu vergebenen und weiterverkauften Hypotheken, 1.898,1 Mio. $." },
+      { "name": "Kreditverwaltung", "icon": "loop", "anteil": 23, "text": "Gebühren für die Verwaltung laufender Kredite, 724,7 Mio. $." },
+      { "name": "Zinserträge", "icon": "pct", "anteil": 17, "text": "Zinsen auf Kredite, bis sie weiterverkauft sind, 537,7 Mio. $." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent des Kreditvolumens 2025 waren Hauskäufe statt Umschuldungen?",
+    "antwort": 57,
+    "einheit": "%",
+    "text": "93,2 von 163,4 Mrd. $ neuen Krediten finanzierten 2025 einen Hauskauf, 70,3 Mrd. $ waren Umschuldungen."
+  },
+  "staerken": [
+    { "icon": "chart", "titel": "Großes Volumen", "kurz": "163,4 Mrd. $ neue Kredite 2025.", "text": "UWM vergab 2025 Hypotheken über 163,4 Mrd. $, nach 139,4 Mrd. $ im Jahr davor. Im vierten Quartal waren es 49,6 Mrd. $." },
+    { "icon": "users", "titel": "Vermittler als Vertrieb", "kurz": "Kein eigenes Filialnetz nötig.", "text": "Unabhängige Hypothekenvermittler bringen die Kunden. UWM spart sich so eigene Filialen und Werbung bei Endkunden." },
+    { "icon": "loop", "titel": "Laufende Gebühren", "kurz": "724,7 Mio. $ aus Kreditverwaltung.", "text": "Für Kredite über 240,8 Mrd. $ hält UWM die Verwaltungsrechte. Das bringt Gebühren, auch wenn wenig neue Kredite vergeben werden." }
+  ],
+  "risiken": [
+    { "icon": "pct", "titel": "Abhängig vom Zinsniveau", "kurz": "Hohe Zinsen bremsen das Geschäft.", "text": "Steigen die Bauzinsen, gibt es weniger Hauskäufe und kaum Umschuldungen. Das Volumen und die Erträge schwanken stark." },
+    { "icon": "down", "titel": "Abwertung der Kreditrechte", "kurz": "1.055 Mio. $ Wertverlust 2025.", "text": "Fallen die Zinsen, lösen Kunden alte Kredite ab und die Verwaltungsrechte verlieren an Wert. 2025 betrug dieser Wertverlust 1.055,4 Mio. $." },
+    { "icon": "building", "titel": "Kleiner Anteil am Gewinn", "kurz": "27,4 von 244,0 Mio. $.", "text": "Vom Nettogewinn 2025 entfielen nur 27,4 Mio. $ auf die börsennotierte Holding. Der Rest gehört Anteilen außerhalb der Aktionäre der Klasse A." }
+  ],
+  "quiz": {
+    "frage": "Woher kommt der größte Teil des UWM-Umsatzes?",
+    "optionen": ["Kreditverwaltung", "Neue Hypotheken", "Zinserträge"],
+    "richtig": 1,
+    "text": "60 % des Umsatzes 2025, 1.898,1 Mio. $, kamen aus der Vergabe neuer Hypotheken."
+  },
+  "belege": [
+    { "titel": "UWM Holdings: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung, SEC-Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/1783398/000178339826000010/q42025ex-991pressrelease.htm", "abgerufen": "2026-12-06" },
+    { "titel": "UWM Holdings: Ergebnisse Gesamtjahr 2025 (Investor Relations)", "url": "https://investors.uwm.com/news/financial-news/news-details/2026/UWM-Holdings-Corporation-Announces-Fourth-Quarter--Full-Year-2025-Results/default.aspx", "abgerufen": "2026-12-06" }
+  ]
+}

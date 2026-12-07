@@ -1,0 +1,55 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "AESI",
+  "stand": "2026-12-06",
+  "hook": "Ein 42 Meilen langes *Förderband* bringt Sand zu Ölbohrungen.",
+  "satz": "Atlas fördert in Texas feinen Sand für das Fracking, liefert ihn per Lkw und Förderband zu den Bohrstellen und vermietet seit 2025 auch Gasgeneratoren für Strom.",
+  "karte": "Fracking-Sand und Strom im Perm-Becken",
+  "bausteine": [
+    { "icon": "box", "name": "Sand" },
+    { "icon": "truck", "name": "Logistik" },
+    { "icon": "bolt", "name": "Strom" }
+  ],
+  "segmente": {
+    "gj": 2025,
+    "einheit": "Mio. $",
+    "items": [
+      { "name": "Sand und Logistik", "icon": "truck", "umsatz": 1036.8, "gewinn": 123.5, "text": "Sand aus 14 Anlagen plus Transport bis zur Bohrstelle. 1.036,8 Mio. $ Umsatz, 123,5 Mio. $ Bruttogewinn." },
+      { "name": "Strom", "icon": "bolt", "umsatz": 58.6, "gewinn": 27.2, "text": "Vermietung von Gasgeneratoren, seit dem Kauf von Moser 2025. 58,6 Mio. $ Umsatz, 27,2 Mio. $ Bruttogewinn." }
+    ]
+  },
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Sandverkauf", "icon": "box", "anteil": 44, "text": "Proppant-Sand der Körnungen 100 und 40/70 für das Aufbrechen von Gestein, 478,0 Mio. $." },
+      { "name": "Dienstleistungen", "icon": "truck", "anteil": 51, "text": "Vor allem Transport bis zur Bohrstelle per Lkw und Förderband, 558,8 Mio. $." },
+      { "name": "Vermietung", "icon": "bolt", "anteil": 5, "text": "Miete für Stromgeneratoren, 58,6 Mio. $." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent des Umsatzes kamen 2025 von den 10 größten Kunden?",
+    "antwort": 82,
+    "einheit": "%",
+    "text": "82,4 % des Umsatzes stammten 2025 von den zehn größten Kunden."
+  },
+  "staerken": [
+    { "icon": "truck", "titel": "Eigenes Förderband", "kurz": "Dune Express: 42 Meilen lang.", "text": "Laut Atlas das erste Langstrecken-Förderband für Sand weltweit. Es kann 13 Mio. Tonnen im Jahr transportieren und ersetzt viele Lkw-Fahrten." },
+    { "icon": "pin", "titel": "Sand direkt im Fördergebiet", "kurz": "14 Anlagen im Perm-Becken.", "text": "Der Sand wird dort abgebaut, wo gebohrt wird. Das spart lange Transportwege aus anderen Regionen." },
+    { "icon": "bolt", "titel": "Zweites Standbein Strom", "kurz": "Über 1.000 Gasgeneratoren.", "text": "Mit dem Kauf von Moser 2025 kam eine Flotte von Generatoren dazu, die vor allem Strom für den Betrieb von Ölfeldern liefert." }
+  ],
+  "risiken": [
+    { "icon": "drop", "titel": "Abhängig vom Bohrgeschäft", "kurz": "Weniger Bohrungen, weniger Sand.", "text": "Die Nachfrage hängt an der Zahl neuer Öl- und Gasbohrungen. 2025 kosteten gesunkene Sandpreise 91,9 Mio. $ Umsatz." },
+    { "icon": "users", "titel": "Wenige große Kunden", "kurz": "Top 10 bringen 82,4 % des Umsatzes.", "text": "Fällt ein großer Kunde weg oder fusionieren Kunden miteinander, kann ein spürbarer Teil des Umsatzes fehlen." },
+    { "icon": "pin", "titel": "Eine Region", "kurz": "Fast alles im Perm-Becken.", "text": "Sand und Logistik konzentrieren sich auf West-Texas und New Mexico. Regionale Probleme treffen das Geschäft voll." }
+  ],
+  "quiz": {
+    "frage": "Wofür wird der Sand von Atlas gebraucht?",
+    "optionen": ["Glasherstellung", "Fracking von Bohrungen", "Bau von Straßen"],
+    "richtig": 1,
+    "text": "Der Sand hält beim Fracking die Risse im Gestein offen, damit Öl und Gas zur Bohrung fließen."
+  },
+  "belege": [
+    { "titel": "Atlas Energy Solutions: Jahresbericht 2025 (Form 10-K, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1984060/000119312526067145/aesi-20251231.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Atlas Energy Solutions: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung)", "url": "https://ir.atlas.energy/news-events/press-releases/detail/65/atlas-energy-solutions-announces-fourth-quarter-and-year", "abgerufen": "2026-12-06" }
+  ]
+}

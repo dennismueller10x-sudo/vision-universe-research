@@ -1,0 +1,48 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "SNFCA",
+  "stand": "2026-12-06",
+  "hook": "Lebensversicherung, Friedhof und Baukredit aus *einer* Hand.",
+  "satz": "Ein Konzern aus Utah, der Lebensversicherungen verkauft, Friedhöfe und Bestattungshäuser betreibt und Hypotheken vergibt.",
+  "karte": "Versicherer mit Friedhöfen",
+  "bausteine": [
+    { "icon": "shield", "name": "Versicherung" },
+    { "icon": "pin", "name": "Friedhöfe" },
+    { "icon": "home", "name": "Hypotheken" }
+  ],
+  "segmente": {
+    "gj": 2025,
+    "einheit": "Mio. $",
+    "items": [
+      { "name": "Lebensversicherung", "icon": "shield", "umsatz": 201.3, "gewinn": 29.4, "text": "Lebens-, Renten- und Krankenversicherungen in 42 Bundesstaaten. 201,3 Mio. $ Umsatz, 29,4 Mio. $ Sparten-Gewinn." },
+      { "name": "Friedhof & Bestattung", "icon": "pin", "umsatz": 33.3, "gewinn": 6.6, "text": "Friedhöfe und Bestattungshäuser in Utah, Kalifornien und New Mexico. 33,3 Mio. $ Umsatz, 6,6 Mio. $ Gewinn." },
+      { "name": "Hypotheken", "icon": "home", "umsatz": 110.0, "gewinn": -3.9, "text": "Baukredite und Hypotheken über 85 Filialen in 25 Staaten. 110,0 Mio. $ Umsatz, 3,9 Mio. $ Verlust." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Die Versicherung bringt 58 % vom Umsatz. Wie viel vom Sparten-Gewinn?",
+    "antwort": 92,
+    "einheit": "%",
+    "text": "29,4 von 32,2 Mio. $ Sparten-Gewinn kamen 2025 aus der Versicherung. Die Hypotheken-Sparte schrieb Verlust."
+  },
+  "staerken": [
+    { "icon": "loop", "titel": "Sparten greifen ineinander", "kurz": "Friedhöfe machen die Marke bekannt.", "text": "Laut Bericht helfen Friedhöfe und Bestattungshäuser beim Verkauf von Vorsorge-Policen, die Bestattungen im Voraus finanzieren." },
+    { "icon": "bank", "titel": "Erträge aus Kapitalanlagen", "kurz": "Prämien werden angelegt.", "text": "Die Versicherung legt die Beiträge an. 2025 brachte das 76,4 Mio. $ Kapitalerträge, 12 % mehr als im Vorjahr." },
+    { "icon": "up", "titel": "Wachstum durch Zukäufe", "kurz": "Viele Versicherer übernommen.", "text": "Seit 1994 hat die Gruppe mehr als ein Dutzend kleinere Lebensversicherer und mehrere Bestattungshäuser gekauft." }
+  ],
+  "risiken": [
+    { "icon": "pct", "titel": "Zinsabhängige Hypotheken", "kurz": "Sparte schrieb 2025 Verlust.", "text": "Das Hypothekengeschäft hängt stark an den Zinsen, vor allem Umschuldungen. 2025 verlor die Sparte 3,9 Mio. $." },
+    { "icon": "scale", "titel": "Zinsspanne bei Renten", "kurz": "Garantiezinsen bis 6,5 %.", "text": "Rentenverträge haben Garantiezinsen von 1 % bis 6,5 %. Die Anlagen müssen mehr abwerfen, sonst schrumpft der Gewinn." },
+    { "icon": "pin", "titel": "Regional begrenzt", "kurz": "Kunden aus rund 30 km Umkreis.", "text": "Friedhöfe und Bestattungshäuser erreichen laut Bericht nur Kunden in etwa 20 Meilen Umkreis, größere Konkurrenten sind oft länger am Markt." }
+  ],
+  "quiz": {
+    "frage": "In wie vielen US-Bundesstaaten hat die Hypotheken-Sparte Filialen?",
+    "optionen": ["5 Staaten", "25 Staaten", "50 Staaten"],
+    "richtig": 1,
+    "text": "85 Filialen in 25 Bundesstaaten, dazu ist die Firma in weiteren Staaten als Kreditgeber zugelassen."
+  },
+  "belege": [
+    { "titel": "Security National Financial: Jahresbericht 2025 (Form 10-K, Sparten in Note 20)", "url": "https://www.sec.gov/Archives/edgar/data/318673/000149315226010228/form10-k.htm", "abgerufen": "2026-12-06" },
+    { "titel": "SEC EDGAR: Berichte von Security National Financial", "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=318673&type=10-K", "abgerufen": "2026-12-06" }
+  ]
+}

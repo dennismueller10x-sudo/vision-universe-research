@@ -1,0 +1,49 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "EBMT",
+  "stand": "2026-12-06",
+  "hook": "Eine Bank aus Montana, gegründet 1922 als *Bausparverein*.",
+  "satz": "Die Holding der Opportunity Bank of Montana mit Sitz in Helena: Einlagen und Kredite für Privatleute, kleine Firmen und Landwirte in Montana.",
+  "karte": "Regionalbank in Montana",
+  "bausteine": [
+    { "icon": "bank", "name": "Kredite" },
+    { "icon": "home", "name": "Baukredite" },
+    { "icon": "wallet", "name": "Einlagen" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Kreditzinsen", "icon": "bank", "anteil": 77, "text": "Zinsen und Gebühren auf Kredite für Immobilien, Firmen und Landwirtschaft. 97,6 Mio. $." },
+      { "name": "Wertpapierzinsen", "icon": "chart", "anteil": 9, "text": "Zinsen auf Anleihen sowie Dividenden auf Anteile an FHLB und Fed. 10,8 Mio. $." },
+      { "name": "Hypothekengeschäft", "icon": "home", "anteil": 8, "text": "Verkauf und Verwaltung von Baukrediten für andere Geldgeber. 10,5 Mio. $." },
+      { "name": "Gebühren und Sonstiges", "icon": "card", "anteil": 6, "text": "Kontogebühren, Karten- und Automatengebühren und Lebensversicherungen. 8,1 Mio. $." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Von 100 $ Ertrag der Bank: Wie viele Dollar sind Zinsen auf Kredite?",
+    "antwort": 77,
+    "einheit": "$",
+    "text": "97,6 von 127,1 Mio. $ Zins- und Gebührenerträgen kamen 2025 aus Kreditzinsen."
+  },
+  "staerken": [
+    { "icon": "pin", "titel": "Fest in Montana verankert", "kurz": "Über 100 Jahre in Helena.", "text": "Die Bank arbeitet seit 1922 von Helena aus. Mit Zukäufen wie First Community Bank 2022 wuchs das Filialnetz im ganzen Bundesstaat." },
+    { "icon": "up", "titel": "Mehr Zinsüberschuss", "kurz": "Plus 14,9 % in einem Jahr.", "text": "Der Zinsüberschuss stieg 2025 von 63,4 auf 72,9 Mio. $, auch weil die Kosten für geliehenes Geld sanken." },
+    { "icon": "home", "titel": "Hypotheken-Know-how", "kurz": "Verwaltet Kredite für andere.", "text": "Die Bank betreute Ende 2025 Baukredite von rund 2,0 Mrd. $ für andere Geldgeber und erhält dafür laufende Gebühren." }
+  ],
+  "risiken": [
+    { "icon": "pin", "titel": "Eine Region", "kurz": "Kunden vor allem in Montana.", "text": "Kunden sind vor allem kleine Firmen und Privatleute in Montana. Eine Schwäche der dortigen Wirtschaft oder Landwirtschaft träfe viele Kredite zugleich." },
+    { "icon": "pct", "titel": "Zinsänderungen", "kurz": "Zinsen bestimmen den Ertrag.", "text": "Rund drei Viertel der Erträge sind Kreditzinsen. Steigen die Zinsen für Einlagen schneller als die für Kredite, schrumpft die Marge." },
+    { "icon": "home", "titel": "Abhängig vom Häusermarkt", "kurz": "Weniger Baukredite, weniger Gebühren.", "text": "Das Hypothekengeschäft brachte 2025 10,5 Mio. $. Es schwankt mit Zinsniveau und Zahl der Hauskäufe." }
+  ],
+  "quiz": {
+    "frage": "Wie heißt die Firma seit November 2026?",
+    "optionen": ["Eagle Bank Group", "Opportunity Bancorp", "Montana Capital"],
+    "richtig": 1,
+    "text": "Eagle Bancorp Montana heißt jetzt Opportunity Bancorp. Das Börsenkürzel wechselte von EBMT zu OBMT."
+  },
+  "belege": [
+    { "titel": "Eagle Bancorp Montana: Jahresbericht 2025 (Form 10-K)", "url": "https://www.sec.gov/Archives/edgar/data/1478454/000143774926007330/ebmt20251231_10k.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Eagle Bancorp Montana: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung)", "url": "https://www.sec.gov/Archives/edgar/data/1478454/000117184326000431/exh_991.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Opportunity Bancorp: Umfirmierung und neues Börsenkürzel OBMT (Form 8-K, 23.11.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1478454/000117184326007641/f8k_112326.htm", "abgerufen": "2026-12-06" }
+  ]
+}

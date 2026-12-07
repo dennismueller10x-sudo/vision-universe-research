@@ -1,0 +1,49 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "ARTNA",
+  "stand": "2026-12-06",
+  "hook": "Das Wasser in Delaware kommt hier fast ganz aus *Brunnen*.",
+  "satz": "Der älteste und größte private Wasserversorger auf der Delmarva-Halbinsel: Trinkwasser und Abwasser für Delaware, Maryland und Pennsylvania.",
+  "karte": "Wasserversorger aus Delaware",
+  "bausteine": [
+    { "icon": "drop", "name": "Trinkwasser" },
+    { "icon": "loop", "name": "Abwasser" },
+    { "icon": "shield", "name": "Schutzpläne" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Wasser für Haushalte", "icon": "home", "anteil": 55, "text": "Wasserrechnungen privater Haushalte, 61,8 Mio. $ im Jahr 2025." },
+      { "name": "Wasser für Firmen", "icon": "building", "anteil": 23, "text": "Gewerbe, Industrie und Behörden zahlen für ihr Wasser, 26,5 Mio. $." },
+      { "name": "Weiterverkauf", "icon": "drop", "anteil": 2, "text": "Wasser, das an andere Versorger geliefert wird." },
+      { "name": "Abwasser und Gebühren", "icon": "loop", "anteil": 13, "text": "Vor allem Abwasser in Sussex County sowie weitere regulierte Gebühren." },
+      { "name": "Nicht regulierte Dienste", "icon": "shield", "anteil": 7, "text": "Schutzpläne für Leitungen im Haus und Betrieb fremder Wasseranlagen." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent des Wassers in Delaware kam 2025 aus eigenen Brunnen?",
+    "antwort": 97,
+    "einheit": "%",
+    "text": "Fast 97 % der 9,2 Mrd. Gallonen kamen aus eigenen Grundwasserbrunnen, nur 3 % von anderen Versorgern."
+  },
+  "staerken": [
+    { "icon": "pin", "titel": "Exklusive Versorgungsgebiete", "kurz": "Rund 312 Quadratmeilen Gebiet.", "text": "Die Behörden geben Artesian das alleinige Recht, in festgelegten Gebieten Wasser zu liefern. Neue Häuser dort werden an das eigene Netz angeschlossen." },
+    { "icon": "up", "titel": "Wachsende Kundenzahl", "kurz": "Delaware: 1,8 % mehr Wasserkunden.", "text": "Die Zahl der Wasserkunden mit Zähler in Delaware stieg 2025 um rund 1,8 %. Der Umsatz wuchs auf 112,9 Mio. $." },
+    { "icon": "shield", "titel": "Einnahmen ohne Wetterbezug", "kurz": "Schutzpläne gegen feste Gebühr.", "text": "Kunden zahlen monatlich für die Reparatur defekter Leitungen. Diese Einnahmen hängen nicht davon ab, wie heiß oder nass der Sommer ist." }
+  ],
+  "risiken": [
+    { "icon": "scale", "titel": "Abhängig von Preisgenehmigung", "kurz": "Behörden entscheiden über Tarife.", "text": "Höhere Wasserpreise müssen von Aufsichtsbehörden genehmigt werden. Kommen Erhöhungen spät oder zu niedrig, sinkt der Gewinn." },
+    { "icon": "flask", "titel": "Strengere Wasservorschriften", "kurz": "PFAS und Bleileitungen kosten.", "text": "Neue Regeln zu PFAS-Chemikalien und zum Austausch von Bleileitungen verlangen hohe Investitionen. 2025 flossen 58,8 Mio. $ in Anlagen." },
+    { "icon": "drop", "titel": "Wetter und Dürre", "kurz": "Kühler Sommer, weniger Absatz.", "text": "Im Sommer wird mehr Wasser verbraucht. Kühle, nasse Sommer senken den Absatz; Dürre kann zu Einschränkungen beim Wasserverbrauch führen." }
+  ],
+  "quiz": {
+    "frage": "Woher kommt der größte Teil des Umsatzes?",
+    "optionen": ["Abwasser", "Wasser für Haushalte", "Leitungs-Schutzpläne"],
+    "richtig": 1,
+    "text": "Rund 55 % vom Umsatz 2025 stammten aus Wasserrechnungen privater Haushalte."
+  },
+  "belege": [
+    { "titel": "Artesian Resources: Jahresbericht 2025 (Form 10-K, Umsatz nach Kundengruppen, Risiken)", "url": "https://www.sec.gov/Archives/edgar/data/863110/000086311026000025/form10k.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Artesian Resources: Ergebnis-Mitteilung viertes Quartal und Jahr 2025", "url": "https://www.artesianwater.com/wp-content/uploads/4Q-2025-Earnings-Release-Final-release-and-table.pdf", "abgerufen": "2026-12-06" }
+  ]
+}

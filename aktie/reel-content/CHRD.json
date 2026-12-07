@@ -1,0 +1,48 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "CHRD",
+  "stand": "2026-12-06",
+  "hook": "Gut die Hälfte der Fördermenge ist Öl, aber fast jeder Dollar kommt vom *Öl*.",
+  "satz": "Chord Energy fördert Öl und Gas im Williston-Becken in North Dakota und Montana und verkauft dazu zugekaufte Mengen weiter.",
+  "karte": "Ölförderer im Williston-Becken",
+  "bausteine": [
+    { "icon": "drop", "name": "Öl" },
+    { "icon": "bolt", "name": "Erdgas" },
+    { "icon": "truck", "name": "Vermarktung" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Rohöl", "icon": "drop", "anteil": 73, "text": "Verkauf des selbst geförderten Rohöls: 3.546,9 Mio. $." },
+      { "name": "Zugekauftes Öl und Gas", "icon": "truck", "anteil": 20, "text": "Weiterverkauf von Öl und Gas, das Chord von anderen kauft: 980,0 Mio. $." },
+      { "name": "Erdgas", "icon": "bolt", "anteil": 4, "text": "Verkauf des geförderten Erdgases: 212,0 Mio. $." },
+      { "name": "Flüssiggase (NGL)", "icon": "coin", "anteil": 3, "text": "Ethan, Propan und Butan aus der Förderung: 138,2 Mio. $." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Öl ist 56 % der Fördermenge. Wie viel Prozent der Förder-Erlöse bringt es?",
+    "antwort": 91,
+    "einheit": "%",
+    "text": "3.546,9 von 3.897,1 Mio. $ Erlös aus Öl, Gas und NGL kamen 2025 vom Rohöl."
+  },
+  "staerken": [
+    { "icon": "pin", "titel": "Großer Bestand im Kerngebiet", "kurz": "917,5 Mio. Barrel sichere Reserven.", "text": "Ende 2025 hatte Chord nachgewiesene Reserven von 917,5 Mio. Barrel Öläquivalent, verstärkt durch einen Zukauf von XTO im Williston-Becken." },
+    { "icon": "dollar", "titel": "Ausschüttungen an Aktionäre", "kurz": "Dividende und Rückkäufe 2025.", "text": "2025 zahlte Chord 317,8 Mio. $ Dividenden und kaufte für 364,9 Mio. $ eigene Aktien zurück." },
+    { "icon": "gear", "titel": "Förderung im Plan", "kurz": "Öl am oberen Rand der Vorgabe.", "text": "Die Ölförderung lag im vierten Quartal 2025 mit 153,0 Tausend Barrel pro Tag am oberen Ende der eigenen Vorgabe." }
+  ],
+  "risiken": [
+    { "icon": "down", "titel": "Abhängig vom Ölpreis", "kurz": "91 % der Förder-Erlöse aus Öl.", "text": "Fällt der Ölpreis, sinken Umsatz und Gewinn direkt, denn fast alle Erlöse aus der Förderung kommen vom Rohöl." },
+    { "icon": "pin", "titel": "Ein einziges Fördergebiet", "kurz": "Alles im Williston-Becken.", "text": "Die Förderung konzentriert sich auf eine Region. Störungen durch Wetter, Leitungen oder Regeln vor Ort treffen das ganze Geschäft." },
+    { "icon": "leaf", "titel": "Umwelt und Regulierung", "kurz": "Fracking steht unter Beobachtung.", "text": "Strengere Vorgaben zu Methan, Wasser oder Bohrgenehmigungen können Förderung verteuern oder verzögern." }
+  ],
+  "quiz": {
+    "frage": "In welchem Becken fördert Chord Energy?",
+    "optionen": ["Perm-Becken", "Williston-Becken", "Golf von Mexiko"],
+    "richtig": 1,
+    "text": "Chord fördert im Williston-Becken und hat dort 2025 zusätzliche Flächen von XTO übernommen."
+  },
+  "belege": [
+    { "titel": "Chord Energy Reports Fourth Quarter and Full Year 2025 Financial and Operating Results (Pressemitteilung)", "url": "https://ir.chordenergy.com/2026-02-25-Chord-Energy-Reports-Fourth-Quarter-and-Full-Year-2025-Financial-and-Operating-Results,-Issues-2026-Outlook-and-Declares-Base-Dividend", "abgerufen": "2026-12-06" },
+    { "titel": "Chord Energy: Ergebnisse 2025 und Ausblick 2026 (Finviz)", "url": "https://finviz.com/news/322393/chord-energy-reports-fourth-quarter-and-full-year-2025-financial-and-operating-results-issues-2026-outlook-and-declares-base-dividend", "abgerufen": "2026-12-06" }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "ACT",
+  "stand": "2026-12-06",
+  "hook": "Diese Versicherung zahlt, wenn *andere* ihren Kredit nicht bedienen.",
+  "satz": "Versichert US-Banken gegen Ausfälle bei Hauskrediten, wenn Käufer wenig Eigenkapital mitbringen, und legt die Prämien am Kapitalmarkt an.",
+  "karte": "Versicherer für Hauskredite",
+  "bausteine": [
+    { "icon": "home", "name": "Hauskredite" },
+    { "icon": "shield", "name": "Versicherung" },
+    { "icon": "bank", "name": "Kapitalanlage" }
+  ],
+  "schaetzfrage": {
+    "frage": "Von 100 $ verdienter Prämie: Wie viel ging 2025 für Schäden drauf?",
+    "antwort": 11,
+    "einheit": "%",
+    "text": "Die Schadenquote lag 2025 bei 11 %: 110 Mio. $ Schäden bei 981 Mio. $ verdienten Prämien."
+  },
+  "staerken": [
+    { "icon": "home", "titel": "Großer Bestand", "kurz": "273 Mrd. $ versicherte Kredite.", "text": "Ende 2025 waren Hauskredite über 273 Mrd. $ bei Enact versichert. 2025 kamen neue Policen über 52 Mrd. $ hinzu." },
+    { "icon": "coin", "titel": "Hoher Gewinn je Dollar", "kurz": "674 Mio. $ Gewinn bei 1,24 Mrd. $.", "text": "2025 blieb mehr als die Hälfte des Umsatzes als Gewinn übrig. Die Prämien laufen über Jahre weiter, solange der Kredit besteht." },
+    { "icon": "shield", "titel": "Kapitalpolster", "kurz": "162 % der Pflichtausstattung.", "text": "Die Mindestanforderungen der staatlich geförderten Hausfinanzierer (PMIERs) erfüllte Enact Ende 2025 mit 162 %, rund 1,9 Mrd. $ darüber." }
+  ],
+  "risiken": [
+    { "icon": "users", "titel": "Arbeitslosigkeit", "kurz": "Mehr Ausfälle in schlechten Zeiten.", "text": "Verlieren viele Menschen ihren Job oder fallen die Hauspreise, können mehr Kreditnehmer nicht zahlen. Dann steigen die Schadenzahlungen." },
+    { "icon": "scale", "titel": "Abhängig von Regeln", "kurz": "Fannie Mae und Freddie Mac geben vor.", "text": "Wie viel Kapital ein Hypothekenversicherer halten muss, legen vor allem die staatlich geförderten Hausfinanzierer fest. Neue Regeln können das Geschäft verändern." },
+    { "icon": "pct", "titel": "Zinsen und Hausmarkt", "kurz": "Weniger Käufe, weniger Neugeschäft.", "text": "Hohe Zinsen bremsen Hauskäufe. Fallen die Zinsen stark, werden mehr Kredite umgeschuldet und alte Policen enden früher." }
+  ],
+  "quiz": {
+    "frage": "Wen schützt eine Hypothekenversicherung wie die von Enact?",
+    "optionen": ["Den Hauskäufer", "Die kreditgebende Bank", "Den Makler"],
+    "richtig": 1,
+    "text": "Sie schützt den Kreditgeber, wenn ein Kreditnehmer nicht mehr zahlt. Bezahlt wird sie meist vom Käufer."
+  },
+  "belege": [
+    { "titel": "Enact: Ergebnisse viertes Quartal und Gesamtjahr 2025 (SEC 8-K, Pressemitteilung)", "url": "https://www.sec.gov/Archives/edgar/data/1823529/000182352926000003/a4q25earningsrelease.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Enact Reports Fourth Quarter and Full Year 2025 Results (Investor Relations)", "url": "https://enact.gcs-web.com/news-releases/news-release-details/enact-reports-fourth-quarter-and-full-year-2025-results", "abgerufen": "2026-12-06" }
+  ]
+}

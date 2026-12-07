@@ -1,0 +1,51 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "FIP",
+  "stand": "2026-12-06",
+  "hook": "Güterbahnen, Häfen und bis Ende 2026 ein *Kraftwerk*.",
+  "satz": "Besitzt Güterbahnen, das Öl-Terminal Jefferson in Texas und den Hafen Repauno in New Jersey; verwaltet wird die Firma von Fortress gegen Gebühr.",
+  "karte": "Infrastruktur-Holding",
+  "bausteine": [
+    { "icon": "truck", "name": "Güterbahnen" },
+    { "icon": "drop", "name": "Öl-Terminals" },
+    { "icon": "pin", "name": "Häfen" }
+  ],
+  "segmente": {
+    "gj": 2025,
+    "einheit": "Mio. $",
+    "items": [
+      { "name": "Strom und Gas", "icon": "bolt", "umsatz": 179.3, "text": "485-Megawatt-Kraftwerk Long Ridge in Ohio. Ende November 2026 für rund 1,5 Mrd. $ verkauft." },
+      { "name": "Güterbahnen", "icon": "truck", "umsatz": 172.9, "text": "Acht Güterbahnen und ein Rangierbetrieb, darunter Transtar mit Verträgen mit U.S. Steel." },
+      { "name": "Jefferson Terminal", "icon": "drop", "umsatz": 85.7, "text": "Umschlag und Lager für Rohöl und Ölprodukte im Hafen von Beaumont, Texas." },
+      { "name": "Repauno", "icon": "pin", "umsatz": 11.0, "text": "Tiefwasserhafen in Gibbstown, New Jersey, mit unterirdischen Lagerkavernen." },
+      { "name": "Sonstiges", "icon": "dots", "umsatz": 53.6, "text": "Vor allem Pannenhilfe für Lkw (FYX) und Waggonreinigung (KRS)." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent vom Umsatz 2025 brachte das inzwischen verkaufte Kraftwerk?",
+    "antwort": 36,
+    "einheit": "%",
+    "text": "Strom und Gas brachten 179,3 von 502,5 Mio. $. Long Ridge wurde am 27.11.2026 verkauft."
+  },
+  "staerken": [
+    { "icon": "cal", "titel": "Langer Bahnvertrag", "kurz": "15 Jahre Dienst für U.S. Steel.", "text": "Mit dem Kauf der Bahngruppe Transtar schloss FIP einen Bahndienstvertrag mit U.S. Steel über eine Anfangslaufzeit von 15 Jahren." },
+    { "icon": "wallet", "titel": "Geld aus Verkauf", "kurz": "Rund 1,5 Mrd. $ für Long Ridge.", "text": "Ende November 2026 ging das Kraftwerk Long Ridge für rund 1,512 Mrd. $ in bar an MARA. 20 Mio. $ davon liegen auf einem Treuhandkonto." },
+    { "icon": "pin", "titel": "Hafen an der Golfküste", "kurz": "Raffinerieregion Beaumont/Port Arthur.", "text": "Jefferson liegt im Tiefwasserhafen von Beaumont. Der Terminal-Umsatz stieg 2025 um 4,9 Mio. $, weil mehr Ölprodukte umgeschlagen wurden." }
+  ],
+  "risiken": [
+    { "icon": "bank", "titel": "Hohe Zinslast", "kurz": "265,9 Mio. $ Zinsen im Jahr 2025.", "text": "Den Zinsen von 265,9 Mio. $ standen 502,5 Mio. $ Umsatz gegenüber. 2025 stand ein Nettoverlust von 152,1 Mio. $." },
+    { "icon": "users", "titel": "Externer Verwalter", "kurz": "Fortress führt die Geschäfte.", "text": "Die Führungskräfte sind bei Fortress angestellt, FIP ist laut Bericht ganz auf den Verwalter angewiesen. 2025 flossen 14,7 Mio. $ Gebühren an ihn." },
+    { "icon": "loop", "titel": "Umbau des Portfolios", "kurz": "Größte Sparte 2026 verkauft.", "text": "Nach dem Verkauf von Long Ridge fehlt die umsatzstärkste Sparte. Zugleich vereinbarte FIP im September 2026 den Kauf von DRUbit für 255 Mio. $ Unternehmenswert." }
+  ],
+  "quiz": {
+    "frage": "Welche Sparte hatte 2025 den größten Umsatz?",
+    "optionen": ["Güterbahnen", "Strom und Gas", "Jefferson Terminal"],
+    "richtig": 1,
+    "text": "Strom und Gas lag mit 179,3 Mio. $ knapp vor den Güterbahnen mit 172,9 Mio. $."
+  },
+  "belege": [
+    { "titel": "FTAI Infrastructure: Jahresbericht 2025 (Form 10-K, Segmentinformationen)", "url": "https://www.sec.gov/Archives/edgar/data/1899883/000189988326000015/ftai-20251231.htm", "abgerufen": "2026-12-06" },
+    { "titel": "FTAI Infrastructure: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung)", "url": "https://www.sec.gov/Archives/edgar/data/1899883/000114036126007000/ef20065180_ex99-1.htm", "abgerufen": "2026-12-06" },
+    { "titel": "FTAI Infrastructure: Abschluss des Verkaufs von Long Ridge (Form 8-K, November 2026)", "url": "https://www.sec.gov/Archives/edgar/data/1899883/000114036126045960/ef20086706_8k.htm", "abgerufen": "2026-12-06" }
+  ]
+}

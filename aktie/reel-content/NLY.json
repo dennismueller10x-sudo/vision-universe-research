@@ -1,0 +1,39 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "NLY",
+  "stand": "2026-12-06",
+  "hook": "Ein Immobilienkonzern, dem kein einziges *Haus* gehört.",
+  "satz": "Annaly kauft mit geliehenem Geld Wertpapiere, hinter denen US-Hauskredite stehen, und lebt von der Spanne zwischen Zinsertrag und Finanzierungskosten.",
+  "karte": "Hypotheken-REIT aus New York",
+  "bausteine": [
+    { "icon": "home", "name": "Hauskredite" },
+    { "icon": "bank", "name": "Leihgeld" },
+    { "icon": "pct", "name": "Zinsspanne" }
+  ],
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent von Annalys Portfolio sind staatlich gestützte Hypothekenpapiere?",
+    "antwort": 89,
+    "einheit": "%",
+    "text": "Ende 2025 waren 92,9 von 104,7 Mrd. $ sogenannte Agency-Papiere, also rund 89 %."
+  },
+  "staerken": [
+    { "icon": "shield", "titel": "Staatlich gestützte Papiere", "kurz": "Kaum Ausfallrisiko im Kern.", "text": "Der größte Teil des Portfolios sind Agency-Papiere. Für deren Rückzahlung stehen staatsnahe US-Institute wie Fannie Mae und Freddie Mac ein." },
+    { "icon": "scale", "titel": "Drei Standbeine", "kurz": "Agency, Wohnkredite, Servicerechte.", "text": "Neben 92,9 Mrd. $ Agency-Papieren hält Annaly 8,0 Mrd. $ an Wohnkrediten und 3,8 Mrd. $ an Rechten zur Kreditverwaltung (MSR), die anders auf Zinsen reagieren." },
+    { "icon": "building", "titel": "Größe am Markt", "kurz": "104,7 Mrd. $ Portfolio.", "text": "Annaly zählt zu den großen Hypotheken-REITs der USA. Der Buchwert je Aktie lag Ende 2025 bei 20,21 $, ein Jahr zuvor bei 19,15 $." }
+  ],
+  "risiken": [
+    { "icon": "pct", "titel": "Zinsänderungen", "kurz": "Das Geschäft hängt an der Zinskurve.", "text": "Steigen die Zinsen schnell, verlieren die gehaltenen Papiere an Wert und die Finanzierung wird teurer. Der Buchwert kann dann deutlich sinken." },
+    { "icon": "bank", "titel": "Hoher Schuldenhebel", "kurz": "Wirtschaftlicher Hebel 5,6-fach.", "text": "Auf jeden Dollar Eigenkapital kommen mehrere Dollar geliehenes Geld (Ende 2025: 5,6-fach). Das vergrößert Erträge, aber auch Verluste." },
+    { "icon": "loop", "titel": "Vorzeitige Tilgungen", "kurz": "Hausbesitzer schulden um.", "text": "Fallen die Zinsen, lösen viele Hausbesitzer ihre Kredite ab. Annaly bekommt das Geld früher zurück und muss es zu niedrigeren Zinsen neu anlegen." }
+  ],
+  "quiz": {
+    "frage": "Was besitzt Annaly hauptsächlich?",
+    "optionen": ["Bürotürme", "Hypothekenpapiere", "Einkaufszentren"],
+    "richtig": 1,
+    "text": "Annaly hält Wertpapiere auf US-Hauskredite, Ende 2025 im Umfang von 104,7 Mrd. $."
+  },
+  "belege": [
+    { "titel": "Annaly Capital Management: Ergebnisse viertes Quartal 2025 (Form 8-K, Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/1043219/000104321926000007/a2025q4nlyex991.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Annaly Capital Management Inc. Reports 4th Quarter 2025 Results (Business Wire)", "url": "https://www.businesswire.com/news/home/20260127637928/en/Annaly-Capital-Management-Inc.-Reports-4th-Quarter-2025-Results/", "abgerufen": "2026-12-06" }
+  ]
+}

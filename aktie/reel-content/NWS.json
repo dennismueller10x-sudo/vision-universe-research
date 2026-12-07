@@ -1,0 +1,50 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "NWS",
+  "stand": "2026-12-06",
+  "hook": "Ein Zeitungskonzern, der am meisten mit *Immobilienanzeigen* verdient.",
+  "satz": "Ein Medienkonzern mit dem Wall Street Journal, Immobilienportalen, dem Buchverlag HarperCollins und Zeitungen auf drei Kontinenten.",
+  "karte": "Medienhaus mit Immobilienportalen",
+  "bausteine": [
+    { "icon": "chart", "name": "Finanznews" },
+    { "icon": "home", "name": "Immoportale" },
+    { "icon": "film", "name": "Bücher" }
+  ],
+  "segmente": {
+    "gj": 2026,
+    "einheit": "Mrd. $",
+    "items": [
+      { "name": "Dow Jones", "icon": "chart", "umsatz": 2.497, "gewinn": 0.663, "text": "Wall Street Journal, Barron's und Datendienste für Firmen. 2,50 Mrd. $ Umsatz, 663 Mio. $ Sparten-EBITDA." },
+      { "name": "Buchverlag", "icon": "film", "umsatz": 2.288, "gewinn": 0.287, "text": "HarperCollins mit gedruckten Büchern, E-Books und Hörbüchern. 2,29 Mrd. $ Umsatz, 287 Mio. $ Sparten-EBITDA." },
+      { "name": "Zeitungen", "icon": "globe", "umsatz": 2.227, "gewinn": 0.139, "text": "Zeitungen in Australien, Großbritannien und die New York Post. 2,23 Mrd. $ Umsatz, 139 Mio. $ Sparten-EBITDA." },
+      { "name": "Immobilienportale", "icon": "home", "umsatz": 2.016, "gewinn": 0.741, "text": "REA Group in Australien und Realtor.com in den USA. 2,02 Mrd. $ Umsatz, 741 Mio. $ Sparten-EBITDA." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent vom Umsatz der Sparte Dow Jones sind inzwischen digital?",
+    "antwort": 84,
+    "einheit": "%",
+    "text": "Im Geschäftsjahr 2026 waren 84 % der Dow-Jones-Umsätze digital, im Jahr davor 82 %."
+  },
+  "staerken": [
+    { "icon": "home", "titel": "Ertragsstarke Immobilienportale", "kurz": "Kleinste Sparte, größtes Ergebnis.", "text": "Die Immobilienportale bringen den kleinsten Umsatz der vier Sparten, aber mit 741 Mio. $ das größte Sparten-EBITDA. Makler zahlen für Anzeigen." },
+    { "icon": "loop", "titel": "Digitale Abos bei Dow Jones", "kurz": "84 % der Umsätze sind digital.", "text": "Leser und Firmen zahlen laufend für das Wall Street Journal und für Fachdaten. Solche Abo-Einnahmen schwanken weniger als Anzeigenerlöse." },
+    { "icon": "scale", "titel": "Vier verschiedene Geschäfte", "kurz": "Jede Sparte rund ein Viertel.", "text": "Finanznachrichten, Immobilien, Bücher und Zeitungen bringen je 2,0 bis 2,5 Mrd. $ Umsatz. Schwäche in einem Bereich trifft nicht den ganzen Konzern." }
+  ],
+  "risiken": [
+    { "icon": "down", "titel": "Druck auf gedruckte Zeitungen", "kurz": "Anzeigen und Auflagen sinken.", "text": "Die Zeitungssparte kam bei 2,23 Mrd. $ Umsatz nur auf 139 Mio. $ Sparten-EBITDA. Leser und Werbekunden wandern ins Internet ab." },
+    { "icon": "home", "titel": "Abhängig vom Wohnungsmarkt", "kurz": "Weniger Verkäufe, weniger Anzeigen.", "text": "Die Portale verdienen an Inseraten für Häuser und Wohnungen. Werden wegen hoher Zinsen weniger Immobilien gehandelt, sinken die Einnahmen." },
+    { "icon": "brain", "titel": "KI und Suchmaschinen", "kurz": "Weniger Besucher auf Nachrichtenseiten.", "text": "Wenn KI-Dienste Nachrichten direkt zusammenfassen, kommen weniger Leser auf die eigenen Seiten. News Corp setzt auf Lizenzverträge und geht gegen Nutzung ohne Lizenz vor." }
+  ],
+  "quiz": {
+    "frage": "Welche Sparte erzielt das größte Ergebnis (Sparten-EBITDA)?",
+    "optionen": ["Zeitungen", "Buchverlag", "Immobilienportale"],
+    "richtig": 2,
+    "text": "Die Immobilienportale kamen auf 741 Mio. $, vor Dow Jones mit 663 Mio. $."
+  },
+  "belege": [
+    { "titel": "News Corp: Ergebnisse viertes Quartal und Geschäftsjahr 2026 (Form 8-K, Sparten)", "url": "https://www.sec.gov/Archives/edgar/data/0001564708/000156470826000171/release-q4fy2026.htm", "abgerufen": "2026-12-06" },
+    { "titel": "News Corporation Reports Fourth Quarter and Full Year Results for Fiscal 2026 (Business Wire)", "url": "https://www.businesswire.com/news/home/20260805848469/en/", "abgerufen": "2026-12-06" },
+    { "titel": "Nasdaq: News Corp Q4 Earnings Call Highlights", "url": "https://www.nasdaq.com/articles/news-q4-earnings-call-highlights", "abgerufen": "2026-12-06" }
+  ]
+}

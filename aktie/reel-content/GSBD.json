@@ -1,0 +1,47 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "GSBD",
+  "stand": "2026-12-06",
+  "hook": "Ein börsennotierter Topf aus Krediten an *171* mittelgroße Firmen.",
+  "satz": "Goldman Sachs BDC verleiht Geld an mittelgroße, meist US-amerikanische Unternehmen und lebt von den Zinsen; verwaltet wird es von Goldman Sachs Asset Management.",
+  "karte": "Kreditgeber für den Mittelstand",
+  "bausteine": [
+    { "icon": "bank", "name": "Kredite" },
+    { "icon": "building", "name": "Mittelstand" },
+    { "icon": "pct", "name": "Zinsen" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Zinsen in bar", "icon": "dollar", "anteil": 90, "text": "Laufende Zinszahlungen der Firmen auf ihre Kredite. 327,5 Mio. $ im Jahr 2025." },
+      { "name": "Zinsen als Aufschlag", "icon": "up", "anteil": 9, "text": "Payment-in-kind: Zinsen, die nicht bezahlt, sondern der Kreditsumme zugeschlagen werden. 32,9 Mio. $." },
+      { "name": "Gebühren und Dividenden", "icon": "coin", "anteil": 1, "text": "Sonstige Gebühren und Dividenden aus Beteiligungen. 5,1 Mio. $." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent des Portfolios sind erstrangig besicherte Kredite?",
+    "antwort": 93,
+    "einheit": "%",
+    "text": "3,03 von 3,26 Mrd. $ (Marktwert, Ende 2025) sind erstrangige Kredite: rund 93 %."
+  },
+  "staerken": [
+    { "icon": "shield", "titel": "Meist erstrangig besichert", "kurz": "Rund 93 % First-Lien-Kredite.", "text": "Bei einer Pleite des Schuldners werden erstrangige Kredite zuerst aus den Sicherheiten bedient. Das gilt für den Großteil des Portfolios." },
+    { "icon": "chart", "titel": "Breit gestreut", "kurz": "171 Firmen, 40 Branchen.", "text": "Ende 2025 bestand das Portfolio aus 564 Investments in 171 Unternehmen aus 40 Branchen. Größte Branche ist Software mit 17,6 %." },
+    { "icon": "users", "titel": "Goldman Sachs im Rücken", "kurz": "Verwalter aus dem Goldman-Konzern.", "text": "Auswahl und Betreuung der Kredite übernimmt Goldman Sachs Asset Management als externer Verwalter." }
+  ],
+  "risiken": [
+    { "icon": "down", "titel": "Weniger Erträge", "kurz": "365,6 statt 434,4 Mio. $.", "text": "Die gesamten Erträge aus Investments sanken 2025 um rund 16 %. Die durchschnittliche Rendite auf Anschaffungskosten fiel von 10,1 % auf 9,3 %." },
+    { "icon": "health", "titel": "Ausfälle bei Schuldnern", "kurz": "Mittelständler sind anfälliger.", "text": "Kann eine Firma Zinsen nicht mehr zahlen, wird der Kredit als notleidend geführt. Eine Rezession oder hohe Zinsen erhöhen dieses Risiko." },
+    { "icon": "clock", "titel": "Zinsen auf Pump", "kurz": "9 % der Erträge nicht in bar.", "text": "Ein Teil der Zinsen wird nur der Kreditsumme zugeschlagen und erst später fällig. Ob dieses Geld am Ende fließt, hängt vom Schuldner ab." }
+  ],
+  "quiz": {
+    "frage": "Welche Branche hat den größten Anteil am Portfolio?",
+    "optionen": ["Software", "Ölförderung", "Einzelhandel"],
+    "richtig": 0,
+    "text": "Software mit 17,6 %, vor Gesundheitsdienstleistern mit 8,8 % (Marktwert Ende 2025)."
+  },
+  "belege": [
+    { "titel": "Goldman Sachs BDC: Jahresbericht 2025 (Form 10-K, Portfolio und Erträge)", "url": "https://www.sec.gov/Archives/edgar/data/1572694/000119312526077458/gsbd-20251231.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Goldman Sachs BDC: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung)", "url": "https://www.sec.gov/Archives/edgar/data/1572694/000119312526078362/d117783dex991.htm", "abgerufen": "2026-12-06" }
+  ]
+}

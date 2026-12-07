@@ -1,0 +1,47 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "BWLP",
+  "stand": "2026-12-06",
+  "hook": "Eine Reederei, die mit *Gashandel* mehr umsetzt als mit ihren Schiffen.",
+  "satz": "Eine Reederei aus Singapur, die mit großen Gastankern (VLGC) Flüssiggas über die Weltmeere fährt und selbst damit handelt.",
+  "karte": "Flüssiggas-Reederei mit Handelsarm",
+  "bausteine": [
+    { "icon": "truck", "name": "Tanker" },
+    { "icon": "drop", "name": "Flüssiggas" },
+    { "icon": "chart", "name": "Handel" }
+  ],
+  "segmente": {
+    "gj": 2025,
+    "einheit": "Mio. $",
+    "items": [
+      { "name": "Schifffahrt", "icon": "globe", "umsatz": 1015.7, "gewinn": 709.0, "text": "Spot- und Zeitcharter-Reisen der Gastanker. Ergebnis ist der Frachterlös nach Reisekosten (TCE): 709,0 Mio. $." },
+      { "name": "Produkt-Services", "icon": "chart", "umsatz": 2566.4, "gewinn": 15.9, "text": "Einkauf und Lieferung von Flüssiggas an Kunden, mit Absicherung. 15,9 Mio. $ Rohertrag." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Der Gashandel bringt 72 % vom Umsatz. Wie viel Prozent vom Sparten-Ergebnis?",
+    "antwort": 2,
+    "einheit": "%",
+    "text": "15,9 von 724,9 Mio. $ Sparten-Ergebnis kamen 2025 aus dem Handel, der Rest aus der Schifffahrt."
+  },
+  "staerken": [
+    { "icon": "star", "titel": "Große VLGC-Flotte", "kurz": "54 Schiffe Ende 2025.", "text": "Ende 2025 besaß oder betrieb BW LPG 54 Schiffe, darunter 28 eigene VLGC. Laut Clarksons ist die Firma führend nach Zahl der VLGC." },
+    { "icon": "leaf", "titel": "Moderne Antriebe", "kurz": "22 Schiffe fahren mit LPG.", "text": "22 der 54 Schiffe können ihre eigene Ladung als Treibstoff nutzen (LPG-Dual-Fuel). 2020 rüstete BW LPG den weltweit ersten VLGC mit LPG-Antrieb um." },
+    { "icon": "users", "titel": "Starke Muttergruppe", "kurz": "BW Group größter Aktionär.", "text": "Größter Aktionär ist die BW Group mit über 450 Schiffen. Die Wurzeln reichen bis 1935 zur norwegischen Reederei Bergesen zurück." }
+  ],
+  "risiken": [
+    { "icon": "down", "titel": "Schwankende Frachtraten", "kurz": "Spotmarkt bestimmt die Erlöse.", "text": "Die Raten für Gastanker sind zyklisch. 2025 sanken die Spot-Erlöse um 9,0 % auf 703,5 Mio. $." },
+    { "icon": "globe", "titel": "Handelskonflikte", "kurz": "Zölle lenken Gasströme um.", "text": "Im Zollstreit 2025 brach der LPG-Handel zwischen USA und China zeitweise fast ganz ein. Solche Brüche verändern Routen und Raten." },
+    { "icon": "chart", "titel": "Risiken im Handel", "kurz": "Dünne Marge, große Summen.", "text": "Der Handel setzte 2025 rund 2,6 Mrd. $ um, erzielte aber nur 15,9 Mio. $ Rohertrag nach 144,8 Mio. $ im Vorjahr." }
+  ],
+  "quiz": {
+    "frage": "Was transportieren die Schiffe von BW LPG hauptsächlich?",
+    "optionen": ["Rohöl", "Flüssiggas (LPG)", "Container"],
+    "richtig": 1,
+    "text": "BW LPG fährt Flüssiggas (LPG), meist auf sehr großen Gastankern, den VLGC."
+  },
+  "belege": [
+    { "titel": "BW LPG: Jahresbericht 2025 (Form 20-F, Sparten und Flotte)", "url": "https://www.sec.gov/Archives/edgar/data/1649313/000110465926037215/bwlp-20251231x20f.htm", "abgerufen": "2026-12-06" },
+    { "titel": "BW LPG: Finanzergebnisse Q4 2025 (Pressemitteilung)", "url": "https://www.sec.gov/Archives/edgar/data/1649313/000121390026022674/ea027949001ex99-1.htm", "abgerufen": "2026-12-06" }
+  ]
+}

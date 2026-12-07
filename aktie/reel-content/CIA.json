@@ -1,0 +1,55 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "CIA",
+  "stand": "2026-12-06",
+  "hook": "Ein Lebensversicherer aus Texas, der vor allem ins *Ausland* verkauft.",
+  "satz": "Ein Lebensversicherer aus Austin, Texas, der Policen in US-Dollar an Kunden in über 80 Ländern und Sterbegeldversicherungen in den US-Südstaaten verkauft.",
+  "karte": "Dollar-Lebensversicherer",
+  "bausteine": [
+    { "icon": "shield", "name": "Policen" },
+    { "icon": "globe", "name": "Auslandskunden" },
+    { "icon": "bank", "name": "Kapitalanlage" }
+  ],
+  "segmente": {
+    "gj": 2025,
+    "einheit": "Mio. $",
+    "items": [
+      { "name": "International", "icon": "globe", "umsatz": 175.7, "gewinn": 14.4, "text": "Dollar-Policen für Kunden vor allem in Lateinamerika und Asien. 175,7 Mio. $ Erträge, 14,4 Mio. $ vor Steuern." },
+      { "name": "Inland (USA)", "icon": "home", "umsatz": 79.1, "gewinn": 12.1, "text": "Sterbegeld- und Lebensversicherungen, vor allem in Louisiana, Mississippi und Arkansas. 79,1 Mio. $ Erträge, 12,1 Mio. $ vor Steuern." }
+    ]
+  },
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Versicherungsprämien", "icon": "shield", "anteil": 69, "text": "Beiträge der Kunden für Lebens-, Kranken- und Unfallpolicen. 176,4 Mio. $." },
+      { "name": "Kapitalerträge", "icon": "bank", "anteil": 28, "text": "Zinsen und Erträge aus dem Geld, das für künftige Leistungen angelegt ist. 72,0 Mio. $." },
+      { "name": "Sonstiges", "icon": "dots", "anteil": 3, "text": "Übrige Erträge und Gewinne aus Anlageverkäufen." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent der Direktprämien kommen von Kunden außerhalb der USA?",
+    "antwort": 64,
+    "einheit": "%",
+    "text": "Ende 2025 stammten rund 64 % der Direktprämien von Kunden im Ausland, vor allem in Lateinamerika und Asien."
+  },
+  "staerken": [
+    { "icon": "dollar", "titel": "Policen in US-Dollar", "kurz": "Schutz vor Inflation daheim.", "text": "Prämien, Guthaben und Leistungen laufen in Dollar. Das spricht Kunden in Ländern mit schwacher Währung an." },
+    { "icon": "globe", "titel": "Breite Länderstreuung", "kurz": "Policen in über 80 Ländern.", "text": "Die größten Auslandsmärkte sind Kolumbien, Taiwan, Ecuador, Venezuela und Argentinien. Kein Land dominiert allein." },
+    { "icon": "up", "titel": "Inland legte zu", "kurz": "Vorsteuergewinn 12,1 Mio. $.", "text": "Im US-Geschäft stieg das Ergebnis vor Steuern 2025 von 1,9 auf 12,1 Mio. $, dank höherer Prämien und weniger Leistungen." }
+  ],
+  "risiken": [
+    { "icon": "scale", "titel": "Fremde Gesetze", "kurz": "Ohne Lizenz in vielen Ländern.", "text": "Citizens ist in den Kundenländern nicht zugelassen und verkauft über unabhängige Vermittler. Ändern sich dortige Regeln, kann Geschäft wegfallen." },
+    { "icon": "pin", "titel": "Politische Unruhe", "kurz": "Venezuela ist großer Markt.", "text": "Mehrere Kernländer haben eine Geschichte politischer Instabilität. Kunden in Venezuela kommen zudem schwer an Dollar." },
+    { "icon": "clock", "titel": "Auslaufende Sparpolicen", "kurz": "Viele Verträge werden fällig.", "text": "2025 wurden so viele Ausstattungs-Policen fällig wie nie. Die Auszahlungen im Auslandsgeschäft stiegen um 21,3 Mio. $." }
+  ],
+  "quiz": {
+    "frage": "Aus welchem Land kamen 2025 die meisten Auslandsprämien?",
+    "optionen": ["Taiwan", "Kolumbien", "Venezuela"],
+    "richtig": 1,
+    "text": "Kolumbien brachte 28,1 Mio. $ der 118,4 Mio. $ Auslandsprämien, vor Taiwan mit 14,4 Mio. $."
+  },
+  "belege": [
+    { "titel": "Citizens, Inc.: Jahresbericht Form 10-K zum Geschäftsjahr 2025 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/24090/000002409026000011/cia-20251231.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Citizens, Inc.: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung)", "url": "https://www.sec.gov/Archives/edgar/data/24090/000002409026000010/earningsrelease-4q2025.htm", "abgerufen": "2026-12-06" }
+  ]
+}

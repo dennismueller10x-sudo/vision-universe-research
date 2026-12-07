@@ -1,0 +1,60 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "EFX",
+  "stand": "2026-12-06",
+  "hook": "Diese Firma weiß, was Millionen Amerikaner *verdienen*.",
+  "satz": "Equifax sammelt Daten zu Krediten, Einkommen und Arbeitsverhältnissen und verkauft Auskünfte daraus an Banken, Vermieter und Arbeitgeber.",
+  "karte": "Auskunftei mit Gehaltsdatenbank",
+  "bausteine": [
+    { "icon": "search", "name": "Kreditauskunft" },
+    { "icon": "users", "name": "Jobnachweise" },
+    { "icon": "globe", "name": "Ausland" }
+  ],
+  "segmente": {
+    "gj": 2025,
+    "einheit": "Mio. $",
+    "items": [
+      { "name": "Workforce Solutions", "icon": "users", "umsatz": 2582.3, "gewinn": 1141.5, "text": "Bestätigt Einkommen und Beschäftigung, etwa für Kreditgeber. 2.582,3 Mio. $ Umsatz, 1.141,5 Mio. $ operativer Gewinn." },
+      { "name": "US-Auskünfte (USIS)", "icon": "search", "umsatz": 2078.5, "gewinn": 475.2, "text": "Kreditauskünfte und Daten für Banken und Firmen in den USA. 2.078,5 Mio. $ Umsatz, 475,2 Mio. $ operativer Gewinn." },
+      { "name": "International", "icon": "globe", "umsatz": 1413.7, "gewinn": 182.5, "text": "Auskunfteien in Lateinamerika, Europa, Asien-Pazifik und Kanada. 1.413,7 Mio. $ Umsatz, 182,5 Mio. $ operativer Gewinn." }
+    ]
+  },
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Einkommensnachweise", "icon": "users", "anteil": 36, "text": "Kreditgeber und Behörden zahlen je Abfrage, ob jemand Arbeit hat und was er verdient." },
+      { "name": "Online-Auskünfte USA", "icon": "search", "anteil": 30, "text": "Kreditauskünfte auf Abruf für Banken, Autohändler und Hypothekengeber." },
+      { "name": "Asien-Pazifik, Kanada", "icon": "pin", "anteil": 10, "text": "Auskunftsgeschäft in der Region Asien-Pazifik und in Kanada." },
+      { "name": "Arbeitgeber-Dienste", "icon": "building", "anteil": 7, "text": "Dienste rund um Personal für Arbeitgeber, zum Beispiel bei Einstellungen." },
+      { "name": "Lateinamerika", "icon": "globe", "anteil": 7, "text": "Kreditauskünfte in Ländern Lateinamerikas." },
+      { "name": "Europa", "icon": "globe", "anteil": 7, "text": "Kreditauskünfte und verwandte Dienste in europäischen Ländern." },
+      { "name": "Marketingdaten USA", "icon": "mega", "anteil": 4, "text": "Banken beziehen Datenlisten, um passende Kunden gezielt anzusprechen." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Workforce Solutions bringt 43 % vom Umsatz. Wie viel vom Gewinn der drei Sparten?",
+    "antwort": 63,
+    "einheit": "%",
+    "text": "1.141,5 von 1.799,2 Mio. $ operativem Spartengewinn kamen 2025 aus Workforce Solutions."
+  },
+  "staerken": [
+    { "icon": "key", "titel": "Daten, die kaum einer hat", "kurz": "Gehaltsdaten direkt vom Arbeitgeber.", "text": "Arbeitgeber liefern Lohn- und Beschäftigungsdaten an Equifax. Eine solche Datenbank lässt sich nur über viele Jahre und viele Partner aufbauen." },
+    { "icon": "pct", "titel": "Hohe Marge im Nachweisgeschäft", "kurz": "Aus 100 $ Umsatz bleiben rund 44 $.", "text": "Workforce Solutions erzielte 2025 mit 2.582,3 Mio. $ Umsatz einen operativen Gewinn von 1.141,5 Mio. $." },
+    { "icon": "globe", "titel": "Mehrere Standbeine", "kurz": "Drei Sparten, viele Länder.", "text": "Knapp ein Viertel des Umsatzes kommt aus dem Ausland: Lateinamerika, Europa, Asien-Pazifik und Kanada." }
+  ],
+  "risiken": [
+    { "icon": "home", "titel": "Abhängig vom Kreditmarkt", "kurz": "Weniger Hypotheken, weniger Abfragen.", "text": "Werden weniger Immobilienkredite vergeben oder weniger Leute eingestellt, sinkt die Zahl der Abfragen. Equifax nannte 2025 selbst schwache US-Hypotheken- und Arbeitsmärkte." },
+    { "icon": "lock", "titel": "Datensicherheit", "kurz": "Sensible Daten sind ein Angriffsziel.", "text": "Equifax speichert sehr persönliche Daten. Ein Datenleck kann hohe Kosten, Strafen und Vertrauensverlust nach sich ziehen." },
+    { "icon": "scale", "titel": "Strenge Aufsicht", "kurz": "Regeln können Preise und Daten begrenzen.", "text": "Auskunfteien unterliegen Verbraucher- und Datenschutzgesetzen. Neue Vorgaben können ändern, welche Daten genutzt und wie Auskünfte bepreist werden dürfen." }
+  ],
+  "quiz": {
+    "frage": "Welche Sparte verdient bei Equifax am meisten?",
+    "optionen": ["US-Auskünfte (USIS)", "International", "Workforce Solutions"],
+    "richtig": 2,
+    "text": "Workforce Solutions kam 2025 auf 1.141,5 Mio. $ operativen Gewinn, mehr als die beiden anderen Sparten zusammen."
+  },
+  "belege": [
+    { "titel": "Equifax: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung mit Spartenzahlen)", "url": "https://investor.equifax.com/news-events/press-releases/detail/1391/equifax-delivers-fourth-quarter-and-2025", "abgerufen": "2026-12-06" },
+    { "titel": "Equifax: Form 8-K, Exhibit 99.1 zum vierten Quartal 2025", "url": "https://investor.equifax.com/sec-filings/all-sec-filings/content/0000033185-26-000004/a2025q48-kexhibit991.htm", "abgerufen": "2026-12-06" }
+  ]
+}

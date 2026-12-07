@@ -1,0 +1,56 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "GVA",
+  "stand": "2026-12-06",
+  "hook": "Ein Straßenbauer, der den *Asphalt* aus eigenen Steinbrüchen gleich mitbringt.",
+  "satz": "Ein US-Bauunternehmen für Straßen, Brücken und Wasserbau, das Kies, Gestein und Asphalt selbst abbaut und herstellt.",
+  "karte": "Straßenbauer mit Steinbrüchen",
+  "bausteine": [
+    { "icon": "car", "name": "Straßenbau" },
+    { "icon": "gem", "name": "Steinbrüche" },
+    { "icon": "factory", "name": "Asphalt" }
+  ],
+  "segmente": {
+    "gj": 2025,
+    "einheit": "Mio. $",
+    "items": [
+      { "name": "Bau", "icon": "car", "umsatz": 3654.9, "gewinn": 356.7, "text": "Straßen, Brücken, Bahn, Flughäfen und Wasserbau. 3.654,9 Mio. $ Umsatz, 356,7 Mio. $ Betriebsgewinn." },
+      { "name": "Baustoffe", "icon": "gem", "umsatz": 769.5, "gewinn": 109.1, "text": "Kies, Gestein und Asphalt für fremde Kunden. 769,5 Mio. $ Umsatz, 109,1 Mio. $ Betriebsgewinn." }
+    ]
+  },
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Öffentliche Bauaufträge", "icon": "bank", "anteil": 59, "text": "Straßen- und Verkehrsbehörden, Städte, Bund. Größter Kunde ist die Straßenbehörde Kaliforniens." },
+      { "name": "Private Bauaufträge", "icon": "building", "anteil": 24, "text": "Erschließung von Grundstücken, Bergbau-Dienste, Bahn- und Energieprojekte." },
+      { "name": "Asphalt", "icon": "car", "anteil": 10, "text": "Verkauf von Asphalt an andere Baufirmen und Kunden, 458,8 Mio. $." },
+      { "name": "Gestein und Kies", "icon": "gem", "anteil": 7, "text": "Verkauf von Schotter, Sand und Kies aus eigenen Steinbrüchen, 308,8 Mio. $." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Welcher Anteil des produzierten Gesteins und Asphalts geht an die eigenen Baustellen?",
+    "antwort": 26,
+    "einheit": "%",
+    "text": "275,2 von 1.044,7 Mio. $ Baustoff-Umsatz 2025 entfielen auf eigene Bauprojekte, der Rest ging an fremde Kunden."
+  },
+  "staerken": [
+    { "icon": "gem", "titel": "Eigene Rohstoffe", "kurz": "116 Steinbrüche und Kiesgruben.", "text": "Granite besitzt oder pachtet 116 Abbaustätten mit rund 2,1 Mrd. Tonnen Sand, Kies und Hartgestein, vor allem in Kalifornien und Kentucky." },
+    { "icon": "clock", "titel": "Hoher Auftragsbestand", "kurz": "6,97 Mrd. $ zugesagte Projekte.", "text": "Ende 2025 standen Projekte über 6.969,4 Mio. $ in den Büchern, nach 5.296,1 Mio. $ ein Jahr zuvor. 86,9 % davon kommen von öffentlichen Auftraggebern." },
+    { "icon": "up", "titel": "Baustoffe gewinnen Gewicht", "kurz": "Sparten-Gewinn mehr als verdoppelt.", "text": "Durch Zukäufe wie Warren Paving stieg der Baustoff-Umsatz 2025 um 29,9 %, der Betriebsgewinn der Sparte von 53,3 auf 109,1 Mio. $." }
+  ],
+  "risiken": [
+    { "icon": "bank", "titel": "Abhängig von Staatsgeld", "kurz": "Öffentliche Haushalte entscheiden.", "text": "Ein Großteil der Arbeit hängt an Budgets von Bund, Staaten und Gemeinden. Kürzungen oder verzögerte Programme treffen die Auftragslage." },
+    { "icon": "scale", "titel": "Festpreis-Risiko", "kurz": "Kostensteigerungen trägt oft Granite.", "text": "Bei Verträgen mit festen Stückpreisen trägt Granite das Risiko, dass eigene Kosten etwa für Diesel, Zement, Asphalt oder Stahl höher ausfallen als kalkuliert." },
+    { "icon": "cal", "titel": "Wetter und Saison", "kurz": "Regen und Kälte bremsen Baustellen.", "text": "Bau und Asphaltproduktion finden draußen statt. Niederschlag und Temperatur können laut Jahresbericht Arbeiten verzögern und Kosten deutlich erhöhen." }
+  ],
+  "quiz": {
+    "frage": "Wer war 2025 der größte einzelne Kunde von Granite?",
+    "optionen": ["Die US-Armee", "Ein Ölkonzern", "Kaliforniens Straßenbehörde"],
+    "richtig": 2,
+    "text": "Caltrans brachte 446,6 Mio. $, also 10,1 % des Umsatzes. Kein anderer Kunde lag über 10 %."
+  },
+  "belege": [
+    { "titel": "Granite Construction: Jahresbericht Form 10-K 2025 (Sparten, Umsatzarten, Auftragsbestand, Steinbrüche, Risiken)", "url": "https://www.sec.gov/Archives/edgar/data/861459/000086145926000004/gva-20251231.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Granite Construction: Ergebnis-Mitteilung viertes Quartal und Gesamtjahr 2025 (Form 8-K, Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/861459/000086145926000002/gva-20251231xexx991.htm", "abgerufen": "2026-12-06" }
+  ]
+}

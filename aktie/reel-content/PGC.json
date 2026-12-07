@@ -1,0 +1,47 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "PGC",
+  "stand": "2026-12-06",
+  "hook": "Eine Bank, die die Hälfte ihres Gewinns mit *Vermögensverwaltung* macht.",
+  "satz": "Eine Privatbank aus New Jersey, die Kredite an Firmen und Immobilienbesitzer vergibt und das Vermögen wohlhabender Familien verwaltet.",
+  "karte": "Privatbank mit Vermögensverwaltung",
+  "bausteine": [
+    { "icon": "bank", "name": "Kredite" },
+    { "icon": "wallet", "name": "Einlagen" },
+    { "icon": "gem", "name": "Vermögen" }
+  ],
+  "segmente": {
+    "gj": 2025,
+    "einheit": "Mio. $",
+    "items": [
+      { "name": "Bankgeschäft", "icon": "bank", "umsatz": 216.9, "gewinn": 25.2, "text": "Zinsen aus Krediten und Bankgebühren. 216,9 Mio. $ Erträge, 25,2 Mio. $ Gewinn vor Steuern." },
+      { "name": "Vermögensverwaltung", "icon": "gem", "umsatz": 66.1, "gewinn": 27.1, "text": "Verwaltet 13,1 Mrd. $ Kundenvermögen gegen Gebühr. 66,1 Mio. $ Erträge, 27,1 Mio. $ Gewinn vor Steuern." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Die Vermögensverwaltung bringt 23 % der Erträge. Wie viel vom Gewinn vor Steuern?",
+    "antwort": 52,
+    "einheit": "%",
+    "text": "27,1 von 52,3 Mio. $ Gewinn vor Steuern kamen 2025 aus der Vermögensverwaltung."
+  },
+  "staerken": [
+    { "icon": "wallet", "titel": "Treue Einlagen", "kurz": "94 % sind Kerneinlagen.", "text": "Die Einlagen stiegen 2025 um 8 % auf 6,6 Mrd. $. 94 % davon sind Giro-, Spar- und Tagesgeldkonten, die als stabile Geldquelle gelten." },
+    { "icon": "gem", "titel": "Gebühren statt nur Zinsen", "kurz": "Vermögensverwaltung als zweites Bein.", "text": "Die Gebühren der Vermögensverwaltung stiegen 2025 auf 63,2 Mio. $. Sie hängen am verwalteten Vermögen, nicht am Zinsniveau." },
+    { "icon": "pin", "titel": "Wachstum in New York", "kurz": "Neue Teams im Großraum New York.", "text": "Seit 2024 hat die Bank erfahrene Private-Banking-Teams im Großraum New York aufgebaut. Die Kredite wuchsen 2025 auf 6,3 Mrd. $." }
+  ],
+  "risiken": [
+    { "icon": "home", "titel": "Mietregeln in New York", "kurz": "1,9 Mrd. $ in Mehrfamilienhaus-Krediten.", "text": "New York begrenzt Mieterhöhungen in regulierten Wohnhäusern. Das kann Eigentümern die Rückzahlung von Krediten erschweren, sagt der Jahresbericht." },
+    { "icon": "building", "titel": "Gewerbeimmobilien", "kurz": "Hoher Anteil an Immobilienkrediten.", "text": "Ein großer Teil der Kredite ist durch Gewerbe- und Wohnimmobilien gesichert. Sinken Mieten oder Werte, drohen Ausfälle." },
+    { "icon": "pct", "titel": "Kreditausfälle", "kurz": "23,5 Mio. $ Risikovorsorge 2025.", "text": "2025 legte die Bank 23,5 Mio. $ für mögliche Kreditausfälle zurück. Das drückte den Gewinn im Bankgeschäft deutlich." }
+  ],
+  "quiz": {
+    "frage": "Wie viel Kundenvermögen verwaltete die Bank Ende 2025?",
+    "optionen": ["1,3 Mrd. $", "13,1 Mrd. $", "131 Mrd. $"],
+    "richtig": 1,
+    "text": "Ende 2025 waren es 13,1 Mrd. $, 10 % mehr als ein Jahr zuvor."
+  },
+  "belege": [
+    { "titel": "Peapack-Gladstone Financial: Jahresbericht 2025 (Form 10-K, Note 19 Segmente)", "url": "https://www.sec.gov/Archives/edgar/data/1050743/000119312526101763/pgc-20251231.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Peapack-Gladstone Financial: Ergebnis viertes Quartal 2025 (Pressemitteilung, Exhibit 99.1)", "url": "https://www.boardroomalpha.com/sec/pgc-8-k-2026-01-29-0001193125-26-029537/pgc-ex99_1.htm", "abgerufen": "2026-12-06" }
+  ]
+}

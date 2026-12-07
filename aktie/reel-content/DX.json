@@ -1,0 +1,48 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "DX",
+  "stand": "2026-12-06",
+  "hook": "28 Mitarbeiter verwalten über *10 Mrd. $* in Hypothekenpapieren.",
+  "satz": "Ein Immobilien-Trust (REIT), der staatlich garantierte US-Hypothekenpapiere kauft, sie mit kurzfristigen Krediten finanziert und monatlich Dividende zahlt.",
+  "karte": "Hypotheken-REIT mit Monatsdividende",
+  "bausteine": [
+    { "icon": "home", "name": "Hypotheken" },
+    { "icon": "bank", "name": "Kredite" },
+    { "icon": "cal", "name": "Ausschüttung" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Wohn-Hypothekenpapiere", "icon": "home", "anteil": 91, "text": "487,9 Mio. $ Zinsen aus Agency RMBS, also von Fannie Mae und Freddie Mac garantierten Papieren." },
+      { "name": "Gewerbe-Hypotheken", "icon": "building", "anteil": 3, "text": "18,1 Mio. $ Zinsen aus Agency CMBS, vor allem Kredite für Mehrfamilienhäuser." },
+      { "name": "Zins-Only-Papiere", "icon": "pct", "anteil": 2, "text": "8,2 Mio. $ aus CMBS IO: Papiere, die nur die Zinszahlungen der Kredite erhalten." },
+      { "name": "Barreserven", "icon": "wallet", "anteil": 4, "text": "19,4 Mio. $ Zinsen auf Bargeld und kurzfristige Anlagen." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent der Zinseinnahmen gingen 2025 gleich wieder für eigene Zinsen weg?",
+    "antwort": 79,
+    "einheit": "%",
+    "text": "419,2 von 533,5 Mio. $ Zinseinnahmen flossen an die Kreditgeber. Netto blieben 114,4 Mio. $ Zinsüberschuss."
+  },
+  "staerken": [
+    { "icon": "shield", "titel": "Staatlich gestützte Papiere", "kurz": "Fannie Mae und Freddie Mac garantieren.", "text": "Der Großteil der Anlagen sind Agency-Papiere. Für deren Zahlungen stehen die staatlich kontrollierten Hypothekenbanken ein, das Ausfallrisiko ist daher gering." },
+    { "icon": "users", "titel": "Schlanke Organisation", "kurz": "Nur 28 Mitarbeiter, intern geführt.", "text": "Dynex wird von eigenen Leuten gesteuert, nicht von einer externen Verwaltungsgesellschaft. Ende 2025 hatte die Firma 28 Mitarbeiter." },
+    { "icon": "cal", "titel": "Monatliche Ausschüttung", "kurz": "2,00 $ je Aktie für 2025.", "text": "Als REIT muss Dynex den Großteil seines steuerpflichtigen Gewinns ausschütten. Die Dividende wird monatlich gezahlt, für 2025 insgesamt 2,00 $ je Aktie." }
+  ],
+  "risiken": [
+    { "icon": "scale", "titel": "Hoher Hebel", "kurz": "5,6-mal das Eigenkapital geliehen.", "text": "Ende 2025 lagen die Repo-Kredite beim 5,6-Fachen des Eigenkapitals. Fallen die Papiere im Wert, schrumpft der Buchwert entsprechend stärker." },
+    { "icon": "pct", "titel": "Zinsänderungen", "kurz": "Kurzfristig geliehen, langfristig angelegt.", "text": "Die Kredite laufen meist über Nacht bis sechs Monate. Steigen die kurzfristigen Zinsen, wird die Finanzierung teurer, die Erträge der Papiere bleiben aber gleich." },
+    { "icon": "bank", "titel": "Abhängig von Kreditgebern", "kurz": "Repo-Linien sind nicht zugesagt.", "text": "Die Kreditgeber können eine Verlängerung ablehnen. In Marktstress müsste Dynex dann womöglich Papiere zu ungünstigen Preisen abgeben." }
+  ],
+  "quiz": {
+    "frage": "Wie oft zahlt Dynex seinen Aktionären Dividende?",
+    "optionen": ["Einmal im Jahr", "Jedes Quartal", "Jeden Monat"],
+    "richtig": 2,
+    "text": "Dynex zahlt monatlich, im Dezember 2025 zum Beispiel 0,17 $ je Aktie."
+  },
+  "belege": [
+    { "titel": "Dynex Capital: Jahresbericht 2025 (Form 10-K)", "url": "https://www.sec.gov/Archives/edgar/data/826675/000082667526000017/dx-20251231.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Dynex Capital: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung, Form 8-K)", "url": "https://www.sec.gov/Archives/edgar/data/826675/000082667526000004/a4q25earningsrelease.htm", "abgerufen": "2026-12-06" }
+  ]
+}

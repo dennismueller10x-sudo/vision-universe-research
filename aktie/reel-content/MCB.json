@@ -1,0 +1,47 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "MCB",
+  "stand": "2026-12-06",
+  "hook": "Eine New Yorker Bank, deren größte Kundengruppe *Pflegeheime* sind.",
+  "satz": "Eine Geschäftsbank mit sieben Standorten rund um New York, die vor allem Gewerbeimmobilien und Firmen finanziert.",
+  "karte": "Geschäftsbank aus New York",
+  "bausteine": [
+    { "icon": "building", "name": "Immobilien" },
+    { "icon": "bank", "name": "Firmenkredite" },
+    { "icon": "wallet", "name": "Einlagen" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Zinsüberschuss", "icon": "pct", "anteil": 96, "text": "Zinsen aus Krediten minus Zinsen für Einlagen: 303,2 Mio. $ im Jahr 2025." },
+      { "name": "Kontogebühren", "icon": "card", "anteil": 3, "text": "Gebühren für Einlagenkonten und Zahlungsdienste: 8,4 Mio. $." },
+      { "name": "Sonstige Erträge", "icon": "dots", "anteil": 1, "text": "Weitere Erträge außerhalb des Zinsgeschäfts: 3,5 Mio. $." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent aller Kredite gingen Ende 2025 an die Gesundheitsbranche?",
+    "antwort": 41,
+    "einheit": "%",
+    "text": "2,8 Mrd. $ oder 41,4 % der Kredite, davon 2,7 Mrd. $ an Pflegeeinrichtungen (Skilled Nursing Facilities)."
+  },
+  "staerken": [
+    { "icon": "up", "titel": "Schnelles Wachstum", "kurz": "Einlagen 2025 plus 23 %.", "text": "Die Einlagen stiegen 2025 um 1,4 Mrd. $ auf 7,4 Mrd. $, die Kredite um 12,9 % auf 6,8 Mrd. $." },
+    { "icon": "pct", "titel": "Höhere Zinsmarge", "kurz": "3,88 % statt 3,53 %.", "text": "Die Nettozinsmarge stieg 2025 auf 3,88 %, vor allem weil die Kosten für Einlagen sanken. Der Zinsüberschuss wuchs auf 303,2 Mio. $." },
+    { "icon": "home", "titel": "Wenig Filialen", "kurz": "Sieben Standorte reichen.", "text": "Die Bank sammelt Einlagen vor allem über Kreditkunden und Spezialbereiche, nicht über ein großes Filialnetz. Vier Standorte liegen in Manhattan." }
+  ],
+  "risiken": [
+    { "icon": "health", "titel": "Klumpen bei Pflegeheimen", "kurz": "37 % der Kredite an eine Nische.", "text": "2,5 Mrd. $ der Gewerbeimmobilienkredite liegen bei Pflegeeinrichtungen. Ändern sich deren Erstattungen, trifft das einen großen Teil der Kredite." },
+    { "icon": "building", "titel": "Gewerbeimmobilien", "kurz": "Büros, Hotels, Mietshäuser.", "text": "Viele Kredite sind mit Gewerbeimmobilien besichert. Mietpreisbindungen in New York und fallende Immobilienwerte können Ausfälle erhöhen." },
+    { "icon": "down", "titel": "Mehr Vorsorge für Ausfälle", "kurz": "37,6 statt 6,3 Mio. $.", "text": "Die Rückstellungen für mögliche Kreditausfälle stiegen 2025 deutlich. Der Gewinn lag dennoch bei 71,1 Mio. $." }
+  ],
+  "quiz": {
+    "frage": "Aus welchem Geschäft hat sich die Bank 2023 zurückgezogen?",
+    "optionen": ["Kryptowährungen", "Kreditkarten", "Hypotheken"],
+    "richtig": 0,
+    "text": "2023 stieg die Bank aus dem Geschäft mit Krypto-Firmen aus, 2024 auch aus dem Zahlungsdienst für Fintechs (BaaS)."
+  },
+  "belege": [
+    { "titel": "Metropolitan Bank Holding: Jahresbericht 2025 (Form 10-K, Kredite, Einlagen, Risiken)", "url": "https://www.sec.gov/Archives/edgar/data/1476034/000110465926018208/mcb-20251231x10k.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Metropolitan Bank Holding: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung)", "url": "https://www.sec.gov/Archives/edgar/data/1476034/000110465926005053/mcb-20260120xex99d1.htm", "abgerufen": "2026-12-06" }
+  ]
+}

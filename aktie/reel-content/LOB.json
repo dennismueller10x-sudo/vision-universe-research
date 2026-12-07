@@ -1,0 +1,49 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "LOB",
+  "stand": "2026-12-06",
+  "hook": "Die Bank, die Amerikas *Kleinunternehmern* das meiste Staatsgarantie-Geld leiht.",
+  "satz": "Eine US-Bank, die vor allem Kredite an kleine Unternehmen vergibt, oft mit Garantie der US-Mittelstandsbehörde SBA.",
+  "karte": "Kreditbank für kleine Firmen",
+  "bausteine": [
+    { "icon": "store", "name": "Firmenkredite" },
+    { "icon": "shield", "name": "SBA-Garantie" },
+    { "icon": "bank", "name": "Einlagen" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Zinsüberschuss", "icon": "pct", "anteil": 78, "text": "Zinsen aus Krediten minus Zinsen auf Einlagen: 448,4 Mio. $." },
+      { "name": "Verkauf von Krediten", "icon": "coin", "anteil": 11, "text": "Garantierte Kreditteile werden an Investoren verkauft: 62,4 Mio. $ Gewinn." },
+      { "name": "Kreditverwaltung", "icon": "gear", "anteil": 6, "text": "Gebühren für die Betreuung verkaufter Kredite: 34,9 Mio. $." },
+      { "name": "Sonstige Erträge", "icon": "dots", "anteil": 6, "text": "Unter anderem ein Gewinn von 24,1 Mio. $ aus dem Verkauf der Beteiligung Apiture." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent der Erträge kamen 2025 aus dem Zinsgeschäft?",
+    "antwort": 78,
+    "einheit": "%",
+    "text": "448,4 von 577,8 Mio. $ Gesamterträgen waren Zinsüberschuss, also rund 78 %."
+  },
+  "staerken": [
+    { "icon": "star", "titel": "Größter SBA-Kreditgeber", "kurz": "Platz 1 nach Kreditvolumen.", "text": "Im SBA-Geschäftsjahr 2025 genehmigte Live Oak 2.280 Kredite im 7(a)-Programm über mehr als 2,8 Mrd. $, mehr als jede andere Bank." },
+    { "icon": "shield", "titel": "Staatliche Garantie", "kurz": "Ein Teil des Ausfalls ist abgesichert.", "text": "Bei SBA-Krediten sichert die US-Behörde einen Teil der Summe ab. Diesen Teil kann die Bank an Investoren weitergeben." },
+    { "icon": "up", "titel": "Schnelles Wachstum", "kurz": "Kredite +17 % im Jahr 2025.", "text": "Die Kredite stiegen 2025 um 17 % auf 12,4 Mrd. $, die Bilanzsumme um 16,9 % auf 15,13 Mrd. $." }
+  ],
+  "risiken": [
+    { "icon": "down", "titel": "Kreditausfälle", "kurz": "Kleine Firmen sind krisenanfällig.", "text": "2025 legte die Bank 96,3 Mio. $ für mögliche Kreditausfälle zurück. In einer Rezession können Ausfälle steigen." },
+    { "icon": "scale", "titel": "Abhängig vom SBA-Programm", "kurz": "Regeln macht Washington.", "text": "Ändert die US-Regierung Garantien oder Gebühren des SBA-Programms, trifft das einen großen Teil des Geschäfts." },
+    { "icon": "pct", "titel": "Zinsniveau", "kurz": "Einlagen müssen gut verzinst werden.", "text": "Die Bank finanziert sich über 13,7 Mrd. $ Einlagen. Steigen die Zinsen auf Einlagen, schrumpft der Zinsüberschuss." }
+  ],
+  "quiz": {
+    "frage": "Wer sichert bei vielen Live-Oak-Krediten einen Teil der Summe ab?",
+    "optionen": ["Die Notenbank Fed", "Die US-Behörde SBA", "Eine Versicherung"],
+    "richtig": 1,
+    "text": "Die Small Business Administration (SBA) sichert einen Teil der 7(a)-Kredite an kleine Unternehmen ab."
+  },
+  "belege": [
+    { "titel": "Live Oak Bancshares: Ergebnisse viertes Quartal 2025 (SEC, Form 8-K, Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/1462120/000146212026000004/lob-20260121exx991.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Live Oak Bank führt bei SBA-7(a)-Krediten (Pressemitteilung, Oktober 2025)", "url": "https://investor.liveoak.bank/news/news-details/2025/Live-Oak-Bank-Leads-Nation-in-SBA-7a-Lending-Activity/default.aspx", "abgerufen": "2026-12-06" },
+    { "titel": "American Banker: Live Oak und U.S. Bank unter den größten Gewinnern beim SBA-Kreditboom", "url": "https://www.americanbanker.com/news/live-oak-u-s-bank-among-big-gainers-as-sba-lending-spikes", "abgerufen": "2026-12-06" }
+  ]
+}
