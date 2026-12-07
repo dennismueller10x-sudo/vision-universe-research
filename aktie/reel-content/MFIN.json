@@ -1,0 +1,48 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "MFIN",
+  "stand": "2026-12-06",
+  "hook": "Früher Taxi-Lizenzen, heute vor allem Kredite für *Wohnmobile*.",
+  "satz": "Ein US-Finanzierer, der über seine Medallion Bank Kredite für Wohnmobile, Boote, Hausumbauten und Firmen vergibt.",
+  "karte": "Kreditgeber für Freizeit und Umbau",
+  "bausteine": [
+    { "icon": "car", "name": "Freizeit" },
+    { "icon": "home", "name": "Hausumbau" },
+    { "icon": "building", "name": "Firmen" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Freizeitkredite", "icon": "car", "anteil": 66, "text": "Kredite für Wohnmobile, Boote und Oldtimer über Händler. 209,3 Mio. $ Zinserträge." },
+      { "name": "Hausumbau-Kredite", "icon": "home", "anteil": 26, "text": "Kredite für Pools, Dächer und Fenster über Handwerksbetriebe. 80,6 Mio. $ Zinserträge." },
+      { "name": "Firmenkredite", "icon": "building", "anteil": 5, "text": "Vorrangige und nachrangige Kredite an Firmen verschiedener Branchen. 15,9 Mio. $ Zinserträge." },
+      { "name": "Sonstiges", "icon": "dots", "anteil": 3, "text": "Anlagen, Altgeschäft und die alten Taxi-Kredite. Zusammen 9,5 Mio. $ Zinserträge." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent der neuen Freizeitkredite gingen 2025 an Kunden mit schwächerer Bonität?",
+    "antwort": 36,
+    "einheit": "%",
+    "text": "36 % der 2025 vergebenen Freizeitkredite gingen an Nicht-Prime-Kunden, die bei klassischen Banken oft keinen Kredit bekommen."
+  },
+  "staerken": [
+    { "icon": "pct", "titel": "Hohe Zinsen", "kurz": "Rund 15 % Zins bei Freizeitkrediten.", "text": "Der durchschnittliche Zins bei Vergabe lag Ende 2025 bei 15,16 % für Freizeitkredite und 9,87 % für Hausumbau-Kredite." },
+    { "icon": "users", "titel": "Großes Händlernetz", "kurz": "Rund 3.400 Händler und Partner.", "text": "Medallion arbeitet mit rund 3.400 Händlern und Finanzdienstleistern bei Freizeitkrediten und rund 700 bei Hausumbau-Krediten." },
+    { "icon": "bank", "titel": "Eigene Bank", "kurz": "Einlagen von der FDIC versichert.", "text": "Die Medallion Bank ist eine Industriebank mit Einlagensicherung der FDIC. Sie finanziert Kredite über Einlagen und arbeitet auch mit Fintechs." }
+  ],
+  "risiken": [
+    { "icon": "down", "titel": "Kreditausfälle", "kurz": "89,8 Mio. $ Risikovorsorge 2025.", "text": "Die Vorsorge für Kreditverluste stieg 2025 auf 89,8 Mio. $ nach 76,5 Mio. $. Verbraucherkredite fallen öfter aus als Firmenkredite." },
+    { "icon": "store", "titel": "Abhängig von Händlern", "kurz": "Kein direkter Kundenkontakt.", "text": "Kredite entstehen über Händler, Handwerker und Partner, nicht im direkten Kontakt mit Verbrauchern. Fallen Partner weg, sinkt das Neugeschäft." },
+    { "icon": "chart", "titel": "Konjunktur", "kurz": "Freizeitkäufe sind verzichtbar.", "text": "Rezession, hohe Spritpreise, Inflation oder Zölle können Käufe von Wohnmobilen und Booten bremsen und Ausfälle erhöhen." }
+  ],
+  "quiz": {
+    "frage": "Womit wurde Medallion ursprünglich bekannt?",
+    "optionen": ["Taxi-Lizenzkredite", "Kreditkarten", "Autoversicherung"],
+    "richtig": 0,
+    "text": "Medallion finanzierte früher Taxi-Lizenzen (Medallions) in New York. Heute kommen 66 % der Zinserträge aus Freizeitkrediten."
+  },
+  "belege": [
+    { "titel": "Medallion Financial: Jahresbericht 2025 (Form 10-K, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1000209/000119312526100121/mfin-20251231.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Medallion Financial: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung, 18.02.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1000209/000119312526057046/mfin-ex99_1.htm", "abgerufen": "2026-12-06" }
+  ]
+}
