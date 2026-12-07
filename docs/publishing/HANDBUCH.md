@@ -552,3 +552,9 @@ und Abrufdatum, Wortwahl nach `docs/legal/WORTWAHL.md` (die Prüfung in `VUReel.
 Eine ungültige Datei wird nicht gezeigt; die Seite fällt auf das automatische Reel zurück. Nach jeder Änderung:
 `node products/aktie/producer/build-reel-index.mjs` (Verzeichnis `aktie/reel-content/index.json`) und
 `node --test products/aktie/tests/reel.test.mjs`. Ablauf für neue Inhalte: Skill `reel-inhalte`.
+
+Aktuell halten: Ein recherchierter Inhalt gilt bis zum nächsten Geschäftsjahr. `node products/aktie/producer/reel-queue.mjs
+--veraltet` nennt die Dateien, die neu recherchiert werden (neues Geschäftsjahr in der Aktiendatei, Stand älter als
+12 Monate, Aktie nicht mehr im Universum; Test RL-7); der geplante Lauf des Skills nimmt sie vor neuen Aktien. Ein Quartal
+Verzug ist hinnehmbar, die Szenen „Größenordnung“, „Verlauf“ und „Bewertung“ kommen ohnehin täglich aus der Aktiendatei.
+Keine Datei bekommen: SPACs ohne Geschäft, Fonds, Royalty Trusts ohne Mitarbeiter, Firmen nach Insolvenz.

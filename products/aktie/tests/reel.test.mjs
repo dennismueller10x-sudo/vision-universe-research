@@ -91,3 +91,22 @@ test("RL-6 Einbindung: Seite lädt Baustein und Stil, Adresse #/<T>/reel, Texte 
   assert.match(js, /keine Anlageberatung und keine Empfehlung/);
   assert.match(read("aktie/reel.css"), /prefers-reduced-motion/);
 });
+
+test("RL-7 Aktualisierung: veraltete Inhalte (ohne Aktie, neues Geschäftsjahr, älter als 12 Monate) zuerst", async () => {
+  const { mkdtempSync, mkdirSync, writeFileSync, rmSync } = await import("node:fs");
+  const { tmpdir } = await import("node:os");
+  const { veraltet } = await import("../producer/reel-queue.mjs");
+  const tmp = mkdtempSync(join(tmpdir(), "reel-veraltet-")), stocks = join(tmp, "stocks"), done = join(tmp, "done");
+  mkdirSync(stocks); mkdirSync(done);
+  const stock = (t, fy) => writeFileSync(join(stocks, t + ".json"), JSON.stringify({ symbol: t, fundamentals: { latest: { fiscalYear: fy } } }));
+  const inhalt = (t, stand, gj) => writeFileSync(join(done, t + ".json"), JSON.stringify({ ticker: t, stand, ...(gj ? { segmente: { gj } } : {}) }));
+  try {
+    stock("NEU", 2026); inhalt("NEU", "2026-12-06", 2025);
+    stock("OK", 2025); inhalt("OK", "2026-12-06", 2025);
+    stock("ALT", 2025); inhalt("ALT", "2025-10-01", null);
+    inhalt("WEG", "2026-12-06", 2025);
+    writeFileSync(join(done, "index.json"), "{}");
+    const r = veraltet({ stocks, done, heute: "2026-12-07" });
+    assert.deepEqual(r.map((x) => x.ticker + ":" + x.grund), ["WEG:ohne Aktie", "NEU:neues Geschäftsjahr", "ALT:älter als 12 Monate"]);
+  } finally { rmSync(tmp, { recursive: true, force: true }); }
+});

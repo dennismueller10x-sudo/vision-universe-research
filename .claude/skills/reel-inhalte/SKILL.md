@@ -12,8 +12,11 @@ Aufbau, Ton und Länge: `aktie/reel-content/AMZN.json`. Regeln: `docs/publishing
 ## Ablauf
 
 1. **Zweig.** Auf dem neuesten `main` arbeiten (`git fetch origin main`, Arbeitszweig neu von `origin/main`).
-2. **Aktien wählen.** `node products/aktie/producer/reel-queue.mjs --n <Anzahl>` nennt die nächsten Aktien (Bekanntheit, dann Börsenwert).
-   Nennt der Auftrag Aktien, gelten die.
+2. **Aktien wählen.** Zuerst die Aktualisierung: `node products/aktie/producer/reel-queue.mjs --veraltet --n <Anzahl>` nennt
+   Inhaltsdateien, die neu recherchiert werden: „neues Geschäftsjahr“ (Aktiendatei hat ein jüngeres Jahr als die Datei) und
+   „älter als 12 Monate“ → Datei mit den neuen Zahlen neu schreiben; „ohne Aktie“ (nicht mehr im Universum) → bei neuem Kürzel
+   unter dem neuen Kürzel neu anlegen, sonst die Datei entfernen. Danach neue Aktien: `node products/aktie/producer/reel-queue.mjs
+   --n <Anzahl>` (Bekanntheit, dann Börsenwert). Nennt der Auftrag Aktien, gelten die.
 3. **Recherchieren, je Aktie.** Zuerst die Quellen des Unternehmens: Jahresbericht (Form 10-K), Ergebnis-Mitteilung zum
    Geschäftsjahr, Investor-Relations-Seite; danach große Medien. Mindestens zwei Belege mit Adresse.
    - **Zahlen** (Sparten-Umsatz, Sparten-Gewinn, Umsatzanteile) nur aus Bericht oder Mitteilung des Unternehmens, für das jüngste
