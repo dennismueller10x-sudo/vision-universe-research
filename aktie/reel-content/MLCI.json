@@ -1,0 +1,47 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "MLCI",
+  "stand": "2026-12-07",
+  "hook": "Ein Kreditfonds-Manager, dessen Umsatz zu drei Vierteln aus *Versicherung* stammt.",
+  "satz": "Mount Logan verwaltet Kreditfonds für Anleger und betreibt mit Ability Insurance einen Versicherer, der Rentenprodukte rückversichert.",
+  "karte": "Kreditverwalter mit Versicherer",
+  "bausteine": [
+    { "icon": "bank", "name": "Kreditfonds" },
+    { "icon": "shield", "name": "Versicherung" },
+    { "icon": "chart", "name": "Anlagen" }
+  ],
+  "segmente": {
+    "gj": 2025,
+    "einheit": "Mio. $",
+    "items": [
+      { "name": "Vermögensverwaltung", "icon": "bank", "umsatz": 13.0, "text": "Verwaltungs- und Erfolgsgebühren für Kreditfonds, BDCs und CLOs. 13,0 Mio. $ Umsatz." },
+      { "name": "Versicherung", "icon": "shield", "umsatz": 40.6, "text": "Ability Insurance: Rückversicherung von Rentenverträgen und alter Pflegebestand. 40,6 Mio. $ Umsatz." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent des Umsatzes 2025 kamen aus dem Versicherungsgeschäft?",
+    "antwort": 76,
+    "einheit": "%",
+    "text": "40,6 von 53,6 Mio. $ Umsatz stammten 2025 aus der Sparte Versicherung."
+  },
+  "staerken": [
+    { "icon": "bank", "titel": "Kredit-Know-how", "kurz": "2,1 Mrd. $ verwaltetes Vermögen.", "text": "Ende 2025 verwaltete Mount Logan 2,1 Mrd. $, vor allem in Privatkrediten und Kreditfonds." },
+    { "icon": "shield", "titel": "Gut kapitalisierter Versicherer", "kurz": "501 % Kapitalquote.", "text": "Die Kapitalquote von Ability lag Ende 2025 bei 501 %. Neues Geschäft ist ab 300 % erlaubt." },
+    { "icon": "loop", "titel": "Zwei Ertragsquellen", "kurz": "Gebühren und Zinsmarge.", "text": "Fondsgebühren und die Zinsmarge des Versicherers ergänzen sich. Der Versicherer legt Prämien in Kredite an." }
+  ],
+  "risiken": [
+    { "icon": "down", "titel": "Hoher Verlust 2025", "kurz": "60,8 Mio. $ Nettoverlust.", "text": "Fusionskosten und eine Abschreibung auf den Firmenwert von 25,5 Mio. $ führten 2025 zu einem Nettoverlust von 60,8 Mio. $." },
+    { "icon": "health", "titel": "Alter Pflegebestand", "kurz": "Langzeitpflege-Policen laufen aus.", "text": "Ability hält alte Pflegeversicherungen, die seit den frühen 2000ern nicht mehr verkauft werden. Hohe Leistungsfälle können teuer werden." },
+    { "icon": "chart", "titel": "Schrumpfendes Vermögen", "kurz": "Von 2,3 auf 2,1 Mrd. $.", "text": "Das verwaltete Vermögen sank 2025 um 0,3 Mrd. $. Weniger Vermögen heißt weniger Gebühren." }
+  ],
+  "quiz": {
+    "frage": "Mit wem schloss sich Mount Logan im September 2025 zusammen?",
+    "optionen": ["180 Degree Capital", "BlackRock", "Allianz"],
+    "richtig": 0,
+    "text": "Am 12.09.2025 wurde der Zusammenschluss mit 180 Degree Capital abgeschlossen, seither ist Mount Logan in den USA gelistet."
+  },
+  "belege": [
+    { "titel": "Mount Logan Capital: Jahresbericht 2025 (Form 10-K, Sparten, AUM, Kapitalquote)", "url": "https://www.sec.gov/Archives/edgar/data/2051820/000205182026000039/logan-20251231.htm", "abgerufen": "2026-12-07" },
+    { "titel": "Mount Logan Capital: Mitteilung zu den Ergebnissen 2025 (Form 8-K, 19.03.2026)", "url": "https://www.sec.gov/Archives/edgar/data/2051820/000205182026000037/yukon-20260319.htm", "abgerufen": "2026-12-07" }
+  ]
+}
