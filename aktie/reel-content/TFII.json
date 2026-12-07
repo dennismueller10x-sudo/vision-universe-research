@@ -1,0 +1,48 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "TFII",
+  "stand": "2026-12-06",
+  "hook": "Ein Spediteur aus Kanada, der *Stückgut* quer durch Nordamerika fährt.",
+  "satz": "Transport- und Logistikkonzern aus Kanada mit Lkw-Netzen in den USA, Kanada und Mexiko, der in US-Dollar berichtet.",
+  "karte": "Lkw-Transport in Nordamerika",
+  "bausteine": [
+    { "icon": "box", "name": "Stückgut" },
+    { "icon": "truck", "name": "Komplettladung" },
+    { "icon": "pin", "name": "Logistik" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Stückgut (LTL)", "icon": "box", "anteil": 39, "text": "Viele kleine Sendungen teilen sich einen Lkw. 2,73 Mrd. $ vor Treibstoffzuschlag." },
+      { "name": "Komplettladungen", "icon": "truck", "anteil": 39, "text": "Ein Kunde füllt den ganzen Lkw, auch Spezialtransporte. 2,73 Mrd. $ vor Zuschlag." },
+      { "name": "Logistik", "icon": "pin", "anteil": 22, "text": "Vermittlung von Frachten und Zustellung bis zur Haustür. 1,50 Mrd. $ vor Zuschlag." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Cent je Dollar Umsatz (vor Treibstoffzuschlag) blieben 2025 als operativer Gewinn?",
+    "antwort": 8,
+    "einheit": "%",
+    "text": "565 Mio. $ operativer Gewinn auf 6,91 Mrd. $ Umsatz vor Treibstoffzuschlag: eine Marge von 8,2 %."
+  },
+  "staerken": [
+    { "icon": "globe", "titel": "Drei Länder, drei Sparten", "kurz": "USA, Kanada und Mexiko.", "text": "Stückgut, Komplettladungen und Logistik waren 2025 alle profitabel, mit operativen Margen von 8 bis 10 %." },
+    { "icon": "up", "titel": "Zukäufe als Methode", "kurz": "Wachstum über Übernahmen.", "text": "Der Kauf von Daseke 2024 ließ den Umsatz der Komplettladungs-Sparte 2025 um 5 % steigen, während andere Sparten schrumpften." },
+    { "icon": "wallet", "titel": "Profitable Stückgut-Sparte", "kurz": "Größter Gewinnbeitrag 2025.", "text": "Die Stückgut-Sparte brachte 2025 rund 260 Mio. $ operativen Gewinn, die Komplettladungen rund 220 Mio. $." }
+  ],
+  "risiken": [
+    { "icon": "down", "titel": "Schwache Frachtnachfrage", "kurz": "Umsatz 2025 gesunken.", "text": "Der Konzernumsatz fiel 2025 von 8,40 auf 7,88 Mrd. $, der operative Gewinn von 719 auf 565 Mio. $." },
+    { "icon": "box", "titel": "Stückgut unter Druck", "kurz": "Umsatz −12 % im Jahr.", "text": "Die Stückgut-Sparte verlor 2025 rund 12 % Umsatz, die Logistik rund 13 %. Diese Sparten hängen stark an der Konjunktur." },
+    { "icon": "drop", "titel": "Diesel und Löhne", "kurz": "Kosten schwanken stark.", "text": "Treibstoff und Fahrer sind große Kostenblöcke. Ein Teil wird über Zuschläge weitergegeben, aber nicht immer sofort." }
+  ],
+  "quiz": {
+    "frage": "Was bedeutet „LTL“ im Lkw-Geschäft?",
+    "optionen": ["Ganze Lkw-Ladung", "Viele kleine Sendungen", "Luftfracht"],
+    "richtig": 1,
+    "text": "Less-Than-Truckload: Mehrere Kunden teilen sich einen Lkw. Bei TFI brachte das 2025 rund 2,73 Mrd. $ vor Zuschlag."
+  },
+  "belege": [
+    { "titel": "TFI International: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung)", "url": "https://finviz.com/news/313363/tfi-international-announces-2025-fourth-quarter-and-full-year-results", "abgerufen": "2026-12-06" },
+    { "titel": "Transport Topics: TFI meldet starken Cashflow bei geringerem Umsatz", "url": "https://www.ttnews.com/articles/tfi-earnings-q4-2025", "abgerufen": "2026-12-06" },
+    { "titel": "Truck News: TFI International, Ergebnis sinkt bei schwacher Frachtnachfrage", "url": "https://www.trucknews.com/business-management/tfi-international-earnings-fall-on-weak-freight-demand-cash-flow-strengthens/1003209360", "abgerufen": "2026-12-06" }
+  ]
+}
