@@ -1,0 +1,47 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "TCPC",
+  "stand": "2026-12-06",
+  "hook": "Ein Kreditgeber, bei dem *94 %* der Kredite variable Zinsen haben.",
+  "satz": "BlackRock TCP Capital ist eine Beteiligungsgesellschaft (BDC), die mittelgroßen Firmen besicherte Kredite gibt und die Zinsen an Aktionäre ausschüttet.",
+  "karte": "Kreditgeber für den Mittelstand",
+  "bausteine": [
+    { "icon": "bank", "name": "Kredite" },
+    { "icon": "pct", "name": "Zinsen" },
+    { "icon": "coin", "name": "Ausschüttung" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Zinsen", "icon": "pct", "anteil": 85, "text": "In bar gezahlte Zinsen auf Kredite: 172,1 Mio. $ im Jahr 2025." },
+      { "name": "Aufgeschobene Zinsen", "icon": "clock", "anteil": 11, "text": "Zinsen, die der Kreditsumme zugeschlagen werden (PIK): 21,9 Mio. $." },
+      { "name": "Dividenden", "icon": "coin", "anteil": 4, "text": "Ausschüttungen von Firmen, an denen TCPC Anteile hält: 7,7 Mio. $." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Um wie viel % sank der Buchwert je Aktie im vierten Quartal 2025?",
+    "antwort": 19,
+    "einheit": "%",
+    "text": "Von 8,71 $ auf 7,07 $. Laut Mitteilung gingen etwa zwei Drittel des Rückgangs auf sechs Portfoliofirmen zurück."
+  },
+  "staerken": [
+    { "icon": "shield", "titel": "Meist erstrangig besichert", "kurz": "88,6 % erstrangige Kredite.", "text": "Ende 2025 steckten 88,6 % des Portfolios in erstrangig besicherten Krediten. Diese werden bei einer Pleite vor anderen Gläubigern bedient." },
+    { "icon": "users", "titel": "Breit gestreut", "kurz": "141 Firmen im Portfolio.", "text": "Das Portfolio von 1.533,3 Mio. $ verteilte sich Ende 2025 auf 141 Firmen, im Schnitt rund 10,9 Mio. $ je Firma." },
+    { "icon": "globe", "titel": "BlackRock im Rücken", "kurz": "Verwaltet von einer BlackRock-Tochter.", "text": "Die Kredite sucht und prüft Tennenbaum Capital Partners, eine Tochter von BlackRock. 2025 verzichtete der Verwalter auf 7,3 Mio. $ Gebühren." }
+  ],
+  "risiken": [
+    { "icon": "down", "titel": "Kreditausfälle", "kurz": "14 Firmen zahlen keine Zinsen.", "text": "Ende 2025 waren Kredite an 14 Firmen ohne Zinszahlung eingestuft, 4,0 % des Portfolios zum Marktwert und 9,7 % zu Anschaffungskosten." },
+    { "icon": "coin", "titel": "Dividende gekürzt", "kurz": "Von 0,25 auf 0,17 $ je Quartal.", "text": "Nach 0,25 $ im vierten Quartal 2025 beschloss der Vorstand für das erste Quartal 2026 nur 0,17 $ je Aktie." },
+    { "icon": "pct", "titel": "Sinkende Zinsen", "kurz": "Weniger Ertrag je Kredit.", "text": "Fast alle Kredite haben variable Zinsen. Die Rendite der Kredite fiel 2025 von 12,4 % auf 11,1 %, die Erträge sanken von 259,4 auf 201,8 Mio. $." }
+  ],
+  "quiz": {
+    "frage": "Wie viele Firmen hatte TCPC Ende 2025 im Portfolio?",
+    "optionen": ["Rund 14", "Rund 140", "Rund 1.400"],
+    "richtig": 1,
+    "text": "141 Firmen mit zusammen 1.533,3 Mio. $ Marktwert. Bei 14 davon waren Kredite ohne Zinszahlung."
+  },
+  "belege": [
+    { "titel": "BlackRock TCP Capital Corp.: Jahresbericht Form 10-K 2025 (Portfolio, Erträge, Risiken)", "url": "https://www.sec.gov/Archives/edgar/data/1370755/000119312526079299/tcpc-20251231.htm", "abgerufen": "2026-12-06" },
+    { "titel": "BlackRock TCP Capital Corp.: Ergebnisse 2025 und Dividende für das erste Quartal 2026 (Pressemitteilung)", "url": "https://www.sec.gov/Archives/edgar/data/1370755/000119312526079341/tcpc-ex99_1.htm", "abgerufen": "2026-12-06" }
+  ]
+}
