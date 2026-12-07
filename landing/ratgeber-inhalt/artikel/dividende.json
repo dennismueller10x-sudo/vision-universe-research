@@ -14,7 +14,7 @@
   "was ist eine Dividende",
   "Dividende Steuer"
  ],
- "kurz": "Eine <strong>Dividende</strong> ist der Teil des Gewinns, den eine Firma an ihre Aktionäre auszahlt. Die <strong>Dividendenrendite</strong> setzt die Dividende eines Jahres ins Verhältnis zum Kurs. Am 20.11.2026 lag sie bei PepsiCo bei <strong>4,0 %</strong>, bei Coca-Cola bei 2,1 %, bei Microsoft bei 0,7 % und bei Nvidia fast bei null. Wer die Aktie vor dem <strong>Ex-Tag</strong> besitzt, bekommt die Dividende. In Deutschland sind Dividenden über dem Sparer-Pauschbetrag von 1.000 € im Jahr steuerpflichtig.",
+ "kurz": "Eine <strong>Dividende</strong> ist der Teil des Gewinns, den eine Firma an ihre Aktionäre auszahlt. Die <strong>Dividendenrendite</strong> setzt die Dividende eines Jahres ins Verhältnis zum Kurs. Am {{stand}} lag sie bei PepsiCo bei <strong>{{PEP.dividendenRendite}}</strong>, bei Coca-Cola bei {{KO.dividendenRendite}}, bei Microsoft bei {{MSFT.dividendenRendite}} und bei Nvidia fast bei null. Wer die Aktie vor dem <strong>Ex-Tag</strong> besitzt, bekommt die Dividende. In Deutschland sind Dividenden über dem Sparer-Pauschbetrag von 1.000 € im Jahr steuerpflichtig.",
  "abschnitte": [
   {
    "id": "was-ist",
@@ -130,7 +130,7 @@
  ],
  "quellen": [
   {
-   "titel": "Beispielwerte: Vision Universe Datenbank, Schlusskurs 20.11.2026, Geschäftszahlen aus den SEC-Quartalsberichten (10-K/10-Q) der Unternehmen"
+   "titel": "Beispielwerte: Vision Universe Datenbank, Schlusskurs {{stand}}, Geschäftszahlen aus den SEC-Quartalsberichten (10-K/10-Q) der Unternehmen"
   },
   {
    "titel": "U.S. Securities and Exchange Commission: Unternehmensberichte (EDGAR)",
