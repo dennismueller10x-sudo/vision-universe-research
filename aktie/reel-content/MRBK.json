@@ -1,0 +1,49 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "MRBK",
+  "stand": "2026-12-06",
+  "hook": "Eine Regionalbank mit nur sieben Filialen, aber 2,6 Mrd. $ *Bilanzsumme*.",
+  "satz": "Eine Geschäftsbank aus dem Großraum Philadelphia, die vor allem Firmen Kredite gibt und dazu Baufinanzierung und Vermögensberatung anbietet.",
+  "karte": "Firmenbank um Philadelphia",
+  "bausteine": [
+    { "icon": "bank", "name": "Firmenkredite" },
+    { "icon": "home", "name": "Hauskredite" },
+    { "icon": "wallet", "name": "Vermögen" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Zinsüberschuss", "icon": "pct", "anteil": 69, "text": "Zinsen aus Krediten abzüglich Zinsen für Einlagen. 87,7 Mio. $ im Jahr 2025." },
+      { "name": "Baufinanzierung", "icon": "home", "anteil": 16, "text": "Erträge aus Hauskrediten, die fast alle an Investoren weiterverkauft werden. 20,8 Mio. $." },
+      { "name": "Vermögensberatung", "icon": "wallet", "anteil": 5, "text": "Beratungsgebühren der Tochter Meridian Wealth, meist abhängig vom verwalteten Vermögen. 6,3 Mio. $." },
+      { "name": "SBA-Kredite", "icon": "building", "anteil": 4, "text": "Erträge aus dem Verkauf staatlich verbürgter Kleinunternehmerkredite. 5,5 Mio. $." },
+      { "name": "Sonstiges", "icon": "dots", "anteil": 5, "text": "Unter anderem Versicherungserträge, Bewertungsänderungen und Gebühren. 6,6 Mio. $." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent der Erträge kamen 2025 aus dem Zinsgeschäft?",
+    "antwort": 69,
+    "einheit": "%",
+    "text": "87,7 von 126,9 Mio. $ Erträgen waren Zinsüberschuss, der Rest Gebühren und Verkaufserlöse."
+  },
+  "staerken": [
+    { "icon": "up", "titel": "Wachsender Zinsüberschuss", "kurz": "Plus 23,5 % im Jahr 2025.", "text": "Der Zinsüberschuss stieg 2025 um 16,7 Mio. $ auf 87,7 Mio. $, weil die Bank mehr verzinste Kredite und Anlagen hatte." },
+    { "icon": "loop", "titel": "Drei Ertragsquellen", "kurz": "Bank, Baufinanzierung, Vermögen.", "text": "Neben dem Kreditgeschäft bringen Hauskredite und Vermögensberatung Gebühren, die nicht direkt vom Zinsniveau abhängen." },
+    { "icon": "dollar", "titel": "Höherer Gewinn", "kurz": "21,8 Mio. $ Überschuss.", "text": "Der Gewinn stieg 2025 um 33,6 % auf 21,8 Mio. $. Die Eigenkapitalrendite lag bei 12,0 %." }
+  ],
+  "risiken": [
+    { "icon": "scale", "titel": "Mehr faule Kredite", "kurz": "2,50 % der Kredite notleidend.", "text": "Notleidende Kredite stiegen 2025 auf 55,1 Mio. $, vor allem bei Kleinunternehmen. Die Risikovorsorge wuchs auf 15,2 Mio. $." },
+    { "icon": "pin", "titel": "Eine Region", "kurz": "Fast alles im Raum Philadelphia.", "text": "Die Kunden sitzen überwiegend in Pennsylvania, New Jersey und Delaware. Eine Schwäche der regionalen Wirtschaft trifft die Bank direkt." },
+    { "icon": "home", "titel": "Zinsabhängige Hauskredite", "kurz": "Steigende Zinsen bremsen die Sparte.", "text": "Steigen die Hypothekenzinsen, sinkt die Zahl neuer Hauskredite und Umschuldungen und damit die Erträge der Sparte Baufinanzierung." }
+  ],
+  "quiz": {
+    "frage": "Was macht Meridian mit den meisten neuen Hauskrediten?",
+    "optionen": ["Behält sie", "Verkauft sie weiter", "Gibt sie dem Staat"],
+    "richtig": 1,
+    "text": "Die Sparte Baufinanzierung verkauft fast alle neuen Hauskredite an Investoren und verdient am Verkauf."
+  },
+  "belege": [
+    { "titel": "Meridian Corporation: Jahresbericht 2025 (Form 10-K, Ertragsrechnung und Sparten)", "url": "https://www.sec.gov/Archives/edgar/data/1750735/000175073526000009/mrbk-20251231.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Meridian Corporation: Mitteilungen an die SEC (Übersicht)", "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1750735&type=10-K", "abgerufen": "2026-12-06" }
+  ]
+}

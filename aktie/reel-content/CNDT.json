@@ -1,0 +1,48 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "CNDT",
+  "stand": "2026-12-06",
+  "hook": "Über diese Firma laufen jedes Jahr rund 80 Mrd. $ *Sozialleistungen*.",
+  "satz": "Ein Dienstleister, der für Firmen, US-Bundesstaaten und Verkehrsbetriebe Abrechnungen, Anträge, Zahlungen und Mautsysteme abwickelt.",
+  "karte": "Hinterzimmer für Staat und Firmen",
+  "bausteine": [
+    { "icon": "building", "name": "Firmenkunden" },
+    { "icon": "bank", "name": "Behörden" },
+    { "icon": "car", "name": "Maut & Verkehr" }
+  ],
+  "segmente": {
+    "gj": 2025,
+    "einheit": "Mio. $",
+    "items": [
+      { "name": "Commercial", "icon": "building", "umsatz": 1511, "gewinn": 66, "text": "Kundenservice, Abrechnungen und Dokumente für Firmen. 1.511 Mio. $ Umsatz, 66 Mio. $ Sparten-Gewinn." },
+      { "name": "Government", "icon": "bank", "umsatz": 922, "gewinn": 175, "text": "Medicaid-Abrechnung, Leistungskarten und Unterhaltszahlungen für Behörden. 922 Mio. $ Umsatz, 175 Mio. $ Gewinn." },
+      { "name": "Transportation", "icon": "car", "umsatz": 609, "gewinn": -12, "text": "Maut- und Fahrgeldsysteme für Verkehrsbehörden. 609 Mio. $ Umsatz, 12 Mio. $ Sparten-Verlust." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Die Behördensparte bringt 30 % vom Umsatz. Wie viel vom Sparten-Gewinn?",
+    "antwort": 76,
+    "einheit": "%",
+    "text": "175 von 229 Mio. $ Sparten-Gewinn kamen 2025 aus dem Geschäft mit Behörden."
+  },
+  "staerken": [
+    { "icon": "bank", "titel": "Tief im Staatsgeschäft", "kurz": "Medicaid, Leistungskarten, Unterhalt.", "text": "Conduent hat 2025 über 454 Mio. Medicaid-Abrechnungen bearbeitet und zahlt jährlich rund 80 Mrd. $ an staatlichen Leistungen aus." },
+    { "icon": "globe", "titel": "Großer Apparat", "kurz": "Rund 51.000 Beschäftigte in 24 Ländern.", "text": "Mit Standorten etwa in Indien, auf den Philippinen und in Mexiko kann Conduent große Mengen an Vorgängen günstig abwickeln." },
+    { "icon": "users", "titel": "Breite Kundenbasis", "kurz": "Kein Kunde über 10 % vom Umsatz.", "text": "Laut Jahresbericht brachte 2025 kein einzelner Kunde mehr als 10 % des Umsatzes. Das verteilt das Risiko einzelner Vertragsverluste." }
+  ],
+  "risiken": [
+    { "icon": "down", "titel": "Schrumpfender Umsatz", "kurz": "2025 rund 4 % weniger als 2024.", "text": "Der Umsatz fiel von 3.176 auf 3.042 Mio. $. Im Firmenkundengeschäft gingen Verträge verloren und Mengen großer Kunden zurück." },
+    { "icon": "lock", "titel": "Cyberangriff 2025", "kurz": "Angreifer kopierten Kundendateien.", "text": "Im Januar 2025 drangen Angreifer in einen Teil der Systeme ein und entwendeten Dateien. Allein die direkten Kosten lagen 2025 bei 25 Mio. $." },
+    { "icon": "scale", "titel": "Abhängig von Staatsaufträgen", "kurz": "Verträge können gekündigt werden.", "text": "Behördenverträge hängen an Haushaltsmitteln, Ausschreibungen und Kündigungsrechten. Dazu kommt eine hohe Verschuldung." }
+  ],
+  "quiz": {
+    "frage": "Welche Sparte bringt den meisten Umsatz?",
+    "optionen": ["Government", "Transportation", "Commercial"],
+    "richtig": 2,
+    "text": "Commercial brachte 2025 knapp 50 % des Umsatzes. Den meisten Gewinn lieferte aber Government."
+  },
+  "belege": [
+    { "titel": "Conduent: Jahresbericht 2025 (Form 10-K, Sparten, Risiken, Cyber-Vorfall)", "url": "https://www.sec.gov/Archives/edgar/data/1677703/000167770326000024/cndt-20251231.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Conduent: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung)", "url": "https://investor.conduent.com/news-releases/news-release-details/conduent-reports-fourth-quarter-and-full-year-2025-financial", "abgerufen": "2026-12-06" }
+  ]
+}
