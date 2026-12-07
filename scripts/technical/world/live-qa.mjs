@@ -78,11 +78,11 @@ if (!gated || gate) {
   }
   const step = async (label, fn) => {
     const e0 = errs.length, f0 = failed.length;
-    /* Szene genau einmal neu laden, nur nach einem 5xx in derselben Szene; ohne 5xx bleibt ein Timeout rot (transient-5xx.mjs). */
+    /* Szene höchstens zweimal neu laden (5 s, 15 s), nur nach 502/503/504 in derselben Szene; sonst bleibt ein Timeout rot (scripts/quality/transient-5xx.mjs). */
     const lauf = await szeneMitWiederholung({ lauf: fn, fuenfxx: () => failed.slice(f0), neuLaden: async () => { await page.reload({ waitUntil: "domcontentloaded" }).catch(() => null); } });
-    if (lauf.wiederholt) lines.push(label + ": wiederholt nach " + lauf.code + " (erster Versuch: " + String(lauf.erster && lauf.erster.message).split("\n")[0].slice(0, 120) + ")" + (lauf.fehler ? ", auch der zweite Versuch scheiterte" : ", zweiter Versuch ok"));
+    if (lauf.wiederholt) lines.push(label + ": " + lauf.wiederholt + "x wiederholt nach " + failed.slice(f0).filter((f) => /^50[234] /.test(f)).join(", ") + " (erster Versuch: " + String(lauf.erster && lauf.erster.message).split("\n")[0].slice(0, 120) + ")" + (lauf.fehler ? ", auch der letzte Versuch scheiterte" : ", danach ok"));
     if (lauf.fehler) problems.push(label + ": " + String(lauf.fehler.message).split("\n")[0].slice(0, 200));
-    /* Ein einzelner 5xx waehrend einer Auslieferung wird nachgeladen (transient-5xx.mjs); 4xx und anhaltende 5xx bleiben Befund. */
+    /* Ein 502/503/504 waehrend einer Auslieferung wird nachgeladen (scripts/quality/transient-5xx.mjs); 4xx, 500 und anhaltende 5xx bleiben Befund. */
     const rest = await ohneVorubergehende5xx({ failed: failed.slice(f0), errs: errs.slice(e0), holen: async (p) => (await ctx.request.get(SITE + p)).status() });
     if (rest.erholt.length) lines.push(label + ": vorübergehend 5xx, beim Nachladen ok: " + rest.erholt.join(", "));
     if (rest.errs.length) problems.push(label + ": Konsole " + rest.errs.join(" | "));
