@@ -1,0 +1,47 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "OLP",
+  "stand": "2026-12-07",
+  "hook": "103 Gebäude in 30 Staaten, aber nur *neun* Vollzeit-Angestellte.",
+  "satz": "One Liberty Properties ist ein Immobilienfonds (REIT), der vor allem Lagerhallen und Logistikgebäude besitzt und langfristig an Firmen vermietet.",
+  "karte": "Vermieter von Lagerhallen",
+  "bausteine": [
+    { "icon": "factory", "name": "Lagerhallen" },
+    { "icon": "store", "name": "Ladenflächen" },
+    { "icon": "key", "name": "Mietverträge" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Industrie und Logistik", "icon": "factory", "anteil": 81, "text": "69 Lager- und Gewerbehallen mit 98 Mietern: 66,9 Mio. $ Grundmiete für 2026 laut Verträgen von Ende 2025." },
+      { "name": "Einzelhandel", "icon": "store", "anteil": 15, "text": "29 Ladenimmobilien mit 36 Mietern: 12,0 Mio. $ Grundmiete für 2026." },
+      { "name": "Sonstiges", "icon": "building", "anteil": 4, "text": "5 weitere Objekte, etwa Büros: 3,7 Mio. $ Grundmiete für 2026." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent der Mietflächen waren Ende 2025 vermietet?",
+    "antwort": 98.5,
+    "einheit": "%",
+    "text": "98,5 % der Fläche waren Ende 2025 belegt, gemessen in Quadratfuß."
+  },
+  "staerken": [
+    { "icon": "factory", "titel": "Fokus auf Logistik", "kurz": "Rund 81 % der Miete aus Hallen.", "text": "2025 kaufte One Liberty 13 Industriegebäude für 188,8 Mio. $ und verkaufte 12 Objekte, die nicht mehr ins Konzept passten, für 61,3 Mio. $." },
+    { "icon": "users", "titel": "Viele Mieter", "kurz": "138 Mieter in 103 Gebäuden.", "text": "Die Miete verteilt sich auf viele Firmen in 30 Bundesstaaten. Fällt ein Mieter aus, trifft das nur einen kleinen Teil der Einnahmen." },
+    { "icon": "lock", "titel": "Zins unter Marktniveau", "kurz": "4,88 % statt 5,44 % am Markt.", "text": "Die Hypotheken über 522,5 Mio. $ hatten Ende 2025 einen gewichteten Zins von 4,88 % und liefen im Schnitt noch 5,8 Jahre." }
+  ],
+  "risiken": [
+    { "icon": "clock", "titel": "Kurze Restlaufzeiten", "kurz": "Im Schnitt 4,4 Jahre.", "text": "Die Mietverträge laufen im Schnitt noch 4,4 Jahre. Bei Auszügen müssen neue Mieter gefunden werden, oft mit Umbaukosten und Leerstand." },
+    { "icon": "bank", "titel": "Viel Fremdkapital", "kurz": "Hypotheken von 522,5 Mio. $.", "text": "Steigen die Zinsen, wird die Anschlussfinanzierung teurer. Der Marktzins für vergleichbare Kredite lag Ende 2025 laut Bericht bei 5,44 %." },
+    { "icon": "gear", "titel": "Abhängig von Partnerfirma", "kurz": "Verwaltung kommt von außen.", "text": "Viele Aufgaben wie Buchhaltung, Kauf und Vermietung erledigt die verbundene Firma Majestic Property gegen Gebühr. Das schafft mögliche Interessenkonflikte." }
+  ],
+  "quiz": {
+    "frage": "Welche Gebäude bringen One Liberty die meiste Miete?",
+    "optionen": ["Bürotürme", "Lagerhallen", "Einkaufszentren"],
+    "richtig": 1,
+    "text": "Industrie- und Logistikhallen bringen rund 81 % der Grundmiete für 2026."
+  },
+  "belege": [
+    { "titel": "One Liberty Properties: Jahresbericht Form 10-K für 2025 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/712770/000110465926024579/olp-20251231x10k.htm", "abgerufen": "2026-12-07" },
+    { "titel": "One Liberty Properties: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/712770/000121390026024117/ea028022201ex99-1.htm", "abgerufen": "2026-12-07" }
+  ]
+}
