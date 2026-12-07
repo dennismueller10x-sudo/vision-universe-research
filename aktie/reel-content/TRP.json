@@ -1,0 +1,48 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "TRP",
+  "stand": "2026-12-07",
+  "hook": "Über 30 % des Erdgases in Nordamerika fließen durch seine *Rohre*.",
+  "satz": "Kanadischer Pipeline-Konzern: Er transportiert und speichert Erdgas in Kanada, den USA und Mexiko und hält fast die Hälfte am Atomkraftwerk Bruce Power.",
+  "karte": "Gas-Pipelines durch drei Länder",
+  "bausteine": [
+    { "icon": "drop", "name": "Gas-Pipelines" },
+    { "icon": "box", "name": "Gasspeicher" },
+    { "icon": "bolt", "name": "Strom" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Gas-Pipelines USA", "icon": "drop", "anteil": 47, "text": "Leitungen und Gasspeicher in den USA. 7,1 Mrd. kanad. $ Umsatz." },
+      { "name": "Gas-Pipelines Kanada", "icon": "pin", "anteil": 38, "text": "Das kanadische Netz, darunter regulierte Leitungen. 5,8 Mrd. kanad. $ Umsatz." },
+      { "name": "Gas-Pipelines Mexiko", "icon": "globe", "anteil": 10, "text": "Leitungen in Mexiko, seit 2025 mit der Unterwasser-Pipeline Southeast Gateway. 1,5 Mrd. kanad. $." },
+      { "name": "Strom und Energie", "icon": "bolt", "anteil": 6, "text": "Kraftwerke, vor allem der Anteil an Bruce Power in Ontario. 0,8 Mrd. kanad. $ Umsatz." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent vom Umsatz macht der kanadische Konzern mit Pipelines in den USA?",
+    "antwort": 47,
+    "einheit": "%",
+    "text": "7,1 von 15,2 Mrd. kanadischen Dollar Umsatz kamen 2025 aus den US-Gasleitungen, mehr als aus Kanada selbst."
+  },
+  "staerken": [
+    { "icon": "lock", "titel": "Feste Verträge", "kurz": "Kunden buchen Leitungen langfristig.", "text": "Ein großer Teil der Erlöse stammt aus Verträgen über fest gebuchte Transportkapazität. Bezahlt wird für die Reservierung, nicht nur für die Menge." },
+    { "icon": "globe", "titel": "Riesiges Netz", "kurz": "Über 94.000 km Gasleitungen.", "text": "TC Energy besitzt 63.185 km Gasleitungen ganz und weitere 30.986 km anteilig. Dazu kommen Gasspeicher mit 532 Mrd. Kubikfuß in den USA." },
+    { "icon": "bolt", "titel": "Atomstrom als Standbein", "kurz": "48,3 % an Bruce Power.", "text": "Das Kraftwerk Bruce Power liefert laut TC Energy rund 30 % des Stroms in der kanadischen Provinz Ontario." }
+  ],
+  "risiken": [
+    { "icon": "bank", "titel": "Hohe Schulden", "kurz": "3,4 Mrd. kanad. $ Zinsaufwand.", "text": "Pipelines werden mit viel Fremdkapital gebaut. 2025 zahlte TC Energy 3,4 Mrd. kanad. $ Zinsen; Ziel ist ein Verschuldungsgrad von 4,75 × EBITDA." },
+    { "icon": "scale", "titel": "Regulierte Tarife", "kurz": "Behörden entscheiden über Preise.", "text": "Die Einnahmen der kanadischen Bundes-Pipelines hängen an Entscheidungen der Regulierungsbehörde. Auch in Mexiko genehmigt eine Behörde die Tarife." },
+    { "icon": "coin", "titel": "Wechselkurs", "kurz": "Fast die Hälfte kommt aus den USA.", "text": "TC Energy berichtet in kanadischen Dollar, verdient aber viel in US-Dollar. Schwankt der Kurs, ändern sich Umsatz und Gewinn in der Bilanz." }
+  ],
+  "quiz": {
+    "frage": "Welcher Teil bringt TC Energy den meisten Umsatz?",
+    "optionen": ["Kanada", "USA", "Mexiko"],
+    "richtig": 1,
+    "text": "Die US-Gasleitungen brachten 2025 47 % vom Umsatz, Kanada 38 %, Mexiko 10 %."
+  },
+  "belege": [
+    { "titel": "TC Energy: 2025 Annual Report (Segmented information, Natural Gas Pipelines, Bruce Power)", "url": "https://www.tcenergy.com/siteassets/pdfs/investors/reports-and-filings/annual-and-quarterly-reports/2025/tce-2025-annual-report.pdf", "abgerufen": "2026-12-07" },
+    { "titel": "TC Energy reports fourth quarter and full-year 2025 results", "url": "https://www.barchart.com/story/news/203331/tc-energy-reports-fourth-quarter-and-full-year-2025-results", "abgerufen": "2026-12-07" }
+  ]
+}
