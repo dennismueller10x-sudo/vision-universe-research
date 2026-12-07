@@ -1,0 +1,57 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "ARW",
+  "stand": "2026-12-06",
+  "hook": "Über 30 Mrd. $ Umsatz mit Chips, die es *nicht selbst* baut.",
+  "satz": "Ein Großhändler für Elektronik: Arrow kauft Chips und Bauteile bei Herstellern ein und liefert sie an Firmen, dazu Server, Software und Cloud-Dienste.",
+  "karte": "Großhändler für Elektronik",
+  "bausteine": [
+    { "icon": "chip", "name": "Bauteile" },
+    { "icon": "truck", "name": "Lieferung" },
+    { "icon": "cloud", "name": "IT-Lösungen" }
+  ],
+  "segmente": {
+    "gj": 2025,
+    "einheit": "Mrd. $",
+    "items": [
+      { "name": "Bauteile", "icon": "chip", "umsatz": 21.5, "gewinn": 0.77, "text": "Chips, Sensoren und Bauteile für Hersteller weltweit. 21,5 Mrd. $ Umsatz, 0,77 Mrd. $ operativer Gewinn." },
+      { "name": "IT-Lösungen (ECS)", "icon": "cloud", "umsatz": 9.35, "gewinn": 0.43, "text": "Server, Speicher, Software und Cloud für Firmenkunden. 9,35 Mrd. $ Umsatz, 0,43 Mrd. $ operativer Gewinn." }
+    ]
+  },
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Bauteile Asien", "icon": "chip", "anteil": 29, "text": "Bauteile für Elektronikfertiger in Asien, die größte Einzelgruppe." },
+      { "name": "Bauteile Amerika", "icon": "chip", "anteil": 22, "text": "Bauteile für Hersteller in Nord- und Südamerika." },
+      { "name": "Bauteile Europa", "icon": "chip", "anteil": 18, "text": "Bauteile für Industrie und Autobau in Europa, Nahost und Afrika." },
+      { "name": "IT-Lösungen Europa", "icon": "cloud", "anteil": 17, "text": "Server, Software und Cloud für Firmen in Europa." },
+      { "name": "IT-Lösungen Amerika", "icon": "cloud", "anteil": 14, "text": "Server, Software und Cloud für Firmen in Amerika." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent seiner Bauteile-Umsätze macht Arrow in Asien?",
+    "antwort": 41,
+    "einheit": "%",
+    "text": "8,89 von 21,5 Mrd. $ Bauteile-Umsatz kamen 2025 aus Asien, also rund 41 %."
+  },
+  "staerken": [
+    { "icon": "globe", "titel": "Weltweites Netz", "kurz": "Lager und Kunden auf drei Kontinenten.", "text": "Arrow verbindet viele Chiphersteller mit vielen Kunden. Kleinere Fertiger beziehen so Teile vieler Hersteller aus einer Hand." },
+    { "icon": "users", "titel": "Zwei Standbeine", "kurz": "Bauteile und IT-Lösungen.", "text": "Neben den Bauteilen bringt das IT-Geschäft gut ein Drittel des Gewinns der Sparten und folgt einem anderen Zyklus." },
+    { "icon": "up", "titel": "Erholung 2025", "kurz": "Umsatz plus 10 %.", "text": "Der Umsatz stieg 2025 um 10 % auf 30,9 Mrd. $, im vierten Quartal sogar um 20 %." }
+  ],
+  "risiken": [
+    { "icon": "pct", "titel": "Dünne Marge", "kurz": "Unter 3 $ Gewinn je 100 $ Umsatz.", "text": "Der operative Gewinn lag 2025 bei 822 Mio. $, weniger als 3 % vom Umsatz. Kleine Preisänderungen wirken stark." },
+    { "icon": "loop", "titel": "Chipzyklus", "kurz": "Nachfrage schwankt stark.", "text": "Kunden bauen in guten Jahren Lager auf und bestellen danach lange wenig. Arrow spürt diese Schwankungen direkt." },
+    { "icon": "box", "titel": "Viel Kapital im Lager", "kurz": "Ware muss vorfinanziert werden.", "text": "Ein Großhändler hält große Bestände. Fallen die Preise oder bleibt Ware liegen, drohen Abschreibungen." }
+  ],
+  "quiz": {
+    "frage": "Welche Sparte bringt Arrow den meisten Umsatz?",
+    "optionen": ["Elektronik-Bauteile", "Server und Cloud", "Eigene Chipfabriken"],
+    "richtig": 0,
+    "text": "Die Bauteile brachten 2025 21,5 von 30,9 Mrd. $ Umsatz. Eigene Chipfabriken hat Arrow nicht."
+  },
+  "belege": [
+    { "titel": "Arrow Electronics: Ergebnisse viertes Quartal und Gesamtjahr 2025 (SEC, Exhibit 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/7536/000000753626000004/arw-20260205xex99d1.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Arrow Electronics Reports Fourth-Quarter and Full-Year 2025 Results", "url": "https://news.arrow.com/news-releases/news-details/2026/Arrow-Electronics-Reports-Fourth-Quarter-and-Full-Year-2025-Results/default.aspx", "abgerufen": "2026-12-06" }
+  ]
+}

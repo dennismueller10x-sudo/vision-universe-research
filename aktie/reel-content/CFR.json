@@ -1,0 +1,49 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "CFR",
+  "stand": "2026-12-06",
+  "hook": "Seit 1868 eine Bank, und bis heute nur in *Texas* unterwegs.",
+  "satz": "Frost ist eine Regionalbank aus San Antonio mit 53 Mrd. $ Bilanzsumme: Konten, Kredite, Vermögensverwaltung und Versicherungen für Kunden in Texas.",
+  "karte": "Texanische Regionalbank",
+  "bausteine": [
+    { "icon": "bank", "name": "Einlagen" },
+    { "icon": "dollar", "name": "Kredite" },
+    { "icon": "wallet", "name": "Vermögen" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Zinsüberschuss", "icon": "pct", "anteil": 78, "text": "Zinsen aus Krediten und Wertpapieren minus Zinsen auf Einlagen. 1,74 Mrd. $ im Jahr 2025." },
+      { "name": "Vermögensverwaltung", "icon": "wallet", "anteil": 8, "text": "Gebühren für Treuhand und Anlageverwaltung. 177 Mio. $." },
+      { "name": "Kontogebühren", "icon": "card", "anteil": 5, "text": "Gebühren auf Einlagenkonten von Firmen und Privatkunden. 122 Mio. $." },
+      { "name": "Versicherungen", "icon": "shield", "anteil": 3, "text": "Provisionen aus der Vermittlung von Versicherungen. 66 Mio. $." },
+      { "name": "Sonstiges", "icon": "dots", "anteil": 6, "text": "Karten- und Zahlungsgebühren, weitere Provisionen und sonstige Erträge." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel % der Erträge kamen 2025 aus dem Zinsgeschäft?",
+    "antwort": 78,
+    "einheit": "%",
+    "text": "1,74 von 2,24 Mrd. $ Erträgen waren 2025 Zinsüberschuss, der Rest Gebühren und Provisionen."
+  },
+  "staerken": [
+    { "icon": "pin", "titel": "Tief verwurzelt in Texas", "kurz": "Gegründet 1868 in San Antonio.", "text": "Frost ist in den großen texanischen Regionen wie Houston, Dallas, Austin und San Antonio vertreten und eröffnete 2025 zehn neue Standorte." },
+    { "icon": "up", "titel": "Wachsende Erträge", "kurz": "Gewinn 2025 um 11,5 % höher.", "text": "Der Gewinn für Stammaktionäre stieg 2025 auf 641,9 Mio. $, gestützt von höherem Zinsüberschuss und steigenden Gebühren." },
+    { "icon": "wallet", "titel": "Gebühren als zweites Bein", "kurz": "Vermögen, Konten, Versicherung.", "text": "Knapp ein Viertel der Erträge kommt aus Gebühren, etwa für Vermögensverwaltung und Versicherungen. Das hängt weniger direkt am Zinsniveau." }
+  ],
+  "risiken": [
+    { "icon": "pct", "titel": "Abhängig vom Zinsniveau", "kurz": "Fallende Zinsen drücken Marge.", "text": "Rund drei Viertel der Erträge stammen aus dem Zinsgeschäft. Sinkende Zinsen oder teurere Einlagen verringern den Zinsüberschuss." },
+    { "icon": "pin", "titel": "Ein einziger Bundesstaat", "kurz": "Texas-Wirtschaft entscheidet.", "text": "Das Geschäft konzentriert sich auf Texas. Ein Abschwung dort, etwa in der Ölbranche im Permian Basin, träfe viele Kunden zugleich." },
+    { "icon": "card", "titel": "Kreditausfälle", "kurz": "Wenn Kunden nicht zahlen.", "text": "Geraten Firmen oder Privatkunden in Not, muss die Bank Vorsorge für Kreditausfälle bilden. 2025 lag dieser Aufwand bei 44 Mio. $." }
+  ],
+  "quiz": {
+    "frage": "In welchem Bundesstaat ist Frost tätig?",
+    "optionen": ["Kalifornien", "Florida", "Texas"],
+    "richtig": 2,
+    "text": "Frost bedient Kunden nur in Texas, von Houston bis zum Permian Basin."
+  },
+  "belege": [
+    { "titel": "Cullen/Frost: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung, 29.01.2026)", "url": "https://www.frostbank.com/dam/Docs/Newsroom/NewsRelease/CullenFrostBankersReportsFourthQuarterResults-29January2026.pdf", "abgerufen": "2026-12-06" },
+    { "titel": "Cullen/Frost Bankers: Jahresbericht Form 10-K 2025 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/39263/000003926326000011/cfr-20251231.htm", "abgerufen": "2026-12-06" }
+  ]
+}

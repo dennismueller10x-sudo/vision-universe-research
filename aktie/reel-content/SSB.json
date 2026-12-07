@@ -1,0 +1,50 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "SSB",
+  "stand": "2026-12-06",
+  "hook": "Eine Regionalbank, die auch *anderen Banken* Dienste verkauft.",
+  "satz": "Eine Bank aus Florida mit über 1,5 Millionen Kunden im Süden der USA, die Kredite vergibt, Einlagen verwaltet und kleinere Banken betreut.",
+  "karte": "Regionalbank im Süden der USA",
+  "bausteine": [
+    { "icon": "bank", "name": "Kredite" },
+    { "icon": "wallet", "name": "Einlagen" },
+    { "icon": "building", "name": "Bankendienste" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Zinsüberschuss", "icon": "bank", "anteil": 86, "text": "Zinsen aus Krediten und Anleihen minus Zinsen für Einlagen. 2.303,3 Mio. $." },
+      { "name": "Kontogebühren", "icon": "card", "anteil": 6, "text": "Gebühren für Giro- und Geschäftskonten. 158,3 Mio. $." },
+      { "name": "Dienste für Banken", "icon": "building", "anteil": 3, "text": "Korrespondenzbank- und Kapitalmarktgeschäft mit anderen Banken, netto 72,0 Mio. $." },
+      { "name": "Vermögensverwaltung", "icon": "gem", "anteil": 2, "text": "Treuhand- und Anlagedienste für Kunden. 58,2 Mio. $." },
+      { "name": "Sonstiges", "icon": "dots", "anteil": 3, "text": "Baufinanzierung, Lebensversicherungen der Bank und Weiteres." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent ihrer Erträge verdient SouthState mit Zinsen?",
+    "antwort": 86,
+    "einheit": "%",
+    "text": "2.303,3 von 2.681,1 Mio. $ Erträgen waren 2025 Zinsüberschuss, also rund 86 %. Gebühren spielen eine kleine Rolle."
+  },
+  "staerken": [
+    { "icon": "pin", "titel": "Wachstumsregionen", "kurz": "Florida, Texas und der Südosten.", "text": "SouthState ist in Florida, Texas, den Carolinas, Georgia, Colorado, Alabama, Virginia und Tennessee tätig und betreut über die Korrespondenzbank Kunden landesweit." },
+    { "icon": "up", "titel": "Größer durch Übernahme", "kurz": "Independent Financial integriert.", "text": "Mit dem Kauf von Independent Financial aus Texas stiegen die Bilanzsumme auf 67,2 Mrd. $ und der Zinsüberschuss 2025 um 62,7 %." },
+    { "icon": "shield", "titel": "Wenig Kreditausfälle", "kurz": "Ausfälle 0,11 % der Kredite.", "text": "Ohne Sondereffekte aus der Übernahme lagen die Netto-Abschreibungen 2025 bei 0,11 % der Kredite. Die Rücklage für Ausfälle beträgt 1,35 %." }
+  ],
+  "risiken": [
+    { "icon": "pct", "titel": "Zinsabhängig", "kurz": "86 % der Erträge aus Zinsen.", "text": "Sinkende Zinsen drücken die Rendite der Kredite. Im vierten Quartal fiel die Zinsmarge auf 3,85 % von 4,05 % im Vorquartal." },
+    { "icon": "building", "titel": "Kreditrisiko", "kurz": "Kredite hängen an der Konjunktur.", "text": "Die Bank hatte Ende 2025 Kredite in Höhe von 88 % ihrer Einlagen vergeben. Gerät die Wirtschaft im Süden ins Stocken, können mehr Kredite ausfallen." },
+    { "icon": "users", "titel": "Wettbewerb um Einlagen", "kurz": "Sparer wollen höhere Zinsen.", "text": "Die Bank zahlte 2025 995 Mio. $ Zinsen auf Einlagen. Wechseln Kunden zu besser verzinsten Angeboten, steigen die Kosten." }
+  ],
+  "quiz": {
+    "frage": "Wo hat SouthState seinen Hauptsitz?",
+    "optionen": ["New York", "Winter Haven, Florida", "Dallas, Texas"],
+    "richtig": 1,
+    "text": "Die Bank sitzt in Winter Haven in Florida und betreut über 1,5 Millionen Kunden in acht Staaten."
+  },
+  "belege": [
+    { "titel": "SouthState Bank Corporation: Ergebnisse viertes Quartal 2025 (Pressemitteilung, PDF)", "url": "https://s201.q4cdn.com/481248838/files/doc_financials/2025/q4/4Q25-Earnings_Release-FINAL.pdf", "abgerufen": "2026-12-06" },
+    { "titel": "Barchart: SouthState Bank Corporation reports fourth quarter 2025 results", "url": "https://www.barchart.com/story/news/37182425/southstate-bank-corporation-reports-fourth-quarter-2025-results-declares-quarterly-cash-dividend-and-authorizes-new-stock-repurchase-plan", "abgerufen": "2026-12-06" },
+    { "titel": "SouthState posts FY 2025 net income of USD 798.7 million", "url": "https://www.sahmcapital.com/news/content/southstate-posts-fy-2025-net-income-of-usd-7987-million-up-493-2026-02-20", "abgerufen": "2026-12-06" }
+  ]
+}

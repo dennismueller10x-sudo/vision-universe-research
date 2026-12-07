@@ -1,0 +1,47 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "AM",
+  "stand": "2026-12-06",
+  "hook": "Fast der ganze Umsatz kommt von *einem* einzigen Kunden.",
+  "satz": "Antero Midstream sammelt und verdichtet Erdgas in den Appalachen und liefert Wasser für Bohrungen, fast ausschließlich für den Förderer Antero Resources.",
+  "karte": "Gasleitungen für einen Großkunden",
+  "bausteine": [
+    { "icon": "drop", "name": "Gasleitungen" },
+    { "icon": "gear", "name": "Verdichtung" },
+    { "icon": "truck", "name": "Wasser" }
+  ],
+  "segmente": {
+    "gj": 2025,
+    "einheit": "Mio. $",
+    "items": [
+      { "name": "Gas sammeln", "icon": "drop", "umsatz": 950.2, "gewinn": 631.4, "text": "Leitungen und Verdichter, die Gas von den Bohrstellen abholen. 950,2 Mio. $ Umsatz, 631,4 Mio. $ operativer Gewinn." },
+      { "name": "Wasser", "icon": "truck", "umsatz": 238.2, "gewinn": 20.1, "text": "Frischwasser für Bohrungen und Entsorgung von Abwasser. 238,2 Mio. $ Umsatz, 20,1 Mio. $ operativer Gewinn." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Die Gas-Sparte bringt 80 % vom Umsatz. Wie viel vom operativen Gewinn?",
+    "antwort": 98,
+    "einheit": "%",
+    "text": "631,4 von 644,7 Mio. $ operativem Gewinn kamen 2025 aus dem Sammeln und Aufbereiten von Gas."
+  },
+  "staerken": [
+    { "icon": "pct", "titel": "Hohe Marge", "kurz": "Über die Hälfte bleibt als Gewinn.", "text": "2025 blieben von 1.188 Mio. $ Umsatz 645 Mio. $ operativer Gewinn. Das sind über 50 Cent je Dollar Umsatz." },
+    { "icon": "lock", "titel": "Langfristig gebundene Flächen", "kurz": "Fördergebiete sind vertraglich zugesagt.", "text": "Antero Resources hat Fördergebiete vertraglich für die Leitungen von Antero Midstream zugesagt. Das Gas fließt dadurch planbar." },
+    { "icon": "building", "titel": "Großes Netz", "kurz": "731 Meilen Leitungen.", "text": "Ende 2025 betrieb das Unternehmen 426 Meilen Niederdruck- und 305 Meilen Hochdruckleitungen sowie 4,8 Mrd. Kubikfuß Verdichtung am Tag." }
+  ],
+  "risiken": [
+    { "icon": "users", "titel": "Ein Kunde", "kurz": "Fast alles hängt an Antero Resources.", "text": "Laut Jahresbericht stammt nahezu der gesamte Umsatz von Antero Resources. Fördert dieser Kunde weniger, sinken die Einnahmen." },
+    { "icon": "down", "titel": "Rückgang der Förderung", "kurz": "Alte Bohrungen liefern immer weniger.", "text": "Antero Resources muss ständig neu bohren, um den natürlichen Rückgang bestehender Bohrungen auszugleichen. Sonst fließt weniger Gas durch die Leitungen." },
+    { "icon": "scale", "titel": "Interessenkonflikte", "kurz": "Großkunde ist auch Großaktionär.", "text": "Antero Resources hält rund 29 % der Aktien. Der Jahresbericht nennt mögliche Interessenkonflikte zwischen beiden Firmen." }
+  ],
+  "quiz": {
+    "frage": "Woher stammt fast der gesamte Umsatz von Antero Midstream?",
+    "optionen": ["Viele Gasförderer", "Antero Resources", "Stromversorger"],
+    "richtig": 1,
+    "text": "Laut Jahresbericht kommt nahezu der gesamte Umsatz von Antero Resources, der rund 29 % der Aktien hält."
+  },
+  "belege": [
+    { "titel": "Antero Midstream: Jahresbericht 2025 (Form 10-K, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1623925/000110465926013380/am-20251231x10k.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Antero Midstream: Ergebnisse viertes Quartal 2025 und Ausblick 2026 (Exhibit 99.1)", "url": "https://www.anteromidstream.com/investors/sec-filings/all-sec-filings/content/0001104659-26-013423/tm265896d1_ex99-1.htm", "abgerufen": "2026-12-06" }
+  ]
+}
