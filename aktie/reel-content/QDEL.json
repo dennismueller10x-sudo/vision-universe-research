@@ -1,0 +1,49 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "QDEL",
+  "stand": "2026-12-06",
+  "hook": "Blutgruppentests bringen hier mehr Umsatz als alle *Atemwegstests*.",
+  "satz": "QuidelOrtho liefert Diagnostik für Labore, Blutbanken und Arztpraxen: Analysegeräte, Testreagenzien und Schnelltests.",
+  "karte": "Labordiagnostik und Schnelltests",
+  "bausteine": [
+    { "icon": "flask", "name": "Labortests" },
+    { "icon": "drop", "name": "Blutgruppen" },
+    { "icon": "health", "name": "Schnelltests" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Labore", "icon": "flask", "anteil": 55, "text": "Analysegeräte und Tests für Klinische Chemie und Immunassays in Krankenhauslaboren. 1.505,7 Mio. $." },
+      { "name": "Point of Care", "icon": "health", "anteil": 22, "text": "Schnelltests in Praxen und Kliniken, etwa für Atemwegsinfekte und Herzwerte. 601,6 Mio. $." },
+      { "name": "Immunhämatologie", "icon": "drop", "anteil": 20, "text": "Blutgruppen- und Verträglichkeitstests für Transfusionen. 543,8 Mio. $." },
+      { "name": "Spenderblut-Tests", "icon": "heart", "anteil": 2, "text": "Tests zur Prüfung von Blutspenden. 52,6 Mio. $." },
+      { "name": "Molekulardiagnostik", "icon": "search", "anteil": 1, "text": "Molekulare Tests auf Erreger. 26,5 Mio. $." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Welcher Anteil des Umsatzes kam 2025 noch aus Atemwegstests wie Corona und Grippe?",
+    "antwort": 15,
+    "einheit": "%",
+    "text": "402,1 von 2.730,2 Mio. $ Umsatz, rund 15 %. Die Atemwegstests sanken 2025 um 20,2 %."
+  },
+  "staerken": [
+    { "icon": "flask", "titel": "Wachsendes Laborgeschäft", "kurz": "Labore wuchsen 2025 um 6 %.", "text": "Die größte Sparte Labs brachte 2025 1.505,7 Mio. $. Labore brauchen über Jahre Reagenzien für die einmal aufgestellten Geräte." },
+    { "icon": "drop", "titel": "Feste Rolle bei Blutgruppen", "kurz": "Tests für sichere Transfusionen.", "text": "Mit 543,8 Mio. $ Umsatz ist die Immunhämatologie eine tragende Säule. Krankenhäuser brauchen diese Tests vor jeder Transfusion." },
+    { "icon": "health", "titel": "Breites Angebot", "kurz": "Vom Großlabor bis zur Praxis.", "text": "QuidelOrtho deckt Klinische Chemie, Immunassays, Blutgruppen und Molekulartests ab und beliefert Kunden vom Krankenhaus bis zur Arztpraxis." }
+  ],
+  "risiken": [
+    { "icon": "down", "titel": "Weniger Corona-Tests", "kurz": "Atemwegstests minus 20,2 %.", "text": "Die Nachfrage nach Corona-Tests ist stark zurückgegangen. Der Umsatz mit Point-of-Care-Tests sank 2025 um 13 % auf 601,6 Mio. $." },
+    { "icon": "scale", "titel": "Hohe Abschreibung", "kurz": "700,7 Mio. $ auf Firmenwert.", "text": "2025 schrieb QuidelOrtho 700,7 Mio. $ auf den Firmenwert früherer Übernahmen ab. Das führte zu einem hohen Nettoverlust." },
+    { "icon": "users", "titel": "Starker Wettbewerb", "kurz": "Große Diagnostik-Konzerne.", "text": "Im Labormarkt treten mehrere große Diagnostik-Konzerne an. Preisdruck und Ausschreibungen der Kliniken können die Margen belasten." }
+  ],
+  "quiz": {
+    "frage": "Welche Sparte bringt QuidelOrtho den meisten Umsatz?",
+    "optionen": ["Schnelltests", "Labore", "Blutgruppentests"],
+    "richtig": 1,
+    "text": "Labore brachten 2025 1.505,7 Mio. $, das sind 55 % des Umsatzes."
+  },
+  "belege": [
+    { "titel": "QuidelOrtho: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung)", "url": "https://www.quidelortho.com/us/en/resources/press-releases/quidelortho-reports-fourth-quarter-and-full-year-2025-financial-results", "abgerufen": "2026-12-06" },
+    { "titel": "QuidelOrtho Reports Fourth Quarter and Full-Year 2025 Financial Results (BioSpace)", "url": "https://www.biospace.com/press-releases/quidelortho-reports-fourth-quarter-and-full-year-2025-financial-results", "abgerufen": "2026-12-06" }
+  ]
+}

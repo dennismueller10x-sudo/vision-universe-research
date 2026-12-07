@@ -1,0 +1,48 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "FEIM",
+  "stand": "2026-12-06",
+  "hook": "Hochpräzise *Taktgeber*, die in Satelliten und Militärsystemen ticken.",
+  "satz": "Frequency Electronics baut hochgenaue Zeit- und Frequenzgeber wie Rubidium- und Quarz-Oszillatoren, fast nur für Programme der US-Regierung.",
+  "karte": "Präzisionszeit für Raumfahrt und Militär",
+  "bausteine": [
+    { "icon": "clock", "name": "Taktgeber" },
+    { "icon": "rocket", "name": "Satelliten" },
+    { "icon": "shield", "name": "Verteidigung" }
+  ],
+  "geldquellen": {
+    "gj": 2026,
+    "items": [
+      { "name": "Militär ohne Raumfahrt", "icon": "shield", "anteil": 60, "text": "Geräte für Programme der US-Regierung und des Verteidigungsministeriums am Boden, in der Luft und auf See." },
+      { "name": "Satelliten für den Staat", "icon": "rocket", "anteil": 31, "text": "Zeit- und Frequenztechnik für Satelliten mit staatlicher Nutzung. Im Vorjahr waren es noch 53 %." },
+      { "name": "Kommerzielle Satelliten", "icon": "antenna", "anteil": 6, "text": "Bauteile für Satelliten privater Betreiber." },
+      { "name": "Sonstige Industrie", "icon": "factory", "anteil": 3, "text": "Weitere kommerzielle und industrielle Kunden, rund 2,1 Mio. $." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Welcher Anteil des Umsatzes stammt aus Aufträgen für die US-Regierung?",
+    "antwort": 91,
+    "einheit": "%",
+    "text": "Rund 91 % der Umsätze im Geschäftsjahr bis April 2026 kamen aus Verträgen für US-Regierungszwecke."
+  },
+  "staerken": [
+    { "icon": "box", "titel": "Rekord-Auftragsbestand", "kurz": "111 Mio. $ fest finanziert.", "text": "Der Auftragsbestand stieg bis Ende April 2026 auf rund 111 Mio. $ nach 70 Mio. $ ein Jahr zuvor, deutlich mehr als ein Jahresumsatz." },
+    { "icon": "rocket", "titel": "Weltraumtaugliche Technik", "kurz": "Für den Einsatz im All gebaut.", "text": "Teile für Satelliten müssen im All ohne jede Wartung funktionieren. Dafür braucht es geprüfte, weltraumtaugliche Fertigung." },
+    { "icon": "brain", "titel": "Neues Feld Quantensensorik", "kurz": "Magnetometer und Rydberg-Sensoren.", "text": "Laut Jahresbericht baut die Firma ihr Geschäft mit Quantensensoren aus, darunter Magnetometer und sogenannte Rydberg-Sensoren." }
+  ],
+  "risiken": [
+    { "icon": "building", "titel": "Abhängig vom Staat", "kurz": "91 % für US-Regierungszwecke.", "text": "Programme der US-Regierung können gekürzt, verschoben oder beendet werden. Das trifft den Umsatz direkt." },
+    { "icon": "users", "titel": "Wenige Großkunden", "kurz": "Drei Kunden je über 10 %.", "text": "Lockheed Martin, L3Harris und Boeing brachten im Geschäftsjahr 2026 jeweils mehr als 10 % des Umsatzes." },
+    { "icon": "pct", "titel": "Festpreisverträge", "kurz": "95 % zu festen Preisen.", "text": "95 % der Umsätze stammen aus Festpreisverträgen. Steigen die Kosten eines Projekts, trägt die Firma die Mehrkosten selbst." }
+  ],
+  "quiz": {
+    "frage": "Wie entwickelte sich der Auftragsbestand bis Ende April 2026?",
+    "optionen": ["Halbiert", "Etwa gleich", "Um rund 59 % gestiegen"],
+    "richtig": 2,
+    "text": "Von 70 auf rund 111 Mio. $, während der Umsatz auf 63,2 Mio. $ sank."
+  },
+  "belege": [
+    { "titel": "Frequency Electronics: Jahresbericht Geschäftsjahr 2026 (Form 10-K)", "url": "https://www.sec.gov/Archives/edgar/data/39020/000118518526002997/feim10k043026.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Frequency Electronics Announces Fourth Quarter and Fiscal Year 2026 Financial Results", "url": "https://ir.freqelec.com/news-releases/news-release-details/frequency-electronics-inc-announces-fourth-quarter-and-fiscal", "abgerufen": "2026-12-06" }
+  ]
+}

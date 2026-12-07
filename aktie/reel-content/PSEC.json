@@ -1,0 +1,48 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "PSEC",
+  "stand": "2026-12-06",
+  "hook": "Ein Kreditgeber für Mittelständler, der jeden *Monat* ausschüttet.",
+  "satz": "Prospect Capital aus New York leiht mittelgroßen US-Firmen Geld, hält Beteiligungen und Wohnimmobilien und gibt die Erträge an die Aktionäre weiter.",
+  "karte": "Kreditgeber für den Mittelstand",
+  "bausteine": [
+    { "icon": "bank", "name": "Firmenkredite" },
+    { "icon": "chart", "name": "Beteiligungen" },
+    { "icon": "home", "name": "Wohnimmobilien" }
+  ],
+  "geldquellen": {
+    "gj": 2026,
+    "items": [
+      { "name": "Zinsen in bar", "icon": "dollar", "anteil": 81, "text": "515,8 Mio. $ Zinsen, die die Kreditnehmer in bar bezahlen." },
+      { "name": "Zinsen als neue Schuld", "icon": "clock", "anteil": 10, "text": "66,1 Mio. $ PIK-Zinsen: Sie werden der Schuld zugeschlagen statt gezahlt." },
+      { "name": "Dividenden", "icon": "coin", "anteil": 7, "text": "47,0 Mio. $ Dividenden aus Beteiligungen an Firmen." },
+      { "name": "Sonstiges", "icon": "dots", "anteil": 2, "text": "10,6 Mio. $ aus Gebühren und weiteren Erträgen." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel % der Prospect-Aktien gehören dem eigenen Management und den Mitarbeitern?",
+    "antwort": 27,
+    "einheit": "%",
+    "text": "Laut Prospect hielten Management und Mitarbeiter Mitte 2026 26,7 % aller Aktien, rund 0,8 Mrd. $ zum Buchwert."
+  },
+  "staerken": [
+    { "icon": "shield", "titel": "Besicherte Kredite", "kurz": "72,5 % erstrangig besichert.", "text": "Mitte 2026 waren 72,5 % der Anlagen (zu Kosten) erstrangig besicherte Kredite. Sie werden bei einer Pleite zuerst bedient." },
+    { "icon": "globe", "titel": "Breit gestreut", "kurz": "91 Firmen in 31 Branchen.", "text": "Das Portfolio von 6,3 Mrd. $ verteilte sich Mitte 2026 auf 91 Firmen aus 31 Branchen." },
+    { "icon": "scale", "titel": "Mäßige Verschuldung", "kurz": "28,6 % Schulden zur Bilanz.", "text": "Abzüglich Barmitteln lagen die Schulden Mitte 2026 bei 28,6 % der Bilanzsumme." }
+  ],
+  "risiken": [
+    { "icon": "down", "titel": "Sinkender Buchwert", "kurz": "6,56 $ auf 5,71 $ je Aktie.", "text": "Der Nettoinventarwert je Aktie fiel binnen eines Jahres bis Juni 2026 von 6,56 $ auf 5,71 $." },
+    { "icon": "clock", "titel": "Gestundete Zinsen", "kurz": "10 % der Erträge als PIK.", "text": "Ein Teil der Zinsen wird nicht bar gezahlt, sondern der Schuld zugeschlagen. Ob er je fließt, hängt von den Kreditnehmern ab." },
+    { "icon": "wallet", "titel": "Hohe Gebühren", "kurz": "157,4 Mio. $ an den Verwalter.", "text": "Prospect wird extern verwaltet. Im Geschäftsjahr 2026 flossen 130,9 Mio. $ Grund- und 26,5 Mio. $ Erfolgsgebühr an den Verwalter." }
+  ],
+  "quiz": {
+    "frage": "Wie oft zahlt Prospect Capital an seine Stammaktionäre aus?",
+    "optionen": ["Jährlich", "Vierteljährlich", "Monatlich"],
+    "richtig": 2,
+    "text": "Prospect zahlt monatlich, etwa 0,035 $ je Aktie für September und Oktober 2026."
+  },
+  "belege": [
+    { "titel": "Prospect Capital: Ergebnisse Geschäftsjahr bis Juni 2026 (Pressemitteilung, Exhibit 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/1287032/000128703226000270/a2026-6x30xpsecearningsrel.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Prospect Capital: Jahresbericht Geschäftsjahr 2026 (Form 10-K)", "url": "https://www.sec.gov/Archives/edgar/data/1287032/000128703226000269/psec-20260630.htm", "abgerufen": "2026-12-06" }
+  ]
+}

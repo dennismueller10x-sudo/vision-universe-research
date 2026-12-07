@@ -1,0 +1,47 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "PANL",
+  "stand": "2026-12-06",
+  "hook": "Die Reederei, die mit ihren Frachtern durchs *Eis* fährt.",
+  "satz": "Eine Reederei für Massengut wie Erz, Getreide oder Dünger, die mit eigenen und gecharterten Schiffen Ladung um die Welt fährt.",
+  "karte": "Massengut-Reederei mit Eisklasse",
+  "bausteine": [
+    { "icon": "plane", "name": "Frachtschiffe" },
+    { "icon": "box", "name": "Massengut" },
+    { "icon": "pin", "name": "Häfen" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Frachtreisen", "icon": "globe", "anteil": 91, "text": "Pangaea fährt Ladung zum Preis je Tonne von Hafen A nach Hafen B. 577,5 Mio. $ im Jahr 2025." },
+      { "name": "Schiffsvermietung", "icon": "key", "anteil": 6, "text": "Schiffe werden gegen einen Tagessatz an andere Firmen verchartert. 39,3 Mio. $." },
+      { "name": "Hafen-Dienste", "icon": "pin", "anteil": 2, "text": "Eigene Terminals und Umschlag im Hafen, also Be- und Entladen. 15,2 Mio. $." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent vom Umsatz kamen 2025 von den zehn größten Kunden?",
+    "antwort": 35,
+    "einheit": "%",
+    "text": "Die zehn größten Kunden brachten 35 % vom Umsatz, alle waren Stammkunden. Kein einzelner Kunde lag über 10 %."
+  },
+  "staerken": [
+    { "icon": "shield", "titel": "Größte Eisklasse-Flotte", "kurz": "Schiffe für vereiste Routen.", "text": "Pangaea betreibt nach eigenen Angaben die weltweit größte Flotte von Massengutfrachtern über 60.000 Tonnen mit Eisklasse 1A, etwa für Ostsee und Arktis." },
+    { "icon": "loop", "titel": "Ladung auf dem Rückweg", "kurz": "Weniger Leerfahrten.", "text": "Die Firma sucht gezielt Ladung für Strecken, auf denen Schiffe sonst leer zurückfahren würden. Das senkt die Kosten je Fahrt." },
+    { "icon": "clock", "titel": "Kurze Mietverträge", "kurz": "Flotte passt sich der Nachfrage an.", "text": "Fremde Schiffe werden im Schnitt für weniger als neun Monate gechartert. So lassen sich Kosten schneller an die Nachfrage anpassen." }
+  ],
+  "risiken": [
+    { "icon": "down", "titel": "Schwankende Frachtraten", "kurz": "Der Markt bestimmt den Preis.", "text": "2025 fielen die Durchschnittsraten für Panamax-, Supramax- und Handysize-Schiffe um 9 %. Das kostete laut Bericht rund 86,9 Mio. $ Umsatz." },
+    { "icon": "drop", "titel": "Treibstoff und Klimaregeln", "kurz": "Schiffsdiesel ist teuer.", "text": "Seit 2024 fallen Schiffe in den EU-Emissionshandel. Strengere Regeln für Abgase und Treibstoff können die Kosten erhöhen." },
+    { "icon": "globe", "titel": "Weltpolitik", "kurz": "Sanktionen und Konflikte.", "text": "Kriege, Piraterie und Sanktionen können Routen sperren und den Handel mit Rohstoffen verändern, von dem die Reederei lebt." }
+  ],
+  "quiz": {
+    "frage": "Womit verdient Pangaea das meiste Geld?",
+    "optionen": ["Hafen-Dienste", "Frachtreisen", "Schiffsvermietung"],
+    "richtig": 1,
+    "text": "Frachtreisen brachten 2025 rund 91 % vom Umsatz von 632,0 Mio. $."
+  },
+  "belege": [
+    { "titel": "Pangaea Logistics Solutions: Jahresbericht 2025 (Form 10-K)", "url": "https://www.sec.gov/Archives/edgar/data/1606909/000160690926000010/panl-20251231.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Pangaea Logistics Solutions: Ergebnisse viertes Quartal 2025 (Pressemitteilung)", "url": "https://www.sec.gov/Archives/edgar/data/1606909/000162828026016596/q42025earningspressrelease.htm", "abgerufen": "2026-12-06" }
+  ]
+}

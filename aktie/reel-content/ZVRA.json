@@ -1,0 +1,48 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "ZVRA",
+  "stand": "2026-12-06",
+  "hook": "Ein FDA-*Gutschein* brachte mehr ein als alle Medikamente zusammen.",
+  "satz": "Ein US-Pharmaunternehmen für seltene Krankheiten, dessen wichtigstes Mittel MIPLYFFA die Erbkrankheit Niemann-Pick Typ C behandelt.",
+  "karte": "Medikamente für seltene Leiden",
+  "bausteine": [
+    { "icon": "health", "name": "Medikamente" },
+    { "icon": "flask", "name": "Forschung" },
+    { "icon": "coin", "name": "Lizenzen" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "MIPLYFFA", "icon": "health", "anteil": 82, "text": "Mittel gegen Niemann-Pick Typ C, seit 2024 in den USA zugelassen. 87,4 Mio. $." },
+      { "name": "Erstattungen EAP", "icon": "globe", "anteil": 12, "text": "Erstattungen aus dem Programm für frühen Zugang außerhalb der USA. 13,0 Mio. $." },
+      { "name": "AZSTARYS-Lizenz", "icon": "key", "anteil": 5, "text": "Lizenzgebühren und Erstattungen für das ADHS-Mittel AZSTARYS. 5,0 Mio. $." },
+      { "name": "OLPRUVA", "icon": "drop", "anteil": 1, "text": "Mittel gegen Harnstoffzyklus-Störungen. 0,8 Mio. $." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent des Umsatzes 2025 kam aus dem Mittel MIPLYFFA?",
+    "antwort": 82,
+    "einheit": "%",
+    "text": "87,4 von 106,5 Mio. $ Umsatz stammten 2025 aus MIPLYFFA. Im Vorjahr waren es erst 10,1 Mio. $."
+  },
+  "staerken": [
+    { "icon": "up", "titel": "Schneller Start", "kurz": "Umsatz von 23,6 auf 106,5 Mio. $.", "text": "Im ersten vollen Jahr nach der US-Zulassung im September 2024 vervielfachte sich der Umsatz, getragen von MIPLYFFA." },
+    { "icon": "wallet", "titel": "Volle Kasse", "kurz": "238,9 Mio. $ Ende 2025.", "text": "Barmittel und Wertpapiere lagen Ende 2025 bei 238,9 Mio. $, auch dank des Verkaufs eines Prüfgutscheins der FDA für 148,3 Mio. $ Gewinn." },
+    { "icon": "flask", "titel": "Weitere Kandidaten", "kurz": "EU-Antrag und Studie zu vEDS.", "text": "Die EU-Zulassung von Arimoclomol wird von der EMA geprüft. Celiprolol gegen die Gefäßkrankheit vEDS läuft in einer Phase-3-Studie." }
+  ],
+  "risiken": [
+    { "icon": "health", "titel": "Ein Mittel trägt alles", "kurz": "82 % vom Umsatz aus MIPLYFFA.", "text": "Fällt die Nachfrage nach MIPLYFFA oder kommt Konkurrenz, trifft das fast den ganzen Umsatz." },
+    { "icon": "users", "titel": "Sehr wenige Patienten", "kurz": "Seltene Krankheit, kleiner Markt.", "text": "Niemann-Pick Typ C ist eine seltene, fortschreitende Nervenkrankheit. Seit dem Start gingen 161 US-Verordnungsanträge ein." },
+    { "icon": "down", "titel": "Gewinn aus Einmaleffekt", "kurz": "Operativ ein Verlust von 62,9 Mio. $.", "text": "Der Nettogewinn von 83,2 Mio. $ beruht auf dem Gutschein-Verkauf. Dazu kam eine Abschreibung von 58,7 Mio. $ auf immaterielle Werte." }
+  ],
+  "quiz": {
+    "frage": "Was brachte Zevra 2025 den größten Einzelbetrag?",
+    "optionen": ["Verkauf eines Gutscheins", "Mittel MIPLYFFA", "Lizenzgebühren"],
+    "richtig": 0,
+    "text": "Der Verkauf des FDA-Prüfgutscheins brachte 148,3 Mio. $ Gewinn, MIPLYFFA 87,4 Mio. $ Umsatz."
+  },
+  "belege": [
+    { "titel": "Zevra: Ergebnisse viertes Quartal und Gesamtjahr 2025 (8-K, Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/1434647/000143464726000009/zvra-20260309xex991earnings.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Nasdaq: Zevra turns profitable in 2025 on strong uptake of MIPLYFFA", "url": "https://www.nasdaq.com/articles/zevra-turns-profitable-2025-strong-uptake-miplyffa-niemann-pick-disease-type-c", "abgerufen": "2026-12-06" }
+  ]
+}
