@@ -1,0 +1,33 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "AUID",
+  "stand": "2026-12-07",
+  "hook": "Ein Selfie statt Passwort, ohne dass das *Gesicht* gespeichert wird.",
+  "satz": "US-Softwarefirma, die per Gesichtsabgleich prüft, ob hinter einer Anmeldung oder Kontoeröffnung wirklich die richtige Person sitzt.",
+  "karte": "Ausweisprüfung per Gesicht",
+  "bausteine": [
+    { "icon": "eye", "name": "Gesichtscheck" },
+    { "icon": "key", "name": "Anmeldung" },
+    { "icon": "cloud", "name": "Cloud-Dienst" }
+  ],
+  "staerken": [
+    { "icon": "lock", "titel": "Datenschutz als Merkmal", "kurz": "Speichert keine Gesichtsdaten.", "text": "Mit PrivacyKey prüft authID das Gesicht, ohne biometrische Daten zu speichern. Das soll Betrug, Deepfakes und Kontoübernahmen bremsen." },
+    { "icon": "up", "titel": "Umsatz mehr als verdoppelt", "kurz": "Von 0,9 auf 2,0 Mio. $ im Jahr 2025.", "text": "2025 stieg der Umsatz auf rund 2,0 Mio. $, weil neue Kunden gewonnen wurden und den Dienst in Betrieb nahmen." },
+    { "icon": "card", "titel": "Ausweis plus Selfie", "kurz": "Pässe und Führerscheine prüfbar.", "text": "Die Plattform prüft Ausweise auf Echtheit und gleicht das Ausweisfoto in Echtzeit mit einem Selfie des Nutzers ab." }
+  ],
+  "risiken": [
+    { "icon": "wallet", "titel": "Fortbestand fraglich", "kurz": "Hohe Verluste, Geld wird knapp.", "text": "Bei 2,0 Mio. $ Umsatz lag der operative Verlust 2025 bei rund 18,2 Mio. $. Der Quartalsbericht nennt erhebliche Zweifel am Fortbestand." },
+    { "icon": "users", "titel": "Kunden nutzen weniger", "kurz": "Zugeständnisse bei zwei Verträgen.", "text": "Zwei Kunden nutzten den Dienst 2025 weit unter der Mindestmenge. authID gewährte Nachlässe von rund 0,9 Mio. $." },
+    { "icon": "down", "titel": "Umsatz 2026 rückläufig", "kurz": "Neun Monate: 1,2 statt 1,6 Mio. $.", "text": "In den ersten neun Monaten 2026 fiel der Umsatz auf rund 1,2 Mio. $, weil zwei Verträge 2025 verkleinert wurden." }
+  ],
+  "quiz": {
+    "frage": "Was speichert authID bei der Gesichtsprüfung mit PrivacyKey?",
+    "optionen": ["Das ganze Gesicht", "Keine Gesichtsdaten", "Einen Fingerabdruck"],
+    "richtig": 1,
+    "text": "PrivacyKey prüft das Gesicht, ohne biometrische Daten oder daraus abgeleitete Werte zu speichern."
+  },
+  "belege": [
+    { "titel": "authID: Jahresbericht 2025 (SEC, Form 10-K)", "url": "https://www.sec.gov/Archives/edgar/data/1534154/000121390026037459/ea0275977-10k_authid.htm", "abgerufen": "2026-12-07" },
+    { "titel": "authID: Quartalsbericht bis 30.09.2026 (SEC, Form 10-Q)", "url": "https://www.sec.gov/Archives/edgar/data/1534154/000121390026118954/ea0308929-10q_authid.htm", "abgerufen": "2026-12-07" }
+  ]
+}
