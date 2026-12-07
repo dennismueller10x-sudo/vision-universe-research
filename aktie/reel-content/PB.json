@@ -1,0 +1,49 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "PB",
+  "stand": "2026-12-06",
+  "hook": "Eine Bank, die fast nur in *Texas* zu Hause ist und dort immer weiter zukauft.",
+  "satz": "Eine Regionalbank aus Houston mit 283 Filialen in Texas und Oklahoma, die Einlagen sammelt und Kredite an Firmen und Privatleute vergibt.",
+  "karte": "Regionalbank aus Texas",
+  "bausteine": [
+    { "icon": "wallet", "name": "Einlagen" },
+    { "icon": "bank", "name": "Kredite" },
+    { "icon": "pin", "name": "Filialnetz" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Zinsüberschuss", "icon": "pct", "anteil": 87, "text": "Zinsen aus Krediten und Wertpapieren minus Zinsen für Einlagen. 1,08 Mrd. $ im Jahr 2025." },
+      { "name": "Kontogebühren", "icon": "card", "anteil": 5, "text": "Gebühren für Konten und für ungedeckte Buchungen. Zusammen 67,5 Mio. $." },
+      { "name": "Kartengebühren", "icon": "card", "anteil": 3, "text": "Einnahmen aus Kredit-, Debit- und Geldautomatenkarten. 37,4 Mio. $." },
+      { "name": "Vermögensverwaltung", "icon": "chart", "anteil": 2, "text": "Treuhand- und Wertpapiergeschäft für Kunden. 20,0 Mio. $." },
+      { "name": "Sonstiges", "icon": "dots", "anteil": 3, "text": "Hypotheken-Erträge, Gewinne aus Verkäufen und Übriges. 43,3 Mio. $." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent der Erträge kommen aus dem Zinsgeschäft?",
+    "antwort": 87,
+    "einheit": "%",
+    "text": "1,08 von 1,25 Mrd. $ Erträgen waren 2025 Zinsüberschuss. Gebühren spielen nur eine kleine Rolle."
+  },
+  "staerken": [
+    { "icon": "pin", "titel": "Dichtes Filialnetz", "kurz": "283 Filialen in Texas und Oklahoma.", "text": "Ende 2025 betrieb die Bank 283 Filialen, unter anderem 62 im Raum Houston und 61 im Raum Dallas/Fort Worth." },
+    { "icon": "building", "titel": "Erfahrung mit Zukäufen", "kurz": "Viele Banken übernommen.", "text": "Seit 2016 hat Prosperity mehrere Banken übernommen, darunter LegacyTexas mit 42 Filialen. Anfang 2026 kam Southwest Bancshares dazu." },
+    { "icon": "up", "titel": "Höherer Gewinn", "kurz": "542,8 Mio. $ Gewinn 2025.", "text": "Der Gewinn stieg 2025 um 13,2 % auf 542,8 Mio. $, vor allem durch einen höheren Zinsüberschuss und geringere Kosten." }
+  ],
+  "risiken": [
+    { "icon": "pct", "titel": "Abhängig von Zinsen", "kurz": "87 % der Erträge aus dem Zinsgeschäft.", "text": "Ändern sich die Zinsen für Kredite und Einlagen ungünstig, schrumpft der Zinsüberschuss. Andere Ertragsquellen gleichen das kaum aus." },
+    { "icon": "drop", "titel": "Texas und das Öl", "kurz": "Die Wirtschaft der Region hängt am Öl.", "text": "Viele Kunden sitzen in Regionen mit vielen Öl- und Gasfirmen. Fallende Ölpreise können die Wirtschaft dort und damit die Kredite belasten." },
+    { "icon": "users", "titel": "Nächste große Übernahme", "kurz": "Stellar Bancorp mit 52 Filialen.", "text": "Im Januar 2026 wurde die Übernahme von Stellar Bancorp aus Houston vereinbart. Große Zusammenschlüsse bergen Risiken bei Integration und Kosten." }
+  ],
+  "quiz": {
+    "frage": "In welchen Bundesstaaten hat Prosperity Bank Filialen?",
+    "optionen": ["Texas und Oklahoma", "Kalifornien und Nevada", "Florida und Georgia"],
+    "richtig": 0,
+    "text": "Alle 283 Filialen liegen in Texas und Oklahoma, davon 14 in Oklahoma."
+  },
+  "belege": [
+    { "titel": "Prosperity Bancshares: Jahresbericht 2025 (Form 10-K, Erträge, Filialen, Übernahmen)", "url": "https://www.sec.gov/Archives/edgar/data/1068851/000119312526077437/pb-20251231.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Prosperity Bancshares: Ergebnisse viertes Quartal 2025 (Pressemitteilung, PDF)", "url": "https://www.prosperitybankusa.com/wp-content/uploads/2026/06/Earnings-Release_Q4-2025_2.pdf", "abgerufen": "2026-12-06" }
+  ]
+}

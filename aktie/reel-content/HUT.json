@@ -1,0 +1,118 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "HUT",
+  "stand": "2026-12-06",
+  "hook": "Vom Bitcoin-Schürfer zum *Vermieter* von KI-Rechenzentren.",
+  "satz": "Ein Energie- und Rechenzentrumsbetreiber, der Strom und Gelände für Bitcoin-Mining, Cloud und KI bereitstellt und eine Mehrheit am Miner American Bitcoin hält.",
+  "karte": "Strom und Rechenzentren für KI",
+  "bausteine": [
+    {
+      "icon": "bolt",
+      "name": "Strom"
+    },
+    {
+      "icon": "building",
+      "name": "Rechenzentren"
+    },
+    {
+      "icon": "coin",
+      "name": "Bitcoin"
+    }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      {
+        "name": "Rechenleistung",
+        "icon": "chip",
+        "anteil": 86,
+        "text": "Vor allem Bitcoin-Mining der Tochter American Bitcoin, dazu Cloud-Dienste in Kanada und KI-Cloud: 202,3 Mio. $."
+      },
+      {
+        "name": "Strom",
+        "icon": "bolt",
+        "anteil": 10,
+        "text": "Erschließung und Betrieb von Stromanschlüssen und Umspannwerken für Rechenzentren: 23,2 Mio. $."
+      },
+      {
+        "name": "Rechenzentren",
+        "icon": "building",
+        "anteil": 4,
+        "text": "Fläche, Kühlung und Betrieb für Rechner fremder Kunden: 9,6 Mio. $."
+      }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent vom Umsatz 2025 kamen aus Rechenleistung, also vor allem Bitcoin-Mining?",
+    "antwort": 86,
+    "einheit": "%",
+    "text": "202,3 von 235,1 Mio. $ Umsatz kamen 2025 aus der Sparte Rechenleistung, also rund 86 %."
+  },
+  "staerken": [
+    {
+      "icon": "key",
+      "titel": "Langer Mietvertrag",
+      "kurz": "15 Jahre für 245 MW in Louisiana.",
+      "text": "Im Dezember 2025 vermietete Hut 8 Kapazität in River Bend an Fluidstack, Partner ist Anthropic. Google sichert die Mietzahlungen der Grundlaufzeit ab."
+    },
+    {
+      "icon": "bolt",
+      "titel": "Zugang zu Strom",
+      "kurz": "Strom ist der Engpass für KI.",
+      "text": "Hut 8 sichert sich zuerst Netzanschlüsse und Gelände und baut dann. In River Bend sind 330 MW Netzleistung vorgesehen."
+    },
+    {
+      "icon": "users",
+      "titel": "Viele Kunden in Kanada",
+      "kurz": "Fünf Rechenzentren, 200+ Kunden.",
+      "text": "Die Tochter Hut 8 Canada betreibt fünf klassische Rechenzentren und betreut dort mehr als 200 Kunden."
+    }
+  ],
+  "risiken": [
+    {
+      "icon": "coin",
+      "titel": "Abhängig vom Bitcoin",
+      "kurz": "Mining und Reserve schwanken mit.",
+      "text": "Der Großteil des Umsatzes kommt aus dem Bitcoin-Mining, dazu hält der Konzern Bitcoin als Reserve. Fällt der Kurs, sinken Erträge und Vermögen."
+    },
+    {
+      "icon": "users",
+      "titel": "Wenige Großkunden",
+      "kurz": "Ein Mieter, ein großer Vertrag.",
+      "text": "Hut 8 erwartet, dass künftig ein großer Teil des Umsatzes von wenigen Kunden kommt. Fällt ein Mieter aus, fehlen hohe Einnahmen."
+    },
+    {
+      "icon": "down",
+      "titel": "Verlust im Jahr 2025",
+      "kurz": "Operativer Verlust: 322 Mio. $.",
+      "text": "Bei 235 Mio. $ Umsatz stand 2025 ein operativer Verlust von 322 Mio. $. Das Rechenzentrum River Bend soll erst ab 2027 schrittweise in Betrieb gehen."
+    }
+  ],
+  "quiz": {
+    "frage": "Welche KI-Firma ist Partner beim Rechenzentrum River Bend?",
+    "optionen": [
+      "OpenAI",
+      "Anthropic",
+      "Mistral"
+    ],
+    "richtig": 1,
+    "text": "Hut 8 kündigte im Dezember 2025 eine Partnerschaft mit Anthropic und Fluidstack an. Fluidstack ist der Mieter."
+  },
+  "belege": [
+    {
+      "titel": "Hut 8: Form 10-K für das Geschäftsjahr 2025 (SEC)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1964789/000110465926019392/hut-20251231x10k.htm",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "Hut 8: Partnerschaft für KI-Infrastruktur mit Anthropic und Fluidstack (Pressemitteilung)",
+      "url": "https://www.barchart.com/story/news/36663417/hut-8-announces-ai-infrastructure-partnership-with-anthropic-and-fluidstack",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "DatacenterDynamics: Hut 8 unterzeichnet 245-MW-Vertrag mit Fluidstack",
+      "url": "https://www.datacenterdynamics.com/en/news/hut-8-signs-245mw-capacity-deal-with-fluidstack-as-part-of-multi-gigawatt-partnership-with-anthropic",
+      "abgerufen": "2026-12-06"
+    }
+  ]
+}

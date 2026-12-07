@@ -6,50 +6,128 @@
   "satz": "Ein weltweiter Großhändler für Elektronikbauteile: Avnet kauft Chips und Bauteile bei Herstellern und liefert sie an Industriefirmen.",
   "karte": "Großhändler für Elektronikbauteile",
   "bausteine": [
-    { "icon": "chip", "name": "Bauteile" },
-    { "icon": "box", "name": "Lager" },
-    { "icon": "truck", "name": "Lieferung" }
+    {
+      "icon": "chip",
+      "name": "Bauteile"
+    },
+    {
+      "icon": "box",
+      "name": "Lager"
+    },
+    {
+      "icon": "truck",
+      "name": "Lieferung"
+    }
   ],
   "segmente": {
     "gj": 2026,
     "einheit": "Mio. $",
     "items": [
-      { "name": "Electronic Components", "icon": "chip", "umsatz": 25851.9, "gewinn": 898.5, "text": "Chips und Bauteile in großen Mengen für Hersteller. 25,85 Mrd. $ Umsatz, 898,5 Mio. $ operativer Gewinn." },
-      { "name": "Farnell", "icon": "box", "umsatz": 1780.8, "gewinn": 105.7, "text": "Katalog- und Onlinehandel mit kleinen Mengen für Entwickler und Werkstätten. 105,7 Mio. $ operativer Gewinn." }
+      {
+        "name": "Electronic Components",
+        "icon": "chip",
+        "umsatz": 25851.9,
+        "gewinn": 898.5,
+        "text": "Chips und Bauteile in großen Mengen für Hersteller. 25,85 Mrd. $ Umsatz, 898,5 Mio. $ operativer Gewinn."
+      },
+      {
+        "name": "Farnell",
+        "icon": "box",
+        "umsatz": 1780.8,
+        "gewinn": 105.7,
+        "text": "Katalog- und Onlinehandel mit kleinen Mengen für Entwickler und Werkstätten. 105,7 Mio. $ operativer Gewinn."
+      }
     ]
   },
   "geldquellen": {
     "gj": 2026,
     "items": [
-      { "name": "Asien", "icon": "globe", "anteil": 49, "text": "Fast die Hälfte des Umsatzes: 13,43 Mrd. $ im Geschäftsjahr 2026." },
-      { "name": "Europa, Nahost, Afrika", "icon": "globe", "anteil": 28, "text": "Region EMEA mit 7,73 Mrd. $ Umsatz." },
-      { "name": "Amerika", "icon": "pin", "anteil": 23, "text": "Nord- und Südamerika mit 6,48 Mrd. $ Umsatz." }
+      {
+        "name": "Asien",
+        "icon": "globe",
+        "anteil": 49,
+        "text": "Fast die Hälfte des Umsatzes: 13,43 Mrd. $ im Geschäftsjahr 2026."
+      },
+      {
+        "name": "Europa, Nahost, Afrika",
+        "icon": "globe",
+        "anteil": 28,
+        "text": "Region EMEA mit 7,73 Mrd. $ Umsatz."
+      },
+      {
+        "name": "Amerika",
+        "icon": "pin",
+        "anteil": 23,
+        "text": "Nord- und Südamerika mit 6,48 Mrd. $ Umsatz."
+      }
     ]
   },
   "schaetzfrage": {
-    "frage": "Wie viele Cent operativer Gewinn bleiben Avnet von 100 $ Umsatz?",
-    "antwort": 2.6,
-    "einheit": "$",
-    "text": "Die operative Marge lag im Geschäftsjahr 2026 bei 2,6 %: 724,8 Mio. $ bei 27,63 Mrd. $ Umsatz, also rund 2,60 $ je 100 $."
+    "frage": "Wie viel Prozent Bruttomarge erzielt die Kleinmengen-Sparte Farnell?",
+    "antwort": 28,
+    "einheit": "%",
+    "text": "27,7 % im Geschäftsjahr 2026. Das Großgeschäft mit Bauteilen kam nur auf 9,2 %."
   },
   "staerken": [
-    { "icon": "globe", "titel": "Weltweites Netz", "kurz": "Stark in Asien, Europa und Amerika.", "text": "Avnet verkauft in allen drei großen Regionen. Im Geschäftsjahr 2026 wuchs der Umsatz im vierten Quartal in jeder Region." },
-    { "icon": "up", "titel": "Kräftiges Wachstum", "kurz": "Umsatz plus 25 % im Jahr.", "text": "Der Umsatz stieg im Geschäftsjahr 2026 um 25 % auf 27,6 Mrd. $. Im letzten Quartal lag er mit 8,3 Mrd. $ auf Rekordniveau." },
-    { "icon": "gem", "titel": "Farnell mit höherer Marge", "kurz": "Kleine Mengen, bessere Preise.", "text": "Farnell verkauft kleine Mengen an Entwickler. Die Sparte erzielt fast 28 % Bruttomarge, das Großgeschäft rund 9 %." }
+    {
+      "icon": "globe",
+      "titel": "Weltweites Netz",
+      "kurz": "Stark in Asien, Europa und Amerika.",
+      "text": "Avnet verkauft in allen drei großen Regionen. Im Geschäftsjahr 2026 wuchs der Umsatz im vierten Quartal in jeder Region."
+    },
+    {
+      "icon": "up",
+      "titel": "Kräftiges Wachstum",
+      "kurz": "Umsatz plus 25 % im Jahr.",
+      "text": "Der Umsatz stieg im Geschäftsjahr 2026 um 25 % auf 27,6 Mrd. $. Im letzten Quartal lag er mit 8,3 Mrd. $ auf Rekordniveau."
+    },
+    {
+      "icon": "box",
+      "titel": "Schlankeres Lager",
+      "kurz": "Lagerdauer 18 Tage kürzer.",
+      "text": "Die Ware lag im Geschäftsjahr 2026 im Schnitt 81 Tage auf Lager, 18 Tage weniger als im Vorjahr. Das bindet weniger Geld."
+    }
   ],
   "risiken": [
-    { "icon": "loop", "titel": "Chip-Zyklen", "kurz": "Nachfrage schwankt stark.", "text": "Die Halbleiterbranche hat Auf- und Abschwünge. Avnet nennt einen Abschwung bei Halbleitern als Risiko für die Ergebnisse." },
-    { "icon": "pct", "titel": "Dünne Marge", "kurz": "Wenig Puffer bei Preisdruck.", "text": "Von 100 $ Umsatz bleiben nur rund 2,60 $ operativer Gewinn. Schon kleine Preis- oder Kostenänderungen schlagen durch." },
-    { "icon": "scale", "titel": "Zölle und Handelsregeln", "kurz": "Weltweiter Handel ist angreifbar.", "text": "Als internationaler Händler ist Avnet von Zöllen, Sanktionen, Wechselkursen und Handelsbeschränkungen betroffen." }
+    {
+      "icon": "loop",
+      "titel": "Chip-Zyklen",
+      "kurz": "Nachfrage schwankt stark.",
+      "text": "Die Halbleiterbranche hat Auf- und Abschwünge. Avnet nennt einen Abschwung bei Halbleitern als Risiko für die Ergebnisse."
+    },
+    {
+      "icon": "pct",
+      "titel": "Dünne Marge",
+      "kurz": "Wenig Puffer bei Preisdruck.",
+      "text": "Von 100 $ Umsatz bleiben nur rund 2,60 $ operativer Gewinn. Schon kleine Preis- oder Kostenänderungen schlagen durch."
+    },
+    {
+      "icon": "scale",
+      "titel": "Zölle und Handelsregeln",
+      "kurz": "Weltweiter Handel ist angreifbar.",
+      "text": "Als internationaler Händler ist Avnet von Zöllen, Sanktionen, Wechselkursen und Handelsbeschränkungen betroffen."
+    }
   ],
   "quiz": {
     "frage": "In welcher Region macht Avnet den meisten Umsatz?",
-    "optionen": ["Amerika", "Europa", "Asien"],
+    "optionen": [
+      "Amerika",
+      "Europa",
+      "Asien"
+    ],
     "richtig": 2,
     "text": "Asien bringt rund 49 % des Umsatzes, obwohl Avnet seinen Sitz in Phoenix, Arizona hat."
   },
   "belege": [
-    { "titel": "Avnet: Ergebnisse viertes Quartal und Geschäftsjahr 2026 (SEC 8-K, Exhibit 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/8858/000000885826000066/avt-20260805xex99d1.htm", "abgerufen": "2026-12-06" },
-    { "titel": "Avnet: Ergebnis-Mitteilung (SEC 8-K, 05.08.2026)", "url": "https://www.sec.gov/Archives/edgar/data/8858/000000885826000066/avt-20260805x8k.htm", "abgerufen": "2026-12-06" }
+    {
+      "titel": "Avnet: Ergebnisse viertes Quartal und Geschäftsjahr 2026 (SEC 8-K, Exhibit 99.1)",
+      "url": "https://www.sec.gov/Archives/edgar/data/8858/000000885826000066/avt-20260805xex99d1.htm",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "Avnet: Ergebnis-Mitteilung (SEC 8-K, 05.08.2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/8858/000000885826000066/avt-20260805x8k.htm",
+      "abgerufen": "2026-12-06"
+    }
   ]
 }
