@@ -12,6 +12,11 @@
 .ps-how-g{display:grid;gap:22px;margin-top:14px;background:#f3f3f1;border-radius:32px;padding:26px 20px}
 .ps-how-t h2{margin-top:6px}.ps-how-t p.t{margin-top:14px;font-size:clamp(17px,1.5vw,20px);font-weight:600;color:#333;max-width:46ch}
 .ps-how-t>*{max-width:100%}
+/* Schritte in „So funktioniert es“ (Reports, 06.12.2026): nummerierte Liste unter der Frage */
+.ps-steps{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:14px;counter-reset:pss}
+.ps-steps li{counter-increment:pss;position:relative;padding-left:44px;font-size:16px;line-height:1.5;color:#444;max-width:52ch}
+.ps-steps li::before{content:counter(pss);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;background:#000;color:var(--lime);display:grid;place-items:center;font-size:14px;font-weight:900}
+.ps-steps b{display:block;font-size:clamp(17px,1.5vw,20px);font-weight:900;letter-spacing:-.02em;color:#000}
 .ps-how-v{min-height:0;border:0;padding:0;margin:0;background:none;display:block;min-width:0;overflow:hidden}
 .ps-how-v>*{max-width:100%}
 @media(min-width:1000px){.ps-how-g{grid-template-columns:1fr 1fr;align-items:center;padding:48px}}

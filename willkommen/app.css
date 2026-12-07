@@ -336,3 +336,9 @@ html.wk-story-open,html.wk-story-open body{overflow:hidden}
 :root:not([data-theme=dark]) .wk-s.wk-s--img{background:#fff}
 /* Touch-Ziel 44 px für den Insights-Link (Optik unverändert) */
 .wk-news-link{position:relative}.wk-news-link::after{content:"";position:absolute;left:0;right:0;top:-4px;bottom:-4px}
+/* Reports: Einstieg in das Modul /reports/ (Owner 06.12.2026), Karte wie „Dein eigener Report“ im Modul */
+.wk-rep{display:block;background:#c8f531;color:#101318;border-radius:26px;padding:18px;text-decoration:none}
+.wk-rep .wk-eb{display:block;color:#101318}
+.wk-rep-s{display:block;color:#101318;font-size:25px;font-weight:900;letter-spacing:-.04em;line-height:1.16;margin:8px 0 14px}
+.wk-rep-s u{text-decoration:none;background:#101318;color:#c8f531;border-radius:8px;padding:0 7px;white-space:nowrap}
+.wk-rep-b{display:flex;gap:8px;flex-wrap:wrap}
