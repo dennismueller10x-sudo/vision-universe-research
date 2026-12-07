@@ -1,0 +1,48 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "TACT",
+  "stand": "2026-12-07",
+  "hook": "Druckt die Belege in *Spielautomaten* und die Etiketten in Großküchen.",
+  "satz": "TransAct baut Spezialdrucker und Terminals: Belegdrucker für Spielautomaten und Etiketten-Terminals für Restaurants und Großküchen.",
+  "karte": "Drucker für Casino und Küche",
+  "bausteine": [
+    { "icon": "game", "name": "Casino-Drucker" },
+    { "icon": "food", "name": "Küchentechnik" },
+    { "icon": "gear", "name": "Service" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Casino und Spiel", "icon": "game", "anteil": 52, "text": "Belegdrucker für Spielautomaten und Wettterminals sowie Software für Casinos. 26,9 Mio. $ Umsatz." },
+      { "name": "Küchen-Technik (BOHA!)", "icon": "food", "anteil": 38, "text": "Etiketten-Terminals, Software-Abos und Etiketten für Restaurants. 19,3 Mio. $ Umsatz." },
+      { "name": "Service und Teile", "icon": "gear", "anteil": 6, "text": "Ersatzteile und Reparaturen für bereits verkaufte Geräte. 3,1 Mio. $ Umsatz." },
+      { "name": "Kassendrucker", "icon": "store", "anteil": 4, "text": "Belegdrucker für Kassen und Bestellautomaten, vor allem bei McDonald's. 2,2 Mio. $ Umsatz." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Um wie viel Prozent wuchs der Casino-Umsatz von TransAct im Jahr 2025?",
+    "antwort": 32,
+    "einheit": "%",
+    "text": "Von 20,3 auf 26,9 Mio. $: plus 32 %, weil die Kunden ihre zu vollen Lager abgebaut hatten und wieder bestellten."
+  },
+  "staerken": [
+    { "icon": "lock", "titel": "Zugelassene Spezialgeräte", "kurz": "Casino-Drucker brauchen Zulassungen.", "text": "Drucker für Spielautomaten brauchen eigene Firmware und oft eine Zulassung je Rechtsraum. Das macht den Wechsel zu einem anderen Anbieter aufwendig." },
+    { "icon": "loop", "titel": "Wiederkehrende Erlöse", "kurz": "Abos und Etiketten bei BOHA!", "text": "Küchenkunden zahlen jährlich für Software-Anwendungen und bestellen laufend Etiketten nach. Dieser Umsatz wuchs 2025 um 14 %." },
+    { "icon": "code", "titel": "Eigener Software-Code", "kurz": "BOHA!-Quellcode seit 2025 lizenziert.", "text": "Im August 2025 erwarb TransAct eine dauerhafte Lizenz am Quellcode der BOHA!-Software, die es vorher nur von einem Entwickler lizenziert hatte." }
+  ],
+  "risiken": [
+    { "icon": "game", "titel": "Abhängig vom Casino-Zyklus", "kurz": "Kunden bestellen in Wellen.", "text": "Ende 2025 meldeten Casino-Kunden schwächere Nachfrage, ein großer Kunde hatte zu viel Lager. Mehr als die Hälfte des Umsatzes hängt an diesem Markt." },
+    { "icon": "users", "titel": "Großkunde Light & Wonder", "kurz": "9 % des Umsatzes von einem Kunden.", "text": "Der Spielautomaten-Hersteller Light & Wonder brachte 2025 rund 9 % des Umsatzes. Weniger Bestellungen von ihm würden sich deutlich zeigen." },
+    { "icon": "pct", "titel": "Preisdruck bei Kassendruckern", "kurz": "Umsatz dort minus 34 %.", "text": "Wettbewerber wie Epson und Bixolon drücken die Preise. Der Umsatz mit Kassendruckern fiel 2025 um 34 %; 2025 blieb unterm Strich ein Verlust von 1,2 Mio. $." }
+  ],
+  "quiz": {
+    "frage": "Welcher Markt bringt TransAct den meisten Umsatz?",
+    "optionen": ["Kassendrucker", "Casino und Spiel", "Küchen-Technik"],
+    "richtig": 1,
+    "text": "Casino und Spiel brachte 2025 gut die Hälfte des Umsatzes von 51,5 Mio. $."
+  },
+  "belege": [
+    { "titel": "TransAct Technologies: Jahresbericht 2025 (Form 10-K, Umsatz nach Märkten, Risiken)", "url": "https://www.sec.gov/Archives/edgar/data/1017303/000114036126009238/ef20064326_10k.htm", "abgerufen": "2026-12-07" },
+    { "titel": "TransAct Technologies: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung)", "url": "https://www.sec.gov/Archives/edgar/data/1017303/000121465926003070/ex99_1.htm", "abgerufen": "2026-12-07" }
+  ]
+}
