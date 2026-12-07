@@ -1,0 +1,47 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "PBA",
+  "stand": "2026-12-07",
+  "hook": "Die Pipeline-Firma, deren größter Umsatzbringer der *Handel* ist.",
+  "satz": "Ein kanadischer Betreiber von Öl- und Gaspipelines, Gasaufbereitung und Exportanlagen, der Rohstoffe auch selbst kauft und weiterverkauft.",
+  "karte": "Pipelines für Öl und Gas",
+  "bausteine": [
+    { "icon": "drop", "name": "Pipelines" },
+    { "icon": "factory", "name": "Anlagen" },
+    { "icon": "coin", "name": "Rohstoffhandel" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Marketing, Neues", "icon": "coin", "anteil": 52, "text": "Kauf und Verkauf von Erdgas, Flüssiggas und Öl, dazu neue Projekte wie Cedar LNG. 4,06 Mrd. kanadische Dollar (C$)." },
+      { "name": "Pipelines", "icon": "drop", "anteil": 43, "text": "Transport und Lagerung von Öl, Kondensat, Flüssiggas und Erdgas gegen Gebühr. 3,32 Mrd. C$ Umsatz mit Kunden." },
+      { "name": "Anlagen", "icon": "factory", "anteil": 5, "text": "Gasaufbereitung, Trennung von Flüssiggas, Propan-Export. Der Großteil läuft konzernintern. 0,36 Mrd. C$ mit Kunden." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Die Pipelines bringen 43 % vom Umsatz. Wie viel Prozent vom bereinigten Betriebsergebnis (EBITDA)?",
+    "antwort": 61,
+    "einheit": "%",
+    "text": "2.596 von 4.289 Mio. C$ bereinigtem EBITDA kamen 2025 aus den Pipelines. Der Handel bringt viel Umsatz, aber wenig Marge."
+  },
+  "staerken": [
+    { "icon": "drop", "titel": "Großes Leitungsnetz", "kurz": "Rund 3,0 Mio. Barrel pro Tag.", "text": "Die Pipelines können rund 3,0 Mio. Barrel Öläquivalent pro Tag transportieren und verbinden Förderregionen in Westkanada mit Raffinerien und Märkten." },
+    { "icon": "loop", "titel": "Alles aus einer Hand", "kurz": "Transport, Aufbereitung, Verkauf.", "text": "Leitungen, Gasanlagen mit rund 6,7 Mrd. Kubikfuß Tageskapazität, Lager und Exportterminals greifen ineinander. Kunden können mehrere Dienste kombinieren." },
+    { "icon": "clock", "titel": "Lange Geschichte", "kurz": "Seit über 70 Jahren im Geschäft.", "text": "Pembina bedient Nordamerikas Energiebranche seit mehr als 70 Jahren. Viele Pipeline-Einnahmen beruhen auf Gebühren für Transportkapazität." }
+  ],
+  "risiken": [
+    { "icon": "chart", "titel": "Schwankende Preise", "kurz": "Margen im Handel hängen am Markt.", "text": "2025 drückten geringere Preisabstände bei Flüssiggas das Ergebnis im Handel. Das bereinigte EBITDA der Sparte fiel von 724 auf 499 Mio. C$." },
+    { "icon": "bank", "titel": "Hohe Schulden", "kurz": "Rund 11,7 Mrd. C$ Kredite und Anleihen.", "text": "Ende 2025 standen Kredite und Anleihen von 11,655 Mrd. C$ in der Bilanz. Steigende Zinsen verteuern die Finanzierung neuer Projekte." },
+    { "icon": "scale", "titel": "Druck auf Gebühren", "kurz": "Neue Tarife bei der Alliance-Pipeline.", "text": "Eine Einigung mit den Kunden der Alliance-Pipeline senkte ab November 2025 die langfristigen Gebühren im kanadischen Teil und teilt Erlöse neu auf." }
+  ],
+  "quiz": {
+    "frage": "Welche Sparte brachte 2025 den meisten Umsatz mit Kunden?",
+    "optionen": ["Pipelines", "Anlagen", "Marketing, Neues"],
+    "richtig": 2,
+    "text": "Der Rohstoffhandel brachte 52 % des Umsatzes. Den meisten Gewinn lieferten aber die Pipelines."
+  },
+  "belege": [
+    { "titel": "Pembina Pipeline: Geschäftsbericht 2025 mit Lagebericht und Abschluss (Anlage zum Form 40-F, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1546066/000154606626000014/pba-20251231_d2.htm", "abgerufen": "2026-12-07" },
+    { "titel": "Pembina Pipeline: Form 40-F für 2025 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1546066/000154606626000014/pba-20251231.htm", "abgerufen": "2026-12-07" }
+  ]
+}
