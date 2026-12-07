@@ -2,7 +2,7 @@
  "schemaVersion": "vu-ti-api-3.0.0",
  "resultSchema": "vu-technical-analysis-2.0.0",
  "bundle": "ti-bundle-2.0.0",
- "generatedAt": "2026-12-06T06:00:01.304Z",
+ "generatedAt": "2026-12-07T06:13:36.396Z",
  "methodology": "quant/methodology/technical-intelligence-v2.json",
  "elliott": {
   "engine": "v3",
@@ -45,130 +45,127 @@
   "markets": "/quant/data/technical-intelligence/v3/markets/index.json"
  },
  "migration": "docs/technical-intelligence/API_V3_MIGRATION.md",
- "runtimeSec": 1418,
+ "runtimeSec": 2213,
  "projection": {
   "version": "elliott-projection-1.3.0",
   "store": "vu-elliott-projection-theses-1.0.0",
   "status": {
-   "ABSTAIN": 4474,
-   "NO_PROJECTION": 85,
-   "AVAILABLE": 32,
-   "DATA_INVALID": 195,
+   "ABSTAIN": 4475,
+   "NO_PROJECTION": 84,
+   "AVAILABLE": 35,
+   "DATA_INVALID": 192,
    "UNAVAILABLE": 6,
    "WITHHELD": 17
   },
-  "consumerVisible": 32,
+  "consumerVisible": 35,
   "types": {
    "THRUST": 6,
-   "NEXT_MOVE": 25,
+   "NEXT_MOVE": 28,
    "REVERSAL": 1
   },
   "highUpside": 0,
   "weeklyForDaily": 5,
   "explore": {
    "highlights": {
-    "securities": 59,
-    "theses": 63,
+    "securities": 62,
+    "theses": 66,
     "perSecurity": {
-     "1": 55,
+     "1": 58,
      "2": 4
     },
     "direction": {
      "UP": 38,
-     "DOWN": 25
+     "DOWN": 28
     },
     "type": {
-     "WAVE_C": 40,
-     "WAVE_3": 22,
-     "WAVE_5": 1
+     "WAVE_C": 45,
+     "WAVE_3": 21
     },
     "pattern": {
-     "ZIGZAG": 25,
-     "FLAT": 15,
-     "IMPULSE": 22,
-     "ENDING_DIAGONAL": 1
+     "ZIGZAG": 27,
+     "FLAT": 18,
+     "IMPULSE": 21
     },
     "failedSet": {
-     "G5": 38,
-     "G2": 25
+     "G5": 45,
+     "G2": 21
     },
     "rankPct": {
-     "0-10": 47,
-     "10-25": 16,
+     "0-10": 51,
+     "10-25": 15,
      "25-50": 0,
      "50-100": 0
     },
     "contextAgreement": {
-     "0": 26,
-     "1": 25,
-     "2": 12
+     "0": 29,
+     "1": 23,
+     "2": 14
     },
     "extendedMove": {
-     "UP 50-100%": 7,
-     "DOWN <50%": 8,
-     "DOWN 50-100%": 6,
+     "UP 50-100%": 8,
+     "DOWN <50%": 9,
      "UP 500-1000%": 7,
+     "DOWN 50-100%": 6,
      "UP <50%": 6,
-     "UP 250-500%": 9,
-     "UP 100-250%": 8,
+     "UP 250-500%": 11,
+     "UP 100-250%": 5,
      "UP >1000%": 1
     },
     "extremeMove": {
      "UP 50-100%": 4,
+     "UP >1000%": 6,
      "DOWN 50-100%": 1,
-     "UP >1000%": 5,
      "UP <50%": 3,
      "UP 500-1000%": 7,
-     "UP 100-250%": 9,
+     "UP 100-250%": 6,
      "DOWN <50%": 3,
-     "UP 250-500%": 3
+     "UP 250-500%": 4
     }
    },
    "candidates": {
-    "securities": 3823,
-    "entries": 16638,
+    "securities": 3843,
+    "entries": 16573,
     "perSecurity": {
-     "1": 230,
-     "2": 422,
-     "3": 538,
-     "4": 642,
-     "5": 564,
-     "6": 1427
+     "1": 258,
+     "2": 432,
+     "3": 542,
+     "4": 623,
+     "5": 595,
+     "6": 1393
     },
     "direction": {
-     "UP": 7633,
-     "DOWN": 9005
+     "UP": 7646,
+     "DOWN": 8927
     },
     "type": {
-     "WAVE_C": 11127,
-     "WAVE_3": 5026,
-     "WAVE_5": 485
+     "WAVE_C": 11064,
+     "WAVE_3": 5022,
+     "WAVE_5": 487
     },
     "failedSet": {
      "G2+G3": 1460,
-     "G2+G3+G4": 4482,
-     "G2+G3+G5": 844,
-     "G3+G4+G5": 1181,
-     "G2+G3+G4+G5": 2013,
-     "G2+G4+G5": 486,
-     "G3+G4": 3004,
-     "G4": 503,
-     "G2+G4": 559,
-     "G3+G5": 595,
-     "G3": 982,
-     "G4+G5": 319,
-     "G2+G5": 103,
-     "G5": 45,
-     "G2": 62
+     "G2+G3+G4": 4467,
+     "G2+G3+G5": 814,
+     "G2+G4+G5": 491,
+     "G3+G4+G5": 1165,
+     "G2+G3+G4+G5": 1991,
+     "G3+G4": 3016,
+     "G3": 980,
+     "G2+G4": 567,
+     "G3+G5": 584,
+     "G4": 517,
+     "G4+G5": 318,
+     "G2": 62,
+     "G2+G5": 100,
+     "G5": 41
     }
    }
   },
-  "splitResolved": 131,
-  "normalAlternative": 32,
-  "motiveAlternative": 11,
+  "splitResolved": 132,
+  "normalAlternative": 35,
+  "motiveAlternative": 10,
   "motiveDOWN": 8,
-  "motiveUP": 3,
-  "motiveHighUpside": 2,
+  "motiveUP": 2,
   "freshness": {
    "version": "data-freshness-1.0.0",
    "policy": {
@@ -234,8 +231,8 @@
     "systemic": false
    }
   },
-  "lifecycleEvents": 0,
-  "tracked": 478
+  "lifecycleEvents": 81,
+  "tracked": 484
  },
  "markets": {
   "count": 16,

@@ -1,15 +1,15 @@
 {
   "schema_version": 1,
-  "generated_at_utc": "2026-09-13T19:42:19+00:00",
+  "generated_at_utc": "2026-12-07T06:08:19+00:00",
   "versions": {
     "normalization_schema": "1.0.0",
-    "normalization_logic": "1.9.0",
-    "formula": "1.2.0",
+    "normalization_logic": "1.19.0",
+    "formula": "1.5.2",
     "provider_adapter": "sec-edgar-1.0.0",
-    "quality_rules": "1.0.0",
+    "quality_rules": "1.1.0",
     "metric_registry": {
       "schema_version": 1,
-      "mapping_version": "1.5.0"
+      "mapping_version": "1.10.0"
     }
   },
   "dataSource": {
@@ -22,30 +22,24 @@
   },
   "companies": [
     {
-      "ticker": "NVDA",
-      "securityId": "sec_NVDA",
-      "cik": "0001045810",
-      "name": "NVIDIA CORP",
-      "file": "canonical/NVDA.json",
-      "factCount": 925,
+      "ticker": "JPM",
+      "securityId": "sec_JPM",
+      "cik": "0000019617",
+      "name": "JPMORGAN CHASE & CO",
+      "file": "canonical/JPM.json",
+      "factCount": 554,
       "metricIds": [
         "accruals",
-        "capex",
-        "ebitda",
-        "freeCashFlow",
-        "grossProfit",
         "interestExpense",
-        "investedCapital",
-        "netDebt",
         "netIncome",
-        "operatingIncome",
         "revenue",
         "sharesOutstanding",
         "totalAssets",
         "totalEquity"
       ],
-      "suppressedCells": 4,
+      "suppressedCells": 0,
       "annualYearsExamined": [
+        2015,
         2016,
         2017,
         2018,
@@ -56,10 +50,10 @@
         2023,
         2024,
         2025,
-        2026,
-        2027
+        2026
       ],
       "quarterlyYears": [
+        2006,
         2007,
         2008,
         2009,
@@ -79,8 +73,67 @@
         2023,
         2024,
         2025,
-        2026,
-        2027
+        2026
+      ]
+    },
+    {
+      "ticker": "XOM",
+      "securityId": "sec_XOM",
+      "cik": "0000034088",
+      "name": "EXXON MOBIL CORP",
+      "file": "canonical/XOM.json",
+      "factCount": 1082,
+      "metricIds": [
+        "accruals",
+        "capex",
+        "ebitda",
+        "freeCashFlow",
+        "interestExpense",
+        "investedCapital",
+        "netDebt",
+        "netIncome",
+        "revenue",
+        "sharesOutstanding",
+        "totalAssets",
+        "totalEquity"
+      ],
+      "suppressedCells": 2,
+      "annualYearsExamined": [
+        2015,
+        2016,
+        2017,
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
+      ],
+      "quarterlyYears": [
+        2006,
+        2007,
+        2008,
+        2009,
+        2010,
+        2011,
+        2012,
+        2013,
+        2014,
+        2015,
+        2016,
+        2017,
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
       ]
     },
     {
@@ -89,7 +142,7 @@
       "cik": "0000320193",
       "name": "Apple Inc.",
       "file": "canonical/AAPL.json",
-      "factCount": 1043,
+      "factCount": 1075,
       "metricIds": [
         "accruals",
         "capex",
@@ -151,7 +204,7 @@
       "cik": "0000789019",
       "name": "MICROSOFT CORP",
       "file": "canonical/MSFT.json",
-      "factCount": 1007,
+      "factCount": 1029,
       "metricIds": [
         "accruals",
         "capex",
@@ -170,7 +223,6 @@
       ],
       "suppressedCells": 0,
       "annualYearsExamined": [
-        2015,
         2016,
         2017,
         2018,
@@ -181,7 +233,8 @@
         2023,
         2024,
         2025,
-        2026
+        2026,
+        2027
       ],
       "quarterlyYears": [
         2007,
@@ -203,87 +256,35 @@
         2023,
         2024,
         2025,
-        2026
+        2026,
+        2027
       ]
     },
     {
-      "ticker": "JPM",
-      "securityId": "sec_JPM",
-      "cik": "0000019617",
-      "name": "JPMORGAN CHASE & CO",
-      "file": "canonical/JPM.json",
-      "factCount": 619,
-      "metricIds": [
-        "accruals",
-        "interestExpense",
-        "netIncome",
-        "revenue",
-        "sharesOutstanding",
-        "totalAssets",
-        "totalEquity"
-      ],
-      "suppressedCells": 0,
-      "annualYearsExamined": [
-        2015,
-        2016,
-        2017,
-        2018,
-        2019,
-        2020,
-        2021,
-        2022,
-        2023,
-        2024,
-        2025,
-        2026
-      ],
-      "quarterlyYears": [
-        2006,
-        2007,
-        2008,
-        2009,
-        2010,
-        2011,
-        2012,
-        2013,
-        2014,
-        2015,
-        2016,
-        2017,
-        2018,
-        2019,
-        2020,
-        2021,
-        2022,
-        2023,
-        2024,
-        2025,
-        2026
-      ]
-    },
-    {
-      "ticker": "XOM",
-      "securityId": "sec_XOM",
-      "cik": "0000034088",
-      "name": "EXXON MOBIL CORP",
-      "file": "canonical/XOM.json",
-      "factCount": 847,
+      "ticker": "NVDA",
+      "securityId": "sec_NVDA",
+      "cik": "0001045810",
+      "name": "NVIDIA CORP",
+      "file": "canonical/NVDA.json",
+      "factCount": 1001,
       "metricIds": [
         "accruals",
         "capex",
+        "ebitda",
         "freeCashFlow",
+        "grossProfit",
         "interestExpense",
         "investedCapital",
         "netDebt",
         "netIncome",
+        "operatingIncome",
         "revenue",
         "sharesOutstanding",
         "totalAssets",
         "totalEquity"
       ],
-      "suppressedCells": 2,
+      "suppressedCells": 4,
       "annualYearsExamined": [
-        2015,
         2016,
         2017,
         2018,
@@ -294,10 +295,10 @@
         2023,
         2024,
         2025,
-        2026
+        2026,
+        2027
       ],
       "quarterlyYears": [
-        2006,
         2007,
         2008,
         2009,
@@ -317,7 +318,8 @@
         2023,
         2024,
         2025,
-        2026
+        2026,
+        2027
       ]
     }
   ]

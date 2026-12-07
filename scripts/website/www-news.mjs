@@ -30,11 +30,14 @@ const NEWS = path.join(LANDING, "news");
 const ARTIKEL = path.join(ROOT, "products/insights/artikel");
 // Ladezeit (07.12.2026): Das LCP von /news/ folgt den Bytes des 800-px-Bühnenbilds (Monitor 23.11.–07.12., 4×: 17 KB → 1,15 s,
 // 37 KB → 1,25 s, 62 KB → 1,5 s, 69 KB → 1,7 s, 91–95 KB → 2,1 s; Ziel 1,55 s). Detailreiche Bilder (Collagen) kamen bei
-// Qualität 72 auf 69–95 KB. Deshalb ein Byte-Budget je Breite: Qualität in Stufen senken, bis das Bild hineinpasst, höchstens bis 40.
+// Qualität 72 auf 69–95 KB. Deshalb ein Byte-Budget je Breite: erst die Qualität in Stufen senken (höchstens bis 50; bei 40 zeigten
+// dunkle Verläufe Blöcke, Steuerung 07.12.), dann bei Qualität 50 die Breite (×0,9, ×0,8, ×0,7). Die Variante bleibt unter ihrem
+// Namen und w-Deskriptor (800w/640w); der Browser zieht sie auf die Box der Seite, eine schmalere Fassung wird nur etwas weicher.
 // Die Fassung steht im Hash des Dateinamens, damit eine neue Regel nie eine alte Verkleinerung unter gleichem Namen behält.
 export const VARIANT_BUDGET = { 800: 40000, 640: 26000 };
-export const VARIANT_QUALITIES = [72, 64, 56, 48, 40];
-const VARIANT_VERSION = "budget-1";
+export const VARIANT_QUALITIES = [72, 64, 56, 50];
+export const VARIANT_SCALES = [0.9, 0.8, 0.7];
+const VARIANT_VERSION = "budget-2";
 const variantHash = (buf) => crypto.createHash("sha1").update(buf).update(VARIANT_VERSION).digest("hex").slice(0, 8);
 
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
@@ -251,14 +254,15 @@ export function syncWww({ check = false } = {}) {
   return stale;
 }
 
-/** Verkleinert auf `width` px Breite mit der höchsten Qualitätsstufe, die ins Byte-Budget passt (sonst die niedrigste Stufe). */
+/** Verkleinert auf `width` px Breite: höchste Qualitätsstufe, die ins Byte-Budget passt; sonst bei der untersten Qualität
+ *  die größte Breitenstufe, die passt; sonst die kleinste Stufe. Gibt { q, width } der gewählten Fassung zurück. */
 export function verkleinere(src, dest, width) {
   const budget = VARIANT_BUDGET[width] ?? Infinity;
-  for (const q of VARIANT_QUALITIES) {
-    execFileSync("convert", [src, "-resize", `${width}x`, "-strip", "-sampling-factor", "4:2:0", "-quality", String(q), dest]);
-    if (fs.statSync(dest).size <= budget) return q;
-  }
-  return VARIANT_QUALITIES.at(-1);
+  const enc = (w, q) => { execFileSync("convert", [src, "-resize", `${w}x`, "-strip", "-sampling-factor", "4:2:0", "-quality", String(q), dest]); return fs.statSync(dest).size <= budget; };
+  for (const q of VARIANT_QUALITIES) if (enc(width, q)) return { q, width };
+  const q = VARIANT_QUALITIES.at(-1);
+  for (const f of VARIANT_SCALES) { const w = Math.round(width * f); if (enc(w, q)) return { q, width: w }; }
+  return { q, width: Math.round(width * VARIANT_SCALES.at(-1)) };
 }
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
