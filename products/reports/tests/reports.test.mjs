@@ -2,6 +2,7 @@
 //   RP-1  Erzeuger: Schema, eigene Rechnung nur in Grenzen, Kurse nur als Form, nichts erfunden
 //   RP-2  Rechenkern: Rezept filtert und sortiert, Link trägt das Rezept, Watchlist ist die gemeinsame Liste im Gerät
 //   RP-3  Seite: Rahmen, Reihenfolge der Skripte, PDF-Regeln nur in #pdf, Release-Bau schreibt den Datenstand
+//   RP-5  PDF nur im Leser der App (Owner 07.12.2026): Vollbild, kein Drucken, kein Speichern als Datei, kein Teilen
 //   RP-4  Wortwahl: keine Empfehlung, kein Kursziel, kein Signal
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -77,7 +78,6 @@ test('RP-3 · Seite: Rahmen, Skript-Reihenfolge, PDF-Regeln nur in #pdf, Release
   assert.match(read('reports/app.js'), /if \(!V\) \{[^}]*Reports sind gerade nicht erreichbar/, 'ohne Datenstand eine Meldung, kein Fehler');
   const pdf = read('reports/pdf.css').replace(/\/\*.*?\*\//gs, '').replace(/@(font-face|page)[^{]*\{[^}]*\}/g, '').replace(/@media[^{]*\{/g, '');
   for (const m of pdf.matchAll(/(^|\})\s*([^@{}][^{}]*)\{/g)) for (const sel of m[2].split(',')) if (sel.trim()) assert.ok(sel.trim().startsWith('#pdf'), 'PDF-Regel außerhalb von #pdf: ' + sel.trim());
-  assert.match(read('reports/app.css'), /@media print\{body>\*:not\(#pdf\)\{display:none!important\}/);
   const rel = read('scripts/vu2/build-release.mjs');
   assert.match(rel, /writeReportData\(\{root,universe:resolve\(output,'screener\/data\/universe-US_REAL\.json'\),out:resolve\(output,'reports\/data'\)/);
   assert.match(read('.gitignore'), /^reports\/data\/$/m, 'der Datenstand entsteht im Release-Bau und wird nie committet');
@@ -88,4 +88,16 @@ test('RP-4 · Wortwahl: keine Empfehlung, kein Kursziel, kein Signal', () => {
     const t = read(f).replace(/keine Empfehlung|Keine Anlageberatung, keine Empfehlung|kein Kursziel|keine Kursziele/gi, '');
     assert.ok(!/Empfehlung|Kursziel|Kaufsignal|Verkaufssignal|\bSignal\b|kaufenswert|unterbewertet|Geheimtipp/i.test(t), f + ': Wortwahl nach docs/legal/WORTWAHL.md');
   }
+});
+
+test('RP-5 · PDF nur im Vollbild-Leser der App: kein Drucken, kein Speichern als Datei, kein Teilen', () => {
+  const app = read('reports/app.js'), css = read('reports/app.css'), pdf = read('reports/pdf.css'), core = read('reports/core.js');
+  assert.ok(!/window\.print\(|navigator\.share|clipboard|download=/.test(app + core), 'kein Druck-, Teilen- oder Download-Weg');
+  assert.ok(!/PDF sichern|Link teilen|Als PDF</.test(app), 'keine Knöpfe zum Sichern oder Teilen');
+  assert.match(css, /@media print\{body>\*\{display:none!important\}html,body\{[^}]*\}body::after\{content:"[^"]*in der App/, 'Druck zeigt nur einen Hinweis');
+  assert.ok(!/@media print/.test(pdf), 'pdf.css hat kein Druck-Layout mehr');
+  assert.match(css, /body\.pv #pdf\{[^}]*position:fixed;inset:0;z-index:2147483000/, 'Leser deckt den ganzen Bildschirm samt Kopf und Dock');
+  assert.match(css, /body\.pv #pdf \.rd-zm a\{pointer-events:none\}/, 'Verweise in den Seiten führen im Leser nicht weg');
+  for (const id of ['rdx', 'rdp', 'rdn', 'rdtrack']) assert.ok(app.includes(id), 'Leser-Teil ' + id);
+  assert.ok(!/In der App öffnen|Rezept dieses Reports/.test(core), 'keine Hinweise für weitergegebene PDFs');
 });

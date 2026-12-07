@@ -16,7 +16,7 @@
     rep: '<path d="M6 3h9l4 4v14H6z"/><path d="M9 17v-3M12 17v-6M15 17v-4"/>', search: '<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',
     user: '<circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 15-5 16 0"/>', back: '<path d="M15 5l-7 7 7 7"/>', chev: '<path d="M9 5l7 7-7 7"/>', down: '<path d="M6 9l6 6 6-6"/>',
     heart: '<path d="M12 21s-7.5-4.600-9.300-9.400C1.400 8 3.600 4.500 7 4.500c2 0 3.700 1.100 5 3 1.300-1.900 3-3 5-3 3.400 0 5.600 3.500 4.300 7.100C19.500 16.400 12 21 12 21z"/>',
-    share: '<path d="M12 15V3M7 8l5-5 5 5M5 13v7h14v-7"/>', pdf: '<path d="M12 3v12M7 10l5 5 5-5M5 21h14"/>', dice: '<rect x="4" y="4" width="16" height="16" rx="4"/><circle cx="9" cy="9" r=".8" fill="currentColor"/><circle cx="15" cy="15" r=".8" fill="currentColor"/><circle cx="15" cy="9" r=".8" fill="currentColor"/><circle cx="9" cy="15" r=".8" fill="currentColor"/>',
+    share: '<path d="M12 15V3M7 8l5-5 5 5M5 13v7h14v-7"/>', pdf: '<path d="M3 5.5C5.5 4 8.5 4 12 6c3.5-2 6.5-2 9-.5V19c-2.5-1.5-5.5-1.5-9 .5-3.5-2-6.5-2-9-.5z"/><path d="M12 6v13.5"/>', full: '<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>', prev: '<path d="M15 5l-7 7 7 7"/>', dice: '<rect x="4" y="4" width="16" height="16" rx="4"/><circle cx="9" cy="9" r=".8" fill="currentColor"/><circle cx="15" cy="15" r=".8" fill="currentColor"/><circle cx="15" cy="9" r=".8" fill="currentColor"/><circle cx="9" cy="15" r=".8" fill="currentColor"/>',
     x: '<path d="M6 6l12 12M18 6L6 18"/>', home: '<path d="M3 11l9-8 9 8v9a1 1 0 01-1 1h-5v-6h-6v6H4a1 1 0 01-1-1z"/>', disc: '<circle cx="12" cy="12" r="9"/><path d="M15.500 8.500l-2 5-5 2 2-5z"/>',
     layers: '<path d="M12 3l9 5-9 5-9-5z"/><path d="M3 12.500l9 5 9-5M3 17l9 5 9-5"/>', news: '<rect x="4" y="4" width="14" height="16" rx="2"/><path d="M8 9h6M8 13h6M8 17h3M18 8h2v10a2 2 0 01-2 2"/>',
     ki: '<path d="M12 2l2.200 7.800L22 12l-7.800 2.200L12 22l-2.200-7.800L2 12l7.800-2.200z" fill="currentColor"/>', grid: '<rect x="4" y="4" width="6.500" height="6.500" rx="2"/><rect x="13.500" y="4" width="6.500" height="6.500" rx="2"/><rect x="4" y="13.500" width="6.500" height="6.500" rx="2"/><rect x="13.500" y="13.500" width="6.500" height="6.500" rx="2"/>',
@@ -126,7 +126,7 @@
     var a = r.all, s = d[3], rc = recipe(s), sf = rc.s[0], go = link('r', s);
     var top = r.rows.slice(0, 3).map(function (i, n) { return '<span class="hr"><b>' + (n + 1) + '</b>' + logo(i, 's') + '<span>' + esc(C.n[i]) + '</span><em>' + V.fmt(sf, C[sf][i]) + '</em></span>'; }).join('');
     return '<section class="hero h2v"><div class="eb">Report des Tages · ' + esc(d[0]) + '</div><a class="desk" href="' + go + '"><span class="sh3 s3"></span><span class="sh3 s2"></span><span class="sh3 s1"><span class="k"><i></i>Vision Universe · Report</span><span class="tg">Heute neu</span><span class="tt">' + esc(d[1]) + '</span><span class="nn"><b>' + a.length + '</b>Aktien</span>' + top + '</span></a>' +
-      '<h1>' + esc(d[2]) + '</h1><div class="cta2"><a class="btn tap go" href="' + go + '">Aufschlagen</a><a class="rnd tap" href="' + link('p', s) + '" aria-label="Als PDF">' + sv(I.pdf, 20) + '</a><button class="rnd tap" id="dice" aria-label="Überrasch mich">' + sv(I.dice, 20) + '</button></div></section>';
+      '<h1>' + esc(d[2]) + '</h1><div class="cta2"><a class="btn tap go" href="' + go + '">Aufschlagen</a><a class="rnd tap" href="' + link('p', s) + '" aria-label="PDF ansehen">' + sv(I.pdf, 20) + '</a><button class="rnd tap" id="dice" aria-label="Überrasch mich">' + sv(I.dice, 20) + '</button></div></section>';
   }
   function home(keep) {
     document.body.className = ''; view = 'home';
@@ -180,7 +180,7 @@
       h += '<div class="px mt16"><div class="tile fl g12"><span class="f1"><b style="display:block">Wie viele im Report?</b><span class="sm mut">Die Rangliste und das PDF zeigen die ersten ' + rows.length + '.</span></span>' + [10, 25, 50].map(function (n) { return '<button class="tab' + ((S.n || 25) === n ? ' on' : '') + '" data-n="' + n + '">' + n + '</button>'; }).join('') + '</div></div>';
     }
     h += '<p class="legal">Trefferliste nach den eingestellten Regeln. Keine Anlageberatung, keine Empfehlung. Kurslinien zeigen den Verlauf über ein Jahr.</p>';
-    var act = '<div class="act"><a class="btn tap" href="' + link('p', S) + '">' + sv(I.pdf, 18) + 'Als PDF</a><a class="btn ol tap" href="' + link('b', S) + '">' + sv(I.tune, 18) + 'Anpassen</a><button class="rnd tap' + (saved ? ' on' : '') + '" id="keep" aria-label="Merken">' + sv(I.heart, 20) + '</button></div>';
+    var act = '<div class="act"><a class="btn tap" href="' + link('p', S) + '">' + sv(I.pdf, 18) + 'PDF ansehen</a><a class="btn ol tap" href="' + link('b', S) + '">' + sv(I.tune, 18) + 'Anpassen</a><button class="rnd tap' + (saved ? ' on' : '') + '" id="keep" aria-label="Merken">' + sv(I.heart, 20) + '</button></div>';
     paint('bleed acts', hdr('Report'), h, act, keep);
   }
   function isSaved() { var e = V.enc(S); return store.get('vu-rs-shelf', []).some(function (s) { return V.enc(s) === e; }); }
@@ -243,15 +243,89 @@
     }).join('') + '</div><button class="btn ol mt16" data-rm="' + id + '" style="width:100%">Bedingung entfernen</button>');
   }
 
-  /* ---------- PDF ---------- */
+  /* ---------- PDF: Vollbild-Leser in der App (Owner 07.12.2026) ----------
+     Das PDF wird nur in der App gelesen, wie ein Heft im Kiosk-Leser: Seiten im Vollbild, wischen,
+     doppelt tippen oder mit zwei Fingern vergrößern. Kein Speichern als Datei, kein Drucken, kein Teilen. */
+  var RD = null;
   function pdfView() {
     view = 'p'; var rc = recipe(S); R = V.pdf(rc);
-    var n = document.querySelectorAll('#pdf .page').length;
-    var h = '<section class="pvh">' + back(link('r', S), 'Zum Report') + '<div class="kick2"><span class="pill up">PDF</span><span>' + n + ' Seiten · A4</span></div><h2 class="mt8" style="font-size:22px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">' + esc(rc.t) + '</h2></section>';
-    var act = '<div class="act"><button class="btn tap" id="print">' + sv(I.pdf, 18) + 'PDF sichern</button><button class="btn ol tap" id="share">' + sv(I.share, 18) + 'Link teilen</button></div>';
-    paint('acts', hdr('PDF'), h, act, false);
-    document.body.className = 'pv'; window.dispatchEvent(new Event('resize'));
+    paint('pvs', hdr('PDF'), '', '', false);
+    document.body.className = 'pv';
+    reader(rc);
   }
+  function reader(rc) {
+    var box = $('#pdf'), sh = $('#pdf .sheets'); if (!sh) return;
+    var pages = [].slice.call(sh.querySelectorAll('.page')), n = pages.length;
+    var track = document.createElement('div'); track.className = 'rd-track'; track.id = 'rdtrack';
+    pages.forEach(function (pg) { var slot = document.createElement('div'), zm = document.createElement('div'); slot.className = 'rd-slot'; zm.className = 'rd-zm'; zm.appendChild(pg); slot.appendChild(zm); track.appendChild(slot); });
+    sh.innerHTML = ''; sh.appendChild(track);
+    var fs = document.fullscreenEnabled || document.webkitFullscreenEnabled;
+    box.insertAdjacentHTML('afterbegin',
+      '<div class="rd-top"><button class="rd-b" id="rdx" aria-label="PDF schließen">' + sv(I.x, 20) + '</button>' +
+      '<div class="rd-t"><b>' + esc(rc.t) + '</b><span>Vision Universe Report · Stand ' + V.dateDe(D.asOf) + '</span></div>' +
+      (fs ? '<button class="rd-b" id="rdfs" aria-label="Ganzer Bildschirm">' + sv(I.full, 19) + '</button>' : '<span class="rd-sp"></span>') + '</div>' +
+      '<button class="rd-nav prev" id="rdp" aria-label="Vorherige Seite">' + sv(I.prev, 22, 2.4) + '</button>' +
+      '<button class="rd-nav next" id="rdn" aria-label="Nächste Seite">' + sv(I.chev, 22, 2.4) + '</button>' +
+      '<div class="rd-bot"><span class="rd-c" id="rdc">1 / ' + n + '</span><span class="rd-dots">' + pages.map(function (_, i) { return '<i' + (i ? '' : ' class="on"') + '></i>'; }).join('') + '</span><span class="rd-h">' + (matchMedia('(hover:hover)').matches ? 'Doppelklick zum Vergrößern · Pfeiltasten blättern' : 'Doppelt tippen zum Vergrößern') + '</span></div>');
+    box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', 'PDF: ' + rc.t);
+    RD = { track: track, slots: [].slice.call(track.children), z: pages.map(function () { return 1; }), at: 0, n: n };
+    track.addEventListener('scroll', function () { if (!RD) return; var i = Math.round(track.scrollLeft / Math.max(1, track.clientWidth)); if (i !== RD.at) { unzoom(RD.at); RD.at = i; rdCount(); } }, { passive: true });
+    RD.slots.forEach(function (slot, i) { pinch(slot, i); });
+    rlay(); rdCount();
+  }
+  function rdCount() {
+    if (!RD) return; $('#rdc').textContent = (RD.at + 1) + ' / ' + RD.n;
+    [].forEach.call(document.querySelectorAll('#pdf .rd-dots i'), function (e, i) { e.className = i === RD.at ? 'on' : ''; });
+    $('#rdp').disabled = RD.at === 0; $('#rdn').disabled = RD.at === RD.n - 1;
+  }
+  /* Seite einpassen: ganze Seite sichtbar (wie im Heft-Leser), Leisten bleiben frei */
+  function rbase(slot) {
+    var pg = slot.querySelector('.page'), cs = getComputedStyle($('#pdf'));
+    var top = parseFloat(cs.getPropertyValue('--rd-top')) || 64, bot = parseFloat(cs.getPropertyValue('--rd-bot')) || 54;
+    return Math.min((slot.clientWidth - 16) / pg.offsetWidth, (slot.clientHeight - top - bot - 8) / pg.offsetHeight);
+  }
+  function zset(i, z, cx, cy) {
+    var slot = RD.slots[i], zm = slot.firstChild, pg = zm.firstChild;
+    var old = RD.z[i], b = rbase(slot), k = b * z, ok = b * old;
+    var ax = cx == null ? slot.clientWidth / 2 : cx, ay = cy == null ? slot.clientHeight / 2 : cy;
+    var px = (slot.scrollLeft + ax - zm.offsetLeft) / ok, py = (slot.scrollTop + ay - zm.offsetTop) / ok;
+    RD.z[i] = z;
+    zm.style.width = pg.offsetWidth * k + 'px'; zm.style.height = pg.offsetHeight * k + 'px';
+    pg.style.transform = 'scale(' + k + ')';
+    slot.classList.toggle('zoom', z > 1.01); $('#pdf').classList.toggle('zoomed', RD.z.some(function (v) { return v > 1.01; }));
+    if (z > 1.01) { slot.scrollLeft = px * k + zm.offsetLeft - ax; slot.scrollTop = py * k + zm.offsetTop - ay; }
+  }
+  function unzoom(i) { if (RD && RD.z[i] > 1.01) zset(i, 1); }
+  function rlay() { if (!RD) return; RD.slots.forEach(function (_, i) { zset(i, RD.z[i]); }); RD.track.scrollLeft = RD.at * RD.track.clientWidth; }
+  function rgo(i) { if (!RD) return; i = Math.max(0, Math.min(RD.n - 1, i)); unzoom(RD.at); RD.track.scrollTo({ left: i * RD.track.clientWidth, behavior: 'smooth' }); }
+  /* Zwei Finger vergrößern, doppelt tippen wechselt zwischen ganzer Seite und 2,5-fach, einfach tippen blendet die Leisten aus */
+  function pinch(slot, i) {
+    var g = null, tap = 0, tx = 0, ty = 0, single = null;
+    var dist = function (t) { return Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY); };
+    var rel = function (x, y) { var r = slot.getBoundingClientRect(); return [x - r.left, y - r.top]; };
+    slot.addEventListener('touchstart', function (e) { if (e.touches.length === 2) { var m = rel((e.touches[0].clientX + e.touches[1].clientX) / 2, (e.touches[0].clientY + e.touches[1].clientY) / 2); g = { d: dist(e.touches), z: RD.z[i], x: m[0], y: m[1] }; } }, { passive: true });
+    slot.addEventListener('touchmove', function (e) { if (!g || e.touches.length !== 2) return; e.preventDefault(); zset(i, Math.max(1, Math.min(4, g.z * dist(e.touches) / g.d)), g.x, g.y); }, { passive: false });
+    slot.addEventListener('touchend', function (e) { if (e.touches.length < 2) g = null; });
+    slot.addEventListener('click', function (e) {
+      if (e.target.closest('a')) return;
+      var now = Date.now(), p = rel(e.clientX, e.clientY);
+      if (now - tap < 320 && Math.abs(e.clientX - tx) < 30 && Math.abs(e.clientY - ty) < 30) { clearTimeout(single); tap = 0; return zset(i, RD.z[i] > 1.01 ? 1 : 2.5, p[0], p[1]); }
+      tap = now; tx = e.clientX; ty = e.clientY;
+      single = setTimeout(function () { $('#pdf').classList.toggle('calm'); }, 320);
+    });
+  }
+  function closeReader() {
+    if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen(); else if (document.webkitFullscreenElement && document.webkitExitFullscreen) document.webkitExitFullscreen();
+    nav(link('r', S));
+  }
+  function leaveReader() {
+    if (!RD) return; RD = null; var box = $('#pdf');
+    box.className = ''; box.removeAttribute('role'); box.setAttribute('aria-label', 'PDF'); box.innerHTML = '';
+  }
+  window.addEventListener('resize', function () { if (RD) setTimeout(rlay, 60); });
+  document.addEventListener('gesturestart', function (e) { if (RD) e.preventDefault(); });
+  document.addEventListener('contextmenu', function (e) { if (e.target.closest('#pdf')) e.preventDefault(); });
+  document.addEventListener('dragstart', function (e) { if (e.target.closest('#pdf')) e.preventDefault(); });
   function develop(s) { var d = $('#dev'); d.classList.add('on'); buzz(20); setTimeout(function () { d.classList.remove('on'); nav(link('p', s)); }, 1100); }
 
   /* ---------- Überrasch mich: zufälliger Ort und zwei bis drei Bedingungen mit 5 bis 60 Treffern ---------- */
@@ -275,8 +349,10 @@
     var t = e.target.closest('button,[data-wo],[data-lens]'); if (e.target.id === 'sheetbg') return closeSheet(); if (!t) return;
     var d = t.dataset;
     if (t.id === 'dice' || t.id === 'dice2') return dice();
-    if (t.id === 'print') { document.title = recipe(S).t + ' · Vision Universe Report'; window.print(); return; }
-    if (t.id === 'share') { try { navigator.clipboard.writeText(location.href); } catch (x) { } return toast('Link kopiert'); }
+    if (t.id === 'rdx') return closeReader();
+    if (t.id === 'rdp') return rgo(RD.at - 1);
+    if (t.id === 'rdn') return rgo(RD.at + 1);
+    if (t.id === 'rdfs') { var fe = $('#pdf'); if (document.fullscreenElement || document.webkitFullscreenElement) { if (document.exitFullscreen) document.exitFullscreen(); else document.webkitExitFullscreen(); } else if (fe.requestFullscreen) fe.requestFullscreen().catch(function () {}); else if (fe.webkitRequestFullscreen) fe.webkitRequestFullscreen(); return; }
     if (t.id === 'keep') { var sh = store.get('vu-rs-shelf', []), en = V.enc(S), at = -1; sh.forEach(function (s, k) { if (V.enc(s) === en) at = k; }); if (at >= 0) { sh.splice(at, 1); toast('Entfernt'); } else { var c = clone(S); c.t = recipe(S).t; sh.unshift(c); toast('Gemerkt unter „Meine Reports“'); buzz(20); } store.set('vu-rs-shelf', sh.slice(0, 24)); t.classList.toggle('on', at < 0); return; }
     if (d.go) { var sec = document.getElementById(d.go); if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
     if (d.del != null) { var a = store.get('vu-rs-shelf', []); a.splice(+d.del, 1); store.set('vu-rs-shelf', a); return home(); }
@@ -291,10 +367,12 @@
   });
   document.addEventListener('click', function (e) { var a = e.target.closest('a[href^="#/"]'); if (!a) return; var h = a.getAttribute('href'); if (h.indexOf('#/p/') === 0 && view !== 'p') { e.preventDefault(); return develop(V.dec(h.slice(4))); } });
   document.addEventListener('focusout', function (e) { if (e.target.id !== 'title' || !S) return; var t = e.target.textContent.trim(); if (t && t !== recipe(S).t) { S.t = t.slice(0, 70); mark(link('r', S)); V.pdf(recipe(S)); } });
-  document.addEventListener('keydown', function (e) { if (e.target.id === 'title' && e.key === 'Enter') { e.preventDefault(); e.target.blur(); } if (e.key === 'Escape') closeSheet(); });
+  document.addEventListener('keydown', function (e) { if (e.target.id === 'title' && e.key === 'Enter') { e.preventDefault(); e.target.blur(); } if (RD) { if (e.key === 'ArrowRight' || e.key === 'PageDown') { e.preventDefault(); rgo(RD.at + 1); } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); rgo(RD.at - 1); } else if (e.key === 'Escape' && !document.fullscreenElement) closeReader(); return; } if (e.key === 'Escape') closeSheet(); });
+  /* Drucken ist nicht vorgesehen: Strg+P zeigt nur einen Hinweis (app.css, @media print) */
+  document.addEventListener('keydown', function (e) { if ((e.ctrlKey || e.metaKey) && (e.key === 'p' || e.key === 's')) { e.preventDefault(); toast('Reports liest du hier in der App'); } });
 
   function route() {
-    closeSheet();
+    closeSheet(); leaveReader();
     if (window.VUNavigation && window.VUNavigation.dock) window.VUNavigation.dock({}); /* Dock ist Opt-in des Rahmens */
     var m = location.hash.match(/^#\/([rbp])\/(.+)$/), s = m && V.dec(m[2]);
     if (!s || !s.L) { S = null; home(); var sec = { '#/themen': 'sec-themen', '#/meine': 'sec-meine', '#/beliebt': 'sec-beliebt', '#/quant': 'sec-quant' }[location.hash], el = sec && document.getElementById(sec); if (el) el.scrollIntoView({ block: 'start' }); return; }
