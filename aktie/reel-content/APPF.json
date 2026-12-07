@@ -1,0 +1,47 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "APPF",
+  "stand": "2026-12-06",
+  "hook": "Die Software ist hier fast nur die *Eintrittskarte*.",
+  "satz": "Software für Hausverwalter in den USA, die vor allem an Zahlungen, Mieter-Prüfungen und Versicherungen rund um die Wohnung verdient.",
+  "karte": "Software für Hausverwaltungen",
+  "bausteine": [
+    { "icon": "home", "name": "Verwaltung" },
+    { "icon": "card", "name": "Zahlungen" },
+    { "icon": "shield", "name": "Absicherung" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Zusatzdienste", "icon": "card", "anteil": 76, "text": "Online-Mietzahlungen, Mieter-Prüfung und Absicherung, abgerechnet nach Nutzung. 721,5 Mio. $." },
+      { "name": "Software-Abo", "icon": "cloud", "anteil": 22, "text": "Feste Gebühr für die Verwaltungssoftware (Core Solutions). 211,5 Mio. $." },
+      { "name": "Sonstiges", "icon": "dots", "anteil": 2, "text": "Übrige Erlöse, zusammen 17,8 Mio. $." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent vom Umsatz bringt die eigentliche Software-Grundgebühr?",
+    "antwort": 22,
+    "einheit": "%",
+    "text": "Nur 211,5 von 950,8 Mio. $ kamen 2025 aus der Grundgebühr. Gut drei Viertel brachten Zusatzdienste wie Zahlungen."
+  },
+  "staerken": [
+    { "icon": "up", "titel": "Wachsende Wohnungszahl", "kurz": "9,4 Mio. Einheiten auf der Plattform.", "text": "Ende 2025 wurden rund 9,4 Millionen Wohneinheiten über AppFolio verwaltet, 8 % mehr als ein Jahr zuvor." },
+    { "icon": "loop", "titel": "Erlöse wachsen mit Nutzung", "kurz": "Jede Mietzahlung bringt Gebühren.", "text": "Zusatzdienste wie Online-Zahlungen und Mieter-Prüfung brachten 2025 rund 722 Mio. $ und damit gut drei Viertel des Umsatzes." },
+    { "icon": "lock", "titel": "Hohe Wechselkosten", "kurz": "Verwaltung läuft komplett im System.", "text": "Buchhaltung, Mieterkontakt und Zahlungen laufen über dieselbe Software. Ein Wechsel kostet Hausverwalter Zeit und Aufwand." }
+  ],
+  "risiken": [
+    { "icon": "home", "titel": "Abhängig vom US-Mietmarkt", "kurz": "Fast das ganze Geschäft in den USA.", "text": "Weniger Umzüge, weniger Neuvermietungen oder Probleme bei Vermietern bremsen Zusatzdienste wie Mieter-Prüfung und Zahlungen." },
+    { "icon": "users", "titel": "Starke Konkurrenz", "kurz": "Andere Anbieter werben um Verwalter.", "text": "Verwaltungssoftware bieten auch andere große Anbieter an. Um Kunden zu halten, muss AppFolio laufend in neue Funktionen investieren." },
+    { "icon": "lock", "titel": "Sensible Daten", "kurz": "Zahlungen und Mieterdaten im System.", "text": "Die Plattform verarbeitet Kontodaten und persönliche Angaben von Mietern. Datenpannen oder strengere Regeln können teuer werden." }
+  ],
+  "quiz": {
+    "frage": "Womit verdient AppFolio das meiste Geld?",
+    "optionen": ["Software-Grundgebühr", "Zusatzdienste", "Beratung"],
+    "richtig": 1,
+    "text": "Zusatzdienste wie Zahlungen und Mieter-Prüfung brachten 2025 rund 76 % des Umsatzes."
+  },
+  "belege": [
+    { "titel": "AppFolio: Ergebnisse viertes Quartal und Geschäftsjahr 2025 (SEC 8-K, Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/1433195/000143319526000006/appfq42025exhibit991.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Nasdaq: AppFolio, Inc. Announces Fourth Quarter and Fiscal Year 2025 Financial Results", "url": "https://www.nasdaq.com/press-release/appfolio-inc-announces-fourth-quarter-and-fiscal-year-2025-financial-results-2026-01", "abgerufen": "2026-12-06" }
+  ]
+}
