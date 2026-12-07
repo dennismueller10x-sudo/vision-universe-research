@@ -1,0 +1,56 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "NNBR",
+  "stand": "2026-12-06",
+  "hook": "Winzige Metallteile, ohne die *Lenkung* und Bremse nicht funktionieren.",
+  "satz": "Ein Zulieferer aus North Carolina, der hochpräzise Metallteile für Autos, Stromnetze, Medizintechnik und Industrie fertigt.",
+  "karte": "Präzisionsteile für Autos und Strom",
+  "bausteine": [
+    { "icon": "gear", "name": "Metallteile" },
+    { "icon": "car", "name": "Autozulieferer" },
+    { "icon": "bolt", "name": "Elektrotechnik" }
+  ],
+  "segmente": {
+    "gj": 2025,
+    "einheit": "Mio. $",
+    "items": [
+      { "name": "Mobile Solutions", "icon": "car", "umsatz": 244.0, "gewinn": -8.0, "text": "Teile für Lenkung, Bremsen, Getriebe und Einspritzung. 244,0 Mio. $ Umsatz, 8,0 Mio. $ operativer Verlust." },
+      { "name": "Power Solutions", "icon": "bolt", "umsatz": 178.6, "gewinn": 10.3, "text": "Kontakte, Stecker und Stanzteile für Strom, Luftfahrt und Medizin. 178,6 Mio. $ Umsatz, 10,3 Mio. $ Gewinn." }
+    ]
+  },
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Auto und Nutzfahrzeug", "icon": "car", "anteil": 58, "text": "Bauteile für elektrische Lenkung, Bremsen, Elektromotoren, Kraftstoffsysteme und Getriebe." },
+      { "name": "Strom und Gebäude", "icon": "bolt", "anteil": 18, "text": "Teile für Stromzähler, Ladesäulen, Sicherungsautomaten und Transformatoren." },
+      { "name": "Allgemeine Industrie", "icon": "factory", "anteil": 13, "text": "Teile für Industriemotoren, Heizung und Kühlung, Hydraulik und Elektrowerkzeuge." },
+      { "name": "Sonstiges", "icon": "health", "anteil": 11, "text": "Luftfahrt, Verteidigung und Medizintechnik, etwa Instrumente für die Orthopädie." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent des Umsatzes kamen 2025 von den zehn größten Kunden?",
+    "antwort": 49,
+    "einheit": "%",
+    "text": "Rund 49 % des Umsatzes 2025 entfielen auf die zehn größten Kunden, ein einzelner Kunde allein brachte 11 %."
+  },
+  "staerken": [
+    { "icon": "lock", "titel": "Teile stehen in der Konstruktion", "kurz": "Ein Wechsel ist für Kunden aufwendig.", "text": "Die Teile werden oft mit dem Kunden entwickelt und in dessen Konstruktion festgeschrieben. Ein Lieferantenwechsel kostet Zeit und Prüfaufwand." },
+    { "icon": "bolt", "titel": "Standbein Stromtechnik", "kurz": "Die profitable Sparte.", "text": "Power Solutions erzielte 2025 einen operativen Gewinn von 10,3 Mio. $, während die Autosparte einen Verlust schrieb." },
+    { "icon": "globe", "titel": "Weltweite Fertigung", "kurz": "27 Standorte in sechs Ländern.", "text": "Werke in den USA, Brasilien, Polen, Frankreich, Mexiko und China, dazu ein Gemeinschaftsunternehmen in Wuxi (China)." }
+  ],
+  "risiken": [
+    { "icon": "car", "titel": "Abhängig von der Autoindustrie", "kurz": "58 % des Umsatzes hängen daran.", "text": "Sinken die Produktionszahlen der Autohersteller, fehlen Aufträge. Der Umsatz fiel von 464,3 Mio. $ (2024) auf 422,2 Mio. $ (2025)." },
+    { "icon": "bank", "titel": "Hohe Zinslast", "kurz": "22,4 Mio. $ Zinsen im Jahr 2025.", "text": "Die Zinskosten waren 2025 höher als der operative Verlust von 18,9 Mio. $. Die Schulden binden einen großen Teil des Geldes." },
+    { "icon": "users", "titel": "Große Kunden", "kurz": "Wenige Kunden, viel Umsatz.", "text": "Die zehn größten Kunden brachten 2025 rund 49 % des Umsatzes. Der Verlust eines großen Auftrags würde deutlich spürbar." }
+  ],
+  "quiz": {
+    "frage": "Welche Sparte schrieb 2025 einen operativen Gewinn?",
+    "optionen": ["Mobile Solutions", "Power Solutions", "Beide"],
+    "richtig": 1,
+    "text": "Power Solutions verdiente 10,3 Mio. $, Mobile Solutions machte 8,0 Mio. $ operativen Verlust."
+  },
+  "belege": [
+    { "titel": "NN Inc: Jahresbericht 2025 (Form 10-K, Sparten und Umsatz nach Branchen)", "url": "https://www.sec.gov/Archives/edgar/data/918541/000091854126000006/nnbr-20251231.htm", "abgerufen": "2026-12-06" },
+    { "titel": "NN Inc: Mitteilung zum Jahresergebnis 2025 (Form 8-K, 04.03.2026)", "url": "https://www.sec.gov/Archives/edgar/data/918541/000091854126000007/nnbr-20260304.htm", "abgerufen": "2026-12-06" }
+  ]
+}
