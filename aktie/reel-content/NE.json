@@ -1,0 +1,47 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "NE",
+  "stand": "2026-12-06",
+  "hook": "Ein Bohrschiff kostet hier rund *400.000 $* Miete – pro Tag.",
+  "satz": "Noble vermietet Bohrschiffe und Bohrinseln samt Mannschaft an Ölkonzerne, die damit vor den Küsten nach Öl und Gas bohren.",
+  "karte": "Vermieter von Bohrschiffen auf See",
+  "bausteine": [
+    { "icon": "drop", "name": "Bohrschiffe" },
+    { "icon": "factory", "name": "Bohrinseln" },
+    { "icon": "users", "name": "Bohr-Crews" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Floater (Tiefsee)", "icon": "drop", "anteil": 78, "text": "Schwimmende Bohrschiffe und Halbtaucher für tiefes Wasser. 2,57 Mrd. $ Umsatz 2025." },
+      { "name": "Jackups (Flachwasser)", "icon": "factory", "anteil": 16, "text": "Hubinseln, die auf Beinen am Meeresboden stehen, etwa in der Nordsee. 0,54 Mrd. $ Umsatz." },
+      { "name": "Erstattungen", "icon": "loop", "anteil": 5, "text": "Kunden erstatten Material und Dienste, die Noble für sie einkauft. Kaum Gewinn darin." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent vom Umsatz kam 2025 von einem einzigen Kunden, ExxonMobil?",
+    "antwort": 20,
+    "einheit": "%",
+    "text": "ExxonMobil brachte 19,7 % des Umsatzes. BP folgte mit 13,2 %, Petrobras mit 12,5 %."
+  },
+  "staerken": [
+    { "icon": "cal", "titel": "Volle Auftragsbücher", "kurz": "Rund 7,0 Mrd. $ fest vereinbart.", "text": "Ende 2025 hatte Noble unterschriebene Bohrverträge über etwa 7,0 Mrd. $. Für 2026 waren damit 57 % der verfügbaren Tage schon gebucht." },
+    { "icon": "drop", "titel": "Große Tiefsee-Flotte", "kurz": "25 Floater, davon 17 Bohrschiffe.", "text": "Mit der Übernahme von Diamond Offshore 2024 wuchs die Flotte. Tiefsee-Bohrschiffe bringen die höchsten Tagesraten der Branche." },
+    { "icon": "users", "titel": "Große Ölkonzerne als Kunden", "kurz": "ExxonMobil, BP, Petrobras, Shell.", "text": "Mit ExxonMobil gibt es seit 2020 einen mehrjährigen Rahmenvertrag, dessen Tagesraten zweimal im Jahr an den Markt angepasst werden." }
+  ],
+  "risiken": [
+    { "icon": "users", "titel": "Abhängigkeit von wenigen Kunden", "kurz": "Drei Kunden bringen fast die Hälfte.", "text": "ExxonMobil, BP und Petrobras brachten 2025 zusammen rund 45 % des Umsatzes. Kündigt einer, fehlt viel Geschäft." },
+    { "icon": "down", "titel": "Ölpreis bestimmt Nachfrage", "kurz": "Weniger Bohrungen bei Preisdruck.", "text": "Sinken Öl- und Gaspreise, kürzen Ölkonzerne ihre Bohrprogramme. Dann stehen Schiffe leer und die Tagesraten fallen." },
+    { "icon": "shield", "titel": "Gefährliche Arbeit auf See", "kurz": "Unfälle, Stürme, Umweltschäden.", "text": "Ausbrüche, Feuer oder Unwetter können Menschen gefährden, Anlagen zerstören und hohe Schadenersatzforderungen auslösen." }
+  ],
+  "quiz": {
+    "frage": "Wie viele Bohrschiffe (Drillships) hatte Noble Ende 2025?",
+    "optionen": ["7 Bohrschiffe", "17 Bohrschiffe", "70 Bohrschiffe"],
+    "richtig": 1,
+    "text": "17 Bohrschiffe, dazu weitere Halbtaucher und 11 Hubinseln für flaches Wasser."
+  },
+  "belege": [
+    { "titel": "Noble Corporation plc: Jahresbericht Form 10-K 2025 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1895262/000189526226000076/ne-20251231.htm", "abgerufen": "2026-12-06" },
+    { "titel": "SEC EDGAR: Einreichungen von Noble Corporation plc", "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1895262&type=10-K", "abgerufen": "2026-12-06" }
+  ]
+}
