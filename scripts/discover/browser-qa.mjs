@@ -471,7 +471,9 @@ for(const width of (engine==='webkit'?[390]:[320,390,1440]))for(const colorSchem
   await page.locator('.dr-sec[data-row="bekannte-namen"]').scrollIntoViewIfNeeded();await page.locator('.dr-sec[data-row="bekannte-namen"] .dr-poster').first().waitFor({timeout:15000});
   assert.equal(await page.locator('.dv3-swipecard[href="#/swipen"]').count(),1,'Swipe teaser');
   /* n-preview: Halten oder Rechtsklick auf ein Poster zeigt die Vorschau mit den Reihen der Aktie, ohne die Seite zu verlassen. */
-  const pvPoster=page.locator('.dr-sec[data-row="new-52-week-highs"] .dr-poster').first();await pvPoster.scrollIntoViewIfNeeded();await pvPoster.waitFor();
+  /* Reihen fuellen sich erst nahe am Bild (whenNear); seit dem „Reel des Tages“ (07.12.2026) liegt die Reihe tiefer: erst den Abschnitt holen. */
+  await page.locator('.dr-sec[data-row="new-52-week-highs"]').scrollIntoViewIfNeeded();
+  const pvPoster=page.locator('.dr-sec[data-row="new-52-week-highs"] .dr-poster').first();await pvPoster.waitFor({timeout:15000});await pvPoster.scrollIntoViewIfNeeded();await pvPoster.waitFor();
   const pvUrl=page.url();await pvPoster.click({button:'right'});await page.locator('.dr-pvsheet:not([hidden])').waitFor();
   await page.waitForFunction(()=>/^Steht heute in \d+ Reihen?$|keiner/.test(document.querySelector('.dr-pv__in')?.textContent||''));
   assert.equal(page.url(),pvUrl,'Preview keeps the page');await screenshot(page,key+'-preview');await page.keyboard.press('Escape');
