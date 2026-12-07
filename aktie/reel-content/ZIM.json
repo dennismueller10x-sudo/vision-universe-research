@@ -1,0 +1,49 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "ZIM",
+  "stand": "2026-12-06",
+  "hook": "Eine Reederei, der nur jedes achte ihrer *Schiffe* gehört.",
+  "satz": "Israelische Containerreederei, die mit 128 meist gemieteten Schiffen Waren zwischen über 90 Ländern transportiert.",
+  "karte": "Container-Reederei aus Haifa",
+  "bausteine": [
+    { "icon": "box", "name": "Container" },
+    { "icon": "globe", "name": "Linienrouten" },
+    { "icon": "key", "name": "Charterschiffe" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Pazifik", "icon": "globe", "anteil": 51, "text": "Asien – Nordamerika, die wichtigste Route von ZIM." },
+      { "name": "Lateinamerika", "icon": "pin", "anteil": 14, "text": "Verkehr innerhalb Amerikas, etwa Südamerika – US-Ostküste." },
+      { "name": "Innerhalb Asiens", "icon": "box", "anteil": 13, "text": "Regionale Linien zwischen asiatischen Häfen." },
+      { "name": "Atlantik-Europa", "icon": "globe", "anteil": 12, "text": "Mittelmeer und Europa – Nordamerika." },
+      { "name": "Cross-Suez", "icon": "pin", "anteil": 10, "text": "Asien – Mittelmeer und Europa über den Suezkanal." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent seiner Schiffe hat ZIM nur gechartert, also gemietet?",
+    "antwort": 88,
+    "einheit": "%",
+    "text": "Ende 2025 waren 87,5 % der 128 Schiffe gechartert. Der Branchenschnitt lag laut Alphaliner bei rund 37,6 %."
+  },
+  "staerken": [
+    { "icon": "key", "titel": "Flexible Flotte", "kurz": "Gemietete Schiffe statt Eigentum.", "text": "Nur 16 der 128 Schiffe gehörten Ende 2025 ZIM. Gecharterte Schiffe lassen sich nach Ablauf der Verträge zurückgeben, wenn weniger Fracht anfällt." },
+    { "icon": "leaf", "titel": "LNG-Schiffe", "kurz": "28 Schiffe mit Flüssiggas-Antrieb.", "text": "ZIM hat 28 Schiffe mit LNG-Zweistoffantrieb langfristig gechartert, 10 weitere sollen 2027 und 2028 kommen. Sie stoßen weniger Schadstoffe aus." },
+    { "icon": "pin", "titel": "Nischenrouten", "kurz": "Stark auf ausgewählten Strecken.", "text": "ZIM sucht gezielt Strecken mit hohem eigenem Marktanteil, etwa 10,1 % von Fernost an die US-Ostküste und den Golf." }
+  ],
+  "risiken": [
+    { "icon": "down", "titel": "Schwankende Frachtraten", "kurz": "Containerpreise sind stark zyklisch.", "text": "Frachtraten hängen an Angebot und Nachfrage auf den Weltmeeren. Das Ergebnis einer Reederei kann daher von Jahr zu Jahr stark schwanken." },
+    { "icon": "shield", "titel": "Geopolitik", "kurz": "Rotes Meer, Nahost, Ukraine.", "text": "Angriffe der Huthi im Roten Meer und Konflikte im Nahen Osten zwingen zu Umwegen und erhöhen Kosten. ZIM sitzt in Haifa, Israel." },
+    { "icon": "lock", "titel": "Vereinbarte Übernahme", "kurz": "Hapag-Lloyd will ZIM übernehmen.", "text": "Im Februar 2026 vereinbarten ZIM und Hapag-Lloyd eine Übernahme. Sie braucht unter anderem Genehmigungen und die Zustimmung Israels über dessen Sonderaktie." }
+  ],
+  "quiz": {
+    "frage": "Auf welcher Route erzielt ZIM die meisten Frachterlöse?",
+    "optionen": ["Pazifik", "Atlantik", "Lateinamerika"],
+    "richtig": 0,
+    "text": "Der Pazifik brachte 2025 51 % der Container-Frachterlöse, bei 43 % der beförderten Container."
+  },
+  "belege": [
+    { "titel": "ZIM Integrated Shipping Services: Jahresbericht 2025 (Form 20-F, Flotte, Fahrtgebiete, Fusionsvertrag)", "url": "https://www.sec.gov/Archives/edgar/data/1654126/000117891326000784/zk2634463.htm", "abgerufen": "2026-12-06" },
+    { "titel": "SEC EDGAR: Jahresberichte von ZIM", "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=ZIM&type=20-F", "abgerufen": "2026-12-06" }
+  ]
+}
