@@ -1,0 +1,48 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "CXW",
+  "stand": "2026-12-06",
+  "hook": "Eine börsennotierte Firma, die *Gefängnisse* für den Staat betreibt.",
+  "satz": "CoreCivic besitzt und betreibt Gefängnisse, Gewahrsamseinrichtungen und Übergangsheime und wird von Behörden meist pro Person und Tag bezahlt.",
+  "karte": "Privater Betreiber von Haftanstalten",
+  "bausteine": [
+    { "icon": "lock", "name": "Haftanstalten" },
+    { "icon": "home", "name": "Übergangsheime" },
+    { "icon": "building", "name": "Vermietung" }
+  ],
+  "segmente": {
+    "gj": 2025,
+    "einheit": "Mio. $",
+    "items": [
+      { "name": "CoreCivic Safety", "icon": "lock", "umsatz": 2069.5, "gewinn": 482.8, "text": "44 Gefängnisse und Gewahrsamseinrichtungen, rund 68.000 Plätze. 2.070 Mio. $ Umsatz, 483 Mio. $ Ergebnis der Anstalten." },
+      { "name": "CoreCivic Community", "icon": "home", "umsatz": 122.8, "gewinn": 26.7, "text": "20 Übergangsheime für die Rückkehr in die Gesellschaft, dazu elektronische Fußfesseln. 123 Mio. $ Umsatz." },
+      { "name": "CoreCivic Properties", "icon": "building", "umsatz": 18.7, "gewinn": 9.1, "text": "Gebäude, die CoreCivic an Behörden vermietet. 19 Mio. $ Umsatz, 9 Mio. $ Ergebnis." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent des Umsatzes kamen 2025 von der US-Einwanderungsbehörde ICE?",
+    "antwort": 35,
+    "einheit": "%",
+    "text": "ICE zahlte 2025 rund 770,7 Mio. $, das sind 35 % des Umsatzes. 2024 waren es noch 29 %."
+  },
+  "staerken": [
+    { "icon": "building", "titel": "Eigene Anstalten", "kurz": "40 von 44 Anstalten gehören CoreCivic.", "text": "CoreCivic ist der größte Eigentümer solcher Einrichtungen in den USA. Von 44 betriebenen Haftanstalten besitzt oder kontrolliert die Firma 40 per Langzeitmiete." },
+    { "icon": "up", "titel": "Mehr Bundesaufträge", "kurz": "Bundesumsatz 2025: plus 19,1 %.", "text": "Der Umsatz mit Bundesbehörden stieg 2025 um 191,6 Mio. $, vor allem durch höhere Belegung bei ICE. Leerstehende Anstalten wurden reaktiviert." },
+    { "icon": "users", "titel": "Auch die Bundesstaaten", "kurz": "37 % Umsatz von Bundesstaaten.", "text": "Neben dem Bund sind viele Bundesstaaten Kunden, Tennessee ist der größte mit 9 % des Umsatzes. Der Staatsumsatz stieg 2025 auf 811,9 Mio. $." }
+  ],
+  "risiken": [
+    { "icon": "scale", "titel": "Politik entscheidet mit", "kurz": "Widerstand gegen private Haft.", "text": "Ablehnung privater Haftanstalten, Kritik in der Öffentlichkeit und Änderungen der Einwanderungspolitik können neue Verträge verhindern oder bestehende beenden." },
+    { "icon": "users", "titel": "Wenige Großkunden", "kurz": "ICE und Marshals: 53 % vom Umsatz.", "text": "ICE stand 2025 für 35 %, der US Marshals Service für 18 % des Umsatzes. 2024 kündigte ICE etwa den Vertrag für die Anstalt in Dilley mit 2.400 Plätzen." },
+    { "icon": "bank", "titel": "Abhängig vom Haushalt", "kurz": "Kein Geld ohne Bewilligung.", "text": "Die Zahlungen hängen an staatlichen Haushalten. Sparprogramme oder ein Stillstand der Regierung können Zahlungen verzögern oder Belegungen senken." }
+  ],
+  "quiz": {
+    "frage": "Wer ist der größte einzelne Kunde von CoreCivic?",
+    "optionen": ["Bundesstaat Tennessee", "Einwanderungsbehörde ICE", "US Marshals Service"],
+    "richtig": 1,
+    "text": "ICE mit 35 % des Umsatzes 2025, vor den US Marshals mit 18 % und Tennessee mit 9 %."
+  },
+  "belege": [
+    { "titel": "CoreCivic: Jahresbericht 2025 (Form 10-K, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1070985/000119312526060669/cxw-20251231.htm", "abgerufen": "2026-12-06" },
+    { "titel": "CoreCivic: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1070985/000119312526046527/d41544dex991.htm", "abgerufen": "2026-12-06" }
+  ]
+}

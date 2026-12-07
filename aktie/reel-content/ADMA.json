@@ -1,0 +1,56 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "ADMA",
+  "stand": "2026-12-06",
+  "hook": "Aus gespendetem *Blutplasma* werden hier Medikamente gegen Infektionen.",
+  "satz": "ADMA Biologics sammelt Blutplasma und stellt daraus in Florida Antikörper-Präparate für Menschen mit geschwächtem Immunsystem her.",
+  "karte": "Hersteller von Plasma-Arzneien",
+  "bausteine": [
+    { "icon": "drop", "name": "Plasma" },
+    { "icon": "factory", "name": "Herstellung" },
+    { "icon": "health", "name": "Arzneien" }
+  ],
+  "segmente": {
+    "gj": 2025,
+    "einheit": "Mio. $",
+    "items": [
+      { "name": "BioManufacturing", "icon": "factory", "umsatz": 493.0, "gewinn": 230.6, "text": "Herstellung und Verkauf der Präparate. 493,0 Mio. $ Umsatz, 230,6 Mio. $ Ergebnis vor Steuern." },
+      { "name": "Plasma-Sammelstellen", "icon": "drop", "umsatz": 17.0, "gewinn": -5.4, "text": "Eigene Zentren, in denen Spender Plasma abgeben. 17,0 Mio. $ Umsatz, 5,4 Mio. $ Verlust vor Steuern." }
+    ]
+  },
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "ASCENIV", "icon": "heart", "anteil": 71, "text": "Antikörper-Infusion für Menschen mit angeborener Immunschwäche. 362,5 Mio. $." },
+      { "name": "BIVIGAM", "icon": "health", "anteil": 24, "text": "Zweites Immunglobulin-Präparat gegen Immunschwäche. 122,0 Mio. $." },
+      { "name": "Plasmaverkauf", "icon": "drop", "anteil": 3, "text": "Verkauf von gesammeltem Plasma an andere Firmen. 17,0 Mio. $." },
+      { "name": "Zwischenprodukte u. a.", "icon": "dots", "anteil": 2, "text": "Nebenprodukte der Herstellung und das Präparat Nabi-HB. 8,6 Mio. $." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent des Umsatzes kamen 2025 von nur zwei Kunden?",
+    "antwort": 73,
+    "einheit": "%",
+    "text": "Nur zwei Kunden brachten 2025 rund 73 % des Konzernumsatzes."
+  },
+  "staerken": [
+    { "icon": "up", "titel": "ASCENIV wächst stark", "kurz": "Von 239,6 auf 362,5 Mio. $.", "text": "Der Umsatz mit dem wichtigsten Präparat stieg 2025 um rund die Hälfte. Der Konzernumsatz wuchs um 20 % auf 510,2 Mio. $." },
+    { "icon": "flask", "titel": "Mehr Ausbeute je Liter", "kurz": "FDA genehmigte neues Verfahren.", "text": "Seit April 2025 darf ADMA ein Verfahren nutzen, das aus derselben Plasmamenge mehr Immunglobulin für ASCENIV und BIVIGAM gewinnt." },
+    { "icon": "factory", "titel": "Eigenes Werk", "kurz": "Bis zu 600.000 Liter im Jahr.", "text": "Die Fraktionierungsanlage in Boca Raton ist von der FDA zugelassen. Herstellung und Prüfung liegen in eigener Hand." }
+  ],
+  "risiken": [
+    { "icon": "users", "titel": "Wenige Großkunden", "kurz": "Zwei Kunden, 73 % des Umsatzes.", "text": "Verliert ADMA einen dieser Abnehmer oder ändern sie ihre Bestellungen, schlägt das direkt auf den Umsatz durch." },
+    { "icon": "drop", "titel": "Abhängig von Plasma", "kurz": "Rohstoff kann knapp werden.", "text": "Plasma ist empfindlich und muss von FDA-zugelassenen Zentren stammen. Fehlt Plasma oder wird es verunreinigt, stockt die Herstellung." },
+    { "icon": "shield", "titel": "Strenge Aufsicht", "kurz": "FDA prüft Werk und Zentren.", "text": "Beanstandet die FDA bei einer Inspektion etwas, kann das Produktion und Verkauf verzögern oder stoppen." }
+  ],
+  "quiz": {
+    "frage": "Welches Präparat brachte 2025 den größten Teil des Umsatzes?",
+    "optionen": ["BIVIGAM", "Nabi-HB", "ASCENIV"],
+    "richtig": 2,
+    "text": "ASCENIV brachte 362,5 von 510,2 Mio. $, also rund 71 %."
+  },
+  "belege": [
+    { "titel": "ADMA Biologics: Jahresbericht 2025 (Form 10-K, Sparten und Umsatz nach Produkt)", "url": "https://www.sec.gov/Archives/edgar/data/1368514/000114036126006815/ef20059416_10-k.htm", "abgerufen": "2026-12-06" },
+    { "titel": "ADMA Biologics: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung)", "url": "https://www.sec.gov/Archives/edgar/data/1368514/000114036126006781/ef20066393_ex99-1.htm", "abgerufen": "2026-12-06" }
+  ]
+}
