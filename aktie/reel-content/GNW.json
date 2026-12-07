@@ -1,0 +1,57 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "GNW",
+  "stand": "2026-12-06",
+  "hook": "Ein Versicherer, der seine größte Sparte *geschlossen* hat und sie weiter verwaltet.",
+  "satz": "Ein US-Versicherer mit Mehrheit am Hypothekenversicherer Enact und einem großen Altbestand an Pflege- und Lebensversicherungen.",
+  "karte": "Hypothekenschutz plus Pflege-Altbestand",
+  "bausteine": [
+    { "icon": "home", "name": "Hypotheken" },
+    { "icon": "health", "name": "Pflege" },
+    { "icon": "shield", "name": "Altbestand" }
+  ],
+  "segmente": {
+    "gj": 2025,
+    "einheit": "Mio. $",
+    "items": [
+      { "name": "Enact", "icon": "home", "umsatz": 1235, "gewinn": 558, "text": "Versichert Banken gegen Ausfälle von Baukrediten mit wenig Eigenkapital. 558 Mio. $ bereinigtes operatives Ergebnis." },
+      { "name": "Closed Block", "icon": "lock", "umsatz": 6063, "gewinn": -317, "text": "Alte Pflege-, Lebens- und Rentenpolicen, die nicht mehr verkauft werden. 317 Mio. $ bereinigter operativer Verlust." },
+      { "name": "CareScout & Sonstiges", "icon": "heart", "umsatz": 3, "gewinn": -97, "text": "Konzernkosten und das neue Pflegegeschäft CareScout. 97 Mio. $ bereinigter operativer Verlust." }
+    ]
+  },
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Versicherungsprämien", "icon": "shield", "anteil": 48, "text": "3,50 Mrd. $ Beiträge, vor allem aus Pflege- und Hypothekenversicherungen." },
+      { "name": "Kapitalerträge", "icon": "chart", "anteil": 43, "text": "3,13 Mrd. $ Zinsen und Erträge aus den Kapitalanlagen für künftige Leistungen." },
+      { "name": "Policengebühren", "icon": "card", "anteil": 8, "text": "618 Mio. $ Gebühren und sonstige Erträge, vor allem aus Lebens- und Rentenpolicen." },
+      { "name": "Anlagegewinne", "icon": "up", "anteil": 1, "text": "59 Mio. $ Gewinne aus dem Verkauf und der Bewertung von Kapitalanlagen." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel % der Prämien und Policengebühren stammen aus Pflegeversicherungen?",
+    "antwort": 57,
+    "einheit": "%",
+    "text": "2,35 von 4,12 Mrd. $ Prämien und Gebühren kamen 2025 aus Pflegeversicherungen des Altbestands."
+  },
+  "staerken": [
+    { "icon": "home", "titel": "Enact als Ertragsquelle", "kurz": "558 Mio. $ operatives Ergebnis.", "text": "Der Hypothekenversicherer Enact war 2025 die einzige Sparte mit Gewinn und zahlte 407 Mio. $ an die Genworth-Holding aus." },
+    { "icon": "pct", "titel": "Beitragserhöhungen", "kurz": "Rund 34,5 Mrd. $ Barwert erreicht.", "text": "Seit 2012 hat Genworth genehmigte Beitragserhöhungen und Leistungskürzungen im Pflege-Altbestand mit rund 34,5 Mrd. $ Barwert erreicht." },
+    { "icon": "heart", "titel": "Neues Pflegegeschäft", "kurz": "CareScout seit Oktober 2025.", "text": "Mit CareScout verkauft Genworth seit Oktober 2025 eine neue Pflegeversicherung und vermittelt Pflegedienste mit rund 790 Anbietern." }
+  ],
+  "risiken": [
+    { "icon": "health", "titel": "Pflegekosten im Altbestand", "kurz": "326 Mio. $ Verlust 2025.", "text": "Die alten Pflegepolicen schrieben 2025 einen bereinigten operativen Verlust von 326 Mio. $. Ungünstigere Annahmen und die Alterung des Bestands belasteten." },
+    { "icon": "home", "titel": "Häusermarkt", "kurz": "Mehr Zahlungsausfälle, mehr Schäden.", "text": "Enact zahlt, wenn Hauskäufer ihre Kredite nicht bedienen. Steigende Arbeitslosigkeit oder fallende Hauspreise würden die Schäden erhöhen." },
+    { "icon": "scale", "titel": "Klagen und Aufsicht", "kurz": "Sammelklagen zu Policen.", "text": "Genworth ist in mehrere Sammelklagen verwickelt, unter anderem zu Kostenbelastungen in Lebensversicherungen. Beitragserhöhungen brauchen die Zustimmung der Aufsicht." }
+  ],
+  "quiz": {
+    "frage": "Welche Genworth-Sparte verkauft keine neuen Policen mehr?",
+    "optionen": ["Enact", "Closed Block", "CareScout"],
+    "richtig": 1,
+    "text": "Der Closed Block verwaltet nur noch alte Pflege-, Lebens- und Rentenpolicen. Neue Pflegepolicen laufen über CareScout."
+  },
+  "belege": [
+    { "titel": "Genworth Financial: Jahresbericht 2025 (Form 10-K, Sparten und Umsatzaufteilung)", "url": "https://www.sec.gov/Archives/edgar/data/1276520/000162828026012828/gnw-20251231.htm", "abgerufen": "2026-12-06" },
+    { "titel": "SEC EDGAR: Jahresberichte von Genworth Financial", "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=GNW&type=10-K", "abgerufen": "2026-12-06" }
+  ]
+}
