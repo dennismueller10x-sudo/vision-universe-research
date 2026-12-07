@@ -1,0 +1,41 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "HAPN",
+  "stand": "2026-12-07",
+  "hook": "Die Bank, die viele ihrer Kredite gleich *weiterverkauft*.",
+  "satz": "Happen (früher LendingClub) ist eine digitale US-Bank, die Privatkredite online vergibt und einen Teil davon an Investoren verkauft.",
+  "karte": "Digitalbank für Privatkredite",
+  "bausteine": [
+    { "icon": "card", "name": "Privatkredite" },
+    { "icon": "bank", "name": "Einlagen" },
+    { "icon": "users", "name": "Investoren" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Zinsgeschäft", "icon": "pct", "anteil": 63, "text": "Zinsen auf Kredite, die in der eigenen Bilanz bleiben. 2025: 625,7 Mio. $." },
+      { "name": "Kreditverkauf", "icon": "users", "anteil": 36, "text": "Gebühren und Erlöse aus Krediten, die an Investoren gehen (Marketplace). 2025: 355,9 Mio. $." },
+      { "name": "Sonstiges", "icon": "dots", "anteil": 2, "text": "Übrige Erträge außerhalb von Zinsen und Kreditverkauf, zusammen gut 17 Mio. $." }
+    ]
+  },
+  "staerken": [
+    { "icon": "bank", "titel": "Eigene Banklizenz", "kurz": "Kredite aus eigenen Einlagen.", "text": "Die Kredite werden mit Kundeneinlagen finanziert. Ende 2025 lagen 9,8 Mrd. $ Einlagen bei der Bank." },
+    { "icon": "loop", "titel": "Zwei Ertragswege", "kurz": "Behalten oder weitergeben.", "text": "Die Bank kann Kredite behalten und Zinsen kassieren oder an Investoren weitergeben und dafür Gebühren einnehmen." },
+    { "icon": "users", "titel": "Große Kundenbasis", "kurz": "Mehr als 5 Millionen Mitglieder.", "text": "Laut Unternehmen hat es mehr als 5 Millionen Mitglieder, an die es neue Produkte richten kann." }
+  ],
+  "risiken": [
+    { "icon": "down", "titel": "Kreditausfälle", "kurz": "Privatkredite ohne Sicherheit.", "text": "Die meisten Kredite sind nicht besichert. Steigt die Arbeitslosigkeit, fallen mehr Raten aus." },
+    { "icon": "users", "titel": "Abhängig von Investoren", "kurz": "Kreditverkauf braucht Käufer.", "text": "Gut ein Drittel des Umsatzes kommt aus dem Kreditverkauf. Ziehen sich Investoren zurück, sinkt dieser Teil." },
+    { "icon": "scale", "titel": "Bankenaufsicht", "kurz": "Strenge Regeln für Banken.", "text": "Als Bank unterliegt Happen Kapital- und Verbraucherschutzregeln, die Wachstum und Kreditvergabe begrenzen können." }
+  ],
+  "quiz": {
+    "frage": "Wie hieß Happen, bevor es sich umbenannt hat?",
+    "optionen": ["LendingClub", "SoFi", "Upstart"],
+    "richtig": 0,
+    "text": "Happen Bank hieß früher LendingClub Bank. 2025 lag der Gesamtumsatz bei 998,8 Mio. $."
+  },
+  "belege": [
+    { "titel": "LendingClub: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung)", "url": "https://www.prnewswire.com/news-releases/lendingclub-reports-fourth-quarter-and-full-year-2025-results-302673027.html", "abgerufen": "2026-12-07" },
+    { "titel": "Nasdaq: Happen Inc. läutet die Eröffnungsglocke (neues Kürzel HAPN, früher LendingClub)", "url": "https://www.nasdaq.com/events/happen-inc-rings-opening-bell", "abgerufen": "2026-12-07" }
+  ]
+}
