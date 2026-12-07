@@ -231,7 +231,10 @@ class DataBudgetTests(unittest.TestCase):
     # budget: they are the fundamental layer of the public site, not review
     # material. Whether they stay in the repository or move to an object store
     # is an owner decision recorded in docs/VU_DISCOVER_V3_NETFLIX_BUILD.md.
-    CONSUMER_BUDGET_KB = 160 * 1024
+    # 07.12.2026 (Steuerung): 160 -> 192 MB. quant/data/sec/consumer wuchs von 134 380 KB (4fefd91) auf 170 429 KB (c652da7):
+    # alle 5 168 Dateien sind geaendert, keine neu; Grund ist der gewollte Ausbau aus #2704 (neue Jahresreihen Liquiditaet,
+    # Piotroski, Altman und Branchenposten). Grenze angehoben statt gekuerzt; die Objektspeicher-Frage bleibt Owner-Entscheidung.
+    CONSUMER_BUDGET_KB = 192 * 1024
     CONSUMER_DIR = "consumer"
     # Die historische SIC-Basis (sec-sic-history.yml, docs/HISTORICAL_SIC_PIT_REPORT.md) ist die zweite
     # bewusste Ausnahme: ~17 000 Emittenten, 1 000 gzip-Shards, nicht ausgeliefert (repositoryOnly,
