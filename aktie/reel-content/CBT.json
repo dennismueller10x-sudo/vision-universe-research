@@ -1,0 +1,55 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "CBT",
+  "stand": "2026-12-06",
+  "hook": "Das schwarze *Pulver*, das Autoreifen haltbarer macht.",
+  "satz": "Ein Chemiekonzern aus Boston, der Industrieruß für Reifen und Spezialstoffe für Batterien, Farben und Elektronik herstellt.",
+  "karte": "Rußhersteller für Reifen",
+  "bausteine": [
+    { "icon": "car", "name": "Reifenruß" },
+    { "icon": "bolt", "name": "Batteriestoffe" },
+    { "icon": "flask", "name": "Spezialchemie" }
+  ],
+  "segmente": {
+    "gj": 2026,
+    "einheit": "Mio. $",
+    "items": [
+      { "name": "Verstärkungsstoffe", "icon": "car", "umsatz": 2297, "gewinn": 379, "text": "Industrieruß für Reifen und Gummiteile. 2.297 Mio. $ Umsatz, 379 Mio. $ Sparten-Ergebnis (EBIT)." },
+      { "name": "Spezialchemie", "icon": "flask", "umsatz": 1319, "gewinn": 235, "text": "Spezialruß, Leitzusätze für Akkus, Kieselsäure, Tintenfarben, Aerogel. 1.319 Mio. $ Umsatz, 235 Mio. $ EBIT." }
+    ]
+  },
+  "geldquellen": {
+    "gj": 2026,
+    "items": [
+      { "name": "China", "icon": "globe", "anteil": 27, "text": "1.017 Mio. $ Umsatz mit Kunden in China, mehr als in den USA." },
+      { "name": "USA", "icon": "pin", "anteil": 18, "text": "667 Mio. $ Umsatz mit Kunden im Heimatmarkt." },
+      { "name": "Übrige Länder", "icon": "globe", "anteil": 55, "text": "2.060 Mio. $ aus allen anderen Ländern, kein einzelnes davon wesentlich." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Cabot sitzt in Boston. Wie viel Prozent des Umsatzes kommen aus China?",
+    "antwort": 27,
+    "einheit": "%",
+    "text": "1.017 von 3.744 Mio. $ Umsatz kamen im Geschäftsjahr 2026 aus China, nur 667 Mio. $ aus den USA."
+  },
+  "staerken": [
+    { "icon": "factory", "titel": "Werke nah am Kunden", "kurz": "USA und über 20 weitere Länder.", "text": "Cabot produziert meist in der Region, in der die Ware gebraucht wird. Das hält die Wege zu den Reifenwerken kurz." },
+    { "icon": "gear", "titel": "Teilchen-Know-how", "kurz": "Im Geschäft seit 1882.", "text": "Kern ist das Herstellen und Veredeln feinster Partikel. Im Geschäftsjahr 2026 flossen rund 54 Mio. $ in die Technologieentwicklung." },
+    { "icon": "bolt", "titel": "Batteriematerialien", "kurz": "Leitzusätze für Lithium-Akkus.", "text": "Leitfähige Zusätze von Cabot stecken in Lithium-Ionen-Akkus für Elektroautos und Stromspeicher." }
+  ],
+  "risiken": [
+    { "icon": "users", "titel": "Starker Wettbewerb", "kurz": "Überkapazität in China und Indien.", "text": "Produzieren Werke in China und Indien mehr als dort gebraucht wird, drücken Exporte die Preise auch in anderen Regionen." },
+    { "icon": "leaf", "titel": "Umweltauflagen", "kurz": "Strengere Abgas- und Klimaregeln.", "text": "Rußwerke stoßen Stickoxide, Schwefeldioxid und Treibhausgase aus. Strengere Grenzwerte und CO2-Handel können die Kosten erhöhen." },
+    { "icon": "drop", "titel": "Rohstoffpreise", "kurz": "Basis sind schwere Ölrückstände.", "text": "Ruß entsteht vor allem aus Rückständen der Ölverarbeitung. Schwankende Öl- und Energiepreise wirken direkt auf die Marge." }
+  ],
+  "quiz": {
+    "frage": "Wofür wird Cabots Industrieruß vor allem genutzt?",
+    "optionen": ["Druckertinte", "Autoreifen", "Kosmetik"],
+    "richtig": 1,
+    "text": "Die Sparte Verstärkungsstoffe liefert vor allem Ruß für Reifen: 2.297 Mio. $ Umsatz im Geschäftsjahr 2026."
+  },
+  "belege": [
+    { "titel": "Cabot Corporation: Jahresbericht Geschäftsjahr 2026 (Form 10-K, Segment- und Länderangaben)", "url": "https://www.sec.gov/Archives/edgar/data/16040/000119312526469897/cbt-20260930.htm", "abgerufen": "2026-12-06" },
+    { "titel": "SEC EDGAR: Jahresberichte der Cabot Corporation", "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=CBT&type=10-K", "abgerufen": "2026-12-06" }
+  ]
+}
