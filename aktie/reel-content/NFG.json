@@ -1,0 +1,48 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "NFG",
+  "stand": "2026-12-06",
+  "hook": "Ein Gasversorger, der den meisten Gewinn mit *Gasförderung* macht.",
+  "satz": "Fördert Erdgas in Pennsylvania, transportiert und speichert es in eigenen Leitungen und liefert es an Haushalte in New York und Pennsylvania.",
+  "karte": "Gas von der Quelle bis zum Haus",
+  "bausteine": [
+    { "icon": "bolt", "name": "Förderung" },
+    { "icon": "loop", "name": "Leitungen" },
+    { "icon": "home", "name": "Versorgung" }
+  ],
+  "segmente": {
+    "gj": 2026,
+    "einheit": "Mio. $",
+    "items": [
+      { "name": "Förderung + Sammeln", "icon": "bolt", "umsatz": 1284.6, "gewinn": 503.4, "text": "Gasförderung der Tochter Seneca samt Sammelleitungen. 1.284,6 Mio. $ Umsatz, 503,4 Mio. $ Nettogewinn." },
+      { "name": "Versorgung", "icon": "home", "umsatz": 948.2, "gewinn": 90.1, "text": "Gasnetz für Haushalte und Firmen. 948,2 Mio. $ Umsatz mit Kunden, 90,1 Mio. $ Nettogewinn." },
+      { "name": "Pipelines + Speicher", "icon": "loop", "umsatz": 282.4, "gewinn": 117.8, "text": "Ferngasleitungen und Speicher. 282,4 Mio. $ Umsatz mit externen Kunden, 117,8 Mio. $ Nettogewinn." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent vom Gewinn der drei Sparten stammen aus der Gasförderung?",
+    "antwort": 71,
+    "einheit": "%",
+    "text": "503,4 von 711,3 Mio. $ Sparten-Nettogewinn kamen im Geschäftsjahr 2026 aus Förderung und Sammelleitungen."
+  },
+  "staerken": [
+    { "icon": "loop", "titel": "Alles aus einer Hand", "kurz": "Förderung, Leitung, Netz.", "text": "National Fuel besitzt Gasquellen, Ferngasleitungen, Speicher und ein Verteilnetz. Jede Stufe bringt eigene Einnahmen." },
+    { "icon": "scale", "titel": "Geregelte Einnahmen", "kurz": "Tarife von Behörden genehmigt.", "text": "Versorgung und Pipelines verdienen nach behördlich genehmigten Tarifen. In Pennsylvania wurde eine Erhöhung um 10,4 Mio. $ bewilligt." },
+    { "icon": "up", "titel": "Wachstum im Netz", "kurz": "Rund 335.000 neue Kunden.", "text": "Mit einem Zukauf in Ohio, abgeschlossen am 1. Oktober 2026, kommen rund 335.000 Versorgungskunden hinzu." }
+  ],
+  "risiken": [
+    { "icon": "down", "titel": "Abhängig vom Gaspreis", "kurz": "Förderung bringt den Großteil.", "text": "Der größte Teil des Gewinns stammt aus der Förderung. Sinkt der Gaspreis, sinkt dieser Gewinn mit." },
+    { "icon": "gear", "titel": "Großer Umbau", "kurz": "Abspaltung von Seneca geplant.", "text": "Die Förderung soll in der zweiten Hälfte 2027 als eigene Firma Seneca Resources an die Börse. Danach sieht National Fuel ganz anders aus." },
+    { "icon": "scale", "titel": "Abhängig von Behörden", "kurz": "Tarife brauchen Genehmigung.", "text": "Preise im Versorgungsnetz und in den Leitungen legen Regulierer fest. Fallen Entscheidungen ungünstig aus, sinken die Erträge." }
+  ],
+  "quiz": {
+    "frage": "Welche Sparte bringt National Fuel den meisten Umsatz?",
+    "optionen": ["Gasförderung", "Versorgung", "Pipelines"],
+    "richtig": 0,
+    "text": "Förderung und Sammelleitungen brachten im Geschäftsjahr 2026 1.284,6 Mio. $ Umsatz, die Versorgung 948,2 Mio. $."
+  },
+  "belege": [
+    { "titel": "National Fuel: Ergebnisse viertes Quartal und Geschäftsjahr 2026 (SEC 8-K, Exhibit 99)", "url": "https://www.sec.gov/Archives/edgar/data/0000070145/000007014526000037/nfg-9302026xexhibit99x8k.htm", "abgerufen": "2026-12-06" },
+    { "titel": "National Fuel Reports Fourth Quarter and Full Year Fiscal 2026 Earnings", "url": "https://finviz.com/news/416158/national-fuel-reports-fourth-quarter-and-full-year-fiscal-2026-earnings", "abgerufen": "2026-12-06" }
+  ]
+}
