@@ -2,8 +2,11 @@
 // aktuellen Insights-Stand. products/insights/build.mjs frischt landing/ im selben Lauf auf (scripts/website/www-news.mjs).
 import test from "node:test";
 import assert from "node:assert/strict";
-import { syncWww, readState, regions } from "../../scripts/website/www-news.mjs";
-import { readFileSync, existsSync, statSync } from "node:fs";
+import { syncWww, readState, regions, verkleinere, VARIANT_BUDGET, VARIANT_QUALITIES } from "../../scripts/website/www-news.mjs";
+import { readFileSync, existsSync, statSync, mkdtempSync, rmSync } from "node:fs";
+import { execFileSync } from "node:child_process";
+import os from "node:os";
+import path from "node:path";
 
 test("WWW-1 · www zeigt den neuesten Artikel, das neueste Heft und den neuesten Report", () => {
   const stale = syncWww({ check: true });
@@ -43,4 +46,24 @@ test("News-Seite: Bühnenbild mit srcset, Vorladen im Kopf vor der Schrift, hohe
     const f = new URL("../../landing/web/img/news/" + m[2], import.meta.url);
     assert.ok(existsSync(f) && statSync(f).size < 120000, "Variante vorhanden und klein: " + m[2]);
   }
+});
+
+// Ladezeit (07.12.2026): Das LCP von /news/ folgt den Bytes des 800-px-Bühnenbilds; ein detailreiches Bild (Adobe-Collage,
+// 69 KB bei Qualität 72) hob es live auf 1,67 s (4×) / 1,90 s (2×). Die Verkleinerung senkt die Qualität, bis das Budget passt.
+test("WWW-LCP · Bildvarianten halten ihr Byte-Budget, Qualität sinkt höchstens bis zur untersten Stufe", (t) => {
+  try { execFileSync("convert", ["-version"], { stdio: "ignore" }); } catch { t.skip("ImageMagick fehlt"); return; }
+  assert.equal(VARIANT_BUDGET[800], 40000);
+  const dir = mkdtempSync(path.join(os.tmpdir(), "www-budget-"));
+  try {
+    // Rauschen ist der ungünstigste Fall: passt bei 72 nicht ins Budget.
+    const src = path.join(dir, "rausch.png"), dest = path.join(dir, "rausch-800.jpg");
+    execFileSync("convert", ["-size", "1600x900", "xc:gray", "+noise", "Random", "-blur", "0x1.2", src]);
+    const q = verkleinere(src, dest, 800);
+    assert.ok(q < VARIANT_QUALITIES[0], "detailreiches Bild bekommt eine niedrigere Stufe");
+    assert.ok(statSync(dest).size <= VARIANT_BUDGET[800] || q === VARIANT_QUALITIES.at(-1));
+    // Ein ruhiges Bild bleibt bei Qualität 72.
+    const glatt = path.join(dir, "glatt.png");
+    execFileSync("convert", ["-size", "1600x900", "gradient:#123-#9ab", glatt]);
+    assert.equal(verkleinere(glatt, path.join(dir, "glatt-800.jpg"), 800), VARIANT_QUALITIES[0]);
+  } finally { rmSync(dir, { recursive: true, force: true }); }
 });
