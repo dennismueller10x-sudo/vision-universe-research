@@ -1,0 +1,48 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "BBDC",
+  "stand": "2026-12-06",
+  "hook": "Eine börsennotierte Firma, die wie eine *Bank* an 333 Unternehmen Geld verleiht.",
+  "satz": "Eine Beteiligungsgesellschaft (BDC), die mittelgroßen, meist nicht börsennotierten Firmen Kredite gibt und dafür Zinsen kassiert.",
+  "karte": "Kreditgeber für den Mittelstand",
+  "bausteine": [
+    { "icon": "bank", "name": "Kredite" },
+    { "icon": "pct", "name": "Zinsen" },
+    { "icon": "chart", "name": "Beteiligungen" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Zinsen", "icon": "pct", "anteil": 69, "text": "Laufende Zinsen aus Krediten und Guthaben: 191,3 Mio. $ im Jahr 2025." },
+      { "name": "Dividenden", "icon": "coin", "anteil": 18, "text": "Ausschüttungen aus Beteiligungen und Gemeinschaftsfonds: 51,2 Mio. $." },
+      { "name": "Zinsen in Sachwerten", "icon": "box", "anteil": 7, "text": "Zinsen, die nicht bar gezahlt, sondern der Kreditsumme zugeschlagen werden (PIK): 19,0 Mio. $." },
+      { "name": "Gebühren und Sonstiges", "icon": "card", "anteil": 6, "text": "Gebühren für Kreditzusagen, Vorfälligkeiten und Ähnliches: 17,7 Mio. $." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent des Portfolios waren Ende 2025 erstrangig besicherte Kredite?",
+    "antwort": 70,
+    "einheit": "%",
+    "text": "1.676,3 von 2.398,5 Mio. $ Marktwert waren erstrangige Kredite. Aktien machten 18 % aus."
+  },
+  "staerken": [
+    { "icon": "shield", "titel": "Meist erstrangig besichert", "kurz": "70 % im ersten Rang.", "text": "Bei einer Pleite eines Kreditnehmers werden erstrangige Kredite zuerst bedient. Rund 70 % des Portfolios lagen Ende 2025 in dieser Klasse." },
+    { "icon": "dots", "titel": "Breit gestreut", "kurz": "333 Firmen im Portfolio.", "text": "Keine einzelne Anlage machte Ende 2025 mehr als 10 % des Portfolios aus. Die Kreditnehmer kommen aus vielen Branchen und Ländern." },
+    { "icon": "users", "titel": "Großer Verwalter dahinter", "kurz": "Über 120 Kreditfachleute.", "text": "Die Kredite sucht und betreut das Team von Barings, einer Tochter des Versicherers MassMutual, mit Büros in den USA, Europa und Asien-Pazifik." }
+  ],
+  "risiken": [
+    { "icon": "down", "titel": "Kreditausfälle", "kurz": "Schwache Firmen zahlen nicht.", "text": "In einem Abschwung können Kreditnehmer Zinsen und Tilgung nicht zahlen. 2025 entstanden netto 22,7 Mio. $ realisierte Verluste." },
+    { "icon": "pct", "titel": "Sinkende Zinsen", "kurz": "Weniger Zinsertrag.", "text": "Viele Kredite sind variabel verzinst, fallende Leitzinsen senken also den Ertrag. Der Zinsertrag sank 2025 von 211,3 auf 190,5 Mio. $." },
+    { "icon": "users", "titel": "Abhängig vom Verwalter", "kurz": "Externes Management kostet Gebühren.", "text": "BBDC hat keine eigenen Angestellten, sondern wird von Barings gegen Gebühren verwaltet. Interessenkonflikte mit anderen Barings-Fonds sind möglich." }
+  ],
+  "quiz": {
+    "frage": "Wie verdient eine BDC wie Barings BDC hauptsächlich ihr Geld?",
+    "optionen": ["Mieteinnahmen", "Zinsen auf Kredite", "Verkauf von Software"],
+    "richtig": 1,
+    "text": "Rund 69 % der Erträge 2025 waren laufende Zinsen. Gewinne werden größtenteils an Aktionäre ausgeschüttet."
+  },
+  "belege": [
+    { "titel": "Barings BDC: Jahresbericht 2025 (Form 10-K, Portfolio, Erträge, Risiken)", "url": "https://www.sec.gov/Archives/edgar/data/1379785/000137978526000009/bbdc-20251231.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Barings BDC: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung)", "url": "https://www.sec.gov/Archives/edgar/data/1379785/000137978526000008/exhibit99120260219earnings.htm", "abgerufen": "2026-12-06" }
+  ]
+}
