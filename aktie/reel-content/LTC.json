@@ -1,0 +1,57 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "LTC",
+  "stand": "2026-12-06",
+  "hook": "Ein Vermieter von *Pflegeheimen*, der jeden Monat Dividende zahlt.",
+  "satz": "Ein Immobilienfonds (REIT), der in den USA Pflegeheime und Seniorenresidenzen besitzt, an Betreiber vermietet oder mit Darlehen finanziert.",
+  "karte": "Vermieter für Seniorenimmobilien",
+  "bausteine": [
+    { "icon": "home", "name": "Seniorenheime" },
+    { "icon": "key", "name": "Vermietung" },
+    { "icon": "bank", "name": "Darlehen" }
+  ],
+  "segmente": {
+    "gj": 2025,
+    "einheit": "Mio. $",
+    "items": [
+      { "name": "Vermietung & Kredite", "icon": "key", "umsatz": 195.6, "gewinn": 184.8, "text": "Mieten von Betreibern plus Zinsen aus Darlehen. 195,6 Mio. $ Erlöse, 184,8 Mio. $ Netto-Betriebsergebnis." },
+      { "name": "Eigenbetrieb (SHOP)", "icon": "home", "umsatz": 72.1, "gewinn": 18.0, "text": "Residenzen, die Verwalter für LTC führen. 72,1 Mio. $ Erlöse, 18,0 Mio. $ Netto-Betriebsergebnis." }
+    ]
+  },
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Mieten", "icon": "key", "anteil": 44, "text": "Betreiber mieten die Häuser langfristig und tragen Steuern, Versicherung und Instandhaltung." },
+      { "name": "Bewohnergebühren", "icon": "users", "anteil": 27, "text": "Monatliche Entgelte der Bewohner in den selbst gehaltenen Residenzen (SHOP), neu seit 2025." },
+      { "name": "Hypothekenzinsen", "icon": "bank", "anteil": 15, "text": "Zinsen aus Darlehen an Betreiber, besichert mit den Gebäuden." },
+      { "name": "Finanzierungszinsen", "icon": "pct", "anteil": 11, "text": "Erträge aus Immobilien, die bilanziell als Finanzierung gelten." },
+      { "name": "Sonstige Zinsen", "icon": "dots", "anteil": 3, "text": "Zinsen aus weiteren Darlehen und sonstige Erträge." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Der Eigenbetrieb SHOP bringt 27 % der Erlöse. Wie viel vom Netto-Betriebsergebnis?",
+    "antwort": 9,
+    "einheit": "%",
+    "text": "18,0 von 202,8 Mio. $ Netto-Betriebsergebnis kamen 2025 aus SHOP; dort fallen die Betriebskosten selbst an."
+  },
+  "staerken": [
+    { "icon": "users", "titel": "Viele Betreiber", "kurz": "18 Mieter in 22 Bundesstaaten.", "text": "Die vermieteten Häuser verteilen sich auf 22 Bundesstaaten und 18 Betreiber. Der größte Betreiber stand 2025 für 11,9 % der Erlöse." },
+    { "icon": "lock", "titel": "Triple-Net-Verträge", "kurz": "Mieter tragen die Nebenkosten.", "text": "Die Betreiber zahlen Steuern, Versicherung, Instandhaltung und Investitionen. Die meisten Verträge sehen jährliche Mietsteigerungen vor." },
+    { "icon": "cal", "titel": "Monatliche Ausschüttung", "kurz": "0,19 $ je Aktie und Monat.", "text": "LTC zahlt die Dividende monatlich; für Januar bis März 2026 wurden je 0,19 $ je Aktie beschlossen." }
+  ],
+  "risiken": [
+    { "icon": "down", "titel": "Pleiten von Betreibern", "kurz": "Genesis ging 2025 in Insolvenz.", "text": "Genesis Healthcare beantragte 2025 Gläubigerschutz; auf den Betreiber entfielen 9,8 % der Mieten. Fällt ein Mieter aus, fehlen Zahlungen." },
+    { "icon": "health", "titel": "Abhängig von Pflegekassen", "kurz": "Medicare und Medicaid.", "text": "Viele Pflegeheime leben von staatlichen Erstattungen. Kürzungen bei Medicare oder Medicaid können die Zahlungsfähigkeit der Betreiber schwächen." },
+    { "icon": "gear", "titel": "Mehr Betriebsrisiko", "kurz": "SHOP trägt eigene Kosten.", "text": "Bei den selbst gehaltenen Residenzen trägt LTC die Betriebskosten: 2025 waren es 54,1 Mio. $ bei 72,1 Mio. $ Erlösen. Leerstand trifft direkt." }
+  ],
+  "quiz": {
+    "frage": "Wie oft zahlt LTC seine Dividende aus?",
+    "optionen": ["Jeden Monat", "Einmal im Jahr", "Jedes Quartal"],
+    "richtig": 0,
+    "text": "LTC zahlt monatlich, Anfang 2026 je 0,19 $ je Aktie und Monat."
+  },
+  "belege": [
+    { "titel": "LTC Properties: Jahresbericht 2025 (Form 10-K, Sparten, Erlöse, Betreiber)", "url": "https://www.sec.gov/Archives/edgar/data/887905/000110465926019178/ltc-20251231x10k.htm", "abgerufen": "2026-12-06" },
+    { "titel": "LTC Reports 2025 Fourth Quarter Results (Pressemitteilung, SEC 8-K)", "url": "https://www.sec.gov/Archives/edgar/data/887905/000110465926019132/ltc-20260224xex99d1.htm", "abgerufen": "2026-12-06" }
+  ]
+}
