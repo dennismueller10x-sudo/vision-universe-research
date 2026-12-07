@@ -1,88 +1,18 @@
 {
   "schema_version": 1,
-  "generated_at_utc": "2026-09-13T19:42:05+00:00",
+  "generated_at_utc": "2026-12-07T06:08:25+00:00",
   "versions": {
     "normalization_schema": "1.0.0",
-    "normalization_logic": "1.9.0",
-    "formula": "1.2.0",
+    "normalization_logic": "1.19.0",
+    "formula": "1.5.2",
     "provider_adapter": "sec-edgar-1.0.0",
-    "quality_rules": "1.0.0",
+    "quality_rules": "1.1.0",
     "metric_registry": {
       "schema_version": 1,
-      "mapping_version": "1.5.0"
+      "mapping_version": "1.10.0"
     }
   },
   "companies": [
-    {
-      "ticker": "NVDA",
-      "cik": "0001045810",
-      "name": "NVIDIA CORP",
-      "sic": "3674",
-      "sic_description": "Semiconductors & Related Devices",
-      "file": "inspector/NVDA.json",
-      "rows": 1504,
-      "quality": {
-        "rules_version": "1.0.0",
-        "total": 19710,
-        "by_severity": {
-          "INFO": 19398,
-          "ERROR": 5,
-          "WARNING": 307
-        },
-        "by_code": {
-          "CONCEPT_DISAGREEMENT": 199,
-          "FISCAL_PERIOD_CONFLICT": 6,
-          "FUTURE_DATA_LEAK": 5,
-          "RESTATEMENT_CONFLICT": 101,
-          "UNEXPECTED_DURATION": 1,
-          "UNKNOWN_CONCEPT": 19398
-        }
-      }
-    },
-    {
-      "ticker": "AAPL",
-      "cik": "0000320193",
-      "name": "Apple Inc.",
-      "sic": "3571",
-      "sic_description": "Electronic Computers",
-      "file": "inspector/AAPL.json",
-      "rows": 1504,
-      "quality": {
-        "rules_version": "1.0.0",
-        "total": 16282,
-        "by_severity": {
-          "INFO": 15818,
-          "WARNING": 464
-        },
-        "by_code": {
-          "CONCEPT_DISAGREEMENT": 318,
-          "RESTATEMENT_CONFLICT": 146,
-          "UNKNOWN_CONCEPT": 15818
-        }
-      }
-    },
-    {
-      "ticker": "MSFT",
-      "cik": "0000789019",
-      "name": "MICROSOFT CORP",
-      "sic": "7372",
-      "sic_description": "Services-Prepackaged Software",
-      "file": "inspector/MSFT.json",
-      "rows": 1504,
-      "quality": {
-        "rules_version": "1.0.0",
-        "total": 22763,
-        "by_severity": {
-          "INFO": 22419,
-          "WARNING": 344
-        },
-        "by_code": {
-          "CONCEPT_DISAGREEMENT": 277,
-          "RESTATEMENT_CONFLICT": 67,
-          "UNKNOWN_CONCEPT": 22419
-        }
-      }
-    },
     {
       "ticker": "JPM",
       "cik": "0000019617",
@@ -92,16 +22,16 @@
       "file": "inspector/JPM.json",
       "rows": 1504,
       "quality": {
-        "rules_version": "1.0.0",
-        "total": 41249,
+        "rules_version": "1.1.0",
+        "total": 41933,
         "by_severity": {
-          "INFO": 40805,
-          "WARNING": 444
+          "INFO": 41590,
+          "WARNING": 343
         },
         "by_code": {
-          "CONCEPT_DISAGREEMENT": 374,
-          "RESTATEMENT_CONFLICT": 70,
-          "UNKNOWN_CONCEPT": 40805
+          "CONCEPT_DISAGREEMENT": 313,
+          "RESTATEMENT_CONFLICT": 30,
+          "UNKNOWN_CONCEPT": 41590
         }
       }
     },
@@ -114,16 +44,87 @@
       "file": "inspector/XOM.json",
       "rows": 1504,
       "quality": {
-        "rules_version": "1.0.0",
-        "total": 15475,
+        "rules_version": "1.1.0",
+        "total": 15273,
         "by_severity": {
-          "INFO": 14402,
-          "WARNING": 1073
+          "INFO": 14588,
+          "WARNING": 685
         },
         "by_code": {
-          "CONCEPT_DISAGREEMENT": 989,
-          "RESTATEMENT_CONFLICT": 84,
-          "UNKNOWN_CONCEPT": 14402
+          "CONCEPT_DISAGREEMENT": 618,
+          "RESTATEMENT_CONFLICT": 67,
+          "UNKNOWN_CONCEPT": 14588
+        }
+      }
+    },
+    {
+      "ticker": "AAPL",
+      "cik": "0000320193",
+      "name": "Apple Inc.",
+      "sic": "3571",
+      "sic_description": "Electronic Computers",
+      "file": "inspector/AAPL.json",
+      "rows": 1504,
+      "quality": {
+        "rules_version": "1.1.0",
+        "total": 16826,
+        "by_severity": {
+          "INFO": 16203,
+          "WARNING": 623
+        },
+        "by_code": {
+          "CONCEPT_DISAGREEMENT": 475,
+          "RESTATEMENT_CONFLICT": 148,
+          "UNKNOWN_CONCEPT": 16203
+        }
+      }
+    },
+    {
+      "ticker": "MSFT",
+      "cik": "0000789019",
+      "name": "MICROSOFT CORP",
+      "sic": "7372",
+      "sic_description": "Services-Prepackaged Software",
+      "file": "inspector/MSFT.json",
+      "rows": 1504,
+      "quality": {
+        "rules_version": "1.1.0",
+        "total": 23006,
+        "by_severity": {
+          "INFO": 22598,
+          "WARNING": 408
+        },
+        "by_code": {
+          "CONCEPT_DISAGREEMENT": 341,
+          "RESTATEMENT_CONFLICT": 67,
+          "UNKNOWN_CONCEPT": 22598
+        }
+      }
+    },
+    {
+      "ticker": "NVDA",
+      "cik": "0001045810",
+      "name": "NVIDIA CORP",
+      "sic": "3674",
+      "sic_description": "Semiconductors & Related Devices",
+      "file": "inspector/NVDA.json",
+      "rows": 1504,
+      "quality": {
+        "rules_version": "1.1.0",
+        "total": 19667,
+        "by_severity": {
+          "INFO": 19378,
+          "ERROR": 5,
+          "WARNING": 284
+        },
+        "by_code": {
+          "CONCEPT_DISAGREEMENT": 175,
+          "FISCAL_PERIOD_CONFLICT": 6,
+          "FUTURE_DATA_LEAK": 5,
+          "FUTURE_PERIOD_END": 1,
+          "RESTATEMENT_CONFLICT": 101,
+          "UNEXPECTED_DURATION": 1,
+          "UNKNOWN_CONCEPT": 19378
         }
       }
     }
