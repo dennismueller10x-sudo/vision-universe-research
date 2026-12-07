@@ -1,0 +1,48 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "CTRE",
+  "stand": "2026-12-06",
+  "hook": "Der Vermieter von *Pflegeheimen*, der die Häuser nicht selbst betreibt.",
+  "satz": "Ein Immobilienfonds (REIT), der Pflegeheime und Seniorenwohnungen in den USA und Großbritannien kauft und langfristig an Pflegebetreiber vermietet.",
+  "karte": "Vermieter von Pflegeimmobilien",
+  "bausteine": [
+    { "icon": "building", "name": "Pflegeheime" },
+    { "icon": "key", "name": "Vermietung" },
+    { "icon": "bank", "name": "Kredite" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Mieten", "icon": "key", "anteil": 77, "text": "Betreiber zahlen Miete und tragen Steuern, Versicherung und Instandhaltung selbst. 368,2 Mio. $." },
+      { "name": "Zinsen aus Krediten", "icon": "bank", "anteil": 20, "text": "Hypotheken- und Mezzanine-Kredite an Pflegebetreiber und sonstige Erträge. 95,5 Mio. $." },
+      { "name": "Finanzierungsforderung", "icon": "pct", "anteil": 2, "text": "Zinsen aus Geschäften, die als Finanzierung gebucht werden. 11,5 Mio. $." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel der vertraglichen Jahresmiete zahlt der größte Mieter Ensign?",
+    "antwort": 23,
+    "einheit": "%",
+    "text": "Ende 2025 zahlte Ensign 92,1 Mio. $ jährliche Vertragsmiete für 113 Häuser, rund 23 % des Gesamtwerts."
+  },
+  "staerken": [
+    { "icon": "lock", "titel": "Lange Mietverträge", "kurz": "Verträge über mehr als zehn Jahre.", "text": "Die Mieter schließen meist Verträge über viele Jahre ab und tragen Steuern, Versicherung und Reparaturen selbst (Triple-Net)." },
+    { "icon": "up", "titel": "Jährliche Mieterhöhung", "kurz": "Mieten folgen der Inflation.", "text": "Viele Verträge, auch die mit Ensign, sehen eine jährliche Erhöhung nach dem Verbraucherpreisindex vor." },
+    { "icon": "pin", "titel": "Breit verteilt", "kurz": "34 US-Bundesstaaten und Großbritannien.", "text": "Die Immobilien liegen in 34 Bundesstaaten und in Großbritannien. Kein einzelner Bundesstaat bringt mehr als 19 % des laufenden Umsatzes." }
+  ],
+  "risiken": [
+    { "icon": "users", "titel": "Großer Einzelmieter", "kurz": "Ensign zahlt fast ein Viertel der Miete.", "text": "Kann ein großer Betreiber wie Ensign seine Miete nicht mehr zahlen, fehlen CareTrust schnell erhebliche Einnahmen." },
+    { "icon": "health", "titel": "Abhängig von Staatsgeld", "kurz": "Medicaid und Medicare zahlen viel.", "text": "Pflegeheime leben stark von staatlichen Kostenträgern. Kürzungen bei Medicaid-Sätzen schwächen die Betreiber und damit deren Mietzahlungen." },
+    { "icon": "pct", "titel": "Zinsen und Kapitalbedarf", "kurz": "Wachstum braucht neues Geld.", "text": "Ein REIT schüttet mindestens 90 % des steuerpflichtigen Gewinns aus. Zukäufe finanziert er daher mit neuen Aktien oder Krediten." }
+  ],
+  "quiz": {
+    "frage": "Wer betreibt die Pflegeheime von CareTrust?",
+    "optionen": ["CareTrust selbst", "Pflegefirmen als Mieter", "Der Staat"],
+    "richtig": 1,
+    "text": "CareTrust vermietet die Häuser an Pflegebetreiber wie Ensign. 2025 kamen 77 % des Umsatzes aus Mieten."
+  },
+  "belege": [
+    { "titel": "CareTrust REIT: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung)", "url": "https://investor.caretrustreit.com/files/doc_news/CareTrust-REIT-Announces-Fourth-Quarter--Full-Year-2025-Operating-Results-2026.pdf", "abgerufen": "2026-12-06" },
+    { "titel": "CareTrust REIT: Geschäftsbericht 2025 (Form 10-K)", "url": "https://investor.caretrustreit.com/files/doc_financials/2025/ar/ARS-Final.pdf", "abgerufen": "2026-12-06" },
+    { "titel": "CareTrust REIT Announces Fourth Quarter & Full Year 2025 Operating Results (Business Wire)", "url": "https://www.businesswire.com/news/home/20260211543182/en/caretrust-reit-announces-fourth-quarter-full-year-2025-operating-results/", "abgerufen": "2026-12-06" }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "CUBE",
+  "stand": "2026-12-06",
+  "hook": "Über 1 Mrd. $ Umsatz mit der Miete für *Abstellräume*.",
+  "satz": "Ein US-Immobilienfonds (REIT), der Selfstorage-Lager besitzt und vermietet und zusätzlich Lager für andere Eigentümer verwaltet.",
+  "karte": "Selfstorage-Vermieter",
+  "bausteine": [
+    { "icon": "box", "name": "Lagerräume" },
+    { "icon": "building", "name": "Immobilien" },
+    { "icon": "key", "name": "Verwaltung" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Miete", "icon": "key", "anteil": 85, "text": "Kunden mieten Lagerräume monatlich. 956,6 Mio. $ Mieteinnahmen." },
+      { "name": "Nebenerlöse", "icon": "box", "anteil": 11, "text": "Weitere Erlöse rund um die Lager, etwa Versicherung und Zubehör. 126,2 Mio. $." },
+      { "name": "Verwaltung für Dritte", "icon": "building", "anteil": 4, "text": "Gebühren für Lager, die CubeSmart für andere Eigentümer betreibt. 40,2 Mio. $." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent der von CubeSmart betriebenen Lager stehen im eigenen Bestand?",
+    "antwort": 43,
+    "einheit": "%",
+    "text": "662 Lager im eigenen (konsolidierten) Bestand, 862 für Dritte verwaltet: rund 43 %."
+  },
+  "staerken": [
+    { "icon": "loop", "titel": "Viele kleine Mieter", "kurz": "Kein Kunde ist allein wichtig.", "text": "Die Einnahmen verteilen sich auf sehr viele Privat- und Geschäftskunden mit kleinen Monatsmieten." },
+    { "icon": "users", "titel": "Großes Verwaltungsnetz", "kurz": "862 Lager für Dritte.", "text": "Ende 2025 verwaltete CubeSmart 862 Lager anderer Eigentümer. 2025 kamen 136 dazu. Daraus können spätere Zukäufe entstehen." },
+    { "icon": "pin", "titel": "Große Städte", "kurz": "Fokus auf Ballungsräume.", "text": "Laut Unternehmen stammt der Großteil des Ertrags der eigenen Lager aus den 40 größten Ballungsräumen der USA." }
+  ],
+  "risiken": [
+    { "icon": "down", "titel": "Sinkende Auslastung", "kurz": "88,6 % statt 89,3 %.", "text": "Die Belegung der vergleichbaren Lager sank Ende 2025 auf 88,6 % nach 89,3 % ein Jahr zuvor." },
+    { "icon": "pct", "titel": "Steigende Kosten", "kurz": "Kosten wachsen schneller als Mieten.", "text": "Im vierten Quartal 2025 stiegen die Betriebskosten vergleichbarer Lager um 2,9 %, während die Einnahmen leicht sanken." },
+    { "icon": "users", "titel": "Neue Lager in der Nähe", "kurz": "Angebot kann Mieten drücken.", "text": "Selfstorage-Lager sind relativ schnell gebaut. Neue Anlagen von Konkurrenten in der Nachbarschaft können die Mieten unter Druck setzen." }
+  ],
+  "quiz": {
+    "frage": "Woher kommt der größte Teil des Umsatzes?",
+    "optionen": ["Verwaltungsgebühren", "Miete für Lagerräume", "Verkauf von Immobilien"],
+    "richtig": 1,
+    "text": "956,6 von 1.123,1 Mio. $ waren 2025 Mieteinnahmen, rund 85 %."
+  },
+  "belege": [
+    { "titel": "CubeSmart: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung)", "url": "https://finviz.com/news/324295/cubesmart-reports-fourth-quarter-and-annual-2025-results", "abgerufen": "2026-12-06" },
+    { "titel": "CubeSmart: Supplemental Package Q4 2025", "url": "https://s205.q4cdn.com/638877794/files/doc_financials/2025/q4/CUBE-Q4-2025-Supplemental-Package-FINAL.pdf", "abgerufen": "2026-12-06" },
+    { "titel": "CubeSmart: Investorenpräsentation September 2025 (Form 8-K, Exhibit 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/1298675/000129867525000038/cube-20250908xex99d1.htm", "abgerufen": "2026-12-06" }
+  ]
+}

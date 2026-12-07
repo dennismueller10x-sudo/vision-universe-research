@@ -1,0 +1,47 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "SARO",
+  "stand": "2026-12-06",
+  "hook": "Die Werkstatt, die *Flugzeugtriebwerke* Stück für Stück zerlegt.",
+  "satz": "StandardAero wartet und überholt Triebwerke von Verkehrs-, Geschäfts- und Militärflugzeugen sowie Hubschraubern und repariert deren Bauteile.",
+  "karte": "Triebwerks-Werkstatt für die Luftfahrt",
+  "bausteine": [
+    { "icon": "plane", "name": "Triebwerke" },
+    { "icon": "gear", "name": "Bauteile" },
+    { "icon": "shield", "name": "Militär" }
+  ],
+  "segmente": {
+    "gj": 2025,
+    "einheit": "Mio. $",
+    "items": [
+      { "name": "Engine Services", "icon": "plane", "umsatz": 5354.0, "gewinn": 706.9, "text": "Wartung und Überholung ganzer Triebwerke. 5.354,0 Mio. $ Umsatz, 706,9 Mio. $ bereinigtes Sparten-EBITDA." },
+      { "name": "Component Repair", "icon": "gear", "umsatz": 708.6, "gewinn": 202.7, "text": "Reparatur einzelner Triebwerks- und Flugzeugteile. 708,6 Mio. $ Umsatz, 202,7 Mio. $ bereinigtes Sparten-EBITDA." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent vom Umsatz kamen 2025 von den vier größten Triebwerksherstellern als Kunden?",
+    "antwort": 36,
+    "einheit": "%",
+    "text": "Rund 36 % des Umsatzes 2025 kamen von den vier größten Herstellern als Kunden, 2024 waren es noch 41 %."
+  },
+  "staerken": [
+    { "icon": "key", "titel": "Herstellerlizenzen", "kurz": "Offiziell zugelassen für viele Typen.", "text": "StandardAero ist für Triebwerke von Rolls-Royce, Honeywell und Safran zugelassen und war erster unabhängiger LEAP-Partner von CFM in Amerika." },
+    { "icon": "loop", "titel": "Lange Verträge", "kurz": "80 % aus langfristigen Vereinbarungen.", "text": "Rund 80 % des Umsatzes 2025 kamen von Kunden mit langfristigen Verträgen. Triebwerke müssen nach festen Intervallen gewartet werden." },
+    { "icon": "up", "titel": "Wachstum", "kurz": "Umsatz 2025 plus 15,8 %.", "text": "Der Umsatz stieg 2025 auf 6.062,5 Mio. $. Treiber war die Verkehrsluftfahrt mit einem Plus von 21,0 %." }
+  ],
+  "risiken": [
+    { "icon": "users", "titel": "Abhängig von Herstellern", "kurz": "Wenige Hersteller liefern die Teile.", "text": "Die vier größten Teilelieferanten, allesamt Triebwerkshersteller, stellten 2025 den Großteil der Teileeinkäufe. Lizenzen können auslaufen." },
+    { "icon": "shield", "titel": "Militärbudgets", "kurz": "17,8 % des Umsatzes militärisch.", "text": "Militärkunden brachten 2025 1.081,0 Mio. $. Ein Haushaltsstillstand in den USA verzögerte im vierten Quartal Wartungen." },
+    { "icon": "bank", "titel": "Schulden", "kurz": "Milliardenkredite in der Bilanz.", "text": "Das Unternehmen finanziert sich unter anderem über Bankkredite von zusammen 2,25 Mrd. $ ursprünglichem Nennwert. Zinsen belasten den Gewinn." }
+  ],
+  "quiz": {
+    "frage": "Welche Sparte bringt bei StandardAero den meisten Umsatz?",
+    "optionen": ["Bauteil-Reparatur", "Triebwerks-Wartung", "Flugzeugbau"],
+    "richtig": 1,
+    "text": "Engine Services, die Wartung ganzer Triebwerke, brachte 2025 5.354,0 von 6.062,5 Mio. $ Umsatz."
+  },
+  "belege": [
+    { "titel": "StandardAero: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung)", "url": "https://ir.standardaero.com/news-events/press-releases/detail/148/standardaero-announces-fourth-quarter-and-full-year-2025-results", "abgerufen": "2026-12-06" },
+    { "titel": "StandardAero: Jahresbericht 2025 (Form 10-K, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/2025410/000119312526072618/saro-20251231.htm", "abgerufen": "2026-12-06" }
+  ]
+}

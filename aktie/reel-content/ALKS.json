@@ -1,0 +1,49 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "ALKS",
+  "stand": "2026-12-06",
+  "hook": "Eine Spritze im Monat statt einer Tablette am Tag: daraus wurde ein *Geschäft*.",
+  "satz": "Alkermes ist ein Pharmaunternehmen aus Irland, das Medikamente gegen Sucht, Schizophrenie, bipolare Störung und Narkolepsie verkauft.",
+  "karte": "Pharma für Gehirn und Psyche",
+  "bausteine": [
+    { "icon": "health", "name": "Medikamente" },
+    { "icon": "coin", "name": "Lizenzen" },
+    { "icon": "flask", "name": "Forschung" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "VIVITROL", "icon": "health", "anteil": 32, "text": "Monatsspritze gegen Alkohol- und Opioidabhängigkeit. 467,9 Mio. $ Umsatz." },
+      { "name": "ARISTADA", "icon": "brain", "anteil": 25, "text": "Langwirkende Spritze gegen Schizophrenie. 370,0 Mio. $ Umsatz." },
+      { "name": "LYBALVI", "icon": "heart", "anteil": 23, "text": "Tablette gegen Schizophrenie und bipolare Störung. 346,7 Mio. $ Umsatz." },
+      { "name": "Herstellung, Lizenzen", "icon": "coin", "anteil": 20, "text": "Fertigung und Lizenzgebühren für Mittel anderer Firmen, etwa VUMERITY. Rund 291 Mio. $." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel % des Umsatzes 2025 kamen aus den drei eigenen Medikamenten?",
+    "antwort": 80,
+    "einheit": "%",
+    "text": "1.184,6 von 1.475,9 Mio. $ Umsatz stammten 2025 aus VIVITROL, ARISTADA und LYBALVI."
+  },
+  "staerken": [
+    { "icon": "up", "titel": "Wachsende eigene Produkte", "kurz": "Eigene Mittel plus 9 %.", "text": "Der Umsatz mit eigenen Medikamenten stieg 2025 um rund 9 % auf 1,18 Mrd. $, getragen vor allem von LYBALVI." },
+    { "icon": "clock", "titel": "Langwirkende Spritzen", "kurz": "Wirken Wochen statt Stunden.", "text": "VIVITROL und ARISTADA werden nur alle paar Wochen gespritzt. Das hilft Patienten, die Tabletten oft vergessen." },
+    { "icon": "flask", "titel": "Neues Standbein Schlaf", "kurz": "Avadel und LUMRYZ übernommen.", "text": "Mit der Übernahme von Avadel kam das Narkolepsie-Mittel LUMRYZ dazu. Dazu erforscht Alkermes mit Alixorexton ein eigenes Mittel gegen Narkolepsie." }
+  ],
+  "risiken": [
+    { "icon": "down", "titel": "Auslaufende Lizenzen", "kurz": "Lizenz-Erlöse fallen weg.", "text": "Lizenzgebühren für Mittel anderer Firmen laufen nach und nach aus. Die Erlöse aus Herstellung und Lizenzen sanken deshalb 2025 deutlich." },
+    { "icon": "users", "titel": "Generika und Wettbewerb", "kurz": "Nachahmer drücken Preise.", "text": "Laut Jahresbericht können Nachahmerprodukte und neue Konkurrenzmittel die Umsätze der eigenen Medikamente schmälern." },
+    { "icon": "flask", "titel": "Forschungsrisiko", "kurz": "Studien können scheitern.", "text": "Neue Mittel wie Alixorexton müssen noch große Studien und die Zulassung bestehen. Scheitert das, fehlen künftige Umsätze." }
+  ],
+  "quiz": {
+    "frage": "Wogegen wird VIVITROL eingesetzt?",
+    "optionen": ["Migräne", "Sucht", "Diabetes"],
+    "richtig": 1,
+    "text": "VIVITROL ist eine Monatsspritze gegen Alkohol- und Opioidabhängigkeit, 2025 das umsatzstärkste Mittel."
+  },
+  "belege": [
+    { "titel": "Alkermes: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung)", "url": "https://businesswire.com/news/home/20260224771663/en/Alkermes-plc-Reports-Financial-Results-for-the-Fourth-Quarter-and-Year-Ended-Dec.-31-2025-and-Provides-Financial-Expectations-for-2026", "abgerufen": "2026-12-06" },
+    { "titel": "Alkermes plc: Jahresbericht Form 10-K 2025 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1520262/000119312526068925/alks-20251231.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Nasdaq/Zacks: Alkermes nach Zahlen zum vierten Quartal, Führungswechsel", "url": "https://www.nasdaq.com/articles/alkermes-down-despite-q4-earnings-beat-announces-leadership-change", "abgerufen": "2026-12-06" }
+  ]
+}

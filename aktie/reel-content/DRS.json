@@ -1,0 +1,57 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "DRS",
+  "stand": "2026-12-06",
+  "hook": "Ein US-Rüstungszulieferer, der mehrheitlich nach *Italien* gehört.",
+  "satz": "Leonardo DRS baut Sensoren, robuste Rechner, Bordstrom und Antriebe für das US-Militär, vor allem für Marine und Heer.",
+  "karte": "Sensoren und Technik fürs Militär",
+  "bausteine": [
+    { "icon": "eye", "name": "Sensoren" },
+    { "icon": "chip", "name": "Rechner" },
+    { "icon": "bolt", "name": "Antriebe" }
+  ],
+  "segmente": {
+    "gj": 2025,
+    "einheit": "Mio. $",
+    "items": [
+      { "name": "Sensing & Computing", "icon": "eye", "umsatz": 2355, "gewinn": 240, "text": "Sensoren, Infrarot-Optik, Aufklärung und robuste Rechner. 2.355 Mio. $ Umsatz, 240 Mio. $ operativer Gewinn." },
+      { "name": "Mission Systems", "icon": "bolt", "umsatz": 1307, "gewinn": 115, "text": "Ganze Systeme wie elektrische Schiffsantriebe und Drohnenabwehr. 1.307 Mio. $ Umsatz, 115 Mio. $ operativer Gewinn." }
+    ]
+  },
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "US-Marine", "icon": "shield", "anteil": 36, "text": "Aufträge der US Navy, direkt oder über große Hauptauftragnehmer." },
+      { "name": "US-Heer", "icon": "shield", "anteil": 36, "text": "Aufträge der US Army, etwa Sensoren für Fahrzeuge und Soldaten." },
+      { "name": "US-Luftwaffe", "icon": "plane", "anteil": 3, "text": "Aufträge der US Air Force." },
+      { "name": "Andere US-Behörden", "icon": "bank", "anteil": 5, "text": "Weitere Stellen der US-Regierung." },
+      { "name": "Ausland und zivil", "icon": "globe", "anteil": 20, "text": "Vor allem ausländische Regierungen, dazu zivile Kunden in den USA und weltweit." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent des Umsatzes stammen direkt oder indirekt vom US-Staat?",
+    "antwort": 80,
+    "einheit": "%",
+    "text": "2025 kamen 80 % des Umsatzes aus Aufträgen der US-Regierung, je 36 % allein von Marine und Heer."
+  },
+  "staerken": [
+    { "icon": "box", "titel": "Großer Auftragsbestand", "kurz": "Rund 8,4 Mrd. $ Ende 2025.", "text": "Ende 2025 lagen Aufträge über 8.448 Mio. $ vor, mehr als das Doppelte des Jahresumsatzes von 3.648 Mio. $." },
+    { "icon": "lock", "titel": "Sicherheitsfreigaben", "kurz": "Zugang zu geheimen Programmen.", "text": "DRS darf an geheimen Programmen des US-Militärs arbeiten. Solche Freigaben und Zulassungen aufzubauen dauert für neue Anbieter lange." },
+    { "icon": "bolt", "titel": "Antriebe für Schiffe", "kurz": "Spezialwissen bei Bordstrom.", "text": "DRS liefert elektrische Antriebe und Stromtechnik für Marineschiffe. Die Sparte wuchs 2025 laut Unternehmen um 15 %." }
+  ],
+  "risiken": [
+    { "icon": "bank", "titel": "Abhängig vom US-Haushalt", "kurz": "80 % des Umsatzes vom Staat.", "text": "Kürzungen, Verzögerungen oder ein Stillstand der US-Regierung können Aufträge bremsen. Verträge sind oft nur teilweise finanziert." },
+    { "icon": "globe", "titel": "Ausländischer Eigentümer", "kurz": "Leonardo hält rund 71 % der Stimmen.", "text": "Wegen der italienischen Mutter gelten besondere Auflagen des US-Verteidigungsministeriums. Verstöße könnten Freigaben gefährden." },
+    { "icon": "pct", "titel": "Festpreisverträge", "kurz": "Mehrkosten trägt oft DRS.", "text": "Der Großteil des Umsatzes läuft über Festpreisverträge. Steigen Kosten für Material oder Löhne, schmälert das die Marge." }
+  ],
+  "quiz": {
+    "frage": "Wem gehört die Mehrheit der Stimmrechte an Leonardo DRS?",
+    "optionen": ["Der US-Regierung", "Leonardo aus Italien", "Einem Pensionsfonds"],
+    "richtig": 1,
+    "text": "Leonardo hält über eine US-Holding rund 71 % der Stimmen. Am Mutterkonzern ist der italienische Staat beteiligt."
+  },
+  "belege": [
+    { "titel": "Leonardo DRS: Jahresbericht 2025 (Form 10-K, Sparten, Kunden, Auftragsbestand, Risiken)", "url": "https://www.sec.gov/Archives/edgar/data/1833756/000183375626000013/drs-20251231.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Leonardo DRS: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung)", "url": "https://www.leonardodrs.com/news/press-releases/leonardo-drs-announces-financial-results-for-fourth-quarter-and-full-year-2025/", "abgerufen": "2026-12-06" }
+  ]
+}
