@@ -1,0 +1,47 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "AMCI",
+  "stand": "2026-12-07",
+  "hook": "Die Robotikfirma verdient ihr Geld bisher mit *Kameras*.",
+  "satz": "AMC Robotics verkauft Sicherheitskameras der Marke YI über Onlineshops und entwickelt Lager- und Laufroboter, die noch nicht auf dem Markt sind.",
+  "karte": "Kamerahändler mit Roboterplänen",
+  "bausteine": [
+    { "icon": "eye", "name": "Kameras" },
+    { "icon": "cloud", "name": "Cloud-Anteil" },
+    { "icon": "gear", "name": "Roboter" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Anteil an Cloud-Abos", "icon": "cloud", "anteil": 52, "text": "Kamerakäufer buchen Video-Speicher bei Partner Kami, AMC erhält einen Anteil. 3,1 Mio. $." },
+      { "name": "Kameraverkauf online", "icon": "cart", "anteil": 39, "text": "YI-Kameras für Haus und kleine Firmen, vor allem über Amazon. 2,3 Mio. $, nach 7,4 Mio. $ im Vorjahr." },
+      { "name": "Verkauf an Nahestehende", "icon": "users", "anteil": 9, "text": "Ware, die an verbundene Firmen geliefert wurde. 0,5 Mio. $." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Um wie viel Prozent sank der Umsatz 2025 gegenüber dem Vorjahr?",
+    "antwort": 41,
+    "einheit": "%",
+    "text": "Von 10,2 auf 6,0 Mio. $, vor allem weil weniger Kameras verkauft wurden."
+  },
+  "staerken": [
+    { "icon": "loop", "titel": "Laufende Abo-Erlöse", "kurz": "Anteil an Cloud-Abos der Käufer.", "text": "Seit Juli 2025 erhält AMC 30 % der Abo-Erlöse geworbener Kunden in deren ersten drei Abo-Jahren. Das brachte 2025 gut die Hälfte des Umsatzes." },
+    { "icon": "wallet", "titel": "Mehr Geld in der Kasse", "kurz": "7,0 Mio. $ Bargeld Ende 2025.", "text": "Durch den Börsengang über die Mantelfirma AlphaVest im Dezember 2025 stieg das Bargeld von 0,4 auf 7,0 Mio. $." },
+    { "icon": "pct", "titel": "Ordentliche Marge", "kurz": "Rund 48 % Bruttomarge 2025.", "text": "Vom Umsatz blieben nach den direkten Kosten 2,9 Mio. $ übrig. Der hohe Abo-Anteil hebt die Marge." }
+  ],
+  "risiken": [
+    { "icon": "key", "titel": "Abhängig von Partnern", "kurz": "Kami und die Marke YI gehören anderen.", "text": "Die Cloud-Erlöse hängen am Vertrag mit Kami, der mit 30 Tagen Frist kündbar ist. Die Marke YI nutzt AMC mit Erlaubnis des Eigentümers." },
+    { "icon": "rocket", "titel": "Roboter noch in Arbeit", "kurz": "NovaArm und Kyro noch nicht im Verkauf.", "text": "Der Lagerroboter NovaArm und die vierbeinige Plattform Kyro sind in Entwicklung. Ob und wann sie Umsatz bringen, ist offen." },
+    { "icon": "scale", "titel": "Zölle auf Ware aus China", "kurz": "Kameras kommen von Lieferanten in Asien.", "text": "Die USA haben höhere Zölle auf Produkte aus China eingeführt. Das kann die Kameras verteuern." }
+  ],
+  "quiz": {
+    "frage": "Woher kam 2025 der größte Teil des Umsatzes?",
+    "optionen": ["Robotern", "Anteil an Cloud-Abos", "Massagestühlen"],
+    "richtig": 1,
+    "text": "52 % des Umsatzes kamen aus dem Anteil an Cloud-Abos, die Kamerakäufer beim Partner Kami abschließen."
+  },
+  "belege": [
+    { "titel": "AMC Robotics: Jahresbericht Form 10-K für 2025 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1937891/000149315226018144/form10-k.htm", "abgerufen": "2026-12-07" },
+    { "titel": "AMC Robotics Reports Full Year 2025 Financial Results (Pressemitteilung, 21.04.2026)", "url": "https://www.financialcontent.com/article/gnwcq-2026-4-21-amc-robotics-reports-full-year-2025-financial-results", "abgerufen": "2026-12-07" }
+  ]
+}
