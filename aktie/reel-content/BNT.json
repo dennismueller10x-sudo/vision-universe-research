@@ -1,0 +1,58 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "BNT",
+  "stand": "2026-12-07",
+  "hook": "Ein Versicherer, der die Hälfte seiner Erträge mit *Kapitalanlagen* macht.",
+  "satz": "Brookfield Wealth Solutions (früher Brookfield Reinsurance) verkauft Renten- und Lebensversicherungen sowie Sachversicherungen und legt die Gelder an.",
+  "karte": "Rentenversicherer von Brookfield",
+  "bausteine": [
+    { "icon": "clock", "name": "Renten" },
+    { "icon": "shield", "name": "Versicherung" },
+    { "icon": "chart", "name": "Kapitalanlage" }
+  ],
+  "segmente": {
+    "gj": 2025,
+    "einheit": "Mrd. $",
+    "items": [
+      { "name": "Rentenversicherung", "icon": "clock", "umsatz": 7.3, "gewinn": 1.66, "text": "Renten- und Sparverträge, u. a. über American Equity. 7,3 Mrd. $ Umsatz, 1,66 Mrd. $ Ergebnis (DOE)." },
+      { "name": "Sachversicherung", "icon": "shield", "umsatz": 2.9, "gewinn": 0.4, "text": "Versicherung gegen Schäden an Gebäuden, Autos und Haftpflicht. 2,9 Mrd. $ Umsatz, 0,40 Mrd. $ Ergebnis (DOE)." },
+      { "name": "Lebensversicherung", "icon": "heart", "umsatz": 0.56, "gewinn": 0.15, "text": "Lebensversicherungen über American National. 0,56 Mrd. $ Umsatz, 0,15 Mrd. $ Ergebnis (DOE)." },
+      { "name": "Konzern und Sonstiges", "icon": "dots", "umsatz": 0.89, "gewinn": -0.52, "text": "Zentrale Anlagen, Zinsen auf Schulden und Absicherungen. 0,89 Mrd. $ Umsatz, −0,52 Mrd. $ Ergebnis (DOE)." }
+    ]
+  },
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Kapitalerträge", "icon": "chart", "anteil": 50, "text": "Zinsen und Erträge aus angelegten Kundengeldern: 5,82 Mrd. $." },
+      { "name": "Versicherungsprämien", "icon": "shield", "anteil": 39, "text": "Beiträge der Versicherten: 4,49 Mrd. $." },
+      { "name": "Sonstige Policenerträge", "icon": "card", "anteil": 7, "text": "Gebühren und weitere Erträge aus Verträgen: 0,79 Mrd. $." },
+      { "name": "Anlagegewinne u. a.", "icon": "up", "anteil": 5, "text": "Gewinne aus Anlageverkäufen und Erträge aus Rückversicherungen: 0,54 Mrd. $." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent der Erträge kamen 2025 aus Kapitalanlagen statt aus Prämien?",
+    "antwort": 50,
+    "einheit": "%",
+    "text": "5,82 von 11,64 Mrd. $ Erträgen waren 2025 Kapitalerträge; die Prämien brachten 4,49 Mrd. $."
+  },
+  "staerken": [
+    { "icon": "bank", "titel": "Brookfield im Rücken", "kurz": "Teil eines großen Vermögensverwalters.", "text": "Die Gesellschaft gehört zum Brookfield-Konzern und kann Kundengelder in dessen Anlagen wie Immobilien, Infrastruktur und Kredite lenken." },
+    { "icon": "up", "titel": "Wachsendes Ergebnis", "kurz": "DOE stieg auf 1,7 Mrd. $.", "text": "Das Ergebnis (DOE) stieg 2025 auf 1,70 Mrd. $ nach 1,37 Mrd. $ im Vorjahr, vor allem durch höhere Kapitalerträge." },
+    { "icon": "clock", "titel": "Langfristige Gelder", "kurz": "Rentenverträge laufen über Jahre.", "text": "Rentenkunden zahlen Geld ein, das oft viele Jahre angelegt bleibt. Das gibt dem Versicherer eine stabile Anlagebasis." }
+  ],
+  "risiken": [
+    { "icon": "down", "titel": "Anlagerisiko", "kurz": "Verluste bei Krediten und Immobilien.", "text": "Fallen angelegte Kredite oder Immobilien im Wert, trifft das den Versicherer direkt, denn er muss den Kunden die zugesagten Leistungen zahlen." },
+    { "icon": "drop", "titel": "Naturkatastrophen", "kurz": "Stürme und Fluten kosten Geld.", "text": "Die Sachversicherung haftet für Schäden durch Hurrikane, Waldbrände, Erdbeben oder Überschwemmungen." },
+    { "icon": "key", "titel": "An Brookfield gekoppelt", "kurz": "Aktie folgt der Brookfield-Aktie.", "text": "Die tauschbaren Aktien sollen wirtschaftlich den Class-A-Aktien der Brookfield Corporation entsprechen, nicht allein dem Versicherungsgeschäft." }
+  ],
+  "quiz": {
+    "frage": "Welchen britischen Rentenversicherer will die Firma übernehmen?",
+    "optionen": ["Aviva", "Just Group", "Legal & General"],
+    "richtig": 1,
+    "text": "Vereinbart wurde 2025 die Übernahme von Just Group für rund 2,4 Mrd. Pfund."
+  },
+  "belege": [
+    { "titel": "Brookfield Wealth Solutions: Jahresbericht Form 20-F 2025 (Sparten, DOE, Erträge)", "url": "https://www.sec.gov/Archives/edgar/data/1837429/000183742926000008/bnt-20251231.htm", "abgerufen": "2026-12-07" },
+    { "titel": "Brookfield Wealth Solutions: Ergebnisse Gesamtjahr 2025 (Pressemitteilung)", "url": "https://bnt.brookfield.com/press-releases/brookfield-wealth-solutions-announces-year-end-2025-results-and-declares-quarterly", "abgerufen": "2026-12-07" }
+  ]
+}
