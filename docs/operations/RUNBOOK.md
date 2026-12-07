@@ -227,7 +227,7 @@ Der Monitor (`monitor.yml`, Eingabe `pruefung=ladezeit`) misst täglich 04:17 UT
 | `/technical/#/chart/NVDA` | 3692 → ~2530 ms | 3616 → ~2425 ms | Kopfkurs aus dem veröffentlichten Schluss (7 KB), K3 erst nach dem ersten Bild, `index-v1.json` für den Chart-Deep-Link nicht vorladen (#2694) |
 | `/quant/` | 2464 → 2440–2516 ms | 2348 → ~2356 ms | unverändert (Rauschen an der Schwelle 2,5 s) |
 | `/quant/#/aktie/NVDA` | 2548 → ~2552 ms | 2460 → ~2488 ms | unverändert; bleibt bei ~2,5 s (Entscheidung Steuerung 07.12.) |
-| `/quant/#/aktie/NVDA/chartbild` (Anfragen) | 76 → ~67 (Labor) | – | alter Link nach `/elliott/`: Weiterleitung schon im Kopf von `quant/index.html` (#2721); live nach dem Produktionscheck |
+| `/quant/#/aktie/NVDA/chartbild` (Anfragen, Produktionscheck) | 76 → 65 (Lauf 07.12. 00:17 UTC; bereit nach 1440 → 867 ms) | – | alter Link nach `/elliott/`: Weiterleitung schon im Kopf von `quant/index.html` (#2721); Grenze `maxRequests` 75 → 70 (`quant/config/frontend-budget.json`) |
 
 Lehren: Der Rand (Cloudflare) teilt die Leitung ohne Rangfolge, `fetchpriority` wirkt nicht; ein Lab mit HTTP/2 aus Node ordnet dagegen nach Priorität und täuscht. Das Labor mit den echten Live-Dateien hinter nachgebauter Zugangshülle trifft die Live-Werte, solange die Ersatzschrift des Messläufers (schmaler als Inter) nachgestellt wird; ohne sie zeigt es die Klippe des ersten Kandidaten nicht. **Offener Strukturpunkt:** `quant/release-bundle.js` ist 1,9 MB (rund 400 KB übertragen) und konkurriert auf der Quant-Aktienseite mit CSS und Daten um die Leitung; Aufteilen oder später Laden ist ein eigenes Projekt (Änderung der Ladereihenfolge des Quant-Kerns, nicht im Labor prüfbar).
 
