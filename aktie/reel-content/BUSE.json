@@ -1,0 +1,43 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "BUSE",
+  "stand": "2026-12-06",
+  "hook": "Eine Regionalbank, die auch *Zahlungen* für andere Firmen abwickelt.",
+  "satz": "First Busey ist eine US-Bankgruppe mit 79 Filialen, einer großen Vermögensverwaltung und dem Zahlungsdienstleister FirsTech.",
+  "karte": "Regionalbank mit Vermögensverwaltung",
+  "bausteine": [
+    { "icon": "bank", "name": "Bank" },
+    { "icon": "wallet", "name": "Vermögen" },
+    { "icon": "card", "name": "Zahlungen" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Zinsüberschuss", "icon": "pct", "anteil": 79, "text": "Zinsen aus Krediten und Wertpapieren abzüglich Zinsen auf Einlagen: 569,6 Mio. $." },
+      { "name": "Vermögensverwaltung", "icon": "wallet", "anteil": 10, "text": "Gebühren für die Verwaltung von Kundenvermögen: 69,4 Mio. $." },
+      { "name": "Zahlungsdienst FirsTech", "icon": "card", "anteil": 3, "text": "Abwicklung von Zahlungen für Geschäftskunden: 20,0 Mio. $." },
+      { "name": "Karten und Geldautomaten", "icon": "coin", "anteil": 3, "text": "Gebühren aus Kartenzahlungen und Geldautomaten: 18,0 Mio. $." },
+      { "name": "Sonstiges", "icon": "dots", "anteil": 4, "text": "Kontogebühren, Hypotheken und weitere Erträge." }
+    ]
+  },
+  "staerken": [
+    { "icon": "wallet", "titel": "Große Vermögensverwaltung", "kurz": "15,66 Mrd. $ Kundenvermögen.", "text": "Ende 2025 betreute die Vermögensverwaltung 15,66 Mrd. $. Gebühren daraus hängen weniger vom Zinsniveau ab als das Kreditgeschäft." },
+    { "icon": "card", "titel": "Mehr als nur Zinsen", "kurz": "21 % der Erträge aus Gebühren.", "text": "Vermögensverwaltung, Zahlungsdienst und Kartengebühren brachten 2025 zusammen 150,0 Mio. $, ein Plus von 7,4 %." },
+    { "icon": "loop", "titel": "Aktienrückkauf", "kurz": "69,9 Mio. $ für eigene Aktien.", "text": "2025 kaufte Busey gut 3,06 Mio. eigene Aktien zurück, im Schnitt zu 22,81 $ je Aktie." }
+  ],
+  "risiken": [
+    { "icon": "building", "titel": "Gewerbeimmobilien", "kurz": "5,55 Mrd. $ Immobilienkredite.", "text": "Ende 2025 vergab Busey 5,55 Mrd. $ Kredite auf Gewerbeimmobilien, davon 4,12 Mrd. $ auf Gebäude, die der Kreditnehmer nicht selbst nutzt." },
+    { "icon": "pct", "titel": "Abhängig vom Zinsniveau", "kurz": "79 % der Erträge sind Zinsen.", "text": "Sinken die Zinsen oder steigen die Kosten für Einlagen, schrumpft der Zinsüberschuss, die größte Ertragsquelle." },
+    { "icon": "users", "titel": "Große Übernahme", "kurz": "CrossFirst wurde 2025 eingegliedert.", "text": "Der Gewinn nach Rechnungslegung lag 2025 bei 135,3 Mio. $, bereinigt um Sondereffekte bei 215,1 Mio. $. Die Eingliederung von CrossFirst kostete Geld." }
+  ],
+  "quiz": {
+    "frage": "Wie viel Kundenvermögen verwaltete Busey Ende 2025?",
+    "optionen": ["Rund 1,6 Mrd. $", "Rund 15,7 Mrd. $", "Rund 157 Mrd. $"],
+    "richtig": 1,
+    "text": "15,66 Mrd. $ betreute die Vermögensverwaltung, etwas mehr als die 14,91 Mrd. $ Einlagen der Bank."
+  },
+  "belege": [
+    { "titel": "First Busey: Ergebnisse viertes Quartal und Gesamtjahr 2025 (8-K, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/314489/000031448926000006/buse_20260127x25q4xex991.htm", "abgerufen": "2026-12-06" },
+    { "titel": "First Busey: Meldung zum Quartalsergebnis vom 27.01.2026 (SEC-Akte)", "url": "https://www.sec.gov/Archives/edgar/data/314489/000031448926000006/0000314489-26-000006-index.htm", "abgerufen": "2026-12-06" }
+  ]
+}
