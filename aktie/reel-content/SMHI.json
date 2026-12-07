@@ -1,0 +1,49 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "SMHI",
+  "stand": "2026-12-06",
+  "hook": "Eine Reederei, deren Kunden *mitten im Meer* stehen.",
+  "satz": "SEACOR Marine versorgt Bohrinseln, Förderplattformen und Windparks auf See mit 44 eigenen Spezialschiffen.",
+  "karte": "Versorgungsschiffe für Offshore",
+  "bausteine": [
+    { "icon": "drop", "name": "Öl und Gas" },
+    { "icon": "bolt", "name": "Windparks" },
+    { "icon": "globe", "name": "Weltweit" }
+  ],
+  "segmente": {
+    "gj": 2025,
+    "einheit": "Mio. $",
+    "items": [
+      { "name": "Afrika und Europa", "icon": "globe", "umsatz": 93.0, "gewinn": 28.8, "text": "Größte Region, vor allem für große Ölkonzerne. 93,0 Mio. $ Umsatz, 28,8 Mio. $ direkter Schiffsgewinn." },
+      { "name": "Nahost und Asien", "icon": "globe", "umsatz": 56.2, "gewinn": 3.6, "text": "Versorgung und Bauarbeiten auf See. 56,2 Mio. $ Umsatz, 3,6 Mio. $ direkter Schiffsgewinn." },
+      { "name": "Lateinamerika", "icon": "pin", "umsatz": 42.3, "gewinn": 18.3, "text": "Vor allem Guyana und Mexiko. 42,3 Mio. $ Umsatz, 18,3 Mio. $ direkter Schiffsgewinn." },
+      { "name": "USA (Golf)", "icon": "pin", "umsatz": 36.3, "gewinn": -4.7, "text": "Golf von Amerika, nur 41 % Auslastung. 36,3 Mio. $ Umsatz, 4,7 Mio. $ direkter Schiffsverlust." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent des Umsatzes 2025 kamen von den zehn größten Kunden?",
+    "antwort": 84,
+    "einheit": "%",
+    "text": "Rund 84 % des Umsatzes kamen 2025 von nur zehn Kunden, 2023 waren es noch 73 %."
+  },
+  "staerken": [
+    { "icon": "plane", "titel": "Bewegliche Flotte", "kurz": "Schiffe wechseln die Region.", "text": "Die Schiffe können zwischen Ländern und Regionen verlegt werden. So lässt sich die Flotte dorthin bringen, wo gerade Nachfrage herrscht." },
+    { "icon": "bolt", "titel": "Auch für Windparks auf See", "kurz": "Kunden nicht nur aus Öl und Gas.", "text": "Neben Öl- und Gasfirmen zählen Betreiber und Errichter von Windparks auf See zu den Kunden, etwa für Transport und Wartung." },
+    { "icon": "loop", "titel": "Erneuerte Flotte", "kurz": "Alte Schiffe raus, neue im Bau.", "text": "Ältere, schwächer ausgestattete Schiffe wurden verkauft. Zwei neue Versorgungsschiffe sind in China im Bau und sollen 2026 und 2027 kommen." }
+  ],
+  "risiken": [
+    { "icon": "drop", "titel": "Abhängig von Ölbudgets", "kurz": "Weniger Bohrungen, weniger Fahrten.", "text": "Die Nachfrage hängt davon ab, wie viel Öl- und Gasfirmen auf See ausgeben. Fallende Preise für Öl und Gas können diese Budgets schnell kürzen." },
+    { "icon": "users", "titel": "Wenige große Kunden", "kurz": "Zehn Kunden, 84 % vom Umsatz.", "text": "Fällt einer der großen Kunden weg, etwa Azule Energy oder ExxonMobil, fehlt sofort ein großer Teil des Umsatzes." },
+    { "icon": "pct", "titel": "Verlust trotz Betriebsgewinn", "kurz": "2025 Nettoverlust von 27,8 Mio. $.", "text": "Der operative Gewinn von 13,7 Mio. $ beruhte 2025 auf 63,4 Mio. $ Nettogewinnen aus Anlagenverkäufen. Unterm Strich blieb ein Verlust." }
+  ],
+  "quiz": {
+    "frage": "Welche Region brachte SEACOR Marine 2025 den meisten Umsatz?",
+    "optionen": ["USA (Golf)", "Lateinamerika", "Afrika und Europa"],
+    "richtig": 2,
+    "text": "Afrika und Europa brachte 93,0 von 227,8 Mio. $ Umsatz, also rund 41 %."
+  },
+  "belege": [
+    { "titel": "SEACOR Marine Holdings: Jahresbericht 2025 (Form 10-K, Regionen und Kunden)", "url": "https://www.sec.gov/Archives/edgar/data/1690334/000119312526072102/smhi-20251231.htm", "abgerufen": "2026-12-06" },
+    { "titel": "SEACOR Marine: Ergebnisse viertes Quartal 2025 (Pressemitteilung)", "url": "https://www.sec.gov/Archives/edgar/data/1690334/000119312526072103/smhi-ex99_1.htm", "abgerufen": "2026-12-06" }
+  ]
+}
