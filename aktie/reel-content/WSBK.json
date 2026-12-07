@@ -1,0 +1,48 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "WSBK",
+  "stand": "2026-12-06",
+  "hook": "Eine Ortsbank, die jetzt auch das Geld von *Gemeinden* verwahrt.",
+  "satz": "Holding der Winchester Savings Bank in Massachusetts, einer Sparkasse für Privatleute und kleine Firmen in ihrer Region.",
+  "karte": "Sparkasse aus Massachusetts",
+  "bausteine": [
+    { "icon": "home", "name": "Baukredite" },
+    { "icon": "wallet", "name": "Einlagen" },
+    { "icon": "bank", "name": "Wertpapiere" }
+  ],
+  "geldquellen": {
+    "gj": 2026,
+    "items": [
+      { "name": "Zinsen auf Kredite", "icon": "home", "anteil": 85, "text": "43,8 Mio. $ Zinsen und Gebühren auf Kredite, vor allem Wohnbau- und Mehrfamilienhaus-Kredite." },
+      { "name": "Wertpapiere", "icon": "bank", "anteil": 9, "text": "4,7 Mio. $ Zinsen aus Anleihen, unter anderem US-Staatsanleihen." },
+      { "name": "Bankguthaben", "icon": "wallet", "anteil": 4, "text": "1,9 Mio. $ Zinsen auf Guthaben bei anderen Banken." },
+      { "name": "Gebühren und Sonstiges", "icon": "dots", "anteil": 2, "text": "1,3 Mio. $ aus Kundengebühren, Lebensversicherungen und Sonstigem." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent der Zinseinnahmen gab die Bank selbst wieder als Zinsen aus?",
+    "antwort": 50,
+    "einheit": "%",
+    "text": "25,4 von 50,4 Mio. $ Zinseinnahmen gingen im Geschäftsjahr bis Juni 2026 an Sparer und Geldgeber."
+  },
+  "staerken": [
+    { "icon": "up", "titel": "Kräftiges Wachstum", "kurz": "Kredite plus 15,9 %.", "text": "Im Geschäftsjahr bis Juni 2026 wuchsen die Kredite um 119,6 Mio. $ und die Einlagen um 130,1 Mio. $ oder 19,1 %." },
+    { "icon": "shield", "titel": "Wenig Problemkredite", "kurz": "0,15 % der Bilanzsumme.", "text": "Notleidende Vermögenswerte lagen Ende Juni 2026 bei 1,6 Mio. $, das sind 0,15 % der Bilanzsumme von 1,10 Mrd. $." },
+    { "icon": "bank", "titel": "Viel Eigenkapital", "kurz": "11,0 % der Bilanzsumme.", "text": "Das Eigenkapital betrug Ende Juni 2026 120,5 Mio. $, das sind 11,0 % der Bilanzsumme." }
+  ],
+  "risiken": [
+    { "icon": "pct", "titel": "Schmale Zinsmarge", "kurz": "2,55 % im Geschäftsjahr 2026.", "text": "Die Bank verdient an der Differenz zwischen Kredit- und Sparzinsen. Diese Zinsmarge lag zuletzt bei 2,55 %, zuvor bei 2,05 %." },
+    { "icon": "dollar", "titel": "Hohe Kosten", "kurz": "75 Cent Kosten je Dollar Ertrag.", "text": "Die Kostenquote lag im Geschäftsjahr 2026 bei 75,2 %. Für einen Gewinn von 4,4 Mio. $ bleibt wenig Puffer." },
+    { "icon": "building", "titel": "Große Gemeindegelder", "kurz": "Einlagenplus kam von Gemeinden.", "text": "Einlagen von Gemeinden stiegen um 135,6 Mio. $. Solche großen Einlagen einzelner Kunden können auch schnell wieder abfließen." }
+  ],
+  "quiz": {
+    "frage": "Wie hoch war der Gewinn im Geschäftsjahr bis Juni 2026?",
+    "optionen": ["4,4 Mio. $", "44 Mio. $", "0,4 Mio. $"],
+    "richtig": 0,
+    "text": "4,4 Mio. $ Gewinn nach einem Verlust von 0,9 Mio. $ im Jahr davor."
+  },
+  "belege": [
+    { "titel": "Winchester Bancorp: Ergebnisse für das Geschäftsjahr bis 30. Juni 2026 (SEC, Exhibit 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/2047235/000119312526324928/wsbk-ex99_1.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Winchester Bancorp: Ergebnisse für das Geschäftsjahr bis 30. Juni 2025 (SEC, Exhibit 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/2047235/000095017025100224/wsbk-ex99_1.htm", "abgerufen": "2026-12-06" }
+  ]
+}

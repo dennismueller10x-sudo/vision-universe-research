@@ -1,0 +1,50 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "RVSB",
+  "stand": "2026-12-06",
+  "hook": "Eine kleine Bank, die nebenbei rund *908 Mio. $* fremdes Vermögen verwaltet.",
+  "satz": "Holding der Riverview Bank aus Vancouver (Washington) mit 17 Filialen und der Vermögensverwaltung Riverview Trust Company.",
+  "karte": "Regionalbank bei Portland",
+  "bausteine": [
+    { "icon": "bank", "name": "Kredite" },
+    { "icon": "wallet", "name": "Einlagen" },
+    { "icon": "chart", "name": "Vermögen" }
+  ],
+  "geldquellen": {
+    "gj": 2026,
+    "items": [
+      { "name": "Zinsen auf Kredite", "icon": "bank", "anteil": 72, "text": "55,0 Mio. $ Zinsen und Gebühren auf Kredite an Firmen und Privatkunden." },
+      { "name": "Wertpapiere", "icon": "chart", "anteil": 8, "text": "5,9 Mio. $ Zinsen aus Anleihen und anderen Wertpapieren." },
+      { "name": "Kontogebühren", "icon": "card", "anteil": 8, "text": "6,3 Mio. $ aus Gebühren und Dienstleistungen rund ums Konto." },
+      { "name": "Vermögensverwaltung", "icon": "users", "anteil": 8, "text": "6,2 Mio. $ Verwaltungsgebühren der Riverview Trust Company." },
+      { "name": "Sonstiges", "icon": "dots", "anteil": 3, "text": "Weitere Zinsen, Lebensversicherungen und Sonstiges; ohne den einmaligen Verlust aus Wertpapierverkäufen." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent der Filialen liegen im Großraum Portland-Vancouver?",
+    "antwort": 76,
+    "einheit": "%",
+    "text": "13 der 17 Filialen liegen im Großraum Portland-Vancouver, dazu kommen 3 Kreditbüros."
+  },
+  "staerken": [
+    { "icon": "chart", "titel": "Eigene Vermögensverwaltung", "kurz": "908,1 Mio. $ verwaltetes Vermögen.", "text": "Die Riverview Trust Company verwaltete Ende März 2026 908,1 Mio. $ und brachte 6,2 Mio. $ Gebühren im Geschäftsjahr." },
+    { "icon": "up", "titel": "Höhere Zinsmarge", "kurz": "2,86 % statt 2,54 %.", "text": "Der Zinsüberschuss stieg im Geschäftsjahr bis März 2026 um 4,0 Mio. $ auf 40,3 Mio. $, die Zinsmarge um 0,32 Prozentpunkte." },
+    { "icon": "heart", "titel": "Lokal verankert", "kurz": "Elfmal in Folge „Best Bank“.", "text": "Leser des Vancouver Business Journal und der Zeitung The Columbian wählten Riverview elf Jahre in Folge zur besten Bank." }
+  ],
+  "risiken": [
+    { "icon": "down", "titel": "Verlust 2026", "kurz": "4,3 Mio. $ Nettoverlust.", "text": "Der Verkauf niedrig verzinster Wertpapiere im März 2026 brachte einen Verlust von 11,4 Mio. $. Ohne ihn wären 4,4 Mio. $ Gewinn geblieben." },
+    { "icon": "dollar", "titel": "Hohe Kosten", "kurz": "47,7 Mio. $ Betriebskosten.", "text": "Den Erträgen aus Zinsen und Gebühren standen im Geschäftsjahr 2026 Betriebskosten von 47,7 Mio. $ gegenüber, mehr als im Vorjahr." },
+    { "icon": "pin", "titel": "Eine Region", "kurz": "Meist rund um Portland.", "text": "Das Geschäft hängt stark an der Wirtschaft und dem Immobilienmarkt im Großraum Portland-Vancouver." }
+  ],
+  "quiz": {
+    "frage": "Wo hat Riverview Bancorp seinen Sitz?",
+    "optionen": ["Vancouver (Washington)", "Vancouver (Kanada)", "Portland (Maine)"],
+    "richtig": 0,
+    "text": "Vancouver im US-Staat Washington, direkt gegenüber von Portland (Oregon)."
+  },
+  "belege": [
+    { "titel": "Riverview Bancorp: Ergebnisse viertes Quartal und Geschäftsjahr 2026 (SEC, Exhibit 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/1041368/000093905726000096/riv8k42826exh991.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Riverview Bancorp: Mitteilung zum Geschäftsjahr 2026 (PDF)", "url": "https://www.riverviewbank.com/assets/files/iEQdzdA4/RVSB%204Q26%20earnings%20release%20-%20FINAL--.pdf", "abgerufen": "2026-12-06" },
+    { "titel": "Finviz: Riverview Bancorp meldet Ergebnisse für das Geschäftsjahr 2026", "url": "https://finviz.com/news/348243/riverview-bancorp-reports-fiscal-fourth-quarter-2026-and-fiscal-year-2026-results", "abgerufen": "2026-12-06" }
+  ]
+}
