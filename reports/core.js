@@ -134,7 +134,7 @@
   }
   function renderPdf() {
     var r = cur, rows = res.rows, pages = [], has = function (k) { return r.k.indexOf(k) >= 0; };
-    var open = APP + '/reports/studio/#/r/' + enc(r), sf = r.s[0], today = new Date().toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit', year: 'numeric' });
+    var sf = r.s[0], today = new Date().toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit', year: 'numeric' });
     var TOPN = 10;
     var run_ = '<div class="run"><span class="wm"><i class="dot"></i>Vision Universe · Report</span><span>' + esc(r.t) + '</span></div>';
     var foot = function () { return '<div class="foot"><span><b>Datenstand ' + dateDe(D.asOf) + '</b> · erstellt am ' + today + ' · Keine Anlageberatung, keine Empfehlung</span><span>Seite <b class="pn"></b></span></div>'; };
@@ -143,7 +143,7 @@
       '<div class="stats"><div class="stat lime"><div class="v">' + rows.length + '</div><div class="l">Aktien im Report' + (res.all.length > rows.length ? ' (von ' + res.all.length + ' Treffern)' : '') + '</div></div>' + stats + '</div>' +
       '<div class="pod3">' + rows.slice(0, 3).map(function (i, n) { return '<div class="pc"><div class="pr"><span class="pn2">' + (n + 1) + '</span>' + plogo(i, 'b') + '</div>' + link(i, '<b>' + esc(C.n[i]) + '</b>') + '<span class="tk">' + C.s[i] + ' · ' + esc(D.sectors[C.sec[i]] || '') + '</span><div class="psp">' + pspark(i, 200, 46) + '</div><div class="pv"><span class="mu">' + esc(F[sf].l) + '</span>' + pill(sf, C[sf][i]) + '</div></div>'; }).join('') + '</div>' +
       (rows.length > 3 ? '<div class="h3">Plätze 4 bis ' + Math.min(TOPN, rows.length) + ' nach ' + esc(F[sf].l) + '</div><table class="t top8"><tbody>' + rows.slice(3, TOPN).map(function (i, n) { return '<tr><td class="rk">' + (n + 4) + '</td><td>' + link(i, plogo(i) + '<b>' + esc(C.n[i]) + '</b> <span class="tk">' + C.s[i] + '</span>') + '</td><td class="mu">' + esc(D.sectors[C.sec[i]] || '') + '</td><td class="r">' + pill(sf, C[sf][i]) + '</td></tr>'; }).join('') + '</tbody></table>' : '') +
-      '<div class="open"><div><b>Dieser Report aktualisiert sich selbst.</b><br>Der Link öffnet dasselbe Rezept in der App mit dem Datenstand von heute. Jeder Aktienname im PDF führt zur Aktienseite.</div><a class="cta" href="' + open + '">In der App öffnen →</a></div></div>' + foot() + '</div>');
+      '</div>' + foot() + '</div>');
     if (has('chart') && rows.length > 1) {
       var top = rows.filter(function (i) { return C[sf][i] != null; }).slice(0, 12), mx = Math.max.apply(null, top.map(function (i) { return Math.abs(C[sf][i]); })) || 1;
       var bars = top.map(function (i) { var v = C[sf][i]; return '<div class="br"><span class="bn">' + link(i, esc(C.s[i])) + '</span><span class="bt"><i class="' + (v < 0 ? 'neg' : '') + '" style="width:' + (Math.abs(v) / mx * 100).toFixed(1) + '%"></i></span><span class="bv">' + fmt(sf, v) + '</span></div>'; }).join('');
@@ -182,7 +182,7 @@
         '<div class="h3">Kennzahlen in diesem Report</div><table class="t defs"><tbody>' + defs.map(function (k) { return '<tr><td><b>' + esc(F[k].l) + '</b>' + (F[k].calc ? ' <span class="tag">eigene Rechnung</span>' : '') + '</td><td>' + esc(F[k].d) + '</td></tr>'; }).join('') + '</tbody></table>' +
         '<div class="h3">Daten</div><p class="sm">Kurse: Tagesschluss vom ' + dateDe(D.asOf) + '. Geschäftszahlen: Unternehmensberichte (SEC), Stand ' + dateDe(D.fundamentalsAsOf) + '. Sektor nach SIC-Code. Ein Strich bedeutet: Für diese Kennzahl liegt kein belastbarer Wert vor; es wird nichts geschätzt.</p>' +
         '<div class="h3">Hinweise</div><p class="sm">Dieser Report ist eine Trefferliste nach den oben genannten, von der Nutzerin oder dem Nutzer eingestellten Regeln. Er beschreibt Kennzahlen und Kursverhalten zum Datenstand. Er ist keine Anlageberatung, keine Empfehlung und enthält kein Kursziel. Quant-Faktoren sind relative Kennzahlen innerhalb des Universums und keine Wahrscheinlichkeiten. Wertentwicklungen der Vergangenheit sagen nichts über die Zukunft.</p>' +
-        '<div class="open"><div><b>Rezept dieses Reports</b><br><span class="mono">' + esc(enc(r)) + '</span></div><a class="cta" href="' + open + '">Neu berechnen →</a></div></div>' + foot() + '</div>');
+        '</div>' + foot() + '</div>');
     }
     $('#pdf').innerHTML = '<div class="sheets">' + pages.join('') + '</div>';
     [].forEach.call(document.querySelectorAll('#pdf .pn'), function (e, i, a) { e.textContent = (i + 1) + ' / ' + a.length; });
@@ -193,13 +193,12 @@
     var s = $('#pdf .sheets'), box = $('#pdf'); if (!s) return;
     var cs = getComputedStyle(box), w = box.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
     s.style.transform = ''; s.style.margin = '';
+    if (document.body.classList.contains('pv')) return; /* im Leser passt app.js jede Seite einzeln ein */
     var k = Math.min(1, w / s.offsetWidth); if (k >= 1) return;
     s.style.transformOrigin = '0 0'; s.style.transform = 'scale(' + k + ')';
     s.style.margin = '0 ' + (-(s.offsetWidth * (1 - k))) + 'px ' + (-(s.offsetHeight * (1 - k))) + 'px 0';
   }
   window.addEventListener('resize', fit);
-  window.addEventListener('beforeprint', function () { var s = $('#pdf .sheets'); if (s) { s.style.transform = ''; s.style.margin = ''; } });
-  window.addEventListener('afterprint', fit);
 
   window.VUR = { F: F, C: C, D: D, run: run, enc: enc, dec: dec, fmt: fmt, limit: limit, nf: nf, ruleText: ruleText, baseLabel: baseLabel, dateDe: dateDe, watchlist: watchlist, store: store,
     pdf: function (r) { cur = r; res = run(r); renderPdf(); return res; } };
