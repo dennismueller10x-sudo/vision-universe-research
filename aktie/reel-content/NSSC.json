@@ -1,0 +1,47 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "NSSC",
+  "stand": "2026-12-06",
+  "hook": "Fast die Hälfte des Umsatzes sind *Abo-Gebühren* für Alarmanlagen-Funk.",
+  "satz": "Ein Hersteller aus New York, der Alarmanlagen, Zutrittskontrollen und Türschlösser baut und für die Funkverbindung der Anlagen laufende Gebühren erhält.",
+  "karte": "Alarmtechnik mit Abo-Geschäft",
+  "bausteine": [
+    { "icon": "shield", "name": "Alarmanlagen" },
+    { "icon": "lock", "name": "Türschlösser" },
+    { "icon": "antenna", "name": "Funkdienste" }
+  ],
+  "geldquellen": {
+    "gj": 2026,
+    "items": [
+      { "name": "Dienste (Abo)", "icon": "loop", "anteil": 48, "text": "Laufende Gebühren für die Mobilfunk-Anbindung von Alarm- und Brandmeldeanlagen. 97,5 Mio. $." },
+      { "name": "Türschlösser", "icon": "lock", "anteil": 34, "text": "Elektronische und mechanische Schlösser, u. a. der Töchter Alarm Lock und Marks USA. 69,1 Mio. $." },
+      { "name": "Alarm und Zutritt", "icon": "shield", "anteil": 18, "text": "Alarmzentralen, Bedienfelder und Zutrittssysteme mit Kartenlesern. 35,7 Mio. $." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent Bruttomarge haben die wiederkehrenden Dienste mindestens?",
+    "antwort": 90,
+    "einheit": "%",
+    "text": "Mehr als 90 %: Die Dienste brachten im Geschäftsjahr 2026 97,5 Mio. $ Umsatz, 13,0 % mehr als im Vorjahr."
+  },
+  "staerken": [
+    { "icon": "loop", "titel": "Wiederkehrende Einnahmen", "kurz": "Gebühren Monat für Monat.", "text": "Die Dienste-Umsätze stiegen im Geschäftsjahr 2026 um 13,0 % auf 97,5 Mio. $, bei einer Bruttomarge von über 90 %." },
+    { "icon": "factory", "titel": "Günstige eigene Fertigung", "kurz": "Werk in der Dominikanischen Republik.", "text": "Über 90 % der Produkte entstehen im eigenen Werk in einer steuerbegünstigten Freizone der Dominikanischen Republik, einem Standort mit niedrigen Kosten." },
+    { "icon": "shield", "titel": "Vorgeschriebene Anlagen", "kurz": "Brandmelder sind Pflicht.", "text": "NAPCO konzentriert sich auf Systeme, die nicht freiwillig sind, etwa Brandmeldeanlagen mit Leitstellen-Anbindung in Gewerbegebäuden." }
+  ],
+  "risiken": [
+    { "icon": "factory", "titel": "Ein einziges Hauptwerk", "kurz": "Kein Ersatzhersteller gefunden.", "text": "Fällt das Werk in der Dominikanischen Republik aus, gibt es laut Jahresbericht keinen gefundenen Fremdhersteller, der die Produkte ersatzweise baut." },
+    { "icon": "truck", "titel": "Abhängig von Großhändlern", "kurz": "Verkauf über Zwischenhändler.", "text": "NAPCO verkauft vor allem über unabhängige Großhändler, die auch Produkte der Wettbewerber führen. Bevorzugen sie andere Marken, sinkt der Absatz." },
+    { "icon": "home", "titel": "Baukonjunktur", "kurz": "Weniger Neubau, weniger Anlagen.", "text": "Der Absatz hängt laut Jahresbericht von Neubau und Renovierung von Wohn- und Gewerbegebäuden ab." }
+  ],
+  "quiz": {
+    "frage": "Wo stellt NAPCO den Großteil seiner Produkte her?",
+    "optionen": ["New York", "Dominikanische Republik", "Mexiko"],
+    "richtig": 1,
+    "text": "Über 90 % entstehen im eigenen Werk in der Dominikanischen Republik. Dort arbeiten 756 der 1.049 Beschäftigten."
+  },
+  "belege": [
+    { "titel": "NAPCO: Ergebnisse viertes Quartal und Geschäftsjahr 2026 (Pressemitteilung, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/69633/000110465926100077/nssc-20260820xex99d1.htm", "abgerufen": "2026-12-06" },
+    { "titel": "NAPCO: Jahresbericht Geschäftsjahr 2026 (Form 10-K, Umsatz nach Produktlinien)", "url": "https://www.sec.gov/Archives/edgar/data/69633/000110465926100081/nssc-20260630x10k.htm", "abgerufen": "2026-12-06" }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "CSTL",
+  "stand": "2026-12-06",
+  "hook": "Ein Labor, das aus *Gewebeproben* das Risiko einer Krebserkrankung abliest.",
+  "satz": "Ein Diagnostik-Labor, das Gentests für Hautkrebs, die Speiseröhren-Vorstufe Barrett-Ösophagus und Augentumoren auswertet.",
+  "karte": "Labor für Krebs-Gentests",
+  "bausteine": [
+    { "icon": "flask", "name": "Gentests" },
+    { "icon": "health", "name": "Ärzte" },
+    { "icon": "bank", "name": "Krankenkassen" }
+  ],
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent vom Umsatz zahlte 2025 die staatliche Krankenversicherung Medicare?",
+    "antwort": 44,
+    "einheit": "%",
+    "text": "44 % des Umsatzes kamen 2025 von Medicare, weitere 16 % von einem einzelnen weiteren Zahler."
+  },
+  "staerken": [
+    { "icon": "up", "titel": "Mehr Testberichte", "kurz": "105.053 Berichte im Jahr 2025.", "text": "Die Zahl der gelieferten Testberichte stieg von 96.071 im Jahr 2024 auf 105.053 im Jahr 2025." },
+    { "icon": "chart", "titel": "TissueCypher wächst", "kurz": "Fast doppelt so viele Tests.", "text": "Der Test für Barrett-Ösophagus kam 2025 auf 39.014 Berichte nach 20.956 im Vorjahr und trieb den Umsatz außerhalb der Dermatologie." },
+    { "icon": "flask", "titel": "Eigene Testverfahren", "kurz": "Sechs eigene Gentests im Angebot.", "text": "Castle wertet mit eigenen Algorithmen die Aktivität vieler Gene aus und stützt sich auf eine über Jahre aufgebaute Probendatenbank." }
+  ],
+  "risiken": [
+    { "icon": "bank", "titel": "Erstattung durch Medicare", "kurz": "44 % des Umsatzes von einem Zahler.", "text": "Streicht Medicare die Kostenübernahme, sinkt der Erlös je Test. Beim Test DecisionDx-SCC fiel die Medicare-Erstattung im April 2025 weg." },
+    { "icon": "down", "titel": "Operativer Verlust", "kurz": "Minus 42,8 Mio. $ im Jahr 2025.", "text": "Nach einem operativen Gewinn 2024 schrieb Castle 2025 einen operativen Verlust von 42,8 Mio. $, auch wegen höherer Abschreibungen auf Zukäufe." },
+    { "icon": "health", "titel": "Abhängig von Probenwegen", "kurz": "Dritte liefern die Proben.", "text": "Kliniken und Kuriere entnehmen und liefern das Gewebe. Fehler oder Verzögerungen dort können Testergebnisse verfälschen oder verzögern." }
+  ],
+  "quiz": {
+    "frage": "Welcher Bereich brachte 2025 den größeren Teil des Umsatzes?",
+    "optionen": ["Hauttests", "Magen-Darm und Auge", "Psychiatrie-Tests"],
+    "richtig": 0,
+    "text": "Hauttests brachten 216,4 Mio. $ (63 %), die übrigen Tests 127,9 Mio. $ (37 %)."
+  },
+  "belege": [
+    { "titel": "Castle Biosciences: Jahresbericht Form 10-K für 2025 (Umsatz nach Testart, Testvolumen, Zahler)", "url": "https://www.sec.gov/Archives/edgar/data/1447362/000162828026012272/cstl-20251231.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Castle Biosciences: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung)", "url": "https://www.sec.gov/Archives/edgar/data/1447362/000162828026012263/exhibit991q42025earningsre.htm", "abgerufen": "2026-12-06" }
+  ]
+}

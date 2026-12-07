@@ -1,0 +1,47 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "GBX",
+  "stand": "2026-12-06",
+  "hook": "Baut Güterwaggons – und vermietet *20.900* davon selbst.",
+  "satz": "Hersteller von Güterwaggons für Nordamerika, Europa und Südamerika, der zusätzlich eine eigene Flotte von Waggons vermietet und verwaltet.",
+  "karte": "Güterwaggon-Bauer und Vermieter",
+  "bausteine": [
+    { "icon": "factory", "name": "Waggonbau" },
+    { "icon": "key", "name": "Vermietung" },
+    { "icon": "gear", "name": "Flottendienst" }
+  ],
+  "segmente": {
+    "gj": 2026,
+    "einheit": "Mio. $",
+    "items": [
+      { "name": "Waggonbau", "icon": "factory", "umsatz": 2266.5, "text": "Neue Güterwaggons für Bahnen und Leasingfirmen. 2.266,5 Mio. $ Umsatz im Geschäftsjahr 2026." },
+      { "name": "Vermietung, Flotte", "icon": "key", "umsatz": 194.6, "text": "Eigene Mietwaggons und Verwaltung fremder Flotten. 194,6 Mio. $ Umsatz." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent der eigenen Mietwaggons waren Ende des Geschäftsjahrs 2026 vermietet?",
+    "antwort": 98,
+    "einheit": "%",
+    "text": "Die eigene Flotte wuchs um 23 % auf 20.900 Waggons, die Auslastung lag bei 98 %."
+  },
+  "staerken": [
+    { "icon": "box", "titel": "Volle Auftragsbücher", "kurz": "14.000 Waggons im Bestand.", "text": "Ende August 2026 lagen Aufträge über 14.000 neue Waggons im geschätzten Wert von 2,1 Mrd. $ vor." },
+    { "icon": "loop", "titel": "Wachsende Mieteinnahmen", "kurz": "Flotte plus 23 %.", "text": "Die eigene Mietflotte wuchs im Geschäftsjahr 2026 auf 20.900 Waggons. Mieten fließen auch, wenn wenig neu bestellt wird." },
+    { "icon": "pct", "titel": "Hohe Marge bei Miete", "kurz": "58,3 % operative Marge im Q4.", "text": "Im vierten Quartal erzielte Vermietung und Flottenverwaltung 30,4 Mio. $ operatives Ergebnis, eine Marge von 58,3 %." }
+  ],
+  "risiken": [
+    { "icon": "down", "titel": "Zyklische Nachfrage", "kurz": "Umsatz 2026 minus 24 %.", "text": "Der Umsatz fiel von 3,24 Mrd. $ auf 2,46 Mrd. $, der Nettogewinn von 204,1 auf 79 Mio. $. Waggon-Bestellungen schwanken stark." },
+    { "icon": "pct", "titel": "Dünne Marge im Bau", "kurz": "Waggonbau: 3,9 % Marge im Q4.", "text": "Im vierten Quartal blieb dem Waggonbau ein operatives Ergebnis von 21,1 Mio. $, eine Marge von 3,9 %." },
+    { "icon": "factory", "titel": "Weniger Auslastung", "kurz": "Kleine Stückzahl, höhere Kosten.", "text": "Bei geringerer Produktion verteilen sich die Fixkosten der Werke auf weniger Waggons, was die Marge zusätzlich drückt." }
+  ],
+  "quiz": {
+    "frage": "Womit macht Greenbrier den Großteil seines Umsatzes?",
+    "optionen": ["Waggonbau", "Vermietung", "Reparaturen"],
+    "richtig": 0,
+    "text": "Der Waggonbau brachte im Geschäftsjahr 2026 2.266,5 von 2.461,1 Mio. $ Umsatz, rund 92 %."
+  },
+  "belege": [
+    { "titel": "Greenbrier: Ergebnisse viertes Quartal Geschäftsjahr 2026 (SEC, Exhibit 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/0000923120/000119312526431928/gbx-ex99_1.htm", "abgerufen": "2026-12-06" },
+    { "titel": "FreightWaves: Greenbrier profit falls as railcar demand weighs on sales", "url": "https://www.freightwaves.com/news/greenbrier-profit-falls-as-railcar-demand-weighs-on-sales", "abgerufen": "2026-12-06" }
+  ]
+}

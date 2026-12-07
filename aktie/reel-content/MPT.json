@@ -1,0 +1,48 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "MPT",
+  "stand": "2026-12-06",
+  "hook": "Dieser Vermieter besitzt *Krankenhäuser* in neun Ländern.",
+  "satz": "Immobilienfirma (REIT), die Krankenhäuser kauft und langfristig an Klinikbetreiber vermietet. Die Miete ist fast der ganze Umsatz.",
+  "karte": "Vermieter von Krankenhäusern",
+  "bausteine": [
+    { "icon": "health", "name": "Kliniken" },
+    { "icon": "key", "name": "Vermietung" },
+    { "icon": "bank", "name": "Finanzierung" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Gezahlte Miete", "icon": "key", "anteil": 76, "text": "In Rechnung gestellte Miete der Klinikbetreiber. 736,5 Mio. $ im Jahr 2025." },
+      { "name": "Linearisierte Miete", "icon": "cal", "anteil": 16, "text": "Buchungsposten: künftige Mieterhöhungen werden gleichmäßig verteilt. 152,2 Mio. $." },
+      { "name": "Finanzierungsleasing", "icon": "card", "anteil": 4, "text": "Erträge aus Leasingverträgen, die wie Kredite gebucht werden. 39,7 Mio. $." },
+      { "name": "Zinsen und Sonstiges", "icon": "pct", "anteil": 4, "text": "Zinsen aus Darlehen an Betreiber und sonstige Erträge. 43,6 Mio. $." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Welcher Anteil der rund 15 Mrd. $ Vermögen entfällt auf allgemeine Akutkrankenhäuser?",
+    "antwort": 59,
+    "einheit": "%",
+    "text": "8,9 von rund 15 Mrd. $ stecken in Akutkliniken, dazu 2,4 Mrd. $ Psychiatrie und 1,7 Mrd. $ Reha und Pflege."
+  },
+  "staerken": [
+    { "icon": "globe", "titel": "Breit gestreut", "kurz": "384 Objekte, 52 Betreiber.", "text": "Ende 2025 gehörten 384 Immobilien mit rund 39.000 Betten zum Bestand, vermietet an 52 Klinikbetreiber in den USA und acht weiteren Ländern." },
+    { "icon": "clock", "titel": "Lange Mietverträge", "kurz": "Neue Verträge über 15 und 20 Jahre.", "text": "2025 schloss MPT einen 15-jährigen Vertrag für sechs Kliniken in Kalifornien und einen neuen 20-jährigen Rahmenvertrag mit Vibra." },
+    { "icon": "health", "titel": "Spezielle Immobilien", "kurz": "Krankenhäuser zieht man selten um.", "text": "Kliniken sind teuer zu bauen und fest an ihren Standort gebunden. Betreiber bleiben deshalb meist lange in ihren Gebäuden." }
+  ],
+  "risiken": [
+    { "icon": "users", "titel": "Pleiten von Mietern", "kurz": "Prospect ging 2025 in Insolvenz.", "text": "Der Betreiber Prospect Medical begann im Januar 2025 ein Insolvenzverfahren. MPT musste für diese Kliniken neue Mieter oder Käufer finden." },
+    { "icon": "down", "titel": "Hohe Verluste", "kurz": "Verlust 2025: 277 Mio. $.", "text": "Nach einem Verlust von 2,4 Mrd. $ im Jahr 2024 schrieb MPT auch 2025 rote Zahlen: 277 Mio. $ Nettoverlust." },
+    { "icon": "bank", "titel": "Schulden und Zinsen", "kurz": "Immobilien sind fremdfinanziert.", "text": "Wie die meisten REITs finanziert MPT seine Kliniken zu großen Teilen mit Krediten. Höhere Zinsen verteuern die Finanzierung." }
+  ],
+  "quiz": {
+    "frage": "Was ist die Haupteinnahme von Medical Properties Trust?",
+    "optionen": ["Behandlungen", "Miete von Kliniken", "Medikamente"],
+    "richtig": 1,
+    "text": "MPT betreibt keine Kliniken, sondern vermietet sie. Rund 76 % des Umsatzes 2025 war gezahlte Miete."
+  },
+  "belege": [
+    { "titel": "MPT: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung)", "url": "https://s206.q4cdn.com/146646187/files/doc_financials/2025/q4/Q4-2025-Earnings-Press-Release-2-19-2026.pdf", "abgerufen": "2026-12-06" },
+    { "titel": "Medical Properties Trust: Jahresbericht 2025 (Form 10-K)", "url": "https://www.sec.gov/Archives/edgar/data/1287865/000119312526073587/mpt-20251231.htm", "abgerufen": "2026-12-06" }
+  ]
+}
