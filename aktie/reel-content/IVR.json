@@ -1,0 +1,39 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "IVR",
+  "stand": "2026-12-06",
+  "hook": "Hält 6,3 Mrd. $ Hypothekenpapiere – meist mit *geliehenem* Geld.",
+  "satz": "Ein von Invesco verwalteter Immobilien-Trust (REIT), der US-Hypothekenpapiere mit Staatsbürgschaft kauft und sie überwiegend auf Kredit finanziert.",
+  "karte": "Hypothekenpapiere auf Kredit",
+  "bausteine": [
+    { "icon": "home", "name": "Hypotheken" },
+    { "icon": "bank", "name": "Repo-Kredite" },
+    { "icon": "coin", "name": "Dividende" }
+  ],
+  "schaetzfrage": {
+    "frage": "Wie viele Dollar Repo-Kredit hatte IVR Ende 2025 je 1 $ Eigenkapital aufgenommen?",
+    "antwort": 7,
+    "einheit": "$",
+    "text": "5,62 Mrd. $ Repo-Kredite standen 797,5 Mio. $ Eigenkapital gegenüber: ein Verhältnis von 7,0 zu 1."
+  },
+  "staerken": [
+    { "icon": "shield", "titel": "Papiere mit Staatsbürgschaft", "kurz": "Zins und Tilgung abgesichert.", "text": "Rund 85 % des Bestands sind 30-jährige Hypothekenpapiere von Fannie Mae, Freddie Mac oder Ginnie Mae. Zins und Tilgung sind vom Herausgeber abgesichert." },
+    { "icon": "users", "titel": "Großer Verwalter", "kurz": "Gemanagt von Invesco.", "text": "Die Firma hat einen externen Manager, eine Tochter des Vermögensverwalters Invesco, und nutzt dessen Fachleute und Systeme." },
+    { "icon": "coin", "titel": "Pflicht zur Ausschüttung", "kurz": "Mindestens 90 % weitergeben.", "text": "Als REIT muss die Firma jedes Jahr mindestens 90 % ihres steuerpflichtigen Gewinns an die Aktionäre ausschütten." }
+  ],
+  "risiken": [
+    { "icon": "scale", "titel": "Hoher Hebel", "kurz": "Schulden siebenmal Eigenkapital.", "text": "Mit siebenfachem Kredit wirken schon kleine Kursverluste der Papiere stark auf das Eigenkapital. Banken können Nachschüsse verlangen." },
+    { "icon": "pct", "titel": "Zinskosten fressen Erträge", "kurz": "74 % der Zinsen gingen weg.", "text": "2025 standen 295,3 Mio. $ Zinserträgen 219,9 Mio. $ Zinskosten gegenüber. Steigende Kreditzinsen drücken diese Spanne." },
+    { "icon": "down", "titel": "Sinkender Buchwert", "kurz": "Von 10,00 auf 8,72 $ je Aktie.", "text": "Der Buchwert je Aktie fiel von 10,00 $ Ende 2023 auf 8,72 $ Ende 2025, unter anderem wegen Verlusten aus Absicherungsgeschäften." }
+  ],
+  "quiz": {
+    "frage": "Wer verwaltet das Geschäft von Invesco Mortgage Capital?",
+    "optionen": ["Eigene Angestellte", "Eine Invesco-Tochter", "Die US-Notenbank"],
+    "richtig": 1,
+    "text": "Die Firma wird extern von Invesco Advisers geführt und zahlte dafür 2025 rund 11,3 Mio. $ Verwaltungsgebühr."
+  },
+  "belege": [
+    { "titel": "Invesco Mortgage Capital: Jahresbericht 10-K 2025 (Portfolio, Hebel, Ergebnis)", "url": "https://www.sec.gov/Archives/edgar/data/1437071/000143707126000015/ivr-20251231.htm", "abgerufen": "2026-12-06" },
+    { "titel": "SEC EDGAR: Firmenseite Invesco Mortgage Capital mit Pflichtmitteilungen", "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=IVR&type=10-K", "abgerufen": "2026-12-06" }
+  ]
+}

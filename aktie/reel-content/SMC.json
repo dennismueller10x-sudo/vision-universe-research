@@ -1,0 +1,57 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "SMC",
+  "stand": "2026-12-06",
+  "hook": "Verdient an Gas, das durch seine *Rohre* fließt – und am Gaspreis.",
+  "satz": "Betreibt Sammelleitungen und Aufbereitungsanlagen, die Gas, Öl und Wasser von Bohrstellen in mehreren US-Fördergebieten zu großen Pipelines bringen.",
+  "karte": "Sammelnetz für Öl und Gas",
+  "bausteine": [
+    { "icon": "drop", "name": "Sammelnetze" },
+    { "icon": "gear", "name": "Aufbereitung" },
+    { "icon": "coin", "name": "Gasverkauf" }
+  ],
+  "segmente": {
+    "gj": 2025,
+    "einheit": "Mio. $",
+    "items": [
+      { "name": "Rockies", "icon": "pin", "umsatz": 329.4, "gewinn": 106.9, "text": "Williston- und DJ-Becken, viel Gasverkauf. 329,4 Mio. $ Umsatz, 106,9 Mio. $ bereinigtes EBITDA." },
+      { "name": "Mid-Con", "icon": "pin", "umsatz": 159.2, "gewinn": 92.4, "text": "Barnett- und Arkoma-Becken, 2024 durch Kauf von Tall Oak gewachsen. 159,2 Mio. $ Umsatz, 92,4 Mio. $ bereinigtes EBITDA." },
+      { "name": "Piceance", "icon": "pin", "umsatz": 69.9, "gewinn": 44.8, "text": "Gassammelnetz Grand River in Colorado. 69,9 Mio. $ Umsatz, 44,8 Mio. $ bereinigtes EBITDA." },
+      { "name": "Permian", "icon": "globe", "umsatz": 3.6, "gewinn": 34.0, "text": "Beteiligung an der Gaspipeline Double E; deren Ergebnis zählt anteilig. 3,6 Mio. $ Umsatz, 34,0 Mio. $ bereinigtes EBITDA." }
+    ]
+  },
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Gas- und NGL-Verkauf", "icon": "coin", "anteil": 47, "text": "Verkauf von Gas, Flüssiggasen und Kondensat, oft vorher von Kunden eingekauft." },
+      { "name": "Sammelgebühren", "icon": "drop", "anteil": 45, "text": "Feste Gebühren fürs Sammeln, Verdichten und Aufbereiten je Menge." },
+      { "name": "Sonstiges", "icon": "dots", "anteil": 7, "text": "Übrige Erlöse aus Verträgen mit Förderfirmen." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent des Umsatzes hingen 2025 direkt an Rohstoffpreisen?",
+    "antwort": 48,
+    "einheit": "%",
+    "text": "48 % kamen aus dem Verkauf von Gas, NGL und Kondensat oder aus preisgebundenen Gebühren."
+  },
+  "staerken": [
+    { "icon": "cal", "titel": "Lange Verträge", "kurz": "Kunden binden sich über Jahre.", "text": "2025 verlängerte Summit einen Sammelvertrag im Williston-Becken um 10 Jahre und schloss einen neuen über 15 Jahre mit einem wichtigen Kunden." },
+    { "icon": "globe", "titel": "Mehrere Regionen", "kurz": "Öl- und Gasgebiete zugleich.", "text": "Rockies und Permian hängen eher am Ölpreis, Mid-Con und Piceance eher am Gaspreis. Das verteilt das Geschäft auf verschiedene Märkte." },
+    { "icon": "bolt", "titel": "Pipeline-Beteiligung", "kurz": "Double E: 1,6 Mrd. Kubikfuß am Tag.", "text": "Die 135 Meilen lange, staatlich regulierte Gasleitung Double E bringt Gas aus dem Delaware-Becken zum Handelsplatz Waha in Texas." }
+  ],
+  "risiken": [
+    { "icon": "bank", "titel": "Hohe Schulden", "kurz": "Über 1 Mrd. $ Kredite und Anleihen.", "text": "Ende 2025: 825 Mio. $ festverzinste Schulden plus 230 Mio. $ variable Kredite. Die Schulden begrenzen Ausschüttungen an Aktionäre." },
+    { "icon": "chart", "titel": "Rohstoffpreise", "kurz": "Fast die Hälfte hängt am Preis.", "text": "48 % des Umsatzes 2025 hingen direkt an Gas-, NGL- oder Kondensatpreisen. Fallen die Preise, sinken Einnahmen und Cashflow." },
+    { "icon": "users", "titel": "Bohrpläne der Kunden", "kurz": "Weniger Bohrungen, weniger Menge.", "text": "Die Einnahmen hängen an den Mengen, die Förderfirmen durch die Netze schicken. Bohren sie weniger, sinkt der Durchsatz." }
+  ],
+  "quiz": {
+    "frage": "Welche Region brachte Summit 2025 den meisten Umsatz?",
+    "optionen": ["Rockies", "Mid-Con", "Permian"],
+    "richtig": 0,
+    "text": "Rockies: 329,4 von 562,1 Mio. $ Konzernumsatz, also gut 58 %."
+  },
+  "belege": [
+    { "titel": "Summit Midstream Corp: Jahresbericht 2025 (Form 10-K, Segmente und Risiken)", "url": "https://www.sec.gov/Archives/edgar/data/2024218/000202421826000017/smlp-20251231.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Summit Midstream: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung)", "url": "https://www.sec.gov/Archives/edgar/data/2024218/000202421826000016/smc4q2025earningsrelease.htm", "abgerufen": "2026-12-06" }
+  ]
+}

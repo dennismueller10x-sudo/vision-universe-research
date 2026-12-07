@@ -1,0 +1,49 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "ASIX",
+  "stand": "2026-12-06",
+  "hook": "Der Nylon-Hersteller, dessen größtes Geschäft *Dünger* ist.",
+  "satz": "Ein US-Chemiekonzern mit fünf Werken, der Nylon, dessen Vorprodukt Caprolactam, Pflanzendünger und Chemie-Zwischenprodukte herstellt.",
+  "karte": "Chemie von Nylon bis Dünger",
+  "bausteine": [
+    { "icon": "leaf", "name": "Dünger" },
+    { "icon": "factory", "name": "Nylon" },
+    { "icon": "flask", "name": "Chemikalien" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Pflanzennährstoffe", "icon": "leaf", "anteil": 37, "text": "Vor allem Ammoniumsulfat-Dünger. 563,7 Mio. $ Umsatz 2025, ein Plus von 23 %." },
+      { "name": "Chemie-Zwischenprodukte", "icon": "flask", "anteil": 25, "text": "Grundstoffe für andere Chemie- und Kunststoffhersteller. 377,5 Mio. $ Umsatz." },
+      { "name": "Nylon", "icon": "factory", "anteil": 20, "text": "Nylon-Kunststoff für weiterverarbeitende Industrien. 309,7 Mio. $ Umsatz." },
+      { "name": "Caprolactam", "icon": "drop", "anteil": 18, "text": "Das Vorprodukt für Nylon, an andere Hersteller verkauft. 271,4 Mio. $ Umsatz." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent vom Umsatz 2025 kamen aus Pflanzendünger?",
+    "antwort": 37,
+    "einheit": "%",
+    "text": "563,7 von 1.522,2 Mio. $ Umsatz kamen 2025 aus Pflanzennährstoffen, also 37 %."
+  },
+  "staerken": [
+    { "icon": "loop", "titel": "Verbundene Produktion", "kurz": "Ein Produkt speist das nächste.", "text": "Bei der Herstellung von Caprolactam entsteht Ammoniumsulfat als Nebenprodukt, das AdvanSix als Dünger verkauft. So wird aus einem Prozess mehr Umsatz." },
+    { "icon": "leaf", "titel": "Starkes Düngergeschäft", "kurz": "Plus 23 % bei Pflanzennährstoffen.", "text": "Der Umsatz mit Pflanzennährstoffen stieg 2025 von 458,2 auf 563,7 Mio. $ und glich Rückgänge in anderen Bereichen aus." },
+    { "icon": "globe", "titel": "Breite Kundschaft", "kurz": "Bau, Landwirtschaft, Kunststoff.", "text": "Die Produkte gehen in Bauwirtschaft, Dünger, Kunststoffe und Elektronik. Schwäche in einem Markt trifft nicht alles gleichzeitig." }
+  ],
+  "risiken": [
+    { "icon": "down", "titel": "Schwankende Preise", "kurz": "Nylon und Chemie unter Druck.", "text": "Nylon fiel 2025 von 348,5 auf 309,7 Mio. $, Chemie-Zwischenprodukte von 434,6 auf 377,5 Mio. $. Grund waren unter anderem niedrigere Preise." },
+    { "icon": "factory", "titel": "Wenige große Werke", "kurz": "Ausfälle treffen viel Umsatz.", "text": "Die Produktion verteilt sich auf fünf Werke in den USA. Ein Stillstand an einem großen Standort kann einen erheblichen Teil der Produktion bremsen." },
+    { "icon": "pct", "titel": "Dünne Marge", "kurz": "Rund 10 % bereinigte EBITDA-Marge.", "text": "Von 1,52 Mrd. $ Umsatz blieben 2025 nur 49,3 Mio. $ Gewinn. Steigen Rohstoff- oder Energiekosten, schrumpft der Puffer schnell." }
+  ],
+  "quiz": {
+    "frage": "Welcher Bereich brachte AdvanSix 2025 den meisten Umsatz?",
+    "optionen": ["Nylon", "Pflanzennährstoffe", "Caprolactam"],
+    "richtig": 1,
+    "text": "Pflanzennährstoffe mit 563,7 Mio. $, das sind 37 % des Umsatzes."
+  },
+  "belege": [
+    { "titel": "AdvanSix: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Mitteilung)", "url": "https://www.advansix.com/?p=69727", "abgerufen": "2026-12-06" },
+    { "titel": "AdvanSix: Ergebnis-Mitteilung 4Q25 (PDF, Investor Relations)", "url": "https://investors.advansix.com/~/media/Files/A/AdvanSix-IR/press-release/asix-4q25-earnings-release.pdf", "abgerufen": "2026-12-06" },
+    { "titel": "AdvanSix meldet Ergebnisse 2025 (Barchart)", "url": "https://www.barchart.com/story/news/324765/advansix-announces-fourth-quarter-and-full-year-2025-financial-results", "abgerufen": "2026-12-06" }
+  ]
+}
