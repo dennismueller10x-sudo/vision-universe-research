@@ -1,0 +1,50 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "FULT",
+  "stand": "2026-12-06",
+  "hook": "Fast *vier Fünftel* der Erlöse kommen aus Zinsen.",
+  "satz": "Eine Regionalbank aus Pennsylvania: Sie sammelt Einlagen, vergibt Kredite an Firmen und Familien und verwaltet Vermögen.",
+  "karte": "Regionalbank mit Vermögensverwaltung",
+  "bausteine": [
+    { "icon": "bank", "name": "Einlagen" },
+    { "icon": "building", "name": "Kredite" },
+    { "icon": "wallet", "name": "Vermögen" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Zinsüberschuss", "icon": "pct", "anteil": 79, "text": "Zinsen aus Krediten minus Zinsen für Einlagen: 1.036,3 Mio. $ im Jahr 2025." },
+      { "name": "Vermögensverwaltung", "icon": "wallet", "anteil": 7, "text": "Gebühren für Geldanlage und Treuhand: 90,6 Mio. $." },
+      { "name": "Firmenkunden-Gebühren", "icon": "building", "anteil": 7, "text": "Gebühren aus dem Geschäft mit Unternehmen: 92,0 Mio. $." },
+      { "name": "Privatkunden-Gebühren", "icon": "card", "anteil": 4, "text": "Konto- und Kartengebühren von Privatkunden: 58,2 Mio. $." },
+      { "name": "Baufinanzierung", "icon": "home", "anteil": 1, "text": "Erlöse aus Hypothekenkrediten: 14,5 Mio. $." },
+      { "name": "Sonstiges", "icon": "dots", "anteil": 2, "text": "Übrige Erträge außerhalb des Zinsgeschäfts: rund 21,5 Mio. $." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Von 100 $ Einlagen: Wie viele Dollar hatte Fulton Ende 2025 als Kredit verliehen?",
+    "antwort": 91,
+    "einheit": "$",
+    "text": "24,1 Mrd. $ Kredite standen 26,6 Mrd. $ Einlagen gegenüber, also rund 91 $ je 100 $."
+  },
+  "staerken": [
+    { "icon": "up", "titel": "Gewinn deutlich höher", "kurz": "Plus 102,9 Mio. $ gegenüber 2024.", "text": "Der Gewinn für Stammaktionäre stieg 2025 auf 381,4 Mio. $ oder 2,08 $ je Aktie." },
+    { "icon": "wallet", "titel": "Gebühren als zweites Bein", "kurz": "276,8 Mio. $ ohne Zinsgeschäft.", "text": "Vermögensverwaltung, Firmen- und Privatkunden bringen Gebühren, die nicht vom Zinsniveau abhängen." },
+    { "icon": "users", "titel": "Übernahme von Republic First", "kurz": "Mehr Kunden im Raum Philadelphia.", "text": "Im April 2024 übernahm Fulton Bank den Großteil von Vermögen und Einlagen der Republic First Bank von der Einlagensicherung FDIC." }
+  ],
+  "risiken": [
+    { "icon": "pct", "titel": "Zinsniveau", "kurz": "Zinsmarge kann schrumpfen.", "text": "Sinken die Kreditzinsen schneller als die Einlagenzinsen, fällt der Zinsüberschuss. Im vierten Quartal 2025 lag die Zinsmarge bei 3,59 %." },
+    { "icon": "building", "titel": "Kreditausfälle", "kurz": "185,2 Mio. $ notleidende Posten.", "text": "Ende 2025 galten 0,58 % der Bilanzsumme als notleidend. Eine schwächere Wirtschaft kann diesen Anteil erhöhen." },
+    { "icon": "pin", "titel": "Regionale Abhängigkeit", "kurz": "Geschäft im Osten der USA.", "text": "Fulton ist vor allem in wenigen Bundesstaaten im Osten der USA tätig. Eine schwache Wirtschaft dort trifft die Bank stark." }
+  ],
+  "quiz": {
+    "frage": "Womit verdient Fulton das meiste Geld?",
+    "optionen": ["Kontogebühren", "Zinsen aus Krediten", "Aktienhandel"],
+    "richtig": 1,
+    "text": "Der Zinsüberschuss von 1.036,3 Mio. $ machte 2025 rund 79 % der Erträge aus."
+  },
+  "belege": [
+    { "titel": "Fulton Financial: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung, SEC 8-K)", "url": "https://www.sec.gov/Archives/edgar/data/700564/000070056426000002/exhibit991123125earningsre.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Fulton Financial Corporation Announces 2025 Fourth Quarter and Full-Year Results (Investor Relations)", "url": "https://investor.fultonbank.com/news/news-details/2026/Fulton-Financial-Corporation-Announces-2025-Fourth-Quarter-and-Full-Year-Results/default.aspx", "abgerufen": "2026-12-06" }
+  ]
+}
