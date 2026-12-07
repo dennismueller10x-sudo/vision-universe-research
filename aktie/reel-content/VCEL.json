@@ -1,0 +1,47 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "VCEL",
+  "stand": "2026-12-06",
+  "hook": "Hier wächst neuer Knorpel aus den *eigenen* Zellen des Patienten.",
+  "satz": "Vericel züchtet aus Zellen von Patienten Ersatzgewebe: Knorpel fürs Knie und Haut für Menschen mit schweren Verbrennungen.",
+  "karte": "Zelltherapie für Knie und Haut",
+  "bausteine": [
+    { "icon": "health", "name": "Knie-Knorpel" },
+    { "icon": "flask", "name": "Zellzucht" },
+    { "icon": "shield", "name": "Brandwunden" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "MACI (Knie)", "icon": "health", "anteil": 87, "text": "Knorpel aus eigenen Zellen auf einer Kollagen-Membran. 239,5 Mio. $ Umsatz, plus 21 %." },
+      { "name": "Epicel (Haut)", "icon": "shield", "anteil": 12, "text": "Hautersatz aus eigenen Hautzellen für großflächige Verbrennungen. 32,1 Mio. $ Umsatz." },
+      { "name": "NexoBrid", "icon": "drop", "anteil": 2, "text": "Enzym-Gel, das verbranntes Gewebe ablöst, lizenziert von MediWound. 4,7 Mio. $ Umsatz." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent vom Umsatz bringt das Knieprodukt MACI?",
+    "antwort": 87,
+    "einheit": "%",
+    "text": "239,5 von 276,3 Mio. $ Umsatz kamen 2025 aus MACI."
+  },
+  "staerken": [
+    { "icon": "up", "titel": "Wachsendes Hauptprodukt", "kurz": "MACI plus 21 % im Jahr 2025.", "text": "Der MACI-Umsatz stieg 2025 von 197,3 auf 239,5 Mio. $, getragen von mehr Behandlungen und höheren Preisen." },
+    { "icon": "eye", "titel": "Neue Einsatzgebiete", "kurz": "Arthroskopie und Sprunggelenk.", "text": "Seit 2024 ist MACI auch minimalinvasiv zugelassen. Für das Sprunggelenk läuft seit Ende 2025 die Studie MASCOT mit 309 geplanten Patienten." },
+    { "icon": "chart", "titel": "Profitabel", "kurz": "16,5 Mio. $ Nettogewinn 2025.", "text": "Der Nettogewinn stieg 2025 um 59 % auf 16,5 Mio. $. Das bereinigte EBITDA lag bei 70,9 Mio. $ oder 26 % vom Umsatz." }
+  ],
+  "risiken": [
+    { "icon": "lock", "titel": "Schutz läuft aus", "kurz": "Datenexklusivität bis Ende 2028.", "text": "Patente und Datenschutz für MACI enden; die Datenexklusivität läuft bis 13. Dezember 2028. Danach könnten Nachahmer den Umsatz senken." },
+    { "icon": "factory", "titel": "Eine Fertigungsstätte", "kurz": "MACI und Epicel aus Cambridge.", "text": "Beide Zellprodukte entstehen in Cambridge, Massachusetts. Das neue Werk in Burlington muss die Fertigung erst noch validieren." },
+    { "icon": "bank", "titel": "Erstattung durch Kassen", "kurz": "Versicherer müssen zahlen.", "text": "Ändern Krankenversicherer ihre Erstattungsregeln, kann das die Zahl der Behandlungen und den Umsatz direkt senken." }
+  ],
+  "quiz": {
+    "frage": "Wofür wird Epicel eingesetzt?",
+    "optionen": ["Knieknorpel", "Schwere Verbrennungen", "Augenleiden"],
+    "richtig": 1,
+    "text": "Epicel ersetzt Haut bei Verbrennungen, die mindestens 30 % der Körperoberfläche betreffen."
+  },
+  "belege": [
+    { "titel": "Vericel: Jahresbericht 2025 (Form 10-K)", "url": "https://www.sec.gov/Archives/edgar/data/887359/000162828026012013/vcel-20251231.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Vericel: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung)", "url": "https://www.biospace.com/press-releases/vericel-reports-fourth-quarter-and-full-year-2025-financial-results", "abgerufen": "2026-12-06" }
+  ]
+}

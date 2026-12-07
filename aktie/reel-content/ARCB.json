@@ -1,0 +1,47 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "ARCB",
+  "stand": "2026-12-06",
+  "hook": "Eine Spedition, die seit *1923* Stückgut quer durch die USA fährt.",
+  "satz": "ArcBest transportiert mit ABF Freight Teilladungen durch Nordamerika und vermittelt daneben Lkw-, Bahn- und Umzugstransporte.",
+  "karte": "Stückgut-Spedition mit Logistik",
+  "bausteine": [
+    { "icon": "truck", "name": "Stückgut" },
+    { "icon": "box", "name": "Logistik" },
+    { "icon": "home", "name": "Umzüge" }
+  ],
+  "segmente": {
+    "gj": 2025,
+    "einheit": "Mio. $",
+    "items": [
+      { "name": "Asset-Based (ABF)", "icon": "truck", "umsatz": 2734.9, "gewinn": 172.0, "text": "Eigene Lkw und 239 Umschlaglager für Teilladungen. 2.734,9 Mio. $ Umsatz, 172,0 Mio. $ operativer Gewinn." },
+      { "name": "Asset-Light", "icon": "box", "umsatz": 1407.4, "gewinn": -15.3, "text": "Vermittelte Komplettladungen, Bahn, Umzüge, Lager. 1.407,4 Mio. $ Umsatz, 15,3 Mio. $ operativer Verlust." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent vom Umsatz der Sparte ABF Freight gehen für Löhne und Sozialleistungen drauf?",
+    "antwort": 52,
+    "einheit": "%",
+    "text": "2025 machten Löhne und Sozialleistungen 52,2 % der Erlöse von ABF Freight aus."
+  },
+  "staerken": [
+    { "icon": "globe", "titel": "Dichtes Netz", "kurz": "239 Umschlaglager in Nordamerika.", "text": "ABF Freight erreicht rund 51.000 Orte in allen 50 US-Staaten, Kanada und Puerto Rico. So ein Netz aufzubauen ist teuer und dauert lange." },
+    { "icon": "users", "titel": "Breite Kundenbasis", "kurz": "Kein Kunde über 3 % vom Umsatz.", "text": "2025 brachte kein einzelner Kunde mehr als 3 % des Konzernumsatzes; die zehn größten zusammen rund 14 %." },
+    { "icon": "chip", "titel": "Routen per Software", "kurz": "Maschinelles Lernen plant Touren.", "text": "Ein selbst entwickeltes Programm plant die Stadtrouten mit historischen Sendungsdaten und soll Leerfahrten und Kosten senken." }
+  ],
+  "risiken": [
+    { "icon": "users", "titel": "Tarifvertrag mit Gewerkschaft", "kurz": "Rund 81 % der ABF-Mitarbeiter.", "text": "Der Tarifvertrag mit den Teamsters läuft bis Juni 2028 und sieht jährlich steigende Löhne vor. Konkurrenten ohne Tarifbindung haben oft niedrigere Kosten." },
+    { "icon": "down", "titel": "Schwacher Frachtmarkt", "kurz": "Asset-Light-Umsatz minus 9,4 %.", "text": "Überkapazitäten im Lkw-Markt drücken die Frachtpreise. Die Sparte Asset-Light rutschte 2025 in einen operativen Verlust." },
+    { "icon": "shield", "titel": "Unfälle und Versicherung", "kurz": "Viele Schäden trägt ArcBest selbst.", "text": "Das Unternehmen versichert Unfall- und Ladungsschäden großteils selbst. Hohe Urteile und steigende Prämien können die Kosten erhöhen." }
+  ],
+  "quiz": {
+    "frage": "Welche Sparte brachte 2025 den operativen Gewinn?",
+    "optionen": ["Asset-Based (ABF)", "Asset-Light", "Beide gleich viel"],
+    "richtig": 0,
+    "text": "ABF Freight verdiente 172,0 Mio. $, Asset-Light machte 15,3 Mio. $ operativen Verlust."
+  },
+  "belege": [
+    { "titel": "ArcBest: Jahresbericht 2025 (Form 10-K, Sparten in Note M)", "url": "https://www.sec.gov/Archives/edgar/data/894405/000110465926019699/arcb-20251231x10k.htm", "abgerufen": "2026-12-06" },
+    { "titel": "ArcBest: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung)", "url": "https://www.sec.gov/Archives/edgar/data/894405/000110465926008222/arcb-20260130xex99d1.htm", "abgerufen": "2026-12-06" }
+  ]
+}
