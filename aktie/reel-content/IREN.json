@@ -1,0 +1,48 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "IREN",
+  "stand": "2026-12-06",
+  "hook": "Ein Bitcoin-Miner, der jetzt KI-Rechenzentren für *Microsoft* baut.",
+  "satz": "IREN aus Australien betreibt große Rechenzentren vor allem in Texas und Kanada, schürft Bitcoin und vermietet zunehmend Rechenleistung von Grafikchips an KI-Kunden.",
+  "karte": "Vom Bitcoin-Miner zur KI-Cloud",
+  "bausteine": [
+    { "icon": "chip", "name": "KI-Cloud" },
+    { "icon": "coin", "name": "Bitcoin-Mining" },
+    { "icon": "bolt", "name": "Stromflächen" }
+  ],
+  "segmente": {
+    "gj": 2026,
+    "einheit": "Mio. $",
+    "items": [
+      { "name": "Bitcoin-Mining", "icon": "coin", "umsatz": 578.2, "gewinn": 375.4, "text": "Eigene Mining-Rechner schürfen Bitcoin. 578,2 Mio. $ Umsatz, 375,4 Mio. $ Bruttoergebnis." },
+      { "name": "KI-Cloud", "icon": "chip", "umsatz": 128.8, "gewinn": 111.9, "text": "Rechenleistung von Nvidia-Grafikchips zur Miete. 128,8 Mio. $ Umsatz, 111,9 Mio. $ Bruttoergebnis." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent vom Umsatz im Geschäftsjahr 2026 kamen aus der KI-Cloud?",
+    "antwort": 18,
+    "einheit": "%",
+    "text": "128,8 von 707,0 Mio. $ Umsatz kamen aus der KI-Cloud, achtmal so viel wie im Vorjahr. Der Rest kam aus dem Bitcoin-Mining."
+  },
+  "staerken": [
+    { "icon": "cal", "titel": "Großvertrag mit Microsoft", "kurz": "Rund 9,7 Mrd. $ über fünf Jahre.", "text": "Im November 2025 schloss IREN einen Fünfjahresvertrag mit Microsoft für die Rechenzentren Horizon 1 bis 4 in Childress, Texas, über rund 9,7 Mrd. $ Vertragswert." },
+    { "icon": "bolt", "titel": "Viel Stromkapazität", "kurz": "Mehrere Gigawatt in Planung.", "text": "Neben Childress (750 MW) plant IREN große Standorte wie Sweetwater 1 in Texas (1.400 MW). Strom ist für KI-Rechenzentren der größte Engpass." },
+    { "icon": "leaf", "titel": "Erneuerbarer Strom", "kurz": "Alle Standorte grün versorgt.", "text": "Laut IREN liefen alle Standorte seit Betriebsbeginn zu 100 % mit erneuerbarem Strom, teils über eingekaufte Herkunftsnachweise." }
+  ],
+  "risiken": [
+    { "icon": "down", "titel": "Großer Verlust", "kurz": "702,6 Mio. $ Minus im GJ 2026.", "text": "Beim Umbau von Mining-Standorten zu KI-Rechenzentren schrieb IREN 638,8 Mio. $ ab. Unter dem Strich stand ein Verlust von 702,6 Mio. $." },
+    { "icon": "users", "titel": "Abhängig von Großkunden", "kurz": "Microsoft prägt die KI-Sparte.", "text": "Laut Jahresbericht werden wenige Kunden auf absehbare Zeit einen großen Teil der KI-Umsätze bringen. Fällt einer aus, fehlt viel." },
+    { "icon": "clock", "titel": "Lieferengpässe", "kurz": "Verzögerungen bei Ausrüstung.", "text": "Verspätete Lieferungen von Ausrüstung haben den Bau von Horizon 1 schon verzögert. Solche Engpässe bei Chips und Technik können wieder auftreten." }
+  ],
+  "quiz": {
+    "frage": "Welcher Konzern hat bei IREN KI-Rechenleistung für rund 9,7 Mrd. $ bestellt?",
+    "optionen": ["Microsoft", "Apple", "Netflix"],
+    "richtig": 0,
+    "text": "Der Fünfjahresvertrag mit Microsoft vom November 2025 umfasst die Rechenzentren Horizon 1 bis 4 in Childress, Texas."
+  },
+  "belege": [
+    { "titel": "IREN: Ergebnisse Geschäftsjahr 2026 (Pressemitteilung)", "url": "https://iren.gcs-web.com/news-releases/news-release-details/iren-reports-fy26-results", "abgerufen": "2026-12-06" },
+    { "titel": "IREN: Jahresbericht Geschäftsjahr 2026 (Form 10-K, Sparten in Note 3)", "url": "https://www.sec.gov/Archives/edgar/data/1878848/000187884826000052/iren-20260630.htm", "abgerufen": "2026-12-06" },
+    { "titel": "GlobeNewswire: IREN Reports FY26 Results", "url": "https://www.globenewswire.com/news-release/2026/08/27/3352401/0/en/iren-reports-fy26-results.html", "abgerufen": "2026-12-06" }
+  ]
+}
