@@ -1,0 +1,48 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "ABX",
+  "stand": "2026-12-06",
+  "hook": "Diese Firma kauft fremde *Lebensversicherungen* und kassiert später die Auszahlung.",
+  "satz": "Abacus kauft älteren Menschen ihre Lebensversicherungen ab, verkauft sie an Investoren weiter oder hält sie selbst und verwaltet Fonds dafür.",
+  "karte": "Händler für Lebensversicherungen",
+  "bausteine": [
+    { "icon": "shield", "name": "Policenkauf" },
+    { "icon": "bank", "name": "Fonds" },
+    { "icon": "code", "name": "Datendienste" }
+  ],
+  "segmente": {
+    "gj": 2025,
+    "einheit": "Mio. $",
+    "items": [
+      { "name": "Life Solutions", "icon": "shield", "umsatz": 200.7, "gewinn": 187.8, "text": "Kauf, Handel und Halten von Policen. 200,7 Mio. $ Umsatz, 187,8 Mio. $ Bruttogewinn." },
+      { "name": "Asset Management", "icon": "bank", "umsatz": 33.8, "gewinn": 20.0, "text": "Gebühren für Fonds mit Policen und anderen Anlagen. 33,8 Mio. $ Umsatz, 20,0 Mio. $ Bruttogewinn." },
+      { "name": "Technology Services", "icon": "code", "umsatz": 0.7, "gewinn": -1.4, "text": "Prüft für Kunden laufend, ob Versicherte noch leben. 0,7 Mio. $ Umsatz, 1,4 Mio. $ Bruttoverlust." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Jedes Jahr verfallen Policen mit rund 200 Mrd. $ Leistung. Wie viel Prozent davon kauft die Branche auf?",
+    "antwort": 2,
+    "einheit": "%",
+    "text": "Laut Abacus erfasste die Branche 2024 nur rund 2 % dieses Marktes."
+  },
+  "staerken": [
+    { "icon": "star", "titel": "Großer Policenkäufer", "kurz": "Seit 2004 im Geschäft.", "text": "Abacus hat seit 2004 Lebensversicherungen mit über 10 Mrd. $ Nennwert gekauft und schätzt den eigenen Marktanteil auf rund 26 %." },
+    { "icon": "loop", "titel": "Alles aus einer Hand", "kurz": "Policen, Fonds und Daten.", "text": "Abacus kauft Policen ein, handelt sie, verwaltet sie für Fonds und bietet Daten zur Sterblichkeit an. So bleibt mehr vom Ertrag im Haus." },
+    { "icon": "up", "titel": "Umsatz mehr als verdoppelt", "kurz": "235,2 Mio. $ im Jahr 2025.", "text": "Der Umsatz stieg 2025 von 111,9 auf 235,2 Mio. $. Unter dem Strich standen 36,5 Mio. $ Gewinn nach einem Verlust im Vorjahr." }
+  ],
+  "risiken": [
+    { "icon": "heart", "titel": "Lebenserwartung schwer planbar", "kurz": "Längeres Leben senkt den Ertrag.", "text": "Lebt ein Versicherter länger als berechnet, zahlt Abacus länger Prämien und erhält die Auszahlung später. Das drückt den Wert der Police." },
+    { "icon": "bank", "titel": "Hohe Zinskosten", "kurz": "38,8 Mio. $ Zinsaufwand 2025.", "text": "Der Policenkauf wird zum Teil mit Krediten bezahlt. Der Kreditvertrag enthält Auflagen, deren Verletzung einen Ausfall auslösen kann." },
+    { "icon": "scale", "titel": "Ruf und Regulierung", "kurz": "Die Branche ist umstritten.", "text": "Abacus nennt öffentliche Ablehnung der Branche, Betrugsrisiken bei Policen und Klagen von Versicherern als Risiken für das Geschäft." }
+  ],
+  "quiz": {
+    "frage": "Womit macht Abacus den größten Teil des Umsatzes?",
+    "optionen": ["Fondsverwaltung", "Kauf und Handel von Policen", "Datendienste"],
+    "richtig": 1,
+    "text": "Life Solutions, also Kauf, Handel und Halten von Policen, brachte 2025 rund 85 % des Umsatzes."
+  },
+  "belege": [
+    { "titel": "Abacus Global Management: Jahresbericht 2025 (Form 10-K, Sparten, Risiken)", "url": "https://www.sec.gov/Archives/edgar/data/1814287/000162828026017775/abl-20251231.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Abacus Global Management: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung)", "url": "https://www.sec.gov/Archives/edgar/data/1814287/000162828026017274/ex_991xabx-earningsrelease.htm", "abgerufen": "2026-12-06" }
+  ]
+}
