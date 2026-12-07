@@ -1,0 +1,47 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "WYFI",
+  "stand": "2026-12-06",
+  "hook": "Eine KI-Cloud, die 87 % ihres Umsatzes in *Island* erzielt.",
+  "satz": "WhiteFiber vermietet Rechenleistung auf Nvidia-Grafikchips für KI und betreibt eigene Rechenzentren in Kanada und den USA.",
+  "karte": "KI-Rechenzentren und GPU-Cloud",
+  "bausteine": [
+    { "icon": "chip", "name": "GPU-Cloud" },
+    { "icon": "building", "name": "Rechenzentren" },
+    { "icon": "bolt", "name": "Strom" }
+  ],
+  "segmente": {
+    "gj": 2025,
+    "einheit": "Mio. $",
+    "items": [
+      { "name": "Cloud-Dienste", "icon": "chip", "umsatz": 68.8, "gewinn": 42.2, "text": "Vermietung von Nvidia-GPUs für KI, vor allem aus Island. 68,8 Mio. $ Umsatz, 42,2 Mio. $ Sparten-Bruttogewinn." },
+      { "name": "Colocation", "icon": "building", "umsatz": 8.9, "gewinn": 5.5, "text": "Platz, Strom und Kühlung für Server anderer Firmen in Kanada. 8,9 Mio. $ Umsatz, 5,5 Mio. $ Sparten-Bruttogewinn." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent des Umsatzes 2025 kamen vom größten Kunden?",
+    "antwort": 71,
+    "einheit": "%",
+    "text": "Der erste Großkunde brachte 2025 rund 70,7 % des Umsatzes. Seine Dienste ruhen inzwischen, die Chips laufen bei anderen Kunden."
+  },
+  "staerken": [
+    { "icon": "dollar", "titel": "Großvertrag mit Nscale", "kurz": "Rund 865 Mio. $ über 10 Jahre.", "text": "Im November 2025 vereinbarte WhiteFiber mit Nscale 40 MW Rechenzentrumsleistung in NC-1, erwarteter Vertragsumsatz rund 865 Mio. $." },
+    { "icon": "chip", "titel": "Neue Nvidia-Chips", "kurz": "H200, B200 und GB200.", "text": "WhiteFiber vermietet aktuelle Nvidia-Systeme, darunter GB200-Server, die ab April 2025 geliefert wurden." },
+    { "icon": "building", "titel": "Eigene Rechenzentren", "kurz": "Tier-3-Standorte bei Montreal.", "text": "Mit MTL-1 bis MTL-3 bei Montreal und NC-1 in North Carolina plant WhiteFiber bis Ende 2026 rund 76 MW Leistung." }
+  ],
+  "risiken": [
+    { "icon": "users", "titel": "Wenige große Kunden", "kurz": "Ein Kunde brachte 70,7 %.", "text": "Ein Großteil des Umsatzes hängt an wenigen Kunden. Mit dem bisher größten Kunden wird über die Zukunft der Verträge verhandelt." },
+    { "icon": "lock", "titel": "Kontrolle durch Bit Digital", "kurz": "70,5 % der Stimmrechte.", "text": "Die Mutter Bit Digital hielt Ende 2025 rund 70,5 % der Stimmrechte und kann wichtige Entscheidungen allein bestimmen." },
+    { "icon": "down", "titel": "Noch Verluste", "kurz": "Operativ minus 26,8 Mio. $.", "text": "2025 stand trotz Umsatzwachstum ein operativer Verlust von 26,8 Mio. $. Die Verwaltungskosten stiegen von 10,3 auf 52,5 Mio. $." }
+  ],
+  "quiz": {
+    "frage": "Welche Firma kontrolliert WhiteFiber?",
+    "optionen": ["Bit Digital", "Nvidia", "Nscale"],
+    "richtig": 0,
+    "text": "Bit Digital hielt Ende 2025 rund 70,5 % der Stimmrechte. WhiteFiber ging im August 2025 an die Börse."
+  },
+  "belege": [
+    { "titel": "WhiteFiber: Jahresbericht 2025 (Form 10-K, Sparten, Kunden und Regionen)", "url": "https://www.sec.gov/Archives/edgar/data/2042022/000121390026034341/ea0278305-10k_white.htm", "abgerufen": "2026-12-06" },
+    { "titel": "WhiteFiber: Mitteilung zum Dienstleistungsvertrag mit Nscale (Form 8-K, Dezember 2025)", "url": "https://www.sec.gov/Archives/edgar/data/2042022/000121390025123321/ea0269918-8k_white.htm", "abgerufen": "2026-12-06" }
+  ]
+}

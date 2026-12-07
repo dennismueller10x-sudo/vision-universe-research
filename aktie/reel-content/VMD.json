@@ -1,0 +1,48 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "VMD",
+  "stand": "2026-12-06",
+  "hook": "Ein Gesundheitsdienst, der *Beatmungsgeräte* ins Wohnzimmer bringt.",
+  "satz": "Viemed aus Louisiana vermietet Beatmungs- und Schlaftherapiegeräte für zu Hause und betreut die Patienten mit eigenen Atemtherapeuten.",
+  "karte": "Heimbeatmung aus Louisiana",
+  "bausteine": [
+    { "icon": "health", "name": "Beatmung" },
+    { "icon": "home", "name": "Heimgeräte" },
+    { "icon": "users", "name": "Therapeuten" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Miete Beatmungsgeräte", "icon": "health", "anteil": 51, "text": "Beatmungsgeräte für zu Hause samt Betreuung. 136,7 Mio. $ im Jahr 2025." },
+      { "name": "Andere Gerätemieten", "icon": "home", "anteil": 22, "text": "Miete weiterer medizinischer Geräte für zu Hause. 58,4 Mio. $." },
+      { "name": "Verkauf Geräte, Zubehör", "icon": "box", "anteil": 19, "text": "Verkauf von Geräten und Verbrauchsmaterial. 50,3 Mio. $." },
+      { "name": "Dienstleistungen", "icon": "users", "anteil": 9, "text": "Unter anderem die Vermittlung von Fachpersonal an Kliniken und Pflege. 24,9 Mio. $." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent der Viemed-Beschäftigten sind zugelassene Atemtherapeuten?",
+    "antwort": 29,
+    "einheit": "%",
+    "text": "Ende 2025 waren es 401 Atemtherapeuten, rund 29 % aller Beschäftigten."
+  },
+  "staerken": [
+    { "icon": "users", "titel": "Eigene Atemtherapeuten", "kurz": "Betreuung direkt beim Patienten.", "text": "Viemed beschäftigt 401 zugelassene Atemtherapeuten, die Patienten zu Hause besuchen. Dieses Betreuungsmodell ist der Kern des Angebots." },
+    { "icon": "up", "titel": "Wachstum bei Schlaftherapie", "kurz": "Patientenzahl +62 % in einem Jahr.", "text": "Ende 2025 nutzten 34.528 Patienten eine Schlaftherapie (PAP) von Viemed, 62 % mehr als ein Jahr zuvor. Der Anteil am Umsatz stieg auf 20 %." },
+    { "icon": "globe", "titel": "Ganze USA abgedeckt", "kurz": "Patienten in allen 50 Bundesstaaten.", "text": "Viemed versorgt Patienten in allen 50 US-Bundesstaaten und wuchs 2025 auch durch Zukäufe wie Lehan's Medical Equipment." }
+  ],
+  "risiken": [
+    { "icon": "bank", "titel": "Abhängig von Kostenträgern", "kurz": "Rund 40 % kommt von Medicare/Medicaid.", "text": "Etwa 40 % des Umsatzes stammen aus den staatlichen Programmen Medicare und Medicaid, rund 50 % von Versicherern. Kürzungen der Erstattung treffen direkt." },
+    { "icon": "scale", "titel": "Neue Regeln für Beatmung", "kurz": "Neue Vorgaben bremsten das Wachstum.", "text": "Eine neue Medicare-Vorgabe zur Kostenübernahme bei Heimbeatmung verlangsamte laut Viemed Ende 2025 den Zuwachs an Beatmungspatienten." },
+    { "icon": "pct", "titel": "Ausschreibungen drücken Preise", "kurz": "Medicare lässt Anbieter bieten.", "text": "Im Ausschreibungsprogramm von Medicare für Heimgeräte ersetzen gebotene Preise die normalen Erstattungssätze. Weitere Geräte können einbezogen werden." }
+  ],
+  "quiz": {
+    "frage": "Was bringt Viemed den größten Teil des Umsatzes?",
+    "optionen": ["Schlaftherapie", "Beatmungsgeräte", "Personalvermittlung"],
+    "richtig": 1,
+    "text": "Die Miete von Beatmungsgeräten brachte 2025 rund 51 % des Umsatzes von 270,3 Mio. $."
+  },
+  "belege": [
+    { "titel": "Viemed Healthcare: Rekordergebnis 2025 (Pressemitteilung)", "url": "https://www.biospace.com/press-releases/viemed-healthcare-announces-record-2025-financial-results", "abgerufen": "2026-12-06" },
+    { "titel": "Viemed Healthcare: Jahresbericht 2025 (Form 10-K)", "url": "https://www.sec.gov/Archives/edgar/data/1729149/000172914926000009/vmd-20251231.htm", "abgerufen": "2026-12-06" }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "BRSP",
+  "stand": "2026-12-06",
+  "hook": "Ein Immobilien-Kreditgeber, der zugleich auch *Vermieter* ist.",
+  "satz": "Ein Immobilien-REIT, der vor allem erstrangige Kredite für Gewerbeimmobilien vergibt und zusätzlich vermietete Gebäude besitzt.",
+  "karte": "Kreditgeber für Gewerbeimmobilien",
+  "bausteine": [
+    { "icon": "bank", "name": "Kredite" },
+    { "icon": "building", "name": "Immobilien" },
+    { "icon": "key", "name": "Vermietung" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Zinserträge", "icon": "pct", "anteil": 59, "text": "Zinsen aus Krediten für Gewerbeimmobilien, 2025 rund 194,9 Mio. $." },
+      { "name": "Mieteinnahmen", "icon": "building", "anteil": 39, "text": "Erträge aus eigenen Immobilien, darunter langfristig vermietete Objekte, 2025 rund 127,6 Mio. $." },
+      { "name": "Sonstiges", "icon": "dots", "anteil": 2, "text": "Übrige Erträge, 2025 rund 8,1 Mio. $." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Welcher Anteil des Kreditbestands entfiel Ende 2025 auf Mehrfamilienhäuser?",
+    "antwort": 67,
+    "einheit": "%",
+    "text": "67,4 % der Kredite (rund 1,8 Mrd. $) waren durch Mehrfamilienhäuser besichert, 23,7 % durch Büros."
+  },
+  "staerken": [
+    { "icon": "shield", "titel": "Vor allem erstrangige Kredite", "kurz": "Werden zuerst zurückgezahlt.", "text": "Von 2,68 Mrd. $ Kreditbestand waren Ende 2025 rund 2,62 Mrd. $ erstrangige Hypothekendarlehen, nur ein kleiner Rest nachrangig." },
+    { "icon": "users", "titel": "Verteiltes Portfolio", "kurz": "98 Kredite.", "text": "Der Kreditbestand verteilte sich Ende 2025 auf 98 Darlehen, vor allem für Mehrfamilienhäuser und Büros." },
+    { "icon": "key", "titel": "Zweites Standbein Miete", "kurz": "Mieteinnahmen wuchsen 2025.", "text": "Die Erträge aus eigenen Immobilien stiegen 2025 von 102,4 auf 127,6 Mio. $, vor allem durch übernommene Objekte." }
+  ],
+  "risiken": [
+    { "icon": "building", "titel": "Büroimmobilien", "kurz": "23,7 % des Kreditbestands.", "text": "Büros werden weniger genutzt als früher. Fallen ihre Werte, können Kredite ausfallen. Auch Hotels und Handel nennt der Jahresbericht als Risiko." },
+    { "icon": "down", "titel": "Kreditausfälle", "kurz": "Verlust 2025: 31,1 Mio. $.", "text": "Hohe Rückstellungen für faule Kredite drückten 2025 das Ergebnis, darunter eine Zwangsversteigerung bei Mehrfamilienhäusern in Dallas." },
+    { "icon": "pct", "titel": "Zinsen und Schulden", "kurz": "Finanziert mit Fremdkapital.", "text": "Die Kredite sind über Rückkaufvereinbarungen und Verbriefungen finanziert. Steigende Zinsen oder strengere Geldgeber belasten das Geschäft." }
+  ],
+  "quiz": {
+    "frage": "Woher stammte 2025 der größte Teil der Erträge?",
+    "optionen": ["Mieteinnahmen", "Zinserträge", "Gebühren"],
+    "richtig": 1,
+    "text": "Zinserträge brachten 2025 rund 59 % der Erträge, Mieteinnahmen rund 39 %."
+  },
+  "belege": [
+    { "titel": "BrightSpire Capital: Jahresbericht 2025 (Form 10-K, Erträge und Kreditbestand)", "url": "https://www.sec.gov/Archives/edgar/data/1717547/000171754726000008/brsp-20251231.htm", "abgerufen": "2026-12-06" },
+    { "titel": "BrightSpire Capital: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung)", "url": "https://www.barchart.com/story/news/265839/brightspire-capital-inc-announces-fourth-quarter-full-year-2025-financial-results", "abgerufen": "2026-12-06" }
+  ]
+}
