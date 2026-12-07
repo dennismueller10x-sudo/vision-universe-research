@@ -1,0 +1,49 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "SOBO",
+  "stand": "2026-12-06",
+  "hook": "Eine einzige *Pipeline* bringt fast das ganze Ergebnis.",
+  "satz": "Ein Pipeline-Betreiber, der Rohöl aus Kanada über das Keystone-System zu Raffinerien in den USA transportiert.",
+  "karte": "Ölpipeline Kanada–USA",
+  "bausteine": [
+    { "icon": "drop", "name": "Rohöl" },
+    { "icon": "loop", "name": "Pipeline" },
+    { "icon": "truck", "name": "Vermarktung" }
+  ],
+  "segmente": {
+    "gj": 2025,
+    "einheit": "Mio. $",
+    "items": [
+      { "name": "Keystone-Pipeline", "icon": "drop", "umsatz": 1565, "gewinn": 970, "text": "Transport von Rohöl von Alberta bis an die US-Golfküste. 1.565 Mio. $ Umsatz, 970 Mio. $ bereinigtes EBITDA." },
+      { "name": "Vermarktung", "icon": "truck", "umsatz": 403, "gewinn": -10, "text": "Kauf und Verkauf von Öl und Transportkapazität. 403 Mio. $ Umsatz, -10 Mio. $ bereinigtes EBITDA." },
+      { "name": "Alberta & Sonstiges", "icon": "pin", "umsatz": 18, "gewinn": 62, "text": "Leitungen innerhalb Albertas und Beteiligungen. 18 Mio. $ Umsatz, 62 Mio. $ bereinigtes EBITDA." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent des Sparten-Ergebnisses (EBITDA) stammen aus Keystone?",
+    "antwort": 95,
+    "einheit": "%",
+    "text": "970 von 1.022 Mio. $ bereinigtem Sparten-EBITDA kamen 2025 aus dem Keystone-System, also rund 95 %."
+  },
+  "staerken": [
+    { "icon": "lock", "titel": "Schwer ersetzbar", "kurz": "Neue Pipelines sind kaum zu bauen.", "text": "Eine grenzüberschreitende Ölpipeline braucht Jahre an Genehmigungen. Bestehende Leitungen haben deshalb eine starke Stellung." },
+    { "icon": "drop", "titel": "Große Mengen", "kurz": "Rund 584.000 Barrel am Tag.", "text": "Durch das Keystone-System flossen 2025 im Schnitt etwa 584.000 Barrel Rohöl pro Tag." },
+    { "icon": "dollar", "titel": "Hohe Marge", "kurz": "Viel Ergebnis je Dollar Umsatz.", "text": "Aus 1.986 Mio. $ Umsatz wurden 2025 rund 1.022 Mio. $ bereinigtes Sparten-EBITDA." }
+  ],
+  "risiken": [
+    { "icon": "drop", "titel": "Zwischenfall und Auflagen", "kurz": "Druckbeschränkung nach Zwischenfall.", "text": "Nach dem Zwischenfall an der Stelle MP-171 im Jahr 2025 galten Druckbeschränkungen, die die Durchleitung minderten." },
+    { "icon": "pin", "titel": "Ein Klumpen", "kurz": "Fast alles hängt an Keystone.", "text": "Fällt die Keystone-Leitung aus oder sinkt die Nachfrage, gibt es kaum andere Geschäfte, die das ausgleichen." },
+    { "icon": "down", "titel": "Weniger Umsatz", "kurz": "2025 unter dem Vorjahr.", "text": "Der Umsatz sank 2025 von 2.120 auf 1.986 Mio. $, unter anderem wegen enger Preisunterschiede für frei gebuchte Kapazität." }
+  ],
+  "quiz": {
+    "frage": "Wie viele Barrel Öl flossen 2025 im Schnitt täglich durch Keystone?",
+    "optionen": ["Rund 58.000", "Rund 584.000", "Rund 5,8 Millionen"],
+    "richtig": 1,
+    "text": "Rund 584.000 Barrel pro Tag, nach 626.000 im Jahr 2024."
+  },
+  "belege": [
+    { "titel": "South Bow: Jahresabschluss 2025 (SEC Form 40-F, Sparteninformationen)", "url": "https://www.sec.gov/Archives/edgar/data/2019061/000201906126000006/sobo-20251231.htm", "abgerufen": "2026-12-06" },
+    { "titel": "South Bow: Lagebericht viertes Quartal und Gesamtjahr 2025 (MD&A)", "url": "https://www.sec.gov/Archives/edgar/data/2019061/000201906126000006/sobomda-q42025.htm", "abgerufen": "2026-12-06" },
+    { "titel": "South Bow Reports Fourth-quarter and Year-end 2025 Results", "url": "https://energydigital.com/globenewswire/3250726", "abgerufen": "2026-12-06" }
+  ]
+}

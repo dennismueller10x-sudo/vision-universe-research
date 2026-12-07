@@ -1,0 +1,124 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "PACS",
+  "stand": "2026-12-06",
+  "hook": "Kauft Pflegeheime und macht daraus *Reha-Stationen*.",
+  "satz": "PACS Group betreibt über 300 Pflege- und Seniorenheime in 17 US-Bundesstaaten, vor allem für Patienten, die nach dem Krankenhaus wieder auf die Beine kommen.",
+  "karte": "Betreiber von Pflegeheimen",
+  "bausteine": [
+    {
+      "icon": "health",
+      "name": "Pflegeheime"
+    },
+    {
+      "icon": "heart",
+      "name": "Reha"
+    },
+    {
+      "icon": "bank",
+      "name": "Kassen"
+    }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      {
+        "name": "Medicaid",
+        "icon": "bank",
+        "anteil": 42,
+        "text": "Staatliche Hilfe für Bedürftige, vor allem für Langzeitpflege. Anteil am Pflegeumsatz."
+      },
+      {
+        "name": "Medicare",
+        "icon": "shield",
+        "anteil": 34,
+        "text": "Staatliche Kasse für Ältere, zahlt kurze Aufenthalte nach dem Krankenhaus."
+      },
+      {
+        "name": "Private Kassen",
+        "icon": "card",
+        "anteil": 15,
+        "text": "Private Krankenversicherer (Managed Care), oft mit Medicare-Tarifen."
+      },
+      {
+        "name": "Selbstzahler, Sonstige",
+        "icon": "wallet",
+        "anteil": 9,
+        "text": "Patienten, die selbst zahlen, und übrige Kostenträger."
+      }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel % der Betten sind in eingespielten PACS-Heimen belegt?",
+    "antwort": 95,
+    "einheit": "%",
+    "text": "Reife PACS-Heime kamen 2025 auf 94,9 % Belegung. Den Branchenschnitt nennt PACS mit 78,7 %."
+  },
+  "staerken": [
+    {
+      "icon": "up",
+      "titel": "Schnelles Wachstum",
+      "kurz": "Umsatz 2025 plus 29,3 %.",
+      "text": "Der Umsatz stieg 2025 auf 5,29 Mrd. $. Zugekaufte Heime aus 2024 trugen erstmals ein ganzes Jahr bei, dazu kamen 655 neue Betten."
+    },
+    {
+      "icon": "loop",
+      "titel": "Bewährtes Umbau-Muster",
+      "kurz": "Aus Dauerpflege wird Kurzzeit-Reha.",
+      "text": "PACS übernimmt Heime mit Langzeitpflege und stellt sie auf kurze Aufenthalte nach dem Krankenhaus um, die höher vergütet werden."
+    },
+    {
+      "icon": "star",
+      "titel": "Gute Qualitätsnoten",
+      "kurz": "73,4 % mit 4 oder 5 Sternen.",
+      "text": "207 Pflegeheime, 73,4 % des Bestands, erreichen bei der US-Behörde CMS 4 oder 5 Sterne in der Bewertung der Pflegequalität."
+    }
+  ],
+  "risiken": [
+    {
+      "icon": "scale",
+      "titel": "Ermittlungen der Behörden",
+      "kurz": "US-Justiz prüft Abrechnungen.",
+      "text": "Das US-Justizministerium hat Auskunftsverlangen und eine Vorladung zu möglichen falschen Abrechnungen bei Medicare geschickt. Der Ausgang ist offen."
+    },
+    {
+      "icon": "eye",
+      "titel": "Frühere Bilanzfehler",
+      "kurz": "Zwei Quartale 2024 korrigiert.",
+      "text": "Nach einem Bericht eines Leerverkäufers prüfte der Prüfungsausschuss intern. Danach wurden zwei Quartale 2024 neu ausgewiesen und Kontrollschwächen gemeldet."
+    },
+    {
+      "icon": "bank",
+      "titel": "Abhängig vom Staat",
+      "kurz": "Medicaid und Medicare zahlen viel.",
+      "text": "Rund drei Viertel des Pflegeumsatzes zahlen die staatlichen Programme Medicaid und Medicare. Kürzungen bei den Sätzen treffen PACS direkt."
+    }
+  ],
+  "quiz": {
+    "frage": "Wer zahlt den größten Teil des Pflegeumsatzes?",
+    "optionen": [
+      "Medicaid",
+      "Private Kassen",
+      "Selbstzahler"
+    ],
+    "richtig": 0,
+    "text": "Medicaid zahlt 41,9 % des Pflegeumsatzes, Medicare 33,5 %, private Kassen 15,3 %."
+  },
+  "belege": [
+    {
+      "titel": "PACS Group: Ergebnisse Geschäftsjahr und viertes Quartal 2025 (SEC, Form 8-K)",
+      "url": "https://www.sec.gov/Archives/edgar/data/2001184/000200118426000002/pacsgroupincearningsreleas.htm",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "PACS Group: Jahresbericht 2025 (Form 10-K, Kostenträger und Rechtsverfahren)",
+      "url": "https://www.sec.gov/Archives/edgar/data/2001184/000200118426000005/pacs-20251231.htm",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "Skilled Nursing News: PACS touts high occupancy and top-tier star ratings",
+      "url": "https://skillednursingnews.com/2026/02/pacs-touts-zero-deficiency-surveys-high-occupancy-and-73-of-facilities-earning-top-tier-star-ratings/",
+      "abgerufen": "2026-12-06"
+    }
+  ]
+}
