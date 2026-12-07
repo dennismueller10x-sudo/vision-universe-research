@@ -1,0 +1,49 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "HOFT",
+  "stand": "2026-12-06",
+  "hook": "Die Marke verdient Geld, die *Polster*-Sparte schreibt Verlust.",
+  "satz": "Hooker Furnishings entwirft und verkauft Möbel an Möbelhändler in den USA, darunter Möbel der Marke Hooker und Polstermöbel.",
+  "karte": "Möbelhersteller aus den USA",
+  "bausteine": [
+    { "icon": "home", "name": "Marke Hooker" },
+    { "icon": "factory", "name": "Polstermöbel" },
+    { "icon": "store", "name": "Händlernetz" }
+  ],
+  "segmente": {
+    "gj": 2026,
+    "einheit": "Mio. $",
+    "items": [
+      { "name": "Hooker Branded", "icon": "home", "umsatz": 147.0, "gewinn": 1.9, "text": "Möbel unter dem Namen Hooker. 147,0 Mio. $ Umsatz, 1,9 Mio. $ operativer Gewinn." },
+      { "name": "Domestic Upholstery", "icon": "factory", "umsatz": 111.2, "gewinn": -16.9, "text": "Polstermöbel. 111,2 Mio. $ Umsatz, 16,9 Mio. $ operativer Verlust, vor allem durch Abschreibungen." },
+      { "name": "Übrige", "icon": "dots", "umsatz": 20.0, "gewinn": -1.5, "text": "Kleinere Geschäfte außerhalb der beiden Hauptsparten. 20,0 Mio. $ Umsatz, 1,5 Mio. $ Verlust." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent vom Umsatz kamen im Geschäftsjahr 2026 aus Polstermöbeln?",
+    "antwort": 40,
+    "einheit": "%",
+    "text": "111,2 von 278,1 Mio. $ Umsatz, also 40 %, kamen aus der Sparte Domestic Upholstery."
+  },
+  "staerken": [
+    { "icon": "pct", "titel": "Kosten deutlich gesenkt", "kurz": "Rund 26 Mio. $ Fixkosten weniger.", "text": "Die Firma hat ihre Fixkosten um etwa 26,3 Mio. $ gesenkt, die Verwaltungs- und Vertriebskosten sanken um 11,9 Mio. $. Die Bruttomarge stieg um 1,8 Prozentpunkte." },
+    { "icon": "home", "titel": "Marke Hooker mit Gewinn", "kurz": "Größte Sparte im Plus.", "text": "Hooker Branded brachte 53 % des Umsatzes und 1,9 Mio. $ operativen Gewinn, nach einem Verlust im Vorjahr." },
+    { "icon": "box", "titel": "Eigenes Lager in Asien", "kurz": "Neues Fulfillment-Lager eröffnet.", "text": "Im Geschäftsjahr eröffnete Hooker ein Lager in Asien, von dem aus Ware an Kunden versandt wird." }
+  ],
+  "risiken": [
+    { "icon": "down", "titel": "Umsatz schrumpft", "kurz": "Minus 12,4 % im Jahr.", "text": "Der Umsatz fiel von 317,4 auf 278,1 Mio. $, unter anderem weil weniger Möbel für Hotelprojekte geliefert wurden." },
+    { "icon": "scale", "titel": "Unsichere Zölle", "kurz": "Zollregeln können sich ändern.", "text": "Nach einem Urteil des obersten US-Gerichts zu bestimmten Zöllen prüft die Firma Erstattungen. Die Regierung kann neue Zölle auf anderer Grundlage einführen." },
+    { "icon": "factory", "titel": "Verlust bei Polstermöbeln", "kurz": "16,9 Mio. $ Minus in der Sparte.", "text": "Domestic Upholstery verlor 16,9 Mio. $, davon 15,0 Mio. $ durch Abschreibungen auf Firmenwert und Markennamen." }
+  ],
+  "quiz": {
+    "frage": "Welche Sparte brachte im Geschäftsjahr 2026 den meisten Umsatz?",
+    "optionen": ["Polstermöbel", "Marke Hooker", "Übrige"],
+    "richtig": 1,
+    "text": "Hooker Branded brachte 147,0 Mio. $, also 53 % des Umsatzes."
+  },
+  "belege": [
+    { "titel": "Hooker Furnishings: Ergebnisse Geschäftsjahr 2026 (Form 8-K, Anlage 99.1, Sparten)", "url": "https://www.sec.gov/Archives/edgar/data/1077688/000117184326002494/exh_991.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Hooker Furnishings: Pressemitteilung zum vierten Quartal und Gesamtjahr 2026", "url": "https://investors.hookerfurnishings.com/node/16026", "abgerufen": "2026-12-06" },
+    { "titel": "Home News Now: Hooker reports Q4, full-year earnings for FY 2026", "url": "https://homenewsnow.com/blog/2026/04/16/hooker-reports-q4-full-year-earnings-for-fy-2026/", "abgerufen": "2026-12-06" }
+  ]
+}

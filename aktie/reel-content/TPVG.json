@@ -1,0 +1,47 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "TPVG",
+  "stand": "2026-12-06",
+  "hook": "Ein Kreditgeber für Start-ups, der sich *Bezugsrechte* dazu geben lässt.",
+  "satz": "Eine börsennotierte Beteiligungsgesellschaft (BDC), die jungen, von Wagniskapital finanzierten Technikfirmen Kredite gibt und dafür Zinsen und Optionsscheine erhält.",
+  "karte": "Kreditgeber für Wachstumsfirmen",
+  "bausteine": [
+    { "icon": "bank", "name": "Kredite" },
+    { "icon": "key", "name": "Bezugsrechte" },
+    { "icon": "rocket", "name": "Start-ups" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Zinserträge", "icon": "dollar", "anteil": 77, "text": "Zinsen, verteilte Abschläge und Abschlusszahlungen auf die Kredite. 69,7 Mio. $." },
+      { "name": "Zinsen als neue Schuld", "icon": "loop", "anteil": 20, "text": "PIK-Zinsen: Der Kreditnehmer zahlt nicht bar, die Zinsen werden der Schuld zugeschlagen. 18,5 Mio. $." },
+      { "name": "Gebühren", "icon": "card", "anteil": 3, "text": "Verlängerungs- und Bereitstellungsgebühren sowie verfallene Kreditzusagen. 2,7 Mio. $." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent Zinsertrag im Jahr brachten die Kredite 2025 im Schnitt?",
+    "antwort": 13.7,
+    "einheit": "%",
+    "text": "13,7 % gewichteter Zinsertrag auf die Kredite, nach 15,7 % im Jahr 2024. Kosten und Ausfälle sind darin nicht abgezogen."
+  },
+  "staerken": [
+    { "icon": "key", "titel": "Zusatzertrag über Warrants", "kurz": "Kleine Anteile an vielen Firmen.", "text": "Ende 2025 hielt TPVG Bezugsrechte (Warrants) an 118 Firmen. Ihr Zeitwert lag mit 49,2 Mio. $ deutlich über den Anschaffungskosten von 28,0 Mio. $." },
+    { "icon": "users", "titel": "Netzwerk zu Wagniskapital", "kurz": "Kunden kommen über bekannte Geldgeber.", "text": "Der Berater TriplePoint Capital sucht Kreditnehmer vor allem unter Firmen, hinter denen bekannte Wagniskapitalgeber stehen." },
+    { "icon": "lock", "titel": "Besicherte Kredite", "kurz": "Kredite meist mit Sicherheiten.", "text": "Die Kredite sind in der Regel besichert. Sie haben oft Abschlusszahlungen am Ende der Laufzeit, die den Ertrag erhöhen." }
+  ],
+  "risiken": [
+    { "icon": "down", "titel": "Ausfälle bei Jungfirmen", "kurz": "Vier Firmen zahlen keine Zinsen.", "text": "Ende 2025 waren Kredite an vier Firmen ohne Zinseingang. Sie kosteten 39,7 Mio. $ und waren noch 17,1 Mio. $ wert." },
+    { "icon": "pct", "titel": "Sinkende Zinserträge", "kurz": "Erträge 2025 deutlich gesunken.", "text": "Die gesamten Erträge fielen von 108,6 auf 90,9 Mio. $. Ein Teil der Zinsen kommt nicht bar, sondern als neue Schuld." },
+    { "icon": "chip", "titel": "Klumpen in Technik", "kurz": "Software, Konsum und Finanzdienste.", "text": "Das Portfolio hängt an technologie- und wachstumsorientierten Branchen. Brauchen diese Firmen neues Kapital und finden keins, steigen die Ausfälle." }
+  ],
+  "quiz": {
+    "frage": "An wie vielen Firmen war TPVG Ende 2025 beteiligt oder als Kreditgeber engagiert?",
+    "optionen": ["33", "133", "1.330"],
+    "richtig": 1,
+    "text": "302 Investments in 133 Firmen: 96 Kredite, 132 Warrants und 74 direkte Beteiligungen."
+  },
+  "belege": [
+    { "titel": "TriplePoint Venture Growth BDC: Jahresbericht 2025 (Form 10-K)", "url": "https://www.sec.gov/Archives/edgar/data/1580345/000158034526000008/tpvg-20251231.htm", "abgerufen": "2026-12-06" },
+    { "titel": "TriplePoint Venture Growth BDC: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung)", "url": "https://www.sec.gov/Archives/edgar/data/1580345/000158034526000007/tpvgq42025earningsrelease.htm", "abgerufen": "2026-12-06" }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "CHCI",
+  "stand": "2026-12-06",
+  "hook": "Ein Immobilienunternehmen, dem die Gebäude meist *gar nicht* gehören.",
+  "satz": "Ein Dienstleister aus Reston bei Washington, der für Eigentümer Büros, Wohnhäuser, ein Hotel und Parkhäuser verwaltet und dafür Gebühren erhält.",
+  "karte": "Verwalter rund um Metro-Stationen",
+  "bausteine": [
+    { "icon": "building", "name": "Verwaltung" },
+    { "icon": "home", "name": "Hausbetrieb" },
+    { "icon": "car", "name": "Parkhäuser" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Asset Management", "icon": "building", "anteil": 58, "text": "Planung, Entwicklung und Steuerung der Immobilien für die Eigentümer. 36,6 Mio. $." },
+      { "name": "ParkX", "icon": "car", "anteil": 23, "text": "Betrieb von rund 26.000 Parkplätzen, dazu Sicherheits- und Reinigungsdienste. 14,4 Mio. $." },
+      { "name": "Hausverwaltung", "icon": "home", "anteil": 19, "text": "Laufender Betrieb von Büro- und Wohngebäuden. 11,9 Mio. $." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Um wie viel Prozent wuchs 2025 der Umsatz der Parkhaus-Tochter ParkX?",
+    "antwort": 76,
+    "einheit": "%",
+    "text": "Um 75,5 % auf 14,4 Mio. $. ParkX stellte dafür 2025 rund 265 neue Mitarbeiter ein."
+  },
+  "staerken": [
+    { "icon": "loop", "titel": "Wiederkehrende Gebühren", "kurz": "Lange Verträge statt Einmalgeschäft.", "text": "Comstock arbeitet vor allem mit langfristigen Verwaltungsverträgen. Der wichtigste sieht eine Vergütung auf Kostenbasis plus Aufschlag vor." },
+    { "icon": "pin", "titel": "Lagen an der Metro", "kurz": "Nahe an Bahnhöfen bei Washington.", "text": "Viele verwaltete Gebäude stehen direkt an Metro-Stationen, etwa in Reston Station. Dort eröffnete 2025 das erste JW Marriott Hotel Virginias." },
+    { "icon": "up", "titel": "Wachsender Bestand", "kurz": "20 Objekte mehr in einem Jahr.", "text": "Der verwaltete Bestand wuchs 2025 netto um 20 Objekte. Weitere Büro-, Wohn- und Hotelprojekte sind in der Planung." }
+  ],
+  "risiken": [
+    { "icon": "users", "titel": "Ein Hauptkunde", "kurz": "Viel hängt an Comstock Partners.", "text": "Der zentrale Vertrag besteht mit Comstock Partners, einer vom Vorstandschef kontrollierten Firma. Er deckt alle Objekte des Kernbestands ab." },
+    { "icon": "pin", "titel": "Eine Region", "kurz": "Geschäft im Raum Washington, D.C.", "text": "Comstock konzentriert sich auf Immobilien im Raum Washington, D.C. Eine Schwäche dieses Marktes träfe viele Objekte gleichzeitig." },
+    { "icon": "building", "titel": "Schwierige Büromärkte", "kurz": "Leerstand drückt Gebühren.", "text": "Ein neuer Büroturm in Reston war Ende 2025 noch nicht voll vermietet. Gebühren und Bonuszahlungen hängen an Vermietung und Wert der Gebäude." }
+  ],
+  "quiz": {
+    "frage": "Wie viele Parkplätze betreibt die Tochter ParkX ungefähr?",
+    "optionen": ["2.600", "26.000", "260.000"],
+    "richtig": 1,
+    "text": "Rund 26.000 Stellplätze in 34 Garagen, 17 davon gehören Eigentümern ohne Verbindung zu Comstock."
+  },
+  "belege": [
+    { "titel": "Comstock Holding Companies: Jahresbericht 2025 (Form 10-K, Umsatz nach Geschäftsbereichen)", "url": "https://www.sec.gov/Archives/edgar/data/1299969/000162828026018409/chci-20251231.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Comstock Holding Companies: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung)", "url": "https://www.sec.gov/Archives/edgar/data/1299969/000162828026018408/q425earningsreleasefinal.htm", "abgerufen": "2026-12-06" }
+  ]
+}
