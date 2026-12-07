@@ -71,7 +71,7 @@
     building: '<path d="M4 21V5l8-2v18M12 8h8v13M8 8h.01M8 12h.01M8 16h.01M16 12h.01M16 16h.01M3 21h18"/>', size: '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
     growth: '<path d="m3 17 6-6 4 4 8-8M15 7h6v6"/>', quality: '<path d="m12 3 2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8-4.3-4.1 5.9-.9z"/>',
     balance: '<path d="M12 4v16M5 20h14M4 9l3-5 3 5a3 3 0 0 1-6 0zM14 9l3-5 3 5a3 3 0 0 1-6 0zM7 4h10"/>', valuation: '<path d="M12 2v20M17 6H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>',
-    momentum: '<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>', technical: '<path d="M3 3v18h18M7 15l4-4 3 3 6-6"/>', analysts: '<circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0M17 11l2 2 4-4"/>',
+    momentum: '<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>', dividend: '<circle cx="12" cy="12" r="9"/><path d="M12 7v10M15 9.5c-.5-1-1.6-1.5-3-1.5-1.7 0-3 .8-3 2s1.3 1.7 3 2 3 .8 3 2-1.3 2-3 2c-1.4 0-2.5-.5-3-1.5"/>', technical: '<path d="M3 3v18h18M7 15l4-4 3 3 6-6"/>', analysts: '<circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0M17 11l2 2 4-4"/>',
     vu: '<circle cx="12" cy="12" r="9"/><path d="M8 9l4 7 4-7"/>', gear: '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>', open: '<path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>'
   };
   function icon(name, cls) { var s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); s.setAttribute('viewBox', '0 0 24 24'); s.setAttribute('class', 'sc-i' + (cls ? ' ' + cls : '')); s.setAttribute('aria-hidden', 'true'); s.innerHTML = IC[name] || ''; return s; }
@@ -161,7 +161,7 @@
   var METHOD_IDS = ['stMethods', 'stV1', 'stStage', 'chartPattern', 'chartPatternOpen', 'chartPatternConfirmed', 'tiOutlook', 'tiStructure', 'tiElliottApplicable'];
   var PERSP = [
     { id: 'basis', label: 'Basis', sub: 'Branche, Land, Börse, Größe', glyph: 'globe', groups: ['company', 'size'] },
-    { id: 'zahlen', label: 'Zahlen', sub: 'Wachstum, Marge, Bilanz, Bewertung', world: 'fundamental', groups: ['growth', 'quality', 'balance', 'valuation'] },
+    { id: 'zahlen', label: 'Zahlen', sub: 'Wachstum, Marge, Bilanz, Dividende, Bewertung', world: 'fundamental', groups: ['growth', 'quality', 'balance', 'dividend', 'valuation'] },
     { id: 'faktoren', label: 'Faktoren', sub: 'Qualität, Momentum, Risiko je 0–100', world: 'quant', groups: ['vu'] },
     { id: 'chart', label: 'Chart', sub: 'Trend, 200-Tage-Linie, RSI, Kursstärke', world: 'technical', groups: ['momentum', 'technical', 'technicalWorld'] },
     { id: 'methoden', label: 'Methoden', pro: true, sub: 'Chartformationen, Chartbild, Wellen', world: 'supertrader', ids: METHOD_IDS },
