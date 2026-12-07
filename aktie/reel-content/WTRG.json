@@ -1,0 +1,41 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "WTRG",
+  "stand": "2026-12-06",
+  "hook": "Ein *Wasserversorger*, der fast die Hälfte seines Umsatzes mit Erdgas macht.",
+  "satz": "Ein regulierter US-Versorger, der rund 5,5 Millionen Menschen in neun Bundesstaaten mit Wasser, Abwasserentsorgung und Erdgas beliefert.",
+  "karte": "Wasser und Gas mit festen Tarifen",
+  "bausteine": [
+    { "icon": "drop", "name": "Wasser" },
+    { "icon": "bolt", "name": "Erdgas" },
+    { "icon": "scale", "name": "Tarife" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Wasser und Abwasser", "icon": "drop", "anteil": 54, "text": "Trinkwasser und Abwasser zu behördlich genehmigten Tarifen: 1.326,6 Mio. $ Umsatz." },
+      { "name": "Erdgas", "icon": "bolt", "anteil": 45, "text": "Gasnetze und Gaslieferung an Haushalte und Betriebe: 1.117,9 Mio. $ Umsatz." },
+      { "name": "Sonstiges", "icon": "dots", "anteil": 1, "text": "Kleinere Geschäfte außerhalb der beiden regulierten Sparten, rund 30 Mio. $." }
+    ]
+  },
+  "staerken": [
+    { "icon": "lock", "titel": "Gebietsmonopol", "kurz": "Ein Netz je Gebiet.", "text": "Wasser- und Gasleitungen gibt es je Gebiet nur einmal. Kunden können den Anbieter nicht wechseln; dafür legt eine Behörde die Preise fest." },
+    { "icon": "gear", "titel": "Investitionen fließen in Tarife", "kurz": "2025 über 1,4 Mrd. $ ins Netz.", "text": "2025 flossen mehr als 1,4 Mrd. $ in Wasser- und Gasnetze. Genehmigte Investitionen darf ein regulierter Versorger über die Tarife wieder verdienen." },
+    { "icon": "drop", "titel": "Wasser braucht jeder", "kurz": "Nachfrage kaum konjunkturabhängig.", "text": "Wasser und Heizung werden auch in schwachen Wirtschaftsjahren gebraucht. Der Wasserumsatz stieg 2025 um 8,6 %, vor allem durch höhere Tarife." }
+  ],
+  "risiken": [
+    { "icon": "scale", "titel": "Behörden entscheiden mit", "kurz": "Tarife brauchen eine Genehmigung.", "text": "Jede Preiserhöhung muss bei der Aufsicht des Bundesstaates beantragt werden. Fällt sie kleiner aus oder kommt sie später, fehlen Einnahmen." },
+    { "icon": "bank", "titel": "Teure Netze, hohe Schulden", "kurz": "Zinsen wirken direkt aufs Ergebnis.", "text": "Leitungen und Anlagen werden zu einem großen Teil mit Krediten bezahlt. Steigende Zinsen machen neue Investitionen teurer." },
+    { "icon": "users", "titel": "Fusion noch nicht vollzogen", "kurz": "Zusammenschluss mit American Water.", "text": "Die Aktionäre beider Firmen stimmten im Februar 2026 zu, die Behörden der Bundesstaaten müssen noch genehmigen. Der Abschluss war für das erste Quartal 2027 geplant." }
+  ],
+  "quiz": {
+    "frage": "Wer legt fest, was das Wasser beim Kunden kostet?",
+    "optionen": ["Der Konzern allein", "Eine Aufsichtsbehörde", "Die Börse"],
+    "richtig": 1,
+    "text": "Tarife regulierter Versorger müssen von der Aufsicht des jeweiligen Bundesstaates genehmigt werden."
+  },
+  "belege": [
+    { "titel": "Essential Utilities Reports Financial Results for Full Year 2025 (SEC, Form 8-K, Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/78128/000155278126000071/e26072_ex99-1.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Essential Utilities Reports Financial Results for Full Year 2025 (Business Wire, 25.02.2026)", "url": "https://www.businesswire.com/news/home/20260225125492/en/Essential-Utilities-Reports-Financial-Results-for-Full-Year-2025", "abgerufen": "2026-12-06" }
+  ]
+}
