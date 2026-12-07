@@ -1,0 +1,47 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "CDZI",
+  "stand": "2026-12-06",
+  "hook": "Eine Wasserfirma, deren Geld heute vor allem aus *Filtern* kommt.",
+  "satz": "Besitzt Land mit Grundwasser in der Mojave-Wüste und Pipelines, will Städte in Südkalifornien mit Wasser versorgen und verkauft schon heute Wasserfilter.",
+  "karte": "Wasser aus der Wüste",
+  "bausteine": [
+    { "icon": "drop", "name": "Grundwasser" },
+    { "icon": "loop", "name": "Pipelines" },
+    { "icon": "shield", "name": "Wasserfilter" }
+  ],
+  "segmente": {
+    "gj": 2025,
+    "einheit": "Mio. $",
+    "items": [
+      { "name": "Land und Wasser", "icon": "drop", "umsatz": 1.8, "gewinn": -28.1, "text": "Landwirtschaft auf eigenem Land und Aufbau der Wasserbank. 1,8 Mio. $ Umsatz, 28,1 Mio. $ operativer Verlust." },
+      { "name": "Wasserfilter (ATEC)", "icon": "shield", "umsatz": 14.5, "gewinn": 2.5, "text": "Filteranlagen gegen Arsen, Mangan, Nitrat oder PFAS. 14,5 Mio. $ Umsatz, 2,5 Mio. $ operativer Gewinn." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent vom Umsatz 2025 brachte das Filtergeschäft ATEC?",
+    "antwort": 89,
+    "einheit": "%",
+    "text": "14,5 von 16,3 Mio. $ Umsatz kamen 2025 aus Wasserfiltern. Die Wasserbank bringt noch keinen Umsatz."
+  },
+  "staerken": [
+    { "icon": "home", "titel": "Großer Landbesitz", "kurz": "Rund 46.000 Acres in der Mojave.", "text": "Das Land liegt über Grundwasser, das sich auf natürlichem Weg neu bildet. Genehmigt sind im Schnitt 50.000 Acre-Feet Wasser pro Jahr über 50 Jahre." },
+    { "icon": "loop", "titel": "Eigene Pipeline", "kurz": "220 Meilen nach Zentralkalifornien.", "text": "Eine gekaufte frühere Gasleitung soll das Wasser zu Kunden bringen. Für 21.275 Acre-Feet im Jahr gibt es schon Verträge." },
+    { "icon": "up", "titel": "Filter wachsen", "kurz": "ATEC: 14,5 statt 7,9 Mio. $.", "text": "Der Umsatz mit Wasserfiltern stieg 2025 kräftig, die Sparte schrieb einen operativen Gewinn von 2,5 Mio. $." }
+  ],
+  "risiken": [
+    { "icon": "clock", "titel": "Hauptprojekt ohne Umsatz", "kurz": "Wasserbank noch im Aufbau.", "text": "Wasserlieferung, Speicher und Leitungen bringen noch kein Geld. Die Verträge hängen an Bedingungen, die sich erst erfüllen müssen." },
+    { "icon": "bank", "titel": "Schulden und Geldbedarf", "kurz": "78,3 Mio. $ Schulden Ende 2025.", "text": "Der Bau der Anlagen braucht viel Kapital. 2025 lag der Verlust bei 34,2 Mio. $, Schulden von 63,3 Mio. $ sind mit Firmenvermögen besichert." },
+    { "icon": "scale", "titel": "Widerstand und Klagen", "kurz": "Genehmigungen können wackeln.", "text": "Einwände Dritter bei Behörden und Klagen gegen Genehmigungen können das Projekt verzögern, verteuern oder stoppen." }
+  ],
+  "quiz": {
+    "frage": "Was war die Leitung, die Cadiz 2021 gekauft hat, ursprünglich?",
+    "optionen": ["Eine Gasleitung", "Eine Ölleitung", "Ein Kanal"],
+    "richtig": 0,
+    "text": "Die Northern Pipeline ist eine 220 Meilen lange Stahlleitung, die früher Erdgas transportierte."
+  },
+  "belege": [
+    { "titel": "Cadiz Inc.: Jahresbericht 2025 (Form 10-K, Sparten, Projekte, Risiken)", "url": "https://www.sec.gov/Archives/edgar/data/727273/000143774926010517/cdzi20251231_10k.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Cadiz Inc.: Unternehmensangaben bei der SEC (EDGAR)", "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0000727273&type=10-K", "abgerufen": "2026-12-06" }
+  ]
+}
