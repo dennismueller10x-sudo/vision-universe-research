@@ -1,0 +1,55 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "GNE",
+  "stand": "2026-12-06",
+  "hook": "Ein Stromanbieter, der den Strom nur *weiterverkauft*.",
+  "satz": "Ein US-Energieversorger, der Strom und Gas an Haushalte und kleine Firmen weiterverkauft und daneben Solarparks baut und Energieeinkauf berät.",
+  "karte": "Strom- und Gashändler",
+  "bausteine": [
+    { "icon": "bolt", "name": "Strom" },
+    { "icon": "drop", "name": "Gas" },
+    { "icon": "leaf", "name": "Solar" }
+  ],
+  "segmente": {
+    "gj": 2025,
+    "einheit": "Mio. $",
+    "items": [
+      { "name": "Genie Retail Energy", "icon": "bolt", "umsatz": 478.5, "gewinn": 44.2, "text": "Strom und Gas für Haushalte und kleine Firmen unter Marken wie IDT Energy und Residents Energy. 44,2 Mio. $ operativer Gewinn." },
+      { "name": "Genie Renewables", "icon": "leaf", "umsatz": 23.5, "gewinn": -7.1, "text": "Solarparks, Solarmodule, Energieeinkaufs-Beratung und Paletten aus Recyclingmaterial. 7,1 Mio. $ operativer Verlust." }
+    ]
+  },
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Stromverkauf", "icon": "bolt", "anteil": 82, "text": "412,8 Mio. $ aus dem Weiterverkauf von Strom an Endkunden." },
+      { "name": "Gasverkauf", "icon": "drop", "anteil": 13, "text": "65,7 Mio. $ aus dem Weiterverkauf von Erdgas." },
+      { "name": "Erneuerbare und Beratung", "icon": "leaf", "anteil": 5, "text": "23,5 Mio. $ aus Solar, Energieberatung und weiteren Angeboten." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent der Kundenzähler gingen 2025 verloren?",
+    "antwort": 18,
+    "einheit": "%",
+    "text": "Ende 2025 belieferte Genie 346.000 Zähler, ein Jahr zuvor 423.000. Das sind 18 % weniger."
+  },
+  "staerken": [
+    { "icon": "pct", "titel": "Hauptgeschäft verdient", "kurz": "44,2 Mio. $ operativer Gewinn.", "text": "Das Endkundengeschäft mit Strom und Gas brachte 2025 bei 478,5 Mio. $ Umsatz einen operativen Gewinn von 44,2 Mio. $." },
+    { "icon": "shield", "titel": "Netz übernimmt Forderungen", "kurz": "Weniger Ausfallrisiko.", "text": "In vielen Bundesstaaten übernehmen die örtlichen Netzbetreiber die Kundenforderungen zu einem Teil ihres Werts. So trägt Genie dort kaum Zahlungsausfälle." },
+    { "icon": "store", "titel": "Viele Marken", "kurz": "Mehrere Anbieter, ein Konzern.", "text": "Genie tritt mit Marken wie IDT Energy, Residents Energy, Town Square Energy und Mirabito auf, im Osten, Mittleren Westen und in Texas." }
+  ],
+  "risiken": [
+    { "icon": "loop", "titel": "Hohe Kundenwechsel", "kurz": "4 bis 7 % pro Monat.", "text": "Jeden Monat kündigen im Schnitt 4 bis 7 % der Kunden. Genie muss laufend neue gewinnen, 2025 kostete das 35,8 Mio. $ für Marketing und Akquise." },
+    { "icon": "bolt", "titel": "Schwankende Einkaufspreise", "kurz": "Wetter und Großhandel.", "text": "Genie bezieht Strom und Gas am Großhandelsmarkt. Hitze, Kälte oder Preissprünge können die Marge schnell schmälern." },
+    { "icon": "search", "titel": "Korrigierte Abschlüsse", "kurz": "Schwäche in der Buchhaltung.", "text": "Genie musste frühere Abschlüsse korrigieren und meldete eine wesentliche Schwäche der internen Kontrollen zum 31.12.2025." }
+  ],
+  "quiz": {
+    "frage": "Woher kommt der größte Teil des Umsatzes?",
+    "optionen": ["Solarparks", "Stromverkauf", "Gasverkauf"],
+    "richtig": 1,
+    "text": "Strom brachte 2025 rund 82 % des Umsatzes, Gas rund 13 %, Solar und Beratung rund 5 %."
+  },
+  "belege": [
+    { "titel": "Genie Energy: Jahresbericht 2025 (Form 10-K, Segmentangaben)", "url": "https://www.sec.gov/Archives/edgar/data/1528356/000143774926014294/gne20251231_10k.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Genie Energy: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung)", "url": "https://www.sec.gov/Archives/edgar/data/1528356/000143774926009088/ex_935212.htm", "abgerufen": "2026-12-06" }
+  ]
+}

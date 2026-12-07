@@ -1,0 +1,49 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "FBRT",
+  "stand": "2026-12-06",
+  "hook": "Verleiht Geld für Mietshäuser und betreut Kredite über *47,8 Mrd. $*.",
+  "satz": "Ein Immobilienfonds (REIT), der Kredite für Gewerbe- und Mietshäuser vergibt und seit 2025 mit NewPoint Mietshauskredite für Fannie Mae und Co. vermittelt.",
+  "karte": "Kreditgeber für Mietshäuser",
+  "bausteine": [
+    { "icon": "bank", "name": "Kredite" },
+    { "icon": "building", "name": "Mietshäuser" },
+    { "icon": "gear", "name": "Servicing" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Zinsüberschuss", "icon": "pct", "anteil": 53, "text": "142,0 Mio. $: 430,3 Mio. $ Zinserträge abzüglich 288,3 Mio. $ eigener Zinskosten." },
+      { "name": "Verkaufsgewinne", "icon": "coin", "anteil": 21, "text": "57,6 Mio. $ aus dem Verkauf vergebener Kredite, etwa an Fannie Mae oder in Verbriefungen." },
+      { "name": "Servicing-Rechte", "icon": "key", "anteil": 11, "text": "28,6 Mio. $ aus dem Wert neuer Rechte, verkaufte Kredite weiter zu betreuen." },
+      { "name": "Mieteinnahmen", "icon": "building", "anteil": 11, "text": "29,6 Mio. $ aus Immobilien, die nach Kreditausfällen übernommen wurden." },
+      { "name": "Servicing-Gebühren", "icon": "gear", "anteil": 5, "text": "12,5 Mio. $ für die Verwaltung von Krediten." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel % der eigenen Gewerbeimmobilienkredite stecken in Mietshäusern?",
+    "antwort": 78,
+    "einheit": "%",
+    "text": "Ende 2025 lagen 3,43 von 4,44 Mrd. $ der Kredite (77,5 %) auf Mehrfamilienhäusern. Büros kamen nur auf 1,3 %."
+  },
+  "staerken": [
+    { "icon": "building", "titel": "Fokus auf Mietshäuser", "kurz": "77,5 % der Kredite auf Wohnanlagen.", "text": "Der Großteil der Kredite liegt auf Mehrfamilienhäusern. Bürogebäude machen nur 1,3 % aus, der Anteil sank von 3,7 % im Vorjahr." },
+    { "icon": "gear", "titel": "Großes Servicing-Geschäft", "kurz": "1.596 Kredite über 47,8 Mrd. $.", "text": "Seit der Übernahme von NewPoint im Juli 2025 betreut FBRT 1.596 Kredite mit offenen 47,8 Mrd. $. Das bringt laufende Gebühren." },
+    { "icon": "star", "titel": "Großer Partner", "kurz": "Berater gehört zu Franklin Templeton.", "text": "Verwaltet wird FBRT von Benefit Street Partners, einer Tochter des Vermögensverwalters Franklin Templeton." }
+  ],
+  "risiken": [
+    { "icon": "pct", "titel": "Hohe Zinskosten", "kurz": "288,3 Mio. $ Zinsaufwand 2025.", "text": "Zwei Drittel der Zinserträge gingen 2025 für eigene Finanzierung ab. Steigen die Kosten schneller als die Erträge, schrumpft die Spanne." },
+    { "icon": "down", "titel": "Übernommene Immobilien", "kurz": "Sparte mit 16,4 Mio. $ Verlust.", "text": "Immobilien, die FBRT nach Kreditausfällen übernommen hat, brachten 2025 einen Spartenverlust von 16,4 Mio. $." },
+    { "icon": "users", "titel": "Externe Verwaltung", "kurz": "Gebühr auch ohne Erfolg.", "text": "Der Berater erhält eine Grundgebühr auf das Eigenkapital, unabhängig vom Ergebnis. Das kann Anreize setzen, die nicht zu den Aktionären passen." }
+  ],
+  "quiz": {
+    "frage": "Zu welchem Vermögensverwalter gehört der Berater von FBRT?",
+    "optionen": ["Franklin Templeton", "BlackRock", "Vanguard"],
+    "richtig": 0,
+    "text": "Benefit Street Partners, der Berater von FBRT, ist eine hundertprozentige Tochter von Franklin Templeton."
+  },
+  "belege": [
+    { "titel": "Franklin BSP Realty Trust: Jahresbericht Form 10-K 2025 (Erträge, Segmente, Kreditportfolio)", "url": "https://www.sec.gov/Archives/edgar/data/1562528/000156252826000008/bsprt-20251231.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Franklin BSP Realty Trust: Form 8-K zum Ergebnis viertes Quartal und Jahr 2025 (11.02.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1562528/000156252826000003/fbrt-20260211.htm", "abgerufen": "2026-12-06" }
+  ]
+}
