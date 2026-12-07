@@ -5,15 +5,15 @@ import {readFileSync} from 'node:fs';
 const SAT=Date.UTC(2026,10,21,12,0,0), WED_OPEN=Date.UTC(2026,10,18,15,0,0), WED_NIGHT=Date.UTC(2026,10,19,2,0,0);
 const source=readFileSync(new URL('../../../sw.js',import.meta.url),'utf8');
 function runtime(start){
- const handlers={}, stores=new Map();const networkOptions=[];let now=start||SAT,online=true,calls=0,version='v1';const statuses=[],waits=[];
- let kill=false;const network=async(request,options)=>{if(request==='/sw-kill.json')return new Response(JSON.stringify({kill}));networkOptions.push(options);calls++;if(!online)throw Error('offline');const status=statuses.length?statuses.shift():200;if(status===0)throw Error('netz');return new Response(version,{status,headers:{'cache-control':'public,max-age=600'}});};
+ const handlers={}, stores=new Map();const networkOptions=[];let now=start||SAT,online=true,calls=0,version='v1';const statuses=[],waits=[],requests=[];
+ let kill=false;const network=async(request,options)=>{if(request==='/sw-kill.json')return new Response(JSON.stringify({kill}));networkOptions.push(options);requests.push(request);calls++;if(!online)throw Error('offline');const status=statuses.length?statuses.shift():200;if(status===0)throw Error('netz');return new Response(version,{status,headers:{'cache-control':'public,max-age=600'}});};
  const key=r=>typeof r==='string'?new URL(r,'https://example.test').href:r.url;
  const caches={open:async name=>{if(!stores.has(name))stores.set(name,new Map());const m=stores.get(name);return {match:async r=>m.get(key(r))?.clone(),put:async(r,v)=>m.set(key(r),v.clone()),delete:async r=>m.delete(key(r)),keys:async()=>[...m.keys()].map(url=>({url})),addAll:async paths=>{for(const p of paths)m.set(key(p),await network());}};},keys:async()=>[...stores.keys()],delete:async n=>stores.delete(n),match:async r=>{for(const m of stores.values())if(m.has(key(r)))return m.get(key(r)).clone();}};
  const self={registration:{unregister:async()=>{self.unregistered=true;}},location:{origin:'https://example.test'},navigator:{get onLine(){return online;}},clients:{claim:async()=>{}},skipWaiting:async()=>{},addEventListener:(n,fn)=>handlers[n]=fn};
  class Clock extends Date{static now(){return now;}}
  vm.runInNewContext(source,{self,caches,fetch:network,URL,Response,Headers,Date:Clock,setTimeout:(fn,ms)=>{waits.push(ms);Promise.resolve().then(fn);return 0;}});
  async function event(name,request){let response;const waits=[];handlers[name]({request,respondWith:r=>response=r,waitUntil:p=>waits.push(p)});return {response:response?await response:undefined,done:()=>Promise.all(waits)};}
- return {self,event,stores,networkOptions,statuses,waits,get calls(){return calls;},advance:n=>now+=n,offline:()=>online=false,version:v=>version=v,setKill:v=>kill=v};
+ return {self,event,stores,networkOptions,statuses,waits,requests,get calls(){return calls;},advance:n=>now+=n,offline:()=>online=false,version:v=>version=v,setKill:v=>kill=v};
 }
 const req=(path,extra={})=>({url:'https://example.test'+path,method:'GET',mode:'cors',cache:'default',...extra});
 test('SW revalidates public assets, expires data, excludes account and preserves offline fallback',async()=>{
@@ -110,4 +110,14 @@ test('5xx: offener Markt bleibt ohne Cache; EXCLUDE, Anmeldung, Live-Parameter u
  for(const p of ['/konto/a.json','/v1/me','/discover/live/im-blick-US_REAL.json?t=12','/assets/a.js?token=x'])assert.equal((await r.event('fetch',req(p))).response,undefined,p);
  assert.equal((await r.event('fetch',req('/quant/data/a.json',{cache:'no-store'}))).response,undefined);
  assert.equal((await r.event('fetch',req('/quant/data/a.json',{credentials:'include'}))).response,undefined);
+});
+test('5xx: der Neuversuch nutzt die Originalanfrage (dasselbe Request-Objekt mit Headern, credentials und mode), keine neue aus der URL',async()=>{
+ for(const path of ['/__research/content/supertrader/index.html','/core/identity.js']){
+  const r=runtime();await (await r.event('install')).done();r.requests.length=0;r.statuses.push(503,200);
+  const original=req(path,{mode:'same-origin',credentials:'same-origin',headers:new Headers({accept:'text/html','x-probe':'1'})});
+  const e=await r.event('fetch',original);assert.equal(e.response.status,200);
+  assert.equal(r.requests.length,2,path);
+  for(const sent of r.requests){assert.equal(sent,original,'identisches Request-Objekt');assert.equal(sent.headers.get('x-probe'),'1');assert.equal(sent.mode,'same-origin');assert.equal(sent.credentials,'same-origin');}
+  assert.deepEqual(r.networkOptions.slice(-2),[undefined,undefined],'keine geaenderten Optionen');
+ }
 });
