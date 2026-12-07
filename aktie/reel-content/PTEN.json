@@ -1,0 +1,48 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "PTEN",
+  "stand": "2026-12-06",
+  "hook": "Die Firma bohrt nach Öl – aber das Öl gehört ihr *nicht*.",
+  "satz": "Ein US-Dienstleister für Öl- und Gasfirmen: Er vermietet Bohranlagen samt Mannschaft und presst Bohrlöcher auf (Fracking).",
+  "karte": "Bohr- und Frackingdienste",
+  "bausteine": [
+    { "icon": "factory", "name": "Bohranlagen" },
+    { "icon": "drop", "name": "Fracking" },
+    { "icon": "gear", "name": "Bohrköpfe" }
+  ],
+  "segmente": {
+    "gj": 2025,
+    "einheit": "Mio. $",
+    "items": [
+      { "name": "Drilling Services", "icon": "factory", "umsatz": 1557.6, "gewinn": 197.0, "text": "Bohranlagen mit Mannschaft auf Zeit, vor allem in den USA. 1.557,6 Mio. $ Umsatz, 197,0 Mio. $ Sparten-Ergebnis." },
+      { "name": "Completion Services", "icon": "drop", "umsatz": 2892.2, "gewinn": -79.4, "text": "Fracking, Zementieren und Bohrloch-Dienste. 2.892,2 Mio. $ Umsatz, 79,4 Mio. $ Sparten-Verlust." },
+      { "name": "Drilling Products", "icon": "gear", "umsatz": 343.7, "gewinn": 26.1, "text": "Herstellung und Vertrieb von Bohrköpfen. 343,7 Mio. $ Umsatz, 26,1 Mio. $ Sparten-Ergebnis." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent des Umsatzes kamen 2025 von den zehn größten Kunden?",
+    "antwort": 57,
+    "einheit": "%",
+    "text": "Rund 57 % kamen von den zehn größten Kunden, rund 12 % (597 Mio. $) allein von einem einzigen."
+  },
+  "staerken": [
+    { "icon": "factory", "titel": "Große Bohrflotte", "kurz": "152 vermarktete Landbohranlagen.", "text": "Ende 2025 hatte Patterson-UTI 152 vermarktete Bohranlagen an Land, alle elektrisch angetrieben, vor allem in den großen US-Fördergebieten." },
+    { "icon": "loop", "titel": "Alles aus einer Hand", "kurz": "Bohren, Fracking und Bohrköpfe.", "text": "Der Konzern deckt Bohren, Fertigstellen der Bohrlöcher und Bohrköpfe ab. Kunden können mehrere Schritte bei einem Anbieter buchen." },
+    { "icon": "bolt", "titel": "Gas und Strom statt Diesel", "kurz": "Anlagen laufen mit Gas oder Netzstrom.", "text": "Viele Anlagen laufen mit Erdgas oder Zweistoffmotoren, Bohranlagen lassen sich ans Stromnetz anschließen. Das senkt Treibstoffkosten und Abgase." }
+  ],
+  "risiken": [
+    { "icon": "drop", "titel": "Abhängig vom Ölpreis", "kurz": "Kunden sparen, wenn Öl billig ist.", "text": "Öl- und Gasfirmen kürzen bei niedrigen Preisen ihre Bohrbudgets. 2025 sank der Umsatz um rund 10 %, der Konzern schrieb einen Verlust." },
+    { "icon": "users", "titel": "Wenige große Kunden", "kurz": "Zehn Kunden, rund 57 % Umsatz.", "text": "Rund 57 % des Umsatzes kamen 2025 von den zehn größten Kunden. Fusionen unter Ölfirmen können Aufträge bündeln oder kosten." },
+    { "icon": "scale", "titel": "Regeln für Fracking", "kurz": "Umweltauflagen können verteuern.", "text": "Strengere Vorschriften zu Fracking, Wasser oder Emissionen können die Arbeit teurer machen oder die Nachfrage dämpfen." }
+  ],
+  "quiz": {
+    "frage": "Welche Sparte brachte 2025 den meisten Umsatz?",
+    "optionen": ["Bohranlagen", "Fracking und Bohrloch", "Bohrköpfe"],
+    "richtig": 1,
+    "text": "Completion Services brachte rund 60 % des Umsatzes, schrieb 2025 aber einen Sparten-Verlust. Das meiste Ergebnis kam aus dem Bohren."
+  },
+  "belege": [
+    { "titel": "Patterson-UTI Energy: Jahresbericht 2025 (Form 10-K, Sparten, Kunden, Risiken)", "url": "https://www.sec.gov/Archives/edgar/data/889900/000088990026000013/pten-20251231.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Patterson-UTI Energy: Ergebnisse viertes Quartal 2025 (Pressemitteilung, Form 8-K)", "url": "https://www.sec.gov/Archives/edgar/data/889900/000088990026000010/a2025q4earningsreleaseex991.htm", "abgerufen": "2026-12-06" }
+  ]
+}
