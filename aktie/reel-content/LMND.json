@@ -1,0 +1,48 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "LMND",
+  "stand": "2026-12-06",
+  "hook": "Ein Versicherer, bei dem ein *Chatbot* fast alle Policen abschließt.",
+  "satz": "Ein digitaler Versicherer aus New York: Versicherungen für Mieter, Hausbesitzer, Haustiere, Autos und Leben per App, mit Bots für Abschluss und Schäden.",
+  "karte": "Versicherer per App und KI",
+  "bausteine": [
+    { "icon": "phone", "name": "App" },
+    { "icon": "brain", "name": "KI-Bots" },
+    { "icon": "shield", "name": "Policen" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Verdiente Prämien", "icon": "shield", "anteil": 73, "text": "536,3 Mio. $ Beiträge, die nach Abzug des Anteils der Rückversicherer bei Lemonade bleiben." },
+      { "name": "Abgabeprovision", "icon": "loop", "anteil": 17, "text": "122,7 Mio. $: Rückversicherer erstatten Kosten für die an sie abgegebenen Beiträge." },
+      { "name": "Vermittlung, Sonstiges", "icon": "users", "anteil": 6, "text": "41,1 Mio. $ Provisionen für Policen bei Partnerversicherern und Ratengebühren." },
+      { "name": "Kapitalerträge", "icon": "chart", "anteil": 5, "text": "37,8 Mio. $ Zinsen aus den Kapitalanlagen, vor allem Anleihen." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel % der Lemonade-Policen schließen der Chatbot Maya und Schnittstellen ab?",
+    "antwort": 98,
+    "einheit": "%",
+    "text": "Laut Jahresbericht 2025 laufen 98 % der Policen über AI Maya und die Schnittstellen, ohne klassische Vertreter."
+  },
+  "staerken": [
+    { "icon": "up", "titel": "Schnelles Wachstum", "kurz": "Umsatz plus 40 % im Jahr 2025.", "text": "Der Umsatz stieg 2025 von 526,5 auf 737,9 Mio. $. Die Zahl der Kunden wuchs auf fast 3,0 Millionen." },
+    { "icon": "pct", "titel": "Weniger Schäden je Dollar", "kurz": "Schadenquote von 73 auf 64 %.", "text": "Von 100 $ verdienter Bruttoprämie gingen 2025 im Schnitt 64 $ in Schäden und deren Bearbeitung, nach 73 $ im Vorjahr." },
+    { "icon": "brain", "titel": "KI im ganzen Ablauf", "kurz": "Bots für Abschluss und Schäden.", "text": "Der Bot AI Maya schließt Policen ab, AI Jim bearbeitet Schäden. Über die Hälfte der Kundenanfragen lösen Bots ohne Menschen." }
+  ],
+  "risiken": [
+    { "icon": "down", "titel": "Noch Verluste", "kurz": "165,5 Mio. $ Nettoverlust 2025.", "text": "Lemonade schreibt weiter Verluste: 165,5 Mio. $ im Jahr 2025 nach 202,2 Mio. $ im Vorjahr." },
+    { "icon": "loop", "titel": "Abhängig von Rückversicherern", "kurz": "Teilen Prämien und Schäden.", "text": "Lemonade gibt einen festen Anteil der Prämien an Rückversicherer ab. Fehlt dieser Schutz oder wird er teurer, leidet das Geschäftsmodell." },
+    { "icon": "users", "titel": "Starke Konkurrenz", "kurz": "Große Versicherer mit Bündeln.", "text": "Große traditionelle Versicherer haben bekannte Marken, viel Kapital und bieten Pakete aus mehreren Versicherungen an." }
+  ],
+  "quiz": {
+    "frage": "Wie heißt der Bot, der bei Lemonade Schäden bearbeitet?",
+    "optionen": ["AI Maya", "AI Jim", "AI Max"],
+    "richtig": 1,
+    "text": "AI Jim nimmt Schadenmeldungen im Chat auf und zahlt manche Schäden in Sekunden. AI Maya schließt die Policen ab."
+  },
+  "belege": [
+    { "titel": "Lemonade: Jahresbericht 2025 (Form 10-K)", "url": "https://www.sec.gov/Archives/edgar/data/1691421/000169142126000016/lmnd-20251231.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Lemonade: Aktionärsbrief viertes Quartal 2025", "url": "https://www.sec.gov/Archives/edgar/data/1691421/000169142126000006/lmndshareholderletterq42.htm", "abgerufen": "2026-12-06" }
+  ]
+}
