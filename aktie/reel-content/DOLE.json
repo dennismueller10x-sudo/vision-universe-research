@@ -1,0 +1,58 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "DOLE",
+  "stand": "2026-12-06",
+  "hook": "Die Bananenmarke macht zwei Drittel ihres Umsatzes *außerhalb* der USA.",
+  "satz": "Dole ist einer der größten Anbieter von Bananen und Ananas weltweit und handelt mit frischem Obst aus über 100 Ländern.",
+  "karte": "Obsthändler mit eigenen Plantagen",
+  "bausteine": [
+    { "icon": "leaf", "name": "Plantagen" },
+    { "icon": "truck", "name": "Kühlschiffe" },
+    { "icon": "basket", "name": "Supermärkte" }
+  ],
+  "segmente": {
+    "gj": 2025,
+    "einheit": "Mio. $",
+    "items": [
+      { "name": "Frische Früchte", "icon": "leaf", "umsatz": 3615.1, "gewinn": 189.8, "text": "Bananen, Ananas und Kochbananen, vor allem aus Lateinamerika. 3.615 Mio. $ Umsatz, 190 Mio. $ bereinigtes EBITDA." },
+      { "name": "Obst & Gemüse EMEA", "icon": "globe", "umsatz": 4016.6, "gewinn": 150.0, "text": "Handel in Europa, Nahost und Afrika, u. a. Irland, Spanien, Schweden. 4.017 Mio. $ Umsatz, 150 Mio. $ bereinigtes EBITDA." },
+      { "name": "Obst & Gemüse Amerika", "icon": "food", "umsatz": 1656.2, "gewinn": 55.6, "text": "Avocados, Kiwis, Äpfel und Trauben aus Nord- und Südamerika. 1.656 Mio. $ Umsatz, 56 Mio. $ bereinigtes EBITDA." }
+    ]
+  },
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Supermärkte", "icon": "basket", "anteil": 57, "text": "Verkauf an Lebensmittelketten, Discounter und Großmärkte für Endkunden." },
+      { "name": "Großhandel", "icon": "box", "anteil": 34, "text": "Verkauf an Großhändler, die die Ware an Läden und Märkte weiterverteilen." },
+      { "name": "Gastronomie", "icon": "food", "anteil": 5, "text": "Lieferungen an Restaurants, Kantinen und Caterer." },
+      { "name": "Frachtgeschäft", "icon": "truck", "anteil": 2, "text": "Dole transportiert auf eigenen Schiffen auch Container für andere Firmen." },
+      { "name": "Sonstiges", "icon": "dots", "anteil": 2, "text": "Verkäufe an Beteiligungen und übrige Erlöse." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel % des Umsatzes 2025 stammten aus den USA?",
+    "antwort": 34,
+    "einheit": "%",
+    "text": "3,12 von 9,17 Mrd. $ Umsatz kamen 2025 aus den USA, also 34 %. Danach folgen Großbritannien und Spanien."
+  },
+  "staerken": [
+    { "icon": "star", "titel": "Weltbekannte Marke", "kurz": "Dole steht für Bananen und Ananas.", "text": "Dole zählt zu den größten Anbietern frischer Bananen und Ananas und ist ein großer Exporteur von Trauben." },
+    { "icon": "truck", "titel": "Eigene Lieferkette", "kurz": "Farmen, Schiffe, Reifehallen.", "text": "Dole besitzt Plantagen in Mittelamerika und eigene Kühlschiffe. So steuert die Firma Ernte, Transport und Reifung selbst." },
+    { "icon": "globe", "titel": "Breit verteilt", "kurz": "Ware aus über 100 Ländern.", "text": "Obst kommt aus vielen Anbauregionen. Fällt eine Ernte aus, kann Dole oft auf andere Regionen ausweichen." }
+  ],
+  "risiken": [
+    { "icon": "leaf", "titel": "Bananenkrankheit TR4", "kurz": "Pilz zerstört Bananenpflanzen.", "text": "Die Pilzkrankheit TR4 tritt in Anbaugebieten auf, aus denen Dole bezieht. Sie senkt die Ernten stark, eine voll resistente Banane gibt es bisher nicht." },
+    { "icon": "pct", "titel": "Dünne Marge", "kurz": "2,4 % operative Marge 2025.", "text": "Von 9,17 Mrd. $ Umsatz blieben 2025 rund 223 Mio. $ operativer Gewinn. Steigende Fracht- oder Einkaufskosten schlagen schnell durch." },
+    { "icon": "clock", "titel": "Verderbliche Ware", "kurz": "Obst muss schnell verkauft werden.", "text": "Frisches Obst hält nur kurz. Verzögerungen bei Transport, Wetter oder Zöllen können Ware entwerten." }
+  ],
+  "quiz": {
+    "frage": "Welche Sparte verkaufte Dole 2025?",
+    "optionen": ["Bananen", "Frisches Gemüse", "Ananas"],
+    "richtig": 1,
+    "text": "Im August 2025 verkaufte Dole das Geschäft mit frischem Gemüse für rund 140 Mio. $."
+  },
+  "belege": [
+    { "titel": "Dole plc: Jahresbericht 2025 (Form 10-K, Note 6 Segmente)", "url": "https://www.sec.gov/Archives/edgar/data/1857475/000185747526000028/dole-20251231.htm", "abgerufen": "2026-12-06" },
+    { "titel": "SEC EDGAR: Pflichtmeldungen von Dole", "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001857475&type=10-K", "abgerufen": "2026-12-06" }
+  ]
+}
