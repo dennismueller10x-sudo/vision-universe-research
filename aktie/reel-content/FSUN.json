@@ -1,0 +1,53 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "FSUN",
+  "stand": "2026-12-06",
+  "hook": "Eine Bank aus Denver, die *Sonnenblumen* im Namen trägt.",
+  "satz": "FirstSun ist die Holding hinter Sunflower Bank: Kredite, Konten und Baufinanzierungen für Firmen und Privatkunden, seit 2026 auch in Kalifornien.",
+  "karte": "Regionalbank im Westen der USA",
+  "bausteine": [
+    { "icon": "bank", "name": "Kredite" },
+    { "icon": "home", "name": "Hypotheken" },
+    { "icon": "wallet", "name": "Einlagen" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Zinsüberschuss", "icon": "pct", "anteil": 76, "text": "Zinsen aus Krediten minus Zinsen auf Einlagen: 317,4 Mio. $ im Jahr 2025." },
+      { "name": "Hypothekengeschäft", "icon": "home", "anteil": 11, "text": "Vermittlung und Verkauf von Baufinanzierungen, in 44 Bundesstaaten: 47,1 Mio. $." },
+      { "name": "Zahlungsverkehr Firmen", "icon": "card", "anteil": 4, "text": "Gebühren für Zahlungs- und Kontodienste für Unternehmen: 17,5 Mio. $." },
+      { "name": "Kartengebühren", "icon": "card", "anteil": 3, "text": "Gebühren aus Kartenzahlungen: 10,7 Mio. $." },
+      { "name": "Kontogebühren", "icon": "wallet", "anteil": 2, "text": "Gebühren auf Einlagekonten: 8,3 Mio. $." },
+      { "name": "Vermögensverwaltung", "icon": "chart", "anteil": 1, "text": "Treuhand- und Anlageberatung: 5,9 Mio. $." },
+      { "name": "Sonstiges", "icon": "dots", "anteil": 3, "text": "Übrige Erträge: 12,3 Mio. $." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent der Erträge 2025 kamen nicht aus Zinsen, sondern aus Gebühren?",
+    "antwort": 24,
+    "einheit": "%",
+    "text": "101,9 Mio. $ zinsunabhängige Erträge waren 24,3 % der Gesamterträge – fast die Hälfte davon aus dem Hypothekengeschäft."
+  },
+  "staerken": [
+    { "icon": "pct", "titel": "Hohe Zinsmarge", "kurz": "4,10 % Nettozinsmarge 2025.", "text": "Die Bank verdiente 2025 eine Nettozinsmarge von 4,10 %. Der Zinsüberschuss lag bei 317,4 Mio. $, der Gewinn bei 97,9 Mio. $." },
+    { "icon": "shield", "titel": "Dickes Kapitalpolster", "kurz": "Harte Kernkapitalquote 14,12 %.", "text": "Ende 2025 lag die harte Kernkapitalquote bei 14,12 %, die Gesamtkapitalquote bei 15,73 %." },
+    { "icon": "up", "titel": "Größer durch Fusion", "kurz": "Rund 17 Mrd. $ Bilanzsumme.", "text": "Am 1. April 2026 wurde die Fusion mit First Foundation abgeschlossen. Die Bilanzsumme wuchs von 8,5 auf rund 17 Mrd. $." }
+  ],
+  "risiken": [
+    { "icon": "gear", "titel": "Integration der Fusion", "kurz": "Zwei Banken werden eine.", "text": "Systeme, Kunden und Mitarbeiter von First Foundation müssen in Sunflower Bank aufgehen. Fusionskosten belasteten das zweite Quartal 2026." },
+    { "icon": "down", "titel": "Kreditausfälle", "kurz": "Zwei große Abschreibungen 2026.", "text": "Im zweiten Quartal 2026 drückten zwei große Kreditabschreibungen das Ergebnis. Fallen mehr Kredite aus, sinkt der Gewinn." },
+    { "icon": "home", "titel": "Abhängig vom Hypothekenmarkt", "kurz": "11 % der Erträge aus Baugeld.", "text": "47,1 Mio. $ kamen 2025 aus dem Hypothekengeschäft. Steigen die Bauzinsen, werden weniger Immobilienkredite vergeben." }
+  ],
+  "quiz": {
+    "frage": "Wo hat FirstSun seinen Hauptsitz?",
+    "optionen": ["Denver", "New York", "Miami"],
+    "richtig": 0,
+    "text": "FirstSun sitzt in Denver, Colorado. Die Tochter Sunflower Bank hatte Ende 2025 Filialen in sieben Bundesstaaten."
+  },
+  "belege": [
+    { "titel": "FirstSun Capital Bancorp Reports Fourth Quarter and Full Year 2025 Results (Form 8-K, Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/1709442/000170944226000004/exhibit991-earningspressre.htm", "abgerufen": "2026-12-06" },
+    { "titel": "FirstSun Capital Bancorp and First Foundation Inc. Complete Merger (Sunflower Bank)", "url": "https://www.sunflowerbank.com/about-us/news/firstsun-capital-bancorp-and-first-foundation-inc-complete-merger", "abgerufen": "2026-12-06" },
+    { "titel": "FirstSun, First Foundation Merger Expands Mortgage Footprint (National Mortgage Professional)", "url": "https://nationalmortgageprofessional.com/news/firstsun-first-foundation-merger-expands-mortgage-footprint-key-markets", "abgerufen": "2026-12-06" },
+    { "titel": "FirstSun Capital Bancorp Reports Second Quarter 2026 Results (Business Wire)", "url": "https://www.businesswire.com/news/home/20260725425984/en/firstsun-capital-bancorp-reports-second-quarter-2026-results-and-board-of-directors-authorizes-150-million-share-repurchase-program/", "abgerufen": "2026-12-06" }
+  ]
+}
