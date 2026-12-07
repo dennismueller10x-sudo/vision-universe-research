@@ -1,0 +1,51 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "SMID",
+  "stand": "2026-12-06",
+  "hook": "Ein Betonwerk, das seine Schutzwände an Baustellen *vermietet*.",
+  "satz": "Smith-Midland gießt Betonfertigteile wie Lärmschutzwände und Leitwände, vermietet Baustellen-Barrieren und vergibt Lizenzen.",
+  "karte": "Betonteile, Miete und Lizenzen",
+  "bausteine": [
+    { "icon": "factory", "name": "Betonteile" },
+    { "icon": "shield", "name": "Barrieren" },
+    { "icon": "key", "name": "Lizenzen" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Lärmschutzwände", "icon": "building", "anteil": 16, "text": "Betonwände entlang von Straßen. 14,6 Mio. $ Umsatz 2025." },
+      { "name": "Easi-Set-Gebäude", "icon": "home", "anteil": 12, "text": "Fertige Kleingebäude aus Beton, etwa für Technik oder Lager. 11,5 Mio. $." },
+      { "name": "Weitere Betonteile", "icon": "factory", "anteil": 24, "text": "Barrieren zum Kauf, Fassaden (SlenderWall), Versorgungsteile und weitere Wände." },
+      { "name": "Transport und Montage", "icon": "truck", "anteil": 23, "text": "Smith-Midland liefert die Teile und baut sie ein. 21,3 Mio. $ Umsatz." },
+      { "name": "Barriere-Miete", "icon": "shield", "anteil": 21, "text": "Beton-Leitwände für Baustellen zur Miete. 19,7 Mio. $ nach 12,0 Mio. $ 2024." },
+      { "name": "Lizenzen", "icon": "key", "anteil": 4, "text": "Andere Betonwerke zahlen für die Nutzung der Produktideen. 4,2 Mio. $." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Ein Betonwerk: Wie viel Prozent vom Umsatz kommt aus Diensten statt aus verkauften Teilen?",
+    "antwort": 48,
+    "einheit": "%",
+    "text": "45,2 von 93,4 Mio. $ kamen 2025 aus Miete, Transport, Montage und Lizenzen."
+  },
+  "staerken": [
+    { "icon": "up", "titel": "Mietgeschäft gewachsen", "kurz": "Barriere-Miete von 12,0 auf 19,7 Mio. $.", "text": "Die Vermietung von Beton-Leitwänden an Baustellen brachte 2025 deutlich mehr ein als im Vorjahr, auch dank großer Sonderprojekte." },
+    { "icon": "key", "titel": "Lizenzen ohne Werk", "kurz": "Rekord von 4,2 Mio. $.", "text": "Über Easi-Set Worldwide nutzen andere Hersteller die Produkte gegen Gebühr. Die Lizenzerlöse stiegen 2025 um 28 %." },
+    { "icon": "chart", "titel": "Höherer Gewinn", "kurz": "Operativ 17,0 statt 9,9 Mio. $.", "text": "Der Umsatz stieg 2025 von 78,5 auf 93,4 Mio. $. Der Gewinn nach Steuern lag bei 12,5 Mio. $ nach 7,7 Mio. $." }
+  ],
+  "risiken": [
+    { "icon": "down", "titel": "Sonderprojekte fallen weg", "kurz": "Firma erwartet weniger Sonder-Miete.", "text": "2025 gab es ungewöhnlich viele große Barriere-Projekte. Für 2026 rechnet das Unternehmen bei dieser Quelle mit einem Rückgang." },
+    { "icon": "cal", "titel": "Kleinerer Auftragsbestand", "kurz": "53,1 statt 59,5 Mio. $.", "text": "Der Bestand an festen Aufträgen lag zuletzt bei rund 53,1 Mio. $ und damit unter dem Wert ein Jahr zuvor." },
+    { "icon": "bank", "titel": "Abhängig vom Straßenbau", "kurz": "Viel hängt an öffentlichen Projekten.", "text": "Lärmschutz- und Leitwände werden vor allem für Straßenprojekte gebraucht. Verzögern sich solche Aufträge, fehlt Umsatz." }
+  ],
+  "quiz": {
+    "frage": "Wo stehen die Werke von Smith-Midland?",
+    "optionen": ["Kalifornien und Texas", "Virginia und Carolinas", "Kanada"],
+    "richtig": 1,
+    "text": "Die drei Werke stehen in Midland (Virginia), Reidsville (North Carolina) und Columbia (South Carolina)."
+  },
+  "belege": [
+    { "titel": "Smith-Midland: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung)", "url": "https://smithmidland.com/blog/2026/04/14/smith-midland-reports-fourth-quarter-and-year-end-2025-financial-results/", "abgerufen": "2026-12-06" },
+    { "titel": "Smith-Midland Reports Fourth Quarter and Year End 2025 Financial Results (Accesswire)", "url": "https://www.accessnewswire.com/newsroom/en/industrial-and-manufacturing/smith-midland-reports-fourth-quarter-and-year-end-2025-financial-resul-1157121", "abgerufen": "2026-12-06" },
+    { "titel": "Smith-Midland: Geschäftsbericht 2025 (PDF)", "url": "https://smithmidland.com/wp-content/uploads/2026/06/2025-Smith-Midland-Annual-Report-web.pdf", "abgerufen": "2026-12-06" }
+  ]
+}
