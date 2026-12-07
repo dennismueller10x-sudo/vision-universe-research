@@ -656,6 +656,44 @@
   },
   {
    "schema": "vu-module-2",
+   "id": "reels",
+   "label": "Reels",
+   "status": "BETA",
+   "route": "/reels/",
+   "access": "free",
+   "navigation": {
+    "group": "products",
+    "order": 13,
+    "label": "Reels",
+    "href": "/reels/",
+    "icon": "reels",
+    "claim": "Firmen in zwei Minuten verstehen",
+    "entries": [
+     [
+      "Übersicht",
+      "/reels/",
+      "⌂"
+     ],
+     [
+      "Amazon",
+      "/aktie/#/AMZN/reel",
+      "▶"
+     ],
+     [
+      "Tesla",
+      "/aktie/#/TSLA/reel",
+      "▶"
+     ]
+    ]
+   },
+   "data": [],
+   "reads": [],
+   "tests": [
+    "products/reels/tests/*.test.mjs"
+   ]
+  },
+  {
+   "schema": "vu-module-2",
    "id": "reports",
    "label": "Reports",
    "status": "LIVE",
