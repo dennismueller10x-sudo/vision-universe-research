@@ -1,0 +1,48 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "RXO",
+  "stand": "2026-12-06",
+  "hook": "Bewegt Fracht für Milliarden, *vermittelt* die Lkw aber nur.",
+  "satz": "Ein US-Frachtvermittler: RXO bringt Ladungen von Versendern mit unabhängigen Fuhrunternehmen zusammen und liefert schwere Waren bis an die Haustür.",
+  "karte": "Vermittler für Lkw-Fracht",
+  "bausteine": [
+    { "icon": "truck", "name": "Lkw-Fracht" },
+    { "icon": "gear", "name": "Frachtplanung" },
+    { "icon": "home", "name": "Letzte Meile" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Truck Brokerage", "icon": "truck", "anteil": 71, "text": "Vermittlung von Lkw-Ladungen an unabhängige Fuhrunternehmen. 4,23 Mrd. $ Umsatz." },
+      { "name": "Letzte Meile", "icon": "home", "anteil": 20, "text": "Lieferung schwerer Waren wie Möbel und Geräte zum Endkunden. 1,20 Mrd. $ Umsatz." },
+      { "name": "Managed Transportation", "icon": "gear", "anteil": 9, "text": "RXO plant und steuert den gesamten Frachtverkehr für Versender. 549 Mio. $ Umsatz." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent vom RXO-Umsatz brachte 2025 der größte Kunde allein?",
+    "antwort": 11,
+    "einheit": "%",
+    "text": "Der größte Kunde brachte rund 653 Mio. $, das sind 11,4 % des Umsatzes. Die fünf größten zusammen rund 23 %."
+  },
+  "staerken": [
+    { "icon": "box", "titel": "Ohne eigene Lkw-Flotte", "kurz": "Wenig Kapital im Geschäft gebunden.", "text": "Im Brokergeschäft fahren unabhängige Fuhrunternehmen. RXO vermittelt nur und muss keine teure Flotte finanzieren." },
+    { "icon": "chart", "titel": "Größe nach Coyote-Kauf", "kurz": "Einer der großen US-Broker.", "text": "2024 kaufte RXO den Frachtvermittler Coyote von UPS für 1,04 Mrd. $ und zählt sich zu den größten Lkw-Brokern Nordamerikas." },
+    { "icon": "home", "titel": "Marktführer letzte Meile", "kurz": "Schwere Waren bis ins Haus.", "text": "RXO sieht sich als größten US-Anbieter für ausgelagerte Lieferungen schwerer Waren, nah an den meisten Einwohnern der USA." }
+  ],
+  "risiken": [
+    { "icon": "down", "titel": "Verluste 2025", "kurz": "Nettoverlust von 100 Mio. $.", "text": "Bei 5,74 Mrd. $ Umsatz stand 2025 ein Nettoverlust von 100 Mio. $. Die Marge im Brokergeschäft ist dünn." },
+    { "icon": "loop", "titel": "Zyklischer Frachtmarkt", "kurz": "Preise für Lkw schwanken stark.", "text": "Wird Lkw-Kapazität knapp, steigen die Einkaufspreise schneller als die Erlöse. Das drückte Ende 2025 die Marge." },
+    { "icon": "users", "titel": "Abhängig von Großkunden", "kurz": "Top 5 bringen rund 23 %.", "text": "Die zwanzig größten Kunden brachten 2025 rund 37 % des Umsatzes. Der Verlust eines davon würde spürbar fehlen." }
+  ],
+  "quiz": {
+    "frage": "Welcher Konzern verkaufte RXO 2024 den Frachtvermittler Coyote?",
+    "optionen": ["FedEx", "UPS", "DHL"],
+    "richtig": 1,
+    "text": "RXO kaufte Coyote im September 2024 von UPS für 1,04 Mrd. $."
+  },
+  "belege": [
+    { "titel": "RXO: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung, Umsatz nach Bereichen)", "url": "https://investors.rxo.com/news/news-details/2026/RXO-Announces-Fourth-Quarter-Results/default.aspx", "abgerufen": "2026-12-06" },
+    { "titel": "RXO: Jahresbericht 2025 (Form 10-K, Kunden, Coyote, Risiken)", "url": "https://www.sec.gov/Archives/edgar/data/1929561/000192956126000013/rxo-20251231.htm", "abgerufen": "2026-12-06" },
+    { "titel": "TTNews: RXO-Ergebnisse viertes Quartal 2025", "url": "https://www.ttnews.com/articles/rxo-earnings-q4-2025", "abgerufen": "2026-12-06" }
+  ]
+}
