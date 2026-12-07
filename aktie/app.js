@@ -282,7 +282,7 @@
     var c = st.reelContent, q = c && c.geldquellen ? c.geldquellen.items.slice().sort(function (a, b) { return b.anteil - a.anteil; }) : [];
     var icons = (q.length >= 3 ? q.slice(0, 3).map(function (x) { return x.icon; }) : ["chart", "dollar", "star"]);
     var hook = c && c.hook ? esc(c.hook).replace(/\*([^*]{2,40})\*/g, "<mark>$1</mark>") : esc(reel.short) + " in " + (n >= 8 ? "2 Minuten" : "einer Minute") + " verstehen";
-    slot.innerHTML = '<button type="button" class="ak-rx k-tap" data-ak-reel aria-haspopup="dialog" aria-label="Reel zu ' + esc(reel.short) + ' abspielen">' +
+    slot.innerHTML = '<button type="button" class="ak-rx k-tap" data-ak-reel aria-haspopup="dialog">' +
       '<span class="ak-rx-tiles" aria-hidden="true">' + icons.map(function (ic, i) { return '<span class="ak-rx-t ak-rx-t' + i + '">' + R.svg(ic, 26) + "</span>"; }).join("") + "</span>" +
       '<span class="ak-rx-kick"><span class="ak-rx-dot"></span>' + (reel.deep ? "Reel · Tiefenanalyse" : "Reel") + "</span>" +
       '<span class="ak-rx-hook">' + hook + "</span>" +

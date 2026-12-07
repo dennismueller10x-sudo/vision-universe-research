@@ -24,7 +24,7 @@
     var legend = q.slice(0, 3).map(function (s, i) {
       return '<li><span class="rl-dot rl-s' + i + '"></span>' + (R ? R.svg(s.icon, 16) : "") + esc(s.name) + " <b>" + s.anteil + " %</b></li>";
     }).join("");
-    return '<a class="rl-card" href="' + href(c.ticker) + '" aria-label="Reel ' + esc(name) + ' abspielen">' +
+    return '<a class="rl-card" href="' + href(c.ticker) + '">' +
       '<span class="rl-top"><span class="rl-tk">' + esc(c.ticker) + '</span><span class="rl-play" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5l11 7-11 7z"/></svg></span></span>' +
       '<span class="rl-kind">Tiefenanalyse · Reel</span><b class="rl-name">' + esc(name) + "</b>" +
       '<span class="rl-hook">' + mark(c.hook) + "</span>" +
