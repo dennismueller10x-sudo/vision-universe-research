@@ -1,15 +1,15 @@
 {
   "cik": "0000034088",
-  "generated_at_utc": "2026-09-13T19:42:05+00:00",
+  "generated_at_utc": "2026-12-07T06:08:24+00:00",
   "versions": {
     "normalization_schema": "1.0.0",
-    "normalization_logic": "1.9.0",
-    "formula": "1.2.0",
+    "normalization_logic": "1.19.0",
+    "formula": "1.5.2",
     "provider_adapter": "sec-edgar-1.0.0",
-    "quality_rules": "1.0.0",
+    "quality_rules": "1.1.0",
     "metric_registry": {
       "schema_version": 1,
-      "mapping_version": "1.5.0"
+      "mapping_version": "1.10.0"
     }
   },
   "profile": {
@@ -29,7 +29,7 @@
     ],
     "entity_type": "operating",
     "state_of_incorporation": "NJ",
-    "retrieved_at": "2026-09-13T16:35:38+00:00",
+    "retrieved_at": "2026-12-07T06:07:57+00:00",
     "is_financial": false
   },
   "calendar": {
@@ -119,16 +119,16 @@
     "rejected_anchors": []
   },
   "quality_summary": {
-    "rules_version": "1.0.0",
-    "total": 15475,
+    "rules_version": "1.1.0",
+    "total": 15273,
     "by_severity": {
-      "INFO": 14402,
-      "WARNING": 1073
+      "INFO": 14588,
+      "WARNING": 685
     },
     "by_code": {
-      "CONCEPT_DISAGREEMENT": 989,
-      "RESTATEMENT_CONFLICT": 84,
-      "UNKNOWN_CONCEPT": 14402
+      "CONCEPT_DISAGREEMENT": 618,
+      "RESTATEMENT_CONFLICT": 67,
+      "UNKNOWN_CONCEPT": 14588
     }
   },
   "quality_errors": {
@@ -16995,7 +16995,7 @@
       "metric": "revenue",
       "fiscal_year": 2017,
       "fiscal_period": "FY",
-      "value": 237162000000.0,
+      "value": 244363000000.0,
       "unit": "USD",
       "period_start": "2017-01-01",
       "period_end": "2017-12-31",
@@ -17004,23 +17004,24 @@
       "filed": "2020-02-26",
       "form": "10-K",
       "accession": "0000034088-20-000016",
-      "concept": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+      "concept": "us-gaap:Revenues",
       "source": "SEC_EDGAR_XBRL",
       "transformation": "AS_REPORTED",
       "formula_version": null,
       "inputs": [
-        "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax|USD|2017-01-01|2017-12-31|0000034088-20-000016"
+        "us-gaap:Revenues|USD|2017-01-01|2017-12-31|0000034088-20-000016"
       ],
       "quality": "MEDIUM",
       "flags": [
-        "CONCEPT_DISAGREEMENT"
+        "TOTAL_CONCEPT",
+        "RESTATED"
       ]
     },
     {
       "metric": "revenue",
       "fiscal_year": 2018,
       "fiscal_period": "FY",
-      "value": 279332000000.0,
+      "value": 290212000000.0,
       "unit": "USD",
       "period_start": "2018-01-01",
       "period_end": "2018-12-31",
@@ -17029,23 +17030,24 @@
       "filed": "2021-02-24",
       "form": "10-K",
       "accession": "0000034088-21-000012",
-      "concept": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+      "concept": "us-gaap:Revenues",
       "source": "SEC_EDGAR_XBRL",
       "transformation": "AS_REPORTED",
       "formula_version": null,
       "inputs": [
-        "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax|USD|2018-01-01|2018-12-31|0000034088-21-000012"
+        "us-gaap:Revenues|USD|2018-01-01|2018-12-31|0000034088-21-000012"
       ],
       "quality": "MEDIUM",
       "flags": [
-        "CONCEPT_DISAGREEMENT"
+        "TOTAL_CONCEPT",
+        "RESTATED"
       ]
     },
     {
       "metric": "revenue",
       "fiscal_year": 2019,
       "fiscal_period": "FY",
-      "value": 255583000000.0,
+      "value": 264938000000.0,
       "unit": "USD",
       "period_start": "2019-01-01",
       "period_end": "2019-12-31",
@@ -17054,16 +17056,16 @@
       "filed": "2022-02-23",
       "form": "10-K",
       "accession": "0000034088-22-000011",
-      "concept": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+      "concept": "us-gaap:Revenues",
       "source": "SEC_EDGAR_XBRL",
       "transformation": "AS_REPORTED",
       "formula_version": null,
       "inputs": [
-        "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax|USD|2019-01-01|2019-12-31|0000034088-22-000011"
+        "us-gaap:Revenues|USD|2019-01-01|2019-12-31|0000034088-22-000011"
       ],
       "quality": "MEDIUM",
       "flags": [
-        "CONCEPT_DISAGREEMENT"
+        "TOTAL_CONCEPT"
       ]
     },
     {
@@ -17087,9 +17089,7 @@
         "us-gaap:Revenues|USD|2020-01-01|2020-12-31|0000034088-23-000020"
       ],
       "quality": "HIGH",
-      "flags": [
-        "RESTATED"
-      ]
+      "flags": []
     },
     {
       "metric": "revenue",
@@ -17112,9 +17112,7 @@
         "us-gaap:Revenues|USD|2021-01-01|2021-12-31|0000034088-24-000018"
       ],
       "quality": "HIGH",
-      "flags": [
-        "RESTATED"
-      ]
+      "flags": []
     },
     {
       "metric": "revenue",
@@ -17221,7 +17219,7 @@
       "metric": "revenue",
       "fiscal_year": 2022,
       "fiscal_period": "Q1",
-      "value": 87734000000.0,
+      "value": 90500000000.0,
       "unit": "USD",
       "period_start": "2022-01-01",
       "period_end": "2022-03-31",
@@ -17230,23 +17228,23 @@
       "filed": "2023-05-02",
       "form": "10-Q",
       "accession": "0000034088-23-000030",
-      "concept": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+      "concept": "us-gaap:Revenues",
       "source": "SEC_EDGAR_XBRL",
       "transformation": "AS_REPORTED",
       "formula_version": null,
       "inputs": [
-        "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax|USD|2022-01-01|2022-03-31|0000034088-23-000030"
+        "us-gaap:Revenues|USD|2022-01-01|2022-03-31|0000034088-23-000030"
       ],
       "quality": "MEDIUM",
       "flags": [
-        "CONCEPT_DISAGREEMENT"
+        "TOTAL_CONCEPT"
       ]
     },
     {
       "metric": "revenue",
       "fiscal_year": 2022,
       "fiscal_period": "Q2",
-      "value": 111265000000.0,
+      "value": 115681000000.0,
       "unit": "USD",
       "period_start": "2022-04-01",
       "period_end": "2022-06-30",
@@ -17255,16 +17253,16 @@
       "filed": "2023-08-01",
       "form": "10-Q",
       "accession": "0000034088-23-000048",
-      "concept": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+      "concept": "us-gaap:Revenues",
       "source": "SEC_EDGAR_XBRL",
       "transformation": "AS_REPORTED",
       "formula_version": null,
       "inputs": [
-        "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax|USD|2022-04-01|2022-06-30|0000034088-23-000048"
+        "us-gaap:Revenues|USD|2022-04-01|2022-06-30|0000034088-23-000048"
       ],
       "quality": "MEDIUM",
       "flags": [
-        "CONCEPT_DISAGREEMENT"
+        "TOTAL_CONCEPT"
       ]
     },
     {
@@ -17288,9 +17286,7 @@
         "us-gaap:Revenues|USD|2022-07-01|2022-09-30|0000034088-23-000056"
       ],
       "quality": "HIGH",
-      "flags": [
-        "RESTATED"
-      ]
+      "flags": []
     },
     {
       "metric": "revenue",
@@ -17315,7 +17311,6 @@
       ],
       "quality": "HIGH",
       "flags": [
-        "RESTATED",
         "VU_PERIOD_TRANSFORM"
       ]
     },
@@ -17340,9 +17335,7 @@
         "us-gaap:Revenues|USD|2023-01-01|2023-03-31|0000034088-24-000029"
       ],
       "quality": "HIGH",
-      "flags": [
-        "RESTATED"
-      ]
+      "flags": []
     },
     {
       "metric": "revenue",
@@ -17365,9 +17358,7 @@
         "us-gaap:Revenues|USD|2023-04-01|2023-06-30|0000034088-24-000050"
       ],
       "quality": "HIGH",
-      "flags": [
-        "RESTATED"
-      ]
+      "flags": []
     },
     {
       "metric": "revenue",
@@ -19090,9 +19081,8 @@
       "inputs": [
         "us-gaap:CommonStockSharesOutstanding|shares||2015-12-31|0000034088-19-000010"
       ],
-      "quality": "MEDIUM",
+      "quality": "HIGH",
       "flags": [
-        "CONCEPT_DISAGREEMENT",
         "RESTATED"
       ]
     },
@@ -19116,9 +19106,8 @@
       "inputs": [
         "us-gaap:CommonStockSharesOutstanding|shares||2016-12-31|0000034088-20-000016"
       ],
-      "quality": "MEDIUM",
+      "quality": "HIGH",
       "flags": [
-        "CONCEPT_DISAGREEMENT",
         "RESTATED"
       ]
     },
@@ -19142,9 +19131,8 @@
       "inputs": [
         "us-gaap:CommonStockSharesOutstanding|shares||2017-12-31|0000034088-21-000012"
       ],
-      "quality": "MEDIUM",
+      "quality": "HIGH",
       "flags": [
-        "CONCEPT_DISAGREEMENT",
         "RESTATED"
       ]
     },
@@ -19168,9 +19156,8 @@
       "inputs": [
         "us-gaap:CommonStockSharesOutstanding|shares||2018-12-31|0000034088-22-000011"
       ],
-      "quality": "MEDIUM",
+      "quality": "HIGH",
       "flags": [
-        "CONCEPT_DISAGREEMENT",
         "RESTATED"
       ]
     },
@@ -19194,9 +19181,8 @@
       "inputs": [
         "us-gaap:CommonStockSharesOutstanding|shares||2019-12-31|0000034088-23-000020"
       ],
-      "quality": "MEDIUM",
+      "quality": "HIGH",
       "flags": [
-        "CONCEPT_DISAGREEMENT",
         "RESTATED"
       ]
     },
@@ -19220,9 +19206,8 @@
       "inputs": [
         "us-gaap:CommonStockSharesOutstanding|shares||2020-12-31|0000034088-24-000018"
       ],
-      "quality": "MEDIUM",
+      "quality": "HIGH",
       "flags": [
-        "CONCEPT_DISAGREEMENT",
         "RESTATED"
       ]
     },
@@ -19246,9 +19231,8 @@
       "inputs": [
         "us-gaap:CommonStockSharesOutstanding|shares||2021-12-31|0000034088-25-000010"
       ],
-      "quality": "MEDIUM",
+      "quality": "HIGH",
       "flags": [
-        "CONCEPT_DISAGREEMENT",
         "RESTATED"
       ]
     },
@@ -19272,9 +19256,8 @@
       "inputs": [
         "us-gaap:CommonStockSharesOutstanding|shares||2022-12-31|0000034088-26-000045"
       ],
-      "quality": "MEDIUM",
+      "quality": "HIGH",
       "flags": [
-        "CONCEPT_DISAGREEMENT",
         "RESTATED"
       ]
     },
@@ -19298,9 +19281,8 @@
       "inputs": [
         "us-gaap:CommonStockSharesOutstanding|shares||2023-12-31|0000034088-26-000045"
       ],
-      "quality": "MEDIUM",
+      "quality": "HIGH",
       "flags": [
-        "CONCEPT_DISAGREEMENT",
         "RESTATED"
       ]
     },
@@ -19324,9 +19306,8 @@
       "inputs": [
         "us-gaap:CommonStockSharesOutstanding|shares||2024-12-31|0000034088-26-000067"
       ],
-      "quality": "MEDIUM",
+      "quality": "HIGH",
       "flags": [
-        "CONCEPT_DISAGREEMENT",
         "RESTATED"
       ]
     },
@@ -19386,9 +19367,8 @@
       "inputs": [
         "us-gaap:CommonStockSharesOutstanding|shares||2022-03-31|0000034088-23-000048"
       ],
-      "quality": "MEDIUM",
+      "quality": "HIGH",
       "flags": [
-        "CONCEPT_DISAGREEMENT",
         "RESTATED"
       ]
     },
@@ -19412,9 +19392,8 @@
       "inputs": [
         "us-gaap:CommonStockSharesOutstanding|shares||2022-06-30|0000034088-23-000056"
       ],
-      "quality": "MEDIUM",
+      "quality": "HIGH",
       "flags": [
-        "CONCEPT_DISAGREEMENT",
         "RESTATED"
       ]
     },
@@ -19438,10 +19417,8 @@
       "inputs": [
         "us-gaap:CommonStockSharesOutstanding|shares||2022-09-30|0000034088-23-000056"
       ],
-      "quality": "MEDIUM",
-      "flags": [
-        "CONCEPT_DISAGREEMENT"
-      ]
+      "quality": "HIGH",
+      "flags": []
     },
     {
       "metric": "shares_outstanding",
@@ -19463,9 +19440,8 @@
       "inputs": [
         "us-gaap:CommonStockSharesOutstanding|shares||2022-12-31|0000034088-26-000045"
       ],
-      "quality": "MEDIUM",
+      "quality": "HIGH",
       "flags": [
-        "CONCEPT_DISAGREEMENT",
         "RESTATED"
       ]
     },
@@ -19489,9 +19465,8 @@
       "inputs": [
         "us-gaap:CommonStockSharesOutstanding|shares||2023-03-31|0000034088-24-000050"
       ],
-      "quality": "MEDIUM",
+      "quality": "HIGH",
       "flags": [
-        "CONCEPT_DISAGREEMENT",
         "RESTATED"
       ]
     },
@@ -19515,9 +19490,8 @@
       "inputs": [
         "us-gaap:CommonStockSharesOutstanding|shares||2023-06-30|0000034088-24-000068"
       ],
-      "quality": "MEDIUM",
+      "quality": "HIGH",
       "flags": [
-        "CONCEPT_DISAGREEMENT",
         "RESTATED"
       ]
     },
@@ -19541,10 +19515,8 @@
       "inputs": [
         "us-gaap:CommonStockSharesOutstanding|shares||2023-09-30|0000034088-24-000068"
       ],
-      "quality": "MEDIUM",
-      "flags": [
-        "CONCEPT_DISAGREEMENT"
-      ]
+      "quality": "HIGH",
+      "flags": []
     },
     {
       "metric": "shares_outstanding",
@@ -19566,9 +19538,8 @@
       "inputs": [
         "us-gaap:CommonStockSharesOutstanding|shares||2023-12-31|0000034088-26-000045"
       ],
-      "quality": "MEDIUM",
+      "quality": "HIGH",
       "flags": [
-        "CONCEPT_DISAGREEMENT",
         "RESTATED"
       ]
     },
@@ -19592,9 +19563,8 @@
       "inputs": [
         "us-gaap:CommonStockSharesOutstanding|shares||2024-03-31|0000034088-25-000042"
       ],
-      "quality": "MEDIUM",
+      "quality": "HIGH",
       "flags": [
-        "CONCEPT_DISAGREEMENT",
         "RESTATED"
       ]
     },
@@ -19618,10 +19588,8 @@
       "inputs": [
         "us-gaap:CommonStockSharesOutstanding|shares||2024-06-30|0000034088-25-000061"
       ],
-      "quality": "MEDIUM",
-      "flags": [
-        "CONCEPT_DISAGREEMENT"
-      ]
+      "quality": "HIGH",
+      "flags": []
     },
     {
       "metric": "shares_outstanding",
@@ -19643,9 +19611,8 @@
       "inputs": [
         "us-gaap:CommonStockSharesOutstanding|shares||2024-09-30|0000034088-25-000061"
       ],
-      "quality": "MEDIUM",
+      "quality": "HIGH",
       "flags": [
-        "CONCEPT_DISAGREEMENT",
         "RESTATED"
       ]
     },
@@ -19669,9 +19636,8 @@
       "inputs": [
         "us-gaap:CommonStockSharesOutstanding|shares||2024-12-31|0000034088-26-000067"
       ],
-      "quality": "MEDIUM",
+      "quality": "HIGH",
       "flags": [
-        "CONCEPT_DISAGREEMENT",
         "RESTATED"
       ]
     },
@@ -19695,9 +19661,8 @@
       "inputs": [
         "us-gaap:CommonStockSharesOutstanding|shares||2025-03-31|0000034088-26-000067"
       ],
-      "quality": "MEDIUM",
+      "quality": "HIGH",
       "flags": [
-        "CONCEPT_DISAGREEMENT",
         "RESTATED"
       ]
     },
@@ -19748,10 +19713,8 @@
       "inputs": [
         "us-gaap:CommonStockSharesOutstanding|shares||2025-09-30|0000034088-25-000061"
       ],
-      "quality": "MEDIUM",
-      "flags": [
-        "CONCEPT_DISAGREEMENT"
-      ]
+      "quality": "HIGH",
+      "flags": []
     },
     {
       "metric": "shares_outstanding",
@@ -19800,10 +19763,8 @@
       "inputs": [
         "us-gaap:CommonStockSharesOutstanding|shares||2026-03-31|0000034088-26-000067"
       ],
-      "quality": "MEDIUM",
-      "flags": [
-        "CONCEPT_DISAGREEMENT"
-      ]
+      "quality": "HIGH",
+      "flags": []
     },
     {
       "metric": "shares_outstanding",
@@ -19930,8 +19891,9 @@
       "inputs": [
         "us-gaap:DebtCurrent|USD||2018-12-31|0000034088-20-000016"
       ],
-      "quality": "HIGH",
+      "quality": "MEDIUM",
       "flags": [
+        "CONCEPT_DISAGREEMENT",
         "RESTATED"
       ]
     },
@@ -19955,8 +19917,9 @@
       "inputs": [
         "us-gaap:DebtCurrent|USD||2019-12-31|0000034088-21-000012"
       ],
-      "quality": "HIGH",
+      "quality": "MEDIUM",
       "flags": [
+        "CONCEPT_DISAGREEMENT",
         "RESTATED"
       ]
     },
@@ -19980,8 +19943,9 @@
       "inputs": [
         "us-gaap:DebtCurrent|USD||2020-12-31|0000034088-22-000011"
       ],
-      "quality": "HIGH",
+      "quality": "MEDIUM",
       "flags": [
+        "CONCEPT_DISAGREEMENT",
         "RESTATED"
       ]
     },
@@ -20005,8 +19969,9 @@
       "inputs": [
         "us-gaap:DebtCurrent|USD||2021-12-31|0000034088-23-000020"
       ],
-      "quality": "HIGH",
+      "quality": "MEDIUM",
       "flags": [
+        "CONCEPT_DISAGREEMENT",
         "RESTATED"
       ]
     },
@@ -20030,8 +19995,9 @@
       "inputs": [
         "us-gaap:DebtCurrent|USD||2022-12-31|0000034088-24-000018"
       ],
-      "quality": "HIGH",
+      "quality": "MEDIUM",
       "flags": [
+        "CONCEPT_DISAGREEMENT",
         "RESTATED"
       ]
     },
@@ -20055,8 +20021,9 @@
       "inputs": [
         "us-gaap:DebtCurrent|USD||2023-12-31|0000034088-25-000010"
       ],
-      "quality": "HIGH",
+      "quality": "MEDIUM",
       "flags": [
+        "CONCEPT_DISAGREEMENT",
         "RESTATED"
       ]
     },
@@ -20080,8 +20047,9 @@
       "inputs": [
         "us-gaap:DebtCurrent|USD||2024-12-31|0000034088-26-000045"
       ],
-      "quality": "HIGH",
+      "quality": "MEDIUM",
       "flags": [
+        "CONCEPT_DISAGREEMENT",
         "RESTATED"
       ]
     },
@@ -20208,8 +20176,9 @@
       "inputs": [
         "us-gaap:DebtCurrent|USD||2022-12-31|0000034088-24-000018"
       ],
-      "quality": "HIGH",
+      "quality": "MEDIUM",
       "flags": [
+        "CONCEPT_DISAGREEMENT",
         "RESTATED"
       ]
     },
@@ -20302,8 +20271,9 @@
       "inputs": [
         "us-gaap:DebtCurrent|USD||2023-12-31|0000034088-25-000010"
       ],
-      "quality": "HIGH",
+      "quality": "MEDIUM",
       "flags": [
+        "CONCEPT_DISAGREEMENT",
         "RESTATED"
       ]
     },
@@ -20396,8 +20366,9 @@
       "inputs": [
         "us-gaap:DebtCurrent|USD||2024-12-31|0000034088-26-000045"
       ],
-      "quality": "HIGH",
+      "quality": "MEDIUM",
       "flags": [
+        "CONCEPT_DISAGREEMENT",
         "RESTATED"
       ]
     },
@@ -23520,11 +23491,28 @@
       "metric": "ebitda",
       "fiscal_year": 2015,
       "fiscal_period": "FY",
-      "value": null,
-      "available": false,
-      "reason": "MISSING_INPUT",
+      "value": 40325000000.0,
+      "unit": "USD",
+      "period_start": "2015-01-01",
+      "period_end": "2015-12-31",
+      "available": true,
+      "available_from": "2018-02-28T21:39:51.000Z",
+      "filed": "2018-02-28",
+      "form": "10-K",
+      "accession": "0000034088-18-000015",
+      "concept": null,
+      "source": "VISION_UNIVERSE_DERIVED",
+      "transformation": "FORMULA",
+      "formula_version": "1.5.2",
+      "inputs": [
+        "pretax_income@FY2015FY",
+        "interest_expense@FY2015FY",
+        "depreciation_and_amortization@FY2015FY"
+      ],
+      "quality": "HIGH",
       "flags": [
-        "MISSING:operating_income"
+        "FORMULA:operating_income + depreciation_and_amortization (ohne operatives Ergebnis: pretax_income + interest_expense + depreciation_and_amortization)",
+        "EBIT_FROM_PRETAX"
       ]
     },
     {
@@ -23543,7 +23531,7 @@
       "concept": null,
       "source": "VISION_UNIVERSE_DERIVED",
       "transformation": "FORMULA",
-      "formula_version": "1.2.0",
+      "formula_version": "1.5.2",
       "inputs": [
         "operating_cash_flow@FY2015FY",
         "capital_expenditures@FY2015FY"
@@ -23569,7 +23557,7 @@
       "concept": null,
       "source": "VISION_UNIVERSE_DERIVED",
       "transformation": "FORMULA",
-      "formula_version": "1.2.0",
+      "formula_version": "1.5.2",
       "inputs": [
         "long_term_debt@FY2015FY",
         "short_term_debt@FY2015FY"
@@ -23595,14 +23583,14 @@
       "concept": null,
       "source": "VISION_UNIVERSE_DERIVED",
       "transformation": "FORMULA",
-      "formula_version": "1.2.0",
+      "formula_version": "1.5.2",
       "inputs": [
         "total_debt@FY2015FY",
         "cash_and_equivalents@FY2015FY"
       ],
       "quality": "MEDIUM",
       "flags": [
-        "FORMULA:total_debt - cash_and_equivalents"
+        "FORMULA:total_debt - cash_and_equivalents - short_term_investments (falls gemeldet)"
       ]
     },
     {
@@ -23621,7 +23609,7 @@
       "concept": null,
       "source": "VISION_UNIVERSE_DERIVED",
       "transformation": "FORMULA",
-      "formula_version": "1.2.0",
+      "formula_version": "1.5.2",
       "inputs": [
         "total_debt@FY2015FY",
         "stockholders_equity@FY2015FY",
@@ -23648,7 +23636,7 @@
       "concept": null,
       "source": "VISION_UNIVERSE_DERIVED",
       "transformation": "FORMULA",
-      "formula_version": "1.2.0",
+      "formula_version": "1.5.2",
       "inputs": [
         "net_income@FY2015FY",
         "operating_cash_flow@FY2015FY",
@@ -23674,11 +23662,28 @@
       "metric": "ebitda",
       "fiscal_year": 2016,
       "fiscal_period": "FY",
-      "value": null,
-      "available": false,
-      "reason": "MISSING_INPUT",
+      "value": 30730000000.0,
+      "unit": "USD",
+      "period_start": "2016-01-01",
+      "period_end": "2016-12-31",
+      "available": true,
+      "available_from": "2019-02-27T21:19:37.000Z",
+      "filed": "2019-02-27",
+      "form": "10-K",
+      "accession": "0000034088-19-000010",
+      "concept": null,
+      "source": "VISION_UNIVERSE_DERIVED",
+      "transformation": "FORMULA",
+      "formula_version": "1.5.2",
+      "inputs": [
+        "pretax_income@FY2016FY",
+        "interest_expense@FY2016FY",
+        "depreciation_and_amortization@FY2016FY"
+      ],
+      "quality": "HIGH",
       "flags": [
-        "MISSING:operating_income"
+        "FORMULA:operating_income + depreciation_and_amortization (ohne operatives Ergebnis: pretax_income + interest_expense + depreciation_and_amortization)",
+        "EBIT_FROM_PRETAX"
       ]
     },
     {
@@ -23697,7 +23702,7 @@
       "concept": null,
       "source": "VISION_UNIVERSE_DERIVED",
       "transformation": "FORMULA",
-      "formula_version": "1.2.0",
+      "formula_version": "1.5.2",
       "inputs": [
         "operating_cash_flow@FY2016FY",
         "capital_expenditures@FY2016FY"
@@ -23723,7 +23728,7 @@
       "concept": null,
       "source": "VISION_UNIVERSE_DERIVED",
       "transformation": "FORMULA",
-      "formula_version": "1.2.0",
+      "formula_version": "1.5.2",
       "inputs": [
         "long_term_debt@FY2016FY",
         "short_term_debt@FY2016FY"
@@ -23749,14 +23754,14 @@
       "concept": null,
       "source": "VISION_UNIVERSE_DERIVED",
       "transformation": "FORMULA",
-      "formula_version": "1.2.0",
+      "formula_version": "1.5.2",
       "inputs": [
         "total_debt@FY2016FY",
         "cash_and_equivalents@FY2016FY"
       ],
       "quality": "MEDIUM",
       "flags": [
-        "FORMULA:total_debt - cash_and_equivalents"
+        "FORMULA:total_debt - cash_and_equivalents - short_term_investments (falls gemeldet)"
       ]
     },
     {
@@ -23775,7 +23780,7 @@
       "concept": null,
       "source": "VISION_UNIVERSE_DERIVED",
       "transformation": "FORMULA",
-      "formula_version": "1.2.0",
+      "formula_version": "1.5.2",
       "inputs": [
         "total_debt@FY2016FY",
         "stockholders_equity@FY2016FY",
@@ -23802,7 +23807,7 @@
       "concept": null,
       "source": "VISION_UNIVERSE_DERIVED",
       "transformation": "FORMULA",
-      "formula_version": "1.2.0",
+      "formula_version": "1.5.2",
       "inputs": [
         "net_income@FY2016FY",
         "operating_cash_flow@FY2016FY",
@@ -23828,11 +23833,28 @@
       "metric": "ebitda",
       "fiscal_year": 2017,
       "fiscal_period": "FY",
-      "value": null,
-      "available": false,
-      "reason": "MISSING_INPUT",
+      "value": 39168000000.0,
+      "unit": "USD",
+      "period_start": "2017-01-01",
+      "period_end": "2017-12-31",
+      "available": true,
+      "available_from": "2020-02-26T21:15:19.000Z",
+      "filed": "2020-02-26",
+      "form": "10-K",
+      "accession": "0000034088-20-000016",
+      "concept": null,
+      "source": "VISION_UNIVERSE_DERIVED",
+      "transformation": "FORMULA",
+      "formula_version": "1.5.2",
+      "inputs": [
+        "pretax_income@FY2017FY",
+        "interest_expense@FY2017FY",
+        "depreciation_and_amortization@FY2017FY"
+      ],
+      "quality": "HIGH",
       "flags": [
-        "MISSING:operating_income"
+        "FORMULA:operating_income + depreciation_and_amortization (ohne operatives Ergebnis: pretax_income + interest_expense + depreciation_and_amortization)",
+        "EBIT_FROM_PRETAX"
       ]
     },
     {
@@ -23851,7 +23873,7 @@
       "concept": null,
       "source": "VISION_UNIVERSE_DERIVED",
       "transformation": "FORMULA",
-      "formula_version": "1.2.0",
+      "formula_version": "1.5.2",
       "inputs": [
         "operating_cash_flow@FY2017FY",
         "capital_expenditures@FY2017FY"
@@ -23877,7 +23899,7 @@
       "concept": null,
       "source": "VISION_UNIVERSE_DERIVED",
       "transformation": "FORMULA",
-      "formula_version": "1.2.0",
+      "formula_version": "1.5.2",
       "inputs": [
         "long_term_debt@FY2017FY",
         "short_term_debt@FY2017FY"
@@ -23903,14 +23925,14 @@
       "concept": null,
       "source": "VISION_UNIVERSE_DERIVED",
       "transformation": "FORMULA",
-      "formula_version": "1.2.0",
+      "formula_version": "1.5.2",
       "inputs": [
         "total_debt@FY2017FY",
         "cash_and_equivalents@FY2017FY"
       ],
       "quality": "MEDIUM",
       "flags": [
-        "FORMULA:total_debt - cash_and_equivalents"
+        "FORMULA:total_debt - cash_and_equivalents - short_term_investments (falls gemeldet)"
       ]
     },
     {
@@ -23929,7 +23951,7 @@
       "concept": null,
       "source": "VISION_UNIVERSE_DERIVED",
       "transformation": "FORMULA",
-      "formula_version": "1.2.0",
+      "formula_version": "1.5.2",
       "inputs": [
         "total_debt@FY2017FY",
         "stockholders_equity@FY2017FY",
@@ -23956,7 +23978,7 @@
       "concept": null,
       "source": "VISION_UNIVERSE_DERIVED",
       "transformation": "FORMULA",
-      "formula_version": "1.2.0",
+      "formula_version": "1.5.2",
       "inputs": [
         "net_income@FY2017FY",
         "operating_cash_flow@FY2017FY",
@@ -23982,11 +24004,28 @@
       "metric": "ebitda",
       "fiscal_year": 2018,
       "fiscal_period": "FY",
-      "value": null,
-      "available": false,
-      "reason": "MISSING_INPUT",
+      "value": 50464000000.0,
+      "unit": "USD",
+      "period_start": "2018-01-01",
+      "period_end": "2018-12-31",
+      "available": true,
+      "available_from": "2021-02-24T22:01:02.000Z",
+      "filed": "2021-02-24",
+      "form": "10-K",
+      "accession": "0000034088-21-000012",
+      "concept": null,
+      "source": "VISION_UNIVERSE_DERIVED",
+      "transformation": "FORMULA",
+      "formula_version": "1.5.2",
+      "inputs": [
+        "pretax_income@FY2018FY",
+        "interest_expense@FY2018FY",
+        "depreciation_and_amortization@FY2018FY"
+      ],
+      "quality": "HIGH",
       "flags": [
-        "MISSING:operating_income"
+        "FORMULA:operating_income + depreciation_and_amortization (ohne operatives Ergebnis: pretax_income + interest_expense + depreciation_and_amortization)",
+        "EBIT_FROM_PRETAX"
       ]
     },
     {
@@ -24005,7 +24044,7 @@
       "concept": null,
       "source": "VISION_UNIVERSE_DERIVED",
       "transformation": "FORMULA",
-      "formula_version": "1.2.0",
+      "formula_version": "1.5.2",
       "inputs": [
         "operating_cash_flow@FY2018FY",
         "capital_expenditures@FY2018FY"
@@ -24019,33 +24058,79 @@
       "metric": "total_debt",
       "fiscal_year": 2018,
       "fiscal_period": "FY",
-      "value": null,
-      "available": false,
-      "reason": "MISSING_INPUT",
+      "value": 17258000000.0,
+      "unit": "USD",
+      "period_start": null,
+      "period_end": "2018-12-31",
+      "available": true,
+      "available_from": "2020-02-26T21:15:19.000Z",
+      "filed": "2020-02-26",
+      "form": "10-K",
+      "accession": "0000034088-20-000016",
+      "concept": null,
+      "source": "VISION_UNIVERSE_DERIVED",
+      "transformation": "FORMULA",
+      "formula_version": "1.5.2",
+      "inputs": [
+        "short_term_debt@FY2018FY"
+      ],
+      "quality": "MEDIUM",
       "flags": [
-        "MISSING:long_term_debt"
+        "FORMULA:long_term_debt + short_term_debt",
+        "ONE_SIDE_REPORTED:short_term_debt"
       ]
     },
     {
       "metric": "net_debt",
       "fiscal_year": 2018,
       "fiscal_period": "FY",
-      "value": null,
-      "available": false,
-      "reason": "MISSING_INPUT",
+      "value": 14216000000.0,
+      "unit": "USD",
+      "period_start": null,
+      "period_end": "2018-12-31",
+      "available": true,
+      "available_from": "2022-02-23T21:11:16.000Z",
+      "filed": "2022-02-23",
+      "form": "10-K",
+      "accession": "0000034088-22-000011",
+      "concept": null,
+      "source": "VISION_UNIVERSE_DERIVED",
+      "transformation": "FORMULA",
+      "formula_version": "1.5.2",
+      "inputs": [
+        "total_debt@FY2018FY",
+        "cash_and_equivalents@FY2018FY"
+      ],
+      "quality": "MEDIUM",
       "flags": [
-        "MISSING:total_debt"
+        "FORMULA:total_debt - cash_and_equivalents - short_term_investments (falls gemeldet)"
       ]
     },
     {
       "metric": "invested_capital",
       "fiscal_year": 2018,
       "fiscal_period": "FY",
-      "value": null,
-      "available": false,
-      "reason": "MISSING_INPUT",
+      "value": 212744000000.0,
+      "unit": "USD",
+      "period_start": null,
+      "period_end": "2018-12-31",
+      "available": true,
+      "available_from": "2022-02-23T21:11:16.000Z",
+      "filed": "2022-02-23",
+      "form": "10-K",
+      "accession": "0000034088-22-000011",
+      "concept": null,
+      "source": "VISION_UNIVERSE_DERIVED",
+      "transformation": "FORMULA",
+      "formula_version": "1.5.2",
+      "inputs": [
+        "total_debt@FY2018FY",
+        "stockholders_equity@FY2018FY",
+        "cash_and_equivalents@FY2018FY"
+      ],
+      "quality": "MEDIUM",
       "flags": [
-        "MISSING:total_debt"
+        "FORMULA:total_debt + stockholders_equity - cash_and_equivalents"
       ]
     },
     {
@@ -24064,7 +24149,7 @@
       "concept": null,
       "source": "VISION_UNIVERSE_DERIVED",
       "transformation": "FORMULA",
-      "formula_version": "1.2.0",
+      "formula_version": "1.5.2",
       "inputs": [
         "net_income@FY2018FY",
         "operating_cash_flow@FY2018FY",
@@ -24090,11 +24175,28 @@
       "metric": "ebitda",
       "fiscal_year": 2019,
       "fiscal_period": "FY",
-      "value": null,
-      "available": false,
-      "reason": "MISSING_INPUT",
+      "value": 39884000000.0,
+      "unit": "USD",
+      "period_start": "2019-01-01",
+      "period_end": "2019-12-31",
+      "available": true,
+      "available_from": "2022-02-23T21:11:16.000Z",
+      "filed": "2022-02-23",
+      "form": "10-K",
+      "accession": "0000034088-22-000011",
+      "concept": null,
+      "source": "VISION_UNIVERSE_DERIVED",
+      "transformation": "FORMULA",
+      "formula_version": "1.5.2",
+      "inputs": [
+        "pretax_income@FY2019FY",
+        "interest_expense@FY2019FY",
+        "depreciation_and_amortization@FY2019FY"
+      ],
+      "quality": "HIGH",
       "flags": [
-        "MISSING:operating_income"
+        "FORMULA:operating_income + depreciation_and_amortization (ohne operatives Ergebnis: pretax_income + interest_expense + depreciation_and_amortization)",
+        "EBIT_FROM_PRETAX"
       ]
     },
     {
@@ -24113,7 +24215,7 @@
       "concept": null,
       "source": "VISION_UNIVERSE_DERIVED",
       "transformation": "FORMULA",
-      "formula_version": "1.2.0",
+      "formula_version": "1.5.2",
       "inputs": [
         "operating_cash_flow@FY2019FY",
         "capital_expenditures@FY2019FY"
@@ -24127,33 +24229,79 @@
       "metric": "total_debt",
       "fiscal_year": 2019,
       "fiscal_period": "FY",
-      "value": null,
-      "available": false,
-      "reason": "MISSING_INPUT",
+      "value": 20578000000.0,
+      "unit": "USD",
+      "period_start": null,
+      "period_end": "2019-12-31",
+      "available": true,
+      "available_from": "2021-02-24T22:01:02.000Z",
+      "filed": "2021-02-24",
+      "form": "10-K",
+      "accession": "0000034088-21-000012",
+      "concept": null,
+      "source": "VISION_UNIVERSE_DERIVED",
+      "transformation": "FORMULA",
+      "formula_version": "1.5.2",
+      "inputs": [
+        "short_term_debt@FY2019FY"
+      ],
+      "quality": "MEDIUM",
       "flags": [
-        "MISSING:long_term_debt"
+        "FORMULA:long_term_debt + short_term_debt",
+        "ONE_SIDE_REPORTED:short_term_debt"
       ]
     },
     {
       "metric": "net_debt",
       "fiscal_year": 2019,
       "fiscal_period": "FY",
-      "value": null,
-      "available": false,
-      "reason": "MISSING_INPUT",
+      "value": 17489000000.0,
+      "unit": "USD",
+      "period_start": null,
+      "period_end": "2019-12-31",
+      "available": true,
+      "available_from": "2023-02-22T21:37:14.000Z",
+      "filed": "2023-02-22",
+      "form": "10-K",
+      "accession": "0000034088-23-000020",
+      "concept": null,
+      "source": "VISION_UNIVERSE_DERIVED",
+      "transformation": "FORMULA",
+      "formula_version": "1.5.2",
+      "inputs": [
+        "total_debt@FY2019FY",
+        "cash_and_equivalents@FY2019FY"
+      ],
+      "quality": "MEDIUM",
       "flags": [
-        "MISSING:total_debt"
+        "FORMULA:total_debt - cash_and_equivalents - short_term_investments (falls gemeldet)"
       ]
     },
     {
       "metric": "invested_capital",
       "fiscal_year": 2019,
       "fiscal_period": "FY",
-      "value": null,
-      "available": false,
-      "reason": "MISSING_INPUT",
+      "value": 216427000000.0,
+      "unit": "USD",
+      "period_start": null,
+      "period_end": "2019-12-31",
+      "available": true,
+      "available_from": "2023-02-22T21:37:14.000Z",
+      "filed": "2023-02-22",
+      "form": "10-K",
+      "accession": "0000034088-23-000020",
+      "concept": null,
+      "source": "VISION_UNIVERSE_DERIVED",
+      "transformation": "FORMULA",
+      "formula_version": "1.5.2",
+      "inputs": [
+        "total_debt@FY2019FY",
+        "stockholders_equity@FY2019FY",
+        "cash_and_equivalents@FY2019FY"
+      ],
+      "quality": "MEDIUM",
       "flags": [
-        "MISSING:total_debt"
+        "FORMULA:total_debt + stockholders_equity - cash_and_equivalents"
       ]
     },
     {
@@ -24172,7 +24320,7 @@
       "concept": null,
       "source": "VISION_UNIVERSE_DERIVED",
       "transformation": "FORMULA",
-      "formula_version": "1.2.0",
+      "formula_version": "1.5.2",
       "inputs": [
         "net_income@FY2019FY",
         "operating_cash_flow@FY2019FY",
@@ -24198,11 +24346,28 @@
       "metric": "ebitda",
       "fiscal_year": 2020,
       "fiscal_period": "FY",
-      "value": null,
-      "available": false,
-      "reason": "MISSING_INPUT",
+      "value": 18284000000.0,
+      "unit": "USD",
+      "period_start": "2020-01-01",
+      "period_end": "2020-12-31",
+      "available": true,
+      "available_from": "2023-02-22T21:37:14.000Z",
+      "filed": "2023-02-22",
+      "form": "10-K",
+      "accession": "0000034088-23-000020",
+      "concept": null,
+      "source": "VISION_UNIVERSE_DERIVED",
+      "transformation": "FORMULA",
+      "formula_version": "1.5.2",
+      "inputs": [
+        "pretax_income@FY2020FY",
+        "interest_expense@FY2020FY",
+        "depreciation_and_amortization@FY2020FY"
+      ],
+      "quality": "HIGH",
       "flags": [
-        "MISSING:operating_income"
+        "FORMULA:operating_income + depreciation_and_amortization (ohne operatives Ergebnis: pretax_income + interest_expense + depreciation_and_amortization)",
+        "EBIT_FROM_PRETAX"
       ]
     },
     {
@@ -24221,7 +24386,7 @@
       "concept": null,
       "source": "VISION_UNIVERSE_DERIVED",
       "transformation": "FORMULA",
-      "formula_version": "1.2.0",
+      "formula_version": "1.5.2",
       "inputs": [
         "operating_cash_flow@FY2020FY",
         "capital_expenditures@FY2020FY"
@@ -24235,33 +24400,79 @@
       "metric": "total_debt",
       "fiscal_year": 2020,
       "fiscal_period": "FY",
-      "value": null,
-      "available": false,
-      "reason": "MISSING_INPUT",
+      "value": 20458000000.0,
+      "unit": "USD",
+      "period_start": null,
+      "period_end": "2020-12-31",
+      "available": true,
+      "available_from": "2022-02-23T21:11:16.000Z",
+      "filed": "2022-02-23",
+      "form": "10-K",
+      "accession": "0000034088-22-000011",
+      "concept": null,
+      "source": "VISION_UNIVERSE_DERIVED",
+      "transformation": "FORMULA",
+      "formula_version": "1.5.2",
+      "inputs": [
+        "short_term_debt@FY2020FY"
+      ],
+      "quality": "MEDIUM",
       "flags": [
-        "MISSING:long_term_debt"
+        "FORMULA:long_term_debt + short_term_debt",
+        "ONE_SIDE_REPORTED:short_term_debt"
       ]
     },
     {
       "metric": "net_debt",
       "fiscal_year": 2020,
       "fiscal_period": "FY",
-      "value": null,
-      "available": false,
-      "reason": "MISSING_INPUT",
+      "value": 16094000000.0,
+      "unit": "USD",
+      "period_start": null,
+      "period_end": "2020-12-31",
+      "available": true,
+      "available_from": "2024-02-28T21:37:18.000Z",
+      "filed": "2024-02-28",
+      "form": "10-K",
+      "accession": "0000034088-24-000018",
+      "concept": null,
+      "source": "VISION_UNIVERSE_DERIVED",
+      "transformation": "FORMULA",
+      "formula_version": "1.5.2",
+      "inputs": [
+        "total_debt@FY2020FY",
+        "cash_and_equivalents@FY2020FY"
+      ],
+      "quality": "MEDIUM",
       "flags": [
-        "MISSING:total_debt"
+        "FORMULA:total_debt - cash_and_equivalents - short_term_investments (falls gemeldet)"
       ]
     },
     {
       "metric": "invested_capital",
       "fiscal_year": 2020,
       "fiscal_period": "FY",
-      "value": null,
-      "available": false,
-      "reason": "MISSING_INPUT",
+      "value": 180224000000.0,
+      "unit": "USD",
+      "period_start": null,
+      "period_end": "2020-12-31",
+      "available": true,
+      "available_from": "2024-02-28T21:37:18.000Z",
+      "filed": "2024-02-28",
+      "form": "10-K",
+      "accession": "0000034088-24-000018",
+      "concept": null,
+      "source": "VISION_UNIVERSE_DERIVED",
+      "transformation": "FORMULA",
+      "formula_version": "1.5.2",
+      "inputs": [
+        "total_debt@FY2020FY",
+        "stockholders_equity@FY2020FY",
+        "cash_and_equivalents@FY2020FY"
+      ],
+      "quality": "MEDIUM",
       "flags": [
-        "MISSING:total_debt"
+        "FORMULA:total_debt + stockholders_equity - cash_and_equivalents"
       ]
     },
     {
@@ -24280,7 +24491,7 @@
       "concept": null,
       "source": "VISION_UNIVERSE_DERIVED",
       "transformation": "FORMULA",
-      "formula_version": "1.2.0",
+      "formula_version": "1.5.2",
       "inputs": [
         "net_income@FY2020FY",
         "operating_cash_flow@FY2020FY",
@@ -24306,11 +24517,28 @@
       "metric": "ebitda",
       "fiscal_year": 2021,
       "fiscal_period": "FY",
-      "value": null,
-      "available": false,
-      "reason": "MISSING_INPUT",
+      "value": 52788000000.0,
+      "unit": "USD",
+      "period_start": "2021-01-01",
+      "period_end": "2021-12-31",
+      "available": true,
+      "available_from": "2024-02-28T21:37:18.000Z",
+      "filed": "2024-02-28",
+      "form": "10-K",
+      "accession": "0000034088-24-000018",
+      "concept": null,
+      "source": "VISION_UNIVERSE_DERIVED",
+      "transformation": "FORMULA",
+      "formula_version": "1.5.2",
+      "inputs": [
+        "pretax_income@FY2021FY",
+        "interest_expense@FY2021FY",
+        "depreciation_and_amortization@FY2021FY"
+      ],
+      "quality": "HIGH",
       "flags": [
-        "MISSING:operating_income"
+        "FORMULA:operating_income + depreciation_and_amortization (ohne operatives Ergebnis: pretax_income + interest_expense + depreciation_and_amortization)",
+        "EBIT_FROM_PRETAX"
       ]
     },
     {
@@ -24329,7 +24557,7 @@
       "concept": null,
       "source": "VISION_UNIVERSE_DERIVED",
       "transformation": "FORMULA",
-      "formula_version": "1.2.0",
+      "formula_version": "1.5.2",
       "inputs": [
         "operating_cash_flow@FY2021FY",
         "capital_expenditures@FY2021FY"
@@ -24343,33 +24571,79 @@
       "metric": "total_debt",
       "fiscal_year": 2021,
       "fiscal_period": "FY",
-      "value": null,
-      "available": false,
-      "reason": "MISSING_INPUT",
+      "value": 4276000000.0,
+      "unit": "USD",
+      "period_start": null,
+      "period_end": "2021-12-31",
+      "available": true,
+      "available_from": "2023-02-22T21:37:14.000Z",
+      "filed": "2023-02-22",
+      "form": "10-K",
+      "accession": "0000034088-23-000020",
+      "concept": null,
+      "source": "VISION_UNIVERSE_DERIVED",
+      "transformation": "FORMULA",
+      "formula_version": "1.5.2",
+      "inputs": [
+        "short_term_debt@FY2021FY"
+      ],
+      "quality": "MEDIUM",
       "flags": [
-        "MISSING:long_term_debt"
+        "FORMULA:long_term_debt + short_term_debt",
+        "ONE_SIDE_REPORTED:short_term_debt"
       ]
     },
     {
       "metric": "net_debt",
       "fiscal_year": 2021,
       "fiscal_period": "FY",
-      "value": null,
-      "available": false,
-      "reason": "MISSING_INPUT",
+      "value": -2526000000.0,
+      "unit": "USD",
+      "period_start": null,
+      "period_end": "2021-12-31",
+      "available": true,
+      "available_from": "2025-02-19T21:39:37.000Z",
+      "filed": "2025-02-19",
+      "form": "10-K",
+      "accession": "0000034088-25-000010",
+      "concept": null,
+      "source": "VISION_UNIVERSE_DERIVED",
+      "transformation": "FORMULA",
+      "formula_version": "1.5.2",
+      "inputs": [
+        "total_debt@FY2021FY",
+        "cash_and_equivalents@FY2021FY"
+      ],
+      "quality": "MEDIUM",
       "flags": [
-        "MISSING:total_debt"
+        "FORMULA:total_debt - cash_and_equivalents - short_term_investments (falls gemeldet)"
       ]
     },
     {
       "metric": "invested_capital",
       "fiscal_year": 2021,
       "fiscal_period": "FY",
-      "value": null,
-      "available": false,
-      "reason": "MISSING_INPUT",
+      "value": 173157000000.0,
+      "unit": "USD",
+      "period_start": null,
+      "period_end": "2021-12-31",
+      "available": true,
+      "available_from": "2025-02-19T21:39:37.000Z",
+      "filed": "2025-02-19",
+      "form": "10-K",
+      "accession": "0000034088-25-000010",
+      "concept": null,
+      "source": "VISION_UNIVERSE_DERIVED",
+      "transformation": "FORMULA",
+      "formula_version": "1.5.2",
+      "inputs": [
+        "total_debt@FY2021FY",
+        "stockholders_equity@FY2021FY",
+        "cash_and_equivalents@FY2021FY"
+      ],
+      "quality": "MEDIUM",
       "flags": [
-        "MISSING:total_debt"
+        "FORMULA:total_debt + stockholders_equity - cash_and_equivalents"
       ]
     },
     {
@@ -24388,7 +24662,7 @@
       "concept": null,
       "source": "VISION_UNIVERSE_DERIVED",
       "transformation": "FORMULA",
-      "formula_version": "1.2.0",
+      "formula_version": "1.5.2",
       "inputs": [
         "net_income@FY2021FY",
         "operating_cash_flow@FY2021FY",
@@ -24414,11 +24688,28 @@
       "metric": "ebitda",
       "fiscal_year": 2022,
       "fiscal_period": "FY",
-      "value": null,
-      "available": false,
-      "reason": "MISSING_INPUT",
+      "value": 102591000000.0,
+      "unit": "USD",
+      "period_start": "2022-01-01",
+      "period_end": "2022-12-31",
+      "available": true,
+      "available_from": "2025-02-19T21:39:37.000Z",
+      "filed": "2025-02-19",
+      "form": "10-K",
+      "accession": "0000034088-25-000010",
+      "concept": null,
+      "source": "VISION_UNIVERSE_DERIVED",
+      "transformation": "FORMULA",
+      "formula_version": "1.5.2",
+      "inputs": [
+        "pretax_income@FY2022FY",
+        "interest_expense@FY2022FY",
+        "depreciation_and_amortization@FY2022FY"
+      ],
+      "quality": "HIGH",
       "flags": [
-        "MISSING:operating_income"
+        "FORMULA:operating_income + depreciation_and_amortization (ohne operatives Ergebnis: pretax_income + interest_expense + depreciation_and_amortization)",
+        "EBIT_FROM_PRETAX"
       ]
     },
     {
@@ -24437,7 +24728,7 @@
       "concept": null,
       "source": "VISION_UNIVERSE_DERIVED",
       "transformation": "FORMULA",
-      "formula_version": "1.2.0",
+      "formula_version": "1.5.2",
       "inputs": [
         "operating_cash_flow@FY2022FY",
         "capital_expenditures@FY2022FY"
@@ -24451,33 +24742,79 @@
       "metric": "total_debt",
       "fiscal_year": 2022,
       "fiscal_period": "FY",
-      "value": null,
-      "available": false,
-      "reason": "MISSING_INPUT",
+      "value": 634000000.0,
+      "unit": "USD",
+      "period_start": null,
+      "period_end": "2022-12-31",
+      "available": true,
+      "available_from": "2024-02-28T21:37:18.000Z",
+      "filed": "2024-02-28",
+      "form": "10-K",
+      "accession": "0000034088-24-000018",
+      "concept": null,
+      "source": "VISION_UNIVERSE_DERIVED",
+      "transformation": "FORMULA",
+      "formula_version": "1.5.2",
+      "inputs": [
+        "short_term_debt@FY2022FY"
+      ],
+      "quality": "MEDIUM",
       "flags": [
-        "MISSING:long_term_debt"
+        "FORMULA:long_term_debt + short_term_debt",
+        "ONE_SIDE_REPORTED:short_term_debt"
       ]
     },
     {
       "metric": "net_debt",
       "fiscal_year": 2022,
       "fiscal_period": "FY",
-      "value": null,
-      "available": false,
-      "reason": "MISSING_INPUT",
+      "value": -29031000000.0,
+      "unit": "USD",
+      "period_start": null,
+      "period_end": "2022-12-31",
+      "available": true,
+      "available_from": "2026-02-18T21:06:52.000Z",
+      "filed": "2026-02-18",
+      "form": "10-K",
+      "accession": "0000034088-26-000045",
+      "concept": null,
+      "source": "VISION_UNIVERSE_DERIVED",
+      "transformation": "FORMULA",
+      "formula_version": "1.5.2",
+      "inputs": [
+        "total_debt@FY2022FY",
+        "cash_and_equivalents@FY2022FY"
+      ],
+      "quality": "MEDIUM",
       "flags": [
-        "MISSING:total_debt"
+        "FORMULA:total_debt - cash_and_equivalents - short_term_investments (falls gemeldet)"
       ]
     },
     {
       "metric": "invested_capital",
       "fiscal_year": 2022,
       "fiscal_period": "FY",
-      "value": null,
-      "available": false,
-      "reason": "MISSING_INPUT",
+      "value": 173442000000.0,
+      "unit": "USD",
+      "period_start": null,
+      "period_end": "2022-12-31",
+      "available": true,
+      "available_from": "2026-02-18T21:06:52.000Z",
+      "filed": "2026-02-18",
+      "form": "10-K",
+      "accession": "0000034088-26-000045",
+      "concept": null,
+      "source": "VISION_UNIVERSE_DERIVED",
+      "transformation": "FORMULA",
+      "formula_version": "1.5.2",
+      "inputs": [
+        "total_debt@FY2022FY",
+        "stockholders_equity@FY2022FY",
+        "cash_and_equivalents@FY2022FY"
+      ],
+      "quality": "MEDIUM",
       "flags": [
-        "MISSING:total_debt"
+        "FORMULA:total_debt + stockholders_equity - cash_and_equivalents"
       ]
     },
     {
@@ -24496,7 +24833,7 @@
       "concept": null,
       "source": "VISION_UNIVERSE_DERIVED",
       "transformation": "FORMULA",
-      "formula_version": "1.2.0",
+      "formula_version": "1.5.2",
       "inputs": [
         "net_income@FY2022FY",
         "operating_cash_flow@FY2022FY",
@@ -24522,11 +24859,28 @@
       "metric": "ebitda",
       "fiscal_year": 2023,
       "fiscal_period": "FY",
-      "value": null,
-      "available": false,
-      "reason": "MISSING_INPUT",
+      "value": 74273000000.0,
+      "unit": "USD",
+      "period_start": "2023-01-01",
+      "period_end": "2023-12-31",
+      "available": true,
+      "available_from": "2026-02-18T21:06:52.000Z",
+      "filed": "2026-02-18",
+      "form": "10-K",
+      "accession": "0000034088-26-000045",
+      "concept": null,
+      "source": "VISION_UNIVERSE_DERIVED",
+      "transformation": "FORMULA",
+      "formula_version": "1.5.2",
+      "inputs": [
+        "pretax_income@FY2023FY",
+        "interest_expense@FY2023FY",
+        "depreciation_and_amortization@FY2023FY"
+      ],
+      "quality": "HIGH",
       "flags": [
-        "MISSING:operating_income"
+        "FORMULA:operating_income + depreciation_and_amortization (ohne operatives Ergebnis: pretax_income + interest_expense + depreciation_and_amortization)",
+        "EBIT_FROM_PRETAX"
       ]
     },
     {
@@ -24545,7 +24899,7 @@
       "concept": null,
       "source": "VISION_UNIVERSE_DERIVED",
       "transformation": "FORMULA",
-      "formula_version": "1.2.0",
+      "formula_version": "1.5.2",
       "inputs": [
         "operating_cash_flow@FY2023FY",
         "capital_expenditures@FY2023FY"
@@ -24559,33 +24913,79 @@
       "metric": "total_debt",
       "fiscal_year": 2023,
       "fiscal_period": "FY",
-      "value": null,
-      "available": false,
-      "reason": "MISSING_INPUT",
+      "value": 4090000000.0,
+      "unit": "USD",
+      "period_start": null,
+      "period_end": "2023-12-31",
+      "available": true,
+      "available_from": "2025-02-19T21:39:37.000Z",
+      "filed": "2025-02-19",
+      "form": "10-K",
+      "accession": "0000034088-25-000010",
+      "concept": null,
+      "source": "VISION_UNIVERSE_DERIVED",
+      "transformation": "FORMULA",
+      "formula_version": "1.5.2",
+      "inputs": [
+        "short_term_debt@FY2023FY"
+      ],
+      "quality": "MEDIUM",
       "flags": [
-        "MISSING:long_term_debt"
+        "FORMULA:long_term_debt + short_term_debt",
+        "ONE_SIDE_REPORTED:short_term_debt"
       ]
     },
     {
       "metric": "net_debt",
       "fiscal_year": 2023,
       "fiscal_period": "FY",
-      "value": null,
-      "available": false,
-      "reason": "MISSING_INPUT",
+      "value": -27478000000.0,
+      "unit": "USD",
+      "period_start": null,
+      "period_end": "2023-12-31",
+      "available": true,
+      "available_from": "2026-02-18T21:06:52.000Z",
+      "filed": "2026-02-18",
+      "form": "10-K",
+      "accession": "0000034088-26-000045",
+      "concept": null,
+      "source": "VISION_UNIVERSE_DERIVED",
+      "transformation": "FORMULA",
+      "formula_version": "1.5.2",
+      "inputs": [
+        "total_debt@FY2023FY",
+        "cash_and_equivalents@FY2023FY"
+      ],
+      "quality": "MEDIUM",
       "flags": [
-        "MISSING:total_debt"
+        "FORMULA:total_debt - cash_and_equivalents - short_term_investments (falls gemeldet)"
       ]
     },
     {
       "metric": "invested_capital",
       "fiscal_year": 2023,
       "fiscal_period": "FY",
-      "value": null,
-      "available": false,
-      "reason": "MISSING_INPUT",
+      "value": 185060000000.0,
+      "unit": "USD",
+      "period_start": null,
+      "period_end": "2023-12-31",
+      "available": true,
+      "available_from": "2026-02-18T21:06:52.000Z",
+      "filed": "2026-02-18",
+      "form": "10-K",
+      "accession": "0000034088-26-000045",
+      "concept": null,
+      "source": "VISION_UNIVERSE_DERIVED",
+      "transformation": "FORMULA",
+      "formula_version": "1.5.2",
+      "inputs": [
+        "total_debt@FY2023FY",
+        "stockholders_equity@FY2023FY",
+        "cash_and_equivalents@FY2023FY"
+      ],
+      "quality": "MEDIUM",
       "flags": [
-        "MISSING:total_debt"
+        "FORMULA:total_debt + stockholders_equity - cash_and_equivalents"
       ]
     },
     {
@@ -24604,7 +25004,7 @@
       "concept": null,
       "source": "VISION_UNIVERSE_DERIVED",
       "transformation": "FORMULA",
-      "formula_version": "1.2.0",
+      "formula_version": "1.5.2",
       "inputs": [
         "net_income@FY2023FY",
         "operating_cash_flow@FY2023FY",
@@ -24630,11 +25030,28 @@
       "metric": "ebitda",
       "fiscal_year": 2024,
       "fiscal_period": "FY",
-      "value": null,
-      "available": false,
-      "reason": "MISSING_INPUT",
+      "value": 73311000000.0,
+      "unit": "USD",
+      "period_start": "2024-01-01",
+      "period_end": "2024-12-31",
+      "available": true,
+      "available_from": "2026-02-18T21:06:52.000Z",
+      "filed": "2026-02-18",
+      "form": "10-K",
+      "accession": "0000034088-26-000045",
+      "concept": null,
+      "source": "VISION_UNIVERSE_DERIVED",
+      "transformation": "FORMULA",
+      "formula_version": "1.5.2",
+      "inputs": [
+        "pretax_income@FY2024FY",
+        "interest_expense@FY2024FY",
+        "depreciation_and_amortization@FY2024FY"
+      ],
+      "quality": "HIGH",
       "flags": [
-        "MISSING:operating_income"
+        "FORMULA:operating_income + depreciation_and_amortization (ohne operatives Ergebnis: pretax_income + interest_expense + depreciation_and_amortization)",
+        "EBIT_FROM_PRETAX"
       ]
     },
     {
@@ -24653,7 +25070,7 @@
       "concept": null,
       "source": "VISION_UNIVERSE_DERIVED",
       "transformation": "FORMULA",
-      "formula_version": "1.2.0",
+      "formula_version": "1.5.2",
       "inputs": [
         "operating_cash_flow@FY2024FY",
         "capital_expenditures@FY2024FY"
@@ -24667,33 +25084,79 @@
       "metric": "total_debt",
       "fiscal_year": 2024,
       "fiscal_period": "FY",
-      "value": null,
-      "available": false,
-      "reason": "MISSING_INPUT",
+      "value": 4955000000.0,
+      "unit": "USD",
+      "period_start": null,
+      "period_end": "2024-12-31",
+      "available": true,
+      "available_from": "2026-02-18T21:06:52.000Z",
+      "filed": "2026-02-18",
+      "form": "10-K",
+      "accession": "0000034088-26-000045",
+      "concept": null,
+      "source": "VISION_UNIVERSE_DERIVED",
+      "transformation": "FORMULA",
+      "formula_version": "1.5.2",
+      "inputs": [
+        "short_term_debt@FY2024FY"
+      ],
+      "quality": "MEDIUM",
       "flags": [
-        "MISSING:long_term_debt"
+        "FORMULA:long_term_debt + short_term_debt",
+        "ONE_SIDE_REPORTED:short_term_debt"
       ]
     },
     {
       "metric": "net_debt",
       "fiscal_year": 2024,
       "fiscal_period": "FY",
-      "value": null,
-      "available": false,
-      "reason": "MISSING_INPUT",
+      "value": -18232000000.0,
+      "unit": "USD",
+      "period_start": null,
+      "period_end": "2024-12-31",
+      "available": true,
+      "available_from": "2026-05-04T16:40:35.000Z",
+      "filed": "2026-05-04",
+      "form": "10-Q",
+      "accession": "0000034088-26-000067",
+      "concept": null,
+      "source": "VISION_UNIVERSE_DERIVED",
+      "transformation": "FORMULA",
+      "formula_version": "1.5.2",
+      "inputs": [
+        "total_debt@FY2024FY",
+        "cash_and_equivalents@FY2024FY"
+      ],
+      "quality": "MEDIUM",
       "flags": [
-        "MISSING:total_debt"
+        "FORMULA:total_debt - cash_and_equivalents - short_term_investments (falls gemeldet)"
       ]
     },
     {
       "metric": "invested_capital",
       "fiscal_year": 2024,
       "fiscal_period": "FY",
-      "value": null,
-      "available": false,
-      "reason": "MISSING_INPUT",
+      "value": 252374000000.0,
+      "unit": "USD",
+      "period_start": null,
+      "period_end": "2024-12-31",
+      "available": true,
+      "available_from": "2026-05-04T16:40:35.000Z",
+      "filed": "2026-05-04",
+      "form": "10-Q",
+      "accession": "0000034088-26-000067",
+      "concept": null,
+      "source": "VISION_UNIVERSE_DERIVED",
+      "transformation": "FORMULA",
+      "formula_version": "1.5.2",
+      "inputs": [
+        "total_debt@FY2024FY",
+        "stockholders_equity@FY2024FY",
+        "cash_and_equivalents@FY2024FY"
+      ],
+      "quality": "MEDIUM",
       "flags": [
-        "MISSING:total_debt"
+        "FORMULA:total_debt + stockholders_equity - cash_and_equivalents"
       ]
     },
     {
@@ -24712,7 +25175,7 @@
       "concept": null,
       "source": "VISION_UNIVERSE_DERIVED",
       "transformation": "FORMULA",
-      "formula_version": "1.2.0",
+      "formula_version": "1.5.2",
       "inputs": [
         "net_income@FY2024FY",
         "operating_cash_flow@FY2024FY",
@@ -24738,11 +25201,28 @@
       "metric": "ebitda",
       "fiscal_year": 2025,
       "fiscal_period": "FY",
-      "value": null,
-      "available": false,
-      "reason": "MISSING_INPUT",
+      "value": 67864000000.0,
+      "unit": "USD",
+      "period_start": "2025-01-01",
+      "period_end": "2025-12-31",
+      "available": true,
+      "available_from": "2026-02-18T21:06:52.000Z",
+      "filed": "2026-02-18",
+      "form": "10-K",
+      "accession": "0000034088-26-000045",
+      "concept": null,
+      "source": "VISION_UNIVERSE_DERIVED",
+      "transformation": "FORMULA",
+      "formula_version": "1.5.2",
+      "inputs": [
+        "pretax_income@FY2025FY",
+        "interest_expense@FY2025FY",
+        "depreciation_and_amortization@FY2025FY"
+      ],
+      "quality": "HIGH",
       "flags": [
-        "MISSING:operating_income"
+        "FORMULA:operating_income + depreciation_and_amortization (ohne operatives Ergebnis: pretax_income + interest_expense + depreciation_and_amortization)",
+        "EBIT_FROM_PRETAX"
       ]
     },
     {
@@ -24761,7 +25241,7 @@
       "concept": null,
       "source": "VISION_UNIVERSE_DERIVED",
       "transformation": "FORMULA",
-      "formula_version": "1.2.0",
+      "formula_version": "1.5.2",
       "inputs": [
         "operating_cash_flow@FY2025FY",
         "capital_expenditures@FY2025FY"
@@ -24775,33 +25255,79 @@
       "metric": "total_debt",
       "fiscal_year": 2025,
       "fiscal_period": "FY",
-      "value": null,
-      "available": false,
-      "reason": "MISSING_INPUT",
+      "value": 9296000000.0,
+      "unit": "USD",
+      "period_start": null,
+      "period_end": "2025-12-31",
+      "available": true,
+      "available_from": "2026-05-04T16:40:35.000Z",
+      "filed": "2026-05-04",
+      "form": "10-Q",
+      "accession": "0000034088-26-000067",
+      "concept": null,
+      "source": "VISION_UNIVERSE_DERIVED",
+      "transformation": "FORMULA",
+      "formula_version": "1.5.2",
+      "inputs": [
+        "short_term_debt@FY2025FY"
+      ],
+      "quality": "HIGH",
       "flags": [
-        "MISSING:long_term_debt"
+        "FORMULA:long_term_debt + short_term_debt",
+        "ONE_SIDE_REPORTED:short_term_debt"
       ]
     },
     {
       "metric": "net_debt",
       "fiscal_year": 2025,
       "fiscal_period": "FY",
-      "value": null,
-      "available": false,
-      "reason": "MISSING_INPUT",
+      "value": -1385000000.0,
+      "unit": "USD",
+      "period_start": null,
+      "period_end": "2025-12-31",
+      "available": true,
+      "available_from": "2026-05-04T16:40:35.000Z",
+      "filed": "2026-05-04",
+      "form": "10-Q",
+      "accession": "0000034088-26-000067",
+      "concept": null,
+      "source": "VISION_UNIVERSE_DERIVED",
+      "transformation": "FORMULA",
+      "formula_version": "1.5.2",
+      "inputs": [
+        "total_debt@FY2025FY",
+        "cash_and_equivalents@FY2025FY"
+      ],
+      "quality": "HIGH",
       "flags": [
-        "MISSING:total_debt"
+        "FORMULA:total_debt - cash_and_equivalents - short_term_investments (falls gemeldet)"
       ]
     },
     {
       "metric": "invested_capital",
       "fiscal_year": 2025,
       "fiscal_period": "FY",
-      "value": null,
-      "available": false,
-      "reason": "MISSING_INPUT",
+      "value": 258001000000.0,
+      "unit": "USD",
+      "period_start": null,
+      "period_end": "2025-12-31",
+      "available": true,
+      "available_from": "2026-05-04T16:40:35.000Z",
+      "filed": "2026-05-04",
+      "form": "10-Q",
+      "accession": "0000034088-26-000067",
+      "concept": null,
+      "source": "VISION_UNIVERSE_DERIVED",
+      "transformation": "FORMULA",
+      "formula_version": "1.5.2",
+      "inputs": [
+        "total_debt@FY2025FY",
+        "stockholders_equity@FY2025FY",
+        "cash_and_equivalents@FY2025FY"
+      ],
+      "quality": "MEDIUM",
       "flags": [
-        "MISSING:total_debt"
+        "FORMULA:total_debt + stockholders_equity - cash_and_equivalents"
       ]
     },
     {
@@ -24820,7 +25346,7 @@
       "concept": null,
       "source": "VISION_UNIVERSE_DERIVED",
       "transformation": "FORMULA",
-      "formula_version": "1.2.0",
+      "formula_version": "1.5.2",
       "inputs": [
         "net_income@FY2025FY",
         "operating_cash_flow@FY2025FY",
@@ -24850,7 +25376,7 @@
       "available": false,
       "reason": "MISSING_INPUT",
       "flags": [
-        "MISSING:operating_income"
+        "MISSING:pretax_income"
       ]
     },
     {
@@ -24923,11 +25449,28 @@
       "metric": "ebitda",
       "fiscal_year": 2022,
       "fiscal_period": "Q1",
-      "value": null,
-      "available": false,
-      "reason": "MISSING_INPUT",
+      "value": 17627000000.0,
+      "unit": "USD",
+      "period_start": "2022-01-01",
+      "period_end": "2022-03-31",
+      "available": true,
+      "available_from": "2023-05-02T17:24:25.000Z",
+      "filed": "2023-05-02",
+      "form": "10-Q",
+      "accession": "0000034088-23-000030",
+      "concept": null,
+      "source": "VISION_UNIVERSE_DERIVED",
+      "transformation": "FORMULA",
+      "formula_version": "1.5.2",
+      "inputs": [
+        "pretax_income@FY2022Q1",
+        "interest_expense@FY2022Q1",
+        "depreciation_and_amortization@FY2022Q1"
+      ],
+      "quality": "HIGH",
       "flags": [
-        "MISSING:operating_income"
+        "FORMULA:operating_income + depreciation_and_amortization (ohne operatives Ergebnis: pretax_income + interest_expense + depreciation_and_amortization)",
+        "EBIT_FROM_PRETAX"
       ]
     },
     {
@@ -24946,7 +25489,7 @@
       "concept": null,
       "source": "VISION_UNIVERSE_DERIVED",
       "transformation": "FORMULA",
-      "formula_version": "1.2.0",
+      "formula_version": "1.5.2",
       "inputs": [
         "operating_cash_flow@FY2022Q1",
         "capital_expenditures@FY2022Q1"
@@ -24960,33 +25503,79 @@
       "metric": "total_debt",
       "fiscal_year": 2022,
       "fiscal_period": "Q1",
-      "value": null,
-      "available": false,
-      "reason": "MISSING_INPUT",
+      "value": 4886000000.0,
+      "unit": "USD",
+      "period_start": null,
+      "period_end": "2022-03-31",
+      "available": true,
+      "available_from": "2022-05-04T16:42:03.000Z",
+      "filed": "2022-05-04",
+      "form": "10-Q",
+      "accession": "0000034088-22-000026",
+      "concept": null,
+      "source": "VISION_UNIVERSE_DERIVED",
+      "transformation": "FORMULA",
+      "formula_version": "1.5.2",
+      "inputs": [
+        "short_term_debt@FY2022Q1"
+      ],
+      "quality": "HIGH",
       "flags": [
-        "MISSING:long_term_debt"
+        "FORMULA:long_term_debt + short_term_debt",
+        "ONE_SIDE_REPORTED:short_term_debt"
       ]
     },
     {
       "metric": "net_debt",
       "fiscal_year": 2022,
       "fiscal_period": "Q1",
-      "value": null,
-      "available": false,
-      "reason": "MISSING_INPUT",
+      "value": -6188000000.0,
+      "unit": "USD",
+      "period_start": null,
+      "period_end": "2022-03-31",
+      "available": true,
+      "available_from": "2023-05-02T17:24:25.000Z",
+      "filed": "2023-05-02",
+      "form": "10-Q",
+      "accession": "0000034088-23-000030",
+      "concept": null,
+      "source": "VISION_UNIVERSE_DERIVED",
+      "transformation": "FORMULA",
+      "formula_version": "1.5.2",
+      "inputs": [
+        "total_debt@FY2022Q1",
+        "cash_and_equivalents@FY2022Q1"
+      ],
+      "quality": "HIGH",
       "flags": [
-        "MISSING:total_debt"
+        "FORMULA:total_debt - cash_and_equivalents - short_term_investments (falls gemeldet)"
       ]
     },
     {
       "metric": "invested_capital",
       "fiscal_year": 2022,
       "fiscal_period": "Q1",
-      "value": null,
-      "available": false,
-      "reason": "MISSING_INPUT",
+      "value": 170338000000.0,
+      "unit": "USD",
+      "period_start": null,
+      "period_end": "2022-03-31",
+      "available": true,
+      "available_from": "2023-08-01T14:44:12.000Z",
+      "filed": "2023-08-01",
+      "form": "10-Q",
+      "accession": "0000034088-23-000048",
+      "concept": null,
+      "source": "VISION_UNIVERSE_DERIVED",
+      "transformation": "FORMULA",
+      "formula_version": "1.5.2",
+      "inputs": [
+        "total_debt@FY2022Q1",
+        "stockholders_equity@FY2022Q1",
+        "cash_and_equivalents@FY2022Q1"
+      ],
+      "quality": "HIGH",
       "flags": [
-        "MISSING:total_debt"
+        "FORMULA:total_debt + stockholders_equity - cash_and_equivalents"
       ]
     },
     {
@@ -25005,7 +25594,7 @@
       "concept": null,
       "source": "VISION_UNIVERSE_DERIVED",
       "transformation": "FORMULA",
-      "formula_version": "1.2.0",
+      "formula_version": "1.5.2",
       "inputs": [
         "net_income@FY2022Q1",
         "operating_cash_flow@FY2022Q1",
@@ -25031,11 +25620,28 @@
       "metric": "ebitda",
       "fiscal_year": 2022,
       "fiscal_period": "Q2",
-      "value": null,
-      "available": false,
-      "reason": "MISSING_INPUT",
+      "value": 29578000000.0,
+      "unit": "USD",
+      "period_start": "2022-04-01",
+      "period_end": "2022-06-30",
+      "available": true,
+      "available_from": "2023-08-01T14:44:12.000Z",
+      "filed": "2023-08-01",
+      "form": "10-Q",
+      "accession": "0000034088-23-000048",
+      "concept": null,
+      "source": "VISION_UNIVERSE_DERIVED",
+      "transformation": "FORMULA",
+      "formula_version": "1.5.2",
+      "inputs": [
+        "pretax_income@FY2022Q2",
+        "interest_expense@FY2022Q2",
+        "depreciation_and_amortization@FY2022Q2"
+      ],
+      "quality": "HIGH",
       "flags": [
-        "MISSING:operating_income"
+        "FORMULA:operating_income + depreciation_and_amortization (ohne operatives Ergebnis: pretax_income + interest_expense + depreciation_and_amortization)",
+        "EBIT_FROM_PRETAX"
       ]
     },
     {
@@ -25054,7 +25660,7 @@
       "concept": null,
       "source": "VISION_UNIVERSE_DERIVED",
       "transformation": "FORMULA",
-      "formula_version": "1.2.0",
+      "formula_version": "1.5.2",
       "inputs": [
         "operating_cash_flow@FY2022Q2",
         "capital_expenditures@FY2022Q2"
@@ -25068,33 +25674,79 @@
       "metric": "total_debt",
       "fiscal_year": 2022,
       "fiscal_period": "Q2",
-      "value": null,
-      "available": false,
-      "reason": "MISSING_INPUT",
+      "value": 7367000000.0,
+      "unit": "USD",
+      "period_start": null,
+      "period_end": "2022-06-30",
+      "available": true,
+      "available_from": "2022-08-03T17:33:43.000Z",
+      "filed": "2022-08-03",
+      "form": "10-Q",
+      "accession": "0000034088-22-000051",
+      "concept": null,
+      "source": "VISION_UNIVERSE_DERIVED",
+      "transformation": "FORMULA",
+      "formula_version": "1.5.2",
+      "inputs": [
+        "short_term_debt@FY2022Q2"
+      ],
+      "quality": "HIGH",
       "flags": [
-        "MISSING:long_term_debt"
+        "FORMULA:long_term_debt + short_term_debt",
+        "ONE_SIDE_REPORTED:short_term_debt"
       ]
     },
     {
       "metric": "net_debt",
       "fiscal_year": 2022,
       "fiscal_period": "Q2",
-      "value": null,
-      "available": false,
-      "reason": "MISSING_INPUT",
+      "value": -11494000000.0,
+      "unit": "USD",
+      "period_start": null,
+      "period_end": "2022-06-30",
+      "available": true,
+      "available_from": "2023-08-01T14:44:12.000Z",
+      "filed": "2023-08-01",
+      "form": "10-Q",
+      "accession": "0000034088-23-000048",
+      "concept": null,
+      "source": "VISION_UNIVERSE_DERIVED",
+      "transformation": "FORMULA",
+      "formula_version": "1.5.2",
+      "inputs": [
+        "total_debt@FY2022Q2",
+        "cash_and_equivalents@FY2022Q2"
+      ],
+      "quality": "HIGH",
       "flags": [
-        "MISSING:total_debt"
+        "FORMULA:total_debt - cash_and_equivalents - short_term_investments (falls gemeldet)"
       ]
     },
     {
       "metric": "invested_capital",
       "fiscal_year": 2022,
       "fiscal_period": "Q2",
-      "value": null,
-      "available": false,
-      "reason": "MISSING_INPUT",
+      "value": 173014000000.0,
+      "unit": "USD",
+      "period_start": null,
+      "period_end": "2022-06-30",
+      "available": true,
+      "available_from": "2023-10-31T14:46:09.000Z",
+      "filed": "2023-10-31",
+      "form": "10-Q",
+      "accession": "0000034088-23-000056",
+      "concept": null,
+      "source": "VISION_UNIVERSE_DERIVED",
+      "transformation": "FORMULA",
+      "formula_version": "1.5.2",
+      "inputs": [
+        "total_debt@FY2022Q2",
+        "stockholders_equity@FY2022Q2",
+        "cash_and_equivalents@FY2022Q2"
+      ],
+      "quality": "HIGH",
       "flags": [
-        "MISSING:total_debt"
+        "FORMULA:total_debt + stockholders_equity - cash_and_equivalents"
       ]
     },
     {
@@ -25113,7 +25765,7 @@
       "concept": null,
       "source": "VISION_UNIVERSE_DERIVED",
       "transformation": "FORMULA",
-      "formula_version": "1.2.0",
+      "formula_version": "1.5.2",
       "inputs": [
         "net_income@FY2022Q2",
         "operating_cash_flow@FY2022Q2",
@@ -25139,11 +25791,28 @@
       "metric": "ebitda",
       "fiscal_year": 2022,
       "fiscal_period": "Q3",
-      "value": null,
-      "available": false,
-      "reason": "MISSING_INPUT",
+      "value": 31273000000.0,
+      "unit": "USD",
+      "period_start": "2022-07-01",
+      "period_end": "2022-09-30",
+      "available": true,
+      "available_from": "2023-10-31T14:46:09.000Z",
+      "filed": "2023-10-31",
+      "form": "10-Q",
+      "accession": "0000034088-23-000056",
+      "concept": null,
+      "source": "VISION_UNIVERSE_DERIVED",
+      "transformation": "FORMULA",
+      "formula_version": "1.5.2",
+      "inputs": [
+        "pretax_income@FY2022Q3",
+        "interest_expense@FY2022Q3",
+        "depreciation_and_amortization@FY2022Q3"
+      ],
+      "quality": "HIGH",
       "flags": [
-        "MISSING:operating_income"
+        "FORMULA:operating_income + depreciation_and_amortization (ohne operatives Ergebnis: pretax_income + interest_expense + depreciation_and_amortization)",
+        "EBIT_FROM_PRETAX"
       ]
     },
     {
@@ -25162,7 +25831,7 @@
       "concept": null,
       "source": "VISION_UNIVERSE_DERIVED",
       "transformation": "FORMULA",
-      "formula_version": "1.2.0",
+      "formula_version": "1.5.2",
       "inputs": [
         "operating_cash_flow@FY2022Q3",
         "capital_expenditures@FY2022Q3"
@@ -25176,33 +25845,79 @@
       "metric": "total_debt",
       "fiscal_year": 2022,
       "fiscal_period": "Q3",
-      "value": null,
-      "available": false,
-      "reason": "MISSING_INPUT",
+      "value": 6182000000.0,
+      "unit": "USD",
+      "period_start": null,
+      "period_end": "2022-09-30",
+      "available": true,
+      "available_from": "2022-11-02T18:07:49.000Z",
+      "filed": "2022-11-02",
+      "form": "10-Q",
+      "accession": "0000034088-22-000064",
+      "concept": null,
+      "source": "VISION_UNIVERSE_DERIVED",
+      "transformation": "FORMULA",
+      "formula_version": "1.5.2",
+      "inputs": [
+        "short_term_debt@FY2022Q3"
+      ],
+      "quality": "HIGH",
       "flags": [
-        "MISSING:long_term_debt"
+        "FORMULA:long_term_debt + short_term_debt",
+        "ONE_SIDE_REPORTED:short_term_debt"
       ]
     },
     {
       "metric": "net_debt",
       "fiscal_year": 2022,
       "fiscal_period": "Q3",
-      "value": null,
-      "available": false,
-      "reason": "MISSING_INPUT",
+      "value": -24282000000.0,
+      "unit": "USD",
+      "period_start": null,
+      "period_end": "2022-09-30",
+      "available": true,
+      "available_from": "2023-10-31T14:46:09.000Z",
+      "filed": "2023-10-31",
+      "form": "10-Q",
+      "accession": "0000034088-23-000056",
+      "concept": null,
+      "source": "VISION_UNIVERSE_DERIVED",
+      "transformation": "FORMULA",
+      "formula_version": "1.5.2",
+      "inputs": [
+        "total_debt@FY2022Q3",
+        "cash_and_equivalents@FY2022Q3"
+      ],
+      "quality": "HIGH",
       "flags": [
-        "MISSING:total_debt"
+        "FORMULA:total_debt - cash_and_equivalents - short_term_investments (falls gemeldet)"
       ]
     },
     {
       "metric": "invested_capital",
       "fiscal_year": 2022,
       "fiscal_period": "Q3",
-      "value": null,
-      "available": false,
-      "reason": "MISSING_INPUT",
+      "value": 168761000000.0,
+      "unit": "USD",
+      "period_start": null,
+      "period_end": "2022-09-30",
+      "available": true,
+      "available_from": "2023-10-31T14:46:09.000Z",
+      "filed": "2023-10-31",
+      "form": "10-Q",
+      "accession": "0000034088-23-000056",
+      "concept": null,
+      "source": "VISION_UNIVERSE_DERIVED",
+      "transformation": "FORMULA",
+      "formula_version": "1.5.2",
+      "inputs": [
+        "total_debt@FY2022Q3",
+        "stockholders_equity@FY2022Q3",
+        "cash_and_equivalents@FY2022Q3"
+      ],
+      "quality": "HIGH",
       "flags": [
-        "MISSING:total_debt"
+        "FORMULA:total_debt + stockholders_equity - cash_and_equivalents"
       ]
     },
     {
@@ -25221,7 +25936,7 @@
       "concept": null,
       "source": "VISION_UNIVERSE_DERIVED",
       "transformation": "FORMULA",
-      "formula_version": "1.2.0",
+      "formula_version": "1.5.2",
       "inputs": [
         "net_income@FY2022Q3",
         "operating_cash_flow@FY2022Q3",
@@ -25247,11 +25962,28 @@
       "metric": "ebitda",
       "fiscal_year": 2022,
       "fiscal_period": "Q4",
-      "value": null,
-      "available": false,
-      "reason": "MISSING_INPUT",
+      "value": 24113000000.0,
+      "unit": "USD",
+      "period_start": "2022-01-01",
+      "period_end": "2022-12-31",
+      "available": true,
+      "available_from": "2025-02-19T21:39:37.000Z",
+      "filed": "2025-02-19",
+      "form": "10-K",
+      "accession": "0000034088-25-000010",
+      "concept": null,
+      "source": "VISION_UNIVERSE_DERIVED",
+      "transformation": "FORMULA",
+      "formula_version": "1.5.2",
+      "inputs": [
+        "pretax_income@FY2022Q4",
+        "interest_expense@FY2022Q4",
+        "depreciation_and_amortization@FY2022Q4"
+      ],
+      "quality": "HIGH",
       "flags": [
-        "MISSING:operating_income"
+        "FORMULA:operating_income + depreciation_and_amortization (ohne operatives Ergebnis: pretax_income + interest_expense + depreciation_and_amortization)",
+        "EBIT_FROM_PRETAX"
       ]
     },
     {
@@ -25270,7 +26002,7 @@
       "concept": null,
       "source": "VISION_UNIVERSE_DERIVED",
       "transformation": "FORMULA",
-      "formula_version": "1.2.0",
+      "formula_version": "1.5.2",
       "inputs": [
         "operating_cash_flow@FY2022Q4",
         "capital_expenditures@FY2022Q4"
@@ -25284,33 +26016,79 @@
       "metric": "total_debt",
       "fiscal_year": 2022,
       "fiscal_period": "Q4",
-      "value": null,
-      "available": false,
-      "reason": "MISSING_INPUT",
+      "value": 634000000.0,
+      "unit": "USD",
+      "period_start": null,
+      "period_end": "2022-12-31",
+      "available": true,
+      "available_from": "2024-02-28T21:37:18.000Z",
+      "filed": "2024-02-28",
+      "form": "10-K",
+      "accession": "0000034088-24-000018",
+      "concept": null,
+      "source": "VISION_UNIVERSE_DERIVED",
+      "transformation": "FORMULA",
+      "formula_version": "1.5.2",
+      "inputs": [
+        "short_term_debt@FY2022Q4"
+      ],
+      "quality": "MEDIUM",
       "flags": [
-        "MISSING:long_term_debt"
+        "FORMULA:long_term_debt + short_term_debt",
+        "ONE_SIDE_REPORTED:short_term_debt"
       ]
     },
     {
       "metric": "net_debt",
       "fiscal_year": 2022,
       "fiscal_period": "Q4",
-      "value": null,
-      "available": false,
-      "reason": "MISSING_INPUT",
+      "value": -29031000000.0,
+      "unit": "USD",
+      "period_start": null,
+      "period_end": "2022-12-31",
+      "available": true,
+      "available_from": "2026-02-18T21:06:52.000Z",
+      "filed": "2026-02-18",
+      "form": "10-K",
+      "accession": "0000034088-26-000045",
+      "concept": null,
+      "source": "VISION_UNIVERSE_DERIVED",
+      "transformation": "FORMULA",
+      "formula_version": "1.5.2",
+      "inputs": [
+        "total_debt@FY2022Q4",
+        "cash_and_equivalents@FY2022Q4"
+      ],
+      "quality": "MEDIUM",
       "flags": [
-        "MISSING:total_debt"
+        "FORMULA:total_debt - cash_and_equivalents - short_term_investments (falls gemeldet)"
       ]
     },
     {
       "metric": "invested_capital",
       "fiscal_year": 2022,
       "fiscal_period": "Q4",
-      "value": null,
-      "available": false,
-      "reason": "MISSING_INPUT",
+      "value": 173442000000.0,
+      "unit": "USD",
+      "period_start": null,
+      "period_end": "2022-12-31",
+      "available": true,
+      "available_from": "2026-02-18T21:06:52.000Z",
+      "filed": "2026-02-18",
+      "form": "10-K",
+      "accession": "0000034088-26-000045",
+      "concept": null,
+      "source": "VISION_UNIVERSE_DERIVED",
+      "transformation": "FORMULA",
+      "formula_version": "1.5.2",
+      "inputs": [
+        "total_debt@FY2022Q4",
+        "stockholders_equity@FY2022Q4",
+        "cash_and_equivalents@FY2022Q4"
+      ],
+      "quality": "MEDIUM",
       "flags": [
-        "MISSING:total_debt"
+        "FORMULA:total_debt + stockholders_equity - cash_and_equivalents"
       ]
     },
     {
@@ -25329,7 +26107,7 @@
       "concept": null,
       "source": "VISION_UNIVERSE_DERIVED",
       "transformation": "FORMULA",
-      "formula_version": "1.2.0",
+      "formula_version": "1.5.2",
       "inputs": [
         "net_income@FY2022Q4",
         "operating_cash_flow@FY2022Q4",
@@ -25355,11 +26133,28 @@
       "metric": "ebitda",
       "fiscal_year": 2023,
       "fiscal_period": "Q1",
-      "value": null,
-      "available": false,
-      "reason": "MISSING_INPUT",
+      "value": 21206000000.0,
+      "unit": "USD",
+      "period_start": "2023-01-01",
+      "period_end": "2023-03-31",
+      "available": true,
+      "available_from": "2024-04-29T17:11:41.000Z",
+      "filed": "2024-04-29",
+      "form": "10-Q",
+      "accession": "0000034088-24-000029",
+      "concept": null,
+      "source": "VISION_UNIVERSE_DERIVED",
+      "transformation": "FORMULA",
+      "formula_version": "1.5.2",
+      "inputs": [
+        "pretax_income@FY2023Q1",
+        "interest_expense@FY2023Q1",
+        "depreciation_and_amortization@FY2023Q1"
+      ],
+      "quality": "HIGH",
       "flags": [
-        "MISSING:operating_income"
+        "FORMULA:operating_income + depreciation_and_amortization (ohne operatives Ergebnis: pretax_income + interest_expense + depreciation_and_amortization)",
+        "EBIT_FROM_PRETAX"
       ]
     },
     {
@@ -25378,7 +26173,7 @@
       "concept": null,
       "source": "VISION_UNIVERSE_DERIVED",
       "transformation": "FORMULA",
-      "formula_version": "1.2.0",
+      "formula_version": "1.5.2",
       "inputs": [
         "operating_cash_flow@FY2023Q1",
         "capital_expenditures@FY2023Q1"
@@ -25392,33 +26187,79 @@
       "metric": "total_debt",
       "fiscal_year": 2023,
       "fiscal_period": "Q1",
-      "value": null,
-      "available": false,
-      "reason": "MISSING_INPUT",
+      "value": 2296000000.0,
+      "unit": "USD",
+      "period_start": null,
+      "period_end": "2023-03-31",
+      "available": true,
+      "available_from": "2023-05-02T17:24:25.000Z",
+      "filed": "2023-05-02",
+      "form": "10-Q",
+      "accession": "0000034088-23-000030",
+      "concept": null,
+      "source": "VISION_UNIVERSE_DERIVED",
+      "transformation": "FORMULA",
+      "formula_version": "1.5.2",
+      "inputs": [
+        "short_term_debt@FY2023Q1"
+      ],
+      "quality": "HIGH",
       "flags": [
-        "MISSING:long_term_debt"
+        "FORMULA:long_term_debt + short_term_debt",
+        "ONE_SIDE_REPORTED:short_term_debt"
       ]
     },
     {
       "metric": "net_debt",
       "fiscal_year": 2023,
       "fiscal_period": "Q1",
-      "value": null,
-      "available": false,
-      "reason": "MISSING_INPUT",
+      "value": -30380000000.0,
+      "unit": "USD",
+      "period_start": null,
+      "period_end": "2023-03-31",
+      "available": true,
+      "available_from": "2024-04-29T17:11:41.000Z",
+      "filed": "2024-04-29",
+      "form": "10-Q",
+      "accession": "0000034088-24-000029",
+      "concept": null,
+      "source": "VISION_UNIVERSE_DERIVED",
+      "transformation": "FORMULA",
+      "formula_version": "1.5.2",
+      "inputs": [
+        "total_debt@FY2023Q1",
+        "cash_and_equivalents@FY2023Q1"
+      ],
+      "quality": "HIGH",
       "flags": [
-        "MISSING:total_debt"
+        "FORMULA:total_debt - cash_and_equivalents - short_term_investments (falls gemeldet)"
       ]
     },
     {
       "metric": "invested_capital",
       "fiscal_year": 2023,
       "fiscal_period": "Q1",
-      "value": null,
-      "available": false,
-      "reason": "MISSING_INPUT",
+      "value": 176034000000.0,
+      "unit": "USD",
+      "period_start": null,
+      "period_end": "2023-03-31",
+      "available": true,
+      "available_from": "2024-08-05T17:15:44.000Z",
+      "filed": "2024-08-05",
+      "form": "10-Q",
+      "accession": "0000034088-24-000050",
+      "concept": null,
+      "source": "VISION_UNIVERSE_DERIVED",
+      "transformation": "FORMULA",
+      "formula_version": "1.5.2",
+      "inputs": [
+        "total_debt@FY2023Q1",
+        "stockholders_equity@FY2023Q1",
+        "cash_and_equivalents@FY2023Q1"
+      ],
+      "quality": "HIGH",
       "flags": [
-        "MISSING:total_debt"
+        "FORMULA:total_debt + stockholders_equity - cash_and_equivalents"
       ]
     },
     {
@@ -25437,7 +26278,7 @@
       "concept": null,
       "source": "VISION_UNIVERSE_DERIVED",
       "transformation": "FORMULA",
-      "formula_version": "1.2.0",
+      "formula_version": "1.5.2",
       "inputs": [
         "net_income@FY2023Q1",
         "operating_cash_flow@FY2023Q1",
@@ -25463,11 +26304,28 @@
       "metric": "ebitda",
       "fiscal_year": 2023,
       "fiscal_period": "Q2",
-      "value": null,
-      "available": false,
-      "reason": "MISSING_INPUT",
+      "value": 16147000000.0,
+      "unit": "USD",
+      "period_start": "2023-04-01",
+      "period_end": "2023-06-30",
+      "available": true,
+      "available_from": "2024-08-05T17:15:44.000Z",
+      "filed": "2024-08-05",
+      "form": "10-Q",
+      "accession": "0000034088-24-000050",
+      "concept": null,
+      "source": "VISION_UNIVERSE_DERIVED",
+      "transformation": "FORMULA",
+      "formula_version": "1.5.2",
+      "inputs": [
+        "pretax_income@FY2023Q2",
+        "interest_expense@FY2023Q2",
+        "depreciation_and_amortization@FY2023Q2"
+      ],
+      "quality": "HIGH",
       "flags": [
-        "MISSING:operating_income"
+        "FORMULA:operating_income + depreciation_and_amortization (ohne operatives Ergebnis: pretax_income + interest_expense + depreciation_and_amortization)",
+        "EBIT_FROM_PRETAX"
       ]
     },
     {
@@ -25486,7 +26344,7 @@
       "concept": null,
       "source": "VISION_UNIVERSE_DERIVED",
       "transformation": "FORMULA",
-      "formula_version": "1.2.0",
+      "formula_version": "1.5.2",
       "inputs": [
         "operating_cash_flow@FY2023Q2",
         "capital_expenditures@FY2023Q2"
@@ -25500,33 +26358,79 @@
       "metric": "total_debt",
       "fiscal_year": 2023,
       "fiscal_period": "Q2",
-      "value": null,
-      "available": false,
-      "reason": "MISSING_INPUT",
+      "value": 3929000000.0,
+      "unit": "USD",
+      "period_start": null,
+      "period_end": "2023-06-30",
+      "available": true,
+      "available_from": "2023-08-01T14:44:12.000Z",
+      "filed": "2023-08-01",
+      "form": "10-Q",
+      "accession": "0000034088-23-000048",
+      "concept": null,
+      "source": "VISION_UNIVERSE_DERIVED",
+      "transformation": "FORMULA",
+      "formula_version": "1.5.2",
+      "inputs": [
+        "short_term_debt@FY2023Q2"
+      ],
+      "quality": "HIGH",
       "flags": [
-        "MISSING:long_term_debt"
+        "FORMULA:long_term_debt + short_term_debt",
+        "ONE_SIDE_REPORTED:short_term_debt"
       ]
     },
     {
       "metric": "net_debt",
       "fiscal_year": 2023,
       "fiscal_period": "Q2",
-      "value": null,
-      "available": false,
-      "reason": "MISSING_INPUT",
+      "value": -25628000000.0,
+      "unit": "USD",
+      "period_start": null,
+      "period_end": "2023-06-30",
+      "available": true,
+      "available_from": "2024-08-05T17:15:44.000Z",
+      "filed": "2024-08-05",
+      "form": "10-Q",
+      "accession": "0000034088-24-000050",
+      "concept": null,
+      "source": "VISION_UNIVERSE_DERIVED",
+      "transformation": "FORMULA",
+      "formula_version": "1.5.2",
+      "inputs": [
+        "total_debt@FY2023Q2",
+        "cash_and_equivalents@FY2023Q2"
+      ],
+      "quality": "HIGH",
       "flags": [
-        "MISSING:total_debt"
+        "FORMULA:total_debt - cash_and_equivalents - short_term_investments (falls gemeldet)"
       ]
     },
     {
       "metric": "invested_capital",
       "fiscal_year": 2023,
       "fiscal_period": "Q2",
-      "value": null,
-      "available": false,
-      "reason": "MISSING_INPUT",
+      "value": 181369000000.0,
+      "unit": "USD",
+      "period_start": null,
+      "period_end": "2023-06-30",
+      "available": true,
+      "available_from": "2024-11-04T17:56:10.000Z",
+      "filed": "2024-11-04",
+      "form": "10-Q",
+      "accession": "0000034088-24-000068",
+      "concept": null,
+      "source": "VISION_UNIVERSE_DERIVED",
+      "transformation": "FORMULA",
+      "formula_version": "1.5.2",
+      "inputs": [
+        "total_debt@FY2023Q2",
+        "stockholders_equity@FY2023Q2",
+        "cash_and_equivalents@FY2023Q2"
+      ],
+      "quality": "HIGH",
       "flags": [
-        "MISSING:total_debt"
+        "FORMULA:total_debt + stockholders_equity - cash_and_equivalents"
       ]
     },
     {
@@ -25545,7 +26449,7 @@
       "concept": null,
       "source": "VISION_UNIVERSE_DERIVED",
       "transformation": "FORMULA",
-      "formula_version": "1.2.0",
+      "formula_version": "1.5.2",
       "inputs": [
         "net_income@FY2023Q2",
         "operating_cash_flow@FY2023Q2",
@@ -25571,11 +26475,28 @@
       "metric": "ebitda",
       "fiscal_year": 2023,
       "fiscal_period": "Q3",
-      "value": null,
-      "available": false,
-      "reason": "MISSING_INPUT",
+      "value": 18283000000.0,
+      "unit": "USD",
+      "period_start": "2023-07-01",
+      "period_end": "2023-09-30",
+      "available": true,
+      "available_from": "2024-11-04T17:56:10.000Z",
+      "filed": "2024-11-04",
+      "form": "10-Q",
+      "accession": "0000034088-24-000068",
+      "concept": null,
+      "source": "VISION_UNIVERSE_DERIVED",
+      "transformation": "FORMULA",
+      "formula_version": "1.5.2",
+      "inputs": [
+        "pretax_income@FY2023Q3",
+        "interest_expense@FY2023Q3",
+        "depreciation_and_amortization@FY2023Q3"
+      ],
+      "quality": "HIGH",
       "flags": [
-        "MISSING:operating_income"
+        "FORMULA:operating_income + depreciation_and_amortization (ohne operatives Ergebnis: pretax_income + interest_expense + depreciation_and_amortization)",
+        "EBIT_FROM_PRETAX"
       ]
     },
     {
@@ -25594,7 +26515,7 @@
       "concept": null,
       "source": "VISION_UNIVERSE_DERIVED",
       "transformation": "FORMULA",
-      "formula_version": "1.2.0",
+      "formula_version": "1.5.2",
       "inputs": [
         "operating_cash_flow@FY2023Q3",
         "capital_expenditures@FY2023Q3"
@@ -25608,33 +26529,79 @@
       "metric": "total_debt",
       "fiscal_year": 2023,
       "fiscal_period": "Q3",
-      "value": null,
-      "available": false,
-      "reason": "MISSING_INPUT",
+      "value": 4743000000.0,
+      "unit": "USD",
+      "period_start": null,
+      "period_end": "2023-09-30",
+      "available": true,
+      "available_from": "2023-10-31T14:46:09.000Z",
+      "filed": "2023-10-31",
+      "form": "10-Q",
+      "accession": "0000034088-23-000056",
+      "concept": null,
+      "source": "VISION_UNIVERSE_DERIVED",
+      "transformation": "FORMULA",
+      "formula_version": "1.5.2",
+      "inputs": [
+        "short_term_debt@FY2023Q3"
+      ],
+      "quality": "HIGH",
       "flags": [
-        "MISSING:long_term_debt"
+        "FORMULA:long_term_debt + short_term_debt",
+        "ONE_SIDE_REPORTED:short_term_debt"
       ]
     },
     {
       "metric": "net_debt",
       "fiscal_year": 2023,
       "fiscal_period": "Q3",
-      "value": null,
-      "available": false,
-      "reason": "MISSING_INPUT",
+      "value": -28230000000.0,
+      "unit": "USD",
+      "period_start": null,
+      "period_end": "2023-09-30",
+      "available": true,
+      "available_from": "2024-11-04T17:56:10.000Z",
+      "filed": "2024-11-04",
+      "form": "10-Q",
+      "accession": "0000034088-24-000068",
+      "concept": null,
+      "source": "VISION_UNIVERSE_DERIVED",
+      "transformation": "FORMULA",
+      "formula_version": "1.5.2",
+      "inputs": [
+        "total_debt@FY2023Q3",
+        "cash_and_equivalents@FY2023Q3"
+      ],
+      "quality": "HIGH",
       "flags": [
-        "MISSING:total_debt"
+        "FORMULA:total_debt - cash_and_equivalents - short_term_investments (falls gemeldet)"
       ]
     },
     {
       "metric": "invested_capital",
       "fiscal_year": 2023,
       "fiscal_period": "Q3",
-      "value": null,
-      "available": false,
-      "reason": "MISSING_INPUT",
+      "value": 179303000000.0,
+      "unit": "USD",
+      "period_start": null,
+      "period_end": "2023-09-30",
+      "available": true,
+      "available_from": "2024-11-04T17:56:10.000Z",
+      "filed": "2024-11-04",
+      "form": "10-Q",
+      "accession": "0000034088-24-000068",
+      "concept": null,
+      "source": "VISION_UNIVERSE_DERIVED",
+      "transformation": "FORMULA",
+      "formula_version": "1.5.2",
+      "inputs": [
+        "total_debt@FY2023Q3",
+        "stockholders_equity@FY2023Q3",
+        "cash_and_equivalents@FY2023Q3"
+      ],
+      "quality": "HIGH",
       "flags": [
-        "MISSING:total_debt"
+        "FORMULA:total_debt + stockholders_equity - cash_and_equivalents"
       ]
     },
     {
@@ -25653,7 +26620,7 @@
       "concept": null,
       "source": "VISION_UNIVERSE_DERIVED",
       "transformation": "FORMULA",
-      "formula_version": "1.2.0",
+      "formula_version": "1.5.2",
       "inputs": [
         "net_income@FY2023Q3",
         "operating_cash_flow@FY2023Q3",
@@ -25679,11 +26646,28 @@
       "metric": "ebitda",
       "fiscal_year": 2023,
       "fiscal_period": "Q4",
-      "value": null,
-      "available": false,
-      "reason": "MISSING_INPUT",
+      "value": 18637000000.0,
+      "unit": "USD",
+      "period_start": "2023-01-01",
+      "period_end": "2023-12-31",
+      "available": true,
+      "available_from": "2026-02-18T21:06:52.000Z",
+      "filed": "2026-02-18",
+      "form": "10-K",
+      "accession": "0000034088-26-000045",
+      "concept": null,
+      "source": "VISION_UNIVERSE_DERIVED",
+      "transformation": "FORMULA",
+      "formula_version": "1.5.2",
+      "inputs": [
+        "pretax_income@FY2023Q4",
+        "interest_expense@FY2023Q4",
+        "depreciation_and_amortization@FY2023Q4"
+      ],
+      "quality": "HIGH",
       "flags": [
-        "MISSING:operating_income"
+        "FORMULA:operating_income + depreciation_and_amortization (ohne operatives Ergebnis: pretax_income + interest_expense + depreciation_and_amortization)",
+        "EBIT_FROM_PRETAX"
       ]
     },
     {
@@ -25702,7 +26686,7 @@
       "concept": null,
       "source": "VISION_UNIVERSE_DERIVED",
       "transformation": "FORMULA",
-      "formula_version": "1.2.0",
+      "formula_version": "1.5.2",
       "inputs": [
         "operating_cash_flow@FY2023Q4",
         "capital_expenditures@FY2023Q4"
@@ -25716,33 +26700,79 @@
       "metric": "total_debt",
       "fiscal_year": 2023,
       "fiscal_period": "Q4",
-      "value": null,
-      "available": false,
-      "reason": "MISSING_INPUT",
+      "value": 4090000000.0,
+      "unit": "USD",
+      "period_start": null,
+      "period_end": "2023-12-31",
+      "available": true,
+      "available_from": "2025-02-19T21:39:37.000Z",
+      "filed": "2025-02-19",
+      "form": "10-K",
+      "accession": "0000034088-25-000010",
+      "concept": null,
+      "source": "VISION_UNIVERSE_DERIVED",
+      "transformation": "FORMULA",
+      "formula_version": "1.5.2",
+      "inputs": [
+        "short_term_debt@FY2023Q4"
+      ],
+      "quality": "MEDIUM",
       "flags": [
-        "MISSING:long_term_debt"
+        "FORMULA:long_term_debt + short_term_debt",
+        "ONE_SIDE_REPORTED:short_term_debt"
       ]
     },
     {
       "metric": "net_debt",
       "fiscal_year": 2023,
       "fiscal_period": "Q4",
-      "value": null,
-      "available": false,
-      "reason": "MISSING_INPUT",
+      "value": -27478000000.0,
+      "unit": "USD",
+      "period_start": null,
+      "period_end": "2023-12-31",
+      "available": true,
+      "available_from": "2026-02-18T21:06:52.000Z",
+      "filed": "2026-02-18",
+      "form": "10-K",
+      "accession": "0000034088-26-000045",
+      "concept": null,
+      "source": "VISION_UNIVERSE_DERIVED",
+      "transformation": "FORMULA",
+      "formula_version": "1.5.2",
+      "inputs": [
+        "total_debt@FY2023Q4",
+        "cash_and_equivalents@FY2023Q4"
+      ],
+      "quality": "MEDIUM",
       "flags": [
-        "MISSING:total_debt"
+        "FORMULA:total_debt - cash_and_equivalents - short_term_investments (falls gemeldet)"
       ]
     },
     {
       "metric": "invested_capital",
       "fiscal_year": 2023,
       "fiscal_period": "Q4",
-      "value": null,
-      "available": false,
-      "reason": "MISSING_INPUT",
+      "value": 185060000000.0,
+      "unit": "USD",
+      "period_start": null,
+      "period_end": "2023-12-31",
+      "available": true,
+      "available_from": "2026-02-18T21:06:52.000Z",
+      "filed": "2026-02-18",
+      "form": "10-K",
+      "accession": "0000034088-26-000045",
+      "concept": null,
+      "source": "VISION_UNIVERSE_DERIVED",
+      "transformation": "FORMULA",
+      "formula_version": "1.5.2",
+      "inputs": [
+        "total_debt@FY2023Q4",
+        "stockholders_equity@FY2023Q4",
+        "cash_and_equivalents@FY2023Q4"
+      ],
+      "quality": "MEDIUM",
       "flags": [
-        "MISSING:total_debt"
+        "FORMULA:total_debt + stockholders_equity - cash_and_equivalents"
       ]
     },
     {
@@ -25761,7 +26791,7 @@
       "concept": null,
       "source": "VISION_UNIVERSE_DERIVED",
       "transformation": "FORMULA",
-      "formula_version": "1.2.0",
+      "formula_version": "1.5.2",
       "inputs": [
         "net_income@FY2023Q4",
         "operating_cash_flow@FY2023Q4",
@@ -25787,11 +26817,28 @@
       "metric": "ebitda",
       "fiscal_year": 2024,
       "fiscal_period": "Q1",
-      "value": null,
-      "available": false,
-      "reason": "MISSING_INPUT",
+      "value": 17402000000.0,
+      "unit": "USD",
+      "period_start": "2024-01-01",
+      "period_end": "2024-03-31",
+      "available": true,
+      "available_from": "2025-05-05T16:41:41.000Z",
+      "filed": "2025-05-05",
+      "form": "10-Q",
+      "accession": "0000034088-25-000024",
+      "concept": null,
+      "source": "VISION_UNIVERSE_DERIVED",
+      "transformation": "FORMULA",
+      "formula_version": "1.5.2",
+      "inputs": [
+        "pretax_income@FY2024Q1",
+        "interest_expense@FY2024Q1",
+        "depreciation_and_amortization@FY2024Q1"
+      ],
+      "quality": "HIGH",
       "flags": [
-        "MISSING:operating_income"
+        "FORMULA:operating_income + depreciation_and_amortization (ohne operatives Ergebnis: pretax_income + interest_expense + depreciation_and_amortization)",
+        "EBIT_FROM_PRETAX"
       ]
     },
     {
@@ -25810,7 +26857,7 @@
       "concept": null,
       "source": "VISION_UNIVERSE_DERIVED",
       "transformation": "FORMULA",
-      "formula_version": "1.2.0",
+      "formula_version": "1.5.2",
       "inputs": [
         "operating_cash_flow@FY2024Q1",
         "capital_expenditures@FY2024Q1"
@@ -25824,33 +26871,79 @@
       "metric": "total_debt",
       "fiscal_year": 2024,
       "fiscal_period": "Q1",
-      "value": null,
-      "available": false,
-      "reason": "MISSING_INPUT",
+      "value": 8227000000.0,
+      "unit": "USD",
+      "period_start": null,
+      "period_end": "2024-03-31",
+      "available": true,
+      "available_from": "2024-04-29T17:11:41.000Z",
+      "filed": "2024-04-29",
+      "form": "10-Q",
+      "accession": "0000034088-24-000029",
+      "concept": null,
+      "source": "VISION_UNIVERSE_DERIVED",
+      "transformation": "FORMULA",
+      "formula_version": "1.5.2",
+      "inputs": [
+        "short_term_debt@FY2024Q1"
+      ],
+      "quality": "HIGH",
       "flags": [
-        "MISSING:long_term_debt"
+        "FORMULA:long_term_debt + short_term_debt",
+        "ONE_SIDE_REPORTED:short_term_debt"
       ]
     },
     {
       "metric": "net_debt",
       "fiscal_year": 2024,
       "fiscal_period": "Q1",
-      "value": null,
-      "available": false,
-      "reason": "MISSING_INPUT",
+      "value": -25122000000.0,
+      "unit": "USD",
+      "period_start": null,
+      "period_end": "2024-03-31",
+      "available": true,
+      "available_from": "2025-05-05T16:41:41.000Z",
+      "filed": "2025-05-05",
+      "form": "10-Q",
+      "accession": "0000034088-25-000024",
+      "concept": null,
+      "source": "VISION_UNIVERSE_DERIVED",
+      "transformation": "FORMULA",
+      "formula_version": "1.5.2",
+      "inputs": [
+        "total_debt@FY2024Q1",
+        "cash_and_equivalents@FY2024Q1"
+      ],
+      "quality": "HIGH",
       "flags": [
-        "MISSING:total_debt"
+        "FORMULA:total_debt - cash_and_equivalents - short_term_investments (falls gemeldet)"
       ]
     },
     {
       "metric": "invested_capital",
       "fiscal_year": 2024,
       "fiscal_period": "Q1",
-      "value": null,
-      "available": false,
-      "reason": "MISSING_INPUT",
+      "value": 187930000000.0,
+      "unit": "USD",
+      "period_start": null,
+      "period_end": "2024-03-31",
+      "available": true,
+      "available_from": "2025-08-04T16:47:59.000Z",
+      "filed": "2025-08-04",
+      "form": "10-Q",
+      "accession": "0000034088-25-000042",
+      "concept": null,
+      "source": "VISION_UNIVERSE_DERIVED",
+      "transformation": "FORMULA",
+      "formula_version": "1.5.2",
+      "inputs": [
+        "total_debt@FY2024Q1",
+        "stockholders_equity@FY2024Q1",
+        "cash_and_equivalents@FY2024Q1"
+      ],
+      "quality": "HIGH",
       "flags": [
-        "MISSING:total_debt"
+        "FORMULA:total_debt + stockholders_equity - cash_and_equivalents"
       ]
     },
     {
@@ -25869,7 +26962,7 @@
       "concept": null,
       "source": "VISION_UNIVERSE_DERIVED",
       "transformation": "FORMULA",
-      "formula_version": "1.2.0",
+      "formula_version": "1.5.2",
       "inputs": [
         "net_income@FY2024Q1",
         "operating_cash_flow@FY2024Q1",
@@ -25895,11 +26988,28 @@
       "metric": "ebitda",
       "fiscal_year": 2024,
       "fiscal_period": "Q2",
-      "value": null,
-      "available": false,
-      "reason": "MISSING_INPUT",
+      "value": 19723000000.0,
+      "unit": "USD",
+      "period_start": "2024-04-01",
+      "period_end": "2024-06-30",
+      "available": true,
+      "available_from": "2025-08-04T16:47:59.000Z",
+      "filed": "2025-08-04",
+      "form": "10-Q",
+      "accession": "0000034088-25-000042",
+      "concept": null,
+      "source": "VISION_UNIVERSE_DERIVED",
+      "transformation": "FORMULA",
+      "formula_version": "1.5.2",
+      "inputs": [
+        "pretax_income@FY2024Q2",
+        "interest_expense@FY2024Q2",
+        "depreciation_and_amortization@FY2024Q2"
+      ],
+      "quality": "HIGH",
       "flags": [
-        "MISSING:operating_income"
+        "FORMULA:operating_income + depreciation_and_amortization (ohne operatives Ergebnis: pretax_income + interest_expense + depreciation_and_amortization)",
+        "EBIT_FROM_PRETAX"
       ]
     },
     {
@@ -25918,7 +27028,7 @@
       "concept": null,
       "source": "VISION_UNIVERSE_DERIVED",
       "transformation": "FORMULA",
-      "formula_version": "1.2.0",
+      "formula_version": "1.5.2",
       "inputs": [
         "operating_cash_flow@FY2024Q2",
         "capital_expenditures@FY2024Q2"
@@ -25932,33 +27042,79 @@
       "metric": "total_debt",
       "fiscal_year": 2024,
       "fiscal_period": "Q2",
-      "value": null,
-      "available": false,
-      "reason": "MISSING_INPUT",
+      "value": 6621000000.0,
+      "unit": "USD",
+      "period_start": null,
+      "period_end": "2024-06-30",
+      "available": true,
+      "available_from": "2024-08-05T17:15:44.000Z",
+      "filed": "2024-08-05",
+      "form": "10-Q",
+      "accession": "0000034088-24-000050",
+      "concept": null,
+      "source": "VISION_UNIVERSE_DERIVED",
+      "transformation": "FORMULA",
+      "formula_version": "1.5.2",
+      "inputs": [
+        "short_term_debt@FY2024Q2"
+      ],
+      "quality": "HIGH",
       "flags": [
-        "MISSING:long_term_debt"
+        "FORMULA:long_term_debt + short_term_debt",
+        "ONE_SIDE_REPORTED:short_term_debt"
       ]
     },
     {
       "metric": "net_debt",
       "fiscal_year": 2024,
       "fiscal_period": "Q2",
-      "value": null,
-      "available": false,
-      "reason": "MISSING_INPUT",
+      "value": -19867000000.0,
+      "unit": "USD",
+      "period_start": null,
+      "period_end": "2024-06-30",
+      "available": true,
+      "available_from": "2025-08-04T16:47:59.000Z",
+      "filed": "2025-08-04",
+      "form": "10-Q",
+      "accession": "0000034088-25-000042",
+      "concept": null,
+      "source": "VISION_UNIVERSE_DERIVED",
+      "transformation": "FORMULA",
+      "formula_version": "1.5.2",
+      "inputs": [
+        "total_debt@FY2024Q2",
+        "cash_and_equivalents@FY2024Q2"
+      ],
+      "quality": "HIGH",
       "flags": [
-        "MISSING:total_debt"
+        "FORMULA:total_debt - cash_and_equivalents - short_term_investments (falls gemeldet)"
       ]
     },
     {
       "metric": "invested_capital",
       "fiscal_year": 2024,
       "fiscal_period": "Q2",
-      "value": null,
-      "available": false,
-      "reason": "MISSING_INPUT",
+      "value": 256399000000.0,
+      "unit": "USD",
+      "period_start": null,
+      "period_end": "2024-06-30",
+      "available": true,
+      "available_from": "2025-11-03T17:45:47.000Z",
+      "filed": "2025-11-03",
+      "form": "10-Q",
+      "accession": "0000034088-25-000061",
+      "concept": null,
+      "source": "VISION_UNIVERSE_DERIVED",
+      "transformation": "FORMULA",
+      "formula_version": "1.5.2",
+      "inputs": [
+        "total_debt@FY2024Q2",
+        "stockholders_equity@FY2024Q2",
+        "cash_and_equivalents@FY2024Q2"
+      ],
+      "quality": "HIGH",
       "flags": [
-        "MISSING:total_debt"
+        "FORMULA:total_debt + stockholders_equity - cash_and_equivalents"
       ]
     },
     {
@@ -25977,7 +27133,7 @@
       "concept": null,
       "source": "VISION_UNIVERSE_DERIVED",
       "transformation": "FORMULA",
-      "formula_version": "1.2.0",
+      "formula_version": "1.5.2",
       "inputs": [
         "net_income@FY2024Q2",
         "operating_cash_flow@FY2024Q2",
@@ -26003,11 +27159,28 @@
       "metric": "ebitda",
       "fiscal_year": 2024,
       "fiscal_period": "Q3",
-      "value": null,
-      "available": false,
-      "reason": "MISSING_INPUT",
+      "value": 19491000000.0,
+      "unit": "USD",
+      "period_start": "2024-07-01",
+      "period_end": "2024-09-30",
+      "available": true,
+      "available_from": "2025-11-03T17:45:47.000Z",
+      "filed": "2025-11-03",
+      "form": "10-Q",
+      "accession": "0000034088-25-000061",
+      "concept": null,
+      "source": "VISION_UNIVERSE_DERIVED",
+      "transformation": "FORMULA",
+      "formula_version": "1.5.2",
+      "inputs": [
+        "pretax_income@FY2024Q3",
+        "interest_expense@FY2024Q3",
+        "depreciation_and_amortization@FY2024Q3"
+      ],
+      "quality": "HIGH",
       "flags": [
-        "MISSING:operating_income"
+        "FORMULA:operating_income + depreciation_and_amortization (ohne operatives Ergebnis: pretax_income + interest_expense + depreciation_and_amortization)",
+        "EBIT_FROM_PRETAX"
       ]
     },
     {
@@ -26026,7 +27199,7 @@
       "concept": null,
       "source": "VISION_UNIVERSE_DERIVED",
       "transformation": "FORMULA",
-      "formula_version": "1.2.0",
+      "formula_version": "1.5.2",
       "inputs": [
         "operating_cash_flow@FY2024Q3",
         "capital_expenditures@FY2024Q3"
@@ -26040,33 +27213,79 @@
       "metric": "total_debt",
       "fiscal_year": 2024,
       "fiscal_period": "Q3",
-      "value": null,
-      "available": false,
-      "reason": "MISSING_INPUT",
+      "value": 5632000000.0,
+      "unit": "USD",
+      "period_start": null,
+      "period_end": "2024-09-30",
+      "available": true,
+      "available_from": "2024-11-04T17:56:10.000Z",
+      "filed": "2024-11-04",
+      "form": "10-Q",
+      "accession": "0000034088-24-000068",
+      "concept": null,
+      "source": "VISION_UNIVERSE_DERIVED",
+      "transformation": "FORMULA",
+      "formula_version": "1.5.2",
+      "inputs": [
+        "short_term_debt@FY2024Q3"
+      ],
+      "quality": "HIGH",
       "flags": [
-        "MISSING:long_term_debt"
+        "FORMULA:long_term_debt + short_term_debt",
+        "ONE_SIDE_REPORTED:short_term_debt"
       ]
     },
     {
       "metric": "net_debt",
       "fiscal_year": 2024,
       "fiscal_period": "Q3",
-      "value": null,
-      "available": false,
-      "reason": "MISSING_INPUT",
+      "value": -21340000000.0,
+      "unit": "USD",
+      "period_start": null,
+      "period_end": "2024-09-30",
+      "available": true,
+      "available_from": "2025-11-03T17:45:47.000Z",
+      "filed": "2025-11-03",
+      "form": "10-Q",
+      "accession": "0000034088-25-000061",
+      "concept": null,
+      "source": "VISION_UNIVERSE_DERIVED",
+      "transformation": "FORMULA",
+      "formula_version": "1.5.2",
+      "inputs": [
+        "total_debt@FY2024Q3",
+        "cash_and_equivalents@FY2024Q3"
+      ],
+      "quality": "HIGH",
       "flags": [
-        "MISSING:total_debt"
+        "FORMULA:total_debt - cash_and_equivalents - short_term_investments (falls gemeldet)"
       ]
     },
     {
       "metric": "invested_capital",
       "fiscal_year": 2024,
       "fiscal_period": "Q3",
-      "value": null,
-      "available": false,
-      "reason": "MISSING_INPUT",
+      "value": 255060000000.0,
+      "unit": "USD",
+      "period_start": null,
+      "period_end": "2024-09-30",
+      "available": true,
+      "available_from": "2025-11-03T17:45:47.000Z",
+      "filed": "2025-11-03",
+      "form": "10-Q",
+      "accession": "0000034088-25-000061",
+      "concept": null,
+      "source": "VISION_UNIVERSE_DERIVED",
+      "transformation": "FORMULA",
+      "formula_version": "1.5.2",
+      "inputs": [
+        "total_debt@FY2024Q3",
+        "stockholders_equity@FY2024Q3",
+        "cash_and_equivalents@FY2024Q3"
+      ],
+      "quality": "HIGH",
       "flags": [
-        "MISSING:total_debt"
+        "FORMULA:total_debt + stockholders_equity - cash_and_equivalents"
       ]
     },
     {
@@ -26085,7 +27304,7 @@
       "concept": null,
       "source": "VISION_UNIVERSE_DERIVED",
       "transformation": "FORMULA",
-      "formula_version": "1.2.0",
+      "formula_version": "1.5.2",
       "inputs": [
         "net_income@FY2024Q3",
         "operating_cash_flow@FY2024Q3",
@@ -26111,11 +27330,28 @@
       "metric": "ebitda",
       "fiscal_year": 2024,
       "fiscal_period": "Q4",
-      "value": null,
-      "available": false,
-      "reason": "MISSING_INPUT",
+      "value": 16695000000.0,
+      "unit": "USD",
+      "period_start": "2024-01-01",
+      "period_end": "2024-12-31",
+      "available": true,
+      "available_from": "2026-02-18T21:06:52.000Z",
+      "filed": "2026-02-18",
+      "form": "10-K",
+      "accession": "0000034088-26-000045",
+      "concept": null,
+      "source": "VISION_UNIVERSE_DERIVED",
+      "transformation": "FORMULA",
+      "formula_version": "1.5.2",
+      "inputs": [
+        "pretax_income@FY2024Q4",
+        "interest_expense@FY2024Q4",
+        "depreciation_and_amortization@FY2024Q4"
+      ],
+      "quality": "HIGH",
       "flags": [
-        "MISSING:operating_income"
+        "FORMULA:operating_income + depreciation_and_amortization (ohne operatives Ergebnis: pretax_income + interest_expense + depreciation_and_amortization)",
+        "EBIT_FROM_PRETAX"
       ]
     },
     {
@@ -26134,7 +27370,7 @@
       "concept": null,
       "source": "VISION_UNIVERSE_DERIVED",
       "transformation": "FORMULA",
-      "formula_version": "1.2.0",
+      "formula_version": "1.5.2",
       "inputs": [
         "operating_cash_flow@FY2024Q4",
         "capital_expenditures@FY2024Q4"
@@ -26148,33 +27384,79 @@
       "metric": "total_debt",
       "fiscal_year": 2024,
       "fiscal_period": "Q4",
-      "value": null,
-      "available": false,
-      "reason": "MISSING_INPUT",
+      "value": 4955000000.0,
+      "unit": "USD",
+      "period_start": null,
+      "period_end": "2024-12-31",
+      "available": true,
+      "available_from": "2026-02-18T21:06:52.000Z",
+      "filed": "2026-02-18",
+      "form": "10-K",
+      "accession": "0000034088-26-000045",
+      "concept": null,
+      "source": "VISION_UNIVERSE_DERIVED",
+      "transformation": "FORMULA",
+      "formula_version": "1.5.2",
+      "inputs": [
+        "short_term_debt@FY2024Q4"
+      ],
+      "quality": "MEDIUM",
       "flags": [
-        "MISSING:long_term_debt"
+        "FORMULA:long_term_debt + short_term_debt",
+        "ONE_SIDE_REPORTED:short_term_debt"
       ]
     },
     {
       "metric": "net_debt",
       "fiscal_year": 2024,
       "fiscal_period": "Q4",
-      "value": null,
-      "available": false,
-      "reason": "MISSING_INPUT",
+      "value": -18232000000.0,
+      "unit": "USD",
+      "period_start": null,
+      "period_end": "2024-12-31",
+      "available": true,
+      "available_from": "2026-05-04T16:40:35.000Z",
+      "filed": "2026-05-04",
+      "form": "10-Q",
+      "accession": "0000034088-26-000067",
+      "concept": null,
+      "source": "VISION_UNIVERSE_DERIVED",
+      "transformation": "FORMULA",
+      "formula_version": "1.5.2",
+      "inputs": [
+        "total_debt@FY2024Q4",
+        "cash_and_equivalents@FY2024Q4"
+      ],
+      "quality": "MEDIUM",
       "flags": [
-        "MISSING:total_debt"
+        "FORMULA:total_debt - cash_and_equivalents - short_term_investments (falls gemeldet)"
       ]
     },
     {
       "metric": "invested_capital",
       "fiscal_year": 2024,
       "fiscal_period": "Q4",
-      "value": null,
-      "available": false,
-      "reason": "MISSING_INPUT",
+      "value": 252374000000.0,
+      "unit": "USD",
+      "period_start": null,
+      "period_end": "2024-12-31",
+      "available": true,
+      "available_from": "2026-05-04T16:40:35.000Z",
+      "filed": "2026-05-04",
+      "form": "10-Q",
+      "accession": "0000034088-26-000067",
+      "concept": null,
+      "source": "VISION_UNIVERSE_DERIVED",
+      "transformation": "FORMULA",
+      "formula_version": "1.5.2",
+      "inputs": [
+        "total_debt@FY2024Q4",
+        "stockholders_equity@FY2024Q4",
+        "cash_and_equivalents@FY2024Q4"
+      ],
+      "quality": "MEDIUM",
       "flags": [
-        "MISSING:total_debt"
+        "FORMULA:total_debt + stockholders_equity - cash_and_equivalents"
       ]
     },
     {
@@ -26193,7 +27475,7 @@
       "concept": null,
       "source": "VISION_UNIVERSE_DERIVED",
       "transformation": "FORMULA",
-      "formula_version": "1.2.0",
+      "formula_version": "1.5.2",
       "inputs": [
         "net_income@FY2024Q4",
         "operating_cash_flow@FY2024Q4",
@@ -26219,11 +27501,28 @@
       "metric": "ebitda",
       "fiscal_year": 2025,
       "fiscal_period": "Q1",
-      "value": null,
-      "available": false,
-      "reason": "MISSING_INPUT",
+      "value": 17507000000.0,
+      "unit": "USD",
+      "period_start": "2025-01-01",
+      "period_end": "2025-03-31",
+      "available": true,
+      "available_from": "2026-05-04T16:40:35.000Z",
+      "filed": "2026-05-04",
+      "form": "10-Q",
+      "accession": "0000034088-26-000067",
+      "concept": null,
+      "source": "VISION_UNIVERSE_DERIVED",
+      "transformation": "FORMULA",
+      "formula_version": "1.5.2",
+      "inputs": [
+        "pretax_income@FY2025Q1",
+        "interest_expense@FY2025Q1",
+        "depreciation_and_amortization@FY2025Q1"
+      ],
+      "quality": "HIGH",
       "flags": [
-        "MISSING:operating_income"
+        "FORMULA:operating_income + depreciation_and_amortization (ohne operatives Ergebnis: pretax_income + interest_expense + depreciation_and_amortization)",
+        "EBIT_FROM_PRETAX"
       ]
     },
     {
@@ -26242,7 +27541,7 @@
       "concept": null,
       "source": "VISION_UNIVERSE_DERIVED",
       "transformation": "FORMULA",
-      "formula_version": "1.2.0",
+      "formula_version": "1.5.2",
       "inputs": [
         "operating_cash_flow@FY2025Q1",
         "capital_expenditures@FY2025Q1"
@@ -26256,33 +27555,79 @@
       "metric": "total_debt",
       "fiscal_year": 2025,
       "fiscal_period": "Q1",
-      "value": null,
-      "available": false,
-      "reason": "MISSING_INPUT",
+      "value": 4728000000.0,
+      "unit": "USD",
+      "period_start": null,
+      "period_end": "2025-03-31",
+      "available": true,
+      "available_from": "2025-05-05T16:41:41.000Z",
+      "filed": "2025-05-05",
+      "form": "10-Q",
+      "accession": "0000034088-25-000024",
+      "concept": null,
+      "source": "VISION_UNIVERSE_DERIVED",
+      "transformation": "FORMULA",
+      "formula_version": "1.5.2",
+      "inputs": [
+        "short_term_debt@FY2025Q1"
+      ],
+      "quality": "HIGH",
       "flags": [
-        "MISSING:long_term_debt"
+        "FORMULA:long_term_debt + short_term_debt",
+        "ONE_SIDE_REPORTED:short_term_debt"
       ]
     },
     {
       "metric": "net_debt",
       "fiscal_year": 2025,
       "fiscal_period": "Q1",
-      "value": null,
-      "available": false,
-      "reason": "MISSING_INPUT",
+      "value": -13784000000.0,
+      "unit": "USD",
+      "period_start": null,
+      "period_end": "2025-03-31",
+      "available": true,
+      "available_from": "2026-05-04T16:40:35.000Z",
+      "filed": "2026-05-04",
+      "form": "10-Q",
+      "accession": "0000034088-26-000067",
+      "concept": null,
+      "source": "VISION_UNIVERSE_DERIVED",
+      "transformation": "FORMULA",
+      "formula_version": "1.5.2",
+      "inputs": [
+        "total_debt@FY2025Q1",
+        "cash_and_equivalents@FY2025Q1"
+      ],
+      "quality": "HIGH",
       "flags": [
-        "MISSING:total_debt"
+        "FORMULA:total_debt - cash_and_equivalents - short_term_investments (falls gemeldet)"
       ]
     },
     {
       "metric": "invested_capital",
       "fiscal_year": 2025,
       "fiscal_period": "Q1",
-      "value": null,
-      "available": false,
-      "reason": "MISSING_INPUT",
+      "value": 256022000000.0,
+      "unit": "USD",
+      "period_start": null,
+      "period_end": "2025-03-31",
+      "available": true,
+      "available_from": "2026-05-04T16:40:35.000Z",
+      "filed": "2026-05-04",
+      "form": "10-Q",
+      "accession": "0000034088-26-000067",
+      "concept": null,
+      "source": "VISION_UNIVERSE_DERIVED",
+      "transformation": "FORMULA",
+      "formula_version": "1.5.2",
+      "inputs": [
+        "total_debt@FY2025Q1",
+        "stockholders_equity@FY2025Q1",
+        "cash_and_equivalents@FY2025Q1"
+      ],
+      "quality": "HIGH",
       "flags": [
-        "MISSING:total_debt"
+        "FORMULA:total_debt + stockholders_equity - cash_and_equivalents"
       ]
     },
     {
@@ -26301,7 +27646,7 @@
       "concept": null,
       "source": "VISION_UNIVERSE_DERIVED",
       "transformation": "FORMULA",
-      "formula_version": "1.2.0",
+      "formula_version": "1.5.2",
       "inputs": [
         "net_income@FY2025Q1",
         "operating_cash_flow@FY2025Q1",
@@ -26327,11 +27672,28 @@
       "metric": "ebitda",
       "fiscal_year": 2025,
       "fiscal_period": "Q2",
-      "value": null,
-      "available": false,
-      "reason": "MISSING_INPUT",
+      "value": 16951000000.0,
+      "unit": "USD",
+      "period_start": "2025-04-01",
+      "period_end": "2025-06-30",
+      "available": true,
+      "available_from": "2025-08-04T16:47:59.000Z",
+      "filed": "2025-08-04",
+      "form": "10-Q",
+      "accession": "0000034088-25-000042",
+      "concept": null,
+      "source": "VISION_UNIVERSE_DERIVED",
+      "transformation": "FORMULA",
+      "formula_version": "1.5.2",
+      "inputs": [
+        "pretax_income@FY2025Q2",
+        "interest_expense@FY2025Q2",
+        "depreciation_and_amortization@FY2025Q2"
+      ],
+      "quality": "HIGH",
       "flags": [
-        "MISSING:operating_income"
+        "FORMULA:operating_income + depreciation_and_amortization (ohne operatives Ergebnis: pretax_income + interest_expense + depreciation_and_amortization)",
+        "EBIT_FROM_PRETAX"
       ]
     },
     {
@@ -26350,7 +27712,7 @@
       "concept": null,
       "source": "VISION_UNIVERSE_DERIVED",
       "transformation": "FORMULA",
-      "formula_version": "1.2.0",
+      "formula_version": "1.5.2",
       "inputs": [
         "operating_cash_flow@FY2025Q2",
         "capital_expenditures@FY2025Q2"
@@ -26364,33 +27726,79 @@
       "metric": "total_debt",
       "fiscal_year": 2025,
       "fiscal_period": "Q2",
-      "value": null,
-      "available": false,
-      "reason": "MISSING_INPUT",
+      "value": 5419000000.0,
+      "unit": "USD",
+      "period_start": null,
+      "period_end": "2025-06-30",
+      "available": true,
+      "available_from": "2025-08-04T16:47:59.000Z",
+      "filed": "2025-08-04",
+      "form": "10-Q",
+      "accession": "0000034088-25-000042",
+      "concept": null,
+      "source": "VISION_UNIVERSE_DERIVED",
+      "transformation": "FORMULA",
+      "formula_version": "1.5.2",
+      "inputs": [
+        "short_term_debt@FY2025Q2"
+      ],
+      "quality": "HIGH",
       "flags": [
-        "MISSING:long_term_debt"
+        "FORMULA:long_term_debt + short_term_debt",
+        "ONE_SIDE_REPORTED:short_term_debt"
       ]
     },
     {
       "metric": "net_debt",
       "fiscal_year": 2025,
       "fiscal_period": "Q2",
-      "value": null,
-      "available": false,
-      "reason": "MISSING_INPUT",
+      "value": -8933000000.0,
+      "unit": "USD",
+      "period_start": null,
+      "period_end": "2025-06-30",
+      "available": true,
+      "available_from": "2025-08-04T16:47:59.000Z",
+      "filed": "2025-08-04",
+      "form": "10-Q",
+      "accession": "0000034088-25-000042",
+      "concept": null,
+      "source": "VISION_UNIVERSE_DERIVED",
+      "transformation": "FORMULA",
+      "formula_version": "1.5.2",
+      "inputs": [
+        "total_debt@FY2025Q2",
+        "cash_and_equivalents@FY2025Q2"
+      ],
+      "quality": "MEDIUM",
       "flags": [
-        "MISSING:total_debt"
+        "FORMULA:total_debt - cash_and_equivalents - short_term_investments (falls gemeldet)"
       ]
     },
     {
       "metric": "invested_capital",
       "fiscal_year": 2025,
       "fiscal_period": "Q2",
-      "value": null,
-      "available": false,
-      "reason": "MISSING_INPUT",
+      "value": 261029000000.0,
+      "unit": "USD",
+      "period_start": null,
+      "period_end": "2025-06-30",
+      "available": true,
+      "available_from": "2025-11-03T17:45:47.000Z",
+      "filed": "2025-11-03",
+      "form": "10-Q",
+      "accession": "0000034088-25-000061",
+      "concept": null,
+      "source": "VISION_UNIVERSE_DERIVED",
+      "transformation": "FORMULA",
+      "formula_version": "1.5.2",
+      "inputs": [
+        "total_debt@FY2025Q2",
+        "stockholders_equity@FY2025Q2",
+        "cash_and_equivalents@FY2025Q2"
+      ],
+      "quality": "MEDIUM",
       "flags": [
-        "MISSING:total_debt"
+        "FORMULA:total_debt + stockholders_equity - cash_and_equivalents"
       ]
     },
     {
@@ -26409,7 +27817,7 @@
       "concept": null,
       "source": "VISION_UNIVERSE_DERIVED",
       "transformation": "FORMULA",
-      "formula_version": "1.2.0",
+      "formula_version": "1.5.2",
       "inputs": [
         "net_income@FY2025Q2",
         "operating_cash_flow@FY2025Q2",
@@ -26435,11 +27843,28 @@
       "metric": "ebitda",
       "fiscal_year": 2025,
       "fiscal_period": "Q3",
-      "value": null,
-      "available": false,
-      "reason": "MISSING_INPUT",
+      "value": 17497000000.0,
+      "unit": "USD",
+      "period_start": "2025-07-01",
+      "period_end": "2025-09-30",
+      "available": true,
+      "available_from": "2025-11-03T17:45:47.000Z",
+      "filed": "2025-11-03",
+      "form": "10-Q",
+      "accession": "0000034088-25-000061",
+      "concept": null,
+      "source": "VISION_UNIVERSE_DERIVED",
+      "transformation": "FORMULA",
+      "formula_version": "1.5.2",
+      "inputs": [
+        "pretax_income@FY2025Q3",
+        "interest_expense@FY2025Q3",
+        "depreciation_and_amortization@FY2025Q3"
+      ],
+      "quality": "HIGH",
       "flags": [
-        "MISSING:operating_income"
+        "FORMULA:operating_income + depreciation_and_amortization (ohne operatives Ergebnis: pretax_income + interest_expense + depreciation_and_amortization)",
+        "EBIT_FROM_PRETAX"
       ]
     },
     {
@@ -26458,7 +27883,7 @@
       "concept": null,
       "source": "VISION_UNIVERSE_DERIVED",
       "transformation": "FORMULA",
-      "formula_version": "1.2.0",
+      "formula_version": "1.5.2",
       "inputs": [
         "operating_cash_flow@FY2025Q3",
         "capital_expenditures@FY2025Q3"
@@ -26472,33 +27897,79 @@
       "metric": "total_debt",
       "fiscal_year": 2025,
       "fiscal_period": "Q3",
-      "value": null,
-      "available": false,
-      "reason": "MISSING_INPUT",
+      "value": 9212000000.0,
+      "unit": "USD",
+      "period_start": null,
+      "period_end": "2025-09-30",
+      "available": true,
+      "available_from": "2025-11-03T17:45:47.000Z",
+      "filed": "2025-11-03",
+      "form": "10-Q",
+      "accession": "0000034088-25-000061",
+      "concept": null,
+      "source": "VISION_UNIVERSE_DERIVED",
+      "transformation": "FORMULA",
+      "formula_version": "1.5.2",
+      "inputs": [
+        "short_term_debt@FY2025Q3"
+      ],
+      "quality": "HIGH",
       "flags": [
-        "MISSING:long_term_debt"
+        "FORMULA:long_term_debt + short_term_debt",
+        "ONE_SIDE_REPORTED:short_term_debt"
       ]
     },
     {
       "metric": "net_debt",
       "fiscal_year": 2025,
       "fiscal_period": "Q3",
-      "value": null,
-      "available": false,
-      "reason": "MISSING_INPUT",
+      "value": -4602000000.0,
+      "unit": "USD",
+      "period_start": null,
+      "period_end": "2025-09-30",
+      "available": true,
+      "available_from": "2025-11-03T17:45:47.000Z",
+      "filed": "2025-11-03",
+      "form": "10-Q",
+      "accession": "0000034088-25-000061",
+      "concept": null,
+      "source": "VISION_UNIVERSE_DERIVED",
+      "transformation": "FORMULA",
+      "formula_version": "1.5.2",
+      "inputs": [
+        "total_debt@FY2025Q3",
+        "cash_and_equivalents@FY2025Q3"
+      ],
+      "quality": "HIGH",
       "flags": [
-        "MISSING:total_debt"
+        "FORMULA:total_debt - cash_and_equivalents - short_term_investments (falls gemeldet)"
       ]
     },
     {
       "metric": "invested_capital",
       "fiscal_year": 2025,
       "fiscal_period": "Q3",
-      "value": null,
-      "available": false,
-      "reason": "MISSING_INPUT",
+      "value": 255959000000.0,
+      "unit": "USD",
+      "period_start": null,
+      "period_end": "2025-09-30",
+      "available": true,
+      "available_from": "2025-11-03T17:45:47.000Z",
+      "filed": "2025-11-03",
+      "form": "10-Q",
+      "accession": "0000034088-25-000061",
+      "concept": null,
+      "source": "VISION_UNIVERSE_DERIVED",
+      "transformation": "FORMULA",
+      "formula_version": "1.5.2",
+      "inputs": [
+        "total_debt@FY2025Q3",
+        "stockholders_equity@FY2025Q3",
+        "cash_and_equivalents@FY2025Q3"
+      ],
+      "quality": "MEDIUM",
       "flags": [
-        "MISSING:total_debt"
+        "FORMULA:total_debt + stockholders_equity - cash_and_equivalents"
       ]
     },
     {
@@ -26517,7 +27988,7 @@
       "concept": null,
       "source": "VISION_UNIVERSE_DERIVED",
       "transformation": "FORMULA",
-      "formula_version": "1.2.0",
+      "formula_version": "1.5.2",
       "inputs": [
         "net_income@FY2025Q3",
         "operating_cash_flow@FY2025Q3",
@@ -26543,11 +28014,28 @@
       "metric": "ebitda",
       "fiscal_year": 2025,
       "fiscal_period": "Q4",
-      "value": null,
-      "available": false,
-      "reason": "MISSING_INPUT",
+      "value": 15909000000.0,
+      "unit": "USD",
+      "period_start": "2025-01-01",
+      "period_end": "2025-12-31",
+      "available": true,
+      "available_from": "2026-02-18T21:06:52.000Z",
+      "filed": "2026-02-18",
+      "form": "10-K",
+      "accession": "0000034088-26-000045",
+      "concept": null,
+      "source": "VISION_UNIVERSE_DERIVED",
+      "transformation": "FORMULA",
+      "formula_version": "1.5.2",
+      "inputs": [
+        "pretax_income@FY2025Q4",
+        "interest_expense@FY2025Q4",
+        "depreciation_and_amortization@FY2025Q4"
+      ],
+      "quality": "HIGH",
       "flags": [
-        "MISSING:operating_income"
+        "FORMULA:operating_income + depreciation_and_amortization (ohne operatives Ergebnis: pretax_income + interest_expense + depreciation_and_amortization)",
+        "EBIT_FROM_PRETAX"
       ]
     },
     {
@@ -26566,7 +28054,7 @@
       "concept": null,
       "source": "VISION_UNIVERSE_DERIVED",
       "transformation": "FORMULA",
-      "formula_version": "1.2.0",
+      "formula_version": "1.5.2",
       "inputs": [
         "operating_cash_flow@FY2025Q4",
         "capital_expenditures@FY2025Q4"
@@ -26580,33 +28068,79 @@
       "metric": "total_debt",
       "fiscal_year": 2025,
       "fiscal_period": "Q4",
-      "value": null,
-      "available": false,
-      "reason": "MISSING_INPUT",
+      "value": 9296000000.0,
+      "unit": "USD",
+      "period_start": null,
+      "period_end": "2025-12-31",
+      "available": true,
+      "available_from": "2026-05-04T16:40:35.000Z",
+      "filed": "2026-05-04",
+      "form": "10-Q",
+      "accession": "0000034088-26-000067",
+      "concept": null,
+      "source": "VISION_UNIVERSE_DERIVED",
+      "transformation": "FORMULA",
+      "formula_version": "1.5.2",
+      "inputs": [
+        "short_term_debt@FY2025Q4"
+      ],
+      "quality": "HIGH",
       "flags": [
-        "MISSING:long_term_debt"
+        "FORMULA:long_term_debt + short_term_debt",
+        "ONE_SIDE_REPORTED:short_term_debt"
       ]
     },
     {
       "metric": "net_debt",
       "fiscal_year": 2025,
       "fiscal_period": "Q4",
-      "value": null,
-      "available": false,
-      "reason": "MISSING_INPUT",
+      "value": -1385000000.0,
+      "unit": "USD",
+      "period_start": null,
+      "period_end": "2025-12-31",
+      "available": true,
+      "available_from": "2026-05-04T16:40:35.000Z",
+      "filed": "2026-05-04",
+      "form": "10-Q",
+      "accession": "0000034088-26-000067",
+      "concept": null,
+      "source": "VISION_UNIVERSE_DERIVED",
+      "transformation": "FORMULA",
+      "formula_version": "1.5.2",
+      "inputs": [
+        "total_debt@FY2025Q4",
+        "cash_and_equivalents@FY2025Q4"
+      ],
+      "quality": "HIGH",
       "flags": [
-        "MISSING:total_debt"
+        "FORMULA:total_debt - cash_and_equivalents - short_term_investments (falls gemeldet)"
       ]
     },
     {
       "metric": "invested_capital",
       "fiscal_year": 2025,
       "fiscal_period": "Q4",
-      "value": null,
-      "available": false,
-      "reason": "MISSING_INPUT",
+      "value": 258001000000.0,
+      "unit": "USD",
+      "period_start": null,
+      "period_end": "2025-12-31",
+      "available": true,
+      "available_from": "2026-05-04T16:40:35.000Z",
+      "filed": "2026-05-04",
+      "form": "10-Q",
+      "accession": "0000034088-26-000067",
+      "concept": null,
+      "source": "VISION_UNIVERSE_DERIVED",
+      "transformation": "FORMULA",
+      "formula_version": "1.5.2",
+      "inputs": [
+        "total_debt@FY2025Q4",
+        "stockholders_equity@FY2025Q4",
+        "cash_and_equivalents@FY2025Q4"
+      ],
+      "quality": "MEDIUM",
       "flags": [
-        "MISSING:total_debt"
+        "FORMULA:total_debt + stockholders_equity - cash_and_equivalents"
       ]
     },
     {
@@ -26625,7 +28159,7 @@
       "concept": null,
       "source": "VISION_UNIVERSE_DERIVED",
       "transformation": "FORMULA",
-      "formula_version": "1.2.0",
+      "formula_version": "1.5.2",
       "inputs": [
         "net_income@FY2025Q4",
         "operating_cash_flow@FY2025Q4",
@@ -26651,11 +28185,28 @@
       "metric": "ebitda",
       "fiscal_year": 2026,
       "fiscal_period": "Q1",
-      "value": null,
-      "available": false,
-      "reason": "MISSING_INPUT",
+      "value": 14033000000.0,
+      "unit": "USD",
+      "period_start": "2026-01-01",
+      "period_end": "2026-03-31",
+      "available": true,
+      "available_from": "2026-05-04T16:40:35.000Z",
+      "filed": "2026-05-04",
+      "form": "10-Q",
+      "accession": "0000034088-26-000067",
+      "concept": null,
+      "source": "VISION_UNIVERSE_DERIVED",
+      "transformation": "FORMULA",
+      "formula_version": "1.5.2",
+      "inputs": [
+        "pretax_income@FY2026Q1",
+        "interest_expense@FY2026Q1",
+        "depreciation_and_amortization@FY2026Q1"
+      ],
+      "quality": "HIGH",
       "flags": [
-        "MISSING:operating_income"
+        "FORMULA:operating_income + depreciation_and_amortization (ohne operatives Ergebnis: pretax_income + interest_expense + depreciation_and_amortization)",
+        "EBIT_FROM_PRETAX"
       ]
     },
     {
@@ -26674,7 +28225,7 @@
       "concept": null,
       "source": "VISION_UNIVERSE_DERIVED",
       "transformation": "FORMULA",
-      "formula_version": "1.2.0",
+      "formula_version": "1.5.2",
       "inputs": [
         "operating_cash_flow@FY2026Q1",
         "capital_expenditures@FY2026Q1"
@@ -26688,33 +28239,79 @@
       "metric": "total_debt",
       "fiscal_year": 2026,
       "fiscal_period": "Q1",
-      "value": null,
-      "available": false,
-      "reason": "MISSING_INPUT",
+      "value": 14531000000.0,
+      "unit": "USD",
+      "period_start": null,
+      "period_end": "2026-03-31",
+      "available": true,
+      "available_from": "2026-05-04T16:40:35.000Z",
+      "filed": "2026-05-04",
+      "form": "10-Q",
+      "accession": "0000034088-26-000067",
+      "concept": null,
+      "source": "VISION_UNIVERSE_DERIVED",
+      "transformation": "FORMULA",
+      "formula_version": "1.5.2",
+      "inputs": [
+        "short_term_debt@FY2026Q1"
+      ],
+      "quality": "HIGH",
       "flags": [
-        "MISSING:long_term_debt"
+        "FORMULA:long_term_debt + short_term_debt",
+        "ONE_SIDE_REPORTED:short_term_debt"
       ]
     },
     {
       "metric": "net_debt",
       "fiscal_year": 2026,
       "fiscal_period": "Q1",
-      "value": null,
-      "available": false,
-      "reason": "MISSING_INPUT",
+      "value": 6096000000.0,
+      "unit": "USD",
+      "period_start": null,
+      "period_end": "2026-03-31",
+      "available": true,
+      "available_from": "2026-05-04T16:40:35.000Z",
+      "filed": "2026-05-04",
+      "form": "10-Q",
+      "accession": "0000034088-26-000067",
+      "concept": null,
+      "source": "VISION_UNIVERSE_DERIVED",
+      "transformation": "FORMULA",
+      "formula_version": "1.5.2",
+      "inputs": [
+        "total_debt@FY2026Q1",
+        "cash_and_equivalents@FY2026Q1"
+      ],
+      "quality": "HIGH",
       "flags": [
-        "MISSING:total_debt"
+        "FORMULA:total_debt - cash_and_equivalents - short_term_investments (falls gemeldet)"
       ]
     },
     {
       "metric": "invested_capital",
       "fiscal_year": 2026,
       "fiscal_period": "Q1",
-      "value": null,
-      "available": false,
-      "reason": "MISSING_INPUT",
+      "value": 260477000000.0,
+      "unit": "USD",
+      "period_start": null,
+      "period_end": "2026-03-31",
+      "available": true,
+      "available_from": "2026-05-04T16:40:35.000Z",
+      "filed": "2026-05-04",
+      "form": "10-Q",
+      "accession": "0000034088-26-000067",
+      "concept": null,
+      "source": "VISION_UNIVERSE_DERIVED",
+      "transformation": "FORMULA",
+      "formula_version": "1.5.2",
+      "inputs": [
+        "total_debt@FY2026Q1",
+        "stockholders_equity@FY2026Q1",
+        "cash_and_equivalents@FY2026Q1"
+      ],
+      "quality": "MEDIUM",
       "flags": [
-        "MISSING:total_debt"
+        "FORMULA:total_debt + stockholders_equity - cash_and_equivalents"
       ]
     },
     {
@@ -26733,7 +28330,7 @@
       "concept": null,
       "source": "VISION_UNIVERSE_DERIVED",
       "transformation": "FORMULA",
-      "formula_version": "1.2.0",
+      "formula_version": "1.5.2",
       "inputs": [
         "net_income@FY2026Q1",
         "operating_cash_flow@FY2026Q1",
@@ -26763,7 +28360,7 @@
       "available": false,
       "reason": "MISSING_INPUT",
       "flags": [
-        "MISSING:operating_income"
+        "MISSING:pretax_income"
       ]
     },
     {
@@ -26840,7 +28437,7 @@
       "available": false,
       "reason": "MISSING_INPUT",
       "flags": [
-        "MISSING:operating_income"
+        "MISSING:pretax_income"
       ]
     },
     {
@@ -26917,7 +28514,7 @@
       "available": false,
       "reason": "MISSING_INPUT",
       "flags": [
-        "MISSING:operating_income"
+        "MISSING:pretax_income"
       ]
     },
     {
