@@ -1,0 +1,57 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "PBF",
+  "stand": "2026-12-06",
+  "hook": "Sechs Raffinerien, gebaut für rund eine *Million* Fass Öl am Tag.",
+  "satz": "PBF Energy kauft Rohöl ein und macht daraus in sechs US-Raffinerien Benzin, Diesel, Kerosin, Asphalt und Schmierstoffe.",
+  "karte": "Raffinerie-Betreiber aus den USA",
+  "bausteine": [
+    { "icon": "factory", "name": "Raffinerien" },
+    { "icon": "drop", "name": "Kraftstoffe" },
+    { "icon": "truck", "name": "Logistik" }
+  ],
+  "segmente": {
+    "gj": 2025,
+    "einheit": "Mio. $",
+    "items": [
+      { "name": "Raffinerien", "icon": "factory", "umsatz": 29297.7, "gewinn": 37.6, "text": "Sechs Raffinerien an Ost- und Westküste, am Golf und im Mittleren Westen. 29,3 Mrd. $ Umsatz, nur 37,6 Mio. $ operativer Gewinn." },
+      { "name": "Logistik", "icon": "truck", "umsatz": 383.5, "gewinn": 309.6, "text": "Terminals, Pipelines und Tanklager, die vor allem die eigenen Raffinerien nutzen. 383,5 Mio. $ Umsatz, 309,6 Mio. $ Gewinn." }
+    ]
+  },
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Benzin und Diesel", "icon": "drop", "anteil": 88, "text": "Benzin, Diesel, Heizöl und Kerosin: 25,8 Mrd. $." },
+      { "name": "Vorprodukte", "icon": "dots", "anteil": 5, "text": "Weiterverkaufte Einsatzstoffe und andere Produkte: 1,35 Mrd. $." },
+      { "name": "Asphalt und Schweröl", "icon": "building", "anteil": 4, "text": "Asphalt für Straßen und schwere Ölreste: 1,26 Mrd. $." },
+      { "name": "Chemikalien", "icon": "flask", "anteil": 2, "text": "Chemische Grundstoffe aus der Raffinerie: 539 Mio. $." },
+      { "name": "Schmierstoffe", "icon": "gear", "anteil": 1, "text": "Grundöle für Motoren- und Industrieschmierstoffe: 330 Mio. $." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent des Umsatzes gingen 2025 an den größten Einzelkunden Shell?",
+    "antwort": 13,
+    "einheit": "%",
+    "text": "Rund 13 % des Umsatzes entfielen auf Shell, den einzigen Kunden mit mehr als 10 %."
+  },
+  "staerken": [
+    { "icon": "factory", "titel": "Große Kapazität", "kurz": "Rund 1 Mio. Fass am Tag.", "text": "Die sechs Raffinerien können zusammen etwa 1.000.000 Fass Rohöl pro Tag verarbeiten und sind technisch vergleichsweise komplex." },
+    { "icon": "pin", "titel": "Verteilte Standorte", "kurz": "Von Delaware bis Kalifornien.", "text": "Raffinerien u. a. in Delaware City, Paulsboro, Toledo, Chalmette, Torrance und Martinez beliefern mehrere US-Regionen." },
+    { "icon": "leaf", "titel": "Beteiligung an Biodiesel", "kurz": "50 % an einer Anlage für Bio-Diesel.", "text": "PBF hält die Hälfte an einer Anlage für erneuerbaren Diesel in Louisiana, die als Gemeinschaftsfirma geführt wird." }
+  ],
+  "risiken": [
+    { "icon": "chart", "titel": "Schwankende Margen", "kurz": "Gewinn hängt an Ölpreis-Spannen.", "text": "Verdient wird an der Spanne zwischen Rohöl- und Benzinpreis. 2025 blieb bei 29,3 Mrd. $ Umsatz ein operativer Verlust von 54,3 Mio. $." },
+    { "icon": "bolt", "titel": "Brand in Martinez", "kurz": "Raffinerie lag 2025 lange still.", "text": "Am 1. Februar 2025 brannte es in der Raffinerie Martinez. Sie war bis April ganz abgeschaltet und lief danach nur eingeschränkt." },
+    { "icon": "scale", "titel": "Umweltauflagen", "kurz": "Teure Zertifikate für Biosprit-Quote.", "text": "Für die US-Biosprit-Quote zahlte PBF 2025 rund 680 Mio. $ für Zertifikate (RINs). Strengere Regeln können die Kosten erhöhen." }
+  ],
+  "quiz": {
+    "frage": "Welche Sparte hatte 2025 den höheren operativen Gewinn?",
+    "optionen": ["Raffinerien", "Logistik", "Beide gleich"],
+    "richtig": 1,
+    "text": "Die kleine Logistik-Sparte verdiente 309,6 Mio. $, die Raffinerien trotz 29,3 Mrd. $ Umsatz nur 37,6 Mio. $."
+  },
+  "belege": [
+    { "titel": "PBF Energy: Jahresbericht Form 10-K für 2025 (Sparten, Produktumsätze, Martinez, Risiken)", "url": "https://www.sec.gov/Archives/edgar/data/1534504/000153450426000010/pbf-20251231.htm", "abgerufen": "2026-12-06" },
+    { "titel": "SEC EDGAR: Einreichung des Form 10-K von PBF Energy (12.02.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1534504/000153450426000010/0001534504-26-000010-index.htm", "abgerufen": "2026-12-06" }
+  ]
+}
