@@ -1,0 +1,47 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "DK",
+  "stand": "2026-12-06",
+  "hook": "Vier Raffinerien im Süden der USA – und ein *Pipeline*-Netz als Gewinnstütze.",
+  "satz": "Ein US-Raffineriebetreiber, der in Texas, Arkansas und Louisiana Rohöl zu Benzin und Diesel verarbeitet und Pipelines und Tanklager besitzt.",
+  "karte": "Raffinerien und Pipelines in den USA",
+  "bausteine": [
+    { "icon": "factory", "name": "Raffinerien" },
+    { "icon": "drop", "name": "Kraftstoffe" },
+    { "icon": "truck", "name": "Logistik" }
+  ],
+  "segmente": {
+    "gj": 2025,
+    "einheit": "Mio. $",
+    "items": [
+      { "name": "Raffinerien", "icon": "factory", "umsatz": 10209.1, "gewinn": 803.4, "text": "Vier Raffinerien mit zusammen 302.000 Barrel Tageskapazität. 803,4 Mio. $ Sparten-EBITDA." },
+      { "name": "Logistik", "icon": "truck", "umsatz": 513.8, "gewinn": 395.6, "text": "Pipelines, Tanklager und Wasserentsorgung über Delek Logistics. Umsatz ohne Konzerngeschäfte, 395,6 Mio. $ EBITDA." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Die Logistik bringt knapp 5 % vom Umsatz. Wie viel Prozent vom Sparten-EBITDA?",
+    "antwort": 33,
+    "einheit": "%",
+    "text": "395,6 von 1.199,0 Mio. $ Sparten-EBITDA kamen 2025 aus der Logistik, bei nur 513,8 Mio. $ Fremdumsatz."
+  },
+  "staerken": [
+    { "icon": "loop", "titel": "Stabile Logistik-Gebühren", "kurz": "Feste Tarife und Mindestmengen.", "text": "Die Logistik verdient an festen Gebühren je durchgeleiteter Menge, oft mit vertraglich zugesagten Mindestmengen." },
+    { "icon": "pin", "titel": "Rohöl aus Texas", "kurz": "Leichtes WTI-Öl als Hauptquelle.", "text": "Die Raffinerien liegen im Süden der USA und beziehen vor allem leichtes texanisches WTI-Rohöl." },
+    { "icon": "up", "titel": "Bessere Raffineriemarge", "kurz": "Marge 2025 mehr als verdoppelt.", "text": "Die Raffineriemarge stieg 2025 um 119 % auf 1.393,9 Mio. $, nach einem schwachen Jahr 2024." }
+  ],
+  "risiken": [
+    { "icon": "down", "titel": "Schwankende Margen", "kurz": "Abstand Rohöl zu Benzin zählt.", "text": "Das Raffinerie-EBITDA lag 2024 bei minus 156,3 Mio. $, 2025 bei plus 803,4 Mio. $. Die Spanne zwischen Rohöl- und Kraftstoffpreisen schwankt stark." },
+    { "icon": "leaf", "titel": "Kosten für Biokraftstoff-Quote", "kurz": "RINs müssen beschafft werden.", "text": "US-Regeln verlangen Biokraftstoff-Anteile. Delek muss dafür Zertifikate (RINs) erwerben, deren Preis stark schwanken kann." },
+    { "icon": "dollar", "titel": "Hohe Zinslast", "kurz": "345 Mio. $ Zinsen 2025.", "text": "2025 fielen 345,3 Mio. $ Nettozinsen an. Unterm Strich stand ein Verlust von 22,8 Mio. $." }
+  ],
+  "quiz": {
+    "frage": "Wie viele Raffinerien betreibt Delek US?",
+    "optionen": ["Zwei", "Vier", "Zwölf"],
+    "richtig": 1,
+    "text": "Delek betreibt vier Raffinerien: Tyler und Big Spring in Texas, El Dorado in Arkansas, Krotz Springs in Louisiana."
+  },
+  "belege": [
+    { "titel": "Delek US Holdings: Jahresbericht 2025 (Form 10-K, Sparten und Raffinerien)", "url": "https://www.sec.gov/Archives/edgar/data/1694426/000162828026012664/dk-20251231.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Delek US: Ergebnisse viertes Quartal 2025 (Pressemitteilung)", "url": "https://www.sec.gov/Archives/edgar/data/1694426/000162828026012561/dk-ex991earningsreleasex12.htm", "abgerufen": "2026-12-06" }
+  ]
+}
