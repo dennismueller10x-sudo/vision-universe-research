@@ -1,0 +1,50 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "FFBC",
+  "stand": "2026-12-06",
+  "hook": "Eine Regionalbank aus Ohio, die nebenbei *Devisen* tauscht.",
+  "satz": "First Financial ist eine Regionalbank mit 134 Filialen in Ohio, Indiana, Kentucky und Illinois, dazu Leasing und Devisengeschäft.",
+  "karte": "Regionalbank aus dem Mittleren Westen",
+  "bausteine": [
+    { "icon": "bank", "name": "Kredite" },
+    { "icon": "car", "name": "Leasing" },
+    { "icon": "coin", "name": "Devisen" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Zinsüberschuss", "icon": "bank", "anteil": 71, "text": "Zinsen aus Krediten minus Zinsen auf Einlagen. 642,0 Mio. $ im Jahr 2025." },
+      { "name": "Leasing", "icon": "car", "anteil": 9, "text": "Erträge aus dem Leasing von Ausrüstung an Firmen. 80,0 Mio. $." },
+      { "name": "Devisengeschäft", "icon": "globe", "anteil": 7, "text": "Währungstausch und Zahlungen ins Ausland für Firmenkunden. 65,7 Mio. $." },
+      { "name": "Vermögensverwaltung", "icon": "wallet", "anteil": 4, "text": "Gebühren für die Verwaltung von Kundenvermögen. 32,6 Mio. $." },
+      { "name": "Kontogebühren", "icon": "card", "anteil": 3, "text": "Gebühren für Girokonten und Zahlungsverkehr. 31,4 Mio. $." },
+      { "name": "Sonstiges", "icon": "dots", "anteil": 5, "text": "Kartengebühren, Derivate für Kunden und andere Erträge." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent der Erträge 2025 kamen aus dem Zinsüberschuss?",
+    "antwort": 71,
+    "einheit": "%",
+    "text": "642,0 Mio. $ Zinsüberschuss und 257,4 Mio. $ übrige Erträge: rund 71 % kamen aus Zinsen."
+  },
+  "staerken": [
+    { "icon": "bank", "titel": "Breite Einlagenbasis", "kurz": "16,4 Mrd. $ Einlagen.", "text": "Ende 2025 hatte die Bank 16,4 Mrd. $ Kundeneinlagen bei 21,1 Mrd. $ Bilanzsumme. Einlagen sind eine günstige Geldquelle für Kredite." },
+    { "icon": "coin", "titel": "Ungewöhnliche Gebühren", "kurz": "Leasing und Devisen bringen viel.", "text": "Leasing und Devisengeschäft brachten 2025 zusammen 145,7 Mio. $. Das macht die Bank weniger abhängig von Zinsen." },
+    { "icon": "up", "titel": "Zukauf erweitert Netz", "kurz": "Westfield seit November 2025.", "text": "Mit der Übernahme der Westfield-Bank kamen 2025 rund 1,6 Mrd. $ Kredite und weitere Filialen in Ohio hinzu." }
+  ],
+  "risiken": [
+    { "icon": "pct", "titel": "Zinsabhängigkeit", "kurz": "Zinsmarge leicht gesunken.", "text": "Die Zinsmarge sank 2025 von 4,05 % auf 3,98 %. Fallende Zinsen können den Zinsüberschuss weiter drücken." },
+    { "icon": "shield", "titel": "Kreditausfälle", "kurz": "Kredite können platzen.", "text": "Die Bank hatte Ende 2025 13,4 Mrd. $ Kredite ausgegeben. Eine schwächere Wirtschaft in der Region erhöht das Ausfallrisiko." },
+    { "icon": "loop", "titel": "Integration der Übernahme", "kurz": "Zwei Banken zusammenführen.", "text": "Systeme, Filialen und Mitarbeiter von Westfield müssen eingebunden werden. Das kostet Zeit und Geld." }
+  ],
+  "quiz": {
+    "frage": "In wie vielen US-Bundesstaaten hat First Financial Filialen?",
+    "optionen": ["2 Staaten", "4 Staaten", "12 Staaten"],
+    "richtig": 1,
+    "text": "Die 134 Filialen liegen in Ohio, Indiana, Kentucky und Illinois."
+  },
+  "belege": [
+    { "titel": "First Financial Bancorp: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Form 8-K, Anlage 99.1, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/708955/000070895526000009/a8k4q25earningsreleaseex991.htm", "abgerufen": "2026-12-06" },
+    { "titel": "First Financial Bancorp Announces Record Fourth Quarter, Full Year 2025 Financial Results", "url": "https://ir.bankatfirst.com/news-events/news-details/2026/First-Financial-Bancorp-Announces-Record-Fourth-Quarter-Full-Year-2025-Financial-Results-and-Quarterly-Dividend/default.aspx", "abgerufen": "2026-12-06" }
+  ]
+}

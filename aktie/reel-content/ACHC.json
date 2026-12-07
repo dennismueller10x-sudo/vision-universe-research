@@ -1,0 +1,49 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "ACHC",
+  "stand": "2026-12-06",
+  "hook": "277 Einrichtungen, fast alle nur für die *Psyche*.",
+  "satz": "Großer US-Betreiber von Psychiatrie-Kliniken, Suchtbehandlung und Opioid-Ambulanzen, mit über 12.500 Betten in 40 Bundesstaaten.",
+  "karte": "Kliniken für die Psyche",
+  "bausteine": [
+    { "icon": "health", "name": "Psychiatrie" },
+    { "icon": "heart", "name": "Suchthilfe" },
+    { "icon": "home", "name": "Wohngruppen" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Medicaid", "icon": "bank", "anteil": 58, "text": "Staatliches Gesundheitsprogramm für Geringverdiener: 1.912,2 Mio. $ im Jahr 2025." },
+      { "name": "Private Versicherer", "icon": "shield", "anteil": 25, "text": "Krankenversicherer und Arbeitgeberpläne: 813,8 Mio. $." },
+      { "name": "Medicare", "icon": "health", "anteil": 14, "text": "Staatliche Versicherung vor allem für Ältere: 473,5 Mio. $." },
+      { "name": "Selbstzahler", "icon": "wallet", "anteil": 2, "text": "Patienten und Familien zahlen selbst: 64,8 Mio. $." },
+      { "name": "Sonstiges", "icon": "dots", "anteil": 1, "text": "Übrige Zahler: 48,5 Mio. $." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent der Kliniken (ohne Opioid-Ambulanzen) sind Akut-Psychiatrien?",
+    "antwort": 60,
+    "einheit": "%",
+    "text": "Rund 60 % sind Akut-Psychiatrien, 31 % Suchtkliniken und 9 % Wohneinrichtungen (Ende 2025)."
+  },
+  "staerken": [
+    { "icon": "building", "titel": "Großes Netz", "kurz": "277 Einrichtungen in 40 Staaten.", "text": "Ende 2025 betrieb Acadia 277 Einrichtungen mit über 12.500 Betten in 40 Bundesstaaten und Puerto Rico, darunter 178 Opioid-Ambulanzen." },
+    { "icon": "up", "titel": "Mehr Betten", "kurz": "778 neue Betten im Jahr 2025.", "text": "2025 kamen 778 Betten in einer eigenen und fünf Gemeinschafts-Kliniken hinzu, dazu 15 neue Opioid-Behandlungszentren." },
+    { "icon": "users", "titel": "Wachsender Bedarf", "kurz": "Psyche und Sucht rücken in den Fokus.", "text": "Laut Jahresbericht wächst das Bewusstsein für psychische Erkrankungen und Sucht, und Gesetze haben den Zugang zu Behandlung erweitert." }
+  ],
+  "risiken": [
+    { "icon": "scale", "titel": "Behördliche Ermittlungen", "kurz": "Justizministerium prüft Abrechnung.", "text": "Seit 2024 ermittelt das US-Justizministerium zu Aufnahmen, Verweildauer und Abrechnung. 2025 kosteten Ermittlungen und Verfahren 135,3 Mio. $." },
+    { "icon": "bank", "titel": "Abhängig von Medicaid", "kurz": "58 % vom Umsatz.", "text": "Kürzt der Staat Medicaid oder ändert die Sätze, trifft das Acadia direkt. Dazu kommt die Abhängigkeit von Staaten wie Pennsylvania (13 % vom Umsatz)." },
+    { "icon": "down", "titel": "Hohe Abschreibung", "kurz": "996 Mio. $ auf den Firmenwert.", "text": "2025 schrieb Acadia 996,2 Mio. $ Firmenwert ab. Deshalb stand trotz 3,3 Mrd. $ Umsatz ein Nettoverlust von 1,1 Mrd. $ in den Büchern." }
+  ],
+  "quiz": {
+    "frage": "Wer zahlt Acadia den größten Teil des Umsatzes?",
+    "optionen": ["Private Versicherer", "Medicaid", "Selbstzahler"],
+    "richtig": 1,
+    "text": "Medicaid zahlte 2025 rund 1,9 Mrd. $, das sind 58 % vom Umsatz."
+  },
+  "belege": [
+    { "titel": "Acadia Healthcare: Jahresbericht 2025 (Form 10-K, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1520697/000119312526078266/achc-20251231.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Acadia Healthcare: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1520697/000143774926005431/ex_924499.htm", "abgerufen": "2026-12-06" }
+  ]
+}
