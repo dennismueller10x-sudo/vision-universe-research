@@ -1,0 +1,50 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "GPUS",
+  "stand": "2026-12-07",
+  "hook": "Die Rechenzentrums-Firma, die das meiste Geld mit *Kränen* verdient.",
+  "satz": "Hyperscale Data ist eine Holding: Rechenzentrum und Bitcoin-Mining in Michigan, dazu Kranverleih, Hotels, Elektronik und Kreditgeschäft.",
+  "karte": "Holding mit Bitcoin und Kränen",
+  "bausteine": [
+    { "icon": "chip", "name": "Rechenzentrum" },
+    { "icon": "truck", "name": "Kranverleih" },
+    { "icon": "building", "name": "Hotels" }
+  ],
+  "segmente": {
+    "gj": 2025,
+    "einheit": "Mio. $",
+    "items": [
+      { "name": "Kranverleih (Energy)", "icon": "truck", "umsatz": 45.5, "gewinn": 7.2, "text": "Circle 8 vermietet Kräne für Ölfelder, Bau und Infrastruktur. 45,5 Mio. $ Umsatz, 7,2 Mio. $ operativer Gewinn." },
+      { "name": "Sentinum (Daten)", "icon": "chip", "umsatz": 22.6, "gewinn": -14.2, "text": "Bitcoin-Mining, Rechenzentrum in Michigan, Bitcoin-Bestand. 22,6 Mio. $ Umsatz, 14,2 Mio. $ operativer Verlust." },
+      { "name": "Hotels (AGREE)", "icon": "building", "umsatz": 19.0, "gewinn": 0.4, "text": "Hotels und Gewerbeimmobilien. 19,0 Mio. $ Umsatz, 0,4 Mio. $ operativer Gewinn." },
+      { "name": "TurnOnGreen", "icon": "bolt", "umsatz": 7.2, "gewinn": -1.7, "text": "Stromversorgungen für Elektronik und Ladetechnik für Elektroautos. 7,2 Mio. $ Umsatz, 1,7 Mio. $ operativer Verlust." },
+      { "name": "Sonstiges und Holding", "icon": "dots", "umsatz": 7.9, "gewinn": -53.9, "text": "Rüstung (Gresham), Kredite, Finanz-App und Holdingkosten. 7,9 Mio. $ Umsatz, 53,9 Mio. $ operativer Verlust." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent vom Umsatz kamen 2025 aus dem Kranverleih?",
+    "antwort": 45,
+    "einheit": "%",
+    "text": "45,5 von 102,1 Mio. $ Umsatz kamen 2025 vom Kranverleih Circle 8, doppelt so viel wie aus dem Daten- und Bitcoin-Geschäft."
+  },
+  "staerken": [
+    { "icon": "building", "titel": "Großes Rechenzentrum", "kurz": "Standort in Michigan mit Platz.", "text": "Das Rechenzentrum in Michigan hat rund 57.000 m² (617.000 Quadratfuß) auf einem Gelände von 34,5 Acres. Hyperscale Data will es für KI-Rechner ausbauen." },
+    { "icon": "truck", "titel": "Profitabler Kranverleih", "kurz": "7,2 Mio. $ operativer Gewinn.", "text": "Die Kransparte Circle 8 ist der größte Umsatzbringer und machte 2025 als eine von wenigen Sparten operativen Gewinn." },
+    { "icon": "gear", "titel": "Viele Standbeine", "kurz": "Sieben Sparten in einer Holding.", "text": "Von Kränen über Hotels bis Ladetechnik: Die Holding ist in sehr verschiedenen Branchen tätig, die unterschiedlich auf Konjunktur reagieren." }
+  ],
+  "risiken": [
+    { "icon": "dollar", "titel": "Zweifel am Fortbestand", "kurz": "Prüfer warnt vor Finanzlücke.", "text": "Der Abschlussprüfer äußerte im Bericht zu 2025 erhebliche Zweifel, ob das Unternehmen ohne zusätzliche Finanzierung fortbestehen kann." },
+    { "icon": "coin", "titel": "Abhängig von Bitcoin", "kurz": "Mining und Bestand schwanken.", "text": "Mining-Erlöse und der Wert des Bitcoin-Bestands hängen am Bitcoin-Preis. 2025 kostete die Wertänderung der Kryptowerte 7,6 Mio. $." },
+    { "icon": "pct", "titel": "Hohe Verluste", "kurz": "62 Mio. $ operativer Verlust 2025.", "text": "Bei 102,1 Mio. $ Umsatz lag der operative Verlust 2025 bei 62,3 Mio. $. Allein die Holding-Ebene kostete 32,2 Mio. $." }
+  ],
+  "quiz": {
+    "frage": "Welches Geschäft gehört NICHT zu Hyperscale Data?",
+    "optionen": ["Kranverleih", "Hotels", "Fluggesellschaft"],
+    "richtig": 2,
+    "text": "Kräne, Hotels, Bitcoin-Mining und Ladetechnik gehören dazu, eine Fluggesellschaft nicht."
+  },
+  "belege": [
+    { "titel": "Hyperscale Data: Jahresbericht Form 10-K 2025 (SEC, Segmentangaben Note 26)", "url": "https://www.sec.gov/Archives/edgar/data/896493/000121465926004697/hdi32026010k.htm", "abgerufen": "2026-12-07" },
+    { "titel": "Hyperscale Data: Vorläufiger Umsatz erstes Quartal 2026 (Pressemitteilung, SEC Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/896493/000121465926005364/ex99_1.htm", "abgerufen": "2026-12-07" }
+  ]
+}
