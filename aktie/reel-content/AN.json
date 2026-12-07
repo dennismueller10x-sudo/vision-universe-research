@@ -1,0 +1,48 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "AN",
+  "stand": "2026-12-06",
+  "hook": "Der Autohändler, der am meisten in der *Werkstatt* verdient.",
+  "satz": "AutoNation betreibt Autohäuser in den USA: verkauft Neu- und Gebrauchtwagen, repariert sie, vermittelt Kredite und Versicherungen.",
+  "karte": "Autohändler mit Werkstatt-Geschäft",
+  "bausteine": [
+    { "icon": "car", "name": "Autohandel" },
+    { "icon": "gear", "name": "Werkstatt" },
+    { "icon": "card", "name": "Finanzierung" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Neuwagen", "icon": "car", "anteil": 49, "text": "13,5 Mrd. $ Umsatz mit neuen Autos. Groß im Umsatz, aber nur rund 5 % Bruttomarge." },
+      { "name": "Gebrauchtwagen", "icon": "loop", "anteil": 28, "text": "7,8 Mrd. $ Umsatz mit gebrauchten Autos, im Laden und im Großhandel." },
+      { "name": "Teile und Werkstatt", "icon": "gear", "anteil": 18, "text": "4,8 Mrd. $ Umsatz mit Reparatur, Wartung und Ersatzteilen." },
+      { "name": "Kredite und Versicherung", "icon": "card", "anteil": 5, "text": "1,5 Mrd. $ Provisionen für vermittelte Kredite, Garantien und Versicherungen." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Werkstatt und Teile bringen 18 % vom Umsatz. Wie viel vom Bruttogewinn?",
+    "antwort": 48,
+    "einheit": "%",
+    "text": "2025 kamen 47,6 % des Bruttogewinns aus Teilen und Werkstatt, Neuwagen brachten nur 13,4 %."
+  },
+  "staerken": [
+    { "icon": "gear", "titel": "Werkstatt als Stütze", "kurz": "Reparaturen braucht man immer.", "text": "Teile und Werkstatt erzielten 2025 rund 48,7 % Bruttomarge und Rekordwerte. Dieses Geschäft hängt weniger an der Lust auf neue Autos." },
+    { "icon": "card", "titel": "Eigene Autokredite", "kurz": "AN Finance wächst schnell.", "text": "Die eigene Finanzierungssparte vergab 2025 Kredite über 1,76 Mrd. $ nach 1,06 Mrd. $ im Vorjahr. Das Portfolio lag zum Jahresende über 2,2 Mrd. $." },
+    { "icon": "building", "titel": "Große Händlergruppe", "kurz": "Viele Marken unter einem Dach.", "text": "AutoNation verkauft US-Marken, Importmarken und Premiummarken. Die Abhängigkeit von einem einzelnen Hersteller ist dadurch begrenzt." }
+  ],
+  "risiken": [
+    { "icon": "pct", "titel": "Sinkende Neuwagen-Margen", "kurz": "Bruttogewinn dort fiel um 14 %.", "text": "Der Bruttogewinn mit Neuwagen sank 2025 von 775,5 auf 664,8 Mio. $, obwohl der Umsatz stieg. Die Preise nach der Knappheit normalisieren sich." },
+    { "icon": "bank", "titel": "Zinsen und Kreditausfälle", "kurz": "Teure Kredite bremsen Autokäufe.", "text": "Hohe Zinsen machen Autokäufe teurer. Mit der eigenen Finanzierungssparte trägt AutoNation zudem selbst das Risiko, dass Kredite ausfallen." },
+    { "icon": "globe", "titel": "Zölle und Förderung", "kurz": "Politik verschiebt die Nachfrage.", "text": "Ende 2025 litt der Neuwagenabsatz laut Unternehmen unter vorgezogenen Käufen wegen Zöllen und dem Auslaufen der Förderung für Elektroautos." }
+  ],
+  "quiz": {
+    "frage": "Was brachte AutoNation 2025 den meisten Umsatz?",
+    "optionen": ["Werkstatt", "Neuwagen", "Gebrauchtwagen"],
+    "richtig": 1,
+    "text": "Neuwagen brachten 13,5 von 27,6 Mrd. $ Umsatz. Den meisten Bruttogewinn brachte aber die Werkstatt."
+  },
+  "belege": [
+    { "titel": "AutoNation: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung, PDF)", "url": "https://s21.q4cdn.com/504511082/files/doc_earnings/2025/q4/earnings-result/Q4-2025-Earnings-Release.pdf", "abgerufen": "2026-12-06" },
+    { "titel": "Business Wire: AutoNation Reports Fourth Quarter and Full Year Results", "url": "https://www.businesswire.com/news/home/20260205773353/en/AutoNation-Reports-Fourth-Quarter-and-Full-Year-Results", "abgerufen": "2026-12-06" }
+  ]
+}
