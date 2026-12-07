@@ -1,0 +1,49 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "DNUT",
+  "stand": "2026-12-06",
+  "hook": "Das Ausland bringt mehr Gewinn als die *USA*.",
+  "satz": "Eine Donut-Kette, die in eigenen Läden mit Leuchtschild frisch backt und von dort Supermärkte und Tankstellen beliefert.",
+  "karte": "Donuts aus der Backstube",
+  "bausteine": [
+    { "icon": "food", "name": "Donuts" },
+    { "icon": "store", "name": "Läden" },
+    { "icon": "truck", "name": "Belieferung" }
+  ],
+  "segmente": {
+    "gj": 2025,
+    "einheit": "Mio. $",
+    "items": [
+      { "name": "USA", "icon": "pin", "umsatz": 913.1, "gewinn": 79.6, "text": "Eigene Läden und Belieferung von Händlern in den USA. 913,1 Mio. $ Umsatz, 79,6 Mio. $ bereinigtes EBITDA." },
+      { "name": "International", "icon": "globe", "umsatz": 535.1, "gewinn": 83.1, "text": "Eigene Märkte wie Großbritannien, Mexiko und Japan. 535,1 Mio. $ Umsatz, 83,1 Mio. $ bereinigtes EBITDA." },
+      { "name": "Franchise", "icon": "key", "umsatz": 74.5, "gewinn": 44.1, "text": "Geschäft mit Franchisenehmern weltweit. 74,5 Mio. $ Umsatz, 44,1 Mio. $ bereinigtes EBITDA." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Franchise bringt 5 % vom Umsatz. Wie viel vom Sparten-Gewinn (EBITDA)?",
+    "antwort": 21,
+    "einheit": "%",
+    "text": "44,1 von 206,8 Mio. $ bereinigtem Sparten-EBITDA kamen 2025 aus dem Franchise-Geschäft (Market Development)."
+  },
+  "staerken": [
+    { "icon": "star", "titel": "Bekannte Marke", "kurz": "Das Leuchtschild als Erkennungszeichen.", "text": "Ende 2025 gab es 400 Hot-Light-Theater-Läden, in denen Kunden beim Backen zusehen. Insgesamt zählte die Kette 2.125 Läden." },
+    { "icon": "globe", "titel": "Stark im Ausland", "kurz": "Höhere Marge außerhalb der USA.", "text": "Mit 535,1 Mio. $ Umsatz verdiente das Auslandsgeschäft 2025 mehr bereinigtes EBITDA als die USA mit 913,1 Mio. $." },
+    { "icon": "phone", "titel": "Digitaler Verkauf", "kurz": "18,2 % der Ladenumsätze online.", "text": "2025 kamen 18,2 % der Umsätze in den eigenen Läden über digitale Bestellungen." }
+  ],
+  "risiken": [
+    { "icon": "bank", "titel": "Hohe Schulden", "kurz": "Verschuldung 6,7-mal EBITDA.", "text": "Ende 2025 lagen die Nettoschulden bei 938,3 Mio. $, das 6,7-Fache des bereinigten EBITDA. Ein Jahr zuvor war es das 4,5-Fache." },
+    { "icon": "down", "titel": "McDonald's beendet", "kurz": "Rund 1.900 Verkaufsstellen weg.", "text": "Die Zusammenarbeit mit McDonald's USA endete im Juli 2025. Die Zahl der Verkaufsstellen sank um 13,5 % auf 15.194." },
+    { "icon": "gear", "titel": "Großer Umbau", "kurz": "Märkte gehen an Franchisenehmer.", "text": "Japan wird verkauft, weitere Auslandsmärkte sollen an Franchisenehmer gehen. 2025 schrieb die Firma einen Nettoverlust von 515,8 Mio. $." }
+  ],
+  "quiz": {
+    "frage": "Welche Sparte brachte 2025 das meiste bereinigte EBITDA?",
+    "optionen": ["USA", "International", "Franchise"],
+    "richtig": 1,
+    "text": "International: 83,1 Mio. $, knapp vor den USA mit 79,6 Mio. $."
+  },
+  "belege": [
+    { "titel": "Krispy Kreme: Ergebnisse viertes Quartal und Gesamtjahr 2025 (8-K, Anlage 99.1, Sparten)", "url": "https://www.sec.gov/Archives/edgar/data/1857154/000185715426000012/exh991q4pressrelease2025.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Krispy Kreme: Jahresbericht 2025 (Form 10-K)", "url": "https://www.sec.gov/Archives/edgar/data/1857154/000185715426000015/dnut-20251228.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Krispy Kreme Investor Relations: Ergebnisse 2025", "url": "https://investors.krispykreme.com/news/news-releases/news-details/2026/Krispy-Kreme-Reports-Fourth-Quarter-and-Full-Year-2025-Financial-Results-Demonstrating-Meaningful-Progress-on-Turnaround/default.aspx", "abgerufen": "2026-12-06" }
+  ]
+}

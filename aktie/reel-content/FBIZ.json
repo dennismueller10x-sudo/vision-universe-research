@@ -1,0 +1,47 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "FBIZ",
+  "stand": "2026-12-06",
+  "hook": "Eine Bank, die sich gezielt auf *Firmen* und Unternehmer konzentriert.",
+  "satz": "Eine Geschäftsbank aus Madison (Wisconsin) für kleine und mittlere Firmen, Unternehmer und vermögende Kunden, mit eigener Vermögensverwaltung.",
+  "karte": "Bank für den Mittelstand",
+  "bausteine": [
+    { "icon": "building", "name": "Firmenkredite" },
+    { "icon": "gem", "name": "Vermögen" },
+    { "icon": "bank", "name": "Einlagen" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Zinsüberschuss", "icon": "pct", "anteil": 81, "text": "Zinsen aus Krediten minus Zinsen für Einlagen: 136,7 Mio. $ von 168,6 Mio. $ Erträgen." },
+      { "name": "Vermögensverwaltung", "icon": "gem", "anteil": 9, "text": "Gebühren für Treuhand, Anlage und Finanzplanung: 14,7 Mio. $." },
+      { "name": "Übrige Gebühren", "icon": "card", "anteil": 10, "text": "Kontogebühren, Verkauf von SBA-Krediten und weitere Erträge, zusammen 17,2 Mio. $." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Welcher Anteil der Kredite entfiel Ende 2025 auf Gewerbeimmobilien (in %)?",
+    "antwort": 61,
+    "einheit": "%",
+    "text": "Gewerbeimmobilien machten Ende 2025 rund 61,0 % aller Kredite und Leasings der Bank aus."
+  },
+  "staerken": [
+    { "icon": "up", "titel": "Wachsender Zinsüberschuss", "kurz": "+10,1 % im Jahr 2025.", "text": "Der Zinsüberschuss stieg 2025 auf 136,7 Mio. $. Der Gewinn lag bei 50,3 Mio. $ nach 44,2 Mio. $ im Vorjahr." },
+    { "icon": "gem", "titel": "Vermögensverwaltung", "kurz": "3,8 Mrd. $ betreut.", "text": "Die Bank verwaltete Ende 2025 Vermögen von 3,815 Mrd. $, 11,6 % mehr als ein Jahr zuvor. Das bringt Gebühren unabhängig von Zinsen." },
+    { "icon": "coin", "titel": "Steigende Dividende", "kurz": "14. Erhöhung in Folge.", "text": "Anfang 2026 erhöhte die Bank die Quartalsdividende um 17 % auf 0,34 $ je Aktie, die 14. jährliche Erhöhung in Folge." }
+  ],
+  "risiken": [
+    { "icon": "building", "titel": "Gewerbeimmobilien", "kurz": "61 % der Kredite.", "text": "Ein großer Teil der Kredite hängt an Büros, Hallen und Mehrfamilienhäusern. Fallen dort Werte oder Mieten, steigen die Ausfälle." },
+    { "icon": "pct", "titel": "Teure Einlagen", "kurz": "Zinsaufwand 110,6 Mio. $.", "text": "Die Bank zahlte 2025 110,6 Mio. $ Zinsen, vor allem für Einlagen. Steigende Zinsen für Sparer drücken den Zinsüberschuss." },
+    { "icon": "pin", "titel": "Regionale Abhängigkeit", "kurz": "Wisconsin und Kansas City.", "text": "Die Bank hat nur vier Standorte in Wisconsin und Kansas. Ein schwächeres Firmenumfeld in diesen Regionen trifft sie direkt." }
+  ],
+  "quiz": {
+    "frage": "Womit verdient First Business das meiste Geld?",
+    "optionen": ["Kreditkarten", "Zinsüberschuss", "Börsenhandel"],
+    "richtig": 1,
+    "text": "Rund 81 % der Erträge 2025 waren Zinsüberschuss aus Firmenkrediten, der Rest Gebühren."
+  },
+  "belege": [
+    { "titel": "First Business Financial Services: Jahresbericht 2025 (Form 10-K, Erträge, Kredite, Vermögensverwaltung)", "url": "https://www.sec.gov/Archives/edgar/data/1521951/000119312526071523/fbiz-20251231.htm", "abgerufen": "2026-12-06" },
+    { "titel": "First Business Bank Announces Fourth Quarter 2025 Financial Results and 17% Cash Dividend Increase", "url": "https://ir.firstbusiness.bank/news-presentations/news-details/2026/First-Business-Bank-Announces-Fourth-Quarter-2025-Financial-Results-and-17-Cash-Dividend-Increase/default.aspx", "abgerufen": "2026-12-06" }
+  ]
+}

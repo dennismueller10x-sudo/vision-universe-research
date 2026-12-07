@@ -1,0 +1,50 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "UNTY",
+  "stand": "2026-12-06",
+  "hook": "Die Hälfte der Erträge kommt aus *Firmenkrediten*.",
+  "satz": "Eine Regionalbank aus New Jersey, die Spareinlagen sammelt und daraus Kredite an Firmen, Hauskäufer und Bauherren vergibt.",
+  "karte": "Regionalbank in New Jersey",
+  "bausteine": [
+    { "icon": "wallet", "name": "Einlagen" },
+    { "icon": "bank", "name": "Kredite" },
+    { "icon": "pin", "name": "Filialen" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Firmenkredite", "icon": "building", "anteil": 50, "text": "Zinsen aus Krediten an Unternehmen. 95,1 Mio. $." },
+      { "name": "Baufinanzierung", "icon": "home", "anteil": 22, "text": "Zinsen aus Hypotheken für Wohnungen und Häuser. 41,9 Mio. $." },
+      { "name": "Baukredite", "icon": "factory", "anteil": 9, "text": "Zinsen aus Krediten für gewerbliche und private Bauprojekte. 17,5 Mio. $." },
+      { "name": "Gebühren, Sonstiges", "icon": "card", "anteil": 8, "text": "Gebühren, Verkaufsgewinne und Wertpapiergewinne. 14,8 Mio. $." },
+      { "name": "Konsum- und SBA-Kredite", "icon": "users", "anteil": 5, "text": "Zinsen aus Verbraucherkrediten und staatlich gestützten Kleinfirmen-Krediten. 9,6 Mio. $." },
+      { "name": "Wertpapiere, Kasse", "icon": "chart", "anteil": 5, "text": "Zinsen aus Anleihen und Bankguthaben. 9,4 Mio. $." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent der Einlagen waren Ende 2025 feste Termingelder?",
+    "antwort": 38,
+    "einheit": "%",
+    "text": "38,1 % der Einlagen waren Termingelder, 20,0 % zinslose Girokonten."
+  },
+  "staerken": [
+    { "icon": "up", "titel": "Rekordgewinn", "kurz": "58,0 Mio. $ Nettogewinn 2025.", "text": "Der Gewinn stieg 2025 um 39,8 % auf 58,0 Mio. $. Die Eigenkapitalrendite lag bei 18,07 %, die Gesamtkapitalrendite bei 2,17 %." },
+    { "icon": "shield", "titel": "Viel Eigenkapital", "kurz": "Kernkapitalquote 14,45 %.", "text": "Die harte Kernkapitalquote lag Ende 2025 bei 14,45 %, das Eigenkapital bei 345,6 Mio. $." },
+    { "icon": "pct", "titel": "Hohe Zinsspanne", "kurz": "Zinsmarge 4,60 % im vierten Quartal.", "text": "Zwischen Kredit- und Einlagenzins blieben im vierten Quartal 2025 4,60 % der verzinsten Anlagen als Marge." }
+  ],
+  "risiken": [
+    { "icon": "building", "titel": "Gewerbeimmobilien", "kurz": "Ein großer Kredit fiel aus.", "text": "Im vierten Quartal 2025 wurde ein Gewerbeimmobilien-Kredit über 15,5 Mio. $ notleidend. Die notleidenden Werte stiegen auf 31,3 Mio. $." },
+    { "icon": "pin", "titel": "Eine Region", "kurz": "Vor allem New Jersey.", "text": "Die Filialen liegen in New Jersey und einem Landkreis in Pennsylvania. Eine regionale Wirtschaftsflaute trifft die Bank direkt." },
+    { "icon": "pct", "titel": "Zinsabhängig", "kurz": "Teure Termingelder.", "text": "38,1 % der Einlagen sind Termingelder mit höheren Zinsen. Sinken die Kreditzinsen schneller als die Einlagenzinsen, schrumpft die Marge." }
+  ],
+  "quiz": {
+    "frage": "Womit verdient Unity Bancorp den größten Teil seines Geldes?",
+    "optionen": ["Gebühren", "Zinsen aus Krediten", "Wertpapierhandel"],
+    "richtig": 1,
+    "text": "2025 kamen 164,2 Mio. $ Zinsen aus Krediten, nur 14,8 Mio. $ aus Gebühren und Sonstigem."
+  },
+  "belege": [
+    { "titel": "Unity Bancorp: Ergebnisse viertes Quartal und Gesamtjahr 2025 (8-K, Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/920427/000092042726000004/unty-20260113xex99d1.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Stock Titan: Unity Bancorp Reports Quarterly Earnings of $15.5 Million and Full Year Earnings of $58.0 Million", "url": "https://www.stocktitan.net/news/UNTY/unity-bancorp-reports-quarterly-earnings-of-15-5-million-and-full-6qk1tzbwsjji.html", "abgerufen": "2026-12-06" }
+  ]
+}

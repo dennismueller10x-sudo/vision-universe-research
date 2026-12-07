@@ -1,0 +1,41 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "MSBI",
+  "stand": "2026-12-06",
+  "hook": "Eine Regionalbank aus Illinois, die *4,48 Mrd. $* Kundenvermögen betreut.",
+  "satz": "Eine Regionalbank aus Effingham (Illinois) mit Krediten, Konten, Kartenzahlungen und Vermögensverwaltung; Bilanzsumme rund 6,5 Mrd. $.",
+  "karte": "Regionalbank aus Illinois",
+  "bausteine": [
+    { "icon": "bank", "name": "Kredite" },
+    { "icon": "wallet", "name": "Einlagen" },
+    { "icon": "chart", "name": "Vermögen" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Zinsüberschuss", "icon": "bank", "anteil": 73, "text": "Zinsen aus Krediten und Anlagen minus Zinsen für Einlagen: 236,8 Mio. $ im Jahr 2025." },
+      { "name": "Vermögensverwaltung", "icon": "chart", "anteil": 10, "text": "Treuhand, Geldanlage und Finanzplanung: 31,0 Mio. $ im Jahr 2025." },
+      { "name": "Sonstige Gebühren", "icon": "card", "anteil": 18, "text": "Kontogebühren, Kartenentgelte, Hypotheken, Partnerkredite und Sonstiges: 57,2 Mio. $." }
+    ]
+  },
+  "staerken": [
+    { "icon": "star", "titel": "Wachsende Vermögensverwaltung", "kurz": "Rekordquartal mit 8,3 Mio. $.", "text": "Die Sparte verwaltete Ende 2025 rund 4,48 Mrd. $ für Kunden. Ihre Gebühren sind weniger abhängig von den Zinsen." },
+    { "icon": "shield", "titel": "Mehr Eigenkapital", "kurz": "Kernkapitalquote 9,89 %.", "text": "Die harte Kernkapitalquote stieg im vierten Quartal 2025. Sie zeigt, wie viel eigenes Kapital Verluste auffangen kann." },
+    { "icon": "pct", "titel": "Solide Zinsmarge", "kurz": "3,74 % im vierten Quartal.", "text": "Zwischen Kreditzinsen und Einlagezinsen bleibt eine stabile Spanne. Der Zinsüberschuss bringt rund drei Viertel der Erträge." }
+  ],
+  "risiken": [
+    { "icon": "down", "titel": "Verluste 2025", "kurz": "Firmenwert-Abschreibung 154,0 Mio. $.", "text": "Im ersten Quartal 2025 schrieb die Bank 154,0 Mio. $ auf frühere Zukäufe ab. Dadurch entstand ein Quartalsverlust von 143,2 Mio. $." },
+    { "icon": "scale", "titel": "Kreditausfälle", "kurz": "Hohe Risikovorsorge.", "text": "Für mögliche Kreditausfälle legte Midland im dritten Quartal 2025 20,5 Mio. $ und im vierten 11,8 Mio. $ zurück." },
+    { "icon": "search", "titel": "Korrigierte Abschlüsse", "kurz": "Frühere Jahre neu ausgewiesen.", "text": "Midland musste Abschlüsse früherer Jahre berichtigen. Das kostete im vierten Quartal 2025 zusätzlich 1,7 Mio. $ an Einlagensicherungs-Beiträgen." }
+  ],
+  "quiz": {
+    "frage": "Was hat Midland Ende 2025 fast vollständig verkauft?",
+    "optionen": ["Vermögensverwaltung", "Gerätefinanzierung", "Hauptsitz"],
+    "richtig": 1,
+    "text": "Der Verkauf fast des gesamten Portfolios für Gerätefinanzierung brachte im vierten Quartal 2025 einen Verlust von 21,4 Mio. $."
+  },
+  "belege": [
+    { "titel": "Midland States Bancorp: Ergebnisse viertes Quartal 2025 (Anlage 99.1 zum Formular 8-K, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1466026/000146602626000012/msbi-20251231exx991.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Midland States Bancorp: Ergebnisse viertes Quartal 2025 (Investor Relations)", "url": "https://investors.midlandsb.com/news-releases/news-release-details/midland-states-bancorp-inc-announces-2025-fourth-quarter-results", "abgerufen": "2026-12-06" }
+  ]
+}
