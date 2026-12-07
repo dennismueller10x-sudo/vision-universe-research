@@ -1,0 +1,47 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "HCAI",
+  "stand": "2026-12-07",
+  "hook": "Verkaufte seine Parkhaus-Sparte für nur *50.000 $*.",
+  "satz": "Huachen baute in China automatische Parkhäuser, verkaufte diese Sparte Ende 2025 und liefert nun Stahlbauteile und baut Ladestationen für E-Fahrzeuge auf.",
+  "karte": "Stahlteile statt Parkhäuser",
+  "bausteine": [
+    { "icon": "factory", "name": "Stahlbauteile" },
+    { "icon": "bolt", "name": "Ladestationen" },
+    { "icon": "car", "name": "Parkhäuser" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Stahlbauteile", "icon": "factory", "anteil": 57, "text": "Bauteile für Industriefirmen, etwa Hersteller von Bergbau-Lkw und Förderanlagen." },
+      { "name": "Parkhaus-Anlagen", "icon": "car", "anteil": 42, "text": "Automatische Hochparkhäuser. Die Sparte wurde im Dezember 2025 verkauft." },
+      { "name": "Wartung", "icon": "gear", "anteil": 1, "text": "Wartung und Reparatur von Parkanlagen." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Um wie viel Prozent sank der Umsatz 2025 gegenüber 2024?",
+    "antwort": 64,
+    "einheit": "%",
+    "text": "Von 40,9 auf 14,9 Mio. $. Die verkauften China-Töchter hatten ihr Geschäft ab Mitte 2025 weitgehend eingestellt."
+  },
+  "staerken": [
+    { "icon": "factory", "titel": "Kunden aus der Industrie", "kurz": "Teile für Bergbau und Bahn.", "text": "Die Stahlbauteile gehen an Industriefirmen, etwa Hersteller von Bergbau-Lkw, Förderanlagen und Bahngleisen." },
+    { "icon": "bolt", "titel": "Neues Feld E-Mobilität", "kurz": "Ladenetz für E-Roller und E-Autos.", "text": "Seit Ende 2025 baut eine neue Tochter in Hangzhou Ladestationen und eine Plattform für Elektro-Zweiräder und E-Autos auf." },
+    { "icon": "scale", "titel": "Schlankeres Modell", "kurz": "Fertigung über Partnerfabriken.", "text": "Huachen will Stahlteile künftig vor allem von Partnerfabriken fertigen lassen. Das soll Investitionen und Abschreibungen senken." }
+  ],
+  "risiken": [
+    { "icon": "down", "titel": "Hoher Verlust 2025", "kurz": "41,9 Mio. $ Nettoverlust.", "text": "Der Verlust stammt vor allem aus 22,1 Mio. $ Verlust beim Verkauf der Parksparte und 20,9 Mio. $ Aktienvergütung für Mitarbeiter." },
+    { "icon": "users", "titel": "Wenige große Kunden", "kurz": "Drei Kunden bringen 66 % des Umsatzes.", "text": "Drei Kunden brachten 2025 zusammen rund 66 % des Umsatzes, der größte allein 38,6 %." },
+    { "icon": "globe", "titel": "Geschäft nur in China", "kurz": "Abhängig von Chinas Wirtschaft.", "text": "Alle Töchter arbeiten in China. Die Schwäche des chinesischen Immobilienmarkts hat bereits das Parkhausgeschäft ausgebremst." }
+  ],
+  "quiz": {
+    "frage": "Was macht Huachen seit Ende 2025 nicht mehr?",
+    "optionen": ["Parkhäuser bauen", "Stahlteile liefern", "Ladestationen bauen"],
+    "richtig": 0,
+    "text": "Die Parkhaus-Sparte wurde im Dezember 2025 für 50.000 $ verkauft, obwohl der Firmenname noch „AI Parking“ trägt."
+  },
+  "belege": [
+    { "titel": "Huachen AI Parking Management: Jahresbericht Form 20-F für 2025 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1958399/000121390026055775/ea0289453-20f_huachen.htm", "abgerufen": "2026-12-07" },
+    { "titel": "SEC EDGAR: Berichte von Huachen AI Parking Management", "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=HCAI&type=20-F", "abgerufen": "2026-12-07" }
+  ]
+}
