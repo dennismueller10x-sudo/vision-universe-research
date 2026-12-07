@@ -192,8 +192,10 @@
     var ids = lensIds(S), all = R.all;
     var sen = 'Zeig mir Aktien aus <button data-sheet="wo">' + esc(woPhrase(S.wo)) + '</button>' + (ids.length ? ', bei denen ' + ids.map(function (k, n) {
       return (n ? (n === ids.length - 1 ? ' und ' : ', ') : '') + '<button data-sheet="lens" data-id="' + k + '">' + esc(LENS[k].p) + '</button>';
-    }).join('') : '') + '. <button class="plus" data-sheet="add">+ Bedingung</button>';
-    var h = '<div class="px" style="padding-top:8px">' + back('#/', 'Reports') + '</div><section class="sent"><div class="eb">In einem Satz · ' + Object.keys(LENS).length + ' Bedingungen</div><div class="s">' + sen + '</div></section>';
+    }).join('') : '');
+    var h = '<div class="px" style="padding-top:8px">' + back('#/', 'Reports') + '</div><section class="sent"><div class="eb">In einem Satz · ' + Object.keys(LENS).length + ' Bedingungen</div><div class="s">' + sen + '</div>' +
+      '<button class="addc tap" data-sheet="add"><span class="pl" aria-hidden="true">' + sv('<path d="M12 5v14M5 12h14"/>', 20, 2.8) + '</span><span class="tx"><b>' + (ids.length ? 'Weitere Bedingung hinzufügen' : 'Bedingung hinzufügen') + '</b><small>z. B. Wenig Schulden oder Im Aufwind</small></span></button>' +
+      '<p class="hint">Grün markierte Wörter antippen, um sie zu ändern.</p></section>';
     if (ids.length) h += '<div class="lvl">' + ids.map(function (k) {
       var lv = S.L[k];
       return '<button class="tab" data-cycle="' + k + '">' + esc(LENS[k].l) + ' <em>' + STR[lv] + '</em><i>' + [0, 1, 2].map(function (j) { return '<b class="' + (j <= lv ? 'on' : '') + '"></b>'; }).join('') + '</i></button>';
@@ -219,8 +221,8 @@
   }
 
   /* ---------- Fenster ---------- */
-  function sheet(html) { $('#sheet').innerHTML = '<div class="grab"></div><div class="shc">' + html + '</div>'; $('#sheet').classList.add('on'); $('#sheetbg').classList.add('on'); }
-  function closeSheet() { $('#sheet').classList.remove('on'); $('#sheetbg').classList.remove('on'); }
+  function sheet(html) { $('#sheet').innerHTML = '<div class="grab"></div><div class="shc">' + html + '</div>'; $('#sheet').classList.add('on'); $('#sheetbg').classList.add('on'); document.body.classList.add('rs-sheet'); }
+  function closeSheet() { $('#sheet').classList.remove('on'); $('#sheetbg').classList.remove('on'); document.body.classList.remove('rs-sheet'); }
   function sheetWo() {
     var grp = [['Märkte', WO.slice(0, 5)], ['Listen aus Discover', WO.slice(5, 9)], ['Themen', WO.slice(9)]];
     sheet('<h2>Wo suchen?</h2><p class="sm mut">Die Zahl zeigt, wie viele Aktien dort mit deinen Bedingungen bleiben.</p>' + grp.map(function (g) {
