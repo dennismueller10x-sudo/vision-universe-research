@@ -1,0 +1,49 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "AIR",
+  "stand": "2026-12-06",
+  "hook": "Verdient sein Geld mit *Ersatzteilen* für Flugzeuge, nicht mit dem Bau.",
+  "satz": "Ein US-Luftfahrtdienstleister, der Flugzeugteile handelt, Flugzeuge wartet und repariert und Streitkräfte mit Logistik versorgt.",
+  "karte": "Ersatzteile und Wartung für Flieger",
+  "bausteine": [
+    { "icon": "box", "name": "Ersatzteile" },
+    { "icon": "gear", "name": "Wartung" },
+    { "icon": "shield", "name": "Regierung" }
+  ],
+  "segmente": {
+    "gj": 2026,
+    "einheit": "Mio. $",
+    "items": [
+      { "name": "Ersatzteile", "icon": "box", "umsatz": 1487.7, "gewinn": 186.2, "text": "Handel mit Ersatzteilen für Flugzeuge. 1.487,7 Mio. $ Umsatz, 186,2 Mio. $ operativer Gewinn." },
+      { "name": "Reparatur & Software", "icon": "gear", "umsatz": 1080.8, "gewinn": 84.6, "text": "Wartung, Reparatur und Technik für Flugzeuge, dazu Software. 1.080,8 Mio. $ Umsatz, 84,6 Mio. $ operativer Gewinn." },
+      { "name": "Regierung", "icon": "shield", "umsatz": 502.3, "gewinn": 56.7, "text": "Dienste für Regierungen und Militär. 502,3 Mio. $ Umsatz, 56,7 Mio. $ operativer Gewinn." },
+      { "name": "Altprogramme", "icon": "dots", "umsatz": 237.2, "gewinn": 0, "text": "Ältere zivile Programme, die AAR abwickeln will. 237,2 Mio. $ Umsatz, kein operativer Gewinn." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent des Umsatzes von AAR kommen von zivilen Kunden?",
+    "antwort": 72,
+    "einheit": "%",
+    "text": "Im Geschäftsjahr 2026 (bis Mai) kamen 72 % des Umsatzes von zivilen Kunden, der Rest von Regierungen."
+  },
+  "staerken": [
+    { "icon": "up", "titel": "Teilehandel wächst", "kurz": "Ersatzteile plus 35 %.", "text": "Der Umsatz mit Ersatzteilen stieg im Geschäftsjahr 2026 von 1.099,6 auf 1.487,7 Mio. $. Diese Sparte bringt auch den meisten Gewinn." },
+    { "icon": "plane", "titel": "Zivil und Militär", "kurz": "Zwei Kundengruppen.", "text": "Zu den Kunden zählen Fluggesellschaften und Regierungen. Schwächelt eine Gruppe, kann die andere einen Teil ausgleichen." },
+    { "icon": "chart", "titel": "Höherer Gewinn", "kurz": "187,7 Mio. $ nach 12,5 Mio. $.", "text": "Der Nettogewinn stieg im Geschäftsjahr 2026 auf 187,7 Mio. $. Im Vorjahr hatten Sonderkosten ihn auf 12,5 Mio. $ gedrückt." }
+  ],
+  "risiken": [
+    { "icon": "bank", "titel": "Schulden", "kurz": "816 Mio. $ Nettoschulden.", "text": "Ende Mai 2026 lagen die Nettoschulden bei 816,0 Mio. $, das 2,03-Fache des bereinigten Jahres-EBITDA." },
+    { "icon": "shield", "titel": "Abhängig vom Staat", "kurz": "Rund ein Viertel von Regierungen.", "text": "Ein Teil des Umsatzes kommt von der US-Regierung und ihren Auftragnehmern. Kürzungen im Verteidigungshaushalt können Aufträge kosten." },
+    { "icon": "plane", "titel": "Luftfahrt-Zyklus", "kurz": "Weniger Flüge, weniger Teile.", "text": "Fliegen Airlines weniger, brauchen sie weniger Wartung und Ersatzteile. Krisen in der Luftfahrt treffen AAR daher direkt." }
+  ],
+  "quiz": {
+    "frage": "Welche Sparte brachte AAR 2025/26 den meisten Gewinn?",
+    "optionen": ["Regierung", "Reparatur & Software", "Ersatzteile"],
+    "richtig": 2,
+    "text": "Ersatzteile brachten 186,2 Mio. $ operativen Gewinn, mehr als die anderen drei Sparten zusammen."
+  },
+  "belege": [
+    { "titel": "AAR: Ergebnisse viertes Quartal und Geschäftsjahr 2026 (Pressemitteilung)", "url": "https://www.aarcorp.com/en/newsroom/press-releases/2026/aar-reports-fourth-quarter-and-fiscal-year-2026-results/", "abgerufen": "2026-12-06" },
+    { "titel": "AAR: Ergebnisbericht Geschäftsjahr 2026 mit Sparten-Tabellen (PDF)", "url": "https://www.aarcorp.com/globalassets/investors/earnings/fy-2026-q4-results/aar-fy-2026-q4-earnings.pdf", "abgerufen": "2026-12-06" }
+  ]
+}
