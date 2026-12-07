@@ -1,0 +1,57 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "PCYO",
+  "stand": "2026-12-06",
+  "hook": "Ein Wasserversorger, der selbst die *Baugrundstücke* verkauft.",
+  "satz": "Besitzt Wasserrechte bei Denver, versorgt Haushalte mit Wasser und Abwasser und erschließt auf eigenem Land ein neues Wohnviertel.",
+  "karte": "Wasser und Bauland bei Denver",
+  "bausteine": [
+    { "icon": "drop", "name": "Wasser" },
+    { "icon": "pin", "name": "Bauland" },
+    { "icon": "home", "name": "Mietshäuser" }
+  ],
+  "segmente": {
+    "gj": 2026,
+    "einheit": "Mio. $",
+    "items": [
+      { "name": "Landentwicklung", "icon": "pin", "umsatz": 21.4, "gewinn": 14.6, "text": "Erschlossene Grundstücke im Viertel Sky Ranch für Hausbauer. 21,4 Mio. $ Umsatz, 14,6 Mio. $ Sparten-Gewinn." },
+      { "name": "Wasser und Abwasser", "icon": "drop", "umsatz": 13.4, "gewinn": 7.0, "text": "Anschlussgebühren, Wasserverkauf und Abwasser. 13,4 Mio. $ Umsatz, 7,0 Mio. $ Sparten-Gewinn." },
+      { "name": "Mietshäuser", "icon": "home", "umsatz": 0.9, "gewinn": 0.6, "text": "51 eigene Einfamilienhäuser zur Miete. 0,9 Mio. $ Umsatz, 0,6 Mio. $ Sparten-Gewinn." }
+    ]
+  },
+  "geldquellen": {
+    "gj": 2026,
+    "items": [
+      { "name": "Grundstücksverkauf", "icon": "pin", "anteil": 56, "text": "19,8 Mio. $ aus erschlossenen Baugrundstücken, die Hausbauer abnehmen." },
+      { "name": "Anschlussgebühren", "icon": "key", "anteil": 18, "text": "Einmalige Gebühr je neuem Haus für Wasser- und Abwasseranschluss, zusammen 6,4 Mio. $." },
+      { "name": "Wasser für Öl und Gas", "icon": "drop", "anteil": 15, "text": "Gewerbliche Wasserverkäufe, vor allem an Bohrfirmen. Stieg von 1,6 auf 5,5 Mio. $." },
+      { "name": "Sonstiges", "icon": "dots", "anteil": 11, "text": "Laufende Wasser- und Abwassergebühren, Projektgebühren und Mieten." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent des Sparten-Gewinns kamen 2026 aus der Landentwicklung?",
+    "antwort": 66,
+    "einheit": "%",
+    "text": "14,6 von 22,1 Mio. $ Sparten-Gewinn stammten aus dem Verkauf von Bauland, nicht aus dem Wassergeschäft."
+  },
+  "staerken": [
+    { "icon": "drop", "titel": "Eigenes Wasser, trockene Region", "kurz": "Laut Firma genug für rund 60.000 Häuser.", "text": "Pure Cycle besitzt oder kontrolliert 30.602 Acre-Feet Wasser bei Denver. In Colorado braucht ein großes Baugebiet einen Nachweis über genug Wasser." },
+    { "icon": "loop", "titel": "Jedes Haus wird Kunde", "kurz": "Grundstück heute, Wassergebühr danach.", "text": "Wer in Sky Ranch baut, zahlt eine Anschlussgebühr von rund 42.000 $ je Haus und danach laufend für Wasser und Abwasser." },
+    { "icon": "lock", "titel": "Exklusive Versorgungsrechte", "kurz": "Lowry Ranch bis 2081.", "text": "Das Unternehmen ist alleiniger Wasser- und Abwasseranbieter für die Kunden des Rangeview District auf 24.000 Acre der Lowry Ranch." }
+  ],
+  "risiken": [
+    { "icon": "home", "titel": "Abhängig vom Hausbau", "kurz": "Weniger Baugenehmigungen, weniger Umsatz.", "text": "Grundstücke und Anschlussgebühren hängen davon ab, wie viele Häuser Bauträger bauen. Die Gebühren fielen 2026 um 13 %." },
+    { "icon": "drop", "titel": "Schwankendes Öl-Wasser-Geschäft", "kurz": "Hängt an Bohraktivität und Ölpreis.", "text": "Wasserverkäufe an Öl- und Gasfirmen schwanken stark. Auch die Ölförder-Lizenzgebühren sanken 2026 um 4,7 Mio. $." },
+    { "icon": "scale", "titel": "Verträge mit Behörden", "kurz": "Rechte hängen an Vereinbarungen.", "text": "Das Wassergeschäft läuft über Verträge mit dem Rangeview District und der Landbehörde. Bei Vertragsbruch können Rechte und Einnahmen verloren gehen." }
+  ],
+  "quiz": {
+    "frage": "Was passiert mit den 51 Mietshäusern von Pure Cycle?",
+    "optionen": ["Es kommen 500 dazu", "Sie werden abgegeben", "Sie werden abgerissen"],
+    "richtig": 1,
+    "text": "Nach dem Geschäftsjahr 2026 beschloss der Verwaltungsrat, sich nach und nach von den Mietshäusern zu trennen, meist nach Ablauf der Mietverträge."
+  },
+  "belege": [
+    { "titel": "Pure Cycle: Jahresbericht Form 10-K für das Geschäftsjahr bis 31.08.2026 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/276720/000110465926129690/pcyo-20260831x10k.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Pure Cycle: Ergebnisse für das Geschäftsjahr bis 31.08.2026 (Pressemitteilung, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/276720/000110465926129985/pcyo-ex99d1.htm", "abgerufen": "2026-12-06" }
+  ]
+}

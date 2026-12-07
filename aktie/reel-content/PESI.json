@@ -1,0 +1,47 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "PESI",
+  "stand": "2026-12-06",
+  "hook": "Spezialist für Abfall, der *radioaktiv* und giftig zugleich ist.",
+  "satz": "Perma-Fix behandelt radioaktive und gefährliche Abfälle in eigenen Spezialanlagen und hilft beim Rückbau verstrahlter Anlagen.",
+  "karte": "Entsorger für Atom- und Giftmüll",
+  "bausteine": [
+    { "icon": "factory", "name": "Spezialanlagen" },
+    { "icon": "shield", "name": "Strahlenschutz" },
+    { "icon": "building", "name": "Rückbau" }
+  ],
+  "segmente": {
+    "gj": 2025,
+    "einheit": "Mio. $",
+    "items": [
+      { "name": "Abfallbehandlung", "icon": "factory", "umsatz": 45.1, "gewinn": -1.4, "text": "Vier lizenzierte Anlagen für radioaktive und gefährliche Abfälle. 45,1 Mio. $ Umsatz, 1,4 Mio. $ Betriebsverlust." },
+      { "name": "Dienstleistungen", "icon": "shield", "umsatz": 16.6, "gewinn": -2.1, "text": "Strahlenmessung, Arbeitsschutz und Rückbau vor Ort. 16,6 Mio. $ Umsatz, 2,1 Mio. $ Betriebsverlust." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel % vom Umsatz kamen 2025 direkt oder indirekt vom US-Staat?",
+    "antwort": 64,
+    "einheit": "%",
+    "text": "39,2 Mio. $ oder 63,6 % des Umsatzes stammten 2025 aus Aufträgen für Bundesbehörden, vor allem Energie- und Verteidigungsministerium."
+  },
+  "staerken": [
+    { "icon": "lock", "titel": "Schwer zu bekommende Lizenzen", "kurz": "Hohe Hürden für Neue.", "text": "Die Kombination aus Genehmigungen für Giftmüll und Lizenzen für radioaktives Material ist laut Bericht für eine einzelne Anlage sehr schwer zu erhalten." },
+    { "icon": "pin", "titel": "Nah an Hanford", "kurz": "Werk direkt neben dem Atomgelände.", "text": "Die Anlage in Richland grenzt an Hanford, wo seit Oktober 2025 schwach radioaktiver Abfall zu Glas verarbeitet wird. Davon erwartet Perma-Fix neue Abfallströme." },
+    { "icon": "up", "titel": "Mehr Aufträge in Arbeit", "kurz": "Rückstand +50,9 % zum Vorjahr.", "text": "Ende 2025 lagen in der Abfallbehandlung Aufträge für rund 11,9 Mio. $ vor, nach 7,9 Mio. $ ein Jahr zuvor. Die Sparte wuchs 2025 auf 45,1 Mio. $." }
+  ],
+  "risiken": [
+    { "icon": "bank", "titel": "Abhängig vom Staat", "kurz": "63,6 % vom Umsatz aus Bundesgeld.", "text": "Staatliche Aufträge können jederzeit gekündigt werden. Haushaltsstreit oder Kürzungen beim Energieministerium treffen das Geschäft direkt." },
+    { "icon": "down", "titel": "Weiterhin Verluste", "kurz": "Beide Sparten 2025 im Minus.", "text": "Bei 61,7 Mio. $ Umsatz lag der Betriebsverlust 2025 bei 11,7 Mio. $. Die Dienstleistungs-Sparte schrumpfte von 24,2 auf 16,6 Mio. $." },
+    { "icon": "truck", "titel": "Wenige Deponien", "kurz": "Nur vier Deponien für Atommüll.", "text": "Für schwach radioaktiven Abfall gibt es nur vier kommerzielle Deponien. Fällt eine weg, könnten die Kosten für die Entsorgung deutlich steigen." }
+  ],
+  "quiz": {
+    "frage": "Womit macht Perma-Fix den größten Teil seines Umsatzes?",
+    "optionen": ["Behandlung von Abfällen", "Bau von Kraftwerken", "Verkauf von Uran"],
+    "richtig": 0,
+    "text": "Die Abfallbehandlung brachte 2025 45,1 von 61,7 Mio. $, also 73,1 % des Umsatzes."
+  },
+  "belege": [
+    { "titel": "Perma-Fix Environmental Services: Jahresbericht 10-K für 2025 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/891532/000149315226012314/form10-k.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Perma-Fix Environmental Services: Einreichung 10-K 2025 mit Anlagen (SEC-Index)", "url": "https://www.sec.gov/Archives/edgar/data/891532/000149315226012314/0001493152-26-012314-index.htm", "abgerufen": "2026-12-06" }
+  ]
+}

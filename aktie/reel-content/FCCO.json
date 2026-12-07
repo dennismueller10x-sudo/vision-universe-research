@@ -1,0 +1,42 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "FCCO",
+  "stand": "2026-12-06",
+  "hook": "Eine Regionalbank, die fast ein Zehntel mit *Vermögensberatung* verdient.",
+  "satz": "Eine Regionalbank aus Lexington in South Carolina, die Kredite vergibt, Hypotheken vermittelt und Vermögen von Kunden betreut.",
+  "karte": "Regionalbank in South Carolina",
+  "bausteine": [
+    { "icon": "bank", "name": "Kredite" },
+    { "icon": "home", "name": "Hypotheken" },
+    { "icon": "wallet", "name": "Vermögen" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Zinsüberschuss", "icon": "pct", "anteil": 79, "text": "62,0 Mio. $: Zinsen aus Krediten und Anlagen minus Zinsen für Einlagen." },
+      { "name": "Vermögensberatung", "icon": "wallet", "anteil": 10, "text": "7,6 Mio. $ Erträge aus Anlageberatung und Produkten außerhalb der Einlagen." },
+      { "name": "Bankgebühren", "icon": "card", "anteil": 8, "text": "6,1 Mio. $ sonstige Erträge im Firmen- und Privatkundengeschäft." },
+      { "name": "Hypothekengeschäft", "icon": "home", "anteil": 4, "text": "3,3 Mio. $ Erträge aus Hypotheken, die an Investoren weiterverkauft werden." }
+    ]
+  },
+  "staerken": [
+    { "icon": "bank", "titel": "Mehr Einlagen als Kredite", "kurz": "1,7 Mrd. $ Einlagen.", "text": "Ende 2025 standen 1,7 Mrd. $ Einlagen 1,3 Mrd. $ Krediten gegenüber. Die Bank finanziert ihre Kredite vor allem mit Kundengeld." },
+    { "icon": "wallet", "titel": "Erträge neben Zinsen", "kurz": "Beratung bringt 2,9 Mio. $.", "text": "Die Vermögensberatung verdiente 2025 nach eigenen Zahlen 2,9 Mio. $ und hängt weniger an den Zinsen als das Kreditgeschäft." },
+    { "icon": "pin", "titel": "Mehrere Regionen", "kurz": "21 Filialen in SC und Georgia.", "text": "Neben dem Hauptsitz gibt es 21 Filialen in den Midlands, im Upstate, in Aiken und in Augusta (Georgia)." }
+  ],
+  "risiken": [
+    { "icon": "building", "titel": "Gewerbeimmobilien", "kurz": "Viele Kredite an Immobilien.", "text": "Laut Bericht hat die Bank einen Schwerpunkt bei Gewerbeimmobilien. Probleme in diesem Markt würden die Kreditqualität belasten." },
+    { "icon": "pct", "titel": "Zinsänderungen", "kurz": "35,0 Mio. $ Zinsaufwand.", "text": "Steigen die Zinsen für Einlagen schneller als die für Kredite, schrumpft der Zinsüberschuss, die wichtigste Ertragsquelle." },
+    { "icon": "gear", "titel": "Integration einer Übernahme", "kurz": "Signature Bank of Georgia.", "text": "Die im Januar 2026 vollzogene Übernahme muss technisch und organisatorisch eingegliedert werden. Das kann Kosten und Störungen bringen." }
+  ],
+  "quiz": {
+    "frage": "Welche Bank hat First Community Anfang 2026 übernommen?",
+    "optionen": ["Signature Bank of Georgia", "Silicon Valley Bank", "First Republic Bank"],
+    "richtig": 0,
+    "text": "Die Übernahme der Signature Bank of Georgia wurde am 8. Januar 2026 abgeschlossen."
+  },
+  "belege": [
+    { "titel": "First Community Corporation: Jahresbericht 2025 (Form 10-K, Sparten in Note 24)", "url": "https://www.sec.gov/Archives/edgar/data/932781/000155278126000126/e26095_fcco-10k.htm", "abgerufen": "2026-12-06" },
+    { "titel": "SEC EDGAR: Berichte von First Community Corporation", "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=932781&type=10-K", "abgerufen": "2026-12-06" }
+  ]
+}
