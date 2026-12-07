@@ -1,0 +1,47 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "BGDE",
+  "stand": "2026-12-07",
+  "hook": "Diese Firma wird bezahlt, wenn sie ihre *Rechner* abschaltet.",
+  "satz": "Big Digital Energy (früher Mawson Infrastructure) betreibt Rechenzentren in den USA, vor allem für Bitcoin-Rechner fremder Kunden.",
+  "karte": "Rechenzentren für Bitcoin-Rechner",
+  "bausteine": [
+    { "icon": "building", "name": "Rechenzentren" },
+    { "icon": "bolt", "name": "Strom" },
+    { "icon": "coin", "name": "Bitcoin" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Stellplätze für Rechner", "icon": "building", "anteil": 66, "text": "Kunden stellen ihre Bitcoin-Rechner in die Hallen und zahlen Gebühren. 26,1 Mio. $ im Jahr 2025." },
+      { "name": "Energiemanagement", "icon": "bolt", "anteil": 30, "text": "Geld vom Stromnetz, wenn die Rechner bei Engpässen gedrosselt werden. 11,8 Mio. $, ein Plus von 56 %." },
+      { "name": "Eigenes Bitcoin-Schürfen", "icon": "coin", "anteil": 5, "text": "Eigene Rechner erzeugen Bitcoin. Nur noch 1,9 Mio. $ nach 12,6 Mio. $ im Jahr davor." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent vom Umsatz 2025 kamen noch aus eigenem Bitcoin-Schürfen?",
+    "antwort": 5,
+    "einheit": "%",
+    "text": "Nur 1,9 von 39,8 Mio. $. 2024 waren es noch 12,6 Mio. $ aus dem eigenen Schürfen."
+  },
+  "staerken": [
+    { "icon": "bolt", "titel": "Großer Stromanschluss", "kurz": "Rund 129 Megawatt in Betrieb.", "text": "Die Standorte in Pennsylvania liegen im großen Strommarkt PJM. Viel verfügbarer Strom ist für Rechenzentren knapp und wertvoll." },
+    { "icon": "loop", "titel": "Geld vom Stromnetz", "kurz": "Drosseln wird bezahlt.", "text": "Bei Engpässen im Netz fährt die Firma ihre Rechner herunter und wird dafür vergütet. Diese Einnahmen stiegen 2025 auf 11,8 Mio. $." },
+    { "icon": "chip", "titel": "Neues Feld KI-Rechner", "kurz": "Stellplätze auch für KI-Server.", "text": "Neben Bitcoin-Rechnern will die Firma Hallen für KI- und Hochleistungsrechner anbieten und so neue Kundengruppen gewinnen." }
+  ],
+  "risiken": [
+    { "icon": "wallet", "titel": "Zweifel am Fortbestand", "kurz": "Zu wenig Geld für zwölf Monate.", "text": "Laut Jahresbericht reichen 13,3 Mio. $ Kasse nicht für die nächsten zwölf Monate, bei 25,2 Mio. $ Schulden. Die Firma braucht bald neues Kapital." },
+    { "icon": "users", "titel": "Abhängig von wenigen Kunden", "kurz": "Ein Vertrag für Stellplätze.", "text": "Laut 10-K hatte die Firma nur einen Kundenvertrag für Stellplätze. Fällt ein großer Kunde weg, bricht ein Großteil des Umsatzes weg." },
+    { "icon": "coin", "titel": "Bitcoin-Abhängigkeit", "kurz": "Kunden leben vom Bitcoin-Preis.", "text": "Sinken Bitcoin-Preis oder Ertrag je Rechner, lohnen sich die Rechner der Kunden weniger. Der Umsatz fiel 2025 um 33 %." }
+  ],
+  "quiz": {
+    "frage": "Womit verdiente die Firma 2025 das meiste Geld?",
+    "optionen": ["Eigenes Bitcoin-Schürfen", "Stellplätze für Rechner", "Verkauf von Geräten"],
+    "richtig": 1,
+    "text": "Die Stellplätze für Rechner fremder Kunden brachten 26,1 von 39,8 Mio. $, also zwei Drittel."
+  },
+  "belege": [
+    { "titel": "Mawson Infrastructure Group (heute Big Digital Energy): Jahresbericht 10-K 2025 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1218683/000121390026037417/ea0281617-10k_mawson.htm", "abgerufen": "2026-12-07" },
+    { "titel": "Quartr: Big Digital Energy, Zusammenfassung viertes Quartal 2025", "url": "https://quartr.com/events/big-digital-energy-inc-bgde-q4-2025_FLMm7WDE", "abgerufen": "2026-12-07" }
+  ]
+}
