@@ -1,0 +1,47 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "MFIC",
+  "stand": "2026-12-06",
+  "hook": "Verleiht Geld an *247* Mittelständler, fast nur gegen Sicherheiten.",
+  "satz": "MidCap Financial ist eine Beteiligungsgesellschaft (BDC), die besicherte Kredite an mittelgroße US-Firmen vergibt und von Apollo verwaltet wird.",
+  "karte": "Kreditgeber für den Mittelstand",
+  "bausteine": [
+    { "icon": "bank", "name": "Firmenkredite" },
+    { "icon": "shield", "name": "Sicherheiten" },
+    { "icon": "coin", "name": "Ausschüttung" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Zinsen", "icon": "pct", "anteil": 94, "text": "Laufende Zinsen aus Firmenkrediten, fast alle mit variablem Zins. 300,1 Mio. $ im Jahr 2025." },
+      { "name": "Zinsen auf den Kredit", "icon": "loop", "anteil": 6, "text": "Zinsen, die nicht bar gezahlt, sondern dem Kredit zugeschlagen werden (PIK). 17,9 Mio. $." },
+      { "name": "Sonstiges", "icon": "dots", "anteil": 1, "text": "Dividenden und Gebühren. 2,9 Mio. $." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel von 100 $ Anlageerträgen zahlte MFIC 2025 als Zinsen für eigene Schulden?",
+    "antwort": 40,
+    "einheit": "$",
+    "text": "127,0 von 320,9 Mio. $ Erträgen, also rund 40 $ je 100 $. Als Netto-Anlageergebnis blieben 142,0 Mio. $."
+  },
+  "staerken": [
+    { "icon": "shield", "titel": "Besicherte Kredite", "kurz": "95 % in besicherten Krediten.", "text": "Ende 2025 steckten 95 % des Portfolios (zum Marktwert) in besicherten Krediten. Bei einer Pleite werden diese Gläubiger vorrangig bedient." },
+    { "icon": "users", "titel": "Breite Streuung", "kurz": "247 Firmen im Portfolio.", "text": "Das Geld verteilt sich auf 247 Unternehmen. Ein einzelner Ausfall wiegt dadurch weniger schwer als bei wenigen großen Krediten." },
+    { "icon": "star", "titel": "Großer Verwalter", "kurz": "Apollo steuert die Anlagen.", "text": "Beraten wird MFIC von Apollo Investment Management, einer Tochter von Apollo Global Management. Seit 2004 flossen 26,8 Mrd. $ in 848 Firmen." }
+  ],
+  "risiken": [
+    { "icon": "down", "titel": "Sinkende Zinsen", "kurz": "Fast alle Kredite variabel.", "text": "Die Kredite sind variabel verzinst. Sinken die Leitzinsen, sinken auch die Erträge. Ende 2025 nannte MFIC niedrigere Basiszinsen als einen Grund für schwächere Erträge." },
+    { "icon": "pct", "titel": "Kreditausfälle", "kurz": "Neue notleidende Kredite.", "text": "Im vierten Quartal 2025 kamen neue Kredite hinzu, auf die keine Zinsen mehr verbucht werden. Der Nettoinventarwert je Aktie fiel auf 14,18 $." },
+    { "icon": "scale", "titel": "Gebühren an den Verwalter", "kurz": "Apollo verdient mit.", "text": "MFIC zahlt Apollo eine Grundgebühr und eine Erfolgsgebühr. 2025 waren das nach Verzichten 40,3 Mio. $." }
+  ],
+  "quiz": {
+    "frage": "Was ist MFIC vor allem?",
+    "optionen": ["Ein Kreditgeber", "Eine Bank mit Filialen", "Ein Softwarehaus"],
+    "richtig": 0,
+    "text": "MFIC vergibt Kredite an mittelgroße US-Firmen und schüttet die Erträge großteils an die Aktionäre aus."
+  },
+  "belege": [
+    { "titel": "MidCap Financial Investment: Jahresbericht 2025 (Form 10-K, Erträge, Portfolio)", "url": "https://www.sec.gov/Archives/edgar/data/1278752/000119312526076499/mfic-20251231.htm", "abgerufen": "2026-12-06" },
+    { "titel": "MidCap Financial Investment: Ergebnisse viertes Quartal und Geschäftsjahr 2025 (Pressemitteilung)", "url": "https://www.midcapfinancialic.com/insights-news/pressreleases/2026/02/midcap-financial-investment-corporation-reports-financial-results-for-the-quarter-and-fiscal-year-ended-december-31-2025-3246064", "abgerufen": "2026-12-06" }
+  ]
+}

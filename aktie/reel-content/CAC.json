@@ -1,0 +1,50 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "CAC",
+  "stand": "2026-12-06",
+  "hook": "Eine Bank aus dem Küstenort Camden in Maine, gegründet *1875*.",
+  "satz": "Camden National ist eine Regionalbank mit 72 Filialen im Norden Neuenglands, die Kredite vergibt und Vermögen verwaltet.",
+  "karte": "Regionalbank in Neuengland",
+  "bausteine": [
+    { "icon": "bank", "name": "Einlagen" },
+    { "icon": "home", "name": "Kredite" },
+    { "icon": "wallet", "name": "Vermögen" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Zinsüberschuss", "icon": "pct", "anteil": 79, "text": "Zinsen aus Krediten und Anleihen minus Zinsen für Einlagen. 203,3 Mio. $ im Jahr 2025." },
+      { "name": "Kartengebühren", "icon": "card", "anteil": 6, "text": "Gebühren, wenn Kunden mit ihrer Debitkarte bezahlen. 15,3 Mio. $." },
+      { "name": "Vermögen und Makler", "icon": "wallet", "anteil": 6, "text": "Treuhand, Vermögensverwaltung, Wertpapier- und Versicherungsprovisionen. 14,6 Mio. $." },
+      { "name": "Kontogebühren", "icon": "bank", "anteil": 4, "text": "Gebühren für Giro- und andere Einlagenkonten. 9,9 Mio. $." },
+      { "name": "Sonstiges", "icon": "dots", "anteil": 5, "text": "Hypothekengeschäft, Erträge aus Lebensversicherungen der Bank und weitere Erträge." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Um wie viel Prozent wuchs die Bilanzsumme 2025?",
+    "antwort": 20,
+    "einheit": "%",
+    "text": "Um 20 % auf 7,0 Mrd. $, vor allem durch die Übernahme von Northway Financial im Januar 2025."
+  },
+  "staerken": [
+    { "icon": "clock", "titel": "Lange Geschichte", "kurz": "Bank seit 1875.", "text": "Camden National Bank wurde 1875 gegründet, die Holding ist seit 1997 an der Börse. Die Bank setzt auf Entscheidungen vor Ort und langjährige Kundenbeziehungen." },
+    { "icon": "up", "titel": "Mehr Gewinn 2025", "kurz": "65,2 Mio. $ Nettogewinn.", "text": "Der Gewinn stieg 2025 von 53,0 auf 65,2 Mio. $, auch dank der Übernahme von Northway mit 17 zusätzlichen Filialen in New Hampshire." },
+    { "icon": "wallet", "titel": "Mehrere Ertragsquellen", "kurz": "21 % kommen nicht aus Zinsen.", "text": "Gebühren aus Karten, Konten, Vermögensverwaltung und Versicherungen brachten 2025 zusammen 52,5 Mio. $, rund ein Fünftel der Erträge." }
+  ],
+  "risiken": [
+    { "icon": "pin", "titel": "Regionale Abhängigkeit", "kurz": "Fast nur Neuengland.", "text": "Das Geschäft konzentriert sich auf Maine, New Hampshire und Teile von Massachusetts. Eine regionale Wirtschaftsflaute träfe die Bank direkt." },
+    { "icon": "building", "titel": "Gewerbe-Immobilien", "kurz": "Größter Kreditposten.", "text": "Gewerbe-Immobilienkredite waren 2025 mit durchschnittlich 2,1 Mrd. $ der größte Kreditposten. Ende 2025 musste ein Büro-Kredit abgeschrieben werden." },
+    { "icon": "pct", "titel": "Zinsänderungen", "kurz": "Zinsüberschuss ist Hauptquelle.", "text": "79 % der Erträge sind Zinsüberschuss. Ändern sich Kredit- und Einlagenzinsen ungünstig, sinkt der Gewinn." }
+  ],
+  "quiz": {
+    "frage": "Welche Bank übernahm Camden National Anfang 2025?",
+    "optionen": ["Northway Bank", "Bar Harbor Bank", "TD Bank"],
+    "richtig": 0,
+    "text": "Am 2. Januar 2025 übernahm Camden National Northway Financial mit 17 Filialen in New Hampshire."
+  },
+  "belege": [
+    { "titel": "Camden National: Jahresbericht 2025 (Form 10-K, Erträge, Filialen, Northway)", "url": "https://www.sec.gov/Archives/edgar/data/750686/000075068626000010/cac-20251231.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Camden National: Rekord im vierten Quartal 2025 (Pressemitteilung)", "url": "https://finviz.com/news/288135/camden-national-corporation-announces-another-record-with-fourth-quarter-2025-net-income-of-226-million-and-diluted-eps-of-133", "abgerufen": "2026-12-06" },
+    { "titel": "Camden National (CAC) Q4 2025 Earnings Transcript", "url": "https://www.fool.com/earnings/call-transcripts/2026/01/28/camden-national-cac-q4-2025-earnings-transcript", "abgerufen": "2026-12-06" }
+  ]
+}
