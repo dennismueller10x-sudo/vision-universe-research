@@ -1,0 +1,50 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "FHI",
+  "stand": "2026-12-06",
+  "hook": "Ein Vermögensverwalter, der vor allem vom *Parken* von Geld lebt.",
+  "satz": "Federated Hermes aus Pittsburgh verwaltet rund 903 Mrd. $ für Anleger, vor allem in Geldmarktfonds, dazu Aktien-, Anleihe- und Privatmarktfonds.",
+  "karte": "Fondsanbieter mit Geldmarkt-Fokus",
+  "bausteine": [
+    { "icon": "wallet", "name": "Geldmarkt" },
+    { "icon": "chart", "name": "Aktienfonds" },
+    { "icon": "bank", "name": "Anleihen" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Geldmarkt", "icon": "wallet", "anteil": 53, "text": "Fonds für kurzfristig geparktes Geld von Firmen, Banken und Sparern. 682,6 Mrd. $ Ende 2025." },
+      { "name": "Aktien", "icon": "chart", "anteil": 28, "text": "Aktienfonds und Mandate mit 97,9 Mrd. $. Hier sind die Gebühren je Dollar höher." },
+      { "name": "Anleihen", "icon": "bank", "anteil": 11, "text": "Anleihefonds und Mandate mit 100,1 Mrd. $ verwaltetem Vermögen." },
+      { "name": "Alternative Anlagen", "icon": "building", "anteil": 5, "text": "Immobilien, Private Equity, Privatkredite und Infrastruktur: 19,1 Mrd. $." },
+      { "name": "Multi-Asset", "icon": "dots", "anteil": 1, "text": "Mischfonds aus mehreren Anlageklassen: 2,9 Mrd. $." },
+      { "name": "Sonstiges", "icon": "dots", "anteil": 2, "text": "Weitere Dienste und Erlöse außerhalb der Anlageklassen." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Geldmarktfonds sind 75 % des verwalteten Vermögens. Wie viel Prozent vom Umsatz bringen sie?",
+    "antwort": 53,
+    "einheit": "%",
+    "text": "53 %. Aktienfonds sind nur 11 % des Vermögens, bringen aber 28 % des Umsatzes, weil die Gebühren höher sind."
+  },
+  "staerken": [
+    { "icon": "wallet", "titel": "Großer Geldmarktanbieter", "kurz": "682,6 Mrd. $ im Geldmarkt.", "text": "Das Geldmarktvermögen stieg 2025 um 8 %. US-Geldmarktfonds erreichten laut Bericht insgesamt den Rekord von 8,2 Billionen $." },
+    { "icon": "users", "titel": "Breiter Vertrieb", "kurz": "Über 7.000 Vertriebspartner.", "text": "Banken, Broker und unabhängige Berater in den USA bieten die Fonds ihren Kunden an. Dazu kommen Behörden, Pensionskassen und Stiftungen." },
+    { "icon": "clock", "titel": "Lange Erfahrung", "kurz": "Im Geschäft seit 1955.", "text": "Die Firma verwaltet seit 1955 Geld und gehört zu den großen Vermögensverwaltern der USA. Über Hermes ist sie auch in London vertreten." }
+  ],
+  "risiken": [
+    { "icon": "pct", "titel": "Zinsen und Gebühren", "kurz": "Zinsänderungen verschieben Gelder.", "text": "Steigen oder fallen die Zinsen, wechseln Anleger zwischen Geldmarktfonds und anderen Anlagen. Das ändert Vermögen und Gebührenerlöse." },
+    { "icon": "down", "titel": "Abhängig vom Vermögen", "kurz": "Gebühren sind ein Prozentsatz.", "text": "Fast alle Erlöse werden täglich als Anteil am verwalteten Vermögen berechnet. Fallen die Märkte oder ziehen Kunden Geld ab, sinkt der Umsatz." },
+    { "icon": "scale", "titel": "Regeln für Geldmarktfonds", "kurz": "Aufsicht kann Regeln ändern.", "text": "Die US-Aufsicht SEC hat 2023 neue Regeln für Geldmarktfonds erlassen und prüft weitere Änderungen. Das betrifft das größte Geschäft der Firma." }
+  ],
+  "quiz": {
+    "frage": "Wie viel Vermögen verwaltete Federated Hermes Ende 2025?",
+    "optionen": ["Rund 90 Mrd. $", "Rund 903 Mrd. $", "Rund 9 Billionen $"],
+    "richtig": 1,
+    "text": "902,6 Mrd. $ verwaltetes Vermögen, davon 682,6 Mrd. $ in Geldmarktfonds und -mandaten."
+  },
+  "belege": [
+    { "titel": "Federated Hermes: Jahresbericht 2025 (Form 10-K, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1056288/000105628826000007/fhi-20251231.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Federated Hermes: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung, 8-K Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/1056288/000105628826000003/a991-2025q4earningspressre.htm", "abgerufen": "2026-12-06" }
+  ]
+}
