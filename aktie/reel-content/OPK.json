@@ -1,0 +1,58 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "OPK",
+  "stand": "2026-12-06",
+  "hook": "Ein Blutlabor und ein Pharmahersteller unter *einem* Dach.",
+  "satz": "OPKO betreibt mit BioReference ein großes US-Labor für Bluttests und entwickelt und verkauft zugleich eigene Medikamente.",
+  "karte": "Labor plus Pharma",
+  "bausteine": [
+    { "icon": "flask", "name": "Labortests" },
+    { "icon": "health", "name": "Medikamente" },
+    { "icon": "key", "name": "Lizenzen" }
+  ],
+  "segmente": {
+    "gj": 2025,
+    "einheit": "Mio. $",
+    "items": [
+      { "name": "Diagnostik", "icon": "flask", "umsatz": 370.3, "text": "Labortests von BioReference, darunter der Prostata-Test 4Kscore. 370,3 Mio. $ Umsatz." },
+      { "name": "Pharma", "icon": "health", "umsatz": 236.6, "text": "Eigene Arzneimittel und Lizenzerlöse von Partnern. 236,6 Mio. $ Umsatz." }
+    ]
+  },
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Labortests (Kern)", "icon": "flask", "anteil": 45, "text": "Routine- und Spezialtests von BioReference: 273,5 Mio. $." },
+      { "name": "Pharma international", "icon": "globe", "anteil": 21, "text": "Arzneimittelgeschäft außerhalb der USA: 127,1 Mio. $." },
+      { "name": "Lizenzen und Partner", "icon": "key", "anteil": 13, "text": "Zahlungen von Pfizer, der US-Behörde BARDA, Regeneron und anderen: 79,7 Mio. $." },
+      { "name": "Verkaufte Laborsparte", "icon": "dots", "anteil": 11, "text": "Onkologie-Tests, im September 2025 an Labcorp verkauft: 69,7 Mio. $." },
+      { "name": "Rayaldee", "icon": "health", "anteil": 5, "text": "Eigenes Vitamin-D-Präparat für Nierenpatienten: 29,8 Mio. $." },
+      { "name": "4Kscore", "icon": "search", "anteil": 4, "text": "Bluttest zur Einschätzung des Prostatakrebs-Risikos: 27,1 Mio. $." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent vom Umsatz kam 2025 aus Labortests?",
+    "antwort": 61,
+    "einheit": "%",
+    "text": "370,3 von 606,9 Mio. $ Umsatz kamen 2025 aus der Diagnostik, also rund 61 %."
+  },
+  "staerken": [
+    { "icon": "users", "titel": "Starke Partner", "kurz": "Pfizer zahlt mit.", "text": "Von Pfizer kamen 2025 rund 31,9 Mio. $ an Meilensteinen, Lizenzgebühren und Gewinnanteilen, dazu 28,5 Mio. $ von der US-Behörde BARDA." },
+    { "icon": "wallet", "titel": "Polster in der Kasse", "kurz": "369 Mio. $ Barmittel.", "text": "Ende 2025 hatte OPKO 369,1 Mio. $ an Barmitteln. Der Verkauf von Onkologie-Laborteilen an Labcorp brachte zusätzliches Geld." },
+    { "icon": "globe", "titel": "Pharma im Ausland", "kurz": "127 Mio. $ außerhalb der USA.", "text": "Das internationale Arzneimittelgeschäft brachte 2025 127,1 Mio. $ Umsatz und hängt nicht am US-Labormarkt." }
+  ],
+  "risiken": [
+    { "icon": "down", "titel": "Hohe Verluste", "kurz": "Operativ 117 Mio. $ Minus.", "text": "2025 lag der operative Verlust bei 117,4 Mio. $. Labor und Pharma-Forschung kosten mehr, als sie derzeit einbringen." },
+    { "icon": "pct", "titel": "Schrumpfender Umsatz", "kurz": "Von 713 auf 607 Mio. $.", "text": "Der Umsatz fiel 2025 von 713,1 auf 606,9 Mio. $, vor allem weil Teile des Laborgeschäfts verkauft wurden." },
+    { "icon": "flask", "titel": "Forschungsrisiko", "kurz": "Studien können scheitern.", "text": "Neue Wirkstoffe müssen Studien und Zulassungen bestehen. Misslingt das, fehlen künftige Erlöse aus Verkauf oder Lizenzen." }
+  ],
+  "quiz": {
+    "frage": "An wen verkaufte OPKO 2025 Teile seines Onkologie-Labors?",
+    "optionen": ["Pfizer", "Labcorp", "Regeneron"],
+    "richtig": 1,
+    "text": "Im September 2025 gingen bestimmte Onkologie-Teile von BioReference an den Laborkonzern Labcorp."
+  },
+  "belege": [
+    { "titel": "OPKO Health: Ergebnisse viertes Quartal 2025 (Form 8-K, Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/944809/000119312526076575/opk-ex99_1.htm", "abgerufen": "2026-12-06" },
+    { "titel": "OPKO Health Reports Fourth Quarter 2025 Business Highlights and Financial Results (PDF)", "url": "https://d1io3yog0oux5.cloudfront.net/_886bbb1eae55a9852038ccf33794bb89/opko/news/2026-02-26_OPKO_Health_Reports_Fourth_Quarter_2025_Business_538.pdf", "abgerufen": "2026-12-06" }
+  ]
+}
