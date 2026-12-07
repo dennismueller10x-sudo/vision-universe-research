@@ -1,0 +1,48 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "LKQ",
+  "stand": "2026-12-06",
+  "hook": "Ersatzteile aus *Unfallautos* für die nächste Reparatur.",
+  "satz": "Ein Großhändler für Autoersatzteile in Nordamerika und Europa: Nachbauteile, aufbereitete Teile und Teile aus verschrotteten Unfallwagen.",
+  "karte": "Großhändler für Autoteile",
+  "bausteine": [
+    { "icon": "car", "name": "Unfallteile" },
+    { "icon": "gear", "name": "Verschleiß" },
+    { "icon": "truck", "name": "Lieferung" }
+  ],
+  "segmente": {
+    "gj": 2025,
+    "einheit": "Mrd. $",
+    "items": [
+      { "name": "Nordamerika", "icon": "car", "umsatz": 5.65, "gewinn": 0.81, "text": "Karosserie-, Lack- und Mechanikteile für Werkstätten. 5,65 Mrd. $ Umsatz, 814 Mio. $ Sparten-EBITDA." },
+      { "name": "Europa", "icon": "globe", "umsatz": 6.31, "gewinn": 0.58, "text": "Bremsen und andere Verschleißteile in rund 20 Ländern. 6,31 Mrd. $ Umsatz, 584 Mio. $ Sparten-EBITDA." },
+      { "name": "Specialty", "icon": "box", "umsatz": 1.69, "gewinn": 0.11, "text": "Zubehör für Wohnmobile, Pick-ups und Anhänger. 1,69 Mrd. $ Umsatz, 111 Mio. $ Sparten-EBITDA." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Nordamerika bringt 41 % vom Umsatz. Wie viel Prozent vom Sparten-EBITDA?",
+    "antwort": 54,
+    "einheit": "%",
+    "text": "814 von 1.509 Mio. $ Sparten-EBITDA kamen 2025 aus Nordamerika. Europa hat mehr Umsatz, aber die kleinere Marge."
+  },
+  "staerken": [
+    { "icon": "pin", "titel": "Dichtes Lagernetz", "kurz": "Großes Netz an Lagern.", "text": "LKQ sieht sich in Nordamerika als größtes Vertriebsnetz für alternative Autoteile und in Europa mit der breitesten Präsenz im Teilehandel." },
+    { "icon": "loop", "titel": "Teile aus Altfahrzeugen", "kurz": "Unfallwagen werden zu Ersatzteilen.", "text": "LKQ zerlegt Totalschäden und verkauft Teile weiter, als Alternative zu Neuteilen vom Hersteller. Den Rest verkauft LKQ als Schrott." },
+    { "icon": "shield", "titel": "Versicherer als Treiber", "kurz": "Günstige Teile senken Schadenkosten.", "text": "Versicherer bestellen nicht selbst, zahlen aber die Reparatur und beeinflussen so, welche Teile die Werkstätten nehmen." }
+  ],
+  "risiken": [
+    { "icon": "down", "titel": "Weniger Unfallschäden", "kurz": "2025 schwache Nachfrage.", "text": "In Nordamerika sank der organische Umsatz 2025 um 1,9 %, weil weniger reparierbare Versicherungsschäden gemeldet wurden." },
+    { "icon": "pct", "titel": "Preisdruck in Europa", "kurz": "Konkurrenz drückt die Marge.", "text": "In Europa fiel der organische Umsatz 2025 um 3,9 %. Wettbewerb und höhere Kosten belasteten die Marge." },
+    { "icon": "globe", "titel": "Zölle und Lieferanten", "kurz": "Viele Teile kommen aus Asien.", "text": "Nachbauteile für Nordamerika stammen zu großen Teilen aus Asien, besonders aus Taiwan. Zölle können den Einkauf verteuern." }
+  ],
+  "quiz": {
+    "frage": "Welche Sparte von LKQ hat den meisten Umsatz?",
+    "optionen": ["Nordamerika", "Europa", "Specialty"],
+    "richtig": 1,
+    "text": "Europa brachte 2025 6,31 Mrd. $ Umsatz, knapp mehr als Nordamerika mit 5,65 Mrd. $."
+  },
+  "belege": [
+    { "titel": "LKQ: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung, Exhibit 99.1)", "url": "https://sec.gov/Archives/edgar/data/1065696/000106569626000005/exhibit991.htm", "abgerufen": "2026-12-06" },
+    { "titel": "LKQ: Jahresbericht 2025 (Form 10-K, Geschäft und Risiken)", "url": "https://www.sec.gov/Archives/edgar/data/1065696/000106569626000012/lkq-20251231.htm", "abgerufen": "2026-12-06" }
+  ]
+}
