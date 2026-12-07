@@ -1,0 +1,48 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "ULH",
+  "stand": "2026-12-06",
+  "hook": "Ein Spediteur, der das meiste Geld *nicht* auf der Straße verdient.",
+  "satz": "Ein US-Logistikkonzern, der für Industriekunden Lager- und Werksdienste nach festen Verträgen übernimmt und daneben Container und Lkw-Fracht fährt.",
+  "karte": "Vertragslogistik, Lkw und Container",
+  "bausteine": [
+    { "icon": "factory", "name": "Werkslogistik" },
+    { "icon": "box", "name": "Container" },
+    { "icon": "truck", "name": "Lkw-Fracht" }
+  ],
+  "segmente": {
+    "gj": 2025,
+    "einheit": "Mio. $",
+    "items": [
+      { "name": "Vertragslogistik", "icon": "factory", "umsatz": 1049.5, "gewinn": 82.5, "text": "Dienste an Kundenstandorten und feste Transporte nach Vertrag. 1.049,5 Mio. $ Umsatz, 82,5 Mio. $ operativer Gewinn." },
+      { "name": "Intermodal", "icon": "box", "umsatz": 257.0, "gewinn": -162.1, "text": "Container zwischen Häfen, Bahn und Kunden. 257,0 Mio. $ Umsatz, 162,1 Mio. $ operativer Verlust." },
+      { "name": "Lkw-Fracht", "icon": "truck", "umsatz": 251.4, "gewinn": 13.9, "text": "Lkw-Transporte und Frachtvermittlung. 251,4 Mio. $ Umsatz, 13,9 Mio. $ operativer Gewinn." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent vom Umsatz 2025 kamen aus der Vertragslogistik?",
+    "antwort": 67,
+    "einheit": "%",
+    "text": "1.049,5 von 1.558,4 Mio. $ Umsatz kamen 2025 aus der Vertragslogistik, rund zwei Drittel."
+  },
+  "staerken": [
+    { "icon": "lock", "titel": "Feste Verträge", "kurz": "Vertragslogistik trägt den Gewinn.", "text": "Die Vertragslogistik erzielte 2025 einen operativen Gewinn von 82,5 Mio. $, während das Containergeschäft Verlust machte." },
+    { "icon": "factory", "titel": "Viele Kundenprogramme", "kurz": "78 laufende Programme Ende 2025.", "text": "Ende 2025 liefen 78 Programme mit Zusatzleistungen für Kunden. Das verteilt das Geschäft auf viele Standorte." },
+    { "icon": "truck", "titel": "Drei Standbeine", "kurz": "Vertrag, Container und Lkw.", "text": "Neben der Vertragslogistik fährt Universal Container und Lkw-Fracht. Lkw-Fracht war 2025 mit 13,9 Mio. $ im Plus." }
+  ],
+  "risiken": [
+    { "icon": "down", "titel": "Verluste im Containerbereich", "kurz": "Minus 162,1 Mio. $ operativ.", "text": "Das Intermodal-Geschäft litt 2025 unter weniger Ladungen und tieferen Preisen. Im Konzern fielen 124,4 Mio. $ Wertberichtigungen an." },
+    { "icon": "bank", "titel": "Hohe Schulden", "kurz": "802,3 Mio. $ Ende 2025.", "text": "Ende 2025 standen 802,3 Mio. $ Schulden in den Büchern, gut die Hälfte eines Jahresumsatzes. Zinsen belasten das Ergebnis." },
+    { "icon": "loop", "titel": "Großprojekte enden", "kurz": "Ein Sonderprojekt fiel weg.", "text": "Im vierten Quartal 2024 brachte ein Sonderprojekt in Stanton (Tennessee) 51,3 Mio. $. Vor allem deshalb sank der Spartenumsatz im Schlussquartal 2025 um 12,6 %." }
+  ],
+  "quiz": {
+    "frage": "Welche Sparte machte 2025 einen operativen Verlust?",
+    "optionen": ["Vertragslogistik", "Intermodal", "Lkw-Fracht"],
+    "richtig": 1,
+    "text": "Intermodal verlor 2025 operativ 162,1 Mio. $, die beiden anderen Sparten lagen im Plus."
+  },
+  "belege": [
+    { "titel": "Universal Logistics Holdings: Ergebnisse viertes Quartal 2025 (Pressemitteilung, SEC 8-K)", "url": "https://www.sec.gov/Archives/edgar/data/1308208/000119312526106206/ulh-ex99_1.htm", "abgerufen": "2026-12-06" },
+    { "titel": "FreightWaves: Universal Logistics Q4 profit plunges as intermodal losses deepen", "url": "https://www.freightwaves.com/news/universal-logistics-q4-profit-plunges-as-intermodal-losses-deepen", "abgerufen": "2026-12-06" }
+  ]
+}

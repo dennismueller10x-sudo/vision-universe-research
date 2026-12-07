@@ -1,0 +1,48 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "RIGL",
+  "stand": "2026-12-06",
+  "hook": "Mehr als die Hälfte des Umsatzes kommt aus einer einzigen *Tablette*.",
+  "satz": "Rigel verkauft drei zugelassene Medikamente gegen Blut- und Krebserkrankungen in den USA und erhält Geld von Partnern, die sie im Ausland vertreiben.",
+  "karte": "Medikamente für Blut und Krebs",
+  "bausteine": [
+    { "icon": "health", "name": "Medikamente" },
+    { "icon": "users", "name": "Partner" },
+    { "icon": "flask", "name": "Forschung" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "TAVALISSE", "icon": "health", "anteil": 54, "text": "Tablette gegen einen chronischen Mangel an Blutplättchen (ITP), 158,8 Mio. $." },
+      { "name": "GAVRETO", "icon": "heart", "anteil": 14, "text": "Mittel gegen bestimmte Lungen- und Schilddrüsenkrebse, seit Mitte 2024, 42,1 Mio. $." },
+      { "name": "REZLIDHIA", "icon": "flask", "anteil": 11, "text": "Mittel gegen eine Form akuter Leukämie mit IDH1-Mutation, 31,0 Mio. $." },
+      { "name": "Partnererlöse", "icon": "users", "anteil": 21, "text": "Zahlungen von Partnern wie Lilly, Grifols und Kissei; davon 40,0 Mio. $ ohne Geldfluss aus dem Lilly-Vertrag." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Um wie viel Prozent wuchs der Umsatz mit TAVALISSE 2025?",
+    "antwort": 52,
+    "einheit": "%",
+    "text": "Von 104,8 auf 158,8 Mio. $, ein Plus von 51,6 %. Gründe: mehr verkaufte Packungen und ein höherer Preis je Flasche."
+  },
+  "staerken": [
+    { "icon": "star", "titel": "Einzigartiger Wirkstoff", "kurz": "Einziger zugelassener SYK-Hemmer.", "text": "TAVALISSE ist laut Rigel der einzige zugelassene orale SYK-Hemmer für Erwachsene mit chronischer ITP, bei denen eine frühere Behandlung nicht reichte." },
+    { "icon": "lock", "titel": "Generika-Start geregelt", "kurz": "Nachahmer in den USA ab 2032.", "text": "Nach einem Vergleich darf der Generika-Hersteller Annora seine Version von TAVALISSE ab dem zweiten Quartal 2032 anbieten, unter Umständen früher." },
+    { "icon": "globe", "titel": "Partner im Ausland", "kurz": "Kissei, Grifols, Medison, Knight.", "text": "Partner vertreiben Rigels Wirkstoffe in Europa, Japan, China, Kanada, Israel und Lateinamerika und zahlen dafür Lizenzgebühren." }
+  ],
+  "risiken": [
+    { "icon": "health", "titel": "Ein Produkt dominiert", "kurz": "TAVALISSE bringt 54 % des Umsatzes.", "text": "Neue Konkurrenzmittel gegen ITP, wie das 2025 zugelassene WAYRILZ von Sanofi, können den wichtigsten Umsatzbringer treffen." },
+    { "icon": "coin", "titel": "Einmaleffekte im Gewinn", "kurz": "Steuer- und Lilly-Effekte 2025.", "text": "Der Gewinn 2025 enthielt rund 245,9 Mio. $ Steuerertrag ohne Geldfluss, der Umsatz 40,0 Mio. $ aus der Auflösung einer Lilly-Verpflichtung." },
+    { "icon": "flask", "titel": "Forschung ungewiss", "kurz": "R289 noch in früher Studie.", "text": "Der Hoffnungsträger R289 gegen Knochenmarkerkrankungen ist erst in einer Phase-1b-Studie. Viele Wirkstoffe scheitern in späteren Tests." }
+  ],
+  "quiz": {
+    "frage": "Wie viele zugelassene Medikamente verkauft Rigel in den USA?",
+    "optionen": ["Eines", "Drei", "Zehn"],
+    "richtig": 1,
+    "text": "TAVALISSE, REZLIDHIA und GAVRETO. Zusammen brachten sie 2025 rund 232 Mio. $."
+  },
+  "belege": [
+    { "titel": "Rigel Pharmaceuticals: Jahresbericht 2025 (Form 10-K, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1034842/000103484226000015/rigl-20251231.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Rigel: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung)", "url": "https://d1io3yog0oux5.cloudfront.net/_5f5977e0adbaa86b765cbe335500aafb/rigel/news/2026-03-03_Rigel_Provides_Fourth_Quarter_and_Full_Year_2025_433.pdf", "abgerufen": "2026-12-06" }
+  ]
+}

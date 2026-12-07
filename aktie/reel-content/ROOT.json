@@ -1,0 +1,48 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "ROOT",
+  "stand": "2026-12-06",
+  "hook": "Die Autoversicherung, die erst prüft, *wie* du fährst.",
+  "satz": "Root versichert in den USA Autos über App und Partner und berechnet den Preis mit Daten darüber, wie der Kunde tatsächlich fährt.",
+  "karte": "Autoversicherer mit Fahrdaten",
+  "bausteine": [
+    { "icon": "phone", "name": "App" },
+    { "icon": "car", "name": "Kfz-Policen" },
+    { "icon": "users", "name": "Partner" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Versicherungsprämien", "icon": "car", "anteil": 92, "text": "Verdiente Beiträge der Kunden für ihre Autoversicherung: 1,40 Mrd. $ von 1,52 Mrd. $ Umsatz." },
+      { "name": "Gebühren und Sonstiges", "icon": "card", "anteil": 5, "text": "Gebühren rund um die Versicherungsverträge plus sonstige Erträge: zusammen 81,7 Mio. $." },
+      { "name": "Kapitalerträge", "icon": "bank", "anteil": 2, "text": "Zinsen auf das Geld, das bis zur Auszahlung von Schäden angelegt ist: 33,7 Mio. $." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent der berechtigten Direktkunden teilen ihre Fahrdaten mit Root?",
+    "antwort": 82,
+    "einheit": "%",
+    "text": "82 % der berechtigten Direktkunden stimmen der Fahrdaten-Messung (Telematik) zu. Für Root ist sie das wichtigste Preismerkmal."
+  },
+  "staerken": [
+    { "icon": "chart", "titel": "Preise aus Fahrdaten", "kurz": "Wer vorsichtig fährt, zahlt weniger.", "text": "Root misst per Smartphone, wie Kunden fahren. Laut Aktionärsbrief ist Telematik die Größe, die Schäden am besten vorhersagt." },
+    { "icon": "users", "titel": "Partner als Vertrieb", "kurz": "Versicherung direkt beim Autokauf.", "text": "Root ist in die Kaufstrecke von Carvana eingebaut und bekommt über eine Toyota-Tochter Fahrdaten vernetzter Autos. Über unabhängige Makler verdreifachte sich 2025 das Neugeschäft." },
+    { "icon": "up", "titel": "Wachstum mit Gewinn", "kurz": "29 % mehr Umsatz, Gewinn 40,3 Mio. $.", "text": "2025 stieg der Umsatz auf 1,52 Mrd. $, der Gewinn um 30 % auf 40,3 Mio. $. Die Zahl der Policen wuchs auf rund 482.000." }
+  ],
+  "risiken": [
+    { "icon": "users", "titel": "Harter Wettbewerb", "kurz": "Große Versicherer kämpfen um Kunden.", "text": "Autoversicherung ist ein großer, umkämpfter Markt. Root nennt den Wettbewerb 2025 zunehmend gesättigt; Werbung und Partner kosten viel Geld." },
+    { "icon": "pct", "titel": "Schwankende Schäden", "kurz": "Wenig Puffer zwischen Prämie und Schaden.", "text": "Im 4. Quartal 2025 fiel der Gewinn von 22,1 auf 5,3 Mio. $, auch wegen einer höheren Schadenquote. Steigen Reparaturkosten, schrumpft der Gewinn schnell." },
+    { "icon": "scale", "titel": "Regeln je Bundesstaat", "kurz": "Jeder Staat muss zustimmen.", "text": "Versicherungen werden in den USA Staat für Staat beaufsichtigt. Root ist in 36 Staaten aktiv; jede Erweiterung und Preisänderung braucht Genehmigungen." }
+  ],
+  "quiz": {
+    "frage": "In wie vielen US-Bundesstaaten bietet Root Versicherungen an?",
+    "optionen": ["12", "36", "50"],
+    "richtig": 1,
+    "text": "36 Staaten mit 80 % der US-Bevölkerung. Ziel laut Aktionärsbrief: alle Festlandstaaten bis Ende 2027."
+  },
+  "belege": [
+    { "titel": "Root: Brief an die Aktionäre zum Geschäftsjahr 2025 (SEC, Anlage zum 8-K)", "url": "https://www.sec.gov/Archives/edgar/data/1788882/000178888226000013/q42025shareholderletter.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Root, Inc. Announces 2025 Fourth Quarter and Full Year Results", "url": "https://ir.joinroot.com/news-releases/news-release-details/root-inc-announces-2025-fourth-quarter-and-full-year-results", "abgerufen": "2026-12-06" },
+    { "titel": "Insurance Journal: Root Inc. Reports Record 2025 Net Income as Policies Grow", "url": "https://www.insurancejournal.com/news/national/2026/02/26/859701.htm", "abgerufen": "2026-12-06" }
+  ]
+}

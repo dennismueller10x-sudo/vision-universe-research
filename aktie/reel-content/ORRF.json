@@ -1,0 +1,48 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "ORRF",
+  "stand": "2026-12-06",
+  "hook": "Eine Regionalbank, die auch *Vermögen* verwaltet.",
+  "satz": "Orrstown ist eine Regionalbank aus Harrisburg in Pennsylvania, die Firmen und Privatleuten in Pennsylvania und Maryland Kredite, Konten und Vermögensverwaltung bietet.",
+  "karte": "Regionalbank in Pennsylvania",
+  "bausteine": [
+    { "icon": "bank", "name": "Kredite" },
+    { "icon": "wallet", "name": "Einlagen" },
+    { "icon": "gem", "name": "Vermögen" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Zinsüberschuss", "icon": "pct", "anteil": 79, "text": "Zinsen aus Krediten minus Zinsen für Einlagen: 199,8 Mio. $ im Jahr 2025." },
+      { "name": "Vermögensverwaltung", "icon": "gem", "anteil": 9, "text": "Gebühren für die Verwaltung von Kundenvermögen: 21,7 Mio. $." },
+      { "name": "Übrige Gebühren", "icon": "card", "anteil": 12, "text": "Weitere Erträge ohne Zinsen: zusammen 30,6 Mio. $." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent der Erträge 2025 kamen aus dem Zinsgeschäft?",
+    "antwort": 79,
+    "einheit": "%",
+    "text": "199,8 Mio. $ Zinsüberschuss von zusammen 252,1 Mio. $ Erträgen, also rund 79 %."
+  },
+  "staerken": [
+    { "icon": "star", "titel": "Rekordgewinn 2025", "kurz": "80,9 Mio. $ Nettogewinn.", "text": "2025 verdiente Orrstown 80,9 Mio. $ oder 4,18 $ je Aktie, so viel wie nie zuvor. 2024 waren es wegen Fusionskosten nur 22,1 Mio. $." },
+    { "icon": "building", "titel": "Größer durch Fusion", "kurz": "Zusammenschluss mit Codorus Valley.", "text": "Durch die Fusion mit Codorus Valley ist die Bank auf 5,54 Mrd. $ Bilanzsumme und 4,53 Mrd. $ Einlagen gewachsen." },
+    { "icon": "gem", "titel": "Zweites Standbein", "kurz": "Vermögensverwaltung bringt Gebühren.", "text": "Die Vermögensverwaltung brachte 2025 21,7 Mio. $ ein. Diese Gebühren hängen nicht direkt vom Zinsniveau ab." }
+  ],
+  "risiken": [
+    { "icon": "pct", "titel": "Zinsabhängig", "kurz": "Rund 79 % der Erträge aus Zinsen.", "text": "Die Zinsmarge lag 2025 bei 4,04 %, sank im vierten Quartal aber auf 4,00 %. Sinkende Zinsen können den Zinsüberschuss schmälern." },
+    { "icon": "home", "titel": "Viele Gewerbeimmobilien", "kurz": "Großer Teil der Kredite.", "text": "Ein großer Teil der 4,02 Mrd. $ Kredite steckt in Gewerbeimmobilien. Fallen deren Werte, steigen die Ausfallrisiken." },
+    { "icon": "pin", "titel": "Eine Region", "kurz": "Pennsylvania und Maryland.", "text": "Das Geschäft konzentriert sich auf wenige Landkreise. Eine schwächere Wirtschaft in der Region trifft die Bank direkt." }
+  ],
+  "quiz": {
+    "frage": "Womit verdient Orrstown den größten Teil seiner Erträge?",
+    "optionen": ["Vermögensverwaltung", "Zinsen auf Kredite", "Kontogebühren"],
+    "richtig": 1,
+    "text": "Der Zinsüberschuss brachte 2025 199,8 Mio. $, die Vermögensverwaltung 21,7 Mio. $."
+  },
+  "belege": [
+    { "titel": "Orrstown Financial Services: Ergebnisse viertes Quartal 2025 (Pressemitteilung)", "url": "https://www.stocktitan.net/news/ORRF/orrstown-financial-services-inc-reports-fourth-quarter-2025-results-fu0ij7w7bms4.html", "abgerufen": "2026-12-06" },
+    { "titel": "Orrstown Financial Services: Jahresbericht Form 10-K 2025", "url": "https://www.boardroomalpha.com/sec/orrf-10-k-2026-03-12-0001628280-26-017278", "abgerufen": "2026-12-06" },
+    { "titel": "Orrstown (ORRF) Q4 2025 Earnings Call Transcript", "url": "https://www.fool.com/earnings/call-transcripts/2026/04/21/orrstown-orrf-q4-2025-earnings-transcript/", "abgerufen": "2026-12-06" }
+  ]
+}

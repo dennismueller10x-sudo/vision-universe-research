@@ -1,0 +1,49 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "COLL",
+  "stand": "2026-12-06",
+  "hook": "Ein Schmerzmittel-Spezialist, dessen Wachstum aus einem *ADHS*-Mittel kommt.",
+  "satz": "Collegium verkauft in den USA verschreibungspflichtige Schmerzmittel, die schwerer zu missbrauchen sind, und seit 2024 ein ADHS-Medikament.",
+  "karte": "Schmerzmittel und ADHS-Medikament",
+  "bausteine": [
+    { "icon": "health", "name": "Schmerzmittel" },
+    { "icon": "brain", "name": "ADHS" },
+    { "icon": "shield", "name": "Schutztechnik" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Belbuca", "icon": "health", "anteil": 28, "text": "Schmerzfilm mit Buprenorphin, der an der Wange haftet, 221,7 Mio. $." },
+      { "name": "Xtampza ER", "icon": "shield", "anteil": 26, "text": "Oxycodon mit Langzeitwirkung und Schutz gegen Missbrauch durch Zerkleinern, 199,3 Mio. $." },
+      { "name": "Nucynta IR und ER", "icon": "health", "anteil": 25, "text": "Schmerzmittel mit dem Wirkstoff Tapentadol, zusammen 196,3 Mio. $." },
+      { "name": "Jornay PM", "icon": "brain", "anteil": 19, "text": "ADHS-Mittel, das abends eingenommen wird, 148,9 Mio. $." },
+      { "name": "Symproic und Sonstiges", "icon": "dots", "anteil": 2, "text": "Mittel gegen Verstopfung durch Opioide und Übriges, 14,5 Mio. $." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent des Umsatzplus von 2025 kam von Jornay PM?",
+    "antwort": 75,
+    "einheit": "%",
+    "text": "Der Umsatz stieg um 149,2 Mio. $, davon 111,7 Mio. $ durch Jornay PM, das erst im September 2024 dazukam."
+  },
+  "staerken": [
+    { "icon": "star", "titel": "Besonderes ADHS-Mittel", "kurz": "Einziges Stimulans für den Abend.", "text": "Jornay PM ist laut Collegium das einzige von der FDA zugelassene ADHS-Stimulans, das abends eingenommen wird. Zugelassen ist es ab sechs Jahren." },
+    { "icon": "lock", "titel": "Patentschutz für Xtampza", "kurz": "Zwölf erteilte US-Patente.", "text": "Xtampza ER ist in den USA durch zwölf Patente geschützt, die auch die Technik gegen Missbrauch abdecken." },
+    { "icon": "dots", "titel": "Mehrere Standbeine", "kurz": "Fünf Produkte mit Gewicht.", "text": "Kein einzelnes Medikament bringt mehr als 28 % des Umsatzes. Das verteilt das Risiko auf mehrere Produkte." }
+  ],
+  "risiken": [
+    { "icon": "down", "titel": "Generika für Nucynta", "kurz": "Patent für Nucynta IR lief 2025 aus.", "text": "Im Januar 2026 wurde ein Nachahmerprodukt von Nucynta IR zugelassen. Nucynta IR brachte 2025 115,3 Mio. $ Umsatz." },
+    { "icon": "scale", "titel": "Opioid-Klagen", "kurz": "Klagen seit 2018.", "text": "Kommunen und Privatkläger haben Collegium zusammen mit anderen Herstellern wegen der Vermarktung von Opioiden verklagt." },
+    { "icon": "shield", "titel": "Strenge Regeln für Opioide", "kurz": "DEA und FDA kontrollieren eng.", "text": "Mengen, Verschreibung und Werbung für Opioide sind stark reguliert. Neue Vorgaben können den Absatz von Schmerzmitteln senken." }
+  ],
+  "quiz": {
+    "frage": "Welches Produkt brachte 2025 den meisten Umsatz?",
+    "optionen": ["Jornay PM", "Belbuca", "Symproic"],
+    "richtig": 1,
+    "text": "Belbuca brachte 221,7 Mio. $, das sind 28 % des Umsatzes von 780,6 Mio. $."
+  },
+  "belege": [
+    { "titel": "Collegium Pharmaceutical: Jahresbericht 2025 (Form 10-K, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1267565/000162828026011992/coll-20251231.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Collegium: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung)", "url": "https://ir.collegiumpharma.com/node/13186", "abgerufen": "2026-12-06" }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "BBNX",
+  "stand": "2026-12-06",
+  "hook": "Eine Insulinpumpe, die *jede* Dosis selbst berechnet.",
+  "satz": "Ein US-Medizintechnikunternehmen, dessen Insulinpumpe iLet bei Typ-1-Diabetes alle Insulindosen anhand der Zuckerwerte selbst festlegt.",
+  "karte": "Automatische Insulinpumpe",
+  "bausteine": [
+    { "icon": "health", "name": "iLet-Pumpe" },
+    { "icon": "box", "name": "Einwegteile" },
+    { "icon": "brain", "name": "Algorithmus" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "iLet über Fachhandel", "icon": "health", "anteil": 52, "text": "Die Pumpe selbst, verkauft über Händler für medizinische Hilfsmittel: 52,1 Mio. $." },
+      { "name": "Einwegteile Fachhandel", "icon": "box", "anteil": 24, "text": "Schläuche und Kartuschen, alle 2 bis 3 Tage neu, über den Fachhandel: 23,8 Mio. $." },
+      { "name": "Einwegteile Apotheke", "icon": "basket", "anteil": 24, "text": "Dieselben Einwegteile über Apotheken und deren Abrechnung: 23,7 Mio. $." },
+      { "name": "iLet über Apotheke", "icon": "card", "anteil": 1, "text": "Pumpen, die über Apotheken abgerechnet werden: 0,7 Mio. $." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent des Umsatzes 2025 kamen aus Einwegteilen statt aus Pumpen?",
+    "antwort": 47,
+    "einheit": "%",
+    "text": "47 % nach 25 % im Vorjahr. Jeder neue Nutzer braucht laufend neue Einwegteile."
+  },
+  "staerken": [
+    { "icon": "brain", "titel": "Kein Kohlenhydrate-Zählen", "kurz": "Die Pumpe rechnet selbst.", "text": "Nutzer melden nur grob ihre Mahlzeiten. Drei lernende Algorithmen bestimmen daraus und aus den Zuckerwerten alle Insulindosen." },
+    { "icon": "loop", "titel": "Passt zu gängigen Sensoren", "kurz": "Dexcom und FreeStyle Libre.", "text": "Die iLet arbeitet mit den Zuckersensoren Dexcom G6 und G7 sowie Abbotts FreeStyle Libre 3 Plus." },
+    { "icon": "up", "titel": "Schnelles Wachstum", "kurz": "Umsatz 2025 plus 54 %.", "text": "Der Umsatz stieg von 65,1 auf 100,3 Mio. $; 2025 starteten 19.713 neue Patienten nach 12.994 im Vorjahr." }
+  ],
+  "risiken": [
+    { "icon": "health", "titel": "Ein einziges Produkt", "kurz": "Aller Umsatz hängt an der iLet.", "text": "Der gesamte Umsatz stammt aus der iLet und ihren Einwegteilen. Probleme mit diesem Produkt treffen das ganze Unternehmen." },
+    { "icon": "down", "titel": "Noch Verluste", "kurz": "2025: 73,2 Mio. $ Nettoverlust.", "text": "Beta Bionics arbeitet noch mit Verlust und könnte laut Jahresbericht weiteres Kapital brauchen." },
+    { "icon": "users", "titel": "Starke Konkurrenz", "kurz": "Medtronic, Tandem, Insulet.", "text": "Der Markt für Insulinpumpen wird von großen, etablierten Herstellern geprägt, die mehr Geld für Entwicklung und Vertrieb haben." }
+  ],
+  "quiz": {
+    "frage": "Welches Gerät entwickelt Beta Bionics als Nächstes?",
+    "optionen": ["Pflaster-Pumpe ohne Schlauch", "Insulin-Pen", "Blutdruckmesser"],
+    "richtig": 0,
+    "text": "Die schlauchlose Pflaster-Pumpe Mint ist in Entwicklung; geplant ist der Start nach FDA-Freigabe Ende 2027."
+  },
+  "belege": [
+    { "titel": "Beta Bionics: Jahresbericht 2025 (Form 10-K, Umsatz nach Vertriebsweg, Produkte, Risiken)", "url": "https://www.sec.gov/Archives/edgar/data/1674632/000119312526067065/bbnx-20251231.htm", "abgerufen": "2026-12-06" },
+    { "titel": "SEC EDGAR: Einreichung Beta Bionics 10-K für 2025", "url": "https://www.sec.gov/Archives/edgar/data/1674632/000119312526067065/", "abgerufen": "2026-12-06" }
+  ]
+}

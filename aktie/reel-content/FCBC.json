@@ -1,0 +1,49 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "FCBC",
+  "stand": "2026-12-06",
+  "hook": "Eine Bank aus den Appalachen, gegründet *1874*.",
+  "satz": "First Community ist eine Regionalbank aus Bluefield, Virginia, mit 52 Filialen in vier Bundesstaaten, die Einlagen sammelt und Kredite vergibt.",
+  "karte": "Regionalbank in vier Bundesstaaten",
+  "bausteine": [
+    { "icon": "bank", "name": "Filialen" },
+    { "icon": "coin", "name": "Kredite" },
+    { "icon": "wallet", "name": "Einlagen" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Zinsüberschuss", "icon": "pct", "anteil": 74, "text": "Kreditzinsen minus Zinsen auf Einlagen: 124,6 Mio. $ im Jahr 2025." },
+      { "name": "Kontogebühren", "icon": "card", "anteil": 10, "text": "Gebühren rund um Girokonten und Einlagen, 16,8 Mio. $." },
+      { "name": "Weitere Servicegebühren", "icon": "dollar", "anteil": 9, "text": "Andere Service- und Bankgebühren, 15,0 Mio. $." },
+      { "name": "Vermögensverwaltung", "icon": "chart", "anteil": 3, "text": "Treuhand, Nachlassverwaltung und Anlageberatung, 4,9 Mio. $." },
+      { "name": "Sonstiges", "icon": "dots", "anteil": 4, "text": "Übrige Erträge, 6,2 Mio. $." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent der Erträge stammen aus dem Zinsgeschäft?",
+    "antwort": 74,
+    "einheit": "%",
+    "text": "74,4 % der Erträge waren 2025 Zinsüberschuss, der Rest Gebühren und andere Erträge."
+  },
+  "staerken": [
+    { "icon": "clock", "titel": "Lange Geschichte", "kurz": "Die Bank gibt es seit 1874.", "text": "First Community Bank ist laut Jahresbericht 151 Jahre alt und in ihren Orten seit Generationen bekannt." },
+    { "icon": "pct", "titel": "Hohe Zinsmarge", "kurz": "4,42 % Nettozinsmarge 2025.", "text": "Die Bank verdient zwischen Kredit- und Einlagenzinsen eine Spanne von 4,42 % auf das zinstragende Vermögen." },
+    { "icon": "pin", "titel": "Wachstum durch Zukäufe", "kurz": "Hometown Bancshares im Januar 2026.", "text": "Mit der Übernahme von Hometown Bancshares kamen acht Filialen in West Virginia dazu. Danach zählt die Bank 60 Filialen." }
+  ],
+  "risiken": [
+    { "icon": "factory", "titel": "Abhängigkeit von der Region", "kurz": "Kohleregion in Virginia und W. Va.", "text": "Ein Teil der Kunden arbeitet in Kohle, Öl und Gas. Ein Strukturwandel in der Region kann Kredite und Einlagen treffen." },
+    { "icon": "pct", "titel": "Zinsänderungen", "kurz": "Die Marge hängt am Zinsniveau.", "text": "Fallen die Kreditzinsen schneller als die Einlagenzinsen oder umgekehrt, schrumpft der Zinsüberschuss, die größte Ertragsquelle." },
+    { "icon": "loop", "titel": "Integration von Zukäufen", "kurz": "Übernahmen kosten Geld und Zeit.", "text": "2025 fielen 2,9 Mio. $ Fusionskosten an. Systeme und Personal einer übernommenen Bank zusammenzuführen birgt Risiken." }
+  ],
+  "quiz": {
+    "frage": "In wie vielen US-Bundesstaaten hatte die Bank Ende 2025 Filialen?",
+    "optionen": ["Zwei", "Vier", "Zwölf"],
+    "richtig": 1,
+    "text": "Virginia, West Virginia, North Carolina und Tennessee, zusammen 52 Filialen."
+  },
+  "belege": [
+    { "titel": "First Community Bankshares: Jahresbericht 2025 (Form 10-K, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/859070/000143774926007180/fcbc20251231c_10k.htm", "abgerufen": "2026-12-06" },
+    { "titel": "First Community Bankshares: Ergebnisse viertes Quartal 2025 (Pressemitteilung)", "url": "https://ir.fcbresource.com/news-events/press-releases/news-details/2026/First-Community-Bankshares-Inc--Announces-FourthQuarter2025Results-and-Quarterly-Cash-Dividend/default.aspx", "abgerufen": "2026-12-06" }
+  ]
+}
