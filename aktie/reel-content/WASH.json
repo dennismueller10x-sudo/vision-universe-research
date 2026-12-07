@@ -1,0 +1,57 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "WASH",
+  "stand": "2026-12-06",
+  "hook": "Eine Bank, die schon *1800* gegründet wurde.",
+  "satz": "Eine Regionalbank aus Rhode Island, die Kredite vergibt, Einlagen verwaltet und vermögenden Kunden Vermögensverwaltung und Treuhanddienste bietet.",
+  "karte": "Älteste Gemeindebank der USA",
+  "bausteine": [
+    { "icon": "bank", "name": "Kredite" },
+    { "icon": "wallet", "name": "Einlagen" },
+    { "icon": "gem", "name": "Vermögen" }
+  ],
+  "segmente": {
+    "gj": 2025,
+    "einheit": "Mio. $",
+    "items": [
+      { "name": "Bankgeschäft", "icon": "bank", "umsatz": 187.1, "gewinn": 45.2, "text": "Kredite, Einlagen und Baufinanzierung. 187,1 Mio. $ Erträge, 45,2 Mio. $ Nettogewinn." },
+      { "name": "Vermögensverwaltung", "icon": "gem", "umsatz": 42.0, "gewinn": 7.1, "text": "Geldanlage, Finanzplanung und Treuhanddienste. 42,0 Mio. $ Erträge, 7,1 Mio. $ Nettogewinn." }
+    ]
+  },
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Zinsüberschuss", "icon": "pct", "anteil": 67, "text": "Zinsen aus Krediten und Wertpapieren minus Zinsen für Einlagen und Schulden." },
+      { "name": "Vermögensverwaltung", "icon": "gem", "anteil": 18, "text": "Gebühren, meist abhängig vom verwalteten Vermögen." },
+      { "name": "Baufinanzierung", "icon": "home", "anteil": 5, "text": "Erträge aus der Vergabe und Weitergabe von Hypothekenkrediten." },
+      { "name": "Filial-Immobilien", "icon": "building", "anteil": 3, "text": "Einmaliger Gewinn, weil fünf Filialgebäude abgegeben und zurückgemietet wurden." },
+      { "name": "Sonstiges", "icon": "dots", "anteil": 7, "text": "Kartengebühren, Kontogebühren, Versicherungen und Derivate." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent der Kredite entfallen auf Gewerbeimmobilien?",
+    "antwort": 43,
+    "einheit": "%",
+    "text": "Ende 2025 waren 2,2 Mrd. $ Kredite für Gewerbeimmobilien vergeben, das sind 43 % aller Kredite."
+  },
+  "staerken": [
+    { "icon": "clock", "titel": "Sehr lange Geschichte", "kurz": "Gegründet im Jahr 1800.", "text": "Washington Trust gilt als älteste Gemeindebank der USA und ist die größte Bank mit Landeslizenz und Sitz in Rhode Island." },
+    { "icon": "gem", "titel": "Zweites Standbein", "kurz": "7,8 Mrd. $ betreutes Vermögen.", "text": "Die Vermögensverwaltung betreute Ende 2025 Kundenvermögen von 7,8 Mrd. $. Ihre Gebühren sind die größte Ertragsquelle außerhalb der Zinsen." },
+    { "icon": "up", "titel": "Höherer Zinsüberschuss", "kurz": "Plus 19 % im Jahr 2025.", "text": "Der Zinsüberschuss stieg 2025 auf 153,2 Mio. $. Die Zinsmarge verbesserte sich auf 2,40 %, nach einem Umbau der Bilanz im Jahr 2024." }
+  ],
+  "risiken": [
+    { "icon": "pin", "titel": "Kleine Region", "kurz": "Fast nur Rhode Island.", "text": "Von 28 Filialen liegen 27 in Rhode Island, eine in Connecticut. Ein Abschwung der regionalen Wirtschaft trifft die Bank direkt." },
+    { "icon": "building", "titel": "Gewerbeimmobilien", "kurz": "43 % der Kredite.", "text": "Ein großer Teil der Kredite ist mit Gewerbeimmobilien besichert. Sinkende Immobilienwerte könnten zu Kreditausfällen führen." },
+    { "icon": "pct", "titel": "Zinsabhängigkeit", "kurz": "Zwei Drittel aus Zinsen.", "text": "Rund 67 % der Erträge sind Zinsüberschuss. 2024 schrieb die Bank wegen Verlusten aus Wertpapier- und Kreditverkäufen einen Verlust von 28,1 Mio. $." }
+  ],
+  "quiz": {
+    "frage": "In welchem Jahr wurde die Bank gegründet?",
+    "optionen": ["1800", "1902", "1984"],
+    "richtig": 0,
+    "text": "Die Bank wurde 1800 gegründet. 1902 stammt die heutige Banklizenz, 1984 entstand die Holding."
+  },
+  "belege": [
+    { "titel": "Washington Trust Bancorp: Form 10-K für 2025 (Sparten, Erträge, Kredite, Risiken)", "url": "https://www.sec.gov/Archives/edgar/data/737468/000073746826000034/wash-20251231.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Washington Trust Reports Strong Fourth Quarter and Full Year 2025 Results", "url": "https://ir.washtrust.com/news-presentations/press-releases/news-details/2026/Washington-Trust-Reports-Strong-Fourth-Quarter-and-Full-Year-2025-Results/default.aspx", "abgerufen": "2026-12-06" }
+  ]
+}

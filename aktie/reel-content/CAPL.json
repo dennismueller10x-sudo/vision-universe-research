@@ -1,0 +1,57 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "CAPL",
+  "stand": "2026-12-06",
+  "hook": "Beliefert rund 1.600 Tankstellen – ohne einen eigenen *Angestellten*.",
+  "satz": "Beliefert Tankstellen in 34 US-Bundesstaaten mit Markensprit von Exxon, BP oder Shell, vermietet Standorte und betreibt eigene Shops.",
+  "karte": "Sprit-Großhändler mit Tankstellen",
+  "bausteine": [
+    { "icon": "drop", "name": "Kraftstoff" },
+    { "icon": "store", "name": "Tankstellen" },
+    { "icon": "building", "name": "Immobilien" }
+  ],
+  "segmente": {
+    "gj": 2025,
+    "einheit": "Mio. $",
+    "items": [
+      { "name": "Großhandel", "icon": "truck", "umsatz": 1567.7, "gewinn": 73.5, "text": "Sprit an fremde Tankstellen, dazu Mieten. 1.567,7 Mio. $ Umsatz, 73,5 Mio. $ operativer Gewinn." },
+      { "name": "Einzelhandel", "icon": "store", "umsatz": 2094.9, "gewinn": 97.5, "text": "Eigene Tankstellen mit Shop und Kommissions-Stationen. 2.094,9 Mio. $ Umsatz, 97,5 Mio. $ operativer Gewinn." }
+    ]
+  },
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Kraftstoff", "icon": "drop", "anteil": 87, "text": "Benzin und Diesel an Händler und Autofahrer. Viel Umsatz, aber nur wenige Cent Marge je Liter." },
+      { "name": "Shop-Waren", "icon": "basket", "anteil": 11, "text": "Essen, Getränke und andere Waren in den eigenen Tankstellen-Shops." },
+      { "name": "Mieten", "icon": "building", "anteil": 2, "text": "Tankstellenbetreiber zahlen Miete für Standorte von CrossAmerica." },
+      { "name": "Sonstiges", "icon": "dots", "anteil": 1, "text": "Weitere Erlöse aus dem Betrieb der Standorte." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Shop-Waren bringen 11 % vom Umsatz. Wie viel Prozent vom Bruttogewinn?",
+    "antwort": 29,
+    "einheit": "%",
+    "text": "116,2 von 402,7 Mio. $ Bruttogewinn kamen 2025 aus den Shops: 407,2 Mio. $ Umsatz minus 291,0 Mio. $ Wareneinsatz."
+  },
+  "staerken": [
+    { "icon": "star", "titel": "Große Marken", "kurz": "Exxon, BP, Shell, Marathon und mehr.", "text": "Rund 95 % des 2025 gelieferten Kraftstoffs war Markensprit. Bei ExxonMobil, BP und Marathon zählt CrossAmerica zu den zehn größten unabhängigen Verteilern." },
+    { "icon": "building", "titel": "Eigene Standorte", "kurz": "Rund 1.000 Grundstücke im Bestand.", "text": "CrossAmerica besitzt oder mietet rund 1.000 Standorte, davon gehören ihr etwa 56 %. Sie verdient an Sprit, Shop und Miete zugleich." },
+    { "icon": "basket", "titel": "Wachsendes Shop-Geschäft", "kurz": "Shop-Umsatz 407 Mio. $.", "text": "Der Umsatz mit Essen und Waren in eigenen Shops stieg von 390 Mio. $ (2024) auf 407 Mio. $ (2025)." }
+  ],
+  "risiken": [
+    { "icon": "down", "titel": "Weniger Sprit-Absatz", "kurz": "1.231 statt 1.299 Mio. Gallonen.", "text": "Die gelieferte Menge sank 2025 um gut 5 %. Sparsamere Motoren und E-Autos nennt der Jahresbericht als Risiko für die Nachfrage." },
+    { "icon": "scale", "titel": "Hohe Schulden", "kurz": "687 Mio. $ langfristige Schulden.", "text": "Ende 2025 standen langfristige Schulden und Leasingpflichten von 687,2 Mio. $ in der Bilanz, das Eigenkapital war negativ." },
+    { "icon": "users", "titel": "Abhängig von Topper-Gruppe", "kurz": "Personal kommt von der Gründerfamilie.", "text": "Die Partnerschaft hat keine eigenen Angestellten. Management und Shop-Personal stellt die Topper Group des Gründers, die auch den Komplementär kontrolliert." }
+  ],
+  "quiz": {
+    "frage": "Welche Sparte brachte 2025 mehr operativen Gewinn?",
+    "optionen": ["Großhandel", "Einzelhandel", "Beide gleich viel"],
+    "richtig": 1,
+    "text": "Der Einzelhandel brachte 2025 97,5 Mio. $, der Großhandel 73,5 Mio. $ operativen Gewinn."
+  },
+  "belege": [
+    { "titel": "CrossAmerica Partners: Ergebnisse viertes Quartal und Gesamtjahr 2025 (SEC, Form 8-K, Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/1538849/000119312526071725/capl-ex99_1.htm", "abgerufen": "2026-12-06" },
+    { "titel": "CrossAmerica Partners: Jahresbericht 2025 (SEC, Form 10-K, Segmente, Standorte, Risiken)", "url": "https://www.sec.gov/Archives/edgar/data/1538849/000119312526071870/capl-20251231.htm", "abgerufen": "2026-12-06" },
+    { "titel": "NACS: CrossAmerica Partners Reports Improved Retail Segment Sales", "url": "https://www.convenience.org/stay-current/news/2026/february/26/1-crossamerica-partners-reports_finance", "abgerufen": "2026-12-06" }
+  ]
+}
