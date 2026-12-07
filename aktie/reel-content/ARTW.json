@@ -1,0 +1,56 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "ARTW",
+  "stand": "2026-12-07",
+  "hook": "Die Landmaschinen bringen den Umsatz, die *Labore* den Gewinn.",
+  "satz": "Kleiner Hersteller aus Iowa: Futtermühlen, Miststreuer und Rübenernter für Bauern, dazu fertige Forschungslabore in Modulbauweise.",
+  "karte": "Landmaschinen und Modul-Labore",
+  "bausteine": [
+    { "icon": "factory", "name": "Landmaschinen" },
+    { "icon": "gear", "name": "Ersatzteile" },
+    { "icon": "flask", "name": "Modul-Labore" }
+  ],
+  "segmente": {
+    "gj": 2025,
+    "einheit": "Mio. $",
+    "items": [
+      { "name": "Landmaschinen", "icon": "factory", "umsatz": 12.7, "gewinn": -1.5, "text": "Futtermühlen, Miststreuer, Rübenernter und Ersatzteile. 12,7 Mio. $ Umsatz, 1,5 Mio. $ operativer Verlust." },
+      { "name": "Modulgebäude", "icon": "flask", "umsatz": 10.2, "gewinn": 1.8, "text": "Labore und Tierställe für Forschung, fertig gebaut und geliefert. 10,2 Mio. $ Umsatz, 1,8 Mio. $ operativer Gewinn." }
+    ]
+  },
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Modulgebäude", "icon": "building", "anteil": 44, "text": "Verkauf von maßgeschneiderten Laboren und Forschungsgebäuden an Hochschulen, Behörden und Firmen." },
+      { "name": "Landmaschinen", "icon": "factory", "anteil": 40, "text": "Neue Geräte wie Futtermühlen, Miststreuer und Rübenernter, verkauft über Händler." },
+      { "name": "Ersatzteile", "icon": "gear", "anteil": 14, "text": "Teile und Service, damit die Maschinen der Kunden weiterlaufen." },
+      { "name": "Sonstiges", "icon": "dots", "anteil": 2, "text": "Unter anderem Mieteinnahmen für vermietete Modulgebäude." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Art's Way liefert in fünf Länder außerhalb der USA. Wie viel Prozent vom Umsatz kamen 2025 aus dem Ausland?",
+    "antwort": 4,
+    "einheit": "%",
+    "text": "Nur 4,0 % vom Umsatz kamen im Geschäftsjahr 2025 von Kunden außerhalb der USA."
+  },
+  "staerken": [
+    { "icon": "store", "titel": "Rund 500 Händler", "kurz": "Netz in USA und Kanada.", "text": "Die Landmaschinen werden über etwa 500 unabhängige Händler in den USA und Kanada verkauft, dazu über Händler in Australien, Japan und Großbritannien." },
+    { "icon": "clock", "titel": "Labore in Monaten", "kurz": "Schneller als ein klassischer Bau.", "text": "Laut Bericht dauert ein herkömmlicher Laborbau zwei bis fünf Jahre. Ein Modul-Labor von Art's Way kann schon nach rund sechs Monaten geliefert werden." },
+    { "icon": "gem", "titel": "Nischen statt Massenware", "kurz": "Spezialgeräte für kleine Märkte.", "text": "Art's Way meidet den direkten Wettbewerb mit großen Konzernen und baut Spezialgeräte wie Futtermühlen, Miststreuer und Zuckerrüben-Erntemaschinen." }
+  ],
+  "risiken": [
+    { "icon": "leaf", "titel": "Abhängig vom Agrarmarkt", "kurz": "Bauern sparen in schwachen Jahren.", "text": "Im Dezember 2025 senkte der Zuckerhersteller American Crystal Sugar die Zahlung je Tonne Rüben um 44 %. Das bremste Bestellungen für Rübenernter." },
+    { "icon": "factory", "titel": "Stahlpreise und Zölle", "kurz": "Rohstoffe schwanken im Preis.", "text": "Stahl ist ein wichtiger Rohstoff. Ein Bauteil der Miststreuer kommt aus Italien; wegen möglicher Zölle hat Art's Way 2025 eine eigene Fertigung vorbereitet." },
+    { "icon": "users", "titel": "Sehr kleines Unternehmen", "kurz": "98 Mitarbeiter, 23 Mio. $ Umsatz.", "text": "Mit 98 Mitarbeitern und rund 23 Mio. $ Umsatz ist der Puffer klein. Art's Way muss Kreditauflagen einhalten, um seine Finanzierung zu behalten." }
+  ],
+  "quiz": {
+    "frage": "Welche Sparte machte 2025 operativen Gewinn?",
+    "optionen": ["Landmaschinen", "Modulgebäude", "Beide"],
+    "richtig": 1,
+    "text": "Modulgebäude: 1,8 Mio. $ operativer Gewinn. Landmaschinen: 1,5 Mio. $ operativer Verlust."
+  },
+  "belege": [
+    { "titel": "Art's-Way Manufacturing: Jahresbericht Form 10-K, Geschäftsjahr bis 30.11.2025 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/7623/000143774926003904/artw20251130_10k.htm", "abgerufen": "2026-12-07" },
+    { "titel": "Art's-Way Manufacturing: Pressemitteilung zum Geschäftsjahr 2025 (SEC, Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/7623/000143774926002943/ex_916456.htm", "abgerufen": "2026-12-07" }
+  ]
+}

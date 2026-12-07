@@ -1,0 +1,48 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "BNGO",
+  "stand": "2026-12-07",
+  "hook": "Ein Gerät, das Erbgut wie eine *Landkarte* ausliest.",
+  "satz": "Bionano Genomics stellt Geräte, Verbrauchsmaterial und Software her, mit denen Labore große Veränderungen im Erbgut sichtbar machen.",
+  "karte": "Genom-Kartierung für Labore",
+  "bausteine": [
+    { "icon": "flask", "name": "Laborgeräte" },
+    { "icon": "box", "name": "Chips" },
+    { "icon": "code", "name": "Software" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Verbrauchsmaterial", "icon": "box", "anteil": 49, "text": "Chips mit Nanokanälen, die bei jeder Analyse verbraucht werden. 14,0 Mio. $ Umsatz." },
+      { "name": "Software", "icon": "code", "anteil": 22, "text": "Auswertungs-Software VIA für Genom-Daten aus mehreren Verfahren. 6,4 Mio. $." },
+      { "name": "Geräte", "icon": "flask", "anteil": 22, "text": "Genom-Kartierungsgeräte Saphyr und Stratys sowie Ionic für DNA-Reinigung. 6,4 Mio. $." },
+      { "name": "Dienste und Sonstiges", "icon": "dots", "anteil": 6, "text": "Labor- und Serviceleistungen. 1,8 Mio. $, nach dem Ende einiger klinischer Tests." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent des Umsatzes 2025 kamen aus Verbrauchsmaterial?",
+    "antwort": 49,
+    "einheit": "%",
+    "text": "Rund 49 %: 14,0 von 28,5 Mio. $. Jedes installierte Gerät braucht laufend neue Chips."
+  },
+  "staerken": [
+    { "icon": "loop", "titel": "Wiederkehrende Chips", "kurz": "30.171 Flowcells verkauft.", "text": "2025 setzte Bionano 30.171 Flowcells ab. Jede Analyse verbraucht Material, der Umsatz hängt also an der Nutzung der Geräte." },
+    { "icon": "chip", "titel": "Wachsende Gerätebasis", "kurz": "387 Geräte installiert.", "text": "Ende 2025 liefen weltweit 387 Genom-Kartierungsgeräte bei Kunden, 4 % mehr als ein Jahr zuvor." },
+    { "icon": "search", "titel": "Erkennt große Veränderungen", "kurz": "Strukturvarianten im Erbgut.", "text": "Die optische Genom-Kartierung zeigt große Umbauten im Erbgut, die klassische Verfahren oft nur mit mehreren Tests zusammen finden." }
+  ],
+  "risiken": [
+    { "icon": "wallet", "titel": "Zweifel am Fortbestand", "kurz": "Going-Concern-Hinweis.", "text": "Bionano meldet erhebliche Zweifel, ob die Firma ohne neues Kapital weiterbestehen kann. Ende September 2026 lagen rund 8,2 Mio. $ in Kasse und Anlagen." },
+    { "icon": "down", "titel": "Hohe Verluste", "kurz": "33,3 Mio. $ operativer Verlust.", "text": "2025 stand einem Umsatz von 28,5 Mio. $ ein operativer Verlust von 33,3 Mio. $ gegenüber." },
+    { "icon": "pct", "titel": "Verwässerung", "kurz": "Neue Aktien, Aktien-Zusammenlegung.", "text": "Bionano finanziert sich immer wieder über neue Aktien und Optionsscheine. Im Januar 2025 wurden je 60 Aktien zu einer zusammengelegt." }
+  ],
+  "quiz": {
+    "frage": "Wie viele Genom-Kartierungsgeräte waren Ende 2025 installiert?",
+    "optionen": ["87", "387", "3.870"],
+    "richtig": 1,
+    "text": "387 Geräte, nach 371 ein Jahr zuvor. Bionano setzt nun stärker auf die Nutzung der vorhandenen Geräte."
+  },
+  "belege": [
+    { "titel": "Bionano Genomics: Jahresbericht Form 10-K 2025 (SEC, Umsatz nach Produktgruppen)", "url": "https://www.sec.gov/Archives/edgar/data/1411690/000141169026000007/bngo-20251231.htm", "abgerufen": "2026-12-07" },
+    { "titel": "Bionano Genomics: Quartalsbericht Form 10-Q zum 30.09.2026 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1411690/000141169026000059/bngo-20260930.htm", "abgerufen": "2026-12-07" }
+  ]
+}
