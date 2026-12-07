@@ -1,0 +1,55 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "FBLA",
+  "stand": "2026-12-06",
+  "hook": "Eine Bank aus New Orleans, die seit *1908* Häuser finanziert.",
+  "satz": "FB Bancorp ist die Holding der Fidelity Bank in New Orleans: Spareinlagen, Kredite für Häuser und Firmen und ein eigener Hypothekenvermittler.",
+  "karte": "Regionalbank in Louisiana",
+  "bausteine": [
+    { "icon": "bank", "name": "Filialbank" },
+    { "icon": "home", "name": "Baukredite" },
+    { "icon": "pin", "name": "Louisiana" }
+  ],
+  "segmente": {
+    "gj": 2024,
+    "einheit": "Mio. $",
+    "items": [
+      { "name": "Bankgeschäft", "icon": "bank", "umsatz": 47.1, "gewinn": 3.4, "text": "Einlagen, Kredite und Wertpapiere. 47,1 Mio. $ Erträge, 3,4 Mio. $ Sparten-Gewinn." },
+      { "name": "Hypothekengeschäft", "icon": "home", "umsatz": 19.3, "gewinn": -9.6, "text": "Baukredite vergeben und weiterverkaufen (NOLA Lending). 19,3 Mio. $ Erträge, 9,6 Mio. $ Verlust." }
+    ]
+  },
+  "geldquellen": {
+    "gj": 2024,
+    "items": [
+      { "name": "Zinsüberschuss", "icon": "pct", "anteil": 70, "text": "Zinsen aus Krediten und Anlagen minus Zinsen für Einlagen. 46,5 Mio. $." },
+      { "name": "Verkauf von Baukrediten", "icon": "home", "anteil": 19, "text": "Gewinne aus dem Weiterverkauf neu vergebener Hypotheken. 12,7 Mio. $." },
+      { "name": "Gebühren und Sonstiges", "icon": "card", "anteil": 11, "text": "Kontogebühren, Verkauf von Kreditverwaltungsrechten und Weiteres. 7,3 Mio. $." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent der Bestandskredite stammen aus dem Raum New Orleans?",
+    "antwort": 56,
+    "einheit": "%",
+    "text": "Ende 2024 waren es rund 423 Mio. $ oder 56 % der Kredite im eigenen Bestand, meist durch Immobilien besichert."
+  },
+  "staerken": [
+    { "icon": "clock", "titel": "Lange Geschichte", "kurz": "Gegründet 1908 als Bausparverein.", "text": "Die Bank begann als „Fidelity Homestead Association“ und ist seit über 115 Jahren in der Region verwurzelt." },
+    { "icon": "shield", "titel": "Viel Eigenkapital", "kurz": "Börsengang Ende 2024.", "text": "Mit der Umwandlung in eine Aktienbank im Oktober 2024 stieg das Eigenkapital auf 326,3 Mio. $ nach 156,7 Mio. $ ein Jahr zuvor." },
+    { "icon": "pin", "titel": "Dichtes Filialnetz", "kurz": "18 Filialen im Süden Louisianas.", "text": "Dazu kommen 9 Büros für Kreditvermittlung in Louisiana, Florida und Mississippi." }
+  ],
+  "risiken": [
+    { "icon": "pin", "titel": "Eine Region", "kurz": "Mehr als die Hälfte im Raum New Orleans.", "text": "Geht es der Wirtschaft oder dem Immobilienmarkt rund um New Orleans schlecht, trifft das einen großen Teil der Kredite." },
+    { "icon": "drop", "titel": "Hurrikane", "kurz": "Küstenregion mit Sturmrisiko.", "text": "Schwere Stürme können Häuser beschädigen, die als Sicherheit dienen, und die Geschäfte in der Region unterbrechen." },
+    { "icon": "home", "titel": "Hypothekengeschäft schwankt", "kurz": "2024 ein Verlust in der Sparte.", "text": "Das Geschäft hängt an Zinsen und Immobilienmarkt. 2024 brachte die Sparte einen Verlust, unter anderem durch 5,8 Mio. $ Abschreibung." }
+  ],
+  "quiz": {
+    "frage": "Woher kommt der größte Teil der Erträge?",
+    "optionen": ["Kontogebühren", "Zinsüberschuss", "Verkauf von Baukrediten"],
+    "richtig": 1,
+    "text": "Der Zinsüberschuss brachte 2024 rund 70 % der Erträge, der Verkauf von Baukrediten 19 %."
+  },
+  "belege": [
+    { "titel": "FB Bancorp: Jahresbericht 2024 (Form 10-K, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/2013639/000095017025046089/ck0002013639-20241231.htm", "abgerufen": "2026-12-06" },
+    { "titel": "FB Bancorp: Ergebnisse viertes Quartal und Gesamtjahr 2024 (Pressemitteilung, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/2013639/000095017025022248/ck0002013639-ex99_1.htm", "abgerufen": "2026-12-06" }
+  ]
+}
