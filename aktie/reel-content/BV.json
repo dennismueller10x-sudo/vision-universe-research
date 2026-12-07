@@ -1,0 +1,55 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "BV",
+  "stand": "2026-12-06",
+  "hook": "Der Gärtner für Firmengelände, der im Winter zum *Schneeräumer* wird.",
+  "satz": "Ein US-Dienstleister, der Grünanlagen von Büroparks, Kliniken und Wohnanlagen pflegt, neu anlegt und im Winter vom Schnee befreit.",
+  "karte": "Landschaftspflege für Firmen",
+  "bausteine": [
+    { "icon": "leaf", "name": "Grünpflege" },
+    { "icon": "building", "name": "Neuanlagen" },
+    { "icon": "drop", "name": "Schnee" }
+  ],
+  "segmente": {
+    "gj": 2026,
+    "einheit": "Mio. $",
+    "items": [
+      { "name": "Pflege (Maintenance)", "icon": "leaf", "umsatz": 2004.6, "gewinn": 241.7, "text": "Laufende Pflege von Grünflächen und Schneeräumung. 2.004,6 Mio. $ Umsatz, 241,7 Mio. $ bereinigtes EBITDA." },
+      { "name": "Neuanlagen (Develop.)", "icon": "building", "umsatz": 714.9, "gewinn": 87.2, "text": "Gestaltung und Bau von Außenanlagen bei Neubauten. 714,9 Mio. $ Umsatz, 87,2 Mio. $ bereinigtes EBITDA." }
+    ]
+  },
+  "geldquellen": {
+    "gj": 2026,
+    "items": [
+      { "name": "Landschaftspflege", "icon": "leaf", "anteil": 63, "text": "Rasen, Hecken, Beete und Bewässerung, meist über wiederkehrende Verträge. 1.711,6 Mio. $." },
+      { "name": "Neuanlagen", "icon": "building", "anteil": 26, "text": "Außenanlagen für neue Gebäude, abhängig von der Bautätigkeit. 714,9 Mio. $." },
+      { "name": "Schneeräumung", "icon": "drop", "anteil": 11, "text": "Winterdienst in nördlichen Regionen, schwankt mit dem Schneefall. 293,0 Mio. $." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent vom Umsatz brachte das Schneeräumen im Geschäftsjahr 2026?",
+    "antwort": 11,
+    "einheit": "%",
+    "text": "293,0 von 2.712,6 Mio. $ Umsatz kamen aus der Schneeräumung, rund 11 %."
+  },
+  "staerken": [
+    { "icon": "loop", "titel": "Wiederkehrende Pflegeverträge", "kurz": "Rasen wächst jedes Jahr nach.", "text": "Rund drei Viertel des Umsatzes kommen aus der laufenden Pflege. Diese Arbeit fällt Jahr für Jahr an, unabhängig von neuen Bauprojekten." },
+    { "icon": "pin", "titel": "Großes Standortnetz", "kurz": "Rund 270 Standorte in den USA.", "text": "Mit rund 2,7 Mrd. $ Umsatz ist BrightView deutlich größer als die meisten Wettbewerber, die oft nur regional arbeiten." },
+    { "icon": "cal", "titel": "Winter als Ausgleich", "kurz": "Schnee hält Teams beschäftigt.", "text": "Das Schneeräumen bringt Arbeit in den Monaten, in denen im Norden kaum Grünpflege anfällt. 2026 stieg dieser Umsatz um 39 %." }
+  ],
+  "risiken": [
+    { "icon": "building", "titel": "Abhängig vom Bau", "kurz": "Neuanlagen gingen 2026 zurück.", "text": "Der Umsatz der Sparte Neuanlagen fiel im Geschäftsjahr 2026 um 9,4 %, weil weniger gebaut wurde und große Projekte verschoben wurden." },
+    { "icon": "drop", "titel": "Wetter bestimmt den Winter", "kurz": "Wenig Schnee, wenig Umsatz.", "text": "Der Umsatz aus der Schneeräumung hängt direkt vom Schneefall ab und kann von Jahr zu Jahr stark schwanken." },
+    { "icon": "bank", "titel": "Höhere Schulden", "kurz": "Nettoverschuldung rund 1 Mrd. $.", "text": "Die Nettoverschuldung stieg auf etwa das 3,1-Fache des bereinigten EBITDA, nach hohen Investitionen von rund 225 Mio. $ im Geschäftsjahr 2026." }
+  ],
+  "quiz": {
+    "frage": "Welcher Bereich bringt BrightView den meisten Umsatz?",
+    "optionen": ["Schneeräumung", "Landschaftspflege", "Neuanlagen"],
+    "richtig": 1,
+    "text": "Die Landschaftspflege brachte 2026 rund 63 % des Umsatzes, die Neuanlagen 26 %."
+  },
+  "belege": [
+    { "titel": "BrightView: Ergebnisse viertes Quartal und Geschäftsjahr 2026 (Form 8-K, Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/0001734713/000119312526455484/bv-ex99_1.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Panabee: BrightView FY26 Revenue Rises to $2.7 Billion", "url": "https://www.panabee.com/news/brightview-earnings-q4-2026", "abgerufen": "2026-12-06" }
+  ]
+}
