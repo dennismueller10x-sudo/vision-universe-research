@@ -1,0 +1,51 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "JEF",
+  "stand": "2026-12-06",
+  "hook": "Die Bank, die Firmenübernahmen *einfädelt* und keine Girokonten führt.",
+  "satz": "Eine unabhängige Investmentbank aus New York: Sie berät bei Übernahmen, bringt Aktien und Anleihen an den Markt und handelt Wertpapiere für Profis.",
+  "karte": "Investmentbank mit Handelsgeschäft",
+  "bausteine": [
+    { "icon": "key", "name": "Beratung" },
+    { "icon": "chart", "name": "Handel" },
+    { "icon": "wallet", "name": "Vermögen" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Übernahme-Beratung", "icon": "key", "anteil": 29, "text": "Honorare für Beratung bei Firmenkäufen und -verkäufen. 2,15 Mrd. $ Nettoerträge." },
+      { "name": "Aktien-Emissionen", "icon": "rocket", "anteil": 11, "text": "Jefferies bringt neue Aktien von Firmen an die Börse und kassiert dafür Gebühren." },
+      { "name": "Anleihe-Emissionen", "icon": "bank", "anteil": 12, "text": "Gebühren für die Platzierung von Anleihen und Krediten bei Investoren." },
+      { "name": "Aktienhandel", "icon": "chart", "anteil": 26, "text": "Handel mit Aktien für Fonds und andere Profi-Kunden. 1,91 Mrd. $ Nettoerträge." },
+      { "name": "Anleihehandel", "icon": "scale", "anteil": 12, "text": "Handel mit Anleihen, Krediten und Zinsprodukten für institutionelle Kunden." },
+      { "name": "Vermögensverwaltung", "icon": "wallet", "anteil": 10, "text": "Gebühren und Erträge aus eigenen Fonds, Partner-Fondsmanagern und Beteiligungen." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel % der Nettoerträge kamen 2025 aus dem Investmentbanking (Beratung und Emissionen)?",
+    "antwort": 52,
+    "einheit": "%",
+    "text": "3,79 von 7,34 Mrd. $ Nettoerträgen kamen im Geschäftsjahr 2025 aus dem Investmentbanking."
+  },
+  "staerken": [
+    { "icon": "key", "titel": "Starke Beratungssparte", "kurz": "Größter Ertragsposten.", "text": "Die Beratung bei Übernahmen brachte im Geschäftsjahr 2025 rund 2,15 Mrd. $ Nettoerträge, mehr als jeder andere einzelne Bereich." },
+    { "icon": "users", "titel": "Partner SMBC", "kurz": "Allianz mit japanischer Großbank.", "text": "Seit 2021 arbeitet Jefferies in einer strategischen Allianz mit der japanischen SMBC-Gruppe im Firmenkunden- und Investmentbanking zusammen." },
+    { "icon": "globe", "titel": "Breites Angebot", "kurz": "Beratung, Emission und Handel.", "text": "Wer bei Jefferies eine Übernahme plant, bekommt auch Finanzierung und Handel aus einer Hand. Das verteilt die Erträge auf mehrere Bereiche." }
+  ],
+  "risiken": [
+    { "icon": "loop", "titel": "Abhängig vom Deal-Klima", "kurz": "Weniger Deals, weniger Honorare.", "text": "Übernahmen und Börsengänge schwanken stark mit der Wirtschaftslage. Bleiben Deals aus, fallen die Beratungs- und Emissionsgebühren." },
+    { "icon": "down", "titel": "Verluste bei Beteiligungen", "kurz": "Fall First Brands belastete.", "text": "Nach der Insolvenz des Autoteile-Herstellers First Brands 2025 verbuchte Jefferies einen Verlust von 30 Mio. $ aus der Beteiligung an Point Bonita." },
+    { "icon": "users", "titel": "Harter Wettbewerb", "kurz": "Große Banken sind deutlich größer.", "text": "Jefferies tritt gegen Großbanken wie Goldman Sachs oder JPMorgan an, die mehr Kapital und Kunden haben." }
+  ],
+  "quiz": {
+    "frage": "Welcher Bereich brachte 2025 die meisten Nettoerträge?",
+    "optionen": ["Aktienhandel", "Übernahme-Beratung", "Vermögensverwaltung"],
+    "richtig": 1,
+    "text": "Die Übernahme-Beratung brachte 2,15 Mrd. $, der Aktienhandel 1,91 Mrd. $."
+  },
+  "belege": [
+    { "titel": "Jefferies: Ergebnisse viertes Quartal 2025 (Pressemitteilung mit Jahreszahlen)", "url": "https://ir.jefferies.com/news/news-details/2026/Jefferies-Announces-Fourth-Quarter-2025-Financial-Results/default.aspx", "abgerufen": "2026-12-06" },
+    { "titel": "Jefferies Financial Group: Jahresbericht Form 10-K für das Geschäftsjahr bis 30.11.2025 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/96223/000009622326000009/jef-20251130.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Jefferies: Geschäftsbericht 2025", "url": "https://s204.q4cdn.com/176394273/files/doc_financials/2025/ar/2025_Annual_Report_DIGITAL-01282026.pdf", "abgerufen": "2026-12-06" }
+  ]
+}

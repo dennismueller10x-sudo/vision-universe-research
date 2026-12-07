@@ -1,0 +1,47 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "AGI",
+  "stand": "2026-12-06",
+  "hook": "Ein Goldkonzern, dessen größte Mine *1.350 Meter* tief unter Kanada reicht.",
+  "satz": "Ein kanadischer Goldproduzent mit Minen in Ontario und im mexikanischen Bundesstaat Sonora, der 2025 rund 545.000 Unzen Gold förderte.",
+  "karte": "Goldförderer in Kanada und Mexiko",
+  "bausteine": [
+    { "icon": "gem", "name": "Gold" },
+    { "icon": "factory", "name": "Minen" },
+    { "icon": "pin", "name": "Kanada/Mexiko" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Island Gold District", "icon": "gem", "anteil": 45, "text": "Island Gold und Magino in Ontario. 833,9 Mio. $ Umsatz, 250.400 Unzen." },
+      { "name": "Young-Davidson", "icon": "factory", "anteil": 29, "text": "Untertage-Mine in Ontario. 534,1 Mio. $ Umsatz, 153.400 Unzen." },
+      { "name": "Mulatos District", "icon": "pin", "anteil": 26, "text": "Mulatos und La Yaqui Grande in Sonora, Mexiko. 485,8 Mio. $ Umsatz, 141.600 Unzen." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Alamos förderte 2025 rund 545.400 Unzen Gold. Wie viel Prozent davon aus dem Island Gold District?",
+    "antwort": 46,
+    "einheit": "%",
+    "text": "250.400 der 545.400 Unzen kamen 2025 aus dem Island Gold District, rund 46 %."
+  },
+  "staerken": [
+    { "icon": "shield", "titel": "Minen in sicheren Ländern", "kurz": "Kanada und Mexiko, keine Krisenregion.", "text": "Alle drei fördernden Minengebiete liegen in Ontario und Sonora. Das nächste Projekt, Lynn Lake, liegt in der kanadischen Provinz Manitoba." },
+    { "icon": "dollar", "titel": "Viel freier Mittelzufluss", "kurz": "351,7 Mio. $ Free Cashflow in 2025.", "text": "Nach allen Investitionen blieben 2025 rund 351,7 Mio. $ übrig, ein Rekord. Jedes der drei Minengebiete erwirtschaftete über 200 Mio. $." },
+    { "icon": "up", "titel": "Ausbau läuft", "kurz": "Neuer Schacht verdoppelt den Abbau.", "text": "Mit der Schachterweiterung bei Island Gold soll der Untertage-Abbau von 1.200 auf 2.400 Tonnen pro Tag steigen; Fertigstellung ist für Ende 2026 geplant." }
+  ],
+  "risiken": [
+    { "icon": "coin", "titel": "Abhängig vom Goldpreis", "kurz": "Fällt Gold, fällt der Umsatz.", "text": "Alamos verkauft fast nur Gold. Der erzielte Preis lag 2025 im Schnitt bei 3.372 $ je Unze; jede Preisänderung wirkt direkt auf Umsatz und Gewinn." },
+    { "icon": "clock", "titel": "Förderung unter Plan", "kurz": "2025 rund 4 % weniger Gold.", "text": "Strenger Winter und Betriebsprobleme in Kanada drückten die Förderung 2025 unter die gesenkte Jahresprognose. Die Kosten je Unze lagen darüber." },
+    { "icon": "dollar", "titel": "Teure Neuprojekte", "kurz": "Lynn Lake kostet 937 Mio. $.", "text": "Die geschätzten Baukosten für Lynn Lake stiegen von 632 auf 937 Mio. $. Erste Förderung ist erst für 2029 geplant." }
+  ],
+  "quiz": {
+    "frage": "In welchen Ländern fördert Alamos Gold heute?",
+    "optionen": ["USA und Peru", "Kanada und Mexiko", "Australien und Ghana"],
+    "richtig": 1,
+    "text": "Island Gold und Young-Davidson liegen in Ontario, Kanada, der Mulatos District in Sonora, Mexiko."
+  },
+  "belege": [
+    { "titel": "Alamos Gold: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Form 6-K, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1178819/000117881926000032/ex991-alamosgoldq42025earn.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Alamos Gold: Lagebericht (MD&A) Q4 2025", "url": "https://s24.q4cdn.com/779615370/files/doc_financials/2025/q4/Alamos-Gold-MD-A-Q4-2025-FINAL.pdf", "abgerufen": "2026-12-06" }
+  ]
+}

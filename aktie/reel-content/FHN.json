@@ -1,0 +1,48 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "FHN",
+  "stand": "2026-12-06",
+  "hook": "Eine Regionalbank aus Memphis, die nebenbei mit *Anleihen* handelt.",
+  "satz": "First Horizon ist eine Bank aus Memphis mit Filialen in zwölf Bundesstaaten im Süden der USA, die Kredite vergibt und Einlagen verwaltet.",
+  "karte": "Regionalbank im Süden der USA",
+  "bausteine": [
+    { "icon": "bank", "name": "Kredite" },
+    { "icon": "wallet", "name": "Einlagen" },
+    { "icon": "chart", "name": "Anleihehandel" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Zinsüberschuss", "icon": "pct", "anteil": 77, "text": "Zinsen aus Krediten minus Zinsen auf Einlagen: 2.622 Mio. $ im Jahr 2025." },
+      { "name": "Kontogebühren", "icon": "card", "anteil": 7, "text": "Gebühren für Konten und Dienstleistungen: 229 Mio. $." },
+      { "name": "Anleihehandel", "icon": "chart", "anteil": 6, "text": "Handel mit festverzinslichen Wertpapieren für andere Banken und Profis: 206 Mio. $." },
+      { "name": "Sonstige Erträge", "icon": "dots", "anteil": 11, "text": "Karten- und Digitalgebühren, Hypotheken, Vermögensverwaltung und mehr." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent der Erträge kamen 2025 aus dem Zinsgeschäft?",
+    "antwort": 77,
+    "einheit": "%",
+    "text": "2.622 von 3.420 Mio. $ Erträgen waren Zinsüberschuss."
+  },
+  "staerken": [
+    { "icon": "pin", "titel": "Wachsende Region", "kurz": "Stark im Süden der USA.", "text": "Die Bank ist in zwölf Bundesstaaten vertreten, vor allem im Süden und Südosten der USA." },
+    { "icon": "chart", "titel": "Zweites Standbein", "kurz": "Anleihehandel bringt Gebühren.", "text": "Die Sparte für festverzinsliche Wertpapiere brachte 2025 Erträge von 206 Mio. $, unabhängig vom Kreditgeschäft." },
+    { "icon": "up", "titel": "Gewinn gestiegen", "kurz": "956 Mio. $ für Aktionäre 2025.", "text": "Der Gewinn für Stammaktionäre stieg 2025 um 29 % auf 956 Mio. $." }
+  ],
+  "risiken": [
+    { "icon": "pct", "titel": "Abhängig vom Zins", "kurz": "Zinsen bringen 77 % der Erträge.", "text": "Fallen die Zinsen oder steigen die Kosten für Einlagen, schrumpft die Spanne, von der die Bank vor allem lebt." },
+    { "icon": "home", "titel": "Kreditausfälle", "kurz": "Gewerbekredite können ausfallen.", "text": "Ein großer Teil der Kredite geht an Unternehmen und Gewerbeimmobilien. In einer Rezession steigen die Ausfälle." },
+    { "icon": "users", "titel": "Starker Wettbewerb", "kurz": "Große Banken werben um Kunden.", "text": "Großbanken und Online-Banken konkurrieren um Einlagen und Kredite in denselben Regionen." }
+  ],
+  "quiz": {
+    "frage": "Wie hoch war die Bilanzsumme von First Horizon Ende 2025?",
+    "optionen": ["8,4 Mrd. $", "83,9 Mrd. $", "839 Mrd. $"],
+    "richtig": 1,
+    "text": "Die Bilanzsumme lag bei 83,9 Mrd. $, die Kredite bei 64,2 Mrd. $ und die Einlagen bei 67,5 Mrd. $."
+  },
+  "belege": [
+    { "titel": "First Horizon: Ergebnisse viertes Quartal und Gesamtjahr 2025 (SEC 8-K, Ergebnis-Mitteilung)", "url": "https://www.sec.gov/Archives/edgar/data/36966/000003696626000012/a4q2025earningsrelease.htm", "abgerufen": "2026-12-06" },
+    { "titel": "First Horizon: Pressemitteilung zum Gesamtjahr 2025 (Investor Relations)", "url": "https://ir.firsthorizon.com/press-releases/press-release-details/2026/First-Horizon-Corporation-Reports-Full-Year-2025-Net-Income-Available-to-Common-Shareholders-NIAC-increased-29-to-956-Million-or-1-87-EPS-Adjusted-NIAC-increased-15-to-968-Million-or-1-89-EPS-driven-by-revenue-strength-and-credit-performance", "abgerufen": "2026-12-06" }
+  ]
+}
