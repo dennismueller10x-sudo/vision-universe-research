@@ -1,0 +1,51 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "PLGO",
+  "stand": "2026-12-06",
+  "hook": "Ein Versicherer, der seine Risiken *über Partner* auswählen lässt.",
+  "satz": "Ein Spezialversicherer und Rückversicherer (früher Fidelis Insurance), der Großrisiken wie Gebäude, Schiffe und politische Risiken absichert.",
+  "karte": "Spezialversicherer",
+  "bausteine": [
+    { "icon": "shield", "name": "Versicherung" },
+    { "icon": "loop", "name": "Rückdeckung" },
+    { "icon": "users", "name": "Partner" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Sachversicherung", "icon": "home", "anteil": 28, "text": "Schutz von Gebäuden und Anlagen gegen Schäden. Anteil an 4,7 Mrd. $ Bruttoprämien." },
+      { "name": "Sach-Rückversicherung", "icon": "shield", "anteil": 19, "text": "Pelagos übernimmt Gebäuderisiken anderer Versicherer, vor allem bei Wohngebäuden." },
+      { "name": "Schifffahrt", "icon": "globe", "anteil": 15, "text": "Versicherungen rund um Schiffe und Seefracht." },
+      { "name": "Kredit-Portfolios", "icon": "bank", "anteil": 11, "text": "Absicherung von Kredit- und Finanzportfolios, etwa zur Entlastung des Eigenkapitals." },
+      { "name": "Politische Risiken", "icon": "pin", "anteil": 10, "text": "Schutz vor politischen Risiken, Gewalt und Terror." },
+      { "name": "Sonstiges", "icon": "dots", "anteil": 17, "text": "Energie, Cyber, Luftfahrt, übrige Versicherung und Retrozession." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Welcher Anteil der Bruttoprämien kam 2025 aus der Erstversicherung?",
+    "antwort": 80,
+    "einheit": "%",
+    "text": "3.756 Mio. $ der 4,7 Mrd. $ Bruttoprämien entfielen 2025 auf Versicherung, 961 Mio. $ auf Rückversicherung."
+  },
+  "staerken": [
+    { "icon": "users", "titel": "Partnermodell", "kurz": "Partner zeichnen, Pelagos steuert.", "text": "Pelagos lässt Risiken über Underwriting-Partner zeichnen und gibt selbst Strategie und Kapital vor. The Fidelis Partnership ist seit 2023 eigenständig." },
+    { "icon": "star", "titel": "Gute Bonitätsnoten", "kurz": "A bei AM Best, A- bei S&P.", "text": "Ratingagenturen bewerten die Finanzkraft mit A (AM Best), A- (S&P) und A3 (Moody's). Für Kunden eines Versicherers zählt das." },
+    { "icon": "chart", "titel": "Breites Portfolio", "kurz": "Über 100 Produkte in 10 Sparten.", "text": "Kein Geschäftsfeld bringt mehr als 28 % der Bruttoprämien von 4,7 Mrd. $. Das verteilt die Risiken auf viele Bereiche." }
+  ],
+  "risiken": [
+    { "icon": "bolt", "titel": "Naturkatastrophen", "kurz": "Große Schäden treffen das Ergebnis.", "text": "Sachversicherung und Sach-Rückversicherung bringen zusammen fast die Hälfte der Prämien. Stürme oder Brände können hohe Zahlungen auslösen." },
+    { "icon": "users", "titel": "Abhängig von Partnern", "kurz": "Partner wählen die Risiken aus.", "text": "Das Geschäft hängt daran, dass die Underwriting-Partner passende Risiken zu passenden Preisen finden. Fehler dort treffen Pelagos direkt." },
+    { "icon": "pct", "titel": "Knappe Versicherungsmarge", "kurz": "Schaden-Kosten-Quote 2025: 94,8 %.", "text": "Von 100 $ Prämie gingen 2025 rund 94,80 $ für Schäden und Kosten weg. Langfristig peilt das Unternehmen mittlere bis hohe 80er an." }
+  ],
+  "quiz": {
+    "frage": "Wie hieß Pelagos Insurance Capital früher?",
+    "optionen": ["Fidelis Insurance", "Everest Re", "Lancashire"],
+    "richtig": 0,
+    "text": "Mit den Zahlen für 2025 wurde aus der Fidelis Insurance Group der neue Name Pelagos Insurance Capital."
+  },
+  "belege": [
+    { "titel": "Pelagos Insurance Capital: Factsheet 2025 (Bruttoprämien nach Sparten)", "url": "https://s202.q4cdn.com/796556884/files/doc_downloads/2026/05/Pelagos_Factsheet_2025.pdf", "abgerufen": "2026-12-06" },
+    { "titel": "Reinsurance News: Bessere Zeichnungsergebnisse 2025 vor Umbenennung von Fidelis in Pelagos", "url": "https://www.reinsurancene.ws/improved-underwriting-results-in-2025-set-stage-for-fidelis-pelagos-rebrand/", "abgerufen": "2026-12-06" },
+    { "titel": "Insurance Business: Fidelis Insurance kündigt neuen Namen an", "url": "https://www.insurancebusinessmag.com/uk/news/breaking-news/fidelis-insurance-announces-total-rebrand-566732.aspx", "abgerufen": "2026-12-06" }
+  ]
+}
