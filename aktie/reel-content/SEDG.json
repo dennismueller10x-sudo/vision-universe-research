@@ -1,0 +1,47 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "SEDG",
+  "stand": "2026-12-06",
+  "hook": "Hinter jedem Solarmodul ein kleiner *Optimierer*.",
+  "satz": "SolarEdge baut die Elektronik für Solaranlagen: Wechselrichter, Leistungsoptimierer für jedes einzelne Modul, Batterien und Software zur Steuerung.",
+  "karte": "Elektronik für Solaranlagen",
+  "bausteine": [
+    { "icon": "bolt", "name": "Wechselrichter" },
+    { "icon": "chip", "name": "Optimierer" },
+    { "icon": "code", "name": "Software" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "USA", "icon": "pin", "anteil": 61, "text": "60,6 % des Umsatzes 2025 kamen aus den USA, ein Jahr zuvor waren es nur 42,1 %." },
+      { "name": "Europa", "icon": "globe", "anteil": 27, "text": "26,8 % des Umsatzes kamen aus Europa, 2024 waren es noch 35,8 %." },
+      { "name": "Übrige Welt", "icon": "plane", "anteil": 13, "text": "12,5 % stammen aus weiteren internationalen Märkten." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Welcher Anteil vom Umsatz 2025 stammte aus dem Verkauf von Wechselrichtern?",
+    "antwort": 28,
+    "einheit": "%",
+    "text": "28,2 % des Umsatzes kamen 2025 aus Wechselrichtern. Den Rest bringen vor allem Optimierer, Batterien und Zubehör."
+  },
+  "staerken": [
+    { "icon": "chip", "titel": "Technik auf Modulebene", "kurz": "Jedes Modul wird einzeln geregelt.", "text": "Die Leistungsoptimierer passen Strom und Spannung für jedes Solarmodul einzeln an. So bremst ein verschattetes Modul nicht die ganze Anlage aus." },
+    { "icon": "shield", "titel": "Sicherheitsfunktionen", "kurz": "Spannung sinkt bei Abschaltung auf 1 Volt.", "text": "Fällt der Wechselrichter aus oder wird abgeschaltet, senken die Optimierer die Gleichspannung auf ein sicheres Niveau. Das schützt Installateure und Feuerwehr." },
+    { "icon": "factory", "titel": "Fertigung in den USA", "kurz": "Der Großteil wird in den USA gebaut.", "text": "Laut Jahresbericht fertigt SolarEdge den Großteil seiner Produkte in den USA und erhält dafür Steuergutschriften für heimische Produktion." }
+  ],
+  "risiken": [
+    { "icon": "users", "titel": "Billige Konkurrenz aus Asien", "kurz": "Preisdruck durch neue Anbieter.", "text": "Neue, günstige Hersteller aus Asien sind in die USA, nach Europa und Australien vorgedrungen. Das drückt auf Preise, Marktanteile und Margen." },
+    { "icon": "scale", "titel": "Abhängig von Förderung", "kurz": "Steuergutschriften laufen aus.", "text": "Ein US-Gesetz von 2025 kürzt Solarförderungen. Die Gutschriften für heimische Fertigung sollen bis Ende 2031 auslaufen, was die Marge belasten kann." },
+    { "icon": "down", "titel": "Hohe Verluste", "kurz": "2025 ein operativer Verlust.", "text": "Nach Umbau, Stellenabbau und Aufgabe von Batterie- und E-Mobilitätsgeschäft schrieb SolarEdge 2025 einen operativen Verlust von rund 302 Mio. $." }
+  ],
+  "quiz": {
+    "frage": "Wie viel vom Umsatz 2025 brachte der größte Kunde allein?",
+    "optionen": ["Rund 2 %", "Rund 19 %", "Rund 50 %"],
+    "richtig": 1,
+    "text": "Der Großhändler Consolidated Electrical Distributors stand 2025 für 18,6 % des Umsatzes."
+  },
+  "belege": [
+    { "titel": "SolarEdge Technologies: Jahresbericht 2025 (Form 10-K, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1419612/000117891326000632/zk2634374.htm", "abgerufen": "2026-12-06" },
+    { "titel": "SEC EDGAR: Berichte von SolarEdge Technologies", "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001419612&type=10-K", "abgerufen": "2026-12-06" }
+  ]
+}
