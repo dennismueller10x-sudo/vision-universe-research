@@ -200,3 +200,20 @@ test('IN-21 · jeder Artikel ist auch ohne App lesbar: eigene Seite unter www.vi
   assert.doesNotMatch(index, /href="https:\/\/research\.visionuniverse\.de\/insights\//, 'landing/news/index.html verlinkt noch in die App');
   for (const a of artikel.slice(0, 5)) assert.ok(index.includes(`href="/news/${a.slug}/"`) || index.includes(`href="../news/${a.slug}/"`), `landing/news/index.html verlinkt ${a.slug} nicht`);
 });
+
+test('IN-30 · Säulendiagramme: Höhe je Wert sichtbar (Owner 07.12.2026, alle Säulen gleich hoch war ein Fehler)', () => {
+  // Säule und Wert stehen in einer eigenen Spur, die die Resthöhe nimmt; stünde die Säule mit Prozenthöhe direkt neben
+  // Wert und Beschriftung, staucht Flexbox alle hohen Säulen auf dieselbe Höhe.
+  const app = read('insights/insights.css');
+  assert.match(app, /\.in-dia-spur\{flex:1 1 0;min-height:0;[^}]*position:relative/);
+  assert.match(app, /\.in-dia-saeule i\{position:absolute;bottom:0/);
+  const www = read('landing/web/news-artikel.css');
+  assert.match(www, /\.na-dia-spur\{flex:1 1 0;min-height:0;[^}]*position:relative/);
+  assert.match(www, /\.na-dia-sp i\{position:absolute;bottom:0/);
+  for (const a of loadArtikel().filter((x) => x.abschnitte.some((s) => s.diagramm))) {
+    const html = read(`insights/${a.slug}/index.html`);
+    if (html.includes('in-dia-saeule')) assert.match(html, /<div class="in-dia-saeule"><em class="in-dia-spur"><i /, `${a.slug}: Säule nicht in der Spur`);
+    const w = `landing/news/${a.slug}/index.html`;
+    if (fs.existsSync(w) && read(w).includes('na-dia-sp')) assert.match(read(w), /<div class="na-dia-sp"><em class="na-dia-spur"><i /, `${w}: Säule nicht in der Spur`);
+  }
+});
