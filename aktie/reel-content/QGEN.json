@@ -1,0 +1,50 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "QGEN",
+  "stand": "2026-12-06",
+  "hook": "Ein einziger *Tuberkulose-Test* bringt fast ein Viertel des Umsatzes.",
+  "satz": "Ein Anbieter von Laborausrüstung, der Geräte und Verbrauchsmaterial liefert, um Erbgut aus Proben zu gewinnen und für Tests und Forschung auszuwerten.",
+  "karte": "Werkzeuge für Gentests",
+  "bausteine": [
+    { "icon": "flask", "name": "Probenvorber." },
+    { "icon": "health", "name": "Diagnostik" },
+    { "icon": "search", "name": "Analyse" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Diagnostik", "icon": "health", "anteil": 38, "text": "Tests für Kliniken, etwa QuantiFERON gegen Tuberkulose. 803 Mio. $ Umsatz." },
+      { "name": "Probentechnik", "icon": "flask", "anteil": 32, "text": "Kits und Automaten, die Erbgut aus Blut oder Gewebe gewinnen. 661 Mio. $ Umsatz." },
+      { "name": "PCR", "icon": "chip", "anteil": 15, "text": "Geräte und Reagenzien, die Erbgut vervielfältigen und messen. 309 Mio. $ Umsatz." },
+      { "name": "Genomik/NGS", "icon": "search", "anteil": 12, "text": "Material für die Sequenzierung, also das Auslesen von Erbgut. 242 Mio. $ Umsatz." },
+      { "name": "Sonstiges", "icon": "dots", "anteil": 4, "text": "Weitere Produkte und Dienstleistungen. 75 Mio. $ Umsatz." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent vom Umsatz brachte 2025 der Tuberkulose-Test QuantiFERON?",
+    "antwort": 24,
+    "einheit": "%",
+    "text": "QuantiFERON brachte 2025 503 Mio. $ von 2.090 Mio. $ Umsatz, 11 % mehr als im Vorjahr."
+  },
+  "staerken": [
+    { "icon": "loop", "titel": "Wiederkehrendes Material", "kurz": "Geräte brauchen Nachschub.", "text": "Labore schaffen ein Gerät einmal an, brauchen aber für jede Probe neue Kits und Reagenzien. Das sorgt für laufenden Umsatz." },
+    { "icon": "health", "titel": "Starker Bluttest", "kurz": "QuantiFERON wuchs um 11 %.", "text": "Der Bluttest auf latente Tuberkulose brachte 2025 503 Mio. $ Umsatz, nach 454 Mio. $ im Vorjahr." },
+    { "icon": "pct", "titel": "Solide Marge", "kurz": "Rund 22 % operative Marge.", "text": "Von 2.090 Mio. $ Umsatz blieben 2025 465,9 Mio. $ operativer Gewinn." }
+  ],
+  "risiken": [
+    { "icon": "down", "titel": "Schwaches PCR-Geschäft", "kurz": "Viertes Quartal minus 9 %.", "text": "Der PCR-Umsatz fiel im vierten Quartal 2025 zu konstanten Wechselkursen um 9 % auf 78 Mio. $, vor allem bei Verbrauchsmaterial für Partner." },
+    { "icon": "users", "titel": "Starke Konkurrenz", "kurz": "Große Laborkonzerne im Markt.", "text": "In Diagnostik und Sequenzierung treten auch deutlich größere Anbieter auf. Preisdruck oder neue Verfahren können Anteile kosten." },
+    { "icon": "bank", "titel": "Forschungsbudgets", "kurz": "Labore sparen in Krisen.", "text": "Ein Teil der Kunden sind Universitäten und Pharmafirmen. Kürzen sie Forschungsgelder, bestellen sie weniger Material." }
+  ],
+  "quiz": {
+    "frage": "Was gewinnt Qiagen mit seinen Kits aus Blut- oder Gewebeproben?",
+    "optionen": ["Erbgut (DNA/RNA)", "Medikamente", "Impfstoffe"],
+    "richtig": 0,
+    "text": "Qiagen-Kits holen Erbgut aus Proben, damit Labore es testen und auslesen können. Probentechnik brachte 2025 661 Mio. $."
+  },
+  "belege": [
+    { "titel": "QIAGEN: Ergebnisse viertes Quartal und Gesamtjahr 2025 (6-K, Produktgruppen)", "url": "https://www.sec.gov/Archives/edgar/data/1015820/000101582026000003/exhibit9912025q4pressrelea.htm", "abgerufen": "2026-12-06" },
+    { "titel": "QIAGEN übertrifft Ausblick für Q4 2025 (Business Wire)", "url": "https://www.businesswire.com/news/home/20260204085226/en/QIAGEN-Exceeds-Q4-2025-Outlook-Driven-by-Growth-Pillars", "abgerufen": "2026-12-06" },
+    { "titel": "GenomeWeb: Qiagen-Umsatz im vierten Quartal steigt um 4 %", "url": "https://www.genomeweb.com/business-news/qiagen-q4-revenue-rises-4-percent-sample-tech-diagnostic-sales-growth", "abgerufen": "2026-12-06" }
+  ]
+}
