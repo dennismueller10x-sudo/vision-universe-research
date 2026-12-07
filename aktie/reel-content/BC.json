@@ -1,0 +1,48 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "BC",
+  "stand": "2026-12-06",
+  "hook": "Der Bootsbauer, der mit *Motoren* mehr umsetzt als mit Booten.",
+  "satz": "Ein US-Konzern für Freizeitboote: Mercury-Außenbordmotoren, Ersatzteile, Bootselektronik, eigene Bootsmarken und der Freedom Boat Club.",
+  "karte": "Motoren, Boote, Bootsclub",
+  "bausteine": [
+    { "icon": "gear", "name": "Motoren" },
+    { "icon": "box", "name": "Ersatzteile" },
+    { "icon": "drop", "name": "Boote" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Antriebe (Mercury)", "icon": "gear", "anteil": 38, "text": "Außenborder und Innenbordmotoren für über 900 Bootsbauer. 2,18 Mrd. $ Umsatz." },
+      { "name": "Boote", "icon": "drop", "anteil": 27, "text": "Eigene Bootsmarken und der Freedom Boat Club. 1,53 Mrd. $ Umsatz." },
+      { "name": "Motorteile und Zubehör", "icon": "box", "anteil": 21, "text": "Ersatzteile, Öle und Zubehör für Werkstätten und Händler. 1,22 Mrd. $ Umsatz." },
+      { "name": "Navico (Elektronik)", "icon": "chip", "anteil": 14, "text": "Echolote, Kartenplotter und Bordstrom für Boote und Wohnmobile. 800 Mio. $ Umsatz." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Motorteile und Zubehör bringen 21 % der Spartenumsätze. Wie viel vom bereinigten Spartengewinn?",
+    "antwort": 43,
+    "einheit": "%",
+    "text": "220,7 von 517,1 Mio. $ bereinigtem operativem Spartengewinn kamen 2025 aus Motorteilen und Zubehör."
+  },
+  "staerken": [
+    { "icon": "star", "titel": "Starke Motorenmarke", "kurz": "Mercury beliefert über 900 Werften.", "text": "Mercury verkauft Motoren an über 900 Bootsbauer, auch an fremde, und an mehr als 9.000 Händler und Werkstätten." },
+    { "icon": "loop", "titel": "Ersatzteile laufen weiter", "kurz": "Boote brauchen Wartung.", "text": "Auch wenn weniger neue Boote verkauft werden, brauchen vorhandene Boote Teile und Öl. Diese Sparte hatte 2025 eine operative Marge von 18 %." },
+    { "icon": "users", "titel": "Größter Bootsclub", "kurz": "Rund 440 Standorte.", "text": "Der Freedom Boat Club ist laut Brunswick das größte Bootsclub-Netz der Welt, mit über 60.000 Mitgliedschaften." }
+  ],
+  "risiken": [
+    { "icon": "down", "titel": "Verlust 2025", "kurz": "Abschreibung bei Navico.", "text": "2025 stand ein Nettoverlust von 137 Mio. $, vor allem wegen 334,5 Mio. $ Wertminderungen und Umbaukosten bei Navico." },
+    { "icon": "globe", "titel": "Zölle", "kurz": "Teurere Teile und Rohstoffe.", "text": "Zusätzliche Zölle haben 2025 die Gewinne in Antrieben, Ersatzteilen und Booten gedrückt." },
+    { "icon": "cal", "titel": "Teure Freizeitgüter", "kurz": "Boote kauft man nicht in der Krise.", "text": "Boote sind Luxusgüter. Bei schwacher Wirtschaft oder hohen Zinsen bestellen Händler und Käufer vorsichtiger, wie im ersten Halbjahr 2025." }
+  ],
+  "quiz": {
+    "frage": "Welche Brunswick-Sparte setzt am meisten um?",
+    "optionen": ["Boote", "Antriebe (Mercury)", "Navico"],
+    "richtig": 1,
+    "text": "Die Antriebe mit Mercury-Motoren brachten 2025 2,18 Mrd. $, die Boote 1,53 Mrd. $."
+  },
+  "belege": [
+    { "titel": "Brunswick: Jahresbericht 2025 (Form 10-K, Sparten und Risiken)", "url": "https://www.sec.gov/Archives/edgar/data/14930/000001493026000027/bcorp-20251231.htm", "abgerufen": "2026-12-06" },
+    { "titel": "SEC EDGAR: Brunswick Corporation, Einreichungen", "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0000014930&type=10-K", "abgerufen": "2026-12-06" }
+  ]
+}

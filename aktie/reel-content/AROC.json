@@ -1,0 +1,48 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "AROC",
+  "stand": "2026-12-06",
+  "hook": "Vermietet die *Kompressoren*, die Erdgas durch Amerikas Leitungen drücken.",
+  "satz": "Archrock vermietet und betreibt Erdgas-Kompressoren in den USA und wartet zusätzlich Anlagen, die den Kunden selbst gehören.",
+  "karte": "Erdgas-Kompressoren zur Miete",
+  "bausteine": [
+    { "icon": "gear", "name": "Kompressoren" },
+    { "icon": "key", "name": "Vermietung" },
+    { "icon": "loop", "name": "Wartung" }
+  ],
+  "segmente": {
+    "gj": 2025,
+    "einheit": "Mio. $",
+    "items": [
+      { "name": "Vertragsbetrieb", "icon": "gear", "umsatz": 1272.1, "gewinn": 928.9, "text": "Kompressoren samt Betrieb gegen laufende Gebühr. 1.272,1 Mio. $ Umsatz, 928,9 Mio. $ bereinigte Bruttomarge." },
+      { "name": "Wartungsdienste", "icon": "loop", "umsatz": 217.7, "gewinn": 51.4, "text": "Teile, Wartung und Überholung für kundeneigene Anlagen. 217,7 Mio. $ Umsatz, 51,4 Mio. $ bereinigte Bruttomarge." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Von 100 $ Mietumsatz: Wie viel bleibt nach den direkten Betriebskosten übrig?",
+    "antwort": 73,
+    "einheit": "$",
+    "text": "Die bereinigte Bruttomarge im Vertragsbetrieb lag 2025 bei 73 %: 928,9 Mio. $ von 1.272,1 Mio. $ Umsatz."
+  },
+  "staerken": [
+    { "icon": "gear", "titel": "Große Flotte", "kurz": "4,6 Mio. PS im Einsatz.", "text": "Ende 2025 waren 4,57 Mio. PS Kompressorleistung unter Vertrag, nach 4,23 Mio. PS ein Jahr zuvor." },
+    { "icon": "pct", "titel": "Hohe Auslastung", "kurz": "95,5 % der Flotte unter Vertrag.", "text": "Fast die ganze verfügbare Leistung war Ende 2025 vermietet. Leerstehende Maschinen kosten Geld, deshalb zählt dieser Wert." },
+    { "icon": "bolt", "titel": "Fokus auf große Anlagen", "kurz": "Auch mit Elektromotor-Antrieb.", "text": "Archrock investiert vor allem in große Kompressoren über 1.000 PS, angetrieben von Gas- oder Elektromotoren, und verkauft kleinere ältere Einheiten." }
+  ],
+  "risiken": [
+    { "icon": "drop", "titel": "Abhängig vom Erdgas", "kurz": "Weniger Förderung, weniger Bedarf.", "text": "Die Nachfrage hängt an der US-Erdgasförderung. Sinkende Preise oder weniger Bohrungen können die Mietnachfrage drücken." },
+    { "icon": "bank", "titel": "Hohe Schulden", "kurz": "2,4 Mrd. $ langfristige Schulden.", "text": "Ende 2025 hatte Archrock 2,4 Mrd. $ langfristige Schulden, unter anderem aus Zukäufen (TOPS 2024, NGCS 2025). Zinsen belasten den Gewinn." },
+    { "icon": "users", "titel": "Fachkräfte knapp", "kurz": "Wartungsgeschäft braucht Personal.", "text": "Das Management nannte die Verfügbarkeit von Arbeitskräften als Bremse für das Wachstum der Wartungsdienste." }
+  ],
+  "quiz": {
+    "frage": "Wie viel Kompressorleistung hatte Archrock Ende 2025 unter Vertrag?",
+    "optionen": ["46.000 PS", "460.000 PS", "4,6 Mio. PS"],
+    "richtig": 2,
+    "text": "Rund 4,6 Mio. PS (genau 4,57 Mio.) bei einer Auslastung von 95,5 %."
+  },
+  "belege": [
+    { "titel": "Archrock: Ergebnisse viertes Quartal und Gesamtjahr 2025 (SEC, Form 8-K, Exhibit 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/1389050/000138905026000006/aroc-20260224xex99d1.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Archrock: Jahresbericht 2025 (SEC, Form 10-K)", "url": "https://www.sec.gov/Archives/edgar/data/1389050/000138905026000009/aroc-20251231x10k.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Archrock: Mitschrift der Telefonkonferenz zum vierten Quartal 2025 (Motley Fool)", "url": "https://www.fool.com/earnings/call-transcripts/2026/02/25/archrock-aroc-q4-2025-earnings-call-transcript/", "abgerufen": "2026-12-06" }
+  ]
+}
