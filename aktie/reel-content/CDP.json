@@ -1,0 +1,47 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "CDP",
+  "stand": "2026-12-06",
+  "hook": "Der Vermieter, dessen wichtigste Mieter beim *Militär* arbeiten.",
+  "satz": "Ein Immobilienfonds (REIT), der Büros und Rechenzentrums-Hüllen direkt an US-Militärstandorten an Regierung und Rüstungsfirmen vermietet.",
+  "karte": "Vermieter für Verteidigung",
+  "bausteine": [
+    { "icon": "building", "name": "Gebäude" },
+    { "icon": "shield", "name": "Verteidigung" },
+    { "icon": "cloud", "name": "Rechenzentren" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Mieten", "icon": "building", "anteil": 93, "text": "Mieteinnahmen aus 207 Objekten mit 25,1 Mio. Quadratfuß. 714,2 Mio. $." },
+      { "name": "Bau und Services", "icon": "gear", "anteil": 6, "text": "Bauaufträge und Dienstleistungen, meist für Mieter. 42,1 Mio. $." },
+      { "name": "Sonstiges", "icon": "dots", "anteil": 1, "text": "Weitere Erlöse aus den Immobilien. 7,7 Mio. $." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent des Mietgewinns (NOI) kamen 2025 aus der Region Fort Meade/Baltimore-Washington?",
+    "antwort": 48,
+    "einheit": "%",
+    "text": "212,4 von 445,6 Mio. $ Ergebnis aus Immobilien stammten 2025 aus dem Gebiet Fort Meade/BW-Korridor."
+  },
+  "staerken": [
+    { "icon": "lock", "titel": "Fast voll vermietet", "kurz": "96,5 % der Defense-Flächen vermietet.", "text": "Ende 2025 waren 96,5 % der Defense/IT-Flächen vermietet. Mieter brauchen oft Sicherheitsausbauten, die ein Umzug teuer macht." },
+    { "icon": "pin", "titel": "Nähe zu Stützpunkten", "kurz": "Gebäude an wichtigen Militärstandorten.", "text": "Die Objekte liegen nahe an oder sogar auf Standorten der US-Regierung, etwa Fort Meade, Redstone Arsenal oder Lackland." },
+    { "icon": "cloud", "titel": "Rechenzentrums-Hüllen", "kurz": "Komplett vermietet.", "text": "33 Gebäude-Hüllen für Rechenzentren, teils in Gemeinschaftsunternehmen, waren Ende 2025 zu 100 % vermietet." }
+  ],
+  "risiken": [
+    { "icon": "bank", "titel": "Abhängig vom Staat", "kurz": "Regierung und Rüstung als Mieter.", "text": "Mieter sind vor allem die US-Regierung und Rüstungsfirmen. Kürzungen oder Verzögerungen im Verteidigungshaushalt treffen die Nachfrage." },
+    { "icon": "pin", "titel": "Klumpen in einer Region", "kurz": "Fast die Hälfte aus einem Gebiet.", "text": "Rund 48 % des Immobilienergebnisses kommen aus dem Gebiet Fort Meade/BW-Korridor. Ändert sich dort etwas, wirkt es stark." },
+    { "icon": "pct", "titel": "Zinsen", "kurz": "Immobilien brauchen Kredite.", "text": "Neubauten und Käufe werden teils mit Schulden bezahlt. Höhere Zinsen verteuern die Finanzierung und drücken das Ergebnis." }
+  ],
+  "quiz": {
+    "frage": "Wie viel der Defense/IT-Flächen waren Ende 2025 vermietet?",
+    "optionen": ["Rund 75 %", "Rund 85 %", "Rund 97 %"],
+    "richtig": 2,
+    "text": "96,5 % der Defense/IT-Flächen waren Ende 2025 vermietet, die Rechenzentrums-Hüllen sogar zu 100 %."
+  },
+  "belege": [
+    { "titel": "COPT Defense: Ergebnisse Gesamtjahr 2025 (Pressemitteilung, Exhibit 99.1)", "url": "https://investors.copt.com/financial-information/sec-filings/content/0000860546-26-000007/cdp12312025ex991.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Business Wire: COPT Defense Reports Strong Full Year 2025 Results", "url": "https://www.businesswire.com/news/home/20260205614011/en/COPT-Defense-Reports-Strong-Full-Year-2025-Results", "abgerufen": "2026-12-06" }
+  ]
+}

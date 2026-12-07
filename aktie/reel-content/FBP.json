@@ -1,0 +1,49 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "FBP",
+  "stand": "2026-12-06",
+  "hook": "Eine Bank, die fast ihr ganzes Geld mit *Zinsen* verdient.",
+  "satz": "Bankkonzern aus Puerto Rico mit Krediten, Konten und Karten für Privatleute und Firmen, auch in Florida und auf den Jungferninseln.",
+  "karte": "Großbank in Puerto Rico",
+  "bausteine": [
+    { "icon": "bank", "name": "Kredite" },
+    { "icon": "wallet", "name": "Einlagen" },
+    { "icon": "card", "name": "Karten" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Zinserträge", "icon": "pct", "anteil": 89, "text": "Zinsen aus Krediten und Wertpapieren. 1.123 Mio. $ im Jahr 2025, vor Zinskosten." },
+      { "name": "Karten und Zahlungen", "icon": "card", "anteil": 4, "text": "Gebühren aus Kredit- und Debitkarten und der Zahlungsabwicklung. 47 Mio. $." },
+      { "name": "Kontogebühren", "icon": "wallet", "anteil": 3, "text": "Gebühren für Einlagenkonten. 39 Mio. $." },
+      { "name": "Hypothekengeschäft", "icon": "home", "anteil": 1, "text": "Erträge aus Vergabe und Verwaltung von Hauskrediten. 14 Mio. $." },
+      { "name": "Sonstiges", "icon": "dots", "anteil": 2, "text": "Übrige Erträge, zusammen 31 Mio. $." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Von 100 $ Zinseinnahmen: Wie viel zahlte die Bank 2025 selbst an Zinsen?",
+    "antwort": 23,
+    "einheit": "$",
+    "text": "254 Mio. $ Zinskosten bei 1.123 Mio. $ Zinserträgen. Übrig blieben 869 Mio. $ Zinsüberschuss."
+  },
+  "staerken": [
+    { "icon": "chart", "titel": "Rekordgewinn", "kurz": "344,9 Mio. $ im Jahr 2025.", "text": "Der Gewinn stieg 2025 auf 344,9 Mio. $ nach 298,7 Mio. $ im Vorjahr. Die Rendite auf das Vermögen lag bei 1,81 %." },
+    { "icon": "pct", "titel": "Hohe Zinsmarge", "kurz": "4,68 % im vierten Quartal.", "text": "Die Nettozinsmarge, also was die Bank zwischen Kredit- und Einlagenzinsen verdient, stieg im vierten Quartal 2025 auf 4,68 %." },
+    { "icon": "gear", "titel": "Schlanke Kosten", "kurz": "Effizienzquote unter 50 %.", "text": "Im vierten Quartal 2025 lag die Effizienzquote bei 49,33 %: Für 100 $ Erträge fielen gut 49 $ Kosten an." }
+  ],
+  "risiken": [
+    { "icon": "pin", "titel": "Abhängig von Puerto Rico", "kurz": "Eine Inselwirtschaft trägt viel.", "text": "Der größte Teil von Krediten und Einlagen stammt aus Puerto Rico. Wirtschaftliche oder politische Probleme dort treffen die Bank direkt." },
+    { "icon": "drop", "titel": "Wirbelstürme", "kurz": "Naturkatastrophen in der Karibik.", "text": "Puerto Rico, Florida und die Jungferninseln liegen in einem Hurrikangebiet. Schwere Stürme können Kreditnehmer und Filialen treffen." },
+    { "icon": "card", "titel": "Kreditausfälle", "kurz": "86 Mio. $ Vorsorge für Kredite.", "text": "Für mögliche Kreditausfälle legte die Bank 2025 rund 86 Mio. $ zurück, mehr als die 63 Mio. $ im Vorjahr." }
+  ],
+  "quiz": {
+    "frage": "Wo sitzt First BanCorp?",
+    "optionen": ["Florida", "Puerto Rico", "Kuba"],
+    "richtig": 1,
+    "text": "First BanCorp kommt aus Puerto Rico und ist auch in Florida und auf den Jungferninseln tätig."
+  },
+  "belege": [
+    { "titel": "First BanCorp: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung, PDF)", "url": "https://s29.q4cdn.com/196528818/files/doc_financials/2025/q4/Press-Release-Q42025-vFinal.pdf", "abgerufen": "2026-12-06" },
+    { "titel": "Business Wire: First BanCorp Announces Earnings for the Quarter and Year Ended December 31, 2025", "url": "https://www.businesswire.com/news/home/20260127184155/en/First-BanCorp.-Announces-Earnings-for-the-Quarter-and-Year-Ended-December-31-2025", "abgerufen": "2026-12-06" }
+  ]
+}
