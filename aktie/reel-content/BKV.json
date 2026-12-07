@@ -1,0 +1,48 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "BKV",
+  "stand": "2026-12-06",
+  "hook": "Ein Gasförderer, der CO₂ wieder *unter die Erde* pumpt.",
+  "satz": "Ein Erdgasförderer aus Texas mit Schwerpunkt im Barnett Shale, der eigene Leitungen, Anteile an Gaskraftwerken und Projekte zur CO₂-Speicherung betreibt.",
+  "karte": "Erdgas, Strom und CO₂-Speicher",
+  "bausteine": [
+    { "icon": "bolt", "name": "Erdgas" },
+    { "icon": "antenna", "name": "Kraftwerke" },
+    { "icon": "leaf", "name": "CO₂-Speicher" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Erdgas", "icon": "bolt", "anteil": 67, "text": "675,1 Mio. $ aus dem Verkauf von Erdgas, vor allem aus dem Barnett Shale in Texas." },
+      { "name": "Flüssiggase (NGL)", "icon": "drop", "anteil": 17, "text": "173,1 Mio. $ aus Ethan, Propan und anderen Gasflüssigkeiten." },
+      { "name": "Preisabsicherung", "icon": "shield", "anteil": 10, "text": "105,1 Mio. $ Gewinn aus Absicherungsgeschäften auf den Gaspreis." },
+      { "name": "Sonstiges", "icon": "dots", "anteil": 5, "text": "Öl, Leitungen, Handel und Steuergutschriften für gespeichertes CO₂." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent der Förderung 2025 waren Erdgas (ohne Flüssiggase und Öl)?",
+    "antwort": 80,
+    "einheit": "%",
+    "text": "Rund 80 %: 242,9 Mrd. Kubikfuß Erdgas von 305,0 Mrd. Kubikfuß Gasäquivalent insgesamt."
+  },
+  "staerken": [
+    { "icon": "loop", "titel": "Alles aus einer Hand", "kurz": "Förderung, Leitungen, Strom, CO₂.", "text": "BKV fördert Gas, transportiert es teils durch eigene Leitungen und ist an den Gaskraftwerken in Temple, Texas, beteiligt. So behält BKV mehrere Stufen der Kette selbst in der Hand." },
+    { "icon": "leaf", "titel": "CO₂-Speicherung", "kurz": "Erstes Projekt seit 2023 in Betrieb.", "text": "Seit November 2023 pumpt BKV CO₂ in den Boden und erhält dafür US-Steuergutschriften, 2025 rund 11,8 Mio. $." },
+    { "icon": "building", "titel": "Zukäufe im Barnett", "kurz": "Bedrock-Kauf im September 2025.", "text": "BKV hat Förderflächen von Devon, Exxon und zuletzt Bedrock übernommen und ist im Barnett Shale breit aufgestellt." }
+  ],
+  "risiken": [
+    { "icon": "down", "titel": "Schwankender Gaspreis", "kurz": "Der Umsatz hängt am Erdgaspreis.", "text": "Der erzielte Gaspreis im Barnett lag 2024 bei 1,87 $ und 2025 bei 2,91 $ je tausend Kubikfuß. Solche Sprünge bewegen Umsatz und Gewinn stark." },
+    { "icon": "bolt", "titel": "Kraftwerke ohne Langfristvertrag", "kurz": "Strompreise schwanken.", "text": "Für die Temple-Kraftwerke gibt es laut Bericht keine langfristigen Stromabnahmeverträge. Die Erlöse hängen am Strommarkt in Texas." },
+    { "icon": "eye", "titel": "Schwäche bei Kontrollen", "kurz": "Mangel in der Finanzkontrolle.", "text": "Im Jahresbericht 2025 meldet BKV eine wesentliche Schwäche in der internen Kontrolle der Finanzberichterstattung, die behoben werden muss." }
+  ],
+  "quiz": {
+    "frage": "In welchem Bundesstaat liegt das wichtigste Fördergebiet von BKV?",
+    "optionen": ["Texas", "Alaska", "Florida"],
+    "richtig": 0,
+    "text": "Im Barnett Shale bei Fort Worth, Texas. Dort entstanden 2025 rund 89 % der Förderung."
+  },
+  "belege": [
+    { "titel": "BKV Corporation: Jahresbericht 2025 (Form 10-K, Umsatzarten und Förderung)", "url": "https://www.sec.gov/Archives/edgar/data/1838406/000162828026015661/bkv-20251231.htm", "abgerufen": "2026-12-06" },
+    { "titel": "BKV Corporation: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung)", "url": "https://ir.bkv.com/news-events/latest-news/detail/226/bkv-corporation-reports-fourth-quarter-and-full-year-2025-results", "abgerufen": "2026-12-06" }
+  ]
+}
