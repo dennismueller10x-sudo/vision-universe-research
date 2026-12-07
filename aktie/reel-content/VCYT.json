@@ -1,0 +1,48 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "VCYT",
+  "stand": "2026-12-06",
+  "hook": "Ein Labor, das an Gewebeproben liest, ob ein Krebs *gefährlich* ist.",
+  "satz": "Ein US-Diagnostikunternehmen, das in eigenen Laboren Gentests auf Krebs auswertet, vor allem bei Prostata- und Schilddrüsenkrebs.",
+  "karte": "Gentests für Krebsdiagnosen",
+  "bausteine": [
+    { "icon": "flask", "name": "Gentests" },
+    { "icon": "health", "name": "Krebsdiagnose" },
+    { "icon": "building", "name": "Eigene Labore" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Decipher (Prostata)", "icon": "health", "anteil": 60, "text": "Test, der zeigt, wie aggressiv ein Prostatakrebs ist. 310,7 Mio. $ Umsatz, plus 27 %." },
+      { "name": "Afirma (Schilddrüse)", "icon": "search", "anteil": 33, "text": "Test, der bei unklaren Schilddrüsenknoten hilft, unnötige Operationen zu vermeiden. 172,9 Mio. $ Umsatz." },
+      { "name": "Übrige Tests, Pharma", "icon": "dots", "anteil": 6, "text": "Weitere Tests, Produkte und Dienste für Pharmafirmen." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent des Umsatzes kamen 2025 allein aus dem Prostatakrebs-Test Decipher?",
+    "antwort": 60,
+    "einheit": "%",
+    "text": "310,7 von 517,1 Mio. $ Umsatz kamen 2025 aus Decipher, also rund 60 %."
+  },
+  "staerken": [
+    { "icon": "up", "titel": "Wachsende Testzahlen", "kurz": "Decipher-Tests +21 % im Q4.", "text": "Im vierten Quartal 2025 wurden rund 27.200 Decipher-Tests ausgewertet, 21 % mehr als ein Jahr zuvor. Afirma legte um 12 % zu." },
+    { "icon": "chart", "titel": "Profitabel", "kurz": "57,8 Mio. $ operativer Gewinn.", "text": "Veracyte erzielte 2025 bei 517,1 Mio. $ Umsatz einen operativen Gewinn von 57,8 Mio. $ und einen Nettogewinn von 66,4 Mio. $." },
+    { "icon": "up", "titel": "Testumsatz wächst", "kurz": "493,2 Mio. $, plus 18 %.", "text": "Der Umsatz mit Tests stieg 2025 um 18 % auf 493,2 Mio. $. Decipher wuchs dabei um 27 %, Afirma um 9 %." }
+  ],
+  "risiken": [
+    { "icon": "dollar", "titel": "Abhängig von Erstattung", "kurz": "Kassen und Medicare zahlen.", "text": "Den Großteil der Testpreise zahlen Krankenversicherer und das staatliche Medicare. Kürzen sie die Erstattung, sinkt der Umsatz je Test." },
+    { "icon": "lock", "titel": "Zwei Tests tragen alles", "kurz": "93 % aus Decipher und Afirma.", "text": "Fast der gesamte Umsatz hängt an zwei Tests. Ein besserer Konkurrenztest oder neue Leitlinien würden das Geschäft stark treffen." },
+    { "icon": "scale", "titel": "Regulierung von Labortests", "kurz": "Regeln für Labortests ändern sich.", "text": "In den USA ist umstritten, wie streng Labortests staatlich geprüft werden müssen. Neue Vorgaben könnten Zulassungen teurer machen." }
+  ],
+  "quiz": {
+    "frage": "Wobei hilft der Test Afirma?",
+    "optionen": ["Hautkrebs", "Schilddrüsenknoten", "Herzinfarkt"],
+    "richtig": 1,
+    "text": "Afirma hilft bei unklaren Schilddrüsenknoten. 2025 brachte er 172,9 Mio. $ Umsatz."
+  },
+  "belege": [
+    { "titel": "Veracyte: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung)", "url": "https://investor.veracyte.com/node/17281", "abgerufen": "2026-12-06" },
+    { "titel": "Business Wire: Veracyte Announces Fourth Quarter and Full Year 2025 Financial Results", "url": "https://www.businesswire.com/news/home/20260225137453/en", "abgerufen": "2026-12-06" },
+    { "titel": "Zacks: Veracyte Q4 Earnings Beat Estimates, Revenues Grow Y/Y", "url": "https://www.zacks.com/stock/news/2876043/veracyte-q4-earnings-beat-estimates-revenues-grow-yy-stock-rises", "abgerufen": "2026-12-06" }
+  ]
+}
