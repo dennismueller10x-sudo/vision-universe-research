@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="dark" data-theme-mode="dark" data-vu-tabs="inhalt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="data:,">
+<title>Reports — Vision Universe®</title>
+<meta name="description" content="Eigene Aktienlisten und Ranglisten in einem Satz zusammenstellen und als PDF sichern – mit Vision Universe® Reports.">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<link rel="stylesheet" href="/reports/pdf.css?v=1">
+<link rel="stylesheet" href="/reports/app.css?v=1">
+</head>
+<body class="rp"><vu-navigation theme="dark" no-preview></vu-navigation><script src="/assets/site-navigation.js"></script>
+<main class="ph" id="rp-main">
+  <div id="screen"></div>
+  <div class="sheetbg" id="sheetbg"></div>
+  <div class="sheet" id="sheet" role="dialog" aria-label="Auswahl"></div>
+  <div id="toast" role="status"></div>
+  <div id="dev" aria-hidden="true"><div class="dv"><i></i><i></i><i></i></div><b>Dein Report wird gesetzt …</b></div>
+</main>
+<aside id="pdf" aria-label="PDF-Vorschau"></aside>
+<noscript><p style="padding:24px">Reports benötigt JavaScript.</p></noscript>
+<script src="/quant/engines/fx/currency-registry.js"></script>
+<script src="/quant/engines/fx/money-format.js"></script>
+<script src="/reports/data/data.js"></script>
+<script src="/reports/core.js?v=1"></script>
+<script src="/reports/app.js?v=1"></script>
+</body>
+</html>

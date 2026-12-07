@@ -122,6 +122,17 @@
       "Liste der Börse für Aktien mit anhaltenden Lieferausfällen bei Leerverkäufen (Stand " + dateDe(sd.threshold.date) + ")."]);
     return r.map(function (x) { return '<div class="k-row" style="align-items:flex-start;flex-direction:column;gap:2px"><div class="k-fl k-g8" style="width:100%"><b class="k-sm k-f1">' + x[0] + '</b><span class="k-sm k-b7" style="text-align:right">' + esc(x[1]) + "</span></div>" + (explain ? '<p class="k-xs k-mut">' + esc(x[2]) + "</p>" : "") + "</div>"; }).join("");
   }
+  /* Short-Druck: ein Wert 0–99 (Rang), mit Balken; im Fenster mit den vier Bausteinen. */
+  var SP_PARTS = [["q", "Short-Quote"], ["d", "Days to Cover"], ["g", "Veränderung zum Stichtag davor"], ["v", "Short-Anteil am Umsatz (Ø 20 Tage)"]];
+  function pressureHtml(sd, explain) {
+    var p = sd.pressure;
+    if (!p) return "";
+    return '<div class="k-mt12" id="ak-short-pressure"><div class="k-fl k-g8" style="align-items:center"><b class="k-sm k-f1">Short-Druck</b><span class="k-num" style="font-size:22px">' + p.score + '</span><span class="k-xs k-mut k-b7">von 100</span>' + tonePill(p.word, "mid", ";align-self:center") + '</div><div class="k-bar l k-mt4" style="height:8px"><i style="width:' + Math.max(2, p.score) + '%"></i></div>' +
+      (explain ? '<p class="k-xs k-mut k-mt4">Höher als rund ' + p.score + ' % der US-Aktien mit Short-Daten. Bausteine als Rang 0–100:</p>' + SP_PARTS.filter(function (x) { return isNum(p.parts[x[0]]); }).map(function (x) {
+        var v = Math.round(p.parts[x[0]] * 100);
+        return '<div class="k-fl k-g8 k-mt4 k-sm"><span class="k-f1">' + x[1] + '</span><span class="k-b7" style="width:32px;text-align:right">' + v + '</span><div class="k-bar" style="height:6px;width:90px;align-self:center"><i style="width:' + Math.max(2, v) + '%"></i></div></div>';
+      }).join("") : "") + "</div>";
+  }
   function shortHead(sd) {
     return sd.pct != null
       ? '<div class="k-fl k-g10 k-mt4" style="align-items:center;flex-wrap:wrap"><span class="k-num" style="font-size:38px">' + num(sd.pct, 1) + " %</span>" + (sd.level ? tonePill(sd.level.word, "mid") : "") + '</div><div class="k-xs k-mut k-b7">der ausstehenden Aktien · Stichtag ' + esc(dateDe(sd.siDate)) + "</div>"
@@ -213,11 +224,11 @@
     },
     short: function (v) {
       var sd = v.shortData;
-      return '<div class="k-fl k-g10"><h2 class="k-f1" style="font-size:24px">Leerverkäufe</h2>' + xbtn() + "</div>" + shortHead(sd) +
+      return '<div class="k-fl k-g10"><h2 class="k-f1" style="font-size:24px">Leerverkäufe</h2>' + xbtn() + "</div>" + shortHead(sd) + pressureHtml(sd, true) +
         (sd.history.length > 1 ? '<div class="k-mt12 ak-bars">' + D.bars(sd.history.map(function (p) { return p[1]; }), 358, 90) + '</div><div class="k-fl k-sb k-xs k-mut k-b7 k-mt4"><span>' + esc(F.dateShort(sd.history[0][0])) + "</span><span>" + esc(F.dateShort(sd.history[sd.history.length - 1][0])) + "</span></div>" : "") +
         '<div class="k-mt8">' + shortRows(sd, true) + "</div>" +
         '<p class="k-xs k-mut k-mt12">Short-Quote: offene Short-Position geteilt durch die ausstehenden Aktien' + (sd.sharesBase ? " (" + mio(sd.sharesBase.sh) + " laut Bericht zum " + esc(dateDe(sd.sharesBase.end)) + ")" : "") +
-        ". Einordnung der Höhe: unter 5 % gering, ab 5 % erhöht, ab 10 % hoch, ab 20 % sehr hoch. Angaben Dritter (FINRA, Nasdaq, NYSE). Beschreibung, keine Empfehlung.</p>";
+        ". Einordnung der Höhe: unter 5 % gering, ab 5 % erhöht, ab 10 % hoch, ab 20 % sehr hoch." + (sd.pressure ? " Short-Druck: gewichtete Bausteine (Quote 40 %, Days to Cover 30 %, Veränderung 20 %, Umsatzanteil 10 %), als Rang unter allen US-Aktien mit Quote und Days to Cover; ab 75 hoch, ab 90 sehr hoch. Er ist kein Quant-Faktor und fließt in keinen Gesamtwert ein." : "") + " Angaben Dritter (FINRA, Nasdaq, NYSE). Beschreibung, keine Empfehlung.</p>";
     },
     hinweise: function (v) {
       var rows = [["Kurse", v.asOf.kurs ? "Schluss " + F.dateShort(v.asOf.kurs) + v.asOf.kurs.slice(0, 4) : null], ["Geschäftszahlen", v.asOf.zahlen ? "Pflichtmeldungen bis " + F.dateShort(v.asOf.zahlen) : null],
@@ -313,7 +324,7 @@
   function shortHtml(v) {
     var sd = v.shortData;
     if (!sd) return "";
-    return sh("Leerverkäufe", "Erklärung", 'data-ak-sheet="short"') + '<div class="k-px"><button type="button" class="k-tile k-tap" data-ak-sheet="short" aria-haspopup="dialog" style="width:100%;text-align:left;display:block" id="ak-short"><div class="k-eb">Short-Quote</div>' + shortHead(sd) +
+    return sh("Leerverkäufe", "Erklärung", 'data-ak-sheet="short"') + '<div class="k-px"><button type="button" class="k-tile k-tap" data-ak-sheet="short" aria-haspopup="dialog" style="width:100%;text-align:left;display:block" id="ak-short"><div class="k-eb">Short-Quote</div>' + shortHead(sd) + pressureHtml(sd, false) +
       (sd.history.length > 1 ? '<div class="k-mt8 ak-bars">' + D.bars(sd.history.map(function (p) { return p[1]; }), 374, 70) + "</div>" : "") + '<div class="k-mt8">' + shortRows(sd, false) + '</div><p class="k-xs k-mut k-mt8">Angaben Dritter (FINRA, Börsen). Keine Empfehlung.</p></button></div>';
   }
   function poster(c) {

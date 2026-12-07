@@ -45,6 +45,22 @@
       return url.pathname + url.search + url.hash;
     } catch (_) { return '/'; }
   }
+  // Kurzlebige 502/503/504 vom Rand, meist in den Minuten nach einer Pages-Auslieferung (Befund 07.12.2026: 59 % der 503
+  // bis 5 min danach). Der Inhalt wird dann hoechstens zweimal nachgeladen (1,5 s, dann 4 s), erst danach erscheint die
+  // Meldung. 401/403/404, andere Status und Netzfehler werden nicht wiederholt.
+  var RETRY_MS = [1500, 4000];
+  function transient(status) { return status === 502 || status === 503 || status === 504; }
+  function wait(ms) { return new Promise(function (resolve) { setTimeout(resolve, ms); }); }
+  async function loadContent(url) {
+    for (var attempt = 0; ; attempt++) {
+      // Die Inhalts-URL traegt den Inhalts-Hash (?v=...): ein neuer Stand ist eine neue URL.
+      // Ohne no-cache kommt ein wiederholter Aufruf aus dem Browser-Cache statt per Roundtrip.
+      var response = await fetch(url);
+      if (response.ok) return response.text();
+      if (!transient(response.status) || attempt >= RETRY_MS.length) throw Error('Page unavailable');
+      await wait(RETRY_MS[attempt]);
+    }
+  }
   async function openPage() {
     if (route === '/__research/login') {
       location.replace(localTarget(new URLSearchParams(location.search).get('next')));
@@ -52,11 +68,7 @@
     }
     gate.hidden = true;
     try {
-      // Die Inhalts-URL traegt den Inhalts-Hash (?v=...): ein neuer Stand ist eine neue URL.
-      // Ohne no-cache kommt ein wiederholter Aufruf aus dem Browser-Cache statt per Roundtrip.
-      var response = await fetch(loader.getAttribute('data-content'));
-      if (!response.ok) throw Error('Page unavailable');
-      var html = await response.text();
+      var html = await loadContent(loader.getAttribute('data-content'));
       // Keep the original URL, query, hash, relative asset URLs and script order.
       // Only the original document now parses/renders; no app code ran before access.
       document.open();

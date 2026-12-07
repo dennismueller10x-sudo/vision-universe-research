@@ -503,7 +503,40 @@ externen Inhalten und einem Aufbau, der sich nach dem Tag richtet. Der Lauf verb
   Instagram-Slides (`social.mjs`) und Kurzbericht an den Owner. Owner-Regeln: keine Empfehlung, keine Kursprognose, kein
   Kleingedrucktes auf Grafiken, X-Inhalte von Produkt-Neuigkeiten (z. B. FSD) gehören in News, nicht ins Marktbriefing.
 
-## 9. Unternehmens-Reel der Aktienseite
+## 11. Reports: eigene Listen als PDF (Modul `/reports/`)
+
+Owner 06.12.2026: Der Kunde stellt Listen und Ranglisten selbst zusammen und sichert sie als PDF im Heft-Design. Live unter
+`/reports/` (Menü „Finden und vorsorgen“, Kopf „Reports“, Karte auf Home `/willkommen/`, Zugang free). Nicht zu verwechseln mit
+den redaktionellen **Aktienreports** unter `/insights/reports/` (Abschnitt 8). Konzept, Entwürfe und Präsentation:
+`docs/design/report-studio-2026-12/`.
+
+| Teil | Ort |
+|---|---|
+| Seite, Oberfläche, Stile | `reports/index.html`, `reports/app.js`, `reports/app.css` (feste Fläche zwischen Kopf und unterem Rand, Rahmen von `assets/site-navigation.js`) |
+| Rechenkern und PDF-Seiten | `reports/core.js`, `reports/pdf.css` (alle Regeln nur in `#pdf`) |
+| Datenstand | `products/reports/producer/build-data.mjs` → `/reports/data/data.js` und `status.json`; entsteht im Release-Bau (`scripts/vu2/build-release.mjs`) aus dem Screener-Universum desselben Baus, `discover/data/rows/US_REAL` und `quant/data/market/discover-series`; nie committet (`.gitignore`) |
+| Tests | `products/reports/tests/reports.test.mjs` (RP-1 bis RP-4) |
+
+Regeln:
+- **Ein Report ist ein Rezept**, keine Datei: Ort (alle US-Aktien, S&P 500, Nasdaq-100, Dow Jones, Watchlist, Discover-Reihe,
+  Thema), Bedingungen mit Stärke, Blickwinkel, Anzahl, Titel. Es steht im Link (`#/r/…` Report, `#/b/…` Bauen, `#/p/…` PDF).
+  Gerechnet wird im Browser auf dem gemeinsamen Datenstand des Abends; je Kunde wird nichts gespeichert außer der Einstellung
+  („Meine Reports“ liegen im Gerät; die Watchlist ist dieselbe Liste wie in Discover und Screener, `vu-discover-watchlist-v1`).
+- **Umfang:** US-Aktien ab 300 Mio. $ Börsenwert mit Kurs (hält die Datei klein und Zerrwerte von Kleinstwerten draußen).
+- **Eigene Rechnung, so beschriftet:** „KGV/KUV vor einem Jahr“ = Kennzahl × (1 + Wachstum TTM) / (1 + Kurs 1 Jahr), ohne
+  Veränderung der Aktienzahl, nur bei Wachstum zwischen −75 % und +300 %. Der exakte Wert aus Berichts- und Kurshistorie ist ein
+  eigener PR im Screener-Erzeuger (Vorher/Nachher).
+- **Kein Quant-Gesamtwert**, solange `factorPublication.compositeAllowed` falsch ist; es gibt Bedingungen für Einzelfaktoren.
+- **Kurse nur als Form:** je Aktie 32 Punkte zwischen Tief und Hoch eines Jahres, ohne Skala und ohne Kursniveau (Abschnitt 8,
+  Tiingo-Kursniveaus nicht weitergeben).
+- **Wortwahl** nach `docs/legal/WORTWAHL.md`: Trefferliste nach eingestellten Regeln, keine Empfehlung; Test RP-4.
+- Fehlt der Datenstand (Erzeuger im Release-Bau gescheitert), zeigt die Seite eine Meldung; der Bau der übrigen Seite läuft weiter.
+
+Offen: „Meine Reports“ ins Konto (wie die Watchlist), Knopf „Als Report“ an Discover-Reihen, Kennzahlen aus
+`screener/engine/fields.js` statt der eigenen Liste in `core.js`, Report-Abo per E-Mail (Pro). Vor einer Weitergabe der PDFs
+außerhalb der App klären: Firmenlogos im PDF (Rechte).
+
+## 12. Unternehmens-Reel der Aktienseite
 
 Owner 06.12.2026: jede Aktie bekommt eine Tiefenanalyse zum Durchtippen (`/aktie/#/<T>/reel`, Einstieg unter dem Chart der
 Aktienseite). Aufbau wie ein Reel: vollflächige Szenen, die von selbst weiterlaufen, Tippen rechts weiter, links zurück;

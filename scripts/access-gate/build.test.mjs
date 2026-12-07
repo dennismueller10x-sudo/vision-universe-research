@@ -128,3 +128,46 @@ test('public prefixes (Insights) stay readable without the mask; everything else
     }
   } finally { await rm(output, {recursive: true, force: true}); }
 });
+
+/* Zugangsmaske laedt den Inhalt bei 502/503/504 nach (Steuerung 07.12.2026): hoechstens zweimal, nach 1,5 s und 4 s; erst danach
+   die Meldung. 401/403/404 und andere Status nie. Die Maske laeuft hier in einer VM mit nachgebauter Seite und gefaelschtem fetch. */
+async function runGate(statuses) {
+  const {runInNewContext} = await import('node:vm');
+  const password = 'test-' + randomBytes(8).toString('hex');
+  const config = verificationFor(password), state = accessStateFor(password);
+  const calls = [], waits = [], written = [];
+  const el = (extra = {}) => ({hidden: false, textContent: '', ...extra});
+  const gate = el(), error = el({hidden: true}), button = el({disabled: false});
+  const nodes = {'research-access-settings': el({textContent: JSON.stringify(config)}), 'research-access-form': {querySelector: () => button, addEventListener() {}},
+    'research-password': el({value: ''}), 'research-access-error': error, 'research-access-gate': gate};
+  const store = new Map([[config.storageKey, JSON.stringify(state)]]);
+  let i = 0;
+  const sandbox = {
+    document: {getElementById: (id) => nodes[id], querySelector: () => ({getAttribute: () => '/__research/content/supertrader/index.html?v=1'}),
+      open() {}, write(h) { written.push(h); }, close() {}},
+    location: {pathname: '/supertrader/', search: '', origin: 'https://research.visionuniverse.de', replace() {}, reload() {}},
+    localStorage: {getItem: (k) => store.get(k) ?? null, setItem: (k, v) => store.set(k, v), removeItem: (k) => store.delete(k)},
+    fetch: async (url) => { calls.push(url); const status = statuses[Math.min(i++, statuses.length - 1)]; return {ok: status >= 200 && status < 300, status, text: async () => '<p>Inhalt</p>'}; },
+    setTimeout: (fn, ms) => { waits.push(ms); Promise.resolve().then(fn); return 0; },
+    crypto: globalThis.crypto, TextEncoder, URL, URLSearchParams, atob, Promise, Uint8Array, Array, JSON, Number, Date, Error,
+  };
+  runInNewContext(await readFile(new URL('./runtime.js', import.meta.url), 'utf8'), sandbox);
+  for (let n = 0; n < 200 && !written.length && error.hidden; n++) await new Promise((r) => setImmediate(r));
+  return {calls: calls.length, waits, written: written.length, message: error.hidden ? null : error.textContent, gateHidden: gate.hidden};
+}
+
+test('Zugangsmaske: ein 503 auf den Inhalt wird nach 1,5 s nachgeladen, die Seite erscheint ohne Meldung', async () => {
+  const r = await runGate([503, 200]);
+  assert.equal(r.calls, 2); assert.deepEqual(r.waits, [1500]); assert.equal(r.written, 1); assert.equal(r.message, null);
+  const s = await runGate([502, 504, 200]);
+  assert.equal(s.calls, 3); assert.deepEqual(s.waits, [1500, 4000]); assert.equal(s.written, 1);
+});
+test('Zugangsmaske: anhaltender 503 -> nach zwei Nachladeversuchen die Meldung; 401/403/404/500 nie nachladen', async () => {
+  const r = await runGate([503]);
+  assert.equal(r.calls, 3); assert.deepEqual(r.waits, [1500, 4000]); assert.equal(r.written, 0);
+  assert.match(r.message, /konnte nicht geladen werden/); assert.equal(r.gateHidden, false);
+  for (const status of [401, 403, 404, 500]) {
+    const x = await runGate([status, 200]);
+    assert.equal(x.calls, 1, String(status)); assert.deepEqual(x.waits, []); assert.equal(x.written, 0); assert.match(x.message, /konnte nicht geladen werden/);
+  }
+});

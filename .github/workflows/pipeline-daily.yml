@@ -614,7 +614,8 @@ jobs:
           node -e '
             const m = require(process.argv[1]);
             const c = m.counts || {};
-            if (m.schemaVersion !== "short-data-1.0.0") throw Error("SCHEMA");
+            if (m.schemaVersion !== "short-data-1.1.0") throw Error("SCHEMA");
+            if (!(c.withPressure > 0.5 * c.withShortInterest)) throw Error("PRESSURE_COVERAGE " + c.withPressure + "/" + c.withShortInterest);
             if (!(c.universe > 1000)) throw Error("UNIVERSE_TOO_SMALL " + c.universe);
             if (c.withShortInterest < 0.8 * c.universe) throw Error("SHORT_INTEREST_COVERAGE " + c.withShortInterest + "/" + c.universe);
             if (c.withVolume < 0.8 * c.universe) throw Error("VOLUME_COVERAGE " + c.withVolume + "/" + c.universe);

@@ -60,6 +60,8 @@ server/__pycache__/
 # Screener-Universum: Release-Projektion aus den Discover-Daten
 # (products/screener/producer/build-universe.mjs). Lokal mit demselben Skript erzeugen.
 screener/data/
+# Reports (/reports/): Datenstand des Moduls, entsteht im Release-Bau (products/reports/producer/build-data.mjs).
+reports/data/
 # Fundamental: SEC-Historie je shardKey, nur im Release (products/fundamental/producer/build-history.mjs --out=...).
 fundamental/data/
 

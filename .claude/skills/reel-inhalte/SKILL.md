@@ -7,7 +7,7 @@ description: Recherchiert und schreibt die Inhaltsdateien für das Unternehmens-
 
 Jede Aktie mit Geschäftszahlen hat schon ein automatisches Reel (`aktie/reel.js`, Szenen aus der Discover-Aktiendatei). Dieser
 Lauf vertieft es: je Aktie eine recherchierte Datei `aktie/reel-content/<T>.json` (Schema `vu-reel-content-1`). Vorlage für
-Aufbau, Ton und Länge: `aktie/reel-content/AMZN.json`. Regeln: `docs/publishing/HANDBUCH.md` Abschnitt 9, `docs/legal/WORTWAHL.md`.
+Aufbau, Ton und Länge: `aktie/reel-content/AMZN.json`. Regeln: `docs/publishing/HANDBUCH.md` Abschnitt 12, `docs/legal/WORTWAHL.md`.
 
 ## Ablauf
 
