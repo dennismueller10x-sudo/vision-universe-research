@@ -1,0 +1,48 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "PPSI",
+  "stand": "2026-12-07",
+  "hook": "Die Ladesäule, die mit dem *Lkw* zum E-Auto kommt.",
+  "satz": "Ein kleiner US-Anbieter aus Minnesota, der mobile Ladegeräte für E-Fahrzeuge baut und Notstrom-Generatoren verkauft und wartet.",
+  "karte": "Mobiles Laden und Notstrom",
+  "bausteine": [
+    { "icon": "bolt", "name": "e-Boost" },
+    { "icon": "gear", "name": "Wartung" },
+    { "icon": "factory", "name": "Generatoren" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Geräteverkauf", "icon": "box", "anteil": 50, "text": "Verkauf von e-Boost-Ladegeräten und Stromgeneratoren. 13,9 Mio. $ im Jahr 2025." },
+      { "name": "Service und Wartung", "icon": "gear", "anteil": 34, "text": "Wartung und Reparatur von Notstromanlagen bei Kunden. 9,4 Mio. $ im Jahr 2025." },
+      { "name": "Leasing (Kauf-Leasing)", "icon": "card", "anteil": 10, "text": "Ladegeräte, die per Leasing an Kunden gehen und am Ende ihnen gehören. 2,9 Mio. $." },
+      { "name": "Vermietung", "icon": "key", "anteil": 5, "text": "Ladegeräte zur Miete auf Zeit, etwa für Flotten oder Veranstaltungen. 1,4 Mio. $." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent des Umsatzes 2025 kamen von einem einzigen Kunden?",
+    "antwort": 24,
+    "einheit": "%",
+    "text": "24 % des Umsatzes gingen 2025 an den Kunden Eneridge, weitere 13 % an SparkCharge."
+  },
+  "staerken": [
+    { "icon": "truck", "titel": "Laden ohne Netzanschluss", "kurz": "Strom kommt per Anhänger oder Lkw.", "text": "e-Boost-Geräte sind auf Lkw, Anhänger oder als feste Einheit verfügbar und laden E-Fahrzeuge dort, wo es noch keinen starken Netzanschluss gibt." },
+    { "icon": "gear", "titel": "Wiederkehrender Service", "kurz": "Wartung bringt ein Drittel des Umsatzes.", "text": "Wartungsverträge für Notstromanlagen bei Händlern, Kliniken und Rechenzentren brachten 2025 rund 9,4 Mio. $ Umsatz." },
+    { "icon": "rocket", "titel": "Neue Produkte", "kurz": "PRYMUS und PowerCore seit Ende 2025.", "text": "Im Dezember 2025 kamen ein mobiles Kraftwerk mit 1 bis 10 Megawatt (PRYMUS) und ein Haus-Generator mit Schnelllader (PowerCore) hinzu." }
+  ],
+  "risiken": [
+    { "icon": "down", "titel": "Verluste", "kurz": "2025 rund 6 Mio. $ Minus.", "text": "Das Geschäft hat laut Jahresbericht in der Vergangenheit Verluste und negativen Geldfluss erzeugt. Ende 2025 lagen 15,0 Mio. $ Bargeld in der Kasse." },
+    { "icon": "users", "titel": "Wenige große Kunden", "kurz": "Zwei Kunden brachten 37 % vom Umsatz.", "text": "Eneridge und SparkCharge standen 2025 für 24 % und 13 % des Umsatzes. Fällt ein großer Auftrag weg, sinkt der Umsatz deutlich." },
+    { "icon": "pct", "titel": "Marge gesunken", "kurz": "Bruttomarge von 24 % auf 12 %.", "text": "Die Bruttomarge fiel 2025 auf 12,4 % nach 24,1 %, wegen ungünstiger Produktmischung und höherer Baukosten für neue Geräte." }
+  ],
+  "quiz": {
+    "frage": "Wofür steht der Name des e-Boost-Modells „G.O.A.T.“?",
+    "optionen": ["Generator on a Truck", "Grid of All Things", "Go Online and Track"],
+    "richtig": 0,
+    "text": "G.O.A.T. heißt „Generator on a Truck“: ein Lkw mit Ladegerät, der zum Fahrzeug fährt."
+  },
+  "belege": [
+    { "titel": "Pioneer Power Solutions: Jahresbericht 2025 (Form 10-K, Umsatzaufteilung, Kunden, Risiken)", "url": "https://www.sec.gov/Archives/edgar/data/1449792/000149315226015715/form10-k.htm", "abgerufen": "2026-12-07" },
+    { "titel": "Pioneer Power: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung)", "url": "https://www.businesswire.com/news/home/20260407247644/en", "abgerufen": "2026-12-07" }
+  ]
+}
