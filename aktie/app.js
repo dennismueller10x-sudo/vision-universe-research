@@ -278,9 +278,17 @@
     if (!reel) { slot.innerHTML = ""; slot.hidden = true; return; }
     var card = R.cardOf(reel.ticker), n = reel.scenes.length;
     slot.hidden = false;
-    slot.innerHTML = '<button type="button" class="ak-reel k-tap" data-ak-reel aria-haspopup="dialog"><span class="ak-reel-play"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5l11 7-11 7z"/></svg></span>' +
-      "<span><b>" + esc(reel.short) + " in " + (n >= 8 ? "2 Minuten" : "einer Minute") + " verstehen</b><span>Reel · " + n + " Szenen · Firmenkarte sammeln</span></span>" +
-      (card ? '<span class="ak-reel-badge">✓ ' + card.p + " Punkte</span>" : reel.deep ? '<span class="ak-reel-badge">Tiefenanalyse</span>' : "") + "</button>";
+    /* Große Reel-Karte (Owner 07.12.2026: „geht komplett unter“): Titelbild wie im Reel, Hook, Ablauf und Abspielknopf. */
+    var c = st.reelContent, q = c && c.geldquellen ? c.geldquellen.items.slice().sort(function (a, b) { return b.anteil - a.anteil; }) : [];
+    var icons = (q.length >= 3 ? q.slice(0, 3).map(function (x) { return x.icon; }) : ["chart", "dollar", "star"]);
+    var hook = c && c.hook ? esc(c.hook).replace(/\*([^*]{2,40})\*/g, "<mark>$1</mark>") : esc(reel.short) + " in " + (n >= 8 ? "2 Minuten" : "einer Minute") + " verstehen";
+    slot.innerHTML = '<button type="button" class="ak-rx k-tap" data-ak-reel aria-haspopup="dialog" aria-label="Reel zu ' + esc(reel.short) + ' abspielen">' +
+      '<span class="ak-rx-tiles" aria-hidden="true">' + icons.map(function (ic, i) { return '<span class="ak-rx-t ak-rx-t' + i + '">' + R.svg(ic, 26) + "</span>"; }).join("") + "</span>" +
+      '<span class="ak-rx-kick"><span class="ak-rx-dot"></span>' + (reel.deep ? "Reel · Tiefenanalyse" : "Reel") + "</span>" +
+      '<span class="ak-rx-hook">' + hook + "</span>" +
+      '<span class="ak-rx-meta">' + esc(reel.short) + " in " + (n >= 8 ? "2 Minuten" : "einer Minute") + " · " + n + " Szenen · Quiz und Firmenkarte</span>" +
+      '<span class="ak-rx-row"><span class="ak-rx-play"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5l11 7-11 7z"/></svg></span><span class="ak-rx-cta">Reel starten</span>' +
+      (card ? '<span class="ak-rx-badge">✓ Gesammelt · ' + card.p + " Punkte</span>" : "") + "</span></button>";
   }
   function openReel() {
     var st = state, reel = reelOf(st);
