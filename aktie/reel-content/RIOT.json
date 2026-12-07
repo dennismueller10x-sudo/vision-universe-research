@@ -1,0 +1,41 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "RIOT",
+  "stand": "2026-12-06",
+  "hook": "Ein Bitcoin-Schürfer, der Rechenzentrums-Fläche an *AMD* vermietet.",
+  "satz": "Betreibt große Rechenzentren in Texas und Kentucky, schürft dort Bitcoin und baut Stromverteil-Technik für Industrie und Versorger.",
+  "karte": "Bitcoin-Mine mit Strom-Campus",
+  "bausteine": [
+    { "icon": "coin", "name": "Bitcoin-Mining" },
+    { "icon": "bolt", "name": "Stromnetz" },
+    { "icon": "gear", "name": "Engineering" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Bitcoin-Mining", "icon": "coin", "anteil": 89, "text": "5.686 selbst geschürfte Bitcoin, bewertet beim Zufluss: 576,3 Mio. $." },
+      { "name": "Engineering", "icon": "gear", "anteil": 10, "text": "Stromverteil-Anlagen nach Kundenwunsch, etwa für Rechenzentren und Versorger: 64,7 Mio. $." },
+      { "name": "Sonstiges", "icon": "dots", "anteil": 1, "text": "Übrige Erlöse: 6,5 Mio. $." }
+    ]
+  },
+  "staerken": [
+    { "icon": "bolt", "titel": "Viel Stromkapazität", "kurz": "700 MW allein in Rockdale.", "text": "Der Standort Rockdale in Texas hat 700 Megawatt ausgebaute Kapazität, Corsicana weitere 400 MW. Strom ist der Engpass für Rechenzentren." },
+    { "icon": "coin", "titel": "Großer Bitcoin-Bestand", "kurz": "18.005 Bitcoin Ende 2025.", "text": "Riot hielt Ende 2025 18.005 Bitcoin, davon 3.977 zweckgebunden. Zum Stichtag waren sie rund 1,58 Mrd. $ wert." },
+    { "icon": "building", "titel": "Erster Großmieter", "kurz": "AMD mietet zunächst 25 MW.", "text": "Im Januar 2026 schloss AMD einen Mietvertrag über zehn Jahre für 25 MW in Rockdale, mit Optionen auf weitere 75 MW." }
+  ],
+  "risiken": [
+    { "icon": "down", "titel": "Bitcoin-Preis schwankt", "kurz": "Umsatz hängt am Bitcoin-Preis.", "text": "Fällt der Bitcoin-Preis, sinkt der Umsatz. 2025 stand unter dem Strich ein Verlust von 663,2 Mio. $." },
+    { "icon": "chip", "titel": "Wettlauf um Rechenleistung", "kurz": "Mehr Schürfer, weniger Bitcoin je Gerät.", "text": "Wächst die Rechenleistung im ganzen Netz, muss Riot ständig in neue Geräte investieren, um seinen Anteil an den Bitcoin-Belohnungen zu halten." },
+    { "icon": "pin", "titel": "Abhängig vom Stromnetz", "kurz": "Netzbetreiber ERCOT in Texas.", "text": "Beide Großstandorte liegen in Texas. Der Netzbetreiber ERCOT kann Leistung drosseln; neue Regeln oder höhere Strompreise träfen Riot direkt." }
+  ],
+  "quiz": {
+    "frage": "Wie viele Bitcoin hat Riot 2025 selbst geschürft?",
+    "optionen": ["568", "5.686", "56.860"],
+    "richtig": 1,
+    "text": "5.686 Bitcoin, 17,8 % mehr als 2024. Die eingesetzte Rechenleistung stieg auf 38,5 EH/s."
+  },
+  "belege": [
+    { "titel": "Riot Platforms: Jahresbericht 2025 (Form 10-K)", "url": "https://www.sec.gov/Archives/edgar/data/1167419/000110465926022322/riot-20251231x10k.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Riot Platforms: Ergebnisse Gesamtjahr 2025 (Pressemitteilung)", "url": "https://www.sec.gov/Archives/edgar/data/1167419/000110465926022288/riot-20260302xex99d1.htm", "abgerufen": "2026-12-06" }
+  ]
+}
