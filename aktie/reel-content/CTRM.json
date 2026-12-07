@@ -1,0 +1,48 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "CTRM",
+  "stand": "2026-12-07",
+  "hook": "Die Reederei aus Zypern, die einen deutschen *Vermögensverwalter* kaufte.",
+  "satz": "Castor Maritime vermietet Massengutfrachter und Containerschiffe und hält 74 % an MPC Capital, einem Verwalter von Schiffs- und Energieprojekten.",
+  "karte": "Reederei plus Vermögensverwalter",
+  "bausteine": [
+    { "icon": "globe", "name": "Frachter" },
+    { "icon": "box", "name": "Container" },
+    { "icon": "wallet", "name": "Verwaltung" }
+  ],
+  "segmente": {
+    "gj": 2025,
+    "einheit": "Mio. $",
+    "items": [
+      { "name": "Massengutfrachter", "icon": "globe", "umsatz": 36.2, "gewinn": -4.2, "text": "Frachter für Schüttgut, auf Zeit vermietet. 36,2 Mio. $ Umsatz, 4,2 Mio. $ operativer Verlust." },
+      { "name": "Containerschiffe", "icon": "box", "umsatz": 10.1, "gewinn": 4.6, "text": "Vermietete Containerschiffe. 10,1 Mio. $ Umsatz, 4,6 Mio. $ operativer Gewinn." },
+      { "name": "Vermögensverwaltung", "icon": "wallet", "umsatz": 35.6, "gewinn": -13.5, "text": "MPC Capital verwaltet Schiffs- und Energieprojekte für Investoren. 35,6 Mio. $ Umsatz, 13,5 Mio. $ operativer Verlust." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent der Frachter-Umsätze kamen 2025 von nur drei Charterern?",
+    "antwort": 90,
+    "einheit": "%",
+    "text": "90 % der Umsätze der Massengut-Sparte kamen 2025 von drei Charterern, 2024 waren es 92 %."
+  },
+  "staerken": [
+    { "icon": "loop", "titel": "Zwei Standbeine", "kurz": "Schiffe plus Gebührengeschäft.", "text": "Mit MPC Capital kamen 2025 Verwaltungs- und Dienstleistungserlöse von 35,6 Mio. $ dazu, fast so viel wie die Massengutfrachter brachten." },
+    { "icon": "box", "titel": "Container mit Gewinn", "kurz": "4,6 Mio. $ operativer Gewinn.", "text": "Die Container-Sparte war 2025 die einzige Sparte mit operativem Gewinn: 4,6 Mio. $ bei 10,1 Mio. $ Umsatz." },
+    { "icon": "bank", "titel": "Großes verwaltetes Vermögen", "kurz": "MPC: 5,1 Mrd. € betreut.", "text": "MPC Capital betreute Ende 2024, als Castor die Mehrheit übernahm, Vermögen von 5,1 Mrd. € in Schifffahrt und Energie-Infrastruktur." }
+  ],
+  "risiken": [
+    { "icon": "down", "titel": "Schrumpfende Frachter-Erlöse", "kurz": "Raten schwanken, Schiffe verkauft.", "text": "Die Massengut-Sparte setzte 2025 36,2 Mio. $ um nach 49,7 Mio. $ im Vorjahr. Charterraten schwanken, und 2025 wurden zwei Frachter verkauft." },
+    { "icon": "users", "titel": "Wenige Großkunden", "kurz": "Drei Charterer, 90 % der Erlöse.", "text": "Fällt einer der drei großen Charterer aus oder endet ein Vertrag früh, fehlt ein großer Teil der Einnahmen der Frachter-Sparte." },
+    { "icon": "eye", "titel": "Schwäche in den Kontrollen", "kurz": "Mängel bei der Tochter MPC.", "text": "Castor meldet zum 31.12.2025 eine wesentliche Schwäche der internen Kontrollen über die Finanzberichte bei der übernommenen Tochter MPC Capital." }
+  ],
+  "quiz": {
+    "frage": "Welche Sparte machte 2025 operativen Gewinn?",
+    "optionen": ["Massengutfrachter", "Containerschiffe", "Vermögensverwaltung"],
+    "richtig": 1,
+    "text": "Nur die Containerschiffe: 4,6 Mio. $ operativer Gewinn. Frachter und Verwaltung lagen im Minus."
+  },
+  "belege": [
+    { "titel": "Castor Maritime: Jahresbericht Form 20-F 2025 (SEC, Segmentangaben Note 27)", "url": "https://www.sec.gov/Archives/edgar/data/1720161/000114036126014700/ef20060658_20f.htm", "abgerufen": "2026-12-07" },
+    { "titel": "Castor Maritime: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung, SEC Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/1720161/000114036126014696/ef20070396_ex99-1.htm", "abgerufen": "2026-12-07" }
+  ]
+}
