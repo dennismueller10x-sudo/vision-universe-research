@@ -1,0 +1,47 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "SDGR",
+  "stand": "2026-12-06",
+  "hook": "Eine Software-Firma, die nebenbei eigene *Medikamente* sucht.",
+  "satz": "Schrödinger verkauft Software, die Moleküle am Computer berechnet, und nutzt sie selbst, um mit Partnern neue Wirkstoffe zu entwickeln.",
+  "karte": "Molekül-Software und Wirkstoffsuche",
+  "bausteine": [
+    { "icon": "code", "name": "Software" },
+    { "icon": "flask", "name": "Wirkstoffe" },
+    { "icon": "users", "name": "Partner" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Software (Lizenzen)", "icon": "code", "anteil": 60, "text": "Pharma- und Chemiefirmen zahlen für Lizenzen, Wartung und Service der Berechnungs-Software." },
+      { "name": "Software (gehostet)", "icon": "cloud", "anteil": 18, "text": "Software, die Schrödinger selbst betreibt. 23 % des Software-Umsatzes, Anteil soll steigen." },
+      { "name": "Wirkstoffsuche", "icon": "flask", "anteil": 22, "text": "Zahlungen von Partnern für gemeinsame Wirkstoff-Programme. 56,4 Mio. $ nach 27,2 Mio. $ im Vorjahr." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent des Software-Vertragswerts kommt von den 20 größten Pharmakonzernen?",
+    "antwort": 41,
+    "einheit": "%",
+    "text": "80,8 von 198,5 Mio. $ jährlichem Vertragswert kamen 2025 von den 20 größten Pharmakonzernen."
+  },
+  "staerken": [
+    { "icon": "brain", "titel": "Physik statt Raten", "kurz": "Moleküle werden am Rechner getestet.", "text": "Die Software berechnet, wie gut ein Molekül an ein Zielprotein bindet. So landen weniger Fehlversuche im Labor." },
+    { "icon": "loop", "titel": "Treue Großkunden", "kurz": "96 % des Vertragswerts bleiben.", "text": "Bei den kommerziellen Kunden blieben 2025 brutto 96 % des Vertragswerts erhalten. 27 Kunden zahlen jeweils mehr als 1 Mio. $ im Jahr." },
+    { "icon": "coin", "titel": "Spätere Lizenzgebühren", "kurz": "16 Programme mit Beteiligung.", "text": "Bei 16 laufenden Wirkstoff-Programmen von Partnern steht Schrödinger eine Beteiligung am späteren Umsatz zu, falls ein Medikament auf den Markt kommt." }
+  ],
+  "risiken": [
+    { "icon": "down", "titel": "Noch Verluste", "kurz": "103,3 Mio. $ Minus im Jahr 2025.", "text": "Die Forschung kostet mehr, als der Umsatz einbringt. Schrödinger strebt ein positives bereinigtes EBITDA erst bis Ende 2028 an." },
+    { "icon": "cal", "titel": "Umstellung der Verträge", "kurz": "Umsatz wird über Jahre verteilt.", "text": "Beim Wechsel zu gehosteter Software wird Umsatz nicht mehr sofort, sondern über die Laufzeit gebucht. Das drückt den Software-Umsatz zeitweise." },
+    { "icon": "health", "titel": "Abhängig von Pharma", "kurz": "Wenige große Kunden zählen viel.", "text": "Ein großer Teil des Vertragswerts stammt von großen Pharmakonzernen. Sparen diese bei der Forschung, trifft das die Software-Einnahmen." }
+  ],
+  "quiz": {
+    "frage": "Woher kam 2025 der größte Teil des Umsatzes?",
+    "optionen": ["Eigene Medikamente", "Software", "Laborgeräte"],
+    "richtig": 1,
+    "text": "199,5 von 255,9 Mio. $ Umsatz kamen aus Software, 56,4 Mio. $ aus der Wirkstoffsuche."
+  },
+  "belege": [
+    { "titel": "Schrödinger: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Mitteilung mit Tabellen)", "url": "https://s203.q4cdn.com/609444515/files/doc_financials/2025/q4/SDGR-2025-12-31-EX-99-1-with-Tables-1.pdf", "abgerufen": "2026-12-06" },
+    { "titel": "Business Wire: Schrödinger Reports Fourth Quarter and Full Year 2025 Financial Results", "url": "https://businesswire.com/news/home/20260225969788/en/Schrdinger-Reports-Fourth-Quarter-and-Full-Year-2025-Financial-Results", "abgerufen": "2026-12-06" }
+  ]
+}

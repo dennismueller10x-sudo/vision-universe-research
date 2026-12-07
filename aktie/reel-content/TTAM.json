@@ -1,0 +1,58 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "TTAM",
+  "stand": "2026-12-06",
+  "hook": "Mehr Umsatz mit *Fertigbeton* als mit Zement.",
+  "satz": "Titan America stellt Zement, Fertigbeton, Gestein, Betonsteine und Flugasche her, in Florida, im Mittelatlantik und um New York.",
+  "karte": "Baustoffe von Florida bis New York",
+  "bausteine": [
+    { "icon": "factory", "name": "Zementwerke" },
+    { "icon": "truck", "name": "Fertigbeton" },
+    { "icon": "box", "name": "Betonsteine" }
+  ],
+  "segmente": {
+    "gj": 2025,
+    "einheit": "Mio. $",
+    "items": [
+      { "name": "Florida", "icon": "pin", "umsatz": 1024.4, "gewinn": 278.7, "text": "1.024,4 Mio. $ Umsatz, 278,7 Mio. $ bereinigtes Sparten-EBITDA. Marge 27,2 %." },
+      { "name": "Mittelatlantik", "icon": "building", "umsatz": 639.8, "gewinn": 120.5, "text": "Virginia, die Carolinas und der Raum New York. 639,8 Mio. $ Umsatz, 120,5 Mio. $ bereinigtes EBITDA." }
+    ]
+  },
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Fertigbeton", "icon": "truck", "anteil": 45, "text": "4,6 Mio. Kubikyard zu im Schnitt 162 $. Angaben zu Menge mal Durchschnittspreis." },
+      { "name": "Zement", "icon": "factory", "anteil": 38, "text": "4,2 Mio. Tonnen zu im Schnitt 149 $ je Tonne." },
+      { "name": "Betonsteine", "icon": "box", "anteil": 9, "text": "63 Mio. Steine zu im Schnitt 2,33 $." },
+      { "name": "Gesteinskörnung", "icon": "gem", "anteil": 7, "text": "Sand und Schotter: 4,6 Mio. Tonnen zu knapp 25 $ je Tonne." },
+      { "name": "Flugasche", "icon": "leaf", "anteil": 2, "text": "Asche aus Kraftwerken als Beton-Zusatz: 536.000 Tonnen." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Florida bringt 62 % vom Umsatz. Wie viel Prozent vom Sparten-EBITDA?",
+    "antwort": 70,
+    "einheit": "%",
+    "text": "278,7 von 399,2 Mio. $ bereinigtem Sparten-EBITDA kamen 2025 aus Florida, also rund 70 %."
+  },
+  "staerken": [
+    { "icon": "loop", "titel": "Alles aus einer Hand", "kurz": "Vom Steinbruch bis zur Baustelle.", "text": "Titan America fördert Gestein, brennt Zement, mischt Beton und betreibt Import- und Bahnterminals. So bleibt mehr von der Wertschöpfung im Haus." },
+    { "icon": "up", "titel": "Starkes Florida", "kurz": "EBITDA plus 11,6 %.", "text": "In Florida stieg das bereinigte EBITDA 2025 um 11,6 % auf 278,7 Mio. $. Infrastruktur und Gewerbebau glichen den schwachen Wohnbau aus." },
+    { "icon": "chart", "titel": "Rekordjahr 2025", "kurz": "Gewinn plus 11,7 %.", "text": "Der Umsatz stieg 2025 um 1,8 % auf 1,66 Mrd. $, der Gewinn um 11,7 % auf 185,4 Mio. $." }
+  ],
+  "risiken": [
+    { "icon": "home", "titel": "Schwacher Wohnbau", "kurz": "Hohe Zinsen bremsen Neubau.", "text": "Das Management erwartet, dass der Wohnungsbau 2026 schwach bleibt, weil Hypothekenzinsen hoch und Häuser schwer bezahlbar sind." },
+    { "icon": "scale", "titel": "Zölle auf Importzement", "kurz": "Rohstoffe werden teurer.", "text": "Im Mittelatlantik sank das bereinigte EBITDA 2025 um 10,6 %, auch wegen Zöllen auf importierten Zement und höherer Rohstoffkosten." },
+    { "icon": "pin", "titel": "Wenige Regionen", "kurz": "Florida bringt über 60 %.", "text": "Das Geschäft hängt an Florida und der Ostküste. Wetter und Bauflaute dort, etwa in Virginia und den Carolinas, schlagen voll durch." }
+  ],
+  "quiz": {
+    "frage": "Was bringt Titan America den meisten Umsatz?",
+    "optionen": ["Zement", "Fertigbeton", "Betonsteine"],
+    "richtig": 1,
+    "text": "Fertigbeton: rund 746 Mio. $ (Menge mal Durchschnittspreis), Zement rund 626 Mio. $."
+  },
+  "belege": [
+    { "titel": "Titan America: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Form 6-K)", "url": "https://www.sec.gov/Archives/edgar/data/2035304/000203530426000014/q42025earningsrelease.htm", "abgerufen": "2026-12-06" },
+    { "titel": "CemNet: Titan America reports record 2025 results", "url": "https://www.cemnet.com/News/story/181004/titan-america-reports-record-2025-results.html", "abgerufen": "2026-12-06" },
+    { "titel": "Titan America SA: Form 20-F 2025", "url": "https://www.sec.gov/Archives/edgar/data/2035304/000203530426000047/ttam-20251231.htm", "abgerufen": "2026-12-06" }
+  ]
+}
