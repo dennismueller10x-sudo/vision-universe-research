@@ -1,0 +1,47 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "ESQ",
+  "stand": "2026-12-06",
+  "hook": "Eine Bank, deren wichtigste Kunden *Anwaltskanzleien* sind.",
+  "satz": "Eine Bank aus Jericho (New York), die vor allem Kanzleien und Klagen finanziert und für kleine Händler Kartenzahlungen abwickelt.",
+  "karte": "Bank für Kanzleien und Händler",
+  "bausteine": [
+    { "icon": "scale", "name": "Kanzleikredite" },
+    { "icon": "card", "name": "Kartenzahlung" },
+    { "icon": "bank", "name": "Einlagen" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Zinsüberschuss", "icon": "bank", "anteil": 83, "text": "Zinsen vor allem aus Krediten an Kanzleien, abzüglich Einlagenzinsen. Rund 121,5 Mio. $." },
+      { "name": "Zahlungsabwicklung", "icon": "card", "anteil": 14, "text": "Gebühren für 39,5 Mrd. $ Kartenumsatz kleiner Händler. 20,2 Mio. $." },
+      { "name": "Sonstiges", "icon": "dots", "anteil": 3, "text": "Gebühren für ausgelagerte Kundeneinlagen (Sweep) und weitere Erträge." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent aller Kredite gehen an Kanzleien, Anwälte und Kläger?",
+    "antwort": 67,
+    "einheit": "%",
+    "text": "Prozessbezogene Kredite: 1,18 Mrd. $, das sind 67,2 % aller Kredite Ende 2025."
+  },
+  "staerken": [
+    { "icon": "pct", "titel": "Hohe Zinsmarge", "kurz": "6,02 % Nettozinsmarge 2025.", "text": "Kredite an Kanzleien bringen hohe Zinsen, während die Einlagen günstig sind: Die Kerneinlagen kosteten Ende 2025 rund 1 % Zins." },
+    { "icon": "scale", "titel": "Spezialwissen Recht", "kurz": "Nische Prozessfinanzierung.", "text": "Esquire bietet Kanzleien in den ganzen USA passende Kredite, Konten und Treuhandkonten für Vergleichsgelder an." },
+    { "icon": "card", "titel": "Zweites Standbein", "kurz": "93.000 kleine Händler.", "text": "Die Zahlungsplattform wickelte 2025 Kartenzahlungen über 39,5 Mrd. $ in 590,4 Mio. Transaktionen ab." }
+  ],
+  "risiken": [
+    { "icon": "scale", "titel": "Abhängig von Rechtsbranche", "kurz": "Ein Kundenkreis dominiert.", "text": "Produkte für die Rechtsbranche sind eine wesentliche Einnahmequelle. Änderungen dort, etwa bei Massenklagen, treffen die Bank direkt." },
+    { "icon": "building", "titel": "Mehrfamilienhaus-Kredite", "kurz": "21,2 % des Kreditbuchs.", "text": "Kredite auf Mietshäuser sind der größte Immobilienblock: 372,8 Mio. $ Ende 2025. 2025 musste die Bank einen davon um 2,9 Mio. $ abschreiben." },
+    { "icon": "down", "titel": "Händlerrisiken", "kurz": "Zahlungserlöse leicht gesunken.", "text": "Die Erlöse aus Zahlungsabwicklung sanken 2025 um 0,66 Mio. $, weil Esquire seine Händler-Auswahl änderte. Ein Händlerkredit kostete 3,3 Mio. $." }
+  ],
+  "quiz": {
+    "frage": "Wie hoch war Esquires Nettozinsmarge im Jahr 2025?",
+    "optionen": ["2,1 %", "3,5 %", "6,0 %"],
+    "richtig": 2,
+    "text": "Die Nettozinsmarge lag 2025 bei 6,02 %, getragen von höher verzinsten Krediten an Kanzleien."
+  },
+  "belege": [
+    { "titel": "Esquire Financial: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1531031/000110465926005642/esq-20260122xex99d1.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Esquire Financial: Jahresbericht 2025 (Form 10-K)", "url": "https://www.sec.gov/Archives/edgar/data/1531031/000110465926027706/esq-20251231x10k.htm", "abgerufen": "2026-12-06" }
+  ]
+}

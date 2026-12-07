@@ -1,0 +1,47 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "MRVI",
+  "stand": "2026-12-06",
+  "hook": "Liefert einen Baustein, der in *mRNA*-Impfstoffen steckt.",
+  "satz": "Ein Zulieferer der Biotech-Branche: Er stellt Rohstoffe für mRNA-Medikamente her und verkauft Prüfsets für die Sicherheit von Biotech-Arzneien.",
+  "karte": "Zulieferer für mRNA und Biotech",
+  "bausteine": [
+    { "icon": "flask", "name": "mRNA-Rohstoffe" },
+    { "icon": "shield", "name": "Prüfsets" },
+    { "icon": "factory", "name": "Fertigung" }
+  ],
+  "segmente": {
+    "gj": 2025,
+    "einheit": "Mio. $",
+    "items": [
+      { "name": "TriLink", "icon": "flask", "umsatz": 119.8, "text": "Bausteine für mRNA wie die Kappe CleanCap, dazu Auftragsfertigung. 119,8 Mio. $ Umsatz, minus 39 %." },
+      { "name": "Cygnus", "icon": "shield", "umsatz": 66.0, "text": "Prüfsets, mit denen Hersteller Verunreinigungen in Biotech-Arzneien finden. 66,0 Mio. $ Umsatz, plus 5 %." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Um wie viel Prozent sank der Umsatz der mRNA-Sparte TriLink 2025?",
+    "antwort": 39,
+    "einheit": "%",
+    "text": "Minus 39,0 % auf 119,8 Mio. $. Große CleanCap-Bestellungen für Impfstoffe blieben aus."
+  },
+  "staerken": [
+    { "icon": "key", "titel": "Eigene mRNA-Technik", "kurz": "CleanCap für Impfstoff-Programme.", "text": "Die Kappe CleanCap von TriLink wird in mRNA-Programmen eingesetzt, auch in Impfstoffen, die schon im Handel sind." },
+    { "icon": "shield", "titel": "Stabile Prüfsparte", "kurz": "Cygnus wuchs 2025 um 5 %.", "text": "Hersteller von Biotech-Arzneien nutzen die Prüfsets laufend in der Produktion. Das sorgt für wiederkehrende Bestellungen." },
+    { "icon": "gear", "titel": "Kosten gesenkt", "kurz": "Umbau und Ausblick 2026.", "text": "Maravai hat die Organisation umgebaut und Kosten gesenkt. Für 2026 nennt das Unternehmen 200 bis 210 Mio. $ Umsatz als eigenen Ausblick." }
+  ],
+  "risiken": [
+    { "icon": "down", "titel": "Abhängig von Großaufträgen", "kurz": "Umsatz 2025 minus 28 %.", "text": "Fehlen große Bestellungen für Impfstoffe, bricht der Umsatz stark ein: 2025 sank er um 28,3 % auf 185,7 Mio. $." },
+    { "icon": "pct", "titel": "Hohe Verluste", "kurz": "Nettoverlust 230,8 Mio. $.", "text": "2025 stand ein Nettoverlust von 230,8 Mio. $, mehr als der gesamte Jahresumsatz." },
+    { "icon": "health", "titel": "Weniger Impfstoff-Nachfrage", "kurz": "Wenige Großkunden, schwankende Bestellungen.", "text": "Das mRNA-Geschäft hängt daran, wie viele Impfstoffe und mRNA-Medikamente entwickelt und hergestellt werden." }
+  ],
+  "quiz": {
+    "frage": "Wofür verkauft die Sparte Cygnus Prüfsets?",
+    "optionen": ["Wasserqualität", "Biotech-Arzneien", "Lebensmittel"],
+    "richtig": 1,
+    "text": "Cygnus hilft Herstellern, Verunreinigungen in biotechnisch hergestellten Arzneien zu finden."
+  },
+  "belege": [
+    { "titel": "Maravai LifeSciences: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Form 8-K, Exhibit 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/1823239/000182323926000005/exhibit991-q42025.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Maravai LifeSciences Reports Fourth Quarter and Full Year 2025 Financial Results (Business Wire)", "url": "https://www.businesswire.com/news/home/20260225829291/en/maravai-lifesciences-reports-fourth-quarter-and-full-year-2025-financial-results", "abgerufen": "2026-12-06" }
+  ]
+}

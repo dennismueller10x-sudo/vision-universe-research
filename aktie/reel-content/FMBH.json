@@ -1,0 +1,50 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "FMBH",
+  "stand": "2026-12-06",
+  "hook": "Eine Bank aus Illinois, die nebenbei auch *Farmen* verwaltet.",
+  "satz": "Eine Regionalbank aus Mattoon (Illinois) mit 8,0 Mrd. $ Bilanzsumme, die Kredite vergibt und Versicherungen, Vermögensverwaltung und Agrardienste anbietet.",
+  "karte": "Regionalbank mit Versicherungsmakler",
+  "bausteine": [
+    { "icon": "bank", "name": "Kredite" },
+    { "icon": "shield", "name": "Versicherungen" },
+    { "icon": "wallet", "name": "Vermögen" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Zinsüberschuss", "icon": "bank", "anteil": 73, "text": "Zinsen aus Krediten und Wertpapieren minus Zinsen für Einlagen. 256,2 Mio. $." },
+      { "name": "Versicherungsprovisionen", "icon": "shield", "anteil": 9, "text": "Provisionen der Tochter First Mid Insurance für vermittelte Policen. 32,3 Mio. $." },
+      { "name": "Vermögensverwaltung", "icon": "wallet", "anteil": 7, "text": "Treuhand, Depotberatung und Farmverwaltung. 22,9 Mio. $." },
+      { "name": "Karten und Automaten", "icon": "card", "anteil": 5, "text": "Gebühren aus Geldautomaten und Debitkarten. 16,4 Mio. $." },
+      { "name": "Kontogebühren", "icon": "coin", "anteil": 4, "text": "Gebühren für Kontoführung, Überweisungen und Überziehungen. 12,3 Mio. $." },
+      { "name": "Sonstiges", "icon": "dots", "anteil": 3, "text": "Hypothekengeschäft, Lebensversicherungen der Bank und Weiteres, abzüglich Wertpapierverlusten." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent aller Kredite sind Kredite auf Gewerbeimmobilien?",
+    "antwort": 43,
+    "einheit": "%",
+    "text": "Ende 2025 waren es 2,6 Mrd. $ von insgesamt 6,01 Mrd. $ Krediten."
+  },
+  "staerken": [
+    { "icon": "coin", "titel": "Breite Ertragsbasis", "kurz": "Nicht nur Zinsen.", "text": "Gut ein Viertel der Erträge kommt aus Gebühren und Provisionen. Versicherungen und Vermögensverwaltung erzielten 2025 jeweils Rekordumsätze." },
+    { "icon": "shield", "titel": "Solides Kapital", "kurz": "Über den Mindestquoten.", "text": "Die harte Kernkapitalquote lag Ende 2025 bei 13,16 %. Die Bank gilt nach den Regeln der Aufsicht als gut kapitalisiert." },
+    { "icon": "pin", "titel": "Wachstum durch Zukäufe", "kurz": "Banken und Makler übernommen.", "text": "Nach Blackhawk Bank und dem Makler Mid Rivers Insurance stand Anfang 2026 die Übernahme der Two Rivers Financial Group an." }
+  ],
+  "risiken": [
+    { "icon": "building", "titel": "Gewerbeimmobilien", "kurz": "2,6 Mrd. $ an Krediten.", "text": "Kredite auf Gewerbeimmobilien wuchsen von 1,7 Mrd. $ (Ende 2021) auf 2,6 Mrd. $ Ende 2025. Fallen Immobilienwerte, können Ausfälle steigen." },
+    { "icon": "leaf", "titel": "Landwirtschaft", "kurz": "Abhängig von Ernte-Preisen.", "text": "Die Bank vergibt Agrarkredite. Ein deutlicher Rückgang der Preise für Feldfrüchte könnte laut Jahresbericht die Kreditausfälle erhöhen." },
+    { "icon": "pct", "titel": "Zinsniveau", "kurz": "Marge hängt am Zins.", "text": "Der Zinsüberschuss ist die größte Ertragsquelle. Sinkende Kreditzinsen oder steigende Einlagenzinsen drücken die Zinsmarge, Ende 2025 3,73 %." }
+  ],
+  "quiz": {
+    "frage": "Welcher Bereich brachte First Mid 2025 die meisten Gebühren?",
+    "optionen": ["Versicherungen", "Vermögensverwaltung", "Kontogebühren"],
+    "richtig": 0,
+    "text": "32,3 Mio. $ aus Versicherungsprovisionen, 22,9 Mio. $ aus Vermögensverwaltung, 12,3 Mio. $ aus Kontogebühren."
+  },
+  "belege": [
+    { "titel": "First Mid Bancshares: Ergebnisse viertes Quartal 2025 (Pressemitteilung, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/700565/000117184326000505/exh_991.htm", "abgerufen": "2026-12-06" },
+    { "titel": "First Mid Bancshares: Jahresbericht 2025 (Form 10-K)", "url": "https://www.sec.gov/Archives/edgar/data/700565/000119312526080847/fmbh-20251231.htm", "abgerufen": "2026-12-06" }
+  ]
+}
