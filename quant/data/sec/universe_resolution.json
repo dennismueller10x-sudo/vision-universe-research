@@ -1,15 +1,15 @@
 {
   "schema_version": 1,
-  "generated_at_utc": "2026-09-08T04:32:19+00:00",
+  "generated_at_utc": "2026-12-07T06:07:45+00:00",
   "versions": {
     "normalization_schema": "1.0.0",
-    "normalization_logic": "1.5.0",
-    "formula": "1.0.0",
+    "normalization_logic": "1.19.0",
+    "formula": "1.5.2",
     "provider_adapter": "sec-edgar-1.0.0",
-    "quality_rules": "1.0.0",
+    "quality_rules": "1.1.0",
     "metric_registry": {
       "schema_version": 1,
-      "mapping_version": "1.0.0"
+      "mapping_version": "1.10.0"
     }
   },
   "note": "Diagnostic. Shows what each configured ticker resolves to in the SEC ticker map and what each candidate CIK actually contains. The SEC is the authority; the config CIK is only a hint.",
@@ -71,16 +71,16 @@
             "APPLE COMPUTER INC",
             "APPLE COMPUTER INC/ FA"
           ],
-          "fiscal_year_end": "0926",
-          "periodic_filings": 132,
+          "fiscal_year_end": "0925",
+          "periodic_filings": 133,
           "forms": {
-            "10-K": 30,
+            "10-K": 31,
             "10-K/A": 2,
             "10-Q": 98,
             "10-Q/A": 2
           },
           "earliest_report": "1993-12-31",
-          "latest_report": "2026-06-27"
+          "latest_report": "2026-09-26"
         }
       ]
     },
@@ -104,14 +104,14 @@
           ],
           "former_names": [],
           "fiscal_year_end": "0630",
-          "periodic_filings": 137,
+          "periodic_filings": 138,
           "forms": {
             "10-K": 33,
-            "10-Q": 98,
+            "10-Q": 99,
             "10-Q/A": 6
           },
           "earliest_report": "1993-12-31",
-          "latest_report": "2026-06-30"
+          "latest_report": "2026-09-30"
         }
       ]
     },
@@ -156,15 +156,15 @@
             "CHEMICAL BANKING CORP"
           ],
           "fiscal_year_end": "1231",
-          "periodic_filings": 137,
+          "periodic_filings": 138,
           "forms": {
             "10-K": 27,
             "10-K/A": 10,
-            "10-Q": 98,
+            "10-Q": 99,
             "10-Q/A": 2
           },
           "earliest_report": "1993-12-31",
-          "latest_report": "2026-06-30"
+          "latest_report": "2026-09-30"
         }
       ]
     },
@@ -210,12 +210,12 @@
           ],
           "former_names": [],
           "fiscal_year_end": "1231",
-          "periodic_filings": 1,
+          "periodic_filings": 2,
           "forms": {
-            "10-Q": 1
+            "10-Q": 2
           },
           "earliest_report": "2026-06-30",
-          "latest_report": "2026-06-30"
+          "latest_report": "2026-09-30"
         }
       ]
     }
