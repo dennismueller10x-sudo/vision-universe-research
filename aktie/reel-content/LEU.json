@@ -1,0 +1,47 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "LEU",
+  "stand": "2026-12-06",
+  "hook": "Ein Atombrennstoff-Lieferant mit Aufträgen bis ins Jahr *2040*.",
+  "satz": "Ein US-Lieferant von angereichertem Uran für Kernkraftwerke, der in Piketon, Ohio, mit eigenen Zentrifugen höher angereichertes HALEU herstellt.",
+  "karte": "Brennstoff für Kernkraftwerke",
+  "bausteine": [
+    { "icon": "bolt", "name": "Kernbrennstoff" },
+    { "icon": "gear", "name": "Zentrifugen" },
+    { "icon": "building", "name": "Staatsaufträge" }
+  ],
+  "segmente": {
+    "gj": 2025,
+    "einheit": "Mio. $",
+    "items": [
+      { "name": "LEU (Brennstoff)", "icon": "bolt", "umsatz": 346.2, "gewinn": 111.5, "text": "Verkauf von Anreicherungsleistung und Uran an Kraftwerke. 346,2 Mio. $ Umsatz, 111,5 Mio. $ Bruttogewinn." },
+      { "name": "Technische Dienste", "icon": "gear", "umsatz": 102.5, "gewinn": 6.0, "text": "Vor allem HALEU-Produktion für das US-Energieministerium. 102,5 Mio. $ Umsatz, 6,0 Mio. $ Bruttogewinn." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel vom Bruttogewinn 2025 kam aus dem Brennstoffgeschäft (LEU)?",
+    "antwort": 95,
+    "einheit": "%",
+    "text": "111,5 von 117,5 Mio. $ Bruttogewinn stammten 2025 aus der LEU-Sparte."
+  },
+  "staerken": [
+    { "icon": "clock", "titel": "Langer Auftragsbestand", "kurz": "3,8 Mrd. $, verteilt bis 2040.", "text": "Ende 2025 hatte Centrus Aufträge über rund 3,8 Mrd. $, davon rund 2,9 Mrd. $ im Brennstoffgeschäft. Ein Teil davon ist an Bedingungen geknüpft." },
+    { "icon": "flask", "titel": "HALEU aus den USA", "kurz": "Über 1 Tonne im Jahr 2025.", "text": "In Piketon reicherte Centrus 2025 mehr als eine Tonne HALEU an. Diesen Brennstoff brauchen viele neue, kleinere Reaktortypen." },
+    { "icon": "factory", "titel": "Eigene Zentrifugen", "kurz": "Fertigung im Dezember 2025 gestartet.", "text": "Centrus hat im Dezember 2025 die Herstellung von Zentrifugen in den USA begonnen, um die eigene Anreicherung auszubauen." }
+  ],
+  "risiken": [
+    { "icon": "globe", "titel": "Russisches Uran", "kurz": "Importe unter strengen Regeln.", "text": "Ein Teil des gehandelten Brennstoffs stammt aus Russland. Einfuhrbeschränkungen können Lieferungen und Verkäufe einschränken." },
+    { "icon": "pct", "titel": "Dünne Marge im Staatsgeschäft", "kurz": "Bruttogewinn fiel um 66 %.", "text": "In den Technischen Diensten sank der Bruttogewinn 2025 von 17,6 auf 6,0 Mio. $, weil Kosten beim HALEU-Vertrag stiegen." },
+    { "icon": "building", "titel": "Abhängig vom Staat", "kurz": "Ausbau braucht Staatsgeld.", "text": "Ein Auftrag des US-Energieministeriums über 900 Mio. $ für den Ausbau in Piketon ist noch nicht fertig verhandelt." }
+  ],
+  "quiz": {
+    "frage": "Welche Sparte brachte Centrus 2025 den meisten Bruttogewinn?",
+    "optionen": ["LEU (Brennstoff)", "Technische Dienste", "Beide gleich viel"],
+    "richtig": 0,
+    "text": "Die LEU-Sparte brachte 111,5 Mio. $, die Technischen Dienste nur 6,0 Mio. $."
+  },
+  "belege": [
+    { "titel": "Centrus Energy: Ergebnisse viertes Quartal und Gesamtjahr 2025 (SEC Form 8-K, Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/1065059/000162828026006909/ex991-10k2026_02x10.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Centrus Energy: Jahresbericht 2025 (SEC Form 10-K)", "url": "https://www.sec.gov/Archives/edgar/data/1065059/000162828026007117/leu-20251231.htm", "abgerufen": "2026-12-06" }
+  ]
+}

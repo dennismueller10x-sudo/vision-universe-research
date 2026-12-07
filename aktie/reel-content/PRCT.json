@@ -1,0 +1,48 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "PRCT",
+  "stand": "2026-12-06",
+  "hook": "Ein OP-Roboter, der mit einem *Wasserstrahl* arbeitet.",
+  "satz": "Ein Medizintechnik-Hersteller, dessen Roboter Aquablation vergrößertes Prostata-Gewebe mit einem Wasserstrahl entfernt.",
+  "karte": "Roboter für die Prostata-OP",
+  "bausteine": [
+    { "icon": "gear", "name": "Roboter" },
+    { "icon": "drop", "name": "Einmalteile" },
+    { "icon": "health", "name": "Service" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Einmal-Handstücke (USA)", "icon": "drop", "anteil": 52, "text": "Für jede Behandlung braucht die Klinik ein neues Handstück. 159,7 Mio. $ im Jahr 2025." },
+      { "name": "Roboter-Systeme (USA)", "icon": "gear", "anteil": 30, "text": "Verkauf und Miete der Roboter an US-Kliniken. 93,0 Mio. $ im Jahr 2025." },
+      { "name": "Service (USA)", "icon": "health", "anteil": 6, "text": "Wartung und Betreuung der aufgestellten Systeme. 17,7 Mio. $ im Jahr 2025." },
+      { "name": "Ausland", "icon": "globe", "anteil": 12, "text": "Systeme, Handstücke und Service außerhalb der USA. 37,7 Mio. $ im Jahr 2025." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Um wie viel Prozent wuchs die Zahl der Roboter in US-Kliniken im Jahr 2025?",
+    "antwort": 42,
+    "einheit": "%",
+    "text": "718 Systeme standen Ende 2025 in den USA, 42 % mehr als ein Jahr zuvor."
+  },
+  "staerken": [
+    { "icon": "loop", "titel": "Wiederkehrende Einmalteile", "kurz": "Jede OP braucht ein neues Handstück.", "text": "Mehr als die Hälfte des Umsatzes kommt aus Handstücken und Verbrauchsmaterial. Je mehr Roboter stehen, desto mehr davon werden gebraucht." },
+    { "icon": "up", "titel": "Schnelles Wachstum", "kurz": "Umsatz plus 37 % im Jahr 2025.", "text": "Der Umsatz stieg 2025 auf 308,1 Mio. $, vor allem durch neue Systeme und mehr verkaufte Handstücke in den USA." },
+    { "icon": "pct", "titel": "Höhere Bruttomarge", "kurz": "64 % statt 61 %.", "text": "Die Bruttomarge stieg 2025 auf 64 %, nach 61 % im Jahr davor." }
+  ],
+  "risiken": [
+    { "icon": "down", "titel": "Noch Verluste", "kurz": "95,6 Mio. $ Nettoverlust 2025.", "text": "Die Ausgaben für Vertrieb und Entwicklung stiegen 2025 auf 300,1 Mio. $. Unter dem Strich stand ein Verlust von 95,6 Mio. $." },
+    { "icon": "chart", "titel": "Ausblick gesenkt", "kurz": "2026 nun 390 bis 410 Mio. $.", "text": "Die Firma senkte ihre Umsatzspanne für 2026 von zuvor 410 bis 430 Mio. $ auf 390 bis 410 Mio. $." },
+    { "icon": "pin", "titel": "Ein Verfahren, ein Markt", "kurz": "Rund 88 % Umsatz aus den USA.", "text": "Fast das ganze Geschäft hängt an einer Behandlung und am US-Markt. Ändert sich dort die Nachfrage, trifft das den ganzen Umsatz." }
+  ],
+  "quiz": {
+    "frage": "Was bringt PROCEPT den meisten Umsatz?",
+    "optionen": ["Verkauf der Roboter", "Einmal-Handstücke", "Wartung"],
+    "richtig": 1,
+    "text": "Handstücke und Verbrauchsmaterial in den USA brachten 2025 159,7 Mio. $, die Roboter 93,0 Mio. $."
+  },
+  "belege": [
+    { "titel": "PROCEPT BioRobotics: Ergebnisse viertes Quartal 2025 und Ausblick 2026 (Pressemitteilung)", "url": "https://ir.procept-biorobotics.com/news-releases/news-release-details/procept-biorobotics-reports-fourth-quarter-2025-financial", "abgerufen": "2026-12-06" },
+    { "titel": "PROCEPT BioRobotics Reports Fourth Quarter 2025 Financial Results (Finviz)", "url": "https://finviz.com/news/322383/procept-biorobotics-reports-fourth-quarter-2025-financial-results-and-updates-2026-revenue-guidance", "abgerufen": "2026-12-06" }
+  ]
+}
