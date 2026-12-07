@@ -1,0 +1,57 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "NOV",
+  "stand": "2026-12-06",
+  "hook": "Kein Öl, kein Gas: NOV verkauft die *Maschinen* zum Bohren.",
+  "satz": "Ein Ausrüster der Öl- und Gasindustrie aus Houston: Er baut Bohranlagen, Kräne und Rohre, liefert Ersatzteile und vermietet Bohrwerkzeug.",
+  "karte": "Ausrüster für Bohrfelder",
+  "bausteine": [
+    { "icon": "factory", "name": "Bohranlagen" },
+    { "icon": "gear", "name": "Ersatzteile" },
+    { "icon": "drop", "name": "Bohrservice" }
+  ],
+  "segmente": {
+    "gj": 2025,
+    "einheit": "Mrd. $",
+    "items": [
+      { "name": "Energieausrüstung", "icon": "factory", "umsatz": 4.93, "gewinn": 0.49, "text": "Bohranlagen, Offshore-Kräne, Unterwasser-Rohre und Ersatzteile. 4,93 Mrd. $ Umsatz, 493 Mio. $ operativer Gewinn." },
+      { "name": "Produkte und Services", "icon": "drop", "umsatz": 3.98, "gewinn": 0.28, "text": "Bohrköpfe, Bohrgestänge, Pumpen und Bohrservice vor Ort. 3,98 Mrd. $ Umsatz, 277 Mio. $ operativer Gewinn." }
+    ]
+  },
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Großanlagen", "icon": "factory", "anteil": 34, "text": "Bohr- und Förderanlagen, Kräne und Rohrsysteme, oft für Projekte auf See." },
+      { "name": "Service und Miete", "icon": "drop", "anteil": 22, "text": "Bohrwerkzeug zur Miete und Dienste auf dem Bohrfeld, etwa Spülung und Abfallbehandlung." },
+      { "name": "Ersatzteile und Wartung", "icon": "gear", "anteil": 22, "text": "Teile, Reparaturen und Überwachung für Anlagen, die schon im Einsatz sind." },
+      { "name": "Weitere Ausrüstung", "icon": "box", "anteil": 14, "text": "Geräte und Anlagen, die die Sparte Produkte und Services verkauft." },
+      { "name": "Produktverkauf", "icon": "cart", "anteil": 8, "text": "Verbrauchsteile und Produkte, die direkt an Bohrfirmen gehen." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "NOV sitzt in Houston. Wie viel Prozent vom Umsatz kommen von außerhalb der USA und Kanadas?",
+    "antwort": 63,
+    "einheit": "%",
+    "text": "5.469 von 8.744 Mio. $ Umsatz kamen 2025 aus dem Ausland, also rund 63 %."
+  },
+  "staerken": [
+    { "icon": "globe", "titel": "Weltweit vor Ort", "kurz": "Tätig in 57 Ländern.", "text": "NOV hat 503 Standorte und Kontakte zu fast allen Öl- und Gasförderern, Bohrfirmen und Dienstleistern der Welt." },
+    { "icon": "clock", "titel": "Großer Auftragsbestand", "kurz": "4,34 Mrd. $ an Anlagen bestellt.", "text": "Ende 2025 lagen feste Aufträge für Großanlagen über 4,34 Mrd. $ vor. Rund 49 % davon sollen 2026 zu Umsatz werden." },
+    { "icon": "gear", "titel": "Geschäft nach dem Verkauf", "kurz": "Ersatzteile für bestehende Anlagen.", "text": "Wer eine NOV-Anlage betreibt, braucht über Jahre Teile, Reparaturen und Überwachung. 2025 brachte das 1.884 Mio. $ Umsatz." }
+  ],
+  "risiken": [
+    { "icon": "drop", "titel": "Abhängig vom Ölpreis", "kurz": "Weniger Bohrungen, weniger Aufträge.", "text": "Sinken Öl- und Gaspreise, bohren Förderer weniger. 2025 fiel der Auslandsumsatz der Sparte Produkte und Services um 13 % mit der Zahl der Bohranlagen." },
+    { "icon": "pct", "titel": "Zölle und Kosten", "kurz": "Marge der Servicesparte sank.", "text": "Zölle und Teuerung drückten 2025 die operative Marge der Sparte Produkte und Services von 11,5 % auf 7,0 %." },
+    { "icon": "down", "titel": "Weniger neue Aufträge", "kurz": "Bestellungen im Q4 deutlich tiefer.", "text": "Im vierten Quartal 2025 gingen neue Aufträge über 532 Mio. $ ein, nach 757 Mio. $ ein Jahr zuvor." }
+  ],
+  "quiz": {
+    "frage": "Welche NOV-Sparte bringt mehr Umsatz?",
+    "optionen": ["Produkte und Services", "Energieausrüstung", "Beide gleich viel"],
+    "richtig": 1,
+    "text": "Die Energieausrüstung brachte 2025 4,93 Mrd. $, die Sparte Produkte und Services 3,98 Mrd. $."
+  },
+  "belege": [
+    { "titel": "NOV: Form 10-K für das Geschäftsjahr 2025 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1021860/000119312526048350/nov-20251231.htm", "abgerufen": "2026-12-06" },
+    { "titel": "NOV: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung)", "url": "https://investors.nov.com/news-releases/news-release-details/nov-reports-fourth-quarter-and-full-year-2025-earnings", "abgerufen": "2026-12-06" }
+  ]
+}
