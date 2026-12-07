@@ -1,0 +1,47 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "LFWD",
+  "stand": "2026-12-07",
+  "hook": "Ein Roboter-Anzug, mit dem *Querschnittsgelähmte* wieder gehen.",
+  "satz": "Ein Medizintechnik-Unternehmen, das Exoskelette, Laufbänder mit Schwerkraft-Entlastung und weitere Geräte für die Reha nach Lähmungen und Verletzungen verkauft.",
+  "karte": "Reha-Technik zum Gehen",
+  "bausteine": [
+    { "icon": "health", "name": "AlterG" },
+    { "icon": "gear", "name": "ReWalk" },
+    { "icon": "bolt", "name": "MyoCycle" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "AlterG", "icon": "health", "anteil": 59, "text": "Laufbänder, die das Körpergewicht teilweise abnehmen, samt Service. 12,9 Mio. $." },
+      { "name": "ReWalk Personal", "icon": "gear", "anteil": 39, "text": "Exoskelett für Menschen mit Rückenmarksverletzung. 8,5 Mio. $." },
+      { "name": "MyoCycle", "icon": "bolt", "anteil": 3, "text": "Therapie-Fahrrad mit Elektrostimulation der Muskeln. 0,6 Mio. $." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Um wie viel Prozent stieg 2025 die Zahl der verkauften ReWalk-Exoskelette?",
+    "antwort": 22,
+    "einheit": "%",
+    "text": "Plus 22 % bei den Stückzahlen. Der Umsatz mit ReWalk Personal blieb mit 8,5 Mio. $ etwa gleich (2024: 8,9 Mio. $)."
+  },
+  "staerken": [
+    { "icon": "star", "titel": "Bekannte Reha-Marken", "kurz": "ReWalk und AlterG.", "text": "Das ReWalk-Exoskelett und die AlterG-Laufbänder werden in Kliniken und bei Patienten zu Hause eingesetzt." },
+    { "icon": "pct", "titel": "Bessere Bruttomarge", "kurz": "38,2 % statt 32 %.", "text": "Nach US-Bilanzregeln stieg die Bruttomarge 2025 auf 38,2 %, obwohl der Umsatz sank." },
+    { "icon": "flask", "titel": "Neues Standbein geplant", "kurz": "Orales Insulin über Oramed.", "text": "Über eine Vereinbarung mit Oramed erhält Lifeward Zugang zu ORMP-0801, einem Insulin in Tablettenform in der klinischen Entwicklung." }
+  ],
+  "risiken": [
+    { "icon": "down", "titel": "Umsatz gesunken", "kurz": "−14 % auf 22,0 Mio. $.", "text": "2025 fiel der Umsatz von 25,7 auf 22,0 Mio. $, vor allem weil AlterG im Ausland weniger verkaufte." },
+    { "icon": "wallet", "titel": "Knappe Kasse", "kurz": "2,2 Mio. $ Ende 2025.", "text": "Ende 2025 lagen 2,2 Mio. $ frei verfügbar in der Kasse, bei 16,8 Mio. $ Mittelabfluss aus dem Geschäft im Jahr. Neues Geld kommt über Kredite und Wandelanleihen." },
+    { "icon": "loop", "titel": "Umbau mit Risiko", "kurz": "Von Reha-Technik zu Arzneien.", "text": "Mit Oramed kommt ein Wirkstoff in klinischer Prüfung dazu. Das ist ein ganz anderes Geschäft mit eigenen Studienrisiken." }
+  ],
+  "quiz": {
+    "frage": "Welche Produktlinie brachte 2025 den meisten Umsatz?",
+    "optionen": ["ReWalk Personal", "AlterG", "MyoCycle"],
+    "richtig": 1,
+    "text": "AlterG brachte 12,9 von 22,0 Mio. $, also rund 59 %. ReWalk Personal kam auf 8,5 Mio. $."
+  },
+  "belege": [
+    { "titel": "Lifeward Reports Fourth Quarter and Full Year 2025 Financial Results (Barchart)", "url": "https://www.barchart.com/story/news/816787/lifeward-reports-fourth-quarter-and-full-year-2025-financial-results", "abgerufen": "2026-12-07" },
+    { "titel": "Lifeward (LFWD) Q4 2025 Earnings Call Transcript (The Motley Fool)", "url": "https://www.fool.com/earnings/call-transcripts/2026/05/21/lifeward-lfwd-q4-2025-earnings-transcript/", "abgerufen": "2026-12-07" }
+  ]
+}
