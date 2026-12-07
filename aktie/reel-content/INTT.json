@@ -1,0 +1,59 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "INTT",
+  "stand": "2026-12-06",
+  "hook": "Hier werden Chips *gekocht und gefroren*, bevor sie in Autos landen.",
+  "satz": "Ein Spezialist für Prüf- und Wärmetechnik: Er hilft, Chips und Elektronik zu testen, und baut Induktionsheizungen und Kameras für die Industrie.",
+  "karte": "Prüftechnik für Chips und Industrie",
+  "bausteine": [
+    { "icon": "chip", "name": "Chiptests" },
+    { "icon": "clock", "name": "Temperatur" },
+    { "icon": "bolt", "name": "Induktion" }
+  ],
+  "segmente": {
+    "gj": 2025,
+    "einheit": "Mio. $",
+    "items": [
+      { "name": "Electronic Test", "icon": "chip", "umsatz": 56.2, "gewinn": 7.0, "text": "Halterungen, Andockgeräte und Prüfsysteme für Chips und Platinen. 56,2 Mio. $ Umsatz, 7,0 Mio. $ Spartengewinn." },
+      { "name": "Environmental Tech.", "icon": "clock", "umsatz": 29.3, "gewinn": 2.0, "text": "Geräte, die Bauteile im Test erhitzen oder kühlen, dazu Tiefkühlschränke. 29,3 Mio. $ Umsatz, 2,0 Mio. $ Spartengewinn." },
+      { "name": "Process Technologies", "icon": "bolt", "umsatz": 28.3, "gewinn": 0.4, "text": "Induktionsheizungen für Metallteile und Industriekameras. 28,3 Mio. $ Umsatz, 0,4 Mio. $ Spartengewinn." }
+    ]
+  },
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Halbleiter", "icon": "chip", "anteil": 32, "text": "Chiphersteller und Testdienstleister. 36,0 Mio. $ Umsatz, ein Viertel weniger als 2024." },
+      { "name": "Auto und E-Autos", "icon": "car", "anteil": 20, "text": "Prüf- und Heiztechnik für Autoelektronik und Batterien. 22,7 Mio. $." },
+      { "name": "Industrie", "icon": "factory", "anteil": 15, "text": "Allgemeine Industriekunden. 17,4 Mio. $, 30 % mehr als 2024." },
+      { "name": "Rüstung und Luftfahrt", "icon": "plane", "anteil": 12, "text": "Tests von Elektronik für Flugzeuge und Militär. 14,3 Mio. $." },
+      { "name": "Medizin und Labor", "icon": "health", "anteil": 8, "text": "Vor allem Tiefkühlschränke für Proben. 9,0 Mio. $, 67,5 % mehr als 2024." },
+      { "name": "Sonstiges", "icon": "dots", "anteil": 13, "text": "Sicherheitstechnik, Unterhaltungselektronik, Forschung und Telekom." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent des Umsatzes kamen 2025 noch aus der Halbleiterbranche?",
+    "antwort": 32,
+    "einheit": "%",
+    "text": "31,6 %, also 36,0 von 113,8 Mio. $. Ein Jahr zuvor waren es noch 37,3 %."
+  },
+  "staerken": [
+    { "icon": "dots", "titel": "Breite Kundschaft", "kurz": "Nicht mehr nur Halbleiter.", "text": "Mehr als zwei Drittel des Umsatzes kommen aus Märkten wie Auto, Industrie, Luftfahrt und Medizin. Das mildert Einbrüche in einer Branche." },
+    { "icon": "gear", "titel": "Passt zu vielen Geräten", "kurz": "Andocktechnik für fremde Marken.", "text": "Die Andock- und Schnittstellentechnik verbindet Testgeräte verschiedener Hersteller. Kunden können so vorhandene Maschinen weiter nutzen." },
+    { "icon": "globe", "titel": "Weltweit aufgestellt", "kurz": "Standorte in USA, Europa und Asien.", "text": "Durch Zukäufe wie Alfamation in Italien und Acculogic in Kanada verkauft inTEST seine Produkte direkt an Kunden in vielen Ländern." }
+  ],
+  "risiken": [
+    { "icon": "loop", "titel": "Halbleiter-Zyklus", "kurz": "Aufträge schwanken stark.", "text": "Der Jahresbericht nennt die Zyklen der Chipbranche als Grund für stark schwankende Ergebnisse. 2025 sank der Halbleiter-Umsatz um 26 %." },
+    { "icon": "users", "titel": "Wenige Großkunden", "kurz": "Ein Ausfall träfe den Umsatz hart.", "text": "Ein großer Teil des Umsatzes kommt von wenigen Kunden. Verliert inTEST einen davon, kann das die Ergebnisse deutlich drücken." },
+    { "icon": "globe", "titel": "Politische Risiken", "kurz": "Taiwan, China und Lieferketten.", "text": "Viele Kunden sitzen außerhalb der USA. Der Bericht nennt Spannungen um Taiwan und einen einzigen Zulieferer in Israel als Risiko." }
+  ],
+  "quiz": {
+    "frage": "Welche Sparte verdiente 2025 am meisten?",
+    "optionen": ["Electronic Test", "Environmental Tech.", "Process Technologies"],
+    "richtig": 0,
+    "text": "Electronic Test mit 7,0 Mio. $ Spartengewinn. Nach Konzernkosten blieb ein operativer Verlust von 3,7 Mio. $."
+  },
+  "belege": [
+    { "titel": "inTEST: Jahresbericht 2025 (Form 10-K, Sparten in Note 19, Umsatz nach Märkten)", "url": "https://www.sec.gov/Archives/edgar/data/1036262/000103626226000012/intt-20251231.htm", "abgerufen": "2026-12-06" },
+    { "titel": "inTEST: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung)", "url": "https://www.sec.gov/Archives/edgar/data/1036262/000103626226000004/intt-20260227xexx991.htm", "abgerufen": "2026-12-06" }
+  ]
+}

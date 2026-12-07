@@ -1,0 +1,57 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "EPSN",
+  "stand": "2026-12-06",
+  "hook": "Ein Gasförderer, der auch an der *Pipeline* mitverdient, die sein Gas abholt.",
+  "satz": "Ein kleiner Öl- und Gasförderer aus Houston mit Quellen in Pennsylvania, Texas, Wyoming und Kanada und einem Anteil an einem Gas-Sammelnetz.",
+  "karte": "Gasförderer mit eigener Leitung",
+  "bausteine": [
+    { "icon": "bolt", "name": "Erdgas" },
+    { "icon": "drop", "name": "Erdöl" },
+    { "icon": "loop", "name": "Sammelnetz" }
+  ],
+  "segmente": {
+    "gj": 2025,
+    "einheit": "Mio. $",
+    "items": [
+      { "name": "Förderung", "icon": "drop", "umsatz": 44.9, "gewinn": -3.8, "text": "Erdgas, Öl und Flüssiggas aus eigenen Quellen. 44,9 Mio. $ Umsatz, operativ −3,8 Mio. $ nach einem Verkaufsverlust." },
+      { "name": "Gas-Sammelnetz", "icon": "loop", "umsatz": 8.5, "gewinn": 5.2, "text": "35 % am Auburn-Netz in Pennsylvania, das Gas sammelt und verdichtet. 8,5 Mio. $ Umsatz, 5,2 Mio. $ Gewinn." }
+    ]
+  },
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Erdgas", "icon": "bolt", "anteil": 56, "text": "Vor allem aus nicht selbst betriebenen Quellen in Pennsylvania. 29,1 Mio. $." },
+      { "name": "Öl und Kondensat", "icon": "drop", "anteil": 27, "text": "Aus dem Permian-Becken in Texas und seit 2025 aus Wyoming. 13,8 Mio. $." },
+      { "name": "Sammel-Gebühren", "icon": "loop", "anteil": 13, "text": "Andere Förderer zahlen feste Gebühren für das Sammeln und Verdichten. 6,7 Mio. $." },
+      { "name": "Flüssiggas (NGL)", "icon": "gem", "anteil": 4, "text": "Gasflüssigkeiten wie Propan und Butan. 2,0 Mio. $." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Um wie viel Prozent stieg 2025 der erzielte Gaspreis in Pennsylvania?",
+    "antwort": 66,
+    "einheit": "%",
+    "text": "Von 1,80 $ auf 2,98 $ je tausend Kubikfuß, ohne Absicherungsgeschäfte. Die verkaufte Gasmenge stieg um 65 %."
+  },
+  "staerken": [
+    { "icon": "loop", "titel": "Feste Gebühren", "kurz": "Sammelnetz bringt planbare Einnahmen.", "text": "Die Gebühr im Auburn-Netz ist fest und wird jährlich an die Inflation angepasst. Die Vereinbarung läuft bis 2033." },
+    { "icon": "pin", "titel": "Mehrere Fördergebiete", "kurz": "Gas im Osten, Öl im Westen.", "text": "Epsilon fördert in Pennsylvania, Texas, New Mexico, Wyoming, Oklahoma und Alberta. Das verteilt die Abhängigkeit von einzelnen Feldern." },
+    { "icon": "up", "titel": "Zukauf in Wyoming", "kurz": "Peak-Übernahme für 88,5 Mio. $.", "text": "Im November 2025 übernahm Epsilon die Firma Peak mit Öl- und Gasflächen im Powder River Basin, bezahlt vor allem in Aktien und mit Schuldenablösung." }
+  ],
+  "risiken": [
+    { "icon": "down", "titel": "Schwankende Preise", "kurz": "Gas und Öl bestimmen den Umsatz.", "text": "Fast der ganze Umsatz hängt an Rohstoffpreisen. 2024 lag der erzielte Gaspreis in Pennsylvania bei nur 1,80 $ je tausend Kubikfuß." },
+    { "icon": "users", "titel": "Fremde Betreiber", "kurz": "Andere entscheiden über Bohrungen.", "text": "In Pennsylvania betreibt Epsilon keine Bohrungen selbst und hält meist kleine Anteile. Wann dort neu gebohrt wird, entscheiden andere Firmen." },
+    { "icon": "pct", "titel": "Neue Aktien", "kurz": "Mehr Aktien für Zukäufe und Kapital.", "text": "Für Peak gab Epsilon fast 8 Mio. neue Aktien aus. Im Juni 2026 kam ein Programm für Aktienverkäufe bis 15 Mio. $ hinzu." }
+  ],
+  "quiz": {
+    "frage": "Welcher Rohstoff brachte 2025 den meisten Umsatz?",
+    "optionen": ["Erdöl", "Erdgas", "Flüssiggas"],
+    "richtig": 1,
+    "text": "Erdgas brachte 29,1 von 51,6 Mio. $ Umsatz, Öl und Kondensat 13,8 Mio. $."
+  },
+  "belege": [
+    { "titel": "Epsilon Energy: Jahresbericht 2025 (Form 10-K, Sparten in Note 14)", "url": "https://www.sec.gov/Archives/edgar/data/1726126/000110465926035794/epsn-20251231x10k.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Epsilon Energy: Abschluss der Peak-Übernahme (Form 8-K, November 2025)", "url": "https://www.sec.gov/Archives/edgar/data/1726126/000110465925112581/epsn-20251112x8k.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Epsilon Energy: Vertrag über Aktienverkäufe am Markt (Form 8-K, Juni 2026)", "url": "https://www.sec.gov/Archives/edgar/data/1726126/000110465926075752/epsn-20260618x8k.htm", "abgerufen": "2026-12-06" }
+  ]
+}

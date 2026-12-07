@@ -1,0 +1,48 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "BOOM",
+  "stand": "2026-12-06",
+  "hook": "Eine Firma, die Metall mit *Sprengstoff* verschweißt.",
+  "satz": "Ein Industriekonzern mit drei Standbeinen: Aluminium-Fassaden und Fenster für Gebäude, Perforiersysteme für Ölbohrungen und sprenggeschweißte Metallplatten.",
+  "karte": "Bau, Ölfeld und Spezialmetall",
+  "bausteine": [
+    { "icon": "building", "name": "Fassaden" },
+    { "icon": "drop", "name": "Ölfeldtechnik" },
+    { "icon": "factory", "name": "Plattierung" }
+  ],
+  "segmente": {
+    "gj": 2025,
+    "einheit": "Mio. $",
+    "items": [
+      { "name": "Arcadia Products", "icon": "building", "umsatz": 246.2, "gewinn": 4.2, "text": "Aluminium-Fassaden, Fenster und Trennwände für US-Gebäude. 246,2 Mio. $ Umsatz, 4,2 Mio. $ operativer Gewinn." },
+      { "name": "DynaEnergetics", "icon": "drop", "umsatz": 270.2, "gewinn": 10.4, "text": "Perforiersysteme, die Öl- und Gasbohrungen öffnen. 270,2 Mio. $ Umsatz, 10,4 Mio. $ operativer Gewinn." },
+      { "name": "NobelClad", "icon": "factory", "umsatz": 93.4, "gewinn": 9.6, "text": "Per Sprengung verschweißte Metallplatten für Chemieanlagen. 93,4 Mio. $ Umsatz, 9,6 Mio. $ operativer Gewinn." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent des Umsatzes kommen aus der Ölfeldsparte DynaEnergetics?",
+    "antwort": 44,
+    "einheit": "%",
+    "text": "44,3 % oder 270,2 von 609,8 Mio. $ Umsatz kamen 2025 von DynaEnergetics."
+  },
+  "staerken": [
+    { "icon": "gear", "titel": "Spezielles Können", "kurz": "Sprengschweißen ist selten.", "text": "NobelClad verbindet Metalle wie Titan und Stahl per kontrollierter Explosion. Dafür braucht es Genehmigungen, eigene Sprengplätze und viel Erfahrung." },
+    { "icon": "flask", "titel": "Eigene Forschung", "kurz": "Testanlagen in Deutschland und Texas.", "text": "DynaEnergetics entwickelt seine Perforiersysteme in Troisdorf und testet sie in Druckbehältern und einer Testschleife, die Bedingungen im Bohrloch nachstellen." },
+    { "icon": "dots", "titel": "Drei Märkte", "kurz": "Bau, Energie und Industrie.", "text": "Die Sparten hängen an verschiedenen Märkten. 2025 lieferten alle drei einen operativen Gewinn." }
+  ],
+  "risiken": [
+    { "icon": "drop", "titel": "Abhängig vom Ölpreis", "kurz": "Weniger Bohrungen, weniger Aufträge.", "text": "DynaEnergetics' Absatz folgt der Bohraktivität in Nordamerika. 2025 sank der Spartenumsatz um 6 %, vor allem durch niedrigere Preise." },
+    { "icon": "home", "titel": "Schwacher Bau", "kurz": "Hohe Zinsen bremsen Neubauten.", "text": "Arcadia Products leidet laut Jahresbericht unter hohen Zinsen und weniger Bautätigkeit. 2024 gab es dort eine hohe Abschreibung." },
+    { "icon": "wallet", "titel": "Offene 40 % an Arcadia", "kurz": "Kaufoption kann viel Geld kosten.", "text": "DMC besitzt 60 % an Arcadia Products. Für die übrigen 40 % gibt es Kauf- und Verkaufsoptionen, die hohe Zahlungen auslösen können." }
+  ],
+  "quiz": {
+    "frage": "Welche Sparte brachte 2025 den meisten Umsatz?",
+    "optionen": ["Arcadia Products", "DynaEnergetics", "NobelClad"],
+    "richtig": 1,
+    "text": "DynaEnergetics mit 270,2 Mio. $, knapp vor Arcadia mit 246,2 Mio. $."
+  },
+  "belege": [
+    { "titel": "DMC Global: Jahresbericht 2025 (Form 10-K, Sparten in Note 11)", "url": "https://www.sec.gov/Archives/edgar/data/34067/000003406726000009/boom-20251231.htm", "abgerufen": "2026-12-06" },
+    { "titel": "DMC Global: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung)", "url": "https://www.sec.gov/Archives/edgar/data/34067/000003406726000008/boom-exx991_2025q4.htm", "abgerufen": "2026-12-06" }
+  ]
+}
