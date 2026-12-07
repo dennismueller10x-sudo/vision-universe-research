@@ -1,0 +1,47 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "ASRV",
+  "stand": "2026-12-07",
+  "hook": "Eine Regionalbank, die mehr *fremdes* Vermögen verwaltet, als sie selbst bilanziert.",
+  "satz": "Regionalbank aus Johnstown in Pennsylvania mit 16 Filialen, Krediten für Firmen und Familien und einer eigenen Vermögensverwaltung.",
+  "karte": "Regionalbank mit Vermögensverwaltung",
+  "bausteine": [
+    { "icon": "bank", "name": "Einlagen" },
+    { "icon": "building", "name": "Kredite" },
+    { "icon": "wallet", "name": "Vermögen" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Zinsüberschuss", "icon": "pct", "anteil": 71, "text": "Zinsen aus Krediten und Anleihen minus Zinsen an Sparer: 42,3 Mio. $ im Jahr 2025." },
+      { "name": "Vermögensverwaltung", "icon": "wallet", "anteil": 20, "text": "Gebühren für Treuhand, Depots und Betriebsrenten: 11,6 Mio. $." },
+      { "name": "Sonstige Erträge", "icon": "dots", "anteil": 9, "text": "Kontogebühren, Lebensversicherungen der Bank, Hypothekenvermittlung und Weiteres: 5,4 Mio. $." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent aller Kredite sind Darlehen für vermietete Gewerbeimmobilien?",
+    "antwort": 50,
+    "einheit": "%",
+    "text": "Ende 2025 waren es 50,4 % – Kredite für Läden, Büros und Wohnanlagen, die die Eigentümer nicht selbst nutzen."
+  },
+  "staerken": [
+    { "icon": "wallet", "titel": "Zweites Standbein", "kurz": "2,7 Mrd. $ fremdes Vermögen.", "text": "Die Vermögensverwaltung betreut Ende 2025 rund 2,7 Mrd. $ für Kunden und bringt Gebühren, die nicht vom Zinsniveau abhängen." },
+    { "icon": "bank", "titel": "Breite Einlagenbasis", "kurz": "1,2 Mrd. $ Kundeneinlagen.", "text": "Spar- und Girokonten aus der Region finanzieren das Kreditgeschäft. Kein einzelner Einleger ist laut Bericht für die Bank entscheidend." },
+    { "icon": "up", "titel": "Höherer Gewinn 2025", "kurz": "5,6 statt 3,6 Mio. $.", "text": "Der Zinsüberschuss stieg 2025 von 36,0 auf 42,3 Mio. $, der Jahresgewinn von 3,6 auf 5,6 Mio. $." }
+  ],
+  "risiken": [
+    { "icon": "building", "titel": "Gewerbeimmobilien", "kurz": "352 % des Eigenkapitals.", "text": "Kredite für vermietete Gewerbeimmobilien entsprechen 352 % des aufsichtsrechtlichen Kapitals. Fällt der Wert solcher Objekte, trifft das die Bank stark." },
+    { "icon": "down", "titel": "Kreditausfälle", "kurz": "4,9 Mio. $ abgeschrieben.", "text": "2025 musste die Bank 4,9 Mio. $ an Krediten netto abschreiben, darunter 3,1 Mio. $ für einen einzigen Immobilienkredit in Pittsburgh." },
+    { "icon": "scale", "titel": "Hohe Kosten", "kurz": "Wenig Puffer je Ertragsdollar.", "text": "Den Erträgen von 59,3 Mio. $ standen 2025 Betriebskosten von 48,3 Mio. $ gegenüber. Für Ausfälle und Gewinn bleibt wenig übrig." }
+  ],
+  "quiz": {
+    "frage": "Woher stammt der größte Teil der Erträge von AmeriServ?",
+    "optionen": ["Vermögensverwaltung", "Zinsgeschäft", "Kontogebühren"],
+    "richtig": 1,
+    "text": "Rund 71 % kamen 2025 aus dem Zinsüberschuss, etwa 20 % aus der Vermögensverwaltung."
+  },
+  "belege": [
+    { "titel": "AmeriServ Financial: Jahresbericht 2025 (Form 10-K)", "url": "https://www.sec.gov/Archives/edgar/data/707605/000110465926031270/asrv-20251231x10k.htm", "abgerufen": "2026-12-07" },
+    { "titel": "AmeriServ Financial: Ergebnis erstes Quartal 2026 und Dividende", "url": "https://www.barchart.com/story/news/1421085/ameriserv-financial-reports-earnings-for-the-first-quarter-of-2026-and-announces-quarterly-common-stock-cash-dividend", "abgerufen": "2026-12-07" }
+  ]
+}
