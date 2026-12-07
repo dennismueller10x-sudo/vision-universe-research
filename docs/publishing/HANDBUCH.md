@@ -505,14 +505,14 @@ externen Inhalten und einem Aufbau, der sich nach dem Tag richtet. Der Lauf verb
 
 ## 11. Reports: eigene Listen als PDF (Modul `/reports/`)
 
-Owner 06.12.2026: Der Kunde stellt Listen und Ranglisten selbst zusammen und sichert sie als PDF im Heft-Design. Live unter
+Owner 06.12.2026: Der Kunde stellt Listen und Ranglisten selbst zusammen und liest sie als PDF im Heft-Design. Live unter
 `/reports/` (Menü „Finden und vorsorgen“, Kopf „Reports“, Karte auf Home `/willkommen/`, Zugang free). Nicht zu verwechseln mit
 den redaktionellen **Aktienreports** unter `/insights/reports/` (Abschnitt 8). Konzept, Entwürfe und Präsentation:
 `docs/design/report-studio-2026-12/`.
 
 | Teil | Ort |
 |---|---|
-| Seite, Oberfläche, Stile | `reports/index.html`, `reports/app.js`, `reports/app.css` (feste Fläche zwischen Kopf und unterem Rand, Rahmen von `assets/site-navigation.js`) |
+| Seite, Oberfläche, Stile | `reports/index.html`, `reports/app.js`, `reports/app.css` (feste Fläche zwischen Kopf und unterem Rand, Rahmen von `assets/site-navigation.js`; Vollbild-Leser `#/p/…`) |
 | Rechenkern und PDF-Seiten | `reports/core.js`, `reports/pdf.css` (alle Regeln nur in `#pdf`) |
 | Datenstand | `products/reports/producer/build-data.mjs` → `/reports/data/data.js` und `status.json`; entsteht im Release-Bau (`scripts/vu2/build-release.mjs`) aus dem Screener-Universum desselben Baus, `discover/data/rows/US_REAL` und `quant/data/market/discover-series`; nie committet (`.gitignore`) |
 | Tests | `products/reports/tests/reports.test.mjs` (RP-1 bis RP-4) |
@@ -531,10 +531,10 @@ Regeln:
   Tiingo-Kursniveaus nicht weitergeben).
 - **Wortwahl** nach `docs/legal/WORTWAHL.md`: Trefferliste nach eingestellten Regeln, keine Empfehlung; Test RP-4.
 - Fehlt der Datenstand (Erzeuger im Release-Bau gescheitert), zeigt die Seite eine Meldung; der Bau der übrigen Seite läuft weiter.
+- **PDF nur in der App (Owner 07.12.2026):** `#/p/…` öffnet einen Vollbild-Leser wie ein Kiosk-Leser für Zeitschriften: Seiten nebeneinander zum Wischen, doppelt tippen oder zwei Finger zum Vergrößern, Pfeiltasten am Desktop, ganzer Bildschirm wo der Browser es erlaubt. Kein Speichern als Datei, kein Drucken (`@media print` zeigt nur einen Hinweis), kein „Link teilen“; Verweise in den Seiten sind im Leser still. Firmenlogos bleiben im PDF, ohne Quellenangabe (Owner-Entscheidung 07.12.2026, Risiko bewusst getragen). Bildschirmfotos kann eine Web-App nicht verhindern.
 
 Offen: „Meine Reports“ ins Konto (wie die Watchlist), Knopf „Als Report“ an Discover-Reihen, Kennzahlen aus
-`screener/engine/fields.js` statt der eigenen Liste in `core.js`, Report-Abo per E-Mail (Pro). Vor einer Weitergabe der PDFs
-außerhalb der App klären: Firmenlogos im PDF (Rechte).
+`screener/engine/fields.js` statt der eigenen Liste in `core.js`, Report-Abo per E-Mail (Pro), gespeicherte Ausgabe eines Reports (eingefrorener Stand statt neu gerechnet).
 
 ## 12. Unternehmens-Reel der Aktienseite
 
