@@ -28,6 +28,14 @@ const CARD_SIZES = "(min-width: 1000px) 25vw, (min-width: 640px) 50vw, 75vw";
 const IMG = path.join(LANDING, "web/img/news");
 const NEWS = path.join(LANDING, "news");
 const ARTIKEL = path.join(ROOT, "products/insights/artikel");
+// Ladezeit (07.12.2026): Das LCP von /news/ folgt den Bytes des 800-px-Bühnenbilds (Monitor 23.11.–07.12., 4×: 17 KB → 1,15 s,
+// 37 KB → 1,25 s, 62 KB → 1,5 s, 69 KB → 1,7 s, 91–95 KB → 2,1 s; Ziel 1,55 s). Detailreiche Bilder (Collagen) kamen bei
+// Qualität 72 auf 69–95 KB. Deshalb ein Byte-Budget je Breite: Qualität in Stufen senken, bis das Bild hineinpasst, höchstens bis 40.
+// Die Fassung steht im Hash des Dateinamens, damit eine neue Regel nie eine alte Verkleinerung unter gleichem Namen behält.
+export const VARIANT_BUDGET = { 800: 40000, 640: 26000 };
+export const VARIANT_QUALITIES = [72, 64, 56, 48, 40];
+const VARIANT_VERSION = "budget-1";
+const variantHash = (buf) => crypto.createHash("sha1").update(buf).update(VARIANT_VERSION).digest("hex").slice(0, 8);
 
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 const dmy = (iso) => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || ""); return m ? `${m[3]}.${m[2]}.${m[1]}` : ""; };
@@ -52,7 +60,7 @@ export function readState() {
   const variants = new Map();
   for (const a of artikel.slice(0, 5)) {
     if (!a.img) continue;
-    const from = files.get(a.img), hash = crypto.createHash("sha1").update(fs.readFileSync(path.join(ROOT, from))).digest("hex").slice(0, 8);
+    const from = files.get(a.img), hash = variantHash(fs.readFileSync(path.join(ROOT, from)));
     a.img800 = a.img.replace(/\.[a-z]+$/i, "") + `-${hash}-800.jpg`;
     variants.set(a.img800, { from, width: 800 });
   }
@@ -60,7 +68,7 @@ export function readState() {
   // langsamer Leitung gleichzeitig mit dem Aufmacher und hielten ihn bis 2,9 s auf. 640 px reichen bis doppelte Pixeldichte.
   for (const a of artikel) {
     if (!a.img) continue;
-    const from = files.get(a.img), hash = crypto.createHash("sha1").update(fs.readFileSync(path.join(ROOT, from))).digest("hex").slice(0, 8);
+    const from = files.get(a.img), hash = variantHash(fs.readFileSync(path.join(ROOT, from)));
     a.img640 = a.img.replace(/\.[a-z]+$/i, "") + `-${hash}-640.jpg`;
     variants.set(a.img640, { from, width: 640 });
   }
@@ -238,9 +246,19 @@ export function syncWww({ check = false } = {}) {
     const dest = path.join(IMG, to);
     if (fs.existsSync(dest)) continue;
     stale.push(`landing/web/img/news/${to}`);
-    if (!check) try { execFileSync("convert", [path.join(ROOT, from), "-resize", `${width}x`, "-strip", "-sampling-factor", "4:2:0", "-quality", "72", dest]); } catch (e) { throw new Error(`Verkleinerung ${to} nicht möglich (ImageMagick convert nötig): ${e.message}`); }
+    if (!check) try { verkleinere(path.join(ROOT, from), dest, width); } catch (e) { throw new Error(`Verkleinerung ${to} nicht möglich (ImageMagick convert nötig): ${e.message}`); }
   }
   return stale;
+}
+
+/** Verkleinert auf `width` px Breite mit der höchsten Qualitätsstufe, die ins Byte-Budget passt (sonst die niedrigste Stufe). */
+export function verkleinere(src, dest, width) {
+  const budget = VARIANT_BUDGET[width] ?? Infinity;
+  for (const q of VARIANT_QUALITIES) {
+    execFileSync("convert", [src, "-resize", `${width}x`, "-strip", "-sampling-factor", "4:2:0", "-quality", String(q), dest]);
+    if (fs.statSync(dest).size <= budget) return q;
+  }
+  return VARIANT_QUALITIES.at(-1);
 }
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
