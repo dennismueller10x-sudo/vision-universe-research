@@ -6,9 +6,18 @@
   "satz": "Ein Immobilien-Finanzierer (REIT) aus New York, der Hypothekenkredite für große Gewerbeimmobilien in den USA vergibt und hält.",
   "karte": "Gewerbe-Kreditgeber (REIT)",
   "bausteine": [
-    { "icon": "building", "name": "Gewerbebauten" },
-    { "icon": "bank", "name": "Kredite" },
-    { "icon": "pct", "name": "Zinsen" }
+    {
+      "icon": "building",
+      "name": "Gewerbebauten"
+    },
+    {
+      "icon": "bank",
+      "name": "Kredite"
+    },
+    {
+      "icon": "pct",
+      "name": "Zinsen"
+    }
   ],
   "schaetzfrage": {
     "frage": "Wie viel Prozent der Kredite von Granite Point hängen an Büro-Immobilien?",
@@ -17,24 +26,70 @@
     "text": "Ende September 2026 entfielen 50,8 % des Kreditbuchs auf Büros, 28,4 % auf Mehrfamilienhäuser."
   },
   "staerken": [
-    { "icon": "shield", "titel": "Nur erstrangige Kredite", "kurz": "Zuerst bedient, wenn es eng wird.", "text": "Ende September 2026 bestand das Portfolio aus 34 Krediten, alle erstrangige Hypotheken. Bei einem Ausfall steht Granite Point vorn in der Reihe." },
-    { "icon": "pct", "titel": "Variable Zinsen", "kurz": "Zins folgt dem Marktzins.", "text": "Die Kredite sind meist an den Referenzzins SOFR plus Aufschlag gekoppelt. So steigen die Zinseinnahmen mit, wenn die Marktzinsen steigen." },
-    { "icon": "bank", "titel": "Laufende Bankfinanzierung", "kurz": "Kreditlinie bei JPMorgan erweitert.", "text": "Ende September 2026 wurde die Finanzierungslinie bei JPMorgan auf bis zu 727 Mio. $ erhöht. Das sichert die Refinanzierung des Kreditbuchs." }
+    {
+      "icon": "shield",
+      "titel": "Nur erstrangige Kredite",
+      "kurz": "Zuerst bedient, wenn es eng wird.",
+      "text": "Ende September 2026 bestand das Portfolio aus 34 Krediten, alle erstrangige Hypotheken. Bei einem Ausfall steht Granite Point vorn in der Reihe."
+    },
+    {
+      "icon": "pct",
+      "titel": "Variable Zinsen",
+      "kurz": "Zins folgt dem Marktzins.",
+      "text": "Die Kredite sind meist an den Referenzzins SOFR plus Aufschlag gekoppelt. So steigen die Zinseinnahmen mit, wenn die Marktzinsen steigen."
+    },
+    {
+      "icon": "bank",
+      "titel": "Laufende Bankfinanzierung",
+      "kurz": "Kreditlinie bei JPMorgan erweitert.",
+      "text": "Ende September 2026 wurde die Finanzierungslinie bei JPMorgan auf bis zu 727 Mio. $ erhöht. Das sichert die Refinanzierung des Kreditbuchs."
+    }
   ],
   "risiken": [
-    { "icon": "building", "titel": "Schwacher Büromarkt", "kurz": "Leere Büros, wackelnde Kredite.", "text": "Rund die Hälfte des Kreditbuchs hängt an Büros. Das durchschnittliche Risiko-Rating der Kredite stieg von 2,9 Ende 2025 auf 3,3 im September 2026." },
-    { "icon": "down", "titel": "Schrumpfendes Eigenkapital", "kurz": "Buchwert deutlich gesunken.", "text": "Das Eigenkapital fiel von 552,7 Mio. $ Ende 2025 auf 420,4 Mio. $ Ende September 2026, vor allem durch Verluste im Kreditbuch." },
-    { "icon": "scale", "titel": "Abschied von der NYSE", "kurz": "Handel jetzt außerbörslich.", "text": "Die NYSE leitete im Dezember 2026 die Streichung der Aktie ein, weil der Börsenwert unter 15 Mio. $ lag. Seit 4.12.2026 wird sie außerbörslich gehandelt." }
+    {
+      "icon": "building",
+      "titel": "Schwacher Büromarkt",
+      "kurz": "Leere Büros, wackelnde Kredite.",
+      "text": "Rund die Hälfte des Kreditbuchs hängt an Büros. Das durchschnittliche Risiko-Rating der Kredite stieg von 2,9 Ende 2025 auf 3,3 im September 2026."
+    },
+    {
+      "icon": "down",
+      "titel": "Schrumpfendes Eigenkapital",
+      "kurz": "Buchwert deutlich gesunken.",
+      "text": "Das Eigenkapital fiel von 552,7 Mio. $ Ende 2025 auf 420,4 Mio. $ Ende September 2026. Der Buchwert je Aktie sank damit deutlich."
+    },
+    {
+      "icon": "scale",
+      "titel": "Abschied von der NYSE",
+      "kurz": "Handel jetzt außerbörslich.",
+      "text": "Die NYSE leitete im Dezember 2026 die Streichung der Aktie ein, weil der Börsenwert unter 15 Mio. $ lag. Seit 4.12.2026 wird sie außerbörslich gehandelt."
+    }
   ],
   "quiz": {
     "frage": "Womit verdient Granite Point sein Geld?",
-    "optionen": ["Mieten von Büros", "Zinsen auf Immobilienkredite", "Bau von Wohnungen"],
+    "optionen": [
+      "Mieten von Büros",
+      "Zinsen auf Immobilienkredite",
+      "Bau von Wohnungen"
+    ],
     "richtig": 1,
     "text": "Granite Point vergibt Hypothekenkredite für Gewerbeimmobilien und lebt von den Zinsen darauf."
   },
   "belege": [
-    { "titel": "Granite Point Mortgage Trust: Quartalsbericht Form 10-Q zum 30.09.2026", "url": "https://www.sec.gov/Archives/edgar/data/1703644/000170364426000044/gpmt-20260930.htm", "abgerufen": "2026-12-07" },
-    { "titel": "Granite Point Mortgage Trust: Form 8-K vom 03.12.2026 (Delisting-Verfahren der NYSE)", "url": "https://www.sec.gov/Archives/edgar/data/1703644/000170364426000046/gpmt-20261203.htm", "abgerufen": "2026-12-07" },
-    { "titel": "Granite Point Mortgage Trust: Form 8-K vom 05.10.2026 (Änderung der JPMorgan-Finanzierungslinie)", "url": "https://www.sec.gov/Archives/edgar/data/1703644/000170364426000038/gpmt-20260930.htm", "abgerufen": "2026-12-07" }
+    {
+      "titel": "Granite Point Mortgage Trust: Quartalsbericht Form 10-Q zum 30.09.2026",
+      "url": "https://www.sec.gov/Archives/edgar/data/1703644/000170364426000044/gpmt-20260930.htm",
+      "abgerufen": "2026-12-07"
+    },
+    {
+      "titel": "Granite Point Mortgage Trust: Form 8-K vom 03.12.2026 (Delisting-Verfahren der NYSE)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1703644/000170364426000046/gpmt-20261203.htm",
+      "abgerufen": "2026-12-07"
+    },
+    {
+      "titel": "Granite Point Mortgage Trust: Form 8-K vom 05.10.2026 (Änderung der JPMorgan-Finanzierungslinie)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1703644/000170364426000038/gpmt-20260930.htm",
+      "abgerufen": "2026-12-07"
+    }
   ]
 }
