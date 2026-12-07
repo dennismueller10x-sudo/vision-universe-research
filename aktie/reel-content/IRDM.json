@@ -1,0 +1,52 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "IRDM",
+  "stand": "2026-12-06",
+  "hook": "Die meisten Kunden dieses Telefonnetzes sind *Maschinen*.",
+  "satz": "Iridium betreibt ein Satellitennetz, über das Telefone, Ortungsgeräte und Sensoren überall auf der Erde funken, auch auf See und in der Wüste.",
+  "karte": "Satellitenfunk für die ganze Erde",
+  "bausteine": [
+    { "icon": "antenna", "name": "Satelliten" },
+    { "icon": "chip", "name": "IoT-Funk" },
+    { "icon": "shield", "name": "US-Regierung" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Sprache und Daten", "icon": "phone", "anteil": 27, "text": "Satellitentelefone und Datenfunk für Schiffe, Expeditionen und Notfälle." },
+      { "name": "IoT-Daten", "icon": "chip", "anteil": 21, "text": "Kleine Funkmodule melden Position und Messwerte, etwa von Containern oder Booten." },
+      { "name": "Engineering für Staat", "icon": "gear", "anteil": 18, "text": "Technik- und Betriebsleistungen für die US-Regierung." },
+      { "name": "US-Regierung (Funk)", "icon": "shield", "anteil": 12, "text": "Funkzeit für Behörden über einen Festpreis-Vertrag mit der US Space Force." },
+      { "name": "Geräte", "icon": "box", "anteil": 9, "text": "Verkauf von Telefonen, Modulen und Terminals an Partner." },
+      { "name": "Nutzlasten und Sonstiges", "icon": "rocket", "anteil": 7, "text": "Fremde Messgeräte fliegen auf den Satelliten mit, dazu weitere Datendienste." },
+      { "name": "Breitband", "icon": "globe", "anteil": 6, "text": "Schnellere Internetverbindungen, vor allem für Schiffe." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent der abgerechneten Iridium-Anschlüsse sind kommerzielle IoT-Geräte?",
+    "antwort": 79,
+    "einheit": "%",
+    "text": "Ende 2025 waren es 1,998 Mio. von 2,537 Mio. abgerechneten Anschlüssen, also rund 79 %."
+  },
+  "staerken": [
+    { "icon": "globe", "titel": "Netz für die ganze Erde", "kurz": "Funkt auch, wo kein Mast steht.", "text": "Das Satellitennetz deckt Ozeane, Polargebiete und Wüsten ab. Dort gibt es oft keine andere Verbindung." },
+    { "icon": "loop", "titel": "Wiederkehrende Gebühren", "kurz": "73 % vom Umsatz sind Dienste.", "text": "634,0 von 871,7 Mio. $ Umsatz kamen 2025 aus laufenden Servicegebühren, nicht aus einmaligen Geräteverkäufen." },
+    { "icon": "shield", "titel": "Staat als Großkunde", "kurz": "Fester Vertrag mit der Space Force.", "text": "Iridium hat mit der US Space Force einen siebenjährigen Festpreis-Vertrag über 738,5 Mio. $ für Funkzeit, unterzeichnet 2019." }
+  ],
+  "risiken": [
+    { "icon": "rocket", "titel": "Neue Satellitennetze", "kurz": "Mehr Wettbewerb im All.", "text": "Neue, große Satellitennetze bieten ebenfalls Verbindungen auf See und im Gelände an. Das erhöht den Wettbewerb um Kunden." },
+    { "icon": "down", "titel": "Breitband schrumpft", "kurz": "Minus 10 % im Jahr 2025.", "text": "Der Umsatz mit Breitband ging 2025 laut Management um 10 % zurück, weil Kunden zu anderen Angeboten abwanderten." },
+    { "icon": "bank", "titel": "Abhängig vom US-Staat", "kurz": "Rund 30 % vom Umsatz.", "text": "Regierungsfunk und Engineering für den Staat machten 2025 zusammen rund 30 % des Umsatzes aus. Läuft ein Vertrag aus, muss er neu verhandelt werden." }
+  ],
+  "quiz": {
+    "frage": "Womit verdient Iridium am meisten Geld?",
+    "optionen": ["Geräteverkauf", "Sprache und Daten", "Breitband"],
+    "richtig": 1,
+    "text": "Sprache und Daten brachten 2025 232,2 Mio. $, Geräte 81,1 Mio. $ und Breitband 50,7 Mio. $."
+  },
+  "belege": [
+    { "titel": "Iridium Announces 2025 Results; Issues 2026 Outlook (Pressemitteilung)", "url": "https://investor.iridium.com/2026-02-12-Iridium-Announces-2025-Results-Issues-2026-Outlook", "abgerufen": "2026-12-06" },
+    { "titel": "Barchart: Iridium Announces 2025 Results, Issues 2026 Outlook", "url": "https://www.barchart.com/story/news/178700/iridium-announces-2025-results-issues-2026-outlook", "abgerufen": "2026-12-06" },
+    { "titel": "Iridium (IRDM) Q4 2025 Earnings Call Transcript", "url": "https://www.aol.com/articles/iridium-irdm-q4-2025-earnings-164036333.html", "abgerufen": "2026-12-06" }
+  ]
+}
