@@ -1,0 +1,47 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "PROP",
+  "stand": "2026-12-07",
+  "hook": "In einem Jahr von fast null auf *28.000* Barrel am Tag.",
+  "satz": "Prairie Operating fördert Öl und Gas im Denver-Julesburg-Becken in Colorado und ist 2025 durch Zukäufe stark gewachsen.",
+  "karte": "Ölförderer aus Colorado",
+  "bausteine": [
+    { "icon": "drop", "name": "Öl" },
+    { "icon": "bolt", "name": "Gas" },
+    { "icon": "pin", "name": "Colorado" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Rohöl", "icon": "drop", "anteil": 84, "text": "204,0 Mio. $ aus verkauftem Rohöl. Öl ist rund die Hälfte der Fördermenge, aber der größte Erlös." },
+      { "name": "Flüssiggase (NGL)", "icon": "factory", "anteil": 12, "text": "28,1 Mio. $ aus Erdgas-Flüssigkeiten wie Propan und Butan." },
+      { "name": "Erdgas", "icon": "bolt", "anteil": 4, "text": "9,5 Mio. $ aus Erdgas. Viel Menge, aber niedriger Preis." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Welcher Anteil des Umsatzes 2025 kam aus Rohöl?",
+    "antwort": 84,
+    "einheit": "%",
+    "text": "84 %: 204,0 von 241,6 Mio. $. Dabei war nur rund die Hälfte der geförderten Menge Öl."
+  },
+  "staerken": [
+    { "icon": "up", "titel": "Mehr Förderung", "kurz": "Rund 28.000 Barrel am Tag.", "text": "2025 förderte Prairie im Schnitt 18.487 Barrel Öläquivalent am Tag und lag zum Jahresende bei rund 28.000." },
+    { "icon": "box", "titel": "Große Reserven", "kurz": "121 Mio. Barrel nachgewiesen.", "text": "Die nachgewiesenen Reserven lagen Ende 2025 bei rund 121 Mio. Barrel Öläquivalent, alle im DJ-Becken in Colorado." },
+    { "icon": "shield", "titel": "Preise abgesichert", "kurz": "Termingeschäfte bis 2028/29.", "text": "Für 2026 sind rund 4,2 Mio. Barrel Öl zu durchschnittlich 62,36 $ abgesichert. Das dämpft die Wirkung fallender Preise." }
+  ],
+  "risiken": [
+    { "icon": "drop", "titel": "Abhängig vom Ölpreis", "kurz": "84 % des Umsatzes aus Öl.", "text": "Fällt der Ölpreis, sinkt der Umsatz direkt. Die Absicherungen decken nur einen Teil der Fördermenge." },
+    { "icon": "bank", "titel": "Kredit für Zukauf", "kurz": "366 Mio. $ beansprucht.", "text": "Der Zukauf von Bayswater für 602,75 Mio. $ wurde größtenteils mit Krediten bezahlt. Ende 2025 waren 366 Mio. $ der Kreditlinie gezogen." },
+    { "icon": "pin", "titel": "Nur eine Region", "kurz": "Alles im DJ-Becken.", "text": "Alle nachgewiesenen Reserven liegen in einem Becken in Colorado. Regeln oder Genehmigungen dort treffen das ganze Geschäft." }
+  ],
+  "quiz": {
+    "frage": "In welchem US-Bundesstaat fördert Prairie Operating?",
+    "optionen": ["Texas", "Colorado", "Alaska"],
+    "richtig": 1,
+    "text": "Im Denver-Julesburg-Becken in Colorado, unter anderem in Weld County."
+  },
+  "belege": [
+    { "titel": "Prairie Operating Co.: Ergebnis 2025 (Form 8-K, Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/1162896/000114036126012029/ef20068429_ex99-1.htm", "abgerufen": "2026-12-07" },
+    { "titel": "Prairie Operating Co. Announces Year-End 2025 Results (Finviz)", "url": "https://finviz.com/news/340996/prairie-operating-co-announces-year-end-2025-results", "abgerufen": "2026-12-07" }
+  ]
+}

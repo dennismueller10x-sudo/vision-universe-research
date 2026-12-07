@@ -1,0 +1,55 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "CVV",
+  "stand": "2026-12-07",
+  "hook": "Baut die Anlagen, in denen Keramik für *Triebwerke* entsteht.",
+  "satz": "Ein Maschinenbauer aus New York, der Anlagen für Beschichtungen, Hochleistungs-Werkstoffe und die Zucht von Siliziumkarbid-Kristallen baut.",
+  "karte": "Anlagenbauer für neue Werkstoffe",
+  "bausteine": [
+    { "icon": "plane", "name": "Luftfahrt" },
+    { "icon": "factory", "name": "Industrie" },
+    { "icon": "flask", "name": "Forschung" }
+  ],
+  "segmente": {
+    "gj": 2025,
+    "einheit": "Mio. $",
+    "items": [
+      { "name": "CVD Equipment", "icon": "gear", "umsatz": 18.1, "gewinn": -0.5, "text": "Anlagen für Beschichtung, Kristallzucht und Wärmebehandlung. 18,1 Mio. $ Umsatz, 0,5 Mio. $ Segmentverlust." },
+      { "name": "SDC (Gassysteme)", "icon": "drop", "umsatz": 7.9, "gewinn": 1.7, "text": "Hochreine Gasversorgung, etwa für Chipfabriken. 7,9 Mio. $ Umsatz, 1,7 Mio. $ Ergebnis. Im April 2026 an Atlas Copco verkauft." }
+    ]
+  },
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Industrie", "icon": "factory", "anteil": 45, "text": "Kunden aus vielen Branchen, die Anlagen für Beschichtungen und Werkstoffe bestellen." },
+      { "name": "Luftfahrt", "icon": "plane", "anteil": 31, "text": "Hersteller von Flugzeugtriebwerken, die Keramik-Verbundstoffe herstellen." },
+      { "name": "Forschung", "icon": "flask", "anteil": 24, "text": "Vor allem Universitäten und Forschungsinstitute." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent vom Umsatz 2025 kamen vom größten Kunden?",
+    "antwort": 28,
+    "einheit": "%",
+    "text": "27,6 % des Umsatzes von 25,8 Mio. $ kamen 2025 von einem einzigen Kunden. Der zweitgrößte brachte 13,7 %."
+  },
+  "staerken": [
+    { "icon": "plane", "titel": "Kunden in der Luftfahrt", "kurz": "Anlagen für Keramik-Verbundstoffe.", "text": "Zu den Kunden zählen laut Bericht zwei führende Hersteller von Gasturbinen-Triebwerken. Sie fertigen mit CVD-Anlagen Keramik-Verbundstoffe für Triebwerksteile." },
+    { "icon": "wallet", "titel": "Geld aus dem SDC-Verkauf", "kurz": "Rund 15,6 Mio. $ netto im April 2026.", "text": "Nach dem Verkauf der Sparte SDC an Atlas Copco blieben laut Quartalsbericht rund 15,6 Mio. $ netto. Das Geld soll Spielraum schaffen und mögliche Zukäufe ermöglichen." },
+    { "icon": "flask", "titel": "Über 40 Jahre Erfahrung", "kurz": "Eigenes Anwendungslabor.", "text": "Seit mehr als 40 Jahren baut CVD Anlagen für Abscheidung aus der Gasphase und Kristallzucht. Im eigenen Labor testen Kunden ihre Verfahren." }
+  ],
+  "risiken": [
+    { "icon": "down", "titel": "Auftragsbestand geschrumpft", "kurz": "6,6 statt 19,4 Mio. $.", "text": "Ende 2025 lagen Aufträge über 6,6 Mio. $ vor, ein Jahr zuvor waren es 19,4 Mio. $. Neue Bestellungen fielen 2025 um 54 % auf 13,0 Mio. $." },
+    { "icon": "users", "titel": "Wenige große Kunden", "kurz": "Zwei Kunden: 41 % vom Umsatz.", "text": "2025 brachten zwei Kunden 27,6 % und 13,7 % des Umsatzes. Bestellt einer von ihnen weniger, fehlt schnell ein großer Teil." },
+    { "icon": "chip", "titel": "Flaute bei Siliziumkarbid", "kurz": "Zu viele Wafer am Weltmarkt.", "text": "Weltweit gibt es zu viele 150- und 200-mm-Wafer aus Siliziumkarbid. Das drückt laut Bericht die Nachfrage nach den PVT-Anlagen zur Kristallzucht." }
+  ],
+  "quiz": {
+    "frage": "Welcher Kundenmarkt brachte CVD 2025 den meisten Umsatz?",
+    "optionen": ["Luftfahrt", "Industrie", "Forschung"],
+    "richtig": 1,
+    "text": "Industrie-Kunden brachten 11,6 von 25,8 Mio. $, vor der Luftfahrt mit 8,0 Mio. $."
+  },
+  "belege": [
+    { "titel": "CVD Equipment: Jahresbericht Form 10-K für 2025 (SEC, Sparten und Endmärkte)", "url": "https://www.sec.gov/Archives/edgar/data/766792/000149315226013567/form10-k.htm", "abgerufen": "2026-12-07" },
+    { "titel": "CVD Equipment: Quartalsbericht Form 10-Q (SEC, November 2026, Verkauf von SDC)", "url": "https://www.sec.gov/Archives/edgar/data/766792/000149315226050264/form10-q.htm", "abgerufen": "2026-12-07" }
+  ]
+}

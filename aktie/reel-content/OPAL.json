@@ -1,0 +1,48 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "OPAL",
+  "stand": "2026-12-07",
+  "hook": "Aus dem Gas von *Mülldeponien* wird Treibstoff für Lkw.",
+  "satz": "OPAL Fuels fängt Methan aus Deponien und Mist auf, macht daraus erneuerbares Erdgas und betreibt Gas-Tankstellen für Lkw-Flotten.",
+  "karte": "Biogas und Lkw-Tankstellen",
+  "bausteine": [
+    { "icon": "leaf", "name": "Biogas" },
+    { "icon": "truck", "name": "Tankstellen" },
+    { "icon": "bolt", "name": "Strom" }
+  ],
+  "segmente": {
+    "gj": 2025,
+    "einheit": "Mio. $",
+    "items": [
+      { "name": "Tankstellen-Service", "icon": "truck", "umsatz": 214.6, "gewinn": 46.7, "text": "Bau, Betrieb und Belieferung von Gas-Tankstellen für Lkw-Flotten. 214,6 Mio. $ Umsatz, 46,7 Mio. $ bereinigtes EBITDA." },
+      { "name": "Erneuerbares Gas", "icon": "leaf", "umsatz": 101.7, "gewinn": 70.5, "text": "Gas aus Deponien und Mist, aufbereitet zu Erdgas-Qualität. 101,7 Mio. $ Umsatz, 70,5 Mio. $ bereinigtes EBITDA." },
+      { "name": "Strom aus Deponiegas", "icon": "bolt", "umsatz": 32.8, "gewinn": 9.6, "text": "Kraftwerke an Deponien machen aus dem Gas Strom. 32,8 Mio. $ Umsatz, 9,6 Mio. $ bereinigtes EBITDA." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent des Umsatzes kamen 2025 aus dem Tankstellen-Geschäft?",
+    "antwort": 61,
+    "einheit": "%",
+    "text": "214,6 von 349,0 Mio. $ Umsatz stammten 2025 aus der Sparte Tankstellen-Service."
+  },
+  "staerken": [
+    { "icon": "leaf", "titel": "Eigene Gasquellen", "kurz": "12 Biogas-Anlagen in Betrieb.", "text": "Ende 2025 liefen 12 Anlagen für erneuerbares Erdgas. Sie erzeugten 2025 rund 4,9 Mio. MMBtu, die Auslegung liegt bei 9,1 Mio. MMBtu im Jahr." },
+    { "icon": "loop", "titel": "Gas und Zapfsäule aus einer Hand", "kurz": "Eigenes Gas für eigene Stationen.", "text": "OPAL erzeugt das Gas und betreibt zugleich Tankstellen für Lkw-Flotten. So bleibt ein größerer Teil der Kette im eigenen Haus." },
+    { "icon": "up", "titel": "Wachsender Absatz", "kurz": "Umsatz 2025 plus 16 %.", "text": "Der Umsatz stieg 2025 um 16 % auf 349,0 Mio. $. Die Tankstellen-Sparte gab 161,9 Mio. Gallonen-Äquivalente Treibstoff ab, 8 % mehr." }
+  ],
+  "risiken": [
+    { "icon": "scale", "titel": "Abhängig von Förderregeln", "kurz": "Umweltzertifikate schwanken.", "text": "Ein Teil der Erlöse stammt aus Umweltzertifikaten der US-Förderprogramme für erneuerbare Kraftstoffe. Ändern sich Regeln oder Preise, ändern sich die Erlöse." },
+    { "icon": "truck", "titel": "Flotten zögern", "kurz": "Kunden schieben Investitionen auf.", "text": "Laut Unternehmen blieb das Sparten-EBITDA 2025 unter der eigenen Planung, weil Flottenkunden Entscheidungen über neue Gas-Lkw aufschoben." },
+    { "icon": "down", "titel": "Weniger Strom-Umsatz", "kurz": "Strom-Sparte schrumpfte.", "text": "Der Umsatz mit Strom aus Deponiegas fiel 2025 von 44,7 auf 32,8 Mio. $, ein Minus von gut einem Viertel." }
+  ],
+  "quiz": {
+    "frage": "Welche Sparte brachte 2025 das höchste bereinigte EBITDA?",
+    "optionen": ["Tankstellen-Service", "Erneuerbares Gas", "Strom aus Deponiegas"],
+    "richtig": 1,
+    "text": "Erneuerbares Gas: 70,5 Mio. $ bereinigtes EBITDA bei nur 101,7 Mio. $ Umsatz."
+  },
+  "belege": [
+    { "titel": "OPAL Fuels: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung)", "url": "https://investors.opalfuels.com/news-releases/news-release-details/opal-fuels-reports-fourth-quarter-and-full-year-2025-results", "abgerufen": "2026-12-07" },
+    { "titel": "Stock Titan: OPAL Fuels Reports Fourth Quarter and Full Year 2025 Results (Sparten-Tabellen)", "url": "https://www.stocktitan.net/news/OPAL/opal-fuels-reports-fourth-quarter-and-full-year-2025-z6nyp9byibxy.html", "abgerufen": "2026-12-07" }
+  ]
+}

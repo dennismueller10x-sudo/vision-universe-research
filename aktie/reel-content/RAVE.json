@@ -1,0 +1,56 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "RAVE",
+  "stand": "2026-12-07",
+  "hook": "Eine Pizzakette, die selbst *keine* Pizzeria betreibt.",
+  "satz": "Rave vergibt Lizenzen für die Pizzaketten Pizza Inn und Pie Five und verdient an Gebühren der Franchise-Nehmer und an Rabatten der Lieferanten.",
+  "karte": "Pizza-Franchisegeber",
+  "bausteine": [
+    { "icon": "food", "name": "Pizza Inn" },
+    { "icon": "store", "name": "Pie Five" },
+    { "icon": "truck", "name": "Lieferkette" }
+  ],
+  "segmente": {
+    "gj": 2026,
+    "einheit": "Mio. $",
+    "items": [
+      { "name": "Pizza Inn", "icon": "food", "umsatz": 12.0, "gewinn": 8.9, "text": "Buffet-, Liefer- und Express-Pizzerien von Franchise-Nehmern. 12,0 Mio. $ Umsatz, 8,9 Mio. $ Sparten-Ergebnis." },
+      { "name": "Pie Five", "icon": "store", "umsatz": 0.9, "gewinn": 0.6, "text": "Schnelle Pizza nach Wunsch belegt. 0,9 Mio. $ Umsatz, 0,6 Mio. $ Sparten-Ergebnis." }
+    ]
+  },
+  "geldquellen": {
+    "gj": 2026,
+    "items": [
+      { "name": "Lieferanten-Rabatte", "icon": "truck", "anteil": 44, "text": "Lieferanten und Großhändler zahlen Rave für die Mengen, die die Pizzerien bei ihnen einkaufen." },
+      { "name": "Lizenzgebühren", "icon": "pct", "anteil": 36, "text": "Ein fester Anteil vom Umsatz jeder Franchise-Pizzeria." },
+      { "name": "Werbefonds", "icon": "mega", "anteil": 17, "text": "Beiträge der Franchise-Nehmer für gemeinsame Werbung der Marken." },
+      { "name": "Sonstiges", "icon": "dots", "anteil": 3, "text": "Eintrittsgebühren neuer Franchise-Nehmer, Lizenzen im Ausland und Tagungsgelder." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent von Raves Umsatz bringt die zweite Marke Pie Five?",
+    "antwort": 7,
+    "einheit": "%",
+    "text": "0,9 von 12,9 Mio. $ Umsatz kamen im Geschäftsjahr 2026 von Pie Five, der Rest von Pizza Inn."
+  },
+  "staerken": [
+    { "icon": "pct", "titel": "Hohe Marge", "kurz": "Wenig Kapital, viel Ergebnis.", "text": "Ohne eigene Restaurants blieben im Geschäftsjahr 2026 von 12,9 Mio. $ Umsatz 3,5 Mio. $ operativer Gewinn." },
+    { "icon": "clock", "titel": "Lange Geschichte", "kurz": "Pizza Inn gibt es seit 1958.", "text": "Die Marke ist vor allem im Süden der USA bekannt: Ende Juni 2026 liefen 91 Pizza-Inn-Restaurants im Inland und 18 im Ausland." },
+    { "icon": "up", "titel": "Mehr Buffet-Pizzerien", "kurz": "Pizza Inn wächst leicht.", "text": "Der Inlandsumsatz der Pizza-Inn-Restaurants stieg im Geschäftsjahr 2026 um 3,4 %, auch weil im Schnitt 80 statt 77 Buffet-Lokale offen waren." }
+  ],
+  "risiken": [
+    { "icon": "down", "titel": "Pie Five schrumpft", "kurz": "Weniger Läden, weniger Umsatz.", "text": "Die Restaurantumsätze von Pie Five fielen im Geschäftsjahr 2026 um 23,8 %, im Schnitt waren nur noch 15 statt 20 Läden offen." },
+    { "icon": "truck", "titel": "Abhängig von Lieferanten", "kurz": "Ein Lieferant bringt 14 %.", "text": "Ein einzelner Lieferant stand für rund 14 % des Gesamtumsatzes. Ändern sich die Rabattverträge, sinken die Einnahmen." },
+    { "icon": "users", "titel": "Starke Konkurrenz", "kurz": "Große Pizzaketten und Tiefkühlpizza.", "text": "Rave konkurriert mit nationalen Pizzaketten, die bekannter sind und mehr Geld haben, und mit Tiefkühlpizza aus dem Supermarkt." }
+  ],
+  "quiz": {
+    "frage": "Woher kam 2026 der größte Teil von Raves Umsatz?",
+    "optionen": ["Lizenzgebühren", "Lieferanten-Rabatte", "Eigene Pizzerien"],
+    "richtig": 1,
+    "text": "Lieferanten-Rabatte brachten 5,7 Mio. $, Lizenzgebühren 4,7 Mio. $. Eigene Pizzerien hat Rave nicht."
+  },
+  "belege": [
+    { "titel": "Rave Restaurant Group: Jahresbericht Form 10-K, Geschäftsjahr bis 28.06.2026 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/718332/000114036126037514/ef20075484_10k.htm", "abgerufen": "2026-12-07" },
+    { "titel": "Rave Restaurant Group: Ergebnisse viertes Quartal und Geschäftsjahr 2026 (Pressemitteilung, 24.09.2026)", "url": "https://www.sec.gov/Archives/edgar/data/718332/000114036126037515/ef20082655_ex99-1.htm", "abgerufen": "2026-12-07" }
+  ]
+}

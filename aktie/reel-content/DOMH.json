@@ -1,0 +1,48 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "DOMH",
+  "stand": "2026-12-07",
+  "hook": "Früher Pharmafirma, heute begleitet sie *Börsengänge*.",
+  "satz": "Dominari ist eine kleine New Yorker Investmentbank: Sie begleitet Börsengänge und Kapitalerhöhungen, handelt Wertpapiere und vermittelt Versicherungen.",
+  "karte": "Kleine Investmentbank aus New York",
+  "bausteine": [
+    { "icon": "bank", "name": "Emissionen" },
+    { "icon": "chart", "name": "Handel" },
+    { "icon": "shield", "name": "Versicherung" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Emissionsgeschäft", "icon": "bank", "anteil": 64, "text": "Gebühren für Börsengänge, Kapitalerhöhungen und Privatplatzierungen." },
+      { "name": "Erfolgsbeteiligung", "icon": "star", "anteil": 18, "text": "Gewinnanteile (Carried Interest) aus Anlagevehikeln, die Dominari für Kunden verwaltet." },
+      { "name": "Provisionen", "icon": "chart", "anteil": 16, "text": "Gebühren für Wertpapiergeschäfte der Kunden, gestiegen mit der wachsenden Kundenzahl." },
+      { "name": "Sonstiges", "icon": "dots", "anteil": 2, "text": "Zinsen, Eigenhandel und andere Erlöse zusammen." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent vom Umsatz kamen 2025 aus der Begleitung von Börsengängen und Platzierungen?",
+    "antwort": 64,
+    "einheit": "%",
+    "text": "79,0 von 123,1 Mio. $ Umsatz stammten 2025 aus dem Emissionsgeschäft, ein Jahr davor waren es 11,4 Mio. $."
+  },
+  "staerken": [
+    { "icon": "up", "titel": "Stark gewachsenes Geschäft", "kurz": "Umsatz von 21 auf 123 Mio. $.", "text": "2025 stieg der Umsatz von 21,0 auf 123,1 Mio. $, vor allem weil die Tochter Dominari Securities deutlich mehr Emissionen begleitete." },
+    { "icon": "chart", "titel": "Bank-Sparte mit Gewinn", "kurz": "23,3 Mio. $ operativer Gewinn.", "text": "Die Wertpapier-Sparte Dominari Financial erzielte 2025 einen operativen Gewinn von 23,3 Mio. $. Der Verlust entstand auf der Holding-Ebene." },
+    { "icon": "coin", "titel": "Beteiligung zu Geld gemacht", "kurz": "32,4 Mio. $ aus Aktienverkauf.", "text": "Dominari verkaufte alle 23,2 Mio. Aktien an American Bitcoin (ABTC) für 32,4 Mio. $. Das Geld floss im Januar 2026." }
+  ],
+  "risiken": [
+    { "icon": "pct", "titel": "Hohe Personalkosten", "kurz": "Vergütung über dem Umsatz.", "text": "Vergütungen kosteten 2025 145,3 Mio. $, mehr als der Umsatz von 123,1 Mio. $. Dazu zählten Provisionen und Vergütung in Aktien." },
+    { "icon": "down", "titel": "Schwankende Emissionen", "kurz": "Abhängig von der Börsenlage.", "text": "Fast zwei Drittel des Umsatzes kommen aus Emissionen. Laut Bericht schwanken diese Erlöse stark mit der Lage an den Kapitalmärkten." },
+    { "icon": "scale", "titel": "Strenge Aufsicht", "kurz": "Broker unter SEC und FINRA.", "text": "Als Broker-Dealer unterliegt Dominari Securities der Aufsicht von SEC und FINRA. Verstöße können Strafen oder Einschränkungen des Geschäfts nach sich ziehen." }
+  ],
+  "quiz": {
+    "frage": "Was war Dominari früher?",
+    "optionen": ["Pharmafirma", "Bergbaufirma", "Fluglinie"],
+    "richtig": 0,
+    "text": "Vorher hieß die Firma AIkido Pharma. Die alten Beteiligungen laufen als Sparte Legacy AIkido weiter."
+  },
+  "belege": [
+    { "titel": "Dominari Holdings: Jahresbericht Form 10-K 2025 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/12239/000121390026036897/ea0283159-10k_domin.htm", "abgerufen": "2026-12-07" },
+    { "titel": "Dominari Holdings: Pressemitteilung zu den Ergebnissen 2025 (SEC Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/12239/000121390026036958/ea028398901ex99-1.htm", "abgerufen": "2026-12-07" }
+  ]
+}

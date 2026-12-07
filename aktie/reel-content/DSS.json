@@ -1,0 +1,47 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "DSS",
+  "stand": "2026-12-07",
+  "hook": "Eine Holding, die ihr Geld fast nur mit *Schachteln* verdient.",
+  "satz": "Eine US-Holding mit Verpackungsdruck, Wertpapierhandel, Immobilien und Biotech-Beteiligungen; den Großteil des Umsatzes bringen Verpackungen.",
+  "karte": "Verpackung plus Beteiligungen",
+  "bausteine": [
+    { "icon": "box", "name": "Verpackung" },
+    { "icon": "chart", "name": "Wertpapiere" },
+    { "icon": "building", "name": "Immobilien" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Verpackungsdruck", "icon": "box", "anteil": 87, "text": "Bedruckte Schachteln und Verpackungen von Premier Packaging. 18,1 Mio. $ Umsatz." },
+      { "name": "Provisionen", "icon": "chart", "anteil": 7, "text": "Wertpapierhandel und Vermögensverwaltung. 1,4 Mio. $, 39 % mehr als 2024." },
+      { "name": "Mieten", "icon": "building", "anteil": 6, "text": "Vermietete Gebäude. 1,2 Mio. $, 31 % weniger wegen Leerstand in Pittsburgh." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent vom Umsatz kommen aus dem Verpackungsdruck?",
+    "antwort": 87,
+    "einheit": "%",
+    "text": "18,1 von 20,8 Mio. $ Umsatz kamen 2025 aus bedruckten Verpackungen."
+  },
+  "staerken": [
+    { "icon": "up", "titel": "Wachsende Verpackung", "kurz": "Plus 12 % im Jahr 2025.", "text": "Der Umsatz mit Druckprodukten stieg 2025 auf 18,1 Mio. $, dank neuer Kunden und stärkerer Nachfrage bestehender Kunden." },
+    { "icon": "factory", "titel": "Neues Werk", "kurz": "Premier Packaging in Rochester.", "text": "Die Verpackungstochter arbeitet in einem neuen Werk in Rochester im US-Bundesstaat New York." },
+    { "icon": "dots", "titel": "Mehrere Standbeine", "kurz": "Druck, Finanzen, Immobilien.", "text": "Neben Verpackung berichtet DSS über Biotech, Kreditvergabe sowie Wertpapiere und Vermögensverwaltung." }
+  ],
+  "risiken": [
+    { "icon": "users", "titel": "Großkunde", "kurz": "Ein Kunde bringt 29 %.", "text": "Ein einzelner Kunde stand 2025 für rund 29 % des Konzernumsatzes. Fällt er weg, fehlt viel Umsatz." },
+    { "icon": "down", "titel": "Anhaltende Verluste", "kurz": "Betrieb schreibt rote Zahlen.", "text": "Laut Jahresbericht kann DSS wegen bisheriger Verluste und der Geldlage Schulden womöglich nicht fristgerecht zurückzahlen." },
+    { "icon": "home", "titel": "Leerstand", "kurz": "Mieteinnahmen fielen um 31 %.", "text": "Ein leerstehendes Gebäude in Pittsburgh drückte die Mieteinnahmen 2025 auf 1,2 Mio. $." }
+  ],
+  "quiz": {
+    "frage": "Welches Geschäft bringt DSS den meisten Umsatz?",
+    "optionen": ["Biotech", "Verpackungsdruck", "Mieten"],
+    "richtig": 1,
+    "text": "Bedruckte Verpackungen brachten 2025 rund 87 % des Umsatzes von 20,8 Mio. $."
+  },
+  "belege": [
+    { "titel": "DSS, Inc.: Jahresbericht Form 10-K 2025 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/771999/000149315226014231/form10-k.htm", "abgerufen": "2026-12-07" },
+    { "titel": "Stock Titan: DSS Inc. Files Annual Report (10-K)", "url": "https://www.stocktitan.net/sec-filings/DSS/10-k-dss-inc-files-annual-report-e03c3cd57220.html", "abgerufen": "2026-12-07" }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "BCS",
+  "stand": "2026-12-07",
+  "hook": "Die britische Hausbank verdient fast die Hälfte am *Handelsparkett*.",
+  "satz": "Barclays ist eine britische Großbank mit Filialgeschäft in Großbritannien, Kreditkarten in den USA und einer großen Investmentbank.",
+  "karte": "Großbank aus London",
+  "bausteine": [
+    { "icon": "bank", "name": "Privatkunden" },
+    { "icon": "chart", "name": "Investmentbank" },
+    { "icon": "card", "name": "Kreditkarten" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Investmentbank", "icon": "chart", "anteil": 45, "text": "Handel mit Anleihen, Devisen und Aktien sowie Beratung. 13,1 Mrd. £ Erträge 2025." },
+      { "name": "Barclays UK", "icon": "bank", "anteil": 30, "text": "Konten, Hypotheken und Kredite für Privatkunden in Großbritannien. 8,7 Mrd. £ Erträge." },
+      { "name": "US-Kundenbank", "icon": "card", "anteil": 13, "text": "Kreditkarten und Sparkonten für Kunden in den USA. 3,7 Mrd. £ Erträge." },
+      { "name": "UK-Firmenkundenbank", "icon": "building", "anteil": 7, "text": "Kredite, Zahlungsverkehr und Konten für britische Firmen. 2,1 Mrd. £ Erträge." },
+      { "name": "Privatbank und Vermögen", "icon": "gem", "anteil": 5, "text": "Vermögensverwaltung für wohlhabende Kunden. 1,4 Mrd. £ Erträge." },
+      { "name": "Zentrale", "icon": "dots", "anteil": 1, "text": "Erträge der Konzernzentrale, 0,3 Mrd. £." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Welcher Anteil der Erträge von Barclays kam 2025 aus der Investmentbank?",
+    "antwort": 45,
+    "einheit": "%",
+    "text": "13,1 von 29,1 Mrd. £ Gesamterträgen kamen 2025 aus der Investmentbank, also rund 45 %."
+  },
+  "staerken": [
+    { "icon": "globe", "titel": "Große Investmentbank", "kurz": "Handel an den Weltfinanzmärkten.", "text": "Die Investmentbank steigerte ihre Erträge 2025 um rund 11 % auf 13,1 Mrd. £, vor allem durch das Handelsgeschäft in unruhigen Märkten." },
+    { "icon": "users", "titel": "Breites Privatkundengeschäft", "kurz": "Konten und Hypotheken in Großbritannien.", "text": "Barclays UK brachte 2025 Erträge von 8,7 Mrd. £. Spareinlagen und Hypotheken sind ein vergleichsweise gleichmäßiges Geschäft." },
+    { "icon": "shield", "titel": "Kapitalpolster", "kurz": "Harte Kernkapitalquote 14,3 %.", "text": "Ende 2025 lag die harte Kernkapitalquote bei 14,3 %. Der Vorsteuergewinn stieg 2025 um 13 % auf 9,1 Mrd. £." }
+  ],
+  "risiken": [
+    { "icon": "chart", "titel": "Schwankender Handel", "kurz": "Ruhige Märkte bringen weniger.", "text": "Fast die Hälfte der Erträge hängt an der Investmentbank. In ruhigen Phasen an den Finanzmärkten fallen die Handelserträge meist niedriger aus." },
+    { "icon": "card", "titel": "Kreditausfälle", "kurz": "Kreditkarten reagieren auf Konjunktur.", "text": "Mit Kreditkarten in den USA und Krediten in Großbritannien trägt Barclays das Risiko, dass Kunden in schwächeren Zeiten nicht zurückzahlen." },
+    { "icon": "pct", "titel": "Zinsen und Währung", "kurz": "Pfund und Zinsniveau zählen.", "text": "Die Bank berichtet in Pfund. Sinkende Zinsen drücken die Marge im Kreditgeschäft, Wechselkurse verändern die Dollar-Werte der Zahlen." }
+  ],
+  "quiz": {
+    "frage": "Welcher Bereich brachte Barclays 2025 die meisten Erträge?",
+    "optionen": ["Barclays UK", "Investmentbank", "US-Kreditkarten"],
+    "richtig": 1,
+    "text": "Die Investmentbank brachte 13,1 Mrd. £, Barclays UK 8,7 Mrd. £ und die US-Kundenbank 3,7 Mrd. £."
+  },
+  "belege": [
+    { "titel": "Barclays PLC: 2025 Results Announcement (RNS, Erträge je Bereich)", "url": "https://www.proactiveinvestors.com/rns/details/1827273", "abgerufen": "2026-12-07" },
+    { "titel": "Barclays PLC: 2025 Results Announcement (Investegate)", "url": "https://www.investegate.co.uk/announcement/rns/barclays--barc/2025-results-announcement-/9422474", "abgerufen": "2026-12-07" },
+    { "titel": "RTÉ: Barclays Jahresergebnis 2025", "url": "https://www.rte.ie/news/business/2026/0210/1557622-barclays-annual-results", "abgerufen": "2026-12-07" }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "MYO",
+  "stand": "2026-12-07",
+  "hook": "Eine Armschiene, die *Muskelsignale* liest und gelähmte Arme bewegt.",
+  "satz": "Myomo baut die MyoPro: eine angepasste, motorisierte Armorthese, mit der Menschen nach Schlaganfall oder Nervenverletzung Arm und Hand wieder nutzen.",
+  "karte": "Robotik für gelähmte Arme",
+  "bausteine": [
+    { "icon": "health", "name": "Armorthese" },
+    { "icon": "chip", "name": "Muskelsensor" },
+    { "icon": "shield", "name": "Erstattung" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Direkt an Patienten", "icon": "heart", "anteil": 74, "text": "Myomo versorgt Patienten selbst und rechnet mit der Versicherung ab. 30,4 Mio. $ Umsatz, plus 20 %." },
+      { "name": "International", "icon": "globe", "anteil": 17, "text": "Über Partner u. a. in Deutschland, Großbritannien und Italien. 6,8 Mio. $ Umsatz, plus 48 %." },
+      { "name": "US-Orthopädiebetriebe", "icon": "store", "anteil": 7, "text": "Orthopädietechniker passen die MyoPro an und rechnen selbst ab. 2,9 Mio. $ Umsatz." },
+      { "name": "Veteranenbehörde VA", "icon": "building", "anteil": 2, "text": "Versorgung in Kliniken der US-Veteranenbehörde. 0,8 Mio. $ Umsatz." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent vom Umsatz kamen 2025 von Patienten der staatlichen Medicare Part B?",
+    "antwort": 54,
+    "einheit": "%",
+    "text": "54 % des Umsatzes stammten 2025 von Patienten mit Medicare Part B, 2024 waren es 49 %."
+  },
+  "staerken": [
+    { "icon": "shield", "titel": "Feste Medicare-Vergütung", "kurz": "Eigene Abrechnungscodes seit 2024.", "text": "Die US-Behörde CMS hat für die MyoPro Preise unter zwei Abrechnungscodes festgelegt. Seit 2024 versorgt Myomo auch Medicare-Part-B-Patienten." },
+    { "icon": "up", "titel": "Wachsender Umsatz", "kurz": "Plus 26 % auf 40,9 Mio. $ im Jahr 2025.", "text": "Mehr verkaufte Geräte und ein höherer Durchschnittspreis trieben den Umsatz. Ende 2025 warteten 1.528 Patienten im Erstattungsprozess." },
+    { "icon": "lock", "titel": "Eigene Patente", "kurz": "35 eigene erteilte Patente.", "text": "Die ursprünglichen MIT-Patente liefen 2023 aus. Myomo hält inzwischen 35 eigene Patente, unter anderem für den motorisierten Handgriff." }
+  ],
+  "risiken": [
+    { "icon": "bank", "titel": "Wenige Kostenträger", "kurz": "Medicare entscheidet über viel Umsatz.", "text": "Ändert die Behörde CMS Regeln oder Preise für die MyoPro, trifft das einen großen Teil des Umsatzes. Medicare-Advantage-Versicherer genehmigen seit 2024 weniger Geräte." },
+    { "icon": "wallet", "titel": "Noch Verluste", "kurz": "Operativer Verlust 2025: 14,4 Mio. $.", "text": "Ende 2025 hatte Myomo 18,4 Mio. $ an Bargeld und kurzfristigen Anlagen, dazu einen Kreditrahmen über 17,5 Mio. $ von Avenue." },
+    { "icon": "factory", "titel": "Ein Zulieferer", "kurz": "Wichtige Baugruppen aus einer Hand.", "text": "Zentrale Baugruppen der MyoPro fertigt ein einziger externer Hersteller. Fällt er aus, kann die Auslieferung stocken." }
+  ],
+  "quiz": {
+    "frage": "Womit steuert ein Patient die MyoPro?",
+    "optionen": ["Mit der Stimme", "Mit Muskelsignalen", "Mit einer App"],
+    "richtig": 1,
+    "text": "Sensoren auf der Haut messen schwache Muskelsignale, Motoren verstärken dann die Bewegung."
+  },
+  "belege": [
+    { "titel": "Myomo: Jahresbericht 2025 (Form 10-K, Umsatz nach Vertriebswegen, Medicare-Anteil)", "url": "https://www.sec.gov/Archives/edgar/data/1369290/000119312526098531/myo-20251231.htm", "abgerufen": "2026-12-07" },
+    { "titel": "SEC EDGAR: Einreichung Form 10-K 2025 von Myomo", "url": "https://www.sec.gov/Archives/edgar/data/1369290/000119312526098531/0001193125-26-098531-index.htm", "abgerufen": "2026-12-07" }
+  ]
+}

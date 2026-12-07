@@ -1,0 +1,48 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "BTMD",
+  "stand": "2026-12-07",
+  "hook": "Ein Hormon-Anbieter, der wie eine *Franchise-Kette* arbeitet.",
+  "satz": "biote schult Ärzte in Hormontherapie mit kleinen Hormon-Pellets, liefert die Pellets und verkauft Nahrungsergänzungsmittel.",
+  "karte": "Hormontherapie für Arztpraxen",
+  "bausteine": [
+    { "icon": "health", "name": "Hormon-Pellets" },
+    { "icon": "users", "name": "Ärzte-Schulung" },
+    { "icon": "leaf", "name": "Ergänzungen" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Pellet-Behandlungen", "icon": "health", "anteil": 71, "text": "Praxen zahlen je Behandlung mit Hormon-Pellets. 137,0 Mio. $, weniger als im Vorjahr." },
+      { "name": "Nahrungsergänzung", "icon": "leaf", "anteil": 22, "text": "Eigene Präparate für Hormone und Vitamine, vertrieben über Praxen. 42,9 Mio. $." },
+      { "name": "Zubehör und Versand", "icon": "box", "anteil": 4, "text": "Einweg-Instrumente zum Einsetzen der Pellets sowie Versandgebühren." },
+      { "name": "Schulung und Service", "icon": "users", "anteil": 3, "text": "Ausbildung der Praxisteams, Vertragsleistungen und Sonstiges." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent vom Umsatz 2025 kamen aus Pellet-Behandlungen?",
+    "antwort": 71,
+    "einheit": "%",
+    "text": "137,0 von 192,2 Mio. $ Umsatz kamen 2025 aus Hormon-Pellet-Behandlungen."
+  },
+  "staerken": [
+    { "icon": "loop", "titel": "Komplettpaket für Praxen", "kurz": "Schulung, Software, Ware.", "text": "biote liefert Ausbildung, Dosier-Software, Lagerverwaltung und die Pellets aus einer Hand. Das bindet die Praxen an das System." },
+    { "icon": "factory", "titel": "Eigene Herstellung", "kurz": "Asteria Health fertigt Pellets.", "text": "Die meisten Pellets stellt die eigene Herstellungsstätte Asteria Health her, eine von der FDA beaufsichtigte 503B-Einrichtung." },
+    { "icon": "chart", "titel": "Profitabel", "kurz": "35,6 Mio. $ operativer Gewinn.", "text": "2025 erzielte biote bei 192,2 Mio. $ Umsatz einen operativen Gewinn von 35,6 Mio. $." }
+  ],
+  "risiken": [
+    { "icon": "down", "titel": "Rückläufige Behandlungen", "kurz": "Pellet-Umsatz sank 2025.", "text": "Der Umsatz mit Pellet-Behandlungen fiel 2025 von 150,3 auf 137,0 Mio. $. Der Gesamtumsatz sank leicht auf 192,2 Mio. $." },
+    { "icon": "scale", "titel": "Regeln für Mischhormone", "kurz": "FDA könnte strenger werden.", "text": "Setzt die FDA Vorschläge der US-Akademien (NASEM) zu individuell gemischten Hormonen um, könnte das das Geschäft stark treffen." },
+    { "icon": "pin", "titel": "Regional gebündelt", "kurz": "Praxen in wenigen Regionen.", "text": "Die Partnerpraxen sind laut Bericht auf bestimmte Regionen konzentriert. Regionale Probleme wirken daher stärker." }
+  ],
+  "quiz": {
+    "frage": "Womit verdient biote das meiste Geld?",
+    "optionen": ["Hormon-Pellets", "Fitnessstudios", "Laborgeräte"],
+    "richtig": 0,
+    "text": "Gut 70 % des Umsatzes kamen 2025 aus Behandlungen mit Hormon-Pellets in Partnerpraxen."
+  },
+  "belege": [
+    { "titel": "biote Corp.: Jahresbericht 2025 (Form 10-K)", "url": "https://www.sec.gov/Archives/edgar/data/1819253/000119312526106099/btmd-20251231.htm", "abgerufen": "2026-12-07" },
+    { "titel": "biote Corp.: Mitteilung zum Jahresergebnis 2025 (Form 8-K)", "url": "https://www.sec.gov/Archives/edgar/data/1819253/000119312526102129/btmd-20260311.htm", "abgerufen": "2026-12-07" }
+  ]
+}

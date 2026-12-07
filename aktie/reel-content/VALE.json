@@ -1,0 +1,59 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "VALE",
+  "stand": "2026-12-07",
+  "hook": "Gut jeder zweite Dollar Umsatz kommt aus *China*.",
+  "satz": "Vale aus Brasilien gehört zu den größten Eisenerz-Förderern der Welt und baut dazu Kupfer und Nickel ab.",
+  "karte": "Eisenerz-Riese aus Brasilien",
+  "bausteine": [
+    { "icon": "gem", "name": "Eisenerz" },
+    { "icon": "bolt", "name": "Kupfer, Nickel" },
+    { "icon": "globe", "name": "Export" }
+  ],
+  "segmente": {
+    "gj": 2025,
+    "einheit": "Mrd. $",
+    "items": [
+      { "name": "Eisenerz-Lösungen", "icon": "gem", "umsatz": 30.13, "gewinn": 13.8, "text": "Feinerz, Pellets und Logistik. 30,1 Mrd. $ Umsatz, 13,8 Mrd. $ bereinigtes EBITDA." },
+      { "name": "Basismetalle", "icon": "bolt", "umsatz": 8.27, "gewinn": 3.36, "text": "Kupfer, Nickel und Nebenprodukte wie Gold. 8,3 Mrd. $ Umsatz, 3,4 Mrd. $ bereinigtes EBITDA." }
+    ]
+  },
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Eisenerz (Feinerz)", "icon": "gem", "anteil": 65, "text": "Feines Eisenerz für Stahlwerke, vor allem in Asien. 25,0 Mrd. $ Umsatz." },
+      { "name": "Pellets", "icon": "factory", "anteil": 11, "text": "Zu Kugeln gepresstes und gebranntes Eisenerz für Hochöfen. 4,4 Mrd. $ Umsatz." },
+      { "name": "Kupfer", "icon": "bolt", "anteil": 9, "text": "Vor allem aus Minen in der Region Carajás in Brasilien. 3,6 Mrd. $ Umsatz." },
+      { "name": "Nickel", "icon": "drop", "anteil": 7, "text": "Unter anderem für Edelstahl und Batterien. 2,7 Mrd. $ Umsatz." },
+      { "name": "Gold und Nebenmetalle", "icon": "coin", "anteil": 4, "text": "Gold, Platinmetalle, Silber und Kobalt fallen beim Kupfer- und Nickelabbau mit an." },
+      { "name": "Sonstiges", "icon": "dots", "anteil": 3, "text": "Andere Eisenprodukte, Logistik, Handel und Roherz." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent seines Umsatzes macht Vale mit Kunden in China?",
+    "antwort": 51,
+    "einheit": "%",
+    "text": "19,4 von 38,4 Mrd. $ Umsatz kamen 2025 aus China, also 51 %."
+  },
+  "staerken": [
+    { "icon": "up", "titel": "Hohe Fördermenge", "kurz": "Mehr Eisenerz und Kupfer als seit 2018.", "text": "2025 förderte Vale so viel Eisenerz und Kupfer wie seit 2018 nicht mehr; beim Nickel wuchs die Produktion zweistellig." },
+    { "icon": "dollar", "titel": "Niedrige Kosten", "kurz": "Barkosten von 21,3 $ je Tonne Erz.", "text": "Die direkten Förderkosten (C1) für Eisenerz lagen 2025 bei 21,3 $ je Tonne und sanken das zweite Jahr in Folge." },
+    { "icon": "bolt", "titel": "Wachsendes Kupfer", "kurz": "Kupfer-EBITDA +81 % im Jahr 2025.", "text": "Das bereinigte EBITDA im Kupfer stieg 2025 auf 2,8 Mrd. $. Neue Projekte wie Bacaba sollen die Laufzeit der Minen verlängern." }
+  ],
+  "risiken": [
+    { "icon": "globe", "titel": "Abhängig von China", "kurz": "51 % des Umsatzes aus einem Land.", "text": "Baut China weniger Häuser und Stahl, sinkt die Nachfrage nach Eisenerz. 2025 kamen 19,4 Mrd. $ Umsatz aus China." },
+    { "icon": "down", "titel": "Schwankende Preise", "kurz": "Pellet-Preis 2025 −13 %.", "text": "Der erzielte Preis für Pellets fiel 2025 um 13 %. Für Nickel in Kanada schrieb Vale 3,5 Mrd. $ ab, weil es mit niedrigeren Preisen rechnet." },
+    { "icon": "drop", "titel": "Erbe des Dammbruchs", "kurz": "Brumadinho kostet weiter Geld.", "text": "Nach dem Dammbruch von Brumadinho 2019 zahlt Vale weiter für Folgen und den Rückbau von Dämmen, 2025 rund 0,4 Mrd. $." }
+  ],
+  "quiz": {
+    "frage": "Welches Produkt bringt Vale den meisten Umsatz?",
+    "optionen": ["Kupfer", "Feines Eisenerz", "Nickel"],
+    "richtig": 1,
+    "text": "Feinerz brachte 2025 rund 25,0 Mrd. $, also 65 % des Umsatzes von 38,4 Mrd. $."
+  },
+  "belege": [
+    { "titel": "Vale: Performance in 4Q25 and 2025 (Ergebnisbericht, Sparten, Produkte, Regionen)", "url": "https://api.mziq.com/mzfilemanager/v2/d/53207d1c-63b4-48f1-96b7-19869fae19fe/0d85b370-58cc-698a-d7d8-a03173f32601?origin=2", "abgerufen": "2026-12-07" },
+    { "titel": "Hellenic Shipping News: Vale's performance in 4Q25 and 2025", "url": "https://www.hellenicshippingnews.com/?p=1123040", "abgerufen": "2026-12-07" },
+    { "titel": "MarketScreener: Vale S.A. performance in 2025 and 4Q25", "url": "https://www.marketscreener.com/news/vale-s-a-performance-in-2025-and-4q25-ce7e5ad3de88f025", "abgerufen": "2026-12-07" }
+  ]
+}

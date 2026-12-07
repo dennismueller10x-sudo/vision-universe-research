@@ -1,0 +1,48 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "ONEW",
+  "stand": "2026-12-07",
+  "hook": "Der Autohändler unter den *Bootsverkäufern*.",
+  "satz": "Eine der größten Ketten von Bootshändlern in den USA: neue und gebrauchte Boote, Finanzierung, Werkstatt und Ersatzteile.",
+  "karte": "Bootshändler-Kette",
+  "bausteine": [
+    { "icon": "store", "name": "Händler" },
+    { "icon": "gear", "name": "Werkstatt" },
+    { "icon": "box", "name": "Ersatzteile" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Neue Boote", "icon": "store", "anteil": 62, "text": "Verkauf neuer Boote vieler Marken: 1,16 Mrd. $ im Geschäftsjahr bis September 2025." },
+      { "name": "Gebrauchte Boote", "icon": "loop", "anteil": 19, "text": "Inzahlungnahmen und Gebrauchtboote: 363,9 Mio. $ Umsatz." },
+      { "name": "Werkstatt und Teile", "icon": "gear", "anteil": 16, "text": "Wartung, Reparatur, Ersatzteile und Großhandel mit Teilen: 295,3 Mio. $ Umsatz." },
+      { "name": "Finanzierung und Vers.", "icon": "card", "anteil": 3, "text": "Provisionen für vermittelte Kredite und Versicherungen: 55,0 Mio. $." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent des Umsatzes kommen aus dem Verkauf neuer Boote?",
+    "antwort": 62,
+    "einheit": "%",
+    "text": "1,16 von 1,87 Mrd. $ Umsatz kamen im Geschäftsjahr 2025 aus neuen Booten, rund 62 %."
+  },
+  "staerken": [
+    { "icon": "pin", "titel": "Großes Händlernetz", "kurz": "95 Standorte in 19 Bundesstaaten.", "text": "OneWater betreibt 95 Verkaufsstandorte in 19 US-Bundesstaaten und dazu 9 Lager für den Teilegroßhandel." },
+    { "icon": "gear", "titel": "Werkstatt als Stütze", "kurz": "Wiederkehrende Erträge.", "text": "Wartung, Reparatur und Teile brachten 2025 295,3 Mio. $ Umsatz. Boote brauchen auch in schwachen Jahren Pflege." },
+    { "icon": "up", "titel": "Mehr Umsatz je Standort", "kurz": "Gleiche Standorte +6 %.", "text": "Im Geschäftsjahr 2025 stieg der Umsatz an bestehenden Standorten um 6 %, der Gesamtumsatz um 5,6 % auf 1,87 Mrd. $." }
+  ],
+  "risiken": [
+    { "icon": "down", "titel": "Abschreibungen und Verlust", "kurz": "145,8 Mio. $ Wertminderung.", "text": "Eine Abschreibung auf Firmenwerte und Markenrechte von 145,8 Mio. $ führte im vierten Quartal 2025 zu einem Verlust von 113,0 Mio. $." },
+    { "icon": "pct", "titel": "Boote sind Luxus", "kurz": "Zinsen und Konjunktur wirken stark.", "text": "Boote werden oft auf Kredit gekauft. Hohe Zinsen und vorsichtige Kunden bremsen die Nachfrage, die Branche rechnet mit gleichbleibenden Stückzahlen." },
+    { "icon": "chart", "titel": "Druck auf die Marge", "kurz": "Bruttomarge im Q4 22,6 %.", "text": "Im vierten Quartal sank die Bruttomarge um 1,4 Prozentpunkte, unter anderem wegen Preisen und des Ausstiegs aus einigen Marken." }
+  ],
+  "quiz": {
+    "frage": "In wie vielen US-Bundesstaaten hat OneWater Händler?",
+    "optionen": ["7 Staaten", "19 Staaten", "38 Staaten"],
+    "richtig": 1,
+    "text": "95 Standorte in 19 Bundesstaaten, laut Mitteilung zum Geschäftsjahr 2025."
+  },
+  "belege": [
+    { "titel": "OneWater Marine: Ergebnisse viertes Quartal und Geschäftsjahr 2025 (Form 8-K)", "url": "https://www.sec.gov/Archives/edgar/data/1772921/000177292125000073/onew-q425earningsreleasexe.htm", "abgerufen": "2026-12-07" },
+    { "titel": "OneWater Marine Inc. Announces Fiscal Fourth Quarter and Full Year 2025 Results (Business Wire)", "url": "https://www.businesswire.com/news/home/20251113644311/en", "abgerufen": "2026-12-07" }
+  ]
+}

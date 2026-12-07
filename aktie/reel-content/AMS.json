@@ -1,0 +1,55 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "AMS",
+  "stand": "2026-12-07",
+  "hook": "Vermietet *Gamma Knife*-Geräte an Kliniken und kassiert je Behandlung.",
+  "satz": "Stellt Kliniken Geräte für Strahlentherapie zur Verfügung und betreibt eigene Zentren in Rhode Island, Peru, Ecuador und Mexiko.",
+  "karte": "Strahlentherapie zur Miete",
+  "bausteine": [
+    { "icon": "health", "name": "Gamma Knife" },
+    { "icon": "bolt", "name": "Protonen" },
+    { "icon": "building", "name": "Eigene Zentren" }
+  ],
+  "segmente": {
+    "gj": 2025,
+    "einheit": "Mio. $",
+    "items": [
+      { "name": "Geräteverleih", "icon": "gear", "umsatz": 12.55, "gewinn": -0.39, "text": "Gamma Knife und Protonentherapie für US-Kliniken. 12,55 Mio. $ Umsatz, Nettoergebnis −0,39 Mio. $." },
+      { "name": "Eigene Behandlung", "icon": "health", "umsatz": 15.53, "gewinn": -1.17, "text": "Eigene Zentren behandeln Patienten direkt. 15,53 Mio. $ Umsatz, Nettoergebnis −1,17 Mio. $." }
+    ]
+  },
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Geräteverleih USA", "icon": "gear", "anteil": 45, "text": "Gebühr je Behandlung oder Anteil an den Erlösen der Klinik." },
+      { "name": "Patienten USA", "icon": "pin", "anteil": 31, "text": "Eigene Strahlentherapie-Zentren in Rhode Island." },
+      { "name": "Patienten Ausland", "icon": "globe", "anteil": 24, "text": "Zentren in Lima (Peru), Guayaquil (Ecuador) und Puebla (Mexiko)." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent des Umsatzes 2025 brachten die zwei größten Kunden zusammen?",
+    "antwort": 57,
+    "einheit": "%",
+    "text": "Zwei Kunden standen 2025 für rund 26 % und 31 % des Umsatzes, zusammen also 57 %."
+  },
+  "staerken": [
+    { "icon": "cal", "titel": "Lange Verträge", "kurz": "Typisch zehn Jahre Laufzeit.", "text": "Ein üblicher Leasingvertrag für ein Gamma Knife läuft zehn Jahre. Je Behandlung erhält das Unternehmen meist 5.000 bis 9.000 $." },
+    { "icon": "users", "titel": "Hersteller als Partner", "kurz": "Elekta hält 19 % an GKF.", "text": "Der Gamma-Knife-Hersteller Elekta ist über eine Tochter mit 19 % an der Leasinggesellschaft GK Financing beteiligt." },
+    { "icon": "up", "titel": "Wachsendes Patientengeschäft", "kurz": "Von 12,6 auf 15,5 Mio. $.", "text": "Die Erlöse aus eigener Patientenbehandlung stiegen 2025 deutlich, vor allem durch die Zentren in Rhode Island und im Ausland." }
+  ],
+  "risiken": [
+    { "icon": "users", "titel": "Wenige große Kunden", "kurz": "Zwei Kunden, 57 % Umsatz.", "text": "Verliert das Unternehmen einen der großen Kunden oder sinken dort die Behandlungszahlen, fällt ein großer Teil des Umsatzes weg." },
+    { "icon": "bank", "titel": "Kurzfristige Schulden", "kurz": "17,3 Mio. $ binnen eines Jahres fällig.", "text": "Ende 2025 waren 17,3 Mio. $ Kredite kurzfristig fällig, bei 3,5 Mio. $ Bargeld. Eine Anschlussfinanzierung ist nötig." },
+    { "icon": "scale", "titel": "Erstattung durch Medicare", "kurz": "Staatliche Sätze bestimmen Erlöse.", "text": "Bei Erlösbeteiligung hängt die Einnahme an den Erstattungen von Medicare und Versicherern. Kürzungen schlagen direkt durch." }
+  ],
+  "quiz": {
+    "frage": "Wer stellt das Gamma Knife her?",
+    "optionen": ["Siemens", "Elekta", "Philips"],
+    "richtig": 1,
+    "text": "Der schwedische Hersteller Elekta baut das Leksell Gamma Knife und ist an der Leasingtochter GKF beteiligt."
+  },
+  "belege": [
+    { "titel": "American Shared Hospital Services: Jahresbericht Form 10-K 2025 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/744825/000143774926010731/asha20251231_10k.htm", "abgerufen": "2026-12-07" },
+    { "titel": "SEC EDGAR: Pflichtmitteilungen von American Shared Hospital Services (Form 10-K)", "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=744825&type=10-K", "abgerufen": "2026-12-07" }
+  ]
+}

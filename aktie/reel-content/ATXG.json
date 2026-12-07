@@ -1,0 +1,48 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "ATXG",
+  "stand": "2026-12-07",
+  "hook": "Erst Kleiderfabrik, jetzt vor allem *Lastwagen* und Beratung.",
+  "satz": "Addentax ist eine Holding mit Firmen in China: Transportdienste, Beratung zu Auslandsversicherungen und ein kleiner Rest Kleiderproduktion.",
+  "karte": "Chinesische Logistik-Holding",
+  "bausteine": [
+    { "icon": "truck", "name": "Logistik" },
+    { "icon": "users", "name": "Beratung" },
+    { "icon": "factory", "name": "Kleidung" }
+  ],
+  "segmente": {
+    "gj": 2026,
+    "einheit": "Mio. $",
+    "items": [
+      { "name": "Logistik", "icon": "truck", "umsatz": 3.18, "gewinn": 0.04, "text": "Transportdienste in China, teils über Subunternehmer. 3,18 Mio. $ Umsatz, knapp 36.000 $ operativer Gewinn." },
+      { "name": "Beratung", "icon": "users", "umsatz": 2.15, "gewinn": -0.07, "text": "Neu seit 2025/26: Vermittlung rund um Auslandsversicherung und Vermögensplanung. 2,15 Mio. $ Umsatz, 66.000 $ Verlust." },
+      { "name": "Kleiderproduktion", "icon": "factory", "umsatz": 0.04, "gewinn": -0.05, "text": "Kleidung für Großhändler in China, stark geschrumpft. 41.000 $ Umsatz, 48.000 $ operativer Verlust." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Die Beratung gibt es erst seit einem Jahr. Wie viel Prozent vom Umsatz bringt sie schon?",
+    "antwort": 40,
+    "einheit": "%",
+    "text": "2,15 von 5,37 Mio. $ Umsatz im Geschäftsjahr bis März 2026 kamen aus der neuen Beratung, gut 40 %."
+  },
+  "staerken": [
+    { "icon": "up", "titel": "Umsatz gewachsen", "kurz": "Plus 28 % auf 5,37 Mio. $.", "text": "Im Geschäftsjahr bis 31. März 2026 stieg der Umsatz von 4,18 auf 5,37 Mio. $, vor allem durch die neue Beratungssparte." },
+    { "icon": "truck", "titel": "Logistik trägt", "kurz": "Größte Sparte mit kleinem Plus.", "text": "Die Transportsparte brachte 3,18 Mio. $ Umsatz und als einzige Sparte einen operativen Gewinn." },
+    { "icon": "box", "titel": "Weniger Altlasten", "kurz": "Hausverwaltung abgegeben.", "text": "Die verlustreiche Haus- und Untervermietung wurde zum 1. Juli 2025 abgegeben, eine Kleiderfabrik schon 2024." }
+  ],
+  "risiken": [
+    { "icon": "down", "titel": "Zweifel am Fortbestand", "kurz": "Prüfer warnt: Going Concern.", "text": "Der Jahresbericht nennt erhebliche Zweifel, ob das Unternehmen ein weiteres Jahr ohne neues Geld weitermachen kann. Der Verlust lag bei 4,47 Mio. $." },
+    { "icon": "scale", "titel": "China-Struktur", "kurz": "Holding in Nevada, Geschäft in China.", "text": "Anleger besitzen Anteile an einer Holding in Nevada, nicht an den chinesischen Firmen. Chinesische Behörden könnten diese Struktur beanstanden." },
+    { "icon": "users", "titel": "Neue Sparte ohne Erfahrung", "kurz": "Beratung mit hauchdünner Marge.", "text": "Die Beratung ist neu und hängt von Kunden, Partnern und Regeln für Versicherungsvermittlung ab. Sie arbeitete 2025/26 noch mit Verlust." }
+  ],
+  "quiz": {
+    "frage": "Womit verdiente Addentax 2025/26 den meisten Umsatz?",
+    "optionen": ["Kleiderproduktion", "Logistik", "Hausverwaltung"],
+    "richtig": 1,
+    "text": "Logistik brachte 3,18 von 5,37 Mio. $. Die Kleiderproduktion schrumpfte auf 41.000 $."
+  },
+  "belege": [
+    { "titel": "Addentax Group: Form 10-K für das Geschäftsjahr bis 31.03.2026 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1650101/000149315226031055/form10-k.htm", "abgerufen": "2026-12-07" },
+    { "titel": "Longbridge: Addentax FY26 net loss narrows to $4.47 million; revenue rises 28.5%", "url": "https://longbridge.com/news/291183374", "abgerufen": "2026-12-07" }
+  ]
+}

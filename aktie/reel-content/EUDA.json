@@ -1,0 +1,57 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "EUDA",
+  "stand": "2026-12-07",
+  "hook": "Ein Gesundheitskonzern, der das meiste Geld als *Hausverwalter* verdient.",
+  "satz": "EUDA Health aus Singapur verwaltet und bewacht Wohn- und Geschäftsgebäude und verkauft über die Tochter CK Health Wellness-Therapien in Malaysia.",
+  "karte": "Hausverwaltung plus Wellness",
+  "bausteine": [
+    { "icon": "building", "name": "Verwaltung" },
+    { "icon": "shield", "name": "Wachdienst" },
+    { "icon": "heart", "name": "Wellness" }
+  ],
+  "segmente": {
+    "gj": 2025,
+    "einheit": "Mio. $",
+    "items": [
+      { "name": "Hausverwaltung", "icon": "building", "umsatz": 4.37, "gewinn": 0.15, "text": "Verwaltung und Bewachung von Wohnanlagen, Büros und Einkaufszentren. 4,37 Mio. $ Umsatz, 0,15 Mio. $ Sparten-Gewinn." },
+      { "name": "Wellness", "icon": "heart", "umsatz": 2.45, "gewinn": -1.03, "text": "Therapien, Produkte und Mitgliedschaften von CK Health. 2,45 Mio. $ Umsatz, 1,03 Mio. $ Sparten-Verlust." }
+    ]
+  },
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Hausverwaltung", "icon": "building", "anteil": 64, "text": "Feste Gebühren für Verwaltung von 43 Objekten, bei 31 davon mit Wachdienst." },
+      { "name": "Wellness-Therapien", "icon": "heart", "anteil": 26, "text": "Behandlungen von CK Health, etwa in sogenannten Bioenergie-Kabinen." },
+      { "name": "Wellness-Produkte", "icon": "basket", "anteil": 6, "text": "Direktverkauf von Wellness-Produkten an Kunden." },
+      { "name": "Stammzell-Behandlungen", "icon": "flask", "anteil": 3, "text": "Vermittlung von Behandlungen in Partnerzentren in China, seit April 2025." },
+      { "name": "Lizenzen und Abos", "icon": "key", "anteil": 1, "text": "Lizenzen für Bioenergie-Kabinen und ein Mitgliederprogramm." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Um wie viel Prozent stieg der Umsatz von EUDA im Jahr 2025?",
+    "antwort": 70,
+    "einheit": "%",
+    "text": "Von 4,01 auf 6,82 Mio. $, also um 70 %. Treiber war das Wellness-Geschäft, das 2024 erst 0,09 Mio. $ brachte."
+  },
+  "staerken": [
+    { "icon": "loop", "titel": "Laufende Verträge", "kurz": "Wiederkehrende Verwaltungsgebühren.", "text": "Die Hausverwaltung erhält feste Gebühren aus laufenden Verträgen. Die Sparte war 2025 mit 0,15 Mio. $ im Plus." },
+    { "icon": "up", "titel": "Höhere Gebühren", "kurz": "Durchschnittsgebühr deutlich gestiegen.", "text": "Die mittlere Jahresgebühr je Objekt mit Wachdienst stieg 2025 von rund 79.000 auf 105.000 $, ohne Wachdienst von 72.000 auf 93.000 $." },
+    { "icon": "users", "titel": "Mehr Mitglieder", "kurz": "Über 8.400 im Wellness-Programm.", "text": "Ende 2025 waren mehr als 8.419 Personen im Wellness-Mitgliederprogramm eingeschrieben, ein Jahr zuvor 4.071." }
+  ],
+  "risiken": [
+    { "icon": "clock", "titel": "Fortbestand fraglich", "kurz": "Kaum Barmittel.", "text": "Ende 2025 hatte EUDA nur rund 0,3 Mio. $ Bargeld und 4,8 Mio. $ mehr kurzfristige Schulden als Mittel. Der Prüfer äußert erhebliche Zweifel am Fortbestand." },
+    { "icon": "loop", "titel": "Neuer Kurs, offener Ausgang", "kurz": "Von Kliniken zu Wellness.", "text": "2023 schloss EUDA seine medizinischen Kliniken. Ob der Umbau zum Wellness-Anbieter gelingt, ist laut Bericht unsicher." },
+    { "icon": "users", "titel": "Großkunde", "kurz": "Ein Kunde bringt 38 % vom Umsatz.", "text": "2025 entfielen 38,3 % des Umsatzes auf einen einzigen Kunden. Fällt er weg, fehlt ein großer Teil der Einnahmen." }
+  ],
+  "quiz": {
+    "frage": "Was brachte EUDA 2025 den meisten Umsatz?",
+    "optionen": ["Wellness-Therapien", "Hausverwaltung", "Stammzellen"],
+    "richtig": 1,
+    "text": "Die Hausverwaltung brachte 4,37 Mio. $, das sind 64 % vom Umsatz."
+  },
+  "belege": [
+    { "titel": "EUDA Health Holdings: Jahresbericht 2025 (Form 20-F, Sparten, Erlösarten, Fortbestand)", "url": "https://www.sec.gov/Archives/edgar/data/1847846/000149315226019361/form20-f.htm", "abgerufen": "2026-12-07" },
+    { "titel": "EUDA Health Holdings: Pflichtmitteilungen bei der SEC (EDGAR)", "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001847846&type=20-F", "abgerufen": "2026-12-07" }
+  ]
+}

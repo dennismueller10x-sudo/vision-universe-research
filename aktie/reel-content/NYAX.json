@@ -1,0 +1,47 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "NYAX",
+  "stand": "2026-12-07",
+  "hook": "Hinter vielen *Snackautomaten* steckt eine Firma aus Israel.",
+  "satz": "Nayax baut Kartenleser und Software für Automaten, Waschsalons und Ladesäulen und verdient an jeder bargeldlosen Zahlung mit.",
+  "karte": "Kassen für Automaten",
+  "bausteine": [
+    { "icon": "card", "name": "Kartenleser" },
+    { "icon": "code", "name": "Software" },
+    { "icon": "coin", "name": "Zahlungen" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Zahlungsabwicklung", "icon": "coin", "anteil": 43, "text": "Gebühren für jede Kartenzahlung am Gerät. 174,1 Mio. $ im Jahr 2025." },
+      { "name": "Hardware", "icon": "card", "anteil": 28, "text": "Verkauf der Kartenleser und Kassengeräte. 113,2 Mio. $." },
+      { "name": "Software-Abos", "icon": "cloud", "anteil": 28, "text": "Monatliche Gebühren für Verwaltung, Bestands- und Verkaufsdaten. 113,1 Mio. $." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent des Umsatzes 2025 waren wiederkehrend (Abos plus Zahlungsgebühren)?",
+    "antwort": 72,
+    "einheit": "%",
+    "text": "287,2 von 400,4 Mio. $ Umsatz kamen 2025 aus wiederkehrenden Erlösen, ein Plus von 29 %."
+  },
+  "staerken": [
+    { "icon": "loop", "titel": "Wiederkehrende Erlöse", "kurz": "Jedes Gerät zahlt laufend.", "text": "Ein verkaufter Kartenleser bringt danach Abo-Gebühren und Anteile an jeder Zahlung. So wuchsen die wiederkehrenden Erlöse 2025 um 29 %." },
+    { "icon": "users", "titel": "Breite Kundenbasis", "kurz": "115.000 Kunden.", "text": "Ende 2025 hatte Nayax rund 115.000 Kunden und 1,46 Mio. verwaltete und verbundene Geräte." },
+    { "icon": "chart", "titel": "Wachsendes Volumen", "kurz": "6,4 Mrd. $ Zahlungen.", "text": "Über Nayax-Geräte liefen 2025 Zahlungen über 6,4 Mrd. $, 32 % mehr als im Vorjahr." }
+  ],
+  "risiken": [
+    { "icon": "users", "titel": "Starker Wettbewerb", "kurz": "Zahlungsanbieter drängen nach.", "text": "Große Zahlungsdienstleister und spezialisierte Automaten-Anbieter bieten ähnliche Kartenleser und Software an." },
+    { "icon": "pct", "titel": "Dünnere Marge bei Zahlungen", "kurz": "Kartenfirmen nehmen ihren Teil.", "text": "Bei der Zahlungsabwicklung bleiben nach Gebühren von Banken und Kartennetzen nur gut 38 % Marge, deutlich weniger als bei Software." },
+    { "icon": "globe", "titel": "Sitz in Israel", "kurz": "Politische Lage im Blick.", "text": "Entwicklung und Verwaltung sitzen vor allem in Israel. Konflikte in der Region können den Betrieb beeinträchtigen." }
+  ],
+  "quiz": {
+    "frage": "Was bringt Nayax den größten Umsatzanteil?",
+    "optionen": ["Verkauf von Kartenlesern", "Software-Abos", "Zahlungsgebühren"],
+    "richtig": 2,
+    "text": "Die Zahlungsabwicklung brachte 2025 mit 174,1 Mio. $ rund 43 % des Umsatzes."
+  },
+  "belege": [
+    { "titel": "Nayax: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Investor Relations)", "url": "https://ir.nayax.com/news/news-details/2026/Nayax-Reports-Fourth-Quarter-and-Full-Year-2025-Results/default.aspx", "abgerufen": "2026-12-07" },
+    { "titel": "Nayax: Pressemitteilung Q4 2025 (PDF)", "url": "https://s204.q4cdn.com/617190375/files/doc_financials/2025/q4/Nayax-Q4-2025-Earnings-Press-Release-FINAL.pdf", "abgerufen": "2026-12-07" }
+  ]
+}

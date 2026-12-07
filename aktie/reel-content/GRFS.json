@@ -1,0 +1,48 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "GRFS",
+  "stand": "2026-12-07",
+  "hook": "Ein Arzneikonzern, dessen Rohstoff *Blutplasma* von Spendern ist.",
+  "satz": "Spanischer Konzern, der aus gespendetem Blutplasma Arzneimittel wie Immunglobuline herstellt und dazu Tests für Blutbanken und Labore anbietet.",
+  "karte": "Medikamente aus Blutplasma",
+  "bausteine": [
+    { "icon": "drop", "name": "Plasma" },
+    { "icon": "health", "name": "Arzneimittel" },
+    { "icon": "search", "name": "Diagnostik" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Biopharma", "icon": "health", "anteil": 86, "text": "Arzneimittel aus Plasma, vor allem Immunglobuline. 6.487 Mio. € Umsatz 2025." },
+      { "name": "Diagnostik", "icon": "search", "anteil": 9, "text": "Tests und Geräte für Blutbanken und Labore. 640 Mio. € Umsatz." },
+      { "name": "Bio Supplies", "icon": "box", "anteil": 2, "text": "Biologische Ausgangsstoffe für Forschung und Industrie. 154 Mio. €, deutlich weniger als 2024." },
+      { "name": "Sonstiges", "icon": "dots", "anteil": 3, "text": "Übrige Geschäfte. 243 Mio. € Umsatz." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent seines Umsatzes macht der spanische Konzern in den USA und Kanada?",
+    "antwort": 57,
+    "einheit": "%",
+    "text": "56,5 %: 4.253 von 7.524 Mio. € Umsatz kamen 2025 aus den USA und Kanada, nur 418 Mio. € aus Spanien."
+  },
+  "staerken": [
+    { "icon": "drop", "titel": "Eigene Plasmazentren", "kurz": "Über eine Million Spender.", "text": "Grifols sammelt Plasma in eigenen Spendezentren, vor allem in den USA. 2025 kamen 14 Zentren von ImmunoTek hinzu; die Zahl der Spender stieg auf über eine Million." },
+    { "icon": "health", "titel": "Unverzichtbare Mittel", "kurz": "Immunglobuline für Kranke.", "text": "Immunglobuline helfen Menschen mit Immunschwäche. Sie lassen sich nur aus Plasma gewinnen, und der Umsatz damit stieg 2025 um 11,5 %." },
+    { "icon": "up", "titel": "Gewinn mehr als verdoppelt", "kurz": "402 Mio. € Konzerngewinn 2025.", "text": "Der Umsatz stieg 2025 auf 7.524 Mio. €, der Konzerngewinn auf 402 Mio. €, mehr als doppelt so viel wie im Vorjahr." }
+  ],
+  "risiken": [
+    { "icon": "bank", "titel": "Hohe Schulden", "kurz": "Der Bericht nennt sie erheblich.", "text": "Grifols bezeichnet seine Verschuldung im Jahresbericht selbst als erheblich. Zinsen und Tilgung binden viel Geld, Kreditverträge schränken den Spielraum ein." },
+    { "icon": "drop", "titel": "Abhängig vom Plasma", "kurz": "Ohne Spender keine Produkte.", "text": "Sinkt die Zahl der Spender, etwa bei guter Wirtschaftslage oder Pandemien, fehlt der Rohstoff. So geschah es in der Corona-Zeit." },
+    { "icon": "users", "titel": "Starker Wettbewerb", "kurz": "Große Rivalen bei Immunglobulinen.", "text": "Ein großer Teil des Umsatzes kommt aus Immunglobulinen. Wettbewerber mit viel Geld oder neue Therapien könnten diesen Markt verändern." }
+  ],
+  "quiz": {
+    "frage": "Welche Sparte bringt Grifols den meisten Umsatz?",
+    "optionen": ["Diagnostik", "Biopharma", "Bio Supplies"],
+    "richtig": 1,
+    "text": "Biopharma mit 86,2 % des Umsatzes 2025, also Arzneimittel aus Blutplasma."
+  },
+  "belege": [
+    { "titel": "Grifols: Jahresbericht Form 20-F 2025 (SEC, Umsatz nach Sparten und Regionen)", "url": "https://www.sec.gov/Archives/edgar/data/1438569/000110465926044901/grfs-20251231x20f.htm", "abgerufen": "2026-12-07" },
+    { "titel": "Grifols: Ergebnisse Geschäftsjahr 2025", "url": "https://www.grifols.com/en/full-year-2025-financial-results", "abgerufen": "2026-12-07" }
+  ]
+}

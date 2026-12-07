@@ -1,0 +1,49 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "TSM",
+  "stand": "2026-12-07",
+  "hook": "Die Fabrik, die Chips für fast alle baut, aber *keinen eigenen* verkauft.",
+  "satz": "TSMC aus Taiwan ist der größte Auftragsfertiger für Halbleiter: Firmen entwerfen ihre Chips selbst und lassen sie bei TSMC herstellen.",
+  "karte": "Auftragsfertiger für Halbleiter",
+  "bausteine": [
+    { "icon": "chip", "name": "Chipfertigung" },
+    { "icon": "flask", "name": "Technologie" },
+    { "icon": "users", "name": "Chipentwickler" }
+  ],
+  "geldquellen": {
+    "gj": 2024,
+    "items": [
+      { "name": "Hochleistungsrechnen", "icon": "brain", "anteil": 51, "text": "Chips für Rechenzentren, KI-Beschleuniger und PCs. 2023 waren es erst 43 %." },
+      { "name": "Smartphones", "icon": "phone", "anteil": 35, "text": "Prozessoren und weitere Chips für Handys." },
+      { "name": "Internet der Dinge", "icon": "antenna", "anteil": 6, "text": "Chips für vernetzte Geräte wie Uhren, Lautsprecher und Sensoren." },
+      { "name": "Auto", "icon": "car", "anteil": 5, "text": "Chips für Fahrzeugelektronik und Assistenzsysteme." },
+      { "name": "Sonstiges", "icon": "dots", "anteil": 3, "text": "Unterhaltungselektronik (1 %) und übrige Anwendungen (2 %)." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent seines Umsatzes macht TSMC mit Kunden aus Nordamerika?",
+    "antwort": 70,
+    "einheit": "%",
+    "text": "2024 kamen 70 % des Umsatzes von Kunden mit Sitz in Nordamerika, nur 11 % aus China."
+  },
+  "staerken": [
+    { "icon": "chip", "titel": "Vorsprung bei der Technik", "kurz": "69 % aus den modernsten Verfahren.", "text": "2024 kamen 69 % des Waferumsatzes aus Verfahren von 7 Nanometern und feiner, davon 18 % aus der neuesten 3-Nanometer-Technik." },
+    { "icon": "pct", "titel": "Hohe Gewinnspanne", "kurz": "56,1 % Bruttomarge 2024.", "text": "Von jedem Umsatz-Dollar blieben 2024 nach Herstellkosten 56 Cent übrig. Der Umsatz stieg auf 90,08 Mrd. US-Dollar." },
+    { "icon": "users", "titel": "Neutraler Fertiger", "kurz": "Kein Wettbewerb mit den Kunden.", "text": "TSMC verkauft keine Chips unter eigenem Namen. Kunden können ihre Entwürfe fertigen lassen, ohne einem Konkurrenten Einblick zu geben." }
+  ],
+  "risiken": [
+    { "icon": "globe", "titel": "Lage in Taiwan", "kurz": "Spannungen mit China.", "text": "Der Großteil der Fertigung liegt in Taiwan. Politische Spannungen mit China oder Naturereignisse wie Erdbeben können die Produktion treffen." },
+    { "icon": "users", "titel": "Wenige große Kunden", "kurz": "Abhängigkeit von Großkunden.", "text": "Ein großer Teil des Umsatzes kommt von wenigen Chipentwicklern. Verlagert einer davon Aufträge, fehlt schnell viel Umsatz." },
+    { "icon": "scale", "titel": "Handelsregeln", "kurz": "Exportkontrollen und Zölle.", "text": "US-Exportkontrollen für moderne Chips und mögliche Zölle legen fest, an wen TSMC liefern darf und wo es Fabriken bauen muss." }
+  ],
+  "quiz": {
+    "frage": "Welcher Bereich brachte TSMC 2024 den meisten Umsatz?",
+    "optionen": ["Smartphones", "Auto", "Hochleistungsrechnen"],
+    "richtig": 2,
+    "text": "Hochleistungsrechnen (Rechenzentren, KI) brachte 51 %, Smartphones 35 %."
+  },
+  "belege": [
+    { "titel": "TSMC: Management Report viertes Quartal 2024 (Umsatz nach Plattform, Region und Technik, Gesamtjahr 2024)", "url": "https://investor.tsmc.com/schinese/encrypt/files/encrypt_file/qr/phase4_reports/2025-01/aecc9a6fffb8a1f01f8151e475ad0391860fd7a8/4Q24ManagementReport.pdf", "abgerufen": "2026-12-07" },
+    { "titel": "TSMC: Geschäftsbericht 2024", "url": "https://investor.tsmc.com/static/annualReports/2024/english/ebook/files/basic-html/page17.html", "abgerufen": "2026-12-07" }
+  ]
+}

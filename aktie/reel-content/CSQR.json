@@ -1,0 +1,43 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "CSQR",
+  "stand": "2026-12-07",
+  "hook": "Vermieter für Server: 62 *Rechenzentren* in 21 Städten.",
+  "satz": "Ein Betreiber von Rechenzentren in Nordamerika und Großbritannien, der Firmen Platz, Strom, Kühlung und Netzanschlüsse für ihre Server vermietet.",
+  "karte": "Rechenzentren zur Miete",
+  "bausteine": [
+    { "icon": "building", "name": "Rechenzentren" },
+    { "icon": "bolt", "name": "Strom" },
+    { "icon": "antenna", "name": "Anschlüsse" }
+  ],
+  "geldquellen": {
+    "gj": 2026,
+    "items": [
+      { "name": "Colocation", "icon": "building", "anteil": 75, "text": "Miete für Serverschränke samt Strom und Kühlung, erste neun Monate 2026: 641,0 Mio. $." },
+      { "name": "Verbindungen", "icon": "antenna", "anteil": 9, "text": "Querverbindungen und Netzanschlüsse zwischen Kunden und Netzbetreibern: 73,9 Mio. $." },
+      { "name": "Stromverbrauch", "icon": "bolt", "anteil": 8, "text": "Gemessener Strom, den Kunden ohne Aufschlag weiterberechnet bekommen: 68,1 Mio. $." },
+      { "name": "Sonstiges laufend", "icon": "dots", "anteil": 4, "text": "Untermieten und Dienste wie Vor-Ort-Hilfe und Verkabelung: 38,3 Mio. $." },
+      { "name": "Einmalige Erlöse", "icon": "gear", "anteil": 4, "text": "Vor allem Installationen beim Einzug neuer Kunden: 31,9 Mio. $." }
+    ]
+  },
+  "staerken": [
+    { "icon": "loop", "titel": "Wiederkehrende Mieten", "kurz": "Monatlich abgerechnete Verträge.", "text": "Colocation und Verbindungen werden meist monatlich über die Vertragslaufzeit abgerechnet. Ein Umzug von Servern ist für Kunden aufwendig." },
+    { "icon": "users", "titel": "Breite Kundschaft", "kurz": "Mehr als 1.700 Kunden.", "text": "Csquare beliefert über 1.700 Unternehmen, Netzbetreiber, Cloud- und Technologiefirmen. Rund 92 % der US-Bevölkerung liegen unter zwei Millisekunden entfernt." },
+    { "icon": "up", "titel": "Mehr vermietet als frei", "kurz": "108 % der Kapazität sind vergeben.", "text": "Ende September 2026 war Strom-Kapazität von 428 MW vertraglich vergeben, bei 397 MW verkaufsfähiger Kapazität. Der Rest wird noch aufgebaut." }
+  ],
+  "risiken": [
+    { "icon": "down", "titel": "Noch Verluste", "kurz": "202,9 Mio. $ Minus in neun Monaten.", "text": "In den ersten neun Monaten 2026 machte Csquare 202,9 Mio. $ Verlust, auch wegen hoher Abschreibungen und Zinsen auf Schulden." },
+    { "icon": "bolt", "titel": "Strom als Engpass", "kurz": "Ohne Netzanschluss kein Wachstum.", "text": "Neue Flächen brauchen viel Strom und Glasfaser. Laut Bericht kann knapper Netzstrom oder ein verzögerter Ausbau das Wachstum bremsen." },
+    { "icon": "key", "titel": "Großaktionär Brookfield", "kurz": "Hält rund 62 % der Aktien.", "text": "Über eine Tochter besitzt Brookfield rund 62 % der Aktien und hat damit bei wichtigen Entscheidungen das letzte Wort." }
+  ],
+  "quiz": {
+    "frage": "Wann kam Csquare an die New Yorker Börse?",
+    "optionen": ["Juli 2026", "März 2019", "Januar 2024"],
+    "richtig": 0,
+    "text": "Die Aktie wird seit dem 16. Juli 2026 an der NYSE gehandelt. Der Ausgabepreis lag bei 21 $."
+  },
+  "belege": [
+    { "titel": "Csquare: Quartalsbericht Form 10-Q zum 30.09.2026 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/2105398/000210539826000008/csqr-20260930.htm", "abgerufen": "2026-12-07" },
+    { "titel": "Csquare: Form 8-K zu den Ergebnissen des dritten Quartals 2026 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/2105398/000210539826000007/csqr-20261109.htm", "abgerufen": "2026-12-07" }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "EFSI",
+  "stand": "2026-12-07",
+  "hook": "2025 verdiente diese Bank mit *Bootskrediten* mehr als mit ihren Filialen.",
+  "satz": "Eagle Financial Services ist die Holding der Bank of Clarke aus Berryville, Virginia: Filialbank, Vermögensverwaltung und auslaufende Bootskredite.",
+  "karte": "Regionalbank im Norden Virginias",
+  "bausteine": [
+    { "icon": "bank", "name": "Filialbank" },
+    { "icon": "wallet", "name": "Vermögen" },
+    { "icon": "drop", "name": "Bootskredite" }
+  ],
+  "segmente": {
+    "gj": 2025,
+    "einheit": "Mio. $",
+    "items": [
+      { "name": "Filialbank", "icon": "bank", "umsatz": 57.1, "gewinn": 1.7, "text": "Kredite und Konten in Virginia. 57,1 Mio. $ Nettoerträge, 1,7 Mio. $ vor Steuern, belastet durch einen Wertpapierverlust." },
+      { "name": "Bootskredite", "icon": "drop", "umsatz": 6.2, "gewinn": 5.8, "text": "Kredite für Boote, seit 2023 ohne Neugeschäft. 6,2 Mio. $ Nettoerträge, 5,8 Mio. $ vor Steuern." },
+      { "name": "Vermögensverwaltung", "icon": "wallet", "umsatz": 7.6, "gewinn": 4.4, "text": "Treuhand, Nachlässe und Anlageprodukte. 7,6 Mio. $ Nettoerträge, 4,4 Mio. $ vor Steuern." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent des Gewinns vor Steuern kamen 2025 aus Bootskrediten?",
+    "antwort": 58,
+    "einheit": "%",
+    "text": "5,8 von 9,9 Mio. $ Gewinn vor Steuern kamen 2025 aus Bootskrediten, obwohl die Bank dort seit 2023 kein Neugeschäft macht."
+  },
+  "staerken": [
+    { "icon": "shield", "titel": "Mehr Eigenkapital", "kurz": "10 % der Bilanzsumme.", "text": "Eine Aktienausgabe brachte 2025 netto 53,5 Mio. $. Das Eigenkapital stieg auf 188,9 Mio. $, das sind 10,0 % der Bilanzsumme." },
+    { "icon": "up", "titel": "Wachsende Vermögensverwaltung", "kurz": "Nettoerträge plus 35,6 %.", "text": "Treuhand und Anlageberatung brachten 2025 35,6 % mehr Nettoerträge als im Vorjahr und sind die zweitstärkste Gewinnquelle." },
+    { "icon": "home", "titel": "Treue Einlagen vor Ort", "kurz": "1,61 Mrd. $ Kundeneinlagen.", "text": "Die Bank finanziert sich vor allem über Einlagen von Kunden in ihrer Region. Ende 2025 lagen sie bei 1,61 Mrd. $." }
+  ],
+  "risiken": [
+    { "icon": "users", "titel": "Fusion mit John Marshall", "kurz": "Je Aktie 2 JMSB-Aktien.", "text": "Eagle soll in John Marshall Bancorp aufgehen; je Aktie gibt es 2,00 JMSB-Aktien. Alle Freigaben liegen vor, der Abschluss ist für Anfang 2027 geplant." },
+    { "icon": "down", "titel": "Mehr Problemkredite", "kurz": "14,4 Mio. $ statt 2,1 Mio. $.", "text": "Kredite ohne Zinszahlung stiegen bis Ende 2025 auf 14,4 Mio. $, nach 2,1 Mio. $ ein Jahr zuvor. Abschreibungen lagen 2025 bei netto 3,6 Mio. $." },
+    { "icon": "clock", "titel": "Bootskredite laufen aus", "kurz": "Bestand schrumpft jedes Jahr.", "text": "Der Bestand an Bootskrediten fiel 2025 von 210,1 auf 175,6 Mio. $. Weil nichts nachkommt, schrumpft diese Gewinnquelle weiter." }
+  ],
+  "quiz": {
+    "frage": "Welche Sparte nimmt seit August 2023 kein Neugeschäft mehr an?",
+    "optionen": ["Vermögensverwaltung", "Bootskredite", "Filialbank"],
+    "richtig": 1,
+    "text": "Seit August 2023 vergibt die Bank keine neuen Bootskredite. Der Bestand wird nach und nach zurückgezahlt."
+  },
+  "belege": [
+    { "titel": "Eagle Financial Services: Jahresbericht 2025 (SEC Form 10-K, Note 27 Business Segments)", "url": "https://www.sec.gov/Archives/edgar/data/880641/000088064126000004/efsi-20251231.htm", "abgerufen": "2026-12-07" },
+    { "titel": "Eagle Financial Services: Fusionsvertrag mit John Marshall Bancorp (SEC Form 8-K, 08.09.2026)", "url": "https://www.sec.gov/Archives/edgar/data/880641/000119312526384457/d436411d8k.htm", "abgerufen": "2026-12-07" },
+    { "titel": "Eagle Financial Services: Alle Genehmigungen für die Fusion erteilt (SEC Form 8-K, 01.12.2026)", "url": "https://www.sec.gov/Archives/edgar/data/880641/000119312526483748/d196434d8k.htm", "abgerufen": "2026-12-07" }
+  ]
+}

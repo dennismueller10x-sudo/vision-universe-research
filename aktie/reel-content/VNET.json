@@ -1,0 +1,47 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "VNET",
+  "stand": "2026-12-07",
+  "hook": "Chinas Internet läuft zum Teil in *gemieteten* Serverhallen.",
+  "satz": "Ein chinesischer Betreiber von Rechenzentren, der ganze Hallen an Großkunden und einzelne Serverschränke an viele Kunden vermietet.",
+  "karte": "Rechenzentren in China",
+  "bausteine": [
+    { "icon": "building", "name": "Großhallen" },
+    { "icon": "box", "name": "Serverschränke" },
+    { "icon": "cloud", "name": "Zusatzdienste" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Großkunden (Wholesale)", "icon": "building", "anteil": 35, "text": "Ganze Rechenzentren für einzelne große Kunden. 3,46 Mrd. Yuan, ein Plus von 77,4 %." },
+      { "name": "Einzelkunden (Retail)", "icon": "box", "anteil": 40, "text": "Serverschränke für viele kleinere Kunden. 3,96 Mrd. Yuan, ein Plus von 3,5 %." },
+      { "name": "Weitere Dienste", "icon": "cloud", "anteil": 25, "text": "Geschäft außerhalb der Rechenzentrumsmiete (Non-IDC). 2,52 Mrd. Yuan, ein Plus von 1,8 %." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Um wie viel Prozent wuchs der Umsatz mit Großkunden-Rechenzentren 2025?",
+    "antwort": 77,
+    "einheit": "%",
+    "text": "Der Wholesale-Umsatz stieg 2025 um 77,4 % auf 3,46 Mrd. Yuan. Der Konzernumsatz wuchs um 20,5 %."
+  },
+  "staerken": [
+    { "icon": "up", "titel": "Schnelles Wachstum", "kurz": "Umsatz plus 20,5 % im Jahr 2025.", "text": "Der Konzernumsatz stieg 2025 auf 9,95 Mrd. Yuan, getrieben vom Geschäft mit Großkunden, das um 77,4 % zulegte." },
+    { "icon": "bolt", "titel": "Viel Kapazität am Netz", "kurz": "889 Megawatt in Betrieb.", "text": "Ende 2025 liefen 889 MW Großkunden-Kapazität. Allein 2025 kamen 404 MW dazu, so viel wie nie zuvor in einem Jahr." },
+    { "icon": "loop", "titel": "Ältere Hallen gut gefüllt", "kurz": "93,1 % ausgelastet.", "text": "In den bereits eingelaufenen Großkunden-Rechenzentren waren Ende 2025 93,1 % der Kapazität vermietet." }
+  ],
+  "risiken": [
+    { "icon": "bank", "titel": "Hohe Schulden", "kurz": "Rund 20 Mrd. Yuan Finanzschulden.", "text": "Ende 2025 standen 3,23 Mrd. Yuan kurzfristige und 16,72 Mrd. Yuan langfristige Schulden in der Bilanz, darunter Wandelanleihen." },
+    { "icon": "clock", "titel": "Neue Hallen noch leer", "kurz": "Neubauten erst zu 31,7 % belegt.", "text": "Neue Rechenzentren kosten sofort Geld, bringen aber erst Umsatz, wenn Mieter einziehen. Bei den neuen Großkunden-Hallen lag die Auslastung bei 31,7 %." },
+    { "icon": "down", "titel": "Unterm Strich Verlust", "kurz": "251,8 Mio. Yuan Verlust 2025.", "text": "Trotz Wachstum verbuchte VNET 2025 einen Nettoverlust von 251,8 Mio. Yuan, nach einem Gewinn von 183,2 Mio. Yuan im Vorjahr." }
+  ],
+  "quiz": {
+    "frage": "Welche Kundengruppe brachte VNET 2025 den meisten Umsatz?",
+    "optionen": ["Großkunden", "Einzelkunden", "Weitere Dienste"],
+    "richtig": 1,
+    "text": "Einzelkunden (Retail) brachten 3,96 Mrd. Yuan, Großkunden 3,46 Mrd. Yuan. Die Großkunden wachsen aber viel schneller."
+  },
+  "belege": [
+    { "titel": "VNET: Ergebnisse viertes Quartal und Gesamtjahr 2025 (PR Newswire)", "url": "https://www.prnewswire.com/news-releases/vnet-reports-unaudited-fourth-quarter-and-full-year-2025-financial-results-302714407.html", "abgerufen": "2026-12-07" },
+    { "titel": "VNET: Ergebnisse 2025 (Investor Relations)", "url": "https://21vianetgroupinc.gcs-web.com/news-releases/news-release-details/vnet-reports-unaudited-fourth-quarter-and-full-year-2025", "abgerufen": "2026-12-07" }
+  ]
+}

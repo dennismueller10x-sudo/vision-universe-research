@@ -1,0 +1,47 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "PAGS",
+  "stand": "2026-12-07",
+  "hook": "Das Kartenterminal vom Straßenstand ist hier der Weg zum *Bankkonto*.",
+  "satz": "Ein brasilianischer Zahlungsdienst mit der Digitalbank PagBank: Kartenterminals für kleine Händler, kostenlose Konten, Karten und Kredite.",
+  "karte": "Zahlungsdienst und Digitalbank",
+  "bausteine": [
+    { "icon": "card", "name": "Kartenzahlung" },
+    { "icon": "coin", "name": "Vorauszahlung" },
+    { "icon": "bank", "name": "Digitalbank" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Finanzerträge", "icon": "coin", "anteil": 57, "text": "Vor allem Abschläge, wenn Händler Ratenzahlungen ihrer Kunden sofort ausgezahlt bekommen. 11,6 Mrd. Real." },
+      { "name": "Transaktionen, Dienste", "icon": "card", "anteil": 40, "text": "Gebühren für Kartenzahlungen, Terminals, Bankdienste und Kredite. 8,2 Mrd. Real." },
+      { "name": "Zinsen auf Guthaben", "icon": "bank", "anteil": 3, "text": "Zinsen auf eigene Geldanlagen und Pflichteinlagen bei der Zentralbank. 0,7 Mrd. Real." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent der Erträge 2025 waren Finanzerträge, vor allem aus vorgezogenen Auszahlungen an Händler?",
+    "antwort": 57,
+    "einheit": "%",
+    "text": "11,6 von 20,4 Mrd. Real Gesamterträgen waren 2025 Finanzerträge, also rund 57 %. Die reinen Gebühren brachten rund 40 %."
+  },
+  "staerken": [
+    { "icon": "store", "titel": "Viele kleine Händler", "kurz": "Über 6,3 Mio. aktive Händler.", "text": "Laut Jahresbericht hat PagSeguro das größte Netz an Zahlungsannahme in Brasilien, vor allem bei Kleinstunternehmern wie Straßenhändlern und Friseuren." },
+    { "icon": "users", "titel": "Breite Kundenbasis", "kurz": "Über 34 Mio. Kunden.", "text": "Händler und Privatleute nutzen das kostenlose PagBank-Konto für Pix-Überweisungen, Rechnungen, Karten, Kredite und Geldanlagen." },
+    { "icon": "bank", "titel": "Eigene Banklizenz", "kurz": "Bank und Zahlungsinstitut zugleich.", "text": "Die Gruppe ist in Brasilien als Bank, Wertpapierhändler und Zahlungsinstitut zugelassen und kann Einlagen selbst zur Finanzierung nutzen." }
+  ],
+  "risiken": [
+    { "icon": "pct", "titel": "Abhängig vom Zinsniveau", "kurz": "Hohe Zinsen verteuern die Finanzierung.", "text": "Die Vorauszahlung an Händler wird mit Krediten finanziert. Steigen die Zinsen in Brasilien, steigen die Kosten, und Kunden zahlen seltener in Raten." },
+    { "icon": "users", "titel": "Harter Wettbewerb", "kurz": "Banken und Fintechs werben um Händler.", "text": "Viele Anbieter kämpfen um dieselben kleinen Händler. Laut Jahresbericht drohen dadurch Preisdruck und kleinere Margen." },
+    { "icon": "globe", "titel": "Ein einziges Land", "kurz": "Fast alles hängt an Brasilien.", "text": "Praktisch das gesamte Geschäft liegt in Brasilien. Konjunktur, Inflation, Regeln der Zentralbank und der Kurs des Real wirken direkt." }
+  ],
+  "quiz": {
+    "frage": "Wie heißt die Digitalbank der Gruppe?",
+    "optionen": ["Nubank", "PagBank", "Banco Inter"],
+    "richtig": 1,
+    "text": "PagBank ist die Digitalbank von PagSeguro. Nubank und Banco Inter sind andere Digitalbanken aus Brasilien."
+  },
+  "belege": [
+    { "titel": "PagSeguro Digital: Jahresbericht Form 20-F für 2025 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1712807/000155485526000826/pags-20251231.htm", "abgerufen": "2026-12-07" },
+    { "titel": "SEC EDGAR: Einreichungen von PagSeguro Digital", "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001712807&type=20-F", "abgerufen": "2026-12-07" }
+  ]
+}

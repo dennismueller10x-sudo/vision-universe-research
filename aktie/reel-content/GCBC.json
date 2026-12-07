@@ -1,0 +1,49 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "GCBC",
+  "stand": "2026-12-07",
+  "hook": "Fast die Hälfte des Geldes dieser Bank gehört *Gemeinden* und Schulbezirken.",
+  "satz": "Eine 137 Jahre alte Regionalbank aus Catskill im Hudson Valley (New York) mit 19 Filialen, die Einlagen sammelt und vor allem Immobilienkredite vergibt.",
+  "karte": "Regionalbank im Hudson Valley",
+  "bausteine": [
+    { "icon": "home", "name": "Kredite" },
+    { "icon": "building", "name": "Gemeindegeld" },
+    { "icon": "bank", "name": "Filialen" }
+  ],
+  "geldquellen": {
+    "gj": 2026,
+    "items": [
+      { "name": "Zinsen aus Krediten", "icon": "home", "anteil": 61, "text": "Hypotheken, Gewerbeimmobilien und Firmenkredite brachten 89,5 Mio. $ Zinserträge." },
+      { "name": "Steuerfreie Anleihen", "icon": "building", "anteil": 15, "text": "Vor allem Anleihen von Bundesstaat und Gemeinden. 21,7 Mio. $ Zinsen." },
+      { "name": "Übrige Wertpapiere", "icon": "chart", "anteil": 12, "text": "Steuerpflichtige Wertpapiere, etwa hypothekenbesicherte Anleihen. 17,9 Mio. $ Zinsen." },
+      { "name": "Gebühren und Sonstiges", "icon": "card", "anteil": 10, "text": "Kontogebühren, Debitkarten, Anlageberatung und Erträge aus bankeigenen Policen. 14,7 Mio. $." },
+      { "name": "Guthaben bei Banken", "icon": "coin", "anteil": 1, "text": "Zinsen auf kurzfristig angelegtes Geld. 2,1 Mio. $." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent der Einlagen stammen von Gemeinden, Schulbezirken und Feuerwehren?",
+    "antwort": 44,
+    "einheit": "%",
+    "text": "1,19 von 2,71 Mrd. $ Einlagen waren am 30.06.2026 Gemeindegelder, also 44 %."
+  },
+  "staerken": [
+    { "icon": "star", "titel": "Rekordgewinn", "kurz": "41,0 Mio. $ im Geschäftsjahr 2026.", "text": "Im Jahr bis Ende Juni 2026 stieg der Gewinn um 31,7 % auf 41,0 Mio. $. Die Eigenkapitalrendite lag bei 15,9 %." },
+    { "icon": "gear", "titel": "Schlanke Kosten", "kurz": "Aufwand-Ertrags-Quote 47,2 %.", "text": "Für 1 $ Ertrag gab die Bank 2026 rund 47 Cent für Personal, Filialen und Verwaltung aus. Das ist für eine kleine Bank niedrig." },
+    { "icon": "shield", "titel": "Wenige faule Kredite", "kurz": "Nur 0,23 % der Kredite notleidend.", "text": "Ende Juni 2026 waren 3,9 Mio. $ Kredite notleidend, das sind 0,23 % aller Nettokredite von 1,7 Mrd. $." }
+  ],
+  "risiken": [
+    { "icon": "pct", "titel": "Dünne Zinsmarge", "kurz": "2,65 % Zinsspanne.", "text": "Die Bank verdient an der Differenz zwischen Kredit- und Einlagezinsen. 2026 lag die Spanne bei 2,65 %; steigende Einlagezinsen drücken sie schnell." },
+    { "icon": "building", "titel": "Abhängig von Gemeindegeld", "kurz": "44 % der Einlagen, schwankend.", "text": "Gemeindegelder schwanken mit Steuerterminen und Haushaltszyklen. Sie müssen oberhalb der Einlagensicherung zusätzlich besichert werden." },
+    { "icon": "pin", "titel": "Eine Region", "kurz": "Sechs Landkreise in New York.", "text": "Alle Filialen liegen in den Landkreisen Greene, Columbia, Albany, Ulster, Rensselaer und Saratoga. Eine regionale Krise träfe fast alle Kredite zugleich." }
+  ],
+  "quiz": {
+    "frage": "Wie viele Vollzeit-Mitarbeiter hatte die Bank Ende Juni 2026?",
+    "optionen": ["Rund 200", "Rund 2.000", "Rund 20.000"],
+    "richtig": 0,
+    "text": "203 Vollzeit- und 24 Teilzeitkräfte betreuen 3,2 Mrd. $ Bilanzsumme."
+  },
+  "belege": [
+    { "titel": "Greene County Bancorp: Jahresbericht Geschäftsjahr 2026 (Form 10-K)", "url": "https://www.sec.gov/Archives/edgar/data/0001070524/000114036126035998/ef20075522_10k.htm", "abgerufen": "2026-12-07" },
+    { "titel": "Greene County Bancorp: Rekordergebnis Geschäftsjahr 2026 (Mitteilung)", "url": "https://finviz.com/news/371905/greene-county-bancorp-inc-reports-record-fiscal-year-2026-earnings-achieves-highest-quarterly-net-income-in-company-history-and-earns-national-top-performing-bank-recognition", "abgerufen": "2026-12-07" }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "MBBC",
+  "stand": "2026-12-07",
+  "hook": "Eine Bank aus Wisconsin, gegründet im Jahr *1902*.",
+  "satz": "Holding der Marathon Bank in Wausau, Wisconsin: eine kleine Sparbank mit fünf Standorten, die Einlagen sammelt und vor allem Immobilienkredite vergibt.",
+  "karte": "Kleine Regionalbank",
+  "bausteine": [
+    { "icon": "bank", "name": "Einlagen" },
+    { "icon": "building", "name": "Gewerbekredit" },
+    { "icon": "home", "name": "Hauskredite" }
+  ],
+  "schaetzfrage": {
+    "frage": "Welcher Anteil der Kredite entfiel Mitte 2026 auf Gewerbeimmobilien?",
+    "antwort": 44,
+    "einheit": "%",
+    "text": "95,9 von 219,3 Mio. $ Krediten, also 43,7 %, waren am 30.06.2026 Gewerbeimmobilien-Kredite."
+  },
+  "staerken": [
+    { "icon": "shield", "titel": "Wenig Problemkredite", "kurz": "0,41 % der Bilanz notleidend.", "text": "Am 30.06.2026 lagen notleidende Werte bei 1,06 Mio. $, das sind 0,41 % der Bilanzsumme von 261,0 Mio. $." },
+    { "icon": "wallet", "titel": "Viel Eigenkapital", "kurz": "48,0 Mio. $ Eigenkapital.", "text": "Bei 261,0 Mio. $ Bilanzsumme hatte die Bank Mitte 2026 48,0 Mio. $ Eigenkapital. Das ist ein großer Puffer für eine Bank dieser Größe." },
+    { "icon": "pin", "titel": "Lange vor Ort", "kurz": "Seit 1902 in Wausau.", "text": "Die Marathon Bank arbeitet seit über 120 Jahren in Wisconsin. Ein weiterer Standort in New Holstein ist für Ende 2026 geplant." }
+  ],
+  "risiken": [
+    { "icon": "building", "titel": "Viel Gewerbeimmobilie", "kurz": "43,7 % der Kredite.", "text": "Gewerbeimmobilien sind die größte Kreditart, 85,2 Mio. $ davon für vermietete Objekte. Läden, Hotels und Büros leiden laut Bericht unter Homeoffice." },
+    { "icon": "pin", "titel": "Abhängig von einer Region", "kurz": "Fast alles in Wisconsin.", "text": "Alle Standorte liegen in drei Landkreisen in Wisconsin. Eine schwache Wirtschaft dort trifft Kreditnehmer und Bank zugleich." },
+    { "icon": "scale", "titel": "Klein und reguliert", "kurz": "Hohe Fixkosten je Dollar Bilanz.", "text": "Mit 189,8 Mio. $ Einlagen ist die Bank sehr klein. Aufsicht, Technik und Prüfungen kosten trotzdem ähnlich viel wie bei größeren Häusern." }
+  ],
+  "quiz": {
+    "frage": "Wo hat die Marathon Bank ihren Sitz?",
+    "optionen": ["Wausau, Wisconsin", "Boston, Massachusetts", "Athen, Griechenland"],
+    "richtig": 0,
+    "text": "Die Bank sitzt in Wausau, Wisconsin, und hat dort und in zwei weiteren Landkreisen insgesamt fünf Standorte."
+  },
+  "belege": [
+    { "titel": "Marathon Bancorp: Jahresbericht zum 30.06.2026 (Form 10-K, Kredite, Bilanz)", "url": "https://www.sec.gov/Archives/edgar/data/1835385/000110465926108076/mara-20260630x10k.htm", "abgerufen": "2026-12-07" },
+    { "titel": "SEC EDGAR: Jahresberichte von Marathon Bancorp", "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001835385&type=10-K", "abgerufen": "2026-12-07" }
+  ]
+}

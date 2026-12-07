@@ -1,0 +1,47 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "ANNA",
+  "stand": "2026-12-07",
+  "hook": "Eine Nasdaq-Firma, die Erdgas aus der *Poebene* fördert.",
+  "satz": "AleAnna fördert mit einem Partner Erdgas im Longanesi-Feld in Norditalien und baut Biogasanlagen zu Biomethan-Werken um.",
+  "karte": "Italienisches Gas, alt und neu",
+  "bausteine": [
+    { "icon": "drop", "name": "Erdgas" },
+    { "icon": "leaf", "name": "Biogas" },
+    { "icon": "bolt", "name": "Strom" }
+  ],
+  "segmente": {
+    "gj": 2025,
+    "einheit": "Mio. $",
+    "items": [
+      { "name": "Konventionell", "icon": "drop", "umsatz": 22.4, "gewinn": 10.8, "text": "Erdgas aus dem Longanesi-Feld, Förderstart März 2025. 22,4 Mio. $ Umsatz, 10,8 Mio. $ Spartenergebnis." },
+      { "name": "Erneuerbar", "icon": "leaf", "umsatz": 2.7, "gewinn": -2.8, "text": "Biogasanlagen, die heute Strom erzeugen. 2,7 Mio. $ Umsatz, −2,8 Mio. $ Spartenergebnis." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent des Umsatzes 2025 kamen aus einem einzigen Gasfeld?",
+    "antwort": 89,
+    "einheit": "%",
+    "text": "22,4 von 25,0 Mio. $ Umsatz stammten 2025 aus dem Gas des Longanesi-Felds."
+  },
+  "staerken": [
+    { "icon": "drop", "titel": "Förderung läuft", "kurz": "Fünf Bohrungen liefern Gas.", "text": "Seit März 2025 fördern fünf Bohrungen im Longanesi-Feld. Damit stieg der Umsatz von 1,4 Mio. $ (2024) auf 25,0 Mio. $ (2025)." },
+    { "icon": "shield", "titel": "Staatlicher Mindestpreis", "kurz": "15 Jahre für Biomethan.", "text": "Italien sichert Biomethan aus umgebauten Anlagen 15 Jahre lang einen staatlichen Mindestpreis zu. Das dämpft das Preisrisiko der Biogas-Sparte." },
+    { "icon": "pin", "titel": "Weitere Funde", "kurz": "Gradizza und Trava folgen.", "text": "Neben Longanesi hält AleAnna die Gasfunde Gradizza und Trava, die künftig erschlossen werden sollen." }
+  ],
+  "risiken": [
+    { "icon": "pin", "titel": "Ein Feld trägt alles", "kurz": "89 % aus Longanesi.", "text": "Fast der ganze Umsatz hängt an einem Gasfeld, an dem AleAnna 33,5 % hält. Betreiber ist der Partner Padana." },
+    { "icon": "users", "titel": "Ein Abnehmer", "kurz": "Shell kauft das Gas.", "text": "Shell Energy Europe ist laut Vertrag alleiniger Käufer von AleAnnas Gasanteil aus Longanesi. Fällt der Abnehmer aus, fehlt der Absatz." },
+    { "icon": "scale", "titel": "Förderregeln in Italien", "kurz": "Hilfen für Biogas-Strom enden.", "text": "Die Förderung für Strom aus Biogas läuft ohne neue Beschlüsse im Juni 2027 aus. Die Biogas-Sparte machte 2025 Verlust." }
+  ],
+  "quiz": {
+    "frage": "Wer kauft AleAnnas Anteil am Gas aus dem Longanesi-Feld?",
+    "optionen": ["Eni", "Shell", "Gazprom"],
+    "richtig": 1,
+    "text": "Seit einem Vertrag vom Oktober 2024 ist Shell Energy Europe der alleinige Käufer."
+  },
+  "belege": [
+    { "titel": "AleAnna: Jahresbericht 2025 (Form 10-K, Spartenangaben Note 14)", "url": "https://www.sec.gov/Archives/edgar/data/1845123/000121390026036606/ea0281737-10k_aleanna.htm", "abgerufen": "2026-12-07" },
+    { "titel": "AleAnna: Ergebnisse viertes Quartal und Gesamtjahr 2025", "url": "https://finviz.com/news/341026/aleanna-inc-reports-fourth-quarter-and-full-year-2025-results", "abgerufen": "2026-12-07" }
+  ]
+}

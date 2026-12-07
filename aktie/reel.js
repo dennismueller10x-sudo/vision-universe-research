@@ -223,7 +223,7 @@
 
     /* Schätz mal */
     var margin = isNum(rev) && rev > 0 && isNum(ni) ? ni / rev * 100 : null;
-    if (c && c.schaetzfrage) S("guess", "Schätz mal", { frage: c.schaetzfrage.frage, antwort: Math.round(c.schaetzfrage.antwort), einheit: c.schaetzfrage.einheit, text: c.schaetzfrage.text });
+    if (c && c.schaetzfrage) S("guess", "Schätz mal", { frage: c.schaetzfrage.frage, antwort: Math.round(c.schaetzfrage.antwort), anzeige: num(c.schaetzfrage.antwort, Math.round(c.schaetzfrage.antwort * 10) === c.schaetzfrage.antwort * 10 ? (Number.isInteger(c.schaetzfrage.antwort) ? 0 : 1) : 2), einheit: c.schaetzfrage.einheit, text: c.schaetzfrage.text });
     else if (isNum(margin) && margin >= 0.5 && margin <= 70)
       S("guess", "Schätz mal", { frage: "Von 100 $ Umsatz: Wie viele Dollar bleiben bei " + short + " als Gewinn?", antwort: Math.round(margin), einheit: "$",
         text: usd(ni) + " Gewinn bei " + usd(rev) + " Umsatz im Geschäftsjahr " + fy + "." });
@@ -356,7 +356,7 @@
         '<p class="vr-a vr-big" style="--d:.1s;font-size:' + sizeBy(s.frage.length, [[60, 31], [90, 27], [999, 23]]) + 'px">' + esc(s.frage) + "</p>" +
         '<div class="vr-a vr-tile" style="--d:.25s"><div class="vr-num vr-guess" id="vr-g">' + st.guess + "<small> " + esc(s.einheit) + '</small></div><label class="vr-sub" for="vr-range" style="display:block;text-align:center">Schieben zum Schätzen</label>' +
         '<input id="vr-range" type="range" min="0" max="100" step="1" value="' + st.guess + '"' + (st.revealed ? " disabled" : "") + "></div>" +
-        (st.revealed ? '<div class="vr-pop vr-reveal"><div class="vr-num">' + s.antwort + "<small> " + esc(s.einheit) + "</small></div><div><b>" + esc(guessVerdict(st.guess, s.antwort)) + '</b><div class="vr-sm">' + esc(s.text) + "</div></div></div>"
+        (st.revealed ? '<div class="vr-pop vr-reveal"><div class="vr-num">' + (s.anzeige || s.antwort) + "<small> " + esc(s.einheit) + "</small></div><div><b>" + esc(guessVerdict(st.guess, s.antwort)) + '</b><div class="vr-sm">' + esc(s.text) + "</div></div></div>"
           : '<button type="button" class="vr-btn vr-pulse" data-vr="reveal">Auflösen</button>');
     },
     karte: function (s, st) {

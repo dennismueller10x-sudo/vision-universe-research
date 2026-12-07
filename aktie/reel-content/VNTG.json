@@ -1,0 +1,48 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "VNTG",
+  "stand": "2026-12-07",
+  "hook": "Verdient an Öltankern, ohne ein einziges *Schiff* zu besitzen.",
+  "satz": "Ein Schiffsmakler aus Singapur, der Frachten für Tankschiffe vermittelt und dafür Provision bekommt.",
+  "karte": "Tanker-Makler aus Singapur",
+  "bausteine": [
+    { "icon": "drop", "name": "Tankfrachten" },
+    { "icon": "users", "name": "Vermittlung" },
+    { "icon": "pct", "name": "Provision" }
+  ],
+  "geldquellen": {
+    "gj": 2026,
+    "items": [
+      { "name": "Frachtprovision", "icon": "drop", "anteil": 76, "text": "Provision für vermittelte Frachtfahrten: 13,49 Mio. $ im Jahr bis März 2026." },
+      { "name": "Zeitcharter-Provision", "icon": "cal", "anteil": 17, "text": "Provision, wenn ein Tanker für eine feste Zeit vermietet wird: 2,97 Mio. $." },
+      { "name": "Liegegeld-Provision", "icon": "clock", "anteil": 7, "text": "Anteil an Gebühren, wenn Schiffe länger als vereinbart warten: 1,23 Mio. $." },
+      { "name": "Sonstiges", "icon": "dots", "anteil": 1, "text": "Umleitungen und andere Provisionen: 0,15 Mio. $." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent vom Umsatz kamen aus Provisionen für Frachtfahrten?",
+    "antwort": 76,
+    "einheit": "%",
+    "text": "13,49 von 17,84 Mio. $ Umsatz im Geschäftsjahr bis 31.03.2026 waren Frachtprovisionen."
+  },
+  "staerken": [
+    { "icon": "drop", "titel": "Spezialisiert auf Tanker", "kurz": "Öl, Chemie und Biokraftstoffe.", "text": "Vantage vermittelt seit 2012 Frachten für Tankschiffe mit Mineralölprodukten, Chemikalien und Biokraftstoffen und berät dabei." },
+    { "icon": "globe", "titel": "Zukäufe in Asien", "kurz": "PJ Marine in Shanghai und Singapur.", "text": "Im Geschäftsjahr 2026 übernahm Vantage Anteile an PJ Marine Shanghai, Peijun Marine Consultant und PJ Marine Singapore." },
+    { "icon": "wallet", "titel": "Mehr Geld in der Kasse", "kurz": "8,9 Mio. $ zum 31.03.2026.", "text": "Die flüssigen Mittel stiegen von 5,9 Mio. $ auf 8,9 Mio. $; die Firma ist seit Juni 2025 an der NYSE American notiert." }
+  ],
+  "risiken": [
+    { "icon": "down", "titel": "Abhängig vom Frachtmarkt", "kurz": "Umsatz sank auf 17,8 Mio. $.", "text": "Schwächere Märkte und weniger Abschlüsse senkten den Umsatz von 18,7 auf 17,8 Mio. $; aus einem Gewinn wurde ein Verlust von 1,3 Mio. $." },
+    { "icon": "globe", "titel": "Störungen auf See", "kurz": "Straße von Hormus belastet.", "text": "Die Firma nennt Einschränkungen in der Straße von Hormus als Belastung für das erste Halbjahr des Geschäftsjahrs 2027." },
+    { "icon": "dollar", "titel": "Kosten wachsen schneller", "kurz": "Betriebskosten fast verdoppelt.", "text": "Durch die Zukäufe stiegen die Betriebskosten von 4,2 auf 8,2 Mio. $; die Bruttomarge fiel von 46,2 % auf 41,5 %." }
+  ],
+  "quiz": {
+    "frage": "Wo hat der Schiffsmakler Vantage seinen Sitz?",
+    "optionen": ["Rotterdam", "Singapur", "Houston"],
+    "richtig": 1,
+    "text": "Vantage wurde 2012 in Singapur gegründet und vermittelt weltweit Tankerfrachten."
+  },
+  "belege": [
+    { "titel": "Vantage Corp: Ergebnis Geschäftsjahr bis 31.03.2026 (SEC, Form 6-K, Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/0002027160/000149315226034792/ex99-1.htm", "abgerufen": "2026-12-07" },
+    { "titel": "Vantage Corp Reports Financial Results for the Full Fiscal Year Ended March 31, 2026 (Finviz)", "url": "https://finviz.com/news/372996/vantage-corp-reports-financial-results-for-the-full-fiscal-year-ended-march-31-2026", "abgerufen": "2026-12-07" }
+  ]
+}

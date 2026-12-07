@@ -1,0 +1,125 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "WSFS",
+  "stand": "2026-12-07",
+  "hook": "Eine Bank von 1832, die nebenbei *Bargeld* für fremde Geldautomaten liefert.",
+  "satz": "WSFS ist die größte Bank mit Sitz im Raum Philadelphia und Delaware: Kredite und Konten, dazu Treuhand, Vermögensverwaltung und Bargeld-Logistik.",
+  "karte": "Regionalbank mit Treuhandgeschäft",
+  "bausteine": [
+    {
+      "icon": "bank",
+      "name": "Bank"
+    },
+    {
+      "icon": "wallet",
+      "name": "Vermögen"
+    },
+    {
+      "icon": "coin",
+      "name": "Cash Connect"
+    }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      {
+        "name": "Zinsüberschuss",
+        "icon": "pct",
+        "anteil": 68,
+        "text": "Kreditzinsen minus Zinsen für Einlagen. 726,1 Mio. $."
+      },
+      {
+        "name": "Vermögen und Treuhand",
+        "icon": "wallet",
+        "anteil": 16,
+        "text": "Gebühren für Vermögensverwaltung und Treuhanddienste. 169,5 Mio. $."
+      },
+      {
+        "name": "Karten und Automaten",
+        "icon": "card",
+        "anteil": 7,
+        "text": "Erträge aus Kredit- und Debitkarten sowie Geldautomaten. 72,3 Mio. $."
+      },
+      {
+        "name": "Kontogebühren",
+        "icon": "bank",
+        "anteil": 3,
+        "text": "Gebühren rund um Einlagenkonten. 27,5 Mio. $."
+      },
+      {
+        "name": "Sonstiges",
+        "icon": "dots",
+        "anteil": 7,
+        "text": "Hypotheken, Kreditgebühren und weitere Erträge."
+      }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent der Erträge von WSFS stammen aus Gebühren statt aus Zinsen?",
+    "antwort": 32,
+    "einheit": "%",
+    "text": "339,9 von 1.066,0 Mio. $ Nettoertrag waren 2025 Gebühren, also 31,8 %. Der Rest kam aus Zinsen."
+  },
+  "staerken": [
+    {
+      "icon": "up",
+      "titel": "Wachsendes Treuhandgeschäft",
+      "kurz": "Wealth and Trust plus 16 %.",
+      "text": "Das Geschäft mit Vermögen und Treuhand wuchs 2025 um 16 %. Ende 2025 verwaltete und betreute WSFS 97,4 Mrd. $ Vermögen."
+    },
+    {
+      "icon": "pct",
+      "titel": "Solide Ertragskraft",
+      "kurz": "Eigenkapitalrendite 10,7 %.",
+      "text": "2025 verdiente WSFS 287,3 Mio. $, 1,36 % auf die Bilanzsumme. Die Effizienzquote lag bei 59,6 %."
+    },
+    {
+      "icon": "coin",
+      "titel": "Viel Geld an Aktionäre",
+      "kurz": "324,7 Mio. $ ausgeschüttet.",
+      "text": "Über Aktienrückkäufe und Dividenden flossen 2025 insgesamt 324,7 Mio. $ an die Aktionäre zurück."
+    }
+  ],
+  "risiken": [
+    {
+      "icon": "down",
+      "titel": "Cash Connect unter Druck",
+      "kurz": "Weniger Volumen am Automaten.",
+      "text": "Die Bargeld-Sparte litt 2025 unter geringerem Volumen und niedrigeren Zinsen. Ihr Ertrag hängt an der Nutzung von Bargeld."
+    },
+    {
+      "icon": "shield",
+      "titel": "Kreditausfälle",
+      "kurz": "49,2 Mio. $ Vorsorge 2025.",
+      "text": "Für mögliche Kreditausfälle legte die Bank 2025 49,2 Mio. $ zurück. Eine schwache Wirtschaft würde das erhöhen."
+    },
+    {
+      "icon": "pin",
+      "titel": "Eine Region",
+      "kurz": "Delaware und Großraum Philadelphia.",
+      "text": "Von den 113 Standorten liegen 109 in Pennsylvania, Delaware und New Jersey. Das Kreditgeschäft hängt an dieser Region."
+    }
+  ],
+  "quiz": {
+    "frage": "Was macht die WSFS-Sparte Cash Connect?",
+    "optionen": [
+      "Kredite für Autos",
+      "Bargeld für Automaten",
+      "Börsenhandel"
+    ],
+    "richtig": 1,
+    "text": "Cash Connect versorgt Geldautomaten, auch fremde, mit Bargeld und bietet Tresor- und Bargeld-Logistik in den USA."
+  },
+  "belege": [
+    {
+      "titel": "WSFS: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung, Anlage 99.1)",
+      "url": "https://s201.q4cdn.com/286818350/files/doc_financials/2025/q4/Exhibit-99-1-Earnings-Release-12-31-25_Final.pdf",
+      "abgerufen": "2026-12-07"
+    },
+    {
+      "titel": "WSFS Reports 4Q 2025 EPS of $1.34 and ROA of 1.33% (Barchart)",
+      "url": "https://www.barchart.com/story/news/37235704/wsfs-reports-4q-2025-eps-of-1-34-and-roa-of-1-33-results-driven-by-loan-and-deposit-growth-2025-full-year-eps-of-5-09-and-roa-of-1-36",
+      "abgerufen": "2026-12-07"
+    }
+  ]
+}

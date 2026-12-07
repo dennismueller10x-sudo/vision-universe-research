@@ -1,0 +1,49 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "BOTJ",
+  "stand": "2026-12-07",
+  "hook": "Eine Regionalbank, die nebenbei über *1 Mrd. $* Kundenvermögen verwaltet.",
+  "satz": "Eine Regionalbank aus Lynchburg in Virginia mit Krediten, Einlagen, Baufinanzierung und einer eigenen Vermögensverwaltung.",
+  "karte": "Regionalbank in Virginia",
+  "bausteine": [
+    { "icon": "bank", "name": "Bankgeschäft" },
+    { "icon": "home", "name": "Hypotheken" },
+    { "icon": "wallet", "name": "Vermögen" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Zinsüberschuss", "icon": "pct", "anteil": 67, "text": "Kreditzinsen minus Einlagenzinsen: 32,8 Mio. $ im Jahr 2025, plus 12,2 %." },
+      { "name": "Vermögensverwaltung", "icon": "wallet", "anteil": 11, "text": "Beratungsgebühren der Tochter Pettyjohn, Wood & White: 5,3 Mio. $." },
+      { "name": "Hypothekenverkauf", "icon": "home", "anteil": 10, "text": "Gewinne aus dem Verkauf vergebener Baukredite: 4,9 Mio. $." },
+      { "name": "Gebühren", "icon": "card", "anteil": 9, "text": "Kontogebühren, Entgelte und Provisionen: 4,3 Mio. $." },
+      { "name": "Sonstiges", "icon": "dots", "anteil": 3, "text": "Lebensversicherungen, Beteiligungsfonds und Übriges: 1,4 Mio. $." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Welcher Anteil der Einlagen lag Ende 2025 auf Konten über der Einlagensicherung von 250.000 $?",
+    "antwort": 31,
+    "einheit": "%",
+    "text": "Rund 289,1 Mio. $ von 937,1 Mio. $ Einlagen, also 30,85 %, lagen auf Konten mit mehr als 250.000 $."
+  },
+  "staerken": [
+    { "icon": "up", "titel": "Rekordgewinn 2025", "kurz": "9,0 Mio. $ Gewinn, plus 13,6 %.", "text": "Der Gewinn stieg 2025 auf 9,0 Mio. $ nach 7,9 Mio. $. Die Zinsmarge verbesserte sich von 3,11 % auf 3,39 %." },
+    { "icon": "wallet", "titel": "Eigene Vermögensverwaltung", "kurz": "Rund 1,03 Mrd. $ verwaltet.", "text": "Die Tochter Pettyjohn, Wood & White verwaltete Ende 2025 rund 1,03 Mrd. $ und brachte 11 % der Erträge." },
+    { "icon": "shield", "titel": "Wenige Kreditausfälle", "kurz": "Problemkredite bei 0,26 %.", "text": "Notleidende Kredite machten Ende 2025 nur 0,26 % aller Kredite aus." }
+  ],
+  "risiken": [
+    { "icon": "pin", "titel": "Eine Region", "kurz": "Kredite vor allem rund um Lynchburg.", "text": "Die meisten Kredite liegen in der Region um Lynchburg. Eine regionale Wirtschaftsschwäche trifft die Bank stärker als große Institute." },
+    { "icon": "home", "titel": "Viele Immobilien-Sicherheiten", "kurz": "Kredite oft durch Häuser gedeckt.", "text": "Ein großer Teil der Kredite ist mit Immobilien besichert. Fallen die Preise, sinkt der Wert dieser Sicherheiten." },
+    { "icon": "down", "titel": "Abhängig von Börsenkursen", "kurz": "Gebühren folgen dem Depotwert.", "text": "Die Gebühren der Vermögensverwaltung hängen vom Wert des verwalteten Vermögens ab und sinken, wenn die Märkte fallen." }
+  ],
+  "quiz": {
+    "frage": "Welche Schwelle überschritt die Bilanzsumme Ende 2025 zum ersten Mal?",
+    "optionen": ["100 Mio. $", "1 Mrd. $", "10 Mrd. $"],
+    "richtig": 1,
+    "text": "Die Bilanzsumme stieg auf 1,04 Mrd. $ und lag damit erstmals zum Jahresende über 1 Mrd. $."
+  },
+  "belege": [
+    { "titel": "Bank of the James Financial Group: Jahresbericht 10-K für 2025 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1275101/000127510126000010/botj-20251231x10k.htm", "abgerufen": "2026-12-07" },
+    { "titel": "Bank of the James: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1275101/000127510126000008/botj-20260204xex99_1.htm", "abgerufen": "2026-12-07" }
+  ]
+}
