@@ -1,0 +1,47 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "SXTC",
+  "stand": "2026-12-07",
+  "hook": "Ein Kunde bringt fast *87 %* des Umsatzes.",
+  "satz": "Ein kleiner Hersteller aus Taizhou in China, der geschnittene und aufbereitete Heilkräuter für die Traditionelle Chinesische Medizin herstellt.",
+  "karte": "Chinesische Heilkräuter",
+  "bausteine": [
+    { "icon": "leaf", "name": "Heilkräuter" },
+    { "icon": "factory", "name": "Verarbeitung" },
+    { "icon": "health", "name": "Kliniken" }
+  ],
+  "geldquellen": {
+    "gj": 2026,
+    "items": [
+      { "name": "Normale Kräuterteile", "icon": "leaf", "anteil": 95, "text": "Klassisch aufbereitete Teile für die Traditionelle Chinesische Medizin (Regular TCMP)." },
+      { "name": "Spezial-Kräuterteile", "icon": "flask", "anteil": 4, "text": "Fortgeschrittene Zubereitungen (Advanced TCMP). Ein Jahr zuvor waren es noch 14,8 %." },
+      { "name": "Sonstiges", "icon": "dots", "anteil": 1, "text": "Weitere Produkte, zusammen 0,63 % des Umsatzes." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Welchen Anteil am Umsatz brachte der größte Kunde im Geschäftsjahr bis März 2026?",
+    "antwort": 87,
+    "einheit": "%",
+    "text": "86,95 % des Umsatzes kamen von einem einzigen Kunden. Ein Jahr zuvor waren es 68,72 %."
+  },
+  "staerken": [
+    { "icon": "card", "titel": "Von der Kasse erstattet", "kurz": "95 % im Versicherungskatalog.", "text": "95 % der Kräuterprodukte stehen im chinesischen Katalog der Krankenversicherung, darunter 18 Spezial-Produkte." },
+    { "icon": "health", "titel": "Weniger Studienpflicht", "kurz": "Kein langer Zulassungsweg.", "text": "Aufbereitete Heilkräuter brauchen in China nicht die aufwendigen klinischen Studien, die für westliche Arzneien Pflicht sind." },
+    { "icon": "factory", "titel": "Eigene Fertigung", "kurz": "Produktion in Jiangsu.", "text": "Die Herstellung liegt bei der Betriebsgesellschaft Jiangsu Suxuantang in Taizhou, mit eigenen Lizenzen und GMP-Prüfungen." }
+  ],
+  "risiken": [
+    { "icon": "down", "titel": "Umsatz schrumpft", "kurz": "Minus 35 % auf 1,14 Mio. $.", "text": "Im Geschäftsjahr bis März 2026 fiel der Umsatz von 1,74 auf 1,14 Mio. $. Der Verlust lag bei 6,2 Mio. $." },
+    { "icon": "users", "titel": "Ein Kunde dominiert", "kurz": "87 % von einem Abnehmer.", "text": "Fällt der größte Kunde weg oder kauft weniger, bricht fast der ganze Umsatz ein." },
+    { "icon": "key", "titel": "Vertragsstruktur (VIE)", "kurz": "Kein direktes Eigentum am Betrieb.", "text": "Die Börsenfirma sitzt auf den Britischen Jungferninseln und steuert den Betrieb in China nur über Verträge, die vor chinesischen Gerichten nicht erprobt sind." }
+  ],
+  "quiz": {
+    "frage": "Welche Produkte stellt China SXT her?",
+    "optionen": ["Impfstoffe", "Heilkräuter-Teile", "Medizingeräte"],
+    "richtig": 1,
+    "text": "Aufbereitete Heilkräuter für die Traditionelle Chinesische Medizin, kurz TCMP."
+  },
+  "belege": [
+    { "titel": "SEC: China SXT Pharmaceuticals, Jahresbericht Form 20-F für das Geschäftsjahr bis 31.03.2026", "url": "https://www.sec.gov/Archives/edgar/data/1723980/000121390026074310/ea0295524-20f_chinasxt.htm", "abgerufen": "2026-12-07" },
+    { "titel": "Panabee: SXTC revenue falls 35% amid 87% customer concentration", "url": "https://www.panabee.com/news/china-sxt-pharmaceuticals-earnings-q1-2026", "abgerufen": "2026-12-07" }
+  ]
+}
