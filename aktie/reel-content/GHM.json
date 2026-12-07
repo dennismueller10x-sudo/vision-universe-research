@@ -1,0 +1,47 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "GHM",
+  "stand": "2026-12-06",
+  "hook": "Ein Maschinenbauer aus Batavia, der vor allem für die *Marine* arbeitet.",
+  "satz": "Ein US-Spezialmaschinenbauer für Vakuum-, Wärmetausch-, Fluid- und Mischtechnik, für Marineschiffe, Raffinerien, Chemie und Raumfahrt.",
+  "karte": "Technik für Marine und Industrie",
+  "bausteine": [
+    { "icon": "shield", "name": "Verteidigung" },
+    { "icon": "factory", "name": "Industrie" },
+    { "icon": "rocket", "name": "Raumfahrt" }
+  ],
+  "geldquellen": {
+    "gj": 2026,
+    "items": [
+      { "name": "Verteidigung", "icon": "shield", "anteil": 60, "text": "Ausrüstung für Marineschiffe, Hauptkunde ist am Ende die US-Marine. 147,4 Mio. $ Umsatz." },
+      { "name": "Energie und Prozess", "icon": "factory", "anteil": 34, "text": "Anlagen für Raffinerien, Chemie, Dünger und Lebensmittel, dazu Ersatzteile. 83,3 Mio. $ Umsatz." },
+      { "name": "Raumfahrt", "icon": "rocket", "anteil": 6, "text": "Technik für Raumfahrtprogramme. 14,5 Mio. $ Umsatz." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent vom Umsatz brachten Graham die zehn größten Kunden?",
+    "antwort": 60,
+    "einheit": "%",
+    "text": "Im Geschäftsjahr bis März 2026 kamen 60 % des Umsatzes von nur zehn Kunden."
+  },
+  "staerken": [
+    { "icon": "box", "titel": "Rekord-Auftragsbestand", "kurz": "532,6 Mio. $ Ende März 2026.", "text": "Der Auftragsbestand stieg um 29 % auf 532,6 Mio. $, mehr als das Doppelte eines Jahresumsatzes." },
+    { "icon": "up", "titel": "Wachsender Umsatz", "kurz": "Plus 17 % auf 245,3 Mio. $.", "text": "Der Umsatz erreichte im Geschäftsjahr bis März 2026 einen Rekord von 245,3 Mio. $, vor allem durch die Verteidigung." },
+    { "icon": "rocket", "titel": "Mehr Raumfahrt-Aufträge", "kurz": "Bestellungen plus 76 %.", "text": "Die Bestellungen aus der Raumfahrt stiegen um 76 %, der Umsatz dort blieb vorerst gleich." }
+  ],
+  "risiken": [
+    { "icon": "users", "titel": "Wenige große Kunden", "kurz": "Top 10 = 60 % vom Umsatz.", "text": "Zwei Kunden brachten jeweils mehr als 10 % des Umsatzes. Fällt ein großer Auftrag weg, trifft das spürbar." },
+    { "icon": "pct", "titel": "Sinkende Marge", "kurz": "Bruttomarge 23,5 %.", "text": "Die Bruttomarge fiel von 25,2 % auf 23,5 %, weil Rüstungsaufträge mehr Materialeinsatz und weniger Marge haben." },
+    { "icon": "bank", "titel": "Abhängig vom Staat", "kurz": "Rüstungshaushalt zählt.", "text": "Der größte Teil des Geschäfts hängt an Marineprogrammen. Änderungen im US-Verteidigungshaushalt wirken direkt." }
+  ],
+  "quiz": {
+    "frage": "Welcher Markt bringt Graham den meisten Umsatz?",
+    "optionen": ["Raumfahrt", "Verteidigung", "Raffinerien"],
+    "richtig": 1,
+    "text": "Die Verteidigung brachte 60 % des Umsatzes, nach 58 % im Jahr davor."
+  },
+  "belege": [
+    { "titel": "Graham Corporation Reports Fourth Quarter and Full Year Fiscal 2026 Results (Anlage 99.1 zum 8-K, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/0000716314/000119312526260670/d79259dex991.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Graham Corporation Form 10-K Geschäftsjahr 2026 (Boardroom Alpha)", "url": "https://www.boardroomalpha.com/sec/ghm-10-k-2026-06-08-0001193125-26-260688", "abgerufen": "2026-12-06" }
+  ]
+}

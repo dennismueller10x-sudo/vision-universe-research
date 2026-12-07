@@ -1,0 +1,50 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "PUMP",
+  "stand": "2026-12-06",
+  "hook": "Der Fracking-Dienstleister, der nebenbei *Strom* verkauft.",
+  "satz": "Pumpt mit großen Flotten Wasser und Sand unter Hochdruck in Öl- und Gasbohrungen im Perm-Becken und baut daneben Kraftwerke für Förderfirmen.",
+  "karte": "Fracking-Dienste mit Stromsparte",
+  "bausteine": [
+    { "icon": "drop", "name": "Fracking" },
+    { "icon": "gear", "name": "Bohrlochdienst" },
+    { "icon": "bolt", "name": "Strom" }
+  ],
+  "segmente": {
+    "gj": 2025,
+    "einheit": "Mio. $",
+    "items": [
+      { "name": "Fracking", "icon": "drop", "umsatz": 929.2, "gewinn": 208.6, "text": "Hydraulisches Aufbrechen von Gestein. 929,2 Mio. $ Umsatz, 208,6 Mio. $ bereinigtes EBITDA (Sparten-Ergebnis)." },
+      { "name": "Wireline", "icon": "gear", "umsatz": 209.0, "gewinn": 41.6, "text": "Messgeräte und Sprengladungen am Kabel im Bohrloch. 209,0 Mio. $ Umsatz, 41,6 Mio. $ bereinigtes EBITDA." },
+      { "name": "Zementierung", "icon": "factory", "umsatz": 130.3, "gewinn": 22.0, "text": "Zement sichert die Rohre im Bohrloch. 130,3 Mio. $ Umsatz, 22,0 Mio. $ bereinigtes EBITDA." },
+      { "name": "PROPWR (Strom)", "icon": "bolt", "umsatz": 1.5, "gewinn": -11.6, "text": "Gaskraftwerke für Förderfirmen, noch im Aufbau. 1,5 Mio. $ Umsatz, minus 11,6 Mio. $ bereinigtes EBITDA." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Welcher Anteil vom Umsatz kam 2025 allein aus dem Fracking?",
+    "antwort": 73,
+    "einheit": "%",
+    "text": "929,2 von 1.269,2 Mio. $ Umsatz stammten 2025 aus dem Fracking, also rund 73 %."
+  },
+  "staerken": [
+    { "icon": "drop", "titel": "Kern ist das Fracking", "kurz": "Größte Sparte, größtes Ergebnis.", "text": "Das Fracking brachte 2025 rund 208,6 Mio. $ bereinigtes EBITDA, rund vier Fünftel des Sparten-Ergebnisses." },
+    { "icon": "leaf", "titel": "Elektrische Flotten", "kurz": "Pumpen mit Strom statt Diesel.", "text": "ProPetro setzt elektrische FORCE-Flotten ein. Fünf davon sind geleast, mit Kaufoptionen ab Ende 2026 bis 2028." },
+    { "icon": "bolt", "titel": "Neues Stromgeschäft", "kurz": "Rund 550 MW Anlagen bestellt.", "text": "PROPWR hatte Anfang 2026 rund 240 MW fest an Kunden vergeben. Bis Ende 2027 sollen Anlagen für rund 550 MW geliefert sein." }
+  ],
+  "risiken": [
+    { "icon": "down", "titel": "Abhängig von Bohraktivität", "kurz": "Weniger Bohrungen, weniger Aufträge.", "text": "Der Umsatz fiel 2025 auf 1,27 Mrd. $ nach 1,44 Mrd. $ im Vorjahr, vor allem weil Fracking und Zementierung weniger einbrachten." },
+    { "icon": "dollar", "titel": "Hohe Investitionen", "kurz": "Kraftwerke kosten viel Geld vorab.", "text": "In PROPWR flossen 2025 rund 198 Mio. $ Investitionen bei 1,5 Mio. $ Umsatz. Für 2026 plant ProPetro dort 250 bis 275 Mio. $." },
+    { "icon": "cal", "titel": "Wetter und Auslastung", "kurz": "Winter bremste Anfang 2026.", "text": "Starkes Winterwetter senkte im Januar 2026 die Auslastung der Flotten deutlich. Solche Ausfälle drücken direkt auf das Ergebnis." }
+  ],
+  "quiz": {
+    "frage": "Wie viel Kraftwerksleistung hatte PROPWR Anfang 2026 fest vergeben?",
+    "optionen": ["Rund 24 MW", "Rund 240 MW", "Rund 2.400 MW"],
+    "richtig": 1,
+    "text": "Rund 240 MW waren fest an Kunden vergeben. Bestellt sind Anlagen für rund 550 MW."
+  },
+  "belege": [
+    { "titel": "ProPetro: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Mitteilung mit Sparten-Tabelle, SEC 8-K)", "url": "https://ir.propetroservices.com/sec-filings/all-sec-filings/content/0001680247-26-000024/ex991bearningsreleasefou.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Business Wire: ProPetro Reports Financial Results for the Fourth Quarter and Full Year of 2025", "url": "https://www.businesswire.com/news/home/20260218769367/en", "abgerufen": "2026-12-06" },
+    { "titel": "Stock Titan: ProPetro Ergebnisse 2025", "url": "https://www.stocktitan.net/news/PUMP/pro-petro-reports-financial-results-for-the-fourth-quarter-and-full-g2w7bg74dk5a.html", "abgerufen": "2026-12-06" }
+  ]
+}
