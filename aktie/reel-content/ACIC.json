@@ -1,0 +1,47 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "ACIC",
+  "stand": "2026-12-06",
+  "hook": "Ein Versicherer, der gut die *Hälfte* seiner Prämien weiterreicht.",
+  "satz": "Ein Sachversicherer, der in Florida Wohnanlagen gegen Sturm, Feuer und Wasser versichert: Eigentümergemeinschaften, Mietshäuser und Seniorenheime.",
+  "karte": "Hurrikan-Versicherer aus Florida",
+  "bausteine": [
+    { "icon": "shield", "name": "Policen" },
+    { "icon": "loop", "name": "Rückversichern" },
+    { "icon": "chart", "name": "Kapitalanlage" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Versicherungsprämien", "icon": "shield", "anteil": 91, "text": "Verdiente Prämien nach Abgabe an Rückversicherer: 306,9 Mio. $." },
+      { "name": "Zinsen und Dividenden", "icon": "bank", "anteil": 7, "text": "Erträge aus dem angelegten Prämiengeld: 22,2 Mio. $." },
+      { "name": "Kursgewinne Anlagen", "icon": "chart", "anteil": 2, "text": "Realisierte und unrealisierte Gewinne auf Wertpapiere: zusammen 6,4 Mio. $." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent der verdienten Bruttoprämien gibt ACIC an Rückversicherer ab?",
+    "antwort": 53,
+    "einheit": "%",
+    "text": "2025 gingen 341,4 von 648,3 Mio. $ verdienten Bruttoprämien an Rückversicherer, also rund 53 %."
+  },
+  "staerken": [
+    { "icon": "pct", "titel": "Hohe Profitabilität 2025", "kurz": "Schaden-Kosten-Quote 60,1 %.", "text": "Von 100 $ Nettoprämie gingen 2025 rund 60 $ für Schäden und Kosten weg. Unter 100 % bedeutet Gewinn aus dem Versicherungsgeschäft." },
+    { "icon": "shield", "titel": "Großer Sturmschutz", "kurz": "Bis 1,33 Mrd. $ je Ereignis.", "text": "Das Rückversicherungsprogramm deckt Sturmschäden bis rund 1,33 Mrd. $ für ein erstes Ereignis. Der Eigenanteil liegt nach GAAP bei 29,75 Mio. $." },
+    { "icon": "pin", "titel": "Nische mit wenig Konkurrenz", "kurz": "Große Anbieter ziehen sich zurück.", "text": "In sturmgefährdeten Gebieten haben große landesweite Versicherer ihr Geschäft verkleinert. ACIC zielt genau auf diese Lücke." }
+  ],
+  "risiken": [
+    { "icon": "drop", "titel": "Hurrikane in Florida", "kurz": "Alles Geschäft in einem Staat.", "text": "Die Erlöse stammen aus Policen in Florida. Ein schwerer Sturm oder eine Häufung von Stürmen kann den Schutz der Rückversicherung übersteigen." },
+    { "icon": "key", "titel": "Abhängig von AmRisc", "kurz": "Ein Partner für alle Wohnanlagen.", "text": "Der Vermittler AmRisc zeichnet und betreut exklusiv das Geschäft mit Eigentümergemeinschaften und bringt 100 % dieser Erlöse." },
+    { "icon": "dollar", "titel": "Preise für Rückversicherung", "kurz": "Gut die Hälfte der Prämien.", "text": "Steigen die Preise am Rückversicherungsmarkt, bleibt weniger Prämie übrig. Zudem müssen die Rückversicherer im Schadenfall zahlen können." }
+  ],
+  "quiz": {
+    "frage": "Wie hieß die Firma bis Juli 2023?",
+    "optionen": ["United Insurance Holdings", "Florida Coastal Re", "AmRisc Group"],
+    "richtig": 0,
+    "text": "United Insurance Holdings. Die frühere Privatkunden-Tochter UPC kam 2023 unter staatliche Zwangsverwaltung."
+  },
+  "belege": [
+    { "titel": "American Coastal Insurance: Jahresbericht 2025 (Form 10-K)", "url": "https://www.sec.gov/Archives/edgar/data/1401521/000140152126000015/acic-20251231.htm", "abgerufen": "2026-12-06" },
+    { "titel": "American Coastal Insurance: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung)", "url": "https://www.sec.gov/Archives/edgar/data/1401521/000140152126000008/acic-ex99_1.htm", "abgerufen": "2026-12-06" }
+  ]
+}
