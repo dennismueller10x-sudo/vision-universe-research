@@ -1,0 +1,49 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "PNRG",
+  "stand": "2026-12-06",
+  "hook": "67 Vollzeitkräfte betreiben über 500 *Bohrlöcher*.",
+  "satz": "PrimeEnergy fördert Öl, Erdgas und Flüssiggas in Texas und Oklahoma, meist gemeinsam mit größeren Partnern, und bietet dazu Felddienste an.",
+  "karte": "Kleiner Ölförderer aus Texas",
+  "bausteine": [
+    { "icon": "drop", "name": "Ölförderung" },
+    { "icon": "bolt", "name": "Erdgas" },
+    { "icon": "truck", "name": "Felddienste" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Rohöl", "icon": "drop", "anteil": 77, "text": "Verkauf von Rohöl, vor allem aus dem Perm-Becken in Westtexas: 144,7 Mio. $." },
+      { "name": "Flüssiggas (NGL)", "icon": "drop", "anteil": 13, "text": "Gasflüssigkeiten wie Ethan und Propan, die mit dem Öl gefördert werden: 25,3 Mio. $." },
+      { "name": "Erdgas", "icon": "bolt", "anteil": 4, "text": "Verkauf von Erdgas: 7,5 Mio. $." },
+      { "name": "Felddienste", "icon": "truck", "anteil": 4, "text": "Wartung von Bohrlöchern, Wassertransport und Entsorgung, auch für andere Betreiber: 8,4 Mio. $." },
+      { "name": "Sonstiges", "icon": "dots", "anteil": 2, "text": "Zinserträge und Gewinne aus dem Verkauf von Anlagen: zusammen 3,1 Mio. $." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent des Umsatzes 2025 kamen aus dem Verkauf von Rohöl?",
+    "antwort": 77,
+    "einheit": "%",
+    "text": "144,7 von 189,1 Mio. $ Umsatz und Erträgen stammten 2025 aus Rohöl, also rund 77 %."
+  },
+  "staerken": [
+    { "icon": "users", "titel": "Schlanke Mannschaft", "kurz": "67 Vollzeitkräfte Ende 2025.", "text": "Mit 67 Vollzeitkräften betreibt PrimeEnergy 508 Bohrlöcher selbst, dazu Beteiligungen an Bohrungen anderer Betreiber." },
+    { "icon": "pin", "titel": "Flächen im Perm-Becken", "kurz": "9.420 Netto-Acres in Westtexas.", "text": "97,6 % der Flächen in Westtexas und New Mexico liegen in den Bezirken Reagan, Upton und Martin, wo derzeit horizontal gebohrt wird." },
+    { "icon": "gear", "titel": "Eigene Felddienste", "kurz": "Wartung aus eigener Hand.", "text": "Eine eigene Servicetruppe mit Geräten wartet die Bohrlöcher, bereitet Bohrplätze vor und arbeitet auch für andere Betreiber." }
+  ],
+  "risiken": [
+    { "icon": "down", "titel": "Abhängig vom Ölpreis", "kurz": "Verkäufe 2025 um 20 % gesunken.", "text": "Die Erlöse aus Öl, Gas und NGL fielen 2025 um 20,4 % auf 177,5 Mio. $; der erzielte Ölpreis je Barrel lag 16,5 % unter dem Vorjahr." },
+    { "icon": "users", "titel": "Fremde Betreiber", "kurz": "Wenig Einfluss auf Partnerbohrungen.", "text": "Viele Bohrungen führen Partner wie Double Eagle oder Apache. Über Tempo und Kosten dieser Projekte kann PrimeEnergy nur begrenzt mitbestimmen." },
+    { "icon": "dollar", "titel": "Hohe Bohrausgaben", "kurz": "Rund 305 Mio. $ seit 2023.", "text": "Von 2023 bis 2025 flossen rund 305 Mio. $ in neue Horizontalbohrungen. Damit die Förderung gehalten wird, muss laufend weiter gebohrt werden." }
+  ],
+  "quiz": {
+    "frage": "Wo lagen die meisten Horizontalbohrungen mit PrimeEnergy-Beteiligung Ende 2025?",
+    "optionen": ["Westtexas", "Oklahoma", "Golf von Mexiko"],
+    "richtig": 0,
+    "text": "Von 27 Horizontalbohrungen mit Beteiligung Ende 2025 lagen 23 in Westtexas und 4 in Oklahoma."
+  },
+  "belege": [
+    { "titel": "PrimeEnergy Resources: Jahresbericht 2025 (Form 10-K, Umsatz, Bohrungen, Risiken)", "url": "https://www.sec.gov/Archives/edgar/data/56868/000143774926012531/pnrg20251231_10k.htm", "abgerufen": "2026-12-06" },
+    { "titel": "SEC EDGAR: Jahresberichte von PrimeEnergy Resources (Übersicht)", "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0000056868&type=10-K", "abgerufen": "2026-12-06" }
+  ]
+}

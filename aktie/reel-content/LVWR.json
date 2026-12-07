@@ -1,0 +1,55 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "LVWR",
+  "stand": "2026-12-06",
+  "hook": "Die Motorrad-Firma, deren *Kinderräder* drei Viertel des Umsatzes bringen.",
+  "satz": "Die Elektro-Tochter von Harley-Davidson: verkauft Elektro-Motorräder der Marke LiveWire und Elektro-Laufräder für Kinder (STACYC).",
+  "karte": "Elektro-Zweiräder von Harley",
+  "bausteine": [
+    { "icon": "bolt", "name": "E-Motorräder" },
+    { "icon": "heart", "name": "Kinderräder" },
+    { "icon": "box", "name": "Zubehör" }
+  ],
+  "segmente": {
+    "gj": 2025,
+    "einheit": "Mio. $",
+    "items": [
+      { "name": "Elektro-Motorräder", "icon": "bolt", "umsatz": 6.1, "gewinn": -73.8, "text": "653 LiveWire-Motorräder plus Teile und Kleidung. 6,1 Mio. $ Umsatz, 73,8 Mio. $ operativer Verlust." },
+      { "name": "STACYC", "icon": "heart", "umsatz": 19.6, "gewinn": -1.7, "text": "21.633 Elektro-Laufräder und E-Bikes. 19,6 Mio. $ Umsatz, 1,7 Mio. $ operativer Verlust." }
+    ]
+  },
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Laufräder und E-Bikes", "icon": "heart", "anteil": 62, "text": "Elektrische Laufräder für Kinder von 3 bis 12 Jahren, seit März 2025 auch ein E-Bike für Erwachsene." },
+      { "name": "Elektro-Motorräder", "icon": "bolt", "anteil": 18, "text": "Vor allem das Modell S2 Del Mar, verkauft über Händler, online und einen eigenen Laden." },
+      { "name": "Teile, Zubehör, Kleidung", "icon": "box", "anteil": 20, "text": "Ersatzteile, Anbauteile und Bekleidung für beide Marken zusammen." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Welcher Anteil vom LiveWire-Umsatz kam 2025 aus den Kinderrädern von STACYC?",
+    "antwort": 76,
+    "einheit": "%",
+    "text": "19,6 von 25,7 Mio. $ Umsatz kamen 2025 von STACYC. Die Motorräder brachten nur 6,1 Mio. $."
+  },
+  "staerken": [
+    { "icon": "factory", "titel": "Ohne eigene Fabrik", "kurz": "Harley-Davidson baut die Motorräder.", "text": "Harley-Davidson fertigt die Motorräder im Auftrag, der Partner KYMCO hilft beim Vertrieb. LiveWire braucht so weniger Geld für Werke." },
+    { "icon": "star", "titel": "Erfinder des Kinder-E-Laufrads", "kurz": "STACYC schuf die Produktklasse.", "text": "STACYC verkaufte 2025 über 21.600 Elektro-Laufräder und E-Bikes, gut 4.800 davon außerhalb der USA." },
+    { "icon": "wallet", "titel": "Polster in der Kasse", "kurz": "82,8 Mio. $ Ende 2025.", "text": "Ende 2025 lagen 82,8 Mio. $ in der Kasse. Über ein Programm kann die Firma zusätzlich Aktien für bis zu 50 Mio. $ ausgeben." }
+  ],
+  "risiken": [
+    { "icon": "down", "titel": "Hohe Verluste", "kurz": "75,1 Mio. $ Verlust 2025.", "text": "Der Verlust war fast dreimal so hoch wie der Umsatz. Ohne Gewinne zehrt das Geschäft an der Kasse, neue Aktien können die Anteile verwässern." },
+    { "icon": "bolt", "titel": "Kleiner Markt für E-Motorräder", "kurz": "653 Motorräder in einem Jahr.", "text": "Elektro-Motorräder finden bisher wenige Käufer. 2025 brauchte es Rabattaktionen; große Benzin-Hersteller drängen ebenfalls in den Markt." },
+    { "icon": "lock", "titel": "Harley hat das Sagen", "kurz": "Über 50 % der Stimmrechte.", "text": "Harley-Davidson kontrolliert die Firma und stellt Fertigung und wichtige Zulieferverträge. Kleinaktionäre haben wenig Einfluss." }
+  ],
+  "quiz": {
+    "frage": "Wie viele LiveWire-Motorräder hat die Firma 2025 selbst verkauft?",
+    "optionen": ["653", "6.530", "65.300"],
+    "richtig": 0,
+    "text": "Es waren 653 Motorräder an Händler und Endkunden. Kinderräder von STACYC: über 21.600."
+  },
+  "belege": [
+    { "titel": "LiveWire Group: Jahresbericht 2025 (Form 10-K, Sparten, Stückzahlen, Risikofaktoren)", "url": "https://www.sec.gov/Archives/edgar/data/1898795/000189879526000028/lvwr-20251231.htm", "abgerufen": "2026-12-06" },
+    { "titel": "LiveWire Group: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung)", "url": "https://www.sec.gov/Archives/edgar/data/1898795/000189879526000016/lvwrexhibit99112-31x2025.htm", "abgerufen": "2026-12-06" }
+  ]
+}
