@@ -10,7 +10,7 @@
     "blockMaxMs": 20700000,
     "branch": "main"
   },
-  "updatedAt": "2026-12-07T14:43:24.880Z",
+  "updatedAt": "2026-12-07T14:47:31.526Z",
   "cycles": [
     {
       "cycle": 1,
@@ -24,10 +24,10 @@
       "written": 655,
       "requests": 1425,
       "notPublishable": 770,
-      "addAt": "2026-12-07T14:39:17.949Z",
-      "commitAt": "2026-12-07T14:39:18.292Z",
-      "pushAt": "2026-12-07T14:39:22.542Z",
-      "sha": "d4e5f7a1ff",
+      "addAt": "2026-12-07T14:43:24.880Z",
+      "commitAt": "2026-12-07T14:43:25.239Z",
+      "pushAt": "2026-12-07T14:43:28.823Z",
+      "sha": "b6194a1f24",
       "changed": true,
       "ok": true,
       "reason": null,
@@ -63,11 +63,50 @@
           "fetchEndAt": "2026-12-07T14:43:24.879Z",
           "ok": true,
           "written": 365,
-          "requests": 475
+          "requests": 475,
+          "sha": "b6194a1f24",
+          "pushAt": "2026-12-07T14:43:28.823Z",
+          "changed": true
         }
       ],
       "snapshotAt": "2026-12-07T14:43:24.866Z",
-      "pushed": true
+      "pushed": true,
+      "watchdog": {
+        "verdict": "PASS",
+        "codes": []
+      }
+    },
+    {
+      "cycle": 2,
+      "runId": "47825821004",
+      "triggerAt": "2026-12-07T14:43:29.261Z",
+      "marketStateAtTrigger": "OPEN",
+      "localTimeAtTrigger": "09:43:29",
+      "fetchStartAt": "2026-12-07T14:43:29.262Z",
+      "fetchEndAt": "2026-12-07T14:47:31.525Z",
+      "session": "2026-12-07",
+      "written": 377,
+      "requests": 475,
+      "notPublishable": 98,
+      "addAt": null,
+      "commitAt": null,
+      "pushAt": null,
+      "sha": null,
+      "changed": false,
+      "ok": true,
+      "reason": null,
+      "parts": [
+        {
+          "part": 1,
+          "of": 3,
+          "fetchStartAt": "2026-12-07T14:43:29.262Z",
+          "fetchEndAt": "2026-12-07T14:47:31.525Z",
+          "ok": true,
+          "written": 377,
+          "requests": 475
+        }
+      ],
+      "snapshotAt": "2026-12-07T14:47:31.513Z"
     }
   ]
 }
