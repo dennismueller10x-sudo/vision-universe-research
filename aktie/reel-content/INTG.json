@@ -1,0 +1,57 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "INTG",
+  "stand": "2026-12-07",
+  "hook": "Drei Viertel des Umsatzes kommen aus *einem einzigen* Hotel.",
+  "satz": "InterGroup besitzt über eine Tochter das Hilton San Francisco Financial District und vermietet dazu Wohnungen in Texas und Kalifornien.",
+  "karte": "Ein Hotel und viele Wohnungen",
+  "bausteine": [
+    { "icon": "building", "name": "Hotel" },
+    { "icon": "home", "name": "Wohnungen" },
+    { "icon": "chart", "name": "Wertpapiere" }
+  ],
+  "segmente": {
+    "gj": 2026,
+    "einheit": "Mio. $",
+    "items": [
+      { "name": "Hotel", "icon": "building", "umsatz": 55.8, "gewinn": 12.5, "text": "Hilton San Francisco mit 558 Zimmern. 55,8 Mio. $ Umsatz, 12,5 Mio. $ Sparten-Ergebnis vor Zinsen und Abschreibungen." },
+      { "name": "Immobilien", "icon": "home", "umsatz": 18.2, "gewinn": 8.9, "text": "15 Wohnanlagen, ein Gewerbeobjekt und drei Häuser. 18,2 Mio. $ Mieten, 8,9 Mio. $ Sparten-Ergebnis." }
+    ]
+  },
+  "geldquellen": {
+    "gj": 2026,
+    "items": [
+      { "name": "Hotelzimmer", "icon": "building", "anteil": 65, "text": "48,4 Mio. $ aus Übernachtungen im Geschäftsjahr bis Juni 2026." },
+      { "name": "Mieten", "icon": "home", "anteil": 25, "text": "18,2 Mio. $ aus Wohnungen, vor allem in Texas und im Großraum Los Angeles." },
+      { "name": "Hotel-Garage", "icon": "car", "anteil": 4, "text": "3,3 Mio. $ aus dem fünfstöckigen Parkhaus des Hotels." },
+      { "name": "Essen und Getränke", "icon": "food", "anteil": 4, "text": "3,2 Mio. $ aus Speisen und Getränken im Hotel." },
+      { "name": "Sonstiges Hotel", "icon": "dots", "anteil": 1, "text": "0,9 Mio. $ aus weiteren Hotelbereichen." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent der Hotelzimmer waren im Geschäftsjahr 2026 im Schnitt belegt?",
+    "antwort": 95,
+    "einheit": "%",
+    "text": "Die Auslastung stieg von 92 auf 95 %. Der Durchschnittspreis je Nacht kletterte von 218 auf 253 $."
+  },
+  "staerken": [
+    { "icon": "pin", "titel": "Hotel in Bestlage", "kurz": "Mitten im Finanzviertel.", "text": "Das Hotel mit 558 Zimmern liegt an der Kearny Street in San Francisco und trägt die Marke Hilton samt Buchungssystem." },
+    { "icon": "up", "titel": "Hotel erholt sich", "kurz": "Hotelumsatz plus 20 %.", "text": "Mehr Geschäftsreisen und Kongresse ließen den Hotelumsatz im Geschäftsjahr 2026 von 46,4 auf 55,8 Mio. $ steigen." },
+    { "icon": "home", "titel": "Zweites Standbein", "kurz": "Mieten sind stetig.", "text": "Die Wohnanlagen bringen jedes Jahr rund 18 Mio. $ Mieten und werden vom Unternehmen selbst verwaltet." }
+  ],
+  "risiken": [
+    { "icon": "bank", "titel": "Hohe Schulden", "kurz": "Zinsen fressen das Hotelergebnis.", "text": "Allein für die Hotelkredite fielen 9,7 Mio. $ Zinsen an. Nach Zinsen und Abschreibungen machte die Hotelsparte 0,9 Mio. $ Verlust." },
+    { "icon": "pin", "titel": "Ein Standort", "kurz": "Alles hängt an San Francisco.", "text": "Fällt die Nachfrage nach Hotelzimmern in San Francisco, etwa durch weniger Kongresse oder Geschäftsreisen, trifft das den größten Teil des Umsatzes." },
+    { "icon": "scale", "titel": "Mietpreisbremse", "kurz": "Regeln in Los Angeles.", "text": "Ein Teil der Wohnungen in Los Angeles unterliegt örtlichen Mietgesetzen, die jährliche Mieterhöhungen begrenzen." }
+  ],
+  "quiz": {
+    "frage": "Wer führt das Hotel von InterGroup im Alltag?",
+    "optionen": ["Hilton selbst", "Aimbridge Hospitality", "InterGroup selbst"],
+    "richtig": 1,
+    "text": "Aimbridge führt das Hotel gegen eine Grundgebühr von 1,7 % des Hotelumsatzes. Hilton liefert Marke und Buchungssystem."
+  },
+  "belege": [
+    { "titel": "InterGroup Corp: Jahresbericht Form 10-K für das Geschäftsjahr bis 30.06.2026 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/69422/000149315226044490/form10-k.htm", "abgerufen": "2026-12-07" },
+    { "titel": "InterGroup Corp: Einreichung Form 10-K 2026, Dokumentenübersicht (SEC EDGAR)", "url": "https://www.sec.gov/Archives/edgar/data/69422/000149315226044490/", "abgerufen": "2026-12-07" }
+  ]
+}
