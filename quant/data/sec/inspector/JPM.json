@@ -1,15 +1,15 @@
 {
   "cik": "0000019617",
-  "generated_at_utc": "2026-09-13T19:42:05+00:00",
+  "generated_at_utc": "2026-12-07T06:08:24+00:00",
   "versions": {
     "normalization_schema": "1.0.0",
-    "normalization_logic": "1.9.0",
-    "formula": "1.2.0",
+    "normalization_logic": "1.19.0",
+    "formula": "1.5.2",
     "provider_adapter": "sec-edgar-1.0.0",
-    "quality_rules": "1.0.0",
+    "quality_rules": "1.1.0",
     "metric_registry": {
       "schema_version": 1,
-      "mapping_version": "1.5.0"
+      "mapping_version": "1.10.0"
     }
   },
   "profile": {
@@ -44,7 +44,7 @@
       {
         "name": "JPMORGAN CHASE & CO",
         "from": "2009-02-02T05:00:00.000Z",
-        "to": "2026-09-11T04:00:00.000Z"
+        "to": "2026-12-04T05:00:00.000Z"
       },
       {
         "name": "J P MORGAN CHASE & CO",
@@ -64,7 +64,7 @@
     ],
     "entity_type": "operating",
     "state_of_incorporation": "DE",
-    "retrieved_at": "2026-09-13T16:35:35+00:00",
+    "retrieved_at": "2026-12-07T06:07:54+00:00",
     "is_financial": true
   },
   "calendar": {
@@ -154,16 +154,16 @@
     "rejected_anchors": []
   },
   "quality_summary": {
-    "rules_version": "1.0.0",
-    "total": 41249,
+    "rules_version": "1.1.0",
+    "total": 41933,
     "by_severity": {
-      "INFO": 40805,
-      "WARNING": 444
+      "INFO": 41590,
+      "WARNING": 343
     },
     "by_code": {
-      "CONCEPT_DISAGREEMENT": 374,
-      "RESTATEMENT_CONFLICT": 70,
-      "UNKNOWN_CONCEPT": 40805
+      "CONCEPT_DISAGREEMENT": 313,
+      "RESTATEMENT_CONFLICT": 30,
+      "UNKNOWN_CONCEPT": 41590
     }
   },
   "quality_errors": {
@@ -803,16 +803,16 @@
       "period_start": "2025-07-01",
       "period_end": "2025-09-30",
       "available": true,
-      "available_from": "2025-11-04T21:18:08.000Z",
-      "filed": "2025-11-04",
+      "available_from": "2026-11-03T21:17:12.000Z",
+      "filed": "2026-11-03",
       "form": "10-Q",
-      "accession": "0001628280-25-048859",
+      "accession": "0001628280-26-069523",
       "concept": "us-gaap:WeightedAverageNumberOfSharesOutstandingBasic",
       "source": "SEC_EDGAR_XBRL",
       "transformation": "AS_REPORTED",
       "formula_version": null,
       "inputs": [
-        "us-gaap:WeightedAverageNumberOfSharesOutstandingBasic|shares|2025-07-01|2025-09-30|0001628280-25-048859"
+        "us-gaap:WeightedAverageNumberOfSharesOutstandingBasic|shares|2025-07-01|2025-09-30|0001628280-26-069523"
       ],
       "quality": "HIGH",
       "flags": []
@@ -826,17 +826,17 @@
       "period_start": "2025-01-01",
       "period_end": "2025-12-31",
       "available": true,
-      "available_from": "2026-02-13T21:20:00.000Z",
-      "filed": "2026-02-13",
-      "form": "10-K",
-      "accession": "0001628280-26-008131",
+      "available_from": "2026-11-03T21:17:12.000Z",
+      "filed": "2026-11-03",
+      "form": "10-Q",
+      "accession": "0001628280-26-069523",
       "concept": "us-gaap:WeightedAverageNumberOfSharesOutstandingBasic",
       "source": "SEC_EDGAR_XBRL",
       "transformation": "FY_MINUS_YTD",
       "formula_version": null,
       "inputs": [
         "us-gaap:WeightedAverageNumberOfSharesOutstandingBasic|shares|2025-01-01|2025-12-31|0001628280-26-008131",
-        "us-gaap:WeightedAverageNumberOfSharesOutstandingBasic|shares|2025-01-01|2025-09-30|0001628280-25-048859"
+        "us-gaap:WeightedAverageNumberOfSharesOutstandingBasic|shares|2025-01-01|2025-09-30|0001628280-26-069523"
       ],
       "quality": "HIGH",
       "flags": [
@@ -893,9 +893,23 @@
       "metric": "basic_weighted_average_shares",
       "fiscal_year": 2026,
       "fiscal_period": "Q3",
-      "value": null,
-      "available": false,
-      "reason": "MISSING_XBRL_CONCEPT",
+      "value": 2678600000.0,
+      "unit": "shares",
+      "period_start": "2026-07-01",
+      "period_end": "2026-09-30",
+      "available": true,
+      "available_from": "2026-11-03T21:17:12.000Z",
+      "filed": "2026-11-03",
+      "form": "10-Q",
+      "accession": "0001628280-26-069523",
+      "concept": "us-gaap:WeightedAverageNumberOfSharesOutstandingBasic",
+      "source": "SEC_EDGAR_XBRL",
+      "transformation": "AS_REPORTED",
+      "formula_version": null,
+      "inputs": [
+        "us-gaap:WeightedAverageNumberOfSharesOutstandingBasic|shares|2026-07-01|2026-09-30|0001628280-26-069523"
+      ],
+      "quality": "HIGH",
       "flags": []
     },
     {
@@ -1411,16 +1425,16 @@
       "period_start": null,
       "period_end": "2024-12-31",
       "available": true,
-      "available_from": "2026-08-06T20:19:03.000Z",
-      "filed": "2026-08-06",
+      "available_from": "2026-11-03T21:17:12.000Z",
+      "filed": "2026-11-03",
       "form": "10-Q",
-      "accession": "0001628280-26-054343",
+      "accession": "0001628280-26-069523",
       "concept": "us-gaap:CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents",
       "source": "SEC_EDGAR_XBRL",
       "transformation": "AS_REPORTED",
       "formula_version": null,
       "inputs": [
-        "us-gaap:CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents|USD||2024-12-31|0001628280-26-054343"
+        "us-gaap:CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents|USD||2024-12-31|0001628280-26-069523"
       ],
       "quality": "HIGH",
       "flags": []
@@ -1434,16 +1448,16 @@
       "period_start": null,
       "period_end": "2025-12-31",
       "available": true,
-      "available_from": "2026-08-06T20:19:03.000Z",
-      "filed": "2026-08-06",
+      "available_from": "2026-11-03T21:17:12.000Z",
+      "filed": "2026-11-03",
       "form": "10-Q",
-      "accession": "0001628280-26-054343",
+      "accession": "0001628280-26-069523",
       "concept": "us-gaap:CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents",
       "source": "SEC_EDGAR_XBRL",
       "transformation": "AS_REPORTED",
       "formula_version": null,
       "inputs": [
-        "us-gaap:CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents|USD||2025-12-31|0001628280-26-054343"
+        "us-gaap:CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents|USD||2025-12-31|0001628280-26-069523"
       ],
       "quality": "HIGH",
       "flags": []
@@ -1719,16 +1733,16 @@
       "period_start": null,
       "period_end": "2024-12-31",
       "available": true,
-      "available_from": "2026-08-06T20:19:03.000Z",
-      "filed": "2026-08-06",
+      "available_from": "2026-11-03T21:17:12.000Z",
+      "filed": "2026-11-03",
       "form": "10-Q",
-      "accession": "0001628280-26-054343",
+      "accession": "0001628280-26-069523",
       "concept": "us-gaap:CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents",
       "source": "SEC_EDGAR_XBRL",
       "transformation": "AS_REPORTED",
       "formula_version": null,
       "inputs": [
-        "us-gaap:CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents|USD||2024-12-31|0001628280-26-054343"
+        "us-gaap:CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents|USD||2024-12-31|0001628280-26-069523"
       ],
       "quality": "HIGH",
       "flags": []
@@ -1788,16 +1802,16 @@
       "period_start": null,
       "period_end": "2025-09-30",
       "available": true,
-      "available_from": "2025-11-04T21:18:08.000Z",
-      "filed": "2025-11-04",
+      "available_from": "2026-11-03T21:17:12.000Z",
+      "filed": "2026-11-03",
       "form": "10-Q",
-      "accession": "0001628280-25-048859",
+      "accession": "0001628280-26-069523",
       "concept": "us-gaap:CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents",
       "source": "SEC_EDGAR_XBRL",
       "transformation": "AS_REPORTED",
       "formula_version": null,
       "inputs": [
-        "us-gaap:CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents|USD||2025-09-30|0001628280-25-048859"
+        "us-gaap:CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents|USD||2025-09-30|0001628280-26-069523"
       ],
       "quality": "HIGH",
       "flags": []
@@ -1811,16 +1825,16 @@
       "period_start": null,
       "period_end": "2025-12-31",
       "available": true,
-      "available_from": "2026-08-06T20:19:03.000Z",
-      "filed": "2026-08-06",
+      "available_from": "2026-11-03T21:17:12.000Z",
+      "filed": "2026-11-03",
       "form": "10-Q",
-      "accession": "0001628280-26-054343",
+      "accession": "0001628280-26-069523",
       "concept": "us-gaap:CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents",
       "source": "SEC_EDGAR_XBRL",
       "transformation": "AS_REPORTED",
       "formula_version": null,
       "inputs": [
-        "us-gaap:CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents|USD||2025-12-31|0001628280-26-054343"
+        "us-gaap:CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents|USD||2025-12-31|0001628280-26-069523"
       ],
       "quality": "HIGH",
       "flags": []
@@ -1875,9 +1889,23 @@
       "metric": "cash_and_equivalents",
       "fiscal_year": 2026,
       "fiscal_period": "Q3",
-      "value": null,
-      "available": false,
-      "reason": "MISSING_XBRL_CONCEPT",
+      "value": 326271000000.0,
+      "unit": "USD",
+      "period_start": null,
+      "period_end": "2026-09-30",
+      "available": true,
+      "available_from": "2026-11-03T21:17:12.000Z",
+      "filed": "2026-11-03",
+      "form": "10-Q",
+      "accession": "0001628280-26-069523",
+      "concept": "us-gaap:CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents",
+      "source": "SEC_EDGAR_XBRL",
+      "transformation": "AS_REPORTED",
+      "formula_version": null,
+      "inputs": [
+        "us-gaap:CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents|USD||2026-09-30|0001628280-26-069523"
+      ],
+      "quality": "HIGH",
       "flags": []
     },
     {
@@ -4016,16 +4044,16 @@
       "period_start": "2025-01-01",
       "period_end": "2025-09-30",
       "available": true,
-      "available_from": "2026-08-06T20:19:03.000Z",
-      "filed": "2026-08-06",
+      "available_from": "2026-11-03T21:17:12.000Z",
+      "filed": "2026-11-03",
       "form": "10-Q",
-      "accession": "0001628280-26-054343",
+      "accession": "0001628280-26-069523",
       "concept": "us-gaap:DepreciationAmortizationAndAccretionNet",
       "source": "SEC_EDGAR_XBRL",
       "transformation": "YTD_DIFF",
       "formula_version": null,
       "inputs": [
-        "us-gaap:DepreciationAmortizationAndAccretionNet|USD|2025-01-01|2025-09-30|0001628280-25-048859",
+        "us-gaap:DepreciationAmortizationAndAccretionNet|USD|2025-01-01|2025-09-30|0001628280-26-069523",
         "us-gaap:DepreciationAmortizationAndAccretionNet|USD|2025-01-01|2025-06-30|0001628280-26-054343"
       ],
       "quality": "HIGH",
@@ -4042,17 +4070,17 @@
       "period_start": "2025-01-01",
       "period_end": "2025-12-31",
       "available": true,
-      "available_from": "2026-02-13T21:20:00.000Z",
-      "filed": "2026-02-13",
-      "form": "10-K",
-      "accession": "0001628280-26-008131",
+      "available_from": "2026-11-03T21:17:12.000Z",
+      "filed": "2026-11-03",
+      "form": "10-Q",
+      "accession": "0001628280-26-069523",
       "concept": "us-gaap:DepreciationAmortizationAndAccretionNet",
       "source": "SEC_EDGAR_XBRL",
       "transformation": "FY_MINUS_YTD",
       "formula_version": null,
       "inputs": [
         "us-gaap:DepreciationAmortizationAndAccretionNet|USD|2025-01-01|2025-12-31|0001628280-26-008131",
-        "us-gaap:DepreciationAmortizationAndAccretionNet|USD|2025-01-01|2025-09-30|0001628280-25-048859"
+        "us-gaap:DepreciationAmortizationAndAccretionNet|USD|2025-01-01|2025-09-30|0001628280-26-069523"
       ],
       "quality": "HIGH",
       "flags": [
@@ -4112,10 +4140,27 @@
       "metric": "depreciation_and_amortization",
       "fiscal_year": 2026,
       "fiscal_period": "Q3",
-      "value": null,
-      "available": false,
-      "reason": "MISSING_XBRL_CONCEPT",
-      "flags": []
+      "value": 2903000000.0,
+      "unit": "USD",
+      "period_start": "2026-01-01",
+      "period_end": "2026-09-30",
+      "available": true,
+      "available_from": "2026-11-03T21:17:12.000Z",
+      "filed": "2026-11-03",
+      "form": "10-Q",
+      "accession": "0001628280-26-069523",
+      "concept": "us-gaap:DepreciationAmortizationAndAccretionNet",
+      "source": "SEC_EDGAR_XBRL",
+      "transformation": "YTD_DIFF",
+      "formula_version": null,
+      "inputs": [
+        "us-gaap:DepreciationAmortizationAndAccretionNet|USD|2026-01-01|2026-09-30|0001628280-26-069523",
+        "us-gaap:DepreciationAmortizationAndAccretionNet|USD|2026-01-01|2026-06-30|0001628280-26-054343"
+      ],
+      "quality": "HIGH",
+      "flags": [
+        "VU_PERIOD_TRANSFORM"
+      ]
     },
     {
       "metric": "depreciation_and_amortization",
@@ -4732,16 +4777,16 @@
       "period_start": "2025-07-01",
       "period_end": "2025-09-30",
       "available": true,
-      "available_from": "2025-11-04T21:18:08.000Z",
-      "filed": "2025-11-04",
+      "available_from": "2026-11-03T21:17:12.000Z",
+      "filed": "2026-11-03",
       "form": "10-Q",
-      "accession": "0001628280-25-048859",
+      "accession": "0001628280-26-069523",
       "concept": "us-gaap:WeightedAverageNumberOfDilutedSharesOutstanding",
       "source": "SEC_EDGAR_XBRL",
       "transformation": "AS_REPORTED",
       "formula_version": null,
       "inputs": [
-        "us-gaap:WeightedAverageNumberOfDilutedSharesOutstanding|shares|2025-07-01|2025-09-30|0001628280-25-048859"
+        "us-gaap:WeightedAverageNumberOfDilutedSharesOutstanding|shares|2025-07-01|2025-09-30|0001628280-26-069523"
       ],
       "quality": "HIGH",
       "flags": []
@@ -4755,17 +4800,17 @@
       "period_start": "2025-01-01",
       "period_end": "2025-12-31",
       "available": true,
-      "available_from": "2026-02-13T21:20:00.000Z",
-      "filed": "2026-02-13",
-      "form": "10-K",
-      "accession": "0001628280-26-008131",
+      "available_from": "2026-11-03T21:17:12.000Z",
+      "filed": "2026-11-03",
+      "form": "10-Q",
+      "accession": "0001628280-26-069523",
       "concept": "us-gaap:WeightedAverageNumberOfDilutedSharesOutstanding",
       "source": "SEC_EDGAR_XBRL",
       "transformation": "FY_MINUS_YTD",
       "formula_version": null,
       "inputs": [
         "us-gaap:WeightedAverageNumberOfDilutedSharesOutstanding|shares|2025-01-01|2025-12-31|0001628280-26-008131",
-        "us-gaap:WeightedAverageNumberOfDilutedSharesOutstanding|shares|2025-01-01|2025-09-30|0001628280-25-048859"
+        "us-gaap:WeightedAverageNumberOfDilutedSharesOutstanding|shares|2025-01-01|2025-09-30|0001628280-26-069523"
       ],
       "quality": "HIGH",
       "flags": [
@@ -4822,9 +4867,23 @@
       "metric": "diluted_weighted_average_shares",
       "fiscal_year": 2026,
       "fiscal_period": "Q3",
-      "value": null,
-      "available": false,
-      "reason": "MISSING_XBRL_CONCEPT",
+      "value": 2683000000.0,
+      "unit": "shares",
+      "period_start": "2026-07-01",
+      "period_end": "2026-09-30",
+      "available": true,
+      "available_from": "2026-11-03T21:17:12.000Z",
+      "filed": "2026-11-03",
+      "form": "10-Q",
+      "accession": "0001628280-26-069523",
+      "concept": "us-gaap:WeightedAverageNumberOfDilutedSharesOutstanding",
+      "source": "SEC_EDGAR_XBRL",
+      "transformation": "AS_REPORTED",
+      "formula_version": null,
+      "inputs": [
+        "us-gaap:WeightedAverageNumberOfDilutedSharesOutstanding|shares|2026-07-01|2026-09-30|0001628280-26-069523"
+      ],
+      "quality": "HIGH",
       "flags": []
     },
     {
@@ -5459,16 +5518,16 @@
       "period_start": "2025-01-01",
       "period_end": "2025-09-30",
       "available": true,
-      "available_from": "2026-08-06T20:19:03.000Z",
-      "filed": "2026-08-06",
+      "available_from": "2026-11-03T21:17:12.000Z",
+      "filed": "2026-11-03",
       "form": "10-Q",
-      "accession": "0001628280-26-054343",
+      "accession": "0001628280-26-069523",
       "concept": "us-gaap:PaymentsOfDividends",
       "source": "SEC_EDGAR_XBRL",
       "transformation": "YTD_DIFF",
       "formula_version": null,
       "inputs": [
-        "us-gaap:PaymentsOfDividends|USD|2025-01-01|2025-09-30|0001628280-25-048859",
+        "us-gaap:PaymentsOfDividends|USD|2025-01-01|2025-09-30|0001628280-26-069523",
         "us-gaap:PaymentsOfDividends|USD|2025-01-01|2025-06-30|0001628280-26-054343"
       ],
       "quality": "HIGH",
@@ -5485,17 +5544,17 @@
       "period_start": "2025-01-01",
       "period_end": "2025-12-31",
       "available": true,
-      "available_from": "2026-02-13T21:20:00.000Z",
-      "filed": "2026-02-13",
-      "form": "10-K",
-      "accession": "0001628280-26-008131",
+      "available_from": "2026-11-03T21:17:12.000Z",
+      "filed": "2026-11-03",
+      "form": "10-Q",
+      "accession": "0001628280-26-069523",
       "concept": "us-gaap:PaymentsOfDividends",
       "source": "SEC_EDGAR_XBRL",
       "transformation": "FY_MINUS_YTD",
       "formula_version": null,
       "inputs": [
         "us-gaap:PaymentsOfDividends|USD|2025-01-01|2025-12-31|0001628280-26-008131",
-        "us-gaap:PaymentsOfDividends|USD|2025-01-01|2025-09-30|0001628280-25-048859"
+        "us-gaap:PaymentsOfDividends|USD|2025-01-01|2025-09-30|0001628280-26-069523"
       ],
       "quality": "HIGH",
       "flags": [
@@ -5555,10 +5614,27 @@
       "metric": "dividends_paid",
       "fiscal_year": 2026,
       "fiscal_period": "Q3",
-      "value": null,
-      "available": false,
-      "reason": "MISSING_XBRL_CONCEPT",
-      "flags": []
+      "value": 4322000000.0,
+      "unit": "USD",
+      "period_start": "2026-01-01",
+      "period_end": "2026-09-30",
+      "available": true,
+      "available_from": "2026-11-03T21:17:12.000Z",
+      "filed": "2026-11-03",
+      "form": "10-Q",
+      "accession": "0001628280-26-069523",
+      "concept": "us-gaap:PaymentsOfDividends",
+      "source": "SEC_EDGAR_XBRL",
+      "transformation": "YTD_DIFF",
+      "formula_version": null,
+      "inputs": [
+        "us-gaap:PaymentsOfDividends|USD|2026-01-01|2026-09-30|0001628280-26-069523",
+        "us-gaap:PaymentsOfDividends|USD|2026-01-01|2026-06-30|0001628280-26-054343"
+      ],
+      "quality": "HIGH",
+      "flags": [
+        "VU_PERIOD_TRANSFORM"
+      ]
     },
     {
       "metric": "dividends_paid",
@@ -6171,16 +6247,16 @@
       "period_start": "2025-07-01",
       "period_end": "2025-09-30",
       "available": true,
-      "available_from": "2025-11-04T21:18:08.000Z",
-      "filed": "2025-11-04",
+      "available_from": "2026-11-03T21:17:12.000Z",
+      "filed": "2026-11-03",
       "form": "10-Q",
-      "accession": "0001628280-25-048859",
+      "accession": "0001628280-26-069523",
       "concept": "us-gaap:EarningsPerShareBasic",
       "source": "SEC_EDGAR_XBRL",
       "transformation": "AS_REPORTED",
       "formula_version": null,
       "inputs": [
-        "us-gaap:EarningsPerShareBasic|USD/shares|2025-07-01|2025-09-30|0001628280-25-048859"
+        "us-gaap:EarningsPerShareBasic|USD/shares|2025-07-01|2025-09-30|0001628280-26-069523"
       ],
       "quality": "HIGH",
       "flags": []
@@ -6194,17 +6270,17 @@
       "period_start": "2025-01-01",
       "period_end": "2025-12-31",
       "available": true,
-      "available_from": "2026-02-13T21:20:00.000Z",
-      "filed": "2026-02-13",
-      "form": "10-K",
-      "accession": "0001628280-26-008131",
+      "available_from": "2026-11-03T21:17:12.000Z",
+      "filed": "2026-11-03",
+      "form": "10-Q",
+      "accession": "0001628280-26-069523",
       "concept": "us-gaap:EarningsPerShareBasic",
       "source": "SEC_EDGAR_XBRL",
       "transformation": "FY_MINUS_YTD",
       "formula_version": null,
       "inputs": [
         "us-gaap:EarningsPerShareBasic|USD/shares|2025-01-01|2025-12-31|0001628280-26-008131",
-        "us-gaap:EarningsPerShareBasic|USD/shares|2025-01-01|2025-09-30|0001628280-25-048859"
+        "us-gaap:EarningsPerShareBasic|USD/shares|2025-01-01|2025-09-30|0001628280-26-069523"
       ],
       "quality": "HIGH",
       "flags": [
@@ -6261,9 +6337,23 @@
       "metric": "eps_basic",
       "fiscal_year": 2026,
       "fiscal_period": "Q3",
-      "value": null,
-      "available": false,
-      "reason": "MISSING_XBRL_CONCEPT",
+      "value": 5.58,
+      "unit": "USD/shares",
+      "period_start": "2026-07-01",
+      "period_end": "2026-09-30",
+      "available": true,
+      "available_from": "2026-11-03T21:17:12.000Z",
+      "filed": "2026-11-03",
+      "form": "10-Q",
+      "accession": "0001628280-26-069523",
+      "concept": "us-gaap:EarningsPerShareBasic",
+      "source": "SEC_EDGAR_XBRL",
+      "transformation": "AS_REPORTED",
+      "formula_version": null,
+      "inputs": [
+        "us-gaap:EarningsPerShareBasic|USD/shares|2026-07-01|2026-09-30|0001628280-26-069523"
+      ],
+      "quality": "HIGH",
       "flags": []
     },
     {
@@ -6877,16 +6967,16 @@
       "period_start": "2025-07-01",
       "period_end": "2025-09-30",
       "available": true,
-      "available_from": "2025-11-04T21:18:08.000Z",
-      "filed": "2025-11-04",
+      "available_from": "2026-11-03T21:17:12.000Z",
+      "filed": "2026-11-03",
       "form": "10-Q",
-      "accession": "0001628280-25-048859",
+      "accession": "0001628280-26-069523",
       "concept": "us-gaap:EarningsPerShareDiluted",
       "source": "SEC_EDGAR_XBRL",
       "transformation": "AS_REPORTED",
       "formula_version": null,
       "inputs": [
-        "us-gaap:EarningsPerShareDiluted|USD/shares|2025-07-01|2025-09-30|0001628280-25-048859"
+        "us-gaap:EarningsPerShareDiluted|USD/shares|2025-07-01|2025-09-30|0001628280-26-069523"
       ],
       "quality": "HIGH",
       "flags": []
@@ -6900,17 +6990,17 @@
       "period_start": "2025-01-01",
       "period_end": "2025-12-31",
       "available": true,
-      "available_from": "2026-02-13T21:20:00.000Z",
-      "filed": "2026-02-13",
-      "form": "10-K",
-      "accession": "0001628280-26-008131",
+      "available_from": "2026-11-03T21:17:12.000Z",
+      "filed": "2026-11-03",
+      "form": "10-Q",
+      "accession": "0001628280-26-069523",
       "concept": "us-gaap:EarningsPerShareDiluted",
       "source": "SEC_EDGAR_XBRL",
       "transformation": "FY_MINUS_YTD",
       "formula_version": null,
       "inputs": [
         "us-gaap:EarningsPerShareDiluted|USD/shares|2025-01-01|2025-12-31|0001628280-26-008131",
-        "us-gaap:EarningsPerShareDiluted|USD/shares|2025-01-01|2025-09-30|0001628280-25-048859"
+        "us-gaap:EarningsPerShareDiluted|USD/shares|2025-01-01|2025-09-30|0001628280-26-069523"
       ],
       "quality": "HIGH",
       "flags": [
@@ -6967,9 +7057,23 @@
       "metric": "eps_diluted",
       "fiscal_year": 2026,
       "fiscal_period": "Q3",
-      "value": null,
-      "available": false,
-      "reason": "MISSING_XBRL_CONCEPT",
+      "value": 5.57,
+      "unit": "USD/shares",
+      "period_start": "2026-07-01",
+      "period_end": "2026-09-30",
+      "available": true,
+      "available_from": "2026-11-03T21:17:12.000Z",
+      "filed": "2026-11-03",
+      "form": "10-Q",
+      "accession": "0001628280-26-069523",
+      "concept": "us-gaap:EarningsPerShareDiluted",
+      "source": "SEC_EDGAR_XBRL",
+      "transformation": "AS_REPORTED",
+      "formula_version": null,
+      "inputs": [
+        "us-gaap:EarningsPerShareDiluted|USD/shares|2026-07-01|2026-09-30|0001628280-26-069523"
+      ],
+      "quality": "HIGH",
       "flags": []
     },
     {
@@ -7604,16 +7708,16 @@
       "period_start": "2025-01-01",
       "period_end": "2025-09-30",
       "available": true,
-      "available_from": "2026-08-06T20:19:03.000Z",
-      "filed": "2026-08-06",
+      "available_from": "2026-11-03T21:17:12.000Z",
+      "filed": "2026-11-03",
       "form": "10-Q",
-      "accession": "0001628280-26-054343",
+      "accession": "0001628280-26-069523",
       "concept": "us-gaap:NetCashProvidedByUsedInFinancingActivities",
       "source": "SEC_EDGAR_XBRL",
       "transformation": "YTD_DIFF",
       "formula_version": null,
       "inputs": [
-        "us-gaap:NetCashProvidedByUsedInFinancingActivities|USD|2025-01-01|2025-09-30|0001628280-25-048859",
+        "us-gaap:NetCashProvidedByUsedInFinancingActivities|USD|2025-01-01|2025-09-30|0001628280-26-069523",
         "us-gaap:NetCashProvidedByUsedInFinancingActivities|USD|2025-01-01|2025-06-30|0001628280-26-054343"
       ],
       "quality": "HIGH",
@@ -7630,17 +7734,17 @@
       "period_start": "2025-01-01",
       "period_end": "2025-12-31",
       "available": true,
-      "available_from": "2026-02-13T21:20:00.000Z",
-      "filed": "2026-02-13",
-      "form": "10-K",
-      "accession": "0001628280-26-008131",
+      "available_from": "2026-11-03T21:17:12.000Z",
+      "filed": "2026-11-03",
+      "form": "10-Q",
+      "accession": "0001628280-26-069523",
       "concept": "us-gaap:NetCashProvidedByUsedInFinancingActivities",
       "source": "SEC_EDGAR_XBRL",
       "transformation": "FY_MINUS_YTD",
       "formula_version": null,
       "inputs": [
         "us-gaap:NetCashProvidedByUsedInFinancingActivities|USD|2025-01-01|2025-12-31|0001628280-26-008131",
-        "us-gaap:NetCashProvidedByUsedInFinancingActivities|USD|2025-01-01|2025-09-30|0001628280-25-048859"
+        "us-gaap:NetCashProvidedByUsedInFinancingActivities|USD|2025-01-01|2025-09-30|0001628280-26-069523"
       ],
       "quality": "HIGH",
       "flags": [
@@ -7700,10 +7804,27 @@
       "metric": "financing_cash_flow",
       "fiscal_year": 2026,
       "fiscal_period": "Q3",
-      "value": null,
-      "available": false,
-      "reason": "MISSING_XBRL_CONCEPT",
-      "flags": []
+      "value": 72466000000.0,
+      "unit": "USD",
+      "period_start": "2026-01-01",
+      "period_end": "2026-09-30",
+      "available": true,
+      "available_from": "2026-11-03T21:17:12.000Z",
+      "filed": "2026-11-03",
+      "form": "10-Q",
+      "accession": "0001628280-26-069523",
+      "concept": "us-gaap:NetCashProvidedByUsedInFinancingActivities",
+      "source": "SEC_EDGAR_XBRL",
+      "transformation": "YTD_DIFF",
+      "formula_version": null,
+      "inputs": [
+        "us-gaap:NetCashProvidedByUsedInFinancingActivities|USD|2026-01-01|2026-09-30|0001628280-26-069523",
+        "us-gaap:NetCashProvidedByUsedInFinancingActivities|USD|2026-01-01|2026-06-30|0001628280-26-054343"
+      ],
+      "quality": "HIGH",
+      "flags": [
+        "VU_PERIOD_TRANSFORM"
+      ]
     },
     {
       "metric": "financing_cash_flow",
@@ -7930,16 +8051,16 @@
       "period_start": null,
       "period_end": "2024-12-31",
       "available": true,
-      "available_from": "2026-08-06T20:19:03.000Z",
-      "filed": "2026-08-06",
+      "available_from": "2026-11-03T21:17:12.000Z",
+      "filed": "2026-11-03",
       "form": "10-Q",
-      "accession": "0001628280-26-054343",
+      "accession": "0001628280-26-069523",
       "concept": "us-gaap:Goodwill",
       "source": "SEC_EDGAR_XBRL",
       "transformation": "AS_REPORTED",
       "formula_version": null,
       "inputs": [
-        "us-gaap:Goodwill|USD||2024-12-31|0001628280-26-054343"
+        "us-gaap:Goodwill|USD||2024-12-31|0001628280-26-069523"
       ],
       "quality": "HIGH",
       "flags": []
@@ -7953,16 +8074,16 @@
       "period_start": null,
       "period_end": "2025-12-31",
       "available": true,
-      "available_from": "2026-08-06T20:19:03.000Z",
-      "filed": "2026-08-06",
+      "available_from": "2026-11-03T21:17:12.000Z",
+      "filed": "2026-11-03",
       "form": "10-Q",
-      "accession": "0001628280-26-054343",
+      "accession": "0001628280-26-069523",
       "concept": "us-gaap:Goodwill",
       "source": "SEC_EDGAR_XBRL",
       "transformation": "AS_REPORTED",
       "formula_version": null,
       "inputs": [
-        "us-gaap:Goodwill|USD||2025-12-31|0001628280-26-054343"
+        "us-gaap:Goodwill|USD||2025-12-31|0001628280-26-069523"
       ],
       "quality": "HIGH",
       "flags": []
@@ -8238,16 +8359,16 @@
       "period_start": null,
       "period_end": "2024-12-31",
       "available": true,
-      "available_from": "2026-08-06T20:19:03.000Z",
-      "filed": "2026-08-06",
+      "available_from": "2026-11-03T21:17:12.000Z",
+      "filed": "2026-11-03",
       "form": "10-Q",
-      "accession": "0001628280-26-054343",
+      "accession": "0001628280-26-069523",
       "concept": "us-gaap:Goodwill",
       "source": "SEC_EDGAR_XBRL",
       "transformation": "AS_REPORTED",
       "formula_version": null,
       "inputs": [
-        "us-gaap:Goodwill|USD||2024-12-31|0001628280-26-054343"
+        "us-gaap:Goodwill|USD||2024-12-31|0001628280-26-069523"
       ],
       "quality": "HIGH",
       "flags": []
@@ -8284,16 +8405,16 @@
       "period_start": null,
       "period_end": "2025-06-30",
       "available": true,
-      "available_from": "2026-08-06T20:19:03.000Z",
-      "filed": "2026-08-06",
+      "available_from": "2026-11-03T21:17:12.000Z",
+      "filed": "2026-11-03",
       "form": "10-Q",
-      "accession": "0001628280-26-054343",
+      "accession": "0001628280-26-069523",
       "concept": "us-gaap:Goodwill",
       "source": "SEC_EDGAR_XBRL",
       "transformation": "AS_REPORTED",
       "formula_version": null,
       "inputs": [
-        "us-gaap:Goodwill|USD||2025-06-30|0001628280-26-054343"
+        "us-gaap:Goodwill|USD||2025-06-30|0001628280-26-069523"
       ],
       "quality": "HIGH",
       "flags": []
@@ -8307,16 +8428,16 @@
       "period_start": null,
       "period_end": "2025-09-30",
       "available": true,
-      "available_from": "2025-11-04T21:18:08.000Z",
-      "filed": "2025-11-04",
+      "available_from": "2026-11-03T21:17:12.000Z",
+      "filed": "2026-11-03",
       "form": "10-Q",
-      "accession": "0001628280-25-048859",
+      "accession": "0001628280-26-069523",
       "concept": "us-gaap:Goodwill",
       "source": "SEC_EDGAR_XBRL",
       "transformation": "AS_REPORTED",
       "formula_version": null,
       "inputs": [
-        "us-gaap:Goodwill|USD||2025-09-30|0001628280-25-048859"
+        "us-gaap:Goodwill|USD||2025-09-30|0001628280-26-069523"
       ],
       "quality": "HIGH",
       "flags": []
@@ -8330,16 +8451,16 @@
       "period_start": null,
       "period_end": "2025-12-31",
       "available": true,
-      "available_from": "2026-08-06T20:19:03.000Z",
-      "filed": "2026-08-06",
+      "available_from": "2026-11-03T21:17:12.000Z",
+      "filed": "2026-11-03",
       "form": "10-Q",
-      "accession": "0001628280-26-054343",
+      "accession": "0001628280-26-069523",
       "concept": "us-gaap:Goodwill",
       "source": "SEC_EDGAR_XBRL",
       "transformation": "AS_REPORTED",
       "formula_version": null,
       "inputs": [
-        "us-gaap:Goodwill|USD||2025-12-31|0001628280-26-054343"
+        "us-gaap:Goodwill|USD||2025-12-31|0001628280-26-069523"
       ],
       "quality": "HIGH",
       "flags": []
@@ -8376,16 +8497,16 @@
       "period_start": null,
       "period_end": "2026-06-30",
       "available": true,
-      "available_from": "2026-08-06T20:19:03.000Z",
-      "filed": "2026-08-06",
+      "available_from": "2026-11-03T21:17:12.000Z",
+      "filed": "2026-11-03",
       "form": "10-Q",
-      "accession": "0001628280-26-054343",
+      "accession": "0001628280-26-069523",
       "concept": "us-gaap:Goodwill",
       "source": "SEC_EDGAR_XBRL",
       "transformation": "AS_REPORTED",
       "formula_version": null,
       "inputs": [
-        "us-gaap:Goodwill|USD||2026-06-30|0001628280-26-054343"
+        "us-gaap:Goodwill|USD||2026-06-30|0001628280-26-069523"
       ],
       "quality": "HIGH",
       "flags": []
@@ -8394,9 +8515,23 @@
       "metric": "goodwill",
       "fiscal_year": 2026,
       "fiscal_period": "Q3",
-      "value": null,
-      "available": false,
-      "reason": "MISSING_XBRL_CONCEPT",
+      "value": 52717000000.0,
+      "unit": "USD",
+      "period_start": null,
+      "period_end": "2026-09-30",
+      "available": true,
+      "available_from": "2026-11-03T21:17:12.000Z",
+      "filed": "2026-11-03",
+      "form": "10-Q",
+      "accession": "0001628280-26-069523",
+      "concept": "us-gaap:Goodwill",
+      "source": "SEC_EDGAR_XBRL",
+      "transformation": "AS_REPORTED",
+      "formula_version": null,
+      "inputs": [
+        "us-gaap:Goodwill|USD||2026-09-30|0001628280-26-069523"
+      ],
+      "quality": "HIGH",
       "flags": []
     },
     {
@@ -9366,16 +9501,16 @@
       "period_start": "2025-07-01",
       "period_end": "2025-09-30",
       "available": true,
-      "available_from": "2025-11-04T21:18:08.000Z",
-      "filed": "2025-11-04",
+      "available_from": "2026-11-03T21:17:12.000Z",
+      "filed": "2026-11-03",
       "form": "10-Q",
-      "accession": "0001628280-25-048859",
+      "accession": "0001628280-26-069523",
       "concept": "us-gaap:IncomeTaxExpenseBenefit",
       "source": "SEC_EDGAR_XBRL",
       "transformation": "AS_REPORTED",
       "formula_version": null,
       "inputs": [
-        "us-gaap:IncomeTaxExpenseBenefit|USD|2025-07-01|2025-09-30|0001628280-25-048859"
+        "us-gaap:IncomeTaxExpenseBenefit|USD|2025-07-01|2025-09-30|0001628280-26-069523"
       ],
       "quality": "HIGH",
       "flags": []
@@ -9389,17 +9524,17 @@
       "period_start": "2025-01-01",
       "period_end": "2025-12-31",
       "available": true,
-      "available_from": "2026-02-13T21:20:00.000Z",
-      "filed": "2026-02-13",
-      "form": "10-K",
-      "accession": "0001628280-26-008131",
+      "available_from": "2026-11-03T21:17:12.000Z",
+      "filed": "2026-11-03",
+      "form": "10-Q",
+      "accession": "0001628280-26-069523",
       "concept": "us-gaap:IncomeTaxExpenseBenefit",
       "source": "SEC_EDGAR_XBRL",
       "transformation": "FY_MINUS_YTD",
       "formula_version": null,
       "inputs": [
         "us-gaap:IncomeTaxExpenseBenefit|USD|2025-01-01|2025-12-31|0001628280-26-008131",
-        "us-gaap:IncomeTaxExpenseBenefit|USD|2025-01-01|2025-09-30|0001628280-25-048859"
+        "us-gaap:IncomeTaxExpenseBenefit|USD|2025-01-01|2025-09-30|0001628280-26-069523"
       ],
       "quality": "HIGH",
       "flags": [
@@ -9456,9 +9591,23 @@
       "metric": "income_tax_expense",
       "fiscal_year": 2026,
       "fiscal_period": "Q3",
-      "value": null,
-      "available": false,
-      "reason": "MISSING_XBRL_CONCEPT",
+      "value": 4829000000.0,
+      "unit": "USD",
+      "period_start": "2026-07-01",
+      "period_end": "2026-09-30",
+      "available": true,
+      "available_from": "2026-11-03T21:17:12.000Z",
+      "filed": "2026-11-03",
+      "form": "10-Q",
+      "accession": "0001628280-26-069523",
+      "concept": "us-gaap:IncomeTaxExpenseBenefit",
+      "source": "SEC_EDGAR_XBRL",
+      "transformation": "AS_REPORTED",
+      "formula_version": null,
+      "inputs": [
+        "us-gaap:IncomeTaxExpenseBenefit|USD|2026-07-01|2026-09-30|0001628280-26-069523"
+      ],
+      "quality": "HIGH",
       "flags": []
     },
     {
@@ -11423,16 +11572,16 @@
       "period_start": "2025-01-01",
       "period_end": "2025-09-30",
       "available": true,
-      "available_from": "2026-08-06T20:19:03.000Z",
-      "filed": "2026-08-06",
+      "available_from": "2026-11-03T21:17:12.000Z",
+      "filed": "2026-11-03",
       "form": "10-Q",
-      "accession": "0001628280-26-054343",
+      "accession": "0001628280-26-069523",
       "concept": "us-gaap:NetCashProvidedByUsedInInvestingActivities",
       "source": "SEC_EDGAR_XBRL",
       "transformation": "YTD_DIFF",
       "formula_version": null,
       "inputs": [
-        "us-gaap:NetCashProvidedByUsedInInvestingActivities|USD|2025-01-01|2025-09-30|0001628280-25-048859",
+        "us-gaap:NetCashProvidedByUsedInInvestingActivities|USD|2025-01-01|2025-09-30|0001628280-26-069523",
         "us-gaap:NetCashProvidedByUsedInInvestingActivities|USD|2025-01-01|2025-06-30|0001628280-26-054343"
       ],
       "quality": "HIGH",
@@ -11449,17 +11598,17 @@
       "period_start": "2025-01-01",
       "period_end": "2025-12-31",
       "available": true,
-      "available_from": "2026-02-13T21:20:00.000Z",
-      "filed": "2026-02-13",
-      "form": "10-K",
-      "accession": "0001628280-26-008131",
+      "available_from": "2026-11-03T21:17:12.000Z",
+      "filed": "2026-11-03",
+      "form": "10-Q",
+      "accession": "0001628280-26-069523",
       "concept": "us-gaap:NetCashProvidedByUsedInInvestingActivities",
       "source": "SEC_EDGAR_XBRL",
       "transformation": "FY_MINUS_YTD",
       "formula_version": null,
       "inputs": [
         "us-gaap:NetCashProvidedByUsedInInvestingActivities|USD|2025-01-01|2025-12-31|0001628280-26-008131",
-        "us-gaap:NetCashProvidedByUsedInInvestingActivities|USD|2025-01-01|2025-09-30|0001628280-25-048859"
+        "us-gaap:NetCashProvidedByUsedInInvestingActivities|USD|2025-01-01|2025-09-30|0001628280-26-069523"
       ],
       "quality": "HIGH",
       "flags": [
@@ -11519,10 +11668,27 @@
       "metric": "investing_cash_flow",
       "fiscal_year": 2026,
       "fiscal_period": "Q3",
-      "value": null,
-      "available": false,
-      "reason": "MISSING_XBRL_CONCEPT",
-      "flags": []
+      "value": -90107000000.0,
+      "unit": "USD",
+      "period_start": "2026-01-01",
+      "period_end": "2026-09-30",
+      "available": true,
+      "available_from": "2026-11-03T21:17:12.000Z",
+      "filed": "2026-11-03",
+      "form": "10-Q",
+      "accession": "0001628280-26-069523",
+      "concept": "us-gaap:NetCashProvidedByUsedInInvestingActivities",
+      "source": "SEC_EDGAR_XBRL",
+      "transformation": "YTD_DIFF",
+      "formula_version": null,
+      "inputs": [
+        "us-gaap:NetCashProvidedByUsedInInvestingActivities|USD|2026-01-01|2026-09-30|0001628280-26-069523",
+        "us-gaap:NetCashProvidedByUsedInInvestingActivities|USD|2026-01-01|2026-06-30|0001628280-26-054343"
+      ],
+      "quality": "HIGH",
+      "flags": [
+        "VU_PERIOD_TRANSFORM"
+      ]
     },
     {
       "metric": "investing_cash_flow",
@@ -12470,16 +12636,16 @@
       "period_start": "2025-07-01",
       "period_end": "2025-09-30",
       "available": true,
-      "available_from": "2025-11-04T21:18:08.000Z",
-      "filed": "2025-11-04",
+      "available_from": "2026-11-03T21:17:12.000Z",
+      "filed": "2026-11-03",
       "form": "10-Q",
-      "accession": "0001628280-25-048859",
+      "accession": "0001628280-26-069523",
       "concept": "us-gaap:NetIncomeLoss",
       "source": "SEC_EDGAR_XBRL",
       "transformation": "AS_REPORTED",
       "formula_version": null,
       "inputs": [
-        "us-gaap:NetIncomeLoss|USD|2025-07-01|2025-09-30|0001628280-25-048859"
+        "us-gaap:NetIncomeLoss|USD|2025-07-01|2025-09-30|0001628280-26-069523"
       ],
       "quality": "MEDIUM",
       "flags": [
@@ -12495,17 +12661,17 @@
       "period_start": "2025-01-01",
       "period_end": "2025-12-31",
       "available": true,
-      "available_from": "2026-02-13T21:20:00.000Z",
-      "filed": "2026-02-13",
-      "form": "10-K",
-      "accession": "0001628280-26-008131",
+      "available_from": "2026-11-03T21:17:12.000Z",
+      "filed": "2026-11-03",
+      "form": "10-Q",
+      "accession": "0001628280-26-069523",
       "concept": "us-gaap:NetIncomeLoss",
       "source": "SEC_EDGAR_XBRL",
       "transformation": "FY_MINUS_YTD",
       "formula_version": null,
       "inputs": [
         "us-gaap:NetIncomeLoss|USD|2025-01-01|2025-12-31|0001628280-26-008131",
-        "us-gaap:NetIncomeLoss|USD|2025-01-01|2025-09-30|0001628280-25-048859"
+        "us-gaap:NetIncomeLoss|USD|2025-01-01|2025-09-30|0001628280-26-069523"
       ],
       "quality": "MEDIUM",
       "flags": [
@@ -12567,10 +12733,26 @@
       "metric": "net_income",
       "fiscal_year": 2026,
       "fiscal_period": "Q3",
-      "value": null,
-      "available": false,
-      "reason": "MISSING_XBRL_CONCEPT",
-      "flags": []
+      "value": 15305000000.0,
+      "unit": "USD",
+      "period_start": "2026-07-01",
+      "period_end": "2026-09-30",
+      "available": true,
+      "available_from": "2026-11-03T21:17:12.000Z",
+      "filed": "2026-11-03",
+      "form": "10-Q",
+      "accession": "0001628280-26-069523",
+      "concept": "us-gaap:NetIncomeLoss",
+      "source": "SEC_EDGAR_XBRL",
+      "transformation": "AS_REPORTED",
+      "formula_version": null,
+      "inputs": [
+        "us-gaap:NetIncomeLoss|USD|2026-07-01|2026-09-30|0001628280-26-069523"
+      ],
+      "quality": "MEDIUM",
+      "flags": [
+        "CONCEPT_DISAGREEMENT"
+      ]
     },
     {
       "metric": "net_income",
@@ -13212,16 +13394,16 @@
       "period_start": "2025-01-01",
       "period_end": "2025-09-30",
       "available": true,
-      "available_from": "2026-08-06T20:19:03.000Z",
-      "filed": "2026-08-06",
+      "available_from": "2026-11-03T21:17:12.000Z",
+      "filed": "2026-11-03",
       "form": "10-Q",
-      "accession": "0001628280-26-054343",
+      "accession": "0001628280-26-069523",
       "concept": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
       "source": "SEC_EDGAR_XBRL",
       "transformation": "YTD_DIFF",
       "formula_version": null,
       "inputs": [
-        "us-gaap:NetCashProvidedByUsedInOperatingActivities|USD|2025-01-01|2025-09-30|0001628280-25-048859",
+        "us-gaap:NetCashProvidedByUsedInOperatingActivities|USD|2025-01-01|2025-09-30|0001628280-26-069523",
         "us-gaap:NetCashProvidedByUsedInOperatingActivities|USD|2025-01-01|2025-06-30|0001628280-26-054343"
       ],
       "quality": "HIGH",
@@ -13238,17 +13420,17 @@
       "period_start": "2025-01-01",
       "period_end": "2025-12-31",
       "available": true,
-      "available_from": "2026-02-13T21:20:00.000Z",
-      "filed": "2026-02-13",
-      "form": "10-K",
-      "accession": "0001628280-26-008131",
+      "available_from": "2026-11-03T21:17:12.000Z",
+      "filed": "2026-11-03",
+      "form": "10-Q",
+      "accession": "0001628280-26-069523",
       "concept": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
       "source": "SEC_EDGAR_XBRL",
       "transformation": "FY_MINUS_YTD",
       "formula_version": null,
       "inputs": [
         "us-gaap:NetCashProvidedByUsedInOperatingActivities|USD|2025-01-01|2025-12-31|0001628280-26-008131",
-        "us-gaap:NetCashProvidedByUsedInOperatingActivities|USD|2025-01-01|2025-09-30|0001628280-25-048859"
+        "us-gaap:NetCashProvidedByUsedInOperatingActivities|USD|2025-01-01|2025-09-30|0001628280-26-069523"
       ],
       "quality": "HIGH",
       "flags": [
@@ -13308,10 +13490,27 @@
       "metric": "operating_cash_flow",
       "fiscal_year": 2026,
       "fiscal_period": "Q3",
-      "value": null,
-      "available": false,
-      "reason": "MISSING_XBRL_CONCEPT",
-      "flags": []
+      "value": 33161000000.0,
+      "unit": "USD",
+      "period_start": "2026-01-01",
+      "period_end": "2026-09-30",
+      "available": true,
+      "available_from": "2026-11-03T21:17:12.000Z",
+      "filed": "2026-11-03",
+      "form": "10-Q",
+      "accession": "0001628280-26-069523",
+      "concept": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
+      "source": "SEC_EDGAR_XBRL",
+      "transformation": "YTD_DIFF",
+      "formula_version": null,
+      "inputs": [
+        "us-gaap:NetCashProvidedByUsedInOperatingActivities|USD|2026-01-01|2026-09-30|0001628280-26-069523",
+        "us-gaap:NetCashProvidedByUsedInOperatingActivities|USD|2026-01-01|2026-06-30|0001628280-26-054343"
+      ],
+      "quality": "HIGH",
+      "flags": [
+        "VU_PERIOD_TRANSFORM"
+      ]
     },
     {
       "metric": "operating_cash_flow",
@@ -14216,16 +14415,16 @@
       "period_start": "2025-07-01",
       "period_end": "2025-09-30",
       "available": true,
-      "available_from": "2025-11-04T21:18:08.000Z",
-      "filed": "2025-11-04",
+      "available_from": "2026-11-03T21:17:12.000Z",
+      "filed": "2026-11-03",
       "form": "10-Q",
-      "accession": "0001628280-25-048859",
+      "accession": "0001628280-26-069523",
       "concept": "us-gaap:IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest",
       "source": "SEC_EDGAR_XBRL",
       "transformation": "AS_REPORTED",
       "formula_version": null,
       "inputs": [
-        "us-gaap:IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest|USD|2025-07-01|2025-09-30|0001628280-25-048859"
+        "us-gaap:IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest|USD|2025-07-01|2025-09-30|0001628280-26-069523"
       ],
       "quality": "HIGH",
       "flags": []
@@ -14239,17 +14438,17 @@
       "period_start": "2025-01-01",
       "period_end": "2025-12-31",
       "available": true,
-      "available_from": "2026-02-13T21:20:00.000Z",
-      "filed": "2026-02-13",
-      "form": "10-K",
-      "accession": "0001628280-26-008131",
+      "available_from": "2026-11-03T21:17:12.000Z",
+      "filed": "2026-11-03",
+      "form": "10-Q",
+      "accession": "0001628280-26-069523",
       "concept": "us-gaap:IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest",
       "source": "SEC_EDGAR_XBRL",
       "transformation": "FY_MINUS_YTD",
       "formula_version": null,
       "inputs": [
         "us-gaap:IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest|USD|2025-01-01|2025-12-31|0001628280-26-008131",
-        "us-gaap:IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest|USD|2025-01-01|2025-09-30|0001628280-25-048859"
+        "us-gaap:IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest|USD|2025-01-01|2025-09-30|0001628280-26-069523"
       ],
       "quality": "HIGH",
       "flags": [
@@ -14306,9 +14505,23 @@
       "metric": "pretax_income",
       "fiscal_year": 2026,
       "fiscal_period": "Q3",
-      "value": null,
-      "available": false,
-      "reason": "MISSING_XBRL_CONCEPT",
+      "value": 20134000000.0,
+      "unit": "USD",
+      "period_start": "2026-07-01",
+      "period_end": "2026-09-30",
+      "available": true,
+      "available_from": "2026-11-03T21:17:12.000Z",
+      "filed": "2026-11-03",
+      "form": "10-Q",
+      "accession": "0001628280-26-069523",
+      "concept": "us-gaap:IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest",
+      "source": "SEC_EDGAR_XBRL",
+      "transformation": "AS_REPORTED",
+      "formula_version": null,
+      "inputs": [
+        "us-gaap:IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest|USD|2026-07-01|2026-09-30|0001628280-26-069523"
+      ],
+      "quality": "HIGH",
       "flags": []
     },
     {
@@ -15135,16 +15348,16 @@
       "period_start": null,
       "period_end": "2025-12-31",
       "available": true,
-      "available_from": "2026-08-06T20:19:03.000Z",
-      "filed": "2026-08-06",
+      "available_from": "2026-11-03T21:17:12.000Z",
+      "filed": "2026-11-03",
       "form": "10-Q",
-      "accession": "0001628280-26-054343",
+      "accession": "0001628280-26-069523",
       "concept": "us-gaap:RetainedEarningsAccumulatedDeficit",
       "source": "SEC_EDGAR_XBRL",
       "transformation": "AS_REPORTED",
       "formula_version": null,
       "inputs": [
-        "us-gaap:RetainedEarningsAccumulatedDeficit|USD||2025-12-31|0001628280-26-054343"
+        "us-gaap:RetainedEarningsAccumulatedDeficit|USD||2025-12-31|0001628280-26-069523"
       ],
       "quality": "HIGH",
       "flags": []
@@ -15512,16 +15725,16 @@
       "period_start": null,
       "period_end": "2025-12-31",
       "available": true,
-      "available_from": "2026-08-06T20:19:03.000Z",
-      "filed": "2026-08-06",
+      "available_from": "2026-11-03T21:17:12.000Z",
+      "filed": "2026-11-03",
       "form": "10-Q",
-      "accession": "0001628280-26-054343",
+      "accession": "0001628280-26-069523",
       "concept": "us-gaap:RetainedEarningsAccumulatedDeficit",
       "source": "SEC_EDGAR_XBRL",
       "transformation": "AS_REPORTED",
       "formula_version": null,
       "inputs": [
-        "us-gaap:RetainedEarningsAccumulatedDeficit|USD||2025-12-31|0001628280-26-054343"
+        "us-gaap:RetainedEarningsAccumulatedDeficit|USD||2025-12-31|0001628280-26-069523"
       ],
       "quality": "HIGH",
       "flags": []
@@ -15576,9 +15789,23 @@
       "metric": "retained_earnings",
       "fiscal_year": 2026,
       "fiscal_period": "Q3",
-      "value": null,
-      "available": false,
-      "reason": "MISSING_XBRL_CONCEPT",
+      "value": 455587000000.0,
+      "unit": "USD",
+      "period_start": null,
+      "period_end": "2026-09-30",
+      "available": true,
+      "available_from": "2026-11-03T21:17:12.000Z",
+      "filed": "2026-11-03",
+      "form": "10-Q",
+      "accession": "0001628280-26-069523",
+      "concept": "us-gaap:RetainedEarningsAccumulatedDeficit",
+      "source": "SEC_EDGAR_XBRL",
+      "transformation": "AS_REPORTED",
+      "formula_version": null,
+      "inputs": [
+        "us-gaap:RetainedEarningsAccumulatedDeficit|USD||2026-09-30|0001628280-26-069523"
+      ],
+      "quality": "HIGH",
       "flags": []
     },
     {
@@ -16953,16 +17180,16 @@
       "period_start": "2025-01-01",
       "period_end": "2025-09-30",
       "available": true,
-      "available_from": "2026-08-06T20:19:03.000Z",
-      "filed": "2026-08-06",
+      "available_from": "2026-11-03T21:17:12.000Z",
+      "filed": "2026-11-03",
       "form": "10-Q",
-      "accession": "0001628280-26-054343",
+      "accession": "0001628280-26-069523",
       "concept": "us-gaap:PaymentsForRepurchaseOfCommonStock",
       "source": "SEC_EDGAR_XBRL",
       "transformation": "YTD_DIFF",
       "formula_version": null,
       "inputs": [
-        "us-gaap:PaymentsForRepurchaseOfCommonStock|USD|2025-01-01|2025-09-30|0001628280-25-048859",
+        "us-gaap:PaymentsForRepurchaseOfCommonStock|USD|2025-01-01|2025-09-30|0001628280-26-069523",
         "us-gaap:PaymentsForRepurchaseOfCommonStock|USD|2025-01-01|2025-06-30|0001628280-26-054343"
       ],
       "quality": "HIGH",
@@ -16979,17 +17206,17 @@
       "period_start": "2025-01-01",
       "period_end": "2025-12-31",
       "available": true,
-      "available_from": "2026-02-13T21:20:00.000Z",
-      "filed": "2026-02-13",
-      "form": "10-K",
-      "accession": "0001628280-26-008131",
+      "available_from": "2026-11-03T21:17:12.000Z",
+      "filed": "2026-11-03",
+      "form": "10-Q",
+      "accession": "0001628280-26-069523",
       "concept": "us-gaap:PaymentsForRepurchaseOfCommonStock",
       "source": "SEC_EDGAR_XBRL",
       "transformation": "FY_MINUS_YTD",
       "formula_version": null,
       "inputs": [
         "us-gaap:PaymentsForRepurchaseOfCommonStock|USD|2025-01-01|2025-12-31|0001628280-26-008131",
-        "us-gaap:PaymentsForRepurchaseOfCommonStock|USD|2025-01-01|2025-09-30|0001628280-25-048859"
+        "us-gaap:PaymentsForRepurchaseOfCommonStock|USD|2025-01-01|2025-09-30|0001628280-26-069523"
       ],
       "quality": "HIGH",
       "flags": [
@@ -17049,10 +17276,27 @@
       "metric": "share_repurchases",
       "fiscal_year": 2026,
       "fiscal_period": "Q3",
-      "value": null,
-      "available": false,
-      "reason": "MISSING_XBRL_CONCEPT",
-      "flags": []
+      "value": 1109000000.0,
+      "unit": "USD",
+      "period_start": "2026-01-01",
+      "period_end": "2026-09-30",
+      "available": true,
+      "available_from": "2026-11-03T21:17:12.000Z",
+      "filed": "2026-11-03",
+      "form": "10-Q",
+      "accession": "0001628280-26-069523",
+      "concept": "us-gaap:PaymentsForRepurchaseOfCommonStock",
+      "source": "SEC_EDGAR_XBRL",
+      "transformation": "YTD_DIFF",
+      "formula_version": null,
+      "inputs": [
+        "us-gaap:PaymentsForRepurchaseOfCommonStock|USD|2026-01-01|2026-09-30|0001628280-26-069523",
+        "us-gaap:PaymentsForRepurchaseOfCommonStock|USD|2026-01-01|2026-06-30|0001628280-26-054343"
+      ],
+      "quality": "HIGH",
+      "flags": [
+        "VU_PERIOD_TRANSFORM"
+      ]
     },
     {
       "metric": "share_repurchases",
@@ -17067,21 +17311,21 @@
       "metric": "shares_outstanding",
       "fiscal_year": 2015,
       "fiscal_period": "FY",
-      "value": 4104900000.0,
+      "value": 3663500000.0,
       "unit": "shares",
       "period_start": null,
       "period_end": "2015-12-31",
       "available": true,
-      "available_from": "2019-02-26T21:57:25.000Z",
-      "filed": "2019-02-26",
+      "available_from": "2018-02-27T21:23:03.000Z",
+      "filed": "2018-02-27",
       "form": "10-K",
-      "accession": "0000019617-19-000054",
-      "concept": "us-gaap:CommonStockSharesIssued",
+      "accession": "0000019617-18-000057",
+      "concept": "us-gaap:CommonStockSharesOutstanding",
       "source": "SEC_EDGAR_XBRL",
       "transformation": "AS_REPORTED",
       "formula_version": null,
       "inputs": [
-        "us-gaap:CommonStockSharesIssued|shares||2015-12-31|0000019617-19-000054"
+        "us-gaap:CommonStockSharesOutstanding|shares||2015-12-31|0000019617-18-000057"
       ],
       "quality": "HIGH",
       "flags": [
@@ -17092,21 +17336,21 @@
       "metric": "shares_outstanding",
       "fiscal_year": 2016,
       "fiscal_period": "FY",
-      "value": 4104900000.0,
+      "value": 3561200000.0,
       "unit": "shares",
       "period_start": null,
       "period_end": "2016-12-31",
       "available": true,
-      "available_from": "2020-02-25T21:31:02.000Z",
-      "filed": "2020-02-25",
+      "available_from": "2019-02-26T21:57:25.000Z",
+      "filed": "2019-02-26",
       "form": "10-K",
-      "accession": "0000019617-20-000257",
-      "concept": "us-gaap:CommonStockSharesIssued",
+      "accession": "0000019617-19-000054",
+      "concept": "us-gaap:CommonStockSharesOutstanding",
       "source": "SEC_EDGAR_XBRL",
       "transformation": "AS_REPORTED",
       "formula_version": null,
       "inputs": [
-        "us-gaap:CommonStockSharesIssued|shares||2016-12-31|0000019617-20-000257"
+        "us-gaap:CommonStockSharesOutstanding|shares||2016-12-31|0000019617-19-000054"
       ],
       "quality": "HIGH",
       "flags": [
@@ -17117,21 +17361,21 @@
       "metric": "shares_outstanding",
       "fiscal_year": 2017,
       "fiscal_period": "FY",
-      "value": 4104900000.0,
+      "value": 3425300000.0,
       "unit": "shares",
       "period_start": null,
       "period_end": "2017-12-31",
       "available": true,
-      "available_from": "2021-02-23T21:17:29.000Z",
-      "filed": "2021-02-23",
+      "available_from": "2020-02-25T21:31:02.000Z",
+      "filed": "2020-02-25",
       "form": "10-K",
-      "accession": "0000019617-21-000236",
-      "concept": "us-gaap:CommonStockSharesIssued",
+      "accession": "0000019617-20-000257",
+      "concept": "us-gaap:CommonStockSharesOutstanding",
       "source": "SEC_EDGAR_XBRL",
       "transformation": "AS_REPORTED",
       "formula_version": null,
       "inputs": [
-        "us-gaap:CommonStockSharesIssued|shares||2017-12-31|0000019617-21-000236"
+        "us-gaap:CommonStockSharesOutstanding|shares||2017-12-31|0000019617-20-000257"
       ],
       "quality": "HIGH",
       "flags": [
@@ -17142,21 +17386,21 @@
       "metric": "shares_outstanding",
       "fiscal_year": 2018,
       "fiscal_period": "FY",
-      "value": 4104900000.0,
+      "value": 3275800000.0,
       "unit": "shares",
       "period_start": null,
       "period_end": "2018-12-31",
       "available": true,
-      "available_from": "2022-02-22T21:56:31.000Z",
-      "filed": "2022-02-22",
+      "available_from": "2021-02-23T21:17:29.000Z",
+      "filed": "2021-02-23",
       "form": "10-K",
-      "accession": "0000019617-22-000272",
-      "concept": "us-gaap:CommonStockSharesIssued",
+      "accession": "0000019617-21-000236",
+      "concept": "us-gaap:CommonStockSharesOutstanding",
       "source": "SEC_EDGAR_XBRL",
       "transformation": "AS_REPORTED",
       "formula_version": null,
       "inputs": [
-        "us-gaap:CommonStockSharesIssued|shares||2018-12-31|0000019617-22-000272"
+        "us-gaap:CommonStockSharesOutstanding|shares||2018-12-31|0000019617-21-000236"
       ],
       "quality": "HIGH",
       "flags": [
@@ -17167,21 +17411,21 @@
       "metric": "shares_outstanding",
       "fiscal_year": 2019,
       "fiscal_period": "FY",
-      "value": 4104900000.0,
+      "value": 3084000000.0,
       "unit": "shares",
       "period_start": null,
       "period_end": "2019-12-31",
       "available": true,
-      "available_from": "2023-02-21T21:13:55.000Z",
-      "filed": "2023-02-21",
+      "available_from": "2022-02-22T21:56:31.000Z",
+      "filed": "2022-02-22",
       "form": "10-K",
-      "accession": "0000019617-23-000231",
-      "concept": "us-gaap:CommonStockSharesIssued",
+      "accession": "0000019617-22-000272",
+      "concept": "us-gaap:CommonStockSharesOutstanding",
       "source": "SEC_EDGAR_XBRL",
       "transformation": "AS_REPORTED",
       "formula_version": null,
       "inputs": [
-        "us-gaap:CommonStockSharesIssued|shares||2019-12-31|0000019617-23-000231"
+        "us-gaap:CommonStockSharesOutstanding|shares||2019-12-31|0000019617-22-000272"
       ],
       "quality": "HIGH",
       "flags": [
@@ -17192,21 +17436,21 @@
       "metric": "shares_outstanding",
       "fiscal_year": 2020,
       "fiscal_period": "FY",
-      "value": 4104900000.0,
+      "value": 3049400000.0,
       "unit": "shares",
       "period_start": null,
       "period_end": "2020-12-31",
       "available": true,
-      "available_from": "2024-02-16T21:20:22.000Z",
-      "filed": "2024-02-16",
+      "available_from": "2023-02-21T21:13:55.000Z",
+      "filed": "2023-02-21",
       "form": "10-K",
-      "accession": "0000019617-24-000225",
-      "concept": "us-gaap:CommonStockSharesIssued",
+      "accession": "0000019617-23-000231",
+      "concept": "us-gaap:CommonStockSharesOutstanding",
       "source": "SEC_EDGAR_XBRL",
       "transformation": "AS_REPORTED",
       "formula_version": null,
       "inputs": [
-        "us-gaap:CommonStockSharesIssued|shares||2020-12-31|0000019617-24-000225"
+        "us-gaap:CommonStockSharesOutstanding|shares||2020-12-31|0000019617-23-000231"
       ],
       "quality": "HIGH",
       "flags": [
@@ -17217,21 +17461,21 @@
       "metric": "shares_outstanding",
       "fiscal_year": 2021,
       "fiscal_period": "FY",
-      "value": 4104900000.0,
+      "value": 2944100000.0,
       "unit": "shares",
       "period_start": null,
       "period_end": "2021-12-31",
       "available": true,
-      "available_from": "2025-02-14T21:17:07.000Z",
-      "filed": "2025-02-14",
+      "available_from": "2024-02-16T21:20:22.000Z",
+      "filed": "2024-02-16",
       "form": "10-K",
-      "accession": "0000019617-25-000270",
-      "concept": "us-gaap:CommonStockSharesIssued",
+      "accession": "0000019617-24-000225",
+      "concept": "us-gaap:CommonStockSharesOutstanding",
       "source": "SEC_EDGAR_XBRL",
       "transformation": "AS_REPORTED",
       "formula_version": null,
       "inputs": [
-        "us-gaap:CommonStockSharesIssued|shares||2021-12-31|0000019617-25-000270"
+        "us-gaap:CommonStockSharesOutstanding|shares||2021-12-31|0000019617-24-000225"
       ],
       "quality": "HIGH",
       "flags": [
@@ -17242,21 +17486,21 @@
       "metric": "shares_outstanding",
       "fiscal_year": 2022,
       "fiscal_period": "FY",
-      "value": 4104900000.0,
+      "value": 2934200000.0,
       "unit": "shares",
       "period_start": null,
       "period_end": "2022-12-31",
       "available": true,
-      "available_from": "2026-02-13T21:20:00.000Z",
-      "filed": "2026-02-13",
+      "available_from": "2025-02-14T21:17:07.000Z",
+      "filed": "2025-02-14",
       "form": "10-K",
-      "accession": "0001628280-26-008131",
-      "concept": "us-gaap:CommonStockSharesIssued",
+      "accession": "0000019617-25-000270",
+      "concept": "us-gaap:CommonStockSharesOutstanding",
       "source": "SEC_EDGAR_XBRL",
       "transformation": "AS_REPORTED",
       "formula_version": null,
       "inputs": [
-        "us-gaap:CommonStockSharesIssued|shares||2022-12-31|0001628280-26-008131"
+        "us-gaap:CommonStockSharesOutstanding|shares||2022-12-31|0000019617-25-000270"
       ],
       "quality": "HIGH",
       "flags": [
@@ -17283,9 +17527,8 @@
       "inputs": [
         "us-gaap:CommonStockSharesOutstanding|shares||2023-12-31|0001628280-26-008131"
       ],
-      "quality": "MEDIUM",
+      "quality": "HIGH",
       "flags": [
-        "CONCEPT_DISAGREEMENT",
         "RESTATED"
       ]
     },
@@ -17309,9 +17552,8 @@
       "inputs": [
         "us-gaap:CommonStockSharesOutstanding|shares||2024-12-31|0001628280-26-008131"
       ],
-      "quality": "MEDIUM",
+      "quality": "HIGH",
       "flags": [
-        "CONCEPT_DISAGREEMENT",
         "RESTATED"
       ]
     },
@@ -17319,24 +17561,25 @@
       "metric": "shares_outstanding",
       "fiscal_year": 2025,
       "fiscal_period": "FY",
-      "value": 4104933895.0,
+      "value": 2679511418.0,
       "unit": "shares",
       "period_start": null,
       "period_end": "2025-12-31",
       "available": true,
-      "available_from": "2026-08-06T20:19:03.000Z",
-      "filed": "2026-08-06",
+      "available_from": "2026-05-01T20:18:43.000Z",
+      "filed": "2026-05-01",
       "form": "10-Q",
-      "accession": "0001628280-26-054343",
-      "concept": "us-gaap:CommonStockSharesIssued",
+      "accession": "0001628280-26-029344",
+      "concept": "dei:EntityCommonStockSharesOutstanding",
       "source": "SEC_EDGAR_XBRL",
       "transformation": "AS_REPORTED",
       "formula_version": null,
       "inputs": [
-        "us-gaap:CommonStockSharesIssued|shares||2025-12-31|0001628280-26-054343"
+        "dei:EntityCommonStockSharesOutstanding|shares||2026-03-31|0001628280-26-029344"
       ],
-      "quality": "HIGH",
+      "quality": "MEDIUM",
       "flags": [
+        "COVER_DATE_INSTANT",
         "RESTATED"
       ]
     },
@@ -17371,8 +17614,7 @@
       ],
       "quality": "MEDIUM",
       "flags": [
-        "COVER_DATE_INSTANT",
-        "RESTATED"
+        "COVER_DATE_INSTANT"
       ]
     },
     {
@@ -17397,52 +17639,37 @@
       ],
       "quality": "MEDIUM",
       "flags": [
-        "COVER_DATE_INSTANT",
-        "RESTATED"
+        "COVER_DATE_INSTANT"
       ]
     },
     {
       "metric": "shares_outstanding",
       "fiscal_year": 2022,
       "fiscal_period": "Q3",
-      "value": 4104933895.0,
-      "unit": "shares",
-      "period_start": null,
-      "period_end": "2022-09-30",
-      "available": true,
-      "available_from": "2022-11-03T20:13:37.000Z",
-      "filed": "2022-11-03",
-      "form": "10-Q",
-      "accession": "0000019617-22-000492",
-      "concept": "us-gaap:CommonStockSharesIssued",
-      "source": "SEC_EDGAR_XBRL",
-      "transformation": "AS_REPORTED",
-      "formula_version": null,
-      "inputs": [
-        "us-gaap:CommonStockSharesIssued|shares||2022-09-30|0000019617-22-000492"
-      ],
-      "quality": "HIGH",
+      "value": null,
+      "available": false,
+      "reason": "MISSING_XBRL_CONCEPT",
       "flags": []
     },
     {
       "metric": "shares_outstanding",
       "fiscal_year": 2022,
       "fiscal_period": "Q4",
-      "value": 4104900000.0,
+      "value": 2934200000.0,
       "unit": "shares",
       "period_start": null,
       "period_end": "2022-12-31",
       "available": true,
-      "available_from": "2026-02-13T21:20:00.000Z",
-      "filed": "2026-02-13",
+      "available_from": "2025-02-14T21:17:07.000Z",
+      "filed": "2025-02-14",
       "form": "10-K",
-      "accession": "0001628280-26-008131",
-      "concept": "us-gaap:CommonStockSharesIssued",
+      "accession": "0000019617-25-000270",
+      "concept": "us-gaap:CommonStockSharesOutstanding",
       "source": "SEC_EDGAR_XBRL",
       "transformation": "AS_REPORTED",
       "formula_version": null,
       "inputs": [
-        "us-gaap:CommonStockSharesIssued|shares||2022-12-31|0001628280-26-008131"
+        "us-gaap:CommonStockSharesOutstanding|shares||2022-12-31|0000019617-25-000270"
       ],
       "quality": "HIGH",
       "flags": [
@@ -17471,8 +17698,7 @@
       ],
       "quality": "MEDIUM",
       "flags": [
-        "COVER_DATE_INSTANT",
-        "RESTATED"
+        "COVER_DATE_INSTANT"
       ]
     },
     {
@@ -17497,31 +17723,16 @@
       ],
       "quality": "MEDIUM",
       "flags": [
-        "COVER_DATE_INSTANT",
-        "RESTATED"
+        "COVER_DATE_INSTANT"
       ]
     },
     {
       "metric": "shares_outstanding",
       "fiscal_year": 2023,
       "fiscal_period": "Q3",
-      "value": 4104933895.0,
-      "unit": "shares",
-      "period_start": null,
-      "period_end": "2023-09-30",
-      "available": true,
-      "available_from": "2023-11-01T20:29:55.000Z",
-      "filed": "2023-11-01",
-      "form": "10-Q",
-      "accession": "0000019617-23-000524",
-      "concept": "us-gaap:CommonStockSharesIssued",
-      "source": "SEC_EDGAR_XBRL",
-      "transformation": "AS_REPORTED",
-      "formula_version": null,
-      "inputs": [
-        "us-gaap:CommonStockSharesIssued|shares||2023-09-30|0000019617-23-000524"
-      ],
-      "quality": "HIGH",
+      "value": null,
+      "available": false,
+      "reason": "MISSING_XBRL_CONCEPT",
       "flags": []
     },
     {
@@ -17544,9 +17755,8 @@
       "inputs": [
         "us-gaap:CommonStockSharesOutstanding|shares||2023-12-31|0001628280-26-008131"
       ],
-      "quality": "MEDIUM",
+      "quality": "HIGH",
       "flags": [
-        "CONCEPT_DISAGREEMENT",
         "RESTATED"
       ]
     },
@@ -17572,31 +17782,16 @@
       ],
       "quality": "MEDIUM",
       "flags": [
-        "COVER_DATE_INSTANT",
-        "RESTATED"
+        "COVER_DATE_INSTANT"
       ]
     },
     {
       "metric": "shares_outstanding",
       "fiscal_year": 2024,
       "fiscal_period": "Q2",
-      "value": 4104933895.0,
-      "unit": "shares",
-      "period_start": null,
-      "period_end": "2024-06-30",
-      "available": true,
-      "available_from": "2024-08-02T20:18:48.000Z",
-      "filed": "2024-08-02",
-      "form": "10-Q",
-      "accession": "0000019617-24-000453",
-      "concept": "us-gaap:CommonStockSharesIssued",
-      "source": "SEC_EDGAR_XBRL",
-      "transformation": "AS_REPORTED",
-      "formula_version": null,
-      "inputs": [
-        "us-gaap:CommonStockSharesIssued|shares||2024-06-30|0000019617-24-000453"
-      ],
-      "quality": "HIGH",
+      "value": null,
+      "available": false,
+      "reason": "MISSING_XBRL_CONCEPT",
       "flags": []
     },
     {
@@ -17621,7 +17816,6 @@
       ],
       "quality": "MEDIUM",
       "flags": [
-        "CONCEPT_DISAGREEMENT",
         "COVER_DATE_INSTANT"
       ]
     },
@@ -17645,9 +17839,8 @@
       "inputs": [
         "us-gaap:CommonStockSharesOutstanding|shares||2024-12-31|0001628280-26-008131"
       ],
-      "quality": "MEDIUM",
+      "quality": "HIGH",
       "flags": [
-        "CONCEPT_DISAGREEMENT",
         "RESTATED"
       ]
     },
@@ -17673,8 +17866,7 @@
       ],
       "quality": "MEDIUM",
       "flags": [
-        "COVER_DATE_INSTANT",
-        "RESTATED"
+        "COVER_DATE_INSTANT"
       ]
     },
     {
@@ -17699,55 +17891,41 @@
       ],
       "quality": "MEDIUM",
       "flags": [
-        "COVER_DATE_INSTANT",
-        "RESTATED"
+        "COVER_DATE_INSTANT"
       ]
     },
     {
       "metric": "shares_outstanding",
       "fiscal_year": 2025,
       "fiscal_period": "Q3",
-      "value": 4104933895.0,
-      "unit": "shares",
-      "period_start": null,
-      "period_end": "2025-09-30",
-      "available": true,
-      "available_from": "2025-11-04T21:18:08.000Z",
-      "filed": "2025-11-04",
-      "form": "10-Q",
-      "accession": "0001628280-25-048859",
-      "concept": "us-gaap:CommonStockSharesIssued",
-      "source": "SEC_EDGAR_XBRL",
-      "transformation": "AS_REPORTED",
-      "formula_version": null,
-      "inputs": [
-        "us-gaap:CommonStockSharesIssued|shares||2025-09-30|0001628280-25-048859"
-      ],
-      "quality": "HIGH",
+      "value": null,
+      "available": false,
+      "reason": "MISSING_XBRL_CONCEPT",
       "flags": []
     },
     {
       "metric": "shares_outstanding",
       "fiscal_year": 2025,
       "fiscal_period": "Q4",
-      "value": 4104933895.0,
+      "value": 2679511418.0,
       "unit": "shares",
       "period_start": null,
       "period_end": "2025-12-31",
       "available": true,
-      "available_from": "2026-08-06T20:19:03.000Z",
-      "filed": "2026-08-06",
+      "available_from": "2026-05-01T20:18:43.000Z",
+      "filed": "2026-05-01",
       "form": "10-Q",
-      "accession": "0001628280-26-054343",
-      "concept": "us-gaap:CommonStockSharesIssued",
+      "accession": "0001628280-26-029344",
+      "concept": "dei:EntityCommonStockSharesOutstanding",
       "source": "SEC_EDGAR_XBRL",
       "transformation": "AS_REPORTED",
       "formula_version": null,
       "inputs": [
-        "us-gaap:CommonStockSharesIssued|shares||2025-12-31|0001628280-26-054343"
+        "dei:EntityCommonStockSharesOutstanding|shares||2026-03-31|0001628280-26-029344"
       ],
-      "quality": "HIGH",
+      "quality": "MEDIUM",
       "flags": [
+        "COVER_DATE_INSTANT",
         "RESTATED"
       ]
     },
@@ -17773,32 +17951,33 @@
       ],
       "quality": "MEDIUM",
       "flags": [
-        "COVER_DATE_INSTANT",
-        "RESTATED"
+        "COVER_DATE_INSTANT"
       ]
     },
     {
       "metric": "shares_outstanding",
       "fiscal_year": 2026,
       "fiscal_period": "Q2",
-      "value": 4104933895.0,
+      "value": 2655609509.0,
       "unit": "shares",
       "period_start": null,
       "period_end": "2026-06-30",
       "available": true,
-      "available_from": "2026-08-06T20:19:03.000Z",
-      "filed": "2026-08-06",
+      "available_from": "2026-11-03T21:17:12.000Z",
+      "filed": "2026-11-03",
       "form": "10-Q",
-      "accession": "0001628280-26-054343",
-      "concept": "us-gaap:CommonStockSharesIssued",
+      "accession": "0001628280-26-069523",
+      "concept": "dei:EntityCommonStockSharesOutstanding",
       "source": "SEC_EDGAR_XBRL",
       "transformation": "AS_REPORTED",
       "formula_version": null,
       "inputs": [
-        "us-gaap:CommonStockSharesIssued|shares||2026-06-30|0001628280-26-054343"
+        "dei:EntityCommonStockSharesOutstanding|shares||2026-09-30|0001628280-26-069523"
       ],
-      "quality": "HIGH",
-      "flags": []
+      "quality": "MEDIUM",
+      "flags": [
+        "COVER_DATE_INSTANT"
+      ]
     },
     {
       "metric": "shares_outstanding",
@@ -17838,8 +18017,10 @@
       "inputs": [
         "us-gaap:OtherShortTermBorrowings|USD||2015-12-31|0000019617-17-000314"
       ],
-      "quality": "HIGH",
-      "flags": []
+      "quality": "MEDIUM",
+      "flags": [
+        "CONCEPT_DISAGREEMENT"
+      ]
     },
     {
       "metric": "short_term_debt",
@@ -18059,16 +18240,16 @@
       "period_start": null,
       "period_end": "2025-12-31",
       "available": true,
-      "available_from": "2026-08-06T20:19:03.000Z",
-      "filed": "2026-08-06",
+      "available_from": "2026-11-03T21:17:12.000Z",
+      "filed": "2026-11-03",
       "form": "10-Q",
-      "accession": "0001628280-26-054343",
+      "accession": "0001628280-26-069523",
       "concept": "us-gaap:ShortTermBorrowings",
       "source": "SEC_EDGAR_XBRL",
       "transformation": "AS_REPORTED",
       "formula_version": null,
       "inputs": [
-        "us-gaap:ShortTermBorrowings|USD||2025-12-31|0001628280-26-054343"
+        "us-gaap:ShortTermBorrowings|USD||2025-12-31|0001628280-26-069523"
       ],
       "quality": "HIGH",
       "flags": []
@@ -18436,16 +18617,16 @@
       "period_start": null,
       "period_end": "2025-12-31",
       "available": true,
-      "available_from": "2026-08-06T20:19:03.000Z",
-      "filed": "2026-08-06",
+      "available_from": "2026-11-03T21:17:12.000Z",
+      "filed": "2026-11-03",
       "form": "10-Q",
-      "accession": "0001628280-26-054343",
+      "accession": "0001628280-26-069523",
       "concept": "us-gaap:ShortTermBorrowings",
       "source": "SEC_EDGAR_XBRL",
       "transformation": "AS_REPORTED",
       "formula_version": null,
       "inputs": [
-        "us-gaap:ShortTermBorrowings|USD||2025-12-31|0001628280-26-054343"
+        "us-gaap:ShortTermBorrowings|USD||2025-12-31|0001628280-26-069523"
       ],
       "quality": "HIGH",
       "flags": []
@@ -18500,9 +18681,23 @@
       "metric": "short_term_debt",
       "fiscal_year": 2026,
       "fiscal_period": "Q3",
-      "value": null,
-      "available": false,
-      "reason": "MISSING_XBRL_CONCEPT",
+      "value": 71339000000.0,
+      "unit": "USD",
+      "period_start": null,
+      "period_end": "2026-09-30",
+      "available": true,
+      "available_from": "2026-11-03T21:17:12.000Z",
+      "filed": "2026-11-03",
+      "form": "10-Q",
+      "accession": "0001628280-26-069523",
+      "concept": "us-gaap:ShortTermBorrowings",
+      "source": "SEC_EDGAR_XBRL",
+      "transformation": "AS_REPORTED",
+      "formula_version": null,
+      "inputs": [
+        "us-gaap:ShortTermBorrowings|USD||2026-09-30|0001628280-26-069523"
+      ],
+      "quality": "HIGH",
       "flags": []
     },
     {
@@ -19404,16 +19599,16 @@
       "period_start": "2025-07-01",
       "period_end": "2025-09-30",
       "available": true,
-      "available_from": "2025-11-04T21:18:08.000Z",
-      "filed": "2025-11-04",
+      "available_from": "2026-11-03T21:17:12.000Z",
+      "filed": "2026-11-03",
       "form": "10-Q",
-      "accession": "0001628280-25-048859",
+      "accession": "0001628280-26-069523",
       "concept": "us-gaap:ShareBasedCompensation",
       "source": "SEC_EDGAR_XBRL",
       "transformation": "AS_REPORTED",
       "formula_version": null,
       "inputs": [
-        "us-gaap:ShareBasedCompensation|USD|2025-07-01|2025-09-30|0001628280-25-048859"
+        "us-gaap:ShareBasedCompensation|USD|2025-07-01|2025-09-30|0001628280-26-069523"
       ],
       "quality": "HIGH",
       "flags": []
@@ -19427,17 +19622,17 @@
       "period_start": "2025-01-01",
       "period_end": "2025-12-31",
       "available": true,
-      "available_from": "2026-02-13T21:20:00.000Z",
-      "filed": "2026-02-13",
-      "form": "10-K",
-      "accession": "0001628280-26-008131",
+      "available_from": "2026-11-03T21:17:12.000Z",
+      "filed": "2026-11-03",
+      "form": "10-Q",
+      "accession": "0001628280-26-069523",
       "concept": "us-gaap:ShareBasedCompensation",
       "source": "SEC_EDGAR_XBRL",
       "transformation": "FY_MINUS_YTD",
       "formula_version": null,
       "inputs": [
         "us-gaap:ShareBasedCompensation|USD|2025-01-01|2025-12-31|0001628280-26-008131",
-        "us-gaap:ShareBasedCompensation|USD|2025-01-01|2025-09-30|0001628280-25-048859"
+        "us-gaap:ShareBasedCompensation|USD|2025-01-01|2025-09-30|0001628280-26-069523"
       ],
       "quality": "HIGH",
       "flags": [
@@ -19494,9 +19689,23 @@
       "metric": "stock_based_compensation",
       "fiscal_year": 2026,
       "fiscal_period": "Q3",
-      "value": null,
-      "available": false,
-      "reason": "MISSING_XBRL_CONCEPT",
+      "value": 1106000000.0,
+      "unit": "USD",
+      "period_start": "2026-07-01",
+      "period_end": "2026-09-30",
+      "available": true,
+      "available_from": "2026-11-03T21:17:12.000Z",
+      "filed": "2026-11-03",
+      "form": "10-Q",
+      "accession": "0001628280-26-069523",
+      "concept": "us-gaap:ShareBasedCompensation",
+      "source": "SEC_EDGAR_XBRL",
+      "transformation": "AS_REPORTED",
+      "formula_version": null,
+      "inputs": [
+        "us-gaap:ShareBasedCompensation|USD|2026-07-01|2026-09-30|0001628280-26-069523"
+      ],
+      "quality": "HIGH",
       "flags": []
     },
     {
@@ -19747,16 +19956,16 @@
       "period_start": null,
       "period_end": "2025-12-31",
       "available": true,
-      "available_from": "2026-08-06T20:19:03.000Z",
-      "filed": "2026-08-06",
+      "available_from": "2026-11-03T21:17:12.000Z",
+      "filed": "2026-11-03",
       "form": "10-Q",
-      "accession": "0001628280-26-054343",
+      "accession": "0001628280-26-069523",
       "concept": "us-gaap:StockholdersEquity",
       "source": "SEC_EDGAR_XBRL",
       "transformation": "AS_REPORTED",
       "formula_version": null,
       "inputs": [
-        "us-gaap:StockholdersEquity|USD||2025-12-31|0001628280-26-054343"
+        "us-gaap:StockholdersEquity|USD||2025-12-31|0001628280-26-069523"
       ],
       "quality": "HIGH",
       "flags": []
@@ -20101,16 +20310,16 @@
       "period_start": null,
       "period_end": "2025-09-30",
       "available": true,
-      "available_from": "2025-11-04T21:18:08.000Z",
-      "filed": "2025-11-04",
+      "available_from": "2026-11-03T21:17:12.000Z",
+      "filed": "2026-11-03",
       "form": "10-Q",
-      "accession": "0001628280-25-048859",
+      "accession": "0001628280-26-069523",
       "concept": "us-gaap:StockholdersEquity",
       "source": "SEC_EDGAR_XBRL",
       "transformation": "AS_REPORTED",
       "formula_version": null,
       "inputs": [
-        "us-gaap:StockholdersEquity|USD||2025-09-30|0001628280-25-048859"
+        "us-gaap:StockholdersEquity|USD||2025-09-30|0001628280-26-069523"
       ],
       "quality": "HIGH",
       "flags": []
@@ -20124,16 +20333,16 @@
       "period_start": null,
       "period_end": "2025-12-31",
       "available": true,
-      "available_from": "2026-08-06T20:19:03.000Z",
-      "filed": "2026-08-06",
+      "available_from": "2026-11-03T21:17:12.000Z",
+      "filed": "2026-11-03",
       "form": "10-Q",
-      "accession": "0001628280-26-054343",
+      "accession": "0001628280-26-069523",
       "concept": "us-gaap:StockholdersEquity",
       "source": "SEC_EDGAR_XBRL",
       "transformation": "AS_REPORTED",
       "formula_version": null,
       "inputs": [
-        "us-gaap:StockholdersEquity|USD||2025-12-31|0001628280-26-054343"
+        "us-gaap:StockholdersEquity|USD||2025-12-31|0001628280-26-069523"
       ],
       "quality": "HIGH",
       "flags": []
@@ -20188,9 +20397,23 @@
       "metric": "stockholders_equity",
       "fiscal_year": 2026,
       "fiscal_period": "Q3",
-      "value": null,
-      "available": false,
-      "reason": "MISSING_XBRL_CONCEPT",
+      "value": 372368000000.0,
+      "unit": "USD",
+      "period_start": null,
+      "period_end": "2026-09-30",
+      "available": true,
+      "available_from": "2026-11-03T21:17:12.000Z",
+      "filed": "2026-11-03",
+      "form": "10-Q",
+      "accession": "0001628280-26-069523",
+      "concept": "us-gaap:StockholdersEquity",
+      "source": "SEC_EDGAR_XBRL",
+      "transformation": "AS_REPORTED",
+      "formula_version": null,
+      "inputs": [
+        "us-gaap:StockholdersEquity|USD||2026-09-30|0001628280-26-069523"
+      ],
+      "quality": "HIGH",
       "flags": []
     },
     {
@@ -20445,16 +20668,16 @@
       "period_start": null,
       "period_end": "2025-12-31",
       "available": true,
-      "available_from": "2026-08-06T20:19:03.000Z",
-      "filed": "2026-08-06",
+      "available_from": "2026-11-03T21:17:12.000Z",
+      "filed": "2026-11-03",
       "form": "10-Q",
-      "accession": "0001628280-26-054343",
+      "accession": "0001628280-26-069523",
       "concept": "us-gaap:Assets",
       "source": "SEC_EDGAR_XBRL",
       "transformation": "AS_REPORTED",
       "formula_version": null,
       "inputs": [
-        "us-gaap:Assets|USD||2025-12-31|0001628280-26-054343"
+        "us-gaap:Assets|USD||2025-12-31|0001628280-26-069523"
       ],
       "quality": "HIGH",
       "flags": []
@@ -20799,16 +21022,16 @@
       "period_start": null,
       "period_end": "2025-09-30",
       "available": true,
-      "available_from": "2025-11-04T21:18:08.000Z",
-      "filed": "2025-11-04",
+      "available_from": "2026-11-03T21:17:12.000Z",
+      "filed": "2026-11-03",
       "form": "10-Q",
-      "accession": "0001628280-25-048859",
+      "accession": "0001628280-26-069523",
       "concept": "us-gaap:Assets",
       "source": "SEC_EDGAR_XBRL",
       "transformation": "AS_REPORTED",
       "formula_version": null,
       "inputs": [
-        "us-gaap:Assets|USD||2025-09-30|0001628280-25-048859"
+        "us-gaap:Assets|USD||2025-09-30|0001628280-26-069523"
       ],
       "quality": "HIGH",
       "flags": []
@@ -20822,16 +21045,16 @@
       "period_start": null,
       "period_end": "2025-12-31",
       "available": true,
-      "available_from": "2026-08-06T20:19:03.000Z",
-      "filed": "2026-08-06",
+      "available_from": "2026-11-03T21:17:12.000Z",
+      "filed": "2026-11-03",
       "form": "10-Q",
-      "accession": "0001628280-26-054343",
+      "accession": "0001628280-26-069523",
       "concept": "us-gaap:Assets",
       "source": "SEC_EDGAR_XBRL",
       "transformation": "AS_REPORTED",
       "formula_version": null,
       "inputs": [
-        "us-gaap:Assets|USD||2025-12-31|0001628280-26-054343"
+        "us-gaap:Assets|USD||2025-12-31|0001628280-26-069523"
       ],
       "quality": "HIGH",
       "flags": []
@@ -20886,9 +21109,23 @@
       "metric": "total_assets",
       "fiscal_year": 2026,
       "fiscal_period": "Q3",
-      "value": null,
-      "available": false,
-      "reason": "MISSING_XBRL_CONCEPT",
+      "value": 5091545000000.0,
+      "unit": "USD",
+      "period_start": null,
+      "period_end": "2026-09-30",
+      "available": true,
+      "available_from": "2026-11-03T21:17:12.000Z",
+      "filed": "2026-11-03",
+      "form": "10-Q",
+      "accession": "0001628280-26-069523",
+      "concept": "us-gaap:Assets",
+      "source": "SEC_EDGAR_XBRL",
+      "transformation": "AS_REPORTED",
+      "formula_version": null,
+      "inputs": [
+        "us-gaap:Assets|USD||2026-09-30|0001628280-26-069523"
+      ],
+      "quality": "HIGH",
       "flags": []
     },
     {
@@ -21493,16 +21730,16 @@
       "period_start": null,
       "period_end": "2025-12-31",
       "available": true,
-      "available_from": "2026-08-06T20:19:03.000Z",
-      "filed": "2026-08-06",
+      "available_from": "2026-11-03T21:17:12.000Z",
+      "filed": "2026-11-03",
       "form": "10-Q",
-      "accession": "0001628280-26-054343",
+      "accession": "0001628280-26-069523",
       "concept": "us-gaap:Liabilities",
       "source": "SEC_EDGAR_XBRL",
       "transformation": "AS_REPORTED",
       "formula_version": null,
       "inputs": [
-        "us-gaap:Liabilities|USD||2025-12-31|0001628280-26-054343"
+        "us-gaap:Liabilities|USD||2025-12-31|0001628280-26-069523"
       ],
       "quality": "HIGH",
       "flags": []
@@ -21870,16 +22107,16 @@
       "period_start": null,
       "period_end": "2025-12-31",
       "available": true,
-      "available_from": "2026-08-06T20:19:03.000Z",
-      "filed": "2026-08-06",
+      "available_from": "2026-11-03T21:17:12.000Z",
+      "filed": "2026-11-03",
       "form": "10-Q",
-      "accession": "0001628280-26-054343",
+      "accession": "0001628280-26-069523",
       "concept": "us-gaap:Liabilities",
       "source": "SEC_EDGAR_XBRL",
       "transformation": "AS_REPORTED",
       "formula_version": null,
       "inputs": [
-        "us-gaap:Liabilities|USD||2025-12-31|0001628280-26-054343"
+        "us-gaap:Liabilities|USD||2025-12-31|0001628280-26-069523"
       ],
       "quality": "HIGH",
       "flags": []
@@ -21934,9 +22171,23 @@
       "metric": "total_liabilities",
       "fiscal_year": 2026,
       "fiscal_period": "Q3",
-      "value": null,
-      "available": false,
-      "reason": "MISSING_XBRL_CONCEPT",
+      "value": 4719177000000.0,
+      "unit": "USD",
+      "period_start": null,
+      "period_end": "2026-09-30",
+      "available": true,
+      "available_from": "2026-11-03T21:17:12.000Z",
+      "filed": "2026-11-03",
+      "form": "10-Q",
+      "accession": "0001628280-26-069523",
+      "concept": "us-gaap:Liabilities",
+      "source": "SEC_EDGAR_XBRL",
+      "transformation": "AS_REPORTED",
+      "formula_version": null,
+      "inputs": [
+        "us-gaap:Liabilities|USD||2026-09-30|0001628280-26-069523"
+      ],
+      "quality": "HIGH",
       "flags": []
     },
     {
@@ -22030,7 +22281,7 @@
       "concept": null,
       "source": "VISION_UNIVERSE_DERIVED",
       "transformation": "FORMULA",
-      "formula_version": "1.2.0",
+      "formula_version": "1.5.2",
       "inputs": [
         "net_income@FY2015FY",
         "operating_cash_flow@FY2015FY",
@@ -22123,7 +22374,7 @@
       "concept": null,
       "source": "VISION_UNIVERSE_DERIVED",
       "transformation": "FORMULA",
-      "formula_version": "1.2.0",
+      "formula_version": "1.5.2",
       "inputs": [
         "net_income@FY2016FY",
         "operating_cash_flow@FY2016FY",
@@ -22216,7 +22467,7 @@
       "concept": null,
       "source": "VISION_UNIVERSE_DERIVED",
       "transformation": "FORMULA",
-      "formula_version": "1.2.0",
+      "formula_version": "1.5.2",
       "inputs": [
         "net_income@FY2017FY",
         "operating_cash_flow@FY2017FY",
@@ -22309,7 +22560,7 @@
       "concept": null,
       "source": "VISION_UNIVERSE_DERIVED",
       "transformation": "FORMULA",
-      "formula_version": "1.2.0",
+      "formula_version": "1.5.2",
       "inputs": [
         "net_income@FY2018FY",
         "operating_cash_flow@FY2018FY",
@@ -22402,7 +22653,7 @@
       "concept": null,
       "source": "VISION_UNIVERSE_DERIVED",
       "transformation": "FORMULA",
-      "formula_version": "1.2.0",
+      "formula_version": "1.5.2",
       "inputs": [
         "net_income@FY2019FY",
         "operating_cash_flow@FY2019FY",
@@ -22495,7 +22746,7 @@
       "concept": null,
       "source": "VISION_UNIVERSE_DERIVED",
       "transformation": "FORMULA",
-      "formula_version": "1.2.0",
+      "formula_version": "1.5.2",
       "inputs": [
         "net_income@FY2020FY",
         "operating_cash_flow@FY2020FY",
@@ -22588,7 +22839,7 @@
       "concept": null,
       "source": "VISION_UNIVERSE_DERIVED",
       "transformation": "FORMULA",
-      "formula_version": "1.2.0",
+      "formula_version": "1.5.2",
       "inputs": [
         "net_income@FY2021FY",
         "operating_cash_flow@FY2021FY",
@@ -22681,7 +22932,7 @@
       "concept": null,
       "source": "VISION_UNIVERSE_DERIVED",
       "transformation": "FORMULA",
-      "formula_version": "1.2.0",
+      "formula_version": "1.5.2",
       "inputs": [
         "net_income@FY2022FY",
         "operating_cash_flow@FY2022FY",
@@ -22774,7 +23025,7 @@
       "concept": null,
       "source": "VISION_UNIVERSE_DERIVED",
       "transformation": "FORMULA",
-      "formula_version": "1.2.0",
+      "formula_version": "1.5.2",
       "inputs": [
         "net_income@FY2023FY",
         "operating_cash_flow@FY2023FY",
@@ -22867,7 +23118,7 @@
       "concept": null,
       "source": "VISION_UNIVERSE_DERIVED",
       "transformation": "FORMULA",
-      "formula_version": "1.2.0",
+      "formula_version": "1.5.2",
       "inputs": [
         "net_income@FY2024FY",
         "operating_cash_flow@FY2024FY",
@@ -22953,14 +23204,14 @@
       "period_start": "2025-01-01",
       "period_end": "2025-12-31",
       "available": true,
-      "available_from": "2026-08-06T20:19:03.000Z",
-      "filed": "2026-08-06",
+      "available_from": "2026-11-03T21:17:12.000Z",
+      "filed": "2026-11-03",
       "form": "10-Q",
-      "accession": "0001628280-26-054343",
+      "accession": "0001628280-26-069523",
       "concept": null,
       "source": "VISION_UNIVERSE_DERIVED",
       "transformation": "FORMULA",
-      "formula_version": "1.2.0",
+      "formula_version": "1.5.2",
       "inputs": [
         "net_income@FY2025FY",
         "operating_cash_flow@FY2025FY",
@@ -23130,7 +23381,7 @@
       "concept": null,
       "source": "VISION_UNIVERSE_DERIVED",
       "transformation": "FORMULA",
-      "formula_version": "1.2.0",
+      "formula_version": "1.5.2",
       "inputs": [
         "net_income@FY2022Q1",
         "operating_cash_flow@FY2022Q1",
@@ -23223,7 +23474,7 @@
       "concept": null,
       "source": "VISION_UNIVERSE_DERIVED",
       "transformation": "FORMULA",
-      "formula_version": "1.2.0",
+      "formula_version": "1.5.2",
       "inputs": [
         "net_income@FY2022Q2",
         "operating_cash_flow@FY2022Q2",
@@ -23316,7 +23567,7 @@
       "concept": null,
       "source": "VISION_UNIVERSE_DERIVED",
       "transformation": "FORMULA",
-      "formula_version": "1.2.0",
+      "formula_version": "1.5.2",
       "inputs": [
         "net_income@FY2022Q3",
         "operating_cash_flow@FY2022Q3",
@@ -23409,7 +23660,7 @@
       "concept": null,
       "source": "VISION_UNIVERSE_DERIVED",
       "transformation": "FORMULA",
-      "formula_version": "1.2.0",
+      "formula_version": "1.5.2",
       "inputs": [
         "net_income@FY2022Q4",
         "operating_cash_flow@FY2022Q4",
@@ -23502,7 +23753,7 @@
       "concept": null,
       "source": "VISION_UNIVERSE_DERIVED",
       "transformation": "FORMULA",
-      "formula_version": "1.2.0",
+      "formula_version": "1.5.2",
       "inputs": [
         "net_income@FY2023Q1",
         "operating_cash_flow@FY2023Q1",
@@ -23595,7 +23846,7 @@
       "concept": null,
       "source": "VISION_UNIVERSE_DERIVED",
       "transformation": "FORMULA",
-      "formula_version": "1.2.0",
+      "formula_version": "1.5.2",
       "inputs": [
         "net_income@FY2023Q2",
         "operating_cash_flow@FY2023Q2",
@@ -23688,7 +23939,7 @@
       "concept": null,
       "source": "VISION_UNIVERSE_DERIVED",
       "transformation": "FORMULA",
-      "formula_version": "1.2.0",
+      "formula_version": "1.5.2",
       "inputs": [
         "net_income@FY2023Q3",
         "operating_cash_flow@FY2023Q3",
@@ -23781,7 +24032,7 @@
       "concept": null,
       "source": "VISION_UNIVERSE_DERIVED",
       "transformation": "FORMULA",
-      "formula_version": "1.2.0",
+      "formula_version": "1.5.2",
       "inputs": [
         "net_income@FY2023Q4",
         "operating_cash_flow@FY2023Q4",
@@ -23874,7 +24125,7 @@
       "concept": null,
       "source": "VISION_UNIVERSE_DERIVED",
       "transformation": "FORMULA",
-      "formula_version": "1.2.0",
+      "formula_version": "1.5.2",
       "inputs": [
         "net_income@FY2024Q1",
         "operating_cash_flow@FY2024Q1",
@@ -23967,7 +24218,7 @@
       "concept": null,
       "source": "VISION_UNIVERSE_DERIVED",
       "transformation": "FORMULA",
-      "formula_version": "1.2.0",
+      "formula_version": "1.5.2",
       "inputs": [
         "net_income@FY2024Q2",
         "operating_cash_flow@FY2024Q2",
@@ -24060,7 +24311,7 @@
       "concept": null,
       "source": "VISION_UNIVERSE_DERIVED",
       "transformation": "FORMULA",
-      "formula_version": "1.2.0",
+      "formula_version": "1.5.2",
       "inputs": [
         "net_income@FY2024Q3",
         "operating_cash_flow@FY2024Q3",
@@ -24153,7 +24404,7 @@
       "concept": null,
       "source": "VISION_UNIVERSE_DERIVED",
       "transformation": "FORMULA",
-      "formula_version": "1.2.0",
+      "formula_version": "1.5.2",
       "inputs": [
         "net_income@FY2024Q4",
         "operating_cash_flow@FY2024Q4",
@@ -24246,7 +24497,7 @@
       "concept": null,
       "source": "VISION_UNIVERSE_DERIVED",
       "transformation": "FORMULA",
-      "formula_version": "1.2.0",
+      "formula_version": "1.5.2",
       "inputs": [
         "net_income@FY2025Q1",
         "operating_cash_flow@FY2025Q1",
@@ -24339,7 +24590,7 @@
       "concept": null,
       "source": "VISION_UNIVERSE_DERIVED",
       "transformation": "FORMULA",
-      "formula_version": "1.2.0",
+      "formula_version": "1.5.2",
       "inputs": [
         "net_income@FY2025Q2",
         "operating_cash_flow@FY2025Q2",
@@ -24425,14 +24676,14 @@
       "period_start": "2025-07-01",
       "period_end": "2025-09-30",
       "available": true,
-      "available_from": "2026-08-06T20:19:03.000Z",
-      "filed": "2026-08-06",
+      "available_from": "2026-11-03T21:17:12.000Z",
+      "filed": "2026-11-03",
       "form": "10-Q",
-      "accession": "0001628280-26-054343",
+      "accession": "0001628280-26-069523",
       "concept": null,
       "source": "VISION_UNIVERSE_DERIVED",
       "transformation": "FORMULA",
-      "formula_version": "1.2.0",
+      "formula_version": "1.5.2",
       "inputs": [
         "net_income@FY2025Q3",
         "operating_cash_flow@FY2025Q3",
@@ -24518,14 +24769,14 @@
       "period_start": "2025-01-01",
       "period_end": "2025-12-31",
       "available": true,
-      "available_from": "2026-08-06T20:19:03.000Z",
-      "filed": "2026-08-06",
+      "available_from": "2026-11-03T21:17:12.000Z",
+      "filed": "2026-11-03",
       "form": "10-Q",
-      "accession": "0001628280-26-054343",
+      "accession": "0001628280-26-069523",
       "concept": null,
       "source": "VISION_UNIVERSE_DERIVED",
       "transformation": "FORMULA",
-      "formula_version": "1.2.0",
+      "formula_version": "1.5.2",
       "inputs": [
         "net_income@FY2025Q4",
         "operating_cash_flow@FY2025Q4",
@@ -24618,7 +24869,7 @@
       "concept": null,
       "source": "VISION_UNIVERSE_DERIVED",
       "transformation": "FORMULA",
-      "formula_version": "1.2.0",
+      "formula_version": "1.5.2",
       "inputs": [
         "net_income@FY2026Q1",
         "operating_cash_flow@FY2026Q1",
@@ -24711,7 +24962,7 @@
       "concept": null,
       "source": "VISION_UNIVERSE_DERIVED",
       "transformation": "FORMULA",
-      "formula_version": "1.2.0",
+      "formula_version": "1.5.2",
       "inputs": [
         "net_income@FY2026Q2",
         "operating_cash_flow@FY2026Q2",
@@ -24752,7 +25003,7 @@
       "available": false,
       "reason": "MISSING_INPUT",
       "flags": [
-        "MISSING:operating_cash_flow"
+        "MISSING:capital_expenditures"
       ]
     },
     {
@@ -24792,11 +25043,27 @@
       "metric": "accruals",
       "fiscal_year": 2026,
       "fiscal_period": "Q3",
-      "value": null,
-      "available": false,
-      "reason": "MISSING_INPUT",
+      "value": -0.003506990510738882,
+      "unit": "ratio",
+      "period_start": "2026-07-01",
+      "period_end": "2026-09-30",
+      "available": true,
+      "available_from": "2026-11-03T21:17:12.000Z",
+      "filed": "2026-11-03",
+      "form": "10-Q",
+      "accession": "0001628280-26-069523",
+      "concept": null,
+      "source": "VISION_UNIVERSE_DERIVED",
+      "transformation": "FORMULA",
+      "formula_version": "1.5.2",
+      "inputs": [
+        "net_income@FY2026Q3",
+        "operating_cash_flow@FY2026Q3",
+        "total_assets@FY2026Q3"
+      ],
+      "quality": "MEDIUM",
       "flags": [
-        "MISSING:net_income"
+        "FORMULA:(net_income - operating_cash_flow) / total_assets"
       ]
     },
     {
