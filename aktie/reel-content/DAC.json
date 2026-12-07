@@ -1,0 +1,48 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "DAC",
+  "stand": "2026-12-06",
+  "hook": "Eine Reederei, die ihre Schiffe nur *vermietet* und selbst keine Fracht fährt.",
+  "satz": "Ein griechischer Schiffseigner, der Containerschiffe für Jahre an große Linienreedereien verchartert und zusätzlich Massengutfrachter betreibt.",
+  "karte": "Vermieter von Containerschiffen",
+  "bausteine": [
+    { "icon": "box", "name": "Container" },
+    { "icon": "cal", "name": "Charter" },
+    { "icon": "factory", "name": "Massengut" }
+  ],
+  "segmente": {
+    "gj": 2025,
+    "einheit": "Mio. $",
+    "items": [
+      { "name": "Containerschiffe", "icon": "box", "umsatz": 955.4, "gewinn": 460.9, "text": "Rund 75 Containerschiffe auf langen Charterverträgen. 955,4 Mio. $ Umsatz, 460,9 Mio. $ Nettogewinn." },
+      { "name": "Massengutfrachter", "icon": "factory", "umsatz": 87.0, "gewinn": 3.4, "text": "Capesize-Schiffe für Erz und Kohle. 87,0 Mio. $ Umsatz, 3,4 Mio. $ Nettogewinn." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent des Umsatzes kommen von Containerschiffen?",
+    "antwort": 92,
+    "einheit": "%",
+    "text": "955,4 von 1.042,5 Mio. $ Umsatz kamen 2025 aus der Vercharterung von Containerschiffen."
+  },
+  "staerken": [
+    { "icon": "cal", "titel": "Lange Verträge", "kurz": "Rund 4,3 Mrd. $ vertraglich gesichert.", "text": "Laut Mitteilung vom Februar 2026 waren rund 4,3 Mrd. $ Charterumsatz vertraglich vereinbart, die Restlaufzeit lag im Schnitt bei 4,3 Jahren." },
+    { "icon": "wallet", "titel": "Wenig Nettoschulden", "kurz": "Liquidität rund 1,4 Mrd. $.", "text": "Ende 2025 standen 1,18 Mrd. $ Schulden rund 1,4 Mrd. $ Liquidität gegenüber, die Nettoschulden lagen bei 140,5 Mio. $." },
+    { "icon": "chart", "titel": "Volle Auslastung", "kurz": "98,2 % bei Containerschiffen.", "text": "Die Containerflotte war 2025 zu 98,2 % ausgelastet. Für 2026 waren die Containerschiffe laut Unternehmen voll verchartert." }
+  ],
+  "risiken": [
+    { "icon": "loop", "titel": "Schwankende Charterraten", "kurz": "Neue Verträge zu Marktpreisen.", "text": "Laufen Verträge aus, wird zu den dann geltenden Raten neu verchartert. Containerfracht schwankt stark mit Welthandel und Schiffsangebot." },
+    { "icon": "users", "titel": "Wenige große Kunden", "kurz": "Abhängig von Linienreedereien.", "text": "Die Schiffe sind an eine überschaubare Zahl großer Linienreedereien verchartert. Gerät ein Kunde in Not, fehlen Mieteinnahmen." },
+    { "icon": "dollar", "titel": "Große Neubau-Bestellungen", "kurz": "27 Containerschiffe bestellt.", "text": "Bis 2029 sollen 27 neue Containerschiffe kommen. Sie binden viel Kapital und müssen bei Ablieferung Charterer finden, falls noch nicht vermietet." }
+  ],
+  "quiz": {
+    "frage": "Wie verdient Danaos mit seinen Containerschiffen Geld?",
+    "optionen": ["Verkauf von Frachtraum", "Vermietung der Schiffe", "Bau von Schiffen"],
+    "richtig": 1,
+    "text": "Danaos verchartert seine Schiffe an Linienreedereien, die damit selbst Fracht befördern."
+  },
+  "belege": [
+    { "titel": "Danaos: Ergebnisse viertes Quartal und Gesamtjahr 2025 (PR Newswire)", "url": "https://www.prnewswire.com/news-releases/danaos-corporation-reports-results-for-the-fourth-quarter-and-year-ended-december-31-2025-302682861.html", "abgerufen": "2026-12-06" },
+    { "titel": "Danaos Investor Relations: Pressemitteilung Gesamtjahr 2025", "url": "https://www.danaos.com/investors/press-releases/press-release-details/2026/Danaos-Corporation-Reports-Results-for-the-Fourth-Quarter-and-Year-Ended-December-31-2025/default.aspx", "abgerufen": "2026-12-06" },
+    { "titel": "gCaptain: Danaos mit 4,3 Mrd. $ Auftragsbestand", "url": "https://gcaptain.com/danaos-charts-ambitious-course-with-4-3-billion-backlog-and-lng-expansion/", "abgerufen": "2026-12-06" }
+  ]
+}
