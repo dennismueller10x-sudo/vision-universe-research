@@ -1,0 +1,49 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "SLQT",
+  "stand": "2026-12-06",
+  "hook": "Ein Versicherungsvermittler, dessen größte Sparte eine *Apotheke* ist.",
+  "satz": "Vermittelt über lizenzierte Berater Medicare- und Lebensversicherungen in den USA und liefert über die Apotheke SelectRx Medikamente.",
+  "karte": "Versicherungsmakler mit Apotheke",
+  "bausteine": [
+    { "icon": "users", "name": "Beratung" },
+    { "icon": "shield", "name": "Versicherung" },
+    { "icon": "health", "name": "Apotheke" }
+  ],
+  "segmente": {
+    "gj": 2026,
+    "einheit": "Mio. $",
+    "items": [
+      { "name": "Senioren", "icon": "shield", "umsatz": 575.9, "gewinn": 148.0, "text": "Vermittlung von Medicare-Policen. 575,9 Mio. $ Umsatz, 148,0 Mio. $ bereinigtes EBITDA." },
+      { "name": "Gesundheitsdienste", "icon": "health", "umsatz": 844.9, "gewinn": 25.5, "text": "Vor allem die Apotheke SelectRx. 844,9 Mio. $ Umsatz, 25,5 Mio. $ bereinigtes EBITDA." },
+      { "name": "Leben", "icon": "heart", "umsatz": 186.0, "gewinn": 27.0, "text": "Vermittlung von Lebensversicherungen. 186,0 Mio. $ Umsatz, 27,0 Mio. $ bereinigtes EBITDA." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Die Gesundheitsdienste bringen 52 % vom Umsatz. Wie viel % vom EBITDA der drei Sparten?",
+    "antwort": 13,
+    "einheit": "%",
+    "text": "25,5 von 200,5 Mio. $ bereinigtem Sparten-EBITDA kamen im Geschäftsjahr 2026 aus den Gesundheitsdiensten."
+  },
+  "staerken": [
+    { "icon": "pct", "titel": "Hohe Marge bei Senioren", "kurz": "26 % bereinigte EBITDA-Marge.", "text": "Die Sparte Senioren erreichte im Geschäftsjahr 2026 eine bereinigte EBITDA-Marge von 26 %, das vierte Jahr in Folge über 20 %." },
+    { "icon": "users", "titel": "Viele Policen", "kurz": "567.526 genehmigte Policen.", "text": "Im Geschäftsjahr 2026 wurden 622.939 Medicare-Advantage-Policen eingereicht und 567.526 genehmigt." },
+    { "icon": "loop", "titel": "Apotheke bindet Kunden", "kurz": "109.039 SelectRx-Mitglieder.", "text": "Die Apotheke SelectRx versorgt Kunden regelmäßig mit Medikamenten. Ende Juni 2026 hatte sie 109.039 Mitglieder." }
+  ],
+  "risiken": [
+    { "icon": "down", "titel": "Weniger Umsatz erwartet", "kurz": "1,35–1,45 Mrd. $ für 2027.", "text": "Für das Geschäftsjahr 2027 rechnet das Unternehmen mit 1,35 bis 1,45 Mrd. $ Umsatz, nach 1,62 Mrd. $ im Jahr 2026." },
+    { "icon": "pct", "titel": "Dünne Marge der Apotheke", "kurz": "Viel Umsatz, wenig Ertrag.", "text": "Die Gesundheitsdienste brachten 2026 mehr als die Hälfte des Umsatzes, aber nur 25,5 Mio. $ bereinigtes EBITDA." },
+    { "icon": "scale", "titel": "Abhängig von Medicare", "kurz": "Regeln setzt der Staat.", "text": "Ein großer Teil des Geschäfts hängt an Medicare-Policen. Ändern sich Regeln oder Provisionen der Versicherer, trifft das den Umsatz." }
+  ],
+  "quiz": {
+    "frage": "Welche Sparte bringt bei SelectQuote den meisten Umsatz?",
+    "optionen": ["Leben", "Senioren", "Gesundheitsdienste"],
+    "richtig": 2,
+    "text": "Die Gesundheitsdienste mit der Apotheke SelectRx brachten 844,9 von 1.618,5 Mio. $ Umsatz."
+  },
+  "belege": [
+    { "titel": "SelectQuote: Ergebnisse viertes Quartal Geschäftsjahr 2026 (Form 8-K, Pressemitteilung)", "url": "https://www.sec.gov/Archives/edgar/data/0001794783/000179478326000056/selectquoteincjune302026pr.htm", "abgerufen": "2026-12-06" },
+    { "titel": "SelectQuote: Jahresbericht Geschäftsjahr 2026 (Form 10-K)", "url": "https://www.sec.gov/Archives/edgar/data/0001794783/000179478326000057/slqt-20260630.htm", "abgerufen": "2026-12-06" },
+    { "titel": "SelectQuote Q4 earnings call highlights (Nasdaq)", "url": "https://www.nasdaq.com/articles/selectquote-q4-earnings-call-highlights", "abgerufen": "2026-12-06" }
+  ]
+}
