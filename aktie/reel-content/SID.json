@@ -1,0 +1,48 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "SID",
+  "stand": "2026-12-07",
+  "hook": "Das Stahlwerk, das sein Geld vor allem mit *Eisenerz* verdient.",
+  "satz": "CSN aus Brasilien kocht Stahl, baut Eisenerz ab, stellt Zement her und betreibt Bahn, Hafen und Kraftwerke.",
+  "karte": "Brasilianischer Stahl- und Erzkonzern",
+  "bausteine": [
+    { "icon": "factory", "name": "Stahl" },
+    { "icon": "gem", "name": "Eisenerz" },
+    { "icon": "building", "name": "Zement" }
+  ],
+  "geldquellen": {
+    "gj": 2024,
+    "items": [
+      { "name": "Stahl", "icon": "factory", "anteil": 53, "text": "Bleche und Stahlprodukte, vor allem für Brasilien. 23,2 Mrd. R$ Nettoumsatz 2024." },
+      { "name": "Bergbau (Eisenerz)", "icon": "gem", "anteil": 30, "text": "Eisenerz aus eigenen Minen, viel davon für den Export. 13,1 Mrd. R$ bereinigter Umsatz." },
+      { "name": "Zement", "icon": "building", "anteil": 11, "text": "Zement für den brasilianischen Bau. 4,8 Mrd. R$ Nettoumsatz 2024." },
+      { "name": "Logistik, Energie", "icon": "truck", "anteil": 6, "text": "Bahn, Hafen und Strom, nach Abzug interner Lieferungen zwischen den Sparten." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Stahl bringt 53 % vom Umsatz. Wie viel Prozent vom bereinigten EBITDA kam 2024 aus dem Bergbau?",
+    "antwort": 57,
+    "einheit": "%",
+    "text": "Rund 5,8 von 10,2 Mrd. R$ bereinigtem EBITDA kamen 2024 aus dem Eisenerz. Stahl brachte nur 1,6 Mrd. R$."
+  },
+  "staerken": [
+    { "icon": "gem", "titel": "Eigene Erzminen", "kurz": "Rohstoff aus eigenem Boden.", "text": "CSN fördert Eisenerz selbst. 2024 wurden rund 42,6 Mio. Tonnen verkauft, die Bergbausparte hatte eine EBITDA-Marge von etwa 44 %." },
+    { "icon": "truck", "titel": "Eigene Bahn und Hafen", "kurz": "Transport in eigener Hand.", "text": "Bahnbeteiligungen und ein eigener Hafenterminal bringen Erz und Stahl zum Kunden. Die Logistik kam 2024 auf rund 47 % EBITDA-Marge." },
+    { "icon": "building", "titel": "Zement als zweites Bein", "kurz": "Rekordmarge im Schlussquartal.", "text": "CSN verkaufte 2024 rund 13,5 Mio. Tonnen Zement. Die Sparte erreichte im vierten Quartal ihre bisher höchste EBITDA-Marge von 32,8 %." }
+  ],
+  "risiken": [
+    { "icon": "chart", "titel": "Abhängig vom Erzpreis", "kurz": "Bergbau-Umsatz 2024 minus 24 %.", "text": "Der bereinigte Umsatz im Bergbau fiel 2024 um 23,7 %. Weil der Bergbau den größten Teil des Ergebnisses liefert, schlägt der Erzpreis stark durch." },
+    { "icon": "pct", "titel": "Dünne Marge im Stahl", "kurz": "Nur 6,9 % EBITDA-Marge.", "text": "Billige Importe drücken in Brasilien auf die Stahlpreise. Die Stahlsparte kam 2024 auf eine bereinigte EBITDA-Marge von nur 6,9 %." },
+    { "icon": "down", "titel": "Verlust trotz Betriebsgewinn", "kurz": "2024 unter dem Strich im Minus.", "text": "Zinsen und Wechselkurseffekte belasten. CSN meldete für 2024 einen Nettoverlust, nach einem kleinen Gewinn im Jahr davor." }
+  ],
+  "quiz": {
+    "frage": "Welche Sparte brachte CSN 2024 den meisten Umsatz?",
+    "optionen": ["Zement", "Stahl", "Bergbau"],
+    "richtig": 1,
+    "text": "Stahl brachte gut die Hälfte des Umsatzes. Das meiste Ergebnis kam aber aus dem Eisenerz."
+  },
+  "belege": [
+    { "titel": "CSN: Ergebnisse 4. Quartal und Gesamtjahr 2024 (Form 6-K, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1049659/000129281425000842/sidpr4q24_6k.htm", "abgerufen": "2026-12-07" },
+    { "titel": "SteelOrbis: CSN reported a net loss for 2024", "url": "https://www.steelorbis.com/steel-news/latest-news/csn-reported-a-net-loss-for-2024-1383118.htm", "abgerufen": "2026-12-07" }
+  ]
+}
