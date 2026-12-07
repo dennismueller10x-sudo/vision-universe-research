@@ -1,0 +1,39 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "PCLA",
+  "stand": "2026-12-07",
+  "hook": "WLAN für große Flächen, fast ohne ein *Kabel* zu verlegen.",
+  "satz": "Ein japanischer Anbieter von Mesh-WLAN für Firmen: Zugangspunkte, die sich per Funk statt per Kabel verbinden, dazu eine Cloud zur Überwachung.",
+  "karte": "Funknetze aus Japan",
+  "bausteine": [
+    { "icon": "antenna", "name": "WLAN-Geräte" },
+    { "icon": "cloud", "name": "Cloud-Dienst" },
+    { "icon": "key", "name": "Patente" }
+  ],
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent vom Umsatz im Geschäftsjahr bis September 2025 kamen aus dem Verkauf der WLAN-Geräte?",
+    "antwort": 82,
+    "einheit": "%",
+    "text": "447 von 545 Mio. Yen Umsatz kamen aus den Mesh-Zugangspunkten PCWL, also 82,1 %. Cloud, Wartung und Sonstiges brachten den Rest."
+  },
+  "staerken": [
+    { "icon": "antenna", "titel": "Eigene Funktechnik", "kurz": "Zugangspunkte verbinden sich per Funk.", "text": "Die eigene Software PBE verknüpft viele WLAN-Zugangspunkte per Funk zu einer Kette. So lassen sich große Flächen ohne aufwendige Verkabelung versorgen." },
+    { "icon": "key", "titel": "Viele Patente", "kurz": "Patente in Japan, USA, Europa, China.", "text": "Die Firma hält oder lizenziert 22 Patente in Japan, 12 in den USA, sieben in Europa und weitere in China, Taiwan und Australien. Sie lizenziert die Technik auch an Hersteller." },
+    { "icon": "cloud", "titel": "Cloud zur Überwachung", "kurz": "PicoManager zeigt die Netzqualität.", "text": "Mit dem Abo-Dienst PicoManager sehen Kunden Verbindung und Datenverkehr jedes Zugangspunkts. Kunden können darauf auch eigene Software installieren." }
+  ],
+  "risiken": [
+    { "icon": "down", "titel": "Verluste und Geldbedarf", "kurz": "Prüfer zweifelt am Fortbestand.", "text": "Im Geschäftsjahr bis September 2025 lag der Nettoverlust bei 626 Mio. Yen, mehr als der Umsatz von 545 Mio. Yen. Die Firma braucht neues Kapital." },
+    { "icon": "chip", "titel": "Abhängig von WLAN-Chips", "kurz": "Fehlen Chips, stockt der Verkauf.", "text": "Die Hersteller dürfen nur die von PicoCELA vorgegebenen Chips verbauen. Engpässe bei diesen Chips haben Lieferungen und Umsatz schon verzögert." },
+    { "icon": "pin", "titel": "Nur Japan", "kurz": "Das ganze Geschäft liegt in Japan.", "text": "Die Firma ist bislang nur in Japan tätig. Der Umsatz fiel im Geschäftsjahr 2025 um rund 31 % auf 545 Mio. Yen und schwankt stark." }
+  ],
+  "quiz": {
+    "frage": "Wie verbinden sich die WLAN-Zugangspunkte von PicoCELA untereinander?",
+    "optionen": ["Per Glasfaser", "Per Funk", "Per Stromkabel"],
+    "richtig": 1,
+    "text": "Die Geräte bilden ein Mesh-Netz: Nur ein Gerät hängt am Kabel, die anderen sind per Funk verbunden."
+  },
+  "belege": [
+    { "titel": "PicoCELA: Jahresbericht Form 20-F für das Geschäftsjahr bis 30.09.2025 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/2018462/000149315226006698/form20-f.htm", "abgerufen": "2026-12-07" },
+    { "titel": "SEC EDGAR: Einreichungen von PicoCELA", "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002018462&type=20-F", "abgerufen": "2026-12-07" }
+  ]
+}

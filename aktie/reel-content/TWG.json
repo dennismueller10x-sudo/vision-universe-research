@@ -1,0 +1,47 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "TWG",
+  "stand": "2026-12-07",
+  "hook": "Gestartet mit *Kaviar*, heute kommt das meiste Geld aus Wein.",
+  "satz": "Top Wealth aus Hongkong handelt mit Kaviar, Wein und Nahrungsergänzung und verkauft an wenige Großhändler aus der Gastronomie.",
+  "karte": "Luxus-Lebensmittelhandel Hongkong",
+  "bausteine": [
+    { "icon": "food", "name": "Kaviar" },
+    { "icon": "drop", "name": "Wein" },
+    { "icon": "health", "name": "Ergänzung" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Wein", "icon": "drop", "anteil": 66, "text": "Weinhandel, 2025 neu als Geschäftszweig: 6,0 Mio. $." },
+      { "name": "Kaviar", "icon": "food", "anteil": 18, "text": "Kaviar von einer Störfarm in China: 1,63 Mio. $, 66 % weniger als 2024." },
+      { "name": "Nahrungsergänzung", "icon": "health", "anteil": 16, "text": "Handel mit Nahrungsergänzungsmitteln, 2025 neu: 1,5 Mio. $." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent des Umsatzes brachten 2025 die fünf größten Kunden?",
+    "antwort": 100,
+    "einheit": "%",
+    "text": "Die fünf größten Kunden, alle Großhändler, standen 2025 für 100 % des Umsatzes."
+  },
+  "staerken": [
+    { "icon": "up", "titel": "Umsatz fast verdoppelt", "kurz": "9,13 Mio. $ in 2025.", "text": "Durch den neuen Handel mit Wein und Nahrungsergänzung stieg der Umsatz 2025 um 92 % von 4,75 auf 9,13 Mio. $." },
+    { "icon": "coin", "titel": "Wieder Gewinn", "kurz": "3,19 Mio. $ Gewinn.", "text": "Nach 2,02 Mio. $ Verlust im Jahr 2024 erzielte Top Wealth 2025 einen Gewinn von 3,19 Mio. $." },
+    { "icon": "gem", "titel": "Luxusprodukte", "kurz": "Kaviar und Wein für Feinkost.", "text": "Die Firma liefert Premiumprodukte an Großhändler für Restaurants und Feinkost, vor allem in Hongkong." }
+  ],
+  "risiken": [
+    { "icon": "users", "titel": "Sehr wenige Kunden", "kurz": "Fünf Kunden, 100 % Umsatz.", "text": "Fünf Großhändler brachten 2025 den gesamten Umsatz. Bestellt einer nicht mehr, fehlt sofort ein großer Teil." },
+    { "icon": "pin", "titel": "Ein Kaviar-Lieferant", "kurz": "Störfarm in China.", "text": "Der Kaviar kommt aus China, lange von einer einzigen Störfarm. Seit 2025 sucht die Firma weitere Lieferanten; Ausfälle träfen sie direkt." },
+    { "icon": "key", "titel": "Ein Großaktionär", "kurz": "Chef hält die Stimmenmehrheit.", "text": "Chef und Verwaltungsratschef Wong kontrolliert die Mehrheit der Stimmrechte. Die Firma nutzt deshalb Ausnahmen von Nasdaq-Regeln." }
+  ],
+  "quiz": {
+    "frage": "Welches Produkt brachte Top Wealth 2025 den meisten Umsatz?",
+    "optionen": ["Kaviar", "Wein", "Nahrungsergänzung"],
+    "richtig": 1,
+    "text": "Wein brachte 6,0 von 9,13 Mio. $ Umsatz. Kaviar, das frühere Kerngeschäft, nur 1,63 Mio. $."
+  },
+  "belege": [
+    { "titel": "Top Wealth Group Holding: Jahresbericht Form 20-F für 2025 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1978057/000121390026057962/ea0288319-20f_top.htm", "abgerufen": "2026-12-07" },
+    { "titel": "SEC EDGAR: Veröffentlichungen von Top Wealth Group", "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001978057&type=20-F", "abgerufen": "2026-12-07" }
+  ]
+}

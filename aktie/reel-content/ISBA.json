@@ -1,0 +1,48 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "ISBA",
+  "stand": "2026-12-07",
+  "hook": "Eine Bank aus Michigan, die es seit *1903* gibt.",
+  "satz": "Regionalbank aus Mt. Pleasant in Michigan, die in acht Landkreisen Kredite vergibt, Einlagen verwaltet und Vermögen betreut.",
+  "karte": "Regionalbank in Mittel-Michigan",
+  "bausteine": [
+    { "icon": "bank", "name": "Kredite" },
+    { "icon": "wallet", "name": "Einlagen" },
+    { "icon": "chart", "name": "Vermögen" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Zinsüberschuss", "icon": "pct", "anteil": 80, "text": "Zinsen aus Krediten und Anlagen minus Zinsen für Einlagen: 62,5 Mio. $ im Jahr 2025." },
+      { "name": "Vermögensverwaltung", "icon": "chart", "anteil": 5, "text": "Gebühren von Isabella Wealth, das 707 Mio. $ betreut: 4,2 Mio. $." },
+      { "name": "Übrige Erträge", "icon": "card", "anteil": 15, "text": "Weitere Erträge ohne Zinsen außerhalb der Vermögensverwaltung: 11,8 Mio. $." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent der Erträge kamen 2025 aus dem Zinsgeschäft?",
+    "antwort": 80,
+    "einheit": "%",
+    "text": "62,5 Mio. $ Zinsüberschuss gegenüber 16,0 Mio. $ übrigen Erträgen: rund 80 % aus Zinsen."
+  },
+  "staerken": [
+    { "icon": "up", "titel": "Gewinn deutlich gestiegen", "kurz": "18,9 Mio. $, plus 36 %.", "text": "Der Gewinn stieg 2025 von 13,9 auf 18,9 Mio. $, das sind 2,56 $ je Aktie." },
+    { "icon": "pct", "titel": "Bessere Zinsspanne", "kurz": "3,16 % statt 2,90 %.", "text": "Die Nettozinsmarge stieg 2025 auf 3,16 %. Die Bank verdient je Dollar Kredit also mehr als im Vorjahr." },
+    { "icon": "building", "titel": "Wachstum durch Übernahme", "kurz": "Grand River Commerce soll dazukommen.", "text": "Im Juni 2026 wurde die Übernahme von Grand River Commerce vereinbart, Wert rund 52 bis 55 Mio. $, zu 35 % in bar und 65 % in Aktien." }
+  ],
+  "risiken": [
+    { "icon": "pin", "titel": "Eine Region", "kurz": "Acht Landkreise in Michigan.", "text": "Das Geschäft konzentriert sich auf Mittel-Michigan. Geht es der Wirtschaft dort schlecht, trifft das Kredite und Einlagen zugleich." },
+    { "icon": "pct", "titel": "Abhängig von Zinsen", "kurz": "80 % der Erträge aus Zinsen.", "text": "Ändern sich die Marktzinsen, verschiebt sich die Spanne zwischen Kredit- und Einlagenzins und damit der größte Teil der Erträge." },
+    { "icon": "users", "titel": "Übernahme muss gelingen", "kurz": "Zwei Banken werden eins.", "text": "Systeme, Kunden und Mitarbeiter von Grand River müssen eingegliedert werden. Das kostet Zeit und Geld und kann Kunden verunsichern." }
+  ],
+  "quiz": {
+    "frage": "Wie viel Geld lag Ende 2025 als Einlagen bei Isabella Bank?",
+    "optionen": ["18 Mio. $", "1,8 Mrd. $", "18 Mrd. $"],
+    "richtig": 1,
+    "text": "Die Einlagen lagen bei 1,8 Mrd. $, die Bilanzsumme bei 2,2 Mrd. $ und die Kredite bei 1,5 Mrd. $."
+  },
+  "belege": [
+    { "titel": "Isabella Bank: Ergebnis viertes Quartal und Gesamtjahr 2025 (Form 8-K)", "url": "https://www.sec.gov/Archives/edgar/data/842517/000084251726000027/earningsrelease_20251231xe.htm", "abgerufen": "2026-12-07" },
+    { "titel": "Isabella Bank: Übernahme von Grand River Commerce (Form S-4/A)", "url": "https://www.sec.gov/Archives/edgar/data/0000842517/000110465926092090/tm2621180-8_s4a.htm", "abgerufen": "2026-12-07" },
+    { "titel": "Isabella Bank Corporation reports fourth quarter and 2025 annual earnings", "url": "https://finviz.com/news/302138/isabella-bank-corporation-reports-fourth-quarter-and-2025-annual-earnings", "abgerufen": "2026-12-07" }
+  ]
+}

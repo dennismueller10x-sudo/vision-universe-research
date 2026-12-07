@@ -1,0 +1,47 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "MSAI",
+  "stand": "2026-12-07",
+  "hook": "Wärmebild-Sensoren, die Maschinenschäden *vor* dem Ausfall erkennen sollen.",
+  "satz": "Verbindet Wärmebild-, Kamera- und Akustiksensoren mit einer Cloud-Software, die Anlagen überwacht und Störungen früh meldet.",
+  "karte": "Sensoren plus Wartungssoftware",
+  "bausteine": [
+    { "icon": "eye", "name": "Sensoren" },
+    { "icon": "cloud", "name": "Software" },
+    { "icon": "gear", "name": "Wartung" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Hardware", "icon": "chip", "anteil": 58, "text": "Wärmebildkameras und andere Sensoren, die beim Kunden montiert werden." },
+      { "name": "Software", "icon": "cloud", "anteil": 34, "text": "Abos für die Plattform MSAI Connect. 2025 um 88 % gewachsen." },
+      { "name": "Dienstleistungen", "icon": "gear", "anteil": 8, "text": "Installation, Einrichtung und Betreuung." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel vom Umsatz 2025 kam von einem einzigen Kunden?",
+    "antwort": 36,
+    "einheit": "%",
+    "text": "Ein Kunde aus Vertrieb und Logistik brachte 2025 36 % des Umsatzes."
+  },
+  "staerken": [
+    { "icon": "up", "titel": "Software wächst", "kurz": "Software-Umsatz 2025 +88 %.", "text": "Der Software-Umsatz stieg 2025 auf 1,9 Mio. $ von 1,0 Mio. $. Abos laufen über mehrere Jahre und bringen wiederkehrende Einnahmen." },
+    { "icon": "antenna", "titel": "Mehr verbundene Sensoren", "kurz": "Rund 730 statt 460 Sensoren.", "text": "Ende 2025 waren rund 730 Sensoren mit MSAI Connect verbunden, 59 % mehr als ein Jahr zuvor." },
+    { "icon": "factory", "titel": "Pilotprojekte mit Großen", "kurz": "Zwei der drei großen US-Autobauer.", "text": "MSAI testet mit zwei der drei großen US-Autobauer die Überwachung von Batteriepaketen. Anfang 2026 kam ein erster Pilot in einem US-Rechenzentrum dazu." }
+  ],
+  "risiken": [
+    { "icon": "down", "titel": "Hohe Verluste", "kurz": "12,0 Mio. $ operativer Verlust.", "text": "2025 standen 5,6 Mio. $ Umsatz einem operativen Verlust von 12,0 Mio. $ gegenüber. Der Umsatz sank von 7,4 Mio. $ im Vorjahr." },
+    { "icon": "users", "titel": "Wenige große Kunden", "kurz": "Top 3 bringen 46 % des Umsatzes.", "text": "Die drei größten Kunden brachten 2025 rund 46 % des Umsatzes. Fällt einer weg, sinkt der Umsatz deutlich." },
+    { "icon": "pct", "titel": "Verwässerung", "kurz": "Neue Aktien für frisches Geld.", "text": "Im Oktober und November 2025 holte MSAI Geld über neue Aktien. Weitere Kapitalerhöhungen würden den Anteil bestehender Aktionäre verringern." }
+  ],
+  "quiz": {
+    "frage": "Woraus kam 2025 der größte Umsatzanteil?",
+    "optionen": ["Hardware", "Software-Abos", "Dienstleistungen"],
+    "richtig": 0,
+    "text": "Hardware brachte 3,2 von 5,6 Mio. $ Umsatz, Software 1,9 Mio. $."
+  },
+  "belege": [
+    { "titel": "MultiSensor AI Holdings: Jahresbericht 2025 (Form 10-K)", "url": "https://www.sec.gov/Archives/edgar/data/1863990/000110465926032148/msai-20251231x10k.htm", "abgerufen": "2026-12-07" },
+    { "titel": "MultiSensor AI Holdings: Mitteilung zu den Ergebnissen 2025 (Form 8-K)", "url": "https://www.sec.gov/Archives/edgar/data/1863990/000110465926032178/msai-20260319x8k.htm", "abgerufen": "2026-12-07" }
+  ]
+}

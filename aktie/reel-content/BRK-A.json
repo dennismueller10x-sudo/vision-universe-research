@@ -1,0 +1,51 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "BRK-A",
+  "stand": "2026-12-06",
+  "hook": "Ein Versicherer, dem eine *Eisenbahn* und ein Stromnetz gehören.",
+  "satz": "Eine Holding aus Omaha: Versicherungen wie GEICO, die Güterbahn BNSF, Energieversorger, Dutzende Industrie- und Handelsfirmen und ein großes Aktiendepot.",
+  "karte": "Holding mit Versicherungskern",
+  "bausteine": [
+    { "icon": "shield", "name": "Versicherung" },
+    { "icon": "factory", "name": "Firmen" },
+    { "icon": "chart", "name": "Geldanlage" }
+  ],
+  "segmente": {
+    "gj": 2025,
+    "einheit": "Mrd. $",
+    "items": [
+      { "name": "Handel und Dienste", "icon": "store", "umsatz": 135.8, "gewinn": 4.9, "text": "Großhändler McLane, Raststätten Pilot, Autohäuser, NetJets und mehr. 135,8 Mrd. $ Umsatz, 4,9 Mrd. $ Vorsteuergewinn." },
+      { "name": "Versicherung", "icon": "shield", "umsatz": 104.2, "gewinn": 24.7, "text": "GEICO, Erst- und Rückversicherung samt Anlageerträgen. 104,2 Mrd. $ Erträge, 24,7 Mrd. $ Vorsteuergewinn." },
+      { "name": "Industrie", "icon": "factory", "umsatz": 78.5, "gewinn": 12.6, "text": "Industrie-, Bau- und Konsumgüterhersteller. 78,5 Mrd. $ Umsatz, 12,6 Mrd. $ Vorsteuergewinn." },
+      { "name": "Energie (BHE)", "icon": "bolt", "umsatz": 26.3, "gewinn": 2.3, "text": "Stromversorger, Pipelines und ein Immobilienmakler. 26,3 Mrd. $ Umsatz, 2,3 Mrd. $ Vorsteuergewinn." },
+      { "name": "Güterbahn BNSF", "icon": "truck", "umsatz": 23.5, "gewinn": 7.2, "text": "Eines der großen Güterbahnnetze Nordamerikas. 23,5 Mrd. $ Umsatz, 7,2 Mrd. $ Vorsteuergewinn." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Berkshire gilt als Versicherungskonzern. Wie viel Prozent der Erträge kommen aus der Versicherung?",
+    "antwort": 28,
+    "einheit": "%",
+    "text": "104,2 von 371,4 Mrd. $ kamen 2025 aus der Versicherung, also rund 28 %."
+  },
+  "staerken": [
+    { "icon": "coin", "titel": "Geld der Versicherten", "kurz": "176 Mrd. $ zum Anlegen.", "text": "Prämien kommen sofort, Schäden werden später bezahlt. Dieses Geld (Float) lag Ende 2025 bei 176 Mrd. $ und kann in der Zwischenzeit für Berkshire angelegt werden." },
+    { "icon": "wallet", "titel": "Sehr hohe Barreserve", "kurz": "369 Mrd. $ in Bargeld und Kurzläufern.", "text": "Ende 2025 hielt Berkshire 369 Mrd. $ in Bargeld und kurzlaufenden US-Staatspapieren. Das macht den Konzern unabhängig von Banken und Kapitalmarkt." },
+    { "icon": "scale", "titel": "Viele Standbeine", "kurz": "Bahn, Strom, Industrie, Handel.", "text": "Die Gewinne kommen aus sehr unterschiedlichen Branchen. Läuft eine schwach, gleichen andere das oft aus. 2025 verdienten die Betriebe zusammen 51,7 Mrd. $ vor Steuern." }
+  ],
+  "risiken": [
+    { "icon": "users", "titel": "Wechsel an der Spitze", "kurz": "Greg Abel folgt auf Warren Buffett.", "text": "Greg Abel hat das Amt des Konzernchefs von Warren Buffett übernommen, der Berkshire über Jahrzehnte geprägt hat. Ob Kultur und Kapitalverteilung so bleiben, zeigt sich erst mit der Zeit." },
+    { "icon": "drop", "titel": "Große Schadensfälle", "kurz": "Katastrophen treffen Rückversicherer.", "text": "Stürme, Erdbeben oder Waldbrände können Milliardenschäden auslösen. Die Stromtochter PacifiCorp ist zudem wegen Waldbränden in Oregon und Kalifornien verklagt." },
+    { "icon": "chart", "titel": "Schwankendes Aktiendepot", "kurz": "Fünf Aktien machen 65 % des Depots aus.", "text": "Kursgewinne und -verluste des Depots stehen im Gewinn. 2025 schrieb Berkshire zudem 8,3 Mrd. $ auf die Beteiligungen an Kraft Heinz und Occidental ab." }
+  ],
+  "quiz": {
+    "frage": "Welcher Bereich brachte 2025 den höchsten Vorsteuergewinn?",
+    "optionen": ["Güterbahn BNSF", "Versicherung", "Handel und Dienste"],
+    "richtig": 1,
+    "text": "Die Versicherung verdiente 24,7 Mrd. $ vor Steuern. Handel und Dienste haben den meisten Umsatz, aber nur 4,9 Mrd. $ Gewinn."
+  },
+  "belege": [
+    { "titel": "Berkshire Hathaway: Geschäftsbericht 2025 mit Form 10-K (Spartenzahlen in Anmerkung 26, Float, Barreserve)", "url": "https://www.berkshirehathaway.com/2025ar/2025ar.pdf", "abgerufen": "2026-12-06" },
+    { "titel": "sec-api.io: Finanzanalyse Berkshire Hathaway Geschäftsjahr 2025 (auf Basis der SEC-Berichte)", "url": "https://sec-api.io/insights/financial-analysis-of-berkshire-hathaway-fy2025-and-the-first-half-of-2026", "abgerufen": "2026-12-06" },
+    { "titel": "Berkshire Hathaway: Pressemitteilung zum Jahresergebnis 2025 (Barchart)", "url": "https://www.barchart.com/story/news/487480/berkshire-hathaway-inc-news-release", "abgerufen": "2026-12-06" }
+  ]
+}

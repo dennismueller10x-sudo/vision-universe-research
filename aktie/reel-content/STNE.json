@@ -1,0 +1,48 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "STNE",
+  "stand": "2026-12-07",
+  "hook": "Der Kartenleser-Anbieter verdient vor allem mit *Zinsen*.",
+  "satz": "Ein brasilianischer Zahlungsdienstleister, der kleinen Händlern Kartenterminals, Pix-Zahlungen, ein Geschäftskonto und Kredite anbietet.",
+  "karte": "Zahlungen für Brasiliens Händler",
+  "bausteine": [
+    { "icon": "card", "name": "Zahlungen" },
+    { "icon": "bank", "name": "Konto" },
+    { "icon": "coin", "name": "Kredit" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Finanzerträge", "icon": "pct", "anteil": 71, "text": "Vor allem Gebühren für vorzeitig ausgezahlte Kartenumsätze und Zinsen aus Krediten. 10,0 Mrd. R$." },
+      { "name": "Transaktionen", "icon": "card", "anteil": 18, "text": "Gebühren je Kartenzahlung und weitere Dienste. 2,5 Mrd. R$, 20 % weniger als 2024." },
+      { "name": "Abos und Terminals", "icon": "phone", "anteil": 6, "text": "Monatliche Miete für Kartenterminals und Abo-Dienste. 0,9 Mrd. R$." },
+      { "name": "Andere Finanzerträge", "icon": "wallet", "anteil": 5, "text": "Erträge aus der Anlage eigener Mittel. 0,75 Mrd. R$." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent der Erlöse kamen 2025 aus Finanzerträgen statt aus Zahlungsgebühren?",
+    "antwort": 71,
+    "einheit": "%",
+    "text": "10,0 von 14,2 Mrd. R$ Erlösen waren Finanzerträge, vor allem aus vorzeitig ausgezahlten Kartenumsätzen und Krediten."
+  },
+  "staerken": [
+    { "icon": "users", "titel": "4,8 Mio. aktive Kunden", "kurz": "Breite Basis kleiner Händler.", "text": "Ende 2025 nutzten 4,8 Millionen Geschäftskunden die Zahlungsdienste, 15 % mehr als ein Jahr zuvor. Fast alle sind kleine und mittlere Händler." },
+    { "icon": "bank", "titel": "Einlagen als Geldquelle", "kurz": "Kundengeld senkt die Finanzierungskosten.", "text": "Die Einlagen der Händler stiegen bis Ende 2025 auf 11,1 Mrd. R$. Stone nutzt sie, um die Vorauszahlungen günstiger zu finanzieren." },
+    { "icon": "loop", "titel": "Klarer Fokus nach Verkauf", "kurz": "Softwaretochter Linx verkauft.", "text": "Die Softwaresparte Linx ging für mehr als 3,0 Mrd. R$ an TOTVS. Abgeschlossen wurde der Verkauf im Februar 2026." }
+  ],
+  "risiken": [
+    { "icon": "pct", "titel": "Hohe Zinsen in Brasilien", "kurz": "Finanzierung wird teurer.", "text": "2025 kosteten Zinsen und Finanzierung netto 4,5 Mrd. R$, fast ein Drittel der Erlöse. Steigende Leitzinsen belasten das direkt." },
+    { "icon": "down", "titel": "Pix ersetzt Kartenzahlungen", "kurz": "Gebühren je Zahlung sinken.", "text": "Kunden zahlen öfter per Pix-QR-Code statt mit Debitkarte. Die Erlöse aus Transaktionen fielen 2025 um 20 %." },
+    { "icon": "shield", "titel": "Kreditausfälle", "kurz": "Ausfallquote ist gestiegen.", "text": "Das Kreditbuch hat sich 2025 auf 2,8 Mrd. R$ mehr als verdoppelt. Der Anteil der 15 bis 90 Tage überfälligen Kredite stieg auf 4,43 %." }
+  ],
+  "quiz": {
+    "frage": "Welche Softwaretochter hat StoneCo 2025 an TOTVS verkauft?",
+    "optionen": ["Linx", "Pagar.me", "Ton"],
+    "richtig": 0,
+    "text": "Linx ging für mehr als 3,0 Mrd. R$ an TOTVS. Seitdem konzentriert sich Stone auf Zahlungen und Bankdienste."
+  },
+  "belege": [
+    { "titel": "StoneCo: 4Q25 Earnings Release (Geschäftsjahr 2025)", "url": "https://api.mziq.com/mzfilemanager/v2/d/46ed7b29-1318-408a-a036-ba544e2ecccb/2d44061e-2f9f-6a24-2141-3d48209d1d4c?origin=2", "abgerufen": "2026-12-07" },
+    { "titel": "StoneCo (STNE) Q4 2025 Earnings Call Transcript", "url": "https://www.fool.com/earnings/call-transcripts/2026/03/02/stoneco-stne-q4-2025-earnings-call-transcript", "abgerufen": "2026-12-07" }
+  ]
+}

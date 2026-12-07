@@ -1,0 +1,48 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "OESX",
+  "stand": "2026-12-07",
+  "hook": "Tauscht in Lagerhallen alte Lampen gegen *LED* und baut Ladesäulen.",
+  "satz": "Orion aus Wisconsin rüstet Hallen, Läden und Büros auf sparsame LED-Beleuchtung um, wartet die Anlagen und installiert Ladesäulen für E-Autos.",
+  "karte": "LED-Umrüster mit Ladesäulen",
+  "bausteine": [
+    { "icon": "bolt", "name": "LED-Licht" },
+    { "icon": "gear", "name": "Wartung" },
+    { "icon": "car", "name": "Ladesäulen" }
+  ],
+  "segmente": {
+    "gj": 2026,
+    "einheit": "Mio. $",
+    "items": [
+      { "name": "Beleuchtung", "icon": "bolt", "umsatz": 55.9, "gewinn": 2.2, "text": "LED-Leuchten samt Planung und Einbau für Firmenkunden. 2,2 Mio. $ operativer Gewinn der Sparte." },
+      { "name": "Wartung", "icon": "gear", "umsatz": 16.0, "gewinn": 1.2, "text": "Wartung, Reparatur und Austausch von Licht und Elektrik in Filialen. 1,2 Mio. $ operativer Gewinn." },
+      { "name": "E-Ladesäulen", "icon": "car", "umsatz": 14.4, "gewinn": -0.6, "text": "Verkauf und Einbau von Ladestationen samt Software (Voltrek). 0,6 Mio. $ operativer Verlust." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent des Orion-Umsatzes kamen im Geschäftsjahr 2026 von einem einzigen Kunden?",
+    "antwort": 26,
+    "einheit": "%",
+    "text": "26,0 % des Umsatzes von 86,3 Mio. $ brachte ein einziger Kunde, ein Jahr zuvor waren es 18,1 %."
+  },
+  "staerken": [
+    { "icon": "box", "titel": "Alles aus einer Hand", "kurz": "Planung, Einbau, Förderanträge.", "text": "Orion übernimmt für große Filialketten Bestandsaufnahme, Förderanträge, Einbau und Projektsteuerung an vielen Standorten gleichzeitig." },
+    { "icon": "leaf", "titel": "Sparsame Leuchten", "kurz": "Viel Licht je Watt.", "text": "Die Leuchten sind auf hohe Effizienz (Lumen je Watt) ausgelegt. Kunden senken damit ihre Stromkosten für Beleuchtung." },
+    { "icon": "loop", "titel": "Laufende Wartungsverträge", "kurz": "Mehrjährige Verträge.", "text": "Die Wartungssparte arbeitet mit mehrjährigen Verträgen und wuchs 2026 um 5,6 %. Das bringt regelmäßigere Einnahmen als einzelne Projekte." }
+  ],
+  "risiken": [
+    { "icon": "users", "titel": "Ein Kunde, ein Viertel", "kurz": "26 % Umsatz mit einem Kunden.", "text": "Ein einzelner Kunde brachte im Geschäftsjahr 2026 mehr als ein Viertel des Umsatzes. Weniger Aufträge von ihm würden deutlich fehlen." },
+    { "icon": "scale", "titel": "Politik bei Ladesäulen", "kurz": "Förderung für E-Laden unsicher.", "text": "Die US-Regierung hat Programme für Ladeinfrastruktur ausgesetzt und zurückgenommen. Das kann die Nachfrage nach Ladesäulen bremsen." },
+    { "icon": "wallet", "titel": "Knappe Kasse", "kurz": "3,3 Mio. $ Bargeld, Verlust.", "text": "Ende März 2026 lagen 3,3 Mio. $ in der Kasse. Das Geschäftsjahr endete mit 3,2 Mio. $ Verlust." }
+  ],
+  "quiz": {
+    "frage": "Welche Orion-Sparte bringt den meisten Umsatz?",
+    "optionen": ["Beleuchtung", "Wartung", "E-Ladesäulen"],
+    "richtig": 0,
+    "text": "Die Beleuchtung brachte 55,9 von 86,3 Mio. $, also rund zwei Drittel des Umsatzes."
+  },
+  "belege": [
+    { "titel": "Orion Energy Systems: Jahresbericht Geschäftsjahr bis 31.03.2026 (Form 10-K, Segmentdaten)", "url": "https://www.sec.gov/Archives/edgar/data/1409375/000119312526257468/oesx-20260331.htm", "abgerufen": "2026-12-07" },
+    { "titel": "Orion meldet Umsatz von 86 Mio. $ im Geschäftsjahr 2026 (Pressemitteilung, 04.06.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1409375/000119312526256436/oesx-ex99_1.htm", "abgerufen": "2026-12-07" }
+  ]
+}

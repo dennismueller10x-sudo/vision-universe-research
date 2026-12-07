@@ -1,0 +1,47 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "EP",
+  "stand": "2026-12-07",
+  "hook": "Ein Ölförderer, der gezielt auf *alte* Felder mit langer Lebensdauer setzt.",
+  "satz": "Empire Petroleum aus Tulsa fördert Öl und etwas Gas aus älteren Feldern in New Mexico, North Dakota, Montana, Texas und Louisiana.",
+  "karte": "Kleiner Ölförderer in den USA",
+  "bausteine": [
+    { "icon": "drop", "name": "Öl" },
+    { "icon": "bolt", "name": "Erdgas" },
+    { "icon": "pin", "name": "Ölfelder" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Öl", "icon": "drop", "anteil": 93, "text": "Rohöl aus den eigenen Bohrungen: 31,6 Mio. $ Umsatz im Jahr 2025." },
+      { "name": "Flüssiggas (NGL)", "icon": "factory", "anteil": 5, "text": "Flüssige Gasbestandteile wie Propan, die mit dem Öl gefördert werden. 1,6 Mio. $." },
+      { "name": "Erdgas", "icon": "bolt", "anteil": 3, "text": "Begleitgas aus den Ölbohrungen. 0,9 Mio. $ Umsatz." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent vom Umsatz 2025 brachte allein das Öl?",
+    "antwort": 93,
+    "einheit": "%",
+    "text": "31,6 von 34,2 Mio. $ Umsatz kamen 2025 aus Ölverkäufen, also rund 93 %."
+  },
+  "staerken": [
+    { "icon": "clock", "titel": "Langlebige Felder", "kurz": "Förderung sinkt nur langsam.", "text": "Die Firma sucht gezielt Felder, die seit Langem fördern und deren Ausbeute nur langsam fällt. Die Felder in North Dakota liefen fünf Jahre fast gleichmäßig." },
+    { "icon": "pin", "titel": "Viele Bohrungen", "kurz": "Hunderte Quellen in fünf Staaten.", "text": "Allein in New Mexico gehören rund 709 Bohrungen dazu, in North Dakota und Montana rund 243, dazu Felder in Texas und Louisiana." },
+    { "icon": "drop", "titel": "Neue Bohrungen in Starbuck", "kurz": "13 neue Quellen in North Dakota.", "text": "Ein Bohrprogramm im Starbuck-Feld brachte 13 neue Quellen. Sie steigerten die Förderung dort im Jahr 2025." }
+  ],
+  "risiken": [
+    { "icon": "wallet", "titel": "Knappe Kasse", "kurz": "1,2 Mio. $ Bargeld Ende 2025.", "text": "Die Firma nennt selbst Zweifel, ob sie ohne neues Geld weitermachen kann. Ende 2025 lagen 1,2 Mio. $ in der Kasse, das Umlaufvermögen reichte nicht für die kurzfristigen Schulden." },
+    { "icon": "down", "titel": "Abhängig vom Ölpreis", "kurz": "93 % des Umsatzes aus Öl.", "text": "2025 sank der Umsatz mit Öl um 24 %. Fällt der Ölpreis, sinken Einnahmen und der Wert der Reserven direkt." },
+    { "icon": "users", "titel": "Wenige Abnehmer", "kurz": "3 Abnehmer nehmen zwei Drittel ab.", "text": "66 % der Verkäufe 2025 gingen an drei Käufer. Fällt einer davon weg, muss die Firma kurzfristig neue Abnehmer finden." }
+  ],
+  "quiz": {
+    "frage": "In wie vielen US-Bundesstaaten fördert Empire Petroleum?",
+    "optionen": ["Zwei", "Fünf", "Zehn"],
+    "richtig": 1,
+    "text": "New Mexico, North Dakota, Montana, Texas und Louisiana. Der Sitz der Firma ist in Tulsa, Oklahoma."
+  },
+  "belege": [
+    { "titel": "Empire Petroleum: Jahresbericht 2025 (Form 10-K, Umsatz nach Produkt, Felder, Risiken)", "url": "https://www.sec.gov/Archives/edgar/data/887396/000110465926027675/ep-20251231x10k.htm", "abgerufen": "2026-12-07" },
+    { "titel": "Empire Petroleum: Quartalsbericht zum 30.09.2026 (Form 10-Q)", "url": "https://www.sec.gov/Archives/edgar/data/887396/000110465926127075/ep-20260930x10q.htm", "abgerufen": "2026-12-07" }
+  ]
+}

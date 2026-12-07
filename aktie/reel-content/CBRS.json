@@ -1,0 +1,48 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "CBRS",
+  "stand": "2026-12-07",
+  "hook": "Ein KI-Chip so groß wie eine ganze *Siliziumscheibe*.",
+  "satz": "Cerebras baut riesige KI-Chips aus einer ganzen Siliziumscheibe und vermietet ihre Rechenleistung auch als Cloud-Dienst.",
+  "karte": "KI-Rechner aus einem Riesenchip",
+  "bausteine": [
+    { "icon": "chip", "name": "Riesenchip" },
+    { "icon": "box", "name": "KI-Rechner" },
+    { "icon": "cloud", "name": "KI-Cloud" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "MBZUAI", "icon": "brain", "anteil": 62, "text": "KI-Universität in Abu Dhabi, der größte Kunde 2025 laut Börsenprospekt." },
+      { "name": "G42", "icon": "globe", "anteil": 24, "text": "KI-Konzern aus den Emiraten, lange Großkunde und früher Anteilseigner." },
+      { "name": "Übrige Kunden", "icon": "users", "anteil": 14, "text": "Alle anderen Kunden zusammen, darunter Firmen und Labore in den USA." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent vom Umsatz 2025 kamen von Kunden aus den Vereinigten Arabischen Emiraten?",
+    "antwort": 86,
+    "einheit": "%",
+    "text": "86 %: MBZUAI brachte 62 % und G42 24 % der rund 510 Mio. $ Umsatz 2025."
+  },
+  "staerken": [
+    { "icon": "chip", "titel": "Eigene Chip-Bauweise", "kurz": "Ein Chip aus einer ganzen Scheibe.", "text": "Statt viele kleine Chips zu verbinden, nutzt Cerebras eine ganze Siliziumscheibe als einen Chip. Das soll KI-Antworten besonders schnell machen." },
+    { "icon": "up", "titel": "Schnelles Wachstum", "kurz": "Umsatz 2025 plus 76 %.", "text": "Der Umsatz stieg von 290,3 Mio. $ (2024) auf 510,0 Mio. $ (2025), laut Börsenprospekt." },
+    { "icon": "cloud", "titel": "Zweites Standbein Cloud", "kurz": "Rechenzeit zur Miete.", "text": "Neben dem Verkauf von Rechnern vermietet Cerebras Rechenleistung. 2025 kamen rund 152 Mio. $ aus Cloud und Diensten, 358 Mio. $ aus Hardware." }
+  ],
+  "risiken": [
+    { "icon": "users", "titel": "Wenige Großkunden", "kurz": "Zwei Kunden brachten 86 %.", "text": "Fällt ein Großkunde wie MBZUAI oder G42 weg oder bestellt weniger, fehlt ein großer Teil des Umsatzes." },
+    { "icon": "pct", "titel": "Operativer Verlust", "kurz": "2025 minus 145,9 Mio. $.", "text": "Trotz Wachstum lag das operative Ergebnis 2025 bei minus 145,9 Mio. $. Das Geschäft verbraucht also noch Geld." },
+    { "icon": "scale", "titel": "Starke Konkurrenz", "kurz": "Nvidia beherrscht den Markt.", "text": "Cerebras tritt gegen Nvidia und andere Chipfirmen an, die viel größer sind und eine breite Software-Basis haben." }
+  ],
+  "quiz": {
+    "frage": "Womit machte Cerebras 2025 den meisten Umsatz?",
+    "optionen": ["Hardware", "Cloud-Dienste", "Lizenzen"],
+    "richtig": 0,
+    "text": "Hardware brachte 2025 rund 358 Mio. $, Cloud und Dienste rund 152 Mio. $ von 510 Mio. $."
+  },
+  "belege": [
+    { "titel": "sec-api: Cerebras (CBRS) erste Quartale als Börsenfirma, Zahlen aus dem Prospekt", "url": "https://sec-api.io/insights/cerebras-cbrs-first-public-quarters", "abgerufen": "2026-12-07" },
+    { "titel": "Tom's Hardware: Cerebras files for IPO", "url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/cerebras-files-for-ipo-company-remains-unprofitable-despite-20x-revenue-growth", "abgerufen": "2026-12-07" },
+    { "titel": "Morningstar: Ahead of Cerebras' IPO, how durable are the AI chipmaker's profits?", "url": "https://www.morningstar.com/stocks/ahead-cerebras-ipo-how-durable-are-ai-chipmakers-profits", "abgerufen": "2026-12-07" }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "CWH",
+  "stand": "2026-12-07",
+  "hook": "Ein Wohnmobilhändler, der ein Drittel seines Rohertrags mit *Finanzierung* macht.",
+  "satz": "Eine große US-Händlerkette für Wohnmobile und Camping-Zubehör: verkauft neue und gebrauchte Wohnmobile, Service, Kredite und Versicherungen.",
+  "karte": "Wohnmobil-Händler mit Club",
+  "bausteine": [
+    { "icon": "car", "name": "Wohnmobile" },
+    { "icon": "bank", "name": "Finanzierung" },
+    { "icon": "users", "name": "Good Sam" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Neue Wohnmobile", "icon": "car", "anteil": 43, "text": "Neue Fahrzeuge der Hersteller: 2.761 Mio. $ Umsatz, aber nur rund 13 % Bruttomarge." },
+      { "name": "Gebrauchte Wohnmobile", "icon": "loop", "anteil": 31, "text": "1.970 Mio. $ Umsatz, 22 % mehr als im Vorjahr." },
+      { "name": "Teile, Service, Zubehör", "icon": "gear", "anteil": 12, "text": "Werkstatt, Ersatzteile und Campingausrüstung: 757 Mio. $." },
+      { "name": "Kredite, Versicherungen", "icon": "bank", "anteil": 10, "text": "Provisionen für vermittelte Kredite und Verträge: 640 Mio. $, fast ohne Wareneinsatz." },
+      { "name": "Good Sam Dienste", "icon": "shield", "anteil": 3, "text": "Pannenhilfe, Garantien und Versicherungen unter der Marke Good Sam: 200 Mio. $." },
+      { "name": "Good Sam Club", "icon": "users", "anteil": 1, "text": "Mitgliedsbeiträge für den Kundenclub: 41 Mio. $." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Finanzierung und Versicherung bringen 10 % vom Umsatz. Wie viel vom Rohertrag?",
+    "antwort": 34,
+    "einheit": "%",
+    "text": "640 von 1.877 Mio. $ Rohertrag kamen 2025 aus der Vermittlung von Krediten und Versicherungen."
+  },
+  "staerken": [
+    { "icon": "loop", "titel": "Mehr Gebrauchtwagen", "kurz": "Umsatz mit Gebrauchten +22 %.", "text": "2025 stieg der Umsatz mit gebrauchten Wohnmobilen auf 1.970 Mio. $ nach 1.614 Mio. $. Camping World meldete für 2025 Rekord-Marktanteile bei neuen und gebrauchten Fahrzeugen." },
+    { "icon": "bank", "titel": "Ertrag aus Vermittlung", "kurz": "Hohe Marge ohne Ware.", "text": "Kredite, Garantien und Versicherungen brachten 2025 640 Mio. $ Rohertrag, ein Drittel des gesamten Rohertrags von 1.877 Mio. $." },
+    { "icon": "users", "titel": "Eigener Kundenclub", "kurz": "Good Sam bindet Camper.", "text": "Mit Good Sam verkauft die Firma Pannenhilfe, Garantien und Clubmitgliedschaften. Die Sparte hat mit 58 % eine viel höhere Bruttomarge als der Fahrzeughandel." }
+  ],
+  "risiken": [
+    { "icon": "down", "titel": "Teure Anschaffung", "kurz": "Wohnmobile kauft man nicht in jeder Lage.", "text": "Neue Wohnmobile sind große Ausgaben. Im vierten Quartal 2025 sank der Umsatz mit Neufahrzeugen um 8 %, die Marge um fast 3 Prozentpunkte." },
+    { "icon": "pct", "titel": "Druck auf die Margen", "kurz": "Alte Lagerware wurde abgebaut.", "text": "Im vierten Quartal 2025 baute die Firma gezielt ältere Fahrzeuge ab. Das bereinigte EBITDA lag in diesem Quartal bei minus 26,2 Mio. $." },
+    { "icon": "scale", "titel": "Verlust unter dem Strich", "kurz": "Nettoverlust 2025.", "text": "2025 stand ein Nettoverlust von 105,6 Mio. $, vor allem wegen Anpassungen bei latenten Steuern und einer Steuer-Ausgleichsvereinbarung." }
+  ],
+  "quiz": {
+    "frage": "Womit macht Camping World den meisten Umsatz?",
+    "optionen": ["Neue Wohnmobile", "Gebrauchte Wohnmobile", "Clubbeiträge"],
+    "richtig": 0,
+    "text": "Neue Wohnmobile brachten 2025 43 % vom Umsatz von 6,37 Mrd. $."
+  },
+  "belege": [
+    { "titel": "Camping World Holdings: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung, SEC Exhibit 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/1669779/000110465926019118/cwh-20260224xex99d1.htm", "abgerufen": "2026-12-07" },
+    { "titel": "Business Wire: Camping World Holdings, Inc. Reports Fourth Quarter 2025 Results", "url": "https://www.businesswire.com/news/home/20260224007447/en/Camping-World-Holdings-Inc.-Reports-Fourth-Quarter-2025-Results", "abgerufen": "2026-12-07" },
+    { "titel": "RV PRO: Camping World Reports Record New & Used Market Share in 2025", "url": "https://rv-pro.com/news/camping-world-reports-record-new-used-market-share-in-2025/", "abgerufen": "2026-12-07" }
+  ]
+}

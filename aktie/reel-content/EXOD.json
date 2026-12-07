@@ -1,0 +1,50 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "EXOD",
+  "stand": "2026-12-07",
+  "hook": "Eine Krypto-Geldbörse, die vor allem am *Tauschen* verdient.",
+  "satz": "Exodus bietet eine Krypto-Wallet, in der Nutzer ihre Coins selbst verwahren, und verdient Gebühren, wenn sie darin Coins tauschen oder mit Dollar erwerben.",
+  "karte": "Krypto-Wallet mit Tausch-Gebühren",
+  "bausteine": [
+    { "icon": "wallet", "name": "Wallet" },
+    { "icon": "loop", "name": "Coin-Tausch" },
+    { "icon": "code", "name": "XO Swap (B2B)" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Tausch durch Nutzer", "icon": "loop", "anteil": 76, "text": "Nutzer tauschen in der Wallet Coins über angebundene Börsen, Exodus erhält einen Anteil." },
+      { "name": "Tausch über Partner", "icon": "users", "anteil": 15, "text": "Andere Apps nutzen den Tauschdienst XO Swap von Exodus und zahlen dafür mit." },
+      { "name": "Kauf mit Euro/Dollar", "icon": "card", "anteil": 4, "text": "Nutzer erwerben Krypto mit normalem Geld, Exodus erhält eine Vermittlungsgebühr." },
+      { "name": "Staking", "icon": "lock", "anteil": 4, "text": "Nutzer stellen Coins für Netzwerke bereit und erhalten Belohnungen, Exodus behält einen Teil." },
+      { "name": "Sonstiges", "icon": "dots", "anteil": 1, "text": "Beratung und weitere kleine Erlöse." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent des Umsatzes 2025 kamen aus dem Tausch von Coins?",
+    "antwort": 91,
+    "einheit": "%",
+    "text": "110,7 von 121,6 Mio. $ Umsatz stammten 2025 aus der Tausch-Vermittlung, also 91 %."
+  },
+  "staerken": [
+    { "icon": "key", "titel": "Selbstverwahrung", "kurz": "Nutzer halten ihre Schlüssel selbst.", "text": "Exodus verwahrt das Krypto-Geld der Kunden nicht selbst. Die Nutzer behalten die Kontrolle über ihre Coins und Schlüssel." },
+    { "icon": "users", "titel": "Wachsendes Partnergeschäft", "kurz": "Andere Apps nutzen XO Swap.", "text": "Der Tausch über Partner stieg 2025 auf 18,2 Mio. $ nach 7,7 Mio. $ im Jahr davor. Partner brachten im vierten Quartal 26 % des Tauschvolumens." },
+    { "icon": "coin", "titel": "Eigene Bitcoin-Reserve", "kurz": "Bitcoin im Wert von 149 Mio. $.", "text": "Ende 2025 hielt Exodus Bitcoin im Wert von 149,2 Mio. $ in der eigenen Bilanz. Der Wert schwankt mit dem Bitcoin-Kurs." }
+  ],
+  "risiken": [
+    { "icon": "down", "titel": "Abhängig vom Kryptomarkt", "kurz": "Fallende Kurse, weniger Tausch.", "text": "Im vierten Quartal 2025 sank der Umsatz um 34 % gegenüber dem Vorjahresquartal, als die Kryptokurse fielen." },
+    { "icon": "users", "titel": "Weniger aktive Nutzer", "kurz": "Minus 35 % in einem Jahr.", "text": "Ende 2025 nutzten 1,5 Mio. Menschen die Wallet monatlich, nach 2,3 Mio. ein Jahr zuvor." },
+    { "icon": "pct", "titel": "Verlust trotz Rekordumsatz", "kurz": "11,4 Mio. $ Minus 2025.", "text": "2025 schrieb Exodus einen Nettoverlust von 11,4 Mio. $, auch wegen Wertverlusten auf gehaltene Kryptowerte. 2024 war es ein Gewinn." }
+  ],
+  "quiz": {
+    "frage": "Womit verdient Exodus das meiste Geld?",
+    "optionen": ["Kontoführungsgebühren", "Tausch von Coins", "Werbung in der App"],
+    "richtig": 1,
+    "text": "Gut 91 % des Umsatzes 2025 kamen aus Gebühren für den Tausch von Coins."
+  },
+  "belege": [
+    { "titel": "Exodus Movement: Jahresbericht 2025 (Form 10-K, Umsatz nach Erlösarten)", "url": "https://www.sec.gov/Archives/edgar/data/1821534/000182153426000009/exod-20251231.htm", "abgerufen": "2026-12-07" },
+    { "titel": "Exodus: Ergebnisse viertes Quartal 2025 mit Rekord-Jahresumsatz (Mitteilung)", "url": "https://www.stocktitan.net/news/EXOD/exodus-reports-fourth-quarter-2025-results-with-record-full-year-m89919tlt9hv.html", "abgerufen": "2026-12-07" },
+    { "titel": "The Block: Exodus meldet 11 Mio. $ Nettoverlust 2025 trotz Rekordumsatz", "url": "https://www.theblock.co/post/393356/exodus-2025-net-loss", "abgerufen": "2026-12-07" }
+  ]
+}

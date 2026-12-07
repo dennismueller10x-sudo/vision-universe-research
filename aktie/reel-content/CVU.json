@@ -1,0 +1,47 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "CVU",
+  "stand": "2026-12-07",
+  "hook": "Ein Zulieferer, dessen Auftragsbuch *siebenmal* so groß ist wie sein Jahresumsatz.",
+  "satz": "CPI Aerostructures baut auf Long Island Bauteile für Militärflugzeuge, Radar-Behälter und Triebwerkseinläufe für Rüstungskonzerne und Business-Jets.",
+  "karte": "Bauteile für Militärflugzeuge",
+  "bausteine": [
+    { "icon": "plane", "name": "Flugzeugteile" },
+    { "icon": "shield", "name": "Rüstung" },
+    { "icon": "gear", "name": "Montage" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Für Rüstungskonzerne", "icon": "shield", "anteil": 80, "text": "Unteraufträge von Konzernen wie Northrop Grumman, Lockheed Martin oder RTX." },
+      { "name": "Direkt für den Staat", "icon": "bank", "anteil": 11, "text": "Aufträge direkt von US-Luftwaffe und Beschaffungsbehörde, etwa für den Trainingsjet T-38." },
+      { "name": "Zivile Luftfahrt", "icon": "plane", "anteil": 9, "text": "Vor allem Triebwerkseinläufe für Business-Jets von Embraer." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent des Auftragsbestands stammten Ende 2025 aus Regierungsaufträgen?",
+    "antwort": 96,
+    "einheit": "%",
+    "text": "Rund 96 % des Auftragsbestands von 504,5 Mio. $ hingen an Regierungsaufträgen."
+  },
+  "staerken": [
+    { "icon": "box", "titel": "Großes Auftragsbuch", "kurz": "504,5 Mio. $ Auftragsbestand.", "text": "Ende 2025 lagen Aufträge über 504,5 Mio. $ vor, davon 91,8 Mio. $ bereits finanziert. Der Jahresumsatz lag bei 69,3 Mio. $." },
+    { "icon": "users", "titel": "Bekannte Kunden", "kurz": "Northrop, Lockheed, RTX, L3Harris.", "text": "CPI Aero liefert an große Rüstungskonzerne, etwa Baugruppen für das Frühwarnflugzeug E-2D Hawkeye von Northrop Grumman." },
+    { "icon": "up", "titel": "Ziviles Geschäft wächst", "kurz": "Plus 34 % im Jahr 2025.", "text": "Der Umsatz aus zivilen Aufträgen stieg 2025 von 4,7 auf 6,3 Mio. $, vor allem durch Teile für Business-Jets." }
+  ],
+  "risiken": [
+    { "icon": "down", "titel": "Programm-Abbruch", "kurz": "A-10-Auftrag wurde beendet.", "text": "Die Beendigung des Boeing-Programms für A-10-Fahrwerksbehälter führte 2025 zu einer Belastung. Der Umsatz fiel um 14,6 % auf 69,3 Mio. $." },
+    { "icon": "bank", "titel": "Abhängig vom Rüstungsetat", "kurz": "Rund 91 % hängt am Militär.", "text": "Der Großteil des Geschäfts hängt an US-Rüstungsprogrammen. Kürzungen oder Verschiebungen im Etat treffen den Umsatz direkt." },
+    { "icon": "scale", "titel": "Ungesicherter Bestand", "kurz": "Unfinanzierte Aufträge kündbar.", "text": "Rund 412,7 Mio. $ des Auftragsbestands sind noch nicht finanziert und können laut Bericht ohne große Vertragsstrafe gestrichen werden." }
+  ],
+  "quiz": {
+    "frage": "Für welchen Kundenkreis arbeitet CPI Aero hauptsächlich?",
+    "optionen": ["Fluggesellschaften", "Rüstungskonzerne", "Flughäfen"],
+    "richtig": 1,
+    "text": "80 % des Umsatzes 2025 kamen aus Unteraufträgen großer Rüstungskonzerne."
+  },
+  "belege": [
+    { "titel": "CPI Aerostructures: Jahresbericht 2025 (Form 10-K, Umsatzaufteilung und Auftragsbestand)", "url": "https://www.sec.gov/Archives/edgar/data/889348/000199937126007357/cvu-10k_123125.htm", "abgerufen": "2026-12-07" },
+    { "titel": "CPI Aerostructures: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung)", "url": "https://www.sec.gov/Archives/edgar/data/889348/000199937126007364/ex99-1.htm", "abgerufen": "2026-12-07" }
+  ]
+}

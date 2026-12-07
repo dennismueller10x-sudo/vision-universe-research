@@ -1,0 +1,49 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "BAER",
+  "stand": "2026-12-07",
+  "hook": "Diese Flugzeuge tanken *Seewasser* im Flug und löschen damit Waldbrände.",
+  "satz": "Bridger Aerospace aus Montana bekämpft Waldbrände aus der Luft: mit Löschflugzeugen, Beobachtungsflugzeugen und eigener Flugzeugwartung.",
+  "karte": "Löschflieger für Waldbrände",
+  "bausteine": [
+    { "icon": "drop", "name": "Löschflüge" },
+    { "icon": "eye", "name": "Luftaufklärung" },
+    { "icon": "gear", "name": "Wartung" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Brandbekämpfung", "icon": "drop", "anteil": 65, "text": "Super Scooper werfen Wasser direkt auf Brände. 79,8 Mio. $ Umsatz im Jahr 2025." },
+      { "name": "Luftaufklärung", "icon": "eye", "anteil": 14, "text": "Beobachtungsflugzeuge lenken die Löscheinsätze von oben. 17,4 Mio. $ Umsatz." },
+      { "name": "Wartung (MRO)", "icon": "gear", "anteil": 18, "text": "Instandsetzung und Wartung von Flugzeugen für Dritte, etwa für Spanien. 21,5 Mio. $." },
+      { "name": "Sonstiges", "icon": "dots", "anteil": 3, "text": "Vor allem Bereitschaft und Verlegungen über den Vertrag hinaus. 4,1 Mio. $." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent des Umsatzes 2025 kam von der US-Bundesregierung?",
+    "antwort": 76,
+    "einheit": "%",
+    "text": "Rund 76 % des Umsatzes von 122,8 Mio. $ stammten 2025 aus Verträgen mit der US-Bundesregierung."
+  },
+  "staerken": [
+    { "icon": "plane", "titel": "Seltene Spezialflugzeuge", "kurz": "Sechs neue Super Scooper gekauft.", "text": "Von den wenigen neuen Super Scoopern, die 2020 bis 2025 verkauft wurden, hat Bridger sechs erworben. Gebrauchte Maschinen sind in den USA kaum zu finden." },
+    { "icon": "drop", "titel": "Wasser statt Flughafen", "kurz": "Nachtanken in zwölf Sekunden.", "text": "Ein Super Scooper nimmt bis zu 1.412 Gallonen Wasser in etwa zwölf Sekunden von einem See auf und muss zum Nachfüllen nicht landen." },
+    { "icon": "up", "titel": "Mehr Umsatz 2025", "kurz": "Plus 25 % auf 122,8 Mio. $.", "text": "Der Umsatz stieg 2025 um 25 % auf 122,8 Mio. $. Unterm Strich stand ein Gewinn von 4,1 Mio. $ nach einem Verlust im Vorjahr." }
+  ],
+  "risiken": [
+    { "icon": "users", "titel": "Wenige große Kunden", "kurz": "Ein Kunde bringt 66 % des Umsatzes.", "text": "Die drei größten Kunden standen 2025 für 87 % des Umsatzes. Staatliche Verträge hängen zudem von jährlich bewilligten Haushaltsmitteln ab." },
+    { "icon": "bank", "titel": "Hohe Schulden", "kurz": "Rund 212 Mio. $ langfristige Kredite.", "text": "Ende 2025 standen langfristige Schulden von rund 212 Mio. $ in der Bilanz, fast doppelt so viel wie der Jahresumsatz." },
+    { "icon": "cal", "titel": "Abhängig von Brandsaison", "kurz": "Umsatz schwankt mit dem Wetter.", "text": "Wie viel geflogen wird, hängt von Stärke und Zeitpunkt der Waldbrandsaison in Nordamerika ab. Ein ruhiges Jahr bedeutet weniger Einsätze." }
+  ],
+  "quiz": {
+    "frage": "Womit verdient Bridger das meiste Geld?",
+    "optionen": ["Löschflüge", "Flugzeugwartung", "Luftaufklärung"],
+    "richtig": 0,
+    "text": "Die Brandbekämpfung mit Super Scoopern brachte 2025 rund 65 % des Umsatzes."
+  },
+  "belege": [
+    { "titel": "Bridger Aerospace: Jahresbericht 2025 (Form 10-K, Umsatz nach Leistungen, Kunden, Schulden)", "url": "https://www.sec.gov/Archives/edgar/data/1941536/000194153626000005/baer-20251231.htm", "abgerufen": "2026-12-07" },
+    { "titel": "Bridger Aerospace: Form 8-K vom 30.10.2026 (Nasdaq-Hinweis zum Mindestkurs)", "url": "https://www.sec.gov/Archives/edgar/data/1941536/000194153626000034/baer-20261028.htm", "abgerufen": "2026-12-07" },
+    { "titel": "Bridger Aerospace: Form 8-K vom 27.10.2026 (Vertrag mit Bridgeporth)", "url": "https://www.sec.gov/Archives/edgar/data/1941536/000194153626000031/baer-20261022.htm", "abgerufen": "2026-12-07" }
+  ]
+}

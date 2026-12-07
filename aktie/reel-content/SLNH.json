@@ -1,0 +1,47 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "SLNH",
+  "stand": "2026-12-07",
+  "hook": "Rechenzentren, die überschüssigen *Windstrom* in Rechenleistung verwandeln.",
+  "satz": "Soluna baut Rechenzentren direkt neben Wind-, Solar- und Wasserkraftwerken und nutzt deren überschüssigen Strom für Bitcoin-Mining und KI.",
+  "karte": "Grüne Rechenzentren",
+  "bausteine": [
+    { "icon": "bolt", "name": "Ökostrom" },
+    { "icon": "building", "name": "Rechenzentren" },
+    { "icon": "coin", "name": "Bitcoin" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Hosting", "icon": "building", "anteil": 57, "text": "Kunden stellen ihre Mining-Rechner in Solunas Hallen und zahlen für Platz und Strom. 17,0 Mio. $." },
+      { "name": "Eigenes Bitcoin-Mining", "icon": "coin", "anteil": 38, "text": "Eigene Rechner erzeugen Bitcoin. 11,4 Mio. $, ein Drittel weniger als 2024." },
+      { "name": "Netzentlastung", "icon": "bolt", "anteil": 4, "text": "Geld vom Stromnetz dafür, bei Engpässen Rechner abzuschalten. 1,3 Mio. $." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Um wie viel Prozent fiel 2025 der Hashprice, also der Mining-Ertrag je Rechenleistung?",
+    "antwort": 31,
+    "einheit": "%",
+    "text": "Der Hashprice fiel 2025 laut Soluna um 30,8 %, von 54,45 auf 37,68 $. Das kostete rund 6 Mio. $ Umsatz."
+  },
+  "staerken": [
+    { "icon": "wallet", "titel": "Volle Kasse", "kurz": "88,8 Mio. $ Bargeld Ende 2025.", "text": "2025 sammelte Soluna 142 Mio. $ über Kredite und Aktien ein. Der freie Bargeldbestand stieg von 10,5 auf 76,4 Mio. $." },
+    { "icon": "leaf", "titel": "Günstiger Überschussstrom", "kurz": "Strom, den sonst keiner nimmt.", "text": "Die Rechenzentren stehen bei Kraftwerken, deren Strom sonst abgeregelt würde. So bekommt Soluna Energie, die das Netz nicht aufnehmen kann." },
+    { "icon": "pin", "titel": "Große Projektliste", "kurz": "4,3 GW in der Planung.", "text": "Neben laufenden Standorten wie Dorothy 2 (48 MW) und Kati 1 (83 MW, Texas) plant Soluna Projekte mit über 4,3 Gigawatt." }
+  ],
+  "risiken": [
+    { "icon": "down", "titel": "Hohe Verluste", "kurz": "2025: 57,0 Mio. $ Nettoverlust.", "text": "Der Umsatz sank 2025 um 22 % auf 29,7 Mio. $, der Konzern verlor 57,0 Mio. $." },
+    { "icon": "coin", "titel": "Abhängig vom Bitcoin", "kurz": "Fast alle Erlöse hängen am Mining.", "text": "Hosting und eigenes Mining machen 95 % des Umsatzes aus. Fallen Bitcoin-Preis oder Mining-Erträge, sinken die Einnahmen direkt." },
+    { "icon": "bank", "titel": "Mehr Schulden", "kurz": "Rund 26,8 Mio. $ Fremdkapital.", "text": "Die Schulden stiegen 2025 auf rund 26,8 Mio. $, die Zinskosten verdoppelten sich fast auf 4,8 Mio. $." }
+  ],
+  "quiz": {
+    "frage": "Womit verdiente Soluna 2025 das meiste Geld?",
+    "optionen": ["KI-Rechenleistung", "Hosting für Mining-Rechner", "Stromverkauf"],
+    "richtig": 1,
+    "text": "Hosting brachte 17,0 von 29,7 Mio. $, also 57 % des Umsatzes. KI-Dienste lagen 2025 erst bei 28.000 $."
+  },
+  "belege": [
+    { "titel": "Soluna: 2025 Results – Strong Capital Formation, Expanded Operations", "url": "https://www.solunacomputing.com/news/2025-results/", "abgerufen": "2026-12-07" },
+    { "titel": "Business Wire: Soluna Reports Record 2025 Growth, Pipeline Hits 4.3GW, Raises $142 Million", "url": "https://www.businesswire.com/news/home/20260330987013/en/Soluna-Reports-Record-2025-Growth-Pipeline-Hits-4.3GW-Raises-142-Million-and-Launches-AI-Infrastructure/", "abgerufen": "2026-12-07" }
+  ]
+}

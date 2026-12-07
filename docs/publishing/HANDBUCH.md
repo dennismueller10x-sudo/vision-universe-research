@@ -545,10 +545,19 @@ Schätzfrage, Wissensfrage und eine Firmenkarte für die eigene Sammlung (Punkte
 | Schicht | Woher | Umfang |
 |---|---|---|
 | Automatisch | `aktie/reel.js#compose` baut die Szenen im Browser aus der Discover-Aktiendatei (Umsatz, Gewinn, Verlauf, „Von 100 $ bleiben“, Zahlen-Check, Bewertung). Kein eigenes Datenartefakt. | jede Aktie mit Geschäftszahlen (rund 4.200 von 5.300, Stand 06.12.2026; `reel-queue.mjs` zählt) |
-| Recherchiert | `aktie/reel-content/<T>.json` (Schema `vu-reel-content-1`): Hook, Satz, Sparten nach Umsatz und Gewinn (Geldkarte), Geldquellen, Stärken, Risiken, Fragen, Belege. | wächst je Lauf; Reihenfolge `node products/aktie/producer/reel-queue.mjs` |
+| Recherchiert | `aktie/reel-content/<T>.json` (Schema `vu-reel-content-1`): Hook, Satz, Sparten nach Umsatz und Gewinn (Geldkarte), Geldquellen, Stärken, Risiken, Fragen, Belege. | 4.970 von 5.320 (07.12.2026), Rest mit Absicht ausgelassen; Reihenfolge nach Börsenwert `node products/aktie/producer/reel-queue.mjs` |
 
 Regeln für recherchierte Inhalte: Zahlen nur aus Bericht oder Mitteilung des Unternehmens, mindestens zwei Belege mit Adresse
 und Abrufdatum, Wortwahl nach `docs/legal/WORTWAHL.md` (die Prüfung in `VUReel.validateContent` lehnt Empfehlungsworte ab).
 Eine ungültige Datei wird nicht gezeigt; die Seite fällt auf das automatische Reel zurück. Nach jeder Änderung:
 `node products/aktie/producer/build-reel-index.mjs` (Verzeichnis `aktie/reel-content/index.json`) und
 `node --test products/aktie/tests/reel.test.mjs`. Ablauf für neue Inhalte: Skill `reel-inhalte`.
+
+Aktuell halten: Ein recherchierter Inhalt gilt bis zum nächsten Geschäftsjahr. `node products/aktie/producer/reel-queue.mjs
+--veraltet` nennt die Dateien, die neu recherchiert werden (neues Geschäftsjahr in der Aktiendatei, Stand älter als
+12 Monate, Aktie nicht mehr im Universum; Test RL-7). Der geplante Lauf (sonntags 14:37) nimmt bis zu 150 Aktien:
+`reel-queue.mjs --plan --n 150` mischt Aktualisierung und neue Aktien und ordnet nach Börsenwert, größte zuerst
+(Owner 07.12.2026; Test RL-8). Ein Quartal Verzug ist hinnehmbar, die Szenen „Größenordnung“, „Verlauf“ und „Bewertung“
+kommen ohnehin täglich aus der Aktiendatei. Keine Datei bekommen: SPACs ohne Geschäft, Fonds, Royalty Trusts ohne
+Mitarbeiter, börsennotierte Anleihen, Firmen nach Insolvenz oder Delisting; sie stehen mit Grund in
+`products/aktie/producer/reel-ausgelassen.json` (Stand 07.12.2026: 350 von 5.320), die Warteschlange überspringt sie.

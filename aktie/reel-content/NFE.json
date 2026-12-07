@@ -1,0 +1,55 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "NFE",
+  "stand": "2026-12-07",
+  "hook": "Verflüssigt Erdgas auf dem *Meer* und liefert es bis ins Kraftwerk.",
+  "satz": "Ein Energieunternehmen, das Flüssigerdgas erzeugt, mit Schiffen transportiert und an Kraftwerke und Industrie, etwa in Puerto Rico und Mexiko, liefert.",
+  "karte": "Flüssiggas vom Schiff ins Netz",
+  "bausteine": [
+    { "icon": "drop", "name": "LNG" },
+    { "icon": "globe", "name": "Schiffe" },
+    { "icon": "bolt", "name": "Kraftwerke" }
+  ],
+  "segmente": {
+    "gj": 2025,
+    "einheit": "Mio. $",
+    "items": [
+      { "name": "Terminals und Anlagen", "icon": "factory", "umsatz": 1384.7, "gewinn": 243.2, "text": "Terminals, Kraftwerke und Gasverkauf, etwa in Puerto Rico und Mexiko. 1.384,7 Mio. $ Umsatz, 243,2 Mio. $ Segmentmarge." },
+      { "name": "Schiffe", "icon": "globe", "umsatz": 119.3, "gewinn": 97.2, "text": "Vermietung von LNG-Tankern und Regasifizierungsschiffen. 119,3 Mio. $ Umsatz, 97,2 Mio. $ Segmentmarge." }
+    ]
+  },
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Gas- und Energieverkauf", "icon": "bolt", "anteil": 78, "text": "Betriebserlöse aus dem Verkauf von LNG, Erdgas und Energie an Kunden." },
+      { "name": "Schiffsmiete", "icon": "globe", "anteil": 13, "text": "Charter-Einnahmen aus vermieteten LNG-Schiffen." },
+      { "name": "Sonstiges", "icon": "dots", "anteil": 8, "text": "Weitere Erlöse neben Gasverkauf und Schiffsmiete." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent vom Umsatz 2025 kamen von einem einzigen Kunden?",
+    "antwort": 30,
+    "einheit": "%",
+    "text": "30 % des Umsatzes von 1,5 Mrd. $ kamen 2025 von einem Kunden. Kein anderer brachte mehr als 10 %."
+  },
+  "staerken": [
+    { "icon": "drop", "titel": "Eigene Gasverflüssigung", "kurz": "FLNG 1 produziert seit Juli 2024.", "text": "Die erste schwimmende Verflüssigungsanlage erzeugt seit Juli 2024 LNG und deckt einen großen Teil des eigenen Bedarfs." },
+    { "icon": "lock", "titel": "Langfristige Gasverträge", "kurz": "Mit PREPA und CFE.", "text": "Mit dem Stromversorger von Puerto Rico (PREPA) und Mexikos CFE bestehen langfristige Gasverträge. Im Dezember 2025 kam ein neuer 7-Jahres-Vertrag mit PREPA dazu." },
+    { "icon": "bank", "titel": "Schulden stark gesenkt", "kurz": "Umbau im September 2026 abgeschlossen.", "text": "Mit der Restrukturierung sank die Konzernschuld mit Rückgriff von rund 5,7 auf rund 0,7 Mrd. $. Gläubiger erhielten dafür Aktien und das Brasilien-Geschäft." }
+  ],
+  "risiken": [
+    { "icon": "scale", "titel": "Fortbestand unsicher", "kurz": "Zweifel auch nach der Umschuldung.", "text": "Auch nach dem Umbau nennt das Unternehmen im Bericht zum dritten Quartal 2026 erhebliche Zweifel, ob das Geld für alle Pflichten der nächsten zwölf Monate reicht." },
+    { "icon": "users", "titel": "Wenige große Kunden", "kurz": "Ein Kunde brachte 30 % vom Umsatz.", "text": "Das Geschäft hängt stark an PREPA in Puerto Rico und CFE in Mexiko. Laut Bericht wächst die Abhängigkeit nach Abgabe des Brasilien-Geschäfts noch." },
+    { "icon": "down", "titel": "Starker Umsatzrückgang", "kurz": "1,5 statt 2,4 Mrd. $.", "text": "2025 sank der Umsatz um 36 % auf 1,5 Mrd. $, der Nettoverlust lag bei 1,8 Mrd. $. Das Geschäft in Jamaika wurde im Mai 2025 verkauft." }
+  ],
+  "quiz": {
+    "frage": "Welches Landesgeschäft wurde im September 2026 als eigene Firma abgetrennt?",
+    "optionen": ["Brasilien", "Mexiko", "Puerto Rico"],
+    "richtig": 0,
+    "text": "Das Brasilien-Geschäft ging als eigene Firma an die früheren Gläubiger. NFE behielt die übrigen Anlagen."
+  },
+  "belege": [
+    { "titel": "New Fortress Energy: Jahresbericht Form 10-K für 2025 (SEC, Segmente und Umsatzarten)", "url": "https://www.sec.gov/Archives/edgar/data/1749723/000174972326000032/nfe-20251231.htm", "abgerufen": "2026-12-07" },
+    { "titel": "New Fortress Energy: Quartalsbericht Form 10-Q zum 30.09.2026 (SEC, Restrukturierung)", "url": "https://www.sec.gov/Archives/edgar/data/1749723/000174972326000185/nfe-20260930.htm", "abgerufen": "2026-12-07" }
+  ]
+}

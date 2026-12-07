@@ -1,0 +1,47 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "SRL",
+  "stand": "2026-12-07",
+  "hook": "7 % vom Erlös einer Mine, die die Firma *nicht* selbst betreibt.",
+  "satz": "Scully Royalty kassiert eine Lizenzgebühr auf Eisenerz aus der Scully-Mine in Kanada und betreibt daneben Handelsbank-Geschäfte in Europa.",
+  "karte": "Eisenerz-Lizenz und Handelsbank",
+  "bausteine": [
+    { "icon": "gem", "name": "Erz-Lizenz" },
+    { "icon": "bank", "name": "Handelsbank" },
+    { "icon": "building", "name": "Restbestände" }
+  ],
+  "geldquellen": {
+    "gj": 2024,
+    "items": [
+      { "name": "Lizenz Scully-Mine", "icon": "gem", "anteil": 57, "text": "7 % vom Erlös aus verschifftem Eisenerz. 20,1 Mio. kanadische Dollar 2024." },
+      { "name": "Handelsbank", "icon": "bank", "anteil": 18, "text": "Bankdienste in Europa und zwei Gewerbeparks. 6,2 Mio. kanadische Dollar." },
+      { "name": "Übriges", "icon": "dots", "anteil": 25, "text": "Kleinere Beteiligungen, die nach und nach abgegeben werden. 9,0 Mio. kanadische Dollar." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Um wie viel Prozent sank der Konzernumsatz 2024 gegenüber 2023?",
+    "antwort": 36,
+    "einheit": "%",
+    "text": "Von 54,9 auf 35,3 Mio. kanadische Dollar, ein Minus von 36 %, vor allem wegen weniger Erz aus der Mine."
+  },
+  "staerken": [
+    { "icon": "pct", "titel": "Anteil am Umsatz der Mine", "kurz": "7 % vom Erlös, keine Minenkosten.", "text": "Scully Royalty erhält 7 % vom Erlös des verschifften Erzes und 4,2 % aus Abraum, ohne die Mine selbst betreiben zu müssen." },
+    { "icon": "shield", "titel": "Mindestzahlung", "kurz": "3,25 Mio. kanad. $ pro Jahr.", "text": "Der Vertrag sieht eine jährliche Mindestzahlung von 3,25 Mio. kanadischen Dollar vor, auch wenn wenig gefördert wird." },
+    { "icon": "gem", "titel": "Hochwertiges Erz", "kurz": "Über 65 % Eisengehalt.", "text": "Die Mine liefert Erz mit mehr als 65 % Eisen. Solches Erz wird von Stahlwerken mit Aufschlag auf einfachere Sorten bezahlt." }
+  ],
+  "risiken": [
+    { "icon": "factory", "titel": "Ein Betreiber, eine Mine", "kurz": "Alles hängt an Tacora.", "text": "Der Betreiber Tacora Resources musste sich restrukturieren. Ein Kunde aus der Lizenzsparte brachte 2024 rund 57 % des Konzernumsatzes." },
+    { "icon": "down", "titel": "Eisenerzpreis schwankt", "kurz": "Lizenz folgt Preis und Menge.", "text": "2024 fiel die Lizenzeinnahme von 35,3 auf 20,1 Mio. kanadische Dollar, wegen geringerer Förderung und schwankender Erzpreise." },
+    { "icon": "clock", "titel": "Späte Berichte", "kurz": "Halbjahreszahlen erst im Dezember.", "text": "Der Bericht zum ersten Halbjahr 2025 erschien erst am 31.12.2025. Anleger warten lange auf aktuelle Zahlen." }
+  ],
+  "quiz": {
+    "frage": "Wo liegt die Scully-Mine?",
+    "optionen": ["Australien", "Kanada", "Brasilien"],
+    "richtig": 1,
+    "text": "Die Mine liegt in Neufundland und Labrador in Kanada. Die Firma selbst hat ihre Büroadresse in Shanghai."
+  },
+  "belege": [
+    { "titel": "Scully Royalty Ltd.: Jahresbericht Form 20-F für 2024 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/16859/000141057825001054/srl-20241231x20f.htm", "abgerufen": "2026-12-07" },
+    { "titel": "Stockwatch: Scully Royalty veröffentlicht Halbjahresbericht (31.12.2025)", "url": "https://www.stockwatch.com/News/Item/U-LA55306-U!SRL-20251231/U/SRL", "abgerufen": "2026-12-07" }
+  ]
+}

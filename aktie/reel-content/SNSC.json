@@ -1,0 +1,47 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "SNSC",
+  "stand": "2026-12-07",
+  "hook": "Die Mähroboter-Firma, die ihr Geld mit *Solaranlagen* verdient.",
+  "satz": "Eine Firma aus Neuseeland, die Solaranlagen auf Firmendächer baut, Metall verarbeitet und solarbetriebene Mähroboter entwickelt.",
+  "karte": "Solar, Metallbau, Mähroboter",
+  "bausteine": [
+    { "icon": "bolt", "name": "Solaranlagen" },
+    { "icon": "gear", "name": "Metallbau" },
+    { "icon": "leaf", "name": "Mähroboter" }
+  ],
+  "geldquellen": {
+    "gj": 2026,
+    "items": [
+      { "name": "Solaranlagen", "icon": "bolt", "anteil": 55, "text": "Planung und Bau von Solaranlagen auf Gewerbedächern. 2,22 Mio. $ Umsatz." },
+      { "name": "Metallbau (Brunton)", "icon": "gear", "anteil": 38, "text": "Fertigung, Metallbau und Prototypen in Neuseeland. 1,53 Mio. $ Umsatz." },
+      { "name": "SunScout-Produkte", "icon": "leaf", "anteil": 7, "text": "Kein Verkauf von Mährobotern; die 0,27 Mio. $ stammen aus einem Beratungsauftrag." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent vom Umsatz kamen im Geschäftsjahr bis Juni 2026 aus den SunScout-Produkten?",
+    "antwort": 7,
+    "einheit": "%",
+    "text": "6,68 % oder 0,27 Mio. $, und zwar aus einem Beratungsauftrag zu einem Windpark, nicht aus verkauften Mährobotern."
+  },
+  "staerken": [
+    { "icon": "loop", "titel": "Drei Standbeine", "kurz": "Solar, Metallbau, Produkte.", "text": "Solarbau und Metallbau bringen schon Umsatz, während die eigenen Mähroboter noch in der Markteinführung stecken." },
+    { "icon": "clock", "titel": "Erfahrener Metallbau", "kurz": "Brunton seit 1998.", "text": "Die Sparte Brunton Engineering geht auf das Jahr 1998 zurück und fertigt Teile, Prototypen und Metallbauten in Neuseeland." },
+    { "icon": "chip", "titel": "Eigene Solartechnik", "kurz": "Ausklappbare Solarmodule.", "text": "Die SunScout-Mähroboter laden sich über eine eigene ausklappbare Solaranlage auf. Gefertigt wird über ein Gemeinschaftsunternehmen in Thailand." }
+  ],
+  "risiken": [
+    { "icon": "down", "titel": "Umsatz und Marge sinken", "kurz": "Bruttomarge 32 % statt 51 %.", "text": "Der Umsatz fiel auf 4,03 Mio. $ nach 4,80 Mio. $. Die Bruttomarge sank von 50,9 % auf 32,1 %." },
+    { "icon": "wallet", "titel": "Offene Forderung", "kurz": "1,46 Mio. $ von einem Partner.", "text": "Hoffen Asia schuldete SunScout Ende Juni 2026 noch 1,46 Mio. $ aus einem Lizenzvertrag, ein großer Teil aller Forderungen." },
+    { "icon": "scale", "titel": "Hürden in den USA", "kurz": "Noch keine FCC-Zulassung.", "text": "Für im Ausland gefertigte Robotergeräte gelten in den USA strenge FCC-Regeln. SunScout hat die Gerätezulassung noch nicht." }
+  ],
+  "quiz": {
+    "frage": "Was brachte SunScout im Geschäftsjahr 2026 den meisten Umsatz?",
+    "optionen": ["Mähroboter", "Solaranlagen", "Metallbau"],
+    "richtig": 1,
+    "text": "Der Bau von Solaranlagen brachte 55 % des Umsatzes, der Metallbau 38 %."
+  },
+  "belege": [
+    { "titel": "SunScout Holding: Jahresbericht Form 20-F, Geschäftsjahr bis 30.06.2026 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/0002101240/000121390026119954/ea0311015-20f_sunscout.htm", "abgerufen": "2026-12-07" },
+    { "titel": "SunScout Holding: Börsenprospekt Form F-1 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/0002101240/000121390026046656/ea0268485-04.htm", "abgerufen": "2026-12-07" }
+  ]
+}

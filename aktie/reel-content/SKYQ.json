@@ -1,0 +1,49 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "SKYQ",
+  "stand": "2026-12-07",
+  "hook": "Nevadas einzige *Raffinerie* und ein Plan für Öl aus alten Dachschindeln.",
+  "satz": "Sky Quarry betreibt bei Ely in Nevada eine kleine Raffinerie für Diesel und Asphalt und will Öl aus alten Dachschindeln zurückgewinnen.",
+  "karte": "Kleinraffinerie mit Recycling-Plan",
+  "bausteine": [
+    { "icon": "factory", "name": "Raffinerie" },
+    { "icon": "drop", "name": "Diesel/Asphalt" },
+    { "icon": "loop", "name": "Recycling" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Flüssigasphalt", "icon": "car", "anteil": 41, "text": "Bitumen für den Straßenbau und für Dachbahnen. 5,1 Mio. $ Umsatz 2025." },
+      { "name": "Diesel", "icon": "truck", "anteil": 33, "text": "Kraftstoff für Lastwagen und Industrie in der Region. 4,2 Mio. $ Umsatz 2025." },
+      { "name": "Vakuumgasöl (VGO)", "icon": "drop", "anteil": 24, "text": "Zwischenprodukt, das andere Raffinerien weiterverarbeiten. 3,0 Mio. $ Umsatz 2025." },
+      { "name": "Naphtha und Sonstiges", "icon": "dots", "anteil": 2, "text": "Rohbenzin als Grundstoff für Benzin und Chemie, dazu Kleinmengen." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Um wie viel Prozent fiel der Umsatz von Sky Quarry 2025 gegenüber 2024?",
+    "antwort": 47,
+    "einheit": "%",
+    "text": "Von 23,4 auf 12,5 Mio. $, ein Minus von 46,5 %. Die Raffinerie lieferte nach Ausfällen deutlich weniger."
+  },
+  "staerken": [
+    { "icon": "pin", "titel": "Einzige Raffinerie in Nevada", "kurz": "Kaum Konkurrenz vor Ort.", "text": "Laut Firma ist die Eagle-Springs-Raffinerie bei Ely die einzige lizenzierte Raffinerie in Nevada. Sie verarbeitet Rohöl aus der Region." },
+    { "icon": "leaf", "titel": "Eigenes Recyclingverfahren", "kurz": "ECOSolv löst Öl aus Schindeln.", "text": "Das Lösungsmittel trennte in Labortests bis zu 95 % des Öls ab und lässt sich zu bis zu 99 % wiederverwenden, ganz ohne Wasser." },
+    { "icon": "gem", "titel": "Eigenes Bitumenlager", "kurz": "Anlage PR Springs in Utah.", "text": "Bei PR Springs in Utah besitzt die Firma eine Anlage und ein Bitumen-Vorkommen. Der Umbau für Schindel-Recycling ist für 2027 geplant, wenn Geld da ist." }
+  ],
+  "risiken": [
+    { "icon": "clock", "titel": "Langer Stillstand", "kurz": "Neustart erst am 10. Oktober 2026.", "text": "Wegen einer Kesselreparatur stand die Raffinerie ab Ende 2025 still. In den ersten neun Monaten 2026 kamen nur 30.528 $ Umsatz herein." },
+    { "icon": "down", "titel": "Hohe Verluste", "kurz": "12,2 Mio. $ Verlust 2025.", "text": "2025 lag der Verlust bei 12,2 Mio. $ bei 12,5 Mio. $ Umsatz. Die Firma nennt selbst erhebliche Zweifel am Fortbestand ohne neues Geld." },
+    { "icon": "pct", "titel": "Schwankende Ölpreise", "kurz": "Marge hängt am Rohöl.", "text": "Umsatz und Marge hängen von den Preisen für Rohöl, Diesel und Asphalt ab, die die kleine Firma nicht beeinflussen kann." }
+  ],
+  "quiz": {
+    "frage": "Welches Produkt brachte Sky Quarry 2025 den meisten Umsatz?",
+    "optionen": ["Diesel", "Flüssigasphalt", "Naphtha"],
+    "richtig": 1,
+    "text": "Flüssigasphalt brachte 5,1 von 12,5 Mio. $ Umsatz, Diesel 4,2 Mio. $."
+  },
+  "belege": [
+    { "titel": "Sky Quarry: Jahresbericht Form 10-K 2025 (SEC, Umsatz nach Produkten)", "url": "https://www.sec.gov/Archives/edgar/data/1812447/000109690626000438/skyq-20251231_10k.htm", "abgerufen": "2026-12-07" },
+    { "titel": "Sky Quarry: Quartalsbericht Form 10-Q zum 30.09.2026 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1812447/000162828026073981/skyq-20260930.htm", "abgerufen": "2026-12-07" },
+    { "titel": "Sky Quarry Reports 2nd Quarter 2025 Financial Results (GlobeNewswire)", "url": "https://www.globenewswire.com/news-release/2025/08/15/3134507/0/en/Sky-Quarry-Reports-2nd-Quarter-2025-Financial-Results.html", "abgerufen": "2026-12-07" }
+  ]
+}

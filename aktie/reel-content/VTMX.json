@@ -1,0 +1,47 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "VTMX",
+  "stand": "2026-12-07",
+  "hook": "Ein mexikanischer Vermieter, der rund 90 % seiner Mieten in *Dollar* kassiert.",
+  "satz": "Vesta baut und vermietet Industriehallen in Mexiko, vor allem an multinationale Konzerne, die dort fertigen.",
+  "karte": "Industriehallen in Mexiko",
+  "bausteine": [
+    { "icon": "factory", "name": "Fabrikhallen" },
+    { "icon": "building", "name": "Neubau" },
+    { "icon": "dollar", "name": "Dollar-Mieten" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Mieten", "icon": "building", "anteil": 92, "text": "Mieteinnahmen aus 234 Objekten in 16 mexikanischen Bundesstaaten. 259,2 Mio. $." },
+      { "name": "Nebenkosten-Erstattung", "icon": "loop", "anteil": 5, "text": "Mieter erstatten Kosten für Gebäudedienste. 14,4 Mio. $." },
+      { "name": "Energie", "icon": "bolt", "anteil": 3, "text": "Energieerlöse, die Vesta gesondert ausweist. 9,6 Mio. $." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent der Mieteinnahmen von Vesta lauten auf US-Dollar?",
+    "antwort": 90,
+    "einheit": "%",
+    "text": "Im vierten Quartal 2025 lauteten 89,9 % der Mieterlöse auf Dollar und waren an die Inflation gekoppelt."
+  },
+  "staerken": [
+    { "icon": "factory", "titel": "Nachfrage aus der Industrie", "kurz": "86 % der neuen Verträge: Fertigung.", "text": "86 % der 2025 neu unterschriebenen Mietverträge kamen laut Vesta aus der Fertigung. Mieter sind vor allem multinationale Konzerne." },
+    { "icon": "up", "titel": "Wachsende Mieten", "kurz": "Mieterlöse plus 11,8 %.", "text": "Die Mieterlöse stiegen 2025 um 11,8 %. Das Ergebnis aus dem laufenden Betrieb (FFO) wuchs um 9,2 % auf 174,9 Mio. $." },
+    { "icon": "shield", "titel": "Dollar und Inflationsschutz", "kurz": "89,9 % der Mieten in Dollar.", "text": "Fast alle Mieten lauten auf Dollar und steigen mit der Inflation. Das schützt vor Schwankungen des mexikanischen Peso." }
+  ],
+  "risiken": [
+    { "icon": "home", "titel": "Leerstand", "kurz": "Belegung im Gesamtbestand 89,7 %.", "text": "Ende 2025 war rund jede zehnte Fläche nicht vermietet. Bei stabilisierten Objekten lag die Belegung bei 93,6 %." },
+    { "icon": "bank", "titel": "Schulden", "kurz": "1,28 Mrd. $ Finanzschulden.", "text": "Ende 2025 hatte Vesta 1.275,2 Mio. $ Finanzschulden, davon nur 1,8 Mio. $ kurzfristig. Zinsen belasten das Ergebnis." },
+    { "icon": "globe", "titel": "Abhängig vom US-Handel", "kurz": "Handelsregeln wirken auf Fabriken.", "text": "Die Nachfrage hängt an Industrie-Investitionen in Mexiko. Neue Zölle oder Handelsregeln mit den USA können Ansiedlungen verzögern." }
+  ],
+  "quiz": {
+    "frage": "Wie viele Immobilien besaß Vesta Ende 2025?",
+    "optionen": ["Rund 30", "234", "Über 2.000"],
+    "richtig": 1,
+    "text": "Vesta besaß 234 Objekte mit 43,0 Mio. Quadratfuß (4,0 Mio. m²) Mietfläche in 16 Bundesstaaten."
+  },
+  "belege": [
+    { "titel": "Vesta: Quartalsbericht 4. Quartal 2025 (Form 6-K, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1969373/000196937326000006/quarterlyreport4q2025ex-991.htm", "abgerufen": "2026-12-07" },
+    { "titel": "Corporación Inmobiliaria Vesta Reports Fourth Quarter 2025 Earnings Results (Business Wire)", "url": "https://www.businesswire.com/news/home/20260219555425/en/Corporaci%C3%B3n-Inmobiliaria-Vesta-Reports-Fourth-Quarter-2025-Earnings-Results", "abgerufen": "2026-12-07" }
+  ]
+}

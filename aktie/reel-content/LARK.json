@@ -1,0 +1,49 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "LARK",
+  "stand": "2026-12-07",
+  "hook": "Eine Bank, die *Bauern* und Kleinstädte in Kansas finanziert.",
+  "satz": "Landmark Bancorp ist die Holding der Landmark National Bank, einer Regionalbank mit 29 Filialen in 23 Orten in Kansas.",
+  "karte": "Regionalbank aus Kansas",
+  "bausteine": [
+    { "icon": "bank", "name": "Kredite" },
+    { "icon": "wallet", "name": "Einlagen" },
+    { "icon": "home", "name": "Hypotheken" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Zinsüberschuss", "icon": "pct", "anteil": 79, "text": "Zinsen aus Krediten und Wertpapieren minus Zinsen für Einlagen: 55,7 Mio. $ im Jahr 2025." },
+      { "name": "Gebühren", "icon": "card", "anteil": 14, "text": "Kontoführung, Karten und andere Dienstleistungen: 10,2 Mio. $." },
+      { "name": "Verkauf von Krediten", "icon": "home", "anteil": 5, "text": "Gewinne aus dem Weiterverkauf von Baukrediten für Eigenheime: 3,2 Mio. $." },
+      { "name": "Sonstiges", "icon": "dots", "anteil": 2, "text": "Unter anderem Erträge aus Lebensversicherungen der Bank." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent der Kredite von Landmark sind Kredite für Gewerbeimmobilien?",
+    "antwort": 35,
+    "einheit": "%",
+    "text": "394 Mio. $ von 1,11 Mrd. $ Krediten Ende 2025, also rund 35 %. Agrarkredite machen rund 9 % aus."
+  },
+  "staerken": [
+    { "icon": "pin", "titel": "Tief verwurzelt in Kansas", "kurz": "29 Filialen in 23 Orten.", "text": "Die Bank sitzt in Manhattan, Kansas, und ist in vielen kleinen Städten des Bundesstaats vor Ort. Kunden kennen ihre Berater oft persönlich." },
+    { "icon": "up", "titel": "Höhere Zinsspanne", "kurz": "Zinsmarge stieg 2025 auf 3,86 %.", "text": "2025 stieg der Zinsüberschuss um 10 Mio. $, weil Kredite mehr einbrachten und Einlagen weniger kosteten. Der Gewinn wuchs um 44 % auf 18,8 Mio. $." },
+    { "icon": "shield", "titel": "Solides Eigenkapital", "kurz": "Eigenkapital: 10 % der Bilanz.", "text": "Ende 2025 entsprach das Eigenkapital 10,0 % der Bilanzsumme von 1,6 Mrd. $. Das ist ein Puffer für Kreditausfälle." }
+  ],
+  "risiken": [
+    { "icon": "pin", "titel": "Abhängig von einer Region", "kurz": "Fast alles hängt an Kansas.", "text": "Wenn Landwirtschaft oder Wirtschaft in Kansas schwächeln, trifft das viele Kreditnehmer der Bank zugleich." },
+    { "icon": "building", "titel": "Viele Gewerbeimmobilien", "kurz": "Größter Kreditblock im Bestand.", "text": "Rund 35 % der Kredite laufen auf Gewerbeimmobilien. Fallen deren Werte oder Mieten, steigen die Ausfälle." },
+    { "icon": "pct", "titel": "Zinsabhängigkeit", "kurz": "Zinsen bringen fast 80 % der Erträge.", "text": "Sinken die Zinsen für Kredite schneller als die für Einlagen, schrumpft der wichtigste Ertrag der Bank." }
+  ],
+  "quiz": {
+    "frage": "Womit verdient Landmark Bancorp das meiste Geld?",
+    "optionen": ["Kontogebühren", "Zinsüberschuss", "Vermögensverwaltung"],
+    "richtig": 1,
+    "text": "Rund 79 % der Erträge 2025 kamen aus der Differenz zwischen Kredit- und Einlagenzinsen."
+  },
+  "belege": [
+    { "titel": "Landmark Bancorp: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung)", "url": "https://s25.q4cdn.com/731731733/files/doc_news/2026/Jan/28/LBI-Q4-2025-Earning-Release-Final.pdf", "abgerufen": "2026-12-07" },
+    { "titel": "Landmark Bancorp: Geschäftsbericht 2025", "url": "https://s25.q4cdn.com/731731733/files/doc_financials/2025/ar/2025-Annual-Report.pdf", "abgerufen": "2026-12-07" },
+    { "titel": "Motley Fool: Landmark Bancorp Q4 2025 Earnings Call Transcript", "url": "https://www.fool.com/earnings/call-transcripts/2026/01/29/landmark-bancorp-lark-q4-2025-earnings-transcript", "abgerufen": "2026-12-07" }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "IMOS",
+  "stand": "2026-12-07",
+  "hook": "Sie entwerfen keine Chips, sie *prüfen und verpacken* sie für andere.",
+  "satz": "ChipMOS aus Taiwan testet und verpackt Halbleiter anderer Firmen, vor allem Speicherchips und Treiberchips für Displays.",
+  "karte": "Chip-Tester und Verpacker",
+  "bausteine": [
+    { "icon": "search", "name": "Testen" },
+    { "icon": "box", "name": "Verpacken" },
+    { "icon": "chip", "name": "Display-Chips" }
+  ],
+  "geldquellen": {
+    "gj": 2024,
+    "items": [
+      { "name": "Display-Treiberchips", "icon": "eye", "anteil": 32, "text": "Verpacken und Testen von Treiberchips für Bildschirme: 7,3 Mrd. NT$ Umsatz 2024." },
+      { "name": "Verpacken", "icon": "box", "anteil": 24, "text": "Gehäuse für Speicher- und Logikchips, damit sie in Geräte eingebaut werden können." },
+      { "name": "Bumping", "icon": "dots", "anteil": 22, "text": "Winzige Kontakthöcker auf dem Wafer, über die der Chip später angeschlossen wird." },
+      { "name": "Testen", "icon": "search", "anteil": 22, "text": "Prüfung von Speicher- und Logikchips, bevor sie an Kunden gehen." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent des Umsatzes brachten 2024 die fünf größten Kunden?",
+    "antwort": 60,
+    "einheit": "%",
+    "text": "Laut Jahresbericht kamen 2024 60 % des Umsatzes von nur fünf Kunden."
+  },
+  "staerken": [
+    { "icon": "chip", "titel": "Spezialist für Displays", "kurz": "Ein Drittel des Umsatzes.", "text": "Verpacken und Testen von Display-Treiberchips brachte 2024 rund 32 % des Umsatzes. Der Umsatz mit OLED-Treibern wuchs laut Firma um über 27 %." },
+    { "icon": "gear", "titel": "Alles aus einer Hand", "kurz": "Bumping, Verpacken, Testen.", "text": "ChipMOS deckt mehrere Schritte nach der Chipfertigung ab. Kunden können mehrere Schritte bei einem Dienstleister erledigen lassen." },
+    { "icon": "dollar", "titel": "Großer Umsatz in Dollar", "kurz": "Fast 58 % in US-Dollar.", "text": "Ein großer Teil der Rechnungen läuft in US-Dollar. Der Umsatz 2024 lag bei 22,7 Mrd. NT$, rund 692 Mio. $." }
+  ],
+  "risiken": [
+    { "icon": "users", "titel": "Wenige große Kunden", "kurz": "Fünf Kunden, 60 % des Umsatzes.", "text": "Verliert ChipMOS einen großen Auftraggeber oder kürzt dieser seine Bestellungen, fällt ein spürbarer Teil des Umsatzes weg." },
+    { "icon": "factory", "titel": "Hohe Fixkosten", "kurz": "Leere Anlagen kosten trotzdem.", "text": "Die Maschinen kosten auch bei schwacher Nachfrage Geld. 2024 sank die Bruttomarge auf 13,0 % nach 16,6 % im Vorjahr." },
+    { "icon": "loop", "titel": "Zyklische Branche", "kurz": "Speicher und TV schwanken.", "text": "Schwache Nachfrage nach Fernsehern drückte 2024 die Auslastung bei Display-Chips. Auch Speicherchips laufen in Zyklen." }
+  ],
+  "quiz": {
+    "frage": "Was macht ChipMOS mit den Chips anderer Firmen?",
+    "optionen": ["Entwirft sie", "Testet und verpackt sie", "Verkauft sie im Laden"],
+    "richtig": 1,
+    "text": "ChipMOS ist Dienstleister: Es testet, verpackt und versieht Chips mit Kontakthöckern, die andere Firmen entwickelt haben."
+  },
+  "belege": [
+    { "titel": "ChipMOS Technologies: Jahresbericht Form 20-F für 2024 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1123134/000095017025053927/imos-20241231.htm", "abgerufen": "2026-12-07" },
+    { "titel": "ChipMOS: Ergebnisse 4. Quartal 2024 (Zusammenfassung)", "url": "https://quartr.com/events/chipmos-technologies-inc-8150-q4-2024_FMNhbvCz", "abgerufen": "2026-12-07" }
+  ]
+}

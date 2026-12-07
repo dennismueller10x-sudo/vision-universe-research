@@ -1,0 +1,48 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "SLNG",
+  "stand": "2026-12-07",
+  "hook": "Liefert Flüssigerdgas für *Raketen*, Minen und Schiffe.",
+  "satz": "Anbieter von verflüssigtem Erdgas (LNG), der es in Texas und Louisiana herstellt und per Tankauflieger zu Kunden ohne Gasleitung bringt.",
+  "karte": "Erdgas ohne Pipeline",
+  "bausteine": [
+    { "icon": "factory", "name": "Verflüssigung" },
+    { "icon": "truck", "name": "Transport" },
+    { "icon": "gear", "name": "Mietgeräte" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "LNG-Verkauf", "icon": "drop", "anteil": 84, "text": "Selbst hergestelltes oder zugekauftes LNG, samt Lieferung zum Kunden." },
+      { "name": "Gerätemiete", "icon": "gear", "anteil": 8, "text": "Tanks, Verdampfer und Tankauflieger zur Miete, nach Tages- oder Monatssatz." },
+      { "name": "Service vor Ort", "icon": "users", "anteil": 7, "text": "Techniker bauen Anlagen beim Kunden auf und betreuen sie im Betrieb." },
+      { "name": "Sonstiges", "icon": "dots", "anteil": 1, "text": "Weiterberechnete Kosten, die Stabilis für Kunden auslegt." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Zwei Verträge endeten Ende 2025. Wie viel Prozent vom Jahresumsatz brachten sie zusammen?",
+    "antwort": 51,
+    "einheit": "%",
+    "text": "Ein Bunker-Vertrag für Schiffe in Galveston brachte rund 32 %, ein Stromvertrag in Louisiana rund 19 % des Umsatzes 2025."
+  },
+  "staerken": [
+    { "icon": "factory", "titel": "Eigene Verflüssiger", "kurz": "Werke in Texas und Louisiana.", "text": "George West (Texas) schafft bis zu 100.000 Gallonen LNG am Tag, Port Allen (Louisiana) bis zu 30.000." },
+    { "icon": "truck", "titel": "Pipeline auf Rädern", "kurz": "Über 170 mobile Geräte.", "text": "Tankauflieger, Lagertanks und Verdampfer bringen Erdgas dorthin, wo keine Leitung liegt, etwa zu Minen oder Baustellen." },
+    { "icon": "clock", "titel": "Lange Erfahrung", "kurz": "Über 580 Mio. Gallonen geliefert.", "text": "In 22 Jahren lieferte Stabilis mehr als 580 Mio. Gallonen LNG in über 60.000 Lkw-Fahrten aus." }
+  ],
+  "risiken": [
+    { "icon": "users", "titel": "Wenige Großkunden", "kurz": "Zwei Verträge liefen 2025 aus.", "text": "Ersatz ist vereinbart, beginnt aber erst 2027: ein Rechenzentrums-Vertrag und zwei Bunker-Verträge für Kreuzfahrtschiffe." },
+    { "icon": "building", "titel": "Großprojekt Galveston", "kurz": "Neues Werk braucht Finanzierung.", "text": "Die Bunker-Verträge hängen an einem geplanten Werk für 350.000 Gallonen am Tag. Ohne Finanzierung und rechtzeitigen Bau können Kunden aussteigen." },
+    { "icon": "bolt", "titel": "Konkurrenz durch Diesel", "kurz": "LNG muss billiger bleiben.", "text": "Der härteste Wettbewerber sind Diesel, Schiffsdiesel und Propan. Verschieben sich die Preise, lohnt sich LNG für Kunden weniger." }
+  ],
+  "quiz": {
+    "frage": "Wofür nutzen Raumfahrtfirmen das LNG von Stabilis?",
+    "optionen": ["Als Raketentreibstoff", "Zum Kühlen von Satelliten", "Als Baustoff"],
+    "richtig": 0,
+    "text": "LNG dient als Treibstoff für wiederverwendbare Raketen. 2025 kamen zwei neue Raumfahrtkunden dazu."
+  },
+  "belege": [
+    { "titel": "Stabilis Solutions: Jahresbericht 2025 (Form 10-K, Erlösarten und Kunden)", "url": "https://www.sec.gov/Archives/edgar/data/1043186/000143774926007090/slng20251231_10k.htm", "abgerufen": "2026-12-07" },
+    { "titel": "Stabilis Solutions: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung)", "url": "https://www.sec.gov/Archives/edgar/data/1043186/000143774926006921/ex_892279.htm", "abgerufen": "2026-12-07" }
+  ]
+}

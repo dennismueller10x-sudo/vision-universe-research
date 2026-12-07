@@ -1,0 +1,57 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "IMKTA",
+  "stand": "2026-12-07",
+  "hook": "Ein Supermarkt, der seine *Milch* auch an die Konkurrenz liefert.",
+  "satz": "Ingles betreibt 194 Supermärkte im Südosten der USA und besitzt die meisten Gebäude, eine Molkerei und Einkaufszentren selbst.",
+  "karte": "Supermarktkette mit eigenem Grund",
+  "bausteine": [
+    { "icon": "basket", "name": "Supermärkte" },
+    { "icon": "drop", "name": "Molkerei" },
+    { "icon": "building", "name": "Immobilien" }
+  ],
+  "segmente": {
+    "gj": 2026,
+    "einheit": "Mio. $",
+    "items": [
+      { "name": "Einzelhandel", "icon": "basket", "umsatz": 5201.4, "gewinn": 114.9, "text": "Lebensmittel, Drogerie, Frische und Kraftstoff in den Märkten. 5.201,4 Mio. $ Umsatz, 114,9 Mio. $ operativer Gewinn." },
+      { "name": "Molkerei und Mieten", "icon": "drop", "umsatz": 222.1, "gewinn": 17.7, "text": "Milch aus der eigenen Molkerei und Mieten der Einkaufszentren. 222,1 Mio. $ Umsatz, 17,7 Mio. $ operativer Gewinn." }
+    ]
+  },
+  "geldquellen": {
+    "gj": 2026,
+    "items": [
+      { "name": "Lebensmittel", "icon": "basket", "anteil": 36, "text": "Trockensortiment wie Konserven, Getränke und Snacks: 1.940,8 Mio. $." },
+      { "name": "Frische", "icon": "leaf", "anteil": 26, "text": "Fleisch, Obst, Gemüse, Molkereiprodukte und Backwaren: 1.429,6 Mio. $." },
+      { "name": "Non-Food", "icon": "box", "anteil": 20, "text": "Drogerie, Apotheke und Haushaltswaren: 1.109,2 Mio. $." },
+      { "name": "Kraftstoff", "icon": "car", "anteil": 13, "text": "Tankstellen an den Märkten: 721,8 Mio. $." },
+      { "name": "Molkerei und Mieten", "icon": "building", "anteil": 4, "text": "Milchverkauf an Dritte und Mieten der Einkaufszentren: 222,1 Mio. $." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent ihrer Produkte verkauft die Ingles-Molkerei Milkco an fremde Kunden?",
+    "antwort": 82,
+    "einheit": "%",
+    "text": "Rund 82 % gehen an andere Händler, Großküchen und Lager in 22 Bundesstaaten."
+  },
+  "staerken": [
+    { "icon": "home", "titel": "Eigene Gebäude", "kurz": "176 Märkte stehen auf eigenem Grund.", "text": "Ingles besitzt die Immobilien der meisten Märkte selbst und zahlt dort keine Miete an Dritte. Nur 21 Standorte sind gemietet." },
+    { "icon": "factory", "titel": "Eigene Molkerei", "kurz": "Liefert rund 70 % der Milch.", "text": "Milkco in Asheville liefert etwa 69,8 % der Milchprodukte in den Ingles-Märkten und verkauft zusätzlich an andere Händler." },
+    { "icon": "wallet", "titel": "Viel Bargeld", "kurz": "459 Mio. $ auf dem Konto.", "text": "Zum Geschäftsjahresende 2026 lagen 459,3 Mio. $ Bargeld bei 497,3 Mio. $ Schulden; die Kreditlinie war nicht gezogen." }
+  ],
+  "risiken": [
+    { "icon": "pin", "titel": "Nur eine Region", "kurz": "Alle Märkte im Südosten der USA.", "text": "Zentrale, Lager und Molkerei liegen in North Carolina. Die Wirtschaftslage dieser einen Region bestimmt das Geschäft stark." },
+    { "icon": "drop", "titel": "Stürme", "kurz": "Helene schloss Märkte bis heute.", "text": "Hurrikan Helene verursachte 2024 Abschreibungen von über 30 Mio. $. Drei Märkte sind noch zu und sollen 2027 oder 2028 öffnen." },
+    { "icon": "pct", "titel": "Dünne Margen", "kurz": "Wenig Gewinn je Dollar Umsatz.", "text": "Der Lebensmittelhandel ist laut Bericht hart umkämpft: 2026 blieben 132,6 Mio. $ operativer Gewinn bei 5,42 Mrd. $ Umsatz." }
+  ],
+  "quiz": {
+    "frage": "Wie viele Supermärkte betreibt Ingles?",
+    "optionen": ["Rund 50", "Rund 200", "Rund 2.000"],
+    "richtig": 1,
+    "text": "Zum Ende des Geschäftsjahrs 2026 waren es 194 Märkte in sechs Bundesstaaten im Südosten der USA."
+  },
+  "belege": [
+    { "titel": "Ingles Markets: Jahresbericht 10-K Geschäftsjahr 2026 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/50493/000005049326000023/imkt-20260926x10k.htm", "abgerufen": "2026-12-07" },
+    { "titel": "Ingles Markets: Ergebnisse viertes Quartal und Geschäftsjahr 2026 (8-K, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/0000050493/000143774926038232/ex_1050620.htm", "abgerufen": "2026-12-07" }
+  ]
+}

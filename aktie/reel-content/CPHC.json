@@ -1,0 +1,48 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "CPHC",
+  "stand": "2026-12-07",
+  "hook": "Eine Pferderennbahn, die das meiste Geld mit *Kartenspielen* verdient.",
+  "satz": "Betreiber der Pferderennbahn Canterbury Park in Shakopee, Minnesota, mit Kartencasino, Gastronomie und rund 140 Acres freiem Land für neue Wohn- und Gewerbebauten.",
+  "karte": "Rennbahn mit Pokersaal",
+  "bausteine": [
+    { "icon": "game", "name": "Kartencasino" },
+    { "icon": "star", "name": "Pferderennen" },
+    { "icon": "building", "name": "Grundstücke" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Kartencasino", "icon": "game", "anteil": 62, "text": "Poker und Tischspiele rund um die Uhr. Das Haus spielt nicht mit, sondern nimmt einen Anteil am Einsatz." },
+      { "name": "Gastronomie", "icon": "food", "anteil": 14, "text": "Essen und Getränke für Besucher von Rennbahn und Casino." },
+      { "name": "Pferdewetten", "icon": "star", "anteil": 13, "text": "Wetten auf eigene Rennen von Mai bis September und ganzjährig auf übertragene Rennen anderer Bahnen." },
+      { "name": "Sonstiges", "icon": "dots", "anteil": 11, "text": "Weitere Erlöse, die laut Bericht vor allem aus Casino, Rennen und Gastronomie stammen." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent des Umsatzes von Canterbury Park kommen aus den Pferdewetten?",
+    "antwort": 13,
+    "einheit": "%",
+    "text": "Nur 12,9 % im Jahr 2025. Das Kartencasino brachte 62,3 % der 59,6 Mio. $ Umsatz."
+  },
+  "staerken": [
+    { "icon": "pin", "titel": "Großes eigenes Gelände", "kurz": "Etwa 260 Acres in Shakopee.", "text": "Rund 140 Acres gelten als ungenutzt und werden als Canterbury Commons für Wohnungen, Büros, Hotel und Gastronomie entwickelt. Rund 40 Acres sind schon in vier Projekte eingebracht." },
+    { "icon": "game", "titel": "Casino ohne eigenes Spielrisiko", "kurz": "Das Haus nimmt nur eine Gebühr.", "text": "Beim Poker zieht das Casino 5 bis 10 % des Pots ab, höchstens 5 $ je Spiel. Ob ein Spieler gewinnt oder verliert, ändert am Ertrag des Hauses nichts." },
+    { "icon": "wallet", "titel": "Positiver Mittelzufluss", "kurz": "8,9 Mio. $ aus dem Betrieb 2025.", "text": "Trotz eines kleinen Nettoverlusts flossen 2025 aus dem laufenden Geschäft 8,9 Mio. $ zu. Der Verlust stammte vor allem aus Beteiligungen an Bauprojekten." }
+  ],
+  "risiken": [
+    { "icon": "users", "titel": "Starke Casino-Nachbarn", "kurz": "Mystic Lake liegt 4 Meilen entfernt.", "text": "Minnesotas größtes Casino gehört einer Stammesgemeinschaft und bietet auch Spielautomaten an. Canterbury hat nur Poker und Kartentische." },
+    { "icon": "down", "titel": "Weniger Geld für Rennen", "kurz": "Zuschüsse des Nachbarn fielen weg.", "text": "Bis 2022 zahlte die Stammesgemeinschaft jährlich 7,3 Mio. $ für Preisgelder und 1,6 Mio. $ für Werbung. Seit der Vertrag endete, ist der Rennbetrieb weniger ertragreich." },
+    { "icon": "building", "titel": "Verluste bei Bauprojekten", "kurz": "5,2 Mio. $ Minus aus Beteiligung.", "text": "Die Beteiligung an Bauprojekten auf dem eigenen Gelände kostete 2025 anteilig 5,2 Mio. $. Deshalb stand unter dem Strich ein Verlust von 0,5 Mio. $." }
+  ],
+  "quiz": {
+    "frage": "Wie verdient das Casino von Canterbury Park am Poker?",
+    "optionen": ["Es spielt selbst mit", "Anteil am Einsatz", "Feste Stundenmiete"],
+    "richtig": 1,
+    "text": "Es zieht 5 bis 10 % vom Pot ab, höchstens 5 $ je Spiel, und hat kein eigenes Interesse am Ausgang."
+  },
+  "belege": [
+    { "titel": "Canterbury Park Holding Corporation: Jahresbericht Form 10-K für 2025 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1672909/000143774926007464/cphc20251231_10k.htm", "abgerufen": "2026-12-07" },
+    { "titel": "Canterbury Park Holding Corporation: Quartalsbericht Form 10-Q zum 30.09.2026 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1672909/000143774926036475/cphc20260930_10q.htm", "abgerufen": "2026-12-07" }
+  ]
+}

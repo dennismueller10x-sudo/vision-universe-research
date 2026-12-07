@@ -1,0 +1,51 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "SHEL",
+  "stand": "2026-12-07",
+  "hook": "Die Ölförderung macht 2 % vom Umsatz und fast 40 % vom *Gewinn*.",
+  "satz": "Shell aus London fördert Öl und Gas, handelt mit Flüssiggas und verkauft Kraftstoff an über 42.000 Tankstellen und Mobilitätsstandorten.",
+  "karte": "Öl, Gas und Tankstellen",
+  "bausteine": [
+    { "icon": "drop", "name": "Öl und Gas" },
+    { "icon": "plane", "name": "Flüssiggas" },
+    { "icon": "car", "name": "Tankstellen" }
+  ],
+  "segmente": {
+    "gj": 2025,
+    "einheit": "Mrd. $",
+    "items": [
+      { "name": "Marketing", "icon": "car", "umsatz": 111.9, "gewinn": 4.0, "text": "Tankstellen, Schmierstoffe und Kraftstoff für Firmen. 111,9 Mrd. $ Außenumsatz, 4,0 Mrd. $ bereinigter Gewinn." },
+      { "name": "Chemie und Raffinerien", "icon": "factory", "umsatz": 77.1, "gewinn": 1.1, "text": "Raffinerien, Chemiewerke und Ölhandel. 77,1 Mrd. $ Außenumsatz, nur 1,1 Mrd. $ bereinigter Gewinn." },
+      { "name": "Integriertes Gas", "icon": "plane", "umsatz": 38.5, "gewinn": 8.0, "text": "Gasförderung, Verflüssigung und Handel mit Flüssiggas (LNG). 38,5 Mrd. $ Außenumsatz, 8,0 Mrd. $ Gewinn." },
+      { "name": "Strom und Lösungen", "icon": "bolt", "umsatz": 34.4, "gewinn": 0.2, "text": "Handel mit Strom und Pipelinegas, Wind- und Solarparks. 34,4 Mrd. $ Außenumsatz, 0,2 Mrd. $ Gewinn." },
+      { "name": "Upstream (Förderung)", "icon": "drop", "umsatz": 5.1, "gewinn": 7.4, "text": "Öl- und Gasförderung. Verkauft fast alles an andere Shell-Sparten: 5,1 Mrd. $ Außenumsatz, 7,4 Mrd. $ Gewinn." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent vom Shell-Umsatz an Kunden außerhalb des Konzerns bringt die Förderung (Upstream)?",
+    "antwort": 2,
+    "einheit": "%",
+    "text": "Nur 5,1 von 266,9 Mrd. $. Den Großteil ihres Öls verkauft die Sparte intern weiter, verdient aber 7,4 Mrd. $."
+  },
+  "staerken": [
+    { "icon": "plane", "titel": "Großer Flüssiggas-Händler", "kurz": "72,9 Mio. Tonnen LNG verkauft.", "text": "Shell verkaufte 2025 72,9 Mio. Tonnen Flüssiggas. Mit eigener Förderung, Schiffen und Handelsbüros kann die Firma Ladungen dorthin lenken, wo sie gebraucht werden." },
+    { "icon": "pin", "titel": "Dichtes Tankstellennetz", "kurz": "42.724 Standorte Ende 2025.", "text": "Shell zählt sich zu den größten Tankstellenbetreibern der Welt, mit Standorten in mehr als 80 Märkten. Schwache Standorte wurden zuletzt verkauft oder geschlossen." },
+    { "icon": "dollar", "titel": "Hoher Mittelzufluss", "kurz": "42,9 Mrd. $ aus dem Geschäft 2025.", "text": "Das laufende Geschäft brachte 2025 rund 42,9 Mrd. $ an Mittelzufluss. Damit finanziert Shell neue Projekte, Dividende und Aktienrückkäufe." }
+  ],
+  "risiken": [
+    { "icon": "chart", "titel": "Abhängig von Öl- und Gaspreis", "kurz": "Den Preis bestimmt der Weltmarkt.", "text": "Fallen Öl- und Gaspreise, sinkt der Gewinn schnell. Der bereinigte Gewinn lag 2025 mit 18,5 Mrd. $ rund ein Fünftel unter dem Vorjahr." },
+    { "icon": "scale", "titel": "Klagen zum Klima", "kurz": "Verfahren in den Niederlanden.", "text": "Umweltgruppen haben 2025 gegen ein Urteil zugunsten von Shell vor dem obersten Gericht der Niederlande Berufung eingelegt. Es geht um Vorgaben zur CO2-Senkung." },
+    { "icon": "factory", "titel": "Schwache Chemie", "kurz": "Viel Umsatz, wenig Gewinn.", "text": "Raffinerien und Chemie brachten 2025 nur 1,1 Mrd. $ bereinigten Gewinn auf 77,1 Mrd. $ Außenumsatz. Im vierten Quartal schrieb die Chemie Verlust." }
+  ],
+  "quiz": {
+    "frage": "Welche Sparte bringt Shell den meisten Umsatz?",
+    "optionen": ["Ölförderung", "Tankstellen (Marketing)", "Flüssiggas"],
+    "richtig": 1,
+    "text": "Marketing brachte 2025 111,9 Mrd. $, rund 42 % des Umsatzes. Den meisten Gewinn brachte Flüssiggas."
+  },
+  "belege": [
+    { "titel": "Shell plc: Form 20-F 2025 (Segmentinformationen, Note 7)", "url": "https://www.sec.gov/Archives/edgar/data/1306965/000162828026017024/shel-20251231.htm", "abgerufen": "2026-12-07" },
+    { "titel": "Shell plc publishes fourth quarter 2025 press release", "url": "https://www.nasdaq.com/press-release/shell-plc-publishes-fourth-quarter-2025-press-release-2026-02-05", "abgerufen": "2026-12-07" },
+    { "titel": "Shell reports fourth-quarter profit drop but sustains shareholder returns (Oil & Gas Journal)", "url": "https://www.ogj.com/general-interest/companies/news/55355660/shell-reports-fourth-quarter-profit-drop-but-sustains-shareholder-returns", "abgerufen": "2026-12-07" }
+  ]
+}

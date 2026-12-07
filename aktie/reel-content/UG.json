@@ -1,0 +1,47 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "UG",
+  "stand": "2026-12-07",
+  "hook": "Ein Gel-Hersteller, dessen größter Umsatz ein *Katheter*-Medikament ist.",
+  "satz": "Kleiner Hersteller aus New York: Gel-Zutaten für Kosmetik, Gleitgele für Medizinprodukte und ein zugelassenes Medikament für Blasenkatheter.",
+  "karte": "Spezialchemie mit Pharma-Standbein",
+  "bausteine": [
+    { "icon": "flask", "name": "Kosmetik-Gele" },
+    { "icon": "health", "name": "Medikamente" },
+    { "icon": "drop", "name": "Gleitgele" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Pharmazeutika", "icon": "health", "anteil": 51, "text": "Vor allem Renacidin gegen Ablagerungen in Blasenkathetern. 5,43 Mio. $ Umsatz, nur in den USA verkauft." },
+      { "name": "Kosmetik-Zutaten", "icon": "flask", "anteil": 29, "text": "Lubrajel-Gele für Cremes und Make-up, verkauft über Händler wie Ashland. 3,01 Mio. $ Umsatz." },
+      { "name": "Medizin-Gleitgele", "icon": "drop", "anteil": 20, "text": "Gele für Katheter, Instrumente und Mundpflege, direkt an Hersteller. 2,11 Mio. $ Umsatz." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent vom Umsatz brachte 2025 ein einziges Medikament, Renacidin?",
+    "antwort": 45,
+    "einheit": "%",
+    "text": "Renacidin brachte 2025 rund 45 % des Umsatzes. Zusammen mit der Gel-Marke Lubrajel waren es 93 %."
+  },
+  "staerken": [
+    { "icon": "health", "titel": "Zugelassenes Medikament", "kurz": "Renacidin ist von der FDA zugelassen.", "text": "Das Mittel löst Ablagerungen in Blasenkathetern. 2025 wuchs der Pharma-Umsatz um 15 %, Anfang 2026 nahmen zwei große Abrechnungsdienste es in ihre Listen auf." },
+    { "icon": "star", "titel": "Bekannte Gel-Marke", "kurz": "Lubrajel steckt in Cremes weltweit.", "text": "Die Lubrajel-Gele werden von großen Kosmetikherstellern verwendet. Eine Naturlinie ist nach dem COSMOS-Standard zertifiziert." },
+    { "icon": "cal", "titel": "Seit 1942 im Geschäft", "kurz": "Eigene Fabrik auf Long Island.", "text": "Fast alle Produkte entstehen im eigenen Werk in Hauppauge, New York. 2025 zahlte die Firma zwei Dividenden von 0,35 $ und 0,25 $ je Aktie." }
+  ],
+  "risiken": [
+    { "icon": "users", "titel": "Abhängig von einem Händler", "kurz": "Ashland verkauft den Großteil der Gele.", "text": "Die Verkäufe an den Händler Ashland fielen 2025 um 54 %. Dadurch sank der Gesamtumsatz um 13 % auf 10,5 Mio. $." },
+    { "icon": "factory", "titel": "Ein Lohnhersteller", "kurz": "Renacidin kommt aus fremder Fabrik.", "text": "Das wichtigste Medikament stellt ein einziger Vertragshersteller her. Fällt er aus, fehlt ein großer Teil des Umsatzes." },
+    { "icon": "pct", "titel": "Preisdruck bei Zutaten", "kurz": "Billigere Anbieter drängen in den Markt.", "text": "Laut Jahresbericht gibt es deutlichen Preisdruck durch günstige Wettbewerber bei Kosmetik-Zutaten. Viele Konkurrenten sind deutlich größer." }
+  ],
+  "quiz": {
+    "frage": "Welche Produktgruppe brachte 2025 den meisten Umsatz?",
+    "optionen": ["Kosmetik-Zutaten", "Pharmazeutika", "Medizin-Gleitgele"],
+    "richtig": 1,
+    "text": "Pharmazeutika brachten 51 % des Umsatzes, Kosmetik-Zutaten nur noch 29 %."
+  },
+  "belege": [
+    { "titel": "United-Guardian: Jahresbericht 2025 (Form 10-K, Umsatz nach Produktgruppen)", "url": "https://www.sec.gov/Archives/edgar/data/101295/000117184326001973/ug20251231_10k.htm", "abgerufen": "2026-12-07" },
+    { "titel": "SEC EDGAR: Einreichung Form 10-K 2025 von United-Guardian", "url": "https://www.sec.gov/Archives/edgar/data/101295/000117184326001973/0001171843-26-001973-index.htm", "abgerufen": "2026-12-07" }
+  ]
+}

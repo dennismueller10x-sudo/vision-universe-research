@@ -1,0 +1,55 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "MLSS",
+  "stand": "2026-12-07",
+  "hook": "Die Spritze beim Zahnarzt, gesteuert von einem *Computer*.",
+  "satz": "Ein kleiner US-Medizintechniker, der computergesteuerte Injektionsgeräte für Zahnärzte und für Rückenmarksnarkosen herstellen lässt und verkauft.",
+  "karte": "Computergesteuerte Spritzen",
+  "bausteine": [
+    { "icon": "health", "name": "Zahnmedizin" },
+    { "icon": "chip", "name": "Drucksensor" },
+    { "icon": "loop", "name": "Einwegteile" }
+  ],
+  "segmente": {
+    "gj": 2025,
+    "einheit": "Mio. $",
+    "items": [
+      { "name": "Dental", "icon": "health", "umsatz": 8.79, "gewinn": 1.92, "text": "Injektionssysteme Wand und STA für Zahnärzte samt Einweg-Handstücken. 8,79 Mio. $ Umsatz, 1,92 Mio. $ Sparten-Gewinn." },
+      { "name": "Medizin", "icon": "flask", "umsatz": 0.18, "gewinn": -1.43, "text": "CompuFlo-System für Epiduralnarkosen. 0,18 Mio. $ Umsatz, 1,43 Mio. $ Sparten-Verlust." }
+    ]
+  },
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "USA", "icon": "pin", "anteil": 55, "text": "Verkauf an US-Praxen, auch direkt über den eigenen Onlineshop." },
+      { "name": "Übrige Welt", "icon": "globe", "anteil": 41, "text": "Verkauf über Händler in Kanada und mehr als 40 weiteren Ländern." },
+      { "name": "China", "icon": "globe", "anteil": 3, "text": "2025 erstmals Geräteverkäufe nach China für rund 0,31 Mio. $." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent des Umsatzes kamen 2025 aus Einweg-Handstücken statt aus Geräten?",
+    "antwort": 80,
+    "einheit": "%",
+    "text": "Rund 7,1 von 9,0 Mio. $ kamen aus Einweg-Handstücken. Die Geräte selbst brachten nur etwa 1,8 Mio. $."
+  },
+  "staerken": [
+    { "icon": "star", "titel": "Bekannt bei Zahnärzten", "kurz": "Die Wand gibt es seit den 1990ern.", "text": "Das Dental-System Wand wurde 1996 von der FDA freigegeben. Die Firma bezeichnet es heute als Marktführer bei computergesteuerten Zahn-Injektionen." },
+    { "icon": "loop", "titel": "Wiederkehrende Einwegteile", "kurz": "Jede Spritze braucht ein Handstück.", "text": "Für jede Behandlung wird ein neues Einweg-Handstück gebraucht. Diese Teile brachten 2025 rund 80 % des Umsatzes." },
+    { "icon": "shield", "titel": "Eigene Drucktechnik", "kurz": "Patente auf den Drucksensor DPS.", "text": "Die Technik misst den Druck an der Nadelspitze in Echtzeit. Sie ist durch Patente geschützt und von der FDA für bestimmte Anwendungen freigegeben." }
+  ],
+  "risiken": [
+    { "icon": "down", "titel": "Zweifel am Fortbestand", "kurz": "Nur 1,1 Mio. $ Bargeld Ende 2025.", "text": "Der Prüfer sieht erhebliche Zweifel an der Fortführung. Ende 2025 lagen 1,1 Mio. $ in der Kasse, 2025 flossen 2,9 Mio. $ im laufenden Geschäft ab." },
+    { "icon": "health", "titel": "Medizin-Sparte kommt kaum voran", "kurz": "Nur 0,18 Mio. $ Umsatz in 2025.", "text": "Das Epidural-System CompuFlo brachte 2025 kaum Umsatz. Ärzte und Kliniken müssen es erst annehmen, und die Erstattung ist noch begrenzt." },
+    { "icon": "factory", "titel": "Abhängig von Zulieferern", "kurz": "Fertigung nur bei Fremdfirmen.", "text": "Geräte und Handstücke stellen Fremdfirmen her, teils ein einziger Hersteller in China. Fällt ein Lieferant aus, stockt der Verkauf." }
+  ],
+  "quiz": {
+    "frage": "Wie viele Vollzeitmitarbeiter hatte Milestone Scientific zuletzt?",
+    "optionen": ["15", "150", "1.500"],
+    "richtig": 0,
+    "text": "Laut Jahresbericht 2025 beschäftigte die Firma 15 Vollzeitkräfte und lässt die Geräte von Partnern fertigen."
+  },
+  "belege": [
+    { "titel": "Milestone Scientific: Jahresbericht 2025 (Form 10-K, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/855683/000149315226014117/form10-k.htm", "abgerufen": "2026-12-07" },
+    { "titel": "Milestone Scientific: Ergänzung zum Jahresbericht 2025 (Form 10-K/A, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/855683/000149315226021293/form10-ka.htm", "abgerufen": "2026-12-07" }
+  ]
+}

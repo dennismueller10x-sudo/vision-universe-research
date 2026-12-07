@@ -1,0 +1,50 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "SSL",
+  "stand": "2026-12-07",
+  "hook": "Fördert Kohle fast nur für die *eigenen* Werke.",
+  "satz": "Südafrikanischer Energie- und Chemiekonzern: Aus Kohle, Gas und Öl macht er Treibstoffe und Chemikalien, dazu Chemiewerke in den USA und Europa.",
+  "karte": "Treibstoff und Chemie aus Kohle",
+  "bausteine": [
+    { "icon": "factory", "name": "Kohle und Gas" },
+    { "icon": "drop", "name": "Treibstoffe" },
+    { "icon": "flask", "name": "Chemie" }
+  ],
+  "geldquellen": {
+    "gj": 2026,
+    "items": [
+      { "name": "Treibstoffe", "icon": "drop", "anteil": 45, "text": "Benzin, Diesel und Kerosin für Südafrika. 122,1 Mrd. Rand Umsatz an Kunden." },
+      { "name": "Chemie Afrika", "icon": "flask", "anteil": 22, "text": "Kunststoffe, Lösemittel und Düngerstoffe aus Südafrika. 59,9 Mrd. Rand." },
+      { "name": "Chemie Eurasien", "icon": "globe", "anteil": 15, "text": "Chemiewerke vor allem in Europa. 41,9 Mrd. Rand." },
+      { "name": "Chemie Amerika", "icon": "factory", "anteil": 15, "text": "Chemiewerke in den USA, unter anderem für Ethylen-Produkte. 40,3 Mrd. Rand." },
+      { "name": "Gas", "icon": "bolt", "anteil": 3, "text": "Erdgas aus Mosambik für Kunden in Südafrika. 8,0 Mrd. Rand an Fremde." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent der Sasol-Mitarbeiter arbeiten im Kohlebergbau?",
+    "antwort": 31,
+    "einheit": "%",
+    "text": "8.556 von 27.239 Beschäftigten gehören zur Sparte Bergbau. Ihre Kohle geht fast vollständig an die eigenen Werke."
+  },
+  "staerken": [
+    { "icon": "loop", "titel": "Eigener Rohstoff", "kurz": "Kohle kommt aus eigenen Minen.", "text": "Die Bergbau-Sparte lieferte 2025/26 Kohle für 29,3 Mrd. Rand an andere Sasol-Sparten und verkaufte fast nichts an Fremde." },
+    { "icon": "up", "titel": "Treibstoffe verdienen mehr", "kurz": "EBIT von 5,2 auf 19,9 Mrd. Rand.", "text": "Höhere Mengen, Ölpreise und Raffineriemargen ließen das Betriebsergebnis der Treibstoff-Sparte im Geschäftsjahr bis Juni 2026 stark steigen." },
+    { "icon": "wallet", "titel": "Schulden sinken", "kurz": "Nettoschulden 3,3 Mrd. US-$.", "text": "Die Nettoschulden ohne Leasing fielen auf 3,26 Mrd. US-$ nach 3,66 Mrd. US-$ ein Jahr zuvor. Das bereinigte EBITDA stieg auf 60,7 Mrd. Rand." }
+  ],
+  "risiken": [
+    { "icon": "down", "titel": "Hohe Abschreibungen", "kurz": "16,8 Mrd. Rand Wertminderungen.", "text": "2025/26 schrieb Sasol netto 16,8 Mrd. Rand auf Anlagen ab, davon 7,7 Mrd. Rand auf die Treibstoff-Raffinerie in Secunda." },
+    { "icon": "coin", "titel": "Ölpreis und Rand", "kurz": "Umsatz hängt am US-Dollar.", "text": "Der größte Teil vom Umsatz lautet auf US-Dollar oder hängt am Kurs von Rand zu Dollar. Ölpreis und Wechselkurs bewegen Umsatz und Gewinn stark." },
+    { "icon": "flask", "titel": "Chemie Afrika im Minus", "kurz": "Betriebsverlust 3,3 Mrd. Rand.", "text": "Die Sparte Chemie Afrika schrieb 2025/26 einen Betriebsverlust (LBIT) von 3,3 Mrd. Rand, vor allem wegen Wertminderungen." }
+  ],
+  "quiz": {
+    "frage": "Welche Sparte bringt Sasol den meisten Umsatz?",
+    "optionen": ["Chemie Amerika", "Gas", "Treibstoffe"],
+    "richtig": 2,
+    "text": "Treibstoffe brachten 2025/26 rund 45 % vom Umsatz, Chemie Amerika 15 %, Gas 3 %."
+  },
+  "belege": [
+    { "titel": "Sasol: Additional Information for Analysts for the year ended 30 June 2026 (Segmentanalyse)", "url": "https://sasol.com/sites/default/files/2026-09/Additional%20Information%20for%20Analysts%20for%20the%20year%20ended%2030%20June%202026.pdf", "abgerufen": "2026-12-07" },
+    { "titel": "Sasol delivers stronger FY2026 performance and strengthens financial resilience", "url": "https://sasol.com/media-centre/media-releases/sasol-delivers-stronger-fy2026-performance-and-strengthens-financial-resilience", "abgerufen": "2026-12-07" },
+    { "titel": "Sasol: Annual Financial Statements for the year ended 30 June 2026", "url": "https://sasol.com/sites/default/files/2026-09/Annual%20Financial%20Statements%20for%20the%20year%20ended%2030%20June%202026_0.pdf", "abgerufen": "2026-12-07" }
+  ]
+}

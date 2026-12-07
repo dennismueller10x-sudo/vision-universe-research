@@ -1,0 +1,48 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "CELU",
+  "stand": "2026-12-07",
+  "hook": "Medizin aus der *Plazenta*, die nach der Geburt übrig bleibt.",
+  "satz": "Ein Biotech-Unternehmen aus New Jersey, das aus Plazentagewebe Wundauflagen herstellt, Stammzellen einlagert und Zelltherapien erforscht.",
+  "karte": "Plazenta-Biotech",
+  "bausteine": [
+    { "icon": "health", "name": "Wundprodukte" },
+    { "icon": "box", "name": "Zellbank" },
+    { "icon": "flask", "name": "Zelltherapie" }
+  ],
+  "segmente": {
+    "gj": 2025,
+    "einheit": "Mio. $",
+    "items": [
+      { "name": "Wundversorgung", "icon": "health", "umsatz": 17.3, "gewinn": -14.8, "text": "Biomaterialien für Wund- und Operationsversorgung, etwa Biovance. 17,3 Mio. $ Umsatz, 14,8 Mio. $ Spartenverlust." },
+      { "name": "Biobank", "icon": "box", "umsatz": 5.4, "gewinn": 3.2, "text": "Lagert Stammzellen aus Nabelschnur und Plazenta für Familien (LifebankUSA). 5,4 Mio. $ Umsatz, 3,2 Mio. $ Beitrag." },
+      { "name": "Zelltherapie", "icon": "flask", "umsatz": 3.8, "gewinn": -9.4, "text": "Forschung an Zelltherapien aus der Plazenta. 3,8 Mio. $ Umsatz, 9,4 Mio. $ Spartenverlust." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Um wie viel Prozent schrumpfte der Umsatz 2025 gegenüber 2024?",
+    "antwort": 51,
+    "einheit": "%",
+    "text": "Von 54,2 auf 26,6 Mio. $, also um 51 %. Vor allem die Wundprodukte brachen ein."
+  },
+  "staerken": [
+    { "icon": "heart", "titel": "Eigene Gewebe-Versorgung", "kurz": "Plazenten von Spenderinnen.", "text": "Celularity bezieht Plazentagewebe nach Einwilligung der Spenderinnen und lagert es tiefgekühlt. Daraus entstehen bei Bedarf fertige Produkte." },
+    { "icon": "factory", "titel": "Eigenes Werk", "kurz": "Reinräume in Florham Park.", "text": "Der Standort in New Jersey hat eigene Reinräume. Celularity bietet die Fertigung auch anderen Firmen als Auftragsherstellung an." },
+    { "icon": "box", "titel": "Stabile Zellbank", "kurz": "Die einzige Sparte mit Plus.", "text": "Die Biobank brachte 2025 bei 5,4 Mio. $ Umsatz einen Beitrag von 3,2 Mio. $ und wuchs leicht." }
+  ],
+  "risiken": [
+    { "icon": "wallet", "titel": "Fortbestand fraglich", "kurz": "Bericht nennt erhebliche Zweifel.", "text": "Ende 2025 hatte Celularity 6,2 Mio. $ Bargeld und ein Defizit im Umlaufvermögen von 68,4 Mio. $. Der Bericht äußert erhebliche Zweifel am Fortbestand." },
+    { "icon": "bank", "titel": "Erstattung durch Medicare", "kurz": "Strengere Regeln für Hautersatz.", "text": "Medicare-Abrechnungsstellen haben die Regeln für Hautersatzprodukte verschärft. Bleibt es dabei, leidet das Geschäft mit Wundauflagen." },
+    { "icon": "down", "titel": "Hohe aufgelaufene Verluste", "kurz": "991,5 Mio. $ Defizit seit Gründung.", "text": "Seit Gründung summieren sich die Verluste auf 991,5 Mio. $. 2025 lag der Nettoverlust bei 91,7 Mio. $." }
+  ],
+  "quiz": {
+    "frage": "Welche Sparte brachte 2025 als einzige einen positiven Beitrag?",
+    "optionen": ["Wundversorgung", "Biobank", "Zelltherapie"],
+    "richtig": 1,
+    "text": "Die Biobank: 3,2 Mio. $ Beitrag. Wundversorgung und Zelltherapie machten Verluste."
+  },
+  "belege": [
+    { "titel": "Celularity: Jahresbericht Form 10-K 2025 (SEC, Sparteninformation)", "url": "https://www.sec.gov/Archives/edgar/data/1752828/000149315226020424/form10-k.htm", "abgerufen": "2026-12-07" },
+    { "titel": "Celularity: Berichte bei der SEC (EDGAR)", "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001752828&type=10-K", "abgerufen": "2026-12-07" }
+  ]
+}
