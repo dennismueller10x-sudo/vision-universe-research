@@ -1,0 +1,48 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "PW",
+  "stand": "2026-12-07",
+  "hook": "Vermieter einer 112 Meilen langen *Bahnstrecke*, Vertrag seit 1964.",
+  "satz": "Power REIT vermietet eine Bahnstrecke an Norfolk Southern und Land an einen Solarpark in Kalifornien und besitzt teils leere Gewächshäuser.",
+  "karte": "Bahn, Solar und Gewächshäuser",
+  "bausteine": [
+    { "icon": "pin", "name": "Bahnstrecke" },
+    { "icon": "bolt", "name": "Solarland" },
+    { "icon": "leaf", "name": "Gewächshäuser" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Bahnstrecke", "icon": "pin", "anteil": 45, "text": "Norfolk Southern zahlt 915.000 $ im Jahr für Strecken in Pennsylvania, West Virginia und Ohio." },
+      { "name": "Solarpark-Land", "icon": "bolt", "anteil": 40, "text": "447 Acres Land unter einem 82-MW-Solarpark bei Bakersfield. 0,80 Mio. $ Miete 2025." },
+      { "name": "Übrige Mieten", "icon": "home", "anteil": 6, "text": "Weitere Mieteinnahmen, unter anderem aus den Gewächshäusern. 0,12 Mio. $." },
+      { "name": "Sonstige Erträge", "icon": "dots", "anteil": 8, "text": "Sonstige Einnahmen von 0,17 Mio. $ im Jahr 2025." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel % der Mieterträge 2025 kamen von nur zwei Mietern?",
+    "antwort": 93,
+    "einheit": "%",
+    "text": "Norfolk Southern (50 %) und der Solarpark Regulus Solar (43 %) brachten 93 % der Miet- und Leasingerträge."
+  },
+  "staerken": [
+    { "icon": "lock", "titel": "Sehr langer Bahnvertrag", "kurz": "99 Jahre, seit 1964.", "text": "Der Pachtvertrag mit Norfolk Southern läuft seit 1964 über 99 Jahre und kann unbegrenzt verlängert werden. Norfolk Southern hat das Rating BBB+." },
+    { "icon": "bolt", "titel": "Solar-Pacht ohne Nebenkosten", "kurz": "Mieter trägt alle Kosten.", "text": "Der Solarpark zahlt seit 2014 eine Grundmiete von anfangs rund 735.000 $, die jährlich um 1 % steigt, und trägt alle Nebenkosten." },
+    { "icon": "scale", "titel": "Kreditstreit beendet", "kurz": "Gewächshaus-Kredit 2025 erledigt.", "text": "2025 gab Power REIT Gewächshäuser in Michigan und Nebraska an den Kreditgeber ab. Damit fiel ein Kredit von rund 18,0 Mio. $ weg." }
+  ],
+  "risiken": [
+    { "icon": "home", "titel": "Leere Gewächshäuser", "kurz": "Hoher Leerstand.", "text": "Die Gewächshäuser für Cannabis- und Gemüseanbau laufen laut Firma schlecht und stehen zu großen Teilen leer. Power REIT sucht Käufer oder neue Mieter." },
+    { "icon": "users", "titel": "Zwei Mieter tragen fast alles", "kurz": "93 % der Mieterträge.", "text": "Fällt Norfolk Southern oder der Solarpark-Mieter aus, bricht fast der gesamte Mietertrag weg." },
+    { "icon": "wallet", "titel": "Zweifel am Fortbestand", "kurz": "Laut Jahresbericht 2025.", "text": "Der Jahresbericht 2025 nennt erhebliche Zweifel, ob die Firma die nächsten zwölf Monate ohne neue Mittel weiterbestehen kann." }
+  ],
+  "quiz": {
+    "frage": "Wer mietet die Bahnstrecke von Power REIT?",
+    "optionen": ["Union Pacific", "Norfolk Southern", "Amtrak"],
+    "richtig": 1,
+    "text": "Norfolk Southern zahlt 915.000 $ Grundmiete im Jahr für die Strecke der Tochter Pittsburgh & West Virginia Railroad."
+  },
+  "belege": [
+    { "titel": "Power REIT: Jahresbericht 2025 (Form 10-K, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1532619/000149315226014062/form10-k.htm", "abgerufen": "2026-12-07" },
+    { "titel": "SEC EDGAR: Berichte von Power REIT", "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1532619&type=10-K", "abgerufen": "2026-12-07" }
+  ]
+}
