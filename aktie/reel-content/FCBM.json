@@ -1,0 +1,59 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "FCBM",
+  "stand": "2026-12-07",
+  "hook": "Eine Regionalbank, die Bezahlkarten für über *750* Hochschulen abwickelt.",
+  "satz": "First Carolina ist eine Bank aus Raleigh, North Carolina, mit neun Filialen im Südosten der USA und einer eigenen Zahlungssparte für Hochschulen.",
+  "karte": "Regionalbank mit Zahlungssparte",
+  "bausteine": [
+    { "icon": "bank", "name": "Firmenkredite" },
+    { "icon": "card", "name": "Zahlungen" },
+    { "icon": "users", "name": "Hochschulen" }
+  ],
+  "segmente": {
+    "gj": 2025,
+    "einheit": "Mio. $",
+    "items": [
+      { "name": "Community Banking", "icon": "bank", "umsatz": 87.7, "gewinn": 19.8, "text": "Einlagen und Kredite über neun Filialen. 87,7 Mio. $ Erträge, 19,8 Mio. $ Gewinn vor Steuern." },
+      { "name": "BM Tech (Zahlungen)", "icon": "card", "umsatz": 54.0, "gewinn": -4.2, "text": "Konten und Karten für Studierende, 2025 zugekauft. 54,0 Mio. $ Erträge, 4,2 Mio. $ Verlust vor Steuern." }
+    ]
+  },
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Zinsüberschuss", "icon": "pct", "anteil": 69, "text": "Kreditzinsen minus Zinsen auf Einlagen: 98,4 Mio. $ im Jahr 2025." },
+      { "name": "Servicegebühren", "icon": "gear", "anteil": 9, "text": "Gebühren der Zahlungssparte BM Tech für Kontoführung und Abwicklung, 12,1 Mio. $." },
+      { "name": "Kontogebühren", "icon": "wallet", "anteil": 6, "text": "Gebühren rund um Girokonten, 9,2 Mio. $." },
+      { "name": "Karten-Entgelte", "icon": "card", "anteil": 6, "text": "Händler zahlen bei jeder Kartenzahlung ein kleines Entgelt, 8,6 Mio. $." },
+      { "name": "Hochschul-Gebühren", "icon": "users", "anteil": 5, "text": "Abos und Transaktionsentgelte von Hochschulen, 7,1 Mio. $." },
+      { "name": "Sonstiges", "icon": "dots", "anteil": 4, "text": "Lebensversicherungen der Bank, Wertpapiergewinne und übrige Erträge." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent der Erträge 2025 kamen aus der Zahlungssparte BM Tech?",
+    "antwort": 38,
+    "einheit": "%",
+    "text": "54,0 von 141,7 Mio. $ Erträgen kamen 2025 aus BM Tech, rund 38 %. Gewinn machte dort aber nur die Bank."
+  },
+  "staerken": [
+    { "icon": "users", "titel": "Zugang zu Hochschulen", "kurz": "Über 750 Campusse als Kunden.", "text": "Über die Zahlungssparte arbeitet die Bank laut Börsenprospekt mit Hochschulen auf über 750 Campussen zusammen und will daraus volle Bankbeziehungen machen." },
+    { "icon": "pin", "titel": "Wachsende Märkte", "kurz": "Raleigh, Atlanta, Greenville …", "text": "Die neun Filialen liegen in acht Großräumen in North Carolina, South Carolina, Virginia und Georgia, darunter Raleigh und Atlanta." },
+    { "icon": "up", "titel": "Mehr Zinsüberschuss", "kurz": "+10 % im dritten Quartal 2026.", "text": "Der Zinsüberschuss stieg im dritten Quartal 2026 um 10 % auf 28,1 Mio. $. In den ersten neun Monaten 2026 verdiente die Bank 18,9 Mio. $." }
+  ],
+  "risiken": [
+    { "icon": "shield", "titel": "Betrug im Kartengeschäft", "kurz": "10,4 Mio. $ Verluste 2025.", "text": "Betrug und Transaktionsverluste kosteten 2025 rund 10,4 Mio. $, fast alles in der Zahlungssparte BM Tech." },
+    { "icon": "scale", "titel": "Kreditausfälle", "kurz": "Verlust im 3. Quartal 2025.", "text": "Eine Abschreibung auf ein Wertpapier und einen Firmenkredit führte im dritten Quartal 2025 zu 2,0 Mio. $ Verlust." },
+    { "icon": "down", "titel": "Weniger Gebührenerträge", "kurz": "Minus 48 % im 3. Quartal 2026.", "text": "Die Bank beendete eine von BM Tech übernommene Partnerschaft für Bankdienste. Die Gebührenerträge fielen dadurch im Quartal deutlich." }
+  ],
+  "quiz": {
+    "frage": "Wann kam die Aktie von First Carolina an die Börse?",
+    "optionen": ["2000", "2015", "2026"],
+    "richtig": 2,
+    "text": "Der Börsengang an der NYSE war im Juni 2026 zu 12,50 $ je Aktie. Die Bank selbst gibt es seit dem Jahr 2000."
+  },
+  "belege": [
+    { "titel": "First Carolina Financial Services: Börsenprospekt (Form 424B4, SEC, Juni 2026, mit Spartenzahlen 2025)", "url": "https://www.sec.gov/Archives/edgar/data/1531193/000114036126025790/ny20062301x10_424b4.htm", "abgerufen": "2026-12-07" },
+    { "titel": "First Carolina Financial Services: Ergebnis drittes Quartal 2026 (Pressemitteilung)", "url": "https://finviz.com/news/409444/first-carolina-financial-services-reports-net-income-of-79-million-or-026-per-diluted-share-for-the-third-quarter-of-2026", "abgerufen": "2026-12-07" },
+    { "titel": "Banking Dive: First Carolina Bank übernimmt BM Technologies für 67 Mio. $", "url": "https://www.bankingdive.com/news/bm-technologies-67m-acquisition-first-carolina-bank/731238/", "abgerufen": "2026-12-07" }
+  ]
+}
