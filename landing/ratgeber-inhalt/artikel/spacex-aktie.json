@@ -24,7 +24,7 @@
   "w": 1600,
   "h": 900
  },
- "kurz": "<strong>Ja, SpaceX hat eine Aktie.</strong> Seit dem <strong>12. Juni 2026</strong> wird sie an der Nasdaq unter dem Kürzel <strong>SPCX</strong> gehandelt. Der erste Schlusskurs lag bei 160,95 $, am 20.11.2026 bei <strong>127,79 $</strong>. SpaceX verdient sein Geld heute vor allem mit dem Satelliten-Internet Starlink und einer schnell wachsenden KI-Sparte, Raketen sind der kleinste Teil. Kaufen lässt sich die Aktie über jedes Depot, das US-Aktien anbietet.",
+ "kurz": "<strong>Ja, SpaceX hat eine Aktie.</strong> Seit dem <strong>12. Juni 2026</strong> wird sie an der Nasdaq unter dem Kürzel <strong>SPCX</strong> gehandelt. Der erste Schlusskurs lag bei 160,95 $, am {{stand}} bei <strong>{{SPCX.kurs}}</strong>. SpaceX verdient sein Geld heute vor allem mit dem Satelliten-Internet Starlink und einer schnell wachsenden KI-Sparte, Raketen sind der kleinste Teil. Kaufen lässt sich die Aktie über jedes Depot, das US-Aktien anbietet.",
  "abschnitte": [
   {
    "id": "aktie",
@@ -51,8 +51,8 @@
       },
       {
        "icon": "kalender",
-       "zahl": "127,79 $",
-       "text": "Schlusskurs am 20.11.2026"
+       "zahl": "{{SPCX.kurs}}",
+       "text": "Schlusskurs am {{stand}}"
       }
      ]
     },
@@ -302,7 +302,7 @@
   },
   {
    "f": "Wie viel ist die SpaceX-Aktie wert?",
-   "a": "Am 20.11.2026 schloss die Aktie bei 127,79 $. Der erste Schlusskurs nach dem Börsengang lag bei 160,95 $, das bisherige Hoch bei 201,80 $ am 16.06.2026."
+   "a": "Am {{stand}} schloss die Aktie bei {{SPCX.kurs}}. Der erste Schlusskurs nach dem Börsengang lag bei 160,95 $, das bisherige Hoch bei {{serie.SPCX.hoch}} am {{serie.SPCX.hochDatum}}."
   },
   {
    "f": "Womit verdient SpaceX sein Geld?",
@@ -315,7 +315,7 @@
    "url": "https://www.sec.gov/Archives/edgar/data/1181412/000162828026066482/spaceexplorationtechnologi.htm"
   },
   {
-   "titel": "Kurse: Vision Universe Datenbank, Schlusskurse Nasdaq bis 20.11.2026; Bilanz aus SEC-Berichten zum 30.09.2026"
+   "titel": "Kurse: Vision Universe Datenbank, Schlusskurse Nasdaq bis {{stand}}; Bilanz aus SEC-Berichten zum 30.09.2026"
   },
   {
    "titel": "SpaceX: Starship Flight 15",
