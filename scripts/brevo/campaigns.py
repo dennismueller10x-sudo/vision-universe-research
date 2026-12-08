@@ -45,6 +45,8 @@ def render(content):
         path = Path(__file__).resolve().parent / "content" / layout / "newsletter.html.tmpl"
         values = {k: html.escape(str(v), quote=True) for k, v in content.items()}
         return Template(path.read_text(encoding="utf-8")).substitute(values)
+    if layout == "insights-woche":
+        return render_insights(content)
     if layout != "standard":
         raise Blocked("Unbekannte Newsletter-Vorlage.")
     if any(not content.get(k) for k in ("items", "cta_text", "cta_url")):
@@ -58,6 +60,41 @@ def render(content):
             + html.escape(item["title"]) + '</h2><p style="font-size:16px;line-height:1.65">'
             + html.escape(item["text"]) + '</p></td></tr>' for item in content["items"])
     path = Path(__file__).resolve().parent / "newsletter.html.tmpl"
+    return Template(path.read_text(encoding="utf-8")).substitute(values)
+
+
+INSIGHTS_URL = r"https://research\.visionuniverse\.de/insights/[a-z0-9]+(?:-[a-z0-9]+)*/"
+INSIGHTS_IMAGE = r"https://research\.visionuniverse\.de/insights/img/[A-Za-z0-9._-]+\.(?:jpg|jpeg|png|webp)"
+
+
+def render_insights(content):
+    import re
+    items = content.get("items")
+    if (not isinstance(items, list) or not 1 <= len(items) <= 5
+            or any(not content.get(k) for k in ("headline", "week_label", "cta_text", "disclaimer"))
+            or content.get("cta_url") != "https://research.visionuniverse.de/insights/"):
+        raise Blocked("Insights-Vorlage benötigt ein bis fünf Artikel, Hinweis und Insights-Link.")
+    esc = lambda v: html.escape(str(v), quote=True)
+    rows = []
+    for item in items:
+        if (not isinstance(item, dict) or not item.get("title") or not item.get("text")
+                or not re.fullmatch(INSIGHTS_URL, str(item.get("url", "")))
+                or "image_url" in item and not re.fullmatch(INSIGHTS_IMAGE, str(item["image_url"]))):
+            raise Blocked("Insights-Artikel nur mit Titel, Text und Link auf research.visionuniverse.de/insights/.")
+        image = ('<a href="%s"><img src="%s" width="532" alt="" style="display:block;width:100%%;max-width:532px;'
+                 'height:auto;border:0;border-radius:10px;margin:0 0 14px;"></a>' % (esc(item["url"]), esc(item["image_url"]))
+                 if item.get("image_url") else "")
+        rows.append('        <tr><td class="gutter" style="padding:18px 34px 6px;">' + image
+            + '<div style="font-size:12px;letter-spacing:1px;color:#c8f531;font-weight:700;text-transform:uppercase;">'
+            + esc(item.get("label", "Insights")) + (" · " + esc(item["date"]) if item.get("date") else "") + '</div>'
+            + '<h2 style="margin:6px 0 8px;font-size:21px;line-height:1.3;"><a href="' + esc(item["url"])
+            + '" style="color:#f6f7f3;text-decoration:none;">' + esc(item["title"]) + '</a></h2>'
+            + '<p style="margin:0 0 8px;color:#cfd8cc;font-size:15px;line-height:1.55;">' + esc(item["text"]) + '</p>'
+            + '<a href="' + esc(item["url"]) + '" style="color:#c8f531;font-size:15px;font-weight:700;text-decoration:none;">Weiterlesen →</a>'
+            + '</td></tr>\n')
+    values = {k: esc(v) for k, v in content.items() if k != "items"}
+    values["items_html"] = "".join(rows)
+    path = Path(__file__).resolve().parent / "content" / "insights-woche" / "newsletter.html.tmpl"
     return Template(path.read_text(encoding="utf-8")).substitute(values)
 
 
