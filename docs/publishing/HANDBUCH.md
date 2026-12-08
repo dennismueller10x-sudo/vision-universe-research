@@ -204,7 +204,7 @@ der Tageslauf liest den Bericht vor der Themenwahl. **IndexNow** (11.11.2026, f�
 Artikel tragen `"pruefung": "automatisch"` (intern: strengere Prüfregeln, z. B. drei Quellen) und erscheinen wie alle
 Artikel unter „Redaktion Vision Universe“, ohne KI-Hinweis (Owner-Entscheidung 10.11.2026: der Owner liest jeden
 Artikel nach, meldet Korrekturen und trägt die redaktionelle Verantwortung). Bilder nach dem Skill (Pressematerial,
-Firmenwebsite, KI-Bild mit „KI-Bild“); App-Screens als Aufmacher nur als Notlösung. Lieber kein Artikel
+Firmenwebsite, KI-Bild mit „KI-Bild“); App-Screens nie als Aufmacher (Owner 07.12.2026, Test IN-20). Lieber kein Artikel
 als ein schlechter: ohne drei Quellen, bei roten Tests oder heiklen Themen bricht der Lauf ab und meldet nur.
 Pausieren oder ändern: in der App unter den geplanten Aufgaben („Insights-Tageslauf“).
 
