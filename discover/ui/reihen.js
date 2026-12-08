@@ -506,6 +506,25 @@
      Reihen der Startseite (Reihen.homePlan, ihre Reihenfolge), dann „Wie steht die Börse?“, „Alle N Reihen“ mit Genres und Suche, Ende.
      Karten des Prototyps ohne Daten (vom Owner zurückgestellt) entfallen; der Rest rückt nach. */
   var PROTO_ROWS = ['new-52-week-highs', 'langfristige-compounder'];
+  /* Reel des Tages (Owner 07.12.2026: Reels stärker zeigen): eine große Firma je Tag aus den recherchierten Reels
+     (/aktie/reel-content/<T>.json), Abspielen auf der Aktienseite. Lädt erst, wenn der Abschnitt ins Bild kommt. */
+  var REEL_DAY = ['AMZN', 'TSLA', 'NVDA', 'AAPL', 'MSFT', 'GOOGL', 'META', 'NFLX', 'COST', 'KO', 'NKE', 'DIS', 'V', 'MCD'];
+  function reelOfDay(now) { var d = now || new Date(); return REEL_DAY[Math.floor(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate()) / 864e5) % REEL_DAY.length]; }
+  function reelSection() {
+    var t = reelOfDay(), sec = h('section', 'dr-sec dr-reel'); sec.setAttribute('aria-label', 'Reel des Tages');
+    sec.innerHTML = '<a class="dr-reel__card" href="/aktie/#/' + t + '/reel"><span class="dr-reel__kick"><i></i>Reel des Tages</span><b class="dr-reel__hook" data-reel-hook>' + t + ' in 2 Minuten verstehen</b>' +
+      '<span class="dr-reel__sub" data-reel-sub>Geschäft, Geldquellen, Stärken und Kehrseite</span><span class="dr-reel__go"><span class="dr-reel__play" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5l11 7-11 7z"/></svg></span>Reel starten</span></a>' +
+      '<a class="dr-reel__all" href="/reels/">Alle Reels ansehen<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5l7 7-7 7"/></svg></a>';
+    function fill() {
+      fetch('/aktie/reel-content/' + t + '.json').then(function (r) { return r.ok ? r.json() : null; }).then(function (c) {
+        if (!c || !c.hook) return;
+        sec.querySelector('[data-reel-hook]').innerHTML = esc(c.hook).replace(/\*([^*]{2,40})\*/g, '<mark>$1</mark>');
+        sec.querySelector('[data-reel-sub]').textContent = c.satz || '';
+      }).catch(function () {});
+    }
+    if (global.IntersectionObserver) { var io = new IntersectionObserver(function (e) { if (e[0].isIntersecting) { io.disconnect(); fill(); } }, { rootMargin: '400px' }); io.observe(sec); } else fill();
+    return sec;
+  }
   function home(page, ctx) {
     var tag = page.querySelector('.dv3-asof');
     if (tag && ctx.asOf) { tag.textContent = 'Discover · ' + K().closeLabel(ctx.asOf); tag.dataset.base = tag.textContent; }
@@ -548,6 +567,7 @@
       var topBox = top0 && top0.parentNode !== page ? top0.parentNode : null;
       var topSlot = top0 || h('div', 'dr-slot'); top0 = null; topSlot.removeAttribute('data-static-top'); body.appendChild(topSlot);
       if (topBox) topBox.remove(); /* der leere statische Rahmen (dp-home) hat seinen Platz an body abgegeben */
+      body.appendChild(reelSection());
       if (has('themes')) { var th = themesSection(ctx, false); if (th) body.appendChild(th); }
       var first = true;
       PROTO_ROWS.forEach(function (id) {
@@ -842,5 +862,5 @@
     root.appendChild(page);
   }
 
-  D.ReihenUI = { rowPage: rowPage, rowSwipe: rowSwipe, allRows: allRows, preview: preview, membership: membership, home: home, poster: poster, railHead: railHead, rail: rail, shortName: shortName, rowHref: rowHref, loadRow: loadRow, billboardCards: billboardCards, whenNear: whenNear, icon: icon, hudIcon: hudIcon, PILLS: PILLS };
+  D.ReihenUI = { reelOfDay: reelOfDay, rowPage: rowPage, rowSwipe: rowSwipe, allRows: allRows, preview: preview, membership: membership, home: home, poster: poster, railHead: railHead, rail: rail, shortName: shortName, rowHref: rowHref, loadRow: loadRow, billboardCards: billboardCards, whenNear: whenNear, icon: icon, hudIcon: hudIcon, PILLS: PILLS };
 })(window);

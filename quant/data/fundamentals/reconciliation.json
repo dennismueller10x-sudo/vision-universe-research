@@ -15,20 +15,20 @@
   "overlap": {
     "note": "Gezaehlt auf Papierebene gegen PRODUCT_TITLES. Der Join laeuft ueber securityId == masterMemberId -> issuerId -> CIK, nie ueber das Kuerzel allein (\u00a73).",
     "denominator": {
-      "PRODUCT_TITLES": 5786
+      "PRODUCT_TITLES": 5785
     },
-    "PRODUCT_TITLES": 5786,
-    "R2_HISTORY_AVAILABLE": 5785,
+    "PRODUCT_TITLES": 5785,
+    "R2_HISTORY_AVAILABLE": 5784,
     "R2_HISTORY_UNAVAILABLE": 1,
     "TECHNICAL_HISTORY_ELIGIBLE": 5349,
-    "TECHNICAL_INSUFFICIENT_HISTORY": 437,
+    "TECHNICAL_INSUFFICIENT_HISTORY": 436,
     "R2_AND_FUNDAMENTAL": 5452,
-    "R2_WITHOUT_FUNDAMENTAL": 333,
+    "R2_WITHOUT_FUNDAMENTAL": 332,
     "TECHNICAL_WITHOUT_FUNDAMENTAL": 316,
     "PIT_AND_R2": 5317,
     "PIT_R2_AND_TECHNICAL": 4946,
     "PIT_R2_TECHNICAL_AND_CORE_FUNDAMENTALS": 4326,
-    "MARKET_HISTORY_AVAILABLE": 5785,
+    "MARKET_HISTORY_AVAILABLE": 5784,
     "TECHNICAL_COVERED": 5349,
     "FUNDAMENTAL_COMPANY_FACTS_AVAILABLE": 5452,
     "PIT_READY": 5317,
@@ -41,28 +41,28 @@
     "PIT_TECHNICAL_AND_HISTORICAL_PRICE": 4946,
     "percentOfProductUniverse": {
       "MARKET_HISTORY_AVAILABLE": 99.9827,
-      "TECHNICAL_COVERED": 92.4473,
-      "FUNDAMENTAL_COMPANY_FACTS_AVAILABLE": 94.2274,
-      "PIT_READY": 91.8942,
-      "TECHNICAL_AND_FUNDAMENTAL": 86.9858
+      "TECHNICAL_COVERED": 92.4633,
+      "FUNDAMENTAL_COMPANY_FACTS_AVAILABLE": 94.2437,
+      "PIT_READY": 91.9101,
+      "TECHNICAL_AND_FUNDAMENTAL": 87.0009
     },
     "acceptedMarketDataState": {
       "status": "CANONICAL_PER_INSTRUMENT",
       "owner": "R2-/Marktdaten-Workstream",
-      "sourceRunId": "47615715978",
+      "sourceRunId": "48002110986",
       "provenance": "quant/data/market/history/CANONICAL_SOURCE.json",
       "accepted": {
-        "PRODUCT_TITLES": 5786,
+        "PRODUCT_TITLES": 5785,
         "R2_SERIES_AVAILABLE": 7833,
-        "HISTORICAL_CHART_AVAILABLE": 5785,
+        "HISTORICAL_CHART_AVAILABLE": 5784,
         "HISTORICAL_CHART_AVAILABLE_PERCENT": 99.96,
         "TECHNICAL_HISTORY_ELIGIBLE": 5349,
         "TECHNICAL_HISTORY_ELIGIBLE_PERCENT": 84.42
       },
       "computed": {
-        "HISTORICAL_CHART_AVAILABLE": 5785,
+        "HISTORICAL_CHART_AVAILABLE": 5784,
         "TECHNICAL_HISTORY_ELIGIBLE": 5349,
-        "PRODUCT_TITLES": 5786
+        "PRODUCT_TITLES": 5785
       },
       "delta": {
         "HISTORICAL_CHART_AVAILABLE": 0,
@@ -390,5 +390,5 @@
       }
     }
   },
-  "generatedAtUtc": "2026-12-07T06:29:36+00:00"
+  "generatedAtUtc": "2026-12-08T07:08:37+00:00"
 }

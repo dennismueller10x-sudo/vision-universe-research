@@ -14,7 +14,7 @@
   "freier Cashflow",
   "Cashflow einfach erklärt"
  ],
- "kurz": "Der <strong>Free Cashflow</strong> ist das Geld, das einer Firma nach allen laufenden Ausgaben und Investitionen tatsächlich übrig bleibt. Er berechnet sich als <strong>operativer Cashflow minus Investitionen</strong>. In den letzten vier Quartalen kam Apple auf 145 Mrd. $ Cashflow aus dem Geschäft und investierte 9 Mrd. $: Free Cashflow <strong>136 Mrd. $</strong>. Amazon investierte mit 215 Mrd. $ mehr, als das Geschäft einbrachte: Free Cashflow <strong>minus 47 Mrd. $</strong>. Aus dem Free Cashflow zahlen Firmen Dividenden, Aktienrückkäufe und Schulden.",
+ "kurz": "Der <strong>Free Cashflow</strong> ist das Geld, das einer Firma nach allen laufenden Ausgaben und Investitionen tatsächlich übrig bleibt. Er berechnet sich als <strong>operativer Cashflow minus Investitionen</strong>. In den letzten vier Quartalen kam Apple auf {{AAPL.cashflowUSD}} Cashflow aus dem Geschäft und investierte {{AAPL.investitionenUSD|mrd0}}: Free Cashflow <strong>{{AAPL.freeCashflowUSD}}</strong>. Amazon investierte mit {{AMZN.investitionenUSD}} mehr, als das Geschäft einbrachte: Free Cashflow <strong>minus {{AMZN.freeCashflowUSD|mrd0}}</strong>. Aus dem Free Cashflow zahlen Firmen Dividenden, Aktienrückkäufe und Schulden.",
  "abschnitte": [
   {
    "id": "formel",
@@ -93,7 +93,7 @@
   {
    "id": "rendite",
    "h2": "Free-Cashflow-Rendite",
-   "html": "<p>Teilt man den Free Cashflow durch den Börsenwert, erhält man die <strong>Free-Cashflow-Rendite</strong>. Bei Apple: 136 Mrd. $ ÷ 4.978 Mrd. $ Börsenwert = 2,7 %. Sie ähnelt der Gewinnrendite, rechnet aber mit echtem Geld statt mit Buchgewinn.</p>"
+   "html": "<p>Teilt man den Free Cashflow durch den Börsenwert, erhält man die <strong>Free-Cashflow-Rendite</strong>. Bei Apple: {{AAPL.freeCashflowUSD}} ÷ {{AAPL.marktwertUSD}} Börsenwert = {{=AAPL.freeCashflowUSD/AAPL.marktwertUSD|pct}}. Sie ähnelt der Gewinnrendite, rechnet aber mit echtem Geld statt mit Buchgewinn.</p>"
   }
  ],
  "app": {
@@ -118,7 +118,7 @@
  ],
  "quellen": [
   {
-   "titel": "Beispielwerte: Vision Universe Datenbank, Schlusskurs 20.11.2026, Geschäftszahlen aus den SEC-Quartalsberichten (10-K/10-Q) der Unternehmen"
+   "titel": "Beispielwerte: Vision Universe Datenbank, Schlusskurs {{stand}}, Geschäftszahlen aus den SEC-Quartalsberichten (10-K/10-Q) der Unternehmen"
   },
   {
    "titel": "U.S. Securities and Exchange Commission: Unternehmensberichte (EDGAR)",

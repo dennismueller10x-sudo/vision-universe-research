@@ -1,9 +1,9 @@
 {
  "schemaVersion": "decision-intelligence-1.0.0",
- "generatedAt": "2026-12-08T00:38:35.232Z",
+ "generatedAt": "2026-12-08T07:04:15.827Z",
  "asOf": "2026-12-07",
  "measures": {
-  "RADAR_EVENTS_TOTAL": 1735,
+  "RADAR_EVENTS_TOTAL": 1351,
   "RADAR_EVENTS_BY_TYPE": {
    "SETUP_CONFIRMED": 4,
    "SETUP_NEW": 43,
@@ -11,7 +11,7 @@
    "NEW_52W_HIGH": 117,
    "MOMENTUM_IMPROVED": 52,
    "TREND_UP": 38,
-   "PATTERN_MATCH_NEW": 386,
+   "PATTERN_MATCH_NEW": 2,
    "FACTOR_CHANGED": 456,
    "RISK_RISING": 6,
    "SETUP_WEAKENED": 106,
@@ -29,7 +29,7 @@
   "HISTORICAL_REPLAY_COVERAGE": {
    "universe": 5334,
    "covered": 5046,
-   "available": 4132,
+   "available": 4131,
    "sufficient": {
     "m1": 2057,
     "m3": 1985,
@@ -42,17 +42,17 @@
    "reasons": {
     "NOT_COVERED": 288,
     "NO_PRICE_CONDITION_TODAY": 843,
-    "NO_COMPARABLE_CASE": 71
+    "NO_COMPARABLE_CASE": 72
    }
   },
   "WATCHLIST_TRACKABLE_TITLES": 5282,
-  "ALERT_READY_EVENTS": 1735
+  "ALERT_READY_EVENTS": 1351
  },
  "criteria": [
   {
    "question": "welche Aktien heute interessant werden",
    "pass": true,
-   "measured": "1334 Karten aus 1735 Ereignissen"
+   "measured": "1100 Karten aus 1351 Ereignissen"
   },
   {
    "question": "warum",
@@ -95,7 +95,6 @@
    "ticker": "NVDA",
    "kind": "Großwert",
    "radarEvents": [
-    "PATTERN_MATCH_NEW",
     "EVIDENCE_CHANGED"
    ],
    "setup": {

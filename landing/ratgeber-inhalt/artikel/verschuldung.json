@@ -14,7 +14,7 @@
   "Verschuldungsgrad",
   "Schulden Unternehmen Aktie"
  ],
- "kurz": "Bei der <strong>Verschuldung</strong> zählt nicht nur, wie viele Schulden eine Firma hat, sondern auch, wie viel Bargeld dagegensteht. Die <strong>Nettoschulden</strong> sind Schulden minus Bargeld und kurzfristige Anlagen. Microsoft hatte zuletzt 35 Mrd. $ Schulden und 64 Mrd. $ Bargeld: <strong>netto 29 Mrd. $ Bargeld</strong>. Amazon hatte 180 Mrd. $ Schulden und 114 Mrd. $ Bargeld: <strong>netto 66 Mrd. $ Schulden</strong>. Schulden sind tragbar, solange der Gewinn die Zinsen leicht bezahlt.",
+ "kurz": "Bei der <strong>Verschuldung</strong> zählt nicht nur, wie viele Schulden eine Firma hat, sondern auch, wie viel Bargeld dagegensteht. Die <strong>Nettoschulden</strong> sind Schulden minus Bargeld und kurzfristige Anlagen. Microsoft hatte zuletzt {{MSFT.schuldenUSD|mrd0}} Schulden und {{MSFT.barUSD|mrd0}} Bargeld: <strong>netto {{MSFT.nettoschuldenUSD|mrd0}} Bargeld</strong>. Amazon hatte {{AMZN.schuldenUSD|mrd0}} Schulden und {{AMZN.barUSD|mrd0}} Bargeld: <strong>netto {{AMZN.nettoschuldenUSD|mrd0}} Schulden</strong>. Schulden sind tragbar, solange der Gewinn die Zinsen leicht bezahlt.",
  "abschnitte": [
   {
    "id": "vergleich",
@@ -131,7 +131,7 @@
  ],
  "quellen": [
   {
-   "titel": "Beispielwerte: Vision Universe Datenbank, Schlusskurs 20.11.2026, Geschäftszahlen aus den SEC-Quartalsberichten (10-K/10-Q) der Unternehmen"
+   "titel": "Beispielwerte: Vision Universe Datenbank, Schlusskurs {{stand}}, Geschäftszahlen aus den SEC-Quartalsberichten (10-K/10-Q) der Unternehmen"
   },
   {
    "titel": "U.S. Securities and Exchange Commission: Unternehmensberichte (EDGAR)",

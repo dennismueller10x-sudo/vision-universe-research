@@ -158,3 +158,18 @@ test('RG-10 · Fotos: jede Datei liegt unter web/img/ratgeber/, mit Bildnachweis
     }
   }
 });
+
+test('RG-11 · Zahlen mit Stichtag stehen als Platzhalter im Text, nicht fest (monatliche Aktualisierung)', async () => {
+  const {readdirSync, readFileSync} = await import('node:fs');
+  const {platzhalter} = await import('../scripts/ratgeber.mjs');
+  const [j, m, t] = [daten.stand.slice(0, 4), daten.stand.slice(5, 7), daten.stand.slice(8, 10)];
+  for (const f of readdirSync(resolve(root, 'ratgeber-inhalt/artikel'))) {
+    const roh = readFileSync(resolve(root, 'ratgeber-inhalt/artikel', f), 'utf8');
+    // Der Datenstand gehört in {{stand}}, sonst bleibt nach dem Neueinfrieren ein altes Datum stehen.
+    assert.ok(!roh.includes(`${t}.${m}.${j}`), `${f}: Datenstand ${t}.${m}.${j} fest im Text, {{stand}} verwenden`);
+    // Jeder Platzhalter muss sich aus daten.json füllen lassen.
+    for (const p of roh.match(/\{\{[^}]+\}\}/g) || []) assert.doesNotThrow(() => platzhalter(p, daten), `${f}: ${p}`);
+  }
+  // Nach dem Füllen bleibt kein Platzhalter stehen.
+  for (const a of Object.values(artikel)) assert.ok(!JSON.stringify(a).includes('{{'), `${a.slug}: ungefüllter Platzhalter`);
+});
