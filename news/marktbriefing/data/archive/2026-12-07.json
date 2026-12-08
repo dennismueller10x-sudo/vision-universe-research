@@ -3,7 +3,7 @@
  "method": "market-briefing-1.0.0",
  "kind": "CLOSE",
  "session": "2026-12-07",
- "generatedAt": "2026-12-08T02:21:52.617Z",
+ "generatedAt": "2026-12-08T04:50:27.928Z",
  "fresh": {
   "ok": true,
   "session": "2026-12-07",
@@ -14,8 +14,8 @@
    "id": "overview",
    "type": "MARKET",
    "kicker": "Wall Street am Montag",
-   "title": "Wall Street kaum verändert",
-   "sub": null,
+   "title": "Zweiter Rückschlag in Folge, der Dollar zieht an",
+   "sub": "Der S&P 500 fiel nach dem Freitag auch am Montag um mehr als 1 %. Der Dollar steigt seit sechs Wochen, am Mittwoch entscheidet die Fed über die Zinsen.",
    "stats": [
     {
      "label": "Nasdaq 100",
@@ -861,6 +861,43 @@
    "source": "Indizes über ETF-Proxies (QQQ, SPY) · Tagesverlauf in 5-Minuten-Schritten, verzögert"
   },
   {
+   "id": "third-1",
+   "type": "THIRD",
+   "kicker": "Wall Street",
+   "title": "Zwei Verlusttage über 1 % rund ums Wochenende",
+   "sub": "Der S&P 500 verlor am Freitag 1,5 % und am Montag 1,0 %. Laut Bespoke ist das die erste Folge von zwei Tagen mit mehr als 1 % Minus vor und nach einem Wochenende seit dem 30.12.2024. Seit dem Hoch am 6. Oktober liegt der Index 7,6 % zurück.",
+   "columns": null,
+   "bars": null,
+   "quote": null,
+   "stats": [
+    {
+     "label": "Freitag",
+     "value": -1.5,
+     "unit": "%",
+     "sub": "S&P 500"
+    },
+    {
+     "label": "Montag",
+     "value": -1,
+     "unit": "%",
+     "sub": "S&P 500"
+    },
+    {
+     "label": "seit dem Hoch",
+     "value": -7.6,
+     "unit": "%",
+     "sub": "Hoch 06.10.2026"
+    }
+   ],
+   "line": null,
+   "compare": null,
+   "speaker": null,
+   "lead": true,
+   "source": "FRED (S&P 500), Anlass: X · @bespokeinvest · 07.12.2026",
+   "url": "https://x.com/bespokeinvest/status/2130045746724450392",
+   "publisher": "FRED"
+  },
+  {
    "id": "indices",
    "type": "MARKET",
    "kicker": "Indizes",
@@ -1025,6 +1062,573 @@
     ]
    },
    "source": "SEC EDGAR (Gewinn je Aktie, verwässert) · eigene Rechnung"
+  },
+  {
+   "id": "third-2",
+   "type": "THIRD",
+   "kicker": "Chartvergleich",
+   "title": "Dollar hoch, Aktien runter",
+   "sub": "Seit Anfang September stieg der breite Dollar-Index der Fed um 5,0 %, der S&P 500 fiel um 5,4 %. Laut The Kobeissi Letter legte der Dollar-Index sechs Wochen in Folge zu, die längste Serie seit November 2024.",
+   "columns": null,
+   "bars": null,
+   "quote": null,
+   "stats": null,
+   "line": null,
+   "compare": {
+    "label": "S&P 500 und Dollar (breiter Index) seit 1. September",
+    "unit": "",
+    "rebase": true,
+    "digits": 1,
+    "series": [
+     {
+      "label": "S&P 500",
+      "points": [
+       [
+        "2026-09-01",
+        100
+       ],
+       [
+        "2026-09-02",
+        100.46
+       ],
+       [
+        "2026-09-03",
+        101.52
+       ],
+       [
+        "2026-09-04",
+        101.14
+       ],
+       [
+        "2026-09-08",
+        100.55
+       ],
+       [
+        "2026-09-09",
+        100.06
+       ],
+       [
+        "2026-09-10",
+        99.48
+       ],
+       [
+        "2026-09-11",
+        100.33
+       ],
+       [
+        "2026-09-14",
+        99.85
+       ],
+       [
+        "2026-09-15",
+        99.4
+       ],
+       [
+        "2026-09-16",
+        98.96
+       ],
+       [
+        "2026-09-17",
+        100.08
+       ],
+       [
+        "2026-09-18",
+        100.25
+       ],
+       [
+        "2026-09-21",
+        101.75
+       ],
+       [
+        "2026-09-22",
+        101.75
+       ],
+       [
+        "2026-09-23",
+        100.98
+       ],
+       [
+        "2026-09-24",
+        100.95
+       ],
+       [
+        "2026-09-25",
+        101.47
+       ],
+       [
+        "2026-09-28",
+        100.68
+       ],
+       [
+        "2026-09-29",
+        100.52
+       ],
+       [
+        "2026-09-30",
+        100.26
+       ],
+       [
+        "2026-10-01",
+        100.46
+       ],
+       [
+        "2026-10-02",
+        101.2
+       ],
+       [
+        "2026-10-05",
+        101.87
+       ],
+       [
+        "2026-10-06",
+        102.46
+       ],
+       [
+        "2026-10-07",
+        102.23
+       ],
+       [
+        "2026-10-08",
+        101.75
+       ],
+       [
+        "2026-10-09",
+        102.36
+       ],
+       [
+        "2026-10-12",
+        102.3
+       ],
+       [
+        "2026-10-13",
+        102.28
+       ],
+       [
+        "2026-10-14",
+        101.15
+       ],
+       [
+        "2026-10-15",
+        101.48
+       ],
+       [
+        "2026-10-16",
+        100.37
+       ],
+       [
+        "2026-10-19",
+        100.78
+       ],
+       [
+        "2026-10-20",
+        101.06
+       ],
+       [
+        "2026-10-21",
+        101.65
+       ],
+       [
+        "2026-10-22",
+        100.42
+       ],
+       [
+        "2026-10-23",
+        99.9
+       ],
+       [
+        "2026-10-26",
+        100.59
+       ],
+       [
+        "2026-10-27",
+        101.19
+       ],
+       [
+        "2026-10-28",
+        101.47
+       ],
+       [
+        "2026-10-29",
+        101.17
+       ],
+       [
+        "2026-10-30",
+        99.33
+       ],
+       [
+        "2026-11-02",
+        98.82
+       ],
+       [
+        "2026-11-03",
+        99.18
+       ],
+       [
+        "2026-11-04",
+        100.75
+       ],
+       [
+        "2026-11-05",
+        96.36
+       ],
+       [
+        "2026-11-06",
+        96.66
+       ],
+       [
+        "2026-11-09",
+        98.93
+       ],
+       [
+        "2026-11-10",
+        98.55
+       ],
+       [
+        "2026-11-11",
+        99.84
+       ],
+       [
+        "2026-11-12",
+        99.49
+       ],
+       [
+        "2026-11-13",
+        99.09
+       ],
+       [
+        "2026-11-16",
+        97.18
+       ],
+       [
+        "2026-11-17",
+        96.19
+       ],
+       [
+        "2026-11-18",
+        95.97
+       ],
+       [
+        "2026-11-19",
+        94.03
+       ],
+       [
+        "2026-11-20",
+        90.55
+       ],
+       [
+        "2026-11-23",
+        94.83
+       ],
+       [
+        "2026-11-24",
+        94.36
+       ],
+       [
+        "2026-11-25",
+        94.12
+       ],
+       [
+        "2026-11-27",
+        95.62
+       ],
+       [
+        "2026-11-30",
+        96.24
+       ],
+       [
+        "2026-12-01",
+        97.02
+       ],
+       [
+        "2026-12-02",
+        96.98
+       ],
+       [
+        "2026-12-03",
+        97.05
+       ],
+       [
+        "2026-12-04",
+        95.62
+       ],
+       [
+        "2026-12-07",
+        94.64
+       ]
+      ]
+     },
+     {
+      "label": "Dollar",
+      "points": [
+       [
+        "2026-09-01",
+        100
+       ],
+       [
+        "2026-09-02",
+        99.89
+       ],
+       [
+        "2026-09-03",
+        99.55
+       ],
+       [
+        "2026-09-04",
+        99.51
+       ],
+       [
+        "2026-09-08",
+        99.37
+       ],
+       [
+        "2026-09-09",
+        99.35
+       ],
+       [
+        "2026-09-10",
+        99.51
+       ],
+       [
+        "2026-09-11",
+        99.63
+       ],
+       [
+        "2026-09-14",
+        100.03
+       ],
+       [
+        "2026-09-15",
+        100.19
+       ],
+       [
+        "2026-09-16",
+        100.22
+       ],
+       [
+        "2026-09-17",
+        100.58
+       ],
+       [
+        "2026-09-18",
+        100.72
+       ],
+       [
+        "2026-09-21",
+        100.63
+       ],
+       [
+        "2026-09-22",
+        100.79
+       ],
+       [
+        "2026-09-23",
+        101.23
+       ],
+       [
+        "2026-09-24",
+        101.6
+       ],
+       [
+        "2026-09-25",
+        101.41
+       ],
+       [
+        "2026-09-28",
+        101.72
+       ],
+       [
+        "2026-09-29",
+        102
+       ],
+       [
+        "2026-09-30",
+        101.95
+       ],
+       [
+        "2026-10-01",
+        102.64
+       ],
+       [
+        "2026-10-02",
+        102.3
+       ],
+       [
+        "2026-10-05",
+        102.2
+       ],
+       [
+        "2026-10-06",
+        101.89
+       ],
+       [
+        "2026-10-07",
+        102.19
+       ],
+       [
+        "2026-10-08",
+        102.35
+       ],
+       [
+        "2026-10-09",
+        102.48
+       ],
+       [
+        "2026-10-13",
+        102.35
+       ],
+       [
+        "2026-10-14",
+        102.82
+       ],
+       [
+        "2026-10-15",
+        102.45
+       ],
+       [
+        "2026-10-16",
+        102.32
+       ],
+       [
+        "2026-10-19",
+        102.25
+       ],
+       [
+        "2026-10-20",
+        102.07
+       ],
+       [
+        "2026-10-21",
+        102.26
+       ],
+       [
+        "2026-10-22",
+        102.27
+       ],
+       [
+        "2026-10-23",
+        102.24
+       ],
+       [
+        "2026-10-26",
+        102.48
+       ],
+       [
+        "2026-10-27",
+        102.53
+       ],
+       [
+        "2026-10-28",
+        102.69
+       ],
+       [
+        "2026-10-29",
+        102.6
+       ],
+       [
+        "2026-10-30",
+        102.54
+       ],
+       [
+        "2026-11-02",
+        102.29
+       ],
+       [
+        "2026-11-03",
+        102.66
+       ],
+       [
+        "2026-11-04",
+        102.31
+       ],
+       [
+        "2026-11-05",
+        102.4
+       ],
+       [
+        "2026-11-06",
+        102.72
+       ],
+       [
+        "2026-11-09",
+        102.53
+       ],
+       [
+        "2026-11-10",
+        102.91
+       ],
+       [
+        "2026-11-12",
+        103.28
+       ],
+       [
+        "2026-11-13",
+        103.37
+       ],
+       [
+        "2026-11-16",
+        103.54
+       ],
+       [
+        "2026-11-17",
+        103.33
+       ],
+       [
+        "2026-11-18",
+        103.78
+       ],
+       [
+        "2026-11-19",
+        104.1
+       ],
+       [
+        "2026-11-20",
+        104.16
+       ],
+       [
+        "2026-11-23",
+        104.54
+       ],
+       [
+        "2026-11-24",
+        104.5
+       ],
+       [
+        "2026-11-25",
+        104.59
+       ],
+       [
+        "2026-11-27",
+        104.49
+       ],
+       [
+        "2026-11-30",
+        104.78
+       ],
+       [
+        "2026-12-01",
+        104.76
+       ],
+       [
+        "2026-12-02",
+        104.85
+       ],
+       [
+        "2026-12-03",
+        105.02
+       ],
+       [
+        "2026-12-04",
+        105
+       ]
+      ]
+     }
+    ]
+   },
+   "speaker": null,
+   "lead": false,
+   "source": "FRED (S&P 500, Dollar-Index der Fed), Anlass: X · @KobeissiLetter · 07.12.2026",
+   "url": "https://x.com/KobeissiLetter/status/2130050935577510116",
+   "publisher": "FRED"
   },
   {
    "id": "breadth",
@@ -1270,6 +1874,24 @@
    "source": "Vision Universe Technical (S&P 500, Tagesschluss 07.12.)"
   },
   {
+   "id": "third-3",
+   "type": "THIRD",
+   "kicker": "Stimme",
+   "title": "„Die Fed, die er will, und die Fed, die er hat“",
+   "sub": "Nick Timiraos, Fed-Reporter des Wall Street Journal, vor der Zinssitzung am Mittwoch.",
+   "columns": null,
+   "bars": null,
+   "quote": "Sechs Monate im Amt steckt Kevin Warsh zwischen der Fed, die er will, und der Fed, die er hat. Am Mittwoch stimmen die Notenbanker nicht nur über eine Erhöhung ab, sondern auch darüber, was sie zum weiteren Weg sagen.",
+   "stats": null,
+   "line": null,
+   "compare": null,
+   "speaker": "Nick Timiraos, Wall Street Journal (übersetzt)",
+   "lead": false,
+   "source": "Wall Street Journal, via X · @NickTimiraos · 07.12.2026",
+   "url": "https://x.com/NickTimiraos/status/2129899670260383861",
+   "publisher": "Wall Street Journal"
+  },
+  {
    "kicker": "Thema · Trendwechsel",
    "title": "17 Aktien fallen unter die 200-Tage-Linie",
    "sub": "Die 200-Tage-Linie ist der Durchschnitt der Schlusskurse der letzten 200 Handelstage. Viele Anleger lesen sie als Grenze zwischen Auf- und Abwärtstrend.",
@@ -1392,7 +2014,7 @@
      },
      {
       "label": "Bitcoin",
-      "value": 2.15,
+      "value": 2.18,
       "sub": "Woche −19,5 %"
      }
     ]
@@ -1499,6 +2121,54 @@
    "source": "Vision Universe Technical (S&P 500, Tagesschluss 07.12.)"
   },
   {
+   "id": "third-4",
+   "type": "THIRD",
+   "kicker": "Marktbreite",
+   "title": "Der Durchschnitt schlägt den Index",
+   "sub": "Bis Freitag lag der gleichgewichtete S&P 500 seit Jahresbeginn 14,5 % im Plus, mehr als doppelt so viel wie der klassische S&P 500 mit 6,6 %. Liz Ann Sonders von Schwab erwartet, dass sich die Führung am Markt auch 2027 weiter verschiebt.",
+   "columns": null,
+   "bars": {
+    "unit": "%",
+    "rows": [
+     {
+      "label": "S&P 500 gleichgewichtet",
+      "value": 14.5
+     },
+     {
+      "label": "S&P 500",
+      "value": 6.6
+     }
+    ]
+   },
+   "quote": null,
+   "stats": null,
+   "line": null,
+   "compare": null,
+   "speaker": null,
+   "lead": false,
+   "source": "X · @LizAnnSonders (Schwab), S&P 500 geprüft mit FRED · 07.12.2026",
+   "url": "https://x.com/LizAnnSonders/status/2129946990213792250",
+   "publisher": "X"
+  },
+  {
+   "id": "third-5",
+   "type": "THIRD",
+   "kicker": "Inflation",
+   "title": "Goldman erwartet ruhigere Kerninflation",
+   "sub": "Goldman Sachs rechnet für November mit einem Anstieg der US-Kerninflation (ohne Energie und Lebensmittel) um 0,16 % zum Vormonat. Die Inflationserwartungen der Verbraucher für ein Jahr sanken laut New York Fed von 3,91 % auf 3,49 %.",
+   "columns": null,
+   "bars": null,
+   "quote": null,
+   "stats": null,
+   "line": null,
+   "compare": null,
+   "speaker": null,
+   "lead": false,
+   "source": "X · @MikeZaccardi (Goldman Sachs), New York Fed via X · @LizAnnSonders · 07.12.2026",
+   "url": "https://x.com/MikeZaccardi/status/2130099098606776515",
+   "publisher": "X"
+  },
+  {
    "id": "picture",
    "type": "OWN",
    "kicker": "Unser Marktbild",
@@ -1547,6 +2217,43 @@
    ],
    "note": "Das Marktbild beschreibt den beobachteten Zustand aus festen Regeln. Es ist keine Prognose und keine Anlageberatung.",
    "source": "Vision Universe Market Pulse · Tagesschluss"
+  },
+  {
+   "id": "agenda",
+   "type": "AGENDA",
+   "kicker": "Ausblick",
+   "title": "Die nächsten Tage",
+   "sub": null,
+   "agenda": {
+    "days": [
+     {
+      "date": "2026-12-09",
+      "weekday": "Mittwoch",
+      "items": [
+       {
+        "kind": "notenbank",
+        "kindLabel": "Notenbank",
+        "label": "Fed-Zinsentscheid mit Projektionen",
+        "time": "20:00 Uhr",
+        "sub": null,
+        "source": "Federal Reserve",
+        "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"
+       }
+      ]
+     }
+    ],
+    "counts": {
+     "notenbank": 1
+    }
+   },
+   "source": "Termine laut Federal Reserve",
+   "sources": [
+    {
+     "label": "Fed-Zinsentscheid mit Projektionen",
+     "source": "Federal Reserve",
+     "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"
+    }
+   ]
   }
  ],
  "dropped": [],
@@ -1607,13 +2314,15 @@
  "counts": {
   "MARKET": 5,
   "OWN": 6,
-  "THIRD": 0,
-  "AGENDA": 0
+  "THIRD": 5,
+  "AGENDA": 1
  },
  "summary": [
   "Am Montag, 7. Dezember 2026 verloren der Nasdaq 100 1,6 %, der S&P 500 0,9 % und der Dow Jones 0,6 %.",
+  "Zwei Verlusttage über 1 % rund ums Wochenende (FRED).",
   "Größte Bewegung unter den Schwergewichten: NVDA −5,7 %.",
   "73 % von 5.061 US-Aktien schlossen im Minus; 22 neuen 52-Wochen-Tiefs standen 6 Hochs gegenüber.",
-  "20 Aktien auf neuem 52-Wochen-Hoch."
+  "20 Aktien auf neuem 52-Wochen-Hoch.",
+  "Als Nächstes: Mittwoch Fed-Zinsentscheid mit Projektionen."
  ]
 }
