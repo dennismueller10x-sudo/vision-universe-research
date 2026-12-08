@@ -1064,6 +1064,9 @@ html.rv-on{overflow:hidden}
 .rv-nav:focus{outline:none}
 .rv-scr{position:relative;flex:1;min-height:0;background:#000;transition:background-color .2s}
 .rv-scr img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:50% 0;pointer-events:none}
+.rv-toast{position:absolute;left:50%;top:16px;z-index:3;margin:0;padding:9px 16px;border-radius:99px;background:#fff;color:#000;font-size:14px;font-weight:900;white-space:nowrap;opacity:0;transform:translate(-50%,-6px);transition:opacity .25s,transform .25s;pointer-events:none}
+.rv-toast.on{opacity:1;transform:translate(-50%,0)}
+@media(max-width:400px){.rv-hd{gap:8px}.rv-btn{width:38px;height:38px}}
 .rv-nav{position:absolute;top:0;bottom:0;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .rv-prev{left:0;width:30%}
 .rv-next{right:0;width:70%}
