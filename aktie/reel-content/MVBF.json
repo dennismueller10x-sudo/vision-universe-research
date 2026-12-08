@@ -1,0 +1,48 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "MVBF",
+  "stand": "2026-12-07",
+  "hook": "Eine Bank aus West Virginia, hinter der *Fintechs* und Glücksspiel-Apps stehen.",
+  "satz": "Regionalbank aus Fairmont (West Virginia), die als Partnerbank für Zahlungsdienste, Fintechs und Glücksspielanbieter arbeitet.",
+  "karte": "Partnerbank für Fintechs",
+  "bausteine": [
+    { "icon": "bank", "name": "Kredite" },
+    { "icon": "card", "name": "Zahlungen" },
+    { "icon": "code", "name": "Fintech" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Zinsüberschuss", "icon": "bank", "anteil": 64, "text": "Zinsen aus Krediten und Wertpapieren minus Zinsen für Einlagen. 107,4 Mio. $ im Jahr 2025." },
+      { "name": "Verkauf Victor", "icon": "coin", "anteil": 21, "text": "Einmalige Gewinne, vor allem aus dem Verkauf der Tochter Victor Technologies, zusammen 34,9 Mio. $." },
+      { "name": "Karten & Gebühren", "icon": "card", "anteil": 11, "text": "Interchange, Kartenakzeptanz und Kontogebühren, zusammen 17,9 Mio. $." },
+      { "name": "Sonstiges", "icon": "dots", "anteil": 4, "text": "Beteiligung am Hypothekengeschäft und Übriges, abzüglich Verluste aus Wertpapierverkäufen." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Welcher Anteil der Einlagen bei MVB bringt der Bank keine Zinskosten?",
+    "antwort": 40,
+    "einheit": "%",
+    "text": "Ende 2025 waren 40,3 % der Einlagen unverzinst, vor allem Gelder von Fintech- und Zahlungspartnern."
+  },
+  "staerken": [
+    { "icon": "drop", "titel": "Günstige Einlagen", "kurz": "1,14 Mrd. $ unverzinste Einlagen.", "text": "Fintech-Partner parken Kundengelder bei MVB. Die unverzinsten Einlagen wuchsen 2025 um 21,6 % und senken die Finanzierungskosten." },
+    { "icon": "up", "titel": "Wachsende Kredite", "kurz": "Kreditbuch +11,6 % in 2025.", "text": "Die Kredite stiegen bis Ende 2025 auf 2,34 Mrd. $. Die Zinsmarge lag im vierten Quartal bei 3,70 %." },
+    { "icon": "rocket", "titel": "Fintech-Brutkasten", "kurz": "Verkauf von Victor brachte Gewinn.", "text": "MVB baut eigene Fintech-Firmen auf. Der Verkauf von Victor Technologies 2025 brachte einen Gewinn von 34,1 Mio. $ im dritten Quartal." }
+  ],
+  "risiken": [
+    { "icon": "users", "titel": "Abhängig von Partnern", "kurz": "Fintechs können wechseln.", "text": "Ein großer Teil der Einlagen und Gebühren kommt über Partnerfirmen. Verliert MVB einen großen Partner, fehlen Gelder und Erträge." },
+    { "icon": "scale", "titel": "Strenge Aufsicht", "kurz": "Banking-as-a-Service im Fokus.", "text": "Banken, die Konten für Fintechs und Glücksspielanbieter führen, stehen unter genauer Beobachtung der Aufsicht. Auflagen können teuer werden." },
+    { "icon": "down", "titel": "Einmaleffekt 2025", "kurz": "Gewinn ohne Victor deutlich kleiner.", "text": "Ein Teil des Jahresgewinns von 26,9 Mio. $ stammte aus dem Victor-Verkauf. Im vierten Quartal lag der Gewinn bei 4,2 Mio. $." }
+  ],
+  "quiz": {
+    "frage": "Woher kam 2025 der größte Teil der Erträge von MVB?",
+    "optionen": ["Kartengebühren", "Zinsüberschuss", "Glücksspiel"],
+    "richtig": 1,
+    "text": "Der Zinsüberschuss von 107,4 Mio. $ machte rund 64 % der Erträge aus."
+  },
+  "belege": [
+    { "titel": "MVB Financial: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Form 8-K, Exhibit 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/1277902/000127790226000009/q42025earningsrelease.htm", "abgerufen": "2026-12-07" },
+    { "titel": "Business Wire: MVB Financial Corp. Announces Fourth Quarter and Full Year 2025 Results", "url": "https://www.businesswire.com/news/home/20260212373079/en", "abgerufen": "2026-12-07" }
+  ]
+}

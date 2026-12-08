@@ -1017,3 +1017,34 @@ main,.story,.steps,.step{overflow-x:clip}
 /* Acht Menüpunkte (mit Marktbriefing) in einer Zeile: weniger Innenabstand; der Hinweis „Bald im Store“ steht im Knopf „Benachrichtigen“ und auf der Startseite. */
 @media(min-width:960px){.nav .links a{padding:9px 10px}.nav .appchip{display:none !important}}
 @media(min-width:960px) and (max-width:1279px){.nav .links{margin-left:4px}.nav .links a{padding:8px 8px;font-size:14px}.nav .links a[href$="#fragen"]{display:none}}
+/* Reels Amazon und Tesla (Startseite, Produktseite Reels): echte Szenen aus dem Reel-Player laufen in der Vorschau ohne Skript durch;
+   ein Tipp öffnet das Reel im Vollbild (.rv, site.js). */
+.mr{padding-top:110px;padding-bottom:20px}
+.mr-lead{margin-top:18px;max-width:52ch;font-size:clamp(17px,1.5vw,20px);font-weight:600;color:#444}
+.mr-row{display:flex;flex-wrap:wrap;justify-content:center;gap:28px 56px;margin-top:44px}
+.mr-item{display:flex;flex-direction:column;align-items:center;gap:16px;margin:0;padding:0;border:0;background:none;font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.mr-item .aphone{display:block;transition:transform .35s var(--ease),box-shadow .35s var(--ease)}
+.mr-item:hover .aphone{transform:translateY(-6px)}
+.mr-item:focus-visible{outline:none}
+.mr-item:focus-visible .aphone{box-shadow:0 0 0 4px #fff,0 0 0 7px #000}
+.mr-phone{--pw:min(300px,78vw)}
+.mr-phone::after{display:none}
+.mr-scr{position:relative;display:block;flex:1;overflow:hidden;background:#000}
+.mr-scr img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0;opacity:0;animation:mrcycle 28s linear infinite}
+.mr-scr img:nth-child(1){animation-delay:-28s}.mr-scr img:nth-child(2){animation-delay:-24.5s}.mr-scr img:nth-child(3){animation-delay:-21s}.mr-scr img:nth-child(4){animation-delay:-17.5s}
+.mr-scr img:nth-child(5){animation-delay:-14s}.mr-scr img:nth-child(6){animation-delay:-10.5s}.mr-scr img:nth-child(7){animation-delay:-7s}.mr-scr img:nth-child(8){animation-delay:-3.5s}
+@keyframes mrcycle{0%{opacity:1}12.5%{opacity:1}14%{opacity:0}98.5%{opacity:0}100%{opacity:1}}
+.mr-item:hover .mr-scr img{animation-play-state:paused}
+.mr-play{display:inline-flex;align-items:center;gap:8px;margin-top:6px;padding:10px 20px 10px 14px;border-radius:99px;background:#000;color:#fff;font-size:15.5px;font-weight:900;white-space:nowrap;transition:transform .3s var(--ease),background .3s}
+.mr-play svg{width:18px;height:18px;color:var(--lime)}
+.mr-item:hover .mr-play{transform:scale(1.05)}
+.mr-cap{display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center}
+.mr-cap b{font-size:22px;font-weight:900;letter-spacing:-.03em}
+.mr-cap>span:not(.mr-play){font-size:14px;font-weight:650;color:#555}
+.mr-cta{display:flex;justify-content:center;margin-top:36px}
+@media(prefers-reduced-motion:reduce){.mr-scr img{animation:none}.mr-scr img:first-child{opacity:1}}
+/* Teilen im Reel (Knopf und Hinweis im Player aus web/reel/reel.css) */
+.vr .vr-share svg{width:20px;height:20px}
+.rv-toast{position:absolute;left:50%;top:110px;z-index:5;margin:0;padding:9px 16px;border-radius:99px;background:#fff;color:#000;font-size:14px;font-weight:900;white-space:nowrap;opacity:0;transform:translate(-50%,-6px);transition:opacity .25s,transform .25s;pointer-events:none}
+.rv-toast.on{opacity:1;transform:translate(-50%,0)}
+@media(max-width:400px){.vr .vr-head .vr-rnd{width:40px;height:40px}}

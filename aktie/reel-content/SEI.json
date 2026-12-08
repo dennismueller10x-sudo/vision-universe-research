@@ -1,0 +1,48 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "SEI",
+  "stand": "2026-12-07",
+  "hook": "Vom Ölfeld-Zulieferer zum *Kraftwerk* für KI-Rechenzentren.",
+  "satz": "Solaris vermietet mobile Gasturbinen als Stromversorgung, etwa für Rechenzentren, und betreibt Ausrüstung für Bohrfelder in den USA.",
+  "karte": "Strom zur Miete plus Ölfeld-Technik",
+  "bausteine": [
+    { "icon": "bolt", "name": "Strom" },
+    { "icon": "building", "name": "Rechenzentren" },
+    { "icon": "drop", "name": "Ölfeld" }
+  ],
+  "segmente": {
+    "gj": 2025,
+    "einheit": "Mio. $",
+    "items": [
+      { "name": "Power Solutions", "icon": "bolt", "umsatz": 333.5, "gewinn": 189.1, "text": "Mobile Stromerzeugung zur Miete. 333,5 Mio. $ Umsatz, 189,1 Mio. $ bereinigtes EBITDA der Sparte." },
+      { "name": "Logistics Solutions", "icon": "truck", "umsatz": 288.7, "gewinn": 88.9, "text": "Ausrüstung und Dienste für Bohrstellen. 288,7 Mio. $ Umsatz, 88,9 Mio. $ bereinigtes EBITDA der Sparte." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Die Stromsparte bringt 54 % vom Umsatz. Wie viel vom Sparten-EBITDA?",
+    "antwort": 68,
+    "einheit": "%",
+    "text": "189,1 von zusammen 278,0 Mio. $ bereinigtem Sparten-EBITDA kamen 2025 aus Power Solutions."
+  },
+  "staerken": [
+    { "icon": "cal", "titel": "Langer Vertrag mit Hyperscaler", "kurz": "Über 500 MW für 10 Jahre.", "text": "Im Februar 2026 vereinbarte Solaris, einem großen Cloud-Anbieter ab dem ersten Quartal 2027 über 500 MW Strom zu liefern, zehn Jahre lang mit Option auf fünf weitere." },
+    { "icon": "up", "titel": "Schnelles Wachstum", "kurz": "Umsatz 2025 fast verdoppelt.", "text": "Der Umsatz stieg 2025 auf 622,2 Mio. $ und hat sich gegenüber dem Vorjahr nahezu verdoppelt, das bereinigte EBITDA lag bei 244,2 Mio. $." },
+    { "icon": "dollar", "titel": "Logistik bringt Bargeld", "kurz": "Über 80 Mio. $ freier Cashflow.", "text": "Laut Management lieferte die Logistik-Sparte 2025 mehr als 80 Mio. $ freien Cashflow, der den Ausbau der Stromsparte mitfinanziert." }
+  ],
+  "risiken": [
+    { "icon": "users", "titel": "Wenige große Kunden", "kurz": "Einzelverträge wiegen schwer.", "text": "Große Teile der Stromsparte hängen an wenigen Abnehmern, etwa dem Gemeinschaftsunternehmen Stateline mit rund 900 MW für ein KI-Rechenzentrum." },
+    { "icon": "drop", "titel": "Abhängig vom Ölgeschäft", "kurz": "Logistik folgt den Bohraktivitäten.", "text": "Die Logistik-Sparte verdient an Bohrstellen. Sinkt die Zahl der Bohrungen in den USA, sinkt auch ihre Auslastung." },
+    { "icon": "factory", "titel": "Hoher Kapitalbedarf", "kurz": "Turbinen kosten viel Geld.", "text": "Für neue Stromverträge muss Solaris viel in Turbinen und Anlagen investieren, bevor die Einnahmen fließen." }
+  ],
+  "quiz": {
+    "frage": "Ab wann soll der neue Zehnjahresvertrag Strom an einen Cloud-Anbieter liefern?",
+    "optionen": ["Anfang 2026", "Anfang 2027", "Anfang 2030"],
+    "richtig": 1,
+    "text": "Der im Februar 2026 vereinbarte Vertrag über mehr als 500 MW beginnt im ersten Quartal 2027."
+  },
+  "belege": [
+    { "titel": "Solaris Energy Infrastructure: Ergebnisse viertes Quartal und Gesamtjahr 2025 (SEC, Exhibit 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/1697500/000162828026011142/sei-20251231xexx991.htm", "abgerufen": "2026-12-07" },
+    { "titel": "Solaris: Pressemitteilung zum Gesamtjahr 2025 (Business Wire)", "url": "https://www.businesswire.com/news/home/20260224960978/en/Solaris-Energy-Infrastructure-Announces-Fourth-Quarter-and-Full-Year-2025-Results-Updated-Earnings-Guidance-Power-Contracting-Progress-Continued-Shareholder-Returns", "abgerufen": "2026-12-07" },
+    { "titel": "Solaris: Vorbereitete Bemerkungen zur Telefonkonferenz Q4 2025", "url": "https://ir.solaris-energy.com/~/media/Files/S/Solaris-IR/documents/events/q4-2025-earnings-call-prepared-remarks.pdf", "abgerufen": "2026-12-07" }
+  ]
+}

@@ -6,7 +6,7 @@
  "seitentitel": "Umsatz, Gewinn und Marge einfach erklärt · Vision Universe Ratgeber",
  "h1": "Umsatz, Gewinn, Marge: <mark>Was bleibt übrig?</mark>",
  "untertitel": "Der Unterschied zwischen Umsatz und Gewinn und was die Marge über ein Geschäft verrät. Mit echten Beispielen von Nvidia bis Costco.",
- "teaser": "Von 100 $ Umsatz bleiben bei Nvidia 64 $, bei Costco 3 $. Was die Marge verrät, zum Ausprobieren.",
+ "teaser": "Von 100 $ Umsatz bleiben bei Nvidia {{NVDA.marge|cent}} $, bei Costco {{COST.marge|cent}} $. Was die Marge verrät, zum Ausprobieren.",
  "beschreibung": "Umsatz, Gewinn und Marge einfach erklärt: Was die Nettomarge zeigt, warum sie zwischen Branchen so verschieden ist, mit echten Beispielen von Nvidia, Microsoft und Costco.",
  "suchbegriffe": [
   "Marge",
@@ -14,7 +14,7 @@
   "Umsatz und Gewinn Unterschied",
   "Nettomarge berechnen"
  ],
- "kurz": "<strong>Umsatz</strong> ist alles Geld, das eine Firma mit ihren Produkten einnimmt. <strong>Gewinn</strong> ist, was nach allen Kosten und Steuern übrig bleibt. Die <strong>Marge</strong> setzt beides ins Verhältnis: Von 100 $ Umsatz blieben in den letzten vier Quartalen bei Nvidia rund <strong>64 $</strong> als Gewinn, bei Microsoft 41 $, bei Coca-Cola 29 $ und bei Costco <strong>3 $</strong>. Eine niedrige Marge ist nicht schlecht: Supermärkte verdienen wenig am einzelnen Einkauf, aber an sehr vielen.",
+ "kurz": "<strong>Umsatz</strong> ist alles Geld, das eine Firma mit ihren Produkten einnimmt. <strong>Gewinn</strong> ist, was nach allen Kosten und Steuern übrig bleibt. Die <strong>Marge</strong> setzt beides ins Verhältnis: Von 100 $ Umsatz blieben in den letzten vier Quartalen bei Nvidia rund <strong>{{NVDA.marge|cent}} $</strong> als Gewinn, bei Microsoft {{MSFT.marge|cent}} $, bei Coca-Cola {{KO.marge|cent}} $ und bei Costco <strong>{{COST.marge|cent}} $</strong>. Eine niedrige Marge ist nicht schlecht: Supermärkte verdienen wenig am einzelnen Einkauf, aber an sehr vielen.",
  "abschnitte": [
   {
    "id": "begriffe",
@@ -131,7 +131,7 @@
   },
   {
    "f": "Wie berechnet man die Marge?",
-   "a": "Gewinn geteilt durch Umsatz, mal 100. Coca-Cola: 14,6 Mrd. $ Gewinn ÷ 51,1 Mrd. $ Umsatz = 28,7 %."
+   "a": "Gewinn geteilt durch Umsatz, mal 100. Coca-Cola: {{KO.gewinnUSD|mrd1}} Gewinn ÷ {{KO.umsatzUSD|mrd1}} Umsatz = {{KO.marge|pct}}."
   },
   {
    "f": "Ist hoher Umsatz immer gut?",
@@ -140,7 +140,7 @@
  ],
  "quellen": [
   {
-   "titel": "Beispielwerte: Vision Universe Datenbank, Schlusskurs 20.11.2026, Geschäftszahlen aus den SEC-Quartalsberichten (10-K/10-Q) der Unternehmen"
+   "titel": "Beispielwerte: Vision Universe Datenbank, Schlusskurs {{stand}}, Geschäftszahlen aus den SEC-Quartalsberichten (10-K/10-Q) der Unternehmen"
   },
   {
    "titel": "U.S. Securities and Exchange Commission: Unternehmensberichte (EDGAR)",

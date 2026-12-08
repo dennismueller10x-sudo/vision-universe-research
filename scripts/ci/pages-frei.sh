@@ -49,7 +49,10 @@ end=$(( $(date +%s) + max * 60 )); fehler=0
 while :; do
   if out="$(gh api "repos/{owner}/{repo}/actions/workflows/pages-release.yml/runs?event=workflow_dispatch&per_page=30" 2>/dev/null)"; then
     fehler=0
-    belegt="$(printf '%s' "$out" | jq -r '[.workflow_runs[]|select(.status != "completed" and (.status != "in_progress" or ((.head_commit.message // .display_title // "") | startswith("Pages-Release-Marker: refresh"))))|"\(.id) \(.status) seit \(.created_at)"]|join("; ")' 2>/dev/null)"
+    # Geister-Lauf (08.12.2026): GitHub legte am 07.12. 19:20 UTC einen Dispatch an, der nie einen Job bekam und sich nicht abbrechen laesst
+    # ("Cannot cancel a workflow run that has not been queued yet"); er stand ueber 10 h auf queued und blockierte jeden Merge. Ein echter
+    # Dispatch startet nach Minuten: ein Lauf, der seit mehr als 6 h nur queued ist, haelt keinen Steckplatz und blockiert nicht.
+    belegt="$(printf '%s' "$out" | jq -r --argjson jetzt "$(date +%s)" '[.workflow_runs[]|select(.status != "completed" and (.status != "in_progress" or ((.head_commit.message // .display_title // "") | startswith("Pages-Release-Marker: refresh"))))|select(.status != "queued" or ($jetzt - (.created_at | fromdateiso8601)) < 21600)|"\(.id) \(.status) seit \(.created_at)"]|join("; ")' 2>/dev/null)"
     rc=$?
     if [ $rc -eq 0 ]; then
       if [ -z "$belegt" ]; then echo "pages-production frei (kein Dispatch-Lauf offen)"; exit 0; fi

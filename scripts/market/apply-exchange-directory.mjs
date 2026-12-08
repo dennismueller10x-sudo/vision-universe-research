@@ -208,6 +208,44 @@ export function judgeListingAbsent(decision, previous) {
     review_flags: (decision.review_flags || []).filter((f) => f !== "NAME_MISSING_ADR_REIT_SPAC_UNVERIFIED").concat(["LISTING_ABSENT:" + decision.instrument_type]) } };
 }
 
+/* Ticker-Wiederverwendung mit SEC-Beleg (Steuerung 06.12.2026, ADR-001 A1). Die Verzeichniszeile beschreibt das HEUTIGE
+   Papier unter dem Kuerzel. Endete die Notierung des Emittenten dieser securityId laut SEC-Delisting-Register
+   (quant/config/security-master-delisting-evidence.json, dasselbe Register wie der Stamm) vor heute, und nennt die
+   Bezeichnung der Zeile diesen Emittenten nicht, ist die Zeile ein anderes Papier (ANSS: Ansys, Form 25 vom 17.07.2025;
+   heute "Leverage Shares 1X Short Anthropic Daily ETF"). Dann wird nichts aus der Zeile uebernommen: die securityId bleibt
+   beim alten Emittenten, dessen Notierung belegt beendet ist -> EXCLUDED CONFIRMED_LISTING_ENDED:TICKER_REUSED. Ein
+   Boersenwechsel desselben Emittenten (Form 25, Name bleibt) loest die Regel nicht aus. */
+export const REUSE_SOURCE = "SEC_DELISTING_REGISTER";
+const NAME_NOISE = new Set(["THE", "INC", "INCORPORATED", "CORP", "CORPORATION", "CO", "COMPANY", "LTD", "LIMITED", "PLC", "LLC", "LP",
+  "HOLDINGS", "HOLDING", "GROUP", "SA", "NV", "AG", "SE", "TRUST", "FUND", "ETF", "CLASS", "COMMON", "STOCK", "SHARES", "ORDINARY"]);
+/** Erstes kennzeichnendes Wort eines Emittentennamens ("ANSYS INC" -> "ANSYS"); null ohne belastbares Wort. */
+export function issuerToken(name) {
+  const w = String(name || "").toUpperCase().replace(/[^A-Z0-9 ]/g, " ").split(/\s+/).filter((x) => x.length >= 3 && !NAME_NOISE.has(x));
+  return w[0] || null;
+}
+export function loadDelistedListings(root) {
+  const f = join(root, "quant", "config", "security-master-delisting-evidence.json");
+  if (!existsSync(f)) return new Map();
+  const m = new Map();
+  for (const r of JSON.parse(readFileSync(f, "utf8")).records || []) {
+    if (!r || !r.securityId || !/^\d{4}-\d{2}-\d{2}$/.test(String(r.effectiveDate || ""))) continue;
+    m.set(r.securityId, r);
+  }
+  return m;
+}
+export function judgeTickerReuse(decision, entry, delisting, companyName, today) {
+  if (!decision || !entry || entry.test || !delisting || delisting.securityId !== decision.securityId) return null;
+  if (!(delisting.effectiveDate < today)) return null;
+  if (decision.start_date && decision.start_date > delisting.effectiveDate) return null;   // spaeteres Listing: nicht das beendete
+  const tokens = [issuerToken(delisting.issuer), issuerToken(companyName)].filter(Boolean);
+  if (!tokens.length) return null;                                                           // ohne Emittentennamen kein Beleg
+  const paper = " " + String(entry.securityName || "").toUpperCase().replace(/[^A-Z0-9 ]/g, " ") + " ";
+  if (tokens.some((t) => paper.includes(" " + t + " "))) return null;                        // derselbe Emittent (Boersenwechsel)
+  return { rule: "TICKER_REUSED:SEC_DELISTING", next: { ...decision, active_status: "INACTIVE", product_eligibility: "EXCLUDED",
+    product_eligibility_reason: "CONFIRMED_LISTING_ENDED:TICKER_REUSED", evidence_source: String(decision.evidence_source || "") + "+" + REUSE_SOURCE,
+    review_flags: (decision.review_flags || []).concat(["TICKER_REUSED:DIRECTORY_" + (entry.etf ? "ETF" : "OTHER_PAPER")]) } };
+}
+
 /** Zaehler aus den Entscheidungen (nicht fortgeschrieben) — wie apply-name-layer-class.mjs. */
 export function countDecisions(decisions) {
   const counts = { universeMembers: decisions.length, ELIGIBLE: 0, SEPARATE_CLASS: 0, EXCLUDED: 0, REVIEW: 0 }, excludedByClass = {}, separateByClass = {};
@@ -266,10 +304,22 @@ async function main() {
   const belegt = loadConfirmedNonEquity(root);
   const PREV = arg("--previous", join(SM, "eligibility.json"));
   const previous = new Map((existsSync(PREV) ? JSON.parse(readFileSync(PREV, "utf8")).decisions || [] : []).map((d) => [d.securityId, d]));
+  const delisted = loadDelistedListings(root);
   let matched = 0, skippedReuse = 0;
   elig.decisions = elig.decisions.map((d) => {
     if (reuseIds.has(d.securityId)) { skippedReuse++; return d; }
     const e = byId.get(d.securityId); if (e) matched++;
+    const reused = e && judgeTickerReuse(d, e, delisted.get(d.securityId), names.get(d.securityId), today);
+    if (reused) {
+      const r = delisted.get(d.securityId);
+      skippedReuse++;
+      changes.push({ securityId: d.securityId, ticker: d.ticker, from: { instrumentType: d.instrument_type, productEligibility: d.product_eligibility, activeStatus: d.active_status },
+        to: { instrumentType: reused.next.instrument_type, productEligibility: reused.next.product_eligibility, activeStatus: reused.next.active_status },
+        source: REUSE_SOURCE, evidence: { cik: r.cik || null, issuer: r.issuer || null, form: r.form || null, accession: r.accession || null, effectiveDate: r.effectiveDate,
+          directorySecurityName: e.securityName, directoryEtfFlag: e.etf, directoryAsOf: loadDirectory.asOf || null },
+        rule: reused.rule, ruleVersion: RULE_VERSION, classifier: Master.VERSION });
+      return reused.next;
+    }
     /* Register (quant/config/confirmed-non-equity.json): greift, wenn das Verzeichnis keine Zeile fuehrt ODER seine heutige
        Zeile nichts einstuft (Name ohne Klassenbeleg, z. B. "Tennessee Valley Authority" fuer TVA-Anleihen, 22.11.2026).
        Eine Zeile, die selbst eine Klasse belegt, entscheidet wie bisher. */

@@ -129,3 +129,73 @@ document.documentElement.classList.add("js");
   }
 
 })();
+
+/* Reels Amazon und Tesla: Tipp auf ein Telefon öffnet das echte Reel, mit demselben Player wie in der App
+   (web/reel/reel.js, beim Bau aus aktie/reel.js kopiert; Szenen aus web/reel/data.js, beim Bau zusammengesetzt).
+   Schätzfrage, Geldkarte, Geldquellen, Stärken und Quiz sind bedienbar. Der Player lädt erst beim ersten Tipp.
+   Teilen-Knopf im Kopf des Reels: Teilen-Menü des Geräts, sonst Link in die Zwischenablage.
+   Der Link (#reel-amazon) öffnet das Reel direkt. */
+(function () {
+  var sec = document.querySelector("[data-reels]");
+  if (!sec) return;
+  var cfg;
+  try { cfg = JSON.parse(sec.getAttribute("data-reels")); } catch (e) { return; }
+  var loading = null, SHARE = '<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5v11M7.5 8 12 3.5 16.5 8"/><path d="M8 11H6.5A1.5 1.5 0 0 0 5 12.5v6A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5v-6a1.5 1.5 0 0 0-1.5-1.5H16"/></svg>';
+  function load() {
+    if (loading) return loading;
+    loading = new Promise(function (res, rej) {
+      var css = document.createElement("link"), n = 0;
+      function one() { if (++n === 2) res(); }
+      css.rel = "stylesheet"; css.href = cfg.base + "reel.css"; css.onload = one; css.onerror = one;
+      document.head.appendChild(css);
+      function js(src, cb) { var s = document.createElement("script"); s.src = src; s.onload = cb; s.onerror = function () { loading = null; rej(); }; document.head.appendChild(s); }
+      js(cfg.base + "reel.js", function () { js(cfg.base + "data.js", one); });
+    });
+    return loading;
+  }
+  function mark(R) {
+    try { history.replaceState(null, "", R ? "#reel-" + R.slug : location.pathname + location.search); } catch (e) {}
+  }
+  function share(R, stage, btn) {
+    var u = location.origin + (cfg.share || location.pathname) + "#reel-" + R.slug, name = btn.getAttribute("data-name");
+    var data = { title: name + " als Reel · Vision Universe", text: name + " in zwei Minuten erklärt, als Reel von Vision Universe.", url: u };
+    function say(t) {
+      var p = stage.querySelector(".rv-toast");
+      if (!p) { p = document.createElement("p"); p.className = "rv-toast"; p.setAttribute("role", "status"); stage.appendChild(p); }
+      p.textContent = t; p.classList.add("on");
+      setTimeout(function () { p.classList.remove("on"); }, 2200);
+    }
+    if (navigator.share) { navigator.share(data).catch(function () {}); return; }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(u).then(function () { say("Link kopiert"); }, function () { window.prompt("Link zum Reel:", u); });
+    else window.prompt("Link zum Reel:", u);
+  }
+  function open(R, btn) {
+    btn.setAttribute("aria-busy", "true");
+    load().then(function () {
+      btn.removeAttribute("aria-busy");
+      var reel = globalThis.VUWwwReels && globalThis.VUWwwReels[R.ticker];
+      if (!reel || !globalThis.VUReel) return;
+      var h = globalThis.VUReel.open(reel, { onClose: function () { mark(null); } });
+      if (!h) return;
+      mark(R);
+      var head = h.el.querySelector(".vr-head"), pause = h.el.querySelector("#vr-pause");
+      if (head && pause) {
+        var b = document.createElement("button");
+        b.type = "button"; b.className = "vr-rnd vr-share"; b.setAttribute("aria-label", "Reel teilen"); b.setAttribute("data-name", reel.short || reel.name);
+        b.innerHTML = SHARE;
+        b.addEventListener("click", function (e) { e.stopPropagation(); share(R, h.el.querySelector(".vr-stage") || h.el, b); });
+        head.insertBefore(b, pause);
+      }
+    }, function () { btn.removeAttribute("aria-busy"); });
+  }
+  cfg.reels.forEach(function (R) {
+    var b = sec.querySelector('[data-reel="' + R.id + '"]');
+    if (b) b.addEventListener("click", function () { open(R, b); });
+  });
+  var m = /^#reel-([a-z0-9-]+)$/.exec(location.hash);
+  if (m) cfg.reels.forEach(function (R) {
+    if (R.slug !== m[1]) return;
+    var b = sec.querySelector('[data-reel="' + R.id + '"]');
+    if (b) { b.scrollIntoView({ block: "center" }); open(R, b); }
+  });
+})();

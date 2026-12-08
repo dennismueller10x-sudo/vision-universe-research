@@ -2,7 +2,7 @@
  "schemaVersion": "vu-ti-api-3.0.0",
  "resultSchema": "vu-technical-analysis-2.0.0",
  "bundle": "ti-bundle-2.0.0",
- "generatedAt": "2026-12-07T06:13:36.396Z",
+ "generatedAt": "2026-12-08T06:03:49.063Z",
  "methodology": "quant/methodology/technical-intelligence-v2.json",
  "elliott": {
   "engine": "v3",
@@ -45,17 +45,17 @@
   "markets": "/quant/data/technical-intelligence/v3/markets/index.json"
  },
  "migration": "docs/technical-intelligence/API_V3_MIGRATION.md",
- "runtimeSec": 2213,
+ "runtimeSec": 1628,
  "projection": {
   "version": "elliott-projection-1.3.0",
   "store": "vu-elliott-projection-theses-1.0.0",
   "status": {
-   "ABSTAIN": 4475,
+   "ABSTAIN": 4472,
    "NO_PROJECTION": 84,
    "AVAILABLE": 35,
    "DATA_INVALID": 192,
    "UNAVAILABLE": 6,
-   "WITHHELD": 17
+   "WITHHELD": 20
   },
   "consumerVisible": 35,
   "types": {
@@ -67,31 +67,31 @@
   "weeklyForDaily": 5,
   "explore": {
    "highlights": {
-    "securities": 62,
-    "theses": 66,
+    "securities": 61,
+    "theses": 65,
     "perSecurity": {
-     "1": 58,
+     "1": 57,
      "2": 4
     },
     "direction": {
      "UP": 38,
-     "DOWN": 28
+     "DOWN": 27
     },
     "type": {
-     "WAVE_C": 45,
+     "WAVE_C": 44,
      "WAVE_3": 21
     },
     "pattern": {
-     "ZIGZAG": 27,
+     "ZIGZAG": 26,
      "FLAT": 18,
      "IMPULSE": 21
     },
     "failedSet": {
-     "G5": 45,
+     "G5": 44,
      "G2": 21
     },
     "rankPct": {
-     "0-10": 51,
+     "0-10": 50,
      "10-25": 15,
      "25-50": 0,
      "50-100": 0
@@ -99,13 +99,13 @@
     "contextAgreement": {
      "0": 29,
      "1": 23,
-     "2": 14
+     "2": 13
     },
     "extendedMove": {
      "UP 50-100%": 8,
      "DOWN <50%": 9,
      "UP 500-1000%": 7,
-     "DOWN 50-100%": 6,
+     "DOWN 50-100%": 5,
      "UP <50%": 6,
      "UP 250-500%": 11,
      "UP 100-250%": 5,
@@ -123,37 +123,37 @@
     }
    },
    "candidates": {
-    "securities": 3843,
-    "entries": 16573,
+    "securities": 3839,
+    "entries": 16558,
     "perSecurity": {
      "1": 258,
-     "2": 432,
+     "2": 431,
      "3": 542,
-     "4": 623,
-     "5": 595,
+     "4": 621,
+     "5": 594,
      "6": 1393
     },
     "direction": {
-     "UP": 7646,
-     "DOWN": 8927
+     "UP": 7636,
+     "DOWN": 8922
     },
     "type": {
-     "WAVE_C": 11064,
-     "WAVE_3": 5022,
+     "WAVE_C": 11055,
+     "WAVE_3": 5016,
      "WAVE_5": 487
     },
     "failedSet": {
-     "G2+G3": 1460,
-     "G2+G3+G4": 4467,
+     "G2+G3": 1458,
+     "G2+G3+G4": 4464,
      "G2+G3+G5": 814,
-     "G2+G4+G5": 491,
+     "G2+G4+G5": 487,
      "G3+G4+G5": 1165,
-     "G2+G3+G4+G5": 1991,
+     "G2+G3+G4+G5": 1989,
      "G3+G4": 3016,
-     "G3": 980,
-     "G2+G4": 567,
+     "G2+G4": 565,
      "G3+G5": 584,
-     "G4": 517,
+     "G3": 979,
+     "G4": 516,
      "G4+G5": 318,
      "G2": 62,
      "G2+G5": 100,
@@ -175,50 +175,53 @@
     "sessionCompleteUtcHour": 22,
     "calendar": "US_EQUITY"
    },
-   "reference": "2026-12-04",
+   "reference": "2026-12-07",
    "titles": 4804,
    "states": {
-    "FRESH": 4777,
-    "DELAYED": 10,
-    "STALE": 16,
+    "FRESH": 4775,
+    "DELAYED": 9,
+    "STALE": 19,
     "NON_TRADING": 1
    },
    "reasons": {
-    "REFRESH_STOPPED": 26,
+    "REFRESH_STOPPED": 28,
     "SECURITY_INACTIVE": 1
    },
    "reasonsKnown": 1,
-   "delayedWithNotice": 10,
+   "delayedWithNotice": 9,
    "affected": {
-    "titles": 17,
-    "primary": 14,
-    "alternative": 12,
+    "titles": 20,
+    "primary": 17,
+    "alternative": 15,
     "motiveAlternative": 1,
     "exploreHighlights": 1,
-    "exploreCandidates": 36,
+    "exploreCandidates": 45,
     "consumerVisibleProjections": 0
    },
    "ageBuckets": {
-    "0-3": 4783,
-    "11-20": 4,
+    "0-3": 4782,
+    "11-20": 6,
+    "4-5": 3,
     ">40": 4,
-    "4-5": 5,
-    "21-40": 3,
-    "6-10": 5
+    "6-10": 6,
+    "21-40": 3
    },
    "withheldTitles": [
     "BKH",
     "CLGN",
     "CSAN",
+    "DV",
     "GWH",
     "INDV",
     "MERC",
     "MSGS",
     "NWE",
     "PASG",
+    "PCRX",
     "PLCE",
     "PHGE",
     "RLYB",
+    "SSTI",
     "UUU",
     "VBNK",
     "VAL",
@@ -226,13 +229,13 @@
     "UTZ"
    ],
    "systemic": {
-    "share": 0.0035,
+    "share": 0.0042,
     "maxShare": 0.2,
     "systemic": false
    }
   },
-  "lifecycleEvents": 81,
-  "tracked": 484
+  "lifecycleEvents": 2,
+  "tracked": 483
  },
  "markets": {
   "count": 16,

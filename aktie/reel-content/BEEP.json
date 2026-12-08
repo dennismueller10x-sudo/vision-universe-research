@@ -1,0 +1,47 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "BEEP",
+  "stand": "2026-12-07",
+  "hook": "Ein Börsenunternehmen, das von *Parkhäusern* lebt.",
+  "satz": "Besitzt 36 Parkhäuser und Parkplätze in 19 US-Märkten mit rund 13.500 Stellplätzen und verdient an Parkgebühren und Mieten.",
+  "karte": "Parkhaus-Besitzer",
+  "bausteine": [
+    { "icon": "car", "name": "Parkhäuser" },
+    { "icon": "cal", "name": "Dauerparker" },
+    { "icon": "clock", "name": "Kurzparker" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Verwaltete Parkhäuser", "icon": "car", "anteil": 82, "text": "Parkgebühren aus Häusern, die Betreiber im Auftrag führen. 28,6 Mio. $." },
+      { "name": "Feste Miete", "icon": "key", "anteil": 15, "text": "Betreiber mieten Parkhäuser gegen eine feste Grundmiete. 5,4 Mio. $." },
+      { "name": "Umsatzmiete", "icon": "pct", "anteil": 3, "text": "Zusätzliche Miete, die vom Parkumsatz der Mieter abhängt. 1,1 Mio. $." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel von 100 $ Umsatz gingen 2025 für Zinsen weg?",
+    "antwort": 54,
+    "einheit": "%",
+    "text": "19,0 Mio. $ Zinsaufwand standen 2025 einem Umsatz von 35,1 Mio. $ gegenüber."
+  },
+  "staerken": [
+    { "icon": "cal", "titel": "Mehr Dauerparker", "kurz": "Plus 10 % bei Monatsverträgen.", "text": "Ende 2025 gab es rund 6.700 Dauerparkverträge, 10 % mehr als ein Jahr zuvor. Die Firma verweist auf die Rückkehr ins Büro." },
+    { "icon": "chart", "titel": "Überschuss vor Zinsen", "kurz": "20,7 Mio. $ Betriebsergebnis.", "text": "Nach den Kosten der Parkhäuser blieben 2025 rund 20,7 Mio. $ Nettobetriebsergebnis (NOI), vor Zinsen und Verwaltung." },
+    { "icon": "loop", "titel": "Umbau des Bestands", "kurz": "30 Mio. $ Randobjekte verkauft.", "text": "Die Firma hat Objekte für rund 30 Mio. $ verkauft und eine Refinanzierung über 100 Mio. $ abgeschlossen." }
+  ],
+  "risiken": [
+    { "icon": "bank", "titel": "Hohe Schulden", "kurz": "207,7 Mio. $ Kredite.", "text": "Die Schulden lagen Ende 2025 bei 207,7 Mio. $. Der Zinsaufwand stieg 2025 von 13,8 auf 19,0 Mio. $." },
+    { "icon": "down", "titel": "Weniger Kurzparker", "kurz": "Umsatz 2025 minus 5,2 %.", "text": "Der Umsatz fiel 2025 auf 35,1 Mio. $. Je Stellplatz sanken die Einnahmen an gleichen Standorten von 209,24 auf 199,36 $." },
+    { "icon": "pct", "titel": "Verluste", "kurz": "23,7 Mio. $ Minus in 2025.", "text": "Der Nettoverlust wuchs 2025 von 8,4 auf 23,7 Mio. $. Auch die Zinslast stieg deutlich." }
+  ],
+  "quiz": {
+    "frage": "Wie viele Stellplätze gehören Mobile Infrastructure etwa?",
+    "optionen": ["1.350", "13.500", "135.000"],
+    "richtig": 1,
+    "text": "Rund 13.500 Stellplätze in 36 Parkhäusern und Parkplätzen in 19 Märkten."
+  },
+  "belege": [
+    { "titel": "Mobile Infrastructure: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung, SEC 8-K)", "url": "https://www.sec.gov/Archives/edgar/data/1847874/000149315226008551/ex99-1.htm", "abgerufen": "2026-12-07" },
+    { "titel": "Mobile Infrastructure: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Finviz)", "url": "https://finviz.com/news/327542/mobile-infrastructure-reports-fourth-quarter-and-full-year-2025-financial-results", "abgerufen": "2026-12-07" }
+  ]
+}

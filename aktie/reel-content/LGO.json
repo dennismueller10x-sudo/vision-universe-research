@@ -1,0 +1,48 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "LGO",
+  "stand": "2026-12-07",
+  "hook": "Ein Metall, das *Stahl* härter macht, aus einer Mine in Brasilien.",
+  "satz": "Largo fördert Vanadium in der Mine Maracás Menchen in Brasilien und verkauft es als Pulver und Legierung an Stahl-, Luftfahrt- und Batteriehersteller.",
+  "karte": "Vanadium-Förderer aus Brasilien",
+  "bausteine": [
+    { "icon": "factory", "name": "Mine Brasilien" },
+    { "icon": "gem", "name": "Vanadium" },
+    { "icon": "bolt", "name": "Batterien" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Ferrovanadium", "icon": "factory", "anteil": 58, "text": "Eisen-Vanadium-Legierung, die Stahl fester macht. 63,8 Mio. $ Umsatz 2025." },
+      { "name": "Vanadiumpentoxid", "icon": "gem", "anteil": 34, "text": "Das Grundprodukt der Mine als Pulver oder Flocken. 37,8 Mio. $ Umsatz 2025." },
+      { "name": "Vanadiumtrioxid", "icon": "flask", "anteil": 4, "text": "Weitere Vanadium-Verbindung für die Industrie. 4,1 Mio. $ Umsatz 2025." },
+      { "name": "Ilmenit", "icon": "box", "anteil": 4, "text": "Titanhaltiges Nebenprodukt aus demselben Erz. 4,1 Mio. $ Umsatz 2025." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Welcher Anteil von Largos Umsatz 2025 kam aus Vanadium-Produkten?",
+    "antwort": 96,
+    "einheit": "%",
+    "text": "105,8 von 109,9 Mio. $ Umsatz kamen 2025 aus Vanadium, der Rest aus Ilmenit."
+  },
+  "staerken": [
+    { "icon": "factory", "titel": "Eigene Mine", "kurz": "9.150 Tonnen Vanadium 2025.", "text": "Die Mine Maracás Menchen in Brasilien förderte 2025 9.150 Tonnen Vanadiumpentoxid-Äquivalent, im Rahmen der eigenen Vorgabe." },
+    { "icon": "down", "titel": "Sinkende Kosten", "kurz": "4,84 $ statt 5,24 $ je Pfund.", "text": "Die Betriebskosten je Pfund Vanadiumpentoxid sanken 2025 auf 4,84 $ (2024: 5,24 $)." },
+    { "icon": "bolt", "titel": "Batterie-Beteiligung", "kurz": "Anteil an Storion Energy.", "text": "Über Storion Energy ist Largo an Vanadium-Flussbatterien zur Stromspeicherung beteiligt, Anfang 2026 mit 37 %." }
+  ],
+  "risiken": [
+    { "icon": "bank", "titel": "Schulden und Fortbestand", "kurz": "107 Mio. $ Schulden binnen 12 Monaten.", "text": "Ende 2025 waren 107,1 Mio. $ Schulden innerhalb eines Jahres fällig, bei 9,7 Mio. $ Bargeld. Der Bericht nennt erhebliche Zweifel am Fortbestand." },
+    { "icon": "chart", "titel": "Niedrige Vanadiumpreise", "kurz": "Überangebot drückt den Preis.", "text": "Die Preise für Vanadium liegen unter früheren Niveaus und stehen durch ein Überangebot unter Druck. Der Umsatz fiel 2025 um 12 %." },
+    { "icon": "globe", "titel": "US-Zoll auf Brasilien", "kurz": "50 % Zoll trifft Spezialprodukte.", "text": "Der US-Zoll von 50 % auf Waren aus Brasilien senkte Ende 2025 die Verkäufe hochreiner Vanadiumprodukte für Luftfahrt und Rüstung." }
+  ],
+  "quiz": {
+    "frage": "Wofür wird Vanadium vor allem verwendet?",
+    "optionen": ["Für Schmuck", "Zum Härten von Stahl", "Als Düngemittel"],
+    "richtig": 1,
+    "text": "Ferrovanadium macht Stahl fester und brachte 2025 58 % von Largos Umsatz."
+  },
+  "belege": [
+    { "titel": "Largo: Lagebericht (MD&A) zum Geschäftsjahr 2025, Form 40-F (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1400438/000106299326001778/exhibit99-3.htm", "abgerufen": "2026-12-07" },
+    { "titel": "Largo: Betriebs- und Verkaufszahlen Q4 und Gesamtjahr 2025 (Finviz)", "url": "https://finviz.com/news/302235/largo-reports-q4-and-full-year-2025-operational-and-sales-results-provides-2026-outlook-and-vanadium-guidance-reports-positive-precious-metals-results-on-recent-copper-flotation-tests", "abgerufen": "2026-12-07" }
+  ]
+}

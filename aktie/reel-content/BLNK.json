@@ -1,0 +1,50 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "BLNK",
+  "stand": "2026-12-07",
+  "hook": "Weniger Ladesäulen verkauft, aber *51 %* mehr Erlös aus dem Laden.",
+  "satz": "Blink verkauft Ladesäulen für E-Autos, betreibt eigene Ladestationen und verbindet alles über das eigene Blink-Netzwerk.",
+  "karte": "Ladesäulen und Ladenetz",
+  "bausteine": [
+    { "icon": "bolt", "name": "Ladesäulen" },
+    { "icon": "antenna", "name": "Blink-Netz" },
+    { "icon": "car", "name": "Carsharing" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Verkauf von Ladesäulen", "icon": "bolt", "anteil": 45, "text": "Säulen für Firmen, Städte und Haushalte. 47,0 Mio. $, 43 % weniger als 2024." },
+      { "name": "Ladeerlöse", "icon": "car", "anteil": 31, "text": "Fahrer zahlen an Blink-eigenen Säulen pro Stunde oder Strommenge. 32,3 Mio. $, plus 51 %." },
+      { "name": "Netzgebühren", "icon": "antenna", "anteil": 12, "text": "Besitzer eigener Säulen zahlen für die Anbindung ans Blink-Netzwerk. 12,2 Mio. $." },
+      { "name": "Carsharing", "icon": "users", "anteil": 5, "text": "E-Autos zum Teilen über die Tochter Envoy Mobility. 4,8 Mio. $." },
+      { "name": "Garantien", "icon": "shield", "anteil": 4, "text": "Verlängerte Garantien für Ladesäulen. 3,8 Mio. $." },
+      { "name": "Sonstiges", "icon": "dots", "anteil": 3, "text": "Förderungen, Rabatte und weitere Erlöse. 3,4 Mio. $." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Um wie viel Prozent stiegen Blinks Erlöse aus dem Laden selbst im Jahr 2025?",
+    "antwort": 51,
+    "einheit": "%",
+    "text": "Von 21,4 auf 32,3 Mio. $. Der Verkauf von Ladesäulen sank dagegen um 43 %."
+  },
+  "staerken": [
+    { "icon": "loop", "titel": "Wiederkehrende Erlöse", "kurz": "Laden und Netzgebühren wachsen.", "text": "Ladeerlöse (plus 51 %) und Netzgebühren (plus 53 %) stiegen 2025 deutlich, während der Verkauf von Säulen schrumpfte." },
+    { "icon": "building", "titel": "Drei Betreibermodelle", "kurz": "Blink-eigen, gemischt oder Kunden-eigen.", "text": "Blink betreibt Säulen auf eigene Kosten, oder Partner wie Parkhäuser, Händler und Städte erwerben sie. Verträge laufen oft sieben bis neun Jahre." },
+    { "icon": "globe", "titel": "USA und Europa", "kurz": "Auch mit Büro in Antwerpen.", "text": "Blink ist in den USA und international tätig, unter anderem mit einer Gesellschaft in Belgien. Ende 2025 arbeiteten 320 Menschen für Blink." }
+  ],
+  "risiken": [
+    { "icon": "down", "titel": "Hohe Verluste", "kurz": "83 Mio. $ Minus bei 104 Mio. $ Umsatz.", "text": "2025 lag der Nettoverlust bei 83,4 Mio. $ (2024: 201,3 Mio. $). Ende 2025 hatte Blink 39,6 Mio. $ an flüssigen Mitteln." },
+    { "icon": "users", "titel": "Starke Konkurrenz", "kurz": "ChargePoint, EVgo, Tesla und andere.", "text": "Im Jahresbericht nennt Blink unter anderem ChargePoint, EVgo, Electrify America und Tesla als Wettbewerber." },
+    { "icon": "pct", "titel": "Schwankende Nachfrage", "kurz": "Säulenverkauf brach um 43 % ein.", "text": "Der Verkauf von Ladesäulen hängt am Tempo des E-Auto-Ausbaus und an Förderprogrammen. 2025 fiel er von 81,7 auf 47,0 Mio. $." }
+  ],
+  "quiz": {
+    "frage": "Woher kam 2025 der größte Teil von Blinks Umsatz?",
+    "optionen": ["Verkauf von Ladesäulen", "Ladestrom an Fahrer", "Carsharing"],
+    "richtig": 0,
+    "text": "Der Verkauf von Ladesäulen brachte 45 % des Umsatzes, das Laden selbst 31 %."
+  },
+  "belege": [
+    { "titel": "Blink Charging: Jahresbericht 2025 (Form 10-K)", "url": "https://www.sec.gov/Archives/edgar/data/1429764/000149315226014238/form10-k.htm", "abgerufen": "2026-12-07" },
+    { "titel": "SEC EDGAR: Pflichtmeldungen von Blink Charging", "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001429764&type=10-K", "abgerufen": "2026-12-07" }
+  ]
+}

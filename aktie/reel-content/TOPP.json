@@ -1,0 +1,49 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "TOPP",
+  "stand": "2026-12-07",
+  "hook": "Fährt Altpapier zum Hafen, damit es nach *Übersee* verschifft wird.",
+  "satz": "Toppoint ist ein Lkw-Dienstleister, der Altpapier, Schrott und Holz zu den Häfen Newark und Philadelphia fährt und Importcontainer ausliefert.",
+  "karte": "Lkw für Recycling-Exporte",
+  "bausteine": [
+    { "icon": "truck", "name": "Lkw-Flotte" },
+    { "icon": "leaf", "name": "Altpapier" },
+    { "icon": "box", "name": "Import" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Altpapier", "icon": "leaf", "anteil": 55, "text": "Transporte von Recyclingpapier zu den Häfen. 9,2 Mio. $." },
+      { "name": "Import", "icon": "box", "anteil": 29, "text": "Volle Container vom Hafen zum Kunden. 4,8 Mio. $." },
+      { "name": "Metallschrott", "icon": "factory", "anteil": 12, "text": "Schrott von Recyclinghöfen zum Export. 2,0 Mio. $." },
+      { "name": "Holzstämme", "icon": "leaf", "anteil": 2, "text": "Rundholz für den Export. 0,35 Mio. $." },
+      { "name": "Kunststoff", "icon": "drop", "anteil": 1, "text": "Recycelter Kunststoff für den Export. 0,17 Mio. $." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent des Umsatzes 2025 kamen von den zwei größten Kunden?",
+    "antwort": 22,
+    "einheit": "%",
+    "text": "Zwei Kunden brachten 2025 zusammen rund 22 % des Umsatzes von 16,5 Mio. $."
+  },
+  "staerken": [
+    { "icon": "truck", "titel": "Rund 100 Lkw", "kurz": "Fahrer als selbstständige Partner.", "text": "Die Flotte besteht vor allem aus Lkw selbstständiger Fahrer. Toppoint hilft ihnen, eigene kleine Flotten aufzubauen." },
+    { "icon": "pin", "titel": "Feste Stellung regional", "kurz": "Altpapier in New Jersey und Pennsylvania.", "text": "Im regionalen Lkw-Markt für Altpapier rund um die Häfen Newark und Philadelphia sieht sich Toppoint als wichtigen Anbieter." },
+    { "icon": "globe", "titel": "Neue Standorte", "kurz": "Florida, Baltimore, Mexiko, Houston.", "text": "Seit 2023 fährt Toppoint auch in Tampa, Jacksonville, Miami und Baltimore, seit 2024 in Ensenada und seit 2025 in Houston." }
+  ],
+  "risiken": [
+    { "icon": "down", "titel": "Verlust stark gestiegen", "kurz": "Operativ 7,4 Mio. $ Minus.", "text": "Die Verwaltungskosten stiegen 2025 von 2,4 auf 7,9 Mio. $. Der operative Verlust wuchs von 0,6 auf 7,4 Mio. $." },
+    { "icon": "globe", "titel": "Zölle und Handel", "kurz": "Exportmengen hängen an der Politik.", "text": "Neue Zölle und geänderte Handelsströme können die Mengen an Altpapier und Schrott für den Export senken." },
+    { "icon": "scale", "titel": "Status der Fahrer", "kurz": "Selbstständig oder angestellt?", "text": "Stufen Behörden oder Gerichte die selbstständigen Fahrer als Angestellte ein, könnten die Kosten deutlich steigen." }
+  ],
+  "quiz": {
+    "frage": "Welche Ladung brachte Toppoint 2025 den meisten Umsatz?",
+    "optionen": ["Altpapier", "Holzstämme", "Kunststoff"],
+    "richtig": 0,
+    "text": "Altpapier brachte 9,2 Mio. $, also gut die Hälfte des Umsatzes."
+  },
+  "belege": [
+    { "titel": "Toppoint Holdings: Jahresbericht Form 10-K 2025 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1960847/000121390026034067/ea0282138-10k_toppoint.htm", "abgerufen": "2026-12-07" },
+    { "titel": "SEC EDGAR: Pflichtmitteilungen von Toppoint Holdings (Form 10-K)", "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1960847&type=10-K", "abgerufen": "2026-12-07" }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "CTSO",
+  "stand": "2026-12-07",
+  "hook": "Eine US-Firma, deren Hauptprodukt in den USA *nicht* zugelassen ist.",
+  "satz": "CytoSorbents baut Filterkartuschen, die auf der Intensivstation und bei Herz-OPs schädliche Stoffe aus dem Blut holen.",
+  "karte": "Blutreinigung für die Intensivstation",
+  "bausteine": [
+    { "icon": "health", "name": "Blutfilter" },
+    { "icon": "users", "name": "Händlernetz" },
+    { "icon": "flask", "name": "Zulassungen" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "icon": "pin", "name": "Direkt in Deutschland", "anteil": 32, "text": "Eigener Vertrieb an deutsche Kliniken, ab Lager Berlin. Rund 11,8 Mio. $ im Jahr 2025." },
+      { "icon": "globe", "name": "Direkt, weitere Länder", "anteil": 23, "text": "Eigener Vertrieb etwa in der Schweiz, Österreich, Polen, Indien und Großbritannien. Rund 8,6 Mio. $." },
+      { "icon": "users", "name": "Händler und Partner", "anteil": 44, "text": "Vertriebspartner bringen CytoSorb in weitere Länder. Rund 16,5 Mio. $ im Jahr 2025." },
+      { "icon": "heart", "name": "USA (Tiermedizin)", "anteil": 1, "text": "In den USA nur VetResQ für Tiere in Notfällen. Rund 0,2 Mio. $ im Jahr 2025." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent vom Produktumsatz 2025 kamen aus den USA?",
+    "antwort": 1,
+    "einheit": "%",
+    "text": "Nur 0,2 von 37,1 Mio. $, also unter 1 %. CytoSorb ist in den USA nicht zugelassen, der Umsatz dort stammt aus der Tiermedizin."
+  },
+  "staerken": [
+    { "icon": "globe", "titel": "In über 70 Ländern vertreten", "kurz": "In der EU zugelassen.", "text": "CytoSorb ist in der EU zugelassen und wird in mehr als 70 Ländern vertrieben. Laut Unternehmen wurden über 300.000 Kartuschen eingesetzt." },
+    { "icon": "pct", "titel": "Hohe Bruttomarge", "kurz": "71 % Bruttomarge im Jahr 2025.", "text": "Von 37,1 Mio. $ Umsatz blieben 2025 rund 26,5 Mio. $ Bruttogewinn. Die Kartuschen sind Verbrauchsmaterial, das je Behandlung neu gebraucht wird." },
+    { "icon": "flask", "titel": "Eigene Polymer-Technik", "kurz": "Poröse Kügelchen wie Schwämme.", "text": "Die Filter nutzen hochporöse Polymerkügelchen, die Stoffe nach Größe aus dem Blut binden. Auf dieser Technik bauen mehrere Produkte auf." }
+  ],
+  "risiken": [
+    { "icon": "flask", "titel": "US-Zulassung abgelehnt", "kurz": "FDA verlangt mehr Daten.", "text": "Die FDA lehnte den Antrag für DrugSorb-ATR im April 2025 ab und bestätigte das im August 2025. Ein neuer Antrag wird mit der Behörde abgestimmt." },
+    { "icon": "wallet", "titel": "Knappe Geldreserve", "kurz": "Rund 7,8 Mio. $ Ende 2025.", "text": "Der Betriebsverlust lag 2025 bei 14,7 Mio. $. Der Prüfer äußerte erhebliche Zweifel am Fortbestand ohne weitere Finanzierung." },
+    { "icon": "pin", "titel": "Abhängig von Deutschland", "kurz": "Rund ein Drittel des Umsatzes.", "text": "Etwa 32 % des Produktumsatzes kamen 2025 aus Deutschland. Dort sank der Direktumsatz; die Krankenhausreform verändert die Finanzierung der Kliniken." }
+  ],
+  "quiz": {
+    "frage": "In welchem Land macht CytoSorbents den größten Einzelumsatz?",
+    "optionen": ["USA", "Deutschland", "Frankreich"],
+    "richtig": 1,
+    "text": "Deutschland brachte 2025 rund 11,8 Mio. $ und damit etwa 32 % des Produktumsatzes."
+  },
+  "belege": [
+    { "titel": "CytoSorbents Corp.: Jahresbericht 2025 (Form 10-K, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1175151/000110465926036451/ctso-20251231x10k.htm", "abgerufen": "2026-12-07" },
+    { "titel": "CytoSorbents: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung, 25.03.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1175151/000092963826001150/exhibit99-1.htm", "abgerufen": "2026-12-07" }
+  ]
+}

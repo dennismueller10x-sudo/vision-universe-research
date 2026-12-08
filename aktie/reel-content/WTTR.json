@@ -1,0 +1,48 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "WTTR",
+  "stand": "2026-12-07",
+  "hook": "Fracking braucht Unmengen *Wasser*. Davon lebt diese Firma.",
+  "satz": "Select Water liefert Ölfirmen Wasser für das Fracking, transportiert, recycelt und entsorgt das Abwasser, dazu kommen Chemikalien für die Bohrung.",
+  "karte": "Wasser-Dienstleister der Ölbranche",
+  "bausteine": [
+    { "icon": "drop", "name": "Wasser" },
+    { "icon": "loop", "name": "Recycling" },
+    { "icon": "flask", "name": "Chemie" }
+  ],
+  "segmente": {
+    "gj": 2025,
+    "einheit": "Mio. $",
+    "items": [
+      { "name": "Water Services", "icon": "truck", "umsatz": 786.5, "gewinn": 83.6, "text": "Wasser beschaffen, transportieren und überwachen auf dem Bohrplatz. 786,5 Mio. $ Umsatz, 83,6 Mio. $ Bruttogewinn." },
+      { "name": "Water Infrastructure", "icon": "drop", "umsatz": 313.2, "gewinn": 69.2, "text": "Leitungen, Recyclinganlagen und Entsorgungsbrunnen. 313,2 Mio. $ Umsatz, 69,2 Mio. $ Bruttogewinn." },
+      { "name": "Chemical Technologies", "icon": "flask", "umsatz": 307.6, "gewinn": 49.5, "text": "Chemikalien für Fracking und Förderung. 307,6 Mio. $ Umsatz, 49,5 Mio. $ Bruttogewinn." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Water Infrastructure bringt 22 % vom Umsatz. Wie viel Prozent vom Bruttogewinn?",
+    "antwort": 34,
+    "einheit": "%",
+    "text": "69,2 von 202,4 Mio. $ Bruttogewinn kamen 2025 aus Water Infrastructure, rund 34 %."
+  },
+  "staerken": [
+    { "icon": "loop", "titel": "Feste Leitungsnetze", "kurz": "Infrastruktur bringt höhere Marge.", "text": "Leitungen, Recyclinganlagen und Entsorgung bringen mit 22 % des Umsatzes 34 % des Bruttogewinns. Diese Sparte wächst: 2025 plus 8 %." },
+    { "icon": "up", "titel": "Wachsende Chemie-Sparte", "kurz": "Umsatz plus 19 %.", "text": "Chemical Technologies steigerte den Umsatz 2025 um 19 % auf 307,6 Mio. $." },
+    { "icon": "drop", "titel": "Wasser wird wiederverwendet", "kurz": "Recycling statt Entsorgung.", "text": "Statt Abwasser nur zu entsorgen, bereitet die Firma es auf, damit Ölfirmen es erneut beim Fracking einsetzen können." }
+  ],
+  "risiken": [
+    { "icon": "drop", "titel": "Abhängig vom Ölpreis", "kurz": "Weniger Bohrungen, weniger Aufträge.", "text": "Die Kunden sind Öl- und Gasförderer. Sinkt der Ölpreis, bohren sie weniger und brauchen weniger Wasser und Chemie." },
+    { "icon": "pct", "titel": "Dünne Gewinne", "kurz": "Bruttomarge 14,4 %.", "text": "2025 sank der Umsatz auf 1.407 Mio. $. Übrig blieb ein Reingewinn von nur 21,5 Mio. $." },
+    { "icon": "scale", "titel": "Umweltregeln", "kurz": "Abwasser ist streng geregelt.", "text": "Entsorgung und Wiederverwendung von Förderwasser unterliegen Behördenauflagen. Strengere Regeln können Kosten erhöhen." }
+  ],
+  "quiz": {
+    "frage": "Welche Sparte bringt Select Water den meisten Umsatz?",
+    "optionen": ["Chemie", "Water Services", "Water Infrastructure"],
+    "richtig": 1,
+    "text": "Water Services brachte 2025 786,5 von 1.407,3 Mio. $ Umsatz, mehr als die Hälfte."
+  },
+  "belege": [
+    { "titel": "Select Water Solutions: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Form 8-K, Anlage 99.1, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/0001693256/000114036126005834/ef20065909_ex99-1.htm", "abgerufen": "2026-12-07" },
+    { "titel": "Select Water Solutions (WTTR) Q4 2025 earnings summary (Quartr)", "url": "https://quartr.com/events/select-water-solutions-inc-wttr-q4-2025_onZLi7nq", "abgerufen": "2026-12-07" }
+  ]
+}

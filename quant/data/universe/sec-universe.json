@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "generated": true,
-  "generated_at_utc": "2026-12-07T06:29:14.441Z",
+  "generated_at_utc": "2026-12-08T06:28:29.736Z",
   "generator": "scripts/universe/build-sec-universe.mjs",
   "description": "SEC-Universum aus dem kanonischen Company Master. NICHT von Hand pflegen - Aenderungen gehoeren in den Master oder in die CIK-Zuordnung. quant/config/sec-universe.json bleibt der handgepflegte Validierungssatz und steht hier an erster Stelle; eine Regression an diesen fuenf Titeln faellt damit weiterhin zuerst auf. Das Feld `cik` ist wie dort ein Hinweis: die Pipeline loest den Ticker gegen die SEC-Ticker-Map auf. Fuer ein generiertes Universum gehoert `--skip-unresolved` dazu - ein Kuerzel, das die SEC nicht kennt, ist hier der Normalfall und kein Konfigurationsfehler.",
   "sources": {
@@ -27,7 +27,7 @@
     "candidates": 5478,
     "companies": 5479,
     "validationSet": 5,
-    "withDeliveredStockPage": 5222,
+    "withDeliveredStockPage": 5218,
     "excluded": {
       "noCik": 1200,
       "notUs": 0,
@@ -8373,17 +8373,6 @@
       "role": "deliveredStockPage"
     },
     {
-      "ticker": "BOW",
-      "name": "Bowhead Specialty Holdings Inc.",
-      "cik": "0002002473",
-      "instrumentId": "vu_c32918f245bc2d",
-      "exchange": "NYSE",
-      "active": true,
-      "cikSource": "sec:company_tickers_exchange",
-      "why": "Traegt heute eine Aktienseite.",
-      "role": "deliveredStockPage"
-    },
-    {
       "ticker": "BOX",
       "name": "Box Inc",
       "cik": "0001372612",
@@ -16590,17 +16579,6 @@
       "cik": "0001396536",
       "instrumentId": "vu_0cd2726f3f3f29",
       "exchange": "NASDAQ",
-      "active": true,
-      "cikSource": "sec:company_tickers_exchange",
-      "why": "Traegt heute eine Aktienseite.",
-      "role": "deliveredStockPage"
-    },
-    {
-      "ticker": "DV",
-      "name": "DoubleVerify Holdings, Inc.",
-      "cik": "0001819928",
-      "instrumentId": "vu_adcfac5e828977",
-      "exchange": "NYSE",
       "active": true,
       "cikSource": "sec:company_tickers_exchange",
       "why": "Traegt heute eine Aktienseite.",
@@ -41064,17 +41042,6 @@
       "role": "deliveredStockPage"
     },
     {
-      "ticker": "PCRX",
-      "name": "Pacira BioSciences",
-      "cik": "0001396814",
-      "instrumentId": "vu_f58df9742969c1",
-      "exchange": "NASDAQ",
-      "active": true,
-      "cikSource": "sec:company_tickers_exchange",
-      "why": "Traegt heute eine Aktienseite.",
-      "role": "deliveredStockPage"
-    },
-    {
       "ticker": "PCSA",
       "name": "Processa Pharmaceuticals, Inc.",
       "cik": "0001533743",
@@ -50187,17 +50154,6 @@
       "cik": "0001805833",
       "instrumentId": "vu_106bb8687dd509",
       "exchange": "NYSE",
-      "active": true,
-      "cikSource": "sec:company_tickers_exchange",
-      "why": "Traegt heute eine Aktienseite.",
-      "role": "deliveredStockPage"
-    },
-    {
-      "ticker": "SSTI",
-      "name": "SoundThinking",
-      "cik": "0001351636",
-      "instrumentId": "vu_2d8a46fab5e2b1",
-      "exchange": "NASDAQ",
       "active": true,
       "cikSource": "sec:company_tickers_exchange",
       "why": "Traegt heute eine Aktienseite.",
@@ -60013,6 +59969,17 @@
       "role": "universe"
     },
     {
+      "ticker": "BOW",
+      "name": "Bowhead Specialty Holdings Inc.",
+      "cik": "0002002473",
+      "instrumentId": "vu_c32918f245bc2d",
+      "exchange": "NYSE",
+      "active": true,
+      "cikSource": "sec:company_tickers_exchange",
+      "why": "Aus dem Company Master; US-Emittent mit CIK.",
+      "role": "universe"
+    },
+    {
       "ticker": "BPYPM",
       "name": "Brookfield Property Partners L.P.",
       "cik": "0001545772",
@@ -60522,6 +60489,17 @@
         "DTG",
         "DTW"
       ],
+      "role": "universe"
+    },
+    {
+      "ticker": "DV",
+      "name": "DoubleVerify Holdings, Inc.",
+      "cik": "0001819928",
+      "instrumentId": "vu_adcfac5e828977",
+      "exchange": "NYSE",
+      "active": true,
+      "cikSource": "sec:company_tickers_exchange",
+      "why": "Aus dem Company Master; US-Emittent mit CIK.",
       "role": "universe"
     },
     {
@@ -61686,6 +61664,17 @@
       "role": "universe"
     },
     {
+      "ticker": "PCRX",
+      "name": "Pacira BioSciences",
+      "cik": "0001396814",
+      "instrumentId": "vu_f58df9742969c1",
+      "exchange": "NASDAQ",
+      "active": true,
+      "cikSource": "sec:company_tickers_exchange",
+      "why": "Aus dem Company Master; US-Emittent mit CIK.",
+      "role": "universe"
+    },
+    {
       "ticker": "PERF",
       "name": "Perfect Class A",
       "cik": "0001899830",
@@ -62125,6 +62114,17 @@
       "name": "SunPower Inc.",
       "cik": "0001838987",
       "instrumentId": "vu_fd1da92c2d0449",
+      "exchange": "NASDAQ",
+      "active": true,
+      "cikSource": "sec:company_tickers_exchange",
+      "why": "Aus dem Company Master; US-Emittent mit CIK.",
+      "role": "universe"
+    },
+    {
+      "ticker": "SSTI",
+      "name": "SoundThinking",
+      "cik": "0001351636",
+      "instrumentId": "vu_2d8a46fab5e2b1",
       "exchange": "NASDAQ",
       "active": true,
       "cikSource": "sec:company_tickers_exchange",

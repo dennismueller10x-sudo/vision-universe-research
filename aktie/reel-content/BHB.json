@@ -1,0 +1,42 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "BHB",
+  "stand": "2026-12-07",
+  "hook": "Eine Regionalbank aus Maine, die *3,5 Mrd. $* Kundenvermögen verwaltet.",
+  "satz": "Bar Harbor Bankshares ist eine Regionalbank in Maine, New Hampshire und Vermont mit Krediten, Konten und eigener Vermögensverwaltung.",
+  "karte": "Regionalbank in Neuengland",
+  "bausteine": [
+    { "icon": "bank", "name": "Kredite" },
+    { "icon": "wallet", "name": "Konten" },
+    { "icon": "chart", "name": "Vermögen" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Zinsüberschuss", "icon": "pct", "anteil": 80, "text": "Zinsen aus Krediten und Anlagen minus Zinsen auf Einlagen: 134,5 Mio. $." },
+      { "name": "Vermögensverwaltung", "icon": "chart", "anteil": 10, "text": "Gebühren aus Treuhand- und Anlageverwaltung: 16,1 Mio. $." },
+      { "name": "Kontogebühren", "icon": "card", "anteil": 9, "text": "Gebühren für Konten, Karten und Zahlungsdienste: 16,0 Mio. $." },
+      { "name": "Übrige Erträge", "icon": "dots", "anteil": 1, "text": "Hypotheken, Derivate und Versicherungen, abzüglich 5,3 Mio. $ Verlust mit Anleihen." }
+    ]
+  },
+  "staerken": [
+    { "icon": "up", "titel": "Steigende Zinsmarge", "kurz": "3,62 % im vierten Quartal 2025.", "text": "Die Nettozinsmarge stieg im vierten Quartal 2025 von 3,56 % auf 3,62 %. Der Zinsüberschuss wuchs im Jahr von 113,8 auf 134,5 Mio. $." },
+    { "icon": "chart", "titel": "Eigene Vermögensverwaltung", "kurz": "3,5 Mrd. $ verwaltetes Vermögen.", "text": "Neben dem Kreditgeschäft verwaltet die Bank Geld für Kunden. Das bringt Gebühren, die nicht vom Zinsniveau abhängen." },
+    { "icon": "building", "titel": "Zukauf in der Region", "kurz": "Woodsville Guaranty übernommen.", "text": "Mit der Übernahme der Woodsville Guaranty Savings Bank kamen 2025 rund 413 Mio. $ Kredite und 531 Mio. $ Einlagen hinzu." }
+  ],
+  "risiken": [
+    { "icon": "pin", "titel": "Eine kleine Region", "kurz": "Drei Bundesstaaten im Nordosten.", "text": "Kredite und Kunden sitzen fast nur in Maine, New Hampshire und Vermont. Ein Abschwung dort trifft die Bank direkt." },
+    { "icon": "pct", "titel": "Zinsänderungen", "kurz": "Marge hängt am Zinsniveau.", "text": "80 % der Erträge kommen aus dem Zinsgeschäft. Ändern sich Zinsen für Kredite und Einlagen ungleich, schrumpft die Marge." },
+    { "icon": "gear", "titel": "Kosten der Übernahme", "kurz": "10,6 Mio. $ Sonderkosten 2025.", "text": "Übernahme und Umstellung kosteten 2025 rund 10,6 Mio. $. Der Gewinn lag bei 36,9 Mio. $ nach 43,5 Mio. $ im Vorjahr." }
+  ],
+  "quiz": {
+    "frage": "Welche Bank hat Bar Harbor 2025 übernommen?",
+    "optionen": ["Woodsville Guaranty", "Silicon Valley Bank", "Wells Fargo"],
+    "richtig": 0,
+    "text": "Die Woodsville Guaranty Savings Bank gehört seit August 2025 dazu."
+  },
+  "belege": [
+    { "titel": "Bar Harbor Bankshares: Ergebnisse viertes Quartal 2025 (Pressemitteilung, SEC Form 8-K)", "url": "https://www.sec.gov/Archives/edgar/data/743367/000110465926005791/bhb-20260122xex99d1.htm", "abgerufen": "2026-12-07" },
+    { "titel": "Bar Harbor Bankshares Reports Fourth Quarter 2025 Results; Declares Dividend (ACCESS Newswire)", "url": "https://www.accessnewswire.com/newsroom/en/banking-and-financial-services/bar-harbor-bankshares-reports-fourth-quarter-2025-results-declares-d-1130014", "abgerufen": "2026-12-07" }
+  ]
+}

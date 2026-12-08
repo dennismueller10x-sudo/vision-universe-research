@@ -1,0 +1,48 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "OLB",
+  "stand": "2026-12-07",
+  "hook": "Ein Zahlungsdienstleister, der nebenbei *Bitcoin* schürft.",
+  "satz": "OLB aus New York wickelt für US-Händler Kartenzahlungen ab, bietet Kassensoftware an und betreibt ein kleines Bitcoin-Mining.",
+  "karte": "Zahlungsabwicklung für Händler",
+  "bausteine": [
+    { "icon": "card", "name": "Zahlungen" },
+    { "icon": "code", "name": "Kassensoftware" },
+    { "icon": "coin", "name": "Bitcoin-Mining" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Transaktionsgebühren", "icon": "card", "anteil": 91, "text": "Gebühren für Karten- und Onlinezahlungen von Händlern über die Tochter eVance. 7,94 Mio. $ im Jahr 2025." },
+      { "name": "Abos", "icon": "loop", "anteil": 3, "text": "Monatliche Abos für Software und Dienste. 0,30 Mio. $." },
+      { "name": "Bitcoin-Mining", "icon": "coin", "anteil": 2, "text": "Eigene Rechner erzeugen Bitcoin. 0,21 Mio. $, fast halb so viel wie 2024." },
+      { "name": "Digitale Produkte", "icon": "phone", "anteil": 2, "text": "Aufladungen und digitale Produkte über das Händlernetz von Moola Cloud. 0,20 Mio. $." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel % vom Umsatz 2025 kamen aus Transaktionsgebühren?",
+    "antwort": 91,
+    "einheit": "%",
+    "text": "7,94 von 8,68 Mio. $ Umsatz kamen 2025 aus Gebühren für die Zahlungsabwicklung."
+  },
+  "staerken": [
+    { "icon": "gear", "titel": "Eigenes Zahlungs-Gateway", "kurz": "SecurePay statt fremder Technik.", "text": "Mit dem eigenen Gateway SecurePay brauchen Händler keinen fremden Gateway-Anbieter. Es ist von Visa und Mastercard zertifiziert." },
+    { "icon": "chart", "titel": "Großes Zahlungsvolumen", "kurz": "Über 100 Mio. $ pro Monat.", "text": "Über eVance laufen laut Firma monatlich mehr als 100 Mio. $ an Zahlungen, rund 1,4 Mio. Transaktionen, ohne Schwerpunkt auf einer Branche." },
+    { "icon": "store", "titel": "Großes Händlernetz", "kurz": "Rund 31.600 Standorte über Moola.", "text": "Über Moola Cloud erreicht OLB rund 31.600 Verkaufsstellen in den USA, vor allem für Kunden mit wenig Zugang zu Banken." }
+  ],
+  "risiken": [
+    { "icon": "down", "titel": "Schrumpfender Umsatz", "kurz": "−32 % im Jahr 2025.", "text": "Der Umsatz fiel 2025 von 12,8 auf 8,7 Mio. $: weniger Zahlungsgebühren und ein Einbruch bei digitalen Produkten, weil Moola Cloud Lieferanten wechselte." },
+    { "icon": "bank", "titel": "Abhängig von Partnern", "kurz": "Banken und Prozessoren entscheiden mit.", "text": "eVance vermittelt Händler an Banken und Zahlungsprozessoren. Ändern diese ihre Bedingungen, sinken Gebühren und Marge." },
+    { "icon": "coin", "titel": "Bitcoin schwankt", "kurz": "Mining hängt am Bitcoin-Preis.", "text": "Die Mining-Erlöse sanken 2025 um fast die Hälfte auf 0,21 Mio. $. Sie hängen am Bitcoin-Preis und an den Stromkosten." }
+  ],
+  "quiz": {
+    "frage": "Was macht die OLB-Tochter eVance?",
+    "optionen": ["Bitcoin-Mining", "Zahlungsabwicklung", "Kassenhardware"],
+    "richtig": 1,
+    "text": "eVance gewinnt Händler für Banken und Prozessoren und wickelt deren Kartenzahlungen ab."
+  },
+  "belege": [
+    { "titel": "The OLB Group: Jahresbericht 2025 (Form 10-K, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1314196/000121390026037906/ea0282959-10k_olbgroup.htm", "abgerufen": "2026-12-07" },
+    { "titel": "SEC EDGAR: Berichte von The OLB Group", "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1314196&type=10-K", "abgerufen": "2026-12-07" }
+  ]
+}

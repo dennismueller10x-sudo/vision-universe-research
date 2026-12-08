@@ -1,0 +1,50 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "QFIN",
+  "stand": "2026-12-07",
+  "hook": "93 % der Kredite gehen an Menschen, die schon einmal *geliehen* haben.",
+  "satz": "Chinesische Kreditplattform (früher 360 DigiTech und Qifu Technology), die per App Privatkunden mit Banken und eigenen Krediten zusammenbringt.",
+  "karte": "Kredit-Vermittler aus China",
+  "bausteine": [
+    { "icon": "phone", "name": "Kredit-App" },
+    { "icon": "bank", "name": "Bankpartner" },
+    { "icon": "brain", "name": "Risikoprüfung" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Zinserträge", "icon": "pct", "anteil": 45, "text": "Zinsen aus Krediten, die Qfin selbst in der Bilanz hält. 2025 rund 8,6 Mrd. Yuan." },
+      { "name": "Garantie-Erlöse", "icon": "shield", "anteil": 18, "text": "Qfin bürgt gegenüber Banken für vermittelte Kredite. Die Bürgschaftsgebühr wird über die Laufzeit verbucht." },
+      { "name": "Vermittlung mit Risiko", "icon": "scale", "anteil": 8, "text": "Gebühren für Kredite, bei denen Qfin einen Teil des Ausfallrisikos trägt." },
+      { "name": "Vermittlung ohne Risiko", "icon": "loop", "anteil": 6, "text": "Gebühren für Kredite, bei denen allein die Partnerbank das Ausfallrisiko trägt." },
+      { "name": "Kundenvermittlung", "icon": "users", "anteil": 14, "text": "Qfin leitet geprüfte Kunden gegen Gebühr an Banken weiter, die selbst entscheiden." },
+      { "name": "Sonstige Gebühren", "icon": "dots", "anteil": 9, "text": "Unter anderem Verzugsgebühren und Dienste wie Inkasso für Partnerbanken." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent der Kunden mit Kreditrahmen haben schon Kreditkarte, Hypothek oder Autokredit?",
+    "antwort": 60,
+    "einheit": "%",
+    "text": "59,7 % der 63,6 Mio. Nutzer mit genehmigtem Kreditrahmen hatten Ende 2025 schon einen solchen Bankkredit."
+  },
+  "staerken": [
+    { "icon": "users", "titel": "Große Kundenbasis", "kurz": "63,6 Mio. Nutzer mit Kreditrahmen.", "text": "Bis Ende 2025 hatten 63,6 Millionen Menschen einen genehmigten Kreditrahmen über die Plattform, 40 % davon zwischen 25 und 35 Jahre alt." },
+    { "icon": "loop", "titel": "Viele Wiederholer", "kurz": "93,3 % von Bestandskunden.", "text": "2025 kamen 93,3 % der Kredite von Kunden, die schon einmal über Qfin geliehen hatten. Das spart Werbekosten." },
+    { "icon": "dollar", "titel": "Hoher Gewinn", "kurz": "Rund 6 Mrd. Yuan Überschuss.", "text": "2025 blieben von 19,2 Mrd. Yuan Umsatz knapp 6,0 Mrd. Yuan Nettogewinn. Das Unternehmen kommt mit gut 3.500 Mitarbeitern aus." }
+  ],
+  "risiken": [
+    { "icon": "scale", "titel": "Strenge Regeln in China", "kurz": "Kosten auf 24 % im Jahr begrenzt.", "text": "Neue Vorgaben deckeln die gesamten Kreditkosten für Kunden praktisch bei 24 % im Jahr. Ende 2025 sank das Kreditvolumen auch deshalb deutlich." },
+    { "icon": "down", "titel": "Mehr Ausfälle", "kurz": "Verzugsquote zuletzt gestiegen.", "text": "Im vierten Quartal 2025 stieg der Anteil der Kredite, die über 90 Tage im Verzug waren, auf 2,71 %. Qfin haftet für viele Kredite mit." },
+    { "icon": "globe", "titel": "Firmenstruktur", "kurz": "Steuerung über Verträge (VIE).", "text": "Das Geschäft in China läuft über Vertragskonstrukte (VIE). Aktionäre besitzen die chinesischen Betriebsgesellschaften nicht direkt." }
+  ],
+  "quiz": {
+    "frage": "Womit verdiente Qfin 2025 das meiste Geld?",
+    "optionen": ["Werbung in der App", "Zinsen auf eigene Kredite", "Versicherungen"],
+    "richtig": 1,
+    "text": "Zinserträge machten 2025 rund 45 % des Umsatzes von 19,2 Mrd. Yuan aus."
+  },
+  "belege": [
+    { "titel": "Qfin Holdings: Jahresbericht 2025 (Form 20-F, Umsatzaufteilung, Nutzer, Regulierung)", "url": "https://www.sec.gov/Archives/edgar/data/1741530/000110465926049501/qfin-20251231x20f.htm", "abgerufen": "2026-12-07" },
+    { "titel": "Qfin Holdings: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung, Exhibit 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/1741530/000110465926029652/tm269052d1_ex99-1.htm", "abgerufen": "2026-12-07" }
+  ]
+}

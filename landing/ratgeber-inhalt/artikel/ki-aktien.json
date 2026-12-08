@@ -24,7 +24,7 @@
   "w": 1600,
   "h": 900
  },
- "kurz": "<strong>KI-Aktien</strong> sind Aktien von Firmen, die an künstlicher Intelligenz verdienen. Dazu gehören nicht nur Chipfirmen wie <strong>Nvidia</strong>, sondern eine ganze Kette: Speicher, Netzwerk, Rechenzentren, Strom und Software. Die vier großen Cloud-Firmen Microsoft, Amazon, Alphabet und Meta investierten in zwölf Monaten zusammen rund <strong>615 Milliarden Dollar</strong>, vor allem in KI-Rechenzentren. Wie unterschiedlich KI-Aktien sind, zeigt der Vergleich: Micron hatte am 20.11.2026 ein KGV von 8, AMD von 92.",
+ "kurz": "<strong>KI-Aktien</strong> sind Aktien von Firmen, die an künstlicher Intelligenz verdienen. Dazu gehören nicht nur Chipfirmen wie <strong>Nvidia</strong>, sondern eine ganze Kette: Speicher, Netzwerk, Rechenzentren, Strom und Software. Die vier großen Cloud-Firmen Microsoft, Amazon, Alphabet und Meta investierten in zwölf Monaten zusammen rund <strong>{{=MSFT.investitionenUSD+AMZN.investitionenUSD+GOOGL.investitionenUSD+META.investitionenUSD|mrd0}}</strong>, vor allem in KI-Rechenzentren. Wie unterschiedlich KI-Aktien sind, zeigt der Vergleich: Micron hatte am {{stand}} ein KGV von {{MU.kgv|d0}}, AMD von {{AMD.kgv|d0}}.",
  "abschnitte": [
   {
    "id": "was-sind",
@@ -60,7 +60,7 @@
   {
    "id": "chips",
    "h2": "Chips: das Herz der KI",
-   "html": "<p>KI-Modelle werden auf Grafikprozessoren trainiert, die tausende Rechnungen gleichzeitig erledigen. Nvidia ist hier der größte Anbieter, AMD holt auf. Broadcom baut Netzwerkchips und Spezialchips für einzelne Cloud-Firmen, Micron den Speicher, der direkt neben den Rechenchips sitzt.</p>",
+   "html": "<p>KI-Modelle werden auf Grafikprozessoren trainiert, die tausende Rechnungen gleichzeitig erledigen. Nvidia ist hier der größte Anbieter, AMD holt auf. Broadcom baut Netzwerkchips und Spezialchips für einzelne Cloud-Firmen, Micron den Speicher, der direkt neben den Rechenchips sitzt. Wie Nvidia genau sein Geld verdient, zeigt unser <a href=\"../../report/magnificent-7/nvidia/\">Aktienreport zu Nvidia</a>.</p>",
    "grafiken": [
     {
      "typ": "fotos",
@@ -87,20 +87,20 @@
      "typ": "fakten",
      "items": [
       {
-       "zahl": "+83 %",
-       "text": "Umsatzwachstum Nvidia in zwölf Monaten, auf 303 Mrd. $"
+       "zahl": "{{NVDA.umsatzWachstum}}",
+       "text": "Umsatzwachstum Nvidia in zwölf Monaten, auf {{NVDA.umsatzUSD}}"
       },
       {
-       "zahl": "+256 %",
-       "text": "Umsatzwachstum Micron, auf 133 Mrd. $"
+       "zahl": "{{MU.umsatzWachstum}}",
+       "text": "Umsatzwachstum Micron, auf {{MU.umsatzUSD}}"
       },
       {
-       "zahl": "+49 %",
-       "text": "Umsatzwachstum Broadcom, auf 89 Mrd. $"
+       "zahl": "{{AVGO.umsatzWachstum}}",
+       "text": "Umsatzwachstum Broadcom, auf {{AVGO.umsatzUSD}}"
       },
       {
-       "zahl": "+42 %",
-       "text": "Umsatzwachstum AMD, auf 45 Mrd. $"
+       "zahl": "{{AMD.umsatzWachstum}}",
+       "text": "Umsatzwachstum AMD, auf {{AMD.umsatzUSD}}"
       }
      ]
     },
@@ -114,12 +114,12 @@
      ]
     }
    ],
-   "nach": "<p>Auffällig: Nvidia und Micron behalten von jedem Dollar Umsatz rund 64 Cent als Gewinn. Bei AMD sind es 17 Cent. Das zeigt, wie viel Preismacht eine Firma in ihrem Markt hat.</p>"
+   "nach": "<p>Auffällig: Nvidia und Micron behalten von jedem Dollar Umsatz rund {{NVDA.marge|cent}} Cent als Gewinn. Bei AMD sind es {{AMD.marge|cent}} Cent. Das zeigt, wie viel Preismacht eine Firma in ihrem Markt hat.</p>"
   },
   {
    "id": "rechenzentren",
    "h2": "Rechenzentren und Cloud: die großen Abnehmer",
-   "html": "<p>Die Chips kaufen vor allem die großen Cloud-Firmen. Sie vermieten Rechenleistung an Unternehmen und betreiben eigene KI-Dienste. Dafür geben sie so viel Geld aus wie nie: Microsoft, Amazon, Alphabet und Meta investierten in zwölf Monaten zusammen rund 615 Milliarden Dollar.</p>",
+   "html": "<p>Die Chips kaufen vor allem die großen Cloud-Firmen. Sie vermieten Rechenleistung an Unternehmen und betreiben eigene KI-Dienste. Dafür geben sie so viel Geld aus wie nie: Microsoft, Amazon, Alphabet und Meta investierten in zwölf Monaten zusammen rund {{=MSFT.investitionenUSD+AMZN.investitionenUSD+GOOGL.investitionenUSD+META.investitionenUSD|mrd0}}. Alle sieben großen Tech-Firmen im Vergleich: <a href=\"../../report/magnificent-7/\">Aktienreport Magnificent 7</a>.</p>",
    "grafiken": [
     {
      "typ": "foto",
@@ -135,25 +135,25 @@
      "hervor": false,
      "items": [
       {
-       "zahl": "215 Mrd. $",
+       "zahl": "{{AMZN.investitionenUSD|mrd0}}",
        "text": "Investitionen Amazon in zwölf Monaten"
       },
       {
-       "zahl": "160 Mrd. $",
+       "zahl": "{{GOOGL.investitionenUSD|mrd0}}",
        "text": "Investitionen Alphabet"
       },
       {
-       "zahl": "136 Mrd. $",
+       "zahl": "{{MSFT.investitionenUSD|mrd0}}",
        "text": "Investitionen Microsoft"
       },
       {
-       "zahl": "104 Mrd. $",
+       "zahl": "{{META.investitionenUSD|mrd0}}",
        "text": "Investitionen Meta"
       }
      ]
     }
    ],
-   "nach": "<p>Für die Chipfirmen sind diese Ausgaben der Umsatz von morgen. Für die Cloud-Firmen sind sie eine Wette, dass sich KI-Dienste später bezahlt machen. Ein kleinerer Anbieter wie <strong>CoreWeave</strong> zeigt die Kehrseite: Der Umsatz wuchs um 130 %, unter dem Strich stand aber ein Verlust von 2,5 Milliarden Dollar.</p>"
+   "nach": "<p>Für die Chipfirmen sind diese Ausgaben der Umsatz von morgen. Für die Cloud-Firmen sind sie eine Wette, dass sich KI-Dienste später bezahlt machen. Ein kleinerer Anbieter wie <strong>CoreWeave</strong> zeigt die Kehrseite: Der Umsatz wuchs um {{CRWV.umsatzWachstum|apct0}}, unter dem Strich stand aber ein Verlust von {{CRWV.gewinnUSD|mrd1}}.</p>"
   },
   {
    "id": "strom",
@@ -186,7 +186,7 @@
   {
    "id": "bewertung",
    "h2": "Wie unterschiedlich KI-Aktien bewertet sind",
-   "html": "<p>Das KGV zeigt, wie viele Jahresgewinne Anleger für eine Aktie bezahlen. Bei KI-Aktien liegen die Werte weit auseinander. So sah es am 20.11.2026 aus:</p>",
+   "html": "<p>Das KGV zeigt, wie viele Jahresgewinne Anleger für eine Aktie bezahlen. Bei KI-Aktien liegen die Werte weit auseinander. So sah es am {{stand}} aus:</p>",
    "grafiken": [
     {
      "typ": "kgv-vergleich",
@@ -225,7 +225,7 @@
      ]
     }
    ],
-   "nach": "<p>Micron hat sich fast verdreifacht, AMD mehr als verdoppelt. Nvidia lag dagegen rund ein Drittel tiefer, obwohl der Umsatz um 83 % wuchs. Gutes Geschäft und steigender Kurs sind nicht dasselbe.</p>"
+   "nach": "<p>Micron legte um {{MU.rendite12m|apct0}} zu, AMD um {{AMD.rendite12m|apct0}}. Nvidia lag dagegen {{NVDA.rendite12m|apct0}} tiefer, obwohl der Umsatz um {{NVDA.umsatzWachstum|apct0}} wuchs. Gutes Geschäft und steigender Kurs sind nicht dasselbe.</p>"
   },
   {
    "id": "einstieg",
@@ -291,7 +291,7 @@
   },
   {
    "f": "Ist Nvidia eine KI-Aktie?",
-   "a": "Ja, Nvidia ist der größte Anbieter von KI-Chips. Der Umsatz wuchs in zwölf Monaten um 83 % auf 303 Milliarden Dollar. Der Kurs lag am 20.11.2026 trotzdem rund ein Drittel unter dem Vorjahr."
+   "a": "Ja, Nvidia ist der größte Anbieter von KI-Chips. Der Umsatz wuchs in zwölf Monaten um {{NVDA.umsatzWachstum|apct0}} auf {{NVDA.umsatzUSD}}. Die Kursveränderung über zwölf Monate lag am {{stand}} bei {{NVDA.rendite12m}}."
   },
   {
    "f": "Gibt es ETFs auf KI-Aktien?",
@@ -299,7 +299,7 @@
   },
   {
    "f": "Sind KI-Aktien zu teuer?",
-   "a": "Das lässt sich nicht allgemein sagen. Das KGV lag am 20.11.2026 zwischen 8 bei Micron und 92 bei AMD. Ob ein Preis hoch ist, zeigt erst der Vergleich mit Wachstum und Branche."
+   "a": "Das lässt sich nicht allgemein sagen. Das KGV lag am {{stand}} zwischen {{MU.kgv|d0}} bei Micron und {{AMD.kgv|d0}} bei AMD. Ob ein Preis hoch ist, zeigt erst der Vergleich mit Wachstum und Branche."
   },
   {
    "f": "Wie kann man in künstliche Intelligenz investieren?",
@@ -308,7 +308,7 @@
  ],
  "quellen": [
   {
-   "titel": "Kurse und Geschäftszahlen: Vision Universe Datenbank, Schlusskurs 20.11.2026, Zahlen aus den SEC-Berichten (letzte vier Quartale)"
+   "titel": "Kurse und Geschäftszahlen: Vision Universe Datenbank, Schlusskurs {{stand}}, Zahlen aus den SEC-Berichten (letzte vier Quartale)"
   },
   {
    "titel": "Bilder: Pressematerial von Nvidia, AMD, Broadcom, CoreWeave, Generac und AAON"

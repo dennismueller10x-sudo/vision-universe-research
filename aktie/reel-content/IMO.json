@@ -1,0 +1,48 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "IMO",
+  "stand": "2026-12-07",
+  "hook": "Fördert Öl aus *Sand* und bringt es zur Esso-Tankstelle.",
+  "satz": "Kanadischer Ölkonzern, zu 69,6 % im Besitz von ExxonMobil: Ölsand-Förderung in Alberta, drei Raffinerien und Tankstellen der Marken Esso und Mobil.",
+  "karte": "Ölsand, Raffinerie, Tankstelle",
+  "bausteine": [
+    { "icon": "drop", "name": "Ölsand" },
+    { "icon": "factory", "name": "Raffinerien" },
+    { "icon": "car", "name": "Tankstellen" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Raffinerie und Vertrieb", "icon": "factory", "anteil": 97, "text": "Benzin, Diesel und Asphalt an Kunden und Tankstellen. 45,6 Mrd. kanad. $, Gewinn 1,9 Mrd." },
+      { "name": "Chemie", "icon": "flask", "anteil": 2, "text": "Kunststoff-Vorprodukte aus Sarnia (Ontario). 1,0 Mrd. kanad. $ Umsatz, 82 Mio. Gewinn." },
+      { "name": "Förderung", "icon": "drop", "anteil": 1, "text": "Fast alles Öl geht an die eigenen Raffinerien. Gewinn trotzdem 2,1 Mrd. kanad. $." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent von Imperial Oil gehören dem US-Konzern ExxonMobil?",
+    "antwort": 70,
+    "einheit": "%",
+    "text": "ExxonMobil hält rund 69,6 % der Aktien. Imperial betreibt in Kanada unter anderem die Marken Esso und Mobil."
+  },
+  "staerken": [
+    { "icon": "up", "titel": "Rekordförderung", "kurz": "438.000 Barrel am Tag, Höchstwert.", "text": "2025 förderte Imperial im Schnitt 438.000 Barrel Öläquivalent am Tag, so viel wie seit über 30 Jahren nicht. Davon 280.000 Barrel in Kearl." },
+    { "icon": "loop", "titel": "Alles aus einer Hand", "kurz": "Vom Ölsand bis zur Zapfsäule.", "text": "Das eigene Öl fließt in drei eigene Raffinerien mit zusammen 402.000 Barrel Tagesdurchsatz. Rund 2.600 Esso- und Mobil-Stationen bieten die Produkte an." },
+    { "icon": "wallet", "titel": "Wenig Schulden", "kurz": "4,0 Mrd. kanad. $ Schulden.", "text": "Ende 2025 standen 4,0 Mrd. kanad. $ Schulden 22,3 Mrd. kanad. $ Eigenkapital gegenüber. Der operative Cashflow lag bei 6,7 Mrd. kanad. $." }
+  ],
+  "risiken": [
+    { "icon": "chart", "titel": "Ölpreis schwankt", "kurz": "Förder-Gewinn sank um ein Drittel.", "text": "Der Gewinn der Förderung fiel 2025 von 3,3 auf 2,1 Mrd. kanad. $. Der Konzerngewinn sank von 4,8 auf 3,3 Mrd. kanad. $." },
+    { "icon": "users", "titel": "Umbau kostet", "kurz": "Rund 20 % der Stellen fallen weg.", "text": "Imperial kündigte im September 2025 einen Umbau an, der rund 20 % der Stellen streicht. 2025 belasteten Sonderposten das Ergebnis." },
+    { "icon": "leaf", "titel": "Klima- und Umweltregeln", "kurz": "Ölsand braucht viel Energie.", "text": "Ölsand-Förderung braucht viel Energie und Wasser. Strengere Regeln für Emissionen in Kanada können die Kosten erhöhen." }
+  ],
+  "quiz": {
+    "frage": "Welche Sparte machte 2025 den meisten Gewinn?",
+    "optionen": ["Raffinerie und Vertrieb", "Förderung", "Chemie"],
+    "richtig": 1,
+    "text": "Die Förderung verdiente 2,1 Mrd. kanad. $, Raffinerie und Vertrieb 1,9 Mrd., Chemie 82 Mio."
+  },
+  "belege": [
+    { "titel": "Imperial Oil: Form 10-K 2025 (Sparten, Förderung, Raffinerien, Eigentümer)", "url": "https://www.sec.gov/Archives/edgar/data/49938/000004993826000009/imo-20251231.htm", "abgerufen": "2026-12-07" },
+    { "titel": "Imperial announces fourth quarter 2025 financial and operating results", "url": "https://www.barchart.com/story/news/37319759/imperial-announces-fourth-quarter-2025-financial-and-operating-results", "abgerufen": "2026-12-07" },
+    { "titel": "Imperial: 2025 performance highlights", "url": "https://www.imperialoil.ca/en-ca/company/investors/performance-highlights", "abgerufen": "2026-12-07" }
+  ]
+}

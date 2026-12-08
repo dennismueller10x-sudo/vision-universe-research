@@ -1,0 +1,50 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "CEPU",
+  "stand": "2026-12-07",
+  "hook": "Argentiniens größter privater Stromerzeuger verkauft auch *Holz*.",
+  "satz": "Central Puerto betreibt Gas-, Wasser-, Wind- und Solarkraftwerke in Argentinien und verkauft den Strom an den Netzbetreiber und an Großkunden.",
+  "karte": "Stromerzeuger in Argentinien",
+  "bausteine": [
+    { "icon": "factory", "name": "Gaskraftwerke" },
+    { "icon": "drop", "name": "Wasserkraft" },
+    { "icon": "leaf", "name": "Wind und Sonne" }
+  ],
+  "geldquellen": {
+    "gj": 2024,
+    "items": [
+      { "name": "Spotmarkt", "icon": "bolt", "anteil": 48, "text": "Strom und Leistung ohne festen Vertrag, staatlich festgelegte Vergütung. Rund 324 Mio. US$ 2024." },
+      { "name": "Lieferverträge", "icon": "key", "anteil": 40, "text": "Strom aus langfristigen Lieferverträgen (PPAs) mit festen Preisen. Rund 271 Mio. US$ 2024." },
+      { "name": "Dampf", "icon": "factory", "anteil": 5, "text": "Verkauf von Prozessdampf an Industrie in der Nachbarschaft der Kraftwerke." },
+      { "name": "Forstwirtschaft", "icon": "leaf", "anteil": 3, "text": "Eigene Forstbetriebe, Erlöse aus dem Verkauf von Holz." },
+      { "name": "Sonstiges", "icon": "dots", "anteil": 3, "text": "Betriebsführung eines Kraftwerks für andere und Weiterverkauf von Gasleitungskapazität." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent der Kraftwerksleistung von Central Puerto laufen mit Gas und Dampf?",
+    "antwort": 71,
+    "einheit": "%",
+    "text": "4.784 von 6.703 MW installierter Leistung waren Ende 2024 Wärmekraftwerke, 21,5 % Wasserkraft, der Rest Wind und Sonne."
+  },
+  "staerken": [
+    { "icon": "bolt", "titel": "Große Erzeugung", "kurz": "Rund 21,6 TWh Strom im Jahr 2024.", "text": "Mit 6.703 MW installierter Leistung erzeugte Central Puerto 2024 rund 21,6 TWh Strom, etwa 4 % mehr als im Vorjahr." },
+    { "icon": "loop", "titel": "Mischung der Quellen", "kurz": "Gas, Wasser, Wind und Sonne.", "text": "Wärme-, Wasser-, Wind- und Solarkraftwerke an mehreren Standorten verteilen das Risiko von Trockenjahren oder Gasengpässen." },
+    { "icon": "key", "titel": "Feste Verträge", "kurz": "40 % des Umsatzes aus Verträgen.", "text": "Ein großer Teil des Stroms wird über Lieferverträge mit festen Preisen verkauft, unabhängig von der staatlichen Spotvergütung." }
+  ],
+  "risiken": [
+    { "icon": "scale", "titel": "Staatliche Preise", "kurz": "Regierung setzt Vergütung fest.", "text": "Fast die Hälfte des Umsatzes kommt aus dem Spotmarkt, dessen Vergütung das Energiesekretariat per Resolution festlegt und ändert." },
+    { "icon": "coin", "titel": "Abwertung des Peso", "kurz": "Inflation und Wechselkurs schwanken.", "text": "Das Unternehmen berichtet in Pesos. Hohe Inflation und Abwertung verändern Umsatz und Gewinn stark, je nachdem in welcher Währung man rechnet." },
+    { "icon": "bank", "titel": "Ein großer Abnehmer", "kurz": "Netzbetreiber CAMMESA zahlt.", "text": "Ein großer Teil der Erlöse läuft über den staatlich geprägten Marktbetreiber CAMMESA. Wann und wie er zahlt, bestimmt den Geldfluss mit." }
+  ],
+  "quiz": {
+    "frage": "Womit verdient Central Puerto neben Strom auch Geld?",
+    "optionen": ["Erdöl-Raffinerie", "Holz aus eigenem Wald", "Mobilfunk"],
+    "richtig": 1,
+    "text": "Die Forstsparte brachte 2024 rund 20 Mio. US$ Umsatz, etwa 3 % vom Ganzen."
+  },
+  "belege": [
+    { "titel": "Central Puerto: Konzernergebnis Geschäftsjahr 2024 und 4. Quartal 2024 (Umsatzaufteilung)", "url": "https://www.centralpuerto.com/wp-content/uploads/2025/03/CEPU-FY-2024-4Q24-Consolidated-Results-VF.pdf", "abgerufen": "2026-12-07" },
+    { "titel": "Central Puerto: Nachhaltigkeitsbericht 2024 (installierte Leistung nach Technologie)", "url": "https://www.centralpuerto.com/wp-content/uploads/2026/01/Sustainability_Report2024_Central-Puerto_ENG.pdf", "abgerufen": "2026-12-07" },
+    { "titel": "Central Puerto FY 2024 & 4Q24 Earnings Release", "url": "https://www.newsfilecorp.com/release/244236?lang=fr", "abgerufen": "2026-12-07" }
+  ]
+}

@@ -20,7 +20,7 @@ const normalized = JSON.parse(JSON.stringify(groups.map(({label, entries}) => [l
 // Discover shortcuts stay within Discover; the other groups link to platform products.
 test('the shared menu groups product routes and Discover destinations', () => {
   assert.deepEqual(normalized.map(([heading]) => heading),
-    ['Discover','Quant','Technical','Fundamental','Supertrader','Hedgefonds','Elliott','Screener','Vorsorge','Portfolios','Insights','Reports','Weitere Produkte']);
+    ['Discover','Quant','Technical','Fundamental','Supertrader','Hedgefonds','Elliott','Screener','Vorsorge','Portfolios','Insights','Reports','Reels','Weitere Produkte']);
   const routes = normalized.flatMap(([, entries]) => entries.map(([, href]) => href));
   assert.equal(new Set(routes).size, routes.length);
   for (const route of ['/screener/','/quant/','/elliott/','/supertrader/','/analysten/',

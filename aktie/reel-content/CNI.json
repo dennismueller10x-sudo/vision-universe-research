@@ -1,0 +1,52 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "CNI",
+  "stand": "2026-12-07",
+  "hook": "Eine Bahn, die Güter vom Atlantik und Pazifik bis an den *Golf von Mexiko* fährt.",
+  "satz": "Kanadas größte Güterbahn mit fast 32.000 km Strecke durch Kanada und die Mitte der USA bis zu den Häfen am Golf.",
+  "karte": "Güterbahn quer durch Nordamerika",
+  "bausteine": [
+    { "icon": "globe", "name": "Schienennetz" },
+    { "icon": "box", "name": "Container" },
+    { "icon": "factory", "name": "Rohstoffe" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Intermodal (Container)", "icon": "box", "anteil": 22, "text": "Container von Häfen und Lkw-Aufliegern auf der Schiene. 3,89 Mrd. C$ Umsatz 2025." },
+      { "name": "Getreide und Dünger", "icon": "food", "anteil": 21, "text": "Weizen, Raps und Kali aus dem kanadischen Westen. 3,66 Mrd. C$ Umsatz." },
+      { "name": "Öl und Chemie", "icon": "drop", "anteil": 20, "text": "Rohöl, Kraftstoffe, Kunststoffe und Chemikalien. 3,48 Mrd. C$ Umsatz." },
+      { "name": "Metalle und Mineralien", "icon": "factory", "anteil": 11, "text": "Erz, Stahl, Sand und Baustoffe. 1,96 Mrd. C$ Umsatz." },
+      { "name": "Holz und Papier", "icon": "leaf", "anteil": 11, "text": "Schnittholz, Zellstoff und Papier. 1,84 Mrd. C$ Umsatz." },
+      { "name": "Kohle, Autos, Sonstiges", "icon": "dots", "anteil": 14, "text": "Kohle 0,96, Autos 0,89 und übrige Erlöse 0,62 Mrd. C$." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Von 100 C$ Umsatz: Wie viel kostete CN 2025 der laufende Betrieb?",
+    "antwort": 62,
+    "einheit": "$",
+    "text": "Die Betriebskostenquote lag 2025 bei 61,9 %. Von 17,3 Mrd. C$ Umsatz blieben 6,6 Mrd. C$ operativer Gewinn."
+  },
+  "staerken": [
+    { "icon": "globe", "titel": "Netz, das keiner nachbaut", "kurz": "Neue Bahnstrecken entstehen kaum.", "text": "CN und CPKC besitzen zusammen über drei Viertel der Gleise in Kanada. Eine neue Strecke quer durch den Kontinent zu bauen wäre kaum möglich." },
+    { "icon": "pct", "titel": "Hohe Marge", "kurz": "Rund 38 % operative Marge.", "text": "2025 blieben von 17,3 Mrd. C$ Umsatz 6,6 Mrd. C$ operativer Gewinn. Die Betriebskostenquote lag bei 61,9 %." },
+    { "icon": "dots", "titel": "Breite Güterpalette", "kurz": "Kein Gut über 23 % des Umsatzes.", "text": "Container, Getreide, Chemie, Metalle, Holz, Kohle und Autos: Schwächt eine Gruppe, tragen die anderen weiter." }
+  ],
+  "risiken": [
+    { "icon": "users", "titel": "Arbeitskämpfe", "kurz": "2024 standen die Züge still.", "text": "Im August 2024 sperrte CN die Mitglieder der Gewerkschaft TCRC aus. Erst ein Schiedsverfahren der Regierung brachte den Betrieb wieder in Gang." },
+    { "icon": "leaf", "titel": "Wetter und Waldbrände", "kurz": "Streckensperren kosten Umsatz.", "text": "Waldbrände, Fluten und strenge Winter können Strecken tagelang sperren. Das belastete CN schon in früheren Jahren." },
+    { "icon": "globe", "titel": "Abhängig vom Welthandel", "kurz": "Zölle treffen Fracht direkt.", "text": "Ein großer Teil der Fracht geht in den Export oder kommt aus Häfen. Handelsstreit und schwache Nachfrage senken die Mengen." }
+  ],
+  "quiz": {
+    "frage": "Welche Gütergruppe brachte CN 2025 den meisten Umsatz?",
+    "optionen": ["Kohle", "Intermodal (Container)", "Autos"],
+    "richtig": 1,
+    "text": "Container brachten 3,89 Mrd. C$, gut ein Fünftel des Umsatzes von 17,3 Mrd. C$."
+  },
+  "belege": [
+    { "titel": "CN: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung mit Erlösen je Gütergruppe)", "url": "https://finviz.com/news/293216/cn-announces-solid-fourth-quarter-and-year-end-results", "abgerufen": "2026-12-07" },
+    { "titel": "CN: Ergebnisse 2025 (Unternehmensmitteilung)", "url": "https://www.cn.ca/en/news/2026/01/cn-announces-solid-fourth-quarter-and-year-end-results/", "abgerufen": "2026-12-07" },
+    { "titel": "CN: Ende der Aussperrung und Wiederanlauf (August 2024)", "url": "https://www.cn.ca/en/news/2024/08/cn-ends-lock-out-and-initiates-recovery-plan", "abgerufen": "2026-12-07" },
+    { "titel": "Western Producer: Wichtige Fakten zu Kanadas Bahnen", "url": "https://www.producer.com/news/key-facts-about-canadas-railways/", "abgerufen": "2026-12-07" }
+  ]
+}

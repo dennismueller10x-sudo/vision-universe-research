@@ -1,0 +1,47 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "PNBK",
+  "stand": "2026-12-07",
+  "hook": "Eine kleine Ortsbank, die ein Drittel ihrer Erträge mit *Zahlungsdiensten* macht.",
+  "satz": "Eine Bank aus Stamford in Connecticut mit acht Filialen, die 2025 neu kapitalisiert wurde und sich neu ausrichtet.",
+  "karte": "Regionalbank im Umbau",
+  "bausteine": [
+    { "icon": "bank", "name": "Kredite" },
+    { "icon": "wallet", "name": "Einlagen" },
+    { "icon": "card", "name": "Zahlungen" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Zinsüberschuss", "icon": "bank", "anteil": 65, "text": "19,1 Mio. $: Zinsen aus Krediten und Anlagen minus Zinsen auf Einlagen." },
+      { "name": "Digitale Zahlungen", "icon": "card", "anteil": 33, "text": "9,9 Mio. $ Gebühren für Kartenprogramme und Geldtransfers von Fintech-Partnern." },
+      { "name": "Sonstiges", "icon": "dots", "anteil": 2, "text": "Übrige Gebühren und Erträge der Bank." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Um wie viel Prozent schrumpften die Kredite der Bank im Jahr 2025?",
+    "antwort": 16,
+    "einheit": "%",
+    "text": "Die Kredite sanken um 16,2 % auf 592,6 Mio. $. Die Bank vergab im Umbau bewusst weniger neue Kredite."
+  },
+  "staerken": [
+    { "icon": "wallet", "titel": "Frisches Eigenkapital", "kurz": "Von 4,3 auf 94,7 Mio. $.", "text": "Nach der Rekapitalisierung im März 2025 und weiteren Kapitalerhöhungen stieg das Eigenkapital von 4,3 Mio. $ auf 94,7 Mio. $." },
+    { "icon": "card", "titel": "Zahlungsgeschäft wächst", "kurz": "9,9 statt 5,1 Mio. $ Gebühren.", "text": "Die Bank stellt Fintechs und Zahlungsdienstleistern Konten, Kartenprogramme und Überweisungen bereit. Das bringt Gebühren und Einlagen." },
+    { "icon": "users", "titel": "Neue Zielkunden", "kurz": "Vermögende und Unternehmer.", "text": "Mit neuer Führung richtet sich die Bank auf vermögende Privatkunden, Family Offices, Unternehmer und Zahlungsfirmen aus." }
+  ],
+  "risiken": [
+    { "icon": "down", "titel": "Weiter Verluste", "kurz": "12,7 Mio. $ Nettoverlust 2025.", "text": "2024 lag der Verlust bei 39,9 Mio. $, 2025 bei 12,7 Mio. $. Die Zinsmarge war mit 2,04 % niedrig." },
+    { "icon": "scale", "titel": "Unter Aufsicht", "kurz": "Formelle Vereinbarung mit der OCC.", "text": "Im Januar 2025 schloss die Bank eine Vereinbarung mit der Bankenaufsicht OCC, die Auflagen zu Kapital, Planung und Kontrollen enthält." },
+    { "icon": "lock", "titel": "Risiken im Zahlungsgeschäft", "kurz": "Betrug, Geldwäsche, Technik.", "text": "Laut Jahresbericht bringt das Geschäft mit Zahlungsfirmen erhöhte Risiken bei Betrieb, Betrug und Geldwäsche-Kontrollen." }
+  ],
+  "quiz": {
+    "frage": "Wo sitzt Patriot National Bancorp?",
+    "optionen": ["Stamford, Connecticut", "Miami, Florida", "Boston, Massachusetts"],
+    "richtig": 0,
+    "text": "Die Bank sitzt in Stamford und hat sieben Filialen in Connecticut und eine im Bundesstaat New York."
+  },
+  "belege": [
+    { "titel": "Patriot National Bancorp: Jahresbericht 2025 (Form 10-K)", "url": "https://www.sec.gov/Archives/edgar/data/1098146/000162828026022508/pnbk-20251231.htm", "abgerufen": "2026-12-07" },
+    { "titel": "Boardroom Alpha: PNBK 10-K vom 31.03.2026", "url": "https://www.boardroomalpha.com/sec/pnbk-10-k-2026-03-31-0001628280-26-022508", "abgerufen": "2026-12-07" }
+  ]
+}

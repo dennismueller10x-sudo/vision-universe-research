@@ -1,0 +1,49 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "SEAT",
+  "stand": "2026-12-07",
+  "hook": "Ein Ticketportal, das auch selbst mit Tickets *handelt*.",
+  "satz": "US-Online-Marktplatz, auf dem Wiederverkäufer Fans Tickets für Konzerte, Sport und Theater anbieten, dazu ein eigener Ticket-Handel.",
+  "karte": "Zweitmarkt für Eventtickets",
+  "bausteine": [
+    { "icon": "card", "name": "Marktplatz" },
+    { "icon": "coin", "name": "Ticket-Handel" },
+    { "icon": "code", "name": "Skybox" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Konzerte", "icon": "star", "anteil": 33, "text": "186,1 Mio. $ Marktplatz-Umsatz mit Konzerttickets." },
+      { "name": "Sport", "icon": "game", "anteil": 25, "text": "142,6 Mio. $ mit Tickets für Sportereignisse." },
+      { "name": "Theater", "icon": "film", "anteil": 18, "text": "102,1 Mio. $ mit Theater- und Musical-Tickets." },
+      { "name": "Eigener Ticket-Handel", "icon": "coin", "anteil": 21, "text": "120,3 Mio. $: Vivid Seats erwirbt Tickets und bietet sie auf Marktplätzen erneut an." },
+      { "name": "Sonstiges", "icon": "dots", "anteil": 3, "text": "19,7 Mio. $ aus übrigen Events und Angeboten." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Von 100 $ Marktplatz-Umsatz: Wie viel ging 2025 in Werbung und Vertrieb?",
+    "antwort": 51,
+    "einheit": "$",
+    "text": "230,6 Mio. $ Marketingkosten standen 450,5 Mio. $ Marktplatz-Umsatz gegenüber, vor allem Onlinewerbung."
+  },
+  "staerken": [
+    { "icon": "code", "titel": "Skybox", "kurz": "Software für Ticketverkäufer.", "text": "Das kostenlose Programm Skybox ist laut Bericht das meistgenutzte Verwaltungssystem professioneller Ticketverkäufer." },
+    { "icon": "star", "titel": "Treueprogramm", "kurz": "Vivid Seats Rewards.", "text": "Käufer sammeln Stempel und Guthaben. Ende 2025 standen 20,0 Mio. $ noch nicht erfasste Erlöse in der Bilanz, vor allem dafür." },
+    { "icon": "globe", "titel": "Breites Angebot", "kurz": "Konzerte, Sport, Theater.", "text": "Die Erlöse verteilen sich auf mehrere Eventarten. Keine Kategorie bringt mehr als ein Drittel des Umsatzes." }
+  ],
+  "risiken": [
+    { "icon": "down", "titel": "Starker Umsatzrückgang", "kurz": "Minus 26 % im Jahr 2025.", "text": "Der Umsatz fiel von 775,6 auf 570,8 Mio. $. Dazu kamen Wertminderungen von 723 Mio. $ und ein Nettoverlust von 721,5 Mio. $." },
+    { "icon": "bank", "titel": "Umschuldung", "kurz": "Gläubiger sollen 80 % erhalten.", "text": "Laut Vereinbarung vom November 2026 tauschen Kreditgeber Darlehen gegen 80 % der Aktien. Bisherige Aktionäre behalten zusammen 20 %." },
+    { "icon": "mega", "titel": "Teure Kundengewinnung", "kurz": "Abhängig von Suchanzeigen.", "text": "Die Marketingkosten sind fast ganz Werbung, vor allem bezahlte Suchanzeigen. Steigen deren Preise, bleibt je Ticket weniger übrig." }
+  ],
+  "quiz": {
+    "frage": "Welche Software für Ticketverkäufer gehört Vivid Seats?",
+    "optionen": ["Skybox", "Shopify", "SAP"],
+    "richtig": 0,
+    "text": "Skybox startete 2014 als kostenloses Cloud-Programm. Seit Ende 2024 gibt es das Bezahl-Zusatzmodul Skybox Drive."
+  },
+  "belege": [
+    { "titel": "Vivid Seats: Jahresbericht Form 10-K für 2025 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1856031/000119312526103023/seat-20251231.htm", "abgerufen": "2026-12-07" },
+    { "titel": "Vivid Seats: Form 8-K zur Vereinbarung über die Rekapitalisierung (19.11.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1856031/000114036126044808/ef20085996_8-k.htm", "abgerufen": "2026-12-07" }
+  ]
+}

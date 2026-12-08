@@ -537,3 +537,20 @@ html body.dv2 .v2-home:has(>.dp-home){padding-bottom:0}
   .dv3 .dv3-tlist,.dv3 .dv3-list{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:32px}
   .dv3 .dv3-groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:40px;align-items:start}
 }
+
+/* Reel des Tages (Owner 07.12.2026): große dunkle Karte wie das Reel-Titelbild, Limette als Akzent. */
+.dr-reel{margin-top:28px}
+.dr-reel__card{display:flex;flex-direction:column;gap:10px;padding:22px 20px 18px;border-radius:28px;text-decoration:none;color:#f4f4f1;
+  background:radial-gradient(120% 90% at 100% 0%,rgb(200 245 49/.34),rgb(200 245 49/0) 60%),#0f0f12;box-shadow:inset 0 0 0 1.5px rgb(200 245 49/.55)}
+.dr-reel__card:hover,.dr-reel__card:focus-visible{box-shadow:inset 0 0 0 2px #c8f531;outline:none}
+.dr-reel__kick{display:flex;align-items:center;gap:7px;color:#c8f531;font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+.dr-reel__kick i{width:8px;height:8px;border-radius:99px;background:#c8f531;box-shadow:0 0 0 4px rgb(200 245 49/.22)}
+.dr-reel__hook{font-size:26px;line-height:1.12;font-weight:900;letter-spacing:-.025em;min-height:2.24em}
+.dr-reel__hook mark{background:#c8f531;color:#000;border-radius:7px;padding:0 .12em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.dr-reel__sub{color:#b9b9b3;font-size:14px;line-height:1.4;min-height:2.8em}
+.dr-reel__go{display:flex;align-items:center;gap:12px;margin-top:4px;font-weight:900;font-size:17px}
+.dr-reel__play{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:#c8f531;color:#000;animation:dr-reel-pulse 2.4s ease-out infinite}
+.dr-reel__all{display:inline-flex;align-items:center;gap:4px;margin-top:10px;font-weight:800;font-size:14px;color:inherit;text-decoration:none}
+@keyframes dr-reel-pulse{0%{box-shadow:0 0 0 0 rgb(200 245 49/.55)}70%{box-shadow:0 0 0 14px rgb(200 245 49/0)}100%{box-shadow:0 0 0 0 rgb(200 245 49/0)}}
+@media(min-width:768px){.dr-reel__hook{font-size:32px}}
+@media(prefers-reduced-motion:reduce){.dr-reel__play{animation:none}}

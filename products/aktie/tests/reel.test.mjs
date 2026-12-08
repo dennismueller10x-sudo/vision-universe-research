@@ -91,3 +91,45 @@ test("RL-6 Einbindung: Seite lädt Baustein und Stil, Adresse #/<T>/reel, Texte 
   assert.match(js, /keine Anlageberatung und keine Empfehlung/);
   assert.match(read("aktie/reel.css"), /prefers-reduced-motion/);
 });
+
+test("RL-7 Aktualisierung: veraltete Inhalte erkennen, Aufräumen vorn, sonst größter Börsenwert zuerst", async () => {
+  const { mkdtempSync, mkdirSync, writeFileSync, rmSync } = await import("node:fs");
+  const { tmpdir } = await import("node:os");
+  const { veraltet } = await import("../producer/reel-queue.mjs");
+  const tmp = mkdtempSync(join(tmpdir(), "reel-veraltet-")), stocks = join(tmp, "stocks"), done = join(tmp, "done");
+  mkdirSync(stocks); mkdirSync(done);
+  const stock = (t, fy, cap = 0) => writeFileSync(join(stocks, t + ".json"), JSON.stringify({ symbol: t, fundamentals: { latest: { fiscalYear: fy }, valuation: { marketCap: { value: cap } } } }));
+  const inhalt = (t, stand, gj) => writeFileSync(join(done, t + ".json"), JSON.stringify({ ticker: t, stand, ...(gj ? { segmente: { gj } } : {}) }));
+  try {
+    stock("NEU", 2026, 1e9); inhalt("NEU", "2026-12-06", 2025);
+    stock("OK", 2025); inhalt("OK", "2026-12-06", 2025);
+    stock("ALT", 2025, 5e9); inhalt("ALT", "2025-10-01", null);
+    inhalt("WEG", "2026-12-06", 2025);
+    writeFileSync(join(done, "index.json"), "{}");
+    const r = veraltet({ stocks, done, heute: "2026-12-07" });
+    assert.deepEqual(r.map((x) => x.ticker + ":" + x.grund), ["WEG:ohne Aktie", "ALT:älter als 12 Monate", "NEU:neues Geschäftsjahr"]);
+  } finally { rmSync(tmp, { recursive: true, force: true }); }
+});
+
+test("RL-8 Wochenplan: Aktualisierung und neue Aktien gemeinsam nach Börsenwert, Ausgelassene nie, höchstens n", async () => {
+  const { mkdtempSync, mkdirSync, writeFileSync, rmSync } = await import("node:fs");
+  const { tmpdir } = await import("node:os");
+  const { plan } = await import("../producer/reel-queue.mjs");
+  const tmp = mkdtempSync(join(tmpdir(), "reel-plan-")), stocks = join(tmp, "stocks"), done = join(tmp, "done"), skip = join(tmp, "skip.json");
+  mkdirSync(stocks); mkdirSync(done);
+  const stock = (t, fy, cap) => writeFileSync(join(stocks, t + ".json"), JSON.stringify({ symbol: t, fundamentals: { latest: { fiscalYear: fy }, valuation: { marketCap: { value: cap } } } }));
+  const inhalt = (t, gj) => writeFileSync(join(done, t + ".json"), JSON.stringify({ ticker: t, stand: "2026-12-06", segmente: { gj } }));
+  try {
+    stock("KLEINALT", 2026, 1e8); inhalt("KLEINALT", 2025);
+    stock("GROSSALT", 2026, 9e11); inhalt("GROSSALT", 2025);
+    stock("MITTELNEU", 2025, 5e10);
+    stock("KLEINNEU", 2025, 2e8);
+    stock("SPAC", 2025, 3e12);
+    inhalt("WEG", 2025);
+    writeFileSync(skip, JSON.stringify({ aktien: { SPAC: "SPAC" } }));
+    const p = plan(3, { stocks, done, skip, heute: "2026-12-07" });
+    assert.deepEqual(p.aufraeumen.map((r) => r.ticker), ["WEG"]);
+    assert.deepEqual(p.recherche.map((r) => r.ticker + ":" + r.art), ["GROSSALT:aktualisieren", "MITTELNEU:neu", "KLEINNEU:neu"]);
+    assert.equal(p.offen, 4);
+  } finally { rmSync(tmp, { recursive: true, force: true }); }
+});

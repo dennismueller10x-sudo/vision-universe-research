@@ -1,0 +1,49 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "AZI",
+  "stand": "2026-12-07",
+  "hook": "Ein Autodienst, der fast nur noch *Motoröl* verkauft.",
+  "satz": "Autozi aus China beliefert Autoteile-Händler und Werkstätten über eine Online-Plattform mit Öl, Reifen und Batterien.",
+  "karte": "Autoteile-Plattform aus China",
+  "bausteine": [
+    { "icon": "drop", "name": "Motoröl" },
+    { "icon": "car", "name": "Autoteile" },
+    { "icon": "code", "name": "Plattform" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Schmieröle", "icon": "drop", "anteil": 90, "text": "Motor- und Schmieröle für Händler. 110,7 Mio. $ im Geschäftsjahr bis September 2025." },
+      { "name": "Reifen", "icon": "car", "anteil": 5, "text": "Reifenverkauf an Händler und Werkstätten. 6,5 Mio. $." },
+      { "name": "Batterien", "icon": "bolt", "anteil": 3, "text": "Autobatterien (Akkumulatoren). 3,4 Mio. $." },
+      { "name": "Sonstige Teile", "icon": "gear", "anteil": 1, "text": "Weiteres Zubehör für Autos. 1,3 Mio. $." },
+      { "name": "Neuwagen", "icon": "car", "anteil": 1, "text": "Parallelimport-Autos, stark zurückgefahren. 0,9 Mio. $ nach 55,8 Mio. $ im Vorjahr." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent vom Umsatz blieben im Geschäftsjahr 2025 nach dem Wareneinkauf übrig?",
+    "antwort": 1.8,
+    "einheit": "%",
+    "text": "Die Bruttomarge lag bei 1,8 %: 2,2 Mio. $ Bruttogewinn bei 122,8 Mio. $ Umsatz."
+  },
+  "staerken": [
+    { "icon": "basket", "titel": "Einkauf in großen Mengen", "kurz": "Mengenrabatt beim Öl.", "text": "Höhere Einkaufsmengen, vor allem bei Schmierölen, brachten laut Jahresbericht Kostenvorteile. Der Teileumsatz stieg um 77,8 %." },
+    { "icon": "code", "titel": "Online-Plattform", "kurz": "Bestellen per SaaS und Online-Katalog.", "text": "Händler und Werkstätten bestellen über Autozis Software mit eigenem Produktkatalog und Online-Bestellung." },
+    { "icon": "users", "titel": "Viele kleine Kunden", "kurz": "Top 5 nur rund 10 % vom Umsatz.", "text": "Die fünf größten Kunden brachten im Geschäftsjahr 2025 nur rund ein Zehntel des Umsatzes." }
+  ],
+  "risiken": [
+    { "icon": "pct", "titel": "Sehr dünne Marge", "kurz": "Bruttomarge 1,8 %.", "text": "Schmieröl ist ein Massengeschäft mit hartem Wettbewerb. Schon kleine Preisänderungen können den Bruttogewinn aufzehren." },
+    { "icon": "wallet", "titel": "Fortbestand fraglich", "kurz": "Erhebliche Zweifel im Bericht.", "text": "Laut Jahresbericht bestehen erhebliche Zweifel an der Fortführung. Autozi verhandelt über die Verlängerung von Bankkrediten und Wandelanleihen." },
+    { "icon": "down", "titel": "Hoher Verlust", "kurz": "16,6 Mio. $ Nettoverlust.", "text": "Im Geschäftsjahr bis September 2025 stiegen die Verwaltungskosten auf 16,5 Mio. $. Der Nettoverlust lag bei 16,6 Mio. $." }
+  ],
+  "quiz": {
+    "frage": "Was brachte im Geschäftsjahr 2025 den meisten Umsatz?",
+    "optionen": ["Neuwagen", "Schmieröle", "Versicherungsdienste"],
+    "richtig": 1,
+    "text": "Schmieröle brachten 110,7 von 122,8 Mio. $ Umsatz, also rund 90 %."
+  },
+  "belege": [
+    { "titel": "Autozi Internet Technology: Jahresbericht Geschäftsjahr 2025 (Form 20-F, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1959726/000149315226006271/form20-f.htm", "abgerufen": "2026-12-07" },
+    { "titel": "SEC EDGAR: Berichte von Autozi Internet Technology (Global) Ltd.", "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001959726&type=20-F", "abgerufen": "2026-12-07" }
+  ]
+}

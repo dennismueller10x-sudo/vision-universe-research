@@ -1,0 +1,48 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "CVGI",
+  "stand": "2026-12-07",
+  "hook": "Ein Lkw-Zulieferer, der Kabelbäume für *Robotaxis* liefert.",
+  "satz": "Ein Zulieferer aus Ohio für Sitze, Kabelbäume und Innenteile von Lkw und Baumaschinen, der auch Elektrik für autonome Fahrzeuge baut.",
+  "karte": "Zulieferer für Lkw-Führerhäuser",
+  "bausteine": [
+    { "icon": "truck", "name": "Sitze" },
+    { "icon": "bolt", "name": "Kabelbäume" },
+    { "icon": "factory", "name": "Innenteile" }
+  ],
+  "segmente": {
+    "gj": 2025,
+    "einheit": "Mio. $",
+    "items": [
+      { "name": "Sitze", "icon": "truck", "umsatz": 287.2, "gewinn": 7.8, "text": "Fahrer- und Beifahrersitze für Lkw und Baumaschinen. 287,2 Mio. $ Umsatz, 7,8 Mio. $ operativer Gewinn." },
+      { "name": "Elektrik", "icon": "bolt", "umsatz": 203.2, "gewinn": 2.0, "text": "Kabelbäume und Elektriksysteme, auch für das Robotaxi von Zoox. 203,2 Mio. $ Umsatz, 2,0 Mio. $ operativer Gewinn." },
+      { "name": "Verkleidung & Teile", "icon": "factory", "umsatz": 158.6, "gewinn": -0.8, "text": "Verkleidungen und Bauteile für Fahrzeuge. 158,6 Mio. $ Umsatz, 0,8 Mio. $ operativer Verlust." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Welcher Anteil vom Umsatz 2025 kam aus Fahrzeugsitzen?",
+    "antwort": 44,
+    "einheit": "%",
+    "text": "287,2 von 649,0 Mio. $ Umsatz stammten 2025 aus der Sitz-Sparte, rund 44 %."
+  },
+  "staerken": [
+    { "icon": "dollar", "titel": "Mehr freier Cashflow", "kurz": "34,0 Mio. $ im Jahr 2025.", "text": "Trotz sinkender Umsätze blieben 2025 nach Investitionen 34,0 Mio. $ übrig, 21,5 Mio. $ mehr als im Vorjahr." },
+    { "icon": "car", "titel": "Neue Kunden bei Elektrik", "kurz": "Zoox-Robotaxi als Kunde.", "text": "Die Elektrik-Sparte wuchs im vierten Quartal 2025 um 12,7 %, vor allem durch neue Aufträge wie Kabelbäume für die autonomen Fahrzeuge von Zoox." },
+    { "icon": "globe", "titel": "Werke im Ausland", "kurz": "Fertigung u. a. in Mexiko, Marokko.", "text": "Neben den USA fertigt CVG unter anderem in Mexiko und Marokko und ist damit nicht von einem einzigen Standort abhängig." }
+  ],
+  "risiken": [
+    { "icon": "down", "titel": "Abhängig vom Lkw-Zyklus", "kurz": "Umsatz 2025 minus 10,3 %.", "text": "Der Umsatz fiel 2025 auf 649,0 Mio. $, vor allem weil in Nordamerika weniger schwere Lkw (Klasse 8) gebaut wurden." },
+    { "icon": "factory", "titel": "Schwache Teile-Sparte", "kurz": "Umsatz minus 22,9 %.", "text": "Die Sparte für Verkleidungen und Bauteile verlor 2025 fast ein Viertel ihres Umsatzes und rutschte operativ in die Verlustzone." },
+    { "icon": "bank", "titel": "Schulden", "kurz": "Rund 106 Mio. $ Kredite.", "text": "Ende 2025 standen rund 106,4 Mio. $ Finanzschulden 33,3 Mio. $ Bargeld gegenüber. Der Konzern schrieb 2025 einen Nettoverlust von 22,8 Mio. $." }
+  ],
+  "quiz": {
+    "frage": "Welche Sparte schrieb 2025 einen operativen Verlust?",
+    "optionen": ["Sitze", "Elektrik", "Verkleidung & Teile"],
+    "richtig": 2,
+    "text": "Verkleidung & Teile machte bei 158,6 Mio. $ Umsatz 0,8 Mio. $ operativen Verlust. Sitze verdienten 7,8 Mio. $."
+  },
+  "belege": [
+    { "titel": "CVG: Ergebnisse viertes Quartal und Gesamtjahr 2025 (SEC, Form 8-K)", "url": "https://www.sec.gov/Archives/edgar/data/1290900/000162828026016513/cvgq42025earningsrelease.htm", "abgerufen": "2026-12-07" },
+    { "titel": "finanznachrichten.de: Commercial Vehicle Group Reports Fourth Quarter and Full Year 2025 Results", "url": "https://www.finanznachrichten.de/nachrichten-2026-03/67913057-commercial-vehicle-group-inc-cvg-reports-fourth-quarter-and-full-year-2025-results-399.htm", "abgerufen": "2026-12-07" }
+  ]
+}

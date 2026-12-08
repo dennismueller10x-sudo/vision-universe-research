@@ -12,8 +12,13 @@ Aufbau, Ton und Länge: `aktie/reel-content/AMZN.json`. Regeln: `docs/publishing
 ## Ablauf
 
 1. **Zweig.** Auf dem neuesten `main` arbeiten (`git fetch origin main`, Arbeitszweig neu von `origin/main`).
-2. **Aktien wählen.** `node products/aktie/producer/reel-queue.mjs --n <Anzahl>` nennt die nächsten Aktien (Bekanntheit, dann Börsenwert).
-   Nennt der Auftrag Aktien, gelten die.
+2. **Aktien wählen.** `node products/aktie/producer/reel-queue.mjs --plan --n <Anzahl>` (geplanter Lauf: 150) nennt den
+   Wochenplan, größter Börsenwert zuerst (Owner 07.12.2026), Aktualisierung und neue Aktien gemischt:
+   „aktualisieren“ mit Grund „neues Geschäftsjahr“ (Aktiendatei hat ein jüngeres Jahr als die Datei) oder „älter als
+   12 Monate“ → Datei mit den neuen Zahlen neu schreiben; „neu“ → Datei anlegen. Dazu die Aufräumliste „ohne Aktie“ (nicht mehr
+   im Universum) → bei neuem Kürzel unter dem neuen Kürzel neu anlegen, sonst die Datei entfernen. Aktien ohne eigenes Geschäft
+   (SPAC, Fonds, Trust, börsennotierte Anleihe, delistet) bekommen keine Datei, sondern einen Eintrag mit Grund in
+   `products/aktie/producer/reel-ausgelassen.json`; die Warteschlange überspringt sie dann. Nennt der Auftrag Aktien, gelten die.
 3. **Recherchieren, je Aktie.** Zuerst die Quellen des Unternehmens: Jahresbericht (Form 10-K), Ergebnis-Mitteilung zum
    Geschäftsjahr, Investor-Relations-Seite; danach große Medien. Mindestens zwei Belege mit Adresse.
    - **Zahlen** (Sparten-Umsatz, Sparten-Gewinn, Umsatzanteile) nur aus Bericht oder Mitteilung des Unternehmens, für das jüngste
@@ -26,6 +31,8 @@ Aufbau, Ton und Länge: `aktie/reel-content/AMZN.json`. Regeln: `docs/publishing
    `VUReel.ICONS`. Ton: einfach, konkret, kein Hype. Keine Empfehlung, kein Kursziel, keine Aussage über den künftigen Kurs.
 5. **Prüfen.** `node products/aktie/producer/build-reel-index.mjs` (prüft jede Datei, schreibt das Verzeichnis), dann
    `node --test products/aktie/tests/reel.test.mjs`. Jede Zahl der Datei noch einmal gegen ihren Beleg lesen.
+   Wer AMZN oder TSLA ändert (oder `aktie/reel.js`/`reel.css`): `node landing/scripts/reels.mjs`, denn die Website
+   www.visionuniverse.de zeigt diese beiden Reels mit demselben Player (`landing/web/reel/`, Test `core/tests/www-reels.test.mjs`).
 6. **Veröffentlichen.** Ein Commit, ein PR „Reel-Inhalte: <Ticker …>“, Label `merge-bereit`.
 
 Nicht nehmen: Zahlen, die nur ein Dritter nennt; Vorwürfe gegen Personen; alles, was sich nicht belegen lässt. Lieber eine
