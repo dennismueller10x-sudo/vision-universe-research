@@ -37,7 +37,7 @@ process.stdout.write(r.roh!==undefined?r.roh:JSON.stringify({workflow_runs:r.run
     return { ...r, calls: readFileSync(log, "utf8").trim().split("\n").filter(Boolean), sleeps: readFileSync(sleeps, "utf8").trim().split("\n").filter(Boolean) };
   } finally { rmSync(dir, { recursive: true, force: true }); }
 }
-const run = (status, id = 1) => ({ id, status, created_at: "2026-11-23T05:41:50Z" });
+const run = (status, id = 1, created_at = new Date(Date.now() - 10 * 60_000).toISOString().replace(/\.\d+Z$/, "Z")) => ({ id, status, created_at });
 const takt = (status, id = 1) => ({ ...run(status, id), head_commit: { message: "Pages-Release-Marker: refresh (Lauf 46194315409)" } });
 
 test("PF-1 ohne Dispatch-Laeufe oder nur abgeschlossene: frei (Exit 0), eine REST-Abfrage auf die Dispatch-Laeufe von pages-release", () => {
@@ -128,4 +128,11 @@ test("PF-12 Basis-Pruefung: unlesbarer Kopf, Basis oder Aenderungsliste ist Exit
   const r = lauf([frei], 0, { dow: "6", hm: "1200", mainNeu: ["core/tests/x.test.mjs"] });
   assert.equal(r.status, 0, r.stderr);
   assert.ok(!r.calls.some((c) => c.includes("compare")), "ohne --pr keine Basis-Abfrage");
+});
+
+test("PF-11 Geister-Lauf (08.12.2026): ein Dispatch, der seit mehr als 6 h nur queued ist, blockiert nicht; frisch queued, waiting und pending blockieren weiter", () => {
+  const alt = new Date(Date.now() - 11 * 3600_000).toISOString().replace(/\.\d+Z$/, "Z");
+  assert.equal(lauf([{ runs: [run("queued", 47900089937, alt)] }]).status, 0);
+  assert.equal(lauf([{ runs: [run("queued", 47900089937, alt), run("queued", 5)] }]).status, 1);
+  for (const s of ["waiting", "pending"]) assert.equal(lauf([{ runs: [run(s, 6, alt)] }]).status, 1, s);
 });
