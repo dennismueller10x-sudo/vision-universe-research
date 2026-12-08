@@ -297,6 +297,25 @@ neuen Seiten um (`ALTE_SHOP_ADRESSEN` in `landing/scripts/build.mjs`); alle ande
 `404.html` mit Status 404 statt still die Startseite. Sonst halten Bing und damit ChatGPT die alten Aktienreport-Seiten
 für lebendig. Test `SEO-5`.
 
+**Ratgeber aktuell halten** (Owner 07.12.2026: einmal im Monat). Ein geplanter Lauf am 2. jedes Monats (nachts) startet eine
+Sitzung, die `node landing/scripts/ratgeber-aktualisieren.mjs --bericht <datei>` ausführt: Sie friert alle Beispielaktien
+zum letzten Handelstag neu ein (`daten.json`), baut die Index-Seiten-Daten neu (`indizes.json`) und listet jede Textstelle,
+deren Zahl sich ändert. Zahlen mit Stichtag stehen im Text nur als Platzhalter (`{{KO.kgv}}`, `{{MSFT.marge|pct0}}`,
+`{{=50/MSFT.kurs|d2}}`, `{{stand}}`, `{{markt.kgvMedian}}`, `{{serie.SPCX.hoch}}`; Formate in `FORMATE` in
+`landing/scripts/ratgeber.mjs`); Test RG-11 verbietet den Datenstand als festes Datum und prüft, dass jeder Platzhalter
+sich füllen lässt. Aussagen ohne Zahl (Reihenfolgen, „wertvollste“, „niedriger als der Markt“) liest die Sitzung anhand
+des Berichts gegen. Was wann zu prüfen ist:
+
+| Gruppe | Seiten | Quelle | Takt |
+|---|---|---|---|
+| Aktien-Beispiele | kgv, ki-aktien, marge, free-cashflow, verschuldung, marktkapitalisierung, eps, dividende, momentum, aktienanalyse, wie-viel-geld, was-ist-eine-aktie, aktiensplit, aktien-kaufen-anfaenger, charttechnik | `daten.json` (Discover, SEC) | monatlich, automatisch |
+| Index-Seiten | zehn `*-aktien` (Themenwelt Indizes) | `indizes.json` (N-PORT) | monatlich, automatisch; neue Meldungen alle 1–3 Monate |
+| Indexverlauf | etf, msci-world | `daten.json` → `indizes` (Vorsorge-Reihen) | monatlich, automatisch |
+| SpaceX | spacex-aktie | Kursreihe automatisch; Quartalszahlen (8-K) von Hand | monatlich / nach jedem Quartalsbericht |
+| 13F | 13f, warren-buffett | `daten.json` → `fonds` | quartalsweise (Meldefrist 45 Tage nach Quartalsende) |
+| Recht und Förderung | altersvorsorgedepot, riester-was-tun, rentenluecke, altersvorsorge-etf | Gesetzesstand (BMF, Bundestag) | monatlich auf Änderungen prüfen |
+| Steuerwerte | thesaurierend, etf-sparplan, dividende | Sparer-Pauschbetrag, Basiszins Vorabpauschale | jährlich im Januar |
+
 Stand 11.11.2026: nur `/insights/` ist öffentlich und indexierbar (Sitemap, Search Console, IndexNow). Die Freischaltung
 weiterer Bereiche entscheidet der Owner; dieser Plan sagt, was dafür technisch vorbereitet wird.
 
@@ -552,6 +571,10 @@ und Abrufdatum, Wortwahl nach `docs/legal/WORTWAHL.md` (die Prüfung in `VUReel.
 Eine ungültige Datei wird nicht gezeigt; die Seite fällt auf das automatische Reel zurück. Nach jeder Änderung:
 `node products/aktie/producer/build-reel-index.mjs` (Verzeichnis `aktie/reel-content/index.json`) und
 `node --test products/aktie/tests/reel.test.mjs`. Ablauf für neue Inhalte: Skill `reel-inhalte`.
+
+Produktbereich `/reels/` (Owner 07.12.2026, Modul `reels`, Menü „Entdecken“): Musterbeispiele Amazon, Tesla, NVIDIA, Apple,
+Kürzelsuche und Zähler aus `index.json`; abgespielt wird immer auf der Aktienseite. Die Startseite zeigt Amazon und Tesla
+(`scripts/home/build-home.mjs`, `REEL_TILES`). Test `products/reels/tests/reels.test.mjs`.
 
 Aktuell halten: Ein recherchierter Inhalt gilt bis zum nächsten Geschäftsjahr. `node products/aktie/producer/reel-queue.mjs
 --veraltet` nennt die Dateien, die neu recherchiert werden (neues Geschäftsjahr in der Aktiendatei, Stand älter als

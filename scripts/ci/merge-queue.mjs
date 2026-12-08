@@ -169,12 +169,16 @@ export async function takt({ api = ghApi, pagesFrei: pf = pagesFrei, jetzt = () 
     kandidaten.push({ nr: i.number, pr, seit: labelZeit(ereignisse, pr) });
   }
   kandidaten.sort((a, b) => a.seit - b.seit || a.nr - b.nr);
-  let letzter, gemergt = null;
+  /* Nur der vorderste PR wird nachgezogen (Not-Aus #2716, 06.12.2026): Wer alle wartenden PRs je Merge gleichzeitig nachzieht, startet
+     jedes Gate neu; bei voller Runner-Auslastung (35–60 min) erreicht dann keiner mehr ein grünes Gate am aktuellen Head (Livelock).
+     Vorderster = erster PR in Label-Reihenfolge, der nicht aus der Warteschlange fällt; die übrigen dürfen mergen, aber nicht nachziehen. */
+  let letzter, gemergt = null, vorne = null;
   for (const { nr, pr } of kandidaten) {
     const sha = pr?.head?.sha;
     const gate = sha ? (api(`${R}/commits/${sha}/check-runs?check_name=ci-gate&filter=latest&per_page=1`)?.check_runs || [])[0] || null : null;
     const p = pruefe(pr, gate);
     if (p.aktion === "entfernen") { entferne(nr, p.grund); berichte.push({ nr, ...p }); continue; }
+    if (vorne === null) vorne = nr;
     if (p.aktion === "warten" || gemergt) { berichte.push({ nr, aktion: "warten", grund: gemergt ? `nach Merge von #${gemergt} erst im nächsten Takt` : p.grund }); continue; }
     const dateien = [];
     for (let seite = 1; seite <= 30; seite++) { const d = api(`${R}/pulls/${nr}/files?per_page=100&page=${seite}`) || []; dateien.push(...d); if (d.length < 100) break; }
@@ -185,12 +189,13 @@ export async function takt({ api = ghApi, pagesFrei: pf = pagesFrei, jetzt = () 
     }
     if (gesperrt === undefined) gesperrt = await sperre();
     const sg = sperrGrund(dateien, gesperrt, revisionen);
-    if (sg) { entferne(nr, sg); berichte.push({ nr, aktion: "entfernen", grund: sg }); continue; }
+    if (sg) { entferne(nr, sg); berichte.push({ nr, aktion: "entfernen", grund: sg }); if (vorne === nr) vorne = null; continue; }
     if (letzter === undefined) letzter = letzterMerge(api(`${R}/commits?sha=main&per_page=50`));
     const a = abstand(letzter, jetzt());
     if (!a.ok) { berichte.push({ nr, aktion: "warten", grund: `Abstand: letzter Merge ${(letzter.zeile.match(/\(#\d+\)\s*$/) || [""])[0].trim()} um ${new Date(letzter.zeit).toISOString().slice(11, 16)} UTC, noch ${a.warteMin} min bis ${ABSTAND_MIN} min` }); continue; }
     const pfr = pf(nr), f = deutePagesFrei(pfr.status, pfr.text);
     if (f.aktion === "aktualisieren") {
+      if (vorne !== nr) { berichte.push({ nr, aktion: "warten", grund: `Nachziehen nötig, aber nur der vorderste PR #${vorne} wird nachgezogen` }); continue; }
       try {
         schreib(`${R}/pulls/${nr}/update-branch`, { methode: "PUT", body: { expected_head_sha: sha } });
         kommentar(nr, `**Merge-Warteschlange:** main hat seit der Basis Vertrags- oder Testdateien geändert; Branch nachgezogen, warte auf \`ci-gate\` am neuen Head.`);
