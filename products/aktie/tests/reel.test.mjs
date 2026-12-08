@@ -133,3 +133,17 @@ test("RL-8 Wochenplan: Aktualisierung und neue Aktien gemeinsam nach Börsenwert
     assert.equal(p.offen, 4);
   } finally { rmSync(tmp, { recursive: true, force: true }); }
 });
+
+test("RL-Z Zeitreise: Story-Satz und Diagramm zeigen denselben Zeitraum (sonst kein Satz)", () => {
+  const elf = Array.from({ length: 11 }, (_, i) => 2015 + i);
+  const d = detail();
+  d.fundamentals.journey.tracks.revenue = elf.map((fy, i) => ({ fy, v: 100e6 * (i + 1) }));
+  d.fundamentals.story = { available: true, horizon: { years: 10, from: 2015, to: 2025 }, statements: [{ text: "Der Umsatz hat sich in 10 Jahren auf das 11-Fache gesteigert." }] };
+  const v = R.compose(d, null).scenes.find((s) => s.kind === "verlauf");
+  assert.equal(v.title, "Der Umsatz hat sich in 10 Jahren auf das 11-Fache gesteigert.");
+  assert.deepEqual([v.tracks[0].points[0].fy, v.tracks[0].points.at(-1).fy], [2015, 2025], "Balken von–bis = Horizont des Satzes");
+  // Horizont-Anfang fehlt in der Reihe: lieber neutraler Titel als ein Widerspruch zur Grafik
+  d.fundamentals.journey.tracks.revenue = elf.slice(3).map((fy, i) => ({ fy, v: 100e6 * (i + 1) }));
+  const w = R.compose(d, null).scenes.find((s) => s.kind === "verlauf");
+  assert.equal(w.title, "Umsatz seit 2018");
+});

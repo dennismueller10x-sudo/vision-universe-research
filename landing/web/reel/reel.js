@@ -118,9 +118,13 @@
     for (var i = 0; i < SECTOR_ICON.length; i++) if (SECTOR_ICON[i][0].test(label || "")) return SECTOR_ICON[i][1];
     return "building";
   }
-  function track(f, id) {
+  /* Jahresreihe; mit Horizont (Story-Satz) genau dessen Jahre von–bis, sonst die letzten zehn.
+     Sonst sagt die Überschrift „in 10 Jahren auf das 23-Fache“ (2015–2025) und das Diagramm darunter „×14 seit 2016“. */
+  function track(f, id, hz) {
     var t = f.journey && f.journey.available !== false && f.journey.tracks && f.journey.tracks[id];
-    return Array.isArray(t) ? t.filter(function (p) { return p && isNum(p.v) && p.fy != null; }).slice(-10) : [];
+    if (!Array.isArray(t)) return [];
+    t = t.filter(function (p) { return p && isNum(p.v) && p.fy != null; });
+    return hz ? t.filter(function (p) { return p.fy >= hz.from && p.fy <= hz.to; }) : t.slice(-10);
   }
 
   /* ------------------------------------------------------- Inhalte prüfen */
@@ -241,7 +245,11 @@
     }
 
     /* Die Zeitreise: Umsatz und Gewinn je Geschäftsjahr */
-    var tr = track(f, "revenue"), tn = track(f, "net_income"), st0 = f.story && f.story.available !== false && f.story.statements && f.story.statements[0];
+    var st0 = f.story && f.story.available !== false && f.story.statements && f.story.statements[0];
+    var hz = st0 && f.story.horizon && isNum(f.story.horizon.from) && isNum(f.story.horizon.to) ? f.story.horizon : null;
+    var tr = track(f, "revenue", hz), tn = track(f, "net_income", hz);
+    /* Passt der Horizont nicht zur Reihe (Satz ohne Anfangs- oder Endjahr im Diagramm), lieber ohne Satz als widersprüchlich. */
+    if (hz && (!tr.length || tr[0].fy !== hz.from || tr[tr.length - 1].fy !== hz.to)) { st0 = null; tr = track(f, "revenue"); tn = track(f, "net_income"); }
     if (tr.length >= 3) {
       var tracks = [{ id: "rev", label: "Umsatz", points: tr.map(function (p) { return { fy: p.fy, v: p.v }; }) }];
       if (tn.length >= 3) tracks.push({ id: "ni", label: "Gewinn", points: tn.map(function (p) { return { fy: p.fy, v: p.v }; }) });

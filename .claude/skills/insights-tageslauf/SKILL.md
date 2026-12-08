@@ -50,6 +50,10 @@ den Stand nennen („Schlusskurs vom …“) und die nächsten Termine. Grundlag
    mit `"daten": "<TICKER>"`. Ton: sachlich, konkret, kein Hype, keine Empfehlung, kein Kursziel (auch keine Kursziele
    Dritter), keine Aufforderung. Wörtliche Zitate nur mit Sprecher und Medium, englische als „(übersetzt)“.
    Privatpersonen, gegen die nur Vorwürfe bestehen, nicht namentlich nennen.
+   Fondsdaten (`daten.aktien.<T>.fonds`): `anzahl` sind die Fonds, die die Aktie **halten**; `verkaeufer` zählt auch
+   Komplettverkäufer, die nicht mehr halten. Daher nie „Unter den N Fonds gab es K Käufer und V Verkäufer“, sondern
+   „Von den großen Fonds … haben K aufgestockt oder sind neu eingestiegen, V haben reduziert oder sind ausgestiegen; N halten die Aktie.“
+   Kursangaben Dritter („laut …“) gegen die Quelle prüfen, nicht aus der Erinnerung; „erstmals“, „größter seit …“ nur mit Beleg.
 4b. **Diagramme (Owner 18.11.2026).** Wo der Text Zahlen nennt, kommt mindestens ein Diagramm dazu, in der Regel eins
    bis zwei je Artikel: `abschnitte[].diagramm` (Objekt oder Liste) mit `titel`, `art` (`saeulen` für Zeitreihen wie
    Quartalsumsätze, `balken` für Vergleiche wie Sparten oder Börsenwerte), `einheit`, `werte` (`[["Q3 26", 16.9, true], …]`,
