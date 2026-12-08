@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "asOf": "2026-12-08T16:58:02.930Z",
+ "asOf": "2026-12-08T20:58:06.902Z",
  "reportAsOf": "2026-12-08T12:17:48Z",
  "status": "WARNING",
  "refreshBasis": "BACKLOG_RATIO_FULL_SCOPE",
@@ -23,25 +23,31 @@
   "basis": "ROBOTS_TXT_HTTP_403_OR_401"
  },
  "buildSLO": "HEALTHY",
- "publicationSLO": "HEALTHY",
+ "publicationSLO": "WARNING",
  "freezeSLO": "HEALTHY",
  "rollbackFreeze": {
   "state": "VALID",
-  "hoursToExpiry": 132.3,
+  "hoursToExpiry": 128.3,
   "expiresAt": "2026-12-14T05:12:33.000Z"
  },
  "statusDrivers": [
   "refreshSLO",
+  "publicationSLO",
   "blockedByOperatorSLO"
  ],
- "deliveryDeferred": null,
+ "deliveryDeferred": {
+  "state": "DELIVERY_DEFERRED",
+  "basis": "PROFILE_SOURCE_MARKER",
+  "markerAt": "2026-12-08T17:53:04.629Z",
+  "deadline": "2026-12-08T23:30:00.000Z"
+ },
  "blockedByOperatorSLO": "WARNING",
  "blockedByOperatorState": "MEASURED",
  "blockedByOperatorAsOf": "2026-12-08T03:55:53.915Z",
  "pythonRuntimeSeconds": 1101.734,
  "runtimeSLO": "HEALTHY",
- "newsLaneSLO": "HEALTHY",
- "secLaneSLO": "HEALTHY",
+ "newsLaneSLO": "WARNING",
+ "secLaneSLO": "WARNING",
  "robotsRun": {
   "failed": 0,
   "checked": 130,
