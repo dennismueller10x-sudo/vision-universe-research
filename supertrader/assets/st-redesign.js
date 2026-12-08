@@ -401,6 +401,8 @@
       (k.ph ? k.ph.map(function (x) { return '<text class="stp-sk-t" x="' + x[0] + '" y="12" text-anchor="middle">' + esc(x[1]) + '</text>'; }).join('') : '') + '</svg>' +
       '<div class="stp-fl stp-sb stp-xs stp-b7 stp-sk-l"><span class="stp-mut">Ungültig-Marke laut Methode</span><span class="stp-lc">Zone laut Methode</span></div></div>';
   }
+  /* Marktregel der Quelle (Tageslauf detectors 1.2.0, product/techno-rules.mjs): Text, wenn sie heute nicht erfüllt ist. */
+  var MARKET_GATE_TXT = { SPY_ABOVE_RISING_SMA200: 'Die Quelle verlangt einen Gesamtmarkt im Aufwärtstrend (S&P 500 über seiner steigenden 200-Tage-Linie); das ist heute nicht erfüllt.', KK_SMA10_SMA20_RISING: 'Die Quelle verlangt einen steigenden Gesamtmarkt (10-Tage- über 20-Tage-Linie, beide steigend); das ist heute nicht erfüllt.' };
   /* Methode im Fenster (Prototyp-Fenster „methode“): Kopf mit Monogramm, ein Satz, drei Denkschritte, Zahlen von heute, zwei Knöpfe. */
   function methodSheet(s) {
     var m = N ? N.method(s.candidateId) : null, meta = methodMeta(s), by = s.counts.byStage || {}, th = N ? N.think(s.candidateId) : null;
@@ -412,6 +414,7 @@
       '<div class="stp-fl stp-g8 stp-mt12"><div class="stp-f1 stp-card"><div class="stp-num stp-lc" style="font-size:30px">' + n0(s.counts.published) + '</div><div class="stp-xs stp-mut stp-b7">Muster heute</div></div>' +
       (st ? '<div class="stp-f1 stp-card"><div class="stp-num" style="font-size:30px">' + n0(st[0]) + ' / ' + n0(st[1]) + '</div><div class="stp-xs stp-mut stp-b7">Plätze im Musterdepot</div></div>' : '<div class="stp-f1 stp-card"><div class="stp-num" style="font-size:30px">' + n0(by.MODELED_TRADE_PLAN || 0) + '</div><div class="stp-xs stp-mut stp-b7">Plan fertig</div></div>') + '</div>' +
       (s.counts.published ? '<div class="stp-card stp-mt8 stp-stages">' + segs(parts, 'Stufen') + segLegend(parts) + '</div>' : '') +
+      (s.marketGate && s.marketGate.on === false ? '<p class="stp-sm stp-mut stp-mt8" data-market-gate="off">' + esc(MARKET_GATE_TXT[s.marketGate.rule] || 'Die Marktregel der Quelle ist heute nicht erfüllt.') + ' Deshalb zeigt die Methode heute keine Muster.</p>' : '') +
       (s.direction === 'SHORT_RESEARCH_ONLY' ? '<div class="stp-mt8">' + U.verdict('none', 'Nur Forschung') + '</div>' : '') +
       '<div class="stp-fl stp-g8 stp-mt16"><a class="stp-btn stp-f1" href="' + esc(sfHref) + '">' + esc(n0(s.counts.published) + (s.counts.published === 1 ? ' Aktie zeigen' : ' Aktien zeigen')) + '</a>' +
       (ST_ALERTS_UI ? bellHtml('method', s.strategyId, cn(s), 'stp-bell--w') + '</div><p class="stp-xs stp-mut stp-c stp-bell-note" role="status" aria-live="polite" hidden></p>' +
