@@ -123,3 +123,12 @@
 @media (prefers-reduced-motion:reduce){.ts-sl{transition:none}.ts-dots button.on i{animation:none;transform:scaleX(1)}}
 html.ts-dark .nav{background:rgba(8,8,8,.94)}
 html.ts-dark .nav .links>a[aria-current="page"]{background:#fff;color:#000}
+/* /report/: Hinweis auf den Aktienreport Magnificent 7 im Web (scripts/report-mag7.mjs, eingefügt in build.mjs) */
+.mr7-k{display:grid;gap:10px;background:#000;color:#fff;border-radius:28px;padding:26px;text-decoration:none;transition:transform .3s}
+.mr7-k:hover{transform:translateY(-3px)}
+.mr7-t{justify-self:start;background:#c8f531;color:#000;font-size:12.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;border-radius:99px;padding:6px 12px}
+.mr7-k b{font-size:clamp(28px,4.4vw,48px);font-weight:900;letter-spacing:-.04em;line-height:1.05}
+.mr7-k mark{background:none;color:#c8f531}
+.mr7-s{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;font-weight:700;color:#ccc;align-items:center}
+.mr7-s i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:-8px}
+.mr7-l{font-weight:800;color:#c8f531}
