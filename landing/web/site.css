@@ -1043,30 +1043,8 @@ main,.story,.steps,.step{overflow-x:clip}
 .mr-cap>span:not(.mr-play){font-size:14px;font-weight:650;color:#555}
 .mr-cta{display:flex;justify-content:center;margin-top:36px}
 @media(prefers-reduced-motion:reduce){.mr-scr img{animation:none}.mr-scr img:first-child{opacity:1}}
-/* Vollbild-Reel */
-html.rv-on{overflow:hidden}
-.rv{position:fixed;inset:0;z-index:10000;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.9);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
-.rv[hidden]{display:none}
-.rv-box{position:relative;display:flex;flex-direction:column;width:100vw;height:100vh;height:100dvh;background:#000;color:#fff;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
-@media(min-width:600px){.rv-box{width:auto;height:min(92vh,900px);aspect-ratio:780/1650;border-radius:28px;box-shadow:0 40px 120px -30px rgba(200,245,60,.35),0 0 0 1px rgba(255,255,255,.12)}}
-.rv-top{flex:none;padding:calc(env(safe-area-inset-top) + 10px) 12px 10px}
-.rv-bars{display:flex;gap:4px}
-.rv-bars i{position:relative;flex:1;height:3px;border-radius:2px;background:rgba(255,255,255,.28);overflow:hidden}
-.rv-bars i b{position:absolute;inset:0;width:0;background:#fff;border-radius:2px}
-.rv-hd{display:flex;align-items:center;gap:10px;margin-top:10px}
-.rv-logo{display:grid;place-items:center;flex:none;width:38px;height:38px;border-radius:50%;background:var(--lime);color:#000;font-size:10.5px;font-weight:900;letter-spacing:-.02em}
-.rv-t{display:flex;flex:1;flex-direction:column;min-width:0;line-height:1.2}
-.rv-t b{font-size:16px;font-weight:900}
-.rv-t small{overflow:hidden;font-size:13px;font-weight:650;color:#a8a8a8;white-space:nowrap;text-overflow:ellipsis}
-.rv-btn{display:grid;place-items:center;flex:none;width:42px;height:42px;border:0;border-radius:50%;background:#1d1d1d;color:#fff;cursor:pointer}
-.rv-btn svg{width:20px;height:20px}
-.rv-btn:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
-.rv-nav:focus{outline:none}
-.rv-scr{position:relative;flex:1;min-height:0;background:#000;transition:background-color .2s}
-.rv-scr img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:50% 0;pointer-events:none}
-.rv-toast{position:absolute;left:50%;top:16px;z-index:3;margin:0;padding:9px 16px;border-radius:99px;background:#fff;color:#000;font-size:14px;font-weight:900;white-space:nowrap;opacity:0;transform:translate(-50%,-6px);transition:opacity .25s,transform .25s;pointer-events:none}
+/* Teilen im Reel (Knopf und Hinweis im Player aus web/reel/reel.css) */
+.vr .vr-share svg{width:20px;height:20px}
+.rv-toast{position:absolute;left:50%;top:110px;z-index:5;margin:0;padding:9px 16px;border-radius:99px;background:#fff;color:#000;font-size:14px;font-weight:900;white-space:nowrap;opacity:0;transform:translate(-50%,-6px);transition:opacity .25s,transform .25s;pointer-events:none}
 .rv-toast.on{opacity:1;transform:translate(-50%,0)}
-@media(max-width:400px){.rv-hd{gap:8px}.rv-btn{width:38px;height:38px}}
-.rv-nav{position:absolute;top:0;bottom:0;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.rv-prev{left:0;width:30%}
-.rv-next{right:0;width:70%}
+@media(max-width:400px){.vr .vr-head .vr-rnd{width:40px;height:40px}}
