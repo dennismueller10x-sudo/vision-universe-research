@@ -36,7 +36,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { createRequire } from "node:module";
 import { ohneKarte } from "./not-delivered.mjs";
-import { MAJOR_GROUPS, SECTORS, sectorFromSic } from "../../products/screener/producer/sic.mjs";
+import { MAJOR_GROUPS, SECTORS, sectorForIssuer } from "../../products/screener/producer/sic.mjs";
 
 const require = createRequire(import.meta.url);
 const here = dirname(fileURLToPath(import.meta.url));
@@ -462,8 +462,8 @@ const SECTOR_LABEL_DE = {
 };
 
 /** Sektor und Branche zur Anzeige: {sectorLabel, industry, classificationSource}. */
-function classificationFor(sector, sic4) {
-  const sicSector = sic4 ? sectorFromSic(sic4) : null;
+function classificationFor(sector, sic4, ticker) {
+  const sicSector = sic4 || ticker ? sectorForIssuer(sic4, ticker) : null;
   const gruppe = sic4 ? sic4.slice(0, 2) : null;
   const industry = gruppe && gruppe !== "99" ? (MAJOR_GROUPS[gruppe] || null) : null;
   const kuratiert = sector ? (SECTOR_LABEL_DE[sector] || sector) : null;
@@ -594,7 +594,7 @@ function buildRealUniverse(nameMap, goldenBars, compactSeries) {
          Screener, products/screener/producer/sic.mjs). `sector`/`sectorStatus`
          bleiben unberuehrt - Ranglisten und "Im Blick" rechnen weiter nur mit
          der kuratierten Zuordnung. */
-      ...classificationFor(sec.sector || ref.sector || (named && named.sector) || null, sicByTicker.get(sec.ticker)),
+      ...classificationFor(sec.sector || ref.sector || (named && named.sector) || null, sicByTicker.get(sec.ticker), sec.ticker),
       /* Absolute Kursniveaus realer Titel bleiben nach der
          Redistributionsregel des Bestandssystems zurueck. Die Card zeigt
          deshalb keinen Preis - und sagt warum, statt eine Null. */

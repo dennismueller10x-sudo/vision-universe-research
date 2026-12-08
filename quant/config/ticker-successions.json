@@ -303,6 +303,23 @@
         "quote": "Westport ... changed its name to Aetherion Technologies Inc. ... The company expects its common shares to begin trading as Aetherion Technologies Inc. on the Toronto Stock Exchange and Nasdaq on or about October 23, 2026, under the ticker symbols AETR, respectively, subject to final exchange approvals. Until such time, trading will continue under the ticker symbol WPRT. (Pressemitteilung 6-K 0001171843-26-006665, Anlage 99.1, 15.10.2026)"
       },
       "note": "Tiingo fuehrt WPRT bis 2026-10-23 und AETR neu ab 2026-10-26 (supported_tickers vom 27.11.2026); die Historie bis 23.10. kommt ueber ref_WPRT (ADR-009, Forschungskopie seit #2464). WPRT verliess das Produkt am 27.11. ueber Regel A (MASTER_INACTIVE)."
+    },
+    {
+      "from": "ref_INDV",
+      "fromTicker": "INDV",
+      "to": "ref_SUPN",
+      "toTicker": "SUPN",
+      "effective": "2026-11-03",
+      "cik": "0001625297",
+      "issuer": "Supernus, Inc. (frueher Indivior Pharmaceuticals, Inc.)",
+      "source": {
+        "type": "SEC_8K",
+        "accession": "0001104659-26-121013",
+        "filed": "2026-11-02",
+        "item": "2.01, 5.03",
+        "quote": "In connection with, and immediately upon completion of, the Merger, Indivior was renamed Supernus, Inc. ... will begin trading on the Nasdaq Stock Market LLC under the ticker symbol “SUPN,” in place of its prior ticker symbol “INDV” on or about November 3, 2026. (Deckblatt 8-K 0001625297-26-000030 vom 03.11.2026: Common stock ... SUPN ... The Nasdaq Stock Market LLC)"
+      },
+      "note": "Indivior uebernahm am 02.11.2026 Supernus Pharmaceuticals (CIK 0001356576, je Aktie 1,5401 Indivior-Aktien; Form 15-12G am 12.11.2026) und heisst seither Supernus, Inc. Das Kuerzel SUPN gehoerte bis 02.11. der uebernommenen Gesellschaft: ref_SUPN traegt bis dahin deren Kurse, die joinBars ab dem Stichtag durch die INDV-Historie ersetzt. Der Abstand 36,28 $ (INDV, 02.11.) zu 28,15 $ (SUPN, 03.11.) faellt mit der Sonderdividende (Beschluss 16.09.2026, 8-K 0001625297-26-000030 Item 8.01) zusammen. Audit 08.12.2026."
     }
   ]
 }

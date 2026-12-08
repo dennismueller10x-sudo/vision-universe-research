@@ -10,7 +10,22 @@
 //     Er ist eine offengelegte, deterministische Abbildung von SIC-Bereichen
 //     auf gelaeufige Sektornamen - keine Anbieterangabe und kein GICS.
 
-export const SIC_SECTOR_VERSION = 'sic-sector-1.0.0';
+export const SIC_SECTOR_VERSION = 'sic-sector-1.1.0';
+
+// Zahlungsnetze und Zahlungsabwickler (Audit 08.12.2026): Die SEC fuehrt sie unter 7389/7374
+// ("sonstige Unternehmensdienste", "Datenverarbeitung"), die Abbildung oben machte daraus "Industrie"
+// bzw. "Technologie" (Mastercard, Visa, PayPal). Gaengige Einordnung ist Finanzen (Zahlungsverkehr).
+// Nur fuer die Anzeige von Sektor in Discover und Screener (sectorForIssuer); die Vergleichsgruppen
+// der Fundamentalanalyse bleiben beim reinen SIC-Code (sectorFromSic). Aufnahme nur mit Geschaeftsmodell
+// Zahlungsnetz, Zahlungsabwicklung, Geldtransfer oder Kartenausgabe als Hauptgeschaeft.
+export const PAYMENTS_FIN = new Set(['MA', 'V', 'PYPL', 'FIS', 'FISV', 'GPN', 'CPAY', 'FOUR', 'WEX', 'WU', 'XYZ', 'DLO', 'FLYW',
+  'PAYO', 'RELY', 'IMXI', 'PSFE', 'RPAY', 'EVTC', 'STNE', 'PAGS', 'MQ']);
+
+/** Sektor-ID fuer die Anzeige: Zahlungsdienstleister (PAYMENTS_FIN) sind Finanzen, sonst die SIC-Abbildung. */
+export function sectorForIssuer(sic, ticker) {
+  if (ticker && PAYMENTS_FIN.has(String(ticker).toUpperCase())) return 'fin';
+  return sectorFromSic(sic);
+}
 
 export const MAJOR_GROUPS = {
   '01': 'Landwirtschaft (Pflanzen)', '02': 'Landwirtschaft (Tiere)', '07': 'Landwirtschaftliche Dienste', '08': 'Forstwirtschaft', '09': 'Fischerei',

@@ -21,6 +21,10 @@ Aufbau, Ton und Länge: `aktie/reel-content/AMZN.json`. Regeln: `docs/publishing
    `products/aktie/producer/reel-ausgelassen.json`; die Warteschlange überspringt sie dann. Nennt der Auftrag Aktien, gelten die.
 3. **Recherchieren, je Aktie.** Zuerst die Quellen des Unternehmens: Jahresbericht (Form 10-K), Ergebnis-Mitteilung zum
    Geschäftsjahr, Investor-Relations-Seite; danach große Medien. Mindestens zwei Belege mit Adresse.
+   - **Identität zuerst (Audit 08.12.2026):** Ticker, Firmenname und CIK der Aktiendatei müssen zum Emittenten der Belege
+     passen. Nach Übernahme, Umbenennung oder Tickerwechsel (SUPN: seit 03.11.2026 Indivior unter neuem Namen, nicht mehr
+     Supernus Pharmaceuticals) beschreibt eine alte Datei die falsche Firma: dann neu schreiben oder entfernen. Steht der
+     Ticker in `quant/data/universe/cik-map.json` unter `successionGuard.pending`, erst klären.
    - **Zahlen** (Sparten-Umsatz, Sparten-Gewinn, Umsatzanteile) nur aus Bericht oder Mitteilung des Unternehmens, für das jüngste
      abgeschlossene Geschäftsjahr. Die Summe der Sparten muss zum Konzernumsatz der Aktiendatei passen
      (`discover/data/stocks/US_REAL/<T>.json`, `fundamentals.latest.annual.revenue`); weicht sie um mehr als 2 % ab, die Sparten weglassen.

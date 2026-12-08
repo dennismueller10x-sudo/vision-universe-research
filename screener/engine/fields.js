@@ -50,7 +50,7 @@
     n('exchange', { col: 'ex', group: 'company', kind: 'enum', label: 'Börse', en: 'Exchange', source: 'master',
       desc: 'Primärbörse, an der die Aktie gehandelt wird.', keywords: ['nasdaq', 'nyse', 'exchange'] }),
     n('sector', { col: 'sec', group: 'company', kind: 'enum', label: 'Sektor', en: 'Sector', source: 'classification',
-      desc: 'Sektor, abgeleitet aus dem SIC-Code des Emittenten (Vision-Universe-Zuordnung sic-sector-1.0.0). Kein GICS.', keywords: ['technologie', 'technology', 'branche', 'sector', 'tech'] }),
+      desc: 'Sektor, abgeleitet aus dem SIC-Code des Emittenten (Vision-Universe-Zuordnung sic-sector-1.1.0; Zahlungsdienstleister wie Visa und Mastercard als Finanzen). Kein GICS.', keywords: ['technologie', 'technology', 'branche', 'sector', 'tech'] }),
     n('industry', { col: 'sic2', group: 'company', kind: 'enum', label: 'Branche', en: 'Industry', source: 'classification',
       desc: 'SIC-Hauptgruppe (zweistellig) laut Meldung, z. B. „Elektronik und Halbleiter“.', keywords: ['industry', 'halbleiter', 'software', 'sic'] }),
     n('ipoYear', { col: 'ipo', group: 'company', kind: 'number', unit: 'year', label: 'Erster Handelstag (Jahr)', short: 'Börsengang', en: 'IPO Date', source: 'master', derive: 'year',
