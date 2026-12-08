@@ -741,7 +741,7 @@ function attachFundamentals(stock, model) {
   m.f_marginExpansion3y = v(sig.marginExpansion3y);
   const latest = Fundamentals.latest(model, fopts);
   m.f_roe = latest.derived && isNum(latest.derived.roe) ? latest.derived.roe : null;
-  const g = Unternehmen.ausConsumerBundle(model, { preis: Contract.valueOf(stock.price), preisStatus: Contract.statusOf(stock.price) });
+  const g = Unternehmen.ausConsumerBundle(model, { preis: Contract.valueOf(stock.price), preisStatus: Contract.statusOf(stock.price), veraltet: stale });
   m.f_revenueGrowthTTM = isNum(g.umsatzWachstum) ? g.umsatzWachstum : null;
   /* Bewertung: Kurs x Aktien gegen Umsatz/FCF, Kurs gegen Gewinn je Aktie.
      Basis (TTM oder FY) steht dran; nichts wird gemischt. */
@@ -1878,7 +1878,7 @@ function geschaeftszahlen(stock, secFakten, fundamentalsByTicker) {
   const model = fundamentalsByTicker && fundamentalsByTicker.get(stock.symbol);
   if (model) {
     return Unternehmen.ausConsumerBundle(model, {
-      preis: Contract.valueOf(stock.price), preisStatus: Contract.statusOf(stock.price)
+      preis: Contract.valueOf(stock.price), preisStatus: Contract.statusOf(stock.price), veraltet: Fundamentals.staleness(model)
     });
   }
   const fakten = secFakten.get(stock.symbol);
