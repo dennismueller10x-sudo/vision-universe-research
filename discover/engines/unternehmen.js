@@ -345,12 +345,17 @@
       asOf: model.asOf || null,
       message: null
     };
-    /* Umsatz unplausibel: negativ oder kleiner als ein positiver Gewinn. Bei Banken liefert das SEC-Konzept "Revenues"
-       oft nur einen Teil der Ertraege (BKU: 25 Mio. Umsatz bei 274 Mio. Gewinn, Marge 1 107 %; Audit 08.12.2026,
-       128 Titel). Dann tragen Umsatz, Umsatzwachstum und Marge keine Auskunft; Gewinn und KGV bleiben. */
-    if (umsatz < 0 || (umsatz > 0 && gewinn > umsatz)) {
+    /* Gewinn ueber Umsatz (Audit 08.12.2026, 107 Titel). Bei Finanzfirmen (opt.finanz: SIC 6000-6499, 6700-6797)
+       liefert das SEC-Konzept "Revenues" oft nur einen Teil der Ertraege (BKU: 25 Mio. Umsatz bei 274 Mio. Gewinn,
+       Marge 1 107 %): Umsatz, Umsatzwachstum und Marge tragen keine Auskunft. Sonst ist meist ein Einmalertrag der
+       Grund (BYND Umschuldung, AD Verkauf an T-Mobile): der Umsatz stimmt, nur eine Marge ueber 100 % sagt nichts
+       ueber das Geschaeft. Ein negativer Umsatz ist immer unplausibel. Gewinn und KGV bleiben. */
+    if (umsatz < 0 || (umsatz > 0 && gewinn > umsatz && opt.finanz)) {
       ergebnis.umsatzTTM = null; ergebnis.umsatzWachstum = null; ergebnis.marge = null;
       ergebnis.umsatzStatus = "IMPLAUSIBLE_REVENUE";
+    } else if (umsatz > 0 && gewinn > umsatz) {
+      ergebnis.marge = null;
+      ergebnis.margeStatus = "PROFIT_ABOVE_REVENUE";
     }
     /* Nur wo sie den Grund traegt: Titel mit US-Berichten bleiben Byte fuer
        Byte, wie sie waren. */

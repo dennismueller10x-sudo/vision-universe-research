@@ -43,12 +43,18 @@ test("aktuelles Geschaeftsjahr bleibt unveraendert", () => {
   assert.equal("umsatzStatus" in mit, false, "plausible Titel bleiben Byte fuer Byte");
 });
 
-test("Gewinn ueber Umsatz (BKU): Umsatz, Wachstum und Marge fallen weg, Gewinn und KGV bleiben", () => {
-  const g = U.ausConsumerBundle(modell(2025, 24.75e6, 274e6), { preis: 30, preisStatus: "CALCULATED" });
+test("Gewinn ueber Umsatz bei einer Bank (BKU): Umsatz, Wachstum und Marge fallen weg, Gewinn und KGV bleiben", () => {
+  const g = U.ausConsumerBundle(modell(2025, 24.75e6, 274e6), { preis: 30, preisStatus: "CALCULATED", finanz: true });
   assert.equal(g.status, "CALCULATED");
   assert.equal(g.umsatzStatus, "IMPLAUSIBLE_REVENUE");
   assert.equal(g.umsatzTTM, null); assert.equal(g.umsatzWachstum, null); assert.equal(g.marge, null);
   assert.equal(g.gewinnTTM, 274); assert.equal(g.kgv, 12);
+});
+
+test("Gewinn ueber Umsatz ausserhalb der Finanzbranche (Einmalertrag, BYND): Umsatz bleibt, nur die Marge faellt weg", () => {
+  const g = U.ausConsumerBundle(modell(2025, 300e6, 314e6), { preis: 3, preisStatus: "CALCULATED" });
+  assert.equal(g.umsatzTTM, 300); assert.notEqual(g.umsatzWachstum, null);
+  assert.equal(g.marge, null); assert.equal(g.margeStatus, "PROFIT_ABOVE_REVENUE"); assert.equal("umsatzStatus" in g, false);
 });
 
 test("negativer Umsatz ist unplausibel, Umsatz null bei Verlust bleibt erlaubt", () => {

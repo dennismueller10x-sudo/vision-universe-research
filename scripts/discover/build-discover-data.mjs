@@ -441,6 +441,15 @@ function pickFactorsFile() {
 /* SEC-SIC je Ticker (quant/data/product/sic-peer-taxonomy-v1.json, Erzeuger
    scripts/quant/build-sic-peer-taxonomy.mjs). Fehlt die Datei, bleibt die
    Branche leer - geraten wird nichts. */
+/* Finanzfirmen nach SIC (Banken, Kreditinstitute, Wertpapierhandel, Versicherungen, Holdings; ohne Immobilien und
+   REIT 6798): dort ist ein Gewinn ueber dem SEC-Umsatz ein Zeichen fuer ein unvollstaendiges Umsatzkonzept. */
+let sicIndexCache = null;
+function istFinanzfirma(ticker) {
+  if (!sicIndexCache) sicIndexCache = loadSicIndex();
+  const c = Number(sicIndexCache.get(ticker));
+  return Number.isInteger(c) && ((c >= 6000 && c <= 6499) || (c >= 6700 && c <= 6797));
+}
+
 function loadSicIndex() {
   const map = new Map();
   const pfad = join(root, "quant", "data", "product", "sic-peer-taxonomy-v1.json");
@@ -741,7 +750,7 @@ function attachFundamentals(stock, model) {
   m.f_marginExpansion3y = v(sig.marginExpansion3y);
   const latest = Fundamentals.latest(model, fopts);
   m.f_roe = latest.derived && isNum(latest.derived.roe) ? latest.derived.roe : null;
-  const g = Unternehmen.ausConsumerBundle(model, { preis: Contract.valueOf(stock.price), preisStatus: Contract.statusOf(stock.price), veraltet: stale });
+  const g = Unternehmen.ausConsumerBundle(model, { preis: Contract.valueOf(stock.price), preisStatus: Contract.statusOf(stock.price), veraltet: stale, finanz: istFinanzfirma(stock.symbol) });
   m.f_revenueGrowthTTM = isNum(g.umsatzWachstum) ? g.umsatzWachstum : null;
   /* Bewertung: Kurs x Aktien gegen Umsatz/FCF, Kurs gegen Gewinn je Aktie.
      Basis (TTM oder FY) steht dran; nichts wird gemischt. */
@@ -1878,7 +1887,8 @@ function geschaeftszahlen(stock, secFakten, fundamentalsByTicker) {
   const model = fundamentalsByTicker && fundamentalsByTicker.get(stock.symbol);
   if (model) {
     return Unternehmen.ausConsumerBundle(model, {
-      preis: Contract.valueOf(stock.price), preisStatus: Contract.statusOf(stock.price), veraltet: Fundamentals.staleness(model)
+      preis: Contract.valueOf(stock.price), preisStatus: Contract.statusOf(stock.price), veraltet: Fundamentals.staleness(model),
+      finanz: istFinanzfirma(stock.symbol)
     });
   }
   const fakten = secFakten.get(stock.symbol);
