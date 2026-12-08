@@ -13,7 +13,7 @@
   "HISTORICAL_CHART_AVAILABLE": 5785,
   "TECHNICAL_HISTORY_ELIGIBLE": 5349
  },
- "verzeichnisAusgeschlossen": 432,
+ "verzeichnisAusgeschlossen": 431,
  "technischZuKurz": [
   "AACI",
   "AACO",
@@ -832,6 +832,9 @@
    "CONFIRMED_LISTING_ENDED:TICKER_CHANGE": [
     "ref_JAB"
    ],
+   "CONFIRMED_LISTING_ENDED:TICKER_REUSED": [
+    "ref_ANSS"
+   ],
    "CONFIRMED_NON_EQUITY:DEBT": [
     "ref_GJO",
     "ref_GJT",
@@ -840,9 +843,6 @@
     "ref_TVC",
     "ref_TVE",
     "ref_TWOD"
-   ],
-   "CONFIRMED_NON_EQUITY:ETF": [
-    "ref_ANSS"
    ],
    "DORMANT_LISTING:FROZEN_CLOSE": [
     "ref_AACB",
@@ -1091,11 +1091,9 @@
     "ATLCL",
     "OXLCZ"
    ],
-   "neu": [
-    "ANSS"
-   ],
-   "lesart": "ATLCL und OXLCZ fuehrt das Boersenverzeichnis nach dem Notierungsende nicht mehr; sie bleiben EXCLUDED CONFIRMED_NON_EQUITY:DEBT ueber quant/config/confirmed-non-equity.json. ANSS: das Kuerzel des uebernommenen Ansys traegt heute ein ETF (Leverage Shares 1X Short Anthropic Daily ETF), Verzeichnisbeleg DIRECTORY_NAME:ETF."
+   "neu": [],
+   "lesart": "ATLCL und OXLCZ fuehrt das Boersenverzeichnis nach dem Notierungsende nicht mehr; sie bleiben EXCLUDED CONFIRMED_NON_EQUITY:DEBT ueber quant/config/confirmed-non-equity.json. ANSS (06.12.2026): das Kuerzel des uebernommenen Ansys (SEC-Delisting 17.07.2025) traegt heute ein ETF; die Verzeichniszeile beschreibt ein anderes Papier und bindet nicht mehr an ref_ANSS (apply-exchange-directory.mjs#judgeTickerReuse). Abgang jetzt CONFIRMED_LISTING_ENDED:TICKER_REUSED statt Verzeichnisbeleg."
   }
  },
- "herleitungNote": "Neuabnahme 06.12.2026 (Quant): jede Abweichung zum Stand vom 20.11. je Titel erklaert. Titel 6340 - 555 belegte Abgaenge (Gruende aus eligibility.json, je securityId) + 1 freigegebener Zugang (AETR) = 5786; Charts 6335 - 552 darstellbare Abgaenge + ANT (jetzt mit Reihe) + AETR = 5785; Technik 5700 - 360 technisch bereite Abgaenge + 9 gealtert = 5349 (AETR noch zu kurz); Ablage 7831 + AETR + ANT = 7833; Verzeichnisbelege 433 - ATLCL - OXLCZ (jetzt Register) + ANSS = 432. Geprueft in scripts/quant/tests/test_canonical_market.py (NeuabnahmeTests)."
+ "herleitungNote": "Neuabnahme 06.12.2026 (Quant): jede Abweichung zum Stand vom 20.11. je Titel erklaert. Titel 6340 - 555 belegte Abgaenge (Gruende aus eligibility.json, je securityId) + 1 freigegebener Zugang (AETR) = 5786; Charts 6335 - 552 darstellbare Abgaenge + ANT (jetzt mit Reihe) + AETR = 5785; Technik 5700 - 360 technisch bereite Abgaenge + 9 gealtert = 5349 (AETR noch zu kurz); Ablage 7831 + AETR + ANT = 7833; Verzeichnisbelege 433 - ATLCL - OXLCZ (jetzt Register) = 431 (ANSS seit 06.12. als Ticker-Wiederverwendung CONFIRMED_LISTING_ENDED:TICKER_REUSED, nicht mehr als Verzeichnisbeleg). Geprueft in scripts/quant/tests/test_canonical_market.py (NeuabnahmeTests)."
 }
