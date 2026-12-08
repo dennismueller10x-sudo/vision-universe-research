@@ -73,7 +73,7 @@ function diagramm(g) {
   const label = `${g.titel}${g.einheit ? ` (${g.einheit})` : ""}: ` + g.werte.map(([k, v]) => `${k} ${z(v)}`).join(", ");
   if (g.art === "saeulen") {
     return `<figure class="na-dia na-dia--saeulen" role="img" aria-label="${esc(label)}">${kopf}<div class="na-dia-s">`
-      + g.werte.map(([k, v, hi]) => `<div class="na-dia-sp"><b>${z(v)}</b><i class="${hi ? "hi" : ""}" style="height:${Math.max(3, (Math.abs(v) / max) * 100).toFixed(1)}%"></i><span>${esc(k)}</span></div>`).join("")
+      + g.werte.map(([k, v, hi]) => `<div class="na-dia-sp"><em class="na-dia-spur"><i class="${hi ? "hi" : ""}" style="height:${Math.max(3, (Math.abs(v) / max) * 100).toFixed(1)}%"></i><b style="bottom:${Math.max(3, (Math.abs(v) / max) * 100).toFixed(1)}%">${z(v)}</b></em><span>${esc(k)}</span></div>`).join("")
       + `</div>${fuss}</figure>`;
   }
   return `<figure class="na-dia na-dia--balken" role="img" aria-label="${esc(label)}">${kopf}<div class="na-dia-z">`
