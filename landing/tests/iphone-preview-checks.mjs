@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 // Startseite (Owner 22.11.2026): Marketing-Seite. Oben Claim, Satz, Knopf, Store-Logos und das App-Telefon;
-// darunter die zwölf Bereiche als Kacheln (öffnen ihr Kapitel), Schritte, Geräte, Magazin und Report, News, Filme, Social, Fragen;
+// darunter die dreizehn Bereiche als Kacheln (öffnen ihr Kapitel), Schritte, Geräte, Magazin und Report, News, Filme, Social, Fragen;
 // die Anmeldung am Ende.
 export async function checkIphonePreview(page){
   const viewport=page.viewportSize();
@@ -9,7 +9,7 @@ export async function checkIphonePreview(page){
   const first=await stores.first().boundingBox();assert.ok(first&&first.y<viewport.height*1.2,'Store-Logos im ersten Bildschirm');
   assert.equal(await page.locator('#start a[href="#newsletter"]').count(),1,'Knopf zur Anmeldung im Einstieg');
   assert.equal(await page.locator('#start .hlnews,#start .hlc').count(),0,'keine News im Einstieg');
-  for(const id of ['discover','fundamental','technical','supertrader','vorsorge','screener','atlas','quant','hedgefonds','elliott','portfolios','reports']){
+  for(const id of ['discover','fundamental','technical','supertrader','vorsorge','screener','atlas','quant','hedgefonds','elliott','portfolios','reports','reels']){
     assert.equal(await page.locator('#k-'+id).count(),1,'Kapitel '+id);
     assert.equal(await page.locator(`.vw-tile[data-open="k-${id}"][href="./produkte/${id}/"]`).count(),1,'Kachel '+id);
   }
