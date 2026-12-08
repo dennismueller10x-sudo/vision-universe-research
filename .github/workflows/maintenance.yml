@@ -1041,7 +1041,7 @@ jobs:
           case "${RUNDEN:-1}" in ''|*[!0-9]*) RUNDEN=1;; esac
           if [ "$RUNDEN" -gt 22 ]; then RUNDEN=22; fi
           if [ -z "${TICKERS:-}" ]; then export TICKERS="NVDA,AAPL,SOFI,RKLB,HIMS"; fi
-          node scripts/market/probe-tiingo-24x5.mjs --rounds "$RUNDEN" --every-minutes 15 --ws-seconds 60 --bars-days 3 \
+          node scripts/market/probe-tiingo-24x5.mjs --rounds "$RUNDEN" --every-minutes 15 --ws-seconds 120 --bars-days 4 \
             --out "$RUNNER_TEMP/tiingo-24x5/bericht.json" --summary "$RUNNER_TEMP/tiingo-24x5/zusammenfassung.md"
       - name: Zusammenfassung
         if: always()

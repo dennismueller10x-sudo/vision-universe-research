@@ -117,18 +117,47 @@ async function restRound(tickers, key) {
 
 async function barsCheck(tickers, key, days) {
   const start = new Date(Date.now() - days * 864e5).toISOString().slice(0, 10);
+  const heute = new Date().toISOString().slice(0, 10);
+  const gestern = new Date(Date.now() - 864e5).toISOString().slice(0, 10);
   const res = {};
   for (const t of tickers) {
     const sym = encodeURIComponent(t.toLowerCase());
-    const url = `${BASE}/tiingo/equity/intraday/${sym}/prices?startDate=${start}&resampleFreq=1min&columns=open,high,low,close,volume`;
-    const r = await get(url, key);
-    const rows = Array.isArray(r.body) ? r.body : null;
-    const iex = await get(`${BASE}/iex/${sym}/prices?startDate=${start}&resampleFreq=1min&afterHours=true`, key);
-    res[t] = { startDate: start, status: r.status, error: r.error || (rows ? null : (typeof r.body === "string" ? r.body : JSON.stringify(r.body || null).slice(0, 300))),
-      summary: summarizeBars(rows), sampleNight: rows ? rows.filter((x) => phaseOf(x.date) === "nacht").slice(-3) : [],
-      iex: { status: iex.status, summary: summarizeBars(Array.isArray(iex.body) ? iex.body : null) } };
+    const varianten = {
+      standard: `/tiingo/equity/intraday/${sym}/prices?startDate=${start}&resampleFreq=1min&columns=open,high,low,close,volume`,
+      afterHours: `/tiingo/equity/intraday/${sym}/prices?startDate=${start}&resampleFreq=1min&afterHours=true&columns=open,high,low,close,volume`,
+      heute: `/tiingo/equity/intraday/${sym}/prices?startDate=${heute}&endDate=${heute}&resampleFreq=1min&afterHours=true`,
+      gesternBisHeute: `/tiingo/equity/intraday/${sym}/prices?startDate=${gestern}&endDate=${heute}&resampleFreq=5min&afterHours=true`,
+      iexAfterHours: `/iex/${sym}/prices?startDate=${start}&resampleFreq=1min&afterHours=true`
+    };
+    res[t] = { startDate: start };
+    for (const [name, pfad] of Object.entries(varianten)) {
+      const r = await get(BASE + pfad, key);
+      const rows = Array.isArray(r.body) ? r.body : null;
+      res[t][name] = { status: r.status, error: r.error || (rows ? null : (typeof r.body === "string" ? r.body : JSON.stringify(r.body || null)).slice(0, 300)),
+        summary: summarizeBars(rows), sampleNight: rows ? rows.filter((x) => phaseOf(x.date) === "nacht").slice(-3) : [] };
+    }
+    const liste = await get(`${BASE}/tiingo/equity/intraday?tickers=${sym}`, key);
+    res[t].listEndpoint = { status: liste.status, raw: firstObj(liste.body) || (typeof liste.body === "string" ? liste.body : null) };
   }
   return res;
+}
+
+/** REST in kurzen Abstaenden: bewegt sich der Zeitstempel? */
+async function restPoll(tickers, key, seconds, stepSeconds) {
+  const out = {}; const ende = Date.now() + seconds * 1000;
+  while (Date.now() < ende) {
+    for (const t of tickers) {
+      const a = await get(`${BASE}/tiingo/equity/intraday/${encodeURIComponent(t.toLowerCase())}`, key);
+      const o = firstObj(a.body);
+      const x = out[t] || (out[t] = { polls: 0, distinctTimestamps: [], distinctLast: 0, _last: new Set() });
+      x.polls++;
+      if (o && o.timestamp && !x.distinctTimestamps.includes(o.timestamp)) x.distinctTimestamps.push(o.timestamp);
+      if (o) x._last.add(String(o.tngoLast) + "/" + String(o.lqBidPrice) + "/" + String(o.lqAskPrice));
+    }
+    await new Promise((r) => setTimeout(r, stepSeconds * 1000));
+  }
+  for (const t of Object.keys(out)) { out[t].distinctLast = out[t]._last.size; delete out[t]._last; out[t].distinctTimestamps = out[t].distinctTimestamps.slice(-10); }
+  return out;
 }
 
 function wsRound(tickers, key, seconds, thresholdLevel) {
@@ -195,15 +224,21 @@ function summaryMd(report) {
     if (r.ws) L.push(`WS: offen=${r.ws.opened}, gesamt=${r.ws.total}, Typen=${JSON.stringify(r.ws.byMessageType)}, Fehler=${r.ws.error || "–"}, Antwort=${JSON.stringify(r.ws.subscribeReply && r.ws.subscribeReply.response || null)}`);
   }
   if (report.bars) {
-    L.push("\n**1-Min-Kerzen 24x5 je Phase (ET)** – zum Vergleich IEX afterHours");
-    L.push("| Ticker | HTTP | gesamt | nacht | vorboerse | haupt | nachboerse | letzte Nachtkerze | IEX gesamt/je Phase |");
-    L.push("|---|---|---|---|---|---|---|---|---|");
+    L.push("\n**Kerzen je Variante und Phase (ET)**");
+    L.push("| Ticker | Variante | HTTP | gesamt | nacht | vorboerse | haupt | nachboerse | erste | letzte | Fehler |");
+    L.push("|---|---|---|---|---|---|---|---|---|---|---|");
     for (const t of report.tickers) {
-      const b = report.bars[t] || {}, s = b.summary || {};
-      L.push(`| ${t} | ${b.status} | ${s.total ?? 0} | ${s.byPhase?.nacht || 0} | ${s.byPhase?.vorboerse || 0} | ${s.byPhase?.haupt || 0} | ${s.byPhase?.nachboerse || 0} | ${s.lastByPhase?.nacht || "–"} | ${b.iex?.summary?.total ?? 0} ${JSON.stringify(b.iex?.summary?.byPhase || {})} |`);
+      const b = report.bars[t] || {};
+      for (const v of ["standard", "afterHours", "heute", "gesternBisHeute", "iexAfterHours"]) {
+        const x = b[v] || {}, s = x.summary || {};
+        L.push(`| ${t} | ${v} | ${x.status} | ${s.total ?? 0} | ${s.byPhase?.nacht || 0} | ${s.byPhase?.vorboerse || 0} | ${s.byPhase?.haupt || 0} | ${s.byPhase?.nachboerse || 0} | ${s.firstTs || "–"} | ${s.lastTs || "–"} | ${x.error ? String(x.error).slice(0, 80) : "–"} |`);
+      }
+      L.push(`| ${t} | Liste ?tickers= | ${b.listEndpoint?.status} | ts ${b.listEndpoint?.raw?.timestamp || "–"} |||||||| `);
     }
-    const felder = report.tickers.map((t) => report.bars[t]?.summary?.fields?.join(",")).find(Boolean);
-    if (felder) L.push(`Felder Kerzen: ${felder}`);
+  }
+  for (const r of report.rounds) {
+    if (r.poll) L.push(`\nREST-Abfrage alle 10 s (${r.at}): ` + report.tickers.map((t) => `${t}: ${r.poll[t]?.polls} Abfragen, ${r.poll[t]?.distinctTimestamps.length} Zeitstempel, ${r.poll[t]?.distinctLast} Kursstaende`).join("; "));
+    if (r.ws5) L.push(`WS Stufe 5: offen=${r.ws5.opened}, gesamt=${r.ws5.total}, Typen=${JSON.stringify(r.ws5.byMessageType)}, Antwort=${JSON.stringify(r.ws5.subscribeReply && r.ws5.subscribeReply.response || null)}`);
   }
   const f = report.rounds[0] && report.tickers.map((t) => report.rounds[0].rest[t]?.rest24?.fields?.join(",")).find(Boolean);
   if (f) L.push(`Felder REST 24x5: ${f}`);
@@ -229,8 +264,8 @@ async function main() {
   for (let i = 0; i < rounds; i++) {
     const at = new Date().toISOString();
     const rest = await restRound(tickers, key);
-    const ws = wsSeconds > 0 ? await wsRound(tickers, key, wsSeconds, 6) : null;
-    report.rounds.push({ at, phase: phaseOf(at), rest, ws });
+    const [ws, ws5, poll] = wsSeconds > 0 ? await Promise.all([wsRound(tickers, key, wsSeconds, 6), wsRound(tickers, key, Math.min(wsSeconds, 30), 5), restPoll(tickers, key, wsSeconds, 10)]) : [null, null, null];
+    report.rounds.push({ at, phase: phaseOf(at), rest, ws, ws5, poll });
     const kurz = tickers.map((t) => `${t}:24x5=${rest[t].rest24.status}/${rest[t].rest24.ageSeconds}s iex=${rest[t].restIex.ageSeconds}s ws=${ws ? (ws.byTicker[t]?.count || 0) : "-"}`).join(" ");
     console.log(`[${at} ${phaseOf(at)}] ${kurz}`);
     save();
