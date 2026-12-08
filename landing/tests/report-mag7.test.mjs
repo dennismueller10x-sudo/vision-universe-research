@@ -33,13 +33,18 @@ test('RM-3: kein Kursziel, keine Empfehlungsworte (docs/legal/WORTWAHL.md)', () 
   }
 });
 
-test('RM-4: bis zur Freigabe noindex und nicht in der Sitemap', () => {
+test('RM-4: Sichtbarkeit hängt am Schalter oeffentlich (index nur in Produktion, Sitemap, Hinweis auf /report/)', () => {
   for (const s of seiten) assert.match(s.html, /<meta name="robots" content="noindex, nofollow">/);
-  if (!oeffentlich) {
-    const build = readFileSync(resolve(landing, 'scripts/build.mjs'), 'utf8');
-    assert.match(build, /production && report\.oeffentlich/);
-    assert.match(build, /report\.oeffentlich\?report\.seiten:\[\]/);
-  }
+  const build = readFileSync(resolve(landing, 'scripts/build.mjs'), 'utf8');
+  assert.match(build, /production && report\.oeffentlich/);
+  assert.match(build, /report\.oeffentlich\?report\.seiten:\[\]/);
+  assert.match(build, /report\/index\.html'&&report\.oeffentlich/);
+  assert.equal(typeof oeffentlich, 'boolean');
+});
+
+test('RM-7: alle sieben Firmen haben einen Report mit eigenem Teilen-Bild', () => {
+  assert.equal(Object.keys(ctx.reports).length, 7);
+  for (const s of seiten) assert.match(s.html, /og:image" content="https:\/\/www\.visionuniverse\.de\/assets\/share\/report-magnificent-7/, s.pfad);
 });
 
 test('RM-5: jedes Bild existiert, Fotos mit Bildnachweis', () => {
