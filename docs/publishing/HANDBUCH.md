@@ -291,6 +291,14 @@ einfrieren mit `node landing/scripts/indizes-daten.mjs` (schreibt `ratgeber-inha
 `ratgeber-inhalt/indizes-texte.json`; die Seiten entstehen im Bau (`indexArtikel` in `landing/scripts/ratgeber.mjs`).
 Keine Kurse auf diesen Seiten (Lizenz der Kursdaten für öffentliche Anzeige ungeprüft).
 
+**Aktienreport im Web: Magnificent 7** (Owner 07.12.2026: wie der PDF-Report zu Take-Two, aber als Seite zum Durchklicken,
+öffentlich, für Google). Startseite `/report/magnificent-7/` mit Vergleich der sieben (Rangliste je Kennzahl, Kursverlauf als
+Index), je Firma `/report/magnificent-7/<slug>/` mit zwölf Kapiteln. Bau: `landing/scripts/report-mag7.mjs` (in `build.mjs`),
+Inhalt `landing/report-inhalt/mag7/` (`start.json`, `<ticker>.json` mit Platzhaltern wie `{{NVDA.kgv|d1}}`), Zahlen
+`daten.json` aus `node landing/scripts/mag7-daten.mjs` (Kennzahlen zum letzten gemeinsamen Handelstag wie im Ratgeber,
+zehn Jahre SEC-Zahlen, KGV je Geschäftsjahr, 13F). Monatlich mit dem Ratgeber neu einfrieren; Quartalsfakten (8-K) von Hand.
+Öffentlich seit 08.12.2026 (Owner: alle sieben, „direkt live“): `"oeffentlich": true` in `start.json` schaltet index/follow, Sitemap und den Hinweis auf `/report/` ein. Kapitel je Firma u. a. Steckbrief, Produkte (Reiter), Was auszeichnet, Wettbewerb, Wusstest du (Karten), Galerie, Zeitreise-Rechner; Bilder unter `landing/web/img/report/mag7/` (Presse der Firmen oder Wikimedia Commons mit Urheber und Lizenz im Bildnachweis), Teilen-Bilder mit `node landing/scripts/share-images.mjs --nur-report`. Test `landing/tests/report-mag7.test.mjs`.
+
 **Alte Shop-Adressen** (24.11.2026): Der frühere Shopify-Shop lief unter derselben Domain. Seine Adressen (`/pages/*`,
 `/products/*`, `/collections/*`, `/blogs/*`, `/cart`, `/account`, `/search`) leitet `_redirects` dauerhaft (301) auf die
 neuen Seiten um (`ALTE_SHOP_ADRESSEN` in `landing/scripts/build.mjs`); alle anderen unbekannten Adressen bekommen
