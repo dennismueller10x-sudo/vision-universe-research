@@ -63,7 +63,7 @@ export function phaseOf(iso) {
 }
 
 export function summarizeBars(rows) {
-  const out = { total: 0, byPhase: {}, lastByPhase: {}, firstTs: null, lastTs: null, fields: [] };
+  const out = { total: 0, byPhase: {}, lastByPhase: {}, byHourEt: {}, byWeekdayHourEt: {}, firstTs: null, lastTs: null, fields: [] };
   if (!Array.isArray(rows)) return out;
   out.total = rows.length;
   out.fields = rows.length ? Object.keys(rows[0]).sort() : [];
@@ -71,6 +71,12 @@ export function summarizeBars(rows) {
     const ts = String(r.date || "");
     const ph = phaseOf(ts);
     out.byPhase[ph] = (out.byPhase[ph] || 0) + 1;
+    const c = nyClock(ts);
+    if (c) {
+      const h = String(Math.floor(c.minutes / 60)).padStart(2, "0");
+      out.byHourEt[h] = (out.byHourEt[h] || 0) + 1;
+      const k = c.date + " " + h; out.byWeekdayHourEt[k] = (out.byWeekdayHourEt[k] || 0) + 1;
+    }
     if (!out.lastByPhase[ph] || ts > out.lastByPhase[ph]) out.lastByPhase[ph] = ts;
     if (!out.firstTs || ts < out.firstTs) out.firstTs = ts;
     if (!out.lastTs || ts > out.lastTs) out.lastTs = ts;
