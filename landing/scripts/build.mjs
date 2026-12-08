@@ -152,8 +152,11 @@ export async function build({output = resolve(root,'dist'), config = {}, product
   html=mitStrukturiertenDaten('index.html',html);
   await writeFile(resolve(output,'index.html'),html);
   const llmsSeiten=[{pfad:'index.html',html}];
+  const report=reportSeiten();
   for(const path of [...SITE_PAGES,...mbPages,...newsPages]){
     let page=await readFile(resolve(output,path),'utf8');
+    // /report/: Hinweis auf den Aktienreport im Web (Magnificent 7), sobald er freigegeben ist.
+    if(path==='report/index.html'&&report.oeffentlich)page=page.replace('<section class="full pvabout">',report.teaser('../')+'<section class="full pvabout">');
     if(path==='start/index.html')page=formState(page);
     // Der Sync-Lauf („Integrate shared navigation on new pages“) fügt die research-Navigation in neue Seiten ein. Auf www gibt
     // es /assets/site-navigation.* nicht (404); die Story-Seiten haben ihr eigenes Menü. Wie bei index.html hier entfernen.
@@ -174,7 +177,6 @@ export async function build({output = resolve(root,'dist'), config = {}, product
   }
   // Aktienreport im Web: Magnificent 7 (scripts/report-mag7.mjs). Für Suchmaschinen erst nach Owner-Freigabe
   // ("oeffentlich": true in landing/report-inhalt/mag7/start.json), bis dahin noindex und nicht in der Sitemap.
-  const report=reportSeiten();
   for(const r of report.seiten){
     let page=r.html.replace('<head>','<head>\n  <meta http-equiv="Content-Security-Policy" content="'+esc(csp)+'">\n  <meta name="referrer" content="no-referrer">');
     if (production && report.oeffentlich) page = page.replace('content="noindex, nofollow"','content="index, follow"');

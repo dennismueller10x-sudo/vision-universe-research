@@ -182,7 +182,8 @@ function startSeite(ctx) {
     hasPart: daten.firmen.filter((f) => reports[f.ticker]).map((f) => ({'@type': 'Article', headline: reports[f.ticker].titel, url: `${SITE}/report/magnificent-7/${f.slug}/`}))},
   {'@type': 'FAQPage', mainEntity: s.faq.map((f) => ({'@type': 'Question', name: f.f, acceptedAnswer: {'@type': 'Answer', text: strip(f.a)}}))},
   ldKrumen([['Vision Universe', `${SITE}/`], ['Aktienreport', `${SITE}/report/`], ['Magnificent 7', url]])];
-  return {pfad, stand: daten.stand, html: seite({pfad, titel: `${s.titel} · Vision Universe`, beschreibung: s.beschreibung, ld, body, newsHtml: ctx.newsHtml, aktiv: 'report', kopf: KOPF(pre)})};
+  return {pfad, stand: daten.stand, html: seite({pfad, titel: `${s.titel} · Vision Universe`, beschreibung: s.beschreibung, ld, body, newsHtml: ctx.newsHtml, aktiv: 'report', kopf: KOPF(pre),
+    bild: existsSync(resolve(root, teilDatei(pfad))) ? `${SITE}/${teilDatei(pfad)}` : `${SITE}/web/img/report/mag7/${(s.bilder || [])[0]?.src || 'nvidia-vera-rubin-racks.jpg'}`})};
 }
 
 function firmenSeite(f, roh, ctx) {
@@ -249,13 +250,24 @@ ${kap.join('\n')}
   {'@type': 'FAQPage', mainEntity: a.faq.map((x) => ({'@type': 'Question', name: x.f, acceptedAnswer: {'@type': 'Answer', text: strip(x.a)}}))},
   ldKrumen([['Vision Universe', `${SITE}/`], ['Aktienreport', `${SITE}/report/`], ['Magnificent 7', `${SITE}/report/magnificent-7/`], [f.name, url]])];
   return {pfad, stand: daten.stand, html: seite({pfad, titel: `${a.titel} · Vision Universe`, beschreibung: a.beschreibung, ld, body, newsHtml: ctx.newsHtml, aktiv: 'report', kopf: KOPF(pre),
-    bild: `${SITE}/web/img/report/mag7/${a.aufmacher.src}`})};
+    bild: existsSync(resolve(root, teilDatei(pfad))) ? `${SITE}/${teilDatei(pfad)}` : `${SITE}/web/img/report/mag7/${a.aufmacher.src}`})};
+}
+
+// Teilen-Bilder (scripts/share-images.mjs --nur-report): je Seite assets/share/report-magnificent-7[-<slug>].jpg mit Titelfoto.
+const CHART = '<path d="M4 19h16"/><path d="M7 16V10"/><path d="M12 16V6"/><path d="M17 16v-4"/>';
+export const teilDatei = (pfad) => `assets/share/${pfad.replace(/\/index\.html$/, '').replace(/\//g, '-')}.jpg`;
+export function reportKarten(base = root) {
+  const ctx = laden(base), s = ctx.start;
+  return [{schluessel: 'report-magnificent-7', icon: CHART, bereich: 'Aktienreport · Magnificent 7', h1: s.h1, satz: s.untertitel, foto: `web/img/report/mag7/${(s.bilder || [])[0]?.src || 'nvidia-vera-rubin-racks.jpg'}`},
+    ...ctx.daten.firmen.filter((f) => ctx.reports[f.ticker]).map((f) => { const a = ctx.reports[f.ticker]; return {schluessel: `report-magnificent-7-${f.slug}`, icon: CHART, bereich: `Aktienreport · ${f.name}`, h1: a.h1, satz: a.untertitel, foto: `web/img/report/mag7/${a.aufmacher.src}`}; })];
 }
 
 export function reportSeiten(base = root) {
   const ctx = {...laden(base), newsHtml: readFileSync(resolve(base, 'news/index.html'), 'utf8')};
   const seiten = [startSeite(ctx), ...ctx.daten.firmen.filter((f) => ctx.reports[f.ticker]).map((f) => firmenSeite(f, ctx.reports[f.ticker], ctx))];
-  return {seiten, oeffentlich: ctx.start.oeffentlich === true, ctx};
+  // Block für /report/ (landing/report/index.html, eingefügt in build.mjs): die sieben als Leiste mit Link.
+  const teaser = (pre) => `<section class="full mr7"><a class="mr7-k" href="${pre}report/magnificent-7/"><span class="mr7-t">Neu · kostenlos im Web</span><b>Magnificent 7: <mark>sieben Reports zum Durchklicken.</mark></b><span class="mr7-s">${ctx.daten.firmen.map((f) => `<i style="background:${FARBE[f.ticker]}"></i>${esc(f.name)}`).join(' ')}</span><span class="mr7-l">Zum Report →</span></a></section>`;
+  return {seiten, oeffentlich: ctx.start.oeffentlich === true, ctx, teaser};
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
