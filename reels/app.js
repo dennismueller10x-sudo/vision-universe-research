@@ -1,4 +1,4 @@
-/* Produktbereich Reels (/reels/, Owner 07.12.2026): Musterbeispiele aus den recherchierten Inhaltsdateien
+/* Produktbereich Reels (/reels/, Owner 07.12.2026): Beispiele aus den recherchierten Inhaltsdateien
    (aktie/reel-content/<T>.json), Zähler und Kürzelsuche aus dem Verzeichnis (aktie/reel-content/index.json).
    Die Seite rechnet nichts und bewertet nichts; abgespielt wird auf der Aktienseite /aktie/#/<T>/reel. */
 (function (root, factory) {
@@ -17,7 +17,7 @@
   function href(t) { return "/aktie/#/" + encodeURIComponent(t) + "/reel"; }
   function kuerzel(q) { var t = String(q || "").trim().toUpperCase().replace(/\./g, "-"); return /^[A-Z][A-Z0-9-]{0,9}$/.test(t) ? t : null; }
 
-  /* Karte eines Musterbeispiels: Titelbild des Reels (Kürzel, Name, Hook) und die Geldquellen als Balken. */
+  /* Karte eines Beispiels: Titelbild des Reels (Kürzel, Name, Hook) und die Geldquellen als Balken. */
   function card(c, name) {
     var R = root.VUReel, q = c.geldquellen && c.geldquellen.items ? c.geldquellen.items.slice().sort(function (a, b) { return b.anteil - a.anteil; }) : [];
     var bar = q.map(function (s, i) { return '<i class="rl-s' + Math.min(i, 3) + '" style="flex:' + s.anteil + '"></i>'; }).join("");
@@ -26,7 +26,7 @@
     }).join("");
     return '<a class="rl-card" href="' + href(c.ticker) + '">' +
       '<span class="rl-top"><span class="rl-tk">' + esc(c.ticker) + '</span><span class="rl-play" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5l11 7-11 7z"/></svg></span></span>' +
-      '<span class="rl-kind">Tiefenanalyse · Reel</span><b class="rl-name">' + esc(name) + "</b>" +
+      '<span class="rl-kind">Reel</span><b class="rl-name">' + esc(name) + "</b>" +
       '<span class="rl-hook">' + mark(c.hook) + "</span>" +
       (q.length ? '<span class="rl-geld"><span class="rl-gl">Woher das Geld kommt' + (c.geldquellen.gj ? " · GJ " + esc(c.geldquellen.gj) : "") + '</span><span class="rl-bar">' + bar + '</span><ul>' + legend + "</ul></span>" : "") +
       '<span class="rl-go">Reel abspielen</span></a>';

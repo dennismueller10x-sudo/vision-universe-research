@@ -1,7 +1,7 @@
 /* =========================================================================
    VISION UNIVERSE — aktie/reel.js        Das Unternehmens-Reel der Aktienseite
 
-   Owner 06.12.2026: jede Aktie bekommt eine Tiefenanalyse zum Durchtippen
+   Owner 06.12.2026: jede Aktie bekommt ein Reel zum Durchtippen
    (Story-Ablauf wie ein Reel, Icons, Bewegung, Schätzfrage, Firmenkarte).
 
    Zwei Schichten:
@@ -335,7 +335,7 @@
         var p = FLOAT[i];
         return '<div class="vr-fl vr-pop" style="left:' + p[0] + "%;top:" + p[1] + "%;--d:" + (0.05 + i * 0.15) + 's"><div class="vr-fl-t vr-c-' + p[4] + '" style="width:' + p[2] + "px;height:" + p[2] + "px;rotate:" + p[3] + "deg;animation-delay:" + (i * 0.4) + 's">' + svg(ic, Math.round(p[2] * 0.46)) + "</div></div>";
       }).join("") + "</div>" +
-        "<div" + a(0.5, "vr-kick vr-acc") + ">" + (s.deep ? "Tiefenanalyse" : "Kurzporträt") + " · Reel</div>" +
+        "<div" + a(0.5, "vr-kick vr-acc") + ">" + (s.deep ? "Reel" : "Kurzporträt · Reel") + "</div>" +
         '<h2 class="vr-a vr-giant" style="--d:.65s;font-size:' + sizeBy(s.title.length, [[7, 84], [10, 66], [14, 50], [99, 40]]) + 'px">' + esc(s.title) + "</h2>" +
         (s.hook ? '<p class="vr-a vr-hook" style="--d:.9s;font-size:' + sizeBy(s.hook.length, [[50, 27], [75, 23], [999, 20]]) + 'px">' + mark(s.hook) + "</p>" : "");
     },
