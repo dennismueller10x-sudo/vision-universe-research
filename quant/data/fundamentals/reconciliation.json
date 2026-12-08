@@ -49,12 +49,12 @@
     "acceptedMarketDataState": {
       "status": "CANONICAL_PER_INSTRUMENT",
       "owner": "R2-/Marktdaten-Workstream",
-      "sourceRunId": "47615715978",
+      "sourceRunId": "48002110986",
       "provenance": "quant/data/market/history/CANONICAL_SOURCE.json",
       "accepted": {
-        "PRODUCT_TITLES": 5786,
+        "PRODUCT_TITLES": 5785,
         "R2_SERIES_AVAILABLE": 7833,
-        "HISTORICAL_CHART_AVAILABLE": 5785,
+        "HISTORICAL_CHART_AVAILABLE": 5784,
         "HISTORICAL_CHART_AVAILABLE_PERCENT": 99.96,
         "TECHNICAL_HISTORY_ELIGIBLE": 5349,
         "TECHNICAL_HISTORY_ELIGIBLE_PERCENT": 84.42
@@ -65,23 +65,12 @@
         "PRODUCT_TITLES": 5785
       },
       "delta": {
-        "HISTORICAL_CHART_AVAILABLE": -1,
+        "HISTORICAL_CHART_AVAILABLE": 0,
         "TECHNICAL_HISTORY_ELIGIBLE": 0
       },
       "reconciled": true,
       "explanation": null,
-      "explainedDelta": {
-        "class": "APPROVED_UNIVERSE_EXIT",
-        "count": 1,
-        "members": [
-          "ref_WTIB"
-        ],
-        "additions": [],
-        "reasons": [
-          "CONFIRMED_NON_EQUITY:ETF"
-        ],
-        "text": "1 belegte Abgaenge seit der Abnahme (CONFIRMED_NON_EQUITY:ETF) automatisch angenommen; die naechste Deckungsmessung (pipeline-weekly, Teil deckung) nimmt den neuen Umfang in den Stand auf."
-      },
+      "explainedDelta": null,
       "note": "R2_SERIES_AVAILABLE (7.802) zaehlt gegen den WERTPAPIERSTAMM (7.803), nicht gegen das Produktuniversum (7.004) - es ist die Ablagedeckung und keine Produktkennzahl. Sie wird hier gefuehrt und NICHT in die Schnittmengen gerechnet.",
       "evidenceSources": [
         {
@@ -401,5 +390,5 @@
       }
     }
   },
-  "generatedAtUtc": "2026-12-08T06:29:08+00:00"
+  "generatedAtUtc": "2026-12-08T07:08:37+00:00"
 }
