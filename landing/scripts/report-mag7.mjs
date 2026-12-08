@@ -160,16 +160,19 @@ function teilNav(ctx, pre, aktiv) {
 function startSeite(ctx) {
   const {daten, start, reports} = ctx, pfad = 'report/magnificent-7/index.html', pre = '../../', url = `${SITE}/report/magnificent-7/`;
   const s = tief(start, ctx);
+  // Logos statt Fotos (Owner 08.12.2026): Logo-Wand im Kopf, Karten mit großem Logo. Logos: Wikimedia Commons (gemeinfrei/Wortmarke).
+  // Bildmarken (Apple, Tesla) sind hoch statt breit und dürfen die ganze Höhe nutzen.
+  const logo = (f) => `<img class="mr-logo${['AAPL', 'TSLA'].includes(f.ticker) ? ' hoch' : ''}" src="${IMG(pre)}logo-${f.slug}.svg" alt="${esc(f.name)}" loading="lazy">`;
   const kacheln = daten.firmen.map((f, i) => {
     const k = f.kennzahlen, da = reports[f.ticker];
-    const inhalt = `<span class="mr-t-top"><i style="background:${FARBE[f.ticker]}"></i><span>${i + 1} / 7</span>${da ? '<em class="da">Report lesen</em>' : '<em>bald</em>'}</span><b>${esc(f.name)}</b><span class="mr-t-w">${FORMATE.bio2(k.marktwertUSD)}</span><span class="mr-t-z">Börsenwert · KGV ${zahl(k.kgv, 1)} · 12 Monate ${FORMATE.spct0(k.rendite12m)}</span>`;
-    if (da && reports[f.ticker].aufmacher) return `<a class="mr-tile mit-bild" href="${pre}report/magnificent-7/${f.slug}/"><img src="${IMG(pre)}${reports[f.ticker].aufmacher.src}" alt="" loading="lazy" width="1600" height="900">${inhalt}</a>`;
-    return da ? `<a class="mr-tile" href="${pre}report/magnificent-7/${f.slug}/">${inhalt}</a>` : `<div class="mr-tile bald">${inhalt}</div>`;
-  }).join('');
+    const inhalt = `<span class="mr-t-top"><span>${i + 1} / 7</span>${da ? '' : '<em>bald</em>'}</span><span class="mr-t-logo">${logo(f)}</span><span class="mr-t-w">${FORMATE.bio2(k.marktwertUSD)}<small>Börsenwert</small></span><span class="mr-t-z"><span>KGV ${zahl(k.kgv, k.kgv >= 100 ? 0 : 1)}</span><span class="${k.rendite12m < 0 ? 'minus' : 'plus'}">${FORMATE.spct0(k.rendite12m)} in 12 Mon.</span></span>${da ? '<span class="mr-t-go">Report lesen <i aria-hidden="true">→</i></span>' : ''}`;
+    return da ? `<a class="mr-tile mr-tile-logo" style="--c:${FARBE[f.ticker]}" href="${pre}report/magnificent-7/${f.slug}/" aria-label="Report ${esc(f.name)}">${inhalt}</a>` : `<div class="mr-tile mr-tile-logo bald">${inhalt}</div>`;
+  }).join('') + `<a class="mr-tile mr-tile-alle" href="#vergleich"><span class="mr-t-top"><span>Alle sieben</span></span><b>Im direkten Vergleich</b><span class="mr-t-go">Zur Rangliste <i aria-hidden="true">→</i></span></a>`;
+  const wand = `<div class="mr-wand" aria-label="Die sieben Firmen">${daten.firmen.map((f) => reports[f.ticker] ? `<a href="${pre}report/magnificent-7/${f.slug}/" style="--c:${FARBE[f.ticker]}">${logo(f)}</a>` : `<span>${logo(f)}</span>`).join('')}</div>`;
   const body = `<div class="mr">
 <section class="mr-held mr-held-start"><div class="w">${krumen(pre, [['Aktienreport', `${pre}report/`], ['Magnificent 7', null]])}
 <div class="mr-held-g"><div><p class="mr-reihe">Aktienreport · Spezial · Stand ${FORMATE.datum(daten.stand)}</p><h1>${s.h1}</h1><p class="mr-sub">${esc(s.untertitel)}</p></div>
-<figure class="mr-mosaik">${(s.bilder || []).map((b, i) => `<img src="${IMG(pre)}${b.src}" alt="${esc(b.alt)}" width="1600" height="900"${i ? ' loading="lazy"' : ' fetchpriority="high"'}>`).join('')}<figcaption>Bilder: ${[...new Set((s.bilder || []).map((b) => b.quelle))].map(esc).join(', ')}</figcaption></figure></div>
+${wand}</div>
 <div class="mr-summe"><div><b>${FORMATE.bio1(wert(ctx, 'summe.marktwertUSD'))}</b><span>zusammen wert</span></div><div><b>${FORMATE.bio2(wert(ctx, 'summe.umsatzUSD'))}</b><span>Umsatz in zwölf Monaten</span></div><div><b>${FORMATE.mrd0(wert(ctx, 'summe.gewinnUSD'))}</b><span>Gewinn in zwölf Monaten</span></div>${wert(ctx, 'anteil.sp500') ? `<div><b>${FORMATE.pct0(wert(ctx, 'anteil.sp500'))}</b><span>vom S&amp;P 500</span></div>` : ''}</div></div></section>
 <section class="mr-k" id="die-sieben"><div class="w"><p class="mr-kick"><span>01</span>Die sieben</p><h2>Je Firma ein eigener Report.</h2><div class="mr-tiles">${kacheln}</div></div></section>
 <section class="mr-k dunkel" id="vergleich"><div class="w"><p class="mr-kick"><span>02</span>Vergleich</p><h2>Wer ist am größten, wer am teuersten?</h2><p class="mr-lead">Tippe auf eine Kennzahl. Die Balken sortieren sich neu.</p>${rangliste(ctx)}</div></section>
@@ -183,7 +186,7 @@ function startSeite(ctx) {
   {'@type': 'FAQPage', mainEntity: s.faq.map((f) => ({'@type': 'Question', name: f.f, acceptedAnswer: {'@type': 'Answer', text: strip(f.a)}}))},
   ldKrumen([['Vision Universe', `${SITE}/`], ['Aktienreport', `${SITE}/report/`], ['Magnificent 7', url]])];
   return {pfad, stand: daten.stand, html: seite({pfad, titel: `${s.titel} · Vision Universe`, beschreibung: s.beschreibung, ld, body, newsHtml: ctx.newsHtml, aktiv: 'report', kopf: KOPF(pre),
-    bild: existsSync(resolve(root, teilDatei(pfad))) ? `${SITE}/${teilDatei(pfad)}` : `${SITE}/web/img/report/mag7/${(s.bilder || [])[0]?.src || 'nvidia-vera-rubin-racks.jpg'}`})};
+    bild: existsSync(resolve(root, teilDatei(pfad))) ? `${SITE}/${teilDatei(pfad)}` : `${SITE}/web/img/report/mag7/mag7-logos-hoch.jpg`})};
 }
 
 function firmenSeite(f, roh, ctx) {
@@ -258,7 +261,7 @@ const CHART = '<path d="M4 19h16"/><path d="M7 16V10"/><path d="M12 16V6"/><path
 export const teilDatei = (pfad) => `assets/share/${pfad.replace(/\/index\.html$/, '').replace(/\//g, '-')}.jpg`;
 export function reportKarten(base = root) {
   const ctx = laden(base), s = ctx.start;
-  return [{schluessel: 'report-magnificent-7', icon: CHART, bereich: 'Aktienreport · Magnificent 7', h1: s.h1, satz: s.untertitel, foto: `web/img/report/mag7/${(s.bilder || [])[0]?.src || 'nvidia-vera-rubin-racks.jpg'}`},
+  return [{schluessel: 'report-magnificent-7', icon: CHART, bereich: 'Aktienreport · Magnificent 7', h1: s.h1, satz: s.untertitel, foto: 'web/img/report/mag7/mag7-logos-hoch.jpg'},
     ...ctx.daten.firmen.filter((f) => ctx.reports[f.ticker]).map((f) => { const a = ctx.reports[f.ticker]; return {schluessel: `report-magnificent-7-${f.slug}`, icon: CHART, bereich: `Aktienreport · ${f.name}`, h1: a.h1, satz: a.untertitel, foto: `web/img/report/mag7/${a.aufmacher.src}`}; })];
 }
 
