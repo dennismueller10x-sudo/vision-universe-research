@@ -1,17 +1,17 @@
 {
  "schema": 1,
- "asOf": "2026-12-08T08:58:03.935Z",
- "reportAsOf": "2026-12-08T07:05:44Z",
+ "asOf": "2026-12-08T12:58:07.637Z",
+ "reportAsOf": "2026-12-08T12:17:48Z",
  "status": "WARNING",
  "refreshBasis": "BACKLOG_RATIO_FULL_SCOPE",
  "refreshSLO": "WARNING",
  "backlogSLO": "WARNING",
- "backlogRatio": 0.113,
+ "backlogRatio": 0.11,
  "backlogBasis": "AVAILABLE_SOURCES_EXCL_BLOCKED_BY_OPERATOR",
- "backlogRatioRaw": 0.098,
- "dueOverSevenDays": 516,
+ "backlogRatioRaw": 0.096,
+ "dueOverSevenDays": 506,
  "eligibleSources": 5251,
- "dueOverSevenDaysAvailable": 458,
+ "dueOverSevenDaysAvailable": 448,
  "eligibleSourcesAvailable": 4065,
  "dueOverSevenDaysBlocked": 58,
  "blockedByOperator": {
@@ -27,7 +27,7 @@
  "freezeSLO": "HEALTHY",
  "rollbackFreeze": {
   "state": "VALID",
-  "hoursToExpiry": 140.3,
+  "hoursToExpiry": 136.3,
   "expiresAt": "2026-12-14T05:12:33.000Z"
  },
  "statusDrivers": [
@@ -38,21 +38,21 @@
  "blockedByOperatorSLO": "WARNING",
  "blockedByOperatorState": "MEASURED",
  "blockedByOperatorAsOf": "2026-12-08T03:55:53.915Z",
- "pythonRuntimeSeconds": 1099.409,
+ "pythonRuntimeSeconds": 1101.734,
  "runtimeSLO": "HEALTHY",
  "newsLaneSLO": "HEALTHY",
  "secLaneSLO": "HEALTHY",
  "robotsRun": {
-  "failed": 52,
-  "checked": 150,
-  "share": 0.3467,
+  "failed": 0,
+  "checked": 130,
+  "share": 0,
   "basis": "ROBOTS_TEMPORARY_FAILURE_OF_CHECKED_SOURCES_IN_RUN"
  },
  "robotsRolling3": {
   "runs": 3,
   "failed": 52,
-  "checked": 374,
-  "share": 0.139,
+  "checked": 390,
+  "share": 0.1333,
   "slo": "HEALTHY"
  },
  "history": [
@@ -708,6 +708,23 @@
    "robotsFailed": 52,
    "robotsChecked": 150,
    "robotsShare": 0.3467
+  },
+  {
+   "asOf": "2026-12-08T12:17:48Z",
+   "status": "WARNING",
+   "backlogRatio": 0.11,
+   "dueOverSevenDays": 506,
+   "eligibleSources": 5251,
+   "blockedByOperatorShare": 0.2214,
+   "blockedByOperatorSources": 1186,
+   "backlogRatioRaw": 0.096,
+   "dueOverSevenDaysAvailable": 448,
+   "dueOverSevenDaysBlocked": 58,
+   "blockedByOperatorOverdue": 58,
+   "blockedByOperatorLongRest": 13,
+   "robotsFailed": 0,
+   "robotsChecked": 130,
+   "robotsShare": 0
   }
  ],
  "privateOperationalRowsIncluded": false,
