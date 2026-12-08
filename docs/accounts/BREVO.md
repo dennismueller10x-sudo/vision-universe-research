@@ -133,3 +133,11 @@ Versandnachweis `public.alert_email_log` (Konto, Tag, Stand; keine Adresse, kein
 Brevo-Vorlage: Es gibt **keine** Vorlage in Brevo; Betreff, Text und HTML baut der Worker (`alertDigest`), damit Pflicht-Hinweis
 und Abmeldelink nicht außerhalb des Repositorys geändert werden können.
 
+
+## C Insights der Woche (Newsletter aus den Tagesartikeln)
+
+Workflow „Brevo | Newsletter mit Versionsfreigabe“, `operation: draft`, `content_source: insights-woche`. Der Inhalt entsteht aus
+`insights/artikel.json`: die neuesten bis zu fünf Artikel der letzten sieben Tage (Titel, Teaser, Link auf
+`research.visionuniverse.de/insights/…`, Bild nur beim ersten Artikel), Betreff aus den Firmennamen, Pflichthinweis und Abmeldelink
+im Fuß (`scripts/brevo/content/insights-woche/`). Gleicher Tag ergibt denselben Entwurf (kein Doppelentwurf). Danach wie jede
+Kampagne: `test` an die zwei internen Testadressen, Hauptversand `send` nur mit Owner-Freigabe dieser Version.
