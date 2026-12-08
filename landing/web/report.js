@@ -60,8 +60,11 @@
       var w = d.daten[k], max = Math.max.apply(null, w.map(function (v) { return Math.abs(v || 0); })) * 1.05;
       f.innerHTML = d.jahre.map(function (j, i) {
         var v = w[i]; if (v == null) return '<div><em>–</em><span style="--h:0%"></span><small>' + j + '</small></div>';
-        var mrd = v / 1e9, txt = de(mrd, Math.abs(mrd) < 10 ? 1 : 0);
-        return '<div' + (v < 0 ? ' class="neg"' : '') + ' title="' + j + ': ' + txt + ' Mrd. $"><em>' + txt + '</em><span style="--h:' + (Math.abs(v) / max * 100).toFixed(1) + '%"></span><small>' + (window.innerWidth < 520 ? "'" + String(j).slice(2) : j) + '</small></div>';
+        var txt, einheit;
+        if (k === 'marge') { txt = de(v * 100, Math.abs(v) < .1 ? 1 : 0) + ' %'; einheit = ''; }
+        else if (k === 'eps') { txt = de(v, Math.abs(v) < 10 ? 2 : 1); einheit = ' $'; }
+        else { var mrd = v / 1e9; txt = de(mrd, Math.abs(mrd) < 10 ? 1 : 0); einheit = ' Mrd. $'; }
+        return '<div' + (v < 0 ? ' class="neg"' : '') + ' title="' + j + ': ' + txt + einheit + '"><em>' + txt + '</em><span style="--h:' + (Math.abs(v) / max * 100).toFixed(1) + '%"></span><small>' + (window.innerWidth < 520 ? "'" + String(j).slice(2) : j) + '</small></div>';
       }).join('');
     }
     tabs(c, 'data-reihe', zeichne); zeichne('umsatz');
@@ -168,5 +171,48 @@
     });
     zeichne();
     var t; window.addEventListener('resize', function () { clearTimeout(t); t = setTimeout(zeichne, 150); });
+  });
+
+  // Produkt-Reiter
+  document.querySelectorAll('.mr-tabs').forEach(function (t) {
+    var knoepfe = t.querySelectorAll('[role="tab"]'), felder = t.querySelectorAll('[role="tabpanel"]');
+    t.classList.add('an');
+    function zeige(i) { knoepfe.forEach(function (b, j) { b.setAttribute('aria-selected', i === j ? 'true' : 'false'); b.tabIndex = i === j ? 0 : -1; }); felder.forEach(function (f, j) { f.hidden = i !== j; }); }
+    knoepfe.forEach(function (b, i) {
+      b.addEventListener('click', function () { zeige(i); });
+      b.addEventListener('keydown', function (e) { var n = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (n) { var z = (i + n + knoepfe.length) % knoepfe.length; zeige(z); knoepfe[z].focus(); } });
+    });
+    zeige(0);
+  });
+
+  // Wusstest-du-Karten
+  document.querySelectorAll('.mr-karte').forEach(function (k) { k.addEventListener('click', function () { k.setAttribute('aria-pressed', k.getAttribute('aria-pressed') === 'true' ? 'false' : 'true'); }); });
+
+  // Bildergalerie: Wischen oder Pfeile
+  document.querySelectorAll('.mr-galerie').forEach(function (g) {
+    var l = g.querySelector('.mr-gal-l');
+    g.querySelectorAll('[data-g]').forEach(function (b) { b.addEventListener('click', function () { l.scrollBy({left: Number(b.getAttribute('data-g')) * l.clientWidth * .85, behavior: still ? 'auto' : 'smooth'}); }); });
+  });
+
+  // Zeitreise-Rechner
+  document.querySelectorAll('.mr-rechner').forEach(function (c) {
+    var S = JSON.parse(c.querySelector('.mr-r-d').textContent), t = c.getAttribute('data-start'), betrag = 1000;
+    var sl = c.querySelector('.mr-r-slider'), dat = c.querySelector('.mr-r-datum'), wert = c.querySelector('.mr-r-wert'), fak = c.querySelector('.mr-r-faktor'), sp = c.querySelector('.mr-r-spark');
+    function rechne() {
+      var p = S[t].p, i = Math.min(p.length - 2, Math.round(sl.value / 100 * (p.length - 2))), start = p[i], ende = p[p.length - 1];
+      var x = ende[1] / start[1], jahre = (Date.parse(ende[0]) - Date.parse(start[0])) / 31557600000;
+      dat.textContent = start[0].split('-').reverse().join('.');
+      wert.textContent = de(betrag * x, betrag * x < 100 ? 2 : 0) + ' $';
+      wert.className = 'mr-r-wert' + (x < 1 ? ' minus' : '');
+      fak.textContent = (x >= 1 ? '+' : '−') + de(Math.abs(x - 1) * 100, 0) + ' %' + (jahre >= 1 ? ' · im Schnitt ' + (x >= 1 ? '+' : '−') + de(Math.abs(Math.pow(x, 1 / jahre) - 1) * 100, 1) + ' % pro Jahr' : '') + ' · ' + S[t].name;
+      var W = sp.clientWidth || 600, H = 70, teil = p.slice(i), lo = Infinity, hi = -Infinity;
+      teil.forEach(function (q) { lo = Math.min(lo, q[1]); hi = Math.max(hi, q[1]); });
+      var d = teil.map(function (q, j) { return (j ? 'L' : 'M') + (j / Math.max(1, teil.length - 1) * W).toFixed(1) + ' ' + (H - 4 - (q[1] - lo) / ((hi - lo) || 1) * (H - 8)).toFixed(1); }).join('');
+      sp.innerHTML = '<svg viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none"><path d="' + d + '" fill="none" stroke="' + S[t].farbe + '" stroke-width="2.2" vector-effect="non-scaling-stroke"/></svg>';
+    }
+    sl.addEventListener('input', rechne);
+    c.querySelectorAll('[data-rb]').forEach(function (b) { b.addEventListener('click', function () { betrag = Number(b.getAttribute('data-rb')); c.querySelectorAll('[data-rb]').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); }); rechne(); }); });
+    var fb = c.querySelector('.mr-r-firma'); if (fb) tabs(fb, 'data-rf', function (x) { t = x; rechne(); });
+    rechne();
   });
 })();

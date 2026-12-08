@@ -74,7 +74,9 @@ export function bauen() {
         freeCashflowUSD: k.freeCashflowUSD, barUSD: k.barUSD, schuldenUSD: k.schuldenUSD, nettoschuldenUSD: k.nettoschuldenUSD, aktienAnzahl: k.aktienAnzahl,
         dividendenRendite: k.dividendenRendite, rendite12m: k.rendite12m, zeitraum: k.zeitraum,
         kuv: k.umsatzUSD ? r(k.marktwertUSD / k.umsatzUSD, 1) : null, fcfRendite: k.freeCashflowUSD != null ? r(k.freeCashflowUSD / k.marktwertUSD, 4) : null},
-      jahre: {umsatz: reihe('revenue'), gewinn: reihe('net_income'), fcf: reihe('free_cash_flow'), cashflow: reihe('operating_cash_flow'), eps: reihe('eps_diluted'), kgv: kgvJahre},
+      // Gewinn je Aktie auf die heutige Aktienbasis (Splits nach dem Meldedatum herausgerechnet), sonst springt die Reihe bei jedem Split.
+      jahre: {umsatz: reihe('revenue'), gewinn: reihe('net_income'), fcf: reihe('free_cash_flow'), cashflow: reihe('operating_cash_flow'),
+        eps: (j.eps_diluted || []).map((e) => [e.fy, r(e.v / splits.filter(([tag]) => tag > e.filed).reduce((a, [, x]) => a * x, 1), 3)]), kgv: kgvJahre},
       kurs: {j1: index(jahr), j5: index(ab(5)), j10: index(ab(10))},
       fonds: fonds[t] || null};
   });

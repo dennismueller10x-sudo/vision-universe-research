@@ -81,14 +81,31 @@ const mrd = (x) => `${zahl(x / 1e9, Math.abs(x) < 1e10 ? 1 : 0)}`;
 
 // Säulen über die Jahre (Umsatz / Gewinn / Free Cashflow), umschaltbar. Negative Werte hängen nach unten.
 function jahresSaeulen(f) {
-  const reihen = {umsatz: 'Umsatz', gewinn: 'Gewinn', fcf: 'Free Cashflow'};
+  const reihen = {umsatz: 'Umsatz', gewinn: 'Gewinn', fcf: 'Free Cashflow', marge: 'Marge', eps: 'Gewinn je Aktie'};
   const jahre = f.jahre.umsatz.map(([fy]) => fy).slice(-11);
-  const daten = Object.fromEntries(Object.keys(reihen).map((k) => [k, jahre.map((fy) => (f.jahre[k].find(([x]) => x === fy) || [, null])[1])]));
+  const wertIn = (k, fy) => (f.jahre[k].find(([x]) => x === fy) || [, null])[1];
+  const daten = Object.fromEntries(Object.keys(reihen).map((k) => [k, jahre.map((fy) => (k === 'marge' ? (wertIn('gewinn', fy) != null && wertIn('umsatz', fy) ? wertIn('gewinn', fy) / wertIn('umsatz', fy) : null) : k === 'eps' ? null : wertIn(k, fy)))]));
+  // Gewinn je Aktie: wie gemeldet, auf die heutige Aktienzahl umgerechnet wäre eine eigene Rechnung; hier wie gemeldet, mit Hinweis.
+  daten.eps = jahre.map((fy) => wertIn('eps', fy));
   return `<div class="mr-chart mr-saeulen" data-saeulen='${esc(JSON.stringify({jahre, daten}))}'>
 <div class="mr-chips" role="tablist">${Object.entries(reihen).map(([k, n], i) => `<button type="button" role="tab" aria-selected="${i ? 'false' : 'true'}" data-reihe="${k}">${n}</button>`).join('')}</div>
 <div class="mr-saeulen-f" aria-hidden="true"></div>
-<table class="mr-tab"><caption>${esc(f.name)}: Umsatz, Gewinn und Free Cashflow je Geschäftsjahr, Mrd. $</caption><thead><tr><th>Jahr</th>${Object.values(reihen).map((n) => `<th>${n}</th>`).join('')}</tr></thead><tbody>${jahre.map((fy, i) => `<tr><td>${fy}</td>${Object.keys(reihen).map((k) => `<td>${daten[k][i] == null ? '–' : mrd(daten[k][i])}</td>`).join('')}</tr>`).join('')}</tbody></table>
+<table class="mr-tab"><caption>${esc(f.name)}: Umsatz, Gewinn und Free Cashflow (Mrd. $), Nettomarge und Gewinn je Aktie (auf heutige Aktienzahl umgerechnet) je Geschäftsjahr</caption><thead><tr><th>Jahr</th>${Object.values(reihen).map((n) => `<th>${n}</th>`).join('')}</tr></thead><tbody>${jahre.map((fy, i) => `<tr><td>${fy}</td>${Object.keys(reihen).map((k) => `<td>${daten[k][i] == null ? '–' : k === 'marge' ? FORMATE.pct1(daten[k][i]) : k === 'eps' ? FORMATE.usd(daten[k][i]) : mrd(daten[k][i])}</td>`).join('')}</tr>`).join('')}</tbody></table>
 ${quelle('SEC-Jahresberichte (Form 10-K), Vision Universe Datenbank. Geschäftsjahr wie von der Firma gemeldet.')}</div>`;
+}
+
+// Zeitreise-Rechner: Betrag und Startdatum wählen, Wert am Stichtag (nur Kursveränderung; Vergangenheit, keine Prognose).
+function rechner(ctx, fokus = null) {
+  const {daten} = ctx, firmen = fokus ? daten.firmen.filter((f) => f.ticker === fokus) : daten.firmen;
+  const serien = Object.fromEntries(firmen.map((f) => [f.ticker, {name: f.name, farbe: FARBE[f.ticker], p: f.kurs.j10}]));
+  return `<div class="mr-chart mr-rechner" data-start="${firmen[0].ticker}">
+${firmen.length > 1 ? `<div class="mr-chips mr-r-firma" role="tablist">${firmen.map((f, i) => `<button type="button" role="tab" aria-selected="${i ? 'false' : 'true'}" data-rf="${f.ticker}"><i style="background:${FARBE[f.ticker]}"></i>${esc(f.name)}</button>`).join('')}</div>` : ''}
+<div class="mr-r-g"><div class="mr-r-ein"><label>Betrag<span class="mr-chips mr-r-betrag">${[100, 1000, 10000].map((b, i) => `<button type="button" aria-pressed="${i === 1}" data-rb="${b}">${zahl(b)} $</button>`).join('')}</span></label>
+<label for="mr-r-${fokus || 'alle'}">Gekauft am <b class="mr-r-datum"></b></label><input type="range" id="mr-r-${fokus || 'alle'}" class="mr-r-slider" min="0" max="100" value="0" step="1"></div>
+<div class="mr-r-aus" aria-live="polite"><span>wären am ${FORMATE.datum(daten.stand)}</span><b class="mr-r-wert">–</b><small class="mr-r-faktor"></small></div></div>
+<div class="mr-r-spark" aria-hidden="true"></div>
+<script type="application/json" class="mr-r-d">${JSON.stringify(serien).replace(/</g, '\\u003c')}</script>
+${quelle('Nur Kursveränderung (Schlusskurse, split-bereinigt, wöchentlich), ohne Dividenden, Kosten und Steuern. Ein Blick zurück, keine Aussage über die Zukunft.')}</div>`;
 }
 
 // Liniendiagramm Kurs als Index (Start = 100), Zeitraum und Firmen wählbar. Zeichnet ratgeber/report.js.
@@ -157,8 +174,9 @@ function startSeite(ctx) {
 <section class="mr-k" id="die-sieben"><div class="w"><p class="mr-kick"><span>01</span>Die sieben</p><h2>Je Firma ein eigener Report.</h2><div class="mr-tiles">${kacheln}</div></div></section>
 <section class="mr-k dunkel" id="vergleich"><div class="w"><p class="mr-kick"><span>02</span>Vergleich</p><h2>Wer ist am größten, wer am teuersten?</h2><p class="mr-lead">Tippe auf eine Kennzahl. Die Balken sortieren sich neu.</p>${rangliste(ctx)}</div></section>
 <section class="mr-k" id="kurse"><div class="w"><p class="mr-kick"><span>03</span>Die Aktien</p><h2>Was aus 100 Dollar geworden wäre.</h2><p class="mr-lead">Jede Linie startet bei 100. Wähle Zeitraum und Firmen.</p>${kursChart(ctx, daten.firmen.map((f) => f.ticker), 'Kursverlauf der Magnificent 7')}</div></section>
-<section class="mr-k grau" id="was"><div class="w mr-schmal"><p class="mr-kick"><span>04</span>Erklärt</p><h2>Was sind die Magnificent 7?</h2>${s.was}</div></section>
-<section class="mr-k" id="fragen"><div class="w mr-schmal"><p class="mr-kick"><span>05</span>Fragen</p><h2>Häufige Fragen</h2>${faqHtml(s.faq)}${HINWEIS}</div></section>
+<section class="mr-k grau" id="zeitreise"><div class="w"><p class="mr-kick"><span>04</span>Zeitreise</p><h2>Was wäre, wenn du damals gekauft hättest?</h2><p class="mr-lead">Wähle Firma, Betrag und Kaufdatum.</p>${rechner(ctx)}</div></section>
+<section class="mr-k" id="was"><div class="w mr-schmal"><p class="mr-kick"><span>05</span>Erklärt</p><h2>Was sind die Magnificent 7?</h2>${s.was}</div></section>
+<section class="mr-k grau" id="fragen"><div class="w mr-schmal"><p class="mr-kick"><span>06</span>Fragen</p><h2>Häufige Fragen</h2>${faqHtml(s.faq)}${HINWEIS}</div></section>
 </div>`;
   const ld = [{'@type': 'CollectionPage', '@id': url, name: strip(s.h1), headline: s.titel, description: s.beschreibung, url, inLanguage: 'de-DE', publisher: ORG, dateModified: daten.stand,
     hasPart: daten.firmen.filter((f) => reports[f.ticker]).map((f) => ({'@type': 'Article', headline: reports[f.ticker].titel, url: `${SITE}/report/magnificent-7/${f.slug}/`}))},
@@ -172,40 +190,55 @@ function firmenSeite(f, roh, ctx) {
   const pfad = `report/magnificent-7/${f.slug}/index.html`, pre = '../../../', url = `${SITE}/report/magnificent-7/${f.slug}/`;
   const nr = daten.firmen.indexOf(f) + 1;
   let n = 0; const N = () => String(++n).padStart(2, '0');
-  const kap = [];
+  const kap = [], h2 = a.h2 || {};
   kap.push(kapitel('auf-einen-blick', N(), 'Auf einen Blick', `${esc(f.name)} in zwölf Zahlen.`, `<div class="mr-zwoelf">${a.zwoelf.map(([w, l, z]) => `<div><b>${esc(w)}</b><span>${esc(l)}</span><small>${esc(z)}</small></div>`).join('')}</div>`, 'dunkel'));
-  const g = a.geschaeft, max = Math.max(...g.sparten.map((x) => x[1]));
-  kap.push(kapitel('geschaeft', N(), 'Das Geschäft', esc(a.h2.geschaeft), `<div class="mr-zwei"><div>${g.text}</div>${foto(g.bild, pre)}</div>
-<div class="mr-chart"><h3>Umsatz nach Bereichen im Quartal</h3><p class="mr-leg"><span><i class="neu"></i>Aug.–Okt. 2026</span><span><i class="alt"></i>ein Jahr davor</span></p>
-<div class="mr-sparten">${g.sparten.map(([name, jetzt, vor, text]) => `<div class="mr-sp"><div class="mr-sp-k"><b>${esc(name)}</b><span>${esc(text)}</span></div><div class="mr-sp-b"><span class="neu${jetzt / max < .3 ? ' schmal' : ''}" style="--w:${(jetzt / max * 100).toFixed(1)}%"><em>${zahl(jetzt, 1)} Mrd. $</em></span><span class="alt" style="--w:${(vor / max * 100).toFixed(1)}%"><em>${zahl(vor, 1)}</em></span></div><div class="mr-sp-p">${FORMATE.spct0(jetzt / vor - 1)}</div></div>`).join('')}</div>${quelle(g.spartenQuelle)}</div>`));
-  kap.push(kapitel('geschichte', N(), 'Die Geschichte', esc(a.h2.geschichte), `<ol class="mr-zeit-l">${a.geschichte.map(([j, t, x]) => `<li><span class="mr-zj">${esc(j)}</span><div><b>${esc(t)}</b><p>${esc(x)}</p></div></li>`).join('')}</ol>${foto(a.geschichteBild, pre, 'breit')}`));
-  kap.push(kapitel('zahlen', N(), 'Die Zahlen', esc(a.h2.zahlen), `<div class="mr-schmal">${a.zahlen}</div>${jahresSaeulen(f)}`, 'grau'));
-  const q = a.quartal, qmax = Math.max(...q.reihe.map((x) => x[1]));
-  kap.push(kapitel('quartal', N(), 'Das letzte Quartal', esc(a.h2.quartal), `<div class="mr-schmal">${q.text}</div><div class="mr-zwei"><div class="mr-chart"><h3>Umsatz je Quartal, Mrd. $</h3><div class="mr-quartal">${q.reihe.map(([l, v], i) => `<div class="${i === q.reihe.length - 1 ? 'prog' : i === q.reihe.length - 2 ? 'neu' : ''}"><em>${zahl(v, 1)}</em><span style="--h:${(v / qmax * 100).toFixed(1)}%"></span><small>${esc(l)}</small></div>`).join('')}</div></div>
+  // Die Firma: Steckbrief, Geschäft, Umsatz je Sparte im letzten Quartal (Balken zum Antippen: Anteil am Umsatz).
+  const g = a.geschaeft, max = Math.max(...g.sparten.map((x) => x[1])), summe = g.sparten.reduce((x, y) => x + y[1], 0);
+  const [zJetzt, zVor] = g.spartenZeitraum || ['letztes Quartal', 'ein Jahr davor'];
+  const steck = a.steckbrief ? `<dl class="mr-steck">${a.steckbrief.map(([l, w]) => `<div><dt>${esc(l)}</dt><dd>${esc(w)}</dd></div>`).join('')}</dl>` : '';
+  kap.push(kapitel('geschaeft', N(), 'Die Firma', esc(h2.geschaeft), `${steck}<div class="mr-zwei"><div>${g.text}</div>${foto(g.bild, pre)}</div>
+<div class="mr-chart"><h3>Umsatz nach Bereichen im Quartal</h3><p class="mr-leg"><span><i class="neu"></i>${esc(zJetzt)}</span><span><i class="alt"></i>${esc(zVor)}</span></p>
+<div class="mr-anteil" role="img" aria-label="Anteile am Umsatz">${g.sparten.map(([name, jetzt], i) => `<span${jetzt / summe < .08 ? ' class="klein"' : ''} style="--a:${(jetzt / summe * 100).toFixed(2)}%;--i:${i}" title="${esc(name)}: ${zahl(jetzt / summe * 100, 0)} %"><em>${zahl(jetzt / summe * 100, 0)} %</em></span>`).join('')}</div>
+<div class="mr-sparten">${g.sparten.map(([name, jetzt, vor, text], i) => `<div class="mr-sp" style="--i:${i}"><div class="mr-sp-k"><b><i></i>${esc(name)}</b><span>${esc(text)}</span></div><div class="mr-sp-b"><span class="neu${jetzt / max < .3 ? ' schmal' : ''}" style="--w:${(jetzt / max * 100).toFixed(1)}%"><em>${zahl(jetzt, 1)} Mrd. $</em></span>${vor == null ? '' : `<span class="alt" style="--w:${(vor / max * 100).toFixed(1)}%"><em>${zahl(vor, 1)}</em></span>`}</div><div class="mr-sp-p">${vor ? FORMATE.spct0(jetzt / vor - 1) : ''}</div></div>`).join('')}</div>${quelle(g.spartenQuelle)}</div>`));
+  // Produkte: Reiter zum Antippen (ohne Skript stehen alle untereinander).
+  if (a.produkte) kap.push(kapitel('produkte', N(), 'Die Produkte', esc(h2.produkte || 'Was die Firma genau verkauft.'), `<div class="mr-schmal">${a.produkte.intro || ''}</div>
+<div class="mr-tabs"><div class="mr-tabs-l" role="tablist">${a.produkte.liste.map((x, i) => `<button type="button" role="tab" id="pt-${i}" aria-controls="pp-${i}" aria-selected="${i ? 'false' : 'true'}"><b>${esc(x.name)}</b><span>${esc(x.kurz || '')}</span></button>`).join('')}</div>
+${a.produkte.liste.map((x, i) => `<div class="mr-tab-p" role="tabpanel" id="pp-${i}" aria-labelledby="pt-${i}">${x.bild ? `<figure class="mr-foto"><img src="${IMG(pre)}${x.bild.src}" alt="${esc(x.bild.alt)}" loading="lazy" width="${x.bild.w || 1600}" height="${x.bild.h || 900}"><figcaption><span>Bild: ${esc(x.bild.quelle)}</span></figcaption></figure>` : '<div class="mr-tab-leer" aria-hidden="true"><b>' + esc(x.name) + '</b></div>'}<div><h3>${esc(x.name)}</h3><p>${esc(x.text)}</p>${x.zahl ? `<p class="mr-tab-z"><b>${esc(x.zahl)}</b><span>${esc(x.zahlText || '')}</span></p>` : ''}</div></div>`).join('')}</div>`));
+  if (a.vorteile) kap.push(kapitel('was-auszeichnet', N(), 'Was auszeichnet', esc(h2.vorteile || `Was ${f.name} auszeichnet.`), `<div class="mr-schmal">${a.vorteile.intro || ''}</div><div class="mr-vorteile">${a.vorteile.liste.map((x, i) => `<div><span class="mr-v-n">${String(i + 1).padStart(2, '0')}</span><b>${esc(x.zahl)}</b><small>${esc(x.einheit || '')}</small><h3>${esc(x.titel)}</h3><p>${esc(x.text)}</p>${x.quelle ? `<p class="mr-q">${esc(x.quelle)}</p>` : ''}</div>`).join('')}</div>`, 'dunkel'));
+  kap.push(kapitel('geschichte', N(), 'Die Geschichte', esc(h2.geschichte), `<ol class="mr-zeit-l">${a.geschichte.map(([j, t, x]) => `<li><span class="mr-zj">${esc(j)}</span><div><b>${esc(t)}</b><p>${esc(x)}</p></div></li>`).join('')}</ol>${foto(a.geschichteBild, pre, 'breit')}`));
+  kap.push(kapitel('zahlen', N(), 'Die Zahlen', esc(h2.zahlen), `<div class="mr-schmal">${a.zahlen}</div>${jahresSaeulen(f)}`, 'grau'));
+  const q = a.quartal, qmax = Math.max(...q.reihe.map((x) => x[1])), prog = q.prognose !== false;
+  kap.push(kapitel('quartal', N(), 'Das letzte Quartal', esc(h2.quartal), `<div class="mr-schmal">${q.text}</div><div class="mr-zwei"><div class="mr-chart"><h3>Umsatz je Quartal, Mrd. $</h3><div class="mr-quartal">${q.reihe.map(([l, v], i) => { const letzt = i === q.reihe.length - 1; return `<div class="${letzt && prog ? 'prog' : (prog ? i === q.reihe.length - 2 : letzt) ? 'neu' : ''}"><em>${zahl(v, 1)}</em><span style="--h:${(v / qmax * 100).toFixed(1)}%"></span><small>${esc(l)}</small></div>`; }).join('')}</div></div>
 <div class="mr-fakten">${q.fakten.map(([l, w, z]) => `<div><span>${esc(l)}</span><b>${esc(w)}</b><small>${esc(z)}</small></div>`).join('')}</div></div>${quelle(q.quelle)}`));
   const fu = a.fuehrung;
-  if (fu) kap.push(kapitel('fuehrung', N(), 'Die Führung', esc(a.h2.fuehrung), `<div class="mr-zwei">${foto(fu.bild, pre)}<div>${fu.text}<blockquote class="mr-zitat">„${esc(fu.zitat[0])}“<cite>${esc(fu.zitat[1])}</cite></blockquote>${quelle(fu.quelle)}</div></div>`, 'dunkel'));
+  if (fu) kap.push(kapitel('fuehrung', N(), fu.kicker || 'Die Führung', esc(h2.fuehrung), `<div class="mr-zwei">${foto(fu.bild, pre)}<div>${fu.text}${fu.zitat ? `<blockquote class="mr-zitat">„${esc(fu.zitat[0])}“<cite>${esc(fu.zitat[1])}</cite></blockquote>` : ''}${quelle(fu.quelle)}</div></div>`, 'dunkel'));
+  if (a.wettbewerb) kap.push(kapitel('wettbewerb', N(), 'Der Wettbewerb', esc(h2.wettbewerb || 'Wer Konkurrenz macht.'), `<div class="mr-schmal">${a.wettbewerb.intro || ''}</div><div class="mr-wett">${a.wettbewerb.liste.map(([n, x]) => `<div><b>${esc(n)}</b><p>${esc(x)}</p></div>`).join('')}</div>`));
   // Bewertung: eigenes KGV über die Jahre (mit Markt-Median), dann gegen die anderen sechs.
-  const kj = f.jahre.kgv.filter(([, v]) => v != null), kmax = Math.max(...kj.map(([, v]) => v), k.kgv, daten.markt.kgvMedian) * 1.08;
-  const kgvSaeulen = `<div class="mr-chart"><h3>KGV am Ende jedes Geschäftsjahres und heute</h3><div class="mr-kgv" style="--m:${(daten.markt.kgvMedian / kmax * 100).toFixed(1)}%">${[...kj, ['heute', k.kgv]].map(([j, v]) => `<div${j === 'heute' ? ' class="heute"' : ''}><em>${zahl(v, 0)}</em><span style="--h:${(v / kmax * 100).toFixed(1)}%"></span><small>${j === 'heute' ? 'heute' : `<i class="lang">${j}</i><i class="kurz">’${String(j).slice(2)}</i>`}</small></div>`).join('')}<p class="mr-median"><span>Markt-Median ${zahl(daten.markt.kgvMedian, 1)}</span></p></div>
-${quelle(`Kurs am Geschäftsjahresende (split-bereinigt) geteilt durch den gemeldeten Gewinn je Aktie (SEC-Jahresbericht), auf dieselbe Aktienbasis gebracht. „Heute“: Kurs vom ${FORMATE.datum(k.kursStand)}, Gewinn der zwölf Monate ${zeitraum(k.zeitraum)}. Median: alle ${zahl(daten.markt.anzahl)} US-Aktien mit Gewinn.`)}</div>`;
-  kap.push(kapitel('bewertung', N(), 'Die Bewertung', esc(a.h2.bewertung || 'Teuer oder günstig?'), `<div class="mr-schmal">${a.bewertung}</div><div class="mr-zwei mr-zwei-gleich">${kgvSaeulen}<div><h3 class="mr-h3">Im Vergleich mit den anderen sechs</h3>${rangliste(ctx, 'kgv', T)}</div></div>`));
-  kap.push(kapitel('aktie', N(), 'Die Aktie', 'Was aus 100 Dollar geworden wäre.', `<div class="mr-schmal">${a.aktie}</div>${kursChart(ctx, [T], `Kursverlauf ${f.name} im Vergleich`)}`, 'grau'));
+  const kj = f.jahre.kgv.filter(([, v]) => v != null), kgvKappe = Math.max(80, daten.markt.kgvMedian * 4);
+  const kmax = Math.min(kgvKappe, Math.max(...kj.map(([, v]) => v), k.kgv || 0, daten.markt.kgvMedian)) * 1.08;
+  const hoehe = (v) => (Math.min(v, kgvKappe) / kmax * 100).toFixed(1);
+  const kgvSaeulen = `<div class="mr-chart"><h3>KGV am Ende jedes Geschäftsjahres und heute</h3><div class="mr-kgv" style="--m:${(daten.markt.kgvMedian / kmax * 100).toFixed(1)}%">${[...kj, ['heute', k.kgv]].filter(([, v]) => v != null).map(([j, v]) => `<div class="${j === 'heute' ? 'heute' : ''}${v > kgvKappe ? ' gekappt' : ''}"><em>${zahl(v, 0)}</em><span style="--h:${hoehe(v)}%"></span><small>${j === 'heute' ? 'heute' : `<i class="lang">${j}</i><i class="kurz">’${String(j).slice(2)}</i>`}</small></div>`).join('')}<p class="mr-median"><span>Markt-Median ${zahl(daten.markt.kgvMedian, 1)}</span></p></div>
+${quelle(`Kurs am Geschäftsjahresende (split-bereinigt) geteilt durch den gemeldeten Gewinn je Aktie (SEC-Jahresbericht), auf dieselbe Aktienbasis gebracht; Jahre mit Verlust fehlen${kj.some(([, v]) => v > kgvKappe) || k.kgv > kgvKappe ? `; Säulen über ${kgvKappe} gekappt` : ''}. „Heute“: Kurs vom ${FORMATE.datum(k.kursStand)}, Gewinn der zwölf Monate ${zeitraum(k.zeitraum)}. Median: alle ${zahl(daten.markt.anzahl)} US-Aktien mit Gewinn.`)}</div>`;
+  kap.push(kapitel('bewertung', N(), 'Die Bewertung', esc(h2.bewertung || 'Teuer oder günstig?'), `<div class="mr-schmal">${a.bewertung}</div><div class="mr-zwei mr-zwei-gleich">${kgvSaeulen}<div><h3 class="mr-h3">Im Vergleich mit den anderen sechs</h3>${rangliste(ctx, 'kgv', T)}</div></div>`));
+  kap.push(kapitel('aktie', N(), 'Die Aktie', 'Was aus 100 Dollar geworden wäre.', `<div class="mr-schmal">${a.aktie}</div>${kursChart(ctx, [T], `Kursverlauf ${f.name} im Vergleich`)}<h3 class="mr-h3 mr-rech-h">Zeitreise: Rechne selbst nach</h3>${rechner(ctx, T)}`, 'grau'));
   const fo = f.fonds;
   if (fo) kap.push(kapitel('grosse-fonds', N(), 'Große Fonds', 'Was große Fonds gemeldet haben.', `<div class="mr-schmal"><p>Große US-Fonds müssen jedes Quartal melden, welche Aktien sie halten (Formular 13F). Von den Fonds, die wir verfolgen, hielten ${fo.fonds} zum ${FORMATE.datum(fo.stichtag)} Aktien von ${esc(f.name)}. ${fo.aufgestockt + fo.neu} haben ihren Bestand im Quartal erhöht oder neu gekauft, ${fo.verringert} haben ihn verringert.</p></div>
 <div class="mr-zwei"><div class="mr-fstat"><div><b>${fo.fonds}</b><span>Fonds halten die Aktie</span></div><div><b>${fo.neu + fo.aufgestockt}</b><span>neu oder aufgestockt</span></div><div><b>${fo.verringert}</b><span>verringert</span></div></div>
 <div class="mr-chart"><h3>Größter Anteil am eigenen Depot</h3><ol class="mr-flist">${fo.top.slice(0, 6).map((x) => `<li><div><b>${esc(x.name)}</b><span>${esc(x.manager || '')}</span></div><span class="mr-fb" style="--w:${Math.min(100, x.anteil / fo.top[0].anteil * 100).toFixed(1)}%"></span><em>${zahl(x.anteil, 1)} %</em><small>${{new: 'neu', added: 'aufgestockt', reduced: 'verringert', sold: 'verkauft'}[x.status] || 'gehalten'}</small></li>`).join('')}</ol></div></div>
 ${quelle(`13F-Meldungen an die SEC zum ${FORMATE.datum(fo.stichtag)}, gemeldet bis zu 45 Tage später. Anteil = Gewicht der Aktie im gemeldeten US-Aktiendepot des Fonds. Eine Meldung ist eine Momentaufnahme, keine Empfehlung.`)}`));
+  if (a.wusstest) kap.push(kapitel('wusstest-du', N(), 'Wusstest du?', 'Tippe auf eine Karte.', `<div class="mr-karten">${a.wusstest.map(([v, r]) => `<button type="button" class="mr-karte" aria-pressed="false"><span class="vorne"><i>?</i>${esc(v)}</span><span class="hinten">${esc(r)}</span></button>`).join('')}</div>`, 'lime'));
   kap.push(kapitel('staerken-schwaechen', N(), 'Stärken und Schwächen', 'Zwei Seiten derselben Aktie.', `<div class="mr-sw"><div class="mr-sw-p"><h3><i>+</i>Stärken laut Zahlen</h3>${a.staerken.map(([t, x]) => `<div><b>${esc(t)}</b><p>${esc(x)}</p></div>`).join('')}</div><div class="mr-sw-m"><h3><i>−</i>Schwächen und Risiken</h3>${a.schwaechen.map(([t, x]) => `<div><b>${esc(t)}</b><p>${esc(x)}</p></div>`).join('')}</div></div>`, 'dunkel'));
+  if (a.galerie?.length) kap.push(kapitel('bilder', N(), 'In Bildern', esc(h2.galerie || `${f.name} in Bildern.`), `<div class="mr-galerie"><div class="mr-gal-l">${a.galerie.map((b) => `<figure><img src="${IMG(pre)}${b.src}" alt="${esc(b.alt)}" loading="lazy" width="${b.w || 1600}" height="${b.h || 900}"><figcaption>${esc(b.text || '')} <span>Bild: ${esc(b.quelle)}</span></figcaption></figure>`).join('')}</div><div class="mr-gal-k"><button type="button" data-g="-1" aria-label="Vorheriges Bild">←</button><button type="button" data-g="1" aria-label="Nächstes Bild">→</button></div></div>`));
   kap.push(kapitel('ausblick', N(), 'Was als Nächstes kommt', 'Termine und offene Punkte.', `<div class="mr-termine">${a.termine.map(([d, t, x]) => `<div><span>${esc(d)}</span><b>${esc(t)}</b><small>${esc(x)}</small></div>`).join('')}</div>
 <aside class="mr-app"><div class="mr-app-ph"><img src="${pre}web/img/app/${a.app.bild}.jpg" alt="Vision Universe App" loading="lazy" width="390" height="844"></div><div><span class="rg-gk">Vision Universe</span><b>${esc(a.app.titel)}</b><p>${esc(a.app.text)}</p><a class="rg-btn lime" href="${pre}#newsletter">Zum Start benachrichtigen <span aria-hidden="true">→</span></a></div></aside>`));
   kap.push(kapitel('fragen', N(), 'Fragen', `Häufige Fragen zu ${esc(f.name)}`, `<div class="mr-schmal">${faqHtml(a.faq)}${HINWEIS}</div>`));
-  const weiter = daten.firmen[nr] ? `<a class="mr-weiter" href="${pre}report/magnificent-7/"><span>Weiter mit Teil ${nr + 1}</span><b>${esc(daten.firmen[nr].name)} <em>bald</em></b><small>Zur Übersicht der sieben →</small></a>` : '';
+  const nf = daten.firmen[nr % daten.firmen.length], nDa = ctx.reports[nf.ticker] && nf !== f;
+  const weiter = nDa ? `<a class="mr-weiter" href="${pre}report/magnificent-7/${nf.slug}/"><span>${nr < daten.firmen.length ? `Weiter mit Teil ${nr + 1}` : 'Zurück zu Teil 1'}</span><b>${esc(nf.name)}</b><small>Report lesen →</small></a>` : `<a class="mr-weiter" href="${pre}report/magnificent-7/"><span>Magnificent 7</span><b>Alle sieben im Vergleich</b><small>Zur Übersicht →</small></a>`;
   const navi = [...kap.join('').matchAll(/id="([\w-]+)" data-kapitel="([^"]+)"/g)].map(([, id, t]) => `<a href="#${id}">${t}</a>`).join('');
   const body = `<div class="mr mr-report"><div class="mr-fortschritt" aria-hidden="true"><i></i></div>
 <section class="mr-held mr-cover"><img class="mr-cover-bild" src="${IMG(pre)}${a.aufmacher.src}" alt="${esc(a.aufmacher.alt)}" width="1600" height="900" fetchpriority="high"><div class="w">${krumen(pre, [['Aktienreport', `${pre}report/`], ['Magnificent 7', `${pre}report/magnificent-7/`], [f.name, null]])}
 <p class="mr-reihe">Magnificent 7 · Teil ${nr} von 7 · Stand ${FORMATE.datum(daten.stand)}</p><h1>${a.h1}</h1><p class="mr-sub">${esc(a.untertitel)}</p>
-<p class="mr-meta"><span>${esc(f.ticker)} · Nasdaq</span><span>${FORMATE.usd(k.kurs)} am ${FORMATE.datum(k.kursStand)}</span><span>${kap.length} Kapitel</span></p><span class="mr-bildq">Bild: ${esc(a.aufmacher.quelle)}</span></div></section>
+<p class="mr-meta"><span>Kürzel ${esc(f.ticker)}</span><span>${FORMATE.usd(k.kurs)} am ${FORMATE.datum(k.kursStand)}</span><span>${kap.length} Kapitel</span></p><span class="mr-bildq">Bild: ${esc(a.aufmacher.quelle)}</span></div></section>
 <nav class="mr-navi" aria-label="Kapitel"><div class="w">${navi}</div></nav>
 <section class="mr-kurz"><div class="w"><h2>Das Wichtigste in 30 Sekunden</h2><ul>${a.kurz.map((x) => `<li>${x}</li>`).join('')}</ul></div></section>
 ${kap.join('\n')}
