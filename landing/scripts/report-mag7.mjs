@@ -165,7 +165,7 @@ function startSeite(ctx) {
   const logo = (f) => `<img class="mr-logo${['AAPL', 'TSLA'].includes(f.ticker) ? ' hoch' : ''}" src="${IMG(pre)}logo-${f.slug}.svg" alt="${esc(f.name)}" loading="lazy">`;
   const kacheln = daten.firmen.map((f, i) => {
     const k = f.kennzahlen, da = reports[f.ticker];
-    const inhalt = `<span class="mr-t-top"><span>${i + 1} / 7</span>${da ? '' : '<em>bald</em>'}</span><span class="mr-t-logo">${logo(f)}</span><span class="mr-t-w">${FORMATE.bio2(k.marktwertUSD)}<small>Börsenwert</small></span><span class="mr-t-z"><span>KGV ${zahl(k.kgv, k.kgv >= 100 ? 0 : 1)}</span><span class="${k.rendite12m < 0 ? 'minus' : 'plus'}">${FORMATE.spct0(k.rendite12m)} in 12 Mon.</span></span>${da ? '<span class="mr-t-go">Report lesen <i aria-hidden="true">→</i></span>' : ''}`;
+    const inhalt = `<span class="mr-t-top"><span>${i + 1} / 7</span>${da ? '' : '<em>bald</em>'}</span><span class="mr-t-logo">${logo(f)}</span><span class="mr-t-w">${FORMATE.bio2(k.marktwertUSD)}<small>Börsenwert</small></span><span class="mr-t-z"><span>KGV ${zahl(k.kgv, k.kgv >= 100 ? 0 : 1)}</span><span class="${k.rendite12m < 0 ? 'minus' : 'plus'}">${FORMATE.spct0(k.rendite12m)} in 12 Mon.</span></span>${da ? '<span class="mr-t-go mr-t-btn">Report lesen <i aria-hidden="true">→</i></span>' : ''}`;
     return da ? `<a class="mr-tile mr-tile-logo" style="--c:${FARBE[f.ticker]}" href="${pre}report/magnificent-7/${f.slug}/" aria-label="Report ${esc(f.name)}">${inhalt}</a>` : `<div class="mr-tile mr-tile-logo bald">${inhalt}</div>`;
   }).join('') + `<a class="mr-tile mr-tile-alle" href="#vergleich"><span class="mr-t-top"><span>Alle sieben</span></span><b>Im direkten Vergleich</b><span class="mr-t-go">Zur Rangliste <i aria-hidden="true">→</i></span></a>`;
   const wand = `<div class="mr-wand" aria-label="Die sieben Firmen">${daten.firmen.map((f) => reports[f.ticker] ? `<a href="${pre}report/magnificent-7/${f.slug}/" style="--c:${FARBE[f.ticker]}">${logo(f)}</a>` : `<span>${logo(f)}</span>`).join('')}</div>`;
@@ -240,9 +240,11 @@ ${quelle(`13F-Meldungen an die SEC zum ${FORMATE.datum(fo.stichtag)}, gemeldet b
   const weiter = nDa ? `<a class="mr-weiter" href="${pre}report/magnificent-7/${nf.slug}/"><span>${nr < daten.firmen.length ? `Weiter mit Teil ${nr + 1}` : 'Zurück zu Teil 1'}</span><b>${esc(nf.name)}</b><small>Report lesen →</small></a>` : `<a class="mr-weiter" href="${pre}report/magnificent-7/"><span>Magnificent 7</span><b>Alle sieben im Vergleich</b><small>Zur Übersicht →</small></a>`;
   const navi = [...kap.join('').matchAll(/id="([\w-]+)" data-kapitel="([^"]+)"/g)].map(([, id, t]) => `<a href="#${id}">${t}</a>`).join('');
   const body = `<div class="mr mr-report"><div class="mr-fortschritt" aria-hidden="true"><i></i></div>
-<section class="mr-held mr-cover"><img class="mr-cover-bild" src="${IMG(pre)}${a.aufmacher.src}" alt="${esc(a.aufmacher.alt)}" width="1600" height="900" fetchpriority="high"><div class="w">${krumen(pre, [['Aktienreport', `${pre}report/`], ['Magnificent 7', `${pre}report/magnificent-7/`], [f.name, null]])}
+<section class="mr-held mr-cover2"><div class="w">${krumen(pre, [['Aktienreport', `${pre}report/`], ['Magnificent 7', `${pre}report/magnificent-7/`], [f.name, null]])}
+<div class="mr-cv-g"><div class="mr-cv-t"><span class="mr-cv-logo"><img class="mr-logo${['AAPL', 'TSLA'].includes(f.ticker) ? ' hoch' : ''}" src="${IMG(pre)}logo-${f.slug}.svg" alt="${esc(f.name)}"></span>
 <p class="mr-reihe">Magnificent 7 · Teil ${nr} von 7 · Stand ${FORMATE.datum(daten.stand)}</p><h1>${a.h1}</h1><p class="mr-sub">${esc(a.untertitel)}</p>
-<p class="mr-meta"><span>Kürzel ${esc(f.ticker)}</span><span>${FORMATE.usd(k.kurs)} am ${FORMATE.datum(k.kursStand)}</span><span>${kap.length} Kapitel</span></p><span class="mr-bildq">Bild: ${esc(a.aufmacher.quelle)}</span></div></section>
+<p class="mr-meta"><span>Kürzel ${esc(f.ticker)}</span><span>${FORMATE.usd(k.kurs)} am ${FORMATE.datum(k.kursStand)}</span><span>${kap.length} Kapitel</span></p></div>
+<figure class="mr-cv-bild"><img src="${IMG(pre)}${a.aufmacher.src}" alt="${esc(a.aufmacher.alt)}" width="1600" height="900" fetchpriority="high"><figcaption>Bild: ${esc(a.aufmacher.quelle)}</figcaption></figure></div></div></section>
 <nav class="mr-navi" aria-label="Kapitel"><div class="w">${navi}</div></nav>
 <section class="mr-kurz"><div class="w"><h2>Das Wichtigste in 30 Sekunden</h2><ul>${a.kurz.map((x) => `<li>${x}</li>`).join('')}</ul></div></section>
 ${kap.join('\n')}

@@ -431,3 +431,25 @@ a.mr-tile:hover .mr-t-go i{transform:translateX(4px)}
 .mr-wand .mr-logo.hoch{height:100%;max-height:none!important;min-height:0}
 .mr-wand>*{min-height:0;overflow:hidden}
 .mr-t-logo .mr-logo.hoch{height:100%;max-height:none}
+
+/* Firmenseite: Kopf ohne Foto hinter dem Text (Owner 08.12.2026). Logo groß, Foto daneben im Rahmen. */
+.mr-cover2{padding:24px 0 52px}
+.mr-cv-g{display:grid;gap:26px;margin-top:22px;align-items:center}
+@media(min-width:1000px){.mr-cv-g{grid-template-columns:1.1fr 1fr;gap:48px;margin-top:34px}}
+.mr-cv-logo{display:inline-flex;align-items:center;justify-content:center;background:#fff;border-radius:20px;height:76px;min-width:150px;max-width:280px;padding:14px 22px}
+@media(min-width:1000px){.mr-cv-logo{height:92px;max-width:320px;padding:16px 26px}}
+.mr-cv-logo .mr-logo{max-height:100%;max-width:100%}
+.mr-cv-logo .mr-logo.hoch{height:100%}
+.mr-cover2 .mr-reihe{display:table;margin-top:20px}
+.mr-cover2 h1{font-size:clamp(36px,6.6vw,76px)}
+.mr-cv-bild{margin:0}
+.mr-cv-bild img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;border-radius:26px;background:#1a1a1a;box-shadow:0 30px 60px -30px rgba(0,0,0,.8),0 0 0 1px rgba(255,255,255,.08)}
+.mr-cv-bild figcaption{font-size:11.5px;color:#8a8a8a;margin-top:8px}
+@media(max-width:999px){.mr-cv-bild{order:2}}
+/* Übersicht: „Report lesen“ als großer Knopf */
+.mr-t-btn{display:flex!important;align-items:center;justify-content:space-between;gap:8px;background:#000;color:#fff;border-radius:14px;padding:12px 14px!important;font-size:15px!important;margin-top:auto}
+.mr-t-btn i{display:inline-grid!important;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--mr-lime);color:#000;font-weight:900}
+a.mr-tile-logo:hover .mr-t-btn{background:var(--c)}
+@media(max-width:699px){.mr-t-btn{font-size:14px!important;padding:10px 12px!important}.mr-t-btn i{width:24px;height:24px}}
+.mr-t-btn{white-space:nowrap}
+@media(max-width:699px){.mr-t-btn{font-size:13.5px!important;padding:10px 10px 10px 12px!important}}
