@@ -72,8 +72,12 @@ den Stand nennen („Schlusskurs vom …“) und die nächsten Termine. Grundlag
       Workflow „Brand Media · Higgsfield Bilder“ auf `main` mit `generate`, Budget 0,30 und
       `APPROVE-HIGGSFIELD-IMAGE-JOB` starten. Nach dem Lauf liegen die Bilder auf dem Zweig `media/higgsfield-images`
       unter `<job_id>/` (`git fetch origin media/higgsfield-images` und `git show FETCH_HEAD:<job_id>/<datei>`). Jedes erzeugte Bild ansehen; passt es nicht, nicht
-      verwenden. Reicht die Zeit des Laufs nicht, gilt Stufe 4.
-   4. Notlösung: `"bild": {"typ": "app", …}` (Aufmacher aus den App-Screens), im Bericht sagen.
+      verwenden, sondern mit anderem Motiv neu bestellen.
+   **Nie App-Screens als Aufmacher (Owner 07.12.2026).** `"bild": {"typ": "app"}` ist abgeschafft (Test IN-20): Ein Bild
+   aus unserer App ist kein Titelbild. Sperrt die Firma den Abruf ihrer Bilder (Bot-Sperre, 403), gleich Stufe 3 bestellen,
+   nicht erst am Ende des Laufs. Die Bildbestellung dauert mit PR und Workflow etwa 30 Minuten; lieber erscheint der
+   Artikel etwas später als mit einem schlechten Aufmacher. Präsentationsfolien mit Text sind kein Aufmacher, höchstens
+   ein Bild im Text.
    Keine Agenturfotos, keine Bilder von Medien, keine Personenfotos außer offiziellen Vorstandsporträts. Bildmarken
    (Logos) nur auf offiziellem Material. Keine Partner-Logos-Kacheln („AMD × Oracle“) als Aufmacher: lieber Produkt,
    Standort oder Rechenzentrum. Zuschnitt 16:9 auf 1600 × 900 nach `insights/img/<slug>-<motiv>.jpg`, freigestellte

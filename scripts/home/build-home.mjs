@@ -137,6 +137,14 @@ const NINE = [['discover', 'Discover', 'Aktien entdecken', '/discover/'], ['quan
   ['elliott', 'Elliott', 'Wellenstruktur', '/elliott/'], ['screener', 'Screener', 'Eigene Filter', '/screener/'], ['vorsorge', 'Vorsorge', 'Sparplan und Rente', '/vorsorge/']]
   .map(([i, n, c, h]) => VUUI.tap(`${VUUI.hud(i, 40, 13)}<b>${n}</b><small>${c}</small>`, { href: h })).join('');
 
+// ---------- Reels (Owner 07.12.2026): Musterbeispiele Amazon und Tesla aus den recherchierten Inhalten, dazu der Produktbereich /reels/ ----------
+const reelIndex = has('aktie/reel-content/index.json') ? dataJson('aktie/reel-content/index.json').tickers || {} : {};
+const reelPlay = '<span class="vu-hud"><svg viewBox="0 0 24 24"><use href="/assets/product-icons.svg#reels"/></svg></span>';
+const REEL_TILES = [['AMZN', 'Amazon'], ['TSLA', 'Tesla']].filter(([t]) => reelIndex[t]).map(([t, n]) => {
+  const c = dataJson(`aktie/reel-content/${t}.json`);
+  return `<a class="vu-tap vu-tap--night path" href="/aktie/#/${t}/reel">${reelPlay}<span class="path-t"><b>${esc(n)} in 2 Minuten</b><small>${esc(String(c.hook).replace(/\*/g, ''))}</small><em>→ Reel abspielen</em></span></a>`;
+}).join('\n    ') + `\n    <a class="vu-tap vu-tap--lime path" href="/reels/">${reelPlay}<span class="path-t"><b>Alle Reels</b><small>${Object.keys(reelIndex).length.toLocaleString('de-DE')} Firmen: Geschäft, Geldquellen, Stärken, Kehrseite und Quiz.</small><em>→ Reels</em></span></a>`;
+
 // ---------- Zahlenreihe der Kopfkachel und „Weiter“-Karte am Seitenende (Texte wie bisher, nur die Form ist neu) ----------
 const BAND = VUUI.stats([['6.000+', 'US-Aktien'], ['9', 'Welten in einer App'], ['12 J.', 'Zahlen je Aktie aus Unternehmens\u00adberichten'], ['7.000+', 'ETFs für deine Vorsorge']]
   .map(([value, label]) => ({ value, label, tone: 'lime' })), { label: 'Vision Universe in Zahlen' });
@@ -154,7 +162,7 @@ const values = {
   JOURNEY_FROM: bn(rev[0].v), JOURNEY_FROM_YEAR: 'GJ ' + rev[0].fy, JOURNEY_TO: bn(rev.at(-1).v), JOURNEY_TO_YEAR: 'GJ ' + rev.at(-1).fy,
   JOURNEY_BARS: journeyBars,
   SWIPE_CARD: swipeCard, WORLD_TILES: worldTiles, WORLD_COUNT: String(themes.length),
-  NINE_WORLDS: NINE, BAND, NEXT,
+  NINE_WORLDS: NINE, BAND, NEXT, REEL_TILES,
   CANCEL_LINK: cancelLinkItem(read('konto/config.js')),
 };
 
