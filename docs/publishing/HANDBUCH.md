@@ -565,7 +565,7 @@ Offen: „Meine Reports“ ins Konto (wie die Watchlist), Knopf „Als Report“
 
 ## 12. Unternehmens-Reel der Aktienseite
 
-Owner 06.12.2026: jede Aktie bekommt eine Tiefenanalyse zum Durchtippen (`/aktie/#/<T>/reel`, Einstieg unter dem Chart der
+Owner 06.12.2026: jede Aktie bekommt ein Reel zum Durchtippen (`/aktie/#/<T>/reel`, Einstieg unter dem Chart der
 Aktienseite). Aufbau wie ein Reel: vollflächige Szenen, die von selbst weiterlaufen, Tippen rechts weiter, links zurück;
 Schätzfrage, Wissensfrage und eine Firmenkarte für die eigene Sammlung (Punkte im Browser, `localStorage` `vu-reel-karten-v1`).
 

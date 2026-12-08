@@ -1,7 +1,7 @@
 /* =========================================================================
    VISION UNIVERSE — aktie/reel.js        Das Unternehmens-Reel der Aktienseite
 
-   Owner 06.12.2026: jede Aktie bekommt eine Tiefenanalyse zum Durchtippen
+   Owner 06.12.2026: jede Aktie bekommt ein Reel zum Durchtippen
    (Story-Ablauf wie ein Reel, Icons, Bewegung, Schätzfrage, Firmenkarte).
 
    Zwei Schichten:
@@ -343,7 +343,7 @@
         var p = FLOAT[i];
         return '<div class="vr-fl vr-pop" style="left:' + p[0] + "%;top:" + p[1] + "%;--d:" + (0.05 + i * 0.15) + 's"><div class="vr-fl-t vr-c-' + p[4] + '" style="width:' + p[2] + "px;height:" + p[2] + "px;rotate:" + p[3] + "deg;animation-delay:" + (i * 0.4) + 's">' + svg(ic, Math.round(p[2] * 0.46)) + "</div></div>";
       }).join("") + "</div>" +
-        "<div" + a(0.5, "vr-kick vr-acc") + ">" + (s.deep ? "Tiefenanalyse" : "Kurzporträt") + " · Reel</div>" +
+        "<div" + a(0.5, "vr-kick vr-acc") + ">" + (s.deep ? "Reel" : "Kurzporträt · Reel") + "</div>" +
         '<h2 class="vr-a vr-giant" style="--d:.65s;font-size:' + sizeBy(s.title.length, [[7, 84], [10, 66], [14, 50], [99, 40]]) + 'px">' + esc(s.title) + "</h2>" +
         (s.hook ? '<p class="vr-a vr-hook" style="--d:.9s;font-size:' + sizeBy(s.hook.length, [[50, 27], [75, 23], [999, 20]]) + 'px">' + mark(s.hook) + "</p>" : "");
     },
@@ -376,8 +376,7 @@
           var v = prof ? x.prof : x.rev;
           return '<button type="button" class="vr-seg ' + (x === lead ? "vr-c-acc" : x === big ? "vr-c-fg" : "vr-c-mid") + '" data-vr="seg:' + i + '" aria-pressed="' + (x === sel) + '" style="flex-grow:' + Math.max(v, 0.01) + '">' + svg(x.icon, 26) + "<span>" + esc(x.name) + "</span><b>" + v + " %</b></button>";
         }).join("") + "</div>" +
-        '<p class="vr-sm" id="vr-seltext"><b>' + esc(sel.name) + ":</b> " + esc(sel.text) + "</p>" +
-        '<p class="vr-xs">Geschäftsjahr ' + s.gj + (s.profit ? " · Gewinn = Ergebnis der Sparten laut Bericht" : "") + "</p>";
+        '<p class="vr-sm" id="vr-seltext"><b>' + esc(sel.name) + ":</b> " + esc(sel.text) + "</p>";
     },
     verlauf: function (s, st) {
       var t = s.tracks[st.track] || s.tracks[0], p = t.points, max = Math.max.apply(null, p.map(function (x) { return Math.abs(x.v); })) || 1, last = p[p.length - 1], first = p[0];
@@ -405,8 +404,7 @@
           var b = BUBBLE[i], size = Math.round(Math.min(b[2], Math.max(44, 150 * Math.sqrt(p.pct / top)))), off = Math.round((b[2] - size) / 2);
           return '<div class="vr-pop" style="left:' + (b[0] + off) + "px;top:" + (b[1] + off) + "px;--d:" + (0.1 + i * 0.12) + 's"><button type="button" class="' + (i === 0 ? "vr-c-fg" : i === 2 ? "vr-c-acc" : i === 3 ? "vr-c-fg" : "vr-c-mid") + '" data-vr="src:' + i + '" aria-label="' + esc(p.name + ", " + p.pct + " Prozent") + '" aria-pressed="' + (p === sel) + '" style="width:' + size + "px;height:" + size + 'px">' + svg(p.icon, Math.round(size * (size >= 70 ? 0.3 : 0.5))) + (size >= 70 ? '<b style="font-size:' + Math.round(size / 5.5) + 'px">' + num(p.pct, 0) + " %</b>" : "") + "</button></div>";
         }).join("") + "</div>" +
-        '<div class="vr-tile"><div class="vr-row2"><b style="font-size:17px">' + esc(sel.name) + '</b><b class="vr-acc" style="font-size:17px">' + num(sel.pct, 0) + ' %</b></div><p class="vr-sm" style="margin-top:4px">' + esc(sel.text) + "</p></div>" +
-        '<p class="vr-xs">Anteil am Umsatz, Geschäftsjahr ' + s.gj + "</p>";
+        '<div class="vr-tile"><div class="vr-row2"><b style="font-size:17px">' + esc(sel.name) + '</b><b class="vr-acc" style="font-size:17px">' + num(sel.pct, 0) + ' %</b></div><p class="vr-sm" style="margin-top:4px">' + esc(sel.text) + "</p></div>";
     },
     list: function (s, st) {
       return "<div" + a(0, "vr-kick") + ">" + esc(s.kicker) + "</div>" +
@@ -419,7 +417,7 @@
       return "<div" + a(0, "vr-kick") + '>Der Zahlen-Check</div><p class="vr-a vr-big" style="--d:.1s;font-size:31px">Was die Geschäftsberichte zeigen</p>' + s.items.map(function (k, i) {
         var open = st.open === i;
         return '<button type="button" class="vr-a vr-li" data-vr="open:' + i + '" aria-expanded="' + open + '" style="--d:' + (0.3 + i * 0.18) + 's">' + circle(k.icon, "vr-ic-l") + "<span><b>" + esc(k.titel) + ": " + esc(k.kurz) + "</b><span>" + esc(open && k.text ? k.text : "Stufe laut Kennzahl") + "</span></span></button>";
-      }).join("") + '<p class="vr-xs">Stufen wie im Modul Fundamental. Beschreibung, keine Empfehlung.</p>';
+      }).join("");
     },
     bewertung: function (s) {
       var max = Math.max(s.pe, s.median), row = function (label, v, me, d) {
@@ -427,8 +425,7 @@
       };
       return "<div" + a(0, "vr-kick") + '>Die Bewertung</div><p class="vr-a vr-big" style="--d:.1s;font-size:31px">So viele Jahresgewinne kostet die Firma an der Börse</p>' +
         row("Diese Aktie (KGV)", s.pe, true, 0.3) + row("Mitte des Markts", s.median, false, 0.6) +
-        (s.label ? '<p class="vr-a vr-sm" style="--d:1s"><b>' + esc(s.label) + ".</b> Das KGV teilt den Kurs durch den Gewinn je Aktie der letzten zwölf Monate.</p>" : "") +
-        '<p class="vr-xs">Vergleich einer Kennzahl. Keine Aussage über den künftigen Kurs.</p>';
+        (s.label ? '<p class="vr-a vr-sm" style="--d:1s"><b>' + esc(s.label) + ".</b> Das KGV teilt den Kurs durch den Gewinn je Aktie der letzten zwölf Monate.</p>" : "");
     },
     finale: function (s, st, reel) {
       var q = s.quiz;
@@ -466,9 +463,8 @@
     el.className = "vr"; el.tabIndex = -1; el.setAttribute("role", "dialog"); el.setAttribute("aria-modal", "true"); el.setAttribute("aria-label", "Reel: " + reel.name);
     el.innerHTML = '<div class="vr-stage" data-theme="dark"><button type="button" class="vr-zone vr-zone-l" data-vr="prev" aria-label="Vorherige Szene"></button><button type="button" class="vr-zone vr-zone-r" data-vr="next" aria-label="Nächste Szene"></button>' +
       '<div class="vr-top"><div class="vr-prog">' + reel.scenes.map(function () { return "<i><b></b></i>"; }).join("") + '</div><div class="vr-head"><span class="vr-logo">' + esc(reel.ticker.slice(0, 5)) + '</span><div class="vr-id"><b>' + esc(reel.short) + '</b><span id="vr-scene"></span></div>' +
-      '<span class="vr-pts" aria-label="Punkte">' + '<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="' + ICONS.star + '"/></svg><span id="vr-pts">0</span></span>' +
       '<button type="button" class="vr-rnd" data-vr="pause" id="vr-pause" aria-label="Pausieren"></button><button type="button" class="vr-rnd" data-vr="close" aria-label="Reel schließen">' + X + "</button></div></div>" +
-      '<div class="vr-body" id="vr-body"></div><div class="vr-foot"><span>Beschreibung, keine Empfehlung</span><b id="vr-hint"></b></div></div>';
+      '<div class="vr-body" id="vr-body"></div><div class="vr-foot"><b id="vr-hint"></b></div></div>';
     var stage = el.firstChild, body = el.querySelector("#vr-body"), bars = el.querySelectorAll(".vr-prog i");
     function $(id) { return el.querySelector("#" + id); }
 
@@ -481,7 +477,6 @@
         b.firstChild.style.animationDuration = i === st.cur && !wait ? s.dur + "s" : "";
       });
       $("vr-scene").textContent = s.name + " · " + (st.cur + 1) + "/" + reel.scenes.length;
-      $("vr-pts").textContent = score(st, reel);
       $("vr-pause").innerHTML = '<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="' + (st.paused ? "M8 5l11 7-11 7z" : "M8 5v14M16 5v14") + '"/></svg>';
       $("vr-pause").setAttribute("aria-label", st.paused ? "Weiter abspielen" : "Pausieren");
       $("vr-pause").hidden = wait;
