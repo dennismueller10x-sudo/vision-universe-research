@@ -1017,21 +1017,53 @@ main,.story,.steps,.step{overflow-x:clip}
 /* Acht Menüpunkte (mit Marktbriefing) in einer Zeile: weniger Innenabstand; der Hinweis „Bald im Store“ steht im Knopf „Benachrichtigen“ und auf der Startseite. */
 @media(min-width:960px){.nav .links a{padding:9px 10px}.nav .appchip{display:none !important}}
 @media(min-width:960px) and (max-width:1279px){.nav .links{margin-left:4px}.nav .links a{padding:8px 8px;font-size:14px}.nav .links a[href$="#fragen"]{display:none}}
-/* Musterreels (Startseite, Produktseite Reels): echte Szenen aus dem Reel-Player, je 3,5 s, laufen ohne Skript durch */
+/* Reels Amazon und Tesla (Startseite, Produktseite Reels): echte Szenen aus dem Reel-Player laufen in der Vorschau ohne Skript durch;
+   ein Tipp öffnet das Reel im Vollbild (.rv, site.js). */
 .mr{padding-top:110px;padding-bottom:20px}
 .mr-lead{margin-top:18px;max-width:52ch;font-size:clamp(17px,1.5vw,20px);font-weight:600;color:#444}
 .mr-row{display:flex;flex-wrap:wrap;justify-content:center;gap:28px 56px;margin-top:44px}
-.mr-item{display:flex;flex-direction:column;align-items:center;gap:16px;margin:0}
+.mr-item{display:flex;flex-direction:column;align-items:center;gap:16px;margin:0;padding:0;border:0;background:none;font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.mr-item .aphone{display:block;transition:transform .35s var(--ease),box-shadow .35s var(--ease)}
+.mr-item:hover .aphone{transform:translateY(-6px)}
+.mr-item:focus-visible{outline:none}
+.mr-item:focus-visible .aphone{box-shadow:0 0 0 4px #fff,0 0 0 7px #000}
 .mr-phone{--pw:min(300px,78vw)}
 .mr-phone::after{display:none}
-.mr-scr{position:relative;flex:1;overflow:hidden;background:#000}
+.mr-scr{position:relative;display:block;flex:1;overflow:hidden;background:#000}
 .mr-scr img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0;opacity:0;animation:mrcycle 28s linear infinite}
 .mr-scr img:nth-child(1){animation-delay:-28s}.mr-scr img:nth-child(2){animation-delay:-24.5s}.mr-scr img:nth-child(3){animation-delay:-21s}.mr-scr img:nth-child(4){animation-delay:-17.5s}
 .mr-scr img:nth-child(5){animation-delay:-14s}.mr-scr img:nth-child(6){animation-delay:-10.5s}.mr-scr img:nth-child(7){animation-delay:-7s}.mr-scr img:nth-child(8){animation-delay:-3.5s}
 @keyframes mrcycle{0%{opacity:1}12.5%{opacity:1}14%{opacity:0}98.5%{opacity:0}100%{opacity:1}}
-.mr-phone:hover .mr-scr img{animation-play-state:paused}
-.mr-item figcaption{display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center}
-.mr-item figcaption b{font-size:22px;font-weight:900;letter-spacing:-.03em}
-.mr-item figcaption span{font-size:14px;font-weight:650;color:#555}
+.mr-item:hover .mr-scr img{animation-play-state:paused}
+.mr-play{display:inline-flex;align-items:center;gap:8px;margin-top:6px;padding:10px 20px 10px 14px;border-radius:99px;background:#000;color:#fff;font-size:15.5px;font-weight:900;white-space:nowrap;transition:transform .3s var(--ease),background .3s}
+.mr-play svg{width:18px;height:18px;color:var(--lime)}
+.mr-item:hover .mr-play{transform:scale(1.05)}
+.mr-cap{display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center}
+.mr-cap b{font-size:22px;font-weight:900;letter-spacing:-.03em}
+.mr-cap>span:not(.mr-play){font-size:14px;font-weight:650;color:#555}
 .mr-cta{display:flex;justify-content:center;margin-top:36px}
 @media(prefers-reduced-motion:reduce){.mr-scr img{animation:none}.mr-scr img:first-child{opacity:1}}
+/* Vollbild-Reel */
+html.rv-on{overflow:hidden}
+.rv{position:fixed;inset:0;z-index:10000;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.9);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.rv[hidden]{display:none}
+.rv-box{position:relative;display:flex;flex-direction:column;width:100vw;height:100vh;height:100dvh;background:#000;color:#fff;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
+@media(min-width:600px){.rv-box{width:auto;height:min(92vh,900px);aspect-ratio:780/1650;border-radius:28px;box-shadow:0 40px 120px -30px rgba(200,245,60,.35),0 0 0 1px rgba(255,255,255,.12)}}
+.rv-top{flex:none;padding:calc(env(safe-area-inset-top) + 10px) 12px 10px}
+.rv-bars{display:flex;gap:4px}
+.rv-bars i{position:relative;flex:1;height:3px;border-radius:2px;background:rgba(255,255,255,.28);overflow:hidden}
+.rv-bars i b{position:absolute;inset:0;width:0;background:#fff;border-radius:2px}
+.rv-hd{display:flex;align-items:center;gap:10px;margin-top:10px}
+.rv-logo{display:grid;place-items:center;flex:none;width:38px;height:38px;border-radius:50%;background:var(--lime);color:#000;font-size:10.5px;font-weight:900;letter-spacing:-.02em}
+.rv-t{display:flex;flex:1;flex-direction:column;min-width:0;line-height:1.2}
+.rv-t b{font-size:16px;font-weight:900}
+.rv-t small{overflow:hidden;font-size:13px;font-weight:650;color:#a8a8a8;white-space:nowrap;text-overflow:ellipsis}
+.rv-btn{display:grid;place-items:center;flex:none;width:42px;height:42px;border:0;border-radius:50%;background:#1d1d1d;color:#fff;cursor:pointer}
+.rv-btn svg{width:20px;height:20px}
+.rv-btn:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
+.rv-nav:focus{outline:none}
+.rv-scr{position:relative;flex:1;min-height:0;background:#000;transition:background-color .2s}
+.rv-scr img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:50% 0;pointer-events:none}
+.rv-nav{position:absolute;top:0;bottom:0;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.rv-prev{left:0;width:30%}
+.rv-next{right:0;width:70%}
