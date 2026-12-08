@@ -52,7 +52,7 @@ export async function newsArtikelPages(base = root) {
   }
   return pages;
 }
-export const SITE_PAGES = ['start/index.html','app/index.html','news/index.html','magazin/index.html','report/index.html',...['discover','fundamental','technical','supertrader','vorsorge','screener','atlas','quant','hedgefonds','elliott','portfolios','reports'].map(id=>`produkte/${id}/index.html`)];
+export const SITE_PAGES = ['start/index.html','app/index.html','news/index.html','magazin/index.html','report/index.html',...['discover','fundamental','technical','supertrader','vorsorge','screener','atlas','quant','hedgefonds','elliott','portfolios','reports','reels'].map(id=>`produkte/${id}/index.html`)];
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 export function validateConfig(config = {}) {
   const keys=['mode','liveFlowVerified','privacyReviewed','privacyHtmlPath'];
