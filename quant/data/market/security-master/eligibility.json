@@ -1,9 +1,9 @@
 {
- "generatedAt": "2026-12-05T15:48:06.786Z",
+ "generatedAt": "2026-12-08T06:21:23.882Z",
  "version": "us-security-master-1.3.0",
  "classificationRuleVersion": "us-security-master-rules-1.3.3",
  "coverageEngine": "coverage-metrics-1.0.0",
- "today": "2026-12-05",
+ "today": "2026-12-08",
  "phase": "POST_BACKFILL_CLEANUP_NO_PRICE_REQUESTS",
  "tiingoPriceRequests": 0,
  "scope": "US_LISTED_EQUITIES_PRODUCT_ELIGIBILITY",
@@ -27,8 +27,8 @@
   "file": "quant/data/market/security-master/company-names.json",
   "present": true,
   "version": "company-names-1.0.0",
-  "generatedAt": "2026-12-04T07:29:27.665Z",
-  "sha256": "9be85df67ffe9fc9226819a30273fa040a96a4c2cce4ab6d50bb1da47909c1c9",
+  "generatedAt": "2026-12-05T15:48:17.528Z",
+  "sha256": "c56cd78f23abef3fa33c9298291f9a387e007abdc30a471527131b7d06a7b5cd",
   "names": 7580,
   "reclassified": {
    "EQUITY_COMMON->TRUST": 116,
@@ -61,15 +61,15 @@
  },
  "counts": {
   "universeMembers": 7835,
-  "ELIGIBLE": 5066,
+  "ELIGIBLE": 5064,
   "SEPARATE_CLASS": 684,
-  "EXCLUDED": 2049,
-  "REVIEW": 36,
-  "productUniverse": 5786
+  "EXCLUDED": 2050,
+  "REVIEW": 37,
+  "productUniverse": 5785
  },
  "excludedByClass": {
   "EQUITY_COMMON": 427,
-  "ETF": 398,
+  "ETF": 399,
   "TRUST": 2,
   "DEBT": 154,
   "TEST_SECURITY": 44,
@@ -90,7 +90,7 @@
   "PREFERRED": 405
  },
  "reviewByReason": {
-  "UNCONFIRMED:LISTING_INACTIVE": 337,
+  "UNCONFIRMED:LISTING_INACTIVE": 341,
   "UNCONFIRMED:OTC_VENUE_OUT_OF_CURRENT_POLICY": 9,
   "UNCONFIRMED:CLASS_PREFERRED_SEPARATE_FROM_PRIMARY_COMMON_EQUITY": 35,
   "UNCONFIRMED:CLASS_WARRANT_NOT_AN_EQUITY": 13,
@@ -60204,7 +60204,7 @@
    "review_flags": [
     "NAME_MISSING_ADR_REIT_SPAC_UNVERIFIED",
     "MASTER_REJUDGED:EQUITY_COMMON",
-    "DORMANT_LISTING:PENNY_PRICE"
+    "DORMANT_LISTING:CARRIED"
    ],
    "start_date": "2018-02-16"
   },
@@ -69215,7 +69215,7 @@
    "review_flags": [
     "NAME_MISSING_ADR_REIT_SPAC_UNVERIFIED",
     "MASTER_REJUDGED:EQUITY_COMMON",
-    "DORMANT_LISTING:PENNY_PRICE"
+    "DORMANT_LISTING:CARRIED"
    ],
    "start_date": "2020-02-24"
   },
@@ -76602,7 +76602,7 @@
    "review_flags": [
     "NASDAQ_FIFTH_LETTER_ROOT_LISTED",
     "MASTER_REJUDGED:PREFERRED",
-    "DORMANT_LISTING:FROZEN_CLOSE"
+    "DORMANT_LISTING:CARRIED"
    ],
    "start_date": "2021-02-25"
   },
@@ -101706,7 +101706,7 @@
    "review_flags": [
     "NAME_MISSING_ADR_REIT_SPAC_UNVERIFIED",
     "MASTER_REJUDGED:EQUITY_COMMON",
-    "DORMANT_LISTING:PENNY_PRICE"
+    "DORMANT_LISTING:CARRIED"
    ],
    "start_date": "2026-04-15"
   },
@@ -113652,14 +113652,13 @@
    "instrument_type": "EQUITY_COMMON",
    "classification_status": "CLASSIFIED",
    "classification_confidence": "HIGH",
-   "active_status": "ACTIVE",
-   "product_eligibility": "ELIGIBLE",
-   "product_eligibility_reason": "US_COMMON_EQUITY_ON_PRIMARY_VENUE",
-   "evidence_source": "SECURITY_MASTER_REJUDGED+EXCHANGE_DIRECTORY",
+   "active_status": "INACTIVE",
+   "product_eligibility": "REVIEW",
+   "product_eligibility_reason": "UNCONFIRMED:LISTING_INACTIVE",
+   "evidence_source": "SECURITY_MASTER_REJUDGED",
    "review_flags": [
     "NAME_MISSING_ADR_REIT_SPAC_UNVERIFIED",
-    "MASTER_REJUDGED:EQUITY_COMMON",
-    "EXCHANGE_DIRECTORY_LISTED_ACTIVE"
+    "MASTER_REJUDGED:EQUITY_COMMON"
    ],
    "start_date": "2024-08-27"
   },
@@ -130912,16 +130911,16 @@
    "ticker": "WTIB",
    "securityId": "ref_WTIB",
    "exchange": "NYSE",
-   "instrument_type": "EQUITY_COMMON",
+   "instrument_type": "ETF",
    "classification_status": "CLASSIFIED",
    "classification_confidence": "HIGH",
    "active_status": "ACTIVE",
-   "product_eligibility": "ELIGIBLE",
-   "product_eligibility_reason": "US_COMMON_EQUITY_ON_PRIMARY_VENUE",
-   "evidence_source": "SECURITY_MASTER_REJUDGED",
+   "product_eligibility": "EXCLUDED",
+   "product_eligibility_reason": "CONFIRMED_NON_EQUITY:ETF",
+   "evidence_source": "SECURITY_MASTER_REJUDGED+CONFIRMED_NON_EQUITY_REGISTER",
    "review_flags": [
-    "NAME_MISSING_ADR_REIT_SPAC_UNVERIFIED",
-    "MASTER_REJUDGED:EQUITY_COMMON"
+    "MASTER_REJUDGED:EQUITY_COMMON",
+    "CONFIRMED_NON_EQUITY_REGISTER:EQUITY_COMMON"
    ],
    "start_date": "2025-12-10"
   },
@@ -133162,10 +133161,10 @@
   }
  ],
  "exchangeDirectoryApplied": {
-  "at": "2026-12-05T15:48:08.123Z",
+  "at": "2026-12-08T06:21:25.089Z",
   "ruleVersion": "exchange-directory-class-1.0.0",
   "source": "NASDAQ_TRADER_SYMBOL_DIRECTORY",
-  "directoryAsOf": "2026-12-04",
+  "directoryAsOf": "2026-12-07",
   "classes": [
    "DEBT",
    "ETN",
@@ -133178,8 +133177,8 @@
   "changed": 522,
   "skippedTickerReuse": 16,
   "byTransition": {
-   "EQUITY_COMMON/REVIEW -> EQUITY_COMMON/ELIGIBLE": 36,
-   "EQUITY_COMMON/REVIEW -> ETF/EXCLUDED": 3,
+   "EQUITY_COMMON/REVIEW -> EQUITY_COMMON/ELIGIBLE": 35,
+   "EQUITY_COMMON/REVIEW -> ETF/EXCLUDED": 4,
    "EQUITY_COMMON/ELIGIBLE -> ETF/EXCLUDED": 249,
    "EQUITY_COMMON/ELIGIBLE -> DEBT/EXCLUDED": 113,
    "PREFERRED/REVIEW -> PREFERRED/SEPARATE_CLASS": 25,
@@ -133197,18 +133196,18 @@
   },
   "countsBefore": {
    "universeMembers": 7835,
-   "ELIGIBLE": 5586,
+   "ELIGIBLE": 5582,
    "SEPARATE_CLASS": 779,
    "EXCLUDED": 1060,
-   "REVIEW": 410,
+   "REVIEW": 414,
    "productUniverse": 6775
   },
   "script": "scripts/market/apply-exchange-directory.mjs"
  },
  "endedListingsApplied": {
-  "at": "2026-12-05T15:48:09.062Z",
+  "at": "2026-12-08T06:21:26.034Z",
   "ruleVersion": "ended-listings-1.0.0",
-  "referenceSession": "2026-12-04",
+  "referenceSession": "2026-12-07",
   "maxLag": 2,
   "graceDays": 7,
   "changed": 342,
@@ -133222,43 +133221,39 @@
   "renameWarnings": [],
   "countsBefore": {
    "universeMembers": 7835,
-   "ELIGIBLE": 5212,
+   "ELIGIBLE": 5207,
    "SEPARATE_CLASS": 784,
-   "EXCLUDED": 1502,
-   "REVIEW": 337,
-   "productUniverse": 6333
+   "EXCLUDED": 1503,
+   "REVIEW": 341,
+   "productUniverse": 6332
   },
   "script": "scripts/market/apply-ended-listings.mjs"
  },
  "dormantListingsApplied": {
-  "at": "2026-12-05T15:48:09.706Z",
+  "at": "2026-12-08T06:21:26.714Z",
   "ruleVersion": "dormant-listings-1.0.0",
   "stalenessVersion": "core-listing-staleness-1.1.0",
-  "today": "2026-12-05",
+  "today": "2026-12-08",
   "minRun": 30,
   "belowClose": 0.1,
   "changed": 205,
   "byRule": {
-   "DORMANT_LISTING:CARRIED": 201,
-   "DORMANT_LISTING:PENNY_PRICE": 3,
-   "DORMANT_LISTING:FROZEN_CLOSE": 1
+   "DORMANT_LISTING:CARRIED": 205
   },
   "byReasons": {
-   "CARRIED": 201,
-   "PENNY_PRICE": 3,
-   "FROZEN_CLOSE": 1
+   "CARRIED": 205
   },
-  "judged": 5765,
+  "judged": 5760,
   "skippedTickerReuse": 16,
   "exempt": [],
   "unusedExempt": [],
   "countsBefore": {
    "universeMembers": 7835,
-   "ELIGIBLE": 5192,
+   "ELIGIBLE": 5190,
    "SEPARATE_CLASS": 716,
-   "EXCLUDED": 1844,
-   "REVIEW": 83,
-   "productUniverse": 5991
+   "EXCLUDED": 1845,
+   "REVIEW": 84,
+   "productUniverse": 5990
   },
   "script": "scripts/market/apply-dormant-listings.mjs"
  }
