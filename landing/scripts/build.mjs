@@ -5,6 +5,7 @@ import {fileURLToPath} from 'node:url';
 import {createHash} from 'node:crypto';
 import {mitStrukturiertenDaten, llmsTxt} from './seo.mjs';
 import {ratgeberSeiten} from './ratgeber.mjs';
+import {reportSeiten} from './report-mag7.mjs';
 import {WEITERE, RECHT, teilenTags} from './teilen.mjs';
 
 // Umleitungen der alten Shopify-Adressen (Cloudflare Pages _redirects, Reihenfolge zählt: erste Regel gewinnt).
@@ -141,7 +142,7 @@ export async function build({output = resolve(root,'dist'), config = {}, product
     html=html.replace(`${attribute}="./${asset}"`,`${attribute}="./${asset}?v=${version}"`);
   }
   // Story-Website: Stil und Skript mit inhaltsabhängigen Adressen auf allen Seiten.
-  const stamp={};for(const asset of ['web/site.css','web/site.js','web/home.css','web/home.js','web/sub.css','web/sub.js','web/consent.js','web/liste.css','web/news-artikel.css','web/ratgeber.css','web/ratgeber.js','newsletter.js'])stamp[asset]=createHash('sha256').update(await readFile(resolve(output,asset))).digest('hex').slice(0,16);
+  const stamp={};for(const asset of ['web/site.css','web/site.js','web/home.css','web/home.js','web/sub.css','web/sub.js','web/consent.js','web/liste.css','web/news-artikel.css','web/ratgeber.css','web/ratgeber.js','web/report.css','web/report.js','newsletter.js'])stamp[asset]=createHash('sha256').update(await readFile(resolve(output,asset))).digest('hex').slice(0,16);
   for(const asset of ['marktbriefing/mb.css','marktbriefing/mb.js']){try{stamp[asset]=createHash('sha256').update(await readFile(resolve(output,asset))).digest('hex').slice(0,16);}catch{/* noch nicht vorhanden */}}
   const stampPage=(page,prefix)=>{for(const asset of Object.keys(stamp))page=page.replaceAll(`"${prefix}${asset}"`,`"${prefix}${asset}?v=${stamp[asset]}"`);return page;};
   html=stampPage(html,'./').replace('<meta name="vu-ga" content="">',`<meta name="vu-ga" content="${ga}">`);
@@ -151,8 +152,11 @@ export async function build({output = resolve(root,'dist'), config = {}, product
   html=mitStrukturiertenDaten('index.html',html);
   await writeFile(resolve(output,'index.html'),html);
   const llmsSeiten=[{pfad:'index.html',html}];
+  const report=reportSeiten();
   for(const path of [...SITE_PAGES,...mbPages,...newsPages]){
     let page=await readFile(resolve(output,path),'utf8');
+    // /report/: Hinweis auf den Aktienreport im Web (Magnificent 7), sobald er freigegeben ist.
+    if(path==='report/index.html'&&report.oeffentlich)page=page.replace('<section class="full pvabout">',report.teaser('../')+'<section class="full pvabout">');
     if(path==='start/index.html')page=formState(page);
     // Der Sync-Lauf („Integrate shared navigation on new pages“) fügt die research-Navigation in neue Seiten ein. Auf www gibt
     // es /assets/site-navigation.* nicht (404); die Story-Seiten haben ihr eigenes Menü. Wie bei index.html hier entfernen.
@@ -170,6 +174,16 @@ export async function build({output = resolve(root,'dist'), config = {}, product
     await mkdir(dirname(resolve(output,r.pfad)),{recursive:true});
     await writeFile(resolve(output,r.pfad),page);
     llmsSeiten.push({pfad:r.pfad,html:page});
+  }
+  // Aktienreport im Web: Magnificent 7 (scripts/report-mag7.mjs). Für Suchmaschinen erst nach Owner-Freigabe
+  // ("oeffentlich": true in landing/report-inhalt/mag7/start.json), bis dahin noindex und nicht in der Sitemap.
+  for(const r of report.seiten){
+    let page=r.html.replace('<head>','<head>\n  <meta http-equiv="Content-Security-Policy" content="'+esc(csp)+'">\n  <meta name="referrer" content="no-referrer">');
+    if (production && report.oeffentlich) page = page.replace('content="noindex, nofollow"','content="index, follow"');
+    page=stampPage(page,'../'.repeat(r.pfad.split('/').length-1)).replace('<meta name="vu-ga" content="">',`<meta name="vu-ga" content="${ga}">`);
+    await mkdir(dirname(resolve(output,r.pfad)),{recursive:true});
+    await writeFile(resolve(output,r.pfad),page);
+    if (report.oeffentlich) llmsSeiten.push({pfad:r.pfad,html:page});
   }
   // Unbekannte Adressen: echte 404-Seite statt stiller Startseite (Cloudflare Pages liefert 404.html mit Status 404).
   // Die Seite bleibt immer noindex; Pfade sind absolut, daher Stempel mit Präfix "/".
@@ -213,7 +227,7 @@ export async function build({output = resolve(root,'dist'), config = {}, product
   await writeFile(resolve(output,'llms.txt'),llmsTxt(llmsSeiten));
   for (const f of (await readdir(root)).filter(f=>/^[0-9a-f]{32}\.txt$/.test(f))) await cp(resolve(root,f),resolve(output,f));
   await writeFile(resolve(output,'robots.txt'),production?'User-agent: *\nAllow: /\nSitemap: https://www.visionuniverse.de/sitemap.xml\n':'User-agent: *\nDisallow: /\n');
-  if (production) await writeFile(resolve(output,'sitemap.xml'),'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://www.visionuniverse.de/</loc></url>'+[...SITE_PAGES,...mbPages,...newsPages].map(p=>'<url><loc>https://www.visionuniverse.de/'+p.replace('index.html','')+'</loc></url>').join('')+ratgeber.seiten.map(r=>'<url><loc>https://www.visionuniverse.de/'+r.pfad.replace('index.html','')+'</loc>'+(r.stand?'<lastmod>'+r.stand+'</lastmod>':'')+'</url>').join('')+'</urlset>');
+  if (production) await writeFile(resolve(output,'sitemap.xml'),'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://www.visionuniverse.de/</loc></url>'+[...SITE_PAGES,...mbPages,...newsPages].map(p=>'<url><loc>https://www.visionuniverse.de/'+p.replace('index.html','')+'</loc></url>').join('')+[...ratgeber.seiten,...(report.oeffentlich?report.seiten:[])].map(r=>'<url><loc>https://www.visionuniverse.de/'+r.pfad.replace('index.html','')+'</loc>'+(r.stand?'<lastmod>'+r.stand+'</lastmod>':'')+'</url>').join('')+'</urlset>');
   // Advanced-mode source contains binding names, never credential values.
   await cp(resolve(root,'server/newsletter.mjs'),resolve(output,'_worker.js'));
   await writeFile(resolve(output,'_routes.json'),JSON.stringify({version:1,include:['/api/*','/.newsletter-internal/*','/_worker*','/server/*'],exclude:[]}));
