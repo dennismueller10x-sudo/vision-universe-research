@@ -1,14 +1,15 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "ISOU",
-  "stand": "2026-12-07",
+  "stand": "2026-12-09",
+  "datenstand": "2026-09-30",
   "hook": "Ein Erzkörper, der zu *einem Drittel* aus Uranoxid besteht.",
-  "satz": "Ein kanadisches Uranunternehmen mit der sehr reichen Lagerstätte Hurricane in Saskatchewan und stillgelegten Uranminen in Utah.",
+  "satz": "Kanadisches Uranunternehmen mit der sehr reichen Lagerstätte Hurricane in Saskatchewan, dem Projekt Wiluna in Australien und einem Anteil an DISA Uranium (Utah-Minen).",
   "karte": "Uran-Entwickler aus Kanada",
   "bausteine": [
     { "icon": "bolt", "name": "Uran" },
     { "icon": "search", "name": "Erkundung" },
-    { "icon": "factory", "name": "Minen in Utah" }
+    { "icon": "factory", "name": "Anteil an DISA" }
   ],
   "schaetzfrage": {
     "frage": "Wie hoch ist der durchschnittliche Urangehalt der Lagerstätte Hurricane (Indicated)?",
@@ -18,13 +19,13 @@
   },
   "staerken": [
     { "icon": "gem", "titel": "Extrem reiche Lagerstätte", "kurz": "48,6 Mio. Pfund bei 34,5 %.", "text": "Hurricane im Athabasca-Becken enthält laut Schätzung 48,6 Mio. Pfund Uranoxid mit 34,5 % Gehalt (Kategorie Indicated)." },
-    { "icon": "pin", "titel": "Genehmigte Minen in Utah", "kurz": "Drei frühere Fördergruben.", "text": "IsoEnergy besitzt in Utah drei früher fördernde, genehmigte Uranminen, darunter Tony M. Dort lief 2026 ein Probeabbau." },
-    { "icon": "truck", "titel": "Mühle in der Nähe", "kurz": "Vertrag mit Energy Fuels.", "text": "Mit Energy Fuels gibt es einen Vertrag, Erz aus Utah in der White-Mesa-Mühle zu verarbeiten. Tony M liegt in Lkw-Entfernung." }
+    { "icon": "pin", "titel": "Wiluna in Australien", "kurz": "Toro Energy im Juni 2026 übernommen.", "text": "Mit Toro Energy erwarb IsoEnergy am 25. Juni 2026 das Uranprojekt Wiluna in Westaustralien. Es hat eine historische Ressource von 69,1 Mio. Pfund Uranoxid." },
+    { "icon": "truck", "titel": "Anteil an DISA Uranium", "kurz": "Rund 35 % nach dem Utah-Verkauf.", "text": "Die Utah-Minen (u. a. Tony M) verkaufte IsoEnergy am 19. August 2026 an DISA Uranium und hält nun rund 35,1 % an DISA. Die Minen haben Lohnverarbeitungsverträge mit Energy Fuels." }
   ],
   "risiken": [
-    { "icon": "clock", "titel": "Förderung noch offen", "kurz": "Neustart in Utah nicht entschieden.", "text": "Der Neustart von Tony M war für 2025 angepeilt. Nach dem Stand von 2026 läuft erst ein Probeabbau, eine Entscheidung steht aus." },
+    { "icon": "clock", "titel": "Förderung noch offen", "kurz": "Utah-Minen auf Stand-by.", "text": "Der Probeabbau in Tony M ist abgeschlossen. Die Minen gehören seit August 2026 DISA und stehen auf Stand-by, ein Neustart hängt von den Marktbedingungen ab." },
     { "icon": "chart", "titel": "Abhängig vom Uranpreis", "kurz": "Der Preis schwankt stark.", "text": "Ob sich Abbau lohnt, hängt am Uranpreis. Dieser schwankt mit der Politik zur Kernkraft und mit dem Angebot großer Förderländer." },
-    { "icon": "search", "titel": "Ältere Schätzungen", "kurz": "Ressource von 2022.", "text": "Die Ressourcenschätzungen für Hurricane und Tony M stammen aus dem Jahr 2022. Eine Machbarkeitsstudie für Hurricane fehlt bisher." }
+    { "icon": "search", "titel": "Ältere Schätzungen", "kurz": "Ressource von 2022.", "text": "Die Ressourcenschätzung für Hurricane stammt aus dem Jahr 2022. Der Quartalsbericht zum 30. September 2026 nennt weder eine neue Schätzung noch eine Studie." }
   ],
   "quiz": {
     "frage": "In welcher Region liegt die Uranlagerstätte Hurricane?",
@@ -34,6 +35,7 @@
   },
   "belege": [
     { "titel": "IsoEnergy: Erste Ressourcenschätzung für die Lagerstätte Hurricane (Newswire)", "url": "https://newswire.ca/news-releases/isoenergy-announces-initial-mineral-resource-estimate-for-the-high-grade-hurricane-uranium-deposit-869274419.html", "abgerufen": "2026-12-07" },
+    { "titel": "IsoEnergy: Lagebericht (MD&A) für die ersten neun Monate bis 30. September 2026 (SEC, Form 6-K)", "url": "https://www.sec.gov/Archives/edgar/data/1997377/000110465926122863/tm2628712d1_ex99-1.htm", "abgerufen": "2026-12-09" },
     { "titel": "IsoEnergy: Probeabbau in der Uranmine Tony M in Utah", "url": "https://investingnews.com/isoenergy-initiates-bulk-sample-program-at-the-tony-m-uranium-mine-in-utah-a-key-step-toward-a-potential-restart-decision/", "abgerufen": "2026-12-07" },
     { "titel": "World Nuclear News: IsoEnergy to reopen Utah uranium mine", "url": "https://wnn.world-nuclear.org/articles/isoenergy-to-reopen-utah-uranium-mine", "abgerufen": "2026-12-07" }
   ]
