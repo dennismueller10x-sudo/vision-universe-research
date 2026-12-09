@@ -1,39 +1,101 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "LADR",
-  "stand": "2026-12-06",
+  "stand": "2026-12-09",
+  "datenstand": "2026-09-30",
   "hook": "Ein Immobilien-Kreditgeber, dessen Chefs selbst der *größte* Aktionär sind.",
   "satz": "Ein Immobilienfinanzierer (REIT), der Hypothekenkredite für Gewerbeimmobilien vergibt, Anleihen auf solche Kredite hält und vermietete Gebäude besitzt.",
   "karte": "Kreditgeber für Gewerbeimmobilien",
   "bausteine": [
-    { "icon": "bank", "name": "Hypotheken" },
-    { "icon": "chart", "name": "Wertpapiere" },
-    { "icon": "building", "name": "Immobilien" }
+    {
+      "icon": "bank",
+      "name": "Hypotheken"
+    },
+    {
+      "icon": "chart",
+      "name": "Wertpapiere"
+    },
+    {
+      "icon": "building",
+      "name": "Immobilien"
+    }
   ],
   "schaetzfrage": {
-    "frage": "Wie viel Prozent der Ladder-Aktien halten Management und Aufsichtsrat zusammen?",
-    "antwort": 11,
+    "frage": "Wie viel Prozent der Ladder-Aktien halten Insider wie Management und Aufsichtsrat?",
+    "antwort": 13,
     "einheit": "%",
-    "text": "Über 11 %. Damit sind Management und Board zusammen der größte Aktionär des Unternehmens."
+    "text": "Rund 13 % nennt Ladder in der Mitteilung zum 3. Quartal 2026. Die Führung ist damit selbst stark beteiligt."
   },
   "staerken": [
-    { "icon": "star", "titel": "Investment-Grade-Rating", "kurz": "Baa3 von Moody's, BBB- von Fitch.", "text": "2025 erhielt Ladder Ratings im Investment-Grade-Bereich. Das öffnet den Markt für unbesicherte Anleihen zu günstigeren Zinsen." },
-    { "icon": "shield", "titel": "Erstrangige Kredite", "kurz": "Vorrang bei der Sicherheit.", "text": "Ladder vergibt vor allem erstrangige Hypothekenkredite. Im Ernstfall wird der erste Kreditgeber zuerst aus der Immobilie bedient." },
-    { "icon": "users", "titel": "Eigentümer führen selbst", "kurz": "Intern gemanagt, über 11 % Insider.", "text": "Ladder wird intern geführt, also von eigenen Angestellten statt von einem externen Verwalter. Die Führung hält selbst viele Aktien." }
+    {
+      "icon": "star",
+      "titel": "Investment-Grade-Rating",
+      "kurz": "Baa3 von Moody's, BBB- von Fitch.",
+      "text": "Ladder hat Ratings im Investment-Grade-Bereich (Baa3 von Moody's, BBB- von Fitch). Das öffnet den Markt für unbesicherte Anleihen zu günstigeren Zinsen."
+    },
+    {
+      "icon": "shield",
+      "titel": "Erstrangige Kredite",
+      "kurz": "Vorrang bei der Sicherheit.",
+      "text": "Ladder vergibt vor allem erstrangige Hypothekenkredite. Im Ernstfall wird der erste Kreditgeber zuerst aus der Immobilie bedient."
+    },
+    {
+      "icon": "users",
+      "titel": "Eigentümer führen selbst",
+      "kurz": "Intern gemanagt, rund 13 % Insider.",
+      "text": "Ladder wird intern geführt, also von eigenen Angestellten statt von einem externen Verwalter. Die Führung hält selbst viele Aktien."
+    }
   ],
   "risiken": [
-    { "icon": "down", "titel": "Ausfallende Kredite", "kurz": "4 Kredite ohne Zinszahlung.", "text": "Ende 2025 liefen vier Kredite über 129,7 Mio. $ ohne Zinseingang, 2,5 % der Bilanzsumme. Ausfälle drücken den Gewinn." },
-    { "icon": "building", "titel": "Gewerbeimmobilien unter Druck", "kurz": "Büros und Co. schwanken im Wert.", "text": "Sinken Mieten oder Werte von Gewerbeimmobilien, können Kreditnehmer schwerer zurückzahlen oder neu finanzieren." },
-    { "icon": "pct", "titel": "Zinsen bestimmen das Geschäft", "kurz": "Zinsertrag 2025 deutlich gesunken.", "text": "Der Nettozinsertrag fiel 2025 von 137,1 auf 92,0 Mio. $. Zinsen beeinflussen Erträge, Finanzierungskosten und Nachfrage." }
+    {
+      "icon": "down",
+      "titel": "Ausfallende Kredite",
+      "kurz": "4 Kredite ohne Zinszahlung.",
+      "text": "Ende 2025 liefen vier Kredite über 129,7 Mio. $ ohne Zinseingang. Im 3. Quartal 2026 schrieb Ladder 3,5 Mio. $ seiner Kreditrückstellung ab."
+    },
+    {
+      "icon": "building",
+      "titel": "Gewerbeimmobilien unter Druck",
+      "kurz": "Büros und Co. schwanken im Wert.",
+      "text": "Sinken Mieten oder Werte von Gewerbeimmobilien, können Kreditnehmer schwerer zurückzahlen oder neu finanzieren."
+    },
+    {
+      "icon": "pct",
+      "titel": "Zinsen bestimmen das Geschäft",
+      "kurz": "Zinsertrag 2025 deutlich gesunken.",
+      "text": "Der Nettozinsertrag fiel 2025 von 137,1 auf 92,0 Mio. $; im 3. Quartal 2026 lag er bei 28,8 Mio. $. Der Quartalsgewinn von 65,9 Mio. $ kam vor allem aus einem Gebäudeverkauf."
+    }
   ],
   "quiz": {
     "frage": "Womit verdient Ladder vor allem Geld?",
-    "optionen": ["Eigenheim-Kredite", "Gewerbe-Immobilienkredite", "Kreditkarten"],
+    "optionen": [
+      "Eigenheim-Kredite",
+      "Gewerbe-Immobilienkredite",
+      "Kreditkarten"
+    ],
     "richtig": 1,
     "text": "Das Hauptgeschäft sind erstrangige Hypothekenkredite für Gewerbeimmobilien aller Art."
   },
   "belege": [
-    { "titel": "Ladder Capital: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung, PDF)", "url": "https://s2.q4cdn.com/455099226/files/doc_financials/2025/sr/LADR-Q4-2025-Earnings-Press-Release.pdf", "abgerufen": "2026-12-06" },
-    { "titel": "Ladder Capital (LADR) Q4 2025 Earnings Transcript (The Motley Fool)", "url": "https://www.fool.com/earnings/call-transcripts/2026/02/05/ladder-capital-ladr-q4-2025-earnings-transcript/", "abgerufen": "2026-12-06" }
+    {
+      "titel": "Ladder Capital: Quartalsbericht 3. Quartal 2026 (Form 10-Q)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1577670/000157767026000055/ladr-20260930.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Ladder Capital Corp Reports Results for the Quarter Ended September 30, 2026 (Pressemitteilung)",
+      "url": "https://finviz.com/news/403573/ladder-capital-corp-reports-results-for-the-quarter-ended-september-30-2026",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Ladder Capital: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung, PDF)",
+      "url": "https://s2.q4cdn.com/455099226/files/doc_financials/2025/sr/LADR-Q4-2025-Earnings-Press-Release.pdf",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "Ladder Capital (LADR) Q4 2025 Earnings Transcript (The Motley Fool)",
+      "url": "https://www.fool.com/earnings/call-transcripts/2026/02/05/ladder-capital-ladr-q4-2025-earnings-transcript/",
+      "abgerufen": "2026-12-06"
+    }
   ]
 }

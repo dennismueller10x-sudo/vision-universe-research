@@ -1,14 +1,23 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "LBGJ",
-  "stand": "2026-12-07",
+  "stand": "2026-12-09",
   "hook": "Herde und Dunstabzüge für *Kantinen* in Schulen und Krankenhäusern.",
   "satz": "Li Bang aus Jiangyin in China baut Großküchen aus Edelstahl, von der Planung über Herde und Dunstabzüge bis zu Einbau und Wartung.",
   "karte": "Großküchen aus China",
   "bausteine": [
-    { "icon": "factory", "name": "Edelstahl" },
-    { "icon": "food", "name": "Großküchen" },
-    { "icon": "gear", "name": "Wartung" }
+    {
+      "icon": "factory",
+      "name": "Edelstahl"
+    },
+    {
+      "icon": "food",
+      "name": "Großküchen"
+    },
+    {
+      "icon": "gear",
+      "name": "Wartung"
+    }
   ],
   "schaetzfrage": {
     "frage": "Wie viel Prozent vom Umsatz kommen aus ganzen Küchenprojekten statt Einzelverkauf?",
@@ -17,23 +26,86 @@
     "text": "96,1 % des Umsatzes im Geschäftsjahr bis Juni 2026 kamen aus Projekten, der Rest aus dem Einzelverkauf."
   },
   "staerken": [
-    { "icon": "loop", "titel": "Alles aus einer Hand", "kurz": "Planung, Geräte, Einbau, Service.", "text": "Li Bang plant Großküchen, liefert die Geräte, baut sie ein und wartet sie danach. Kunden brauchen dafür keinen zweiten Anbieter." },
-    { "icon": "chip", "titel": "Smarte Geräte", "kurz": "Herde mit Steuerung per Display.", "text": "Herde, Druck- und Suppenkocher haben Displays und Sensoren. Garzeit und Hitze lassen sich einstellen, Gaslecks werden angezeigt." },
-    { "icon": "food", "titel": "Schritt in die Verpflegung", "kurz": "51 % an einem Catering-Dienst.", "text": "2026 vereinbarte Li Bang den Kauf von 51 % an Suzhou Yufengyuan, einem Verpflegungsdienstleister in China." }
+    {
+      "icon": "loop",
+      "titel": "Alles aus einer Hand",
+      "kurz": "Planung, Geräte, Einbau, Service.",
+      "text": "Li Bang plant Großküchen, liefert die Geräte, baut sie ein und wartet sie danach. Kunden brauchen dafür keinen zweiten Anbieter."
+    },
+    {
+      "icon": "chip",
+      "titel": "Smarte Geräte",
+      "kurz": "Herde mit Steuerung per Display.",
+      "text": "Herde, Druck- und Suppenkocher haben Displays und Sensoren. Garzeit und Hitze lassen sich einstellen, Gaslecks werden angezeigt."
+    },
+    {
+      "icon": "flask",
+      "titel": "Zukauf vereinbart",
+      "kurz": "50,1 % an einem Chemie-Zulieferer.",
+      "text": "Im November 2026 vereinbarte Li Bang den Kauf von 50,1 % an Jiangsu Xinsheng Synthetic Materials für 23 Mio. $ in drei Raten und 2 Mio. eigene Aktien. Ein Caterer-Kauf wurde abgesagt."
+    }
   ],
   "risiken": [
-    { "icon": "down", "titel": "Weniger Aufträge", "kurz": "Umsatz fiel auf 7,7 Mio. $.", "text": "Im Geschäftsjahr bis Juni 2026 sank der Umsatz auf 7,7 Mio. $ nach 11,1 Mio. $ im Vorjahr. Es gab 3,8 Mio. $ Verlust." },
-    { "icon": "users", "titel": "Wenige große Kunden", "kurz": "Zwei Kunden: 52 % vom Umsatz.", "text": "Im Geschäftsjahr 2025/26 brachten zwei Kunden zusammen rund 52 % des Umsatzes. Fällt einer weg, fehlt viel Geschäft." },
-    { "icon": "bank", "titel": "Wenig Geld, viel Kredit", "kurz": "243.000 $ Kasse, 11,8 Mio. $ Kredite.", "text": "Ende Juni 2026 hatte Li Bang rund 243.000 $ Barmittel und rund 11,8 Mio. $ Bankkredite." }
+    {
+      "icon": "down",
+      "titel": "Weniger Aufträge",
+      "kurz": "Umsatz fiel auf 7,7 Mio. $.",
+      "text": "Im Geschäftsjahr bis Juni 2026 sank der Umsatz auf 7,7 Mio. $ nach 11,1 Mio. $ im Vorjahr. Es gab 3,8 Mio. $ Verlust."
+    },
+    {
+      "icon": "down",
+      "titel": "Zwei Aktienzusammenlegungen",
+      "kurz": "1:100 im März, 1:200 im August 2026.",
+      "text": "Um den Mindestkurs der Nasdaq von 1 $ zu halten, legte Li Bang 2026 zweimal Aktien zusammen. Im November 2026 kamen 9 Mio. neue Einheiten zu 0,40 $ hinzu."
+    },
+    {
+      "icon": "bank",
+      "titel": "Wenig Geld, hohe Zusagen",
+      "kurz": "243.000 $ Kasse Ende Juni 2026.",
+      "text": "Ende Juni 2026 hatte Li Bang rund 243.000 $ Barmittel und rund 11,8 Mio. $ Bankkredite. Eine Platzierung brachte im November 3,6 Mio. $, für den Zukauf sind 23 Mio. $ zugesagt."
+    }
   ],
   "quiz": {
     "frage": "Was stellt Li Bang her?",
-    "optionen": ["Großküchen", "Solarzellen", "Spielzeug"],
+    "optionen": [
+      "Großküchen",
+      "Solarzellen",
+      "Spielzeug"
+    ],
     "richtig": 0,
     "text": "Li Bang baut Edelstahl-Großküchen für Kantinen, Hotels und die Lebensmittelindustrie."
   },
   "belege": [
-    { "titel": "Li Bang International: Jahresbericht Form 20-F für das Geschäftsjahr bis 30.06.2026", "url": "https://www.sec.gov/Archives/edgar/data/1896425/000149315226051829/form20-f.htm", "abgerufen": "2026-12-07" },
-    { "titel": "Li Bang International: Ergebnisse Geschäftsjahr bis 30.06.2025 (Mitteilung)", "url": "https://www.stocktitan.net/news/LBGJ/li-bang-international-announces-its-audited-financial-results-for-5cxitpu48fm8.html", "abgerufen": "2026-12-07" }
-  ]
+    {
+      "titel": "Li Bang International: Jahresbericht Form 20-F für das Geschäftsjahr bis 30.06.2026",
+      "url": "https://www.sec.gov/Archives/edgar/data/1896425/000149315226051829/form20-f.htm",
+      "abgerufen": "2026-12-07"
+    },
+    {
+      "titel": "Stock Titan: Li Bang 6-K vom 03.11.2026 (Vertrag über 50,1 % an Jiangsu Xinsheng)",
+      "url": "https://www.stocktitan.net/sec-filings/LBGJ/6-k-li-bang-international-corp-inc-current-report-foreign-issuer-c121bf62ae9b.html",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Stock Titan: Li Bang 6-K vom 09.10.2026 (Kauf von Suzhou Yufengyuan beendet)",
+      "url": "https://www.stocktitan.net/sec-filings/LBGJ/6-k-li-bang-international-corp-inc-current-report-foreign-issuer-8cc4748c2eb7.html",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Stock Titan: Li Bang 6-K vom 02.12.2026 (Privatplatzierung 9 Mio. Einheiten zu 0,40 $)",
+      "url": "https://www.stocktitan.net/sec-filings/LBGJ/6-k-li-bang-international-corp-inc-current-report-foreign-issuer-952055c3e3a9.html",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Li Bang International kündigt 1-für-200-Aktienzusammenlegung an (Finviz/GlobeNewswire)",
+      "url": "https://finviz.com/news/374618/li-bang-international-announces-1-for-200-share-consolidation",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Li Bang International: Ergebnisse Geschäftsjahr bis 30.06.2025 (Mitteilung)",
+      "url": "https://www.stocktitan.net/news/LBGJ/li-bang-international-announces-its-audited-financial-results-for-5cxitpu48fm8.html",
+      "abgerufen": "2026-12-07"
+    }
+  ],
+  "datenstand": "2026-06-30"
 }

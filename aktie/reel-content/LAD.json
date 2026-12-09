@@ -1,22 +1,52 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "LAD",
-  "stand": "2026-12-06",
+  "stand": "2026-12-09",
+  "datenstand": "2026-09-30",
   "hook": "Neuwagen bringen die Hälfte des Umsatzes, aber nur ein *Fünftel* vom Rohertrag.",
   "satz": "Lithia & Driveway ist einer der größten Autohändler der USA: neue und gebrauchte Autos, Finanzierung, Versicherung und Werkstatt.",
   "karte": "Autohändler mit eigener Werkstatt",
   "bausteine": [
-    { "icon": "car", "name": "Autohandel" },
-    { "icon": "card", "name": "Finanzierung" },
-    { "icon": "gear", "name": "Werkstatt" }
+    {
+      "icon": "car",
+      "name": "Autohandel"
+    },
+    {
+      "icon": "card",
+      "name": "Finanzierung"
+    },
+    {
+      "icon": "gear",
+      "name": "Werkstatt"
+    }
   ],
   "geldquellen": {
     "gj": 2025,
     "items": [
-      { "name": "Neuwagen", "icon": "car", "anteil": 50, "text": "Verkauf neuer Autos vieler Marken. 18,7 Mrd. $ Umsatz, aber nur 6,3 % Bruttomarge." },
-      { "name": "Gebrauchtwagen", "icon": "loop", "anteil": 36, "text": "Ankauf und Weiterverkauf gebrauchter Autos. 13,4 Mrd. $ Umsatz bei 5,5 % Bruttomarge." },
-      { "name": "Kredite & Versicherung", "icon": "card", "anteil": 4, "text": "Provisionen für Kredite, Garantien und Versicherungen beim Autokauf. 1,5 Mrd. $." },
-      { "name": "Werkstatt & Teile", "icon": "gear", "anteil": 11, "text": "Wartung, Reparatur und Ersatzteile. 4,1 Mrd. $ Umsatz bei 57,7 % Bruttomarge." }
+      {
+        "name": "Neuwagen",
+        "icon": "car",
+        "anteil": 50,
+        "text": "Verkauf neuer Autos vieler Marken. 18,7 Mrd. $ Umsatz, aber nur 6,3 % Bruttomarge."
+      },
+      {
+        "name": "Gebrauchtwagen",
+        "icon": "loop",
+        "anteil": 36,
+        "text": "Ankauf und Weiterverkauf gebrauchter Autos. 13,4 Mrd. $ Umsatz bei 5,5 % Bruttomarge."
+      },
+      {
+        "name": "Kredite & Versicherung",
+        "icon": "card",
+        "anteil": 4,
+        "text": "Provisionen für Kredite, Garantien und Versicherungen beim Autokauf. 1,5 Mrd. $."
+      },
+      {
+        "name": "Werkstatt & Teile",
+        "icon": "gear",
+        "anteil": 11,
+        "text": "Wartung, Reparatur und Ersatzteile. 4,1 Mrd. $ Umsatz bei 57,7 % Bruttomarge."
+      }
     ]
   },
   "schaetzfrage": {
@@ -26,23 +56,75 @@
     "text": "41,1 % des Rohertrags von 5,7 Mrd. $ kamen 2025 aus Werkstatt und Teilen, mehr als aus jedem anderen Bereich."
   },
   "staerken": [
-    { "icon": "gear", "titel": "Werkstatt als Stütze", "kurz": "Hohe Marge, wiederkehrend.", "text": "Autos müssen gewartet werden, egal wie der Neuwagenmarkt läuft. 2025 stieg der Werkstattumsatz im vierten Quartal vergleichbar um 10,9 %." },
-    { "icon": "pin", "titel": "Großes Händlernetz", "kurz": "Rund 403.000 Neuwagen im Jahr.", "text": "2025 verkaufte Lithia 402.575 Neuwagen und 425.381 Gebrauchtwagen an Endkunden. Zukäufe brachten 2,4 Mrd. $ Jahresumsatz dazu." },
-    { "icon": "bank", "titel": "Eigene Autobank", "kurz": "Driveway Finance wächst.", "text": "Die eigene Finanzierungstochter Driveway Finance verdiente 2025 rund 75 Mio. $ und behält so einen Teil der Kreditmarge im Haus." }
+    {
+      "icon": "gear",
+      "titel": "Werkstatt als Stütze",
+      "kurz": "Hohe Marge, wiederkehrend.",
+      "text": "Autos müssen gewartet werden, egal wie der Neuwagenmarkt läuft. Im 3. Quartal 2026 stieg der vergleichbare Werkstatt-Rohertrag um 2,4 %, die Bruttomarge lag bei 59,5 %."
+    },
+    {
+      "icon": "pin",
+      "titel": "Großes Händlernetz",
+      "kurz": "Rund 403.000 Neuwagen im Jahr.",
+      "text": "2025 verkaufte Lithia 402.575 Neuwagen und 425.381 Gebrauchtwagen an Endkunden. 2026 kamen bis Oktober Autohäuser mit rund 1,17 Mrd. $ Jahresumsatz dazu."
+    },
+    {
+      "icon": "bank",
+      "titel": "Eigene Autobank",
+      "kurz": "Driveway Finance wächst.",
+      "text": "Die eigene Finanzierungstochter Driveway Finance verdiente im 3. Quartal 2026 32,3 Mio. $, 69 % mehr als ein Jahr zuvor. So bleibt ein Teil der Kreditmarge im Haus."
+    }
   ],
   "risiken": [
-    { "icon": "down", "titel": "Neuwagengeschäft schwächer", "kurz": "Weniger Stück, kleinere Marge.", "text": "Im vierten Quartal 2025 sank der Neuwagenumsatz um 6,6 %, und der Bruttogewinn je Neuwagen fiel um 300 $ auf 2.760 $." },
-    { "icon": "pct", "titel": "Zinsen bremsen Autokäufe", "kurz": "Teure Kredite, weniger Kunden.", "text": "Die meisten Autos werden auf Kredit gekauft. Hohe Zinsen machen Raten teurer und belasten auch die eigene Finanzierungstochter." },
-    { "icon": "dollar", "titel": "Viele Zukäufe", "kurz": "Wachstum über Übernahmen.", "text": "Lithia wächst stark durch den Kauf von Autohäusern. Zu hohe Preise oder schwierige Eingliederung können das Ergebnis belasten." }
+    {
+      "icon": "down",
+      "titel": "Neuwagengeschäft schwächer",
+      "kurz": "Weniger Stück, kleinere Marge.",
+      "text": "Im 3. Quartal 2026 verkaufte Lithia vergleichbar 2,7 % weniger Neuwagen; der Bruttogewinn je Neuwagen fiel um 5,7 % auf 2.635 $."
+    },
+    {
+      "icon": "pct",
+      "titel": "Zinsen bremsen Autokäufe",
+      "kurz": "Teure Kredite, weniger Kunden.",
+      "text": "Die meisten Autos werden auf Kredit gekauft. Hohe Zinsen machen Raten teurer und belasten auch die eigene Finanzierungstochter."
+    },
+    {
+      "icon": "dollar",
+      "titel": "Viele Zukäufe",
+      "kurz": "Wachstum über Übernahmen.",
+      "text": "Lithia wächst stark durch den Kauf von Autohäusern. Zu hohe Preise oder schwierige Eingliederung können das Ergebnis belasten."
+    }
   ],
   "quiz": {
     "frage": "Welcher Bereich hat die höchste Bruttomarge, außer Finanzierung?",
-    "optionen": ["Neuwagen", "Gebrauchtwagen", "Werkstatt & Teile"],
+    "optionen": [
+      "Neuwagen",
+      "Gebrauchtwagen",
+      "Werkstatt & Teile"
+    ],
     "richtig": 2,
     "text": "Werkstatt und Teile kamen 2025 auf 57,7 % Bruttomarge, Neuwagen auf 6,3 % und Gebrauchtwagen auf 5,5 %."
   },
   "belege": [
-    { "titel": "Lithia & Driveway (LAD): Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung)", "url": "https://investors.lithiadriveway.com/press-releases/mlhx5dwodygiwog5j1b", "abgerufen": "2026-12-06" },
-    { "titel": "Lithia & Driveway (LAD) Reports Fourth Quarter Results and Full Year Results (Barchart)", "url": "https://www.barchart.com/story/news/150956/lithia-driveway-lad-reports-fourth-quarter-results-and-full-year-results", "abgerufen": "2026-12-06" }
+    {
+      "titel": "Lithia Motors: Quartalsbericht 3. Quartal 2026 (Form 10-Q)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1023128/000102312826000060/lad-20260930.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Lithia & Driveway (LAD) Reports Third Quarter Results (Pressemitteilung, 21.10.2026)",
+      "url": "https://finviz.com/news/405006/lithia-driveway-lad-reports-third-quarter-results-achieves-54-increase-in-diluted-earnings-per-share-9-increase-in-adjusted-diluted-earnings-per-share-and-raises-quarterly-dividend-7",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Lithia & Driveway (LAD): Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung)",
+      "url": "https://investors.lithiadriveway.com/press-releases/mlhx5dwodygiwog5j1b",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "Lithia & Driveway (LAD) Reports Fourth Quarter Results and Full Year Results (Barchart)",
+      "url": "https://www.barchart.com/story/news/150956/lithia-driveway-lad-reports-fourth-quarter-results-and-full-year-results",
+      "abgerufen": "2026-12-06"
+    }
   ]
 }

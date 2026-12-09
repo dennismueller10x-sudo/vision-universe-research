@@ -1,41 +1,120 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "KWY",
-  "stand": "2026-12-06",
+  "stand": "2026-12-09",
   "hook": "Ein früherer Versicherer, der heute *Klempnerbetriebe* kauft.",
-  "satz": "Eine US-Holding, die kleine Dienstleister kauft und von eigenen Suchern führen lässt, dazu Garantieverträge für Gebrauchtwagen.",
+  "satz": "Eine US-Holding (bis Mai 2026 Kingsway Financial Services), die kleine Dienstleister kauft und von eigenen Suchern führen lässt, dazu Autogarantien.",
   "karte": "Firmenkäufer mit Autogarantien",
   "bausteine": [
-    { "icon": "search", "name": "Firmensuche" },
-    { "icon": "users", "name": "Dienstleister" },
-    { "icon": "car", "name": "Autogarantien" }
+    {
+      "icon": "search",
+      "name": "Firmensuche"
+    },
+    {
+      "icon": "users",
+      "name": "Dienstleister"
+    },
+    {
+      "icon": "car",
+      "name": "Autogarantien"
+    }
   ],
   "segmente": {
     "gj": 2025,
     "einheit": "Mio. $",
     "items": [
-      { "name": "Dienstleister (KSX)", "icon": "users", "umsatz": 64.2, "gewinn": 7.8, "text": "Klempner, Finanzberater, Pflegepersonal, Herzüberwachung und IT-Service. 64,2 Mio. $ Umsatz, 7,8 Mio. $ Sparten-Ergebnis." },
-      { "name": "Garantieverträge", "icon": "car", "umsatz": 70.8, "gewinn": 1.2, "text": "Reparaturschutz für Autos über Kreditgenossenschaften und Händler, dazu Heizung und Kühlung. 70,8 Mio. $ Umsatz, 1,2 Mio. $ Ergebnis." }
+      {
+        "name": "Dienstleister (KSX)",
+        "icon": "users",
+        "umsatz": 64.2,
+        "gewinn": 7.8,
+        "text": "Klempner, Finanzberater, Pflegepersonal, Herzüberwachung und IT-Service. 64,2 Mio. $ Umsatz, 7,8 Mio. $ Sparten-Ergebnis."
+      },
+      {
+        "name": "Garantieverträge",
+        "icon": "car",
+        "umsatz": 70.8,
+        "gewinn": 1.2,
+        "text": "Reparaturschutz für Autos über Kreditgenossenschaften und Händler, dazu Heizung und Kühlung. 70,8 Mio. $ Umsatz, 1,2 Mio. $ Ergebnis."
+      }
     ]
   },
   "staerken": [
-    { "icon": "search", "titel": "Eigenes Such-Modell", "kurz": "Angestellte suchen ihre Firma.", "text": "Kingsway stellt Manager ein, die eine Firma mit 1 bis 3 Mio. $ EBITDA suchen und sie nach dem Kauf selbst führen." },
-    { "icon": "coin", "titel": "Hohe Verlustvorträge", "kurz": "628 Mio. $ steuerliche Verluste.", "text": "Alte Verluste von rund 628 Mio. $ können künftige Gewinne in den USA steuerlich mindern, wenn genug Gewinn entsteht." },
-    { "icon": "dots", "titel": "Breit gestreute Betriebe", "kurz": "Vom Klempner bis zur Kardiologie.", "text": "Die Dienstleister reichen von Rohrreinigung über Finanz-Interimsmanager bis zur Herzüberwachung für Kliniken in 42 Staaten." }
+    {
+      "icon": "search",
+      "titel": "Eigenes Such-Modell",
+      "kurz": "Angestellte suchen ihre Firma.",
+      "text": "Kingsway stellt Manager ein, die eine Firma mit 1 bis 3 Mio. $ EBITDA suchen und sie nach dem Kauf selbst führen."
+    },
+    {
+      "icon": "coin",
+      "titel": "Hohe Verlustvorträge",
+      "kurz": "628 Mio. $ steuerliche Verluste.",
+      "text": "Alte Verluste von rund 628 Mio. $ können künftige Gewinne in den USA steuerlich mindern, wenn genug Gewinn entsteht."
+    },
+    {
+      "icon": "up",
+      "titel": "Dienstleister wachsen",
+      "kurz": "KSX-Umsatz +18 % im 3. Quartal.",
+      "text": "Im 3. Quartal 2026 stieg der Umsatz der Dienstleister-Sparte KSX auf 22,4 Mio. $ nach 19,0 Mio. $. Die Betriebe reichen von Rohrreinigung bis Herzüberwachung."
+    }
   ],
   "risiken": [
-    { "icon": "car", "titel": "Abhängig vom Autohandel", "kurz": "Weniger Autoverkäufe, weniger Verträge.", "text": "Garantieverträge werden mit neuen und gebrauchten Autos verkauft. Ein starker Rückgang des Autohandels träfe die Sparte direkt." },
-    { "icon": "down", "titel": "Verlust im Konzern", "kurz": "14,0 Mio. $ Verlust vor Steuern.", "text": "Zinsen, Abschreibungen auf Zukäufe und Holdingkosten führten 2025 zu einem Verlust aus fortgeführtem Geschäft von 14,0 Mio. $ vor Steuern." },
-    { "icon": "gear", "titel": "Viele Zukäufe auf einmal", "kurz": "Vier Firmen allein 2025.", "text": "2025 kamen vier neue Betriebe dazu. Jede Übernahme muss eingegliedert werden, das bindet Personal und kann misslingen." }
+    {
+      "icon": "car",
+      "titel": "Abhängig vom Autohandel",
+      "kurz": "Weniger Autoverkäufe, weniger Verträge.",
+      "text": "Garantieverträge werden mit neuen und gebrauchten Autos verkauft. Ein starker Rückgang des Autohandels träfe die Sparte direkt."
+    },
+    {
+      "icon": "down",
+      "titel": "Verlust im Konzern",
+      "kurz": "−5,3 Mio. $ in neun Monaten 2026.",
+      "text": "Zinsen, Abschreibungen auf Zukäufe und Holdingkosten führten in den neun Monaten bis Ende September 2026 zu einem Verlust von 5,3 Mio. $. Die Nettoschulden lagen bei 60,3 Mio. $."
+    },
+    {
+      "icon": "gear",
+      "titel": "Ständiger Umbau",
+      "kurz": "Zukäufe und Verkäufe.",
+      "text": "2025 kamen vier Betriebe dazu, 2026 verkaufte Kingsway den Garantieanbieter Trinity. Jede Übernahme muss eingegliedert werden, das bindet Personal und kann misslingen."
+    }
   ],
   "quiz": {
     "frage": "Wie hoch sind Kingsways steuerliche Verlustvorträge in den USA?",
-    "optionen": ["6 Mio. $", "63 Mio. $", "628 Mio. $"],
+    "optionen": [
+      "6 Mio. $",
+      "63 Mio. $",
+      "628 Mio. $"
+    ],
     "richtig": 2,
     "text": "Rund 628 Mio. $ Ende 2025. Sie nützen nur, wenn künftig in den USA genug Gewinn anfällt."
   },
   "belege": [
-    { "titel": "Kingsway Financial Services: Jahresbericht 2025 (Form 10-K, Sparten in Note 22)", "url": "https://www.sec.gov/Archives/edgar/data/1072627/000143774926007961/kfs20251231_10k.htm", "abgerufen": "2026-12-06" },
-    { "titel": "SEC EDGAR: Berichte von Kingsway Financial Services", "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1072627&type=10-K", "abgerufen": "2026-12-06" }
-  ]
+    {
+      "titel": "Kingsway: Jahresbericht 2025 (Form 10-K, Sparten in Note 22)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1072627/000143774926007961/kfs20251231_10k.htm",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "SEC EDGAR: Berichte von Kingsway Financial Services",
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1072627&type=10-K",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "Kingsway: Quartalsbericht 3. Quartal 2026 (Form 10-Q)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1072627/000143774926035273/kfs20260930_10q.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Kingsway Reports Third Quarter 2026 Financial Results (Pressemitteilung, 05.11.2026)",
+      "url": "https://www.newswire.com/news/kingsway-reports-third-quarter-2026-financial-results",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Kingsway Announces Name Change To Kingsway Corporation And Stock Ticker Change To KWY (ACCESS Newswire)",
+      "url": "https://www.accessnewswire.com/newsroom/en/banking-and-financial-services/kingsway-announces-name-change-to-kingsway-corporation-and-stock-tic-1167790",
+      "abgerufen": "2026-12-09"
+    }
+  ],
+  "datenstand": "2026-09-30"
 }
