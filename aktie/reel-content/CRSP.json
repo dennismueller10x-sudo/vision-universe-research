@@ -1,14 +1,24 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "CRSP",
-  "stand": "2026-12-06",
+  "stand": "2026-12-09",
+  "datenstand": "2026-09-30",
   "hook": "Mitbesitzer der weltweit ersten zugelassenen *Genschere*-Therapie.",
   "satz": "CRISPR Therapeutics entwickelt Medikamente, die Erbgut gezielt verändern. Die erste Therapie Casgevy vermarktet der Partner Vertex.",
   "karte": "Gen-Editing mit Partner Vertex",
   "bausteine": [
-    { "icon": "flask", "name": "Forschung" },
-    { "icon": "health", "name": "Casgevy" },
-    { "icon": "users", "name": "Partner" }
+    {
+      "icon": "flask",
+      "name": "Forschung"
+    },
+    {
+      "icon": "health",
+      "name": "Casgevy"
+    },
+    {
+      "icon": "users",
+      "name": "Partner"
+    }
   ],
   "schaetzfrage": {
     "frage": "Wie viel Prozent von Kosten und Gewinn bei Casgevy trägt CRISPR Therapeutics?",
@@ -17,24 +27,85 @@
     "text": "Vertex führt Casgevy und teilt Kosten und Gewinn 60 zu 40. CRISPR Therapeutics trägt 40 %."
   },
   "staerken": [
-    { "icon": "star", "titel": "Erste Zulassung", "kurz": "Casgevy seit 2023 zugelassen.", "text": "Casgevy wurde 2023 die weltweit erste zugelassene Therapie auf Basis der Genschere CRISPR/Cas9, gegen Sichelzellkrankheit und Beta-Thalassämie." },
-    { "icon": "up", "titel": "Mehr Patienten", "kurz": "2025: 116 Mio. $ Casgevy-Umsatz.", "text": "64 Patienten erhielten 2025 eine Infusion, 147 begannen die Behandlung. Casgevy erzielte 116 Mio. $ Umsatz, den Vertex verbucht." },
-    { "icon": "bank", "titel": "Viel Geld in der Kasse", "kurz": "1,98 Mrd. $ Ende 2025.", "text": "Ende 2025 hatte die Firma 1.975,8 Mio. $ an Barmitteln und Wertpapieren, um Studien zu bezahlen." }
+    {
+      "icon": "star",
+      "titel": "Erste Zulassung",
+      "kurz": "Casgevy seit 2023 zugelassen.",
+      "text": "Casgevy wurde 2023 die weltweit erste zugelassene Therapie auf Basis der Genschere CRISPR/Cas9, gegen Sichelzellkrankheit und Beta-Thalassämie."
+    },
+    {
+      "icon": "up",
+      "titel": "Mehr Patienten",
+      "kurz": "Q3 2026: 99 Mio. $ Casgevy-Umsatz.",
+      "text": "Im dritten Quartal 2026 erzielte Casgevy 99 Mio. $ Umsatz, den Vertex verbucht. Weltweit haben über 750 Patienten die Behandlung begonnen; zugelassen ist Casgevy in 39 Ländern."
+    },
+    {
+      "icon": "bank",
+      "titel": "Viel Geld in der Kasse",
+      "kurz": "2,28 Mrd. $ am 30.09.2026.",
+      "text": "Am 30.09.2026 hatte die Firma 2.276,6 Mio. $ an Barmitteln und Wertpapieren. Dazu trug eine Wandelanleihe über 600 Mio. $ vom März 2026 bei."
+    }
   ],
   "risiken": [
-    { "icon": "down", "titel": "Hohe Verluste", "kurz": "2025: 581,6 Mio. $ Minus.", "text": "Die aufgelaufenen Verluste lagen Ende 2025 bei 1.947,6 Mio. $. Das Unternehmen rechnet selbst noch mehrere Jahre mit Verlusten." },
-    { "icon": "flask", "titel": "Studien können scheitern", "kurz": "Viele Programme in frühen Studien.", "text": "Programme gegen Herzkrankheiten, Autoimmunleiden und Krebs sind in frühen Studien. Ein Fehlschlag kann Jahre Arbeit entwerten." },
-    { "icon": "clock", "titel": "Langsamer Start", "kurz": "Aufwendige Behandlung je Patient.", "text": "Für Casgevy werden eigene Blutstammzellen entnommen, im Labor verändert und zurückgegeben. Das ist aufwendig: 2025 waren es 64 Infusionen." }
+    {
+      "icon": "down",
+      "titel": "Hohe Verluste",
+      "kurz": "Neun Monate 2026: 325,5 Mio. $ Minus.",
+      "text": "In den neun Monaten bis 30.09.2026 lag der Nettoverlust bei 325,5 Mio. $. Die aufgelaufenen Verluste stiegen auf 2.273,1 Mio. $."
+    },
+    {
+      "icon": "flask",
+      "titel": "Studien können scheitern",
+      "kurz": "Viele Programme in frühen Studien.",
+      "text": "Programme gegen Herzkrankheiten, Autoimmunleiden und Krebs sind in frühen Studien. Ein Fehlschlag kann Jahre Arbeit entwerten."
+    },
+    {
+      "icon": "wallet",
+      "titel": "Neue Schulden",
+      "kurz": "600 Mio. $ Wandelanleihe bis 2031.",
+      "text": "Im März 2026 gab CRISPR Therapeutics Wandelanleihen über 600 Mio. $ aus, fällig am 01.03.2031. Wandeln Gläubiger in Aktien, steigt die Zahl der Aktien."
+    }
   ],
   "quiz": {
     "frage": "Wer vermarktet und stellt Casgevy her?",
-    "optionen": ["CRISPR selbst", "Vertex", "Eli Lilly"],
+    "optionen": [
+      "CRISPR selbst",
+      "Vertex",
+      "Eli Lilly"
+    ],
     "richtig": 1,
     "text": "Vertex ist Hersteller und alleiniger Lizenznehmer von Casgevy und teilt Kosten und Gewinn 60/40 mit CRISPR."
   },
   "belege": [
-    { "titel": "CRISPR Therapeutics: Geschäftsbericht und Ergebnisse 2025 (Pressemitteilung, SEC 8-K Exhibit 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/1674416/000119312526048873/crsp-ex99_1.htm", "abgerufen": "2026-12-06" },
-    { "titel": "CRISPR Therapeutics: Jahresbericht 2025 (Form 10-K)", "url": "https://www.sec.gov/Archives/edgar/data/1674416/000119312526048957/crsp-20251231.htm", "abgerufen": "2026-12-06" },
-    { "titel": "CRISPR Therapeutics Investor Relations: Fourth Quarter and Full Year 2025 Financial Results", "url": "https://ir.crisprtx.com/news-releases/news-release-details/crispr-therapeutics-provides-business-update-and-reports-14", "abgerufen": "2026-12-06" }
+    {
+      "titel": "CRISPR Therapeutics: Geschäftsbericht und Ergebnisse 2025 (Pressemitteilung, SEC 8-K Exhibit 99.1)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1674416/000119312526048873/crsp-ex99_1.htm",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "CRISPR Therapeutics: Jahresbericht 2025 (Form 10-K)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1674416/000119312526048957/crsp-20251231.htm",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "CRISPR Therapeutics Investor Relations: Fourth Quarter and Full Year 2025 Financial Results",
+      "url": "https://ir.crisprtx.com/news-releases/news-release-details/crispr-therapeutics-provides-business-update-and-reports-14",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "SEC: CRISPR Therapeutics Form 8-K, Wandelanleihe 2031 (16.03.2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1674416/000119312526108333/crsp-20260316.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "CRISPR Therapeutics: Ergebnisse drittes Quartal 2026 (Pressemitteilung, Exhibit 99.1)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1674416/000119312526443644/crsp-ex99_1.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "SEC: CRISPR Therapeutics Form 10-Q, drittes Quartal 2026",
+      "url": "https://www.sec.gov/Archives/edgar/data/1674416/000119312526443665/crsp-20260930.htm",
+      "abgerufen": "2026-12-09"
+    }
   ]
 }

@@ -1,14 +1,24 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "ABTC",
-  "stand": "2026-12-06",
+  "stand": "2026-12-09",
+  "datenstand": "2026-09-30",
   "hook": "Ein Schürfer, der seine Bitcoins lieber *behält* als verkauft.",
   "satz": "Ein Bitcoin-Schürfer, mehrheitlich im Besitz von Hut 8, der mit Rechenzentren Bitcoin erzeugt und als Reserve in der Bilanz hält.",
   "karte": "Bitcoin-Schürfer mit Reserve",
   "bausteine": [
-    { "icon": "chip", "name": "Mining-Rechner" },
-    { "icon": "bolt", "name": "Strom" },
-    { "icon": "coin", "name": "BTC-Reserve" }
+    {
+      "icon": "chip",
+      "name": "Mining-Rechner"
+    },
+    {
+      "icon": "bolt",
+      "name": "Strom"
+    },
+    {
+      "icon": "coin",
+      "name": "BTC-Reserve"
+    }
   ],
   "schaetzfrage": {
     "frage": "Wie viel Prozent seiner Bitcoins hatte American Bitcoin Ende 2025 verpfändet oder als Sicherheit hinterlegt?",
@@ -17,23 +27,85 @@
     "text": "Von 5.401 Bitcoin in der Bilanz waren 2.776 verpfändet oder anderweitig als Sicherheit gebunden."
   },
   "staerken": [
-    { "icon": "coin", "titel": "Wachsende Reserve", "kurz": "5.401 Bitcoin Ende 2025.", "text": "Der Bestand stieg 2025 von 3.418 auf 5.401 Bitcoin; seither meldete die Firma mehr als 6.000 Bitcoin." },
-    { "icon": "chip", "titel": "Große Rechenleistung", "kurz": "Rund 25 Exahash installiert.", "text": "Ende 2025 waren rund 25 EH/s installiert, davon etwa 21,9 in Betrieb, bei einer Effizienz von rund 16,3 Joule je Terahash." },
-    { "icon": "pct", "titel": "Halbe Bruttomarge", "kurz": "Rund 50 % nach direkten Kosten.", "text": "Die Bruttomarge lag 2025 bei etwa 50 %. Laut Firma kosteten selbst geschürfte Bitcoin im vierten Quartal 53 % weniger als der Marktpreis." }
+    {
+      "icon": "coin",
+      "titel": "Wachsende Reserve",
+      "kurz": "Rund 8.427 Bitcoin am 30.09.2026.",
+      "text": "Der Bestand stieg von 5.401 Bitcoin Ende 2025 auf rund 8.427 am 30.09.2026. Davon dienten rund 3.090 als Sicherheit für Rechnerkäufe bei Bitmain."
+    },
+    {
+      "icon": "chip",
+      "titel": "Große Rechenleistung",
+      "kurz": "Rund 28 Exahash installiert.",
+      "text": "Am 30.09.2026 waren rund 28,1 EH/s mit rund 89.000 eigenen Mining-Rechnern installiert. Im dritten Quartal 2026 schürfte die Firma rund 891 Bitcoin."
+    },
+    {
+      "icon": "pct",
+      "titel": "Positive Bruttomarge",
+      "kurz": "Q3 2026: rund 41 %.",
+      "text": "Nach direkten Kosten blieben 2025 etwa 50 % und im dritten Quartal 2026 rund 41 % vom Umsatz. Im Sommer drückten höhere Stromkosten die Marge."
+    }
   ],
   "risiken": [
-    { "icon": "down", "titel": "Bitcoin-Preis", "kurz": "Kursverluste treffen die Bilanz.", "text": "2025 entstand ein Nettoverlust von 153,2 Mio. $, vor allem durch einen nicht zahlungswirksamen Bewertungsverlust von 227,1 Mio. $ auf die Bitcoin-Bestände." },
-    { "icon": "key", "titel": "Abhängig von Hut 8", "kurz": "Mutterkonzern stellt Infrastruktur.", "text": "Hut 8 hält die Mehrheit und stellt Zugang zu Mining-Infrastruktur. Die Firma nennt diese Abhängigkeit und ihren Status als kontrolliertes Unternehmen als Risiko." },
-    { "icon": "wallet", "titel": "Kapitalbedarf", "kurz": "Wachstum braucht frisches Geld.", "text": "Neue Rechner und Bitcoin-Käufe kosten viel Geld. Die Firma nennt knappe Liquidität und fehlendes neues Kapital als Risiko." }
+    {
+      "icon": "down",
+      "titel": "Bitcoin-Preis",
+      "kurz": "Bewertung schwankt stark.",
+      "text": "Im zweiten Quartal 2026 stand ein Bewertungsverlust von 71,2 Mio. $ auf die Bitcoin, im dritten Quartal 2026 ein Gewinn von 197,3 Mio. $. Der Bitcoin-Preis prägt das Ergebnis."
+    },
+    {
+      "icon": "key",
+      "titel": "Standorte von Hut 8 enden",
+      "kurz": "Rechner müssen umziehen.",
+      "text": "Seit 27.11.2026 darf Mehrheitseigner Hut 8 seine Standorte zurückfordern, gegen Zahlungen bis rund 460,7 Mio. $. Der Standort Vega (rund 200 MW) ist bereits gekündigt."
+    },
+    {
+      "icon": "wallet",
+      "titel": "Wenig Bargeld",
+      "kurz": "7,4 Mio. $ am 30.09.2026.",
+      "text": "Die Firma hatte am 30.09.2026 nur 7,4 Mio. $ Bargeld und schuldete Hut 8 82,8 Mio. $. Im November 2026 kam eine Kreditlinie über 150 Mio. $ gegen Bitcoin als Sicherheit."
+    }
   ],
   "quiz": {
     "frage": "Warum machte American Bitcoin 2025 trotz rund 50 % Bruttomarge Verlust?",
-    "optionen": ["Hohe Mieten", "Bitcoin-Bewertung", "Steuernachzahlung"],
+    "optionen": [
+      "Hohe Mieten",
+      "Bitcoin-Bewertung",
+      "Steuernachzahlung"
+    ],
     "richtig": 1,
     "text": "Ein Bewertungsverlust von 227,1 Mio. $ auf die gehaltenen Bitcoin führte zu 153,2 Mio. $ Nettoverlust."
   },
   "belege": [
-    { "titel": "American Bitcoin: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung)", "url": "https://www.prnewswire.com/news-releases/american-bitcoin-reports-fourth-quarter-and-full-year-2025-results-302697789.html", "abgerufen": "2026-12-06" },
-    { "titel": "The Block: American Bitcoin posts $153 million net loss for 2025 as holdings surpass 6,000 BTC", "url": "https://www.theblock.co/post/391429/trump-linked-american-bitcoin-posts-153-million-net-loss-for-2025-as-holdings-surpass-6000-btc", "abgerufen": "2026-12-06" }
+    {
+      "titel": "American Bitcoin: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung)",
+      "url": "https://www.prnewswire.com/news-releases/american-bitcoin-reports-fourth-quarter-and-full-year-2025-results-302697789.html",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "The Block: American Bitcoin posts $153 million net loss for 2025 as holdings surpass 6,000 BTC",
+      "url": "https://www.theblock.co/post/391429/trump-linked-american-bitcoin-posts-153-million-net-loss-for-2025-as-holdings-surpass-6000-btc",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "American Bitcoin: Ergebnisse drittes Quartal 2026 (Pressemitteilung, SEC 8-K Exhibit 99.1)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1755953/000119312526447441/abtc-ex99_1.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "SEC: American Bitcoin Form 10-Q, drittes Quartal 2026",
+      "url": "https://www.sec.gov/Archives/edgar/data/1755953/000119312526447413/abtc-20260930.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "SEC: American Bitcoin Form 8-K, Kreditlinie mit FalconX (23.11.2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1755953/000119312526470893/abtc-20261118.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "SEC: American Bitcoin Form 8-K, Rückkaufvereinbarung mit Hut 8 und Ende der Exklusivität (01.12.2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1755953/000119312526482829/abtc-20261127.htm",
+      "abgerufen": "2026-12-09"
+    }
   ]
 }
