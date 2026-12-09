@@ -16,6 +16,8 @@ name: Pipeline taeglich (Buendel pipeline-daily)
 #                 nur in den Datenzweig data/live, 13 7 * * 2-6 (nach dem naechtlichen Kurslauf)
 #   short         neu (Owner-Auftrag 05.12.2026): Short-Daten je Aktie (FINRA Short Interest und Short-Volumen,
 #                 Reg-SHO-Listen) fuer /aktie/, nur in den Datenzweig data/live, 19 2 * * 2-6
+#   geldfluss     neu (Owner-Auftrag 09.12.2026): Geldfluss je Aktie aus den SEC-Berichten (woher das Geld kommt,
+#                 wohin es geht) fuer /aktie/, inkrementell, nur in den Datenzweig data/live, 47 4 * * 2-6
 # Der Job `auswahl` entscheidet, welcher Teil laeuft:
 #   schedule           der Teil, dem der ausloesende Zeitplan gehoert (inputs.zeitplan)
 #   workflow_dispatch  genau der gewaehlte Teil (`teil`)
@@ -59,6 +61,7 @@ on:
           - marktvalidierung
           - datenqualitaet
           - short
+          - geldfluss
           - ki-depots
           - technical-world
           - technical-intelligence
@@ -106,6 +109,7 @@ jobs:
       marktvalidierung: ${{ steps.wahl.outputs.marktvalidierung }}
       datenqualitaet: ${{ steps.wahl.outputs.datenqualitaet }}
       short: ${{ steps.wahl.outputs.short }}
+      geldfluss: ${{ steps.wahl.outputs.geldfluss }}
       ki_depots: ${{ steps.wahl.outputs.ki_depots }}
       technical_world: ${{ steps.wahl.outputs.technical_world }}
       technical_intelligence: ${{ steps.wahl.outputs.technical_intelligence }}
@@ -151,6 +155,7 @@ jobs:
               '37 6 16 * *') echo marktvalidierung ;;
               '13 7 * * 2-6') echo datenqualitaet ;;
               '19 2 * * 2-6') echo short ;;
+              '47 4 * * 2-6') echo geldfluss ;;
               '41 1 * * 2-6') echo ki-depots ;;
               '10 5 * * 2-6') echo technical-world ;;
               '35 5 * * *') echo technical-intelligence ;;
@@ -176,7 +181,7 @@ jobs:
               elif [[ "$REF" == refs/heads/claude/* && "${MSG:-}" == *"[house-live:"* ]]; then gewaehlt=hausstrategie
               elif [[ "$REF" == refs/heads/claude/* && "${MSG:-}" == *"[mv-data]"* ]] && touched '.github/workflows/pipeline-daily.yml' 'scripts/market/build-validation-sources.mjs' 'scripts/market/validate-market-pulse.mjs' 'scripts/market/lib/market-validation.mjs'; then gewaehlt=marktvalidierung; fi ;;
           esac
-          for k in ezb vorsorge hausstrategie marktvalidierung datenqualitaet short ki_depots technical_world technical_intelligence; do
+          for k in ezb vorsorge hausstrategie marktvalidierung datenqualitaet short geldfluss ki_depots technical_world technical_intelligence; do
             v=false; case " $gewaehlt " in *" ${k//_/-} "*) v=true ;; esac; setze "$k" "$v"; done
 
   # --- ezb: vormals fx-ecb-daily.yml (EZB-Referenzkurse taeglich (EUR-Anzeige))
@@ -626,6 +631,58 @@ jobs:
         run: |
           set -euo pipefail
           scripts/ci/push-data-branch.sh data/live quant/data/market/short
+
+  # --- geldfluss: neu (Owner-Auftrag 09.12.2026), Datenart geldfluss (core/registry/domains.json)
+  # Geldfluss je Aktie der Aktienseite aus den SEC-Berichten (XBRL von 10-K und 10-Q, ohne Schluessel): woher das Geld
+  # kommt, wohin es geht. Erzeuger: products/aktie/producer/build-geldfluss.py. Liest discover/data (Aktienkreis) und
+  # quant/data/universe/cik-map.json. Inkrementell: der bisherige Stand aus dem Datenzweig wird vorher eingespielt; je
+  # Aktie ein Abruf der Einreichungsliste, nur bei neuem Bericht werden die XBRL-Dateien geholt. Der erste Lauf liest
+  # alle Aktien (rund 2-3 Stunden bei ~7 Anfragen/s); was im Zeitbudget nicht fertig wird, folgt im naechsten Lauf.
+  # SEC-Kennung (User-Agent mit Kontakt, SEC-Pflicht) aus dem Secret SEC_USER_AGENT.
+  # Schreibt nur in den Datenzweig data/live, nie nach main. Unveraenderter Stand: push-data-branch.sh committet nichts.
+  geldfluss:
+    needs: auswahl
+    if: needs.auswahl.outputs.geldfluss == 'true'
+    name: Geldfluss je Aktie (nur Datenzweig)
+    permissions:
+      contents: write
+    concurrency:
+      group: geldfluss-${{ github.ref_name }}
+      cancel-in-progress: false
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Tests des Erzeugers
+        run: node --test products/aktie/tests/geldfluss.test.mjs
+      - name: Bisherigen Stand aus dem Datenzweig einspielen
+        run: scripts/ci/seed-data-branch.sh geldfluss
+      - name: Geldfluss bauen
+        env:
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
+        run: python3 products/aktie/producer/build-geldfluss.py --out=quant/data/product/geldfluss --budget-minutes=200
+      - name: Plausibilitaet
+        run: |
+          set -euo pipefail
+          node -e '
+            const m = require(process.argv[1]);
+            const c = m.counts || {};
+            if (m.schemaVersion !== "geldfluss-1.0.0") throw Error("SCHEMA");
+            if (!(c.withCik > 4000)) throw Error("UNIVERSE_TOO_SMALL " + c.withCik);
+            if (c.errors > 0.05 * c.withCik) throw Error("TOO_MANY_ERRORS " + c.errors + "/" + c.withCik);
+            // Im Zeitbudget nicht gelesene Aktien (deferred) folgen im naechsten Lauf; der Teilstand wird trotzdem geschrieben.
+            if (c.withFlow < 0.3 * (c.withCik - c.deferred)) throw Error("FLOW_COVERAGE " + c.withFlow + "/" + (c.withCik - c.deferred));
+            console.log("Geldfluss " + m.generatedAt + ": " + JSON.stringify(c));' "$PWD/quant/data/product/geldfluss/meta.json"
+      - name: In den Datenzweig schreiben (nicht nach main; nur Laeufe auf main)
+        if: github.ref == 'refs/heads/main'
+        run: |
+          set -euo pipefail
+          scripts/ci/push-data-branch.sh data/live quant/data/product/geldfluss
 
   # --- ki-depots: vormals ki-depots-daily.yml (KI-Depots - taeglicher Kursstand, Rechenmodell, kein echtes Geld)
   # Schreibt quant/data/product/ki-depots-v1.json aus den Ledgern docs/research/edge2/ki/ledger-{A,B}.jsonl und den

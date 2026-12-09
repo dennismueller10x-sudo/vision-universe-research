@@ -1,0 +1,125 @@
+/* Geldfluss je Aktie: Erzeuger products/aktie/producer/build-geldfluss.py (SEC-XBRL → woher/wohin) und Baustein der
+   Aktienseite aktie/geldfluss.js. Der Erzeuger läuft hier ohne Netz (--offline) auf einem erfundenen Bericht in einem
+   Temp-Verzeichnis; nichts wird in das Repository geschrieben. */
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
+import { mkdtempSync, writeFileSync, readFileSync, mkdirSync, existsSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join, dirname } from "node:path";
+import { fileURLToPath } from "node:url";
+import { createRequire } from "node:module";
+
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..", "..", "..");
+const require = createRequire(import.meta.url);
+const G = require(join(ROOT, "aktie", "geldfluss.js"));
+const Identity = require(join(ROOT, "core", "identity.js"));
+const read = (p) => readFileSync(join(ROOT, p), "utf8");
+
+const M = 1e6;
+const FY = { "2022": ["2022-01-01", "2022-12-31"], "2023": ["2023-01-01", "2023-12-31"], "2024": ["2024-01-01", "2024-12-31"] };
+const H1 = { cur: ["2025-01-01", "2025-06-30"], prev: ["2024-01-01", "2024-06-30"] };
+// Umsatz − Herstellkosten − Vertrieb/Verwaltung − F&E − Steuern = Gewinn; Umsatz in drei Bereichen.
+const VALUES = {
+  "2022": { R: 800, C: 360, G: 170, D: 130, T: 40, seg: [400, 280, 120] },
+  "2023": { R: 900, C: 380, G: 180, D: 140, T: 40, seg: [500, 280, 120] },
+  "2024": { R: 1000, C: 400, G: 200, D: 150, T: 50, seg: [600, 300, 100] },
+  cur: { R: 550, C: 210, G: 100, D: 80, T: 30, seg: [330, 160, 60] },
+  prev: { R: 480, C: 190, G: 95, D: 70, T: 25, seg: [280, 150, 50] }
+};
+const SEG = ["tst:CloudMember", "tst:AdsMember", "tst:StoreMember"];
+function facts(keys, span) {
+  const out = [];
+  for (const k of keys) {
+    const v = VALUES[k], [st, en] = span[k];
+    const n = v.R - v.C - v.G - v.D - v.T;
+    out.push(["us-gaap:Revenues", st, en, null, null, v.R * M], ["us-gaap:CostOfRevenue", st, en, null, null, v.C * M],
+      ["us-gaap:SellingGeneralAndAdministrativeExpense", st, en, null, null, v.G * M], ["us-gaap:ResearchAndDevelopmentExpense", st, en, null, null, v.D * M],
+      ["us-gaap:IncomeTaxExpenseBenefit", st, en, null, null, v.T * M], ["us-gaap:NetIncomeLoss", st, en, null, null, n * M]);
+    SEG.forEach((m, i) => out.push(["us-gaap:Revenues", st, en, "srt:ProductOrServiceAxis", m, v.seg[i] * M]));
+  }
+  return out;
+}
+const CALC = [["IncomeStatement", "us-gaap_NetIncomeLoss", "us-gaap_Revenues", 1], ["IncomeStatement", "us-gaap_NetIncomeLoss", "us-gaap_CostOfRevenue", -1],
+  ["IncomeStatement", "us-gaap_NetIncomeLoss", "us-gaap_SellingGeneralAndAdministrativeExpense", -1], ["IncomeStatement", "us-gaap_NetIncomeLoss", "us-gaap_ResearchAndDevelopmentExpense", -1],
+  ["IncomeStatement", "us-gaap_NetIncomeLoss", "us-gaap_IncomeTaxExpenseBenefit", -1]];
+const LABELS = { "us-gaap_Revenues": "Revenues", "us-gaap_CostOfRevenue": "Cost of revenue", "tst_CloudMember": "Cloud Services", "tst_AdsMember": "Advertising", "tst_StoreMember": "Online Stores" };
+function rawOf(ticker, withCalc) {
+  return { ticker, cik: "0000000001", name: "TEST CORP", sic: "7372", filings: {
+    K0: { accn: "0000000001-25-000001", report: "2024-12-31", filed: "2025-02-01", form: "10-K", facts: facts(["2023", "2024"], FY), calc: withCalc ? CALC : [], labels: LABELS },
+    K2: { accn: "0000000001-23-000001", report: "2022-12-31", filed: "2023-02-01", form: "10-K", facts: facts(["2022", "2023"], FY), calc: withCalc ? CALC : [] },
+    Q: { accn: "0000000001-25-000009", report: "2025-06-30", filed: "2025-08-01", form: "10-Q", facts: facts(["cur", "prev"], H1), calc: [] }
+  } };
+}
+function runProducer() {
+  const dir = mkdtempSync(join(tmpdir(), "geldfluss-"));
+  const cache = join(dir, "raw"), out = join(dir, "out");
+  mkdirSync(cache);
+  writeFileSync(join(cache, "TSTA.json"), JSON.stringify(rawOf("TSTA", true)));
+  writeFileSync(join(cache, "NOCA.json"), JSON.stringify(rawOf("NOCA", false)));
+  writeFileSync(join(dir, "uni.json"), JSON.stringify({ TSTA: "1", NOCA: "2" }));
+  execFileSync("python3", [join(ROOT, "products/aktie/producer/build-geldfluss.py"), "--out=" + out, "--raw-cache=" + cache, "--offline", "--universe-file=" + join(dir, "uni.json"), "--workers=1"], { stdio: "pipe" });
+  return out;
+}
+let OUT = null;
+const out = () => (OUT = OUT || runProducer());
+
+test("GF-1 Erzeuger: Säulen gleich hoch, Bereiche, Gewinn, zwölf Monate", () => {
+  const meta = JSON.parse(readFileSync(join(out(), "meta.json"), "utf8"));
+  assert.equal(meta.schemaVersion, "geldfluss-1.0.0");
+  assert.equal(meta.counts.withFlow, 1);
+  const file = join(out(), "rows", Identity.shardKey("TSTA") + ".json");
+  assert.ok(existsSync(file), "Scherbe je core/identity.js#shardKey");
+  const row = JSON.parse(readFileSync(file, "utf8")).rows.TSTA;
+  assert.deepEqual(row.periods.map((p) => p.k), ["fy:2022-12-31", "fy:2023-12-31", "fy:2024-12-31", "ttm:2025-06-30"]);
+  for (const p of row.periods) {
+    const s = p.S.reduce((a, x) => a + x[1], 0), u = p.U.reduce((a, x) => a + x[1], 0);
+    assert.ok(Math.abs(s - u) <= 2, p.k + ": Woher = Wohin");
+  }
+  const fy = row.periods[2];
+  assert.deepEqual(fy.S.map((x) => x[0]), ["seg:CloudMember", "seg:AdsMember", "seg:StoreMember"]);
+  assert.deepEqual(fy.U.find((x) => x[0] === "ni"), ["ni", 200 * M]);
+  const ttm = row.periods[3];
+  assert.equal(ttm.ni, (1000 - 400 - 200 - 150 - 50 + (550 - 210 - 100 - 80 - 30) - (480 - 190 - 95 - 70 - 25)) * M);
+  assert.deepEqual(ttm.src, ["0000000001-25-000009", "2025-08-01", "10-Q"]);
+  assert.equal(row.labels.CostOfRevenue.de, "Herstellkosten");
+  assert.equal(row.labels["seg:CloudMember"].en, "Cloud Services");
+  assert.deepEqual(row.basis, { K0: "0000000001-25-000001", K2: "0000000001-23-000001", Q: "0000000001-25-000009" });
+  assert.equal(row.fin, false);
+});
+
+test("GF-2 Erzeuger: ohne Rechenstruktur kein Geldfluss, aber ein Grund", () => {
+  const meta = JSON.parse(readFileSync(join(out(), "meta.json"), "utf8"));
+  assert.ok(meta.skipped.NOCA && /Berechnungsstruktur/.test(meta.skipped.NOCA.grund) || /Zwischensumme|Berechnungsstruktur/.test(JSON.stringify(meta.skipped.NOCA)));
+  assert.ok(Array.isArray(meta.labelsWithoutGerman));
+});
+
+test("GF-3 Baustein: Zeiträume, Start, Kopfsatz, Farben bleiben beim Blättern", () => {
+  const row = JSON.parse(readFileSync(join(out(), "rows", Identity.shardKey("TSTA") + ".json"), "utf8")).rows.TSTA;
+  const ps = G.periods(row);
+  assert.deepEqual(ps.map((p) => p.label), ["Jahr 2022", "Jahr 2023", "Jahr 2024", "12 Monate bis 06/2025"]);
+  assert.equal(G.startIndex(ps), 2, "Start auf dem letzten vollen Geschäftsjahr");
+  assert.equal(ps[2].prev.k, "fy:2023-12-31");
+  assert.equal(ps[3].prev, null);
+  const h = G.headline(row, ps[2].d);
+  assert.equal(h.pre + h.strong + h.post, "Von jedem Dollar Umsatz blieben 20 Cent als Gewinn.");
+  const a = G.split(row, ps[0].d, "dark"), b = G.split(row, ps[2].d, "dark");
+  assert.equal(a.S[0].col, b.S[0].col);
+  assert.notEqual(G.split(row, ps[2].d, "light").S[0].col, b.S[0].col, "eigene Farben im hellen Schema");
+  assert.equal(G.money(1.5e9), "1,5 Mrd. $");
+  assert.equal(G.money(2.25e12), "2,25 Bio. $");
+  assert.equal(G.money(42e6), "42,0 Mio. $");
+  const loss = Object.assign({}, ps[2].d, { ni: -10 * M });
+  assert.match(JSON.stringify(G.headline(Object.assign({}, row, { fin: true }), loss)), /Auf jeden Dollar Ertrag kam/);
+});
+
+test("GF-4 Einbindung: Aktienseite lädt den Baustein, Reel ohne Knopf „Quellen und Hinweise“", () => {
+  const html = read("aktie/index.html"), app = read("aktie/app.js"), reel = read("aktie/reel.js");
+  assert.ok(html.indexOf("/aktie/geldfluss.js") > 0 && html.indexOf("/aktie/geldfluss.js") < html.indexOf("/aktie/app.js"));
+  assert.match(html, /\/aktie\/geldfluss\.css/);
+  assert.match(app, /VUGeldfluss/);
+  assert.match(app, /I\.shardKey\(st\.ticker\)/);
+  assert.equal(G.PATH, "/quant/data/product/geldfluss/rows/");
+  assert.doesNotMatch(reel, /Quellen und Hinweise/);
+  assert.doesNotMatch(read("aktie/geldfluss.js"), /\b(kaufen|verkaufen|Kaufempfehlung|Kursziel)\b/i);
+});

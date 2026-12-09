@@ -83,6 +83,15 @@
       "note": "Neu (12/2026), nur im Datenzweig: Short-Daten je Aktie (FINRA, Reg SHO), taeglich ~630 Scherben. Bis zum ersten Lauf (Di-Sa 02:19 UTC oder Dispatch teil=short) fehlt das Verzeichnis; die Aktienseite zeigt den Abschnitt dann nicht."
     },
     {
+      "id": "geldfluss",
+      "phase": "BRANCH_ONLY",
+      "pendingFirstRun": true,
+      "workflow": "pipeline-daily.yml",
+      "paths": ["quant/data/product/geldfluss/meta.json"],
+      "prefixes": ["quant/data/product/geldfluss/"],
+      "note": "Neu (12/2026), nur im Datenzweig: Geldfluss je Aktie aus den SEC-Berichten, Scherben je shardKey. Der Lauf spielt den bisherigen Stand vorher ein (inkrementell). Bis zum ersten Lauf (Di-Sa 04:47 UTC oder Dispatch teil=geldfluss) fehlt das Verzeichnis; die Aktienseite zeigt den Abschnitt dann nicht."
+    },
+    {
       "id": "marktbriefing",
       "phase": "BRANCH_ONLY",
       "pendingFirstRun": true,

@@ -752,6 +752,39 @@
       ]
     },
     {
+      "id": "geldfluss",
+      "label": "Geldfluss je Aktie (woher das Geld kommt, wohin es geht)",
+      "layer": "PRODUCT",
+      "group": "Products",
+      "critical": false,
+      "artifact": "/quant/data/product/geldfluss/meta.json",
+      "timestamp": [
+        "generatedAt"
+      ],
+      "records": "counts.withFlow",
+      "role": "Je Aktie des Discover-Aktienkreises mit 10-K nach US-GAAP: die Gewinnrechnung der SEC-Berichte (XBRL, Rechenstruktur) umgeordnet in zwei gleich hohe Saeulen, Woher (Umsatz nach Bereichen, Zinsen, Sonstiges) und Wohin (Kosten, Steuern, Gewinn), fuer die letzten 5-6 Geschaeftsjahre und die letzten zwoelf Monate (10-Q). Kategorien stehen mit dem letzten Geschaeftsjahr fest; nicht aufgehende Zeitraeume fallen weg. Deutsche Bezeichnungen aus products/aktie/producer/geldfluss-labels-de.json. Kein Score, keine Wertung. Scherben je core/identity.js#shardKey unter rows/; inkrementell (nur Aktien mit neuem Bericht werden neu gelesen).",
+      "producer": "products/aktie/producer/build-geldfluss.py --out=quant/data/product/geldfluss",
+      "workflow": "pipeline-daily.yml (Teil geldfluss)",
+      "schedule": "Di-Sa 04:47 UTC (Teil geldfluss); nur im Datenzweig data/live",
+      "freshness": {
+        "kind": "hours",
+        "warnAfter": 72,
+        "staleAfter": 192
+      },
+      "activation": {
+        "state": "ACTIVATING",
+        "decision": "Owner-Auftrag 09.12.2026 (Geldfluss fuer alle Aktien auf der Aktienseite). Bis zum ersten Lauf auf main fehlt das Artefakt; danach Feld entfernen."
+      },
+      "consumers": [
+        "Aktienseite /aktie/ (Abschnitt Woher das Geld kommt, aktie/geldfluss.js)"
+      ],
+      "knownGaps": [
+        "Nur Unternehmen mit 10-K nach US-GAAP: auslaendische Emittenten (20-F, 40-F, IFRS) haben keinen Geldfluss.",
+        "Berichte, deren Einnahmenseite nur als Zwischensumme vorliegt (z. B. nur Gewinn vor Steuern), werden ausgelassen; Grund je Aktie in meta.json#skipped.",
+        "Neue Bezeichnungen ohne deutsche Uebersetzung erscheinen englisch, bis sie in geldfluss-labels-de.json stehen (meta.json#labelsWithoutGerman)."
+      ]
+    },
+    {
       "id": "factorMoves",
       "label": "Stufen der Quant-Eigenschaften im Verlauf",
       "layer": "PRODUCT",
