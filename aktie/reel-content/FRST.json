@@ -1,14 +1,24 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "FRST",
-  "stand": "2026-12-06",
+  "stand": "2026-12-09",
+  "datenstand": "2026-09-30",
   "hook": "Eine Regionalbank, die Kredite speziell für *Ärzte* vergibt.",
   "satz": "Eine Bank aus Virginia mit 24 Filialen, einer App-Bank für Kunden im ganzen Land, Hypotheken und Krediten für Arzt- und Tierarztpraxen.",
   "karte": "Regionalbank aus Virginia",
   "bausteine": [
-    { "icon": "bank", "name": "Filialbank" },
-    { "icon": "phone", "name": "Digitalbank" },
-    { "icon": "health", "name": "Arztkredite" }
+    {
+      "icon": "bank",
+      "name": "Filialbank"
+    },
+    {
+      "icon": "phone",
+      "name": "Digitalbank"
+    },
+    {
+      "icon": "health",
+      "name": "Arztkredite"
+    }
   ],
   "schaetzfrage": {
     "frage": "Wie viel Prozent der Kunden der Digitalbank sind schon über zwei Jahre dabei?",
@@ -17,23 +27,70 @@
     "text": "82 % der Kunden der Digitalbank waren Ende 2025 seit mehr als zwei Jahren Kunde. Dort lagen 992 Mio. $ Einlagen."
   },
   "staerken": [
-    { "icon": "health", "titel": "Nische Gesundheitswesen", "kurz": "Panacea: 544 Mio. $ Kredite.", "text": "Die Sparte Panacea finanziert Praxen von Ärzten, Zahnärzten und Tierärzten. Ihre Kredite wuchsen 2025 von 434 auf 544 Mio. $." },
-    { "icon": "phone", "titel": "Einlagen per App", "kurz": "Rund 1 Mrd. $ digitale Einlagen.", "text": "Über die Digitalbank sammelt Primis Geld von Sparern im ganzen Land, ohne dafür Filialen zu brauchen." },
-    { "icon": "home", "titel": "Wachsendes Hypothekengeschäft", "kurz": "Rund 1,2 Mrd. $ Hypotheken 2025.", "text": "Die Tochter Primis Mortgage vergab 2025 Hypotheken über rund 1,2 Mrd. $, nach rund 800 Mio. $ im Jahr davor." }
+    {
+      "icon": "health",
+      "titel": "Nische Gesundheitswesen",
+      "kurz": "Panacea: 642 Mio. $ Kredite.",
+      "text": "Die Sparte Panacea finanziert Praxen von Ärzten, Zahnärzten und Tierärzten. Ende September 2026 lagen ihre Kredite bei 642 Mio. $, nach 544 Mio. $ Ende 2025."
+    },
+    {
+      "icon": "phone",
+      "titel": "Einlagen per App",
+      "kurz": "Rund 1 Mrd. $ digitale Einlagen.",
+      "text": "Über die Digitalbank sammelt Primis Geld von Sparern im ganzen Land, ohne dafür Filialen zu brauchen. Ende September 2026 waren es rund 1,0 Mrd. $."
+    },
+    {
+      "icon": "home",
+      "titel": "Wachsendes Hypothekengeschäft",
+      "kurz": "347 Mio. $ im dritten Quartal 2026.",
+      "text": "Die Tochter Primis Mortgage vergab 2025 Hypotheken über rund 1,2 Mrd. $. Im dritten Quartal 2026 waren es 347 Mio. $, 12,5 % mehr als ein Jahr zuvor."
+    }
   ],
   "risiken": [
-    { "icon": "eye", "titel": "Schwächen in der Kontrolle", "kurz": "Wirtschaftsprüfer sieht Mängel.", "text": "Der Prüfer stellte fest, dass die interne Kontrolle der Finanzberichte Ende 2025 wegen einer wesentlichen Schwäche nicht wirksam war." },
-    { "icon": "pct", "titel": "Gewinn mit Sondereffekten", "kurz": "Viel Ertrag aus Einmalgewinnen.", "text": "2025 stützten ein Gewinn von 51 Mio. $ aus Verkauf und Rückmiete von Filialen und 32 Mio. $ aus der Beteiligung an Panacea den Gewinn." },
-    { "icon": "wallet", "titel": "Ausfälle bei Konsumkrediten", "kurz": "Verluste aus Ratenkrediten.", "text": "Ein Programm für Konsumentenkredite mit Werbe-Zinsen führte zu Kreditausfällen. 2024 schrieb die Bank einen Verlust." }
+    {
+      "icon": "eye",
+      "titel": "Schwächen in der Kontrolle",
+      "kurz": "Mangel noch nicht behoben.",
+      "text": "Der Prüfer sah Ende 2025 eine wesentliche Schwäche in der internen Kontrolle der Finanzberichte. Laut Quartalsbericht galt sie Ende September 2026 noch nicht als behoben."
+    },
+    {
+      "icon": "pct",
+      "titel": "Gewinn mit Sondereffekten",
+      "kurz": "Viel Ertrag aus Einmalgewinnen.",
+      "text": "2025 stützten ein Gewinn von 51 Mio. $ aus Verkauf und Rückmiete von Filialen und 32 Mio. $ aus der Beteiligung an Panacea den Gewinn."
+    },
+    {
+      "icon": "wallet",
+      "titel": "Ausfälle bei Konsumkrediten",
+      "kurz": "Verluste aus Ratenkrediten.",
+      "text": "Ein Programm für Konsumentenkredite mit Werbe-Zinsen führte zu Kreditausfällen, 2024 schrieb die Bank einen Verlust. Ende September 2026 standen davon noch 69 Mio. $ in den Büchern."
+    }
   ],
   "quiz": {
     "frage": "Wie viele Filialen hatte Primis Bank Ende 2025?",
-    "optionen": ["24 Filialen", "124 Filialen", "8 Filialen"],
+    "optionen": [
+      "24 Filialen",
+      "124 Filialen",
+      "8 Filialen"
+    ],
     "richtig": 0,
     "text": "24 Filialen in Virginia und Maryland. Viele Kunden nutzen dazu die App und den Bringdienst V1BE."
   },
   "belege": [
-    { "titel": "Primis Financial: Jahresbericht 2025 (Form 10-K)", "url": "https://www.sec.gov/Archives/edgar/data/1325670/000110465926028599/frst-20251231x10k.htm", "abgerufen": "2026-12-06" },
-    { "titel": "Primis Financial Corp. Reports Earnings per Share for the Fourth Quarter of 2025", "url": "https://investors.primisbank.com/investors/news/news-details/2026/Primis-Financial-Corp--Reports-Earnings-per-Share-for-the-Fourth-Quarter-of-2025/default.aspx", "abgerufen": "2026-12-06" }
+    {
+      "titel": "Primis Financial: Jahresbericht 2025 (Form 10-K)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1325670/000110465926028599/frst-20251231x10k.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Primis Financial: Quartalsbericht drittes Quartal 2026 (Form 10-Q)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1325670/000110465926124476/frst-20260930x10q.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Primis Financial: Ergebnis-Mitteilung drittes Quartal 2026 (8-K, Anlage 99.1)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1325670/000110465926118258/tm2628091d1_ex99-1.htm",
+      "abgerufen": "2026-12-09"
+    }
   ]
 }
