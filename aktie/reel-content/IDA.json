@@ -1,23 +1,58 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "IDA",
-  "stand": "2026-12-06",
+  "stand": "2026-12-09",
+  "datenstand": "2026-09-30",
   "hook": "Fast jeder neunte Dollar kommt von *Bauern*, die ihre Felder bewässern.",
-  "satz": "Stromversorger für rund 664.000 Kunden im Süden Idahos und im Osten Oregons, mit 17 Wasserkraftwerken am Snake River.",
+  "satz": "Stromversorger für mehr als 670.000 Kunden im Süden Idahos und im Osten Oregons, mit 17 Wasserkraftwerken am Snake River.",
   "karte": "Stromversorger mit Wasserkraft",
   "bausteine": [
-    { "icon": "drop", "name": "Wasserkraft" },
-    { "icon": "bolt", "name": "Kraftwerke" },
-    { "icon": "antenna", "name": "Stromnetz" }
+    {
+      "icon": "drop",
+      "name": "Wasserkraft"
+    },
+    {
+      "icon": "bolt",
+      "name": "Kraftwerke"
+    },
+    {
+      "icon": "antenna",
+      "name": "Stromnetz"
+    }
   ],
   "geldquellen": {
     "gj": 2025,
     "items": [
-      { "name": "Haushalte", "icon": "home", "anteil": 39, "text": "Strom für rund 561.000 Privatkunden. 708,1 Mio. $ Umsatz." },
-      { "name": "Gewerbe", "icon": "store", "anteil": 22, "text": "Läden, Büros und Betriebe. 394,3 Mio. $ Umsatz." },
-      { "name": "Industrie", "icon": "factory", "anteil": 15, "text": "Rund 150 Großkunden, etwa aus Lebensmittelverarbeitung und Elektronik. 270,6 Mio. $ Umsatz." },
-      { "name": "Bewässerung", "icon": "leaf", "anteil": 11, "text": "Pumpen für die Feldbewässerung der Landwirtschaft. 198,5 Mio. $ Umsatz." },
-      { "name": "Netz, Großhandel, Rest", "icon": "dots", "anteil": 13, "text": "Stromverkauf an andere Versorger, Netzdurchleitung, Effizienzprogramme und Sonstiges." }
+      {
+        "name": "Haushalte",
+        "icon": "home",
+        "anteil": 39,
+        "text": "Strom für rund 561.000 Privatkunden. 708,1 Mio. $ Umsatz."
+      },
+      {
+        "name": "Gewerbe",
+        "icon": "store",
+        "anteil": 22,
+        "text": "Läden, Büros und Betriebe. 394,3 Mio. $ Umsatz."
+      },
+      {
+        "name": "Industrie",
+        "icon": "factory",
+        "anteil": 15,
+        "text": "Rund 150 Großkunden, etwa aus Lebensmittelverarbeitung und Elektronik. 270,6 Mio. $ Umsatz."
+      },
+      {
+        "name": "Bewässerung",
+        "icon": "leaf",
+        "anteil": 11,
+        "text": "Pumpen für die Feldbewässerung der Landwirtschaft. 198,5 Mio. $ Umsatz."
+      },
+      {
+        "name": "Netz, Großhandel, Rest",
+        "icon": "dots",
+        "anteil": 13,
+        "text": "Stromverkauf an andere Versorger, Netzdurchleitung, Effizienzprogramme und Sonstiges."
+      }
     ]
   },
   "schaetzfrage": {
@@ -27,23 +62,80 @@
     "text": "7,0 von 13,6 Mio. Megawattstunden eigener Erzeugung stammten 2025 aus Wasserkraft, rund 52 %."
   },
   "staerken": [
-    { "icon": "drop", "titel": "Eigene Wasserkraft", "kurz": "17 Kraftwerke, 1.818 Megawatt.", "text": "Idaho Power betreibt 17 Wasserkraftwerke am Snake River und seinen Zuflüssen. Sie liefern rund die Hälfte des selbst erzeugten Stroms." },
-    { "icon": "users", "titel": "Wachsende Region", "kurz": "Kundenzahl plus 2,3 %.", "text": "Die Zahl der Kunden wuchs 2025 um 2,3 %. Das brachte laut Unternehmen 25,2 Mio. $ mehr Betriebsgewinn." },
-    { "icon": "chip", "titel": "Große neue Abnehmer", "kurz": "Chipfabrik und Rechenzentrum.", "text": "Für ein Rechenzentrum gilt ein Sondervertrag, für ein neues Chipwerk von Micron in Boise ist einer beantragt. Dessen Bedarf soll ab 2026 wachsen." }
+    {
+      "icon": "drop",
+      "titel": "Eigene Wasserkraft",
+      "kurz": "17 Kraftwerke, 1.818 Megawatt.",
+      "text": "Idaho Power betreibt 17 Wasserkraftwerke am Snake River und seinen Zuflüssen. Sie liefern rund die Hälfte des selbst erzeugten Stroms."
+    },
+    {
+      "icon": "users",
+      "titel": "Wachsende Region",
+      "kurz": "Kundenzahl plus 2,2 %.",
+      "text": "In den zwölf Monaten bis September 2026 kamen rund 15.000 Kunden hinzu, ein Plus von 2,2 %. 2025 waren es 2,3 % gewesen."
+    },
+    {
+      "icon": "chip",
+      "titel": "Große neue Abnehmer",
+      "kurz": "Chipfabrik und Rechenzentrum.",
+      "text": "Laut Jahresbericht 2025 gilt für ein Rechenzentrum ein Sondervertrag, für das Chipwerk von Micron in Boise war einer beantragt. Seit 1. Juni 2026 bringt ein weiterer Großkunde Umsatz."
+    }
   ],
   "risiken": [
-    { "icon": "drop", "titel": "Abhängig vom Wasser", "kurz": "Trockenjahr, teurer Zukauf.", "text": "Fließt wenig Wasser, erzeugen die Wasserkraftwerke weniger. Dann muss Strom zugekauft oder mit Gas und Kohle erzeugt werden." },
-    { "icon": "scale", "titel": "Preise vom Staat", "kurz": "Aufsicht genehmigt die Tarife.", "text": "Die Strompreise legen die Behörden in Idaho und Oregon fest. Investitionen bringen erst Geld, wenn höhere Tarife genehmigt sind." },
-    { "icon": "key", "titel": "Lizenz für Hells Canyon", "kurz": "Größte Wasserkraft wird neu geprüft.", "text": "Für den Kraftwerkskomplex Hells Canyon, die größte Stromquelle aus Wasserkraft, läuft die Verlängerung der Betriebslizenz." }
+    {
+      "icon": "drop",
+      "titel": "Abhängig vom Wasser",
+      "kurz": "Trockenjahr, teurer Zukauf.",
+      "text": "Fließt wenig Wasser, erzeugen die Wasserkraftwerke weniger. Dann muss Strom zugekauft oder mit Gas und Kohle erzeugt werden."
+    },
+    {
+      "icon": "scale",
+      "titel": "Teurer Ausbau, Preise vom Staat",
+      "kurz": "Neue Aktien für Investitionen.",
+      "text": "2026 plant Idaho Power 1,3 bis 1,5 Mrd. $ Investitionen; IDACORP gab dafür in neun Monaten neue Aktien für 318,0 Mio. $ aus. Höhere Tarife muss die Aufsicht genehmigen."
+    },
+    {
+      "icon": "key",
+      "titel": "Lizenz für Hells Canyon",
+      "kurz": "Größte Wasserkraft wird neu geprüft.",
+      "text": "Für den Kraftwerkskomplex Hells Canyon, die größte Stromquelle aus Wasserkraft, war die Verlängerung der Betriebslizenz im September 2026 noch nicht abgeschlossen."
+    }
   ],
   "quiz": {
     "frage": "Wie viele Wasserkraftwerke betreibt Idaho Power?",
-    "optionen": ["5 Kraftwerke", "17 Kraftwerke", "40 Kraftwerke"],
+    "optionen": [
+      "5 Kraftwerke",
+      "17 Kraftwerke",
+      "40 Kraftwerke"
+    ],
     "richtig": 1,
     "text": "Idaho Power betreibt 17 Wasserkraftwerke am Snake River und seinen Zuflüssen."
   },
   "belege": [
-    { "titel": "IDACORP: Jahresbericht 2025 (Form 10-K, Umsatz nach Kundengruppen, Stromerzeugung)", "url": "https://www.sec.gov/Archives/edgar/data/1057877/000105787726000028/ida-20251231.htm", "abgerufen": "2026-12-06" },
-    { "titel": "IDACORP: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung)", "url": "https://www.businesswire.com/news/home/20260219136808/en/IDACORP-Inc.-Announces-Fourth-Quarter-and-Year-End-2025-Results-Initiates-2026-Earnings-Guidance", "abgerufen": "2026-12-06" }
+    {
+      "titel": "IDACORP: Jahresbericht 2025 (Form 10-K, Umsatz nach Kundengruppen, Stromerzeugung)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1057877/000105787726000028/ida-20251231.htm",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "IDACORP: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung)",
+      "url": "https://www.businesswire.com/news/home/20260219136808/en/IDACORP-Inc.-Announces-Fourth-Quarter-and-Year-End-2025-Results-Initiates-2026-Earnings-Guidance",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "IDACORP: Quartalsbericht drittes Quartal 2026 (Form 10-Q, bis 30.09.2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1057877/000105787726000137/ida-20260930.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "IDACORP: Ergebnisse drittes Quartal 2026 (8-K, Exhibit 99.1, 29.10.2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1057877/000105787726000138/exhibit991-october292026.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "IDACORP: Vertrag über Aktienverkauf bis 600 Mio. $ am Markt (8-K, 15.05.2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1057877/000119312526227188/d131497d8k.htm",
+      "abgerufen": "2026-12-09"
+    }
   ]
 }
