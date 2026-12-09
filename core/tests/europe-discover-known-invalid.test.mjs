@@ -134,7 +134,7 @@ test('chain: an overlap conflict and a jump at the join are held once with evide
   const h1=new Map(r1.held.map(h=>[h.securityId,h]));
   const [OV,JU]=R.REACCEPT_POLICY.kinds;assert.equal(h1.get(cs.securityId).reason,OV);assert.equal(h1.get(js.securityId).reason,JU);
   const m1=JSON.parse(await readFile(join(dir,'manifest.json'),'utf8')),e1=new Map(m1.refresh.held.map(h=>[h.securityId,h.evidence]));
-  assert.deepEqual(e1.get(cs.securityId).map(e=>[e.kind,e.date,e.providerClose-e.publishedClose,e.observedAt]),[[OV,cs.listings[0].discoverChart.lastDate,1,now1]]);
+  assert.deepEqual(e1.get(cs.securityId).map(e=>[e.kind,e.date,e.providerClose===e.publishedClose+1,e.observedAt]),[[OV,cs.listings[0].discoverChart.lastDate,true,now1]]);
   assert.equal(e1.get(js.securityId)[0].kind,JU);assert.deepEqual(m1.refresh.reaccepted,[]);
   // Run 2 (next run day, same provider answer): both re-accepted; old points unchanged, new closes start a new segment.
   const b1=await R.loadBaseline(root,dir),now2=nextSession(now1);
