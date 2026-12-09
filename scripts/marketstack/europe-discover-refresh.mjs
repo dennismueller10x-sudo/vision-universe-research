@@ -318,9 +318,13 @@ export function mergeRefresh({baseline,results,now,runSummary}){
   blocked.push({securityId:s.securityId,ticker:l.ticker,mic:l.mic,...c,admissionReasons:e.discoverReasonCodes});}
  const ineligible=blocked.map(b=>b.securityId);
  let failure=null,publication=null;
- if(blocked.length>Isolation.POLICY.maxBlocked)failure='BLOCKED_SHARE_LIMIT_EXCEEDED:'+blocked.length+'>'+Isolation.POLICY.maxBlocked+':'+ineligible.slice(0,5).join(',');
+ // Only securities newly blocked in this run count against the 5 % limit
+ // (audit 09.12.2026); persistent blocks are bounded by maxBlockedTotal.
+ const previousBlocked=baseline.manifest?.publication?.blocked||[],fresh=Isolation.newlyBlocked(blocked,previousBlocked);
+ const limit=Isolation.limitFailure(blocked.length,fresh.length);
+ if(limit)failure=limit+':'+(fresh.length>Isolation.POLICY.maxBlocked?fresh:ineligible).slice(0,5).join(',');
  else{
-  publication=Isolation.build(blocked,now,sha);
+  publication=Isolation.build(blocked,now,sha,previousBlocked);
   const flagged=new Map(publication.blocked.map(b=>[b.securityId,b]));
   for(const s of projected.securities){const b=flagged.get(s.securityId);s.listings[0].discoverPublication=b?{status:'BLOCKED',reasonClass:b.reasonClass,reasonCode:b.reasonCode}:{status:'ADMITTED'};}
   // Re-check with the flags: admitted ones still pass every gate, blocked ones
