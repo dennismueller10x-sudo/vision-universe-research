@@ -1,9 +1,10 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "TPST",
-  "stand": "2026-12-07",
-  "hook": "Eine Krebsforschungsfirma mit nur *vier* Angestellten.",
-  "satz": "US-Biotechfirma, die Zelltherapien (CAR-T) und Wirkstoffe in Tablettenform gegen Krebs entwickelt, bisher ohne zugelassenes Produkt und ohne Umsatz.",
+  "stand": "2026-12-09",
+  "datenstand": "2026-09-30",
+  "hook": "Eine Krebs-Biotech mit nur *0,9 Mio. $* in der Kasse.",
+  "satz": "US-Biotechfirma, die Zelltherapien (CAR-T) gegen Krebs entwickelt, die direkt im Körper wirken sollen, bisher ohne zugelassenes Produkt und ohne Umsatz.",
   "karte": "Krebs-Biotech ohne Umsatz",
   "bausteine": [
     { "icon": "flask", "name": "Wirkstoffe" },
@@ -11,22 +12,26 @@
     { "icon": "search", "name": "Studien" }
   ],
   "staerken": [
-    { "icon": "flask", "titel": "Amezalpat bei Leberkrebs", "kurz": "Phase 2 abgeschlossen.", "text": "Der Wirkstoff amezalpat hat eine Phase-2-Studie bei Leberkrebs (HCC) abgeschlossen. Die FDA erlaubte im November 2024 den Start einer Phase-3-Studie." },
-    { "icon": "star", "titel": "Sonderstatus der FDA", "kurz": "Orphan Drug und Fast Track.", "text": "2025 erhielt amezalpat bei Leberkrebs den Status als Arzneimittel für seltene Leiden und eine beschleunigte Prüfung (Fast Track)." },
-    { "icon": "health", "titel": "Neue Zelltherapien", "kurz": "CAR-T-Programme seit Februar 2026.", "text": "Tempest übernahm von Factor Bioscience CAR-T-Programme, darunter TPST-2003 gegen Multiples Myelom. Phase 1 ist abgeschlossen, ein Zulassungsantrag in China ist für 2027 geplant." }
+    { "icon": "health", "titel": "In-vivo-CAR-T in Phase 1", "kurz": "Studie bei Multiplem Myelom läuft.", "text": "Das Leitprogramm TPST-4903 zielt auf BCMA und GPRC5D. Eine Phase-1-Studie mit Dosissteigerung bei Multiplem Myelom läuft, erste Daten sind für eine Fachtagung angekündigt." },
+    { "icon": "star", "titel": "Lizenz von Senlang", "kurz": "Option im November 2026 genutzt.", "text": "Am 11. November 2026 übte Tempest die Option auf eine exklusive Lizenz für die In-vivo-CAR-T-Technik von Senlang aus, außerhalb von Großchina." },
+    { "icon": "wallet", "titel": "Neues Geld in Teilen", "kurz": "Platzierungen seit September 2026.", "text": "Im September 2026 brachte eine Platzierung rund 2,5 Mio. $. Im November kaufte Factor Bioscience Aktien für rund 1,0 Mio. $. Eine Kreditlinie von Lincoln Park über 25,0 Mio. $ besteht." }
   ],
   "risiken": [
-    { "icon": "wallet", "titel": "Wenig Geld in der Kasse", "kurz": "7,7 Mio. $ Ende 2025.", "text": "Ende 2025 hatte Tempest 7,7 Mio. $ an Barmitteln, nach 30,3 Mio. $ ein Jahr zuvor. Der Verlust 2025 lag bei 26,3 Mio. $." },
-    { "icon": "scale", "titel": "Zweifel am Fortbestand", "kurz": "Steht so im Jahresbericht.", "text": "Der Jahresbericht 2025 nennt erhebliche Zweifel, ob die Firma ohne neues Geld weiterbestehen kann. Neue Aktien können bestehende Anteile verwässern." },
-    { "icon": "search", "titel": "Phase 3 braucht Partner", "kurz": "Studie hängt an Geld.", "text": "Die große Studie mit amezalpat bei Leberkrebs startet laut Firma nur mit zusätzlichen Mitteln oder einem Partner. Studien können zudem scheitern." }
+    { "icon": "wallet", "titel": "Fast kein Geld in der Kasse", "kurz": "0,9 Mio. $ Ende September 2026.", "text": "Ende September 2026 hatte Tempest 0,9 Mio. $ an Barmitteln, nach 7,7 Mio. $ Ende 2025. Der Verlust im dritten Quartal 2026 lag bei 3,6 Mio. $." },
+    { "icon": "scale", "titel": "Fortbestand und Börse", "kurz": "Zweifel und Delisting-Mitteilung.", "text": "Der Quartalsbericht nennt erhebliche Zweifel am Fortbestand. Nasdaq teilte am 17. November 2026 ein Delisting mit, Tempest will eine Anhörung beantragen." },
+    { "icon": "search", "titel": "Kleines Team, Wechsel", "kurz": "Leberkrebs-Programm pausiert.", "text": "Amezalpat ist pausiert. Von vier Vollzeitkräften wurden zwischen Juni und September 2026 drei abgebaut, der Finanzchef wechselte seit September zweimal." }
   ],
   "quiz": {
-    "frage": "Gegen welche Krankheit wurde amezalpat in Phase 2 getestet?",
-    "optionen": ["Leberkrebs", "Diabetes", "Asthma"],
+    "frage": "Gegen welche Krankheit läuft die Phase-1-Studie mit TPST-4903?",
+    "optionen": ["Multiples Myelom", "Diabetes", "Asthma"],
     "richtig": 0,
-    "text": "Amezalpat wurde in einer Phase-2-Studie bei Leberkrebs (HCC) als erste Behandlung getestet."
+    "text": "TPST-4903 ist ein In-vivo-CAR-T-Kandidat gegen BCMA und GPRC5D und wird bei Multiplem Myelom geprüft."
   },
   "belege": [
+    { "titel": "Tempest Therapeutics: Quartalsbericht Form 10-Q zum 30.09.2026", "url": "https://www.sec.gov/Archives/edgar/data/1544227/000121390026119910/ea0312128-10q_tempest.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Tempest Therapeutics: Ergebnisse drittes Quartal 2026 (8-K, Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/1544227/000121390026119916/ea031215701ex99-1.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Tempest Therapeutics: 8-K zu Nasdaq-Delisting-Mitteilung (Item 3.01, 17.11.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1544227/000121390026122694/ea0313132-8k_tempest.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Tempest Therapeutics: 8-K zu Finanzchef-Wechsel (Item 5.02, 26.10.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1544227/000121390026114376/ea0309738-8k_tempest.htm", "abgerufen": "2026-12-09" },
     { "titel": "Tempest Therapeutics: Jahresbericht 2025 (Form 10-K)", "url": "https://www.sec.gov/Archives/edgar/data/1544227/000119312526130490/tpst-20251231.htm", "abgerufen": "2026-12-07" },
     { "titel": "Tempest Reports Year End 2025 Financial Results and Provides Business Update", "url": "https://www.barchart.com/story/news/1040804/tempest-reports-year-end-2025-financial-results-and-provides-business-update", "abgerufen": "2026-12-07" },
     { "titel": "Tempest Announces Strategic Acquisition of New Dual CAR-T Programs from Factor (Nasdaq)", "url": "https://www.nasdaq.com/press-release/tempest-announces-strategic-acquisition-new-dual-car-t-programs-factor-simultaneous", "abgerufen": "2026-12-07" }
