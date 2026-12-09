@@ -1,21 +1,43 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "MATX",
-  "stand": "2026-12-06",
+  "stand": "2026-12-09",
+  "datenstand": "2026-09-30",
   "hook": "Die Reederei, die seit 1882 *Hawaii* versorgt.",
   "satz": "Matson verschifft Container zwischen dem US-Festland, Hawaii, Alaska und Guam und betreibt Expressdienste aus China nach Kalifornien.",
   "karte": "Reederei für Inseln und China-Express",
   "bausteine": [
-    { "icon": "box", "name": "Schiffe" },
-    { "icon": "pin", "name": "Häfen" },
-    { "icon": "truck", "name": "Logistik" }
+    {
+      "icon": "box",
+      "name": "Schiffe"
+    },
+    {
+      "icon": "pin",
+      "name": "Häfen"
+    },
+    {
+      "icon": "truck",
+      "name": "Logistik"
+    }
   ],
   "segmente": {
     "gj": 2025,
     "einheit": "Mio. $",
     "items": [
-      { "name": "Seetransport", "icon": "box", "umsatz": 2735.5, "gewinn": 455.6, "text": "Frachtdienste nach Hawaii, Alaska, Guam und aus China. 2.735,5 Mio. $ Umsatz, 455,6 Mio. $ Betriebsgewinn." },
-      { "name": "Logistik", "icon": "truck", "umsatz": 609.0, "gewinn": 44.2, "text": "Vermittlung von Bahn- und Lkw-Transporten, Sammelfracht nach Alaska. 609,0 Mio. $ Umsatz, 44,2 Mio. $ Gewinn." }
+      {
+        "name": "Seetransport",
+        "icon": "box",
+        "umsatz": 2735.5,
+        "gewinn": 455.6,
+        "text": "Frachtdienste nach Hawaii, Alaska, Guam und aus China. 2.735,5 Mio. $ Umsatz, 455,6 Mio. $ Betriebsgewinn."
+      },
+      {
+        "name": "Logistik",
+        "icon": "truck",
+        "umsatz": 609.0,
+        "gewinn": 44.2,
+        "text": "Vermittlung von Bahn- und Lkw-Transporten, Sammelfracht nach Alaska. 609,0 Mio. $ Umsatz, 44,2 Mio. $ Gewinn."
+      }
     ]
   },
   "schaetzfrage": {
@@ -25,23 +47,70 @@
     "text": "455,6 von 499,8 Mio. $ Betriebsgewinn stammten aus dem Seetransport, nur 44,2 Mio. $ aus der Logistik."
   },
   "staerken": [
-    { "icon": "pin", "titel": "Größter Hawaii-Frachter", "kurz": "Fünf Abfahrten pro Woche.", "text": "Matson ist der größte Seefrachtanbieter zwischen der US-Westküste und Hawaii. Feste Wochentage und häufige Abfahrten helfen Kunden, wenig Lager zu halten." },
-    { "icon": "shield", "titel": "Geschützter Inlandsverkehr", "kurz": "Jones Act verlangt US-Schiffe.", "text": "Fracht zwischen US-Häfen dürfen nur Schiffe unter US-Flagge mit US-Bau und US-Crew fahren. Das begrenzt die Zahl der Wettbewerber stark." },
-    { "icon": "clock", "titel": "Schneller China-Express", "kurz": "Eigene Dienste nach Long Beach.", "text": "Die Expressdienste CLX und MAX bringen Waren aus Ningbo und Shanghai schnell nach Kalifornien, an ein exklusives Terminal in Long Beach." }
+    {
+      "icon": "pin",
+      "titel": "Größter Hawaii-Frachter",
+      "kurz": "Fünf Abfahrten pro Woche.",
+      "text": "Matson ist der größte Seefrachtanbieter zwischen der US-Westküste und Hawaii. Feste Wochentage und häufige Abfahrten helfen Kunden, wenig Lager zu halten."
+    },
+    {
+      "icon": "shield",
+      "titel": "Geschützter Inlandsverkehr",
+      "kurz": "Jones Act verlangt US-Schiffe.",
+      "text": "Fracht zwischen US-Häfen dürfen nur Schiffe unter US-Flagge mit US-Bau und US-Crew fahren. Das begrenzt die Zahl der Wettbewerber stark."
+    },
+    {
+      "icon": "clock",
+      "titel": "Schneller China-Express",
+      "kurz": "Eigene Dienste nach Long Beach.",
+      "text": "Die Expressdienste CLX und MAX bringen Waren aus Ningbo und Shanghai schnell nach Long Beach. Im dritten Quartal 2026 stieg die China-Menge um 16,0 %, bei hohen Frachtraten."
+    }
   ],
   "risiken": [
-    { "icon": "scale", "titel": "Jones Act unter Druck", "kurz": "Klage gegen das Gesetz seit 2025.", "text": "Immer wieder wird versucht, das Schutzgesetz zu ändern oder abzuschaffen. Im Februar 2025 wurde dagegen geklagt. Fiele es weg, gäbe es mehr Konkurrenz." },
-    { "icon": "globe", "titel": "Handel mit China schwankt", "kurz": "China-Volumen 2025 um 9,5 % tiefer.", "text": "Zölle und Unsicherheit im Pazifikhandel drückten 2025 die Containermenge aus China. Der Dienst hängt stark von der Handelspolitik ab." },
-    { "icon": "users", "titel": "Abhängig von Inselwirtschaft", "kurz": "Tourismus und Militär zählen.", "text": "Schwächeln Tourismus, Bau oder Militärausgaben auf Hawaii, Alaska oder Guam, werden weniger Waren verschifft." }
+    {
+      "icon": "scale",
+      "titel": "Jones Act unter Druck",
+      "kurz": "Klage gegen das Gesetz seit 2025.",
+      "text": "Immer wieder wird versucht, das Schutzgesetz zu ändern oder abzuschaffen. Im Februar 2025 wurde dagegen geklagt. Fiele es weg, gäbe es mehr Konkurrenz."
+    },
+    {
+      "icon": "globe",
+      "titel": "Handel mit China schwankt",
+      "kurz": "Gewinn hängt an Frachtraten.",
+      "text": "2025 sank die China-Menge wegen Zöllen um 9,5 %, 2026 stieg sie wieder. Der Betriebsgewinn im Seetransport sprang im dritten Quartal 2026 um 62,2 %. Fallen die Raten, sinkt er schnell."
+    },
+    {
+      "icon": "users",
+      "titel": "Abhängig von Inselwirtschaft",
+      "kurz": "Hawaii-Menge leicht rückläufig.",
+      "text": "In den ersten neun Monaten 2026 verschiffte Matson 2,3 % weniger Container nach Hawaii und 3,1 % weniger nach Alaska. Laut Matson schwächelt der Tourismus auf Hawaii."
+    }
   ],
   "quiz": {
     "frage": "In welchem Jahr wurde Matsons Reederei-Tochter gegründet?",
-    "optionen": ["1882", "1952", "1999"],
+    "optionen": [
+      "1882",
+      "1952",
+      "1999"
+    ],
     "richtig": 0,
     "text": "Die Matson Navigation Company wurde 1882 gegründet. Die Holding hat ihren Sitz in Hawaii."
   },
   "belege": [
-    { "titel": "Matson: Jahresbericht Form 10-K 2025 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/3453/000110465926020944/matx-20251231x10k.htm", "abgerufen": "2026-12-06" },
-    { "titel": "SEC EDGAR: Einreichungen von Matson", "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=3453&type=10-K", "abgerufen": "2026-12-06" }
+    {
+      "titel": "Matson: Jahresbericht Form 10-K 2025 (SEC)",
+      "url": "https://www.sec.gov/Archives/edgar/data/3453/000110465926020944/matx-20251231x10k.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Matson: Quartalsbericht Form 10-Q drittes Quartal 2026 (SEC)",
+      "url": "https://www.sec.gov/Archives/edgar/data/3453/000110465926122987/matx-20260930x10q.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Matson: Ergebnisse drittes Quartal 2026 (SEC 8-K, Exhibit 99.1)",
+      "url": "https://www.sec.gov/Archives/edgar/data/3453/000110465926122673/matx-ex99d1.htm",
+      "abgerufen": "2026-12-09"
+    }
   ]
 }

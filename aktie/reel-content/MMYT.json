@@ -1,23 +1,53 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "MMYT",
-  "stand": "2026-12-06",
+  "stand": "2026-12-09",
+  "datenstand": "2026-09-30",
   "hook": "Das Reiseportal aus Indien, das *Bustickets* für 1,6 Mrd. $ im Jahr vermittelt.",
-  "satz": "Ein indisches Online-Reisebüro, über das Kunden Flüge, Hotels, Pauschalreisen und Busfahrten buchen, etwa bei MakeMyTrip, Goibibo und redBus.",
+  "satz": "Ein indisches Online-Reisebüro für Flüge, Hotels, Pauschalreisen und Busfahrten, etwa über MakeMyTrip, Goibibo und redBus. Die indische Tochter plant einen Börsengang.",
   "karte": "Online-Reisebüro aus Indien",
   "bausteine": [
-    { "icon": "plane", "name": "Flüge" },
-    { "icon": "building", "name": "Hotels" },
-    { "icon": "car", "name": "Busreisen" }
+    {
+      "icon": "plane",
+      "name": "Flüge"
+    },
+    {
+      "icon": "building",
+      "name": "Hotels"
+    },
+    {
+      "icon": "car",
+      "name": "Busreisen"
+    }
   ],
   "segmente": {
     "gj": 2026,
     "einheit": "Mio. $",
     "items": [
-      { "name": "Flugtickets", "icon": "plane", "umsatz": 239.9, "text": "Vermittlung von Flügen. Buchungswert 5,83 Mrd. $, verbuchter Umsatz 239,9 Mio. $." },
-      { "name": "Hotels und Reisen", "icon": "building", "umsatz": 533.1, "text": "Hotelzimmer und Pauschalreisen. Buchungswert 2,66 Mrd. $, Umsatz 533,1 Mio. $." },
-      { "name": "Bustickets", "icon": "car", "umsatz": 145.3, "text": "Busfahrkarten, vor allem über redBus. Buchungswert 1,60 Mrd. $, Umsatz 145,3 Mio. $." },
-      { "name": "Sonstiges", "icon": "dots", "umsatz": 125.7, "text": "Weitere Reisedienste außerhalb der drei großen Sparten. 125,7 Mio. $ Umsatz." }
+      {
+        "name": "Flugtickets",
+        "icon": "plane",
+        "umsatz": 239.9,
+        "text": "Vermittlung von Flügen. Buchungswert 5,83 Mrd. $, verbuchter Umsatz 239,9 Mio. $."
+      },
+      {
+        "name": "Hotels und Reisen",
+        "icon": "building",
+        "umsatz": 533.1,
+        "text": "Hotelzimmer und Pauschalreisen. Buchungswert 2,66 Mrd. $, Umsatz 533,1 Mio. $."
+      },
+      {
+        "name": "Bustickets",
+        "icon": "car",
+        "umsatz": 145.3,
+        "text": "Busfahrkarten, vor allem über redBus. Buchungswert 1,60 Mrd. $, Umsatz 145,3 Mio. $."
+      },
+      {
+        "name": "Sonstiges",
+        "icon": "dots",
+        "umsatz": 125.7,
+        "text": "Weitere Reisedienste außerhalb der drei großen Sparten. 125,7 Mio. $ Umsatz."
+      }
     ]
   },
   "schaetzfrage": {
@@ -27,24 +57,85 @@
     "text": "5,83 von 10,39 Mrd. $ gebuchtem Wert waren im Geschäftsjahr bis März 2026 Flüge. Als Umsatz zählt nur die Vermittlungsmarge."
   },
   "staerken": [
-    { "icon": "globe", "titel": "Großes Buchungsvolumen", "kurz": "10,4 Mrd. $ in einem Jahr.", "text": "Im Geschäftsjahr bis März 2026 wurden über die Plattformen Reisen im Wert von 10,39 Mrd. $ gebucht, ein Rekord." },
-    { "icon": "star", "titel": "Mehrere bekannte Marken", "kurz": "MakeMyTrip, Goibibo, redBus.", "text": "Mit mehreren Portalen erreicht das Unternehmen unterschiedliche Kundengruppen, vom Flug bis zum Fernbus." },
-    { "icon": "up", "titel": "Wachstum im Busgeschäft", "kurz": "Bereinigte Marge plus 29,3 %.", "text": "Die bereinigte Marge im Bussegment stieg im Geschäftsjahr 2026 währungsbereinigt um 29,3 % auf 163,9 Mio. $." }
+    {
+      "icon": "globe",
+      "titel": "Großes Buchungsvolumen",
+      "kurz": "10,4 Mrd. $ in einem Jahr.",
+      "text": "Im Geschäftsjahr bis März 2026 wurden Reisen für 10,39 Mrd. $ gebucht, bereinigt 10,4 % mehr. Im Quartal bis September 2026 waren es 2,72 Mrd. $, währungsbereinigt 20,9 % mehr."
+    },
+    {
+      "icon": "star",
+      "titel": "Mehrere bekannte Marken",
+      "kurz": "MakeMyTrip, Goibibo, redBus.",
+      "text": "Mit mehreren Portalen erreicht das Unternehmen viele Kundengruppen. Im März 2026 kündigte es die Übernahme der Mehrheit am regionalen Reiseveranstalter Flamingo Transworld an."
+    },
+    {
+      "icon": "up",
+      "titel": "Wachstum im Busgeschäft",
+      "kurz": "Bereinigte Marge wächst stark.",
+      "text": "Die bereinigte Marge im Busgeschäft stieg im Geschäftsjahr 2026 währungsbereinigt um 29,3 % auf 163,9 Mio. $, im Quartal bis September 2026 um 29,0 % auf 45,1 Mio. $."
+    }
   ],
   "risiken": [
-    { "icon": "globe", "titel": "Krisen bremsen Reisen", "kurz": "Schwacher Februar und März.", "text": "Laut Unternehmen dämpften der Konflikt in Westasien und das Vorjahresfest Maha Kumbh Mela das Ende des Geschäftsjahrs." },
-    { "icon": "coin", "titel": "Schwache Rupie", "kurz": "Berichtet wird in Dollar.", "text": "Der Umsatz stieg in Dollar um 6,7 %, ohne Währungseffekte um 10,7 %. Eine schwächere Rupie drückt die Dollarzahlen." },
-    { "icon": "users", "titel": "Starker Wettbewerb", "kurz": "Andere Portale, Airlines direkt.", "text": "Fluggesellschaften und Hotels bieten ihre Buchung auch selbst online an. Andere Reiseportale werben um dieselben Kunden." }
+    {
+      "icon": "globe",
+      "titel": "Krisen bremsen Reisen",
+      "kurz": "Schwieriges Reiseumfeld.",
+      "text": "Der Konflikt in Westasien dämpfte laut Unternehmen das Ende des Geschäftsjahrs bis März 2026. Auch für das Quartal bis September 2026 sprach die Firma von einem schwierigen Reiseumfeld."
+    },
+    {
+      "icon": "coin",
+      "titel": "Schwache Rupie",
+      "kurz": "Berichtet wird in Dollar.",
+      "text": "Im Quartal bis September 2026 stieg der Umsatz in Dollar nur um 2,6 % auf 235,2 Mio. $, ohne Währungseffekte um 11,2 %. Eine schwächere Rupie drückt die Dollarzahlen."
+    },
+    {
+      "icon": "users",
+      "titel": "Starker Wettbewerb",
+      "kurz": "Andere Portale, Airlines direkt.",
+      "text": "Fluggesellschaften und Hotels bieten ihre Buchung auch selbst online an. Andere Reiseportale werben um dieselben Kunden."
+    }
   ],
   "quiz": {
     "frage": "Welche Sparte brachte im Geschäftsjahr 2026 den meisten Umsatz?",
-    "optionen": ["Flugtickets", "Hotels und Reisen", "Bustickets"],
+    "optionen": [
+      "Flugtickets",
+      "Hotels und Reisen",
+      "Bustickets"
+    ],
     "richtig": 1,
     "text": "Hotels und Pauschalreisen brachten 533,1 Mio. $, gut die Hälfte des Umsatzes von 1.044,0 Mio. $."
   },
   "belege": [
-    { "titel": "MakeMyTrip: Ergebnisse viertes Quartal und Geschäftsjahr 2026 (SEC 6-K, Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/0001495153/000119312526229573/mmyt-ex99_1.htm", "abgerufen": "2026-12-06" },
-    { "titel": "MakeMyTrip Q4: Profit Falls 17% To $24.3 Mn, Revenue Rises 1.9% YoY (Inc42)", "url": "https://inc42.com/buzz/makemytrip-q4-profit-falls-17-to-24-3-mn-revenue-rises-1-9-yoy/", "abgerufen": "2026-12-06" },
-    { "titel": "MakeMyTrip delivers record $10.4 billion gross bookings (TravelTurtle)", "url": "https://www.travelturtle.world/?p=34175", "abgerufen": "2026-12-06" }
+    {
+      "titel": "MakeMyTrip: Ergebnisse viertes Quartal und Geschäftsjahr 2026 (SEC 6-K, Anlage 99.1)",
+      "url": "https://www.sec.gov/Archives/edgar/data/0001495153/000119312526229573/mmyt-ex99_1.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "MakeMyTrip: Jahresbericht Form 20-F Geschäftsjahr bis 31.03.2026 (SEC)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1495153/000119312526318134/mmyt-20260331.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "MakeMyTrip: Ergebnisse Quartal bis 30.09.2026 (SEC 6-K, Anlage 99.1)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1495153/000119312526431006/mmyt-ex99_1.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "MakeMyTrip: Geplanter Börsengang der Tochter MakeMyTrip (India) (SEC 6-K, 17.07.2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1495153/000119312526306686/drhp_-_mmyt-6k-2026-july.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "MakeMyTrip: Geplante Mehrheitsübernahme von Flamingo Transworld (SEC 6-K, Anlage 99.1, 05.03.2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1495153/000119312526092466/mmyt-ex99_1.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "MakeMyTrip Q4: Profit Falls 17% To $24.3 Mn, Revenue Rises 1.9% YoY (Inc42)",
+      "url": "https://inc42.com/buzz/makemytrip-q4-profit-falls-17-to-24-3-mn-revenue-rises-1-9-yoy/",
+      "abgerufen": "2026-12-06"
+    }
   ]
 }

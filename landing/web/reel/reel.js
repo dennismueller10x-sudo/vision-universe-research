@@ -145,6 +145,8 @@
     if (c.schema !== SCHEMA) e.push("schema: erwartet " + SCHEMA);
     if (!/^[A-Z0-9][A-Z0-9-]{0,11}$/.test(c.ticker || "")) e.push("ticker: ungültig");
     if (!/^\d{4}-\d{2}-\d{2}$/.test(c.stand || "")) e.push("stand: Datum JJJJ-MM-TT fehlt");
+    // Datenstand (Owner 09.12.2026): Periodenende des jüngsten berücksichtigten Berichts (10-Q/10-K), nicht nach dem Stand.
+    if (c.datenstand !== undefined && (!/^\d{4}-\d{2}-\d{2}$/.test(c.datenstand) || c.datenstand > (c.stand || ""))) e.push("datenstand: Datum JJJJ-MM-TT, nicht nach dem Stand");
     str(c.hook, 90, "hook", 12); str(c.satz, 170, "satz", 30); str(c.karte, 40, "karte", 6);
     if (!Array.isArray(c.bausteine) || c.bausteine.length !== 3) e.push("bausteine: genau 3");
     else c.bausteine.forEach(function (b, i) { icon(b.icon, "bausteine[" + i + "].icon"); str(b.name, 14, "bausteine[" + i + "].name"); });

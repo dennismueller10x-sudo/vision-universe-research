@@ -1,14 +1,23 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "INTC",
-  "stand": "2026-12-06",
+  "stand": "2026-12-09",
   "hook": "Größter Kunde der Intel-Fabriken ist *Intel* selbst.",
   "satz": "Ein Chiphersteller, der Prozessoren für PCs und Server entwirft und sie – anders als die meisten Konkurrenten – in eigenen Fabriken fertigt.",
   "karte": "Chips aus eigenen Fabriken",
   "bausteine": [
-    { "icon": "chip", "name": "PC-Chips" },
-    { "icon": "cloud", "name": "Server-Chips" },
-    { "icon": "factory", "name": "Chipfabriken" }
+    {
+      "icon": "chip",
+      "name": "PC-Chips"
+    },
+    {
+      "icon": "cloud",
+      "name": "Server-Chips"
+    },
+    {
+      "icon": "factory",
+      "name": "Chipfabriken"
+    }
   ],
   "schaetzfrage": {
     "frage": "Wie viel Prozent von Intel hat die US-Regierung im August 2025 übernommen?",
@@ -17,24 +26,91 @@
     "text": "Der Staat erhielt 433,3 Mio. Aktien für 8,9 Mrd. $ – das entsprach 9,9 % des Unternehmens."
   },
   "staerken": [
-    { "icon": "chip", "titel": "Starke Stellung bei PC-Chips", "kurz": "32,2 Mrd. $ Umsatz mit PC-Prozessoren.", "text": "Die PC-Sparte (Client Computing) erzielte 2025 32,2 Mrd. $ Umsatz und 9,3 Mrd. $ operativen Gewinn. Sie trägt den Konzern." },
-    { "icon": "factory", "titel": "Eigene Fertigung", "kurz": "Entwurf und Produktion in einem Haus.", "text": "Intel betreibt eigene Chipfabriken in den USA, Europa und Asien. Nur wenige Unternehmen weltweit können modernste Chips selbst herstellen." },
-    { "icon": "bank", "titel": "Rückhalt vom Staat", "kurz": "Die USA sind mit 9,9 % beteiligt.", "text": "Die US-Regierung zahlte im August 2025 8,9 Mrd. $ für eine Beteiligung. Chipfertigung im eigenen Land gilt dort als strategisch wichtig." }
+    {
+      "icon": "chip",
+      "titel": "Starke Stellung bei PC-Chips",
+      "kurz": "32,2 Mrd. $ Umsatz mit PC-Prozessoren.",
+      "text": "Die PC-Sparte (Client Computing) erzielte 2025 32,2 Mrd. $ Umsatz und 9,3 Mrd. $ operativen Gewinn. Sie trägt den Konzern."
+    },
+    {
+      "icon": "cloud",
+      "titel": "Server-Chips legen zu",
+      "kurz": "Plus 78 % im Quartal.",
+      "text": "Die Sparte für Rechenzentren und KI setzte im Quartal bis 26.09.2026 7,3 Mrd. $ um, 78 % mehr als ein Jahr zuvor, bei 3,0 Mrd. $ operativem Gewinn."
+    },
+    {
+      "icon": "bank",
+      "titel": "Rückhalt vom Staat",
+      "kurz": "Die USA stiegen 2025 ein.",
+      "text": "Die US-Regierung zahlte im August 2025 8,9 Mrd. $ für damals 9,9 % von Intel. Chipfertigung im eigenen Land gilt dort als strategisch wichtig."
+    }
   ],
   "risiken": [
-    { "icon": "down", "titel": "Fabriken schreiben Verlust", "kurz": "10,3 Mrd. $ operativer Verlust 2025.", "text": "Die Fertigungssparte Intel Foundry machte 2025 bei 17,8 Mrd. $ Umsatz einen operativen Verlust von 10,3 Mrd. $. Der Umsatz stammt fast ganz aus dem eigenen Haus." },
-    { "icon": "users", "titel": "Starke Konkurrenz", "kurz": "AMD, Nvidia und Arm-Chips drängen vor.", "text": "Bei Server- und PC-Chips gewinnen Wettbewerber Aufträge, und KI-Rechenzentren setzen stark auf Grafikchips anderer Hersteller." },
-    { "icon": "dollar", "titel": "Kein Gewinn im Konzern", "kurz": "Operativer Verlust von 2,2 Mrd. $.", "text": "Bei 52,9 Mrd. $ Umsatz stand 2025 ein operativer Verlust von 2,2 Mrd. $. Neue Fabriken kosten viele Milliarden, bevor sie Geld einbringen." }
+    {
+      "icon": "down",
+      "titel": "Fabriken schreiben Verlust",
+      "kurz": "10,3 Mrd. $ operativer Verlust 2025.",
+      "text": "Die Fertigungssparte Intel Foundry machte 2025 bei 17,8 Mrd. $ Umsatz 10,3 Mrd. $ operativen Verlust, im Quartal bis 26.09.2026 weitere 1,9 Mrd. $. Ihr Umsatz kommt fast nur von Intel."
+    },
+    {
+      "icon": "users",
+      "titel": "Starke Konkurrenz",
+      "kurz": "AMD, Nvidia und Arm-Chips drängen vor.",
+      "text": "Bei Server- und PC-Chips gewinnen Wettbewerber Aufträge, und KI-Rechenzentren setzen stark auf Grafikchips anderer Hersteller."
+    },
+    {
+      "icon": "dollar",
+      "titel": "Hoher Kapitalbedarf",
+      "kurz": "23 Mrd. $ neue Aktien 2026.",
+      "text": "Intel gab im August 2026 neue Aktien für rund 23 Mrd. $ aus und lieh sich 6,5 Mrd. $ über Anleihen. Den Anteil von Apollo an der Fabrik in Irland kaufte Intel für 14,2 Mrd. $ zurück."
+    }
   ],
   "quiz": {
     "frage": "Welche Intel-Sparte machte 2025 den größten operativen Verlust?",
-    "optionen": ["PC-Chips", "Server-Chips", "Fertigung (Foundry)"],
+    "optionen": [
+      "PC-Chips",
+      "Server-Chips",
+      "Fertigung (Foundry)"
+    ],
     "richtig": 2,
     "text": "Intel Foundry: 10,3 Mrd. $ operativer Verlust. PC-Chips: 9,3 Mrd. $ operativer Gewinn."
   },
   "belege": [
-    { "titel": "Intel Reports Fourth-Quarter and Full-Year 2025 Financial Results (Pressemitteilung, Spartentabelle)", "url": "https://www.intc.com/news-events/press-releases/detail/1759/intel-reports-fourth-quarter-and-full-year-2025-financial-results", "abgerufen": "2026-12-06" },
-    { "titel": "Yahoo Finance: Intel announces $8.9 billion investment from US government, which will own 9.9% of chipmaker", "url": "https://finance.yahoo.com/news/intel-announces-89-billion-investment-from-us-government-which-will-own-99-of-chipmaker-180452175.html", "abgerufen": "2026-12-06" },
-    { "titel": "NPR: Intel will give the U.S. government a 10% stake, Trump says (22.08.2025)", "url": "https://www.npr.org/2025/08/22/nx-s1-5509673/trump-says-us-government-will-take-stake-intel", "abgerufen": "2026-12-06" }
-  ]
+    {
+      "titel": "Intel Reports Fourth-Quarter and Full-Year 2025 Financial Results (Pressemitteilung, Spartentabelle)",
+      "url": "https://www.intc.com/news-events/press-releases/detail/1759/intel-reports-fourth-quarter-and-full-year-2025-financial-results",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "Yahoo Finance: Intel announces $8.9 billion investment from US government, which will own 9.9% of chipmaker",
+      "url": "https://finance.yahoo.com/news/intel-announces-89-billion-investment-from-us-government-which-will-own-99-of-chipmaker-180452175.html",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "NPR: Intel will give the U.S. government a 10% stake, Trump says (22.08.2025)",
+      "url": "https://www.npr.org/2025/08/22/nx-s1-5509673/trump-says-us-government-will-take-stake-intel",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "Intel: Ergebnisse drittes Quartal 2026 (Form 8-K, Anlage 99.1, 29.10.2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/50863/000005086326000188/q326earningsrelease.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Intel: Aktienplatzierung, 242,1 Mio. Aktien zu 95 $ (Form 8-K, 12.08.2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/50863/000119312526346806/d117670d8k.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Intel: Rückkauf des 49-%-Anteils an Fab 34 von Apollo (Form 8-K, 08.04.2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/50863/000005086326000072/intc-20260408.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Intel: Anleihen über 6,5 Mrd. $ (Form 8-K, 30.04.2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/50863/000119312526197845/d143782d8k.htm",
+      "abgerufen": "2026-12-09"
+    }
+  ],
+  "datenstand": "2026-09-26"
 }

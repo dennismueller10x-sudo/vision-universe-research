@@ -1,7 +1,8 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "MSFT",
-  "stand": "2026-12-06",
+  "stand": "2026-12-09",
+  "datenstand": "2026-09-30",
   "hook": "Das meiste Geld bringt nicht Windows, sondern die *Cloud*.",
   "satz": "Microsoft vermietet Büro-Software und Rechenleistung an Firmen in aller Welt und verdient daneben an Windows, Xbox und LinkedIn.",
   "karte": "Büro-Software und Cloud für Firmen",
@@ -24,25 +25,18 @@
     "einheit": "Mrd. $",
     "items": [
       {
-        "name": "Produktivität & Büro",
-        "icon": "box",
-        "umsatz": 140,
-        "gewinn": 83.9,
-        "text": "Microsoft 365 (Office), LinkedIn und Dynamics. 140,0 Mrd. $ Umsatz, 83,9 Mrd. $ operativer Gewinn."
-      },
-      {
-        "name": "Intelligent Cloud",
+        "name": "Agents and Infra",
         "icon": "cloud",
-        "umsatz": 137.8,
-        "gewinn": 57,
-        "text": "Die Cloud Azure und Server-Software. 137,8 Mrd. $ Umsatz, 57,0 Mrd. $ operativer Gewinn."
+        "umsatz": 268.1,
+        "gewinn": 136.4,
+        "text": "Azure, Microsoft 365, Dynamics und LinkedIn für Firmen. 268,1 Mrd. $ Umsatz, 136,4 Mrd. $ operativer Gewinn."
       },
       {
-        "name": "Privat-Computer",
+        "name": "Devices and Consumer",
         "icon": "game",
-        "umsatz": 54.1,
-        "gewinn": 14.4,
-        "text": "Windows, Xbox, Geräte und Suchwerbung. 54,1 Mrd. $ Umsatz, 14,4 Mrd. $ operativer Gewinn."
+        "umsatz": 63.7,
+        "gewinn": 18.9,
+        "text": "Windows, Xbox, Geräte und Suchwerbung. 63,7 Mrd. $ Umsatz, 18,9 Mrd. $ operativer Gewinn."
       }
     ]
   },
@@ -63,7 +57,7 @@
       "icon": "loop",
       "titel": "Abos statt Einmalkauf",
       "kurz": "Einnahmen kommen Monat für Monat.",
-      "text": "Software und Cloud werden überwiegend im Abo oder nach Verbrauch bezahlt. Das macht die Einnahmen gut planbar."
+      "text": "Software und Cloud laufen meist im Abo oder nach Verbrauch. Am 30.09.2026 waren Firmenaufträge über 677 Mrd. $ vereinbart, aber noch nicht erbracht, 73 % mehr als ein Jahr zuvor."
     },
     {
       "icon": "pct",
@@ -77,7 +71,7 @@
       "icon": "building",
       "titel": "Teure Rechenzentren",
       "kurz": "KI braucht sehr hohe Investitionen.",
-      "text": "Microsoft baut für Cloud und KI in großem Stil Rechenzentren. Ob sich diese Ausgaben auszahlen, hängt von der späteren Nachfrage ab."
+      "text": "Im Quartal bis 30.09.2026 investierte Microsoft 39,4 Mrd. $ in Rechenzentren und Ausstattung, doppelt so viel wie ein Jahr zuvor. Im November 2026 kamen 25 Mrd. $ neue Anleihen dazu."
     },
     {
       "icon": "users",
@@ -93,14 +87,14 @@
     }
   ],
   "quiz": {
-    "frage": "Welche Sparte brachte Microsoft den größten operativen Gewinn?",
+    "frage": "Wie stark wuchs der Azure-Umsatz im Quartal bis 30.09.2026?",
     "optionen": [
-      "Produktivität & Büro",
-      "Intelligent Cloud",
-      "Privat-Computer"
+      "+8 %",
+      "+23 %",
+      "+48 %"
     ],
-    "richtig": 0,
-    "text": "Office, LinkedIn und Dynamics brachten 83,9 Mrd. $, die Sparte Intelligent Cloud 57,0 Mrd. $."
+    "richtig": 2,
+    "text": "Azure setzte 33,2 Mrd. $ um, 48 % mehr als ein Jahr zuvor. Die Sparte mit Windows, Xbox und Suche schrumpfte um 3 %."
   },
   "belege": [
     {
@@ -109,14 +103,24 @@
       "abgerufen": "2026-12-06"
     },
     {
-      "titel": "Microsoft: Ergebnisse viertes Quartal Geschäftsjahr 2026 (Pressemitteilung, 29.07.2026)",
-      "url": "https://news.microsoft.com/source/2026/07/29/microsoft-cloud-and-ai-strength-fuels-fourth-quarter-results-4",
-      "abgerufen": "2026-12-06"
+      "titel": "Microsoft: Ergebnisse erstes Quartal Geschäftsjahr 2027 (Pressemitteilung, Form 8-K Exhibit 99.1)",
+      "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526436122/msft-ex99_1.htm",
+      "abgerufen": "2026-12-09"
     },
     {
-      "titel": "Microsoft Investor Relations: Ergebnisse viertes Quartal Geschäftsjahr 2026",
-      "url": "https://microsoft.com/en-us/investor/events/fy-2026/earnings-fy-2026-q4",
-      "abgerufen": "2026-12-06"
+      "titel": "Microsoft: Neue Sparten ab Geschäftsjahr 2027, umgerechnete Vorjahre (Form 8-K, 28.10.2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526436149/msft-ex99_1.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Microsoft: Quartalsbericht bis 30.09.2026 (Form 10-Q, Auftragsbestand)",
+      "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526436133/msft-20260930.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Microsoft: Anleihen über 25 Mrd. $ (Form 8-K, 04.11.2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526447173/d178557d8k.htm",
+      "abgerufen": "2026-12-09"
     }
   ]
 }

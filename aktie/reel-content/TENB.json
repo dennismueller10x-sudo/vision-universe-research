@@ -1,47 +1,124 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "TENB",
-  "stand": "2026-12-06",
+  "stand": "2026-12-09",
+  "datenstand": "2026-09-30",
   "hook": "Die Firma, die beruflich nach *Sicherheitslücken* sucht.",
   "satz": "Ein US-Softwarehaus für Cybersicherheit: Seine Programme durchsuchen Server, Laptops und Cloud-Konten nach Schwachstellen, bevor Angreifer sie finden.",
   "karte": "Lückensucher für Firmennetze",
   "bausteine": [
-    { "icon": "search", "name": "Scanner" },
-    { "icon": "shield", "name": "Plattform" },
-    { "icon": "loop", "name": "Abos" }
+    {
+      "icon": "search",
+      "name": "Scanner"
+    },
+    {
+      "icon": "shield",
+      "name": "Plattform"
+    },
+    {
+      "icon": "loop",
+      "name": "Abos"
+    }
   ],
   "geldquellen": {
     "gj": 2025,
     "items": [
-      { "name": "Abonnements", "icon": "loop", "anteil": 92, "text": "Software und Cloud-Dienste gegen jährliche oder mehrjährige Gebühr, etwa Tenable One und Nessus." },
-      { "name": "Lizenzen und Wartung", "icon": "key", "anteil": 4, "text": "Einmal gekaufte Software-Lizenzen und die laufende Wartung dazu." },
-      { "name": "Beratung und Schulung", "icon": "users", "anteil": 4, "text": "Hilfe beim Einrichten der Produkte und Kurse für die Sicherheitsteams der Kunden." }
+      {
+        "name": "Abonnements",
+        "icon": "loop",
+        "anteil": 92,
+        "text": "Software und Cloud-Dienste gegen jährliche oder mehrjährige Gebühr, etwa Tenable One und Nessus."
+      },
+      {
+        "name": "Lizenzen und Wartung",
+        "icon": "key",
+        "anteil": 4,
+        "text": "Einmal gekaufte Software-Lizenzen und die laufende Wartung dazu."
+      },
+      {
+        "name": "Beratung und Schulung",
+        "icon": "users",
+        "anteil": 4,
+        "text": "Hilfe beim Einrichten der Produkte und Kurse für die Sicherheitsteams der Kunden."
+      }
     ]
   },
   "schaetzfrage": {
     "frage": "Wie viel Prozent der 500 größten US-Firmen (Fortune 500) zählen zu Tenables Kunden?",
     "antwort": 65,
     "einheit": "%",
-    "text": "Ende 2025 hatte Tenable über 40.000 Kunden, darunter rund 65 % der Fortune 500."
+    "text": "Ende 2025 hatte Tenable über 40.000 Kunden, darunter rund 65 % der Fortune 500. Kein einzelner Kunde brachte 2025 mehr als 2 % vom Umsatz."
   },
   "staerken": [
-    { "icon": "star", "titel": "Bekannter Scanner Nessus", "kurz": "Seit 1998 im Einsatz.", "text": "Nessus gehört laut Tenable zu den am weitesten verbreiteten Programmen zur Schwachstellensuche. Darauf baut die größere Plattform auf." },
-    { "icon": "loop", "titel": "Wiederkehrende Umsätze", "kurz": "96 % kommen immer wieder.", "text": "Abos und Wartung machten 2025 rund 96 % vom Umsatz aus. Das macht die Einnahmen gut planbar." },
-    { "icon": "users", "titel": "Breite Kundschaft", "kurz": "Kein Kunde über 2 % Umsatz.", "text": "Über 40.000 Kunden, darunter große Behörden. Kein einzelner Kunde brachte 2025 mehr als 2 % vom Umsatz." }
+    {
+      "icon": "star",
+      "titel": "Bekannter Scanner Nessus",
+      "kurz": "Seit 1998 im Einsatz.",
+      "text": "Nessus gehört laut Tenable zu den am weitesten verbreiteten Programmen zur Schwachstellensuche. Darauf baut die größere Plattform auf."
+    },
+    {
+      "icon": "loop",
+      "titel": "Wiederkehrende Umsätze",
+      "kurz": "96 % kommen immer wieder.",
+      "text": "Abos und Wartung machten 2025 rund 96 % vom Umsatz aus. Das macht die Einnahmen gut planbar."
+    },
+    {
+      "icon": "up",
+      "titel": "Jetzt mit Gewinn",
+      "kurz": "16,5 Mio. $ in neun Monaten.",
+      "text": "Nach einem Verlust von 36,1 Mio. $ im Jahr 2025 verdiente Tenable in den ersten neun Monaten 2026 nach US-Bilanzregeln 16,5 Mio. $, bei 807,0 Mio. $ Umsatz."
+    }
   ],
   "risiken": [
-    { "icon": "users", "titel": "Harter Wettbewerb", "kurz": "CrowdStrike, Palo Alto, Qualys.", "text": "Der Markt für Cybersicherheit ist zersplittert. Tenable konkurriert mit Spezialisten wie Qualys und Rapid7 und mit großen Anbietern wie CrowdStrike und Palo Alto Networks." },
-    { "icon": "truck", "titel": "Ein großer Zwischenhändler", "kurz": "Ein Distributor: 32 % vom Umsatz.", "text": "94 % des Umsatzes laufen über Händler. Ein einzelner Distributor stand 2025 für 32 % vom Umsatz." },
-    { "icon": "down", "titel": "Noch kein Gewinn nach GAAP", "kurz": "2025: 36 Mio. $ Verlust.", "text": "Trotz knapp 1 Mrd. $ Umsatz schrieb Tenable 2025 nach US-Bilanzregeln einen Verlust von rund 36 Mio. $." }
+    {
+      "icon": "users",
+      "titel": "Harter Wettbewerb",
+      "kurz": "CrowdStrike, Palo Alto, Qualys.",
+      "text": "Der Markt für Cybersicherheit ist zersplittert. Tenable konkurriert mit Spezialisten wie Qualys und Rapid7 und mit großen Anbietern wie CrowdStrike und Palo Alto Networks."
+    },
+    {
+      "icon": "truck",
+      "titel": "Ein großer Zwischenhändler",
+      "kurz": "Ein Distributor: 30 % vom Umsatz.",
+      "text": "Tenable verkauft fast nur über Händler und Distributoren. Ein einzelner Distributor stand in den ersten neun Monaten 2026 für 30 % vom Umsatz."
+    },
+    {
+      "icon": "bank",
+      "titel": "Neue Wandelanleihe",
+      "kurz": "800 Mio. $, fällig 2031.",
+      "text": "Im September 2026 lieh sich Tenable 800 Mio. $ über eine Wandelanleihe. Damit wurden der Bankkredit getilgt und eigene Aktien zurückgekauft. Bei Wandlung kommen neue Aktien hinzu."
+    }
   ],
   "quiz": {
     "frage": "Wie verdient Tenable den größten Teil seines Geldes?",
-    "optionen": ["Hardware-Verkauf", "Software-Abos", "Beratung"],
+    "optionen": [
+      "Hardware-Verkauf",
+      "Software-Abos",
+      "Beratung"
+    ],
     "richtig": 1,
-    "text": "Abonnements brachten 2025 rund 920 Mio. $ von 999 Mio. $ Umsatz, also etwa 92 %."
+    "text": "Abonnements brachten 2025 rund 919,6 Mio. $ von 999,4 Mio. $ Umsatz, also etwa 92 %."
   },
   "belege": [
-    { "titel": "Tenable Holdings: Form 10-K für das Geschäftsjahr 2025 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1660280/000166028026000005/tenb-20251231.htm", "abgerufen": "2026-12-06" },
-    { "titel": "Tenable: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Mitteilung)", "url": "https://finviz.com/news/300183/tenable-announces-fourth-quarter-and-full-year-2025-financial-results", "abgerufen": "2026-12-06" }
+    {
+      "titel": "Tenable Holdings: Form 10-K für das Geschäftsjahr 2025 (SEC)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1660280/000166028026000005/tenb-20251231.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Tenable Holdings: Quartalsbericht Form 10-Q zum 30.09.2026 (Umsatz, Gewinn, Distributor, Wandelanleihe)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1660280/000166028026000054/tenb-20260930.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Tenable Holdings: Form 8-K vom 15.09.2026 (Wandelanleihe 800 Mio. $, Tilgung des Bankkredits)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1660280/000166028026000039/tenb-20260910.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Tenable Holdings: Form 8-K vom 13.10.2026 (neue Kreditlinie 400 Mio. $)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1660280/000166028026000046/tenb-20261013.htm",
+      "abgerufen": "2026-12-09"
+    }
   ]
 }
