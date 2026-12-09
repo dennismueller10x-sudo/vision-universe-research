@@ -1,8 +1,9 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "RIO",
-  "stand": "2026-12-06",
-  "hook": "Roter Staub aus Australien bringt den größten Teil vom *Gewinn*.",
+  "stand": "2026-12-09",
+  "datenstand": "2026-09-30",
+  "hook": "Roter Staub aus Australien brachte 2025 den Großteil vom *Gewinn*.",
   "satz": "Einer der größten Bergbaukonzerne der Welt: Er fördert Eisenerz für Stahl, dazu Kupfer, Aluminium und seit 2025 auch Lithium.",
   "karte": "Bergbauriese mit Eisenerz-Kern",
   "bausteine": [
@@ -10,15 +11,6 @@
     { "icon": "bolt", "name": "Kupfer" },
     { "icon": "box", "name": "Aluminium" }
   ],
-  "segmente": {
-    "gj": 2025,
-    "einheit": "Mrd. $",
-    "items": [
-      { "name": "Eisenerz", "icon": "factory", "umsatz": 29.0, "gewinn": 15.2, "text": "Vor allem die Minen in der Pilbara-Region in Westaustralien. 29,0 Mrd. $ Sparten-Umsatz, 15,2 Mrd. $ bereinigtes EBITDA." },
-      { "name": "Aluminium & Lithium", "icon": "box", "umsatz": 17.1, "gewinn": 4.6, "text": "Bauxit, Tonerde, Aluminiumhütten und neu Lithium. 17,1 Mrd. $ Sparten-Umsatz, 4,6 Mrd. $ bereinigtes EBITDA." },
-      { "name": "Kupfer", "icon": "bolt", "umsatz": 13.7, "gewinn": 7.4, "text": "Minen in den USA, Chile (Anteil) und der Mongolei. 13,7 Mrd. $ Sparten-Umsatz, 7,4 Mrd. $ bereinigtes EBITDA." }
-    ]
-  },
   "schaetzfrage": {
     "frage": "Wie viel Prozent vom bereinigten Betriebsgewinn (EBITDA) kamen 2025 aus Eisenerz?",
     "antwort": 60,
@@ -27,13 +19,13 @@
   },
   "staerken": [
     { "icon": "gem", "titel": "Große, langlebige Minen", "kurz": "Eigene Bahn und Häfen inklusive.", "text": "Die Eisenerzminen in der Pilbara liefern seit Jahrzehnten. Die Sparte kam 2025 auf 15,2 Mrd. $ bereinigtes EBITDA bei 29,0 Mrd. $ Sparten-Umsatz." },
-    { "icon": "up", "titel": "Kupfer wächst", "kurz": "EBITDA 2025 mehr als verdoppelt.", "text": "Das bereinigte EBITDA der Kupfersparte stieg 2025 von 3,4 auf 7,4 Mrd. $, getragen vom Hochlauf der Mine Oyu Tolgoi in der Mongolei." },
-    { "icon": "dollar", "titel": "Hohe Marge", "kurz": "40 % bereinigte EBITDA-Marge.", "text": "Der Konzern weist für 2025 eine bereinigte EBITDA-Marge von 40 % aus. Das bereinigte EBITDA lag bei 25,4 Mrd. $." }
+    { "icon": "up", "titel": "Kupfer wächst", "kurz": "EBITDA 2025 mehr als verdoppelt.", "text": "Das bereinigte EBITDA der Kupfersparte stieg 2025 von 3,4 auf 7,4 Mrd. $, im Halbjahr bis 30.06.2026 um 84 % auf 5,7 Mrd. $. Treiber ist die Mine Oyu Tolgoi in der Mongolei." },
+    { "icon": "dollar", "titel": "Hohe Marge", "kurz": "40 % bereinigte EBITDA-Marge.", "text": "Der Konzern weist für 2025 eine bereinigte EBITDA-Marge von 40 % aus. Das bereinigte EBITDA lag bei 25,4 Mrd. $, im Halbjahr bis 30.06.2026 bei 14,8 Mrd. $." }
   ],
   "risiken": [
     { "icon": "chart", "titel": "Rohstoffpreise schwanken", "kurz": "Der Erzpreis bestimmt den Gewinn.", "text": "Der erzielte Preis für Pilbara-Eisenerz fiel 2025 um 8 %. Das bereinigte EBITDA der Eisenerz-Sparte sank um 11 %, obwohl die Minen liefen." },
     { "icon": "globe", "titel": "Abhängigkeit von China", "kurz": "Größter Abnehmer von Eisenerz.", "text": "Chinas Stahlwerke nehmen einen großen Teil des Eisenerzes ab. Baut China weniger, sinken Nachfrage und Preis." },
-    { "icon": "leaf", "titel": "Umwelt und Genehmigungen", "kurz": "Minen brauchen Zustimmung vor Ort.", "text": "Neue Minen wie Simandou in Guinea kosten viele Milliarden und hängen an Regierungen, Anwohnern und Umweltauflagen. Verzögerungen sind teuer." }
+    { "icon": "leaf", "titel": "Umwelt und Genehmigungen", "kurz": "Minen brauchen Zustimmung vor Ort.", "text": "Große Projekte hängen an Regierungen, Anwohnern und Auflagen. Simandou in Guinea liefert seit Dezember 2025, die volle Menge ist erst für die zweite Hälfte 2028 geplant." }
   ],
   "quiz": {
     "frage": "Welche Sparte brachte 2025 das meiste bereinigte EBITDA?",
@@ -43,6 +35,8 @@
   },
   "belege": [
     { "titel": "Rio Tinto: 2025 Full Year Results (ASX-Mitteilung, 19.02.2026, Finanzinformationen je Geschäftseinheit)", "url": "https://announcements.asx.com.au/asxpdf/20260219/pdf/06whs6pphd7pxk.pdf", "abgerufen": "2026-12-06" },
-    { "titel": "Rio Tinto: Solid results underpinned by +8% CuEq production and sharper cost discipline", "url": "https://www.riotinto.com/en/news/releases/2026/rio-tinto-solid-results-underpinned-by-8-cueq-production-and-sharper-cost-discipline", "abgerufen": "2026-12-06" }
+    { "titel": "Rio Tinto: Solid results underpinned by +8% CuEq production and sharper cost discipline", "url": "https://www.riotinto.com/en/news/releases/2026/rio-tinto-solid-results-underpinned-by-8-cueq-production-and-sharper-cost-discipline", "abgerufen": "2026-12-06" },
+    { "titel": "Rio Tinto: Halbjahresergebnis 2026 (Form 6-K, 29.07.2026)", "url": "https://www.sec.gov/Archives/edgar/data/863064/000162828026050377/rio-20260630_d2.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Rio Tinto: Produktion drittes Quartal 2026 (Form 6-K, 14.10.2026)", "url": "https://www.sec.gov/Archives/edgar/data/863064/000086306426000041/ex1prodresults.htm", "abgerufen": "2026-12-09" }
   ]
 }
