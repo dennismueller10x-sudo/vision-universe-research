@@ -1,29 +1,64 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "CLS",
-  "stand": "2026-12-06",
+  "stand": "2026-12-09",
+  "datenstand": "2026-09-30",
   "hook": "Technik für KI-Rechenzentren, gebaut von einem *Auftragsfertiger* aus Toronto.",
   "satz": "Celestica entwickelt und baut im Auftrag anderer Firmen Netzwerktechnik, Server und Speicher für Rechenzentren sowie Elektronik für Industrie und Luftfahrt.",
   "karte": "Fertiger für Rechenzentren",
   "bausteine": [
-    { "icon": "antenna", "name": "Netzwerk" },
-    { "icon": "chip", "name": "Server" },
-    { "icon": "factory", "name": "Fertigung" }
+    {
+      "icon": "antenna",
+      "name": "Netzwerk"
+    },
+    {
+      "icon": "chip",
+      "name": "Server"
+    },
+    {
+      "icon": "factory",
+      "name": "Fertigung"
+    }
   ],
   "segmente": {
     "gj": 2025,
     "einheit": "Mrd. $",
     "items": [
-      { "name": "Rechenzentren (CCS)", "icon": "cloud", "umsatz": 9.19, "text": "Netzwerktechnik, Server und Speicher für Rechenzentren. 9,19 Mrd. $ Umsatz, 42 % mehr als im Vorjahr." },
-      { "name": "Industrie & Co. (ATS)", "icon": "plane", "umsatz": 3.2, "text": "Elektronik für Luftfahrt und Verteidigung, Industrie, Medizintechnik und Chipanlagen. 3,20 Mrd. $ Umsatz." }
+      {
+        "name": "Rechenzentren (CCS)",
+        "icon": "cloud",
+        "umsatz": 9.19,
+        "text": "Netzwerktechnik, Server und Speicher für Rechenzentren. 9,19 Mrd. $ Umsatz, 42 % mehr als im Vorjahr."
+      },
+      {
+        "name": "Industrie & Co. (ATS)",
+        "icon": "plane",
+        "umsatz": 3.2,
+        "text": "Elektronik für Luftfahrt und Verteidigung, Industrie, Medizintechnik und Chipanlagen. 3,20 Mrd. $ Umsatz."
+      }
     ]
   },
   "geldquellen": {
     "gj": 2025,
     "items": [
-      { "name": "Netzwerktechnik", "icon": "antenna", "anteil": 57, "text": "Vor allem Netzwerk-Schalter, die Rechner in Rechenzentren verbinden. 2024 waren es noch 41 %." },
-      { "name": "Industrie, Luftfahrt", "icon": "plane", "anteil": 26, "text": "Die Sparte ATS: Luftfahrt, Verteidigung, Industrie, Medizintechnik und Chipanlagen." },
-      { "name": "Server und Speicher", "icon": "chip", "anteil": 17, "text": "Rechner und Speichersysteme, darunter Server für KI-Anwendungen." }
+      {
+        "name": "Netzwerktechnik",
+        "icon": "antenna",
+        "anteil": 57,
+        "text": "Vor allem Netzwerk-Schalter, die Rechner in Rechenzentren verbinden. 2024 waren es noch 41 %."
+      },
+      {
+        "name": "Industrie, Luftfahrt",
+        "icon": "plane",
+        "anteil": 26,
+        "text": "Die Sparte ATS: Luftfahrt, Verteidigung, Industrie, Medizintechnik und Chipanlagen."
+      },
+      {
+        "name": "Server und Speicher",
+        "icon": "chip",
+        "anteil": 17,
+        "text": "Rechner und Speichersysteme, darunter Server für KI-Anwendungen."
+      }
     ]
   },
   "schaetzfrage": {
@@ -33,23 +68,75 @@
     "text": "Die zehn größten Kunden brachten 2025 zusammen 79 % des Umsatzes. Ein einzelner Kunde stand für 32 %."
   },
   "staerken": [
-    { "icon": "up", "titel": "Rechenzentren treiben an", "kurz": "Sparte CCS wuchs 2025 um 42 %.", "text": "Der Umsatz mit Technik für Rechenzentren stieg 2025 um 42 % auf 9,19 Mrd. $. Der Konzernumsatz wuchs um 28 % auf 12,39 Mrd. $." },
-    { "icon": "brain", "titel": "Eigene Entwicklungen", "kurz": "41 % Umsatz mit eigenen Designs.", "text": "Geräte, die Celestica selbst mitentwickelt, brachten 2025 schon 41 % des Umsatzes, nach 29 % im Vorjahr. Das ist mehr als reine Montage." },
-    { "icon": "pct", "titel": "Marge legt zu", "kurz": "CCS-Marge 8,2 % nach 7,4 %.", "text": "Die Spartenmarge im Geschäft mit Rechenzentren stieg 2025 auf 8,2 %, in der Sparte ATS auf 5,3 %. Im Vorjahr waren es 7,4 % und 4,6 %." }
+    {
+      "icon": "up",
+      "titel": "Rechenzentren treiben an",
+      "kurz": "Sparte CCS wuchs 2025 um 42 %.",
+      "text": "Der Umsatz mit Technik für Rechenzentren stieg 2025 um 42 % auf 9,19 Mrd. $. In den ersten neun Monaten 2026 waren es schon 11,92 Mrd. $, nach 6,33 Mrd. $ ein Jahr zuvor."
+    },
+    {
+      "icon": "brain",
+      "titel": "Eigene Entwicklungen",
+      "kurz": "41 % Umsatz mit eigenen Designs.",
+      "text": "Geräte, die Celestica selbst mitentwickelt, brachten 2025 schon 41 % des Umsatzes, nach 29 % im Vorjahr. Das ist mehr als reine Montage."
+    },
+    {
+      "icon": "pct",
+      "titel": "Marge legt zu",
+      "kurz": "CCS-Marge 8,7 % in neun Monaten.",
+      "text": "Die Spartenmarge im Geschäft mit Rechenzentren lag 2025 bei 8,2 %, in den ersten neun Monaten 2026 bei 8,7 %. In der Sparte ATS stieg sie im selben Zeitraum von 5,3 % auf 6,3 %."
+    }
   ],
   "risiken": [
-    { "icon": "users", "titel": "Wenige Großkunden", "kurz": "Drei Kunden: 58 % vom Umsatz.", "text": "Drei Kunden standen 2025 für 32 %, 14 % und 12 % des Umsatzes. Verschiebt einer von ihnen Bestellungen, fehlt sofort viel Geschäft." },
-    { "icon": "cloud", "titel": "Abhängig von KI-Ausgaben", "kurz": "Budgets der Cloud-Konzerne zählen.", "text": "Das Wachstum hängt daran, wie viel die großen Cloud-Anbieter in neue Rechenzentren stecken. Kürzen sie ihre Ausgaben, trifft das Celestica direkt." },
-    { "icon": "globe", "titel": "Fertigung vor allem in Asien", "kurz": "Rund 75 % kommen aus Asien.", "text": "Etwa 75 % des Umsatzes wurden 2025 in Werken in Asien hergestellt. Zölle, Handelsstreit und Störungen in der Lieferkette wirken sich deshalb stark aus." }
+    {
+      "icon": "users",
+      "titel": "Wenige Großkunden",
+      "kurz": "Drei Kunden: 65 % vom Umsatz.",
+      "text": "Drei Kunden standen in den ersten neun Monaten 2026 für 34 %, 16 % und 15 % des Umsatzes. Verschiebt einer von ihnen Bestellungen, fehlt sofort viel Geschäft."
+    },
+    {
+      "icon": "cloud",
+      "titel": "Abhängig von KI-Ausgaben",
+      "kurz": "Budgets der Cloud-Konzerne zählen.",
+      "text": "Das Wachstum hängt an den Rechenzentrums-Budgets der Cloud-Konzerne. Celestica baut dafür stark aus und holte im August 2026 mit neuen Aktien rund 3,39 Mrd. $ herein."
+    },
+    {
+      "icon": "globe",
+      "titel": "Fertigung vor allem in Asien",
+      "kurz": "Rund 75 % kommen aus Asien.",
+      "text": "Etwa 75 % des Umsatzes wurden 2025 in Werken in Asien hergestellt. Zölle, Handelsstreit und Störungen in der Lieferkette wirken sich deshalb stark aus."
+    }
   ],
   "quiz": {
     "frage": "Welcher Bereich bringt Celestica den meisten Umsatz?",
-    "optionen": ["Technik für Rechenzentren", "Medizintechnik", "Luftfahrt"],
+    "optionen": [
+      "Technik für Rechenzentren",
+      "Medizintechnik",
+      "Luftfahrt"
+    ],
     "richtig": 0,
     "text": "Die Sparte CCS mit Technik für Rechenzentren brachte 2025 rund 74 % des Umsatzes."
   },
   "belege": [
-    { "titel": "Celestica: Jahresbericht 2025 (Form 10-K, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1030894/000103089426000011/cls-20251231.htm", "abgerufen": "2026-12-06" },
-    { "titel": "Celestica Announces Fourth Quarter and FY 2025 Financial Results (Pressemitteilung)", "url": "https://corporate.celestica.com/node/16971", "abgerufen": "2026-12-06" }
+    {
+      "titel": "Celestica: Jahresbericht 2025 (Form 10-K, SEC)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1030894/000103089426000011/cls-20251231.htm",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "Celestica Announces Fourth Quarter and FY 2025 Financial Results (Pressemitteilung)",
+      "url": "https://corporate.celestica.com/node/16971",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "Celestica: Quartalsbericht zum 30.09.2026 (Form 10-Q, SEC)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1030894/000103089426000050/cls-20260930.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Celestica: Ausgabe neuer Aktien zu 310 $ (Form 8-K, 07.08.2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1030894/000110465926092676/tm2621135d2_8k.htm",
+      "abgerufen": "2026-12-09"
+    }
   ]
 }
