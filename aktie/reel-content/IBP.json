@@ -1,22 +1,52 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "IBP",
-  "stand": "2026-12-06",
+  "stand": "2026-12-09",
+  "datenstand": "2026-09-30",
   "hook": "Der Konzern, der mit *Dämmwolle* fast 3 Mrd. $ umsetzt.",
   "satz": "Ein US-Handwerksbetrieb im Großformat: Über 250 Niederlassungen bauen Dämmung, Garagentore, Duschtüren und Regenrinnen in neue Häuser ein.",
   "karte": "Dämmung für Amerikas Neubauten",
   "bausteine": [
-    { "icon": "home", "name": "Neubau" },
-    { "icon": "gear", "name": "Montage" },
-    { "icon": "building", "name": "Gewerbebau" }
+    {
+      "icon": "home",
+      "name": "Neubau"
+    },
+    {
+      "icon": "gear",
+      "name": "Montage"
+    },
+    {
+      "icon": "building",
+      "name": "Gewerbebau"
+    }
   ],
   "geldquellen": {
     "gj": 2025,
     "items": [
-      { "name": "Wohnungsneubau", "icon": "home", "anteil": 70, "text": "Einbau in neue Einfamilien- und Mehrfamilienhäuser, vor allem für große Bauträger." },
-      { "name": "Gewerbebau", "icon": "building", "anteil": 17, "text": "Dämmung, Abdichtung und Brandschutz für Büros, Flughäfen, Kliniken und Schulen." },
-      { "name": "Renovierung", "icon": "gear", "anteil": 6, "text": "Nachrüsten und Erneuern in bestehenden Häusern, etwa neue Dämmung im Dachboden." },
-      { "name": "Großhandel und Fertigung", "icon": "truck", "anteil": 7, "text": "Eigene Vertriebs- und Fertigungsbetriebe, die Material an andere Handwerker liefern." }
+      {
+        "name": "Wohnungsneubau",
+        "icon": "home",
+        "anteil": 70,
+        "text": "Einbau in neue Einfamilien- und Mehrfamilienhäuser, vor allem für große Bauträger."
+      },
+      {
+        "name": "Gewerbebau",
+        "icon": "building",
+        "anteil": 17,
+        "text": "Dämmung, Abdichtung und Brandschutz für Büros, Flughäfen, Kliniken und Schulen."
+      },
+      {
+        "name": "Renovierung",
+        "icon": "gear",
+        "anteil": 6,
+        "text": "Nachrüsten und Erneuern in bestehenden Häusern, etwa neue Dämmung im Dachboden."
+      },
+      {
+        "name": "Großhandel und Fertigung",
+        "icon": "truck",
+        "anteil": 7,
+        "text": "Eigene Vertriebs- und Fertigungsbetriebe, die Material an andere Handwerker liefern."
+      }
     ]
   },
   "schaetzfrage": {
@@ -26,23 +56,75 @@
     "text": "1.708,9 Mio. $ von 2.970,8 Mio. $ Umsatz kamen 2025 aus Dämmung, also 58 %."
   },
   "staerken": [
-    { "icon": "pin", "titel": "Landesweites Netz", "kurz": "Über 250 Niederlassungen.", "text": "IBP arbeitet in allen 48 zusammenhängenden US-Staaten. Große Bauträger können so in vielen Regionen denselben Partner beauftragen." },
-    { "icon": "box", "titel": "Viele Produkte je Baustelle", "kurz": "Dämmung plus Tore, Rinnen, Duschen.", "text": "Neben Dämmung baut IBP Garagentore, Regenrinnen, Duschtüren, Rollos und Brandschutz ein. Mehr Aufträge je Haus verteilen die Kosten einer Niederlassung." },
-    { "icon": "users", "titel": "Breite Kundschaft", "kurz": "Größter Kunde: rund 4 % Umsatz.", "text": "Die zehn größten Kunden brachten 2025 rund 14 % vom Umsatz. Viele davon betreut IBP seit mindestens zwei Jahrzehnten." }
+    {
+      "icon": "pin",
+      "titel": "Landesweites Netz",
+      "kurz": "Über 250 Niederlassungen.",
+      "text": "IBP arbeitet in allen 48 zusammenhängenden US-Staaten. Große Bauträger können so in vielen Regionen denselben Partner beauftragen."
+    },
+    {
+      "icon": "box",
+      "titel": "Viele Produkte je Baustelle",
+      "kurz": "Dämmung plus Tore, Rinnen, Duschen.",
+      "text": "Neben Dämmung baut IBP Garagentore, Regenrinnen, Duschtüren, Rollos und Brandschutz ein. Mehr Aufträge je Haus verteilen die Kosten einer Niederlassung."
+    },
+    {
+      "icon": "building",
+      "titel": "Mehr Gewerbebau",
+      "kurz": "Gewerbe plus 15 % in neun Monaten.",
+      "text": "In den ersten neun Monaten 2026 stieg der Umsatz im Gewerbebau auf 422,9 Mio. $ nach 368,7 Mio. $. Im November 2026 kaufte IBP dazu Old Dominion Group für 725 Mio. $ Grundpreis."
+    }
   ],
   "risiken": [
-    { "icon": "home", "titel": "Abhängig vom Hausbau", "kurz": "70 % hängen am Neubau.", "text": "Steigen Zinsen oder sinkt die Zahl neuer Häuser, fehlen Aufträge. 2025 sank der Umsatz im Wohnungsneubau leicht auf 2.072,1 Mio. $." },
-    { "icon": "users", "titel": "Mangel an Monteuren", "kurz": "Rund 7.100 Installateure nötig.", "text": "Das Geschäft braucht viele Handwerker auf der Baustelle. Knappe Arbeitskräfte und strengere Einwanderungsregeln können Kosten erhöhen." },
-    { "icon": "pct", "titel": "Materialpreise und Zölle", "kurz": "Teureres Material drückt die Marge.", "text": "Steigen die Preise für Dämmstoffe oder importierte Produkte durch Zölle, kann IBP sie nicht immer an die Bauträger weitergeben." }
+    {
+      "icon": "home",
+      "titel": "Abhängig vom Hausbau",
+      "kurz": "Neubau-Umsatz sinkt 2026.",
+      "text": "In den ersten neun Monaten 2026 fiel der Umsatz mit neuen Wohnhäusern auf 1.501,4 Mio. $ nach 1.583,5 Mio. $. Der Gewinn sank auf 159,1 Mio. $ nach 188,8 Mio. $."
+    },
+    {
+      "icon": "bank",
+      "titel": "Mehr Schulden",
+      "kurz": "Zukauf teils mit Krediten bezahlt.",
+      "text": "Ende September 2026 lagen die langfristigen Schulden bei 1.019,7 Mio. $ nach 850,0 Mio. $ Ende 2025. Im Oktober kamen 250 Mio. $ Kredit dazu, etwa 60 % des Zukaufs zahlte IBP in bar."
+    },
+    {
+      "icon": "pct",
+      "titel": "Materialpreise und Zölle",
+      "kurz": "Teureres Material drückt die Marge.",
+      "text": "Steigen die Preise für Dämmstoffe oder importierte Produkte durch Zölle, kann IBP sie nicht immer an die Bauträger weitergeben."
+    }
   ],
   "quiz": {
     "frage": "Woher kommt der größte Teil des Umsatzes von IBP?",
-    "optionen": ["Gewerbebau", "Neue Wohnhäuser", "Renovierung"],
+    "optionen": [
+      "Gewerbebau",
+      "Neue Wohnhäuser",
+      "Renovierung"
+    ],
     "richtig": 1,
     "text": "Neue Wohnhäuser brachten 2025 rund 70 % vom Umsatz, der Gewerbebau 17 %."
   },
   "belege": [
-    { "titel": "Installed Building Products: Form 10-K für das Geschäftsjahr 2025 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1580905/000158090526000004/ibp-20251231.htm", "abgerufen": "2026-12-06" },
-    { "titel": "Installed Building Products: Ergebnisse viertes Quartal und Geschäftsjahr 2025 (Pressemitteilung)", "url": "https://www.businesswire.com/news/home/20260225244984/en/Installed-Building-Products-Reports-Record-Fourth-Quarter-and-Fiscal-Year-2025-Profitability", "abgerufen": "2026-12-06" }
+    {
+      "titel": "Installed Building Products: Form 10-K für das Geschäftsjahr 2025 (SEC)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1580905/000158090526000004/ibp-20251231.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Installed Building Products: Quartalsbericht Form 10-Q zum 30.09.2026 (SEC)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1580905/000158090526000048/ibp-20260930.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Installed Building Products: 8-K zur Übernahme von Old Dominion Group (12.11.2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1580905/000162828026073103/ibp-20261112.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Installed Building Products: 8-K zum zusätzlichen Kredit über 250 Mio. $ (27.10.2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1580905/000162828026067610/ibp-20261027.htm",
+      "abgerufen": "2026-12-09"
+    }
   ]
 }
