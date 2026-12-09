@@ -1,33 +1,90 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "QCLS",
-  "stand": "2026-12-07",
+  "stand": "2026-12-09",
+  "datenstand": "2026-09-30",
   "hook": "Erst Arzneiforschung, jetzt Computerchips, die mit *Licht* rechnen.",
   "satz": "Kleine US-Firma (früher MyMD und TNF Pharmaceuticals), die von Medikamenten auf Lichtrechner für KI umgestiegen ist und noch keinen Umsatz hat.",
   "karte": "Firma im Strategiewechsel",
   "bausteine": [
-    { "icon": "chip", "name": "Lichtchips" },
-    { "icon": "brain", "name": "KI-Rechnen" },
-    { "icon": "flask", "name": "Alt-Wirkstoffe" }
+    {
+      "icon": "chip",
+      "name": "Lichtchips"
+    },
+    {
+      "icon": "brain",
+      "name": "KI-Rechnen"
+    },
+    {
+      "icon": "flask",
+      "name": "Alt-Wirkstoffe"
+    }
   ],
   "staerken": [
-    { "icon": "wallet", "titel": "Geld für ein Jahr", "kurz": "9,4 Mio. $ Bargeld und Wertpapiere.", "text": "Ende September 2026 hatte die Firma 2,59 Mio. $ Bargeld und 6,81 Mio. $ Wertpapiere. Laut Bericht reicht das für die nächsten zwölf Monate." },
-    { "icon": "flask", "titel": "Wirkstoff als Tauschgut", "kurz": "Isomyosamine könnte verkauft werden.", "text": "Der Wirkstoff Isomyosamine soll Entzündungen als Tablette statt Spritze bremsen. Die Firma prüft, ihn abzugeben, um das neue Geschäft zu finanzieren." },
-    { "icon": "chip", "titel": "Eigene Chip-Entwicklung", "kurz": "Optischer Prozessor für KI.", "text": "Seit Mitte 2026 konzentriert sich das Unternehmen ganz auf einen eigenen Silizium-Photonik-Chip, der KI-Modelle mit Licht ausführen soll." }
+    {
+      "icon": "wallet",
+      "titel": "Geld für die Entwicklung",
+      "kurz": "9,4 Mio. $ Bargeld und Wertpapiere.",
+      "text": "Ende September 2026 hatte die Firma 2,59 Mio. $ Bargeld und 6,81 Mio. $ Wertpapiere. Laut Firma reicht das für die Chip-Entwicklung bis zu wichtigen Schritten 2027."
+    },
+    {
+      "icon": "flask",
+      "titel": "Wirkstoff als Tauschgut",
+      "kurz": "Alte Wirkstoffe könnten abgegeben werden.",
+      "text": "Die Firma prüft, die alten Wirkstoffe Isomyosamine und Supera-CBD abzugeben oder zu lizenzieren, um das neue Geschäft zu finanzieren."
+    },
+    {
+      "icon": "chip",
+      "titel": "Eigene Chip-Entwicklung",
+      "kurz": "Optischer Prozessor für KI.",
+      "text": "Seit Mitte 2026 arbeitet die Firma an einem eigenen Lichtprozessor für KI, mit Labor in San Diego. Erste Entwürfe sollen bis Ende 2026 kommen, ein Prototyp 2027."
+    }
   ],
   "risiken": [
-    { "icon": "loop", "titel": "Häufige Strategiewechsel", "kurz": "Lizenz nach einem Jahr beendet.", "text": "2025 setzte die Firma auf Laser-Rechner des Partners LightSolver. Im Juni 2026 kündigte sie diese Lizenz wieder und setzt seitdem ganz auf ein eigenes Chip-Projekt." },
-    { "icon": "down", "titel": "Kein Umsatz", "kurz": "Nur Zinserträge, hohe Kosten.", "text": "In den ersten neun Monaten 2026 gab es keinen Produktumsatz, aber 11,31 Mio. $ Nettoverlust. Im Gesamtjahr 2025 waren es 11,63 Mio. $." },
-    { "icon": "flask", "titel": "Studie gestoppt", "kurz": "Phase-2b-Studie ausgesetzt.", "text": "Die Studie mit Isomyosamine in Phase 2b wurde ausgesetzt. Ob der Wirkstoff je zugelassen wird, ist offen." }
+    {
+      "icon": "loop",
+      "titel": "Häufige Strategiewechsel",
+      "kurz": "Lizenz nach einem Jahr beendet.",
+      "text": "2025 setzte die Firma auf Laser-Rechner des Partners LightSolver. Im Juni 2026 kündigte sie diese Lizenz wieder und setzt seitdem ganz auf ein eigenes Chip-Projekt."
+    },
+    {
+      "icon": "down",
+      "titel": "Kein Umsatz",
+      "kurz": "Nur Zinserträge, hohe Kosten.",
+      "text": "In den neun Monaten bis September 2026 gab es keinen Produktumsatz, aber 11,31 Mio. $ Nettoverlust. Im Gesamtjahr 2025 waren es 11,63 Mio. $."
+    },
+    {
+      "icon": "scale",
+      "titel": "Mindestkurs verfehlt",
+      "kurz": "Nasdaq-Mitteilung im November 2026.",
+      "text": "Am 6. November 2026 teilte die Nasdaq mit, dass die Aktie den Mindestkurs von 1 $ nicht mehr erfüllt. Gelingt das in der Frist nicht, droht der Verlust der Notierung."
+    }
   ],
   "quiz": {
     "frage": "Womit wollte die Firma 2025 neu starten?",
-    "optionen": ["Laser-Rechner", "Elektroautos", "Solarparks"],
+    "optionen": [
+      "Laser-Rechner",
+      "Elektroautos",
+      "Solarparks"
+    ],
     "richtig": 0,
     "text": "Sie lizenzierte 2025 Laser-Rechner von LightSolver, gab die Lizenz aber im Juni 2026 wieder auf."
   },
   "belege": [
-    { "titel": "Q/C Technologies: Jahresbericht 2025 (Form 10-K)", "url": "https://www.sec.gov/Archives/edgar/data/1321834/000149315226016872/form10-k.htm", "abgerufen": "2026-12-07" },
-    { "titel": "Q/C Technologies: Quartalsbericht Q3 2026 (Form 10-Q)", "url": "https://www.sec.gov/Archives/edgar/data/1321834/000149315226052072/form10-q.htm", "abgerufen": "2026-12-07" }
+    {
+      "titel": "Q/C Technologies: über 10 Mio. $ für die Entwicklung des optischen Prozessors (Pressemitteilung, 16.11.2026)",
+      "url": "https://finviz.com/news/423272/qc-technologies-reports-over-10-million-in-cash-and-investments-to-fund-development-of-its-optical-processing-unit",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Q/C Technologies: Quartalsbericht Q2 2026 (Zusammenfassung, Ende der LightSolver-Lizenz)",
+      "url": "https://www.panabee.com/news/q-c-earnings-q2-2026-report",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "SEC: Meldungen von Q/C Technologies (10-Q, 10-K, 8-K)",
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001321834&type=10-Q",
+      "abgerufen": "2026-12-09"
+    }
   ]
 }
