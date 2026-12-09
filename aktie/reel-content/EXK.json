@@ -1,33 +1,92 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "EXK",
-  "stand": "2026-12-06",
+  "stand": "2026-12-09",
+  "datenstand": "2026-09-30",
   "hook": "Ein Silberförderer, der ein Drittel mit *Gold* verdient.",
   "satz": "Endeavour Silver fördert Silber und Gold in Mexiko und seit 2025 auch Silber und Basismetalle in Peru.",
   "karte": "Silberminen in Mexiko und Peru",
   "bausteine": [
-    { "icon": "gem", "name": "Silber" },
-    { "icon": "coin", "name": "Gold" },
-    { "icon": "factory", "name": "Minen" }
+    {
+      "icon": "gem",
+      "name": "Silber"
+    },
+    {
+      "icon": "coin",
+      "name": "Gold"
+    },
+    {
+      "icon": "factory",
+      "name": "Minen"
+    }
   ],
   "segmente": {
     "gj": 2025,
     "einheit": "Mio. $",
     "items": [
-      { "name": "Guanaceví (Mexiko)", "icon": "gem", "umsatz": 197.7, "gewinn": 39.1, "text": "Größte Mine, verkauft raffiniertes Metall. 197,7 Mio. $ Umsatz, 39,1 Mio. $ Minenergebnis." },
-      { "name": "Kolpa (Peru)", "icon": "factory", "umsatz": 111.1, "gewinn": 23.2, "text": "2025 übernommen, liefert auch Blei, Zink und Kupfer. 111,1 Mio. $ Umsatz, 23,2 Mio. $ Ergebnis." },
-      { "name": "Terronera (Mexiko)", "icon": "rocket", "umsatz": 84.5, "gewinn": 1.5, "text": "Neue Mine, seit 1. Oktober 2025 in kommerzieller Produktion. 84,5 Mio. $ Umsatz, 1,5 Mio. $ Ergebnis." },
-      { "name": "Bolañitos (Mexiko)", "icon": "gem", "umsatz": 74.2, "gewinn": 19.0, "text": "Im Januar 2026 verkauft. 2025 noch 74,2 Mio. $ Umsatz, 19,0 Mio. $ Minenergebnis." }
+      {
+        "name": "Guanaceví (Mexiko)",
+        "icon": "gem",
+        "umsatz": 197.7,
+        "gewinn": 39.1,
+        "text": "Größte Mine, verkauft raffiniertes Metall. 197,7 Mio. $ Umsatz, 39,1 Mio. $ Minenergebnis."
+      },
+      {
+        "name": "Kolpa (Peru)",
+        "icon": "factory",
+        "umsatz": 111.1,
+        "gewinn": 23.2,
+        "text": "2025 übernommen, liefert auch Blei, Zink und Kupfer. 111,1 Mio. $ Umsatz, 23,2 Mio. $ Ergebnis."
+      },
+      {
+        "name": "Terronera (Mexiko)",
+        "icon": "rocket",
+        "umsatz": 84.5,
+        "gewinn": 1.5,
+        "text": "Neue Mine, seit 1. Oktober 2025 in kommerzieller Produktion. 84,5 Mio. $ Umsatz, 1,5 Mio. $ Ergebnis."
+      },
+      {
+        "name": "Bolañitos (Mexiko)",
+        "icon": "gem",
+        "umsatz": 74.2,
+        "gewinn": 19.0,
+        "text": "Im Januar 2026 verkauft. 2025 noch 74,2 Mio. $ Umsatz, 19,0 Mio. $ Minenergebnis."
+      }
     ]
   },
   "geldquellen": {
     "gj": 2025,
     "items": [
-      { "name": "Silber", "icon": "gem", "anteil": 56, "text": "267,3 Mio. $ Brutto-Verkäufe, 6,56 Mio. Unzen zu im Schnitt 40,73 $." },
-      { "name": "Gold", "icon": "coin", "anteil": 33, "text": "156,0 Mio. $ Brutto-Verkäufe, 43.430 Unzen zu im Schnitt 3.591 $." },
-      { "name": "Blei", "icon": "box", "anteil": 6, "text": "27,9 Mio. $ aus der Mine Kolpa in Peru." },
-      { "name": "Zink", "icon": "box", "anteil": 5, "text": "21,6 Mio. $ aus der Mine Kolpa in Peru." },
-      { "name": "Kupfer", "icon": "bolt", "anteil": 1, "text": "2,8 Mio. $ aus der Mine Kolpa in Peru." }
+      {
+        "name": "Silber",
+        "icon": "gem",
+        "anteil": 56,
+        "text": "267,3 Mio. $ Brutto-Verkäufe, 6,56 Mio. Unzen zu im Schnitt 40,73 $."
+      },
+      {
+        "name": "Gold",
+        "icon": "coin",
+        "anteil": 33,
+        "text": "156,0 Mio. $ Brutto-Verkäufe, 43.430 Unzen zu im Schnitt 3.591 $."
+      },
+      {
+        "name": "Blei",
+        "icon": "box",
+        "anteil": 6,
+        "text": "27,9 Mio. $ aus der Mine Kolpa in Peru."
+      },
+      {
+        "name": "Zink",
+        "icon": "box",
+        "anteil": 5,
+        "text": "21,6 Mio. $ aus der Mine Kolpa in Peru."
+      },
+      {
+        "name": "Kupfer",
+        "icon": "bolt",
+        "anteil": 1,
+        "text": "2,8 Mio. $ aus der Mine Kolpa in Peru."
+      }
     ]
   },
   "schaetzfrage": {
@@ -37,23 +96,70 @@
     "text": "267,3 von rund 476 Mio. $ Brutto-Metallverkäufen waren Silber, 156,0 Mio. $ Gold."
   },
   "staerken": [
-    { "icon": "up", "titel": "Mehr Förderung", "kurz": "Silber plus 45 % im Jahr 2025.", "text": "Die Silberproduktion stieg 2025 auf 6,49 Mio. Unzen nach 4,47 Mio. im Vorjahr, vor allem durch Kolpa und Terronera." },
-    { "icon": "rocket", "titel": "Neue Mine Terronera", "kurz": "Seit Oktober 2025 in Betrieb.", "text": "Die selbst gebaute Mine in Jalisco hat am 1. Oktober 2025 die kommerzielle Produktion aufgenommen." },
-    { "icon": "globe", "titel": "Zwei Länder", "kurz": "Minen in Mexiko und Peru.", "text": "Mit der Mine Kolpa in Peru ist Endeavour nicht mehr nur von Mexiko abhängig und fördert zusätzlich Blei, Zink und Kupfer." }
+    {
+      "icon": "up",
+      "titel": "Mehr Förderung",
+      "kurz": "Silber plus 33 % in neun Monaten.",
+      "text": "Von Januar bis September 2026 förderte Endeavour 5,92 Mio. Unzen Silber, 33 % mehr als im Vorjahreszeitraum. In diesen neun Monaten stand ein Gewinn von 157,8 Mio. $."
+    },
+    {
+      "icon": "rocket",
+      "titel": "Neue Mine Terronera",
+      "kurz": "Seit Oktober 2025 in Betrieb.",
+      "text": "Die selbst gebaute Mine in Jalisco hat am 1. Oktober 2025 die kommerzielle Produktion aufgenommen."
+    },
+    {
+      "icon": "globe",
+      "titel": "Zwei Länder",
+      "kurz": "Minen in Mexiko und Peru.",
+      "text": "Mit der Mine Kolpa in Peru ist Endeavour nicht mehr nur von Mexiko abhängig und fördert zusätzlich Blei, Zink und Kupfer."
+    }
   ],
   "risiken": [
-    { "icon": "chart", "titel": "Abhängig vom Metallpreis", "kurz": "Silber und Gold schwanken stark.", "text": "Der Umsatz hängt direkt an den Preisen für Silber und Gold. Absicherungsgeschäfte führten 2025 zu 126,2 Mio. $ Verlust." },
-    { "icon": "shield", "titel": "Sicherheitslage in Mexiko", "kurz": "Terronera zeitweise gestoppt.", "text": "Wegen Sicherheitsbedenken und Straßenblockaden in Jalisco ruhte der Betrieb in Terronera im Februar 2026 zeitweise." },
-    { "icon": "down", "titel": "Verlust trotz Rekordumsatz", "kurz": "119,1 Mio. $ Minus im Jahr 2025.", "text": "Trotz 467,5 Mio. $ Umsatz stand 2025 ein Nettoverlust, vor allem wegen Derivate-Verlusten und höherer Finanzierungskosten." }
+    {
+      "icon": "chart",
+      "titel": "Abhängig vom Metallpreis",
+      "kurz": "Silber und Gold schwanken stark.",
+      "text": "Der Umsatz hängt direkt an den Preisen für Silber und Gold. Absicherungsgeschäfte führten 2025 zu 126,2 Mio. $ Verlust."
+    },
+    {
+      "icon": "shield",
+      "titel": "Unruhe rund um Terronera",
+      "kurz": "Betrieb 2026 mehrmals gestoppt.",
+      "text": "Im Februar 2026 ruhte Terronera wegen Sicherheitsbedenken zeitweise. Im August 2026 stand der Betrieb wegen Sorgen der Anwohner 12 Tage still."
+    },
+    {
+      "icon": "pct",
+      "titel": "Höhere Kosten",
+      "kurz": "Kostenrahmen 2026 angehoben.",
+      "text": "Für Terronera rechnet die Firma 2026 nun mit 170 bis 180 $ Betriebskosten je Tonne, unter anderem wegen einer langsameren Umstellung auf Flüssigerdgas."
+    }
   ],
   "quiz": {
     "frage": "Welche Mine brachte 2025 den meisten Umsatz?",
-    "optionen": ["Terronera", "Kolpa", "Guanaceví"],
+    "optionen": [
+      "Terronera",
+      "Kolpa",
+      "Guanaceví"
+    ],
     "richtig": 2,
     "text": "Guanaceví brachte 197,7 von 467,5 Mio. $ Umsatz, Kolpa 111,1 Mio. $."
   },
   "belege": [
-    { "titel": "Endeavour Silver: Konzernabschluss 2025 (Form 40-F, Anlage 99.2)", "url": "https://www.sec.gov/Archives/edgar/data/1277866/000106299326001662/exhibit99-2.htm", "abgerufen": "2026-12-06" },
-    { "titel": "Endeavour Silver: Lagebericht (MD&A) 2025 (Form 40-F, Anlage 99.3)", "url": "https://www.sec.gov/Archives/edgar/data/1277866/000106299326001662/exhibit99-3.htm", "abgerufen": "2026-12-06" }
+    {
+      "titel": "Endeavour Silver: Ergebnisse drittes Quartal 2026 und neue Ziele 2026 (Pressemitteilung, 09.11.2026)",
+      "url": "https://finviz.com/news/419606/endeavour-silver-announces-q3-2026-financial-results-and-updates-2026-guidance",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Endeavour Silver: Konzernabschluss 2025 (Form 40-F, Anlage 99.2)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1277866/000106299326001662/exhibit99-2.htm",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "Endeavour Silver: Lagebericht (MD&A) 2025 (Form 40-F, Anlage 99.3)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1277866/000106299326001662/exhibit99-3.htm",
+      "abgerufen": "2026-12-06"
+    }
   ]
 }
