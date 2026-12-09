@@ -1,21 +1,46 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "GAIN",
-  "stand": "2026-12-06",
+  "stand": "2026-12-09",
+  "datenstand": "2026-09-30",
   "hook": "Ein Kreditgeber, der fast zur Hälfte in *Firmenanteilen* steckt.",
   "satz": "Eine US-Beteiligungsgesellschaft, die kleineren Firmen bei Übernahmen Kredite gibt und zugleich Anteile an ihnen kauft.",
   "karte": "Kredite plus Firmenanteile",
   "bausteine": [
-    { "icon": "bank", "name": "Kredite" },
-    { "icon": "building", "name": "Beteiligungen" },
-    { "icon": "coin", "name": "Ausschüttung" }
+    {
+      "icon": "bank",
+      "name": "Kredite"
+    },
+    {
+      "icon": "building",
+      "name": "Beteiligungen"
+    },
+    {
+      "icon": "coin",
+      "name": "Ausschüttung"
+    }
   ],
   "geldquellen": {
     "gj": 2026,
     "items": [
-      { "name": "Zinsen", "icon": "pct", "anteil": 91, "text": "Zinsen aus Krediten an die Portfolio-Firmen. 89,7 Mio. $." },
-      { "name": "Dividenden", "icon": "coin", "anteil": 6, "text": "Gewinnausschüttungen der Firmen, an denen GAIN beteiligt ist. 6,1 Mio. $." },
-      { "name": "Erfolgsgebühren", "icon": "star", "anteil": 3, "text": "Gebühren, etwa wenn eine Firma ihren Kredit vorzeitig ablöst. 3,2 Mio. $." }
+      {
+        "name": "Zinsen",
+        "icon": "pct",
+        "anteil": 91,
+        "text": "Zinsen aus Krediten an die Portfolio-Firmen. 89,7 Mio. $."
+      },
+      {
+        "name": "Dividenden",
+        "icon": "coin",
+        "anteil": 6,
+        "text": "Gewinnausschüttungen der Firmen, an denen GAIN beteiligt ist. 6,1 Mio. $."
+      },
+      {
+        "name": "Erfolgsgebühren",
+        "icon": "star",
+        "anteil": 3,
+        "text": "Gebühren, etwa wenn eine Firma ihren Kredit vorzeitig ablöst. 3,2 Mio. $."
+      }
     ]
   },
   "schaetzfrage": {
@@ -25,23 +50,75 @@
     "text": "Am 31.03.2026 waren 48,8 % des Portfolios von 1,31 Mrd. $ Vorzugs- und Stammanteile."
   },
   "staerken": [
-    { "icon": "up", "titel": "Wertzuwachs", "kurz": "Nettovermögen je Aktie 16,78 $.", "text": "Im Geschäftsjahr bis März 2026 stieg der Inventarwert je Aktie von 13,55 auf 16,78 $, vor allem durch höhere Bewertungen der Beteiligungen." },
-    { "icon": "lock", "titel": "Besichert", "kurz": "Kredite mit Sicherheiten.", "text": "Die Kredite sind erst- oder nachrangig besichert, und alle haben variable Zinsen mit einer Untergrenze." },
-    { "icon": "coin", "titel": "Laufende Ausschüttung", "kurz": "1,50 $ je Aktie im Geschäftsjahr.", "text": "Im Geschäftsjahr 2026 zahlte GAIN 1,50 $ je Aktie aus, darunter eine Sonderausschüttung von 0,54 $." }
+    {
+      "icon": "up",
+      "titel": "Wertzuwachs",
+      "kurz": "Inventarwert 16,43 $ je Aktie.",
+      "text": "Im Geschäftsjahr bis März 2026 stieg der Inventarwert je Aktie von 13,55 auf 16,78 $. Am 30.09.2026 lag er bei 16,43 $."
+    },
+    {
+      "icon": "lock",
+      "titel": "Besichert",
+      "kurz": "Kredite mit Sicherheiten.",
+      "text": "Alle Kredite haben variable Zinsen mit einer Untergrenze. Im Oktober 2026 erhielt GAIN nach dem Verkauf einer Tochter von SFEG Holdings 54,6 Mio. $ Kredit zum Nennwert zurück."
+    },
+    {
+      "icon": "coin",
+      "titel": "Laufende Ausschüttung",
+      "kurz": "1,50 $ je Aktie im Geschäftsjahr.",
+      "text": "Im Geschäftsjahr 2026 zahlte GAIN 1,50 $ je Aktie aus, darunter eine Sonderausschüttung von 0,54 $."
+    }
   ],
   "risiken": [
-    { "icon": "down", "titel": "Ausfälle bei Firmen", "kurz": "Kleine Firmen sind verwundbar.", "text": "Die Umstrukturierung von J.R. Hobbs brachte einen realisierten Verlust von 29,9 Mio. $. Bei PSI Molded Plastics wurden Schulden in Anteile getauscht." },
-    { "icon": "dollar", "titel": "Hohe Kosten", "kurz": "Kosten über den Erträgen.", "text": "Wegen hoher Erfolgsprämien für den Verwalter standen 102,8 Mio. $ Kosten 99,1 Mio. $ Erträgen gegenüber." },
-    { "icon": "eye", "titel": "Schätzwerte", "kurz": "Keine Börsenkurse für Anteile.", "text": "Die Beteiligungen sind nicht börsennotiert. Ihr Wert beruht auf Bewertungsmodellen und kann sich bei einem Verkauf als anders herausstellen." }
+    {
+      "icon": "down",
+      "titel": "Ausfälle bei Firmen",
+      "kurz": "Kleine Firmen sind verwundbar.",
+      "text": "Die Umstrukturierung von J.R. Hobbs brachte im Geschäftsjahr 2026 einen realisierten Verlust von 29,9 Mio. $. Im Quartal bis Juni 2026 kam ein realisierter Verlust von 9,0 Mio. $ hinzu."
+    },
+    {
+      "icon": "bank",
+      "titel": "Mehr Schulden",
+      "kurz": "Neue Beteiligungen mit Kredit bezahlt.",
+      "text": "Die Kreditlinie wurde im Juni 2026 auf 405 Mio. $ erhöht. Die langfristigen Schulden stiegen von 564,5 Mio. $ (31.03.2026) auf 713,6 Mio. $ (30.09.2026)."
+    },
+    {
+      "icon": "eye",
+      "titel": "Schätzwerte",
+      "kurz": "Keine Börsenkurse für Anteile.",
+      "text": "Die Beteiligungen sind nicht börsennotiert. Ihr Wert beruht auf Bewertungsmodellen und kann sich bei einem Verkauf als anders herausstellen."
+    }
   ],
   "quiz": {
     "frage": "Was bringt Gladstone Investment die meisten laufenden Erträge?",
-    "optionen": ["Dividenden", "Zinsen aus Krediten", "Erfolgsgebühren"],
+    "optionen": [
+      "Dividenden",
+      "Zinsen aus Krediten",
+      "Erfolgsgebühren"
+    ],
     "richtig": 1,
     "text": "Zinsen brachten im Geschäftsjahr 2026 89,7 von 99,1 Mio. $ Erträgen."
   },
   "belege": [
-    { "titel": "Gladstone Investment: Jahresbericht Geschäftsjahr 2026 (Form 10-K)", "url": "https://www.sec.gov/Archives/edgar/data/1321741/000132174126000011/gain-20260331.htm", "abgerufen": "2026-12-06" },
-    { "titel": "Gladstone Investment: Ergebnisse viertes Quartal und Geschäftsjahr bis 31.03.2026", "url": "https://www.gladstoneinvestment.com/newsroom/press-releases/detail/436/gladstone-investment-corporation-reports-financial-results", "abgerufen": "2026-12-06" }
+    {
+      "titel": "Gladstone Investment: Jahresbericht Geschäftsjahr 2026 (Form 10-K)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1321741/000132174126000011/gain-20260331.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Gladstone Investment: Quartalsbericht bis 30.09.2026 (Form 10-Q)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1321741/000132174126000022/gain-20260930.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Gladstone Investment: Ergebnisse zweites Quartal Geschäftsjahr 2027 (Pressemitteilung, 09.11.2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1321741/000132174126000024/gain93026er8-kex991x11926.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Gladstone Investment: Aufstockung der Kreditlinie (Form 8-K, 11.06.2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1321741/000119312526267511/d131086d8k.htm",
+      "abgerufen": "2026-12-09"
+    }
   ]
 }

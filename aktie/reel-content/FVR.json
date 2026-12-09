@@ -1,39 +1,101 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "FVR",
-  "stand": "2026-12-06",
+  "stand": "2026-12-09",
+  "datenstand": "2026-09-30",
   "hook": "Ein Vermieter, der nur Gebäude mit *Straßenblick* kauft.",
-  "satz": "Ein Immobilien-Trust aus Dallas, der 303 gut sichtbare Gebäude an Hauptstraßen an Arztpraxen, Imbissketten, Banken und Läden vermietet.",
+  "satz": "Ein Immobilien-Trust aus Dallas, der 327 gut sichtbare Gebäude an Hauptstraßen an Arztpraxen, Imbissketten, Banken und Läden vermietet (Stand 30.09.2026).",
   "karte": "Vermieter von Straßenfront-Lagen",
   "bausteine": [
-    { "icon": "building", "name": "Gebäude" },
-    { "icon": "key", "name": "Mietverträge" },
-    { "icon": "pin", "name": "Straßenlage" }
+    {
+      "icon": "building",
+      "name": "Gebäude"
+    },
+    {
+      "icon": "key",
+      "name": "Mietverträge"
+    },
+    {
+      "icon": "pin",
+      "name": "Straßenlage"
+    }
   ],
   "schaetzfrage": {
-    "frage": "Wie viel Prozent der Gebäude von FrontView waren Ende 2025 vermietet?",
-    "antwort": 98.7,
+    "frage": "Wie viel Prozent der Gebäude von FrontView waren Ende September 2026 vermietet?",
+    "antwort": 99.4,
     "einheit": "%",
-    "text": "Ende 2025 lag die Vermietungsquote bei 98,7 %, bei 62,9 Mio. $ Jahresmiete."
+    "text": "Am 30.09.2026 lag die Vermietungsquote bei 99,4 %, bei 69,8 Mio. $ annualisierter Grundmiete."
   },
   "staerken": [
-    { "icon": "pin", "titel": "Sichtbare Lagen", "kurz": "Direkt an stark befahrenen Straßen.", "text": "Die Gebäude liegen gut sichtbar an Hauptstraßen und lassen sich meist für verschiedene Nutzungen umbauen. Zieht ein Mieter aus, kann ein anderer einziehen." },
-    { "icon": "users", "titel": "Viele verschiedene Mieter", "kurz": "155 Marken aus 16 Branchen.", "text": "Arztpraxen, Schnellrestaurants, Banken, Handyläden, Autowerkstätten, Fitnessstudios und mehr. Kein einzelner Mieter trägt das ganze Geschäft." },
-    { "icon": "home", "titel": "Fast voll vermietet", "kurz": "98,7 % Ende 2025 vermietet.", "text": "Ende 2025 waren 98,7 % vermietet, die Jahresmiete lag bei 62,9 Mio. $. Die Mietverträge liefen im Schnitt noch 7,4 Jahre." }
+    {
+      "icon": "pin",
+      "titel": "Sichtbare Lagen",
+      "kurz": "Direkt an stark befahrenen Straßen.",
+      "text": "Die Gebäude liegen gut sichtbar an Hauptstraßen und lassen sich meist für verschiedene Nutzungen umbauen. Zieht ein Mieter aus, kann ein anderer einziehen."
+    },
+    {
+      "icon": "users",
+      "titel": "Viele verschiedene Mieter",
+      "kurz": "172 Marken aus 16 Branchen.",
+      "text": "Arztpraxen, Schnellrestaurants, Banken, Handyläden, Autowerkstätten, Fitnessstudios und mehr. Kein einzelner Mieter trägt das ganze Geschäft (Stand 30.09.2026)."
+    },
+    {
+      "icon": "home",
+      "titel": "Fast voll vermietet",
+      "kurz": "99,4 % Ende September 2026.",
+      "text": "Am 30.09.2026 waren 99,4 % vermietet, die annualisierte Grundmiete lag bei 69,8 Mio. $. Die Mietverträge liefen im Schnitt noch 7,0 Jahre."
+    }
   ],
   "risiken": [
-    { "icon": "pct", "titel": "Zukäufe auf Kredit", "kurz": "Zinsen verteuern das Wachstum.", "text": "FrontView kauft Gebäude auch mit Schulden. Die Nettoschuld lag Ende 2025 beim 5,6-Fachen des bereinigten EBITDAre. Höhere Zinsen machen neue Käufe teurer." },
-    { "icon": "down", "titel": "Verlust unter dem Strich", "kurz": "2025 Nettoverlust von 5,6 Mio. $.", "text": "Abschreibungen auf die Gebäude drücken das Ergebnis. Bei 67,1 Mio. $ Umsatz stand 2025 ein Nettoverlust von 5,6 Mio. $." },
-    { "icon": "store", "titel": "Mieter aus Handel und Gastro", "kurz": "Schwache Ketten können ausziehen.", "text": "Viele Mieter sind Restaurants, Läden und Dienstleister. Gerät eine Kette in Not, fallen Mieten aus, bis ein neuer Mieter gefunden ist." }
+    {
+      "icon": "pct",
+      "titel": "Wachstum braucht Kapital",
+      "kurz": "Schulden, neue Aktien, Vorzugsaktien.",
+      "text": "Im dritten Quartal 2026 gab FrontView neue Aktien für 32,7 Mio. $ aus, im November Wandel-Vorzugsaktien für 30 Mio. $. Nettoschuld am 30.09.: 5,0-faches bereinigtes EBITDAre."
+    },
+    {
+      "icon": "down",
+      "titel": "Dünner Gewinn",
+      "kurz": "4,9 Mio. $ in neun Monaten 2026.",
+      "text": "Abschreibungen auf die Gebäude drücken das Ergebnis. In den ersten neun Monaten 2026 blieben bei 54,8 Mio. $ Umsatz 4,9 Mio. $ Gewinn; 2025 stand noch ein Verlust."
+    },
+    {
+      "icon": "store",
+      "titel": "Mieter aus Handel und Gastro",
+      "kurz": "Schwache Ketten können ausziehen.",
+      "text": "Viele Mieter sind Restaurants, Läden und Dienstleister. Gerät eine Kette in Not, fallen Mieten aus, bis ein neuer Mieter gefunden ist."
+    }
   ],
   "quiz": {
     "frage": "In wie vielen US-Bundesstaaten besitzt FrontView Gebäude?",
-    "optionen": ["12", "37", "50"],
+    "optionen": [
+      "12",
+      "36",
+      "50"
+    ],
     "richtig": 1,
-    "text": "Ende 2025 besaß FrontView 303 Gebäude in 37 US-Bundesstaaten."
+    "text": "Am 30.09.2026 besaß FrontView 327 Gebäude in 36 US-Bundesstaaten."
   },
   "belege": [
-    { "titel": "FrontView REIT: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung, PDF)", "url": "https://s205.q4cdn.com/268754373/files/doc_financials/2025/q4/Q425-Earnings-Press-Release_FINAL_Sent.pdf", "abgerufen": "2026-12-06" },
-    { "titel": "FrontView REIT Announces Fourth Quarter and Full Year 2025 Results (Business Wire)", "url": "https://www.businesswire.com/news/home/20260224677547/en/FrontView-REIT-Announces-Fourth-Quarter-and-Full-Year-2025-Results-and-Updated-2026-Guidance", "abgerufen": "2026-12-06" }
+    {
+      "titel": "FrontView REIT: Ergebnisse drittes Quartal 2026 (Pressemitteilung, 04.11.2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1988494/000119312526447316/fvr-ex99_1.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "FrontView REIT: Quartalsbericht bis 30.09.2026 (Form 10-Q)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1988494/000119312526449771/fvr-20260930.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "FrontView REIT: Ausgabe von Wandel-Vorzugsaktien (Form 8-K, 10.11.2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1988494/000119312526455410/fvr-20261110.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "FrontView REIT: Jahresbericht 2025 (Form 10-K)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1988494/000119312526072181/fvr-20251231.htm",
+      "abgerufen": "2026-12-09"
+    }
   ]
 }
