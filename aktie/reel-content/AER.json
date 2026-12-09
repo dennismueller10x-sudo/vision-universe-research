@@ -1,22 +1,51 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "AER",
-  "stand": "2026-12-06",
+  "stand": "2026-12-09",
   "hook": "Viele Flugzeuge gehören nicht der *Airline*, sondern diesem Vermieter.",
   "satz": "AerCap besitzt Flugzeuge, Triebwerke und Hubschrauber und vermietet sie für viele Jahre an Fluggesellschaften in aller Welt.",
   "karte": "Der größte Flugzeugvermieter",
   "bausteine": [
-    { "icon": "plane", "name": "Flugzeuge" },
-    { "icon": "gear", "name": "Triebwerke" },
-    { "icon": "key", "name": "Vermietung" }
+    {
+      "icon": "plane",
+      "name": "Flugzeuge"
+    },
+    {
+      "icon": "gear",
+      "name": "Triebwerke"
+    },
+    {
+      "icon": "key",
+      "name": "Vermietung"
+    }
   ],
   "geldquellen": {
     "gj": 2025,
     "items": [
-      { "name": "Leasingraten", "icon": "plane", "anteil": 78, "text": "Feste Mieten der Fluggesellschaften für Flugzeuge, Triebwerke und Hubschrauber: 6,68 Mrd. $." },
-      { "name": "Gewinne aus Abgängen", "icon": "up", "anteil": 10, "text": "AerCap gibt ältere Maschinen ab und erzielte dabei 2025 Gewinne von 819 Mio. $." },
-      { "name": "Wartungszahlungen", "icon": "gear", "anteil": 8, "text": "Mieter zahlen zusätzlich für die Abnutzung der Maschinen: 690 Mio. $." },
-      { "name": "Sonstige Erträge", "icon": "dots", "anteil": 4, "text": "Unter anderem Zinsen und Verwaltungsgebühren: 328 Mio. $." }
+      {
+        "name": "Leasingraten",
+        "icon": "plane",
+        "anteil": 78,
+        "text": "Feste Mieten der Fluggesellschaften für Flugzeuge, Triebwerke und Hubschrauber: 6,68 Mrd. $."
+      },
+      {
+        "name": "Gewinne aus Abgängen",
+        "icon": "up",
+        "anteil": 10,
+        "text": "AerCap gibt ältere Maschinen ab und erzielte dabei 2025 Gewinne von 819 Mio. $."
+      },
+      {
+        "name": "Wartungszahlungen",
+        "icon": "gear",
+        "anteil": 8,
+        "text": "Mieter zahlen zusätzlich für die Abnutzung der Maschinen: 690 Mio. $."
+      },
+      {
+        "name": "Sonstige Erträge",
+        "icon": "dots",
+        "anteil": 4,
+        "text": "Unter anderem Zinsen und Verwaltungsgebühren: 328 Mio. $."
+      }
     ]
   },
   "schaetzfrage": {
@@ -26,24 +55,81 @@
     "text": "Laut Jahresbericht lag die Auslastung der eigenen Flugzeuge 2025 bei 99 %."
   },
   "staerken": [
-    { "icon": "globe", "titel": "Größe der Flotte", "kurz": "Rund 3.500 Maschinen und Triebwerke.", "text": "Zusammen mit bestellten und verwalteten Stücken kommt AerCap auf etwa 3.500 Flugzeuge, Triebwerke und Hubschrauber. Das verschafft Gewicht bei Herstellern und Kunden." },
-    { "icon": "clock", "titel": "Lange Mietverträge", "kurz": "Einnahmen stehen oft Jahre fest.", "text": "Flugzeuge werden meist für viele Jahre vermietet. 78 % der Erträge von 8,5 Mrd. $ waren 2025 feste Leasingraten." },
-    { "icon": "plane", "titel": "Knappe Flugzeuge", "kurz": "Fast alle Maschinen sind vermietet.", "text": "Die eigenen Flugzeuge waren 2025 zu 99 % ausgelastet. Beim Abgang von 189 Maschinen und Triebwerken entstand ein Gewinn von 819 Mio. $." }
+    {
+      "icon": "globe",
+      "titel": "Größe der Flotte",
+      "kurz": "Rund 3.500 Maschinen und Triebwerke.",
+      "text": "Zusammen mit bestellten und verwalteten Stücken kommt AerCap auf etwa 3.500 Flugzeuge, Triebwerke und Hubschrauber. Das verschafft Gewicht bei Herstellern und Kunden."
+    },
+    {
+      "icon": "clock",
+      "titel": "Lange Mietverträge",
+      "kurz": "Einnahmen stehen oft Jahre fest.",
+      "text": "Flugzeuge werden meist für viele Jahre vermietet. 78 % der Erträge von 8,5 Mrd. $ waren 2025 feste Leasingraten, im dritten Quartal 2026 waren es 1,7 Mrd. $ Grundmieten."
+    },
+    {
+      "icon": "plane",
+      "titel": "Knappe Flugzeuge",
+      "kurz": "Fast alle Maschinen sind vermietet.",
+      "text": "Die eigenen Flugzeuge waren 2025 zu 99 % ausgelastet. Im dritten Quartal 2026 brachte der Verkauf von 70 eigenen Maschinen und Triebwerken einen Gewinn von 353 Mio. $."
+    }
   ],
   "risiken": [
-    { "icon": "pct", "titel": "Hohe Schulden und Zinsen", "kurz": "Flugzeuge werden auf Kredit finanziert.", "text": "Ein Vermieter finanziert seine Flotte zu einem großen Teil mit Schulden. Steigende Zinsen verteuern jede neue Finanzierung." },
-    { "icon": "users", "titel": "Zahlungskraft der Airlines", "kurz": "Kunden können ausfallen.", "text": "Gerät eine Fluggesellschaft in Schwierigkeiten, bleiben Mieten aus und Maschinen müssen zurückgeholt und neu vermietet werden." },
-    { "icon": "shield", "titel": "Krisen und Sanktionen", "kurz": "Maschinen können verloren gehen.", "text": "Nach dem Angriff auf die Ukraine 2022 blieben viele vermietete Flugzeuge in Russland. Solche Ereignisse lassen sich kaum planen." }
+    {
+      "icon": "pct",
+      "titel": "Hohe Schulden und Zinsen",
+      "kurz": "Flugzeuge werden auf Kredit finanziert.",
+      "text": "Ein Vermieter finanziert seine Flotte zu einem großen Teil mit Schulden. Steigende Zinsen verteuern jede neue Finanzierung."
+    },
+    {
+      "icon": "users",
+      "titel": "Zahlungskraft der Airlines",
+      "kurz": "Kunden können ausfallen.",
+      "text": "Gerät eine Fluggesellschaft in Schwierigkeiten, bleiben Mieten aus und Maschinen müssen zurückgeholt und neu vermietet werden."
+    },
+    {
+      "icon": "shield",
+      "titel": "Krisen und Sanktionen",
+      "kurz": "Maschinen können verloren gehen.",
+      "text": "Nach dem Angriff auf die Ukraine 2022 blieben viele vermietete Flugzeuge in Russland. Solche Ereignisse lassen sich kaum planen."
+    }
   ],
   "quiz": {
     "frage": "Womit verdient AerCap den größten Teil seines Geldes?",
-    "optionen": ["Mit Flugtickets", "Mit Leasingraten", "Mit dem Bau von Flugzeugen"],
+    "optionen": [
+      "Mit Flugtickets",
+      "Mit Leasingraten",
+      "Mit dem Bau von Flugzeugen"
+    ],
     "richtig": 1,
     "text": "78 % der Erträge waren 2025 Leasingraten. AerCap fliegt und baut nicht selbst."
   },
   "belege": [
-    { "titel": "AerCap: Ergebnis-Mitteilung viertes Quartal und Gesamtjahr 2025 (Form 6-K)", "url": "https://www.sec.gov/Archives/edgar/data/1378789/000162828026005942/aercap2025fourthquarterear.htm", "abgerufen": "2026-12-06" },
-    { "titel": "AerCap: Jahresbericht 2025 (Form 20-F)", "url": "https://www.sec.gov/Archives/edgar/data/1378789/000162828026007513/aer-20251231.htm", "abgerufen": "2026-12-06" },
-    { "titel": "AerCap Holdings N.V. Reports Record Financial Results for the Full Year 2025", "url": "https://seekingalpha.com/pr/20390960", "abgerufen": "2026-12-06" }
-  ]
+    {
+      "titel": "AerCap: Ergebnis-Mitteilung viertes Quartal und Gesamtjahr 2025 (Form 6-K)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1378789/000162828026005942/aercap2025fourthquarterear.htm",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "AerCap: Jahresbericht 2025 (Form 20-F)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1378789/000162828026007513/aer-20251231.htm",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "AerCap Holdings N.V. Reports Record Financial Results for the Full Year 2025",
+      "url": "https://seekingalpha.com/pr/20390960",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "AerCap: Ergebnis-Mitteilung drittes Quartal 2026 (Form 6-K)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1378789/000162828026067786/aercap2026thirdquarterearn.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Airways Magazine: AerCap Q3 2026 record adjusted profit",
+      "url": "https://airwaysmag.com/new-post/aercap-q3-2026-record-adjusted-profit",
+      "abgerufen": "2026-12-09"
+    }
+  ],
+  "datenstand": "2026-09-30"
 }
