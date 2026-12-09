@@ -1,14 +1,24 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "CATX",
-  "stand": "2026-12-07",
+  "stand": "2026-12-09",
+  "datenstand": "2026-09-30",
   "hook": "Krebsmedikamente, die *Strahlung* direkt in den Tumor tragen.",
   "satz": "Ein US-Biotechunternehmen, das radioaktive Wirkstoffe mit dem Isotop Blei-212 gegen Krebs entwickelt und noch kein zugelassenes Produkt hat.",
   "karte": "Strahlentherapie im Wirkstoff",
   "bausteine": [
-    { "icon": "flask", "name": "Wirkstoffe" },
-    { "icon": "bolt", "name": "Blei-212" },
-    { "icon": "health", "name": "Studien" }
+    {
+      "icon": "flask",
+      "name": "Wirkstoffe"
+    },
+    {
+      "icon": "bolt",
+      "name": "Blei-212"
+    },
+    {
+      "icon": "health",
+      "name": "Studien"
+    }
   ],
   "schaetzfrage": {
     "frage": "Bei wie viel Prozent der auswertbaren Patienten der zweiten Gruppe schrumpfte der Tumor deutlich?",
@@ -17,23 +27,75 @@
     "text": "In der Studie zu VMT-α-NET zeigten 9 von 23 Patienten der zweiten Gruppe ein Ansprechen, also 39 % (Datenstand 10.12.2025)."
   },
   "staerken": [
-    { "icon": "flask", "titel": "Hauptprogramm VMT-α-NET", "kurz": "Gegen neuroendokrine Tumoren.", "text": "Bis zum Datenstand Dezember 2025 hatten 56 Patienten mindestens eine Dosis erhalten. 19 von 25 ausgewerteten Patienten lebten ohne Fortschreiten." },
-    { "icon": "eye", "titel": "Bildgebung vorab", "kurz": "Passende Patienten erkennen.", "text": "Mit dem verwandten Isotop Blei-203 lässt sich vorher im Bild zeigen, ob der Wirkstoff den Tumor erreicht, und die Dosis planen." },
-    { "icon": "wallet", "titel": "Geld bis Ende 2027", "kurz": "Rund 145 Mio. $ plus 164 Mio. $.", "text": "Ende 2025 hatte die Firma rund 145 Mio. $. Im Februar 2026 kamen netto etwa 164 Mio. $ hinzu; das reicht laut Firma bis Ende 2027." }
+    {
+      "icon": "flask",
+      "titel": "Hauptprogramm VMT-α-NET",
+      "kurz": "Gegen neuroendokrine Tumoren.",
+      "text": "Bis Dezember 2025 hatten 56 Patienten mindestens eine Dosis erhalten. Für das erste Quartal 2027 plant die Firma ein Gespräch mit der FDA zum Ende der Phase 2."
+    },
+    {
+      "icon": "eye",
+      "titel": "Bildgebung vorab",
+      "kurz": "Passende Patienten erkennen.",
+      "text": "Mit dem verwandten Isotop Blei-203 lässt sich vorher im Bild zeigen, ob der Wirkstoff den Tumor erreicht, und die Dosis planen."
+    },
+    {
+      "icon": "wallet",
+      "titel": "Geld bis ins Jahr 2028",
+      "kurz": "Rund 202 Mio. $ Ende September 2026.",
+      "text": "Ende September 2026 hatte die Firma rund 202 Mio. $ an Barmitteln und kurzfristigen Anlagen. Laut Firma reicht das für die geplanten Schritte bis ins Jahr 2028."
+    }
   ],
   "risiken": [
-    { "icon": "flask", "titel": "Frühe Studienphase", "kurz": "Alle Programme in Phase 1/2a.", "text": "Alle drei Programme sind in frühen Studien. Ob ein Wirkstoff zugelassen wird, ist offen; Rückschläge sind in diesem Stadium häufig." },
-    { "icon": "pct", "titel": "Hohe Verluste", "kurz": "103,1 Mio. $ Minus 2025.", "text": "2025 stand einem Zuschussertrag von 0,9 Mio. $ ein Verlust von 103,1 Mio. $ gegenüber. Die Forschungskosten stiegen auf 84,2 Mio. $." },
-    { "icon": "users", "titel": "Weitere Kapitalerhöhungen", "kurz": "Neue Aktien verwässern.", "text": "Ohne Umsatz finanziert sich die Firma über neue Aktien, wie im Februar 2026. Weitere Runden würden den Anteil bisheriger Aktionäre verkleinern." }
+    {
+      "icon": "flask",
+      "titel": "Frühe Studienphase",
+      "kurz": "Alle Programme in Phase 1/2a.",
+      "text": "Alle drei Programme sind in frühen Studien. Für PSV359 erhielt die Firma im Oktober 2026 den Fast-Track-Status der FDA; der beschleunigt das Verfahren, eine Zulassung bleibt offen."
+    },
+    {
+      "icon": "pct",
+      "titel": "Hohe Verluste",
+      "kurz": "85,4 Mio. $ Minus in neun Monaten.",
+      "text": "In den ersten neun Monaten 2026 verlor die Firma 85,4 Mio. $, nach 65,6 Mio. $ ein Jahr zuvor. Im ganzen Jahr 2025 waren es 103,1 Mio. $."
+    },
+    {
+      "icon": "users",
+      "titel": "Weitere Kapitalerhöhungen",
+      "kurz": "Neue Aktien verwässern.",
+      "text": "Ohne Umsatz finanziert sich die Firma über neue Aktien, wie im Februar 2026. Weitere Runden würden den Anteil bisheriger Aktionäre verkleinern."
+    }
   ],
   "quiz": {
     "frage": "Welches Isotop steckt in den Therapie-Wirkstoffen von Perspective?",
-    "optionen": ["Jod-131", "Blei-212", "Uran-235"],
+    "optionen": [
+      "Jod-131",
+      "Blei-212",
+      "Uran-235"
+    ],
     "richtig": 1,
     "text": "Perspective setzt auf Blei-212, einen Alphastrahler. Für die Bildgebung dient das verwandte Blei-203."
   },
   "belege": [
-    { "titel": "Perspective Therapeutics: Geschäftsentwicklung und Ergebnisse 2025 (Pressemitteilung)", "url": "https://finviz.com/news/337660/perspective-therapeutics-provides-recent-business-highlights-and-reports-full-year-2025-results", "abgerufen": "2026-12-07" },
-    { "titel": "Stock Titan: Perspective Therapeutics, Ergebnisse 2025", "url": "https://www.stocktitan.net/news/CATX/perspective-therapeutics-provides-recent-business-highlights-and-59gyckckc01j.html", "abgerufen": "2026-12-07" }
+    {
+      "titel": "Perspective Therapeutics: Geschäftsentwicklung und Ergebnisse 2025 (Pressemitteilung)",
+      "url": "https://finviz.com/news/337660/perspective-therapeutics-provides-recent-business-highlights-and-reports-full-year-2025-results",
+      "abgerufen": "2026-12-07"
+    },
+    {
+      "titel": "Stock Titan: Perspective Therapeutics, Ergebnisse 2025",
+      "url": "https://www.stocktitan.net/news/CATX/perspective-therapeutics-provides-recent-business-highlights-and-59gyckckc01j.html",
+      "abgerufen": "2026-12-07"
+    },
+    {
+      "titel": "Perspective Therapeutics: Ergebnisse drittes Quartal 2026 (Pressemitteilung, Form 8-K, 09.11.2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/728387/000119312526453708/catx-ex99_1.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Perspective Therapeutics: Quartalsbericht zum 30.09.2026 (Form 10-Q)",
+      "url": "https://www.sec.gov/Archives/edgar/data/728387/000119312526453712/catx-20260930.htm",
+      "abgerufen": "2026-12-09"
+    }
   ]
 }
