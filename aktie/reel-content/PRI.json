@@ -1,14 +1,24 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "PRI",
-  "stand": "2026-12-06",
-  "hook": "Ein Versicherer, der über *150.000* selbstständige Vertreter hat.",
+  "stand": "2026-12-09",
+  "datenstand": "2026-09-30",
+  "hook": "Ein Versicherer mit fast *150.000* selbstständigen Vertretern.",
   "satz": "Ein Finanzvertrieb für Haushalte mit mittlerem Einkommen in den USA und Kanada: eigene Risikolebensversicherungen plus Fonds und Vorsorgeprodukte.",
   "karte": "Lebensversicherer mit Vertreter-Netz",
   "bausteine": [
-    { "icon": "shield", "name": "Lebensschutz" },
-    { "icon": "chart", "name": "Fonds" },
-    { "icon": "users", "name": "Vertreter" }
+    {
+      "icon": "shield",
+      "name": "Lebensschutz"
+    },
+    {
+      "icon": "chart",
+      "name": "Fonds"
+    },
+    {
+      "icon": "users",
+      "name": "Vertreter"
+    }
   ],
   "schaetzfrage": {
     "frage": "Um wie viel Prozent wuchs 2025 der Absatz von Fonds und Vorsorgeprodukten bei Primerica?",
@@ -17,24 +27,75 @@
     "text": "Der Absatz stieg 2025 um 24 % auf 14,9 Mrd. $ verkaufte Anlagesumme."
   },
   "staerken": [
-    { "icon": "users", "titel": "Riesiges Vertreter-Netz", "kurz": "151.524 lizenzierte Vertreter.", "text": "Ende 2025 hatten 151.524 selbstständige Vertreter eine Lizenz für Lebensversicherungen. Sie vermitteln Versicherungen und Fonds an Familien." },
-    { "icon": "shield", "titel": "Großer Bestand", "kurz": "Über 5,5 Mio. versicherte Leben.", "text": "Der große Bestand an laufenden Policen bringt jedes Jahr planbare Prämien, auch wenn das Neugeschäft schwankt." },
-    { "icon": "star", "titel": "Starke Stellung", "kurz": "Nr. 3 bei Risikolebens-Policen.", "text": "Primerica war 2024 nach eigener Angabe der drittgrößte Anbieter von Risikolebensversicherungen in den USA und Kanada." }
+    {
+      "icon": "users",
+      "titel": "Riesiges Vertreter-Netz",
+      "kurz": "147.058 lizenzierte Vertreter.",
+      "text": "Ende September 2026 hatten 147.058 selbstständige Vertreter eine Lizenz für Lebensversicherungen. Sie vermitteln Versicherungen und Fonds an Familien."
+    },
+    {
+      "icon": "chart",
+      "titel": "Fondsabsatz wächst",
+      "kurz": "+19 % im dritten Quartal 2026.",
+      "text": "Im dritten Quartal 2026 stieg der Absatz von Fonds und Vorsorgeprodukten um 19 % auf 4,4 Mrd. $. Die Kundendepots erreichten 139,6 Mrd. $."
+    },
+    {
+      "icon": "shield",
+      "titel": "Großer Bestand",
+      "kurz": "969 Mrd. $ versicherte Summe.",
+      "text": "Ende September 2026 standen Risikolebens-Policen über 969 Mrd. $ Versicherungssumme im Bestand. Sie bringen jedes Jahr planbare Prämien, auch wenn das Neugeschäft schwankt."
+    }
   ],
   "risiken": [
-    { "icon": "users", "titel": "Abhängig vom Anwerben", "kurz": "Neue Lizenzen gingen zurück.", "text": "Im vierten Quartal 2025 erwarben 10.998 neue Vertreter eine Lizenz, 25 % weniger als ein Jahr zuvor. Ohne Nachwuchs fehlt Neugeschäft." },
-    { "icon": "chart", "titel": "Börsenabhängige Erträge", "kurz": "Fondsgebühren folgen den Märkten.", "text": "Die Erlöse aus Fonds und Vorsorgeprodukten hängen vom Wert der Kundendepots ab. Fallen die Börsen, sinken diese Einnahmen." },
-    { "icon": "scale", "titel": "Strenge Aufsicht", "kurz": "Regeln für Vertrieb und Beratung.", "text": "Lizenzen, Beratungspflichten und Vergütung der Vertreter sind streng geregelt. Neue Vorschriften können das Vertriebsmodell verteuern." }
+    {
+      "icon": "users",
+      "titel": "Weniger Nachwuchs",
+      "kurz": "Neue Lizenzen −14 % im Q3 2026.",
+      "text": "Im dritten Quartal 2026 erwarben 10.722 neue Vertreter eine Lizenz, 14 % weniger als ein Jahr zuvor. Die Zahl der Vertreter sank um 3 %."
+    },
+    {
+      "icon": "down",
+      "titel": "Weniger Lebensversicherung",
+      "kurz": "Neugeschäft −5 % im Q3 2026.",
+      "text": "Die neu abgeschlossene Versicherungssumme bei Risikolebens-Policen fiel im dritten Quartal 2026 um 5 % auf 25,7 Mrd. $. Fondsgebühren hängen zudem an den Börsen."
+    },
+    {
+      "icon": "scale",
+      "titel": "Strenge Aufsicht",
+      "kurz": "Regeln für Vertrieb und Beratung.",
+      "text": "Lizenzen, Beratungspflichten und Vergütung der Vertreter sind streng geregelt. Neue Vorschriften können das Vertriebsmodell verteuern."
+    }
   ],
   "quiz": {
     "frage": "Welche Versicherung verkauft Primerica vor allem?",
-    "optionen": ["Autoversicherung", "Risikolebensversicherung", "Krankenversicherung"],
+    "optionen": [
+      "Autoversicherung",
+      "Risikolebensversicherung",
+      "Krankenversicherung"
+    ],
     "richtig": 1,
     "text": "Primerica zeichnet Risikolebensversicherungen selbst und vermittelt daneben Fonds und Rentenprodukte."
   },
   "belege": [
-    { "titel": "Primerica: Ergebnisse viertes Quartal 2025 (Pressemitteilung, PDF)", "url": "https://d1io3yog0oux5.cloudfront.net/_61cf275707cd62dcadc5e4e1d0cd29a5/primerica/news/2026-02-11_Primerica_Reports_Fourth_Quarter_2025_369.pdf", "abgerufen": "2026-12-06" },
-    { "titel": "Primerica Investor Relations: Primerica Reports Fourth Quarter 2025 Results", "url": "https://investors.primerica.com/news-events/press-releases/detail/369/primerica-reports-fourth-quarter-2025-results", "abgerufen": "2026-12-06" },
-    { "titel": "Primerica (PRI) Q4 2025 Earnings Call Transcript", "url": "https://www.aol.com/articles/primerica-pri-q4-2025-earnings-165924934.html", "abgerufen": "2026-12-06" }
+    {
+      "titel": "Primerica: Ergebnisse drittes Quartal 2026 (Pressemitteilung)",
+      "url": "https://finviz.com/news/416056/primerica-reports-third-quarter-2026-results-led-by-record-investment-sales-up-19-year-over-year-140-billion-in-client-asset-values-and-969-billion-of-term-life-insurance-face-amount-in-force",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Primerica: SEC-Meldungsliste (10-K, 10-Q, 8-K)",
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001475922&type=10-Q",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Primerica: Ergebnisse viertes Quartal 2025 (Pressemitteilung, PDF)",
+      "url": "https://d1io3yog0oux5.cloudfront.net/_61cf275707cd62dcadc5e4e1d0cd29a5/primerica/news/2026-02-11_Primerica_Reports_Fourth_Quarter_2025_369.pdf",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "Primerica Investor Relations: Primerica Reports Fourth Quarter 2025 Results",
+      "url": "https://investors.primerica.com/news-events/press-releases/detail/369/primerica-reports-fourth-quarter-2025-results",
+      "abgerufen": "2026-12-06"
+    }
   ]
 }
