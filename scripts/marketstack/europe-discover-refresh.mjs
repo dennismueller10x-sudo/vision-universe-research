@@ -48,6 +48,7 @@ export const REFRESH_LIMITS=Object.freeze({defaultMaxCredits:600,hardCap:1000,ma
 // never continues (from the live x-quota-remaining header) when its remaining
 // requests would push the account below this reserve. No extra request is
 // made to read the quota: the first billed /eod response carries it.
+export const DELISTING_NOTICES='providers/marketstack/europe-delisting-notices.json';
 export const QUOTA_POLICY=Object.freeze({minRemaining:5000});
 // Deterministic provider rejection: Marketstack answers HTTP 422
 // no_valid_symbols_provided for a symbol it does not serve. Repeating the
@@ -95,6 +96,52 @@ export function knownInvalidSymbols(manifest,catalog){
   if(old&&(old.providerSymbol!==l.providerSymbol||old.mic!==l.mic||typeof old.lastProbedAt!=='string'))continue;
   out.push({securityId:b.securityId,ticker:b.ticker??l.ticker??null,providerSymbol:l.providerSymbol,mic:l.mic,reasonClass:K.reasonClass,reasonCode:K.reasonCode,source:K.source,lastProbedAt:old?old.lastProbedAt:r.evaluatedAt});}
  return out.sort((a,b)=>a.securityId<b.securityId?-1:a.securityId>b.securityId?1:0);
+}
+
+/** Delisted securities (register produced by this run, manifest
+ * refresh.delisted) from the official notices in
+ * providers/marketstack/europe-delisting-notices.json: a notice bound to the
+ * listing (securityId, ISIN, provider symbol, MIC) plus either the effective
+ * date reached or no published close for at least minSessionsWithoutClose
+ * sessions of the exact MIC since the last published close. The security keeps
+ * its identity in the 449 universe, is not requested again and is published
+ * as BLOCKED/DELISTED without price. No provider request. */
+export function europeDelistings(notices,catalog,now){
+ if(!notices)return [];
+ if(notices.schema!=='vu-europe-delisting-notices-1'||!Array.isArray(notices.notices)||!Number.isInteger(notices.policy?.minSessionsWithoutClose)||notices.policy.minSessionsWithoutClose<1)throw Error('EUROPE_DELISTING_NOTICES_INVALID');
+ const today=new Date(now).toISOString().slice(0,10),min=notices.policy.minSessionsWithoutClose,byId=new Map(catalog.securities.map(s=>[s.securityId,s])),out=[];
+ for(const n of notices.notices){const s=byId.get(n?.securityId),l=s?.listings?.[0];
+  if(!s||!l||n.isin!==s.isin||n.providerSymbol!==l.providerSymbol||n.mic!==l.mic||!Array.isArray(n.sources)||!n.sources.length||!n.sources.every(x=>typeof x?.url==='string'&&x.url.startsWith('https://')))throw Error('EUROPE_DELISTING_NOTICE_NOT_BOUND:'+n?.securityId);
+  const last=l.discoverChart.lastDate,sessions=Calendar.sessions(l.mic,shift(last,1),today).filter(x=>x.date>last&&x.date<=today).length;
+  const effective=typeof n.effectiveDate==='string'&&n.effectiveDate<=today;
+  out.push({securityId:s.securityId,isin:s.isin,ticker:l.ticker,providerSymbol:l.providerSymbol,mic:l.mic,kind:n.kind,announcedAt:n.announcedAt,effectiveDate:n.effectiveDate??null,lastPublishedClose:last,sessionsWithoutClose:sessions,minSessionsWithoutClose:min,
+   status:effective||sessions>=min?'DELISTED':'ANNOUNCED',basis:effective?'EFFECTIVE_DATE_REACHED':sessions>=min?'NOTICE_AND_NO_CLOSE':'NOTICE_ONLY',noticeSha256:hash(n)});}
+ return out.sort((a,b)=>a.securityId<b.securityId?-1:a.securityId>b.securityId?1:0);
+}
+
+/** Verified re-acceptance of a price hold (09.12.2026). A conflict between the
+ * published series and the provider (OVERLAP_CLOSE_CONFLICT: the provider
+ * revised the last published close; UNEXPLAINED_CLOSE_DISCONTINUITY_AT_JOIN:
+ * the first new close is a factor of 2 away) used to hold a security forever.
+ * It is now re-accepted once two runs on different days observed the
+ * identical conflict (same date, same published close, same provider close);
+ * the published prices stay unchanged, the new closes start a new segment
+ * (never joined), and the unchanged continuity and admission gates decide
+ * about the display. The evidence of the first run is carried in
+ * manifest.refresh.held[].evidence. */
+export const REACCEPT_POLICY=Object.freeze({kinds:['OVERLAP_CLOSE_CONFLICT','UNEXPLAINED_CLOSE_DISCONTINUITY_AT_JOIN'],minDistinctRunDays:2});
+const sameConflict=(a,b)=>!!a&&!!b&&['kind','date','publishedClose','providerClose'].every(k=>a[k]===b[k]);
+/** previous: the security's entry in the previous manifest's refresh.held. */
+export function reacceptance(previous,evidence,now){
+ if(!evidence||!REACCEPT_POLICY.kinds.includes(evidence.kind)||!Number.isFinite(evidence.providerClose)||evidence.providerClose<=0)return null;
+ const p=(Array.isArray(previous?.evidence)?previous.evidence:[]).find(e=>sameConflict(e,evidence));
+ if(!p||typeof p.observedAt!=='string'||p.observedAt.slice(0,10)>=new Date(now).toISOString().slice(0,10))return null;
+ return {...evidence,firstObservedAt:p.observedAt,acceptedAt:new Date(now).toISOString(),rule:'IDENTICAL_PROVIDER_CONFLICT_ON_TWO_RUN_DAYS_NEW_SEGMENT'};
+}
+/** Evidence as carried into refresh.held: the first observation time stays. */
+function carryEvidence(previous,list,now){
+ const prev=Array.isArray(previous?.evidence)?previous.evidence:[];
+ return list.map(e=>{const p=prev.find(x=>sameConflict(x,e));return {kind:e.kind,date:e.date,publishedClose:e.publishedClose,providerClose:e.providerClose,observedAt:p&&typeof p.observedAt==='string'?p.observedAt:new Date(now).toISOString()};});
 }
 
 export function planRefresh(catalog,now,{exclude=new Set()}={}){
@@ -225,18 +272,26 @@ export function mergeRefresh({baseline,results,now,runSummary}){
   const max=l.discoverDisplay.ranges.MAX,lp=baseline.long.get(s.securityId).points.filter(p=>p[0]>=max.safeHistoryStart),segs=[];
   for(const p of lp){if(!segs.length||max.segmentStartDates.includes(p[0])&&p[0]!==lp[0][0])segs.push([]);segs.at(-1).push(p);}
   if(hash(segs)!==max.displaySegmentsSha256)throw Error('LONG_DISPLAY_WINDOW_NOT_REPRODUCIBLE:'+s.securityId);}
- const files={series:new Map(),long:new Map()},rows=[];
+ const files={series:new Map(),long:new Map()},rows=[],reaccepted=[];
+ const heldBefore=new Map((Array.isArray(baseline.manifest.refresh?.held)?baseline.manifest.refresh.held:[]).map(h=>[h.securityId,h]));
  for(const s of catalog.securities){
   const l=s.listings[0],base=l.discoverChart,maxOld=base.ranges.MAX,long=baseline.long.get(s.securityId),one=baseline.series.get(s.securityId),r=results.get(s.securityId),cal=full[l.mic];
   const before={securityId:s.securityId,name:s.name,ticker:l.ticker,mic:l.mic,currency:l.currency,lastDate:base.lastDate,lastClose:one.points.at(-1)[1],observations1Y:one.points.length};
-  let hold=null,tail=[],evaluated=null,criticalIssues=[],truncatedBefore=null;
-  if(!r?.ok)hold='PROVIDER_REQUEST_FAILED:'+(r?.reason||'MISSING');
+  let hold=null,tail=[],evaluated=null,criticalIssues=[],truncatedBefore=null;const prevHeld=heldBefore.get(s.securityId),conflicts=[],accepted=[];
+  if(r?.delisted)hold=Isolation.DELISTED.reasonCode;
+  else if(!r?.ok)hold='PROVIDER_REQUEST_FAILED:'+(r?.reason||'MISSING');
   else if(!r.complete)hold='PROVIDER_PAGINATION_INCOMPLETE';
   if(!hold){
    const listing={...l,listingKey:l.listingId,securityId:s.securityId,companyId:s.companyId,isin:s.isin,quoteUnit:base.quoteUnit,quoteBasis:base.quoteBasis};
    const overlap=r.observations.filter(o=>o.normalized.tradingDate===base.lastDate);
-   if(overlap.some(o=>Number(o.raw.close)!==one.points.at(-1)[1]))hold='OVERLAP_CLOSE_CONFLICT';
-   else{
+   if(overlap.some(o=>Number(o.raw.close)!==one.points.at(-1)[1])){
+    // A single revised provider close for the last published date can be
+    // re-accepted (REACCEPT_POLICY); several different closes never.
+    const closes=[...new Set(overlap.map(o=>Number(o.raw.close)))],ev=closes.length===1?{kind:'OVERLAP_CLOSE_CONFLICT',date:base.lastDate,publishedClose:one.points.at(-1)[1],providerClose:closes[0]}:null,acc=reacceptance(prevHeld,ev,now);
+    if(ev)conflicts.push(ev);
+    if(acc)accepted.push(acc);else hold='OVERLAP_CLOSE_CONFLICT';
+   }
+   if(!hold){
     const newer=r.observations.filter(o=>o.normalized.tradingDate>base.lastDate);
     evaluated=evaluateCloseChart({listing,observations:newer,calendar:cal,now,excludedQuarantineDates:[]});
     if(evaluated.criticalIssues.length){
@@ -251,7 +306,9 @@ export function mergeRefresh({baseline,results,now,runSummary}){
      else{tail=evaluated.points;truncatedBefore=cut;}
     }
     else tail=evaluated.points;
-    const first=tail[0];if(!hold&&first){const ratio=first[1]/long.points.at(-1)[1];if(ratio>=2||ratio<=0.5)hold='UNEXPLAINED_CLOSE_DISCONTINUITY_AT_JOIN';}
+    const first=tail[0];if(!hold&&first){const ratio=first[1]/long.points.at(-1)[1];if(ratio>=2||ratio<=0.5){
+     const ev={kind:'UNEXPLAINED_CLOSE_DISCONTINUITY_AT_JOIN',date:first[0],publishedClose:long.points.at(-1)[1],providerClose:first[1]},acc=reacceptance(prevHeld,ev,now);
+     conflicts.push(ev);if(acc)accepted.push(acc);else hold='UNEXPLAINED_CLOSE_DISCONTINUITY_AT_JOIN';}}
    }
   }
   if(!hold&&!tail.length)hold='NO_NEW_COMPLETED_SESSION';
@@ -261,6 +318,8 @@ export function mergeRefresh({baseline,results,now,runSummary}){
    const idx=new Map(cal.sessions.map((x,i)=>[x.date,i])),seq=[long.points.at(-1),...tail];let missingSessions=0,longestGap=0,majorGapStarts=[],breakBefore=[];
    if(!idx.has(long.points.at(-1)[0]))hold='PREVIOUS_LAST_SESSION_NOT_IN_CALENDAR';
    else for(let i=1;i<seq.length;i++){const g=idx.get(seq[i][0])-idx.get(seq[i-1][0])-1;if(g>0){missingSessions+=g;longestGap=Math.max(longestGap,g);breakBefore.push(seq[i][0]);if(g>CONTINUITY.maximumSmallGapSessions)majorGapStarts.push(seq[i][0]);}}
+   // A re-accepted conflict is never joined: the new closes start a new segment.
+   if(accepted.length&&tail.length){const d=tail[0][0];if(!breakBefore.includes(d))breakBefore.unshift(d);if(!majorGapStarts.includes(d))majorGapStarts.unshift(d);}
    tailInfo={previousLast:long.points.at(-1)[0],missingSessions,longestGap,majorGapStarts,breakBefore};
   }
   if(hold){
@@ -268,7 +327,8 @@ export function mergeRefresh({baseline,results,now,runSummary}){
    // the unchanged freshness gate can evaluate (and block) the stale listing.
    const bind=p=>{p.calendarMigration={previousSha256:p.calendarSourceSha256,sourceSha256:CALENDAR_SOURCE_SHA256,kind:'RULE_CALENDAR_REPRODUCES_PREVIOUS_SCHEDULE'};p.calendarSource=cal.source;p.calendarSourceSha256=CALENDAR_SOURCE_SHA256;};
    bind(base);Object.values(base.ranges).forEach(bind);Object.values(l.discoverDisplay.ranges).forEach(w=>{w.calendarSha256=CALENDAR_SOURCE_SHA256;});
-   rows.push({before,after:{...before,status:'HELD',reason:hold,providerAttempts:r?.attempts??0,criticalIssues}});continue;
+   const evidence=carryEvidence(prevHeld,conflicts,now);
+   rows.push({before,after:{...before,status:'HELD',reason:hold,providerAttempts:r?.attempts??0,criticalIssues,...(evidence.length?{evidence}:{})}});continue;
   }
   // MAX: append real observations; a missing session starts a new segment
   // exactly as the Close evaluator does.
@@ -278,7 +338,7 @@ export function mergeRefresh({baseline,results,now,runSummary}){
   const maxProof={...maxOld,pointsSha256:hash(points),segmentsSha256:hash(segments),lastDate:points.at(-1)[0],observationCount:points.length,spanDays:(Date.parse(points.at(-1)[0])-Date.parse(points[0][0]))/DAY,chartStatus:limited&&maxOld.chartStatus==='CHART_READY'?'CHART_LIMITED':maxOld.chartStatus,
    calendarSource:cal.source,calendarSourceSha256:CALENDAR_SOURCE_SHA256,evaluatedAt:now,sourceEvaluatedAt:now,sourceInputSha256:hash({previous:maxOld.sourceInputSha256,refresh:evaluated.sourceInputSha256}),
    calendarMigration:{previousSha256:maxOld.calendarSourceSha256,sourceSha256:CALENDAR_SOURCE_SHA256,kind:'RULE_CALENDAR_REPRODUCES_PREVIOUS_SCHEDULE'},
-   refresh:{kind:'APPEND_ONLY_AUTHENTICATED_CLOSE',previousLastDate:tailInfo.previousLast,appended:tail.length,missingSessions:tailInfo.missingSessions,rejected:rejected.length,...(truncatedBefore?{unpublishedFrom:truncatedBefore,reason:'UNEXPLAINED_CLOSE_DISCONTINUITY'}:{})}};
+   refresh:{kind:'APPEND_ONLY_AUTHENTICATED_CLOSE',previousLastDate:tailInfo.previousLast,appended:tail.length,missingSessions:tailInfo.missingSessions,rejected:rejected.length,...(truncatedBefore?{unpublishedFrom:truncatedBefore,reason:'UNEXPLAINED_CLOSE_DISCONTINUITY'}:{}),...(accepted.length?{reacceptance:accepted}:{})}};
   maxProof.status=maxProof.chartStatus;
   maxProof.evidenceRef={verified:true,sha256:hash({previous:maxOld.evidenceRef.sha256,rawResponseSha256:rawHashes,sourceInputSha256:maxProof.sourceInputSha256,pointsSha256:maxProof.pointsSha256,segmentsSha256:maxProof.segmentsSha256,calendarSha256:CALENDAR_SOURCE_SHA256,immutableExclusionsSha256:maxProof.immutableExclusionsSha256})};
   delete maxProof.calendarProof;delete maxProof.sessionEvaluation;
@@ -303,7 +363,8 @@ export function mergeRefresh({baseline,results,now,runSummary}){
   if(s.homeCardQuality)s.homeCardQuality=Home.homeCardQuality(card);
   files.series.set(s.securityId,{...one,points:shortPoints,segments:shortSegments,provenance:{...one.provenance,evidenceRef:shortProof.evidenceRef.sha256,sourceInputSha256:shortProof.sourceInputSha256}});
   files.long.set(s.securityId,{...long,points,segments,provenance:{...long.provenance,evidenceRef:maxProof.evidenceRef.sha256,sourceInputSha256:maxProof.sourceInputSha256}});
-  rows.push({before,after:{securityId:s.securityId,lastDate:maxProof.lastDate,lastClose:points.at(-1)[1],observations1Y:shortPoints.length,appended:tail.length,missingSessions:tailInfo.missingSessions,rejected:rejected.length,rawResponseSha256:rawHashes,evidenceRef:maxProof.evidenceRef.sha256,unpublishedFrom:truncatedBefore,criticalIssues,providerAttempts:r.attempts,status:'REFRESHED'}});
+  rows.push({before,after:{securityId:s.securityId,lastDate:maxProof.lastDate,lastClose:points.at(-1)[1],observations1Y:shortPoints.length,appended:tail.length,missingSessions:tailInfo.missingSessions,rejected:rejected.length,rawResponseSha256:rawHashes,evidenceRef:maxProof.evidenceRef.sha256,unpublishedFrom:truncatedBefore,criticalIssues,providerAttempts:r.attempts,...(accepted.length?{reaccepted:accepted}:{}),status:'REFRESHED'}});
+  for(const a of accepted)reaccepted.push({securityId:s.securityId,...a});
  }
  const calendar={schema:'europe-exact-mic-display-calendar-1',generatedAt:now,sourceFileSha256:CALENDAR_SOURCE_SHA256,generator:{version:Calendar.VERSION,module:'/core/europe-exchange-calendar.js',window:'DERIVED_FROM_DATA_AND_RUN_DATE'},calendars:{}};
  for(const [mic,c]of Object.entries(calendars))calendar.calendars[mic]={mic,source:c.source,sourceSha256:CALENDAR_SOURCE_SHA256,coverageFrom:window.coverageFrom,coverageTo:window.coverageTo,sessions:c.sessions};
@@ -314,17 +375,18 @@ export function mergeRefresh({baseline,results,now,runSummary}){
  // as BLOCKED with its reason (identity kept, no chart, no price); every other
  // one must be admitted. More than POLICY.maxBlocked blocked securities abort.
  const blocked=[];
- for(const s of projected.securities){const l=s.listings[0],e=Admission.evaluate(s,l,now);if(e.DISCOVER_ELIGIBLE)continue;
+ const delistedIds=new Set((runSummary?.delisted??[]).filter(d=>d.status==='DELISTED').map(d=>d.securityId));
+ for(const s of projected.securities){const l=s.listings[0],e=Admission.evaluate(s,l,now);if(e.DISCOVER_ELIGIBLE&&!delistedIds.has(s.securityId))continue;
   const row=byId.get(s.securityId),c=Isolation.classify(row?.after.status==='HELD'?row.after.reason:null,row?.after.criticalIssues,e.discoverReasonCodes);
   blocked.push({securityId:s.securityId,ticker:l.ticker,mic:l.mic,...c,admissionReasons:e.discoverReasonCodes});}
  const ineligible=blocked.map(b=>b.securityId);
  // Pre-excluded known-invalid symbols (not requested in this run) stay BLOCKED
  // but do not count against the limit (Isolation.counted, 09.12.2026).
- const preExcluded=runSummary?.preExcluded??[],counted=Isolation.counted(blocked,preExcluded).map(b=>b.securityId);
+ const preExcluded=runSummary?.preExcluded??[],delisted=runSummary?.delisted??[],counted=Isolation.counted(blocked,preExcluded,delisted).map(b=>b.securityId);
  let failure=null,publication=null;
  if(counted.length>Isolation.POLICY.maxBlocked)failure='BLOCKED_SHARE_LIMIT_EXCEEDED:'+counted.length+'>'+Isolation.POLICY.maxBlocked+':'+counted.slice(0,5).join(',');
  else{
-  publication=Isolation.build(blocked,now,sha,preExcluded);
+  publication=Isolation.build(blocked,now,sha,preExcluded,delisted);
   const flagged=new Map(publication.blocked.map(b=>[b.securityId,b]));
   for(const s of projected.securities){const b=flagged.get(s.securityId);s.listings[0].discoverPublication=b?{status:'BLOCKED',reasonClass:b.reasonClass,reasonCode:b.reasonCode}:{status:'ADMITTED'};}
   // Re-check with the flags: admitted ones still pass every gate, blocked ones
@@ -332,7 +394,7 @@ export function mergeRefresh({baseline,results,now,runSummary}){
   const wrong=projected.securities.filter(s=>Admission.evaluate(s,s.listings[0],now).DISCOVER_ELIGIBLE===flagged.has(s.securityId)).map(s=>s.securityId);
   if(wrong.length)failure='PUBLICATION_ISOLATION_INCONSISTENT:'+wrong.slice(0,5).join(',');
  }
- return {catalog:projected,calendar,files,rows,held,ineligible,blocked,publication,failure,window,runSummary};
+ return {catalog:projected,calendar,files,rows,held,ineligible,blocked,publication,failure,window,runSummary,reaccepted};
 }
 
 /** Emits the merged projection into the producer-owned directory. */
@@ -345,31 +407,35 @@ export async function writeRefresh({root,out,baseline,merged,now}){
  manifest.catalog=await emit('catalog.json',merged.catalog);manifest.calendar=await emit('calendar.json',merged.calendar);
  manifest.generatedAt=now;
  manifest.publication=merged.publication;
- manifest.refresh={kind:'APPEND_ONLY_AUTHENTICATED_CLOSE',evaluatedAt:now,provider:'MARKETSTACK',requests:merged.runSummary.requests,reservedCredits:merged.runSummary.reservedCredits,actualBilledCredits:merged.runSummary.actualBilledCredits??'UNKNOWN',quota:merged.runSummary.quota??null,refreshed:merged.rows.filter(r=>r.after.status==='REFRESHED').length,held:merged.held.map(h=>({securityId:h.before.securityId,reason:h.after.reason})),calendarSha256:CALENDAR_SOURCE_SHA256,calendarWindow:merged.window,schedule:merged.runSummary.scheduled===true,preExcluded:merged.runSummary.preExcluded??[],knownInvalidReprobe:merged.runSummary.reprobeKnownInvalid===true};
+ manifest.refresh={kind:'APPEND_ONLY_AUTHENTICATED_CLOSE',evaluatedAt:now,provider:'MARKETSTACK',requests:merged.runSummary.requests,reservedCredits:merged.runSummary.reservedCredits,actualBilledCredits:merged.runSummary.actualBilledCredits??'UNKNOWN',quota:merged.runSummary.quota??null,refreshed:merged.rows.filter(r=>r.after.status==='REFRESHED').length,held:merged.held.map(h=>({securityId:h.before.securityId,reason:h.after.reason,...(h.after.evidence?{evidence:h.after.evidence}:{})})),reaccepted:merged.reaccepted??[],delisted:merged.runSummary.delisted??[],calendarSha256:CALENDAR_SOURCE_SHA256,calendarWindow:merged.window,schedule:merged.runSummary.scheduled===true,preExcluded:merged.runSummary.preExcluded??[],knownInvalidReprobe:merged.runSummary.reprobeKnownInvalid===true};
  Isolation.verify(manifest,merged.catalog,sha);
  await emit('manifest.json',manifest);return manifest;
 }
 
-export async function refreshPublication({root=process.cwd(),out,privateDir,now=new Date().toISOString(),apiKey=process.env.MARKETSTACK_API_KEY,fetchImpl,maxCredits=REFRESH_LIMITS.defaultMaxCredits,dryRun=false,reportPath,sleep,scheduled=false,minQuotaRemaining=QUOTA_POLICY.minRemaining,reprobeKnownInvalid=false,baselineDir}={}){
+export async function refreshPublication({root=process.cwd(),out,privateDir,now=new Date().toISOString(),apiKey=process.env.MARKETSTACK_API_KEY,fetchImpl,maxCredits=REFRESH_LIMITS.defaultMaxCredits,dryRun=false,reportPath,sleep,scheduled=false,minQuotaRemaining=QUOTA_POLICY.minRemaining,reprobeKnownInvalid=false,baselineDir,delistingNoticesPath=join(root,DELISTING_NOTICES)}={}){
  if(!out)throw Error('EXPLICIT_OUTPUT_REQUIRED');
  maxCredits=Number(maxCredits);if(!Number.isSafeInteger(maxCredits)||maxCredits<1||maxCredits>REFRESH_LIMITS.hardCap)throw Error('INVALID_CREDIT_CAP');
  // baselineDir: tests chain runs over a copied publication (default: the committed one).
  const baseline=await loadBaseline(root,baselineDir??join(root,'discover/data/europe'));
  // Known-invalid symbols are not requested unless a re-probe is asked for
  // explicitly (manual dispatch only); they stay BLOCKED with their reason.
- const known=reprobeKnownInvalid===true?[]:knownInvalidSymbols(baseline.manifest,baseline.catalog),plan=planRefresh(baseline.catalog,now,{exclude:new Set(known.map(k=>k.securityId))});
+ const known=reprobeKnownInvalid===true?[]:knownInvalidSymbols(baseline.manifest,baseline.catalog);
+ // Delisted securities (official notice plus no close) are not requested.
+ const delisted=europeDelistings(delistingNoticesPath?JSON.parse(await readFile(delistingNoticesPath,'utf8')):null,baseline.catalog,now),gone=delisted.filter(d=>d.status==='DELISTED');
+ const plan=planRefresh(baseline.catalog,now,{exclude:new Set([...known.map(k=>k.securityId),...gone.map(d=>d.securityId)])});
  if(plan.estimate.credits>maxCredits)throw Error('PLANNED_REQUESTS_EXCEED_CREDIT_CAP');
  minQuotaRemaining=Number(minQuotaRemaining);if(!Number.isSafeInteger(minQuotaRemaining)||minQuotaRemaining<0)throw Error('INVALID_QUOTA_RESERVE');
  // A scheduled run re-checks the schedule decision itself (defence in depth:
  // the workflow preflight is not the only guard against a request).
  const decision=scheduled?scheduleDecision({manifest:baseline.manifest,catalog:baseline.catalog,now,plannedCredits:plan.estimate.credits,minRemaining:minQuotaRemaining}):null;
- if(dryRun||decision&&!decision.run)return {dryRun:dryRun||undefined,skipped:decision&&!decision.run?true:undefined,decision:decision??undefined,plan:plan.estimate,listings:plan.operations.length,preExcluded:known,reprobeKnownInvalid:reprobeKnownInvalid===true,from:[...new Set(plan.operations.map(o=>o.from))],to:plan.today,requests:0};
- const {results,summary:collected}=await collect({operations:plan.operations,apiKey,fetchImpl,privateDir,maxCredits,sleep,minRemaining:minQuotaRemaining}),summary={...collected,scheduled:scheduled===true,preExcluded:known,reprobeKnownInvalid:reprobeKnownInvalid===true};
+ if(dryRun||decision&&!decision.run)return {dryRun:dryRun||undefined,skipped:decision&&!decision.run?true:undefined,decision:decision??undefined,plan:plan.estimate,listings:plan.operations.length,preExcluded:known,delisted,reprobeKnownInvalid:reprobeKnownInvalid===true,from:[...new Set(plan.operations.map(o=>o.from))],to:plan.today,requests:0};
+ const {results,summary:collected}=await collect({operations:plan.operations,apiKey,fetchImpl,privateDir,maxCredits,sleep,minRemaining:minQuotaRemaining}),summary={...collected,scheduled:scheduled===true,preExcluded:known,delisted,reprobeKnownInvalid:reprobeKnownInvalid===true};
  // Pre-excluded listings keep the exact hold reason of their last real request.
  for(const k of known)results.set(k.securityId,{ok:false,reason:KNOWN_INVALID_POLICY.holdReason,attempts:0,preExcluded:true});
+ for(const d of gone)results.set(d.securityId,{ok:false,reason:Isolation.DELISTED.reasonCode,attempts:0,delisted:true});
  if(summary.terminalReason){if(reportPath)await writeFile(reportPath,JSON.stringify({plan:plan.estimate,run:summary,failure:'PROVIDER_RUN_STOPPED:'+summary.terminalReason},null,1)+'\n');throw Error('PROVIDER_RUN_STOPPED:'+summary.terminalReason);}
  const merged=mergeRefresh({baseline,results,now,runSummary:summary});
- const report={plan:plan.estimate,run:summary,preExcluded:known,window:merged.window,refreshed:merged.rows.filter(r=>r.after.status==='REFRESHED').length,held:merged.held.map(h=>({securityId:h.before.securityId,reason:h.after.reason,criticalIssues:h.after.criticalIssues})),ineligible:merged.ineligible,admitted:449-merged.blocked.length,blocked:merged.blocked,countedBlocked:merged.publication?.policy.countedBlocked??null,maxBlocked:Isolation.POLICY.maxBlocked,failure:merged.failure,rows:merged.rows};
+ const report={plan:plan.estimate,run:summary,preExcluded:known,delisted,reaccepted:merged.reaccepted,window:merged.window,refreshed:merged.rows.filter(r=>r.after.status==='REFRESHED').length,held:merged.held.map(h=>({securityId:h.before.securityId,reason:h.after.reason,criticalIssues:h.after.criticalIssues})),ineligible:merged.ineligible,admitted:449-merged.blocked.length,blocked:merged.blocked,countedBlocked:merged.publication?.policy.countedBlocked??null,maxBlocked:Isolation.POLICY.maxBlocked,failure:merged.failure,rows:merged.rows};
  if(reportPath)await writeFile(reportPath,JSON.stringify(report,null,1)+'\n');
  if(merged.failure)throw Error(merged.failure);
  await writeRefresh({root,out,baseline,merged,now});
