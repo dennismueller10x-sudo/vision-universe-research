@@ -1,42 +1,123 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "HONA",
-  "stand": "2026-12-06",
+  "stand": "2026-12-09",
+  "datenstand": "2026-09-26",
   "hook": "Ein *Neuling* an der Börse, der seit Jahrzehnten Flugzeuge ausrüstet.",
   "satz": "Honeywell Aerospace baut Cockpit-Elektronik, Hilfstriebwerke und Steuerungssysteme für Verkehrsflugzeuge, Geschäftsflieger und das Militär.",
   "karte": "Technik für Flugzeuge",
   "bausteine": [
-    { "icon": "chip", "name": "Avionik" },
-    { "icon": "bolt", "name": "Triebwerke" },
-    { "icon": "gear", "name": "Steuerung" }
+    {
+      "icon": "chip",
+      "name": "Avionik"
+    },
+    {
+      "icon": "bolt",
+      "name": "Triebwerke"
+    },
+    {
+      "icon": "gear",
+      "name": "Steuerung"
+    }
   ],
   "geldquellen": {
     "gj": 2025,
     "items": [
-      { "name": "Verteidigung, Raumfahrt", "icon": "shield", "anteil": 41, "text": "Technik für Militärflugzeuge, Hubschrauber und Raumfahrt. Der größte Abnehmerkreis." },
-      { "name": "Verkehrsflugzeuge", "icon": "plane", "anteil": 39, "text": "Ausrüstung und Ersatzteile für Passagier- und Frachtflugzeuge der Airlines." },
-      { "name": "Geschäftsflieger", "icon": "star", "anteil": 20, "text": "Triebwerke, Cockpits und Service für Privat- und Firmenjets." }
+      {
+        "name": "Verteidigung, Raumfahrt",
+        "icon": "shield",
+        "anteil": 41,
+        "text": "Technik für Militärflugzeuge, Hubschrauber und Raumfahrt. Der größte Abnehmerkreis."
+      },
+      {
+        "name": "Verkehrsflugzeuge",
+        "icon": "plane",
+        "anteil": 39,
+        "text": "Ausrüstung und Ersatzteile für Passagier- und Frachtflugzeuge der Airlines."
+      },
+      {
+        "name": "Geschäftsflieger",
+        "icon": "star",
+        "anteil": 20,
+        "text": "Triebwerke, Cockpits und Service für Privat- und Firmenjets."
+      }
     ]
   },
   "staerken": [
-    { "icon": "loop", "titel": "Geschäft nach der Lieferung", "kurz": "Flugzeuge fliegen Jahrzehnte.", "text": "Ist die Technik einmal eingebaut, folgen über viele Jahre Ersatzteile, Wartung und Nachrüstungen. Allein Nachrüstungen brachten 2025 rund 1,6 Mrd. $." },
-    { "icon": "scale", "titel": "Zivil und Militär", "kurz": "Drei Abnehmerkreise.", "text": "41 % vom Umsatz kommen aus Verteidigung und Raumfahrt, 39 % von Verkehrsflugzeugen, 20 % von Geschäftsfliegern. Das verteilt die Abhängigkeit." },
-    { "icon": "users", "titel": "Breite Kundenbasis", "kurz": "Über 10.000 Kunden weltweit.", "text": "Mehr als 36.000 Beschäftigte beliefern Flugzeugbauer, Airlines und Streitkräfte. 2025 lag der Umsatz bei rund 17,4 Mrd. $." }
+    {
+      "icon": "loop",
+      "titel": "Geschäft nach der Lieferung",
+      "kurz": "46 % vom Umsatz aus Ersatzteilen.",
+      "text": "Ist die Technik eingebaut, folgen über Jahre Ersatzteile und Wartung. Im dritten Quartal 2026 brachte dieses Geschäft 2,1 von 4,6 Mrd. $ Umsatz."
+    },
+    {
+      "icon": "scale",
+      "titel": "Zivil und Militär",
+      "kurz": "Drei Abnehmerkreise.",
+      "text": "41 % vom Umsatz kommen aus Verteidigung und Raumfahrt, 39 % von Verkehrsflugzeugen, 20 % von Geschäftsfliegern. Das verteilt die Abhängigkeit."
+    },
+    {
+      "icon": "box",
+      "titel": "Voller Auftragsbestand",
+      "kurz": "19,3 Mrd. $ an Aufträgen.",
+      "text": "Ende des dritten Quartals 2026 lag der Auftragsbestand bei 19,3 Mrd. $, 12 % mehr als ein Jahr zuvor. Mehr als 36.000 Beschäftigte arbeiten daran."
+    }
   ],
   "risiken": [
-    { "icon": "clock", "titel": "Neu als eigene Firma", "kurz": "Seit 29. Juni 2026 eigenständig.", "text": "Honeywell Aerospace wurde 2026 vom Mutterkonzern abgespalten. Eigene Verwaltung, IT und Finanzierung müssen sich erst einspielen." },
-    { "icon": "bank", "titel": "Schulden aus der Abspaltung", "kurz": "Start mit eigenen Krediten.", "text": "Für die Abspaltung hat das Unternehmen Schulden aufgenommen. Es nennt diese Verschuldung selbst als Risiko für seinen Spielraum." },
-    { "icon": "factory", "titel": "Abhängig von Flugzeugbauern", "kurz": "Stockt die Fertigung, stockt der Absatz.", "text": "Liefern Flugzeugbauer weniger Maschinen aus oder fehlen Teile in der Lieferkette, verschiebt sich Umsatz. Militäraufträge hängen an Staatshaushalten." }
+    {
+      "icon": "clock",
+      "titel": "Neu als eigene Firma",
+      "kurz": "Seit 29. Juni 2026 eigenständig.",
+      "text": "Honeywell Aerospace wurde 2026 vom Mutterkonzern abgespalten. Eigene Verwaltung, IT und Finanzierung müssen sich erst einspielen."
+    },
+    {
+      "icon": "bank",
+      "titel": "Schulden aus der Abspaltung",
+      "kurz": "15,9 Mrd. $ langfristige Schulden.",
+      "text": "Zum 26.09.2026 standen 15,9 Mrd. $ langfristige Schulden in der Bilanz, Ende 2025 waren es 4 Mio. $. Die Schulden wurden für die Abspaltung aufgenommen."
+    },
+    {
+      "icon": "factory",
+      "titel": "Engpässe bei Zulieferern",
+      "kurz": "Fehlende Teile bremsen das Wachstum.",
+      "text": "Im dritten Quartal 2026 wuchs das Ersatzteilgeschäft nur um 2 %, weil wenige Zulieferer mechanische Bauteile nicht schnell genug liefern konnten."
+    }
   ],
   "quiz": {
     "frage": "Aus welchem Konzern wurde Honeywell Aerospace 2026 abgespalten?",
-    "optionen": ["Boeing", "Honeywell", "General Electric"],
+    "optionen": [
+      "Boeing",
+      "Honeywell",
+      "General Electric"
+    ],
     "richtig": 1,
     "text": "Aktionäre von Honeywell erhielten für je zwei Aktien eine Aktie von Honeywell Aerospace."
   },
   "belege": [
-    { "titel": "Honeywell Aerospace: Informationsschrift zur Abspaltung (SEC, Exhibit 99.1)", "url": "https://sec.gov/Archives/edgar/data/2089271/000162828026043193/exhibit991-informationstat.htm", "abgerufen": "2026-12-06" },
-    { "titel": "Honeywell Aerospace completes spin-off from Honeywell Technologies and begins trading on Nasdaq", "url": "https://honeywell.com/us/en/news/press-releases/2026/06/honeywell-aerospace-completes-spin-off-from-honeywell-technologies-and-begins-trading-on-nasdaq", "abgerufen": "2026-12-06" },
-    { "titel": "Honeywell Announces Filing of Form 10 Registration Statement for Planned Spin-Off of Honeywell Aerospace", "url": "https://www.honeywell.com/us/en/press/2026/03/honeywell-announces-filing-of-form-10-registration-statement-for-planned-spin-off-of-honeywell-aerospace", "abgerufen": "2026-12-06" }
+    {
+      "titel": "Honeywell Aerospace: Ergebnisse drittes Quartal 2026 (Pressemitteilung, 28.10.2026)",
+      "url": "https://investingnews.com/honeywell-aerospace-reports-third-quarter-results-updates-2026-outlook/",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Honeywell Aerospace: Quartalsbericht bis 26.09.2026 (SEC, Form 10-Q, Filing-Index)",
+      "url": "https://www.sec.gov/Archives/edgar/data/2089271/000208927126000032/",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Honeywell Aerospace: Informationsschrift zur Abspaltung (SEC, Exhibit 99.1)",
+      "url": "https://sec.gov/Archives/edgar/data/2089271/000162828026043193/exhibit991-informationstat.htm",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "Honeywell Aerospace completes spin-off from Honeywell Technologies and begins trading on Nasdaq",
+      "url": "https://honeywell.com/us/en/news/press-releases/2026/06/honeywell-aerospace-completes-spin-off-from-honeywell-technologies-and-begins-trading-on-nasdaq",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "Honeywell Announces Filing of Form 10 Registration Statement for Planned Spin-Off of Honeywell Aerospace",
+      "url": "https://www.honeywell.com/us/en/press/2026/03/honeywell-announces-filing-of-form-10-registration-statement-for-planned-spin-off-of-honeywell-aerospace",
+      "abgerufen": "2026-12-06"
+    }
   ]
 }

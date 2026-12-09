@@ -1,31 +1,77 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "GTN-A",
-  "stand": "2026-12-06",
+  "stand": "2026-12-09",
   "hook": "Fast die Hälfte des Umsatzes zahlen *Kabelanbieter*, nicht Werbekunden.",
   "satz": "Einer der größten Betreiber lokaler Fernsehsender in den USA, der an Werbung und an Gebühren der Kabel- und Streaminganbieter verdient.",
   "karte": "Lokalfernsehen in 114 US-Märkten",
   "bausteine": [
-    { "icon": "antenna", "name": "TV-Sender" },
-    { "icon": "mega", "name": "Werbung" },
-    { "icon": "film", "name": "Produktion" }
+    {
+      "icon": "antenna",
+      "name": "TV-Sender"
+    },
+    {
+      "icon": "mega",
+      "name": "Werbung"
+    },
+    {
+      "icon": "film",
+      "name": "Produktion"
+    }
   ],
   "segmente": {
     "gj": 2025,
     "einheit": "Mio. $",
     "items": [
-      { "name": "Rundfunk", "icon": "antenna", "umsatz": 2988, "gewinn": 513, "text": "Lokale TV-Sender, meist mit Netzwerken wie CBS, NBC, ABC oder FOX. 2.988 Mio. $ Umsatz, 513 Mio. $ Ergebnis." },
-      { "name": "Produktionsfirmen", "icon": "film", "umsatz": 107, "gewinn": -6, "text": "Raycom Sports, PowerNation Studios und Filmstudios in Atlanta. 107 Mio. $ Umsatz, 6 Mio. $ Verlust." }
+      {
+        "name": "Rundfunk",
+        "icon": "antenna",
+        "umsatz": 2988,
+        "gewinn": 513,
+        "text": "Lokale TV-Sender, meist mit Netzwerken wie CBS, NBC, ABC oder FOX. 2.988 Mio. $ Umsatz, 513 Mio. $ Ergebnis."
+      },
+      {
+        "name": "Produktionsfirmen",
+        "icon": "film",
+        "umsatz": 107,
+        "gewinn": -6,
+        "text": "Raycom Sports, PowerNation Studios und Filmstudios in Atlanta. 107 Mio. $ Umsatz, 6 Mio. $ Verlust."
+      }
     ]
   },
   "geldquellen": {
     "gj": 2025,
     "items": [
-      { "name": "Werbung", "icon": "mega", "anteil": 47, "text": "Lokale und landesweite Werbekunden zahlen für Sendezeit und digitale Werbung." },
-      { "name": "Einspeisegebühren", "icon": "loop", "anteil": 46, "text": "Kabel-, Satelliten- und Streaminganbieter zahlen für das Recht, die Sender zu zeigen." },
-      { "name": "Produktionsfirmen", "icon": "film", "anteil": 3, "text": "Sportproduktionen, TV-Formate und Studiovermietung." },
-      { "name": "Politische Werbung", "icon": "users", "anteil": 1, "text": "Wahlwerbung, im Jahr ohne große Wahl sehr gering." },
-      { "name": "Sonstiges", "icon": "dots", "anteil": 2, "text": "Weitere, kleinere Erlöse des Konzerns." }
+      {
+        "name": "Werbung",
+        "icon": "mega",
+        "anteil": 47,
+        "text": "Lokale und landesweite Werbekunden zahlen für Sendezeit und digitale Werbung."
+      },
+      {
+        "name": "Einspeisegebühren",
+        "icon": "loop",
+        "anteil": 46,
+        "text": "Kabel-, Satelliten- und Streaminganbieter zahlen für das Recht, die Sender zu zeigen."
+      },
+      {
+        "name": "Produktionsfirmen",
+        "icon": "film",
+        "anteil": 3,
+        "text": "Sportproduktionen, TV-Formate und Studiovermietung."
+      },
+      {
+        "name": "Politische Werbung",
+        "icon": "users",
+        "anteil": 1,
+        "text": "Wahlwerbung, im Jahr ohne große Wahl sehr gering."
+      },
+      {
+        "name": "Sonstiges",
+        "icon": "dots",
+        "anteil": 2,
+        "text": "Weitere, kleinere Erlöse des Konzerns."
+      }
     ]
   },
   "schaetzfrage": {
@@ -35,23 +81,76 @@
     "text": "2024 brachte Wahlwerbung 497 Mio. $ oder 14 % des Umsatzes, 2025 nur 42 Mio. $ oder 1 %."
   },
   "staerken": [
-    { "icon": "star", "titel": "Oft Marktführer", "kurz": "Nummer eins in 77 Märkten.", "text": "In 77 von 113 gemessenen Märkten hat Gray laut Nielsen den meistgesehenen Sender, in 97 Märkten den ersten oder zweiten." },
-    { "icon": "globe", "titel": "Große Reichweite", "kurz": "Rund 37 % der US-Haushalte.", "text": "Die Sender decken 114 Märkte ab und erreichen etwa 37 % aller US-Fernsehhaushalte." },
-    { "icon": "loop", "titel": "Feste Gebühren", "kurz": "46 % Umsatz aus Einspeisung.", "text": "Einspeisegebühren der Kabel- und Streaminganbieter brachten 2025 rund 1,43 Mrd. $ und hängen nicht von Wahljahren ab." }
+    {
+      "icon": "star",
+      "titel": "Oft Marktführer",
+      "kurz": "Nummer eins in 77 Märkten.",
+      "text": "In 77 von 113 gemessenen Märkten hat Gray laut Nielsen den meistgesehenen Sender, in 97 Märkten den ersten oder zweiten."
+    },
+    {
+      "icon": "globe",
+      "titel": "Große Reichweite",
+      "kurz": "Rund 37 % der US-Haushalte.",
+      "text": "Laut Jahresbericht 2025 deckten die Sender 114 Märkte ab und erreichten etwa 37 % aller US-Fernsehhaushalte. 2026 kamen weitere Sender durch Zukäufe hinzu."
+    },
+    {
+      "icon": "loop",
+      "titel": "Feste Gebühren",
+      "kurz": "46 % Umsatz aus Einspeisung.",
+      "text": "Einspeisegebühren der Kabel- und Streaminganbieter brachten 2025 rund 1,43 Mrd. $ und hängen nicht von Wahljahren ab."
+    }
   ],
   "risiken": [
-    { "icon": "bank", "titel": "Hohe Schulden", "kurz": "Rund 5,7 Mrd. $ Schulden.", "text": "Die langfristigen Schulden lagen 2025 bei etwa 5,7 Mrd. $. Die Zinskosten von 474 Mio. $ waren höher als das operative Ergebnis von 392 Mio. $." },
-    { "icon": "down", "titel": "Kabelkunden kündigen", "kurz": "Weniger klassische TV-Abos.", "text": "Viele Haushalte verzichten auf Kabelfernsehen oder verkleinern ihr Abo. Das kann die Einspeisegebühren und die Reichweite schmälern." },
-    { "icon": "cal", "titel": "Wahlzyklus", "kurz": "Umsatz schwankt mit Wahljahren.", "text": "Der Umsatz fiel 2025 um 15 % auf 3,1 Mrd. $, weil die Wahlwerbung aus dem Jahr 2024 fehlte." }
+    {
+      "icon": "bank",
+      "titel": "Hohe Schulden",
+      "kurz": "5.822 Mio. $ am 30.09.2026.",
+      "text": "Am 30.09.2026 schuldete Gray 5.822 Mio. $. In den neun Monaten 2026 fielen 352 Mio. $ Zinsen an. Im August ersetzte Gray Anleihen zu 10,5 % teils durch neue zu 7,5 %."
+    },
+    {
+      "icon": "down",
+      "titel": "Kabelkunden kündigen",
+      "kurz": "Weniger klassische TV-Abos.",
+      "text": "Viele Haushalte verzichten auf Kabelfernsehen oder verkleinern ihr Abo. Das kann die Einspeisegebühren und die Reichweite schmälern."
+    },
+    {
+      "icon": "cal",
+      "titel": "Abhängig vom Wahlkalender",
+      "kurz": "Wahlwerbung schwankt stark.",
+      "text": "Im dritten Quartal 2026 brachte Wahlwerbung 198 Mio. $ nach 8 Mio. $ ein Jahr zuvor; der Umsatz stieg um 30 % auf 972 Mio. $. In Jahren ohne große Wahl fällt sie weitgehend weg."
+    }
   ],
   "quiz": {
     "frage": "Wie viele Stimmen hat eine A-Aktie von Gray Media?",
-    "optionen": ["Eine", "Fünf", "Zehn"],
+    "optionen": [
+      "Eine",
+      "Fünf",
+      "Zehn"
+    ],
     "richtig": 2,
     "text": "Die Class-A-Aktie hat 10 Stimmen je Aktie, die Stammaktie eine. Bei der Dividende sind beide gleichgestellt."
   },
   "belege": [
-    { "titel": "Gray Media: Form 10-K für 2025 (Sparten, Erlösarten, Reichweite, Risiken)", "url": "https://www.sec.gov/Archives/edgar/data/43196/000143774926005803/gtn20251231_10k.htm", "abgerufen": "2026-12-06" },
-    { "titel": "Gray Media Reports Fourth Quarter Results Exceeding Guidance", "url": "https://www.globenewswire.com/news-release/2026/02/26/3245349/0/en/Gray-Media-Reports-Fourth-Quarter-Results-Exceeding-Guidance.html", "abgerufen": "2026-12-06" }
-  ]
+    {
+      "titel": "Gray Media: Ergebnisse drittes Quartal 2026 (Pressemitteilung, 06.11.2026)",
+      "url": "https://finviz.com/news/418214/gray-media-announces-third-quarter-financial-results",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Gray Media: Quartalsbericht drittes Quartal 2026 (Form 10-Q, SEC)",
+      "url": "https://www.sec.gov/Archives/edgar/data/43196/000143774926035462/",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Gray Media: Form 10-K für 2025 (Sparten, Erlösarten, Reichweite, Risiken)",
+      "url": "https://www.sec.gov/Archives/edgar/data/43196/000143774926005803/gtn20251231_10k.htm",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "Gray Media Reports Fourth Quarter Results Exceeding Guidance",
+      "url": "https://www.globenewswire.com/news-release/2026/02/26/3245349/0/en/Gray-Media-Reports-Fourth-Quarter-Results-Exceeding-Guidance.html",
+      "abgerufen": "2026-12-06"
+    }
+  ],
+  "datenstand": "2026-09-30"
 }
