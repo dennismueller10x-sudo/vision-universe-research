@@ -1,23 +1,58 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "MTDR",
-  "stand": "2026-12-06",
+  "stand": "2026-12-09",
+  "datenstand": "2026-09-30",
   "hook": "Ein Ölförderer, der nebenbei eine eigene *Gasfabrik* betreibt.",
   "satz": "Matador fördert Öl und Gas vor allem im Delaware-Becken in Texas und New Mexico und betreibt dazu eigene Leitungen und Gasanlagen.",
   "karte": "Ölförderer im Perm-Becken",
   "bausteine": [
-    { "icon": "drop", "name": "Ölförderung" },
-    { "icon": "bolt", "name": "Erdgas" },
-    { "icon": "truck", "name": "Leitungen" }
+    {
+      "icon": "drop",
+      "name": "Ölförderung"
+    },
+    {
+      "icon": "bolt",
+      "name": "Erdgas"
+    },
+    {
+      "icon": "truck",
+      "name": "Leitungen"
+    }
   ],
   "geldquellen": {
     "gj": 2025,
     "items": [
-      { "name": "Öl", "icon": "drop", "anteil": 77, "text": "43,7 Mio. Barrel Öl wurden 2025 gefördert. 2,84 Mrd. $ Umsatz." },
-      { "name": "Erdgas", "icon": "bolt", "anteil": 11, "text": "191,3 Mrd. Kubikfuß eigenes Erdgas. 0,40 Mrd. $ Umsatz." },
-      { "name": "Zugekauftes Gas", "icon": "loop", "anteil": 7, "text": "Gas, das Matador von Dritten bezieht und weiterliefert. 0,25 Mrd. $ Umsatz." },
-      { "name": "Leitungsdienste", "icon": "truck", "anteil": 4, "text": "Die Tochter San Mateo sammelt, verarbeitet und transportiert Gas, Öl und Wasser für Dritte." },
-      { "name": "Preisabsicherung", "icon": "shield", "anteil": 1, "text": "Gewinne aus Geschäften, die gegen fallende Öl- und Gaspreise absichern." }
+      {
+        "name": "Öl",
+        "icon": "drop",
+        "anteil": 77,
+        "text": "43,7 Mio. Barrel Öl wurden 2025 gefördert. 2,84 Mrd. $ Umsatz."
+      },
+      {
+        "name": "Erdgas",
+        "icon": "bolt",
+        "anteil": 11,
+        "text": "191,3 Mrd. Kubikfuß eigenes Erdgas. 0,40 Mrd. $ Umsatz."
+      },
+      {
+        "name": "Zugekauftes Gas",
+        "icon": "loop",
+        "anteil": 7,
+        "text": "Gas, das Matador von Dritten bezieht und weiterliefert. 0,25 Mrd. $ Umsatz."
+      },
+      {
+        "name": "Leitungsdienste",
+        "icon": "truck",
+        "anteil": 4,
+        "text": "Die Tochter San Mateo sammelt, verarbeitet und transportiert Gas, Öl und Wasser für Dritte."
+      },
+      {
+        "name": "Preisabsicherung",
+        "icon": "shield",
+        "anteil": 1,
+        "text": "Gewinne aus Geschäften, die gegen fallende Öl- und Gaspreise absichern."
+      }
     ]
   },
   "schaetzfrage": {
@@ -27,23 +62,80 @@
     "text": "Öl brachte 2,84 von 3,70 Mrd. $ Umsatz. Gas ist je Einheit deutlich billiger als Öl."
   },
   "staerken": [
-    { "icon": "up", "titel": "Rekordförderung 2025", "kurz": "207.070 Barrel Öläquivalent pro Tag.", "text": "Die tägliche Förderung stieg 2025 um 21 %, auch dank der Übernahme von Ameredev. Gefördert wurde so viel Öl und Gas wie nie zuvor." },
-    { "icon": "pin", "titel": "Viele Bohrplätze in Reserve", "kurz": "5.295 mögliche Bohrstellen.", "text": "Im Delaware-Becken hat Matador 5.295 Stellen für künftige Bohrungen ermittelt. Die nachgewiesenen Reserven stiegen auf 662 Mio. Barrel Öläquivalent." },
-    { "icon": "factory", "titel": "Eigene Infrastruktur", "kurz": "Gasanlage mit 720 Mio. Kubikfuß/Tag.", "text": "Die Tochter San Mateo, zu 51 % im Besitz von Matador, verarbeitet Gas und transportiert Öl und Wasser, auch gegen Gebühr für andere Förderer." }
+    {
+      "icon": "up",
+      "titel": "Förderung wächst weiter",
+      "kurz": "230.470 Barrel Öläquivalent pro Tag.",
+      "text": "Im dritten Quartal 2026 förderte Matador 10 % mehr als ein Jahr zuvor. 2025 waren es im Schnitt 207.070 Barrel Öläquivalent pro Tag, auch dank der Übernahme von Ameredev."
+    },
+    {
+      "icon": "pin",
+      "titel": "Viele Bohrplätze in Reserve",
+      "kurz": "5.295 mögliche Bohrstellen.",
+      "text": "Im Delaware-Becken hat Matador 5.295 Stellen für künftige Bohrungen ermittelt. Am 1. Oktober 2026 kam Paloma Permian mit Förderflächen in New Mexico für rund 1,26 Mrd. $ dazu."
+    },
+    {
+      "icon": "factory",
+      "titel": "Eigene Infrastruktur",
+      "kurz": "Gasanlagen mit 720 Mio. Kubikfuß/Tag.",
+      "text": "Die Tochter San Mateo, zu 51 % im Besitz von Matador, verarbeitet und transportiert Gas, Öl und Wasser, auch für andere. Ende Juli 2026 kaufte sie Cardinal Midstream für 761 Mio. $."
+    }
   ],
   "risiken": [
-    { "icon": "down", "titel": "Abhängig vom Ölpreis", "kurz": "77 % des Umsatzes aus Öl.", "text": "Fällt der Ölpreis, sinken Umsatz und Gewinn sofort. Auch Bohrpläne und Investitionen hängen davon ab." },
-    { "icon": "pin", "titel": "Alles in einer Region", "kurz": "99 % der Reserven im Delaware-Becken.", "text": "Probleme in diesem einen Gebiet, etwa neue Auflagen, Engpässe bei Leitungen oder Unwetter, treffen fast das ganze Geschäft." },
-    { "icon": "truck", "titel": "Engpässe beim Abtransport", "kurz": "Gas muss aus der Region heraus.", "text": "Reicht die Leitungskapazität nicht, fallen die erzielbaren Gaspreise. Matador hat deshalb Platz in einer neuen Pipeline nach Osttexas gebucht." }
+    {
+      "icon": "down",
+      "titel": "Abhängig vom Ölpreis",
+      "kurz": "77 % des Umsatzes aus Öl.",
+      "text": "Fällt der Ölpreis, sinken Umsatz und Gewinn sofort. Auch Bohrpläne und Investitionen hängen davon ab."
+    },
+    {
+      "icon": "pin",
+      "titel": "Alles in einer Region",
+      "kurz": "99 % der Reserven im Delaware-Becken.",
+      "text": "Probleme in diesem Gebiet treffen fast das ganze Geschäft. Wegen knapper Leitungen lag der erzielte Gaspreis im zweiten Quartal 2026 unter null. Seit September 2026 hilft eine neue Leitung."
+    },
+    {
+      "icon": "bank",
+      "titel": "Mehr Schulden nach Zukäufen",
+      "kurz": "5,0 Mrd. $ Schulden Ende September 2026.",
+      "text": "Die Zukäufe von 2026 wurden vor allem mit Krediten bezahlt. Nach dem Kauf von Paloma lagen allein die Schulden aus der Kreditlinie Anfang November 2026 bei 2,25 Mrd. $."
+    }
   ],
   "quiz": {
     "frage": "In welchem Gebiet liegen 99 % von Matadors nachgewiesenen Reserven?",
-    "optionen": ["Delaware-Becken", "Golf von Mexiko", "Alaska"],
+    "optionen": [
+      "Delaware-Becken",
+      "Golf von Mexiko",
+      "Alaska"
+    ],
     "richtig": 0,
     "text": "Das Delaware-Becken ist der westliche Teil des Perm-Beckens in Texas und New Mexico."
   },
   "belege": [
-    { "titel": "Matador Resources: Jahresbericht Form 10-K 2025 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1520006/000152000626000002/mtdr-20251231.htm", "abgerufen": "2026-12-06" },
-    { "titel": "SEC EDGAR: Einreichungen von Matador Resources", "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1520006&type=10-K", "abgerufen": "2026-12-06" }
+    {
+      "titel": "Matador Resources: Jahresbericht Form 10-K 2025 (SEC)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1520006/000152000626000002/mtdr-20251231.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Matador Resources: Ergebnisse viertes Quartal und Gesamtjahr 2025 (SEC 8-K, Exhibit 99.1)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1520006/000162828026011137/a20251231mtdr8ker-ex991.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Matador Resources: Quartalsbericht Form 10-Q drittes Quartal 2026 (SEC)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1520006/000152000626000058/mtdr-20260930.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Matador Resources: Ergebnisse drittes Quartal 2026 (SEC 8-K, Exhibit 99.1)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1520006/000152000626000055/a20260930mtdr8ker-ex991.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Matador Resources: Abschluss der Übernahme von Paloma Permian (SEC 8-K, 01.10.2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1520006/000152000626000050/mtdr-20261001.htm",
+      "abgerufen": "2026-12-09"
+    }
   ]
 }

@@ -1,23 +1,57 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "WFRD",
-  "stand": "2026-12-06",
-  "hook": "Ein Ölfeld-Ausrüster, der 85 % seines Geschäfts *außerhalb* der USA macht.",
-  "satz": "Ein Ölfeld-Dienstleister, der Öl- und Gaskonzernen Technik und Personal fürs Bohren, den Ausbau und die Förderung von Quellen liefert.",
+  "stand": "2026-12-09",
+  "datenstand": "2026-09-30",
+  "hook": "Ein Ölfeld-Ausrüster, der rund 85 % seines Umsatzes *außerhalb* der USA macht.",
+  "satz": "Ein Ölfeld-Dienstleister aus Houston, der Öl- und Gaskonzernen Technik und Personal fürs Bohren, den Ausbau und die Förderung von Quellen liefert.",
   "karte": "Ölfeld-Dienstleister in 75 Ländern",
   "bausteine": [
-    { "icon": "gear", "name": "Bohren" },
-    { "icon": "factory", "name": "Bohrlochausbau" },
-    { "icon": "drop", "name": "Förderung" }
+    {
+      "icon": "gear",
+      "name": "Bohren"
+    },
+    {
+      "icon": "factory",
+      "name": "Bohrlochausbau"
+    },
+    {
+      "icon": "drop",
+      "name": "Förderung"
+    }
   ],
   "segmente": {
     "gj": 2025,
     "einheit": "Mio. $",
     "items": [
-      { "name": "Bohren & Messen", "icon": "gear", "umsatz": 1371, "gewinn": 309, "text": "Bohrtechnik und Messungen im Bohrloch. 1.371 Mio. $ Umsatz, 309 Mio. $ bereinigtes Sparten-EBITDA." },
-      { "name": "Bohrlochbau", "icon": "factory", "umsatz": 1875, "gewinn": 515, "text": "Verrohrung und Ausbau neuer Quellen. 1.875 Mio. $ Umsatz, 515 Mio. $ bereinigtes Sparten-EBITDA." },
-      { "name": "Förderung & Wartung", "icon": "drop", "umsatz": 1340, "gewinn": 257, "text": "Pumpen und Eingriffe an fördernden Quellen. 1.340 Mio. $ Umsatz, 257 Mio. $ bereinigtes Sparten-EBITDA." },
-      { "name": "Sonstiges", "icon": "dots", "umsatz": 332, "gewinn": 42, "text": "Übrige Geschäfte außerhalb der drei Sparten. 332 Mio. $ Umsatz, 42 Mio. $ Ergebnis." }
+      {
+        "name": "Bohren & Messen",
+        "icon": "gear",
+        "umsatz": 1371,
+        "gewinn": 309,
+        "text": "Bohrtechnik und Messungen im Bohrloch. 1.371 Mio. $ Umsatz, 309 Mio. $ bereinigtes Sparten-EBITDA."
+      },
+      {
+        "name": "Bohrlochbau",
+        "icon": "factory",
+        "umsatz": 1875,
+        "gewinn": 515,
+        "text": "Verrohrung und Ausbau neuer Quellen. 1.875 Mio. $ Umsatz, 515 Mio. $ bereinigtes Sparten-EBITDA."
+      },
+      {
+        "name": "Förderung & Wartung",
+        "icon": "drop",
+        "umsatz": 1340,
+        "gewinn": 257,
+        "text": "Pumpen und Eingriffe an fördernden Quellen. 1.340 Mio. $ Umsatz, 257 Mio. $ bereinigtes Sparten-EBITDA."
+      },
+      {
+        "name": "Sonstiges",
+        "icon": "dots",
+        "umsatz": 332,
+        "gewinn": 42,
+        "text": "Übrige Geschäfte außerhalb der drei Sparten. 332 Mio. $ Umsatz, 42 Mio. $ Ergebnis."
+      }
     ]
   },
   "schaetzfrage": {
@@ -27,23 +61,80 @@
     "text": "Rund 7 % des Umsatzes stammten 2025 aus Russland, nach etwa 5 % im Jahr 2024."
   },
   "staerken": [
-    { "icon": "globe", "titel": "Weltweit vor Ort", "kurz": "Rund 75 Länder, 305 Standorte.", "text": "Fertigung, Forschung, Service und Schulung sind über viele Förderregionen verteilt. Nur 15 % des Umsatzes kamen 2025 aus den USA." },
-    { "icon": "loop", "titel": "Ganzer Lebenszyklus", "kurz": "Vom Bohren bis zur Förderung.", "text": "Die drei Sparten decken Bohren, Ausbau und den späteren Betrieb einer Quelle ab. Kunden können vieles bei einem Anbieter einkaufen." },
-    { "icon": "pct", "titel": "Ertragsstarke Kernsparte", "kurz": "Bohrlochbau mit 515 Mio. $ EBITDA.", "text": "Die größte Sparte erzielte 2025 ein bereinigtes EBITDA von 515 Mio. $ auf 1.875 Mio. $ Umsatz, also gut 27 Cent je Dollar." }
+    {
+      "icon": "globe",
+      "titel": "Weltweit vor Ort",
+      "kurz": "Rund 75 Länder, 305 Standorte.",
+      "text": "Fertigung, Forschung, Service und Schulung sind über viele Förderregionen verteilt. Nur 15 % des Umsatzes kamen 2025 aus den USA."
+    },
+    {
+      "icon": "loop",
+      "titel": "Ganzer Lebenszyklus",
+      "kurz": "Vom Bohren bis zur Förderung.",
+      "text": "Die drei Sparten decken Bohren, Ausbau und Betrieb einer Quelle ab. Im September 2026 kam der Komplettierungs-Spezialist NCS Multistage per Übernahme hinzu."
+    },
+    {
+      "icon": "pct",
+      "titel": "Ertragsstarke Kernsparte",
+      "kurz": "Bohrlochbau mit 515 Mio. $ EBITDA.",
+      "text": "Die größte Sparte erzielte 2025 ein bereinigtes EBITDA von 515 Mio. $ auf 1.875 Mio. $ Umsatz, also gut 27 Cent je Dollar."
+    }
   ],
   "risiken": [
-    { "icon": "drop", "titel": "Abhängig vom Ölmarkt", "kurz": "Kunden sparen bei niedrigen Preisen.", "text": "Die Nachfrage hängt an den Budgets der Öl- und Gasfirmen und damit an Ölpreis und Förderpolitik der OPEC+." },
-    { "icon": "scale", "titel": "Geschäft in Russland", "kurz": "Rund 7 % vom Umsatz, Sanktionen.", "text": "Weatherford ist weiter in Russland tätig. Sanktionen der EU, Großbritanniens oder der USA können dieses Geschäft einschränken." },
-    { "icon": "down", "titel": "Umsatz gesunken", "kurz": "Von 5,51 auf 4,92 Mrd. $.", "text": "2025 ging der Umsatz um rund 11 % zurück. Alle drei Kernsparten setzten weniger um als im Jahr davor." }
+    {
+      "icon": "drop",
+      "titel": "Abhängig vom Ölmarkt",
+      "kurz": "Kunden sparen bei niedrigen Preisen.",
+      "text": "Die Nachfrage hängt an den Budgets der Öl- und Gasfirmen und damit an Ölpreis und Förderpolitik der OPEC+."
+    },
+    {
+      "icon": "scale",
+      "titel": "Geschäft in Russland",
+      "kurz": "Rund 7 % vom Umsatz, Sanktionen.",
+      "text": "Weatherford ist weiter in Russland tätig. Sanktionen der EU, Großbritanniens oder der USA können dieses Geschäft einschränken."
+    },
+    {
+      "icon": "down",
+      "titel": "Umsatz gesunken",
+      "kurz": "Neun Monate 2026: 3,40 Mrd. $.",
+      "text": "2025 fiel der Umsatz von 5,51 auf 4,92 Mrd. $. In den ersten neun Monaten 2026 lag er mit 3,40 Mrd. $ rund 6 % unter dem Vorjahreszeitraum."
+    }
   ],
   "quiz": {
-    "frage": "Welche Sparte brachte 2025 den meisten Umsatz?",
-    "optionen": ["Bohren & Messen", "Bohrlochbau", "Förderung & Wartung"],
+    "frage": "Wo ist Weatherford seit November 2026 rechtlich zu Hause?",
+    "optionen": [
+      "Irland",
+      "Delaware (USA)",
+      "Schweiz"
+    ],
     "richtig": 1,
-    "text": "Bohrlochbau und Komplettierung brachte 1.875 Mio. $ von 4.918 Mio. $ Umsatz, gut 38 %."
+    "text": "Am 13.11.2026 zog die Muttergesellschaft von Irland nach Delaware um. Das Kürzel WFRD an der Nasdaq blieb gleich."
   },
   "belege": [
-    { "titel": "Weatherford International: Jahresbericht 2025 (Form 10-K, Sparten, Länder, Risiken)", "url": "https://www.sec.gov/Archives/edgar/data/1603923/000160392326000014/wfrd-20251231.htm", "abgerufen": "2026-12-06" },
-    { "titel": "Weatherford International: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung)", "url": "https://www.sec.gov/Archives/edgar/data/1603923/000160392326000011/a2025-q4ex991earningsrelea.htm", "abgerufen": "2026-12-06" }
+    {
+      "titel": "Weatherford International: Jahresbericht 2025 (Form 10-K, Sparten, Länder, Risiken)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1603923/000160392326000014/wfrd-20251231.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Weatherford International: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1603923/000160392326000011/a2025-q4ex991earningsrelea.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Weatherford International: Quartalsbericht Form 10-Q zum 30.09.2026 (Sparten, Regionen, Schulden)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1603923/000160392326000122/wfrd-20260930.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Weatherford International Corp: Form 8-K12B vom 13.11.2026 (Umzug von Irland nach Delaware)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1603923/000160392326000135/wft-20261113.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Weatherford: Mitteilung zur Übernahme von NCS Multistage (01.06.2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1603923/000160392326000054/pressrelease-neverland_fin.htm",
+      "abgerufen": "2026-12-09"
+    }
   ]
 }

@@ -1,23 +1,58 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "GBCI",
-  "stand": "2026-12-06",
+  "stand": "2026-12-09",
+  "datenstand": "2026-09-30",
   "hook": "Eine Bank, die unter *18* verschiedenen Namen auftritt.",
   "satz": "Eine Regionalbank aus Montana mit 18 eigenständigen Bankmarken in neun Bundesstaaten im Westen der USA und in Texas.",
   "karte": "Regionalbank aus Montana",
   "bausteine": [
-    { "icon": "bank", "name": "Kredite" },
-    { "icon": "wallet", "name": "Einlagen" },
-    { "icon": "pin", "name": "Filialen" }
+    {
+      "icon": "bank",
+      "name": "Kredite"
+    },
+    {
+      "icon": "wallet",
+      "name": "Einlagen"
+    },
+    {
+      "icon": "pin",
+      "name": "Filialen"
+    }
   ],
   "geldquellen": {
     "gj": 2025,
     "items": [
-      { "name": "Zinsüberschuss", "icon": "pct", "anteil": 86, "text": "Zinsen aus Krediten und Wertpapieren minus Zinsen für Einlagen: 889,0 Mio. $." },
-      { "name": "Kontogebühren", "icon": "card", "anteil": 8, "text": "Gebühren für Konten, Karten und andere Bankdienste: 85,1 Mio. $." },
-      { "name": "Kreditgebühren", "icon": "key", "anteil": 2, "text": "Bearbeitungs- und sonstige Gebühren rund um Kredite: 20,4 Mio. $." },
-      { "name": "Verkauf von Krediten", "icon": "home", "anteil": 2, "text": "Gewinne aus dem Weiterverkauf vergebener Kredite, vor allem Baufinanzierungen: 18,2 Mio. $." },
-      { "name": "Sonstiges", "icon": "dots", "anteil": 2, "text": "Übrige Erträge: 17,7 Mio. $." }
+      {
+        "name": "Zinsüberschuss",
+        "icon": "pct",
+        "anteil": 86,
+        "text": "Zinsen aus Krediten und Wertpapieren minus Zinsen für Einlagen: 889,0 Mio. $."
+      },
+      {
+        "name": "Kontogebühren",
+        "icon": "card",
+        "anteil": 8,
+        "text": "Gebühren für Konten, Karten und andere Bankdienste: 85,1 Mio. $."
+      },
+      {
+        "name": "Kreditgebühren",
+        "icon": "key",
+        "anteil": 2,
+        "text": "Bearbeitungs- und sonstige Gebühren rund um Kredite: 20,4 Mio. $."
+      },
+      {
+        "name": "Verkauf von Krediten",
+        "icon": "home",
+        "anteil": 2,
+        "text": "Gewinne aus dem Weiterverkauf vergebener Kredite, vor allem Baufinanzierungen: 18,2 Mio. $."
+      },
+      {
+        "name": "Sonstiges",
+        "icon": "dots",
+        "anteil": 2,
+        "text": "Übrige Erträge: 17,7 Mio. $."
+      }
     ]
   },
   "schaetzfrage": {
@@ -27,23 +62,80 @@
     "text": "Ende 2025 entfielen 13,6 Mrd. $ der Kredite auf Gewerbeimmobilien, das sind 65 % des Kreditbuchs."
   },
   "staerken": [
-    { "icon": "users", "titel": "Örtliche Bankmarken", "kurz": "18 Banken mit eigenem Namen.", "text": "Jede Division hat eigenen Namen, eigenes Management und örtliche Beiräte. Zentral gebündelt sind Wertpapiere, Refinanzierung und Verwaltung." },
-    { "icon": "wallet", "titel": "Viele zinsfreie Einlagen", "kurz": "30 % ohne Zinsen.", "text": "Ende 2025 waren 7,3 Mrd. $ der 24,6 Mrd. $ Einlagen unverzinst. Das senkt die Kosten der Refinanzierung." },
-    { "icon": "up", "titel": "Wachstum durch Zukäufe", "kurz": "2025 zwei Banken übernommen.", "text": "Mit Bank of Idaho und Guaranty Bank & Trust aus Texas kamen 2025 zusammen 4,7 Mrd. $ Bilanzsumme hinzu. Der Gewinn stieg um 26 % auf 239 Mio. $." }
+    {
+      "icon": "users",
+      "titel": "Örtliche Bankmarken",
+      "kurz": "18 Banken mit eigenem Namen.",
+      "text": "Jede Division hat eigenen Namen, eigenes Management und örtliche Beiräte. Zentral gebündelt sind Wertpapiere, Refinanzierung und Verwaltung."
+    },
+    {
+      "icon": "wallet",
+      "titel": "Viele zinsfreie Einlagen",
+      "kurz": "30 % ohne Zinsen.",
+      "text": "Ende September 2026 waren 7,7 Mrd. $ der 25,3 Mrd. $ Einlagen unverzinst. Das senkt die Kosten der Refinanzierung."
+    },
+    {
+      "icon": "up",
+      "titel": "Wachstum durch Zukäufe",
+      "kurz": "2025 zwei Banken übernommen.",
+      "text": "2025 kamen Bank of Idaho und Guaranty Bank & Trust aus Texas hinzu. In den ersten neun Monaten 2026 verdiente Glacier 284,6 Mio. $, mehr als im ganzen Jahr 2025."
+    }
   ],
   "risiken": [
-    { "icon": "building", "titel": "Viel Gewerbeimmobilien", "kurz": "65 % der Kredite.", "text": "Kredite für Gewerbeimmobilien, Projektentwicklung und Firmen gelten laut Jahresbericht als riskanter als Kredite für Eigenheime." },
-    { "icon": "pin", "titel": "Regionale Bindung", "kurz": "Kunden in neun Bundesstaaten.", "text": "Fast alle Kredite gehen an Kunden in Montana, Idaho, Utah, Washington, Wyoming, Colorado, Arizona, Nevada und Texas. Eine Flaute dort trifft die Bank direkt." },
-    { "icon": "pct", "titel": "Abhängig vom Zins", "kurz": "86 % der Erträge aus Zinsen.", "text": "Ändern sich die Zinsen für Kredite und Einlagen unterschiedlich schnell, schwankt der Zinsüberschuss, die wichtigste Ertragsquelle." }
+    {
+      "icon": "building",
+      "titel": "Viel Gewerbeimmobilien",
+      "kurz": "65 % der Kredite.",
+      "text": "Kredite für Gewerbeimmobilien, Projektentwicklung und Firmen gelten laut Jahresbericht als riskanter als Kredite für Eigenheime."
+    },
+    {
+      "icon": "pin",
+      "titel": "Regionale Bindung",
+      "kurz": "Kunden in neun Bundesstaaten.",
+      "text": "Fast alle Kredite gehen an Kunden in Montana, Idaho, Utah, Washington, Wyoming, Colorado, Arizona, Nevada und Texas. Eine Flaute dort trifft die Bank direkt."
+    },
+    {
+      "icon": "pct",
+      "titel": "Abhängig vom Zins",
+      "kurz": "86 % der Erträge aus Zinsen.",
+      "text": "Ändern sich die Zinsen für Kredite und Einlagen unterschiedlich schnell, schwankt der Zinsüberschuss. 2025 lag er bei 889,0 Mio. $, die wichtigste Ertragsquelle."
+    }
   ],
   "quiz": {
     "frage": "Wo hat Glacier Bancorp seinen Hauptsitz?",
-    "optionen": ["New York", "Kalispell, Montana", "Dallas, Texas"],
+    "optionen": [
+      "New York",
+      "Kalispell, Montana",
+      "Dallas, Texas"
+    ],
     "richtig": 1,
     "text": "Die Bank sitzt in Kalispell, Montana, und hat 281 Standorte in 108 Landkreisen."
   },
   "belege": [
-    { "titel": "Glacier Bancorp: Jahresbericht Form 10-K 2025 (Ertragsübersicht, Kredite, Einlagen, Risiken)", "url": "https://www.sec.gov/Archives/edgar/data/868671/000086867126000023/gbci-20251231.htm", "abgerufen": "2026-12-06" },
-    { "titel": "Glacier Bancorp: Ergebnis-Mitteilung viertes Quartal und Gesamtjahr 2025 (Form 8-K, Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/868671/000086867126000003/gbci-12312025xex991.htm", "abgerufen": "2026-12-06" }
+    {
+      "titel": "Glacier Bancorp: Jahresbericht Form 10-K 2025 (Ertragsübersicht, Kredite, Einlagen, Risiken)",
+      "url": "https://www.sec.gov/Archives/edgar/data/868671/000086867126000023/gbci-20251231.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Glacier Bancorp: Ergebnis-Mitteilung viertes Quartal und Gesamtjahr 2025 (Form 8-K, Anlage 99.1)",
+      "url": "https://www.sec.gov/Archives/edgar/data/868671/000086867126000003/gbci-12312025xex991.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Glacier Bancorp: Quartalsbericht Form 10-Q zum 30.09.2026 (Kredite, Einlagen, Gewinn)",
+      "url": "https://www.sec.gov/Archives/edgar/data/868671/000086867126000082/gbci-20260930.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Glacier Bancorp: Form 8-K vom 29.10.2026 (Aktienrückkauf bis 200 Mio. $)",
+      "url": "https://www.sec.gov/Archives/edgar/data/868671/000086867126000078/gbci-20261029.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Glacier Bancorp: Form 8-K vom 31.08.2026 (Nachfolge im Finanzvorstand)",
+      "url": "https://www.sec.gov/Archives/edgar/data/868671/000086867126000071/gbci-20260827.htm",
+      "abgerufen": "2026-12-09"
+    }
   ]
 }
