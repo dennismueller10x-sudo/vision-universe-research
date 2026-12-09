@@ -1,42 +1,22 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "AA",
-  "stand": "2026-12-06",
+  "stand": "2026-12-09",
+  "datenstand": "2026-09-30",
   "hook": "Vom roten *Gestein* bis zum fertigen Aluminiumbarren: alles aus einer Hand.",
   "satz": "Ein US-Konzern, der Bauxit abbaut, daraus Tonerde raffiniert und in eigenen Hütten Aluminium herstellt.",
   "karte": "Aluminium von der Mine an",
   "bausteine": [
-    {
-      "icon": "gem",
-      "name": "Bauxit"
-    },
-    {
-      "icon": "factory",
-      "name": "Tonerde"
-    },
-    {
-      "icon": "box",
-      "name": "Aluminium"
-    }
+    { "icon": "gem", "name": "Bauxit" },
+    { "icon": "factory", "name": "Tonerde" },
+    { "icon": "box", "name": "Aluminium" }
   ],
   "segmente": {
     "gj": 2025,
     "einheit": "Mio. $",
     "items": [
-      {
-        "name": "Alumina",
-        "icon": "factory",
-        "umsatz": 4447,
-        "gewinn": 901,
-        "text": "Bauxit und Tonerde an fremde Kunden: 4.447 Mio. $ Umsatz, 901 Mio. $ bereinigtes Sparten-EBITDA."
-      },
-      {
-        "name": "Aluminum",
-        "icon": "box",
-        "umsatz": 8359,
-        "gewinn": 1058,
-        "text": "Aluminium aus eigenen Hütten an fremde Kunden: 8.359 Mio. $ Umsatz, 1.058 Mio. $ bereinigtes Sparten-EBITDA."
-      }
+      { "name": "Alumina", "icon": "factory", "umsatz": 4447, "gewinn": 901, "text": "Bauxit und Tonerde an fremde Kunden: 4.447 Mio. $ Umsatz, 901 Mio. $ bereinigtes Sparten-EBITDA." },
+      { "name": "Aluminum", "icon": "box", "umsatz": 8359, "gewinn": 1058, "text": "Aluminium aus eigenen Hütten an fremde Kunden: 8.359 Mio. $ Umsatz, 1.058 Mio. $ bereinigtes Sparten-EBITDA." }
     ]
   },
   "schaetzfrage": {
@@ -46,65 +26,27 @@
     "text": "Von 636 $ auf 341 $ je Tonne, also um 46 %. Aluminium wurde im selben Zeitraum teurer."
   },
   "staerken": [
-    {
-      "icon": "loop",
-      "titel": "Ganze Kette im Haus",
-      "kurz": "Mine, Raffinerie und Hütte.",
-      "text": "Alcoa baut Bauxit selbst ab, macht daraus Tonerde und schmilzt sie zu Aluminium. 2025 lieferte die Tonerde-Sparte 4,5 Mio. Tonnen an die eigenen Hütten."
-    },
-    {
-      "icon": "up",
-      "titel": "Mehr Hütten wieder in Betrieb",
-      "kurz": "Aluminiumproduktion +5 %.",
-      "text": "2025 stieg die Aluminiumproduktion um 5 %, weil Kapazität in Brasilien, Spanien und Norwegen wieder angefahren wurde."
-    },
-    {
-      "icon": "dollar",
-      "titel": "Höhere Aluminiumpreise",
-      "kurz": "3.376 $ je Tonne im Schnitt.",
-      "text": "Der erzielte Durchschnittspreis je Tonne Aluminium stieg 2025 von 2.841 $ auf 3.376 $. Der Umsatz wuchs um 8 % auf 12,8 Mrd. $."
-    }
+    { "icon": "loop", "titel": "Ganze Kette im Haus", "kurz": "Mine, Raffinerie und Hütte.", "text": "Alcoa baut Bauxit selbst ab, macht daraus Tonerde und schmilzt sie zu Aluminium. 2025 lieferte die Tonerde-Sparte 4,5 Mio. Tonnen an die eigenen Hütten." },
+    { "icon": "up", "titel": "Mehr Hütten wieder in Betrieb", "kurz": "Neustart in Brasilien fertig.", "text": "2025 stieg die Aluminiumproduktion um 5 %. Im dritten Quartal 2026 schloss Alcoa den Neustart der Hütte Alumar in Brasilien ab." },
+    { "icon": "dollar", "titel": "Höhere Aluminiumpreise", "kurz": "3.376 $ je Tonne im Schnitt.", "text": "Der erzielte Preis je Tonne Aluminium stieg 2025 von 2.841 $ auf 3.376 $. Von Januar bis September 2026 verdiente Alcoa 1,32 Mrd. $ bei 10,9 Mrd. $ Umsatz." }
   ],
   "risiken": [
-    {
-      "icon": "chart",
-      "titel": "Rohstoffpreise schwanken",
-      "kurz": "Tonerde verlor viel an Wert.",
-      "text": "Tonerde und Aluminium sind Rohstoffe mit Weltmarktpreis. Das bereinigte Sparten-EBITDA der Tonerde sank vom 1. auf das 4. Quartal 2025 von 664 auf 31 Mio. $."
-    },
-    {
-      "icon": "globe",
-      "titel": "Zölle auf Importe",
-      "kurz": "Eingeführtes Metall wird teurer.",
-      "text": "Alcoa nennt höhere Zollkosten auf eingeführtes Aluminium als Belastung im Jahr 2025."
-    },
-    {
-      "icon": "bolt",
-      "titel": "Hoher Strombedarf",
-      "kurz": "Hütten brauchen viel Energie.",
-      "text": "Aluminiumhütten verbrauchen sehr viel Strom. Steigende Energiepreise oder Ausfälle treffen die Kosten direkt."
-    }
+    { "icon": "chart", "titel": "Rohstoffpreise schwanken", "kurz": "Tonerde verlor viel an Wert.", "text": "Tonerde und Aluminium sind Rohstoffe mit Weltmarktpreis. Das bereinigte Sparten-EBITDA der Tonerde sank vom 1. auf das 4. Quartal 2025 von 664 auf 31 Mio. $." },
+    { "icon": "cart", "titel": "Großer Zukauf", "kurz": "South32-Anlagen für 4,1 Mrd. $.", "text": "Am 30.06.2026 vereinbarte Alcoa den Kauf von Bauxit-, Tonerde- und Aluminiumanlagen von South32: 3,1 Mrd. $ bar plus rund 17 Mio. neue Aktien. Abschluss erwartet im ersten Halbjahr 2027." },
+    { "icon": "bolt", "titel": "Hoher Strombedarf", "kurz": "Hütten brauchen viel Energie.", "text": "Aluminiumhütten verbrauchen sehr viel Strom. Steigende Energiepreise oder Ausfälle treffen die Kosten direkt." }
   ],
   "quiz": {
     "frage": "Welche Sparte brachte 2025 den meisten Umsatz?",
-    "optionen": [
-      "Alumina",
-      "Aluminum",
-      "Bauxit-Verkauf"
-    ],
+    "optionen": ["Alumina", "Aluminum", "Bauxit-Verkauf"],
     "richtig": 1,
     "text": "Aluminium brachte 8,4 von 12,8 Mrd. $ Umsatz, also etwa zwei Drittel."
   },
   "belege": [
-    {
-      "titel": "Alcoa: Finanzergebnisse 4. Quartal 2025 mit Sparten-Tabelle (PDF)",
-      "url": "https://s29.q4cdn.com/844074237/files/doc_news/2026/Jan/4Q25_Alcoa-Financial-Results.pdf",
-      "abgerufen": "2026-12-06"
-    },
-    {
-      "titel": "Alcoa Corporation Reports Fourth Quarter and Full Year 2025 Results (Business Wire)",
-      "url": "https://www.businesswire.com/news/home/20260117526434/en/Alcoa-Corporation-Reports-Fourth-Quarter-and-Full-Year-2025-Results/",
-      "abgerufen": "2026-12-06"
-    }
+    { "titel": "Alcoa: Finanzergebnisse 4. Quartal 2025 mit Sparten-Tabelle (PDF)", "url": "https://s29.q4cdn.com/844074237/files/doc_news/2026/Jan/4Q25_Alcoa-Financial-Results.pdf", "abgerufen": "2026-12-06" },
+    { "titel": "Alcoa Corporation Reports Fourth Quarter and Full Year 2025 Results (Business Wire)", "url": "https://www.businesswire.com/news/home/20260117526434/en/Alcoa-Corporation-Reports-Fourth-Quarter-and-Full-Year-2025-Results/", "abgerufen": "2026-12-06" },
+    { "titel": "Alcoa: Ergebnisse drittes Quartal 2026 (Form 8-K, Exhibit 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/1675149/000119312526422891/aa-ex99_1.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Alcoa: Quartalsbericht Form 10-Q zum 30.09.2026 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1675149/000119312526437885/aa-20260930.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Alcoa: Vereinbarung zum Kauf der South32-Anlagen (Form 8-K, 30.06.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1675149/000095010326010155/dp249367_8k-mc.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Alcoa: Telefonkonferenz zur South32-Übernahme (Transkript, 30.06.2026)", "url": "https://s25.q4cdn.com/195584580/files/doc_events/2026/Jun/30/Alcoa-Announcement-Conference-Call-Transcript.pdf", "abgerufen": "2026-12-09" }
   ]
 }
