@@ -1,30 +1,66 @@
 {
   "schemaVersion": "deploy-preconditions-1.0.0",
   "auftrag": "Owner-Freigabe 17.09.2026: Deployment nur bei gruenen Nachweisen",
-  "checkedAt": "2026-12-09T15:14:26.767Z",
+  "checkedAt": "2026-12-09T15:36:59.115Z",
   "maxAgeHours": 24,
   "conditions": [
     {
       "name": "ZERO_COST",
-      "status": "FAIL",
-      "reason": "Der Lastbericht ist 215.24 h alt (erlaubt: 24 h).",
-      "evidence": null
+      "status": "PASS",
+      "reason": "Kein Lauf ueber PROTECT. Hoechster Anteil: 0 %.",
+      "evidence": {
+        "highestRequestShare": 0,
+        "verdicts": [
+          {
+            "symbols": 1,
+            "verdict": "OK"
+          },
+          {
+            "symbols": 5,
+            "verdict": "OK"
+          },
+          {
+            "symbols": 10,
+            "verdict": "OK"
+          },
+          {
+            "symbols": 25,
+            "verdict": "OK"
+          },
+          {
+            "symbols": 50,
+            "verdict": "OK"
+          }
+        ]
+      }
     },
     {
       "name": "TIINGO_DYNAMIC_SUBSCRIPTION",
-      "status": "FAIL",
-      "reason": "Der Nachweis ist 215.34 h alt.",
-      "evidence": null
+      "status": "PASS",
+      "reason": "Waehrend offener Sitzung beantwortet: DYNAMIC_SUPPORTED",
+      "evidence": {
+        "result": "DYNAMIC_SUPPORTED",
+        "session": "REGULAR",
+        "evidence": {
+          "baselineLeak": 0,
+          "addObserved": 45,
+          "aDuringAdd": 65,
+          "aAfterRemove": 0,
+          "bAfterRemove": 54,
+          "socketStayedOpen": true,
+          "explicitRejection": null
+        }
+      }
     },
     {
       "name": "50_ACTIVE_SYMBOL_LOAD",
       "status": "PASS",
-      "reason": "50 von 50 Titeln abonniert, 16.23 Ereignisse/s, CPU 0.45 %, Kontingent 0.1 %.",
+      "reason": "50 von 50 Titeln abonniert, 13.77 Ereignisse/s, CPU 0.7 %, Kontingent 0 %.",
       "evidence": {
         "symbols": 50,
         "coverageOk": true,
-        "eventsPerSecond": 16.23,
-        "cpuPercent": 0.45
+        "eventsPerSecond": 13.77,
+        "cpuPercent": 0.7
       }
     },
     {
@@ -148,9 +184,9 @@
     {
       "name": "SECRET_SCAN",
       "status": "PASS",
-      "reason": "24824 Dateien geprueft, keine Zugangsdaten.",
+      "reason": "24868 Dateien geprueft, keine Zugangsdaten.",
       "evidence": {
-        "files": 24824
+        "files": 24868
       }
     },
     {
@@ -171,6 +207,6 @@
     "accountIdDerivable": true,
     "scopeVerdict": "WORKERS_READABLE"
   },
-  "verdict": "NO_GO",
+  "verdict": "GO",
   "note": "PASS bei TIINGO_DYNAMIC_SUBSCRIPTION heisst: die Frage wurde beantwortet. Ein Nein ist der Fall, fuer den der Modus reconnect gebaut ist; UNKNOWN und INCONCLUSIVE gehen nicht durch."
 }

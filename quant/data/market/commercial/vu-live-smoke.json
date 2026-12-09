@@ -1,12 +1,12 @@
 {
   "schemaVersion": "vu-live-smoke-1.0.0",
   "auftrag": "Zero-Cost Realtime V1: Smoke-Test der ausgerollten Runtime",
-  "checkedAt": "2026-11-30T21:08:02.512Z",
+  "checkedAt": "2026-12-09T15:37:30.721Z",
   "endpoint": "https://vu-live.little-credit-15d3.workers.dev",
   "session": {
-    "phase": "AFTER",
-    "localTime": "16:08:02",
-    "isOpen": false
+    "phase": "REGULAR",
+    "localTime": "10:37:30",
+    "isOpen": true
   },
   "checks": [
     {
@@ -28,7 +28,7 @@
       "detail": {
         "status": 200,
         "object": "vu-live",
-        "session": "AFTER",
+        "session": "REGULAR",
         "tiingoKeyConfigured": true,
         "keyLeaked": false,
         "managerState": "IDLE",
@@ -64,7 +64,7 @@
       "ok": true,
       "detail": {
         "mode": "dynamic",
-        "session": "AFTER",
+        "session": "REGULAR",
         "coalesceMs": 1000,
         "maxSymbols": 50,
         "budget": "OK",
@@ -77,28 +77,36 @@
       "question": "liefert ein Abonnement waehrend der Sitzung Kurse?",
       "ok": true,
       "detail": {
-        "denied": "AAPL",
-        "reason": "sessionClosed",
-        "session": "AFTER",
-        "delivered": 0,
+        "session": "REGULAR",
+        "delivered": 5,
         "of": 5,
         "closeCode": 1000,
         "ops": [
           "hello",
-          "denied",
           "subscribed",
-          "status"
+          "status",
+          "u"
         ],
         "states": [
           {
             "op": "status",
-            "state": "IDLE",
-            "reason": "sessionClosed",
+            "state": "CONNECTING",
+            "reason": null,
             "mode": "dynamic",
             "modeReason": null,
             "verdict": null,
-            "session": "AFTER",
-            "at": "2026-11-30T21:08:33.373Z"
+            "session": "REGULAR",
+            "at": "2026-12-09T15:37:31.700Z"
+          },
+          {
+            "op": "status",
+            "state": "LIVE",
+            "reason": null,
+            "mode": "dynamic",
+            "modeReason": null,
+            "verdict": null,
+            "session": "REGULAR",
+            "at": "2026-12-09T15:37:31.805Z"
           }
         ]
       }
@@ -106,14 +114,14 @@
   ],
   "latency": {
     "firstTickMs": {
-      "AAPL": null,
-      "NVDA": null,
-      "MSFT": null,
-      "VLO": null,
-      "PANW": null
+      "AAPL": 6451,
+      "NVDA": 1833,
+      "MSFT": 1833,
+      "VLO": 5390,
+      "PANW": 8300
     },
-    "median": null,
-    "max": null,
+    "median": 5390,
+    "max": 8300,
     "note": "Zeit vom subscribe des Clients bis zum ersten Kurs desselben Titels beim Client. Enthaelt Cloudflares Kante, den Verbindungsaufbau zum Anbieter und ein Zusammenfassungsfenster von einer Sekunde."
   },
   "result": "PASS",
@@ -142,43 +150,67 @@
   "states": [
     {
       "op": "status",
-      "state": "IDLE",
-      "reason": "sessionClosed",
+      "state": "CONNECTING",
+      "reason": null,
       "mode": "dynamic",
       "modeReason": null,
       "verdict": null,
-      "session": "AFTER",
-      "at": "2026-11-30T21:08:33.373Z"
+      "session": "REGULAR",
+      "at": "2026-12-09T15:37:31.700Z"
+    },
+    {
+      "op": "status",
+      "state": "LIVE",
+      "reason": null,
+      "mode": "dynamic",
+      "modeReason": null,
+      "verdict": null,
+      "session": "REGULAR",
+      "at": "2026-12-09T15:37:31.805Z"
     }
   ],
   "healthAfter": {
     "manager": {
-      "state": "IDLE",
-      "reason": "sessionClosed",
+      "state": "LIVE",
+      "reason": null,
       "mode": "dynamic",
       "modeReason": null,
-      "symbols": [],
+      "symbols": [
+        "AAPL",
+        "MSFT",
+        "NVDA",
+        "PANW",
+        "VLO"
+      ],
       "clients": 0,
       "maxClients": 2500,
       "rejectedFull": 0,
       "rejectedRate": 0
     },
-    "values": 0,
-    "series": 0,
+    "values": 5,
+    "series": 5,
     "budget": {
       "verdict": "OK",
       "used": {
-        "providerMessages": 0,
+        "providerMessages": 59,
         "clientMessages": 1,
         "connections": 1,
         "alarms": 1,
-        "requests": 3,
+        "requests": 5,
         "activeSeconds": 30,
         "durationGBs": 4,
-        "peakSymbols": 0,
+        "peakSymbols": 5,
         "peakClients": 1
       }
     },
-    "log": []
+    "log": [
+      {
+        "at": "2026-12-09T15:37:31.777Z",
+        "ereignis": "providerOpen",
+        "daten": {
+          "tickers": 5
+        }
+      }
+    ]
   }
 }
