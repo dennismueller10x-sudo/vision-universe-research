@@ -1,7 +1,8 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "CLNE",
-  "stand": "2026-12-06",
+  "stand": "2026-12-09",
+  "datenstand": "2026-09-30",
   "hook": "Lkw-Treibstoff aus *Kuhmist* und Abfall.",
   "satz": "Clean Energy betreibt Tankstellen für Erdgas in den USA und Kanada und verkauft vor allem erneuerbares Erdgas (RNG) aus organischen Abfällen an Lkw- und Busflotten.",
   "karte": "Gastankstellen für Lkw und Busse",
@@ -13,10 +14,10 @@
   "geldquellen": {
     "gj": 2025,
     "items": [
-      { "name": "Treibstoffverkauf", "icon": "drop", "anteil": 68, "text": "Erdgas und RNG an Flotten: 287,7 Mio. $, bereits gekürzt um 66,1 Mio. $ Amazon-Optionskosten." },
+      { "name": "Treibstoffverkauf", "icon": "drop", "anteil": 68, "text": "Erdgas und RNG an Flotten, bereits gekürzt um Amazon-Optionskosten (Buchungsposten ohne Geldfluss)." },
       { "name": "Umweltzertifikate", "icon": "leaf", "anteil": 11, "text": "Handelbare RIN- und LCFS-Gutschriften für saubere Kraftstoffe: zusammen 45,3 Mio. $." },
       { "name": "Wartung von Anlagen", "icon": "gear", "anteil": 13, "text": "Betrieb und Wartung von Tankanlagen, die Kunden gehören: 56,7 Mio. $." },
-      { "name": "Bau von Tankstellen", "icon": "building", "anteil": 8, "text": "Clean Energy baut Tankanlagen für Kunden: 34,0 Mio. $ Umsatz." }
+      { "name": "Bau von Tankstellen", "icon": "building", "anteil": 8, "text": "Clean Energy baut Tankanlagen für Kunden." }
     ]
   },
   "schaetzfrage": {
@@ -28,10 +29,10 @@
   "staerken": [
     { "icon": "pin", "titel": "Großes Tankstellennetz", "kurz": "USA und Kanada.", "text": "Clean Energy nennt sich den größten Anbieter dieses Kraftstoffs für den Verkehr in den USA und betreibt ein großes Netz von Tankstellen." },
     { "icon": "leaf", "titel": "Eigene Biogas-Anlagen", "kurz": "Gas direkt von Milchviehbetrieben.", "text": "Ende 2025 ging die Anlage auf der South Fork Dairy in Texas in Betrieb: 16.000 Kühe, rund 2,6 Mio. Gallonen RNG im Jahr möglich." },
-    { "icon": "users", "titel": "Breite Kundschaft", "kurz": "Busse, Müllwagen, Lkw.", "text": "Stadtbusse, Müllfahrzeuge und schwere Lkw tanken bei Clean Energy. 2025 stieg die Zahl dieser Fahrzeuge mit RNG laut Firma in allen drei Gruppen." }
+    { "icon": "up", "titel": "Betrieb wieder im Plus", "kurz": "1,0 Mio. $ im 3. Quartal 2026.", "text": "Der operative Gewinn lag im dritten Quartal 2026 bei 1,0 Mio. $, ein Jahr zuvor waren es 13,6 Mio. $ Verlust. Seit 6.10.2026 ist Jason Armstrong Finanzchef, er folgt auf Robert Vreeland." }
   ],
   "risiken": [
-    { "icon": "down", "titel": "Hoher Verlust 2025", "kurz": "222,0 Mio. $ Minus.", "text": "Ursachen waren unter anderem eine Abschreibung auf den Firmenwert von 64,3 Mio. $, Sonderabschreibungen auf Anlagen und Zinskosten bei der Schuldentilgung." },
+    { "icon": "down", "titel": "Hoher Verlust 2025", "kurz": "222,0 Mio. $ Minus.", "text": "Im dritten Quartal 2026 lag der Verlust bei 5,7 Mio. $ bei 112,2 Mio. $ Umsatz. Ursachen 2025 waren unter anderem eine Abschreibung auf den Firmenwert von 64,3 Mio. $, Sonderabschreibungen auf Anlagen und Zinskosten bei der Schuldentilgung." },
     { "icon": "scale", "titel": "Abhängig von Förderung", "kurz": "Steuergutschrift ist ausgelaufen.", "text": "Die Steuergutschrift AFTC brachte 2024 noch 23,8 Mio. $ Umsatz und lief Ende 2024 aus. Auch RIN-Erlöse sanken 2025 von 39,0 auf 32,2 Mio. $." },
     { "icon": "truck", "titel": "Wenig Wachstum", "kurz": "RNG-Menge fast unverändert.", "text": "2025 verkaufte Clean Energy 237,4 Mio. Gallonen RNG, nur 0,7 Mio. mehr als 2024. Der Verkehrsmarkt war laut Firma schwankend." }
   ],
@@ -39,9 +40,10 @@
     "frage": "Welcher Konzern hält Optionsscheine auf Clean-Energy-Aktien?",
     "optionen": ["Walmart", "Amazon", "UPS"],
     "richtig": 1,
-    "text": "Die Optionsscheine von Amazon senkten den ausgewiesenen Umsatz 2025 um 66,1 Mio. $ (Buchungsposten ohne Geldfluss)."
+    "text": "Die Optionsscheine von Amazon senken den ausgewiesenen Umsatz (Buchungsposten ohne Geldfluss)."
   },
   "belege": [
+    { "titel": "Clean Energy: Finanzchef-Wechsel zum 6.10.2026 (SEC 8-K)", "url": "https://www.sec.gov/Archives/edgar/data/1368265/000110465926113910/tm2626770d1_8k.htm", "abgerufen": "2026-12-09" },
     { "titel": "Clean Energy: Revenue of $112.3 Million and 64.1 Million RNG Gallons Sold for the Fourth Quarter of 2025 (Business Wire)", "url": "https://www.businesswire.com/news/home/20260223640013/en/Clean-Energy-Reports-Revenue-of-112.3-Million-and-64.1-Million-RNG-Gallons-Sold-for-the-Fourth-Quarter-of-2025", "abgerufen": "2026-12-06" },
     { "titel": "Clean Energy Fuels: Pressemitteilung zum Gesamtjahr 2025 (PDF, Investor Relations)", "url": "https://investors.cleanenergyfuels.com/_assets/_2031c88730e2af7b1830d2333769e604/cleanenergyfuels/news/2026-02-24_Clean_Energy_Reports_Revenue_of_112_3_Million_and__460.pdf", "abgerufen": "2026-12-06" }
   ]
