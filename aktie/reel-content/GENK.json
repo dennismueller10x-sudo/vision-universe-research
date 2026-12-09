@@ -1,14 +1,24 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "GENK",
-  "stand": "2026-12-07",
+  "stand": "2026-12-09",
+  "datenstand": "2026-09-30",
   "hook": "Hier *grillt* der Gast selbst – am eigenen Tisch.",
-  "satz": "Kette koreanischer BBQ-Restaurants aus Los Angeles: Gäste grillen am Tischgrill selbst, 57 Lokale in elf US-Staaten und Südkorea.",
+  "satz": "Koreanische BBQ-Kette aus Los Angeles mit 57 Lokalen Ende 2025. Sie will den Betrieb von 47 US-Lokalen abgeben und mehr eigene Lebensmittel im Handel absetzen.",
   "karte": "Koreanisches Grillen am Tisch",
   "bausteine": [
-    { "icon": "food", "name": "Restaurants" },
-    { "icon": "basket", "name": "Fleischhandel" },
-    { "icon": "card", "name": "Gutscheine" }
+    {
+      "icon": "food",
+      "name": "Restaurants"
+    },
+    {
+      "icon": "basket",
+      "name": "Supermärkte"
+    },
+    {
+      "icon": "card",
+      "name": "Gutscheine"
+    }
   ],
   "schaetzfrage": {
     "frage": "Um wie viel Prozent sank 2025 der Umsatz vergleichbarer Restaurants?",
@@ -17,23 +27,75 @@
     "text": "Minus 7,9 %. Dank neuer Lokale stieg der Gesamtumsatz trotzdem um 2,0 % auf 212,5 Mio. $."
   },
   "staerken": [
-    { "icon": "up", "titel": "Mehr Restaurants", "kurz": "57 Lokale nach 43 im Vorjahr.", "text": "2025 eröffnete GEN 15 neue Restaurants, davon 6 in Südkorea. Neue Lokale brachten rund 14 Mio. $ zusätzlichen Umsatz." },
-    { "icon": "card", "titel": "Gutscheine bei Costco", "kurz": "29 Mio. $ verkauft, plus 150 %.", "text": "Über die Großhandelskette Costco verkaufte GEN 2025 Geschenkkarten für rund 29 Mio. $, 150 % mehr als im Jahr davor." },
-    { "icon": "users", "titel": "Erlebnis statt nur Essen", "kurz": "Grillen am Tisch seit 2011.", "text": "Zwei koreanische Einwanderer gründeten GEN 2011 in Los Angeles. Heute zählt es zu den größten asiatischen Casual-Dining-Ketten der USA." }
+    {
+      "icon": "basket",
+      "titel": "Produkte im Supermarkt",
+      "kurz": "4,7 Mio. $ Umsatz im 3. Quartal 2026.",
+      "text": "GEN-Produkte stehen in über 2.000 Läden, darunter Costco und Albertsons. Von Juli bis September 2026 brachte dieses Geschäft 4,7 Mio. $ Umsatz, ein Jahr zuvor nichts."
+    },
+    {
+      "icon": "card",
+      "titel": "Gutscheine bei Costco",
+      "kurz": "29 Mio. $ verkauft, plus 150 %.",
+      "text": "Über die Großhandelskette Costco verkaufte GEN 2025 Geschenkkarten für rund 29 Mio. $, 150 % mehr als im Jahr davor."
+    },
+    {
+      "icon": "users",
+      "titel": "Erlebnis statt nur Essen",
+      "kurz": "Grillen am Tisch seit 2011.",
+      "text": "Zwei koreanische Einwanderer gründeten GEN 2011 in Los Angeles. Heute zählt es zu den größten asiatischen Casual-Dining-Ketten der USA."
+    }
   ],
   "risiken": [
-    { "icon": "down", "titel": "Weniger Gäste", "kurz": "Vergleichsumsatz minus 7,9 %.", "text": "Bestehende Restaurants setzten 2025 weniger um, im vierten Quartal sogar 11,6 % weniger. Das Management nennt ein schwieriges Umfeld." },
-    { "icon": "pct", "titel": "Verluste und Abschreibungen", "kurz": "19,4 Mio. $ Verlust 2025.", "text": "2025 fiel ein Nettoverlust von 19,4 Mio. $ an. Im vierten Quartal schrieb GEN 5,5 Mio. $ auf Restaurants ab." },
-    { "icon": "wallet", "titel": "Wenig Barmittel", "kurz": "2,8 Mio. $ Kasse Ende 2025.", "text": "Ende 2025 hatte GEN 2,8 Mio. $ an Barmitteln. Neue Lokale kosten viel Geld, bevor sie Umsatz bringen." }
+    {
+      "icon": "scale",
+      "titel": "Umbau mit offenem Ausgang",
+      "kurz": "Verkauf von 47 Lokalen nicht fix.",
+      "text": "GEN will laut verbindlicher Absichtserklärung den Betrieb von 47 US-Lokalen für bis zu 100 Mio. $ an die Chubby Group abgeben. Die endgültigen Verträge waren im November 2026 noch offen."
+    },
+    {
+      "icon": "down",
+      "titel": "Weniger Gäste, mehr Verlust",
+      "kurz": "17,3 Mio. $ Verlust in neun Monaten.",
+      "text": "Der Restaurantumsatz sank im dritten Quartal 2026 um 12,7 %. In den ersten neun Monaten 2026 fiel ein Nettoverlust von 17,3 Mio. $ an, nach 7,3 Mio. $ im Vorjahreszeitraum."
+    },
+    {
+      "icon": "wallet",
+      "titel": "Wenig Geld, neue Aktien",
+      "kurz": "2,9 Mio. $ Kasse, 26,8 Mio. $ Schulden.",
+      "text": "Ende September 2026 hatte GEN 2,9 Mio. $ Barmittel und 26,8 Mio. $ Schulden. Seit September 2026 kann GEN neue Aktien für bis zu 25 Mio. $ an den Investor Roth Principal ausgeben."
+    }
   ],
   "quiz": {
     "frage": "Wie viele GEN-Restaurants gab es Ende 2025?",
-    "optionen": ["27", "57", "157"],
+    "optionen": [
+      "27",
+      "57",
+      "157"
+    ],
     "richtig": 1,
     "text": "57 Restaurants in elf US-Staaten und Südkorea, nach 43 ein Jahr zuvor."
   },
   "belege": [
-    { "titel": "GEN Restaurant Group: Ergebnisse viertes Quartal und Gesamtjahr 2025 (SEC, Form 8-K, Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/1891856/000119312526134491/genk-ex99_1.htm", "abgerufen": "2026-12-07" },
-    { "titel": "The Motley Fool: GENK Telefonkonferenz zum vierten Quartal 2025", "url": "https://www.fool.com/earnings/call-transcripts/2026/05/27/genk-q4-2025-earnings-call-transcript/", "abgerufen": "2026-12-07" }
+    {
+      "titel": "GEN Restaurant Group: Quartalsbericht Form 10-Q zum 30.09.2026 (SEC)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1891856/000119312526458565/genk-20260930.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "GEN Restaurant Group: Ergebnisse drittes Quartal 2026 (SEC, Form 8-K, Anlage 99.1)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1891856/000119312526455480/genk-ex99_1.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "GEN Restaurant Group: Aktienkaufvertrag mit Roth Principal Investments (SEC, Form 8-K, 29.09.2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1891856/000119312526407825/d128072d8k.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "GEN Restaurant Group: Ergebnisse viertes Quartal und Gesamtjahr 2025 (SEC, Form 8-K, Anlage 99.1)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1891856/000119312526134491/genk-ex99_1.htm",
+      "abgerufen": "2026-12-09"
+    }
   ]
 }
