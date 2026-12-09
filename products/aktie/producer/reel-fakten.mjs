@@ -62,7 +62,17 @@ export function neuesterBericht(b, bis) {
     if (!Array.isArray(r) || typeof r[2] !== "string" || typeof r[4] !== "string" || r[4] > grenze) continue;
     if (!best || r[2] > best.ende) best = { ende: r[2], eingereicht: r[4], form: r[1] === "FY" ? "10-K" : "10-Q" };
   }
+  /* Endet der jüngste Bericht mehr als 15 Monate vor `bis`, ist das Bündel veraltet (ausländische Emittenten mit 20-F/40-F,
+     Lücken): dann nicht als neuer Datenstand vorschlagen. */
+  if (best && (Date.parse(bis) - Date.parse(best.ende)) / 864e5 > 456) best.veraltet = true;
   return best;
+}
+
+/* Nur-Datum-Änderung: alt und neu unterscheiden sich nur in stand, datenstand und belege. Solche „Aktualisierungen“ täuschen
+   Frische vor und gehen zurück in die Warteschlange. */
+const OHNE_DATUM = (c) => { const { stand, datenstand, belege, ...rest } = c || {}; return JSON.stringify(rest); };
+export function nurDatum(alt, neu) {
+  return !!alt && !!neu && (alt.stand !== neu.stand || alt.datenstand !== neu.datenstand) && OHNE_DATUM(alt) === OHNE_DATUM(neu);
 }
 
 const jahrWert = (b, m, fy) => { const r = ((b && b.annual && b.annual[m]) || []).find((x) => x[0] === fy && x[1] === "FY"); return r ? r[3] : null; };
@@ -147,7 +157,24 @@ export function pruefeTicker(t, p = PATHS) {
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  const args = process.argv.slice(2), ts = args.filter((x) => !x.startsWith("--")), json = args.includes("--json");
+  const args = process.argv.slice(2), json = args.includes("--json");
+  const bi = args.indexOf("--basis"), basis = bi >= 0 ? args[bi + 1] : null, ts = args.filter((x, i) => !x.startsWith("--") && !(bi >= 0 && i === bi + 1));
+  if (basis) {
+    /* Nur-Datum-Änderungen gegenüber einem Git-Stand: node reel-fakten.mjs --basis <ref> [T …] */
+    const { execFileSync } = await import("node:child_process");
+    const git = (a) => execFileSync("git", a, { cwd: ROOT, encoding: "utf8", maxBuffer: 1 << 28 });
+    const geaendert = git(["diff", "--name-only", basis, "--", "aktie/reel-content"]).split("\n").filter((f) => /\/[A-Z0-9.\-]+\.json$/.test(f) && !f.endsWith("/index.json"));
+    const treffer = [];
+    for (const f of geaendert) {
+      const t = f.split("/").pop().slice(0, -5);
+      if (ts.length && !ts.includes(t)) continue;
+      let alt = null, neu = null;
+      try { alt = JSON.parse(git(["show", basis + ":" + f])); neu = JSON.parse(readFileSync(join(ROOT, f), "utf8")); } catch { continue; }
+      if (nurDatum(alt, neu)) treffer.push(t);
+    }
+    console.log(json ? JSON.stringify(treffer) : geaendert.length + " geänderte Dateien, davon nur Datum: " + treffer.length + (treffer.length ? "\n" + treffer.join(" ") : ""));
+    process.exit(0);
+  }
   const list = ts.length ? ts : readdirSync(PATHS.dir).filter((f) => f.endsWith(".json") && f !== "index.json").map((f) => f.slice(0, -5));
   const res = list.map((t) => pruefeTicker(t));
   if (json) console.log(JSON.stringify(res, null, 1));

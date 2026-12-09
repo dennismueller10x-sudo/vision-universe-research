@@ -30,6 +30,11 @@ Aufbau, Ton und Länge: `aktie/reel-content/AMZN.json`. Regeln: `docs/publishing
    des neuen Berichts. Bei mehreren Gattungen nur die Hauptdatei schreiben, dann `node products/aktie/producer/reel-klassen.mjs --sync`.
    Geschäftsjahr neu (10-K): Sparten und Geldquellen auf das neue Jahr bringen, dann wie eine neue Datei prüfen.
    Ein Betrag unter „offen“ in Hook, Schätzfrage oder Quiz braucht einen Beleg, der ihn wörtlich nennt; sonst ersetzen oder streichen.
+   Anlage 99.1 über den Index der Meldung öffnen (Paket nennt ihn: `…/<accn>-index.htm`), nicht über die Hauptdatei der 8-K.
+   **Kein vorgetäuschter Stand:** Konnten die neuen Zahlen nicht gelesen werden, bleiben `stand` und `datenstand` unverändert und
+   der Ticker wird als „nicht geschafft“ gemeldet. `node products/aktie/producer/reel-fakten.mjs --basis <ref>` listet Dateien,
+   in denen sich nur Datum und Belege geändert haben; sie gehen zurück in die Warteschlange. Meldet das Paket „SEC-Zahlen veraltet“
+   (ausländische Emittenten), kommt der `datenstand` aus dem jüngsten gelesenen 20-F/40-F/6-K, nie aus dem Bündel.
 4. **Recherchieren, je Aktie (neue Datei).** Zuerst die Quellen des Unternehmens: Jahresbericht (Form 10-K), Ergebnis-Mitteilung zum
    Geschäftsjahr, Investor-Relations-Seite; danach große Medien. Mindestens zwei Belege mit Adresse.
    - **Identität zuerst (Audit 08.12.2026):** Ticker, Firmenname und CIK der Aktiendatei müssen zum Emittenten der Belege

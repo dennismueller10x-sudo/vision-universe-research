@@ -39,7 +39,8 @@ export function meldungen(sub, seit) {
     const accn = r.accessionNumber[i], cik = String(+sub.cik);
     out.push({ datum, form, periode: r.reportDate[i] || null, items: items.map((x) => x + (ITEMS[x] ? " " + ITEMS[x] : "")),
       wesentlich: WESENTLICHE_FORM.test(form.replace(/\/A$/, "")) || items.some((x) => WESENTLICH.has(x)),
-      url: "https://www.sec.gov/Archives/edgar/data/" + cik + "/" + accn.replace(/-/g, "") + "/" + (r.primaryDocument[i] || "") });
+      url: "https://www.sec.gov/Archives/edgar/data/" + cik + "/" + accn.replace(/-/g, "") + "/" + (r.primaryDocument[i] || ""),
+      index: "https://www.sec.gov/Archives/edgar/data/" + cik + "/" + accn.replace(/-/g, "") + "/" + accn + "-index.htm" });
   }
   return out.sort((a, b) => a.datum.localeCompare(b.datum));
 }
@@ -88,10 +89,10 @@ const md = (p) => {
   const z = (v) => typeof v === "number" ? (Math.abs(v) >= 1e9 ? (v / 1e9).toFixed(2) + " Mrd." : (v / 1e6).toFixed(1) + " Mio.") : "–";
   const L = ["# " + p.ticker + " – " + (p.firma || "") + " (CIK " + p.cik + ")", "Datei: stand " + p.stand + ", datenstand " + (p.datenstand || "fehlt") +
     (p.gattungen ? "; Gattungen: Haupt " + p.gattungen.haupt + ", Kopien " + p.gattungen.kopien.join(", ") + " (nur die Hauptdatei schreiben, dann reel-klassen.mjs --sync)" : ""),
-    (p.neuesterBericht ? "**Neuer datenstand: " + p.neuesterBericht.ende + "** (" + p.neuesterBericht.form + ", eingereicht " + p.neuesterBericht.eingereicht + "); Zahlen dieses Zeitraums verwenden, nicht eines älteren Quartals.\n" : "") + "SEC: Ticker " + p.tickerBeiSec.join(", ") + " · Börse " + p.boerse.join(", ") + (p.frueherNamen.length ? " · früher: " + p.frueherNamen.join("; ") : ""), "", "## Meldungen seit dem Datenstand"];
+    (p.neuesterBericht && p.neuesterBericht.veraltet ? "**SEC-Zahlen veraltet** (jüngster Bericht im Bündel endet " + p.neuesterBericht.ende + "; ausländischer Emittent oder Lücke): datenstand aus dem jüngsten gelesenen 20-F/40-F/6-K bestimmen, nie dieses Datum eintragen; Zahlen unten nicht als aktuell verwenden.\n" : p.neuesterBericht ? "**Neuer datenstand: " + p.neuesterBericht.ende + "** (" + p.neuesterBericht.form + ", eingereicht " + p.neuesterBericht.eingereicht + "); Zahlen dieses Zeitraums verwenden, nicht eines älteren Quartals.\n" : "") + "SEC: Ticker " + p.tickerBeiSec.join(", ") + " · Börse " + p.boerse.join(", ") + (p.frueherNamen.length ? " · früher: " + p.frueherNamen.join("; ") : ""), "", "## Meldungen seit dem Datenstand"];
   if (!p.meldungenSeitDatenstand) L.push("(SEC-Liste nicht abrufbar)");
   else if (!p.meldungenSeitDatenstand.length) L.push("keine");
-  for (const m of p.meldungenSeitDatenstand || []) L.push("- " + (m.wesentlich ? "**WESENTLICH** " : "") + m.datum + " " + m.form + (m.periode ? " (Periode " + m.periode + ")" : "") + (m.items.length ? " – " + m.items.join("; ") : "") + (m.items.some((x) => x.startsWith("5.02")) ? " – LESEN: Wechsel an der Spitze? (Chef/Finanzchef gehört in den Text)" : "") + " – " + m.url);
+  for (const m of p.meldungenSeitDatenstand || []) L.push("- " + (m.wesentlich ? "**WESENTLICH** " : "") + m.datum + " " + m.form + (m.periode ? " (Periode " + m.periode + ")" : "") + (m.items.length ? " – " + m.items.join("; ") : "") + (m.items.some((x) => x.startsWith("5.02")) ? " – LESEN: Wechsel an der Spitze? (Chef/Finanzchef gehört in den Text)" : "") + " – " + m.url + (/^(8-K|6-K)/.test(m.form) ? " (Anlagen wie EX-99.1: " + m.index + ")" : ""));
   L.push("", "## SEC-Kennzahlen (USD)");
   for (const [m, rows] of Object.entries((p.kennzahlen && p.kennzahlen.jahr) || {})) L.push("- " + m + " Jahr: " + rows.map((r) => "GJ" + r.gj + " (bis " + r.ende + ") " + z(r.wert)).join(" · "));
   for (const [m, rows] of Object.entries((p.kennzahlen && p.kennzahlen.quartale) || {})) L.push("- " + m + " Quartale: " + rows.map((r) => r.gj + r.q + " (bis " + r.ende + ") " + z(r.wert)).join(" · "));

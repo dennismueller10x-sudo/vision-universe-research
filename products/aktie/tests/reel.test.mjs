@@ -191,6 +191,19 @@ test("RL-11 Aktualisierungs-Paket: Meldungen seit dem Datenstand, wesentliche ma
   const m = meldungen(sub, "2026-09-30");
   assert.deepEqual(m.map((x) => x.datum + " " + x.form + (x.wesentlich ? " !" : "")), ["2026-11-05 10-Q", "2026-11-20 8-K !", "2026-12-01 25-NSE !"]);
   assert.equal(m[1].url, "https://www.sec.gov/Archives/edgar/data/123/0001261/a.htm");
+  assert.equal(m[1].index, "https://www.sec.gov/Archives/edgar/data/123/0001261/0001-26-1-index.htm", "Index führt zur Anlage EX-99.1");
+});
+
+test("RL-12 Kein vorgetäuschter Stand: veraltetes SEC-Bündel und Nur-Datum-Änderungen werden erkannt", async () => {
+  const { neuesterBericht, nurDatum } = await import("../producer/reel-fakten.mjs");
+  const alt = { annual: { revenue: [[2011, "FY", "2011-12-31", 5e6, "2012-03-01"]] } };
+  assert.equal(neuesterBericht(alt, "2026-12-09").veraltet, true, "Bündel endet 2011: nicht als neuer Datenstand vorschlagen");
+  const frisch = { quarterly: { revenue: [[2026, "Q3", "2026-09-30", 5e6, "2026-11-05"]] } };
+  assert.equal(neuesterBericht(frisch, "2026-12-09").veraltet, undefined);
+  const a = { ticker: "X", stand: "2026-08-01", datenstand: "2026-06-30", hook: "h", belege: [{ url: "u" }] };
+  assert.equal(nurDatum(a, { ...a, stand: "2026-12-09", datenstand: "2026-09-30", belege: [{ url: "v" }] }), true);
+  assert.equal(nurDatum(a, { ...a, stand: "2026-12-09", datenstand: "2026-09-30", hook: "neu" }), false);
+  assert.equal(nurDatum(a, { ...a }), false, "unverändert ist keine Nur-Datum-Änderung");
 });
 
 test("RL-Z Zeitreise: Story-Satz und Diagramm zeigen denselben Zeitraum (sonst kein Satz)", () => {
