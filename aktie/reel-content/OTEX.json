@@ -1,25 +1,70 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "OTEX",
-  "stand": "2026-12-06",
+  "stand": "2026-12-09",
+  "datenstand": "2026-09-30",
   "hook": "Software aus Kanada, die Akten, Verträge und E-Mails großer Konzerne *verwaltet*.",
   "satz": "OpenText verkauft Software, mit der Unternehmen Dokumente und Daten verwalten, Daten mit Geschäftspartnern austauschen und sich gegen Cyberangriffe schützen.",
   "karte": "Software für Firmendaten",
   "bausteine": [
-    { "icon": "box", "name": "Dokumente" },
-    { "icon": "shield", "name": "Sicherheit" },
-    { "icon": "cloud", "name": "Cloud" }
+    {
+      "icon": "box",
+      "name": "Dokumente"
+    },
+    {
+      "icon": "shield",
+      "name": "Sicherheit"
+    },
+    {
+      "icon": "cloud",
+      "name": "Cloud"
+    }
   ],
   "geldquellen": {
     "gj": 2026,
     "items": [
-      { "name": "Content", "icon": "box", "anteil": 43, "text": "Verwaltung von Dokumenten und Inhalten, oft eingebettet in SAP. 2,24 Mrd. $ Umsatz." },
-      { "name": "Cybersicherheit Konzerne", "icon": "shield", "anteil": 13, "text": "Sicherheitssoftware für große Unternehmen. 0,69 Mrd. $ Umsatz." },
-      { "name": "Business Network", "icon": "globe", "anteil": 12, "text": "Elektronischer Austausch von Bestellungen und Rechnungen zwischen Firmen. 0,64 Mrd. $." },
-      { "name": "Sicherheit kleine Kunden", "icon": "lock", "anteil": 10, "text": "Backup und Schutz für kleine Firmen und Privatleute, etwa Carbonite. 0,52 Mrd. $." },
-      { "name": "Anwendungsentwicklung", "icon": "code", "anteil": 10, "text": "ADM: Werkzeuge zum Testen und Entwickeln von Anwendungen. 0,50 Mrd. $ Umsatz." },
-      { "name": "IT-Betrieb", "icon": "gear", "anteil": 9, "text": "ITOM: Software, mit der IT-Abteilungen Server und Netze steuern. 0,45 Mrd. $ Umsatz." },
-      { "name": "Analytics", "icon": "chart", "anteil": 4, "text": "Datenanalyse, inklusive der 2026 verkauften Teile Vertica und eDOCS." }
+      {
+        "name": "Content",
+        "icon": "box",
+        "anteil": 43,
+        "text": "Verwaltung von Dokumenten und Inhalten, oft eingebettet in SAP. 2,24 Mrd. $ Umsatz."
+      },
+      {
+        "name": "Cybersicherheit Konzerne",
+        "icon": "shield",
+        "anteil": 13,
+        "text": "Sicherheitssoftware für große Unternehmen. 0,69 Mrd. $ Umsatz."
+      },
+      {
+        "name": "Business Network",
+        "icon": "globe",
+        "anteil": 12,
+        "text": "Elektronischer Austausch von Bestellungen und Rechnungen zwischen Firmen. 0,64 Mrd. $."
+      },
+      {
+        "name": "Sicherheit kleine Kunden",
+        "icon": "lock",
+        "anteil": 10,
+        "text": "Backup und Schutz für kleine Firmen, etwa Carbonite. 0,52 Mrd. $. Verkauf an Securonix im Dez. 2026 vereinbart."
+      },
+      {
+        "name": "Anwendungsentwicklung",
+        "icon": "code",
+        "anteil": 10,
+        "text": "ADM: Werkzeuge zum Testen und Entwickeln von Anwendungen. 0,50 Mrd. $ Umsatz."
+      },
+      {
+        "name": "IT-Betrieb",
+        "icon": "gear",
+        "anteil": 9,
+        "text": "ITOM: Software, mit der IT-Abteilungen Server und Netze steuern. 0,45 Mrd. $ Umsatz."
+      },
+      {
+        "name": "Analytics",
+        "icon": "chart",
+        "anteil": 4,
+        "text": "Datenanalyse, inklusive der 2026 verkauften Teile Vertica und eDOCS."
+      }
     ]
   },
   "schaetzfrage": {
@@ -29,23 +74,80 @@
     "text": "4.246 von 5.246 Mio. $ Umsatz waren im Geschäftsjahr bis Juni 2026 wiederkehrend: Cloud-Abos plus Wartungsverträge."
   },
   "staerken": [
-    { "icon": "loop", "titel": "Viel wiederkehrender Umsatz", "kurz": "Rund 81 % aus Abos und Wartung.", "text": "Cloud-Abos und Wartungsverträge brachten im Geschäftsjahr 2026 zusammen 4,25 Mrd. $ ein. Diese Einnahmen wiederholen sich, solange Kunden verlängern." },
-    { "icon": "users", "titel": "Partner SAP", "kurz": "Software steckt in SAP-Systemen.", "text": "Die Content-Produkte von OpenText sind in die SAP-Software eingebettet. Das öffnet den Zugang zu vielen großen SAP-Kunden." },
-    { "icon": "lock", "titel": "Hohe Wechselhürden", "kurz": "Firmenarchive zieht man ungern um.", "text": "Wer Millionen Dokumente und Abläufe in OpenText-Software abgelegt hat, wechselt selten. Bei Wartungsverträgen lag die Verlängerungsquote zuletzt bei 93 %." }
+    {
+      "icon": "loop",
+      "titel": "Viel wiederkehrender Umsatz",
+      "kurz": "Rund 81 % aus Abos und Wartung.",
+      "text": "Cloud-Abos und Wartungsverträge brachten im Geschäftsjahr 2026 zusammen 4,25 Mrd. $ ein. Diese Einnahmen wiederholen sich, solange Kunden verlängern."
+    },
+    {
+      "icon": "users",
+      "titel": "Partner SAP",
+      "kurz": "Software steckt in SAP-Systemen.",
+      "text": "Die Content-Produkte von OpenText sind in die SAP-Software eingebettet. Das öffnet den Zugang zu vielen großen SAP-Kunden."
+    },
+    {
+      "icon": "lock",
+      "titel": "Hohe Wechselhürden",
+      "kurz": "Firmenarchive zieht man ungern um.",
+      "text": "Wer Millionen Dokumente und Abläufe in OpenText-Software abgelegt hat, wechselt selten. Bei Wartungsverträgen lag die Verlängerungsquote zuletzt bei 93 %."
+    }
   ],
   "risiken": [
-    { "icon": "bank", "titel": "Hohe Schulden", "kurz": "Rund 5,8 Mrd. $ Verbindlichkeiten.", "text": "Ende Juni 2026 hatte OpenText rund 5,8 Mrd. $ Schulden, darunter einen Übernahmekredit über 2,23 Mrd. $. Zinsen und Tilgung binden viel Geld." },
-    { "icon": "down", "titel": "Kaum Wachstum", "kurz": "Ohne Wechselkurse leicht im Minus.", "text": "Der Umsatz stieg im Geschäftsjahr 2026 nur um 1,5 %, ohne Wechselkurseffekte sank er um 1,1 %. In der Cloud sank die Verlängerungsquote auf 94 %." },
-    { "icon": "loop", "titel": "Umbau durch Zu- und Verkäufe", "kurz": "Teile werden gekauft und abgestoßen.", "text": "OpenText kauft regelmäßig Firmen und verkauft Teile wieder, zuletzt Vertica und eDOCS 2026. Der erhoffte Nutzen solcher Schritte kann ausbleiben oder später kommen." }
+    {
+      "icon": "bank",
+      "titel": "Hohe Schulden",
+      "kurz": "Rund 5,8 Mrd. $ Ende September 2026.",
+      "text": "Im Oktober 2026 löste OpenText eine 2027 fällige Anleihe über 1 Mrd. $ durch neue Anleihen mit 6,7 % und 7,15 % Zins bis 2031 und 2033 ab. Zinsen und Tilgung binden viel Geld."
+    },
+    {
+      "icon": "down",
+      "titel": "Umsatz schrumpft",
+      "kurz": "Quartal bis September 2026: minus 4 %.",
+      "text": "Von Juli bis September 2026 sank der Umsatz auf 1.236,6 Mio. $, nach 1.288,1 Mio. $ ein Jahr zuvor. Im ganzen Geschäftsjahr 2026 war er nur um 1,5 % gestiegen."
+    },
+    {
+      "icon": "loop",
+      "titel": "Umbau durch Zu- und Verkäufe",
+      "kurz": "Teile werden gekauft und abgestoßen.",
+      "text": "2026 verkaufte OpenText Vertica und eDOCS. Im Dezember 2026 vereinbarte es, Carbonite/Webroot und Zix für 800 Mio. $ abzugeben, zur Hälfte gegen einen Schuldschein des Käufers."
+    }
   ],
   "quiz": {
     "frage": "Welche Firma hat OpenText im Januar 2023 übernommen?",
-    "optionen": ["Micro Focus", "Rocket Software", "NetDocuments"],
+    "optionen": [
+      "Micro Focus",
+      "Rocket Software",
+      "NetDocuments"
+    ],
     "richtig": 0,
     "text": "Micro Focus kam 2023 dazu. An Rocket Software und NetDocuments hat OpenText dagegen Geschäftsteile verkauft."
   },
   "belege": [
-    { "titel": "OpenText: Jahresbericht Geschäftsjahr 2026 (Form 10-K, Umsatz nach Produkten, Schulden, Risiken)", "url": "https://www.sec.gov/Archives/edgar/data/1002638/000100263826000068/otex-20260630.htm", "abgerufen": "2026-12-06" },
-    { "titel": "OpenText: Ergebnisse viertes Quartal und Geschäftsjahr 2026 (Pressemitteilung)", "url": "https://www.sec.gov/Archives/edgar/data/1002638/000100263826000067/q4-26pressreleaseexhibit991.htm", "abgerufen": "2026-12-06" }
+    {
+      "titel": "OpenText: Jahresbericht Geschäftsjahr 2026 (Form 10-K, Umsatz nach Produkten, Schulden, Risiken)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1002638/000100263826000068/otex-20260630.htm",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "OpenText: Ergebnisse viertes Quartal und Geschäftsjahr 2026 (Pressemitteilung)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1002638/000100263826000067/q4-26pressreleaseexhibit991.htm",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "OpenText: Verkauf des Cybersecurity-Geschäfts für kleine Kunden an Securonix (Pressemitteilung, 07.12.2026)",
+      "url": "https://www.opentext.com/about/press-releases/opentext-to-divest-non-core-cybersecurity-smb-c-business-for-us-800-million",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "OpenText: Quartalsbericht bis 30.09.2026 (Form 10-Q, SEC)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1002638/000100263826000098/otex-20260930.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "OpenText: Neue Senior Secured Notes 2031/2033 (Form 8-K, SEC)",
+      "url": "https://www.sec.gov/Archives/edgar/data/0001002638/000100263826000091/otex-20261001.htm",
+      "abgerufen": "2026-12-09"
+    }
   ]
 }
