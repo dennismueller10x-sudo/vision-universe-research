@@ -1,40 +1,96 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "PICS",
-  "stand": "2026-12-07",
-  "hook": "Aus einer App für *Überweisungen* wurde Brasiliens drittgrößte Digitalbank.",
-  "satz": "PicPay (Holding PicS N.V.) ist eine brasilianische Digitalbank mit Zahlungen, Konto, Krediten, Versicherungen und Geldanlage in einer App.",
+  "stand": "2026-12-09",
+  "datenstand": "2026-09-30",
+  "hook": "Aus einer App für *Überweisungen* wurde eine Bank mit 46 Mio. aktiven Kunden.",
+  "satz": "PicPay (Holding PicS N.V.) ist eine brasilianische Digitalbank mit Zahlungen, Konto, Krediten, Geldanlage und seit 2026 dem Versicherer Kev in einer App.",
   "karte": "Digitalbank aus Brasilien",
   "bausteine": [
-    { "icon": "phone", "name": "App" },
-    { "icon": "card", "name": "Zahlungen" },
-    { "icon": "bank", "name": "Kredite" }
+    {
+      "icon": "phone",
+      "name": "App"
+    },
+    {
+      "icon": "card",
+      "name": "Zahlungen"
+    },
+    {
+      "icon": "bank",
+      "name": "Kredite"
+    }
   ],
   "schaetzfrage": {
-    "frage": "PicPay hatte Ende 2025 rund 67 Mio. Konten. Wie viel Prozent davon waren aktiv?",
+    "frage": "PicPay hat rund 72 Mio. Konten. Wie viel Prozent davon waren im dritten Quartal 2026 aktiv?",
     "antwort": 64,
     "einheit": "%",
-    "text": "42,7 Mio. der 67 Mio. registrierten Konten waren aktiv, also rund 64 %."
+    "text": "46,4 Mio. der rund 72 Mio. Konten waren im dritten Quartal 2026 aktiv, also rund 64 %."
   },
   "staerken": [
-    { "icon": "up", "titel": "Starkes Wachstum", "kurz": "Erträge 2025: +85 %.", "text": "Die Nettoerträge stiegen 2025 auf 10,3 Mrd. Real, der bereinigte Gewinn um 99 % auf 502 Mio. Real." },
-    { "icon": "users", "titel": "Große Kundenbasis", "kurz": "42,7 Mio. aktive Konten.", "text": "Laut Zentralbank ist PicPay die drittgrößte Digitalbank Brasiliens; über die App liefen 2025 Zahlungen von 550 Mrd. Real." },
-    { "icon": "wallet", "titel": "Eigene Einlagen", "kurz": "28,7 Mrd. Real Einlagen.", "text": "Kundengelder von 28,7 Mrd. Real (+44 %) finanzieren das Kreditgeschäft günstiger als Fremdgeld." }
+    {
+      "icon": "up",
+      "titel": "Starkes Wachstum",
+      "kurz": "Umsatz im Q3 2026: +73 %.",
+      "text": "Im dritten Quartal 2026 stieg der Umsatz ohne Kev auf 4,73 Mrd. Real, der bereinigte Nettogewinn um 157 % auf 271 Mio. Real."
+    },
+    {
+      "icon": "users",
+      "titel": "Große Kundenbasis",
+      "kurz": "46,4 Mio. aktive Kunden.",
+      "text": "Im dritten Quartal 2026 nutzten 46,4 Mio. Kunden PicPay aktiv, 10,1 % mehr als ein Jahr zuvor. Über die App liefen rund 175 Mrd. Real Zahlungen."
+    },
+    {
+      "icon": "shield",
+      "titel": "Versicherer dazugekauft",
+      "kurz": "Kev seit August 2026 im Konzern.",
+      "text": "Seit August 2026 gehört der Versicherer Kev (früher Kovr) zum Konzern. Er schrieb im dritten Quartal 2026 Prämien von 939 Mio. Real, 62 % mehr als ein Jahr zuvor."
+    }
   ],
   "risiken": [
-    { "icon": "card", "titel": "Schnell wachsende Kredite", "kurz": "Kreditbuch +128 % in einem Jahr.", "text": "Der Kreditbestand stieg 2025 auf 24,1 Mrd. Real. Bei so schnellem Wachstum zeigen sich Ausfälle oft erst später." },
-    { "icon": "coin", "titel": "Währung Real", "kurz": "Erträge in Real, Aktie in Dollar.", "text": "PicPay verdient in brasilianischen Real. Fällt der Real, sinken die Ergebnisse umgerechnet in Dollar." },
-    { "icon": "key", "titel": "Familie hat das Sagen", "kurz": "98 % der Stimmrechte bei Batista.", "text": "PicPay gehört zur J&F-Holding der Familie Batista, die nach dem Börsengang rund 98 % der Stimmrechte behält." }
+    {
+      "icon": "card",
+      "titel": "Schnell wachsende Kredite",
+      "kurz": "Kreditbuch +88 % in einem Jahr.",
+      "text": "Der Kreditbestand stieg bis September 2026 um 88 % auf 35,0 Mrd. Real. 10,7 % der Kredite waren über 90 Tage im Verzug."
+    },
+    {
+      "icon": "down",
+      "titel": "Einmalige Belastung",
+      "kurz": "Rund 325 Mio. Real im Q4 2026.",
+      "text": "Ab dem vierten Quartal 2026 schreibt PicPay unbesicherte Privatkredite nach 120 statt 360 Tagen ab. Das belastet den Gewinn einmalig mit rund 325 Mio. Real."
+    },
+    {
+      "icon": "coin",
+      "titel": "Währung Real",
+      "kurz": "Erträge in Real, Aktie in Dollar.",
+      "text": "PicPay verdient in brasilianischen Real. Fällt der Real, sinken die Ergebnisse umgerechnet in Dollar."
+    }
   ],
   "quiz": {
     "frage": "Womit fing PicPay 2012 an?",
-    "optionen": ["Geld an Freunde senden", "Kreditkarten", "Aktienhandel"],
+    "optionen": [
+      "Geld an Freunde senden",
+      "Kreditkarten",
+      "Aktienhandel"
+    ],
     "richtig": 0,
     "text": "PicPay startete als App, um Geld direkt an andere Personen zu senden, und baute daraus eine Digitalbank."
   },
   "belege": [
-    { "titel": "Finsiders Brasil: PicPay dobra lucro em 2025, primeiro balanço pós-IPO", "url": "https://finsidersbrasil.com.br/bancos-digitais/picpay-dobra-lucro-em-2025-fintech-divulga-primeiro-balanco-pos-ipo/", "abgerufen": "2026-12-07" },
-    { "titel": "Renaissance Capital: PicS (PicPay) IPO-Profil", "url": "https://www.renaissancecapital.com/Profile/PICS/PicS-(PicPay)/IPO", "abgerufen": "2026-12-07" },
-    { "titel": "TI Inside: PicPay capta R$ 2,25 bilhões em IPO em Nova York", "url": "https://tiinside.com.br/en/29/01/2026/picpay-capta-r-225-bilhoes-em-ipo-em-nova-york/", "abgerufen": "2026-12-07" }
+    {
+      "titel": "PicPay: Ergebnisse drittes Quartal 2026 (Pressemitteilung, 16.11.2026)",
+      "url": "https://stockanalysis.com/news/pr/3840-picpay-announces-third-quarter-2026-results/",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "SEC: Meldungen von PicS N.V. (20-F, 6-K)",
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001841644&type=6-K",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "TI Inside: PicPay capta R$ 2,25 bilhões em IPO em Nova York",
+      "url": "https://tiinside.com.br/en/29/01/2026/picpay-capta-r-225-bilhoes-em-ipo-em-nova-york/",
+      "abgerufen": "2026-12-07"
+    }
   ]
 }
