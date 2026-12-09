@@ -1,18 +1,18 @@
 {
  "schemaVersion": "vu-ti-api-3.0.0",
  "version": "elliott-markets-1.0.0",
- "generatedAt": "2026-12-08T06:03:59.923Z",
- "reference": "2026-12-07",
+ "generatedAt": "2026-12-09T06:03:36.350Z",
+ "reference": "2026-12-08",
  "rows": [
   {
    "t": "SPY",
    "tf": "1W",
-   "asOf": "2026-12-07",
-   "close": 721.14,
+   "asOf": "2026-12-08",
+   "close": 724.36,
    "outlook": "BULLISH",
    "structure": "UPTREND_ADVANCING",
    "confidence": "LOW",
-   "agreement": 0.6494,
+   "agreement": 0.6569,
    "template": "CONTINUATION",
    "status": "EXTENDED",
    "direction": "BULLISH",
@@ -26,7 +26,7 @@
     783
    ],
    "rr": 2.4836,
-   "distAtr": 2.96,
+   "distAtr": 3.24,
    "elliott": "FLAT:done",
    "elliottClarity": "LOW",
    "elliottApplicable": "LOW",
@@ -99,28 +99,28 @@
   {
    "t": "QQQ",
    "tf": "1W",
-   "asOf": "2026-12-07",
-   "close": 644.16,
+   "asOf": "2026-12-08",
+   "close": 649.73,
    "outlook": "BULLISH",
    "structure": "CORRECTION_IN_UPTREND",
    "confidence": "LOW",
-   "agreement": 0.4268,
+   "agreement": 0.4357,
    "template": "PULLBACK",
    "status": "APPROACHING",
    "direction": "BULLISH",
    "entry": [
     625,
-    637
+    640
    ],
    "invalidation": 552,
    "t1": [
     678,
-    691
+    690
    ],
-   "rr": 0.6738,
-   "distAtr": 0.37,
+   "rr": 0.6426,
+   "distAtr": 0.51,
    "elliott": "FLAT:done",
-   "elliottClarity": "LOW",
+   "elliottClarity": "MODERATE",
    "elliottApplicable": "LOW",
    "countQuality": "MODERATE",
    "relabelRisk": "MEDIUM",
@@ -140,18 +140,18 @@
     "base": 0.355
    },
    "alerts": {
-    "scenarioId": "tis_0aa3a428591c",
+    "scenarioId": "tis_d33fbdfe822f",
     "outlook": "BULLISH",
     "confidence": "LOW",
     "direction": "BULLISH",
     "levels": {
      "entryLow": 625,
-     "entryHigh": 637,
+     "entryHigh": 640,
      "invalidation": 552,
      "confirmation": 751.27,
      "target1": [
       678,
-      691
+      690
      ]
     },
     "flags": {
@@ -198,14 +198,14 @@
   {
    "t": "DIA",
    "tf": "1W",
-   "asOf": "2026-12-07",
-   "close": 504.42,
+   "asOf": "2026-12-08",
+   "close": 507.52,
    "outlook": "BULLISH",
    "structure": "UPTREND_ADVANCING",
    "confidence": "LOW",
-   "agreement": 0.6594,
+   "agreement": 0.671,
    "template": "CONTINUATION",
-   "status": "IN_ENTRY_ZONE",
+   "status": "APPROACHING",
    "direction": "BULLISH",
    "entry": [
     501,
@@ -217,7 +217,7 @@
     543
    ],
    "rr": 2.2263,
-   "distAtr": -0.31,
+   "distAtr": 0.06,
    "elliott": "ZIGZAG:done",
    "elliottClarity": "MODERATE",
    "elliottApplicable": "LOW",
@@ -252,7 +252,7 @@
      ]
     },
     "flags": {
-     "inEntryZone": true,
+     "inEntryZone": false,
      "invalidated": false,
      "target1Reached": false,
      "confirmed": false
@@ -290,12 +290,12 @@
   {
    "t": "IWM",
    "tf": "1W",
-   "asOf": "2026-12-07",
-   "close": 271.44,
+   "asOf": "2026-12-08",
+   "close": 270.49,
    "outlook": "BULLISH",
    "structure": "CORRECTION_IN_UPTREND",
    "confidence": "LOW",
-   "agreement": 0.6219,
+   "agreement": 0.6161,
    "template": "PULLBACK",
    "status": "APPROACHING",
    "direction": "BULLISH",
@@ -309,7 +309,7 @@
     307
    ],
    "rr": 3.0703,
-   "distAtr": 1.91,
+   "distAtr": 1.73,
    "elliott": "TRIANGLE:D",
    "elliottClarity": "LOW",
    "elliottApplicable": "LOW",
@@ -359,17 +359,22 @@
      101.4,
      "below"
     ],
-    "e": null,
+    "e": {
+     "lo": 250.5,
+     "hi": 271.4,
+     "dir": "DOWN",
+     "l": "(4)"
+    },
     "t1": {
-     "lo": 302.6,
-     "hi": 389.4,
+     "lo": 337.3,
+     "hi": 390.9,
      "dir": "UP",
-     "l": "(3)"
+     "l": "(5)"
     },
     "rw": "DOWN",
     "sc": [
-     20,
-     "STRONG_DOWN"
+     40,
+     "MIXED"
     ]
    },
    "proj": {
@@ -382,12 +387,12 @@
   {
    "t": "FEZ",
    "tf": "1W",
-   "asOf": "2026-12-07",
-   "close": 64.34,
+   "asOf": "2026-12-08",
+   "close": 64.28,
    "outlook": "BULLISH",
    "structure": "CORRECTION_IN_UPTREND",
    "confidence": "LOW",
-   "agreement": 0.592,
+   "agreement": 0.5904,
    "template": "PULLBACK",
    "status": "IN_ENTRY_ZONE",
    "direction": "BULLISH",
@@ -401,7 +406,7 @@
     72.5
    ],
    "rr": 1.6526,
-   "distAtr": -0.51,
+   "distAtr": -0.56,
    "elliott": "FLAT:done",
    "elliottClarity": "MODERATE",
    "elliottApplicable": "LOW",
@@ -479,12 +484,12 @@
   {
    "t": "URTH",
    "tf": "1W",
-   "asOf": "2026-12-07",
-   "close": 196.75,
+   "asOf": "2026-12-08",
+   "close": 197.58,
    "outlook": "BULLISH",
    "structure": "UPTREND_ADVANCING",
    "confidence": "LOW",
-   "agreement": 0.6514,
+   "agreement": 0.6587,
    "template": "CONTINUATION",
    "status": "EXTENDED",
    "direction": "BULLISH",
@@ -498,7 +503,7 @@
     213
    ],
    "rr": 3.1383,
-   "distAtr": 3.28,
+   "distAtr": 3.57,
    "elliott": "WXY:done",
    "elliottClarity": "MODERATE",
    "elliottApplicable": "LOW",
@@ -571,12 +576,12 @@
   {
    "t": "EEM",
    "tf": "1W",
-   "asOf": "2026-12-07",
-   "close": 58.03,
+   "asOf": "2026-12-08",
+   "close": 58.42,
    "outlook": "MIXED",
    "structure": "CORRECTION_IN_UPTREND",
    "confidence": "LOW",
-   "agreement": 0.3231,
+   "agreement": 0.3296,
    "template": "PULLBACK",
    "status": "APPROACHING",
    "direction": "BULLISH",
@@ -590,7 +595,7 @@
     71.5
    ],
    "rr": 5.2873,
-   "distAtr": 0.54,
+   "distAtr": 0.76,
    "elliott": "WXY:done",
    "elliottClarity": "HIGH",
    "elliottApplicable": "LOW",
@@ -670,26 +675,26 @@
   {
    "t": "BTCUSD",
    "tf": "1W",
-   "asOf": "2026-12-07",
-   "close": 47412.5753,
+   "asOf": "2026-12-08",
+   "close": 47292.0235,
    "outlook": "BEARISH",
    "structure": "DOWNTREND_ADVANCING",
    "confidence": "LOW",
-   "agreement": -0.9299,
+   "agreement": -0.9315,
    "template": "CONTINUATION",
    "status": "EXTENDED",
    "direction": "BEARISH",
    "entry": [
-    59080,
-    61420
+    59085,
+    61415
    ],
-   "invalidation": 70875,
+   "invalidation": 70870,
    "t1": [
     44265,
     46600
    ],
-   "rr": 1.3946,
-   "distAtr": 3,
+   "rr": 1.3952,
+   "distAtr": 3.04,
    "elliott": "FLAT:C",
    "elliottClarity": "MODERATE",
    "elliottApplicable": "LOW",
@@ -709,14 +714,14 @@
     "base": 0.3143
    },
    "alerts": {
-    "scenarioId": "tis_0458028daa77",
+    "scenarioId": "tis_13636ef3069d",
     "outlook": "BEARISH",
     "confidence": "LOW",
     "direction": "BEARISH",
     "levels": {
-     "entryLow": 59080,
-     "entryHigh": 61420,
-     "invalidation": 70875,
+     "entryLow": 59085,
+     "entryHigh": 61415,
+     "invalidation": 70870,
      "confirmation": 60011.6671,
      "target1": [
       44265,
@@ -762,26 +767,26 @@
   {
    "t": "ETHUSD",
    "tf": "1W",
-   "asOf": "2026-12-07",
-   "close": 1442.1359,
+   "asOf": "2026-12-08",
+   "close": 1428.4573,
    "outlook": "BEARISH",
    "structure": "DOWNTREND_ADVANCING",
    "confidence": "LOW",
-   "agreement": -0.9169,
+   "agreement": -0.9218,
    "template": "CONTINUATION",
    "status": "APPROACHING",
    "direction": "BEARISH",
    "entry": [
     1530,
-    1615
+    1610
    ],
-   "invalidation": 1805,
+   "invalidation": 1800,
    "t1": [
     1025,
     1105
    ],
-   "rr": 2.1786,
-   "distAtr": 0.7,
+   "rr": 2.1914,
+   "distAtr": 0.81,
    "elliott": "ZIGZAG:C",
    "elliottClarity": "MODERATE",
    "elliottApplicable": "LOW",
@@ -801,14 +806,14 @@
     "base": 0.3143
    },
    "alerts": {
-    "scenarioId": "tis_e6b58fc589ca",
+    "scenarioId": "tis_f4f42b4540c2",
     "outlook": "BEARISH",
     "confidence": "LOW",
     "direction": "BEARISH",
     "levels": {
      "entryLow": 1530,
-     "entryHigh": 1615,
-     "invalidation": 1805,
+     "entryHigh": 1610,
+     "invalidation": 1800,
      "confirmation": 1576.4441,
      "target1": [
       1025,
@@ -859,14 +864,14 @@
   {
    "t": "SOLUSD",
    "tf": "1W",
-   "asOf": "2026-12-07",
-   "close": 59.1109,
+   "asOf": "2026-12-08",
+   "close": 59.6701,
    "outlook": "BEARISH",
    "structure": "DOWNTREND_ADVANCING",
    "confidence": "LOW",
-   "agreement": -0.9119,
+   "agreement": -0.907,
    "template": "CONTINUATION",
-   "status": "EXTENDED",
+   "status": "APPROACHING",
    "direction": "BEARISH",
    "entry": [
     72.5,
@@ -875,10 +880,10 @@
    "invalidation": 86.5,
    "t1": [
     55.5,
-    59.5
+    60
    ],
    "rr": 1.4116,
-   "distAtr": 2.08,
+   "distAtr": 1.98,
    "elliott": "FLAT:C",
    "elliottClarity": "MODERATE",
    "elliottApplicable": "LOW",
@@ -909,7 +914,7 @@
      "confirmation": 63.5971,
      "target1": [
       55.5,
-      59.5
+      60
      ]
     },
     "flags": {
@@ -956,12 +961,12 @@
   {
    "t": "XRPUSD",
    "tf": "1W",
-   "asOf": "2026-12-07",
-   "close": 0.787,
+   "asOf": "2026-12-08",
+   "close": 0.7885,
    "outlook": "BEARISH",
    "structure": "DOWNTREND_ADVANCING",
    "confidence": "LOW",
-   "agreement": -0.918,
+   "agreement": -0.9171,
    "template": "CONTINUATION",
    "status": "APPROACHING",
    "direction": "BEARISH",
@@ -975,7 +980,7 @@
     0.77
    ],
    "rr": 1.6267,
-   "distAtr": 1.28,
+   "distAtr": 1.26,
    "elliott": "WXY:Y",
    "elliottClarity": "MODERATE",
    "elliottApplicable": "LOW",
@@ -1048,14 +1053,14 @@
   {
    "t": "XAUUSD",
    "tf": "1W",
-   "asOf": "2026-12-07",
-   "close": 3764.46,
+   "asOf": "2026-12-08",
+   "close": 3752.75,
    "outlook": "BEARISH",
    "structure": "RALLY_IN_DOWNTREND",
    "confidence": "LOW",
-   "agreement": -0.7715,
+   "agreement": -0.7752,
    "template": "PULLBACK",
-   "status": "IN_ENTRY_ZONE",
+   "status": "APPROACHING",
    "direction": "BEARISH",
    "entry": [
     3755,
@@ -1067,7 +1072,7 @@
     3565
    ],
    "rr": 1.8995,
-   "distAtr": -0.08,
+   "distAtr": 0.02,
    "elliott": "FLAT:done",
    "elliottClarity": "LOW",
    "elliottApplicable": "LOW",
@@ -1102,7 +1107,7 @@
      ]
     },
     "flags": {
-     "inEntryZone": true,
+     "inEntryZone": false,
      "invalidated": false,
      "target1Reached": false,
      "confirmed": false
@@ -1145,12 +1150,12 @@
   {
    "t": "XAGUSD",
    "tf": "1W",
-   "asOf": "2026-12-07",
-   "close": 45.742,
+   "asOf": "2026-12-08",
+   "close": 44.86,
    "outlook": "NEUTRAL",
    "structure": "CORRECTION_IN_UPTREND",
    "confidence": "LOW",
-   "agreement": -0.0125,
+   "agreement": -0.0256,
    "template": "RANGE",
    "status": "IN_RANGE",
    "direction": "NEUTRAL",
@@ -1170,7 +1175,7 @@
    "patterns": [],
    "wyckoff": null,
    "stage": 4,
-   "vol": "NORMAL",
+   "vol": "ELEVATED",
    "alignment": "UNAVAILABLE",
    "empirical": null,
    "alerts": {
@@ -1282,9 +1287,9 @@
    },
    "fr": {
     "st": "DELAYED",
-    "age": 4,
+    "age": 5,
     "last": "2026-12-01",
-    "ref": "2026-12-07",
+    "ref": "2026-12-08",
     "rc": "REFRESH_STOPPED"
    },
    "n": "Öl WTI",
@@ -1386,9 +1391,9 @@
    },
    "fr": {
     "st": "DELAYED",
-    "age": 4,
+    "age": 5,
     "last": "2026-12-01",
-    "ref": "2026-12-07",
+    "ref": "2026-12-08",
     "rc": "REFRESH_STOPPED"
    },
    "n": "Öl Brent",
@@ -1490,9 +1495,9 @@
    },
    "fr": {
     "st": "DELAYED",
-    "age": 4,
+    "age": 5,
     "last": "2026-12-01",
-    "ref": "2026-12-07",
+    "ref": "2026-12-08",
     "rc": "REFRESH_STOPPED"
    },
    "n": "Erdgas",
@@ -1501,21 +1506,6 @@
   }
  ],
  "skipped": [],
- "events": [
-  {
-   "t": "EEM",
-   "asOf": "2026-12-07",
-   "close": 58.03,
-   "type": "RECOUNT",
-   "text": "Neue Lesart: Welle [4] statt [3]"
-  },
-  {
-   "t": "BTCUSD",
-   "asOf": "2026-12-07",
-   "close": 47410,
-   "type": "RECOUNT",
-   "text": "Neue Lesart: Welle [A] statt [4]"
-  }
- ],
+ "events": [],
  "note": "Indizes über ETFs (kein lizenzierter Indexkurs), Krypto, Edelmetalle und Energie aus den Multi-Asset-Reihen; Wochenschluss, gleiche Analyse wie bei Aktien."
 }

@@ -83,29 +83,17 @@ test("PF-5 ein einzelner API-Fehler beim Warten wird wiederholt, nicht als frei 
   assert.equal(r.status, 0, r.stderr);
 });
 
-/* ---------- Boersenfenster (Steuerung 23.11.2026): Mo-Fr 13:30 <= UTC < 21:00, nur fuer Merges mit Pfaden, die pages-release ausloesen ---------- */
+/* ---------- Boersenfenster aufgehoben (Steuerung 09.12.2026): Mergen rund um die Uhr; den Schutz leistet pages-release (AUFSCHUB) ---------- */
 const frei = { runs: [] };
-const mitPfad = ["landing/scripts/ratgeber.mjs", "docs/x.md"], nurDoku = ["docs/a.md", "scripts/ci/pages-frei.sh", "scripts/ci/tests/pages-frei.test.mjs", "CLAUDE.md", "news/tests/x.test.mjs"];
-test("PF-6 Boersenfenster: Merge mit Produkt-Pfad (Mo-Fr 13:30-20:59 UTC) endet mit Exit 1 und dem Grund Boersenfenster; Grenzen 13:29 frei, 13:30 und 20:59 gesperrt, 21:00 frei", () => {
-  for (const [hm, erwartet] of [["1329", 0], ["1330", 1], ["1424", 1], ["2059", 1], ["2100", 0]]) {
+const mitPfad = ["landing/scripts/ratgeber.mjs", "docs/x.md"], nurDoku = ["docs/a.md", "scripts/ci/pages-frei.sh", "CLAUDE.md"];
+test("PF-6 kein Boersenfenster mehr: Merge mit Produkt-Pfad ist Mo-Fr 13:30-20:59 UTC frei, auch ohne --pr; die Dispatch-Pruefung gilt weiter", () => {
+  for (const hm of ["1329", "1330", "1424", "2059", "2100"]) {
     const r = lauf([frei], 0, { dow: "1", hm, pr: 9, dateien: mitPfad });
-    assert.equal(r.status, erwartet, `${hm}: ${r.stderr}`);
-    if (erwartet === 1) assert.match(r.stderr, /Boersenfenster.*PR 9.*landing\/scripts\/ratgeber\.mjs/);
+    assert.equal(r.status, 0, `${hm}: ${r.stderr}`);
+    assert.doesNotMatch(r.stderr, /Boersenfenster/);
   }
-});
-test("PF-7 Boersenfenster: Doku-, Test- und scripts/ci-Pfade sind ausgenommen (weiter nur die Dispatch-Pruefung); Dispatch belegt bleibt Exit 1", () => {
-  assert.equal(lauf([frei], 0, { dow: "3", hm: "1500", pr: 9, dateien: nurDoku }).status, 0);
-  assert.equal(lauf([{ runs: [run("pending", 5)] }], 0, { dow: "3", hm: "1500", pr: 9, dateien: nurDoku }).status, 1);
-});
-test("PF-8 Wochenende und alle Tage Mo-Fr ausserhalb des Fensters: kein Boersenfenster (Sa/So 15:00, Fr 21:00, Mo 07:00)", () => {
-  for (const [dow, hm] of [["6", "1500"], ["7", "1500"], ["5", "2100"], ["1", "0700"]]) assert.equal(lauf([frei], 0, { dow, hm, pr: 9, dateien: mitPfad }).status, 0, `${dow} ${hm}`);
-  for (const dow of ["1", "2", "3", "4", "5"]) assert.equal(lauf([frei], 0, { dow, hm: "1500", pr: 9, dateien: mitPfad }).status, 1, `Tag ${dow}`);
-});
-test("PF-9 Boersenfenster ohne --pr: Inhalt unbekannt, Exit 1 (kein Umgehen ohne PR-Nummer); Dateiliste nicht lesbar oder leer: Exit 2", () => {
-  const r = lauf([frei], 0, { dow: "2", hm: "1400" });
-  assert.equal(r.status, 1); assert.match(r.stderr, /PR-Nummer fehlt/);
-  assert.equal(lauf([frei], 0, { dow: "2", hm: "1400", pr: 9, dateien: null }).status, 2);
-  assert.equal(lauf([frei], 0, { dow: "2", hm: "1400", pr: 9, dateien: [] }).status, 2);
+  assert.equal(lauf([frei], 0, { dow: "2", hm: "1400" }).status, 0);
+  assert.equal(lauf([{ runs: [run("pending", 5)] }], 0, { dow: "3", hm: "1500", pr: 9, dateien: mitPfad }).status, 1);
 });
 
 /* ---------- Basis-Pruefung (Steuerung 29.11.2026, Anlass PG-1 nach #2493): main hat seit der PR-Basis Vertrags-/Testdateien geaendert -> Exit 1 ---------- */
