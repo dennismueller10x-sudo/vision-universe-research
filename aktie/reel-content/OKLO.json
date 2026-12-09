@@ -1,9 +1,10 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "OKLO",
-  "stand": "2026-12-06",
+  "stand": "2026-12-09",
+  "datenstand": "2026-09-30",
   "hook": "Ein Stromversorger, der noch keine einzige *Kilowattstunde* verkauft hat.",
-  "satz": "Oklo entwickelt kleine schnelle Kernreaktoren namens Aurora, will sie selbst betreiben und mit dem Strom Geld verdienen; dazu kommen medizinische Isotope.",
+  "satz": "Oklo entwickelt kleine schnelle Kernreaktoren namens Aurora und will mit dem Strom Geld verdienen; bisher kommt Umsatz nur aus zugekauften Ingenieurdiensten.",
   "karte": "Kernkraft-Entwickler ohne Umsatz",
   "bausteine": [
     { "icon": "bolt", "name": "Reaktoren" },
@@ -14,17 +15,17 @@
     "frage": "Wie viel Umsatz in Dollar hat Oklo im Jahr 2025 gemacht?",
     "antwort": 0,
     "einheit": "$",
-    "text": "Null. Oklo hat noch keinen Strom und keine Isotope verkauft. 2025 stand ein Verlust von 105,7 Mio. $."
+    "text": "Null. Oklo hat 2025 weder Strom noch Isotope verkauft. Erst in den ersten neun Monaten 2026 kamen 3,1 Mio. $ aus zugekauften Ingenieurdiensten."
   },
   "staerken": [
-    { "icon": "wallet", "titel": "Viel Geld in der Kasse", "kurz": "Rund 1,4 Mrd. $ Ende 2025.", "text": "Ende 2025 hatte Oklo 788,4 Mio. $ Bargeld und 624,1 Mio. $ Wertpapiere. Anfang 2026 kamen weitere Mittel aus Aktienverkäufen hinzu." },
+    { "icon": "wallet", "titel": "Viel Geld in der Kasse", "kurz": "Rund 3,1 Mrd. $ Ende September 2026.", "text": "Ende September 2026 hatte Oklo 3,13 Mrd. $ in Bargeld und Wertpapieren. In den ersten neun Monaten 2026 brachten Aktienverkäufe über die Börse netto 2,25 Mrd. $ ein." },
     { "icon": "users", "titel": "Großkunde Meta", "kurz": "Vorauszahlung für 1,2 Gigawatt.", "text": "Mit Meta gibt es eine Vorauszahlungs-Vereinbarung für einen geplanten Kraftwerkspark mit 1,2 Gigawatt in Pike County, Ohio." },
-    { "icon": "drop", "titel": "Brennstoff zugesagt", "kurz": "Fünf Tonnen HALEU vom Staatslabor.", "text": "Das Idaho National Laboratory hat Oklo fünf Tonnen hoch angereichertes Uran (HALEU) aus alten Brennelementen für das erste Aurora-Kraftwerk zugesagt." }
+    { "icon": "drop", "titel": "Brennstoff gesichert", "kurz": "HALEU vom Staatslabor und von Centrus.", "text": "Das Idaho National Laboratory hat Oklo fünf Tonnen HALEU-Uran zugesagt. Im November 2026 kam ein Vertrag mit Centrus Energy über Anreicherung für 2029 bis 2031 hinzu." }
   ],
   "risiken": [
-    { "icon": "down", "titel": "Verluste ohne Umsatz", "kurz": "105,7 Mio. $ Verlust 2025.", "text": "Oklo verbraucht Geld für Entwicklung und Bau, ohne Einnahmen. Der operative Verlust lag 2025 bei 139,3 Mio. $." },
+    { "icon": "down", "titel": "Verluste ohne Stromverkauf", "kurz": "123,3 Mio. $ Verlust in neun Monaten.", "text": "Oklo verbraucht Geld für Entwicklung und Bau. In den ersten neun Monaten 2026 lag der Verlust bei 123,3 Mio. $, der operative Verlust bei 195,2 Mio. $, bei nur 3,1 Mio. $ Umsatz." },
     { "icon": "scale", "titel": "Genehmigungen", "kurz": "Ohne Zulassung kein Kraftwerk.", "text": "Reaktoren brauchen Genehmigungen der Atomaufsicht NRC oder des Energieministeriums. Verzögerungen schieben den Start nach hinten." },
-    { "icon": "clock", "titel": "Langer Zeitplan", "kurz": "Erste Wärme frühestens 2028 geplant.", "text": "Das Unternehmen nennt 2028 als Ziel für die erste nukleare Wärme in Idaho und bezeichnet das selbst als ehrgeizig." }
+    { "icon": "clock", "titel": "Langer Zeitplan", "kurz": "Erstes Kraftwerk 2028 bis 2029 geplant.", "text": "Laut Bericht zum dritten Quartal 2026 soll das erste Aurora-Kraftwerk 2028 bis 2029 laufen. Mehrere Genehmigungsschritte beim Energieministerium stehen noch aus." }
   ],
   "quiz": {
     "frage": "Mit welchem Konzern hat Oklo eine Vereinbarung über 1,2 Gigawatt?",
@@ -34,7 +35,8 @@
   },
   "belege": [
     { "titel": "Oklo: Jahresbericht 2025 (SEC Form 10-K)", "url": "https://www.sec.gov/Archives/edgar/data/1849056/000162828026018698/oklo-20251231.htm", "abgerufen": "2026-12-06" },
-    { "titel": "Yahoo Finance: Oklo posts wider-than-expected Q4 loss as it moves towards commercial nuclear deployment", "url": "https://finance.yahoo.com/news/oklo-posts-wider-expected-q4-145600602.html", "abgerufen": "2026-12-06" },
+    { "titel": "Oklo: Quartalsbericht drittes Quartal 2026 (SEC Form 10-Q)", "url": "https://www.sec.gov/Archives/edgar/data/1849056/000162828026071319/oklo-20260930.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Oklo: HALEU-Liefervertrag mit Centrus Energy (SEC Form 8-K, 11.11.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1849056/000184905626000055/oklo-20261111.htm", "abgerufen": "2026-12-09" },
     { "titel": "Oklo Publishes Full-Year 2025 Financial Results and Business Update", "url": "https://seekingalpha.com/pr/20441484", "abgerufen": "2026-12-06" }
   ]
 }
