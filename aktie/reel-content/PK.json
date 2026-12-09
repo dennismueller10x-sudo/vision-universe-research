@@ -1,30 +1,72 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "PK",
-  "stand": "2026-12-06",
-  "hook": "Rund 23.000 Hotelzimmer, aber nur *90* eigene Angestellte.",
+  "stand": "2026-12-09",
+  "datenstand": "2026-09-30",
+  "hook": "Rund 21.000 Hotelzimmer, aber nur etwa *90* eigene Angestellte.",
   "satz": "Ein Immobilienkonzern, dem große Ferien- und Kongresshotels in den USA gehören, meist unter Hilton-Marken und von Hilton betrieben.",
   "karte": "Eigentümer großer Hotels",
   "bausteine": [
-    { "icon": "building", "name": "Hotels" },
-    { "icon": "food", "name": "Gastronomie" },
-    { "icon": "star", "name": "Marke Hilton" }
+    {
+      "icon": "building",
+      "name": "Hotels"
+    },
+    {
+      "icon": "food",
+      "name": "Gastronomie"
+    },
+    {
+      "icon": "star",
+      "name": "Marke Hilton"
+    }
   ],
   "segmente": {
     "gj": 2025,
     "einheit": "Mio. $",
     "items": [
-      { "name": "Kernhotels", "icon": "building", "umsatz": 2006, "gewinn": 586, "text": "Die Hotels, die Park dauerhaft halten will. 586 Mio. $ bereinigtes Hotel-EBITDA." },
-      { "name": "Hotels zum Verkauf", "icon": "key", "umsatz": 443, "gewinn": 58, "text": "Hotels, die Park abgeben will. 58 Mio. $ bereinigtes Hotel-EBITDA." }
+      {
+        "name": "Kernhotels",
+        "icon": "building",
+        "umsatz": 2006,
+        "gewinn": 586,
+        "text": "Die Hotels, die Park dauerhaft halten will. 586 Mio. $ bereinigtes Hotel-EBITDA."
+      },
+      {
+        "name": "Hotels zum Verkauf",
+        "icon": "key",
+        "umsatz": 443,
+        "gewinn": 58,
+        "text": "Hotels, die Park abgeben will. 58 Mio. $ bereinigtes Hotel-EBITDA."
+      }
     ]
   },
   "geldquellen": {
     "gj": 2025,
     "items": [
-      { "name": "Zimmer", "icon": "key", "anteil": 59, "text": "1,5 Mrd. $ aus der Vermietung von Hotelzimmern." },
-      { "name": "Essen und Trinken", "icon": "food", "anteil": 27, "text": "685 Mio. $ aus Restaurants, Bars und Banketten für Tagungen." },
-      { "name": "Zusatzleistungen", "icon": "star", "anteil": 10, "text": "259 Mio. $ aus Parken, Golf, Spa und vermieteten Ladenflächen." },
-      { "name": "Sonstiges", "icon": "dots", "anteil": 4, "text": "92 Mio. $, vor allem Dienste für benachbarte Timeshare-Anlagen." }
+      {
+        "name": "Zimmer",
+        "icon": "key",
+        "anteil": 59,
+        "text": "1,5 Mrd. $ aus der Vermietung von Hotelzimmern."
+      },
+      {
+        "name": "Essen und Trinken",
+        "icon": "food",
+        "anteil": 27,
+        "text": "685 Mio. $ aus Restaurants, Bars und Banketten für Tagungen."
+      },
+      {
+        "name": "Zusatzleistungen",
+        "icon": "star",
+        "anteil": 10,
+        "text": "259 Mio. $ aus Parken, Golf, Spa und vermieteten Ladenflächen."
+      },
+      {
+        "name": "Sonstiges",
+        "icon": "dots",
+        "anteil": 4,
+        "text": "92 Mio. $, vor allem Dienste für benachbarte Timeshare-Anlagen."
+      }
     ]
   },
   "schaetzfrage": {
@@ -34,23 +76,75 @@
     "text": "Die Hotels in Florida und Hawaii brachten 2025 über 39 % des Gesamtumsatzes."
   },
   "staerken": [
-    { "icon": "pin", "titel": "Gefragte Lagen", "kurz": "Große Hotels in Top-Zielen.", "text": "Zum Bestand gehören Häuser wie das Hilton Hawaiian Village in Waikiki und Hotels in Orlando, New Orleans und Chicago." },
-    { "icon": "users", "titel": "Hilton-Treueprogramm", "kurz": "Gäste über Hilton Honors.", "text": "Die meisten Häuser tragen Hilton-Marken und nehmen am Treueprogramm Hilton Honors teil. Das bringt Buchungen über ein weltweites Netz." },
-    { "icon": "gear", "titel": "Erneuerte Zimmer", "kurz": "Fast 250 Mio. $ für Renovierungen.", "text": "Park hat seit 2024 fast 250 Mio. $ in die Erneuerung großer Türme in Hawaii und New Orleans gesteckt." }
+    {
+      "icon": "pin",
+      "titel": "Gefragte Lagen",
+      "kurz": "Große Hotels in Top-Zielen.",
+      "text": "Zum Bestand gehören Häuser wie das Hilton Hawaiian Village in Waikiki und Hotels in Orlando, New Orleans und Chicago."
+    },
+    {
+      "icon": "users",
+      "titel": "Hilton-Treueprogramm",
+      "kurz": "Gäste über Hilton Honors.",
+      "text": "Die meisten Häuser tragen Hilton-Marken und nehmen am Treueprogramm Hilton Honors teil. Das bringt Buchungen über ein weltweites Netz."
+    },
+    {
+      "icon": "gear",
+      "titel": "Erneuerte Häuser",
+      "kurz": "Große Umbauten 2026.",
+      "text": "Das Royal Palm in Miami Beach öffnete im Juli 2026 nach einem Umbau für über 110 Mio. $ wieder. Seit August 2026 wird ein Turm des Hilton Hawaiian Village erneuert."
+    }
   ],
   "risiken": [
-    { "icon": "pin", "titel": "Wenige Märkte", "kurz": "Florida und Hawaii über 39 %.", "text": "Über 69 % der Zimmer liegen in sechs Märkten. Ein Sturm, ein Konjunktureinbruch oder neue Hotels in diesen Städten treffen Park direkt." },
-    { "icon": "star", "titel": "Abhängig von Hilton", "kurz": "Marke und Betrieb aus einer Hand.", "text": "Leidet der Ruf der Hilton-Marken oder ändert Hilton sein Treueprogramm, kann das die Auslastung der meisten Park-Hotels senken." },
-    { "icon": "down", "titel": "Abschreibungen", "kurz": "319 Mio. $ Wertminderungen 2025.", "text": "2025 schrieb Park 319 Mio. $ auf Hotels ab und schloss das Jahr mit einem Verlust. Für Hotels, die verkauft werden sollen, sind weitere Abschläge möglich." }
+    {
+      "icon": "pin",
+      "titel": "Wenige Märkte",
+      "kurz": "Florida und Hawaii über 39 %.",
+      "text": "Über 69 % der Zimmer liegen in sechs Märkten. Ein Sturm, ein Konjunktureinbruch oder neue Hotels in diesen Städten treffen Park direkt."
+    },
+    {
+      "icon": "star",
+      "titel": "Abhängig von Hilton",
+      "kurz": "Marke und Betrieb aus einer Hand.",
+      "text": "Leidet der Ruf der Hilton-Marken oder ändert Hilton sein Treueprogramm, kann das die Auslastung der meisten Park-Hotels senken."
+    },
+    {
+      "icon": "bank",
+      "titel": "Hohe Schulden",
+      "kurz": "Netto rund 3,7 Mrd. $ Ende September.",
+      "text": "Im September 2026 löste Park die 1,275 Mrd. $ Hypothek auf das Hilton Hawaiian Village mit neuen Krediten ab. Im dritten Quartal 2026 stand ein Verlust von 15 Mio. $."
+    }
   ],
   "quiz": {
     "frage": "Von welchem Hotelkonzern wurde Park Hotels 2017 abgespalten?",
-    "optionen": ["Marriott", "Hilton", "Hyatt"],
+    "optionen": [
+      "Marriott",
+      "Hilton",
+      "Hyatt"
+    ],
     "richtig": 1,
     "text": "Park entstand am 3. Januar 2017 durch die Abspaltung von Hilton und hält seitdem die Hotelimmobilien."
   },
   "belege": [
-    { "titel": "Park Hotels & Resorts: Jahresbericht 2025 (Form 10-K, Sparten, Umsatzarten, Risiken)", "url": "https://www.sec.gov/Archives/edgar/data/1617406/000161740626000006/pk-20251231.htm", "abgerufen": "2026-12-06" },
-    { "titel": "SEC EDGAR: Park Hotels & Resorts, Jahresberichte (Form 10-K)", "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001617406&type=10-K", "abgerufen": "2026-12-06" }
+    {
+      "titel": "Park Hotels & Resorts: Jahresbericht 2025 (Form 10-K, Sparten, Umsatzarten, Risiken)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1617406/000161740626000006/pk-20251231.htm",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "SEC EDGAR: Park Hotels & Resorts, Jahresberichte (Form 10-K)",
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001617406&type=10-K",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "Park Hotels & Resorts: Ergebnisse drittes Quartal 2026 (Pressemitteilung, Business Wire)",
+      "url": "https://www.morningstar.com/news/business-wire/20261104837197/park-hotels-resorts-inc-reports-third-quarter-2026-results",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "SEC EDGAR: Park Hotels & Resorts, Quartalsberichte (Form 10-Q)",
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001617406&type=10-Q",
+      "abgerufen": "2026-12-09"
+    }
   ]
 }

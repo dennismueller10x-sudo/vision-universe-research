@@ -1,14 +1,24 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "PLBC",
-  "stand": "2026-12-07",
+  "stand": "2026-12-09",
+  "datenstand": "2026-09-30",
   "hook": "Fast die Hälfte des Kundengelds kostet diese Bank *keine* Zinsen.",
-  "satz": "Plumas Bancorp ist die Holding der Plumas Bank, einer Regionalbank mit Filialen im Norden Kaliforniens und in Nevada, die vor allem Gewerbekredite vergibt.",
+  "satz": "Plumas Bancorp ist die Holding der Plumas Bank, einer Regionalbank mit 18 Filialen im Norden Kaliforniens und in Nevada, die vor allem Gewerbekredite vergibt.",
   "karte": "Regionalbank in Nordkalifornien",
   "bausteine": [
-    { "icon": "wallet", "name": "Einlagen" },
-    { "icon": "building", "name": "Gewerbekredite" },
-    { "icon": "leaf", "name": "Agrarkredite" }
+    {
+      "icon": "wallet",
+      "name": "Einlagen"
+    },
+    {
+      "icon": "building",
+      "name": "Gewerbekredite"
+    },
+    {
+      "icon": "leaf",
+      "name": "Agrarkredite"
+    }
   ],
   "schaetzfrage": {
     "frage": "Wie viel Prozent der Einlagen lagen Ende 2025 auf Konten ohne Zinsen?",
@@ -17,24 +27,75 @@
     "text": "849,0 Mio. $ von 1.809,6 Mio. $ Einlagen waren unverzinst, also 46,9 %. Das hält die Zinskosten der Bank niedrig."
   },
   "staerken": [
-    { "icon": "wallet", "titel": "Günstiges Kundengeld", "kurz": "46,9 % der Einlagen ohne Zinsen.", "text": "Ein großer Teil der Einlagen liegt auf Girokonten ohne Zinsen. 2025 erzielte die Bank 87,8 Mio. $ Zinsüberschuss." },
-    { "icon": "up", "titel": "Wachstum durch Übernahme", "kurz": "Cornerstone kam am 1. Juli 2025 dazu.", "text": "Mit der Cornerstone Community Bank stiegen die Kredite 2025 um 49 % auf 1,5 Mrd. $ und die Einlagen um 32 % auf 1,8 Mrd. $." },
-    { "icon": "pin", "titel": "Feste Wurzeln vor Ort", "kurz": "Filialen in Klein- und Mittelstädten.", "text": "Die Bank betreibt 17 Filialen in Kalifornien, dazu Standorte in Reno und Carson City in Nevada, und kennt ihre Kunden oft persönlich." }
+    {
+      "icon": "wallet",
+      "titel": "Günstiges Kundengeld",
+      "kurz": "46 % der Einlagen ohne Zinsen.",
+      "text": "Ende September 2026 lagen 46 % der Einlagen auf Girokonten ohne Zinsen. Die Zinsmarge lag im dritten Quartal 2026 bei 5,05 %."
+    },
+    {
+      "icon": "up",
+      "titel": "Gewinn nach Übernahme gestiegen",
+      "kurz": "Cornerstone kam am 1. Juli 2025 dazu.",
+      "text": "In den neun Monaten bis September 2026 verdiente die Bank 31,1 Mio. $, nach 18,6 Mio. $ ein Jahr zuvor. 2026 zählt Cornerstone erstmals voll mit."
+    },
+    {
+      "icon": "pin",
+      "titel": "Feste Wurzeln vor Ort",
+      "kurz": "Filialen in Klein- und Mittelstädten.",
+      "text": "Die Bank betreibt 16 Filialen in Kalifornien und zwei in Nevada, dazu zwei Kreditbüros in Auburn und Klamath Falls."
+    }
   ],
   "risiken": [
-    { "icon": "building", "titel": "Viel Gewerbeimmobilien", "kurz": "66,3 % der Kredite.", "text": "Zwei Drittel der Kredite sind Gewerbeimmobilien-Darlehen. Fallen dort Preise oder Mieten, steigen die Ausfälle." },
-    { "icon": "pin", "titel": "Eine Region", "kurz": "Abhängig von Nordkalifornien.", "text": "Geschäft und Sicherheiten liegen in wenigen Landkreisen. Eine schwache regionale Wirtschaft trifft die Bank direkt." },
-    { "icon": "drop", "titel": "Dürre und Agrarkredite", "kurz": "10,4 % der Kredite an Landwirte.", "text": "Im Jahresbericht nennt die Bank Dürre und knappes Wasser als Risiko: Landwirte könnten Kredite dann schwerer zurückzahlen." }
+    {
+      "icon": "building",
+      "titel": "Viel Gewerbeimmobilien",
+      "kurz": "66,3 % der Kredite Ende 2025.",
+      "text": "Zwei Drittel der Kredite sind Gewerbeimmobilien-Darlehen. Fallen dort Preise oder Mieten, steigen die Ausfälle."
+    },
+    {
+      "icon": "down",
+      "titel": "Mehr notleidende Kredite",
+      "kurz": "1,41 % der Kredite im September 2026.",
+      "text": "Notleidende Kredite stiegen von 15,0 Mio. $ Ende September 2025 auf 21,1 Mio. $ Ende September 2026, also von 1,0 % auf 1,41 % aller Kredite."
+    },
+    {
+      "icon": "drop",
+      "titel": "Dürre und Agrarkredite",
+      "kurz": "10,4 % der Kredite an Landwirte.",
+      "text": "Im Jahresbericht nennt die Bank Dürre und knappes Wasser als Risiko: Landwirte in der Region könnten Kredite dann schwerer zurückzahlen."
+    }
   ],
   "quiz": {
     "frage": "Welche Kreditart macht bei Plumas den größten Anteil aus?",
-    "optionen": ["Autokredite", "Gewerbeimmobilien", "Agrarkredite"],
+    "optionen": [
+      "Autokredite",
+      "Gewerbeimmobilien",
+      "Agrarkredite"
+    ],
     "richtig": 1,
     "text": "Gewerbeimmobilien-Kredite machten Ende 2025 66,3 % aller Kredite aus, Agrarkredite 10,4 %."
   },
   "belege": [
-    { "titel": "Plumas Bancorp: Jahresbericht 2025 (SEC Form 10-K)", "url": "https://www.sec.gov/Archives/edgar/data/1168455/000143774926008956/plbc20251231_10k.htm", "abgerufen": "2026-12-07" },
-    { "titel": "Plumas Bancorp Reports Earnings for Three Months and Year Ended December 31, 2025 (Stock Titan)", "url": "https://www.stocktitan.net/news/PLBC/plumas-bancorp-reports-earnings-for-three-months-and-year-ended-phyrdreokuye.html", "abgerufen": "2026-12-07" },
-    { "titel": "Plumas Bancorp: Ergebnismitteilung Gesamtjahr 2025 (PDF)", "url": "https://s204.q4cdn.com/650892176/files/doc_news/Plumas-Bancorp-Reports-Earnings-for-Three-Months-and-Year-Ended-December-31-2025-2026.pdf", "abgerufen": "2026-12-07" }
+    {
+      "titel": "Plumas Bancorp: Jahresbericht 2025 (SEC Form 10-K)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1168455/000143774926008956/plbc20251231_10k.htm",
+      "abgerufen": "2026-12-07"
+    },
+    {
+      "titel": "Plumas Bancorp: Ergebnismitteilung Gesamtjahr 2025 (PDF)",
+      "url": "https://s204.q4cdn.com/650892176/files/doc_news/Plumas-Bancorp-Reports-Earnings-for-Three-Months-and-Year-Ended-December-31-2025-2026.pdf",
+      "abgerufen": "2026-12-07"
+    },
+    {
+      "titel": "Plumas Bancorp Reports Record Third Quarter 2026 Earnings (Pressemitteilung, PDF)",
+      "url": "https://s204.q4cdn.com/650892176/files/doc_news/Plumas-Bancorp-Reports-Record-Third-Quarter-2026-Earnings-2026.pdf",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Plumas Bancorp Announces Chief Financial Officer Transition (22.10.2026)",
+      "url": "https://www.morningstar.com/news/globe-newswire/9847516/plumas-bancorp-announces-chief-financial-officer-transition",
+      "abgerufen": "2026-12-09"
+    }
   ]
 }
