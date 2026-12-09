@@ -1,23 +1,15 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "EG",
-  "stand": "2026-12-06",
+  "stand": "2026-12-09",
+  "datenstand": "2026-09-30",
   "hook": "Hier versichern sich *Versicherer* gegen Hurrikane und Erdbeben.",
-  "satz": "Ein Rückversicherer, der anderen Versicherern große Risiken abnimmt und daneben selbst Firmen versichert.",
+  "satz": "Ein Rückversicherer, der anderen Versicherern große Risiken abnimmt und über Makler auch Spezialrisiken von Firmen versichert.",
   "karte": "Rückversicherer für Großrisiken",
   "bausteine": [
-    {
-      "icon": "shield",
-      "name": "Rückvers."
-    },
-    {
-      "icon": "building",
-      "name": "Firmenkunden"
-    },
-    {
-      "icon": "coin",
-      "name": "Kapitalanlage"
-    }
+    { "icon": "shield", "name": "Rückvers." },
+    { "icon": "building", "name": "Firmenkunden" },
+    { "icon": "coin", "name": "Kapitalanlage" }
   ],
   "schaetzfrage": {
     "frage": "Wie viel der gebuchten Bruttobeiträge kam 2025 aus der Rückversicherung?",
@@ -26,70 +18,27 @@
     "text": "12.825 von 17.706 Mio. $ Bruttobeiträgen entfielen 2025 auf die Rückversicherung."
   },
   "staerken": [
-    {
-      "icon": "shield",
-      "titel": "Rentable Rückversicherung",
-      "kurz": "Schaden-Kosten-Quote 91,7 %.",
-      "text": "In der Rückversicherung gingen 2025 von 100 $ Beitrag 91,7 $ für Schäden und Kosten weg. Der Rest ist versicherungstechnischer Gewinn."
-    },
-    {
-      "icon": "coin",
-      "titel": "Hohe Kapitalerträge",
-      "kurz": "2,1 Mrd. $ aus Anlagen.",
-      "text": "Beiträge werden angelegt, bis Schäden zu zahlen sind. 2025 brachte das laut Unternehmen einen Rekord von 2,1 Mrd. $ Kapitalertrag."
-    },
-    {
-      "icon": "globe",
-      "titel": "Breit gestreutes Geschäft",
-      "kurz": "17,7 Mrd. $ Bruttobeiträge.",
-      "text": "Mit 17,7 Mrd. $ gebuchten Bruttobeiträgen verteilt Everest Risiken über viele Kunden, Sparten und Regionen."
-    }
+    { "icon": "shield", "titel": "Rentable Rückversicherung", "kurz": "Schaden-Kosten-Quote 91,7 %.", "text": "In der Rückversicherung gingen 2025 von 100 $ Beitrag 91,7 $ für Schäden und Kosten weg. Der Rest ist versicherungstechnischer Gewinn." },
+    { "icon": "coin", "titel": "Hohe Kapitalerträge", "kurz": "1,725 Mrd. $ in neun Monaten.", "text": "Beiträge werden angelegt, bis Schäden zu zahlen sind. In den ersten neun Monaten 2026 brachte das 1,725 Mrd. $ Kapitalertrag, nach 1,563 Mrd. $ ein Jahr zuvor." },
+    { "icon": "up", "titel": "Gewinn gestiegen", "kurz": "Neun Monate: 1,445 Mrd. $.", "text": "In den ersten neun Monaten 2026 verdiente Everest 1,445 Mrd. $ nach 1,145 Mrd. $ ein Jahr zuvor. Für 1,2 Mrd. $ kaufte die Firma eigene Aktien zurück." }
   ],
   "risiken": [
-    {
-      "icon": "bolt",
-      "titel": "Naturkatastrophen",
-      "kurz": "757 Mio. $ Katastrophenschäden.",
-      "text": "2025 kosteten Katastrophen Everest vor Steuern 757 Mio. $. Ein schweres Hurrikan- oder Erdbebenjahr kann den Gewinn stark drücken."
-    },
-    {
-      "icon": "down",
-      "titel": "Erstversicherung mit Verlust",
-      "kurz": "Schaden-Kosten-Quote 114,6 %.",
-      "text": "In der Sparte Insurance lagen Schäden und Kosten 2025 bei 114,6 % der Beiträge. Die Sparte zahlte also mehr aus, als sie einnahm."
-    },
-    {
-      "icon": "pct",
-      "titel": "Umbau lässt Beiträge sinken",
-      "kurz": "Bruttobeiträge 2025 minus 3,1 %.",
-      "text": "Everest hat ein Firmenkundengeschäft verkauft und zeichnet in Teilen der USA bewusst weniger. Die Bruttobeiträge sanken 2025 um 3,1 %."
-    }
+    { "icon": "bolt", "titel": "Naturkatastrophen", "kurz": "322 Mio. $ im dritten Quartal 2026.", "text": "Im dritten Quartal 2026 kosteten Katastrophen vor Steuern 322 Mio. $, nach 50 Mio. $ ein Jahr zuvor, unter anderem ein Erdbeben in Kolumbien. Ein schweres Jahr drückt den Gewinn stark." },
+    { "icon": "down", "titel": "Alte Schäden werden teurer", "kurz": "268 Mio. $ Nachreservierung.", "text": "Im dritten Quartal 2026 musste Everest für frühere Jahre rund 268 Mio. $ nachreservieren, vor allem für Haftpflicht. Die Rückversicherung zahlte im Quartal 108,5 $ je 100 $ Beitrag aus." },
+    { "icon": "pct", "titel": "Umbau lässt Beiträge sinken", "kurz": "Neun Monate: minus 17,3 %.", "text": "Everest hat das Firmenkunden-Einzelgeschäft abgegeben und Kanada verkauft, Kolumbien und Mexiko folgen. Die Bruttobeiträge sanken in den ersten neun Monaten 2026 um 17,3 %." }
   ],
   "quiz": {
     "frage": "Was macht ein Rückversicherer?",
-    "optionen": [
-      "Er versichert Versicherer",
-      "Er vermittelt Policen",
-      "Er prüft Schäden"
-    ],
+    "optionen": ["Er versichert Versicherer", "Er vermittelt Policen", "Er prüft Schäden"],
     "richtig": 0,
     "text": "Versicherer geben einen Teil ihrer Risiken gegen Beitrag an Rückversicherer wie Everest weiter."
   },
   "belege": [
-    {
-      "titel": "Everest Reports Fourth Quarter and Full-Year 2025 Results (Business Wire, 04.02.2026)",
-      "url": "https://www.businesswire.com/news/home/20260204637654/en",
-      "abgerufen": "2026-12-06"
-    },
-    {
-      "titel": "Everest Reports Fourth Quarter and Full-Year 2025 Results (Abdruck der Mitteilung)",
-      "url": "https://www.financialcontent.com/article/bizwire-2026-2-4-everest-reports-fourth-quarter-and-full-year-2025-results",
-      "abgerufen": "2026-12-06"
-    },
-    {
-      "titel": "Bernews: Everest Fourth Quarter & Full 2025 Results",
-      "url": "https://bernews.com/2026/02/everest-gwp-reaches-17-7-billion/",
-      "abgerufen": "2026-12-06"
-    }
+    { "titel": "Everest Reports Fourth Quarter and Full-Year 2025 Results (Business Wire, 04.02.2026)", "url": "https://www.businesswire.com/news/home/20260204637654/en", "abgerufen": "2026-12-06" },
+    { "titel": "Everest Reports Fourth Quarter and Full-Year 2025 Results (Abdruck der Mitteilung)", "url": "https://www.financialcontent.com/article/bizwire-2026-2-4-everest-reports-fourth-quarter-and-full-year-2025-results", "abgerufen": "2026-12-06" },
+    { "titel": "Bernews: Everest Fourth Quarter & Full 2025 Results", "url": "https://bernews.com/2026/02/everest-gwp-reaches-17-7-billion/", "abgerufen": "2026-12-06" },
+    { "titel": "Everest: Quartalsbericht 10-Q zum 30.09.2026 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1095073/000109507326000043/eg-20260930.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Everest: Ergebnisse drittes Quartal 2026 (Pressemitteilung, 8-K Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/1095073/000109507326000041/everest3q26earningsrelease.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Everest: 8-K vom 23.03.2026 (Verkauf Everest Insurance Company of Canada an Wawanesa)", "url": "https://www.sec.gov/Archives/edgar/data/1095073/000109507326000014/everestre-20260322.htm", "abgerufen": "2026-12-09" }
   ]
 }

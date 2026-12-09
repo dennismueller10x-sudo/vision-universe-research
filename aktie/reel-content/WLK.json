@@ -1,133 +1,56 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "WLK",
-  "stand": "2026-12-06",
+  "stand": "2026-12-09",
+  "datenstand": "2026-09-30",
   "hook": "Vom Chlor bis zur *Dachschindel* aus einem Konzern.",
   "satz": "Westlake stellt Grundchemikalien wie Chlor, Natronlauge, PVC und Polyethylen her und verarbeitet einen Teil davon zu Bauprodukten wie Rohren und Dachmaterial.",
   "karte": "Chemie- und Baustoffkonzern",
   "bausteine": [
-    {
-      "icon": "flask",
-      "name": "Chemikalien"
-    },
-    {
-      "icon": "box",
-      "name": "Kunststoffe"
-    },
-    {
-      "icon": "home",
-      "name": "Bauprodukte"
-    }
+    { "icon": "flask", "name": "Chemikalien" },
+    { "icon": "box", "name": "Kunststoffe" },
+    { "icon": "home", "name": "Bauprodukte" }
   ],
   "segmente": {
     "gj": 2025,
     "einheit": "Mrd. $",
     "items": [
-      {
-        "name": "Chemie und Kunststoff",
-        "icon": "flask",
-        "umsatz": 7.02,
-        "gewinn": -2.1,
-        "text": "Chlor, Natronlauge, PVC, Polyethylen, Epoxidharze. 7,02 Mrd. $ Umsatz, 2,10 Mrd. $ operativer Verlust."
-      },
-      {
-        "name": "Haus und Infrastruktur",
-        "icon": "home",
-        "umsatz": 4.15,
-        "gewinn": 0.59,
-        "text": "Dachmaterial, Fassaden, Rohre und Kunststoff-Mischungen. 4,15 Mrd. $ Umsatz, 0,59 Mrd. $ operativer Gewinn."
-      }
+      { "name": "Chemie und Kunststoff", "icon": "flask", "umsatz": 7.02, "gewinn": -2.1, "text": "Chlor, Natronlauge, PVC, Polyethylen, Epoxidharze. 7,02 Mrd. $ Umsatz, 2,10 Mrd. $ operativer Verlust." },
+      { "name": "Haus und Infrastruktur", "icon": "home", "umsatz": 4.15, "gewinn": 0.59, "text": "Dachmaterial, Fassaden, Rohre und Kunststoff-Mischungen. 4,15 Mrd. $ Umsatz, 0,59 Mrd. $ operativer Gewinn." }
     ]
   },
   "geldquellen": {
     "gj": 2025,
     "items": [
-      {
-        "name": "Kunststoffe",
-        "icon": "box",
-        "anteil": 36,
-        "text": "Polyethylen, PVC und Epoxidharze. 4,02 Mrd. $ Umsatz."
-      },
-      {
-        "name": "Grundchemikalien",
-        "icon": "flask",
-        "anteil": 27,
-        "text": "Vor allem Chlor und Natronlauge. 3,00 Mrd. $ Umsatz."
-      },
-      {
-        "name": "Bauprodukte fürs Haus",
-        "icon": "home",
-        "anteil": 31,
-        "text": "Dachmaterial, Fassaden und weitere Bauprodukte. 3,51 Mrd. $ Umsatz."
-      },
-      {
-        "name": "Infrastruktur",
-        "icon": "drop",
-        "anteil": 6,
-        "text": "Rohre, Formstücke und Kunststoff-Mischungen. 635 Mio. $ Umsatz."
-      }
+      { "name": "Kunststoffe", "icon": "box", "anteil": 36, "text": "Polyethylen, PVC und Epoxidharze. 4,02 Mrd. $ Umsatz." },
+      { "name": "Grundchemikalien", "icon": "flask", "anteil": 27, "text": "Vor allem Chlor und Natronlauge. 3,00 Mrd. $ Umsatz." },
+      { "name": "Bauprodukte fürs Haus", "icon": "home", "anteil": 31, "text": "Dachmaterial, Fassaden und weitere Bauprodukte. 3,51 Mrd. $ Umsatz." },
+      { "name": "Infrastruktur", "icon": "drop", "anteil": 6, "text": "Rohre, Formstücke und Kunststoff-Mischungen. 635 Mio. $ Umsatz." }
     ]
   },
   "staerken": [
-    {
-      "icon": "home",
-      "titel": "Stabile Bausparte",
-      "kurz": "20 % EBITDA-Marge im Jahr 2025.",
-      "text": "Die Bausparte kam 2025 auf 839 Mio. $ EBITDA ohne Sonderposten, eine Marge von 20 %, während die Chemie litt."
-    },
-    {
-      "icon": "loop",
-      "titel": "Eigene Vorprodukte",
-      "kurz": "Vom Chlor bis zum fertigen Rohr.",
-      "text": "Westlake stellt Grundstoffe wie PVC selbst her und verarbeitet einen Teil davon in eigenen Werken zu Rohren und Bauprodukten weiter."
-    },
-    {
-      "icon": "wallet",
-      "titel": "Viel Geld in der Kasse",
-      "kurz": "2,9 Mrd. $ Barmittel Ende 2025.",
-      "text": "Ende 2025 hielt Westlake 2,9 Mrd. $ an Barmitteln und Anlagen, bei 5,6 Mrd. $ Schulden."
-    }
+    { "icon": "home", "titel": "Stabile Bausparte", "kurz": "20 % EBITDA-Marge im Jahr 2025.", "text": "Die Bausparte kam 2025 auf 839 Mio. $ EBITDA ohne Sonderposten, eine Marge von 20 %. In den ersten neun Monaten 2026 erzielte sie 396 Mio. $ operativen Gewinn." },
+    { "icon": "loop", "titel": "Eigene Vorprodukte", "kurz": "Vom Chlor bis zum fertigen Rohr.", "text": "Westlake stellt Grundstoffe wie PVC selbst her und verarbeitet einen Teil davon weiter. 2026 kamen das PVC-Werk Wilhelmshaven und der Kabelmaterial-Hersteller ACI dazu." },
+    { "icon": "wallet", "titel": "Viel Geld in der Kasse", "kurz": "2,0 Mrd. $ Barmittel Ende September.", "text": "Ende September 2026 hielt Westlake 2,0 Mrd. $ an Barmitteln und Anlagen, bei 5,1 Mrd. $ Schulden. Ende 2025 waren es 2,9 Mrd. $ bei 5,6 Mrd. $." }
   ],
   "risiken": [
-    {
-      "icon": "down",
-      "titel": "Chemie im Abschwung",
-      "kurz": "Niedrige Preise, teure Rohstoffe.",
-      "text": "Niedrigere Verkaufspreise, höhere Kosten für Rohstoffe und Energie sowie Ausfälle in Werken drückten 2025 die Chemiesparte tief ins Minus."
-    },
-    {
-      "icon": "factory",
-      "titel": "Werksschließungen",
-      "kurz": "Vier Werke in Nordamerika dicht.",
-      "text": "2025 schloss Westlake drei Chlorvinyl-Werke und ein Styrol-Werk in Nordamerika sowie den Epoxid-Standort Pernis. Das kostete hohe Sonderabschreibungen."
-    },
-    {
-      "icon": "home",
-      "titel": "Abhängig vom Hausbau",
-      "kurz": "Weniger Neubau, weniger Dächer.",
-      "text": "Die Bausparte verkaufte 2025 weniger, vor allem Dachmaterial. Schwacher Wohnungsbau in den USA bremst Umsatz und Gewinn."
-    }
+    { "icon": "down", "titel": "Chemie im Abschwung", "kurz": "Niedrige Preise, teure Rohstoffe.", "text": "Niedrigere Preise und höhere Kosten drückten 2025 die Chemiesparte tief ins Minus. Auch im dritten Quartal 2026 schrieb sie 64 Mio. $ operativen Verlust." },
+    { "icon": "factory", "titel": "Werksschließungen", "kurz": "Nach vier Werken nun auch Köln.", "text": "2025 schloss Westlake mehrere Werke in Nordamerika und den Standort Pernis. Im September 2026 kam die Schließung des PVC-Werks Köln dazu, mit rund 205 Mio. $ erwarteten Kosten." },
+    { "icon": "scale", "titel": "Kartellklagen", "kurz": "Vergleiche um PVC-Rohrpreise.", "text": "Klagen werfen Herstellern Preisabsprachen bei PVC-Rohren vor. Westlake zahlte 67 Mio. $ und vereinbarte im November 2026 weitere 199 Mio. $, ohne Schuld anzuerkennen." }
   ],
   "quiz": {
     "frage": "Wie schloss Westlake das Jahr 2025 ab?",
-    "optionen": [
-      "Mit Rekordgewinn",
-      "Mit 1,5 Mrd. $ Verlust",
-      "Mit kleinem Gewinn"
-    ],
+    "optionen": ["Mit Rekordgewinn", "Mit 1,5 Mrd. $ Verlust", "Mit kleinem Gewinn"],
     "richtig": 1,
     "text": "Der Nettoverlust lag bei 1,51 Mrd. $, vor allem durch Abschreibungen und Werksschließungen. Ohne diese Posten: 116 Mio. $ Verlust."
   },
   "belege": [
-    {
-      "titel": "Westlake: Ergebnisse viertes Quartal und Gesamtjahr 2025 (SEC, Form 8-K, Anlage 99.1, mit Spartentabelle)",
-      "url": "https://www.sec.gov/Archives/edgar/data/1262823/000126282326000008/ex991_20251231earningsrele.htm",
-      "abgerufen": "2026-12-06"
-    },
-    {
-      "titel": "Business Wire: Westlake Corporation Reports Fourth Quarter and Full Year 2025 Results",
-      "url": "https://www.businesswire.com/news/home/20260224775286/en/Westlake-Corporation-Reports-Fourth-Quarter-and-Full-Year-2025-Results",
-      "abgerufen": "2026-12-06"
-    }
+    { "titel": "Westlake: Ergebnisse viertes Quartal und Gesamtjahr 2025 (SEC, Form 8-K, Anlage 99.1, mit Spartentabelle)", "url": "https://www.sec.gov/Archives/edgar/data/1262823/000126282326000008/ex991_20251231earningsrele.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Business Wire: Westlake Corporation Reports Fourth Quarter and Full Year 2025 Results", "url": "https://www.businesswire.com/news/home/20260224775286/en/Westlake-Corporation-Reports-Fourth-Quarter-and-Full-Year-2025-Results", "abgerufen": "2026-12-06" },
+    { "titel": "Westlake: Ergebnisse drittes Quartal 2026 (SEC, Form 8-K, Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/1262823/000126282326000076/ex991_20260930earningsrele.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Westlake: Quartalsbericht drittes Quartal 2026 (Form 10-Q, Zukäufe 2026)", "url": "https://www.sec.gov/Archives/edgar/data/1262823/000126282326000080/wlk-20260930.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Westlake: Schließung des PVC-Werks Köln (SEC, Form 8-K, 29.09.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1262823/000126282326000067/wlk-20260924.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Westlake: Vergleiche im Kartellverfahren um PVC-Rohre (SEC, Form 8-K, 20.11.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1262823/000119312526469255/d195207d8k.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Westlake: Vergleich mit direkten Abnehmern (SEC, Form 8-K, 14.04.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1262823/000119312526153703/d134802d8k.htm", "abgerufen": "2026-12-09" }
   ]
 }

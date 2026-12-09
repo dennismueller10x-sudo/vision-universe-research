@@ -1,21 +1,46 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "RDN",
-  "stand": "2026-12-06",
+  "stand": "2026-12-09",
+  "datenstand": "2026-09-30",
   "hook": "Sie versichert die *Bank*, falls ein Hauskäufer seinen Kredit nicht zahlt.",
-  "satz": "Ein US-Hypothekenversicherer: Er schützt Kreditgeber gegen Ausfälle bei Immobilienkrediten mit wenig Eigenkapital und kassiert dafür Prämien.",
+  "satz": "Ein US-Hypothekenversicherer, der Kreditgeber gegen Ausfälle bei Hauskrediten schützt und seit Februar 2026 mit Inigo auch Spezialversicherungen über Lloyd's anbietet.",
   "karte": "Versicherung für Hauskredite",
   "bausteine": [
-    { "icon": "home", "name": "Hauskredite" },
-    { "icon": "shield", "name": "Versicherung" },
-    { "icon": "bank", "name": "Kapitalanlage" }
+    {
+      "icon": "home",
+      "name": "Hauskredite"
+    },
+    {
+      "icon": "shield",
+      "name": "Versicherung"
+    },
+    {
+      "icon": "globe",
+      "name": "Lloyd's"
+    }
   ],
   "geldquellen": {
     "gj": 2025,
     "items": [
-      { "name": "Versicherungsprämien", "icon": "shield", "anteil": 79, "text": "Verdiente Nettoprämien: 941,9 Mio. $." },
-      { "name": "Zinsen aus Anlagen", "icon": "bank", "anteil": 21, "text": "Erträge aus der Anlage der Reserven: 248,8 Mio. $." },
-      { "name": "Sonstiges", "icon": "dots", "anteil": 1, "text": "Übrige Erträge: 6,5 Mio. $." }
+      {
+        "name": "Versicherungsprämien",
+        "icon": "shield",
+        "anteil": 79,
+        "text": "Verdiente Nettoprämien: 941,9 Mio. $."
+      },
+      {
+        "name": "Zinsen aus Anlagen",
+        "icon": "bank",
+        "anteil": 21,
+        "text": "Erträge aus der Anlage der Reserven: 248,8 Mio. $."
+      },
+      {
+        "name": "Sonstiges",
+        "icon": "dots",
+        "anteil": 1,
+        "text": "Übrige Erträge: 6,5 Mio. $."
+      }
     ]
   },
   "schaetzfrage": {
@@ -25,24 +50,75 @@
     "text": "Die Bestandsquote (Persistenz) lag 2025 bei 84 %. Je länger ein Kredit bleibt, desto länger fließen Prämien."
   },
   "staerken": [
-    { "icon": "chart", "titel": "Großer Versicherungsbestand", "kurz": "282,5 Mrd. $ versicherte Kredite.", "text": "Ende 2025 waren Hauskredite über 282,5 Mrd. $ versichert, so viel wie nie. 2025 kamen 55,2 Mrd. $ Neugeschäft dazu." },
-    { "icon": "coin", "titel": "Hohe Gewinne", "kurz": "618 Mio. $ aus dem Kerngeschäft.", "text": "Der Gewinn aus fortgeführten Geschäften lag 2025 bei 618 Mio. $ bei 1,2 Mrd. $ Umsatz." },
-    { "icon": "wallet", "titel": "Geld an Aktionäre", "kurz": "576 Mio. $ ausgeschüttet.", "text": "2025 gab Radian 576 Mio. $ über Dividenden und Aktienrückkäufe an die Aktionäre zurück." }
+    {
+      "icon": "chart",
+      "titel": "Großer Versicherungsbestand",
+      "kurz": "285,7 Mrd. $ versicherte Kredite.",
+      "text": "Ende September 2026 waren Hauskredite über 285,7 Mrd. $ versichert. Im dritten Quartal 2026 kamen 14,7 Mrd. $ Neugeschäft dazu."
+    },
+    {
+      "icon": "coin",
+      "titel": "Hohe Gewinne",
+      "kurz": "172 Mio. $ im dritten Quartal.",
+      "text": "Im dritten Quartal 2026 lag der Gewinn aus fortgeführten Geschäften bei 172,2 Mio. $ bei 624,1 Mio. $ Umsatz. Die Immobiliendienste wurden im August 2026 verkauft."
+    },
+    {
+      "icon": "wallet",
+      "titel": "Geld an Aktionäre",
+      "kurz": "379 Mio. $ für Rückkäufe.",
+      "text": "Von Januar bis Oktober 2026 kaufte Radian für 379 Mio. $ eigene Aktien zurück, rund 8 % der Aktien. Dazu kommt eine Quartalsdividende von 0,255 $ je Aktie."
+    }
   ],
   "risiken": [
-    { "icon": "home", "titel": "Abhängig vom Häusermarkt", "kurz": "Krise heißt mehr Schadenfälle.", "text": "Verlieren viele Menschen ihren Job oder fallen die Hauspreise, können mehr Kreditnehmer ausfallen. Dann muss Radian zahlen." },
-    { "icon": "globe", "titel": "Großer Zukauf Inigo", "kurz": "1,67 Mrd. $ für neuen Bereich.", "text": "Anfang Februar 2026 übernahm Radian den Spezialversicherer Inigo für 1,67 Mrd. $. Das neue Geschäft muss erst eingegliedert werden." },
-    { "icon": "scale", "titel": "Regeln für Hypotheken", "kurz": "Fannie Mae und Freddie Mac.", "text": "Ein großer Teil des Geschäfts hängt an den Vorgaben der staatsnahen Hypothekenfinanzierer. Ändern sich deren Regeln, ändert sich die Nachfrage." }
+    {
+      "icon": "home",
+      "titel": "Abhängig vom Häusermarkt",
+      "kurz": "Krise heißt mehr Schadenfälle.",
+      "text": "Verlieren viele Menschen ihren Job oder fallen die Hauspreise, können mehr Kreditnehmer ausfallen. Dann muss Radian zahlen."
+    },
+    {
+      "icon": "globe",
+      "titel": "Neues Spezialgeschäft",
+      "kurz": "Katastrophen und sinkende Prämien.",
+      "text": "Seit Februar 2026 versichert Radian über Inigo bei Lloyd's auch Gewerbe- und Rückversicherungsrisiken. Naturkatastrophen können große Schäden auslösen; die Prämiensätze sinken."
+    },
+    {
+      "icon": "scale",
+      "titel": "Regeln für Hypotheken",
+      "kurz": "Fannie Mae und Freddie Mac.",
+      "text": "Ein großer Teil des Geschäfts hängt an den Vorgaben der staatsnahen Hypothekenfinanzierer. Ändern sich deren Regeln, ändert sich die Nachfrage."
+    }
   ],
   "quiz": {
     "frage": "Woher kam 2025 der größte Teil des Umsatzes von Radian?",
-    "optionen": ["Zinsen aus Anlagen", "Versicherungsprämien", "Hausverkäufe"],
+    "optionen": [
+      "Zinsen aus Anlagen",
+      "Versicherungsprämien",
+      "Hausverkäufe"
+    ],
     "richtig": 1,
     "text": "941,9 von 1.197,1 Mio. $ Umsatz 2025 waren verdiente Versicherungsprämien, rund 79 %."
   },
   "belege": [
-    { "titel": "Radian: Ergebnisse viertes Quartal und Gesamtjahr 2025 (SEC Form 8-K, Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/890926/000119312526058134/rdn-ex99_1.htm", "abgerufen": "2026-12-06" },
-    { "titel": "Radian Group: Jahresbericht 2025 (Form 10-K)", "url": "https://www.sec.gov/Archives/edgar/data/890926/000119312526061383/rdn-20251231.htm", "abgerufen": "2026-12-06" },
-    { "titel": "Radian Announces Fourth Quarter and Full Year 2025 Financial Results (Business Wire)", "url": "https://www.businesswire.com/news/home/20260212179254/en", "abgerufen": "2026-12-06" }
+    {
+      "titel": "Radian: Ergebnisse drittes Quartal 2026 (SEC Form 8-K, Anlage 99.1)",
+      "url": "https://www.sec.gov/Archives/edgar/data/890926/000119312526448639/rdn-ex99_1.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Radian Group: Quartalsbericht zum 30.09.2026 (Form 10-Q)",
+      "url": "https://www.sec.gov/Archives/edgar/data/890926/000119312526451985/rdn-20260930.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Radian: Ergebnisse viertes Quartal und Gesamtjahr 2025 (SEC Form 8-K, Anlage 99.1)",
+      "url": "https://www.sec.gov/Archives/edgar/data/890926/000119312526058134/rdn-ex99_1.htm",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "Radian Group: Jahresbericht 2025 (Form 10-K)",
+      "url": "https://www.sec.gov/Archives/edgar/data/890926/000119312526061383/rdn-20251231.htm",
+      "abgerufen": "2026-12-06"
+    }
   ]
 }

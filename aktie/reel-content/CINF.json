@@ -1,137 +1,55 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "CINF",
-  "stand": "2026-12-06",
+  "stand": "2026-12-09",
+  "datenstand": "2026-09-30",
   "hook": "2025 begann mit dem teuersten Schaden der *Firmengeschichte*.",
   "satz": "Ein US-Versicherer aus Ohio, der Firmen und Privatleute über unabhängige Agenturen versichert und die Beiträge am Kapitalmarkt anlegt.",
   "karte": "Sachversicherer über Agenturen",
   "bausteine": [
-    {
-      "icon": "building",
-      "name": "Firmenkunden"
-    },
-    {
-      "icon": "home",
-      "name": "Privatkunden"
-    },
-    {
-      "icon": "coin",
-      "name": "Kapitalanlage"
-    }
+    { "icon": "building", "name": "Firmenkunden" },
+    { "icon": "home", "name": "Privatkunden" },
+    { "icon": "coin", "name": "Kapitalanlage" }
   ],
   "geldquellen": {
     "gj": 2025,
     "items": [
-      {
-        "name": "Firmenversicherung",
-        "icon": "building",
-        "anteil": 39,
-        "text": "Verdiente Beiträge von Unternehmen, etwa für Gebäude und Haftpflicht: 4.863 Mio. $."
-      },
-      {
-        "name": "Privatversicherung",
-        "icon": "home",
-        "anteil": 25,
-        "text": "Verdiente Beiträge für Auto- und Wohngebäudeversicherungen: 3.199 Mio. $."
-      },
-      {
-        "name": "Gewinne aus Anlagen",
-        "icon": "up",
-        "anteil": 11,
-        "text": "Kursgewinne des Wertpapierbestands, die in die Erlöse zählen: 1.442 Mio. $."
-      },
-      {
-        "name": "Zinsen und Dividenden",
-        "icon": "coin",
-        "anteil": 9,
-        "text": "Laufende Erträge aus Anleihen und Aktien: 1.165 Mio. $."
-      },
-      {
-        "name": "Rückvers. und Global",
-        "icon": "globe",
-        "anteil": 7,
-        "text": "Beiträge von Cincinnati Re und Cincinnati Global: 893 Mio. $."
-      },
-      {
-        "name": "Spezialrisiken (E&S)",
-        "icon": "shield",
-        "anteil": 6,
-        "text": "Beiträge für Risiken, die Standardversicherer nicht zeichnen: 698 Mio. $."
-      },
-      {
-        "name": "Lebensversicherung",
-        "icon": "heart",
-        "anteil": 3,
-        "text": "Verdiente Beiträge der Lebensversicherung: 330 Mio. $."
-      }
+      { "name": "Firmenversicherung", "icon": "building", "anteil": 39, "text": "Verdiente Beiträge von Unternehmen, etwa für Gebäude und Haftpflicht: 4.863 Mio. $." },
+      { "name": "Privatversicherung", "icon": "home", "anteil": 25, "text": "Verdiente Beiträge für Auto- und Wohngebäudeversicherungen: 3.199 Mio. $." },
+      { "name": "Gewinne aus Anlagen", "icon": "up", "anteil": 11, "text": "Kursgewinne des Wertpapierbestands, die in die Erlöse zählen: 1.442 Mio. $." },
+      { "name": "Zinsen und Dividenden", "icon": "coin", "anteil": 9, "text": "Laufende Erträge aus Anleihen und Aktien: 1.165 Mio. $." },
+      { "name": "Rückvers. und Global", "icon": "globe", "anteil": 7, "text": "Beiträge von Cincinnati Re und Cincinnati Global: 893 Mio. $." },
+      { "name": "Spezialrisiken (E&S)", "icon": "shield", "anteil": 6, "text": "Beiträge für Risiken, die Standardversicherer nicht zeichnen: 698 Mio. $." },
+      { "name": "Lebensversicherung", "icon": "heart", "anteil": 3, "text": "Verdiente Beiträge der Lebensversicherung: 330 Mio. $." }
     ]
   },
   "schaetzfrage": {
     "frage": "Wie viel von 100 $ Beitrag gingen 2025 für Schäden und Kosten weg?",
     "antwort": 95,
     "einheit": "%",
-    "text": "Die Schaden-Kosten-Quote der Sachversicherung lag 2025 bei 94,9 %."
+    "text": "Die Schaden-Kosten-Quote der Sachversicherung lag 2025 bei 94,9 %, von Januar bis September 2026 bei 95,8 %."
   },
   "staerken": [
-    {
-      "icon": "building",
-      "titel": "Firmengeschäft mit Gewinn",
-      "kurz": "Schaden-Kosten-Quote 91,1 %.",
-      "text": "Die Firmenversicherung, die größte Sparte, erzielte 2025 einen versicherungstechnischen Gewinn von 439 Mio. $."
-    },
-    {
-      "icon": "users",
-      "titel": "Vertrieb über Agenturen",
-      "kurz": "420 neue Agenturen im Jahr 2025.",
-      "text": "Cincinnati Financial verkauft über unabhängige Agenturen vor Ort und hat 2025 420 weitere Agenturen neu angebunden."
-    },
-    {
-      "icon": "coin",
-      "titel": "Kapitalanlage als zweites Bein",
-      "kurz": "1.165 Mio. $ laufender Ertrag.",
-      "text": "Zinsen und Dividenden brachten 2025 1.165 Mio. $, 14 % mehr als im Vorjahr. Das stützt den Gewinn auch in schadenreichen Jahren."
-    }
+    { "icon": "home", "titel": "Privatsparte wieder mit Gewinn", "kurz": "Quote 95,6 % bis September 2026.", "text": "Nach einem Verlust 2025 lag die Schaden-Kosten-Quote der Privatversicherung von Januar bis September 2026 bei 95,6 %, nach 111,8 % ein Jahr zuvor." },
+    { "icon": "users", "titel": "Vertrieb über Agenturen", "kurz": "300 neue Agenturen bis September 2026.", "text": "Cincinnati Financial verkauft über unabhängige Agenturen vor Ort. 2025 kamen 420 Agenturen dazu, von Januar bis September 2026 weitere 300." },
+    { "icon": "coin", "titel": "Kapitalanlage als zweites Bein", "kurz": "1.165 Mio. $ laufender Ertrag 2025.", "text": "Zinsen und Dividenden brachten 2025 1.165 Mio. $, 14 % mehr als im Vorjahr. Von Januar bis September 2026 stiegen sie um weitere 12 %." }
   ],
   "risiken": [
-    {
-      "icon": "bolt",
-      "titel": "Naturkatastrophen",
-      "kurz": "10,8 % der Beiträge für Katastrophen.",
-      "text": "Die Waldbrände in Südkalifornien im Januar 2025 waren laut Unternehmen der schwerste Katastrophenschaden der Firmengeschichte."
-    },
-    {
-      "icon": "home",
-      "titel": "Privatsparte mit Verlust",
-      "kurz": "Schaden-Kosten-Quote 103,6 %.",
-      "text": "In der Privatversicherung überstiegen Schäden und Kosten 2025 die Beiträge. Der versicherungstechnische Verlust lag bei 111 Mio. $."
-    },
-    {
-      "icon": "chart",
-      "titel": "Schwankende Anlagegewinne",
-      "kurz": "Kurse bewegen das Ergebnis.",
-      "text": "Kursveränderungen des Aktienbestands zählen zu den Erlösen. 2025 waren das plus 1.442 Mio. $, in schwachen Börsenjahren kann es ein Minus sein."
-    }
+    { "icon": "bolt", "titel": "Naturkatastrophen", "kurz": "Großschäden schwanken stark.", "text": "Die Waldbrände in Südkalifornien im Januar 2025 waren laut Firma ihr bisher schwerster Katastrophenschaden. Im dritten Quartal 2026 kosteten Katastrophen 10,8 % der Beiträge." },
+    { "icon": "building", "titel": "Firmensparte schwächer", "kurz": "Quote 98,5 % bis September 2026.", "text": "2025 brachte die Firmenversicherung bei einer Quote von 91,1 % noch 439 Mio. $ Gewinn. Von Januar bis September 2026 stieg die Quote auf 98,5 % nach 92,0 %." },
+    { "icon": "chart", "titel": "Schwankende Anlagegewinne", "kurz": "Kurse bewegen das Ergebnis.", "text": "Kursveränderungen des Aktienbestands zählen zu den Erlösen. 2025 waren das plus 1.442 Mio. $. Im dritten Quartal 2026 lagen die Gesamterlöse 18 % unter dem Vorjahr." }
   ],
   "quiz": {
     "frage": "Welche Sparte nimmt die meisten Beiträge ein?",
-    "optionen": [
-      "Lebensversicherung",
-      "Privatversicherung",
-      "Firmenversicherung"
-    ],
+    "optionen": ["Lebensversicherung", "Privatversicherung", "Firmenversicherung"],
     "richtig": 2,
     "text": "Die Firmenversicherung verdiente 2025 4.863 Mio. $ Beiträge, rund 39 % der Erlöse."
   },
   "belege": [
-    {
-      "titel": "Cincinnati Financial: Ergebnisse 4. Quartal und Gesamtjahr 2025 (Form 8-K, Anlage 99.1)",
-      "url": "https://www.sec.gov/Archives/edgar/data/20286/000002028626000005/exhibit991q425.htm",
-      "abgerufen": "2026-12-06"
-    },
-    {
-      "titel": "Cincinnati Financial Reports Fourth-Quarter and Full-Year 2025 Results (Abdruck der Mitteilung)",
-      "url": "https://finviz.com/news/304883/cincinnati-financial-reports-fourth-quarter-and-full-year-2025-results",
-      "abgerufen": "2026-12-06"
-    }
+    { "titel": "Cincinnati Financial: Ergebnisse 4. Quartal und Gesamtjahr 2025 (Form 8-K, Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/20286/000002028626000005/exhibit991q425.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Cincinnati Financial Reports Fourth-Quarter and Full-Year 2025 Results (Abdruck der Mitteilung)", "url": "https://finviz.com/news/304883/cincinnati-financial-reports-fourth-quarter-and-full-year-2025-results", "abgerufen": "2026-12-06" },
+    { "titel": "Cincinnati Financial: Quartalsbericht Form 10-Q zum 30.09.2026 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/20286/000002028626000060/cinf-20260930.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Cincinnati Financial: Ergebnisse drittes Quartal 2026 (Form 8-K, Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/20286/000002028626000059/exhibit9913q26.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Cincinnati Financial: Erweitertes Aktienrückkaufprogramm (Form 8-K, 25.08.2026)", "url": "https://www.sec.gov/Archives/edgar/data/20286/000002028626000049/cinf-20260821.htm", "abgerufen": "2026-12-09" }
   ]
 }

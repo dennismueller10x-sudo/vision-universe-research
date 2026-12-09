@@ -1,65 +1,30 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "NTRS",
-  "stand": "2026-12-06",
+  "stand": "2026-12-09",
+  "datenstand": "2026-09-30",
   "hook": "Diese Bank verwahrt *Billionen*, die ihr gar nicht gehören.",
   "satz": "Eine 1889 gegründete Bank aus Chicago, die Wertpapiere für Großanleger verwahrt und das Vermögen wohlhabender Familien verwaltet.",
   "karte": "Verwahrbank und Vermögensverwalter",
   "bausteine": [
-    {
-      "icon": "lock",
-      "name": "Verwahrung"
-    },
-    {
-      "icon": "gem",
-      "name": "Vermögen"
-    },
-    {
-      "icon": "pct",
-      "name": "Zinsen"
-    }
+    { "icon": "lock", "name": "Verwahrung" },
+    { "icon": "gem", "name": "Vermögen" },
+    { "icon": "pct", "name": "Zinsen" }
   ],
   "segmente": {
     "gj": 2025,
     "einheit": "Mio. $",
     "items": [
-      {
-        "name": "Asset Servicing",
-        "icon": "lock",
-        "umsatz": 4764.7,
-        "gewinn": 882.6,
-        "text": "Verwahrung, Abwicklung und Verwaltung für Pensionskassen und Fonds. 4.764,7 Mio. $ Erträge, 882,6 Mio. $ Nettogewinn."
-      },
-      {
-        "name": "Wealth Management",
-        "icon": "gem",
-        "umsatz": 3376.7,
-        "gewinn": 980.7,
-        "text": "Vermögensverwaltung und Bankdienste für wohlhabende Familien. 3.376,7 Mio. $ Erträge, 980,7 Mio. $ Nettogewinn."
-      }
+      { "name": "Asset Servicing", "icon": "lock", "umsatz": 4764.7, "gewinn": 882.6, "text": "Verwahrung, Abwicklung und Verwaltung für Pensionskassen und Fonds. 4.764,7 Mio. $ Erträge, 882,6 Mio. $ Nettogewinn." },
+      { "name": "Wealth Management", "icon": "gem", "umsatz": 3376.7, "gewinn": 980.7, "text": "Vermögensverwaltung und Bankdienste für wohlhabende Familien. 3.376,7 Mio. $ Erträge, 980,7 Mio. $ Nettogewinn." }
     ]
   },
   "geldquellen": {
     "gj": 2025,
     "items": [
-      {
-        "name": "Verwahrgebühren",
-        "icon": "lock",
-        "anteil": 62,
-        "text": "Laufende Gebühren für Verwahrung, Fondsverwaltung und Vermögensverwaltung: 5.017,8 Mio. $."
-      },
-      {
-        "name": "Zinsüberschuss",
-        "icon": "pct",
-        "anteil": 30,
-        "text": "Zinsen auf Kundeneinlagen, die die Bank anlegt oder verleiht: 2.411,0 Mio. $."
-      },
-      {
-        "name": "Übrige Erträge",
-        "icon": "dots",
-        "anteil": 8,
-        "text": "Unter anderem Devisenhandel für Kunden und weitere Dienstleistungen."
-      }
+      { "name": "Verwahrgebühren", "icon": "lock", "anteil": 62, "text": "Laufende Gebühren für Verwahrung, Fondsverwaltung und Vermögensverwaltung: 5.017,8 Mio. $." },
+      { "name": "Zinsüberschuss", "icon": "pct", "anteil": 30, "text": "Zinsen auf Kundeneinlagen, die die Bank anlegt oder verleiht: 2.411,0 Mio. $." },
+      { "name": "Übrige Erträge", "icon": "dots", "anteil": 8, "text": "Unter anderem Devisenhandel für Kunden und weitere Dienstleistungen." }
     ]
   },
   "schaetzfrage": {
@@ -69,65 +34,27 @@
     "text": "980,7 von 1.736,9 Mio. $ Nettogewinn kamen 2025 aus Wealth Management."
   },
   "staerken": [
-    {
-      "icon": "lock",
-      "titel": "Riesige verwahrte Vermögen",
-      "kurz": "17,4 Billionen $ in Verwahrung.",
-      "text": "Im Asset Servicing verwahrte und verwaltete die Bank Ende 2025 Kundenvermögen von 17,4 Billionen $. Ein Wechsel der Verwahrbank ist für Kunden aufwendig."
-    },
-    {
-      "icon": "loop",
-      "titel": "Laufende Gebühren",
-      "kurz": "62 % der Erträge sind Gebühren.",
-      "text": "Der größte Teil der Erträge sind wiederkehrende Gebühren auf verwahrtes und verwaltetes Vermögen, nicht Zinsen auf Kredite."
-    },
-    {
-      "icon": "gem",
-      "titel": "Ertragreiche Vermögensverwaltung",
-      "kurz": "Kleinere Sparte, größerer Gewinn.",
-      "text": "Wealth Management verwaltete Ende 2025 507,2 Mrd. $ und erzielte mit weniger Erträgen mehr Nettogewinn als das Asset Servicing."
-    }
+    { "icon": "lock", "titel": "Riesige verwahrte Vermögen", "kurz": "18,5 Billionen $ im Asset Servicing.", "text": "Ende September 2026 verwahrte und verwaltete die Bank im Asset Servicing Kundenvermögen von 18,5 Billionen $, 9 % mehr als ein Jahr zuvor. Ein Wechsel der Verwahrbank ist aufwendig." },
+    { "icon": "loop", "titel": "Laufende Gebühren", "kurz": "62 % der Erträge 2025 waren Gebühren.", "text": "Von Januar bis September 2026 brachten die Gebühren 4.063,9 Mio. $, 10 % mehr als im Vorjahr. Der Nettogewinn stieg im selben Zeitraum um 54 % auf 1.960,6 Mio. $." },
+    { "icon": "gem", "titel": "Ertragreiche Vermögensverwaltung", "kurz": "Kleinere Sparte, größerer Gewinn.", "text": "Wealth Management erzielte 2025 mit weniger Erträgen mehr Nettogewinn als das Asset Servicing. Im dritten Quartal 2026 verkaufte die Bank daraus ihr Geschäft mit Vormundschaften." }
   ],
   "risiken": [
-    {
-      "icon": "down",
-      "titel": "Gebühren hängen an den Märkten",
-      "kurz": "Fallende Kurse, weniger Gebühren.",
-      "text": "Viele Gebühren bemessen sich am Wert der verwahrten und verwalteten Vermögen. Sinken die Börsenkurse, sinken auch die Gebühren."
-    },
-    {
-      "icon": "pct",
-      "titel": "Zinsüberschuss schwankt",
-      "kurz": "30 % der Erträge sind Zinsen.",
-      "text": "2.411,0 Mio. $ Zinsüberschuss hängen am Zinsniveau und daran, wie viel Geld Kunden als Einlage bei der Bank liegen lassen."
-    },
-    {
-      "icon": "users",
-      "titel": "Große Wettbewerber",
-      "kurz": "Preisdruck im Verwahrgeschäft.",
-      "text": "Im Verwahrgeschäft konkurriert Northern Trust mit deutlich größeren Banken. Großkunden verhandeln Gebühren hart, 30 % der Erträge kommen aus dem Ausland."
-    }
+    { "icon": "down", "titel": "Gebühren hängen an den Märkten", "kurz": "Fallende Kurse, weniger Gebühren.", "text": "Viele Gebühren bemessen sich am Wert der verwahrten und verwalteten Vermögen. Sinken die Börsenkurse, sinken auch die Gebühren." },
+    { "icon": "pct", "titel": "Zinsüberschuss schwankt", "kurz": "30 % der Erträge 2025 waren Zinsen.", "text": "Der Zinsüberschuss lag im dritten Quartal 2026 bei 671,4 Mio. $. Er hängt am Zinsniveau und daran, wie viel Geld Kunden als Einlage bei der Bank liegen lassen." },
+    { "icon": "users", "titel": "Große Wettbewerber", "kurz": "Preisdruck im Verwahrgeschäft.", "text": "Im Verwahrgeschäft konkurriert Northern Trust mit deutlich größeren Banken, Großkunden verhandeln Gebühren hart. Dazu geht Finanzchef David Fox um Ende März 2027 in Ruhestand." }
   ],
   "quiz": {
     "frage": "Welche Sparte brachte 2025 mehr Nettogewinn?",
-    "optionen": [
-      "Asset Servicing",
-      "Wealth Management",
-      "Beide gleich viel"
-    ],
+    "optionen": ["Asset Servicing", "Wealth Management", "Beide gleich viel"],
     "richtig": 1,
     "text": "Wealth Management: 980,7 Mio. $, Asset Servicing: 882,6 Mio. $."
   },
   "belege": [
-    {
-      "titel": "Northern Trust: Geschäftsbericht 2025 (Form ARS, Spartenbericht)",
-      "url": "https://www.sec.gov/Archives/edgar/data/73124/000007312426000024/ntrsannualreport_2025.pdf",
-      "abgerufen": "2026-12-06"
-    },
-    {
-      "titel": "Northern Trust: Jahresbericht 2025 (Form 10-K)",
-      "url": "https://www.sec.gov/Archives/edgar/data/73124/000007312426000016/ntrs-20251231.htm",
-      "abgerufen": "2026-12-06"
-    }
+    { "titel": "Northern Trust: Geschäftsbericht 2025 (Form ARS, Spartenbericht)", "url": "https://www.sec.gov/Archives/edgar/data/73124/000007312426000024/ntrsannualreport_2025.pdf", "abgerufen": "2026-12-06" },
+    { "titel": "Northern Trust: Jahresbericht 2025 (Form 10-K)", "url": "https://www.sec.gov/Archives/edgar/data/73124/000007312426000016/ntrs-20251231.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Northern Trust: Quartalsbericht Form 10-Q zum 30.09.2026 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/73124/000007312426000066/ntrs-20260930.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Northern Trust: Ergebnisse drittes Quartal 2026 (Form 8-K, Mitteilung vom 21.10.2026)", "url": "https://www.sec.gov/Archives/edgar/data/73124/000007312426000063/q32026earningsreleaseex991.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Northern Trust: Finanzchef David Fox kündigt Ruhestand an (Form 8-K, 29.09.2026)", "url": "https://www.sec.gov/Archives/edgar/data/73124/000007312426000057/ntrs-20260928.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Northern Trust: Anleihen über 2 Mrd. $ (Form 8-K, 10.11.2026)", "url": "https://www.sec.gov/Archives/edgar/data/73124/000119312526455429/d120704d8k.htm", "abgerufen": "2026-12-09" }
   ]
 }

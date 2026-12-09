@@ -1,57 +1,24 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "SQM",
-  "stand": "2026-12-06",
+  "stand": "2026-12-09",
+  "datenstand": "2026-09-30",
   "hook": "Ein Bergbaukonzern, der aus *Salzsole* Akku-Rohstoff macht.",
   "satz": "Ein chilenischer Rohstoffkonzern, der in der Atacama-Wüste Lithium gewinnt und dazu Jod, Spezialdünger und Kalisalz verkauft.",
   "karte": "Lithium und Jod aus Chile",
   "bausteine": [
-    {
-      "icon": "bolt",
-      "name": "Lithium"
-    },
-    {
-      "icon": "flask",
-      "name": "Jod"
-    },
-    {
-      "icon": "leaf",
-      "name": "Dünger"
-    }
+    { "icon": "bolt", "name": "Lithium" },
+    { "icon": "flask", "name": "Jod" },
+    { "icon": "leaf", "name": "Dünger" }
   ],
   "geldquellen": {
     "gj": 2025,
     "items": [
-      {
-        "name": "Lithium",
-        "icon": "bolt",
-        "anteil": 50,
-        "text": "Lithiumkarbonat und -hydroxid für Akkus. 2.288,2 Mio. $ Umsatz 2025."
-      },
-      {
-        "name": "Jod",
-        "icon": "flask",
-        "anteil": 23,
-        "text": "Jod und Jodverbindungen, etwa für Röntgen-Kontrastmittel. 1.042,8 Mio. $."
-      },
-      {
-        "name": "Spezialdünger",
-        "icon": "leaf",
-        "anteil": 21,
-        "text": "Pflanzennährstoffe für Obst, Gemüse und Gewächshäuser. 982,4 Mio. $."
-      },
-      {
-        "name": "Kalisalz",
-        "icon": "food",
-        "anteil": 3,
-        "text": "Kaliumchlorid und -sulfat als Dünger. 155,5 Mio. $, deutlich weniger als 2024."
-      },
-      {
-        "name": "Industriechemie u. a.",
-        "icon": "dots",
-        "anteil": 2,
-        "text": "Industriechemikalien und sonstige Produkte, zusammen rund 107 Mio. $."
-      }
+      { "name": "Lithium", "icon": "bolt", "anteil": 50, "text": "Lithiumkarbonat und -hydroxid für Akkus. 2.288,2 Mio. $ Umsatz 2025." },
+      { "name": "Jod", "icon": "flask", "anteil": 23, "text": "Jod und Jodverbindungen, etwa für Röntgen-Kontrastmittel. 1.042,8 Mio. $." },
+      { "name": "Spezialdünger", "icon": "leaf", "anteil": 21, "text": "Pflanzennährstoffe für Obst, Gemüse und Gewächshäuser. 982,4 Mio. $." },
+      { "name": "Kalisalz", "icon": "food", "anteil": 3, "text": "Kaliumchlorid und -sulfat als Dünger. 155,5 Mio. $, deutlich weniger als 2024." },
+      { "name": "Industriechemie u. a.", "icon": "dots", "anteil": 2, "text": "Industriechemikalien und sonstige Produkte, zusammen rund 107 Mio. $." }
     ]
   },
   "schaetzfrage": {
@@ -61,70 +28,26 @@
     "text": "Rund 42 % des Bruttogewinns 2025 kamen aus Jod, obwohl es nur 23 % vom Umsatz brachte."
   },
   "staerken": [
-    {
-      "icon": "gem",
-      "titel": "Lange Rohstoffzugänge",
-      "kurz": "Lithium aus der Atacama-Wüste.",
-      "text": "SQM fördert Lithium in der chilenischen Atacama. 2025 erreichte das Gemeinschaftsunternehmen Nova Andino Litio 233.000 Tonnen Lithiumkarbonat-Äquivalent."
-    },
-    {
-      "icon": "flask",
-      "titel": "Starkes Jod-Geschäft",
-      "kurz": "Rund 42 % des Bruttogewinns.",
-      "text": "Der Jod-Umsatz stieg 2025 um 7,7 % auf 1.042,8 Mio. $. Jod wird unter anderem für Röntgen-Kontrastmittel gebraucht."
-    },
-    {
-      "icon": "globe",
-      "titel": "Mehr als nur Chile",
-      "kurz": "Raffinerie in Australien.",
-      "text": "Die Lithium-Raffinerie Kwinana in Australien hat im Januar 2026 erstmals Lithiumhydroxid ausgeliefert."
-    }
+    { "icon": "gem", "titel": "Lange Rohstoffzugänge", "kurz": "Lithium aus der Atacama-Wüste.", "text": "SQM fördert Lithium in der chilenischen Atacama. 2025 erreichte das Gemeinschaftsunternehmen Nova Andino Litio 233.000 Tonnen Lithiumkarbonat-Äquivalent." },
+    { "icon": "flask", "titel": "Starkes Jod-Geschäft", "kurz": "Rund 42 % des Bruttogewinns.", "text": "Der Jod-Umsatz stieg 2025 um 7,7 % auf 1.042,8 Mio. $. Jod wird unter anderem für Röntgen-Kontrastmittel gebraucht." },
+    { "icon": "globe", "titel": "Mehr als nur Chile", "kurz": "Lithium auch aus Australien.", "text": "Im Juli 2026 beschlossen SQM und Wesfarmers, die Mine Mt Holland in Australien auf 760.000 Tonnen Konzentrat im Jahr zu verdoppeln. SQM trägt 450 bis 500 Mio. $." }
   ],
   "risiken": [
-    {
-      "icon": "down",
-      "titel": "Schwankender Lithiumpreis",
-      "kurz": "2024 ein Verlust von 404 Mio. $.",
-      "text": "Der Lithiumpreis schwankt stark. 2024 schrieb SQM einen Nettoverlust von 404,4 Mio. $, 2025 einen Gewinn von 588,1 Mio. $."
-    },
-    {
-      "icon": "scale",
-      "titel": "Partner ist der Staat",
-      "kurz": "Gemeinschaftsunternehmen mit Codelco.",
-      "text": "Das Lithiumgeschäft in der Atacama läuft künftig in Partnerschaft mit dem chilenischen Staatskonzern Codelco. SQM entscheidet dort nicht mehr allein."
-    },
-    {
-      "icon": "bolt",
-      "titel": "Abhängig von E-Autos",
-      "kurz": "Akku-Nachfrage bestimmt den Preis.",
-      "text": "Lithium bringt die Hälfte des Umsatzes. Wächst der Markt für Elektroautos und Stromspeicher langsamer, drückt das Preise und Mengen."
-    }
+    { "icon": "down", "titel": "Schwankender Lithiumpreis", "kurz": "Q3 2026: Preis minus 10 % zum Vorquartal.", "text": "Der Umsatz stieg in neun Monaten 2026 um 95 %. Im dritten Quartal 2026 sank der Lithiumpreis gegenüber dem Vorquartal um 10 %, für das vierte Quartal erwartet SQM deutlich niedrigere Preise." },
+    { "icon": "scale", "titel": "Partner ist der Staat", "kurz": "Gemeinschaftsunternehmen mit Codelco.", "text": "Das Lithiumgeschäft in der Atacama läuft inzwischen über Novandino, eine Partnerschaft mit dem chilenischen Staatskonzern Codelco. SQM entscheidet dort nicht mehr allein." },
+    { "icon": "bolt", "titel": "Abhängig von E-Autos", "kurz": "Akku-Nachfrage bestimmt den Preis.", "text": "Lithium bringt die Hälfte des Umsatzes. Wächst der Markt für Elektroautos und Stromspeicher langsamer, drückt das Preise und Mengen." }
   ],
   "quiz": {
     "frage": "Welches Produkt bringt SQM den meisten Umsatz?",
-    "optionen": [
-      "Jod",
-      "Lithium",
-      "Kalisalz"
-    ],
+    "optionen": ["Jod", "Lithium", "Kalisalz"],
     "richtig": 1,
     "text": "Lithium brachte 2025 2.288,2 von 4.576,2 Mio. $ Umsatz, genau die Hälfte."
   },
   "belege": [
-    {
-      "titel": "SEC: SQM Form 20-F für das Geschäftsjahr 2025",
-      "url": "https://www.sec.gov/Archives/edgar/data/0000909037/000090903726000023/sqm-20251231.htm",
-      "abgerufen": "2026-12-06"
-    },
-    {
-      "titel": "SQM Reports Earnings for the Twelve Months Ended December 31, 2025 (Pressemitteilung)",
-      "url": "https://seekingalpha.com/pr/20418299",
-      "abgerufen": "2026-12-06"
-    },
-    {
-      "titel": "Yahoo Finance: SQM kehrt mit Rekord bei Lithium in die Gewinnzone zurück",
-      "url": "https://finance.yahoo.com/news/sqm-profit-return-record-lithium-211436397.html",
-      "abgerufen": "2026-12-06"
-    }
+    { "titel": "SQM: Ergebnisse neun Monate 2026 (6-K, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/909037/000090903726000042/a6-ksqmx3q2026earningsrele.htm", "abgerufen": "2026-12-09" },
+    { "titel": "SQM: Ausbau Mt Holland beschlossen (6-K, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/909037/000090903726000031/a6-ksqmxprfidmthollandexpa.htm", "abgerufen": "2026-12-09" },
+    { "titel": "SEC: SQM Form 20-F für das Geschäftsjahr 2025", "url": "https://www.sec.gov/Archives/edgar/data/0000909037/000090903726000023/sqm-20251231.htm", "abgerufen": "2026-12-06" },
+    { "titel": "SQM Reports Earnings for the Twelve Months Ended December 31, 2025 (Pressemitteilung)", "url": "https://seekingalpha.com/pr/20418299", "abgerufen": "2026-12-06" },
+    { "titel": "Yahoo Finance: SQM kehrt mit Rekord bei Lithium in die Gewinnzone zurück", "url": "https://finance.yahoo.com/news/sqm-profit-return-record-lithium-211436397.html", "abgerufen": "2026-12-06" }
   ]
 }

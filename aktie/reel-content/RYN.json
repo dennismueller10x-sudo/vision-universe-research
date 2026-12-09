@@ -1,13 +1,14 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "RYN",
-  "stand": "2026-12-06",
+  "stand": "2026-12-09",
+  "datenstand": "2026-09-30",
   "hook": "Ein Immobilienkonzern, dessen Gebäude *Bäume* sind.",
-  "satz": "Ein Waldbesitzer in Form einer Immobilien-AG (REIT): Er erntet Holz auf rund 2 Mio. Acres in den USA und vermarktet Land.",
+  "satz": "Ein Waldbesitzer in Form einer Immobilien-AG (REIT): Er erntet Holz auf über 4 Mio. Acres in den USA, sägt es seit 2026 selbst und vermarktet Land.",
   "karte": "Wald-REIT aus den USA",
   "bausteine": [
     { "icon": "leaf", "name": "Wald" },
-    { "icon": "truck", "name": "Holzernte" },
+    { "icon": "factory", "name": "Sägewerke" },
     { "icon": "home", "name": "Grundstücke" }
   ],
   "segmente": {
@@ -27,13 +28,13 @@
   },
   "staerken": [
     { "icon": "leaf", "titel": "Wald wächst nach", "kurz": "Ernte im Rahmen des Zuwachses.", "text": "Im Süden schätzt Rayonier den nachhaltigen Ertrag auf 6,4 bis 6,7 Mio. Tonnen im Jahr. Die Ernte soll bis 2030 etwa in diesem Rahmen bleiben." },
-    { "icon": "home", "titel": "Land mit Mehrwert", "kurz": "Grundstücke als zweites Standbein.", "text": "Neben Holz vermarktet Rayonier Flächen als Bauland. Die Immobilien-Sparte brachte 2025 mehr operativen Gewinn als jede Holzsparte." },
-    { "icon": "building", "titel": "Größer durch Fusion", "kurz": "Zusammenschluss mit PotlatchDeltic.", "text": "Am 30.01.2026 wurde die Fusion mit PotlatchDeltic abgeschlossen. Dazu kommen mehr Wald und erstmals eigene Holzwerke." }
+    { "icon": "home", "titel": "Land mit Mehrwert", "kurz": "Grundstücke als zweites Standbein.", "text": "Neben Holz vermarktet Rayonier Flächen als Bauland. Im dritten Quartal 2026 brachte die Immobilien-Sparte 134,2 Mio. $ operativen Gewinn bei 208,0 Mio. $ Umsatz." },
+    { "icon": "building", "titel": "Größer durch Fusion", "kurz": "PotlatchDeltic gehört seit Januar 2026 dazu.", "text": "Am 30.01.2026 wurde die Fusion mit PotlatchDeltic abgeschlossen. Seitdem gehören eigene Sägewerke dazu: 206,2 Mio. $ Umsatz im dritten Quartal 2026." }
   ],
   "risiken": [
-    { "icon": "home", "titel": "Abhängig vom Hausbau", "kurz": "Holzpreise folgen dem Bau.", "text": "Die Holzsparten hängen am US-Schnittholzmarkt und damit an den Baubeginnen für Häuser." },
+    { "icon": "home", "titel": "Abhängig vom Hausbau", "kurz": "Holzpreise folgen dem Bau.", "text": "Holzernte und Sägewerke hängen am US-Schnittholzmarkt. Für das vierte Quartal 2026 erwartet Rayonier niedrigere Holzpreise als im dritten. Auch Zölle auf Importholz wirken auf den Markt." },
     { "icon": "cal", "titel": "Schwankende Grundstücksumsätze", "kurz": "Große Deals verzerren Jahre.", "text": "2024 brachten große Flächenabgaben 495 Mio. $ Umsatz, 2025 keine. Der Immobilienumsatz fiel von 628,3 auf 172,6 Mio. $." },
-    { "icon": "scale", "titel": "Zölle auf Holz", "kurz": "Neue Zölle auf Importholz.", "text": "Seit 14.10.2025 gilt in den USA ein Zoll von 10 % auf importiertes Nadelholz, dazu höhere Zölle auf Holz aus Kanada. Das verändert den Holzmarkt." }
+    { "icon": "gear", "titel": "Fusion eingliedern", "kurz": "Größer, aber mit mehr Schulden.", "text": "Wälder, Werke und Teams von PotlatchDeltic müssen zusammenwachsen. Die Schulden lagen am 30.09.2026 bei 1,86 Mrd. $." }
   ],
   "quiz": {
     "frage": "Was hat Rayonier im Juni 2025 abgegeben?",
@@ -43,6 +44,8 @@
   },
   "belege": [
     { "titel": "Rayonier: Jahresbericht 2025 (Form 10-K, Sparten und Fläche)", "url": "https://www.sec.gov/Archives/edgar/data/52827/000005282726000036/ryn-20251231.htm", "abgerufen": "2026-12-06" },
-    { "titel": "Rayonier: Ergebnisse viertes Quartal 2025 (Pressemitteilung)", "url": "https://www.sec.gov/Archives/edgar/data/52827/000005282726000026/exhibit9914q2025.htm", "abgerufen": "2026-12-06" }
+    { "titel": "Rayonier: Ergebnisse viertes Quartal 2025 (Pressemitteilung)", "url": "https://www.sec.gov/Archives/edgar/data/52827/000005282726000026/exhibit9914q2025.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Rayonier: Ergebnisse drittes Quartal 2026 (Form 8-K, Pressemitteilung)", "url": "https://www.sec.gov/Archives/edgar/data/52827/000005282726000102/exhibit9913q2026.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Rayonier: Quartalsbericht drittes Quartal 2026 (Form 10-Q)", "url": "https://www.sec.gov/Archives/edgar/data/52827/000005282726000106/ryn-20260930.htm", "abgerufen": "2026-12-09" }
   ]
 }
