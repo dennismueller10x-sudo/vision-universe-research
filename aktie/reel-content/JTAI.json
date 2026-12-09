@@ -1,9 +1,10 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "JTAI",
-  "stand": "2026-12-07",
+  "stand": "2026-12-09",
+  "datenstand": "2026-09-30",
   "hook": "Die Privatjet-Firma, die zum *Rechenzentrum* werden will.",
-  "satz": "Früher Vermittler von Privatjet-Flügen; seit dem Verkauf des Fluggeschäfts an flyExclusive im Juli 2026 baut Jet.AI KI-Rechenzentren auf.",
+  "satz": "Früher Vermittler von Privatjet-Flügen; im Juli 2026 gliederte Jet.AI das Jet-Card-Geschäft aus (Fusion mit flyExclusive) und setzt auf KI-Rechenzentren.",
   "karte": "Vom Privatjet zur KI-Infrastruktur",
   "bausteine": [
     { "icon": "chip", "name": "GPU-Rechner" },
@@ -13,7 +14,7 @@
   "geldquellen": {
     "gj": 2025,
     "items": [
-      { "name": "App und Charterflüge", "icon": "plane", "anteil": 52, "text": "Buchungs-App und Charterflüge über Cirrus Aviation. 4,8 Mio. $ im Jahr 2025." },
+      { "name": "App und Charterflüge", "icon": "plane", "anteil": 52, "text": "Buchungs-App und Charterflüge über Cirrus Aviation, 2025 der größte Bereich." },
       { "name": "Flugzeug-Management", "icon": "gear", "anteil": 36, "text": "Betreuung von Flugzeugen für Eigentümer und weitere Dienste. 3,3 Mio. $." },
       { "name": "Jet Card und Anteile", "icon": "card", "anteil": 12, "text": "Vorausbezahlte Flugstunden und Bruchteilseigentum an Jets. 1,1 Mio. $." }
     ]
@@ -22,16 +23,16 @@
     "frage": "Um wie viel Prozent schrumpfte der Umsatz 2025 gegenüber 2024?",
     "antwort": 35,
     "einheit": "%",
-    "text": "Der Umsatz fiel von 14,0 auf 9,2 Mio. $, ein Minus von 35 %. Das Fluggeschäft wurde danach verkauft."
+    "text": "Der Umsatz fiel von 14,0 auf 9,2 Mio. $, ein Minus von 35 %. Das Jet-Card- und Bruchteilsgeschäft wurde danach ausgegliedert."
   },
   "staerken": [
-    { "icon": "wallet", "titel": "Ohne Schulden", "kurz": "Rund 13,7 Mio. $ Kasse im März 2026.", "text": "Laut Unternehmen hatte Jet.AI am 5. März 2026 rund 13,7 Mio. $ an Barmitteln und keine Schulden." },
-    { "icon": "pin", "titel": "Standorte in Planung", "kurz": "Kanada und Nevada.", "text": "Geplant sind ein Standort auf 385 Acres in Manitoba und ein Rechenzentrums-Campus mit 50 Megawatt in Nevada als Gemeinschaftsprojekt." },
-    { "icon": "bank", "titel": "Zugang zu Kapital", "kurz": "Rahmen über 250 Mio. $.", "text": "Ein bei der Börsenaufsicht hinterlegter Rahmen über 250 Mio. $ erlaubt es, bei Bedarf neues Kapital aufzunehmen." }
+    { "icon": "wallet", "titel": "Ohne Bankschulden", "kurz": "Verbindlichkeiten nur 1,1 Mio. $.", "text": "Ende September 2026 wies die Bilanz keine Kredite aus. Die Verbindlichkeiten lagen insgesamt bei 1,1 Mio. $, die Barmittel bei 3,3 Mio. $." },
+    { "icon": "pin", "titel": "Beteiligung an Rechenzentren", "kurz": "Convergence Compute und StratGrid.", "text": "Jet.AI hält 1,5 % an Convergence Compute, einem Gemeinschaftsunternehmen mit Consensus Core. Die Projekte Midwest und Maritime wurden dort eingebracht." },
+    { "icon": "bank", "titel": "Zugang zu Kapital", "kurz": "Aktienprogramm bis 50 Mio. $.", "text": "Über ein ATM-Programm gibt Jet.AI nach Bedarf neue Aktien aus, bis 50 Mio. $. In den ersten neun Monaten 2026 flossen so rund 34,6 Mio. $ brutto zu." }
   ],
   "risiken": [
-    { "icon": "down", "titel": "Kaum laufender Umsatz", "kurz": "Das Fluggeschäft ist verkauft.", "text": "Die Erlöse von 2025 stammten aus dem Fluggeschäft, das im Juli 2026 an flyExclusive ging. Das neue KI-Geschäft steht noch am Anfang." },
-    { "icon": "pct", "titel": "Betriebsverlust", "kurz": "Minus 10,1 Mio. $ im Jahr 2025.", "text": "Der Jahresgewinn von 4,6 Mio. $ entstand nur durch einen Buchgewinn von 14,5 Mio. $ auf eine Beteiligung. Operativ blieb ein Verlust." },
+    { "icon": "down", "titel": "Kaum laufender Umsatz", "kurz": "Fluggeschäft im Juli 2026 ausgegliedert.", "text": "Im dritten Quartal 2026 setzte Jet.AI aus fortgeführten Geschäften 0,7 Mio. $ um. Das KI-Geschäft steht noch am Anfang." },
+    { "icon": "pct", "titel": "Betriebsverlust", "kurz": "Minus 5,6 Mio. $ im 3. Quartal 2026.", "text": "Im dritten Quartal 2026 stand ein Betriebsverlust von 5,6 Mio. $ gegen 0,7 Mio. $ Umsatz. Die Firma nennt erhebliche Zweifel am Fortbestand." },
     { "icon": "coin", "titel": "Hoher Kapitalbedarf", "kurz": "Rechenzentren kosten viel.", "text": "Rechenzentren brauchen große Summen für Gebäude, Strom und Chips. Neue Aktien zur Finanzierung können den Anteil der Aktionäre verwässern." }
   ],
   "quiz": {
@@ -43,6 +44,7 @@
   "belege": [
     { "titel": "Jet.AI: Full Year 2025 Financial Results (Stock Titan)", "url": "https://www.stocktitan.net/news/JTAI/jet-ai-inc-reports-full-year-2025-financial-x3nafbhx5fst.html", "abgerufen": "2026-12-07" },
     { "titel": "Private Jet Card Comparisons: Jet.AI posts full year 2025 financial results", "url": "https://privatejetcardcomparisons.com/2026/03/09/jet-ai-posts-full-year-2025-financial-results-with-flyexclusive-update/", "abgerufen": "2026-12-07" },
+    { "titel": "Jet.AI: Quartalsbericht zum 30. September 2026 (Form 10-Q, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1861622/000149315226052360/form10-q.htm", "abgerufen": "2026-12-09" },
     { "titel": "Jet.AI Closes Transaction with flyExclusive (13.07.2026)", "url": "https://www.globenewswire.com/news-release/2026/07/13/3326499/0/en/Jet-AI-Closes-Transaction-with-flyExclusive-Advancing-Transition-to-a-Pure-Play-AI-Infrastructure.html", "abgerufen": "2026-12-07" }
   ]
 }

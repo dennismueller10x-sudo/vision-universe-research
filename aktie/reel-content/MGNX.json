@@ -1,20 +1,21 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "MGNX",
-  "stand": "2026-12-06",
+  "stand": "2026-12-09",
+  "datenstand": "2026-09-30",
   "hook": "Drei zugelassene Medikamente – und *keins* verkauft die Firma selbst.",
-  "satz": "Ein Biotech-Unternehmen aus Maryland, das Krebs-Antikörper entwickelt, sie an große Pharmakonzerne lizenziert und für andere Firmen Wirkstoffe herstellt.",
+  "satz": "Ein Biotech-Unternehmen aus Maryland, das Krebs-Antikörper entwickelt, sie an große Pharmakonzerne lizenziert. Sein Auftragswerk verkaufte es im Juni 2026.",
   "karte": "Antikörper-Entwickler mit Partnern",
   "bausteine": [
     { "icon": "flask", "name": "Forschung" },
     { "icon": "key", "name": "Lizenzen" },
-    { "icon": "factory", "name": "Auftragsfabrik" }
+    { "icon": "pct", "name": "Royalties" }
   ],
   "geldquellen": {
     "gj": 2025,
     "items": [
       { "name": "Partnerschaften", "icon": "key", "anteil": 58, "text": "Meilensteine und Lizenzzahlungen von Partnern wie Sanofi und Gilead. 87,2 Mio. $." },
-      { "name": "Auftragsfertigung", "icon": "factory", "anteil": 35, "text": "Herstellung von Wirkstoffen für andere Firmen im eigenen Werk in Rockville. 52,6 Mio. $." },
+      { "name": "Auftragsfertigung", "icon": "factory", "anteil": 35, "text": "Herstellung von Wirkstoffen für andere Firmen im Werk in Rockville, im Juni 2026 verkauft. 52,6 Mio. $." },
       { "name": "Lizenzgebühren", "icon": "pct", "anteil": 6, "text": "Anteil an den Verkäufen des Krebsmittels ZYNYZ, das Incyte vermarktet. 9,7 Mio. $." }
     ]
   },
@@ -26,13 +27,13 @@
   },
   "staerken": [
     { "icon": "star", "titel": "Zulassungen bei Partnern", "kurz": "ZYNYZ, TZIELD und MARGENZA.", "text": "Drei Mittel aus der eigenen Forschung sind in den USA zugelassen. Vermarktet werden sie von Partnern wie Incyte und Sanofi." },
-    { "icon": "dollar", "titel": "Offene Meilensteine", "kurz": "Bis zu 330 Mio. $ allein für TZIELD.", "text": "Laut Jahresbericht kann MacroGenics für TZIELD noch bis zu 330 Mio. $ an Meilensteinzahlungen erhalten, wenn Zulassungs- und Verkaufsziele erreicht werden." },
-    { "icon": "factory", "titel": "Eigenes Werk", "kurz": "Fertigung in Rockville, Maryland.", "text": "Das zugelassene Werk stellt eigene Wirkstoffe her und produziert gegen Bezahlung für Partner, etwa einen Teil des Bedarfs für ZYNYZ." }
+    { "icon": "dollar", "titel": "Offene Meilensteine", "kurz": "Noch 255 Mio. $ aus dem TZIELD-Vertrag.", "text": "Laut Quartalsbericht stehen aus dem Vertrag mit Sanofi über TZIELD Ende September 2026 noch mögliche Zulassungs- und Verkaufsmeilensteine von 255,0 Mio. $ aus." },
+    { "icon": "wallet", "titel": "Mehr Geld in der Kasse", "kurz": "287,7 Mio. $ Ende September 2026.", "text": "Nach dem Verkauf des Auftragswerks an Bora (rund 119,6 Mio. $ Erlös) hatte MacroGenics 287,7 Mio. $ an Barmitteln und Wertpapieren. Das reicht laut Firma bis 2028." }
   ],
   "risiken": [
-    { "icon": "down", "titel": "Anhaltende Verluste", "kurz": "Operativer Verlust 72,8 Mio. $.", "text": "Die Forschung kostet mehr, als die Partnerzahlungen einbringen. 2025 lag der operative Verlust bei 72,8 Mio. $ bei 149,5 Mio. $ Umsatz." },
-    { "icon": "flask", "titel": "Rückschläge in Studien", "kurz": "Ein Programm wurde gestoppt.", "text": "2025 stellte MacroGenics lorigerlimab bei Prostatakrebs ein. Für die Eierstockkrebs-Studie LINNET gilt ein teilweiser Aufnahmestopp der FDA." },
-    { "icon": "users", "titel": "Abhängig von Partnern", "kurz": "Zahlungen schwanken stark.", "text": "Ob Meilensteine fließen, hängt vom Erfolg der Partner ab. Der Umsatz aus Partnerschaften sank 2025 um 27 %, weil 2024 eine große Zahlung enthielt." }
+    { "icon": "down", "titel": "Anhaltende Verluste", "kurz": "Operativer Verlust 20,3 Mio. $ im Quartal.", "text": "Die Forschung kostet mehr, als die Partnerzahlungen einbringen. Im dritten Quartal 2026 lag der operative Verlust bei 20,3 Mio. $ bei 18,7 Mio. $ Umsatz; 2025 waren es 72,8 Mio. $." },
+    { "icon": "flask", "titel": "Rückschläge in Studien", "kurz": "Ein Programm wurde gestoppt.", "text": "2025 stellte MacroGenics lorigerlimab bei Prostatakrebs ein. Der Hoffnungsträger MGC026 liefert laut Firma erst Mitte 2027 aktualisierte Daten." },
+    { "icon": "users", "titel": "Abhängig von Partnern", "kurz": "Zahlungen schwanken stark.", "text": "Ob Meilensteine fließen, hängt vom Erfolg der Partner ab. Der Umsatz fiel im dritten Quartal 2026 auf 18,7 Mio. $ nach 53,0 Mio. $ im Vorjahresquartal, weil weniger Meilensteine flossen." }
   ],
   "quiz": {
     "frage": "Wer verkauft das Diabetes-Mittel TZIELD aus MacroGenics-Forschung?",
@@ -42,6 +43,9 @@
   },
   "belege": [
     { "titel": "MacroGenics: Jahresbericht 2025 (Form 10-K, Erlösarten, Partner, Risiken)", "url": "https://www.sec.gov/Archives/edgar/data/1125345/000112534526000017/mgnx-20251231.htm", "abgerufen": "2026-12-06" },
-    { "titel": "MacroGenics: Ergebnis-Mitteilung viertes Quartal und Gesamtjahr 2025 (Form 8-K)", "url": "https://www.sec.gov/Archives/edgar/data/1125345/000112534526000018/mgnx-20260309.htm", "abgerufen": "2026-12-06" }
+    { "titel": "MacroGenics: Ergebnis-Mitteilung viertes Quartal und Gesamtjahr 2025 (Form 8-K)", "url": "https://www.sec.gov/Archives/edgar/data/1125345/000112534526000018/mgnx-20260309.htm", "abgerufen": "2026-12-06" },
+    { "titel": "MacroGenics: Quartalsbericht zum 30.09.2026 (Form 10-Q, Verkauf Auftragswerk, Sanofi-Meilensteine)", "url": "https://www.sec.gov/Archives/edgar/data/1125345/000112534526000073/mgnx-20260930.htm", "abgerufen": "2026-12-09" },
+    { "titel": "MacroGenics: Ergebnis-Mitteilung drittes Quartal 2026 (Form 8-K Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/1125345/000112534526000074/exhibit99-1earningspressre.htm", "abgerufen": "2026-12-09" },
+    { "titel": "MacroGenics: Ergebnis-Mitteilung Gesamtjahr 2025 (Anlage 99.1, Erlösarten)", "url": "https://www.sec.gov/Archives/edgar/data/1125345/000112534526000018/exhibit99-1earningspressre.htm", "abgerufen": "2026-12-09" }
   ]
 }
