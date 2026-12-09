@@ -1,22 +1,51 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "LLY",
-  "stand": "2026-12-06",
+  "stand": "2026-12-09",
   "hook": "Ein einziger *Wirkstoff* bringt mehr als die Hälfte des Umsatzes.",
   "satz": "Ein Pharmakonzern aus Indianapolis, der vor allem mit Spritzen gegen Diabetes und starkes Übergewicht Geld verdient.",
   "karte": "Pharma mit Abnehm-Spritze",
   "bausteine": [
-    { "icon": "flask", "name": "Forschung" },
-    { "icon": "health", "name": "Medikamente" },
-    { "icon": "factory", "name": "Produktion" }
+    {
+      "icon": "flask",
+      "name": "Forschung"
+    },
+    {
+      "icon": "health",
+      "name": "Medikamente"
+    },
+    {
+      "icon": "factory",
+      "name": "Produktion"
+    }
   ],
   "geldquellen": {
     "gj": 2025,
     "items": [
-      { "name": "Mounjaro", "icon": "drop", "anteil": 35, "text": "Spritze gegen Typ-2-Diabetes mit dem Wirkstoff Tirzepatid. 22,97 Mrd. $ Umsatz, fast doppelt so viel wie 2024." },
-      { "name": "Zepbound", "icon": "scale", "anteil": 21, "text": "Derselbe Wirkstoff, zugelassen zum Abnehmen. 13,54 Mrd. $ Umsatz nach 4,93 Mrd. $ im Vorjahr." },
-      { "name": "Verzenio", "icon": "health", "anteil": 9, "text": "Tablette gegen bestimmte Formen von Brustkrebs. 5,72 Mrd. $ Umsatz." },
-      { "name": "Übrige Medikamente", "icon": "dots", "anteil": 35, "text": "Alle anderen Mittel, unter anderem gegen Diabetes, Krebs und Krankheiten des Immunsystems." }
+      {
+        "name": "Mounjaro",
+        "icon": "drop",
+        "anteil": 35,
+        "text": "Spritze gegen Typ-2-Diabetes mit dem Wirkstoff Tirzepatid. 22,97 Mrd. $ Umsatz, fast doppelt so viel wie 2024."
+      },
+      {
+        "name": "Zepbound",
+        "icon": "scale",
+        "anteil": 21,
+        "text": "Derselbe Wirkstoff, zugelassen zum Abnehmen. 13,54 Mrd. $ Umsatz nach 4,93 Mrd. $ im Vorjahr."
+      },
+      {
+        "name": "Verzenio",
+        "icon": "health",
+        "anteil": 9,
+        "text": "Tablette gegen bestimmte Formen von Brustkrebs. 5,72 Mrd. $ Umsatz."
+      },
+      {
+        "name": "Übrige Medikamente",
+        "icon": "dots",
+        "anteil": 35,
+        "text": "Alle anderen Mittel, unter anderem gegen Diabetes, Krebs und Krankheiten des Immunsystems."
+      }
     ]
   },
   "schaetzfrage": {
@@ -26,23 +55,76 @@
     "text": "36,5 von 65,2 Mrd. $ Umsatz kamen 2025 aus den beiden Tirzepatid-Spritzen."
   },
   "staerken": [
-    { "icon": "up", "titel": "Sehr gefragte Medikamente", "kurz": "Umsatz 2025 um 45 % gestiegen.", "text": "Der Konzernumsatz stieg 2025 von 45,0 auf 65,2 Mrd. $. Der größte Teil des Zuwachses kam von Mounjaro und Zepbound." },
-    { "icon": "flask", "titel": "Hohe Forschungsausgaben", "kurz": "13,3 Mrd. $ für Forschung in einem Jahr.", "text": "2025 gab Lilly 13,3 Mrd. $ für Forschung und Entwicklung aus. Daraus sollen Nachfolger entstehen, unter anderem Abnehm-Mittel als Tablette." },
-    { "icon": "lock", "titel": "Patentschutz", "kurz": "Nachahmer dürfen vorerst nicht liefern.", "text": "Solange die Patente laufen, darf kein anderer Hersteller den Wirkstoff Tirzepatid als günstige Kopie anbieten." }
+    {
+      "icon": "up",
+      "titel": "Sehr gefragte Medikamente",
+      "kurz": "Umsatz im 3. Quartal 2026 plus 39 %.",
+      "text": "Der Konzernumsatz stieg 2025 von 45,0 auf 65,2 Mrd. $. Im Quartal bis 30.09.2026 waren es 24,4 Mrd. $, 39 % mehr als ein Jahr zuvor, vor allem dank Mounjaro und Zepbound."
+    },
+    {
+      "icon": "flask",
+      "titel": "Forschung und Zukäufe",
+      "kurz": "13,3 Mrd. $ Forschung 2025, dazu Übernahmen.",
+      "text": "2025 gab Lilly 13,3 Mrd. $ für Forschung und Entwicklung aus. 2026 kaufte der Konzern mehrere Firmen, darunter Centessa (Mittel gegen Schlafstörungen, Juni 2026, 6,6 Mrd. $ Gegenleistung)."
+    },
+    {
+      "icon": "rocket",
+      "titel": "Abnehm-Mittel als Tablette",
+      "kurz": "Foundayo ist seit 2026 auf dem Markt.",
+      "text": "Die Tablette Foundayo (Wirkstoff Orforglipron) brachte in den ersten neun Monaten 2026 bereits 281 Mio. $ Umsatz, davon 184 Mio. $ im dritten Quartal."
+    }
   ],
   "risiken": [
-    { "icon": "pct", "titel": "Abhängigkeit von einem Wirkstoff", "kurz": "56 % des Umsatzes aus Tirzepatid.", "text": "Mehr als die Hälfte des Umsatzes hängt an Mounjaro und Zepbound. Probleme bei Sicherheit, Lieferung oder Erstattung träfen den ganzen Konzern." },
-    { "icon": "down", "titel": "Sinkende Preise", "kurz": "Mehr Menge, weniger Geld je Packung.", "text": "Im vierten Quartal 2025 stieg die verkaufte Menge um 46 %, die erzielten Preise sanken um 5 %. Staat und Krankenkassen drücken auf die Preise." },
-    { "icon": "users", "titel": "Starker Wettbewerb", "kurz": "Novo Nordisk und andere forschen mit.", "text": "Novo Nordisk bietet mit Ozempic und Wegovy ähnliche Mittel an. Weitere Pharmakonzerne entwickeln eigene Abnehm-Medikamente." }
+    {
+      "icon": "pct",
+      "titel": "Abhängigkeit von einem Wirkstoff",
+      "kurz": "56 % des Umsatzes 2025 aus Tirzepatid.",
+      "text": "Mehr als die Hälfte des Umsatzes hängt an Mounjaro und Zepbound, im dritten Quartal 2026 sogar 66 %. Probleme bei Sicherheit, Lieferung oder Erstattung träfen den ganzen Konzern."
+    },
+    {
+      "icon": "down",
+      "titel": "Sinkende Preise",
+      "kurz": "Mehr Menge, weniger Geld je Packung.",
+      "text": "Im Quartal bis 30.09.2026 stieg die verkaufte Menge um 53 %, die erzielten Preise sanken um 15 %. Dazu kommt eine Vereinbarung mit der US-Regierung zu Arzneimittelpreisen."
+    },
+    {
+      "icon": "users",
+      "titel": "Wettbewerb und Nachahmer",
+      "kurz": "Novo Nordisk forscht mit, Generika warten.",
+      "text": "Novo Nordisk bietet mit Ozempic und Wegovy ähnliche Mittel an. Seit August 2026 klagt Lilly gegen mehrere Hersteller, die Nachahmer-Versionen von Tirzepatid zulassen wollen."
+    }
   ],
   "quiz": {
     "frage": "Welches Medikament bringt Lilly den meisten Umsatz?",
-    "optionen": ["Zepbound", "Verzenio", "Mounjaro"],
+    "optionen": [
+      "Zepbound",
+      "Verzenio",
+      "Mounjaro"
+    ],
     "richtig": 2,
     "text": "Mounjaro brachte 2025 rund 23,0 Mrd. $, Zepbound 13,5 Mrd. $ und Verzenio 5,7 Mrd. $."
   },
   "belege": [
-    { "titel": "Lilly: Ergebnisse viertes Quartal und Gesamtjahr 2025, Ausblick 2026 (Pressemitteilung)", "url": "https://investor.lilly.com/news-releases/news-release-details/lilly-reports-fourth-quarter-2025-financial-results-and-provides", "abgerufen": "2026-12-06" },
-    { "titel": "Eli Lilly: Form 8-K mit Umsatz- und Ergebnistabellen zum vierten Quartal 2025 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/59478/000005947826000008/q425lillysalesandearningsp.htm", "abgerufen": "2026-12-06" }
-  ]
+    {
+      "titel": "Lilly: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung)",
+      "url": "https://investor.lilly.com/news-releases/news-release-details/lilly-reports-fourth-quarter-2025-financial-results-and-provides",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "Eli Lilly: Form 8-K mit Umsatz- und Ergebnistabellen zum vierten Quartal 2025 (SEC)",
+      "url": "https://www.sec.gov/Archives/edgar/data/59478/000005947826000008/q425lillysalesandearningsp.htm",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "Eli Lilly: Ergebnisse drittes Quartal 2026 (Pressemitteilung, SEC 8-K, Anlage 99.1)",
+      "url": "https://www.sec.gov/Archives/edgar/data/59478/000005947826000104/q326lillysalesandearningsp.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Eli Lilly: Quartalsbericht bis 30.09.2026 (Form 10-Q, Übernahmen, Rechtsstreitigkeiten)",
+      "url": "https://www.sec.gov/Archives/edgar/data/59478/000005947826000108/lly-20260930.htm",
+      "abgerufen": "2026-12-09"
+    }
+  ],
+  "datenstand": "2026-09-30"
 }
