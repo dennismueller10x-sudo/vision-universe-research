@@ -1,9 +1,10 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "MTUS",
-  "stand": "2026-12-06",
+  "stand": "2026-12-09",
+  "datenstand": "2026-09-30",
   "hook": "Aus *Schrott* wird Spezialstahl für Munition und Autogetriebe.",
-  "satz": "Metallus schmilzt in Canton (Ohio) Altmetall ein und macht daraus Stahlstangen, nahtlose Rohre und Bauteile für Industrie, Autos, Rüstung und Energie.",
+  "satz": "Metallus schmilzt in Canton (Ohio) Altmetall zu Stahlstangen, Rohren und Bauteilen für Industrie, Autos, Rüstung, Energie. Ab 2027 neuer Chef: Westbrooks.",
   "karte": "Spezialstahl aus Ohio",
   "bausteine": [
     { "icon": "factory", "name": "Stahlwerk" },
@@ -11,28 +12,30 @@
     { "icon": "shield", "name": "Rüstung" }
   ],
   "schaetzfrage": {
-    "frage": "Wie viel Prozent vom Umsatz kamen 2025 aus Luftfahrt und Verteidigung?",
-    "antwort": 14,
+    "frage": "Um wie viel Prozent stieg der Umsatz im 3. Quartal 2026 gegenüber dem Vorjahresquartal?",
+    "antwort": 10,
     "einheit": "%",
-    "text": "160,6 Mio. $ von 1,16 Mrd. $ Umsatz, 19 % mehr als 2024. Ein Jahr zuvor lag der Anteil bei 12 %."
+    "text": "337,2 Mio. $ nach 305,9 Mio. $ im 3. Quartal 2025. Das Jahresziel von 250 Mio. $ in Luftfahrt und Verteidigung erreichte Metallus."
   },
   "staerken": [
-    { "icon": "shield", "titel": "Geld von der US-Armee", "kurz": "99,75 Mio. $ für mehr Kapazität.", "text": "Die US-Armee finanziert mit bis zu 99,75 Mio. $ neue Anlagen, damit Metallus mehr Stahl für die Munitionsfertigung liefern kann." },
+    { "icon": "shield", "titel": "Geld von der US-Armee", "kurz": "99,75 Mio. $ für mehr Kapazität.", "text": "Die US-Armee finanziert mit bis zu 99,75 Mio. $ neue Anlagen, damit Metallus mehr Stahl für die Munitionsfertigung liefern kann. Seit Jahresbeginn 2026 flossen 17,2 Mio. $." },
     { "icon": "loop", "titel": "Recycling als Rohstoff", "kurz": "Schrott statt Erz.", "text": "Metallus stellt seinen Stahl aus wiederverwertetem Schrott her. Schwankende Schrott- und Legierungspreise gibt es über Zuschläge an die Kunden weiter." },
-    { "icon": "wallet", "titel": "Viel Bargeld", "kurz": "156,7 Mio. $ in der Kasse.", "text": "Ende 2025 hatte Metallus 156,7 Mio. $ Barmittel, nachdem es 109,0 Mio. $ in Anlagen investiert hatte." }
+    { "icon": "wallet", "titel": "Gewinn und keine Schulden", "kurz": "23,8 Mio. $ Gewinn im 3. Quartal.", "text": "Im 3. Quartal 2026 verdiente Metallus 23,8 Mio. $ bei 337,2 Mio. $ Umsatz. Ende September lagen 98,6 Mio. $ in der Kasse, Finanzschulden gab es keine." }
   ],
   "risiken": [
-    { "icon": "down", "titel": "Schwaches Schlussquartal", "kurz": "Verlust von 14,3 Mio. $ im Q4.", "text": "Weniger Lieferungen, höhere Kosten und ein teurerer Wartungsstillstand führten Ende 2025 zu Verlust; im ganzen Jahr blieb ein Minus von 1,2 Mio. $." },
+    { "icon": "down", "titel": "Schwankende Ergebnisse", "kurz": "Q4 2026 soll schwächer werden.", "text": "Das Unternehmen erwartet für das 4. Quartal 2026 ein niedrigeres bereinigtes EBITDA als im 3. Quartal. Ende 2025 stand ein Quartalsverlust von 14,3 Mio. $." },
     { "icon": "car", "titel": "Zyklische Kunden", "kurz": "Autos und Industrie schwanken.", "text": "Ein großer Teil der Lieferungen geht an Autohersteller, Maschinenbau und Ölbohrungen. Läuft deren Geschäft schlecht, sinkt die Nachfrage nach Stahl." },
-    { "icon": "factory", "titel": "Auslastung der Öfen", "kurz": "Im Schnitt nur 69 % ausgelastet.", "text": "Stahlwerke haben hohe Fixkosten. 2025 lag die Auslastung der Schmelzöfen bei 69 %, im 4. Quartal nur bei 66 %." }
+    { "icon": "factory", "titel": "Auslastung der Öfen", "kurz": "Schmelzöfen zu 76 % ausgelastet.", "text": "Stahlwerke haben hohe Fixkosten. Im 3. Quartal 2026 lag die Auslastung der Schmelzöfen bei 76 %, die Lieferungen sanken auf 165.800 Tonnen." }
   ],
   "quiz": {
-    "frage": "Wie viele Tonnen Stahl lieferte Metallus 2025 aus?",
-    "optionen": ["63.170 Tonnen", "631.700 Tonnen", "6,3 Mio. Tonnen"],
+    "frage": "Wie viele Tonnen Stahl lieferte Metallus im 3. Quartal 2026 aus?",
+    "optionen": ["16.580 Tonnen", "165.800 Tonnen", "1,66 Mio. Tonnen"],
     "richtig": 1,
-    "text": "631.700 Tonnen, 14 % mehr als 2024, mit höheren Lieferungen in allen Endmärkten."
+    "text": "165.800 Tonnen, 5 % weniger als im 2. Quartal 2026."
   },
   "belege": [
+    { "titel": "Metallus: Pressemitteilung zum 3. Quartal 2026 (Form 8-K, Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/1598428/000119312526443736/mtus-ex99_1.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Metallus: Form 8-K zum Chefwechsel (Item 5.02)", "url": "https://www.sec.gov/Archives/edgar/data/1598428/000119312526376936/mtus-20260831.htm", "abgerufen": "2026-12-09" },
     { "titel": "Metallus Announces Fourth-Quarter and Full-Year 2025 Results (Mitteilung, PDF)", "url": "https://s203.q4cdn.com/881574725/files/doc_news/Metallus-Announces-Fourth-Quarter-and-Full-Year-2025-Results-2026.pdf", "abgerufen": "2026-12-06" },
     { "titel": "Metallus: Telefonkonferenz zum vierten Quartal 2025 (Mitschrift, PDF)", "url": "https://s203.q4cdn.com/881574725/files/doc_financials/2025/q4/022026MTUS.pdf", "abgerufen": "2026-12-06" },
     { "titel": "Stock Titan: Metallus Announces Fourth-Quarter and Full-Year 2025 Results", "url": "https://www.stocktitan.net/news/MTUS/metallus-announces-fourth-quarter-and-full-year-2025-1l4hlc794ifm.html", "abgerufen": "2026-12-06" }
