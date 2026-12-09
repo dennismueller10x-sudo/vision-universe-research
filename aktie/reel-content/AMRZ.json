@@ -1,21 +1,42 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "AMRZ",
-  "stand": "2026-12-06",
+  "stand": "2026-12-09",
   "hook": "Ein neuer Name an der Börse, aber der *Zement* dahinter ist uralt.",
   "satz": "Das frühere Nordamerika-Geschäft von Holcim: Zement, Kies und Beton für den Bau, dazu Dächer und Dämmung für Gebäude.",
   "karte": "Zement und Dächer für Nordamerika",
   "bausteine": [
-    { "icon": "factory", "name": "Zement" },
-    { "icon": "truck", "name": "Kies und Beton" },
-    { "icon": "home", "name": "Dächer" }
+    {
+      "icon": "factory",
+      "name": "Zement"
+    },
+    {
+      "icon": "truck",
+      "name": "Kies und Beton"
+    },
+    {
+      "icon": "home",
+      "name": "Dächer"
+    }
   ],
   "segmente": {
     "gj": 2025,
     "einheit": "Mrd. $",
     "items": [
-      { "name": "Baustoffe", "icon": "factory", "umsatz": 8.51, "gewinn": 2.49, "text": "Zement, Kies, Sand und Beton. 8,51 Mrd. $ Umsatz, 2,49 Mrd. $ bereinigtes EBITDA." },
-      { "name": "Gebäudehülle", "icon": "home", "umsatz": 3.3, "gewinn": 0.73, "text": "Dächer, Dämmung und Abdichtung für Gewerbe- und Wohnbau. 3,30 Mrd. $ Umsatz, 0,73 Mrd. $ bereinigtes EBITDA." }
+      {
+        "name": "Baustoffe",
+        "icon": "factory",
+        "umsatz": 8.51,
+        "gewinn": 2.49,
+        "text": "Zement, Kies, Sand und Beton. 8,51 Mrd. $ Umsatz, 2,49 Mrd. $ bereinigtes EBITDA."
+      },
+      {
+        "name": "Gebäudehülle",
+        "icon": "home",
+        "umsatz": 3.3,
+        "gewinn": 0.73,
+        "text": "Dächer, Dämmung und Abdichtung für Gewerbe- und Wohnbau. 3,30 Mrd. $ Umsatz, 0,73 Mrd. $ bereinigtes EBITDA."
+      }
     ]
   },
   "schaetzfrage": {
@@ -25,24 +46,81 @@
     "text": "8,51 von 11,82 Mrd. $ Umsatz kamen 2025 aus der Sparte Baustoffe."
   },
   "staerken": [
-    { "icon": "pin", "titel": "Baustoffe sind Ortssache", "kurz": "Zement reist nicht weit.", "text": "Zement und Kies sind schwer und billig, lange Transporte lohnen sich nicht. Wer Werk und Steinbruch in der Region hat, ist dort schwer zu verdrängen." },
-    { "icon": "pct", "titel": "Hohe Marge bei Baustoffen", "kurz": "29,2 % bereinigte EBITDA-Marge.", "text": "Die Sparte Baustoffe kam 2025 auf 2,49 Mrd. $ bereinigtes EBITDA bei 8,51 Mrd. $ Umsatz. Höhere Preise für Kies und Sand stützten das Ergebnis." },
-    { "icon": "home", "titel": "Zweites Standbein Dach", "kurz": "Sanierung läuft auch ohne Neubau.", "text": "Mit Dächern und Dämmung bedient Amrize auch die Sanierung bestehender Gebäude. Das macht weniger abhängig vom reinen Neubau." }
+    {
+      "icon": "pin",
+      "titel": "Baustoffe sind Ortssache",
+      "kurz": "Zement reist nicht weit.",
+      "text": "Zement und Kies sind schwer und billig, lange Transporte lohnen sich nicht. Wer Werk und Steinbruch in der Region hat, ist dort schwer zu verdrängen."
+    },
+    {
+      "icon": "pct",
+      "titel": "Hohe Marge bei Baustoffen",
+      "kurz": "Q3 2026: 33,0 % bereinigte Marge.",
+      "text": "Die Sparte Baustoffe kam 2025 auf 2,49 Mrd. $ bereinigtes EBITDA bei 8,51 Mrd. $ Umsatz. Im dritten Quartal 2026 stieg ihre Marge auf 33,0 %, getragen von höheren Kies- und Zementpreisen."
+    },
+    {
+      "icon": "home",
+      "titel": "Zweites Standbein Dach",
+      "kurz": "Sanierung läuft auch ohne Neubau.",
+      "text": "Mit Dächern und Dämmung bedient Amrize auch die Sanierung bestehender Gebäude. Das macht weniger abhängig vom reinen Neubau."
+    }
   ],
   "risiken": [
-    { "icon": "down", "titel": "Abhängig vom Bau", "kurz": "Zinsen und Konjunktur zählen.", "text": "Wird weniger gebaut, sinkt die Nachfrage. 2025 ging der Umsatz der Sparte Gebäudehülle im Schlussquartal um 11,8 % zurück, weil weniger Wohnhausdächer gefragt waren." },
-    { "icon": "bolt", "titel": "Energie und Klimaregeln", "kurz": "Zement braucht viel Energie.", "text": "Die Herstellung von Zement verbraucht viel Energie und setzt viel CO2 frei. Höhere Energiepreise oder strengere Vorgaben erhöhen die Kosten." },
-    { "icon": "cloud", "titel": "Wetter und Saison", "kurz": "Im Winter ruht viel Bau.", "text": "Gebaut wird vor allem in der warmen Jahreszeit. Lange Winter, Stürme oder viel Regen verschieben Projekte und damit Umsatz." }
+    {
+      "icon": "down",
+      "titel": "Abhängig vom Bau",
+      "kurz": "Zinsen und Konjunktur zählen.",
+      "text": "Wird weniger gebaut, sinkt die Nachfrage. 2025 ging der Umsatz der Sparte Gebäudehülle im Schlussquartal um 11,8 % zurück, weil weniger Wohnhausdächer gefragt waren."
+    },
+    {
+      "icon": "truck",
+      "titel": "Kosten drücken die Dachsparte",
+      "kurz": "Q3 2026: 182 statt 213 Mio. $.",
+      "text": "Im dritten Quartal 2026 fiel das bereinigte EBITDA der Gebäudehülle von 213 auf 182 Mio. $. Amrize nannte höhere Fracht- und Rohstoffkosten als Grund."
+    },
+    {
+      "icon": "cloud",
+      "titel": "Wetter und Saison",
+      "kurz": "Im Winter ruht viel Bau.",
+      "text": "Gebaut wird vor allem in der warmen Jahreszeit. Im dritten Quartal 2026 verkaufte Amrize 4,2 % weniger Zement, laut Mitteilung vor allem wegen des Wetters."
+    }
   ],
   "quiz": {
     "frage": "Aus welchem Konzern ist Amrize hervorgegangen?",
-    "optionen": ["Holcim", "Caterpillar", "Home Depot"],
+    "optionen": [
+      "Holcim",
+      "Caterpillar",
+      "Home Depot"
+    ],
     "richtig": 0,
     "text": "Amrize ist das frühere Nordamerika-Geschäft des Schweizer Baustoffkonzerns Holcim und seit 2025 eigenständig."
   },
   "belege": [
-    { "titel": "Amrize Delivers Strong Free Cash Flow in 2025; Shareholder Return Plan Proposed (Pressemitteilung)", "url": "https://investors.amrize.com/news/detail/122/amrize-delivers-strong-free-cash-flow-in-2025", "abgerufen": "2026-12-06" },
-    { "titel": "Amrize: Unterlagen zum vierten Quartal und Gesamtjahr 2025 (Spartenzahlen)", "url": "https://investors.amrize.com/sec-filings/content/0002035989-26-000012/amrizeq4andfy2025earning.htm", "abgerufen": "2026-12-06" },
-    { "titel": "World Cement: Amrize announce results for the fourth quarter and full year of 2025", "url": "https://www.worldcement.com/europe-cis/18022026/amrize-announce-results-for-the-fourth-quarter-and-full-year-of-2025/", "abgerufen": "2026-12-06" }
-  ]
+    {
+      "titel": "Amrize: Ergebnisse drittes Quartal 2026 (Form 8-K, Pressemitteilung)",
+      "url": "https://www.sec.gov/Archives/edgar/data/0002035989/000203598926000087/amrizeq32026pressrelease.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Amrize Reports Third Quarter 2026 Results (Business Wire)",
+      "url": "https://www.financialcontent.com/article/bizwire-2026-10-28-amrize-reports-third-quarter-2026-results",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Amrize Delivers Strong Free Cash Flow in 2025; Shareholder Return Plan Proposed (Pressemitteilung)",
+      "url": "https://investors.amrize.com/news/detail/122/amrize-delivers-strong-free-cash-flow-in-2025",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "Amrize: Unterlagen zum vierten Quartal und Gesamtjahr 2025 (Spartenzahlen)",
+      "url": "https://investors.amrize.com/sec-filings/content/0002035989-26-000012/amrizeq4andfy2025earning.htm",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "World Cement: Amrize announce results for the fourth quarter and full year of 2025",
+      "url": "https://www.worldcement.com/europe-cis/18022026/amrize-announce-results-for-the-fourth-quarter-and-full-year-of-2025/",
+      "abgerufen": "2026-12-06"
+    }
+  ],
+  "datenstand": "2026-09-30"
 }
