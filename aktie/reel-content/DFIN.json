@@ -1,21 +1,45 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "DFIN",
-  "stand": "2026-12-06",
+  "stand": "2026-12-09",
   "hook": "Einst Finanz-Druckerei, heute kommt fast die Hälfte aus *Software*.",
   "satz": "Donnelley Financial hilft Unternehmen und Fonds, Pflichtberichte für die Börsenaufsicht zu erstellen, einzureichen und zu verteilen.",
   "karte": "Software für Börsen-Pflichtberichte",
   "bausteine": [
-    { "icon": "code", "name": "Software" },
-    { "icon": "scale", "name": "Berichte" },
-    { "icon": "box", "name": "Druck" }
+    {
+      "icon": "code",
+      "name": "Software"
+    },
+    {
+      "icon": "scale",
+      "name": "Berichte"
+    },
+    {
+      "icon": "box",
+      "name": "Druck"
+    }
   ],
   "geldquellen": {
     "gj": 2025,
     "items": [
-      { "name": "Software", "icon": "code", "anteil": 47, "text": "Programme wie ActiveDisclosure, Venue und Arc Suite für Berichte und Datenräume. 358,4 Mio. $." },
-      { "name": "Dienstleistungen", "icon": "gear", "anteil": 39, "text": "Erstellung und Einreichung von Berichten mit Technik-Unterstützung. 298,3 Mio. $." },
-      { "name": "Druck und Versand", "icon": "box", "anteil": 14, "text": "Gedruckte Berichte und deren Versand an Anleger. 110,3 Mio. $." }
+      {
+        "name": "Software",
+        "icon": "code",
+        "anteil": 47,
+        "text": "Programme wie ActiveDisclosure, Venue und Arc Suite für Berichte und Datenräume. 358,4 Mio. $."
+      },
+      {
+        "name": "Dienstleistungen",
+        "icon": "gear",
+        "anteil": 39,
+        "text": "Erstellung und Einreichung von Berichten mit Technik-Unterstützung. 298,3 Mio. $."
+      },
+      {
+        "name": "Druck und Versand",
+        "icon": "box",
+        "anteil": 14,
+        "text": "Gedruckte Berichte und deren Versand an Anleger. 110,3 Mio. $."
+      }
     ]
   },
   "schaetzfrage": {
@@ -25,24 +49,76 @@
     "text": "Druck und Versand brachten 2025 noch 110,3 von 767,0 Mio. $ Umsatz, Software dagegen 358,4 Mio. $."
   },
   "staerken": [
-    { "icon": "code", "titel": "Wachsende Software", "kurz": "Software-Umsatz plus 8,7 %.", "text": "Der Software-Umsatz erreichte 2025 einen Rekord von 358,4 Mio. $ und machte 46,7 % des Gesamtumsatzes aus." },
-    { "icon": "pct", "titel": "Hohe Marge", "kurz": "31,3 % bereinigte EBITDA-Marge.", "text": "2025 blieben vor Zinsen, Steuern und Abschreibungen bereinigt 239,8 Mio. $, so viel Marge wie nie zuvor." },
-    { "icon": "lock", "titel": "Pflicht schafft Nachfrage", "kurz": "Berichte müssen erscheinen.", "text": "Börsennotierte Firmen und Fonds müssen regelmäßig Berichte bei der Aufsicht einreichen, ob die Märkte gut laufen oder nicht." }
+    {
+      "icon": "code",
+      "titel": "Wachsende Software",
+      "kurz": "Neun Monate 2026: plus 7,0 %.",
+      "text": "Der Software-Umsatz stieg in den ersten neun Monaten 2026 auf 286,3 Mio. $ (Vorjahr 267,5). Im dritten Quartal brachte Software 51,5 % des Umsatzes."
+    },
+    {
+      "icon": "pct",
+      "titel": "Hohe Marge",
+      "kurz": "33,7 % bereinigte EBITDA-Marge.",
+      "text": "In den ersten neun Monaten 2026 lag die bereinigte EBITDA-Marge bei 33,7 % nach 32,6 % im Vorjahr. Der Nettogewinn erreichte 91,2 Mio. $."
+    },
+    {
+      "icon": "lock",
+      "titel": "Pflicht schafft Nachfrage",
+      "kurz": "Berichte müssen erscheinen.",
+      "text": "Börsennotierte Firmen und Fonds müssen regelmäßig Berichte bei der Aufsicht einreichen, ob die Märkte gut laufen oder nicht."
+    }
   ],
   "risiken": [
-    { "icon": "chart", "titel": "Abhängig vom Kapitalmarkt", "kurz": "Weniger Börsengänge, weniger Arbeit.", "text": "Ein Teil des Geschäfts hängt an Börsengängen und Übernahmen. Ist der Markt ruhig, sinkt die Nachfrage nach diesen Dienstleistungen." },
-    { "icon": "down", "titel": "Schrumpfender Druck", "kurz": "Gesamtumsatz minus 1,9 %.", "text": "Der Gesamtumsatz sank 2025 um 1,9 % auf 767,0 Mio. $, weil das Druck- und Servicegeschäft zurückging." },
-    { "icon": "scale", "titel": "Regeln ändern sich", "kurz": "Aufsicht bestimmt die Pflichten.", "text": "Ändert die Börsenaufsicht, welche Berichte in welcher Form nötig sind, kann Arbeit wegfallen oder sich verschieben." }
+    {
+      "icon": "chart",
+      "titel": "Abhängig vom Kapitalmarkt",
+      "kurz": "Weniger Börsengänge, weniger Arbeit.",
+      "text": "Ein Teil des Geschäfts hängt an Börsengängen und Übernahmen. Ist der Markt ruhig, sinkt die Nachfrage nach diesen Dienstleistungen."
+    },
+    {
+      "icon": "down",
+      "titel": "Schrumpfender Druck",
+      "kurz": "Druck und Versand stagnieren.",
+      "text": "Druck und Versand brachten in den ersten neun Monaten 2026 95,8 Mio. $ nach 96,7 Mio. $. Dieser Teil wächst nicht mehr."
+    },
+    {
+      "icon": "scale",
+      "titel": "Regeln ändern sich",
+      "kurz": "Aufsicht bestimmt die Pflichten.",
+      "text": "Ändert die Börsenaufsicht, welche Berichte in welcher Form nötig sind, kann Arbeit wegfallen oder sich verschieben."
+    }
   ],
   "quiz": {
     "frage": "Was bringt Donnelley Financial heute den meisten Umsatz?",
-    "optionen": ["Druck und Versand", "Software", "Dienstleistungen"],
+    "optionen": [
+      "Druck und Versand",
+      "Software",
+      "Dienstleistungen"
+    ],
     "richtig": 1,
     "text": "Software brachte 2025 mit 358,4 Mio. $ rund 47 % des Umsatzes."
   },
   "belege": [
-    { "titel": "DFIN: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Form 8-K, Exhibit 99.1, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/0001669811/000119312526052959/dfin-ex99_1.htm", "abgerufen": "2026-12-06" },
-    { "titel": "DFIN: Jahresbericht Form 10-K 2025 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/0001669811/000119312526054586/dfin-20251231.htm", "abgerufen": "2026-12-06" },
-    { "titel": "The Motley Fool: Donnelley Financial (DFIN) Earnings Transcript", "url": "https://www.fool.com/earnings/call-transcripts/2026/02/17/donnelley-financial-dfin-earnings-transcript/", "abgerufen": "2026-12-06" }
-  ]
+    {
+      "titel": "DFIN Reports Third-Quarter 2026 Results (Pressemitteilung, 29.10.2026)",
+      "url": "https://stockanalysis.com/news/pr/266195-dfin-reports-third-quarter-2026-results/",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "SEC: Donnelley Financial, Meldungen (submissions)",
+      "url": "https://data.sec.gov/submissions/CIK0001669811.json",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "DFIN: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Form 8-K, Exhibit 99.1, SEC)",
+      "url": "https://www.sec.gov/Archives/edgar/data/0001669811/000119312526052959/dfin-ex99_1.htm",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "DFIN: Jahresbericht Form 10-K 2025 (SEC)",
+      "url": "https://www.sec.gov/Archives/edgar/data/0001669811/000119312526054586/dfin-20251231.htm",
+      "abgerufen": "2026-12-06"
+    }
+  ],
+  "datenstand": "2026-09-30"
 }

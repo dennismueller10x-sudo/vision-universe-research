@@ -1,33 +1,90 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "DCI",
-  "stand": "2026-12-06",
+  "stand": "2026-12-09",
   "hook": "Jeder zweite Dollar kommt aus *Ersatzteilen* für Lkw und Baumaschinen.",
   "satz": "Ein US-Hersteller von Filtern für Motoren, Fabriken, Flugzeuge und Labore, der vor allem am Nachkauf von Ersatzfiltern verdient.",
   "karte": "Filter-Spezialist",
   "bausteine": [
-    { "icon": "truck", "name": "Fahrzeuge" },
-    { "icon": "factory", "name": "Industrie" },
-    { "icon": "flask", "name": "Life Sciences" }
+    {
+      "icon": "truck",
+      "name": "Fahrzeuge"
+    },
+    {
+      "icon": "factory",
+      "name": "Industrie"
+    },
+    {
+      "icon": "flask",
+      "name": "Life Sciences"
+    }
   ],
   "segmente": {
     "gj": 2026,
     "einheit": "Mio. $",
     "items": [
-      { "name": "Mobile Solutions", "icon": "truck", "umsatz": 2419.7, "gewinn": 467.5, "text": "Filter für Bau-, Land- und Lastwagen, vor allem als Ersatzteil. 2.419,7 Mio. $ Umsatz, 467,5 Mio. $ Ergebnis vor Steuern." },
-      { "name": "Industrial Solutions", "icon": "factory", "umsatz": 1132.7, "gewinn": 155.6, "text": "Entstaubung und Filter für Fabriken sowie Luft- und Raumfahrt. 1.132,7 Mio. $ Umsatz, 155,6 Mio. $ Ergebnis vor Steuern." },
-      { "name": "Life Sciences", "icon": "flask", "umsatz": 333.2, "gewinn": 32.3, "text": "Filter für Festplatten, Lebensmittel und Getränke. 333,2 Mio. $ Umsatz, 32,3 Mio. $ Ergebnis vor Steuern." }
+      {
+        "name": "Mobile Solutions",
+        "icon": "truck",
+        "umsatz": 2419.7,
+        "gewinn": 467.5,
+        "text": "Filter für Bau-, Land- und Lastwagen, vor allem als Ersatzteil. 2.419,7 Mio. $ Umsatz, 467,5 Mio. $ Ergebnis vor Steuern."
+      },
+      {
+        "name": "Industrial Solutions",
+        "icon": "factory",
+        "umsatz": 1132.7,
+        "gewinn": 155.6,
+        "text": "Entstaubung und Filter für Fabriken sowie Luft- und Raumfahrt. 1.132,7 Mio. $ Umsatz, 155,6 Mio. $ Ergebnis vor Steuern."
+      },
+      {
+        "name": "Life Sciences",
+        "icon": "flask",
+        "umsatz": 333.2,
+        "gewinn": 32.3,
+        "text": "Filter für Festplatten, Lebensmittel und Getränke. 333,2 Mio. $ Umsatz, 32,3 Mio. $ Ergebnis vor Steuern."
+      }
     ]
   },
   "geldquellen": {
     "gj": 2026,
     "items": [
-      { "name": "Ersatzteile Fahrzeuge", "icon": "loop", "anteil": 50, "text": "Ersatzfilter für Motoren und Maschinen, die regelmäßig getauscht werden." },
-      { "name": "Industriefilter", "icon": "factory", "anteil": 24, "text": "Entstaubungsanlagen und Filter für Werke und Produktionshallen." },
-      { "name": "Erstausrüstung Off-Road", "icon": "gear", "anteil": 10, "text": "Filter, die Bau- und Landmaschinen ab Werk eingebaut bekommen." },
-      { "name": "Life Sciences", "icon": "flask", "anteil": 9, "text": "Filter für Festplatten, Lebensmittel- und Getränkeherstellung." },
-      { "name": "Luftfahrt, Verteidigung", "icon": "plane", "anteil": 5, "text": "Filter für Flugzeuge, Hubschrauber und Militärfahrzeuge." },
-      { "name": "Erstausrüstung Lkw", "icon": "truck", "anteil": 3, "text": "Filter, die Lastwagen ab Werk eingebaut bekommen." }
+      {
+        "name": "Ersatzteile Fahrzeuge",
+        "icon": "loop",
+        "anteil": 50,
+        "text": "Ersatzfilter für Motoren und Maschinen, die regelmäßig getauscht werden."
+      },
+      {
+        "name": "Industriefilter",
+        "icon": "factory",
+        "anteil": 24,
+        "text": "Entstaubungsanlagen und Filter für Werke und Produktionshallen."
+      },
+      {
+        "name": "Erstausrüstung Off-Road",
+        "icon": "gear",
+        "anteil": 10,
+        "text": "Filter, die Bau- und Landmaschinen ab Werk eingebaut bekommen."
+      },
+      {
+        "name": "Life Sciences",
+        "icon": "flask",
+        "anteil": 9,
+        "text": "Filter für Festplatten, Lebensmittel- und Getränkeherstellung."
+      },
+      {
+        "name": "Luftfahrt, Verteidigung",
+        "icon": "plane",
+        "anteil": 5,
+        "text": "Filter für Flugzeuge, Hubschrauber und Militärfahrzeuge."
+      },
+      {
+        "name": "Erstausrüstung Lkw",
+        "icon": "truck",
+        "anteil": 3,
+        "text": "Filter, die Lastwagen ab Werk eingebaut bekommen."
+      }
     ]
   },
   "schaetzfrage": {
@@ -37,23 +94,81 @@
     "text": "1.936,6 von 3.885,6 Mio. $ im Geschäftsjahr 2026 (bis Juli) kamen aus dem Aftermarket, also rund 50 %."
   },
   "staerken": [
-    { "icon": "loop", "titel": "Wiederkehrendes Geschäft", "kurz": "Filter müssen regelmäßig getauscht werden.", "text": "Rund die Hälfte des Umsatzes stammt aus Ersatzteilen. Diese werden gekauft, solange die Maschinen laufen, nicht nur wenn neue gebaut werden." },
-    { "icon": "chart", "titel": "Rekordjahr 2026", "kurz": "Umsatz und Gewinn auf Höchststand.", "text": "Im Geschäftsjahr bis Juli 2026 meldete Donaldson Rekordwerte bei Umsatz (3.885,6 Mio. $) und Gewinn." },
-    { "icon": "globe", "titel": "Breite Kundschaft", "kurz": "Vom Bagger bis zur Festplatte.", "text": "Drei Sparten beliefern sehr unterschiedliche Branchen. Schwäche in einem Bereich trifft so nicht das ganze Unternehmen." }
+    {
+      "icon": "loop",
+      "titel": "Wiederkehrendes Geschäft",
+      "kurz": "Filter müssen regelmäßig getauscht werden.",
+      "text": "Rund die Hälfte des Umsatzes stammt aus Ersatzteilen. Diese werden gekauft, solange die Maschinen laufen, nicht nur wenn neue gebaut werden."
+    },
+    {
+      "icon": "chart",
+      "titel": "Wachstum hält an",
+      "kurz": "Plus 10 % im jüngsten Quartal.",
+      "text": "Nach Rekordwerten im Geschäftsjahr bis Juli 2026 stieg der Umsatz im Quartal von August bis Oktober 2026 um 10,0 % auf 1.028,7 Mio. $. Der Gewinn wuchs von 113,9 auf 126,3 Mio. $."
+    },
+    {
+      "icon": "plane",
+      "titel": "Zukauf Facet",
+      "kurz": "Treibstofffilter für Flugzeuge.",
+      "text": "Im Mai 2026 übernahm Donaldson Facet Filtration, einen Hersteller von Treibstofffiltern, etwa für Flugzeuge. Das stärkt das Geschäft mit Luft- und Raumfahrt, Verteidigung und Stromerzeugung."
+    }
   ],
   "risiken": [
-    { "icon": "truck", "titel": "Abhängig von Konjunktur", "kurz": "Weniger Maschinen, weniger Filter.", "text": "Bau, Landwirtschaft und Lkw-Verkehr schwanken mit der Wirtschaft. Werden weniger Maschinen gebaut oder genutzt, sinkt die Nachfrage." },
-    { "icon": "factory", "titel": "Schwache Entstaubung", "kurz": "Industriegeschäft zuletzt gedämpft.", "text": "Laut Ergebnismitteilung lief das Geschäft mit Entstaubungsanlagen schwächer, auch wenn sich die Marge im Quartal verbesserte." },
-    { "icon": "pct", "titel": "Kleine Marge in Life Sciences", "kurz": "Wenig Gewinn je Dollar Umsatz.", "text": "Life Sciences brachte 2026 bei 333,2 Mio. $ Umsatz nur 32,3 Mio. $ Ergebnis vor Steuern, deutlich weniger als die anderen Sparten." }
+    {
+      "icon": "truck",
+      "titel": "Abhängig von Konjunktur",
+      "kurz": "Weniger Maschinen, weniger Filter.",
+      "text": "Bau, Landwirtschaft und Lkw-Verkehr schwanken mit der Wirtschaft. Werden weniger Maschinen gebaut oder genutzt, sinkt die Nachfrage."
+    },
+    {
+      "icon": "bank",
+      "titel": "Mehr Schulden",
+      "kurz": "Zukauf auf Kredit bezahlt.",
+      "text": "Den Kauf von Facet hat Donaldson mit Krediten bezahlt. Im Quartal bis Oktober 2026 stiegen die Zinskosten dadurch auf 13,9 Mio. $ nach 7,1 Mio. $ ein Jahr zuvor."
+    },
+    {
+      "icon": "pct",
+      "titel": "Kleine Marge in Life Sciences",
+      "kurz": "Wenig Gewinn je Dollar Umsatz.",
+      "text": "Life Sciences brachte 2026 bei 333,2 Mio. $ Umsatz nur 32,3 Mio. $ Ergebnis vor Steuern, deutlich weniger als die anderen Sparten."
+    }
   ],
   "quiz": {
     "frage": "Welche Sparte bringt Donaldson den meisten Umsatz?",
-    "optionen": ["Life Sciences", "Industrial Solutions", "Mobile Solutions"],
+    "optionen": [
+      "Life Sciences",
+      "Industrial Solutions",
+      "Mobile Solutions"
+    ],
     "richtig": 2,
     "text": "Mobile Solutions brachte 2.419,7 Mio. $, das sind 62 % des Umsatzes."
   },
   "belege": [
-    { "titel": "Donaldson: Rekordumsatz und -gewinn im vierten Quartal und Gesamtjahr 2026 (Form 8-K, Exhibit 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/0000029644/000002964426000071/a991pr20260731.htm", "abgerufen": "2026-12-06" },
-    { "titel": "Donaldson: Q4 2026 Earnings Release (Investor Relations)", "url": "https://s204.q4cdn.com/581939372/files/doc_financials/2026/q4/Q4-26_DCI_Earnings-Release.pdf", "abgerufen": "2026-12-06" }
-  ]
+    {
+      "titel": "Donaldson: Rekordumsatz und -gewinn im vierten Quartal und Gesamtjahr 2026 (Form 8-K, Exhibit 99.1)",
+      "url": "https://www.sec.gov/Archives/edgar/data/0000029644/000002964426000071/a991pr20260731.htm",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "Donaldson: Q4 2026 Earnings Release (Investor Relations)",
+      "url": "https://s204.q4cdn.com/581939372/files/doc_financials/2026/q4/Q4-26_DCI_Earnings-Release.pdf",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "Donaldson: Rekordumsatz und -gewinn im ersten Quartal des Geschäftsjahrs 2027 (Pressemitteilung vom 02.12.2026)",
+      "url": "https://finviz.com/news/428970/donaldson-reports-record-first-quarter-fiscal-2027-sales-and-earnings",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Donaldson: Übernahme von Facet Filtration abgeschlossen (Pressemitteilung vom 04.05.2026)",
+      "url": "https://s204.q4cdn.com/581939372/files/doc_news/Donaldson-Completes-Acquisition-of-Facet-Filtration-2026.pdf",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "SEC: Meldungen von Donaldson (10-Q zum 31.10.2026, 8-K)",
+      "url": "https://data.sec.gov/submissions/CIK0000029644.json",
+      "abgerufen": "2026-12-09"
+    }
+  ],
+  "datenstand": "2026-10-31"
 }

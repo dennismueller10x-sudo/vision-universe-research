@@ -1,59 +1,43 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "CTVA",
-  "stand": "2026-12-06",
-  "hook": "Ein Agrarchemie-Konzern, der mehr mit *Saatgut* als mit Spritzmitteln verdient.",
-  "satz": "Corteva verkauft Landwirten in rund 110 Ländern Saatgut wie Pioneer-Mais und Mittel gegen Unkraut, Insekten und Pilze.",
-  "karte": "Saatgut und Pflanzenschutz",
+  "stand": "2026-12-09",
+  "datenstand": "2026-09-30",
+  "hook": "Seit Oktober 2026 ohne Saatgut: Corteva setzt nur noch auf *Pflanzenschutz*.",
+  "satz": "Corteva verkauft Landwirten in rund 110 Ländern Mittel gegen Unkraut, Insekten und Pilze. Das Saatgut-Geschäft läuft seit 01.10.2026 als Vylor.",
+  "karte": "Pflanzenschutz nach der Aufspaltung",
   "bausteine": [
-    { "icon": "leaf", "name": "Saatgut" },
     { "icon": "shield", "name": "Pflanzenschutz" },
+    { "icon": "leaf", "name": "Biologika" },
     { "icon": "flask", "name": "Forschung" }
   ],
-  "segmente": {
-    "gj": 2025,
-    "einheit": "Mrd. $",
-    "items": [
-      { "name": "Saatgut", "icon": "leaf", "umsatz": 9.9, "gewinn": 2.64, "text": "Mais, Soja und Ölsaaten, etwa der Marke Pioneer. 9,9 Mrd. $ Umsatz, 2,64 Mrd. $ operatives EBITDA." },
-      { "name": "Pflanzenschutz", "icon": "shield", "umsatz": 7.5, "gewinn": 1.35, "text": "Mittel gegen Unkraut, Insekten und Pilze sowie Biologika. 7,5 Mrd. $ Umsatz, 1,35 Mrd. $ operatives EBITDA." }
-    ]
-  },
-  "geldquellen": {
-    "gj": 2025,
-    "items": [
-      { "name": "Mais-Saatgut", "icon": "leaf", "anteil": 40, "text": "Der größte Einzelposten: 7,0 Mrd. $ Umsatz." },
-      { "name": "Unkrautmittel", "icon": "drop", "anteil": 21, "text": "Herbizide brachten 3,7 Mrd. $ Umsatz." },
-      { "name": "Soja-Saatgut", "icon": "leaf", "anteil": 11, "text": "1,9 Mrd. $ Umsatz, oft mit der Eigenschaft Enlist E3." },
-      { "name": "Insektenmittel", "icon": "shield", "anteil": 10, "text": "Insektizide brachten 1,7 Mrd. $ Umsatz." },
-      { "name": "Pilzmittel", "icon": "shield", "anteil": 7, "text": "Fungizide brachten 1,1 Mrd. $ Umsatz." },
-      { "name": "Weiteres Saatgut", "icon": "basket", "anteil": 6, "text": "Andere Ölsaaten wie Raps und Sonnenblume und sonstiges Saatgut." },
-      { "name": "Biologika und Sonstiges", "icon": "flask", "anteil": 6, "text": "Biologische Mittel (0,5 Mrd. $) und weitere Pflanzenschutz-Produkte." }
-    ]
-  },
   "schaetzfrage": {
-    "frage": "Wie viel Prozent vom Konzernumsatz bringt allein Mais-Saatgut?",
-    "antwort": 40,
+    "frage": "Um wie viel Prozent sank Cortevas Umsatz in Lateinamerika im dritten Quartal 2026 (organisch)?",
+    "antwort": 31,
     "einheit": "%",
-    "text": "7,0 von 17,4 Mrd. $ Umsatz kamen 2025 aus Mais-Saatgut."
+    "text": "Minus 31 % auf 570 Mio. $ (Pro-forma-Basis). Corteva nennt schwache Märkte in Brasilien und volle Lager beim Handel."
   },
   "staerken": [
-    { "icon": "users", "titel": "Direkter Draht zu Bauern", "kurz": "Pioneer-Vertreter auf dem Hof.", "text": "Über eigene Agenten verkauft Corteva Pioneer-Saatgut direkt an Landwirte und begleitet sie von der Aussaat bis zur Ernte." },
-    { "icon": "key", "titel": "Eigene Gen-Eigenschaften", "kurz": "Enlist E3 führt bei US-Soja.", "text": "Laut Jahresbericht ist Enlist E3 die führende Herbizid-Toleranz-Eigenschaft für Sojabohnen in den USA und steckt in fast allen eigenen Soja-Sorten." },
-    { "icon": "globe", "titel": "Breit aufgestellt", "kurz": "Kunden in rund 110 Ländern.", "text": "Neben Nordamerika mit 52 % vom Umsatz verkauft Corteva viel in Lateinamerika, Europa und Asien. Eine schwache Ernte in einer Region trifft nicht alles." }
+    { "icon": "globe", "titel": "Weltweit vertreten", "kurz": "Kunden in rund 110 Ländern.", "text": "Nordamerika, Europa/Nahost/Afrika, Lateinamerika und Asien-Pazifik brachten in den ersten neun Monaten 2026 je zwischen 0,7 und 1,8 Mrd. $ Umsatz." },
+    { "icon": "up", "titel": "Wachstum außerhalb Brasiliens", "kurz": "Nordamerika +7 %, EMEA +14 %.", "text": "Im dritten Quartal 2026 stieg der organische Umsatz in Nordamerika um 7 %, in Europa/Nahost/Afrika um 14 % und in Asien-Pazifik um 5 %." },
+    { "icon": "flask", "titel": "Eigene Wirkstoffe", "kurz": "12 neue Wirkstoffe in Entwicklung.", "text": "Corteva nennt 12 neue Wirkstoffe, davon 5 biologische, für die nächsten zehn Jahre. Rund 65 % des Umsatzes stammen aus eigenen, geschützten Technologien." }
   ],
   "risiken": [
-    { "icon": "factory", "titel": "Altlasten aus DuPont-Zeit", "kurz": "PFAS-Klagen und Umweltkosten.", "text": "Corteva haftet anteilig für Umwelt- und PFAS-Fälle aus dem früheren DuPont-Geschäft. Daraus können hohe Kosten entstehen." },
-    { "icon": "loop", "titel": "Geplante Aufspaltung", "kurz": "Saatgut und Pflanzenschutz trennen.", "text": "Im Oktober 2025 kündigte Corteva an, beide Sparten in zwei börsennotierte Firmen aufzuteilen. Das kostet Zeit und Geld und kann scheitern." },
-    { "icon": "pct", "titel": "Preisdruck im Pflanzenschutz", "kurz": "Nachahmer nach Patentablauf.", "text": "2025 sanken die Preise im Pflanzenschutz um 2 %, vor allem in Lateinamerika. Laufen Patente aus, drängen günstige Nachahmerprodukte auf den Markt." }
+    { "icon": "scale", "titel": "Klage gegen die Aufspaltung", "kurz": "15 US-Staaten und Guam klagen.", "text": "Die Staaten werfen Corteva vor, mit der Abspaltung von Vylor Vermögen vor PFAS-Forderungen aus der DuPont-Zeit zu schützen. Corteva weist das zurück." },
+    { "icon": "down", "titel": "Einbruch in Brasilien", "kurz": "Lateinamerika minus 31 %.", "text": "Im dritten Quartal 2026 sank der Umsatz um 9 % auf 1,59 Mrd. $; unter dem Strich stand pro forma ein Verlust von 54 Mio. $. Corteva senkte den Jahresausblick." },
+    { "icon": "pct", "titel": "Preisdruck", "kurz": "Preise im Quartal minus 7 %.", "text": "Wettbewerb drückt die Preise, etwa beim Unkrautmittel Acetochlor in den USA. In den ersten neun Monaten 2026 lagen die Preise 4 % unter Vorjahr." }
   ],
   "quiz": {
-    "frage": "Aus welchem Konzern wurde Corteva 2019 abgespalten?",
-    "optionen": ["BASF", "DowDuPont", "Bayer"],
+    "frage": "Unter welchem Namen wird Cortevas früheres Saatgut-Geschäft gehandelt?",
+    "optionen": ["DowDuPont", "Vylor", "Pioneer Holdings"],
     "richtig": 1,
-    "text": "Corteva entstand 2019 aus DowDuPont, neben Dow und DuPont als dritte eigenständige Firma."
+    "text": "Seit dem 01.10.2026 ist Vylor (Kürzel VYLR) eigenständig. Aktionäre erhielten je Corteva-Aktie eine Vylor-Aktie."
   },
   "belege": [
-    { "titel": "Corteva: Jahresbericht 2025 (Form 10-K, Sparten, Produktlinien, Risiken, geplante Aufspaltung)", "url": "https://www.sec.gov/Archives/edgar/data/1755672/000175567226000004/ctva-20251231.htm", "abgerufen": "2026-12-06" },
-    { "titel": "Corteva: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung)", "url": "https://www.sec.gov/Archives/edgar/data/1755672/000175567226000002/a4q_2025xearningsxnewsxr.htm", "abgerufen": "2026-12-06" }
+    { "titel": "Corteva: Corteva Reports Third Quarter 2026 Results, Updates FY 2026 Outlook (Pressemitteilung)", "url": "https://finviz.com/news/421264/corteva-reports-third-quarter-2026-results-updates-fy-2026-outlook", "abgerufen": "2026-12-09" },
+    { "titel": "Corteva: Beginn als reines Pflanzenschutz-Unternehmen nach Abspaltung des Saatguts (01.10.2026)", "url": "https://www.corteva.com/uk/news-and-resources/Corteva-Begins-New-Chapter.html", "abgerufen": "2026-12-09" },
+    { "titel": "Corteva: Board Approves Vylor Distribution (Verhältnis 1:1, Stichtag 24.09.2026)", "url": "https://www.corteva.com/news/corteva-board-approves-vylor-distribution.html", "abgerufen": "2026-12-09" },
+    { "titel": "Reuters via KFGO: US states file fraud lawsuit over Corteva's Vylor spinoff (01.10.2026)", "url": "https://kfgo.com/2026/10/01/us-states-filed-fraud-lawsuit-over-cortevas-vylor-spinoff/", "abgerufen": "2026-12-09" },
+    { "titel": "SEC: Meldungen von Corteva, Inc. (10-Q 30.09.2026, 8-K zur Abspaltung)", "url": "https://data.sec.gov/submissions/CIK0001755672.json", "abgerufen": "2026-12-09" }
   ]
 }
