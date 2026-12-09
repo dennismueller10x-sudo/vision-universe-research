@@ -347,6 +347,7 @@
         '<div class="k-px k-xs k-b7 k-mut k-mt4" id="ak-since">1 Tag · zum Vortag</div>' : "") +
       '<div id="ak-chart" class="k-px" style="margin-top:6px;position:relative;min-height:230px"></div><span id="ak-chart-note" class="ak-sr" aria-live="polite"></span>' +
       '<div class="k-px k-mt12" id="ak-reel-slot" hidden></div>' +
+      '<div id="ak-gf-slot" hidden></div>' +
       storyHtml(v) +
       (n ? sh("Analyse aus " + n + " Modulen", "") .replace("</h2>", "</h2>" + (note ? "<span>" + esc(note) + "</span>" : "")) + '<div class="k-px" id="ak-mods" style="display:grid;grid-template-columns:1fr 1fr;gap:10px">' + modulesHtml(v) + "</div>" : "") +
       (d ? '<div class="k-px k-mt8"><button type="button" class="k-tile k-tap k-fl k-g10" data-ak-sheet="discover" aria-haspopup="dialog" style="padding:12px 14px;text-align:left"><div class="k-hud" style="width:30px;height:30px;border-radius:9px">' + D.icon("discover", 17) + '</div><div class="k-f1"><b class="k-sm">Discover</b><div class="k-xs k-mut" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">' + (d.best ? "Platz " + d.best.rank + " · " + esc(titleCase(d.best.title)) : "Anlass, Kurs und Unternehmen im Überblick") + "</div></div>" + (d.rows ? '<span class="k-pill">' + d.rows + (d.rows === 1 ? " Reihe" : " Reihen") + "</span>" : "") + "</button></div>" : "") +
@@ -377,7 +378,25 @@
     main.setAttribute("aria-busy", "false");
     doc.title = v.name + " (" + v.ticker + ") · Aktie — Vision Universe®";
     S.ui.bindHearts(main);
-    drawChart(); storyLine(); sparks(); reelTeaser();
+    drawChart(); storyLine(); sparks(); reelTeaser(); flowSection();
+  }
+  /* ------------------------------------------------------------- Geldfluss
+     Woher das Geld kommt, wohin es geht (aktie/geldfluss.js, Owner 09.12.2026), aus den SEC-Berichten
+     (quant/data/product/geldfluss, Erzeuger products/aktie/producer/build-geldfluss.py). Ohne Zeile bleibt der Abschnitt weg. */
+  var G = root.VUGeldfluss, gfHandle = null;
+  function flowSection() {
+    var st = state, slot = doc.getElementById("ak-gf-slot");
+    if (gfHandle) { gfHandle.destroy(); gfHandle = null; }
+    if (!slot) return;
+    if (!G || !st || !st.flow) { slot.hidden = true; slot.innerHTML = ""; return; }
+    slot.hidden = false;
+    slot.innerHTML = sh("Woher das Geld kommt") + '<div class="k-px"><div class="k-tile" style="padding:16px" id="ak-gf"></div></div>';
+    gfHandle = G.mount(doc.getElementById("ak-gf"), st.flow);
+  }
+  function loadFlow(st) {
+    var I = root.VUCore && root.VUCore.Identity;
+    if (!G || !I) return;
+    G.load(st.ticker, I.shardKey(st.ticker), S.data.getJSON).then(function (r) { if (state !== st || !r) return; st.flow = r; flowSection(); });
   }
   /* „Mehr wie …“: die Kurslinie jeder Karte aus ihrer kanonischen Jahresreihe (bis sie da ist: der Verlauf der Discover-Karte). */
   function sparks() {
@@ -419,6 +438,7 @@
       st.src = src; st.view = S.model.summarize(src);
       fill();
       loadReelContent(st);
+      loadFlow(st);
       var hedge = hedgeOf(ticker).then(function (h) { if (state !== st || !h) return; st.src.hedge = h; st.view = S.model.summarize(st.src); refreshModules(); });
       /* Das Technical-Fenster zeichnet die Kurslinie: im Modul-Kontext erst öffnen, wenn sie da ist. */
       var series = S.data.loadSeries(ticker).then(function (p) { if (state !== st) return; st.daily = p; drawChart(); storyLine(); refreshModules(); });
