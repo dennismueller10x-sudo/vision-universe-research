@@ -1,24 +1,63 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "FISI",
-  "stand": "2026-12-06",
+  "stand": "2026-12-09",
   "hook": "Eine Bank aus einem Dorf namens *Warsaw* im Bundesstaat New York.",
   "satz": "Die Mutter der Five Star Bank aus West- und Zentral-New-York, die Einlagen sammelt, Kredite vergibt und über Courier Capital Vermögen verwaltet.",
   "karte": "Regionalbank im Westen New Yorks",
   "bausteine": [
-    { "icon": "bank", "name": "Kredite" },
-    { "icon": "wallet", "name": "Einlagen" },
-    { "icon": "chart", "name": "Vermögen" }
+    {
+      "icon": "bank",
+      "name": "Kredite"
+    },
+    {
+      "icon": "wallet",
+      "name": "Einlagen"
+    },
+    {
+      "icon": "chart",
+      "name": "Vermögen"
+    }
   ],
   "geldquellen": {
     "gj": 2025,
     "items": [
-      { "name": "Zinsüberschuss", "icon": "bank", "anteil": 82, "text": "Zinsen aus Krediten und Wertpapieren abzüglich Zinsen für Einlagen. 200,0 Mio. $." },
-      { "name": "Vermögensberatung", "icon": "chart", "anteil": 5, "text": "Courier Capital verwaltet Geld für Kunden und Stiftungen. 11,7 Mio. $." },
-      { "name": "Lebensversicherungen", "icon": "shield", "anteil": 5, "text": "Erträge aus firmeneigenen Lebensversicherungen der Bank. 11,4 Mio. $." },
-      { "name": "Kartengebühren", "icon": "card", "anteil": 3, "text": "Händler zahlen bei jeder Kartenzahlung eine kleine Gebühr. 7,8 Mio. $." },
-      { "name": "Kontogebühren", "icon": "coin", "anteil": 2, "text": "Gebühren für Girokonten und Dienstleistungen. 4,4 Mio. $." },
-      { "name": "Sonstiges", "icon": "dots", "anteil": 4, "text": "Unter anderem Zinsabsicherungen für Kunden und Beteiligungen." }
+      {
+        "name": "Zinsüberschuss",
+        "icon": "bank",
+        "anteil": 82,
+        "text": "Zinsen aus Krediten und Wertpapieren abzüglich Zinsen für Einlagen. 200,0 Mio. $."
+      },
+      {
+        "name": "Vermögensberatung",
+        "icon": "chart",
+        "anteil": 5,
+        "text": "Courier Capital verwaltet Geld für Kunden und Stiftungen. 11,7 Mio. $."
+      },
+      {
+        "name": "Lebensversicherungen",
+        "icon": "shield",
+        "anteil": 5,
+        "text": "Erträge aus firmeneigenen Lebensversicherungen der Bank. 11,4 Mio. $."
+      },
+      {
+        "name": "Kartengebühren",
+        "icon": "card",
+        "anteil": 3,
+        "text": "Händler zahlen bei jeder Kartenzahlung eine kleine Gebühr. 7,8 Mio. $."
+      },
+      {
+        "name": "Kontogebühren",
+        "icon": "coin",
+        "anteil": 2,
+        "text": "Gebühren für Girokonten und Dienstleistungen. 4,4 Mio. $."
+      },
+      {
+        "name": "Sonstiges",
+        "icon": "dots",
+        "anteil": 4,
+        "text": "Unter anderem Zinsabsicherungen für Kunden und Beteiligungen."
+      }
     ]
   },
   "schaetzfrage": {
@@ -28,23 +67,71 @@
     "text": "3,08 von 4,66 Mrd. $ Krediten waren Firmenkredite, also rund zwei Drittel."
   },
   "staerken": [
-    { "icon": "up", "titel": "Zurück in den Gewinn", "kurz": "74,9 Mio. $ Gewinn nach Verlust 2024.", "text": "2024 stand wegen eines Wertpapierumbaus ein Verlust von 41,6 Mio. $. 2025 verdiente die Bank 74,9 Mio. $." },
-    { "icon": "pct", "titel": "Bessere Zinsspanne", "kurz": "Zinsmarge von 2,86 auf 3,53 %.", "text": "Nach dem Umbau des Wertpapierbestands Ende 2024 stieg die Zinsmarge deutlich. Der Zinsüberschuss wuchs 2025 um 36,4 Mio. $." },
-    { "icon": "gear", "titel": "Schlanke Kosten", "kurz": "Kostenquote 2025 bei 58 %.", "text": "Für 100 $ Ertrag gab die Bank 2025 rund 58 $ an Kosten aus. 2024 waren es 82 $, belastet durch Sondereffekte." }
+    {
+      "icon": "up",
+      "titel": "Zurück in den Gewinn",
+      "kurz": "74,9 Mio. $ Gewinn nach Verlust 2024.",
+      "text": "2024 stand wegen eines Wertpapierumbaus ein Verlust von 41,6 Mio. $. 2025 verdiente die Bank 74,9 Mio. $, in den ersten neun Monaten 2026 62,2 Mio. $."
+    },
+    {
+      "icon": "pct",
+      "titel": "Bessere Zinsspanne",
+      "kurz": "Zinsmarge 3,70 % im dritten Quartal 2026.",
+      "text": "Nach dem Umbau des Wertpapierbestands Ende 2024 stieg die Zinsmarge 2025 von 2,86 auf 3,53 %. Im dritten Quartal 2026 lag sie bei 3,70 %."
+    },
+    {
+      "icon": "gear",
+      "titel": "Schlanke Kosten",
+      "kurz": "Kostenquote 2025 bei 58 %.",
+      "text": "Für 100 $ Ertrag gab die Bank 2025 rund 58 $ an Kosten aus. 2024 waren es 82 $, belastet durch Sondereffekte."
+    }
   ],
   "risiken": [
-    { "icon": "pin", "titel": "Eine Region", "kurz": "Vor allem West- und Zentral-New-York.", "text": "Die Filialen liegen fast alle in einer Region. Schwächelt die Wirtschaft dort, trifft das Kredite und Einlagen gleichzeitig." },
-    { "icon": "building", "titel": "Firmenkredite", "kurz": "Rund zwei Drittel der Kredite.", "text": "Ausfälle bei Firmen- und Gewerbeimmobilienkrediten wiegen bei einer Bank dieser Größe schwer und können Rückstellungen erhöhen." },
-    { "icon": "bank", "titel": "Abhängig von Zinsen", "kurz": "82 % der Erträge aus Zinsen.", "text": "Sinkende Zinsen oder teurere Einlagen drücken direkt auf den Zinsüberschuss, die mit Abstand größte Ertragsquelle." }
+    {
+      "icon": "pin",
+      "titel": "Eine Region",
+      "kurz": "Vor allem West- und Zentral-New-York.",
+      "text": "Die Filialen liegen fast alle in einer Region. Schwächelt die Wirtschaft dort, trifft das Kredite und Einlagen gleichzeitig."
+    },
+    {
+      "icon": "building",
+      "titel": "Firmenkredite",
+      "kurz": "Rund zwei Drittel der Kredite.",
+      "text": "Ausfälle bei Firmenkrediten wiegen schwer. Die notleidenden Kredite stiegen bis Ende September 2026 auf 38,5 Mio. $ (Vorjahr 34,0 Mio. $), 0,79 % aller Kredite."
+    },
+    {
+      "icon": "bank",
+      "titel": "Abhängig von Zinsen",
+      "kurz": "82 % der Erträge aus Zinsen.",
+      "text": "Sinkende Zinsen oder teurere Einlagen drücken direkt auf den Zinsüberschuss, die mit Abstand größte Ertragsquelle."
+    }
   ],
   "quiz": {
     "frage": "Wie heißt die Bank, die zu Financial Institutions gehört?",
-    "optionen": ["Five Star Bank", "Courier Bank", "Big Apple Bank"],
+    "optionen": [
+      "Five Star Bank",
+      "Courier Bank",
+      "Big Apple Bank"
+    ],
     "richtig": 0,
     "text": "Die Bank heißt Five Star Bank. Courier Capital ist die Vermögensverwaltung des Konzerns."
   },
   "belege": [
-    { "titel": "Financial Institutions: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung, SEC 8-K)", "url": "https://www.sec.gov/Archives/edgar/data/862831/000119312526029330/fisi-ex99_1.htm", "abgerufen": "2026-12-06" },
-    { "titel": "Nasdaq: Financial Institutions meldet Ergebnisse für 2025", "url": "https://www.nasdaq.com/press-release/financial-institutions-inc-reports-net-income-available-common-shareholders-196", "abgerufen": "2026-12-06" }
-  ]
+    {
+      "titel": "Financial Institutions: Ergebnisse drittes Quartal 2026 (Pressemitteilung, SEC 8-K)",
+      "url": "https://www.sec.gov/Archives/edgar/data/862831/000119312526437786/fisi-ex99_1.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Financial Institutions: Quartalsbericht 10-Q zum 30.09.2026",
+      "url": "https://www.sec.gov/Archives/edgar/data/862831/000119312526453561/fisi-20260930.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Financial Institutions: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung, SEC 8-K)",
+      "url": "https://www.sec.gov/Archives/edgar/data/862831/000119312526029330/fisi-ex99_1.htm",
+      "abgerufen": "2026-12-09"
+    }
+  ],
+  "datenstand": "2026-09-30"
 }

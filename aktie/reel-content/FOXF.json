@@ -1,22 +1,49 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "FOXF",
-  "stand": "2026-12-06",
-  "hook": "Der Federungs-Spezialist, der auch *Baseballschläger* verkauft.",
-  "satz": "Ein US-Hersteller von Stoßdämpfern für Pick-ups, Geländefahrzeuge und Mountainbikes, dazu Umbauten für Trucks und Baseball-Ausrüstung.",
+  "stand": "2026-12-09",
+  "hook": "Federungsprofi, der seine *Baseballschläger*-Marke 2026 verkauft hat.",
+  "satz": "Ein US-Hersteller von Stoßdämpfern für Pick-ups, Geländefahrzeuge und Mountainbikes, dazu Umbauten und Zubehör für Trucks.",
   "karte": "Federungen für Trucks und Bikes",
   "bausteine": [
-    { "icon": "car", "name": "Fahrzeuge" },
-    { "icon": "truck", "name": "Truck-Umbau" },
-    { "icon": "star", "name": "Sportartikel" }
+    {
+      "icon": "car",
+      "name": "Fahrzeuge"
+    },
+    {
+      "icon": "truck",
+      "name": "Truck-Umbau"
+    },
+    {
+      "icon": "star",
+      "name": "Bike & Sport"
+    }
   ],
   "segmente": {
     "gj": 2025,
     "einheit": "Mio. $",
     "items": [
-      { "name": "Fahrzeug-Federungen", "icon": "car", "umsatz": 488.1, "gewinn": 62.3, "text": "Stoßdämpfer für Pick-ups und Geländefahrzeuge. 488,1 Mio. $ Umsatz, 62,3 Mio. $ bereinigtes EBITDA." },
-      { "name": "Truck-Nachrüstung", "icon": "truck", "umsatz": 470.0, "gewinn": 55.8, "text": "Umbauten und Zubehör für Trucks und Geländewagen. 470,0 Mio. $ Umsatz, 55,8 Mio. $ bereinigtes EBITDA." },
-      { "name": "Bike & Sport", "icon": "star", "umsatz": 509.2, "gewinn": 107.6, "text": "Fahrrad-Federungen und Baseball-Ausrüstung. 509,2 Mio. $ Umsatz, 107,6 Mio. $ bereinigtes EBITDA." }
+      {
+        "name": "Fahrzeug-Federungen",
+        "icon": "car",
+        "umsatz": 488.1,
+        "gewinn": 62.3,
+        "text": "Stoßdämpfer für Pick-ups und Geländefahrzeuge. 488,1 Mio. $ Umsatz, 62,3 Mio. $ bereinigtes EBITDA."
+      },
+      {
+        "name": "Truck-Nachrüstung",
+        "icon": "truck",
+        "umsatz": 470.0,
+        "gewinn": 55.8,
+        "text": "Umbauten und Zubehör für Trucks und Geländewagen. 470,0 Mio. $ Umsatz, 55,8 Mio. $ bereinigtes EBITDA."
+      },
+      {
+        "name": "Bike & Sport",
+        "icon": "star",
+        "umsatz": 509.2,
+        "gewinn": 107.6,
+        "text": "Fahrrad-Federungen und bis September 2026 Baseball-Ausrüstung (Marucci). 509,2 Mio. $ Umsatz, 107,6 Mio. $ bereinigtes EBITDA."
+      }
     ]
   },
   "schaetzfrage": {
@@ -26,23 +53,76 @@
     "text": "107,6 von 225,7 Mio. $ bereinigtem EBITDA der drei Sparten kamen im Geschäftsjahr 2025 aus Bike & Sport."
   },
   "staerken": [
-    { "icon": "up", "titel": "Wachsende Nachrüstung", "kurz": "Plus 11,5 % im Geschäftsjahr 2025.", "text": "Die Sparte für Truck-Umbauten wuchs auf 470,0 Mio. $ Umsatz. Im vierten Quartal lag das Plus bei 12,5 %." },
-    { "icon": "gear", "titel": "Drei Standbeine", "kurz": "Fahrzeuge, Umbauten und Sport.", "text": "Die drei Sparten sind fast gleich groß. Schwächelt ein Markt wie Fahrräder, tragen die anderen weiter zum Umsatz bei." },
-    { "icon": "dollar", "titel": "Sparprogramm", "kurz": "Rund 25 Mio. $ Einsparung 2025.", "text": "Die erste Stufe des Sparprogramms brachte rund 25 Mio. $. Eine zweite Stufe soll 2026 rund 40 Mio. $ zusätzlich einsparen." }
+    {
+      "icon": "up",
+      "titel": "Weniger Schulden",
+      "kurz": "Im 3. Quartal 2026 minus 270,3 Mio. $.",
+      "text": "Im September 2026 verkaufte Fox die Baseball-Marke Marucci an eine Gruppe um deren Management, für 200 Mio. $ in bar und eine Schuldverschreibung über 25 Mio. $."
+    },
+    {
+      "icon": "gear",
+      "titel": "Drei Standbeine",
+      "kurz": "Fahrzeuge, Umbauten und Sport.",
+      "text": "Die drei Sparten sind fast gleich groß. Schwächelt ein Markt wie Fahrräder, tragen die anderen weiter zum Umsatz bei."
+    },
+    {
+      "icon": "dollar",
+      "titel": "Sparprogramm",
+      "kurz": "Rund 41 Mio. $ in neun Monaten.",
+      "text": "In den ersten neun Monaten 2026 brachte das Sparprogramm rund 41 Mio. $ Einsparungen, Ziel fürs Jahr rund 50 Mio. $. Höhere Kosten von außen zehrten viel davon auf."
+    }
   ],
   "risiken": [
-    { "icon": "bank", "titel": "Hohe Schulden", "kurz": "673,5 Mio. $ Schulden Ende 2025.", "text": "Den Schulden standen nur 58,0 Mio. $ Bargeld gegenüber. Eine Firmenwert-Abschreibung von 557,3 Mio. $ führte 2025 zu einem hohen Verlust." },
-    { "icon": "globe", "titel": "Zölle", "kurz": "Rund 25 Mio. $ Belastung 2025.", "text": "Neue US-Zölle kosteten 2025 rund 25 Mio. $ und haben die Einsparungen des Sparprogramms damit weitgehend aufgezehrt." },
-    { "icon": "box", "titel": "Händler bauen Lager ab", "kurz": "Sport-Sparte im 4. Quartal minus 5 %.", "text": "Hersteller, Großhändler und Händler reduzierten ihre Lager bei Fahrrädern und Baseball-Artikeln. Das drückte den Umsatz der Sport-Sparte." }
+    {
+      "icon": "bank",
+      "titel": "Schulden",
+      "kurz": "397,4 Mio. $ Ende des 3. Quartals 2026.",
+      "text": "Den Schulden standen am 2. Oktober 2026 nur 45,4 Mio. $ Bargeld gegenüber. Vor allem wegen 121,3 Mio. $ Verlust aus Verkäufen stand im 3. Quartal 2026 ein Minus von 109,6 Mio. $."
+    },
+    {
+      "icon": "globe",
+      "titel": "Zölle",
+      "kurz": "Rund 25 Mio. $ Belastung 2025.",
+      "text": "Neue US-Zölle kosteten 2025 rund 25 Mio. $ und haben die Einsparungen des Sparprogramms damit weitgehend aufgezehrt."
+    },
+    {
+      "icon": "down",
+      "titel": "Sinkender Umsatz",
+      "kurz": "Minus 10,1 % im 3. Quartal 2026.",
+      "text": "Im dritten Quartal 2026 sank der Umsatz auf 338,4 Mio. $, bei Truck-Umbauten um 20,4 %. Im Oktober 2026 trat Chef Michael Dennison zurück, Douglas Grimm führt vorläufig."
+    }
   ],
   "quiz": {
     "frage": "Welche Sparte brachte im Geschäftsjahr 2025 den meisten Umsatz?",
-    "optionen": ["Fahrzeug-Federungen", "Truck-Nachrüstung", "Bike & Sport"],
+    "optionen": [
+      "Fahrzeug-Federungen",
+      "Truck-Nachrüstung",
+      "Bike & Sport"
+    ],
     "richtig": 2,
-    "text": "Bike & Sport lag mit 509,2 Mio. $ knapp vor den Fahrzeug-Federungen mit 488,1 Mio. $."
+    "text": "Bike & Sport lag mit 509,2 Mio. $ knapp vor den Fahrzeug-Federungen mit 488,1 Mio. $ (Geschäftsjahr 2025)."
   },
   "belege": [
-    { "titel": "Fox Factory: Ergebnis viertes Quartal und Geschäftsjahr 2025 (Pressemitteilung, Exhibit 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/1424929/000142492926000008/exhibit9912025q4pressrelea.htm", "abgerufen": "2026-12-06" },
-    { "titel": "SGB Online: Fox Factory's Diamond Sports and Bike Sales Decline in Fourth Quarter", "url": "https://sgbonline.com/fox-factorys-diamond-sports-and-bike-sales-decline-in-fourth-quarter/", "abgerufen": "2026-12-06" }
-  ]
+    {
+      "titel": "Fox Factory: Ergebnis drittes Quartal 2026 (Pressemitteilung, Exhibit 99.1)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1424929/000142492926000065/exhibit9912026q3pressrelea.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Fox Factory: Verkauf von Marucci (SEC 8-K, 29.09.2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1424929/000142492926000057/foxf-20260925.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Fox Factory: Chefwechsel (SEC 8-K, 16.10.2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1424929/000142492926000061/foxf-20261015.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Fox Factory: Ergebnis viertes Quartal und Geschäftsjahr 2025 (Pressemitteilung, Exhibit 99.1)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1424929/000142492926000008/exhibit9912025q4pressrelea.htm",
+      "abgerufen": "2026-12-09"
+    }
+  ],
+  "datenstand": "2026-10-02"
 }

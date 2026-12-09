@@ -1,22 +1,51 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "FMC",
-  "stand": "2026-12-06",
-  "hook": "Ein einziger *Insektenwirkstoff* bringt rund 0,8 Mrd. $ Umsatz im Jahr.",
+  "stand": "2026-12-09",
+  "hook": "Ein einziger *Insektenwirkstoff* brachte 2025 rund 0,8 Mrd. $ Umsatz.",
   "satz": "FMC entwickelt Pflanzenschutzmittel gegen Insekten, Unkraut und Pilze und vertreibt sie an Landwirte in aller Welt.",
   "karte": "Pflanzenschutz für Landwirte",
   "bausteine": [
-    { "icon": "leaf", "name": "Insektizide" },
-    { "icon": "drop", "name": "Herbizide" },
-    { "icon": "flask", "name": "Fungizide" }
+    {
+      "icon": "leaf",
+      "name": "Insektizide"
+    },
+    {
+      "icon": "drop",
+      "name": "Herbizide"
+    },
+    {
+      "icon": "flask",
+      "name": "Fungizide"
+    }
   ],
   "geldquellen": {
     "gj": 2025,
     "items": [
-      { "name": "Lateinamerika", "icon": "globe", "anteil": 39, "text": "Größte Region: 1.351,4 Mio. $ Umsatz, darunter Direktgeschäft mit Baumwollfarmern in Brasilien." },
-      { "name": "Nordamerika", "icon": "pin", "anteil": 32, "text": "1.102,2 Mio. $ Umsatz; rund 6 % weniger, weil US-Kunden Käufe verschoben." },
-      { "name": "Europa, Nahost, Afrika", "icon": "globe", "anteil": 25, "text": "871,5 Mio. $ Umsatz, die einzige Region mit Wachstum 2025 (rund plus 4 %)." },
-      { "name": "Asien", "icon": "pin", "anteil": 4, "text": "Nur 142,3 Mio. $: Einmalbelastungen von 421,9 Mio. $ zur Vorbereitung des Verkaufs des Indien-Geschäfts." }
+      {
+        "name": "Lateinamerika",
+        "icon": "globe",
+        "anteil": 39,
+        "text": "Größte Region: 1.351,4 Mio. $ Umsatz, darunter Direktgeschäft mit Baumwollfarmern in Brasilien."
+      },
+      {
+        "name": "Nordamerika",
+        "icon": "pin",
+        "anteil": 32,
+        "text": "1.102,2 Mio. $ Umsatz; rund 6 % weniger, weil US-Kunden Käufe verschoben."
+      },
+      {
+        "name": "Europa, Nahost, Afrika",
+        "icon": "globe",
+        "anteil": 25,
+        "text": "871,5 Mio. $ Umsatz, die einzige Region mit Wachstum 2025 (rund plus 4 %)."
+      },
+      {
+        "name": "Asien",
+        "icon": "pin",
+        "anteil": 4,
+        "text": "Nur 142,3 Mio. $ nach Einmalbelastungen. Das Indien-Geschäft soll 2026 für 252 Mio. $ verkauft werden."
+      }
     ]
   },
   "schaetzfrage": {
@@ -26,23 +55,86 @@
     "text": "1.351,4 von 3.467,4 Mio. $ Umsatz: 39 %, mehr als aus Nordamerika."
   },
   "staerken": [
-    { "icon": "flask", "titel": "Eigene Wirkstoffe", "kurz": "Neue Mittel wie Isoflex und Fluindapyr.", "text": "FMC forscht selbst und bringt neue Wirkstoffe auf den Markt, darunter Isoflex, Fluindapyr, Dodhylex und Rimisoxafen." },
-    { "icon": "star", "titel": "Bekannte Marke Rynaxypyr", "kurz": "Führende Technik gegen Insekten.", "text": "Rynaxypyr ist laut FMC die weltweit führende Insektenschutz-Technologie und brachte 2025 rund 0,8 Mrd. $ Umsatz." },
-    { "icon": "globe", "titel": "Weltweiter Vertrieb", "kurz": "Eigene Teams in vier Regionen.", "text": "FMC vertreibt über eigene Organisationen, Händler und Genossenschaften in allen vier Regionen, in Brasilien auch direkt an große Farmen." }
+    {
+      "icon": "flask",
+      "titel": "Eigene Wirkstoffe",
+      "kurz": "Neue Mittel wie Isoflex und Fluindapyr.",
+      "text": "FMC forscht selbst und bringt neue Wirkstoffe auf den Markt, darunter Isoflex, Fluindapyr, Dodhylex und Rimisoxafen."
+    },
+    {
+      "icon": "star",
+      "titel": "Bekannte Marke Rynaxypyr",
+      "kurz": "Führende Technik gegen Insekten.",
+      "text": "Rynaxypyr ist laut FMC die weltweit führende Insektenschutz-Technologie und brachte 2025 rund 0,8 Mrd. $ Umsatz."
+    },
+    {
+      "icon": "dollar",
+      "titel": "Neuer Großaktionär",
+      "kurz": "403 Mio. $ von Tessenderlo.",
+      "text": "Im September 2026 kaufte die belgische Tessenderlo Group neue FMC-Aktien für 403,2 Mio. $ und hält nun rund 20 %. Das Geld soll Schulden senken."
+    }
   ],
   "risiken": [
-    { "icon": "lock", "titel": "Patente abgelaufen", "kurz": "Nachahmer greifen Rynaxypyr an.", "text": "Die Stoffpatente für Rynaxypyr und Cyazypyr sind in allen großen Märkten ausgelaufen; Generika-Hersteller, vor allem aus China, drücken die Preise." },
-    { "icon": "down", "titel": "Hoher Verlust 2025", "kurz": "Abschreibung von 1,36 Mrd. $.", "text": "FMC schrieb 2025 den gesamten Firmenwert von 1.356,2 Mio. $ ab; unter dem Strich stand ein Verlust von 2,24 Mrd. $." },
-    { "icon": "bank", "titel": "Schulden und Rating", "kurz": "Bonität unter Investment Grade.", "text": "Die großen Ratingagenturen stuften FMC unter Investment Grade herab. 2026 will FMC 1 Mrd. $ Schulden über Verkäufe und Lizenzen abbauen." }
+    {
+      "icon": "lock",
+      "titel": "Patente abgelaufen",
+      "kurz": "Nachahmer greifen Rynaxypyr an.",
+      "text": "Die Stoffpatente für Rynaxypyr und Cyazypyr sind in allen großen Märkten ausgelaufen; Generika-Hersteller, vor allem aus China, drücken die Preise."
+    },
+    {
+      "icon": "down",
+      "titel": "Hohe Verluste",
+      "kurz": "Neun Monate 2026: minus 2,53 Mrd. $.",
+      "text": "2025 schrieb FMC 1,36 Mrd. $ Firmenwert ab. Im dritten Quartal 2026 fiel der Umsatz durch Preissenkungen und Rabatte auf 106 Mio. $, der Verlust auf 2,07 Mrd. $."
+    },
+    {
+      "icon": "bank",
+      "titel": "Schulden und Rating",
+      "kurz": "4,18 Mrd. $ Ende September 2026.",
+      "text": "Die Bonität liegt unter Investment Grade. Im Juni 2026 lieh sich FMC 1,2 Mrd. $ zu 8 % bis 2031. Die Quartalsdividende sank 2026 von 0,58 auf 0,08 $."
+    }
   ],
   "quiz": {
-    "frage": "Was lässt der FMC-Vorstand seit Februar 2026 prüfen?",
-    "optionen": ["Neue Fabriken in Asien", "Strategische Optionen", "Ein Saatgutgeschäft"],
-    "richtig": 1,
-    "text": "Geprüft werden strategische Optionen, ausdrücklich auch ein Verkauf des ganzen Unternehmens."
+    "frage": "Wer stieg im September 2026 mit rund 20 % bei FMC ein?",
+    "optionen": [
+      "Tessenderlo Group",
+      "Corteva",
+      "BASF"
+    ],
+    "richtig": 0,
+    "text": "Die belgische Tessenderlo Group zahlte 13,30 $ je Aktie. Damit endete die im Februar 2026 begonnene Prüfung strategischer Optionen."
   },
   "belege": [
-    { "titel": "FMC Corporation: Jahresbericht 2025 (Form 10-K, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/37785/000003778526000041/fmc-20251231.htm", "abgerufen": "2026-12-06" },
-    { "titel": "FMC: Prioritäten 2026, Prüfung strategischer Optionen und Ergebnisse 2025 (Pressemitteilung, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/37785/000003778526000036/fmcex991123125ng.htm", "abgerufen": "2026-12-06" }
-  ]
+    {
+      "titel": "FMC: Ergebnisse drittes Quartal 2026 (Pressemitteilung, SEC 8-K)",
+      "url": "https://www.sec.gov/Archives/edgar/data/37785/000003778526000168/fmcex991093026.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "FMC: Quartalsbericht 10-Q zum 30.09.2026",
+      "url": "https://www.sec.gov/Archives/edgar/data/37785/000003778526000171/fmc-20260930.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "FMC: Aktienverkauf an Tessenderlo abgeschlossen (SEC 8-K, 23.09.2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/37785/000095010326014390/dp253498_8k.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "FMC: Anleihe 8,000 % fällig 2031 (SEC 8-K, 05.06.2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/37785/000119312526259541/d148295d8k.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Bloomberg Law: FMC Gets $400 Million Equity Deal as Strategic Review Ends",
+      "url": "https://news.bloomberglaw.com/mergers-and-acquisitions/fmc-gets-400-million-equity-deal-as-strategic-review-concludes",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "FMC Corporation: Jahresbericht 2025 (Form 10-K, SEC)",
+      "url": "https://www.sec.gov/Archives/edgar/data/37785/000003778526000041/fmc-20251231.htm",
+      "abgerufen": "2026-12-09"
+    }
+  ],
+  "datenstand": "2026-09-30"
 }
