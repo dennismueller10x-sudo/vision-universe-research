@@ -1,14 +1,24 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "CCI",
-  "stand": "2026-12-06",
+  "stand": "2026-12-09",
+  "datenstand": "2026-09-30",
   "hook": "Drei *Mieter* zahlen rund 90 % der Miete.",
-  "satz": "Crown Castle besitzt mehr als 40.000 Funkmasten in den USA und vermietet Platz darauf an die Mobilfunknetze.",
+  "satz": "Crown Castle besitzt rund 40.000 Funkmasten in den USA und vermietet Platz darauf an die Mobilfunknetze.",
   "karte": "Vermieter von Funkmasten",
   "bausteine": [
-    { "icon": "antenna", "name": "Funkmasten" },
-    { "icon": "key", "name": "Mietverträge" },
-    { "icon": "phone", "name": "Mobilfunk" }
+    {
+      "icon": "antenna",
+      "name": "Funkmasten"
+    },
+    {
+      "icon": "key",
+      "name": "Mietverträge"
+    },
+    {
+      "icon": "phone",
+      "name": "Mobilfunk"
+    }
   ],
   "schaetzfrage": {
     "frage": "Wie viel der Mieteinnahmen kommt von nur drei Kunden: T-Mobile, AT&T und Verizon?",
@@ -17,23 +27,75 @@
     "text": "Laut Jahresbericht kamen 2025 rund 90 % der Mieteinnahmen von diesen drei Netzbetreibern."
   },
   "staerken": [
-    { "icon": "clock", "titel": "Lange Verträge", "kurz": "Im Schnitt noch rund sechs Jahre.", "text": "Die Mietverträge mit den Netzbetreibern liefen Ende 2025 im Schnitt noch etwa sechs Jahre, Verlängerungen nicht mitgerechnet." },
-    { "icon": "users", "titel": "Ein Mast, mehrere Mieter", "kurz": "Jeder weitere Mieter kostet wenig.", "text": "Auf einem Mast können mehrere Netzbetreiber ihre Antennen aufhängen. Der Mast steht schon, ein weiterer Mieter bringt vor allem zusätzliche Miete." },
-    { "icon": "antenna", "titel": "Nur noch Masten", "kurz": "Glasfaser wird abgegeben.", "text": "Crown Castle hat den Verkauf seiner Glasfaser- und Kleinzellen-Sparte an Zayo und EQT für zusammen 8,5 Mrd. $ vereinbart und richtet sich ganz auf Funkmasten in den USA aus." }
+    {
+      "icon": "clock",
+      "titel": "Lange Verträge",
+      "kurz": "Im Schnitt noch rund sechs Jahre.",
+      "text": "Die Mietverträge mit den Netzbetreibern liefen Ende 2025 im Schnitt noch etwa sechs Jahre, Verlängerungen nicht mitgerechnet."
+    },
+    {
+      "icon": "users",
+      "titel": "Ein Mast, mehrere Mieter",
+      "kurz": "Jeder weitere Mieter kostet wenig.",
+      "text": "Auf einem Mast können mehrere Netzbetreiber ihre Antennen aufhängen. Der Mast steht schon, ein weiterer Mieter bringt vor allem zusätzliche Miete."
+    },
+    {
+      "icon": "antenna",
+      "titel": "Nur noch Masten",
+      "kurz": "Glasfaser im Mai 2026 verkauft.",
+      "text": "Am 1. Mai 2026 verkaufte Crown Castle seine Glasfaser- und Kleinzellen-Sparte für zusammen 8,5 Mrd. $. Schulden und ähnliche Verpflichtungen sanken bis Ende September 2026 auf 17,8 Mrd. $."
+    }
   ],
   "risiken": [
-    { "icon": "users", "titel": "Sehr wenige Kunden", "kurz": "Drei Mieter tragen fast alles.", "text": "Fällt ein großer Mieter weg oder legt Netze zusammen, fehlt viel Miete. 2025 kosteten Kündigungen nach der Sprint-Übernahme durch T-Mobile 204 Mio. $." },
-    { "icon": "scale", "titel": "Streit mit DISH", "kurz": "Vertrag im Januar 2026 gekündigt.", "text": "Crown Castle hat DISH im Januar 2026 den Verzug erklärt und den Vertrag gekündigt. Das Unternehmen fordert laut Jahresbericht noch mehr als 3,5 Mrd. $." },
-    { "icon": "pin", "titel": "Fremder Grund und Boden", "kurz": "Viele Masten stehen auf Pachtland.", "text": "Rund 60 % der Marge stammen von Masten auf gepachtetem oder gemietetem Land. Diese Verträge müssen auf Dauer verlängert werden können." }
+    {
+      "icon": "users",
+      "titel": "Sehr wenige Kunden",
+      "kurz": "Drei Mieter tragen fast alles.",
+      "text": "Fällt ein großer Mieter weg oder legt Netze zusammen, fehlt viel Miete. 2025 kosteten Kündigungen nach der Sprint-Übernahme durch T-Mobile 204 Mio. $."
+    },
+    {
+      "icon": "scale",
+      "titel": "Streit mit DISH",
+      "kurz": "DISH seit Juni 2026 insolvent.",
+      "text": "Crown Castle kündigte DISH im Januar 2026 den Vertrag und fordert mehr als 3,5 Mrd. $. DISH beantragte am 30. Juni 2026 Insolvenz. Wie viel davon zurückkommt, ist offen."
+    },
+    {
+      "icon": "pin",
+      "titel": "Fremder Grund und Boden",
+      "kurz": "Viele Masten stehen auf Pachtland.",
+      "text": "Rund 60 % der Marge stammen von Masten auf gepachtetem oder gemietetem Land. Diese Verträge müssen auf Dauer verlängert werden können."
+    }
   ],
   "quiz": {
     "frage": "Womit verdient Crown Castle fast sein ganzes Geld?",
-    "optionen": ["Handyverträge", "Miete für Mastplätze", "Bau von Smartphones"],
+    "optionen": [
+      "Handyverträge",
+      "Miete für Mastplätze",
+      "Bau von Smartphones"
+    ],
     "richtig": 1,
     "text": "4.049 von 4.264 Mio. $ Umsatz waren 2025 Mieteinnahmen für Plätze auf Funkmasten."
   },
   "belege": [
-    { "titel": "Crown Castle: Jahresbericht 2025 (Form 10-K)", "url": "https://www.sec.gov/Archives/edgar/data/1051470/000105147026000016/cci-20251231.htm", "abgerufen": "2026-12-06" },
-    { "titel": "Crown Castle Reports Fourth Quarter and Full Year 2025 Results and Provides Outlook for Full Year 2026", "url": "https://investor.crowncastle.com/node/28831", "abgerufen": "2026-12-06" }
+    {
+      "titel": "Crown Castle: Jahresbericht 2025 (Form 10-K)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1051470/000105147026000016/cci-20251231.htm",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "Crown Castle Reports Fourth Quarter and Full Year 2025 Results and Provides Outlook for Full Year 2026",
+      "url": "https://investor.crowncastle.com/node/28831",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "Crown Castle: Quartalsbericht zum 30.09.2026 (Form 10-Q)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1051470/000105147026000090/cci-20260930.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Crown Castle: Verkauf von Glasfaser und Kleinzellen abgeschlossen (Form 8-K, 01.05.2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1051470/000105147026000052/cci-20260501.htm",
+      "abgerufen": "2026-12-09"
+    }
   ]
 }
