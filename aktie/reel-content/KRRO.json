@@ -1,14 +1,23 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "KRRO",
-  "stand": "2026-12-06",
+  "stand": "2026-12-09",
   "hook": "Repariert Erbkrankheiten nicht im Gen, sondern in dessen *Abschrift*.",
   "satz": "Korro Bio entwickelt Wirkstoffe, die einzelne Buchstaben der RNA umschreiben, damit Zellen ein gesundes oder verbessertes Eiweiß bilden.",
   "karte": "Biotech für RNA-Editing",
   "bausteine": [
-    { "icon": "code", "name": "RNA-Editing" },
-    { "icon": "flask", "name": "Wirkstoffe" },
-    { "icon": "health", "name": "Studien" }
+    {
+      "icon": "code",
+      "name": "RNA-Editing"
+    },
+    {
+      "icon": "flask",
+      "name": "Wirkstoffe"
+    },
+    {
+      "icon": "health",
+      "name": "Studien"
+    }
   ],
   "schaetzfrage": {
     "frage": "Wie viel Prozent der krankmachenden SERPINA1-Abschriften veränderte KRRO-111 in Mäusen?",
@@ -17,26 +26,91 @@
     "text": "In wiederholten Mausstudien lag die Editierrate bei über 95 %. Ergebnisse an Menschen gibt es dazu noch nicht."
   },
   "staerken": [
-    { "icon": "code", "titel": "Eigene Plattform OPERA", "kurz": "Editiert RNA statt DNA.", "text": "Die Wirkstoffe ändern nur die Abschrift eines Gens, nicht das Erbgut selbst. Sie sollen einfach unter die Haut gespritzt werden." },
-    { "icon": "health", "titel": "Neue Studie läuft", "kurz": "KRRO-121 seit Oktober 2026 im Test.", "text": "Die Phase-1/2-Studie ANCHOR gegen gefährlich hohe Ammoniakwerte bei Harnstoffzyklus-Störungen hat begonnen. Die FDA vergab eine Einstufung als seltene Kinderkrankheit." },
-    { "icon": "wallet", "titel": "Geld bis 2028", "kurz": "124,8 Mio. $ Ende September 2026.", "text": "Nach Angaben des Unternehmens reicht das Geld bis in die zweite Hälfte 2028." }
+    {
+      "icon": "code",
+      "titel": "Eigene Plattform OPERA",
+      "kurz": "Editiert RNA statt DNA.",
+      "text": "Die Wirkstoffe ändern nur die Abschrift eines Gens, nicht das Erbgut selbst. Sie sollen einfach unter die Haut gespritzt werden."
+    },
+    {
+      "icon": "health",
+      "titel": "Neue Studie läuft",
+      "kurz": "KRRO-121 seit Oktober 2026 im Test.",
+      "text": "Die Phase-1/2-Studie ANCHOR gegen gefährlich hohe Ammoniakwerte bei Harnstoffzyklus-Störungen hat begonnen. Die FDA vergab eine Einstufung als seltene Kinderkrankheit."
+    },
+    {
+      "icon": "wallet",
+      "titel": "Geld bis 2028",
+      "kurz": "124,8 Mio. $ Ende September 2026.",
+      "text": "Im März 2026 brachte eine Privatplatzierung rund 85 Mio. $ vor Kosten. Nach Angaben des Unternehmens reicht das Geld bis in die zweite Hälfte 2028."
+    }
   ],
   "risiken": [
-    { "icon": "down", "titel": "Erster Ansatz verfehlte Ziel", "kurz": "KRRO-110 erreichte zu wenig Eiweiß.", "text": "Im November 2025 blieb KRRO-110 gegen Alpha-1-Antitrypsin-Mangel unter den geplanten Eiweißwerten. Korro beendete die Studie und baute Stellen ab." },
-    { "icon": "users", "titel": "Partner steigt aus", "kurz": "Novo Nordisk kündigte im November 2026.", "text": "Der Umsatz von 6,4 Mio. $ im Jahr 2025 kam aus der Zusammenarbeit mit Novo Nordisk. Novo kündigte den Vertrag zum 1. Februar 2027." },
-    { "icon": "clock", "titel": "Langer Weg zur Zulassung", "kurz": "Patientendaten frühestens 2027.", "text": "Erste Patienten mit Harnstoffzyklus-Störung sollen im ersten Halbjahr 2027 behandelt werden. Zwischendaten sind für die zweite Jahreshälfte 2027 geplant." }
+    {
+      "icon": "down",
+      "titel": "Erster Ansatz verfehlte Ziel",
+      "kurz": "KRRO-110 erreichte zu wenig Eiweiß.",
+      "text": "Im November 2025 blieb KRRO-110 gegen Alpha-1-Antitrypsin-Mangel unter den geplanten Eiweißwerten. Korro beendete die Studie und baute Stellen ab."
+    },
+    {
+      "icon": "users",
+      "titel": "Partner steigt aus",
+      "kurz": "Novo Nordisk kündigte im November 2026.",
+      "text": "Der Umsatz von 6,4 Mio. $ im Jahr 2025 kam aus der Zusammenarbeit mit Novo Nordisk. Novo kündigte den Vertrag zum 1. Februar 2027."
+    },
+    {
+      "icon": "clock",
+      "titel": "Langer Weg zur Zulassung",
+      "kurz": "Patientendaten frühestens 2027.",
+      "text": "Erste Patienten mit Harnstoffzyklus-Störung sollen im ersten Halbjahr 2027 behandelt werden. Zwischendaten sind für die zweite Jahreshälfte 2027 geplant."
+    }
   ],
   "quiz": {
     "frage": "Was verändern die Wirkstoffe von Korro?",
-    "optionen": ["Die DNA", "Die RNA", "Die Blutgruppe"],
+    "optionen": [
+      "Die DNA",
+      "Die RNA",
+      "Die Blutgruppe"
+    ],
     "richtig": 1,
     "text": "Korro editiert die RNA, also die Abschrift eines Gens. Das Erbgut selbst bleibt unverändert."
   },
   "belege": [
-    { "titel": "Korro Bio: Jahresbericht 2025 (Form 10-K)", "url": "https://www.sec.gov/Archives/edgar/data/1703647/000119312526104156/krro-20251231.htm", "abgerufen": "2026-12-06" },
-    { "titel": "Korro Bio: Ergebnisse drittes Quartal 2026 (Pressemitteilung)", "url": "https://www.sec.gov/Archives/edgar/data/1703647/000119312526448532/krro-ex99_1.htm", "abgerufen": "2026-12-06" },
-    { "titel": "Korro Bio: Präklinische Daten zu KRRO-111 (22.10.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1703647/000119312526428306/krro-ex99_1.htm", "abgerufen": "2026-12-06" },
-    { "titel": "Korro Bio: Kündigung durch Novo Nordisk (Form 8-K, 05.11.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1703647/000119312526448532/krro-20261103.htm", "abgerufen": "2026-12-06" },
-    { "titel": "Korro Bio: Erste Kohorte in ANCHOR-Studie dosiert (05.10.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1703647/000119312526414118/krro-ex99_1.htm", "abgerufen": "2026-12-06" }
-  ]
+    {
+      "titel": "Korro Bio: Quartalsbericht 3. Quartal 2026 (Form 10-Q)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1703647/000119312526448550/krro-20260930.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Korro Announces Oversubscribed $85 Million Private Placement (Investor Relations)",
+      "url": "https://ir.korrobio.com/news-releases/news-release-details/korro-announces-oversubscribed-85-million-private-placement",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Korro Bio: Jahresbericht 2025 (Form 10-K)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1703647/000119312526104156/krro-20251231.htm",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "Korro Bio: Ergebnisse drittes Quartal 2026 (Pressemitteilung)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1703647/000119312526448532/krro-ex99_1.htm",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "Korro Bio: Präklinische Daten zu KRRO-111 (22.10.2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1703647/000119312526428306/krro-ex99_1.htm",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "Korro Bio: Kündigung durch Novo Nordisk (Form 8-K, 05.11.2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1703647/000119312526448532/krro-20261103.htm",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "Korro Bio: Erste Kohorte in ANCHOR-Studie dosiert (05.10.2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1703647/000119312526414118/krro-ex99_1.htm",
+      "abgerufen": "2026-12-06"
+    }
+  ],
+  "datenstand": "2026-09-30"
 }
