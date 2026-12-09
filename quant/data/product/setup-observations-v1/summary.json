@@ -3,7 +3,7 @@
  "engineVersion": "vu-setup-1.0.0",
  "mappingVersion": "setup-mapping-1.0.0",
  "methodologyVersion": "setup-state-v1.0.0",
- "generatedAt": "2026-12-09T00:31:08.000Z",
+ "generatedAt": "2026-12-09T06:56:13.000Z",
  "asOf": "2026-12-08",
  "approval": {
   "state": "APPROVED",
@@ -323,11 +323,11 @@
    "predicateHash": null
   }
  ],
- "universe": 5335,
- "observed": 5335,
+ "universe": 5333,
+ "observed": 5333,
  "unavailable": 0,
  "stateCounts": {
-  "NO_SETUP": 4366,
+  "NO_SETUP": 4364,
   "WATCH": 466,
   "SETUP_FORMING": 485,
   "CONFIRMED": 18,
@@ -338,7 +338,7 @@
  },
  "ruleCounts": {
   "setup.watch.bullish-trend": 355,
-  "setup.none.fallback": 4366,
+  "setup.none.fallback": 4364,
   "setup.forming.complete-setup-awaiting-trigger": 485,
   "setup.watch.confirmed-structure-near-high": 111,
   "setup.confirmed.structure-trend-volume": 18
@@ -416,7 +416,7 @@
  "inputs": {
   "technical": {
    "artifact": "technical-product-artifact-1.0.0",
-   "instruments": 5335
+   "instruments": 5333
   }
  },
  "shards": [
@@ -1048,7 +1048,18 @@
   "ZY",
   "Z_"
  ],
- "observationDrift": null,
+ "observationDrift": {
+  "asOf": "2026-12-08",
+  "publishedHash": "bda9b886be7815e7ffa30b7f9acc5e55",
+  "recomputedHash": "ae8c6ccae826779824abdc0dad187722",
+  "rowsPublished": 5281,
+  "rowsToday": 5279,
+  "rowsAdded": 0,
+  "rowsChanged": 2,
+  "addedOnly": false,
+  "columnsDiffer": false,
+  "note": "Die veroeffentlichte Beobachtung bleibt unveraendert. Sie wurde an diesem Stichtag veroeffentlicht und wird nicht durch eine heutige Neuberechnung ersetzt - auch nicht durch eine, die nur Zeilen hinzufuegen wuerde."
+ },
  "staleBundles": {
   "count": 54,
   "cutoff": "2026-12-08",
