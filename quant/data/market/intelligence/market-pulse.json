@@ -2,7 +2,7 @@
  "schemaVersion": "vu-market-pulse-1.1.0",
  "methodVersion": "market-pulse-1.0.0",
  "configVersion": "vu-market-pulse-config-1.0.0",
- "generatedAt": "2026-12-09T15:23:32.296Z",
+ "generatedAt": "2026-12-09T18:24:14.976Z",
  "kind": "DESCRIPTIVE_MARKET_PULSE",
  "notes": {
   "quantMarketRegime": "FAIL_CLOSED - nicht verwendet, nicht imitiert",
@@ -84,7 +84,7 @@
      "dimension": "CROSS_ASSET",
      "state": "OBSERVED",
      "label": "Auffällige Bewegungen",
-     "text": "Gold ist deutlich gefallen. Bitcoin ist deutlich gefallen. Der Ölpreis ist deutlich gefallen. Der Euro ist zum Dollar deutlich schwächer."
+     "text": "Gold ist deutlich gefallen. Bitcoin ist deutlich gefallen. Der Euro ist zum Dollar deutlich schwächer."
     }
    ]
   },
@@ -105,7 +105,7 @@
   "disclaimer": "Einordnung des Marktumfelds aus festen Regeln – keine Anlageberatung, keine Kauf- oder Verkaufsempfehlung, keine Prognose."
  },
  "evaluation": {
-  "generatedAt": "2026-12-09T15:23:32.297Z",
+  "generatedAt": "2026-12-09T18:24:14.976Z",
   "dataAsOf": "2026-12-08",
   "previousDataAsOf": "2026-12-07",
   "schedule": {
@@ -430,13 +430,13 @@
    "previousDate": "2026-12-07"
   },
   "CROSS_ASSET": {
-   "value": 4,
+   "value": 3,
    "min": 0,
    "max": 6,
    "unit": "COUNT",
    "context": true,
    "marks": [],
-   "valueText": "4 von 6 Anlageklassen deutlich bewegt",
+   "valueText": "3 von 6 Anlageklassen deutlich bewegt",
    "zones": [
     {
      "from": 0,
@@ -660,7 +660,7 @@
    "id": "CROSS_ASSET",
    "state": "OBSERVED",
    "label": "Auffällige Bewegungen",
-   "summary": "Gold ist deutlich gefallen. Bitcoin ist deutlich gefallen. Der Ölpreis ist deutlich gefallen. Der Euro ist zum Dollar deutlich schwächer.",
+   "summary": "Gold ist deutlich gefallen. Bitcoin ist deutlich gefallen. Der Euro ist zum Dollar deutlich schwächer.",
    "evidence": [
     {
      "key": "EQUITY",
@@ -695,11 +695,11 @@
     {
      "key": "OIL",
      "label": "Öl (WTI)",
-     "text": "−19,4 % · 1,2-fach typisch (deutlich)",
-     "change": -19.375,
-     "ratio": -1.2,
-     "notable": true,
-     "asOf": "2026-12-01",
+     "text": "−10,8 % · 0,7-fach typisch",
+     "change": -10.766,
+     "ratio": -0.67,
+     "notable": false,
+     "asOf": "2026-12-08",
      "kind": "PERCENT"
     },
     {
@@ -715,11 +715,11 @@
     {
      "key": "EURUSD",
      "label": "EUR/USD",
-     "text": "−2,9 % · 1,4-fach typisch (deutlich)",
-     "change": -2.857,
-     "ratio": -1.44,
+     "text": "−2,8 % · 1,4-fach typisch (deutlich)",
+     "change": -2.796,
+     "ratio": -1.41,
      "notable": true,
-     "asOf": "2026-12-08",
+     "asOf": "2026-12-09",
      "kind": "PERCENT"
     }
    ],
@@ -738,13 +738,6 @@
      "text": "Bitcoin ist deutlich gefallen.",
      "symbols": [
       "BTCUSD"
-     ]
-    },
-    {
-     "id": "OIL_DOWN",
-     "text": "Der Ölpreis ist deutlich gefallen.",
-     "symbols": [
-      "WTI"
      ]
     },
     {
@@ -1017,13 +1010,13 @@
   },
   "WTI": {
    "kind": "PRICE",
-   "asOf": "2026-12-01",
-   "last": 86.72,
-   "observations": 9555,
+   "asOf": "2026-12-08",
+   "last": 84.21,
+   "observations": 9560,
    "changes": {
-    "1M": -19.38,
-    "3M": -5.2,
-    "1Y": 45.82
+    "1M": -10.77,
+    "3M": -10.61,
+    "1Y": 42.63
    },
    "high52w": {
     "date": "2026-04-07",
@@ -1033,38 +1026,38 @@
     "date": "2025-12-16",
     "value": 55.44
    },
-   "rangePosition": 52.9,
-   "dist50": -9.35,
-   "dist200": -4.84,
+   "rangePosition": 48.6,
+   "dist50": -11.14,
+   "dist200": -8.09,
    "trend": "NEGATIVE",
-   "drawdown52w": -24.31,
-   "vol20": 50.73,
+   "drawdown52w": -26.51,
+   "vol20": 40.38,
    "volContext": {
     "median": 36.1,
     "p25": 26.6,
-    "p75": 45.8,
+    "p75": 45.5,
     "samples": 1247,
-    "from": "2021-12-02",
-    "state": "HIGHER"
+    "from": "2021-12-09",
+    "state": "USUAL"
    },
    "roles": [
     {
      "dimension": "CROSS_ASSET",
      "state": "OBSERVED",
      "stateLabel": "Auffällige Bewegungen",
-     "text": "Teil des Cross-Asset-Kontexts. Über einen Monat: −19,4 % – das 1,2-Fache einer typischen Monatsbewegung, also deutlich."
+     "text": "Teil des Cross-Asset-Kontexts. Über einen Monat: −10,8 % – das 0,7-Fache einer typischen Monatsbewegung, also im üblichen Rahmen."
     }
    ]
   },
   "BRENT": {
    "kind": "PRICE",
-   "asOf": "2026-12-01",
-   "last": 98.28,
-   "observations": 9142,
+   "asOf": "2026-12-08",
+   "last": 101.36,
+   "observations": 9147,
    "changes": {
-    "1M": -18.2,
-    "3M": 2.35,
-    "1Y": 53.04
+    "1M": 3.61,
+    "3M": -4.49,
+    "1Y": 60.13
    },
    "high52w": {
     "date": "2026-04-07",
@@ -1074,31 +1067,31 @@
     "date": "2025-12-16",
     "value": 59.93
    },
-   "rangePosition": 49,
-   "dist50": -11.26,
-   "dist200": -2.68,
+   "rangePosition": 52.9,
+   "dist50": -6.91,
+   "dist200": -0.29,
    "trend": "NEGATIVE",
-   "drawdown52w": -28.89,
-   "vol20": 72.27,
+   "drawdown52w": -26.66,
+   "vol20": 41.39,
    "volContext": {
     "median": 33.3,
     "p25": 26.3,
-    "p75": 46.4,
+    "p75": 46.3,
     "samples": 1262,
-    "from": "2021-12-02",
-    "state": "HIGHER"
+    "from": "2021-12-09",
+    "state": "USUAL"
    },
    "roles": []
   },
   "NATGAS": {
    "kind": "PRICE",
-   "asOf": "2026-12-01",
-   "last": 3.14,
-   "observations": 5741,
+   "asOf": "2026-12-08",
+   "last": 3.09,
+   "observations": 5746,
    "changes": {
-    "1M": 29.75,
-    "3M": 8.28,
-    "1Y": -38.19
+    "1M": 18.85,
+    "3M": 6.55,
+    "1Y": -40.46
    },
    "high52w": {
     "date": "2026-01-23",
@@ -1108,19 +1101,19 @@
     "date": "2026-10-30",
     "value": 2.42
    },
-   "rangePosition": 2.5,
-   "dist50": 4.02,
-   "dist200": 6.31,
+   "rangePosition": 2.4,
+   "dist50": 3.18,
+   "dist200": 4.86,
    "trend": "POSITIVE",
-   "drawdown52w": -89.78,
-   "vol20": 58.81,
+   "drawdown52w": -89.94,
+   "vol20": 99.31,
    "volContext": {
-    "median": 88.5,
+    "median": 88.6,
     "p25": 67.4,
     "p75": 124.5,
     "samples": 1247,
-    "from": "2021-12-02",
-    "state": "LOWER"
+    "from": "2021-12-09",
+    "state": "USUAL"
    },
    "roles": []
   },
@@ -1269,13 +1262,13 @@
   },
   "EURUSD": {
    "kind": "PRICE",
-   "asOf": "2026-12-08",
-   "last": 1.0846,
-   "observations": 7153,
+   "asOf": "2026-12-09",
+   "last": 1.088,
+   "observations": 7154,
    "changes": {
-    "1M": -2.86,
-    "3M": -6.61,
-    "1Y": -6.94
+    "1M": -2.8,
+    "3M": -6.63,
+    "1Y": -6.51
    },
    "high52w": {
     "date": "2026-01-28",
@@ -1285,18 +1278,18 @@
     "date": "2026-12-04",
     "value": 1.0801
    },
-   "rangePosition": 3.8,
-   "dist50": -2.33,
-   "dist200": -5.29,
+   "rangePosition": 6.7,
+   "dist50": -1.94,
+   "dist200": -4.95,
    "trend": "NEGATIVE",
-   "drawdown52w": -9.42,
-   "vol20": 5.29,
+   "drawdown52w": -9.14,
+   "vol20": 5.03,
    "volContext": {
     "median": 6.7,
     "p25": 5.3,
     "p75": 8.6,
     "samples": 1279,
-    "from": "2021-12-09",
+    "from": "2021-12-10",
     "state": "LOWER"
    },
    "roles": [
@@ -1304,7 +1297,7 @@
      "dimension": "CROSS_ASSET",
      "state": "OBSERVED",
      "stateLabel": "Auffällige Bewegungen",
-     "text": "Teil des Cross-Asset-Kontexts. Über einen Monat: −2,9 % – das 1,4-Fache einer typischen Monatsbewegung, also deutlich."
+     "text": "Teil des Cross-Asset-Kontexts. Über einen Monat: −2,8 % – das 1,4-Fache einer typischen Monatsbewegung, also deutlich."
     }
    ]
   },
@@ -1822,7 +1815,7 @@
    },
    "OIL": {
     "symbol": "WTI",
-    "asOf": "2026-12-01",
+    "asOf": "2026-12-08",
     "horizon": 21,
     "samples": 2497
    },
@@ -1834,9 +1827,9 @@
    },
    "EURUSD": {
     "symbol": "EURUSD",
-    "asOf": "2026-12-08",
+    "asOf": "2026-12-09",
     "horizon": 22,
-    "samples": 2557
+    "samples": 2558
    }
   },
   "breadth": {
