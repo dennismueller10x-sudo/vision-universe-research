@@ -1,23 +1,57 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "JKHY",
-  "stand": "2026-12-06",
+  "stand": "2026-12-09",
+  "datenstand": "2026-09-30",
   "hook": "Viele kleine US-Banken laufen auf der Software *einer* Firma.",
   "satz": "Jack Henry liefert Banken und Kreditgenossenschaften in den USA die Software für Konten, Zahlungen und Online-Banking.",
   "karte": "Software-Lieferant der Regionalbanken",
   "bausteine": [
-    { "icon": "bank", "name": "Kernbanksystem" },
-    { "icon": "card", "name": "Zahlungen" },
-    { "icon": "phone", "name": "Digitalbanking" }
+    {
+      "icon": "bank",
+      "name": "Kernbanksystem"
+    },
+    {
+      "icon": "card",
+      "name": "Zahlungen"
+    },
+    {
+      "icon": "phone",
+      "name": "Digitalbanking"
+    }
   ],
   "segmente": {
     "gj": 2026,
     "einheit": "Mio. $",
     "items": [
-      { "name": "Payments", "icon": "card", "umsatz": 936.0, "gewinn": 456.5, "text": "Abwicklung von Karten, Überweisungen und Rechnungszahlungen. 936,0 Mio. $ Umsatz, 456,5 Mio. $ Spartenergebnis." },
-      { "name": "Core", "icon": "bank", "umsatz": 768.5, "gewinn": 463.6, "text": "Das Kernsystem, das Konten, Kredite und Buchungen einer Bank führt. 768,5 Mio. $ Umsatz, 463,6 Mio. $ Ergebnis." },
-      { "name": "Complementary", "icon": "phone", "umsatz": 752.2, "gewinn": 465.5, "text": "Zusatzprodukte wie Online-Banking und Betrugsschutz. 752,2 Mio. $ Umsatz, 465,5 Mio. $ Spartenergebnis." },
-      { "name": "Corporate Services", "icon": "dots", "umsatz": 87.7, "gewinn": -274.8, "text": "Hardware und übergreifende Dienste; hier liegen zentrale Kosten. 87,7 Mio. $ Umsatz, minus 274,8 Mio. $." }
+      {
+        "name": "Payments",
+        "icon": "card",
+        "umsatz": 936.0,
+        "gewinn": 456.5,
+        "text": "Abwicklung von Karten, Überweisungen und Rechnungszahlungen. 936,0 Mio. $ Umsatz, 456,5 Mio. $ Spartenergebnis."
+      },
+      {
+        "name": "Core",
+        "icon": "bank",
+        "umsatz": 768.5,
+        "gewinn": 463.6,
+        "text": "Das Kernsystem, das Konten, Kredite und Buchungen einer Bank führt. 768,5 Mio. $ Umsatz, 463,6 Mio. $ Ergebnis."
+      },
+      {
+        "name": "Complementary",
+        "icon": "phone",
+        "umsatz": 752.2,
+        "gewinn": 465.5,
+        "text": "Zusatzprodukte wie Online-Banking und Betrugsschutz. 752,2 Mio. $ Umsatz, 465,5 Mio. $ Spartenergebnis."
+      },
+      {
+        "name": "Corporate Services",
+        "icon": "dots",
+        "umsatz": 87.7,
+        "gewinn": -274.8,
+        "text": "Hardware und übergreifende Dienste; hier liegen zentrale Kosten. 87,7 Mio. $ Umsatz, minus 274,8 Mio. $."
+      }
     ]
   },
   "schaetzfrage": {
@@ -27,23 +61,75 @@
     "text": "936,0 von 2.544,3 Mio. $ Umsatz kamen im Geschäftsjahr 2026 aus der Sparte Payments."
   },
   "staerken": [
-    { "icon": "lock", "titel": "Hohe Wechselkosten", "kurz": "Ein Kernsystem tauscht man selten.", "text": "Das Kernsystem führt jedes Konto einer Bank. Ein Wechsel zu einem anderen Anbieter dauert lange und birgt Ausfallrisiko." },
-    { "icon": "loop", "titel": "Laufende Einnahmen", "kurz": "Gebühren für Betrieb und Abwicklung.", "text": "Der Umsatz besteht aus Service- und Supportverträgen (1.448,0 Mio. $) und Abwicklungsgebühren (1.096,3 Mio. $), die regelmäßig anfallen." },
-    { "icon": "up", "titel": "Alle Hauptsparten verdienen", "kurz": "Drei Sparten mit ähnlichem Ergebnis.", "text": "Core, Payments und Complementary lieferten im Geschäftsjahr 2026 jeweils rund 460 Mio. $ Spartenergebnis." }
+    {
+      "icon": "lock",
+      "titel": "Hohe Wechselkosten",
+      "kurz": "Ein Kernsystem tauscht man selten.",
+      "text": "Das Kernsystem führt jedes Konto einer Bank. Ein Wechsel zu einem anderen Anbieter dauert lange und birgt Ausfallrisiko."
+    },
+    {
+      "icon": "loop",
+      "titel": "Laufende Einnahmen",
+      "kurz": "Gebühren für Betrieb und Abwicklung.",
+      "text": "Der Umsatz besteht aus Service- und Supportverträgen (1.448,0 Mio. $) und Abwicklungsgebühren (1.096,3 Mio. $), die regelmäßig anfallen."
+    },
+    {
+      "icon": "up",
+      "titel": "Wachstum hält an",
+      "kurz": "+8,8 % Umsatz im Quartal bis September 2026.",
+      "text": "Von Juli bis September 2026 stieg der Umsatz auf 701,5 Mio. $, das operative Ergebnis um 12,5 % auf 207,1 Mio. $. Payments wuchs um 9,2 %, Complementary um 10,4 %."
+    }
   ],
   "risiken": [
-    { "icon": "bank", "titel": "Weniger Banken", "kurz": "Fusionen verkleinern den Kundenkreis.", "text": "Schließen sich Banken zusammen, bleibt oft nur ein Kernsystem übrig. Jack Henry kann dabei einen Kunden verlieren." },
-    { "icon": "users", "titel": "Starke Wettbewerber", "kurz": "Große Anbieter und neue Fintechs.", "text": "Fiserv und FIS bieten ähnliche Systeme an, dazu kommen junge Cloud-Anbieter, die um dieselben Banken werben." },
-    { "icon": "shield", "titel": "Sicherheit und Ausfälle", "kurz": "Die Systeme verarbeiten Geld.", "text": "Ein Cyberangriff oder ein längerer Ausfall würde viele Banken zugleich treffen und kann Haftung und Kundenverlust nach sich ziehen." }
+    {
+      "icon": "bank",
+      "titel": "Weniger Banken",
+      "kurz": "Fusionen verkleinern den Kundenkreis.",
+      "text": "Schließen sich Banken zusammen, bleibt oft nur ein Kernsystem übrig. Gebühren von scheidenden Kunden brachten im Quartal bis September 2026 17,9 Mio. $, nach 8,6 Mio. $ im Vorjahr."
+    },
+    {
+      "icon": "users",
+      "titel": "Starke Wettbewerber",
+      "kurz": "Große Anbieter und neue Fintechs.",
+      "text": "Fiserv und FIS bieten ähnliche Systeme an, dazu kommen junge Cloud-Anbieter, die um dieselben Banken werben."
+    },
+    {
+      "icon": "shield",
+      "titel": "Sicherheit und Ausfälle",
+      "kurz": "Die Systeme verarbeiten Geld.",
+      "text": "Ein Cyberangriff oder ein längerer Ausfall würde viele Banken zugleich treffen und kann Haftung und Kundenverlust nach sich ziehen."
+    }
   ],
   "quiz": {
     "frage": "Welche Sparte bringt bei Jack Henry den meisten Umsatz?",
-    "optionen": ["Core", "Payments", "Complementary"],
+    "optionen": [
+      "Core",
+      "Payments",
+      "Complementary"
+    ],
     "richtig": 1,
     "text": "Payments lag im Geschäftsjahr 2026 mit 936,0 Mio. $ vor Core (768,5) und Complementary (752,2)."
   },
   "belege": [
-    { "titel": "Jack Henry & Associates: Ergebnisse viertes Quartal und Geschäftsjahr 2026 (Pressemitteilung, Form 8-K)", "url": "https://www.sec.gov/Archives/edgar/data/0000779152/000077915226000057/jkhy-20260630xex99pressrel.htm", "abgerufen": "2026-12-06" },
-    { "titel": "Jack Henry & Associates: Jahresbericht Form 10-K, Geschäftsjahr 2026", "url": "https://www.sec.gov/Archives/edgar/data/0000779152/000077915226000067/jkhy-20260630.htm", "abgerufen": "2026-12-06" }
+    {
+      "titel": "Jack Henry & Associates: Ergebnisse viertes Quartal und Geschäftsjahr 2026 (Pressemitteilung, Form 8-K)",
+      "url": "https://www.sec.gov/Archives/edgar/data/0000779152/000077915226000057/jkhy-20260630xex99pressrel.htm",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "Jack Henry & Associates: Jahresbericht Form 10-K, Geschäftsjahr 2026",
+      "url": "https://www.sec.gov/Archives/edgar/data/0000779152/000077915226000067/jkhy-20260630.htm",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "Jack Henry & Associates: Quartalsbericht Form 10-Q zum 30.09.2026 (SEC)",
+      "url": "https://www.sec.gov/Archives/edgar/data/779152/000077915226000098/jkhy-20260930.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Jack Henry & Associates Reports First Quarter Fiscal 2027 Results (PR Newswire über Finviz)",
+      "url": "https://finviz.com/news/414812/jack-henry-associates-inc-reports-first-quarter-fiscal-2027-results",
+      "abgerufen": "2026-12-09"
+    }
   ]
 }

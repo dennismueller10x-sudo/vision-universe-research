@@ -1,33 +1,95 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "CNXU",
-  "stand": "2026-12-07",
+  "stand": "2026-12-09",
+  "datenstand": "2026-07-31",
   "hook": "Eine Flüssigkeit, die im Körper in *zehn Minuten* zum Gerüst wird.",
   "satz": "Ein junges Medizintechnik-Unternehmen aus Vancouver, das ein Kollagen-Gel für Wundheilung und Ästhetik entwickelt und noch keinen Umsatz hat.",
   "karte": "Kollagen-Gerüst für die Haut",
   "bausteine": [
-    { "icon": "drop", "name": "CXU-Gel" },
-    { "icon": "health", "name": "Wundpflege" },
-    { "icon": "star", "name": "Ästhetik" }
+    {
+      "icon": "drop",
+      "name": "CXU-Gel"
+    },
+    {
+      "icon": "health",
+      "name": "Wundpflege"
+    },
+    {
+      "icon": "star",
+      "name": "Ästhetik"
+    }
   ],
   "staerken": [
-    { "icon": "flask", "titel": "Ungewöhnliche Technik", "kurz": "Wird bei Körperwärme zum Gel.", "text": "CXU ist eine Kollagen-Lösung, die nach dem Auftragen oder Spritzen meist in etwa zehn Minuten zu einem gelartigen Gerüst für neues Gewebe wird." },
-    { "icon": "lock", "titel": "Patente in vielen Ländern", "kurz": "USA, EU, Japan, Australien.", "text": "Die Technik ist durch Patente in den USA, der EU, Japan und Australien geschützt. Die Rechte stammen ursprünglich von einer Universität." },
-    { "icon": "chart", "titel": "Seit Mai 2026 an der Nasdaq", "kurz": "Direkte Börsennotiz.", "text": "Seit 21.05.2026 wird die Aktie an der Nasdaq gehandelt. Im September 2026 brachten Optionsscheine weitere 1,75 Mio. $ ein." }
+    {
+      "icon": "flask",
+      "titel": "Ungewöhnliche Technik",
+      "kurz": "Wird bei Körperwärme zum Gel.",
+      "text": "CXU ist eine Kollagen-Lösung, die nach dem Auftragen oder Spritzen meist in etwa zehn Minuten zu einem gelartigen Gerüst für neues Gewebe wird."
+    },
+    {
+      "icon": "lock",
+      "titel": "Patente in vielen Ländern",
+      "kurz": "USA, EU, Japan, Australien.",
+      "text": "Die Technik ist durch Patente in den USA, der EU, Japan und Australien geschützt. Die Rechte stammen ursprünglich von einer Universität."
+    },
+    {
+      "icon": "wallet",
+      "titel": "Neues Geld im Herbst",
+      "kurz": "Rund 4,75 Mio. $ im Oktober 2026.",
+      "text": "Am 15.10.2026 schloss Conexeu eine Privatplatzierung zu 3,00 $ je Einheit ab und nahm rund 4,75 Mio. $ brutto ein. Im September brachten Optionsscheine weitere 1,75 Mio. $."
+    }
   ],
   "risiken": [
-    { "icon": "wallet", "titel": "Knappe Kasse", "kurz": "Rund 2,0 Mio. $ Ende Juli 2026.", "text": "Ende Juli 2026 hatte die Firma rund 2,0 Mio. $ bei etwa 0,87 Mio. $ Abfluss im Monat. Laut Bericht ist der Fortbestand ohne neues Geld fraglich." },
-    { "icon": "clock", "titel": "Zulassung steht aus", "kurz": "FDA-Antrag für März 2027 erwartet.", "text": "CXU ist noch nicht zugelassen. Den Antrag (510(k)) bei der FDA erwartet die Firma nun für März 2027 statt Juni 2026." },
-    { "icon": "down", "titel": "Steigende Verluste", "kurz": "11,7 Mio. $ Verlust in neun Monaten.", "text": "In den neun Monaten bis Juli 2026 lag der Verlust bei 11,7 Mio. $, nach 2,0 Mio. $ ein Jahr zuvor. Einnahmen gibt es bisher keine." }
+    {
+      "icon": "wallet",
+      "titel": "Knappe Kasse",
+      "kurz": "Rund 2,0 Mio. $ Ende Juli 2026.",
+      "text": "Ende Juli 2026 hatte die Firma rund 2,0 Mio. $ Barmittel; in den neun Monaten davor flossen 10,1 Mio. $ im laufenden Geschäft ab. Laut Bericht ist der Fortbestand ohne neues Geld fraglich."
+    },
+    {
+      "icon": "clock",
+      "titel": "Zulassung steht aus",
+      "kurz": "FDA-Antrag für März 2027 erwartet.",
+      "text": "CXU ist noch nicht zugelassen. Den Antrag (510(k)) bei der FDA erwartet die Firma nun für März 2027 statt Juni 2026."
+    },
+    {
+      "icon": "pct",
+      "titel": "Mehr Aktien im Umlauf",
+      "kurz": "Optionsscheine auf 1,61 $ gesenkt.",
+      "text": "Am 24.11.2026 senkte Conexeu den Ausübungspreis vieler Optionsscheine auf 1,61 $, den Schlusskurs vom Vortag. Jede Ausübung schafft neue Aktien und verteilt die Firma auf mehr Anteile."
+    }
   ],
   "quiz": {
     "frage": "Wie lange braucht das CXU-Gel ungefähr, um im Körper fest zu werden?",
-    "optionen": ["10 Sekunden", "10 Minuten", "10 Stunden"],
+    "optionen": [
+      "10 Sekunden",
+      "10 Minuten",
+      "10 Stunden"
+    ],
     "richtig": 1,
     "text": "Die Firma spricht vom „10 Minute Tissue“: Die Lösung wird meist in etwa zehn Minuten zum Gerüst."
   },
   "belege": [
-    { "titel": "Conexeu Sciences: Quartalsbericht bis 31.07.2026 (Form 10-Q, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/2066836/000106299326004935/form10q.htm", "abgerufen": "2026-12-07" },
-    { "titel": "Conexeu Sciences: Registrierungsdokument (Form S-1, SEC, November 2026)", "url": "https://www.sec.gov/Archives/edgar/data/2066836/000106299326006205/forms1.htm", "abgerufen": "2026-12-07" }
+    {
+      "titel": "Conexeu Sciences: Quartalsbericht bis 31.07.2026 (Form 10-Q, SEC)",
+      "url": "https://www.sec.gov/Archives/edgar/data/2066836/000106299326004935/form10q.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Conexeu Sciences: Privatplatzierung vom 15.10.2026 (Form 8-K, SEC)",
+      "url": "https://www.sec.gov/Archives/edgar/data/2066836/000106299326005431/form8k.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Conexeu Sciences: Senkung des Ausübungspreises auf 1,61 $ (Form 8-K, SEC, 30.11.2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/2066836/000106299326006333/form8k.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Conexeu Sciences: Registrierungsdokument (Form S-1, SEC, November 2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/2066836/000106299326006205/forms1.htm",
+      "abgerufen": "2026-12-09"
+    }
   ]
 }

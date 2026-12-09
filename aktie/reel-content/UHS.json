@@ -1,42 +1,118 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "UHS",
-  "stand": "2026-12-06",
+  "stand": "2026-12-09",
+  "datenstand": "2026-09-30",
   "hook": "29 Krankenhäuser, aber 346 Kliniken für die *Psyche*.",
-  "satz": "Universal Health Services betreibt Akutkrankenhäuser und dazu Hunderte Kliniken für psychische Gesundheit.",
+  "satz": "Universal Health Services betreibt Akutkrankenhäuser, Hunderte Kliniken für psychische Gesundheit und seit 2026 auch Online-Therapie.",
   "karte": "Klinikbetreiber für Körper und Psyche",
   "bausteine": [
-    { "icon": "health", "name": "Akutkliniken" },
-    { "icon": "brain", "name": "Psychiatrie" },
-    { "icon": "building", "name": "Ambulanzen" }
+    {
+      "icon": "health",
+      "name": "Akutkliniken"
+    },
+    {
+      "icon": "brain",
+      "name": "Psychiatrie"
+    },
+    {
+      "icon": "building",
+      "name": "Ambulanzen"
+    }
   ],
   "segmente": {
     "gj": 2025,
     "einheit": "Mrd. $",
     "items": [
-      { "name": "Akutkrankenhäuser", "icon": "health", "umsatz": 9.93, "text": "29 Krankenhäuser für die akute Behandlung. 9,93 Mrd. $ Umsatz im Jahr 2025." },
-      { "name": "Psychische Gesundheit", "icon": "brain", "umsatz": 7.43, "text": "346 stationäre Einrichtungen für psychische Gesundheit. 7,43 Mrd. $ Umsatz im Jahr 2025." }
+      {
+        "name": "Akutkrankenhäuser",
+        "icon": "health",
+        "umsatz": 9.93,
+        "text": "29 Krankenhäuser für die akute Behandlung. 9,93 Mrd. $ Umsatz im Jahr 2025."
+      },
+      {
+        "name": "Psychische Gesundheit",
+        "icon": "brain",
+        "umsatz": 7.43,
+        "text": "346 stationäre Einrichtungen für psychische Gesundheit. 7,43 Mrd. $ Umsatz im Jahr 2025."
+      }
     ]
   },
   "staerken": [
-    { "icon": "scale", "titel": "Zwei Standbeine", "kurz": "Akutmedizin und Psychiatrie.", "text": "Die Akutkrankenhäuser bringen 57 % vom Umsatz, die Einrichtungen für psychische Gesundheit 43 %. Beide Bereiche wuchsen 2025." },
-    { "icon": "brain", "titel": "Großes Psychiatrie-Netz", "kurz": "346 stationäre Einrichtungen.", "text": "Mit 346 stationären Einrichtungen für psychische Gesundheit gehört UHS zu den großen Betreibern in diesem Bereich." },
-    { "icon": "up", "titel": "Umsatz gewachsen", "kurz": "Plus 9,7 % im Jahr 2025.", "text": "Der Umsatz stieg 2025 um 9,7 % auf 17,36 Mrd. $. In der Psychiatrie stieg vor allem der Erlös je Behandlungstag." }
+    {
+      "icon": "scale",
+      "titel": "Zwei Standbeine",
+      "kurz": "Akutmedizin und Psychiatrie.",
+      "text": "Akutkliniken brachten 2025 57 % vom Umsatz, Psychiatrie 43 %. Im November 2026 vereinbarte UHS den Verkauf der Klinik in Aiken (South Carolina) für rund 500 Mio. $."
+    },
+    {
+      "icon": "brain",
+      "titel": "Psychiatrie plus Online-Therapie",
+      "kurz": "346 Einrichtungen, dazu Talkspace.",
+      "text": "Zu den 346 stationären Einrichtungen für psychische Gesundheit kam im August 2026 der Online-Therapie-Anbieter Talkspace hinzu, für 5,25 $ je Aktie in bar."
+    },
+    {
+      "icon": "up",
+      "titel": "Umsatz gewachsen",
+      "kurz": "Plus 7,7 % in neun Monaten 2026.",
+      "text": "In den ersten neun Monaten 2026 stieg der Umsatz um 7,7 % auf 13,87 Mrd. $. Im dritten Quartal lag das Plus bei 5,3 %."
+    }
   ],
   "risiken": [
-    { "icon": "bank", "titel": "Staat als Zahler", "kurz": "Vergütung hängt an Programmen.", "text": "Ein großer Teil der Behandlungen wird über staatliche Programme wie Medicare und Medicaid bezahlt. Änderungen an deren Sätzen treffen die Erlöse direkt." },
-    { "icon": "users", "titel": "Personal als Engpass", "kurz": "Mehr Patienten brauchen mehr Personal.", "text": "Ohne Personal bleiben Betten leer. UHS hat nach eigenen Angaben in Kapazität und zusätzliche Stellen investiert, um mehr Patienten aufnehmen zu können." },
-    { "icon": "down", "titel": "Patientenzahlen unter Ziel", "kurz": "2025 weniger Zuwachs als angestrebt.", "text": "Die Patientenzahlen wuchsen 2025 in beiden Bereichen langsamer als die 2 bis 3 % pro Jahr, die UHS üblicherweise anstrebt." }
+    {
+      "icon": "bank",
+      "titel": "Staat als Zahler",
+      "kurz": "Vergütung hängt an Programmen.",
+      "text": "Viele Behandlungen bezahlen Medicare und Medicaid. UHS nennt das US-Gesetz vom 4. Juli 2025 mit Kürzungen bei Medicaid als Risiko für die Erlöse."
+    },
+    {
+      "icon": "users",
+      "titel": "Personal als Engpass",
+      "kurz": "Mehr Patienten brauchen mehr Personal.",
+      "text": "Ohne Personal bleiben Betten leer. UHS hat nach eigenen Angaben in Kapazität und zusätzliche Stellen investiert, um mehr Patienten aufnehmen zu können."
+    },
+    {
+      "icon": "down",
+      "titel": "Weniger Gewinn, mehr Schulden",
+      "kurz": "Q3 2026: 308,7 statt 373,0 Mio. $.",
+      "text": "Im dritten Quartal 2026 sank der Gewinn trotz mehr Umsatz. Talkspace wurde mit Krediten bezahlt; die langfristigen Schulden stiegen bis Ende September 2026 auf 5,7 Mrd. $."
+    }
   ],
   "quiz": {
     "frage": "Wovon betreibt UHS die meisten Einrichtungen?",
-    "optionen": ["Akutkrankenhäuser", "Psychiatrische Kliniken", "Pflegeheime"],
+    "optionen": [
+      "Akutkrankenhäuser",
+      "Psychiatrische Kliniken",
+      "Pflegeheime"
+    ],
     "richtig": 1,
     "text": "346 stationäre Einrichtungen für psychische Gesundheit stehen 29 Akutkrankenhäusern gegenüber."
   },
   "belege": [
-    { "titel": "Universal Health Services: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Mitteilung, SEC 8-K)", "url": "https://www.sec.gov/Archives/edgar/data/352915/000119312526073545/uhs-ex99_1.htm", "abgerufen": "2026-12-06" },
-    { "titel": "Universal Health Services: Mitteilung zu den Ergebnissen 2025 mit Sparten-Tabellen (Finviz)", "url": "https://finviz.com/news/322465/universal-health-services-inc-announces-financial-results-for-the-three-and-twelve-month-periods-ended-december-31-2025-and-operating-results-forecast-for-the-full-year-of-2026", "abgerufen": "2026-12-06" },
-    { "titel": "Fierce Healthcare: After 2025's volumes shortfall, UHS says capacity, headcount investments will pay off", "url": "https://www.fiercehealthcare.com/providers/universal-health-services-projects-more-revenue-earnings-gains-2026", "abgerufen": "2026-12-06" }
+    {
+      "titel": "Universal Health Services: Ergebnisse drittes Quartal 2026 (Form 8-K, Exhibit 99.1, SEC)",
+      "url": "https://www.sec.gov/Archives/edgar/data/352915/000119312526434414/uhs-ex99_1.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Universal Health Services: Quartalsbericht Form 10-Q zum 30.09.2026 (SEC)",
+      "url": "https://www.sec.gov/Archives/edgar/data/352915/000119312526451866/uhs-20260930.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Universal Health Services: Abschluss der Übernahme von Talkspace (Form 8-K, 17.08.2026, SEC)",
+      "url": "https://www.sec.gov/Archives/edgar/data/352915/000119312526354078/uhs-20260817.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Universal Health Services: Verkauf des Aiken Regional Medical Centers vereinbart (Form 8-K, 19.11.2026, SEC)",
+      "url": "https://www.sec.gov/Archives/edgar/data/352915/000119312526475734/uhs-20261119.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Universal Health Services: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Mitteilung, SEC 8-K)",
+      "url": "https://www.sec.gov/Archives/edgar/data/352915/000119312526073545/uhs-ex99_1.htm",
+      "abgerufen": "2026-12-09"
+    }
   ]
 }

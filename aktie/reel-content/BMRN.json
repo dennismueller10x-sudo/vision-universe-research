@@ -1,24 +1,64 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "BMRN",
-  "stand": "2026-12-06",
+  "stand": "2026-12-09",
+  "datenstand": "2026-09-30",
   "hook": "Medikamente für Krankheiten, die oft nur *wenige Tausend* Menschen haben.",
   "satz": "Ein Biotech-Konzern, der Medikamente gegen seltene, meist angeborene Krankheiten entwickelt und weltweit verkauft.",
   "karte": "Spezialist für seltene Krankheiten",
   "bausteine": [
-    { "icon": "health", "name": "Kleinwuchs" },
-    { "icon": "flask", "name": "Enzyme" },
-    { "icon": "globe", "name": "Weltvertrieb" }
+    {
+      "icon": "health",
+      "name": "Kleinwuchs"
+    },
+    {
+      "icon": "flask",
+      "name": "Enzyme"
+    },
+    {
+      "icon": "globe",
+      "name": "Weltvertrieb"
+    }
   ],
   "geldquellen": {
     "gj": 2025,
     "items": [
-      { "name": "Voxzogo", "icon": "up", "anteil": 29, "text": "Mittel für Kinder mit Achondroplasie, einer Form des Kleinwuchses. 927 Mio. $, plus 26 %." },
-      { "name": "Vimizim", "icon": "flask", "anteil": 25, "text": "Enzym-Ersatz bei der Stoffwechselkrankheit MPS IVA. 792 Mio. $ Umsatz." },
-      { "name": "Naglazyme", "icon": "flask", "anteil": 15, "text": "Enzym-Ersatz bei der Stoffwechselkrankheit MPS VI. 485 Mio. $ Umsatz." },
-      { "name": "Palynziq", "icon": "food", "anteil": 13, "text": "Behandlung der Stoffwechselkrankheit PKU bei Erwachsenen. 433 Mio. $, plus 22 %." },
-      { "name": "Aldurazyme und Brineura", "icon": "health", "anteil": 12, "text": "Zwei weitere Enzym-Mittel gegen MPS I und eine seltene Nervenkrankheit. Zusammen 395 Mio. $." },
-      { "name": "Sonstiges", "icon": "dots", "anteil": 6, "text": "Das ältere PKU-Mittel Kuvan, die Gentherapie Roctavian sowie Lizenzen. 189 Mio. $." }
+      {
+        "name": "Voxzogo",
+        "icon": "up",
+        "anteil": 29,
+        "text": "Mittel für Kinder mit Achondroplasie, einer Form des Kleinwuchses. 927 Mio. $, plus 26 %."
+      },
+      {
+        "name": "Vimizim",
+        "icon": "flask",
+        "anteil": 25,
+        "text": "Enzym-Ersatz bei der Stoffwechselkrankheit MPS IVA. 792 Mio. $ Umsatz."
+      },
+      {
+        "name": "Naglazyme",
+        "icon": "flask",
+        "anteil": 15,
+        "text": "Enzym-Ersatz bei der Stoffwechselkrankheit MPS VI. 485 Mio. $ Umsatz."
+      },
+      {
+        "name": "Palynziq",
+        "icon": "food",
+        "anteil": 13,
+        "text": "Behandlung der Stoffwechselkrankheit PKU bei Erwachsenen. 433 Mio. $, plus 22 %."
+      },
+      {
+        "name": "Aldurazyme und Brineura",
+        "icon": "health",
+        "anteil": 12,
+        "text": "Zwei weitere Enzym-Mittel gegen MPS I und eine seltene Nervenkrankheit. Zusammen 395 Mio. $."
+      },
+      {
+        "name": "Sonstiges",
+        "icon": "dots",
+        "anteil": 6,
+        "text": "Das ältere PKU-Mittel Kuvan, die Gentherapie Roctavian sowie Lizenzen. 189 Mio. $."
+      }
     ]
   },
   "schaetzfrage": {
@@ -28,23 +68,90 @@
     "text": "Rund 73 % des Voxzogo-Umsatzes, knapp 680 Mio. $, entstanden 2025 außerhalb der USA."
   },
   "staerken": [
-    { "icon": "shield", "titel": "Nischen mit wenig Konkurrenz", "kurz": "Wenige Patienten, wenige Anbieter.", "text": "Für viele der behandelten Stoffwechselkrankheiten gibt es nur wenige Mittel. Patienten brauchen die Enzym-Therapien oft ein Leben lang." },
-    { "icon": "up", "titel": "Voxzogo wächst kräftig", "kurz": "Umsatz 2025 plus 26 %.", "text": "Das Mittel gegen Kleinwuchs ist das größte Produkt geworden. Der Konzernumsatz stieg 2025 um 13 % auf 3,22 Mrd. $." },
-    { "icon": "globe", "titel": "Weltweites Vertriebsnetz", "kurz": "Viel Umsatz außerhalb der USA.", "text": "BioMarin verkauft seine Mittel in vielen Ländern. Bei Voxzogo kamen 2025 rund drei Viertel des Umsatzes aus dem Ausland." }
+    {
+      "icon": "shield",
+      "titel": "Nischen mit wenig Konkurrenz",
+      "kurz": "Wenige Patienten, wenige Anbieter.",
+      "text": "Für viele der behandelten Stoffwechselkrankheiten gibt es nur wenige Mittel. Patienten brauchen die Enzym-Therapien oft ein Leben lang."
+    },
+    {
+      "icon": "up",
+      "titel": "Voxzogo wächst kräftig",
+      "kurz": "Umsatz 2025 plus 26 %.",
+      "text": "Das Mittel gegen Kleinwuchs ist das größte Produkt geworden. Der Konzernumsatz stieg 2025 um 13 % auf 3,22 Mrd. $. In den ersten neun Monaten 2026 brachte Voxzogo 717 Mio. $, 10 % mehr."
+    },
+    {
+      "icon": "key",
+      "titel": "Patente bringen Geld",
+      "kurz": "Ascendis zahlt Lizenzgebühren.",
+      "text": "Nach dem Vergleich vom 24. September 2026 zahlt Konkurrent Ascendis für sein Kleinwuchs-Mittel bis Mai 2030 Lizenzgebühren: 20 % des US-Umsatzes, 18 % in EU, Brasilien und Südkorea."
+    }
   ],
   "risiken": [
-    { "icon": "flask", "titel": "Gentherapie gescheitert", "kurz": "Roctavian wird vom Markt genommen.", "text": "Für die Gentherapie Roctavian fand sich kein Käufer. Der Rückzug kostete im vierten Quartal 2025 rund 240 Mio. $ an Abschreibungen." },
-    { "icon": "bank", "titel": "Teure Übernahme", "kurz": "Kauf von Amicus mit Schulden bezahlt.", "text": "Für die Übernahme von Amicus Therapeutics hat BioMarin rund 3,7 Mrd. $ neue Schulden aufgenommen. Die Eingliederung muss erst gelingen." },
-    { "icon": "down", "titel": "Ältere Mittel verlieren", "kurz": "Kuvan-Umsatz 2025 minus 17 %.", "text": "Ist der Patentschutz weg, kommen günstige Nachahmer. Das zeigt das ältere PKU-Mittel Kuvan, dessen Umsatz 2025 um 17 % fiel." }
+    {
+      "icon": "flask",
+      "titel": "Gentherapie gescheitert",
+      "kurz": "Roctavian wird vom Markt genommen.",
+      "text": "Für die Gentherapie Roctavian fand sich kein Käufer. Der Rückzug kostete im vierten Quartal 2025 rund 240 Mio. $ an Abschreibungen."
+    },
+    {
+      "icon": "bank",
+      "titel": "Teure Übernahme",
+      "kurz": "Amicus-Kauf mit Schulden bezahlt.",
+      "text": "Amicus gehört seit 27. April 2026 zu BioMarin, Kaufpreis 5,3 Mrd. $. Ende September 2026 standen 4,2 Mrd. $ Schulden aus. Im dritten Quartal 2026 stand ein Verlust von 123 Mio. $."
+    },
+    {
+      "icon": "down",
+      "titel": "Rückschläge bei Voxzogo",
+      "kurz": "Mehrere Studien gestoppt.",
+      "text": "Im März 2026 stoppte BioMarin drei Voxzogo-Studien nach Fällen einer Hüftkopf-Verschiebung (SCFE). Im September 2026 folgte das Aus beim Noonan-Syndrom, laut BioMarin nicht wegen Sicherheit."
+    }
   ],
   "quiz": {
     "frage": "Welches Mittel brachte BioMarin 2025 den meisten Umsatz?",
-    "optionen": ["Kuvan", "Voxzogo", "Roctavian"],
+    "optionen": [
+      "Kuvan",
+      "Voxzogo",
+      "Roctavian"
+    ],
     "richtig": 1,
     "text": "Voxzogo brachte 927 Mio. $, vor Vimizim mit 792 Mio. $."
   },
   "belege": [
-    { "titel": "BioMarin: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung)", "url": "https://www.biomarin.com/news/press-releases/biomarin-reports-fourth-quarter-and-full-year-2025-financial-and-operating-results/", "abgerufen": "2026-12-06" },
-    { "titel": "BioMarin: Pressemitteilung 4Q25 (PDF)", "url": "https://s203.q4cdn.com/846063244/files/doc_financials/2025/q4/BioMarin_4Q25-PR_FINAL.pdf", "abgerufen": "2026-12-06" }
+    {
+      "titel": "BioMarin: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung)",
+      "url": "https://www.biomarin.com/news/press-releases/biomarin-reports-fourth-quarter-and-full-year-2025-financial-and-operating-results/",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "BioMarin: Pressemitteilung 4Q25 (PDF)",
+      "url": "https://s203.q4cdn.com/846063244/files/doc_financials/2025/q4/BioMarin_4Q25-PR_FINAL.pdf",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "BioMarin: Abschluss der Übernahme von Amicus (Form 8-K, 27.04.2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1048477/000119312526179243/d113922d8k.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "BioMarin: Vergleich und Lizenz mit Ascendis (Form 8-K, 24.09.2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1048477/000162828026063981/bmrn-20260924.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "BioMarin: Studienstopp Voxzogo (Form 8-K, 16.03.2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1048477/000119312526107314/d114815d8k.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "BioMarin: Ergebnisse drittes Quartal 2026 (Form 8-K, Anlage 99.1)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1048477/000104847726000021/earningsrelease-2nov26ex991.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "BioMarin: Quartalsbericht drittes Quartal 2026 (Form 10-Q)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1048477/000104847726000023/bmrn-20260930.htm",
+      "abgerufen": "2026-12-09"
+    }
   ]
 }

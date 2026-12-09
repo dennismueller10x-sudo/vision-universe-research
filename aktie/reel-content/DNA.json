@@ -1,21 +1,43 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "DNA",
-  "stand": "2026-12-06",
+  "stand": "2026-12-09",
+  "datenstand": "2026-09-30",
   "hook": "Ein Biotech-Labor, das jetzt *Roboter-Labore* an andere verkauft.",
   "satz": "Ginkgo Bioworks entwickelt im Auftrag Zellen und Mikroben für Pharma- und Industriekunden und bietet automatisierte Labore und Labordaten an.",
   "karte": "Auftragslabor für Zell-Technik",
   "bausteine": [
-    { "icon": "flask", "name": "Zell-Technik" },
-    { "icon": "gear", "name": "Laborroboter" },
-    { "icon": "brain", "name": "Daten für KI" }
+    {
+      "icon": "flask",
+      "name": "Zell-Technik"
+    },
+    {
+      "icon": "gear",
+      "name": "Laborroboter"
+    },
+    {
+      "icon": "brain",
+      "name": "Daten für KI"
+    }
   ],
   "segmente": {
     "gj": 2025,
     "einheit": "Mio. $",
     "items": [
-      { "name": "Zell-Technik", "icon": "flask", "umsatz": 132.7, "gewinn": -95.5, "text": "Entwicklung von Zellen, Labor-Automatisierung und Labordaten. 132,7 Mio. $ Umsatz, 95,5 Mio. $ Sparten-Verlust." },
-      { "name": "Biosicherheit", "icon": "shield", "umsatz": 37.4, "gewinn": -18.9, "text": "Überwachung von Krankheitserregern, zum Verkauf gestellt. 37,4 Mio. $ Umsatz, 18,9 Mio. $ Sparten-Verlust." }
+      {
+        "name": "Zell-Technik",
+        "icon": "flask",
+        "umsatz": 132.7,
+        "gewinn": -95.5,
+        "text": "Entwicklung von Zellen, Labor-Automatisierung und Labordaten. 132,7 Mio. $ Umsatz, 95,5 Mio. $ Sparten-Verlust."
+      },
+      {
+        "name": "Biosicherheit",
+        "icon": "shield",
+        "umsatz": 37.4,
+        "gewinn": -18.9,
+        "text": "Überwachung von Krankheitserregern, im April 2026 abgegeben. 37,4 Mio. $ Umsatz, 18,9 Mio. $ Sparten-Verlust."
+      }
     ]
   },
   "schaetzfrage": {
@@ -25,23 +47,85 @@
     "text": "Von 227,0 auf 170,2 Mio. $. Ein Teil des Rückgangs kam aus geringeren einmaligen Erlösen aus beendeten Verträgen."
   },
   "staerken": [
-    { "icon": "gear", "titel": "Automatisierte Labore", "kurz": "Labore aus Roboter-Modulen.", "text": "Ginkgo baut Labore aus fahrbaren Automations-Modulen (RACs). Ein Labor mit 97 Geräten ging für 47 Mio. $ an das Pacific Northwest National Laboratory." },
-    { "icon": "brain", "titel": "Daten für KI-Modelle", "kurz": "Datapoints mit Pharma-Kunden.", "text": "Mit Datapoints erzeugt Ginkgo Labordaten zum Trainieren von KI. Im ersten vollen Jahr arbeitete der Dienst mit 10 großen Pharmafirmen." },
-    { "icon": "wallet", "titel": "Hohe Geldreserven", "kurz": "423 Mio. $ Ende 2025.", "text": "Ende 2025 hatte Ginkgo 423 Mio. $ in bar und Wertpapieren. Für 2026 plant das Unternehmen 125 bis 150 Mio. $ Mittelabfluss." }
+    {
+      "icon": "gear",
+      "titel": "Automatisierte Labore",
+      "kurz": "Labore aus Roboter-Modulen.",
+      "text": "Ginkgo baut Labore aus fahrbaren Automations-Modulen (RACs). Ein Labor mit 97 Geräten ging für 47 Mio. $ an das Pacific Northwest National Laboratory."
+    },
+    {
+      "icon": "brain",
+      "titel": "Daten für KI-Modelle",
+      "kurz": "Datapoints mit Pharma-Kunden.",
+      "text": "Mit Datapoints erzeugt Ginkgo Labordaten zum Trainieren von KI. Im ersten vollen Jahr arbeitete der Dienst mit 10 großen Pharmafirmen."
+    },
+    {
+      "icon": "wallet",
+      "titel": "Geldreserven",
+      "kurz": "285 Mio. $ Ende September 2026.",
+      "text": "Zum 30.09.2026 hatte Ginkgo 285 Mio. $ in bar und Wertpapieren. Im dritten Quartal 2026 flossen 27 Mio. $ ab."
+    }
   ],
   "risiken": [
-    { "icon": "down", "titel": "Hohe Verluste", "kurz": "312,8 Mio. $ Minus 2025.", "text": "Der Verlust lag 2025 bei 312,8 Mio. $, fast doppelt so hoch wie der Umsatz. Beide Sparten schrieben Verluste." },
-    { "icon": "chart", "titel": "Schrumpfender Umsatz", "kurz": "Minus 25 % in einem Jahr.", "text": "Der Umsatz fiel 2025 auf 170,2 Mio. $. Für 2026 gab das Unternehmen keine Umsatzprognose." },
-    { "icon": "loop", "titel": "Umbau des Geschäfts", "kurz": "Neuer Fokus, Verkauf einer Sparte.", "text": "Ginkgo richtet sich auf autonome Labore aus und gibt die Biosicherheit gegen eine Minderheitsbeteiligung an Investoren ab. Der Umbau ist ungewiss." }
+    {
+      "icon": "down",
+      "titel": "Hohe Verluste",
+      "kurz": "312,8 Mio. $ Minus 2025.",
+      "text": "Der Verlust lag 2025 bei 312,8 Mio. $, fast doppelt so hoch wie der Umsatz. Beide Sparten schrieben Verluste."
+    },
+    {
+      "icon": "chart",
+      "titel": "Schrumpfender Umsatz",
+      "kurz": "67,3 Mio. $ in neun Monaten.",
+      "text": "In den ersten neun Monaten 2026 lag der Umsatz bei 67,3 Mio. $ nach 106,7 Mio. $ im Vorjahreszeitraum. Der Nettoverlust betrug 170,3 Mio. $."
+    },
+    {
+      "icon": "loop",
+      "titel": "Umbau des Geschäfts",
+      "kurz": "Seit April 2026 ohne Biosicherheit.",
+      "text": "Die Biosicherheit ging am 03.04.2026 an Tower Biosecurity, Ginkgo hält dort rund 20 %. Ob der neue Fokus auf autonome Labore trägt, ist offen."
+    }
   ],
   "quiz": {
-    "frage": "Was gibt Ginkgo 2026 laut Plan ab?",
-    "optionen": ["Laborroboter", "Biosicherheit", "Datapoints"],
+    "frage": "Welche Sparte gab Ginkgo im April 2026 ab?",
+    "optionen": [
+      "Laborroboter",
+      "Biosicherheit",
+      "Datapoints"
+    ],
     "richtig": 1,
-    "text": "Die Biosicherheit (2025: 37,4 Mio. $ Umsatz) soll eine eigenständige private Firma werden, Ginkgo behält eine Minderheit."
+    "text": "Die Biosicherheit (2025: 37,4 Mio. $ Umsatz) ging an Tower Biosecurity. Ginkgo behielt rund 20 % daran."
   },
   "belege": [
-    { "titel": "Ginkgo Bioworks: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung, Form 8-K)", "url": "https://www.sec.gov/Archives/edgar/data/1830214/000162828026012339/ex991earningspr.htm", "abgerufen": "2026-12-06" },
-    { "titel": "Ginkgo Bioworks: Ergebnisse 2025, Fokus auf autonome Labore und Verkauf der Biosicherheit", "url": "https://finviz.com/news/324322/ginkgo-bioworks-reports-fourth-quarter-and-full-year-2025-financial-results-announces-focus-on-autonomous-labs-offerings-and-divestiture-of-its-non-core-biosecurity-business", "abgerufen": "2026-12-06" }
+    {
+      "titel": "Ginkgo Bioworks: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung, Form 8-K)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1830214/000162828026012339/ex991earningspr.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Ginkgo Bioworks: Ergebnisse 2025, Fokus auf autonome Labore und Verkauf der Biosicherheit",
+      "url": "https://finviz.com/news/324322/ginkgo-bioworks-reports-fourth-quarter-and-full-year-2025-financial-results-announces-focus-on-autonomous-labs-offerings-and-divestiture-of-its-non-core-biosecurity-business",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Ginkgo Bioworks: Jahresbericht Form 10-K 2025",
+      "url": "https://www.sec.gov/Archives/edgar/data/1830214/000162828026012346/dna-20251231.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Ginkgo Bioworks: Quartalsbericht Form 10-Q zum 30.09.2026",
+      "url": "https://www.sec.gov/Archives/edgar/data/1830214/000162828026072290/dna-20260930.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Ginkgo Bioworks: Ergebnis drittes Quartal 2026 (8-K, Anlage 99.1)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1830214/000162828026071022/ex991earningspr.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Ginkgo Bioworks: Form 8-K zum Abschluss des Verkaufs der Biosicherheit (03.04.2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1830214/000162828026024101/dna-20260403.htm",
+      "abgerufen": "2026-12-09"
+    }
   ]
 }

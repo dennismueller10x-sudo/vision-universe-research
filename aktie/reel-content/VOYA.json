@@ -1,14 +1,24 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "VOYA",
-  "stand": "2026-12-06",
-  "hook": "Verwaltet fast *800 Mrd. $* Altersvorsorge von US-Arbeitnehmern.",
+  "stand": "2026-12-09",
+  "datenstand": "2026-09-30",
+  "hook": "Betreut *878 Mrd. $* Kundenvermögen in US-Betriebsrenten.",
   "satz": "Ein US-Finanzkonzern, der Betriebsrenten-Pläne für Arbeitgeber führt, Geld für Anleger verwaltet und Versicherungen für Belegschaften anbietet.",
   "karte": "Betriebsrente und Vermögen",
   "bausteine": [
-    { "icon": "wallet", "name": "Altersvorsorge" },
-    { "icon": "chart", "name": "Fonds" },
-    { "icon": "shield", "name": "Versicherung" }
+    {
+      "icon": "wallet",
+      "name": "Altersvorsorge"
+    },
+    {
+      "icon": "chart",
+      "name": "Fonds"
+    },
+    {
+      "icon": "shield",
+      "name": "Versicherung"
+    }
   ],
   "schaetzfrage": {
     "frage": "Wie viel Prozent vom operativen Ergebnis der drei Sparten kommt aus der Altersvorsorge?",
@@ -17,23 +27,75 @@
     "text": "959 von 1.337 Mio. $ bereinigtem Vorsteuer-Ergebnis der drei Sparten kamen 2025 aus der Altersvorsorge, rund 72 %."
   },
   "staerken": [
-    { "icon": "users", "titel": "Viele Kunden", "kurz": "Rund 15,7 Mio. Kunden.", "text": "Voya betreut rund 15,7 Millionen Privat-, Firmen- und institutionelle Kunden, vor allem über Arbeitgeber." },
-    { "icon": "up", "titel": "Starke Zuflüsse 2025", "kurz": "28 Mrd. $ neues Geld in Rentenpläne.", "text": "Die Altersvorsorge-Sparte meldete 2025 Rekord-Nettozuflüsse von 28 Mrd. $, die Vermögensverwaltung von 14,6 Mrd. $." },
-    { "icon": "loop", "titel": "Laufende Gebühren", "kurz": "Verdient am verwalteten Vermögen.", "text": "Ein großer Teil der Erträge sind Gebühren auf 797 Mrd. $ Kundenvermögen in Rentenplänen. Das sorgt für wiederkehrende Einnahmen." }
+    {
+      "icon": "users",
+      "titel": "Viele Kunden",
+      "kurz": "Über 18 Mio. Kundenbeziehungen.",
+      "text": "Voya zählt mehr als 18 Millionen Kundenbeziehungen. In den Rentenplänen der Arbeitgeber waren im dritten Quartal 2026 rund 10,3 Millionen Teilnehmer."
+    },
+    {
+      "icon": "up",
+      "titel": "Starke Zuflüsse 2025",
+      "kurz": "28 Mrd. $ neues Geld in Rentenpläne.",
+      "text": "Die Altersvorsorge-Sparte meldete 2025 Rekord-Nettozuflüsse von 28 Mrd. $, die Vermögensverwaltung von 14,6 Mrd. $."
+    },
+    {
+      "icon": "loop",
+      "titel": "Laufende Gebühren",
+      "kurz": "Verdient am verwalteten Vermögen.",
+      "text": "Ein großer Teil der Erträge sind Gebühren auf das Kundenvermögen in Rentenplänen. Es stieg bis Ende September 2026 um 12 % auf 878 Mrd. $."
+    }
   ],
   "risiken": [
-    { "icon": "chart", "titel": "Abhängig von den Märkten", "kurz": "Gebühren folgen dem Vermögen.", "text": "Fallen Aktien- und Anleihekurse, sinkt das verwaltete Vermögen und damit die Gebühren, die Voya daran verdient." },
-    { "icon": "health", "titel": "Schwankende Schadenkosten", "kurz": "Teure Krankheitsfälle belasten.", "text": "In der Belegschafts-Versicherung stand Ende 2024 ein Quartalsverlust von 102 Mio. $. Hohe Leistungsfälle drücken schnell das Ergebnis." },
-    { "icon": "users", "titel": "Starker Wettbewerb", "kurz": "Viele Anbieter für 401(k)-Pläne.", "text": "Um Betriebsrenten-Pläne großer Arbeitgeber konkurrieren viele Finanzkonzerne. Das drückt auf die Gebühren." }
+    {
+      "icon": "chart",
+      "titel": "Abhängig von den Märkten",
+      "kurz": "Gebühren folgen dem Vermögen.",
+      "text": "Fallen Aktien- und Anleihekurse, sinkt das verwaltete Vermögen und damit die Gebühren, die Voya daran verdient."
+    },
+    {
+      "icon": "health",
+      "titel": "Schwankende Schadenkosten",
+      "kurz": "Teure Krankheitsfälle belasten.",
+      "text": "In der Belegschafts-Versicherung lag die Schadenquote der zwölf Monate bis September 2026 bei 74 %, nach 78 % ein Jahr zuvor. Hohe Leistungsfälle drücken schnell das Ergebnis."
+    },
+    {
+      "icon": "users",
+      "titel": "Starker Wettbewerb",
+      "kurz": "Viele Anbieter für 401(k)-Pläne.",
+      "text": "Um Betriebsrenten-Pläne großer Arbeitgeber konkurrieren viele Finanzkonzerne. Das drückt auf die Gebühren."
+    }
   ],
   "quiz": {
     "frage": "Welche Sparte bringt Voya das größte operative Ergebnis?",
-    "optionen": ["Vermögensverwaltung", "Altersvorsorge", "Belegschafts-Versicherung"],
+    "optionen": [
+      "Vermögensverwaltung",
+      "Altersvorsorge",
+      "Belegschafts-Versicherung"
+    ],
     "richtig": 1,
     "text": "Die Altersvorsorge brachte 2025 959 Mio. $ bereinigtes Vorsteuer-Ergebnis, die Vermögensverwaltung 226 Mio. $."
   },
   "belege": [
-    { "titel": "Voya Financial: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung)", "url": "https://www.voya.com/news/2026/02/voya-financial-announces-fourth-quarter-and-full-year-2025-results", "abgerufen": "2026-12-06" },
-    { "titel": "Voya Financial: Form 8-K, Pressemitteilung zum Gesamtjahr 2025 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1535929/000153592926000009/a2025q4pressrelease.htm", "abgerufen": "2026-12-06" }
+    {
+      "titel": "Voya Financial: Ergebnisse drittes Quartal 2026 (Form 8-K, Pressemitteilung, SEC)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1535929/000153592926000185/a2026q3pressrelease.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Voya Financial: Quartalsbericht Form 10-Q zum 30.09.2026 (SEC)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1535929/000153592926000188/voya-20260930.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Voya Financial: Form 8-K, Pressemitteilung zum Gesamtjahr 2025 (SEC)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1535929/000153592926000009/a2025q4pressrelease.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Voya Financial: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung)",
+      "url": "https://www.voya.com/news/2026/02/voya-financial-announces-fourth-quarter-and-full-year-2025-results",
+      "abgerufen": "2026-12-09"
+    }
   ]
 }

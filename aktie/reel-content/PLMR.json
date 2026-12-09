@@ -1,23 +1,58 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "PLMR",
-  "stand": "2026-12-06",
+  "stand": "2026-12-09",
+  "datenstand": "2026-09-30",
   "hook": "Ein Versicherer, dessen größtes Geschäft das *Erdbeben* ist.",
-  "satz": "Ein kalifornischer Spezialversicherer für Erdbeben, Unwetter, Haftpflicht und Ernten, der große Risiken an Rückversicherer weitergibt.",
+  "satz": "Ein kalifornischer Spezialversicherer für Erdbeben, Unwetter, Haftpflicht, Ernten und Bürgschaften, der große Risiken an Rückversicherer weitergibt.",
   "karte": "Spezialversicherer für Naturgefahren",
   "bausteine": [
-    { "icon": "home", "name": "Erdbeben" },
-    { "icon": "shield", "name": "Haftpflicht" },
-    { "icon": "leaf", "name": "Ernte" }
+    {
+      "icon": "home",
+      "name": "Erdbeben"
+    },
+    {
+      "icon": "shield",
+      "name": "Haftpflicht"
+    },
+    {
+      "icon": "leaf",
+      "name": "Ernte"
+    }
   ],
   "geldquellen": {
     "gj": 2025,
     "items": [
-      { "name": "Erdbeben", "icon": "home", "anteil": 28, "text": "Policen gegen Erdbebenschäden an Häusern und Firmengebäuden. 571,4 Mio. $ Bruttoprämien." },
-      { "name": "Haftpflicht", "icon": "shield", "anteil": 27, "text": "Versicherungen gegen Schadenersatz-Forderungen Dritter. 542,9 Mio. $ Bruttoprämien." },
-      { "name": "Transport & Sachwerte", "icon": "truck", "anteil": 22, "text": "Versicherung von Bauprojekten, Gütern und Gebäuden, auch gegen Stürme. 446,2 Mio. $." },
-      { "name": "Ernte", "icon": "leaf", "anteil": 12, "text": "Ernteversicherung für Landwirte. 247,5 Mio. $ Bruttoprämien." },
-      { "name": "Fronting", "icon": "key", "anteil": 11, "text": "Palomar stellt seine Lizenz für Partner bereit, die das Risiko großteils tragen. 220,2 Mio. $." }
+      {
+        "name": "Erdbeben",
+        "icon": "home",
+        "anteil": 28,
+        "text": "Policen gegen Erdbebenschäden an Häusern und Firmengebäuden. 571,4 Mio. $ Bruttoprämien."
+      },
+      {
+        "name": "Haftpflicht",
+        "icon": "shield",
+        "anteil": 27,
+        "text": "Versicherungen gegen Schadenersatz-Forderungen Dritter. 542,9 Mio. $ Bruttoprämien."
+      },
+      {
+        "name": "Transport & Sachwerte",
+        "icon": "truck",
+        "anteil": 22,
+        "text": "Versicherung von Bauprojekten, Gütern und Gebäuden, auch gegen Stürme. 446,2 Mio. $."
+      },
+      {
+        "name": "Ernte",
+        "icon": "leaf",
+        "anteil": 12,
+        "text": "Ernteversicherung für Landwirte. 247,5 Mio. $ Bruttoprämien."
+      },
+      {
+        "name": "Fronting",
+        "icon": "key",
+        "anteil": 11,
+        "text": "Palomar stellt seine Lizenz für Partner bereit, die das Risiko großteils tragen. 220,2 Mio. $."
+      }
     ]
   },
   "schaetzfrage": {
@@ -27,24 +62,75 @@
     "text": "Dank Rückversicherung höchstens 20,0 Mio. $ je Erdbeben, rund 2,1 % des Eigenkapitals Ende 2025."
   },
   "staerken": [
-    { "icon": "shield", "titel": "Gut rückversichert", "kurz": "Eigenanteil je Beben 20 Mio. $.", "text": "Ein Netz von Rückversicherern übernimmt den Großteil großer Schäden. Pro Erdbeben bleiben höchstens 20,0 Mio. $, pro Hurrikan 11,0 Mio. $ bei Palomar." },
-    { "icon": "pct", "titel": "Profitables Geschäft", "kurz": "Schaden-Kosten-Quote 76,9 %.", "text": "2025 gab Palomar für Schäden und Kosten 76,9 $ je 100 $ verdienter Prämie aus. Der Nettogewinn lag bei 197,1 Mio. $." },
-    { "icon": "up", "titel": "Schnelles Wachstum", "kurz": "Prämien plus 31,5 % in 2025.", "text": "Die Bruttoprämien stiegen 2025 um 31,5 % auf rund 2,03 Mrd. $. Haftpflicht und Ernte machen das Geschäft breiter." }
+    {
+      "icon": "shield",
+      "titel": "Gut rückversichert",
+      "kurz": "Eigenanteil je Beben 20 Mio. $.",
+      "text": "Ein Netz von Rückversicherern übernimmt den Großteil großer Schäden. Laut Jahresbericht 2025 blieben pro Erdbeben höchstens 20,0 Mio. $, pro Hurrikan 11,0 Mio. $ bei Palomar."
+    },
+    {
+      "icon": "pct",
+      "titel": "Profitables Geschäft",
+      "kurz": "Schaden-Kosten-Quote 80,8 %.",
+      "text": "Im dritten Quartal 2026 gab Palomar für Schäden und Kosten 80,8 $ je 100 $ verdienter Prämie aus. Der Nettogewinn lag bei 65,3 Mio. $."
+    },
+    {
+      "icon": "up",
+      "titel": "Schnelles Wachstum",
+      "kurz": "Prämien plus 28,4 % im Q3 2026.",
+      "text": "Die Bruttoprämien stiegen im dritten Quartal 2026 auf 767,0 Mio. $. Ernte wuchs um 89 %, Bürgschaften nach dem Kauf von Gray Surety im Januar 2026 um 228 %."
+    }
   ],
   "risiken": [
-    { "icon": "home", "titel": "Naturkatastrophen", "kurz": "Großschäden können sich häufen.", "text": "Mehrere schwere Beben oder Stürme in kurzer Zeit können den Schutz der Rückversicherung ausreizen und das Ergebnis stark belasten." },
-    { "icon": "down", "titel": "Preisdruck bei Erdbeben", "kurz": "Firmen-Tarife minus 15 %.", "text": "Im vierten Quartal 2025 sanken die Preise für gewerbliche Erdbebenpolicen um 15 %. Mehr Wettbewerber drücken die Prämien." },
-    { "icon": "bank", "titel": "Kosten der Rückversicherung", "kurz": "Schutz muss jedes Jahr neu her.", "text": "Die Rückversicherung wird regelmäßig neu verhandelt. Wird sie teurer oder knapper, bleibt weniger von jeder Prämie übrig." }
+    {
+      "icon": "home",
+      "titel": "Naturkatastrophen",
+      "kurz": "Großschäden können sich häufen.",
+      "text": "Mehrere schwere Beben oder Stürme in kurzer Zeit können den Schutz der Rückversicherung ausreizen und das Ergebnis stark belasten."
+    },
+    {
+      "icon": "down",
+      "titel": "Erdbeben wächst kaum noch",
+      "kurz": "Plus 3,0 % im dritten Quartal 2026.",
+      "text": "Die Erdbeben-Prämien stiegen im dritten Quartal 2026 nur noch auf 154,5 Mio. $. Ende 2025 sanken die Preise für gewerbliche Erdbebenpolicen um 15 %, mehr Wettbewerber drücken sie."
+    },
+    {
+      "icon": "bank",
+      "titel": "Kosten der Rückversicherung",
+      "kurz": "Schutz muss jedes Jahr neu her.",
+      "text": "Die Rückversicherung wird regelmäßig neu verhandelt. Wird sie teurer oder knapper, bleibt weniger von jeder Prämie übrig."
+    }
   ],
   "quiz": {
-    "frage": "Welche Sparte brachte 2025 die meisten Prämien?",
-    "optionen": ["Ernte", "Haftpflicht", "Erdbeben"],
-    "richtig": 2,
-    "text": "Erdbeben brachte 571,4 Mio. $, knapp vor Haftpflicht mit 542,9 Mio. $."
+    "frage": "Welche Sparte brachte im dritten Quartal 2026 die meisten Prämien?",
+    "optionen": [
+      "Ernte",
+      "Haftpflicht",
+      "Erdbeben"
+    ],
+    "richtig": 0,
+    "text": "Ernte brachte 226,7 Mio. $, vor Haftpflicht mit 176,8 Mio. $. Im Gesamtjahr 2025 lag noch Erdbeben vorn."
   },
   "belege": [
-    { "titel": "Palomar Holdings: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung)", "url": "https://finviz.com/news/308108/palomar-holdings-inc-reports-fourth-quarter-full-year-2025-results", "abgerufen": "2026-12-06" },
-    { "titel": "Palomar Holdings: Jahresbericht 2025 (Form 10-K, Rückversicherung)", "url": "https://www.sec.gov/Archives/edgar/data/1761312/000119312526067364/plmr-20251231.htm", "abgerufen": "2026-12-06" },
-    { "titel": "Palomar (PLMR) Q4 2025 Earnings Call Transcript", "url": "https://www.aol.com/articles/palomar-plmr-q4-2025-earnings-184410876.html", "abgerufen": "2026-12-06" }
+    {
+      "titel": "Palomar Holdings: Ergebnisse drittes Quartal 2026 (Pressemitteilung)",
+      "url": "https://finviz.com/news/415966/palomar-holdings-inc-reports-third-quarter-2026-results",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Palomar Holdings: Quartalsbericht Form 10-Q zum 30.09.2026 (SEC)",
+      "url": "https://www.sec.gov/Archives/edgar/data/0001761312/000119312526450504/plmr-20260930.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Palomar Holdings: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung)",
+      "url": "https://finviz.com/news/308108/palomar-holdings-inc-reports-fourth-quarter-full-year-2025-results",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "Palomar Holdings: Jahresbericht 2025 (Form 10-K, Rückversicherung)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1761312/000119312526067364/plmr-20251231.htm",
+      "abgerufen": "2026-12-06"
+    }
   ]
 }

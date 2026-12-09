@@ -1,21 +1,45 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "LEGH",
-  "stand": "2026-12-06",
+  "stand": "2026-12-09",
   "hook": "Der Hausbauer, der auch die *Bank* seiner Kunden ist.",
   "satz": "Legacy Housing baut in drei Fabriken in Texas und Georgia Fertighäuser (Mobile Homes) und finanziert sie Käufern, Händlern und Wohnparks oft selbst.",
   "karte": "Fertighäuser mit eigener Finanzierung",
   "bausteine": [
-    { "icon": "factory", "name": "Fabriken" },
-    { "icon": "home", "name": "Fertighäuser" },
-    { "icon": "bank", "name": "Kredite" }
+    {
+      "icon": "factory",
+      "name": "Fabriken"
+    },
+    {
+      "icon": "home",
+      "name": "Fertighäuser"
+    },
+    {
+      "icon": "bank",
+      "name": "Kredite"
+    }
   ],
   "geldquellen": {
     "gj": 2025,
     "items": [
-      { "name": "Hausverkäufe", "icon": "home", "anteil": 71, "text": "Verkauf der Häuser über Händler, eigene Läden und direkt an Wohnparks: 116,9 Mio. $." },
-      { "name": "Kreditzinsen", "icon": "bank", "anteil": 27, "text": "Zinsen aus Krediten an Hauskäufer, Wohnparks und Händler: 43,7 Mio. $." },
-      { "name": "Sonstiges", "icon": "dots", "anteil": 2, "text": "Unter anderem verfallene Anzahlungen, Mieten, Gebühren und Grundstücksverkäufe." }
+      {
+        "name": "Hausverkäufe",
+        "icon": "home",
+        "anteil": 71,
+        "text": "Verkauf der Häuser über Händler, eigene Läden und direkt an Wohnparks: 116,9 Mio. $."
+      },
+      {
+        "name": "Kreditzinsen",
+        "icon": "bank",
+        "anteil": 27,
+        "text": "Zinsen aus Krediten an Hauskäufer, Wohnparks und Händler: 43,7 Mio. $."
+      },
+      {
+        "name": "Sonstiges",
+        "icon": "dots",
+        "anteil": 2,
+        "text": "Unter anderem verfallene Anzahlungen, Mieten, Gebühren und Grundstücksverkäufe."
+      }
     ]
   },
   "schaetzfrage": {
@@ -25,24 +49,91 @@
     "text": "1.703 statt 2.129 Häuser. Weil die Preise stiegen, sank der Umsatz mit Häusern nur um 9,6 %."
   },
   "staerken": [
-    { "icon": "bank", "titel": "Eigene Finanzierung", "kurz": "Kredite bringen laufende Zinsen.", "text": "Ende 2025 hatte Legacy 203,6 Mio. $ Kredite an Hauskäufer (plus 14 %) und 199,1 Mio. $ an Wohnparks vergeben. Die Zinsen fließen auch, wenn weniger Häuser verkauft werden." },
-    { "icon": "pct", "titel": "Hohe Gewinnmarge", "kurz": "41,8 Mio. $ Gewinn auf 164,6 Mio. $.", "text": "2025 blieb rund ein Viertel des Umsatzes als Gewinn, obwohl der Gewinn um 32 % gegenüber 2024 sank." },
-    { "icon": "dollar", "titel": "Höhere Preise je Haus", "kurz": "68.700 $ je Haus, 13 % mehr.", "text": "Legacy hob 2025 die Preise an, um teurere Materialien auszugleichen. Der Umsatz je verkauftem Haus stieg von 60.800 $ auf 68.700 $." }
+    {
+      "icon": "bank",
+      "titel": "Eigene Finanzierung",
+      "kurz": "Kredite bringen laufende Zinsen.",
+      "text": "Ende 2025 hatte Legacy 203,6 Mio. $ Kredite an Hauskäufer (plus 14 %) und 199,1 Mio. $ an Wohnparks vergeben. Die Zinsen fließen auch, wenn weniger Häuser verkauft werden."
+    },
+    {
+      "icon": "pct",
+      "titel": "Hohe Gewinnmarge",
+      "kurz": "54,5 Mio. $ Gewinn in neun Monaten.",
+      "text": "In den neun Monaten bis Ende September 2026 blieben von 170,4 Mio. $ Umsatz 54,5 Mio. $ Gewinn. Im 3. Quartal verkaufte Legacy 635 Häuser statt 420 ein Jahr zuvor."
+    },
+    {
+      "icon": "dollar",
+      "titel": "Höhere Preise je Haus",
+      "kurz": "68.700 $ je Haus, 13 % mehr.",
+      "text": "Legacy hob 2025 die Preise an, um teurere Materialien auszugleichen. Der Umsatz je verkauftem Haus stieg von 60.800 $ auf 68.700 $."
+    }
   ],
   "risiken": [
-    { "icon": "pct", "titel": "Zinsen und Kreditausfälle", "kurz": "Teure Kredite bremsen Käufer.", "text": "Hohe Zinsen und strengere Kreditvergabe dämpften 2025 die Nachfrage. Wer selbst Kredite vergibt, trägt zudem das Risiko, dass Käufer nicht zahlen." },
-    { "icon": "down", "titel": "Wohnparks halten sich zurück", "kurz": "Verkäufe an Parks minus 30 %.", "text": "Betreiber von Wohnparks kauften 2025 für 16,8 Mio. $ weniger Häuser, wegen hoher Kosten, voller Stellplätze und knapper Finanzierung." },
-    { "icon": "pin", "titel": "Regional gebunden", "kurz": "Vor allem der Süden der USA.", "text": "Die Häuser werden vor allem in 15 Bundesstaaten im Süden der USA verkauft. Eine schwache Wirtschaft dort trifft das ganze Geschäft." }
+    {
+      "icon": "pct",
+      "titel": "Zinsen und Kreditausfälle",
+      "kurz": "Teure Kredite bremsen Käufer.",
+      "text": "Hohe Zinsen und strengere Kreditvergabe dämpften 2025 die Nachfrage. Wer selbst Kredite vergibt, trägt zudem das Risiko, dass Käufer nicht zahlen."
+    },
+    {
+      "icon": "down",
+      "titel": "Großauftrag läuft aus",
+      "kurz": "Händler bestellen verhalten.",
+      "text": "Ein großer Auftrag für Arbeiterunterkünfte trieb 2026 die Verkäufe. Er läuft laut Management aus; Händler bestellen zugleich zurückhaltend und müssen die Lücke füllen."
+    },
+    {
+      "icon": "users",
+      "titel": "Neue Führung",
+      "kurz": "Neuer Finanzchef seit November 2026.",
+      "text": "Nach dem Abgang von Chef, Finanzchef und Justiziar 2025 führt Mitgründer Kenneth Shipley die Firma. Im November 2026 kam Darren McCallon als neuer Finanzchef."
+    }
   ],
   "quiz": {
     "frage": "Wie viele Fabriken betreibt Legacy Housing?",
-    "optionen": ["Eine", "Drei", "Zwölf"],
+    "optionen": [
+      "Eine",
+      "Drei",
+      "Zwölf"
+    ],
     "richtig": 1,
     "text": "Drei: Fort Worth und Commerce in Texas sowie Eatonton in Georgia. Zusammen bauten sie 2025 rund 1.550 Häuser."
   },
   "belege": [
-    { "titel": "Legacy Housing: Jahresbericht 2025 (Form 10-K)", "url": "https://www.sec.gov/Archives/edgar/data/1436208/000110465926027133/legh-20251231x10k.htm", "abgerufen": "2026-12-06" },
-    { "titel": "Legacy Housing Corporation Reports Full Year 2025 Financial Results", "url": "https://investors.legacyhousingcorp.com/news-releases/news-release-details/legacy-housing-corporation-reports-full-year-2025-financial", "abgerufen": "2026-12-06" },
-    { "titel": "WTOP (AP): Legacy Housing: Q4 Earnings Snapshot", "url": "https://wtop.com/news/2026/03/legacy-housing-q4-earnings-snapshot/", "abgerufen": "2026-12-06" }
-  ]
+    {
+      "titel": "Legacy Housing: Jahresbericht 2025 (Form 10-K)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1436208/000110465926027133/legh-20251231x10k.htm",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "Legacy Housing Corporation Reports Full Year 2025 Financial Results",
+      "url": "https://investors.legacyhousingcorp.com/news-releases/news-release-details/legacy-housing-corporation-reports-full-year-2025-financial",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "WTOP (AP): Legacy Housing: Q4 Earnings Snapshot",
+      "url": "https://wtop.com/news/2026/03/legacy-housing-q4-earnings-snapshot/",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "Legacy Housing: Quartalsbericht 10-Q zum 3. Quartal 2026 (Periode bis 30.09.2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1436208/000110465926122664/legh-20260930x10q.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Legacy Housing Corporation Reports Third Quarter 2026 Financial Results (04.11.2026)",
+      "url": "https://finviz.com/news/416213/legacy-housing-corporation-reports-third-quarter-2026-financial-results",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Earnings Whispers: Legacy Housing … Workforce-Housing Surge Is Peaking (05.11.2026)",
+      "url": "https://finviz.com/news/417513/legacy-housing-crushes-estimates-on-record-margins-but-its-workforce-housing-surge-is-peaking",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Legacy Housing Corporation Names Darren McCallon as Chief Financial Officer (10.11.2026)",
+      "url": "https://finviz.com/news/420405/legacy-housing-corporation-names-darren-mccallon-as-chief-financial-officer",
+      "abgerufen": "2026-12-09"
+    }
+  ],
+  "datenstand": "2026-09-30"
 }

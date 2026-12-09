@@ -1,14 +1,24 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "PMI",
-  "stand": "2026-12-07",
+  "stand": "2026-12-09",
+  "datenstand": "2026-09-30",
   "hook": "Diese Firma baut ein komplettes *Kunstherz*, das beide Herzkammern ersetzt.",
   "satz": "Ein Medizintechnik-Unternehmen aus Arizona, dessen Tochter SynCardia ein Kunstherz herstellt, das Patienten bis zur Herztransplantation am Leben hält.",
   "karte": "Hersteller eines Kunstherzens",
   "bausteine": [
-    { "icon": "heart", "name": "Kunstherz" },
-    { "icon": "gear", "name": "Antriebe" },
-    { "icon": "health", "name": "Kliniken" }
+    {
+      "icon": "heart",
+      "name": "Kunstherz"
+    },
+    {
+      "icon": "gear",
+      "name": "Antriebe"
+    },
+    {
+      "icon": "health",
+      "name": "Kliniken"
+    }
   ],
   "schaetzfrage": {
     "frage": "Wie viel Prozent vom Umsatz 2025 kamen aus den USA?",
@@ -17,23 +27,75 @@
     "text": "4,36 von 4,94 Mio. $ Umsatz kamen 2025 aus den USA, also 88 %. Der Rest kam aus Europa."
   },
   "staerken": [
-    { "icon": "star", "titel": "Einziges zugelassenes Modell", "kurz": "In den USA und Kanada.", "text": "Nach Angaben der Firma ist das SynCardia-Kunstherz das einzige vollständige Kunstherz, das in den USA und Kanada regulär eingesetzt werden darf." },
-    { "icon": "health", "titel": "Viel klinische Erfahrung", "kurz": "Über 2.100 Einsätze weltweit.", "text": "Seit der US-Zulassung 2004 wurde das Kunstherz mehr als 2.100 Mal eingepflanzt. Diese Daten sind für Ärzte und Behörden wichtig." },
-    { "icon": "bank", "titel": "Erstattung geregelt", "kurz": "Höchste Vergütungsstufe in den USA.", "text": "Die US-Krankenversicherung Medicare erstattet den Eingriff in der höchsten Fallgruppe DRG 001, je nach Fall etwa 187.000 bis 482.000 $." }
+    {
+      "icon": "star",
+      "titel": "Einziges zugelassenes Modell",
+      "kurz": "In den USA und Kanada.",
+      "text": "Nach Angaben der Firma ist das SynCardia-Kunstherz das einzige vollständige Kunstherz, das in den USA und Kanada regulär eingesetzt werden darf."
+    },
+    {
+      "icon": "health",
+      "titel": "Viel klinische Erfahrung",
+      "kurz": "Über 2.100 Einsätze weltweit.",
+      "text": "Seit der US-Zulassung 2004 wurde das Kunstherz mehr als 2.100 Mal eingepflanzt. Diese Daten sind für Ärzte und Behörden wichtig."
+    },
+    {
+      "icon": "flask",
+      "titel": "Neues Herz in Arbeit",
+      "kurz": "Emperor-Antrieb über 18 Mio. Zyklen.",
+      "text": "Für das voll implantierbare Kunstherz Emperor hat der Antrieb in frühen Dauertests mehr als 18 Mio. Arbeitszyklen geschafft. Zugelassen ist es noch nicht."
+    }
   ],
   "risiken": [
-    { "icon": "down", "titel": "Hohe Verluste", "kurz": "27 Mio. $ Verlust bei 4,9 Mio. $ Umsatz.", "text": "2025 stand einem Umsatz von 4,94 Mio. $ ein Verlust von 27,0 Mio. $ gegenüber. Der Prüfer nennt erhebliche Zweifel an der Fortführung." },
-    { "icon": "wallet", "titel": "Braucht frisches Geld", "kurz": "Finanzierung über Aktien und Kredite.", "text": "Bis das Geschäft Geld abwirft, will die Firma sich über neue Aktien und Kredite finanzieren. Das kann den Anteil bestehender Aktionäre verwässern." },
-    { "icon": "flask", "titel": "Neues Herz in Entwicklung", "kurz": "Emperor ist noch nicht zugelassen.", "text": "Das voll implantierbare Kunstherz Emperor ohne externen Luftantrieb ist noch in Entwicklung. Verzögerungen oder Fehlschläge sind möglich." }
+    {
+      "icon": "down",
+      "titel": "Hohe Verluste",
+      "kurz": "15,5 Mio. $ Verlust in neun Monaten.",
+      "text": "In den neun Monaten bis September 2026 stand einem Umsatz von rund 4,3 Mio. $ ein Verlust von 15,5 Mio. $ gegenüber. Die Firma nennt erhebliche Zweifel an der Fortführung."
+    },
+    {
+      "icon": "wallet",
+      "titel": "Kaum Geld in der Kasse",
+      "kurz": "Rund 67.000 $ Ende September 2026.",
+      "text": "Ende September 2026 lagen nur rund 67.000 $ in der Kasse. Die Firma muss neues Kapital aufnehmen, was bestehende Aktionäre verwässern kann."
+    },
+    {
+      "icon": "cal",
+      "titel": "Schwankende Verkäufe",
+      "kurz": "Im dritten Quartal 2026 kein Herz verkauft.",
+      "text": "Im dritten Quartal 2026 verbuchte die Firma keine Produktverkäufe, der Umsatz fiel auf rund 0,2 Mio. $. Wenige Eingriffe bestimmen das ganze Quartal."
+    }
   ],
   "quiz": {
     "frage": "Womit wird das heutige SynCardia-Kunstherz angetrieben?",
-    "optionen": ["Mit Luftstößen", "Mit Batterie im Brustkorb", "Mit dem eigenen Herz"],
+    "optionen": [
+      "Mit Luftstößen",
+      "Mit Batterie im Brustkorb",
+      "Mit dem eigenen Herz"
+    ],
     "richtig": 0,
     "text": "Ein externer Antrieb pumpt über Schläuche Luftstöße in die künstlichen Kammern. Der tragbare Freedom-Antrieb wiegt rund 6 kg."
   },
   "belege": [
-    { "titel": "Picard Medical: Jahresbericht 2025 (Form 10-K, Umsatz nach Region und Art, Risiken)", "url": "https://www.sec.gov/Archives/edgar/data/2030617/000143774926010133/pmi20251231_10k.htm", "abgerufen": "2026-12-07" },
-    { "titel": "SEC EDGAR: Pflichtmitteilungen von Picard Medical", "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002030617&type=10-K", "abgerufen": "2026-12-07" }
+    {
+      "titel": "Picard Medical: Ergebnisse drittes Quartal 2026 (Pressemitteilung, 16.11.2026)",
+      "url": "https://finviz.com/news/423706/picard-medical-reports-third-quarter-2026-financial-results-gross-profit-positive-for-third-consecutive-quarter-net-loss-narrows-79-to-22-million",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Picard Medical: Aktienzusammenlegung 1 zu 50 für die NYSE-American-Notierung (Pressemitteilung, 22.07.2026)",
+      "url": "https://www.biospace.com/press-releases/picard-medical-announces-reverse-stock-split-following-stockholder-approval-to-support-continued-nyse-american-listing-compliance",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Picard Medical: Führungswechsel (Pressemitteilung, 24.06.2026)",
+      "url": "https://www.biospace.com/press-releases/picard-medical-announces-leadership-transition",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "SEC EDGAR: Quartalsberichte von Picard Medical",
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002030617&type=10-Q",
+      "abgerufen": "2026-12-09"
+    }
   ]
 }

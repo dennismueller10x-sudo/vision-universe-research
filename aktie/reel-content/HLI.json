@@ -1,21 +1,46 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "HLI",
-  "stand": "2026-12-06",
+  "stand": "2026-12-09",
+  "datenstand": "2026-09-30",
   "hook": "Eine Bank ohne Sparbuch, die Firmen in der *Krise* berät.",
   "satz": "Eine Investmentbank, die Unternehmen bei Verkäufen, Übernahmen und Umschuldungen berät und Firmenwerte gutachterlich bewertet.",
   "karte": "Berater für Deals und Krisen",
   "bausteine": [
-    { "icon": "key", "name": "Übernahmen" },
-    { "icon": "shield", "name": "Umschuldung" },
-    { "icon": "scale", "name": "Bewertung" }
+    {
+      "icon": "key",
+      "name": "Übernahmen"
+    },
+    {
+      "icon": "shield",
+      "name": "Umschuldung"
+    },
+    {
+      "icon": "scale",
+      "name": "Bewertung"
+    }
   ],
   "geldquellen": {
     "gj": 2026,
     "items": [
-      { "name": "Corporate Finance", "icon": "key", "anteil": 67, "text": "Beratung bei Firmenkäufen, -verkäufen und Kapitalbeschaffung. 1.744,6 Mio. $ Umsatz, 644 abgeschlossene Deals." },
-      { "name": "Restrukturierung", "icon": "shield", "anteil": 20, "text": "Hilfe für Firmen in Schieflage beim Umbau ihrer Schulden. 528,7 Mio. $ Umsatz, 143 Abschlüsse." },
-      { "name": "Bewertung & Gutachten", "icon": "scale", "anteil": 13, "text": "Gutachten zu Firmenwerten und Fairness von Deals. 344,2 Mio. $ Umsatz." }
+      {
+        "name": "Corporate Finance",
+        "icon": "key",
+        "anteil": 67,
+        "text": "Beratung bei Firmenkäufen, -verkäufen und Kapitalbeschaffung. 1.744,6 Mio. $ Umsatz, 644 abgeschlossene Deals."
+      },
+      {
+        "name": "Restrukturierung",
+        "icon": "shield",
+        "anteil": 20,
+        "text": "Hilfe für Firmen in Schieflage beim Umbau ihrer Schulden. 528,7 Mio. $ Umsatz, 143 Abschlüsse."
+      },
+      {
+        "name": "Bewertung & Gutachten",
+        "icon": "scale",
+        "anteil": 13,
+        "text": "Gutachten zu Firmenwerten und Fairness von Deals. 344,2 Mio. $ Umsatz."
+      }
     ]
   },
   "schaetzfrage": {
@@ -25,25 +50,80 @@
     "text": "1.744,6 von 2.617,5 Mio. $ Umsatz stammten aus der Sparte Corporate Finance, also rund 67 %."
   },
   "staerken": [
-    { "icon": "star", "titel": "Viele Deals im Jahr", "kurz": "Laut LSEG Nr. 1 nach Deal-Anzahl.", "text": "Nach eigenen Angaben führte LSEG Houlihan Lokey 2025 als Nummer 1 bei der Zahl der weltweiten Übernahme-Mandate, mit 458 Deals." },
-    { "icon": "shield", "titel": "Stark in der Krise", "kurz": "Viele Mandate bei Umschuldungen.", "text": "Bei Restrukturierungen nennt die Firma für 2025 83 Mandate weltweit, deutlich mehr als PJT Partners oder Lazard. Das Geschäft läuft oft gerade, wenn Firmen in Not sind." },
-    { "icon": "loop", "titel": "Drei Standbeine", "kurz": "Boom- und Krisengeschäft zugleich.", "text": "Übernahmen laufen eher in guten Zeiten, Umschuldungen eher in schlechten, Gutachten fast immer. Das glättet die Einnahmen über den Zyklus." }
+    {
+      "icon": "star",
+      "titel": "Viele Deals im Jahr",
+      "kurz": "Laut LSEG Nr. 1 nach Deal-Anzahl.",
+      "text": "Nach eigenen Angaben führte LSEG Houlihan Lokey 2025 als Nummer 1 bei der Zahl der weltweiten Übernahme-Mandate, mit 458 Deals."
+    },
+    {
+      "icon": "shield",
+      "titel": "Stark in der Krise",
+      "kurz": "Viele Mandate bei Umschuldungen.",
+      "text": "Bei Restrukturierungen nennt die Firma für 2025 83 Mandate weltweit, deutlich mehr als PJT Partners oder Lazard. Das Geschäft läuft oft gerade, wenn Firmen in Not sind."
+    },
+    {
+      "icon": "loop",
+      "titel": "Drei Standbeine",
+      "kurz": "Boom- und Krisengeschäft zugleich.",
+      "text": "Übernahmen laufen eher in guten Zeiten, Umschuldungen eher in schlechten, Gutachten fast immer. Das glättet die Einnahmen über den Zyklus."
+    }
   ],
   "risiken": [
-    { "icon": "chart", "titel": "Abhängig vom Deal-Markt", "kurz": "Weniger Übernahmen, weniger Gebühren.", "text": "Das Management nannte geopolitische Unsicherheit und Turbulenzen bei Softwarefirmen als Bremse für das Wachstum in Corporate Finance im vierten Quartal." },
-    { "icon": "clock", "titel": "Erfolgshonorare schwanken", "kurz": "Ein später Abschluss fehlt im Quartal.", "text": "Im vierten Quartal sank der Umsatz mit Restrukturierungen um 33 %, weil sich zwei größere Abschlüsse über das Quartalsende hinaus verschoben." },
-    { "icon": "users", "titel": "Geschäft hängt an Menschen", "kurz": "Rund 350 Managing Directors tragen es.", "text": "Mandate kommen über Kontakte erfahrener Berater. Wechseln wichtige Managing Directors zur Konkurrenz, können Kunden mitgehen." }
+    {
+      "icon": "chart",
+      "titel": "Abhängig vom Deal-Markt",
+      "kurz": "Weniger Übernahmen, weniger Gebühren.",
+      "text": "In den sechs Monaten bis 30.09.2026 sank der Umsatz auf 1.203 Mio. $ nach 1.265 Mio. $. Im zweiten Quartal stieg er wieder auf 692 Mio. $ nach 660 Mio. $."
+    },
+    {
+      "icon": "clock",
+      "titel": "Erfolgshonorare schwanken",
+      "kurz": "Weniger Abschlüsse, weniger Honorar.",
+      "text": "Im Halbjahr bis 30.09.2026 schloss die Firma 50 Restrukturierungen ab, nach 72 im Vorjahr. Der Umsatz der Sparte sank von 262 auf 237 Mio. $."
+    },
+    {
+      "icon": "users",
+      "titel": "Geschäft hängt an Menschen",
+      "kurz": "370 Managing Directors tragen es.",
+      "text": "Mandate kommen über Kontakte erfahrener Berater, Ende September 2026 waren es 370 Managing Directors. Wechseln wichtige Leute zur Konkurrenz, können Kunden mitgehen."
+    }
   ],
   "quiz": {
     "frage": "Womit verdient Houlihan Lokey sein Geld?",
-    "optionen": ["Zinsen auf Kredite", "Beraterhonorare", "Handel mit Aktien"],
+    "optionen": [
+      "Zinsen auf Kredite",
+      "Beraterhonorare",
+      "Handel mit Aktien"
+    ],
     "richtig": 1,
     "text": "Houlihan Lokey vergibt keine Kredite, sondern bekommt Honorare für Beratung bei Deals, Umschuldungen und Bewertungen."
   },
   "belege": [
-    { "titel": "Houlihan Lokey: Ergebnisse Geschäftsjahr und viertes Quartal 2026 (Form 8-K, Exhibit 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/0001302215/000130221526000014/q4fy26-ex991.htm", "abgerufen": "2026-12-06" },
-    { "titel": "Houlihan Lokey Reports Fiscal Year and Fourth Quarter 2026 Financial Results (Investor Relations)", "url": "https://investors.hl.com/news/press-and-earnings-releases/news-details/2026/Houlihan-Lokey-Reports-Fiscal-Year-and-Fourth-Quarter-2026-Financial-Results/default.aspx", "abgerufen": "2026-12-06" },
-    { "titel": "Houlihan Lokey: Ranglisten M&A und Restrukturierung (LSEG-Daten)", "url": "https://hl.com/different", "abgerufen": "2026-12-06" },
-    { "titel": "Houlihan Lokey Q4 Earnings Call Highlights (Barchart)", "url": "https://www.barchart.com/story/news/1859665/houlihan-lokey-q4-earnings-call-highlights", "abgerufen": "2026-12-06" }
+    {
+      "titel": "Houlihan Lokey: Quartalsbericht Form 10-Q bis 30.09.2026 (SEC, Filing-Index)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1302215/000130221526000074/",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Houlihan Lokey Reports Second Quarter Fiscal 2027 Financial Results (Investor Relations)",
+      "url": "https://investors.hl.com/news/press-and-earnings-releases/news-details/2026/Houlihan-Lokey-Reports-Second-Quarter-Fiscal-2027-Financial-Results/default.aspx",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Houlihan Lokey: Ergebnisse Geschäftsjahr und viertes Quartal 2026 (Form 8-K, Exhibit 99.1)",
+      "url": "https://www.sec.gov/Archives/edgar/data/0001302215/000130221526000014/q4fy26-ex991.htm",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "Houlihan Lokey Reports Fiscal Year and Fourth Quarter 2026 Financial Results (Investor Relations)",
+      "url": "https://investors.hl.com/news/press-and-earnings-releases/news-details/2026/Houlihan-Lokey-Reports-Fiscal-Year-and-Fourth-Quarter-2026-Financial-Results/default.aspx",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "Houlihan Lokey: Ranglisten M&A und Restrukturierung (LSEG-Daten)",
+      "url": "https://hl.com/different",
+      "abgerufen": "2026-12-06"
+    }
   ]
 }

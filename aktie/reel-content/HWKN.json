@@ -1,34 +1,96 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "HWKN",
-  "stand": "2026-12-06",
+  "stand": "2026-12-09",
   "hook": "Der Fahrer, der die Chemie bringt, prüft gleich das *Trinkwasser* mit.",
   "satz": "Ein US-Chemiehändler, der Wasserwerke, Lebensmittelhersteller und Fabriken mit gemischten und abgefüllten Chemikalien und Zutaten beliefert.",
   "karte": "Chemie für Wasser und Lebensmittel",
   "bausteine": [
-    { "icon": "drop", "name": "Wasser" },
-    { "icon": "food", "name": "Zutaten" },
-    { "icon": "factory", "name": "Industrie" }
+    {
+      "icon": "drop",
+      "name": "Wasser"
+    },
+    {
+      "icon": "food",
+      "name": "Zutaten"
+    },
+    {
+      "icon": "factory",
+      "name": "Industrie"
+    }
   ],
   "segmente": {
     "gj": 2026,
     "einheit": "Mio. $",
     "items": [
-      { "name": "Wasseraufbereitung", "icon": "drop", "umsatz": 543.3, "gewinn": 68.1, "text": "Chemikalien und Anlagen für Trinkwasser, Abwasser und Schwimmbäder. 543,3 Mio. $ Umsatz, 68,1 Mio. $ Gewinn." },
-      { "name": "Lebensmittel, Gesundh.", "icon": "food", "umsatz": 320.7, "gewinn": 34.4, "text": "Vitamine, Mineralien, Salze und Zutaten für Nahrung, Pharma und Landwirtschaft. 320,7 Mio. $ Umsatz." },
-      { "name": "Industrie", "icon": "factory", "umsatz": 219.7, "gewinn": 18.9, "text": "Säuren und Laugen in großen Mengen für Fabriken und Elektronik. 219,7 Mio. $ Umsatz, 18,9 Mio. $ Gewinn." }
+      {
+        "name": "Wasseraufbereitung",
+        "icon": "drop",
+        "umsatz": 543.3,
+        "gewinn": 68.1,
+        "text": "Chemikalien und Anlagen für Trinkwasser, Abwasser und Schwimmbäder. 543,3 Mio. $ Umsatz, 68,1 Mio. $ Gewinn."
+      },
+      {
+        "name": "Lebensmittel, Gesundh.",
+        "icon": "food",
+        "umsatz": 320.7,
+        "gewinn": 34.4,
+        "text": "Vitamine, Mineralien, Salze und Zutaten für Nahrung, Pharma und Landwirtschaft. 320,7 Mio. $ Umsatz."
+      },
+      {
+        "name": "Industrie",
+        "icon": "factory",
+        "umsatz": 219.7,
+        "gewinn": 18.9,
+        "text": "Säuren und Laugen in großen Mengen für Fabriken und Elektronik. 219,7 Mio. $ Umsatz, 18,9 Mio. $ Gewinn."
+      }
     ]
   },
   "geldquellen": {
     "gj": 2026,
     "items": [
-      { "name": "Gemischt und abgefüllt", "icon": "box", "anteil": 61, "text": "Selbst hergestellte, gemischte oder umgefüllte Produkte für Wasser und Industrie." },
-      { "name": "Ernährung", "icon": "health", "anteil": 13, "text": "Vitamine, Mineralien und Zutaten für Nahrungsergänzungsmittel." },
-      { "name": "Lebensmittel", "icon": "food", "anteil": 9, "text": "Zutaten und Salze für Lebensmittelhersteller." },
-      { "name": "Großmengen", "icon": "truck", "anteil": 9, "text": "Chemikalien, die unverändert in großen Mengen weiterverkauft werden." },
-      { "name": "Landwirtschaft", "icon": "leaf", "anteil": 5, "text": "Dünger und Zusätze für landwirtschaftliche Kunden." },
-      { "name": "Pharma", "icon": "flask", "anteil": 3, "text": "Hilfsstoffe und Salze in Arzneiqualität." },
-      { "name": "Sonstiges", "icon": "dots", "anteil": 1, "text": "Übrige Erlöse aller drei Sparten." }
+      {
+        "name": "Gemischt und abgefüllt",
+        "icon": "box",
+        "anteil": 61,
+        "text": "Selbst hergestellte, gemischte oder umgefüllte Produkte für Wasser und Industrie."
+      },
+      {
+        "name": "Ernährung",
+        "icon": "health",
+        "anteil": 13,
+        "text": "Vitamine, Mineralien und Zutaten für Nahrungsergänzungsmittel."
+      },
+      {
+        "name": "Lebensmittel",
+        "icon": "food",
+        "anteil": 9,
+        "text": "Zutaten und Salze für Lebensmittelhersteller."
+      },
+      {
+        "name": "Großmengen",
+        "icon": "truck",
+        "anteil": 9,
+        "text": "Chemikalien, die unverändert in großen Mengen weiterverkauft werden."
+      },
+      {
+        "name": "Landwirtschaft",
+        "icon": "leaf",
+        "anteil": 5,
+        "text": "Dünger und Zusätze für landwirtschaftliche Kunden."
+      },
+      {
+        "name": "Pharma",
+        "icon": "flask",
+        "anteil": 3,
+        "text": "Hilfsstoffe und Salze in Arzneiqualität."
+      },
+      {
+        "name": "Sonstiges",
+        "icon": "dots",
+        "anteil": 1,
+        "text": "Übrige Erlöse aller drei Sparten."
+      }
     ]
   },
   "schaetzfrage": {
@@ -38,23 +100,71 @@
     "text": "68,1 von 121,3 Mio. $ operativem Gewinn kamen im Geschäftsjahr 2026 aus der Wasseraufbereitung, also 56 %."
   },
   "staerken": [
-    { "icon": "truck", "titel": "Eigene Lieferrouten", "kurz": "Fahrer sind auch Techniker.", "text": "Die Wasser-Sparte beliefert Kunden aus 53 Lagern in 28 US-Bundesstaaten. Die Fahrer beraten, liefern und prüfen vor Ort die Wasseraufbereitung." },
-    { "icon": "users", "titel": "Viele kleine Kunden", "kurz": "Kein Kunde über 10 % vom Umsatz.", "text": "In den Geschäftsjahren 2024 bis 2026 brachte kein einzelner Kunde 10 % oder mehr des Umsatzes." },
-    { "icon": "up", "titel": "Wachstum durch Zukäufe", "kurz": "Sechs Übernahmen in einem Jahr.", "text": "Die Wasser-Sparte wuchs im Geschäftsjahr 2026 um 22 %, auch durch Zukäufe wie WaterSurplus für rund 150 Mio. $. Der Konzernumsatz überstieg erstmals 1 Mrd. $." }
+    {
+      "icon": "truck",
+      "titel": "Eigene Lieferrouten",
+      "kurz": "Fahrer sind auch Techniker.",
+      "text": "Die Wasser-Sparte beliefert Kunden aus 53 Lagern in 28 US-Bundesstaaten. Die Fahrer beraten, liefern und prüfen vor Ort die Wasseraufbereitung."
+    },
+    {
+      "icon": "users",
+      "titel": "Viele kleine Kunden",
+      "kurz": "Kein Kunde über 10 % vom Umsatz.",
+      "text": "In den Geschäftsjahren 2024 bis 2026 brachte kein einzelner Kunde 10 % oder mehr des Umsatzes."
+    },
+    {
+      "icon": "up",
+      "titel": "Wachstum durch Zukäufe",
+      "kurz": "Umsatz im 1. Halbjahr plus 10 %.",
+      "text": "Im ersten Halbjahr des Geschäftsjahrs 2027 (bis 27.09.2026) stieg der Umsatz auf 629,5 Mio. $, nach 573,7 Mio. $. Neu kamen Dave Symonds & Associates und Eagle Labs hinzu."
+    }
   ],
   "risiken": [
-    { "icon": "chart", "titel": "Schwankende Rohstoffpreise", "kurz": "Chemiepreise steigen und fallen.", "text": "Einkaufspreise für Grundchemikalien folgen dem Markt mit Verzögerung. Fallen die Preise, kann teurer eingekaufter Lagerbestand den Gewinn drücken." },
-    { "icon": "shield", "titel": "Gefährliche Stoffe", "kurz": "Unfälle, Brände, strenge Auflagen.", "text": "Lagern, Mischen und Transportieren von Chemikalien birgt Risiken wie Explosionen oder Lecks und unterliegt vielen Umwelt- und Sicherheitsvorschriften." },
-    { "icon": "bank", "titel": "Mehr Schulden für Zukäufe", "kurz": "Zinskosten mehr als verdoppelt.", "text": "Um Übernahmen zu bezahlen, nahm Hawkins netto 95 Mio. $ neue Kredite auf. Die Zinskosten stiegen von 5,4 auf 13,5 Mio. $." }
+    {
+      "icon": "chart",
+      "titel": "Schwankende Rohstoffpreise",
+      "kurz": "Chemiepreise steigen und fallen.",
+      "text": "Einkaufspreise für Grundchemikalien folgen dem Markt mit Verzögerung. Fallen die Preise, kann teurer eingekaufter Lagerbestand den Gewinn drücken."
+    },
+    {
+      "icon": "shield",
+      "titel": "Gefährliche Stoffe",
+      "kurz": "Unfälle, Brände, strenge Auflagen.",
+      "text": "Lagern, Mischen und Transportieren von Chemikalien birgt Risiken wie Explosionen oder Lecks und unterliegt vielen Umwelt- und Sicherheitsvorschriften."
+    },
+    {
+      "icon": "bank",
+      "titel": "Schulden für Zukäufe",
+      "kurz": "229 Mio. $ Schulden im September.",
+      "text": "Übernahmen wurden auch mit Krediten bezahlt. Ende September 2026 lagen die Schulden bei 229,0 Mio. $, nach 244,0 Mio. $ Ende März; steigende Zinsen würden die Kosten erhöhen."
+    }
   ],
   "quiz": {
     "frage": "Wann verkauft die Wasser-Sparte am meisten?",
-    "optionen": ["Im Winter", "Von April bis September", "Gleichmäßig übers Jahr"],
+    "optionen": [
+      "Im Winter",
+      "Von April bis September",
+      "Gleichmäßig übers Jahr"
+    ],
     "richtig": 1,
     "text": "Wasserwerke und Schwimmbäder brauchen im Sommerhalbjahr mehr Chemikalien, deshalb ist das Geschäft saisonal."
   },
   "belege": [
-    { "titel": "Hawkins: Jahresbericht Geschäftsjahr 2026 (Form 10-K, Sparten, Umsatzarten, Risiken)", "url": "https://www.sec.gov/Archives/edgar/data/46250/000004625026000018/hwkn-20260329.htm", "abgerufen": "2026-12-06" },
-    { "titel": "Hawkins: Ergebnisse viertes Quartal und Geschäftsjahr 2026 (Pressemitteilung)", "url": "https://www.sec.gov/Archives/edgar/data/46250/000004625026000017/hwknex9912026-q4.htm", "abgerufen": "2026-12-06" }
-  ]
+    {
+      "titel": "Hawkins: Jahresbericht Geschäftsjahr 2026 (Form 10-K, Sparten, Umsatzarten, Risiken)",
+      "url": "https://www.sec.gov/Archives/edgar/data/46250/000004625026000018/hwkn-20260329.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Hawkins, Inc. Reports Second Quarter Fiscal 2027 Results (Pressemitteilung, 26.10.2026)",
+      "url": "https://finviz.com/news/408090/hawkins-inc-reports-second-quarter-fiscal-2027-results",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Hawkins: Ergebnisse viertes Quartal und Geschäftsjahr 2026 (Pressemitteilung)",
+      "url": "https://www.sec.gov/Archives/edgar/data/46250/000004625026000017/hwknex9912026-q4.htm",
+      "abgerufen": "2026-12-09"
+    }
+  ],
+  "datenstand": "2026-09-27"
 }

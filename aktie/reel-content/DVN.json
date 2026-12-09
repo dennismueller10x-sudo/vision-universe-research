@@ -1,21 +1,46 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "DVN",
-  "stand": "2026-12-06",
+  "stand": "2026-12-09",
+  "datenstand": "2026-09-30",
   "hook": "Fast ein Drittel vom Umsatz ist *Handel*, nicht eigene Förderung.",
-  "satz": "Devon Energy fördert Öl, Erdgas und Flüssiggase in mehreren Gebieten der USA, vor allem im Delaware-Becken in Texas und New Mexico.",
+  "satz": "Devon Energy fördert Öl, Erdgas und Flüssiggase in den USA. Im Mai 2026 übernahm Devon den Förderer Coterra Energy und wurde damit fast doppelt so groß.",
   "karte": "Öl- und Gasförderer in den USA",
   "bausteine": [
-    { "icon": "drop", "name": "Ölförderung" },
-    { "icon": "bolt", "name": "Erdgas" },
-    { "icon": "truck", "name": "Vermarktung" }
+    {
+      "icon": "drop",
+      "name": "Ölförderung"
+    },
+    {
+      "icon": "bolt",
+      "name": "Erdgas"
+    },
+    {
+      "icon": "truck",
+      "name": "Vermarktung"
+    }
   ],
   "geldquellen": {
     "gj": 2025,
     "items": [
-      { "name": "Eigenes Öl und Gas", "icon": "drop", "anteil": 65, "text": "Verkauf von selbst gefördertem Öl, Erdgas und Flüssiggasen. 11,22 Mrd. $ Umsatz." },
-      { "name": "Vermarktung, Transport", "icon": "truck", "anteil": 32, "text": "Handel mit Öl und Gas sowie Einnahmen aus Leitungen. 5,56 Mrd. $ Umsatz." },
-      { "name": "Preisabsicherung", "icon": "shield", "anteil": 2, "text": "Ergebnis aus Geschäften, die Öl- und Gaspreise im Voraus festschreiben. 0,40 Mrd. $." }
+      {
+        "name": "Eigenes Öl und Gas",
+        "icon": "drop",
+        "anteil": 65,
+        "text": "Verkauf von selbst gefördertem Öl, Erdgas und Flüssiggasen. 11,22 Mrd. $ Umsatz."
+      },
+      {
+        "name": "Vermarktung, Transport",
+        "icon": "truck",
+        "anteil": 32,
+        "text": "Handel mit Öl und Gas sowie Einnahmen aus Leitungen. 5,56 Mrd. $ Umsatz."
+      },
+      {
+        "name": "Preisabsicherung",
+        "icon": "shield",
+        "anteil": 2,
+        "text": "Ergebnis aus Geschäften, die Öl- und Gaspreise im Voraus festschreiben. 0,40 Mrd. $."
+      }
     ]
   },
   "schaetzfrage": {
@@ -25,23 +50,85 @@
     "text": "493 von 840 Tausend Fass Öläquivalent pro Tag kamen 2025 aus dem Delaware-Becken, rund 59 %."
   },
   "staerken": [
-    { "icon": "pin", "titel": "Mehrere Fördergebiete", "kurz": "Delaware, Rockies, Eagle Ford, Anadarko.", "text": "Devon fördert in vier Regionen der USA. Das verteilt Risiken wie Leitungsengpässe oder regionale Preisabschläge auf mehrere Gebiete." },
-    { "icon": "box", "titel": "Drei Rohstoffe", "kurz": "Öl, Erdgas und Flüssiggase.", "text": "2025 förderte Devon pro Tag 389 Tausend Fass Öl, 221 Tausend Fass Flüssiggase und 1,38 Mrd. Kubikfuß Erdgas. Öl bringt davon den höchsten Preis." },
-    { "icon": "up", "titel": "Umsatz gestiegen", "kurz": "17,2 nach 15,9 Mrd. $.", "text": "Der Umsatz stieg 2025 von 15,94 auf 17,19 Mrd. $. Die Förderung lag im Schnitt bei 840 Tausend Fass Öläquivalent pro Tag." }
+    {
+      "icon": "pin",
+      "titel": "Mehrere Fördergebiete",
+      "kurz": "Permian, Marcellus, Anadarko, Rockies.",
+      "text": "Mit Coterra kam 2026 Erdgas aus dem Marcellus-Gebiet dazu. Die Förderung im Eagle Ford soll für 4,2 Mrd. $ an Crescent Energy gehen, Abschluss laut Devon Anfang 2027."
+    },
+    {
+      "icon": "box",
+      "titel": "Drei Rohstoffe",
+      "kurz": "Öl, Erdgas und Flüssiggase.",
+      "text": "2025 förderte Devon pro Tag 389 Tausend Fass Öl, 221 Tausend Fass Flüssiggase und 1,38 Mrd. Kubikfuß Erdgas. Öl bringt davon den höchsten Preis."
+    },
+    {
+      "icon": "up",
+      "titel": "Förderung fast verdoppelt",
+      "kurz": "Q3 2026: 1,67 Mio. Fass pro Tag.",
+      "text": "Im Quartal bis 30.09.2026 förderte Devon 1,668 Mio. Fass Öläquivalent pro Tag, 2025 waren es im Schnitt 840 Tausend. Grund ist die Übernahme von Coterra im Mai 2026."
+    }
   ],
   "risiken": [
-    { "icon": "down", "titel": "Abhängig von Rohstoffpreisen", "kurz": "Öl- und Gaspreis bestimmen den Gewinn.", "text": "Im Delaware-Becken erzielte Devon 2025 nur 1,54 $ je Tausend Kubikfuß Erdgas, in den Rockies 0,22 $. Solche Preise kann das Unternehmen nicht beeinflussen." },
-    { "icon": "pin", "titel": "Schwerpunkt Delaware-Becken", "kurz": "Rund 59 % der Förderung.", "text": "Mehr als die Hälfte der Förderung kommt aus einem Gebiet. Probleme dort, etwa fehlende Pipelines für Erdgas, treffen einen großen Teil des Geschäfts." },
-    { "icon": "scale", "titel": "Auflagen für Bohrungen", "kurz": "Teils auf staatlichem Land.", "text": "Ein Teil der Flächen liegt auf Land der US-Bundesregierung. Änderungen bei Genehmigungen, Abgaben oder Umweltregeln können Bohrungen verteuern oder verzögern." }
+    {
+      "icon": "down",
+      "titel": "Abhängig von Rohstoffpreisen",
+      "kurz": "Öl- und Gaspreis bestimmen den Gewinn.",
+      "text": "Im Delaware-Becken erzielte Devon 2025 nur 1,54 $ je Tausend Kubikfuß Erdgas, in den Rockies 0,22 $. Solche Preise kann das Unternehmen nicht beeinflussen."
+    },
+    {
+      "icon": "gear",
+      "titel": "Großer Umbau",
+      "kurz": "Fusion, Verkauf und neue Führung.",
+      "text": "Devon muss Coterra eingliedern und hat das Eagle-Ford-Geschäft zum Verkauf vereinbart. Der Firmensitz zog nach Houston, Vorstand und Aufsichtsgremium wurden neu besetzt."
+    },
+    {
+      "icon": "scale",
+      "titel": "Auflagen für Bohrungen",
+      "kurz": "Teils auf staatlichem Land.",
+      "text": "Ein Teil der Flächen liegt auf Land der US-Bundesregierung. Änderungen bei Genehmigungen, Abgaben oder Umweltregeln können Bohrungen verteuern oder verzögern."
+    }
   ],
   "quiz": {
-    "frage": "Aus welchem Gebiet kommt der größte Teil der Förderung?",
-    "optionen": ["Eagle Ford", "Delaware-Becken", "Anadarko-Becken"],
+    "frage": "Aus welchem Gebiet kam 2025 der größte Teil der Förderung?",
+    "optionen": [
+      "Eagle Ford",
+      "Delaware-Becken",
+      "Anadarko-Becken"
+    ],
     "richtig": 1,
-    "text": "Das Delaware-Becken lieferte 2025 rund 59 % der Förderung von Devon."
+    "text": "Das Delaware-Becken lieferte 2025 rund 59 % der Förderung von Devon, vor der Übernahme von Coterra."
   },
   "belege": [
-    { "titel": "Devon Energy: Ergänzende Tabellen viertes Quartal und Gesamtjahr 2025 (Umsatz, Förderung, Preise)", "url": "https://s2.q4cdn.com/462548525/files/doc_financials/quarterly/2025/q4/Q4-2025-DVN-Supplemental-Tables.pdf", "abgerufen": "2026-12-06" },
-    { "titel": "Devon Energy: Jahresbericht 2025 (Form 10-K)", "url": "https://s2.q4cdn.com/462548525/files/doc_financials/quarterly/2025/q4/Q4-2025-DVN-10-K.pdf", "abgerufen": "2026-12-06" }
+    {
+      "titel": "Devon Energy: Ergänzende Tabellen viertes Quartal und Gesamtjahr 2025 (Umsatz, Förderung, Preise)",
+      "url": "https://s2.q4cdn.com/462548525/files/doc_financials/quarterly/2025/q4/Q4-2025-DVN-Supplemental-Tables.pdf",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Devon Energy: Jahresbericht 2025 (Form 10-K)",
+      "url": "https://s2.q4cdn.com/462548525/files/doc_financials/quarterly/2025/q4/Q4-2025-DVN-10-K.pdf",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Devon Energy: Quartalsbericht (Form 10-Q) bis 30.09.2026",
+      "url": "https://www.sec.gov/Archives/edgar/data/1090012/000119312526451216/dvn-20260930.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Devon Energy: Ergebnisse drittes Quartal 2026 (Mitteilung, Form 8-K vom 05.11.2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1090012/000119312526449884/d120646dex991.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Devon Energy: Form 8-K vom 07.05.2026 (Abschluss der Fusion mit Coterra Energy)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1090012/000119312526211971/d799973d8k.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Devon Energy: Form 8-K vom 08.10.2026 (Verkauf von Eagle-Ford-Flächen an Crescent)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1090012/000119312526417944/d141547d8k.htm",
+      "abgerufen": "2026-12-09"
+    }
   ]
 }

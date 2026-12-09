@@ -1,23 +1,58 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "CLF",
-  "stand": "2026-12-06",
+  "stand": "2026-12-09",
+  "datenstand": "2026-09-30",
   "hook": "Mehr als jeder vierte Stahl-Dollar kommt direkt von *Autobauern*.",
   "satz": "Ein Stahlkonzern aus Ohio, der Eisenerz abbaut und daraus in den USA und Kanada Flachstahl für Autos, Bau und Industrie walzt.",
   "karte": "Stahl vom Erz bis zum Blech",
   "bausteine": [
-    { "icon": "drop", "name": "Eisenerz" },
-    { "icon": "factory", "name": "Stahlwerke" },
-    { "icon": "car", "name": "Autostahl" }
+    {
+      "icon": "drop",
+      "name": "Eisenerz"
+    },
+    {
+      "icon": "factory",
+      "name": "Stahlwerke"
+    },
+    {
+      "icon": "car",
+      "name": "Autostahl"
+    }
   ],
   "geldquellen": {
     "gj": 2025,
     "items": [
-      { "name": "Infrastruktur, Industrie", "icon": "building", "anteil": 29, "text": "Stahl für Bauprojekte, Maschinen und Anlagen. Rund 5,4 Mrd. $ Umsatz." },
-      { "name": "Händler, Verarbeiter", "icon": "truck", "anteil": 28, "text": "Stahlhändler und Betriebe, die Bleche weiterverarbeiten. Rund 5,2 Mrd. $ Umsatz." },
-      { "name": "Autobauer", "icon": "car", "anteil": 27, "text": "Direkte Lieferungen an Autohersteller, vor allem beschichtete Bleche. Rund 5,0 Mrd. $ Umsatz." },
-      { "name": "Andere Stahlwerke", "icon": "factory", "anteil": 12, "text": "Vorprodukte wie Brammen für andere Stahlhersteller. Rund 2,3 Mrd. $ Umsatz." },
-      { "name": "Sonstiges", "icon": "dots", "anteil": 4, "text": "Übrige Geschäfte außerhalb der Stahlsparte, zusammen rund 0,7 Mrd. $." }
+      {
+        "name": "Infrastruktur, Industrie",
+        "icon": "building",
+        "anteil": 29,
+        "text": "Stahl für Bauprojekte, Maschinen und Anlagen. Rund 5,4 Mrd. $ Umsatz."
+      },
+      {
+        "name": "Händler, Verarbeiter",
+        "icon": "truck",
+        "anteil": 28,
+        "text": "Stahlhändler und Betriebe, die Bleche weiterverarbeiten. Rund 5,2 Mrd. $ Umsatz."
+      },
+      {
+        "name": "Autobauer",
+        "icon": "car",
+        "anteil": 27,
+        "text": "Direkte Lieferungen an Autohersteller, vor allem beschichtete Bleche. Rund 5,0 Mrd. $ Umsatz."
+      },
+      {
+        "name": "Andere Stahlwerke",
+        "icon": "factory",
+        "anteil": 12,
+        "text": "Vorprodukte wie Brammen für andere Stahlhersteller. Rund 2,3 Mrd. $ Umsatz."
+      },
+      {
+        "name": "Sonstiges",
+        "icon": "dots",
+        "anteil": 4,
+        "text": "Übrige Geschäfte außerhalb der Stahlsparte, zusammen rund 0,7 Mrd. $."
+      }
     ]
   },
   "schaetzfrage": {
@@ -27,23 +62,75 @@
     "text": "Rund 5,0 von 18,0 Mrd. $ Stahlumsatz kamen 2025 direkt von Autoherstellern: 28 %."
   },
   "staerken": [
-    { "icon": "drop", "titel": "Eigenes Eisenerz", "kurz": "Rohstoff aus eigenen Minen.", "text": "Cliffs baut Eisenerz selbst ab und macht daraus Stahl. Damit hängt der Konzern weniger von zugekauftem Rohstoff ab." },
-    { "icon": "car", "titel": "Großer Autolieferant", "kurz": "28 % vom Stahlumsatz.", "text": "Rund 5,0 Mrd. $ Umsatz kamen 2025 direkt von Autoherstellern. Mit den großen Autokunden bestehen mehrjährige Verträge." },
-    { "icon": "shield", "titel": "Schutz durch Zölle", "kurz": "Importstahl wird verteuert.", "text": "US-Zölle nach Section 232 verteuern eingeführten Stahl. Das Management nennt das Handelsumfeld deshalb günstig für heimische Hersteller." }
+    {
+      "icon": "drop",
+      "titel": "Eigenes Eisenerz",
+      "kurz": "Rohstoff aus eigenen Minen.",
+      "text": "Cliffs baut Eisenerz selbst ab und macht daraus Stahl. Damit hängt der Konzern weniger von zugekauftem Rohstoff ab."
+    },
+    {
+      "icon": "up",
+      "titel": "Gewinn im dritten Quartal 2026",
+      "kurz": "152 Mio. $ statt Verlust.",
+      "text": "Im dritten Quartal 2026 verdiente Cliffs 152 Mio. $ nach 251 Mio. $ Verlust im Vorjahresquartal. Das bereinigte EBITDA stieg auf 612 Mio. $."
+    },
+    {
+      "icon": "shield",
+      "titel": "Schutz durch Zölle",
+      "kurz": "Importstahl wird verteuert.",
+      "text": "US-Zölle nach Section 232 verteuern eingeführten Stahl. Das Management nennt das Handelsumfeld deshalb günstig für heimische Hersteller."
+    }
   ],
   "risiken": [
-    { "icon": "down", "titel": "Verlust im Jahr 2025", "kurz": "1,4 Mrd. $ Nettoverlust.", "text": "Bei 18,6 Mrd. $ Umsatz stand 2025 ein Nettoverlust von 1,4 Mrd. $. Das bereinigte EBITDA fiel auf 37 Mio. $ nach 773 Mio. $ im Vorjahr." },
-    { "icon": "car", "titel": "Abhängig von Autoproduktion", "kurz": "Schwache Werke, weniger Stahl.", "text": "Der Chef nannte die das ganze Jahr schwache Autoproduktion als Hauptgrund für das schwache Ergebnis 2025." },
-    { "icon": "globe", "titel": "Ärger in Kanada", "kurz": "Schwieriger Markt im Norden.", "text": "Als weitere Belastung 2025 nannte das Unternehmen eine neue ungünstige Lage im kanadischen Markt und einen ausgelaufenen Brammen-Vertrag." }
+    {
+      "icon": "down",
+      "titel": "Verluste und Schulden",
+      "kurz": "1,4 Mrd. $ Nettoverlust 2025.",
+      "text": "2025 stand ein Nettoverlust von 1,4 Mrd. $. In den ersten neun Monaten 2026 waren es noch 230 Mio. $. Die langfristigen Schulden lagen Ende September 2026 bei 7,6 Mrd. $."
+    },
+    {
+      "icon": "car",
+      "titel": "Abhängig von Autoproduktion",
+      "kurz": "Schwache Werke, weniger Stahl.",
+      "text": "Der Chef nannte die das ganze Jahr schwache Autoproduktion als Hauptgrund für das schwache Ergebnis 2025."
+    },
+    {
+      "icon": "users",
+      "titel": "Wechsel an der Spitze",
+      "kurz": "Neuer Chef ab 1. Januar 2027.",
+      "text": "Lourenco Goncalves gibt den Chefposten zum 1.1.2027 an Celso L. Goncalves Jr. ab und wird Executive Chairman. Betriebschef Clifford T. Smith geht Ende 2026 in Ruhestand."
+    }
   ],
   "quiz": {
     "frage": "Wie viel Stahl verkaufte Cleveland-Cliffs 2025?",
-    "optionen": ["1,6 Mio. Tonnen", "16,2 Mio. Tonnen", "162 Mio. Tonnen"],
+    "optionen": [
+      "1,6 Mio. Tonnen",
+      "16,2 Mio. Tonnen",
+      "162 Mio. Tonnen"
+    ],
     "richtig": 1,
     "text": "2025 waren es 16,2 Mio. Tonnen (net tons), nach 15,6 Mio. im Jahr davor."
   },
   "belege": [
-    { "titel": "Cleveland-Cliffs: Ergebnisse viertes Quartal und Gesamtjahr 2025 (SEC, Form 8-K, Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/764065/000076406526000022/ex991q420258-k.htm", "abgerufen": "2026-12-06" },
-    { "titel": "Business Wire: Cleveland-Cliffs Reports Fourth Quarter and Full Year 2025 Results", "url": "https://businesswire.com/news/home/20260209668433/en/Cleveland-Cliffs-Reports-Fourth-Quarter-and-Full-Year-2025-Results", "abgerufen": "2026-12-06" }
+    {
+      "titel": "Cleveland-Cliffs: Ergebnisse viertes Quartal und Gesamtjahr 2025 (SEC, Form 8-K, Anlage 99.1)",
+      "url": "https://www.sec.gov/Archives/edgar/data/764065/000076406526000022/ex991q420258-k.htm",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "Business Wire: Cleveland-Cliffs Reports Fourth Quarter and Full Year 2025 Results",
+      "url": "https://businesswire.com/news/home/20260209668433/en/Cleveland-Cliffs-Reports-Fourth-Quarter-and-Full-Year-2025-Results",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "Cleveland-Cliffs: Quartalsbericht drittes Quartal 2026 (Form 10-Q)",
+      "url": "https://www.sec.gov/Archives/edgar/data/764065/000076406526000115/clf-20260930.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Cleveland-Cliffs: Führungswechsel zum 1.1.2027 (Form 8-K, 02.12.2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/764065/000076406526000119/clf-20261128.htm",
+      "abgerufen": "2026-12-09"
+    }
   ]
 }

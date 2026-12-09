@@ -1,22 +1,50 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "ORA",
-  "stand": "2026-12-06",
+  "stand": "2026-12-09",
+  "datenstand": "2026-09-30",
   "hook": "Kraftwerke, die Strom aus *Erdwärme* holen – fast rund um die Uhr.",
   "satz": "Baut und betreibt Erdwärme-Kraftwerke in den USA, Kenia und weiteren Ländern, liefert die Technik auch an andere und betreibt Großbatterien.",
   "karte": "Erdwärme-Kraftwerke und Batterien",
   "bausteine": [
-    { "icon": "leaf", "name": "Erdwärme" },
-    { "icon": "factory", "name": "Anlagenbau" },
-    { "icon": "bolt", "name": "Speicher" }
+    {
+      "icon": "leaf",
+      "name": "Erdwärme"
+    },
+    {
+      "icon": "factory",
+      "name": "Anlagenbau"
+    },
+    {
+      "icon": "bolt",
+      "name": "Speicher"
+    }
   ],
   "segmente": {
     "gj": 2025,
     "einheit": "Mio. $",
     "items": [
-      { "name": "Strom", "icon": "bolt", "umsatz": 693.9, "gewinn": 114.6, "text": "Eigene Erdwärme-, Abwärme- und Solarkraftwerke liefern Strom ans Netz. 693,9 Mio. $ Umsatz, 114,6 Mio. $ Spartenergebnis." },
-      { "name": "Anlagen", "icon": "factory", "umsatz": 216.7, "gewinn": 23.4, "text": "Turbinen und Kraftwerksbau für andere Betreiber. 216,7 Mio. $ Umsatz, 23,4 Mio. $ Spartenergebnis." },
-      { "name": "Energiespeicher", "icon": "chip", "umsatz": 79.0, "gewinn": 31.2, "text": "Großbatterien am US-Stromnetz. 79,0 Mio. $ Umsatz, 31,2 Mio. $ Spartenergebnis." }
+      {
+        "name": "Strom",
+        "icon": "bolt",
+        "umsatz": 693.9,
+        "gewinn": 114.6,
+        "text": "Eigene Erdwärme-, Abwärme- und Solarkraftwerke liefern Strom ans Netz. 693,9 Mio. $ Umsatz, 114,6 Mio. $ Spartenergebnis."
+      },
+      {
+        "name": "Anlagen",
+        "icon": "factory",
+        "umsatz": 216.7,
+        "gewinn": 23.4,
+        "text": "Turbinen und Kraftwerksbau für andere Betreiber. 216,7 Mio. $ Umsatz, 23,4 Mio. $ Spartenergebnis."
+      },
+      {
+        "name": "Energiespeicher",
+        "icon": "chip",
+        "umsatz": 79.0,
+        "gewinn": 31.2,
+        "text": "Großbatterien am US-Stromnetz. 79,0 Mio. $ Umsatz, 31,2 Mio. $ Spartenergebnis."
+      }
     ]
   },
   "schaetzfrage": {
@@ -26,23 +54,80 @@
     "text": "Der Kapazitätsfaktor lag bei 84 %. Wind- und Solaranlagen kommen laut Ormat typischerweise auf 20 bis 30 %."
   },
   "staerken": [
-    { "icon": "clock", "titel": "Strom rund um die Uhr", "kurz": "Unabhängig von Wind und Sonne.", "text": "Erdwärme liefert Grundlast. Ormat betreibt 35 Kraftwerke und Komplexe mit 1.340 MW, davon 81 % Erdwärme." },
-    { "icon": "gear", "titel": "Alles aus einer Hand", "kurz": "Eigene Turbinen, eigene Kraftwerke.", "text": "Ormat entwickelt, baut und betreibt seine Kraftwerke selbst und liefert die Technik zusätzlich an andere Betreiber." },
-    { "icon": "globe", "titel": "Ertragsstarkes Ausland", "kurz": "20 % Umsatz, 39 % Bruttogewinn.", "text": "Die Auslandskraftwerke der Strom-Sparte, vor allem in Kenia, brachten 2025 einen deutlich größeren Teil des Gewinns als des Umsatzes." }
+    {
+      "icon": "clock",
+      "titel": "Strom rund um die Uhr",
+      "kurz": "Unabhängig von Wind und Sonne.",
+      "text": "Erdwärme liefert Grundlast. Ormat betreibt 35 Kraftwerke und Komplexe mit 1.340 MW, davon 81 % Erdwärme."
+    },
+    {
+      "icon": "gear",
+      "titel": "Alles aus einer Hand",
+      "kurz": "Eigene Turbinen, eigene Kraftwerke.",
+      "text": "Ormat entwickelt, baut und betreibt seine Kraftwerke selbst und liefert die Technik zusätzlich an andere Betreiber."
+    },
+    {
+      "icon": "up",
+      "titel": "Batteriespeicher wachsen",
+      "kurz": "Speicher-Umsatz mehr als verdoppelt.",
+      "text": "Von Januar bis September 2026 brachten die Großbatterien 137,6 Mio. $ Umsatz, 161,6 % mehr als ein Jahr zuvor. Der Konzernumsatz stieg um 31,4 % auf 937,8 Mio. $."
+    }
   ],
   "risiken": [
-    { "icon": "pin", "titel": "Zahlungen aus Kenia", "kurz": "29,5 Mio. $ überfällig Ende 2025.", "text": "Der kenianische Versorger KPLC brachte 11,9 % des Umsatzes. Er zahlt langsamer als früher, Ende 2025 waren 29,5 Mio. $ überfällig." },
-    { "icon": "pct", "titel": "Schwankende Batterie-Erlöse", "kurz": "Erlöse oft zu Tagespreisen.", "text": "Die Speicher verdienen vor allem mit Netzdienstleistungen zu Marktpreisen. Batteriepreise hängen an Lithium und an Zöllen auf China." },
-    { "icon": "building", "titel": "Zwei Großanlagen", "kurz": "20,7 % vom Umsatz aus zwei Standorten.", "text": "McGinness Hills in Nevada und Olkaria III in Kenia brachten 2025 zusammen 20,7 % des Umsatzes. Ein Ausfall dort würde stark durchschlagen." }
+    {
+      "icon": "pin",
+      "titel": "Zahlungen aus Kenia",
+      "kurz": "29,5 Mio. $ überfällig Ende 2025.",
+      "text": "Der kenianische Versorger KPLC brachte 11,9 % des Umsatzes. Er zahlt langsamer als früher, Ende 2025 waren 29,5 Mio. $ überfällig."
+    },
+    {
+      "icon": "pct",
+      "titel": "Schwankende Batterie-Erlöse",
+      "kurz": "Erlöse oft zu Tagespreisen.",
+      "text": "Die Speicher verdienen vor allem mit Netzdienstleistungen zu Marktpreisen. Batteriepreise hängen an Lithium und an Zöllen auf China."
+    },
+    {
+      "icon": "bank",
+      "titel": "Zukäufe auf Kredit",
+      "kurz": "Kauf von Coso für 340 Mio. $ vereinbart.",
+      "text": "Im März 2026 gab Ormat Wandelanleihen über 1 Mrd. $ aus. Im Dezember 2026 vereinbarte es den Kauf des Erdwärme-Komplexes Coso in Kalifornien, Abschluss erwartet Anfang 2027."
+    }
   ],
   "quiz": {
     "frage": "Wie viele Kraftwerke und Komplexe betreibt Ormat weltweit?",
-    "optionen": ["5 Anlagen", "35 Anlagen", "350 Anlagen"],
+    "optionen": [
+      "5 Anlagen",
+      "35 Anlagen",
+      "350 Anlagen"
+    ],
     "richtig": 1,
     "text": "35 Kraftwerke und Komplexe mit zusammen 1.340 MW Leistung, dazu 19 Batteriespeicher in den USA."
   },
   "belege": [
-    { "titel": "Ormat Technologies: Jahresbericht 2025 (Form 10-K, Sparten, Kraftwerke, Risiken)", "url": "https://www.sec.gov/Archives/edgar/data/1296445/000129644526000006/ora-20251231.htm", "abgerufen": "2026-12-06" },
-    { "titel": "Ormat Technologies: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung)", "url": "https://www.sec.gov/Archives/edgar/data/1296445/000143774926005680/ex_925292.htm", "abgerufen": "2026-12-06" }
+    {
+      "titel": "Ormat Technologies: Jahresbericht 2025 (Form 10-K, Sparten, Kraftwerke, Risiken)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1296445/000129644526000006/ora-20251231.htm",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "Ormat Technologies: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1296445/000143774926005680/ex_925292.htm",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "Ormat: Ergebnisse drittes Quartal 2026 (Pressemitteilung, SEC)",
+      "url": "https://www.sec.gov/Archives/edgar/data/0001296445/000143774926034968/ex_1038582.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Ormat: Kauf des Coso-Komplexes vereinbart (Form 8-K, Anlage, SEC)",
+      "url": "https://www.sec.gov/Archives/edgar/data/0001296445/000143774926038675/ex_1053597.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Ormat: Wandelanleihen Series A und B fällig 2031 (Form 8-K, SEC)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1296445/000121390026032467/ea0282703-8k_ormat.htm",
+      "abgerufen": "2026-12-09"
+    }
   ]
 }

@@ -1,22 +1,50 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "BB",
-  "stand": "2026-12-06",
+  "stand": "2026-12-09",
+  "datenstand": "2026-08-31",
   "hook": "Der Handy-Pionier, dessen Software heute in *Autos* steckt.",
   "satz": "BlackBerry baut keine Handys mehr, sondern verkauft Betriebssoftware für Autos und Maschinen (QNX) und abhörsichere Kommunikation für Behörden.",
   "karte": "Software für Autos und Behörden",
   "bausteine": [
-    { "icon": "car", "name": "Auto-Software" },
-    { "icon": "lock", "name": "Sicherheit" },
-    { "icon": "key", "name": "Patente" }
+    {
+      "icon": "car",
+      "name": "Auto-Software"
+    },
+    {
+      "icon": "lock",
+      "name": "Sicherheit"
+    },
+    {
+      "icon": "key",
+      "name": "Patente"
+    }
   ],
   "segmente": {
     "gj": 2026,
     "einheit": "Mio. $",
     "items": [
-      { "name": "QNX", "icon": "car", "umsatz": 268.0, "gewinn": 71.0, "text": "Betriebssystem für Autos und Maschinen. 268,0 Mio. $ Umsatz, 71,0 Mio. $ bereinigtes Sparten-EBITDA." },
-      { "name": "Secure Communications", "icon": "lock", "umsatz": 258.9, "gewinn": 56.1, "text": "Sichere Kommunikation und Geräteverwaltung, oft für Behörden. 258,9 Mio. $ Umsatz, 56,1 Mio. $ EBITDA." },
-      { "name": "Lizenzen", "icon": "key", "umsatz": 22.2, "gewinn": 21.0, "text": "Einnahmen aus Patenten und Lizenzen. 22,2 Mio. $ Umsatz, 21,0 Mio. $ bereinigtes Sparten-EBITDA." }
+      {
+        "name": "QNX",
+        "icon": "car",
+        "umsatz": 268.0,
+        "gewinn": 71.0,
+        "text": "Betriebssystem für Autos und Maschinen. 268,0 Mio. $ Umsatz, 71,0 Mio. $ bereinigtes Sparten-EBITDA."
+      },
+      {
+        "name": "Secure Communications",
+        "icon": "lock",
+        "umsatz": 258.9,
+        "gewinn": 56.1,
+        "text": "Sichere Kommunikation und Geräteverwaltung, oft für Behörden. 258,9 Mio. $ Umsatz, 56,1 Mio. $ EBITDA."
+      },
+      {
+        "name": "Lizenzen",
+        "icon": "key",
+        "umsatz": 22.2,
+        "gewinn": 21.0,
+        "text": "Einnahmen aus Patenten und Lizenzen. 22,2 Mio. $ Umsatz, 21,0 Mio. $ bereinigtes Sparten-EBITDA."
+      }
     ]
   },
   "schaetzfrage": {
@@ -26,23 +54,75 @@
     "text": "268,0 von 549,1 Mio. $ Umsatz kamen im Geschäftsjahr bis Februar 2026 aus QNX, also rund 49 %."
   },
   "staerken": [
-    { "icon": "car", "titel": "In vielen Autos verbaut", "kurz": "QNX läuft in über 275 Mio. Fahrzeugen.", "text": "Laut BlackBerry steckt QNX in mehr als 275 Millionen Fahrzeugen weltweit. Autohersteller wechseln ihre Basissoftware selten." },
-    { "icon": "clock", "titel": "Auftragsbestand bei QNX", "kurz": "Rund 950 Mio. $ künftige Lizenzgebühren.", "text": "Der Bestand an vertraglich vereinbarten QNX-Lizenzgebühren lag laut Unternehmen bei rund 950 Mio. $. Das Geld fließt, wenn die Autos gebaut werden." },
-    { "icon": "shield", "titel": "Vertrauen bei Behörden", "kurz": "Sicherheit ist der Kern der Marke.", "text": "Die Sparte Secure Communications liefert verschlüsselte Telefonie und Geräteverwaltung an Regierungen und Unternehmen mit hohen Sicherheitsanforderungen." }
+    {
+      "icon": "car",
+      "titel": "In vielen Autos verbaut",
+      "kurz": "QNX läuft in über 275 Mio. Fahrzeugen.",
+      "text": "Laut BlackBerry steckt QNX in mehr als 275 Millionen Fahrzeugen weltweit. Autohersteller wechseln ihre Basissoftware selten."
+    },
+    {
+      "icon": "truck",
+      "titel": "Größter QNX-Auftrag",
+      "kurz": "Über 100 Mio. $ mehr Lizenzbestand.",
+      "text": "Im September 2026 meldete BlackBerry den größten Auftrag der QNX-Geschichte: Coretura, gegründet von Daimler Truck und Volvo, nutzt das Fahrzeug-Betriebssystem Alloy Kore."
+    },
+    {
+      "icon": "up",
+      "titel": "Wachstum im Halbjahr",
+      "kurz": "316,2 Mio. $ Umsatz in sechs Monaten.",
+      "text": "In den sechs Monaten bis Ende August 2026 stieg der Umsatz auf 316,2 Mio. $ nach 251,3 Mio. $. Der Gewinn wuchs von 15,2 auf 42,4 Mio. $."
+    }
   ],
   "risiken": [
-    { "icon": "down", "titel": "Schrumpfende Sicherheitssparte", "kurz": "Umsatz dort fiel um etwa 5 %.", "text": "Secure Communications setzte 258,9 Mio. $ um nach 272,6 Mio. $ im Vorjahr, vor allem wegen weniger verkaufter Secusmart-Produkte." },
-    { "icon": "car", "titel": "Abhängig von der Autobranche", "kurz": "Weniger Autos, weniger Lizenzgeld.", "text": "QNX verdient an jedem gebauten Fahrzeug mit. Produziert die Autoindustrie weniger, sinken auch diese Einnahmen." },
-    { "icon": "users", "titel": "Große Wettbewerber", "kurz": "Viele wollen ins Auto-Betriebssystem.", "text": "Bei Fahrzeug-Software und Cybersicherheit konkurriert BlackBerry mit deutlich größeren Technologiekonzernen und eigenen Lösungen der Autohersteller." }
+    {
+      "icon": "down",
+      "titel": "Schrumpfende Sicherheitssparte",
+      "kurz": "Umsatz dort fiel um etwa 5 %.",
+      "text": "Secure Communications setzte 258,9 Mio. $ um nach 272,6 Mio. $ im Vorjahr, vor allem wegen weniger verkaufter Secusmart-Produkte."
+    },
+    {
+      "icon": "car",
+      "titel": "Abhängig von der Autobranche",
+      "kurz": "Weniger Autos, weniger Lizenzgeld.",
+      "text": "QNX verdient an jedem gebauten Fahrzeug mit. Produziert die Autoindustrie weniger, sinken auch diese Einnahmen."
+    },
+    {
+      "icon": "users",
+      "titel": "Große Wettbewerber",
+      "kurz": "Viele wollen ins Auto-Betriebssystem.",
+      "text": "Bei Fahrzeug-Software und Cybersicherheit konkurriert BlackBerry mit deutlich größeren Technologiekonzernen und eigenen Lösungen der Autohersteller."
+    }
   ],
   "quiz": {
     "frage": "Womit verdient BlackBerry heute das meiste Geld?",
-    "optionen": ["Smartphones", "Software für Autos", "Patent-Lizenzen"],
+    "optionen": [
+      "Smartphones",
+      "Software für Autos",
+      "Patent-Lizenzen"
+    ],
     "richtig": 1,
     "text": "QNX brachte 268,0 Mio. $ und lag knapp vor Secure Communications. Eigene Smartphones baut BlackBerry nicht mehr."
   },
   "belege": [
-    { "titel": "BlackBerry: Ergebnisse viertes Quartal und Geschäftsjahr 2026 (Form 8-K, Exhibit 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/1070235/000107023526000029/q4fy26ex-991.htm", "abgerufen": "2026-12-06" },
-    { "titel": "BlackBerry: Jahresbericht Geschäftsjahr 2026 (Form 10-K)", "url": "https://www.sec.gov/Archives/edgar/data/1070235/000107023526000039/bbry-20260228.htm", "abgerufen": "2026-12-06" }
+    {
+      "titel": "BlackBerry: Ergebnisse viertes Quartal und Geschäftsjahr 2026 (Form 8-K, Exhibit 99.1)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1070235/000107023526000029/q4fy26ex-991.htm",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "BlackBerry: Jahresbericht Geschäftsjahr 2026 (Form 10-K)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1070235/000107023526000039/bbry-20260228.htm",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "BlackBerry: Quartalsbericht zum 31.08.2026 (Form 10-Q)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1070235/000107023526000115/bbry-20260831.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "BlackBerry: QNX-Auftrag von Coretura (Form 8-K, 22.09.2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1070235/000107023526000110/bbry-20260922.htm",
+      "abgerufen": "2026-12-09"
+    }
   ]
 }

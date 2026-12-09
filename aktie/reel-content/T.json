@@ -1,23 +1,57 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "T",
-  "stand": "2026-12-06",
+  "stand": "2026-12-09",
+  "datenstand": "2026-09-30",
   "hook": "Die alte Telefonfirma lebt heute vom *Handy*.",
-  "satz": "Ein großer US-Telekomkonzern, der Handyverträge und Glasfaser-Internet verkauft und sein altes Kupfernetz Schritt für Schritt abbaut.",
+  "satz": "Ein großer US-Telekomkonzern mit Handyverträgen und Glasfaser-Internet, der sein altes Kupfernetz abbaut und sich vom Geschäft in Mexiko trennen will.",
   "karte": "Mobilfunk und Glasfaser der USA",
   "bausteine": [
-    { "icon": "antenna", "name": "Mobilfunk" },
-    { "icon": "home", "name": "Glasfaser" },
-    { "icon": "building", "name": "Firmennetze" }
+    {
+      "icon": "antenna",
+      "name": "Mobilfunk"
+    },
+    {
+      "icon": "home",
+      "name": "Glasfaser"
+    },
+    {
+      "icon": "building",
+      "name": "Firmennetze"
+    }
   ],
   "segmente": {
     "gj": 2025,
     "einheit": "Mrd. $",
     "items": [
-      { "name": "Mobilfunk", "icon": "antenna", "umsatz": 89.5, "gewinn": 27.2, "text": "Handyverträge und Geräte in den USA. 89,5 Mrd. $ Umsatz, 27,2 Mrd. $ operativer Gewinn." },
-      { "name": "Festnetz Firmen", "icon": "building", "umsatz": 17.2, "gewinn": -0.8, "text": "Datenleitungen und Telefonie für Unternehmen. 17,2 Mrd. $ Umsatz, 0,8 Mrd. $ operativer Verlust." },
-      { "name": "Festnetz Privat", "icon": "home", "umsatz": 14.2, "gewinn": 1.5, "text": "Internet für Haushalte, vor allem über Glasfaser. 14,2 Mrd. $ Umsatz, 1,5 Mrd. $ operativer Gewinn." },
-      { "name": "Lateinamerika", "icon": "globe", "umsatz": 4.4, "gewinn": 0.1, "text": "Mobilfunk in Mexiko. 4,4 Mrd. $ Umsatz, 0,1 Mrd. $ operativer Gewinn." }
+      {
+        "name": "Mobilfunk",
+        "icon": "antenna",
+        "umsatz": 89.5,
+        "gewinn": 27.2,
+        "text": "Handyverträge und Geräte in den USA. 89,5 Mrd. $ Umsatz, 27,2 Mrd. $ operativer Gewinn."
+      },
+      {
+        "name": "Festnetz Firmen",
+        "icon": "building",
+        "umsatz": 17.2,
+        "gewinn": -0.8,
+        "text": "Datenleitungen und Telefonie für Unternehmen. 17,2 Mrd. $ Umsatz, 0,8 Mrd. $ operativer Verlust."
+      },
+      {
+        "name": "Festnetz Privat",
+        "icon": "home",
+        "umsatz": 14.2,
+        "gewinn": 1.5,
+        "text": "Internet für Haushalte, vor allem über Glasfaser. 14,2 Mrd. $ Umsatz, 1,5 Mrd. $ operativer Gewinn."
+      },
+      {
+        "name": "Lateinamerika",
+        "icon": "globe",
+        "umsatz": 4.4,
+        "gewinn": 0.1,
+        "text": "Mobilfunk in Mexiko. 4,4 Mrd. $ Umsatz, 0,1 Mrd. $ operativer Gewinn. Verkauf im Oktober 2026 vereinbart, Abschluss erwartet Anfang 2027."
+      }
     ]
   },
   "schaetzfrage": {
@@ -27,23 +61,80 @@
     "text": "89,5 von 125,6 Mrd. $ Umsatz kamen 2025 aus der Mobilfunk-Sparte. Das sind rund 71 %."
   },
   "staerken": [
-    { "icon": "antenna", "titel": "Mobilfunk trägt den Gewinn", "kurz": "27,2 Mrd. $ operativer Gewinn.", "text": "Die Mobilfunk-Sparte verdiente 2025 operativ 27,2 Mrd. $ und damit weit mehr als alle anderen Sparten zusammen." },
-    { "icon": "home", "titel": "Glasfaser wächst", "kurz": "Über 1 Million neue Anschlüsse 2025.", "text": "AT&T gewann 2025 netto mehr als 1 Million Glasfaser-Kunden hinzu. Die Glasfaser-Erlöse im Privatkundengeschäft stiegen deutlich." },
-    { "icon": "loop", "titel": "Mobilfunk plus Internet", "kurz": "Wer beides hat, wechselt seltener.", "text": "AT&T verkauft Handyvertrag und Glasfaser-Anschluss zusammen. Solche Kunden bleiben nach Angaben des Unternehmens länger." }
+    {
+      "icon": "antenna",
+      "titel": "Mobilfunk trägt den Gewinn",
+      "kurz": "27,2 Mrd. $ operativer Gewinn.",
+      "text": "Die Mobilfunk-Sparte verdiente 2025 operativ 27,2 Mrd. $ und damit weit mehr als alle anderen Sparten zusammen."
+    },
+    {
+      "icon": "home",
+      "titel": "Glasfaser wächst",
+      "kurz": "12,6 Millionen Glasfaser-Anschlüsse.",
+      "text": "AT&T gewann 2025 netto mehr als 1 Million Glasfaser-Kunden. Ende September 2026 hatte AT&T 12,6 Millionen Anschlüsse bei Privatkunden, 24 % mehr als ein Jahr zuvor, auch dank Lumen."
+    },
+    {
+      "icon": "loop",
+      "titel": "Mobilfunk plus Internet",
+      "kurz": "Wer beides hat, wechselt seltener.",
+      "text": "AT&T verkauft Handyvertrag und Glasfaser-Anschluss zusammen. Solche Kunden bleiben nach Angaben des Unternehmens länger."
+    }
   ],
   "risiken": [
-    { "icon": "bank", "titel": "Hohe Schulden", "kurz": "117,4 Mrd. $ Nettoschulden.", "text": "Ende 2025 lagen die Nettoschulden bei 117,4 Mrd. $. Zinsen und Tilgung binden einen großen Teil der Einnahmen." },
-    { "icon": "down", "titel": "Altes Festnetz schrumpft", "kurz": "Firmen-Festnetz schreibt Verlust.", "text": "Das Festnetzgeschäft mit Firmenkunden schrieb 2025 einen operativen Verlust von 0,8 Mrd. $. Alte Telefon- und Datendienste verlieren Kunden." },
-    { "icon": "users", "titel": "Harter Wettbewerb", "kurz": "Verizon, T-Mobile und Kabelfirmen.", "text": "Im US-Mobilfunk werben die Anbieter mit Rabatten und Gerätezuschüssen um dieselben Kunden. Das kostet Marge." }
+    {
+      "icon": "bank",
+      "titel": "Hohe Schulden",
+      "kurz": "159,6 Mrd. $ Schulden.",
+      "text": "AT&T kaufte 2026 Funkfrequenzen von EchoStar für rund 23 Mrd. $ und das Glasfasergeschäft von Lumen für 5,8 Mrd. $. Die Schulden stiegen bis 30.09.2026 auf 159,6 Mrd. $ (Ende 2025: 136,1)."
+    },
+    {
+      "icon": "down",
+      "titel": "Altes Festnetz schrumpft",
+      "kurz": "Firmen-Festnetz schreibt Verlust.",
+      "text": "Das Festnetzgeschäft mit Firmenkunden schrieb 2025 einen operativen Verlust von 0,8 Mrd. $. Alte Telefon- und Datendienste verlieren Kunden."
+    },
+    {
+      "icon": "users",
+      "titel": "Harter Wettbewerb",
+      "kurz": "Verizon, T-Mobile und Kabelfirmen.",
+      "text": "Im US-Mobilfunk werben die Anbieter mit Rabatten und Gerätezuschüssen um dieselben Kunden. Das kostet Marge."
+    }
   ],
   "quiz": {
     "frage": "Welche Sparte von AT&T schrieb 2025 einen operativen Verlust?",
-    "optionen": ["Mobilfunk", "Festnetz Privat", "Festnetz Firmen"],
+    "optionen": [
+      "Mobilfunk",
+      "Festnetz Privat",
+      "Festnetz Firmen"
+    ],
     "richtig": 2,
     "text": "Das Festnetz für Firmenkunden schrieb 0,8 Mrd. $ operativen Verlust. Der Mobilfunk verdiente 27,2 Mrd. $."
   },
   "belege": [
-    { "titel": "AT&T: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung vom 28.01.2026)", "url": "https://about.att.com/story/2026/4q-earnings-2025.html", "abgerufen": "2026-12-06" },
-    { "titel": "AT&T: Mitteilung zum Gesamtjahr 2025 mit Sparten-Zahlen (Abdruck bei Finviz)", "url": "https://finviz.com/news/289616/att-reports-strong-fourth-quarter-and-full-year-2025-financial-performance-driven-by-growth-in-converged-fiber-and-5g-customers", "abgerufen": "2026-12-06" }
+    {
+      "titel": "AT&T: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung vom 28.01.2026)",
+      "url": "https://about.att.com/story/2026/4q-earnings-2025.html",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "AT&T: Mitteilung zum Gesamtjahr 2025 mit Sparten-Zahlen (Abdruck bei Finviz)",
+      "url": "https://finviz.com/news/289616/att-reports-strong-fourth-quarter-and-full-year-2025-financial-performance-driven-by-growth-in-converged-fiber-and-5g-customers",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "AT&T: Ergebnisse drittes Quartal 2026 (8-K, Anlage 99.1)",
+      "url": "https://www.sec.gov/Archives/edgar/data/732717/000073271726000370/t-3q2026exhibit991.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "AT&T: Quartalsbericht drittes Quartal 2026 (Form 10-Q, u. a. Lumen, EchoStar, Verkauf Mexiko)",
+      "url": "https://www.sec.gov/Archives/edgar/data/732717/000073271726000372/t-20260930.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "AT&T: Abschluss des Frequenzkaufs von EchoStar (8-K, Anlage 99.1, 28.07.2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/732717/000119312526321053/d142142dex991.htm",
+      "abgerufen": "2026-12-09"
+    }
   ]
 }

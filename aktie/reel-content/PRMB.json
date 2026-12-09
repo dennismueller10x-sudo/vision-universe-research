@@ -1,23 +1,58 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "PRMB",
-  "stand": "2026-12-06",
+  "stand": "2026-12-09",
+  "datenstand": "2026-09-30",
   "hook": "Hinter Poland Spring, Pure Life und Arrowhead steckt *eine* Firma.",
   "satz": "Primo Brands füllt Quell- und Trinkwasser ab, verkauft es über mehr als 200.000 Händler und liefert große Wasserflaschen direkt zu Haushalten und Büros.",
   "karte": "Wasser in Flaschen und Kanistern",
   "bausteine": [
-    { "icon": "drop", "name": "Quellwasser" },
-    { "icon": "store", "name": "Handel" },
-    { "icon": "truck", "name": "Lieferdienst" }
+    {
+      "icon": "drop",
+      "name": "Quellwasser"
+    },
+    {
+      "icon": "store",
+      "name": "Handel"
+    },
+    {
+      "icon": "truck",
+      "name": "Lieferdienst"
+    }
   ],
   "geldquellen": {
     "gj": 2025,
     "items": [
-      { "name": "Regionales Quellwasser", "icon": "drop", "anteil": 50, "text": "Marken wie Poland Spring, Arrowhead, Deer Park und Ozarka. 3,32 Mrd. $ Umsatz." },
-      { "name": "Gereinigtes Wasser", "icon": "loop", "anteil": 32, "text": "Aufbereitetes Trinkwasser, etwa die Marken Primo Water und Sparkletts. 2,10 Mrd. $." },
-      { "name": "Premiumwasser", "icon": "gem", "anteil": 5, "text": "Hochpreisige Marken wie Saratoga und The Mountain Valley. 350 Mio. $." },
-      { "name": "Anderes Wasser", "icon": "dots", "anteil": 2, "text": "Weitere Wasserarten, die der Bericht nicht einzeln aufschlüsselt. 129 Mio. $." },
-      { "name": "Sonstiges", "icon": "box", "anteil": 11, "text": "Umsatz außerhalb der Wasserarten; das Angebot umfasst etwa Wasserspender und Filter. 763 Mio. $." }
+      {
+        "name": "Regionales Quellwasser",
+        "icon": "drop",
+        "anteil": 50,
+        "text": "Marken wie Poland Spring, Arrowhead, Deer Park und Ozarka. 3,32 Mrd. $ Umsatz."
+      },
+      {
+        "name": "Gereinigtes Wasser",
+        "icon": "loop",
+        "anteil": 32,
+        "text": "Aufbereitetes Trinkwasser, etwa die Marken Primo Water und Sparkletts. 2,10 Mrd. $."
+      },
+      {
+        "name": "Premiumwasser",
+        "icon": "gem",
+        "anteil": 5,
+        "text": "Hochpreisige Marken wie Saratoga und The Mountain Valley. 350 Mio. $."
+      },
+      {
+        "name": "Anderes Wasser",
+        "icon": "dots",
+        "anteil": 2,
+        "text": "Weitere Wasserarten, die der Bericht nicht einzeln aufschlüsselt. 129 Mio. $."
+      },
+      {
+        "name": "Sonstiges",
+        "icon": "box",
+        "anteil": 11,
+        "text": "Umsatz außerhalb der Wasserarten; das Angebot umfasst etwa Wasserspender und Filter. 763 Mio. $."
+      }
     ]
   },
   "schaetzfrage": {
@@ -27,23 +62,80 @@
     "text": "Ein einziger Kunde stand 2025 für rund 21 % des Umsatzes von 6,66 Mrd. $, kein anderer für mehr als 10 %."
   },
   "staerken": [
-    { "icon": "star", "titel": "Bekannte Marken", "kurz": "Zwei Milliarden-Dollar-Marken.", "text": "Poland Spring und Pure Life gelten laut Bericht als Marken mit über 1 Mrd. $ Umsatz, dazu kommen viele regional bekannte Quellwassermarken." },
-    { "icon": "pin", "titel": "Eigene Quellen", "kurz": "Über 80 Quellen.", "text": "Primo Brands nutzt mehr als 80 Quellen in den USA und Kanada, vor allem in Maine, Pennsylvania, Kalifornien, Florida und Texas." },
-    { "icon": "truck", "titel": "Direkter Kundenkontakt", "kurz": "Lieferung, Tausch, Nachfüllen.", "text": "Neben dem Handel liefert die Firma direkt nach Hause, tauscht Kanister an rund 26.500 Läden und betreibt über 23.500 Nachfüllstationen." }
+    {
+      "icon": "star",
+      "titel": "Bekannte Marken",
+      "kurz": "Zwei Milliarden-Dollar-Marken.",
+      "text": "Poland Spring und Pure Life gelten laut Bericht als Marken mit über 1 Mrd. $ Umsatz. Premiumwasser wuchs im dritten Quartal 2026 auf 122,1 Mio. $ (Vorjahr 98,2 Mio. $)."
+    },
+    {
+      "icon": "pin",
+      "titel": "Eigene Quellen",
+      "kurz": "Über 80 Quellen.",
+      "text": "Primo Brands nutzt mehr als 80 Quellen in den USA und Kanada, vor allem in Maine, Pennsylvania, Kalifornien, Florida und Texas."
+    },
+    {
+      "icon": "truck",
+      "titel": "Direkter Kundenkontakt",
+      "kurz": "Lieferung, Tausch, Nachfüllen.",
+      "text": "Neben dem Handel liefert die Firma direkt nach Hause, tauscht Kanister an rund 26.500 Läden und betreibt über 23.500 Nachfüllstationen."
+    }
   ],
   "risiken": [
-    { "icon": "users", "titel": "Ein Großkunde", "kurz": "Gut ein Fünftel des Umsatzes.", "text": "Ein einziger Kunde brachte 2025 rund 21 % des Umsatzes. Kauft er weniger oder wechselt er, fehlt ein großer Teil der Erlöse." },
-    { "icon": "box", "titel": "Verpackungskosten", "kurz": "PET, Aluminium, Glas.", "text": "Flaschen aus PET-Kunststoff, Aluminium und Glas sind wichtige Rohstoffe. Ihre Preise schwanken stark und lassen sich nicht immer weitergeben." },
-    { "icon": "gear", "titel": "Zusammenschluss", "kurz": "Integration noch im Gang.", "text": "Primo Brands entstand 2024 aus Primo Water und BlueTriton. Laut Bericht ist die Zusammenführung der Betriebe ein Risiko für Kosten und Abläufe." }
+    {
+      "icon": "users",
+      "titel": "Ein Großkunde",
+      "kurz": "Gut ein Fünftel des Umsatzes.",
+      "text": "Ein einziger Kunde brachte 2025 rund 21 % des Umsatzes. Kauft er weniger oder wechselt er, fehlt ein großer Teil der Erlöse."
+    },
+    {
+      "icon": "box",
+      "titel": "Verpackungskosten",
+      "kurz": "PET, Aluminium, Glas.",
+      "text": "Flaschen aus PET-Kunststoff, Aluminium und Glas sind wichtige Rohstoffe. Ihre Preise schwanken stark und lassen sich nicht immer weitergeben."
+    },
+    {
+      "icon": "bank",
+      "titel": "Hohe Schulden",
+      "kurz": "4,8 Mrd. $ Nettoschulden.",
+      "text": "Ende September 2026 lagen die Nettoschulden bei 4.772,5 Mio. $. Im November 2026 wurden 700 Mio. $ Anleihen von 2029 durch neue mit 7,625 % Zins bis 2034 ersetzt."
+    }
   ],
   "quiz": {
     "frage": "Welche Wasserart brachte 2025 den meisten Umsatz?",
-    "optionen": ["Premiumwasser", "Gereinigtes Wasser", "Regionales Quellwasser"],
+    "optionen": [
+      "Premiumwasser",
+      "Gereinigtes Wasser",
+      "Regionales Quellwasser"
+    ],
     "richtig": 2,
     "text": "Regionales Quellwasser brachte 3,32 von 6,66 Mrd. $ Umsatz, also rund die Hälfte."
   },
   "belege": [
-    { "titel": "Primo Brands: Jahresbericht Form 10-K 2025 (SEC, Umsatz nach Wasserart, Großkunde)", "url": "https://www.sec.gov/Archives/edgar/data/2042694/000162828026012779/prmb-20251231.htm", "abgerufen": "2026-12-06" },
-    { "titel": "Primo Brands: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung, SEC Exhibit 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/2042694/000127956926000164/ex991.htm", "abgerufen": "2026-12-06" }
+    {
+      "titel": "Primo Brands: Ergebnisse drittes Quartal 2026 (Pressemitteilung)",
+      "url": "https://finviz.com/news/416546/primo-brands-reports-2026-third-quarter-results",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Primo Brands: Abschluss der 700-Mio.-$-Anleihe und Rückzahlung der Anleihe 2029 (Pressemitteilung, 30.11.2026)",
+      "url": "https://finviz.com/news/428088/primo-brands-corporation-announces-closing-of-700-million-senior-notes-offering-and-redemption-in-full-of-6250-senior-notes-due-2029",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Primo Brands: SEC-Meldungsliste (10-K, 10-Q, 8-K)",
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002042694&type=10-Q",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Primo Brands: Jahresbericht Form 10-K 2025 (SEC, Umsatz nach Wasserart, Großkunde)",
+      "url": "https://www.sec.gov/Archives/edgar/data/2042694/000162828026012779/prmb-20251231.htm",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "Primo Brands: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung, SEC Exhibit 99.1)",
+      "url": "https://www.sec.gov/Archives/edgar/data/2042694/000127956926000164/ex991.htm",
+      "abgerufen": "2026-12-06"
+    }
   ]
 }

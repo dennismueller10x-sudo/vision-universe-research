@@ -1,14 +1,24 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "PRTA",
-  "stand": "2026-12-06",
+  "stand": "2026-12-09",
+  "datenstand": "2026-09-30",
   "hook": "Ein Biotech-Labor, dessen Mittel in Studien von *Roche* und Novo Nordisk stecken.",
   "satz": "Ein Biotech-Unternehmen aus Dublin, das Antikörper gegen Parkinson, Alzheimer und Amyloidose erforscht und an große Pharmakonzerne lizenziert.",
   "karte": "Forschung gegen Nervenkrankheiten",
   "bausteine": [
-    { "icon": "flask", "name": "Forschung" },
-    { "icon": "brain", "name": "Nervenleiden" },
-    { "icon": "users", "name": "Pharmapartner" }
+    {
+      "icon": "flask",
+      "name": "Forschung"
+    },
+    {
+      "icon": "brain",
+      "name": "Nervenleiden"
+    },
+    {
+      "icon": "users",
+      "name": "Pharmapartner"
+    }
   ],
   "schaetzfrage": {
     "frage": "Wie viel Prozent des Umsatzes 2025 kamen von einem einzigen Partner, Bristol Myers Squibb?",
@@ -17,23 +27,75 @@
     "text": "9,6 von 9,7 Mio. $ Umsatz waren 2025 Erlöse aus der Zusammenarbeit mit Bristol Myers Squibb."
   },
   "staerken": [
-    { "icon": "users", "titel": "Große Partner", "kurz": "Roche, Novo Nordisk und BMS.", "text": "Alle laufenden klinischen Programme sind an große Pharmakonzerne lizenziert. Die Partner tragen die teuren späten Studien." },
-    { "icon": "flask", "titel": "Zwei Mittel in Phase 3", "kurz": "Parkinson und Herz-Amyloidose.", "text": "Roche prüft Prasinezumab gegen frühen Parkinson, Novo Nordisk Coramitug gegen ATTR-Amyloidose am Herzen. Beide Studien begannen Ende 2025." },
-    { "icon": "wallet", "titel": "Viel Bargeld", "kurz": "307,5 Mio. $ Ende 2025.", "text": "Ende 2025 hatte Prothena 307,5 Mio. $ Bargeld. Laut Bericht reicht das mindestens für die nächsten zwölf Monate." }
+    {
+      "icon": "users",
+      "titel": "Große Partner",
+      "kurz": "Roche, Novo Nordisk und BMS.",
+      "text": "Alle laufenden klinischen Programme sind an große Pharmakonzerne lizenziert. Die Partner tragen die teuren späten Studien."
+    },
+    {
+      "icon": "flask",
+      "titel": "Zwei Mittel in Phase 3",
+      "kurz": "Parkinson und Herz-Amyloidose.",
+      "text": "Roche prüft Prasinezumab gegen frühen Parkinson, Novo Nordisk Coramitug gegen ATTR-Amyloidose am Herzen. Beide Studien begannen Ende 2025."
+    },
+    {
+      "icon": "wallet",
+      "titel": "Viel Bargeld",
+      "kurz": "272,2 Mio. $, keine Schulden.",
+      "text": "Ende September 2026 hatte Prothena 272,2 Mio. $ Bargeld und keine Schulden. Novo Nordisk zahlte 2026 einen Meilenstein von 50,0 Mio. $ für die Phase-3-Studie."
+    }
   ],
   "risiken": [
-    { "icon": "down", "titel": "Rückschlag in Phase 3", "kurz": "Birtamimab 2025 eingestellt.", "text": "Im Mai 2025 stoppte Prothena die Entwicklung von Birtamimab, weil die Phase-3-Studie AFFIRM-AL ihre Ziele verfehlte." },
-    { "icon": "clock", "titel": "Lange Wartezeit", "kurz": "Studienergebnisse erst ab 2029 erwartet.", "text": "Die beiden Phase-3-Studien sollen ihre Hauptdaten erst 2029 erreichen. Bis dahin hängt das Geld an Meilensteinzahlungen der Partner." },
-    { "icon": "pct", "titel": "Hohe Verluste", "kurz": "Umsatz fiel um 93 %.", "text": "2025 sank der Umsatz von 135,2 auf 9,7 Mio. $, der Nettoverlust lag bei 244,1 Mio. $. Ohne neue Partnerzahlungen schrumpft die Kasse." }
+    {
+      "icon": "down",
+      "titel": "Rückschläge bei Mitteln",
+      "kurz": "BMS gibt PRX019 zurück.",
+      "text": "Im Oktober 2026 beendete Bristol Myers Squibb die Lizenz für PRX019 nach Phase 1; weitere Meilensteine entfallen. 2025 stoppte Prothena schon Birtamimab."
+    },
+    {
+      "icon": "clock",
+      "titel": "Lange Wartezeit",
+      "kurz": "Studienergebnisse erst ab 2029 erwartet.",
+      "text": "Die beiden Phase-3-Studien sollen ihre Hauptdaten erst 2029 erreichen. Bis dahin hängt das Geld an Meilensteinzahlungen der Partner."
+    },
+    {
+      "icon": "pct",
+      "titel": "Kaum laufende Einnahmen",
+      "kurz": "0,6 Mio. $ Umsatz im Quartal.",
+      "text": "Im dritten Quartal 2026 lag der Umsatz bei 0,6 Mio. $, der Nettoverlust bei 16,5 Mio. $. Ohne neue Partnerzahlungen schrumpft die Kasse."
+    }
   ],
   "quiz": {
     "frage": "Mit welchem Konzern arbeitet Prothena am Parkinson-Mittel Prasinezumab?",
-    "optionen": ["Roche", "Novo Nordisk", "Bristol Myers Squibb"],
+    "optionen": [
+      "Roche",
+      "Novo Nordisk",
+      "Bristol Myers Squibb"
+    ],
     "richtig": 0,
     "text": "Roche prüft Prasinezumab in der Phase-3-Studie PARAISO mit rund 900 Menschen mit frühem Parkinson."
   },
   "belege": [
-    { "titel": "Prothena: Jahresbericht Form 10-K für 2025 (Partner, Umsatz, Risiken)", "url": "https://www.sec.gov/Archives/edgar/data/1559053/000155905326000008/prta-20251231.htm", "abgerufen": "2026-12-06" },
-    { "titel": "Prothena Reports Fourth Quarter and Full Year 2025 Financial Results (Pressemitteilung, 19.02.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1559053/000155905326000003/exhibit991q42025earningsre.htm", "abgerufen": "2026-12-06" }
+    {
+      "titel": "Prothena: Ergebnisse drittes Quartal 2026 (Pressemitteilung, 05.11.2026)",
+      "url": "https://finviz.com/news/417789/prothena-reports-third-quarter-2026-financial-results-and-business-highlights",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Prothena: Form 10-Q drittes Quartal 2026 (Ende der PRX019-Lizenz)",
+      "url": "https://www.sec.gov/Archives/edgar/data/0001559053/000155905326000031/prta-20260930.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Fierce Biotech: BMS gibt PRX019 nach Phase 1 zurück",
+      "url": "https://www.fiercebiotech.com/biotech/bms-walks-away-80m-phase-1-neurodegeneration-bet",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Prothena: Jahresbericht Form 10-K für 2025 (Partner, Umsatz, Risiken)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1559053/000155905326000008/prta-20251231.htm",
+      "abgerufen": "2026-12-06"
+    }
   ]
 }

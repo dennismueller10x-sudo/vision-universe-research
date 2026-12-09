@@ -1,21 +1,45 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "KRMN",
-  "stand": "2026-12-06",
+  "stand": "2026-12-09",
   "hook": "Ein Zulieferer, der in über 130 *Raketen*- und Raumfahrtprogrammen steckt.",
   "satz": "Karman baut Bauteile und Systeme für Raketen, Abfangraketen und Trägerraketen, etwa Nutzlast-Schutzhüllen, Stufentrennungen und Antriebsteile.",
   "karte": "Zulieferer für Raketen und Raumfahrt",
   "bausteine": [
-    { "icon": "shield", "name": "Abwehr" },
-    { "icon": "rocket", "name": "Raumfahrt" },
-    { "icon": "gear", "name": "Antriebe" }
+    {
+      "icon": "shield",
+      "name": "Abwehr"
+    },
+    {
+      "icon": "rocket",
+      "name": "Raumfahrt"
+    },
+    {
+      "icon": "gear",
+      "name": "Antriebe"
+    }
   ],
   "geldquellen": {
     "gj": 2025,
     "items": [
-      { "name": "Hyperschall & Abwehr", "icon": "shield", "anteil": 32, "text": "Teile für strategische Raketenabwehr und Hyperschall-Tests. 150,0 Mio. $, plus 30,9 %." },
-      { "name": "Raumfahrt & Start", "icon": "rocket", "anteil": 32, "text": "Bauteile für Trägerraketen und Raketentriebwerke. 149,8 Mio. $, plus 30,2 %." },
-      { "name": "Taktische Raketen", "icon": "bolt", "anteil": 36, "text": "Teile für Lenkraketen, Drohnen und Kampfmunition. 171,7 Mio. $, plus 48,5 %." }
+      {
+        "name": "Hyperschall & Abwehr",
+        "icon": "shield",
+        "anteil": 32,
+        "text": "Teile für strategische Raketenabwehr und Hyperschall-Tests. 150,0 Mio. $, plus 30,9 %."
+      },
+      {
+        "name": "Raumfahrt & Start",
+        "icon": "rocket",
+        "anteil": 32,
+        "text": "Bauteile für Trägerraketen und Raketentriebwerke. 149,8 Mio. $, plus 30,2 %."
+      },
+      {
+        "name": "Taktische Raketen",
+        "icon": "bolt",
+        "anteil": 36,
+        "text": "Teile für Lenkraketen, Drohnen und Kampfmunition. 171,7 Mio. $, plus 48,5 %."
+      }
     ]
   },
   "schaetzfrage": {
@@ -25,23 +49,86 @@
     "text": "Von 345,3 auf 471,5 Mio. $: ein Plus von 36,6 %."
   },
   "staerken": [
-    { "icon": "users", "titel": "Viele Auftraggeber", "kurz": "Über 80 Kunden, über 130 Programme.", "text": "Karman liefert an mehr als 80 Hauptauftragnehmer der Raumfahrt- und Rüstungsindustrie. Ein einzelnes Programm trägt so nicht das ganze Geschäft." },
-    { "icon": "box", "titel": "Hoher Auftragsbestand", "kurz": "801,1 Mio. $ Ende 2025.", "text": "Der Auftragsbestand stieg 2025 um 38,2 % und lag damit deutlich über einem Jahresumsatz." },
-    { "icon": "up", "titel": "Wachstum in allen Bereichen", "kurz": "Alle drei Märkte zweistellig.", "text": "Alle drei Endmärkte wuchsen 2025 um mehr als 30 %, getrieben unter anderem von Drohnen, Lenkraketen und Raketenabwehr." }
+    {
+      "icon": "users",
+      "titel": "Viele Auftraggeber",
+      "kurz": "Über 80 Kunden, über 130 Programme.",
+      "text": "Karman liefert an mehr als 80 Hauptauftragnehmer der Raumfahrt- und Rüstungsindustrie. Ein einzelnes Programm trägt so nicht das ganze Geschäft."
+    },
+    {
+      "icon": "box",
+      "titel": "Hoher Auftragsbestand",
+      "kurz": "Rund 1,7 Mrd. $ Ende September 2026.",
+      "text": "Der Auftragsbestand hat sich seit Ende 2025 (801,1 Mio. $) etwa verdoppelt. Im 3. Quartal 2026 kamen rund 465 Mio. $ neue Aufträge dazu, darunter ein Vertrag mit Lockheed Martin."
+    },
+    {
+      "icon": "up",
+      "titel": "Schnelles Wachstum",
+      "kurz": "Plus 58,7 % in neun Monaten.",
+      "text": "In den neun Monaten bis Ende September 2026 stieg der Umsatz auf 534,9 Mio. $, der Nettogewinn auf 42,7 Mio. $. Ohne Zukäufe wuchs Karman im 3. Quartal um 25 %."
+    }
   ],
   "risiken": [
-    { "icon": "bank", "titel": "Abhängig vom US-Militär", "kurz": "Viel Umsatz aus Militäraufträgen.", "text": "Ein großer Teil des Umsatzes stammt laut Unternehmen aus Verträgen mit dem US-Militär. Kürzungen im Verteidigungshaushalt treffen Karman direkt." },
-    { "icon": "cal", "titel": "Programme verschieben sich", "kurz": "Zeitpläne liegen beim Kunden.", "text": "Umsatz hängt am Takt von Starts und Programmen. 2025 sanken etwa die Erlöse mit bemannten Missionen und der SLS-Rakete." },
-    { "icon": "building", "titel": "Zukäufe integrieren", "kurz": "Mehrere Übernahmen auf einmal.", "text": "Anfang 2026 kamen Seemann Composites und MSC dazu. Zukäufe müssen eingegliedert werden, das bindet Management und Geld." }
+    {
+      "icon": "bank",
+      "titel": "Abhängig vom US-Militär",
+      "kurz": "Viel Umsatz aus Militäraufträgen.",
+      "text": "Ein großer Teil des Umsatzes stammt laut Unternehmen aus Verträgen mit dem US-Militär. Kürzungen im Verteidigungshaushalt treffen Karman direkt."
+    },
+    {
+      "icon": "cal",
+      "titel": "Programme verschieben sich",
+      "kurz": "Zeitpläne liegen beim Kunden.",
+      "text": "Umsatz hängt am Takt von Starts und Programmen. 2025 sanken etwa die Erlöse mit der SLS-Rakete. Seit 23. März 2026 führt zudem ein neuer Chef, Jon Rambeau, die Firma."
+    },
+    {
+      "icon": "building",
+      "titel": "Zukäufe auf Kredit",
+      "kurz": "Langfristige Schulden 851,5 Mio. $.",
+      "text": "Im August 2026 kaufte Karman Walker Precision (Großbritannien) für rund 95 Mio. $ auf Kredit. Die langfristigen Schulden stiegen seit Ende 2025 von 495,3 auf 851,5 Mio. $."
+    }
   ],
   "quiz": {
     "frage": "An wie viele Hauptauftragnehmer liefert Karman?",
-    "optionen": ["Über 8", "Über 80", "Über 800"],
+    "optionen": [
+      "Über 8",
+      "Über 80",
+      "Über 800"
+    ],
     "richtig": 1,
     "text": "Karman beliefert mehr als 80 Hauptauftragnehmer in über 130 Programmen."
   },
   "belege": [
-    { "titel": "Karman Space & Defense: Ergebnisse viertes Quartal und Geschäftsjahr 2025 (Investor Relations)", "url": "https://investors.karman-sd.com/News--Events/press-releases/news-details/2026/Karman-Space--Defense-Reports-Fourth-Quarter-and-Full-Fiscal-Year-2025-Financial-Results/default.aspx", "abgerufen": "2026-12-06" },
-    { "titel": "Karman Space & Defense Reports Fourth Quarter and Full Fiscal Year 2025 Financial Results (Business Wire)", "url": "https://www.businesswire.com/news/home/20260325074947/en/Karman-Space-Defense-Reports-Fourth-Quarter-and-Full-Fiscal-Year-2025-Financial-Results", "abgerufen": "2026-12-06" }
-  ]
+    {
+      "titel": "Karman Holdings: Quartalsbericht 3. Quartal 2026 (Form 10-Q)",
+      "url": "https://www.sec.gov/Archives/edgar/data/2040127/000119312526450476/krmn-20260930.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Karman Space & Defense: Ergebnisse drittes Quartal 2026 (Business Wire, 05.11.2026)",
+      "url": "https://www.businesswire.com/news/home/20261105365340/en/",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Karman Holdings: 8-K vom 28.08.2026, Kauf von Walker Precision und Krediterhöhung (Boardroom Alpha)",
+      "url": "https://www.boardroomalpha.com/sec/krmn-8-k-2026-08-28-0001193125-26-374378",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Karman Space & Defense: Jon Rambeau wird CEO (Business Wire, 12.03.2026)",
+      "url": "https://www.businesswire.com/news/home/20260312365010/en/",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Karman Space & Defense: Ergebnisse viertes Quartal und Geschäftsjahr 2025 (Investor Relations)",
+      "url": "https://investors.karman-sd.com/News--Events/press-releases/news-details/2026/Karman-Space--Defense-Reports-Fourth-Quarter-and-Full-Fiscal-Year-2025-Financial-Results/default.aspx",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "Karman Space & Defense Reports Fourth Quarter and Full Fiscal Year 2025 Financial Results (Business Wire)",
+      "url": "https://www.businesswire.com/news/home/20260325074947/en/Karman-Space-Defense-Reports-Fourth-Quarter-and-Full-Fiscal-Year-2025-Financial-Results",
+      "abgerufen": "2026-12-06"
+    }
+  ],
+  "datenstand": "2026-09-30"
 }

@@ -1,21 +1,42 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "DK",
-  "stand": "2026-12-06",
+  "stand": "2026-12-09",
   "hook": "Vier Raffinerien im Süden der USA – und ein *Pipeline*-Netz als Gewinnstütze.",
   "satz": "Ein US-Raffineriebetreiber, der in Texas, Arkansas und Louisiana Rohöl zu Benzin und Diesel verarbeitet und Pipelines und Tanklager besitzt.",
   "karte": "Raffinerien und Pipelines in den USA",
   "bausteine": [
-    { "icon": "factory", "name": "Raffinerien" },
-    { "icon": "drop", "name": "Kraftstoffe" },
-    { "icon": "truck", "name": "Logistik" }
+    {
+      "icon": "factory",
+      "name": "Raffinerien"
+    },
+    {
+      "icon": "drop",
+      "name": "Kraftstoffe"
+    },
+    {
+      "icon": "truck",
+      "name": "Logistik"
+    }
   ],
   "segmente": {
     "gj": 2025,
     "einheit": "Mio. $",
     "items": [
-      { "name": "Raffinerien", "icon": "factory", "umsatz": 10209.1, "gewinn": 803.4, "text": "Vier Raffinerien mit zusammen 302.000 Barrel Tageskapazität. 803,4 Mio. $ Sparten-EBITDA." },
-      { "name": "Logistik", "icon": "truck", "umsatz": 513.8, "gewinn": 395.6, "text": "Pipelines, Tanklager und Wasserentsorgung über Delek Logistics. Umsatz ohne Konzerngeschäfte, 395,6 Mio. $ EBITDA." }
+      {
+        "name": "Raffinerien",
+        "icon": "factory",
+        "umsatz": 10209.1,
+        "gewinn": 803.4,
+        "text": "Vier Raffinerien mit zusammen 302.000 Barrel Tageskapazität. 803,4 Mio. $ Sparten-EBITDA."
+      },
+      {
+        "name": "Logistik",
+        "icon": "truck",
+        "umsatz": 513.8,
+        "gewinn": 395.6,
+        "text": "Pipelines, Tanklager und Wasserentsorgung über Delek Logistics. Umsatz ohne Konzerngeschäfte, 395,6 Mio. $ EBITDA."
+      }
     ]
   },
   "schaetzfrage": {
@@ -25,23 +46,86 @@
     "text": "395,6 von 1.199,0 Mio. $ Sparten-EBITDA kamen 2025 aus der Logistik, bei nur 513,8 Mio. $ Fremdumsatz."
   },
   "staerken": [
-    { "icon": "loop", "titel": "Stabile Logistik-Gebühren", "kurz": "Feste Tarife und Mindestmengen.", "text": "Die Logistik verdient an festen Gebühren je durchgeleiteter Menge, oft mit vertraglich zugesagten Mindestmengen." },
-    { "icon": "pin", "titel": "Rohöl aus Texas", "kurz": "Leichtes WTI-Öl als Hauptquelle.", "text": "Die Raffinerien liegen im Süden der USA und beziehen vor allem leichtes texanisches WTI-Rohöl." },
-    { "icon": "up", "titel": "Bessere Raffineriemarge", "kurz": "Marge 2025 mehr als verdoppelt.", "text": "Die Raffineriemarge stieg 2025 um 119 % auf 1.393,9 Mio. $, nach einem schwachen Jahr 2024." }
+    {
+      "icon": "loop",
+      "titel": "Stabile Logistik-Gebühren",
+      "kurz": "Feste Tarife und Mindestmengen.",
+      "text": "Die Logistik verdient an festen Gebühren je durchgeleiteter Menge, oft mit vertraglich zugesagten Mindestmengen."
+    },
+    {
+      "icon": "pin",
+      "titel": "Rohöl aus Texas",
+      "kurz": "Leichtes WTI-Öl als Hauptquelle.",
+      "text": "Die Raffinerien liegen im Süden der USA und beziehen vor allem leichtes texanisches WTI-Rohöl."
+    },
+    {
+      "icon": "up",
+      "titel": "Rekordquartal 2026",
+      "kurz": "1.133,8 Mio. $ Gewinn im 3. Quartal.",
+      "text": "Im dritten Quartal 2026 verdiente Delek 1.133,8 Mio. $ nach 178,0 Mio. $ ein Jahr zuvor. Höhere Raffineriemargen und Ausnahmen von der Biokraftstoff-Pflicht (SREs) trugen dazu bei."
+    }
   ],
   "risiken": [
-    { "icon": "down", "titel": "Schwankende Margen", "kurz": "Abstand Rohöl zu Benzin zählt.", "text": "Das Raffinerie-EBITDA lag 2024 bei minus 156,3 Mio. $, 2025 bei plus 803,4 Mio. $. Die Spanne zwischen Rohöl- und Kraftstoffpreisen schwankt stark." },
-    { "icon": "leaf", "titel": "Kosten für Biokraftstoff-Quote", "kurz": "RINs müssen beschafft werden.", "text": "US-Regeln verlangen Biokraftstoff-Anteile. Delek muss dafür Zertifikate (RINs) erwerben, deren Preis stark schwanken kann." },
-    { "icon": "dollar", "titel": "Hohe Zinslast", "kurz": "345 Mio. $ Zinsen 2025.", "text": "2025 fielen 345,3 Mio. $ Nettozinsen an. Unterm Strich stand ein Verlust von 22,8 Mio. $." }
+    {
+      "icon": "down",
+      "titel": "Schwankende Margen",
+      "kurz": "Abstand Rohöl zu Benzin zählt.",
+      "text": "Das Raffinerie-EBITDA lag 2024 bei minus 156,3 Mio. $, 2025 bei plus 803,4 Mio. $. 2026 folgte auf einen Quartalsverlust von 201,3 Mio. $ ein Rekordquartal."
+    },
+    {
+      "icon": "leaf",
+      "titel": "Kosten für Biokraftstoff-Quote",
+      "kurz": "RINs müssen beschafft werden.",
+      "text": "US-Regeln verlangen Biokraftstoff-Anteile. Delek muss dafür Zertifikate (RINs) erwerben, deren Preis stark schwanken kann."
+    },
+    {
+      "icon": "dollar",
+      "titel": "Hohe Schulden",
+      "kurz": "3,39 Mrd. $ langfristige Schulden.",
+      "text": "Ende September 2026 standen 3.389,8 Mio. $ langfristige Schulden in der Bilanz. Im November 2026 zahlte Delek den Laufzeitkredit zurück, auch mit einer Wandelanleihe über 460 Mio. $."
+    }
   ],
   "quiz": {
     "frage": "Wie viele Raffinerien betreibt Delek US?",
-    "optionen": ["Zwei", "Vier", "Zwölf"],
+    "optionen": [
+      "Zwei",
+      "Vier",
+      "Zwölf"
+    ],
     "richtig": 1,
     "text": "Delek betreibt vier Raffinerien: Tyler und Big Spring in Texas, El Dorado in Arkansas, Krotz Springs in Louisiana."
   },
   "belege": [
-    { "titel": "Delek US Holdings: Jahresbericht 2025 (Form 10-K, Sparten und Raffinerien)", "url": "https://www.sec.gov/Archives/edgar/data/1694426/000162828026012664/dk-20251231.htm", "abgerufen": "2026-12-06" },
-    { "titel": "Delek US: Ergebnisse viertes Quartal 2025 (Pressemitteilung)", "url": "https://www.sec.gov/Archives/edgar/data/1694426/000162828026012561/dk-ex991earningsreleasex12.htm", "abgerufen": "2026-12-06" }
-  ]
+    {
+      "titel": "Delek US Holdings: Jahresbericht 2025 (Form 10-K, Sparten und Raffinerien)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1694426/000162828026012664/dk-20251231.htm",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "Delek US: Ergebnisse viertes Quartal 2025 (Pressemitteilung)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1694426/000162828026012561/dk-ex991earningsreleasex12.htm",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "Delek US: Ergebnisse drittes Quartal 2026 (Pressemitteilung, Form 8-K)",
+      "url": "https://www.sec.gov/Archives/edgar/data/0001694426/000162828026071294/dk-ex991earningsreleasex09.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Delek US: Wandelanleihe über 400 Mio. $ bepreist (Business Wire, 24.09.2026)",
+      "url": "https://secure.businesswire.com/news/home/20260924386580/en/Delek-US-Holdings-Inc.-Announces-Pricing-of-%24400-Million-of-Convertible-Senior-Notes",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Delek US: Laufzeitkredit vollständig zurückgezahlt (Form 8-K, 16.11.2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/0001694426/000162828026074279/dk-20261116.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "SEC: Delek US Holdings, Meldungen und Zahlen (submissions/companyfacts)",
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001694426.json",
+      "abgerufen": "2026-12-09"
+    }
+  ],
+  "datenstand": "2026-09-30"
 }

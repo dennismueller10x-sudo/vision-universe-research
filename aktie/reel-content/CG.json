@@ -1,14 +1,24 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "CG",
-  "stand": "2026-12-06",
+  "stand": "2026-12-09",
+  "datenstand": "2026-09-30",
   "hook": "Eine Firma, die mit dem Geld anderer ganze *Unternehmen* kauft.",
   "satz": "Carlyle verwaltet Geld von Pensionskassen und anderen Anlegern, kauft damit Firmen, vergibt Kredite und verdient an Gebühren und Gewinnbeteiligungen.",
   "karte": "Verwalter für Beteiligungen",
   "bausteine": [
-    { "icon": "factory", "name": "Firmenkäufe" },
-    { "icon": "bank", "name": "Kredite" },
-    { "icon": "wallet", "name": "Gebühren" }
+    {
+      "icon": "factory",
+      "name": "Firmenkäufe"
+    },
+    {
+      "icon": "bank",
+      "name": "Kredite"
+    },
+    {
+      "icon": "wallet",
+      "name": "Gebühren"
+    }
   ],
   "schaetzfrage": {
     "frage": "Wie viel Prozent der Gebühren-Gewinne 2025 kamen aus dem Kreditgeschäft?",
@@ -17,24 +27,80 @@
     "text": "402 von 1.240 Mio. $ Gewinn aus Gebühren (Fee Related Earnings) kamen 2025 aus Global Credit."
   },
   "staerken": [
-    { "icon": "gem", "titel": "Viel verwaltetes Geld", "kurz": "477 Mrd. $ Ende 2025.", "text": "Ende 2025 verwaltete Carlyle 477 Mrd. $, ein Rekord. Auf 169,5 Mrd. $ davon fallen laufende Gebühren an." },
-    { "icon": "loop", "titel": "Planbare Gebühren", "kurz": "1,24 Mrd. $ Gewinn aus Gebühren.", "text": "Verwaltungsgebühren fließen unabhängig von Verkäufen. 2025 brachten sie einen Gewinn von 1,24 Mrd. $, 12 % mehr als im Vorjahr." },
-    { "icon": "up", "titel": "Zweitmarkt wächst", "kurz": "AlpInvest: plus fast 60 %.", "text": "Die Sparte AlpInvest kauft Anteile an bestehenden Fonds. Ihr Gewinn aus Gebühren stieg 2025 auf 274 Mio. $." }
+    {
+      "icon": "gem",
+      "titel": "Viel verwaltetes Geld",
+      "kurz": "479 Mrd. $ Ende September 2026.",
+      "text": "Ende 2025 verwaltete Carlyle 477 Mrd. $, Ende September 2026 waren es 479 Mrd. $. Auf 169,5 Mrd. $ davon fielen Ende 2025 laufende Gebühren an."
+    },
+    {
+      "icon": "loop",
+      "titel": "Planbare Gebühren",
+      "kurz": "1,24 Mrd. $ Gewinn aus Gebühren.",
+      "text": "Verwaltungsgebühren fließen unabhängig von Verkäufen. 2025 brachten sie 1,24 Mrd. $ Gewinn, 12 % mehr. In den ersten neun Monaten 2026 lagen sie mit 1.796 Mio. $ auf Vorjahreshöhe."
+    },
+    {
+      "icon": "up",
+      "titel": "Zweitmarkt wächst",
+      "kurz": "AlpInvest: plus fast 60 %.",
+      "text": "Die Sparte AlpInvest kauft Anteile an bestehenden Fonds. Ihr Gewinn aus Gebühren stieg 2025 auf 274 Mio. $."
+    }
   ],
   "risiken": [
-    { "icon": "chart", "titel": "Abhängig von Märkten", "kurz": "Verkäufe brauchen gute Börsen.", "text": "Gewinnbeteiligungen fließen erst, wenn Beteiligungen mit Gewinn verkauft werden. Bei schwachen Märkten verschieben sich Verkäufe und Einnahmen." },
-    { "icon": "users", "titel": "Wettbewerb um Anleger", "kurz": "Viele Häuser werben um Geld.", "text": "Große Vermögensverwalter konkurrieren um dieselben Pensionskassen und Staatsfonds. Neue Fonds lassen sich dann schwerer füllen." },
-    { "icon": "pct", "titel": "Zinsen", "kurz": "Teure Kredite bremsen Käufe.", "text": "Firmenkäufe werden oft zum Teil mit Krediten bezahlt. Hohe Zinsen machen solche Käufe teurer und drücken die Renditen der Fonds." }
+    {
+      "icon": "chart",
+      "titel": "Abhängig von Märkten",
+      "kurz": "Neun Monate 2026 mit Verlust.",
+      "text": "Gewinnbeteiligungen hängen an Bewertungen. In den ersten neun Monaten 2026 lagen sie bei minus 1.263 Mio. $ (Vorjahr plus 255 Mio. $). Ergebnis: 2,8 Mio. $ Verlust nach 450,6 Mio. $ Gewinn."
+    },
+    {
+      "icon": "users",
+      "titel": "Wettbewerb um Anleger",
+      "kurz": "Viele Häuser werben um Geld.",
+      "text": "Große Vermögensverwalter konkurrieren um dieselben Pensionskassen und Staatsfonds. Neue Fonds lassen sich dann schwerer füllen."
+    },
+    {
+      "icon": "pct",
+      "titel": "Zinsen",
+      "kurz": "Teure Kredite bremsen Käufe.",
+      "text": "Firmenkäufe werden oft zum Teil mit Krediten bezahlt. Hohe Zinsen machen solche Käufe teurer und drücken die Renditen der Fonds."
+    }
   ],
   "quiz": {
     "frage": "Wie viel Geld verwaltete Carlyle Ende 2025?",
-    "optionen": ["47 Mrd. $", "477 Mrd. $", "4.770 Mrd. $"],
+    "optionen": [
+      "47 Mrd. $",
+      "477 Mrd. $",
+      "4.770 Mrd. $"
+    ],
     "richtig": 1,
     "text": "477 Mrd. $ zum 31.12.2025, so viel wie nie zuvor."
   },
   "belege": [
-    { "titel": "The Carlyle Group: Jahresbericht 2025 (Form 10-K)", "url": "https://www.sec.gov/Archives/edgar/data/1527166/000152716626000009/cg-20251231.htm", "abgerufen": "2026-12-06" },
-    { "titel": "Carlyle (CG) Q4 2025 Earnings Call (Yahoo Finance)", "url": "https://finance.yahoo.com/news/carlyle-cg-q4-2025-earnings-152900131.html", "abgerufen": "2026-12-06" },
-    { "titel": "The Carlyle Group Inc (CG) Q4 2025 Earnings Call Highlights (Yahoo Finance)", "url": "https://finance.yahoo.com/news/carlyle-group-inc-cg-q4-210249953.html", "abgerufen": "2026-12-06" }
+    {
+      "titel": "The Carlyle Group: Jahresbericht 2025 (Form 10-K)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1527166/000152716626000009/cg-20251231.htm",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "Carlyle (CG) Q4 2025 Earnings Call (Yahoo Finance)",
+      "url": "https://finance.yahoo.com/news/carlyle-cg-q4-2025-earnings-152900131.html",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "The Carlyle Group Inc (CG) Q4 2025 Earnings Call Highlights (Yahoo Finance)",
+      "url": "https://finance.yahoo.com/news/carlyle-group-inc-cg-q4-210249953.html",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "The Carlyle Group: Quartalsbericht drittes Quartal 2026 (Form 10-Q)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1527166/000152716626000053/cg-20260930.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "The Carlyle Group: Ergebnisse drittes Quartal 2026 (Form 8-K, Anlage 99.1)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1527166/000152716626000049/cg202609308-kexx991.htm",
+      "abgerufen": "2026-12-09"
+    }
   ]
 }

@@ -1,23 +1,58 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "CMTV",
-  "stand": "2026-12-06",
+  "stand": "2026-12-09",
+  "datenstand": "2026-09-30",
   "hook": "Eine Dorfbank aus Vermont, die es seit *1851* gibt.",
   "satz": "Community Bancorp ist die Mutter der Community National Bank in Derby, Vermont: Kredite und Konten für Familien, Firmen und Gemeinden im Norden Vermonts.",
   "karte": "Regionalbank im Norden Vermonts",
   "bausteine": [
-    { "icon": "home", "name": "Baukredite" },
-    { "icon": "store", "name": "Firmenkredite" },
-    { "icon": "wallet", "name": "Konten" }
+    {
+      "icon": "home",
+      "name": "Baukredite"
+    },
+    {
+      "icon": "store",
+      "name": "Firmenkredite"
+    },
+    {
+      "icon": "wallet",
+      "name": "Konten"
+    }
   ],
   "geldquellen": {
     "gj": 2025,
     "items": [
-      { "name": "Kreditzinsen", "icon": "bank", "anteil": 81, "text": "Zinsen und Gebühren auf Kredite für Häuser, Gewerbe, Autos und Gemeinden. 55,5 Mio. $." },
-      { "name": "Anleihen und Geldanlagen", "icon": "chart", "anteil": 8, "text": "Zinsen und Dividenden auf Wertpapiere und kurzfristige Einlagen. 5,4 Mio. $." },
-      { "name": "Kontogebühren", "icon": "card", "anteil": 6, "text": "Gebühren für Konten und Bankdienste. 3,9 Mio. $." },
-      { "name": "Kreditgeschäft extra", "icon": "home", "anteil": 3, "text": "Erträge aus weitergegebenen Hypotheken und weitere Kreditgebühren. 1,8 Mio. $." },
-      { "name": "Sonstiges", "icon": "dots", "anteil": 3, "text": "Übrige Erträge der Bank. 2,3 Mio. $." }
+      {
+        "name": "Kreditzinsen",
+        "icon": "bank",
+        "anteil": 81,
+        "text": "Zinsen und Gebühren auf Kredite für Häuser, Gewerbe, Autos und Gemeinden. 55,5 Mio. $."
+      },
+      {
+        "name": "Anleihen und Geldanlagen",
+        "icon": "chart",
+        "anteil": 8,
+        "text": "Zinsen und Dividenden auf Wertpapiere und kurzfristige Einlagen. 5,4 Mio. $."
+      },
+      {
+        "name": "Kontogebühren",
+        "icon": "card",
+        "anteil": 6,
+        "text": "Gebühren für Konten und Bankdienste. 3,9 Mio. $."
+      },
+      {
+        "name": "Kreditgeschäft extra",
+        "icon": "home",
+        "anteil": 3,
+        "text": "Erträge aus weitergegebenen Hypotheken und weitere Kreditgebühren. 1,8 Mio. $."
+      },
+      {
+        "name": "Sonstiges",
+        "icon": "dots",
+        "anteil": 3,
+        "text": "Übrige Erträge der Bank. 2,3 Mio. $."
+      }
     ]
   },
   "schaetzfrage": {
@@ -27,23 +62,75 @@
     "text": "Rund 33 $: 20,0 von 60,9 Mio. $ Zinseinnahmen gingen an Sparer und Geldgeber. Der Gewinn lag bei 17,0 Mio. $."
   },
   "staerken": [
-    { "icon": "clock", "titel": "Seit 1851 im Geschäft", "kurz": "Über 170 Jahre Bankgeschichte.", "text": "Die Bank begann 1851 als Peoples Bank und hieß lange National Bank of Derby Line. Seit 1975 trägt sie den Namen Community National Bank." },
-    { "icon": "users", "titel": "Nah an den Kunden", "kurz": "Setzt auf lange Kundenbeziehungen.", "text": "Die Bank betreut Privatleute, Firmen, Vereine und Gemeinden. Die US-Mittelstandsbehörde SBA zeichnete sie früher als größten Kreditgeber ihres 7(a)-Programms in Vermont aus." },
-    { "icon": "up", "titel": "Mehr Gewinn 2025", "kurz": "17,0 nach 12,8 Mio. $.", "text": "Der Zinsüberschuss stieg 2025 auf 40,9 Mio. $ nach 34,6 Mio. $. Die Zinseinnahmen wuchsen vor allem durch mehr Kredite." }
+    {
+      "icon": "clock",
+      "titel": "Seit 1851 im Geschäft",
+      "kurz": "Seit Februar 2026 an der Nasdaq.",
+      "text": "Die Bank begann 1851 als Peoples Bank. Die Aktie der Mutter Community Bancorp wird seit dem 02.02.2026 an der Nasdaq gehandelt, vorher im Freiverkehr OTCQX."
+    },
+    {
+      "icon": "users",
+      "titel": "Nah an den Kunden",
+      "kurz": "Setzt auf lange Kundenbeziehungen.",
+      "text": "Die Bank betreut Privatleute, Firmen, Vereine und Gemeinden. Die US-Mittelstandsbehörde SBA zeichnete sie früher als größten Kreditgeber ihres 7(a)-Programms in Vermont aus."
+    },
+    {
+      "icon": "up",
+      "titel": "Gewinn wächst weiter",
+      "kurz": "14,1 Mio. $ in neun Monaten.",
+      "text": "In den neun Monaten bis 30.09.2026 verdiente die Bank 14,1 Mio. $ nach 12,3 Mio. $ ein Jahr zuvor. Der Zinsüberschuss stieg auf 33,9 Mio. $ nach 29,8 Mio. $."
+    }
   ],
   "risiken": [
-    { "icon": "pin", "titel": "Eine kleine Region", "kurz": "Fast alles in Nord-Vermont.", "text": "Kredite und Einlagen konzentrieren sich auf Nord- und Zentral-Vermont. Eine schwache Wirtschaft dort trifft die Bank direkt." },
-    { "icon": "home", "titel": "Viel Immobilien-Sicherheit", "kurz": "Hoher Anteil an Immobilienkrediten.", "text": "Ein großer Teil der Kredite ist durch Immobilien gesichert. Fallen die Preise, muss die Bank mehr für mögliche Ausfälle zurücklegen." },
-    { "icon": "pct", "titel": "Zinsänderungen", "kurz": "Zinsen bestimmen den Ertrag.", "text": "Ändern sich die Marktzinsen, kann der Abstand zwischen Kredit- und Sparzinsen schrumpfen. Zudem konkurriert die Bank mit drei der größten Banken Vermonts." }
+    {
+      "icon": "pin",
+      "titel": "Eine kleine Region",
+      "kurz": "Fast alles in Nord-Vermont.",
+      "text": "Kredite und Einlagen konzentrieren sich auf Nord- und Zentral-Vermont. Eine schwache Wirtschaft dort trifft die Bank direkt."
+    },
+    {
+      "icon": "home",
+      "titel": "Viel Immobilien-Sicherheit",
+      "kurz": "Hoher Anteil an Immobilienkrediten.",
+      "text": "Ein großer Teil der Kredite ist durch Immobilien gesichert. Die Rücklage für Kreditausfälle stieg von 10,9 Mio. $ Ende 2025 auf 12,3 Mio. $ Ende September 2026."
+    },
+    {
+      "icon": "pct",
+      "titel": "Zinsänderungen",
+      "kurz": "Zinsen bestimmen den Ertrag.",
+      "text": "Ändern sich die Marktzinsen, kann der Abstand zwischen Kredit- und Sparzinsen schrumpfen. Zudem konkurriert die Bank mit drei der größten Banken Vermonts."
+    }
   ],
   "quiz": {
     "frage": "Wie viele Filialen mit vollem Angebot hat die Bank?",
-    "optionen": ["12", "45", "120"],
+    "optionen": [
+      "12",
+      "45",
+      "120"
+    ],
     "richtig": 0,
     "text": "12 Filialen in sechs Bezirken Vermonts, dazu Kreditbüros in Chittenden County und in New Hampshire."
   },
   "belege": [
-    { "titel": "Community Bancorp: Jahresbericht 10-K für 2025 (Geschäft, Filialen, Risiken)", "url": "https://www.sec.gov/Archives/edgar/data/718413/000165495426002870/cmtv_10k.htm", "abgerufen": "2026-12-06" },
-    { "titel": "Community Bancorp: Geschäftsbericht 2025 (Anlage 13, Gewinn- und Verlustrechnung)", "url": "https://www.sec.gov/Archives/edgar/data/718413/000165495426002870/cmtv_ex13.htm", "abgerufen": "2026-12-06" }
+    {
+      "titel": "Community Bancorp: Jahresbericht 10-K für 2025 (Geschäft, Filialen, Risiken)",
+      "url": "https://www.sec.gov/Archives/edgar/data/718413/000165495426002870/cmtv_10k.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Community Bancorp: Geschäftsbericht 2025 (Anlage 13, Gewinn- und Verlustrechnung)",
+      "url": "https://www.sec.gov/Archives/edgar/data/718413/000165495426002870/cmtv_ex13.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Community Bancorp: Quartalsbericht drittes Quartal 2026 (Form 10-Q)",
+      "url": "https://www.sec.gov/Archives/edgar/data/718413/000165495426009749/cmtv_10q.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Community Bancorp: Zulassung an der Nasdaq ab 02.02.2026 (Form 8-K)",
+      "url": "https://www.sec.gov/Archives/edgar/data/718413/000165495426000702/cmtv_8k.htm",
+      "abgerufen": "2026-12-09"
+    }
   ]
 }

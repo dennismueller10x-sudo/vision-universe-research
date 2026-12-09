@@ -1,39 +1,101 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "KURA",
-  "stand": "2026-12-06",
+  "stand": "2026-12-09",
   "hook": "Seit November 2025 verkauft die Firma ihr erstes *Krebsmedikament*.",
   "satz": "Ein US-Biotech für zielgerichtete Krebsmittel; sein erstes Medikament KOMZIFTI gegen eine Form von Blutkrebs (AML) ist seit November 2025 zugelassen.",
   "karte": "Biotech gegen Blutkrebs",
   "bausteine": [
-    { "icon": "flask", "name": "Forschung" },
-    { "icon": "health", "name": "Medikament" },
-    { "icon": "users", "name": "Partner" }
+    {
+      "icon": "flask",
+      "name": "Forschung"
+    },
+    {
+      "icon": "health",
+      "name": "Medikament"
+    },
+    {
+      "icon": "users",
+      "name": "Partner"
+    }
   ],
   "schaetzfrage": {
-    "frage": "Wie viel Prozent vom Umsatz 2025 kamen aus dem Verkauf des eigenen Medikaments?",
-    "antwort": 3,
+    "frage": "2025 kamen nur 3 % vom Umsatz aus KOMZIFTI. Wie viel Prozent im 3. Quartal 2026?",
+    "antwort": 61,
     "einheit": "%",
-    "text": "Nur 2,1 von 67,5 Mio. $ waren Verkäufe von KOMZIFTI. 65,4 Mio. $ kamen aus der Partnerschaft mit Kyowa Kirin."
+    "text": "13,9 von 22,8 Mio. $ Umsatz im 3. Quartal 2026 waren Verkäufe von KOMZIFTI, 53 % mehr als im Vorquartal."
   },
   "staerken": [
-    { "icon": "clock", "titel": "Einmal täglich als Tablette", "kurz": "Einfache Einnahme für Patienten.", "text": "KOMZIFTI ist laut Kura der erste von der FDA zugelassene Menin-Hemmer zur einmal täglichen Einnahme. Die Patienten sind oft älter und nehmen viele Medikamente." },
-    { "icon": "users", "titel": "Starker Partner", "kurz": "Kyowa Kirin zahlte 330 Mio. $ vorab.", "text": "Der japanische Pharmakonzern Kyowa Kirin teilt Entwicklung und Vermarktung. Weitere Meilensteinzahlungen von bis zu 1,161 Mrd. $ sind möglich." },
-    { "icon": "wallet", "titel": "Viel Geld in der Kasse", "kurz": "667,2 Mio. $ Ende 2025.", "text": "Barmittel und kurzfristige Anlagen reichen laut Kura für den aktuellen Plan bis ins vierte Quartal 2027." }
+    {
+      "icon": "health",
+      "titel": "Einmal täglich als Tablette",
+      "kurz": "Einfache Einnahme für Patienten.",
+      "text": "KOMZIFTI ist laut Kura der erste von der FDA zugelassene Menin-Hemmer zur einmal täglichen Einnahme. Die Patienten sind oft älter und nehmen viele Medikamente."
+    },
+    {
+      "icon": "users",
+      "titel": "Starker Partner",
+      "kurz": "Kyowa Kirin zahlte 330 Mio. $ vorab.",
+      "text": "Der japanische Pharmakonzern Kyowa Kirin teilt Entwicklung und Vermarktung. Kura erwartet von ihm weitere 180 Mio. $ an Meilensteinzahlungen."
+    },
+    {
+      "icon": "up",
+      "titel": "Verkäufe ziehen an",
+      "kurz": "13,9 Mio. $ im 3. Quartal 2026.",
+      "text": "Im 3. Quartal 2026 stieg der Umsatz mit KOMZIFTI um 53 % gegenüber dem Vorquartal; rund 150 Patienten begannen neu mit dem Mittel."
+    }
   ],
   "risiken": [
-    { "icon": "health", "titel": "Ein einziges Produkt", "kurz": "Alles hängt an KOMZIFTI.", "text": "Kura hat bisher nur ein zugelassenes Medikament. Verkauft es sich schlechter als erwartet, fehlen die Einnahmen." },
-    { "icon": "users", "titel": "Wettbewerb", "kurz": "Ein weiterer Menin-Hemmer ist zugelassen.", "text": "Neben KOMZIFTI ist bereits ein anderer Menin-Hemmer zugelassen. Weitere Firmen wie Syndax und Johnson & Johnson arbeiten an ähnlichen Mitteln." },
-    { "icon": "down", "titel": "Hohe Verluste", "kurz": "278,7 Mio. $ Verlust 2025.", "text": "Forschung, Studien und der Marktstart kosten viel Geld. Die Ausgaben lagen 2025 weit über den Einnahmen von 67,5 Mio. $." }
+    {
+      "icon": "health",
+      "titel": "Ein einziges Produkt",
+      "kurz": "Alles hängt an KOMZIFTI.",
+      "text": "Kura hat bisher nur ein zugelassenes Medikament. Verkauft es sich schlechter als erwartet, fehlen die Einnahmen."
+    },
+    {
+      "icon": "bank",
+      "titel": "Neue Schulden",
+      "kurz": "Kredit von Oberland Capital.",
+      "text": "2026 schloss Kura eine Finanzierung über bis zu 300 Mio. $ mit Oberland Capital ab. Dafür fallen Zinsen von 6,95 bis 8,95 % und eine Umsatzbeteiligung an."
+    },
+    {
+      "icon": "down",
+      "titel": "Hohe Verluste",
+      "kurz": "211,9 Mio. $ Verlust in neun Monaten.",
+      "text": "In den neun Monaten bis Ende September 2026 verlor Kura 211,9 Mio. $. Barmittel und Anlagen sanken seit Ende 2025 von 667,2 auf 492,1 Mio. $."
+    }
   ],
   "quiz": {
     "frage": "Welche Krankheit behandelt KOMZIFTI?",
-    "optionen": ["Lungenkrebs", "Akute myeloische Leukämie", "Diabetes"],
+    "optionen": [
+      "Lungenkrebs",
+      "Akute myeloische Leukämie",
+      "Diabetes"
+    ],
     "richtig": 1,
     "text": "KOMZIFTI ist für Erwachsene mit rückfälliger oder resistenter AML und NPM1-Mutation zugelassen. Die Mutation steckt in rund 30 % der AML-Fälle."
   },
   "belege": [
-    { "titel": "Kura Oncology: Jahresbericht 2025 (Form 10-K)", "url": "https://www.sec.gov/Archives/edgar/data/1422143/000119312526092567/kura-20251231.htm", "abgerufen": "2026-12-06" },
-    { "titel": "Kura Oncology Reports Fourth Quarter and Full Year 2025 Financial Results (BioSpace)", "url": "https://www.biospace.com/press-releases/kura-oncology-reports-fourth-quarter-and-full-year-2025-financial-results", "abgerufen": "2026-12-06" }
-  ]
+    {
+      "titel": "Kura Oncology: Quartalsbericht 3. Quartal 2026 (Form 10-Q, Periode bis 30.09.2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1422143/000119312526455455/kura-20260930.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Kura Oncology Reports Third Quarter 2026 Financial Results and Corporate Update (BioSpace, 10.11.2026)",
+      "url": "https://biospace.com/press-releases/kura-oncology-reports-third-quarter-2026-financial-results-and-corporate-update",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Kura Oncology: Jahresbericht 2025 (Form 10-K)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1422143/000119312526092567/kura-20251231.htm",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "Kura Oncology Reports Fourth Quarter and Full Year 2025 Financial Results (BioSpace)",
+      "url": "https://www.biospace.com/press-releases/kura-oncology-reports-fourth-quarter-and-full-year-2025-financial-results",
+      "abgerufen": "2026-12-06"
+    }
+  ],
+  "datenstand": "2026-09-30"
 }

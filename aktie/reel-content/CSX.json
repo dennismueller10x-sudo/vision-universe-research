@@ -1,23 +1,58 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "CSX",
-  "stand": "2026-12-06",
+  "stand": "2026-12-09",
+  "datenstand": "2026-09-30",
   "hook": "Eine Eisenbahn, die auch *Lastwagen* fährt.",
   "satz": "Eine Güterbahn im Osten der USA, die Chemie, Getreide, Autos, Container und Kohle über ihr eigenes Schienennetz fährt.",
   "karte": "Güterbahn im Osten der USA",
   "bausteine": [
-    { "icon": "pin", "name": "Schienennetz" },
-    { "icon": "box", "name": "Güterzüge" },
-    { "icon": "truck", "name": "Tanklaster" }
+    {
+      "icon": "pin",
+      "name": "Schienennetz"
+    },
+    {
+      "icon": "box",
+      "name": "Güterzüge"
+    },
+    {
+      "icon": "truck",
+      "name": "Tanklaster"
+    }
   ],
   "geldquellen": {
     "gj": 2025,
     "items": [
-      { "name": "Waren aller Art", "icon": "factory", "anteil": 62, "text": "Chemie, Agrar- und Lebensmittel, Autos, Mineralien, Holz, Metalle und Dünger im Güterwagen. Rund 8,8 Mrd. $." },
-      { "name": "Container", "icon": "box", "anteil": 15, "text": "Container und Auflieger, die zwischen Schiff, Zug und Lastwagen wechseln. Rund 2,1 Mrd. $." },
-      { "name": "Kohle", "icon": "bolt", "anteil": 13, "text": "Kohle für Kraftwerke, Stahlwerke und den Export über Häfen. Rund 1,9 Mrd. $." },
-      { "name": "Lastwagen", "icon": "truck", "anteil": 6, "text": "Die Tochter Quality Carriers fährt Chemikalien im Tanklaster. 816 Mio. $." },
-      { "name": "Sonstiges", "icon": "dots", "anteil": 4, "text": "Kleine Regionalbahnen und Gebühren, etwa für Standzeiten und Rangieren." }
+      {
+        "name": "Waren aller Art",
+        "icon": "factory",
+        "anteil": 62,
+        "text": "Chemie, Agrar- und Lebensmittel, Autos, Mineralien, Holz, Metalle und Dünger im Güterwagen. Rund 8,8 Mrd. $."
+      },
+      {
+        "name": "Container",
+        "icon": "box",
+        "anteil": 15,
+        "text": "Container und Auflieger, die zwischen Schiff, Zug und Lastwagen wechseln. Rund 2,1 Mrd. $."
+      },
+      {
+        "name": "Kohle",
+        "icon": "bolt",
+        "anteil": 13,
+        "text": "Kohle für Kraftwerke, Stahlwerke und den Export über Häfen. Rund 1,9 Mrd. $."
+      },
+      {
+        "name": "Lastwagen",
+        "icon": "truck",
+        "anteil": 6,
+        "text": "Die Tochter Quality Carriers fährt Chemikalien im Tanklaster. 816 Mio. $."
+      },
+      {
+        "name": "Sonstiges",
+        "icon": "dots",
+        "anteil": 4,
+        "text": "Kleine Regionalbahnen und Gebühren, etwa für Standzeiten und Rangieren."
+      }
     ]
   },
   "schaetzfrage": {
@@ -27,24 +62,85 @@
     "text": "Die operative Marge lag 2025 bei 32,1 %: 4,52 Mrd. $ operativer Gewinn bei 14,09 Mrd. $ Umsatz."
   },
   "staerken": [
-    { "icon": "pin", "titel": "Eigenes Schienennetz", "kurz": "Strecken baut niemand einfach nach.", "text": "Die Gleise, Bahnhöfe und Hafenanschlüsse gehören CSX. Ein zweites Netz daneben zu bauen wäre extrem teuer und kaum genehmigungsfähig." },
-    { "icon": "pct", "titel": "Hohe Marge", "kurz": "Rund ein Drittel bleibt operativ.", "text": "2025 blieben 32,1 % vom Umsatz als operativer Gewinn. Ein langer Zug braucht wenig Personal und wenig Diesel je Tonne Fracht." },
-    { "icon": "dots", "titel": "Breit gemischte Fracht", "kurz": "Viele Branchen, viele Kunden.", "text": "Chemie, Lebensmittel, Autos, Baustoffe, Container und Kohle: Schwächelt eine Branche, fahren die anderen Güter weiter." }
+    {
+      "icon": "pin",
+      "titel": "Eigenes Schienennetz",
+      "kurz": "Strecken baut niemand einfach nach.",
+      "text": "Die Gleise, Bahnhöfe und Hafenanschlüsse gehören CSX. Ein zweites Netz daneben zu bauen wäre extrem teuer und kaum genehmigungsfähig."
+    },
+    {
+      "icon": "pct",
+      "titel": "Hohe Marge",
+      "kurz": "Rund ein Drittel bleibt operativ.",
+      "text": "2025 blieben 32,1 % vom Umsatz als operativer Gewinn, in den ersten neun Monaten 2026 37,9 % (4,33 von 11,43 Mrd. $). Ein langer Zug braucht wenig Personal je Tonne Fracht."
+    },
+    {
+      "icon": "dots",
+      "titel": "Breit gemischte Fracht",
+      "kurz": "Viele Branchen, viele Kunden.",
+      "text": "Chemie, Lebensmittel, Autos, Baustoffe, Container und Kohle: Schwächelt eine Branche, fahren die anderen Güter weiter."
+    }
   ],
   "risiken": [
-    { "icon": "bolt", "titel": "Kohle schwankt stark", "kurz": "Exportpreise drücken den Umsatz.", "text": "2025 sank der Umsatz um 3 %, vor allem wegen niedrigerer Erlöse mit Exportkohle. Der Preis für Kohle entsteht auf dem Weltmarkt, nicht bei CSX." },
-    { "icon": "factory", "titel": "Abhängig von der Industrie", "kurz": "Weniger Produktion, weniger Fracht.", "text": "Produzieren Chemie-, Auto- und Baufirmen weniger, fahren weniger Wagen. 2025 gingen die Mengen im Warenverkehr zurück." },
-    { "icon": "shield", "titel": "Unfälle und Auflagen", "kurz": "Gefahrgut auf der Schiene.", "text": "CSX fährt auch Chemikalien. Unfälle können teuer werden, und Behörden können strengere Sicherheitsregeln vorschreiben." }
+    {
+      "icon": "bolt",
+      "titel": "Kohle schwankt stark",
+      "kurz": "Exportpreise drücken den Umsatz.",
+      "text": "2025 sank der Umsatz um 3 %, vor allem wegen niedrigerer Erlöse mit Exportkohle. Der Preis für Kohle entsteht auf dem Weltmarkt, nicht bei CSX."
+    },
+    {
+      "icon": "factory",
+      "titel": "Abhängig von der Industrie",
+      "kurz": "Weniger Produktion, weniger Fracht.",
+      "text": "Produzieren Chemie-, Auto- und Baufirmen weniger, fahren weniger Wagen. 2025 gingen die Mengen im Warenverkehr zurück. Im dritten Quartal 2026 stieg die Gesamtmenge um 5 %."
+    },
+    {
+      "icon": "shield",
+      "titel": "Unfälle und Auflagen",
+      "kurz": "Gefahrgut auf der Schiene.",
+      "text": "CSX fährt auch Chemikalien. Unfälle können teuer werden, und Behörden können strengere Sicherheitsregeln vorschreiben."
+    }
   ],
   "quiz": {
     "frage": "Was bringt CSX den meisten Umsatz?",
-    "optionen": ["Kohle", "Container", "Waren im Güterwagen"],
+    "optionen": [
+      "Kohle",
+      "Container",
+      "Waren im Güterwagen"
+    ],
     "richtig": 2,
     "text": "Der Warenverkehr brachte 2025 rund 62 % vom Umsatz, Container 15 % und Kohle 13 %."
   },
   "belege": [
-    { "titel": "CSX Corp.: Jahresbericht 2025 (Form 10-K, Umsatz nach Geschäftsarten)", "url": "https://www.sec.gov/Archives/edgar/data/277948/000027794826000006/csx-20251231.htm", "abgerufen": "2026-12-06" },
-    { "titel": "CSX Corp. Announces Fourth Quarter and Full Year 2025 Results", "url": "https://investors.csx.com/news-and-events/news/news-details/2026/CSX-Corp--Announces-Fourth-Quarter-and-Full-Year-2025-Results/default.aspx", "abgerufen": "2026-12-06" },
-    { "titel": "FreightWaves: First look: CSX Q4 earnings", "url": "https://www.freightwaves.com/news/first-look-csx-q4-earnings", "abgerufen": "2026-12-06" }
+    {
+      "titel": "CSX Corp.: Jahresbericht 2025 (Form 10-K, Umsatz nach Geschäftsarten)",
+      "url": "https://www.sec.gov/Archives/edgar/data/277948/000027794826000006/csx-20251231.htm",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "CSX Corp. Announces Fourth Quarter and Full Year 2025 Results",
+      "url": "https://investors.csx.com/news-and-events/news/news-details/2026/CSX-Corp--Announces-Fourth-Quarter-and-Full-Year-2025-Results/default.aspx",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "FreightWaves: First look: CSX Q4 earnings",
+      "url": "https://www.freightwaves.com/news/first-look-csx-q4-earnings",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "SEC: Meldungen von CSX (10-Q, 10-K, 8-K)",
+      "url": "https://data.sec.gov/submissions/CIK0000277948.json",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "CSX Corp. Announces Third Quarter 2026 Results (Pressemitteilung, 21.10.2026, bei Stock Analysis)",
+      "url": "https://stockanalysis.com/news/pr/62003-csx-corp-announces-third-quarter-2026-results/",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "SEC: CSX Unternehmenszahlen (XBRL, Quartalsbericht Q3 2026)",
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000277948.json",
+      "abgerufen": "2026-12-09"
+    }
   ]
 }

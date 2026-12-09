@@ -1,32 +1,82 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "GEVO",
-  "stand": "2026-12-06",
+  "stand": "2026-12-09",
+  "datenstand": "2026-09-30",
   "hook": "Ein Flugbenzin-Pionier, der sein Geld heute mit *Ethanol* verdient.",
-  "satz": "Gevo betreibt eine Ethanolanlage mit CO2-Speicherung in North Dakota und eine Biogasanlage in Iowa und plant Anlagen für nachhaltiges Flugbenzin.",
+  "satz": "Gevo betreibt eine Ethanolanlage mit CO2-Speicherung in North Dakota und eine Biogasanlage in Iowa und plant dort eine Anlage für nachhaltiges Flugbenzin.",
   "karte": "Ethanol, Biogas, Flugbenzin-Pläne",
   "bausteine": [
-    { "icon": "drop", "name": "Ethanol" },
-    { "icon": "leaf", "name": "Biogas" },
-    { "icon": "plane", "name": "Flugbenzin" }
+    {
+      "icon": "drop",
+      "name": "Ethanol"
+    },
+    {
+      "icon": "leaf",
+      "name": "Biogas"
+    },
+    {
+      "icon": "plane",
+      "name": "Flugbenzin"
+    }
   ],
   "segmente": {
     "gj": 2025,
     "einheit": "Mio. $",
     "items": [
-      { "name": "Gevo North Dakota", "icon": "factory", "umsatz": 136.8, "text": "Ethanolanlage mit CO2-Speicherung: Ethanol, Futtermittel und Maisöl. 136,8 Mio. $ Umsatz." },
-      { "name": "Gevo RNG", "icon": "leaf", "umsatz": 18.0, "text": "Erneuerbares Erdgas aus Iowa plus Umweltzertifikate (RINs, LCFS). 18,0 Mio. $ Umsatz." },
-      { "name": "Gevo (Übriges)", "icon": "dots", "umsatz": 5.8, "text": "Erlöse der Konzernmutter, darunter Kraftstoffe und Software-Dienste. 5,8 Mio. $ Umsatz." }
+      {
+        "name": "Gevo North Dakota",
+        "icon": "factory",
+        "umsatz": 136.8,
+        "text": "Ethanolanlage mit CO2-Speicherung: Ethanol, Futtermittel und Maisöl. 136,8 Mio. $ Umsatz."
+      },
+      {
+        "name": "Gevo RNG",
+        "icon": "leaf",
+        "umsatz": 18.0,
+        "text": "Erneuerbares Erdgas aus Iowa plus Umweltzertifikate (RINs, LCFS). 18,0 Mio. $ Umsatz."
+      },
+      {
+        "name": "Gevo (Übriges)",
+        "icon": "dots",
+        "umsatz": 5.8,
+        "text": "Erlöse der Konzernmutter, darunter Kraftstoffe und Software-Dienste. 5,8 Mio. $ Umsatz."
+      }
     ]
   },
   "geldquellen": {
     "gj": 2025,
     "items": [
-      { "name": "Ethanol", "icon": "drop", "anteil": 66, "text": "Alkohol aus Mais, der Benzin beigemischt wird. 105,5 Mio. $ Umsatz." },
-      { "name": "Futtermittel", "icon": "food", "anteil": 13, "text": "Trockene und feuchte Schlempe, ein Rest der Ethanolherstellung, als Viehfutter." },
-      { "name": "Umweltzertifikate", "icon": "leaf", "anteil": 11, "text": "RINs und LCFS-Gutschriften für das erneuerbare Gas aus Iowa." },
-      { "name": "Maisöl und Sirup", "icon": "food", "anteil": 6, "text": "Weitere Nebenprodukte der Ethanolanlage in North Dakota." },
-      { "name": "Sonstiges", "icon": "dots", "anteil": 4, "text": "Verkauf des Gases selbst, Kraftstoffe und Software-Dienste, abzüglich Vermarktungsgebühren." }
+      {
+        "name": "Ethanol",
+        "icon": "drop",
+        "anteil": 66,
+        "text": "Alkohol aus Mais, der Benzin beigemischt wird. 105,5 Mio. $ Umsatz."
+      },
+      {
+        "name": "Futtermittel",
+        "icon": "food",
+        "anteil": 13,
+        "text": "Trockene und feuchte Schlempe, ein Rest der Ethanolherstellung, als Viehfutter."
+      },
+      {
+        "name": "Umweltzertifikate",
+        "icon": "leaf",
+        "anteil": 11,
+        "text": "RINs und LCFS-Gutschriften für das erneuerbare Gas aus Iowa."
+      },
+      {
+        "name": "Maisöl und Sirup",
+        "icon": "food",
+        "anteil": 6,
+        "text": "Weitere Nebenprodukte der Ethanolanlage in North Dakota."
+      },
+      {
+        "name": "Sonstiges",
+        "icon": "dots",
+        "anteil": 4,
+        "text": "Verkauf des Gases selbst, Kraftstoffe und Software-Dienste, abzüglich Vermarktungsgebühren."
+      }
     ]
   },
   "schaetzfrage": {
@@ -36,23 +86,75 @@
     "text": "136,8 von 160,6 Mio. $ Umsatz kamen 2025 aus Gevo North Dakota."
   },
   "staerken": [
-    { "icon": "factory", "titel": "Laufende Anlage", "kurz": "Rund 69 Mio. Gallonen Ethanol 2025.", "text": "Die Anfang 2025 übernommene Anlage in North Dakota produzierte 2025 rund 69 Mio. Gallonen Ethanol, mehr als ihre Nennkapazität." },
-    { "icon": "leaf", "titel": "CO2 unter die Erde", "kurz": "157.606 Tonnen CO2 gespeichert.", "text": "Die Anlage presst ihr CO2 in eine eigene Lagerstätte. 2025 waren es 157.606 Tonnen. Das senkt den CO2-Wert des Ethanols." },
-    { "icon": "coin", "titel": "Steuergutschriften", "kurz": "52 Mio. $ Gutschriften verkauft.", "text": "2025 verkaufte Gevo Steuergutschriften für die Produktion in North Dakota im Wert von 52 Mio. $ an andere Firmen." }
+    {
+      "icon": "factory",
+      "titel": "Laufende Anlage",
+      "kurz": "Rund 69 Mio. Gallonen Ethanol 2025.",
+      "text": "Die Anfang 2025 übernommene Anlage in North Dakota produzierte 2025 rund 69 Mio. Gallonen Ethanol, mehr als ihre Nennkapazität."
+    },
+    {
+      "icon": "leaf",
+      "titel": "CO2 unter die Erde",
+      "kurz": "157.606 Tonnen CO2 gespeichert.",
+      "text": "Die Anlage presst ihr CO2 in eine eigene Lagerstätte. 2025 waren es 157.606 Tonnen. Das senkt den CO2-Wert des Ethanols."
+    },
+    {
+      "icon": "coin",
+      "titel": "Steuergutschriften",
+      "kurz": "41,1 Mio. $ in neun Monaten 2026.",
+      "text": "2025 verkaufte Gevo Steuergutschriften über 52 Mio. $, in den ersten neun Monaten 2026 brachten 45Z-Gutschriften 41,1 Mio. $. Im dritten Quartal 2026 gab es 25,1 Mio. $ Gewinn."
+    }
   ],
   "risiken": [
-    { "icon": "down", "titel": "Anhaltende Verluste", "kurz": "2025 Nettoverlust von 33,8 Mio. $.", "text": "Gevo schreibt seit Jahren Verluste. Der aufgelaufene Bilanzverlust lag Ende 2025 bei 834,2 Mio. $." },
-    { "icon": "scale", "titel": "Abhängig von Förderung", "kurz": "Prämien und Gesetze können sich ändern.", "text": "Ein großer Teil des Werts hängt an staatlichen Anreizen wie RINs, LCFS-Gutschriften und Steuergutschriften. Sinken sie oder fallen weg, leidet das Ergebnis." },
-    { "icon": "plane", "titel": "Teure Großprojekte", "kurz": "Flugbenzin-Anlagen brauchen viel Kapital.", "text": "Die geplanten Anlagen für nachhaltiges Flugbenzin (ATJ) kosten viel Geld. Ob die Finanzierung zu tragbaren Bedingungen gelingt, ist offen." }
+    {
+      "icon": "down",
+      "titel": "Hohe Verluste",
+      "kurz": "172,5 Mio. $ Minus in neun Monaten.",
+      "text": "In den ersten neun Monaten 2026 fiel ein Nettoverlust von 172,5 Mio. $ an, vor allem durch eine Abschreibung von 135,8 Mio. $ auf aufgegebene Projekte. 2025 waren es 33,8 Mio. $."
+    },
+    {
+      "icon": "scale",
+      "titel": "Abhängig von Förderung",
+      "kurz": "Prämien und Gesetze können sich ändern.",
+      "text": "Ein großer Teil des Werts hängt an staatlichen Anreizen wie RINs, LCFS-Gutschriften und Steuergutschriften. Sinken sie oder fallen weg, leidet das Ergebnis."
+    },
+    {
+      "icon": "plane",
+      "titel": "Teure Großprojekte",
+      "kurz": "Pläne verkleinert, Kredit zu 12 %.",
+      "text": "Gevo verfolgt nur noch die Flugbenzin-Anlage ATJ-30 in North Dakota, ATJ-60 nicht. Ende September 2026 lief ein Kredit über 175 Mio. $ zu 12 % bis 2030. Seit April 2026 führt Paul Bloom."
+    }
   ],
   "quiz": {
     "frage": "Woraus stellt Gevo North Dakota sein Ethanol her?",
-    "optionen": ["Mais", "Holz", "Erdöl"],
+    "optionen": [
+      "Mais",
+      "Holz",
+      "Erdöl"
+    ],
     "richtig": 0,
     "text": "Aus Mais. Nebenbei entstehen Futtermittel (Schlempe) und Maisöl, die ebenfalls verkauft werden."
   },
   "belege": [
-    { "titel": "Gevo, Inc.: Form 10-K für das Geschäftsjahr 2025 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1392380/000139238026000006/gevo-20251231x10k.htm", "abgerufen": "2026-12-06" },
-    { "titel": "Gevo Reports Fourth Quarter and Full Year 2025 Financial Results and Provides Business Update", "url": "https://gevo.gcs-web.com/news-releases/news-release-details/gevo-reports-fourth-quarter-and-full-year-2025-financial-results", "abgerufen": "2026-12-06" }
+    {
+      "titel": "Gevo, Inc.: Quartalsbericht Form 10-Q zum 30.09.2026 (SEC)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1392380/000162828026072816/gevo-20260930.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Gevo, Inc.: Kreditaufstockung und Ablösung der Biogas-Anleihen (SEC, Form 8-K, 11.02.2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1392380/000110465926013096/tm265600d1_8k.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Gevo, Inc.: Chefwechsel zu Paul Bloom (SEC, Form 8-K, 15.12.2025)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1392380/000110465925120909/tm2533409d1_8k.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Gevo, Inc.: Form 10-K für das Geschäftsjahr 2025 (SEC)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1392380/000139238026000006/gevo-20251231x10k.htm",
+      "abgerufen": "2026-12-09"
+    }
   ]
 }

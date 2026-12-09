@@ -1,14 +1,15 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "CDE",
-  "stand": "2026-12-06",
-  "hook": "Der Silberförderer, der mit *Gold* fast doppelt so viel umsetzt.",
-  "satz": "Ein US-Bergbaukonzern mit fünf Gold- und Silberminen in Nevada, Alaska, South Dakota und Mexiko.",
+  "stand": "2026-12-09",
+  "datenstand": "2026-09-30",
+  "hook": "Der Silberförderer, der mit *Gold* rund zwei Drittel seines Umsatzes macht.",
+  "satz": "Ein US-Bergbaukonzern mit sieben Gold-, Silber- und Kupferminen in den USA, Mexiko und Kanada. Zwei kamen 2026 mit dem Kauf von New Gold dazu.",
   "karte": "Gold- und Silberminen",
   "bausteine": [
     { "icon": "coin", "name": "Gold" },
     { "icon": "gem", "name": "Silber" },
-    { "icon": "pin", "name": "Fünf Minen" }
+    { "icon": "pin", "name": "Sieben Minen" }
   ],
   "segmente": {
     "gj": 2025,
@@ -22,28 +23,31 @@
     ]
   },
   "schaetzfrage": {
-    "frage": "Coeur fördert fast 18 Mio. Unzen Silber. Wie viel vom Umsatz kam 2025 aus Silber?",
+    "frage": "Coeur förderte 2025 fast 18 Mio. Unzen Silber. Wie viel vom Umsatz kam aus Silber?",
     "antwort": 35,
     "einheit": "%",
     "text": "726,4 von 2.070,1 Mio. $ kamen aus Silber, 1.343,7 Mio. $ (65 %) aus Gold."
   },
   "staerken": [
-    { "icon": "pin", "titel": "Mehrere Minen", "kurz": "Fünf Minen in zwei Ländern.", "text": "Keine Mine bringt mehr als ein Viertel des Umsatzes. Eine Störung an einem Standort trifft den Konzern daher nur teilweise." },
-    { "icon": "home", "titel": "Großteil in den USA", "kurz": "Rund 57 % des Umsatzes aus den USA.", "text": "Rochester, Kensington und Wharf liegen in Nevada, Alaska und South Dakota und brachten 2025 rund 57 % des Umsatzes." },
-    { "icon": "clock", "titel": "Längere Lebensdauer bei Wharf", "kurz": "Rund 12 Jahre Restlaufzeit.", "text": "Neue Reservenberechnungen haben die erwartete Lebensdauer der Wharf-Mine auf rund 12 Jahre fast verdoppelt." }
+    { "icon": "pin", "titel": "Mehrere Minen", "kurz": "Sieben Minen in drei Ländern.", "text": "Im dritten Quartal 2026 brachte keine Mine mehr als ein Viertel des Umsatzes. Eine Störung an einem Standort trifft den Konzern daher nur teilweise." },
+    { "icon": "globe", "titel": "Zukauf in Kanada", "kurz": "New Gold übernommen.", "text": "Im März 2026 übernahm Coeur New Gold mit den Minen Rainy River und New Afton, bezahlt mit rund 393 Mio. neuen Aktien. Im dritten Quartal 2026 stieg der Umsatz auf 983,6 Mio. $." },
+    { "icon": "dollar", "titel": "Viel Geld in der Kasse", "kurz": "1,17 Mrd. $ Barmittel.", "text": "Ende September 2026 hatte Coeur 1.172,7 Mio. $ an Barmitteln und kurzfristigen Anlagen, bei 701,7 Mio. $ Schulden. Seit Mai 2026 kaufte die Firma für 231 Mio. $ eigene Aktien zurück." }
   ],
   "risiken": [
     { "icon": "chart", "titel": "Abhängig von Metallpreisen", "kurz": "Gold und Silber bestimmen den Umsatz.", "text": "Coeur verkauft Rohstoffe zum Weltmarktpreis. Fallen Gold- und Silberpreis, sinken Umsatz und Gewinn, während die Kosten bleiben." },
-    { "icon": "globe", "titel": "Minen in Mexiko", "kurz": "Rund 43 % des Umsatzes aus Mexiko.", "text": "Palmarejo und Las Chispas liegen in Mexiko. Änderungen bei Bergbaurecht, Steuern oder Sicherheitslage dort treffen einen großen Teil des Geschäfts." },
+    { "icon": "globe", "titel": "Minen in Mexiko", "kurz": "Rund 30 % des Umsatzes aus Mexiko.", "text": "Palmarejo und Las Chispas liegen in Mexiko und brachten im dritten Quartal 2026 rund 30 % des Umsatzes. Änderungen bei Bergbaurecht, Steuern oder Sicherheitslage dort treffen das Geschäft." },
     { "icon": "gear", "titel": "Betriebsrisiken im Bergbau", "kurz": "Unfälle und Technik stoppen Förderung.", "text": "Wetter, Unfälle oder Probleme mit Anlagen können die Förderung einer Mine unterbrechen und die Kosten erhöhen." }
   ],
   "quiz": {
-    "frage": "Wo liegt Coeurs umsatzstärkste Mine?",
-    "optionen": ["Alaska", "Mexiko", "South Dakota"],
-    "richtig": 1,
-    "text": "Palmarejo in Mexiko brachte 2025 mit 473,8 Mio. $ den meisten Umsatz, knapp vor Rochester in Nevada."
+    "frage": "Wo lag Coeurs umsatzstärkste Mine im dritten Quartal 2026?",
+    "optionen": ["Kanada", "Mexiko", "Alaska"],
+    "richtig": 0,
+    "text": "Rainy River in Kanada brachte im dritten Quartal 2026 mit 243,4 Mio. $ den meisten Umsatz der sieben Minen."
   },
   "belege": [
+    { "titel": "Coeur: Ergebnisse drittes Quartal 2026 (Form 8-K, Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/215466/000021546626000054/a3q26earningsreleaseex-991.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Coeur Mining: Quartalsbericht Q3 2026 (SEC, Form 10-Q)", "url": "https://www.sec.gov/Archives/edgar/data/215466/000021546626000053/cde-20260930.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Coeur Mining: Abschluss der Übernahme von New Gold (SEC, Form 8-K, 23.03.2026)", "url": "https://www.sec.gov/Archives/edgar/data/215466/000114036126010650/ef20066748_8k.htm", "abgerufen": "2026-12-09" },
     { "titel": "Coeur: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Form 8-K, Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/215466/000114036126006019/ef20065606_ex99-1.htm", "abgerufen": "2026-12-06" },
     { "titel": "Coeur Mining: Jahresbericht 10-K 2025 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/215466/000021546626000004/cde-20251231.htm", "abgerufen": "2026-12-06" },
     { "titel": "Coeur Reports Fourth Quarter and Full-Year 2025 Results", "url": "https://www.coeur.com/investors/news/news-details/2026/Coeur-Reports-Fourth-Quarter-and-Full-Year-2025-Results/default.aspx", "abgerufen": "2026-12-06" },

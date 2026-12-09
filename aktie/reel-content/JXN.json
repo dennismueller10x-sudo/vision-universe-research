@@ -1,14 +1,24 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "JXN",
-  "stand": "2026-12-06",
+  "stand": "2026-12-09",
+  "datenstand": "2026-09-30",
   "hook": "Etwa jede siebte fondsgebundene *Rente* in den USA kommt von Jackson.",
-  "satz": "Jackson Financial aus Michigan verkauft vor allem Rentenversicherungen, mit denen Amerikaner fürs Alter sparen und sich ein Einkommen sichern.",
+  "satz": "Jackson Financial aus Michigan verkauft vor allem Rentenversicherungen fürs Alter. Seit Oktober 2026 führt der bisherige Finanzchef Don Cummings die Firma.",
   "karte": "Rentenversicherer aus Michigan",
   "bausteine": [
-    { "icon": "wallet", "name": "Renten" },
-    { "icon": "chart", "name": "Fonds" },
-    { "icon": "shield", "name": "Absicherung" }
+    {
+      "icon": "wallet",
+      "name": "Renten"
+    },
+    {
+      "icon": "chart",
+      "name": "Fonds"
+    },
+    {
+      "icon": "shield",
+      "name": "Absicherung"
+    }
   ],
   "schaetzfrage": {
     "frage": "Welchen Anteil an allen US-Verkäufen fondsgebundener Renten hatte Jackson 2025?",
@@ -17,23 +27,80 @@
     "text": "In den ersten neun Monaten 2025 kamen laut LIMRA 13,6 % dieser Verkäufe von Jackson, Platz 2 im Markt."
   },
   "staerken": [
-    { "icon": "users", "titel": "Großer Außendienst", "kurz": "Doppelt so viel wie der Nächste.", "text": "Jacksons Vertriebsteam, das Berater und Banken betreut, verkauft laut Jahresbericht mehr als doppelt so viele fondsgebundene Renten wie der nächste Wettbewerber." },
-    { "icon": "up", "titel": "Mehr Verkäufe", "kurz": "19,7 Mrd. $ Rentenverkäufe 2025.", "text": "Die Verkäufe von Rentenverträgen an Privatkunden stiegen 2025 auf 19,7 Mrd. $ nach 17,8 Mrd. $ im Vorjahr." },
-    { "icon": "gear", "titel": "Eigene Verwaltung", "kurz": "82 % der Verträge im eigenen System.", "text": "Rund 82 % der Verträge verwaltet Jackson auf einer eigenen Plattform, die laut Jahresbericht effizient mitwächst." }
+    {
+      "icon": "users",
+      "titel": "Großer Außendienst",
+      "kurz": "Doppelt so viel wie der Nächste.",
+      "text": "Jacksons Vertriebsteam, das Berater und Banken betreut, verkauft laut Jahresbericht mehr als doppelt so viele fondsgebundene Renten wie der nächste Wettbewerber."
+    },
+    {
+      "icon": "up",
+      "titel": "Mehr Verkäufe",
+      "kurz": "Rekord von 6,5 Mrd. $ im 3. Quartal 2026.",
+      "text": "Die Rentenverkäufe an Privatkunden stiegen 2025 auf 19,7 Mrd. $. Im dritten Quartal 2026 erreichten sie laut Jackson 6,5 Mrd. $, 22 % mehr als ein Jahr zuvor."
+    },
+    {
+      "icon": "gear",
+      "titel": "Eigene Verwaltung",
+      "kurz": "82 % der Verträge im eigenen System.",
+      "text": "Rund 82 % der Verträge verwaltet Jackson auf einer eigenen Plattform, die laut Jahresbericht effizient mitwächst."
+    }
   ],
   "risiken": [
-    { "icon": "chart", "titel": "Abhängig von Börsen", "kurz": "Garantien müssen abgesichert werden.", "text": "Viele Verträge enthalten Garantien. Jackson sichert sie mit Derivaten ab. 2025 verbuchte es dabei 4,66 Mrd. $ Verluste, die den Umsatz drückten." },
-    { "icon": "pct", "titel": "Zinsen und Märkte", "kurz": "Aktien und Zinsen bewegen Ergebnis.", "text": "Fallende Aktienkurse oder starke Zinsänderungen verändern den Wert der Garantien und damit den Gewinn. Das Nettoergebnis 2025 lag bei 27 Mio. $." },
-    { "icon": "scale", "titel": "Strenge Aufsicht", "kurz": "Kapitalregeln für Versicherer.", "text": "Versicherer müssen ein von der Aufsicht festgelegtes Mindestkapital vorhalten. Strengere Regeln würden mehr Kapital im Unternehmen binden." }
+    {
+      "icon": "chart",
+      "titel": "Abhängig von Börsen",
+      "kurz": "Garantien müssen abgesichert werden.",
+      "text": "Viele Verträge enthalten Garantien. Jackson sichert sie mit Derivaten ab. 2025 verbuchte es dabei 4,66 Mrd. $ Verluste, die den Umsatz drückten."
+    },
+    {
+      "icon": "pct",
+      "titel": "Schwankender Gewinn",
+      "kurz": "Aktien und Zinsen bewegen das Ergebnis.",
+      "text": "Märkte und Zinsen verändern den Wert der Garantien. 2025 lag das Nettoergebnis bei 27 Mio. $, im dritten Quartal 2026 bei 858 Mio. $, darin 337 Mio. $ aus rückversichertem Geschäft."
+    },
+    {
+      "icon": "scale",
+      "titel": "Strenge Aufsicht",
+      "kurz": "Kapitalregeln für Versicherer.",
+      "text": "Versicherer müssen ein von der Aufsicht festgelegtes Mindestkapital vorhalten. Strengere Regeln würden mehr Kapital im Unternehmen binden."
+    }
   ],
   "quiz": {
     "frage": "Welche Sparte brachte 2025 das meiste Vorsteuer-Betriebsergebnis?",
-    "optionen": ["Privatkunden-Renten", "Institutionelle Produkte", "Alte Vertragsbestände"],
+    "optionen": [
+      "Privatkunden-Renten",
+      "Institutionelle Produkte",
+      "Alte Vertragsbestände"
+    ],
     "richtig": 0,
     "text": "Renten für Privatkunden brachten 1.863 Mio. $, institutionelle Produkte 92 Mio. $, alte Bestände 70 Mio. $."
   },
   "belege": [
-    { "titel": "Jackson Financial: Jahresbericht 2025 (Form 10-K)", "url": "https://www.sec.gov/Archives/edgar/data/1822993/000182299326000022/jxn-20251231.htm", "abgerufen": "2026-12-06" },
-    { "titel": "Jackson: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Form 8-K)", "url": "https://www.sec.gov/Archives/edgar/data/1822993/000182299326000017/exhibit991-4q25.htm", "abgerufen": "2026-12-06" }
+    {
+      "titel": "Jackson Financial: Jahresbericht 2025 (Form 10-K)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1822993/000182299326000022/jxn-20251231.htm",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "Jackson: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Form 8-K)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1822993/000182299326000017/exhibit991-4q25.htm",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "Jackson Announces Outstanding Third Quarter 2026 Results (Business Wire über Finviz)",
+      "url": "https://finviz.com/news/414883/jackson-announces-outstanding-third-quarter-2026-results",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Jackson Financial: Quartalsbericht Form 10-Q zum 30.09.2026 (SEC)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1822993/000182299326000171/jxn-20260930.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Jackson Announces CEO Retirement and Executive Leadership Succession Plan (Business Wire)",
+      "url": "https://www.businesswire.com/news/home/20260722414321/en/",
+      "abgerufen": "2026-12-09"
+    }
   ]
 }

@@ -1,34 +1,115 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "LABT",
-  "stand": "2026-12-07",
+  "stand": "2026-12-09",
+  "datenstand": "2026-09-30",
   "hook": "An die Börse gegangen, ohne dabei *einen Dollar* einzusammeln.",
   "satz": "Eine kleine Biotechfirma aus Florida, die ein Mittel zum Auftragen gegen infizierte Wunden bei Diabetikern entwickelt.",
   "karte": "Mini-Biotech gegen Keime",
   "bausteine": [
-    { "icon": "shield", "name": "Keimabwehr" },
-    { "icon": "flask", "name": "Nu-3" },
-    { "icon": "health", "name": "Fußwunden" }
+    {
+      "icon": "shield",
+      "name": "Keimabwehr"
+    },
+    {
+      "icon": "flask",
+      "name": "Nu-3"
+    },
+    {
+      "icon": "health",
+      "name": "Fußwunden"
+    }
   ],
   "staerken": [
-    { "icon": "flask", "titel": "Neue Wirkstoffklasse", "kurz": "Bisphosphocine.", "text": "Die Firma beschreibt ihre Bisphosphocine als neue Klasse von Mitteln gegen Keime, die schnell und breit wirken sollen." },
-    { "icon": "health", "titel": "Klares Anwendungsfeld", "kurz": "Chronische Fußwunden.", "text": "Nu-3 wird zum Auftragen auf chronisch infizierte Fußgeschwüre bei Diabetes entwickelt, auch gegen widerstandsfähige Keime." },
-    { "icon": "star", "titel": "Erste Studie am Menschen", "kurz": "Erste Erprobung abgeschlossen.", "text": "Eine erste explorative Studie am Menschen ist abgeschlossen. Als Nächstes sind Studien der Phasen 2a und 2b geplant." }
+    {
+      "icon": "flask",
+      "titel": "Neue Wirkstoffklasse",
+      "kurz": "Bisphosphocine.",
+      "text": "Die Firma beschreibt ihre Bisphosphocine als neue Klasse von Mitteln gegen Keime, die schnell und breit wirken sollen."
+    },
+    {
+      "icon": "health",
+      "titel": "Klares Anwendungsfeld",
+      "kurz": "Chronische Fußwunden.",
+      "text": "Nu-3 wird zum Auftragen auf chronisch infizierte Fußgeschwüre bei Diabetes entwickelt, auch gegen widerstandsfähige Keime."
+    },
+    {
+      "icon": "star",
+      "titel": "Phase 2a läuft",
+      "kurz": "Erster Patient im September 2026.",
+      "text": "Im September 2026 bekam der erste Patient Nu-3 in einer Phase-2a-Studie mit drei Gel-Stärken. Erste Ergebnisse plant die Firma für das 1. Quartal 2027."
+    }
   ],
   "risiken": [
-    { "icon": "wallet", "titel": "Sehr wenig Geld", "kurz": "Kein Geld aus dem Börsengang.", "text": "Beim direkten Börsengang im April 2026 flossen keine neuen Mittel. Für Phase 2a sollen 7,5 Mio. $ aus Vorzugsaktien reichen." },
-    { "icon": "pct", "titel": "Verwässerung", "kurz": "Umwandlungspreis folgt dem Kurs.", "text": "Die Vorzugsaktien wurden 20 % unter Nennwert ausgegeben; ihr Umwandlungspreis richtet sich nach dem Marktpreis. Das kann viele neue Aktien bedeuten." },
-    { "icon": "flask", "titel": "Frühe Phase", "kurz": "Wirksamkeit noch nicht belegt.", "text": "Nu-3 steht vor Phase 2a. Ob es in kontrollierten Studien wirkt, ist offen." }
+    {
+      "icon": "wallet",
+      "titel": "Sehr wenig Geld",
+      "kurz": "2,8 Mio. $ Ende September 2026.",
+      "text": "In den neun Monaten bis Ende September 2026 verlor die Firma 6,2 Mio. $. Danach zahlte sie 1,27 Mio. $, um die restlichen Vorzugsaktien zurückzukaufen."
+    },
+    {
+      "icon": "down",
+      "titel": "Börsennotiz in Gefahr",
+      "kurz": "Nasdaq will die Aktie streichen.",
+      "text": "Nach Kursen unter 1 $ beschloss die Nasdaq im November 2026 die Streichung; die Firma beantragte eine Anhörung. Im Juni (1 zu 10) und Dezember 2026 (1 zu 17,5) wurden Aktien zusammengelegt."
+    },
+    {
+      "icon": "flask",
+      "titel": "Frühe Phase",
+      "kurz": "Wirksamkeit noch nicht belegt.",
+      "text": "Nu-3 steht vor Phase 2a. Ob es in kontrollierten Studien wirkt, ist offen."
+    }
   ],
   "quiz": {
     "frage": "Wie kam Lakewood-Amedex an die Nasdaq?",
-    "optionen": ["Börsengang mit Banken", "Direkte Notierung", "Fusion mit einem SPAC"],
+    "optionen": [
+      "Börsengang mit Banken",
+      "Direkte Notierung",
+      "Fusion mit einem SPAC"
+    ],
     "richtig": 1,
     "text": "Seit 23.04.2026 notiert die Aktie direkt an der Nasdaq: Altaktionäre boten Aktien an, die Firma nahm kein Geld ein."
   },
   "belege": [
-    { "titel": "Renaissance Capital: Lakewood-Amedex Biotherapeutics completes Nasdaq direct listing", "url": "https://www.renaissancecapital.com/IPO-Center/News/118589/micro-cap-antimicrobial-developer-lakewood-amedex-biotherapeutics", "abgerufen": "2026-12-07" },
-    { "titel": "Renaissance Capital: Lakewood-Amedex Biotherapeutics files for a Nasdaq direct listing", "url": "https://www.renaissancecapital.com/IPO-Center/News/116079/micro-cap-biotech-lakewood-amedex-biotherapeutics-files-for-a-nasdaq", "abgerufen": "2026-12-07" },
-    { "titel": "Lakewood-Amedex: Mitteilung zur direkten Notierung an der Nasdaq", "url": "https://www.barchart.com/story/news/1478750/lakewood-amedex-biotherapeutics-announces-direct-listing-on-nasdaq-shares-trading-under-the-symbol-labt", "abgerufen": "2026-12-07" }
+    {
+      "titel": "Lakewood-Amedex: Quartalsbericht 3. Quartal 2026 (Form 10-Q)",
+      "url": "https://www.sec.gov/Archives/edgar/data/2079272/000121390026120790/ea0311193-10q_lakewood.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Lakewood-Amedex: Completion of Series C Convertible Preferred Stock Redemption (Mitteilung)",
+      "url": "https://finviz.com/news/417213/lakewood-amedex-biotherapeutics-announces-completion-of-series-c-convertible-preferred-stock-redemption",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Lakewood-Amedex: First Patient Dosed in Phase 2a Clinical Trial of Nu-3 (Mitteilung)",
+      "url": "https://finviz.com/news/395154/lakewood-amedex-biotherapeutics-announces-first-patient-dosed-in-phase-2a-clinical-trial-of-nu-3-for-infected-diabetic-foot-ulcers",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Stock Titan: 8-K zum Nasdaq-Streichungsbeschluss vom 10.11.2026",
+      "url": "https://www.stocktitan.net/sec-filings/LABT/8-k-lakewood-amedex-biotherapeutics-inc-reports-material-event-c2a5872b29ae.html",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Stock Titan: Lakewood-Amedex completes 1-for-17.5 reverse split",
+      "url": "https://www.stocktitan.net/news/LABT/lakewood-amedex-biotherapeutics-announces-completion-of-1-for-17-5-sg40x16i5mt5.html",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Renaissance Capital: Lakewood-Amedex Biotherapeutics completes Nasdaq direct listing",
+      "url": "https://www.renaissancecapital.com/IPO-Center/News/118589/micro-cap-antimicrobial-developer-lakewood-amedex-biotherapeutics",
+      "abgerufen": "2026-12-07"
+    },
+    {
+      "titel": "Renaissance Capital: Lakewood-Amedex Biotherapeutics files for a Nasdaq direct listing",
+      "url": "https://www.renaissancecapital.com/IPO-Center/News/116079/micro-cap-biotech-lakewood-amedex-biotherapeutics-files-for-a-nasdaq",
+      "abgerufen": "2026-12-07"
+    },
+    {
+      "titel": "Lakewood-Amedex: Mitteilung zur direkten Notierung an der Nasdaq",
+      "url": "https://www.barchart.com/story/news/1478750/lakewood-amedex-biotherapeutics-announces-direct-listing-on-nasdaq-shares-trading-under-the-symbol-labt",
+      "abgerufen": "2026-12-07"
+    }
   ]
 }

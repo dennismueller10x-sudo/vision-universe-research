@@ -1,34 +1,97 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "KNF",
-  "stand": "2026-12-06",
+  "stand": "2026-12-09",
   "hook": "Rund ein Drittel seines Schotters verbaut der Konzern *selbst*.",
   "satz": "Ein Baustoffkonzern, der in 14 US-Staaten Kies und Schotter abbaut, daraus Beton und Asphalt macht und damit selbst Straßen baut.",
   "karte": "Schotter, Beton, Straßenbau",
   "bausteine": [
-    { "icon": "gem", "name": "Schotter" },
-    { "icon": "truck", "name": "Beton" },
-    { "icon": "building", "name": "Straßenbau" }
+    {
+      "icon": "gem",
+      "name": "Schotter"
+    },
+    {
+      "icon": "truck",
+      "name": "Beton"
+    },
+    {
+      "icon": "building",
+      "name": "Straßenbau"
+    }
   ],
   "segmente": {
     "gj": 2025,
     "einheit": "Mio. $",
     "items": [
-      { "name": "West", "icon": "pin", "umsatz": 1208.7, "gewinn": 234.1, "text": "Baustoffe und Bauleistungen im Westen der USA. 1.208,7 Mio. $ Umsatz, 234,1 Mio. $ Sparten-EBITDA." },
-      { "name": "Central", "icon": "pin", "umsatz": 1004.6, "gewinn": 159.6, "text": "Baustoffe und Bauleistungen in der Mitte der USA. 1.004,6 Mio. $ Umsatz, 159,6 Mio. $ Sparten-EBITDA." },
-      { "name": "Mountain", "icon": "pin", "umsatz": 643.8, "gewinn": 99.6, "text": "Baustoffe und Bauleistungen in den Bergstaaten. 643,8 Mio. $ Umsatz, 99,6 Mio. $ Sparten-EBITDA." },
-      { "name": "Energy Services", "icon": "drop", "umsatz": 288.3, "gewinn": 54.9, "text": "Flüssiger Asphalt als Bindemittel für den Straßenbau. 288,3 Mio. $ Umsatz mit Dritten, 54,9 Mio. $ Sparten-EBITDA." }
+      {
+        "name": "West",
+        "icon": "pin",
+        "umsatz": 1208.7,
+        "gewinn": 234.1,
+        "text": "Baustoffe und Bauleistungen im Westen der USA. 1.208,7 Mio. $ Umsatz, 234,1 Mio. $ Sparten-EBITDA."
+      },
+      {
+        "name": "Central",
+        "icon": "pin",
+        "umsatz": 1004.6,
+        "gewinn": 159.6,
+        "text": "Baustoffe und Bauleistungen in der Mitte der USA. 1.004,6 Mio. $ Umsatz, 159,6 Mio. $ Sparten-EBITDA."
+      },
+      {
+        "name": "Mountain",
+        "icon": "pin",
+        "umsatz": 643.8,
+        "gewinn": 99.6,
+        "text": "Baustoffe und Bauleistungen in den Bergstaaten. 643,8 Mio. $ Umsatz, 99,6 Mio. $ Sparten-EBITDA."
+      },
+      {
+        "name": "Energy Services",
+        "icon": "drop",
+        "umsatz": 288.3,
+        "gewinn": 54.9,
+        "text": "Flüssiger Asphalt als Bindemittel für den Straßenbau. 288,3 Mio. $ Umsatz mit Dritten, 54,9 Mio. $ Sparten-EBITDA."
+      }
     ]
   },
   "geldquellen": {
     "gj": 2025,
     "items": [
-      { "name": "Bauleistungen", "icon": "building", "anteil": 37, "text": "Straßen asphaltieren, Beton gießen, Gelände erschließen, Brücken bauen." },
-      { "name": "Transportbeton", "icon": "truck", "anteil": 21, "text": "Fertiger Beton aus 135 Mischwerken, mit eigenen Fahrmischern geliefert." },
-      { "name": "Schotter und Kies", "icon": "gem", "anteil": 16, "text": "2025 verkaufte Knife River 32,5 Millionen Tonnen Gesteinskörnung." },
-      { "name": "Asphalt", "icon": "car", "anteil": 11, "text": "Asphaltmischgut für Straßen, Parkplätze und Einfahrten." },
-      { "name": "Flüssiger Asphalt", "icon": "drop", "anteil": 8, "text": "Das Bindemittel, das Asphalt zusammenhält." },
-      { "name": "Sonstiges", "icon": "dots", "anteil": 7, "text": "Unter anderem Zement und andere Baustoffe. Anteile vor Abzug interner Lieferungen." }
+      {
+        "name": "Bauleistungen",
+        "icon": "building",
+        "anteil": 37,
+        "text": "Straßen asphaltieren, Beton gießen, Gelände erschließen, Brücken bauen."
+      },
+      {
+        "name": "Transportbeton",
+        "icon": "truck",
+        "anteil": 21,
+        "text": "Fertiger Beton aus 135 Mischwerken, mit eigenen Fahrmischern geliefert."
+      },
+      {
+        "name": "Schotter und Kies",
+        "icon": "gem",
+        "anteil": 16,
+        "text": "2025 verkaufte Knife River 32,5 Millionen Tonnen Gesteinskörnung."
+      },
+      {
+        "name": "Asphalt",
+        "icon": "car",
+        "anteil": 11,
+        "text": "Asphaltmischgut für Straßen, Parkplätze und Einfahrten."
+      },
+      {
+        "name": "Flüssiger Asphalt",
+        "icon": "drop",
+        "anteil": 8,
+        "text": "Das Bindemittel, das Asphalt zusammenhält."
+      },
+      {
+        "name": "Sonstiges",
+        "icon": "dots",
+        "anteil": 7,
+        "text": "Unter anderem Zement und andere Baustoffe. Anteile vor Abzug interner Lieferungen."
+      }
     ]
   },
   "schaetzfrage": {
@@ -38,23 +101,81 @@
     "text": "Rund 35 % der verkauften Gesteinsmenge flossen 2025 in eigenen Beton, Asphalt und Bauprojekte."
   },
   "staerken": [
-    { "icon": "loop", "titel": "Alles aus einer Hand", "kurz": "Vom Steinbruch bis zur Straße.", "text": "Knife River liefert den Schotter für eigenen Beton und Asphalt und baut damit selbst. So bleibt mehr von jedem Auftrag im Konzern." },
-    { "icon": "lock", "titel": "Große Reserven", "kurz": "1,3 Mrd. Tonnen genehmigt.", "text": "Genehmigte Gesteinsreserven von 1,3 Mrd. Tonnen in 13 Staaten. Neue Steinbrüche zu genehmigen dauert lange." },
-    { "icon": "bank", "titel": "Viele öffentliche Aufträge", "kurz": "Straßenbau für Staaten und Städte.", "text": "Die Bauleistungen hängen stark an öffentlichen Aufträgen, die laut Unternehmen über Konjunkturzyklen stabiler sind." }
+    {
+      "icon": "loop",
+      "titel": "Alles aus einer Hand",
+      "kurz": "Vom Steinbruch bis zur Straße.",
+      "text": "Knife River liefert den Schotter für eigenen Beton und Asphalt und baut damit selbst. So bleibt mehr von jedem Auftrag im Konzern."
+    },
+    {
+      "icon": "lock",
+      "titel": "Große Reserven",
+      "kurz": "1,3 Mrd. Tonnen genehmigt.",
+      "text": "Genehmigte Gesteinsreserven von 1,3 Mrd. Tonnen in 13 Staaten. Neue Steinbrüche zu genehmigen dauert lange."
+    },
+    {
+      "icon": "pct",
+      "titel": "Rekordmarge bei Schotter",
+      "kurz": "29,6 % im 3. Quartal 2026.",
+      "text": "Im 3. Quartal 2026 verkaufte Knife River 10 % mehr Gesteinskörnung als ein Jahr zuvor. Die Bruttomarge darauf stieg auf 29,6 %, ein Rekord für ein drittes Quartal."
+    }
   ],
   "risiken": [
-    { "icon": "cal", "titel": "Stark saisonal", "kurz": "Im Norden vor allem Mai bis Oktober.", "text": "In kalten Staaten wird meist nur von Mai bis Oktober gebaut. Das zweite und dritte Quartal bringen den Großteil des Geschäfts." },
-    { "icon": "bank", "titel": "Abhängig von Budgets", "kurz": "Weniger Geld heißt weniger Straßen.", "text": "Kürzen Bund, Staaten oder Gemeinden ihre Mittel für Verkehrswege, fehlen Aufträge im Straßenbau." },
-    { "icon": "users", "titel": "Harter Wettbewerb", "kurz": "Bei Bauaufträgen zählt der Preis.", "text": "Bauleistungen brauchen wenig Kapital, daher gibt es viele Anbieter. Bei Ausschreibungen ist der Preis ein wichtiger Faktor." }
+    {
+      "icon": "cal",
+      "titel": "Stark saisonal",
+      "kurz": "Im Norden vor allem Mai bis Oktober.",
+      "text": "In kalten Staaten wird meist nur von Mai bis Oktober gebaut. Das zweite und dritte Quartal bringen den Großteil des Geschäfts."
+    },
+    {
+      "icon": "down",
+      "titel": "Weniger Aufträge",
+      "kurz": "Auftragsbestand 14 % kleiner.",
+      "text": "Ende September 2026 lagen Aufträge über 857,2 Mio. $ vor, nach 994,6 Mio. $ ein Jahr zuvor. Wegen verschobener Projekte senkte Knife River die Jahresprognose für 2026."
+    },
+    {
+      "icon": "card",
+      "titel": "Mehr Schulden",
+      "kurz": "1,55 Mrd. $ langfristige Schulden.",
+      "text": "Knife River gab in neun Monaten 185,7 Mio. $ für Zukäufe aus und stockte im Mai 2026 einen Kredit um 400 Mio. $ auf. Langfristige Schulden Ende September 2026: 1,55 Mrd. $."
+    }
   ],
   "quiz": {
     "frage": "Was ist Knife Rivers größte Umsatzquelle?",
-    "optionen": ["Schotter und Kies", "Bauleistungen", "Flüssiger Asphalt"],
+    "optionen": [
+      "Schotter und Kies",
+      "Bauleistungen",
+      "Flüssiger Asphalt"
+    ],
     "richtig": 1,
     "text": "Bauleistungen wie Asphaltieren machten 2025 rund 37 % des Bruttoumsatzes aus."
   },
   "belege": [
-    { "titel": "Knife River: Jahresbericht 2025 (Form 10-K, Sparten, Produkte, Saisonalität)", "url": "https://www.sec.gov/Archives/edgar/data/1955520/000195552026000003/knf-20251231.htm", "abgerufen": "2026-12-06" },
-    { "titel": "SEC: Unterlagen von Knife River (Verzeichnis der Pflichtberichte)", "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=KNF&type=10-K", "abgerufen": "2026-12-06" }
-  ]
+    {
+      "titel": "Knife River: Quartalsbericht 10-Q zum 30.09.2026 (SEC)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1955520/000162828026069576/knf-20260930.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Knife River: Ergebnisse drittes Quartal 2026 (Pressemitteilung, 03.11.2026)",
+      "url": "https://www.earningswhispers.com/article/KNF/2611031039",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Knife River: 8-K vom 18.05.2026, zusätzlicher Term-B-Kredit über 400 Mio. $ (Zusammenfassung)",
+      "url": "https://www.boardroomalpha.com/sec/knf-8-k-2026-05-18-0001628280-26-036006",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Knife River: Jahresbericht 2025 (Form 10-K, Sparten, Produkte, Saisonalität)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1955520/000195552026000003/knf-20251231.htm",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "SEC: Unterlagen von Knife River (Verzeichnis der Pflichtberichte)",
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=KNF&type=10-K",
+      "abgerufen": "2026-12-06"
+    }
+  ],
+  "datenstand": "2026-09-30"
 }

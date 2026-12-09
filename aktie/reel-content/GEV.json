@@ -1,22 +1,50 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "GEV",
-  "stand": "2026-12-06",
+  "stand": "2026-12-09",
+  "datenstand": "2026-09-30",
   "hook": "Aufträge für rund *vier* Jahre Umsatz liegen schon in den Büchern.",
   "satz": "Die frühere Energiesparte von General Electric baut Gasturbinen, Windräder und Technik für Stromnetze und wartet sie über Jahrzehnte.",
   "karte": "Ausrüster für Strom und Netze",
   "bausteine": [
-    { "icon": "bolt", "name": "Kraftwerke" },
-    { "icon": "leaf", "name": "Windräder" },
-    { "icon": "antenna", "name": "Stromnetze" }
+    {
+      "icon": "bolt",
+      "name": "Kraftwerke"
+    },
+    {
+      "icon": "leaf",
+      "name": "Windräder"
+    },
+    {
+      "icon": "antenna",
+      "name": "Stromnetze"
+    }
   ],
   "segmente": {
     "gj": 2025,
     "einheit": "Mrd. $",
     "items": [
-      { "name": "Power", "icon": "bolt", "umsatz": 19.77, "gewinn": 2.9, "text": "Gas-, Wasser- und Atomkraftwerke samt Wartung. 19,8 Mrd. $ Umsatz, 2,9 Mrd. $ Sparten-EBITDA." },
-      { "name": "Wind", "icon": "leaf", "umsatz": 9.11, "gewinn": -0.6, "text": "Windräder an Land und auf See. 9,1 Mrd. $ Umsatz, aber rund 0,6 Mrd. $ Verlust beim Sparten-EBITDA." },
-      { "name": "Electrification", "icon": "antenna", "umsatz": 9.64, "gewinn": 1.43, "text": "Transformatoren, Schaltanlagen und Software für Stromnetze. 9,6 Mrd. $ Umsatz, 1,4 Mrd. $ Sparten-EBITDA." }
+      {
+        "name": "Power",
+        "icon": "bolt",
+        "umsatz": 19.77,
+        "gewinn": 2.9,
+        "text": "Gas-, Wasser- und Atomkraftwerke samt Wartung. 19,8 Mrd. $ Umsatz, 2,9 Mrd. $ Sparten-EBITDA."
+      },
+      {
+        "name": "Wind",
+        "icon": "leaf",
+        "umsatz": 9.11,
+        "gewinn": -0.6,
+        "text": "Windräder an Land und auf See. 9,1 Mrd. $ Umsatz, aber rund 0,6 Mrd. $ Verlust beim Sparten-EBITDA."
+      },
+      {
+        "name": "Electrification",
+        "icon": "antenna",
+        "umsatz": 9.64,
+        "gewinn": 1.43,
+        "text": "Transformatoren, Schaltanlagen und Software für Stromnetze. 9,6 Mrd. $ Umsatz, 1,4 Mrd. $ Sparten-EBITDA."
+      }
     ]
   },
   "schaetzfrage": {
@@ -26,23 +54,75 @@
     "text": "17,1 von 38,1 Mrd. $ Umsatz waren 2025 Serviceerlöse, also rund 45 %."
   },
   "staerken": [
-    { "icon": "box", "titel": "Großer Auftragsbestand", "kurz": "Rund 150 Mrd. $ an Aufträgen.", "text": "Der Auftragsbestand lag Ende 2025 bei rund 150 Mrd. $. Das ist etwa das Vierfache des Jahresumsatzes und macht die Auslastung planbarer." },
-    { "icon": "loop", "titel": "Service über Jahrzehnte", "kurz": "Turbinen brauchen laufend Wartung.", "text": "Ein Kraftwerk läuft oft Jahrzehnte. Wartung und Ersatzteile bringen fast die Hälfte des Umsatzes und kommen regelmäßig wieder." },
-    { "icon": "antenna", "titel": "Netztechnik wächst schnell", "kurz": "Electrification legte 28 % zu.", "text": "Die Sparte für Stromnetze steigerte den Umsatz 2025 um 28 %. Getragen wurde das laut Unternehmen vor allem vom Geschäft mit Netztechnik." }
+    {
+      "icon": "box",
+      "titel": "Großer Auftragsbestand",
+      "kurz": "197 Mrd. $ Ende September 2026.",
+      "text": "Der Auftragsbestand stieg von rund 150 Mrd. $ Ende 2025 auf 197 Mrd. $ Ende September 2026. Allein im dritten Quartal 2026 kamen Aufträge über 29,3 Mrd. $ herein."
+    },
+    {
+      "icon": "loop",
+      "titel": "Service über Jahrzehnte",
+      "kurz": "Turbinen brauchen laufend Wartung.",
+      "text": "Ein Kraftwerk läuft oft Jahrzehnte. Wartung und Ersatzteile bringen fast die Hälfte des Umsatzes und kommen regelmäßig wieder."
+    },
+    {
+      "icon": "antenna",
+      "titel": "Netztechnik wächst",
+      "kurz": "Prolec GE seit Februar 2026 ganz eigen.",
+      "text": "Im Februar 2026 übernahm GE Vernova die zweite Hälfte des Transformatorenbauers Prolec GE. Der Kauf der Trench Group für rund 9 Mrd. $ ist vereinbart, Abschluss erwartet Ende 2027."
+    }
   ],
   "risiken": [
-    { "icon": "leaf", "titel": "Windsparte schreibt Verlust", "kurz": "Rund 0,6 Mrd. $ Minus im Jahr 2025.", "text": "Die Windsparte verlor 2025 rund 0,6 Mrd. $ beim Sparten-EBITDA. Das Unternehmen nannte dabei auch einen Baustopp der US-Regierung für ein Projekt auf See." },
-    { "icon": "scale", "titel": "Abhängig von Energiepolitik", "kurz": "Regeln und Förderung ändern sich.", "text": "Ob Gas, Wind oder Netze gebaut werden, hängt stark von Genehmigungen und Förderprogrammen ab. Ändert sich die Politik, verschieben sich Aufträge." },
-    { "icon": "clock", "titel": "Langlaufende Großprojekte", "kurz": "Kosten können aus dem Ruder laufen.", "text": "Viele Aufträge laufen über Jahre zu vorab vereinbarten Preisen. Steigen Material- oder Lohnkosten oder gibt es Verzögerungen, schrumpft der Gewinn." }
+    {
+      "icon": "leaf",
+      "titel": "Windsparte schreibt Verlust",
+      "kurz": "2026 erneut Minus erwartet.",
+      "text": "Wind verlor 2025 rund 0,6 Mrd. $ beim Sparten-EBITDA. Im dritten Quartal 2026 gab es ein kleines Plus von 72 Mio. $, für 2026 erwartet das Unternehmen 400 bis 500 Mio. $ Minus."
+    },
+    {
+      "icon": "scale",
+      "titel": "Abhängig von Energiepolitik",
+      "kurz": "Regeln und Förderung ändern sich.",
+      "text": "Ob Gas, Wind oder Netze gebaut werden, hängt stark von Genehmigungen und Förderprogrammen ab. Ändert sich die Politik, verschieben sich Aufträge."
+    },
+    {
+      "icon": "clock",
+      "titel": "Langlaufende Großprojekte",
+      "kurz": "Kosten können aus dem Ruder laufen.",
+      "text": "Viele Aufträge laufen über Jahre zu vorab vereinbarten Preisen. Steigen Material- oder Lohnkosten oder gibt es Verzögerungen, schrumpft der Gewinn."
+    }
   ],
   "quiz": {
     "frage": "Welche Sparte schrieb 2025 einen Verlust?",
-    "optionen": ["Power", "Wind", "Electrification"],
+    "optionen": [
+      "Power",
+      "Wind",
+      "Electrification"
+    ],
     "richtig": 1,
     "text": "Wind verlor rund 0,6 Mrd. $ beim Sparten-EBITDA. Power und Electrification verdienten Geld."
   },
   "belege": [
-    { "titel": "GE Vernova: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Mitteilung bei der SEC, Form 8-K)", "url": "https://www.sec.gov/Archives/edgar/data/1996810/000199681026000012/gevpressrelease4q25.htm", "abgerufen": "2026-12-06" },
-    { "titel": "GE Vernova: Pressemitteilung zum vierten Quartal und Gesamtjahr 2025", "url": "https://www.gevernova.com/news/press-releases/ge-vernova-reports-fourth-quarter-full-year-2025-financial-results", "abgerufen": "2026-12-06" }
+    {
+      "titel": "GE Vernova: Ergebnisse drittes Quartal 2026 (SEC, Form 8-K, Pressemitteilung)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1996810/000199681026000162/gevpressrelease3q26.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "GE Vernova: Quartalsbericht Form 10-Q zum 30.09.2026 (SEC)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1996810/000199681026000163/gev-20260930.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "GE Vernova: Anleihen über 2,6 Mrd. $ und Kauf von Prolec GE (SEC, Form 8-K, 04.02.2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1996810/000114036126003735/ef20064707_8k.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "GE Vernova: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Mitteilung bei der SEC, Form 8-K)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1996810/000199681026000012/gevpressrelease4q25.htm",
+      "abgerufen": "2026-12-09"
+    }
   ]
 }

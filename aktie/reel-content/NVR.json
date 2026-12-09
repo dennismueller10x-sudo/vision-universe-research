@@ -1,21 +1,43 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "NVR",
-  "stand": "2026-12-06",
+  "stand": "2026-12-09",
+  "datenstand": "2026-09-30",
   "hook": "Ein Hausbauer, der sein Bauland lieber *nicht* besitzt.",
   "satz": "Ein US-Hausbauer mit den Marken Ryan Homes, NVHomes und Heartland Homes, der Grundstücke erst kurz vor Baubeginn kauft.",
   "karte": "Hausbauer mit wenig eigenem Land",
   "bausteine": [
-    { "icon": "home", "name": "Hausbau" },
-    { "icon": "key", "name": "Kaufoptionen" },
-    { "icon": "bank", "name": "Hypotheken" }
+    {
+      "icon": "home",
+      "name": "Hausbau"
+    },
+    {
+      "icon": "key",
+      "name": "Kaufoptionen"
+    },
+    {
+      "icon": "bank",
+      "name": "Hypotheken"
+    }
   ],
   "segmente": {
     "gj": 2025,
     "einheit": "Mrd. $",
     "items": [
-      { "name": "Hausbau", "icon": "home", "umsatz": 10.09, "gewinn": 1.61, "text": "21.915 übergebene Häuser zu im Schnitt 460.600 $. 10,09 Mrd. $ Umsatz, 1,61 Mrd. $ Ergebnis vor Steuern." },
-      { "name": "Hypotheken", "icon": "bank", "umsatz": 0.23, "gewinn": 0.152, "text": "Kredite für die eigenen Hauskäufer. 230 Mio. $ Gebühren, 152 Mio. $ Ergebnis vor Steuern." }
+      {
+        "name": "Hausbau",
+        "icon": "home",
+        "umsatz": 10.09,
+        "gewinn": 1.61,
+        "text": "21.915 übergebene Häuser zu im Schnitt 460.600 $. 10,09 Mrd. $ Umsatz, 1,61 Mrd. $ Ergebnis vor Steuern."
+      },
+      {
+        "name": "Hypotheken",
+        "icon": "bank",
+        "umsatz": 0.23,
+        "gewinn": 0.152,
+        "text": "Kredite für die eigenen Hauskäufer. 230 Mio. $ Gebühren, 152 Mio. $ Ergebnis vor Steuern."
+      }
     ]
   },
   "schaetzfrage": {
@@ -25,23 +47,75 @@
     "text": "Die Bruttomarge im Hausbau lag 2025 bei 21,2 % nach 23,7 % im Vorjahr."
   },
   "staerken": [
-    { "icon": "key", "titel": "Land über Kaufoptionen", "kurz": "Anzahlung statt Landkauf.", "text": "NVR sichert sich fertige Baugrundstücke über Verträge mit Anzahlung und kauft sie erst kurz vor Baubeginn. So ist wenig Kapital in Land gebunden." },
-    { "icon": "shield", "titel": "Weniger Risiko im Abschwung", "kurz": "Schlimmstenfalls ist die Anzahlung weg.", "text": "Fällt der Markt, kann NVR auf den Kauf verzichten und verliert nur die Anzahlung. 2025 wurden so rund 75,9 Mio. $ abgeschrieben." },
-    { "icon": "bank", "titel": "Eigene Hypothekenbank", "kurz": "Die Finanzierung kommt mit.", "text": "Die Tochter NVR Mortgage vergibt Kredite an die Käufer der eigenen Häuser. Sie brachte 2025 ein Ergebnis vor Steuern von 152 Mio. $." }
+    {
+      "icon": "key",
+      "titel": "Land über Kaufoptionen",
+      "kurz": "Anzahlung statt Landkauf.",
+      "text": "NVR sichert sich fertige Baugrundstücke über Verträge mit Anzahlung und kauft sie erst kurz vor Baubeginn. So ist wenig Kapital in Land gebunden."
+    },
+    {
+      "icon": "shield",
+      "titel": "Weniger Risiko im Abschwung",
+      "kurz": "Schlimmstenfalls ist die Anzahlung weg.",
+      "text": "Fällt der Markt, kann NVR auf den Kauf verzichten und verliert nur die Anzahlung. 2025 wurden so rund 75,9 Mio. $ abgeschrieben."
+    },
+    {
+      "icon": "bank",
+      "titel": "Eigene Hypothekenbank",
+      "kurz": "Die Finanzierung kommt mit.",
+      "text": "Die Tochter NVR Mortgage vergibt Kredite an die Käufer der eigenen Häuser. Sie brachte 2025 ein Ergebnis vor Steuern von 152 Mio. $."
+    }
   ],
   "risiken": [
-    { "icon": "down", "titel": "Weniger Aufträge", "kurz": "Neuaufträge 2025: minus 10 %.", "text": "2025 gingen 20.410 neue Aufträge ein, 10 % weniger als im Vorjahr. Der Gewinn sank um 20 % auf 1,34 Mrd. $." },
-    { "icon": "pct", "titel": "Hohe Hypothekenzinsen", "kurz": "Teure Kredite bremsen Käufer.", "text": "Steigen die Zinsen, können sich weniger Familien ein Haus leisten. Die Bruttomarge fiel 2025 von 23,7 % auf 21,2 %." },
-    { "icon": "pin", "titel": "Regional begrenzt", "kurz": "Vor allem der Osten der USA.", "text": "NVR baut vor allem im Osten der USA, mit Schwerpunkt rund um Washington und Baltimore. Schwächen dort treffen das ganze Unternehmen." }
+    {
+      "icon": "down",
+      "titel": "Weniger Aufträge",
+      "kurz": "Neuaufträge im 3. Quartal 2026: minus 7 %.",
+      "text": "Im dritten Quartal 2026 gingen 4.391 neue Aufträge ein, 7 % weniger als ein Jahr zuvor. In den ersten neun Monaten 2026 sank der Gewinn um 30 % auf 683,4 Mio. $."
+    },
+    {
+      "icon": "pct",
+      "titel": "Sinkende Marge",
+      "kurz": "Bruttomarge im 3. Quartal 2026: 18,3 %.",
+      "text": "Teureres Bauland, Preisdruck und schwache Kauflaune drückten die Bruttomarge im Hausbau im dritten Quartal 2026 auf 18,3 % nach 21,0 % ein Jahr zuvor."
+    },
+    {
+      "icon": "pin",
+      "titel": "Regional begrenzt",
+      "kurz": "Vor allem der Osten der USA.",
+      "text": "NVR baut vor allem im Osten der USA, mit Schwerpunkt rund um Washington und Baltimore. Schwächen dort treffen das ganze Unternehmen."
+    }
   ],
   "quiz": {
     "frage": "Was ist das Besondere an NVR?",
-    "optionen": ["Baut nur Hochhäuser", "Kauft Land erst kurz vor Bau", "Vermietet alle Häuser"],
+    "optionen": [
+      "Baut nur Hochhäuser",
+      "Kauft Land erst kurz vor Bau",
+      "Vermietet alle Häuser"
+    ],
     "richtig": 1,
     "text": "NVR sichert sich Grundstücke über Kaufoptionen und kauft sie erst, wenn gebaut wird."
   },
   "belege": [
-    { "titel": "NVR, Inc.: Ergebnismitteilung viertes Quartal und Gesamtjahr 2025 (Form 8-K, Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/906163/000090616326000004/q42025ex991_earningsrelease.htm", "abgerufen": "2026-12-06" },
-    { "titel": "NVR, Inc. Announces Fourth Quarter and Full Year Results (Pressemitteilung)", "url": "https://nvri.gcs-web.com/news-releases/news-release-details/nvr-inc-announces-fourth-quarter-and-full-year-results-12", "abgerufen": "2026-12-06" }
+    {
+      "titel": "NVR, Inc.: Ergebnismitteilung viertes Quartal und Gesamtjahr 2025 (Form 8-K, Anlage 99.1)",
+      "url": "https://www.sec.gov/Archives/edgar/data/906163/000090616326000004/q42025ex991_earningsrelease.htm",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "NVR, Inc. Announces Fourth Quarter and Full Year Results (Pressemitteilung)",
+      "url": "https://nvri.gcs-web.com/news-releases/news-release-details/nvr-inc-announces-fourth-quarter-and-full-year-results-12",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "NVR, Inc. Announces Third Quarter Results (Pressemitteilung, 22.10.2026)",
+      "url": "https://www.placera.se/pressmeddelanden/nvr-nvr-inc-announces-third-quarter-results-20261022",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "NVR, Inc.: Quartalsbericht Form 10-Q zum 30.09.2026 (SEC)",
+      "url": "https://www.sec.gov/Archives/edgar/data/906163/000090616326000104/nvr-20260930.htm",
+      "abgerufen": "2026-12-09"
+    }
   ]
 }

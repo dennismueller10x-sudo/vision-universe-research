@@ -1,21 +1,45 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "PNBK",
-  "stand": "2026-12-07",
+  "stand": "2026-12-09",
   "hook": "Eine kleine Ortsbank, die ein Drittel ihrer Erträge mit *Zahlungsdiensten* macht.",
-  "satz": "Eine Bank aus Stamford in Connecticut mit acht Filialen, die 2025 neu kapitalisiert wurde und sich neu ausrichtet.",
+  "satz": "Eine Bank aus Stamford in Connecticut mit acht Filialen, die 2025 neu kapitalisiert wurde und seit 2026 kräftig wächst.",
   "karte": "Regionalbank im Umbau",
   "bausteine": [
-    { "icon": "bank", "name": "Kredite" },
-    { "icon": "wallet", "name": "Einlagen" },
-    { "icon": "card", "name": "Zahlungen" }
+    {
+      "icon": "bank",
+      "name": "Kredite"
+    },
+    {
+      "icon": "wallet",
+      "name": "Einlagen"
+    },
+    {
+      "icon": "card",
+      "name": "Zahlungen"
+    }
   ],
   "geldquellen": {
     "gj": 2025,
     "items": [
-      { "name": "Zinsüberschuss", "icon": "bank", "anteil": 65, "text": "19,1 Mio. $: Zinsen aus Krediten und Anlagen minus Zinsen auf Einlagen." },
-      { "name": "Digitale Zahlungen", "icon": "card", "anteil": 33, "text": "9,9 Mio. $ Gebühren für Kartenprogramme und Geldtransfers von Fintech-Partnern." },
-      { "name": "Sonstiges", "icon": "dots", "anteil": 2, "text": "Übrige Gebühren und Erträge der Bank." }
+      {
+        "name": "Zinsüberschuss",
+        "icon": "bank",
+        "anteil": 65,
+        "text": "19,1 Mio. $: Zinsen aus Krediten und Anlagen minus Zinsen auf Einlagen."
+      },
+      {
+        "name": "Digitale Zahlungen",
+        "icon": "card",
+        "anteil": 33,
+        "text": "9,9 Mio. $ Gebühren für Kartenprogramme und Geldtransfers von Fintech-Partnern."
+      },
+      {
+        "name": "Sonstiges",
+        "icon": "dots",
+        "anteil": 2,
+        "text": "Übrige Gebühren und Erträge der Bank."
+      }
     ]
   },
   "schaetzfrage": {
@@ -25,23 +49,76 @@
     "text": "Die Kredite sanken um 16,2 % auf 592,6 Mio. $. Die Bank vergab im Umbau bewusst weniger neue Kredite."
   },
   "staerken": [
-    { "icon": "wallet", "titel": "Frisches Eigenkapital", "kurz": "Von 4,3 auf 94,7 Mio. $.", "text": "Nach der Rekapitalisierung im März 2025 und weiteren Kapitalerhöhungen stieg das Eigenkapital von 4,3 Mio. $ auf 94,7 Mio. $." },
-    { "icon": "card", "titel": "Zahlungsgeschäft wächst", "kurz": "9,9 statt 5,1 Mio. $ Gebühren.", "text": "Die Bank stellt Fintechs und Zahlungsdienstleistern Konten, Kartenprogramme und Überweisungen bereit. Das bringt Gebühren und Einlagen." },
-    { "icon": "users", "titel": "Neue Zielkunden", "kurz": "Vermögende und Unternehmer.", "text": "Mit neuer Führung richtet sich die Bank auf vermögende Privatkunden, Family Offices, Unternehmer und Zahlungsfirmen aus." }
+    {
+      "icon": "up",
+      "titel": "Kredite wachsen kräftig",
+      "kurz": "Von 592,6 auf 901,7 Mio. $.",
+      "text": "Von Ende 2025 bis Ende September 2026 stiegen die Kredite um 52 % auf 901,7 Mio. $, die Einlagen von 965,8 Mio. $ auf 1,37 Mrd. $."
+    },
+    {
+      "icon": "shield",
+      "titel": "Aufsichtsauflage beendet",
+      "kurz": "OCC-Vereinbarung aufgehoben.",
+      "text": "Die Bankenaufsicht OCC hat die formelle Vereinbarung von Januar 2025 zum 30.06.2026 aufgehoben. Die Bank sieht damit geringere Kosten für die Aufsicht."
+    },
+    {
+      "icon": "card",
+      "titel": "Wieder Gewinn",
+      "kurz": "1,2 Mio. $ im dritten Quartal 2026.",
+      "text": "Im dritten Quartal 2026 verdiente die Bank 1,2 Mio. $ nach 2,7 Mio. $ Verlust ein Jahr zuvor. Der Zinsüberschuss lag bei 10,7 Mio. $."
+    }
   ],
   "risiken": [
-    { "icon": "down", "titel": "Weiter Verluste", "kurz": "12,7 Mio. $ Nettoverlust 2025.", "text": "2024 lag der Verlust bei 39,9 Mio. $, 2025 bei 12,7 Mio. $. Die Zinsmarge war mit 2,04 % niedrig." },
-    { "icon": "scale", "titel": "Unter Aufsicht", "kurz": "Formelle Vereinbarung mit der OCC.", "text": "Im Januar 2025 schloss die Bank eine Vereinbarung mit der Bankenaufsicht OCC, die Auflagen zu Kapital, Planung und Kontrollen enthält." },
-    { "icon": "lock", "titel": "Risiken im Zahlungsgeschäft", "kurz": "Betrug, Geldwäsche, Technik.", "text": "Laut Jahresbericht bringt das Geschäft mit Zahlungsfirmen erhöhte Risiken bei Betrieb, Betrug und Geldwäsche-Kontrollen." }
+    {
+      "icon": "down",
+      "titel": "Erst knapp im Plus",
+      "kurz": "0,4 Mio. $ Verlust in neun Monaten.",
+      "text": "In den neun Monaten bis September 2026 stand noch ein Nettoverlust von 0,4 Mio. $, nach 10,4 Mio. $ ein Jahr zuvor. 2025 lag der Verlust bei 12,7 Mio. $."
+    },
+    {
+      "icon": "wallet",
+      "titel": "Eigenkapital schrumpft",
+      "kurz": "Von 94,7 auf 83,2 Mio. $.",
+      "text": "Ende September 2026 lag das Eigenkapital bei 83,2 Mio. $, auch wegen 29,4 Mio. $ Buchverlusten auf Anlagen. Im September 2026 nahm die Bank 10 Mio. $ nachrangige Anleihen auf."
+    },
+    {
+      "icon": "lock",
+      "titel": "Risiken im Zahlungsgeschäft",
+      "kurz": "Betrug, Geldwäsche, Technik.",
+      "text": "Laut Jahresbericht bringt das Geschäft mit Zahlungsfirmen erhöhte Risiken bei Betrieb, Betrug und Geldwäsche-Kontrollen."
+    }
   ],
   "quiz": {
     "frage": "Wo sitzt Patriot National Bancorp?",
-    "optionen": ["Stamford, Connecticut", "Miami, Florida", "Boston, Massachusetts"],
+    "optionen": [
+      "Stamford, Connecticut",
+      "Miami, Florida",
+      "Boston, Massachusetts"
+    ],
     "richtig": 0,
     "text": "Die Bank sitzt in Stamford und hat sieben Filialen in Connecticut und eine im Bundesstaat New York."
   },
   "belege": [
-    { "titel": "Patriot National Bancorp: Jahresbericht 2025 (Form 10-K)", "url": "https://www.sec.gov/Archives/edgar/data/1098146/000162828026022508/pnbk-20251231.htm", "abgerufen": "2026-12-07" },
-    { "titel": "Boardroom Alpha: PNBK 10-K vom 31.03.2026", "url": "https://www.boardroomalpha.com/sec/pnbk-10-k-2026-03-31-0001628280-26-022508", "abgerufen": "2026-12-07" }
-  ]
+    {
+      "titel": "Patriot Bank: Formelle Vereinbarung mit der OCC beendet (Pressemitteilung, 01.07.2026)",
+      "url": "https://finviz.com/news/365238/patriot-banks-formal-agreement-with-the-occ-has-been-terminated",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Patriot National Bancorp: Meldungsliste 10-Q und 8-K (SEC)",
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001098146&type=10-Q",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Patriot National Bancorp: Quartalsbericht drittes Quartal 2026 (Form 10-Q)",
+      "url": "https://www.sec.gov/Archives/edgar/data/0001098146/000162828026073129/pnbk-20260930.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Patriot National Bancorp: Jahresbericht 2025 (Form 10-K)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1098146/000162828026022508/pnbk-20251231.htm",
+      "abgerufen": "2026-12-07"
+    }
+  ],
+  "datenstand": "2026-09-30"
 }

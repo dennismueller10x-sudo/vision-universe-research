@@ -1,14 +1,24 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "FERG",
-  "stand": "2026-12-06",
+  "stand": "2026-12-09",
+  "datenstand": "2026-09-30",
   "hook": "31 Milliarden Dollar Umsatz mit *Rohren*, Armaturen und Heizungen.",
   "satz": "Ferguson ist ein Großhändler, der Handwerker und Baufirmen in Nordamerika mit Sanitär-, Heizungs-, Klima- und Wasserleitungstechnik beliefert.",
   "karte": "Großhändler für Haustechnik",
   "bausteine": [
-    { "icon": "drop", "name": "Sanitär" },
-    { "icon": "home", "name": "Heizung, Klima" },
-    { "icon": "truck", "name": "Lieferung" }
+    {
+      "icon": "drop",
+      "name": "Sanitär"
+    },
+    {
+      "icon": "home",
+      "name": "Heizung, Klima"
+    },
+    {
+      "icon": "truck",
+      "name": "Lieferung"
+    }
   ],
   "schaetzfrage": {
     "frage": "Ferguson war lange ein britischer Konzern. Wie viel Umsatz kommt aus den USA?",
@@ -17,23 +27,75 @@
     "text": "29,8 von 31,3 Mrd. $ Umsatz kamen im Kalenderjahr 2025 aus den USA, der Rest aus Kanada."
   },
   "staerken": [
-    { "icon": "up", "titel": "Wachstum trotz schwachem Bau", "kurz": "5 % mehr Umsatz im Jahr 2025.", "text": "Im Kalenderjahr 2025 stieg der Umsatz um 5,0 % auf 31,3 Mrd. $. Der bereinigte operative Gewinn legte um 11,3 % auf 3,0 Mrd. $ zu." },
-    { "icon": "building", "titel": "Zwei Standbeine", "kurz": "Wohnbau und Gewerbebau je zur Hälfte.", "text": "Rund die Hälfte des US-Umsatzes kommt aus Wohngebäuden, die andere Hälfte aus Gewerbe-, Industrie- und Infrastrukturbau. Der zweite Teil wuchs 2025 zweistellig." },
-    { "icon": "store", "titel": "Größe im Einkauf", "kurz": "Übernahmen erweitern das Netz.", "text": "Ferguson übernimmt regelmäßig kleinere regionale Händler. Im Kalenderjahr 2025 trugen Übernahmen neben 4,5 % Wachstum aus eigener Kraft zum Umsatzplus bei." }
+    {
+      "icon": "up",
+      "titel": "Wachstum trotz schwachem Bau",
+      "kurz": "5 % mehr Umsatz im Jahr 2025.",
+      "text": "Im Kalenderjahr 2025 stieg der Umsatz um 5,0 % auf 31,3 Mrd. $. Der bereinigte operative Gewinn legte um 11,3 % auf 3,0 Mrd. $ zu."
+    },
+    {
+      "icon": "building",
+      "titel": "Zwei Standbeine",
+      "kurz": "Wohnbau und Gewerbebau je zur Hälfte.",
+      "text": "Rund die Hälfte des US-Umsatzes kommt aus Wohngebäuden, die andere aus Gewerbe-, Industrie- und Infrastrukturbau. Dieser Teil wuchs im dritten Quartal 2026 um rund 15 %."
+    },
+    {
+      "icon": "store",
+      "titel": "Größe im Einkauf",
+      "kurz": "Übernahmen erweitern das Netz.",
+      "text": "In den ersten neun Monaten 2026 übernahm Ferguson zehn Firmen. Die größte war FloWorks, ein Händler für Ventile und Spezialrohre, Ende August 2026 für 1,6 Mrd. $."
+    }
   ],
   "risiken": [
-    { "icon": "home", "titel": "Schwacher Wohnungsbau", "kurz": "Die Hälfte hängt am Wohnbau.", "text": "Neubau und Renovierung von Wohnhäusern in den USA blieben 2025 schwach. Der Umsatz mit Wohnbau-Kunden sank im letzten Quartal 2025 um 2 %." },
-    { "icon": "pin", "titel": "Fast nur ein Markt", "kurz": "95 % des Umsatzes aus den USA.", "text": "Ferguson ist fast vollständig von der Baukonjunktur in den USA abhängig. In Kanada sank der bereinigte operative Gewinn 2025 um 10 % auf 54 Mio. $." },
-    { "icon": "pct", "titel": "Preise schwanken", "kurz": "Händlermarge hängt an Warenpreisen.", "text": "Als Händler gibt Ferguson Preisänderungen der Hersteller weiter. Fallen die Preise für Rohre und andere Waren, sinken Umsatz und Marge auf den Lagerbestand." }
+    {
+      "icon": "home",
+      "titel": "Schwacher Wohnungsbau",
+      "kurz": "Die Hälfte hängt am Wohnbau.",
+      "text": "Neubau und Renovierung von Wohnhäusern in den USA blieben schwach. In den ersten neun Monaten 2026 wuchs der Umsatz mit Wohnbau-Kunden nur um 2 %, vor allem dank Klimatechnik."
+    },
+    {
+      "icon": "pin",
+      "titel": "Fast nur ein Markt",
+      "kurz": "95 % des Umsatzes aus den USA.",
+      "text": "Ferguson ist fast vollständig von der Baukonjunktur in den USA abhängig. In Kanada sank der Umsatz in den ersten neun Monaten 2026 um 0,9 % auf 1,14 Mrd. $."
+    },
+    {
+      "icon": "bank",
+      "titel": "Mehr Schulden nach Zukauf",
+      "kurz": "Neue Anleihen für FloWorks.",
+      "text": "Im August 2026 gab Ferguson Anleihen über 1,2 Mrd. $ aus und lieh sich 850 Mio. $ per Kredit. 2027 werden weitere Anleihen über 450 Mio. $ fällig."
+    }
   ],
   "quiz": {
     "frage": "Wer sind die typischen Kunden von Ferguson?",
-    "optionen": ["Handwerker und Baufirmen", "Autohersteller", "Supermärkte"],
+    "optionen": [
+      "Handwerker und Baufirmen",
+      "Autohersteller",
+      "Supermärkte"
+    ],
     "richtig": 0,
     "text": "Ferguson beliefert vor allem Installateure, Bauunternehmen und Versorger mit Haustechnik."
   },
   "belege": [
-    { "titel": "Ferguson Reports Strong Calendar 2025 Results and Issues 2026 Guidance (Mitteilung, PDF)", "url": "https://s201.q4cdn.com/465729859/files/doc_news/Ferguson-Reports-Strong-Calendar-2025-Results-and-Issues-2026-Guidance-2026.pdf", "abgerufen": "2026-12-06" },
-    { "titel": "Ferguson: Ergebnisse viertes Quartal und Geschäftsjahr 2025 bis 31. Juli 2025 (Mitteilung, PDF)", "url": "https://s201.q4cdn.com/465729859/files/doc_financials/2025/q4/Ferguson_FY25_Q4_Press-Release.pdf", "abgerufen": "2026-12-06" }
+    {
+      "titel": "Ferguson Reports Strong Calendar 2025 Results and Issues 2026 Guidance (Mitteilung, PDF)",
+      "url": "https://s201.q4cdn.com/465729859/files/doc_news/Ferguson-Reports-Strong-Calendar-2025-Results-and-Issues-2026-Guidance-2026.pdf",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Ferguson: Quartalsbericht drittes Quartal 2026 (Form 10-Q, Sparten, Übernahme FloWorks, Anleihen)",
+      "url": "https://www.sec.gov/Archives/edgar/data/2011641/000201164126000044/ferg-20260930.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Ferguson: Übergangsbericht 01.08. bis 31.12.2025 (Form 10-KT, Risiken)",
+      "url": "https://www.sec.gov/Archives/edgar/data/2011641/000201164126000006/ferg-20251231.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Ferguson Completes Acquisition of FloWorks (Mitteilung, PDF)",
+      "url": "https://s201.q4cdn.com/465729859/files/doc_news/Ferguson-Completes-Acquisition-of-FloWorks-2026.pdf",
+      "abgerufen": "2026-12-09"
+    }
   ]
 }

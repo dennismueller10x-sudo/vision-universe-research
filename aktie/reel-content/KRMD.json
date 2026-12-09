@@ -1,21 +1,45 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "KRMD",
-  "stand": "2026-12-06",
+  "stand": "2026-12-09",
   "hook": "Eine Infusionspumpe *ohne Strom*, mit der Patienten sich zu Hause selbst behandeln.",
   "satz": "Ein Medizintechnik-Hersteller von Spritzenpumpen und Nadelsets, mit denen Patienten Immunglobuline unter die Haut infundieren.",
   "karte": "Infusionen für zu Hause",
   "bausteine": [
-    { "icon": "health", "name": "Pumpen" },
-    { "icon": "drop", "name": "Nadelsets" },
-    { "icon": "flask", "name": "Pharma-Partner" }
+    {
+      "icon": "health",
+      "name": "Pumpen"
+    },
+    {
+      "icon": "drop",
+      "name": "Nadelsets"
+    },
+    {
+      "icon": "flask",
+      "name": "Pharma-Partner"
+    }
   ],
   "geldquellen": {
     "gj": 2025,
     "items": [
-      { "name": "USA (Kerngeschäft)", "icon": "home", "anteil": 68, "text": "Pumpen, Schläuche und Nadeln für Immunglobulin-Patienten in den USA. 28,0 Mio. $." },
-      { "name": "Ausland (Kerngeschäft)", "icon": "globe", "anteil": 27, "text": "Dasselbe System außerhalb der USA, vor allem in Europa. 10,9 Mio. $, plus 80 %." },
-      { "name": "Pharma und Studien", "icon": "flask", "anteil": 5, "text": "Entwicklungsaufträge und Material für klinische Studien von Pharmafirmen. 2,3 Mio. $." }
+      {
+        "name": "USA (Kerngeschäft)",
+        "icon": "home",
+        "anteil": 68,
+        "text": "Pumpen, Schläuche und Nadeln für Immunglobulin-Patienten in den USA. 28,0 Mio. $."
+      },
+      {
+        "name": "Ausland (Kerngeschäft)",
+        "icon": "globe",
+        "anteil": 27,
+        "text": "Dasselbe System außerhalb der USA, vor allem in Europa. 10,9 Mio. $, plus 80 %."
+      },
+      {
+        "name": "Pharma und Studien",
+        "icon": "flask",
+        "anteil": 5,
+        "text": "Entwicklungsaufträge und Material für klinische Studien von Pharmafirmen. 2,3 Mio. $."
+      }
     ]
   },
   "schaetzfrage": {
@@ -25,23 +49,81 @@
     "text": "Im Ausland stieg der Umsatz von 6,0 auf 10,9 Mio. $, also um 80 %. In den USA waren es 11 %."
   },
   "staerken": [
-    { "icon": "home", "titel": "Behandlung zu Hause", "kurz": "Kein Termin in der Klinik.", "text": "Das Freedom-System ist für die Selbstanwendung zu Hause gemacht. Die erste FDA-Zulassung gab es schon 1994." },
-    { "icon": "chart", "titel": "Wachsender Markt", "kurz": "Umsatz plus 22 % in 2025.", "text": "Der Umsatz stieg 2025 auf 41,1 Mio. $, getragen von mehr neuen Patienten, die Immunglobuline unter die Haut bekommen." },
-    { "icon": "globe", "titel": "Neue Länder", "kurz": "Ausland schon 26,5 % Umsatz.", "text": "KORU kam in weitere Länder und tiefer in bestehende Märkte in Europa. Der Auslandsanteil stieg von 18 auf 26,5 %." }
+    {
+      "icon": "home",
+      "titel": "Behandlung zu Hause",
+      "kurz": "Kein Termin in der Klinik.",
+      "text": "Das Freedom-System ist für die Selbstanwendung zu Hause gemacht. Die erste FDA-Zulassung gab es schon 1994."
+    },
+    {
+      "icon": "chart",
+      "titel": "Wachsender Umsatz",
+      "kurz": "Plus 17 % in neun Monaten.",
+      "text": "In den neun Monaten bis Ende September 2026 stieg der Umsatz auf 35,4 Mio. $, nach 30,2 Mio. $ ein Jahr zuvor."
+    },
+    {
+      "icon": "pct",
+      "titel": "Höhere Marge",
+      "kurz": "65,2 % Bruttomarge im 3. Quartal.",
+      "text": "Im 3. Quartal 2026 stieg die Bruttomarge von 60,2 auf 65,2 %, und KORU schrieb zum zweiten Mal in Folge einen kleinen Nettogewinn (0,2 Mio. $)."
+    }
   ],
   "risiken": [
-    { "icon": "pct", "titel": "Ein Anwendungsgebiet", "kurz": "Vor allem Immunglobuline.", "text": "Das Kerngeschäft hängt an der Immunglobulin-Therapie. Ändert sich dort die Behandlung, trifft das fast den ganzen Umsatz." },
-    { "icon": "down", "titel": "Noch Verlust", "kurz": "2,6 Mio. $ Verlust 2025.", "text": "Trotz Wachstum schrieb KORU 2025 einen Nettoverlust von 2,6 Mio. $. Die Bruttomarge sank leicht auf 62,3 %." },
-    { "icon": "cal", "titel": "Schwankende Aufträge", "kurz": "Pharma-Geschäft uneinheitlich.", "text": "Einnahmen aus Pharma-Entwicklungsaufträgen hängen an Meilensteinen und fielen 2025 um 5,6 %." }
+    {
+      "icon": "pct",
+      "titel": "Ein Anwendungsgebiet",
+      "kurz": "Vor allem Immunglobuline.",
+      "text": "Das Kerngeschäft hängt an der Immunglobulin-Therapie. Ändert sich dort die Behandlung, trifft das fast den ganzen Umsatz."
+    },
+    {
+      "icon": "down",
+      "titel": "Wenig Puffer",
+      "kurz": "7,4 Mio. $ Kasse Ende September.",
+      "text": "In den neun Monaten bis Ende September 2026 blieb ein Nettoverlust von 0,3 Mio. $. Die Kasse sank in dieser Zeit von 8,9 auf 7,4 Mio. $."
+    },
+    {
+      "icon": "globe",
+      "titel": "Schwankendes Ausland",
+      "kurz": "Minus 16,5 % im 3. Quartal.",
+      "text": "Im 3. Quartal 2026 fiel der Auslandsumsatz auf 3,1 Mio. $, das Pharma-Geschäft um 27,4 %. Das Wachstum sank auf 11 %, nach 17 % in den neun Monaten."
+    }
   ],
   "quiz": {
-    "frage": "Wo wird das KORU-System meist benutzt?",
-    "optionen": ["Im OP-Saal", "Zu Hause", "Im Rettungswagen"],
+    "frage": "Wer führt KORU seit Juli 2026?",
+    "optionen": [
+      "Linda Tharby",
+      "Adam Kalbermatten",
+      "Eric Schiller"
+    ],
     "richtig": 1,
-    "text": "Patienten nutzen die Pumpe meist selbst zu Hause, teils auch in ambulanten Infusionszentren."
+    "text": "Adam Kalbermatten, zuvor Vertriebschef, folgte zum 1. Juli 2026 auf Linda Tharby, die in den Ruhestand ging."
   },
   "belege": [
-    { "titel": "KORU Medical Systems: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Business Wire)", "url": "https://www.businesswire.com/news/home/20260312120369/en", "abgerufen": "2026-12-06" },
-    { "titel": "Investing News: KORU Medical Systems Announces 20% Fourth Quarter and Full Year 2025 Revenue Growth", "url": "https://investingnews.com/koru-medical-systems-announces-20-fourth-quarter-and-full-year-2025-revenue-growth-positive-adjusted-ebitda-and-initiates-full-year-2026-guidance/", "abgerufen": "2026-12-06" }
-  ]
+    {
+      "titel": "KORU Medical Systems: Quartalsbericht 3. Quartal 2026 (Form 10-Q)",
+      "url": "https://www.sec.gov/Archives/edgar/data/704440/000116169726000244/form_10-q.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "KORU Medical Systems: Ergebnisse drittes Quartal 2026 (Pressemitteilung, Investing News)",
+      "url": "https://investingnews.com/koru-medical-systems-announces-third-quarter-2026-results-including-second-consecutive-quarter-of-positive-net-income-and-adjusted-ebitda/",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "KORU Medical Systems: CEO-Wechsel (Business Wire, 12.03.2026)",
+      "url": "https://www.financialcontent.com/article/bizwire-2026-3-12-koru-medical-systems-announces-ceo-transition",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "KORU Medical Systems: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Business Wire)",
+      "url": "https://www.businesswire.com/news/home/20260312120369/en",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "Investing News: KORU Medical Systems Announces 20% Fourth Quarter and Full Year 2025 Revenue Growth",
+      "url": "https://investingnews.com/koru-medical-systems-announces-20-fourth-quarter-and-full-year-2025-revenue-growth-positive-adjusted-ebitda-and-initiates-full-year-2026-guidance/",
+      "abgerufen": "2026-12-06"
+    }
+  ],
+  "datenstand": "2026-09-30"
 }

@@ -1,147 +1,51 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "PBR",
-  "stand": "2026-12-06",
+  "stand": "2026-12-09",
+  "datenstand": "2026-09-30",
   "hook": "Brasiliens Ölriese verdient am meisten mit *Diesel* für daheim.",
   "satz": "Petrobras fördert Öl und Gas vor Brasiliens Küste, verarbeitet es in eigenen Raffinerien und beliefert das Land mit Kraftstoff.",
   "karte": "Brasiliens staatlicher Ölkonzern",
   "bausteine": [
-    {
-      "icon": "drop",
-      "name": "Förderung"
-    },
-    {
-      "icon": "factory",
-      "name": "Raffinerien"
-    },
-    {
-      "icon": "truck",
-      "name": "Kraftstoffe"
-    }
+    { "icon": "drop", "name": "Förderung" },
+    { "icon": "factory", "name": "Raffinerien" },
+    { "icon": "truck", "name": "Kraftstoffe" }
   ],
   "geldquellen": {
     "gj": 2024,
     "items": [
-      {
-        "name": "Diesel (Brasilien)",
-        "icon": "truck",
-        "anteil": 30,
-        "text": "Kraftstoff für Lastwagen und Landwirtschaft. Rund 27,5 Mrd. $ von 91,4 Mrd. $ Umsatz."
-      },
-      {
-        "name": "Rohöl-Export",
-        "icon": "drop",
-        "anteil": 20,
-        "text": "Öl aus den Feldern vor der Küste, das unverarbeitet ins Ausland geht."
-      },
-      {
-        "name": "Übrige Ölprodukte",
-        "icon": "factory",
-        "anteil": 16,
-        "text": "Flüssiggas, Kerosin, Naphtha, Heizöl und weitere Raffinerieprodukte für Brasilien."
-      },
-      {
-        "name": "Benzin (Brasilien)",
-        "icon": "car",
-        "anteil": 14,
-        "text": "Benzin für Tankstellen im Inland, nach Diesel das zweitgrößte Produkt."
-      },
-      {
-        "name": "Sonstiges",
-        "icon": "dots",
-        "anteil": 8,
-        "text": "Rohöl an inländische Abnehmer, Strom, Dienstleistungen und Verkäufe im Ausland."
-      },
-      {
-        "name": "Übrige Exporte",
-        "icon": "plane",
-        "anteil": 7,
-        "text": "Vor allem Heizöl und Schiffstreibstoff für ausländische Kunden."
-      },
-      {
-        "name": "Erdgas",
-        "icon": "bolt",
-        "anteil": 5,
-        "text": "Gas für Industrie, Versorger und Kraftwerke in Brasilien."
-      }
+      { "name": "Diesel (Brasilien)", "icon": "truck", "anteil": 30, "text": "Kraftstoff für Lastwagen und Landwirtschaft. Rund 27,5 Mrd. $ von 91,4 Mrd. $ Umsatz." },
+      { "name": "Rohöl-Export", "icon": "drop", "anteil": 20, "text": "Öl aus den Feldern vor der Küste, das unverarbeitet ins Ausland geht." },
+      { "name": "Übrige Ölprodukte", "icon": "factory", "anteil": 16, "text": "Flüssiggas, Kerosin, Naphtha, Heizöl und weitere Raffinerieprodukte für Brasilien." },
+      { "name": "Benzin (Brasilien)", "icon": "car", "anteil": 14, "text": "Benzin für Tankstellen im Inland, nach Diesel das zweitgrößte Produkt." },
+      { "name": "Sonstiges", "icon": "dots", "anteil": 8, "text": "Rohöl an inländische Abnehmer, Strom, Dienstleistungen und Verkäufe im Ausland." },
+      { "name": "Übrige Exporte", "icon": "plane", "anteil": 7, "text": "Vor allem Heizöl und Schiffstreibstoff für ausländische Kunden." },
+      { "name": "Erdgas", "icon": "bolt", "anteil": 5, "text": "Gas für Industrie, Versorger und Kraftwerke in Brasilien." }
     ]
   },
-  "schaetzfrage": {
-    "frage": "Wie viel Prozent vom Umsatz bringt allein Diesel für den Heimatmarkt?",
-    "antwort": 30,
-    "einheit": "%",
-    "text": "Diesel brachte 2024 rund 27,5 von 91,4 Mrd. $ Umsatz, also etwa 30 %."
-  },
+  "schaetzfrage": { "frage": "Wie viel Prozent vom Umsatz bringt allein Diesel für den Heimatmarkt?", "antwort": 30, "einheit": "%", "text": "Diesel brachte 2024 rund 27,5 von 91,4 Mrd. $ Umsatz, also etwa 30 %." },
   "staerken": [
-    {
-      "icon": "drop",
-      "titel": "Wachsende Förderung",
-      "kurz": "2025: plus 11 % Öl und Gas.",
-      "text": "Die Förderung stieg 2025 um 11 % auf rund 3 Millionen Barrel Öl und Gas am Tag, vor allem aus den Tiefsee-Feldern vor der Küste."
-    },
-    {
-      "icon": "loop",
-      "titel": "Vom Bohrloch bis zur Zapfsäule",
-      "kurz": "Eigene Raffinerien, zu 91 % ausgelastet.",
-      "text": "Petrobras verarbeitet einen großen Teil des Öls selbst. Die Raffinerien waren 2025 zu 91 % ausgelastet."
-    },
-    {
-      "icon": "plane",
-      "titel": "Starker Export",
-      "kurz": "Rekord: 999.000 Barrel am Tag.",
-      "text": "Im vierten Quartal 2025 exportierte Petrobras so viel Rohöl wie nie zuvor, knapp eine Million Barrel am Tag."
-    }
+    { "icon": "drop", "titel": "Wachsende Förderung", "kurz": "Rekord: 3,51 Mio. Barrel am Tag.", "text": "Im dritten Quartal 2026 förderte Petrobras im Schnitt 3,51 Millionen Barrel Öl und Gas am Tag, so viel wie nie, vor allem aus den Tiefsee-Feldern vor der Küste." },
+    { "icon": "loop", "titel": "Vom Bohrloch bis zur Zapfsäule", "kurz": "Raffinerien zu 99 % ausgelastet.", "text": "Petrobras verarbeitet einen großen Teil des Öls selbst. Im dritten Quartal 2026 liefen die Raffinerien zu 99 %, die Diesel-Produktion erreichte 769.000 Barrel am Tag." },
+    { "icon": "plane", "titel": "Starker Export", "kurz": "Rekord: 999.000 Barrel am Tag.", "text": "Im vierten Quartal 2025 exportierte Petrobras so viel Rohöl wie nie zuvor, knapp eine Million Barrel am Tag." }
   ],
   "risiken": [
-    {
-      "icon": "bank",
-      "titel": "Der Staat bestimmt mit",
-      "kurz": "Brasilien hält die Stimmenmehrheit.",
-      "text": "Der brasilianische Staat kontrolliert den Konzern. Er kann Ziele wie niedrige Spritpreise oder Investitionen im Land über den Gewinn stellen."
-    },
-    {
-      "icon": "chart",
-      "titel": "Abhängig vom Ölpreis",
-      "kurz": "2025: Ölpreis minus 14,5 %.",
-      "text": "Der Preis für Nordseeöl (Brent) fiel 2025 im Schnitt um 14,5 %. Der Umsatz sank trotz höherer Förderung von 91,4 auf 89,2 Mrd. $."
-    },
-    {
-      "icon": "coin",
-      "titel": "Schwankender Real",
-      "kurz": "Wechselkurs bewegt den Gewinn stark.",
-      "text": "Schulden in Dollar und Einnahmen in Real führen zu großen Buchgewinnen oder -verlusten. 2025 stieg der Nettogewinn vor allem deshalb auf 19,6 Mrd. $."
-    }
+    { "icon": "bank", "titel": "Der Staat bestimmt mit", "kurz": "Brasilien hält die Stimmenmehrheit.", "text": "Der Staat kontrolliert den Konzern und kann Ziele wie niedrige Spritpreise über den Gewinn stellen. Seit März 2026 erhebt Brasilien zudem eine Abgabe von 12 % auf Rohöl-Exporte." },
+    { "icon": "chart", "titel": "Abhängig vom Ölpreis", "kurz": "Brent schwankt stark.", "text": "Nordseeöl (Brent) kostete im dritten Quartal 2026 im Schnitt rund 97 $ je Barrel, ein Jahr zuvor rund 69 $. 2025 war der Preis um 14,5 % gefallen und der Umsatz gesunken." },
+    { "icon": "coin", "titel": "Schwankender Real", "kurz": "Wechselkurs bewegt den Gewinn stark.", "text": "Schulden in Dollar und Einnahmen in Real führen zu großen Buchgewinnen oder -verlusten. 2025 stieg der Nettogewinn vor allem deshalb auf 19,6 Mrd. $." }
   ],
   "quiz": {
     "frage": "Womit macht Petrobras den meisten Umsatz?",
-    "optionen": [
-      "Rohöl-Export",
-      "Erdgas",
-      "Diesel für Brasilien"
-    ],
+    "optionen": ["Rohöl-Export", "Erdgas", "Diesel für Brasilien"],
     "richtig": 2,
     "text": "Diesel für den Heimatmarkt brachte 2024 rund 30 % vom Umsatz, der Rohöl-Export rund 20 %."
   },
   "belege": [
-    {
-      "titel": "Petrobras: Konzernabschluss 2024 (Form 6-K, Umsatz nach Produkten, Note 9)",
-      "url": "https://www.sec.gov/Archives/edgar/data/1119639/000129281425000670/pbrfs4q24rs_6k.htm",
-      "abgerufen": "2026-12-06"
-    },
-    {
-      "titel": "Petrobras: Form 20-F 2024, Finanztabellen (Umsatz in US-Dollar)",
-      "url": "https://www.sec.gov/Archives/edgar/data/1119639/000129281425001352/Financial_Report.xlsx",
-      "abgerufen": "2026-12-06"
-    },
-    {
-      "titel": "Petrobras 2025 net income jumps 160% to $19.6bn (Offshore Technology)",
-      "url": "https://www.offshore-technology.com/news/petrobras-2025-net-income-jumps/",
-      "abgerufen": "2026-12-06"
-    },
-    {
-      "titel": "Vendas de combustíveis da Petrobras crescem 1,6% em 2025 (CNN Brasil)",
-      "url": "https://www.cnnbrasil.com.br/economia/negocios/vendas-de-combustiveis-da-petrobras-crescem-16-em-2025/",
-      "abgerufen": "2026-12-06"
-    }
+    { "titel": "Petrobras: Konzernabschluss 2024 (Form 6-K, Umsatz nach Produkten, Note 9)", "url": "https://www.sec.gov/Archives/edgar/data/1119639/000129281425000670/pbrfs4q24rs_6k.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Petrobras: Form 20-F 2024, Finanztabellen (Umsatz in US-Dollar)", "url": "https://www.sec.gov/Archives/edgar/data/1119639/000129281425001352/Financial_Report.xlsx", "abgerufen": "2026-12-06" },
+    { "titel": "Petrobras 2025 net income jumps 160% to $19.6bn (Offshore Technology)", "url": "https://www.offshore-technology.com/news/petrobras-2025-net-income-jumps/", "abgerufen": "2026-12-06" },
+    { "titel": "Vendas de combustíveis da Petrobras crescem 1,6% em 2025 (CNN Brasil)", "url": "https://www.cnnbrasil.com.br/economia/negocios/vendas-de-combustiveis-da-petrobras-crescem-16-em-2025/", "abgerufen": "2026-12-06" },
+    { "titel": "OilPrice.com: Petrobras Q3 Profit Rises 22% as Oil Production Hits New Record", "url": "https://oilprice.com/Company-News/Petrobras-Q3-Profit-Rises-22-as-Oil-Production-Hits-New-Record.html", "abgerufen": "2026-12-09" },
+    { "titel": "Mayer Brown: Brazil oil industry weighs fresh legal challenge to export tax (14.07.2026)", "url": "https://www.mayerbrown.com/en/news/2026/07/brazil-oil-industry-weighs-fresh-legal-challenge-to-export-tax", "abgerufen": "2026-12-09" }
   ]
 }

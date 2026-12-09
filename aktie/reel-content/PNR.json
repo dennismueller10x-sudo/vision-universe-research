@@ -1,22 +1,49 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "PNR",
-  "stand": "2026-12-06",
+  "stand": "2026-12-09",
   "hook": "Der größte Gewinnbringer dieser Firma ist der *Pool* im Garten.",
   "satz": "Pentair baut Pumpen, Filter und Technik, die Wasser bewegen, reinigen und Schwimmbecken sauber halten.",
   "karte": "Technik rund ums Wasser",
   "bausteine": [
-    { "icon": "drop", "name": "Pool-Technik" },
-    { "icon": "gear", "name": "Pumpen" },
-    { "icon": "flask", "name": "Wasserfilter" }
+    {
+      "icon": "drop",
+      "name": "Pool-Technik"
+    },
+    {
+      "icon": "gear",
+      "name": "Pumpen"
+    },
+    {
+      "icon": "flask",
+      "name": "Wasserfilter"
+    }
   ],
   "segmente": {
     "gj": 2025,
     "einheit": "Mio. $",
     "items": [
-      { "name": "Pool", "icon": "drop", "umsatz": 1558.8, "gewinn": 527.1, "text": "Pumpen, Filter, Heizungen und Steuerungen für Schwimmbecken. 1.558,8 Mio. $ Umsatz, 527,1 Mio. $ Sparten-Ergebnis." },
-      { "name": "Flow", "icon": "gear", "umsatz": 1553.6, "gewinn": 362.1, "text": "Pumpen und Anlagen für Häuser, Landwirtschaft, Gewerbe und Industrie. 1.553,6 Mio. $ Umsatz, 362,1 Mio. $ Ergebnis." },
-      { "name": "Water Solutions", "icon": "flask", "umsatz": 1062.1, "gewinn": 253.9, "text": "Filter und Aufbereitung für Haushalte, Gastronomie und Gewerbe. 1.062,1 Mio. $ Umsatz, 253,9 Mio. $ Ergebnis." }
+      {
+        "name": "Pool",
+        "icon": "drop",
+        "umsatz": 1558.8,
+        "gewinn": 527.1,
+        "text": "Pumpen, Filter, Heizungen und Steuerungen für Schwimmbecken. 1.558,8 Mio. $ Umsatz, 527,1 Mio. $ Sparten-Ergebnis."
+      },
+      {
+        "name": "Flow",
+        "icon": "gear",
+        "umsatz": 1553.6,
+        "gewinn": 362.1,
+        "text": "Pumpen und Anlagen für Häuser, Landwirtschaft, Gewerbe und Industrie. 1.553,6 Mio. $ Umsatz, 362,1 Mio. $ Ergebnis."
+      },
+      {
+        "name": "Water Solutions",
+        "icon": "flask",
+        "umsatz": 1062.1,
+        "gewinn": 253.9,
+        "text": "Filter und Aufbereitung für Haushalte, Gastronomie und Gewerbe. 1.062,1 Mio. $ Umsatz, 253,9 Mio. $ Ergebnis."
+      }
     ]
   },
   "schaetzfrage": {
@@ -26,23 +53,76 @@
     "text": "527,1 von 1.143,1 Mio. $ Sparten-Ergebnis kamen 2025 aus dem Pool-Geschäft."
   },
   "staerken": [
-    { "icon": "loop", "titel": "Ersatz und Wartung", "kurz": "Ein Pool braucht laufend neue Teile.", "text": "Pumpen, Filter und Heizungen in bestehenden Schwimmbecken müssen regelmäßig ersetzt werden. Das bringt Umsatz auch ohne neue Pools." },
-    { "icon": "pct", "titel": "Hohe Marge im Pool-Geschäft", "kurz": "Rund 34 $ Ergebnis je 100 $ Umsatz.", "text": "Die Pool-Sparte kam 2025 auf 527,1 Mio. $ Ergebnis bei 1.558,8 Mio. $ Umsatz. Das ist die höchste Marge im Konzern." },
-    { "icon": "scale", "titel": "Drei Standbeine", "kurz": "Pool, Pumpen und Filter.", "text": "Die drei Sparten bedienen unterschiedliche Kunden, vom Hausbesitzer bis zur Industrie. Schwäche in einer Sparte kann eine andere teils ausgleichen." }
+    {
+      "icon": "loop",
+      "titel": "Ersatz und Wartung",
+      "kurz": "Ein Pool braucht laufend neue Teile.",
+      "text": "Pumpen, Filter und Heizungen in bestehenden Schwimmbecken müssen regelmäßig ersetzt werden. Das bringt Umsatz auch ohne neue Pools."
+    },
+    {
+      "icon": "pct",
+      "titel": "Hohe Marge im Pool-Geschäft",
+      "kurz": "Rund 34 $ Ergebnis je 100 $ Umsatz.",
+      "text": "Die Pool-Sparte kam 2025 auf 527,1 Mio. $ Ergebnis bei 1.558,8 Mio. $ Umsatz. Das ist die höchste Marge im Konzern."
+    },
+    {
+      "icon": "scale",
+      "titel": "Drei Standbeine",
+      "kurz": "Pool, Pumpen und Filter.",
+      "text": "Die Sparten bedienen Hausbesitzer bis Industrie. Seit 1. Oktober 2026 gehört zudem Taco (Heiz- und Klimatechnik mit Wasser) für 1,425 Mrd. $ zur Wassersparte."
+    }
   ],
   "risiken": [
-    { "icon": "home", "titel": "Abhängig von Hausbesitzern", "kurz": "Hohe Zinsen bremsen Bau und Umbau.", "text": "Viele Produkte landen in Wohnhäusern. Wird weniger gebaut oder renoviert, bestellen Kunden weniger Pools, Pumpen und Filter." },
-    { "icon": "down", "titel": "Schwächere Wassersparte", "kurz": "Umsatz 2025 um 6 % gesunken.", "text": "Water Solutions setzte 2025 rund 6 % weniger um als im Vorjahr. Das Sparten-Ergebnis blieb mit rund 254 Mio. $ unverändert." },
-    { "icon": "globe", "titel": "Zölle und Materialkosten", "kurz": "Teile werden teurer.", "text": "Höhere Zölle und Preise für Metall und Elektronik verteuern die Herstellung. Ob Preiserhöhungen das ausgleichen, hängt von der Nachfrage ab." }
+    {
+      "icon": "home",
+      "titel": "Abhängig von Hausbesitzern",
+      "kurz": "Hohe Zinsen bremsen Bau und Umbau.",
+      "text": "Viele Produkte landen in Wohnhäusern. Wird weniger gebaut oder renoviert, bestellen Kunden weniger Pools, Pumpen und Filter."
+    },
+    {
+      "icon": "down",
+      "titel": "Pool-Geschäft schrumpft",
+      "kurz": "Umsatz im 3. Quartal 2026 minus 18 %.",
+      "text": "Im dritten Quartal 2026 sank der Pool-Umsatz um 18 %, das Sparten-Ergebnis um 38 %. Händler hatten ihre Lager abgebaut."
+    },
+    {
+      "icon": "globe",
+      "titel": "Zölle und Materialkosten",
+      "kurz": "Teile werden teurer.",
+      "text": "Höhere Zölle und Preise für Metall und Elektronik verteuern die Herstellung. Ob Preiserhöhungen das ausgleichen, hängt von der Nachfrage ab."
+    }
   ],
   "quiz": {
     "frage": "Welche Sparte von Pentair bringt das höchste Ergebnis?",
-    "optionen": ["Flow", "Water Solutions", "Pool"],
+    "optionen": [
+      "Flow",
+      "Water Solutions",
+      "Pool"
+    ],
     "richtig": 2,
     "text": "Pool brachte 2025 mit 527,1 Mio. $ das höchste Sparten-Ergebnis, bei fast gleichem Umsatz wie Flow."
   },
   "belege": [
-    { "titel": "Pentair Reports Strong Fourth Quarter and Full Year 2025 Results (Pressemitteilung)", "url": "https://www.businesswire.com/news/home/20260203960993/en/Pentair-Reports-Strong-Fourth-Quarter-and-Full-Year-2025-Results", "abgerufen": "2026-12-06" },
-    { "titel": "Pentair Reports Strong Fourth Quarter and Full Year 2025 Results (Volltext mit Sparten-Tabellen)", "url": "https://seekingalpha.com/pr/20385200", "abgerufen": "2026-12-06" }
-  ]
+    {
+      "titel": "Pentair Reports Third Quarter 2026 Results (Pressemitteilung, 27.10.2026)",
+      "url": "https://www.financialcontent.com/article/bizwire-2026-10-27-pentair-reports-third-quarter-2026-results",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Pentair Completes Acquisition of Taco Group Holdings (Pressemitteilung)",
+      "url": "https://finviz.com/news/398053/pentair-completes-acquisition-of-taco-group-holdings",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Pentair Reports Strong Fourth Quarter and Full Year 2025 Results (Pressemitteilung)",
+      "url": "https://www.businesswire.com/news/home/20260203960993/en/Pentair-Reports-Strong-Fourth-Quarter-and-Full-Year-2025-Results",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Pentair Reports Strong Fourth Quarter and Full Year 2025 Results (Volltext mit Sparten-Tabellen)",
+      "url": "https://seekingalpha.com/pr/20385200",
+      "abgerufen": "2026-12-09"
+    }
+  ],
+  "datenstand": "2026-09-30"
 }

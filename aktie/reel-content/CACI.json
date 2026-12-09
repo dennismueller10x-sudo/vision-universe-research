@@ -1,22 +1,52 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "CACI",
-  "stand": "2026-12-06",
+  "stand": "2026-12-09",
+  "datenstand": "2026-09-30",
   "hook": "Fast jeder Dollar Umsatz kommt vom *Staat*.",
   "satz": "Ein IT- und Technikdienstleister, der für das US-Militär, die Geheimdienste und Bundesbehörden Software, Systeme und Fachleute stellt.",
   "karte": "IT für Militär und Geheimdienste",
   "bausteine": [
-    { "icon": "shield", "name": "Verteidigung" },
-    { "icon": "eye", "name": "Aufklärung" },
-    { "icon": "code", "name": "Behörden-IT" }
+    {
+      "icon": "shield",
+      "name": "Verteidigung"
+    },
+    {
+      "icon": "eye",
+      "name": "Aufklärung"
+    },
+    {
+      "icon": "code",
+      "name": "Behörden-IT"
+    }
   ],
   "geldquellen": {
     "gj": 2026,
     "items": [
-      { "name": "Verteidigungsministerium", "icon": "shield", "anteil": 54, "text": "Aufträge des US-Militärs, etwa für Kommunikation, elektronische Kampfführung und IT. 5,13 Mrd. $." },
-      { "name": "Geheimdienste", "icon": "eye", "anteil": 25, "text": "Arbeit für die US-Nachrichtendienste, zum Beispiel Auswertung von Daten und Signalen. 2,35 Mrd. $." },
-      { "name": "Zivile Bundesbehörden", "icon": "building", "anteil": 17, "text": "IT und Dienste für Ministerien und Behörden außerhalb des Militärs. 1,66 Mrd. $." },
-      { "name": "Firmen und Sonstige", "icon": "dots", "anteil": 4, "text": "Kunden aus der Wirtschaft und andere Auftraggeber. 0,42 Mrd. $." }
+      {
+        "name": "Verteidigungsministerium",
+        "icon": "shield",
+        "anteil": 54,
+        "text": "Aufträge des US-Militärs, etwa für Kommunikation, elektronische Kampfführung und IT. 5,13 Mrd. $."
+      },
+      {
+        "name": "Geheimdienste",
+        "icon": "eye",
+        "anteil": 25,
+        "text": "Arbeit für die US-Nachrichtendienste, zum Beispiel Auswertung von Daten und Signalen. 2,35 Mrd. $."
+      },
+      {
+        "name": "Zivile Bundesbehörden",
+        "icon": "building",
+        "anteil": 17,
+        "text": "IT und Dienste für Ministerien und Behörden außerhalb des Militärs. 1,66 Mrd. $."
+      },
+      {
+        "name": "Firmen und Sonstige",
+        "icon": "dots",
+        "anteil": 4,
+        "text": "Kunden aus der Wirtschaft und andere Auftraggeber. 0,42 Mrd. $."
+      }
     ]
   },
   "schaetzfrage": {
@@ -26,23 +56,75 @@
     "text": "5,58 von 9,57 Mrd. $ Umsatz ordnet CACI im Geschäftsjahr 2026 der Technik zu, also rund 58 %."
   },
   "staerken": [
-    { "icon": "box", "titel": "Auftragsbestand für Jahre", "kurz": "32,0 Mrd. $ Ende Juni 2026.", "text": "Der Auftragsbestand lag Ende Juni 2026 bei 32,0 Mrd. $. Das ist mehr als das Dreifache des Jahresumsatzes von 9,57 Mrd. $." },
-    { "icon": "key", "titel": "Meist selbst Hauptauftragnehmer", "kurz": "Rund 90 % des Umsatzes.", "text": "Bei rund 90 % des Umsatzes hält CACI den Vertrag direkt mit der Behörde und ist nicht nur Zulieferer eines anderen Auftragnehmers." },
-    { "icon": "lock", "titel": "Hohe Hürden für Neue", "kurz": "Geheimschutz und Erfahrung zählen.", "text": "Viele Aufträge verlangen Sicherheitsüberprüfungen für Personal und Standorte. CACI beschäftigt rund 27.000 Menschen, die solche Arbeit leisten." }
+    {
+      "icon": "box",
+      "titel": "Auftragsbestand für Jahre",
+      "kurz": "34,0 Mrd. $ Ende September 2026.",
+      "text": "Der Auftragsbestand lag Ende September 2026 bei 34,0 Mrd. $, mehr als das Dreifache des Jahresumsatzes von 9,57 Mrd. $ im Geschäftsjahr bis Juni 2026."
+    },
+    {
+      "icon": "key",
+      "titel": "Meist selbst Hauptauftragnehmer",
+      "kurz": "Rund 90 % des Umsatzes.",
+      "text": "Bei rund 90 % des Umsatzes hält CACI den Vertrag direkt mit der Behörde und ist nicht nur Zulieferer eines anderen Auftragnehmers."
+    },
+    {
+      "icon": "lock",
+      "titel": "Hohe Hürden für Neue",
+      "kurz": "Geheimschutz und Erfahrung zählen.",
+      "text": "Viele Aufträge verlangen Sicherheitsüberprüfungen für Personal und Standorte. CACI beschäftigt rund 27.000 Menschen, die solche Arbeit leisten."
+    }
   ],
   "risiken": [
-    { "icon": "bank", "titel": "Abhängig vom US-Haushalt", "kurz": "Rund 96 % kommen von US-Behörden.", "text": "Kürzungen, Haushaltssperren oder ein Stillstand der Bundesverwaltung können Aufträge verzögern oder streichen." },
-    { "icon": "loop", "titel": "Verträge laufen aus", "kurz": "Aufträge werden neu ausgeschrieben.", "text": "Große Verträge werden nach einigen Jahren neu vergeben. Verliert CACI eine Ausschreibung, fällt der Umsatz aus diesem Auftrag weg." },
-    { "icon": "pct", "titel": "Begrenzte Margen", "kurz": "56 % des Umsatzes mit Kostenerstattung.", "text": "Bei Verträgen mit Kostenerstattung zahlt der Staat die Kosten plus einen festgelegten Aufschlag. Das begrenzt den Gewinn je Auftrag." }
+    {
+      "icon": "bank",
+      "titel": "Abhängig vom US-Haushalt",
+      "kurz": "Rund 96 % kommen von US-Behörden.",
+      "text": "Kürzungen oder ein Stillstand der Bundesverwaltung können Aufträge verzögern. Laut Quartalsbericht reichte die Übergangsfinanzierung des Bundes nur bis zum 11.12.2026."
+    },
+    {
+      "icon": "loop",
+      "titel": "Verträge laufen aus",
+      "kurz": "Aufträge werden neu ausgeschrieben.",
+      "text": "Große Verträge werden nach einigen Jahren neu vergeben. Verliert CACI eine Ausschreibung, fällt der Umsatz aus diesem Auftrag weg."
+    },
+    {
+      "icon": "pct",
+      "titel": "Begrenzte Margen",
+      "kurz": "56 % des Umsatzes mit Kostenerstattung.",
+      "text": "Bei Verträgen mit Kostenerstattung zahlt der Staat die Kosten plus einen festgelegten Aufschlag. Das begrenzt den Gewinn je Auftrag."
+    }
   ],
   "quiz": {
     "frage": "Wer ist der größte Kunde von CACI?",
-    "optionen": ["Geheimdienste", "Private Firmen", "Verteidigungsministerium"],
+    "optionen": [
+      "Geheimdienste",
+      "Private Firmen",
+      "Verteidigungsministerium"
+    ],
     "richtig": 2,
     "text": "Rund 54 % des Umsatzes im Geschäftsjahr 2026 kamen vom US-Verteidigungsministerium."
   },
   "belege": [
-    { "titel": "CACI: Ergebnisse viertes Quartal und Geschäftsjahr 2026 (Pressemitteilung, Business Wire)", "url": "https://www.businesswire.com/news/home/20260805256967/en/", "abgerufen": "2026-12-06" },
-    { "titel": "CACI Reports Results for Its Fiscal 2026 Fourth Quarter and Full Year (Abdruck der Mitteilung, Finviz)", "url": "https://finviz.com/news/378058/caci-reports-results-for-its-fiscal-2026-fourth-quarter-and-full-year-and-issues-fiscal-year-2027-guidance", "abgerufen": "2026-12-06" }
+    {
+      "titel": "CACI: Ergebnisse viertes Quartal und Geschäftsjahr 2026 (Pressemitteilung, Business Wire)",
+      "url": "https://www.businesswire.com/news/home/20260805256967/en/",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "CACI Reports Results for Its Fiscal 2026 Fourth Quarter and Full Year (Abdruck der Mitteilung, Finviz)",
+      "url": "https://finviz.com/news/378058/caci-reports-results-for-its-fiscal-2026-fourth-quarter-and-full-year-and-issues-fiscal-year-2027-guidance",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "CACI: Ergebnisse erstes Quartal Geschäftsjahr 2027 (Pressemitteilung, Form 8-K)",
+      "url": "https://www.sec.gov/Archives/edgar/data/16058/000162828026066740/fy27-q1caci20261021ex991.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "CACI: Quartalsbericht (Form 10-Q) zum 30.09.2026, Wechsel des Geschäftsjahrs auf 31.12.",
+      "url": "https://www.sec.gov/Archives/edgar/data/16058/000162828026066827/caci-20260930.htm",
+      "abgerufen": "2026-12-09"
+    }
   ]
 }

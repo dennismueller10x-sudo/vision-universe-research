@@ -1,14 +1,15 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "HHH",
-  "stand": "2026-12-06",
+  "stand": "2026-12-09",
+  "datenstand": "2026-09-30",
   "hook": "Sie plant ganze Städte und verkauft das Bauland an *Hausbauer*.",
-  "satz": "Howard Hughes entwickelt große geplante Wohnstädte wie Summerlin und Bridgeland, verkauft Bauland, vermietet Büros und Wohnungen und baut Wohntürme in Honolulu.",
-  "karte": "Stadtentwickler auf dem Weg zur Holding",
+  "satz": "Howard Hughes entwickelt geplante Wohnstädte wie Summerlin und Bridgeland, vermietet Büros und Wohnungen und besitzt seit Juni 2026 den Versicherer Vantage.",
+  "karte": "Stadtentwickler mit Versicherer",
   "bausteine": [
     { "icon": "pin", "name": "Bauland" },
     { "icon": "building", "name": "Vermietung" },
-    { "icon": "home", "name": "Wohntürme" }
+    { "icon": "shield", "name": "Versicherung" }
   ],
   "segmente": {
     "gj": 2025,
@@ -28,20 +29,22 @@
   "staerken": [
     { "icon": "pin", "titel": "Riesige Landreserven", "kurz": "Rund 101.000 Acres in fünf Staaten.", "text": "Die geplanten Wohnstädte umfassen rund 101.000 Acres brutto. Etwa 34.000 Acres sind noch zum Verkauf oder zur Entwicklung verfügbar." },
     { "icon": "up", "titel": "Rekord beim Bauland", "kurz": "476,1 Mio. $ Ergebnis vor Steuern.", "text": "Die Wohnstädte-Sparte erzielte 2025 ein Rekordergebnis. Verkauft wurden 621 Acres Wohnbauland zu durchschnittlich 890.000 $ je Acre." },
-    { "icon": "bank", "titel": "Frisches Kapital", "kurz": "900 Mio. $ von Pershing Square.", "text": "Im Mai 2025 kaufte Pershing Square neue Aktien für 900 Mio. $. Das Geld soll in Zukäufe und Beteiligungen an anderen Firmen fließen." }
+    { "icon": "bank", "titel": "Frisches Kapital", "kurz": "900 Mio. $ von Pershing Square.", "text": "Im Mai 2025 kaufte Pershing Square neue Aktien für 900 Mio. $. Das Geld war für Zukäufe und Beteiligungen an anderen Firmen gedacht." }
   ],
   "risiken": [
-    { "icon": "shield", "titel": "Umbau zur Holding", "kurz": "Versicherer Vantage für 2,1 Mrd. $.", "text": "Im Dezember 2025 vereinbarte Howard Hughes den Kauf des Spezialversicherers Vantage für rund 2,1 Mrd. $ in bar. Versicherung ist ein ganz neues Geschäft für die Firma." },
+    { "icon": "shield", "titel": "Neues Geschäft Versicherung", "kurz": "Vantage gehört seit Juni 2026 dazu.", "text": "Am 4. Juni 2026 schloss Howard Hughes den Kauf des Spezialversicherers Vantage für rund 2,1 Mrd. $ in bar ab. Versicherung ist ein ganz neues Geschäft für die Firma." },
     { "icon": "wallet", "titel": "Gebühren an Pershing", "kurz": "3,75 Mio. $ je Quartal plus Bonus.", "text": "Pershing Square berät die Firma und erhält eine feste Gebühr von 3,75 Mio. $ je Quartal sowie einen variablen Teil, der am Aktienkurs hängt." },
     { "icon": "down", "titel": "Schwankende Wohnungsverkäufe", "kurz": "Neubau-Ergebnis fiel ins Minus.", "text": "Wohnungen werden erst bei Übergabe verbucht. 2025 fiel das Ergebnis der Neubauprojekte auf −13,9 Mio. $, nach 282,8 Mio. $ im Vorjahr." }
   ],
   "quiz": {
-    "frage": "Welche Firma will Howard Hughes laut Vereinbarung von 2025 übernehmen?",
+    "frage": "Welche Firma kaufte Howard Hughes im Juni 2026?",
     "optionen": ["Versicherer Vantage", "Baukonzern Lennar", "Hotelkette Hilton"],
     "richtig": 0,
-    "text": "Vereinbart im Dezember 2025: Vantage Group, ein Spezialversicherer, für rund 2,1 Mrd. $ in bar."
+    "text": "Abgeschlossen am 4. Juni 2026: Vantage Group, ein Spezialversicherer, für rund 2,1 Mrd. $ in bar."
   },
   "belege": [
+    { "titel": "Vantage Group Holdings: Übernahme durch Howard Hughes abgeschlossen (Pressemitteilung, 04.06.2026)", "url": "https://finviz.com/news/359794/vantage-group-holdings-completes-acquisition-by-howard-hughes-holdings", "abgerufen": "2026-12-09" },
+    { "titel": "Howard Hughes Holdings: Quartalsbericht Form 10-Q bis 30.09.2026 (SEC, Zahlen aus XBRL)", "url": "https://www.sec.gov/Archives/edgar/data/1981792/000162828026071078/", "abgerufen": "2026-12-09" },
     { "titel": "Howard Hughes Holdings: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung)", "url": "https://investor.howardhughes.com/news-releases/news-release-details/howard-hughes-holdings-inc-reports-fourth-quarter-and-full-1", "abgerufen": "2026-12-06" },
     { "titel": "Howard Hughes Holdings: Jahresbericht 2025 (Form 10-K, Sparten, Pershing Square, Vantage)", "url": "https://www.sec.gov/Archives/edgar/data/1981792/000162828026009710/hhh-20251231.htm", "abgerufen": "2026-12-06" }
   ]

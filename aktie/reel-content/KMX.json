@@ -1,47 +1,124 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "KMX",
-  "stand": "2026-12-06",
+  "stand": "2026-12-09",
   "hook": "Der Autohändler, der seine Ware meist *von Privatleuten* kauft.",
   "satz": "Der größte Gebrauchtwagenhändler der USA: kauft Autos an, verkauft sie im Laden und online und finanziert sie gleich mit.",
   "karte": "Gebrauchtwagen mit eigener Bank",
   "bausteine": [
-    { "icon": "car", "name": "Gebrauchte" },
-    { "icon": "truck", "name": "Großhandel" },
-    { "icon": "bank", "name": "Finanzierung" }
+    {
+      "icon": "car",
+      "name": "Gebrauchte"
+    },
+    {
+      "icon": "truck",
+      "name": "Großhandel"
+    },
+    {
+      "icon": "bank",
+      "name": "Finanzierung"
+    }
   ],
   "geldquellen": {
     "gj": 2026,
     "items": [
-      { "name": "Gebrauchtwagen", "icon": "car", "anteil": 80, "text": "780.684 Autos an Endkunden verkauft, im Schnitt für 26.121 $: 20,7 Mrd. $." },
-      { "name": "Großhandel", "icon": "truck", "anteil": 17, "text": "538.203 ältere Autos über eigene Auktionen an Händler: 4,5 Mrd. $." },
-      { "name": "Garantien und Sonstiges", "icon": "shield", "anteil": 3, "text": "Vor allem verlängerte Garantien, dazu Werbung und Abos: 674 Mio. $." }
+      {
+        "name": "Gebrauchtwagen",
+        "icon": "car",
+        "anteil": 80,
+        "text": "780.684 Autos an Endkunden verkauft, im Schnitt für 26.121 $: 20,7 Mrd. $."
+      },
+      {
+        "name": "Großhandel",
+        "icon": "truck",
+        "anteil": 17,
+        "text": "538.203 ältere Autos über eigene Auktionen an Händler: 4,5 Mrd. $."
+      },
+      {
+        "name": "Garantien und Sonstiges",
+        "icon": "shield",
+        "anteil": 3,
+        "text": "Vor allem verlängerte Garantien, dazu Werbung und Abos: 674 Mio. $."
+      }
     ]
   },
   "schaetzfrage": {
-    "frage": "Wie viel Prozent der verkauften Autos finanziert CarMax selbst (4. Quartal)?",
-    "antwort": 43,
+    "frage": "Wie viel Prozent der verkauften Autos finanziert CarMax selbst (2. Quartal 2026/27)?",
+    "antwort": 41,
     "einheit": "%",
-    "text": "Im vierten Quartal des Geschäftsjahres 2026 finanzierte die eigene Bank CAF 42,8 % der verkauften Autos."
+    "text": "Im zweiten Quartal des Geschäftsjahres 2027 (Juni bis August 2026) finanzierte die eigene Bank CAF 40,9 % der verkauften Autos."
   },
   "staerken": [
-    { "icon": "users", "titel": "Ankauf von Privatleuten", "kurz": "229.000 Autos in einem Quartal.", "text": "Im vierten Quartal kaufte CarMax 270.000 Autos an, davon 229.000 direkt von Privatleuten. So sichert sich das Unternehmen Nachschub." },
-    { "icon": "bank", "titel": "Eigene Autobank", "kurz": "CAF verdiente 562,7 Mio. $.", "text": "Die Finanzsparte CarMax Auto Finance brachte im Geschäftsjahr 2026 ein Ergebnis von 562,7 Mio. $." },
-    { "icon": "loop", "titel": "Ein Kreislauf", "kurz": "Ankauf, Verkauf, Auktion.", "text": "Autos, die nicht in den eigenen Läden landen, gehen über die eigenen Auktionen an Händler. 2026 brachte das 4,5 Mrd. $." }
+    {
+      "icon": "users",
+      "titel": "Ankauf von Privatleuten",
+      "kurz": "262.570 Autos in einem Quartal.",
+      "text": "Von Juni bis August 2026 kaufte CarMax 310.107 Autos an, davon 262.570 direkt von Privatleuten. So sichert sich das Unternehmen Nachschub."
+    },
+    {
+      "icon": "bank",
+      "titel": "Eigene Autobank",
+      "kurz": "CAF verdiente 135,6 Mio. $.",
+      "text": "Die Finanzsparte CarMax Auto Finance brachte im zweiten Quartal des Geschäftsjahres 2027 ein Ergebnis von 135,6 Mio. $, 32,1 % mehr als ein Jahr zuvor."
+    },
+    {
+      "icon": "loop",
+      "titel": "Ein Kreislauf",
+      "kurz": "Ankauf, Verkauf, Auktion.",
+      "text": "Autos, die nicht in den eigenen Läden landen, gehen über die eigenen Auktionen an Händler. Im Geschäftsjahr 2026 brachte das 4,5 Mrd. $."
+    }
   ],
   "risiken": [
-    { "icon": "pct", "titel": "Dünne Marge", "kurz": "2.115 $ Rohgewinn je Auto.", "text": "Im vierten Quartal blieben je verkauftem Gebrauchtwagen 2.115 $ Rohgewinn, 207 $ weniger als ein Jahr zuvor." },
-    { "icon": "card", "titel": "Kreditausfälle", "kurz": "Rücklage 453 Mio. $.", "text": "CarMax vergibt selbst Autokredite. Für mögliche Ausfälle lagen Ende Februar 2026 453,0 Mio. $ zurück, 2,78 % der Kredite." },
-    { "icon": "down", "titel": "Weniger verkauft", "kurz": "Absatz und Gewinn gesunken.", "text": "Der Umsatz sank im Geschäftsjahr 2026 um 1,8 %, der Gewinn je Aktie fiel von 3,21 $ auf 1,68 $. Seit März 2026 führt ein neuer Chef." }
+    {
+      "icon": "pct",
+      "titel": "Dünne Marge",
+      "kurz": "2.105 $ Rohgewinn je Auto.",
+      "text": "Im zweiten Quartal des Geschäftsjahres 2027 blieben je verkauftem Gebrauchtwagen 2.105 $ Rohgewinn, 111 $ weniger als ein Jahr zuvor. Grund sind gesenkte Preise für mehr Absatz."
+    },
+    {
+      "icon": "card",
+      "titel": "Kreditausfälle",
+      "kurz": "Rücklage 497 Mio. $.",
+      "text": "CarMax vergibt selbst Autokredite. Für mögliche Ausfälle lagen Ende August 2026 497,3 Mio. $ zurück, 3,07 % der Kredite, mehr als Ende Mai mit 2,95 %."
+    },
+    {
+      "icon": "users",
+      "titel": "Kredite an schwächere Kunden",
+      "kurz": "Mehr Geschäft mit höherem Risiko.",
+      "text": "Seit dem Chefwechsel im März 2026 finanziert CAF mehr Kunden mit schwächerer Bonität: im zweiten Quartal 22 % dieses Segments, nach 10 % ein Jahr zuvor. Dafür braucht es mehr Rücklagen."
+    }
   ],
   "quiz": {
     "frage": "Was bringt CarMax den meisten Umsatz?",
-    "optionen": ["Autokredite", "Gebrauchtwagen", "Garantien"],
+    "optionen": [
+      "Autokredite",
+      "Gebrauchtwagen",
+      "Garantien"
+    ],
     "richtig": 1,
     "text": "Gebrauchtwagen an Endkunden bringen 80 % vom Umsatz, also 20,7 von 25,9 Mrd. $."
   },
   "belege": [
-    { "titel": "CarMax: Ergebnisse viertes Quartal und Geschäftsjahr 2026 (Pressemitteilung)", "url": "https://s27.q4cdn.com/743947716/files/doc_news/CarMax-Reports-Fourth-Quarter-and-Fiscal-Year-2026-Results-2026.pdf", "abgerufen": "2026-12-06" },
-    { "titel": "CarMax Reports Fourth Quarter and Fiscal Year 2026 Results (Business Wire)", "url": "https://secure.businesswire.com/news/home/20260414372210/en/CarMax-Reports-Fourth-Quarter-and-Fiscal-Year-2026-Results", "abgerufen": "2026-12-06" }
-  ]
+    {
+      "titel": "CarMax: Ergebnisse zweites Quartal Geschäftsjahr 2027 (Pressemitteilung, 29.09.2026)",
+      "url": "https://s27.q4cdn.com/743947716/files/doc_news/CarMax-Reports-Second-Quarter-Fiscal-2027-Results-2026.pdf",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "CarMax: Quartalsbericht 10-Q zum 31.08.2026 (SEC)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1170010/000117001026000104/kmx-20260831.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "CarMax: Ergebnisse viertes Quartal und Geschäftsjahr 2026 (Pressemitteilung)",
+      "url": "https://s27.q4cdn.com/743947716/files/doc_news/CarMax-Reports-Fourth-Quarter-and-Fiscal-Year-2026-Results-2026.pdf",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "CarMax Reports Fourth Quarter and Fiscal Year 2026 Results (Business Wire)",
+      "url": "https://secure.businesswire.com/news/home/20260414372210/en/CarMax-Reports-Fourth-Quarter-and-Fiscal-Year-2026-Results",
+      "abgerufen": "2026-12-06"
+    }
+  ],
+  "datenstand": "2026-08-31"
 }
