@@ -1,7 +1,8 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "RCMT",
-  "stand": "2026-12-06",
+  "stand": "2026-12-09",
+  "datenstand": "2026-10-03",
   "hook": "Ein Technikdienstleister, der 44 % seines Umsatzes mit *Schulen* macht.",
   "satz": "Ein US-Dienstleister, der Pflegekräfte und Therapeuten an Schulen und Kliniken vermittelt und Ingenieur- und IT-Projekte übernimmt.",
   "karte": "Personal für Schulen und Technik",
@@ -14,25 +15,25 @@
     "gj": 2025,
     "einheit": "Mio. $",
     "items": [
-      { "name": "Gesundheitspersonal", "icon": "health", "umsatz": 164.1, "gewinn": 22.8, "text": "Schulkrankenschwestern, Therapeuten und Klinikpersonal. 164,1 Mio. $ Umsatz, 22,8 Mio. $ Sparten-Ergebnis." },
-      { "name": "Ingenieurwesen", "icon": "gear", "umsatz": 120.5, "gewinn": 14.6, "text": "Planung für Energieversorger, Luftfahrt und Industrie. 120,5 Mio. $ Umsatz, 14,6 Mio. $ Sparten-Ergebnis." },
-      { "name": "Life Sciences & IT", "icon": "code", "umsatz": 34.8, "gewinn": 6.3, "text": "IT-Lösungen und Datenprojekte, vor allem für Pharma- und Medizinfirmen. 34,8 Mio. $ Umsatz, 6,3 Mio. $ Ergebnis." }
+      { "name": "Gesundheitspersonal", "icon": "health", "umsatz": 164.1, "gewinn": 22.8, "text": "Schulkrankenschwestern, Therapeuten und Klinikpersonal. 164,1 Mio. $ Umsatz." },
+      { "name": "Ingenieurwesen", "icon": "gear", "umsatz": 120.5, "gewinn": 14.6, "text": "Planung für Energieversorger, Luftfahrt und Industrie. 120,5 Mio. $ Umsatz." },
+      { "name": "Life Sciences & IT", "icon": "code", "umsatz": 34.8, "gewinn": 6.3, "text": "IT-Lösungen und Datenprojekte, vor allem für Pharma- und Medizinfirmen. 34,8 Mio. $ Umsatz." }
     ]
   },
   "schaetzfrage": {
     "frage": "Wie viel Prozent vom Umsatz kamen im Geschäftsjahr 2025 von Schulen?",
     "antwort": 44,
     "einheit": "%",
-    "text": "141,4 von 319,4 Mio. $ Umsatz kamen von Schulkunden, ein Jahr zuvor waren es 117,7 Mio. $."
+    "text": "141,4 von 319,4 Mio. $ Umsatz kamen 2025 von Schulkunden."
   },
   "staerken": [
-    { "icon": "up", "titel": "Wachsendes Schulgeschäft", "kurz": "Plus 20 % mit Schulkunden.", "text": "Der Umsatz mit Schulen stieg von 117,7 auf 141,4 Mio. $. Schulen brauchen Pflegekräfte, Therapeuten und Sonderpädagogik-Hilfen." },
+    { "icon": "up", "titel": "Wachsendes Gesundheitsgeschäft", "kurz": "Plus 15 % auf 164,1 Mio. $.", "text": "Der Umsatz der Gesundheitssparte stieg 2025 von 142,7 auf 164,1 Mio. $. Schulen brauchen Pflegekräfte, Therapeuten und Sonderpädagogik-Hilfen." },
     { "icon": "bolt", "titel": "Ingenieure für Energie", "kurz": "Sparte wuchs um 24,9 %.", "text": "Mehr Aufträge von Energieversorgern und neuen Luftfahrtkunden ließen den Ingenieur-Umsatz auf 120,5 Mio. $ steigen." },
     { "icon": "users", "titel": "Langjährige Kunden", "kurz": "Viele Aufträge wiederholen sich.", "text": "Laut Bericht pflegt RCM über alle Sparten lange Kundenbeziehungen, große Kunden vergeben immer wieder neue Aufträge." }
   ],
   "risiken": [
     { "icon": "users", "titel": "Wenige große Kunden", "kurz": "Zwei Kunden: 34 % vom Umsatz.", "text": "Zwei Kunden der Gesundheitssparte brachten 20,8 % und 13,6 % des Umsatzes. Fällt einer weg, fehlt ein großer Teil." },
-    { "icon": "cal", "titel": "Schwankende Quartale", "kurz": "Budgets und Arbeitstage zählen.", "text": "Zu Jahresbeginn halten Kunden laut Bericht Ausgaben zurück, außerdem schwankt die Zahl der abrechenbaren Arbeitstage je Quartal." },
+    { "icon": "cal", "titel": "Schwankende Quartale", "kurz": "Budgets und Arbeitstage zählen.", "text": "Kunden halten zu Jahresbeginn Ausgaben zurück. Im dritten Quartal 2026 (bis 3. Oktober) lag der Umsatz bei 73,4 Mio. $, im Quartal davor bei 93,8 Mio. $." },
     { "icon": "scale", "titel": "Festpreis-Projekte", "kurz": "Mehrkosten trägt RCM.", "text": "Im Ingenieurwesen gibt es Festpreisverträge und Bauleitung mit Subunternehmern. Kostet ein Projekt mehr, sinkt der Gewinn." }
   ],
   "quiz": {
@@ -43,6 +44,7 @@
   },
   "belege": [
     { "titel": "RCM Technologies: Jahresbericht Geschäftsjahr 2025 (Form 10-K, Sparten in Note 14)", "url": "https://www.sec.gov/Archives/edgar/data/700841/000143774926011236/rcmt20260103_10k.htm", "abgerufen": "2026-12-06" },
+    { "titel": "RCM Technologies: Ergebnisse viertes Quartal und Geschäftsjahr 2025 (8-K, Anlage 99.1, Umsatz nach Sparte)", "url": "https://www.sec.gov/Archives/edgar/data/700841/000143774926011237/ex_941524.htm", "abgerufen": "2026-12-09" },
     { "titel": "SEC EDGAR: Berichte von RCM Technologies", "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=700841&type=10-K", "abgerufen": "2026-12-06" }
   ]
 }
