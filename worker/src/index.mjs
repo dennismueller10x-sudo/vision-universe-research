@@ -33,6 +33,7 @@
    ========================================================================= */
 
 export { VuLive } from "./vu-live.mjs";
+import { handleQuote } from "./extended-quote.mjs";
 
 const VERSION = "vu-live-worker-1.0.0";
 
@@ -76,12 +77,12 @@ function korsKoepfe(ursprung) {
   return k;
 }
 
-function json(daten, status, ursprung) {
+function json(daten, status, ursprung, extra) {
   return new Response(JSON.stringify(daten, null, 2), {
     status: status || 200,
     headers: Object.assign({ "content-type": "application/json; charset=utf-8",
                              "cache-control": "no-store" },
-                           korsKoepfe(ursprung))
+                           korsKoepfe(ursprung), extra || {})
   });
 }
 
@@ -108,6 +109,21 @@ function ipLimit(request, env, jetztMs) {
   return Promise.resolve(true);
 }
 
+/* /quote: eigener Zaehler je IP und Minute (je Isolate). Ein Tab fragt
+   hoechstens einmal je Minute; 30 lassen mehrere Tabs und Seitenwechsel zu. */
+const QUOTE_IP_PER_MINUTE = 30;
+const quoteFenster = new Map();
+function quoteLimit(request, env, jetztMs) {
+  const ip = request.headers.get("CF-Connecting-IP");
+  if (!ip) return true;
+  const max = Number(env.QUOTE_IP_PER_MINUTE) > 0 ? Number(env.QUOTE_IP_PER_MINUTE) : QUOTE_IP_PER_MINUTE;
+  const k = ip + ":" + Math.floor(jetztMs / 60000);
+  const n = (quoteFenster.get(k) || 0) + 1;
+  quoteFenster.set(k, n);
+  if (quoteFenster.size > 5000) for (const x of [...quoteFenster.keys()].slice(0, 2500)) quoteFenster.delete(x);
+  return n <= max;
+}
+
 function objekt(env) {
   const id = env.VU_LIVE.idFromName(OBJECT_NAME);
   return env.VU_LIVE.get(id);
@@ -130,7 +146,7 @@ export default {
       return json({
         service: "vu-live",
         version: VERSION,
-        endpoints: ["/live (WebSocket)", "/health", "/version"],
+        endpoints: ["/live (WebSocket)", "/quote?symbols= (24x5, nur Anzeige)", "/health", "/version"],
         priceType: "REALTIME_REFERENCE",
         source: "TIINGO_IEX_LEVEL6",
         note: "Kursreferenz aus einem Teilmarkt, kein offizieller Abschluss."
@@ -175,6 +191,16 @@ export default {
                     429, null);
       }
       return objekt(env).fetch(request);
+    }
+
+    if (pfad === "/quote") {
+      /* Kurs ausserhalb der Hauptsitzung (24x5, nur Anzeige; extended-quote.mjs).
+         Nur von den eigenen Seiten - ein fremder Ursprung bekommt nichts. */
+      if (request.method !== "GET") return json({ error: "methodNotAllowed" }, 405, ursprung);
+      if (!ursprung) return json({ error: "originNotAllowed", message: "Dieser Ursprung ist fuer vu-live nicht freigegeben." }, 403, null);
+      if (!quoteLimit(request, env, Date.now())) return json({ error: "rateLimited" }, 429, ursprung);
+      return handleQuote(request, env, ctx, (daten, status, maxAge) =>
+        json(daten, status, ursprung, maxAge ? { "cache-control": "public, max-age=" + Math.min(15, maxAge) } : null));
     }
 
     return json({ error: "notFound", path: pfad }, 404, ursprung);

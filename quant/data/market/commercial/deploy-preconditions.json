@@ -1,56 +1,20 @@
 {
   "schemaVersion": "deploy-preconditions-1.0.0",
   "auftrag": "Owner-Freigabe 17.09.2026: Deployment nur bei gruenen Nachweisen",
-  "checkedAt": "2026-11-30T21:07:35.843Z",
+  "checkedAt": "2026-12-09T15:14:26.767Z",
   "maxAgeHours": 24,
   "conditions": [
     {
       "name": "ZERO_COST",
-      "status": "PASS",
-      "reason": "Kein Lauf ueber PROTECT. Hoechster Anteil: 0.1 %.",
-      "evidence": {
-        "highestRequestShare": 0.001,
-        "verdicts": [
-          {
-            "symbols": 1,
-            "verdict": "OK"
-          },
-          {
-            "symbols": 5,
-            "verdict": "OK"
-          },
-          {
-            "symbols": 10,
-            "verdict": "OK"
-          },
-          {
-            "symbols": 25,
-            "verdict": "OK"
-          },
-          {
-            "symbols": 50,
-            "verdict": "OK"
-          }
-        ]
-      }
+      "status": "FAIL",
+      "reason": "Der Lastbericht ist 215.24 h alt (erlaubt: 24 h).",
+      "evidence": null
     },
     {
       "name": "TIINGO_DYNAMIC_SUBSCRIPTION",
-      "status": "PASS",
-      "reason": "Waehrend offener Sitzung beantwortet: DYNAMIC_SUPPORTED",
-      "evidence": {
-        "result": "DYNAMIC_SUPPORTED",
-        "session": "REGULAR",
-        "evidence": {
-          "baselineLeak": 0,
-          "addObserved": 101,
-          "aDuringAdd": 87,
-          "aAfterRemove": 0,
-          "bAfterRemove": 124,
-          "socketStayedOpen": true,
-          "explicitRejection": null
-        }
-      }
+      "status": "FAIL",
+      "reason": "Der Nachweis ist 215.34 h alt.",
+      "evidence": null
     },
     {
       "name": "50_ACTIVE_SYMBOL_LOAD",
@@ -66,9 +30,9 @@
     {
       "name": "REALTIME_FALLBACK",
       "status": "PASS",
-      "reason": "233 Tests gruen, darunter Abriss, Ablehnung, erschoepftes Kontingent und geschlossene Boerse.",
+      "reason": "239 Tests gruen, darunter Abriss, Ablehnung, erschoepftes Kontingent und geschlossene Boerse.",
       "evidence": {
-        "total": 233,
+        "total": 239,
         "suites": [
           {
             "suite": "subscription-manager",
@@ -98,10 +62,19 @@
             "ok": true
           },
           {
+            "suite": "worker/extended-quote",
+            "pattern": "worker/tests/extended-quote.test.mjs",
+            "tests": 4,
+            "pass": 4,
+            "fail": 0,
+            "exitCode": 0,
+            "ok": true
+          },
+          {
             "suite": "discover/live-stream",
             "pattern": "discover/tests/live-stream.test.mjs",
-            "tests": 25,
-            "pass": 25,
+            "tests": 27,
+            "pass": 27,
             "fail": 0,
             "exitCode": 0,
             "ok": true
@@ -175,15 +148,15 @@
     {
       "name": "SECRET_SCAN",
       "status": "PASS",
-      "reason": "25283 Dateien geprueft, keine Zugangsdaten.",
+      "reason": "24824 Dateien geprueft, keine Zugangsdaten.",
       "evidence": {
-        "files": 25283
+        "files": 24824
       }
     },
     {
       "name": "PAID_SERVICES_ENABLED",
       "status": "PASS",
-      "reason": "Nichts Kostenpflichtiges konfiguriert; die Durable-Object-Klasse ist SQLite-gestuetzt, wie es der kostenlose Tarif verlangt; und in 1967 ausfuehrbaren Dateien steht kein Aufruf, der einen Tarif aendern koennte.",
+      "reason": "Nichts Kostenpflichtiges konfiguriert; die Durable-Object-Klasse ist SQLite-gestuetzt, wie es der kostenlose Tarif verlangt; und in 2005 ausfuehrbaren Dateien steht kein Aufruf, der einen Tarif aendern koennte.",
       "evidence": {
         "found": [],
         "sqliteBacked": true,
@@ -198,6 +171,6 @@
     "accountIdDerivable": true,
     "scopeVerdict": "WORKERS_READABLE"
   },
-  "verdict": "GO",
+  "verdict": "NO_GO",
   "note": "PASS bei TIINGO_DYNAMIC_SUBSCRIPTION heisst: die Frage wurde beantwortet. Ein Nein ist der Fall, fuer den der Modus reconnect gebaut ist; UNKNOWN und INCONCLUSIVE gehen nicht durch."
 }
