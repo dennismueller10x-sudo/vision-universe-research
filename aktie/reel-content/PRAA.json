@@ -1,21 +1,46 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "PRAA",
-  "stand": "2026-12-06",
+  "stand": "2026-12-09",
+  "datenstand": "2026-09-30",
   "hook": "Kauft *unbezahlte* Schulden anderer und treibt sie über Jahre ein.",
   "satz": "US-Konzern, der Banken und Kreditgebern ausgefallene Forderungen abkauft und das Geld in den USA, Europa und weiteren Märkten einzieht.",
   "karte": "Forderungskauf und Inkasso",
   "bausteine": [
-    { "icon": "card", "name": "Forderungen" },
-    { "icon": "coin", "name": "Inkasso" },
-    { "icon": "globe", "name": "USA & Europa" }
+    {
+      "icon": "card",
+      "name": "Forderungen"
+    },
+    {
+      "icon": "coin",
+      "name": "Inkasso"
+    },
+    {
+      "icon": "globe",
+      "name": "USA & Europa"
+    }
   ],
   "geldquellen": {
     "gj": 2025,
     "items": [
-      { "name": "Portfolio-Erträge", "icon": "coin", "anteil": 84, "text": "Laufender Ertrag aus gekauften Forderungen. 1.013,3 Mio. $ im Jahr 2025." },
-      { "name": "Neu erwartete Einzüge", "icon": "chart", "anteil": 15, "text": "Ertrag, wenn mehr Geld hereinkommt als geplant oder die Erwartung steigt. 176,5 Mio. $." },
-      { "name": "Sonstiges", "icon": "dots", "anteil": 1, "text": "Gebühren, etwa für Dienste rund um Sammelklagen. 12,1 Mio. $." }
+      {
+        "name": "Portfolio-Erträge",
+        "icon": "coin",
+        "anteil": 84,
+        "text": "Laufender Ertrag aus gekauften Forderungen. 1.013,3 Mio. $ im Jahr 2025."
+      },
+      {
+        "name": "Neu erwartete Einzüge",
+        "icon": "chart",
+        "anteil": 15,
+        "text": "Ertrag, wenn mehr Geld hereinkommt als geplant oder die Erwartung steigt. 176,5 Mio. $."
+      },
+      {
+        "name": "Sonstiges",
+        "icon": "dots",
+        "anteil": 1,
+        "text": "Gebühren, etwa für Dienste rund um Sammelklagen. 12,1 Mio. $."
+      }
     ]
   },
   "schaetzfrage": {
@@ -25,23 +50,75 @@
     "text": "PRA Group zog 2025 rund 2,1 Mrd. $ ein, 12,8 % mehr als im Vorjahr."
   },
   "staerken": [
-    { "icon": "box", "titel": "Großer Bestand", "kurz": "8,6 Mrd. $ erwartete Einzüge.", "text": "Ende 2025 rechnete PRA Group aus den gekauften Forderungen noch mit 8,6 Mrd. $ an künftigen Einzügen, ein Rekordwert." },
-    { "icon": "cart", "titel": "Viel nachgekauft", "kurz": "1,2 Mrd. $ Ankäufe 2025.", "text": "2025 kaufte PRA Group Forderungen für 1,2 Mrd. $, das dritthöchste Volumen der Firmengeschichte." },
-    { "icon": "globe", "titel": "Breit aufgestellt", "kurz": "USA, Europa und mehr.", "text": "Neben den USA zieht PRA Group Forderungen in Europa sowie in Südamerika, Kanada und Australien ein." }
+    {
+      "icon": "box",
+      "titel": "Großer Bestand",
+      "kurz": "8,79 Mrd. $ erwartete Einzüge.",
+      "text": "Ende September 2026 rechnete PRA Group aus den gekauften Forderungen noch mit 8,79 Mrd. $ an künftigen Einzügen, 5 % mehr als ein Jahr zuvor."
+    },
+    {
+      "icon": "cart",
+      "titel": "Viel nachgekauft",
+      "kurz": "746 Mio. $ Ankäufe in neun Monaten.",
+      "text": "2025 kaufte PRA Group Forderungen für 1,2 Mrd. $. In den neun Monaten bis September 2026 kamen weitere 746,2 Mio. $ hinzu, davon 228,7 Mio. $ im dritten Quartal."
+    },
+    {
+      "icon": "up",
+      "titel": "Zurück im Gewinn",
+      "kurz": "101,0 Mio. $ in neun Monaten.",
+      "text": "Nach dem Verlust 2025 durch eine Abschreibung auf Firmenwert verdiente PRA Group in den neun Monaten bis September 2026 netto 101,0 Mio. $."
+    }
   ],
   "risiken": [
-    { "icon": "down", "titel": "Großer Verlust 2025", "kurz": "Minus 305 Mio. $.", "text": "Eine Abschreibung auf Firmenwert von 412,6 Mio. $, vor allem aus einem Zukauf in Europa von 2014, führte 2025 zu einem Nettoverlust." },
-    { "icon": "chart", "titel": "Ertrag hängt an Schätzungen", "kurz": "Erwartungen bestimmen den Ertrag.", "text": "Ein Teil des Umsatzes entsteht, wenn die Firma ihre Erwartungen anhebt. 2025 waren das 176,5 Mio. $ nach 240,9 Mio. $ im Vorjahr." },
-    { "icon": "scale", "titel": "Strenge Regeln für Inkasso", "kurz": "Aufsicht in vielen Ländern.", "text": "Wie Schulden eingetrieben werden dürfen, regeln Behörden in jedem Land. Neue Auflagen können Kosten erhöhen und Einzüge bremsen." }
+    {
+      "icon": "bank",
+      "titel": "Hohe Schulden",
+      "kurz": "3,71 Mrd. $ Kredite und Anleihen.",
+      "text": "Ende September 2026 standen 3.714,7 Mio. $ Finanzschulden in der Bilanz. Im Oktober 2026 gab PRA Group neue Anleihen über 400 Mio. $ mit Laufzeit bis 2033 aus."
+    },
+    {
+      "icon": "chart",
+      "titel": "Ertrag hängt an Schätzungen",
+      "kurz": "Erwartungen bestimmen den Ertrag.",
+      "text": "Ein Teil des Umsatzes entsteht, wenn die Firma ihre Erwartungen anhebt. Die Einzüge sanken im dritten Quartal 2026 leicht auf 535,6 Mio. $ nach 542,2 Mio. $."
+    },
+    {
+      "icon": "scale",
+      "titel": "Strenge Regeln für Inkasso",
+      "kurz": "Aufsicht in vielen Ländern.",
+      "text": "Wie Schulden eingetrieben werden dürfen, regeln Behörden in jedem Land. Neue Auflagen können Kosten erhöhen und Einzüge bremsen."
+    }
   ],
   "quiz": {
     "frage": "Was kauft PRA Group hauptsächlich?",
-    "optionen": ["Ausgefallene Forderungen", "Immobilien", "Rohstoffe"],
+    "optionen": [
+      "Ausgefallene Forderungen",
+      "Immobilien",
+      "Rohstoffe"
+    ],
     "richtig": 0,
     "text": "PRA Group kauft offene Forderungen und lebt davon, mehr einzuziehen als der Kaufpreis war."
   },
   "belege": [
-    { "titel": "PRA Group: Ergebnisse viertes Quartal und Gesamtjahr 2025 (SEC, Form 8-K)", "url": "https://www.sec.gov/Archives/edgar/data/1185348/000118534826000003/q42025earningsrelease.htm", "abgerufen": "2026-12-06" },
-    { "titel": "Barchart: PRA Group Reports Fourth Quarter and Full Year 2025 Results", "url": "https://www.barchart.com/story/news/452567/pra-group-reports-fourth-quarter-and-full-year-2025-results", "abgerufen": "2026-12-06" }
+    {
+      "titel": "PRA Group: Ergebnisse drittes Quartal 2026 (Pressemitteilung, 05.11.2026)",
+      "url": "https://finviz.com/news/417645/pra-group-reports-third-quarter-2026-results",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "PRA Group Reports Third Quarter 2026 Results (PR Newswire, Morningstar)",
+      "url": "https://www.morningstar.com/news/pr-newswire/20261105ph90304/pra-group-reports-third-quarter-2026-results",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "PRA Group: Ergebnisse viertes Quartal und Gesamtjahr 2025 (SEC, Form 8-K)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1185348/000118534826000003/q42025earningsrelease.htm",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "SEC: Meldungen von PRA Group (10-Q)",
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001185348&type=10-Q",
+      "abgerufen": "2026-12-09"
+    }
   ]
 }
