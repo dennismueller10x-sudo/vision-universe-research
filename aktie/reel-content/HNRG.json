@@ -1,21 +1,45 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "HNRG",
-  "stand": "2026-12-06",
+  "stand": "2026-12-09",
   "hook": "Ein Kohleförderer, der sich sein eigenes *Kraftwerk* gekauft hat.",
   "satz": "Betreibt das Kohlekraftwerk Merom mit rund einem Gigawatt Leistung, verkauft dessen Strom und fördert die Kohle dafür selbst.",
   "karte": "Strom und Kohle aus Indiana",
   "bausteine": [
-    { "icon": "factory", "name": "Kraftwerk" },
-    { "icon": "bolt", "name": "Strom" },
-    { "icon": "truck", "name": "Kohle" }
+    {
+      "icon": "factory",
+      "name": "Kraftwerk"
+    },
+    {
+      "icon": "bolt",
+      "name": "Strom"
+    },
+    {
+      "icon": "truck",
+      "name": "Kohle"
+    }
   ],
   "geldquellen": {
     "gj": 2025,
     "items": [
-      { "name": "Stromverkauf", "icon": "bolt", "anteil": 66, "text": "Strom und Kapazität aus dem Kraftwerk Merom. 310,7 Mio. $ im Jahr 2025, plus 19 %." },
-      { "name": "Kohleverkauf", "icon": "truck", "anteil": 32, "text": "Kohle aus eigenen Minen an fremde Kunden. 148,7 Mio. $, plus 8 %." },
-      { "name": "Sonstiges", "icon": "dots", "anteil": 2, "text": "Übrige Erlöse von zusammen 10,1 Mio. $." }
+      {
+        "name": "Stromverkauf",
+        "icon": "bolt",
+        "anteil": 66,
+        "text": "Strom und Kapazität aus dem Kraftwerk Merom. 310,7 Mio. $ im Jahr 2025, plus 19 %."
+      },
+      {
+        "name": "Kohleverkauf",
+        "icon": "truck",
+        "anteil": 32,
+        "text": "Kohle aus eigenen Minen an fremde Kunden. 148,7 Mio. $, plus 8 %."
+      },
+      {
+        "name": "Sonstiges",
+        "icon": "dots",
+        "anteil": 2,
+        "text": "Übrige Erlöse von zusammen 10,1 Mio. $."
+      }
     ]
   },
   "schaetzfrage": {
@@ -25,23 +49,86 @@
     "text": "310,7 von 469,5 Mio. $ Umsatz kamen 2025 aus Strom, der Rest vor allem aus Kohle."
   },
   "staerken": [
-    { "icon": "loop", "titel": "Kohle aus eigener Hand", "kurz": "Mine beliefert das Kraftwerk.", "text": "Hallador fördert die Kohle für Merom selbst. Für 2026 bis 2029 sind 7,77 Mio. Tonnen konzernintern und 5,73 Mio. Tonnen an Dritte zu festen Preisen vereinbart." },
-    { "icon": "cal", "titel": "Verträge bis 2029", "kurz": "Rund 1,3 Mrd. $ fest zugesagt.", "text": "Für Energie, Kapazität und Kohle hat Hallador Lieferzusagen über etwa 1,3 Mrd. $ bis 2029 abgeschlossen." },
-    { "icon": "up", "titel": "Gewinn 2025 deutlich höher", "kurz": "41,9 Mio. $ Nettogewinn.", "text": "Der Umsatz stieg 2025 um 16 % auf 469,5 Mio. $. Das bereinigte EBITDA verdreifachte sich etwa auf 56,0 Mio. $." }
+    {
+      "icon": "loop",
+      "titel": "Kohle aus eigener Hand",
+      "kurz": "Mine beliefert das Kraftwerk.",
+      "text": "Hallador fördert die Kohle für Merom selbst. Für 2026 bis 2029 sind 7,77 Mio. Tonnen konzernintern und 5,73 Mio. Tonnen an Dritte zu festen Preisen vereinbart."
+    },
+    {
+      "icon": "cal",
+      "titel": "Lange Abnehmerverträge",
+      "kurz": "Zusagen bis 2035 und 2040.",
+      "text": "Im Oktober 2026 vereinbarte Hallador mit Duke Energy Indiana rund 200 MW Strom von 2029 bis 2035. Ein Kapazitätsvertrag mit NIPSCO läuft von 2028 bis 2040."
+    },
+    {
+      "icon": "up",
+      "titel": "Gewinn 2025 deutlich höher",
+      "kurz": "41,9 Mio. $ Nettogewinn.",
+      "text": "Der Umsatz stieg 2025 um 16 % auf 469,5 Mio. $. Das bereinigte EBITDA verdreifachte sich etwa auf 56,0 Mio. $."
+    }
   ],
   "risiken": [
-    { "icon": "gear", "titel": "Ausfälle im Kraftwerk", "kurz": "Probleme seit Ende 2025.", "text": "Im vierten Quartal 2025 standen Blöcke in Merom seltener zur Verfügung. Die Probleme reichten laut Firma bis ins erste Quartal 2026." },
-    { "icon": "factory", "titel": "Nur ein Kraftwerk", "kurz": "Fast alles hängt an Merom.", "text": "Zwei Drittel des Umsatzes kommen aus einem einzigen Kraftwerk. Fällt es aus, fehlen Strom- und Kohleerlöse zugleich." },
-    { "icon": "dollar", "titel": "Teurer Ausbau mit Gas", "kurz": "Geplant: 515 MW mehr Leistung.", "text": "In Merom ist ein Gaskraftwerk mit 515 MW geplant. 2025 lagen die Investitionen bei 69,2 Mio. $, darin rund 14 Mio. $ Anzahlung beim Netzbetreiber MISO." }
+    {
+      "icon": "down",
+      "titel": "Verlust im Jahr 2026",
+      "kurz": "Minus 29,1 Mio. $ in neun Monaten.",
+      "text": "In den neun Monaten bis 30.09.2026 stand ein Nettoverlust von 29,1 Mio. $, nach 42,1 Mio. $ Gewinn ein Jahr zuvor. Der Umsatz sank auf 336,2 Mio. $."
+    },
+    {
+      "icon": "factory",
+      "titel": "Nur ein Kraftwerk",
+      "kurz": "Fast alles hängt an Merom.",
+      "text": "Zwei Drittel des Umsatzes kommen aus einem einzigen Kraftwerk. Fällt es aus, fehlen Strom- und Kohleerlöse zugleich."
+    },
+    {
+      "icon": "dollar",
+      "titel": "Teurer Ausbau mit Gas",
+      "kurz": "Neues Gaskraftwerk mit rund 460 MW.",
+      "text": "Im Dezember 2026 gab der Vorstand das Gaskraftwerk Turtle Creek frei. Für die Turbinen sind 350 Mio. $ vereinbart. Die langfristigen Schulden lagen Ende September 2026 bei 526,0 Mio. $."
+    }
   ],
   "quiz": {
     "frage": "Wie viel Leistung hat das Kraftwerk Merom etwa?",
-    "optionen": ["10 Megawatt", "1 Gigawatt", "50 Gigawatt"],
+    "optionen": [
+      "10 Megawatt",
+      "1 Gigawatt",
+      "50 Gigawatt"
+    ],
     "richtig": 1,
     "text": "Merom hat rund 1 Gigawatt, also etwa 1.000 Megawatt Leistung."
   },
   "belege": [
-    { "titel": "Hallador Energy: Ergebnisse viertes Quartal und Gesamtjahr 2025 (SEC, Form 8-K, Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/788965/000110465926027176/hnrg-20260312xex99d1.htm", "abgerufen": "2026-12-06" },
-    { "titel": "Barchart: Hallador Energy Company Reports Fourth Quarter and Full Year 2025 Results", "url": "https://www.barchart.com/story/news/722538/hallador-energy-company-reports-fourth-quarter-and-full-year-2025-financial-and-operating-results", "abgerufen": "2026-12-06" }
-  ]
+    {
+      "titel": "Hallador Energy: Quartalsbericht Form 10-Q bis 30.09.2026 (SEC-Einreichung)",
+      "url": "https://www.sec.gov/Archives/edgar/data/788965/000162828026072347/",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Hallador Energy: Form 8-K vom 08.12.2026 (Investitionsentscheidung Turtle Creek)",
+      "url": "https://www.sec.gov/Archives/edgar/data/788965/000162828026077808/hnrg-20261203.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Hallador Energy: Form 8-K vom 08.10.2026 (Stromliefervertrag mit Duke Energy Indiana)",
+      "url": "https://www.sec.gov/Archives/edgar/data/788965/000162828026065410/hnrg-20261007.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Hallador Energy: Form 8-K vom 19.11.2026 (Genehmigung Kapazitätsvertrag mit NIPSCO)",
+      "url": "https://www.sec.gov/Archives/edgar/data/788965/000162828026075099/hnrg-20261118.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Hallador Energy: Form 8-K vom 02.06.2026 (Kauf von Gasturbinen für 350 Mio. $)",
+      "url": "https://www.sec.gov/Archives/edgar/data/788965/000110465926069138/hnrg-20260530x8k.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Hallador Energy: Ergebnisse viertes Quartal und Gesamtjahr 2025 (SEC, Form 8-K, Anlage 99.1)",
+      "url": "https://www.sec.gov/Archives/edgar/data/788965/000110465926027176/hnrg-20260312xex99d1.htm",
+      "abgerufen": "2026-12-06"
+    }
+  ],
+  "datenstand": "2026-09-30"
 }
