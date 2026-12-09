@@ -1,17 +1,17 @@
 {
  "schema": 1,
- "asOf": "2026-12-09T12:58:04.181Z",
- "reportAsOf": "2026-12-09T09:43:32Z",
+ "asOf": "2026-12-09T17:05:42.604Z",
+ "reportAsOf": "2026-12-09T12:15:53Z",
  "status": "CRITICAL",
  "refreshBasis": "BACKLOG_RATIO_FULL_SCOPE",
- "refreshSLO": "WARNING",
- "backlogSLO": "WARNING",
- "backlogRatio": 0.102,
+ "refreshSLO": "HEALTHY",
+ "backlogSLO": "HEALTHY",
+ "backlogRatio": 0.089,
  "backlogBasis": "AVAILABLE_SOURCES_EXCL_BLOCKED_BY_OPERATOR",
- "backlogRatioRaw": 0.095,
- "dueOverSevenDays": 497,
+ "backlogRatioRaw": 0.085,
+ "dueOverSevenDays": 448,
  "eligibleSources": 5248,
- "dueOverSevenDaysAvailable": 408,
+ "dueOverSevenDaysAvailable": 359,
  "eligibleSourcesAvailable": 4017,
  "dueOverSevenDaysBlocked": 89,
  "blockedByOperator": {
@@ -23,36 +23,35 @@
   "basis": "ROBOTS_TXT_HTTP_403_OR_401"
  },
  "buildSLO": "CRITICAL",
- "publicationSLO": "CRITICAL",
+ "publicationSLO": "OFF",
  "freezeSLO": "HEALTHY",
  "rollbackFreeze": {
   "state": "VALID",
-  "hoursToExpiry": 160.2,
+  "hoursToExpiry": 156.1,
   "expiresAt": "2026-12-16T05:11:21.000Z"
  },
  "statusDrivers": [
-  "buildSLO",
-  "publicationSLO"
+  "buildSLO"
  ],
  "deliveryDeferred": null,
  "blockedByOperatorSLO": "WARNING",
  "blockedByOperatorState": "MEASURED",
  "blockedByOperatorAsOf": "2026-12-09T03:55:12.806Z",
- "pythonRuntimeSeconds": 1100.269,
+ "pythonRuntimeSeconds": 1108.246,
  "runtimeSLO": "HEALTHY",
  "newsLaneSLO": "HEALTHY",
  "secLaneSLO": "HEALTHY",
  "robotsRun": {
-  "failed": 32,
-  "checked": 155,
-  "share": 0.2065,
+  "failed": 49,
+  "checked": 148,
+  "share": 0.3311,
   "basis": "ROBOTS_TEMPORARY_FAILURE_OF_CHECKED_SOURCES_IN_RUN"
  },
  "robotsRolling3": {
   "runs": 3,
-  "failed": 70,
-  "checked": 440,
-  "share": 0.1591,
+  "failed": 83,
+  "checked": 439,
+  "share": 0.1891,
   "slo": "HEALTHY"
  },
  "history": [
@@ -793,6 +792,23 @@
    "robotsFailed": 32,
    "robotsChecked": 155,
    "robotsShare": 0.2065
+  },
+  {
+   "asOf": "2026-12-09T12:15:53Z",
+   "status": "CRITICAL",
+   "backlogRatio": 0.089,
+   "dueOverSevenDays": 448,
+   "eligibleSources": 5248,
+   "blockedByOperatorShare": 0.2298,
+   "blockedByOperatorSources": 1231,
+   "backlogRatioRaw": 0.085,
+   "dueOverSevenDaysAvailable": 359,
+   "dueOverSevenDaysBlocked": 89,
+   "blockedByOperatorOverdue": 89,
+   "blockedByOperatorLongRest": 13,
+   "robotsFailed": 49,
+   "robotsChecked": 148,
+   "robotsShare": 0.3311
   }
  ],
  "privateOperationalRowsIncluded": false,
