@@ -1,14 +1,24 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "AGM-A",
-  "stand": "2026-12-06",
-  "hook": "212 Mitarbeiter bewegen *33 Mrd. $* an Krediten für das ländliche Amerika.",
+  "stand": "2026-12-09",
+  "datenstand": "2026-09-30",
+  "hook": "212 Mitarbeiter bewegen *38 Mrd. $* an Krediten für das ländliche Amerika.",
   "satz": "Farmer Mac kauft Agrar- und Infrastrukturkredite von Banken an oder sichert sie ab, damit diese neues Geld an Landwirte und ländliche Betriebe verleihen können.",
   "karte": "Zweitmarkt für Agrarkredite",
   "bausteine": [
-    { "icon": "leaf", "name": "Agrarkredite" },
-    { "icon": "bolt", "name": "Strom und Netz" },
-    { "icon": "shield", "name": "Garantien" }
+    {
+      "icon": "leaf",
+      "name": "Agrarkredite"
+    },
+    {
+      "icon": "bolt",
+      "name": "Strom und Netz"
+    },
+    {
+      "icon": "shield",
+      "name": "Garantien"
+    }
   ],
   "schaetzfrage": {
     "frage": "Wie viel Prozent des Geschäftsvolumens der Sparten waren Ende 2025 Hof- und Ranchkredite?",
@@ -17,23 +27,75 @@
     "text": "19,6 von 33,4 Mrd. $ entfielen auf die Sparte Farm & Ranch, also rund 59 %."
   },
   "staerken": [
-    { "icon": "bank", "titel": "Gesetzlicher Auftrag", "kurz": "Vom Kongress 1988 geschaffen.", "text": "Farmer Mac wurde 1988 per Bundesgesetz gegründet, um einen Zweitmarkt für Kredite im ländlichen Amerika bereitzustellen." },
-    { "icon": "up", "titel": "Wachsendes Volumen", "kurz": "33,4 Mrd. $ Ende 2025.", "text": "Das ausstehende Geschäftsvolumen stieg 2025 um 3,8 Mrd. $ auf 33,4 Mrd. $. Der Nettogewinn lag bei 207,4 Mio. $." },
-    { "icon": "leaf", "titel": "Neues Feld Erneuerbare", "kurz": "Von 0,5 auf 2,4 Mrd. $.", "text": "Das Volumen der Sparte Erneuerbare Energien wuchs zwischen Ende 2023 und Ende 2025 von rund 0,5 auf 2,4 Mrd. $." }
+    {
+      "icon": "bank",
+      "titel": "Gesetzlicher Auftrag",
+      "kurz": "Vom Kongress 1988 geschaffen.",
+      "text": "Farmer Mac wurde 1988 per Bundesgesetz gegründet, um einen Zweitmarkt für Kredite im ländlichen Amerika bereitzustellen."
+    },
+    {
+      "icon": "up",
+      "titel": "Wachsendes Volumen",
+      "kurz": "38,5 Mrd. $ Ende September 2026.",
+      "text": "Das ausstehende Geschäftsvolumen lag Ende September 2026 bei 38,5 Mrd. $, Ende 2025 bei 33,4 Mrd. $. Der Nettogewinn lag 2025 bei 207,4 Mio. $, im dritten Quartal 2026 bei 64,2 Mio. $."
+    },
+    {
+      "icon": "leaf",
+      "titel": "Neues Feld Erneuerbare",
+      "kurz": "Von 0,5 auf 3,6 Mrd. $.",
+      "text": "Das Volumen der Sparte Erneuerbare Energien wuchs zwischen Ende 2023 und Ende September 2026 von rund 0,5 auf 3,6 Mrd. $."
+    }
   ],
   "risiken": [
-    { "icon": "shield", "titel": "Keine Staatsgarantie", "kurz": "Schulden nicht vom Staat gedeckt.", "text": "Trotz Bundesauftrag sind die Schulden von Farmer Mac laut Jahresbericht nicht durch die volle Haftung der USA abgesichert." },
-    { "icon": "pct", "titel": "Dünne Zinsspanne", "kurz": "Viel Zinsertrag, viel Zinsaufwand.", "text": "2025 standen 1.612,2 Mio. $ Zinserträgen 1.221,5 Mio. $ Zinsaufwand gegenüber. Steigende Finanzierungskosten wirken direkt." },
-    { "icon": "down", "titel": "Mehr Kreditvorsorge", "kurz": "32,9 statt 11,5 Mio. $.", "text": "Die Vorsorge für Kreditausfälle stieg 2025 auf 32,9 Mio. $. Knapp die Hälfte entfiel auf Firmenkredite an Agrarunternehmen (Corporate AgFinance)." }
+    {
+      "icon": "shield",
+      "titel": "Keine Staatsgarantie",
+      "kurz": "Schulden nicht vom Staat gedeckt.",
+      "text": "Trotz Bundesauftrag sind die Schulden von Farmer Mac laut Jahresbericht nicht durch die volle Haftung der USA abgesichert."
+    },
+    {
+      "icon": "pct",
+      "titel": "Dünne Zinsspanne",
+      "kurz": "Viel Zinsertrag, viel Zinsaufwand.",
+      "text": "2025 standen 1.612,2 Mio. $ Zinserträgen 1.221,5 Mio. $ Zinsaufwand gegenüber. Steigende Finanzierungskosten wirken direkt."
+    },
+    {
+      "icon": "down",
+      "titel": "Mehr Kreditvorsorge",
+      "kurz": "32,9 statt 11,5 Mio. $.",
+      "text": "Die Vorsorge für Kreditausfälle stieg 2025 auf 32,9 Mio. $. Knapp die Hälfte entfiel auf Firmenkredite an Agrarunternehmen (Corporate AgFinance)."
+    }
   ],
   "quiz": {
     "frage": "Womit verdient Farmer Mac vor allem sein Geld?",
-    "optionen": ["Zinsen und Garantiegebühren", "Verkauf von Saatgut", "Pacht für Ackerland"],
+    "optionen": [
+      "Zinsen und Garantiegebühren",
+      "Verkauf von Saatgut",
+      "Pacht für Ackerland"
+    ],
     "richtig": 0,
     "text": "Laut Jahresbericht sind Zinsüberschuss und Garantie- und Bereitstellungsgebühren die zwei Haupteinnahmequellen."
   },
   "belege": [
-    { "titel": "Federal Agricultural Mortgage Corp. (Farmer Mac): Form 10-K 2025 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/845877/000084587726000014/agm-20251231.htm", "abgerufen": "2026-12-06" },
-    { "titel": "Farmer Mac: Form 10-K 2025, Sparten (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/845877/000084587726000014/R79.htm", "abgerufen": "2026-12-06" }
+    {
+      "titel": "Federal Agricultural Mortgage Corp. (Farmer Mac): Form 10-K 2025 (SEC)",
+      "url": "https://www.sec.gov/Archives/edgar/data/845877/000084587726000014/agm-20251231.htm",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "Farmer Mac: Form 10-K 2025, Sparten (SEC)",
+      "url": "https://www.sec.gov/Archives/edgar/data/845877/000084587726000014/R79.htm",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "Farmer Mac: Pressemitteilung drittes Quartal 2026 (Form 8-K, Anlage 99.1)",
+      "url": "https://www.sec.gov/Archives/edgar/data/845877/000084587726000136/a2026q3pressrelease.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Farmer Mac: Form 8-K vom 14.08.2026, Item 5.02 (Betriebschef)",
+      "url": "https://www.sec.gov/Archives/edgar/data/845877/000084587726000129/agm-20260812.htm",
+      "abgerufen": "2026-12-09"
+    }
   ]
 }

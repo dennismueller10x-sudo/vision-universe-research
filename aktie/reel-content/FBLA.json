@@ -1,23 +1,16 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "FBLA",
-  "stand": "2026-12-06",
+  "stand": "2026-12-09",
+  "datenstand": "2026-09-30",
   "hook": "Eine Bank aus New Orleans, die seit *1908* Häuser finanziert.",
-  "satz": "FB Bancorp ist die Holding der Fidelity Bank in New Orleans: Spareinlagen, Kredite für Häuser und Firmen und ein eigener Hypothekenvermittler.",
+  "satz": "FB Bancorp ist die Holding der Fidelity Bank in New Orleans: Spareinlagen sowie Kredite für Häuser und Firmen. Die Hypothekensparte wurde im März 2026 verkauft.",
   "karte": "Regionalbank in Louisiana",
   "bausteine": [
     { "icon": "bank", "name": "Filialbank" },
     { "icon": "home", "name": "Baukredite" },
     { "icon": "pin", "name": "Louisiana" }
   ],
-  "segmente": {
-    "gj": 2024,
-    "einheit": "Mio. $",
-    "items": [
-      { "name": "Bankgeschäft", "icon": "bank", "umsatz": 47.1, "gewinn": 3.4, "text": "Einlagen, Kredite und Wertpapiere. 47,1 Mio. $ Erträge, 3,4 Mio. $ Sparten-Gewinn." },
-      { "name": "Hypothekengeschäft", "icon": "home", "umsatz": 19.3, "gewinn": -9.6, "text": "Baukredite vergeben und weiterverkaufen (NOLA Lending). 19,3 Mio. $ Erträge, 9,6 Mio. $ Verlust." }
-    ]
-  },
   "geldquellen": {
     "gj": 2024,
     "items": [
@@ -40,7 +33,7 @@
   "risiken": [
     { "icon": "pin", "titel": "Eine Region", "kurz": "Mehr als die Hälfte im Raum New Orleans.", "text": "Geht es der Wirtschaft oder dem Immobilienmarkt rund um New Orleans schlecht, trifft das einen großen Teil der Kredite." },
     { "icon": "drop", "titel": "Hurrikane", "kurz": "Küstenregion mit Sturmrisiko.", "text": "Schwere Stürme können Häuser beschädigen, die als Sicherheit dienen, und die Geschäfte in der Region unterbrechen." },
-    { "icon": "home", "titel": "Hypothekengeschäft schwankt", "kurz": "2024 ein Verlust in der Sparte.", "text": "Das Geschäft hängt an Zinsen und Immobilienmarkt. 2024 brachte die Sparte einen Verlust, unter anderem durch 5,8 Mio. $ Abschreibung." }
+    { "icon": "home", "titel": "Hypothekensparte verkauft", "kurz": "Seit März 2026 nicht mehr dabei.", "text": "NOLA Lending, die Sparte für Baukredite zum Weiterverkauf, wurde am 1. März 2026 verkauft. Im Quartal bis September 2026 verdiente die Bank 0,5 Mio. $." }
   ],
   "quiz": {
     "frage": "Woher kommt der größte Teil der Erträge?",
@@ -50,6 +43,7 @@
   },
   "belege": [
     { "titel": "FB Bancorp: Jahresbericht 2024 (Form 10-K, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/2013639/000095017025046089/ck0002013639-20241231.htm", "abgerufen": "2026-12-06" },
-    { "titel": "FB Bancorp: Ergebnisse viertes Quartal und Gesamtjahr 2024 (Pressemitteilung, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/2013639/000095017025022248/ck0002013639-ex99_1.htm", "abgerufen": "2026-12-06" }
+    { "titel": "FB Bancorp: Ergebnisse viertes Quartal und Gesamtjahr 2024 (Pressemitteilung, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/2013639/000095017025022248/ck0002013639-ex99_1.htm", "abgerufen": "2026-12-06" },
+    { "titel": "FB Bancorp: Ergebnisse drittes Quartal 2026 (Pressemitteilung, SEC 8-K)", "url": "https://www.sec.gov/Archives/edgar/data/2013639/000119312526451943/ck0002013639-ex99_1.htm", "abgerufen": "2026-12-09" }
   ]
 }

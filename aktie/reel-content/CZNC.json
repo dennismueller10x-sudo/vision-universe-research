@@ -1,9 +1,10 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "CZNC",
-  "stand": "2026-12-06",
+  "stand": "2026-12-09",
+  "datenstand": "2026-09-30",
   "hook": "Drei Viertel der Erträge stammen aus dem *Zinsunterschied*.",
-  "satz": "Regionalbank aus Wellsboro in Pennsylvania mit 35 Filialen, die Kredite vergibt, Einlagen verwaltet und Vermögen betreut.",
+  "satz": "Regionalbank aus Wellsboro in Pennsylvania mit 34 Filialen (Ende September 2026), die Kredite vergibt, Einlagen verwaltet und Vermögen betreut.",
   "karte": "Regionalbank in Pennsylvania",
   "bausteine": [
     { "icon": "bank", "name": "Kredite" },
@@ -14,9 +15,9 @@
     "gj": 2025,
     "items": [
       { "name": "Zinsüberschuss", "icon": "bank", "anteil": 75, "text": "Zinsen aus Krediten und Wertpapieren minus Zinsen für Einlagen. 91,9 Mio. $." },
-      { "name": "Vermögen und Vorsorge", "icon": "chart", "anteil": 9, "text": "Treuhand, Altersvorsorge, Nachlässe, Fonds und Versicherungen. 10,5 Mio. $." },
+      { "name": "Vermögen und Vorsorge", "icon": "chart", "anteil": 9, "text": "Treuhand, Altersvorsorge, Nachlässe, Fonds und Versicherungen." },
       { "name": "Konten und Karten", "icon": "card", "anteil": 9, "text": "Kontogebühren und Entgelte aus Debitkarten-Zahlungen. 10,6 Mio. $." },
-      { "name": "Sonstiges", "icon": "dots", "anteil": 8, "text": "Verkauf und Verwaltung von Hauskrediten, Lebensversicherungen und Übriges. 9,7 Mio. $." }
+      { "name": "Sonstiges", "icon": "dots", "anteil": 8, "text": "Verkauf und Verwaltung von Hauskrediten, Lebensversicherungen und Übriges." }
     ]
   },
   "schaetzfrage": {
@@ -28,12 +29,12 @@
   "staerken": [
     { "icon": "shield", "titel": "Wenige Kreditausfälle", "kurz": "0,08 % der Kredite 2025.", "text": "Die Nettoabschreibungen auf Kredite lagen 2025 bei 1,6 Mio. $, das sind 0,08 % des durchschnittlichen Kreditbestands." },
     { "icon": "building", "titel": "Zukauf erweitert Netz", "kurz": "Susquehanna seit Oktober 2025.", "text": "Mit der Übernahme von Susquehanna Community Financial kamen am 1. Oktober 2025 sieben Filialen in Mittel-Pennsylvania hinzu." },
-    { "icon": "users", "titel": "Breite Kundenbasis", "kurz": "Kein Klumpen bei Kunden.", "text": "Laut Jahresbericht hängt die Bank von keiner kleinen Kundengruppe und keiner einzelnen Branche wirtschaftlich ab." }
+    { "icon": "up", "titel": "Rekordquartal", "kurz": "16,3 Mio. $ Gewinn im 3. Quartal 2026.", "text": "Im dritten Quartal 2026 verdiente die Bank 16,3 Mio. $ (0,92 $ je Aktie) nach 6,6 Mio. $ im Vorjahresquartal. Die Dividende stieg auf 0,30 $ je Aktie." }
   ],
   "risiken": [
     { "icon": "pin", "titel": "Eine Region", "kurz": "Fast nur Pennsylvania.", "text": "Die Kredite gehen vor allem an Kunden in Pennsylvania und im Süden New Yorks. Schwächelt die Wirtschaft dort, trifft es die Bank direkt." },
     { "icon": "pct", "titel": "Zinsen bestimmen Ertrag", "kurz": "Zinsüberschuss ist Hauptquelle.", "text": "Drei Viertel der Erträge stammen aus dem Zinsüberschuss. Ändern sich Leitzinsen, kann sich die Spanne zwischen Kredit- und Einlagenzins verengen." },
-    { "icon": "down", "titel": "Gewinn gesunken", "kurz": "23,4 nach 26,0 Mio. $.", "text": "Der Nettogewinn fiel 2025 auf 23,4 Mio. $ (2024: 26,0 Mio. $), auch wegen Kosten der Fusion mit Susquehanna." }
+    { "icon": "down", "titel": "Gewinn schwankt", "kurz": "2026: 0,3 bis 16,3 Mio. $ je Quartal.", "text": "2025 fiel der Nettogewinn auf 23,4 Mio. $ (2024: 26,0 Mio. $), auch wegen Fusionskosten. 2026 reichte er von 0,3 Mio. $ im ersten bis 16,3 Mio. $ im dritten Quartal." }
   ],
   "quiz": {
     "frage": "Wie viele Filialen hatte die C&N Bank Ende 2025?",
@@ -43,6 +44,7 @@
   },
   "belege": [
     { "titel": "Citizens & Northern: Jahresbericht 2025 (Form 10-K)", "url": "https://www.sec.gov/Archives/edgar/data/810958/000110465926024613/cznc-20251231x10k.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Citizens & Northern: Ergebnisse drittes Quartal 2026 (Anlage zum Form 8-K)", "url": "https://www.sec.gov/Archives/edgar/data/810958/000110465926118158/cznc-ex99.htm", "abgerufen": "2026-12-09" },
     { "titel": "SEC EDGAR: Citizens & Northern, Einreichungen", "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=810958&type=10-K", "abgerufen": "2026-12-06" }
   ]
 }

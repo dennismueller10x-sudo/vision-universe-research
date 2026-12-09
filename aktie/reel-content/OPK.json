@@ -1,12 +1,13 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "OPK",
-  "stand": "2026-12-06",
-  "hook": "Ein Blutlabor und ein Pharmahersteller unter *einem* Dach.",
-  "satz": "OPKO betreibt mit BioReference ein großes US-Labor für Bluttests und entwickelt und verkauft zugleich eigene Medikamente.",
-  "karte": "Labor plus Pharma",
+  "stand": "2026-12-09",
+  "datenstand": "2026-09-30",
+  "hook": "Ein Pharmahersteller, der sein Blutlabor *abgeben* will.",
+  "satz": "OPKO entwickelt und verkauft eigene Medikamente. Das Labor BioReference soll laut Vertrag vom Oktober 2026 an Labcorp verkauft werden.",
+  "karte": "Pharma, Labor wird verkauft",
   "bausteine": [
-    { "icon": "flask", "name": "Labortests" },
+    { "icon": "flask", "name": "Labor" },
     { "icon": "health", "name": "Medikamente" },
     { "icon": "key", "name": "Lizenzen" }
   ],
@@ -14,7 +15,7 @@
     "gj": 2025,
     "einheit": "Mio. $",
     "items": [
-      { "name": "Diagnostik", "icon": "flask", "umsatz": 370.3, "text": "Labortests von BioReference, darunter der Prostata-Test 4Kscore. 370,3 Mio. $ Umsatz." },
+      { "name": "Diagnostik", "icon": "flask", "umsatz": 370.3, "text": "Labortests von BioReference, im Oktober 2026 zum Verkauf an Labcorp vereinbart. 370,3 Mio. $ Umsatz 2025." },
       { "name": "Pharma", "icon": "health", "umsatz": 236.6, "text": "Eigene Arzneimittel und Lizenzerlöse von Partnern. 236,6 Mio. $ Umsatz." }
     ]
   },
@@ -37,11 +38,11 @@
   },
   "staerken": [
     { "icon": "users", "titel": "Starke Partner", "kurz": "Pfizer zahlt mit.", "text": "Von Pfizer kamen 2025 rund 31,9 Mio. $ an Meilensteinen, Lizenzgebühren und Gewinnanteilen, dazu 28,5 Mio. $ von der US-Behörde BARDA." },
-    { "icon": "wallet", "titel": "Polster in der Kasse", "kurz": "369 Mio. $ Barmittel.", "text": "Ende 2025 hatte OPKO 369,1 Mio. $ an Barmitteln. Der Verkauf von Onkologie-Laborteilen an Labcorp brachte zusätzliches Geld." },
+    { "icon": "wallet", "titel": "Polster in der Kasse", "kurz": "403 Mio. $ Barmittel Ende Sept. 2026.", "text": "Ende September 2026 hatte OPKO 403,2 Mio. $ an Barmitteln, inklusive gebundener Mittel. Der Verkauf an Labcorp soll 722 Mio. $ in bar bringen." },
     { "icon": "globe", "titel": "Pharma im Ausland", "kurz": "127 Mio. $ außerhalb der USA.", "text": "Das internationale Arzneimittelgeschäft brachte 2025 127,1 Mio. $ Umsatz und hängt nicht am US-Labormarkt." }
   ],
   "risiken": [
-    { "icon": "down", "titel": "Hohe Verluste", "kurz": "Operativ 117 Mio. $ Minus.", "text": "2025 lag der operative Verlust bei 117,4 Mio. $. Labor und Pharma-Forschung kosten mehr, als sie derzeit einbringen." },
+    { "icon": "down", "titel": "Hohe Verluste", "kurz": "Operativ 31 Mio. $ Minus im 3. Quartal.", "text": "Im dritten Quartal 2026 lag der operative Verlust bei 31,4 Mio. $, der Nettoverlust bei 53,5 Mio. $. 2025 waren es operativ 117,4 Mio. $ Verlust." },
     { "icon": "pct", "titel": "Schrumpfender Umsatz", "kurz": "Von 713 auf 607 Mio. $.", "text": "Der Umsatz fiel 2025 von 713,1 auf 606,9 Mio. $, vor allem weil Teile des Laborgeschäfts verkauft wurden." },
     { "icon": "flask", "titel": "Forschungsrisiko", "kurz": "Studien können scheitern.", "text": "Neue Wirkstoffe müssen Studien und Zulassungen bestehen. Misslingt das, fehlen künftige Erlöse aus Verkauf oder Lizenzen." }
   ],
@@ -53,6 +54,8 @@
   },
   "belege": [
     { "titel": "OPKO Health: Ergebnisse viertes Quartal 2025 (Form 8-K, Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/944809/000119312526076575/opk-ex99_1.htm", "abgerufen": "2026-12-06" },
-    { "titel": "OPKO Health Reports Fourth Quarter 2025 Business Highlights and Financial Results (PDF)", "url": "https://d1io3yog0oux5.cloudfront.net/_886bbb1eae55a9852038ccf33794bb89/opko/news/2026-02-26_OPKO_Health_Reports_Fourth_Quarter_2025_Business_538.pdf", "abgerufen": "2026-12-06" }
+    { "titel": "OPKO Health Reports Fourth Quarter 2025 Business Highlights and Financial Results (PDF)", "url": "https://d1io3yog0oux5.cloudfront.net/_886bbb1eae55a9852038ccf33794bb89/opko/news/2026-02-26_OPKO_Health_Reports_Fourth_Quarter_2025_Business_538.pdf", "abgerufen": "2026-12-06" },
+    { "titel": "OPKO Health: Ergebnisse drittes Quartal 2026 (Form 8-K, Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/944809/000119312526447357/opk-ex99_1.htm", "abgerufen": "2026-12-09" },
+    { "titel": "OPKO Health: Form 8-K zum Kaufvertrag mit Labcorp über BioReference (14.10.2026)", "url": "https://www.sec.gov/Archives/edgar/data/944809/000119312526422877/opk-20261014.htm", "abgerufen": "2026-12-09" }
   ]
 }

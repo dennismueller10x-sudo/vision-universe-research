@@ -1,9 +1,10 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "GASS",
-  "stand": "2026-12-06",
+  "stand": "2026-12-09",
+  "datenstand": "2025-12-31",
   "hook": "Eine Reederei, deren eigene Schiffe *schuldenfrei* fahren.",
-  "satz": "Eine griechische Reederei mit 29 kleinen und mittleren Gastankern, die Flüssiggas (LPG) im Auftrag von Kunden über die Meere transportiert.",
+  "satz": "Eine griechische Reederei mit kleinen und mittleren Gastankern, die Flüssiggas (LPG) im Auftrag von Kunden über die Meere transportiert.",
   "karte": "Reederei für Flüssiggas",
   "bausteine": [
     { "icon": "drop", "name": "Flüssiggas" },
@@ -23,17 +24,19 @@
   ],
   "risiken": [
     { "icon": "chart", "titel": "Schwankende Frachtraten", "kurz": "Freie Schiffe zu Marktpreisen.", "text": "Was nicht fest verchartert ist, fährt zu aktuellen Marktpreisen. Fallen die Raten, sinken Umsatz und Gewinn schnell." },
-    { "icon": "gear", "titel": "Ausfälle von Schiffen", "kurz": "Ein Gastanker länger außer Dienst.", "text": "Im vierten Quartal 2025 sank der Umsatz um 9 %, unter anderem weil ein mittelgroßer Gastanker nach einem Vorfall im Juli außer Dienst war." },
-    { "icon": "clock", "titel": "Werftaufenthalte", "kurz": "Fünf Schiffe ins Trockendock 2026.", "text": "2026 müssen fünf Schiffe zur Überholung ins Trockendock. In dieser Zeit verdienen sie kein Geld." }
+    { "icon": "gear", "titel": "Ausfälle von Schiffen", "kurz": "Gastanker im Schwarzen Meer getroffen.", "text": "Am 17. November 2026 wurde der Gastanker Gas Husky im Schwarzen Meer getroffen, alle 19 Besatzungsmitglieder sind in Sicherheit. Der Zustand des Schiffs ist laut Firma noch unbekannt." },
+    { "icon": "users", "titel": "Zukauf von Verwandten", "kurz": "254,6 Mio. $ für vier Gastanker.", "text": "Im November 2026 vereinbarte StealthGas den Kauf von vier Gastankern für 254,6 Mio. $ von Firmen im Umfeld der Familie des Chefs. Lieferung 2027, Zustimmung der Aktionäre steht aus." }
   ],
   "quiz": {
     "frage": "Was transportieren die Schiffe von StealthGas?",
     "optionen": ["Rohöl", "Flüssiggas (LPG)", "Container"],
     "richtig": 1,
-    "text": "Die 29 Schiffe sind Gastanker für Flüssiggas (LPG) mit zusammen 339.134 Kubikmetern Ladekapazität."
+    "text": "Die Schiffe sind Gastanker für Flüssiggas (LPG), keine Öl- oder Containerschiffe."
   },
   "belege": [
     { "titel": "StealthGas Inc. Reports Fourth Quarter and Twelve Months 2025 Financial and Operating Results (Finviz)", "url": "https://finviz.com/news/326875/stealthgas-inc-reports-fourth-quarter-and-twelve-months-2025-financial-and-operating-results", "abgerufen": "2026-12-06" },
-    { "titel": "StealthGas Q4 2025 earnings call highlights (Yahoo Finance)", "url": "https://finance.yahoo.com/news/stealthgas-q4-earnings-call-highlights-171546459.html", "abgerufen": "2026-12-06" }
+    { "titel": "StealthGas Q4 2025 earnings call highlights (Yahoo Finance)", "url": "https://finance.yahoo.com/news/stealthgas-q4-earnings-call-highlights-171546459.html", "abgerufen": "2026-12-06" },
+    { "titel": "StealthGas: Kauf von vier Gastankern (Form 6-K, 05.11.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1328919/000119312526448825/d149409d6k.htm", "abgerufen": "2026-12-09" },
+    { "titel": "StealthGas: Gastanker Gas Husky getroffen (Form 6-K, 18.11.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1328919/000119312526466263/d185301d6k.htm", "abgerufen": "2026-12-09" }
   ]
 }

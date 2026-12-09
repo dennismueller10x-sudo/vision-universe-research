@@ -1,14 +1,15 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "TOWN",
-  "stand": "2026-12-07",
-  "hook": "Eine Bank, die nebenbei *Ferienhäuser* am Strand verwaltet.",
-  "satz": "Regionalbank aus Virginia, die neben Krediten und Konten auch Versicherungen vermittelt, Baufinanzierungen anbietet und Ferienwohnungen verwaltet.",
+  "stand": "2026-12-09",
+  "datenstand": "2026-09-30",
+  "hook": "Eine Bank mit eigenem *Versicherungsmakler* im Haus.",
+  "satz": "Regionalbank aus Virginia, die neben Krediten und Konten auch Versicherungen vermittelt und Baufinanzierungen anbietet. Die Ferienhaus-Verwaltung verkaufte sie 2026.",
   "karte": "Regionalbank mit Versicherungsmakler",
   "bausteine": [
     { "icon": "bank", "name": "Bank" },
     { "icon": "shield", "name": "Versicherung" },
-    { "icon": "home", "name": "Immobilien" }
+    { "icon": "key", "name": "Hauskredite" }
   ],
   "segmente": {
     "gj": 2025,
@@ -16,7 +17,7 @@
     "items": [
       { "name": "Bankgeschäft", "icon": "bank", "umsatz": 619.0, "gewinn": 137.0, "text": "Kredite, Einlagen und Vermögensverwaltung. 619,0 Mio. $ Erträge, 137,0 Mio. $ Gewinn." },
       { "name": "Versicherung", "icon": "shield", "umsatz": 103.2, "gewinn": 22.1, "text": "Makler für Firmen- und Privatversicherungen. 103,2 Mio. $ Erträge, 22,1 Mio. $ Gewinn." },
-      { "name": "Ferienvermietung", "icon": "home", "umsatz": 57.8, "gewinn": 10.3, "text": "Verwaltung von Ferienhäusern in Urlaubsorten. 57,8 Mio. $ Erträge, 10,3 Mio. $ Gewinn." },
+      { "name": "Ferienvermietung", "icon": "home", "umsatz": 57.8, "gewinn": 10.3, "text": "Ferienhaus-Verwaltung, im 2. Quartal 2026 verkauft. 2025: 57,8 Mio. $ Erträge, 10,3 Mio. $ Gewinn." },
       { "name": "Baufinanzierung", "icon": "key", "umsatz": 55.7, "gewinn": 0.1, "text": "Vergibt Hauskredite und verkauft sie weiter. 55,7 Mio. $ Erträge, 0,1 Mio. $ Gewinn." }
     ]
   },
@@ -28,8 +29,8 @@
   },
   "staerken": [
     { "icon": "pin", "titel": "Marktführer daheim", "kurz": "Platz 1 in Hampton Roads.", "text": "Mit 31,73 % der Einlagen ist TowneBank die größte Bank der Region und die einzige Regionalbank dort mit mehr als 5 % Marktanteil." },
-    { "icon": "dots", "titel": "Mehrere Ertragsquellen", "kurz": "Nicht nur Zinsen.", "text": "Versicherung, Baufinanzierung und Ferienvermietung brachten 2025 zusammen rund 217 Mio. $ Erträge, die nicht vom Zinsgeschäft abhängen." },
-    { "icon": "up", "titel": "Wachstum durch Zukäufe", "kurz": "Drei Banken in gut einem Jahr.", "text": "2025 kamen Village Bank und Old Point dazu, im Januar 2026 Dogwood State Bank mit rund 2 Mrd. $ Krediten." }
+    { "icon": "dots", "titel": "Mehrere Ertragsquellen", "kurz": "Nicht nur Zinsen.", "text": "Versicherung und Baufinanzierung brachten 2025 zusammen rund 159 Mio. $ Erträge, die nicht vom Zinsgeschäft abhängen." },
+    { "icon": "up", "titel": "Wachstum durch Zukäufe", "kurz": "Drei Banken in gut einem Jahr.", "text": "2025 kamen Village Bank und Old Point dazu, am 12. Januar 2026 Dogwood State Bank mit rund 2 Mrd. $ Krediten. Die Übernahme von blueharbor bank steht noch aus." }
   ],
   "risiken": [
     { "icon": "building", "titel": "Viel Gewerbeimmobilien", "kurz": "Rund 59 % der Kredite.", "text": "Gewerbliche Immobilienkredite machten Ende 2025 58,75 % des Kreditbuchs aus. Fallen die Immobilienwerte, steigen die Ausfälle." },
@@ -44,6 +45,7 @@
   },
   "belege": [
     { "titel": "TowneBank: Jahresbericht Form 10-K 2025 (Note 26, Segmentberichterstattung)", "url": "https://s201.q4cdn.com/520199522/files/doc_financials/2025/q4/TOWN-2025-12-31-10K-FINAL.pdf", "abgerufen": "2026-12-07" },
-    { "titel": "TowneBank Reports Full Year and Fourth Quarter Financial Results for 2025", "url": "https://investor.townebank.com/news/news-details/2026/TowneBank-Reports-Full-Year-and-Fourth-Quarter-Financial-Results-for-2025/default.aspx", "abgerufen": "2026-12-07" }
+    { "titel": "TowneBank Reports Full Year and Fourth Quarter Financial Results for 2025", "url": "https://investor.townebank.com/news/news-details/2026/TowneBank-Reports-Full-Year-and-Fourth-Quarter-Financial-Results-for-2025/default.aspx", "abgerufen": "2026-12-07" },
+    { "titel": "TowneBank Reports Third Quarter 2026 Earnings (Quartalsgewinn 81,8 Mio. $)", "url": "https://www.stocktitan.net/news/TOWN/townebank-reports-third-quarter-2026-zdom6k14j5im.html", "abgerufen": "2026-12-09" }
   ]
 }

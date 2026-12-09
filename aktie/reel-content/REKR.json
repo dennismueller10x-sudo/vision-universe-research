@@ -1,7 +1,8 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "REKR",
-  "stand": "2026-12-07",
+  "stand": "2026-12-09",
+  "datenstand": "2026-09-30",
   "hook": "Eine Firma, die *Autos zählt* und damit Behörden beliefert.",
   "satz": "Rekor Systems wertet mit KI Verkehrskameras aus: Verkehrsdaten für Straßenplaner, Kennzeichenerkennung für Polizei und Sicherheit.",
   "karte": "KI für Straße und Verkehr",
@@ -13,7 +14,7 @@
   "geldquellen": {
     "gj": 2025,
     "items": [
-      { "name": "Urbane Mobilität", "icon": "car", "anteil": 60, "text": "Verkehrszählung nach Fahrzeugklasse und Tempo für Behörden, als Datendienst oder mit Geräten. 29,3 Mio. $." },
+      { "name": "Urbane Mobilität", "icon": "car", "anteil": 60, "text": "Verkehrszählung nach Fahrzeugklasse und Tempo für Behörden, als Datendienst oder mit Geräten." },
       { "name": "Öffentliche Sicherheit", "icon": "shield", "anteil": 36, "text": "Kennzeichen- und Fahrzeugerkennung auf fast jeder Kamera für Polizei und Firmen. 17,4 Mio. $." },
       { "name": "Verkehrsmanagement", "icon": "antenna", "anteil": 4, "text": "Leitstellen-Software, die Unfälle und Staus früh meldet. 1,7 Mio. $." }
     ]
@@ -31,17 +32,23 @@
   ],
   "risiken": [
     { "icon": "down", "titel": "Hohe Verluste", "kurz": "31,5 Mio. $ Verlust in 2025.", "text": "Bei 48,5 Mio. $ Umsatz verlor Rekor 2025 rund 31,5 Mio. $. Das Unternehmen schreibt seit der Gründung Verluste." },
-    { "icon": "wallet", "titel": "Fortbestand fraglich", "kurz": "Geld reicht nicht für 12 Monate.", "text": "Laut Jahresbericht reicht das vorhandene Geld nicht für die nächsten zwölf Monate. Es bestehen erhebliche Zweifel am Fortbestand." },
-    { "icon": "lock", "titel": "Datenschutz-Regeln", "kurz": "Kennzeichen sind heikle Daten.", "text": "Das Erfassen und Speichern von Fahrzeug- und Personendaten unterliegt strengen Datenschutzgesetzen, die sich ändern können." }
+    { "icon": "wallet", "titel": "Fortbestand fraglich", "kurz": "Nur 5,1 Mio. $ Geld Ende September 2026.", "text": "Laut Jahresbericht reicht das vorhandene Geld nicht für die nächsten zwölf Monate. Es bestehen erhebliche Zweifel am Fortbestand. Die Notes werden am 15. Dezember 2026 fällig." },
+    { "icon": "lock", "titel": "Börsennotierung", "kurz": "Aktie unter 1 $: Frist bis 26. April 2027.", "text": "Nasdaq gewährte weitere 180 Tage, um den Mindestkurs von 1 $ wieder zu erreichen. Gelingt das nicht, droht das Delisting." }
   ],
   "quiz": {
     "frage": "Welcher Bereich bringt Rekor den meisten Umsatz?",
-    "optionen": ["Verkehrsmanagement", "Öffentliche Sicherheit", "Urbane Mobilität"],
+    "optionen": [
+      "Verkehrsmanagement",
+      "Öffentliche Sicherheit",
+      "Urbane Mobilität"
+    ],
     "richtig": 2,
     "text": "Urbane Mobilität, also Verkehrsdaten für Straßenplaner, brachte 2025 rund 60 % des Umsatzes."
   },
   "belege": [
     { "titel": "Rekor Systems: Jahresbericht 2025 (Form 10-K)", "url": "https://www.sec.gov/Archives/edgar/data/1697851/000143774926010647/rekr20251231_10k.htm", "abgerufen": "2026-12-07" },
-    { "titel": "Rekor Systems: Mitteilung zum Jahresergebnis 2025 (Form 8-K)", "url": "https://www.sec.gov/Archives/edgar/data/1697851/000143774926010672/rekr20260330_8k.htm", "abgerufen": "2026-12-07" }
+    { "titel": "Rekor Systems: Mitteilung zum Jahresergebnis 2025 (Form 8-K)", "url": "https://www.sec.gov/Archives/edgar/data/1697851/000143774926010672/rekr20260330_8k.htm", "abgerufen": "2026-12-07" },
+    { "titel": "Rekor Systems: Ergebnis-Mitteilung 3. Quartal 2026 (Form 8-K, Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/1697851/000143774926036563/ex_1043757.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Rekor Systems: Nasdaq-Mitteilung zur Notierung (Form 8-K vom 27.10.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1697851/000143774926033604/rekr20261027_8k.htm", "abgerufen": "2026-12-09" }
   ]
 }

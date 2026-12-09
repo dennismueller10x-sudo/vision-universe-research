@@ -1,48 +1,90 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "MDRR",
-  "stand": "2026-12-07",
+  "stand": "2026-12-09",
+  "datenstand": "2026-09-30",
   "hook": "Eine Immobilienfirma, die ihren *REIT-Status* freiwillig aufgegeben hat.",
-  "satz": "Medalist Diversified besitzt Einkaufszentren, Gewerbehallen und an einzelne Mieter vermietete Gebäude und baut ein Geschäft mit DST-Anteilen auf.",
+  "satz": "Medalist Diversified besitzt Gewerbeimmobilien, verkauft derzeit viele davon und baut ein Geschäft mit DST-Anteilen auf.",
   "karte": "Gewerbeimmobilien im Umbau",
   "bausteine": [
-    { "icon": "store", "name": "Handelsflächen" },
-    { "icon": "building", "name": "Gewerbehallen" },
-    { "icon": "key", "name": "DST-Programm" }
+    {
+      "icon": "store",
+      "name": "Handelsflächen"
+    },
+    {
+      "icon": "building",
+      "name": "Gewerbehallen"
+    },
+    {
+      "icon": "key",
+      "name": "DST-Programm"
+    }
   ],
-  "segmente": {
-    "gj": 2025,
-    "einheit": "Mio. $",
-    "items": [
-      { "name": "Einkaufszentren", "icon": "store", "umsatz": 6.313, "gewinn": 3.009, "text": "Drei Einkaufszentren. 6,31 Mio. $ Mieteinnahmen, 3,01 Mio. $ Ergebnis nach Betriebskosten und Hypothekenzinsen." },
-      { "name": "Flex-Gewerbehallen", "icon": "building", "umsatz": 2.821, "gewinn": 1.453, "text": "Drei Hallen mit Lager- und Büroflächen. 2,82 Mio. $ Mieteinnahmen, 1,45 Mio. $ Ergebnis." },
-      { "name": "Einzelmieter-Objekte", "icon": "key", "umsatz": 1.263, "gewinn": 0.646, "text": "Vier Gebäude an je einen Mieter, etwa ein Tesla-Standort in Pensacola. 1,26 Mio. $ Mieteinnahmen, 0,65 Mio. $ Ergebnis." }
-    ]
-  },
-  "schaetzfrage": {
-    "frage": "Wie viel Prozent der Mieteinnahmen 2025 kamen aus Einkaufszentren?",
-    "antwort": 61,
-    "einheit": "%",
-    "text": "6,31 von 10,40 Mio. $, also 61 %, kamen aus den drei Einkaufszentren."
-  },
   "staerken": [
-    { "icon": "home", "titel": "Echte Immobilien", "kurz": "Zehn Objekte Ende 2025.", "text": "Ende 2025 besaß Medalist zehn Objekte: drei Einkaufszentren, drei Flex-Hallen und vier Einzelmieter-Gebäude." },
-    { "icon": "coin", "titel": "Gebühren statt nur Miete", "kurz": "DST-Programm seit 2025.", "text": "Über das DST-Programm bietet Medalist Anlegern Anteile an Immobilien-Treuhandgesellschaften an und will damit Gebühren verdienen." },
-    { "icon": "shield", "titel": "Mieter mit Bonität", "kurz": "Fokus auf bekannte Mieter.", "text": "Für neue Käufe sucht Medalist Gebäude mit landesweit bekannten Mietern oder Mietern mit gutem Kreditrating." }
+    {
+      "icon": "coin",
+      "titel": "Gewinn aus Verkäufen",
+      "kurz": "21,2 Mio. $ in neun Monaten.",
+      "text": "In den ersten neun Monaten 2026 verbuchte Medalist 21,2 Mio. $ Gewinn aus Immobilienverkäufen, darunter im September das Brookfield Center in Greenville für 10,1 Mio. $."
+    },
+    {
+      "icon": "coin",
+      "titel": "Gebühren statt nur Miete",
+      "kurz": "DST-Programm seit 2025.",
+      "text": "Über das DST-Programm bietet Medalist Anlegern Anteile an Immobilien-Treuhandgesellschaften an und will damit Gebühren verdienen."
+    },
+    {
+      "icon": "bank",
+      "titel": "Weniger Schulden",
+      "kurz": "Hypotheken auf 4,7 Mio. $ gesenkt.",
+      "text": "Die Hypotheken sanken von 32,8 Mio. $ Ende 2025 auf 4,7 Mio. $ Ende September 2026. Das Bargeld lag bei 7,8 Mio. $."
+    }
   ],
   "risiken": [
-    { "icon": "loop", "titel": "Umbau des Geschäfts", "kurz": "Vom REIT zum DST-Anbieter.", "text": "Seit 1. Januar 2026 ist Medalist kein REIT mehr und verlagert den Schwerpunkt auf das DST-Programm. Ob der Umbau gelingt, ist offen." },
-    { "icon": "bank", "titel": "Zinsen und Schulden", "kurz": "2,5 Mio. $ Hypothekenzinsen.", "text": "2025 flossen 2,5 Mio. $ in Hypothekenzinsen, fast ein Viertel der Mieteinnahmen. Höhere Zinsen bei Anschlusskrediten belasten." },
-    { "icon": "store", "titel": "Abhängig vom Einzelhandel", "kurz": "Mieter spüren Zölle und Konjunktur.", "text": "Viele Mieter sind Händler. Zölle, schwächerer Konsum oder Pleiten von Mietern können zu Leerstand und Mietausfällen führen." }
+    {
+      "icon": "loop",
+      "titel": "Umbau des Geschäfts",
+      "kurz": "Vom REIT zum DST-Anbieter.",
+      "text": "Seit 1. Januar 2026 ist Medalist kein REIT mehr und verlagert den Schwerpunkt auf das DST-Programm. Ob der Umbau gelingt, ist offen."
+    },
+    {
+      "icon": "down",
+      "titel": "Mieteinnahmen sinken",
+      "kurz": "0,7 Mio. $ Umsatz im Quartal.",
+      "text": "Mit den Verkäufen schrumpft die Miete: Der Umsatz fiel im dritten Quartal 2026 auf 0,7 Mio. $, nach 2,8 Mio. $ im Vorjahresquartal."
+    },
+    {
+      "icon": "store",
+      "titel": "Abhängig vom Einzelhandel",
+      "kurz": "Mieter spüren Zölle und Konjunktur.",
+      "text": "Viele Mieter sind Händler. Zölle, schwächerer Konsum oder Pleiten von Mietern können zu Leerstand und Mietausfällen führen."
+    }
   ],
   "quiz": {
     "frage": "Was hat Medalist zum 1. Januar 2026 aufgegeben?",
-    "optionen": ["Den REIT-Status", "Die Börsennotierung", "Alle Immobilien"],
+    "optionen": [
+      "Den REIT-Status",
+      "Die Börsennotierung",
+      "Alle Immobilien"
+    ],
     "richtig": 0,
     "text": "Medalist widerrief die Besteuerung als REIT und baut seitdem vor allem das DST-Programm aus."
   },
   "belege": [
-    { "titel": "Medalist Diversified: Jahresbericht Form 10-K 2025 (SEC, Sparten-Tabelle)", "url": "https://www.sec.gov/Archives/edgar/data/1654595/000110465926022253/mdrr-20251231x10k.htm", "abgerufen": "2026-12-07" },
-    { "titel": "Medalist Diversified: Quartalsbericht Form 10-Q zum 30.09.2026 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1654595/000110465926126527/mdrr-20260930x10q.htm", "abgerufen": "2026-12-07" }
+    {
+      "titel": "Medalist Diversified: Jahresbericht Form 10-K 2025 (SEC, Sparten-Tabelle)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1654595/000110465926022253/mdrr-20251231x10k.htm",
+      "abgerufen": "2026-12-07"
+    },
+    {
+      "titel": "Medalist Diversified: Quartalsbericht Form 10-Q zum 30.09.2026 (SEC)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1654595/000110465926126527/mdrr-20260930x10q.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Medalist Diversified: Form 8-K vom 08.09.2026, Verkauf Brookfield Center (SEC)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1654595/000110465926105902/mdrr-20260901x8k.htm",
+      "abgerufen": "2026-12-09"
+    }
   ]
 }
