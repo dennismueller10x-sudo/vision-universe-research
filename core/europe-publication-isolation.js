@@ -8,18 +8,8 @@
  * refuses any listing whose discoverPublication.status is not ADMITTED).
  * The blocked list is part of the manifest and bound by SHA-256 to the
  * hash-bound catalog flags. A broad failure never ships quietly as
- * "partial": more than POLICY.maxBlocked NEWLY blocked securities in one run
- * (5 % of the universe, rounded down) abort the publication.
- *
- * Audit 09.12.2026: the limit first counted every blocked security, including
- * ones already blocked in the previous publication (for example the 13 Paris
- * listings the provider has rejected since 03.11.2026). Persistent blocks
- * filled the limit (22/22 on 02.12.2026); two new blocks then aborted every
- * run from 03.12. on, the remaining 425 verified closes were never published
- * and after three sessions the whole universe went stale. A security blocked
- * in the previous publication says nothing about a broad failure of this run,
- * so only new blocks count against maxBlocked. Persistent blocks stay blocked
- * (no chart, no price) and are bounded by POLICY.maxBlockedTotal (20 %). */
+ * "partial": more than POLICY.maxBlocked blocked securities (5 % of the
+ * universe, rounded down) abort the publication. */
 (function (root, factory) {
   'use strict'; var api = factory();
   if (typeof module === 'object' && module.exports) module.exports = api;
@@ -28,8 +18,7 @@
   'use strict';
   var VERSION = 'europe-discover-per-stock-isolation-1';
   var UNIVERSE = 449;
-  var POLICY = Object.freeze({universe: UNIVERSE, maxBlockedShare: 0.05, maxBlocked: Math.floor(UNIVERSE * 0.05),
-    maxBlockedTotalShare: 0.2, maxBlockedTotal: Math.floor(UNIVERSE * 0.2)});
+  var POLICY = Object.freeze({universe: UNIVERSE, maxBlockedShare: 0.05, maxBlocked: Math.floor(UNIVERSE * 0.05)});
   // Reason classes shown in the product. Provider failures, unexplained price
   // breaks, outdated closes and any other failed admission check.
   var CLASSES = Object.freeze(['PROVIDER_DATA_UNAVAILABLE', 'PRICE_DISCONTINUITY_UNRESOLVED', 'PRICES_NOT_CURRENT', 'ADMISSION_CHECK_FAILED']);
@@ -51,37 +40,17 @@
 
   function sorted(entries) { return entries.slice().sort(function (a, b) { return a.securityId < b.securityId ? -1 : a.securityId > b.securityId ? 1 : 0; }); }
 
-  /** Securities blocked now that were not blocked in the previous
-   * publication (previousBlocked: array of entries or ids; null = none). */
-  function newlyBlocked(blockedEntries, previousBlocked) {
-    var before = {};
-    (previousBlocked || []).forEach(function (b) { before[typeof b === 'string' ? b : b && b.securityId] = true; });
-    return blockedEntries.map(function (b) { return b.securityId; }).filter(function (id) { return !before[id]; }).sort();
-  }
-
-  /** Limit check shared by producer and verify. Returns null or the failure. */
-  function limitFailure(blockedCount, newCount) {
-    if (blockedCount > POLICY.maxBlockedTotal) return 'BLOCKED_TOTAL_LIMIT_EXCEEDED:' + blockedCount + '>' + POLICY.maxBlockedTotal;
-    if (newCount > POLICY.maxBlocked) return 'BLOCKED_SHARE_LIMIT_EXCEEDED:' + newCount + '>' + POLICY.maxBlocked;
-    return null;
-  }
-
-  /** Builds the manifest section. digest: JSON-string -> hex SHA-256.
-   * previousBlocked: blocked list of the previous publication (optional). */
-  function build(blockedEntries, now, digest, previousBlocked) {
+  /** Builds the manifest section. digest: JSON-string -> hex SHA-256. */
+  function build(blockedEntries, now, digest) {
     var blocked = sorted(blockedEntries.map(function (b) {
       if (!b || typeof b.securityId !== 'string' || CLASSES.indexOf(b.reasonClass) < 0 || typeof b.reasonCode !== 'string' || !b.reasonCode) throw Error('BLOCKED_REASON_REQUIRED');
       return {securityId: b.securityId, ticker: b.ticker || null, mic: b.mic || null, reasonClass: b.reasonClass, reasonCode: b.reasonCode,
         admissionReasons: (b.admissionReasons || []).slice()};
     }));
-    var fresh = newlyBlocked(blocked, previousBlocked);
-    var failure = limitFailure(blocked.length, fresh.length);
-    if (failure) throw Error(failure);
     return {version: VERSION, evaluatedAt: now, universe: UNIVERSE, admitted: UNIVERSE - blocked.length, blockedCount: blocked.length,
       policy: {kind: 'PER_STOCK_ISOLATION', maxBlocked: POLICY.maxBlocked, maxBlockedShare: POLICY.maxBlockedShare,
-        maxBlockedTotal: POLICY.maxBlockedTotal, maxBlockedTotalShare: POLICY.maxBlockedTotalShare, counts: 'NEWLY_BLOCKED_PER_RUN',
         rule: 'every admitted security passes the unchanged admission gates individually; blocked securities get no chart or price'},
-      blocked: blocked, blockedSha256: digest(JSON.stringify(blocked)), newlyBlocked: fresh};
+      blocked: blocked, blockedSha256: digest(JSON.stringify(blocked))};
   }
 
   /** Checks manifest section, catalog flags and limits. A publication without
@@ -99,14 +68,7 @@
       return {admitted: ids, blocked: [], legacy: true};
     }
     if (!p || p.version !== VERSION || p.universe !== UNIVERSE || !Array.isArray(p.blocked) || p.blockedCount !== p.blocked.length || p.admitted + p.blockedCount !== UNIVERSE) throw Error('PUBLICATION_COUNTS_INVALID');
-    if (!p.policy || p.policy.maxBlocked !== POLICY.maxBlocked) throw Error('BLOCKED_SHARE_LIMIT_EXCEEDED:' + p.blocked.length + '>' + POLICY.maxBlocked);
-    // Publications before 09.12.2026 carry no newlyBlocked list: then every
-    // blocked security counts against maxBlocked, as before.
-    var counted = p.policy.counts === 'NEWLY_BLOCKED_PER_RUN';
-    if (counted && (!Array.isArray(p.newlyBlocked) || p.policy.maxBlockedTotal !== POLICY.maxBlockedTotal ||
-        p.newlyBlocked.some(function (id) { return !p.blocked.some(function (b) { return b && b.securityId === id; }); }))) throw Error('NEWLY_BLOCKED_LIST_INVALID');
-    var limit = limitFailure(p.blocked.length, counted ? p.newlyBlocked.length : p.blocked.length);
-    if (limit) throw Error(limit);
+    if (!p.policy || p.policy.maxBlocked !== POLICY.maxBlocked || p.blocked.length > POLICY.maxBlocked) throw Error('BLOCKED_SHARE_LIMIT_EXCEEDED:' + p.blocked.length + '>' + POLICY.maxBlocked);
     if (typeof digest === 'function' && digest(JSON.stringify(p.blocked)) !== p.blockedSha256) throw Error('BLOCKED_LIST_HASH_MISMATCH');
     if (JSON.stringify(sorted(p.blocked)) !== JSON.stringify(p.blocked)) throw Error('BLOCKED_LIST_ORDER_INVALID');
     var blocked = {};
@@ -125,5 +87,5 @@
     return {admitted: admitted, blocked: p.blocked.slice(), legacy: false};
   }
 
-  return {VERSION: VERSION, POLICY: POLICY, CLASSES: CLASSES, classify: classify, newlyBlocked: newlyBlocked, limitFailure: limitFailure, build: build, verify: verify};
+  return {VERSION: VERSION, POLICY: POLICY, CLASSES: CLASSES, classify: classify, build: build, verify: verify};
 });

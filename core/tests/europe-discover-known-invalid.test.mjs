@@ -64,7 +64,7 @@ test('known-invalid symbols come only from recorded 422 evidence of the last ref
  assert.deepEqual(R.knownInvalidSymbols(m([{securityId:s[0].securityId,reason:K.reasonCode}],[blocked(s[0].securityId)],[{...first[0],providerSymbol:'OTHER.PA'}]),b.catalog),[]);
 });
 
-test('chain: a real 422 is not retried, the next run does not request it, keeps it BLOCKED with provenance; only new blocks count against the 22 limit; only a re-probe requests it again',async()=>{
+test('chain: a real 422 is not retried, the next run does not request it, keeps it BLOCKED with provenance and counts it against the 22 limit; only a re-probe requests it again',async()=>{
  const b=await base(),tmp=await mkdtemp(join(tmpdir(),'eu-known-invalid-')),dir=join(tmp,'discover/data/europe'),outs=[];
  const xetr=b.catalog.securities.filter(s=>s.listings[0].mic==='XETR'&&s.securityId!=='ref_AMI_DE_XETR').slice(0,2),invalid=new Set(xetr.map(s=>s.listings[0].providerSymbol)),ids=xetr.map(s=>s.securityId).sort();
  const run=async(opts,label)=>{const out=await mkdtemp(join(tmpdir(),'eu-known-invalid-'+label+'-'));outs.push(out);return {out,r:await R.refreshPublication({root,privateDir:join(out+'-private','run'),apiKey:'test-key',sleep:async()=>{},...opts,out:opts.out||out})};};
@@ -92,19 +92,11 @@ test('chain: a real 422 is not retried, the next run does not request it, keeps 
   // Identity stays published; the catalog flag carries the reason (the site labels it), no chart, no price.
   for(const id of ids){const s=c2.securities.find(x=>x.securityId===id),o=b.catalog.securities.find(x=>x.securityId===id);assert.equal(s.isin,o.isin);assert.equal(s.listings[0].providerSymbol,o.listings[0].providerSymbol);assert.deepEqual(s.listings[0].discoverPublication,{status:'BLOCKED',reasonClass:K.reasonClass,reasonCode:K.reasonCode});}
   assert.equal(Isolation.verify(m2,c2,sha).blocked.length,2);
-  // Run 3 (audit 09.12.2026): only NEW blocks count against the 22 limit. 21 further faulty stocks plus the two
-  // persistent pre-excluded ones are 23 blocked, 21 of them new: the other 426 are published (before, the whole run aborted).
-  const pool=b1.catalog.securities.filter(s=>!ids.includes(s.securityId)&&s.securityId!=='ref_AMI_DE_XETR').map(s=>s.securityId);
-  const more=new Set(pool.slice(0,21));
+  // Run 3: 21 further faulty stocks plus the two pre-excluded ones are 23 > 22: the publication aborts.
+  const more=new Set(b1.catalog.securities.filter(s=>!ids.includes(s.securityId)&&s.securityId!=='ref_AMI_DE_XETR').slice(0,21).map(s=>s.securityId));
   // (a held stock is blocked by the unchanged freshness gate once its last close is more than three sessions old)
   const now3=nextSession(now1,8);
-  const {out:o3,r:r3}=await run({baselineDir:dir,now:now3,fetchImpl:transport(b1.catalog,dir,{now:now3,invalid,conflict:more})},'r3');
-  assert.equal(r3.failure,null);assert.equal(r3.blocked.length,23);assert.equal(r3.admitted,426);
-  const m3=JSON.parse(await readFile(join(o3,'manifest.json'),'utf8')),c3=JSON.parse(await readFile(join(o3,'catalog.json'),'utf8'));
-  assert.deepEqual(m3.publication.newlyBlocked,[...more].sort());assert.equal(Isolation.verify(m3,c3,sha).blocked.length,23);
-  // 23 NEW faulty stocks in one run are a broad failure: the publication aborts, nothing is written.
-  const tooMany=new Set(pool.slice(0,23));
-  await assert.rejects(run({baselineDir:dir,now:now3,fetchImpl:transport(b1.catalog,dir,{now:now3,invalid,conflict:tooMany})},'r3b'),/BLOCKED_SHARE_LIMIT_EXCEEDED:23>22/);
+  await assert.rejects(run({baselineDir:dir,now:now3,fetchImpl:transport(b1.catalog,dir,{now:now3,invalid,conflict:more})},'r3'),/BLOCKED_SHARE_LIMIT_EXCEEDED:23>22/);
   // Run 4: an explicit re-probe requests them again; served again, they are admitted.
   const calls4=new Map(),{r:r4}=await run({baselineDir:dir,now:now2,reprobeKnownInvalid:true,fetchImpl:transport(b1.catalog,dir,{now:now2,calls:calls4})},'r4');
   for(const s of invalid)assert.equal(calls4.get(s),1,s+' requested on re-probe');

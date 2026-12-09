@@ -20,20 +20,3 @@ test('the isolation contract rejects an unlabelled, inconsistent or too broad bl
  assert.equal(Isolation.classify(null,[],['LAST_CLOSE_TOO_OLD_OR_UNVERIFIABLE']).reasonClass,'PRICES_NOT_CURRENT');
  assert.equal(Isolation.classify(null,[],['QUOTE_BASIS_NOT_BOUND']).reasonClass,'ADMISSION_CHECK_FAILED');
 });
-test('only newly blocked securities count against the 5 % limit; persistent blocks are bounded at 20 % (audit 09.12.2026)',()=>{
- const ids=Array.from({length:449},(_,i)=>'ref_T'+String(i).padStart(3,'0')),flag={status:'BLOCKED',reasonClass:'PROVIDER_DATA_UNAVAILABLE',reasonCode:'PROVIDER_REQUEST_FAILED:HTTP422'};
- const cat=n=>({securities:ids.map((id,i)=>({securityId:id,listings:[{discoverPublication:i<n?flag:{status:'ADMITTED'}}]}))}),entries=n=>ids.slice(0,n).map(id=>({securityId:id,reasonClass:flag.reasonClass,reasonCode:flag.reasonCode}));
- const at='2026-12-09T21:50:00.000Z',man=(n,prev)=>({securityCount:449,publication:Isolation.build(entries(n),at,hash,ids.slice(0,prev))});
- // The 02.12. situation: 22 persistent blocks plus 2 new ones publish the other 425.
- const p=man(24,22);assert.deepEqual(p.publication.newlyBlocked,ids.slice(22,24));assert.equal(Isolation.verify(p,cat(24),hash).admitted.length,425);
- // 23 new blocks in one run still abort; so do more than 89 blocks in total.
- assert.throws(()=>man(45,22),/BLOCKED_SHARE_LIMIT_EXCEEDED:23>22/);
- assert.equal(Isolation.POLICY.maxBlockedTotal,89);assert.throws(()=>man(90,80),/BLOCKED_TOTAL_LIMIT_EXCEEDED:90>89/);
- // The newly blocked list must name blocked securities and be present once the new rule is declared.
- // (Which blocks are new is decided by the producer against the previous manifest; one manifest alone cannot know it.)
- const missing=man(24,22);delete missing.publication.newlyBlocked;assert.throws(()=>Isolation.verify(missing,cat(24),hash),/NEWLY_BLOCKED_LIST_INVALID/);
- const stray=man(24,22);stray.publication.newlyBlocked=[ids[400]];assert.throws(()=>Isolation.verify(stray,cat(24),hash),/NEWLY_BLOCKED_LIST_INVALID/);
- // Publications before 09.12.2026 (no newlyBlocked list) keep the old rule: every block counts.
- const legacy=man(22,0);delete legacy.publication.newlyBlocked;delete legacy.publication.policy.counts;assert.equal(Isolation.verify(legacy,cat(22),hash).blocked.length,22);
- const legacy23=man(23,23);delete legacy23.publication.newlyBlocked;delete legacy23.publication.policy.counts;assert.throws(()=>Isolation.verify(legacy23,cat(23),hash),/BLOCKED_SHARE_LIMIT_EXCEEDED:23>22/);
-});
