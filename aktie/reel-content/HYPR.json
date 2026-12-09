@@ -1,14 +1,24 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "HYPR",
-  "stand": "2026-12-07",
+  "stand": "2026-12-09",
+  "datenstand": "2026-09-30",
   "hook": "Ein MRT, das an der *Steckdose* läuft und ans Krankenbett rollt.",
   "satz": "Hyperfine baut Swoop, ein tragbares Magnetresonanz-Gerät für Hirnbilder, das direkt am Bett von Intensiv- und Notfallpatienten scannt.",
   "karte": "Tragbares MRT fürs Gehirn",
   "bausteine": [
-    { "icon": "health", "name": "MRT-Gerät" },
-    { "icon": "brain", "name": "KI-Bilder" },
-    { "icon": "gear", "name": "Service" }
+    {
+      "icon": "health",
+      "name": "MRT-Gerät"
+    },
+    {
+      "icon": "brain",
+      "name": "KI-Bilder"
+    },
+    {
+      "icon": "gear",
+      "name": "Service"
+    }
   ],
   "schaetzfrage": {
     "frage": "Wie viel Prozent des Umsatzes 2025 kamen aus dem Verkauf der Geräte selbst?",
@@ -17,23 +27,75 @@
     "text": "11,4 von 13,6 Mio. $ Umsatz kamen 2025 aus Geräteverkäufen, 2,2 Mio. $ aus Service und Wartung."
   },
   "staerken": [
-    { "icon": "star", "titel": "Erstes Gerät seiner Art", "kurz": "FDA-Zulassung als tragbares MRT.", "text": "Swoop ist laut Jahresbericht das erste von der US-Behörde FDA freigegebene tragbare Niedrigfeld-MRT für Hirnbilder." },
-    { "icon": "dollar", "titel": "Günstiger als großes MRT", "kurz": "Kein eigener Raum nötig.", "text": "Ein klassisches MRT kostet im Schnitt 1,2 Mio. $ und braucht Umbau. Swoop nutzt eine normale Steckdose und rollt zum Patienten." },
-    { "icon": "key", "titel": "Viele Patente", "kurz": "197 erteilte Patente weltweit.", "text": "Stand Februar 2026 hielt Hyperfine 197 erteilte Patente, weitere 160 Anmeldungen liefen noch." }
+    {
+      "icon": "star",
+      "titel": "Erstes Gerät seiner Art",
+      "kurz": "FDA-Zulassung als tragbares MRT.",
+      "text": "Swoop ist laut Jahresbericht das erste von der US-Behörde FDA freigegebene tragbare Niedrigfeld-MRT für Hirnbilder."
+    },
+    {
+      "icon": "dollar",
+      "titel": "Günstiger als großes MRT",
+      "kurz": "Kein eigener Raum nötig.",
+      "text": "Ein klassisches MRT kostet im Schnitt 1,2 Mio. $ und braucht Umbau. Swoop nutzt eine normale Steckdose und rollt zum Patienten."
+    },
+    {
+      "icon": "up",
+      "titel": "Umsatz wächst",
+      "kurz": "+66 % in neun Monaten 2026.",
+      "text": "In den ersten neun Monaten 2026 stieg der Umsatz auf 13,8 Mio. $ nach 8,3 Mio. $ im Vorjahreszeitraum, vor allem durch mehr verkaufte Geräte."
+    }
   ],
   "risiken": [
-    { "icon": "wallet", "titel": "Hoher Geldverbrauch", "kurz": "Verlust so groß wie die Kasse.", "text": "2025 stand ein Verlust von 35,6 Mio. $ einem Kassenbestand von 35,1 Mio. $ zum Jahresende gegenüber. Neues Kapital kann nötig werden." },
-    { "icon": "factory", "titel": "Ein einziger Hersteller", "kurz": "Fertigung komplett ausgelagert.", "text": "Alle Geräte baut der Auftragsfertiger Benchmark, der Magnet kommt von einem einzigen Lieferanten. Ausfälle treffen direkt den Absatz." },
-    { "icon": "clock", "titel": "Lange Kaufentscheidungen", "kurz": "Kliniken brauchen Genehmigungen.", "text": "Krankenhäuser müssen größere Anschaffungen teils von Behörden genehmigen lassen. Das kann Verkäufe verzögern oder verhindern." }
+    {
+      "icon": "wallet",
+      "titel": "Hoher Geldverbrauch",
+      "kurz": "23,9 Mio. $ Verlust in neun Monaten.",
+      "text": "Von Januar bis September 2026 lag der Verlust bei 23,9 Mio. $. Im März 2026 kamen 15 Mio. $ Kredit von Horizon und Geld aus neuen Aktien; Ende September lagen 37,9 Mio. $ in der Kasse."
+    },
+    {
+      "icon": "factory",
+      "titel": "Ein einziger Hersteller",
+      "kurz": "Fertigung komplett ausgelagert.",
+      "text": "Alle Geräte baut der Auftragsfertiger Benchmark, der Magnet kommt von einem einzigen Lieferanten. Ausfälle treffen direkt den Absatz."
+    },
+    {
+      "icon": "down",
+      "titel": "Börsen-Mindestkurs",
+      "kurz": "Nasdaq-Hinweis vom September 2026.",
+      "text": "Die Aktie notierte 30 Handelstage unter 1 $. Bis zum 16.03.2027 muss der Kurs an zehn Handelstagen in Folge mindestens 1 $ erreichen, sonst droht der Ausschluss von der Nasdaq."
+    }
   ],
   "quiz": {
     "frage": "Wie viel Strom braucht das Swoop-Gerät im Betrieb?",
-    "optionen": ["Unter 900 Watt", "Rund 50 Kilowatt", "Eigenes Kraftwerk"],
+    "optionen": [
+      "Unter 900 Watt",
+      "Rund 50 Kilowatt",
+      "Eigenes Kraftwerk"
+    ],
     "richtig": 0,
     "text": "Swoop läuft an einer normalen Wandsteckdose und braucht laut Jahresbericht weniger als 900 Watt."
   },
   "belege": [
-    { "titel": "Hyperfine: Jahresbericht 2025 (Form 10-K, Umsatz nach Gerät und Service, Risiken)", "url": "https://www.sec.gov/Archives/edgar/data/1833769/000119312526114044/hypr-20251231.htm", "abgerufen": "2026-12-07" },
-    { "titel": "Hyperfine: Mitteilung zu den Ergebnissen 2025 (Form 8-K, 18.03.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1833769/000119312526113960/hypr-20260318.htm", "abgerufen": "2026-12-07" }
+    {
+      "titel": "Hyperfine: Jahresbericht 2025 (Form 10-K, Umsatz nach Gerät und Service, Risiken)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1833769/000119312526114044/hypr-20251231.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Hyperfine: Quartalsbericht zum 30.09.2026 (Form 10-Q)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1833769/000119312526453604/hypr-20260930.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Hyperfine: Nasdaq-Hinweis zum Mindestkurs (Form 8-K, 17.09.2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1833769/000119312526395525/hypr-20260917.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Hyperfine: Kreditvertrag mit Horizon Technology Finance (Form 8-K, 18.03.2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1833769/000119312526113996/d86022d8k.htm",
+      "abgerufen": "2026-12-09"
+    }
   ]
 }
