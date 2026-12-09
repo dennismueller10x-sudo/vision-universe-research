@@ -69,10 +69,21 @@
    * opts: {calendar, reference: () => Zahl, isAlive: () => bool, fetchImpl, now, timers, endpoint}
    * @returns {function} stop
    */
+  /* Der Worker beantwortet nur diese Herkuenfte (worker/src/index.mjs ORIGINS);
+     von anderswo (Vorschau, lokale QA) wuerde der Abruf nur an CORS scheitern. */
+  var ORIGINS = ["https://research.visionuniverse.de", "https://visionuniverse.de", "https://www.visionuniverse.de"];
+  function herkunftFreigegeben() {
+    try { return !!(global.location && ORIGINS.indexOf(global.location.origin) !== -1); } catch (e) { return false; }
+  }
+
   function watch(symbol, cb, opts) {
     opts = opts || {};
-    var f = opts.fetchImpl || (typeof fetch === "function" ? fetch.bind(global) : null);
-    var timers = opts.timers || { setTimeout: setTimeout, clearTimeout: clearTimeout };
+    var f = opts.fetchImpl || (typeof fetch === "function" && herkunftFreigegeben() ? fetch.bind(global) : null);
+    // Eigene Huellen: WebKit verlangt setTimeout mit window als this.
+    var timers = opts.timers || {
+      setTimeout: function (fn, ms) { return setTimeout(fn, ms); },
+      clearTimeout: function (id) { clearTimeout(id); }
+    };
     var uhr = opts.now || function () { return Date.now(); };
     var lebt = opts.isAlive || function () { return true; };
     var aus = false, timer = null, letzte = null;

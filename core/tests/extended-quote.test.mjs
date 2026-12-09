@@ -43,3 +43,16 @@ test("XC-3 watch: fragt nur ausserhalb der Hauptsitzung, endet mit dem Knoten", 
   await takt();
   assert.equal(u2.length, 0);
 });
+
+test("XC-4 ohne freigegebene Herkunft (Vorschau, lokale QA) kein Abruf; Standard-Timer laufen mit window-Bindung", async () => {
+  const altFetch = globalThis.fetch, urls = [];
+  globalThis.fetch = async (u) => { urls.push(u); return antwort([item()]); };
+  try {
+    const stop = XQ.watch("NVDA", () => {}, { calendar, now: () => NACHT });
+    await takt();
+    assert.equal(urls.length, 0, "ohne location.origin der Website kein Abruf");
+    stop();
+  } finally { globalThis.fetch = altFetch; }
+  const quelle = require("node:fs").readFileSync(new URL("../extended-quote.js", import.meta.url), "utf8");
+  assert.doesNotMatch(quelle, /\{\s*setTimeout:\s*setTimeout\s*,/, "setTimeout nicht ungebunden weiterreichen (WebKit)");
+});
