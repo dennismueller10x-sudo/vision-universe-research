@@ -1,23 +1,58 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "DLB",
-  "stand": "2026-12-06",
+  "stand": "2026-12-09",
+  "datenstand": "2026-09-25",
   "hook": "Dolby verdient vor allem an *Ideen*, nicht an Geräten.",
-  "satz": "Dolby entwickelt Ton- und Bildtechnik wie Dolby Atmos und Dolby Vision und kassiert Lizenzgebühren von Herstellern von Fernsehern, Handys und Computern.",
+  "satz": "Dolby entwickelt Ton- und Bildtechnik wie Dolby Atmos und Vision und kassiert dafür Lizenzgebühren. Im August 2026 wurde Marc Whitten zum neuen Chef ernannt.",
   "karte": "Lizenzgeber für Ton und Bild",
   "bausteine": [
-    { "icon": "film", "name": "Kino-Technik" },
-    { "icon": "key", "name": "Lizenzen" },
-    { "icon": "shield", "name": "Patente" }
+    {
+      "icon": "film",
+      "name": "Kino-Technik"
+    },
+    {
+      "icon": "key",
+      "name": "Lizenzen"
+    },
+    {
+      "icon": "shield",
+      "name": "Patente"
+    }
   ],
   "geldquellen": {
     "gj": 2026,
     "items": [
-      { "name": "Fernsehen", "icon": "film", "anteil": 34, "text": "Anteil an den Lizenzerlösen: Fernseher und Empfangsboxen mit Dolby-Ton und -Bild." },
-      { "name": "Mobilgeräte", "icon": "phone", "anteil": 21, "text": "Anteil an den Lizenzerlösen: Smartphones und Tablets." },
-      { "name": "Unterhaltungselektronik", "icon": "play", "anteil": 11, "text": "Anteil an den Lizenzerlösen: Streaming-Sticks, Blu-ray-Player, Soundbars und Verstärker." },
-      { "name": "Computer", "icon": "chip", "anteil": 11, "text": "Anteil an den Lizenzerlösen: Rechner mit Windows oder macOS." },
-      { "name": "Sonstiges", "icon": "dots", "anteil": 23, "text": "Anteil an den Lizenzerlösen: Dolby-Kinos, Spielkonsolen, Autos und Gebühren aus Patentpools." }
+      {
+        "name": "Fernsehen",
+        "icon": "film",
+        "anteil": 34,
+        "text": "Anteil an den Lizenzerlösen: Fernseher und Empfangsboxen mit Dolby-Ton und -Bild."
+      },
+      {
+        "name": "Mobilgeräte",
+        "icon": "phone",
+        "anteil": 21,
+        "text": "Anteil an den Lizenzerlösen: Smartphones und Tablets."
+      },
+      {
+        "name": "Unterhaltungselektronik",
+        "icon": "play",
+        "anteil": 11,
+        "text": "Anteil an den Lizenzerlösen: Streaming-Sticks, Blu-ray-Player, Soundbars und Verstärker."
+      },
+      {
+        "name": "Computer",
+        "icon": "chip",
+        "anteil": 11,
+        "text": "Anteil an den Lizenzerlösen: Rechner mit Windows oder macOS."
+      },
+      {
+        "name": "Sonstiges",
+        "icon": "dots",
+        "anteil": 23,
+        "text": "Anteil an den Lizenzerlösen: Dolby-Kinos, Spielkonsolen, Autos und Gebühren aus Patentpools."
+      }
     ]
   },
   "schaetzfrage": {
@@ -27,23 +62,75 @@
     "text": "93 %: 1.321,2 Mio. $ Lizenzerlöse. Nur 7 % kamen aus dem Verkauf von Produkten wie Kino-Lautsprechern und aus Dienstleistungen."
   },
   "staerken": [
-    { "icon": "star", "titel": "Bekannte Marke", "kurz": "Atmos und Vision fast überall.", "text": "Dolby Atmos und Dolby Vision stecken laut Bericht in der gesamten Gerätepalette von Apple. Viele Hersteller können für solche Geräte höhere Preise verlangen." },
-    { "icon": "shield", "titel": "Patente in Standards", "kurz": "Teil von AAC, AVC und HEVC.", "text": "Dolby-Patente stecken in weit verbreiteten Standards für Ton und Video. Wer diese Standards nutzt, zahlt meist über Patentpools Gebühren." },
-    { "icon": "pct", "titel": "Schlankes Modell", "kurz": "Rund 2.000 Mitarbeiter.", "text": "Mit rund 2.000 Mitarbeitern erzielte Dolby 2026 1,42 Mrd. $ Umsatz und 304 Mio. $ operativen Gewinn, ohne eigene Massenfertigung." }
+    {
+      "icon": "star",
+      "titel": "Bekannte Marke",
+      "kurz": "Atmos und Vision fast überall.",
+      "text": "Dolby Atmos und Dolby Vision stecken laut Bericht in der gesamten Gerätepalette von Apple. Viele Hersteller können für solche Geräte höhere Preise verlangen."
+    },
+    {
+      "icon": "shield",
+      "titel": "Patente in Standards",
+      "kurz": "Teil von AAC, AVC und HEVC.",
+      "text": "Dolby-Patente stecken in weit verbreiteten Standards für Ton und Video. Wer diese Standards nutzt, zahlt meist über Patentpools Gebühren."
+    },
+    {
+      "icon": "pct",
+      "titel": "Schlankes Modell",
+      "kurz": "Rund 2.000 Mitarbeiter.",
+      "text": "Mit rund 2.000 Mitarbeitern erzielte Dolby 2026 1,42 Mrd. $ Umsatz und 304 Mio. $ operativen Gewinn, ohne eigene Massenfertigung."
+    }
   ],
   "risiken": [
-    { "icon": "clock", "titel": "Auslaufende Patente", "kurz": "Wichtige Patente enden.", "text": "Einige Patente in den Standards AAC und AVC sind abgelaufen, weitere enden in den nächsten Jahren. Daraus stammt ein großer Teil der Lizenzerlöse." },
-    { "icon": "users", "titel": "Kunden als Konkurrenten", "kurz": "Samsung nutzt auch Eigenes.", "text": "Samsung ist ein wichtiger Kunde, entwickelt aber auch eigene konkurrierende Technik. Kunden können auf eigene oder fremde Formate umsteigen." },
-    { "icon": "cart", "titel": "Abhängig vom Gerätemarkt", "kurz": "Weniger Geräte, weniger Gebühren.", "text": "Lizenzgebühren hängen an verkauften Fernsehern, Handys und PCs. Sparen Verbraucher bei neuen Geräten, sinken Dolbys Einnahmen." }
+    {
+      "icon": "clock",
+      "titel": "Auslaufende Patente",
+      "kurz": "Wichtige Patente enden.",
+      "text": "Einige Patente in den Standards AAC und AVC sind abgelaufen, weitere enden in den nächsten Jahren. Daraus stammt ein großer Teil der Lizenzerlöse."
+    },
+    {
+      "icon": "users",
+      "titel": "Kunden als Konkurrenten",
+      "kurz": "Samsung nutzt auch Eigenes.",
+      "text": "Samsung ist ein wichtiger Kunde, entwickelt aber auch eigene konkurrierende Technik. Kunden können auf eigene oder fremde Formate umsteigen."
+    },
+    {
+      "icon": "cart",
+      "titel": "Abhängig vom Gerätemarkt",
+      "kurz": "Weniger Geräte, weniger Gebühren.",
+      "text": "Lizenzgebühren hängen an verkauften Fernsehern, Handys und PCs. Sparen Verbraucher bei neuen Geräten, sinken Dolbys Einnahmen."
+    }
   ],
   "quiz": {
     "frage": "Welche Geräte brachten Dolby 2026 die meisten Lizenzerlöse?",
-    "optionen": ["Smartphones", "Fernseher und Boxen", "Computer"],
+    "optionen": [
+      "Smartphones",
+      "Fernseher und Boxen",
+      "Computer"
+    ],
     "richtig": 1,
     "text": "Fernseher und Empfangsboxen brachten 34 % der Lizenzerlöse, Smartphones und Tablets 21 %, Computer 11 %."
   },
   "belege": [
-    { "titel": "Dolby Laboratories: Jahresbericht Form 10-K für das Geschäftsjahr 2026 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1308547/000130854726000017/dlb-20260925.htm", "abgerufen": "2026-12-06" },
-    { "titel": "Dolby Laboratories: Ergebnisse viertes Quartal und Geschäftsjahr 2026 (Pressemitteilung, SEC 8-K)", "url": "https://www.sec.gov/Archives/edgar/data/1308547/000119312526465542/d144812dex991.htm", "abgerufen": "2026-12-06" }
+    {
+      "titel": "Dolby Laboratories: Jahresbericht Form 10-K für das Geschäftsjahr 2026 (SEC)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1308547/000130854726000017/dlb-20260925.htm",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "Dolby Laboratories: Ergebnisse viertes Quartal und Geschäftsjahr 2026 (Pressemitteilung, SEC 8-K)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1308547/000119312526465542/d144812dex991.htm",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "Dolby Laboratories Announces Leadership Transition (27.08.2026, Pressemitteilung)",
+      "url": "https://finviz.com/news/386226/dolby-laboratories-announces-leadership-transition",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "SEC: Meldungen von Dolby Laboratories (10-K Geschäftsjahr bis 25.09.2026, 8-K)",
+      "url": "https://data.sec.gov/submissions/CIK0001308547.json",
+      "abgerufen": "2026-12-09"
+    }
   ]
 }
