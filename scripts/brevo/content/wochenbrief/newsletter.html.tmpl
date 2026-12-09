@@ -1,46 +1,67 @@
 <!doctype html>
 <html lang="de">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>$subject</title>
-  <style>
-    @media screen and (max-width:620px) {
-      .wrap { width:100%!important; }
-      .gutter { padding-left:20px!important; padding-right:20px!important; }
-      .headline { font-size:30px!important; }
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="supported-color-schemes" content="light">
+<title>$subject</title>
+<style>
+@font-face{font-family:Inter;src:url(https://www.visionuniverse.de/assets/fonts/inter-latin.woff2) format("woff2");font-weight:100 900}
+@media screen and (max-width:620px){
+ .wrap{width:100%!important}
+ .g{padding-left:20px!important;padding-right:20px!important}
+ .h1{font-size:44px!important;letter-spacing:-2px!important}
+ .h2{font-size:34px!important}
+ .stack{display:block!important;width:100%!important;box-sizing:border-box}
+ .stack img{margin:0 auto}
+}
+</style>
 </head>
-<body style="margin:0;padding:0;background:#070a09;color:#f6f7f3;font-family:Arial,Helvetica,sans-serif;">
-  <div style="display:none;max-height:0;overflow:hidden;mso-hide:all;">$preheader</div>
-  <table role="presentation" cellpadding="0" cellspacing="0" width="100%" style="border-collapse:collapse;background:#070a09;">
-    <tr><td align="center" style="padding:16px 8px 36px;">
-      <table role="presentation" class="wrap" width="600" cellpadding="0" cellspacing="0" style="width:600px;max-width:600px;border-collapse:collapse;background:#090d0b;">
-        <tr><td class="gutter" style="padding:30px 34px 8px;text-align:center;">
-          <div style="font-size:22px;font-weight:900;letter-spacing:2px;line-height:1.2;color:#fff;">VISION UNIVERSE<sup style="font-size:10px;vertical-align:top;">®</sup></div>
-          <div style="margin-top:6px;font-size:13px;letter-spacing:1.5px;color:#c8f531;font-weight:700;">WOCHENBRIEF · $week_label</div>
-        </td></tr>
-        <tr><td class="gutter" style="padding:22px 34px 8px;">
-          <h1 class="headline" style="font-size:36px;line-height:1.12;letter-spacing:-1px;margin:0 0 14px;font-weight:800;color:#f6f7f3;">Die Woche an der Börse</h1>
-          <p style="margin:0;color:#e5ebe2;font-size:16px;line-height:1.55;">Was die Märkte diese Woche bewegt hat, zusammengefasst aus unseren täglichen Marktbriefings. Dazu neue Artikel aus Insights und ein Werkzeug aus Vision Universe im Porträt.</p>
-        </td></tr>
+<body style="margin:0;padding:0;background:#ffffff;">
+<div style="display:none;max-height:0;overflow:hidden;mso-hide:all;">$preheader</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#ffffff;">
+<tr><td align="center">
+<table role="presentation" class="wrap" width="600" cellpadding="0" cellspacing="0" style="width:600px;max-width:600px;background:#ffffff;">
+
+<tr><td class="g" style="padding:22px 32px;">
+ <table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>
+  <td><a href="https://www.visionuniverse.de/"><img src="https://www.visionuniverse.de/assets/vision-universe-logo-web.png" width="150" alt="VISION UNIVERSE" style="display:block;width:150px;height:auto;border:0;"></a></td>
+  <td align="right" style="font-family:Inter,'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:12px;font-weight:700;color:#6e6e6e;">$dates</td>
+ </tr></table>
+</td></tr>
+
+<tr><td class="g" style="background:#c8f531;padding:56px 32px 44px;">
+ <div style="font-family:Inter,'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:13px;font-weight:800;color:#000000;margin:0 0 18px;">&#9679;&nbsp; $kicker</div>
+ <div class="h1" style="font-family:Inter,'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:56px;font-weight:900;letter-spacing:-2.6px;line-height:.98;color:#000000;margin:0 0 18px;">$headline</div>
+ <div style="font-family:Inter,'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:18px;font-weight:600;color:#1d1d1d;margin:0 0 26px;">Börsenwoche $dates</div>
+ <table role="presentation" cellpadding="0" cellspacing="0"><tr>$chips_html</tr></table>
+ <div style="font-family:Inter,'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:12px;color:#3b3b3b;margin-top:4px;">Veränderung über die Woche</div>
+</td></tr>
+
 $sections_html
-        <tr><td class="gutter" style="padding:30px 34px 34px;text-align:center;">
-          <a href="$cta_url" style="display:inline-block;padding:15px 26px;border-radius:10px;background:#c8f531;color:#070a09;font-size:16px;font-weight:800;text-decoration:none;">$cta_text</a>
-        </td></tr>
-        <tr><td class="gutter" style="border-top:1px solid #27332a;padding:22px 34px 30px;color:#aeb9ae;font-size:12px;line-height:1.55;text-align:center;">
-          <p style="margin:0 0 12px;">$disclaimer</p>
-          <p style="margin:0 0 12px;">Du erhältst diese E-Mail, weil du den Vision-Universe-Newsletter abonniert hast.</p>
-          <p style="margin:0 0 12px;">$company_name<br>$company_address</p>
-          <a href="https://www.visionuniverse.de/" style="color:#c8f531;text-decoration:underline;">www.visionuniverse.de</a>
-          &nbsp;·&nbsp;
-          <a href="https://www.visionuniverse.de/impressum/" style="color:#c8f531;text-decoration:underline;">Impressum</a>
-          &nbsp;·&nbsp;
-          <a href="{{ unsubscribe }}" style="color:#c8f531;text-decoration:underline;">Abmelden</a>
-        </td></tr>
-      </table>
-    </td></tr>
-  </table>
+
+<tr><td class="g" align="center" style="padding:44px 32px 12px;">
+ <div class="h2" style="font-family:Inter,'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:34px;font-weight:900;letter-spacing:-1.4px;line-height:1.05;color:#000000;margin:0 0 10px;">Jeden Abend. <span style="background:#c8f531;">Das Marktbriefing.</span></div>
+ <div style="font-family:Inter,'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:16px;color:#6e6e6e;margin:0 0 22px;">Der Börsentag in Bildern, nach Handelsschluss.</div>
+ <table role="presentation" cellpadding="0" cellspacing="0" align="center"><tr><td>$cta_button</td></tr></table>
+</td></tr>
+
+<tr><td class="g" style="padding:36px 20px 8px;">
+ <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#000000;border-radius:28px;border-collapse:separate;"><tr><td align="center" style="padding:40px 28px;">
+  <div class="h2" style="font-family:Inter,'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:36px;font-weight:900;letter-spacing:-1.6px;line-height:1.04;color:#ffffff;margin:0 0 12px;">Alles für deine Aktien.<br><span style="color:#c8f531;">In einer App.</span></div>
+  <div style="font-family:Inter,'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:16px;color:#bdbdbd;margin:0 0 24px;">Bald im App Store und bei Google Play.</div>
+  <table role="presentation" cellpadding="0" cellspacing="0" align="center"><tr><td>$app_button</td></tr></table>
+ </td></tr></table>
+</td></tr>
+
+<tr><td class="g" style="padding:36px 32px 40px;font-family:Inter,'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:11px;line-height:1.6;color:#8a8a8a;text-align:center;">
+ <p style="margin:0 0 12px;">$disclaimer</p>
+ <p style="margin:0 0 12px;">$company_name · $company_address</p>
+ <a href="https://www.visionuniverse.de/impressum/" style="color:#000000;">Impressum</a> &nbsp;·&nbsp; <a href="{{ unsubscribe }}" style="color:#000000;">Abmelden</a>
+</td></tr>
+
+</table>
+</td></tr></table>
 </body>
 </html>
