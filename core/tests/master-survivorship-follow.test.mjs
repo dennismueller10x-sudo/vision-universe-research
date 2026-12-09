@@ -62,3 +62,22 @@ test("MS-2 · jeder Job, der den Security Master committet, baut den Stammabschn
     assert.ok(adds.some((a) => a.includes(INVENTAR)) || owned, wo + ": das Inventar wird nicht mitcommittet");
   }
 });
+
+/* MS-3 (Steuerung 09.12.2026): Das Backtest-Zertifikat zaehlt dasselbe Inventar im Abschnitt survivorship. Am 09.12.
+   schrieb security-master-weekly.yml um 09:45 UTC einen neuen Stamm samt Inventar; das Zertifikat folgte erst mit der
+   Materialisierung (ca. 55 min), und quant/tests/pattern-return-basis-check war auf main und jedem Quant-PR rot.
+   Vertrag: wer den Stammabschnitt des Inventars neu baut, zieht im selben Job und nach ihm den Abschnitt survivorship
+   des Zertifikats mit dem Erzeuger nach (--survivorship-only) und committet ihn mit. */
+const ZERTIFIKAT = "product/backtest-certification-v1.json";
+test("MS-3 · jeder Job mit Stammfolge des Inventars zieht den Abschnitt survivorship des Zertifikats nach und committet ihn", () => {
+  for (const s of schreiber) {
+    const wo = s.datei + "#" + s.id;
+    const inventar = s.text.search(/node scripts\/quant\/build-survivorship-control\.mjs --master-only/);
+    const zert = s.text.search(/node scripts\/quant\/build-backtest-certification\.mjs --survivorship-only/);
+    assert.ok(zert >= 0, wo + ": Stammfolge ohne Zertifikatsfolge");
+    assert.ok(zert > inventar, wo + ": das Zertifikat muss nach dem Inventar gebaut werden");
+    const adds = s.text.match(/git add [^\n]+/g) || [];
+    const owned = (s.text.match(/PUSH_OWNED_PATHS[:=][^\n]+/g) || []).some((l) => l.includes(ZERTIFIKAT));
+    assert.ok(adds.some((a) => a.includes(ZERTIFIKAT)) || owned, wo + ": das Zertifikat wird nicht mitcommittet");
+  }
+});
