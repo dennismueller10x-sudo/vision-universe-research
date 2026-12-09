@@ -116,7 +116,7 @@ export function indicators(points) {
 // lesen: jede Spalte laedt jedes Telefon mit (SIC-Division und RS 12M las
 // niemand und sind entfallen).
 export const COLUMNS = [
-  's', 'n', 'ex', 'co', 'cls', 'sec', 'sic2', 'ipo', 'idx', 'was',
+  's', 'n', 'ex', 'co', 'cls', 'sec', 'sic2', 'ipo', 'idx', 'th', 'thx', 'was',
   'price', 'chg1d', 'mcap', 'ev', 'avgVol', 'dollarVol', 'beta', 'relVol',
   'revGrowth', 'revCagr3', 'revCagr10', 'epsGrowth', 'epsCagr3', 'niGrowthTtm', 'fcfGrowth', 'marginExp3y',
   'grossMargin', 'opMargin', 'netMargin', 'fcfMargin', 'roe', 'roa', 'roic', 'cashConversion',
@@ -249,7 +249,9 @@ export function grossMarginEstimates(cols, eligible) {
 // nv: Werte, die eine Kennzahlenspalte leer laesst (negativer Nenner, geschaetzte
 // Schulden), als Tripel [spalte, wert, code] (negativeValues). Nur die Anzeige
 // liest sie (Owner 05.12.2026); Filter, Ranglisten und Scores lesen die Spalte.
-const LIST = new Set(['idx', 'stMeth', 'stV1', 'nv']);
+// th/thx: Themenzugehoerigkeit nach Regel aus Discover (stock.themes, discover/engines/theme-membership.js):
+// th = Kern, thx = Kern und erweiterter Kreis.
+const LIST = new Set(['idx', 'th', 'thx', 'stMeth', 'stV1', 'nv']);
 const TEXT = new Set(['s', 'n', 'ex', 'co', 'cls', 'sec', 'sic2', 'ipo', 'was', 'vq', 'tiOut', 'tiStr', 'tiEw', 'twForm', 'twFormC', 'twFormO', 'stStage', 'tqStructure', 'tqCandleBullish', 'tqCandleBearish', 'tqCandleNeutral', 'tqFormationConfirmedUp', 'tqFormationConfirmedDown']);
 
 // CHARTBILD (Technical Intelligence)
@@ -341,6 +343,11 @@ export const MAX_TURNOVER = 1;
 export const SHARE_BASIS_COLUMNS = ['mcap', 'ev', 'pe', 'peg', 'ps', 'pb', 'evSales', 'evEbitda', 'pFcf', 'fcfYield', 'eps'];
 export const CURRENCY_COLUMNS = ['revenue', 'fcf', 'cash', 'totalDebt', 'netCash', 'eps'];
 
+/** Themen-Kennungen einer Aktie aus Discover; wide=false nur Kern, wide=true Kern und erweiterter Kreis. */
+function themeIds(themes, wide) {
+  const ids = (Array.isArray(themes) ? themes : []).filter((t) => t && t.id && (wide || t.tier !== 'erweitert')).map((t) => t.id);
+  return ids.length ? ids : null;
+}
 async function loadJson(path) { return JSON.parse(await readFile(path, 'utf8')); }
 
 export async function buildUniverse({ root = process.cwd(), log = () => {} } = {}) {
@@ -386,6 +393,8 @@ export async function buildUniverse({ root = process.cwd(), log = () => {} } = {
     st = supertraderColumns(await loadJson(join(root, 'supertrader/data/sf-candidates/index.json')), screenerColumns);
   } catch (err) { log('Supertrader-Methoden fehlen: ' + err.message); }
   // Redaktionelle Einzeiler
+  const themeTitles = {};
+  try { for (const t of (await loadJson(join(root, 'discover/config/themes.json'))).themes || []) themeTitles[t.id] = t.title; } catch { /* optional */ }
   let recognition = { companies: {}, businessDescriptions: {} };
   try { recognition = await loadJson(join(root, 'discover/config/company-recognition.json')); } catch { /* optional */ }
 
@@ -454,6 +463,7 @@ export async function buildUniverse({ root = process.cwd(), log = () => {} } = {
       cls: inst.securityClass || null, sec: sic4 ? sectorFromSic(sic4) : null, sic2: sic4 ? sic4.slice(0, 2) : null,
       ipo: inst.firstTradeDate || null,
       idx: Array.isArray(d.indexMemberships) && d.indexMemberships.length ? d.indexMemberships.map((x) => x.indexId).filter(Boolean) : null,
+      th: themeIds(d.themes, false), thx: themeIds(d.themes, true),
       was: recognition.businessDescriptions?.[d.symbol] || recognition.companies?.[d.symbol]?.was || null,
       price, chg1d: num(d.changePercent?.value) !== null ? d.changePercent.value / 100 : null,
       mcap, ev, avgVol: num(rv.avgVolume20d), dollarVol: num(d.qualification?.avgDollarVolume20d), beta: num(rv.beta252d), relVol: num(rv.volumeRatio20over60),
@@ -530,7 +540,7 @@ export async function buildUniverse({ root = process.cwd(), log = () => {} } = {
     factorPublication: factorMeta ? { ...factorMeta.publication, asOf: factorMeta.asOf } : { compositeAllowed: false, rankingAllowed: false, reason: 'SOURCE_MISSING' },
     valuationPolicy: { minTurnover: MIN_TURNOVER, maxTurnover: MAX_TURNOVER, foreignMinTurnover: FOREIGN_MIN_TURNOVER, maxMarketCap: MAX_MARKET_CAP, withheld: SHARE_BASIS_COLUMNS },
     formulas: FORMULAS,
-    dict: { sectors: SECTORS, majorGroups: MAJOR_GROUPS, divisions: DIVISIONS, formations: FORMATION_LABELS },
+    dict: { sectors: SECTORS, majorGroups: MAJOR_GROUPS, divisions: DIVISIONS, formations: FORMATION_LABELS, themes: themeTitles },
     coverage, columns: COLUMNS, cols
   };
 }

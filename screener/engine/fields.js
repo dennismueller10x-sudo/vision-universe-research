@@ -59,6 +59,10 @@
       desc: 'Wertpapierklasse laut Stammdaten: Stammaktie, REIT, SPAC, Trust oder ADR.', keywords: ['reit', 'spac', 'adr', 'type'] }),
     n('index', { col: 'idx', group: 'company', kind: 'enum', multi: true, label: 'Indexmitglied', en: 'Index', source: 'master',
       desc: 'Mitgliedschaft in S&P 500, Nasdaq-100 oder Dow Jones laut Indexanbieter.', keywords: ['s&p', 'nasdaq-100', 'dow', 'index'] }),
+    n('theme', { col: 'th', group: 'company', kind: 'enum', multi: true, since: '2026-12-06', label: 'Thema (Kern)', short: 'Thema', en: 'Theme', source: 'classification',
+      desc: 'Themenwelt aus Discover, Kern: Das Geschäft hängt wesentlich am Thema (redaktionelle Liste, SEC-Branchencode oder tragender Bezug in der Geschäftsbeschreibung des Jahresberichts). Eine Einordnung, keine Bewertung der Aktie.', keywords: ['thema', 'themenwelt', 'ki', 'künstliche intelligenz', 'theme', 'robotik', 'halbleiter'] }),
+    n('themeWide', { col: 'thx', group: 'company', kind: 'enum', multi: true, since: '2026-12-06', label: 'Thema (Kern und erweiterter Kreis)', short: 'Thema erweitert', en: 'Theme (extended)', source: 'classification',
+      desc: 'Themenwelt aus Discover, Kern und erweiterter Kreis: zusätzlich Firmen, deren Geschäftsbeschreibung im SEC-Jahresbericht das Thema deutlich nennt, ohne dass es das Geschäft trägt. Eine Einordnung, keine Bewertung der Aktie.', keywords: ['thema', 'themenwelt', 'erweitert', 'theme'] }),
 
     // ---------------- GRÖSSE & MARKT ----------------
     n('marketCap', { col: 'mcap', group: 'size', unit: 'usd', label: 'Marktkapitalisierung', short: 'Market Cap', en: 'Market Cap', source: 'fundamentals', scale: 'log',
@@ -493,6 +497,7 @@
       if (id === 'sector' && D.sectors && D.sectors[v]) return D.sectors[v];
       if ((id === 'stMethods' || id === 'stV1') && D.stMethods && D.stMethods[v]) return D.stMethods[v];
       if (id === 'stStage' && D.stStages && D.stStages[v]) return D.stStages[v];
+      if ((id === 'theme' || id === 'themeWide') && D.themes && D.themes[v]) return D.themes[v];
       if (id === 'industry' && D.majorGroups && D.majorGroups[v]) return D.majorGroups[v];
     }
     return String(v);
@@ -534,6 +539,8 @@
     var name = f.short || f.label;
     if (f.kind === 'enum') {
       var vals = (filter.value || []).map(function (v) { return enumLabel(f, v, dict); });
+      /* Themen tragen ihr Kriterium im Text, sonst stünde nur „Künstliche Intelligenz“ im Satz. */
+      if ((f.id === 'theme' || f.id === 'themeWide') && vals.length && vals.length <= 2) return name + ': ' + vals.join(', ');
       if (vals.length <= 2) return vals.join(', ') || name;
       return name + ': ' + vals.slice(0, 2).join(', ') + ' +' + (vals.length - 2);
     }
