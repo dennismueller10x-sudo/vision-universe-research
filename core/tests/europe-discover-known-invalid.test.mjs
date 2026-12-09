@@ -26,7 +26,7 @@ const newest=b=>b.catalog.securities.map(x=>x.listings[0].discoverChart.lastDate
 
 /** Synthetic /eod transport over the publication in dataDir. Symbols in
  * `invalid` get Marketstack's real 422 answer; calls are counted per symbol. */
-function transport(catalog,dataDir,{now,invalid=new Set(),conflict=new Set(),calls=new Map()}){
+function transport(catalog,dataDir,{now,invalid=new Set(),conflict=new Set(),jump=new Set(),calls=new Map()}){
  const bySymbol=new Map(catalog.securities.map(s=>[s.listings[0].providerSymbol+'@'+s.listings[0].mic,s]));let n=0;
  return async url=>{
   const u=new URL(url),symbol=u.searchParams.get('symbols'),mic=u.searchParams.get('exchange'),from=u.searchParams.get('date_from'),to=u.searchParams.get('date_to'),s=bySymbol.get(symbol+'@'+mic);
@@ -35,7 +35,7 @@ function transport(catalog,dataDir,{now,invalid=new Set(),conflict=new Set(),cal
   if(invalid.has(symbol))return {status:422,headers:h,text:async()=>JSON.stringify({error:{code:'no_valid_symbols_provided',message:'No valid symbols provided.'}})};
   const series=JSON.parse(await readFile(join(dataDir,'series',s.securityId+'.json'),'utf8')),close=series.points.at(-1)[1];
   const days=Calendar.sessions(mic,from,to).filter(x=>Date.parse(x.close)<=Date.parse(now)).map(x=>x.date);
-  const data=days.map((d,i)=>{const c=d===from?(conflict.has(s.securityId)?close+1:close):+(close*(1+i/1000)).toFixed(4);
+  const data=days.map((d,i)=>{const c=d===from?(conflict.has(s.securityId)?close+1:close):+(close*(jump.has(s.securityId)?3:1)*(1+i/1000)).toFixed(4);
    return {open:c,high:c,low:c,close:c,volume:1000,adj_close:c,split_factor:1,dividend:0,name:s.name,exchange_code:mic,asset_type:'Stock',price_currency:s.listings[0].currency.toLowerCase(),symbol,exchange:mic,date:d+'T00:00:00+0000'};});
   return {status:200,headers:h,text:async()=>JSON.stringify({pagination:{limit:1000,offset:0,count:data.length,total:data.length},data})};
  };
@@ -67,7 +67,7 @@ test('known-invalid symbols come only from recorded 422 evidence of the last ref
 test('chain: a real 422 is not retried, the next run does not request it, keeps it BLOCKED with provenance and no longer counts it against the 22 limit; only a re-probe requests it again',async()=>{
  const b=await base(),tmp=await mkdtemp(join(tmpdir(),'eu-known-invalid-')),dir=join(tmp,'discover/data/europe'),outs=[];
  const xetr=b.catalog.securities.filter(s=>s.listings[0].mic==='XETR'&&s.securityId!=='ref_AMI_DE_XETR').slice(0,2),invalid=new Set(xetr.map(s=>s.listings[0].providerSymbol)),ids=xetr.map(s=>s.securityId).sort();
- const run=async(opts,label)=>{const out=await mkdtemp(join(tmpdir(),'eu-known-invalid-'+label+'-'));outs.push(out);return {out,r:await R.refreshPublication({root,privateDir:join(out+'-private','run'),apiKey:'test-key',sleep:async()=>{},...opts,out:opts.out||out})};};
+ const run=async(opts,label)=>{const out=await mkdtemp(join(tmpdir(),'eu-known-invalid-'+label+'-'));outs.push(out);return {out,r:await R.refreshPublication({delistingNoticesPath:null,root,privateDir:join(out+'-private','run'),apiKey:'test-key',sleep:async()=>{},...opts,out:opts.out||out})};};
  try{
   await cp(join(root,'discover/data/europe'),dir,{recursive:true});
   // Run 1 (re-probe of everything): the provider rejects two symbols with 422.
@@ -109,4 +109,78 @@ test('chain: a real 422 is not retried, the next run does not request it, keeps 
   for(const s of invalid)assert.equal(calls4.get(s),1,s+' requested on re-probe');
   assert.equal(r4.run.requests,449);assert.equal(r4.admitted,449);assert.deepEqual(r4.blocked,[]);assert.deepEqual(r4.preExcluded,[]);
  }finally{await rm(tmp,{recursive:true,force:true});for(const o of outs){await rm(o,{recursive:true,force:true});await rm(o+'-private',{recursive:true,force:true});}}
+});
+
+test('re-acceptance: only an identical provider conflict seen on two run days is accepted',()=>{
+ const day=n=>new Date(Date.UTC(2026,10,n,21,50)).toISOString(),ev={kind:R.REACCEPT_POLICY.kinds[0],date:day(18).slice(0,10),publishedClose:6.68,providerClose:6.7},other={...ev,kind:'TAIL_CRITICAL_CLOSE_ISSUE'};
+ const prev=at=>({securityId:'x',reason:ev.kind,evidence:[{...ev,observedAt:at}]}),first=day(19),sameDay=new Date(Date.UTC(2026,10,20,8)).toISOString(),now=day(20);
+ assert.equal(R.reacceptance(prev(first),ev,now).firstObservedAt,first);
+ assert.equal(R.reacceptance(prev(sameDay),ev,now),null,'same run day is not a second observation');
+ assert.equal(R.reacceptance(prev(first),{...ev,providerClose:6.71},now),null,'a different provider close starts over');
+ assert.equal(R.reacceptance({securityId:'x',reason:ev.kind},ev,now),null,'no evidence, no acceptance');
+ assert.equal(R.reacceptance(prev(first),other,now),null,'only the two join conflicts');
+});
+
+test('chain: an overlap conflict and a jump at the join are held once with evidence, then re-accepted as a new segment without changing published prices',async()=>{
+ const b=await base(),tmp=await mkdtemp(join(tmpdir(),'eu-reaccept-')),dir=join(tmp,'discover/data/europe'),outs=[];
+ const pick=b.catalog.securities.filter(s=>s.listings[0].mic==='XETR'&&s.listings[0].discoverChart.lastDate===newest(b)).slice(0,2),[cs,js]=pick,conflict=new Set([cs.securityId]),jump=new Set([js.securityId]);
+ const run=async(opts,label)=>{const out=await mkdtemp(join(tmpdir(),'eu-reaccept-'+label+'-'));outs.push(out);return {out,r:await R.refreshPublication({delistingNoticesPath:null,root,privateDir:join(out+'-private','run'),apiKey:'test-key',sleep:async()=>{},reprobeKnownInvalid:true,...opts,out:opts.out||out})};};
+ try{
+  await cp(join(root,'discover/data/europe'),dir,{recursive:true});
+  const before=new Map(pick.map(s=>[s.securityId,b.long.get(s.securityId).points]));
+  // Run 1: both conflicts are held and their evidence is recorded.
+  const now1=nextSession(newest(b)+'T00:00:00.000Z');
+  const r1=(await run({out:dir,baselineDir:dir,now:now1,fetchImpl:transport(b.catalog,dir,{now:now1,conflict,jump})},'r1')).r;
+  const h1=new Map(r1.held.map(h=>[h.securityId,h]));
+  const [OV,JU]=R.REACCEPT_POLICY.kinds;assert.equal(h1.get(cs.securityId).reason,OV);assert.equal(h1.get(js.securityId).reason,JU);
+  const m1=JSON.parse(await readFile(join(dir,'manifest.json'),'utf8')),e1=new Map(m1.refresh.held.map(h=>[h.securityId,h.evidence]));
+  assert.deepEqual(e1.get(cs.securityId).map(e=>[e.kind,e.date,e.providerClose-e.publishedClose,e.observedAt]),[[OV,cs.listings[0].discoverChart.lastDate,1,now1]]);
+  assert.equal(e1.get(js.securityId)[0].kind,JU);assert.deepEqual(m1.refresh.reaccepted,[]);
+  // Run 2 (next run day, same provider answer): both re-accepted; old points unchanged, new closes start a new segment.
+  const b1=await R.loadBaseline(root,dir),now2=nextSession(now1);
+  const r2=(await run({out:dir,baselineDir:dir,now:now2,fetchImpl:transport(b1.catalog,dir,{now:now2,conflict,jump})},'r2')).r;
+  assert.equal(r2.failure,null);
+  const m2=JSON.parse(await readFile(join(dir,'manifest.json'),'utf8')),b2=await R.loadBaseline(root,dir);
+  assert.deepEqual(m2.refresh.reaccepted.map(x=>[x.securityId,x.kind,x.firstObservedAt]).sort(),[[cs.securityId,OV,now1],[js.securityId,JU,now1]].sort());
+  for(const s of pick){const long=b2.long.get(s.securityId),old=before.get(s.securityId);
+   assert.deepEqual(long.points.slice(0,old.length),old,'published closes are never changed');
+   assert.ok(long.points.length>old.length,'new closes appended');
+   assert.equal(long.segments.at(-1)[0][0],long.points[old.length][0],'the re-accepted closes start a new segment');
+   assert.ok(b2.catalog.securities.find(x=>x.securityId===s.securityId).listings[0].discoverChart.ranges.MAX.refresh.reacceptance[0].firstObservedAt);}
+  assert.ok(!m2.refresh.held.some(h=>pick.some(s=>s.securityId===h.securityId)),'no longer held');
+  // A revised overlap close is admitted again at once; a factor-3 jump waits for the unchanged continuity gate (safe suffix).
+  assert.ok(!r2.blocked.some(x=>x.securityId===cs.securityId),'overlap revision admitted');
+  const unsafe=['UNSAFE_DISPLAY_CONTINUITY'];assert.deepEqual(r2.blocked.filter(x=>x.securityId===js.securityId).map(x=>x.reasonCode),unsafe);
+ }finally{await rm(tmp,{recursive:true,force:true});for(const o of outs){await rm(o,{recursive:true,force:true});await rm(o+'-private',{recursive:true,force:true});}}
+});
+
+test('delisting register: official notice plus no close for five sessions; not requested, BLOCKED/DELISTED, not counted against the limit',async()=>{
+ const b=await base(),tmp=await mkdtemp(join(tmpdir(),'eu-delisted-')),outs=[];
+ const s=b.catalog.securities.find(x=>x.listings[0].mic==='XETR'&&x.listings[0].discoverChart.lastDate===newest(b)),l=s.listings[0];
+ const notices={schema:'vu-europe-delisting-notices-1',policy:{minSessionsWithoutClose:5},notices:[{securityId:s.securityId,isin:s.isin,providerSymbol:l.providerSymbol,mic:l.mic,kind:'DELISTING_OFFER',announcedAt:'x',effectiveDate:null,sources:[{publisher:'issuer',url:'https://example.org/notice'}]}]};
+ const last=l.discoverChart.lastDate,horizon=new Date(Date.parse(last)+60*86400000).toISOString().slice(0,10),after=n=>Calendar.sessions(l.mic,last,horizon).filter(x=>x.date>last)[n-1].date+'T19:00:00.000Z';
+ assert.equal(R.europeDelistings(notices,b.catalog,after(4))[0].status,'ANNOUNCED');
+ const d5=R.europeDelistings(notices,b.catalog,after(5))[0],gone=['DELISTED','NOTICE_AND_NO_CLOSE',5];assert.deepEqual([d5.status,d5.basis,d5.sessionsWithoutClose],gone);
+ assert.equal(R.europeDelistings({...notices,notices:[{...notices.notices[0],effectiveDate:last}]},b.catalog,after(1))[0].basis,'EFFECTIVE_DATE_REACHED');
+ assert.throws(()=>R.europeDelistings({...notices,notices:[{...notices.notices[0],isin:'XX0000000000'}]},b.catalog,after(1)),/EUROPE_DELISTING_NOTICE_NOT_BOUND/);
+ assert.throws(()=>R.europeDelistings({...notices,notices:[{...notices.notices[0],sources:[]}]},b.catalog,after(1)),/EUROPE_DELISTING_NOTICE_NOT_BOUND/);
+ // In a run on the effective date: not requested, published as BLOCKED/DELISTED, not counted.
+ const path=join(tmp,'notices.json');await (await import('node:fs/promises')).writeFile(path,JSON.stringify({...notices,notices:[{...notices.notices[0],effectiveDate:last}]}));
+ const now=nextSession(last+'T00:00:00.000Z'),calls=new Map(),out=await mkdtemp(join(tmpdir(),'eu-delisted-out-'));outs.push(out);
+ try{
+  const r=await R.refreshPublication({delistingNoticesPath:path,root,out,privateDir:join(out+'-private','run'),apiKey:'test-key',sleep:async()=>{},reprobeKnownInvalid:true,now,fetchImpl:transport(b.catalog,join(root,'discover/data/europe'),{now,calls})});
+  assert.equal(calls.get(l.providerSymbol),undefined,'not requested');assert.equal(r.run.requests,448);
+  const D=Isolation.DELISTED;assert.deepEqual(r.blocked.filter(x=>x.securityId===s.securityId).map(x=>[x.reasonClass,x.reasonCode]),[[D.reasonClass,D.reasonCode]]);
+  assert.equal(r.countedBlocked,r.blocked.length-1);
+  const m=JSON.parse(await readFile(join(out,'manifest.json'),'utf8')),c=JSON.parse(await readFile(join(out,'catalog.json'),'utf8'));
+  assert.deepEqual(m.refresh.delisted.map(x=>[x.securityId,x.status]),[[s.securityId,D.reasonClass]]);
+  const flag={status:'BLOCKED',...D};assert.deepEqual(c.securities.find(x=>x.securityId===s.securityId).listings[0].discoverPublication,flag);
+  assert.equal(Isolation.verify(m,c,sha).blocked.some(x=>x.reasonClass===D.reasonClass),true);
+ }finally{await rm(tmp,{recursive:true,force:true});for(const o of outs){await rm(o,{recursive:true,force:true});await rm(o+'-private',{recursive:true,force:true});}}
+});
+
+test('the committed delisting notices are bound to the published catalog',async()=>{
+ const b=await base(),n=JSON.parse(await readFile(join(root,R.DELISTING_NOTICES),'utf8'));
+ const d=R.europeDelistings(n,b.catalog,b.manifest.generatedAt);
+ assert.deepEqual(d.map(x=>x.securityId),n.notices.map(x=>x.securityId).sort());
 });

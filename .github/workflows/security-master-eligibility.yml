@@ -257,6 +257,9 @@ jobs:
             # Stammfolge (Steuerung 25.11.2026, Vertrag MS): Survivorship-Inventar zum neuen Stamm, nur der Stammabschnitt
             node scripts/quant/build-survivorship-control.mjs --master-only
             PUSH_OWNED_PATHS="$PUSH_OWNED_PATHS quant/data/product/survivorship-control-v1.json"
+            # Zertifikatsfolge (Steuerung 09.12.2026, Vertrag MS-3): Abschnitt survivorship des Zertifikats zum neuen Inventar
+            node scripts/quant/build-backtest-certification.mjs --survivorship-only
+            git add quant/data/product/backtest-certification-v1.json
           fi
           git config user.name "vision-universe-bot"
           git config user.email "actions@users.noreply.github.com"

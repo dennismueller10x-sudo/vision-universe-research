@@ -193,6 +193,11 @@ jobs:
           # Stamms; nur der Stammabschnitt wird neu gebaut (ohne R2), sonst ist quant/tests/survivorship-control nach 6 h rot.
           node scripts/quant/build-survivorship-control.mjs --master-only
           git add quant/data/product/survivorship-control-v1.json
+          # Zertifikatsfolge (Steuerung 09.12.2026, Vertrag MS-3): das Zertifikat zaehlt dasselbe Inventar im Abschnitt
+          # survivorship; ohne Nachzug ist pattern-return-basis-check auf main rot, bis die Materialisierung fertig ist
+          # (09.12.: b14d76fbe, ca. 55 min). Nur dieser Abschnitt; Gate- oder Kontrollwechsel bleiben der Materialisierung.
+          node scripts/quant/build-backtest-certification.mjs --survivorship-only
+          git add quant/data/product/backtest-certification-v1.json
           stand=$(node -e 'const s=require("./quant/data/market/security-master/summary.json");console.log(s.today+" "+s.version)')
           git commit -q -m "Security Master + Firmennamen: Stand ${stand} (woechentliche Aktualisierung)"
           scripts/ci/push-with-retry.sh "${GITHUB_REF_NAME}"
