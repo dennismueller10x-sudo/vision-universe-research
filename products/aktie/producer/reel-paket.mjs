@@ -12,7 +12,7 @@ import { readFileSync, writeFileSync, readdirSync, existsSync, mkdirSync } from 
 import { join, dirname } from "node:path";
 import { tmpdir } from "node:os";
 import { fileURLToPath } from "node:url";
-import { bundle, pruefe } from "./reel-fakten.mjs";
+import { bundle, pruefe, neuesterBericht } from "./reel-fakten.mjs";
 import { gruppen } from "./reel-klassen.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..", "..", "..");
@@ -81,17 +81,17 @@ export async function paket(t, { cache = join(tmpdir(), "vu-sec-submissions") } 
   return { ticker: t, firma: (sub && sub.name) || (d && d.companyName), cik: cik || null, frueherNamen: ((sub && sub.formerNames) || []).slice(0, 3).map((x) => x.name),
     tickerBeiSec: (sub && sub.tickers) || [], boerse: (sub && sub.exchanges) || [], stand: c.stand, datenstand: c.datenstand || null,
     gattungen: g ? { haupt: g.haupt, kopien: g.kopien } : null,
-    meldungenSeitDatenstand: sub ? meldungen(sub, seit) : null, kennzahlen: kennzahlen(b), pruefung: pruefe(c, b), inhalt: c };
+    neuesterBericht: neuesterBericht(b, new Date().toISOString().slice(0, 10)), meldungenSeitDatenstand: sub ? meldungen(sub, seit) : null, kennzahlen: kennzahlen(b), pruefung: pruefe(c, b), inhalt: c };
 }
 
 const md = (p) => {
   const z = (v) => typeof v === "number" ? (Math.abs(v) >= 1e9 ? (v / 1e9).toFixed(2) + " Mrd." : (v / 1e6).toFixed(1) + " Mio.") : "–";
   const L = ["# " + p.ticker + " – " + (p.firma || "") + " (CIK " + p.cik + ")", "Datei: stand " + p.stand + ", datenstand " + (p.datenstand || "fehlt") +
     (p.gattungen ? "; Gattungen: Haupt " + p.gattungen.haupt + ", Kopien " + p.gattungen.kopien.join(", ") + " (nur die Hauptdatei schreiben, dann reel-klassen.mjs --sync)" : ""),
-    "SEC: Ticker " + p.tickerBeiSec.join(", ") + " · Börse " + p.boerse.join(", ") + (p.frueherNamen.length ? " · früher: " + p.frueherNamen.join("; ") : ""), "", "## Meldungen seit dem Datenstand"];
+    (p.neuesterBericht ? "**Neuer datenstand: " + p.neuesterBericht.ende + "** (" + p.neuesterBericht.form + ", eingereicht " + p.neuesterBericht.eingereicht + "); Zahlen dieses Zeitraums verwenden, nicht eines älteren Quartals.\n" : "") + "SEC: Ticker " + p.tickerBeiSec.join(", ") + " · Börse " + p.boerse.join(", ") + (p.frueherNamen.length ? " · früher: " + p.frueherNamen.join("; ") : ""), "", "## Meldungen seit dem Datenstand"];
   if (!p.meldungenSeitDatenstand) L.push("(SEC-Liste nicht abrufbar)");
   else if (!p.meldungenSeitDatenstand.length) L.push("keine");
-  for (const m of p.meldungenSeitDatenstand || []) L.push("- " + (m.wesentlich ? "**WESENTLICH** " : "") + m.datum + " " + m.form + (m.periode ? " (Periode " + m.periode + ")" : "") + (m.items.length ? " – " + m.items.join("; ") : "") + " – " + m.url);
+  for (const m of p.meldungenSeitDatenstand || []) L.push("- " + (m.wesentlich ? "**WESENTLICH** " : "") + m.datum + " " + m.form + (m.periode ? " (Periode " + m.periode + ")" : "") + (m.items.length ? " – " + m.items.join("; ") : "") + (m.items.some((x) => x.startsWith("5.02")) ? " – LESEN: Wechsel an der Spitze? (Chef/Finanzchef gehört in den Text)" : "") + " – " + m.url);
   L.push("", "## SEC-Kennzahlen (USD)");
   for (const [m, rows] of Object.entries((p.kennzahlen && p.kennzahlen.jahr) || {})) L.push("- " + m + " Jahr: " + rows.map((r) => "GJ" + r.gj + " (bis " + r.ende + ") " + z(r.wert)).join(" · "));
   for (const [m, rows] of Object.entries((p.kennzahlen && p.kennzahlen.quartale) || {})) L.push("- " + m + " Quartale: " + rows.map((r) => r.gj + r.q + " (bis " + r.ende + ") " + z(r.wert)).join(" · "));

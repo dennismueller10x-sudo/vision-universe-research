@@ -1,23 +1,57 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "BOH",
-  "stand": "2026-12-06",
+  "stand": "2026-12-09",
   "hook": "Eine Bank, deren ganzes Geschäft auf ein paar *Inseln* passt.",
-  "satz": "Bank of Hawaii ist seit 1897 eine Regionalbank für Privatkunden, Firmen und Behörden auf Hawaii und im westlichen Pazifik, mit 51 Filialen.",
+  "satz": "Bank of Hawaii ist seit 1897 eine Regionalbank für Privatkunden, Firmen und Behörden auf Hawaii und im westlichen Pazifik, mit 52 Filialen.",
   "karte": "Hausbank von Hawaii",
   "bausteine": [
-    { "icon": "bank", "name": "Kredite" },
-    { "icon": "wallet", "name": "Einlagen" },
-    { "icon": "chart", "name": "Vermögen" }
+    {
+      "icon": "bank",
+      "name": "Kredite"
+    },
+    {
+      "icon": "wallet",
+      "name": "Einlagen"
+    },
+    {
+      "icon": "chart",
+      "name": "Vermögen"
+    }
   ],
   "geldquellen": {
     "gj": 2025,
     "items": [
-      { "name": "Zinsgeschäft", "icon": "bank", "anteil": 73, "text": "Zinsen aus Krediten und Wertpapieren minus Zinsen für Einlagen: 537,5 Mio. $." },
-      { "name": "Dienstleistungsgebühren", "icon": "card", "anteil": 8, "text": "Gebühren für Karten, Zahlungsverkehr und andere Bankdienste: 56,3 Mio. $." },
-      { "name": "Treuhand und Vermögen", "icon": "chart", "anteil": 7, "text": "Verwaltung von Vermögen und Treuhandkonten für Kunden: 49,3 Mio. $." },
-      { "name": "Kontogebühren", "icon": "wallet", "anteil": 5, "text": "Gebühren für Girokonten und andere Einlagenkonten: 33,6 Mio. $." },
-      { "name": "Sonstiges", "icon": "dots", "anteil": 9, "text": "Unter anderem Lebensversicherungen, Hypothekengeschäft. Ohne den Verlust aus Wertpapierverkäufen (23,4 Mio. $)." }
+      {
+        "name": "Zinsgeschäft",
+        "icon": "bank",
+        "anteil": 73,
+        "text": "Zinsen aus Krediten und Wertpapieren minus Zinsen für Einlagen: 537,5 Mio. $."
+      },
+      {
+        "name": "Dienstleistungsgebühren",
+        "icon": "card",
+        "anteil": 8,
+        "text": "Gebühren für Karten, Zahlungsverkehr und andere Bankdienste: 56,3 Mio. $."
+      },
+      {
+        "name": "Treuhand und Vermögen",
+        "icon": "chart",
+        "anteil": 7,
+        "text": "Verwaltung von Vermögen und Treuhandkonten für Kunden: 49,3 Mio. $."
+      },
+      {
+        "name": "Kontogebühren",
+        "icon": "wallet",
+        "anteil": 5,
+        "text": "Gebühren für Girokonten und andere Einlagenkonten: 33,6 Mio. $."
+      },
+      {
+        "name": "Sonstiges",
+        "icon": "dots",
+        "anteil": 9,
+        "text": "Unter anderem Lebensversicherungen, Hypothekengeschäft. Ohne den Verlust aus Wertpapierverkäufen (23,4 Mio. $)."
+      }
     ]
   },
   "schaetzfrage": {
@@ -27,24 +61,76 @@
     "text": "537,5 Mio. $ Zinsüberschuss standen 2025 rund 202 Mio. $ Gebühren und sonstigen Erträgen gegenüber (vor Wertpapierverlusten)."
   },
   "staerken": [
-    { "icon": "pin", "titel": "Fest verwurzelt", "kurz": "Seit 1897 auf Hawaii.", "text": "Die Bank ist seit über 125 Jahren auf den Inseln tätig und betreut Privatkunden, Firmen und Behörden mit 51 Filialen." },
-    { "icon": "wallet", "titel": "Großer Einlagenstock", "kurz": "21,2 Mrd. $ Einlagen.", "text": "Den 14,1 Mrd. $ Krediten standen Ende 2025 Einlagen von 21,2 Mrd. $ gegenüber. Die Bank finanziert sich damit vor allem über Kundengeld." },
-    { "icon": "up", "titel": "Gewinn gestiegen", "kurz": "Plus 37,3 % im Jahr 2025.", "text": "Der Jahresgewinn stieg 2025 auf 205,9 Mio. $. Die Zinsmarge verbesserte sich im vierten Quartal das siebte Mal in Folge auf 2,61 %." }
+    {
+      "icon": "pin",
+      "titel": "Fest verwurzelt",
+      "kurz": "Seit 1897 auf Hawaii.",
+      "text": "Die Bank ist seit über 125 Jahren auf den Inseln tätig und betreut Privatkunden, Firmen und Behörden mit 52 Filialen."
+    },
+    {
+      "icon": "wallet",
+      "titel": "Großer Einlagenstock",
+      "kurz": "21,2 Mrd. $ Einlagen.",
+      "text": "Den 14,1 Mrd. $ Krediten standen Ende 2025 Einlagen von 21,2 Mrd. $ gegenüber. Die Bank finanziert sich damit vor allem über Kundengeld."
+    },
+    {
+      "icon": "up",
+      "titel": "Gewinn gestiegen",
+      "kurz": "Plus 37,3 % im Jahr 2025.",
+      "text": "Der Jahresgewinn stieg 2025 auf 205,9 Mio. $. In den ersten neun Monaten 2026 verdiente die Bank 185,5 Mio. $ nach 145,0 Mio. $ im Vorjahreszeitraum."
+    }
   ],
   "risiken": [
-    { "icon": "pin", "titel": "Eine Region", "kurz": "Fast alles hängt an Hawaii.", "text": "Kredite und Einlagen stammen überwiegend von den Inseln. Schwächelt Hawaiis Wirtschaft, etwa der Tourismus, trifft das die Bank direkt." },
-    { "icon": "bolt", "titel": "Naturkatastrophen", "kurz": "Stürme, Brände, Vulkane.", "text": "Wirbelstürme, Waldbrände oder Vulkanausbrüche können Häuser und Betriebe zerstören, die als Sicherheit für Kredite dienen." },
-    { "icon": "pct", "titel": "Abhängig von Zinsen", "kurz": "Rund drei Viertel aus Zinsen.", "text": "Steigen die Zinsen für Einlagen schneller als für Kredite, schrumpft der wichtigste Ertrag. Die Zinsmarge war mit 2,61 % zuletzt eher schmal." }
+    {
+      "icon": "pin",
+      "titel": "Eine Region",
+      "kurz": "Fast alles hängt an Hawaii.",
+      "text": "Schwächelt Hawaiis Wirtschaft, etwa der Tourismus, trifft das die Bank direkt. Im dritten Quartal 2026 stiegen notleidende Aktiva auf 43,4 Mio. $."
+    },
+    {
+      "icon": "bolt",
+      "titel": "Naturkatastrophen",
+      "kurz": "Stürme, Brände, Vulkane.",
+      "text": "Wirbelstürme, Waldbrände oder Vulkanausbrüche können Häuser und Betriebe zerstören, die als Sicherheit für Kredite dienen."
+    },
+    {
+      "icon": "pct",
+      "titel": "Abhängig von Zinsen",
+      "kurz": "Rund drei Viertel aus Zinsen.",
+      "text": "Steigen die Zinsen für Einlagen schneller als für Kredite, schrumpft der wichtigste Ertrag. Die Zinsmarge lag im dritten Quartal 2026 bei 2,82 %."
+    }
   ],
   "quiz": {
     "frage": "In welchem Jahr wurde die Bank of Hawaii gegründet?",
-    "optionen": ["1897", "1959", "1985"],
+    "optionen": [
+      "1897",
+      "1959",
+      "1985"
+    ],
     "richtig": 0,
     "text": "1897, also gut 60 Jahre bevor Hawaii 1959 Bundesstaat der USA wurde."
   },
   "belege": [
-    { "titel": "Bank of Hawaii: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung, SEC 8-K)", "url": "https://www.sec.gov/Archives/edgar/data/46195/000004619526000004/ex991earningsrelease123125.htm", "abgerufen": "2026-12-06" },
-    { "titel": "Bank of Hawai‘i Corporation Fourth Quarter 2025 and Full Year 2025 Financial Results (Investor Relations)", "url": "https://ir.boh.com/news-releases/news-release-details/bank-hawaii-corporation-fourth-quarter-2025-and-full-year-2025", "abgerufen": "2026-12-06" },
-    { "titel": "Bank of Hawaii (BOH) Q4 2025 Earnings Transcript", "url": "https://www.aol.com/articles/bank-hawaii-boh-q4-2025-193007657.html", "abgerufen": "2026-12-06" }
-  ]
+    {
+      "titel": "Bank of Hawaii: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung, SEC 8-K)",
+      "url": "https://www.sec.gov/Archives/edgar/data/46195/000004619526000004/ex991earningsrelease123125.htm",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "Bank of Hawai‘i Corporation Fourth Quarter 2025 and Full Year 2025 Financial Results (Investor Relations)",
+      "url": "https://ir.boh.com/news-releases/news-release-details/bank-hawaii-corporation-fourth-quarter-2025-and-full-year-2025",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "Bank of Hawaii (BOH) Q4 2025 Earnings Transcript",
+      "url": "https://www.aol.com/articles/bank-hawaii-boh-q4-2025-193007657.html",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "Bank of Hawaii: Ergebnisse drittes Quartal 2026 (Form 8-K, Anlage 99.1)",
+      "url": "https://www.sec.gov/Archives/edgar/data/46195/000004619526000062/ex991earningsrelease093026.htm",
+      "abgerufen": "2026-12-09"
+    }
+  ],
+  "datenstand": "2026-09-30"
 }

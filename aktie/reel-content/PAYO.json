@@ -1,23 +1,57 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "PAYO",
-  "stand": "2026-12-06",
+  "stand": "2026-12-09",
   "hook": "Die Bank für Online-Händler, die ein Drittel in *China* verdient.",
   "satz": "Ein Zahlungsdienst, über den kleine Firmen und Online-Händler weltweit Geld empfangen, umtauschen, verschicken und ausgeben.",
   "karte": "Zahlungsdienst für Grenzgeschäft",
   "bausteine": [
-    { "icon": "globe", "name": "Zahlungen" },
-    { "icon": "card", "name": "Karten" },
-    { "icon": "bank", "name": "Kundengelder" }
+    {
+      "icon": "globe",
+      "name": "Zahlungen"
+    },
+    {
+      "icon": "card",
+      "name": "Karten"
+    },
+    {
+      "icon": "bank",
+      "name": "Kundengelder"
+    }
   ],
   "geldquellen": {
     "gj": 2025,
     "items": [
-      { "name": "Marktplatz-Händler", "icon": "store", "anteil": 45, "text": "Händler auf Online-Marktplätzen lassen sich ihre Erlöse über Payoneer auszahlen. 469 Mio. $." },
-      { "name": "B2B-Firmen", "icon": "users", "anteil": 23, "text": "Kleine Firmen bezahlen Lieferanten und Dienstleister im Ausland. 237 Mio. $." },
-      { "name": "Zinsen auf Kundengeld", "icon": "pct", "anteil": 22, "text": "Payoneer legt die Guthaben der Kunden an und behält die Zinsen. 231,6 Mio. $." },
-      { "name": "Checkout", "icon": "cart", "anteil": 3, "text": "Online-Bezahlung für Händler mit eigenem Shop. 35 Mio. $." },
-      { "name": "Sonstiges", "icon": "dots", "anteil": 8, "text": "Unter anderem Großkunden und Vorschüsse an Händler (7,7 Mio. $)." }
+      {
+        "name": "Marktplatz-Händler",
+        "icon": "store",
+        "anteil": 45,
+        "text": "Händler auf Online-Marktplätzen lassen sich ihre Erlöse über Payoneer auszahlen. 469 Mio. $."
+      },
+      {
+        "name": "B2B-Firmen",
+        "icon": "users",
+        "anteil": 23,
+        "text": "Kleine Firmen bezahlen Lieferanten und Dienstleister im Ausland. 237 Mio. $."
+      },
+      {
+        "name": "Zinsen auf Kundengeld",
+        "icon": "pct",
+        "anteil": 22,
+        "text": "Payoneer legt die Guthaben der Kunden an und behält die Zinsen. 231,6 Mio. $."
+      },
+      {
+        "name": "Checkout",
+        "icon": "cart",
+        "anteil": 3,
+        "text": "Online-Bezahlung für Händler mit eigenem Shop. 35 Mio. $."
+      },
+      {
+        "name": "Sonstiges",
+        "icon": "dots",
+        "anteil": 8,
+        "text": "Unter anderem Großkunden und Vorschüsse an Händler (7,7 Mio. $)."
+      }
     ]
   },
   "schaetzfrage": {
@@ -27,24 +61,76 @@
     "text": "354,1 von 1.052,8 Mio. $ Umsatz kamen 2025 aus dem Großraum China, rund 34 %. Nordamerika: 101,5 Mio. $."
   },
   "staerken": [
-    { "icon": "chart", "titel": "Großes Zahlungsvolumen", "kurz": "87,5 Mrd. $ flossen 2025 durchs Netz.", "text": "Das Volumen stieg 2025 um 9 %. Je mehr Geld durch das Netz fließt, desto mehr Gebühren fallen an." },
-    { "icon": "users", "titel": "Wachstum mit Firmenkunden", "kurz": "B2B-Umsatz plus 28 %.", "text": "Der Umsatz mit kleinen Firmen, die Rechnungen ins Ausland bezahlen, stieg 2025 auf 237 Mio. $ und wuchs damit schneller als das Händlergeschäft." },
-    { "icon": "globe", "titel": "Weltweit aufgestellt", "kurz": "Umsatz auf allen Kontinenten.", "text": "Der Umsatz verteilt sich auf China, Europa mit Nahost und Afrika, Asien-Pazifik, Lateinamerika und Nordamerika." }
+    {
+      "icon": "chart",
+      "titel": "Großes Zahlungsvolumen",
+      "kurz": "87,5 Mrd. $ flossen 2025 durchs Netz.",
+      "text": "Das Volumen stieg 2025 um 9 %. Im dritten Quartal 2026 waren es 25,3 Mrd. $, 13 % mehr als im Vorjahr."
+    },
+    {
+      "icon": "users",
+      "titel": "Wachstum mit Firmenkunden",
+      "kurz": "B2B-Umsatz plus 28 %.",
+      "text": "Der Umsatz mit kleinen Firmen, die Rechnungen ins Ausland bezahlen, stieg 2025 auf 237 Mio. $ und wuchs damit schneller als das Händlergeschäft."
+    },
+    {
+      "icon": "globe",
+      "titel": "Weltweit aufgestellt",
+      "kurz": "Umsatz auf allen Kontinenten.",
+      "text": "Der Umsatz verteilt sich auf China, Europa mit Nahost und Afrika, Asien-Pazifik, Lateinamerika und Nordamerika."
+    }
   ],
   "risiken": [
-    { "icon": "pct", "titel": "Abhängig von Zinsen", "kurz": "Zinserträge fielen 2025 um 10 %.", "text": "Gut ein Fünftel des Umsatzes sind Zinsen auf 7,9 Mrd. $ Kundengeld. Sinken die Leitzinsen, schrumpft dieser Teil." },
-    { "icon": "globe", "titel": "Handelspolitik", "kurz": "Zölle bremsen grenzüberschreitenden Handel.", "text": "Ein Drittel des Umsatzes kommt aus dem Großraum China. Das Unternehmen nannte Zölle als Belastung für die Kartenausgaben seiner Kunden." },
-    { "icon": "store", "titel": "Abhängig von Marktplätzen", "kurz": "Größter Kundenkreis sind Plattform-Händler.", "text": "45 % des Umsatzes kommen von Händlern auf Online-Marktplätzen. Ändern die Plattformen ihre Auszahlungswege, trifft das Payoneer." }
+    {
+      "icon": "pct",
+      "titel": "Abhängig von Zinsen",
+      "kurz": "Zinserträge fielen 2025 um 10 %.",
+      "text": "Gut ein Fünftel des Umsatzes sind Zinsen auf 7,9 Mrd. $ Kundengeld. Sinken die Leitzinsen, schrumpft dieser Teil."
+    },
+    {
+      "icon": "globe",
+      "titel": "Übernahme durch Nuvei",
+      "kurz": "Fusion soll Mitte 2027 abgeschlossen sein.",
+      "text": "Im Juni 2026 einigte sich Payoneer auf eine Fusion mit Nuvei. Die Aktionäre stimmten am 14.9.2026 zu; Behördengenehmigungen stehen noch aus."
+    },
+    {
+      "icon": "store",
+      "titel": "Abhängig von Marktplätzen",
+      "kurz": "Größter Kundenkreis sind Plattform-Händler.",
+      "text": "45 % des Umsatzes kommen von Händlern auf Online-Marktplätzen. Ändern die Plattformen ihre Auszahlungswege, trifft das Payoneer."
+    }
   ],
   "quiz": {
     "frage": "Wie viel Geld floss 2025 über Payoneer?",
-    "optionen": ["8,8 Mrd. $", "87,5 Mrd. $", "875 Mrd. $"],
+    "optionen": [
+      "8,8 Mrd. $",
+      "87,5 Mrd. $",
+      "875 Mrd. $"
+    ],
     "richtig": 1,
     "text": "87,5 Mrd. $ Volumen. Davon blieben gut 1,05 Mrd. $ als Umsatz bei Payoneer, also rund 1,2 %."
   },
   "belege": [
-    { "titel": "Payoneer Reports Fourth Quarter and Full Year 2025 Financial Results (Pressemitteilung)", "url": "https://www.payoneer.com/press/payoneer-reports-fourth-quarter-and-full-year-2025-financial-results", "abgerufen": "2026-12-06" },
-    { "titel": "Payoneer: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Investor Relations)", "url": "https://investor.payoneer.com/news-releases/news-release-details/payoneer-reports-fourth-quarter-and-full-year-2025-financial", "abgerufen": "2026-12-06" },
-    { "titel": "Payoneer (PAYO) Q4 2025 Earnings Call Transcript", "url": "https://www.aol.com/articles/payoneer-payo-q4-2025-earnings-205738536.html", "abgerufen": "2026-12-06" }
-  ]
+    {
+      "titel": "Payoneer Reports Fourth Quarter and Full Year 2025 Financial Results (Pressemitteilung)",
+      "url": "https://www.payoneer.com/press/payoneer-reports-fourth-quarter-and-full-year-2025-financial-results",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "Payoneer: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Investor Relations)",
+      "url": "https://investor.payoneer.com/news-releases/news-release-details/payoneer-reports-fourth-quarter-and-full-year-2025-financial",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "Payoneer (PAYO) Q4 2025 Earnings Call Transcript",
+      "url": "https://www.aol.com/articles/payoneer-payo-q4-2025-earnings-205738536.html",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "Payoneer: Ergebnisse drittes Quartal 2026 (Form 8-K, Anlage 99.1)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1845815/000110465926123062/payo-ex99d1.htm",
+      "abgerufen": "2026-12-09"
+    }
+  ],
+  "datenstand": "2026-09-30"
 }

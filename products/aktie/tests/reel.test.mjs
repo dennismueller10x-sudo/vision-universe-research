@@ -175,6 +175,10 @@ test("RL-10 Faktenprüfung: Beträge, Datenstand, Geldquellen-Anteile und Margen
   assert.deepEqual(ok.offen, ["geldquellen.items.0.text: 600 Mio. $", "staerken.0.text: 123 Mio. $"], "400 Mio. $ = Bruttogewinn, 750 Mio. $ = drei Quartale, 1,0 Mrd. $ = Jahr");
   const falsch = pruefe({ ...c, datenstand: "2026-08-15", schaetzfrage: { ...c.schaetzfrage, antwort: 55 }, geldquellen: { ...c.geldquellen, items: [{ anteil: 70, text: "" }, { anteil: 40, text: "" }] } }, b);
   assert.equal(falsch.fehler.length, 3, falsch.fehler.join("; "));
+  /* Geschrieben am 01.12.2026, aber nur auf Q2, obwohl Q3 seit dem 10.11. eingereicht war (Pilot 09.12.2026, ACHR). */
+  const b2 = { ...b, quarterly: { revenue: b.quarterly.revenue.map((r, i) => [...r.slice(0, 4), i < 2 ? "2026-08-10" : "2026-11-10", ...r.slice(5)]) } };
+  assert.match(pruefe({ ...c, stand: "2026-12-01", datenstand: "2026-06-30" }, b2).fehler.join(), /älter als der jüngste Bericht/);
+  assert.deepEqual(pruefe({ ...c, stand: "2026-11-11", datenstand: "2026-06-30" }, b2).fehler, [], "Bericht erst einen Tag alt");
   const alle = readdirSync(DIR).filter((f) => f.endsWith(".json") && f !== "index.json").map((f) => pruefeTicker(f.slice(0, -5))).filter((r) => r.fehler.length);
   assert.deepEqual(alle.map((r) => r.ticker + ": " + r.fehler.join("; ")), []);
 });

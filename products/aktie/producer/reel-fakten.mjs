@@ -53,6 +53,18 @@ export function periodenEnden(b) {
   return [...s].sort();
 }
 
+/* Jüngster Bericht (Periodenende), der spätestens zwei Tage vor `bis` eingereicht war. */
+export function neuesterBericht(b, bis) {
+  if (!b || !bis) return null;
+  const grenze = new Date(Date.parse(bis) - 2 * 864e5).toISOString().slice(0, 10);
+  let best = null;
+  for (const art of ["quarterly", "annual"]) for (const m of ["revenue", "net_income"]) for (const r of ((b[art] || {})[m]) || []) {
+    if (!Array.isArray(r) || typeof r[2] !== "string" || typeof r[4] !== "string" || r[4] > grenze) continue;
+    if (!best || r[2] > best.ende) best = { ende: r[2], eingereicht: r[4], form: r[1] === "FY" ? "10-K" : "10-Q" };
+  }
+  return best;
+}
+
 const jahrWert = (b, m, fy) => { const r = ((b && b.annual && b.annual[m]) || []).find((x) => x[0] === fy && x[1] === "FY"); return r ? r[3] : null; };
 
 /* Dollarbeträge im Text: „193,7 Mrd. $“, „1.234 Mio. $“. Liefert Wert und die angegebene Genauigkeit. */
@@ -89,6 +101,10 @@ export function pruefe(c, b) {
     if (c.datenstand > letzt && tage(c.datenstand, letzt) > 4) { /* jünger als die SEC-Daten: Bündel kann einen Tag zurückliegen, nicht prüfbar */ }
     else if (!enden.some((e) => tage(e, c.datenstand) <= 4)) fehler.push("datenstand " + c.datenstand + " ist kein Periodenende eines Berichts der Firma (jüngste: " + enden.slice(-3).join(", ") + ")");
   }
+  /* Wer eine Datei schreibt (stand), schreibt sie auf den jüngsten Bericht, der an diesem Tag eingereicht war (Pilot 09.12.2026:
+     ACHR blieb auf Q2, obwohl Q2 und Q3 am selben Tag kamen). Gnade 2 Tage für die Nachlieferung der SEC-Daten. */
+  const neu = neuesterBericht(b, c.stand);
+  if (neu && c.datenstand && c.datenstand < neu.ende && tage(neu.ende, c.datenstand) > 4) fehler.push("datenstand " + c.datenstand + " ist älter als der jüngste Bericht zum Stand " + c.stand + ": " + neu.form + " bis " + neu.ende + " (eingereicht " + neu.eingereicht + ")");
   /* Geldquellen: Anteile ~100 %, Beträge des Geschäftsjahrs passen zum Konzernumsatz. */
   const gq = c.geldquellen;
   if (gq && Array.isArray(gq.items) && gq.items.length) {
