@@ -32,6 +32,7 @@ test("XC-3 watch: fragt nur ausserhalb der Hauptsitzung, endet mit dem Knoten", 
   const urls = [], t = uhrwerk(); let gesehen = null, alive = true;
   const stop = XQ.watch("nvda", (v) => { gesehen = v; }, { calendar, timers: t, now: () => NACHT, reference: () => 130.87,
     isAlive: () => alive, fetchImpl: async (u) => { urls.push(u); return antwort([item()]); } });
+  t.q.shift()();
   await takt(); await takt(); await takt();
   assert.deepEqual(urls, ["https://live.visionuniverse.de/quote?symbols=NVDA"]);
   assert.equal(gesehen.label, "Nachthandel");
@@ -39,7 +40,9 @@ test("XC-3 watch: fragt nur ausserhalb der Hauptsitzung, endet mit dem Knoten", 
   assert.equal(urls.length, 1);
   stop();
   const u2 = [];
-  XQ.watch("NVDA", () => {}, { calendar, timers: uhrwerk(), now: () => MITTAG, fetchImpl: async (u) => { u2.push(u); return antwort([]); } });
+  const t2 = uhrwerk();
+  XQ.watch("NVDA", () => {}, { calendar, timers: t2, now: () => MITTAG, fetchImpl: async (u) => { u2.push(u); return antwort([]); } });
+  t2.q.shift()();
   await takt();
   assert.equal(u2.length, 0);
 });
@@ -55,4 +58,16 @@ test("XC-4 ohne freigegebene Herkunft (Vorschau, lokale QA) kein Abruf; Standard
   } finally { globalThis.fetch = altFetch; }
   const quelle = require("node:fs").readFileSync(new URL("../extended-quote.js", import.meta.url), "utf8");
   assert.doesNotMatch(quelle, /\{\s*setTimeout:\s*setTimeout\s*,/, "setTimeout nicht ungebunden weiterreichen (WebKit)");
+});
+
+test("XC-5 erster Takt nach dem Aufbau: ein Kopf, der beim Aufruf noch nicht im Dokument haengt, beendet den Takt nicht", async () => {
+  const urls = [], t = uhrwerk(); let alive = false, gesehen = null;
+  XQ.watch("NVDA", (v) => { gesehen = v; }, { calendar, timers: t, now: () => NACHT, reference: () => 130.87,
+    isAlive: () => alive, fetchImpl: async (u) => { urls.push(u); return antwort([item()]); } });
+  assert.equal(urls.length, 0, "kein Abruf mitten im Aufbau");
+  alive = true;
+  t.q.shift()();
+  await takt(); await takt(); await takt();
+  assert.equal(urls.length, 1);
+  assert.equal(gesehen.label, "Nachthandel");
 });

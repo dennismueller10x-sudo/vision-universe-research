@@ -114,7 +114,9 @@
         .then(plane, plane);
     }
     function stop() { aus = true; if (timer) timers.clearTimeout(timer); }
-    runde();
+    /* Erster Takt erst nach dem laufenden Aufbau: der Kopf haengt beim Aufruf oft noch nicht im Dokument
+       (isAlive waere falsch und der Takt endete, bevor er beginnt; Steuerung 09.12.2026). */
+    timer = timers.setTimeout(runde, 0);
     return stop;
   }
 
