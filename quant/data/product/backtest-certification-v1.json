@@ -1,7 +1,7 @@
 {
  "schemaVersion": "backtest-certification-1.0.0",
- "generatedAt": "2026-12-08T12:36:40.044Z",
- "asOf": "2026-12-08",
+ "generatedAt": "2026-12-09T00:57:12.352Z",
+ "asOf": "2026-12-09",
  "methodology": "backtest-certification-1.1.0",
  "kinds": [
   {
@@ -253,7 +253,7 @@
        "label": "Stichprobe",
        "category": "QUALITY",
        "state": "PASS",
-       "value": "87091 Fälle mit 6-Monats-Ergebnis aus 4867 Titeln",
+       "value": "87092 Fälle mit 6-Monats-Ergebnis aus 4867 Titeln",
        "required": null,
        "reason": null
       },
@@ -334,7 +334,7 @@
        "label": "Unabhängigkeit der Fälle",
        "category": "QUALITY",
        "state": "PASS",
-       "value": "1847 Wochen, 142 Quartale, effektiv ≈ 21001 unabhängige Fälle",
+       "value": "1847 Wochen, 142 Quartale, effektiv ≈ 21002 unabhängige Fälle",
        "required": null,
        "reason": null
       },
@@ -393,7 +393,7 @@
       }
      ],
      "sample": {
-      "n": 87091,
+      "n": 87092,
       "titles": 4867
      },
      "independence": {
@@ -401,7 +401,7 @@
       "uniquePeriods": 1847,
       "independentClusters": 142,
       "clusterUnit": "Quartal",
-      "effectiveN": 21001,
+      "effectiveN": 21002,
       "designEffect": 4.15
      },
      "returnType": "TOTAL_RETURN",
@@ -522,7 +522,7 @@
        "label": "Unabhängigkeit der Fälle",
        "category": "QUALITY",
        "state": "PASS",
-       "value": "1848 Wochen, 142 Quartale, effektiv ≈ 25336 unabhängige Fälle",
+       "value": "1848 Wochen, 142 Quartale, effektiv ≈ 25291 unabhängige Fälle",
        "required": null,
        "reason": null
       },
@@ -610,17 +610,17 @@
       "uniquePeriods": 1848,
       "independentClusters": 142,
       "clusterUnit": "Quartal",
-      "effectiveN": 25336,
+      "effectiveN": 25291,
       "designEffect": 3.43
      },
      "returnType": "TOTAL_RETURN",
      "baseRate": {
-      "positiveShare": 0.5679,
-      "base": 0.571,
+      "positiveShare": 0.5678,
+      "base": 0.5709,
       "delta": -0.0031,
       "ci": [
        -0.0088,
-       0.0027
+       0.0026
       ]
      }
     },
@@ -731,7 +731,7 @@
        "label": "Unabhängigkeit der Fälle",
        "category": "QUALITY",
        "state": "PASS",
-       "value": "1847 Wochen, 142 Quartale, effektiv ≈ 28051 unabhängige Fälle",
+       "value": "1847 Wochen, 142 Quartale, effektiv ≈ 28042 unabhängige Fälle",
        "required": null,
        "reason": null
       },
@@ -805,7 +805,7 @@
       "uniquePeriods": 1847,
       "independentClusters": 142,
       "clusterUnit": "Quartal",
-      "effectiveN": 28051,
+      "effectiveN": 28042,
       "designEffect": 3.01
      },
      "returnType": "TOTAL_RETURN",
@@ -926,7 +926,7 @@
        "label": "Unabhängigkeit der Fälle",
        "category": "QUALITY",
        "state": "PASS",
-       "value": "1846 Wochen, 142 Quartale, effektiv ≈ 27541 unabhängige Fälle",
+       "value": "1846 Wochen, 142 Quartale, effektiv ≈ 27534 unabhängige Fälle",
        "required": null,
        "reason": null
       },
@@ -1021,7 +1021,7 @@
       "uniquePeriods": 1846,
       "independentClusters": 142,
       "clusterUnit": "Quartal",
-      "effectiveN": 27541,
+      "effectiveN": 27534,
       "designEffect": 3.05
      },
      "returnType": "TOTAL_RETURN",
@@ -1142,7 +1142,7 @@
        "label": "Unabhängigkeit der Fälle",
        "category": "QUALITY",
        "state": "PASS",
-       "value": "1841 Wochen, 142 Quartale, effektiv ≈ 11722 unabhängige Fälle",
+       "value": "1841 Wochen, 142 Quartale, effektiv ≈ 11714 unabhängige Fälle",
        "required": null,
        "reason": null
       },
@@ -1169,7 +1169,7 @@
        "label": "Vorteil gegenüber der Base Rate im Testzeitraum",
        "category": "QUALITY",
        "state": "FAIL",
-       "value": "Δ 0.0132",
+       "value": "Δ 0.0133",
        "required": null,
        "reason": "EDGE_NOT_CONFIRMED_OUT_OF_SAMPLE"
       }
@@ -1217,7 +1217,7 @@
        "id": "edgeOutOfSample",
        "category": "QUALITY",
        "reason": "EDGE_NOT_CONFIRMED_OUT_OF_SAMPLE",
-       "value": "Δ 0.0132",
+       "value": "Δ 0.0133",
        "required": null
       }
      ],
@@ -1230,24 +1230,24 @@
       "uniquePeriods": 1841,
       "independentClusters": 142,
       "clusterUnit": "Quartal",
-      "effectiveN": 11722,
+      "effectiveN": 11714,
       "designEffect": 4.71
      },
      "returnType": "TOTAL_RETURN",
      "baseRate": {
       "positiveShare": 0.5816,
-      "base": 0.5684,
-      "delta": 0.0132,
+      "base": 0.5683,
+      "delta": 0.0133,
       "ci": [
        0.0048,
-       0.0216
+       0.0217
       ]
      }
     }
    ],
    "source": {
     "asOf": "2026-12-11",
-    "generatedAt": "2026-12-08T12:34:03.361Z",
+    "generatedAt": "2026-12-09T00:53:59.649Z",
     "returnType": "TOTAL_RETURN",
     "studySchemaVersion": "signal-backtest-study-2.0.0",
     "studyEngineVersion": "signal-backtest-2.0.0",
@@ -1333,7 +1333,7 @@
      "label": "Stände unverändert (contentHash)",
      "category": "HARD",
      "state": "PASS",
-     "value": "49 von 49 geprüft",
+     "value": "50 von 50 geprüft",
      "required": null,
      "reason": null
     },
@@ -1351,7 +1351,7 @@
      "label": "veröffentlichte Stichtage",
      "category": "HISTORY",
      "state": "FAIL",
-     "value": 49,
+     "value": 50,
      "required": 120,
      "reason": "SETUP_HISTORY_TOO_SHORT"
     },
@@ -1360,7 +1360,7 @@
      "label": "Spanne der Historie",
      "category": "HISTORY",
      "state": "FAIL",
-     "value": "88 Tage",
+     "value": "89 Tage",
      "required": "180 Tage",
      "reason": "SETUP_HISTORY_SPAN_TOO_SHORT"
     },
@@ -1444,14 +1444,14 @@
      "id": "historyDates",
      "category": "HISTORY",
      "reason": "SETUP_HISTORY_TOO_SHORT",
-     "value": 49,
+     "value": 50,
      "required": 120
     },
     {
      "id": "historySpan",
      "category": "HISTORY",
      "reason": "SETUP_HISTORY_SPAN_TOO_SHORT",
-     "value": "88 Tage",
+     "value": "89 Tage",
      "required": "180 Tage"
     },
     {
@@ -1499,8 +1499,8 @@
    ],
    "eta": {
     "historyDates": {
-     "remaining": 71,
-     "date": "2027-03-17"
+     "remaining": 70,
+     "date": "2027-03-16"
     },
     "firstCompletedM6": "2027-03-26"
    },
@@ -1536,19 +1536,19 @@
     }
    },
    "progress": {
-    "historyDates": 49,
-    "spanDays": 88,
+    "historyDates": 50,
+    "spanDays": 89,
     "transitions": {
-     "SETUP_CONFIRMED": 311,
-     "SETUP_NEW": 3911,
-     "SETUP_WEAKENED": 4480
+     "SETUP_CONFIRMED": 315,
+     "SETUP_NEW": 3968,
+     "SETUP_WEAKENED": 4564
     },
     "completedM6": 0,
-    "contractTradesCompleted": 3293
+    "contractTradesCompleted": 3365
    },
    "replay": {
     "role": "PIT-Nachweis der Engine (rekonstruiert, keine Ergebnisquelle)",
-    "parity": "7606/7606",
+    "parity": "7756/7756",
     "mismatches": 0
    }
   },
@@ -1589,7 +1589,7 @@
      "label": "Monate mit Faktor-Snapshots",
      "category": "HISTORY",
      "state": "FAIL",
-     "value": "4 (49 Stände seit 2026-09-23)",
+     "value": "4 (50 Stände seit 2026-09-23)",
      "required": 24,
      "reason": "FACTOR_HISTORY_TOO_SHORT"
     },
@@ -1643,7 +1643,7 @@
      "id": "factorHistory",
      "category": "HISTORY",
      "reason": "FACTOR_HISTORY_TOO_SHORT",
-     "value": "4 (49 Stände seit 2026-09-23)",
+     "value": "4 (50 Stände seit 2026-09-23)",
      "required": 24
     }
    ],
@@ -1655,7 +1655,7 @@
      "latest": "2026-12-05",
      "maxGapDays": 14,
      "medianGapDays": 7,
-     "staleDays": 3
+     "staleDays": 4
     },
     "NDX": {
      "snapshots": 11,
@@ -1664,7 +1664,7 @@
      "latest": "2026-12-05",
      "maxGapDays": 14,
      "medianGapDays": 7,
-     "staleDays": 3
+     "staleDays": 4
     },
     "DJIA": {
      "snapshots": 11,
@@ -1673,15 +1673,15 @@
      "latest": "2026-12-05",
      "maxGapDays": 14,
      "medianGapDays": 7,
-     "staleDays": 3
+     "staleDays": 4
     }
    },
    "factor": {
     "version": "vu-factor-evidence-2.0.0",
-    "snapshots": 49,
+    "snapshots": 50,
     "months": 4,
     "earliest": "2026-09-23",
-    "latest": "2026-12-07",
+    "latest": "2026-12-08",
     "maxGapDays": 3,
     "medianGapDays": 1,
     "staleDays": 1
@@ -1693,7 +1693,7 @@
     },
     "factor": {
      "remaining": 20,
-     "date": "2028-08-06"
+     "date": "2028-08-07"
     }
    }
   },
@@ -1793,7 +1793,7 @@
    "eta": {
     "factor": {
      "remaining": 20,
-     "date": "2028-08-06"
+     "date": "2028-08-07"
     }
    }
   }
