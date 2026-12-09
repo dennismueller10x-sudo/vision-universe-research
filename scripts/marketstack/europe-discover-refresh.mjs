@@ -14,7 +14,8 @@
  * The 449-security universe stays published; each security is admitted only
  * if it passes the unchanged admission gate on its own, otherwise it is listed
  * as BLOCKED with a reason (no chart, no price). More than 22 blocked (5 %)
- * abort the whole publication.
+ * abort the whole publication; known-invalid symbols pre-excluded from this
+ * run's requests are not counted (they carry no information about the run).
  * Known-invalid provider symbols: a listing whose last real request was
  * rejected with HTTP 422 no_valid_symbols_provided (recorded in the previous
  * manifest's refresh.held and publication.blocked) is not requested again;
@@ -317,10 +318,13 @@ export function mergeRefresh({baseline,results,now,runSummary}){
   const row=byId.get(s.securityId),c=Isolation.classify(row?.after.status==='HELD'?row.after.reason:null,row?.after.criticalIssues,e.discoverReasonCodes);
   blocked.push({securityId:s.securityId,ticker:l.ticker,mic:l.mic,...c,admissionReasons:e.discoverReasonCodes});}
  const ineligible=blocked.map(b=>b.securityId);
+ // Pre-excluded known-invalid symbols (not requested in this run) stay BLOCKED
+ // but do not count against the limit (Isolation.counted, 09.12.2026).
+ const preExcluded=runSummary?.preExcluded??[],counted=Isolation.counted(blocked,preExcluded).map(b=>b.securityId);
  let failure=null,publication=null;
- if(blocked.length>Isolation.POLICY.maxBlocked)failure='BLOCKED_SHARE_LIMIT_EXCEEDED:'+blocked.length+'>'+Isolation.POLICY.maxBlocked+':'+ineligible.slice(0,5).join(',');
+ if(counted.length>Isolation.POLICY.maxBlocked)failure='BLOCKED_SHARE_LIMIT_EXCEEDED:'+counted.length+'>'+Isolation.POLICY.maxBlocked+':'+counted.slice(0,5).join(',');
  else{
-  publication=Isolation.build(blocked,now,sha);
+  publication=Isolation.build(blocked,now,sha,preExcluded);
   const flagged=new Map(publication.blocked.map(b=>[b.securityId,b]));
   for(const s of projected.securities){const b=flagged.get(s.securityId);s.listings[0].discoverPublication=b?{status:'BLOCKED',reasonClass:b.reasonClass,reasonCode:b.reasonCode}:{status:'ADMITTED'};}
   // Re-check with the flags: admitted ones still pass every gate, blocked ones
@@ -365,7 +369,7 @@ export async function refreshPublication({root=process.cwd(),out,privateDir,now=
  for(const k of known)results.set(k.securityId,{ok:false,reason:KNOWN_INVALID_POLICY.holdReason,attempts:0,preExcluded:true});
  if(summary.terminalReason){if(reportPath)await writeFile(reportPath,JSON.stringify({plan:plan.estimate,run:summary,failure:'PROVIDER_RUN_STOPPED:'+summary.terminalReason},null,1)+'\n');throw Error('PROVIDER_RUN_STOPPED:'+summary.terminalReason);}
  const merged=mergeRefresh({baseline,results,now,runSummary:summary});
- const report={plan:plan.estimate,run:summary,preExcluded:known,window:merged.window,refreshed:merged.rows.filter(r=>r.after.status==='REFRESHED').length,held:merged.held.map(h=>({securityId:h.before.securityId,reason:h.after.reason,criticalIssues:h.after.criticalIssues})),ineligible:merged.ineligible,admitted:449-merged.blocked.length,blocked:merged.blocked,maxBlocked:Isolation.POLICY.maxBlocked,failure:merged.failure,rows:merged.rows};
+ const report={plan:plan.estimate,run:summary,preExcluded:known,window:merged.window,refreshed:merged.rows.filter(r=>r.after.status==='REFRESHED').length,held:merged.held.map(h=>({securityId:h.before.securityId,reason:h.after.reason,criticalIssues:h.after.criticalIssues})),ineligible:merged.ineligible,admitted:449-merged.blocked.length,blocked:merged.blocked,countedBlocked:merged.publication?.policy.countedBlocked??null,maxBlocked:Isolation.POLICY.maxBlocked,failure:merged.failure,rows:merged.rows};
  if(reportPath)await writeFile(reportPath,JSON.stringify(report,null,1)+'\n');
  if(merged.failure)throw Error(merged.failure);
  await writeRefresh({root,out,baseline,merged,now});
