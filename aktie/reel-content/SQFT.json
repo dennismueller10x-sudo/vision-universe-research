@@ -1,9 +1,10 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "SQFT",
-  "stand": "2026-12-07",
+  "stand": "2026-12-09",
+  "datenstand": "2026-09-30",
   "hook": "Erwirbt *Musterhäuser* und vermietet sie an die Bauträger zurück.",
-  "satz": "Presidio Property Trust ist ein kleiner Immobilien-Trust (REIT) aus San Diego mit Büro- und Gewerbegebäuden und rund 80 vermieteten Musterhäusern.",
+  "satz": "Presidio Property Trust ist ein kleiner Immobilien-Trust (REIT) aus San Diego mit Büro- und Gewerbegebäuden und rund 66 vermieteten Musterhäusern.",
   "karte": "Büros plus Musterhäuser",
   "bausteine": [
     { "icon": "building", "name": "Bürogebäude" },
@@ -15,7 +16,7 @@
     "einheit": "Mio. $",
     "items": [
       { "name": "Büro und Gewerbe", "icon": "building", "umsatz": 12.23, "gewinn": 5.81, "text": "Büro- und Gewerbeflächen in fünf US-Staaten. 12,2 Mio. $ Umsatz, 5,8 Mio. $ Nettomietertrag." },
-      { "name": "Musterhäuser", "icon": "home", "umsatz": 3.96, "gewinn": 3.75, "text": "80 Musterhäuser, an Bauträger zurückvermietet. 4,0 Mio. $ Umsatz, 3,7 Mio. $ Nettomietertrag." },
+      { "name": "Musterhäuser", "icon": "home", "umsatz": 3.96, "gewinn": 3.75, "text": "Ende September 2026 noch 66 Musterhäuser (Vorjahr 84), an Bauträger zurückvermietet. 4,0 Mio. $ Umsatz, 3,7 Mio. $ Nettomietertrag." },
       { "name": "Einzelhandel", "icon": "store", "umsatz": 0.54, "gewinn": 0.43, "text": "Kleine Ladenflächen, 2025 stark geschrumpft. 0,5 Mio. $ Umsatz, 0,4 Mio. $ Nettomietertrag." }
     ]
   },
@@ -31,8 +32,8 @@
     { "icon": "loop", "titel": "Musterhäuser rotieren", "kurz": "Einnahmen auch beim Abgang.", "text": "Nach Ende der Miete gehen die Häuser als Wohnhäuser an neue Eigentümer. 2025 brachten 20 Häuser 9,8 Mio. $ und einen Gewinn von rund 1,0 Mio. $." }
   ],
   "risiken": [
-    { "icon": "bank", "titel": "Kredit nicht zurückgezahlt", "kurz": "Shea Center II geht an Verwalter.", "text": "Den Kredit über 17,7 Mio. $ für das Bürogebäude Shea Center II zahlte Presidio Anfang 2026 nicht fristgerecht zurück; das Gebäude geht in Zwangsverwaltung." },
-    { "icon": "building", "titel": "Büromarkt", "kurz": "Weniger Nachfrage trifft Mieten.", "text": "Der Nettomietertrag aus Büro und Gewerbe sank 2025 auf 5,8 Mio. $ nach 6,2 Mio. $. Weniger Nachfrage nach Flächen würde Leerstand und Mieten treffen." },
+    { "icon": "bank", "titel": "Gebäude an Kreditgeber verloren", "kurz": "Shea Center II ging an die Bank.", "text": "Shea Center II ging am 1. Juli 2026 bei der Zwangsversteigerung an den Kreditgeber; eine Schuld von rund 16,4 Mio. $ entfiel. Quartalsumsatz: 3,0 Mio. $ (Vorjahr 4,2)." },
+    { "icon": "building", "titel": "Nasdaq-Auflage", "kurz": "Frist bis 17. Mai 2027.", "text": "Nasdaq meldete am 18. November 2026 eine Verletzung der Mindestgrenze von 1 $ je Aktie. Presidio hat bis 17. Mai 2027 Zeit, sie zu erfüllen; die Notierung besteht vorerst weiter." },
     { "icon": "home", "titel": "Ein Bauträger dominiert", "kurz": "69 % der Musterhäuser an einen Mieter.", "text": "Rund 69 % der Musterhäuser sind an einen einzigen Bauträger vermietet. Gerät er in Schwierigkeiten, trifft das die ganze Sparte." }
   ],
   "quiz": {
@@ -43,6 +44,7 @@
   },
   "belege": [
     { "titel": "Presidio Property Trust: Jahresbericht 2025 (Form 10-K, Segmente, Mieter, Finanzierung)", "url": "https://www.sec.gov/Archives/edgar/data/1080657/000143774926010114/sqft20251231_10k.htm", "abgerufen": "2026-12-07" },
-    { "titel": "Presidio Property Trust: Ergebnisse drittes Quartal 2026 (Form 8-K)", "url": "https://www.sec.gov/Archives/edgar/data/1080657/000149315226052646/form8-k.htm", "abgerufen": "2026-12-07" }
+    { "titel": "Presidio Property Trust: Ergebnisse drittes Quartal 2026 (Form 8-K, Anlage 99.1: Umsatz, Model Homes, Shea Center II)", "url": "https://www.sec.gov/Archives/edgar/data/1080657/000149315226052646/ex99-1.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Presidio Property Trust: Nasdaq-Mindestkurs (Form 8-K, Item 3.01)", "url": "https://www.sec.gov/Archives/edgar/data/1080657/000149315226053509/form8-k.htm", "abgerufen": "2026-12-09" }
   ]
 }
