@@ -8,6 +8,7 @@ import { readFileSync, readdirSync, existsSync, statSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { createRequire } from "node:module";
+import { loadThemeMembership } from "../../scripts/discover/theme-membership-input.mjs";
 
 const require = createRequire(import.meta.url);
 const root = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
@@ -18,6 +19,7 @@ const vorhanden = existsSync(join(DATA, "meta.json"));
 const meta = vorhanden ? readJSON(join(DATA, "meta.json")) : null;
 const Relevance = require("../engines/relevance.js");
 const RECOGNITION = readJSON(join(root, "discover", "config", "company-recognition.json")).companies;
+const THEME_RULES = readJSON(join(root, "discover", "config", "theme-rules.json"));
 const PREVIEW = (await import("../../scripts/market/preview-scope.mjs")).resolveScope(root).tickers;
 
 function homeSurfaces(universeId) {
@@ -101,8 +103,11 @@ test("Regeln der neuen Reihen halten: bekannte Namen, Comeback, Ueberraschungen,
     assert.ok(c.metrics.leadershipPercentile >= 85, c.symbol);
   }
   const themes = readJSON(join(root, "discover", "config", "themes.json")).themes;
+  /* Zugehörigkeit nach Regel (Owner 06.12.2026): die Reihe zeigt den Kern, die redaktionelle Liste bleibt Teil davon. */
+  const zugehoerigkeit = loadThemeMembership(root);
   for (const t of themes) {
-    const liste = new Set(t.tickers);
+    const liste = new Set(zugehoerigkeit.byTheme[t.id].kern);
+    for (const s of t.tickers) assert.ok(liste.has(s) || (THEME_RULES.themes[t.id].ausschluss || []).includes(s), s + " steht in der Liste, fehlt aber im Kern von " + t.id);
     for (const c of rows("thema-" + t.id)) assert.ok(liste.has(c.symbol), c.symbol + " nicht im Thema " + t.id);
   }
 });
