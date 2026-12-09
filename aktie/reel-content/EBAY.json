@@ -1,14 +1,24 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "EBAY",
-  "stand": "2026-12-06",
+  "stand": "2026-12-09",
+  "datenstand": "2026-09-30",
   "hook": "Ein Händler mit Milliardenumsatz, dem keine einzige *Ware* gehört.",
-  "satz": "eBay betreibt einen Online-Marktplatz, auf dem Privatleute und Händler Waren anbieten, und verdient an Gebühren und Werbung.",
+  "satz": "eBay betreibt einen Online-Marktplatz, auf dem Privatleute und Händler Waren anbieten, und verdient an Gebühren und Werbung. Ein Angebot von GameStop lehnte eBay 2026 ab.",
   "karte": "Marktplatz ohne eigenes Lager",
   "bausteine": [
-    { "icon": "store", "name": "Marktplatz" },
-    { "icon": "pct", "name": "Gebühren" },
-    { "icon": "mega", "name": "Werbung" }
+    {
+      "icon": "store",
+      "name": "Marktplatz"
+    },
+    {
+      "icon": "pct",
+      "name": "Gebühren"
+    },
+    {
+      "icon": "mega",
+      "name": "Werbung"
+    }
   ],
   "schaetzfrage": {
     "frage": "Von 100 $ Warenwert, der über eBay läuft: Wie viel wird Umsatz von eBay?",
@@ -17,23 +27,85 @@
     "text": "2025 liefen Waren für 79,6 Mrd. $ über eBay. Daraus wurden 11,1 Mrd. $ Umsatz, also rund 14 $ je 100 $."
   },
   "staerken": [
-    { "icon": "users", "titel": "Viele Käufer, viele Angebote", "kurz": "135 Millionen aktive Käufer.", "text": "Ende 2025 zählte eBay 135 Millionen aktive Käufer und rund 2,5 Milliarden Angebote. Verkäufer gehen dorthin, wo die Käufer sind, und umgekehrt." },
-    { "icon": "box", "titel": "Kein eigenes Lager", "kurz": "eBay vermittelt nur.", "text": "Die Ware gehört den Verkäufern. eBay braucht deshalb kaum Lager und Lieferflotten und behielt 2025 rund 20 $ je 100 $ Umsatz als operativen Gewinn." },
-    { "icon": "mega", "titel": "Werbung als zweite Quelle", "kurz": "Verkäufer zahlen für Sichtbarkeit.", "text": "Im vierten Quartal 2025 brachte Werbung 544 Mio. $, das entspricht 2,6 % des Warenwerts. Verkäufer zahlen, damit ihr Angebot weiter oben steht." }
+    {
+      "icon": "users",
+      "titel": "Viele Käufer, viele Angebote",
+      "kurz": "135 Millionen aktive Käufer.",
+      "text": "Ende 2025 zählte eBay 135 Millionen aktive Käufer und rund 2,5 Milliarden Angebote. Verkäufer gehen dorthin, wo die Käufer sind, und umgekehrt."
+    },
+    {
+      "icon": "box",
+      "titel": "Kein eigenes Lager",
+      "kurz": "eBay vermittelt nur.",
+      "text": "Die Ware gehört den Verkäufern. eBay braucht deshalb kaum Lager und Lieferflotten und behielt 2025 rund 20 $ je 100 $ Umsatz als operativen Gewinn."
+    },
+    {
+      "icon": "mega",
+      "titel": "Werbung als zweite Quelle",
+      "kurz": "Verkäufer zahlen für Sichtbarkeit.",
+      "text": "Im Quartal bis 30.09.2026 brachte Werbung 607 Mio. $, davon 575 Mio. $ aus Anzeigen auf eBay selbst, 16 % mehr als ein Jahr zuvor. Verkäufer zahlen, damit ihr Angebot weiter oben steht."
+    }
   ],
   "risiken": [
-    { "icon": "cart", "titel": "Starke Wettbewerber", "kurz": "Amazon, Temu und viele andere.", "text": "Käufer können mit einem Klick zu anderen Plattformen wechseln. eBay muss bei Preis, Auswahl und Lieferzeit mithalten, ohne die Ware selbst zu steuern." },
-    { "icon": "globe", "titel": "Abhängig vom Auslandsgeschäft", "kurz": "Zölle und Wechselkurse wirken.", "text": "Rund die Hälfte des Warenwerts entsteht außerhalb der USA. Zölle auf Pakete aus dem Ausland und Wechselkurse verändern, wie viel gehandelt wird." },
-    { "icon": "wallet", "titel": "Hängt an der Kauflaune", "kurz": "Gespart wird zuerst bei Extras.", "text": "Viele Angebote sind Sammlerstücke, Mode oder Elektronik. Haben Verbraucher weniger Geld übrig, wird dort als Erstes gespart." }
+    {
+      "icon": "cart",
+      "titel": "Starke Wettbewerber",
+      "kurz": "Amazon, Temu und viele andere.",
+      "text": "Käufer können mit einem Klick zu anderen Plattformen wechseln. eBay muss bei Preis, Auswahl und Lieferzeit mithalten, ohne die Ware selbst zu steuern."
+    },
+    {
+      "icon": "globe",
+      "titel": "Abhängig vom Auslandsgeschäft",
+      "kurz": "Zölle und Wechselkurse wirken.",
+      "text": "Rund die Hälfte des Warenwerts entsteht außerhalb der USA. Zölle auf Pakete aus dem Ausland und Wechselkurse verändern, wie viel gehandelt wird."
+    },
+    {
+      "icon": "gear",
+      "titel": "Umbau und Zukäufe",
+      "kurz": "Rund 9 % der Stellen fallen weg.",
+      "text": "Im Juli 2026 übernahm eBay die Plattform Depop von Etsy für 1,4 Mrd. $. Im Oktober kündigte eBay den Abbau von rund 9 % der Stellen an, Kosten 130 bis 150 Mio. $."
+    }
   ],
   "quiz": {
     "frage": "Wem gehört die Ware, die auf eBay angeboten wird?",
-    "optionen": ["eBay selbst", "Den Verkäufern", "Den Paketdiensten"],
+    "optionen": [
+      "eBay selbst",
+      "Den Verkäufern",
+      "Den Paketdiensten"
+    ],
     "richtig": 1,
     "text": "eBay vermittelt nur zwischen Käufer und Verkäufer und nimmt dafür Gebühren."
   },
   "belege": [
-    { "titel": "eBay Inc. Reports Fourth Quarter and Full Year 2025 Results (Pressemitteilung)", "url": "https://www.ebayinc.com/stories/news/ebay-inc-reports-fourth-quarter-and-full-year-2025-results/", "abgerufen": "2026-12-06" },
-    { "titel": "eBay Inc.: Jahresbericht 2025 (SEC Form 10-K)", "url": "https://www.sec.gov/Archives/edgar/data/1065088/000106508826000027/ebay-20251231.htm", "abgerufen": "2026-12-06" }
+    {
+      "titel": "eBay Inc. Reports Fourth Quarter and Full Year 2025 Results (Pressemitteilung)",
+      "url": "https://www.ebayinc.com/stories/news/ebay-inc-reports-fourth-quarter-and-full-year-2025-results/",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "eBay Inc.: Jahresbericht 2025 (SEC Form 10-K)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1065088/000106508826000027/ebay-20251231.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "eBay: Quartalsbericht (Form 10-Q) bis 30.09.2026",
+      "url": "https://www.sec.gov/Archives/edgar/data/1065088/000106508826000212/ebay-20260930.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "eBay: Ergebnisse drittes Quartal 2026 (Mitteilung, Form 8-K vom 28.10.2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1065088/000106508826000209/exhibit991erebayq32026.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "eBay: Form 8-K vom 22.10.2026 (Stellenabbau)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1065088/000106508826000205/ebay-20261020.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "eBay: Antwort des Verwaltungsrats auf den Vorschlag von GameStop (Form 8-K vom 12.05.2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1065088/000155278126000322/e26249_ex99-2.htm",
+      "abgerufen": "2026-12-09"
+    }
   ]
 }

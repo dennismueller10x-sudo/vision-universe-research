@@ -1,22 +1,52 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "ELV",
-  "stand": "2026-12-06",
+  "stand": "2026-12-09",
+  "datenstand": "2026-09-30",
   "hook": "Von 100 $ Beitrag gehen 90 $ gleich weiter an *Ärzte* und Kliniken.",
   "satz": "Einer der größten Krankenversicherer der USA mit rund 45 Millionen Versicherten und einer eigenen Dienstleistungstochter namens Carelon.",
   "karte": "US-Krankenversicherer mit Carelon",
   "bausteine": [
-    { "icon": "health", "name": "Versicherung" },
-    { "icon": "flask", "name": "Apotheke" },
-    { "icon": "heart", "name": "Versorgung" }
+    {
+      "icon": "health",
+      "name": "Versicherung"
+    },
+    {
+      "icon": "flask",
+      "name": "Apotheke"
+    },
+    {
+      "icon": "heart",
+      "name": "Versorgung"
+    }
   ],
   "geldquellen": {
     "gj": 2025,
     "items": [
-      { "name": "Versicherungsbeiträge", "icon": "health", "anteil": 83, "text": "Beiträge von Arbeitgebern, Privatleuten und staatlichen Programmen. 164,6 Mrd. $ im Jahr 2025." },
-      { "name": "Produkte (Apotheke)", "icon": "flask", "anteil": 12, "text": "Vor allem Medikamente, die die Apothekentochter CarelonRx abgibt. 24,5 Mrd. $." },
-      { "name": "Servicegebühren", "icon": "gear", "anteil": 4, "text": "Firmen tragen das Kostenrisiko selbst und zahlen für Verwaltung und Netzwerk. 8,5 Mrd. $." },
-      { "name": "Kapitalerträge", "icon": "chart", "anteil": 1, "text": "Zinsen und Erträge aus angelegten Beiträgen. 2,2 Mrd. $." }
+      {
+        "name": "Versicherungsbeiträge",
+        "icon": "health",
+        "anteil": 83,
+        "text": "Beiträge von Arbeitgebern, Privatleuten und staatlichen Programmen. 164,6 Mrd. $ im Jahr 2025."
+      },
+      {
+        "name": "Produkte (Apotheke)",
+        "icon": "flask",
+        "anteil": 12,
+        "text": "Vor allem Medikamente, die die Apothekentochter CarelonRx abgibt. 24,5 Mrd. $."
+      },
+      {
+        "name": "Servicegebühren",
+        "icon": "gear",
+        "anteil": 4,
+        "text": "Firmen tragen das Kostenrisiko selbst und zahlen für Verwaltung und Netzwerk. 8,5 Mrd. $."
+      },
+      {
+        "name": "Kapitalerträge",
+        "icon": "chart",
+        "anteil": 1,
+        "text": "Zinsen und Erträge aus angelegten Beiträgen. 2,2 Mrd. $."
+      }
     ]
   },
   "schaetzfrage": {
@@ -26,24 +56,85 @@
     "text": "Carelon brachte 2025 rund 3,4 von 7,2 Mrd. $ operativem Ergebnis des Konzerns."
   },
   "staerken": [
-    { "icon": "users", "titel": "Sehr viele Versicherte", "kurz": "45,2 Millionen Menschen Ende 2025.", "text": "Größe hilft beim Verhandeln mit Kliniken, Ärzten und Pharmafirmen. Ende 2025 zählte Elevance 45,2 Millionen Versicherte in seinen Krankenversicherungen." },
-    { "icon": "loop", "titel": "Carelon als zweites Standbein", "kurz": "Apotheke und Versorgung im Haus.", "text": "Carelon steuert Medikamente und Behandlungen, auch für die eigenen Versicherten. Der Umsatz der Sparte stieg 2025 um 33 % auf 71,7 Mrd. $, einen Teil davon zahlt der Konzern an sich selbst." },
-    { "icon": "cal", "titel": "Laufende Beiträge", "kurz": "Einnahmen kommen Monat für Monat.", "text": "Krankenversicherung wird monatlich bezahlt, oft über den Arbeitgeber oder ein staatliches Programm. Das macht die Einnahmen gut planbar, die Kosten dagegen nicht." }
+    {
+      "icon": "users",
+      "titel": "Sehr viele Versicherte",
+      "kurz": "45,2 Millionen Menschen Ende 2025.",
+      "text": "Größe hilft beim Verhandeln mit Kliniken, Ärzten und Pharmafirmen. Ende 2025 zählte Elevance 45,2 Millionen Versicherte in seinen Krankenversicherungen."
+    },
+    {
+      "icon": "loop",
+      "titel": "Carelon als zweites Standbein",
+      "kurz": "Apotheke und Versorgung im Haus.",
+      "text": "Carelon steuert Medikamente und Behandlungen, auch für eigene Versicherte. Im Quartal bis 30.09.2026 stieg ihr Umsatz um 5 % auf 19,3 Mrd. $, ihr operativer Gewinn um 17 %."
+    },
+    {
+      "icon": "cal",
+      "titel": "Laufende Beiträge",
+      "kurz": "Einnahmen kommen Monat für Monat.",
+      "text": "Krankenversicherung wird monatlich bezahlt, oft über den Arbeitgeber oder ein staatliches Programm. Das macht die Einnahmen gut planbar, die Kosten dagegen nicht."
+    }
   ],
   "risiken": [
-    { "icon": "up", "titel": "Steigende Behandlungskosten", "kurz": "90 % der Beiträge sind schon weg.", "text": "2025 flossen 90,0 % der Beiträge in medizinische Leistungen. Das Unternehmen nannte höhere Behandlungskosten als Hauptgrund für das schwächere Ergebnis der Versicherungssparte." },
-    { "icon": "scale", "titel": "Abhängig von der Politik", "kurz": "Staatliche Programme sind ein großer Teil.", "text": "Viele Versicherte kommen über Medicaid, Medicare und die staatlich geförderten Börsen. Ändern Regierung oder Bundesstaaten Vergütung oder Zugang, trifft das Umsatz und Marge." },
-    { "icon": "pct", "titel": "Dünne Marge", "kurz": "Wenig Puffer bei Fehlkalkulation.", "text": "Von 199,1 Mrd. $ Umsatz blieben 2025 rund 5,7 Mrd. $ Gewinn. Werden die Beiträge für ein Jahr zu niedrig kalkuliert, schlägt das schnell auf das Ergebnis durch." }
+    {
+      "icon": "up",
+      "titel": "Steigende Behandlungskosten",
+      "kurz": "90 % der Beiträge sind schon weg.",
+      "text": "2025 flossen 90,0 % der Beiträge in medizinische Leistungen, im Quartal bis 30.09.2026 waren es 90,6 %. Der operative Gewinn der Versicherungssparte fiel dort um 27,5 % auf 436 Mio. $."
+    },
+    {
+      "icon": "scale",
+      "titel": "Abhängig von Politik, Aufsicht",
+      "kurz": "Rückstellung von 935 Mio. $ für Medicare.",
+      "text": "Im Februar 2026 kündigte die Behörde CMS Sanktionen wegen früherer Medicare-Datenmeldungen an. Elevance bildete dafür 935 Mio. $ Rückstellung. Viele Versicherte kommen über Staatsprogramme."
+    },
+    {
+      "icon": "pct",
+      "titel": "Dünne Marge",
+      "kurz": "Wenig Puffer bei Fehlkalkulation.",
+      "text": "Von 199,1 Mrd. $ Umsatz blieben 2025 rund 5,7 Mrd. $ Gewinn. Werden die Beiträge für ein Jahr zu niedrig kalkuliert, schlägt das schnell auf das Ergebnis durch."
+    }
   ],
   "quiz": {
     "frage": "Woher kommt der größte Teil der Einnahmen?",
-    "optionen": ["Kapitalerträge", "Servicegebühren", "Versicherungsbeiträge"],
+    "optionen": [
+      "Kapitalerträge",
+      "Servicegebühren",
+      "Versicherungsbeiträge"
+    ],
     "richtig": 2,
     "text": "Rund 83 % der Einnahmen waren 2025 Versicherungsbeiträge."
   },
   "belege": [
-    { "titel": "Elevance Health: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Mitteilung, SEC Form 8-K)", "url": "https://www.sec.gov/Archives/edgar/data/1156039/000115603926000006/a4q2025elvearningsrelease.htm", "abgerufen": "2026-12-06" },
-    { "titel": "Elevance Health: Jahresbericht 2025 (Form 10-K)", "url": "https://www.sec.gov/Archives/edgar/data/1156039/000115603926000013/elv-20251231.htm", "abgerufen": "2026-12-06" },
-    { "titel": "Elevance Health Reports Fourth Quarter and Full Year 2025 Results (Business Wire)", "url": "https://www.businesswire.com/news/home/20260127316603/en/elevance-health-reports-fourth-quarter-and-full-year-2025-results-sets-full-year-2026-outlook/", "abgerufen": "2026-12-06" }
+    {
+      "titel": "Elevance Health: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Mitteilung, SEC Form 8-K)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1156039/000115603926000006/a4q2025elvearningsrelease.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Elevance Health: Jahresbericht 2025 (Form 10-K)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1156039/000115603926000013/elv-20251231.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Elevance Health Reports Fourth Quarter and Full Year 2025 Results (Business Wire)",
+      "url": "https://www.businesswire.com/news/home/20260127316603/en/elevance-health-reports-fourth-quarter-and-full-year-2025-results-sets-full-year-2026-outlook/",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Elevance Health: Quartalsbericht (Form 10-Q) bis 30.09.2026",
+      "url": "https://www.sec.gov/Archives/edgar/data/1156039/000115603926000071/elv-20260930.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Elevance Health: Ergebnisse drittes Quartal 2026 (Mitteilung, Form 8-K vom 21.10.2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1156039/000115603926000068/a3q2026elvearningsrelease.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Elevance Health: Form 8-K vom 02.03.2026 (Ankündigung von CMS-Sanktionen)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1156039/000115603926000022/elv-20260302.htm",
+      "abgerufen": "2026-12-09"
+    }
   ]
 }
