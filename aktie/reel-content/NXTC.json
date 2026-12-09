@@ -1,33 +1,37 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "NXTC",
-  "stand": "2026-12-07",
-  "hook": "Eine Krebsforschungsfirma, die ihren wichtigsten Wirkstoff in *China* eingekauft hat.",
-  "satz": "Biotech aus Maryland ohne zugelassenes Medikament: NextCure entwickelt Antikörper-Wirkstoff-Konjugate gegen Krebs, vor allem gegen Eierstockkrebs.",
-  "karte": "Krebsforschung ohne Umsatz",
+  "stand": "2026-12-09",
+  "datenstand": "2026-09-30",
+  "hook": "Eine Krebsforschungsfirma, deren Aktionäre nach der Fusion nur noch etwa *1 %* halten sollen.",
+  "satz": "Biotech aus Maryland ohne zugelassenes Medikament: NextCure entwickelte Krebswirkstoffe, hat die Forschung zurückgefahren und plant die Fusion mit Avere Therapeutics.",
+  "karte": "Biotech vor der Fusion",
   "bausteine": [
     { "icon": "flask", "name": "SIM0505" },
     { "icon": "health", "name": "LNCB74" },
     { "icon": "wallet", "name": "Geldreserve" }
   ],
   "staerken": [
-    { "icon": "key", "titel": "Eingekaufter Wirkstoff", "kurz": "SIM0505 von Simcere.", "text": "NextCure hat 2025 die Rechte an SIM0505 von Simcere erworben, einem Antikörper-Wirkstoff-Konjugat gegen das Ziel CDH6. Dafür flossen 13,5 Mio. $ Vorab- und Meilensteinzahlungen." },
-    { "icon": "flask", "titel": "Zwei Wirkstoffe in Studien", "kurz": "SIM0505 und LNCB74.", "text": "Für SIM0505 waren Daten der Phase-1-Dosisstudie im zweiten Quartal 2026 geplant, für LNCB74 ein Update in der zweiten Jahreshälfte 2026." },
-    { "icon": "wallet", "titel": "Geld bis 2027", "kurz": "41,8 Mio. $ Ende 2025.", "text": "Ende 2025 hatte NextCure 41,8 Mio. $ Barmittel und Wertpapiere. Das soll laut Unternehmen bis in die erste Hälfte 2027 reichen." }
+    { "icon": "key", "titel": "Partner führt LNCB74", "kurz": "LigaChem entwickelt allein weiter.", "text": "LigaChem ist seit der Übertragung der Zulassungsunterlagen am 6. Oktober 2026 allein für LNCB74 zuständig. NextCure bleibt für Meilensteinzahlungen und Lizenzgebühren berechtigt." },
+    { "icon": "flask", "titel": "Kosten gesenkt", "kurz": "Forschung 4,5 statt 6,1 Mio. $.", "text": "Die Forschungskosten lagen im dritten Quartal 2026 bei 4,5 Mio. $ nach 6,1 Mio. $ im Vorjahresquartal. Der Mietvertrag in Beltsville endete zum 1. September 2026." },
+    { "icon": "wallet", "titel": "Fusion mit Avere geplant", "kurz": "Finanzierung rund 820 Mio. $.", "text": "Avere Therapeutics hat für die Fusion Zusagen über rund 820 Mio. $ eingesammelt. Die Aktionäre von NextCure stimmen am 9. Dezember 2026 ab." }
   ],
   "risiken": [
-    { "icon": "down", "titel": "Hohe Verluste", "kurz": "55,8 Mio. $ Verlust 2025.", "text": "NextCure hat keinen Produktumsatz. Der Nettoverlust lag 2025 bei 55,8 Mio. $, die Forschungskosten bei 44,9 Mio. $." },
-    { "icon": "flask", "titel": "Frühe Studien", "kurz": "Erst Phase 1.", "text": "Beide Wirkstoffe sind in frühen Studien. Viele Krebsmittel scheitern in dieser Phase an Wirkung oder Nebenwirkungen." },
-    { "icon": "clock", "titel": "Neues Kapital nötig", "kurz": "Kasse schrumpft schnell.", "text": "Die Barmittel sanken 2025 von 68,6 auf 41,8 Mio. $, trotz 21,5 Mio. $ aus einer Privatplatzierung im November 2025." }
+    { "icon": "down", "titel": "Hohe Verluste", "kurz": "55,8 Mio. $ Verlust 2025.", "text": "NextCure hat keinen Produktumsatz. Der Nettoverlust lag 2025 bei 55,8 Mio. $ und im dritten Quartal 2026 bei 6,8 Mio. $." },
+    { "icon": "clock", "titel": "Kasse fast leer", "kurz": "8,7 Mio. $ Ende September 2026.", "text": "Barmittel und Wertpapiere sanken von 41,8 Mio. $ Ende 2025 auf 8,7 Mio. $ Ende September 2026." },
+    { "icon": "scale", "titel": "Kaum Anteil nach Fusion", "kurz": "Bisherige Aktionäre etwa 1 %.", "text": "Laut Fusionsunterlagen halten bisherige NextCure-Aktionäre danach nur etwa 0,99 %. Nasdaq mahnte zudem Eigenkapital von 5,5 statt mindestens 10 Mio. $ an." }
   ],
   "quiz": {
-    "frage": "Gegen welche Krebsart wird SIM0505 vor allem geprüft?",
-    "optionen": ["Lungenkrebs", "Eierstockkrebs", "Hautkrebs"],
-    "richtig": 1,
-    "text": "Für SIM0505 war 2026 der Start der Dosisoptimierung bei Eierstockkrebs geplant."
+    "frage": "Mit welcher Firma plant NextCure die Fusion?",
+    "optionen": ["Avere Therapeutics", "Simcere", "LigaChem"],
+    "richtig": 0,
+    "text": "NextCure soll in Avere Therapeutics umbenannt werden. Das Börsenkürzel soll von NXTC auf AVRX wechseln."
   },
   "belege": [
     { "titel": "NextCure: Geschäftsupdate und Ergebnisse Gesamtjahr 2025 (Mitteilung, PDF)", "url": "https://ir.nextcure.com/node/9626/pdf", "abgerufen": "2026-12-07" },
-    { "titel": "Barchart: NextCure Provides Business Update and Reports Full Year 2025 Financial Results", "url": "https://www.barchart.com/story/news/593408/nextcure-provides-business-update-and-reports-full-year-2025-financial-results", "abgerufen": "2026-12-07" }
+    { "titel": "Barchart: NextCure Provides Business Update and Reports Full Year 2025 Financial Results", "url": "https://www.barchart.com/story/news/593408/nextcure-provides-business-update-and-reports-full-year-2025-financial-results", "abgerufen": "2026-12-07" },
+    { "titel": "NextCure: Ergebnis-Mitteilung drittes Quartal 2026 (8-K, Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/1661059/000110465926125188/nxtc-ex99d1.htm", "abgerufen": "2026-12-09" },
+    { "titel": "NextCure: Fusionsunterlagen mit Avere (S-4/A, 06.11.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1661059/000110465926123493/tm2623032-9_s4a.htm", "abgerufen": "2026-12-09" },
+    { "titel": "NextCure: Nasdaq-Mitteilung Mindest-Eigenkapital (8-K, 20.11.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1661059/000110465926130409/nxtc-20261116x8k.htm", "abgerufen": "2026-12-09" }
   ]
 }
