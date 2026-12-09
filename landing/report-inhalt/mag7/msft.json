@@ -26,44 +26,148 @@
   "zahlen": "Zehn Jahre in Säulen.",
   "quartal": "Azure wächst um fast die Hälfte.",
   "wettbewerb": "Gegen wen Microsoft antritt.",
-  "bewertung": "Teuer oder günstig?",
-  "galerie": "Microsoft in Bildern."
+  "bewertung": "Teuer oder günstig?"
  },
  "steckbrief": [
-  ["Gegründet", "1975 von Bill Gates und Paul Allen in Albuquerque (New Mexico)"],
-  ["Sitz", "Redmond, Washington (USA)"],
-  ["Chef", "Satya Nadella, Chef seit 2014, auch Vorsitzender des Verwaltungsrats"],
-  ["Mitarbeiter", "rund 223.000 Vollzeit (Stand 30.06.2026)"],
-  ["Börse und Kürzel", "Nasdaq, MSFT"],
-  ["Geschäftsjahr endet", "30. Juni"],
-  ["Größter Umsatzbringer", "Azure: 33,2 Mrd. $ im Quartal Juli–Sep. 2026"],
-  ["Dividende", "ja, 0,98 $ je Aktie und Quartal (beschlossen am 15.09.2026)"]
+  [
+   "Gegründet",
+   "1975 von Bill Gates und Paul Allen in Albuquerque (New Mexico)"
+  ],
+  [
+   "Sitz",
+   "Redmond, Washington (USA)"
+  ],
+  [
+   "Chef",
+   "Satya Nadella, Chef seit 2014, auch Vorsitzender des Verwaltungsrats"
+  ],
+  [
+   "Mitarbeiter",
+   "rund 223.000 Vollzeit (Stand 30.06.2026)"
+  ],
+  [
+   "Börse und Kürzel",
+   "Nasdaq, MSFT"
+  ],
+  [
+   "Geschäftsjahr endet",
+   "30. Juni"
+  ],
+  [
+   "Größter Umsatzbringer",
+   "Azure: 33,2 Mrd. $ im Quartal Juli–Sep. 2026"
+  ],
+  [
+   "Dividende",
+   "ja, 0,98 $ je Aktie und Quartal (beschlossen am 15.09.2026)"
+  ]
  ],
  "zwoelf": [
-  ["{{MSFT.marktwertUSD|bio2}}", "Börsenwert", "am {{MSFT.kursStand|datum}}"],
-  ["92,3 Mrd. $", "Umsatz im Quartal", "Juli–Sep. 2026, +19 % zum Vorjahr"],
-  ["{{MSFT.umsatzUSD|mrd0}}", "Umsatz in zwölf Monaten", "{{MSFT.zeitraum}}"],
-  ["{{MSFT.marge|pct0}}", "vom Umsatz bleibt als Gewinn", "Nettomarge, {{MSFT.zeitraum}}"],
-  ["+48 %", "Wachstum von Azure", "Juli–Sep. 2026 zum Vorjahresquartal"],
-  ["63,9 Mrd. $", "Umsatz der Microsoft Cloud", "Juli–Sep. 2026, +30 %"],
-  ["677 Mrd. $", "vertraglich zugesagter Umsatz", "Firmenkunden, Stand 30.09.2026, +73 %"],
-  ["{{MSFT.kgv|d1}}", "KGV", "Markt-Median {{markt.kgvMedian|d1}}"],
-  ["{{MSFT.rendite12m|spct0}}", "Kurs in zwölf Monaten", "bis {{MSFT.kursStand|datum}}"],
-  ["39,4 Mrd. $", "für Gebäude und Technik", "Juli–Sep. 2026, Vorjahr 19,4 Mrd. $"],
-  ["{{MSFT.fonds|d0}}", "große Fonds halten die Aktie", "13F-Meldungen, Stand {{fonds.MSFT|datum}}"],
-  ["1975", "gegründet", "Albuquerque, New Mexico"]
+  [
+   "{{MSFT.marktwertUSD|bio2}}",
+   "Börsenwert",
+   "am {{MSFT.kursStand|datum}}"
+  ],
+  [
+   "92,3 Mrd. $",
+   "Umsatz im Quartal",
+   "Juli–Sep. 2026, +19 % zum Vorjahr"
+  ],
+  [
+   "{{MSFT.umsatzUSD|mrd0}}",
+   "Umsatz in zwölf Monaten",
+   "{{MSFT.zeitraum}}"
+  ],
+  [
+   "{{MSFT.marge|pct0}}",
+   "vom Umsatz bleibt als Gewinn",
+   "Nettomarge, {{MSFT.zeitraum}}"
+  ],
+  [
+   "+48 %",
+   "Wachstum von Azure",
+   "Juli–Sep. 2026 zum Vorjahresquartal"
+  ],
+  [
+   "63,9 Mrd. $",
+   "Umsatz der Microsoft Cloud",
+   "Juli–Sep. 2026, +30 %"
+  ],
+  [
+   "677 Mrd. $",
+   "vertraglich zugesagter Umsatz",
+   "Firmenkunden, Stand 30.09.2026, +73 %"
+  ],
+  [
+   "{{MSFT.kgv|d1}}",
+   "KGV",
+   "Markt-Median {{markt.kgvMedian|d1}}"
+  ],
+  [
+   "{{MSFT.rendite12m|spct0}}",
+   "Kurs in zwölf Monaten",
+   "bis {{MSFT.kursStand|datum}}"
+  ],
+  [
+   "39,4 Mrd. $",
+   "für Gebäude und Technik",
+   "Juli–Sep. 2026, Vorjahr 19,4 Mrd. $"
+  ],
+  [
+   "{{MSFT.fonds|d0}}",
+   "große Fonds halten die Aktie",
+   "13F-Meldungen, Stand {{fonds.MSFT|datum}}"
+  ],
+  [
+   "1975",
+   "gegründet",
+   "Albuquerque, New Mexico"
+  ]
  ],
  "geschaeft": {
   "text": "<p>Microsoft begann 1975 mit einer Programmiersprache für die ersten Heimcomputer. Berühmt wurde die Firma mit Windows und dem Office-Paket mit Word und Excel. Heute verdient Microsoft das meiste Geld mit <b>Abos und Rechenzentren</b>: Firmen zahlen jeden Monat für Microsoft 365, und sie mieten über <b>Azure</b> Rechenleistung, Speicher und künstliche Intelligenz.</p><p>Seit Juli 2026 teilt Microsoft sein Geschäft in zwei Sparten statt drei. <b>Agents and Infra</b> (KI-Helfer und Infrastruktur) bündelt Azure, Microsoft 365, GitHub, Dynamics, die Firmen-Angebote von LinkedIn und die klassischen Lizenzen. Diese Sparte brachte im Quartal Juli bis September 2026 76,8 Milliarden Dollar, 25 Prozent mehr als ein Jahr zuvor. <b>Devices and Consumer</b> (Geräte und Verbraucher) umfasst Windows, Surface, Xbox, die Suchmaschine Bing und Werbung: 15,5 Milliarden Dollar, 3 Prozent weniger.</p><p>Ein besonderer Partner ist OpenAI, die Firma hinter ChatGPT. Microsoft hält daran umgerechnet rund 24 Prozent und erzielte im Quartal 10,0 Milliarden Dollar Umsatz aus Geschäften mit OpenAI, so steht es im Quartalsbericht (Form 10-Q).</p>",
   "sparten": [
-   ["Azure", 33.165, 22.384, "Rechenleistung, Speicher und KI-Rechenkraft zum Mieten, bezahlt nach Verbrauch"],
-   ["Microsoft 365 Cloud", 27.778, 23.694, "Office, Teams, Copilot und GitHub als Abo für Firmen und Privatleute"],
-   ["Lizenzen und Support", 10.515, 10.7, "Dauerlizenzen für Programme wie Windows Server und SQL Server, dazu Beratung und Support für Firmen"],
-   ["Branchen-Software", 5.337, 4.894, "Dynamics 365 für Vertrieb und Buchhaltung, LinkedIn-Angebote für Personalsuche und Vertrieb, Software für das Gesundheitswesen"],
-   ["Suche und Werbung", 6.554, 5.942, "Bing, der Browser Edge, MSN und Werbung auf LinkedIn"],
-   ["Xbox und Windows", 8.93, 10.059, "Spiele, Game Pass und Konsolen (5,4 Mrd. $, −2 %) sowie Windows-Lizenzen für PC-Hersteller und Surface (3,6 Mrd. $, −22 %)"]
+   [
+    "Azure",
+    33.165,
+    22.384,
+    "Rechenleistung, Speicher und KI-Rechenkraft zum Mieten, bezahlt nach Verbrauch"
+   ],
+   [
+    "Microsoft 365 Cloud",
+    27.778,
+    23.694,
+    "Office, Teams, Copilot und GitHub als Abo für Firmen und Privatleute"
+   ],
+   [
+    "Lizenzen und Support",
+    10.515,
+    10.7,
+    "Dauerlizenzen für Programme wie Windows Server und SQL Server, dazu Beratung und Support für Firmen"
+   ],
+   [
+    "Branchen-Software",
+    5.337,
+    4.894,
+    "Dynamics 365 für Vertrieb und Buchhaltung, LinkedIn-Angebote für Personalsuche und Vertrieb, Software für das Gesundheitswesen"
+   ],
+   [
+    "Suche und Werbung",
+    6.554,
+    5.942,
+    "Bing, der Browser Edge, MSN und Werbung auf LinkedIn"
+   ],
+   [
+    "Xbox und Windows",
+    8.93,
+    10.059,
+    "Spiele, Game Pass und Konsolen (5,4 Mrd. $, −2 %) sowie Windows-Lizenzen für PC-Hersteller und Surface (3,6 Mrd. $, −22 %)"
+   ]
   ],
-  "spartenZeitraum": ["Juli–Sep. 2026", "ein Jahr davor"],
+  "spartenZeitraum": [
+   "Juli–Sep. 2026",
+   "ein Jahr davor"
+  ],
   "spartenQuelle": "Microsoft, Quartalsbericht Q1 Geschäftsjahr 2027, Umsatz nach Produkten und Diensten (SEC-Meldung Form 8-K vom 28.10.2026). Zusammengefasst: Lizenzen und Support = Productivity and server licensing plus Frontier and support services; Xbox und Windows = XBOX plus Windows OEM and devices. Vorjahr von Microsoft auf die neuen Sparten umgerechnet.",
   "bild": {
    "src": "microsoft-rechenzentrum.jpg",
@@ -190,16 +294,56 @@
   ]
  },
  "geschichte": [
-  ["1975", "Gründung", "Bill Gates und Paul Allen gründen Microsoft in Albuquerque. Das erste Produkt ist eine BASIC-Programmiersprache für den Bausatz-Computer Altair 8800."],
-  ["1981", "MS-DOS", "Microsoft liefert das Betriebssystem für den ersten Personal Computer von IBM. Andere Hersteller übernehmen es, der PC-Markt wächst mit Microsoft."],
-  ["1985", "Windows 1.0", "Die erste Version von Windows erscheint. Statt Befehle einzutippen, klickt man mit der Maus auf Fenster."],
-  ["1986", "Börsengang", "Microsoft geht an die Börse und zieht nach Redmond bei Seattle, wo die Zentrale bis heute steht."],
-  ["2001", "Xbox", "Mit der ersten Xbox steigt Microsoft in das Geschäft mit Spielkonsolen ein."],
-  ["2010", "Azure", "Die Cloud startet unter dem Namen Windows Azure. Heute ist sie der größte Umsatzbringer der Firma."],
-  ["2014", "Satya Nadella", "Satya Nadella wird Chef. Er stellt Microsoft auf Cloud und Abos um."],
-  ["2019", "OpenAI", "Microsoft beginnt die Partnerschaft mit OpenAI. Bis heute hat Microsoft der Firma Geld in Höhe von 13 Milliarden Dollar zugesagt."],
-  ["2023", "Activision Blizzard", "Microsoft schließt im Oktober den Kauf des Spieleherstellers ab, den größten Kauf der Firmengeschichte."],
-  ["2026", "Azure über 100 Mrd. $ und neue Sparten", "Im Geschäftsjahr bis Juni 2026 setzt Azure erstmals mehr als 100 Milliarden Dollar um. Ab Juli berichtet Microsoft in zwei statt drei Sparten."]
+  [
+   "1975",
+   "Gründung",
+   "Bill Gates und Paul Allen gründen Microsoft in Albuquerque. Das erste Produkt ist eine BASIC-Programmiersprache für den Bausatz-Computer Altair 8800."
+  ],
+  [
+   "1981",
+   "MS-DOS",
+   "Microsoft liefert das Betriebssystem für den ersten Personal Computer von IBM. Andere Hersteller übernehmen es, der PC-Markt wächst mit Microsoft."
+  ],
+  [
+   "1985",
+   "Windows 1.0",
+   "Die erste Version von Windows erscheint. Statt Befehle einzutippen, klickt man mit der Maus auf Fenster."
+  ],
+  [
+   "1986",
+   "Börsengang",
+   "Microsoft geht an die Börse und zieht nach Redmond bei Seattle, wo die Zentrale bis heute steht."
+  ],
+  [
+   "2001",
+   "Xbox",
+   "Mit der ersten Xbox steigt Microsoft in das Geschäft mit Spielkonsolen ein."
+  ],
+  [
+   "2010",
+   "Azure",
+   "Die Cloud startet unter dem Namen Windows Azure. Heute ist sie der größte Umsatzbringer der Firma."
+  ],
+  [
+   "2014",
+   "Satya Nadella",
+   "Satya Nadella wird Chef. Er stellt Microsoft auf Cloud und Abos um."
+  ],
+  [
+   "2019",
+   "OpenAI",
+   "Microsoft beginnt die Partnerschaft mit OpenAI. Bis heute hat Microsoft der Firma Geld in Höhe von 13 Milliarden Dollar zugesagt."
+  ],
+  [
+   "2023",
+   "Activision Blizzard",
+   "Microsoft schließt im Oktober den Kauf des Spieleherstellers ab, den größten Kauf der Firmengeschichte."
+  ],
+  [
+   "2026",
+   "Azure über 100 Mrd. $ und neue Sparten",
+   "Im Geschäftsjahr bis Juni 2026 setzt Azure erstmals mehr als 100 Milliarden Dollar um. Ab Juli berichtet Microsoft in zwei statt drei Sparten."
+  ]
  ],
  "geschichteBild": {
   "src": "microsoft-altair.jpg",
@@ -213,94 +357,172 @@
  "quartal": {
   "text": "<p>Am 28. Oktober 2026 legte Microsoft die Zahlen für Juli bis September vor, das erste Quartal des Geschäftsjahres 2027. Zum ersten Mal meldete die Firma in den neuen Sparten. Getragen wurde das Wachstum von Azure, während Windows und Xbox weniger umsetzten.</p><p>Microsoft nennt seine Prognose nicht in der Pressemitteilung, sondern nur in der Telefonkonferenz mit Analysten. Darum zeigt die Grafik nur gemeldete Quartale.</p>",
   "reihe": [
-   ["Juli–Sep. 25", 77.7],
-   ["Apr.–Juni 26", 90.0],
-   ["Juli–Sep. 26", 92.3]
+   [
+    "Juli–Sep. 25",
+    77.7
+   ],
+   [
+    "Apr.–Juni 26",
+    90.0
+   ],
+   [
+    "Juli–Sep. 26",
+    92.3
+   ]
   ],
   "prognose": false,
   "fakten": [
-   ["Umsatz", "92,3 Mrd. $", "+19 % zum Vorjahresquartal"],
-   ["Microsoft Cloud", "63,9 Mrd. $", "+30 %"],
-   ["Azure", "33,2 Mrd. $", "+48 %"],
-   ["Gewinn", "36,6 Mrd. $", "+32 %, ohne OpenAI-Effekte +18 %"],
-   ["Gewinn je Aktie", "4,92 $", "Vorjahr 3,72 $"],
-   ["Investitionen", "39,4 Mrd. $", "Gebäude und Technik, Vorjahr 19,4 Mrd. $"]
+   [
+    "Umsatz",
+    "92,3 Mrd. $",
+    "+19 % zum Vorjahresquartal"
+   ],
+   [
+    "Microsoft Cloud",
+    "63,9 Mrd. $",
+    "+30 %"
+   ],
+   [
+    "Azure",
+    "33,2 Mrd. $",
+    "+48 %"
+   ],
+   [
+    "Gewinn",
+    "36,6 Mrd. $",
+    "+32 %, ohne OpenAI-Effekte +18 %"
+   ],
+   [
+    "Gewinn je Aktie",
+    "4,92 $",
+    "Vorjahr 3,72 $"
+   ],
+   [
+    "Investitionen",
+    "39,4 Mrd. $",
+    "Gebäude und Technik, Vorjahr 19,4 Mrd. $"
+   ]
   ],
   "quelle": "Microsoft, Quartalsbericht Q1 Geschäftsjahr 2027 (SEC-Meldung Form 8-K vom 28.10.2026, Exhibit 99.1); Vorquartal April–Juni 2026: Form 8-K vom 29.07.2026. Werte nach US-Bilanzregeln (GAAP)."
  },
  "wettbewerb": {
   "intro": "<p>Microsoft ist in vielen Märkten zugleich unterwegs. Darum hat die Firma viele Gegner, in jedem Geschäft andere.</p>",
   "liste": [
-   ["Amazon", "Amazon Web Services ist der größte Anbieter von Cloud-Rechenleistung und der wichtigste Gegner von Azure."],
-   ["Alphabet (Google)", "Google Cloud tritt gegen Azure an, Google Workspace gegen Microsoft 365 und die Google-Suche gegen Bing."],
-   ["Oracle", "Baut Rechenzentren für KI und verkauft Datenbanken und Firmensoftware, ein Gegner für Azure und Dynamics."],
-   ["Salesforce", "Software für Vertrieb und Kundendienst, direkter Gegner von Dynamics 365."],
-   ["Apple", "Mac und iPad konkurrieren mit Windows-PCs und Surface-Geräten."],
-   ["Sony und Nintendo", "PlayStation und Switch sind die großen Gegner der Xbox."]
+   [
+    "Amazon",
+    "Amazon Web Services ist der größte Anbieter von Cloud-Rechenleistung und der wichtigste Gegner von Azure."
+   ],
+   [
+    "Alphabet (Google)",
+    "Google Cloud tritt gegen Azure an, Google Workspace gegen Microsoft 365 und die Google-Suche gegen Bing."
+   ],
+   [
+    "Oracle",
+    "Baut Rechenzentren für KI und verkauft Datenbanken und Firmensoftware, ein Gegner für Azure und Dynamics."
+   ],
+   [
+    "Salesforce",
+    "Software für Vertrieb und Kundendienst, direkter Gegner von Dynamics 365."
+   ],
+   [
+    "Apple",
+    "Mac und iPad konkurrieren mit Windows-PCs und Surface-Geräten."
+   ],
+   [
+    "Sony und Nintendo",
+    "PlayStation und Switch sind die großen Gegner der Xbox."
+   ]
   ]
  },
  "bewertung": "<p>Das KGV sagt, wie viele Jahresgewinne man für die Aktie bezahlt. Bei Microsoft sind es {{MSFT.kgv|d1}}, gerechnet mit dem Gewinn der zwölf Monate {{MSFT.zeitraum}}. Der Median aller US-Aktien mit Gewinn liegt bei {{markt.kgvMedian|d1}}. Microsoft ist also etwas höher bewertet als eine typische US-Aktie.</p><p>Im Vergleich zur eigenen Geschichte ist das KGV niedrig. Am Ende der Geschäftsjahre 2023 bis 2025 lag es zwischen {{jahr.MSFT.kgv.2023|d1}} und {{jahr.MSFT.kgv.2024|d1}}, am Ende des Geschäftsjahres 2026 bei {{jahr.MSFT.kgv.2026|d1}}. Wichtig: Im Gewinn stecken auch Buchgewinne aus Beteiligungen. Allein OpenAI erhöhte den Gewinn im Geschäftsjahr 2026 um 5,0 Milliarden Dollar. Ein niedriges KGV heißt nicht automatisch billig.</p>",
  "aktie": "<p>In den zwölf Monaten bis zum {{MSFT.kursStand|datum}} lag die Microsoft-Aktie {{MSFT.rendite12m|spct0}}, obwohl Umsatz und Gewinn stiegen. Viele Anleger schauen derzeit vor allem auf die hohen Ausgaben für Rechenzentren. Wähle unten den Zeitraum und vergleiche mit den anderen sechs.</p>",
  "wusstest": [
-  ["Wo wurde Microsoft gegründet?", "Nicht in Seattle, sondern 1975 in Albuquerque, New Mexico. Erst 1986 zog die Firma nach Redmond im Bundesstaat Washington."],
-  ["Wie viel von OpenAI gehört Microsoft?", "Umgerechnet rund 24 Prozent, Stand 30.09.2026. Im Quartal Juli bis September 2026 kamen 10,0 Milliarden Dollar Umsatz aus Geschäften mit OpenAI (Form 10-Q)."],
-  ["Wie groß ist Azure geworden?", "Im Geschäftsjahr bis Juni 2026 setzte Azure erstmals mehr als 100 Milliarden Dollar um. Das sagte Chef Satya Nadella bei den Jahreszahlen (Form 8-K vom 29.07.2026)."],
-  ["Verdient Microsoft auch an Anthropic?", "Ja, an der Beteiligung. Im Quartal April bis Juni 2026 verbuchte Microsoft einen Gewinn von 3,2 Milliarden Dollar aus seiner Investition in Anthropic (Form 8-K vom 29.07.2026)."],
-  ["Wie viele Menschen arbeiten bei Microsoft?", "Rund 223.000 in Vollzeit, davon 121.000 in den USA (Stand 30.06.2026, Jahresbericht Form 10-K). Ende September 2026 waren es 2 Prozent weniger als ein Jahr zuvor (Form 10-Q)."],
-  ["Leiht sich Microsoft Geld?", "Ja. Anfang November 2026 gab Microsoft zehn Anleihen über zusammen 25 Milliarden Dollar aus, die letzte läuft bis 2066 (Form 8-K vom 04.11.2026)."]
- ],
- "galerie": [
-  {
-   "src": "microsoft-nadella.jpg",
-   "alt": "Satya Nadella lächelnd im Porträt",
-   "text": "Satya Nadella führt Microsoft seit 2014.",
-   "quelle": "Brian Smale and Microsoft / Wikimedia Commons, CC BY-SA 4.0",
-   "w": 1600,
-   "h": 900
-  },
-  {
-   "src": "microsoft-campus-umbau.jpg",
-   "alt": "Luftbild des Microsoft-Campus in Redmond mit Bürogebäuden, Straßen und Wald, dahinter ein See",
-   "text": "Der Campus in Redmond im Umbau, September 2021.",
-   "quelle": "Atomic Taco / Wikimedia Commons, CC BY-SA 2.0",
-   "w": 1600,
-   "h": 900
-  },
-  {
-   "src": "microsoft-rechenzentrum-schweden.jpg",
-   "alt": "Gebäude eines Microsoft-Rechenzentrums in Staffanstorp in Schweden",
-   "text": "Microsoft-Rechenzentrum in Staffanstorp, Schweden, 2021.",
-   "quelle": "Johan Wessman / News Oresund / Wikimedia Commons, CC BY 2.0",
-   "w": 1600,
-   "h": 900
-  },
-  {
-   "src": "microsoft-xbox-controller.jpg",
-   "alt": "Ein großer schwarzer Controller der ersten Xbox",
-   "text": "Der Controller der ersten Xbox von 2001, wegen seiner Größe „Duke“ genannt.",
-   "quelle": "Evan-Amos / Wikimedia Commons, gemeinfrei",
-   "w": 1600,
-   "h": 900
-  }
+  [
+   "Wo wurde Microsoft gegründet?",
+   "Nicht in Seattle, sondern 1975 in Albuquerque, New Mexico. Erst 1986 zog die Firma nach Redmond im Bundesstaat Washington."
+  ],
+  [
+   "Wie viel von OpenAI gehört Microsoft?",
+   "Umgerechnet rund 24 Prozent, Stand 30.09.2026. Im Quartal Juli bis September 2026 kamen 10,0 Milliarden Dollar Umsatz aus Geschäften mit OpenAI (Form 10-Q)."
+  ],
+  [
+   "Wie groß ist Azure geworden?",
+   "Im Geschäftsjahr bis Juni 2026 setzte Azure erstmals mehr als 100 Milliarden Dollar um. Das sagte Chef Satya Nadella bei den Jahreszahlen (Form 8-K vom 29.07.2026)."
+  ],
+  [
+   "Verdient Microsoft auch an Anthropic?",
+   "Ja, an der Beteiligung. Im Quartal April bis Juni 2026 verbuchte Microsoft einen Gewinn von 3,2 Milliarden Dollar aus seiner Investition in Anthropic (Form 8-K vom 29.07.2026)."
+  ],
+  [
+   "Wie viele Menschen arbeiten bei Microsoft?",
+   "Rund 223.000 in Vollzeit, davon 121.000 in den USA (Stand 30.06.2026, Jahresbericht Form 10-K). Ende September 2026 waren es 2 Prozent weniger als ein Jahr zuvor (Form 10-Q)."
+  ],
+  [
+   "Leiht sich Microsoft Geld?",
+   "Ja. Anfang November 2026 gab Microsoft zehn Anleihen über zusammen 25 Milliarden Dollar aus, die letzte läuft bis 2066 (Form 8-K vom 04.11.2026)."
+  ]
  ],
  "staerken": [
-  ["Wachstum in der Cloud", "Azure wuchs im Quartal Juli bis September 2026 um 48 Prozent, die gesamte Microsoft Cloud um 30 Prozent."],
-  ["Volle Auftragsbücher", "Firmenkunden haben 677 Milliarden Dollar Umsatz vertraglich zugesagt, 73 Prozent mehr als ein Jahr zuvor."],
-  ["Marge", "Von jedem Dollar Umsatz blieben in zwölf Monaten {{MSFT.marge|pct0}} als Gewinn."],
-  ["Geld", "Microsoft hat {{MSFT.barUSD|mrd0}} Bargeld und kurzfristige Anlagen, aber nur {{MSFT.schuldenUSD|mrd0}} Finanzschulden. Die Dividende stieg im September 2026 von 0,91 auf 0,98 Dollar je Quartal."],
-  ["Breite Aufstellung", "Abos, Cloud, Lizenzen, Werbung und Spiele: Schwächelt ein Geschäft, tragen die anderen."]
+  [
+   "Wachstum in der Cloud",
+   "Azure wuchs im Quartal Juli bis September 2026 um 48 Prozent, die gesamte Microsoft Cloud um 30 Prozent."
+  ],
+  [
+   "Volle Auftragsbücher",
+   "Firmenkunden haben 677 Milliarden Dollar Umsatz vertraglich zugesagt, 73 Prozent mehr als ein Jahr zuvor."
+  ],
+  [
+   "Marge",
+   "Von jedem Dollar Umsatz blieben in zwölf Monaten {{MSFT.marge|pct0}} als Gewinn."
+  ],
+  [
+   "Geld",
+   "Microsoft hat {{MSFT.barUSD|mrd0}} Bargeld und kurzfristige Anlagen, aber nur {{MSFT.schuldenUSD|mrd0}} Finanzschulden. Die Dividende stieg im September 2026 von 0,91 auf 0,98 Dollar je Quartal."
+  ],
+  [
+   "Breite Aufstellung",
+   "Abos, Cloud, Lizenzen, Werbung und Spiele: Schwächelt ein Geschäft, tragen die anderen."
+  ]
  ],
  "schwaechen": [
-  ["Hohe Investitionen", "Im Quartal flossen 39,4 Milliarden Dollar in Gebäude und Technik, doppelt so viel wie ein Jahr zuvor. Dazu kommen Mietverträge für Rechenzentren über 364,6 Milliarden Dollar, die noch nicht begonnen haben. Der Free Cashflow sinkt seit 2024."],
-  ["Abhängigkeit von OpenAI", "Aus Geschäften mit OpenAI kamen im Quartal 10,0 Milliarden Dollar Umsatz, gut ein Zehntel des Gesamtumsatzes. Der Wert der Beteiligung schwankt und verändert den Gewinn mal nach oben, mal nach unten."],
-  ["Windows und Xbox schrumpfen", "Windows-Lizenzen und Surface brachten 22 Prozent weniger Umsatz, Xbox 2 Prozent weniger. Microsoft nennt einen schwächeren PC-Markt."],
-  ["Starke Gegner", "In der Cloud kämpfen Amazon, Google und Oracle um dieselben Kunden. Im KI-Geschäft entstehen schnell neue Anbieter."]
+  [
+   "Hohe Investitionen",
+   "Im Quartal flossen 39,4 Milliarden Dollar in Gebäude und Technik, doppelt so viel wie ein Jahr zuvor. Dazu kommen Mietverträge für Rechenzentren über 364,6 Milliarden Dollar, die noch nicht begonnen haben. Der Free Cashflow sinkt seit 2024."
+  ],
+  [
+   "Abhängigkeit von OpenAI",
+   "Aus Geschäften mit OpenAI kamen im Quartal 10,0 Milliarden Dollar Umsatz, gut ein Zehntel des Gesamtumsatzes. Der Wert der Beteiligung schwankt und verändert den Gewinn mal nach oben, mal nach unten."
+  ],
+  [
+   "Windows und Xbox schrumpfen",
+   "Windows-Lizenzen und Surface brachten 22 Prozent weniger Umsatz, Xbox 2 Prozent weniger. Microsoft nennt einen schwächeren PC-Markt."
+  ],
+  [
+   "Starke Gegner",
+   "In der Cloud kämpfen Amazon, Google und Oracle um dieselben Kunden. Im KI-Geschäft entstehen schnell neue Anbieter."
+  ]
  ],
  "termine": [
-  ["08.12.2026", "Hauptversammlung", "virtuell, 8:30 Uhr Pazifikzeit"],
-  ["10.12.2026", "Dividende", "0,98 $ je Aktie"],
-  ["voraussichtlich Ende Jan. 2027", "Zahlen Okt.–Dez. 2026", "Termin von Microsoft noch nicht bestätigt"],
-  ["offen", "Beteiligung an OpenAI", "Anteil und Wert ändern sich mit jeder Finanzierungsrunde von OpenAI"]
+  [
+   "08.12.2026",
+   "Hauptversammlung",
+   "virtuell, 8:30 Uhr Pazifikzeit"
+  ],
+  [
+   "10.12.2026",
+   "Dividende",
+   "0,98 $ je Aktie"
+  ],
+  [
+   "voraussichtlich Ende Jan. 2027",
+   "Zahlen Okt.–Dez. 2026",
+   "Termin von Microsoft noch nicht bestätigt"
+  ],
+  [
+   "offen",
+   "Beteiligung an OpenAI",
+   "Anteil und Wert ändern sich mit jeder Finanzierungsrunde von OpenAI"
+  ]
  ],
  "app": {
   "bild": "fundamental",

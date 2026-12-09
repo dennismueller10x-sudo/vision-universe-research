@@ -151,8 +151,8 @@
 .mr-quartal{margin-bottom:56px;height:280px}
 .mr-quartal small{white-space:normal;width:100%;text-align:center;line-height:1.25}
 .mr-quartal .neu span{background:#000}
-.mr-quartal .prog span{background:repeating-linear-gradient(135deg,var(--mr-lime) 0 6px,#fff 6px 10px);box-shadow:inset 0 0 0 2px #000}
-.mr-quartal>div:not(.neu):not(.prog) span{background:#bdbdbd}
+.mr-quartal .mr-prog span{background:repeating-linear-gradient(135deg,var(--mr-lime) 0 6px,#fff 6px 10px);box-shadow:inset 0 0 0 2px #000}
+.mr-quartal>div:not(.neu):not(.mr-prog) span{background:#bdbdbd}
 .mr-median{position:absolute;left:0;right:0;bottom:var(--m);border-top:2px dashed #ff5a4e;margin:0;pointer-events:none}
 .mr-median span{position:absolute;right:0;bottom:4px;font-size:12px;font-weight:800;color:#c8322a;background:rgba(255,255,255,.9);padding:1px 5px;border-radius:4px}
 .mr-fakten{display:grid;grid-template-columns:1fr 1fr;gap:10px}
