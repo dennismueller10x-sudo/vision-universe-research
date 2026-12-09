@@ -1,21 +1,46 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "PYPL",
-  "stand": "2026-12-06",
+  "stand": "2026-12-09",
+  "datenstand": "2026-09-30",
   "hook": "Durch PayPal fließen im Jahr 1,79 *Billionen* Dollar.",
   "satz": "PayPal wickelt Zahlungen im Internet ab, für Käufer per Konto oder App und für Händler im Hintergrund, und verdient an jeder Zahlung eine Gebühr.",
   "karte": "Bezahldienst fürs Internet",
   "bausteine": [
-    { "icon": "wallet", "name": "PayPal-Konto" },
-    { "icon": "store", "name": "Händler" },
-    { "icon": "phone", "name": "Venmo-App" }
+    {
+      "icon": "wallet",
+      "name": "PayPal-Konto"
+    },
+    {
+      "icon": "store",
+      "name": "Händler"
+    },
+    {
+      "icon": "phone",
+      "name": "Venmo-App"
+    }
   ],
   "geldquellen": {
     "gj": 2025,
     "items": [
-      { "name": "Gebühren je Zahlung", "icon": "card", "anteil": 90, "text": "Händler und Kunden zahlen je Zahlung eine Gebühr. 29,8 Mrd. $ von 33,2 Mrd. $ Umsatz." },
-      { "name": "Kredite und Partner", "icon": "bank", "anteil": 6, "text": "Zinsen und Gebühren aus Krediten, Partnerschaften und Abos. Rund 2,1 Mrd. $." },
-      { "name": "Zinsen auf Guthaben", "icon": "pct", "anteil": 4, "text": "Zinsen auf das Geld, das Kunden auf ihren Konten liegen haben. 1,2 Mrd. $." }
+      {
+        "name": "Gebühren je Zahlung",
+        "icon": "card",
+        "anteil": 90,
+        "text": "Händler und Kunden zahlen je Zahlung eine Gebühr. 29,8 Mrd. $ von 33,2 Mrd. $ Umsatz."
+      },
+      {
+        "name": "Kredite und Partner",
+        "icon": "bank",
+        "anteil": 6,
+        "text": "Zinsen und Gebühren aus Krediten, Partnerschaften und Abos. Rund 2,1 Mrd. $."
+      },
+      {
+        "name": "Zinsen auf Guthaben",
+        "icon": "pct",
+        "anteil": 4,
+        "text": "Zinsen auf das Geld, das Kunden auf ihren Konten liegen haben. 1,2 Mrd. $."
+      }
     ]
   },
   "schaetzfrage": {
@@ -25,24 +50,80 @@
     "text": "18,9 von 33,2 Mrd. $ Umsatz kamen 2025 aus den USA, 14,3 Mrd. $ aus dem Rest der Welt."
   },
   "staerken": [
-    { "icon": "users", "titel": "439 Millionen aktive Konten", "kurz": "Viele Käufer, viele Händler.", "text": "Ende 2025 zählte PayPal 439 Millionen aktive Konten. Je mehr Käufer ein Konto haben, desto eher bieten Händler PayPal an, und umgekehrt." },
-    { "icon": "dollar", "titel": "Profitables Geschäft", "kurz": "6,1 Mrd. $ operativer Gewinn.", "text": "Der operative Gewinn stieg 2025 um 14 % auf 6,1 Mrd. $ bei 33,2 Mrd. $ Umsatz. Die operative Marge lag bei 18,3 %." },
-    { "icon": "phone", "titel": "Venmo wächst", "kurz": "Die App fürs Geldschicken legt zu.", "text": "Über die App Venmo schicken sich Menschen in den USA Geld. Das Zahlungsvolumen von Venmo stieg im vierten Quartal 2025 um 13 %." }
+    {
+      "icon": "users",
+      "titel": "440 Millionen aktive Konten",
+      "kurz": "Viele Käufer, viele Händler.",
+      "text": "Ende September 2026 zählte PayPal 440 Millionen aktive Konten. Je mehr Käufer ein Konto haben, desto eher bieten Händler PayPal an, und umgekehrt."
+    },
+    {
+      "icon": "dollar",
+      "titel": "Profitables Geschäft",
+      "kurz": "4,3 Mrd. $ operativer Gewinn in 9 Monaten.",
+      "text": "In den neun Monaten bis September 2026 erzielte PayPal 4,3 Mrd. $ operativen Gewinn bei 25,6 Mrd. $ Umsatz."
+    },
+    {
+      "icon": "phone",
+      "titel": "Venmo wächst",
+      "kurz": "Die App fürs Geldschicken legt zu.",
+      "text": "Über die App Venmo schicken sich Menschen in den USA Geld. Das Zahlungsvolumen von Venmo stieg im dritten Quartal 2026 um 14 %."
+    }
   ],
   "risiken": [
-    { "icon": "down", "titel": "Bezahlknopf wächst langsamer", "kurz": "Kerngeschäft verlor an Tempo.", "text": "Das Volumen über den PayPal-Knopf im Online-Handel wuchs im vierten Quartal 2025 währungsbereinigt nur noch um 1 %, nach 5 % im Quartal davor." },
-    { "icon": "users", "titel": "Starke Konkurrenz", "kurz": "Apple, Google und Banken bieten Ähnliches.", "text": "Bezahlen mit dem Handy oder direkt über die Bank ist für Kunden oft genauso bequem. PayPal muss für Händler und Käufer die bessere Wahl bleiben." },
-    { "icon": "loop", "titel": "Weniger Zahlungen je Konto", "kurz": "57,7 Zahlungen im Jahr, 5 % weniger.", "text": "Die Zahl der Zahlungen je aktivem Konto sank 2025 um 5 % auf 57,7. Insgesamt wickelte PayPal 25,4 Mrd. Zahlungen ab, 4 % weniger als im Vorjahr." }
+    {
+      "icon": "down",
+      "titel": "Bezahlknopf wächst langsam",
+      "kurz": "Kerngeschäft kommt kaum voran.",
+      "text": "Das Volumen über den PayPal-Knopf im Online-Handel wuchs im vierten Quartal 2025 währungsbereinigt nur um 1 %. Der Umsatz stieg im dritten Quartal 2026 um 2 %."
+    },
+    {
+      "icon": "pct",
+      "titel": "Marge unter Druck",
+      "kurz": "16,3 % im dritten Quartal 2026.",
+      "text": "Im dritten Quartal 2026 blieben 1,4 Mrd. $ operativer Gewinn bei 8,6 Mrd. $ Umsatz, eine Marge von 16,3 %. Im Gesamtjahr 2025 waren es 18,3 %."
+    },
+    {
+      "icon": "users",
+      "titel": "Umbau an der Spitze",
+      "kurz": "Neuer Chef seit März 2026.",
+      "text": "Enrique Lores löste im März 2026 Alex Chriss als Chef ab. Im November 2026 kündigte PayPal weitere Wechsel an, darunter eine neue Finanzchefin ab Februar 2027."
+    }
   ],
   "quiz": {
     "frage": "Womit verdient PayPal den größten Teil seines Geldes?",
-    "optionen": ["Gebühren je Zahlung", "Zinsen auf Guthaben", "Werbung"],
+    "optionen": [
+      "Gebühren je Zahlung",
+      "Zinsen auf Guthaben",
+      "Werbung"
+    ],
     "richtig": 0,
     "text": "Rund 90 % des Umsatzes sind Gebühren, die bei jeder Zahlung anfallen."
   },
   "belege": [
-    { "titel": "PayPal: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Mitteilung mit Tabellen, PDF)", "url": "https://s205.q4cdn.com/875401827/files/doc_financials/2025/q4/PYPL-4Q-25-Earnings-Release.pdf", "abgerufen": "2026-12-06" },
-    { "titel": "PayPal Holdings: Jahresbericht 2025 (Form 10-K, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1633917/000163391726000024/pypl-20251231.htm", "abgerufen": "2026-12-06" },
-    { "titel": "PayPal Reports Fourth Quarter and Full Year 2025 Results (Nasdaq)", "url": "https://www.nasdaq.com/press-release/paypal-reports-fourth-quarter-and-full-year-2025-results-2026-02-03", "abgerufen": "2026-12-06" }
+    {
+      "titel": "PayPal Reports Third Quarter 2026 Results (Mitteilung vom 27.10.2026)",
+      "url": "https://newsroom.paypal-corp.com/2026-10-27-PayPal-Reports-Third-Quarter-2026-Results",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "PayPal Announces Executive Leadership Appointments to Advance Three-Year Strategy (20.11.2026)",
+      "url": "https://newsroom.paypal-corp.com/2026-11-20-PayPal-Announces-Executive-Leadership-Appointments-to-Advance-Three-Year-Strategy",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "SEC: Meldungen von PayPal Holdings (10-Q, Quartal bis 30.09.2026)",
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001633917&type=10-Q",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "PayPal hires HP's Enrique Lores as its new CEO (TechCrunch, 03.02.2026)",
+      "url": "https://techcrunch.com/2026/02/03/paypal-hires-hps-enrique-lores-as-its-new-ceo",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "PayPal: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Mitteilung mit Tabellen, PDF)",
+      "url": "https://s205.q4cdn.com/875401827/files/doc_financials/2025/q4/PYPL-4Q-25-Earnings-Release.pdf",
+      "abgerufen": "2026-12-06"
+    }
   ]
 }
