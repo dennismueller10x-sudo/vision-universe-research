@@ -1,14 +1,15 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "NXT",
-  "stand": "2026-12-06",
+  "stand": "2026-12-09",
+  "datenstand": "2026-10-02",
   "hook": "Solarmodule, die der *Sonne* den ganzen Tag hinterherdrehen.",
-  "satz": "Nextpower, früher Nextracker, baut Nachführsysteme, die Solarmodule in großen Solarparks mit der Sonne drehen, dazu weitere Technik für Solarkraftwerke.",
+  "satz": "Nextpower, früher Nextracker, baut Nachführsysteme, die Solarmodule in Solarparks mit der Sonne drehen, dazu weitere Parktechnik und seit Juli 2026 Batteriespeicher.",
   "karte": "Technik für Solarparks",
   "bausteine": [
-    { "icon": "bolt", "name": "Nachführung" },
-    { "icon": "gear", "name": "Parktechnik" },
-    { "icon": "code", "name": "Software" }
+    { "icon": "gear", "name": "Nachführung" },
+    { "icon": "box", "name": "Parktechnik" },
+    { "icon": "bolt", "name": "Stromspeicher" }
   ],
   "schaetzfrage": {
     "frage": "Wie viel Prozent vom Umsatz kamen 2026 aus den Nachführsystemen (Trackern)?",
@@ -17,14 +18,14 @@
     "text": "Rund 88 % des Umsatzes von 3,56 Mrd. $ kamen aus Trackern, 12 % aus anderen Produkten."
   },
   "staerken": [
-    { "icon": "chart", "titel": "Starkes Wachstum", "kurz": "Umsatz plus 20 % im Jahr.", "text": "Im Geschäftsjahr bis März 2026 stieg der Umsatz um rund 600 Mio. $ auf 3,56 Mrd. $. Ausgeliefert wurden rund 38 Gigawatt." },
-    { "icon": "clock", "titel": "Großer Auftragsbestand", "kurz": "Über 5,25 Mrd. $ in den Büchern.", "text": "Der Auftragsbestand erreichte zum Geschäftsjahresende einen Rekord von über 5,25 Mrd. $, mehr als ein Jahresumsatz." },
-    { "icon": "box", "titel": "Mehr als nur Tracker", "kurz": "Neue Produkte wachsen.", "text": "Der Anteil anderer Produkte stieg von etwa 8 % auf etwa 12 % des Umsatzes. Das Angebot soll ganze Solarparks abdecken." }
+    { "icon": "chart", "titel": "Starkes Wachstum", "kurz": "Umsatz plus 20 % im Jahr.", "text": "Im Geschäftsjahr bis März 2026 stieg der Umsatz um rund 600 Mio. $ auf 3,56 Mrd. $. Im Quartal bis Anfang Oktober 2026 waren es 1,11 Mrd. $ nach 0,91 Mrd. $ ein Jahr zuvor." },
+    { "icon": "clock", "titel": "Großer Auftragsbestand", "kurz": "Über 6 Mrd. $ in den Büchern.", "text": "Nach Rekord-Bestellungen lag der Auftragsbestand Anfang Oktober 2026 bei über 6 Mrd. $, deutlich mehr als ein Jahresumsatz." },
+    { "icon": "box", "titel": "Mehr als nur Tracker", "kurz": "Speicher und Stahlbau zugekauft.", "text": "Im Juli 2026 kam der Speicher-Anbieter Prevalon dazu, außerdem die Zimmermann PV-Steel Group für rund 230 Mio. €. Andere Produkte als Tracker brachten im Quartal bis Oktober 22 % vom Umsatz." }
   ],
   "risiken": [
     { "icon": "scale", "titel": "Förderregeln in den USA", "kurz": "Steuergutschriften laufen aus.", "text": "Ein US-Gesetz von 2025 knüpft Solar-Steuergutschriften an enge Fristen. Laut Jahresbericht wird das die Zahl förderfähiger Projekte senken." },
     { "icon": "pin", "titel": "Abhängig vom US-Markt", "kurz": "77 % des Umsatzes aus den USA.", "text": "2,73 von 3,56 Mrd. $ Umsatz kamen 2026 aus den USA. Im Rest der Welt sank der Umsatz, vor allem in Lateinamerika." },
-    { "icon": "globe", "titel": "Zölle und Handel", "kurz": "Teile kommen von Zulieferern.", "text": "Viele Bauteile, auch aus Stahl, fertigen fremde Lieferanten. Zölle oder Einfuhrverbote können Kosten und Lieferungen belasten." }
+    { "icon": "globe", "titel": "Stahl, Fracht und Zölle", "kurz": "Kosten drücken die Marge.", "text": "Stahlteile fertigen oft fremde Lieferanten. Im Quartal bis Oktober 2026 sank die Bruttomarge auf 31,1 % nach 32,4 %; höhere Diesel-, Stahl- und Frachtkosten belasten laut Firma das Halbjahr." }
   ],
   "quiz": {
     "frage": "Wie hieß Nextpower früher?",
@@ -33,8 +34,10 @@
     "text": "Das Unternehmen hieß Nextracker, nach seinem wichtigsten Produkt, dem Solar-Tracker."
   },
   "belege": [
-    { "titel": "Nextpower: Jahresbericht Geschäftsjahr 2026 (Form 10-K)", "url": "https://www.sec.gov/Archives/edgar/data/0001852131/000185213126000017/nxt-20260331.htm", "abgerufen": "2026-12-06" },
-    { "titel": "Nextpower Reports Q4 and Fiscal Year 2026 Financial Results (Business Wire)", "url": "https://www.businesswire.com/news/home/20260512915289/en/Nextpower-Reports-Q4-and-Fiscal-Year-2026-Financial-Results", "abgerufen": "2026-12-06" },
-    { "titel": "pv magazine USA: Nextpower posts record $3.56 billion FY26 revenue", "url": "https://pv-magazine-usa.com/2026/07/31/nextpower-posts-record-3-56-billion-fy26-revenue-raises-2027-outlook/", "abgerufen": "2026-12-06" }
+    { "titel": "Nextpower: Quartalsbericht bis 2. Oktober 2026 (Form 10-Q)", "url": "https://www.sec.gov/Archives/edgar/data/1852131/000185213126000058/nxt-20261002.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Nextpower Reports Q2 Fiscal Year 2027 Financial Results (Pressemitteilung)", "url": "https://finviz.com/news/410549/nextpower-reports-q2-fiscal-year-2027-financial-results", "abgerufen": "2026-12-09" },
+    { "titel": "PV Tech: Nextpower completes Prevalon acquisition", "url": "https://www.pv-tech.org/nextpower-completes-prevalon-acquisition/", "abgerufen": "2026-12-09" },
+    { "titel": "Nextpower: Jahresbericht Geschäftsjahr 2026 (Form 10-K)", "url": "https://www.sec.gov/Archives/edgar/data/0001852131/000185213126000017/nxt-20260331.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Nextpower Reports Q4 and Fiscal Year 2026 Financial Results (Business Wire)", "url": "https://www.businesswire.com/news/home/20260512915289/en/Nextpower-Reports-Q4-and-Fiscal-Year-2026-Financial-Results", "abgerufen": "2026-12-06" }
   ]
 }
