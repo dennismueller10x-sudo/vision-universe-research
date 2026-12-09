@@ -450,7 +450,7 @@
      (<html data-vu-tabs="inhalt">), Kopfkachel „Was zeigt der Chart?“ mit zwei Anteilen und geteiltem Balken, Schienen „Heute neu im
      Chart“ und „Muster im Markt“, „Weiter“-Karte, „Daten & Hinweise“. Das Chart-Quiz des Prototyps entfällt (vom Owner zurückgestellt).
      Was der bisherige Start zusätzlich zeigte (fertige Suchen, Suche, Lernen, Urteil mit Ampel, Erklärsatz), steht darunter bzw. im Fenster. */
-  var TK_TABS = [["Heute", ""], ["Muster", "tk-muster"], ["Screener", "#/screener"], ["Chart", "#/chart"], ["Lernen", "#/lernen"]];
+  var TK_TABS = [["Heute", ""], ["Muster", "tk-muster"], ["Screener", "#/screener"], ["Ideen", "/technical/ideen/"], ["Chart", "#/chart"], ["Lernen", "#/lernen"]];
   /* Weitere Bereiche der Reiterzeile des Rahmens (products/technical/module.json), die der Prototyp nicht zeigt. */
   var TK_MORE = [["Vorlagen", "#/screener?reiter=vorlagen"], ["Gespeichert", "#/screener/gespeichert"]];
   /* Musterbilder der Schiene in der Strichsprache des Prototyps (122 × 56): die Pfade der fünf Prototyp-Muster sind übernommen,
@@ -470,7 +470,7 @@
     var nav = el("nav", { class: "tk-tabs", "aria-label": "Technical-Bereiche" });
     function mark(b) { [].forEach.call(nav.querySelectorAll(".tk-tab"), function (x) { var on = x === b; x.classList.toggle("is-on", on); if (on) x.setAttribute("aria-current", "true"); else x.removeAttribute("aria-current"); }); }
     TK_TABS.forEach(function (t, i) {
-      if (t[1].charAt(0) === "#") { nav.append(el("a", { class: "tk-tab", href: t[1], text: t[0] })); return; }
+      if (t[1].charAt(0) === "#" || t[1].charAt(0) === "/") { nav.append(el("a", { class: "tk-tab", href: t[1], text: t[0] })); return; }
       /* Heute und Muster springen auf dieser Seite (Prototyp: data-tabg); die Adresse bleibt. */
       var b = el("button", { type: "button", class: "tk-tab" + (i ? "" : " is-on"), "aria-current": i ? null : "true", text: t[0], onclick: function () {
         mark(b);
@@ -1436,6 +1436,35 @@
     if (!api || !api.el) { put(host, h(U.stockHead({ ticker: T, name: name || T, backHref: "#/" }, { active: "technical" }))); api = { setPrice: function () {}, el: host.firstChild }; }
     return api;
   }
+  /* Karte „Ideen-Engine“ auf der Aktienseite: liest das Aktienblatt der Ideen-Engine (technical/data/ideen/<shard>.json,
+     Erzeuger scripts/technical/ideen/build-ideen.mjs) und verlinkt die Ideen-Seite. Nur Darstellung; Ohne Kursmarken-Wörter (die stehen nur unter technical/ideen/, WORTWAHL.md). */
+  function ideenCard(T) {
+    var host = el("section", { class: "vu-box tc-ideen", "aria-label": "Ideen-Engine", hidden: true });
+    var ID = global.VUCore && global.VUCore.Identity;
+    if (!ID || typeof ID.shardKey !== "function" || typeof global.fetch !== "function") return host;
+    global.fetch("/technical/data/ideen/" + ID.shardKey(T) + ".json").then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
+      var a = j && j.aktien && j.aktien[T];
+      if (!a || !host.isConnected) return;
+      var g = a.regel || {}, z = a.zone || {}, tc = a.tech || {}, lin = tc.linien || {}, rows = [];
+      var rng = function (x) { return x && isNum(x.lo) ? money$(x.lo) + " – " + money$(x.hi) : "–"; };
+      var status = g.idee ? "Idee des Monats" : g.imUniversum && isNum(g.rangHeute) ? "Rang " + g.rangHeute + " von 1.000" : g.bewertbar === false ? "nicht voll bewertbar" : "außerhalb der 1.000 geprüften Aktien";
+      var note = g.idee ? "Diese Aktie gehört zu den 20 Ideen dieses Monats." : g.imUniversum ? "Diesen Monat keine Idee (nur die Plätze 1–20)." : "Die Regel ist nur für die 1.000 liquidesten Aktien getestet.";
+      if (z.entry) rows.push(["Zone der Methode", rng(z.entry)]);
+      if (z.tg && z.tg[0]) rows.push(["Nächster Widerstand", rng(z.tg[0])]);
+      if (z.inv && isNum(z.inv.p)) rows.push(["Methode ungültig", "unter " + money$(z.inv.p)]);
+      var w = ["w10", "w30", "w40"].filter(function (k) { return lin[k]; }).length;
+      var rsiW = tc.rsi && isNum(tc.rsi.woche) ? " · RSI Woche " + M.num(tc.rsi.woche, 0) : "";
+      if (lin.w10 !== undefined) rows.push(["Technik", (w === 3 ? "über allen Wochenlinien" : "über " + w + " von 3 Wochenlinien") + rsiW]);
+      put(host, [
+        el("div", { class: "tc-ideen-head" }, [el("b", { text: "Ideen-Engine" }), el("span", { class: "tc-ideen-tag" + (g.idee ? " is-idee" : ""), text: status })]),
+        el("p", { class: "tc-ideen-note", text: note }),
+        rows.length ? el("dl", { class: "tc-ideen-rows" }, [].concat.apply([], rows.map(function (r) { return [el("dt", { text: r[0] }), el("dd", { text: r[1] })]; }))) : null,
+        el("a", { class: "vu-btn tc-ideen-go", href: "/technical/ideen/#/" + encodeURIComponent(T), text: "Ideen-Engine öffnen →" }),
+        el("p", { class: "tc-ideen-foot", text: "Laut Methode, Forschung, nicht zertifiziert. Keine Handlungsempfehlung." + (a.asOf ? " Stand " + M.dateDe(a.asOf) + "." : "") })]);
+      host.hidden = false;
+    }).catch(function () { /* ohne Aktienblatt bleibt die Karte weg */ });
+    return host;
+  }
   function viewChart(main, route) {
     var T = route.ticker;
     if (!T) return viewChartPicker(main);
@@ -1444,7 +1473,8 @@
     var body = el("div", { class: "tc-studio", "aria-busy": "true" }, [el("div", { class: "tc-skel", style: "height:360px" })]);
     var tplPanel = route.params && (route.params.v || route.params.z) ? templatePanel(T, route.params) : null;
     if (tplPanel && route.tab === "studio") templateLayers(route.params);
-    put(main, [headHost, tplPanel, body]);
+    var ideen = ideenCard(T);
+    put(main, [headHost, tplPanel, body, ideen]);
 
     var instrumentP = loadInstrument(T), publishedP = loadPublishedClose(T), headPriced = false;
     /* Kopfkurs = veroeffentlichter Schlusskurs der Tagesreihe, dieselbe Zahl wie in Quant und Discover
@@ -1482,7 +1512,7 @@
       /* Verlauf der letzten 12 Monate: im Kapitel sofort, im Befund-Sheet erst beim Öffnen (dieselbe Rechnung). */
       var histOf = function () { if (!hist.length && !st.frozenSince) hist = VT.Formations.history(prep, fromIdx, t); return hist; };
       if (route.tab === "signals") return renderSignals(body, { T: T, S: S, analysis: analysis, F: F, levels: levels, hist: histOf(), inst: inst, D: D, st: st, name: name, teil: route.params && route.params.teil });
-      if (route.tab !== "studio") return renderSimple(body, { ctx: ctx, head: head, T: T, S: S, cs: cs, analysis: analysis, levels: levels, F: F, inst: inst, D: D, st: st, name: name, histOf: histOf, fromDate: b.timestamps[fromIdx] });
+      if (route.tab !== "studio") return renderSimple(body, { ideen: ideen, ctx: ctx, head: head, T: T, S: S, cs: cs, analysis: analysis, levels: levels, F: F, inst: inst, D: D, st: st, name: name, histOf: histOf, fromDate: b.timestamps[fromIdx] });
       var ind = { ema20: VT.Indicators.compute(S, "ema", { period: 20 }).values, ema50: VT.Indicators.compute(S, "ema", { period: 50 }).values, sma150: VT.Indicators.compute(S, "sma", { period: 150 }).values,
         bb: VT.Indicators.compute(S, "bollinger").values, rsi: VT.Indicators.compute(S, "rsi").values, macd: VT.Indicators.compute(S, "macd").values, stoch: VT.Indicators.compute(S, "stochastic").values };
       /* Weitere Katalog-Indikatoren; ohne Volumen liefert compute() einen Fehler und die Schicht bleibt leer. */
@@ -2143,7 +2173,7 @@
     put(body, [seriesNote(X.st),
       el("div", { class: "tk-tile tk-gl tk-say" }, [el("p", { class: "tk-eb tk-eb--l", text: "Was der Chart sagt" }), el("h2", { class: "tk-say-t", text: sum[0] }), el("div", { class: "tk-say-p" }, [h(U.verdict(sum[1]))])]),
       explainBtn, sh("Kursverlauf"), host, guideHost, legend, togs,
-      sh("Der Chart in drei Sätzen", [storyInfo]), story,
+      sh("Der Chart in drei Sätzen", [storyInfo]), story, X.ideen || null,
       X.st.frozenSince ? null : zoneCard(lv, S.close[t], sh), bh[0], bh[1], verlauf, sh("Kapitel"), chapters, foot]);
     /* Indikator-Fenster direkt unter dem Chart, aktive Indikatoren unter den Chips (Owner 18.11.2026). */
     if (togs.parentNode) togs.parentNode.insertBefore(activeHost, togs.nextSibling);
