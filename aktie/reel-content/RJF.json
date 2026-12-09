@@ -1,97 +1,35 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "RJF",
-  "stand": "2026-12-06",
+  "stand": "2026-12-09",
+  "datenstand": "2026-09-30",
   "hook": "Fast die Hälfte der Erlöse sind *Gebühren* auf Kundenvermögen.",
-  "satz": "Ein US-Finanzhaus, dessen Berater das Vermögen von Privatkunden betreuen, ergänzt um Investmentbank, Fonds und eine eigene Bank.",
+  "satz": "Ein US-Finanzhaus, dessen rund 9.300 Berater das Vermögen von Privatkunden betreuen, ergänzt um Investmentbank, Fonds und eine eigene Bank.",
   "karte": "Vermögensberater mit eigener Bank",
   "bausteine": [
-    {
-      "icon": "users",
-      "name": "Berater"
-    },
-    {
-      "icon": "bank",
-      "name": "Bank"
-    },
-    {
-      "icon": "chart",
-      "name": "Kapitalmarkt"
-    }
+    { "icon": "users", "name": "Berater" },
+    { "icon": "bank", "name": "Bank" },
+    { "icon": "chart", "name": "Kapitalmarkt" }
   ],
   "segmente": {
     "gj": 2026,
     "einheit": "Mio. $",
     "items": [
-      {
-        "name": "Private Client Group",
-        "icon": "users",
-        "umsatz": 11475,
-        "gewinn": 1736,
-        "text": "Finanzberater betreuen Privatkunden. 11.475 Mio. $ Nettoerlös, 1.736 Mio. $ Gewinn vor Steuern."
-      },
-      {
-        "name": "Bank",
-        "icon": "bank",
-        "umsatz": 1944,
-        "gewinn": 725,
-        "text": "Kredite und Einlagen, vor allem für die eigenen Kunden. 1.944 Mio. $ Nettoerlös, 725 Mio. $ Gewinn vor Steuern."
-      },
-      {
-        "name": "Capital Markets",
-        "icon": "chart",
-        "umsatz": 1870,
-        "gewinn": 214,
-        "text": "Investmentbanking und Handel für Firmen und Großanleger. 1.870 Mio. $ Nettoerlös, 214 Mio. $ Gewinn vor Steuern."
-      },
-      {
-        "name": "Asset Management",
-        "icon": "coin",
-        "umsatz": 1424,
-        "gewinn": 593,
-        "text": "Verwaltung von Fonds und Portfolios. 1.424 Mio. $ Nettoerlös, 593 Mio. $ Gewinn vor Steuern."
-      }
+      { "name": "Private Client Group", "icon": "users", "umsatz": 11475, "gewinn": 1736, "text": "Finanzberater betreuen Privatkunden. 11.475 Mio. $ Nettoerlös, 1.736 Mio. $ Gewinn vor Steuern." },
+      { "name": "Bank", "icon": "bank", "umsatz": 1944, "gewinn": 725, "text": "Kredite und Einlagen, vor allem für die eigenen Kunden. 1.944 Mio. $ Nettoerlös, 725 Mio. $ Gewinn vor Steuern." },
+      { "name": "Capital Markets", "icon": "chart", "umsatz": 1870, "gewinn": 214, "text": "Investmentbanking und Handel für Firmen und Großanleger. 1.870 Mio. $ Nettoerlös, 214 Mio. $ Gewinn vor Steuern." },
+      { "name": "Asset Management", "icon": "coin", "umsatz": 1424, "gewinn": 593, "text": "Verwaltung von Fonds und Portfolios. 1.424 Mio. $ Nettoerlös, 593 Mio. $ Gewinn vor Steuern." }
     ]
   },
   "geldquellen": {
     "gj": 2026,
     "items": [
-      {
-        "name": "Verwaltungsgebühren",
-        "icon": "coin",
-        "anteil": 48,
-        "text": "Laufende Gebühren auf betreutes Kundenvermögen: 8.397 Mio. $."
-      },
-      {
-        "name": "Zinserträge",
-        "icon": "pct",
-        "anteil": 23,
-        "text": "Zinsen auf Kredite, Wertpapiere und Kundengelder: 3.995 Mio. $ vor Zinsaufwand."
-      },
-      {
-        "name": "Handel und Provisionen",
-        "icon": "chart",
-        "anteil": 14,
-        "text": "Provisionen und Handelsergebnis, wenn Kunden Wertpapiere handeln: 2.498 Mio. $."
-      },
-      {
-        "name": "Konto-/Servicegebühren",
-        "icon": "card",
-        "anteil": 7,
-        "text": "Entgelte rund um Konten und Depots: 1.268 Mio. $."
-      },
-      {
-        "name": "Investmentbanking",
-        "icon": "building",
-        "anteil": 7,
-        "text": "Beratung bei Übernahmen und Platzierung von Wertpapieren: 1.148 Mio. $."
-      },
-      {
-        "name": "Sonstiges",
-        "icon": "dots",
-        "anteil": 1,
-        "text": "Übrige Erlöse: 233 Mio. $."
-      }
+      { "name": "Verwaltungsgebühren", "icon": "coin", "anteil": 48, "text": "Laufende Gebühren auf betreutes Kundenvermögen: 8.397 Mio. $." },
+      { "name": "Zinserträge", "icon": "pct", "anteil": 23, "text": "Zinsen auf Kredite, Wertpapiere und Kundengelder: 3.995 Mio. $ vor Zinsaufwand." },
+      { "name": "Handel und Provisionen", "icon": "chart", "anteil": 14, "text": "Provisionen und Handelsergebnis, wenn Kunden Wertpapiere handeln: 2.498 Mio. $." },
+      { "name": "Konto-/Servicegebühren", "icon": "card", "anteil": 7, "text": "Entgelte rund um Konten und Depots: 1.268 Mio. $." },
+      { "name": "Investmentbanking", "icon": "building", "anteil": 7, "text": "Beratung bei Übernahmen und Platzierung von Wertpapieren: 1.148 Mio. $." },
+      { "name": "Sonstiges", "icon": "dots", "anteil": 1, "text": "Übrige Erlöse: 233 Mio. $." }
     ]
   },
   "schaetzfrage": {
@@ -101,65 +39,26 @@
     "text": "11.475 von 15.791 Mio. $ Nettoerlös kamen aus der Private Client Group."
   },
   "staerken": [
-    {
-      "icon": "loop",
-      "titel": "Wiederkehrende Gebühren",
-      "kurz": "48 % der Erlöse laufen regelmäßig ein.",
-      "text": "8.397 Mio. $ sind Gebühren auf verwaltetes Vermögen. Sie fallen an, solange das Geld der Kunden betreut wird, nicht nur beim Handeln."
-    },
-    {
-      "icon": "users",
-      "titel": "Sehr großes Kundenvermögen",
-      "kurz": "1,94 Billionen $ betreut.",
-      "text": "Ende September 2026 betreute Raymond James Kundenvermögen von 1.935,3 Mrd. $. Daran bemisst sich ein großer Teil der Gebühren."
-    },
-    {
-      "icon": "scale",
-      "titel": "Vier Sparten, alle mit Gewinn",
-      "kurz": "Bank und Fonds ergänzen die Beratung.",
-      "text": "Im Geschäftsjahr 2026 erzielten alle vier Sparten einen Gewinn vor Steuern, zusammen mit dem Bereich Sonstiges 3.075 Mio. $."
-    }
+    { "icon": "loop", "titel": "Wiederkehrende Gebühren", "kurz": "48 % der Erlöse laufen regelmäßig ein.", "text": "8.397 Mio. $ sind Gebühren auf verwaltetes Vermögen. Sie fallen an, solange das Geld der Kunden betreut wird, nicht nur beim Handeln." },
+    { "icon": "users", "titel": "Sehr großes Kundenvermögen", "kurz": "1,95 Billionen $ Ende Oktober 2026.", "text": "Ende Oktober 2026 betreute Raymond James Kundenvermögen von 1.950,6 Mrd. $, 11 % mehr als ein Jahr zuvor. Im Geschäftsjahr 2026 kam der Vermögensverwalter Clark Capital dazu." },
+    { "icon": "scale", "titel": "Vier Sparten, alle mit Gewinn", "kurz": "2.368 Mio. $ Gewinn im Jahr 2026.", "text": "Im Geschäftsjahr bis September 2026 erzielten alle vier Sparten einen Gewinn vor Steuern. Unterm Strich verdiente Raymond James 2.368 Mio. $." }
   ],
   "risiken": [
-    {
-      "icon": "down",
-      "titel": "Abhängig von den Börsen",
-      "kurz": "Fallende Kurse, weniger Gebühren.",
-      "text": "Die Verwaltungsgebühren bemessen sich am Wert der Kundendepots. Sinken die Kurse, sinken die Gebühren ohne Zutun des Unternehmens."
-    },
-    {
-      "icon": "pct",
-      "titel": "Zinsniveau",
-      "kurz": "Zinsmarge der Bank zuletzt 2,60 %.",
-      "text": "Fast ein Viertel der Erlöse sind Zinserträge. Die Zinsmarge der Bank lag im Schlussquartal bei 2,60 % und damit unter dem Vorjahr."
-    },
-    {
-      "icon": "users",
-      "titel": "Wettbewerb um Berater",
-      "kurz": "Berater können wechseln.",
-      "text": "Das Geschäft hängt an den Finanzberatern. Wechselt ein Berater zur Konkurrenz, gehen oft auch seine Kunden mit."
-    }
+    { "icon": "down", "titel": "Abhängig von den Börsen", "kurz": "Fallende Kurse, weniger Gebühren.", "text": "Die Verwaltungsgebühren bemessen sich am Wert der Kundendepots. Sinken die Kurse, sinken die Gebühren ohne Zutun des Unternehmens." },
+    { "icon": "pct", "titel": "Zinsniveau", "kurz": "Zinsmarge der Bank zuletzt 2,60 %.", "text": "Fast ein Viertel der Erlöse sind Zinserträge. Die Zinsmarge der Bank lag von Juli bis September 2026 bei 2,60 % nach 2,71 % ein Jahr zuvor." },
+    { "icon": "users", "titel": "Wettbewerb um Berater", "kurz": "Berater können wechseln.", "text": "Das Geschäft hängt an den Finanzberatern, Ende September 2026 waren es 9.341. Wechselt ein Berater zur Konkurrenz, gehen oft auch seine Kunden mit." }
   ],
   "quiz": {
     "frage": "Welche Sparte bringt den meisten Erlös?",
-    "optionen": [
-      "Capital Markets",
-      "Bank",
-      "Private Client Group"
-    ],
+    "optionen": ["Capital Markets", "Bank", "Private Client Group"],
     "richtig": 2,
     "text": "Die Private Client Group brachte 11.475 Mio. $ Nettoerlös, mehr als alle anderen Sparten zusammen."
   },
   "belege": [
-    {
-      "titel": "Raymond James Financial: Ergebnisse 4. Quartal und Geschäftsjahr 2026 (Form 8-K, Mitteilung)",
-      "url": "https://www.sec.gov/Archives/edgar/data/0000720005/000072000526000080/rjf20260930q426earnings.htm",
-      "abgerufen": "2026-12-06"
-    },
-    {
-      "titel": "Raymond James Financial: Präsentation zum 4. Quartal des Geschäftsjahrs 2026 (Form 8-K)",
-      "url": "https://www.sec.gov/Archives/edgar/data/0000720005/000072000526000080/rjf0930q426presentation.htm",
-      "abgerufen": "2026-12-06"
-    }
+    { "titel": "Raymond James Financial: Ergebnisse 4. Quartal und Geschäftsjahr 2026 (Form 8-K, Mitteilung)", "url": "https://www.sec.gov/Archives/edgar/data/0000720005/000072000526000080/rjf20260930q426earnings.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Raymond James Financial: Präsentation zum 4. Quartal des Geschäftsjahrs 2026 (Form 8-K)", "url": "https://www.sec.gov/Archives/edgar/data/0000720005/000072000526000080/rjf0930q426presentation.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Raymond James Financial: Jahresbericht Geschäftsjahr 2026 (Form 10-K, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/720005/000072000526000086/rjf-20260930.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Raymond James Financial: Geschäftszahlen Oktober 2026 (Form 8-K, 25.11.2026)", "url": "https://www.sec.gov/Archives/edgar/data/720005/000072000526000088/exhibit991rjf2026octopdata.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Raymond James Financial: Dividende und neues Rückkaufprogramm über 2 Mrd. $ (Form 8-K, 07.12.2026)", "url": "https://www.sec.gov/Archives/edgar/data/720005/000072000526000091/rjf-20261202.htm", "abgerufen": "2026-12-09" }
   ]
 }
