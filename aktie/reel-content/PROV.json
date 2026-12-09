@@ -1,14 +1,23 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "PROV",
-  "stand": "2026-12-07",
+  "stand": "2026-12-09",
   "hook": "Eine Sparkasse, bei der über die Hälfte der Kredite *Einfamilienhäuser* sind.",
   "satz": "Provident Financial Holdings ist die Mutter der Provident Savings Bank mit 13 Filialen im Inland Empire östlich von Los Angeles.",
   "karte": "Sparbank aus Kalifornien",
   "bausteine": [
-    { "icon": "home", "name": "Hauskredite" },
-    { "icon": "building", "name": "Mehrfamilien" },
-    { "icon": "wallet", "name": "Einlagen" }
+    {
+      "icon": "home",
+      "name": "Hauskredite"
+    },
+    {
+      "icon": "building",
+      "name": "Mehrfamilien"
+    },
+    {
+      "icon": "wallet",
+      "name": "Einlagen"
+    }
   ],
   "schaetzfrage": {
     "frage": "Wie viel Prozent der Kredite waren Mitte 2026 Einfamilienhaus-Kredite?",
@@ -17,23 +26,71 @@
     "text": "565,9 von 1.028,6 Mio. $ Krediten, also rund 55 %, waren am 30.06.2026 Kredite für Einfamilienhäuser."
   },
   "staerken": [
-    { "icon": "shield", "titel": "Kaum faule Kredite", "kurz": "Nur 0,04 % der Bilanz notleidend.", "text": "Notleidende Vermögenswerte lagen am 30.06.2026 bei nur 505.000 $, das sind 0,04 % der Bilanzsumme von 1,21 Mrd. $." },
-    { "icon": "up", "titel": "Gewinn gestiegen", "kurz": "6,66 Mio. $ im Geschäftsjahr 2026.", "text": "Im Geschäftsjahr bis Juni 2026 stieg der Gewinn um 6 % auf 6,66 Mio. $, je Aktie von 0,93 $ auf 1,03 $." },
-    { "icon": "coin", "titel": "Ausschüttung an Aktionäre", "kurz": "0,56 $ Dividende im Geschäftsjahr.", "text": "Die Bank zahlte 0,14 $ je Quartal und kaufte zusätzlich eigene Aktien zurück, im letzten Quartal 89.974 Stück." }
+    {
+      "icon": "shield",
+      "titel": "Kaum faule Kredite",
+      "kurz": "Nur 0,04 % der Bilanz notleidend.",
+      "text": "Notleidende Vermögenswerte lagen am 30.09.2026 bei 0,04 % der Bilanzsumme von 1,21 Mrd. $, wie schon Ende Juni 2026."
+    },
+    {
+      "icon": "up",
+      "titel": "Zinsmarge gestiegen",
+      "kurz": "3,32 % im Quartal bis September.",
+      "text": "Im Quartal bis September 2026 stieg die Zinsmarge auf 3,32 % nach 3,00 % ein Jahr zuvor, der Zinsüberschuss um 9 % auf 9,77 Mio. $."
+    },
+    {
+      "icon": "coin",
+      "titel": "Ausschüttung an Aktionäre",
+      "kurz": "0,14 $ Dividende je Quartal.",
+      "text": "Die Bank zahlt 0,14 $ je Quartal und kaufte im Quartal bis September 2026 86.431 eigene Aktien zurück. Im Oktober 2026 kam ein neues Rückkaufprogramm hinzu."
+    }
   ],
   "risiken": [
-    { "icon": "pct", "titel": "Hohe Kosten", "kurz": "Kostenquote 77,32 %.", "text": "Von jedem Dollar Ertrag gingen im Geschäftsjahr 2026 gut 77 Cent für Kosten drauf. Viel Puffer bleibt da nicht." },
-    { "icon": "pin", "titel": "Eine Region", "kurz": "Nur Riverside und San Bernardino.", "text": "Alle 13 Filialen liegen in zwei Bezirken Südkaliforniens. Ein schwacher Immobilienmarkt dort trifft die Bank direkt." },
-    { "icon": "loop", "titel": "Zinsabhängig", "kurz": "Zinsmarge 3,09 % im Jahr.", "text": "Die Bank lebt von der Zinsdifferenz. Ältere Hauskredite mit festen Zinsen und teurere Einlagen können die Marge drücken." }
+    {
+      "icon": "pct",
+      "titel": "Hohe Kosten",
+      "kurz": "Kostenquote 72 %.",
+      "text": "Von jedem Dollar Ertrag gingen im Quartal bis September 2026 rund 72 Cent für Kosten drauf, nach 78 Cent ein Jahr zuvor. Viel Puffer bleibt nicht."
+    },
+    {
+      "icon": "pin",
+      "titel": "Eine Region",
+      "kurz": "Nur Riverside und San Bernardino.",
+      "text": "Alle 13 Filialen liegen in zwei Bezirken Südkaliforniens. Ein schwacher Immobilienmarkt dort trifft die Bank direkt."
+    },
+    {
+      "icon": "loop",
+      "titel": "Zinsabhängig",
+      "kurz": "Gewinn 1,57 Mio. $ im Quartal.",
+      "text": "Im Quartal bis September 2026 fiel der Gewinn um 6 % auf 1,57 Mio. $, weil die Bank 777.000 $ für mögliche Kreditausfälle zurücklegte."
+    }
   ],
   "quiz": {
     "frage": "Wie viele Baukredite hatte Provident Mitte 2026 im Bestand?",
-    "optionen": ["Keine", "Ein Drittel", "Die Hälfte"],
+    "optionen": [
+      "Keine",
+      "Ein Drittel",
+      "Die Hälfte"
+    ],
     "richtig": 0,
     "text": "Am 30.06.2026 standen 0 $ Baukredite in den Büchern. Der Großteil sind Ein- und Mehrfamilienhäuser."
   },
   "belege": [
-    { "titel": "Provident Financial Holdings Reports Fourth Quarter and Fiscal 2026 Results (Finviz)", "url": "https://finviz.com/news/373150/provident-financial-holdings-reports-fourth-quarter-and-fiscal-2026-results", "abgerufen": "2026-12-07" },
-    { "titel": "Provident Financial Holdings Reports Fourth Quarter and Fiscal 2026 Results (Barchart)", "url": "https://www.barchart.com/story/news/3495063/provident-financial-holdings-reports-fourth-quarter-and-fiscal-2026-results", "abgerufen": "2026-12-07" }
-  ]
+    {
+      "titel": "Provident Financial Holdings: Ergebnisse erstes Quartal Geschäftsjahr 2027 (Pressemitteilung)",
+      "url": "https://finviz.com/news/408478/provident-financial-holdings-reports-first-quarter-of-fiscal-2027-results",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Provident Financial Holdings: Meldungsliste 10-Q (SEC)",
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001010470&type=10-Q",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Provident Financial Holdings Reports Fourth Quarter and Fiscal 2026 Results (Finviz)",
+      "url": "https://finviz.com/news/373150/provident-financial-holdings-reports-fourth-quarter-and-fiscal-2026-results",
+      "abgerufen": "2026-12-07"
+    }
+  ],
+  "datenstand": "2026-09-30"
 }

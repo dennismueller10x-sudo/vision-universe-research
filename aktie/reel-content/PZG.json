@@ -1,33 +1,90 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "PZG",
-  "stand": "2026-12-07",
-  "hook": "Eine Goldfirma, die noch *kein* Gramm Gold fördert und nur vier Angestellte hat.",
-  "satz": "Gold-Entwickler aus den USA mit zwei Projekten: Grassy Mountain in Oregon, das kurz vor der Genehmigung steht, und Sleeper in Nevada.",
+  "stand": "2026-12-09",
+  "datenstand": "2026-09-30",
+  "hook": "Die Goldmine soll 190 Mio. $ kosten, in der Kasse liegen *8,3* Mio. $.",
+  "satz": "Gold-Entwickler aus den USA mit zwei Projekten: Grassy Mountain in Oregon, das die Bundesgenehmigungen hat, und Sleeper in Nevada.",
   "karte": "Goldprojekte vor dem Bau",
   "bausteine": [
-    { "icon": "gem", "name": "Goldprojekte" },
-    { "icon": "scale", "name": "Genehmigung" },
-    { "icon": "factory", "name": "Minenbau" }
+    {
+      "icon": "gem",
+      "name": "Goldprojekte"
+    },
+    {
+      "icon": "scale",
+      "name": "Genehmigung"
+    },
+    {
+      "icon": "factory",
+      "name": "Minenbau"
+    }
   ],
   "staerken": [
-    { "icon": "scale", "titel": "Bundesgenehmigung erteilt", "kurz": "Grassy Mountain kommt voran.", "text": "Im Januar 2026 hat die US-Landbehörde BLM den Abbauplan für Grassy Mountain genehmigt. Das Land Oregon legte im Dezember 2025 den Entwurf seiner Genehmigungen vor." },
-    { "icon": "chart", "titel": "Studie mit Zahlen", "kurz": "Rund 41.000 Unzen Gold im Jahr.", "text": "Laut Technischem Bericht soll die Untertagemine über 9,3 Jahre im Schnitt 41.400 Unzen Gold pro Jahr liefern. Das ist ein Plan, keine Gewissheit." },
-    { "icon": "wallet", "titel": "Kasse aufgefüllt", "kurz": "9,9 statt 1,4 Mio. $ Bargeld.", "text": "Durch neue Aktien stieg das Bargeld von 1,35 Mio. $ (Juni 2025) auf 9,93 Mio. $ (Juni 2026). Damit sollen Brunnen und eine Stromleitung angegangen werden." }
+    {
+      "icon": "scale",
+      "titel": "Bundesgenehmigung erteilt",
+      "kurz": "Grassy Mountain kommt voran.",
+      "text": "Im Januar 2026 fiel die Umweltentscheidung der US-Landbehörde BLM, im September 2026 genehmigte sie den Abbauplan. Die Landesgenehmigungen Oregons erwartete die Firma noch 2026."
+    },
+    {
+      "icon": "chart",
+      "titel": "Neue Machbarkeitsstudie",
+      "kurz": "Rund 41.000 Unzen Gold im Jahr.",
+      "text": "Laut Studie vom Mai 2026 soll die Untertagemine über 9,3 Jahre rund 41.000 Unzen Gold pro Jahr liefern, insgesamt 385.800 Unzen. Das ist ein Plan, keine Gewissheit."
+    },
+    {
+      "icon": "wallet",
+      "titel": "Kasse aufgefüllt",
+      "kurz": "8,3 statt 1,4 Mio. $ Bargeld.",
+      "text": "Durch neue Aktien stieg das Bargeld von 1,35 Mio. $ (Juni 2025) auf 8,33 Mio. $ (September 2026). Ende 2025 waren es zwischenzeitlich nur 3,54 Mio. $."
+    }
   ],
   "risiken": [
-    { "icon": "wallet", "titel": "Großer Geldbedarf", "kurz": "Bau kostet rund 190 Mio. $.", "text": "Der Bau von Grassy Mountain soll anfangs 189,8 Mio. $ kosten. Ende Juni 2026 hatte die Firma 9,9 Mio. $ Bargeld, nach Plan genug bis etwa März 2027." },
-    { "icon": "down", "titel": "Laufende Verluste", "kurz": "Kein Umsatz, nur Kosten.", "text": "Im Geschäftsjahr bis Juni 2026 lag der Nettoverlust bei 15,6 Mio. $. Die Aktienzahl stieg in einem Jahr von 75,4 auf 86,1 Mio." },
-    { "icon": "gem", "titel": "Abhängig vom Goldpreis", "kurz": "Der Plan rechnet mit 3.600 $ je Unze.", "text": "Die Wirtschaftlichkeit der Mine hängt am Goldpreis. Fällt er deutlich unter die Annahme der Studie, sieht die Rechnung anders aus." }
+    {
+      "icon": "wallet",
+      "titel": "Großer Geldbedarf",
+      "kurz": "Bau kostet rund 190 Mio. $.",
+      "text": "Der Bau von Grassy Mountain soll laut Studie anfangs 189,8 Mio. $ kosten. Ende September 2026 hatte die Firma 8,3 Mio. $ Bargeld. Die Finanzierung des Baus ist offen."
+    },
+    {
+      "icon": "down",
+      "titel": "Laufende Verluste",
+      "kurz": "Kein Umsatz, nur Kosten.",
+      "text": "Im Quartal bis September 2026 lag der Nettoverlust bei 4,6 Mio. $, im Geschäftsjahr bis Juni 2026 bei 15,6 Mio. $. Die Aktienzahl stieg von 77,6 Mio. (09/2025) auf 86,5 Mio. (11/2026)."
+    },
+    {
+      "icon": "gem",
+      "titel": "Abhängig vom Goldpreis",
+      "kurz": "Die Studie rechnet mit 3.600 $ je Unze.",
+      "text": "Die Wirtschaftlichkeit der Mine hängt am Goldpreis. Fällt er deutlich unter die Annahme der Studie, sieht die Rechnung anders aus."
+    }
   ],
   "quiz": {
     "frage": "In welchem US-Staat liegt das Projekt Grassy Mountain?",
-    "optionen": ["Nevada", "Oregon", "Alaska"],
+    "optionen": [
+      "Nevada",
+      "Oregon",
+      "Alaska"
+    ],
     "richtig": 1,
     "text": "Grassy Mountain liegt im Malheur County in Oregon. Das zweite Projekt, Sleeper, liegt in Nevada."
   },
   "belege": [
-    { "titel": "Paramount Gold Nevada: Jahresbericht Geschäftsjahr bis 30.06.2026 (Form 10-K)", "url": "https://www.sec.gov/Archives/edgar/data/1629210/000119312526394400/pzg-20260630.htm", "abgerufen": "2026-12-07" },
-    { "titel": "Paramount Gold Nevada: Quartalsbericht bis 30.09.2026 (Form 10-Q)", "url": "https://www.sec.gov/Archives/edgar/data/1629210/000119312526460705/pzg-20260930.htm", "abgerufen": "2026-12-07" }
+    {
+      "titel": "Paramount Gold: Ergebnisse der Machbarkeitsstudie Grassy Mountain (28.05.2026)",
+      "url": "https://investingnews.com/paramount-gold-announces-results-of-feasibility-study-for-the-grassy-mountain-gold-project/",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Paramount Gold: BLM genehmigt Abbauplan für Grassy Mountain (02.09.2026)",
+      "url": "https://finviz.com/news/387845/paramount-gold-announces-blm-approval-of-plan-of-operations-and-determination-of-financial-guarantee-for-the-grassy-mountain-project",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "SEC: Meldungen von Paramount Gold Nevada (10-Q, 10-K, 8-K)",
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001629210&type=10-Q",
+      "abgerufen": "2026-12-09"
+    }
   ]
 }

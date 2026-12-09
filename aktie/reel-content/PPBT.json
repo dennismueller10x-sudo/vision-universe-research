@@ -1,33 +1,95 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "PPBT",
-  "stand": "2026-12-07",
+  "stand": "2026-12-09",
   "hook": "Ein Antikörper mit *Kappe*, der erst im Tumor scharf werden soll.",
   "satz": "Ein Biotech-Unternehmen aus Rehovot in Israel, das Antikörper gegen Krebs entwickelt, die T-Zellen und NK-Zellen gleichzeitig auf den Tumor lenken.",
   "karte": "Krebsforschung aus Israel",
   "bausteine": [
-    { "icon": "flask", "name": "Antikörper" },
-    { "icon": "shield", "name": "Immunzellen" },
-    { "icon": "search", "name": "Studien" }
+    {
+      "icon": "flask",
+      "name": "Antikörper"
+    },
+    {
+      "icon": "shield",
+      "name": "Immunzellen"
+    },
+    {
+      "icon": "search",
+      "name": "Studien"
+    }
   ],
   "staerken": [
-    { "icon": "flask", "titel": "Plattform CAPTN-3", "kurz": "Drei Ziele in einem Antikörper.", "text": "Die tri-spezifischen Antikörper binden an den Tumor und holen T-Zellen und NK-Zellen heran. Eine Kappe soll die Wirkung auf den Tumor begrenzen." },
-    { "icon": "heart", "titel": "Bessere Verträglichkeit", "kurz": "Im Tierversuch bis 300-fache Dosis.", "text": "In einer Toxikologie-Studie vertrug man IM1240 in bis zu 300-fach höherer Dosis als eine Variante ohne Kappe, mit kaum Zytokinfreisetzung." },
-    { "icon": "box", "titel": "Weitere Wirkstoffe", "kurz": "CM24 und NT219 aus Phase 2.", "text": "CM24 (Bauchspeicheldrüsenkrebs) und NT219 (Kopf-Hals-Krebs) wurden schon in Phase-2-Studien getestet und sollen über Partner weiterlaufen." }
+    {
+      "icon": "flask",
+      "titel": "Plattform CAPTN-3",
+      "kurz": "Drei Ziele in einem Antikörper.",
+      "text": "Die tri-spezifischen Antikörper binden an den Tumor und holen T-Zellen und NK-Zellen heran. Eine Kappe soll die Wirkung auf den Tumor begrenzen."
+    },
+    {
+      "icon": "heart",
+      "titel": "Bessere Verträglichkeit",
+      "kurz": "Im Tierversuch bis 300-fache Dosis.",
+      "text": "In einer Toxikologie-Studie vertrug man IM1240 in bis zu 300-fach höherer Dosis als eine Variante ohne Kappe, mit kaum Zytokinfreisetzung."
+    },
+    {
+      "icon": "box",
+      "titel": "Zweiter Kandidat",
+      "kurz": "IM1305 aus derselben Plattform.",
+      "text": "Neben IM1240 entwickelt Purple mit IM1305 einen zweiten Antikörper der CAPTN-3-Plattform, noch vorklinisch. Ältere Wirkstoffe wie CM24 und NT219 brauchen Partner."
+    }
   ],
   "risiken": [
-    { "icon": "wallet", "titel": "Kleine Kasse", "kurz": "9,5 Mio. $ Ende 2025.", "text": "Ende 2025 hatte Purple 9,5 Mio. $ an Geld und Festgeld. Nach eigener Schätzung reicht das bis ins Jahr 2027, danach braucht es neues Geld." },
-    { "icon": "clock", "titel": "Noch keine Studie am Menschen", "kurz": "IM1240 ist vorklinisch.", "text": "Der wichtigste Wirkstoff IM1240 wird erst auf eine Phase-1-Studie vorbereitet. Ob er beim Menschen wirkt, ist offen." },
-    { "icon": "down", "titel": "Wertberichtigung", "kurz": "20,5 Mio. $ abgeschrieben.", "text": "2025 schrieb Purple 20,5 Mio. $ auf CM24 und NT219 ab, weil die Entwicklung ohne Partner oder neues Geld nicht weitergeht. Verlust 2025: 26,4 Mio. $." }
+    {
+      "icon": "wallet",
+      "titel": "Kleine Kasse",
+      "kurz": "5,1 Mio. $ Ende September 2026.",
+      "text": "Ende September 2026 hatte Purple 5,1 Mio. $ an Geld und Festgeld. Im Dezember 2026 kamen brutto rund 3,25 Mio. $ aus neuen Aktien zu 0,75 $ je ADS hinzu."
+    },
+    {
+      "icon": "clock",
+      "titel": "Noch keine Studie am Menschen",
+      "kurz": "IM1240 ist vorklinisch.",
+      "text": "Den Antrag für die erste Studie am Menschen (IND) plant Purple für 2027. Ob IM1240 beim Menschen wirkt, ist offen. Die Firma führt ein Interims-Chef."
+    },
+    {
+      "icon": "pct",
+      "titel": "Verwässerung",
+      "kurz": "Neue Aktien und Optionsscheine.",
+      "text": "Zur Kapitalerhöhung im Dezember 2026 gehören Optionsscheine auf bis zu 8,7 Mio. weitere ADS. 2025 schrieb Purple zudem 20,5 Mio. $ auf CM24 und NT219 ab."
+    }
   ],
   "quiz": {
     "frage": "Was soll die „Kappe“ an den CAPTN-3-Antikörpern bewirken?",
-    "optionen": ["Längere Haltbarkeit", "Wirkung nur im Tumor", "Einnahme als Tablette"],
+    "optionen": [
+      "Längere Haltbarkeit",
+      "Wirkung nur im Tumor",
+      "Einnahme als Tablette"
+    ],
     "richtig": 1,
     "text": "Die Kappe soll die Immunreaktion auf das Tumorumfeld beschränken und so Nebenwirkungen senken."
   },
   "belege": [
-    { "titel": "Purple Biotech: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung, PDF)", "url": "https://s3.amazonaws.com/b2icontent.irpass.cc/2492/rl163236.pdf", "abgerufen": "2026-12-07" },
-    { "titel": "Purple Biotech Reports Fourth Quarter and Full Year 2025 Financial Results", "url": "https://finviz.com/news/337200/purple-biotech-reports-fourth-quarter-and-full-year-2025-financial-results", "abgerufen": "2026-12-07" }
-  ]
+    {
+      "titel": "Purple Biotech: Ergebnisse drittes Quartal 2026 und Geschäftsbericht",
+      "url": "https://finviz.com/news/423909/purple-biotech-reports-third-quarter-2026-financial-results-and-provides-business-update",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Purple Biotech: Preis der Kapitalerhöhung über 3,25 Mio. $ (07.12.2026)",
+      "url": "https://www.globenewswire.com/news-release/2026/12/07/3416813/0/en/purple-biotech-announces-pricing-of-3-25-million-public-offering.html",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Purple Biotech: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung, PDF)",
+      "url": "https://s3.amazonaws.com/b2icontent.irpass.cc/2492/rl163236.pdf",
+      "abgerufen": "2026-12-07"
+    },
+    {
+      "titel": "SEC: Meldungen von Purple Biotech",
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001614744&type=6-K",
+      "abgerufen": "2026-12-09"
+    }
+  ],
+  "datenstand": "2026-09-30"
 }
