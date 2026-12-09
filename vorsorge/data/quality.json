@@ -1,18 +1,18 @@
 {
  "schemaVersion": "vu-vorsorge-data-qa-2.0.0",
- "asOf": "2026-12-04",
+ "asOf": "2026-12-08",
  "scope": "TIINGO_ETF_INGEST",
  "ingest": {
   "status": "COMPLETE",
   "report": {
    "schemaVersion": "vu-vorsorge-ingest-report-1.0.0",
    "ingest": "vorsorge-ingest-2.0.0",
-   "activeTickers": 331,
+   "activeTickers": 332,
    "extraEtfs": 283,
    "onlyExtra": true,
-   "universeRows": 7585,
+   "universeRows": 7586,
    "keptFromPreviousRuns": 7303,
-   "processedOk": 282,
+   "processedOk": 283,
    "notFound": 0,
    "noPrices": 49,
    "failed": 49,
@@ -20,24 +20,24 @@
    "complete": true,
    "stoppedBecause": null,
    "thisRun": {
-    "requests": 13,
+    "requests": 3,
     "rateLimited": 0,
     "minutes": 0,
-    "newlyAttempted": 6
+    "newlyAttempted": 1
    }
   },
   "catalog": {
    "schemaVersion": "vu-vorsorge-catalog-stats-1.0.0",
    "source": "https://apimedia.tiingo.com/docs/tiingo/daily/supported_tickers.zip",
-   "catalogRows": 109519,
-   "etfRows": 10188,
-   "malformedRows": 184,
-   "activeRows": 7351,
+   "catalogRows": 109447,
+   "etfRows": 10192,
+   "malformedRows": 187,
+   "activeRows": 7352,
    "inactiveRows": 2653,
    "rowsWithoutPriceDates": 0,
-   "uniqueTickers": 9786,
+   "uniqueTickers": 9787,
    "tickersWithMultipleRows": 214,
-   "activeUniqueTickers": 7351,
+   "activeUniqueTickers": 7352,
    "byExchange": {
     "SHE": 436,
     "SHG": 442,
@@ -50,7 +50,7 @@
     "OTCMKTS": 137,
     "AMEX": 50,
     "OTCQB": 8,
-    "OTCGREY": 128,
+    "OTCGREY": 129,
     "NMFQS": 14,
     "OTCBB": 8,
     "EXPM": 22,
@@ -58,7 +58,7 @@
     "OTCCE": 1
    },
    "byCurrency": {
-    "USD": 9248,
+    "USD": 9249,
     "CNY": 754,
     "AUD": 2
    },
@@ -73,57 +73,57 @@
     "OTCMKTS": 115,
     "AMEX": 31,
     "OTCQB": 7,
-    "OTCGREY": 28,
+    "OTCGREY": 29,
     "OTCD": 2,
     "EXPM": 6,
     "NMFQS": 1
    },
    "otherAssetTypes": {
-    "Stock": 49395,
-    "Mutual Fund": 49936
+    "Stock": 49293,
+    "Mutual Fund": 49962
    },
-   "staleBefore": "2026-11-07",
-   "maxEndDate": "2026-12-07"
+   "staleBefore": "2026-11-08",
+   "maxEndDate": "2026-12-08"
   },
   "failedCount": 49
  },
  "layers": {
-  "raw": 10188,
-  "canonical": 7579,
-  "listings": 7596,
+  "raw": 10192,
+  "canonical": 7580,
+  "listings": 7597,
   "publicAnalysis": 3976,
   "complex": 2136,
   "archive": 9,
-  "review": 1475
+  "review": 1476
  },
  "counts": {
-  "rowsRead": 15559,
-  "listings": 7596,
-  "canonicalFunds": 7579,
-  "shareClasses": 7579,
-  "uniqueTickers": 7595,
+  "rowsRead": 15560,
+  "listings": 7597,
+  "canonicalFunds": 7580,
+  "shareClasses": 7580,
+  "uniqueTickers": 7596,
   "publicAnalysis": 3976,
   "complex": 2136,
   "archive": 9,
-  "review": 1475,
+  "review": 1476,
   "consumerVisible": 6112,
-  "withPriceHistory": 7586,
+  "withPriceHistory": 7587,
   "withHistory1Y": 5113,
   "withHistory3Y": 3455,
   "withHistory5Y": 2722,
   "withHistory10Y": 1610,
-  "withTotalReturn": 7199,
+  "withTotalReturn": 7200,
   "leveragedOrInverse": 845,
   "inactive": 9
  },
  "priceCoverage": {
-  "withAnyHistory": 7586,
-  "ratio": 0.9986835176408636,
+  "withAnyHistory": 7587,
+  "ratio": 0.9986836909306305,
   "y1": 5113,
   "y3": 3455,
   "y5": 2722,
   "y10": 1610,
-  "totalReturn": 7199
+  "totalReturn": 7200
  },
  "metadataCoverage": {
   "symbol": 1,
@@ -154,18 +154,18 @@
  },
  "missingMetadata": {
   "issuer": 3299,
-  "sector": 7596,
-  "theme": 6025,
-  "distributionPolicy": 2684,
-  "replicationMethod": 7596,
-  "ter": 7596,
-  "fundSize": 7596,
-  "inceptionDate": 7596,
-  "holdingsCount": 7596,
-  "isin": 7596,
-  "wkn": 7596,
-  "index": 6476,
-  "benchmark": 6476,
+  "sector": 7597,
+  "theme": 6026,
+  "distributionPolicy": 2685,
+  "replicationMethod": 7597,
+  "ter": 7597,
+  "fundSize": 7597,
+  "inceptionDate": 7597,
+  "holdingsCount": 7597,
+  "isin": 7597,
+  "wkn": 7597,
+  "index": 6477,
+  "benchmark": 6477,
   "assetClass": 897,
   "region": 4206,
   "name": 12
@@ -3449,14 +3449,14 @@
   }
  ],
  "productTypes": {
-  "ETF": 7498,
+  "ETF": 7499,
   "ETN": 20,
   "CEF": 37,
   "ETP": 33,
   "ETC": 8
  },
  "strategies": {
-  "EQUITY": 3081,
+  "EQUITY": 3082,
   "THEMATIC": 515,
   "MULTI_ASSET": 68,
   "BOND": 1154,
@@ -3475,7 +3475,7 @@
   "MONEY_MARKET": 28
  },
  "retirementClasses": {
-  "STANDARD": 4603,
+  "STANDARD": 4604,
   "KOMPLEX": 1378,
   "NICHT_EINORDENBAR": 693,
   "SEHR_KOMPLEX": 922
@@ -3483,7 +3483,7 @@
  "leveragedInverse": 845,
  "singleStock": 444,
  "currencies": {
-  "USD": 6868,
+  "USD": 6869,
   "CNY": 726,
   "AUD": 2
  },
@@ -3498,7 +3498,7 @@
   "OTCMKTS": 71,
   "AMEX": 31,
   "OTCQB": 7,
-  "OTCGREY": 30,
+  "OTCGREY": 31,
   "OTCD": 2,
   "EXPM": 7,
   "OTCBB": 1,
@@ -3506,10 +3506,10 @@
  },
  "countries": {
   "CN": 842,
-  "US": 6754
+  "US": 6755
  },
  "assetClasses": {
-  "EQUITY": 4715,
+  "EQUITY": 4716,
   "MULTI_ASSET": 293,
   "BOND": 1204,
   "COMMODITY": 175,
@@ -3521,7 +3521,7 @@
  "regions": {
   "CHINA": 894,
   "GERMANY": 6,
-  "USA": 1457,
+  "USA": 1458,
   "UNKNOWN": 4206,
   "GLOBAL": 426,
   "JAPAN": 41,
@@ -3575,7 +3575,7 @@
   "Vanguard": 156,
   "MFS": 15,
   "AllianceBernstein": 22,
-  "Franklin Templeton": 69,
+  "Franklin Templeton": 70,
   "DoubleLine": 13,
   "VegaShares": 7,
   "Cohen & Steers": 13,
@@ -3589,7 +3589,7 @@
   "T. Rowe Price": 36
  },
  "statuses": {
-  "ACTIVE": 7239,
+  "ACTIVE": 7240,
   "REVIEW": 348,
   "INACTIVE": 9
  },
@@ -3725,8 +3725,8 @@
     "id": "TIINGO",
     "type": "MARKET_DATA_PROVIDER",
     "status": "HEALTHY",
-    "lastSuccessfulFetch": "2026-12-04",
-    "items": 7586,
+    "lastSuccessfulFetch": "2026-12-08",
+    "items": 7587,
     "fields": "Kurse, Ausschüttungen, Splits, Namen"
    },
    {
