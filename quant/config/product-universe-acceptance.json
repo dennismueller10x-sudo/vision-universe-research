@@ -3,17 +3,17 @@
  "acceptedAt": "2026-12-06",
  "note": "Abgenommener Stand des Produktuniversums (Titel, darstellbare Charts, technisch bereit). Eine neue Abnahme ist eine Aenderung dieser Datei per PR mit Herleitung je Titel (coverage-delta.mjs, 'GEHT AUF'; Herleitung im Kopf von scripts/quant/tests/test_canonical_market.py). Geprueft wird sie taeglich im Quant-Produktionscheck (VU_DATENSTAND_ABNAHME=1): Abweichung = Alarm-Issue, kein roter Code-PR (Owner-Regel: Daten loesen Alarm aus und blockieren keinen Code-PR; Entscheidung 13.11.2026, Strang AK).",
  "abgenommen": {
-  "PRODUCT_TITLES": 5786,
+  "PRODUCT_TITLES": 5785,
   "R2_SERIES_AVAILABLE": 7833,
-  "HISTORICAL_CHART_AVAILABLE": 5785,
+  "HISTORICAL_CHART_AVAILABLE": 5784,
   "TECHNICAL_HISTORY_ELIGIBLE": 5349
  },
  "aktuellerPolicyStand": {
-  "PRODUCT_TITLES": 5786,
-  "HISTORICAL_CHART_AVAILABLE": 5785,
+  "PRODUCT_TITLES": 5785,
+  "HISTORICAL_CHART_AVAILABLE": 5784,
   "TECHNICAL_HISTORY_ELIGIBLE": 5349
  },
- "verzeichnisAusgeschlossen": 432,
+ "verzeichnisAusgeschlossen": 431,
  "technischZuKurz": [
   "AACI",
   "AACO",
@@ -433,7 +433,6 @@
   "WPAC",
   "WSBCO",
   "WSE",
-  "WTIB",
   "XCBE",
   "XE",
   "XFLH",
@@ -475,9 +474,9 @@
   },
   "messung": {
    "datei": "quant/data/market/history/coverage-metrics.json",
-   "commit": "6c232f62c8",
-   "lauf": 47615715978,
-   "generatedAt": "2026-12-06T06:01:33.447Z"
+   "commit": "06acfee06f",
+   "lauf": 48002110986,
+   "generatedAt": "2026-12-08T07:08:29.257Z"
   },
   "abgaengeNachGrund": {
    "CONFIRMED_LISTING_ENDED:ACQUISITION": [
@@ -832,6 +831,9 @@
    "CONFIRMED_LISTING_ENDED:TICKER_CHANGE": [
     "ref_JAB"
    ],
+   "CONFIRMED_LISTING_ENDED:TICKER_REUSED": [
+    "ref_ANSS"
+   ],
    "CONFIRMED_NON_EQUITY:DEBT": [
     "ref_GJO",
     "ref_GJT",
@@ -842,7 +844,7 @@
     "ref_TWOD"
    ],
    "CONFIRMED_NON_EQUITY:ETF": [
-    "ref_ANSS"
+    "ref_WTIB"
    ],
    "DORMANT_LISTING:FROZEN_CLOSE": [
     "ref_AACB",
@@ -1091,11 +1093,9 @@
     "ATLCL",
     "OXLCZ"
    ],
-   "neu": [
-    "ANSS"
-   ],
-   "lesart": "ATLCL und OXLCZ fuehrt das Boersenverzeichnis nach dem Notierungsende nicht mehr; sie bleiben EXCLUDED CONFIRMED_NON_EQUITY:DEBT ueber quant/config/confirmed-non-equity.json. ANSS: das Kuerzel des uebernommenen Ansys traegt heute ein ETF (Leverage Shares 1X Short Anthropic Daily ETF), Verzeichnisbeleg DIRECTORY_NAME:ETF."
+   "neu": [],
+   "lesart": "ATLCL und OXLCZ fuehrt das Boersenverzeichnis nach dem Notierungsende nicht mehr; sie bleiben EXCLUDED CONFIRMED_NON_EQUITY:DEBT ueber quant/config/confirmed-non-equity.json. ANSS (06.12.2026): das Kuerzel des uebernommenen Ansys (SEC-Delisting 17.07.2025) traegt heute ein ETF; die Verzeichniszeile beschreibt ein anderes Papier und bindet nicht mehr an ref_ANSS (apply-exchange-directory.mjs#judgeTickerReuse). Abgang jetzt CONFIRMED_LISTING_ENDED:TICKER_REUSED statt Verzeichnisbeleg."
   }
  },
- "herleitungNote": "Neuabnahme 06.12.2026 (Quant): jede Abweichung zum Stand vom 20.11. je Titel erklaert. Titel 6340 - 555 belegte Abgaenge (Gruende aus eligibility.json, je securityId) + 1 freigegebener Zugang (AETR) = 5786; Charts 6335 - 552 darstellbare Abgaenge + ANT (jetzt mit Reihe) + AETR = 5785; Technik 5700 - 360 technisch bereite Abgaenge + 9 gealtert = 5349 (AETR noch zu kurz); Ablage 7831 + AETR + ANT = 7833; Verzeichnisbelege 433 - ATLCL - OXLCZ (jetzt Register) + ANSS = 432. Geprueft in scripts/quant/tests/test_canonical_market.py (NeuabnahmeTests)."
+ "herleitungNote": "Neuabnahme 06.12.2026 (Quant): jede Abweichung zum Stand vom 20.11. je Titel erklaert. Titel 6340 - 556 belegte Abgaenge (Gruende aus eligibility.json, je securityId) + 1 freigegebener Zugang (AETR) = 5785; Charts 6335 - 553 darstellbare Abgaenge + ANT (jetzt mit Reihe) + AETR = 5784; Technik 5700 - 360 technisch bereite Abgaenge + 9 gealtert = 5349 (AETR noch zu kurz); Ablage 7831 + AETR + ANT = 7833; Verzeichnisbelege 433 - ATLCL - OXLCZ (jetzt Register) = 431 (ANSS seit 06.12. als Ticker-Wiederverwendung CONFIRMED_LISTING_ENDED:TICKER_REUSED, nicht mehr als Verzeichnisbeleg). Geprueft in scripts/quant/tests/test_canonical_market.py (NeuabnahmeTests). Nachtrag 08.12.2026: WTIB (USCF Oil Plus Bitcoin Strategy Fund, ETF laut Boersenverzeichnis vom 05.11.) verlaesst das Produkt ueber quant/config/confirmed-non-equity.json (#2677) als CONFIRMED_NON_EQUITY:ETF; darstellbar, technisch zu kurz (Technik unveraendert 5349)."
 }

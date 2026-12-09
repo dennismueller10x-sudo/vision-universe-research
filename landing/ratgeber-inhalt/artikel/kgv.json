@@ -15,7 +15,7 @@
   "KGV Aktie"
  ],
  "stand": "2026-11-23",
- "kurz": "Das <strong>KGV (Kurs-Gewinn-Verhältnis)</strong> teilt den Aktienkurs durch den Gewinn je Aktie eines Jahres. Es sagt, wie viele Jahresgewinne du beim Kauf bezahlst, wenn der Gewinn gleich bliebe. Coca-Cola kostete am 20.11.2026 rund 97 $ bei 3,40 $ Gewinn je Aktie: <strong>KGV 28,5</strong>. Der Median aller 2.130 US-Aktien mit Gewinn lag bei <strong>18,7</strong>. Ein hohes KGV heißt: Anleger zahlen viel für heutigen Gewinn, meist weil sie mehr Wachstum erwarten.",
+ "kurz": "Das <strong>KGV (Kurs-Gewinn-Verhältnis)</strong> teilt den Aktienkurs durch den Gewinn je Aktie eines Jahres. Es sagt, wie viele Jahresgewinne du beim Kauf bezahlst, wenn der Gewinn gleich bliebe. Coca-Cola kostete am {{stand}} rund {{KO.kurs|usd0}} bei {{KO.gewinnJeAktie}} Gewinn je Aktie: <strong>KGV {{KO.kgv}}</strong>. Der Median aller {{markt.anzahl}} US-Aktien mit Gewinn lag bei <strong>{{markt.kgvMedian}}</strong>. Ein hohes KGV heißt: Anleger zahlen viel für heutigen Gewinn, meist weil sie mehr Wachstum erwarten.",
  "abschnitte": [
   {
    "id": "was-ist",
@@ -37,7 +37,7 @@
   {
    "id": "vergleich",
    "h2": "Hohes oder niedriges KGV: echte Beispiele",
-   "html": "<p>Das KGV allein sagt wenig. Spannend wird es im Vergleich: mit anderen Firmen, mit der eigenen Branche und mit dem ganzen Markt. So sah es am 20.11.2026 aus:</p>",
+   "html": "<p>Das KGV allein sagt wenig. Spannend wird es im Vergleich: mit anderen Firmen, mit der eigenen Branche und mit dem ganzen Markt. So sah es am {{stand}} aus:</p>",
    "grafiken": [
     {
      "typ": "kgv-vergleich",
@@ -54,7 +54,7 @@
      "max": 60
     }
    ],
-   "nach": "<p>Auffällig: Nvidia hatte mit 15,9 ein niedrigeres KGV als der Markt, obwohl der Umsatz im Jahr davor um mehr als 80 % gewachsen war. Tesla lag mit 380 weit darüber, weil der Gewinn je Aktie mit 0,91 $ klein war und Anleger trotzdem einen hohen Preis zahlten. PepsiCo und Coca-Cola verkaufen ähnliche Produkte und lagen trotzdem bei 17,7 und 28,5.</p>"
+   "nach": "<p>Auffällig: Nvidia kam auf ein KGV von {{NVDA.kgv}} (Median des Markts: {{markt.kgvMedian}}), bei einem Umsatzwachstum von {{NVDA.umsatzWachstum|apct0}} in zwölf Monaten. Tesla lag mit {{TSLA.kgv|d0}} weit darüber, weil der Gewinn je Aktie mit {{TSLA.gewinnJeAktie}} klein war und Anleger trotzdem einen hohen Preis zahlten. PepsiCo und Coca-Cola verkaufen ähnliche Produkte und lagen trotzdem bei {{PEP.kgv}} und {{KO.kgv}}.</p>"
   },
   {
    "id": "bedeutung",
@@ -121,22 +121,22 @@
   {
    "id": "berechnen",
    "h2": "KGV selbst berechnen: in drei Schritten",
-   "html": "<p>Den umgekehrten Wert nennt man <strong>Gewinnrendite</strong>: 3,40 ÷ 96,99 = 3,5 %. So viel Gewinn erwirtschaftet die Firma im Jahr, gemessen am Kurs.</p>",
+   "html": "<p>Den umgekehrten Wert nennt man <strong>Gewinnrendite</strong>: {{KO.gewinnJeAktie|d2}} ÷ {{KO.kurs|d2}} = {{=KO.gewinnJeAktie/KO.kurs|pct}}. So viel Gewinn erwirtschaftet die Firma im Jahr, gemessen am Kurs.</p>",
    "grafiken": [
     {
      "typ": "schrittkarten",
      "items": [
       {
        "titel": "Kurs nachsehen",
-       "text": "Zum Beispiel 96,99 $ für Coca-Cola."
+       "text": "Zum Beispiel {{KO.kurs}} für Coca-Cola."
       },
       {
        "titel": "Gewinn je Aktie nachsehen",
-       "text": "Die letzten vier Quartale: 3,40 $ (im Bericht: EPS)."
+       "text": "Die letzten vier Quartale: {{KO.gewinnJeAktie}} (im Bericht: EPS)."
       },
       {
        "titel": "Teilen",
-       "text": "96,99 ÷ 3,40 = 28,5"
+       "text": "{{KO.kurs|d2}} ÷ {{KO.gewinnJeAktie|d2}} = {{KO.kgv}}"
       }
      ]
     }
@@ -152,7 +152,7 @@
  "faq": [
   {
    "f": "Was ist ein gutes KGV?",
-   "a": "Ein allgemein gutes KGV gibt es nicht. Ob ein KGV hoch oder niedrig ist, zeigt erst der Vergleich: mit der Branche, mit der eigenen Vergangenheit der Firma und mit dem Markt. Der Median aller US-Aktien mit Gewinn lag am 20.11.2026 bei 18,7."
+   "a": "Ein allgemein gutes KGV gibt es nicht. Ob ein KGV hoch oder niedrig ist, zeigt erst der Vergleich: mit der Branche, mit der eigenen Vergangenheit der Firma und mit dem Markt. Der Median aller US-Aktien mit Gewinn lag am {{stand}} bei {{markt.kgvMedian}}."
   },
   {
    "f": "Warum hat eine Aktie kein KGV?",
@@ -169,7 +169,7 @@
  ],
  "quellen": [
   {
-   "titel": "Kurse und Gewinn je Aktie: Vision Universe Datenbank, Schlusskurs 20.11.2026, Gewinne aus den SEC-Quartalsberichten (10-K/10-Q) der Unternehmen"
+   "titel": "Kurse und Gewinn je Aktie: Vision Universe Datenbank, Schlusskurs {{stand}}, Gewinne aus den SEC-Quartalsberichten (10-K/10-Q) der Unternehmen"
   },
   {
    "titel": "U.S. Securities and Exchange Commission: Unternehmensberichte (EDGAR)",

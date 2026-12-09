@@ -17,6 +17,9 @@ import { teilKarten } from './ratgeber.mjs';
 const nurRatgeber = process.argv.includes('--nur-ratgeber');
 // --weitere: nur die von Hand gepflegten Seiten ohne eigenes Story-Layout (Rechtliches, Instagram, Partner, Newsletter).
 const nurWeitere = process.argv.includes('--weitere');
+// --nur-report: nur die Bilder des Aktienreports im Web (Magnificent 7, scripts/report-mag7.mjs).
+const nurReport = process.argv.includes('--nur-report');
+import { reportKarten } from './report-mag7.mjs';
 
 import { WEITERE, ICON, RECHT, teilenTags } from './teilen.mjs';
 
@@ -56,7 +59,7 @@ const browser = await chromium.launch(process.env.CHROMIUM_PATH ? { executablePa
 const page = await browser.newPage({ viewport: { width: 1200, height: 630 }, deviceScaleFactor: 1 });
 await mkdir(resolve(root, 'assets/share'), { recursive: true });
 const done = [];
-for (const path of nurRatgeber || nurWeitere ? [] : ['index.html', ...SITE_PAGES]) {
+for (const path of nurRatgeber || nurWeitere || nurReport ? [] : ['index.html', ...SITE_PAGES]) {
   const html = await readFile(resolve(out, path), 'utf8');
   const d = describe(path, html);
   const phone = (img) => `<div class="aphone"><div class="in">${ahdr}<div class="scr"><img src="/${img}" alt=""></div><img class="adock" src="/web/img/app/dock.png" alt=""></div></div>`;
@@ -111,9 +114,10 @@ p{margin-top:18px;font-size:23px;font-weight:600;color:#333;line-height:1.35;max
   console.log(`${k.schluessel.padEnd(36)} ${file}`);
   return file;
 }
-if (!nurWeitere) for (const k of teilKarten()) await karte(k);
+if (!nurWeitere && !nurReport) for (const k of teilKarten()) await karte(k);
+if (!nurWeitere && !nurRatgeber) for (const k of reportKarten()) await karte(k);
 const weitere = [];
-if (!nurRatgeber) for (const [path, icon, bereich, h1, satz, bild] of WEITERE) weitere.push({ path, satz, h1, file: await karte({ schluessel: path.replace(/\/index\.html$/, '').replace(/\//g, '-'), icon: ICON[icon], bereich, h1, satz, bild }) });
+if (!nurRatgeber && !nurReport) for (const [path, icon, bereich, h1, satz, bild] of WEITERE) weitere.push({ path, satz, h1, file: await karte({ schluessel: path.replace(/\/index\.html$/, '').replace(/\//g, '-'), icon: ICON[icon], bereich, h1, satz, bild }) });
 await browser.close();
 server.close();
 await rm(out, { recursive: true, force: true });

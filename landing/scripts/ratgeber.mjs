@@ -18,6 +18,56 @@ const mrd = (x) => (x == null ? '–' : `${zahl(x / 1e9, x >= 1e11 ? 0 : 1)} Mrd
 const datum = (iso) => { const [y, m, d] = String(iso).split('-'); return `${d}.${m}.${y}`; };
 const ic = (paths, size = 22) => `<svg class="rg-ic" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths}</svg>`;
 
+// Platzhalter für Zahlen im Text (monatliche Aktualisierung, Owner 07.12.2026): {{KO.kgv}}, {{MSFT.marge|pct0}},
+// {{=MSFT.investitionenUSD+AMZN.investitionenUSD|mrd0}}, {{stand}}, {{markt.kgvMedian}}, {{serie.SPCX.hoch}}.
+// Die Werte kommen aus daten.json, damit Grafik und Text nach jedem Neueinfrieren übereinstimmen.
+const STANDARD = {kurs: 'usd', gewinnJeAktie: 'usd', kgv: 'd1', dividendenRendite: 'pct', marktwertUSD: 'mrd0', aktienAnzahl: 'stk', umsatzUSD: 'mrd',
+  gewinnUSD: 'mrd', cashflowUSD: 'mrd', investitionenUSD: 'mrd', freeCashflowUSD: 'mrd', schuldenUSD: 'mrd', barUSD: 'mrd', nettoschuldenUSD: 'mrd',
+  marge: 'pct0', umsatzWachstum: 'spct0', rendite12m: 'spct0', kgvMedian: 'd1', anzahl: 'd0', start: 'usd', hoch: 'usd', tief: 'usd', jetzt: 'usd',
+  startDatum: 'datum', hochDatum: 'datum', tiefDatum: 'datum'};
+const FORMATE = {
+  d0: (v) => zahl(v, 0), d1: (v) => zahl(v, 1), d2: (v) => zahl(v, 2), usd: (v) => usd(v, 2), usd0: (v) => usd(v, 0),
+  mrd: (v) => `${zahl(Math.abs(v) / 1e9, Math.abs(v) >= 1e11 ? 0 : 1)} Mrd. $`, mrd0: (v) => `${zahl(Math.abs(v) / 1e9, 0)} Mrd. $`, mrd1: (v) => `${zahl(Math.abs(v) / 1e9, 1)} Mrd. $`,
+  stk: (v) => `${zahl(v / 1e9, 2)} Mrd.`, stk1: (v) => `${zahl(v / 1e9, 1)} Mrd.`, pct: (v) => pct(v, 1), pct0: (v) => pct(v, 0),
+  spct0: (v) => `${v >= 0 ? '+' : '−'}${zahl(Math.abs(v) * 100, 0)} %`, apct0: (v) => `${zahl(Math.abs(v) * 100, 0)} %`, cent: (v) => zahl(v * 100, 0), datum: (v) => datum(v),
+};
+function platzWert(D, ref) {
+  if (ref === 'stand') return D.stand;
+  const [a, b, c] = ref.split('.');
+  if (a === 'markt') return D.markt[b];
+  if (a === 'serie') {
+    const p = D.serien?.[b]; if (!p) throw new Error(`Platzhalter ${ref}: keine Kursreihe`);
+    const v = p.map((x) => x[1]), hi = v.indexOf(Math.max(...v)), lo = v.indexOf(Math.min(...v));
+    return {start: v[0], startDatum: p[0][0], hoch: v[hi], hochDatum: p[hi][0], tief: v[lo], tiefDatum: p[lo][0], jetzt: v.at(-1)}[c];
+  }
+  const x = D.aktien[a];
+  if (!x || x[b] == null) throw new Error(`Platzhalter ${ref}: kein Wert in daten.json`);
+  return x[b];
+}
+export function platzhalter(text, D) {
+  return String(text).replace(/\{\{(=?)([^}|]+)(?:\|(\w+))?\}\}/g, (m, rechnen, ausdruck, format) => {
+    const refs = ausdruck.trim();
+    let v, f = format;
+    if (rechnen) {
+      const formel = refs.replace(/[A-Za-z][\w]*(?:\.[\w]+)+|stand/g, (r) => { const w = platzWert(D, r); if (typeof w !== 'number') throw new Error(`Platzhalter ${r} ist keine Zahl`); return `(${w})`; });
+      if (!/^[\d.()+\-*/\se]+$/.test(formel)) throw new Error(`Platzhalter-Formel ungültig: ${m}`);
+      v = Function(`return (${formel});`)();
+    } else {
+      v = platzWert(D, refs);
+      f = f || STANDARD[refs.split('.').at(-1)] || (refs === 'stand' ? 'datum' : 'd1');
+    }
+    if (!FORMATE[f || 'd1']) throw new Error(`Platzhalter-Format unbekannt: ${m}`);
+    return FORMATE[f || 'd1'](v);
+  });
+}
+const PLATZ = /\{\{[^}]+\}\}/;
+function platzAlle(o, D) {
+  if (typeof o === 'string') return platzhalter(o, D);
+  if (Array.isArray(o)) return o.map((x) => platzAlle(x, D));
+  if (o && typeof o === 'object') return Object.fromEntries(Object.entries(o).map(([k, v]) => [k, platzAlle(v, D)]));
+  return o;
+}
+
 export function laden(base = root) {
   const dir = resolve(base, 'ratgeber-inhalt');
   const welten = JSON.parse(readFileSync(resolve(dir, 'welten.json'), 'utf8'));
@@ -33,6 +83,11 @@ export function laden(base = root) {
     const T = JSON.parse(readFileSync(resolve(dir, 'indizes-texte.json'), 'utf8')), D = JSON.parse(readFileSync(resolve(dir, 'indizes.json'), 'utf8'));
     welten.welten.push({...T.welt, artikel: T.indizes.map((t) => [`${t.id}-aktien`, `${t.name}: Welche Aktien sind drin?`])});
     for (const t of T.indizes) artikel[`${t.id}-aktien`] = indexArtikel(t, D.indizes.find((x) => x.id === t.id), D.erzeugt);
+  }
+  // Platzhalter füllen; Artikel mit Zahlen aus daten.json tragen mindestens deren Stand.
+  for (const [k, a] of Object.entries(artikel)) {
+    const roh = JSON.stringify(a), gebunden = PLATZ.test(roh);
+    if (gebunden) artikel[k] = {...platzAlle(a, daten), stand: a.stand > daten.stand ? a.stand : daten.stand, datenGebunden: true};
   }
   for (const a of Object.values(artikel)) if (!welten.welten.some((w) => w.id === a.welt)) throw new Error(`Ratgeber ${a.slug}: unbekannte Welt ${a.welt}`);
   return {welten, daten, artikel};
@@ -469,14 +524,14 @@ function grafik(g, D) {
 }
 
 /* ------------------------------------------------------------------ Seiten ------------------------------------------------------------------ */
-function chrome(newsHtml, tiefe) {
+function chrome(newsHtml, tiefe, aktiv = 'ratgeber') {
   const bodyStart = newsHtml.indexOf('>', newsHtml.indexOf('<body')) + 1;
   let top = newsHtml.slice(bodyStart, newsHtml.indexOf('<main'));
   let bottom = newsHtml.slice(newsHtml.indexOf('</main>') + 7, newsHtml.lastIndexOf('</body>'));
   const pre = '../'.repeat(tiefe);
   const fix = (s) => s.replace(/<vu-navigation><\/vu-navigation><script src="\/assets\/site-navigation\.js"><\/script>/g, '')
     .replace(/ aria-current="page"/g, '').replace(/(href|src)="\.\.\//g, `$1="${pre}`)
-    .replace(new RegExp(`href="${pre.replace(/\./g, '\\.')}ratgeber/"`, 'g'), `href="${pre}ratgeber/" aria-current="page"`);
+    .replace(new RegExp(`href="${pre.replace(/\./g, '\\.')}${aktiv}/"`, 'g'), `href="${pre}${aktiv}/" aria-current="page"`);
   return {top: fix(top).trim(), bottom: fix(bottom).trim()};
 }
 
@@ -488,9 +543,10 @@ function teilBild(pfad) {
   return null;
 }
 
-function seite({pfad, titel, beschreibung, ld, body, bild, newsHtml}) {
+// Auch für den Aktienreport im Web (scripts/report-mag7.mjs): `aktiv` markiert den Menüpunkt, `kopf` hängt Stil/Skript an.
+export function seite({pfad, titel, beschreibung, ld, body, bild, newsHtml, aktiv = 'ratgeber', kopf = ''}) {
   const tiefe = pfad.split('/').length - 1, pre = '../'.repeat(tiefe), url = `${SITE}/${pfad.replace('index.html', '')}`;
-  const c = chrome(newsHtml, tiefe);
+  const c = chrome(newsHtml, tiefe, aktiv);
   const og = bild || teilBild(pfad) || `${SITE}/assets/share/news.jpg`;
   return `<!doctype html>
 <html lang="de" class="vw">
@@ -521,7 +577,7 @@ function seite({pfad, titel, beschreibung, ld, body, bild, newsHtml}) {
 <script src="${pre}web/site.js" defer></script>
 <script src="${pre}web/consent.js" defer></script>
 <script src="${pre}web/ratgeber.js" defer></script>
-<meta name="vu-ga" content="">
+${kopf}<meta name="vu-ga" content="">
 <script type="application/ld+json">${JSON.stringify({'@context': 'https://schema.org', '@graph': ld}).replace(/</g, '\\u003c')}</script>
 </head>
 <body>

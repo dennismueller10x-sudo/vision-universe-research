@@ -1,0 +1,27 @@
+{
+ "schema": "vu-module-2",
+ "id": "reels",
+ "label": "Reels",
+ "status": "BETA",
+ "route": "/reels/",
+ "access": "free",
+ "navigation": {
+  "group": "products",
+  "order": 13,
+  "label": "Reels",
+  "href": "/reels/",
+  "icon": "reels",
+  "claim": "Firmen in zwei Minuten verstehen",
+  "entries": [
+   ["Übersicht", "/reels/", "⌂"],
+   ["Musterbeispiele", "/reels/#beispiele", "▶"],
+   ["Reel suchen", "/reels/#suche", "⌕"],
+   ["So findest du sie", "/reels/#finden", "▤"]
+  ]
+ },
+ "data": [],
+ "reads": [],
+ "tests": [
+  "products/reels/tests/*.test.mjs"
+ ]
+}

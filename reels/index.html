@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="dark" data-theme-mode="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#08080a">
+<link rel="icon" href="data:,">
+<title>Reels — Vision Universe®</title>
+<meta name="description" content="Firmen in zwei Minuten verstehen: Reels zu fast 5.000 US-Aktien mit Geschäft, Geldquellen, Stärken, Kehrseite und Quiz, belegt aus Pflichtberichten.">
+<!-- Produktbereich Reels (Owner 07.12.2026): zeigt das Unternehmens-Reel der Aktienseite (aktie/reel.js, Inhalte aktie/reel-content)
+     mit Beispielen und Suche. Abspielen immer auf der Aktienseite /aktie/#/<T>/reel. -->
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<link rel="stylesheet" href="/aktie/reel.css?v=1">
+<link rel="stylesheet" href="/reels/reels.css?v=1">
+</head>
+<body class="rl"><vu-navigation theme="dark" no-preview></vu-navigation><script src="/assets/site-navigation.js"></script>
+<main class="rl-main" id="rl-main">
+  <section class="rl-hero">
+    <p class="rl-tag">Reels</p>
+    <h1>Jede Firma in <mark>zwei Minuten</mark> verstanden.</h1>
+    <p class="rl-sub">Was die Firma macht, woher das Geld kommt, was sie stark macht und was dagegen spricht. Mit Schätzfrage, Quiz und Firmenkarte zum Sammeln. Jede Zahl ist aus Pflichtberichten belegt.</p>
+    <p class="rl-count" id="rl-count" aria-live="polite"></p>
+  </section>
+
+  <section id="beispiele" aria-labelledby="rl-bsp">
+    <h2 id="rl-bsp">Beispiele</h2>
+    <div class="rl-cards" id="rl-cards">
+      <a class="rl-card" href="/aktie/#/AMZN/reel"><b>Amazon</b><span>Reel ansehen</span></a>
+      <a class="rl-card" href="/aktie/#/TSLA/reel"><b>Tesla</b><span>Reel ansehen</span></a>
+      <a class="rl-card" href="/aktie/#/NVDA/reel"><b>NVIDIA</b><span>Reel ansehen</span></a>
+      <a class="rl-card" href="/aktie/#/AAPL/reel"><b>Apple</b><span>Reel ansehen</span></a>
+    </div>
+  </section>
+
+  <section id="suche" aria-labelledby="rl-such">
+    <h2 id="rl-such">Reel zu einer Aktie</h2>
+    <form class="rl-search" id="rl-search" autocomplete="off">
+      <label for="rl-q">Kürzel eingeben, zum Beispiel MSFT</label>
+      <div><input id="rl-q" name="q" type="text" inputmode="latin" autocapitalize="characters" spellcheck="false" maxlength="10" placeholder="Kürzel"><button type="submit">Abspielen</button></div>
+      <p id="rl-msg" role="status"></p>
+    </form>
+  </section>
+
+  <section id="finden" aria-labelledby="rl-wo">
+    <h2 id="rl-wo">So findest du jedes Reel</h2>
+    <ol class="rl-steps">
+      <li><b>Aktie öffnen</b><span>Über die Suche oder Discover die Seite einer Aktie aufrufen.</span></li>
+      <li><b>Unter dem Chart tippen</b><span>Die Leiste „… in 2 Minuten verstehen“ startet das Reel.</span></li>
+      <li><b>Tippen für weiter</b><span>Szene für Szene, am Ende Quiz und Firmenkarte.</span></li>
+    </ol>
+  </section>
+
+  <p class="rl-note">Reels beschreiben Unternehmen. Sie sind keine Anlageberatung und keine Empfehlung.</p>
+</main>
+<noscript><p style="padding:24px">Die Beispiele oben funktionieren auch ohne JavaScript.</p></noscript>
+<script src="/aktie/reel.js?v=1"></script>
+<script src="/reels/app.js?v=1"></script>
+</body>
+</html>

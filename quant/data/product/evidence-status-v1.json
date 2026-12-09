@@ -1,6 +1,6 @@
 {
  "schemaVersion": "evidence-status-1.0.0",
- "generatedAt": "2026-12-08T00:38:34.164Z",
+ "generatedAt": "2026-12-09T00:57:43.592Z",
  "kinds": [
   {
    "id": "HISTORICAL_REPLAY",
@@ -35,9 +35,9 @@
     "outOfSample": "nicht anwendbar - beschreibt, prüft keine Regel"
    },
    "coverage": {
-    "universe": 5334,
+    "universe": 5335,
     "covered": 5046,
-    "available": 4132,
+    "available": 4131,
     "sufficient": {
      "m1": 2057,
      "m3": 1985,
@@ -48,9 +48,9 @@
      "m6": 735
     },
     "reasons": {
-     "NOT_COVERED": 288,
+     "NOT_COVERED": 289,
      "NO_PRICE_CONDITION_TODAY": 843,
-     "NO_COMPARABLE_CASE": 71
+     "NO_COMPARABLE_CASE": 72
     }
    }
   },
@@ -81,7 +81,7 @@
     "sample": 929129,
     "period": [
      "1992-01-31",
-     "2026-12-04"
+     "2026-12-07"
     ],
     "costs": {
      "roundTripBps": 20,
@@ -130,7 +130,7 @@
      "id": "PIT_FUNDAMENTALS",
      "label": "Fundamentaldaten zeitpunktgenau",
      "required": "datierbar je Wert",
-     "measured": "4946 von 5786 Titeln",
+     "measured": "4946 von 5785 Titeln",
      "state": "PASS"
     },
     {
@@ -169,7 +169,7 @@
      "id": "PIT",
      "label": "Stände unverändert (contentHash)",
      "required": "bestanden",
-     "measured": "49 von 49 geprüft",
+     "measured": "50 von 50 geprüft",
      "state": "PASS"
     },
     {
@@ -183,14 +183,14 @@
      "id": "HISTORYDATES",
      "label": "veröffentlichte Stichtage",
      "required": "120",
-     "measured": "49",
+     "measured": "50",
      "state": "FAIL"
     },
     {
      "id": "HISTORYSPAN",
      "label": "Spanne der Historie",
      "required": "180 Tage",
-     "measured": "88 Tage",
+     "measured": "89 Tage",
      "state": "FAIL"
     },
     {
@@ -263,8 +263,8 @@
     {
      "id": "MOMENTUM_IMPROVED",
      "trust": "LIMITED",
-     "n": 87028,
-     "titles": 4865,
+     "n": 87092,
+     "titles": 4867,
      "displayAllowed": true,
      "failed": [
       "survivorship",
@@ -274,8 +274,8 @@
     {
      "id": "MOMENTUM_DETERIORATED",
      "trust": "LIMITED",
-     "n": 86702,
-     "titles": 4860,
+     "n": 86872,
+     "titles": 4870,
      "displayAllowed": true,
      "failed": [
       "oos",
@@ -287,7 +287,7 @@
     {
      "id": "TREND_UP",
      "trust": "LIMITED",
-     "n": 84309,
+     "n": 84363,
      "titles": 4840,
      "displayAllowed": true,
      "failed": [
@@ -298,8 +298,8 @@
     {
      "id": "TREND_DOWN",
      "trust": "LIMITED",
-     "n": 83794,
-     "titles": 4823,
+     "n": 83932,
+     "titles": 4834,
      "displayAllowed": true,
      "failed": [
       "oos",
@@ -312,8 +312,8 @@
     {
      "id": "NEW_52W_HIGH",
      "trust": "LIMITED",
-     "n": 55185,
-     "titles": 4630,
+     "n": 55220,
+     "titles": 4634,
      "displayAllowed": true,
      "failed": [
       "oos",
@@ -337,9 +337,9 @@
    "setupRules": 9
   },
   "HISTORICAL_REPLAY_COVERAGE": {
-   "universe": 5334,
+   "universe": 5335,
    "covered": 5046,
-   "available": 4132,
+   "available": 4131,
    "sufficient": {
     "m1": 2057,
     "m3": 1985,
@@ -350,9 +350,9 @@
     "m6": 735
    },
    "reasons": {
-    "NOT_COVERED": 288,
+    "NOT_COVERED": 289,
     "NO_PRICE_CONDITION_TODAY": 843,
-    "NO_COMPARABLE_CASE": 71
+    "NO_COMPARABLE_CASE": 72
    }
   }
  }

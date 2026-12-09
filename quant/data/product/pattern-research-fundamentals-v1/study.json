@@ -7,7 +7,7 @@
   "count": 15
  },
  "family": "PIT_FUNDAMENTAL_OVERLAY",
- "generatedAt": "2026-12-08T00:24:17.000Z",
+ "generatedAt": "2026-12-09T00:39:19.000Z",
  "backtest": "NOT_CERTIFIED",
  "publication": {
   "predictionAllowed": false,
@@ -31,7 +31,7 @@
   "consequence": "Das Beobachtungsfenster dieser Familie ist kuerzer als das der Kursstudie und umfasst wenige Marktphasen. Die Walk-Forward-Bloecke sind entsprechend kurz; das steht im Artefakt und ist kein Detail."
  },
  "population": {
-  "seriesConsidered": 5601,
+  "seriesConsidered": 5600,
   "seriesWithFundamentals": 4306,
   "observations": 340422,
   "dropped": {
@@ -41,7 +41,7 @@
   },
   "restriction": "Nur Beobachtungen, zu deren Stichtag mindestens eine Bilanz eingereicht war. Die Basisquote gilt fuer genau diese Grundgesamtheit.",
   "firstDate": "2018-01-24",
-  "lastDate": "2026-12-04",
+  "lastDate": "2026-12-07",
   "priceSeriesType": "SPLIT_ADJUSTED",
   "totalReturn": false,
   "totalReturnNote": "Split-, nicht dividendenbereinigt. Ein Titel mit hoher Ausschuettung ist hier systematisch schwaecher als seine Gesamtrendite. Das betrifft Gewinner und Nicht-Gewinner gleichermassen und wird nicht durch einen Schaetzwert ersetzt."
@@ -605,7 +605,7 @@
      "price": {
       "id": "weak-12m-momentum",
       "lift": 1.378,
-      "support": 69630
+      "support": 69629
      },
      "fundamental": {
       "id": "shrinking-revenue",
@@ -2402,7 +2402,7 @@
      "price": {
       "id": "weak-12m-momentum",
       "lift": 1.378,
-      "support": 69630
+      "support": 69629
      },
      "fundamental": {
       "id": "low-gross-margin",
@@ -2840,7 +2840,7 @@
      "price": {
       "id": "weak-12m-momentum",
       "lift": 1.378,
-      "support": 69630
+      "support": 69629
      },
      "fundamental": {
       "id": "strong-equity-base",
@@ -2867,26 +2867,26 @@
       "value": false
      }
     ],
-    "support": 36606,
+    "support": 36605,
     "winners": 6115,
     "population": 242367,
     "notMeasurable": 155,
     "outcomeUnavailableInPattern": 0,
     "baseRate": 0.117351,
-    "conditionalRate": 0.167049,
+    "conditionalRate": 0.167054,
     "lift": 1.4235,
     "wilsonInterval": [
-     0.163263,
-     0.170905
+     0.163267,
+     0.17091
     ],
     "pValue": 0,
     "significantAfterCorrection": true,
     "lossThreshold": -0.5,
-    "losses": 13339,
+    "losses": 13338,
     "baseLossRate": 0.165171,
-    "conditionalLossRate": 0.364394,
-    "lossLift": 2.2062,
-    "asymmetry": 0.6452,
+    "conditionalLossRate": 0.364376,
+    "lossLift": 2.2061,
+    "asymmetry": 0.6453,
     "medianForwardReturn": -0.2353,
     "medianForwardReturnNetOfFrictions": -0.2376,
     "medianForwardReturnPopulation": 0.0291,
@@ -2897,8 +2897,8 @@
      "winners": 4701
     },
     "outOfSample": {
-     "lift": 1.3278,
-     "support": 29541,
+     "lift": 1.3279,
+     "support": 29540,
      "winners": 4292
     },
     "parameterStability": {
@@ -2913,7 +2913,7 @@
      "price": {
       "id": "weak-12m-momentum",
       "lift": 1.378,
-      "support": 69630
+      "support": 69629
      },
      "fundamental": {
       "id": "loss-making",
@@ -3013,28 +3013,28 @@
       "value": -0.1
      }
     ],
-    "support": 6691,
+    "support": 6692,
     "winners": 1131,
     "population": 221661,
     "notMeasurable": 20861,
     "outcomeUnavailableInPattern": 0,
     "baseRate": 0.118993,
-    "conditionalRate": 0.169033,
-    "lift": 1.4205,
+    "conditionalRate": 0.169008,
+    "lift": 1.4203,
     "wilsonInterval": [
-     0.160243,
-     0.178203
+     0.160219,
+     0.178176
     ],
     "pValue": 0,
     "significantAfterCorrection": true,
     "lossThreshold": -0.5,
-    "losses": 2704,
+    "losses": 2705,
     "baseLossRate": 0.161278,
-    "conditionalLossRate": 0.404125,
-    "lossLift": 2.5058,
-    "asymmetry": 0.5669,
-    "medianForwardReturn": -0.3388,
-    "medianForwardReturnNetOfFrictions": -0.3408,
+    "conditionalLossRate": 0.404214,
+    "lossLift": 2.5063,
+    "asymmetry": 0.5667,
+    "medianForwardReturn": -0.339,
+    "medianForwardReturnNetOfFrictions": -0.341,
     "medianForwardReturnPopulation": 0.0291,
     "medianMaxDrawdownWithinHorizon": -0.7346,
     "inSample": {
@@ -3043,23 +3043,23 @@
      "winners": 982
     },
     "outOfSample": {
-     "lift": 1.2192,
-     "support": 5580,
+     "lift": 1.219,
+     "support": 5581,
      "winners": 752
     },
     "parameterStability": {
      "state": "MEASURED",
-     "medianLift": 1.4205,
+     "medianLift": 1.4203,
      "minLift": 1.36,
      "maxLift": 1.4268,
-     "relativeSpread": 0.047
+     "relativeSpread": 0.0471
     },
     "verdict": "ROBUST",
     "halves": {
      "price": {
       "id": "six-month-thrust",
-      "lift": 1.2438,
-      "support": 21481
+      "lift": 1.2437,
+      "support": 21482
      },
      "fundamental": {
       "id": "burning-cash",
@@ -3067,7 +3067,7 @@
       "support": 48453
      }
     },
-    "incremental": 1.1293,
+    "incremental": 1.1292,
     "addsOverBetterHalf": true
    },
    {
@@ -3132,7 +3132,7 @@
      "price": {
       "id": "weak-12m-momentum",
       "lift": 1.378,
-      "support": 69630
+      "support": 69629
      },
      "fundamental": {
       "id": "heavy-dilution",
@@ -3278,7 +3278,7 @@
      "price": {
       "id": "weak-12m-momentum",
       "lift": 1.378,
-      "support": 69630
+      "support": 69629
      },
      "fundamental": {
       "id": "high-revenue-growth",
@@ -3286,7 +3286,7 @@
       "support": 30480
      }
     },
-    "incremental": 1.0208,
+    "incremental": 1.0207,
     "addsOverBetterHalf": true
    },
    {
@@ -4112,7 +4112,7 @@
      "price": {
       "id": "weak-12m-momentum",
       "lift": 1.378,
-      "support": 69630
+      "support": 69629
      },
      "fundamental": {
       "id": "very-high-revenue-growth",
@@ -4330,8 +4330,8 @@
     "halves": {
      "price": {
       "id": "six-month-thrust",
-      "lift": 1.2438,
-      "support": 21481
+      "lift": 1.2437,
+      "support": 21482
      },
      "fundamental": {
       "id": "shrinking-revenue",
@@ -4339,7 +4339,7 @@
       "support": 42036
      }
     },
-    "incremental": 1.0996,
+    "incremental": 1.0997,
     "addsOverBetterHalf": true
    },
    {
@@ -4403,8 +4403,8 @@
     "halves": {
      "price": {
       "id": "six-month-thrust",
-      "lift": 1.2438,
-      "support": 21481
+      "lift": 1.2437,
+      "support": 21482
      },
      "fundamental": {
       "id": "loss-making",
@@ -4476,8 +4476,8 @@
     "halves": {
      "price": {
       "id": "six-month-thrust",
-      "lift": 1.2438,
-      "support": 21481
+      "lift": 1.2437,
+      "support": 21482
      },
      "fundamental": {
       "id": "low-gross-margin",
@@ -4485,7 +4485,7 @@
       "support": 35605
      }
     },
-    "incremental": 1.0989,
+    "incremental": 1.099,
     "addsOverBetterHalf": true
    },
    {
@@ -4549,8 +4549,8 @@
     "halves": {
      "price": {
       "id": "six-month-thrust",
-      "lift": 1.2438,
-      "support": 21481
+      "lift": 1.2437,
+      "support": 21482
      },
      "fundamental": {
       "id": "capex-heavy",
@@ -4622,8 +4622,8 @@
     "halves": {
      "price": {
       "id": "six-month-thrust",
-      "lift": 1.2438,
-      "support": 21481
+      "lift": 1.2437,
+      "support": 21482
      },
      "fundamental": {
       "id": "heavy-dilution",
@@ -4796,28 +4796,28 @@
       "value": -0.1
      }
     ],
-    "support": 22453,
+    "support": 22452,
     "winners": 3588,
     "population": 221661,
     "notMeasurable": 20861,
     "outcomeUnavailableInPattern": 0,
     "baseRate": 0.118993,
-    "conditionalRate": 0.1598,
-    "lift": 1.3429,
+    "conditionalRate": 0.159808,
+    "lift": 1.343,
     "wilsonInterval": [
-     0.155066,
-     0.164652
+     0.155073,
+     0.164659
     ],
     "pValue": 0,
     "significantAfterCorrection": true,
     "lossThreshold": -0.5,
-    "losses": 9308,
+    "losses": 9307,
     "baseLossRate": 0.161278,
-    "conditionalLossRate": 0.414555,
-    "lossLift": 2.5704,
+    "conditionalLossRate": 0.414529,
+    "lossLift": 2.5703,
     "asymmetry": 0.5225,
-    "medianForwardReturn": -0.3336,
-    "medianForwardReturnNetOfFrictions": -0.3356,
+    "medianForwardReturn": -0.3335,
+    "medianForwardReturnNetOfFrictions": -0.3355,
     "medianForwardReturnPopulation": 0.0291,
     "medianMaxDrawdownWithinHorizon": -0.7565,
     "inSample": {
@@ -4826,23 +4826,23 @@
      "winners": 2492
     },
     "outOfSample": {
-     "lift": 1.2582,
-     "support": 18630,
+     "lift": 1.2583,
+     "support": 18629,
      "winners": 2591
     },
     "parameterStability": {
      "state": "MEASURED",
      "medianLift": 1.345,
-     "minLift": 1.3429,
+     "minLift": 1.343,
      "maxLift": 1.3547,
-     "relativeSpread": 0.0088
+     "relativeSpread": 0.0087
     },
     "verdict": "ROBUST",
     "halves": {
      "price": {
       "id": "weak-12m-momentum",
       "lift": 1.378,
-      "support": 69630
+      "support": 69629
      },
      "fundamental": {
       "id": "burning-cash",
@@ -4850,7 +4850,7 @@
       "support": 48453
      }
     },
-    "incremental": 0.9745,
+    "incremental": 0.9746,
     "addsOverBetterHalf": false
    },
    {
@@ -5061,7 +5061,7 @@
      "price": {
       "id": "weak-12m-momentum",
       "lift": 1.378,
-      "support": 69630
+      "support": 69629
      },
      "fundamental": {
       "id": "positive-free-cash-flow",
@@ -5161,26 +5161,26 @@
       "value": 0.2
      }
     ],
-    "support": 22107,
+    "support": 22106,
     "winners": 3491,
     "population": 236251,
     "notMeasurable": 6271,
     "outcomeUnavailableInPattern": 0,
     "baseRate": 0.118336,
-    "conditionalRate": 0.157914,
+    "conditionalRate": 0.157921,
     "lift": 1.3345,
     "wilsonInterval": [
-     0.153166,
-     0.16278
+     0.153173,
+     0.162788
     ],
     "pValue": 0,
     "significantAfterCorrection": true,
     "lossThreshold": -0.5,
-    "losses": 6735,
+    "losses": 6734,
     "baseLossRate": 0.165781,
-    "conditionalLossRate": 0.304655,
-    "lossLift": 1.8377,
-    "asymmetry": 0.7262,
+    "conditionalLossRate": 0.304623,
+    "lossLift": 1.8375,
+    "asymmetry": 0.7263,
     "medianForwardReturn": -0.0847,
     "medianForwardReturnNetOfFrictions": -0.0875,
     "medianForwardReturnPopulation": 0.0291,
@@ -5191,8 +5191,8 @@
      "winners": 2326
     },
     "outOfSample": {
-     "lift": 1.3269,
-     "support": 18485,
+     "lift": 1.327,
+     "support": 18484,
      "winners": 2681
     },
     "parameterStability": {
@@ -5207,7 +5207,7 @@
      "price": {
       "id": "weak-12m-momentum",
       "lift": 1.378,
-      "support": 69630
+      "support": 69629
      },
      "fundamental": {
       "id": "thin-equity-base",
@@ -5353,7 +5353,7 @@
      "price": {
       "id": "weak-12m-momentum",
       "lift": 1.378,
-      "support": 69630
+      "support": 69629
      },
      "fundamental": {
       "id": "profitable",
@@ -5485,7 +5485,7 @@
      "price": {
       "id": "weak-12m-momentum",
       "lift": 1.378,
-      "support": 69630
+      "support": 69629
      },
      "fundamental": {
       "id": "capex-heavy",
@@ -7046,26 +7046,26 @@
       "value": 0.02
      }
     ],
-    "support": 19819,
+    "support": 19818,
     "winners": 2925,
     "population": 164946,
     "notMeasurable": 77576,
     "outcomeUnavailableInPattern": 0,
     "baseRate": 0.116014,
-    "conditionalRate": 0.147586,
-    "lift": 1.2721,
+    "conditionalRate": 0.147593,
+    "lift": 1.2722,
     "wilsonInterval": [
-     0.142716,
-     0.152592
+     0.142723,
+     0.1526
     ],
     "pValue": 0,
     "significantAfterCorrection": true,
     "lossThreshold": -0.5,
-    "losses": 4265,
+    "losses": 4264,
     "baseLossRate": 0.157009,
-    "conditionalLossRate": 0.215198,
-    "lossLift": 1.3706,
-    "asymmetry": 0.9282,
+    "conditionalLossRate": 0.215158,
+    "lossLift": 1.3704,
+    "asymmetry": 0.9284,
     "medianForwardReturn": 0.0582,
     "medianForwardReturnNetOfFrictions": 0.055,
     "medianForwardReturnPopulation": 0.0291,
@@ -7077,12 +7077,12 @@
     },
     "outOfSample": {
      "lift": 1.2563,
-     "support": 16845,
+     "support": 16844,
      "winners": 2226
     },
     "parameterStability": {
      "state": "MEASURED",
-     "medianLift": 1.2721,
+     "medianLift": 1.2722,
      "minLift": 1.2073,
      "maxLift": 1.3758,
      "relativeSpread": 0.1324
@@ -7092,7 +7092,7 @@
      "price": {
       "id": "weak-12m-momentum",
       "lift": 1.378,
-      "support": 69630
+      "support": 69629
      },
      "fundamental": {
       "id": "no-dilution",
@@ -7496,8 +7496,8 @@
     "halves": {
      "price": {
       "id": "six-month-thrust",
-      "lift": 1.2438,
-      "support": 21481
+      "lift": 1.2437,
+      "support": 21482
      },
      "fundamental": {
       "id": "thin-equity-base",
@@ -7505,7 +7505,7 @@
       "support": 66842
      }
     },
-    "incremental": 1.007,
+    "incremental": 1.0071,
     "addsOverBetterHalf": true
    },
    {
@@ -10104,7 +10104,7 @@
      "price": {
       "id": "weak-12m-momentum",
       "lift": 1.378,
-      "support": 69630
+      "support": 69629
      },
      "fundamental": {
       "id": "cash-rich",
@@ -10204,26 +10204,26 @@
       "value": 0.3
      }
     ],
-    "support": 4222,
+    "support": 4223,
     "winners": 592,
     "population": 237645,
     "notMeasurable": 4877,
     "outcomeUnavailableInPattern": 0,
     "baseRate": 0.118639,
-    "conditionalRate": 0.140218,
-    "lift": 1.1819,
+    "conditionalRate": 0.140185,
+    "lift": 1.1816,
     "wilsonInterval": [
-     0.130071,
-     0.151019
+     0.13004,
+     0.150983
     ],
-    "pValue": 0.00001215,
+    "pValue": 0.0000125,
     "significantAfterCorrection": true,
     "lossThreshold": -0.5,
-    "losses": 1756,
+    "losses": 1757,
     "baseLossRate": 0.165335,
-    "conditionalLossRate": 0.415917,
-    "lossLift": 2.5156,
-    "asymmetry": 0.4698,
+    "conditionalLossRate": 0.416055,
+    "lossLift": 2.5164,
+    "asymmetry": 0.4696,
     "medianForwardReturn": -0.3576,
     "medianForwardReturnNetOfFrictions": -0.3595,
     "medianForwardReturnPopulation": 0.0291,
@@ -10234,8 +10234,8 @@
      "winners": 503
     },
     "outOfSample": {
-     "lift": 1.02,
-     "support": 3433,
+     "lift": 1.0197,
+     "support": 3434,
      "winners": 384
     },
     "parameterStability": {
@@ -10249,8 +10249,8 @@
     "halves": {
      "price": {
       "id": "six-month-thrust",
-      "lift": 1.2438,
-      "support": 21481
+      "lift": 1.2437,
+      "support": 21482
      },
      "fundamental": {
       "id": "cash-rich",
@@ -10258,7 +10258,7 @@
       "support": 31878
      }
     },
-    "incremental": 0.9502,
+    "incremental": 0.9501,
     "addsOverBetterHalf": false
    },
    {
@@ -10675,8 +10675,8 @@
     "halves": {
      "price": {
       "id": "six-month-thrust",
-      "lift": 1.2438,
-      "support": 21481
+      "lift": 1.2437,
+      "support": 21482
      },
      "fundamental": {
       "id": "strong-equity-base",
@@ -10684,7 +10684,7 @@
       "support": 69976
      }
     },
-    "incremental": 0.9433,
+    "incremental": 0.9434,
     "addsOverBetterHalf": false
    },
    {
@@ -11012,27 +11012,27 @@
       "value": 0.5
      }
     ],
-    "support": 18361,
+    "support": 18360,
     "winners": 2707,
     "population": 174568,
     "notMeasurable": 67954,
     "outcomeUnavailableInPattern": 0,
     "baseRate": 0.126822,
-    "conditionalRate": 0.147432,
-    "lift": 1.1625,
+    "conditionalRate": 0.14744,
+    "lift": 1.1626,
     "wilsonInterval": [
-     0.142378,
-     0.152634
+     0.142385,
+     0.152642
     ],
     "pValue": 0,
     "significantAfterCorrection": true,
     "lossThreshold": -0.5,
-    "losses": 4665,
+    "losses": 4664,
     "baseLossRate": 0.168061,
-    "conditionalLossRate": 0.254071,
-    "lossLift": 1.5118,
-    "asymmetry": 0.769,
-    "medianForwardReturn": -0.06,
+    "conditionalLossRate": 0.254031,
+    "lossLift": 1.5115,
+    "asymmetry": 0.7691,
+    "medianForwardReturn": -0.0599,
     "medianForwardReturnNetOfFrictions": -0.0628,
     "medianForwardReturnPopulation": 0.0291,
     "medianMaxDrawdownWithinHorizon": -0.6038,
@@ -11042,13 +11042,13 @@
      "winners": 1941
     },
     "outOfSample": {
-     "lift": 1.142,
-     "support": 15039,
+     "lift": 1.1421,
+     "support": 15038,
      "winners": 1981
     },
     "parameterStability": {
      "state": "MEASURED",
-     "medianLift": 1.1625,
+     "medianLift": 1.1626,
      "minLift": 1.1609,
      "maxLift": 1.1849,
      "relativeSpread": 0.0206
@@ -11058,7 +11058,7 @@
      "price": {
       "id": "weak-12m-momentum",
       "lift": 1.378,
-      "support": 69630
+      "support": 69629
      },
      "fundamental": {
       "id": "high-gross-margin",
@@ -11066,7 +11066,7 @@
       "support": 62121
      }
     },
-    "incremental": 0.8436,
+    "incremental": 0.8437,
     "addsOverBetterHalf": false
    },
    {
@@ -11417,28 +11417,28 @@
       "value": 0.5
      }
     ],
-    "support": 5717,
+    "support": 5718,
     "winners": 832,
     "population": 174568,
     "notMeasurable": 67954,
     "outcomeUnavailableInPattern": 0,
     "baseRate": 0.126822,
-    "conditionalRate": 0.145531,
-    "lift": 1.1475,
+    "conditionalRate": 0.145505,
+    "lift": 1.1473,
     "wilsonInterval": [
-     0.136628,
-     0.15491
+     0.136604,
+     0.154883
     ],
-    "pValue": 0.00001545,
+    "pValue": 0.00001584,
     "significantAfterCorrection": true,
     "lossThreshold": -0.5,
-    "losses": 1622,
+    "losses": 1623,
     "baseLossRate": 0.168061,
-    "conditionalLossRate": 0.283715,
-    "lossLift": 1.6882,
-    "asymmetry": 0.6797,
-    "medianForwardReturn": -0.1844,
-    "medianForwardReturnNetOfFrictions": -0.1868,
+    "conditionalLossRate": 0.283841,
+    "lossLift": 1.6889,
+    "asymmetry": 0.6793,
+    "medianForwardReturn": -0.1845,
+    "medianForwardReturnNetOfFrictions": -0.1869,
     "medianForwardReturnPopulation": 0.0291,
     "medianMaxDrawdownWithinHorizon": -0.6204,
     "inSample": {
@@ -11447,8 +11447,8 @@
      "winners": 774
     },
     "outOfSample": {
-     "lift": 0.9656,
-     "support": 4678,
+     "lift": 0.9654,
+     "support": 4679,
      "winners": 521
     },
     "parameterStability": {
@@ -11462,8 +11462,8 @@
     "halves": {
      "price": {
       "id": "six-month-thrust",
-      "lift": 1.2438,
-      "support": 21481
+      "lift": 1.2437,
+      "support": 21482
      },
      "fundamental": {
       "id": "high-gross-margin",
@@ -11471,7 +11471,7 @@
       "support": 62121
      }
     },
-    "incremental": 0.9226,
+    "incremental": 0.9225,
     "addsOverBetterHalf": false
    },
    {
@@ -12890,28 +12890,28 @@
       "value": 0.2
      }
     ],
-    "support": 3555,
+    "support": 3556,
     "winners": 437,
     "population": 151042,
     "notMeasurable": 91480,
     "outcomeUnavailableInPattern": 0,
     "baseRate": 0.111903,
-    "conditionalRate": 0.122925,
-    "lift": 1.0985,
+    "conditionalRate": 0.122891,
+    "lift": 1.0982,
     "wilsonInterval": [
-     0.112537,
-     0.134128
+     0.112505,
+     0.134091
     ],
-    "pValue": 0.0348787,
+    "pValue": 0.03542642,
     "significantAfterCorrection": true,
     "lossThreshold": -0.5,
-    "losses": 1117,
+    "losses": 1118,
     "baseLossRate": 0.151494,
-    "conditionalLossRate": 0.314205,
-    "lossLift": 2.074,
-    "asymmetry": 0.5296,
-    "medianForwardReturn": -0.2272,
-    "medianForwardReturnNetOfFrictions": -0.2295,
+    "conditionalLossRate": 0.314398,
+    "lossLift": 2.0753,
+    "asymmetry": 0.5292,
+    "medianForwardReturn": -0.2273,
+    "medianForwardReturnNetOfFrictions": -0.2296,
     "medianForwardReturnPopulation": 0.0291,
     "medianMaxDrawdownWithinHorizon": -0.6373,
     "inSample": {
@@ -12920,8 +12920,8 @@
      "winners": 230
     },
     "outOfSample": {
-     "lift": 1.037,
-     "support": 3417,
+     "lift": 1.0367,
+     "support": 3418,
      "winners": 373
     },
     "parameterStability": {
@@ -12935,8 +12935,8 @@
     "halves": {
      "price": {
       "id": "six-month-thrust",
-      "lift": 1.2438,
-      "support": 21481
+      "lift": 1.2437,
+      "support": 21482
      },
      "fundamental": {
       "id": "high-revenue-growth",
@@ -12944,7 +12944,7 @@
       "support": 30480
      }
     },
-    "incremental": 0.8832,
+    "incremental": 0.883,
     "addsOverBetterHalf": false
    },
    {
@@ -13095,27 +13095,27 @@
       "value": true
      }
     ],
-    "support": 9704,
+    "support": 9705,
     "winners": 1246,
     "population": 242367,
     "notMeasurable": 155,
     "outcomeUnavailableInPattern": 0,
     "baseRate": 0.117351,
-    "conditionalRate": 0.128401,
-    "lift": 1.0942,
+    "conditionalRate": 0.128387,
+    "lift": 1.094,
     "wilsonInterval": [
-     0.121891,
-     0.135204
+     0.121879,
+     0.13519
     ],
-    "pValue": 0.00055669,
+    "pValue": 0.00056489,
     "significantAfterCorrection": true,
     "lossThreshold": -0.5,
-    "losses": 1517,
+    "losses": 1518,
     "baseLossRate": 0.165171,
-    "conditionalLossRate": 0.156327,
-    "lossLift": 0.9465,
-    "asymmetry": 1.1561,
-    "medianForwardReturn": -0.0276,
+    "conditionalLossRate": 0.156414,
+    "lossLift": 0.947,
+    "asymmetry": 1.1553,
+    "medianForwardReturn": -0.0277,
     "medianForwardReturnNetOfFrictions": -0.0306,
     "medianForwardReturnPopulation": 0.0291,
     "medianMaxDrawdownWithinHorizon": -0.5094,
@@ -13125,13 +13125,13 @@
      "winners": 862
     },
     "outOfSample": {
-     "lift": 1.0774,
-     "support": 8364,
+     "lift": 1.0773,
+     "support": 8365,
      "winners": 986
     },
     "parameterStability": {
      "state": "MEASURED",
-     "medianLift": 1.0942,
+     "medianLift": 1.094,
      "minLift": 1.0423,
      "maxLift": 1.1439,
      "relativeSpread": 0.0928
@@ -13140,8 +13140,8 @@
     "halves": {
      "price": {
       "id": "six-month-thrust",
-      "lift": 1.2438,
-      "support": 21481
+      "lift": 1.2437,
+      "support": 21482
      },
      "fundamental": {
       "id": "profitable",
@@ -13149,7 +13149,7 @@
       "support": 154333
      }
     },
-    "incremental": 0.8797,
+    "incremental": 0.8796,
     "addsOverBetterHalf": false
    },
    {
@@ -13168,28 +13168,28 @@
       "value": 0.02
      }
     ],
-    "support": 6053,
+    "support": 6054,
     "winners": 766,
     "population": 164946,
     "notMeasurable": 77576,
     "outcomeUnavailableInPattern": 0,
     "baseRate": 0.116014,
-    "conditionalRate": 0.126549,
-    "lift": 1.0908,
+    "conditionalRate": 0.126528,
+    "lift": 1.0906,
     "wilsonInterval": [
-     0.118409,
-     0.135162
+     0.11839,
+     0.13514
     ],
-    "pValue": 0.00911421,
+    "pValue": 0.00924687,
     "significantAfterCorrection": true,
     "lossThreshold": -0.5,
-    "losses": 1316,
+    "losses": 1317,
     "baseLossRate": 0.157009,
-    "conditionalLossRate": 0.217413,
-    "lossLift": 1.3847,
-    "asymmetry": 0.7877,
-    "medianForwardReturn": -0.0798,
-    "medianForwardReturnNetOfFrictions": -0.0826,
+    "conditionalLossRate": 0.217542,
+    "lossLift": 1.3855,
+    "asymmetry": 0.7872,
+    "medianForwardReturn": -0.0799,
+    "medianForwardReturnNetOfFrictions": -0.0827,
     "medianForwardReturnPopulation": 0.0291,
     "medianMaxDrawdownWithinHorizon": -0.5298,
     "inSample": {
@@ -13198,13 +13198,13 @@
      "winners": 539
     },
     "outOfSample": {
-     "lift": 1.0537,
-     "support": 5639,
+     "lift": 1.0535,
+     "support": 5640,
      "winners": 625
     },
     "parameterStability": {
      "state": "MEASURED",
-     "medianLift": 1.0908,
+     "medianLift": 1.0906,
      "minLift": 1.0543,
      "maxLift": 1.1162,
      "relativeSpread": 0.0568
@@ -13213,8 +13213,8 @@
     "halves": {
      "price": {
       "id": "six-month-thrust",
-      "lift": 1.2438,
-      "support": 21481
+      "lift": 1.2437,
+      "support": 21482
      },
      "fundamental": {
       "id": "no-dilution",
@@ -13222,7 +13222,7 @@
       "support": 84680
      }
     },
-    "incremental": 0.877,
+    "incremental": 0.8769,
     "addsOverBetterHalf": false
    },
    {
@@ -13727,8 +13727,8 @@
     "halves": {
      "price": {
       "id": "six-month-thrust",
-      "lift": 1.2438,
-      "support": 21481
+      "lift": 1.2437,
+      "support": 21482
      },
      "fundamental": {
       "id": "positive-free-cash-flow",
@@ -14865,43 +14865,43 @@
       "value": 0.4
      }
     ],
-    "support": 1811,
+    "support": 1812,
     "winners": 204,
     "population": 151042,
     "notMeasurable": 91480,
     "outcomeUnavailableInPattern": 0,
     "baseRate": 0.111903,
-    "conditionalRate": 0.112645,
-    "lift": 1.0066,
+    "conditionalRate": 0.112583,
+    "lift": 1.0061,
     "wilsonInterval": [
-     0.098896,
-     0.128034
+     0.098841,
+     0.127964
     ],
-    "pValue": 0.91970067,
+    "pValue": 0.92638509,
     "significantAfterCorrection": false,
     "lossThreshold": -0.5,
-    "losses": 634,
+    "losses": 635,
     "baseLossRate": 0.151494,
-    "conditionalLossRate": 0.350083,
-    "lossLift": 2.3109,
-    "asymmetry": 0.4356,
-    "medianForwardReturn": -0.2848,
-    "medianForwardReturnNetOfFrictions": -0.287,
+    "conditionalLossRate": 0.350442,
+    "lossLift": 2.3132,
+    "asymmetry": 0.4349,
+    "medianForwardReturn": -0.2856,
+    "medianForwardReturnNetOfFrictions": -0.2877,
     "medianForwardReturnPopulation": 0.0291,
-    "medianMaxDrawdownWithinHorizon": -0.6898,
+    "medianMaxDrawdownWithinHorizon": -0.6899,
     "inSample": {
      "lift": 0.8781,
      "support": 890,
      "winners": 121
     },
     "outOfSample": {
-     "lift": 0.9076,
-     "support": 1727,
+     "lift": 0.9071,
+     "support": 1728,
      "winners": 165
     },
     "parameterStability": {
      "state": "MEASURED",
-     "medianLift": 1.0066,
+     "medianLift": 1.0061,
      "minLift": 0.9877,
      "maxLift": 1.0652,
      "relativeSpread": 0.077
@@ -14910,8 +14910,8 @@
     "halves": {
      "price": {
       "id": "six-month-thrust",
-      "lift": 1.2438,
-      "support": 21481
+      "lift": 1.2437,
+      "support": 21482
      },
      "fundamental": {
       "id": "very-high-revenue-growth",
@@ -14919,7 +14919,7 @@
       "support": 14125
      }
     },
-    "incremental": 0.8093,
+    "incremental": 0.8089,
     "addsOverBetterHalf": false
    },
    {
@@ -23538,7 +23538,7 @@
     "price": {
      "id": "weak-12m-momentum",
      "lift": 1.378,
-     "support": 69630
+     "support": 69629
     },
     "fundamental": {
      "id": "shrinking-revenue",
@@ -25335,7 +25335,7 @@
     "price": {
      "id": "weak-12m-momentum",
      "lift": 1.378,
-     "support": 69630
+     "support": 69629
     },
     "fundamental": {
      "id": "low-gross-margin",
@@ -25773,7 +25773,7 @@
     "price": {
      "id": "weak-12m-momentum",
      "lift": 1.378,
-     "support": 69630
+     "support": 69629
     },
     "fundamental": {
      "id": "strong-equity-base",
@@ -25800,26 +25800,26 @@
      "value": false
     }
    ],
-   "support": 36606,
+   "support": 36605,
    "winners": 6115,
    "population": 242367,
    "notMeasurable": 155,
    "outcomeUnavailableInPattern": 0,
    "baseRate": 0.117351,
-   "conditionalRate": 0.167049,
+   "conditionalRate": 0.167054,
    "lift": 1.4235,
    "wilsonInterval": [
-    0.163263,
-    0.170905
+    0.163267,
+    0.17091
    ],
    "pValue": 0,
    "significantAfterCorrection": true,
    "lossThreshold": -0.5,
-   "losses": 13339,
+   "losses": 13338,
    "baseLossRate": 0.165171,
-   "conditionalLossRate": 0.364394,
-   "lossLift": 2.2062,
-   "asymmetry": 0.6452,
+   "conditionalLossRate": 0.364376,
+   "lossLift": 2.2061,
+   "asymmetry": 0.6453,
    "medianForwardReturn": -0.2353,
    "medianForwardReturnNetOfFrictions": -0.2376,
    "medianForwardReturnPopulation": 0.0291,
@@ -25830,8 +25830,8 @@
     "winners": 4701
    },
    "outOfSample": {
-    "lift": 1.3278,
-    "support": 29541,
+    "lift": 1.3279,
+    "support": 29540,
     "winners": 4292
    },
    "parameterStability": {
@@ -25846,7 +25846,7 @@
     "price": {
      "id": "weak-12m-momentum",
      "lift": 1.378,
-     "support": 69630
+     "support": 69629
     },
     "fundamental": {
      "id": "loss-making",
@@ -25946,28 +25946,28 @@
      "value": -0.1
     }
    ],
-   "support": 6691,
+   "support": 6692,
    "winners": 1131,
    "population": 221661,
    "notMeasurable": 20861,
    "outcomeUnavailableInPattern": 0,
    "baseRate": 0.118993,
-   "conditionalRate": 0.169033,
-   "lift": 1.4205,
+   "conditionalRate": 0.169008,
+   "lift": 1.4203,
    "wilsonInterval": [
-    0.160243,
-    0.178203
+    0.160219,
+    0.178176
    ],
    "pValue": 0,
    "significantAfterCorrection": true,
    "lossThreshold": -0.5,
-   "losses": 2704,
+   "losses": 2705,
    "baseLossRate": 0.161278,
-   "conditionalLossRate": 0.404125,
-   "lossLift": 2.5058,
-   "asymmetry": 0.5669,
-   "medianForwardReturn": -0.3388,
-   "medianForwardReturnNetOfFrictions": -0.3408,
+   "conditionalLossRate": 0.404214,
+   "lossLift": 2.5063,
+   "asymmetry": 0.5667,
+   "medianForwardReturn": -0.339,
+   "medianForwardReturnNetOfFrictions": -0.341,
    "medianForwardReturnPopulation": 0.0291,
    "medianMaxDrawdownWithinHorizon": -0.7346,
    "inSample": {
@@ -25976,23 +25976,23 @@
     "winners": 982
    },
    "outOfSample": {
-    "lift": 1.2192,
-    "support": 5580,
+    "lift": 1.219,
+    "support": 5581,
     "winners": 752
    },
    "parameterStability": {
     "state": "MEASURED",
-    "medianLift": 1.4205,
+    "medianLift": 1.4203,
     "minLift": 1.36,
     "maxLift": 1.4268,
-    "relativeSpread": 0.047
+    "relativeSpread": 0.0471
    },
    "verdict": "ROBUST",
    "halves": {
     "price": {
      "id": "six-month-thrust",
-     "lift": 1.2438,
-     "support": 21481
+     "lift": 1.2437,
+     "support": 21482
     },
     "fundamental": {
      "id": "burning-cash",
@@ -26000,7 +26000,7 @@
      "support": 48453
     }
    },
-   "incremental": 1.1293,
+   "incremental": 1.1292,
    "addsOverBetterHalf": true
   },
   {
@@ -26065,7 +26065,7 @@
     "price": {
      "id": "weak-12m-momentum",
      "lift": 1.378,
-     "support": 69630
+     "support": 69629
     },
     "fundamental": {
      "id": "heavy-dilution",
@@ -26211,7 +26211,7 @@
     "price": {
      "id": "weak-12m-momentum",
      "lift": 1.378,
-     "support": 69630
+     "support": 69629
     },
     "fundamental": {
      "id": "high-revenue-growth",
@@ -26219,7 +26219,7 @@
      "support": 30480
     }
    },
-   "incremental": 1.0208,
+   "incremental": 1.0207,
    "addsOverBetterHalf": true
   },
   {
@@ -27045,7 +27045,7 @@
     "price": {
      "id": "weak-12m-momentum",
      "lift": 1.378,
-     "support": 69630
+     "support": 69629
     },
     "fundamental": {
      "id": "very-high-revenue-growth",
@@ -27263,8 +27263,8 @@
    "halves": {
     "price": {
      "id": "six-month-thrust",
-     "lift": 1.2438,
-     "support": 21481
+     "lift": 1.2437,
+     "support": 21482
     },
     "fundamental": {
      "id": "shrinking-revenue",
@@ -27272,7 +27272,7 @@
      "support": 42036
     }
    },
-   "incremental": 1.0996,
+   "incremental": 1.0997,
    "addsOverBetterHalf": true
   },
   {
@@ -27336,8 +27336,8 @@
    "halves": {
     "price": {
      "id": "six-month-thrust",
-     "lift": 1.2438,
-     "support": 21481
+     "lift": 1.2437,
+     "support": 21482
     },
     "fundamental": {
      "id": "loss-making",
@@ -27409,8 +27409,8 @@
    "halves": {
     "price": {
      "id": "six-month-thrust",
-     "lift": 1.2438,
-     "support": 21481
+     "lift": 1.2437,
+     "support": 21482
     },
     "fundamental": {
      "id": "low-gross-margin",
@@ -27418,7 +27418,7 @@
      "support": 35605
     }
    },
-   "incremental": 1.0989,
+   "incremental": 1.099,
    "addsOverBetterHalf": true
   },
   {
@@ -27482,8 +27482,8 @@
    "halves": {
     "price": {
      "id": "six-month-thrust",
-     "lift": 1.2438,
-     "support": 21481
+     "lift": 1.2437,
+     "support": 21482
     },
     "fundamental": {
      "id": "capex-heavy",
@@ -27555,8 +27555,8 @@
    "halves": {
     "price": {
      "id": "six-month-thrust",
-     "lift": 1.2438,
-     "support": 21481
+     "lift": 1.2437,
+     "support": 21482
     },
     "fundamental": {
      "id": "heavy-dilution",
@@ -27729,28 +27729,28 @@
      "value": -0.1
     }
    ],
-   "support": 22453,
+   "support": 22452,
    "winners": 3588,
    "population": 221661,
    "notMeasurable": 20861,
    "outcomeUnavailableInPattern": 0,
    "baseRate": 0.118993,
-   "conditionalRate": 0.1598,
-   "lift": 1.3429,
+   "conditionalRate": 0.159808,
+   "lift": 1.343,
    "wilsonInterval": [
-    0.155066,
-    0.164652
+    0.155073,
+    0.164659
    ],
    "pValue": 0,
    "significantAfterCorrection": true,
    "lossThreshold": -0.5,
-   "losses": 9308,
+   "losses": 9307,
    "baseLossRate": 0.161278,
-   "conditionalLossRate": 0.414555,
-   "lossLift": 2.5704,
+   "conditionalLossRate": 0.414529,
+   "lossLift": 2.5703,
    "asymmetry": 0.5225,
-   "medianForwardReturn": -0.3336,
-   "medianForwardReturnNetOfFrictions": -0.3356,
+   "medianForwardReturn": -0.3335,
+   "medianForwardReturnNetOfFrictions": -0.3355,
    "medianForwardReturnPopulation": 0.0291,
    "medianMaxDrawdownWithinHorizon": -0.7565,
    "inSample": {
@@ -27759,23 +27759,23 @@
     "winners": 2492
    },
    "outOfSample": {
-    "lift": 1.2582,
-    "support": 18630,
+    "lift": 1.2583,
+    "support": 18629,
     "winners": 2591
    },
    "parameterStability": {
     "state": "MEASURED",
     "medianLift": 1.345,
-    "minLift": 1.3429,
+    "minLift": 1.343,
     "maxLift": 1.3547,
-    "relativeSpread": 0.0088
+    "relativeSpread": 0.0087
    },
    "verdict": "ROBUST",
    "halves": {
     "price": {
      "id": "weak-12m-momentum",
      "lift": 1.378,
-     "support": 69630
+     "support": 69629
     },
     "fundamental": {
      "id": "burning-cash",
@@ -27783,7 +27783,7 @@
      "support": 48453
     }
    },
-   "incremental": 0.9745,
+   "incremental": 0.9746,
    "addsOverBetterHalf": false
   },
   {
@@ -27994,7 +27994,7 @@
     "price": {
      "id": "weak-12m-momentum",
      "lift": 1.378,
-     "support": 69630
+     "support": 69629
     },
     "fundamental": {
      "id": "positive-free-cash-flow",
@@ -28094,26 +28094,26 @@
      "value": 0.2
     }
    ],
-   "support": 22107,
+   "support": 22106,
    "winners": 3491,
    "population": 236251,
    "notMeasurable": 6271,
    "outcomeUnavailableInPattern": 0,
    "baseRate": 0.118336,
-   "conditionalRate": 0.157914,
+   "conditionalRate": 0.157921,
    "lift": 1.3345,
    "wilsonInterval": [
-    0.153166,
-    0.16278
+    0.153173,
+    0.162788
    ],
    "pValue": 0,
    "significantAfterCorrection": true,
    "lossThreshold": -0.5,
-   "losses": 6735,
+   "losses": 6734,
    "baseLossRate": 0.165781,
-   "conditionalLossRate": 0.304655,
-   "lossLift": 1.8377,
-   "asymmetry": 0.7262,
+   "conditionalLossRate": 0.304623,
+   "lossLift": 1.8375,
+   "asymmetry": 0.7263,
    "medianForwardReturn": -0.0847,
    "medianForwardReturnNetOfFrictions": -0.0875,
    "medianForwardReturnPopulation": 0.0291,
@@ -28124,8 +28124,8 @@
     "winners": 2326
    },
    "outOfSample": {
-    "lift": 1.3269,
-    "support": 18485,
+    "lift": 1.327,
+    "support": 18484,
     "winners": 2681
    },
    "parameterStability": {
@@ -28140,7 +28140,7 @@
     "price": {
      "id": "weak-12m-momentum",
      "lift": 1.378,
-     "support": 69630
+     "support": 69629
     },
     "fundamental": {
      "id": "thin-equity-base",
@@ -28286,7 +28286,7 @@
     "price": {
      "id": "weak-12m-momentum",
      "lift": 1.378,
-     "support": 69630
+     "support": 69629
     },
     "fundamental": {
      "id": "profitable",
@@ -28418,7 +28418,7 @@
     "price": {
      "id": "weak-12m-momentum",
      "lift": 1.378,
-     "support": 69630
+     "support": 69629
     },
     "fundamental": {
      "id": "capex-heavy",
@@ -29979,26 +29979,26 @@
      "value": 0.02
     }
    ],
-   "support": 19819,
+   "support": 19818,
    "winners": 2925,
    "population": 164946,
    "notMeasurable": 77576,
    "outcomeUnavailableInPattern": 0,
    "baseRate": 0.116014,
-   "conditionalRate": 0.147586,
-   "lift": 1.2721,
+   "conditionalRate": 0.147593,
+   "lift": 1.2722,
    "wilsonInterval": [
-    0.142716,
-    0.152592
+    0.142723,
+    0.1526
    ],
    "pValue": 0,
    "significantAfterCorrection": true,
    "lossThreshold": -0.5,
-   "losses": 4265,
+   "losses": 4264,
    "baseLossRate": 0.157009,
-   "conditionalLossRate": 0.215198,
-   "lossLift": 1.3706,
-   "asymmetry": 0.9282,
+   "conditionalLossRate": 0.215158,
+   "lossLift": 1.3704,
+   "asymmetry": 0.9284,
    "medianForwardReturn": 0.0582,
    "medianForwardReturnNetOfFrictions": 0.055,
    "medianForwardReturnPopulation": 0.0291,
@@ -30010,12 +30010,12 @@
    },
    "outOfSample": {
     "lift": 1.2563,
-    "support": 16845,
+    "support": 16844,
     "winners": 2226
    },
    "parameterStability": {
     "state": "MEASURED",
-    "medianLift": 1.2721,
+    "medianLift": 1.2722,
     "minLift": 1.2073,
     "maxLift": 1.3758,
     "relativeSpread": 0.1324
@@ -30025,7 +30025,7 @@
     "price": {
      "id": "weak-12m-momentum",
      "lift": 1.378,
-     "support": 69630
+     "support": 69629
     },
     "fundamental": {
      "id": "no-dilution",
@@ -30429,8 +30429,8 @@
    "halves": {
     "price": {
      "id": "six-month-thrust",
-     "lift": 1.2438,
-     "support": 21481
+     "lift": 1.2437,
+     "support": 21482
     },
     "fundamental": {
      "id": "thin-equity-base",
@@ -30438,7 +30438,7 @@
      "support": 66842
     }
    },
-   "incremental": 1.007,
+   "incremental": 1.0071,
    "addsOverBetterHalf": true
   },
   {
@@ -33037,7 +33037,7 @@
     "price": {
      "id": "weak-12m-momentum",
      "lift": 1.378,
-     "support": 69630
+     "support": 69629
     },
     "fundamental": {
      "id": "cash-rich",
@@ -33137,26 +33137,26 @@
      "value": 0.3
     }
    ],
-   "support": 4222,
+   "support": 4223,
    "winners": 592,
    "population": 237645,
    "notMeasurable": 4877,
    "outcomeUnavailableInPattern": 0,
    "baseRate": 0.118639,
-   "conditionalRate": 0.140218,
-   "lift": 1.1819,
+   "conditionalRate": 0.140185,
+   "lift": 1.1816,
    "wilsonInterval": [
-    0.130071,
-    0.151019
+    0.13004,
+    0.150983
    ],
-   "pValue": 0.00001215,
+   "pValue": 0.0000125,
    "significantAfterCorrection": true,
    "lossThreshold": -0.5,
-   "losses": 1756,
+   "losses": 1757,
    "baseLossRate": 0.165335,
-   "conditionalLossRate": 0.415917,
-   "lossLift": 2.5156,
-   "asymmetry": 0.4698,
+   "conditionalLossRate": 0.416055,
+   "lossLift": 2.5164,
+   "asymmetry": 0.4696,
    "medianForwardReturn": -0.3576,
    "medianForwardReturnNetOfFrictions": -0.3595,
    "medianForwardReturnPopulation": 0.0291,
@@ -33167,8 +33167,8 @@
     "winners": 503
    },
    "outOfSample": {
-    "lift": 1.02,
-    "support": 3433,
+    "lift": 1.0197,
+    "support": 3434,
     "winners": 384
    },
    "parameterStability": {
@@ -33182,8 +33182,8 @@
    "halves": {
     "price": {
      "id": "six-month-thrust",
-     "lift": 1.2438,
-     "support": 21481
+     "lift": 1.2437,
+     "support": 21482
     },
     "fundamental": {
      "id": "cash-rich",
@@ -33191,7 +33191,7 @@
      "support": 31878
     }
    },
-   "incremental": 0.9502,
+   "incremental": 0.9501,
    "addsOverBetterHalf": false
   },
   {
@@ -33608,8 +33608,8 @@
    "halves": {
     "price": {
      "id": "six-month-thrust",
-     "lift": 1.2438,
-     "support": 21481
+     "lift": 1.2437,
+     "support": 21482
     },
     "fundamental": {
      "id": "strong-equity-base",
@@ -33617,7 +33617,7 @@
      "support": 69976
     }
    },
-   "incremental": 0.9433,
+   "incremental": 0.9434,
    "addsOverBetterHalf": false
   },
   {
@@ -33945,27 +33945,27 @@
      "value": 0.5
     }
    ],
-   "support": 18361,
+   "support": 18360,
    "winners": 2707,
    "population": 174568,
    "notMeasurable": 67954,
    "outcomeUnavailableInPattern": 0,
    "baseRate": 0.126822,
-   "conditionalRate": 0.147432,
-   "lift": 1.1625,
+   "conditionalRate": 0.14744,
+   "lift": 1.1626,
    "wilsonInterval": [
-    0.142378,
-    0.152634
+    0.142385,
+    0.152642
    ],
    "pValue": 0,
    "significantAfterCorrection": true,
    "lossThreshold": -0.5,
-   "losses": 4665,
+   "losses": 4664,
    "baseLossRate": 0.168061,
-   "conditionalLossRate": 0.254071,
-   "lossLift": 1.5118,
-   "asymmetry": 0.769,
-   "medianForwardReturn": -0.06,
+   "conditionalLossRate": 0.254031,
+   "lossLift": 1.5115,
+   "asymmetry": 0.7691,
+   "medianForwardReturn": -0.0599,
    "medianForwardReturnNetOfFrictions": -0.0628,
    "medianForwardReturnPopulation": 0.0291,
    "medianMaxDrawdownWithinHorizon": -0.6038,
@@ -33975,13 +33975,13 @@
     "winners": 1941
    },
    "outOfSample": {
-    "lift": 1.142,
-    "support": 15039,
+    "lift": 1.1421,
+    "support": 15038,
     "winners": 1981
    },
    "parameterStability": {
     "state": "MEASURED",
-    "medianLift": 1.1625,
+    "medianLift": 1.1626,
     "minLift": 1.1609,
     "maxLift": 1.1849,
     "relativeSpread": 0.0206
@@ -33991,7 +33991,7 @@
     "price": {
      "id": "weak-12m-momentum",
      "lift": 1.378,
-     "support": 69630
+     "support": 69629
     },
     "fundamental": {
      "id": "high-gross-margin",
@@ -33999,7 +33999,7 @@
      "support": 62121
     }
    },
-   "incremental": 0.8436,
+   "incremental": 0.8437,
    "addsOverBetterHalf": false
   },
   {
@@ -34350,28 +34350,28 @@
      "value": 0.5
     }
    ],
-   "support": 5717,
+   "support": 5718,
    "winners": 832,
    "population": 174568,
    "notMeasurable": 67954,
    "outcomeUnavailableInPattern": 0,
    "baseRate": 0.126822,
-   "conditionalRate": 0.145531,
-   "lift": 1.1475,
+   "conditionalRate": 0.145505,
+   "lift": 1.1473,
    "wilsonInterval": [
-    0.136628,
-    0.15491
+    0.136604,
+    0.154883
    ],
-   "pValue": 0.00001545,
+   "pValue": 0.00001584,
    "significantAfterCorrection": true,
    "lossThreshold": -0.5,
-   "losses": 1622,
+   "losses": 1623,
    "baseLossRate": 0.168061,
-   "conditionalLossRate": 0.283715,
-   "lossLift": 1.6882,
-   "asymmetry": 0.6797,
-   "medianForwardReturn": -0.1844,
-   "medianForwardReturnNetOfFrictions": -0.1868,
+   "conditionalLossRate": 0.283841,
+   "lossLift": 1.6889,
+   "asymmetry": 0.6793,
+   "medianForwardReturn": -0.1845,
+   "medianForwardReturnNetOfFrictions": -0.1869,
    "medianForwardReturnPopulation": 0.0291,
    "medianMaxDrawdownWithinHorizon": -0.6204,
    "inSample": {
@@ -34380,8 +34380,8 @@
     "winners": 774
    },
    "outOfSample": {
-    "lift": 0.9656,
-    "support": 4678,
+    "lift": 0.9654,
+    "support": 4679,
     "winners": 521
    },
    "parameterStability": {
@@ -34395,8 +34395,8 @@
    "halves": {
     "price": {
      "id": "six-month-thrust",
-     "lift": 1.2438,
-     "support": 21481
+     "lift": 1.2437,
+     "support": 21482
     },
     "fundamental": {
      "id": "high-gross-margin",
@@ -34404,7 +34404,7 @@
      "support": 62121
     }
    },
-   "incremental": 0.9226,
+   "incremental": 0.9225,
    "addsOverBetterHalf": false
   },
   {
@@ -35823,28 +35823,28 @@
      "value": 0.2
     }
    ],
-   "support": 3555,
+   "support": 3556,
    "winners": 437,
    "population": 151042,
    "notMeasurable": 91480,
    "outcomeUnavailableInPattern": 0,
    "baseRate": 0.111903,
-   "conditionalRate": 0.122925,
-   "lift": 1.0985,
+   "conditionalRate": 0.122891,
+   "lift": 1.0982,
    "wilsonInterval": [
-    0.112537,
-    0.134128
+    0.112505,
+    0.134091
    ],
-   "pValue": 0.0348787,
+   "pValue": 0.03542642,
    "significantAfterCorrection": true,
    "lossThreshold": -0.5,
-   "losses": 1117,
+   "losses": 1118,
    "baseLossRate": 0.151494,
-   "conditionalLossRate": 0.314205,
-   "lossLift": 2.074,
-   "asymmetry": 0.5296,
-   "medianForwardReturn": -0.2272,
-   "medianForwardReturnNetOfFrictions": -0.2295,
+   "conditionalLossRate": 0.314398,
+   "lossLift": 2.0753,
+   "asymmetry": 0.5292,
+   "medianForwardReturn": -0.2273,
+   "medianForwardReturnNetOfFrictions": -0.2296,
    "medianForwardReturnPopulation": 0.0291,
    "medianMaxDrawdownWithinHorizon": -0.6373,
    "inSample": {
@@ -35853,8 +35853,8 @@
     "winners": 230
    },
    "outOfSample": {
-    "lift": 1.037,
-    "support": 3417,
+    "lift": 1.0367,
+    "support": 3418,
     "winners": 373
    },
    "parameterStability": {
@@ -35868,8 +35868,8 @@
    "halves": {
     "price": {
      "id": "six-month-thrust",
-     "lift": 1.2438,
-     "support": 21481
+     "lift": 1.2437,
+     "support": 21482
     },
     "fundamental": {
      "id": "high-revenue-growth",
@@ -35877,7 +35877,7 @@
      "support": 30480
     }
    },
-   "incremental": 0.8832,
+   "incremental": 0.883,
    "addsOverBetterHalf": false
   },
   {
@@ -36028,27 +36028,27 @@
      "value": true
     }
    ],
-   "support": 9704,
+   "support": 9705,
    "winners": 1246,
    "population": 242367,
    "notMeasurable": 155,
    "outcomeUnavailableInPattern": 0,
    "baseRate": 0.117351,
-   "conditionalRate": 0.128401,
-   "lift": 1.0942,
+   "conditionalRate": 0.128387,
+   "lift": 1.094,
    "wilsonInterval": [
-    0.121891,
-    0.135204
+    0.121879,
+    0.13519
    ],
-   "pValue": 0.00055669,
+   "pValue": 0.00056489,
    "significantAfterCorrection": true,
    "lossThreshold": -0.5,
-   "losses": 1517,
+   "losses": 1518,
    "baseLossRate": 0.165171,
-   "conditionalLossRate": 0.156327,
-   "lossLift": 0.9465,
-   "asymmetry": 1.1561,
-   "medianForwardReturn": -0.0276,
+   "conditionalLossRate": 0.156414,
+   "lossLift": 0.947,
+   "asymmetry": 1.1553,
+   "medianForwardReturn": -0.0277,
    "medianForwardReturnNetOfFrictions": -0.0306,
    "medianForwardReturnPopulation": 0.0291,
    "medianMaxDrawdownWithinHorizon": -0.5094,
@@ -36058,13 +36058,13 @@
     "winners": 862
    },
    "outOfSample": {
-    "lift": 1.0774,
-    "support": 8364,
+    "lift": 1.0773,
+    "support": 8365,
     "winners": 986
    },
    "parameterStability": {
     "state": "MEASURED",
-    "medianLift": 1.0942,
+    "medianLift": 1.094,
     "minLift": 1.0423,
     "maxLift": 1.1439,
     "relativeSpread": 0.0928
@@ -36073,8 +36073,8 @@
    "halves": {
     "price": {
      "id": "six-month-thrust",
-     "lift": 1.2438,
-     "support": 21481
+     "lift": 1.2437,
+     "support": 21482
     },
     "fundamental": {
      "id": "profitable",
@@ -36082,7 +36082,7 @@
      "support": 154333
     }
    },
-   "incremental": 0.8797,
+   "incremental": 0.8796,
    "addsOverBetterHalf": false
   },
   {
@@ -36101,28 +36101,28 @@
      "value": 0.02
     }
    ],
-   "support": 6053,
+   "support": 6054,
    "winners": 766,
    "population": 164946,
    "notMeasurable": 77576,
    "outcomeUnavailableInPattern": 0,
    "baseRate": 0.116014,
-   "conditionalRate": 0.126549,
-   "lift": 1.0908,
+   "conditionalRate": 0.126528,
+   "lift": 1.0906,
    "wilsonInterval": [
-    0.118409,
-    0.135162
+    0.11839,
+    0.13514
    ],
-   "pValue": 0.00911421,
+   "pValue": 0.00924687,
    "significantAfterCorrection": true,
    "lossThreshold": -0.5,
-   "losses": 1316,
+   "losses": 1317,
    "baseLossRate": 0.157009,
-   "conditionalLossRate": 0.217413,
-   "lossLift": 1.3847,
-   "asymmetry": 0.7877,
-   "medianForwardReturn": -0.0798,
-   "medianForwardReturnNetOfFrictions": -0.0826,
+   "conditionalLossRate": 0.217542,
+   "lossLift": 1.3855,
+   "asymmetry": 0.7872,
+   "medianForwardReturn": -0.0799,
+   "medianForwardReturnNetOfFrictions": -0.0827,
    "medianForwardReturnPopulation": 0.0291,
    "medianMaxDrawdownWithinHorizon": -0.5298,
    "inSample": {
@@ -36131,13 +36131,13 @@
     "winners": 539
    },
    "outOfSample": {
-    "lift": 1.0537,
-    "support": 5639,
+    "lift": 1.0535,
+    "support": 5640,
     "winners": 625
    },
    "parameterStability": {
     "state": "MEASURED",
-    "medianLift": 1.0908,
+    "medianLift": 1.0906,
     "minLift": 1.0543,
     "maxLift": 1.1162,
     "relativeSpread": 0.0568
@@ -36146,8 +36146,8 @@
    "halves": {
     "price": {
      "id": "six-month-thrust",
-     "lift": 1.2438,
-     "support": 21481
+     "lift": 1.2437,
+     "support": 21482
     },
     "fundamental": {
      "id": "no-dilution",
@@ -36155,7 +36155,7 @@
      "support": 84680
     }
    },
-   "incremental": 0.877,
+   "incremental": 0.8769,
    "addsOverBetterHalf": false
   },
   {
@@ -36660,8 +36660,8 @@
    "halves": {
     "price": {
      "id": "six-month-thrust",
-     "lift": 1.2438,
-     "support": 21481
+     "lift": 1.2437,
+     "support": 21482
     },
     "fundamental": {
      "id": "positive-free-cash-flow",
@@ -37798,43 +37798,43 @@
      "value": 0.4
     }
    ],
-   "support": 1811,
+   "support": 1812,
    "winners": 204,
    "population": 151042,
    "notMeasurable": 91480,
    "outcomeUnavailableInPattern": 0,
    "baseRate": 0.111903,
-   "conditionalRate": 0.112645,
-   "lift": 1.0066,
+   "conditionalRate": 0.112583,
+   "lift": 1.0061,
    "wilsonInterval": [
-    0.098896,
-    0.128034
+    0.098841,
+    0.127964
    ],
-   "pValue": 0.91970067,
+   "pValue": 0.92638509,
    "significantAfterCorrection": false,
    "lossThreshold": -0.5,
-   "losses": 634,
+   "losses": 635,
    "baseLossRate": 0.151494,
-   "conditionalLossRate": 0.350083,
-   "lossLift": 2.3109,
-   "asymmetry": 0.4356,
-   "medianForwardReturn": -0.2848,
-   "medianForwardReturnNetOfFrictions": -0.287,
+   "conditionalLossRate": 0.350442,
+   "lossLift": 2.3132,
+   "asymmetry": 0.4349,
+   "medianForwardReturn": -0.2856,
+   "medianForwardReturnNetOfFrictions": -0.2877,
    "medianForwardReturnPopulation": 0.0291,
-   "medianMaxDrawdownWithinHorizon": -0.6898,
+   "medianMaxDrawdownWithinHorizon": -0.6899,
    "inSample": {
     "lift": 0.8781,
     "support": 890,
     "winners": 121
    },
    "outOfSample": {
-    "lift": 0.9076,
-    "support": 1727,
+    "lift": 0.9071,
+    "support": 1728,
     "winners": 165
    },
    "parameterStability": {
     "state": "MEASURED",
-    "medianLift": 1.0066,
+    "medianLift": 1.0061,
     "minLift": 0.9877,
     "maxLift": 1.0652,
     "relativeSpread": 0.077
@@ -37843,8 +37843,8 @@
    "halves": {
     "price": {
      "id": "six-month-thrust",
-     "lift": 1.2438,
-     "support": 21481
+     "lift": 1.2437,
+     "support": 21482
     },
     "fundamental": {
      "id": "very-high-revenue-growth",
@@ -37852,7 +37852,7 @@
      "support": 14125
     }
    },
-   "incremental": 0.8093,
+   "incremental": 0.8089,
    "addsOverBetterHalf": false
   },
   {
@@ -45969,6 +45969,6 @@
    "addsOverBetterHalf": false
   }
  ],
- "runtimeMs": 43344,
- "contentHash": "4b79e881049f83b5"
+ "runtimeMs": 51338,
+ "contentHash": "137c156800630e0f"
 }

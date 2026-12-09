@@ -108,7 +108,7 @@ function diagramm(g) {
   if (g.art === 'balken') {
     return `<figure class="in-dia in-dia--balken" role="img" aria-label="${esc(label)}">${kopf}<div class="in-dia-zeilen">${g.werte.map(([k, v, hi]) => `<div class="in-dia-zeile"><span>${esc(k)}</span><i class="${hi ? 'hi' : v < 0 ? 'minus' : ''}" style="width:${Math.max(1.5, (Math.abs(v) / max) * 100).toFixed(1)}%"></i><b>${z(v)}</b></div>`).join('')}</div>${fuss}</figure>`;
   }
-  return `<figure class="in-dia in-dia--saeulen" role="img" aria-label="${esc(label)}">${kopf}<div class="in-dia-saeulen">${g.werte.map(([k, v, hi]) => `<div class="in-dia-saeule"><b>${z(v)}</b><i class="${hi ? 'hi' : ''}" style="height:${Math.max(2, (Math.max(0, v) / max) * 100).toFixed(1)}%"></i><span>${esc(k)}</span></div>`).join('')}</div>${fuss}</figure>`;
+  return `<figure class="in-dia in-dia--saeulen" role="img" aria-label="${esc(label)}">${kopf}<div class="in-dia-saeulen">${g.werte.map(([k, v, hi]) => `<div class="in-dia-saeule"><em class="in-dia-spur"><i class="${hi ? 'hi' : ''}" style="height:${Math.max(2, (Math.max(0, v) / max) * 100).toFixed(1)}%"></i><b style="bottom:${Math.max(2, (Math.max(0, v) / max) * 100).toFixed(1)}%">${z(v)}</b></em><span>${esc(k)}</span></div>`).join('')}</div>${fuss}</figure>`;
 }
 const diagramme = (s) => [].concat(s.diagramm || []).map(diagramm).join('');
 
@@ -160,7 +160,7 @@ const appBox = (a) => `<section class="in-app vu-box vu-box--lime" aria-label="Ã
 
 // Teilen-Bild der Ãœbersicht (Owner 12.11.2026): fest statt des Bilds des neuesten Artikels.
 const TEILBILD = '/insights/img/insights-teilen.jpg';
-const CSS_MARKE = 'app-konzept-3';
+const CSS_MARKE = 'app-konzept-4';
 // App-Konzept 2 (Prototyp #news, Owner 14./15.11.2026): jede Insights-Seite zeigt ihre Reiter im Inhalt (data-vu-tabs="inhalt");
 // Startseite und Artikel beginnen mit dem randlosen Titelbild unter dem durchsichtigen Kopf (data-vu-bleed).
 function head({ title, description, canonical, image, type = 'website', extra = '', bleed = false, css = `/insights/insights.css?v=${CSS_MARKE}` }) {

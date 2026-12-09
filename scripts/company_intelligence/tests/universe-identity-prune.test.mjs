@@ -42,6 +42,8 @@ test('beendete Notierung (Teil B3, CONFIRMED_LISTING_ENDED) erklaert den Abgang 
  const ended={...master,securityClass:'EQUITY_COMMON',productEligibilityReason:'CONFIRMED_LISTING_ENDED:MASTER_INACTIVE'};
  assert(approvedNonEquityPrune(cid,[common,note],[common],[ended]));
  assert(approvedNonEquityPrune(cid,[common,note],[common],[{...ended,productEligibilityReason:'CONFIRMED_LISTING_ENDED:ACQUISITION'}]));
+ // Ticker-Wiederverwendung mit SEC-Beleg (apply-exchange-directory.mjs#judgeTickerReuse, ANSS 06.12.2026)
+ assert(approvedNonEquityPrune(cid,[common,note],[common],[{...ended,productEligibilityReason:'CONFIRMED_LISTING_ENDED:TICKER_REUSED'}]));
  for(const alteration of [{issuerId:'iss_cik_0000320193'},{cik:'0000320193'},{productEligibility:'ELIGIBLE'},{productEligibilityReason:'CONFIRMED_LISTING_ENDED:OTHER'},{productEligibilityReason:'UNCONFIRMED:LISTING_INACTIVE'},{instrumentId:'vu_00000000000000'}])
   assert(!approvedNonEquityPrune(cid,[common,note],[common],[{...ended,...alteration}]));
  // Ruhende Notierung (Owner 29.11.2026, scripts/market/apply-dormant-listings.mjs): toter Titel und Pfennigwert sind erklaert, sonst nichts

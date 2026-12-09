@@ -14,8 +14,8 @@
    "label": "Ausreichende Beobachtungsdauer",
    "state": "NOT_EVALUABLE",
    "measured": {
-    "observations": 49,
-    "spanDays": 88,
+    "observations": 50,
+    "spanDays": 89,
     "minimumObservations": 12,
     "minimumSpanDays": 90
    }
@@ -25,7 +25,7 @@
    "label": "Keine rueckwirkende Zustandsaenderung",
    "state": "PASS",
    "measured": {
-    "snapshots": 49,
+    "snapshots": 50,
     "corrupt": 0
    }
   },
@@ -34,21 +34,21 @@
    "label": "Uebergangsmatrix",
    "state": "PASS",
    "measured": {
-    "transitions": 12284,
+    "transitions": 12470,
     "distinct": 12,
     "matrix": {
-     "WATCH>SETUP_FORMING": 2815,
-     "NO_SETUP>WATCH": 1434,
-     "SETUP_FORMING>WATCH": 3241,
-     "WATCH>NO_SETUP": 2148,
-     "WATCH>CONFIRMED": 114,
-     "NO_SETUP>SETUP_FORMING": 1096,
-     "SETUP_FORMING>NO_SETUP": 935,
-     "CONFIRMED>WATCH": 117,
+     "WATCH>SETUP_FORMING": 2858,
+     "NO_SETUP>WATCH": 1446,
+     "SETUP_FORMING>WATCH": 3305,
+     "WATCH>NO_SETUP": 2177,
+     "WATCH>CONFIRMED": 115,
+     "NO_SETUP>SETUP_FORMING": 1110,
+     "SETUP_FORMING>NO_SETUP": 952,
+     "CONFIRMED>WATCH": 119,
      "CONFIRMED>NO_SETUP": 8,
-     "CONFIRMED>SETUP_FORMING": 179,
+     "CONFIRMED>SETUP_FORMING": 180,
      "NO_SETUP>CONFIRMED": 4,
-     "SETUP_FORMING>CONFIRMED": 193
+     "SETUP_FORMING>CONFIRMED": 196
     },
     "impossible": []
    }
@@ -69,9 +69,9 @@
    "label": "Rueckschlagverhalten",
    "state": "FAIL",
    "measured": {
-    "reversals": 7190,
-    "candidates": 9900,
-    "share": 0.7262626262626263
+    "reversals": 7323,
+    "candidates": 10079,
+    "share": 0.726560174620498
    }
   },
   {
