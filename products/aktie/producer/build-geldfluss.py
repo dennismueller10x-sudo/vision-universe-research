@@ -32,7 +32,7 @@ Ausgabe:
   <out>/meta.json               Stand, Zähler, ausgelassene Aktien mit Grund, Bezeichnungen ohne Deutsch
   <out>/rows/<shardKey>.json    {asOf, rows: {Kürzel: Geldfluss}}  (Scherben je core/identity.js#shardKey)
 """
-import argparse, datetime, gzip, itertools, json, os, re, sys, threading, time, urllib.request
+import argparse, datetime, gzip, html, itertools, json, os, re, sys, threading, time, urllib.request
 from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor
 
@@ -377,7 +377,9 @@ def partitions(co, P, rev_c, rev, P2=None):
 GENERIC = re.compile(r"(ProductMember|ServiceMember|ServiceOtherMember|ProductAndServiceMember|ProductAndServiceOtherMember|OtherProductsAndServicesMember|ProductOtherMember)")
 
 
-def nice_en(s): return re.sub(r"\s*\[[^\]]*\]", "", s or "").strip()
+def nice_en(s):
+    s = html.unescape(s or "").replace("\u200b", "").replace("\u00a0", " ")
+    return re.sub(r"\s+", " ", re.sub(r"\s*\[[^\]]*\]", "", s)).strip()
 
 
 def segment_split(co, W, res, keys, latest, revleaf):
@@ -430,7 +432,7 @@ def build_flow(raw, de):
         loc = cid.split(":")[1]
         d = de["concepts"].get(loc) if cid.startswith("us-gaap:") else None
         return {"de": d or de["labels"].get(en), "en": en}
-    for c in ids: labels[c.split(":")[1]] = lab_of(c, nice_en(co.lab.get(c, c.split(":")[1])))
+    for c in ids: labels[c.split(":")[1]] = lab_of(c, nice_en(co.lab.get(c) or c.split(":")[1]))
     segsmall = set()
     if segs:
         tv = sum((segs["val"](latest, m) or 0) for m in segs["members"])
@@ -467,7 +469,7 @@ def build_flow(raw, de):
         if segsmall: labels["seg:weitere"] = {"de": "Weitere Bereiche", "en": "Other segments: " + ", ".join(nice_en(co.lab.get(m, m)) for m in segsmall)}
         for m in segs["members"]:
             if m in segsmall: continue
-            en = nice_en(co.lab.get(m, re.sub(r"Member$", "", m.split(":")[1])))
+            en = nice_en(co.lab.get(m) or re.sub(r"Member$", "", m.split(":")[1]))
             labels["seg:" + m.split(":")[1]] = {"de": de["labels"].get(en), "en": en}
     if small: labels["misc"] = {"de": "Weitere Posten (netto)", "en": "Other items, net"}
     # Zwei Posten mit derselben deutschen Bezeichnung: der zweite behält die englische
