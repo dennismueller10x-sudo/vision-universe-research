@@ -1,33 +1,91 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "HY",
-  "stand": "2026-12-06",
+  "stand": "2026-12-09",
   "hook": "Fast jeder sechste Dollar kommt hier aus *Ersatzteilen*.",
   "satz": "Ein Hersteller von Gabelstaplern der Marken Hyster und Yale, der dazu Ersatzteile, Service und Anbaugeräte der Tochter Bolzoni verkauft.",
   "karte": "Gabelstapler-Hersteller",
   "bausteine": [
-    { "icon": "truck", "name": "Gabelstapler" },
-    { "icon": "gear", "name": "Ersatzteile" },
-    { "icon": "factory", "name": "Anbaugeräte" }
+    {
+      "icon": "truck",
+      "name": "Gabelstapler"
+    },
+    {
+      "icon": "gear",
+      "name": "Ersatzteile"
+    },
+    {
+      "icon": "factory",
+      "name": "Anbaugeräte"
+    }
   ],
   "segmente": {
     "gj": 2025,
     "einheit": "Mio. $",
     "items": [
-      { "name": "Amerika", "icon": "globe", "umsatz": 2815.9, "gewinn": 68.3, "text": "Stapler, Teile und Service in Nord- und Südamerika. 2.815,9 Mio. $ Umsatz, 68,3 Mio. $ operativer Gewinn." },
-      { "name": "Europa, Nahost, Afrika", "icon": "globe", "umsatz": 569.9, "gewinn": -66.2, "text": "Staplergeschäft in Europa, Nahost und Afrika. 569,9 Mio. $ Umsatz, 66,2 Mio. $ operativer Verlust." },
-      { "name": "Asien-Pazifik", "icon": "globe", "umsatz": 183.5, "gewinn": -26.2, "text": "Staplergeschäft in Asien und Pazifik, u. a. mit Werk in China. 183,5 Mio. $ Umsatz, 26,2 Mio. $ Verlust." },
-      { "name": "Bolzoni", "icon": "factory", "umsatz": 333.1, "gewinn": 0.3, "text": "Anbaugeräte, Gabeln und Hubmasten aus Italien. 333,1 Mio. $ Umsatz, 0,3 Mio. $ operativer Gewinn." }
+      {
+        "name": "Amerika",
+        "icon": "globe",
+        "umsatz": 2815.9,
+        "gewinn": 68.3,
+        "text": "Stapler, Teile und Service in Nord- und Südamerika. 2.815,9 Mio. $ Umsatz, 68,3 Mio. $ operativer Gewinn."
+      },
+      {
+        "name": "Europa, Nahost, Afrika",
+        "icon": "globe",
+        "umsatz": 569.9,
+        "gewinn": -66.2,
+        "text": "Staplergeschäft in Europa, Nahost und Afrika. 569,9 Mio. $ Umsatz, 66,2 Mio. $ operativer Verlust."
+      },
+      {
+        "name": "Asien-Pazifik",
+        "icon": "globe",
+        "umsatz": 183.5,
+        "gewinn": -26.2,
+        "text": "Staplergeschäft in Asien und Pazifik, u. a. mit Werk in China. 183,5 Mio. $ Umsatz, 26,2 Mio. $ Verlust."
+      },
+      {
+        "name": "Bolzoni",
+        "icon": "factory",
+        "umsatz": 333.1,
+        "gewinn": 0.3,
+        "text": "Anbaugeräte, Gabeln und Hubmasten aus Italien. 333,1 Mio. $ Umsatz, 0,3 Mio. $ operativer Gewinn."
+      }
     ]
   },
   "geldquellen": {
     "gj": 2025,
     "items": [
-      { "name": "Stapler mit Motor", "icon": "truck", "anteil": 40, "text": "Gabelstapler mit Diesel-, Benzin- oder Gasmotor." },
-      { "name": "Elektro-Stapler", "icon": "bolt", "anteil": 31, "text": "Batteriebetriebene Stapler, vor allem für Lagerhallen." },
-      { "name": "Ersatzteile", "icon": "gear", "anteil": 16, "text": "Teile für eigene Stapler und unter der Marke UNISOURCE auch für fremde." },
-      { "name": "Service und Miete", "icon": "key", "anteil": 8, "text": "Wartung, Vermietung und weitere Dienste rund um die Stapler." },
-      { "name": "Bolzoni", "icon": "factory", "anteil": 5, "text": "Anbaugeräte wie Klammern und Gabeln für empfindliche Lasten." }
+      {
+        "name": "Stapler mit Motor",
+        "icon": "truck",
+        "anteil": 40,
+        "text": "Gabelstapler mit Diesel-, Benzin- oder Gasmotor."
+      },
+      {
+        "name": "Elektro-Stapler",
+        "icon": "bolt",
+        "anteil": 31,
+        "text": "Batteriebetriebene Stapler, vor allem für Lagerhallen."
+      },
+      {
+        "name": "Ersatzteile",
+        "icon": "gear",
+        "anteil": 16,
+        "text": "Teile für eigene Stapler und unter der Marke UNISOURCE auch für fremde."
+      },
+      {
+        "name": "Service und Miete",
+        "icon": "key",
+        "anteil": 8,
+        "text": "Wartung, Vermietung und weitere Dienste rund um die Stapler."
+      },
+      {
+        "name": "Bolzoni",
+        "icon": "factory",
+        "anteil": 5,
+        "text": "Anbaugeräte wie Klammern und Gabeln für empfindliche Lasten."
+      }
     ]
   },
   "schaetzfrage": {
@@ -37,23 +95,76 @@
     "text": "31 % kamen aus Elektro-Staplern, 40 % aus Staplern mit Verbrennungsmotor."
   },
   "staerken": [
-    { "icon": "star", "titel": "Zwei bekannte Marken", "kurz": "Hyster und Yale.", "text": "Die Firma zählt laut eigenem Bericht in Amerika und weltweit zu den führenden Staplerherstellern, nach Marktanteil." },
-    { "icon": "gear", "titel": "Teile für viele Jahre", "kurz": "Große Zahl laufender Stapler.", "text": "Jeder verkaufte Stapler braucht über Jahre Ersatzteile. Teile machten 2025 rund 16 % vom Umsatz aus." },
-    { "icon": "store", "titel": "Breites Händlernetz", "kurz": "Unabhängige Händler weltweit.", "text": "Händler vertreiben und warten die Stapler vor Ort. Große Kunden mit vielen Standorten betreut Hyster-Yale zusätzlich direkt." }
+    {
+      "icon": "star",
+      "titel": "Zwei bekannte Marken",
+      "kurz": "Hyster und Yale.",
+      "text": "Die Firma zählt laut eigenem Bericht in Amerika und weltweit zu den führenden Staplerherstellern, nach Marktanteil."
+    },
+    {
+      "icon": "gear",
+      "titel": "Teile für viele Jahre",
+      "kurz": "Große Zahl laufender Stapler.",
+      "text": "Jeder verkaufte Stapler braucht über Jahre Ersatzteile. Teile machten 2025 rund 16 % vom Umsatz aus."
+    },
+    {
+      "icon": "box",
+      "titel": "Aufträge im Bestand",
+      "kurz": "1,6 Mrd. $ Auftragsbestand.",
+      "text": "Ende September 2026 lagen Stapler-Aufträge über 1,6 Mrd. $ vor, 19 % mehr als ein Jahr zuvor. Händler vertreiben und warten die Stapler vor Ort."
+    }
   ],
   "risiken": [
-    { "icon": "pct", "titel": "Zölle", "kurz": "Rund 100 Mio. $ Zollkosten 2025.", "text": "Zölle auf eingekaufte Teile und Waren kosteten 2025 rund 100 Mio. $. Der Konzern schrieb einen operativen Verlust von 22,1 Mio. $." },
-    { "icon": "loop", "titel": "Schwankende Nachfrage", "kurz": "Kunden verschieben Käufe.", "text": "Stapler sind Investitionen. In schwachen Wirtschaftsphasen warten Kunden, und der Umsatz fiel 2025 um 13 % auf 3.769,3 Mio. $." },
-    { "icon": "users", "titel": "Starke Konkurrenz", "kurz": "Globale Hersteller, teils günstiger.", "text": "Mehrere globale Hersteller, teils mit niedrigeren Kosten und mehr Kapital, konkurrieren in allen Märkten. Europa und Asien schrieben 2025 Verluste." }
+    {
+      "icon": "pct",
+      "titel": "Zölle",
+      "kurz": "Rund 100 Mio. $ Zollkosten 2025.",
+      "text": "Zölle auf eingekaufte Teile und Waren kosteten 2025 rund 100 Mio. $. Der Konzern schrieb einen operativen Verlust von 22,1 Mio. $."
+    },
+    {
+      "icon": "loop",
+      "titel": "Schwankende Nachfrage",
+      "kurz": "Neun Monate 2026: minus 14 %.",
+      "text": "Stapler sind Investitionen, die Kunden verschieben. In den ersten neun Monaten 2026 fiel der Umsatz auf 2.435,5 Mio. $ (Vorjahr 2.846,1), der Verlust stieg auf 77,0 Mio. $."
+    },
+    {
+      "icon": "bank",
+      "titel": "Umbau und neue Schulden",
+      "kurz": "Wandelanleihe über 135 Mio. $.",
+      "text": "Hyster-Yale legt Werke zusammen und gibt das Brennstoffzellen-Geschäft auf. Im November 2026 gab die Firma eine Wandelanleihe über 135 Mio. $ zu 7,5 % Zins aus, vor allem zur Kredittilgung."
+    }
   ],
   "quiz": {
     "frage": "Welche Region brachte 2025 als einzige Stapler-Region Gewinn?",
-    "optionen": ["Europa", "Amerika", "Asien-Pazifik"],
+    "optionen": [
+      "Europa",
+      "Amerika",
+      "Asien-Pazifik"
+    ],
     "richtig": 1,
     "text": "Amerika verdiente 68,3 Mio. $. Europa (−66,2 Mio. $) und Asien-Pazifik (−26,2 Mio. $) schrieben Verluste."
   },
   "belege": [
-    { "titel": "Hyster-Yale: Jahresbericht 2025 (Form 10-K, Sparten, Umsatzanteile, Risiken)", "url": "https://www.sec.gov/Archives/edgar/data/1173514/000117351426000049/hy-20251231.htm", "abgerufen": "2026-12-06" },
-    { "titel": "Hyster-Yale Announces Fourth Quarter and Full Year 2025 Results (Form 8-K, Anlage 99)", "url": "https://www.sec.gov/Archives/edgar/data/1173514/000117351426000052/hyq42025earningsreleaseex99.htm", "abgerufen": "2026-12-06" }
-  ]
+    {
+      "titel": "Hyster-Yale: Jahresbericht 2025 (Form 10-K, Sparten, Umsatzanteile, Risiken)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1173514/000117351426000049/hy-20251231.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Hyster-Yale Announces Third Quarter 2026 Results (Pressemitteilung, 05.11.2026)",
+      "url": "https://finviz.com/news/417882/hyster-yale-announces-third-quarter-2026-results",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Hyster-Yale Prices Upsized $135 Million Convertible Senior Notes Offering (Pressemitteilung, 19.11.2026)",
+      "url": "https://finviz.com/news/424986/hyster-yale-prices-upsized-135-million-convertible-senior-notes-offering",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Hyster-Yale Announces Fourth Quarter and Full Year 2025 Results (Form 8-K, Anlage 99)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1173514/000117351426000052/hyq42025earningsreleaseex99.htm",
+      "abgerufen": "2026-12-09"
+    }
+  ],
+  "datenstand": "2026-09-30"
 }

@@ -1,14 +1,23 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "HWBK",
-  "stand": "2026-12-06",
+  "stand": "2026-12-09",
   "hook": "Eine Bank aus Missouris Hauptstadt mit Wurzeln bis *1865*.",
-  "satz": "Hawthorn Bancshares ist die Holding der Hawthorn Bank aus Jefferson City, die mit 18 Geschäftsstellen Firmen und Privatleute in Missouri betreut.",
+  "satz": "Hawthorn Bancshares ist die Holding der Hawthorn Bank aus Jefferson City, Missouri. Im September 2026 übernahm sie die Farmers State Bank mit 9 Filialen in Nordmissouri.",
   "karte": "Regionalbank aus Missouri",
   "bausteine": [
-    { "icon": "bank", "name": "Kredite" },
-    { "icon": "wallet", "name": "Einlagen" },
-    { "icon": "card", "name": "Gebühren" }
+    {
+      "icon": "bank",
+      "name": "Kredite"
+    },
+    {
+      "icon": "wallet",
+      "name": "Einlagen"
+    },
+    {
+      "icon": "card",
+      "name": "Gebühren"
+    }
   ],
   "schaetzfrage": {
     "frage": "Wie viel Prozent der Erträge 2025 waren Zinsüberschuss?",
@@ -17,23 +26,71 @@
     "text": "65,9 Mio. $ Zinsüberschuss standen 2025 nur 14,3 Mio. $ übrigen Erträgen gegenüber."
   },
   "staerken": [
-    { "icon": "up", "titel": "Mehr Gewinn", "kurz": "23,8 Mio. $ nach 18,3 Mio. $.", "text": "Der Gewinn stieg 2025 um 30,4 %. Die Zinsmarge legte von 3,41 % auf 3,89 % zu, weil Einlagen günstiger wurden." },
-    { "icon": "gear", "titel": "Effizienter Betrieb", "kurz": "Effizienzquote 63,41 %.", "text": "Für 100 $ Ertrag gab die Bank 2025 gut 63 $ für den Betrieb aus, nach knapp 68 $ im Jahr davor." },
-    { "icon": "shield", "titel": "Gut kapitalisiert", "kurz": "Gesamtkapitalquote 15,49 %.", "text": "Die Bank gilt nach den Aufsichtsregeln als „well capitalized“. Die Kapitalquote stieg 2025 von 14,79 % auf 15,49 %." }
+    {
+      "icon": "up",
+      "titel": "Mehr Gewinn",
+      "kurz": "20,1 Mio. $ in neun Monaten 2026.",
+      "text": "Der Gewinn stieg 2025 um 30,4 % auf 23,8 Mio. $. In den ersten neun Monaten 2026 lag er bei 20,1 Mio. $ nach 17,6 Mio. $ ein Jahr zuvor."
+    },
+    {
+      "icon": "gear",
+      "titel": "Effizienter Betrieb",
+      "kurz": "Effizienzquote 63,41 %.",
+      "text": "Für 100 $ Ertrag gab die Bank 2025 gut 63 $ für den Betrieb aus, nach knapp 68 $ im Jahr davor."
+    },
+    {
+      "icon": "shield",
+      "titel": "Gut kapitalisiert",
+      "kurz": "Gesamtkapitalquote 14,29 %.",
+      "text": "Die Bank gilt nach den Aufsichtsregeln als „well capitalized“. Nach der Übernahme lag die Gesamtkapitalquote Ende September 2026 bei 14,29 %."
+    }
   ],
   "risiken": [
-    { "icon": "pct", "titel": "Abhängig von Zinsen", "kurz": "Der Großteil kommt aus dem Zinsgeschäft.", "text": "Ändern sich die Zinsen für Kredite und Einlagen, wirkt das direkt auf den Gewinn. Gut vier Fünftel der Erträge sind Zinsüberschuss." },
-    { "icon": "down", "titel": "Mehr faule Kredite", "kurz": "7,0 Mio. $ nach 4,2 Mio. $.", "text": "Notleidende Vermögenswerte stiegen 2025 auf 0,47 % der Kredite. Im vierten Quartal wurde ein Firmenkredit über 1,1 Mio. $ netto abgeschrieben." },
-    { "icon": "users", "titel": "Starke Konkurrenz", "kurz": "Größere Banken und Fintechs.", "text": "Laut Jahresbericht haben viele Wettbewerber mehr Geld, mehr Standorte und mehr Technik. Bankfusionen in Missouri können das verstärken." }
+    {
+      "icon": "pct",
+      "titel": "Abhängig von Zinsen",
+      "kurz": "Der Großteil kommt aus dem Zinsgeschäft.",
+      "text": "Ändern sich die Zinsen für Kredite und Einlagen, wirkt das direkt auf den Gewinn. Gut vier Fünftel der Erträge sind Zinsüberschuss."
+    },
+    {
+      "icon": "down",
+      "titel": "Mehr faule Kredite",
+      "kurz": "9,9 Mio. $ Ende September 2026.",
+      "text": "Notleidende Vermögenswerte stiegen auf 0,59 % der Kredite, nach 0,48 % ein Jahr zuvor. Ende 2025 waren es 7,0 Mio. $."
+    },
+    {
+      "icon": "gear",
+      "titel": "Übernahme eingliedern",
+      "kurz": "Fusion der Banken bis März 2027.",
+      "text": "Hawthorn zahlte 17,0 Mio. $ und 413.042 eigene Aktien für FSC Bancshares. Die Farmers State Bank soll im März 2027 ganz in der Hawthorn Bank aufgehen."
+    }
   ],
   "quiz": {
-    "frage": "Wie viele Geschäftsstellen hat die Hawthorn Bank?",
-    "optionen": ["8 Filialen", "18 Filialen", "80 Filialen"],
+    "frage": "Wie viele Filialen kamen mit der Farmers State Bank dazu?",
+    "optionen": [
+      "3 Filialen",
+      "9 Filialen",
+      "30 Filialen"
+    ],
     "richtig": 1,
-    "text": "Die Bank hat 18 Geschäftsstellen, der Hauptsitz liegt in Jefferson City, Missouri."
+    "text": "Mit der Übernahme im September 2026 kamen 9 Filialen im Norden Missouris dazu."
   },
   "belege": [
-    { "titel": "Hawthorn Bancshares: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/893847/000089384726000004/a10k2025earnings-ex9911225.htm", "abgerufen": "2026-12-06" },
-    { "titel": "Hawthorn Bancshares: Jahresbericht 2025 (Form 10-K, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/893847/000089384726000037/hwbk-20251231.htm", "abgerufen": "2026-12-06" }
-  ]
+    {
+      "titel": "Hawthorn Bancshares: Ergebnisse drittes Quartal 2026 (Pressemitteilung, Investor Relations)",
+      "url": "https://s205.q4cdn.com/396575577/files/content_files/Hawthorn-Bancshares-Reports-Third-Quarter-2026-Results-2026.pdf",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "SEC: Hawthorn Bancshares, XBRL-Finanzdaten (Form 10-Q zum 30.09.2026)",
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000893847.json",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Hawthorn Bancshares: Jahresbericht 2025 (Form 10-K, SEC)",
+      "url": "https://www.sec.gov/Archives/edgar/data/893847/000089384726000037/hwbk-20251231.htm",
+      "abgerufen": "2026-12-06"
+    }
+  ],
+  "datenstand": "2026-09-30"
 }
