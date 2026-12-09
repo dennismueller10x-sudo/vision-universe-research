@@ -1,24 +1,64 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "CBC",
-  "stand": "2026-12-06",
+  "stand": "2026-12-09",
+  "datenstand": "2026-09-30",
   "hook": "Eine Bank aus Missouri, deren Wurzeln bis ins Jahr *1902* reichen.",
   "satz": "Eine Regionalbank aus Missouri mit 155 Filialen in fünf Bundesstaaten, dazu Vermögensverwaltung und Zahlungsdienste.",
   "karte": "Regionalbank aus dem Mittleren Westen",
   "bausteine": [
-    { "icon": "bank", "name": "Filialbank" },
-    { "icon": "wallet", "name": "Vermögen" },
-    { "icon": "card", "name": "Zahlungen" }
+    {
+      "icon": "bank",
+      "name": "Filialbank"
+    },
+    {
+      "icon": "wallet",
+      "name": "Vermögen"
+    },
+    {
+      "icon": "card",
+      "name": "Zahlungen"
+    }
   ],
   "geldquellen": {
     "gj": 2025,
     "items": [
-      { "name": "Zinsüberschuss", "icon": "pct", "anteil": 77, "text": "Zinsen aus Krediten und Anlagen abzüglich der Zinsen für Einlagen: 789,7 Mio. $." },
-      { "name": "Zahlungsdienste", "icon": "card", "anteil": 7, "text": "Erlöse aus Karten und Zahlungsverkehr: 67,6 Mio. $." },
-      { "name": "Kontogebühren", "icon": "dollar", "anteil": 6, "text": "Gebühren und Provisionen rund ums Konto: 57,6 Mio. $." },
-      { "name": "Treuhand und Vermögen", "icon": "key", "anteil": 5, "text": "Gebühren für Treuhand- und Vermögensdienste: 52,0 Mio. $." },
-      { "name": "Baufinanzierung", "icon": "home", "anteil": 4, "text": "Erlöse aus Hypotheken: 39,6 Mio. $." },
-      { "name": "Wertpapierhandel", "icon": "chart", "anteil": 3, "text": "Brokerage für Kunden: 28,7 Mio. $." }
+      {
+        "name": "Zinsüberschuss",
+        "icon": "pct",
+        "anteil": 77,
+        "text": "Zinsen aus Krediten und Anlagen abzüglich der Zinsen für Einlagen: 789,7 Mio. $."
+      },
+      {
+        "name": "Zahlungsdienste",
+        "icon": "card",
+        "anteil": 7,
+        "text": "Erlöse aus Karten und Zahlungsverkehr: 67,6 Mio. $."
+      },
+      {
+        "name": "Kontogebühren",
+        "icon": "dollar",
+        "anteil": 6,
+        "text": "Gebühren und Provisionen rund ums Konto: 57,6 Mio. $."
+      },
+      {
+        "name": "Treuhand und Vermögen",
+        "icon": "key",
+        "anteil": 5,
+        "text": "Gebühren für Treuhand- und Vermögensdienste: 52,0 Mio. $."
+      },
+      {
+        "name": "Baufinanzierung",
+        "icon": "home",
+        "anteil": 4,
+        "text": "Erlöse aus Hypotheken: 39,6 Mio. $."
+      },
+      {
+        "name": "Wertpapierhandel",
+        "icon": "chart",
+        "anteil": 3,
+        "text": "Brokerage für Kunden: 28,7 Mio. $."
+      }
     ]
   },
   "schaetzfrage": {
@@ -28,24 +68,80 @@
     "text": "789,7 von 1.021,4 Mio. $ Gesamterträgen waren Zinsüberschuss, rund 77 %."
   },
   "staerken": [
-    { "icon": "pin", "titel": "Dichtes Filialnetz", "kurz": "155 Filialen in fünf Staaten.", "text": "Die Bank betreibt 155 Filialen in Missouri, Kansas, Oklahoma, Colorado und Florida." },
-    { "icon": "pct", "titel": "Breite Zinsspanne", "kurz": "Zinsmarge 4,30 %.", "text": "Die Nettozinsmarge stieg 2025 von 3,84 % auf 4,30 %. Der Gewinn kletterte auf 390,9 Mio. $ nach 305,8 Mio. $." },
-    { "icon": "wallet", "titel": "Vermögensberatung", "kurz": "Rund 16 Mrd. $ betreut.", "text": "Neben dem Bankgeschäft berät die Gruppe Kunden zu Anlagen. Ende 2025 waren es rund 16,0 Mrd. $ betreutes Vermögen." }
+    {
+      "icon": "pin",
+      "titel": "Dichtes Filialnetz",
+      "kurz": "155 Filialen in fünf Staaten.",
+      "text": "Die Bank betreibt 155 Filialen in Missouri, Kansas, Oklahoma, Colorado und Florida."
+    },
+    {
+      "icon": "pct",
+      "titel": "Breite Zinsspanne",
+      "kurz": "Zinsmarge 4,30 %.",
+      "text": "Die Nettozinsmarge stieg 2025 von 3,84 % auf 4,30 %, der Gewinn auf 390,9 Mio. $. In den ersten neun Monaten 2026 verdiente die Bank 341,1 Mio. $ nach 283,3 Mio. $."
+    },
+    {
+      "icon": "wallet",
+      "titel": "Vermögensberatung",
+      "kurz": "Rund 16 Mrd. $ betreut.",
+      "text": "Neben dem Bankgeschäft berät die Gruppe Kunden zu Anlagen. Ende 2025 waren es rund 16,0 Mrd. $ betreutes Vermögen."
+    }
   ],
   "risiken": [
-    { "icon": "pct", "titel": "Abhängig von Zinsen", "kurz": "Rund drei Viertel aus Zinsen.", "text": "Sinken die Zinsen oder steigen die Kosten für Einlagen, wird die Spanne kleiner, von der die Bank vor allem lebt." },
-    { "icon": "pin", "titel": "Regional gebunden", "kurz": "Schwerpunkt Missouri.", "text": "Ein großer Teil des Geschäfts liegt in wenigen Staaten des Mittleren Westens. Eine regionale Wirtschaftsschwäche trifft die Bank direkt." },
-    { "icon": "building", "titel": "Kreditausfälle", "kurz": "11,4 Mrd. $ Kredite im Bestand.", "text": "Fallen Firmen- oder Immobilienkredite aus, muss die Bank Vorsorge bilden, die den Gewinn schmälert." }
+    {
+      "icon": "pct",
+      "titel": "Abhängig von Zinsen",
+      "kurz": "Rund drei Viertel aus Zinsen.",
+      "text": "Sinken die Zinsen oder steigen die Kosten für Einlagen, wird die Spanne kleiner, von der die Bank vor allem lebt."
+    },
+    {
+      "icon": "pin",
+      "titel": "Regional gebunden",
+      "kurz": "Schwerpunkt Missouri.",
+      "text": "Ein großer Teil des Geschäfts liegt in wenigen Staaten des Mittleren Westens. Eine regionale Wirtschaftsschwäche trifft die Bank direkt."
+    },
+    {
+      "icon": "building",
+      "titel": "Kreditausfälle",
+      "kurz": "11,7 Mrd. $ Kredite im Bestand.",
+      "text": "Ende September 2026 standen 11,7 Mrd. $ Kredite in den Büchern. Fallen Firmen- oder Immobilienkredite aus, muss die Bank Vorsorge bilden, die den Gewinn schmälert."
+    }
   ],
   "quiz": {
     "frage": "Was brachte der Bank 2025 die meisten Erträge?",
-    "optionen": ["Kartengebühren", "Zinsüberschuss", "Vermögensverwaltung"],
+    "optionen": [
+      "Kartengebühren",
+      "Zinsüberschuss",
+      "Vermögensverwaltung"
+    ],
     "richtig": 1,
     "text": "Der Zinsüberschuss brachte 789,7 Mio. $, alle übrigen Erträge zusammen 231,7 Mio. $."
   },
   "belege": [
-    { "titel": "Central Bancompany: Ergebnisse viertes Quartal und Gesamtjahr 2025", "url": "https://seekingalpha.com/pr/20377135", "abgerufen": "2026-12-06" },
-    { "titel": "Central Bancompany: Fourth Quarter 2025 Financial Highlights (Barchart)", "url": "https://www.barchart.com/story/news/37246712/central-bancompany-inc-reports-fourth-quarter-and-full-year-2025-results", "abgerufen": "2026-12-06" },
-    { "titel": "Central Bancompany seeks valuation of up to $5.72bn in US IPO", "url": "https://finance.yahoo.com/news/central-bancompany-seeks-valuation-5-101955164.html", "abgerufen": "2026-12-06" }
+    {
+      "titel": "Central Bancompany: Ergebnisse viertes Quartal und Gesamtjahr 2025",
+      "url": "https://seekingalpha.com/pr/20377135",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "Central Bancompany: Fourth Quarter 2025 Financial Highlights (Barchart)",
+      "url": "https://www.barchart.com/story/news/37246712/central-bancompany-inc-reports-fourth-quarter-and-full-year-2025-results",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "Central Bancompany seeks valuation of up to $5.72bn in US IPO",
+      "url": "https://finance.yahoo.com/news/central-bancompany-seeks-valuation-5-101955164.html",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "Central Bancompany: Jahresbericht 2025 (Form 10-K)",
+      "url": "https://www.sec.gov/Archives/edgar/data/2065601/000162828026021067/cbci-20251231.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Central Bancompany: Quartalsbericht drittes Quartal 2026 (Form 10-Q)",
+      "url": "https://www.sec.gov/Archives/edgar/data/2065601/000162828026073761/cbci-20260930.htm",
+      "abgerufen": "2026-12-09"
+    }
   ]
 }
