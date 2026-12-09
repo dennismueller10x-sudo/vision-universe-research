@@ -1,14 +1,23 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "AMR",
-  "stand": "2026-12-06",
+  "stand": "2026-12-09",
   "hook": "Diese Kohle landet nicht im Kraftwerk, sondern im *Hochofen*.",
   "satz": "Ein Bergbaukonzern aus Tennessee, der in Virginia und West Virginia Kokskohle fördert und an Stahlwerke in aller Welt liefert.",
   "karte": "Kohle für die Stahlindustrie",
   "bausteine": [
-    { "icon": "factory", "name": "Bergwerke" },
-    { "icon": "globe", "name": "Export" },
-    { "icon": "building", "name": "Stahlkunden" }
+    {
+      "icon": "factory",
+      "name": "Bergwerke"
+    },
+    {
+      "icon": "globe",
+      "name": "Export"
+    },
+    {
+      "icon": "building",
+      "name": "Stahlkunden"
+    }
   ],
   "schaetzfrage": {
     "frage": "Wie viel Prozent der Kokskohle gingen im 4. Quartal 2025 ins Ausland?",
@@ -17,23 +26,76 @@
     "text": "78 % der verkauften Kokskohle gingen in den Export (50 % plus 28 % mit australischem Preisindex), nur 22 % blieben in den USA."
   },
   "staerken": [
-    { "icon": "bank", "titel": "Kaum Schulden", "kurz": "Viel Geld, wenig Kredit.", "text": "Ende 2025 standen 13,4 Mio. $ langfristige Schulden einer Liquidität von 524,3 Mio. $ gegenüber, davon 366,0 Mio. $ Bargeld." },
-    { "icon": "pin", "titel": "Eigener Hafenzugang", "kurz": "Kohle direkt aufs Schiff.", "text": "Alpha hat nach eigener Angabe bedeutende Hafenkapazität, unter anderem über die Beteiligung am Exportterminal DTA. So erreicht die Kohle Kunden in Übersee." },
-    { "icon": "loop", "titel": "Aktienrückkäufe", "kurz": "Weniger Aktien im Umlauf.", "text": "Bis Februar 2026 kaufte Alpha rund 6,9 Mio. eigene Aktien für etwa 1,1 Mrd. $ zurück. Danach waren noch rund 12,8 Mio. Aktien im Umlauf." }
+    {
+      "icon": "bank",
+      "titel": "Kaum Schulden",
+      "kurz": "Viel Geld, wenig Kredit.",
+      "text": "Am 30.09.2026 standen 10,6 Mio. $ langfristige Schulden 334,1 Mio. $ Bargeld gegenüber. Die Kreditlinie von 225 Mio. $ war nicht in Anspruch genommen."
+    },
+    {
+      "icon": "pin",
+      "titel": "Eigener Hafenzugang",
+      "kurz": "Kohle direkt aufs Schiff.",
+      "text": "Über die Beteiligung am Exportterminal DTA erreicht die Kohle Kunden in Übersee. Eine dort im Juni 2026 vom Sturm zerstörte Verladeanlage soll laut Alpha die Versicherung ersetzen."
+    },
+    {
+      "icon": "loop",
+      "titel": "Aktienrückkäufe",
+      "kurz": "Weniger Aktien im Umlauf.",
+      "text": "Bis Ende September 2026 kaufte Alpha rund 7,1 Mio. eigene Aktien für etwa 1,17 Mrd. $ zurück. Danach waren noch rund 12,7 Mio. Aktien im Umlauf."
+    }
   ],
   "risiken": [
-    { "icon": "down", "titel": "Schwankender Kohlepreis", "kurz": "Umsatz fiel um fast ein Drittel.", "text": "Der Kohleumsatz sank von 2,95 Mrd. $ (2024) auf 2,12 Mrd. $ (2025), es blieb ein Verlust von 61,7 Mio. $. Der Preis hängt am Weltmarkt für Stahl." },
-    { "icon": "globe", "titel": "Abhängig vom Export", "kurz": "Weltwirtschaft und Zölle zählen.", "text": "Der größte Teil der Kohle geht ins Ausland. Schwache Stahlnachfrage in Asien oder Europa oder Handelshürden treffen den Absatz direkt." },
-    { "icon": "leaf", "titel": "Klima und Auflagen", "kurz": "Bergbau ist streng reguliert.", "text": "Umweltauflagen, Rekultivierung alter Gruben und der Umbau der Stahlindustrie zu weniger Kohle können Kosten erhöhen und die Nachfrage senken." }
+    {
+      "icon": "down",
+      "titel": "Schwankender Kohlepreis",
+      "kurz": "Umsatz fiel 2025 um fast ein Drittel.",
+      "text": "Der Kohleumsatz sank von 2,95 Mrd. $ (2024) auf 2,12 Mrd. $ (2025). Von Januar bis September 2026 blieb ein Verlust von 32,6 Mio. $. Der Preis hängt am Weltmarkt für Stahl."
+    },
+    {
+      "icon": "globe",
+      "titel": "Abhängig vom Export",
+      "kurz": "74 % des Kohleumsatzes aus dem Ausland.",
+      "text": "In den ersten neun Monaten 2026 kamen 74 % des Kohleumsatzes aus dem Export. Schwache Stahlnachfrage in Asien oder Europa oder Handelshürden treffen den Absatz direkt."
+    },
+    {
+      "icon": "leaf",
+      "titel": "Klima und Auflagen",
+      "kurz": "Bergbau ist streng reguliert.",
+      "text": "Umweltauflagen, Rekultivierung alter Gruben und der Umbau der Stahlindustrie zu weniger Kohle können Kosten erhöhen und die Nachfrage senken."
+    }
   ],
   "quiz": {
     "frage": "Wofür wird Alphas Hauptprodukt vor allem gebraucht?",
-    "optionen": ["Stromerzeugung", "Stahlherstellung", "Heizen"],
+    "optionen": [
+      "Stromerzeugung",
+      "Stahlherstellung",
+      "Heizen"
+    ],
     "richtig": 1,
     "text": "Alpha liefert vor allem Kokskohle für die Stahlindustrie. Kraftwerkskohle ist nur ein kleiner Nebenteil."
   },
   "belege": [
-    { "titel": "Alpha Metallurgical Resources: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung, PDF)", "url": "https://s22.q4cdn.com/670299758/files/doc_financials/2025/q4/Press-Release-Alpha-Announces-4Q25-Results-2-27-26.pdf", "abgerufen": "2026-12-06" },
-    { "titel": "Barchart: Alpha Announces Financial Results for Fourth Quarter and Full Year 2025", "url": "https://www.barchart.com/story/news/466159/alpha-announces-financial-results-for-fourth-quarter-and-full-year-2025", "abgerufen": "2026-12-06" }
-  ]
+    {
+      "titel": "Alpha Metallurgical Resources: Quartalsbericht Form 10-Q zum 30.09.2026 (SEC)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1704715/000170471526000042/amr-20260930.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Alpha Metallurgical Resources: Jahresbericht 2025 (Form 10-K, SEC)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1704715/000170471526000010/amr-20251231.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Alpha Metallurgical Resources: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung, PDF)",
+      "url": "https://s22.q4cdn.com/670299758/files/doc_financials/2025/q4/Press-Release-Alpha-Announces-4Q25-Results-2-27-26.pdf",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "Barchart: Alpha Announces Financial Results for Fourth Quarter and Full Year 2025",
+      "url": "https://www.barchart.com/story/news/466159/alpha-announces-financial-results-for-fourth-quarter-and-full-year-2025",
+      "abgerufen": "2026-12-06"
+    }
+  ],
+  "datenstand": "2026-09-30"
 }

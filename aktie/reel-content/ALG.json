@@ -1,21 +1,42 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "ALG",
-  "stand": "2026-12-06",
+  "stand": "2026-12-09",
   "hook": "Die Firma hinter *Kehrmaschinen*, Schneepflügen und Mähern am Straßenrand.",
   "satz": "Alamo Group baut Spezialmaschinen: Kehrmaschinen, Saugwagen und Schneeräumer für Straßen sowie Mähgeräte für Böschungen und Felder.",
   "karte": "Maschinen für Straße und Grün",
   "bausteine": [
-    { "icon": "truck", "name": "Kehrmaschinen" },
-    { "icon": "leaf", "name": "Mähtechnik" },
-    { "icon": "gear", "name": "Schneeräumung" }
+    {
+      "icon": "truck",
+      "name": "Kehrmaschinen"
+    },
+    {
+      "icon": "leaf",
+      "name": "Mähtechnik"
+    },
+    {
+      "icon": "gear",
+      "name": "Schneeräumung"
+    }
   ],
   "segmente": {
     "gj": 2025,
     "einheit": "Mio. $",
     "items": [
-      { "name": "Industrial Equipment", "icon": "truck", "umsatz": 949.7, "gewinn": 128.6, "text": "Saugwagen, Kehrmaschinen, Bagger, Schneeräumer und Sicherheitstechnik für Straßen. 949,7 Mio. $ Umsatz, 128,6 Mio. $ operativer Gewinn." },
-      { "name": "Vegetation Management", "icon": "leaf", "umsatz": 654.1, "gewinn": 23.0, "text": "Mähgeräte für Traktoren, Landpflege- und Recyclinggeräte. 654,1 Mio. $ Umsatz, 23,0 Mio. $ operativer Gewinn." }
+      {
+        "name": "Industrial Equipment",
+        "icon": "truck",
+        "umsatz": 949.7,
+        "gewinn": 128.6,
+        "text": "Saugwagen, Kehrmaschinen, Bagger, Schneeräumer und Sicherheitstechnik für Straßen. 949,7 Mio. $ Umsatz, 128,6 Mio. $ operativer Gewinn."
+      },
+      {
+        "name": "Vegetation Management",
+        "icon": "leaf",
+        "umsatz": 654.1,
+        "gewinn": 23.0,
+        "text": "Mähgeräte für Traktoren, Landpflege- und Recyclinggeräte. 654,1 Mio. $ Umsatz, 23,0 Mio. $ operativer Gewinn."
+      }
     ]
   },
   "schaetzfrage": {
@@ -25,23 +46,81 @@
     "text": "128,6 von 151,6 Mio. $ operativem Sparten-Gewinn kamen 2025 aus Industrial Equipment."
   },
   "staerken": [
-    { "icon": "box", "titel": "Volle Auftragsbücher", "kurz": "Rund 600 Mio. $ Auftragsbestand.", "text": "Ende 2025 lagen Aufträge über 401,0 Mio. $ bei Industrial Equipment und 198,7 Mio. $ bei Vegetation Management vor." },
-    { "icon": "up", "titel": "Wachsende Straßentechnik", "kurz": "Industrial Equipment plus 12,6 %.", "text": "Der Umsatz mit Kehrmaschinen, Saugwagen und Schneeräumern stieg 2025 von 843,3 auf 949,7 Mio. $." },
-    { "icon": "building", "titel": "Zukäufe als Methode", "kurz": "Viele Marken unter einem Dach.", "text": "Alamo wächst auch durch Übernahmen. Im Januar 2026 kam Petersen Industries dazu, ein Hersteller von Greifern für Sperrmüll." }
+    {
+      "icon": "box",
+      "titel": "Volle Auftragsbücher",
+      "kurz": "Rund 600 Mio. $ Auftragsbestand.",
+      "text": "Ende 2025 lagen Aufträge über 401,0 Mio. $ bei Industrial Equipment und 198,7 Mio. $ bei Vegetation Management vor."
+    },
+    {
+      "icon": "up",
+      "titel": "Wachsende Straßentechnik",
+      "kurz": "Industrial Equipment 2025 plus 12,6 %.",
+      "text": "Der Umsatz mit Kehrmaschinen, Saugwagen und Schneeräumern stieg 2025 von 843,3 auf 949,7 Mio. $, in den ersten neun Monaten 2026 noch einmal auf 746,1 Mio. $ nach 714,8 Mio. $."
+    },
+    {
+      "icon": "building",
+      "titel": "Zukäufe als Methode",
+      "kurz": "Zwei Übernahmen im Jahr 2026.",
+      "text": "Im Januar 2026 kaufte Alamo Petersen Industries (Greifer für Sperrmüll) für rund 163,9 Mio. $, im Oktober 2026 den britischen Straßengerätebauer Econ für rund 158,7 Mio. $."
+    }
   ],
   "risiken": [
-    { "icon": "down", "titel": "Schwache Mähsparte", "kurz": "Umsatz minus 16,7 %.", "text": "Vegetation Management verlor 2025 ein Sechstel des Umsatzes, die operative Marge fiel auf 3,5 %." },
-    { "icon": "leaf", "titel": "Abhängig von Landwirtschaft", "kurz": "Bauern verschieben Käufe.", "text": "Ein Teil der Mähgeräte geht an Landwirte. Sinken deren Einkommen, schieben sie neue Maschinen oft auf." },
-    { "icon": "gear", "titel": "Integration von Zukäufen", "kurz": "Neue Firmen müssen passen.", "text": "Jede Übernahme bringt eigene Werke, Marken und Abläufe mit. Gelingt die Eingliederung nicht, bleiben Kosten und Erwartungen auseinander." }
+    {
+      "icon": "down",
+      "titel": "Schwache Mähsparte",
+      "kurz": "Marken Boxer und Dixie Chopper eingestellt.",
+      "text": "Im September 2026 stellte Alamo die Marken Boxer und Dixie Chopper ein. Rund 33,3 Mio. $ Kosten drückten Vegetation Management im 3. Quartal 2026 auf 19,0 Mio. $ operativen Verlust."
+    },
+    {
+      "icon": "leaf",
+      "titel": "Abhängig von Landwirtschaft",
+      "kurz": "Bauern verschieben Käufe.",
+      "text": "Ein Teil der Mähgeräte geht an Landwirte. Sinken deren Einkommen, schieben sie neue Maschinen oft auf."
+    },
+    {
+      "icon": "gear",
+      "titel": "Integration von Zukäufen",
+      "kurz": "Neue Firmen müssen passen.",
+      "text": "Petersen und Econ bringen eigene Werke, Marken und Abläufe mit; Econ wurde über die Kreditlinie bezahlt. Gelingt die Eingliederung nicht, bleiben Kosten und Erwartungen auseinander."
+    }
   ],
   "quiz": {
     "frage": "Welche Sparte wuchs 2025?",
-    "optionen": ["Vegetation Management", "Industrial Equipment", "Beide"],
+    "optionen": [
+      "Vegetation Management",
+      "Industrial Equipment",
+      "Beide"
+    ],
     "richtig": 1,
     "text": "Industrial Equipment wuchs um 12,6 %, Vegetation Management schrumpfte um 16,7 %. Zusammen sank der Umsatz um 1,5 %."
   },
   "belege": [
-    { "titel": "Alamo Group: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Abdruck der Mitteilung, Finviz)", "url": "https://finviz.com/news/327563/alamo-group-announces-financial-results-for-the-fourth-quarter-and-year-end-2025", "abgerufen": "2026-12-06" },
-    { "titel": "Alamo Group: Gesamtjahr 2025, Umsatz minus 1,5 % (Farm Equipment)", "url": "https://www.farm-equipment.com/articles/25103-alamo-group-reports-full-year-2025-net-sales-drop-15", "abgerufen": "2026-12-06" }
-  ]
+    {
+      "titel": "Alamo Group: Quartalsbericht Form 10-Q zum 30.09.2026 (SEC)",
+      "url": "https://www.sec.gov/Archives/edgar/data/897077/000089707726000110/alg-20260930.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Alamo Group: Übernahme von Econ Engineering (Form 8-K, 27.10.2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/897077/000089707726000105/alg-20261027.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Alamo Group: Ende der Marke Dixie Chopper (Form 8-K, 29.09.2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/897077/000089707726000102/alg-20260929.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Alamo Group: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Abdruck der Mitteilung, Finviz)",
+      "url": "https://finviz.com/news/327563/alamo-group-announces-financial-results-for-the-fourth-quarter-and-year-end-2025",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "Alamo Group: Gesamtjahr 2025, Umsatz minus 1,5 % (Farm Equipment)",
+      "url": "https://www.farm-equipment.com/articles/25103-alamo-group-reports-full-year-2025-net-sales-drop-15",
+      "abgerufen": "2026-12-06"
+    }
+  ],
+  "datenstand": "2026-09-30"
 }
