@@ -382,6 +382,16 @@
    }
   },
   {
+   "id": "pipeline-daily-geldfluss",
+   "workflow": "pipeline-daily.yml",
+   "cron": "47 4 * * 2-6",
+   "timer": "waker",
+   "note": "geldfluss",
+   "inputs": {
+    "teil": "geldfluss"
+   }
+  },
+  {
    "id": "pipeline-daily-ezb",
    "workflow": "pipeline-daily.yml",
    "cron": "47 15 * * 1-5",

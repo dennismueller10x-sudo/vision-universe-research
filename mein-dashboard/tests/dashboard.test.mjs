@@ -94,3 +94,15 @@ test('Ich nach Prototyp App-Konzept 2 (#v-ich): Reiter, Ring, Liste, Einstellung
   for (const word of ['für dich', 'signal', 'kursziel', 'top-pick', 'geheimtipp']) assert.ok(!text.includes(word), 'vermeiden: ' + word);
   assert.ok(!/empfehlung/.test(text.replace(/keine empfehlung/g, '')), '„Empfehlung“ nur verneint');
 });
+
+test('Firmenname ohne Rechtsform und ohne Web-Endung (Owner 09.12.2026: Amazon, nicht Amazon.com)', () => {
+  const src = readFileSync(new URL('../dashboard.js', import.meta.url), 'utf8');
+  const line = src.split('\n').find(l => l.trim().startsWith('function cleanName('));
+  assert.ok(line, 'cleanName vorhanden');
+  const cleanName = new Function(line + '; return cleanName;')();
+  assert.equal(cleanName('Amazon.com Inc.'), 'Amazon');
+  assert.equal(cleanName('Amazon.com, Inc.'), 'Amazon');
+  assert.equal(cleanName('Apple Inc.'), 'Apple');
+  assert.equal(cleanName('NVIDIA Corporation'), 'NVIDIA');
+  assert.equal(cleanName('Alphabet Inc. Class A'), 'Alphabet');
+});

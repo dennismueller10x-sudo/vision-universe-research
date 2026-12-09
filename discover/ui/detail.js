@@ -365,6 +365,7 @@ var series = detail.series || {}; if (detail.region === "EUROPE" && series.sourc
   function erweitertAnbinden(state, kopfMeta, waehrung) {
     var XQ = global.VUExtendedQuote;
     if (state.erweitertStop) { state.erweitertStop(); state.erweitertStop = null; }
+    state.erweitertVerbunden = false; state.erweitertVersuche = 0;
     if (!XQ || !kopfMeta || !state.detail || state.detail.region === "EUROPE") return;
     var zeile = null;
     state.erweitertStop = XQ.watch(state.detail.symbol, function (v) {
@@ -381,9 +382,13 @@ var series = detail.series || {}; if (detail.region === "EUROPE" && series.sourc
     }, {
       reference: function () {
         var t = (state.dailyPoints || []).filter(function (p) { return p && isNum(p[1]); });
-        return t.length ? t[t.length - 1][1] : null;
+        return t.length ? { price: t[t.length - 1][1], date: String(t[t.length - 1][0]).slice(0, 10) } : null;
       },
-      isAlive: function () { return !!(kopfMeta && kopfMeta.isConnected); }
+      /* Der Kopf wird gebaut, bevor er im Dokument haengt: erst nach dem ersten Anhaengen zaehlt ein Abhaengen als Ende. */
+      isAlive: function () {
+        if (kopfMeta && kopfMeta.isConnected) { state.erweitertVerbunden = true; return true; }
+        return !state.erweitertVerbunden && (state.erweitertVersuche = (state.erweitertVersuche || 0) + 1) <= 3;
+      }
     });
   }
 
