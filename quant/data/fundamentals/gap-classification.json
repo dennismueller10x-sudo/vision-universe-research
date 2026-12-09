@@ -6,15 +6,15 @@
     "youngListingYears": 2
   },
   "denominator": {
-    "PRODUCT_TITLES": 5785
+    "PRODUCT_TITLES": 5783
   },
-  "TITLES_WITH_SUFFICIENT_FUNDAMENTALS": 4860,
+  "TITLES_WITH_SUFFICIENT_FUNDAMENTALS": 4858,
   "TITLES_WITH_GAP": 925,
   "byCause": [
     {
       "cause": "VERY_YOUNG_LISTING",
       "count": 404,
-      "percent": 6.9836,
+      "percent": 6.986,
       "recoverability": "RESOLVES_WITH_TIME",
       "examples": [
         {
@@ -52,7 +52,7 @@
     {
       "cause": "SPECIAL_SECURITY_STRUCTURE",
       "count": 301,
-      "percent": 5.2031,
+      "percent": 5.2049,
       "recoverability": "BY_DESIGN",
       "examples": [
         {
@@ -90,7 +90,7 @@
     {
       "cause": "SEC_DATA_PRESENT_BUT_NOT_NORMALIZED",
       "count": 106,
-      "percent": 1.8323,
+      "percent": 1.833,
       "recoverability": "SEC_RECOVERABLE",
       "examples": [
         {
@@ -128,7 +128,7 @@
     {
       "cause": "INSUFFICIENT_HISTORY",
       "count": 61,
-      "percent": 1.0545,
+      "percent": 1.0548,
       "recoverability": "EXTERNAL_PROVIDER_CANDIDATE",
       "examples": [
         {
@@ -166,7 +166,7 @@
     {
       "cause": "FOREIGN_ISSUER",
       "count": 27,
-      "percent": 0.4667,
+      "percent": 0.4669,
       "recoverability": "SEC_RECOVERABLE",
       "examples": [
         {
@@ -204,7 +204,7 @@
     {
       "cause": "NO_CIK",
       "count": 23,
-      "percent": 0.3976,
+      "percent": 0.3977,
       "recoverability": "REQUIRES_REVIEW",
       "examples": [
         {
@@ -307,14 +307,14 @@
   "priorities": {
     "note": "Die Gruppen ueberschneiden sich bewusst; jede beantwortet eine eigene Frage. Ihre Summe ist deshalb KEINE Titelzahl.",
     "denominator": {
-      "PRODUCT_TITLES": 5785
+      "PRODUCT_TITLES": 5783
     },
     "groups": [
       {
         "priority": "PRIORITY_1_TECHNICAL_WITHOUT_ANY_FUNDAMENTALS",
         "description": "Technisch gedeckt, aber keinerlei Fundamentaldaten",
         "COUNT": 316,
-        "PERCENT": 5.4624,
+        "PERCENT": 5.4643,
         "TOP_CAUSES": [
           {
             "cause": "SPECIAL_SECURITY_STRUCTURE",
@@ -335,8 +335,8 @@
       {
         "priority": "PRIORITY_2_FUNDAMENTALS_WITHOUT_CORE_METRICS",
         "description": "Fundamentaldaten vorhanden, aber zentrale Kennzahlen fehlen",
-        "COUNT": 1039,
-        "PERCENT": 17.9602,
+        "COUNT": 1038,
+        "PERCENT": 17.9492,
         "TOP_CAUSES": [
           {
             "cause": "VERY_YOUNG_LISTING",
@@ -366,7 +366,7 @@
         "priority": "PRIORITY_3_HISTORY_TOO_SHORT",
         "description": "Fundamentaldaten vorhanden, Historie zu kurz",
         "COUNT": 457,
-        "PERCENT": 7.8997,
+        "PERCENT": 7.9025,
         "TOP_CAUSES": [
           {
             "cause": "VERY_YOUNG_LISTING",
@@ -384,7 +384,7 @@
         "priority": "PRIORITY_4_PIT_INSUFFICIENT",
         "description": "Nicht zeitpunktgenau abfragbar",
         "COUNT": 135,
-        "PERCENT": 2.3336,
+        "PERCENT": 2.3344,
         "TOP_CAUSES": [
           {
             "cause": "SEC_DATA_PRESENT_BUT_NOT_NORMALIZED",
@@ -406,7 +406,7 @@
         "priority": "PRIORITY_5_EDGE_CASES",
         "description": "Spezial- und Randfaelle",
         "COUNT": 721,
-        "PERCENT": 12.4633,
+        "PERCENT": 12.4676,
         "TOP_CAUSES": [
           {
             "cause": "SPECIAL_SECURITY_STRUCTURE",
@@ -434,5 +434,5 @@
       }
     ]
   },
-  "generatedAtUtc": "2026-12-08T12:41:31+00:00"
+  "generatedAtUtc": "2026-12-09T06:21:33+00:00"
 }
