@@ -14,8 +14,9 @@ Aufbau, Ton und Länge: `aktie/reel-content/AMZN.json`. Regeln: `docs/publishing
 1. **Zweig.** Auf dem neuesten `main` arbeiten (`git fetch origin main`, Arbeitszweig neu von `origin/main`).
 2. **Aktien wählen.** `node products/aktie/producer/reel-queue.mjs --plan --n <Anzahl>` (geplanter Lauf: 150) nennt den
    Wochenplan, größter Börsenwert zuerst (Owner 07.12.2026), Aktualisierung und neue Aktien gemischt:
-   „aktualisieren“ mit Grund „neues Geschäftsjahr“ (Aktiendatei hat ein jüngeres Jahr als die Datei) oder „älter als
-   12 Monate“ → Datei mit den neuen Zahlen neu schreiben; „neu“ → Datei anlegen. Dazu die Aufräumliste „ohne Aktie“ (nicht mehr
+   „aktualisieren“ mit Grund „neues Geschäftsjahr“ (Aktiendatei hat ein jüngeres Jahr als die Datei), „neuer Bericht“
+   (seit dem `datenstand` der Datei hat die Firma einen 10-Q oder 10-K eingereicht, älter als 21 Tage), „ohne Datenstand“
+   oder „älter als 4 Monate“ → Datei auf den neuesten Stand bringen; „neu“ → Datei anlegen. Dazu die Aufräumliste „ohne Aktie“ (nicht mehr
    im Universum) → bei neuem Kürzel unter dem neuen Kürzel neu anlegen, sonst die Datei entfernen. Aktien ohne eigenes Geschäft
    (SPAC, Fonds, Trust, börsennotierte Anleihe, delistet) bekommen keine Datei, sondern einen Eintrag mit Grund in
    `products/aktie/producer/reel-ausgelassen.json`; die Warteschlange überspringt sie dann. Nennt der Auftrag Aktien, gelten die.
@@ -30,6 +31,15 @@ Aufbau, Ton und Länge: `aktie/reel-content/AMZN.json`. Regeln: `docs/publishing
      (`discover/data/stocks/US_REAL/<T>.json`, `fundamentals.latest.annual.revenue`); weicht sie um mehr als 2 % ab, die Sparten weglassen.
      Nennt das Unternehmen keinen Sparten-Gewinn, `gewinn` bei allen Sparten weglassen. Nichts schätzen.
    - **Stärken und Risiken:** je drei, belegbar, beschreibend. Risiken stehen im Abschnitt „Risk Factors“ des Jahresberichts.
+   - **Aktualität (Owner 09.12.2026: höchstens ein paar Wochen Verzug).** Außer dem Jahresbericht immer den jüngsten
+     Quartalsbericht (10-Q: Lagebericht und neue Risiken) und alle 8-K seit dem Jahresbericht lesen
+     (`https://data.sec.gov/submissions/CIK##########.json`, Liste `filings.recent`). Was seitdem geschah, gehört in den
+     Text: Übernahmen und Verkäufe (abgeschlossen oder nicht), Umbenennung, Zukäufe, Werksschließungen, Chefwechsel,
+     Kapitalerhöhungen, Börsen-Mindestkursverfahren, Fälligkeiten von Anleihen, Insolvenzantrag. Zeitform prüfen: nichts im
+     Präsens, das abgeschlossen ist. Ein Risiko, das sich erledigt hat, ersetzen. Sparten und Geldquellen bleiben beim
+     jüngsten Geschäftsjahr; laufende Zahlen aus dem 10-Q dürfen in Stärken/Risiken stehen, mit Zeitraum.
+   - **`datenstand`** (Pflicht): Periodenende des jüngsten berücksichtigten 10-Q oder 10-K (JJJJ-MM-TT), z. B. `2026-09-30`.
+     Die Warteschlange vergleicht ihn mit den SEC-Meldungen; nur eintragen, was wirklich gelesen wurde.
 4. **Schreiben.** Felder wie in der Vorlage. Der Hook ist ein Satz, der überrascht und stimmt (höchstens 90 Zeichen, ein Wort
    darf mit `*Sternen*` hervorgehoben sein). Die Schätzfrage fragt nach einer Zahl von 0 bis 100, die überrascht. Icons nur aus
    `VUReel.ICONS`. Ton: einfach, konkret, kein Hype. Keine Empfehlung, kein Kursziel, keine Aussage über den künftigen Kurs.

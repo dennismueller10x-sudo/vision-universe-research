@@ -28,6 +28,8 @@ export function check(t) {
   let c; try { c = JSON.parse(readFileSync(p, "utf8")); } catch (x) { return ["kein gültiges JSON: " + x.message]; }
   e.push(...R.validateContent(c));
   if (c.ticker !== t) e.push("ticker passt nicht zum Dateinamen");
+  /* Aktualität (Owner 09.12.2026): wer eine Datei schreibt, trägt den Datenstand ein (jüngster gelesener 10-Q/10-K). */
+  if (!c.datenstand) e.push("datenstand fehlt: Periodenende des jüngsten gelesenen 10-Q/10-K (JJJJ-MM-TT)");
   const d = detail(t);
   if (!d) return e.concat("Aktie nicht im Universum");
   const k = facts(d);

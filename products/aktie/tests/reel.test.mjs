@@ -106,8 +106,29 @@ test("RL-7 Aktualisierung: veraltete Inhalte erkennen, Aufräumen vorn, sonst gr
     stock("ALT", 2025, 5e9); inhalt("ALT", "2025-10-01", null);
     inhalt("WEG", "2026-12-06", 2025);
     writeFileSync(join(done, "index.json"), "{}");
-    const r = veraltet({ stocks, done, heute: "2026-12-07" });
-    assert.deepEqual(r.map((x) => x.ticker + ":" + x.grund), ["WEG:ohne Aktie", "ALT:älter als 12 Monate", "NEU:neues Geschäftsjahr"]);
+    const r = veraltet({ stocks, done, sec: join(tmp, "sec"), heute: "2026-12-07" });
+    // Ohne SEC-Bündel und ohne Datenstand: neu recherchieren (Owner 09.12.2026).
+    assert.deepEqual(r.map((x) => x.ticker + ":" + x.grund), ["WEG:ohne Aktie", "ALT:ohne Datenstand", "NEU:neues Geschäftsjahr", "OK:ohne Datenstand"]);
+  } finally { rmSync(tmp, { recursive: true, force: true }); }
+});
+
+test("RL-7b Aktualität: ein neuer Quartals- oder Jahresbericht (nach 21 Tagen Gnade) macht ein Reel veraltet", async () => {
+  const { mkdtempSync, mkdirSync, writeFileSync, rmSync } = await import("node:fs");
+  const { tmpdir } = await import("node:os");
+  const { veraltet, letzterBericht } = await import("../producer/reel-queue.mjs");
+  const tmp = mkdtempSync(join(tmpdir(), "reel-bericht-")), stocks = join(tmp, "stocks"), done = join(tmp, "done"), sec = join(tmp, "sec");
+  mkdirSync(stocks); mkdirSync(done); mkdirSync(sec);
+  const stock = (t, cik, cap) => writeFileSync(join(stocks, t + ".json"), JSON.stringify({ symbol: t, fundamentals: { cik, latest: { fiscalYear: 2025 }, valuation: { marketCap: { value: cap } } } }));
+  const bundle = (cik, rows) => writeFileSync(join(sec, "CIK" + cik + ".json"), JSON.stringify({ quarterly: { revenue: rows }, annual: { revenue: [[2025, "FY", "2025-12-31", 1, "2026-02-20", "a", 0]] } }));
+  const inhalt = (t, datenstand) => writeFileSync(join(done, t + ".json"), JSON.stringify({ ticker: t, stand: "2026-12-01", datenstand, segmente: { gj: 2025 } }));
+  try {
+    stock("Q3", "0000000001", 3e9); bundle("0000000001", [[2026, "Q3", "2026-09-30", 1, "2026-11-05", "b", 0]]); inhalt("Q3", "2026-06-30");
+    stock("AKT", "0000000002", 2e9); bundle("0000000002", [[2026, "Q3", "2026-09-30", 1, "2026-11-05", "b", 0]]); inhalt("AKT", "2026-09-30");
+    stock("GNADE", "0000000003", 1e9); bundle("0000000003", [[2026, "Q3", "2026-09-30", 1, "2026-11-30", "b", 0]]); inhalt("GNADE", "2026-06-30");
+    const r = veraltet({ stocks, done, sec, heute: "2026-12-07" });
+    assert.deepEqual(r.map((x) => x.ticker + ":" + x.grund), ["Q3:neuer Bericht"], "AKT ist aktuell; GNADE: Bericht erst 7 Tage alt");
+    assert.deepEqual(r[0].bericht, { ende: "2026-09-30", eingereicht: "2026-11-05", form: "10-Q" });
+    assert.equal(letzterBericht({ quarterly: { revenue: [[2026, "Q4", "2026-09-26", 1, "2026-11-03"]] }, annual: { revenue: [[2026, "FY", "2026-09-26", 1, "2026-11-03"]] } }, "2026-12-01").form, "10-K");
   } finally { rmSync(tmp, { recursive: true, force: true }); }
 });
 

@@ -574,6 +574,8 @@ Schätzfrage, Wissensfrage und eine Firmenkarte für die eigene Sammlung (Punkte
 | Automatisch | `aktie/reel.js#compose` baut die Szenen im Browser aus der Discover-Aktiendatei (Umsatz, Gewinn, Verlauf, „Von 100 $ bleiben“, Zahlen-Check, Bewertung). Kein eigenes Datenartefakt. | jede Aktie mit Geschäftszahlen (rund 4.200 von 5.300, Stand 06.12.2026; `reel-queue.mjs` zählt) |
 | Recherchiert | `aktie/reel-content/<T>.json` (Schema `vu-reel-content-1`): Hook, Satz, Sparten nach Umsatz und Gewinn (Geldkarte), Geldquellen, Stärken, Risiken, Fragen, Belege. | 4.970 von 5.320 (07.12.2026), Rest mit Absicht ausgelassen; Reihenfolge nach Börsenwert `node products/aktie/producer/reel-queue.mjs` |
 
+**Aktualität (Owner 09.12.2026):** Ein Reel liegt höchstens ein paar Wochen hinter den Meldungen der Firma. Jede Datei trägt `datenstand` (Periodenende des jüngsten gelesenen 10-Q/10-K); `products/aktie/producer/reel-queue.mjs` meldet sie als veraltet, sobald die SEC einen jüngeren Bericht hat, der seit 21 Tagen eingereicht ist, oder der Stand älter als 4 Monate ist. Die Recherche liest außer dem Jahresbericht den jüngsten 10-Q und alle 8-K seitdem (Skill `reel-inhalte`). Anlass: Stichprobe 09.12.2026 (40 Reels) – Zahlen stimmten, aber Texte standen auf dem Stand des Jahresberichts (Umbenennung DCOM, Zukäufe TLN, abgeschlossene Übernahme WAT).
+
 Regeln für recherchierte Inhalte: Zahlen nur aus Bericht oder Mitteilung des Unternehmens, mindestens zwei Belege mit Adresse
 und Abrufdatum, Wortwahl nach `docs/legal/WORTWAHL.md` (die Prüfung in `VUReel.validateContent` lehnt Empfehlungsworte ab).
 Eine ungültige Datei wird nicht gezeigt; die Seite fällt auf das automatische Reel zurück. Nach jeder Änderung:
