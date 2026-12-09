@@ -40,11 +40,13 @@
     "supertrader",
     "fundamentalsConsumer",
     "shortData",
-    "factorMoves"
+    "factorMoves",
+    "geldfluss"
    ],
    "producers": [
     "products/aktie/producer/build-short-data.mjs",
-    "products/aktie/producer/build-factor-moves.mjs"
+    "products/aktie/producer/build-factor-moves.mjs",
+    "products/aktie/producer/build-geldfluss.py"
    ],
    "tests": [
     "products/aktie/tests/*.test.mjs"
