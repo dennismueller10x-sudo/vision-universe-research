@@ -8,6 +8,11 @@ test('every published canonical listing is either admitted with analytics blocke
 test('the isolation contract rejects an unlabelled, inconsistent or too broad blocked list',()=>{const ids=Array.from({length:449},(_,i)=>'ref_T'+String(i).padStart(3,'0')),cat=n=>({securities:ids.map((id,i)=>({securityId:id,listings:[{discoverPublication:i<n?{status:'BLOCKED',reasonClass:'PROVIDER_DATA_UNAVAILABLE',reasonCode:'PROVIDER_REQUEST_FAILED:HTTP422'}:{status:'ADMITTED'}}]}))}),entries=n=>ids.slice(0,n).map(id=>({securityId:id,reasonClass:'PROVIDER_DATA_UNAVAILABLE',reasonCode:'PROVIDER_REQUEST_FAILED:HTTP422'})),man=n=>({securityCount:449,publication:Isolation.build(entries(n),'2026-11-03T18:00:00.000Z',hash)});
  const ok=Isolation.verify(man(22),cat(22),hash);assert.equal(ok.admitted.length,427);assert.equal(ok.blocked.length,22);
  assert.throws(()=>Isolation.verify(man(23),cat(23),hash),/BLOCKED_SHARE_LIMIT_EXCEEDED:23>22/);
+ // Pre-excluded known-invalid symbols (not requested in the run) stay blocked but do not count; only with the identical reason.
+ const pre=n=>ids.slice(0,n).map(id=>({securityId:id,reasonCode:'PROVIDER_REQUEST_FAILED:HTTP422'})),manPre=(n,k)=>({securityCount:449,refresh:{preExcluded:pre(k)},publication:Isolation.build(entries(n),'2026-12-09T21:47:00.000Z',hash,pre(k))});
+ const withPre=manPre(35,13);assert.equal(withPre.publication.policy.countedBlocked,22);assert.equal(Isolation.verify(withPre,cat(35),hash).blocked.length,35);
+ assert.throws(()=>manPre(36,13),/BLOCKED_SHARE_LIMIT_EXCEEDED:23>22/);
+ assert.throws(()=>Isolation.verify({...withPre,refresh:{preExcluded:pre(13).map(k=>({...k,reasonCode:'PROVIDER_REQUEST_FAILED:OTHER'}))}},cat(35),hash),/BLOCKED_SHARE_LIMIT_EXCEEDED:35>22/);
  const tampered=man(3);tampered.publication.blocked[0].reasonClass='PRICES_NOT_CURRENT';assert.throws(()=>Isolation.verify(tampered,cat(3),hash),/HASH_MISMATCH/);
  assert.throws(()=>Isolation.verify(man(3),cat(2),hash),/ADMITTED_FLAG_MISMATCH|BLOCKED_FLAG_MISMATCH/);
  assert.throws(()=>Isolation.verify(man(2),cat(3),hash),/ADMITTED_FLAG_MISMATCH/);

@@ -9,7 +9,11 @@
  * The blocked list is part of the manifest and bound by SHA-256 to the
  * hash-bound catalog flags. A broad failure never ships quietly as
  * "partial": more than POLICY.maxBlocked blocked securities (5 % of the
- * universe, rounded down) abort the publication. */
+ * universe, rounded down) abort the publication. Not counted (09.12.2026):
+ * listings pre-excluded as known-invalid provider symbols (recorded HTTP 422,
+ * not requested in this run, manifest refresh.preExcluded). They stay BLOCKED
+ * with their reason, but carry no information about the run; the run that
+ * first sees the 422 still counts it. */
 (function (root, factory) {
   'use strict'; var api = factory();
   if (typeof module === 'object' && module.exports) module.exports = api;
@@ -38,17 +42,28 @@
     return {reasonClass: 'ADMISSION_CHECK_FAILED', reasonCode: reasons[0] || 'DISCOVER_ADMISSION_FAILED'};
   }
 
+  /** Blocked entries that count against POLICY.maxBlocked: all except those
+   * pre-excluded as known-invalid with the identical provider reason. */
+  function counted(blocked, preExcluded) {
+    var known = {};
+    (preExcluded || []).forEach(function (k) { if (k && typeof k.securityId === 'string' && typeof k.reasonCode === 'string' && k.reasonCode.indexOf('PROVIDER_REQUEST_FAILED:') === 0) known[k.securityId] = k.reasonCode; });
+    return (blocked || []).filter(function (b) { return !(b && known[b.securityId] === b.reasonCode && b.reasonClass === 'PROVIDER_DATA_UNAVAILABLE'); });
+  }
+
   function sorted(entries) { return entries.slice().sort(function (a, b) { return a.securityId < b.securityId ? -1 : a.securityId > b.securityId ? 1 : 0; }); }
 
   /** Builds the manifest section. digest: JSON-string -> hex SHA-256. */
-  function build(blockedEntries, now, digest) {
+  function build(blockedEntries, now, digest, preExcluded) {
     var blocked = sorted(blockedEntries.map(function (b) {
       if (!b || typeof b.securityId !== 'string' || CLASSES.indexOf(b.reasonClass) < 0 || typeof b.reasonCode !== 'string' || !b.reasonCode) throw Error('BLOCKED_REASON_REQUIRED');
       return {securityId: b.securityId, ticker: b.ticker || null, mic: b.mic || null, reasonClass: b.reasonClass, reasonCode: b.reasonCode,
         admissionReasons: (b.admissionReasons || []).slice()};
     }));
+    var count = counted(blocked, preExcluded).length;
+    if (count > POLICY.maxBlocked) throw Error('BLOCKED_SHARE_LIMIT_EXCEEDED:' + count + '>' + POLICY.maxBlocked);
     return {version: VERSION, evaluatedAt: now, universe: UNIVERSE, admitted: UNIVERSE - blocked.length, blockedCount: blocked.length,
-      policy: {kind: 'PER_STOCK_ISOLATION', maxBlocked: POLICY.maxBlocked, maxBlockedShare: POLICY.maxBlockedShare,
+      policy: {kind: 'PER_STOCK_ISOLATION', maxBlocked: POLICY.maxBlocked, maxBlockedShare: POLICY.maxBlockedShare, countedBlocked: count,
+        notCounted: 'PRE_EXCLUDED_KNOWN_INVALID_PROVIDER_SYMBOLS',
         rule: 'every admitted security passes the unchanged admission gates individually; blocked securities get no chart or price'},
       blocked: blocked, blockedSha256: digest(JSON.stringify(blocked))};
   }
@@ -68,7 +83,8 @@
       return {admitted: ids, blocked: [], legacy: true};
     }
     if (!p || p.version !== VERSION || p.universe !== UNIVERSE || !Array.isArray(p.blocked) || p.blockedCount !== p.blocked.length || p.admitted + p.blockedCount !== UNIVERSE) throw Error('PUBLICATION_COUNTS_INVALID');
-    if (!p.policy || p.policy.maxBlocked !== POLICY.maxBlocked || p.blocked.length > POLICY.maxBlocked) throw Error('BLOCKED_SHARE_LIMIT_EXCEEDED:' + p.blocked.length + '>' + POLICY.maxBlocked);
+    var count = counted(p.blocked, manifest.refresh && manifest.refresh.preExcluded).length;
+    if (!p.policy || p.policy.maxBlocked !== POLICY.maxBlocked || count > POLICY.maxBlocked) throw Error('BLOCKED_SHARE_LIMIT_EXCEEDED:' + count + '>' + POLICY.maxBlocked);
     if (typeof digest === 'function' && digest(JSON.stringify(p.blocked)) !== p.blockedSha256) throw Error('BLOCKED_LIST_HASH_MISMATCH');
     if (JSON.stringify(sorted(p.blocked)) !== JSON.stringify(p.blocked)) throw Error('BLOCKED_LIST_ORDER_INVALID');
     var blocked = {};
@@ -87,5 +103,5 @@
     return {admitted: admitted, blocked: p.blocked.slice(), legacy: false};
   }
 
-  return {VERSION: VERSION, POLICY: POLICY, CLASSES: CLASSES, classify: classify, build: build, verify: verify};
+  return {VERSION: VERSION, POLICY: POLICY, CLASSES: CLASSES, classify: classify, counted: counted, build: build, verify: verify};
 });
