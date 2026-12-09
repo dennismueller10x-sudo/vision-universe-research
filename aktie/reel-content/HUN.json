@@ -1,31 +1,79 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "HUN",
-  "stand": "2026-12-06",
+  "stand": "2026-12-09",
+  "datenstand": "2026-09-30",
   "hook": "Die Chemie hinter *Dämmschaum*, Flugzeugteilen und Spezialkleber.",
-  "satz": "Ein Chemiekonzern, der Grundstoffe für Polyurethan-Schaum, Spezialchemikalien und Epoxid-Harze für Luftfahrt und Industrie herstellt.",
+  "satz": "Ein Chemiekonzern für Polyurethan-Schaum, Spezialchemikalien und Epoxid-Harze. Huntsman soll mit Olin zu OlinHuntsman verschmelzen.",
   "karte": "Chemie für Schaum und Kleber",
   "bausteine": [
-    { "icon": "home", "name": "Dämmschaum" },
-    { "icon": "flask", "name": "Spezialchemie" },
-    { "icon": "plane", "name": "Harze" }
+    {
+      "icon": "home",
+      "name": "Dämmschaum"
+    },
+    {
+      "icon": "flask",
+      "name": "Spezialchemie"
+    },
+    {
+      "icon": "plane",
+      "name": "Harze"
+    }
   ],
   "segmente": {
     "gj": 2025,
     "einheit": "Mio. $",
     "items": [
-      { "name": "Polyurethane", "icon": "home", "umsatz": 3697, "gewinn": 146, "text": "MDI und Polyole für Dämm- und Weichschaum, Beschichtungen und Kleber. 3.697 Mio. $ Umsatz, 146 Mio. $ Sparten-EBITDA." },
-      { "name": "Advanced Materials", "icon": "plane", "umsatz": 1021, "gewinn": 161, "text": "Epoxid-Harze und Klebstoffe, etwa für Flugzeugbau und Elektronik. 1.021 Mio. $ Umsatz, 161 Mio. $ Sparten-EBITDA." },
-      { "name": "Performance Products", "icon": "flask", "umsatz": 997, "gewinn": 107, "text": "Spezialchemikalien wie Amine für viele Industrien. 997 Mio. $ Umsatz, 107 Mio. $ Sparten-EBITDA." }
+      {
+        "name": "Polyurethane",
+        "icon": "home",
+        "umsatz": 3697,
+        "gewinn": 146,
+        "text": "MDI und Polyole für Dämm- und Weichschaum, Beschichtungen und Kleber. 3.697 Mio. $ Umsatz, 146 Mio. $ Sparten-EBITDA."
+      },
+      {
+        "name": "Advanced Materials",
+        "icon": "plane",
+        "umsatz": 1021,
+        "gewinn": 161,
+        "text": "Epoxid-Harze und Klebstoffe, etwa für Flugzeugbau und Elektronik. 1.021 Mio. $ Umsatz, 161 Mio. $ Sparten-EBITDA."
+      },
+      {
+        "name": "Performance Products",
+        "icon": "flask",
+        "umsatz": 997,
+        "gewinn": 107,
+        "text": "Spezialchemikalien wie Amine für viele Industrien. 997 Mio. $ Umsatz, 107 Mio. $ Sparten-EBITDA."
+      }
     ]
   },
   "geldquellen": {
     "gj": 2025,
     "items": [
-      { "name": "USA", "icon": "pin", "anteil": 35, "text": "Größter Absatzmarkt: 1.977 Mio. $ Umsatz." },
-      { "name": "China", "icon": "globe", "anteil": 19, "text": "Zweitgrößter Markt: 1.073 Mio. $ Umsatz." },
-      { "name": "Deutschland", "icon": "factory", "anteil": 6, "text": "Wichtigster Einzelmarkt in Europa: 352 Mio. $ Umsatz." },
-      { "name": "Übrige Länder", "icon": "dots", "anteil": 40, "text": "Unter anderem Kanada, Indien, Italien und Großbritannien: zusammen 2.281 Mio. $." }
+      {
+        "name": "USA",
+        "icon": "pin",
+        "anteil": 35,
+        "text": "Größter Absatzmarkt: 1.977 Mio. $ Umsatz."
+      },
+      {
+        "name": "China",
+        "icon": "globe",
+        "anteil": 19,
+        "text": "Zweitgrößter Markt: 1.073 Mio. $ Umsatz."
+      },
+      {
+        "name": "Deutschland",
+        "icon": "factory",
+        "anteil": 6,
+        "text": "Wichtigster Einzelmarkt in Europa: 352 Mio. $ Umsatz."
+      },
+      {
+        "name": "Übrige Länder",
+        "icon": "dots",
+        "anteil": 40,
+        "text": "Unter anderem Kanada, Indien, Italien und Großbritannien: zusammen 2.281 Mio. $."
+      }
     ]
   },
   "schaetzfrage": {
@@ -35,23 +83,70 @@
     "text": "146 von 414 Mio. $ bereinigtem Sparten-EBITDA kamen 2025 aus den Polyurethanen."
   },
   "staerken": [
-    { "icon": "plane", "titel": "Harze für die Luftfahrt", "kurz": "Über 1.700 Kunden.", "text": "Advanced Materials liefert Hochleistungs-Werkstoffe für Bau und Reparatur von Flugzeugteilen und verkauft an über 1.700 Kunden." },
-    { "icon": "leaf", "titel": "Dämmung spart Energie", "kurz": "MDI-Schaum für Gebäude.", "text": "MDI wird vor allem für Hartschaum genutzt, etwa zur Wärmedämmung. Strengere Energiesparregeln können die Nachfrage stützen." },
-    { "icon": "globe", "titel": "Weltweit verteilt", "kurz": "Rund 65 % Umsatz außerhalb der USA.", "text": "Huntsman beschäftigt rund 6.000 Mitarbeiter, davon etwa 4.000 außerhalb der USA, und verkauft in viele Länder." }
+    {
+      "icon": "plane",
+      "titel": "Harze für die Luftfahrt",
+      "kurz": "Über 1.700 Kunden.",
+      "text": "Advanced Materials liefert Hochleistungs-Werkstoffe für Bau und Reparatur von Flugzeugteilen und verkauft an über 1.700 Kunden."
+    },
+    {
+      "icon": "leaf",
+      "titel": "Dämmung spart Energie",
+      "kurz": "MDI-Schaum für Gebäude.",
+      "text": "MDI wird vor allem für Hartschaum genutzt, etwa zur Wärmedämmung. Strengere Energiesparregeln können die Nachfrage stützen."
+    },
+    {
+      "icon": "up",
+      "titel": "Erholung 2026",
+      "kurz": "Umsatz 9 Monate 2026 plus 11 %.",
+      "text": "In den ersten neun Monaten 2026 stieg der Umsatz von 4.328 auf 4.800 Mio. $, vor allem durch höhere Preise. Der Nettoverlust sank von 188 auf 77 Mio. $."
+    }
   ],
   "risiken": [
-    { "icon": "down", "titel": "Verlust im Jahr 2025", "kurz": "Umsatz −6 %, operativ im Minus.", "text": "Der Umsatz sank 2025 von 6.036 auf 5.683 Mio. $. Operativ stand ein Verlust von 131 Mio. $, unter dem Strich 284 Mio. $." },
-    { "icon": "bolt", "titel": "Energie- und Rohstoffpreise", "kurz": "Benzol und Gas schwanken.", "text": "Benzol ist der größte Rohstoffkostenblock. Erdgasnahe Rohstoffe in Europa waren zuletzt stark schwankend." },
-    { "icon": "home", "titel": "Abhängig von Bau und Industrie", "kurz": "Schaum folgt der Konjunktur.", "text": "Dämmstoffe, Möbel, Autos und Beschichtungen sind konjunkturabhängig. Polyurethane-Preise fielen 2025 im Schnitt um 7 %." }
+    {
+      "icon": "down",
+      "titel": "Weiter Verluste",
+      "kurz": "77 Mio. $ Verlust in 9 Monaten.",
+      "text": "2025 stand ein Nettoverlust von 284 Mio. $. Auch in den ersten neun Monaten 2026 blieb ein Verlust von 77 Mio. $; die Nettoschulden lagen Ende September bei 1.684 Mio. $."
+    },
+    {
+      "icon": "bolt",
+      "titel": "Energie- und Rohstoffpreise",
+      "kurz": "Benzol und Gas schwanken.",
+      "text": "Benzol ist der größte Rohstoffkostenblock. Erdgasnahe Rohstoffe in Europa waren zuletzt stark schwankend."
+    },
+    {
+      "icon": "scale",
+      "titel": "Fusion mit Olin",
+      "kurz": "Abschluss im 1. Quartal 2027 erwartet.",
+      "text": "Im Juni 2026 vereinbarten Huntsman und Olin eine Fusion unter Gleichen; je Huntsman-Aktie sind 0,5476 Olin-Aktien vorgesehen. Offene Genehmigungen können den Zeitplan verschieben."
+    }
   ],
   "quiz": {
     "frage": "Welcher Markt ist für Huntsman nach den USA am wichtigsten?",
-    "optionen": ["Deutschland", "China", "Indien"],
+    "optionen": [
+      "Deutschland",
+      "China",
+      "Indien"
+    ],
     "richtig": 1,
     "text": "China brachte 2025 1.073 Mio. $ Umsatz, rund 19 %, deutlich mehr als Deutschland mit 352 Mio. $."
   },
   "belege": [
-    { "titel": "Huntsman: Jahresbericht 2025 (Form 10-K, Sparten, Regionen, Risiken)", "url": "https://www.sec.gov/Archives/edgar/data/1307954/000143774926004524/hun20251231_10k.htm", "abgerufen": "2026-12-06" },
-    { "titel": "Huntsman: SEC-Unterlagen (EDGAR)", "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=HUN&type=10-K", "abgerufen": "2026-12-06" }
+    {
+      "titel": "Huntsman: Jahresbericht 2025 (Form 10-K, Sparten, Regionen, Risiken)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1307954/000143774926004524/hun20251231_10k.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Huntsman: Ergebnisse drittes Quartal 2026 (Pressemitteilung, Form 8-K Anlage 99.1)",
+      "url": "https://finviz.com/news/413579/huntsman-announces-third-quarter-2026-earnings",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Olin und Huntsman kündigen Fusion unter Gleichen an (Pressemitteilung 16.06.2026)",
+      "url": "https://huntsman.com/news/media-releases/detail/626/olin-and-huntsman-announce-transformative-merger-of-equals",
+      "abgerufen": "2026-12-09"
+    }
   ]
 }
