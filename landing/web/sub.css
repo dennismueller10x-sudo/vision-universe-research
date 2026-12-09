@@ -123,12 +123,22 @@
 @media (prefers-reduced-motion:reduce){.ts-sl{transition:none}.ts-dots button.on i{animation:none;transform:scaleX(1)}}
 html.ts-dark .nav{background:rgba(8,8,8,.94)}
 html.ts-dark .nav .links>a[aria-current="page"]{background:#fff;color:#000}
-/* /report/: Hinweis auf den Aktienreport Magnificent 7 im Web (scripts/report-mag7.mjs, eingefügt in build.mjs) */
-.mr7-k{display:grid;gap:10px;background:#000;color:#fff;border-radius:28px;padding:26px;text-decoration:none;transition:transform .3s}
-.mr7-k:hover{transform:translateY(-3px)}
-.mr7-t{justify-self:start;background:#c8f531;color:#000;font-size:12.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;border-radius:99px;padding:6px 12px}
-.mr7-k b{font-size:clamp(28px,4.4vw,48px);font-weight:900;letter-spacing:-.04em;line-height:1.05}
+/* /report/: großer Kasten zum Aktienreport Magnificent 7 ganz oben (scripts/report-mag7.mjs, eingefügt in build.mjs) */
+.mr7{margin-top:18px}
+.mr7-k{display:grid;gap:26px;background:#0b0b0b;color:#fff;border-radius:32px;padding:28px 22px;text-decoration:none;transition:transform .3s,box-shadow .3s;align-items:center}
+@media(min-width:900px){.mr7-k{grid-template-columns:1.1fr 1fr;padding:48px 52px;gap:48px}}
+.mr7-k:hover{transform:translateY(-3px);box-shadow:0 30px 60px -30px rgba(0,0,0,.5)}
+.mr7-txt{display:grid;gap:14px;justify-items:start}
+.mr7-t{background:#c8f531;color:#000;font-size:12.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;border-radius:99px;padding:7px 13px}
+.mr7-k b{font-size:clamp(32px,5.4vw,60px);font-weight:900;letter-spacing:-.045em;line-height:1.02}
 .mr7-k mark{background:none;color:#c8f531}
-.mr7-s{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;font-weight:700;color:#ccc;align-items:center}
-.mr7-s i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:-8px}
-.mr7-l{font-weight:800;color:#c8f531}
+.mr7-p{font-size:clamp(16px,1.8vw,19px);line-height:1.5;color:#cfcfcf;max-width:44ch}
+.mr7-btn{display:inline-flex;align-items:center;gap:12px;background:#c8f531;color:#000;font-weight:900;font-size:17px;border-radius:99px;padding:14px 16px 14px 24px;margin-top:6px}
+.mr7-btn i{font-style:normal;display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;background:#000;color:#c8f531}
+.mr7-logos{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.mr7-logos span{background:#fff;border-radius:16px;height:64px;display:grid;place-items:center;padding:10px 14px;overflow:hidden}
+.mr7-logos span:first-child{grid-column:1/-1;height:80px}
+@media(min-width:900px){.mr7-logos{gap:10px}.mr7-logos span{height:84px;padding:14px 18px}.mr7-logos span:first-child{height:104px}}
+.mr7-logos img{display:block;max-width:100%;max-height:100%;width:auto;height:auto}
+.mr7-logos img.hoch{height:42px;max-height:none}
+@media(min-width:900px){.mr7-logos img.hoch{height:54px}}

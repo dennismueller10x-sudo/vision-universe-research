@@ -271,7 +271,7 @@ export function reportSeiten(base = root) {
   const ctx = {...laden(base), newsHtml: readFileSync(resolve(base, 'news/index.html'), 'utf8')};
   const seiten = [startSeite(ctx), ...ctx.daten.firmen.filter((f) => ctx.reports[f.ticker]).map((f) => firmenSeite(f, ctx.reports[f.ticker], ctx))];
   // Block für /report/ (landing/report/index.html, eingefügt in build.mjs): die sieben als Leiste mit Link.
-  const teaser = (pre) => `<section class="full mr7"><a class="mr7-k" href="${pre}report/magnificent-7/"><span class="mr7-t">Neu · kostenlos im Web</span><b>Magnificent 7: <mark>sieben Reports zum Durchklicken.</mark></b><span class="mr7-s">${ctx.daten.firmen.map((f) => `<i style="background:${FARBE[f.ticker]}"></i>${esc(f.name)}`).join(' ')}</span><span class="mr7-l">Zum Report →</span></a></section>`;
+  const teaser = (pre) => `<section class="full mr7" aria-labelledby="mr7-h"><a class="mr7-k" href="${pre}report/magnificent-7/"><span class="mr7-txt"><span class="mr7-t">Neu · kostenlos im Web</span><b id="mr7-h">Magnificent 7: <mark>sieben Aktienreports zum Durchklicken.</mark></b><span class="mr7-p">NVIDIA, Apple, Microsoft, Amazon, Alphabet, Meta und Tesla: Geschäft, Zahlen und Bewertung, mit Grafiken zum Antippen.</span><span class="mr7-btn">Zu den Reports <i aria-hidden="true">→</i></span></span><span class="mr7-logos" aria-hidden="true">${ctx.daten.firmen.map((f) => `<span><img src="${pre}web/img/report/mag7/logo-${f.slug}.svg" alt="" loading="lazy"${['AAPL', 'TSLA'].includes(f.ticker) ? ' class="hoch"' : ''}></span>`).join('')}</span></a></section>`;
   return {seiten, oeffentlich: ctx.start.oeffentlich === true, ctx, teaser};
 }
 
