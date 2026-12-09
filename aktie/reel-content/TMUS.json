@@ -1,21 +1,46 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "TMUS",
-  "stand": "2026-12-06",
+  "stand": "2026-12-09",
+  "datenstand": "2026-09-30",
   "hook": "Zwei von drei Dollar kommen aus *Handyverträgen*.",
   "satz": "Ein großer US-Mobilfunkanbieter, der Handyverträge, Prepaid-Tarife und Heim-Internet über sein 5G-Netz verkauft.",
   "karte": "5G-Mobilfunker der USA",
   "bausteine": [
-    { "icon": "antenna", "name": "5G-Netz" },
-    { "icon": "phone", "name": "Verträge" },
-    { "icon": "home", "name": "Heim-Internet" }
+    {
+      "icon": "antenna",
+      "name": "5G-Netz"
+    },
+    {
+      "icon": "phone",
+      "name": "Verträge"
+    },
+    {
+      "icon": "home",
+      "name": "Heim-Internet"
+    }
   ],
   "geldquellen": {
     "gj": 2025,
     "items": [
-      { "name": "Vertragskunden", "icon": "phone", "anteil": 66, "text": "Monatliche Tarife von Kunden mit Laufzeitvertrag. 57,9 Mrd. $ im Jahr 2025." },
-      { "name": "Geräte und Sonstiges", "icon": "box", "anteil": 19, "text": "Verkauf von Handys und Zubehör sowie übrige Erlöse." },
-      { "name": "Prepaid und Großhandel", "icon": "card", "anteil": 15, "text": "Guthaben-Tarife und Netzmiete anderer Anbieter, der Rest der Service-Erlöse." }
+      {
+        "name": "Vertragskunden",
+        "icon": "phone",
+        "anteil": 66,
+        "text": "Monatliche Tarife von Kunden mit Laufzeitvertrag. 57,9 Mrd. $ im Jahr 2025."
+      },
+      {
+        "name": "Geräte und Sonstiges",
+        "icon": "box",
+        "anteil": 19,
+        "text": "Verkauf von Handys und Zubehör sowie übrige Erlöse."
+      },
+      {
+        "name": "Prepaid und Großhandel",
+        "icon": "card",
+        "anteil": 15,
+        "text": "Guthaben-Tarife und Netzmiete anderer Anbieter, der Rest der Service-Erlöse."
+      }
     ]
   },
   "schaetzfrage": {
@@ -25,24 +50,75 @@
     "text": "71,3 von 88,3 Mrd. $ Umsatz waren 2025 Service-Erlöse aus Tarifen. Das sind rund 81 %."
   },
   "staerken": [
-    { "icon": "up", "titel": "Starker Kundenzuwachs", "kurz": "7,8 Millionen neue Vertragskunden.", "text": "2025 gewann T-Mobile netto 7,8 Millionen Vertragskunden hinzu und zählte zum Jahresende 142,4 Millionen Kunden." },
-    { "icon": "home", "titel": "Internet über das 5G-Netz", "kurz": "8,5 Millionen Breitbandkunden.", "text": "T-Mobile verkauft Heim-Internet über sein Mobilfunknetz. Ende 2025 nutzten das rund 8,5 Millionen Kunden." },
-    { "icon": "loop", "titel": "Wiederkehrende Einnahmen", "kurz": "Service-Erlöse wachsen um 8 %.", "text": "Die Erlöse aus laufenden Tarifen stiegen 2025 um 8 % auf 71,3 Mrd. $. Die Erlöse von Vertragskunden wuchsen um 11 %." }
+    {
+      "icon": "up",
+      "titel": "Starker Kundenzuwachs",
+      "kurz": "7,8 Millionen neue Vertragskunden.",
+      "text": "2025 gewann T-Mobile netto 7,8 Millionen Vertragskunden hinzu. Im dritten Quartal 2026 kamen netto 274.000 Vertragskonten dazu, insgesamt 35,0 Millionen."
+    },
+    {
+      "icon": "home",
+      "titel": "Internet über das 5G-Netz",
+      "kurz": "8,5 Millionen Breitbandkunden.",
+      "text": "T-Mobile verkauft Heim-Internet über sein Mobilfunknetz. Ende 2025 nutzten das rund 8,5 Millionen Kunden."
+    },
+    {
+      "icon": "loop",
+      "titel": "Wiederkehrende Einnahmen",
+      "kurz": "Tarif-Erlöse wachsen weiter.",
+      "text": "Die Erlöse aus laufenden Tarifen stiegen 2025 um 8 % auf 71,3 Mrd. $. In den neun Monaten bis 30.09.2026 legten sie um 8,7 % auf 57,2 Mrd. $ zu."
+    }
   ],
   "risiken": [
-    { "icon": "users", "titel": "Harter Wettbewerb", "kurz": "Verizon, AT&T und Kabelfirmen.", "text": "Der US-Mobilfunkmarkt ist weitgehend verteilt. Wachstum gelingt vor allem, indem man Kunden von Wettbewerbern abwirbt, oft mit Rabatten." },
-    { "icon": "gear", "titel": "Teures Netz", "kurz": "Funkfrequenzen und Ausbau kosten viel.", "text": "Ein Mobilfunknetz braucht laufend Investitionen in Funkmasten, Technik und Frequenzen. Diese Kosten fallen auch an, wenn das Wachstum nachlässt." },
-    { "icon": "lock", "titel": "Datensicherheit", "kurz": "Kundendaten sind ein Angriffsziel.", "text": "Mobilfunker speichern Daten von vielen Millionen Kunden. Hackerangriffe können zu Strafen, Klagen und Vertrauensverlust führen." }
+    {
+      "icon": "users",
+      "titel": "Harter Wettbewerb",
+      "kurz": "Verizon, AT&T und Kabelfirmen.",
+      "text": "Wachstum gelingt vor allem, indem man Kunden von Wettbewerbern abwirbt. Die Kündigungsrate der Vertragskonten stieg im dritten Quartal 2026 auf 1,09 %, nach 0,97 % ein Jahr zuvor."
+    },
+    {
+      "icon": "gear",
+      "titel": "Teures Netz",
+      "kurz": "Funkfrequenzen und Ausbau kosten viel.",
+      "text": "Ein Mobilfunknetz braucht laufend Geld für Masten, Technik und Frequenzen. Zum 30.09.2026 hatte T-Mobile Schulden und Finanzierungsleasing von 86,0 Mrd. $."
+    },
+    {
+      "icon": "lock",
+      "titel": "Datensicherheit",
+      "kurz": "Kundendaten sind ein Angriffsziel.",
+      "text": "Mobilfunker speichern Daten von vielen Millionen Kunden. Hackerangriffe können zu Strafen, Klagen und Vertrauensverlust führen."
+    }
   ],
   "quiz": {
     "frage": "Was ist die größte Geldquelle von T-Mobile US?",
-    "optionen": ["Handy-Verkauf", "Vertragskunden", "Prepaid-Tarife"],
+    "optionen": [
+      "Handy-Verkauf",
+      "Vertragskunden",
+      "Prepaid-Tarife"
+    ],
     "richtig": 1,
     "text": "Tarife von Vertragskunden brachten 2025 mit 57,9 Mrd. $ rund zwei Drittel des Umsatzes."
   },
   "belege": [
-    { "titel": "T-Mobile US: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Mitteilung)", "url": "https://www.t-mobile.com/news/business/t-mobile-q4-2025-earnings", "abgerufen": "2026-12-06" },
-    { "titel": "T-Mobile US: Mitteilung zum Gesamtjahr 2025 (Abdruck bei Seeking Alpha)", "url": "https://seekingalpha.com/pr/20395560", "abgerufen": "2026-12-06" },
-    { "titel": "T-Mobile US: Mitteilung zum Gesamtjahr 2025 (Business Wire)", "url": "https://www.businesswire.com/news/home/20260210151033/en/T-Mobile-Delivers-Best-in-Class-Customer-Results-in-Q4-Translating-into-Durable-and-Profitable-Financial-Growth-Driven-By-Widening-Differentiation", "abgerufen": "2026-12-06" }
+    {
+      "titel": "T-Mobile US: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Mitteilung)",
+      "url": "https://www.t-mobile.com/news/business/t-mobile-q4-2025-earnings",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "T-Mobile US: Mitteilung zum Gesamtjahr 2025 (Business Wire)",
+      "url": "https://www.businesswire.com/news/home/20260210151033/en/T-Mobile-Delivers-Best-in-Class-Customer-Results-in-Q4-Translating-into-Durable-and-Profitable-Financial-Growth-Driven-By-Widening-Differentiation",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "T-Mobile US: Ergebnisse drittes Quartal 2026 (8-K, Anlage 99.1)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1283699/000128369926000128/tmus09302026ex991.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "T-Mobile US: Quartalsbericht drittes Quartal 2026 (Form 10-Q)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1283699/000128369926000129/tmus-20260930.htm",
+      "abgerufen": "2026-12-09"
+    }
   ]
 }
