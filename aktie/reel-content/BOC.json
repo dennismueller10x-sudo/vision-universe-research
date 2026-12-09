@@ -1,14 +1,15 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "BOC",
-  "stand": "2026-12-06",
-  "hook": "Plakatwände, Glasfaser und Bürgschaften – alles unter *einem* Dach.",
-  "satz": "Eine Holding aus Omaha, die Werbetafeln vermietet, schnelles Internet anbietet und Bürgschaften versichert.",
+  "stand": "2026-12-09",
+  "datenstand": "2026-09-30",
+  "hook": "Plakatwände und Glasfaser – das Bürgschaftsgeschäft wurde *verkauft*.",
+  "satz": "Eine Holding aus Omaha, die Werbetafeln vermietet, schnelles Internet anbietet. Das Bürgschaftsgeschäft verkaufte sie im Oktober 2026.",
   "karte": "Mischkonzern aus Omaha",
   "bausteine": [
     { "icon": "mega", "name": "Werbetafeln" },
     { "icon": "antenna", "name": "Breitband" },
-    { "icon": "shield", "name": "Bürgschaften" }
+    { "icon": "gem", "name": "Beteiligungen" }
   ],
   "segmente": {
     "gj": 2025,
@@ -16,7 +17,7 @@
     "items": [
       { "name": "Werbetafeln", "icon": "mega", "umsatz": 45.9, "gewinn": 8.6, "text": "Rund 3.900 Plakatwände mit 7.500 Werbeflächen in 16 Bundesstaaten. 45,9 Mio. $ Umsatz, 8,6 Mio. $ Sparten-Gewinn." },
       { "name": "Breitband", "icon": "antenna", "umsatz": 41.2, "gewinn": -5.5, "text": "Internet für rund 49.500 Kunden, Glasfaser im Ausbau. 41,2 Mio. $ Umsatz, 5,5 Mio. $ Sparten-Verlust." },
-      { "name": "Versicherung", "icon": "shield", "umsatz": 27.2, "gewinn": -1.0, "text": "Bürgschaftsversicherung und Vermittlung. 27,2 Mio. $ Umsatz, 1,0 Mio. $ Sparten-Verlust nach mehreren größeren Schäden." }
+      { "name": "Versicherung", "icon": "shield", "umsatz": 27.2, "gewinn": -1.0, "text": "Bürgschaftsversicherung, am 23.10.2026 für 84,3 Mio. $ bar an CopperPoint verkauft. 2025: 27,2 Mio. $ Umsatz, 1,0 Mio. $ Verlust." }
     ]
   },
   "schaetzfrage": {
@@ -28,10 +29,10 @@
   "staerken": [
     { "icon": "pin", "titel": "Plakatwände in Kleinstädten", "kurz": "Rund 3.900 Tafeln in 16 Staaten.", "text": "Die Werbetafeln stehen vor allem in kleineren Märkten im Süden und Mittleren Westen. 2025 war es die einzige Sparte mit operativem Gewinn." },
     { "icon": "users", "titel": "Wachsende Internetkunden", "kurz": "Rund 49.500 Breitbandkunden.", "text": "Davon nutzten Ende 2025 rund 19.900 bereits Glasfaser. Der Breitband-Umsatz stieg 2025 um 5,4 %, vor allem durch mehr Kunden." },
-    { "icon": "gem", "titel": "Beteiligung an Sky Harbour", "kurz": "Rund 11,7 Mio. Aktien gehalten.", "text": "Boston Omaha hält Aktien und Optionsscheine des Hangar-Betreibers Sky Harbour. Diese Beteiligung ist ein großer Teil des Vermögens." }
+    { "icon": "gem", "titel": "Beteiligung an Sky Harbour", "kurz": "Aktien und Optionsscheine.", "text": "Boston Omaha hält Aktien und Optionsscheine des Hangar-Betreibers Sky Harbour. Diese Beteiligung ist ein großer Teil des Vermögens." }
   ],
   "risiken": [
-    { "icon": "down", "titel": "Verluste seit der Gründung", "kurz": "2025: 12,4 Mio. $ Verlust.", "text": "Das Unternehmen schreibt laut Jahresbericht seit seiner Gründung operative Verluste und rechnet damit, dass das noch anhält." },
+    { "icon": "down", "titel": "Verluste seit der Gründung", "kurz": "Q3 2026: 0,2 Mio. $ Verlust.", "text": "Das Unternehmen schreibt laut Jahresbericht seit seiner Gründung operative Verluste und rechnet damit, dass das noch anhält. 2025 lag der Verlust bei 12,4 Mio. $." },
     { "icon": "bolt", "titel": "Teurer Glasfaser-Ausbau", "kurz": "Breitband noch im Minus.", "text": "Der Ausbau neuer Leitungen kostet viel Geld. Die Breitband-Sparte machte 2025 einen operativen Verlust von 5,5 Mio. $." },
     { "icon": "chart", "titel": "Abhängig von Beteiligungen", "kurz": "Wertpapiere schwanken.", "text": "Ein großer Teil des Vermögens steckt in Aktien anderer Firmen. Fallen deren Kurse, sinkt auch der Wert von Boston Omaha." }
   ],
@@ -44,6 +45,7 @@
   "belege": [
     { "titel": "Boston Omaha: Jahresbericht 2025 (Form 10-K, Sparten und Risiken)", "url": "https://www.sec.gov/Archives/edgar/data/1494582/000143774926010341/bomn20251231_10k.htm", "abgerufen": "2026-12-06" },
     { "titel": "Boston Omaha: Ergebnisse für das Gesamtjahr 2025 (Pressemitteilung)", "url": "https://www.businesswire.com/news/home/20260330088373/en/boston-omaha-corporation-announces-full-year-2025-financial-results/", "abgerufen": "2026-12-06" },
-    { "titel": "Boston Omaha: Brief an die Aktionäre 2025", "url": "https://s29.q4cdn.com/675306481/files/doc_financials/2025/ar/2025-BOC-Annual-Letter.pdf", "abgerufen": "2026-12-06" }
+    { "titel": "Boston Omaha: Brief an die Aktionäre 2025", "url": "https://s29.q4cdn.com/675306481/files/doc_financials/2025/ar/2025-BOC-Annual-Letter.pdf", "abgerufen": "2026-12-06" },
+    { "titel": "Boston Omaha: Form 8-K vom 26.10.2026 (Verkauf des Bürgschaftsgeschäfts an CopperPoint)", "url": "https://www.sec.gov/Archives/edgar/data/1494582/000143774926033464/bomn20261025_8k.htm", "abgerufen": "2026-12-09" }
   ]
 }
