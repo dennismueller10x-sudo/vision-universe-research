@@ -1,39 +1,106 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "FBNC",
-  "stand": "2026-12-06",
+  "stand": "2026-12-09",
+  "datenstand": "2026-09-30",
   "hook": "Eine Bank, bei der ein Drittel der Einlagen *keine Zinsen* kostet.",
   "satz": "Die Holding der First Bank aus Southern Pines, einer Regionalbank mit 113 Filialen in North und South Carolina.",
   "karte": "Regionalbank in den Carolinas",
   "bausteine": [
-    { "icon": "bank", "name": "Kredite" },
-    { "icon": "wallet", "name": "Einlagen" },
-    { "icon": "pin", "name": "Filialen" }
+    {
+      "icon": "bank",
+      "name": "Kredite"
+    },
+    {
+      "icon": "wallet",
+      "name": "Einlagen"
+    },
+    {
+      "icon": "pin",
+      "name": "Filialen"
+    }
   ],
   "schaetzfrage": {
     "frage": "Wie viel Prozent der Kundeneinlagen liegen auf Konten ohne Zinsen?",
-    "antwort": 32,
+    "antwort": 33,
     "einheit": "%",
-    "text": "Ende 2025 lagen 3,5 von 10,7 Mrd. $ Einlagen auf unverzinsten Girokonten, 32 %. Dieses Geld ist für die Bank sehr günstig."
+    "text": "Ende September 2026 lagen 3,6 von 11,1 Mrd. $ Einlagen auf unverzinsten Girokonten, 33 %. Dieses Geld ist für die Bank sehr günstig."
   },
   "staerken": [
-    { "icon": "wallet", "titel": "Günstige Einlagen", "kurz": "32 % ohne Zinsen.", "text": "Ein Drittel der Einlagen liegt auf unverzinsten Girokonten. Die Einlagen kosteten die Bank im vierten Quartal 2025 im Schnitt nur 1,32 %." },
-    { "icon": "up", "titel": "Wachsende Zinsmarge", "kurz": "Von 3,05 % auf 3,58 %.", "text": "Die Nettozinsmarge stieg vom vierten Quartal 2024 bis zum vierten Quartal 2025 von 3,05 % auf 3,58 %." },
-    { "icon": "shield", "titel": "Wenig Ausfälle", "kurz": "Problemkredite 0,30 % der Bilanz.", "text": "Notleidende Kredite lagen Ende 2025 bei 37,7 Mio. $, das sind 0,30 % der Bilanzsumme von 12,7 Mrd. $." }
+    {
+      "icon": "wallet",
+      "titel": "Günstige Einlagen",
+      "kurz": "33 % ohne Zinsen.",
+      "text": "Ein Drittel der Einlagen liegt auf unverzinsten Girokonten. Die Einlagen kosteten die Bank im dritten Quartal 2026 im Schnitt nur 1,35 %."
+    },
+    {
+      "icon": "up",
+      "titel": "Wachsende Zinsmarge",
+      "kurz": "Von 3,46 % auf 3,75 %.",
+      "text": "Die Nettozinsmarge stieg vom dritten Quartal 2025 bis zum dritten Quartal 2026 von 3,46 % auf 3,75 %. Der Quartalsgewinn lag bei 51,3 Mio. $."
+    },
+    {
+      "icon": "shield",
+      "titel": "Wenig Ausfälle",
+      "kurz": "Problemkredite 0,34 % der Bilanz.",
+      "text": "Notleidende Vermögenswerte lagen Ende September 2026 bei 45,0 Mio. $, das sind 0,34 % der Bilanzsumme von 13,2 Mrd. $."
+    }
   ],
   "risiken": [
-    { "icon": "pin", "titel": "Eine Region", "kurz": "Fast nur North und South Carolina.", "text": "Die Filialen liegen in zwei Bundesstaaten. Ein Abschwung oder Unwetter dort trifft die Bank direkt, etwa Hurrikan Helene." },
-    { "icon": "pct", "titel": "Zinsabhängigkeit", "kurz": "Ertrag folgt dem Zinsniveau.", "text": "Sinkende Leitzinsen drücken die Kreditzinsen: Die Rendite auf Kredite fiel im vierten Quartal 2025 auf 5,58 %." },
-    { "icon": "down", "titel": "Verluste mit Wertpapieren", "kurz": "43,7 Mio. $ Verlust im Q4.", "text": "Die Bank tauschte niedrig verzinste alte Wertpapiere mit Verlust gegen höher verzinste. Der Quartalsgewinn sank dadurch auf 15,7 Mio. $." }
+    {
+      "icon": "pin",
+      "titel": "Eine Region",
+      "kurz": "Fast nur North und South Carolina.",
+      "text": "Die Filialen liegen in zwei Bundesstaaten. Ein Abschwung oder Unwetter dort trifft die Bank direkt, etwa Hurrikan Helene."
+    },
+    {
+      "icon": "pct",
+      "titel": "Zinsabhängigkeit",
+      "kurz": "Ertrag folgt dem Zinsniveau.",
+      "text": "Die Bank verdient vor allem an der Differenz zwischen Kredit- und Einlagenzinsen. Sinkende Leitzinsen drücken die Kreditzinsen, die im dritten Quartal 2026 im Schnitt 5,75 % brachten."
+    },
+    {
+      "icon": "gear",
+      "titel": "Übernahme in South Carolina",
+      "kurz": "14 Filialen sollen dazukommen.",
+      "text": "Die Übernahme von First Carolina Bancshares (Carolina Bank & Trust) für rund 166 Mio. $ ist vereinbart. Die US-Notenbank stimmte im Dezember 2026 zu, Abschluss geplant für Anfang 2027."
+    }
   ],
   "quiz": {
     "frage": "Wie viele Filialen betreibt die First Bank?",
-    "optionen": ["13", "113", "1.130"],
+    "optionen": [
+      "13",
+      "113",
+      "1.130"
+    ],
     "richtig": 1,
     "text": "Die First Bank betreibt 113 Filialen in North Carolina und South Carolina."
   },
   "belege": [
-    { "titel": "First Bancorp: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung, PDF)", "url": "https://s29.q4cdn.com/441681683/files/doc_news/2026/Jan/21/FBNC-News-Release-dated-January-21-2026.pdf", "abgerufen": "2026-12-06" },
-    { "titel": "PR Newswire: First Bancorp Reports Fourth Quarter and Full Year Results", "url": "https://www.prnewswire.com/news-releases/first-bancorp-reports-fourth-quarter-and-full-year-results-302666966.html", "abgerufen": "2026-12-06" }
+    {
+      "titel": "First Bancorp Reports Third Quarter Results (PR Newswire über Finviz, 21.10.2026)",
+      "url": "https://finviz.com/news/405802/first-bancorp-reports-third-quarter-results",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Banking Dive: First Bank kauft First Carolina Bancshares für 166 Mio. $",
+      "url": "https://bankingdive.com/news/nc-sc-166-million-acquisition-first-bank-carolina/825315/",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Federal Reserve: Zustimmung zur Fusion von First Bancorp mit First Carolina Bancshares (04.12.2026)",
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/orders20261204a.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "First Bancorp: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung, PDF)",
+      "url": "https://s29.q4cdn.com/441681683/files/doc_news/2026/Jan/21/FBNC-News-Release-dated-January-21-2026.pdf",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "PR Newswire: First Bancorp Reports Fourth Quarter and Full Year Results",
+      "url": "https://www.prnewswire.com/news-releases/first-bancorp-reports-fourth-quarter-and-full-year-results-302666966.html",
+      "abgerufen": "2026-12-06"
+    }
   ]
 }
