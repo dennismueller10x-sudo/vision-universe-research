@@ -7,18 +7,19 @@ const XQ = require("../extended-quote.js");
 const calendar = require("../../quant/config/market-calendar.json");
 const NACHT = Date.UTC(2026, 11, 8, 2, 5, 0);       // 07.12. 21:05 ET
 const MITTAG = Date.UTC(2026, 11, 8, 17, 0, 0);     // 12:00 ET, Hauptsitzung
-const item = (over) => Object.assign({ symbol: "NVDA", price: 133.4, at: "2026-12-08T02:04:00.000Z", phase: "OVERNIGHT", source: "TIINGO_24X5" }, over);
+const item = (over) => Object.assign({ symbol: "NVDA", price: 133.4, at: "2026-12-08T02:04:00.000Z", phase: "OVERNIGHT", prevDate: "2026-12-07", source: "TIINGO_24X5" }, over);
+const REF = { price: 130.87, date: "2026-12-07" };
 const antwort = (items) => ({ ok: true, json: async () => ({ schemaVersion: "vu-extended-quote-1.0.0", items }) });
 function uhrwerk() { const q = []; return { q, setTimeout: (fn, ms) => { q.push(fn); return q.length; }, clearTimeout: () => {} }; }
 const takt = () => new Promise((r) => setImmediate(r));
 
 test("XC-1 Anzeige: Etikett, Veraenderung zum Schluss, Uhrzeit New York, Frische", () => {
-  const v = XQ.view(item(), { phase: "OVERNIGHT" }, 130.87, NACHT);
+  const v = XQ.view(item(), { phase: "OVERNIGHT" }, REF, NACHT);
   assert.equal(v.label, "Nachthandel");
   assert.equal(v.timeNy, "21:04");
   assert.equal(Math.round(v.changePct * 100) / 100, 1.93);
   assert.equal(v.fresh, true);
-  assert.equal(XQ.view(item(), { phase: "OVERNIGHT" }, 130.87, NACHT + 20 * 60000).fresh, false);
+  assert.equal(XQ.view(item(), { phase: "OVERNIGHT" }, REF, NACHT + 20 * 60000).fresh, false);
 });
 
 test("XC-2 Ein Stand aus der Hauptsitzung ist der Schluss und wird nicht als Nacht-/Nachboersenkurs gezeigt", () => {
@@ -30,8 +31,10 @@ test("XC-2 Ein Stand aus der Hauptsitzung ist der Schluss und wird nicht als Nac
 
 test("XC-3 watch: fragt nur ausserhalb der Hauptsitzung, endet mit dem Knoten", async () => {
   const urls = [], t = uhrwerk(); let gesehen = null, alive = true;
-  const stop = XQ.watch("nvda", (v) => { gesehen = v; }, { calendar, timers: t, now: () => NACHT, reference: () => 130.87,
+  const stop = XQ.watch("nvda", (v) => { gesehen = v; }, { calendar, timers: t, now: () => NACHT, reference: () => REF,
     isAlive: () => alive, fetchImpl: async (u) => { urls.push(u); return antwort([item()]); } });
+  assert.equal(urls.length, 0, "erster Takt erst nach dem laufenden Aufbau");
+  t.q.shift()();
   await takt(); await takt(); await takt();
   assert.deepEqual(urls, ["https://live.visionuniverse.de/quote?symbols=NVDA"]);
   assert.equal(gesehen.label, "Nachthandel");
@@ -39,8 +42,9 @@ test("XC-3 watch: fragt nur ausserhalb der Hauptsitzung, endet mit dem Knoten", 
   assert.equal(urls.length, 1);
   stop();
   const u2 = [];
-  XQ.watch("NVDA", () => {}, { calendar, timers: uhrwerk(), now: () => MITTAG, fetchImpl: async (u) => { u2.push(u); return antwort([]); } });
-  await takt();
+  const t2 = uhrwerk();
+  XQ.watch("NVDA", () => {}, { calendar, timers: t2, now: () => MITTAG, fetchImpl: async (u) => { u2.push(u); return antwort([]); } });
+  t2.q.shift()(); await takt();
   assert.equal(u2.length, 0);
 });
 
@@ -55,4 +59,25 @@ test("XC-4 ohne freigegebene Herkunft (Vorschau, lokale QA) kein Abruf; Standard
   } finally { globalThis.fetch = altFetch; }
   const quelle = require("node:fs").readFileSync(new URL("../extended-quote.js", import.meta.url), "utf8");
   assert.doesNotMatch(quelle, /\{\s*setTimeout:\s*setTimeout\s*,/, "setTimeout nicht ungebunden weiterreichen (WebKit)");
+});
+
+test("XC-5 Knoten, der erst nach dem Aufruf eingehaengt wird, bekommt den Kurs (Discover-Kopf)", async () => {
+  const urls = [], t = uhrwerk(); let verbunden = false, gesehen = null;
+  XQ.watch("NVDA", (v) => { gesehen = v; }, { calendar, timers: t, now: () => NACHT, reference: () => REF,
+    isAlive: () => verbunden, fetchImpl: async (u) => { urls.push(u); return antwort([item()]); } });
+  verbunden = true;              // der Aufrufer haengt den Kopf nach dem Aufruf ein
+  t.q.shift()(); await takt(); await takt(); await takt();
+  assert.equal(urls.length, 1);
+  assert.equal(gesehen.label, "Nachthandel");
+});
+
+test("XC-6 Prozent nur gegen den Schluss der passenden Sitzung", () => {
+  // Nachthandel: Bezug ist der vom Anbieter genannte Vortag; eine aeltere Reihe ergibt keine Prozentangabe
+  assert.equal(XQ.view(item(), { phase: "OVERNIGHT" }, { price: 129, date: "2026-12-04" }, NACHT).changePct, null);
+  assert.equal(XQ.view(item(), { phase: "OVERNIGHT" }, 130.87, NACHT).changePct, null, "blosse Zahl ohne Datum gilt nicht");
+  // Nachboerse 08.12. 16:30 ET: Bezug ist der Schluss vom 08.12., nicht der vom 07.12.
+  const nb = item({ phase: "AFTER_HOURS", at: "2026-12-08T21:30:00.000Z", prevDate: "2026-12-07" });
+  const spaet = Date.UTC(2026, 11, 8, 21, 31, 0);
+  assert.equal(XQ.view(nb, { phase: "AFTER_HOURS" }, { price: 130.87, date: "2026-12-07" }, spaet).changePct, null);
+  assert.ok(Math.abs(XQ.view(nb, { phase: "AFTER_HOURS" }, { price: 132, date: "2026-12-08" }, spaet).changePct - (133.4 / 132 - 1) * 100) < 1e-9);
 });

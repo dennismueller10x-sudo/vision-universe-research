@@ -43,7 +43,18 @@
    * Anzeigezustand aus Antwort, Phase und Bezugskurs (letzter Schluss).
    * @returns {null|object} {phase, label, price, changePct, at, timeNy, fresh, source}
    */
-  function view(item, phase, referenz, now) {
+  /* Bezug fuer die Prozentangabe: nur der Schluss der passenden Sitzung. Nachboerse: Schluss desselben Tages;
+     Vorboerse und Nachthandel: der Schluss, den der Anbieter selbst als Vortag nennt (prevDate). Passt das Datum
+     der veroeffentlichten Reihe nicht (Abendlauf noch nicht durch), bleibt die Prozentangabe leer statt falsch. */
+  function bezug(item, referenz, calendar) {
+    if (!referenz || typeof referenz !== "object" || !isNum(referenz.price) || referenz.price <= 0 || typeof referenz.date !== "string") return null;
+    var soll = null;
+    if (item.phase === "AFTER_HOURS") { var ph = phaseNow(Date.parse(item.at), calendar); soll = ph && ph.sessionDate; }
+    else soll = typeof item.prevDate === "string" ? item.prevDate.slice(0, 10) : null;
+    return soll && referenz.date.slice(0, 10) === soll ? referenz.price : null;
+  }
+
+  function view(item, phase, referenz, now, calendar) {
     if (!item || !isNum(item.price) || !phase || !EXTENDED[phase.phase]) return null;
     var at = Date.parse(item.at);
     if (!isFinite(at)) return null;
@@ -56,7 +67,7 @@
       phase: p,
       label: (MH && MH.EXTENDED_LABELS[p]) || p,
       price: item.price,
-      changePct: isNum(referenz) && referenz > 0 ? (item.price / referenz - 1) * 100 : null,
+      changePct: (function (r) { return isNum(r) ? (item.price / r - 1) * 100 : null; })(bezug(item, referenz, calendar)),
       at: item.at,
       timeNy: nyTime(item.at),
       fresh: alter >= -60000 && alter <= FRESH_MS,
@@ -66,7 +77,7 @@
 
   /**
    * Beobachtet einen Titel. cb(view|null) bei jeder Aenderung.
-   * opts: {calendar, reference: () => Zahl, isAlive: () => bool, fetchImpl, now, timers, endpoint}
+   * opts: {calendar, reference: () => {price, date}|null, isAlive: () => bool, fetchImpl, now, timers, endpoint}
    * @returns {function} stop
    */
   /* Der Worker beantwortet nur diese Herkuenfte (worker/src/index.mjs ORIGINS);
@@ -109,12 +120,13 @@
           if (aus) return;
           var item = d && d.schemaVersion === "vu-extended-quote-1.0.0" && Array.isArray(d.items)
             ? d.items.filter(function (x) { return x && x.symbol === sym; })[0] : null;
-          melde(item ? view(item, ph, opts.reference ? opts.reference() : null, uhr()) : null);
+          melde(item ? view(item, ph, opts.reference ? opts.reference() : null, uhr(), opts.calendar) : null);
         }, function () { /* Netzfehler: Anzeige bleibt beim letzten Stand */ })
         .then(plane, plane);
     }
     function stop() { aus = true; if (timer) timers.clearTimeout(timer); }
-    runde();
+    /* Erster Takt erst nach dem laufenden Aufbau: der Aufrufer haengt seinen Knoten oft danach ein. */
+    timer = timers.setTimeout(runde, 0);
     return stop;
   }
 
