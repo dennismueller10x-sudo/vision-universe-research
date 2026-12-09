@@ -1,32 +1,32 @@
 {
-  "generatedAt": "2026-11-30T15:49:58.429Z",
+  "generatedAt": "2026-12-09T15:21:48.807Z",
   "provider": "tiingo",
   "plan": "commercial",
   "schemaVersion": 1,
   "note": "Maschinenlesbarer Zustandsbericht. Jede Quelle traegt einen Status; MISSING heisst, dass der Lauf nicht stattgefunden hat, und ist ausdruecklich keine Null.",
   "run": {
     "source": "github-actions",
-    "runId": "46454245649",
-    "commit": "40cd219d022c1ade74f15eda74f194ff173ac030",
+    "runId": "48333951148",
+    "commit": "33fd0773649bf2b332e46bd168ca85bf201ee064",
     "staleAfterHours": 72
   },
   "overall": "READY_FOR_FULL_MARKET_DATA_INGEST",
   "overallReason": "FULL_UNIVERSE bestanden.",
-  "lastSuccessfulUpdate": "2026-11-30T15:49:56.733Z",
+  "lastSuccessfulUpdate": "2026-12-09T15:21:29.792Z",
   "latestPassedGate": "FULL_UNIVERSE",
   "universe": {
     "status": "OK",
-    "generatedAt": "2026-11-30T15:49:54.704Z",
+    "generatedAt": "2026-12-09T15:20:26.904Z",
     "ageHours": 0,
-    "rows": 109430,
-    "screenerEligible": 29204,
+    "rows": 109393,
+    "screenerEligible": 28927,
     "byInstrumentType": {
-      "COMMON_STOCK": 47465,
+      "COMMON_STOCK": 47210,
       "ADR": 0,
-      "PREFERRED": 881,
-      "ETF": 10016,
+      "PREFERRED": 879,
+      "ETF": 10192,
       "ETN": 0,
-      "FUND": 49882,
+      "FUND": 49926,
       "WARRANT": 699,
       "OTHER": 487,
       "UNKNOWN": 0
@@ -48,7 +48,7 @@
   },
   "commercialCapabilities": {
     "status": "OK",
-    "generatedAt": "2026-11-30T15:48:17.157Z",
+    "generatedAt": "2026-12-09T15:18:29.932Z",
     "verificationLevel": "RUNTIME_VERIFIED",
     "accountCapabilities": {
       "authentication": "VERIFIED",
@@ -63,15 +63,15 @@
     },
     "sessionAtRun": {
       "phase": "REGULAR",
-      "localDate": "2026-11-30",
-      "localTime": "10:48:14",
+      "localDate": "2026-12-09",
+      "localTime": "10:18:26",
       "closedReason": null,
       "note": "Welche Befunde ueberhaupt moeglich waren, haengt an dieser Zeile - erweiterte Zeiten und Kursabstaende vor allem."
     }
   },
   "realtime": {
     "status": "STALE",
-    "generatedAt": "2026-11-23T16:01:00.878Z",
+    "generatedAt": "2026-11-30T15:51:12.942Z",
     "LIVE_CHART_READY": "TRUE",
     "reason": "Mehrere aufeinanderfolgende Kursereignisse, und daraus ist eine laufende Minutenkerze mit mehr als einem Update entstanden. EINSCHRAENKUNG: der Anbieter nennt die Kursart nicht (priceType UNSPECIFIED). Der Chart bewegt sich; ob die Zahl ein Abschluss oder ein Referenzkurs ist, ist damit nicht belegt - und alles, was auf der Kerze rechnet, braucht diese Auskunft.",
     "priceSemantics": {
@@ -83,8 +83,8 @@
     },
     "sessionAtRun": {
       "phase": "REGULAR",
-      "localDate": "2026-11-23",
-      "localTime": "10:57:51",
+      "localDate": "2026-11-30",
+      "localTime": "10:48:03",
       "closedReason": null,
       "note": "Ein Stromnachweis ausserhalb der regulaeren Sitzung kann nur UNKNOWN ergeben."
     }
@@ -92,12 +92,12 @@
   "gates": {
     "CANARY": {
       "gate": {
-        "status": "OK",
+        "status": "STALE",
         "generatedAt": "2026-11-30T15:49:56.733Z",
-        "ageHours": 0,
+        "ageHours": 215.5,
         "verdict": "PASS",
         "verdictReason": "allChecksPassed",
-        "note": null
+        "note": "Der letzte Lauf liegt 215.5 Stunden zurueck (Frist 72)."
       },
       "resumable": {
         "status": "COMPLETE",
@@ -160,7 +160,7 @@
         ]
       },
       "factors": {
-        "status": "OK",
+        "status": "STALE",
         "computed": 5,
         "skipped": 0,
         "skippedByReason": {},
@@ -187,7 +187,7 @@
         }
       },
       "screener": {
-        "status": "OK",
+        "status": "STALE",
         "evaluable": 5,
         "notEvaluable": 0,
         "questions": [
@@ -302,7 +302,7 @@
         ]
       },
       "technical": {
-        "status": "OK",
+        "status": "STALE",
         "READY": 5,
         "PARTIAL": 0,
         "FAILED": 0,
@@ -323,10 +323,10 @@
       "gate": {
         "status": "STALE",
         "generatedAt": "2026-09-09T17:04:45.556Z",
-        "ageHours": 1966.8,
+        "ageHours": 2182.3,
         "verdict": "PASS",
         "verdictReason": "allChecksPassed",
-        "note": "Der letzte Lauf liegt 1966.8 Stunden zurueck (Frist 72)."
+        "note": "Der letzte Lauf liegt 2182.3 Stunden zurueck (Frist 72)."
       },
       "resumable": {
         "status": "COMPLETE",
@@ -398,146 +398,146 @@
       },
       "factors": {
         "status": "OK",
-        "computed": 5949,
-        "skipped": 52,
+        "computed": 5740,
+        "skipped": 45,
         "skippedByReason": {
-          "FAIL": 50,
+          "FAIL": 43,
           "SOURCE_MISSING": 2
         },
         "smaCoverage": {
-          "sma20Calculated": 5949,
-          "sma50Calculated": 5948,
-          "sma100Calculated": 5864,
-          "sma200Calculated": 5617
+          "sma20Calculated": 5740,
+          "sma50Calculated": 5739,
+          "sma100Calculated": 5672,
+          "sma200Calculated": 5455
         },
         "momentumCoverage": {
-          "1M": 5949,
-          "3M": 5933,
-          "6M": 5788,
-          "12M": 5479
+          "1M": 5740,
+          "3M": 5733,
+          "6M": 5609,
+          "12M": 5367
         },
         "relativeStrengthCoverage": {
-          "calculated": 5479,
+          "calculated": 5367,
           "sourceMissing": 0,
-          "insufficientHistory": 470
+          "insufficientHistory": 373
         },
         "riskCoverage": {
-          "volatility60d": 5937,
-          "maxDrawdown252d": 5480
+          "volatility60d": 5735,
+          "maxDrawdown252d": 5370
         }
       },
       "screener": {
         "status": "OK",
-        "evaluable": 5949,
-        "notEvaluable": 52,
+        "evaluable": 5740,
+        "notEvaluable": 45,
         "questions": [
           {
             "id": "aboveSMA20",
             "kind": "boolean",
-            "matched": 2302,
+            "matched": 2279,
             "notEvaluable": 0
           },
           {
             "id": "aboveSMA50",
             "kind": "boolean",
-            "matched": 2133,
+            "matched": 1993,
             "notEvaluable": 1
           },
           {
             "id": "aboveSMA100",
             "kind": "boolean",
-            "matched": 1800,
-            "notEvaluable": 85
+            "matched": 1668,
+            "notEvaluable": 68
           },
           {
             "id": "aboveSMA200",
             "kind": "boolean",
-            "matched": 1879,
-            "notEvaluable": 332
+            "matched": 1703,
+            "notEvaluable": 285
           },
           {
             "id": "aboveSMA20And50And200",
             "kind": "boolean",
-            "matched": 1113,
-            "notEvaluable": 332
+            "matched": 1026,
+            "notEvaluable": 285
           },
           {
             "id": "aboveAllSMA",
             "kind": "boolean",
-            "matched": 1042,
-            "notEvaluable": 332
+            "matched": 987,
+            "notEvaluable": 285
           },
           {
             "id": "newHigh52w",
             "kind": "boolean",
-            "matched": 117,
-            "notEvaluable": 469
+            "matched": 89,
+            "notEvaluable": 370
           },
           {
             "id": "within5PctOf52wHigh",
             "kind": "boolean",
-            "matched": 529,
-            "notEvaluable": 469
+            "matched": 454,
+            "notEvaluable": 370
           },
           {
             "id": "volumeBreakout",
             "kind": "boolean",
-            "matched": 127,
-            "notEvaluable": 167
+            "matched": 344,
+            "notEvaluable": 11
           },
           {
             "id": "strongestMomentum12M",
             "kind": "ranked",
-            "matched": 4839,
-            "notEvaluable": 336
+            "matched": 4753,
+            "notEvaluable": 261
           },
           {
             "id": "strongestMomentum6M",
             "kind": "ranked",
-            "matched": 5057,
-            "notEvaluable": 117
+            "matched": 4921,
+            "notEvaluable": 93
           },
           {
             "id": "strongestMomentum12M1M",
             "kind": "ranked",
-            "matched": 4839,
-            "notEvaluable": 336
+            "matched": 4753,
+            "notEvaluable": 261
           },
           {
             "id": "strongestRelativeStrength12M",
             "kind": "ranked",
-            "matched": 4839,
-            "notEvaluable": 336
+            "matched": 4753,
+            "notEvaluable": 261
           },
           {
             "id": "trendAcceleration",
             "kind": "ranked",
-            "matched": 5165,
-            "notEvaluable": 9
+            "matched": 5010,
+            "notEvaluable": 3
           },
           {
             "id": "highVolatility",
             "kind": "ranked",
-            "matched": 5167,
-            "notEvaluable": 7
+            "matched": 5011,
+            "notEvaluable": 2
           },
           {
             "id": "lowVolatility",
             "kind": "ranked",
-            "matched": 5167,
-            "notEvaluable": 7
+            "matched": 5011,
+            "notEvaluable": 2
           },
           {
             "id": "nearest52wHigh",
             "kind": "ranked",
-            "matched": 4839,
-            "notEvaluable": 336
+            "matched": 4755,
+            "notEvaluable": 259
           },
           {
             "id": "deepestDrawdown",
             "kind": "ranked",
-            "matched": 4839,
-            "notEvaluable": 336
+            "matched": 4755,
+            "notEvaluable": 259
           }
         ]
       },
@@ -548,18 +548,22 @@
     },
     "GATE_100": {
       "gate": {
-        "status": "STALE",
-        "generatedAt": "2026-09-09T09:58:02.632Z",
-        "ageHours": 1973.9,
+        "status": "OK",
+        "generatedAt": "2026-12-09T15:21:29.792Z",
+        "ageHours": 0,
         "verdict": "PASS",
         "verdictReason": "allChecksPassed",
-        "note": "Der letzte Lauf liegt 1973.9 Stunden zurueck (Frist 72)."
+        "note": null
       },
-      "resumable": null,
+      "resumable": {
+        "status": "COMPLETE",
+        "pending": 0,
+        "completed": 100
+      },
       "universeQuality": {
-        "status": "FAILED",
-        "errors": 1,
-        "warnings": 1,
+        "status": "PASSED",
+        "errors": 0,
+        "warnings": 0,
         "checksRun": [
           "duplicateSecurities",
           "tickerCollisions",
@@ -570,31 +574,20 @@
           "relativeStrengthAlignment",
           "accountingConsistency"
         ],
-        "findings": [
-          {
-            "severity": "WARNING",
-            "check": "nullExplosion",
-            "message": "4 Faktorfeld(er) fehlen bei mehr als 50 % der 100 gerechneten Titel."
-          },
-          {
-            "severity": "ERROR",
-            "check": "relativeStrengthAlignment",
-            "message": "Der Vergleichsmassstab traegt keine Bars. Jede relative Staerke waere dann leer - und ein leeres Feld sieht aus wie ein schwacher Titel."
-          }
-        ]
+        "findings": []
       },
       "marketData": {
         "requested": 100,
         "resolved": 100,
-        "PASS": 76,
-        "WARNING": 24,
+        "PASS": 83,
+        "WARNING": 17,
         "FAIL": 0,
         "UNAVAILABLE": 0,
         "historyCoverageRate": 1,
         "factorReadyRate": 1,
-        "averageBars": 8490,
-        "storageMB": 288.3,
-        "runtimeMs": 61441
+        "averageBars": 8554,
+        "storageMB": 290.5,
+        "runtimeMs": 61085
       },
       "backtestReadiness": {
         "symbols": 100,
@@ -624,69 +617,71 @@
         ]
       },
       "factors": {
-        "status": "STALE",
-        "computed": 0,
-        "skipped": 100,
-        "skippedByReason": {
-          "SOURCE_MISSING": 100
-        },
+        "status": "OK",
+        "computed": 100,
+        "skipped": 0,
+        "skippedByReason": {},
         "smaCoverage": {
-          "sma20Calculated": 0,
-          "sma50Calculated": 0,
-          "sma100Calculated": 0,
-          "sma200Calculated": 0
+          "sma20Calculated": 100,
+          "sma50Calculated": 100,
+          "sma100Calculated": 100,
+          "sma200Calculated": 100
         },
         "momentumCoverage": {
-          "1M": 0,
-          "3M": 0,
-          "6M": 0,
-          "12M": 0
+          "1M": 100,
+          "3M": 100,
+          "6M": 100,
+          "12M": 100
         },
-        "relativeStrengthCoverage": null,
+        "relativeStrengthCoverage": {
+          "calculated": 100,
+          "sourceMissing": 0,
+          "insufficientHistory": 0
+        },
         "riskCoverage": {
-          "volatility60d": 0,
-          "maxDrawdown252d": 0
+          "volatility60d": 100,
+          "maxDrawdown252d": 100
         }
       },
       "screener": {
-        "status": "STALE",
-        "evaluable": 0,
-        "notEvaluable": 100,
+        "status": "OK",
+        "evaluable": 100,
+        "notEvaluable": 0,
         "questions": [
           {
             "id": "aboveSMA20",
             "kind": "boolean",
-            "matched": 0,
+            "matched": 36,
             "notEvaluable": 0
           },
           {
             "id": "aboveSMA50",
             "kind": "boolean",
-            "matched": 0,
+            "matched": 49,
             "notEvaluable": 0
           },
           {
             "id": "aboveSMA100",
             "kind": "boolean",
-            "matched": 0,
+            "matched": 53,
             "notEvaluable": 0
           },
           {
             "id": "aboveSMA200",
             "kind": "boolean",
-            "matched": 0,
+            "matched": 57,
             "notEvaluable": 0
           },
           {
             "id": "aboveSMA20And50And200",
             "kind": "boolean",
-            "matched": 0,
+            "matched": 29,
             "notEvaluable": 0
           },
           {
             "id": "aboveAllSMA",
             "kind": "boolean",
-            "matched": 0,
+            "matched": 28,
             "notEvaluable": 0
           },
           {
@@ -698,7 +693,7 @@
           {
             "id": "within5PctOf52wHigh",
             "kind": "boolean",
-            "matched": 0,
+            "matched": 19,
             "notEvaluable": 0
           },
           {
@@ -764,18 +759,31 @@
         ]
       },
       "technical": {
-        "status": "MISSING",
-        "note": "Dieser Lauf hat nicht stattgefunden. Der Bericht traegt hier keine Zahl - eine Null waere eine Aussage ueber Daten, die es nicht gibt."
+        "status": "OK",
+        "READY": 100,
+        "PARTIAL": 0,
+        "FAILED": 0,
+        "INSUFFICIENT_HISTORY": 0,
+        "SOURCE_MISSING": 0,
+        "msPerSymbol": 121,
+        "elliott": {
+          "HIGH_CONFIDENCE": 25,
+          "MEDIUM_CONFIDENCE": 7,
+          "LOW_CONFIDENCE": 7,
+          "AMBIGUOUS": 61,
+          "UNAVAILABLE": 0,
+          "NOT_RUN": 0
+        }
       }
     },
     "GATE_2000": {
       "gate": {
         "status": "STALE",
         "generatedAt": "2026-09-09T10:44:06.302Z",
-        "ageHours": 1973.1,
+        "ageHours": 2188.6,
         "verdict": "PASS",
         "verdictReason": "allChecksPassed",
-        "note": "Der letzte Lauf liegt 1973.1 Stunden zurueck (Frist 72)."
+        "note": "Der letzte Lauf liegt 2188.6 Stunden zurueck (Frist 72)."
       },
       "resumable": null,
       "universeQuality": {
@@ -994,10 +1002,10 @@
       "gate": {
         "status": "STALE",
         "generatedAt": "2026-09-09T10:18:42.421Z",
-        "ageHours": 1973.5,
+        "ageHours": 2189.1,
         "verdict": "PASS",
         "verdictReason": "allChecksPassed",
-        "note": "Der letzte Lauf liegt 1973.5 Stunden zurueck (Frist 72)."
+        "note": "Der letzte Lauf liegt 2189.1 Stunden zurueck (Frist 72)."
       },
       "resumable": null,
       "universeQuality": {

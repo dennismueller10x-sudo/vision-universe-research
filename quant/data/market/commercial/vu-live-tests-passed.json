@@ -1,8 +1,8 @@
 {
   "schemaVersion": "vu-live-tests-1.0.0",
-  "checkedAt": "2026-11-30T21:07:31.628Z",
+  "checkedAt": "2026-12-09T15:36:53.241Z",
   "allPassed": true,
-  "total": 233,
+  "total": 239,
   "failed": 0,
   "suites": [
     {
@@ -33,10 +33,19 @@
       "ok": true
     },
     {
+      "suite": "worker/extended-quote",
+      "pattern": "worker/tests/extended-quote.test.mjs",
+      "tests": 4,
+      "pass": 4,
+      "fail": 0,
+      "exitCode": 0,
+      "ok": true
+    },
+    {
       "suite": "discover/live-stream",
       "pattern": "discover/tests/live-stream.test.mjs",
-      "tests": 25,
-      "pass": 25,
+      "tests": 27,
+      "pass": 27,
       "fail": 0,
       "exitCode": 0,
       "ok": true
