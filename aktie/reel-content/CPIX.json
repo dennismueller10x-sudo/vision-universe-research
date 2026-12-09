@@ -1,21 +1,22 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "CPIX",
-  "stand": "2026-12-07",
-  "hook": "Kleine Pharmafirma mit fünf Marken und einer Studie bei *Duchenne*.",
-  "satz": "Cumberland vertreibt in den USA Marken-Medikamente für Kliniken und Praxen und entwickelt den Wirkstoff Ifetroban.",
-  "karte": "Spezialpharma mit eigener Forschung",
+  "stand": "2026-12-09",
+  "datenstand": "2026-09-30",
+  "hook": "Verkaufte alle Marken für 100 Mio. $ und setzt nun auf *Ifetroban*.",
+  "satz": "Cumberland verkaufte am 1. Juli 2026 sein Geschäft mit Marken-Medikamenten an Apotex und entwickelt nun den Wirkstoff Ifetroban.",
+  "karte": "Forschungsfirma nach Markenverkauf",
   "bausteine": [
-    { "icon": "health", "name": "Marken" },
+    { "icon": "health", "name": "Verkauf" },
     { "icon": "flask", "name": "Ifetroban" },
-    { "icon": "globe", "name": "Ausland" }
+    { "icon": "wallet", "name": "Kasse" }
   ],
   "geldquellen": {
     "gj": 2025,
     "items": [
-      { "name": "Sancuso", "icon": "health", "anteil": 27, "text": "Größte Marke 2025 mit 11,9 Mio. $ Umsatz." },
+      { "name": "Sancuso", "icon": "health", "anteil": 27, "text": "Größte Marke 2025 mit 11,9 Mio. $ Umsatz; seit Juli 2026 bei Apotex." },
       { "name": "Kristalose", "icon": "health", "anteil": 24, "text": "10,5 Mio. $; neue Nachahmerprodukte setzen die Marke unter Druck." },
-      { "name": "Vibativ", "icon": "shield", "anteil": 21, "text": "Antibiotikum für Kliniken: 9,5 Mio. $." },
+      { "name": "Vibativ", "icon": "shield", "anteil": 21, "text": "Antibiotikum für Kliniken, drittgrößte Marke 2025." },
       { "name": "Caldolor", "icon": "drop", "anteil": 11, "text": "Ibuprofen als Infusion: 4,7 Mio. $; seit Dezember 2025 mit festem Abrechnungscode." },
       { "name": "Talicia", "icon": "star", "anteil": 7, "text": "2025 neu ins Sortiment gekommen: 3,3 Mio. $." },
       { "name": "Sonstiges", "icon": "dots", "anteil": 10, "text": "Weitere Marken wie Acetadote und Vaprisol: zusammen rund 4,6 Mio. $." }
@@ -28,14 +29,14 @@
     "text": "Plus 18 % auf 44,5 Mio. $; im vierten Quartal waren es sogar 31 %."
   },
   "staerken": [
-    { "icon": "up", "titel": "Wachstum", "kurz": "Umsatz +18 % auf 44,5 Mio. $.", "text": "Der Umsatz stieg 2025 um 18 %, im vierten Quartal um 31 %. Der Geldzufluss aus dem Geschäft lag bei 4,9 Mio. $." },
-    { "icon": "flask", "titel": "Ifetroban bei Duchenne", "kurz": "Fast-Track-Status der FDA.", "text": "In der Phase-II-Studie FIGHT DMD mit 41 Patienten verbesserte die hohe Dosis die Pumpleistung des Herzens (LVEF) um 3,3 %. Anfang 2026 kam der Fast-Track-Status." },
-    { "icon": "globe", "titel": "Partner im Ausland", "kurz": "China, Saudi-Arabien, Mexiko.", "text": "SciClone (China) und Tabuk (Saudi-Arabien) vertreiben Vibativ; in Mexiko wurde die Ibuprofen-Infusion mit dem Partner PiSA zugelassen." }
+    { "icon": "wallet", "titel": "Volle Kasse", "kurz": "80,6 Mio. $ Bargeld, keine Kreditlinie.", "text": "Apotex zahlte beim Abschluss am 01.07.2026 100 Mio. $ in bar. Ende September 2026 hatte Cumberland 80,6 Mio. $ Bargeld; die Kreditlinie war auf null." },
+    { "icon": "flask", "titel": "Ifetroban bei Duchenne", "kurz": "Zulassungsantrag geplant.", "text": "In der Phase-II-Studie FIGHT DMD verbesserte die hohe Dosis die Pumpleistung des Herzens (LVEF) um 5,4 % gegenüber den Kontrollgruppen. Die FDA gewährte Rolling Review für den Antrag." },
+    { "icon": "flask", "titel": "Zweite Studie", "kurz": "Systemische Sklerose.", "text": "Im Oktober 2026 meldete Cumberland erste Ergebnisse einer Phase-2a-Studie mit Ifetroban bei systemischer Sklerose. Sie stützen Sicherheit und Verträglichkeit." }
   ],
   "risiken": [
-    { "icon": "users", "titel": "Nachahmerprodukte", "kurz": "Generika gegen Kristalose.", "text": "Nach dem Markteintritt neuer Generika geriet Kristalose stärker unter Druck. Die Marke war 2025 die zweitgrößte im Sortiment." },
-    { "icon": "down", "titel": "Noch Verlust", "kurz": "2,9 Mio. $ Nettoverlust 2025.", "text": "Trotz Wachstum blieb 2025 ein Nettoverlust von 2,9 Mio. $. Die Forschung an Ifetroban kostet Geld, bevor sie etwas einbringt." },
-    { "icon": "scale", "titel": "Offene Zulassung", "kurz": "Ifetroban ist nicht zugelassen.", "text": "Über den weiteren Weg für Ifetroban bei Duchenne spricht Cumberland mit der FDA. Ob und wann eine Zulassung kommt, ist offen." }
+    { "icon": "down", "titel": "Kaum Umsatz", "kurz": "2,2 Mio. $ Umsatz im 3. Quartal 2026.", "text": "Seit dem Verkauf bleiben vor allem Übergangsleistungen für Apotex. Das Betriebsergebnis lag im 3. Quartal 2026 bei minus 1,9 Mio. $." },
+    { "icon": "down", "titel": "Gewinn nur einmalig", "kurz": "77,8 Mio. $ Quartalsgewinn aus dem Verkauf.", "text": "Den Gewinn im 3. Quartal 2026 brachte der Verkauf an Apotex. Das laufende Geschäft blieb im Verlust; die Forschung an Ifetroban kostet weiter Geld." },
+    { "icon": "scale", "titel": "Offene Zulassung", "kurz": "Ifetroban ist nicht zugelassen.", "text": "Die FDA äußerte Zweifel, ob die Daten für eine Zulassung reichen. Ob und wann Ifetroban zugelassen wird, ist offen." }
   ],
   "quiz": {
     "frage": "Welche Marke brachte Cumberland 2025 den meisten Umsatz?",
@@ -45,6 +46,9 @@
   },
   "belege": [
     { "titel": "Cumberland Pharmaceuticals Reports 31% Fourth Quarter 2025 Revenue Growth (Investing News, Pressemitteilung)", "url": "https://investingnews.com/cumberland-pharmaceuticals-reports-31-fourth-quarter-2025-revenue-growth/", "abgerufen": "2026-12-07" },
-    { "titel": "Cumberland Pharmaceuticals: 2025 Year End Update", "url": "https://www.cumberlandpharma.com/2025-year-end-update-strong-financial-performance-new-portfioio-addition-global-expansion-and-pipeline-progress/", "abgerufen": "2026-12-07" }
+    { "titel": "Cumberland Pharmaceuticals: 2025 Year End Update", "url": "https://www.cumberlandpharma.com/2025-year-end-update-strong-financial-performance-new-portfioio-addition-global-expansion-and-pipeline-progress/", "abgerufen": "2026-12-07" },
+    { "titel": "Cumberland: Ergebnisse drittes Quartal 2026 (Form 8-K, Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/1087294/000108729426000076/a2026q3-ex991er.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Cumberland: Quartalsbericht zum 30.09.2026 (Form 10-Q, Verkauf an Apotex)", "url": "https://www.sec.gov/Archives/edgar/data/1087294/000108729426000079/cpix-20260930.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Cumberland: Ifetroban Update, Zulassungsantrag (Form 8-K, 26.10.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1087294/000108729426000072/cpix-20261026.htm", "abgerufen": "2026-12-09" }
   ]
 }
