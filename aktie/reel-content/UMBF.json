@@ -1,0 +1,59 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "UMBF",
+  "stand": "2026-12-06",
+  "hook": "Eine Bank aus Kansas City, die Fonds im *Hintergrund* verwaltet.",
+  "satz": "Eine Bank aus Kansas City für Firmen, Privatkunden und Institutionen, die neben Krediten auch Fonds verwaltet und Treuhanddienste anbietet.",
+  "karte": "Bank mit Dienstleistungsgeschäft",
+  "bausteine": [
+    { "icon": "building", "name": "Firmenkunden" },
+    { "icon": "key", "name": "Fondsservice" },
+    { "icon": "users", "name": "Privatkunden" }
+  ],
+  "segmente": {
+    "gj": 2025,
+    "einheit": "Mio. $",
+    "items": [
+      { "name": "Firmenkunden", "icon": "building", "umsatz": 1470.8, "gewinn": 619.0, "text": "Kredite, Konten und Zahlungsverkehr für Unternehmen. 1.470,8 Mio. $ Erträge, 619,0 Mio. $ vor Steuern." },
+      { "name": "Institutionen", "icon": "key", "umsatz": 702.8, "gewinn": 266.9, "text": "Verwahrung und Verwaltung von Fonds, Treuhand und Investmentbanking. 702,8 Mio. $ Erträge, 266,9 Mio. $ vor Steuern." },
+      { "name": "Privatkunden", "icon": "users", "umsatz": 478.7, "gewinn": -11.0, "text": "Konten, Kredite und Vermögensberatung für Privatleute. 478,7 Mio. $ Erträge, 11,0 Mio. $ Verlust vor Steuern." }
+    ]
+  },
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Zinsüberschuss", "icon": "bank", "anteil": 70, "text": "Zinsen aus Krediten und Anleihen minus Zinsen für Einlagen. 1.862,2 Mio. $." },
+      { "name": "Treuhand & Fondsservice", "icon": "key", "anteil": 13, "text": "Gebühren für Fondsverwaltung, Verwahrung und Treuhand. 343,4 Mio. $." },
+      { "name": "Kartengebühren", "icon": "card", "anteil": 4, "text": "Einnahmen aus Kartenzahlungen. 113,9 Mio. $." },
+      { "name": "Kontogebühren", "icon": "wallet", "anteil": 4, "text": "Gebühren für Einlagenkonten. 113,2 Mio. $." },
+      { "name": "Wertpapierhandel", "icon": "chart", "anteil": 3, "text": "Maklergebühren für Kunden. 79,6 Mio. $." },
+      { "name": "Sonstiges", "icon": "dots", "anteil": 5, "text": "Handel, Investmentbanking, Wertpapiergewinne und weitere Erträge." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent der Erträge der Sparte für Institutionen sind Gebühren statt Zinsen?",
+    "antwort": 63,
+    "einheit": "%",
+    "text": "444,5 von 702,8 Mio. $ waren 2025 Gebühren, also rund 63 %. Bei den Firmenkunden sind es nur 12 %."
+  },
+  "staerken": [
+    { "icon": "loop", "titel": "Gebühren neben Zinsen", "kurz": "30 % der Erträge sind Gebühren.", "text": "790,1 Mio. $ der Erträge kamen 2025 aus Gebühren, vor allem für Fondsservice, Treuhand und Karten. Diese hängen weniger am Zinsniveau." },
+    { "icon": "up", "titel": "Größer durch HTLF", "kurz": "Bilanzsumme 73,1 Mrd. $.", "text": "Mit der Übernahme der Heartland Financial (HTLF) Anfang 2025 wuchs die Bilanzsumme um 45 % auf 73,1 Mrd. $." },
+    { "icon": "shield", "titel": "Geringe Ausfälle", "kurz": "0,13 % der Kredite im Q4.", "text": "Die Netto-Abschreibungen lagen im vierten Quartal 2025 bei 12,7 Mio. $, das sind 0,13 % der durchschnittlichen Kredite." }
+  ],
+  "risiken": [
+    { "icon": "users", "titel": "Privatkunden im Minus", "kurz": "11 Mio. $ Verlust vor Steuern.", "text": "Die Sparte für Privatkunden schrieb 2025 einen Verlust vor Steuern von 11,0 Mio. $, trotz 478,7 Mio. $ Erträgen." },
+    { "icon": "gear", "titel": "Integrationskosten", "kurz": "Übernahme kostet weiter Geld.", "text": "Im vierten Quartal 2025 fielen 39,7 Mio. $ an übernahmebedingten Kosten an, etwa für gekündigte Verträge und Berater." },
+    { "icon": "pct", "titel": "Zinsabhängig", "kurz": "70 % der Erträge aus Zinsen.", "text": "Der größte Teil des Gewinns hängt an der Zinsmarge. Ein Teil stammt aus Buchungseffekten der Übernahme, die mit der Zeit auslaufen." }
+  ],
+  "quiz": {
+    "frage": "Welche Sparte bringt UMB den meisten Gewinn?",
+    "optionen": ["Privatkunden", "Institutionen", "Firmenkunden"],
+    "richtig": 2,
+    "text": "Firmenkunden brachten 2025 619,0 Mio. $ vor Steuern, mehr als doppelt so viel wie die Sparte für Institutionen."
+  },
+  "belege": [
+    { "titel": "UMB Financial: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Form 8-K, Exhibit 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/101382/000119312526024400/umbf-ex99_1.htm", "abgerufen": "2026-12-06" },
+    { "titel": "UMB Financial Corporation Reports Fourth Quarter and Full-Year 2025 Results (Investor Relations)", "url": "https://investorrelations.umb.com/news/news-details/2026/UMB-Financial-Corporation-Reports-Fourth-Quarter-and-Full-Year-2025-Results/default.aspx", "abgerufen": "2026-12-06" }
+  ]
+}

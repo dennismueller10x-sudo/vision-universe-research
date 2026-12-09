@@ -1,0 +1,49 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "ACTG",
+  "stand": "2026-12-06",
+  "hook": "Ein Patentverwerter, der auch *Schmutzfänger* für Lkw herstellt.",
+  "satz": "Holding, die Patente lizenziert und Firmen kauft: Industriedrucker (Printronix), Öl- und Gasquellen (Benchmark) und Kunststoffwaren (Deflecto).",
+  "karte": "Patent- und Beteiligungsholding",
+  "bausteine": [
+    { "icon": "key", "name": "Patente" },
+    { "icon": "drop", "name": "Öl und Gas" },
+    { "icon": "factory", "name": "Fertigung" }
+  ],
+  "segmente": {
+    "gj": 2025,
+    "einheit": "Mio. $",
+    "items": [
+      { "name": "Kunststoff (Deflecto)", "icon": "factory", "umsatz": 114.8, "gewinn": 0.3, "text": "Prospekthalter, Büroartikel, Lüftungsteile, Warndreiecke, Schmutzfänger. 114,8 Mio. $ Umsatz, 0,3 Mio. $ operativ." },
+      { "name": "Patente", "icon": "key", "umsatz": 78.4, "gewinn": 19.4, "text": "Lizenzen und Durchsetzung von Patenten. 78,4 Mio. $ Umsatz, 19,4 Mio. $ operativer Gewinn." },
+      { "name": "Öl und Gas (Benchmark)", "icon": "drop", "umsatz": 63.8, "gewinn": 10.2, "text": "Öl- und Gasquellen in Texas und Oklahoma. 63,8 Mio. $ Umsatz, 10,2 Mio. $ operativer Gewinn." },
+      { "name": "Drucker (Printronix)", "icon": "gear", "umsatz": 28.3, "gewinn": 1.2, "text": "Industriedrucker und Farbbänder, verkauft über Händler. 28,3 Mio. $ Umsatz, 1,2 Mio. $ operativer Gewinn." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Patente bringen gut ein Viertel des Umsatzes. Wie viel Prozent vom operativen Sparten-Gewinn?",
+    "antwort": 62,
+    "einheit": "%",
+    "text": "19,4 von 31,1 Mio. $ operativem Gewinn der Sparten kamen 2025 aus den Patentlizenzen."
+  },
+  "staerken": [
+    { "icon": "loop", "titel": "Mehrere Standbeine", "kurz": "Patente, Energie, Drucker, Kunststoff.", "text": "Vier Sparten in ganz verschiedenen Branchen. Schwankt eine, können die anderen einen Teil auffangen." },
+    { "icon": "key", "titel": "Patente mit hoher Marge", "kurz": "Lizenzen bringen den meisten Gewinn.", "text": "Aus 78,4 Mio. $ Lizenzumsatz blieben 2025 19,4 Mio. $ operativer Gewinn, mehr als in den drei anderen Sparten zusammen." },
+    { "icon": "shield", "titel": "Öl und Gas abgesichert", "kurz": "Preis-Absicherung, wenig Schulden.", "text": "Benchmark kauft laut Bericht Ölfelder mit gleichmäßiger Förderung und sichert Preisrisiken über Termingeschäfte ab, bei niedriger Verschuldung." }
+  ],
+  "risiken": [
+    { "icon": "chart", "titel": "Lizenzumsatz schwankt", "kurz": "2024: 19,5 Mio. $, 2025: 78,4 Mio. $.", "text": "Patenteinnahmen hängen an Vergleichen und Gerichtsurteilen. 2024 schrieb die Patentsparte einen operativen Verlust von 13,9 Mio. $." },
+    { "icon": "drop", "titel": "Öl- und Gaspreise", "kurz": "Benchmark hängt am Rohstoffmarkt.", "text": "Fallen Öl- und Gaspreise, sinken Umsatz und Gewinn der Energiesparte, auch wenn ein Teil abgesichert ist." },
+    { "icon": "pct", "titel": "Dünne Marge bei Deflecto", "kurz": "0,3 Mio. $ auf 114,8 Mio. $ Umsatz.", "text": "Die umsatzstärkste Sparte verdiente 2025 operativ kaum etwas. Höhere Kosten für Kunststoff oder Löhne schlagen schnell durch." }
+  ],
+  "quiz": {
+    "frage": "Welche Sparte brachte Acacia 2025 den meisten Umsatz?",
+    "optionen": ["Patente", "Kunststoff (Deflecto)", "Öl und Gas"],
+    "richtig": 1,
+    "text": "Deflecto: 114,8 Mio. $ – mehr als die Patentlizenzen mit 78,4 Mio. $, die aber am meisten verdienten."
+  },
+  "belege": [
+    { "titel": "Acacia Research: Jahresbericht 2025 (Form 10-K, Segmentinformationen)", "url": "https://www.sec.gov/Archives/edgar/data/934549/000093454926000010/actg-20251231.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Acacia Research: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung)", "url": "https://www.sec.gov/Archives/edgar/data/934549/000093454926000007/actg-20251231xex991.htm", "abgerufen": "2026-12-06" }
+  ]
+}

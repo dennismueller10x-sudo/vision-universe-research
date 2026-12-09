@@ -1,0 +1,58 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "DJCO",
+  "stand": "2026-12-06",
+  "hook": "Ein Zeitungsverlag, dessen Gewinn vor allem aus *Aktien* stammt.",
+  "satz": "Daily Journal verlegt Fachzeitungen in Kalifornien und Arizona, verkauft Software an Gerichte und hält ein großes Aktiendepot.",
+  "karte": "Verlag, Gerichtssoftware, Depot",
+  "bausteine": [
+    { "icon": "code", "name": "Gerichts-IT" },
+    { "icon": "film", "name": "Zeitungen" },
+    { "icon": "chart", "name": "Aktiendepot" }
+  ],
+  "segmente": {
+    "gj": 2025,
+    "einheit": "Mio. $",
+    "items": [
+      { "name": "Journal Technologies", "icon": "code", "umsatz": 69.9, "text": "Fallverwaltungs-Software für Gerichte und Behörden in rund 37 US-Staaten. 69,9 Mio. $ Umsatz, plus 32 %." },
+      { "name": "Verlag", "icon": "film", "umsatz": 17.8, "text": "Zeitungen, Abos und amtliche Bekanntmachungen in Kalifornien und Arizona. 17,8 Mio. $ Umsatz." }
+    ]
+  },
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Lizenzen und Wartung", "icon": "key", "anteil": 36, "text": "Laufende Gebühren der Gerichte für die Software: 31,7 Mio. $." },
+      { "name": "Beratung", "icon": "users", "anteil": 26, "text": "Einführung und Anpassung der Software bei Kunden: 22,7 Mio. $." },
+      { "name": "Gebühren für E-Akten", "icon": "card", "anteil": 18, "text": "Gebühren für elektronische Einreichungen und Zahlungen bei Gerichten: 15,5 Mio. $." },
+      { "name": "Anzeigen", "icon": "mega", "anteil": 12, "text": "Werbung und amtliche Bekanntmachungen in den Zeitungen: 10,1 Mio. $." },
+      { "name": "Abos", "icon": "loop", "anteil": 5, "text": "Bezahlte Abonnements der Zeitungen: 4,3 Mio. $." },
+      { "name": "Anzeigen-Service", "icon": "dots", "anteil": 4, "text": "Servicegebühren rund um Anzeigen und Sonstiges: 3,4 Mio. $." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Welcher Anteil des Vorsteuergewinns 2025 kam aus Gewinnen mit Wertpapieren?",
+    "antwort": 89,
+    "einheit": "%",
+    "text": "134,3 von 150,1 Mio. $ Vorsteuergewinn waren Kursgewinne auf Wertpapiere, das operative Geschäft brachte 9,5 Mio. $."
+  },
+  "staerken": [
+    { "icon": "lock", "titel": "Treue Behördenkunden", "kurz": "Gerichte wechseln selten.", "text": "Gerichte und Behörden nutzen die Software über viele Jahre. 2025 kamen 17 neue mehrjährige Verträge hinzu." },
+    { "icon": "up", "titel": "Wachsende Software", "kurz": "Umsatz plus 32 % in 2025.", "text": "Journal Technologies steigerte den Umsatz im Geschäftsjahr bis September 2025 von 53,1 auf 69,9 Mio. $." },
+    { "icon": "wallet", "titel": "Großes Aktiendepot", "kurz": "493,0 Mio. $ Marktwert.", "text": "Ende September 2025 hielt das Unternehmen Wertpapiere im Wert von 493,0 Mio. $, mehr als das Fünffache des Jahresumsatzes." }
+  ],
+  "risiken": [
+    { "icon": "chart", "titel": "Abhängig von der Börse", "kurz": "Gewinn schwankt mit Aktienkursen.", "text": "Der Nettogewinn von 112,1 Mio. $ stammt überwiegend aus Kursgewinnen. Fallen die Kurse, kann daraus schnell ein Verlust werden." },
+    { "icon": "bank", "titel": "Kredit auf das Depot", "kurz": "22,0 Mio. $ geliehen.", "text": "Ende September 2025 stand ein Kredit von 22,0 Mio. $ auf dem Wertpapierkonto offen. Sinken die Kurse stark, kann das Druck erzeugen." },
+    { "icon": "down", "titel": "Schrumpfender Zeitungsmarkt", "kurz": "Abo-Erlöse sinken.", "text": "Die Abo-Erlöse fielen 2025 um 4 % auf 4,3 Mio. $. Gedruckte Zeitungen verlieren seit Jahren Leser." }
+  ],
+  "quiz": {
+    "frage": "Welche Sparte bringt den meisten Umsatz?",
+    "optionen": ["Zeitungen", "Gerichtssoftware", "Aktiendepot"],
+    "richtig": 1,
+    "text": "Journal Technologies brachte 69,9 von 87,7 Mio. $ Umsatz, also rund 80 %."
+  },
+  "belege": [
+    { "titel": "Daily Journal Corporation: Ergebnisse Geschäftsjahr 2025 (Form 8-K, Dezember 2025)", "url": "https://www.sec.gov/Archives/edgar/data/783412/000143774925038840/ex_902817.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Daily Journal Corporation Announces Fiscal Year 2025 Financial Results (GlobeNewswire)", "url": "https://www.globenewswire.com/de/news-release/2025/12/29/3211159/0/en/Daily-Journal-Corporation-Announces-Fiscal-Year-2025-Financial-Results.html", "abgerufen": "2026-12-06" }
+  ]
+}

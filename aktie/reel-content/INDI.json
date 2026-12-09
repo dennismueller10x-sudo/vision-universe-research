@@ -1,0 +1,49 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "INDI",
+  "stand": "2026-12-06",
+  "hook": "Ein Chipentwickler aus Kalifornien, der fast die Hälfte nach *China* liefert.",
+  "satz": "indie Semiconductor entwickelt Chips und Sensoren für Autos, etwa für Radar, Kameras und Fahrassistenten, und lässt sie von Auftragsfertigern bauen.",
+  "karte": "Chips für Fahrassistenten",
+  "bausteine": [
+    { "icon": "chip", "name": "Auto-Chips" },
+    { "icon": "eye", "name": "Sensoren" },
+    { "icon": "car", "name": "Zulieferer" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Großraum China", "icon": "globe", "anteil": 47, "text": "Größter Liefermarkt: 102,9 Mio. $ Umsatz nach Lieferort." },
+      { "name": "Europa", "icon": "globe", "anteil": 20, "text": "42,9 Mio. $, Heimat vieler großer Autozulieferer." },
+      { "name": "USA", "icon": "pin", "anteil": 15, "text": "33,4 Mio. $ – trotz Firmensitz in Kalifornien nur ein kleiner Teil." },
+      { "name": "Übriges Asien", "icon": "globe", "anteil": 15, "text": "Südkorea (15,0 Mio. $) und restliches Asien-Pazifik (18,5 Mio. $)." },
+      { "name": "Sonstige", "icon": "dots", "anteil": 2, "text": "Übriges Nordamerika und Südamerika, zusammen 4,7 Mio. $." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent des Umsatzes kamen 2025 aus verkauften Chips statt aus Entwicklungsaufträgen?",
+    "antwort": 95,
+    "einheit": "%",
+    "text": "207,0 von 217,4 Mio. $ waren Produktumsatz, also rund 95 %. Der Rest stammt aus Entwicklungsaufträgen."
+  },
+  "staerken": [
+    { "icon": "eye", "titel": "Alle Sensorarten", "kurz": "Radar, LiDAR, Ultraschall, Kamera.", "text": "indie bietet Chips für alle wichtigen Sensorarten in Fahrassistenzsystemen an und kauft dazu, etwa 2025 die Kamera-Software-Firma emotion3D." },
+    { "icon": "car", "titel": "Zugelassen bei Zulieferern", "kurz": "Lieferant mehrerer Tier-1-Zulieferer.", "text": "Die Chips landen über große Autozulieferer wie Aptiv in Fahrzeugen vieler Hersteller. Diese Zulassung dauert oft Jahre." },
+    { "icon": "factory", "titel": "Ohne eigene Fabrik", "kurz": "Fertigung bei Auftragsherstellern.", "text": "indie entwirft die Chips selbst und lässt sie fertigen. So braucht das Unternehmen keine teuren Chipfabriken." }
+  ],
+  "risiken": [
+    { "icon": "down", "titel": "Hohe Verluste", "kurz": "Operativer Verlust 154 Mio. $ (2025).", "text": "Bei 217,4 Mio. $ Umsatz lag der operative Verlust 2025 bei 154,2 Mio. $. Allein die Entwicklung kostete 154,1 Mio. $." },
+    { "icon": "globe", "titel": "Abhängig von China", "kurz": "47 % des Umsatzes dorthin geliefert.", "text": "Fast die Hälfte der Ware geht nach Großraum China. Handelsstreit, Zölle und Exportkontrollen zwischen USA und China treffen das Geschäft direkt." },
+    { "icon": "car", "titel": "Abhängig vom Automarkt", "kurz": "Verkauft fast nur an Autozulieferer.", "text": "Sinkt die Autoproduktion oder kommen Fahrassistenten langsamer, sinkt die Nachfrage. Auftragsbestand und Pipeline sind keine feste Zusage." }
+  ],
+  "quiz": {
+    "frage": "Wohin lieferte indie 2025 den größten Teil seiner Chips?",
+    "optionen": ["USA", "Europa", "Großraum China"],
+    "richtig": 2,
+    "text": "47 % des Umsatzes gingen 2025 an Lieferorte in Großraum China, nur 15 % in die USA."
+  },
+  "belege": [
+    { "titel": "indie Semiconductor: Jahresbericht Form 10-K für 2025 (SEC, Umsatz nach Regionen)", "url": "https://www.sec.gov/Archives/edgar/data/1841925/000119312526082535/indi-20251231.htm", "abgerufen": "2026-12-06" },
+    { "titel": "SEC EDGAR: Pflichtmitteilungen von indie Semiconductor", "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=INDI&type=10-K", "abgerufen": "2026-12-06" }
+  ]
+}

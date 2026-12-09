@@ -1,0 +1,48 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "MBIN",
+  "stand": "2026-12-06",
+  "hook": "Eine Bank aus Indiana, die 66 Mrd. $ Kredite im Jahr *zwischenfinanziert*.",
+  "satz": "Merchants Bancorp ist eine Bankgruppe aus Indiana, die vor allem Kredite für Mietwohnungen, Pflegeheime und Hypothekenfirmen vergibt.",
+  "karte": "Spezialbank für Wohnkredite",
+  "bausteine": [
+    { "icon": "building", "name": "Mietwohnungen" },
+    { "icon": "loop", "name": "Zwischenkredit" },
+    { "icon": "bank", "name": "Bank" }
+  ],
+  "segmente": {
+    "gj": 2025,
+    "einheit": "Mio. $",
+    "items": [
+      { "name": "Mehrfamilien-Hypothek", "icon": "building", "umsatz": 173.4, "gewinn": 40.2, "text": "Vermittelt und verwaltet staatlich gestützte Kredite für Mietwohnungen und Pflegeheime. 40,2 Mio. $ Gewinn." },
+      { "name": "Hypotheken-Lager", "icon": "loop", "umsatz": 152.2, "gewinn": 96.9, "text": "Kurzkredite an Hypothekenfirmen, bis sie ihre Kredite weiterverkaufen. 96,9 Mio. $ Gewinn." },
+      { "name": "Banking", "icon": "bank", "umsatz": 355.8, "gewinn": 122.0, "text": "Kredite für Bau und Gewerbe, Landwirtschaft, Privatkunden und Einlagen. 122,0 Mio. $ Gewinn." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent ihrer Erträge macht die Mehrfamilien-Sparte mit Gebühren statt mit Zinsen?",
+    "antwort": 97,
+    "einheit": "%",
+    "text": "168,9 von 173,4 Mio. $ Erträgen der Sparte waren 2025 Gebühren und Verkaufserlöse, nur 4,5 Mio. $ Zinsen."
+  },
+  "staerken": [
+    { "icon": "loop", "titel": "Großes Zwischenkredit-Geschäft", "kurz": "66,3 Mrd. $ Kredite in 2025.", "text": "Die Sparte Mortgage Warehousing finanzierte 2025 Kredite über 66,3 Mrd. $, nach 45,6 Mrd. $ im Jahr 2024 und 33,0 Mrd. $ 2023." },
+    { "icon": "shield", "titel": "Staatlich gestützte Kredite", "kurz": "Verkauf an Fannie, Freddie, FHA.", "text": "Viele Mehrfamilien-Kredite erfüllen Regeln staatlicher Programme und werden binnen rund 30 Tagen weiterverkauft. Die Verwaltung der Kredite bleibt oft bei Merchants." },
+    { "icon": "users", "titel": "Sparten helfen einander", "kurz": "Einlagen finanzieren die Kredite.", "text": "Die Kreditsparten bringen Einlagen und Kunden, die die Bank selbst nutzt. Das beschreibt das Unternehmen als Kern seines Plans." }
+  ],
+  "risiken": [
+    { "icon": "down", "titel": "Mehr Kreditausfälle", "kurz": "Vorsorge stieg auf 117,8 Mio. $.", "text": "Die Vorsorge für Kreditausfälle stieg 2025 von 24,3 auf 117,8 Mio. $, vor allem in der Sparte Banking. Der Konzerngewinn sank von 320,4 auf 218,8 Mio. $." },
+    { "icon": "pct", "titel": "Zinsabhängig", "kurz": "Hohe Zinsen bremsen Hypotheken.", "text": "Steigen die Zinsen oder sinkt die Zahl neuer Hypotheken, kann weniger Geschäft in Vermittlung und Zwischenfinanzierung anfallen." },
+    { "icon": "scale", "titel": "Regeln der Behörden", "kurz": "HUD-Vorgaben für FHA-Kredite.", "text": "Verstößt die Bank gegen Vorgaben des US-Wohnungsministeriums HUD, kann das Geschäft mit FHA-Mehrfamilienkrediten laut Bericht leiden." }
+  ],
+  "quiz": {
+    "frage": "Welche Sparte brachte 2025 den meisten Gewinn?",
+    "optionen": ["Banking", "Hypotheken-Lager", "Mehrfamilien-Hypothek"],
+    "richtig": 0,
+    "text": "Banking verdiente 122,0 Mio. $, das Zwischenkredit-Geschäft 96,9 Mio. $ und die Mehrfamilien-Sparte 40,2 Mio. $."
+  },
+  "belege": [
+    { "titel": "Merchants Bancorp: Jahresbericht Form 10-K 2025, Note 23 Segmentinformationen (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1629019/000110465926021549/mbin-20251231x10k.htm", "abgerufen": "2026-12-06" },
+    { "titel": "SEC EDGAR: Merchants Bancorp, Übersicht der Jahresberichte", "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=MBIN&type=10-K", "abgerufen": "2026-12-06" }
+  ]
+}

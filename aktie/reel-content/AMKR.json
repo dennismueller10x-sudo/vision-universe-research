@@ -1,0 +1,50 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "AMKR",
+  "stand": "2026-12-06",
+  "hook": "Sie bauen keine Chips, aber fast jeder Chip braucht ihre *Verpackung*.",
+  "satz": "Ein Auftragsfertiger, der fremde Chips in Gehäuse packt, verbindet und testet, bevor sie in Handys, Autos und Rechenzentren landen.",
+  "karte": "Verpackung und Test für Chips",
+  "bausteine": [
+    { "icon": "chip", "name": "Verpacken" },
+    { "icon": "search", "name": "Testen" },
+    { "icon": "factory", "name": "Fabriken" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Kommunikation", "icon": "phone", "anteil": 46, "text": "Chips für Smartphones und Tablets, vor allem Geräte der Oberklasse." },
+      { "name": "Computer", "icon": "cloud", "anteil": 20, "text": "Rechenzentren, Netzwerktechnik, PCs, Laptops und Speicher." },
+      { "name": "Auto und Industrie", "icon": "car", "anteil": 19, "text": "Chips für Fahrassistenz, Fahrzeugelektronik und Industrieanlagen." },
+      { "name": "Unterhaltungselektronik", "icon": "game", "anteil": 15, "text": "Wearables, Spielgeräte, vernetztes Zuhause und Haushaltselektronik." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent vom Umsatz kamen 2025 von den zehn größten Kunden?",
+    "antwort": 72,
+    "einheit": "%",
+    "text": "72 % des Umsatzes von 6,71 Mrd. $ kamen 2025 von nur zehn Kunden, genauso viel wie 2024."
+  },
+  "staerken": [
+    { "icon": "gem", "titel": "Viel moderne Technik", "kurz": "Advanced-Produkte dominieren.", "text": "2025 entfielen 5,56 von 6,71 Mrd. $ Umsatz auf moderne Verpackungsverfahren, nur 1,15 Mrd. $ auf einfache Standardgehäuse." },
+    { "icon": "globe", "titel": "Großer Anbieter weltweit", "kurz": "Fabriken in mehreren Ländern.", "text": "Amkor betreibt Werke vor allem in Asien und baut in Arizona einen Standort, an dem Chips aus der nahen TSMC-Fabrik verpackt werden sollen." },
+    { "icon": "bank", "titel": "Staatliche Förderung", "kurz": "Bis zu 407 Mio. $ aus dem CHIPS-Gesetz.", "text": "Das US-Handelsministerium hat für das Werk in Arizona bis zu 407 Mio. $ Direktförderung zugesagt. Apple und Nvidia sind als erste Kunden genannt." }
+  ],
+  "risiken": [
+    { "icon": "users", "titel": "Wenige große Kunden", "kurz": "Zehn Kunden, 72 % vom Umsatz.", "text": "Fällt ein großer Kunde weg oder bestellt weniger, fehlt schnell ein großer Teil des Umsatzes. Amkor nennt die Abhängigkeit selbst als Risiko." },
+    { "icon": "phone", "titel": "Abhängig vom Smartphone", "kurz": "Fast die Hälfte aus Handys.", "text": "46 % des Umsatzes kommen aus Kommunikationschips. Schwache Smartphone-Verkäufe oder eine Modellpause treffen Amkor direkt." },
+    { "icon": "factory", "titel": "Teurer Werksbau", "kurz": "Arizona kostet bis zu 7 Mrd. $.", "text": "Der Standort in Arizona soll in zwei Phasen rund 7 Mrd. $ kosten, die Produktion erst Anfang 2028 starten. Verzögerungen binden viel Geld." }
+  ],
+  "quiz": {
+    "frage": "Was macht Amkor mit den Chips anderer Firmen?",
+    "optionen": ["Es entwirft sie", "Es verpackt und testet sie", "Es verkauft sie im Laden"],
+    "richtig": 1,
+    "text": "Amkor entwirft keine Chips. Es setzt fertige Chips in Gehäuse, verbindet sie und prüft, ob sie funktionieren."
+  },
+  "belege": [
+    { "titel": "Amkor Technology: Ergebnisse viertes Quartal und Gesamtjahr 2025 (8-K, Endmärkte, Kunden)", "url": "https://www.sec.gov/Archives/edgar/data/1047127/000104712726000007/amkr123125erex-991.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Amkor Technology: Jahresbericht 2025 (Form 10-K)", "url": "https://www.sec.gov/Archives/edgar/data/1047127/000104712726000014/amkr-20251231.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Amkor: Spatenstich für den Standort in Arizona (Pressemitteilung)", "url": "https://www.businesswire.com/news/home/20251006108489/en", "abgerufen": "2026-12-06" },
+    { "titel": "Tom's Hardware: Amkor beginnt Bau des Arizona-Standorts", "url": "https://www.tomshardware.com/tech-industry/semiconductors/amkor-breaks-ground-on-arizona-advanced-packaging-campus", "abgerufen": "2026-12-06" }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "RGNX",
+  "stand": "2026-12-06",
+  "hook": "Verdient das meiste Geld mit der Gentherapie eines *anderen* Konzerns.",
+  "satz": "Ein US-Biotechunternehmen, das Gentherapien mit eigenen Virus-Genfähren (AAV) entwickelt und Lizenzgebühren auf das Novartis-Mittel Zolgensma erhält.",
+  "karte": "Gentherapie mit Lizenzeinnahmen",
+  "bausteine": [
+    { "icon": "flask", "name": "Gentherapie" },
+    { "icon": "key", "name": "Lizenzen" },
+    { "icon": "users", "name": "Partner" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Zolgensma-Gebühren", "icon": "coin", "anteil": 49, "text": "Lizenzgebühren auf Zolgensma und Itvisma von Novartis gegen die Muskelkrankheit SMA." },
+      { "name": "Lizenz Nippon Shinyaku", "icon": "key", "anteil": 43, "text": "Einmalige Vorabzahlung des japanischen Partners Nippon Shinyaku für zwei Therapien." },
+      { "name": "Dienste Nippon Shinyaku", "icon": "gear", "anteil": 7, "text": "Entwicklungs- und Herstellungsleistungen für den Partner, vor allem für RGX-121." },
+      { "name": "Sonstiges", "icon": "dots", "anteil": 1, "text": "Kleinere Lizenz- und Serviceeinnahmen von anderen Partnern." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent vom Umsatz 2025 waren Gebühren auf die Novartis-Mittel Zolgensma und Itvisma?",
+    "antwort": 49,
+    "einheit": "%",
+    "text": "83,2 von 170,4 Mio. $ Umsatz waren 2025 Gebühren auf Zolgensma und Itvisma."
+  },
+  "staerken": [
+    { "icon": "key", "titel": "Eigene Genfähren-Technik", "kurz": "Plattform NAV für AAV-Vektoren.", "text": "Auf der eigenen NAV-Technik beruhen fremde Mittel wie Zolgensma. Dafür fließen laufend Lizenzgebühren." },
+    { "icon": "users", "titel": "Große Partner", "kurz": "AbbVie und Nippon Shinyaku.", "text": "Mit AbbVie entwickelt die Firma eine Augen-Gentherapie, mit Nippon Shinyaku Mittel gegen seltene Erbkrankheiten." },
+    { "icon": "factory", "titel": "Eigene Herstellung", "kurz": "Verfahren NAVXpress.", "text": "Die Firma stellt ihre Kandidaten mit einem eigenen, ertragreichen Produktionsverfahren her, etwa RGX-202 gegen Duchenne." }
+  ],
+  "risiken": [
+    { "icon": "scale", "titel": "Rückschlag bei der FDA", "kurz": "Ablehnungsbescheid für RGX-121.", "text": "Im Februar 2026 lehnte die FDA den Zulassungsantrag für RGX-121 vorerst ab. Zuvor hatte sie zwei Programme klinisch gestoppt." },
+    { "icon": "down", "titel": "Hohe Verluste", "kurz": "Operativ minus 161,2 Mio. $.", "text": "2025 standen 228,3 Mio. $ Forschungskosten 170,4 Mio. $ Umsatz gegenüber. Der operative Verlust lag bei 161,2 Mio. $." },
+    { "icon": "loop", "titel": "Einmaleffekt im Umsatz", "kurz": "43 % waren eine Vorabzahlung.", "text": "72,9 Mio. $ des Umsatzes 2025 waren eine einmalige Vorabzahlung von Nippon Shinyaku, die sich so nicht jedes Jahr wiederholt." }
+  ],
+  "quiz": {
+    "frage": "Welcher Konzern verkauft Zolgensma, an dem Regenxbio mitverdient?",
+    "optionen": ["Pfizer", "Novartis", "Roche"],
+    "richtig": 1,
+    "text": "Novartis verkaufte Zolgensma und Itvisma 2025 für 1,23 Mrd. $. Regenxbio erhielt daraus 83,2 Mio. $."
+  },
+  "belege": [
+    { "titel": "REGENXBIO: Jahresbericht 10-K 2025 (Umsatz nach Quellen, FDA-Bescheid, Pipeline)", "url": "https://www.sec.gov/Archives/edgar/data/1590877/000119312526094013/rgnx-20251231.htm", "abgerufen": "2026-12-06" },
+    { "titel": "SEC EDGAR: Firmenseite REGENXBIO mit Pflichtmitteilungen", "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=RGNX&type=10-K", "abgerufen": "2026-12-06" }
+  ]
+}

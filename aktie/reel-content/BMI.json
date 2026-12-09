@@ -1,0 +1,49 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "BMI",
+  "stand": "2026-12-06",
+  "hook": "Wasserzähler, die per *Mobilfunk* selbst ihren Stand melden.",
+  "satz": "Ein US-Hersteller von Wasserzählern, Funkmodulen, Sensoren und Software, mit denen Versorger Verbrauch und Wasserqualität aus der Ferne sehen.",
+  "karte": "Smarte Wasserzähler",
+  "bausteine": [
+    { "icon": "drop", "name": "Wasserzähler" },
+    { "icon": "antenna", "name": "Funkmodule" },
+    { "icon": "cloud", "name": "Software" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "USA", "icon": "pin", "anteil": 90, "text": "Vor allem kommunale Wasserversorger. 825,9 Mio. $ Umsatz." },
+      { "name": "Europa", "icon": "globe", "anteil": 5, "text": "43,9 Mio. $ Umsatz." },
+      { "name": "Kanada", "icon": "globe", "anteil": 2, "text": "15,2 Mio. $ Umsatz." },
+      { "name": "Asien", "icon": "globe", "anteil": 2, "text": "14,3 Mio. $ Umsatz." },
+      { "name": "Übrige Welt", "icon": "dots", "anteil": 2, "text": "Naher Osten, Mexiko und weitere Länder, zusammen 17,3 Mio. $." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent vom Umsatz kommen von Wasserversorgern?",
+    "antwort": 89,
+    "einheit": "%",
+    "text": "816,1 von 916,7 Mio. $ Umsatz kamen 2025 aus dem Geschäft mit Wasserversorgern. Der Rest sind Durchflussmesser für die Industrie."
+  },
+  "staerken": [
+    { "icon": "loop", "titel": "Zähler müssen ersetzt werden", "kurz": "Neubau spielt kaum eine Rolle.", "text": "Der Großteil der Verkäufe stammt aus dem Austausch alter Zähler und dem Umstieg auf neue Technik. Wohnungsneubau hat laut Badger Meter nur geringen Einfluss." },
+    { "icon": "antenna", "titel": "Funk statt Ablesen", "kurz": "Kein eigenes Funknetz nötig.", "text": "Die ORION-Cellular-Module senden Zählerstände über das Mobilfunknetz. Versorger müssen dafür kein eigenes Funknetz bauen." },
+    { "icon": "users", "titel": "Breite Kundschaft", "kurz": "Kein Kunde über 10 %.", "text": "Kein einzelner Kunde brachte mehr als 10 % des Umsatzes. Software wie BEACON bindet Versorger zusätzlich." }
+  ],
+  "risiken": [
+    { "icon": "users", "titel": "Starke Wettbewerber", "kurz": "Xylem, Roper, Itron und andere.", "text": "Im Geschäft mit Versorgern konkurriert Badger Meter mit Sensus (Xylem), Neptune (Roper), Itron und weiteren Anbietern." },
+    { "icon": "factory", "titel": "Rohstoffe und Zulieferer", "kurz": "Messing, Kupfer, Elektronik.", "text": "Zähler brauchen Gussteile aus Messing und Elektronik. Für die meisten Messingteile gibt es jeweils nur einen Lieferanten." },
+    { "icon": "globe", "titel": "Zölle", "kurz": "Handelsschranken treffen Kosten.", "text": "Badger Meter fertigt auch in Mexiko. Zölle und andere Handelsschranken können laut Jahresbericht Umsatz und Kosten belasten." }
+  ],
+  "quiz": {
+    "frage": "Wie heißt die Cloud-Software, mit der Versorger Zählerdaten auswerten?",
+    "optionen": ["BEACON", "ORION", "SmartCover"],
+    "richtig": 0,
+    "text": "BEACON ist die Software als Dienst. ORION sind die Funkmodule, SmartCover ein 2025 gekauftes Geschäft."
+  },
+  "belege": [
+    { "titel": "Badger Meter: Jahresbericht 2025 (Form 10-K, Produktlinien, Regionen, Risiken)", "url": "https://www.sec.gov/Archives/edgar/data/9092/000119312526054739/bmi-20251231.htm", "abgerufen": "2026-12-06" },
+    { "titel": "SEC EDGAR: Badger Meter, Einreichungen", "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0000009092&type=10-K", "abgerufen": "2026-12-06" }
+  ]
+}

@@ -1,14 +1,14 @@
 {
-  "generated_at_utc": "2026-09-08T04:32:31.171Z",
+  "generated_at_utc": "2026-12-07T06:08:21.129Z",
   "versions": {
     "normalization_schema": "1.0.0",
-    "normalization_logic": "1.5.0",
-    "formula": "1.0.0",
+    "normalization_logic": "1.19.0",
+    "formula": "1.5.2",
     "provider_adapter": "sec-edgar-1.0.0",
-    "quality_rules": "1.0.0",
+    "quality_rules": "1.1.0",
     "metric_registry": {
       "schema_version": 1,
-      "mapping_version": "1.0.0"
+      "mapping_version": "1.10.0"
     }
   },
   "provider": "sec-edgar",
@@ -113,41 +113,41 @@
         {
           "gate": "PIT_NO_FUTURE_DATA_LEAK",
           "status": "PASS",
-          "reason": "all 4060 observations become available on or after their period end",
+          "reason": "all 7937 observations become available on or after their period end",
           "evidence": {
-            "observations_checked": 4060
+            "observations_checked": 7937
           }
         },
         {
           "gate": "PROVENANCE_COMPLETE",
           "status": "PASS",
-          "reason": "all 4060 observations carry concept, accession, form, filing date and availability",
+          "reason": "all 7937 observations carry concept, accession, form, filing date and availability",
           "evidence": {
-            "observations_checked": 4060
+            "observations_checked": 7937
           }
         },
         {
           "gate": "PERIOD_INTEGRITY",
           "status": "PASS",
-          "reason": "all 1044 quarterly observations span a single quarter",
+          "reason": "all 1922 quarterly observations span a single quarter",
           "evidence": {}
         },
         {
           "gate": "UNIT_INTEGRITY",
           "status": "PASS",
-          "reason": "all 4060 observations use a registry-allowed unit",
+          "reason": "all 7937 observations use a registry-allowed unit",
           "evidence": {}
         },
         {
           "gate": "NO_INVENTED_VALUES",
           "status": "PASS",
-          "reason": "all 81 evaluated metrics are either available or explicitly null with a reason code",
+          "reason": "all 120 evaluated metrics are either available or explicitly null with a reason code",
           "evidence": {}
         },
         {
           "gate": "DERIVED_SEPARATION",
           "status": "PASS",
-          "reason": "6 of 6 canonical metrics were computed here; each carries source VISION_UNIVERSE_DERIVED and a formula version, and the rest are reported facts passed through unchanged",
+          "reason": "7 of 7 canonical metrics were computed here; each carries source VISION_UNIVERSE_DERIVED and a formula version, and the rest are reported facts passed through unchanged",
           "evidence": {}
         }
       ],
@@ -183,41 +183,41 @@
         {
           "gate": "PIT_NO_FUTURE_DATA_LEAK",
           "status": "PASS",
-          "reason": "all 4535 observations become available on or after their period end",
+          "reason": "all 6368 observations become available on or after their period end",
           "evidence": {
-            "observations_checked": 4535
+            "observations_checked": 6368
           }
         },
         {
           "gate": "PROVENANCE_COMPLETE",
           "status": "PASS",
-          "reason": "all 4535 observations carry concept, accession, form, filing date and availability",
+          "reason": "all 6368 observations carry concept, accession, form, filing date and availability",
           "evidence": {
-            "observations_checked": 4535
+            "observations_checked": 6368
           }
         },
         {
           "gate": "PERIOD_INTEGRITY",
           "status": "PASS",
-          "reason": "all 960 quarterly observations span a single quarter",
+          "reason": "all 1213 quarterly observations span a single quarter",
           "evidence": {}
         },
         {
           "gate": "UNIT_INTEGRITY",
           "status": "PASS",
-          "reason": "all 4535 observations use a registry-allowed unit",
+          "reason": "all 6368 observations use a registry-allowed unit",
           "evidence": {}
         },
         {
           "gate": "NO_INVENTED_VALUES",
           "status": "PASS",
-          "reason": "all 81 evaluated metrics are either available or explicitly null with a reason code",
+          "reason": "all 120 evaluated metrics are either available or explicitly null with a reason code",
           "evidence": {}
         },
         {
           "gate": "DERIVED_SEPARATION",
           "status": "PASS",
-          "reason": "6 of 6 canonical metrics were computed here; each carries source VISION_UNIVERSE_DERIVED and a formula version, and the rest are reported facts passed through unchanged",
+          "reason": "7 of 7 canonical metrics were computed here; each carries source VISION_UNIVERSE_DERIVED and a formula version, and the rest are reported facts passed through unchanged",
           "evidence": {}
         }
       ],
@@ -253,41 +253,41 @@
         {
           "gate": "PIT_NO_FUTURE_DATA_LEAK",
           "status": "PASS",
-          "reason": "all 6286 observations become available on or after their period end",
+          "reason": "all 8918 observations become available on or after their period end",
           "evidence": {
-            "observations_checked": 6286
+            "observations_checked": 8918
           }
         },
         {
           "gate": "PROVENANCE_COMPLETE",
           "status": "PASS",
-          "reason": "all 6286 observations carry concept, accession, form, filing date and availability",
+          "reason": "all 8918 observations carry concept, accession, form, filing date and availability",
           "evidence": {
-            "observations_checked": 6286
+            "observations_checked": 8918
           }
         },
         {
           "gate": "PERIOD_INTEGRITY",
           "status": "PASS",
-          "reason": "all 2163 quarterly observations span a single quarter",
+          "reason": "all 2494 quarterly observations span a single quarter",
           "evidence": {}
         },
         {
           "gate": "UNIT_INTEGRITY",
           "status": "PASS",
-          "reason": "all 6286 observations use a registry-allowed unit",
+          "reason": "all 8918 observations use a registry-allowed unit",
           "evidence": {}
         },
         {
           "gate": "NO_INVENTED_VALUES",
           "status": "PASS",
-          "reason": "all 81 evaluated metrics are either available or explicitly null with a reason code",
+          "reason": "all 120 evaluated metrics are either available or explicitly null with a reason code",
           "evidence": {}
         },
         {
           "gate": "DERIVED_SEPARATION",
           "status": "PASS",
-          "reason": "6 of 6 canonical metrics were computed here; each carries source VISION_UNIVERSE_DERIVED and a formula version, and the rest are reported facts passed through unchanged",
+          "reason": "6 of 7 canonical metrics were computed here; each carries source VISION_UNIVERSE_DERIVED and a formula version, and the rest are reported facts passed through unchanged",
           "evidence": {}
         }
       ],
@@ -323,41 +323,41 @@
         {
           "gate": "PIT_NO_FUTURE_DATA_LEAK",
           "status": "PASS",
-          "reason": "all 6528 observations become available on or after their period end",
+          "reason": "all 9457 observations become available on or after their period end",
           "evidence": {
-            "observations_checked": 6528
+            "observations_checked": 9457
           }
         },
         {
           "gate": "PROVENANCE_COMPLETE",
           "status": "PASS",
-          "reason": "all 6528 observations carry concept, accession, form, filing date and availability",
+          "reason": "all 9457 observations carry concept, accession, form, filing date and availability",
           "evidence": {
-            "observations_checked": 6528
+            "observations_checked": 9457
           }
         },
         {
           "gate": "PERIOD_INTEGRITY",
           "status": "PASS",
-          "reason": "all 2332 quarterly observations span a single quarter",
+          "reason": "all 3026 quarterly observations span a single quarter",
           "evidence": {}
         },
         {
           "gate": "UNIT_INTEGRITY",
           "status": "PASS",
-          "reason": "all 6528 observations use a registry-allowed unit",
+          "reason": "all 9457 observations use a registry-allowed unit",
           "evidence": {}
         },
         {
           "gate": "NO_INVENTED_VALUES",
           "status": "PASS",
-          "reason": "all 81 evaluated metrics are either available or explicitly null with a reason code",
+          "reason": "all 120 evaluated metrics are either available or explicitly null with a reason code",
           "evidence": {}
         },
         {
           "gate": "DERIVED_SEPARATION",
           "status": "PASS",
-          "reason": "5 of 6 canonical metrics were computed here; each carries source VISION_UNIVERSE_DERIVED and a formula version, and the rest are reported facts passed through unchanged",
+          "reason": "7 of 7 canonical metrics were computed here; each carries source VISION_UNIVERSE_DERIVED and a formula version, and the rest are reported facts passed through unchanged",
           "evidence": {}
         }
       ],
@@ -393,41 +393,41 @@
         {
           "gate": "PIT_NO_FUTURE_DATA_LEAK",
           "status": "PASS",
-          "reason": "all 5976 observations become available on or after their period end",
+          "reason": "all 8620 observations become available on or after their period end",
           "evidence": {
-            "observations_checked": 5976
+            "observations_checked": 8620
           }
         },
         {
           "gate": "PROVENANCE_COMPLETE",
           "status": "PASS",
-          "reason": "all 5976 observations carry concept, accession, form, filing date and availability",
+          "reason": "all 8620 observations carry concept, accession, form, filing date and availability",
           "evidence": {
-            "observations_checked": 5976
+            "observations_checked": 8620
           }
         },
         {
           "gate": "PERIOD_INTEGRITY",
           "status": "PASS",
-          "reason": "all 2127 quarterly observations span a single quarter",
+          "reason": "all 2386 quarterly observations span a single quarter",
           "evidence": {}
         },
         {
           "gate": "UNIT_INTEGRITY",
           "status": "PASS",
-          "reason": "all 5976 observations use a registry-allowed unit",
+          "reason": "all 8620 observations use a registry-allowed unit",
           "evidence": {}
         },
         {
           "gate": "NO_INVENTED_VALUES",
           "status": "PASS",
-          "reason": "all 81 evaluated metrics are either available or explicitly null with a reason code",
+          "reason": "all 120 evaluated metrics are either available or explicitly null with a reason code",
           "evidence": {}
         },
         {
           "gate": "DERIVED_SEPARATION",
           "status": "PASS",
-          "reason": "6 of 6 canonical metrics were computed here; each carries source VISION_UNIVERSE_DERIVED and a formula version, and the rest are reported facts passed through unchanged",
+          "reason": "7 of 7 canonical metrics were computed here; each carries source VISION_UNIVERSE_DERIVED and a formula version, and the rest are reported facts passed through unchanged",
           "evidence": {}
         }
       ],
@@ -473,7 +473,7 @@
           "evidence": {
             "inHistoricalUniverse": false,
             "inCurrentUniverse": false,
-            "fundamentalRecords": 853,
+            "fundamentalRecords": 955,
             "universeSizeDuring": 0,
             "universeSizeAfter": 0
           }
@@ -481,9 +481,9 @@
         "GATE_C_AVAILABILITY": {
           "gate": "GATE_C_AVAILABILITY",
           "result": "PASSED",
-          "message": "853 Kennzahlen, alle mit Verfuegbarkeitszeitpunkt, keine nach dem Stichtag veroeffentlichte darunter.",
+          "message": "955 Kennzahlen, alle mit Verfuegbarkeitszeitpunkt, keine nach dem Stichtag veroeffentlichte darunter.",
           "evidence": {
-            "total": 853,
+            "total": 955,
             "withoutTimestamp": 0,
             "availableAfterAsOf": 0,
             "timestampNotAfterPeriodEnd": 0,
@@ -504,14 +504,14 @@
         "GATE_A_RESTATEMENT": {
           "gate": "GATE_A_RESTATEMENT",
           "result": "PASSED",
-          "message": "Der fruehe Stichtag liefert die Erstmeldung (3973.010673), der spaete die Korrektur (4104.933895). Die Korrektur wirkt nicht rueckwaerts.",
+          "message": "Der fruehe Stichtag liefert die Erstmeldung (2031989), der spaete die Korrektur (2119673). Die Korrektur wirkt nicht rueckwaerts.",
           "evidence": {
-            "beforeValue": 3973.010673,
-            "afterValue": 4104.933895,
+            "beforeValue": 2031989,
+            "afterValue": 2119673,
             "beforeStatus": "original",
             "afterStatus": "restated",
             "beforeAvailableAt": "2010-02-24",
-            "afterAvailableAt": "2010-05-10"
+            "afterAvailableAt": "2010-08-06"
           }
         },
         "GATE_B_DELISTING": {
@@ -521,7 +521,7 @@
           "evidence": {
             "inHistoricalUniverse": false,
             "inCurrentUniverse": false,
-            "fundamentalRecords": 449,
+            "fundamentalRecords": 439,
             "universeSizeDuring": 0,
             "universeSizeAfter": 0
           }
@@ -529,9 +529,9 @@
         "GATE_C_AVAILABILITY": {
           "gate": "GATE_C_AVAILABILITY",
           "result": "PASSED",
-          "message": "449 Kennzahlen, alle mit Verfuegbarkeitszeitpunkt, keine nach dem Stichtag veroeffentlichte darunter.",
+          "message": "439 Kennzahlen, alle mit Verfuegbarkeitszeitpunkt, keine nach dem Stichtag veroeffentlichte darunter.",
           "evidence": {
-            "total": 449,
+            "total": 439,
             "withoutTimestamp": 0,
             "availableAfterAsOf": 0,
             "timestampNotAfterPeriodEnd": 0,
@@ -569,7 +569,7 @@
           "evidence": {
             "inHistoricalUniverse": false,
             "inCurrentUniverse": false,
-            "fundamentalRecords": 925,
+            "fundamentalRecords": 954,
             "universeSizeDuring": 0,
             "universeSizeAfter": 0
           }
@@ -577,9 +577,9 @@
         "GATE_C_AVAILABILITY": {
           "gate": "GATE_C_AVAILABILITY",
           "result": "PASSED",
-          "message": "925 Kennzahlen, alle mit Verfuegbarkeitszeitpunkt, keine nach dem Stichtag veroeffentlichte darunter.",
+          "message": "954 Kennzahlen, alle mit Verfuegbarkeitszeitpunkt, keine nach dem Stichtag veroeffentlichte darunter.",
           "evidence": {
-            "total": 925,
+            "total": 954,
             "withoutTimestamp": 0,
             "availableAfterAsOf": 0,
             "timestampNotAfterPeriodEnd": 0,
@@ -617,7 +617,7 @@
           "evidence": {
             "inHistoricalUniverse": false,
             "inCurrentUniverse": false,
-            "fundamentalRecords": 767,
+            "fundamentalRecords": 900,
             "universeSizeDuring": 0,
             "universeSizeAfter": 0
           }
@@ -625,9 +625,9 @@
         "GATE_C_AVAILABILITY": {
           "gate": "GATE_C_AVAILABILITY",
           "result": "PASSED",
-          "message": "767 Kennzahlen, alle mit Verfuegbarkeitszeitpunkt, keine nach dem Stichtag veroeffentlichte darunter.",
+          "message": "900 Kennzahlen, alle mit Verfuegbarkeitszeitpunkt, keine nach dem Stichtag veroeffentlichte darunter.",
           "evidence": {
-            "total": 767,
+            "total": 900,
             "withoutTimestamp": 0,
             "availableAfterAsOf": 0,
             "timestampNotAfterPeriodEnd": 0,
@@ -648,14 +648,14 @@
         "GATE_A_RESTATEMENT": {
           "gate": "GATE_A_RESTATEMENT",
           "result": "PASSED",
-          "message": "Der fruehe Stichtag liefert die Erstmeldung (8019), der spaete die Korrektur (4747.283776). Die Korrektur wirkt nicht rueckwaerts.",
+          "message": "Der fruehe Stichtag liefert die Erstmeldung (4721.273113), der spaete die Korrektur (4698.053742). Die Korrektur wirkt nicht rueckwaerts.",
           "evidence": {
-            "beforeValue": 8019,
-            "afterValue": 4747.283776,
+            "beforeValue": 4721.273113,
+            "afterValue": 4698.053742,
             "beforeStatus": "original",
             "afterStatus": "restated",
-            "beforeAvailableAt": "2009-08-05",
-            "afterAvailableAt": "2009-11-05"
+            "beforeAvailableAt": "2010-02-26",
+            "afterAvailableAt": "2010-05-06"
           }
         },
         "GATE_B_DELISTING": {
@@ -665,7 +665,7 @@
           "evidence": {
             "inHistoricalUniverse": false,
             "inCurrentUniverse": false,
-            "fundamentalRecords": 642,
+            "fundamentalRecords": 799,
             "universeSizeDuring": 0,
             "universeSizeAfter": 0
           }
@@ -673,9 +673,9 @@
         "GATE_C_AVAILABILITY": {
           "gate": "GATE_C_AVAILABILITY",
           "result": "PASSED",
-          "message": "642 Kennzahlen, alle mit Verfuegbarkeitszeitpunkt, keine nach dem Stichtag veroeffentlichte darunter.",
+          "message": "799 Kennzahlen, alle mit Verfuegbarkeitszeitpunkt, keine nach dem Stichtag veroeffentlichte darunter.",
           "evidence": {
-            "total": 642,
+            "total": 799,
             "withoutTimestamp": 0,
             "availableAfterAsOf": 0,
             "timestampNotAfterPeriodEnd": 0,

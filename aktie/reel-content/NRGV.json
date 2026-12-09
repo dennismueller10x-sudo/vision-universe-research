@@ -1,0 +1,47 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "NRGV",
+  "stand": "2026-12-06",
+  "hook": "Bekannt durch *Schwerkraft*-Speicher, heute vor allem Batteriespeicher.",
+  "satz": "Ein US-Unternehmen, das große Stromspeicher für Netzbetreiber baut und zunehmend eigene Speicheranlagen betreibt.",
+  "karte": "Stromspeicher für das Netz",
+  "bausteine": [
+    { "icon": "bolt", "name": "Batterien" },
+    { "icon": "up", "name": "Schwerkraft" },
+    { "icon": "code", "name": "Steuersoftware" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Australien", "icon": "globe", "anteil": 61, "text": "Speicherprojekte für Kunden in Australien. 124,3 Mio. $ Umsatz, 2024 waren es knapp 1 Mio. $." },
+      { "name": "USA", "icon": "pin", "anteil": 36, "text": "Projekte, Lizenzen und erste eigene Anlagen in den USA. 74,2 Mio. $ Umsatz." },
+      { "name": "Übrige Länder", "icon": "dots", "anteil": 3, "text": "Kleinere Umsätze in weiteren Ländern, zusammen 5,2 Mio. $." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent des Umsatzes 2025 kamen vom größten Kunden?",
+    "antwort": 56,
+    "einheit": "%",
+    "text": "Der größte Kunde brachte 2025 allein 56 % des Umsatzes, der zweitgrößte 32 %. Zusammen also 88 %."
+  },
+  "staerken": [
+    { "icon": "up", "titel": "Starkes Umsatzwachstum", "kurz": "Von 46 auf 204 Mio. $.", "text": "Der Umsatz stieg 2025 auf 203,7 Mio. $ nach 46,2 Mio. $ im Jahr davor, vor allem durch große Projekte in Australien." },
+    { "icon": "cal", "titel": "Lange Verträge", "kurz": "14 Jahre Abnahme in Australien.", "text": "Der Speicher Stoney Creek in New South Wales (1,0 GWh) hat einen 14-jährigen Vertrag mit AEMO Services, gestützt vom Infrastrukturplan des Bundesstaats." },
+    { "icon": "gear", "titel": "Mehrere Technologien", "kurz": "Batterie, Schwerkraft, Wasserstoff.", "text": "Energy Vault bietet Batterie-, Schwerkraft- und Wasserstoffspeicher an, gesteuert von eigener Software, die mit allen Systemen arbeitet." }
+  ],
+  "risiken": [
+    { "icon": "down", "titel": "Noch Verluste", "kurz": "103,6 Mio. $ Verlust 2025.", "text": "Trotz Umsatzsprung lag der Nettoverlust 2025 bei 103,6 Mio. $. Laut Bericht kann für Wachstum weiteres Kapital nötig sein." },
+    { "icon": "users", "titel": "Wenige große Kunden", "kurz": "Zwei Kunden, 88 % Umsatz.", "text": "Zwei Kunden standen 2025 für 56 % und 32 % des Umsatzes. Verzögert sich ein Großprojekt, fehlt schnell ein großer Teil." },
+    { "icon": "bank", "titel": "Teurer Umbau", "kurz": "Eigene Anlagen binden Kapital.", "text": "Seit 2024 baut Energy Vault eigene Speicher und betreibt sie. Das braucht viel Geld vorab, Erlöse kommen erst über viele Jahre." }
+  ],
+  "quiz": {
+    "frage": "Woher kam 2025 der größte Teil des Umsatzes?",
+    "optionen": ["USA", "Australien", "Europa"],
+    "richtig": 1,
+    "text": "61 % des Umsatzes kamen 2025 von Kunden in Australien, 36 % aus den USA."
+  },
+  "belege": [
+    { "titel": "Energy Vault Holdings: Jahresbericht 2025 (Form 10-K, Umsatz nach Regionen, Kunden, Risiken)", "url": "https://www.sec.gov/Archives/edgar/data/1828536/000182853626000022/nrgv-20251231.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Energy Vault Reports Q4 and Full Year 2025 Financial Results (Mitteilung, Form 8-K)", "url": "https://www.sec.gov/Archives/edgar/data/1828536/000182853626000019/ex991_evpressreleasex2025q4.htm", "abgerufen": "2026-12-06" }
+  ]
+}

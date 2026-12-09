@@ -1,0 +1,49 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "FLEX",
+  "stand": "2026-12-06",
+  "hook": "Baut Geräte für bekannte Marken, aber *nie* unter eigenem Namen.",
+  "satz": "Flex fertigt im Auftrag anderer Firmen Elektronik, von Medizingeräten und Autoteilen bis zu Strom- und Kühltechnik für Rechenzentren.",
+  "karte": "Auftragsfertiger für Elektronik",
+  "bausteine": [
+    { "icon": "factory", "name": "Fertigung" },
+    { "icon": "truck", "name": "Lieferketten" },
+    { "icon": "bolt", "name": "Stromtechnik" }
+  ],
+  "segmente": {
+    "gj": 2026,
+    "einheit": "Mrd. $",
+    "items": [
+      { "name": "Technik & Konsum", "icon": "phone", "umsatz": 11.11, "gewinn": 0.6, "text": "Sparte ITS: Geräte für Kommunikation und Alltag. 11,11 Mrd. $ Umsatz, 0,60 Mrd. $ bereinigter operativer Gewinn." },
+      { "name": "Regulierte Fertigung", "icon": "health", "umsatz": 10.19, "gewinn": 0.61, "text": "Sparte RMS: Medizintechnik, Auto und Industrie. 10,19 Mrd. $ Umsatz, 0,61 Mrd. $ bereinigter operativer Gewinn." },
+      { "name": "Cloud & Strom", "icon": "cloud", "umsatz": 6.61, "gewinn": 0.61, "text": "Sparte CPI: Technik für Rechenzentren. 6,61 Mrd. $ Umsatz, 0,61 Mrd. $ bereinigter operativer Gewinn." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Cloud & Strom bringt 24 % vom Umsatz. Wie viel vom Gewinn der drei Sparten?",
+    "antwort": 34,
+    "einheit": "%",
+    "text": "610 von 1.817 Mio. $ bereinigtem Spartengewinn kamen im Geschäftsjahr 2026 aus Cloud & Strom, rund 34 %."
+  },
+  "staerken": [
+    { "icon": "cloud", "titel": "Rechenzentren als Wachstum", "kurz": "Plus 38 % in einem Jahr.", "text": "Der Umsatz der Sparte Cloud & Strom stieg im Geschäftsjahr 2026 von 4,80 auf 6,61 Mrd. $. Sie liefert Strom- und Kühltechnik für Rechenzentren." },
+    { "icon": "pct", "titel": "Höhere Marge im Stromgeschäft", "kurz": "9,2 % statt 5 bis 6 %.", "text": "Cloud & Strom kam auf 9,2 % bereinigte operative Marge. Die beiden anderen Sparten lagen bei 5,4 % und 6,0 %." },
+    { "icon": "globe", "titel": "Viele Branchen", "kurz": "Medizin, Auto, Industrie, Cloud.", "text": "Flex fertigt für Kunden aus sehr verschiedenen Branchen. Schwächelt eine davon, laufen die anderen Aufträge weiter." }
+  ],
+  "risiken": [
+    { "icon": "pct", "titel": "Dünne Marge", "kurz": "Knapp 5 $ je 100 $ Umsatz.", "text": "Von 27,9 Mrd. $ Umsatz blieben im Geschäftsjahr 2026 nach den üblichen Rechnungsregeln 1,37 Mrd. $ operativer Gewinn, also 4,9 %." },
+    { "icon": "box", "titel": "Geplante Abspaltung", "kurz": "Cloud & Strom soll eigenständig werden.", "text": "Flex will die Sparte Cloud & Strom als eigene börsennotierte Firma abspalten. Laut Flex ist offen, ob und wann das gelingt. Flex verlöre seine Sparte mit der höchsten Marge." },
+    { "icon": "users", "titel": "Abhängig von Auftraggebern", "kurz": "Kunden können Aufträge abziehen.", "text": "Als Auftragsfertiger hat Flex keine eigenen Marken. Verlagert ein großer Kunde seine Fertigung, fällt der Umsatz mit ihm weg." }
+  ],
+  "quiz": {
+    "frage": "Welche Sparte von Flex hat die höchste Marge?",
+    "optionen": ["Technik & Konsum", "Regulierte Fertigung", "Cloud & Strom"],
+    "richtig": 2,
+    "text": "Cloud & Strom kam im Geschäftsjahr 2026 auf 9,2 % bereinigte operative Marge."
+  },
+  "belege": [
+    { "titel": "Flex: Finanztabellen zum vierten Quartal und Geschäftsjahr 2026 (Sparten, PDF)", "url": "https://s202.q4cdn.com/732614612/files/doc_earnings/2026/q4/generic/Flex_Web-Financials_FY26Q4.pdf", "abgerufen": "2026-12-06" },
+    { "titel": "Flex Reports Fourth Quarter and Fiscal 2026 Results (Pressemitteilung, PDF)", "url": "https://s202.q4cdn.com/732614612/files/doc_earnings/2026/q4/earnings-result/FLEX_PR_26Q4.pdf", "abgerufen": "2026-12-06" },
+    { "titel": "Flex: Jahresbericht Form 10-K für das Geschäftsjahr bis 31.03.2026 (PDF)", "url": "https://s202.q4cdn.com/732614612/files/doc_financials/2026/ar/FLEX-2026-Form-10-K-FYE-3-31-2026-for-Web-bookmarked.pdf", "abgerufen": "2026-12-06" }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "ED",
+  "stand": "2026-12-06",
+  "hook": "Diese Firma heizt Manhattan mit *Dampf* aus der Straße.",
+  "satz": "Der Versorger von New York City: Strom für rund 3,8 Millionen Kunden, dazu Erdgas und das größte Dampfnetz der USA.",
+  "karte": "Strom, Gas und Dampf für New York",
+  "bausteine": [
+    { "icon": "bolt", "name": "Strom" },
+    { "icon": "drop", "name": "Erdgas" },
+    { "icon": "cloud", "name": "Dampf" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Strom", "icon": "bolt", "anteil": 75, "text": "Stromlieferung in New York City und Umgebung: 12,60 Mrd. $ von 16,92 Mrd. $ Umsatz laut Ergebnisbericht." },
+      { "name": "Erdgas", "icon": "drop", "anteil": 21, "text": "Gas zum Heizen und Kochen für rund 1,1 Millionen Kunden: 3,61 Mrd. $." },
+      { "name": "Dampf", "icon": "cloud", "anteil": 4, "text": "Dampf aus Rohren unter der Straße heizt und kühlt Gebäude in Manhattan: 0,70 Mrd. $." }
+    ]
+  },
+  "staerken": [
+    { "icon": "lock", "titel": "Monopol in New York City", "kurz": "Kein zweites Netz in der Stadt.", "text": "Con Edison betreibt die Leitungen in einer der am dichtesten bebauten Städte der Welt. Ein zweites Netz daneben zu bauen ist praktisch ausgeschlossen. Die Tarife genehmigt die Aufsicht." },
+    { "icon": "scale", "titel": "Umsatz unabhängig vom Verbrauch", "kurz": "Mildes Wetter trifft kaum.", "text": "Die Tarifpläne in New York gleichen aus, wenn Kunden mehr oder weniger verbrauchen als geplant. Der Erlös hängt deshalb kaum davon ab, wie heiß der Sommer oder kalt der Winter war." },
+    { "icon": "cal", "titel": "Tarifplan für drei Jahre", "kurz": "Im Januar 2026 genehmigt.", "text": "Die Aufsicht des Bundesstaats New York hat im Januar 2026 neue Strom- und Gastarife für 2026 bis 2028 genehmigt. Das gibt Planbarkeit für Erlöse und Investitionen in diesen Jahren." }
+  ],
+  "risiken": [
+    { "icon": "pin", "titel": "Alles hängt an einer Aufsicht", "kurz": "Ein Staat, eine Behörde.", "text": "Fast das ganze Geschäft liegt im Bundesstaat New York. Entscheidet die dortige Aufsicht ungünstig oder wächst der politische Druck wegen hoher Rechnungen, trifft das den ganzen Konzern." },
+    { "icon": "gear", "titel": "Hohe Investitionen", "kurz": "6,6 Mrd. $ allein für 2026 geplant.", "text": "Für 2026 plant Con Edison 6,6 Mrd. $ Investitionen, für 2027 weitere 6,8 Mrd. $. Dafür sind neue Schulden und neue Aktien vorgesehen, 2026 bis zu 1,1 Mrd. $ an neuen Aktien." },
+    { "icon": "drop", "titel": "Erdgas unter Klimadruck", "kurz": "New York will weg vom Gas.", "text": "Der Bundesstaat New York will den Ausstoß von Treibhausgasen deutlich senken. Für das Gasgeschäft, rund ein Fünftel des Umsatzes, ist offen, wie stark es langfristig schrumpft." }
+  ],
+  "quiz": {
+    "frage": "Was verkauft Con Edison außer Strom und Erdgas?",
+    "optionen": ["Trinkwasser", "Dampf", "Heizöl"],
+    "richtig": 1,
+    "text": "Das Dampfnetz in Manhattan ist das größte der USA und brachte 2025 rund 0,70 Mrd. $ Umsatz."
+  },
+  "belege": [
+    { "titel": "Con Edison Reports 2025 Earnings (Mitteilung vom 19.02.2026, Umsatz nach Strom, Gas, Dampf)", "url": "https://www.prnewswire.com/news-releases/con-edison-reports-2025-earnings-302693112.html", "abgerufen": "2026-12-06" },
+    { "titel": "Consolidated Edison: Form 10-K für 2025 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1047862/000104786226000031/ed-20251231.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Consolidated Edison: Form 10-Q drittes Quartal 2025 (Kundenzahlen, Dampfnetz)", "url": "https://www.sec.gov/Archives/edgar/data/1047862/000104786225000138/ed-20250930.htm", "abgerufen": "2026-12-06" }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "FTAI",
+  "stand": "2026-12-06",
+  "hook": "Aus alten *Triebwerken* wird hier ein Milliardengeschäft.",
+  "satz": "FTAI Aviation überholt gebrauchte Flugzeugtriebwerke, verkauft und tauscht sie an Fluglinien und vermietet Triebwerke und Flugzeuge.",
+  "karte": "Werkstatt für Triebwerke",
+  "bausteine": [
+    { "icon": "gear", "name": "Überholung" },
+    { "icon": "loop", "name": "Tausch" },
+    { "icon": "plane", "name": "Vermietung" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Triebwerke und Module", "icon": "gear", "anteil": 64, "text": "Verkauf überholter Triebwerke, Module und Teile. 1.600 Mio. $ Umsatz im Jahr 2025." },
+      { "name": "Wartungsvertrag (MRE)", "icon": "loop", "anteil": 13, "text": "Erlöse aus einem Vertrag über Wartung, Reparatur und Tausch von Triebwerken. 336 Mio. $." },
+      { "name": "Mieteinnahmen", "icon": "plane", "anteil": 9, "text": "Fluglinien mieten Triebwerke und Flugzeuge. 235 Mio. $ im Jahr 2025." },
+      { "name": "Wartungserlöse", "icon": "clock", "anteil": 9, "text": "Mieter zahlen zusätzlich für die Abnutzung der gemieteten Technik. 218 Mio. $." },
+      { "name": "Verkäufe und Sonstiges", "icon": "dots", "anteil": 5, "text": "Verkauf von Flugzeugen und Triebwerken aus dem Mietbestand, dazu Sonstiges. 117 Mio. $." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent vom Umsatz bringt der Verkauf überholter Triebwerke und Teile?",
+    "antwort": 64,
+    "einheit": "%",
+    "text": "1.600 von 2.507 Mio. $ Umsatz kamen 2025 aus der Sparte Aerospace Products. 2024 waren es 1.080 Mio. $."
+  },
+  "staerken": [
+    { "icon": "loop", "titel": "Tausch statt Werkstatt", "kurz": "Altes Triebwerk raus, überholtes rein.", "text": "Fluglinien bekommen ein überholtes Triebwerk oder Modul im Tausch und müssen nicht monatelang auf einen Werkstatttermin warten." },
+    { "icon": "up", "titel": "Stark wachsende Sparte", "kurz": "Aerospace Products legt kräftig zu.", "text": "Das bereinigte operative Ergebnis der Sparte Aerospace Products stieg 2025 um 76 % auf 671,3 Mio. $." },
+    { "icon": "plane", "titel": "Eigener Bestand", "kurz": "Triebwerke für Miete und Teile.", "text": "FTAI besitzt selbst Triebwerke und Flugzeuge. Sie bringen Miete und liefern zugleich Material für die Überholung." }
+  ],
+  "risiken": [
+    { "icon": "key", "titel": "Wenige Triebwerkstypen", "kurz": "Vor allem ältere Baureihen.", "text": "Das Geschäft hängt an verbreiteten, aber älteren Triebwerken wie dem CFM56. Werden diese Flugzeuge schneller ausgemustert, sinkt die Nachfrage." },
+    { "icon": "box", "titel": "Teile und Zulassungen", "kurz": "Ohne Ersatzteile keine Überholung.", "text": "Für die Überholung braucht FTAI zugelassene Ersatzteile und Genehmigungen der Luftfahrtbehörden. Engpässe oder Auflagen bremsen die Werkstätten." },
+    { "icon": "down", "titel": "Zyklische Luftfahrt", "kurz": "Fluglinien sparen in Krisen.", "text": "Fliegen weniger Menschen, verschieben Fluglinien Wartung und geben gemietete Technik zurück. Das trifft Umsatz und Mieten." }
+  ],
+  "quiz": {
+    "frage": "Was ist das größte Geschäft von FTAI Aviation?",
+    "optionen": ["Flugtickets anbieten", "Triebwerke überholen", "Flughäfen betreiben"],
+    "richtig": 1,
+    "text": "Überholte Triebwerke, Module und Teile brachten 2025 rund 64 % des Umsatzes."
+  },
+  "belege": [
+    { "titel": "FTAI Aviation Ltd. Reports Fourth Quarter and Full Year 2025 Results (Pressemitteilung)", "url": "https://www.stocktitan.net/news/FTAI/ftai-aviation-ltd-reports-fourth-quarter-and-full-year-2025-results-fed4jye5rro6.html", "abgerufen": "2026-12-06" },
+    { "titel": "FTAI Aviation: Pressemitteilung zum Gesamtjahr 2025 (Investor Relations)", "url": "https://ftandi.gcs-web.com/node/12671", "abgerufen": "2026-12-06" }
+  ]
+}

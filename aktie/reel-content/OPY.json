@@ -1,0 +1,59 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "OPY",
+  "stand": "2026-12-06",
+  "hook": "Ein Wertpapierhaus, dessen Wurzeln bis ins Jahr *1881* zurückreichen.",
+  "satz": "Ein New Yorker Wertpapierhaus mit Vermögensberatung für wohlhabende Kunden und Investmentbanking für mittelgroße Unternehmen.",
+  "karte": "Vermögensberater und Investmentbank",
+  "bausteine": [
+    { "icon": "users", "name": "Beratung" },
+    { "icon": "bank", "name": "Investmentbank" },
+    { "icon": "chart", "name": "Handel" }
+  ],
+  "segmente": {
+    "gj": 2025,
+    "einheit": "Mio. $",
+    "items": [
+      { "name": "Wealth Management", "icon": "users", "umsatz": 1035.4, "gewinn": 292.1, "text": "Berater betreuen Privatkunden und Familien. 1.035,4 Mio. $ Umsatz, 292,1 Mio. $ Gewinn vor Steuern." },
+      { "name": "Capital Markets", "icon": "bank", "umsatz": 591.3, "gewinn": 56.2, "text": "Börsengänge, Firmenübernahmen, Handel und Research. 591,3 Mio. $ Umsatz, 56,2 Mio. $ Gewinn vor Steuern." },
+      { "name": "Konzern/Sonstiges", "icon": "dots", "umsatz": 11.4, "gewinn": -137.0, "text": "Zentrale Kosten, die keiner Sparte zugeordnet werden. 11,4 Mio. $ Umsatz, 137,0 Mio. $ Verlust vor Steuern." }
+    ]
+  },
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Beratungsgebühren", "icon": "wallet", "anteil": 34, "text": "Kunden zahlen laufende Gebühren für die Verwaltung ihres Vermögens." },
+      { "name": "Provisionen", "icon": "chart", "anteil": 26, "text": "Gebühren für Kauf- und Verkaufsaufträge von Privat- und Großkunden." },
+      { "name": "Investmentbanking", "icon": "bank", "anteil": 16, "text": "Honorare für Börsengänge, Anleihen und Beratung bei Firmenkäufen." },
+      { "name": "Zinsen", "icon": "pct", "anteil": 9, "text": "Zinsen etwa aus Wertpapierkrediten an Kunden." },
+      { "name": "Einlagen-Sweep", "icon": "coin", "anteil": 7, "text": "Vergütung von Partnerbanken für geparktes Kundengeld." },
+      { "name": "Sonstiges", "icon": "dots", "anteil": 7, "text": "Eigenhandel, Fonds- und Versicherungsvertrieb und Übriges." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Oppenheimer hatte Ende 2025 knapp 2.950 Beschäftigte. Wie viel Prozent davon sind Finanzberater?",
+    "antwort": 31,
+    "einheit": "%",
+    "text": "924 von 2.947 Beschäftigten waren Ende 2025 Finanzberater, verteilt auf 88 Niederlassungen in den USA."
+  },
+  "staerken": [
+    { "icon": "users", "titel": "Großes Beraternetz", "kurz": "924 Berater in 88 Büros.", "text": "Die Berater betreuen wohlhabende Privatkunden, Familien und Unternehmer in den ganzen USA und bringen die Vermögen ins Haus." },
+    { "icon": "loop", "titel": "Laufende Gebühren", "kurz": "Ein Drittel kommt aus Beratung.", "text": "555,4 Mio. $ Beratungsgebühren fielen 2025 an. Sie hängen vom verwalteten Vermögen ab und kommen Jahr für Jahr wieder." },
+    { "icon": "up", "titel": "Investmentbank im Aufwind", "kurz": "Sparte wuchs 2025 um 32 %.", "text": "Capital Markets steigerte den Umsatz 2025 um 32,1 % auf 591,3 Mio. $, getragen von mehr Emissionen und Firmenübernahmen." }
+  ],
+  "risiken": [
+    { "icon": "down", "titel": "Abhängig von den Börsen", "kurz": "Schwache Märkte, weniger Umsatz.", "text": "Fallen die Kurse, sinken verwaltete Vermögen, Gebühren und Handelsaufträge. Auch Börsengänge und Übernahmen werden dann seltener." },
+    { "icon": "pct", "titel": "Zinsen und Einlagen", "kurz": "Sweep-Erträge sind gesunken.", "text": "2025 brachte das geparkte Kundengeld wegen geringerer Bestände weniger ein. Sinkende Zinsen drücken diese Einnahmen zusätzlich." },
+    { "icon": "scale", "titel": "Strenge Regeln", "kurz": "Aufsicht und Kundenklagen.", "text": "Als Broker unterliegt Oppenheimer der SEC und weiteren Aufsehern. Neue Regeln, Bußgelder oder Schiedsverfahren mit Kunden können Geld kosten." }
+  ],
+  "quiz": {
+    "frage": "Welche Sparte bringt Oppenheimer den meisten Umsatz?",
+    "optionen": ["Capital Markets", "Wealth Management", "Konzern/Sonstiges"],
+    "richtig": 1,
+    "text": "Wealth Management brachte 2025 rund 63 % des Umsatzes und den größten Teil des Gewinns."
+  },
+  "belege": [
+    { "titel": "Oppenheimer Holdings: Jahresbericht 2025 (Form 10-K, Sparten und Umsatzaufteilung)", "url": "https://www.sec.gov/Archives/edgar/data/791963/000162828026012313/opy-20251231.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Oppenheimer Holdings: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung)", "url": "https://www.sec.gov/Archives/edgar/data/791963/000162828026004298/ex991-20258xkq4pressrelease.htm", "abgerufen": "2026-12-06" }
+  ]
+}

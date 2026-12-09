@@ -1,0 +1,48 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "AMTB",
+  "stand": "2026-12-06",
+  "hook": "Ein Viertel der Einlagen dieser Florida-Bank stammt aus *Venezuela*.",
+  "satz": "Eine Regionalbank aus Coral Gables mit 23 Filialen in Südflorida und Tampa, die Konten, Kredite und Vermögensverwaltung anbietet.",
+  "karte": "Regionalbank aus Südflorida",
+  "bausteine": [
+    { "icon": "bank", "name": "Einlagen" },
+    { "icon": "building", "name": "Kredite" },
+    { "icon": "wallet", "name": "Vermögen" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Zinsüberschuss", "icon": "pct", "anteil": 82, "text": "Zinsen aus Krediten und Wertpapieren minus Zinsen auf Einlagen: 360,7 Mio. $." },
+      { "name": "Kontogebühren", "icon": "coin", "anteil": 5, "text": "Gebühren für Konten und Bankdienste: 20,1 Mio. $." },
+      { "name": "Vermögensverwaltung", "icon": "wallet", "anteil": 5, "text": "Wertpapierhandel, Beratung und Treuhanddienste: 20,0 Mio. $." },
+      { "name": "Sonstiges", "icon": "dots", "anteil": 9, "text": "Unter anderem Lebensversicherungen der Bank, Zinsgeschäfte mit Kunden und Kartengebühren: netto 38,5 Mio. $." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent der Kredite sind Immobilienkredite?",
+    "antwort": 72,
+    "einheit": "%",
+    "text": "4,77 von 6,61 Mrd. $ Krediten waren Ende 2025 Immobilienkredite, von Gewerbebauten bis Eigenheimen."
+  },
+  "staerken": [
+    { "icon": "pin", "titel": "Wachstumsregion", "kurz": "Filialen in Miami bis Tampa.", "text": "21 Filialen liegen in Miami-Dade, Broward und Palm Beach. 2025 kamen neue Standorte in West Palm Beach, Miami Beach und Tampa dazu." },
+    { "icon": "up", "titel": "Mehr Zinsüberschuss", "kurz": "Plus 10,7 % im Jahr 2025.", "text": "Der Zinsüberschuss stieg 2025 von 326,0 auf 360,7 Mio. $, nach einem Verlustjahr 2024 lag der Nettogewinn bei 52,4 Mio. $." },
+    { "icon": "wallet", "titel": "Vermögensverwaltung", "kurz": "3,3 Mrd. $ verwaltetes Vermögen.", "text": "Über die Tochter Amerant Investments verwaltet und verwahrt die Bank 3,3 Mrd. $ für Kunden und erzielt damit Gebühren." }
+  ],
+  "risiken": [
+    { "icon": "building", "titel": "Immobilienlastig", "kurz": "72 % der Kredite für Immobilien.", "text": "Ein großer Teil der Kredite ist durch Immobilien gesichert. Fallen Preise oder Mieten in Florida, können die Ausfälle steigen." },
+    { "icon": "down", "titel": "Kreditvorsorge", "kurz": "42,6 Mio. $ Vorsorge 2025.", "text": "2025 legte die Bank 42,6 Mio. $ für mögliche Kreditausfälle zurück, 2024 waren es 60,5 Mio. $." },
+    { "icon": "globe", "titel": "Kunden in Venezuela", "kurz": "25 % der Einlagen, rund 1,9 Mrd. $.", "text": "Viele dieser Kunden leben von ihren Dollar-Guthaben. Bleibt die Lage in Venezuela schwierig, können diese Einlagen schrumpfen." }
+  ],
+  "quiz": {
+    "frage": "Wo hat Amerant seinen Hauptsitz?",
+    "optionen": ["Coral Gables, Florida", "Houston, Texas", "Caracas, Venezuela"],
+    "richtig": 0,
+    "text": "Amerant sitzt in Coral Gables bei Miami. Das Geschäft in Houston wurde 2024 verkauft."
+  },
+  "belege": [
+    { "titel": "Amerant Bancorp: Jahresbericht Form 10-K für 2025 (Filialen, Erträge, Kredite)", "url": "https://www.sec.gov/Archives/edgar/data/1734342/000173434226000017/amtb-20251231.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Amerant: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung)", "url": "https://www.sec.gov/Archives/edgar/data/1734342/000173434226000008/amerant4q25earningsrelease.htm", "abgerufen": "2026-12-06" }
+  ]
+}

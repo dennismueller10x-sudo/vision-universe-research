@@ -1,0 +1,47 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "NGS",
+  "stand": "2026-12-06",
+  "hook": "95 % vom Umsatz kommen aus der *Miete* von Gaskompressoren.",
+  "satz": "Natural Gas Services Group vermietet, installiert und wartet Kompressoren, die Öl- und Gasproduzenten auf ihren Feldern in den USA einsetzen.",
+  "karte": "Kompressoren zur Miete",
+  "bausteine": [
+    { "icon": "gear", "name": "Kompressoren" },
+    { "icon": "key", "name": "Vermietung" },
+    { "icon": "clock", "name": "Wartung" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Vermietung", "icon": "key", "anteil": 95, "text": "Kompressoren gegen Monatsmiete. 164,3 Mio. $ Umsatz, bereinigte Bruttomarge 60,6 %." },
+      { "name": "Verkauf", "icon": "dollar", "anteil": 2, "text": "Verkauf von Kompressoren und Teilen. 4,0 Mio. $ Umsatz 2025." },
+      { "name": "Service", "icon": "gear", "anteil": 2, "text": "Wartung und Reparatur für Anlagen von Kunden. 4,0 Mio. $ Umsatz 2025." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent des Umsatzes bringen die zwei größten Kunden zusammen?",
+    "antwort": 59,
+    "einheit": "%",
+    "text": "Occidental (Oxy) und Devon Energy brachten 2025 zusammen 59 % des Umsatzes."
+  },
+  "staerken": [
+    { "icon": "up", "titel": "Wachsende Flotte", "kurz": "Plus 11 % Leistung in 2025.", "text": "Die Mietflotte wuchs 2025 auf rund 663.000 PS, vor allem durch 70 neue große Kompressoren mit über 400 PS." },
+    { "icon": "pct", "titel": "Hohe Mietmarge", "kurz": "60,6 % bereinigte Bruttomarge.", "text": "Von 100 $ Mietumsatz blieben 2025 nach direkten Kosten rund 61 $ als bereinigte Bruttomarge übrig." },
+    { "icon": "cal", "titel": "Laufzeitverträge", "kurz": "Anfangs 12 bis 60 Monate.", "text": "Mietverträge laufen zu Beginn meist 12 bis 60 Monate und verlängern sich danach oft Monat für Monat." }
+  ],
+  "risiken": [
+    { "icon": "users", "titel": "Wenige Großkunden", "kurz": "Zwei Kunden, 59 % Umsatz.", "text": "Verliert NGS Oxy oder Devon als Kunden oder mietet einer weniger, fällt ein großer Teil des Umsatzes weg." },
+    { "icon": "cal", "titel": "Kurz kündbare Verträge", "kurz": "Hälfte läuft monatlich.", "text": "Rund die Hälfte der Mietverträge, etwa ein Viertel der vermieteten Leistung, läuft von Monat zu Monat und ist schnell kündbar." },
+    { "icon": "drop", "titel": "Abhängig von Öl und Gas", "kurz": "Förderung bestimmt die Nachfrage.", "text": "Fallen Öl- oder Gaspreise, fördern Produzenten oft weniger und brauchen weniger Kompressoren." }
+  ],
+  "quiz": {
+    "frage": "Wie viele Kompressoren hat NGS in seiner Mietflotte?",
+    "optionen": ["Rund 190", "Rund 1.900", "Rund 19.000"],
+    "richtig": 1,
+    "text": "Ende 2025: 1.914 Kompressoren mit 662.542 PS, davon 1.245 an Kunden vermietet."
+  },
+  "belege": [
+    { "titel": "Natural Gas Services Group: Jahresbericht 2025 (Form 10-K)", "url": "https://www.sec.gov/Archives/edgar/data/1084991/000108499126000015/ngs-20251231.htm", "abgerufen": "2026-12-06" },
+    { "titel": "NGS: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung)", "url": "https://www.sec.gov/Archives/edgar/data/1084991/000108499126000017/a20254qearningsreleaseex991.htm", "abgerufen": "2026-12-06" }
+  ]
+}

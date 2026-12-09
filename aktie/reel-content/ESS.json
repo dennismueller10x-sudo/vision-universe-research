@@ -1,0 +1,50 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "ESS",
+  "stand": "2026-12-06",
+  "hook": "Ein Vermieter, der fast nur an der *Westküste* der USA zu Hause ist.",
+  "satz": "Essex Property Trust besitzt und verwaltet Mietwohnungen in Kalifornien und im Raum Seattle, insgesamt über 63.000 Wohnungen.",
+  "karte": "Mietwohnungen an der Westküste",
+  "bausteine": [
+    { "icon": "home", "name": "Wohnungen" },
+    { "icon": "pin", "name": "Westküste" },
+    { "icon": "key", "name": "Vermietung" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Los Angeles County", "icon": "film", "anteil": 19, "text": "Wohnanlagen im Großraum Los Angeles. Anteil an den Mieten im Bestand, 4. Quartal 2025." },
+      { "name": "Übriges Südkalifornien", "icon": "home", "anteil": 23, "text": "Orange County, San Diego und Ventura zusammen." },
+      { "name": "Santa Clara County", "icon": "chip", "anteil": 20, "text": "Das Herz des Silicon Valley rund um San José ist der größte Einzelmarkt." },
+      { "name": "Übriges Nordkalifornien", "icon": "building", "anteil": 20, "text": "Alameda, San Mateo, Contra Costa und die Stadt San Francisco." },
+      { "name": "Raum Seattle", "icon": "pin", "anteil": 18, "text": "Der einzige Markt außerhalb Kaliforniens, im Bundesstaat Washington." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel der Mieteinnahmen im Bestand kommt aus einem einzigen Bundesstaat, Kalifornien?",
+    "antwort": 82,
+    "einheit": "%",
+    "text": "41,5 % kamen im 4. Quartal 2025 aus Süd- und 40,4 % aus Nordkalifornien. Der Rest: Seattle."
+  },
+  "staerken": [
+    { "icon": "home", "titel": "Volle Häuser", "kurz": "Rund 96 % der Wohnungen vermietet.", "text": "Im vierten Quartal 2025 waren in allen drei Regionen im Schnitt gut 96 % der Wohnungen belegt: 96,3 % im Süden, 96,4 % im Norden Kaliforniens, 96,1 % in Seattle." },
+    { "icon": "up", "titel": "Mieten stiegen 2025", "kurz": "Bestand: plus 3,3 % Umsatz.", "text": "In den vergleichbaren Wohnanlagen stiegen 2025 die Einnahmen um 3,3 % und das Ergebnis der Anlagen um 3,2 %. Am stärksten wuchs Nordkalifornien." },
+    { "icon": "chip", "titel": "Nah an gut bezahlten Jobs", "kurz": "Silicon Valley und Seattle.", "text": "Viele Anlagen liegen in der Nähe großer Technologie-Arbeitgeber. Allein Santa Clara County bringt rund ein Fünftel der Mieten im Bestand." }
+  ],
+  "risiken": [
+    { "icon": "pin", "titel": "Alles an einer Küste", "kurz": "Kaum Streuung über Regionen.", "text": "Fast alle Einnahmen stammen aus Kalifornien und Seattle. Schwäche am dortigen Arbeitsmarkt, Erdbeben oder Brände treffen das ganze Unternehmen." },
+    { "icon": "scale", "titel": "Mietregeln", "kurz": "Gesetze begrenzen Erhöhungen.", "text": "In Kalifornien und im Bundesstaat Washington begrenzen Gesetze, wie stark Mieten steigen dürfen. Schärfere Regeln würden die Einnahmen direkt bremsen." },
+    { "icon": "users", "titel": "Abhängig von Tech-Jobs", "kurz": "Entlassungen dämpfen die Mieten.", "text": "Ende 2025 lief Seattle schwächer als erwartet. Das Management nannte angekündigte Entlassungen bei großen Arbeitgebern als Grund." }
+  ],
+  "quiz": {
+    "frage": "Welcher Einzelmarkt bringt Essex die meisten Mieten?",
+    "optionen": ["San Francisco", "Santa Clara County", "Seattle"],
+    "richtig": 1,
+    "text": "Santa Clara County im Silicon Valley bringt 20,3 %. Die Stadt San Francisco nur 3,0 %."
+  },
+  "belege": [
+    { "titel": "Essex Announces Fourth Quarter and Full Year 2025 Results and Provides 2026 Guidance (Pressemitteilung, PDF)", "url": "https://s203.q4cdn.com/488215793/files/doc_financials/2025/q4/ESS-4Q25-Earnings-Release.pdf", "abgerufen": "2026-12-06" },
+    { "titel": "Essex Announces Fourth Quarter and Full Year 2025 Results (Business Wire)", "url": "https://www.businesswire.com/news/home/20260204718800/en/Essex-Announces-Fourth-Quarter-and-Full-Year-2025-Results-and-Provides-2026-Guidance", "abgerufen": "2026-12-06" },
+    { "titel": "Multifamily Dive: Essex zum vierten Quartal 2025 (Seattle, Entlassungen)", "url": "https://www.multifamilydive.com/news/essex-earnings-q4-2025-multifamily/811988/", "abgerufen": "2026-12-06" }
+  ]
+}

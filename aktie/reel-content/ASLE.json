@@ -1,0 +1,56 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "ASLE",
+  "stand": "2026-12-06",
+  "hook": "Ein Geschäft mit Flugzeugen, die *ausgemustert* werden.",
+  "satz": "Ein US-Luftfahrtdienstleister, der gebrauchte Flugzeuge und Triebwerke kauft, vermietet oder in Ersatzteile zerlegt und Flugzeuge wartet.",
+  "karte": "Gebrauchte Jets und Ersatzteile",
+  "bausteine": [
+    { "icon": "plane", "name": "Altflugzeuge" },
+    { "icon": "gear", "name": "Ersatzteile" },
+    { "icon": "factory", "name": "Wartung" }
+  ],
+  "segmente": {
+    "gj": 2025,
+    "einheit": "Mio. $",
+    "items": [
+      { "name": "Asset Management", "icon": "plane", "umsatz": 211.6, "gewinn": 46.9, "text": "Kauf, Vermietung und Zerlegung von Flugzeugen und Triebwerken. 211,6 Mio. $ Umsatz, 46,9 Mio. $ Spartengewinn." },
+      { "name": "TechOps", "icon": "gear", "umsatz": 123.7, "gewinn": 7.6, "text": "Wartung, Umbauten und eigene Zusatzprodukte für Flugzeuge. 123,7 Mio. $ Umsatz, 7,6 Mio. $ Spartengewinn." }
+    ]
+  },
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Triebwerke", "icon": "plane", "anteil": 52, "text": "Gebrauchte Triebwerke und ihre Teile, verkauft oder vermietet. 175,6 Mio. $ Umsatz." },
+      { "name": "Wartung (MRO)", "icon": "gear", "anteil": 28, "text": "Wartung, Umbau und Lagerung von Flugzeugen und Bauteilen. 93,7 Mio. $ Umsatz." },
+      { "name": "Flugzeuge", "icon": "plane", "anteil": 11, "text": "Verkauf und Vermietung ganzer Flugzeuge und ihrer Teile. 36,0 Mio. $ Umsatz." },
+      { "name": "Eigene Produkte", "icon": "shield", "anteil": 9, "text": "Selbst entwickelte Nachrüstungen wie AerSafe und AerAware. 30,0 Mio. $ Umsatz." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent vom Umsatz kam 2025 aus gebrauchten Triebwerken und ihren Teilen?",
+    "antwort": 52,
+    "einheit": "%",
+    "text": "175,6 von 335,3 Mio. $ Umsatz kamen 2025 aus dem Triebwerksgeschäft."
+  },
+  "staerken": [
+    { "icon": "loop", "titel": "Teile aus Altflugzeugen", "kurz": "Zerlegen statt verschrotten.", "text": "AerSale zerlegt ausgemusterte Flugzeuge und Triebwerke und verkauft die Teile als geprüfte Gebrauchtteile. Für Airlines ist das günstiger als Neuteile." },
+    { "icon": "pin", "titel": "Hallen in der Wüste", "kurz": "Platz für bis zu 650 Flugzeuge.", "text": "In Arizona, New Mexico und Tennessee betreibt AerSale rund 530.000 Quadratfuß Hangarfläche und trockene Abstellflächen für bis zu 650 Flugzeuge." },
+    { "icon": "shield", "titel": "Eigene Zulassungen", "kurz": "AerSafe und AerAware.", "text": "AerSafe senkt die Brandgefahr in Treibstofftanks, AerAware verbessert die Sicht der Piloten. Beide sind von der US-Luftfahrtbehörde FAA zugelassen." }
+  ],
+  "risiken": [
+    { "icon": "pct", "titel": "Hohe Fixkosten", "kurz": "Konzernkosten fressen viel.", "text": "Die Sparten verdienten 2025 zusammen 54,5 Mio. $, doch nach 38,7 Mio. $ übrigen Konzernkosten blieben 15,8 Mio. $ operativer Gewinn." },
+    { "icon": "down", "titel": "Schwankende Verkäufe", "kurz": "Umsatz fiel 2025 leicht.", "text": "Ob ganze Flugzeuge oder Triebwerke verkauft werden, schwankt stark von Jahr zu Jahr. Der Umsatz sank 2025 von 345,1 auf 335,3 Mio. $." },
+    { "icon": "box", "titel": "Nachschub an Altgerät", "kurz": "Ohne Einkauf keine Teile.", "text": "Das Geschäft braucht laufend gebrauchte Flugzeuge und Triebwerke als Rohstoff. Fehlt passendes Altgerät zu guten Preisen, fehlt der Nachschub." }
+  ],
+  "quiz": {
+    "frage": "Welche Sparte verdient bei AerSale das meiste Geld?",
+    "optionen": ["TechOps (Wartung)", "Asset Management", "Beide gleich"],
+    "richtig": 1,
+    "text": "Asset Management brachte 2025 46,9 Mio. $ Spartengewinn, TechOps nur 7,6 Mio. $."
+  },
+  "belege": [
+    { "titel": "AerSale: Form 10-K für 2025 (SEC, Spartenzahlen)", "url": "https://www.sec.gov/Archives/edgar/data/1754170/000110465926025574/asle-20251231x10k.htm", "abgerufen": "2026-12-06" },
+    { "titel": "AerSale: Unterlagen bei der SEC (EDGAR)", "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=ASLE&type=10-K", "abgerufen": "2026-12-06" }
+  ]
+}

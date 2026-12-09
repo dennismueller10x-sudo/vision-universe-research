@@ -1,0 +1,49 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "GPI",
+  "stand": "2026-12-06",
+  "hook": "Ein Autohändler, der fast die Hälfte des Rohertrags in der *Werkstatt* verdient.",
+  "satz": "Group 1 Automotive betreibt 254 Autohäuser in den USA und Großbritannien, verkauft Neu- und Gebrauchtwagen und repariert sie selbst.",
+  "karte": "Autohauskette in den USA und UK",
+  "bausteine": [
+    { "icon": "car", "name": "Neuwagen" },
+    { "icon": "loop", "name": "Gebrauchtwagen" },
+    { "icon": "gear", "name": "Werkstatt" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Neuwagen", "icon": "car", "anteil": 49, "text": "Verkauf neuer Autos von 36 Marken. 10,99 Mrd. $ Umsatz 2025." },
+      { "name": "Gebrauchtwagen", "icon": "loop", "anteil": 32, "text": "Gebrauchte Autos an Endkunden. 7,20 Mrd. $." },
+      { "name": "Gebrauchte an Händler", "icon": "truck", "anteil": 3, "text": "Weiterverkauf von Inzahlungnahmen an andere Händler. 607 Mio. $." },
+      { "name": "Teile und Service", "icon": "gear", "anteil": 13, "text": "Wartung, Reparatur, Ersatzteile und Unfallreparatur. 2,84 Mrd. $." },
+      { "name": "Finanzierung und Policen", "icon": "card", "anteil": 4, "text": "Provisionen für vermittelte Kredite, Garantien und Versicherungen. 935 Mio. $." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Teile und Service bringen 13 % vom Umsatz. Wie viel Prozent vom Rohertrag?",
+    "antwort": 44,
+    "einheit": "%",
+    "text": "Rund 1,6 von 3,6 Mrd. $ Rohertrag kamen 2025 aus Teilen und Service."
+  },
+  "staerken": [
+    { "icon": "gear", "titel": "Ertragreiche Werkstätten", "kurz": "Rund 56 % Bruttomarge.", "text": "Bei Teilen und Service blieben 2025 von 100 $ Umsatz rund 56 $ Rohertrag. Reparaturen fallen auch an, wenn weniger Autos verkauft werden." },
+    { "icon": "store", "titel": "Großes Händlernetz", "kurz": "254 Autohäuser, 36 Marken.", "text": "Dazu kommen 32 Unfallreparatur-Zentren. Die Größe hilft beim Einkauf und bei Verhandlungen mit Herstellern." },
+    { "icon": "up", "titel": "Rekordumsatz", "kurz": "22,6 Mrd. $ im Jahr 2025.", "text": "Der Umsatz stieg 2025 um 13,2 %, mit Rekorden in allen Geschäftsbereichen, auch durch zugekaufte Autohäuser." }
+  ],
+  "risiken": [
+    { "icon": "pct", "titel": "Dünne Marge bei Neuwagen", "kurz": "Rund 7 % Rohmarge.", "text": "Beim Neuwagenverkauf blieben 2025 nur 6,9 % Rohertrag. Rabatte oder schwache Nachfrage schlagen schnell durch." },
+    { "icon": "globe", "titel": "Schwieriges Großbritannien", "kurz": "Umbau mit Schließungen.", "text": "Das Unternehmen nennt das britische Umfeld schwierig und strukturiert dort um, mit Stellenabbau und Standortschließungen." },
+    { "icon": "down", "titel": "Abschreibungen", "kurz": "192,8 Mio. $ im Jahr 2025.", "text": "2025 verbuchte Group 1 nicht zahlungswirksame Wertminderungen auf Vermögenswerte. Das drückte den Gewinn deutlich." }
+  ],
+  "quiz": {
+    "frage": "Wie viele Automarken verkauft Group 1 in seinen Autohäusern?",
+    "optionen": ["12", "36", "80"],
+    "richtig": 1,
+    "text": "254 Autohäuser mit 315 Händlerverträgen bieten 36 Automarken an."
+  },
+  "belege": [
+    { "titel": "Group 1 Automotive: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung, SEC-Anlage, 29.01.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1031203/000103120326000041/a2025q4exhibit991.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Group 1 Automotive Reports Fourth Quarter and Full Year 2025 Financial Results (Nasdaq)", "url": "https://www.nasdaq.com/press-release/group-1-automotive-reports-fourth-quarter-and-full-year-2025-financial-results-2026", "abgerufen": "2026-12-06" }
+  ]
+}

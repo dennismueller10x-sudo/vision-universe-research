@@ -1,0 +1,47 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "ERII",
+  "stand": "2026-12-06",
+  "hook": "Ein Bauteil ohne Stromanschluss, das *Meerwasser* billiger trinkbar macht.",
+  "satz": "Energy Recovery baut Druckaustauscher aus Keramik, die in Meerwasser-Entsalzungsanlagen bis zu 60 % der Pumpenenergie einsparen.",
+  "karte": "Energiesparer für Entsalzung",
+  "bausteine": [
+    { "icon": "drop", "name": "Entsalzung" },
+    { "icon": "gear", "name": "Druckaustausch" },
+    { "icon": "loop", "name": "Ersatzteile" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Großprojekte", "icon": "factory", "anteil": 61, "text": "Geräte für große Entsalzungsanlagen mit über 50.000 m³ Wasser am Tag. 82,9 Mio. $ im Jahr 2025." },
+      { "name": "Anlagenbauer (OEM)", "icon": "gear", "anteil": 24, "text": "Hersteller kleinerer Anlagen bauen die Geräte in ihre Systeme ein. 31,9 Mio. $." },
+      { "name": "Ersatzteile & Service", "icon": "loop", "anteil": 15, "text": "Ersatzteile, Austausch und Wartung für bestehende Anlagen. 20,2 Mio. $." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent vom Umsatz kamen 2025 aus dem Nahen Osten?",
+    "antwort": 51,
+    "einheit": "%",
+    "text": "68,2 von 135,0 Mio. $ Umsatz kamen 2025 aus dem Nahen Osten, rund die Hälfte."
+  },
+  "staerken": [
+    { "icon": "bolt", "titel": "Großer Spareffekt", "kurz": "Bis zu 60 % weniger Energie.", "text": "Der Druckaustauscher gibt den Druck des abfließenden Salzwassers an das neue Wasser weiter. Laut Bericht senkt das den Energiebedarf von Entsalzungsanlagen um bis zu 60 %." },
+    { "icon": "pct", "titel": "Hohe Bruttomarge", "kurz": "65,1 % im Jahr 2025.", "text": "Von 100 $ Umsatz blieben 2025 nach den Herstellkosten 65,10 $ übrig. 2024 waren es 66,9 %." },
+    { "icon": "shield", "titel": "Robuste Keramik", "kurz": "Keine geplante Wartung nötig.", "text": "Die Teile aus Aluminiumoxid-Keramik sind korrosionsfest. Das Gerät braucht keinen Strom und ist auf Betrieb ohne geplante Wartung ausgelegt." }
+  ],
+  "risiken": [
+    { "icon": "cal", "titel": "Abhängig von Großprojekten", "kurz": "Umsatz schwankt mit Bauzeitplänen.", "text": "Der Großteil des Umsatzes hängt am Bau neuer Entsalzungsanlagen. Verzögern sich Projekte oder ihre Finanzierung, schwankt der Umsatz stark. 2025 sank er um 7 %." },
+    { "icon": "globe", "titel": "Eine Region dominiert", "kurz": "Rund die Hälfte aus dem Nahen Osten.", "text": "Konflikte oder politische Veränderungen in der Region können Aufträge verzögern. Auch Zölle und Handelsstreit nennt der Bericht als Risiko." },
+    { "icon": "flask", "titel": "Neue Felder schwierig", "kurz": "Kältetechnik wird eingestellt.", "text": "Im Februar 2026 beschloss die Firma, das Geschäft mit CO2-Kältetechnik für Supermärkte abzuwickeln. Neue Sparten brachten 2025 nur 0,3 Mio. $ Umsatz." }
+  ],
+  "quiz": {
+    "frage": "Woraus besteht der Druckaustauscher im Kern?",
+    "optionen": ["Edelstahl", "Keramik", "Kunststoff"],
+    "richtig": 1,
+    "text": "Die Kernteile bestehen aus Aluminiumoxid-Keramik, die Salzwasser und Verschleiß lange standhält."
+  },
+  "belege": [
+    { "titel": "Energy Recovery: Jahresbericht 2025 (Form 10-K, Umsatz nach Kanal und Region, Bruttomarge)", "url": "https://www.sec.gov/Archives/edgar/data/1421517/000142151726000022/erii-20251231.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Energy Recovery: Ergebnis-Mitteilung zum Geschäftsjahr 2025 (Form 8-K vom 25.02.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1421517/000142151726000021/0001421517-26-000021-index.htm", "abgerufen": "2026-12-06" }
+  ]
+}

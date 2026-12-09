@@ -1,0 +1,48 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "AMPY",
+  "stand": "2026-12-06",
+  "hook": "Ein Ölförderer, dessen größtes Feld *vor Kaliforniens* Küste liegt.",
+  "satz": "Ein Öl- und Gasförderer aus Houston, der vor allem auf Bohrplattformen vor Südkalifornien und im Feld Bairoil in Wyoming fördert.",
+  "karte": "Ölförderer mit Offshore-Feld",
+  "bausteine": [
+    { "icon": "drop", "name": "Öl" },
+    { "icon": "bolt", "name": "Erdgas" },
+    { "icon": "factory", "name": "Plattformen" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Öl", "icon": "drop", "anteil": 69, "text": "Rohöl, vor allem aus dem Feld Beta vor Südkalifornien und aus Bairoil. 182,8 Mio. $." },
+      { "name": "Erdgas", "icon": "bolt", "anteil": 20, "text": "Gas, 2025 noch zu großen Teilen aus Feldern, die bis Jahresende verkauft wurden." },
+      { "name": "Flüssiggase (NGL)", "icon": "drop", "anteil": 8, "text": "Ethan, Propan und Butan, die bei der Förderung mit anfallen." },
+      { "name": "Sonstiges", "icon": "dots", "anteil": 3, "text": "Übrige Erlöse außerhalb des Verkaufs von Öl und Gas." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent der sicheren Reserven liegen im Offshore-Feld Beta?",
+    "antwort": 64,
+    "einheit": "%",
+    "text": "Rund 64 % der nachgewiesenen Reserven lagen Ende 2025 im Feld Beta vor der Küste Südkaliforniens."
+  },
+  "staerken": [
+    { "icon": "clock", "titel": "Lange Reichweite", "kurz": "Reserven für rund 16 Jahre.", "text": "Bei der Förderung aus dem Schlussquartal 2025 reichen die sicheren Reserven von Beta und Bairoil rechnerisch rund 15,9 Jahre." },
+    { "icon": "gear", "titel": "Selbst betrieben", "kurz": "Amplify steuert alle Felder selbst.", "text": "Amplify ist Betreiber aller Felder mit nachgewiesenen Reserven und plant Bohrungen und Wartung selbst statt über Partner." },
+    { "icon": "pin", "titel": "Fokus nach Verkäufen", "kurz": "Nur noch zwei Kerngebiete.", "text": "2025 verkaufte Amplify seine Felder in Oklahoma, Ost-Texas/Nord-Louisiana und Eagle Ford und konzentriert sich auf Beta und Bairoil." }
+  ],
+  "risiken": [
+    { "icon": "chart", "titel": "Abhängig vom Ölpreis", "kurz": "Fällt der Preis, sinkt der Umsatz.", "text": "Fast der ganze Umsatz hängt an Öl- und Gaspreisen, die stark schwanken und von OPEC+, Konjunktur und Konflikten abhängen." },
+    { "icon": "drop", "titel": "Ölleck von 2021", "kurz": "Pipeline vor Newport Beach beschädigt.", "text": "Im Oktober 2021 riss eine Pipeline des Feldes Beta vor Newport Beach, rund 588 Barrel Öl traten aus. Offshore-Förderung ist streng reguliert." },
+    { "icon": "pin", "titel": "Klumpenrisiko Beta", "kurz": "Ein Feld trägt den Großteil.", "text": "Rund 56 % der Förderung im Schlussquartal 2025 kamen aus Beta. Ausfälle dort oder strengere Auflagen träfen das Unternehmen stark." }
+  ],
+  "quiz": {
+    "frage": "Wohin fließt das Öl von den Beta-Plattformen?",
+    "optionen": ["Nach Alaska", "Nach Long Beach", "Nach Mexiko"],
+    "richtig": 1,
+    "text": "Eine Pipeline von gut 17 Meilen bringt das Öl zu einer Pumpstation im Hafen von Long Beach, Kalifornien."
+  },
+  "belege": [
+    { "titel": "Amplify Energy: Jahresbericht 2025 (Form 10-K, Erlöse nach Produkt, Felder, Risiken)", "url": "https://www.sec.gov/Archives/edgar/data/1533924/000110465926025299/ampy-20251231x10k.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Amplify Energy: Ergebnis-Mitteilung viertes Quartal und Gesamtjahr 2025 (Form 8-K)", "url": "https://www.sec.gov/Archives/edgar/data/1533924/000110465926025276/tm268338d1_8k.htm", "abgerufen": "2026-12-06" }
+  ]
+}

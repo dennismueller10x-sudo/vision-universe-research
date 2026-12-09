@@ -1,0 +1,49 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "NMFC",
+  "stand": "2026-12-06",
+  "hook": "Eine Firma, die wie eine *Bank* für mittelgroße Unternehmen arbeitet.",
+  "satz": "Eine Beteiligungsgesellschaft (BDC), die mittelgroßen US-Firmen Kredite gibt und an ihnen beteiligt ist, und die Erträge großteils ausschüttet.",
+  "karte": "Kreditgeber für den Mittelstand",
+  "bausteine": [
+    { "icon": "bank", "name": "Kredite" },
+    { "icon": "chart", "name": "Beteiligungen" },
+    { "icon": "coin", "name": "Ausschüttung" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Zinsen in bar", "icon": "pct", "anteil": 61, "text": "Laufende Zinsen auf Kredite, meist mit variablem Zinssatz." },
+      { "name": "Bar-Dividenden", "icon": "coin", "anteil": 15, "text": "Ausschüttungen von Beteiligungen, auch von eigenen Tochterfirmen." },
+      { "name": "Zinsen als Sachwert", "icon": "box", "anteil": 9, "text": "Zinsen, die nicht bar gezahlt, sondern auf den Kredit aufgeschlagen werden." },
+      { "name": "Dividenden als Sachwert", "icon": "chart", "anteil": 9, "text": "Dividenden, die in Form weiterer Anteile statt in bar kommen." },
+      { "name": "Sonstiges", "icon": "dots", "anteil": 6, "text": "Gebühren, Vorfälligkeitsentgelte und Auflösung von Kreditabschlägen." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent des Portfolios sind erstrangig besicherte Kredite?",
+    "antwort": 66,
+    "einheit": "%",
+    "text": "Ende 2025 waren 66,3 % des Portfolios erstrangige Kredite. Sie werden bei einer Pleite zuerst bedient."
+  },
+  "staerken": [
+    { "icon": "shield", "titel": "Erstrangige Kredite", "kurz": "Zwei Drittel ganz vorne.", "text": "66,3 % des Portfolios sind erstrangig besicherte Kredite. Bei einer Pleite des Schuldners werden sie vor anderen Geldgebern bedient." },
+    { "icon": "users", "titel": "Großer Partner", "kurz": "Teil von New Mountain Capital.", "text": "Die Investments steuert die Beteiligungsfirma New Mountain Capital. Sie sucht Firmen mit wenig Konjunkturabhängigkeit, etwa aus Software und Gesundheit." },
+    { "icon": "globe", "titel": "Breit gestreut", "kurz": "Über 110 Firmen im Portfolio.", "text": "Ende 2025 stand ein Portfolio im Wert von 2,76 Mrd. $. Größte Branchen waren Software, Unternehmensdienste und Gesundheit." }
+  ],
+  "risiken": [
+    { "icon": "down", "titel": "Sinkende Erträge", "kurz": "Minus 12 % im Jahr 2025.", "text": "Die Investmenterträge fielen 2025 auf 327,1 Mio. $ nach 371,7 Mio. $, wegen eines kleineren Portfolios und niedrigerer Zinsen." },
+    { "icon": "coin", "titel": "Geringere Ausschüttung", "kurz": "Kürzung ab 2026 angekündigt.", "text": "Das Management kündigte an, die Quartalsdividende ab dem zweiten Quartal 2026 auf 0,25 $ je Aktie zu senken, nach 0,32 $ im vierten Quartal 2025." },
+    { "icon": "bank", "titel": "Mit Schulden finanziert", "kurz": "Zinsaufwand 123,7 Mio. $.", "text": "NMFC finanziert Kredite auch mit eigenen Schulden. 2025 kostete das 123,7 Mio. $ Zinsen, über ein Drittel der Investmenterträge." }
+  ],
+  "quiz": {
+    "frage": "Was ist eine BDC wie New Mountain Finance?",
+    "optionen": ["Eine Bausparkasse", "Ein Kreditgeber für Firmen", "Ein Börsenbetreiber"],
+    "richtig": 1,
+    "text": "Eine BDC leiht vor allem mittelgroßen Firmen Geld und schüttet einen Großteil ihrer Erträge an die Aktionäre aus."
+  },
+  "belege": [
+    { "titel": "New Mountain Finance: Form 10-K für 2025 (Investmenterträge, Portfolio, Risiken)", "url": "https://www.sec.gov/Archives/edgar/data/1496099/000149609926000008/nmfc-20251231.htm", "abgerufen": "2026-12-06" },
+    { "titel": "New Mountain Finance Corporation Announces December 31, 2025 Financial Results", "url": "https://www.newmountainfinance.com/news-events/press-releases/detail/214/new-mountain-finance-corporation-announces-december-31", "abgerufen": "2026-12-06" }
+  ]
+}

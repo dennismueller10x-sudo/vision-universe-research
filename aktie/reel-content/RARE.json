@@ -1,0 +1,48 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "RARE",
+  "stand": "2026-12-06",
+  "hook": "Gibt mehr für *Forschung* aus, als alle Medikamente einbringen.",
+  "satz": "Ein Biotech-Unternehmen aus Kalifornien, das Medikamente gegen seltene Erbkrankheiten entwickelt und weltweit vertreibt.",
+  "karte": "Spezialist für seltene Krankheiten",
+  "bausteine": [
+    { "icon": "health", "name": "Medikamente" },
+    { "icon": "flask", "name": "Forschung" },
+    { "icon": "coin", "name": "Lizenzerlöse" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Crysvita", "icon": "health", "anteil": 71, "text": "Mittel gegen eine erbliche Form von Phosphatmangel. 481 Mio. $, vor allem als Anteil vom Partner Kyowa Kirin." },
+      { "name": "Dojolvi", "icon": "drop", "anteil": 14, "text": "Spezielles Öl für Menschen, deren Körper bestimmte Fette nicht abbauen kann. 96 Mio. $." },
+      { "name": "Evkeeza", "icon": "heart", "anteil": 9, "text": "Mittel gegen extrem hohe Cholesterinwerte, vertrieben außerhalb der USA. 59 Mio. $." },
+      { "name": "Mepsevii", "icon": "flask", "anteil": 5, "text": "Enzym-Ersatz für eine sehr seltene Stoffwechselkrankheit. 37 Mio. $." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent des Umsatzes 2025 kamen über den Partner Kyowa Kirin?",
+    "antwort": 45,
+    "einheit": "%",
+    "text": "45 % der Erlöse von 673 Mio. $ stammten 2025 vom japanischen Partner Kyowa Kirin."
+  },
+  "staerken": [
+    { "icon": "star", "titel": "Vier zugelassene Mittel", "kurz": "Umsatz wächst schon heute.", "text": "Crysvita, Dojolvi, Evkeeza und Mepsevii brachten 2025 zusammen 673 Mio. $, rund 20 % mehr als im Jahr davor." },
+    { "icon": "shield", "titel": "Seltene Krankheiten", "kurz": "Wenig Konkurrenz je Mittel.", "text": "Für viele dieser Krankheiten gibt es nur eine zugelassene Behandlung. Die Patienten nehmen sie oft dauerhaft." },
+    { "icon": "globe", "titel": "Eigener Vertrieb weltweit", "kurz": "Auch Lateinamerika und Europa.", "text": "Ultragenyx verkauft selbst in vielen Ländern. 2025 kamen 170 Mio. $ aus Lateinamerika und 108 Mio. $ aus Europa, Nahost und Afrika." }
+  ],
+  "risiken": [
+    { "icon": "down", "titel": "Hohe Verluste", "kurz": "535 Mio. $ operativer Verlust.", "text": "Forschung kostete 2025 allein 750 Mio. $, mehr als der gesamte Umsatz. Das Unternehmen braucht deshalb immer wieder neues Geld." },
+    { "icon": "flask", "titel": "Rückschläge in Studien", "kurz": "Zwei Phase-3-Studien verfehlt.", "text": "Im Dezember 2025 verfehlten die Studien Orbit und Cosmic zum Mittel UX143 ihr Hauptziel. Danach kündigte die Firma Sparmaßnahmen an." },
+    { "icon": "users", "titel": "Abhängig von einem Partner", "kurz": "Crysvita läuft über Kyowa Kirin.", "text": "In den USA und Kanada vertreibt Kyowa Kirin das wichtigste Mittel Crysvita. Ultragenyx bekommt dafür einen Anteil am Erlös." }
+  ],
+  "quiz": {
+    "frage": "Welches Mittel bringt Ultragenyx den meisten Umsatz?",
+    "optionen": ["Dojolvi", "Crysvita", "Evkeeza"],
+    "richtig": 1,
+    "text": "Crysvita brachte 2025 481 von 673 Mio. $ Umsatz, also gut sieben von zehn Dollar."
+  },
+  "belege": [
+    { "titel": "Ultragenyx: Jahresbericht 2025 (Form 10-K, Erlöse nach Produkt, Partner, Studien)", "url": "https://www.sec.gov/Archives/edgar/data/1515673/000119312526057329/rare-20251231.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Ultragenyx: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung)", "url": "https://biospace.com/press-releases/ultragenyx-reports-fourth-quarter-and-full-year-2025-financial-results-and-corporate-update", "abgerufen": "2026-12-06" }
+  ]
+}

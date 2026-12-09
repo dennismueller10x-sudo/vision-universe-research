@@ -1,7 +1,7 @@
 // Ratgeber: friert die Beispielwerte (Kurs, Gewinn je Aktie, KGV, Dividendenrendite, Umsatz, Gewinn) aus den
 // Vision-Universe-Daten ein und schreibt sie nach landing/ratgeber-inhalt/daten.json. Die Ratgeber zeigen immer diesen
 // Stand (mit Datum); neu einfrieren nur bewusst, z. B. bei der Quartalsprüfung.
-//   node landing/scripts/ratgeber-daten.mjs [--out DATEI]
+//   node landing/scripts/ratgeber-daten.mjs [--stichtag JJJJ-MM-TT] [--out DATEI]   (Regelweg: landing/scripts/ratgeber-aktualisieren.mjs)
 // Quelle: discover/data/stocks/US_REAL/<TICKER>.json (Kurse: Schlusskurs; Geschäftszahlen: SEC-Berichte, TTM).
 import {readFileSync, writeFileSync} from 'node:fs';
 import {resolve} from 'node:path';
@@ -64,6 +64,33 @@ export function zumStichtag(d, punkte, tag) {
     marktwertUSD: a.aktienAnzahl ? Math.round(kurs * a.aktienAnzahl) : a.marktwertUSD, rendite12m: vor ? r(kurs / vor - 1, 4) : null};
 }
 
+// Alles zu einem Stichtag neu einfrieren (monatliche Aktualisierung, docs/publishing/HANDBUCH.md §9): alle Aktien, die
+// bisher in daten.json stehen, plus TICKER; Kurse = Schlusskurs am letzten Handelstag bis zum Stichtag, Kennzahlen daraus.
+// Kursreihen (MSFT-Jahresreihe, junge Börsengänge in `serien`) enden am selben Tag; 13F-Depots und Indexverläufe wie gemeldet.
+const lies = (f) => JSON.parse(readFileSync(resolve(repo, f), 'utf8'));
+const reihe = (d) => lies(`quant/data/market/discover-series/${d.securityId}.json`).points;
+export function einfrieren({stichtag = null, alt = {}} = {}) {
+  const ms = lies('discover/data/stocks/US_REAL/MSFT.json');
+  const tag = (stichtag ? reihe(ms).filter(([t]) => t <= stichtag) : reihe(ms)).at(-1)[0];
+  const aktien = {}; let markt = null;
+  for (const t of [...new Set([...TICKER, ...Object.keys(alt.aktien || {})])]) {
+    const d = lies(`discover/data/stocks/US_REAL/${t}.json`);
+    aktien[t] = zumStichtag(d, reihe(d), tag);
+    const c = d.fundamentals?.valuation?.context;
+    if (c?.peMedian && !markt) markt = {kgvMedian: c.peMedian, anzahl: c.peCount};
+  }
+  const serien = {};
+  for (const t of Object.keys(alt.serien || {})) serien[t] = reihe(lies(`discover/data/stocks/US_REAL/${t}.json`)).filter(([x]) => x <= tag);
+  const fonds = {};
+  for (const slug of ['berkshire', 'pershing-square', 'scion']) {
+    const f = lies(`hedgefonds/data/funds/${slug}.json`), h = f.holdings || f.positions || [];
+    fonds[slug] = {name: f.name, manager: f.manager, stichtag: f.reportDate, gemeldet: f.filedDate, positionen: h.length,
+      top: h.slice(0, 5).map((x) => ({name: x.displayName, ticker: x.ticker, anteil: x.weightPct, status: x.status, art: x.putCall || null}))};
+  }
+  return {schema: 'vu-ratgeber-daten-1', stand: tag, indizes: indexReihen(repo), serie: {ticker: 'MSFT', name: ms.companyName, punkte: reihe(ms).filter(([x]) => x <= tag).slice(-260)},
+    serien, fonds, quelle: 'Vision Universe Datenbank: Schlusskurse; Geschäftszahlen aus den SEC-Berichten der Unternehmen (letzte vier Quartale)', markt, aktien};
+}
+
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const out = process.argv.includes('--out') ? resolve(process.argv[process.argv.indexOf('--out') + 1]) : resolve(landing, 'ratgeber-inhalt/daten.json');
   // Kursreihe seit dem ersten Handelstag bis zum Stichtag (z. B. für junge Börsengänge): --serie SPCX
@@ -89,25 +116,8 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
     writeFileSync(out, JSON.stringify(daten, null, 1) + '\n');
     process.exit(0);
   }
-  const aktien = {}; let markt = null, stand = null;
-  for (const t of TICKER) {
-    const d = JSON.parse(readFileSync(resolve(repo, `discover/data/stocks/US_REAL/${t}.json`), 'utf8'));
-    aktien[t] = auszug(d);
-    stand = stand && stand > d.asOf ? stand : d.asOf;
-    const c = d.fundamentals?.valuation?.context;
-    if (c && !markt) markt = {kgvMedian: c.peMedian, anzahl: c.peCount};
-  }
-  // Kursverlauf für die Charttechnik (ein Jahr Schlusskurse) und 13F-Depots bekannter Investoren.
-  const ms = JSON.parse(readFileSync(resolve(repo, 'discover/data/stocks/US_REAL/MSFT.json'), 'utf8'));
-  const serie = JSON.parse(readFileSync(resolve(repo, `quant/data/market/discover-series/${ms.securityId}.json`), 'utf8')).points.slice(-260);
-  const fonds = {};
-  for (const slug of ['berkshire', 'pershing-square', 'scion']) {
-    const f = JSON.parse(readFileSync(resolve(repo, `hedgefonds/data/funds/${slug}.json`), 'utf8'));
-    const h = f.holdings || f.positions || [];
-    fonds[slug] = {name: f.name, manager: f.manager, stichtag: f.reportDate, gemeldet: f.filedDate, positionen: h.length,
-      top: h.slice(0, 5).map((x) => ({name: x.displayName, ticker: x.ticker, anteil: x.weightPct, status: x.status, art: x.putCall || null}))};
-  }
-  const daten = {schema: 'vu-ratgeber-daten-1', stand, indizes: indexReihen(repo), serie: {ticker: 'MSFT', name: ms.companyName, punkte: serie}, fonds, quelle: 'Vision Universe Datenbank: Schlusskurse; Geschäftszahlen aus den SEC-Berichten der Unternehmen (letzte vier Quartale)', markt, aktien};
+  const alt = JSON.parse(readFileSync(out, 'utf8'));
+  const daten = einfrieren({stichtag: process.argv.includes('--stichtag') ? process.argv[process.argv.indexOf('--stichtag') + 1] : null, alt});
   writeFileSync(out, JSON.stringify(daten, null, 1) + '\n');
-  console.log(`Ratgeber-Daten: ${Object.keys(aktien).length} Aktien, Stand ${stand}, KGV-Median ${markt?.kgvMedian} (${markt?.anzahl} Aktien) → ${out}`);
+  console.log(`Ratgeber-Daten: ${Object.keys(daten.aktien).length} Aktien, Stand ${daten.stand}, KGV-Median ${daten.markt?.kgvMedian} (${daten.markt?.anzahl} Aktien) → ${out}`);
 }

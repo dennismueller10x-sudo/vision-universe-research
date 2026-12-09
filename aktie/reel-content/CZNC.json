@@ -1,0 +1,48 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "CZNC",
+  "stand": "2026-12-06",
+  "hook": "Drei Viertel der Erträge stammen aus dem *Zinsunterschied*.",
+  "satz": "Regionalbank aus Wellsboro in Pennsylvania mit 35 Filialen, die Kredite vergibt, Einlagen verwaltet und Vermögen betreut.",
+  "karte": "Regionalbank in Pennsylvania",
+  "bausteine": [
+    { "icon": "bank", "name": "Kredite" },
+    { "icon": "wallet", "name": "Einlagen" },
+    { "icon": "chart", "name": "Vermögen" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Zinsüberschuss", "icon": "bank", "anteil": 75, "text": "Zinsen aus Krediten und Wertpapieren minus Zinsen für Einlagen. 91,9 Mio. $." },
+      { "name": "Vermögen und Vorsorge", "icon": "chart", "anteil": 9, "text": "Treuhand, Altersvorsorge, Nachlässe, Fonds und Versicherungen. 10,5 Mio. $." },
+      { "name": "Konten und Karten", "icon": "card", "anteil": 9, "text": "Kontogebühren und Entgelte aus Debitkarten-Zahlungen. 10,6 Mio. $." },
+      { "name": "Sonstiges", "icon": "dots", "anteil": 8, "text": "Verkauf und Verwaltung von Hauskrediten, Lebensversicherungen und Übriges. 9,7 Mio. $." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent der 35 Filialen liegen im Norden und in der Mitte Pennsylvanias?",
+    "antwort": 80,
+    "einheit": "%",
+    "text": "28 von 35 Filialen (Ende 2025) liegen im Norden und in der Mitte Pennsylvanias, die übrigen im Süden des Staates und in New York."
+  },
+  "staerken": [
+    { "icon": "shield", "titel": "Wenige Kreditausfälle", "kurz": "0,08 % der Kredite 2025.", "text": "Die Nettoabschreibungen auf Kredite lagen 2025 bei 1,6 Mio. $, das sind 0,08 % des durchschnittlichen Kreditbestands." },
+    { "icon": "building", "titel": "Zukauf erweitert Netz", "kurz": "Susquehanna seit Oktober 2025.", "text": "Mit der Übernahme von Susquehanna Community Financial kamen am 1. Oktober 2025 sieben Filialen in Mittel-Pennsylvania hinzu." },
+    { "icon": "users", "titel": "Breite Kundenbasis", "kurz": "Kein Klumpen bei Kunden.", "text": "Laut Jahresbericht hängt die Bank von keiner kleinen Kundengruppe und keiner einzelnen Branche wirtschaftlich ab." }
+  ],
+  "risiken": [
+    { "icon": "pin", "titel": "Eine Region", "kurz": "Fast nur Pennsylvania.", "text": "Die Kredite gehen vor allem an Kunden in Pennsylvania und im Süden New Yorks. Schwächelt die Wirtschaft dort, trifft es die Bank direkt." },
+    { "icon": "pct", "titel": "Zinsen bestimmen Ertrag", "kurz": "Zinsüberschuss ist Hauptquelle.", "text": "Drei Viertel der Erträge stammen aus dem Zinsüberschuss. Ändern sich Leitzinsen, kann sich die Spanne zwischen Kredit- und Einlagenzins verengen." },
+    { "icon": "down", "titel": "Gewinn gesunken", "kurz": "23,4 nach 26,0 Mio. $.", "text": "Der Nettogewinn fiel 2025 auf 23,4 Mio. $ (2024: 26,0 Mio. $), auch wegen Kosten der Fusion mit Susquehanna." }
+  ],
+  "quiz": {
+    "frage": "Wie viele Filialen hatte die C&N Bank Ende 2025?",
+    "optionen": ["15", "35", "95"],
+    "richtig": 1,
+    "text": "35 Filialen, dazu ein Kreditbüro in Elmira im Bundesstaat New York."
+  },
+  "belege": [
+    { "titel": "Citizens & Northern: Jahresbericht 2025 (Form 10-K)", "url": "https://www.sec.gov/Archives/edgar/data/810958/000110465926024613/cznc-20251231x10k.htm", "abgerufen": "2026-12-06" },
+    { "titel": "SEC EDGAR: Citizens & Northern, Einreichungen", "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=810958&type=10-K", "abgerufen": "2026-12-06" }
+  ]
+}

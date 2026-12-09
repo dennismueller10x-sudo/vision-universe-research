@@ -1,0 +1,48 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "OTF",
+  "stand": "2026-12-06",
+  "hook": "Ein Kreditgeber, der sich ganz auf *Technologie*-Firmen spezialisiert hat.",
+  "satz": "Blue Owl Technology Finance leiht vor allem mittelgroßen Software- und Tech-Unternehmen Geld, meist als besicherte Kredite, und schüttet einen Großteil der Erträge aus.",
+  "karte": "Kreditgeber für Tech-Firmen",
+  "bausteine": [
+    { "icon": "bank", "name": "Kredite" },
+    { "icon": "code", "name": "Tech-Firmen" },
+    { "icon": "wallet", "name": "Ausschüttung" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Zinsen", "icon": "pct", "anteil": 82, "text": "Laufende Zinsen auf die vergebenen Kredite. 939,4 Mio. $." },
+      { "name": "Zinsen als neue Schuld", "icon": "loop", "anteil": 8, "text": "Zinsen, die nicht bar gezahlt, sondern der Kreditschuld zugeschlagen werden (PIK). 92,8 Mio. $." },
+      { "name": "Dividenden", "icon": "coin", "anteil": 8, "text": "Erträge aus Vorzugs- und Stammaktien von Portfolio-Firmen, teils als neue Anteile. 92,3 Mio. $." },
+      { "name": "Sonstiges", "icon": "dots", "anteil": 2, "text": "Gebühren und andere Erträge. 20,9 Mio. $." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent des Portfolios sind erstrangig besicherte Kredite?",
+    "antwort": 77,
+    "einheit": "%",
+    "text": "10,98 von 14,29 Mrd. $ (76,8 %) steckten Ende 2025 in erstrangig besicherten Krediten."
+  },
+  "staerken": [
+    { "icon": "dots", "titel": "Breit gestreut", "kurz": "199 Firmen in 39 Branchen.", "text": "Das Portfolio von 14,3 Mrd. $ verteilt sich auf 199 Unternehmen. Im Schnitt stecken 71,8 Mio. $ in einer Firma." },
+    { "icon": "shield", "titel": "Meist erstrangig", "kurz": "Zuerst bedient bei Problemen.", "text": "Rund 77 % sind erstrangig besicherte Kredite. Gerät ein Schuldner in Not, werden diese Gläubiger zuerst bedient." },
+    { "icon": "eye", "titel": "Wenige Ausfälle", "kurz": "0,2 % ohne Zinszahlung.", "text": "Ende 2025 waren Kredite im Wert von nur 0,2 % des Portfolios (Marktwert) als notleidend eingestuft." }
+  ],
+  "risiken": [
+    { "icon": "down", "titel": "Sinkende Zinsen", "kurz": "96,2 % der Kredite sind variabel.", "text": "Fast alle Kredite haben variable Zinsen. Senken die Notenbanken die Leitzinsen, sinken auch die Zinseinnahmen." },
+    { "icon": "code", "titel": "Abhängig von Tech", "kurz": "Klumpen in einer Branche.", "text": "Das Geld steckt überwiegend in Software- und Technologie-Firmen. Gerät diese Branche unter Druck, trifft das viele Kredite zugleich." },
+    { "icon": "scale", "titel": "Arbeitet mit Schulden", "kurz": "Nettoverschuldung 0,75 × Eigenkapital.", "text": "Die Firma leiht sich selbst Geld, um mehr Kredite zu vergeben. Das erhöht die Erträge, verstärkt aber auch Verluste." }
+  ],
+  "quiz": {
+    "frage": "An wie viele Unternehmen hatte OTF Ende 2025 Geld verliehen oder sich beteiligt?",
+    "optionen": ["19", "199", "1.999"],
+    "richtig": 1,
+    "text": "Das Portfolio umfasste Ende 2025 199 Unternehmen aus 39 Branchen."
+  },
+  "belege": [
+    { "titel": "Blue Owl Technology Finance Corp. Announces December 31, 2025 Financial Results (Form 8-K, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1747777/000174777726000013/exhibit991-otfxpressrelease.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Blue Owl Technology Finance Corp. Announces December 31, 2025 Financial Results (Barchart)", "url": "https://www.barchart.com/story/news/290059/blue-owl-technology-finance-corp-announces-december-31-2025-financial-results", "abgerufen": "2026-12-06" }
+  ]
+}

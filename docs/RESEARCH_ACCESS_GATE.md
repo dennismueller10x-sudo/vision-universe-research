@@ -48,6 +48,12 @@ Originaldokumente liegen unter `__research/content/`, werden am ursprünglichen
 URL ausgeführt und behalten Query, Hash, relative Assets und Script-Reihenfolge.
 Diese Originaldateien sind keine geschützte API und bleiben technisch abrufbar.
 
+Antwortet der Rand beim Laden des Originaldokuments mit 502, 503 oder 504 (meist
+kurz nach einer Pages-Auslieferung), lädt die Maske es höchstens zweimal nach,
+nach 1,5 s und nach 4 s. Erst danach erscheint „Die Seite konnte nicht geladen
+werden“. 401, 403, 404, andere Status und Netzfehler werden nicht wiederholt
+(07.12.2026; Test in `scripts/access-gate/build.test.mjs`).
+
 Bestehende Links und 404-Verhalten bleiben bestehen. Nicht vorhandene Routen
 werden durch diese Änderung nicht zu neuen Produktseiten. Die vorhandene
 Aktien-Detailseite ist beispielsweise `/quant/#/aktie/NVDA`.

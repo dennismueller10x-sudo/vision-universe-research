@@ -1,0 +1,49 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "WYY",
+  "stand": "2026-12-07",
+  "hook": "Drei Fünftel des Umsatzes bringen *keinen Cent* Bruttogewinn.",
+  "satz": "Ein IT-Dienstleister aus Virginia, der für US-Behörden Diensthandys, Mobilfunkverträge, Rechnungen und digitale Ausweise verwaltet.",
+  "karte": "Handyverwalter für US-Behörden",
+  "bausteine": [
+    { "icon": "phone", "name": "Mobilfunk" },
+    { "icon": "gear", "name": "Verwaltung" },
+    { "icon": "key", "name": "Identitäten" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Mobilfunk-Durchleitung", "icon": "antenna", "anteil": 61, "text": "WidePoint zahlt Handy- und Datenrechnungen für Kunden und reicht sie weiter. 91,9 Mio. $, ohne Bruttogewinn." },
+      { "name": "Verwaltungsgebühren", "icon": "gear", "anteil": 26, "text": "Laufende Gebühren für die Verwaltung von Geräten, Verträgen und Ausweisen. 39,1 Mio. $." },
+      { "name": "Weiterverkauf", "icon": "box", "anteil": 9, "text": "Weiterverkauf von Geräten, Software und anderen Leistungen. 14,2 Mio. $." },
+      { "name": "Stundenleistungen", "icon": "clock", "anteil": 4, "text": "Nach Aufwand abgerechnete Projekte und Beratung. 5,4 Mio. $." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent vom Bruttogewinn 2025 kamen aus der Durchleitung von Mobilfunkrechnungen?",
+    "antwort": 0,
+    "einheit": "%",
+    "text": "0 %: Diese Sparte brachte 91,9 Mio. $ Umsatz, aber keinen Bruttogewinn. Die ganzen 21,0 Mio. $ kamen aus den Diensten."
+  },
+  "staerken": [
+    { "icon": "shield", "titel": "FedRAMP-Zulassung", "kurz": "Plattform für Bundesbehörden geprüft.", "text": "Im Februar 2025 erhielt die Verwaltungsplattform ITMS den Status FedRAMP Authorized. Das ist eine Sicherheitsprüfung, die US-Bundesbehörden für Cloud-Dienste verlangen." },
+    { "icon": "loop", "titel": "Wiederkehrende Gebühren", "kurz": "Dienste laufen über Jahre.", "text": "Die Verwaltungsgebühren stiegen 2025 von 35,8 auf 39,1 Mio. $. Die Bruttomarge der Dienste lag bei 36 % nach 34 % im Vorjahr." },
+    { "icon": "up", "titel": "Wachsender Umsatz", "kurz": "Plus 6 % im Jahr 2025.", "text": "Der Umsatz stieg 2025 von 142,6 auf 150,5 Mio. $, vor allem durch mehr Aufträge von Bundesbehörden." }
+  ],
+  "risiken": [
+    { "icon": "building", "titel": "Ein Großauftrag dominiert", "kurz": "77 % vom Umsatz aus einem DHS-Vertrag.", "text": "2025 kamen rund 77 % des Umsatzes aus dem Mobilfunk-Vertrag CWMS des US-Heimatschutzministeriums. Fällt er weg, bricht der Großteil des Geschäfts ein." },
+    { "icon": "scale", "titel": "Neuvergabe angefochten", "kurz": "Zuschlag für CWMS 3.0 wird neu geprüft.", "text": "Im Juni 2026 erhielt WidePoint den Folgeauftrag. Nach einem Einspruch beim Rechnungshof GAO muss das Ministerium seit September 2026 neu bewerten, der Ausgang ist offen." },
+    { "icon": "pct", "titel": "Dünne Marge", "kurz": "14 % Bruttomarge insgesamt.", "text": "Weil die Mobilfunkrechnungen nur durchgereicht werden, bleiben von 100 $ Umsatz rund 14 $ Bruttogewinn. 2025 gab es einen kleinen operativen Verlust." }
+  ],
+  "quiz": {
+    "frage": "Wer ist der mit Abstand größte Kunde von WidePoint?",
+    "optionen": ["US-Heimatschutzministerium", "US-Post", "Ein Mobilfunkkonzern"],
+    "richtig": 0,
+    "text": "Das US-Heimatschutzministerium DHS: Sein Vertrag CWMS brachte 2025 rund 77 % des Umsatzes."
+  },
+  "belege": [
+    { "titel": "WidePoint Corporation: Jahresbericht Form 10-K für 2025 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1034760/000165495426002749/wyy_10k.htm", "abgerufen": "2026-12-07" },
+    { "titel": "WidePoint Corporation: Form 8-K mit Jahresergebnis 2025 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1034760/000165495426003114/wyy_8k.htm", "abgerufen": "2026-12-07" },
+    { "titel": "WidePoint Corporation: Quartalsbericht Form 10-Q zum 30.09.2026 mit Stand zu CWMS 3.0 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1034760/000165495426009733/wyy_10q.htm", "abgerufen": "2026-12-07" }
+  ]
+}

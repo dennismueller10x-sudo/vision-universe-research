@@ -1,0 +1,48 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "VIP",
+  "stand": "2026-12-07",
+  "hook": "Ein *Gaskraftwerk*, das lange vor allem Bitcoins schürfte.",
+  "satz": "Vulcan, bis Juli 2026 Greenidge Generation, betreibt ein Gaskraftwerk in Dresden (New York), verkauft Strom, schürft Bitcoin und plant KI-Rechenzentren.",
+  "karte": "Strom und Standorte für Rechenzentren",
+  "bausteine": [
+    { "icon": "bolt", "name": "Kraftwerk" },
+    { "icon": "coin", "name": "Bitcoin" },
+    { "icon": "building", "name": "Rechenzentren" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Strom und Kapazität", "icon": "bolt", "anteil": 37, "text": "Verkauf von Strom und Bereitschaft an das Netz in New York. 22,1 Mio. $, mehr als doppelt so viel wie 2024." },
+      { "name": "Hosting", "icon": "building", "anteil": 37, "text": "Betrieb von Mining-Rechnern für den Kunden NYDIG gegen Gebühren. 21,5 Mio. $." },
+      { "name": "Bitcoin-Mining", "icon": "coin", "anteil": 26, "text": "Eigenes Schürfen von Bitcoin. 15,2 Mio. $ Umsatz." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "2025 kamen 37 % vom Umsatz aus dem Stromverkauf. Wie viel Prozent waren es 2024?",
+    "antwort": 18,
+    "einheit": "%",
+    "text": "2024 brachte der Stromverkauf nur 18 % vom Umsatz. 2025 waren es 22,1 von 58,8 Mio. $."
+  },
+  "staerken": [
+    { "icon": "bolt", "titel": "Eigenes Kraftwerk", "kurz": "106 MW am Netz in New York.", "text": "Das Gaskraftwerk in Dresden speist Strom ins Netz des Staates New York ein. Strom ist für Rechenzentren oft der Engpass." },
+    { "icon": "pin", "titel": "Weitere Standorte", "kurz": "654 MW in Planung.", "text": "Neben Dresden entwickelt Vulcan einen Standort in Columbus (Mississippi) mit 40 MW gesichertem Netzstrom." },
+    { "icon": "down", "titel": "Schulden abgebaut", "kurz": "Neues Kapital von 39,4 Mio. $.", "text": "Mit einer Investition von 39,4 Mio. $ im September 2026 sollen die restlichen 33,1 Mio. $ Anleihen mit Fälligkeit 2026 getilgt werden." }
+  ],
+  "risiken": [
+    { "icon": "coin", "titel": "Bitcoin-Abhängigkeit", "kurz": "Mining bringt ein Viertel vom Umsatz.", "text": "Mining und Hosting hängen am Bitcoin-Preis. 2025 schürfte die Firma 371 Bitcoin, 570 weniger als im Vorjahr." },
+    { "icon": "leaf", "titel": "Umweltgenehmigungen", "kurz": "Luftreinhalte-Erlaubnis nötig.", "text": "Das Kraftwerk braucht Genehmigungen der Umweltbehörde von New York, darunter eine Title-V-Luftgenehmigung. Ohne sie wäre der Betrieb gefährdet." },
+    { "icon": "users", "titel": "Mehr Aktien im Umlauf", "kurz": "17,1 Mio. neue Aktien.", "text": "Für die Investition gab Vulcan 17,1 Mio. neue Aktien zu 1,71 $ aus, dazu eine wandelbare Anleihe über 10 Mio. $." }
+  ],
+  "quiz": {
+    "frage": "Wie hieß Vulcan Infrastructure and Power bis Juli 2026?",
+    "optionen": ["Greenidge Generation", "Riot Platforms", "Vistra"],
+    "richtig": 0,
+    "text": "Greenidge Generation benannte sich 2026 um und handelt seitdem unter dem Kürzel VIP."
+  },
+  "belege": [
+    { "titel": "Greenidge Generation: Jahresbericht 2025 (Form 10-K, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1844971/000184497126000011/gree-20251231.htm", "abgerufen": "2026-12-07" },
+    { "titel": "Greenidge Generation: vorläufige Ergebnisse 2025 (Stock Titan)", "url": "https://www.stocktitan.net/news/GREE/greenidge-generation-reports-preliminary-financial-and-operating-5tuutg8whyeb.html", "abgerufen": "2026-12-07" },
+    { "titel": "Dealroom: Vulcan closes $39M investment to clear debt and fund AI data center push", "url": "https://dealroom.co/news/150168-vulcan-closes-39m-investment-to-clear-debt-and-fund-ai-data-center-push", "abgerufen": "2026-12-07" }
+  ]
+}

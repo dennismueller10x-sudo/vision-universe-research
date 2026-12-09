@@ -1,0 +1,58 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "FSS",
+  "stand": "2026-12-06",
+  "hook": "Die Firma heißt Signal, verdient am meisten mit *Spezialfahrzeugen*.",
+  "satz": "Federal Signal baut Spezialfahrzeuge wie Kehrmaschinen, Kanalreiniger und Saugbagger sowie Blaulichter, Sirenen und Warnsysteme.",
+  "karte": "Spezialfahrzeuge für Städte",
+  "bausteine": [
+    { "icon": "truck", "name": "Fahrzeuge" },
+    { "icon": "gear", "name": "Teile & Miete" },
+    { "icon": "bolt", "name": "Warntechnik" }
+  ],
+  "segmente": {
+    "gj": 2025,
+    "einheit": "Mio. $",
+    "items": [
+      { "name": "Umwelttechnik", "icon": "truck", "umsatz": 1837.5, "gewinn": 324.6, "text": "Kehrmaschinen, Kanalreiniger, Saugbagger, Müllwagen und Anhänger. 1.837,5 Mio. $ Umsatz, 324,6 Mio. $ operativer Gewinn." },
+      { "name": "Sicherheitstechnik", "icon": "bolt", "umsatz": 343.0, "gewinn": 81.5, "text": "Blaulichter und Sirenen für Einsatzfahrzeuge, Industriesignale und Warnsysteme. 343,0 Mio. $ Umsatz, 81,5 Mio. $ Gewinn." }
+    ]
+  },
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Fahrzeuge und Geräte", "icon": "truck", "anteil": 66, "text": "Verkauf neuer und gebrauchter Spezialfahrzeuge und Maschinen: 1.434,8 Mio. $." },
+      { "name": "Ersatzteile", "icon": "gear", "anteil": 12, "text": "Teile für die Fahrzeuge der Umwelttechnik-Sparte: 265,8 Mio. $." },
+      { "name": "Blaulicht und Sirenen", "icon": "shield", "anteil": 10, "text": "Ausrüstung für Polizei, Feuerwehr und Rettung: 222,9 Mio. $." },
+      { "name": "Signal- und Warntechnik", "icon": "antenna", "anteil": 6, "text": "Industriesignale, Alarmanlagen und öffentliche Warnsysteme: 120,1 Mio. $." },
+      { "name": "Vermietung", "icon": "key", "anteil": 3, "text": "Mieterlöse aus Fahrzeugen und Geräten: 72,9 Mio. $." },
+      { "name": "Sonstiges", "icon": "dots", "anteil": 3, "text": "Andere Erlöse der Umwelttechnik-Sparte: 64,0 Mio. $." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent des Umsatzes kommen aus Spezialfahrzeugen, Teilen und Miete statt aus Signaltechnik?",
+    "antwort": 84,
+    "einheit": "%",
+    "text": "1.837,5 von 2.180,5 Mio. $ Umsatz erzielte 2025 die Umwelttechnik-Sparte mit Kehrmaschinen, Saugbaggern und Co."
+  },
+  "staerken": [
+    { "icon": "star", "titel": "Viele bekannte Marken", "kurz": "Elgin, Vactor, Guzzler und mehr.", "text": "Die Fahrzeuge werden unter rund zwei Dutzend Marken in den USA und Kanada gebaut. Viele davon sind in ihrer Nische etabliert." },
+    { "icon": "loop", "titel": "Ersatzteile und Service", "kurz": "Teile und Miete für die Flotten.", "text": "Ersatzteile und Vermietung brachten 2025 zusammen 338,7 Mio. $. Sie hängen am Bestand an Fahrzeugen, nicht nur an Neuverkäufen." },
+    { "icon": "cart", "titel": "Wachstum durch Zukäufe", "kurz": "2025 u. a. New Way gekauft.", "text": "Für den Müllwagen-Hersteller New Way zahlte Federal Signal Ende 2025 rund 413 Mio. $. Dazu kam unter anderem Hog (Hochdruck-Wasserstrahltechnik)." }
+  ],
+  "risiken": [
+    { "icon": "bank", "titel": "Abhängig von Kommunen", "kurz": "Öffentliche Haushalte entscheiden.", "text": "Viele Kunden sind Städte und Behörden. Knappe Budgets, Haushaltssperren oder Ausschreibungen können Aufträge verzögern." },
+    { "icon": "truck", "titel": "Lieferketten", "kurz": "Fahrgestelle kommen von außen.", "text": "Motoren und Fahrgestelle stammen von wenigen Zulieferern. Fehlen sie, stockt laut Bericht die Produktion." },
+    { "icon": "chart", "titel": "Konjunktur", "kurz": "Schwäche kommt verzögert an.", "text": "Laut Bericht folgen die Verkäufe an Behörden der US-Wirtschaft mit ein bis zwei Jahren Verzögerung. Auch Industriekunden investieren dann weniger." }
+  ],
+  "quiz": {
+    "frage": "Was baut Federal Signal NICHT?",
+    "optionen": ["Kehrmaschinen", "Passagierflugzeuge", "Sirenen"],
+    "richtig": 1,
+    "text": "Federal Signal baut Kehrmaschinen, Kanalreiniger, Müllwagen sowie Blaulichter und Sirenen, aber keine Flugzeuge."
+  },
+  "belege": [
+    { "titel": "Federal Signal: Jahresbericht Form 10-K für 2025 (Sparten, Produktumsätze, Zukäufe, Risiken)", "url": "https://www.sec.gov/Archives/edgar/data/277509/000162828026011576/fss-20251231.htm", "abgerufen": "2026-12-06" },
+    { "titel": "SEC EDGAR: Einreichung des Form 10-K von Federal Signal (25.02.2026)", "url": "https://www.sec.gov/Archives/edgar/data/277509/000162828026011576/0001628280-26-011576-index.htm", "abgerufen": "2026-12-06" }
+  ]
+}

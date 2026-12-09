@@ -1,0 +1,51 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "CCBG",
+  "stand": "2026-12-06",
+  "hook": "Eine Bank, die rund *81 %* ihrer Erlöse in Florida verdient.",
+  "satz": "Regionalbank aus Tallahassee mit 62 Filialen in Florida, Georgia und Alabama, dazu Baufinanzierung und Vermögensverwaltung.",
+  "karte": "Regionalbank im Südosten der USA",
+  "bausteine": [
+    { "icon": "bank", "name": "Bank" },
+    { "icon": "home", "name": "Baukredite" },
+    { "icon": "chart", "name": "Vermögen" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Zinsüberschuss", "icon": "bank", "anteil": 68, "text": "Zinsen aus Krediten und Anlagen minus Zinsen für Einlagen: 171,6 Mio. $." },
+      { "name": "Kontogebühren", "icon": "wallet", "anteil": 9, "text": "Kontoführung, Überziehung und Geschäftskonten: 22,1 Mio. $." },
+      { "name": "Vermögensverwaltung", "icon": "chart", "anteil": 8, "text": "Treuhand, Depots und Anlageberatung: 20,7 Mio. $." },
+      { "name": "Baufinanzierung", "icon": "home", "anteil": 7, "text": "Erlöse aus Hypotheken, die an Investoren weiterverkauft werden: 17,0 Mio. $." },
+      { "name": "Kartengebühren", "icon": "card", "anteil": 6, "text": "Gebühren aus Kartenzahlungen der Kunden: 14,7 Mio. $." },
+      { "name": "Sonstiges", "icon": "dots", "anteil": 3, "text": "Weitere Erträge: 8,0 Mio. $." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Welcher Anteil der Erlöse stammt aus Florida?",
+    "antwort": 81,
+    "einheit": "%",
+    "text": "Rund 81 % der Erlöse kommen aus Florida, rund 17 % aus Georgia und 2 % aus anderen Gebieten."
+  },
+  "staerken": [
+    { "icon": "up", "titel": "Höherer Gewinn", "kurz": "61,6 Mio. $ nach 52,9 Mio. $.", "text": "Der Gewinn für die Aktionäre stieg 2025 auf 61,6 Mio. $, getragen von höherem Zinsüberschuss und mehr Gebührenerträgen." },
+    { "icon": "loop", "titel": "Viele Gebührenquellen", "kurz": "82,4 Mio. $ Erträge neben Zinsen.", "text": "Konten, Karten, Vermögensverwaltung und Baufinanzierung brachten 2025 zusammen 82,4 Mio. $, ein Plus von 8,4 %." },
+    { "icon": "pin", "titel": "Dichtes Netz", "kurz": "62 Filialen, 108 Geldautomaten.", "text": "Dazu kommen 28 Büros der Baufinanzierungstochter Capital City Home Loans im Südosten der USA." }
+  ],
+  "risiken": [
+    { "icon": "home", "titel": "Viel Immobilien", "kurz": "85,7 % der Kredite mit Immobilien.", "text": "Ende 2025 waren rund 85,7 % der Kredite durch Immobilien besichert, vor allem in Florida und Georgia. Fallende Preise träfen die Bank stark." },
+    { "icon": "drop", "titel": "Hurrikane", "kurz": "Naturkatastrophen in der Region.", "text": "Ein Hurrikan kann Häuser beschädigen, die als Sicherheit dienen, und das Neugeschäft bremsen. Die Bank nennt das selbst als Risiko." },
+    { "icon": "pct", "titel": "Zinsen", "kurz": "Marge sank im 4. Quartal.", "text": "Die Nettozinsmarge lag im vierten Quartal 2025 bei 4,26 %, 8 Basispunkte unter dem Vorquartal. Ändern sich die Leitzinsen, kann sich die Marge schnell verschieben." }
+  ],
+  "quiz": {
+    "frage": "In welchem Bundesstaat sitzt die Zentrale von Capital City Bank?",
+    "optionen": ["Florida", "Georgia", "Alabama"],
+    "richtig": 0,
+    "text": "Die Zentrale liegt in Tallahassee, der Hauptstadt von Florida."
+  },
+  "belege": [
+    { "titel": "Capital City Bank Group: Jahresbericht 2025 (Form 10-K)", "url": "https://www.sec.gov/Archives/edgar/data/726601/000072660126000007/ccbg-20251231.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Capital City Bank Group: Ergebnisse viertes Quartal 2025 (SEC 8-K, Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/726601/000072660126000002/ex991.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Capital City Bank Group, Inc. Reports Fourth Quarter 2025 Results", "url": "https://investors.ccbg.com/news-events/press-releases/detail/228/capital-city-bank-group-inc-reports-fourth-quarter-2025", "abgerufen": "2026-12-06" }
+  ]
+}

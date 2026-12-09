@@ -1,0 +1,49 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "AROW",
+  "stand": "2026-12-06",
+  "hook": "Eine Regionalbank, die viele Kunden über *Autohändler* gewinnt.",
+  "satz": "Eine Regionalbank aus Glens Falls im Norden des Bundesstaats New York mit 38 Filialen, Versicherungsagentur und Vermögensverwaltung.",
+  "karte": "Regionalbank im Norden New Yorks",
+  "bausteine": [
+    { "icon": "bank", "name": "Bank" },
+    { "icon": "car", "name": "Autokredite" },
+    { "icon": "shield", "name": "Versicherung" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Zinsüberschuss", "icon": "pct", "anteil": 80, "text": "Zinsen aus Krediten minus Zinsen für Einlagen: 133,2 Mio. $ von 165,6 Mio. $ Erträgen." },
+      { "name": "Kundengebühren", "icon": "card", "anteil": 7, "text": "Gebühren für Konten, Karten und weitere Bankdienste: 11,1 Mio. $." },
+      { "name": "Treuhand und Anlage", "icon": "gem", "anteil": 6, "text": "Treuhand, Nachlässe, Altersvorsorge und Vermögensverwaltung: 10,3 Mio. $." },
+      { "name": "Versicherungen", "icon": "shield", "anteil": 5, "text": "Provisionen der eigenen Versicherungsagentur mit neun Büros: 7,7 Mio. $." },
+      { "name": "Sonstiges", "icon": "dots", "anteil": 2, "text": "Gewinne aus Wertpapieren, Kreditverkäufen und weitere Erträge: 3,4 Mio. $." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Welcher Anteil aller Kredite waren Ende 2025 Verbraucherkredite (in %)?",
+    "antwort": 33,
+    "einheit": "%",
+    "text": "Verbraucherkredite summierten sich Ende 2025 auf 1.076 Mio. $, das sind 33 % aller Kredite. Ein Teil davon kommt über Autohändler."
+  },
+  "staerken": [
+    { "icon": "up", "titel": "Deutlich mehr Gewinn", "kurz": "44,0 statt 29,7 Mio. $.", "text": "Der Gewinn stieg 2025 auf 44,0 Mio. $ nach 29,7 Mio. $ im Vorjahr. Der Zinsüberschuss wuchs von 111,7 auf 133,2 Mio. $." },
+    { "icon": "car", "titel": "Autohändler-Netz", "kurz": "Kredite über Händler in NY und VT.", "text": "Über ein großes Netz von Autohändlern in New York und Vermont kauft die Bank Ratenverträge an und erreicht so viele Kunden." },
+    { "icon": "loop", "titel": "Mehrere Ertragsquellen", "kurz": "Versicherung und Treuhand.", "text": "Neben dem Kreditgeschäft bringen Versicherungsagentur, Treuhand und Vermögensverwaltung zusammen rund ein Fünftel der Erträge." }
+  ],
+  "risiken": [
+    { "icon": "car", "titel": "Risiko Autokredite", "kurz": "Verbraucher zahlen nicht immer.", "text": "Laut Jahresbericht tragen indirekte Verbraucherkredite zusätzliche Risiken. In einer Rezession können Ausfälle bei Autokrediten steigen." },
+    { "icon": "pin", "titel": "Eine Region", "kurz": "Fokus auf Nord-New York.", "text": "Kunden und Einlagen stammen vor allem aus der eigenen Region. Eine schwächere Wirtschaft dort trifft die Bank direkt." },
+    { "icon": "building", "titel": "Geplante Übernahme", "kurz": "Fusion mit Adirondack Bancorp.", "text": "Im Februar 2026 vereinbarte Arrow die Übernahme von Adirondack Bancorp. Die Zusammenführung von Systemen und Teams birgt Risiken." }
+  ],
+  "quiz": {
+    "frage": "Wie viele Bankfilialen hatte Arrow Ende 2025?",
+    "optionen": ["8 Filialen", "38 Filialen", "380 Filialen"],
+    "richtig": 1,
+    "text": "Arrow Bank hatte Ende 2025 38 Filialen, 9 Versicherungsbüros und 578 Vollzeitstellen."
+  },
+  "belege": [
+    { "titel": "Arrow Financial: Jahresbericht 2025 (Form 10-K, Erträge, Kredite, Fusion)", "url": "https://www.sec.gov/Archives/edgar/data/717538/000071753826000037/arow-20251231.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Arrow reports 4th quarter net income of $14.0 million and $44.0 million for 2025 (Mitteilung, Form 8-K)", "url": "https://www.sec.gov/Archives/edgar/data/717538/000071753826000007/ex99-earningsye2025.htm", "abgerufen": "2026-12-06" }
+  ]
+}

@@ -1,7 +1,7 @@
 {
   "schemaVersion": "rejection-ledger-1.0.0",
   "auftrag": "Owner 18.09.2026 P0: Rejection-Checkpoint klassifizieren statt loeschen",
-  "checkedAt": "2026-12-05T08:24:26.696Z",
+  "checkedAt": "2026-12-08T22:31:49.687Z",
   "applied": true,
   "staleAfterDays": 7,
   "checkpointsFound": 1,
@@ -9,68 +9,28 @@
     {
       "file": ".market-cache/tiingo/checkpoints/incremental.json",
       "runId": "incremental",
-      "total": 4,
+      "total": 5,
       "byClass": {
         "PERMANENT_REJECT": 0,
-        "TEMPORARY_REJECT": 4,
+        "TEMPORARY_REJECT": 5,
         "STALE_REJECT": 0
       },
       "byCode": {
         "unexplained_adjustment_step": 1,
-        "adjustment_status_contradicted": 3
+        "adjustment_status_contradicted": 4
       },
-      "retryDue": 0,
-      "keptBlocked": 4,
-      "oldest": "2026-12-04T22:50:56.376Z",
-      "newest": "2026-12-04T23:17:01.037Z",
-      "keptExamples": [
-        {
-          "securityId": "ref_FFTT",
-          "codes": [
-            "unexplained_adjustment_step"
-          ],
-          "class": "TEMPORARY_REJECT",
-          "reason": "Anbieter-, Daten- oder Qualitaetszustand, 1-mal gesehen (Frist 20 h)",
-          "at": "2026-12-04T22:50:56.376Z",
-          "confirmations": 1
-        },
-        {
-          "securityId": "ref_NEWTO",
-          "codes": [
-            "adjustment_status_contradicted"
-          ],
-          "class": "TEMPORARY_REJECT",
-          "reason": "Anbieter-, Daten- oder Qualitaetszustand, 1-mal gesehen (Frist 20 h)",
-          "at": "2026-12-04T23:06:58.452Z",
-          "confirmations": 1
-        },
-        {
-          "securityId": "ref_PS",
-          "codes": [
-            "adjustment_status_contradicted"
-          ],
-          "class": "TEMPORARY_REJECT",
-          "reason": "Anbieter-, Daten- oder Qualitaetszustand, 1-mal gesehen (Frist 20 h)",
-          "at": "2026-12-04T23:13:01.989Z",
-          "confirmations": 1
-        },
-        {
-          "securityId": "ref_SCAG",
-          "codes": [
-            "adjustment_status_contradicted"
-          ],
-          "class": "TEMPORARY_REJECT",
-          "reason": "Anbieter-, Daten- oder Qualitaetszustand, 1-mal gesehen (Frist 20 h)",
-          "at": "2026-12-04T23:17:01.037Z",
-          "confirmations": 1
-        }
-      ]
+      "retryDue": 5,
+      "keptBlocked": 0,
+      "oldest": "2026-12-07T22:51:13.194Z",
+      "newest": "2026-12-07T23:17:18.302Z",
+      "keptExamples": [],
+      "removed": 5
     }
   ],
   "totals": {
-    "before": 4,
-    "retryDue": 0,
-    "keptBlocked": 4,
-    "removed": 0
+    "before": 5,
+    "retryDue": 5,
+    "keptBlocked": 0,
+    "removed": 5
   }
 }

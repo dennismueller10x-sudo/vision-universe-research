@@ -1,0 +1,47 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "TGB",
+  "stand": "2026-12-07",
+  "hook": "Eine Kupfermine, die ihr Kupfer *ohne Grube* aus dem Boden löst.",
+  "satz": "Ein kanadischer Bergbaukonzern, der in British Columbia die Kupfermine Gibraltar betreibt und in Arizona Kupfer direkt im Gestein löst.",
+  "karte": "Kupferförderer aus Kanada",
+  "bausteine": [
+    { "icon": "factory", "name": "Gibraltar" },
+    { "icon": "drop", "name": "Florence" },
+    { "icon": "gem", "name": "Molybdän" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Kupfer", "icon": "factory", "anteil": 91, "text": "Kupferkonzentrat aus Gibraltar und erste Kupferkathoden. 610,9 Mio. kanadische Dollar." },
+      { "name": "Molybdän", "icon": "gem", "anteil": 8, "text": "Nebenprodukt aus demselben Erz, genutzt für Stahl. 52,6 Mio. kanadische Dollar." },
+      { "name": "Silber, Gold, Sonstiges", "icon": "coin", "anteil": 1, "text": "Kleine Mengen Silber und Gold im Konzentrat. Zusammen rund 9,5 Mio. kanadische Dollar." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent der Erlöse kamen 2025 aus Kupfer?",
+    "antwort": 91,
+    "einheit": "%",
+    "text": "610,9 von 672,9 Mio. kanadischen Dollar Umsatz stammten aus Kupfer. Der Rest vor allem aus Molybdän."
+  },
+  "staerken": [
+    { "icon": "factory", "titel": "Große Mine in Kanada", "kurz": "Gibraltar gehört zu 100 % Taseko.", "text": "Gibraltar förderte 2025 rund 98 Mio. Pfund Kupfer. Seit März 2024 gehört die Mine vollständig Taseko." },
+    { "icon": "drop", "titel": "Neue Mine in Arizona", "kurz": "Florence produziert seit Februar 2026.", "text": "Bei Florence wird Kupfer mit Lösung aus dem Gestein gewaschen, ohne offene Grube. Der Bau kostete 275 Mio. US-Dollar." },
+    { "icon": "up", "titel": "Mehr Kupfer geplant", "kurz": "Ziel 2026: 110 bis 115 Mio. Pfund.", "text": "Mit Florence will Taseko 2026 insgesamt 110 bis 115 Mio. Pfund Kupfer erzeugen. Die volle Kapazität von Florence liegt bei 85 Mio. Pfund im Jahr." }
+  ],
+  "risiken": [
+    { "icon": "chart", "titel": "Abhängig vom Kupferpreis", "kurz": "Neun Zehntel der Erlöse aus Kupfer.", "text": "Fällt der Kupferpreis, sinken die Erlöse direkt. Verkauft wird in US-Dollar, die Kosten in Gibraltar fallen in kanadischen Dollar an." },
+    { "icon": "bank", "titel": "Hohe Schulden", "kurz": "Nettoschulden 559 Mio. kanadische Dollar.", "text": "Ende 2025 standen Anleihen über 674 Mio. kanadische Dollar in der Bilanz. 2025 gab es einen Nettoverlust von 30,1 Mio. kanadischen Dollar." },
+    { "icon": "gear", "titel": "Anlauf von Florence", "kurz": "Neue Technik muss sich bewähren.", "text": "Florence soll 2026 nur 30 bis 35 Mio. Pfund liefern, weit unter der vollen Kapazität. Verzögerungen beim Hochfahren kosten Erlöse." }
+  ],
+  "quiz": {
+    "frage": "Wo liegt die neue Kupfermine Florence von Taseko?",
+    "optionen": ["British Columbia", "Arizona", "Chile"],
+    "richtig": 1,
+    "text": "Florence liegt in Arizona und liefert seit Februar 2026 Kupferkathoden. Gibraltar liegt in British Columbia."
+  },
+  "belege": [
+    { "titel": "Taseko Mines: Lagebericht (MD&A) zum Geschäftsjahr 2025, Form 40-F", "url": "https://www.sec.gov/Archives/edgar/data/878518/000106299326001708/exhibit99-3.htm", "abgerufen": "2026-12-07" },
+    { "titel": "Taseko: Ergebnisse viertes Quartal 2025 und Produktionsstart bei Florence Copper", "url": "https://www.barchart.com/story/news/291974/taseko-announces-strong-fourth-quarter-financial-results-and-commencement-of-copper-production-at-florence-copper", "abgerufen": "2026-12-07" }
+  ]
+}

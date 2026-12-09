@@ -1,0 +1,48 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "TRN",
+  "stand": "2026-12-06",
+  "hook": "Der Güterwagen-Bauer, der mehr am *Vermieten* verdient.",
+  "satz": "Ein US-Konzern, der Güterwagen für die Bahn baut, umrüstet und vor allem an Industrie und Bahngesellschaften vermietet.",
+  "karte": "Güterwagen bauen und vermieten",
+  "bausteine": [
+    { "icon": "factory", "name": "Wagenbau" },
+    { "icon": "key", "name": "Vermietung" },
+    { "icon": "gear", "name": "Wartung" }
+  ],
+  "segmente": {
+    "gj": 2025,
+    "einheit": "Mio. $",
+    "items": [
+      { "name": "Vermietung & Service", "icon": "key", "umsatz": 1204.8, "gewinn": 708.4, "text": "Vermietet rund 101.500 Güterwagen. Der Gewinn von 708,4 Mio. $ enthält einen Verkaufsgewinn von 194,2 Mio. $." },
+      { "name": "Wagenbau", "icon": "factory", "umsatz": 952.1, "gewinn": 74.3, "text": "Baut und rüstet Güterwagen um, auch für die eigene Flotte. 952,1 Mio. $ Umsatz mit Kunden außerhalb des Konzerns." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent der Trinity-Beschäftigten arbeiten in Mexiko?",
+    "antwort": 57,
+    "einheit": "%",
+    "text": "Ende 2025 arbeiteten 3.460 der 6.110 Beschäftigten in Mexiko, vor allem in den Werken für Güterwagen."
+  },
+  "staerken": [
+    { "icon": "loop", "titel": "Mieten statt Einmalverkauf", "kurz": "Fast 97 % der Flotte vermietet.", "text": "Ende 2025 waren 97,1 % der rund 101.500 Wagen der Mietflotte ausgelastet. Mieten bringen über Jahre planbare Einnahmen." },
+    { "icon": "truck", "titel": "Viele Branchen als Kunden", "kurz": "Chemie, Energie, Agrar, Bau.", "text": "Die Wagen transportieren Chemikalien, Kraftstoffe, Getreide, Baustoffe und Konsumgüter. Das verteilt die Abhängigkeit auf viele Märkte." },
+    { "icon": "box", "titel": "Volle Auftragsbücher", "kurz": "Auftragsbestand 1,7 Mrd. $.", "text": "Ende 2025 lagen Aufträge für neue und umgebaute Güterwagen im Wert von rund 1,7 Mrd. $ vor." }
+  ],
+  "risiken": [
+    { "icon": "down", "titel": "Zyklische Nachfrage", "kurz": "Neubau schwankt stark.", "text": "Die Kundenbranchen sind zyklisch. 2025 lieferte Trinity 46 % weniger Wagen aus, der Umsatz fiel von 3,08 auf 2,16 Mrd. $." },
+    { "icon": "users", "titel": "Fachkräftemangel", "kurz": "Werke brauchen Schweißer und Techniker.", "text": "Der Jahresbericht nennt fehlende Fachkräfte als Risiko für den Betrieb der Werke und Werkstätten." },
+    { "icon": "globe", "titel": "Abhängigkeit von Mexiko", "kurz": "Mehr als die Hälfte arbeitet dort.", "text": "Ein großer Teil der Fertigung liegt in Mexiko. Zölle, Handelsregeln oder Störungen an der Grenze können die Kosten erhöhen." }
+  ],
+  "quiz": {
+    "frage": "Welche Sparte brachte 2025 den meisten Betriebsgewinn?",
+    "optionen": ["Wagenbau", "Vermietung & Service", "Beide gleich viel"],
+    "richtig": 1,
+    "text": "Die Vermietung brachte 708,4 Mio. $ Betriebsgewinn, der Wagenbau 74,3 Mio. $."
+  },
+  "belege": [
+    { "titel": "Trinity Industries: Jahresbericht 2025 (Form 10-K, Segmentzahlen, Mitarbeiter, Risiken)", "url": "https://www.sec.gov/Archives/edgar/data/99780/000009978026000014/trn-20251231.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Trinity Industries: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung, Form 8-K)", "url": "https://www.sec.gov/Archives/edgar/data/99780/000009978026000009/exh991pressrelease12312025.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Railway Age: Trinity – starke Ergebnisse im vierten Quartal und Gesamtjahr 2025", "url": "https://www.railwayage.com/mechanical/freight-cars/trinity-disciplined-lease-pricing-and-active-portfolio-management-deliver-strong-4q25-full-year-results/", "abgerufen": "2026-12-06" }
+  ]
+}

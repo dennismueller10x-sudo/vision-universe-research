@@ -1,0 +1,57 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "NGVT",
+  "stand": "2026-12-06",
+  "hook": "Kohle aus *Sägespänen*, die im Autotank Benzindämpfe schluckt.",
+  "satz": "Ein Spezialchemie-Hersteller aus South Carolina: Aktivkohle für Autotanks und Filter, Zusätze für Asphalt, Farbe für Fahrbahnmarkierungen und Kunststoffe.",
+  "karte": "Aktivkohle und Straßenchemie",
+  "bausteine": [
+    { "icon": "car", "name": "Aktivkohle" },
+    { "icon": "truck", "name": "Asphalt" },
+    { "icon": "flask", "name": "Kunststoffe" }
+  ],
+  "segmente": {
+    "gj": 2025,
+    "einheit": "Mio. $",
+    "items": [
+      { "name": "Aktivkohle", "icon": "car", "umsatz": 606.9, "gewinn": 326.3, "text": "Kohle für Tankentlüftung und Filter. 606,9 Mio. $ Umsatz, 326,3 Mio. $ Sparten-EBITDA." },
+      { "name": "Straßenchemie", "icon": "truck", "umsatz": 400.5, "gewinn": 60.3, "text": "Asphalt-Zusätze und Fahrbahnmarkierungen. 400,5 Mio. $ Umsatz, 60,3 Mio. $ Sparten-EBITDA." },
+      { "name": "Spezialkunststoffe", "icon": "flask", "umsatz": 160.2, "gewinn": 32.1, "text": "Caprolacton für Lacke, Klebstoffe und Bioplastik. 160,2 Mio. $ Umsatz, 32,1 Mio. $ EBITDA." }
+    ]
+  },
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Aktivkohle", "icon": "car", "anteil": 52, "text": "Vor allem für Kanister, die Benzindämpfe aus dem Tank auffangen, dazu Wasser- und Lebensmittelfilter." },
+      { "name": "Asphalt-Zusätze", "icon": "truck", "anteil": 26, "text": "Mittel, mit denen Asphalt kühler gemischt und alter Belag wiederverwertet werden kann." },
+      { "name": "Kunststoffe", "icon": "flask", "anteil": 14, "text": "Caprolacton-Kunststoffe für Beschichtungen, Elastomere und Medizinprodukte." },
+      { "name": "Fahrbahnmarkierung", "icon": "pin", "anteil": 8, "text": "Farbe und Material für Linien auf Straßen." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Aktivkohle bringt 52 % vom Umsatz. Wie viel Prozent vom Sparten-EBITDA?",
+    "antwort": 78,
+    "einheit": "%",
+    "text": "326,3 von 418,7 Mio. $ Sparten-EBITDA kamen 2025 aus der Aktivkohle – Marge 53,8 %."
+  },
+  "staerken": [
+    { "icon": "gem", "titel": "Sehr hohe Marge", "kurz": "53,8 % EBITDA-Marge bei Kohle.", "text": "In der Aktivkohle-Sparte blieben 2025 von 100 $ Umsatz 53,8 $ als Sparten-EBITDA. Das ist für ein Chemiegeschäft ungewöhnlich viel." },
+    { "icon": "car", "titel": "Feste Rolle beim Autobau", "kurz": "Lieferant großer Zulieferer.", "text": "Ingevity beliefert Hersteller von Tank-Kanistern wie PHINIA, MAHLE und Korea Fuel-Tech. Strenge Abgasregeln verlangen solche Systeme." },
+    { "icon": "leaf", "titel": "Rohstoff aus Holzresten", "kurz": "Hartholz-Sägespäne.", "text": "Hauptrohstoff der Aktivkohle sind Sägespäne aus Hartholz. Sie sind leicht verfügbar und kommen von mehreren Lieferanten." }
+  ],
+  "risiken": [
+    { "icon": "bolt", "titel": "Elektroautos", "kurz": "Brauchen keine Benzinkanister.", "text": "Die Kohle-Kanister stecken in Autos mit Verbrennungsmotor und in Hybriden. Reine Elektroautos haben keinen Benzintank und brauchen sie nicht." },
+    { "icon": "users", "titel": "Wenige Großkunden", "kurz": "Top 10 = rund 90 % Autokohle.", "text": "Im Geschäft mit Autokohle brachten die zehn größten Kunden 2025 rund 90 % des Umsatzes. Verliert Ingevity einen davon, fehlt viel." },
+    { "icon": "down", "titel": "Hohe Abschreibungen", "kurz": "Verlust trotz Betriebsgewinn.", "text": "2025 schrieb Ingevity 183,8 Mio. $ Firmenwert der Kunststoff-Sparte und 109,3 Mio. $ auf Anlagen ab. Unterm Strich stand ein Verlust von 167,1 Mio. $." }
+  ],
+  "quiz": {
+    "frage": "Woraus stellt Ingevity seine Aktivkohle vor allem her?",
+    "optionen": ["Steinkohle", "Hartholz-Sägespänen", "Kokosnussschalen"],
+    "richtig": 1,
+    "text": "Hauptrohstoff sind Sägespäne aus Hartholz, die mit Phosphorsäure aktiviert werden."
+  },
+  "belege": [
+    { "titel": "Ingevity: Jahresbericht 2025 (Form 10-K, Sparten, Kunden, Risiken)", "url": "https://www.sec.gov/Archives/edgar/data/1653477/000165347726000014/ngvt-20251231.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Ingevity reports full year and fourth quarter 2025 financial results (Pressemitteilung, SEC 8-K)", "url": "https://www.sec.gov/Archives/edgar/data/1653477/000165347726000010/ex99112312025.htm", "abgerufen": "2026-12-06" }
+  ]
+}

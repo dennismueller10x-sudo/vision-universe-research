@@ -1,0 +1,48 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "PSBD",
+  "stand": "2026-12-06",
+  "hook": "Eine Firma, die an 205 Unternehmen *Kredite* vergibt.",
+  "satz": "Eine Beteiligungsgesellschaft (BDC) aus Kansas, die Unternehmenskredite kauft und die Zinsen größtenteils an ihre Aktionäre ausschüttet.",
+  "karte": "Kreditfonds an der Börse",
+  "bausteine": [
+    { "icon": "bank", "name": "Kredite" },
+    { "icon": "pct", "name": "Zinsen" },
+    { "icon": "coin", "name": "Ausschüttung" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Zinsen", "icon": "pct", "anteil": 95, "text": "Zinsen auf Unternehmenskredite, fast alle mit variablem Zinssatz. 118,3 Mio. $ im Jahr 2025." },
+      { "name": "Dividenden", "icon": "coin", "anteil": 2, "text": "Ausschüttungen aus Beteiligungen, etwa an verbrieften Kreditpaketen (CLO)." },
+      { "name": "Sachzinsen (PIK)", "icon": "loop", "anteil": 1, "text": "Zinsen, die nicht bar gezahlt, sondern auf den Kredit aufgeschlagen werden." },
+      { "name": "Sonstiges", "icon": "dots", "anteil": 2, "text": "Übrige Erträge, etwa Gebühren." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent des Portfolios sind erstrangig besicherte Kredite (First Lien)?",
+    "antwort": 84,
+    "einheit": "%",
+    "text": "84,3 % lagen Ende 2025 in erstrangigen Krediten, 5,0 % in zweitrangigen."
+  },
+  "staerken": [
+    { "icon": "shield", "titel": "Besicherte Kredite", "kurz": "95 % besicherte Darlehen.", "text": "Ende 2025 waren 95 % der langfristigen Anlagen besicherte Unternehmenskredite, die im Ernstfall vorrangig bedient werden." },
+    { "icon": "users", "titel": "Breit gestreut", "kurz": "205 Firmen in 42 Branchen.", "text": "Das Portfolio von rund 1,2 Mrd. $ verteilt sich auf 264 Anlagen in 205 Unternehmen aus 42 Branchen." },
+    { "icon": "star", "titel": "Wenige Ausfälle", "kurz": "0,09 % ohne Zinszahlung.", "text": "Kredite, auf die keine Zinsen mehr gebucht werden, machten Ende 2025 nur 0,09 % des Zeitwerts aus." }
+  ],
+  "risiken": [
+    { "icon": "down", "titel": "Sinkender Substanzwert", "kurz": "NAV fiel auf 14,85 $ je Aktie.", "text": "Wertverluste im Portfolio drückten den Nettoinventarwert im vierten Quartal 2025 von 15,39 $ auf 14,85 $ je Aktie." },
+    { "icon": "scale", "titel": "Hebel", "kurz": "1,54 $ Schulden je 1 $ Eigenkapital.", "text": "Die BDC finanziert ihre Kredite zum Teil mit Schulden. Verluste wirken dadurch stärker auf das Eigenkapital." },
+    { "icon": "pct", "titel": "Abhängig vom Zins", "kurz": "98 % variable Zinsen.", "text": "Fast alle Kredite haben variable Zinsen. Sinkende Leitzinsen senken die Zinserträge, wie im vierten Quartal 2025 zu sehen." }
+  ],
+  "quiz": {
+    "frage": "Was macht eine BDC wie Palmer Square vor allem?",
+    "optionen": ["Kredite an Firmen", "Häuser vermieten", "Software entwickeln"],
+    "richtig": 0,
+    "text": "Rund 95 % der Erträge 2025 waren Zinsen auf Unternehmenskredite."
+  },
+  "belege": [
+    { "titel": "Palmer Square Capital BDC: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Form 8-K, Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/1794776/000119312526076901/psbd-ex99_1.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Palmer Square Capital BDC: Jahresbericht 2025 (Form 10-K)", "url": "https://www.sec.gov/Archives/edgar/data/1794776/000119312526073362/psbd-20251231.htm", "abgerufen": "2026-12-06" }
+  ]
+}

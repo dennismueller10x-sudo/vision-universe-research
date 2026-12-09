@@ -1,0 +1,55 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "LIVN",
+  "stand": "2026-12-06",
+  "hook": "Ein Impulsgeber für den *Vagusnerv* bringt mehr Gewinn als die Herz-Lungen-Maschinen.",
+  "satz": "LivaNova baut Herz-Lungen-Maschinen und Zubehör für Herzoperationen sowie Implantate, die den Vagusnerv gegen Epilepsie-Anfälle anregen.",
+  "karte": "Medizintechnik Herz und Nerven",
+  "bausteine": [
+    { "icon": "heart", "name": "Herz-OP" },
+    { "icon": "bolt", "name": "Implantate" },
+    { "icon": "box", "name": "Einwegartikel" }
+  ],
+  "segmente": {
+    "gj": 2025,
+    "einheit": "Mio. $",
+    "items": [
+      { "name": "Herz-Lunge", "icon": "heart", "umsatz": 785.4, "gewinn": 108.3, "text": "Herz-Lungen-Maschinen, Oxygenatoren und Schläuche für Herz-OPs. 785,4 Mio. $ Umsatz, 108,3 Mio. $ Spartenergebnis." },
+      { "name": "Neuromodulation", "icon": "bolt", "umsatz": 592.8, "gewinn": 215.5, "text": "VNS-Therapie: Implantat regt den Vagusnerv an, gegen Epilepsie-Anfälle. 592,8 Mio. $ Umsatz, 215,5 Mio. $ Ergebnis." }
+    ]
+  },
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "USA", "icon": "pin", "anteil": 53, "text": "739,6 Mio. $ Umsatz, vor allem mit der VNS-Therapie." },
+      { "name": "Europa", "icon": "globe", "anteil": 19, "text": "269,2 Mio. $ Umsatz, 22 % mehr als im Vorjahr." },
+      { "name": "Übrige Welt", "icon": "globe", "anteil": 27, "text": "379,3 Mio. $ Umsatz, überwiegend mit Herz-Lungen-Technik." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Welcher Anteil vom Spartenergebnis stammt aus der Nervenstimulation?",
+    "antwort": 67,
+    "einheit": "%",
+    "text": "215,5 von 323,8 Mio. $ Spartenergebnis kamen 2025 aus der Neuromodulation, obwohl sie nur 43 % vom Umsatz brachte."
+  },
+  "staerken": [
+    { "icon": "box", "titel": "Wiederkehrender Bedarf", "kurz": "Einwegteile für jede Herz-OP.", "text": "Oxygenatoren und Schlauchsysteme werden bei jeder Operation neu gebraucht. 2025 trieb vor allem diese Nachfrage das Wachstum der Herz-Lungen-Sparte." },
+    { "icon": "pct", "titel": "Profitable Nervensparte", "kurz": "Hohes Ergebnis je Dollar Umsatz.", "text": "Die Neuromodulation brachte 2025 aus 592,8 Mio. $ Umsatz 215,5 Mio. $ Spartenergebnis, mehr als ein Drittel." },
+    { "icon": "up", "titel": "Wachsender Umsatz", "kurz": "2025 rund 10,7 % mehr.", "text": "Der Umsatz stieg auf 1,39 Mrd. $. Die Herz-Lungen-Sparte wuchs um 14,9 %, unter anderem durch die neue Herz-Lungen-Maschine Essenz." }
+  ],
+  "risiken": [
+    { "icon": "scale", "titel": "Umweltaltlast in Italien", "kurz": "365,6 Mio. $ Aufwand 2025.", "text": "Italiens oberstes Gericht hielt LivaNova 2025 für Umweltschäden der früheren Muttergesellschaft SNIA mithaftbar. Das führte 2025 zu einem Verlust." },
+    { "icon": "health", "titel": "Erstattung durch Kassen", "kurz": "Kassen entscheiden über den Zugang.", "text": "Ob Krankenversicherer neue Anwendungen wie die VNS-Therapie bei schwerer Depression bezahlen, ist nicht sicher und hängt von Studien ab." },
+    { "icon": "shield", "titel": "Produkthaftung", "kurz": "Klagen um ein Heiz-Kühl-Gerät.", "text": "LivaNova ist weiter in Rechtsstreitigkeiten um sein 3T-Heiz-Kühl-Gerät für Herz-OPs verwickelt." }
+  ],
+  "quiz": {
+    "frage": "Welche Sparte bringt mehr Umsatz?",
+    "optionen": ["Herz-Lunge", "Neuromodulation", "Beide gleich viel"],
+    "richtig": 0,
+    "text": "Herz-Lunge brachte 2025 785,4 Mio. $ Umsatz, die Neuromodulation 592,8 Mio. $, aber mehr Ergebnis."
+  },
+  "belege": [
+    { "titel": "LivaNova PLC: Jahresbericht Form 10-K für das Geschäftsjahr 2025 (Sparten, Regionen, SNIA-Verfahren)", "url": "https://www.sec.gov/Archives/edgar/data/1639691/000163969126000010/livn-20251231.htm", "abgerufen": "2026-12-06" },
+    { "titel": "SEC EDGAR: Einreichung Form 10-K von LivaNova vom 25.02.2026", "url": "https://www.sec.gov/Archives/edgar/data/1639691/000163969126000010/0001639691-26-000010-index.htm", "abgerufen": "2026-12-06" }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "CYH",
+  "stand": "2026-12-06",
+  "hook": "69 Krankenhäuser, viele davon *abseits* der großen Städte.",
+  "satz": "Community Health Systems betreibt Krankenhäuser und mehr als 1.000 weitere Behandlungsorte in 36 Regionen in 14 US-Bundesstaaten.",
+  "karte": "Krankenhauskette in den USA",
+  "bausteine": [
+    { "icon": "health", "name": "Krankenhäuser" },
+    { "icon": "users", "name": "Arztpraxen" },
+    { "icon": "heart", "name": "Ambulanzen" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Private Versicherer", "icon": "shield", "anteil": 48, "text": "Krankenversicherer, Unfallkassen und übrige Erträge wie Mieten und Cafeterien." },
+      { "name": "Medicare Advantage", "icon": "users", "anteil": 18, "text": "Private Versicherungspläne, die die staatliche Rentnerversicherung Medicare anbieten." },
+      { "name": "Medicare", "icon": "bank", "anteil": 17, "text": "Die staatliche Krankenversicherung für über 65-Jährige zahlt direkt." },
+      { "name": "Medicaid", "icon": "bank", "anteil": 16, "text": "Staatliche Versicherung für Menschen mit geringem Einkommen." },
+      { "name": "Selbstzahler", "icon": "wallet", "anteil": 1, "text": "Patienten ohne Versicherung zahlen selbst, nur 0,8 % der Erlöse." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent der Erlöse 2025 kamen über Medicare, Medicare Advantage und Medicaid?",
+    "antwort": 51,
+    "einheit": "%",
+    "text": "17,4 % + 18,0 % + 16,0 %: Gut die Hälfte der Erlöse hängt an staatlichen Programmen."
+  },
+  "staerken": [
+    { "icon": "building", "titel": "Großes Netz", "kurz": "69 Häuser, mehr als 10.000 Betten.", "text": "Ende 2025 gehörten 69 Krankenhäuser mit mehr als 10.000 Betten und über 1.000 weitere Standorte wie Praxen und Notfallzentren zum Konzern." },
+    { "icon": "pin", "titel": "Oft ohne Nachbar-Klinik", "kurz": "Nur 33 Häuser mit fremdem Wettbewerber.", "text": "Nur 33 der 69 Krankenhäuser hatten Ende 2025 ein konzernfremdes Krankenhaus im eigenen Haupteinzugsgebiet." },
+    { "icon": "up", "titel": "Mehr Umsatz je Haus", "kurz": "Vergleichbare Häuser plus 541 Mio. $.", "text": "Insgesamt sank der Umsatz 2025 wegen Verkäufen leicht auf 12,5 Mrd. $. Bei den vergleichbaren Häusern stieg er um 541 Mio. $." }
+  ],
+  "risiken": [
+    { "icon": "bank", "titel": "Hohe Schulden", "kurz": "Anleihen werden kurz nacheinander fällig.", "text": "Laut Jahresbericht trägt der Konzern hohe Schulden. Mehrere Anleihen werden kurz nacheinander fällig und müssen bezahlt oder neu finanziert werden." },
+    { "icon": "scale", "titel": "Abhängig von Vergütungen", "kurz": "Staat und Versicherer setzen Preise.", "text": "Kürzen Medicare, Medicaid oder Versicherer ihre Sätze oder verschärfen Vertragsbedingungen, sinken die Erlöse direkt." },
+    { "icon": "users", "titel": "Personalmangel", "kurz": "Pflegekräfte sind knapp und teuer.", "text": "Der Mangel an Pflegekräften und der Wettbewerb um Ärzte treiben die Lohnkosten." }
+  ],
+  "quiz": {
+    "frage": "Wie viele Krankenhäuser gehörten Ende 2025 zum Konzern?",
+    "optionen": ["29", "69", "169"],
+    "richtig": 1,
+    "text": "Ende 2025 waren es 69 Krankenhäuser in 14 Bundesstaaten. 2025 wurden mehrere Häuser verkauft."
+  },
+  "belege": [
+    { "titel": "Community Health Systems: Jahresbericht 2025 (Form 10-K, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1108109/000119312526059509/cyh-20251231.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Community Health Systems: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1108109/000119312526057162/cyh-ex99_1.htm", "abgerufen": "2026-12-06" }
+  ]
+}

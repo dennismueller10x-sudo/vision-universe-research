@@ -1,0 +1,56 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "ACIW",
+  "stand": "2026-12-06",
+  "hook": "Software, über die fast alle zehn *größten* Banken der Welt zahlen lassen.",
+  "satz": "Ein Softwarehaus für Zahlungsverkehr: Banken, Händler und Rechnungssteller wickeln damit Kartenzahlungen, Echtzeit-Überweisungen und Rechnungen ab.",
+  "karte": "Software für Zahlungsströme",
+  "bausteine": [
+    { "icon": "bank", "name": "Banken" },
+    { "icon": "store", "name": "Händler" },
+    { "icon": "card", "name": "Rechnungen" }
+  ],
+  "segmente": {
+    "gj": 2025,
+    "einheit": "Mio. $",
+    "items": [
+      { "name": "Payment Software", "icon": "bank", "umsatz": 942.1, "gewinn": 543.7, "text": "Zahlungssoftware für Banken und Händler. 942,1 Mio. $ Umsatz, 543,7 Mio. $ bereinigtes Sparten-EBITDA." },
+      { "name": "Biller", "icon": "card", "umsatz": 817.7, "gewinn": 140.7, "text": "Online-Bezahlen von Rechnungen in den USA. 817,7 Mio. $ Umsatz, 140,7 Mio. $ bereinigtes Sparten-EBITDA." }
+    ]
+  },
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "SaaS und PaaS", "icon": "cloud", "anteil": 58, "text": "Software, die ACI selbst betreibt und gegen laufende Gebühr bereitstellt." },
+      { "name": "Lizenzen", "icon": "key", "anteil": 26, "text": "Kunden erwerben das Recht, die Software in eigenen Rechenzentren zu nutzen." },
+      { "name": "Wartung", "icon": "gear", "anteil": 11, "text": "Laufende Pflege und Updates für lizenzierte Software." },
+      { "name": "Dienstleistungen", "icon": "users", "anteil": 5, "text": "Einführung und Anpassung der Software bei Kunden." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent vom Umsatz der Sparte Biller gehen als Kartengebühren gleich weiter?",
+    "antwort": 68,
+    "einheit": "%",
+    "text": "554,6 von 817,7 Mio. $ Umsatz der Sparte Biller waren 2025 Kartengebühren und Zahlungen an Banken."
+  },
+  "staerken": [
+    { "icon": "globe", "titel": "Breite Kundenbasis", "kurz": "Kunden in rund 90 Ländern.", "text": "ACI zählt fast alle zehn größten Banken der Welt und über 80.000 Händler zu seinen Kunden. Kein Kunde brachte 2025 mehr als 10 % des Umsatzes." },
+    { "icon": "loop", "titel": "Viel wiederkehrender Umsatz", "kurz": "Gebühren laufen Jahr für Jahr.", "text": "Der größte Teil des Umsatzes stammt aus Betriebsgebühren für Software und Wartung, die über Jahre laufen." },
+    { "icon": "lock", "titel": "Tief in Bankensystemen", "kurz": "Ein Wechsel ist aufwendig.", "text": "Zahlungssysteme laufen rund um die Uhr. Eine Bank tauscht sie nur mit viel Aufwand und Ausfallrisiko aus." }
+  ],
+  "risiken": [
+    { "icon": "pct", "titel": "Steigende Kartengebühren", "kurz": "Drückt die Marge im Biller-Geschäft.", "text": "Kartennetze können ihre Gebühren erhöhen. Laut Jahresbericht muss ACI einen Teil davon womöglich selbst tragen." },
+    { "icon": "box", "titel": "Abhängigkeit von BASE24", "kurz": "Ein Produkt mit großem Gewicht.", "text": "Ein großer Teil des Umsatzes stammt aus den Lösungen für Kartenausgabe und -annahme, darunter die BASE24-Produktreihe." },
+    { "icon": "shield", "titel": "Cyberangriffe", "kurz": "Zahlungsdaten sind ein Ziel.", "text": "Störungen oder Datenlecks in Zahlungssystemen können Kunden, Ruf und Ergebnis von ACI schwer treffen." }
+  ],
+  "quiz": {
+    "frage": "Welche Erlösart bringt ACI den meisten Umsatz?",
+    "optionen": ["Lizenzen", "SaaS und PaaS", "Wartung"],
+    "richtig": 1,
+    "text": "Selbst betriebene Software (SaaS und PaaS) brachte 2025 rund 1,01 Mrd. $, das sind 58 % des Umsatzes."
+  },
+  "belege": [
+    { "titel": "ACI Worldwide: Jahresbericht 2025 (Form 10-K, Sparten, Erlösarten, Risiken)", "url": "https://www.sec.gov/Archives/edgar/data/935036/000093503626000011/aciw-20251231.htm", "abgerufen": "2026-12-06" },
+    { "titel": "ACI Worldwide: Ergebnisse Gesamtjahr 2025 (Pressemitteilung)", "url": "https://www.businesswire.com/news/home/20260226452626/en", "abgerufen": "2026-12-06" }
+  ]
+}

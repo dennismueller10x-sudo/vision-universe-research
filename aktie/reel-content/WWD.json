@@ -1,0 +1,60 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "WWD",
+  "stand": "2026-12-06",
+  "hook": "Ohne diese Ventile bekommt kaum ein *Triebwerk* seinen Treibstoff.",
+  "satz": "Woodward baut Regler, Ventile und Stellantriebe, die in Flugzeugtriebwerken, Turbinen und großen Motoren Treibstoff und Bewegung steuern.",
+  "karte": "Steuertechnik für Triebwerke",
+  "bausteine": [
+    { "icon": "plane", "name": "Luftfahrt" },
+    { "icon": "gear", "name": "Regeltechnik" },
+    { "icon": "bolt", "name": "Energie" }
+  ],
+  "segmente": {
+    "gj": 2026,
+    "einheit": "Mrd. $",
+    "items": [
+      { "name": "Luftfahrt", "icon": "plane", "umsatz": 2.828, "gewinn": 0.666, "text": "Treibstoff- und Steuersysteme für Zivil- und Militärflugzeuge. 2,83 Mrd. $ Umsatz, 666 Mio. $ Spartenergebnis." },
+      { "name": "Industrie", "icon": "factory", "umsatz": 1.529, "gewinn": 0.3, "text": "Regler für Gasturbinen, Schiffs- und Lkw-Motoren. 1,53 Mrd. $ Umsatz, 300 Mio. $ Spartenergebnis." }
+    ]
+  },
+  "geldquellen": {
+    "gj": 2026,
+    "items": [
+      { "name": "Zivil: Ersatz, Wartung", "icon": "loop", "anteil": 25, "text": "Ersatzteile und Reparaturen für Verkehrsflugzeuge. 1,09 Mrd. $, plus 32 %." },
+      { "name": "Zivil: Neubau", "icon": "plane", "anteil": 20, "text": "Teile für neue Verkehrsflugzeuge und Triebwerke. 885 Mio. $, plus 28 %." },
+      { "name": "Militär: Neubau", "icon": "shield", "anteil": 14, "text": "Teile für neue Militärflugzeuge und Lenkwaffen. 607 Mio. $." },
+      { "name": "Militär: Wartung", "icon": "gear", "anteil": 6, "text": "Ersatzteile und Reparaturen für Militärgerät. 245 Mio. $." },
+      { "name": "Transport", "icon": "truck", "anteil": 16, "text": "Technik für Schiffs- und Lkw-Motoren. 678 Mio. $, plus 34 %." },
+      { "name": "Stromerzeugung", "icon": "bolt", "anteil": 13, "text": "Regler und Ventile für Gasturbinen in Kraftwerken. 551 Mio. $." },
+      { "name": "Öl und Gas", "icon": "drop", "anteil": 7, "text": "Steuertechnik für Verdichter und Motoren in der Förderung. 301 Mio. $." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Die Luftfahrt bringt 65 % vom Umsatz. Wie viel vom Ergebnis der beiden Sparten?",
+    "antwort": 69,
+    "einheit": "%",
+    "text": "666 von 966 Mio. $ Spartenergebnis kamen im Geschäftsjahr 2026 aus der Luftfahrt, rund 69 %."
+  },
+  "staerken": [
+    { "icon": "loop", "titel": "Geschäft mit Ersatzteilen", "kurz": "Flugzeuge fliegen jahrzehntelang.", "text": "Ist ein Teil in einem Triebwerk verbaut, folgen über viele Jahre Wartung und Ersatz. Dieser Bereich brachte zuletzt 1,09 Mrd. $ allein bei Verkehrsflugzeugen." },
+    { "icon": "up", "titel": "Rekordjahr 2026", "kurz": "Umsatz plus 22 % auf 4,36 Mrd. $.", "text": "Im Geschäftsjahr bis Ende September 2026 stiegen der Umsatz um 22 % und der Gewinn um 31 % auf 580 Mio. $. Beide Sparten wuchsen um 22 %." },
+    { "icon": "scale", "titel": "Zwei Standbeine", "kurz": "Luftfahrt und Industrie.", "text": "Neben der Luftfahrt verdient Woodward an Kraftwerken, Schiffen und Lkw. Die Marge der Industriesparte stieg 2026 auf 19,6 %." }
+  ],
+  "risiken": [
+    { "icon": "plane", "titel": "Abhängig vom Flugzeugbau", "kurz": "Wenige Hersteller geben den Takt vor.", "text": "Wie viele Teile Woodward liefert, hängt an den Stückzahlen weniger Flugzeug- und Triebwerksbauer. Stockt deren Produktion, stockt auch der Absatz." },
+    { "icon": "truck", "titel": "Schwankendes China-Geschäft", "kurz": "Lkw-Technik für Gasmotoren.", "text": "Der Absatz von Technik für Gas-Lkw in China schwankt stark. Für das Geschäftsjahr 2027 nannten Analysten hier Gegenwind." },
+    { "icon": "pct", "titel": "Hohe Investitionen", "kurz": "Ausbau drückt zunächst auf die Marge.", "text": "Woodward plant höhere Ausgaben für Werke. Nach den Zahlen 2026 verwiesen Analysten auf den Margen-Ausblick für 2027, der unter den Erwartungen lag." }
+  ],
+  "quiz": {
+    "frage": "Welche Sparte von Woodward ist die größere?",
+    "optionen": ["Industrie", "Luftfahrt", "Beide gleich groß"],
+    "richtig": 1,
+    "text": "Die Luftfahrt brachte im Geschäftsjahr 2026 2,83 Mrd. $, die Industrie 1,53 Mrd. $."
+  },
+  "belege": [
+    { "titel": "Woodward: Ergebnis-Mitteilung Geschäftsjahr 2026 (Form 8-K, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/0000108312/000117184326007561/exh_991.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Finviz: Woodward Reports Record Sales, Earnings for Fiscal Year 2026", "url": "https://finviz.com/news/424838/woodward-reports-record-sales-earnings-for-fiscal-year-2026", "abgerufen": "2026-12-06" },
+    { "titel": "MarketBeat: Woodward Q4 Earnings Call Highlights (18.11.2026)", "url": "https://www.marketbeat.com/instant-alerts/transcript-woodward-q4-earnings-call-highlights-2026-11-18/", "abgerufen": "2026-12-06" }
+  ]
+}

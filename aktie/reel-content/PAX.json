@@ -1,0 +1,48 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "PAX",
+  "stand": "2026-12-06",
+  "hook": "Verdient an fremdem Geld: *Gebühren* auf über 40 Mrd. $ Fondsvermögen.",
+  "satz": "Patria verwaltet Fonds für Profi-Anleger, vor allem in Lateinamerika: Beteiligungen, Infrastruktur, Kredite, Immobilien und Aktien.",
+  "karte": "Fondsmanager aus Lateinamerika",
+  "bausteine": [
+    { "icon": "wallet", "name": "Fonds" },
+    { "icon": "building", "name": "Sachwerte" },
+    { "icon": "pct", "name": "Gebühren" }
+  ],
+  "geldquellen": {
+    "gj": 2024,
+    "items": [
+      { "name": "Verwaltungsgebühren", "icon": "loop", "anteil": 78, "text": "Fester Prozentsatz auf das verwaltete Kapital. 2024: 303,2 Mio. $ (Anteil an den Gebühren vor Abzügen)." },
+      { "name": "Erfolgsgebühren", "icon": "star", "anteil": 16, "text": "Gibt es erst, wenn Anleger ihr Geld samt Mindestrendite zurück haben. 2024: 62,7 Mio. $." },
+      { "name": "Laufende Bonusgebühren", "icon": "up", "anteil": 4, "text": "Regelmäßige, leistungsabhängige Gebühren, vor allem bei Kreditfonds. 2024: 13,8 Mio. $." },
+      { "name": "Beratung", "icon": "users", "anteil": 3, "text": "Beratung der Firmen, an denen die Fonds beteiligt sind. 2024: 10,9 Mio. $." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent der Erfolgsgebühren 2024 kamen aus Infrastruktur-Fonds?",
+    "antwort": 95,
+    "einheit": "%",
+    "text": "59,8 von 62,7 Mio. $ Erfolgsgebühren stammten 2024 aus Infrastruktur-Fonds, also rund 95 %."
+  },
+  "staerken": [
+    { "icon": "loop", "titel": "Planbare Gebühren", "kurz": "Rund 78 % sind feste Gebühren.", "text": "Verwaltungsgebühren hängen am verwalteten Kapital und nicht am Verkauf einzelner Beteiligungen. 2024 stiegen sie um 19,9 % auf 303,2 Mio. $." },
+    { "icon": "globe", "titel": "Breit aufgestellt", "kurz": "Sechs Anlagebereiche.", "text": "Neben Beteiligungen und Infrastruktur verwaltet Patria Kredit-, Immobilien-, Aktien- und Dachfonds. Ende 2024 waren es 41,9 Mrd. $ verwaltetes Vermögen." },
+    { "icon": "clock", "titel": "Lange Geschichte", "kurz": "Gegründet 1988 in Brasilien.", "text": "Patria begann 1988 als Beratungsfirma in Brasilien, investiert seit 1994 in Firmenbeteiligungen und war zehn Jahre mit Blackstone verbunden." }
+  ],
+  "risiken": [
+    { "icon": "down", "titel": "Schwankende Erfolgsgebühren", "kurz": "Hängen an Fondsverkäufen.", "text": "Erfolgsgebühren fielen von 74,7 Mio. $ (2023) auf 62,7 Mio. $ (2024) und 2025 auf 31,0 Mio. $. Sie hängen davon ab, wann Beteiligungen verkauft werden." },
+    { "icon": "coin", "titel": "Fremde Währungen", "kurz": "Real und Peso schwanken.", "text": "Viele Fonds sind in Brasilien, Chile und Kolumbien angelegt. Wechselkurse verändern das gebührenpflichtige Vermögen in Dollar gerechnet, mal nach oben, mal nach unten." },
+    { "icon": "scale", "titel": "Schwer bewertbare Anlagen", "kurz": "Kaum Marktpreise für Beteiligungen.", "text": "Die Fonds halten oft nicht börsennotierte Anlagen. Werden sie unter dem Buchwert verkauft, sinken laut Jahresbericht Gebühren und Erfolgsbeteiligungen." }
+  ],
+  "quiz": {
+    "frage": "Wo liegt der Schwerpunkt von Patria?",
+    "optionen": ["Lateinamerika", "Japan", "Skandinavien"],
+    "richtig": 0,
+    "text": "Patria stammt aus Brasilien und hat große Geschäfte in Chile und Kolumbien. Der Konzern berichtet in US-Dollar."
+  },
+  "belege": [
+    { "titel": "Patria Investments: Jahresbericht Form 20-F 2025 mit Vergleichszahlen 2024 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1825570/000207097926000201/pax-20251231.htm", "abgerufen": "2026-12-06" },
+    { "titel": "SEC EDGAR: Patria Investments Ltd, Liste der Jahresberichte", "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001825570&type=20-F", "abgerufen": "2026-12-06" }
+  ]
+}

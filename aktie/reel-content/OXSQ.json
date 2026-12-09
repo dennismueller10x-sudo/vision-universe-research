@@ -1,0 +1,47 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "OXSQ",
+  "stand": "2026-12-07",
+  "hook": "Gut 40 % des Ertrags kommen aus dem *riskantesten* Teil von Kreditpaketen.",
+  "satz": "Eine Beteiligungsgesellschaft (BDC) aus Greenwich, die Firmen Kredite gibt und in CLO-Eigenkapital investiert, und monatlich ausschüttet.",
+  "karte": "Kredite und CLO-Anteile",
+  "bausteine": [
+    { "icon": "bank", "name": "Firmenkredite" },
+    { "icon": "box", "name": "CLO-Anteile" },
+    { "icon": "cal", "name": "Monatszahlung" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Zinsen", "icon": "pct", "anteil": 52, "text": "Zinsen aus Krediten an Unternehmen: 21,1 Mio. $ von 40,3 Mio. $ Anlageertrag 2025." },
+      { "name": "CLO-Anteile", "icon": "box", "anteil": 41, "text": "16,5 Mio. $ aus dem Eigenkapital von Kreditpaketen (CLOs), das als Letztes bedient wird." },
+      { "name": "Sonstiges", "icon": "dots", "anteil": 7, "text": "2,8 Mio. $ aus Gebühren, Vorfälligkeit und Zinsen auf Barmittel." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent des Anlageertrags 2025 kamen aus CLO-Eigenkapital?",
+    "antwort": 41,
+    "einheit": "%",
+    "text": "16,5 von 40,3 Mio. $ stammten 2025 aus CLO-Eigenkapital, also dem Teil eines Kreditpakets, der Verluste als Erster trägt."
+  },
+  "staerken": [
+    { "icon": "up", "titel": "Hohe laufende Zinsen", "kurz": "15,0 % Rendite der Kredite.", "text": "Die durchschnittliche Rendite der Kredite lag Ende September 2026 bei 15,0 % auf die Anschaffungskosten." },
+    { "icon": "users", "titel": "Verbund mit CLO-Fachleuten", "kurz": "Oxford Funds steuert die Anlagen.", "text": "Verwaltet wird OXSQ von Oxford Square Management. Dessen Manager beraten auch den CLO-Fonds Oxford Lane Capital." },
+    { "icon": "cal", "titel": "Monatliche Ausschüttung", "kurz": "0,015 $ je Aktie und Monat.", "text": "Für Januar bis März 2027 sind je 0,015 $ je Aktie und Monat beschlossen." }
+  ],
+  "risiken": [
+    { "icon": "down", "titel": "Sinkender Substanzwert", "kurz": "1,21 $ statt 1,29 $ je Aktie.", "text": "Der Nettoinventarwert fiel im dritten Quartal 2026 von 1,29 $ auf 1,21 $ je Aktie. Netto wurden 11,3 Mio. $ Verluste realisiert." },
+    { "icon": "box", "titel": "CLO-Eigenkapital trägt zuerst", "kurz": "Verluste treffen diesen Teil zuerst.", "text": "Das CLO-Eigenkapital ist der Teil eines Kreditpakets, der bei Kreditausfällen zuerst Verluste trägt. Fallen viele Kredite im Paket aus, sinken die Zahlungen daraus." },
+    { "icon": "users", "titel": "Viele neue Aktien", "kurz": "14,1 Mio. neue Aktien in einem Quartal.", "text": "Im dritten Quartal 2026 gab OXSQ über den Markt rund 14,1 Mio. neue Aktien aus und nahm netto 19,4 Mio. $ ein. Ende September waren es rund 120,0 Mio. Aktien." }
+  ],
+  "quiz": {
+    "frage": "Wie oft zahlt Oxford Square eine Ausschüttung?",
+    "optionen": ["Einmal im Jahr", "Jedes Quartal", "Jeden Monat"],
+    "richtig": 2,
+    "text": "OXSQ schüttet monatlich aus, für Anfang 2027 je 0,015 $ je Aktie."
+  },
+  "belege": [
+    { "titel": "Oxford Square Capital Corp.: Form 10-K für 2025 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1259429/000121390026024280/ea0276931_10k.htm", "abgerufen": "2026-12-07" },
+    { "titel": "Oxford Square Capital Corp.: Ergebnisse drittes Quartal 2026 (Form 8-K, Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/1259429/000121390026114080/ea031027601_ex99-1.htm", "abgerufen": "2026-12-07" }
+  ]
+}

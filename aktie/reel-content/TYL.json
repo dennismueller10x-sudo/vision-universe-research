@@ -1,0 +1,57 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "TYL",
+  "stand": "2026-12-06",
+  "hook": "Diese Firma verkauft Software fast nur an *Behörden*.",
+  "satz": "Tyler Technologies liefert US-Städten, Landkreisen und Gerichten die Software für Finanzen, Steuern, Akten und Online-Zahlungen.",
+  "karte": "Software für US-Behörden",
+  "bausteine": [
+    { "icon": "building", "name": "Behörden" },
+    { "icon": "cloud", "name": "Cloud-Abos" },
+    { "icon": "card", "name": "Zahlungen" }
+  ],
+  "segmente": {
+    "gj": 2025,
+    "einheit": "Mio. $",
+    "items": [
+      { "name": "Enterprise Software", "icon": "building", "umsatz": 1694.4, "gewinn": 660.6, "text": "Fachsoftware für Finanzen, Gerichte, Polizei und Grundbuch. 1.694 Mio. $ Umsatz, 661 Mio. $ Sparten-Ergebnis." },
+      { "name": "Platform Technologies", "icon": "card", "umsatz": 628.6, "gewinn": 106.1, "text": "Online-Dienste und Zahlungen für Bürger, dazu Daten-Plattformen. 629 Mio. $ Umsatz, 106 Mio. $ Sparten-Ergebnis." }
+    ]
+  },
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Gebühren je Vorgang", "icon": "card", "anteil": 35, "text": "Anteil an Online-Zahlungen und digitalen Behördengängen. 808,4 Mio. $." },
+      { "name": "Cloud-Abos (SaaS)", "icon": "cloud", "anteil": 33, "text": "Behörden mieten die Software, statt sie selbst zu betreiben. 777,8 Mio. $, plus 20,6 %." },
+      { "name": "Wartung", "icon": "gear", "anteil": 19, "text": "Pflege älterer, selbst betriebener Software. 445,6 Mio. $, rückläufig durch den Umzug in die Cloud." },
+      { "name": "Dienstleistungen", "icon": "users", "anteil": 10, "text": "Einführung, Schulung und Datenübernahme. 242,7 Mio. $." },
+      { "name": "Lizenzen und Hardware", "icon": "box", "anteil": 3, "text": "Einmalige Softwarelizenzen und Geräte. Zusammen 2,5 % des Umsatzes." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel vom Umsatz kommt jedes Jahr wieder (Abos, Gebühren, Wartung)?",
+    "antwort": 87,
+    "einheit": "%",
+    "text": "Rund 87 % im Jahr 2025, das sind etwa 2,0 Mrd. $ von 2,33 Mrd. $ Umsatz."
+  },
+  "staerken": [
+    { "icon": "lock", "titel": "Behörden wechseln selten", "kurz": "Software läuft oft jahrzehntelang.", "text": "Ein neues System für Steuern oder Gerichtsakten einzuführen ist für eine Behörde aufwendig. Bestehende Kunden bleiben deshalb meist lange." },
+    { "icon": "loop", "titel": "Planbare Einnahmen", "kurz": "87 % wiederkehrend.", "text": "Abos, Gebühren je Vorgang und Wartung brachten 2025 rund 2,0 Mrd. $. Der SaaS-Umsatz wuchs um 20,6 %." },
+    { "icon": "star", "titel": "Spezialist für einen Markt", "kurz": "Nur öffentlicher Sektor.", "text": "Tyler bezeichnet sich als größtes US-Softwarehaus, das sich ausschließlich auf den öffentlichen Sektor konzentriert, mit Produkten für jede Verwaltungsebene." }
+  ],
+  "risiken": [
+    { "icon": "bank", "titel": "Abhängig von Haushalten", "kurz": "Kunden sind fast nur Behörden.", "text": "Fast der gesamte Umsatz kommt aus dem öffentlichen Sektor. Sparrunden, Haushaltssperren oder lange Vergabeverfahren verzögern Aufträge." },
+    { "icon": "shield", "titel": "Sensible Daten", "kurz": "Attraktives Ziel für Angreifer.", "text": "Die Systeme enthalten Gerichts-, Steuer- und Bürgerdaten. Das Unternehmen beschreibt seine Kunden selbst als datenreiche Ziele für Cyberangriffe." },
+    { "icon": "down", "titel": "Umstieg drückt Altgeschäft", "kurz": "Wartung und Lizenzen schrumpfen.", "text": "Mit dem Umzug in die Cloud sank der Wartungsumsatz 2025 um 3,8 %, der Lizenzumsatz fiel von 26,4 auf 12,8 Mio. $." }
+  ],
+  "quiz": {
+    "frage": "Wer sind die Kunden von Tyler Technologies?",
+    "optionen": ["Banken", "Städte und Behörden", "Onlinehändler"],
+    "richtig": 1,
+    "text": "Tyler verkauft fast ausschließlich an den öffentlichen Sektor in den USA."
+  },
+  "belege": [
+    { "titel": "Tyler Technologies: Form 10-K für das Geschäftsjahr 2025 (Sparten, Umsatzarten)", "url": "https://s201.q4cdn.com/385562537/files/doc_financials/2026/TYL-12-31-2025-10K-vF.pdf", "abgerufen": "2026-12-06" },
+    { "titel": "Tyler Technologies: Geschäftsbericht 2025", "url": "https://s201.q4cdn.com/385562537/files/doc_downloads/2026/Tyler-2025-Annual-Report.pdf", "abgerufen": "2026-12-06" }
+  ]
+}

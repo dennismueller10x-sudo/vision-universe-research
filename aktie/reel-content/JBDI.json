@@ -1,0 +1,49 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "JBDI",
+  "stand": "2026-12-07",
+  "hook": "Gebrauchte Chemiefässer sind hier das *Hauptprodukt*.",
+  "satz": "JBDI bereitet in Singapur gebrauchte Stahl- und Kunststofffässer für Chemie- und Ölfirmen auf und verkauft sie weiter.",
+  "karte": "Fass-Aufbereiter aus Singapur",
+  "bausteine": [
+    { "icon": "drop", "name": "Fässer" },
+    { "icon": "loop", "name": "Aufbereitung" },
+    { "icon": "leaf", "name": "Recycling" }
+  ],
+  "geldquellen": {
+    "gj": 2026,
+    "items": [
+      { "name": "Aufbereitete Fässer", "icon": "loop", "anteil": 61, "text": "Gebrauchte Fässer und Tanks werden gereinigt, geprüft und wieder verkauft." },
+      { "name": "Recycling und Dienste", "icon": "leaf", "anteil": 21, "text": "Schrott, Recyclingmaterial und Dienste wie Abholung und Entsorgung." },
+      { "name": "Neue Behälter", "icon": "box", "anteil": 13, "text": "Neue Fässer, eingekauft bei Herstellern in China und Malaysia." },
+      { "name": "Aufbereitung als Dienst", "icon": "gear", "anteil": 5, "text": "Kunden lassen ihre eigenen Behälter aufbereiten." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent des Umsatzes kamen im Geschäftsjahr bis Mai 2026 aus Singapur?",
+    "antwort": 88,
+    "einheit": "%",
+    "text": "87,9 % des Umsatzes von 8,5 Mio. $ kamen aus Singapur, der Rest vor allem aus Indonesien und Malaysia."
+  },
+  "staerken": [
+    { "icon": "scale", "titel": "Wenige Wettbewerber", "kurz": "Unter 5 Anbieter in Singapur.", "text": "Laut Jahresbericht ist die Fassaufbereitung in Singapur stark konzentriert, mit weniger als fünf Anbietern." },
+    { "icon": "key", "titel": "Lizenz für Sondermüll", "kurz": "Staatlich zugelassener Sammler.", "text": "JBDI ist bei der Umweltbehörde NEA als Sammler für giftige Industrieabfälle lizenziert und darf belastete Fässer annehmen." },
+    { "icon": "truck", "titel": "Eigene Lkw-Flotte", "kurz": "Abholung und Lieferung selbst.", "text": "Mit eigenen Lastwagen holt die Firma gebrauchte Fässer ab und liefert aufbereitete aus, ohne auf Spediteure zu warten." }
+  ],
+  "risiken": [
+    { "icon": "gem", "titel": "Großer Umbau", "kurz": "Übernahme für 900 Mio. $.", "text": "Im November 2026 übernahm JBDI die KI-Plattform ZYMIX gegen Wandelanleihen über 900 Mio. $. Das Kürzel soll zu ZYMX wechseln." },
+    { "icon": "users", "titel": "Wenige große Kunden", "kurz": "Top 5 bringen 32,3 %.", "text": "Die fünf größten Kunden standen für 32,3 % des Umsatzes, der größte allein für rund 14 %." },
+    { "icon": "globe", "titel": "Ausländische Arbeitskräfte", "kurz": "Über die Hälfte aus dem Ausland.", "text": "Mehr als 50 % der Beschäftigten sind ausländische Arbeitskräfte. Strengere Regeln in Singapur würden Kosten erhöhen." }
+  ],
+  "quiz": {
+    "frage": "Was macht JBDI mit Fässern, die sich nicht mehr aufbereiten lassen?",
+    "optionen": ["Wegwerfen", "Als Schrott verwerten", "Zurückgeben"],
+    "richtig": 1,
+    "text": "Unbrauchbare Behälter werden verschrottet oder recycelt. Das brachte zusammen mit Diensten 21 % des Umsatzes."
+  },
+  "belege": [
+    { "titel": "JBDI Holdings: Jahresbericht Geschäftsjahr bis 31.05.2026 (Form 20-F, Umsatz nach Produkt und Region)", "url": "https://www.sec.gov/Archives/edgar/data/1964314/000149315226041241/form20-f.htm", "abgerufen": "2026-12-07" },
+    { "titel": "JBDI Holdings: Abschluss der Übernahme von Glorian Capital / ZYMIX (Form 6-K, 04.11.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1964314/000149315226049895/form6-k.htm", "abgerufen": "2026-12-07" },
+    { "titel": "JBDI Holdings: Wechsel des Börsenkürzels zu ZYMX (Form 6-K, 03.12.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1964314/000149315226055126/form6-k.htm", "abgerufen": "2026-12-07" }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "UAVS",
+  "stand": "2026-12-07",
+  "hook": "Eine Drohnenfirma aus Kansas, die das meiste Geld *im Ausland* verdient.",
+  "satz": "AgEagle, seit 2025 unter dem Namen EagleNXT, baut Starrflügel-Drohnen und Spezialkameras für Landwirtschaft, Vermessung und Militär.",
+  "karte": "Drohnen und Kameras für Profis",
+  "bausteine": [
+    { "icon": "plane", "name": "Drohnen" },
+    { "icon": "eye", "name": "Sensoren" },
+    { "icon": "shield", "name": "Militär" }
+  ],
+  "segmente": {
+    "gj": 2025,
+    "einheit": "Mio. $",
+    "items": [
+      { "name": "Drohnen", "icon": "plane", "umsatz": 7.857, "gewinn": -3.849, "text": "Starrflügel-Drohnen der eBee-Reihe für Vermessung und Aufklärung. 7,86 Mio. $ Umsatz, 3,85 Mio. $ operativer Verlust." },
+      { "name": "Sensoren", "icon": "eye", "umsatz": 4.954, "gewinn": -6.643, "text": "Multispektral-Kameras wie RedEdge, etwa für Pflanzenanalyse. 4,95 Mio. $ Umsatz, 6,64 Mio. $ Verlust inkl. Abschreibung." }
+    ]
+  },
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Europa, Nahost, Afrika", "icon": "globe", "anteil": 60, "text": "Der größte Markt: 7,66 Mio. $, vor allem Drohnen." },
+      { "name": "Nordamerika", "icon": "pin", "anteil": 15, "text": "Heimatmarkt mit 1,97 Mio. $, mehr Sensoren als Drohnen." },
+      { "name": "Asien-Pazifik", "icon": "globe", "anteil": 13, "text": "1,60 Mio. $, überwiegend Sensoren." },
+      { "name": "Lateinamerika", "icon": "globe", "anteil": 11, "text": "1,42 Mio. $, überwiegend Drohnen." },
+      { "name": "Sonstige", "icon": "dots", "anteil": 1, "text": "Übrige Regionen, nur Sensoren: 0,17 Mio. $." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent des Umsatzes kamen 2025 aus Nordamerika?",
+    "antwort": 15,
+    "einheit": "%",
+    "text": "Nur 15 %: 1,97 von 12,81 Mio. $. Rund 60 % kamen aus Europa, Nahost und Afrika."
+  },
+  "staerken": [
+    { "icon": "shield", "titel": "Auf der Blue-UAS-Liste", "kurz": "Für US-Militär zugelassen.", "text": "Die Drohnen eBee TAC und eBee VISION sind vom US-Verteidigungsministerium für die Beschaffung freigegeben (Blue UAS)." },
+    { "icon": "scale", "titel": "Seltene Flugfreigaben", "kurz": "Flüge über Menschen erlaubt.", "text": "Die eBee X erfüllte als erste Drohne ihrer Klasse die US-Regeln für Flüge über Menschen und erhielt eine EASA-Prüfung für Flüge außer Sichtweite." },
+    { "icon": "star", "titel": "Nicht aus China", "kurz": "Vorteil bei Behördenaufträgen.", "text": "US-Regeln gegen chinesische Drohnen und Bauteile lenken Behörden und Firmen zu Herstellern aus den USA und verbündeten Ländern." }
+  ],
+  "risiken": [
+    { "icon": "down", "titel": "Dauerhafte Verluste", "kurz": "14,7 Mio. $ operativer Verlust.", "text": "2025 lag der operative Verlust bei 14,7 Mio. $ auf 12,8 Mio. $ Umsatz. Die Firma braucht immer wieder frisches Kapital." },
+    { "icon": "pct", "titel": "Verwässerung", "kurz": "Wandelbare Vorzugsaktien.", "text": "Die Finanzierung läuft oft über wandelbare Vorzugsaktien und Optionsscheine. Neue Aktien verringern den Anteil bisheriger Aktionäre." },
+    { "icon": "users", "titel": "Starke Konkurrenz", "kurz": "Größere und billigere Anbieter.", "text": "Im Drohnenmarkt treten Firmen mit deutlich mehr Geld und günstigere Hersteller auf. Das drückt auf Preise und Marktanteile." }
+  ],
+  "quiz": {
+    "frage": "Welche Sparte von AgEagle brachte 2025 den meisten Umsatz?",
+    "optionen": ["Sensoren", "Software", "Drohnen"],
+    "richtig": 2,
+    "text": "Drohnen brachten 7,86 Mio. $, gut 61 % des Umsatzes. Die Software-Sparte hatte 2025 keinen Umsatz mehr."
+  },
+  "belege": [
+    { "titel": "AgEagle Aerial Systems: Jahresbericht Form 10-K 2025 (SEC, Sparten und Regionen)", "url": "https://www.sec.gov/Archives/edgar/data/8504/000143774926010682/uavs20251231_10k.htm", "abgerufen": "2026-12-07" },
+    { "titel": "AgEagle Aerial Systems: Quartalsbericht Form 10-Q zum 30.09.2026 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/8504/000143774926037203/uavs20260930_10q.htm", "abgerufen": "2026-12-07" }
+  ]
+}

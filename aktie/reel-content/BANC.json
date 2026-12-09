@@ -1,0 +1,48 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "BANC",
+  "stand": "2026-12-06",
+  "hook": "Eine Geschäftsbank, die nebenbei Ausrüstung *vermietet*.",
+  "satz": "Banc of California ist eine Geschäftsbank für kleine und mittlere Firmen und Start-ups, mit 79 Filialen vor allem in Kalifornien.",
+  "karte": "Firmenbank aus Kalifornien",
+  "bausteine": [
+    { "icon": "bank", "name": "Firmenkredite" },
+    { "icon": "wallet", "name": "Einlagen" },
+    { "icon": "truck", "name": "Leasing" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Zinsüberschuss", "icon": "pct", "anteil": 87, "text": "Zinsen aus Krediten und Wertpapieren abzüglich Zinsen auf Einlagen: 977,4 Mio. $." },
+      { "name": "Vermietete Ausrüstung", "icon": "truck", "anteil": 4, "text": "Mieterträge aus Geräten und Anlagen, die die Bank an Firmen verleast: 47,7 Mio. $." },
+      { "name": "Provisionen", "icon": "card", "anteil": 3, "text": "Provisionen und Gebühren von Geschäftskunden: 38,6 Mio. $." },
+      { "name": "Sonstiges", "icon": "dots", "anteil": 5, "text": "Kontogebühren, Beteiligungserträge und weitere Erträge." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent der Einlagen bekamen Ende 2025 keine Zinsen?",
+    "antwort": 28,
+    "einheit": "%",
+    "text": "7,8 Mrd. $ der 27,8 Mrd. $ Einlagen waren unverzinst, vor allem Geschäftskonten. Das senkt die Kosten der Bank."
+  },
+  "staerken": [
+    { "icon": "wallet", "titel": "Günstige Einlagen", "kurz": "28 % der Einlagen ohne Zinsen.", "text": "Firmen halten auf ihren Geschäftskonten viel Geld, für das die Bank keine Zinsen zahlt. Ende 2025 waren es 7,8 Mrd. $." },
+    { "icon": "up", "titel": "Höherer Gewinn", "kurz": "1,17 $ je Aktie nach 0,52 $.", "text": "Der Gewinn je Aktie stieg 2025 auf 1,17 $ nach 0,52 $ im Vorjahr. Die Zinsmarge wuchs um 0,30 Prozentpunkte auf 3,15 %." },
+    { "icon": "loop", "titel": "Aktienrückkauf", "kurz": "185,5 Mio. $ für eigene Aktien.", "text": "2025 kaufte die Bank 13,6 Mio. eigene Aktien zurück, im Schnitt zu 13,59 $ je Aktie." }
+  ],
+  "risiken": [
+    { "icon": "building", "titel": "Viele Immobilienkredite", "kurz": "41 % der Kredite auf Immobilien.", "text": "Kredite für Mehrfamilienhäuser machten Ende 2025 24 % aller Kredite aus, für Gewerbeimmobilien weitere 17 %. Fallen Immobilienpreise, steigt das Ausfallrisiko." },
+    { "icon": "pct", "titel": "Abhängig vom Zinsniveau", "kurz": "87 % der Erträge sind Zinsen.", "text": "Sinken die Zinsen, bringen Kredite weniger. Im vierten Quartal 2025 sank die Zinsmarge leicht, unter anderem wegen Zinssenkungen der Notenbank." },
+    { "icon": "pin", "titel": "Ein Bundesstaat im Fokus", "kurz": "Die meisten Filialen in Kalifornien.", "text": "Fast alle Filialen liegen in Kalifornien. Eine Schwäche der dortigen Wirtschaft oder des Immobilienmarkts trifft die Bank direkt." }
+  ],
+  "quiz": {
+    "frage": "Wie hoch waren die Einlagen der Bank Ende 2025?",
+    "optionen": ["Rund 2,8 Mrd. $", "Rund 27,8 Mrd. $", "Rund 278 Mrd. $"],
+    "richtig": 1,
+    "text": "Ende 2025 lagen 27,8 Mrd. $ Einlagen bei der Bank. Die Bilanzsumme betrug 34,8 Mrd. $."
+  },
+  "belege": [
+    { "titel": "Banc of California: Ergebnisse viertes Quartal und Gesamtjahr 2025 (8-K, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1169770/000162828026002899/ex991_123125er.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Banc of California Inc. Reports Fourth Quarter Diluted Earnings per Share of $0.42 (Business Wire)", "url": "https://www.businesswire.com/news/home/20260121710931/en", "abgerufen": "2026-12-06" }
+  ]
+}

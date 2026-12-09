@@ -1,0 +1,47 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "RLGT",
+  "stand": "2026-12-06",
+  "hook": "Ein Spediteur, der *keinen* einzigen Lkw braucht.",
+  "satz": "Organisiert Fracht per Lkw, Bahn, Flugzeug und Schiff in Nordamerika und weltweit, ohne eigene Transportmittel zu besitzen.",
+  "karte": "Spedition ohne eigene Flotte",
+  "bausteine": [
+    { "icon": "truck", "name": "Transport" },
+    { "icon": "users", "name": "Partner-Büros" },
+    { "icon": "box", "name": "Lager & Zoll" }
+  ],
+  "segmente": {
+    "gj": 2026,
+    "einheit": "Mio. $",
+    "items": [
+      { "name": "USA (mit Mexiko)", "icon": "truck", "umsatz": 823.3, "gewinn": 32.4, "text": "Fracht per Luft, See und Straße, viel davon über selbstständige Partner. 823,3 Mio. $ Umsatz, 32,4 Mio. $ operativer Gewinn." },
+      { "name": "Kanada", "icon": "globe", "umsatz": 111.6, "gewinn": 7.1, "text": "Transport plus Lager, Verteilung und Zollabwicklung. 111,6 Mio. $ Umsatz, 7,1 Mio. $ operativer Gewinn." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent ihres Rohertrags in den USA zahlt Radiant als Provision an Partner-Büros?",
+    "antwort": 39.5,
+    "einheit": "%",
+    "text": "39,5 % des US-Rohertrags gingen im Geschäftsjahr 2026 als Provision an selbstständige Partner, 82,4 Mio. $."
+  },
+  "staerken": [
+    { "icon": "box", "titel": "Wenig eigenes Material", "kurz": "Mietet Lkw, Flugzeuge, Schiffe.", "text": "Radiant bucht Transporte bei Speditionen, Bahnen, Airlines und Reedereien und muss dafür kaum in eigene Fahrzeuge investieren." },
+    { "icon": "pin", "titel": "Über 100 Standorte", "kurz": "Rund 30 davon gehören Radiant.", "text": "Das Netz aus über 100 Standorten besteht vor allem aus selbstständigen Partnern, die exklusiv für Radiant arbeiten." },
+    { "icon": "users", "titel": "Breite Kundenbasis", "kurz": "Kein Kunde über 10 % Umsatz.", "text": "Im Geschäftsjahr 2026 brachte kein einzelner Kunde 10 % oder mehr des Umsatzes. Das verteilt das Risiko." }
+  ],
+  "risiken": [
+    { "icon": "users", "titel": "Abhängig von Partnern", "kurz": "Partner können kündigen.", "text": "Die selbstständigen Partner-Büros können ihre Verträge meist mit Frist kündigen. Fällt ein großer Partner weg, kann das die Betreuung seiner Kunden erschweren." },
+    { "icon": "globe", "titel": "Welthandel und Zölle", "kurz": "Weniger Handel, weniger Fracht.", "text": "Das Geschäft hängt am Handelsvolumen. Zölle, Handelsbeschränkungen, Kriege oder Konjunktur können die Frachtmengen senken." },
+    { "icon": "pct", "titel": "Dünne Marge", "kurz": "Rund 2 $ Betriebsgewinn je 100 $.", "text": "Von 934,4 Mio. $ Umsatz blieben 24,6 Mio. $ operativer Gewinn. Der Wettbewerb über den Preis ist laut Jahresbericht sehr stark." }
+  ],
+  "quiz": {
+    "frage": "Wie viele Standorte gehören Radiant selbst?",
+    "optionen": ["Etwa 30", "Etwa 100", "Alle"],
+    "richtig": 0,
+    "text": "Von über 100 Standorten gehören nur etwa 30 dem Unternehmen; der Rest sind selbstständige Partner."
+  },
+  "belege": [
+    { "titel": "Radiant Logistics: Jahresbericht Geschäftsjahr 2026 (Form 10-K, Segmentangaben)", "url": "https://www.sec.gov/Archives/edgar/data/1171155/000119312526390768/rlgt-20260630.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Radiant Logistics: Ergebnisse viertes Quartal und Geschäftsjahr 2026 (SEC, Form 8-K, Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/0001171155/000119312526390772/rlgt-ex99_1.htm", "abgerufen": "2026-12-06" }
+  ]
+}

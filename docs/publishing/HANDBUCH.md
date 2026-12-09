@@ -204,7 +204,7 @@ der Tageslauf liest den Bericht vor der Themenwahl. **IndexNow** (11.11.2026, f�
 Artikel tragen `"pruefung": "automatisch"` (intern: strengere Prüfregeln, z. B. drei Quellen) und erscheinen wie alle
 Artikel unter „Redaktion Vision Universe“, ohne KI-Hinweis (Owner-Entscheidung 10.11.2026: der Owner liest jeden
 Artikel nach, meldet Korrekturen und trägt die redaktionelle Verantwortung). Bilder nach dem Skill (Pressematerial,
-Firmenwebsite, KI-Bild mit „KI-Bild“); App-Screens als Aufmacher nur als Notlösung. Lieber kein Artikel
+Firmenwebsite, KI-Bild mit „KI-Bild“); App-Screens nie als Aufmacher (Owner 07.12.2026, Test IN-20). Lieber kein Artikel
 als ein schlechter: ohne drei Quellen, bei roten Tests oder heiklen Themen bricht der Lauf ab und meldet nur.
 Pausieren oder ändern: in der App unter den geplanten Aufgaben („Insights-Tageslauf“).
 
@@ -291,11 +291,38 @@ einfrieren mit `node landing/scripts/indizes-daten.mjs` (schreibt `ratgeber-inha
 `ratgeber-inhalt/indizes-texte.json`; die Seiten entstehen im Bau (`indexArtikel` in `landing/scripts/ratgeber.mjs`).
 Keine Kurse auf diesen Seiten (Lizenz der Kursdaten für öffentliche Anzeige ungeprüft).
 
+**Aktienreport im Web: Magnificent 7** (Owner 07.12.2026: wie der PDF-Report zu Take-Two, aber als Seite zum Durchklicken,
+öffentlich, für Google). Startseite `/report/magnificent-7/` mit Vergleich der sieben (Rangliste je Kennzahl, Kursverlauf als
+Index), je Firma `/report/magnificent-7/<slug>/` mit zwölf Kapiteln. Bau: `landing/scripts/report-mag7.mjs` (in `build.mjs`),
+Inhalt `landing/report-inhalt/mag7/` (`start.json`, `<ticker>.json` mit Platzhaltern wie `{{NVDA.kgv|d1}}`), Zahlen
+`daten.json` aus `node landing/scripts/mag7-daten.mjs` (Kennzahlen zum letzten gemeinsamen Handelstag wie im Ratgeber,
+zehn Jahre SEC-Zahlen, KGV je Geschäftsjahr, 13F). Monatlich mit dem Ratgeber neu einfrieren; Quartalsfakten (8-K) von Hand.
+Öffentlich seit 08.12.2026 (Owner: alle sieben, „direkt live“): `"oeffentlich": true` in `start.json` schaltet index/follow, Sitemap und den Hinweis auf `/report/` ein. Kapitel je Firma u. a. Steckbrief, Produkte (Reiter), Was auszeichnet, Wettbewerb, Wusstest du (Karten), Galerie, Zeitreise-Rechner; Bilder unter `landing/web/img/report/mag7/` (Presse der Firmen oder Wikimedia Commons mit Urheber und Lizenz im Bildnachweis), Teilen-Bilder mit `node landing/scripts/share-images.mjs --nur-report`. Test `landing/tests/report-mag7.test.mjs`.
+
 **Alte Shop-Adressen** (24.11.2026): Der frühere Shopify-Shop lief unter derselben Domain. Seine Adressen (`/pages/*`,
 `/products/*`, `/collections/*`, `/blogs/*`, `/cart`, `/account`, `/search`) leitet `_redirects` dauerhaft (301) auf die
 neuen Seiten um (`ALTE_SHOP_ADRESSEN` in `landing/scripts/build.mjs`); alle anderen unbekannten Adressen bekommen
 `404.html` mit Status 404 statt still die Startseite. Sonst halten Bing und damit ChatGPT die alten Aktienreport-Seiten
 für lebendig. Test `SEO-5`.
+
+**Ratgeber aktuell halten** (Owner 07.12.2026: einmal im Monat). Ein geplanter Lauf am 2. jedes Monats (nachts) startet eine
+Sitzung, die `node landing/scripts/ratgeber-aktualisieren.mjs --bericht <datei>` ausführt: Sie friert alle Beispielaktien
+zum letzten Handelstag neu ein (`daten.json`), baut die Index-Seiten-Daten neu (`indizes.json`) und listet jede Textstelle,
+deren Zahl sich ändert. Zahlen mit Stichtag stehen im Text nur als Platzhalter (`{{KO.kgv}}`, `{{MSFT.marge|pct0}}`,
+`{{=50/MSFT.kurs|d2}}`, `{{stand}}`, `{{markt.kgvMedian}}`, `{{serie.SPCX.hoch}}`; Formate in `FORMATE` in
+`landing/scripts/ratgeber.mjs`); Test RG-11 verbietet den Datenstand als festes Datum und prüft, dass jeder Platzhalter
+sich füllen lässt. Aussagen ohne Zahl (Reihenfolgen, „wertvollste“, „niedriger als der Markt“) liest die Sitzung anhand
+des Berichts gegen. Was wann zu prüfen ist:
+
+| Gruppe | Seiten | Quelle | Takt |
+|---|---|---|---|
+| Aktien-Beispiele | kgv, ki-aktien, marge, free-cashflow, verschuldung, marktkapitalisierung, eps, dividende, momentum, aktienanalyse, wie-viel-geld, was-ist-eine-aktie, aktiensplit, aktien-kaufen-anfaenger, charttechnik | `daten.json` (Discover, SEC) | monatlich, automatisch |
+| Index-Seiten | zehn `*-aktien` (Themenwelt Indizes) | `indizes.json` (N-PORT) | monatlich, automatisch; neue Meldungen alle 1–3 Monate |
+| Indexverlauf | etf, msci-world | `daten.json` → `indizes` (Vorsorge-Reihen) | monatlich, automatisch |
+| SpaceX | spacex-aktie | Kursreihe automatisch; Quartalszahlen (8-K) von Hand | monatlich / nach jedem Quartalsbericht |
+| 13F | 13f, warren-buffett | `daten.json` → `fonds` | quartalsweise (Meldefrist 45 Tage nach Quartalsende) |
+| Recht und Förderung | altersvorsorgedepot, riester-was-tun, rentenluecke, altersvorsorge-etf | Gesetzesstand (BMF, Bundestag) | monatlich auf Änderungen prüfen |
+| Steuerwerte | thesaurierend, etf-sparplan, dividende | Sparer-Pauschbetrag, Basiszins Vorabpauschale | jährlich im Januar |
 
 Stand 11.11.2026: nur `/insights/` ist öffentlich und indexierbar (Sitemap, Search Console, IndexNow). Die Freischaltung
 weiterer Bereiche entscheidet der Owner; dieser Plan sagt, was dafür technisch vorbereitet wird.
@@ -502,3 +529,66 @@ externen Inhalten und einem Aufbau, der sich nach dem Tag richtet. Der Lauf verb
 - **Ablauf:** Radar-Datei → PR → ci-gate grün → Squash-Merge → `content.yml` `teil=marktbriefing website=ja` → Seite prüfen →
   Instagram-Slides (`social.mjs`) und Kurzbericht an den Owner. Owner-Regeln: keine Empfehlung, keine Kursprognose, kein
   Kleingedrucktes auf Grafiken, X-Inhalte von Produkt-Neuigkeiten (z. B. FSD) gehören in News, nicht ins Marktbriefing.
+
+## 11. Reports: eigene Listen als PDF (Modul `/reports/`)
+
+Owner 06.12.2026: Der Kunde stellt Listen und Ranglisten selbst zusammen und liest sie als PDF im Heft-Design. Live unter
+`/reports/` (Menü „Finden und vorsorgen“, Kopf „Reports“, Karte auf Home `/willkommen/`, Zugang free). Nicht zu verwechseln mit
+den redaktionellen **Aktienreports** unter `/insights/reports/` (Abschnitt 8). Konzept, Entwürfe und Präsentation:
+`docs/design/report-studio-2026-12/`.
+
+| Teil | Ort |
+|---|---|
+| Seite, Oberfläche, Stile | `reports/index.html`, `reports/app.js`, `reports/app.css` (feste Fläche zwischen Kopf und unterem Rand, Rahmen von `assets/site-navigation.js`; Vollbild-Leser `#/p/…`) |
+| Rechenkern und PDF-Seiten | `reports/core.js`, `reports/pdf.css` (alle Regeln nur in `#pdf`) |
+| Datenstand | `products/reports/producer/build-data.mjs` → `/reports/data/data.js` und `status.json`; entsteht im Release-Bau (`scripts/vu2/build-release.mjs`) aus dem Screener-Universum desselben Baus, `discover/data/rows/US_REAL` und `quant/data/market/discover-series`; nie committet (`.gitignore`) |
+| Tests | `products/reports/tests/reports.test.mjs` (RP-1 bis RP-4) |
+
+Regeln:
+- **Ein Report ist ein Rezept**, keine Datei: Ort (alle US-Aktien, S&P 500, Nasdaq-100, Dow Jones, Watchlist, Discover-Reihe,
+  Thema), Bedingungen mit Stärke, Blickwinkel, Anzahl, Titel. Es steht im Link (`#/r/…` Report, `#/b/…` Bauen, `#/p/…` PDF).
+  Gerechnet wird im Browser auf dem gemeinsamen Datenstand des Abends; je Kunde wird nichts gespeichert außer der Einstellung
+  („Meine Reports“ liegen im Gerät; die Watchlist ist dieselbe Liste wie in Discover und Screener, `vu-discover-watchlist-v1`).
+- **Umfang:** US-Aktien ab 300 Mio. $ Börsenwert mit Kurs (hält die Datei klein und Zerrwerte von Kleinstwerten draußen).
+- **Eigene Rechnung, so beschriftet:** „KGV/KUV vor einem Jahr“ = Kennzahl × (1 + Wachstum TTM) / (1 + Kurs 1 Jahr), ohne
+  Veränderung der Aktienzahl, nur bei Wachstum zwischen −75 % und +300 %. Der exakte Wert aus Berichts- und Kurshistorie ist ein
+  eigener PR im Screener-Erzeuger (Vorher/Nachher).
+- **Kein Quant-Gesamtwert**, solange `factorPublication.compositeAllowed` falsch ist; es gibt Bedingungen für Einzelfaktoren.
+- **Kurse nur als Form:** je Aktie 32 Punkte zwischen Tief und Hoch eines Jahres, ohne Skala und ohne Kursniveau (Abschnitt 8,
+  Tiingo-Kursniveaus nicht weitergeben).
+- **Wortwahl** nach `docs/legal/WORTWAHL.md`: Trefferliste nach eingestellten Regeln, keine Empfehlung; Test RP-4.
+- Fehlt der Datenstand (Erzeuger im Release-Bau gescheitert), zeigt die Seite eine Meldung; der Bau der übrigen Seite läuft weiter.
+- **PDF nur in der App (Owner 07.12.2026):** `#/p/…` öffnet einen Vollbild-Leser wie ein Kiosk-Leser für Zeitschriften: Seiten nebeneinander zum Wischen, doppelt tippen oder zwei Finger zum Vergrößern, Pfeiltasten am Desktop, ganzer Bildschirm wo der Browser es erlaubt. Kein Speichern als Datei, kein Drucken (`@media print` zeigt nur einen Hinweis), kein „Link teilen“; Verweise in den Seiten sind im Leser still. Firmenlogos bleiben im PDF, ohne Quellenangabe (Owner-Entscheidung 07.12.2026, Risiko bewusst getragen). Bildschirmfotos kann eine Web-App nicht verhindern.
+
+Offen: „Meine Reports“ ins Konto (wie die Watchlist), Knopf „Als Report“ an Discover-Reihen, Kennzahlen aus
+`screener/engine/fields.js` statt der eigenen Liste in `core.js`, Report-Abo per E-Mail (Pro), gespeicherte Ausgabe eines Reports (eingefrorener Stand statt neu gerechnet).
+
+## 12. Unternehmens-Reel der Aktienseite
+
+Owner 06.12.2026: jede Aktie bekommt ein Reel zum Durchtippen (`/aktie/#/<T>/reel`, Einstieg unter dem Chart der
+Aktienseite). Aufbau wie ein Reel: vollflächige Szenen, die von selbst weiterlaufen, Tippen rechts weiter, links zurück;
+Schätzfrage, Wissensfrage und eine Firmenkarte für die eigene Sammlung (Punkte im Browser, `localStorage` `vu-reel-karten-v1`).
+
+| Schicht | Woher | Umfang |
+|---|---|---|
+| Automatisch | `aktie/reel.js#compose` baut die Szenen im Browser aus der Discover-Aktiendatei (Umsatz, Gewinn, Verlauf, „Von 100 $ bleiben“, Zahlen-Check, Bewertung). Kein eigenes Datenartefakt. | jede Aktie mit Geschäftszahlen (rund 4.200 von 5.300, Stand 06.12.2026; `reel-queue.mjs` zählt) |
+| Recherchiert | `aktie/reel-content/<T>.json` (Schema `vu-reel-content-1`): Hook, Satz, Sparten nach Umsatz und Gewinn (Geldkarte), Geldquellen, Stärken, Risiken, Fragen, Belege. | 4.970 von 5.320 (07.12.2026), Rest mit Absicht ausgelassen; Reihenfolge nach Börsenwert `node products/aktie/producer/reel-queue.mjs` |
+
+Regeln für recherchierte Inhalte: Zahlen nur aus Bericht oder Mitteilung des Unternehmens, mindestens zwei Belege mit Adresse
+und Abrufdatum, Wortwahl nach `docs/legal/WORTWAHL.md` (die Prüfung in `VUReel.validateContent` lehnt Empfehlungsworte ab).
+Eine ungültige Datei wird nicht gezeigt; die Seite fällt auf das automatische Reel zurück. Nach jeder Änderung:
+`node products/aktie/producer/build-reel-index.mjs` (Verzeichnis `aktie/reel-content/index.json`) und
+`node --test products/aktie/tests/reel.test.mjs`. Ablauf für neue Inhalte: Skill `reel-inhalte`.
+
+Produktbereich `/reels/` (Owner 07.12.2026, Modul `reels`, Menü „Entdecken“): Musterbeispiele Amazon, Tesla, NVIDIA, Apple,
+Kürzelsuche und Zähler aus `index.json`; abgespielt wird immer auf der Aktienseite. Die Startseite zeigt Amazon und Tesla
+(`scripts/home/build-home.mjs`, `REEL_TILES`). Test `products/reels/tests/reels.test.mjs`.
+
+Aktuell halten: Ein recherchierter Inhalt gilt bis zum nächsten Geschäftsjahr. `node products/aktie/producer/reel-queue.mjs
+--veraltet` nennt die Dateien, die neu recherchiert werden (neues Geschäftsjahr in der Aktiendatei, Stand älter als
+12 Monate, Aktie nicht mehr im Universum; Test RL-7). Der geplante Lauf (sonntags 14:37) nimmt bis zu 150 Aktien:
+`reel-queue.mjs --plan --n 150` mischt Aktualisierung und neue Aktien und ordnet nach Börsenwert, größte zuerst
+(Owner 07.12.2026; Test RL-8). Ein Quartal Verzug ist hinnehmbar, die Szenen „Größenordnung“, „Verlauf“ und „Bewertung“
+kommen ohnehin täglich aus der Aktiendatei. Keine Datei bekommen: SPACs ohne Geschäft, Fonds, Royalty Trusts ohne
+Mitarbeiter, börsennotierte Anleihen, Firmen nach Insolvenz oder Delisting; sie stehen mit Grund in
+`products/aktie/producer/reel-ausgelassen.json` (Stand 07.12.2026: 350 von 5.320), die Warteschlange überspringt sie.

@@ -1,0 +1,48 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "SYNA",
+  "stand": "2026-12-06",
+  "hook": "Entwickelt Chips für Laptops, Autos und Smart Home, besitzt aber keine *Fabrik*.",
+  "satz": "Ein US-Chipentwickler für Funk, Touch, Bildschirme und KI-Prozessoren in Geräten; gefertigt wird bei Auftragsfertigern.",
+  "karte": "Chipentwickler ohne eigene Fabrik",
+  "bausteine": [
+    { "icon": "chip", "name": "Chipdesign" },
+    { "icon": "antenna", "name": "Funk & IoT" },
+    { "icon": "car", "name": "PC & Auto" }
+  ],
+  "geldquellen": {
+    "gj": 2026,
+    "items": [
+      { "name": "Unternehmen & Auto", "icon": "car", "anteil": 54, "text": "Chips für PCs, Bürogeräte und Autos. 641,1 Mio. $ im Geschäftsjahr 2026." },
+      { "name": "Core IoT", "icon": "antenna", "anteil": 33, "text": "Funkchips (WLAN, Bluetooth) und KI-Prozessoren für vernetzte Geräte. 389,7 Mio. $, plus 43 %." },
+      { "name": "Mobil", "icon": "phone", "anteil": 14, "text": "Touch- und Bildschirmchips für Smartphones. 166,4 Mio. $." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Synaptics verlor 2025/26 netto 490,8 Mio. $. Wie viel Prozent davon war eine Steuerbuchung?",
+    "antwort": 87,
+    "einheit": "%",
+    "text": "425,3 Mio. $ waren eine nicht zahlungswirksame Wertberichtigung auf US-Steuerguthaben, also rund 87 % des Verlusts."
+  },
+  "staerken": [
+    { "icon": "factory", "titel": "Keine eigene Fabrik", "kurz": "Kosten fallen erst bei Lieferung an.", "text": "Synaptics lässt fertigen. Laut Jahresbericht entstehen die meisten Fertigungskosten erst, wenn die Chips ausgeliefert und berechnet sind." },
+    { "icon": "up", "titel": "IoT wächst schnell", "kurz": "Core IoT plus 43 %.", "text": "Die Sparte für Funk- und KI-Chips in vernetzten Geräten wuchs im Geschäftsjahr 2026 um 43 % und brachte ein Drittel des Umsatzes." },
+    { "icon": "globe", "titel": "Viele Märkte", "kurz": "PC, Auto, Smart Home, Handy.", "text": "Die Chips stecken in Laptops, Autos, Smart-Home-Geräten, Industrieanlagen und Smartphones. Schwäche in einem Markt trifft nicht alles." }
+  ],
+  "risiken": [
+    { "icon": "key", "titel": "Übernahme durch onsemi", "kurz": "Vertrag vom 25. Juni 2026.", "text": "onsemi will Synaptics komplett übernehmen, bezahlt in eigenen Aktien: 1,350 onsemi-Aktien je Synaptics-Aktie. Der Abschluss hängt von Zustimmungen ab." },
+    { "icon": "down", "titel": "Verlust in der Bilanz", "kurz": "490,8 Mio. $ Nettoverlust.", "text": "Im Geschäftsjahr 2026 stand nach US-Bilanzregeln ein Nettoverlust von 490,8 Mio. $, vor allem wegen einer Steuer-Wertberichtigung." },
+    { "icon": "phone", "titel": "Handy-Geschäft schrumpft", "kurz": "Mobil im 4. Quartal minus 20 %.", "text": "Im vierten Quartal fiel der Umsatz mit Smartphone-Chips von 49,0 auf 39,1 Mio. $. Der kleinste Bereich schrumpfte damit deutlich." }
+  ],
+  "quiz": {
+    "frage": "Welcher Bereich brachte 2025/26 den meisten Umsatz?",
+    "optionen": ["Mobil", "Unternehmen & Auto", "Core IoT"],
+    "richtig": 1,
+    "text": "Unternehmen & Auto brachte 641,1 von 1.197,2 Mio. $, also gut die Hälfte."
+  },
+  "belege": [
+    { "titel": "Synaptics: Ergebnisse viertes Quartal und Geschäftsjahr 2026 (Form 8-K, Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/0000817720/000081772026000049/syna-q4268kexx991.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Synaptics: Ergebnisse Geschäftsjahr 2026 (GlobeNewswire über Morningstar)", "url": "https://www.morningstar.com/news/globe-newswire/9805513/synaptics-reports-fourth-quarter-and-full-year-fiscal-2026-results", "abgerufen": "2026-12-06" },
+    { "titel": "Synaptics: Jahresbericht Geschäftsjahr 2026 (Form 10-K, Fusionsvertrag mit onsemi)", "url": "https://www.sec.gov/Archives/edgar/data/817720/000081772026000055/syna-20260627.htm", "abgerufen": "2026-12-06" }
+  ]
+}

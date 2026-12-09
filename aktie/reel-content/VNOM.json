@@ -1,0 +1,48 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "VNOM",
+  "stand": "2026-12-06",
+  "hook": "Besitzt keinen einzigen Bohrturm und verdient trotzdem an jedem *Barrel*.",
+  "satz": "Viper besitzt Boden- und Förderrechte vor allem im Permbecken in Texas und bekommt einen Anteil an Öl und Gas, das andere dort fördern.",
+  "karte": "Öl-Lizenzgeber im Permbecken",
+  "bausteine": [
+    { "icon": "key", "name": "Bodenrechte" },
+    { "icon": "drop", "name": "Öl und Gas" },
+    { "icon": "pct", "name": "Förderanteile" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Öl", "icon": "drop", "anteil": 81, "text": "1.131 Mio. $ aus dem Anteil am geförderten Rohöl." },
+      { "name": "Flüssiggas (NGL)", "icon": "factory", "anteil": 11, "text": "159 Mio. $ aus Erdgasflüssigkeiten wie Propan und Butan." },
+      { "name": "Erdgas", "icon": "bolt", "anteil": 4, "text": "56 Mio. $ aus Erdgas, das im Permbecken oft nur niedrige Preise erzielt." },
+      { "name": "Pachtprämien", "icon": "dollar", "anteil": 3, "text": "48 Mio. $ Einmalzahlungen von Firmen, die Flächen zum Bohren pachten." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent der Einnahmen stammen allein aus Rohöl?",
+    "antwort": 81,
+    "einheit": "%",
+    "text": "1.131 von 1.395 Mio. $ Einnahmen kamen 2025 aus Öl. Gas und Flüssiggas zusammen brachten nur rund 15 %."
+  },
+  "staerken": [
+    { "icon": "wallet", "titel": "Keine Bohrkosten", "kurz": "Andere bohren, Viper kassiert mit.", "text": "Als Eigentümer der Rechte zahlt Viper weder Bohrungen noch Anlagen, sondern erhält einen Anteil an der Förderung." },
+    { "icon": "users", "titel": "Rückhalt durch Diamondback", "kurz": "Mutterkonzern bohrt auf Viper-Flächen.", "text": "Viper ist eine Tochter des Ölförderers Diamondback. 2025 stammten 415 der 2.085 neu in Betrieb genommenen Bohrungen von Diamondback." },
+    { "icon": "up", "titel": "Stark gewachsen", "kurz": "Förderung deutlich gestiegen.", "text": "Durch Zukäufe stieg die tägliche Ölmenge auf 66.413 Barrel im vierten Quartal 2025, nach 48.973 im Jahresschnitt." }
+  ],
+  "risiken": [
+    { "icon": "down", "titel": "Abhängig vom Ölpreis", "kurz": "81 % der Einnahmen aus Öl.", "text": "Fällt der Ölpreis, sinken die Einnahmen sofort. Im vierten Quartal 2025 erzielte Viper ungesichert 58,43 $ je Barrel." },
+    { "icon": "chart", "titel": "Hohe Abschreibungen", "kurz": "768 Mio. $ Wertminderung 2025.", "text": "Wegen Wertminderungen von 768 Mio. $ stand 2025 trotz 1,4 Mrd. $ Einnahmen unter dem Strich ein Verlust." },
+    { "icon": "gear", "titel": "Keine Kontrolle über Bohrungen", "kurz": "Andere entscheiden, wo gebohrt wird.", "text": "Wann und wie viel auf den Flächen gefördert wird, bestimmen die Betreiber. Bohren sie weniger, sinken Vipers Einnahmen." }
+  ],
+  "quiz": {
+    "frage": "Welcher Ölkonzern ist die Muttergesellschaft von Viper?",
+    "optionen": ["ExxonMobil", "Diamondback Energy", "Chevron"],
+    "richtig": 1,
+    "text": "Viper ist eine Tochter von Diamondback Energy, einem der großen Ölförderer im Permbecken."
+  },
+  "belege": [
+    { "titel": "Viper Energy: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung, SEC 8-K)", "url": "https://www.sec.gov/Archives/edgar/data/2074176/000207417626000005/viperex991-2x23x26.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Barchart: Viper Energy reports fourth quarter and full year 2025 financial and operating results", "url": "https://www.barchart.com/story/news/372221/viper-energy-inc-a-subsidiary-of-diamondback-energy-inc-reports-fourth-quarter-and-full-year-2025-financial-and-operating-results-increases-base-dividend-and-share-buyback-authorization", "abgerufen": "2026-12-06" }
+  ]
+}

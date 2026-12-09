@@ -1,0 +1,49 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "UNM",
+  "stand": "2026-12-06",
+  "hook": "Ein Versicherer, der zahlt, wenn Arbeitnehmer *krank* ausfallen.",
+  "satz": "Unum versichert Beschäftigte über ihren Arbeitgeber gegen Berufsunfähigkeit, Unfall, schwere Krankheit und Tod, in den USA, Großbritannien und Polen.",
+  "karte": "Versicherer für Arbeitnehmer",
+  "bausteine": [
+    { "icon": "building", "name": "Arbeitgeber" },
+    { "icon": "shield", "name": "Versicherung" },
+    { "icon": "coin", "name": "Kapitalanlage" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Unum US", "icon": "building", "anteil": 54, "text": "Gruppenversicherungen über US-Arbeitgeber. 7.083,5 Mio. $ Prämien." },
+      { "name": "Kapitalerträge", "icon": "coin", "anteil": 16, "text": "Zinsen aus angelegten Prämien. 2.032,7 Mio. $ Nettokapitalerträge." },
+      { "name": "Colonial Life", "icon": "shield", "anteil": 14, "text": "Freiwillige Zusatzversicherungen am Arbeitsplatz. 1.839,1 Mio. $ Prämien." },
+      { "name": "Unum International", "icon": "globe", "anteil": 8, "text": "Geschäft in Großbritannien und Polen. 1.082,8 Mio. $ Prämien." },
+      { "name": "Altbestand & Sonstiges", "icon": "dots", "anteil": 8, "text": "Prämien des geschlossenen Altbestands, etwa Pflegeversicherung, und sonstige Erträge." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Unum US bringt gut die Hälfte der Erlöse. Wie viel % vom bereinigten Ergebnis nach Steuern?",
+    "antwort": 71,
+    "einheit": "%",
+    "text": "1.005,2 von 1.406,0 Mio. $ bereinigtem Betriebsergebnis nach Steuern kamen 2025 aus Unum US."
+  },
+  "staerken": [
+    { "icon": "users", "titel": "Zugang über Arbeitgeber", "kurz": "Verkauf an ganze Belegschaften.", "text": "Unum schließt Verträge mit Firmen für deren Mitarbeiter ab. So erreicht ein Vertrag viele Versicherte auf einmal." },
+    { "icon": "coin", "titel": "Hohe Kapitalerträge", "kurz": "Über 2 Mrd. $ Zinsen im Jahr.", "text": "Prämien werden bis zur Auszahlung angelegt. 2025 brachte das 2.032,7 Mio. $ Nettokapitalerträge." },
+    { "icon": "up", "titel": "Wachsende Prämien", "kurz": "Prämien plus 3 % in 2025.", "text": "Die Prämieneinnahmen stiegen 2025 von 10.497,4 auf 10.831,0 Mio. $, im internationalen Geschäft sogar um rund 10 %." }
+  ],
+  "risiken": [
+    { "icon": "health", "titel": "Mehr Leistungsfälle", "kurz": "Berufsunfähigkeit wurde teurer.", "text": "2025 fiel das Ergebnis von Unum US vor Steuern von 1.439,2 auf 1.271,9 Mio. $, vor allem wegen höherer Leistungen in der Gruppen-Berufsunfähigkeit." },
+    { "icon": "clock", "titel": "Langlebiger Altbestand", "kurz": "Pflegeversicherungen laufen Jahrzehnte.", "text": "Im geschlossenen Altbestand stecken vor allem Pflegeversicherungen. Steigen die Pflegekosten stärker als gedacht, belastet das über viele Jahre." },
+    { "icon": "pct", "titel": "Zinsen und Kapitalmarkt", "kurz": "Kapitalerträge sanken 2025.", "text": "Die Nettokapitalerträge fielen 2025 von 2.130,0 auf 2.032,7 Mio. $. Sinkende Zinsen oder Ausfälle bei Anleihen drücken das Ergebnis." }
+  ],
+  "quiz": {
+    "frage": "Was zahlte Unum 2025 an Leistungen an Versicherte aus?",
+    "optionen": ["0,8 Mrd. $", "8,3 Mrd. $", "83 Mrd. $"],
+    "richtig": 1,
+    "text": "8,3 Mrd. $ an Leistungen bei 13,1 Mrd. $ Erlösen im Jahr 2025."
+  },
+  "belege": [
+    { "titel": "Unum Group: Ergebnisse viertes Quartal 2025 (Exhibit 99.1)", "url": "https://s201.q4cdn.com/630564768/files/doc_financials/2025/q4/UNM-12-31-2025-Exhibit-99-1-VF.pdf", "abgerufen": "2026-12-06" },
+    { "titel": "Unum Group: Form 10-K für 2025 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/0000005513/000000551326000008/unm-20251231.htm", "abgerufen": "2026-12-06" }
+  ]
+}

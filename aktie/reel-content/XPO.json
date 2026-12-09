@@ -1,0 +1,56 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "XPO",
+  "stand": "2026-12-06",
+  "hook": "Ein Lkw, viele Kunden: XPO lebt von *halbvollen* Ladungen.",
+  "satz": "XPO sammelt Paletten vieler Firmen ein, bündelt sie in Umschlaglagern und fährt sie per Lkw durch Nordamerika und Europa.",
+  "karte": "Stückgut-Spedition",
+  "bausteine": [
+    { "icon": "truck", "name": "Lkw-Flotte" },
+    { "icon": "building", "name": "Umschlaglager" },
+    { "icon": "box", "name": "Paletten" }
+  ],
+  "segmente": {
+    "gj": 2025,
+    "einheit": "Mrd. $",
+    "items": [
+      { "name": "Stückgut Nordamerika", "icon": "truck", "umsatz": 4.83, "gewinn": 1.14, "text": "Teilladungen vieler Kunden in einem Lkw, vor allem in den USA. 4,83 Mrd. $ Umsatz, 1,14 Mrd. $ bereinigtes EBITDA." },
+      { "name": "Transport Europa", "icon": "globe", "umsatz": 3.32, "gewinn": 0.15, "text": "Lkw-Transporte und Stückgut, vor allem in Frankreich und Großbritannien. 3,32 Mrd. $ Umsatz, 0,15 Mrd. $ bereinigtes EBITDA." }
+    ]
+  },
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Nordamerika", "icon": "truck", "anteil": 59, "text": "Fast vollständig die USA. Hier fährt XPO Stückgut im eigenen Netz." },
+      { "name": "Frankreich", "icon": "pin", "anteil": 16, "text": "Der größte Markt der Europa-Sparte." },
+      { "name": "Großbritannien", "icon": "pin", "anteil": 14, "text": "Der zweitgrößte Markt in Europa." },
+      { "name": "Übriges Europa", "icon": "globe", "anteil": 11, "text": "Weitere europäische Länder, in denen XPO Transporte anbietet." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Nordamerika bringt 59 % vom Umsatz. Wie viel vom Ergebnis der beiden Sparten?",
+    "antwort": 89,
+    "einheit": "%",
+    "text": "1.142 von 1.289 Mio. $ bereinigtem EBITDA der beiden Sparten kamen 2025 aus Nordamerika."
+  },
+  "staerken": [
+    { "icon": "building", "titel": "Dichtes eigenes Netz", "kurz": "592 Standorte in 17 Ländern.", "text": "XPO hat 592 Standorte und rund 37.000 Beschäftigte. Ein solches Netz aus Umschlaglagern lässt sich nicht schnell nachbauen." },
+    { "icon": "up", "titel": "Höhere Preise durchgesetzt", "kurz": "Erlös je Sendung stieg um 6 %.", "text": "Im Stückgut Nordamerika stieg der Erlös je Gewichtseinheit 2025 ohne Treibstoffzuschlag um 6,0 %, obwohl der Markt schwach war." },
+    { "icon": "users", "titel": "Viele Kunden", "kurz": "Rund 55.000 Kunden.", "text": "XPO fährt nach eigenen Angaben für rund 55.000 Kunden. Das Geschäft verteilt sich damit auf sehr viele Auftraggeber." }
+  ],
+  "risiken": [
+    { "icon": "down", "titel": "Hängt an der Konjunktur", "kurz": "Weniger Industrie, weniger Fracht.", "text": "Der Umsatz im Stückgut Nordamerika sank 2025 um 1,4 % auf 4,8 Mrd. $. Läuft die Industrie schwach, werden weniger Paletten verschickt." },
+    { "icon": "pct", "titel": "Europa verdient wenig", "kurz": "Schmale Marge in der Europa-Sparte.", "text": "Die Europa-Sparte brachte 2025 bei 3,32 Mrd. $ Umsatz nur 147 Mio. $ bereinigtes EBITDA. Das ist deutlich weniger als in Nordamerika." },
+    { "icon": "gear", "titel": "Hohe laufende Kosten", "kurz": "Fahrer, Lkw, Lager, Diesel.", "text": "Löhne, Fahrzeuge, Treibstoff und Umschlaglager kosten auch dann Geld, wenn weniger Fracht unterwegs ist. Das drückt in schwachen Phasen auf den Gewinn." }
+  ],
+  "quiz": {
+    "frage": "Was ist das Kerngeschäft von XPO?",
+    "optionen": ["Stückgut per Lkw", "Paketdienst für Privatleute", "Containerschiffe"],
+    "richtig": 0,
+    "text": "XPO bündelt Teilladungen vieler Firmen in einem Lkw. Das Stückgut in Nordamerika bringt 59 % des Umsatzes."
+  },
+  "belege": [
+    { "titel": "XPO: Jahresbericht 2025 (Form 10-K, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1166003/000116600326000016/xpo-20251231.htm", "abgerufen": "2026-12-06" },
+    { "titel": "XPO Reports Fourth Quarter 2025 Results (Pressemitteilung)", "url": "https://news.xpo.com/3142/xpo-reports-fourth-quarter-2025-results/", "abgerufen": "2026-12-06" }
+  ]
+}

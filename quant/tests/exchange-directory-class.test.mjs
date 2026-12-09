@@ -5,7 +5,8 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { parseDirectory, directoryIndex, judgeWithDirectory, classRuleHolds, countDecisions, DEFAULT_CLASSES, KNOWN_CLASSES,
-  judgeWithRegister, loadConfirmedNonEquity, REGISTER_SOURCE, judgeListingAbsent, ABSENT_SOURCE }
+  judgeWithRegister, loadConfirmedNonEquity, REGISTER_SOURCE, judgeListingAbsent, ABSENT_SOURCE,
+  judgeTickerReuse, issuerToken, loadDelistedListings, REUSE_SOURCE }
   from "../../scripts/market/apply-exchange-directory.mjs";
 
 const require = createRequire(import.meta.url);
@@ -196,4 +197,36 @@ test("ED12 · Fehlende Verzeichniszeile: die zuletzt belegte Gattung gilt weiter
   assert.match(src, /const absent = !e && !belegt\.has\(d\.securityId\) && judgeListingAbsent\(/);
   const wf = readFileSync(new URL("../../.github/workflows/security-master-eligibility.yml", import.meta.url), "utf8");
   assert.match(wf, /apply-exchange-directory\.mjs[^\n]*\n(?:[^\n]*\\\n)*[^\n]*--previous "\$N\/eligibility\.json"/);
+});
+
+test("ED13 · Ticker-Wiederverwendung mit SEC-Beleg: die Zeile des neuen Papiers bindet nicht an die alte securityId (ANSS, 06.12.2026)", () => {
+  const ansys = { ...dec("ANSS", { exchange: "NASDAQ", start_date: "1996-06-21", active_status: "INACTIVE", product_eligibility: "REVIEW",
+    product_eligibility_reason: "UNCONFIRMED:LISTING_INACTIVE" }) };
+  const etf = parseDirectory(["Symbol|Security Name|Market Category|Test Issue|Financial Status|Round Lot Size|ETF|NextShares",
+    "ANSS|Leverage Shares 1X Short Anthropic Daily ETF|G|N|N|100|Y|N", "ANSX|ANSYS, Inc. - Common Stock|Q|N|N|100|N|N"].join("\n"), "nasdaqlisted");
+  const sec = { securityId: "ref_ANSS", ticker: "ANSS", cik: "0001013462", issuer: "ANSYS INC", form: "8-K_2.01+3.01", effectiveDate: "2025-07-17" };
+  const j = judgeTickerReuse(ansys, etf[0], sec, "Ansys Inc", "2026-12-06");
+  assert.equal(j.rule, "TICKER_REUSED:SEC_DELISTING");
+  assert.equal(j.next.instrument_type, "EQUITY_COMMON", "die Gattung bleibt die des alten Emittenten, nicht ETF");
+  assert.equal(j.next.product_eligibility, "EXCLUDED");
+  assert.equal(j.next.product_eligibility_reason, "CONFIRMED_LISTING_ENDED:TICKER_REUSED");
+  assert.equal(j.next.active_status, "INACTIVE");
+  assert.match(j.next.evidence_source, new RegExp(REUSE_SOURCE));
+  assert.ok(j.next.review_flags.includes("TICKER_REUSED:DIRECTORY_ETF"));
+  /* ohne die Regel haette das Verzeichnis den ETF auf Ansys gebunden */
+  assert.equal(judgeWithDirectory(ansys, etf[0], { assetType: "Stock", currency: "USD" }, "Ansys Inc", OPTS, KNOWN_CLASSES).next.instrument_type, "ETF");
+  /* Gegenproben: Boersenwechsel desselben Emittenten, Notierungsende in der Zukunft, spaeteres Listing, kein Beleg, kein Name */
+  assert.equal(judgeTickerReuse(ansys, etf[1], sec, "Ansys Inc", "2026-12-06"), null, "Name traegt den Emittenten");
+  assert.equal(judgeTickerReuse(ansys, etf[0], { ...sec, effectiveDate: "2026-12-06" }, "Ansys Inc", "2026-12-06"), null, "Stichtag nicht vorbei");
+  assert.equal(judgeTickerReuse({ ...ansys, start_date: "2026-11-20" }, etf[0], sec, "Ansys Inc", "2026-12-06"), null, "Listing nach dem Ende");
+  assert.equal(judgeTickerReuse(ansys, etf[0], undefined, "Ansys Inc", "2026-12-06"), null, "ohne SEC-Beleg");
+  assert.equal(judgeTickerReuse(ansys, etf[0], { ...sec, securityId: "ref_ANSX" }, "Ansys Inc", "2026-12-06"), null, "Beleg einer anderen securityId");
+  assert.equal(judgeTickerReuse(ansys, etf[0], { ...sec, issuer: "Inc" }, null, "2026-12-06"), null, "ohne Emittentennamen");
+  assert.equal(judgeTickerReuse(ansys, { ...etf[0], test: true }, sec, "Ansys Inc", "2026-12-06"), null, "Testpapier");
+  assert.equal(issuerToken("The Coca-Cola Company"), "COCA");
+  /* das Register des Stamms ist die Quelle, und die Regel greift vor jeder Umstufung aus der Zeile */
+  const reg = loadDelistedListings(new URL("../..", import.meta.url).pathname);
+  assert.equal(reg.get("ref_ANSS").effectiveDate, "2025-07-17");
+  const src = readFileSync(new URL("../../scripts/market/apply-exchange-directory.mjs", import.meta.url), "utf8");
+  assert.ok(src.indexOf("judgeTickerReuse(d, e,") < src.indexOf("const jRow = e ? judgeWithDirectory("), "Wiederverwendung vor Umstufung");
 });

@@ -1,0 +1,47 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "MAIN",
+  "stand": "2026-12-06",
+  "hook": "Ein Geldgeber für Mittelständler, der *jeden Monat* Dividende zahlt.",
+  "satz": "Eine US-Beteiligungsgesellschaft (BDC), die kleineren und mittleren Firmen Kredite gibt, oft Anteile dazu nimmt, und die Erträge ausschüttet.",
+  "karte": "Kreditgeber für Mittelständler",
+  "bausteine": [
+    { "icon": "bank", "name": "Kredite" },
+    { "icon": "building", "name": "Beteiligungen" },
+    { "icon": "coin", "name": "Ausschüttung" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Zinsen", "icon": "pct", "anteil": 71, "text": "Zinsen auf Kredite an Portfoliofirmen: 404,9 Mio. $ im Jahr 2025." },
+      { "name": "Dividenden", "icon": "coin", "anteil": 25, "text": "Ausschüttungen der Firmen, an denen Main Street beteiligt ist: 141,0 Mio. $." },
+      { "name": "Gebühren", "icon": "dollar", "anteil": 4, "text": "Gebühren für Abschluss, Beratung und vorzeitige Rückzahlung: 20,4 Mio. $." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Welchen Anteil hält Main Street im Schnitt an seinen kleinen Portfoliofirmen?",
+    "antwort": 37,
+    "einheit": "%",
+    "text": "Bei den Firmen aus dem unteren Mittelstand hielt Main Street Ende 2025 im Schnitt 37 % der Anteile, voll verwässert."
+  },
+  "staerken": [
+    { "icon": "pct", "titel": "Niedrige Kosten", "kurz": "Betriebskosten 1,3 % der Bilanz.", "text": "Main Street wird intern verwaltet, also ohne externen Manager, der Gebühren kassiert. Die Betriebskosten lagen 2025 bei 1,3 % des Vermögens." },
+    { "icon": "building", "titel": "Kredit plus Beteiligung", "kurz": "An allen LMM-Firmen beteiligt.", "text": "Bei kleineren Firmen gibt Main Street Kredit und kauft Anteile. Diese Anteile waren Ende 2025 199 % ihrer Anschaffungskosten wert." },
+    { "icon": "lock", "titel": "Erstrangige Sicherheiten", "kurz": "Über 99 % der Kredite erstrangig.", "text": "Fast alle Kredite an kleinere Firmen und Privatkredite sind mit einem erstrangigen Pfandrecht besichert. Das hilft bei Ausfällen." }
+  ],
+  "risiken": [
+    { "icon": "down", "titel": "Kreditausfälle", "kurz": "Kleine Firmen sind krisenanfällig.", "text": "Ende 2025 waren Kredite im Wert von 1,0 % des Portfolios (3,3 % der Kosten) notleidend. In einer Rezession kann dieser Anteil steigen." },
+    { "icon": "pct", "titel": "Abhängig von Zinsen", "kurz": "Zinsen bringen 71 % der Erträge.", "text": "Viele Kredite haben variable Zinsen. Sinken die Leitzinsen, fallen die Zinserträge. 2025 sanken sie um 4 %, auch wegen niedrigerer Leitzinsen." },
+    { "icon": "scale", "titel": "Schwer bewertbare Anlagen", "kurz": "Kein Börsenkurs für die Firmen.", "text": "Die Beteiligungen sind nicht börsennotiert. Ihr Wert wird geschätzt und kann sich bei einer Krise oder einem Verkauf deutlich ändern." }
+  ],
+  "quiz": {
+    "frage": "Woher kommt der größte Teil der Erträge von Main Street?",
+    "optionen": ["Dividenden", "Zinsen", "Gebühren"],
+    "richtig": 1,
+    "text": "2025 kamen 404,9 von 566,4 Mio. $ Erträgen aus Zinsen, also rund 71 %."
+  },
+  "belege": [
+    { "titel": "Main Street Capital: Jahresbericht Form 10-K 2025 (Erträge nach Art, Portfolio, Risiken)", "url": "https://www.sec.gov/Archives/edgar/data/1396440/000139644026000016/main-20251231.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Main Street Capital: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung, 26.02.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1396440/000139644026000012/main-q42025xearningsreleas.htm", "abgerufen": "2026-12-06" }
+  ]
+}

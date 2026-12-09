@@ -1,0 +1,57 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "DY",
+  "stand": "2026-12-06",
+  "hook": "Die Firma, die für AT&T und Verizon die *Glasfaser* in den Boden bringt.",
+  "satz": "Ein US-Bauunternehmen für Netze: plant, verlegt und wartet Glasfaser-, Kabel- und Funkleitungen für Telekomkonzerne.",
+  "karte": "Netzbauer für Glasfaser",
+  "bausteine": [
+    { "icon": "antenna", "name": "Netzbau" },
+    { "icon": "gear", "name": "Wartung" },
+    { "icon": "building", "name": "Gebäudetechnik" }
+  ],
+  "segmente": {
+    "gj": 2026,
+    "einheit": "Mio. $",
+    "items": [
+      { "name": "Kommunikation", "icon": "antenna", "umsatz": 5450.1, "gewinn": 470.0, "text": "Glasfaser, Kabel und Funk bauen und warten. 5.450,1 Mio. $ Umsatz, 470,0 Mio. $ Ergebnis vor Steuern." },
+      { "name": "Gebäudesysteme", "icon": "building", "umsatz": 95.8, "gewinn": -9.6, "text": "Elektrik und Sicherheit für Rechenzentren, erst im letzten Quartal gekauft. 95,8 Mio. $ Umsatz, minus 9,6 Mio. $." }
+    ]
+  },
+  "geldquellen": {
+    "gj": 2026,
+    "items": [
+      { "name": "AT&T", "icon": "phone", "anteil": 25, "text": "Größter Kunde: 25,4 % des Umsatzes, vor allem Glasfaser bis ins Haus." },
+      { "name": "Verizon", "icon": "phone", "anteil": 14, "text": "14,0 % des Umsatzes, einschließlich des übernommenen Anbieters Frontier." },
+      { "name": "Lumen", "icon": "antenna", "anteil": 11, "text": "10,8 % des Umsatzes. Ihr Glasfasergeschäft für Privatkunden ging 2026 an AT&T." },
+      { "name": "Comcast", "icon": "film", "anteil": 7, "text": "Kabelnetzbetreiber, 7,4 % des Umsatzes." },
+      { "name": "Übrige Kunden", "icon": "users", "anteil": 43, "text": "Weitere Telekom-, Kabel- und Funkanbieter sowie Strom- und Gasversorger." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Welcher Anteil am Umsatz kam im Geschäftsjahr 2026 von den drei größten Kunden zusammen?",
+    "antwort": 50,
+    "einheit": "%",
+    "text": "AT&T 25,4 %, Verizon 14,0 % und Lumen 10,8 %: zusammen rund die Hälfte des Umsatzes."
+  },
+  "staerken": [
+    { "icon": "clock", "titel": "Volle Auftragsbücher", "kurz": "Auftragsbestand 9,5 Mrd. $.", "text": "Ende Januar 2026 lag der Auftragsbestand bei 9.542 Mio. $, davon 6.358 Mio. $ für die nächsten zwölf Monate." },
+    { "icon": "up", "titel": "Glasfaser bis ins Haus", "kurz": "Umsatz plus 17,9 %.", "text": "Der Umsatz stieg auf 5.545,9 Mio. $, vor allem durch mehr Glasfaser-Ausbau bis in die Häuser, auch in ländlichen Förderprogrammen." },
+    { "icon": "building", "titel": "Neues Standbein", "kurz": "Gebäudetechnik für Rechenzentren.", "text": "Mit Power Solutions (Kaufpreis 1,95 Mrd. $) baut Dycom Elektrik, Energie- und Brandschutztechnik für Rechenzentren rund um Washington." }
+  ],
+  "risiken": [
+    { "icon": "users", "titel": "Wenige Großkunden", "kurz": "Drei Kunden bringen rund die Hälfte.", "text": "Kürzt AT&T, Verizon oder Lumen die Ausgaben, fällt ein großer Teil des Umsatzes weg. Kunden sind meist nicht zu festen Mengen verpflichtet." },
+    { "icon": "cal", "titel": "Arbeit im Freien", "kurz": "Wetter und Jahreszeiten zählen.", "text": "Ein großer Teil der Arbeit findet draußen statt. Winterwetter und Feiertage drücken die Umsätze in manchen Quartalen." },
+    { "icon": "card", "titel": "Teurer Zukauf", "kurz": "1,95 Mrd. $ für Power Solutions.", "text": "Der Kauf bringt Abschreibungen und Integrationsaufwand. Die neue Sparte schrieb 2026 vor Steuern 9,6 Mio. $ Verlust, vor allem durch Abschreibungen." }
+  ],
+  "quiz": {
+    "frage": "Wer ist der größte Kunde von Dycom?",
+    "optionen": ["Comcast", "AT&T", "Amazon"],
+    "richtig": 1,
+    "text": "AT&T brachte im Geschäftsjahr 2026 rund 25,4 % des Umsatzes, mehr als jeder andere Kunde."
+  },
+  "belege": [
+    { "titel": "Dycom Industries: Jahresbericht Form 10-K, Geschäftsjahr bis 31.01.2026 (Sparten, Kunden, Auftragsbestand, Risiken)", "url": "https://www.sec.gov/Archives/edgar/data/67215/000006721526000008/dy-20260131.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Dycom Industries: Ergebnis-Mitteilung viertes Quartal und Geschäftsjahr 2026 (Form 8-K)", "url": "https://www.sec.gov/Archives/edgar/data/67215/000006721526000004/dyfy2026q4earningsreleasee.htm", "abgerufen": "2026-12-06" }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "RGLD",
+  "stand": "2026-12-06",
+  "hook": "Eine Goldfirma, die keine einzige *Mine* selbst betreibt.",
+  "satz": "Royal Gold gibt Minenbetreibern Geld und erhält dafür über Jahre einen Anteil am geförderten Gold, Silber und Kupfer oder an deren Erlös.",
+  "karte": "Anteile an fremden Minen",
+  "bausteine": [
+    { "icon": "gem", "name": "Gold" },
+    { "icon": "coin", "name": "Lizenzen" },
+    { "icon": "dollar", "name": "Finanzierung" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Gold", "icon": "gem", "anteil": 78, "text": "799,9 Mio. $ Umsatz. Der Goldpreis lag 2025 im Schnitt bei 3.432 $ je Unze." },
+      { "name": "Silber", "icon": "coin", "anteil": 12, "text": "120,8 Mio. $ Umsatz, unter anderem aus der Mine Pueblo Viejo." },
+      { "name": "Kupfer", "icon": "bolt", "anteil": 7, "text": "76,8 Mio. $ Umsatz, vor allem aus der Mine Mount Milligan in Kanada." },
+      { "name": "Andere Metalle", "icon": "dots", "anteil": 3, "text": "33,0 Mio. $ Umsatz aus weiteren Metallen wie Blei, Zink und Nickel." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel von 100 $ Umsatz blieben 2025 als bereinigtes EBITDA?",
+    "antwort": 82,
+    "einheit": "$",
+    "text": "Die bereinigte EBITDA-Marge lag 2025 bei 82 %. Royal Gold trägt keine Kosten für den Betrieb der Minen."
+  },
+  "staerken": [
+    { "icon": "pct", "titel": "Sehr hohe Marge", "kurz": "82 % bereinigte EBITDA-Marge.", "text": "Löhne, Diesel und Maschinen zahlt der Minenbetreiber. Royal Gold erhält seinen Anteil, deshalb blieben 2025 rund 82 % des Umsatzes als bereinigtes EBITDA." },
+    { "icon": "up", "titel": "Rekordjahr 2025", "kurz": "Umsatz erstmals über 1 Mrd. $.", "text": "Der Umsatz stieg 2025 auf 1.030,5 Mio. $ nach 719,4 Mio. $ im Vorjahr. Geholfen haben der höhere Goldpreis und neue Beteiligungen." },
+    { "icon": "globe", "titel": "Breiter aufgestellt", "kurz": "Zukauf von Sandstorm und Horizon.", "text": "Im Oktober 2025 übernahm Royal Gold die Firmen Sandstorm Gold und Horizon Copper. Damit kamen Anteile an vielen weiteren Minen dazu." }
+  ],
+  "risiken": [
+    { "icon": "gem", "titel": "Hängt am Goldpreis", "kurz": "78 % des Umsatzes sind Gold.", "text": "Fällt der Goldpreis, sinkt der Umsatz fast im gleichen Maß. Royal Gold kann die Fördermenge nicht selbst erhöhen, um das auszugleichen." },
+    { "icon": "pin", "titel": "Eine Mine wiegt schwer", "kurz": "Mount Milligan: rund 22 % Umsatz.", "text": "Die Mine Mount Milligan brachte 2025 mit 223,7 Mio. $ rund 22 % des Umsatzes. Probleme dort schlagen direkt durch." },
+    { "icon": "key", "titel": "Kein Einfluss auf den Betrieb", "kurz": "Andere entscheiden über die Mine.", "text": "Über Abbau, Ausbau oder Stilllegung entscheidet der Betreiber der Mine. Royal Gold ist auf dessen Pläne und Zahlen angewiesen." }
+  ],
+  "quiz": {
+    "frage": "Wie verdient Royal Gold sein Geld?",
+    "optionen": ["Eigener Bergbau", "Anteile an fremden Minen", "Schmuckhandel"],
+    "richtig": 1,
+    "text": "Royal Gold finanziert Minen vor und erhält dafür Metall oder einen Anteil am Erlös. 78 % des Umsatzes sind Gold."
+  },
+  "belege": [
+    { "titel": "Royal Gold: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung, PDF)", "url": "https://s28.q4cdn.com/583965976/files/doc_earnings/2025/q4/earnings-result/Q4-2025-Earnings-Release-FINAL.pdf", "abgerufen": "2026-12-06" },
+    { "titel": "Royal Gold Reports Record Revenue and Cash Flow (Business Wire, 18.02.2026)", "url": "https://www.businesswire.com/news/home/20260218191550/en", "abgerufen": "2026-12-06" }
+  ]
+}

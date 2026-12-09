@@ -1,0 +1,57 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "ARKO",
+  "stand": "2026-12-06",
+  "hook": "Über 25 regionale Ladenmarken, *ein* Konzern dahinter.",
+  "satz": "ARKO betreibt rund 1.100 Tankstellen-Läden in den USA, beliefert über 2.000 weitere Tankstellen mit Sprit und betreibt Tankautomaten für Firmenflotten.",
+  "karte": "Tankstellen-Läden aus Virginia",
+  "bausteine": [
+    { "icon": "store", "name": "Läden" },
+    { "icon": "drop", "name": "Kraftstoff" },
+    { "icon": "truck", "name": "Flottentanken" }
+  ],
+  "segmente": {
+    "gj": 2025,
+    "einheit": "Mio. $",
+    "items": [
+      { "name": "Eigene Läden", "icon": "store", "umsatz": 4377.1, "gewinn": 268.4, "text": "1.118 Tankstellen-Läden mit Sprit, Snacks und Getränken. 4.377,1 Mio. $ Umsatz, 268,4 Mio. $ operativer Gewinn." },
+      { "name": "Großhandel", "icon": "truck", "umsatz": 2753.1, "gewinn": 89.4, "text": "Sprit für 2.099 fremd betriebene Tankstellen. 2.753,1 Mio. $ Umsatz, 89,4 Mio. $ operativer Gewinn." },
+      { "name": "Flottentanken", "icon": "card", "umsatz": 483.8, "gewinn": 48.6, "text": "Unbemannte Kartentankstellen für Firmen und Gemeinden. 483,8 Mio. $ Umsatz, 48,6 Mio. $ operativer Gewinn." },
+      { "name": "Sonstiges", "icon": "dots", "umsatz": 29.4, "gewinn": 92.9, "text": "Vor allem GPMP, die interne Spritbelieferung der eigenen Standorte; ihr Gewinn entsteht fast ganz konzernintern." }
+    ]
+  },
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Kraftstoff", "icon": "drop", "anteil": 79, "text": "Benzin und Diesel an Endkunden, Händler und Flotten: 6.038,9 Mio. $." },
+      { "name": "Ladenverkauf", "icon": "basket", "anteil": 19, "text": "Snacks, Getränke, Tabak und Imbiss in den eigenen Läden: 1.482,5 Mio. $." },
+      { "name": "Sonstige Erlöse", "icon": "dots", "anteil": 2, "text": "Unter anderem Provisionen, Mieten und weitere Dienste: 122,1 Mio. $." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent vom Rohgewinn der eigenen Läden kommt nicht vom Sprit, sondern aus dem Ladenverkauf?",
+    "antwort": 52,
+    "einheit": "%",
+    "text": "52,4 % des Rohgewinns der Läden stammten 2025 aus Waren im Laden, obwohl die meisten Erlöse vom Sprit kommen."
+  },
+  "staerken": [
+    { "icon": "pin", "titel": "Läden in kleinen Orten", "kurz": "46 % in Orten unter 20.000.", "text": "Rund 46 % der Läden stehen in Orten mit weniger als 20.000 Einwohnern, wo es oft weniger Filialen großer Ketten gibt." },
+    { "icon": "building", "titel": "Erfahrung mit Zukäufen", "kurz": "26 Übernahmen seit 2013.", "text": "Von 2013 bis 2025 kaufte ARKO 26 Firmen. Die Zahl der Standorte wuchs von 320 (2011) auf 3.512 Ende 2025." },
+    { "icon": "star", "titel": "Bekannte Lokalmarken", "kurz": "Marken im Schnitt über 50 Jahre.", "text": "Die über 25 regionalen Ladenmarken bestehen im Schnitt seit mehr als 50 Jahren und behalten ihren Namen vor Ort." }
+  ],
+  "risiken": [
+    { "icon": "leaf", "titel": "Abhängig von Tabak", "kurz": "38 % des Ladenumsatzes.", "text": "Zigaretten und andere Tabakwaren brachten 2025 rund 38 % der Ladenerlöse. Steuern, Verbote oder sinkender Konsum treffen das direkt." },
+    { "icon": "drop", "titel": "Abhängig vom Sprit", "kurz": "Effizientere Autos, weniger Bedarf.", "text": "Sparsamere Motoren, Elektroautos und strengere Klimaregeln können die Nachfrage nach Benzin und Diesel dämpfen." },
+    { "icon": "loop", "titel": "Großer Umbau", "kurz": "Läden werden an Händler abgegeben.", "text": "ARKO wandelt eigene Läden in Händler-Tankstellen um und hat den Großhandel 2026 in die eigene Tochter APC ausgegliedert. Das Ergebnis ist offen." }
+  ],
+  "quiz": {
+    "frage": "Wie viele eigene Läden betrieb ARKO Ende 2025?",
+    "optionen": ["Rund 110", "Rund 1.100", "Rund 11.000"],
+    "richtig": 1,
+    "text": "1.118 eigene Läden unter mehr als 25 regionalen Marken, dazu 2.099 belieferte Händler-Tankstellen."
+  },
+  "belege": [
+    { "titel": "ARKO Corp.: Jahresbericht 2025 (Form 10-K, Sparten und Risiken)", "url": "https://www.sec.gov/Archives/edgar/data/1823794/000119312526071464/arko-20251231.htm", "abgerufen": "2026-12-06" },
+    { "titel": "ARKO Corp.: Ergebnis viertes Quartal und Gesamtjahr 2025 (Pressemitteilung)", "url": "https://www.sec.gov/Archives/edgar/data/1823794/000119312526071506/arko-ex99_1.htm", "abgerufen": "2026-12-06" }
+  ]
+}

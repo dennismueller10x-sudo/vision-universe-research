@@ -1,0 +1,49 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "AB",
+  "stand": "2026-12-06",
+  "hook": "Eine Aktie, hinter der nur ein *Anteil* an einem Vermögensverwalter steckt.",
+  "satz": "AB Holding hält einen Teil am Vermögensverwalter AllianceBernstein, der für Pensionskassen, Fondsanleger und reiche Familien Geld anlegt.",
+  "karte": "Vermögensverwalter-Beteiligung",
+  "bausteine": [
+    { "icon": "building", "name": "Institutionen" },
+    { "icon": "chart", "name": "Fonds" },
+    { "icon": "gem", "name": "Privatvermögen" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Fonds für Privatanleger", "icon": "chart", "anteil": 35, "text": "Gebühren aus Fonds, die über Banken und Berater verkauft werden. 1,60 Mrd. $ im Jahr 2025." },
+      { "name": "Privatvermögen", "icon": "gem", "anteil": 27, "text": "Vermögensverwaltung für wohlhabende Familien und Stiftungen unter dem Namen Bernstein. 1,24 Mrd. $." },
+      { "name": "Vertriebserlöse", "icon": "store", "anteil": 18, "text": "Vertriebsgebühren der Fonds, die großteils an Banken und Vermittler weitergereicht werden. 0,82 Mrd. $." },
+      { "name": "Institutionen", "icon": "building", "anteil": 15, "text": "Gebühren von Pensionskassen, Versicherern und Staatsfonds. 0,68 Mrd. $." },
+      { "name": "Sonstiges", "icon": "dots", "anteil": 4, "text": "Zinsen, Dividenden und übrige Erlöse, abzüglich Zinskosten und Anlageverlusten." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent der wirtschaftlichen Anteile an AllianceBernstein hält der Versicherer Equitable?",
+    "antwort": 68,
+    "einheit": "%",
+    "text": "Equitable Holdings hielt Ende 2025 rund 68,3 % der wirtschaftlichen Anteile an AllianceBernstein."
+  },
+  "staerken": [
+    { "icon": "users", "titel": "Drei Kundengruppen", "kurz": "Institutionen, Fonds, Privatvermögen.", "text": "Ende 2025 verwaltete AB rund 354 Mrd. $ für Institutionen, 356 Mrd. $ in Fonds und 156 Mrd. $ für vermögende Privatkunden." },
+    { "icon": "gem", "titel": "Wachsende Privatmarkt-Anlagen", "kurz": "82 Mrd. $ in Privatmarkt-Anlagen.", "text": "Anlagen außerhalb der Börse, etwa Privatkredite, erreichten Ende 2025 rund 82 Mrd. $. Solche Anlagen bringen meist höhere Gebühren." },
+    { "icon": "coin", "titel": "Gewinn wird ausgeschüttet", "kurz": "Pflicht zur Ausschüttung.", "text": "AB Holding muss laut Gesellschaftsvertrag ihren gesamten verfügbaren Mittelzufluss an die Anteilseigner ausschütten." }
+  ],
+  "risiken": [
+    { "icon": "down", "titel": "Abhängig von den Börsen", "kurz": "Fallende Kurse senken Gebühren.", "text": "Die Gebühren richten sich nach dem verwalteten Vermögen. Sinken die Märkte oder ziehen Kunden Geld ab, fällt der Umsatz." },
+    { "icon": "pct", "titel": "Schwankende Erfolgsgebühren", "kurz": "2025 rund 32 % weniger.", "text": "Erfolgsabhängige Gebühren fielen 2025 von 271 auf 185 Mio. $. Sie hängen davon ab, ob Fonds bestimmte Ziele übertreffen." },
+    { "icon": "key", "titel": "Ein Großaktionär bestimmt", "kurz": "Equitable kontrolliert die Firma.", "text": "Equitable hält rund 68,3 % der wirtschaftlichen Anteile und stellt über eine Tochter den Komplementär. Anleger haben wenig Mitsprache." }
+  ],
+  "quiz": {
+    "frage": "Wo liegt seit dem Umzug der Hauptsitz von AllianceBernstein?",
+    "optionen": ["New York", "Nashville", "Chicago"],
+    "richtig": 1,
+    "text": "AB hat viele Stellen aus dem Raum New York nach Nashville in Tennessee verlegt. Dort ist heute der Hauptsitz."
+  },
+  "belege": [
+    { "titel": "AllianceBernstein Holding: Jahresbericht Form 10-K 2025 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/825313/000082531326000020/ab-20251231.htm", "abgerufen": "2026-12-06" },
+    { "titel": "AllianceBernstein: Ergebnis-Mitteilung viertes Quartal 2025 (SEC, Exhibit 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/825313/000082531326000013/ex99014q25earningsrelease.htm", "abgerufen": "2026-12-06" }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "INDB",
+  "stand": "2026-12-06",
+  "hook": "Fast die Hälfte der Kredite steckt in *Gewerbeimmobilien*.",
+  "satz": "Die Holding der Rockland Trust, einer Regionalbank aus Massachusetts mit Filialen in Neuengland, Krediten und Vermögensverwaltung.",
+  "karte": "Regionalbank in Neuengland",
+  "bausteine": [
+    { "icon": "bank", "name": "Kredite" },
+    { "icon": "wallet", "name": "Einlagen" },
+    { "icon": "chart", "name": "Vermögen" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Zinsüberschuss", "icon": "pct", "anteil": 83, "text": "Die Bank verleiht Geld zu höheren Zinsen, als sie den Sparern zahlt. 709 Mio. $ im Jahr 2025." },
+      { "name": "Vermögensverwaltung", "icon": "chart", "anteil": 6, "text": "Gebühren für Anlageberatung und Verwaltung von Kundenvermögen, 50 Mio. $." },
+      { "name": "Kontogebühren", "icon": "wallet", "anteil": 4, "text": "Gebühren für Giro- und Geschäftskonten, 32 Mio. $." },
+      { "name": "Karten und Automaten", "icon": "card", "anteil": 2, "text": "Entgelte aus Kartenzahlungen und Geldautomaten, 21 Mio. $." },
+      { "name": "Sonstiges", "icon": "dots", "anteil": 5, "text": "Unter anderem Hypothekengeschäft und weitere Gebühren." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent der Kredite entfallen auf Gewerbeimmobilien?",
+    "antwort": 45,
+    "einheit": "%",
+    "text": "Rund 8,3 von 18,5 Mrd. $ Krediten waren Ende 2025 Gewerbeimmobilien-Kredite, etwa 45 %."
+  },
+  "staerken": [
+    { "icon": "users", "titel": "Größer durch Übernahme", "kurz": "Enterprise Bancorp seit Juli 2025.", "text": "Mit Enterprise Bancorp kamen für rund 503 Mio. $ Kunden und Filialen hinzu. Nach Firmenangaben wurde keine Enterprise-Filiale geschlossen." },
+    { "icon": "pin", "titel": "Starke Wurzeln in der Region", "kurz": "Filialnetz in Ost-Massachusetts.", "text": "Rockland Trust hat Filialen in Ost-Massachusetts, Worcester County und Süd-New-Hampshire sowie Büros in Rhode Island." },
+    { "icon": "chart", "titel": "Gebühren neben Zinsen", "kurz": "Vermögensverwaltung als Standbein.", "text": "Anlageberatung und Vermögensverwaltung brachten 2025 rund 50 Mio. $, unabhängig vom Zinsniveau." }
+  ],
+  "risiken": [
+    { "icon": "building", "titel": "Gewerbeimmobilien", "kurz": "Großer Teil des Kreditbuchs.", "text": "2025 schrieb die Bank 43,4 Mio. $ an Gewerbeimmobilien-Krediten ab. Notleidende Kredite dieser Art stiegen zum Jahresende auf 50,5 Mio. $." },
+    { "icon": "pct", "titel": "Abhängig von Zinsen", "kurz": "Über 80 % des Umsatzes sind Zinsen.", "text": "Sinkt der Abstand zwischen Kredit- und Einlagenzinsen, schrumpft der Zinsüberschuss, die mit Abstand größte Einnahmequelle." },
+    { "icon": "gear", "titel": "Kosten der Übernahme", "kurz": "Integration bindet Geld.", "text": "2025 fielen 39,6 Mio. $ Übernahmekosten an, die Risikovorsorge stieg auf 65,5 Mio. $, auch wegen der Enterprise-Übernahme." }
+  ],
+  "quiz": {
+    "frage": "Wie heißt die Bank, die zu Independent Bank Corp. gehört?",
+    "optionen": ["Rockland Trust", "Bank of Boston", "Enterprise Trust"],
+    "richtig": 0,
+    "text": "Independent Bank Corp. ist die Holding der Rockland Trust Company aus Massachusetts."
+  },
+  "belege": [
+    { "titel": "Independent Bank Corp. Reports Fourth Quarter Net Income of $75.3 Million (Pressemitteilung)", "url": "https://seekingalpha.com/pr/20373941", "abgerufen": "2026-12-06" },
+    { "titel": "Independent Bank Corp.: Jahresbericht Form 10-K 2025", "url": "https://www.sec.gov/Archives/edgar/data/776901/000077690126000058/indb-20251231.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Independent Bank Corp.: Ergebnis viertes Quartal 2025 (Business Wire)", "url": "https://www.businesswire.com/news/home/20260121192899/en/Independent-Bank-Corp.-Reports-Fourth-Quarter-Net-Income-of-75.3-Million/", "abgerufen": "2026-12-06" }
+  ]
+}

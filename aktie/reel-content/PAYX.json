@@ -1,0 +1,47 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "PAYX",
+  "stand": "2026-12-06",
+  "hook": "Diese Firma verdient *Zinsen* mit dem Lohn anderer Leute.",
+  "satz": "Paychex erledigt für kleine und mittlere Firmen die Lohnabrechnung, Personalverwaltung und Versicherungen rund um die Mitarbeiter.",
+  "karte": "Lohnabrechnung für Firmen",
+  "bausteine": [
+    { "icon": "wallet", "name": "Lohnabrechnung" },
+    { "icon": "users", "name": "Personal" },
+    { "icon": "shield", "name": "Versicherung" }
+  ],
+  "geldquellen": {
+    "gj": 2026,
+    "items": [
+      { "name": "Lohn und Personal", "icon": "wallet", "anteil": 75, "text": "Lohnabrechnung, Personal-Software und Zeiterfassung gegen laufende Gebühr. 4.867,9 Mio. $." },
+      { "name": "Arbeitgeber-Service", "icon": "shield", "anteil": 22, "text": "Paychex wird Mit-Arbeitgeber und bündelt Personalarbeit und Versicherungen. 1.433,2 Mio. $." },
+      { "name": "Zinsen auf Kundengeld", "icon": "pct", "anteil": 3, "text": "Löhne und Steuern liegen kurz bei Paychex und bringen in der Zeit Zinsen. 210,9 Mio. $." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Von 100 $ Umsatz: Wie viel bleibt bei Paychex als operativer Gewinn?",
+    "antwort": 39,
+    "einheit": "$",
+    "text": "Im Geschäftsjahr 2026 blieben 2.510,5 Mio. $ operativer Gewinn bei 6.512,0 Mio. $ Umsatz, also rund 39 $ je 100 $."
+  },
+  "staerken": [
+    { "icon": "loop", "titel": "Einnahmen jeden Monat", "kurz": "Löhne werden immer gezahlt.", "text": "Solange ein Kunde Mitarbeiter hat, fällt die Abrechnung an. Paychex nennt rund 800.000 Kunden, die laufend Gebühren zahlen." },
+    { "icon": "lock", "titel": "Wechsel ist mühsam", "kurz": "Niemand tauscht gern die Abrechnung.", "text": "Ein Anbieterwechsel bedeutet, Lohndaten, Steuern und Abläufe neu einzurichten. Fehler treffen direkt die Mitarbeiter, also bleiben viele Firmen." },
+    { "icon": "pct", "titel": "Hohe Marge", "kurz": "Software skaliert gut.", "text": "Von 100 $ Umsatz blieben im Geschäftsjahr 2026 rund 39 $ als operativer Gewinn. Ein zusätzlicher Kunde verursacht wenig Mehrkosten." }
+  ],
+  "risiken": [
+    { "icon": "users", "titel": "Hängt am Arbeitsmarkt", "kurz": "Weniger Jobs, weniger Abrechnungen.", "text": "Die Kunden sind vor allem kleine und mittlere Firmen. Stellen sie weniger ein oder geben auf, sinkt die Zahl der abgerechneten Mitarbeiter." },
+    { "icon": "down", "titel": "Zinsen können fallen", "kurz": "Dann bringt Kundengeld weniger.", "text": "Die Zinsen auf Kundengelder brachten 210,9 Mio. $. Sinkt das Zinsniveau, schrumpft dieser Posten, ohne dass Kosten wegfallen." },
+    { "icon": "gear", "titel": "Großer Zukauf Paycor", "kurz": "Zwei Systeme zusammenführen.", "text": "Paychex hat im April 2025 den Anbieter Paycor übernommen. Kosten rund um den Zukauf belasteten das Geschäftsjahr 2026 mit 304,2 Mio. $." }
+  ],
+  "quiz": {
+    "frage": "Womit verdient Paychex neben Gebühren Geld?",
+    "optionen": ["Mit Zinsen auf Kundengeld", "Mit Werbung", "Mit Bürovermietung"],
+    "richtig": 0,
+    "text": "Löhne und Steuern der Kunden liegen kurz bei Paychex. Das brachte 210,9 Mio. $ Zinsen."
+  },
+  "belege": [
+    { "titel": "Paychex Reports Fourth Quarter and Full-Year 2026 Results (Pressemitteilung)", "url": "https://investor.paychex.com/news-events/press-releases/detail/838", "abgerufen": "2026-12-06" },
+    { "titel": "Paychex: Ergebnisse Geschäftsjahr 2026 (SEC-Einreichung zur Pressemitteilung)", "url": "https://investor.paychex.com/sec-filings/all-sec-filings/content/0001193125-26-280314/0001193125-26-280314.pdf", "abgerufen": "2026-12-06" }
+  ]
+}

@@ -1,0 +1,118 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "HQY",
+  "stand": "2026-12-06",
+  "hook": "Fast die Hälfte des Umsatzes sind *Zinsen* auf das Geld fremder Konten.",
+  "satz": "Ein US-Verwalter von Gesundheitssparkonten (HSAs), auf die Arbeitnehmer steuerfrei Geld für Arztkosten zurücklegen.",
+  "karte": "Verwalter von Gesundheitskonten",
+  "bausteine": [
+    {
+      "icon": "wallet",
+      "name": "Sparkonten"
+    },
+    {
+      "icon": "pct",
+      "name": "Zinserträge"
+    },
+    {
+      "icon": "card",
+      "name": "Bezahlkarte"
+    }
+  ],
+  "geldquellen": {
+    "gj": 2026,
+    "items": [
+      {
+        "name": "Verwahrung (Zinsen)",
+        "icon": "pct",
+        "anteil": 48,
+        "text": "Erträge auf das Bargeld in den Konten. 636,8 Mio. $, 17 % mehr als im Vorjahr."
+      },
+      {
+        "name": "Kontogebühren",
+        "icon": "users",
+        "anteil": 37,
+        "text": "Arbeitgeber und Kontoinhaber zahlen für Verwaltung und Service. 485,0 Mio. $."
+      },
+      {
+        "name": "Kartengebühren",
+        "icon": "card",
+        "anteil": 15,
+        "text": "Gebühren bei jeder Zahlung mit der Gesundheitskarte. 191,6 Mio. $."
+      }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viele der 17,8 Mio. Konten bei HealthEquity sind Gesundheitssparkonten (HSAs)?",
+    "antwort": 59,
+    "einheit": "%",
+    "text": "Rund 10,6 von 17,8 Millionen Konten sind HSAs. Darin lagen Ende Januar 2026 zusammen 36,5 Mrd. $."
+  },
+  "staerken": [
+    {
+      "icon": "users",
+      "titel": "Viele Konten",
+      "kurz": "17,8 Mio. Konten insgesamt.",
+      "text": "HealthEquity verwaltete Ende Januar 2026 rund 17,8 Millionen Konten, davon 10,6 Millionen Gesundheitssparkonten (HSAs)."
+    },
+    {
+      "icon": "lock",
+      "titel": "Kunden bleiben lange",
+      "kurz": "Das Konto läuft über den Arbeitgeber.",
+      "text": "Die Konten werden meist über den Arbeitgeber eröffnet und über Jahre bespart. Das Guthaben wuchs im Geschäftsjahr um 14 %."
+    },
+    {
+      "icon": "pct",
+      "titel": "Hohe Marge",
+      "kurz": "Rund 70 % Bruttomarge.",
+      "text": "Nach den direkten Kosten blieben im Geschäftsjahr 913,1 Mio. $ Bruttogewinn bei 1.313,4 Mio. $ Umsatz."
+    }
+  ],
+  "risiken": [
+    {
+      "icon": "down",
+      "titel": "Abhängig vom Zinsniveau",
+      "kurz": "Fallende Zinsen senken den Ertrag.",
+      "text": "Fast die Hälfte des Umsatzes stammt aus Zinsen auf Kontoguthaben. Sinken die Marktzinsen, schrumpft dieser Teil."
+    },
+    {
+      "icon": "scale",
+      "titel": "Gesetze und Steuerregeln",
+      "kurz": "HSAs beruhen auf US-Steuerrecht.",
+      "text": "Die Konten gibt es nur wegen Steuervorteilen im US-Recht. Änderungen der Regeln würden das Geschäft direkt verändern."
+    },
+    {
+      "icon": "shield",
+      "titel": "Sensible Daten",
+      "kurz": "Gesundheits- und Bankdaten.",
+      "text": "HealthEquity verwaltet Geld und Gesundheitsdaten von Millionen Menschen. Ein Datenleck könnte Strafen und Kundenverlust bringen."
+    }
+  ],
+  "quiz": {
+    "frage": "Womit verdient HealthEquity am meisten?",
+    "optionen": [
+      "Kontogebühren",
+      "Zinsen auf Guthaben",
+      "Kartengebühren"
+    ],
+    "richtig": 1,
+    "text": "Verwahrerträge brachten im Geschäftsjahr 636,8 Mio. $, also 48 % des Umsatzes."
+  },
+  "belege": [
+    {
+      "titel": "HealthEquity: Ergebnisse viertes Quartal und Geschäftsjahr bis 31.01.2026 (Form 8-K)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1428336/000142833626000009/hqyq4fy26earningsrelease.htm",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "HealthEquity: Jahresbericht 10-K Geschäftsjahr 2026 (SEC)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1428336/000142833626000010/hqy-20260131.htm",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "HealthEquity Q4 FY26 earnings (Newsroom)",
+      "url": "https://healthequity.com/newsroom/q4-fy26-earnings",
+      "abgerufen": "2026-12-06"
+    }
+  ]
+}

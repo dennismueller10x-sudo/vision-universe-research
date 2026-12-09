@@ -1,0 +1,48 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "VVX",
+  "stand": "2026-12-06",
+  "hook": "Der Hausmeister des *US-Militärs* rund um den Globus.",
+  "satz": "Ein Dienstleister, der für das US-Militär Stützpunkte betreibt, Flugzeuge wartet, Logistik organisiert und Technik bereitstellt.",
+  "karte": "Dienstleister für Streitkräfte",
+  "bausteine": [
+    { "icon": "building", "name": "Stützpunkte" },
+    { "icon": "plane", "name": "Wartung" },
+    { "icon": "truck", "name": "Logistik" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "US-Heer (Army)", "icon": "shield", "anteil": 41, "text": "Größter Kunde: Betrieb und Versorgung von Heeresstandorten. 1,83 Mrd. $ Umsatz." },
+      { "name": "Marine (Navy)", "icon": "drop", "anteil": 33, "text": "Dienste für Marinestützpunkte und Ausrüstung der Flotte. 1,48 Mrd. $ Umsatz." },
+      { "name": "Luftwaffe (Air Force)", "icon": "plane", "anteil": 13, "text": "Wartung, Ausbildung und Basisbetrieb für die Luftwaffe. 571 Mio. $ Umsatz." },
+      { "name": "Sonstige Kunden", "icon": "dots", "anteil": 13, "text": "Weitere Behörden und internationale Auftraggeber. 601 Mio. $ Umsatz." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Welcher Anteil des Umsatzes stammt aus dem Nahen Osten?",
+    "antwort": 30,
+    "einheit": "%",
+    "text": "1,35 von 4,48 Mrd. $ kamen 2025 aus dem Nahen Osten, rund 30 %. 58 % kamen aus den USA."
+  },
+  "staerken": [
+    { "icon": "clock", "titel": "Langer Auftragsbestand", "kurz": "11,1 Mrd. $ an vereinbarten Aufträgen.", "text": "Ende 2025 lag der Auftragsbestand bei 11,1 Mrd. $, rund zweieinhalb Jahresumsätze. Davon waren 2,3 Mrd. $ bereits finanziert." },
+    { "icon": "key", "titel": "Meist Hauptauftragnehmer", "kurz": "95 % als direkter Vertragspartner.", "text": "4,24 von 4,48 Mrd. $ Umsatz stammen aus Verträgen, bei denen V2X selbst direkter Vertragspartner des Staates ist." },
+    { "icon": "users", "titel": "Großes Team weltweit", "kurz": "Rund 16.200 Beschäftigte.", "text": "Die Mitarbeiter arbeiten oft direkt an den Standorten der Kunden. Dieses Wissen über Abläufe vor Ort ist schwer zu ersetzen." }
+  ],
+  "risiken": [
+    { "icon": "bank", "titel": "Ein Kunde dominiert", "kurz": "Fast alles hängt am US-Staat.", "text": "Heer, Marine und Luftwaffe bringen zusammen 87 % des Umsatzes. Kürzungen im Verteidigungshaushalt oder Haushaltsstreit treffen V2X direkt." },
+    { "icon": "pct", "titel": "Dünne Marge", "kurz": "4,3 % operative Marge.", "text": "2025 blieben von 4,48 Mrd. $ Umsatz 194 Mio. $ operativer Gewinn. Kostenüberschreitungen in Festpreisverträgen fallen da schnell ins Gewicht." },
+    { "icon": "dollar", "titel": "Schulden", "kurz": "Rund 1,1 Mrd. $ Verbindlichkeiten.", "text": "Ende 2025 hatte V2X Schulden von 1,12 Mrd. $. 2025 fielen dafür rund 80 Mio. $ Zinsen an." }
+  ],
+  "quiz": {
+    "frage": "Welcher Kunde brachte 2025 den meisten Umsatz?",
+    "optionen": ["Marine", "Luftwaffe", "Heer"],
+    "richtig": 2,
+    "text": "Das US-Heer brachte 1,83 Mrd. $ und damit 41 % des Umsatzes von 4,48 Mrd. $."
+  },
+  "belege": [
+    { "titel": "V2X: Ergebnisse viertes Quartal 2025 (Pressemitteilung mit Umsatz nach Kunde, Region und Vertragsart, PDF)", "url": "https://s202.q4cdn.com/296309594/files/doc_financials/2025/q4/V2X-Q4-2025-Press-Release-vF.pdf", "abgerufen": "2026-12-06" },
+    { "titel": "V2X Reports Fourth Quarter 2025 Results (Unternehmensseite)", "url": "https://gov2x.com/news/v2x-reports-fourth-quarter-2025-results/", "abgerufen": "2026-12-06" }
+  ]
+}

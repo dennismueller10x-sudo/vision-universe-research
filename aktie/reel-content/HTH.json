@@ -1,0 +1,49 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "HTH",
+  "stand": "2026-12-06",
+  "hook": "Eine Bank aus Texas, deren größte Sparte ein *Wertpapierhaus* ist.",
+  "satz": "Eine Finanzholding aus Dallas mit der PlainsCapital Bank in Texas, dem Baufinanzierer PrimeLending und dem Wertpapierhaus Hilltop Securities.",
+  "karte": "Bank, Baukredit und Börsenhandel",
+  "bausteine": [
+    { "icon": "bank", "name": "Bank" },
+    { "icon": "home", "name": "Baukredite" },
+    { "icon": "chart", "name": "Wertpapiere" }
+  ],
+  "segmente": {
+    "gj": 2025,
+    "einheit": "Mio. $",
+    "items": [
+      { "name": "Bank", "icon": "bank", "umsatz": 428.1, "gewinn": 193.2, "text": "PlainsCapital Bank: Kredite und Konten für Firmen und Privatkunden in Texas. 193,2 Mio. $ Gewinn vor Steuern." },
+      { "name": "Wertpapierhaus", "icon": "chart", "umsatz": 501.0, "gewinn": 67.6, "text": "Hilltop Securities: Handel, Beratung, Investmentbanking und Abwicklung. 501,0 Mio. $ Nettoerträge, 67,6 Mio. $ Gewinn." },
+      { "name": "Baufinanzierung", "icon": "home", "umsatz": 302.9, "gewinn": -17.5, "text": "PrimeLending vergibt Hauskredite in den ganzen USA. 2025 noch 17,5 Mio. $ Verlust vor Steuern." },
+      { "name": "Holding und Sonstiges", "icon": "dots", "umsatz": 50.9, "gewinn": -22.2, "text": "Konzernzentrale und übrige Aktivitäten. 22,2 Mio. $ Verlust vor Steuern." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Die Bank bringt ein Drittel der Erträge. Welcher Anteil vom Gewinn vor Steuern kommt von ihr?",
+    "antwort": 87,
+    "einheit": "%",
+    "text": "193,2 von 221,1 Mio. $ Gewinn vor Steuern kamen 2025 aus der PlainsCapital Bank, also rund 87 %."
+  },
+  "staerken": [
+    { "icon": "scale", "titel": "Mehrere Standbeine", "kurz": "Bank, Hauskredite, Wertpapiere.", "text": "Zinsgeschäft, Hypotheken und Wertpapierhandel laufen in verschiedenen Phasen gut. Das gleicht Schwankungen einzelner Sparten aus." },
+    { "icon": "up", "titel": "Gewinn deutlich gestiegen", "kurz": "165,6 Mio. $ nach 113,2 Mio. $.", "text": "2025 verdiente Hilltop 165,6 Mio. $ für die Aktionäre, nach 113,2 Mio. $ im Jahr davor. Jede Sparte verbesserte ihr Ergebnis vor Steuern." },
+    { "icon": "pin", "titel": "Breite Präsenz", "kurz": "306 Standorte in 47 Staaten.", "text": "Ende 2025 hatte Hilltop rund 3.570 Beschäftigte und 306 Standorte in 47 US-Bundesstaaten." }
+  ],
+  "risiken": [
+    { "icon": "home", "titel": "Schwacher Häusermarkt", "kurz": "Baufinanzierung macht Verlust.", "text": "Hohe Zinsen bremsen Hauskäufe. PrimeLending schrieb 2025 deshalb weiter einen Verlust vor Steuern von 17,5 Mio. $." },
+    { "icon": "pct", "titel": "Abhängig von Zinsen", "kurz": "Zinsen bestimmen den Bankertrag.", "text": "Der Zinsüberschuss der Bank hängt davon ab, wie sich Kredit- und Einlagenzinsen entwickeln. Zinsänderungen verschieben den Gewinn." },
+    { "icon": "chart", "titel": "Schwankende Märkte", "kurz": "Handelserträge sind unstet.", "text": "Das Wertpapierhaus verdient an Handel und Emissionen. In ruhigen oder fallenden Märkten können diese Erträge deutlich sinken." }
+  ],
+  "quiz": {
+    "frage": "Welche Sparte von Hilltop bringt die höchsten Nettoerträge?",
+    "optionen": ["Bank", "Wertpapierhaus", "Baufinanzierung"],
+    "richtig": 1,
+    "text": "Das Wertpapierhaus brachte 2025 501,0 Mio. $ Nettoerträge, die Bank 428,1 Mio. $. Den meisten Gewinn lieferte aber die Bank."
+  },
+  "belege": [
+    { "titel": "Hilltop Holdings: Ergebnisse viertes Quartal und Gesamtjahr 2025 (SEC, Form 8-K, Anlage 99.1, Spartentabelle)", "url": "https://www.sec.gov/Archives/edgar/data/1265131/000110465926008003/hth-20260129xex99d1.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Hilltop Holdings: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Business Wire)", "url": "https://www.businesswire.com/news/home/20260129440856/en/Hilltop-Holdings-Inc.-Announces-Financial-Results-for-Fourth-Quarter-and-Full-Year-2025", "abgerufen": "2026-12-06" }
+  ]
+}

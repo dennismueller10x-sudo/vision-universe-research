@@ -1,9 +1,9 @@
 {
  "schemaVersion": "backtest-signal-intelligence-1.0.0",
- "generatedAt": "2026-12-05T16:42:48.801Z",
- "radarAsOf": "2026-12-04",
- "signalAsOf": "2026-12-04",
- "setupAsOf": "2026-12-04",
+ "generatedAt": "2026-12-09T10:31:04.197Z",
+ "radarAsOf": "2026-12-08",
+ "signalAsOf": "2026-12-11",
+ "setupAsOf": "2026-12-08",
  "measures": {
   "SETUP_BACKTEST_READY": {
    "ready": true,
@@ -15,7 +15,7 @@
     "SETUP_OUTCOMES_NOT_CERTIFIED"
    ],
    "replayTitles": 164,
-   "parity": "7456/7456"
+   "parity": "7756/7756"
   },
   "SIGNAL_BACKTEST_READY": {
    "ready": true,
@@ -26,8 +26,8 @@
    ]
   },
   "SIGNAL_STUDY_SOURCE": {
-   "asOf": "2026-12-04",
-   "generatedAt": "2026-12-05T16:39:58.172Z",
+   "asOf": "2026-12-11",
+   "generatedAt": "2026-12-09T10:28:34.085Z",
    "returnType": "TOTAL_RETURN",
    "studySchemaVersion": "signal-backtest-study-2.0.0",
    "studyEngineVersion": "signal-backtest-2.0.0",
@@ -41,8 +41,8 @@
     "contract": "canonical-total-return-1.0.0",
     "coverage": {
      "unit": "SECURITY_PRICE_SERIES",
-     "titles": 5601,
-     "withTotalReturn": 5485,
+     "titles": 5598,
+     "withTotalReturn": 5481,
      "share": 0.979,
      "minimumShare": 0.95
     }
@@ -53,15 +53,15 @@
     "role": "BENCHMARK_REFERENCE",
     "contract": "benchmark-contract-1.0.0",
     "from": "1993-01-29",
-    "to": "2026-12-04",
-    "weeks": 1666,
+    "to": "2026-12-11",
+    "weeks": 1667,
     "gaps": 0
    },
    "studyBenchmark": {
     "id": "SPY Gesamtrendite (kanonische Historie, BENCHMARK_REFERENCE)",
     "state": "PASS",
     "basis": "TOTAL_RETURN",
-    "asOf": "2026-12-04"
+    "asOf": "2026-12-11"
    }
   },
   "STRATEGY_BACKTEST_READY": {
@@ -93,9 +93,9 @@
   },
   "SIGNALS_WITH_HISTORICAL_EVIDENCE": 5,
   "SIGNAL_TYPES_TOTAL": 15,
-  "RADAR_EVENTS_WITH_BACKTEST": 473,
-  "RADAR_EVENTS_TOTAL": 1465,
-  "WATCHLIST_EVENTS_TRACKABLE": 5297,
+  "RADAR_EVENTS_WITH_BACKTEST": 415,
+  "RADAR_EVENTS_TOTAL": 813,
+  "WATCHLIST_EVENTS_TRACKABLE": 5281,
   "ALERT_CONTRACT_READY": "PASS",
   "PIT_PASS": "PASS",
   "LOOKAHEAD_PASS": "PASS",
@@ -160,31 +160,29 @@
    "ticker": "NVDA",
    "state": "NO_SETUP",
    "since": "2026-10-30",
-   "durationDays": 35,
+   "durationDays": 39,
    "invalidation": null,
    "next": "Beobachten (1/1)",
-   "evidence": "UNAVAILABLE",
+   "evidence": "THIN",
    "events": []
   },
   {
    "ticker": "AAPL",
-   "state": "WATCH",
-   "since": "2026-12-04",
-   "durationDays": 0,
+   "state": "SETUP_FORMING",
+   "since": "2026-12-07",
+   "durationDays": 1,
    "invalidation": 322,
-   "next": "Setup entsteht (1/4)",
+   "next": "Setup bestätigt (2/5)",
    "evidence": "BROAD",
-   "events": [
-    "SETUP_WEAKENED:WITHHELD SETUP_HISTORY_TOO_SHORT"
-   ]
+   "events": []
   },
   {
    "ticker": "MSFT",
-   "state": "NO_SETUP",
-   "since": "2026-12-03",
-   "durationDays": 1,
+   "state": "WATCH",
+   "since": "2026-12-08",
+   "durationDays": 0,
    "invalidation": null,
-   "next": "Beobachten (1/2)",
+   "next": "Setup entsteht (2/4)",
    "evidence": "BROAD",
    "events": []
   },
@@ -192,17 +190,19 @@
    "ticker": "JPM",
    "state": "NO_SETUP",
    "since": "2026-11-06",
-   "durationDays": 28,
+   "durationDays": 32,
    "invalidation": null,
    "next": "Beobachten (1/2)",
    "evidence": "BROAD",
-   "events": []
+   "events": [
+    "MOMENTUM_DETERIORATED:LIMITED n=86837"
+   ]
   },
   {
    "ticker": "GOOG",
    "state": "NO_SETUP",
    "since": "2026-09-10",
-   "durationDays": 85,
+   "durationDays": 89,
    "invalidation": null,
    "next": "Beobachten (1/1)",
    "evidence": "UNAVAILABLE",
@@ -212,7 +212,7 @@
    "ticker": "AMD",
    "state": "NO_SETUP",
    "since": "2026-11-13",
-   "durationDays": 21,
+   "durationDays": 25,
    "invalidation": null,
    "next": "Beobachten (1/1)",
    "evidence": "THIN",
@@ -222,20 +222,17 @@
    "ticker": "META",
    "state": "NO_SETUP",
    "since": "2026-10-22",
-   "durationDays": 43,
+   "durationDays": 47,
    "invalidation": 546,
    "next": "Beobachten (1/2)",
    "evidence": "THIN",
-   "events": [
-    "TREND_DOWN:LIMITED n=83798",
-    "MOMENTUM_IMPROVED:LIMITED n=87033"
-   ]
+   "events": []
   },
   {
    "ticker": "DXPE",
    "state": "NO_SETUP",
    "since": "2026-10-20",
-   "durationDays": 45,
+   "durationDays": 49,
    "invalidation": null,
    "next": "Beobachten (1/1)",
    "evidence": "BROAD",
@@ -245,7 +242,7 @@
    "ticker": "ABCB",
    "state": "NO_SETUP",
    "since": "2026-09-10",
-   "durationDays": 85,
+   "durationDays": 89,
    "invalidation": null,
    "next": "Beobachten (1/1)",
    "evidence": "UNAVAILABLE",
@@ -255,7 +252,7 @@
    "ticker": "O",
    "state": "NO_SETUP",
    "since": "2026-09-10",
-   "durationDays": 85,
+   "durationDays": 89,
    "invalidation": null,
    "next": "Beobachten (1/2)",
    "evidence": "UNAVAILABLE",
@@ -265,7 +262,7 @@
    "ticker": "CRWV",
    "state": "NO_SETUP",
    "since": "2026-09-10",
-   "durationDays": 85,
+   "durationDays": 89,
    "invalidation": null,
    "next": "Beobachten (1/1)",
    "evidence": "NONE",

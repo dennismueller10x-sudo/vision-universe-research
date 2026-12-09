@@ -1,0 +1,47 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "MDB",
+  "stand": "2026-12-06",
+  "hook": "Eine Datenbank ohne Tabellen, die man wie Strom nach *Verbrauch* bezahlt.",
+  "satz": "MongoDB bietet eine Datenbank für Entwickler an, die Daten als flexible Dokumente speichert, meist als Cloud-Dienst Atlas zur Miete.",
+  "karte": "Datenbank zur Miete",
+  "bausteine": [
+    { "icon": "code", "name": "Datenbank" },
+    { "icon": "cloud", "name": "Cloud-Dienst" },
+    { "icon": "loop", "name": "Abos" }
+  ],
+  "geldquellen": {
+    "gj": 2026,
+    "items": [
+      { "name": "Atlas (Cloud-Dienst)", "icon": "cloud", "anteil": 73, "text": "MongoDB betreibt die Datenbank in der Cloud, Kunden zahlen nach Verbrauch. 1,81 Mrd. $ Umsatz." },
+      { "name": "Übrige Abos", "icon": "key", "anteil": 23, "text": "Vor allem Lizenzen für Firmen, die die Datenbank auf eigenen Servern betreiben." },
+      { "name": "Dienstleistungen", "icon": "users", "anteil": 3, "text": "Beratung und Schulungen rund um die Datenbank. 78 Mio. $ Umsatz." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel vom Umsatz bringt der Cloud-Dienst Atlas?",
+    "antwort": 73,
+    "einheit": "%",
+    "text": "Rund 1,81 von 2,46 Mrd. $ Umsatz kamen im Geschäftsjahr 2026 aus Atlas, also etwa 73 %."
+  },
+  "staerken": [
+    { "icon": "code", "titel": "Beliebt bei Entwicklern", "kurz": "Über 65.200 Kunden.", "text": "Zum 31. Januar 2026 zählte MongoDB mehr als 65.200 Kunden. 2.799 davon bringen jeweils mehr als 100.000 $ wiederkehrenden Umsatz im Jahr." },
+    { "icon": "lock", "titel": "Hohe Wechselkosten", "kurz": "Eine Datenbank tauscht man selten.", "text": "Anwendungen werden um die Datenbank herum gebaut. Ein Umzug auf ein anderes System kostet Zeit und Geld und birgt Ausfallrisiko." },
+    { "icon": "up", "titel": "Atlas wächst schnell", "kurz": "Plus 29 % im Geschäftsjahr 2026.", "text": "Der Umsatz mit dem Cloud-Dienst stieg im Geschäftsjahr 2026 um 29 %, der Gesamtumsatz um 23 % auf 2,46 Mrd. $." }
+  ],
+  "risiken": [
+    { "icon": "down", "titel": "Operativ noch Verlust", "kurz": "Minus 137 Mio. $ im Geschäftsjahr 2026.", "text": "Nach den offiziellen Regeln (GAAP) stand ein operativer Verlust von 137 Mio. $. Ein großer Posten ist die Bezahlung in Aktien mit 550 Mio. $." },
+    { "icon": "users", "titel": "Starke Wettbewerber", "kurz": "Cloud-Riesen bieten eigene Datenbanken.", "text": "Amazon, Microsoft und Google bieten eigene Datenbankdienste an und sind zugleich die Plattformen, auf denen Atlas läuft." },
+    { "icon": "chart", "titel": "Umsatz hängt am Verbrauch", "kurz": "Sparen Kunden, sinkt die Rechnung.", "text": "Atlas wird nach Nutzung abgerechnet. Drosseln Kunden ihre Anwendungen, fällt der Umsatz ohne Kündigung geringer aus." }
+  ],
+  "quiz": {
+    "frage": "Womit verdient MongoDB das meiste Geld?",
+    "optionen": ["Beratung", "Cloud-Dienst Atlas", "Lizenzen für eigene Server"],
+    "richtig": 1,
+    "text": "Atlas bringt rund 73 % des Umsatzes, Dienstleistungen nur etwa 3 %."
+  },
+  "belege": [
+    { "titel": "MongoDB: Ergebnisse viertes Quartal und Geschäftsjahr 2026 (Pressemitteilung, SEC 8-K)", "url": "https://www.sec.gov/Archives/edgar/data/1441816/000162828026013199/mdb-13126xex991xrelease.htm", "abgerufen": "2026-12-06" },
+    { "titel": "MongoDB Investor Relations: Fourth Quarter and Full Year Fiscal 2026 Financial Results", "url": "https://investors.mongodb.com/news-releases/news-release-details/mongodb-inc-announces-fourth-quarter-fiscal-2026-financial", "abgerufen": "2026-12-06" }
+  ]
+}

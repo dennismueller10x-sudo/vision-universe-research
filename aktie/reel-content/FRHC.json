@@ -1,0 +1,61 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "FRHC",
+  "stand": "2026-12-06",
+  "hook": "Ein Börsenmakler, der mehr an *Zinsen* verdient als an Provisionen.",
+  "satz": "Finanzgruppe mit Schwerpunkt Kasachstan: Wertpapierhandel, Bank, Versicherung und eine Super-App für Zahlungen und Einkäufe.",
+  "karte": "Broker, Bank und Versicherer",
+  "bausteine": [
+    { "icon": "chart", "name": "Broker" },
+    { "icon": "bank", "name": "Bank" },
+    { "icon": "shield", "name": "Versicherung" }
+  ],
+  "segmente": {
+    "gj": 2026,
+    "einheit": "Mio. $",
+    "items": [
+      { "name": "Brokerage", "icon": "chart", "umsatz": 831.5, "gewinn": 456.2, "text": "Wertpapierhandel, Börsengänge und Eigenhandel. 831,5 Mio. $ Umsatz, 456,2 Mio. $ Gewinn vor Steuern." },
+      { "name": "Bank", "icon": "bank", "umsatz": 689.2, "gewinn": 102.0, "text": "Konten, Kredite und Zahlungen, vor allem in Kasachstan. 689,2 Mio. $ Umsatz, 102,0 Mio. $ Gewinn vor Steuern." },
+      { "name": "Versicherung", "icon": "shield", "umsatz": 497.8, "gewinn": 30.0, "text": "Lebens- und Sachversicherungen. 497,8 Mio. $ Umsatz, 30,0 Mio. $ Gewinn vor Steuern." },
+      { "name": "Sonstiges", "icon": "dots", "umsatz": 172.8, "gewinn": -362.3, "text": "Onlinehandel, Tickets, Zahlungsdienste und Konzernkosten. 172,8 Mio. $ Umsatz, 362,3 Mio. $ Verlust vor Steuern." }
+    ]
+  },
+  "geldquellen": {
+    "gj": 2026,
+    "items": [
+      { "name": "Zinserträge", "icon": "pct", "anteil": 40, "text": "Zinsen aus Krediten, Anleihen und Kundengeldern. Der größte Posten." },
+      { "name": "Gebühren, Provisionen", "icon": "coin", "anteil": 22, "text": "Vor allem Provisionen aus dem Wertpapierhandel der Kunden." },
+      { "name": "Versicherungsprämien", "icon": "shield", "anteil": 18, "text": "Netto-Einnahmen aus Versicherungsverträgen." },
+      { "name": "Handel mit Wertpapieren", "icon": "chart", "anteil": 7, "text": "Gewinne aus eigenen Wertpapierbeständen." },
+      { "name": "Devisen und Derivate", "icon": "globe", "anteil": 6, "text": "Gewinne aus Währungsgeschäften und Finanzderivaten." },
+      { "name": "Waren und Dienste", "icon": "cart", "anteil": 4, "text": "Verkäufe aus Onlinehandel, Tickets und anderen Alltagsdiensten." },
+      { "name": "Sonstiges", "icon": "dots", "anteil": 1, "text": "Übrige Erträge." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel vom Umsatz kam im Geschäftsjahr 2026 aus Zinserträgen?",
+    "antwort": 40,
+    "einheit": "%",
+    "text": "882,5 von 2.191,3 Mio. $ Umsatz waren Zinserträge, also rund 40 %. Provisionen brachten nur 22 %."
+  },
+  "staerken": [
+    { "icon": "users", "titel": "Mehr Kundenkonten", "kurz": "858.000 Brokerage-Konten.", "text": "Ende März 2026 zählte die Gruppe rund 858.000 Brokerage-Konten, ein Jahr zuvor waren es 683.000." },
+    { "icon": "phone", "titel": "Alles in einer App", "kurz": "Handel, Bank und Bezahlen vereint.", "text": "Die Freedom SuperApp bündelt Bank, Zahlungen, Versicherung und Alltagsdienste. Geld lässt sich zwischen den Diensten sofort verschieben." },
+    { "icon": "chart", "titel": "Ertragsstarker Broker", "kurz": "456 Mio. $ Gewinn vor Steuern.", "text": "Die Brokerage-Sparte verdiente im Geschäftsjahr 2026 vor Steuern deutlich mehr als die ganze Gruppe (226 Mio. $)." }
+  ],
+  "risiken": [
+    { "icon": "pin", "titel": "Ein Land im Mittelpunkt", "kurz": "Kasachstan prägt fast alles.", "text": "Bank, Versicherung und viele Dienste sitzen in Kasachstan. Das neue Steuergesetz hebt dort ab 2026 die Gewinnsteuer für Banken auf 25 % (mit Ausnahmen)." },
+    { "icon": "down", "titel": "Versicherung schrumpft", "kurz": "Sparten-Umsatz minus 22 %.", "text": "Der Umsatz der Versicherungssparte fiel im Geschäftsjahr 2026 von 636,7 auf 497,8 Mio. $, auch wegen neuer Regeln in Kasachstan für Kreditnehmer-Versicherungen." },
+    { "icon": "pct", "titel": "Teurer Ausbau", "kurz": "362 Mio. $ Verlust in Sonstiges.", "text": "Im Bereich Sonstiges, zu dem Onlinehandel, Tickets, Zahlungsdienste und die Konzernkosten zählen, entstand 2026 ein Verlust vor Steuern von 362,3 Mio. $." }
+  ],
+  "quiz": {
+    "frage": "Welche Sparte brachte im Geschäftsjahr 2026 den höchsten Gewinn vor Steuern?",
+    "optionen": ["Bank", "Brokerage", "Versicherung"],
+    "richtig": 1,
+    "text": "Brokerage verdiente 456,2 Mio. $ vor Steuern, die Bank 102,0 Mio. $, die Versicherung 30,0 Mio. $."
+  },
+  "belege": [
+    { "titel": "Freedom Holding: Jahresbericht Geschäftsjahr bis 31.03.2026 (Form 10-K, Sparten, Erlösarten, Kundenkonten)", "url": "https://www.sec.gov/Archives/edgar/data/924805/000092480526000012/frhc-20260331.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Freedom Holding: Ergebnisse Geschäftsjahr 2026 (Pressemitteilung)", "url": "https://www.businesswire.com/news/home/20260601134977/en/", "abgerufen": "2026-12-06" }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "PSQH",
+  "stand": "2026-12-07",
+  "hook": "Erst ein Online-Marktplatz, jetzt ein *Zahlungsdienst*.",
+  "satz": "PSQ Holdings bietet Händlern Kartenzahlung, Ratenkauf über Credova und eine Spendenplattform für gemeinnützige Gruppen und Wahlkämpfe.",
+  "karte": "Zahlungen und Ratenkauf",
+  "bausteine": [
+    { "icon": "card", "name": "Zahlungen" },
+    { "icon": "cal", "name": "Ratenkauf" },
+    { "icon": "heart", "name": "Spenden" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Zahlungsabwicklung", "icon": "card", "anteil": 31, "text": "Gebühren für Karten- und Lastschriftzahlungen über PSQ Payments, dazu die Spendenplattform PSQ Impact." },
+      { "name": "Verkaufte Kreditverträge", "icon": "loop", "anteil": 25, "text": "Credova verkauft Raten- und Mietverträge an Geldgeber weiter und erhält dafür einen Erlös." },
+      { "name": "Mietkauf-Ware", "icon": "box", "anteil": 18, "text": "Mietzahlungen für Waren, die Kunden über Credova leasen. Neu seit 2025." },
+      { "name": "Zinsen auf Kredite", "icon": "pct", "anteil": 14, "text": "Zinsen auf Ratenkredite, die Credova selbst in den Büchern hält." },
+      { "name": "Händler-Rabatte", "icon": "store", "anteil": 13, "text": "Händlerrabatte und Abschlussgebühren, wenn Kunden über Credova finanzieren." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent des Zahlungsvolumens bei PSQ Payments kamen 2025 von den drei größten Händlern?",
+    "antwort": 83,
+    "einheit": "%",
+    "text": "Rund 83 % von 308,8 Mio. $ Volumen, der größte Händler allein stand für 43 %."
+  },
+  "staerken": [
+    { "icon": "up", "titel": "Schnelles Wachstum", "kurz": "Umsatz plus 81 % im Jahr 2025.", "text": "Der Umsatz stieg 2025 von 10,1 auf 18,2 Mio. $, vor allem durch PSQ Payments, das erst im Oktober 2024 startete." },
+    { "icon": "loop", "titel": "Alles aus einer Hand", "kurz": "Kasse und Ratenkauf zusammen.", "text": "Händler bekommen Kartenzahlung und Finanzierung für ihre Kunden aus einer Hand, mit mehreren Partnerbanken im Hintergrund." },
+    { "icon": "pct", "titel": "Kosten gesenkt", "kurz": "Rund 14 Mio. $ weniger Ausgaben.", "text": "2025 sparte die Firma rund 14,0 Mio. $ an Betriebskosten gegenüber dem Vorjahr und stellte den Marktplatz ein." }
+  ],
+  "risiken": [
+    { "icon": "wallet", "titel": "Hohe Verluste", "kurz": "36,6 Mio. $ Nettoverlust 2025.", "text": "Bei 18,2 Mio. $ Umsatz lag der operative Verlust 2025 bei 32,0 Mio. $. Finanziert wird das bisher auch über Wandelanleihen und eine Kreditlinie." },
+    { "icon": "shield", "titel": "Abhängig vom Waffenhandel", "kurz": "Credova finanziert Outdoor-Käufe.", "text": "Credova ist auf Outdoor und Sportschießen ausgerichtet. 2025 sank das Kreditvolumen um 18 %, auch wegen schwacher Waffenverkäufe." },
+    { "icon": "users", "titel": "Wenige große Händler", "kurz": "Ein Händler mit 43 % Volumen.", "text": "Ein großer Teil des Zahlungsvolumens hängt an wenigen Händlern. Wechselt einer davon, sinken die Einnahmen deutlich." }
+  ],
+  "quiz": {
+    "frage": "Welches Geschäft gab PSQ Holdings Ende 2025 auf?",
+    "optionen": ["Zahlungsabwicklung", "Den Online-Marktplatz", "Den Ratenkauf"],
+    "richtig": 1,
+    "text": "Der Marktplatz wurde zum 31.12.2025 eingestellt. Berichtet wird nur noch die Sparte Finanztechnik."
+  },
+  "belege": [
+    { "titel": "PSQ Holdings: Jahresbericht Form 10-K 2025 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1847064/000184706426000005/psqh-20251231.htm", "abgerufen": "2026-12-07" },
+    { "titel": "PSQ Holdings: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung, März 2026)", "url": "https://www.sec.gov/Archives/edgar/data/1847064/000110465926028913/tm269016d1_ex99-1.htm", "abgerufen": "2026-12-07" }
+  ]
+}

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-02T11:26:24.090Z",
+  "generatedAt": "2026-12-09T11:26:04.438Z",
   "status": "OK",
   "source": "sec.gov",
   "sources": [
@@ -8,29 +8,29 @@
       "id": "company_tickers",
       "url": "https://www.sec.gov/files/company_tickers.json",
       "status": "FETCHED",
-      "rows": 10358,
+      "rows": 10338,
       "error": null
     },
     {
       "id": "company_tickers_exchange",
       "url": "https://www.sec.gov/files/company_tickers_exchange.json",
       "status": "FETCHED",
-      "rows": 10358,
+      "rows": 10338,
       "error": null
     }
   ],
   "userAgent": "VisionUniverseResearch info@visionuniverse.de",
   "requests": 2,
   "totals": {
-    "tickers": 10358,
-    "resolved": 10351,
+    "tickers": 10338,
+    "resolved": 10327,
     "ambiguous": 0,
-    "distinctCiks": 7964,
-    "ciksWithMultipleTickers": 1425,
+    "distinctCiks": 7952,
+    "ciksWithMultipleTickers": 1421,
     "ciksWithMultipleTickersNote": "Kein Befund. Aktienklassen und Vorzuege desselben Emittenten teilen sich eine CIK - genau deshalb gehoeren Fundamentaldaten an den Emittenten und nicht an das Papier (§15).",
-    "withExchange": 10197,
-    "withName": 10358,
-    "pendingSuccessionEvidence": 7
+    "withExchange": 10189,
+    "withName": 10338,
+    "pendingSuccessionEvidence": 11
   },
   "ambiguous": [],
   "successionGuard": {
@@ -42,6 +42,13 @@
         "cik": "0002155396",
         "heldBy": [],
         "keptCik": "0001406234",
+        "cikChange": true
+      },
+      {
+        "ticker": "BN",
+        "cik": "0002161815",
+        "heldBy": [],
+        "keptCik": "0001001085",
         "cikChange": true
       },
       {
@@ -59,6 +66,20 @@
         "cikChange": true
       },
       {
+        "ticker": "NVGS",
+        "cik": "0002152859",
+        "heldBy": [],
+        "keptCik": "0001581804",
+        "cikChange": true
+      },
+      {
+        "ticker": "PBT",
+        "cik": "0002142855",
+        "heldBy": [],
+        "keptCik": "0000319654",
+        "cikChange": true
+      },
+      {
         "ticker": "SUPN",
         "cik": "0001625297",
         "heldBy": [],
@@ -73,10 +94,10 @@
         "cikChange": true
       },
       {
-        "ticker": "XRPNW",
-        "cik": "0002092592",
+        "ticker": "WQEY",
+        "cik": "0001738699",
         "heldBy": [],
-        "keptCik": "0002044009",
+        "keptCik": "0002107968",
         "cikChange": true
       },
       {
@@ -84,6 +105,13 @@
         "cik": "0002152623",
         "heldBy": [],
         "keptCik": "0001593538",
+        "cikChange": true
+      },
+      {
+        "ticker": "XRPNW",
+        "cik": "0002092592",
+        "heldBy": [],
+        "keptCik": "0002044009",
         "cikChange": true
       }
     ],
@@ -651,6 +679,20 @@
       "source": "company_tickers_exchange",
       "status": "RESOLVED"
     },
+    "ACBM": {
+      "cik": "0001622996",
+      "name": "ACRO BIOMEDICAL CO., LTD.",
+      "exchange": "OTC",
+      "source": "company_tickers_exchange",
+      "status": "RESOLVED"
+    },
+    "ACBT": {
+      "cik": "0001099668",
+      "name": "FIRST OTTAWA BANCSHARES, INC.",
+      "exchange": "OTC",
+      "source": "company_tickers_exchange",
+      "status": "RESOLVED"
+    },
     "ACCH": {
       "cik": "0000075252",
       "name": "ACCENDRA HEALTH INC/VA/",
@@ -763,13 +805,6 @@
       "source": "company_tickers_exchange",
       "status": "RESOLVED"
     },
-    "ACH": {
-      "cik": "0000075252",
-      "name": "ACCENDRA HEALTH INC/VA/",
-      "exchange": null,
-      "source": "company_tickers_exchange",
-      "status": "RESOLVED"
-    },
     "ACHC": {
       "cik": "0001520697",
       "name": "Acadia Healthcare Company, Inc.",
@@ -809,6 +844,13 @@
       "cik": "0000935036",
       "name": "ACI WORLDWIDE, INC.",
       "exchange": "Nasdaq",
+      "source": "company_tickers_exchange",
+      "status": "RESOLVED"
+    },
+    "ACLEW": {
+      "cik": "0001883984",
+      "name": "Aedis Energy Inc.",
+      "exchange": "OTC",
       "source": "company_tickers_exchange",
       "status": "RESOLVED"
     },
@@ -1194,6 +1236,13 @@
       "cik": "0002105139",
       "name": "ADI GLOBAL DISTRIBUTION INC.",
       "exchange": "NYSE",
+      "source": "company_tickers_exchange",
+      "status": "RESOLVED"
+    },
+    "ADIS": {
+      "cik": "0001883984",
+      "name": "Aedis Energy Inc.",
+      "exchange": "OTC",
       "source": "company_tickers_exchange",
       "status": "RESOLVED"
     },
@@ -2142,6 +2191,20 @@
       "source": "company_tickers_exchange",
       "status": "RESOLVED"
     },
+    "AGXI": {
+      "cik": "0001882198",
+      "name": "ACE GREEN HOLDINGS, INC.",
+      "exchange": "Nasdaq",
+      "source": "company_tickers_exchange",
+      "status": "RESOLVED"
+    },
+    "AGXIW": {
+      "cik": "0002065462",
+      "name": "Ace Green Recycling, Inc.",
+      "exchange": "OTC",
+      "source": "company_tickers_exchange",
+      "status": "RESOLVED"
+    },
     "AGXPF": {
       "cik": "0001482436",
       "name": "SILVER X MINING CORP.",
@@ -2300,6 +2363,13 @@
       "cik": "0001232582",
       "name": "ASHFORD HOSPITALITY TRUST INC",
       "exchange": "NYSE",
+      "source": "company_tickers_exchange",
+      "status": "RESOLVED"
+    },
+    "AHTR": {
+      "cik": "0001232582",
+      "name": "ASHFORD HOSPITALITY TRUST INC",
+      "exchange": null,
       "source": "company_tickers_exchange",
       "status": "RESOLVED"
     },
@@ -3514,6 +3584,13 @@
       "source": "company_tickers_exchange",
       "status": "RESOLVED"
     },
+    "ALZZ": {
+      "cik": "0002136084",
+      "name": "ALGOBIZZ Ltd",
+      "exchange": null,
+      "source": "company_tickers_exchange",
+      "status": "RESOLVED"
+    },
     "AM": {
       "cik": "0001623925",
       "name": "Antero Midstream Corp",
@@ -3986,7 +4063,7 @@
     "AMZE": {
       "cik": "0001880343",
       "name": "AMAZE HOLDINGS, INC.",
-      "exchange": "OTC",
+      "exchange": null,
       "source": "company_tickers_exchange",
       "status": "RESOLVED"
     },
@@ -4886,6 +4963,13 @@
       "source": "company_tickers_exchange",
       "status": "RESOLVED"
     },
+    "AREHY": {
+      "cik": "0002167500",
+      "name": "ARE Holdings, Inc./ADR",
+      "exchange": "OTC",
+      "source": "company_tickers_exchange",
+      "status": "RESOLVED"
+    },
     "ARES": {
       "cik": "0001176948",
       "name": "Ares Management Corp",
@@ -5565,13 +5649,6 @@
       "source": "company_tickers_exchange",
       "status": "RESOLVED"
     },
-    "ATAC": {
-      "cik": "0002135163",
-      "name": "Albatross Acquisition Corp",
-      "exchange": null,
-      "source": "company_tickers_exchange",
-      "status": "RESOLVED"
-    },
     "ATALF": {
       "cik": "0002127653",
       "name": "American Tungsten & Antimony Ltd",
@@ -5639,27 +5716,6 @@
       "cik": "0001350653",
       "name": "Alphatec Holdings, Inc.",
       "exchange": "Nasdaq",
-      "source": "company_tickers_exchange",
-      "status": "RESOLVED"
-    },
-    "ATEK": {
-      "cik": "0001882198",
-      "name": "Athena Technology Acquisition Corp. II",
-      "exchange": "OTC",
-      "source": "company_tickers_exchange",
-      "status": "RESOLVED"
-    },
-    "ATEKU": {
-      "cik": "0001882198",
-      "name": "Athena Technology Acquisition Corp. II",
-      "exchange": "OTC",
-      "source": "company_tickers_exchange",
-      "status": "RESOLVED"
-    },
-    "ATEKW": {
-      "cik": "0001882198",
-      "name": "Athena Technology Acquisition Corp. II",
-      "exchange": "OTC",
       "source": "company_tickers_exchange",
       "status": "RESOLVED"
     },
@@ -7196,13 +7252,6 @@
       "source": "company_tickers_exchange",
       "status": "RESOLVED"
     },
-    "BBAI-WT": {
-      "cik": "0001836981",
-      "name": "BigBear.ai Holdings, Inc.",
-      "exchange": "NYSE",
-      "source": "company_tickers_exchange",
-      "status": "RESOLVED"
-    },
     "BBAR": {
       "cik": "0000913059",
       "name": "Banco BBVA Argentina S.A.",
@@ -7213,13 +7262,6 @@
     "BBBMF": {
       "cik": "0001829809",
       "name": "Lux Metals Corp.",
-      "exchange": "OTC",
-      "source": "company_tickers_exchange",
-      "status": "RESOLVED"
-    },
-    "BBBXF": {
-      "cik": "0001548958",
-      "name": "Brixton Metals Corp",
       "exchange": "OTC",
       "source": "company_tickers_exchange",
       "status": "RESOLVED"
@@ -7840,13 +7882,6 @@
       "source": "company_tickers_exchange",
       "status": "RESOLVED"
     },
-    "BDI": {
-      "cik": "0002097508",
-      "name": "Blockfusion Digital Infrastructure, Inc.",
-      "exchange": null,
-      "source": "company_tickers_exchange",
-      "status": "RESOLVED"
-    },
     "BDJ": {
       "cik": "0001332283",
       "name": "BlackRock Enhanced Equity Dividend Trust",
@@ -8269,7 +8304,7 @@
     },
     "BFLR": {
       "cik": "0001602409",
-      "name": "FingerMotion, Inc.",
+      "name": "BLUEFLARE, INC.",
       "exchange": "Nasdaq",
       "source": "company_tickers_exchange",
       "status": "RESOLVED"
@@ -8915,27 +8950,6 @@
       ],
       "heldBy": []
     },
-    "BIP-PA": {
-      "cik": "0001406234",
-      "name": "Brookfield Infrastructure Partners L.P.",
-      "exchange": "NYSE",
-      "source": "company_tickers_exchange",
-      "status": "RESOLVED"
-    },
-    "BIP-PB": {
-      "cik": "0001406234",
-      "name": "Brookfield Infrastructure Partners L.P.",
-      "exchange": "NYSE",
-      "source": "company_tickers_exchange",
-      "status": "RESOLVED"
-    },
-    "BIPC": {
-      "cik": "0001788348",
-      "name": "Brookfield Infrastructure Corp",
-      "exchange": "NYSE",
-      "source": "company_tickers_exchange",
-      "status": "RESOLVED"
-    },
     "BIPF-PA": {
       "cik": "0001406234",
       "name": "Brookfield Infrastructure Partners L.P.",
@@ -9164,27 +9178,6 @@
       "cik": "0001001085",
       "name": "BROOKFIELD Corp /ON/",
       "exchange": "OTC",
-      "source": "company_tickers_exchange",
-      "status": "RESOLVED"
-    },
-    "BKHA": {
-      "cik": "0002000775",
-      "name": "Vesicor Therapeutics Holdings, Inc.",
-      "exchange": "Nasdaq",
-      "source": "company_tickers_exchange",
-      "status": "RESOLVED"
-    },
-    "BKHAR": {
-      "cik": "0002000775",
-      "name": "Vesicor Therapeutics Holdings, Inc.",
-      "exchange": "Nasdaq",
-      "source": "company_tickers_exchange",
-      "status": "RESOLVED"
-    },
-    "BKHAU": {
-      "cik": "0002000775",
-      "name": "Vesicor Therapeutics Holdings, Inc.",
-      "exchange": "Nasdaq",
       "source": "company_tickers_exchange",
       "status": "RESOLVED"
     },
@@ -9615,6 +9608,13 @@
       "source": "company_tickers_exchange",
       "status": "RESOLVED"
     },
+    "BMBOY": {
+      "cik": "0001435771",
+      "name": "Grupo Bimbo SAB de CV",
+      "exchange": "OTC",
+      "source": "company_tickers_exchange",
+      "status": "RESOLVED"
+    },
     "BMDPF": {
       "cik": "0001002788",
       "name": "BANCA MONTE DEI PASCHI DI SIENA SPA",
@@ -9813,10 +9813,14 @@
     },
     "BN": {
       "cik": "0001001085",
-      "name": "BROOKFIELD Corp /ON/",
+      "name": "Brookfield Corp Ltd.",
       "exchange": "NYSE",
       "source": "company_tickers_exchange",
-      "status": "RESOLVED"
+      "status": "PENDING_SUCCESSION_EVIDENCE",
+      "candidates": [
+        "0002161815"
+      ],
+      "heldBy": []
     },
     "BNAI": {
       "cik": "0001838163",
@@ -11869,6 +11873,13 @@
       "source": "company_tickers_exchange",
       "status": "RESOLVED"
     },
+    "CALD": {
+      "cik": "0002149535",
+      "name": "Sonic Holdco, Inc.",
+      "exchange": null,
+      "source": "company_tickers_exchange",
+      "status": "RESOLVED"
+    },
     "CALM": {
       "cik": "0000016160",
       "name": "CAL-MAINE FOODS INC",
@@ -11950,13 +11961,6 @@
       "cik": "0000814926",
       "name": "CAPSTONE COMPANIES, INC.",
       "exchange": "OTC",
-      "source": "company_tickers_exchange",
-      "status": "RESOLVED"
-    },
-    "CAPI": {
-      "cik": "0002066925",
-      "name": "CAPSTONE 72, INC.",
-      "exchange": null,
       "source": "company_tickers_exchange",
       "status": "RESOLVED"
     },
@@ -14554,13 +14558,6 @@
       "source": "company_tickers_exchange",
       "status": "RESOLVED"
     },
-    "CMBY": {
-      "cik": "0002123232",
-      "name": "Cumberland Farms Ltd",
-      "exchange": null,
-      "source": "company_tickers_exchange",
-      "status": "RESOLVED"
-    },
     "CMC": {
       "cik": "0000022444",
       "name": "COMMERCIAL METALS Co",
@@ -15758,13 +15755,6 @@
       "source": "company_tickers_exchange",
       "status": "RESOLVED"
     },
-    "CPCPF": {
-      "cik": "0001868050",
-      "name": "CopperCorp Resources Inc.",
-      "exchange": "OTC",
-      "source": "company_tickers_exchange",
-      "status": "RESOLVED"
-    },
     "CPER": {
       "cik": "0001479247",
       "name": "United States Commodity Index Funds Trust",
@@ -16230,7 +16220,7 @@
     "CREG": {
       "cik": "0000721693",
       "name": "Smart Powerr Corp.",
-      "exchange": "OTC",
+      "exchange": "Nasdaq",
       "source": "company_tickers_exchange",
       "status": "RESOLVED"
     },
@@ -16364,6 +16354,13 @@
       "cik": "0000799850",
       "name": "AMERICAS CARMART INC",
       "exchange": "Nasdaq",
+      "source": "company_tickers_exchange",
+      "status": "RESOLVED"
+    },
+    "CRMTQ": {
+      "cik": "0000799850",
+      "name": "AMERICAS CARMART INC",
+      "exchange": "OTC",
       "source": "company_tickers_exchange",
       "status": "RESOLVED"
     },
@@ -17496,7 +17493,7 @@
     },
     "CWT": {
       "cik": "0001035201",
-      "name": "CALIFORNIA WATER SERVICE GROUP",
+      "name": "Watermark Utilities",
       "exchange": "NYSE",
       "source": "company_tickers_exchange",
       "status": "RESOLVED"
@@ -17704,6 +17701,13 @@
       "source": "company_tickers_exchange",
       "status": "RESOLVED"
     },
+    "CYTOD": {
+      "cik": "0001601936",
+      "name": "Altamira Therapeutics Ltd.",
+      "exchange": "OTC",
+      "source": "company_tickers_exchange",
+      "status": "RESOLVED"
+    },
     "CYTOF": {
       "cik": "0001601936",
       "name": "Altamira Therapeutics Ltd.",
@@ -17750,13 +17754,6 @@
       "cik": "0002105038",
       "name": "Cizzle Brands Corp",
       "exchange": "Nasdaq",
-      "source": "company_tickers_exchange",
-      "status": "RESOLVED"
-    },
-    "CZZLF": {
-      "cik": "0002105038",
-      "name": "Cizzle Brands Corp",
-      "exchange": "OTC",
       "source": "company_tickers_exchange",
       "status": "RESOLVED"
     },
@@ -18576,13 +18573,6 @@
       "cik": "0001057861",
       "name": "BNY MELLON HIGH YIELD STRATEGIES FUND",
       "exchange": "NYSE",
-      "source": "company_tickers_exchange",
-      "status": "RESOLVED"
-    },
-    "DHGR": {
-      "cik": "0002000684",
-      "name": "Devonian Health Group Inc.",
-      "exchange": null,
       "source": "company_tickers_exchange",
       "status": "RESOLVED"
     },
@@ -20259,13 +20249,6 @@
       "source": "company_tickers_exchange",
       "status": "RESOLVED"
     },
-    "EBMT": {
-      "cik": "0001478454",
-      "name": "Opportunity Bancorp, Inc.",
-      "exchange": "Nasdaq",
-      "source": "company_tickers_exchange",
-      "status": "RESOLVED"
-    },
     "EBON": {
       "cik": "0001799290",
       "name": "Ebang International Holdings Inc.",
@@ -20877,7 +20860,7 @@
     },
     "EHGO": {
       "cik": "0001879754",
-      "name": "EShallGo Inc.",
+      "name": "Eshallgo International Inc",
       "exchange": "Nasdaq",
       "source": "company_tickers_exchange",
       "status": "RESOLVED"
@@ -21141,6 +21124,20 @@
       "source": "company_tickers_exchange",
       "status": "RESOLVED"
     },
+    "ELRY": {
+      "cik": "0002088805",
+      "name": "Elroy Air, Inc.",
+      "exchange": "Nasdaq",
+      "source": "company_tickers_exchange",
+      "status": "RESOLVED"
+    },
+    "ELRYW": {
+      "cik": "0002088805",
+      "name": "Elroy Air, Inc.",
+      "exchange": "Nasdaq",
+      "source": "company_tickers_exchange",
+      "status": "RESOLVED"
+    },
     "ELS": {
       "cik": "0000895417",
       "name": "EQUITY LIFESTYLE PROPERTIES INC",
@@ -21306,13 +21303,6 @@
       "cik": "0001790607",
       "name": "Eminent Gold Corp.",
       "exchange": "OTC",
-      "source": "company_tickers_exchange",
-      "status": "RESOLVED"
-    },
-    "EMI": {
-      "cik": "0001838003",
-      "name": "Encore Medical, Inc.",
-      "exchange": null,
       "source": "company_tickers_exchange",
       "status": "RESOLVED"
     },
@@ -21642,13 +21632,6 @@
       "cik": "0001125376",
       "name": "ENSIGN GROUP, INC",
       "exchange": "Nasdaq",
-      "source": "company_tickers_exchange",
-      "status": "RESOLVED"
-    },
-    "ENT": {
-      "cik": "0002028464",
-      "name": "ENTRATA, INC.",
-      "exchange": null,
       "source": "company_tickers_exchange",
       "status": "RESOLVED"
     },
@@ -22649,7 +22632,7 @@
     "EVFM": {
       "cik": "0001618835",
       "name": "Evofem Biosciences, Inc.",
-      "exchange": "OTC",
+      "exchange": null,
       "source": "company_tickers_exchange",
       "status": "RESOLVED"
     },
@@ -23311,6 +23294,13 @@
       "source": "company_tickers_exchange",
       "status": "RESOLVED"
     },
+    "FBLLU": {
+      "cik": "0002133939",
+      "name": "Football Manager SPAC Inc.",
+      "exchange": "Nasdaq",
+      "source": "company_tickers_exchange",
+      "status": "RESOLVED"
+    },
     "FBNC": {
       "cik": "0000811589",
       "name": "FIRST BANCORP /NC/",
@@ -23640,6 +23630,13 @@
       "source": "company_tickers_exchange",
       "status": "RESOLVED"
     },
+    "FDVS": {
+      "cik": "0002074123",
+      "name": "Foodverse Holding Ltd",
+      "exchange": "Nasdaq",
+      "source": "company_tickers_exchange",
+      "status": "RESOLVED"
+    },
     "FDX": {
       "cik": "0001048911",
       "name": "FEDEX CORP",
@@ -23860,6 +23857,13 @@
     "FFLY": {
       "cik": "0001660851",
       "name": "FireFly Robotics, Inc.",
+      "exchange": null,
+      "source": "company_tickers_exchange",
+      "status": "RESOLVED"
+    },
+    "FFM": {
+      "cik": "0002160342",
+      "name": "Fairmount Biotech Opportunities Corp.",
       "exchange": null,
       "source": "company_tickers_exchange",
       "status": "RESOLVED"
@@ -24327,6 +24331,13 @@
       "status": "RESOLVED"
     },
     "FITY": {
+      "cik": "0001285828",
+      "name": "Fifty 1 Labs, Inc.",
+      "exchange": "OTC",
+      "source": "company_tickers_exchange",
+      "status": "RESOLVED"
+    },
+    "FITYD": {
       "cik": "0001285828",
       "name": "Fifty 1 Labs, Inc.",
       "exchange": "OTC",
@@ -25012,13 +25023,6 @@
       "source": "company_tickers_exchange",
       "status": "RESOLVED"
     },
-    "FNGR": {
-      "cik": "0001602409",
-      "name": "FingerMotion, Inc.",
-      "exchange": "Nasdaq",
-      "source": "company_tickers_exchange",
-      "status": "RESOLVED"
-    },
     "FNGS": {
       "cik": "0000927971",
       "name": "BANK OF MONTREAL /CAN/",
@@ -25289,13 +25293,6 @@
       "cik": "0000883569",
       "name": "Fossil Group, Inc.",
       "exchange": "Nasdaq",
-      "source": "company_tickers_exchange",
-      "status": "RESOLVED"
-    },
-    "FOTB": {
-      "cik": "0001099668",
-      "name": "FIRST OTTAWA BANCSHARES, INC.",
-      "exchange": "OTC",
       "source": "company_tickers_exchange",
       "status": "RESOLVED"
     },
@@ -28617,13 +28614,6 @@
       "source": "company_tickers_exchange",
       "status": "RESOLVED"
     },
-    "GOSC": {
-      "cik": "0001858939",
-      "name": "Giant Oak Acquisition Corp",
-      "exchange": null,
-      "source": "company_tickers_exchange",
-      "status": "RESOLVED"
-    },
     "GOSS": {
       "cik": "0001728117",
       "name": "Gossamer Bio, Inc.",
@@ -28788,7 +28778,7 @@
     "GPMT": {
       "cik": "0001703644",
       "name": "Granite Point Mortgage Trust Inc.",
-      "exchange": "NYSE",
+      "exchange": "OTC",
       "source": "company_tickers_exchange",
       "status": "RESOLVED"
     },
@@ -28796,6 +28786,13 @@
       "cik": "0001703644",
       "name": "Granite Point Mortgage Trust Inc.",
       "exchange": "NYSE",
+      "source": "company_tickers_exchange",
+      "status": "RESOLVED"
+    },
+    "GPMTP": {
+      "cik": "0001703644",
+      "name": "Granite Point Mortgage Trust Inc.",
+      "exchange": "OTC",
       "source": "company_tickers_exchange",
       "status": "RESOLVED"
     },
@@ -28915,6 +28912,13 @@
       "cik": "0001373670",
       "name": "Green Brick Partners, Inc.",
       "exchange": "NYSE",
+      "source": "company_tickers_exchange",
+      "status": "RESOLVED"
+    },
+    "GRBMF": {
+      "cik": "0001435771",
+      "name": "Grupo Bimbo SAB de CV",
+      "exchange": "OTC",
       "source": "company_tickers_exchange",
       "status": "RESOLVED"
     },
@@ -30311,13 +30315,6 @@
       "source": "company_tickers_exchange",
       "status": "RESOLVED"
     },
-    "HCPC": {
-      "cik": "0002050020",
-      "name": "HengHong Technology Inc.",
-      "exchange": null,
-      "source": "company_tickers_exchange",
-      "status": "RESOLVED"
-    },
     "HCSG": {
       "cik": "0000731012",
       "name": "HEALTHCARE SERVICES GROUP INC",
@@ -30476,6 +30473,13 @@
       "cik": "0000880406",
       "name": "Herzfeld Credit Income Fund, Inc",
       "exchange": "Nasdaq",
+      "source": "company_tickers_exchange",
+      "status": "RESOLVED"
+    },
+    "HESAF": {
+      "cik": "0001436949",
+      "name": "HERMES INTERNATIONAL S.C.A.",
+      "exchange": "OTC",
       "source": "company_tickers_exchange",
       "status": "RESOLVED"
     },
@@ -32992,13 +32996,6 @@
       "source": "company_tickers_exchange",
       "status": "RESOLVED"
     },
-    "ILLMF": {
-      "cik": "0001861233",
-      "name": "illumin Holdings Inc.",
-      "exchange": "OTC",
-      "source": "company_tickers_exchange",
-      "status": "RESOLVED"
-    },
     "ILLR": {
       "cik": "0001769624",
       "name": "Triller Group Inc.",
@@ -33552,6 +33549,13 @@
       "source": "company_tickers_exchange",
       "status": "RESOLVED"
     },
+    "INNI": {
+      "cik": "0001098482",
+      "name": "Innovaro, Inc.",
+      "exchange": "OTC",
+      "source": "company_tickers_exchange",
+      "status": "RESOLVED"
+    },
     "INNID": {
       "cik": "0001098482",
       "name": "Innovaro, Inc.",
@@ -33748,7 +33752,7 @@
       "source": "company_tickers_exchange",
       "status": "RESOLVED"
     },
-    "INVLW": {
+    "INVLQ": {
       "cik": "0002001557",
       "name": "Innventure, Inc.",
       "exchange": "OTC",
@@ -33877,27 +33881,6 @@
     "IPDN": {
       "cik": "0001546296",
       "name": "Professional Diversity Network, Inc.",
-      "exchange": "Nasdaq",
-      "source": "company_tickers_exchange",
-      "status": "RESOLVED"
-    },
-    "IPFX": {
-      "cik": "0002102041",
-      "name": "Inflection Point Acquisition Corp. VI",
-      "exchange": "Nasdaq",
-      "source": "company_tickers_exchange",
-      "status": "RESOLVED"
-    },
-    "IPFXU": {
-      "cik": "0002102041",
-      "name": "Inflection Point Acquisition Corp. VI",
-      "exchange": "Nasdaq",
-      "source": "company_tickers_exchange",
-      "status": "RESOLVED"
-    },
-    "IPFXW": {
-      "cik": "0002102041",
-      "name": "Inflection Point Acquisition Corp. VI",
       "exchange": "Nasdaq",
       "source": "company_tickers_exchange",
       "status": "RESOLVED"
@@ -34037,21 +34020,21 @@
     },
     "IPXG": {
       "cik": "0002088805",
-      "name": "Inflection Point Acquisition Corp. VII",
+      "name": "Elroy Air, Inc.",
       "exchange": "Nasdaq",
       "source": "company_tickers_exchange",
       "status": "RESOLVED"
     },
     "IPXGU": {
       "cik": "0002088805",
-      "name": "Inflection Point Acquisition Corp. VII",
+      "name": "Elroy Air, Inc.",
       "exchange": "Nasdaq",
       "source": "company_tickers_exchange",
       "status": "RESOLVED"
     },
     "IPXGW": {
       "cik": "0002088805",
-      "name": "Inflection Point Acquisition Corp. VII",
+      "name": "Elroy Air, Inc.",
       "exchange": "Nasdaq",
       "source": "company_tickers_exchange",
       "status": "RESOLVED"
@@ -35789,27 +35772,6 @@
       "source": "company_tickers_exchange",
       "status": "RESOLVED"
     },
-    "KCA-UN": {
-      "cik": "0002102713",
-      "name": "Kensington Capital Acquisition Corp. VI",
-      "exchange": "NYSE",
-      "source": "company_tickers_exchange",
-      "status": "RESOLVED"
-    },
-    "KCAC-UN": {
-      "cik": "0002102713",
-      "name": "Kensington Capital Acquisition Corp. VI",
-      "exchange": "NYSE",
-      "source": "company_tickers_exchange",
-      "status": "RESOLVED"
-    },
-    "KCAC-WT": {
-      "cik": "0002102713",
-      "name": "Kensington Capital Acquisition Corp. VI",
-      "exchange": "NYSE",
-      "source": "company_tickers_exchange",
-      "status": "RESOLVED"
-    },
     "KCHV": {
       "cik": "0002053799",
       "name": "Kochav Defense Acquisition Corp.",
@@ -36745,6 +36707,13 @@
       "cik": "0001286043",
       "name": "KITE REALTY GROUP TRUST",
       "exchange": "NYSE",
+      "source": "company_tickers_exchange",
+      "status": "RESOLVED"
+    },
+    "KRITF": {
+      "cik": "0002137291",
+      "name": "Krait Critical Minerals Corp.",
+      "exchange": "OTC",
       "source": "company_tickers_exchange",
       "status": "RESOLVED"
     },
@@ -38281,6 +38250,13 @@
       "source": "company_tickers_exchange",
       "status": "RESOLVED"
     },
+    "LIVG": {
+      "cik": "0001593549",
+      "name": "Livento Group, Inc.",
+      "exchange": "OTC",
+      "source": "company_tickers_exchange",
+      "status": "RESOLVED"
+    },
     "LIVN": {
       "cik": "0001639691",
       "name": "LivaNova PLC",
@@ -38866,13 +38842,6 @@
       "cik": "0001397911",
       "name": "LPL Financial Holdings Inc.",
       "exchange": "Nasdaq",
-      "source": "company_tickers_exchange",
-      "status": "RESOLVED"
-    },
-    "LPNE": {
-      "cik": "0002080577",
-      "name": "LiPower New Energy Holdings Ltd",
-      "exchange": null,
       "source": "company_tickers_exchange",
       "status": "RESOLVED"
     },
@@ -39601,27 +39570,6 @@
       "cik": "0000912242",
       "name": "MACERICH CO",
       "exchange": "NYSE",
-      "source": "company_tickers_exchange",
-      "status": "RESOLVED"
-    },
-    "MACI": {
-      "cik": "0002016221",
-      "name": "Everli Global Holdings Inc.",
-      "exchange": "Nasdaq",
-      "source": "company_tickers_exchange",
-      "status": "RESOLVED"
-    },
-    "MACIU": {
-      "cik": "0002016221",
-      "name": "Everli Global Holdings Inc.",
-      "exchange": "Nasdaq",
-      "source": "company_tickers_exchange",
-      "status": "RESOLVED"
-    },
-    "MACIW": {
-      "cik": "0002016221",
-      "name": "Everli Global Holdings Inc.",
-      "exchange": "Nasdaq",
       "source": "company_tickers_exchange",
       "status": "RESOLVED"
     },
@@ -40609,13 +40557,6 @@
       "cik": "0000070858",
       "name": "BANK OF AMERICA CORP /DE/",
       "exchange": "NYSE",
-      "source": "company_tickers_exchange",
-      "status": "RESOLVED"
-    },
-    "MERC": {
-      "cik": "0001333274",
-      "name": "MERCER INTERNATIONAL INC.",
-      "exchange": "Nasdaq",
       "source": "company_tickers_exchange",
       "status": "RESOLVED"
     },
@@ -42075,13 +42016,6 @@
       "source": "company_tickers_exchange",
       "status": "RESOLVED"
     },
-    "MOBQW": {
-      "cik": "0001084267",
-      "name": "Mobiquity Technologies, Inc.",
-      "exchange": "OTC",
-      "source": "company_tickers_exchange",
-      "status": "RESOLVED"
-    },
     "MOBX": {
       "cik": "0001855467",
       "name": "MOBIX LABS, INC",
@@ -43356,13 +43290,6 @@
       "source": "company_tickers_exchange",
       "status": "RESOLVED"
     },
-    "MW": {
-      "cik": "0002045151",
-      "name": "Tailored Brands, Inc. / DE",
-      "exchange": null,
-      "source": "company_tickers_exchange",
-      "status": "RESOLVED"
-    },
     "MWA": {
       "cik": "0001350593",
       "name": "Mueller Water Products, Inc.",
@@ -44032,13 +43959,6 @@
       "source": "company_tickers_exchange",
       "status": "RESOLVED"
     },
-    "NCL": {
-      "cik": "0001923780",
-      "name": "Northann Corp.",
-      "exchange": null,
-      "source": "company_tickers_exchange",
-      "status": "RESOLVED"
-    },
     "NCLH": {
       "cik": "0001513761",
       "name": "Norwegian Cruise Line Holdings Ltd.",
@@ -44599,16 +44519,9 @@
       "source": "company_tickers_exchange",
       "status": "RESOLVED"
     },
-    "NFTM": {
-      "cik": "0001345865",
-      "name": "Buildablock Corp.",
-      "exchange": "OTC",
-      "source": "company_tickers_exchange",
-      "status": "RESOLVED"
-    },
     "NG": {
       "cik": "0001173420",
-      "name": "NOVAGOLD RESOURCES INC",
+      "name": "NovaGold Corp",
       "exchange": "NYSE",
       "source": "company_tickers_exchange",
       "status": "RESOLVED"
@@ -45099,7 +45012,7 @@
     "NLST": {
       "cik": "0001282631",
       "name": "NETLIST INC",
-      "exchange": "OTC",
+      "exchange": "Nasdaq",
       "source": "company_tickers_exchange",
       "status": "RESOLVED"
     },
@@ -45156,13 +45069,6 @@
       "cik": "0001774342",
       "name": "Nuveen Municipal Credit Opportunities Fund",
       "exchange": "NYSE",
-      "source": "company_tickers_exchange",
-      "status": "RESOLVED"
-    },
-    "NMCPF": {
-      "cik": "0002003813",
-      "name": "Nuvau Minerals Corp",
-      "exchange": "OTC",
       "source": "company_tickers_exchange",
       "status": "RESOLVED"
     },
@@ -45341,13 +45247,6 @@
       "source": "company_tickers_exchange",
       "status": "RESOLVED"
     },
-    "NMZ-RI": {
-      "cik": "0001266585",
-      "name": "NUVEEN MUNICIPAL HIGH INCOME OPPORTUNITY FUND",
-      "exchange": "NYSE",
-      "source": "company_tickers_exchange",
-      "status": "RESOLVED"
-    },
     "NN": {
       "cik": "0001865631",
       "name": "NEXTNAV INC.",
@@ -45415,13 +45314,6 @@
       "cik": "0001795251",
       "name": "Nano-X Imaging Ltd.",
       "exchange": "Nasdaq",
-      "source": "company_tickers_exchange",
-      "status": "RESOLVED"
-    },
-    "NNRGF": {
-      "cik": "0001951593",
-      "name": "Ninepoint Energy Fund",
-      "exchange": "OTC",
       "source": "company_tickers_exchange",
       "status": "RESOLVED"
     },
@@ -46209,6 +46101,20 @@
       "source": "company_tickers_exchange",
       "status": "RESOLVED"
     },
+    "NTH": {
+      "cik": "0002102713",
+      "name": "Kensington Capital Acquisition Corp. VI",
+      "exchange": "NYSE",
+      "source": "company_tickers_exchange",
+      "status": "RESOLVED"
+    },
+    "NTH-WT": {
+      "cik": "0002102713",
+      "name": "Kensington Capital Acquisition Corp. VI",
+      "exchange": "NYSE",
+      "source": "company_tickers_exchange",
+      "status": "RESOLVED"
+    },
     "NTHI": {
       "cik": "0001979414",
       "name": "NEONC TECHNOLOGIES HOLDINGS, INC.",
@@ -46561,10 +46467,14 @@
     },
     "NVGS": {
       "cik": "0001581804",
-      "name": "Navigator Holdings Ltd.",
+      "name": "Navigator Gas plc",
       "exchange": "NYSE",
       "source": "company_tickers_exchange",
-      "status": "RESOLVED"
+      "status": "PENDING_SUCCESSION_EVIDENCE",
+      "candidates": [
+        "0002152859"
+      ],
+      "heldBy": []
     },
     "NVMI": {
       "cik": "0001109345",
@@ -48008,6 +47918,13 @@
       "source": "company_tickers_exchange",
       "status": "RESOLVED"
     },
+    "OMSW": {
+      "cik": "0001944902",
+      "name": "Ohmyswift Ltd",
+      "exchange": "Nasdaq",
+      "source": "company_tickers_exchange",
+      "status": "RESOLVED"
+    },
     "OMTK": {
       "cik": "0001404804",
       "name": "Omnitek Engineering Corp",
@@ -48276,7 +48193,7 @@
     },
     "OPHI": {
       "cik": "0001631487",
-      "name": "CollPlant Biotechnologies Ltd",
+      "name": "OptiPhi Computing Ltd.",
       "exchange": "Nasdaq",
       "source": "company_tickers_exchange",
       "status": "RESOLVED"
@@ -48677,13 +48594,6 @@
       "cik": "0000775158",
       "name": "OSHKOSH CORP",
       "exchange": "NYSE",
-      "source": "company_tickers_exchange",
-      "status": "RESOLVED"
-    },
-    "OSOL": {
-      "cik": "0001868282",
-      "name": "Osprey Solana Trust",
-      "exchange": null,
       "source": "company_tickers_exchange",
       "status": "RESOLVED"
     },
@@ -49450,13 +49360,6 @@
       "source": "company_tickers_exchange",
       "status": "RESOLVED"
     },
-    "PASG": {
-      "cik": "0001787297",
-      "name": "Remix Therapeutics, Inc.",
-      "exchange": "Nasdaq",
-      "source": "company_tickers_exchange",
-      "status": "RESOLVED"
-    },
     "PASW": {
       "cik": "0001897532",
       "name": "Ping An Biomedical Co., Ltd.",
@@ -49739,10 +49642,14 @@
     },
     "PBT": {
       "cik": "0000319654",
-      "name": "PERMIAN BASIN ROYALTY TRUST",
+      "name": "PBT Land & Minerals, Inc.",
       "exchange": "NYSE",
       "source": "company_tickers_exchange",
-      "status": "RESOLVED"
+      "status": "PENDING_SUCCESSION_EVIDENCE",
+      "candidates": [
+        "0002142855"
+      ],
+      "heldBy": []
     },
     "PBYI": {
       "cik": "0001401667",
@@ -52635,6 +52542,13 @@
       "source": "company_tickers_exchange",
       "status": "RESOLVED"
     },
+    "PSRU": {
+      "cik": "0001415306",
+      "name": "Valiant Eagle, Inc.",
+      "exchange": "OTC",
+      "source": "company_tickers_exchange",
+      "status": "RESOLVED"
+    },
     "PSTEY": {
       "cik": "0002149111",
       "name": "Poste Italiane S.p.A./ADR",
@@ -53692,6 +53606,13 @@
       "source": "company_tickers_exchange",
       "status": "RESOLVED"
     },
+    "RACV": {
+      "cik": "0002137779",
+      "name": "Research Alliance Corp V",
+      "exchange": "Nasdaq",
+      "source": "company_tickers_exchange",
+      "status": "RESOLVED"
+    },
     "RADC": {
       "cik": "0002057381",
       "name": "Readvantage Corp.",
@@ -53892,13 +53813,6 @@
       "cik": "0002039060",
       "name": "Robin Energy Ltd.",
       "exchange": "Nasdaq",
-      "source": "company_tickers_exchange",
-      "status": "RESOLVED"
-    },
-    "RBOT": {
-      "cik": "0001812173",
-      "name": "Vicarious Surgical Inc.",
-      "exchange": "OTC",
       "source": "company_tickers_exchange",
       "status": "RESOLVED"
     },
@@ -54539,13 +54453,6 @@
       "source": "company_tickers_exchange",
       "status": "RESOLVED"
     },
-    "REVFF": {
-      "cik": "0001002366",
-      "name": "Gitennes Exploration Inc.",
-      "exchange": "OTC",
-      "source": "company_tickers_exchange",
-      "status": "RESOLVED"
-    },
     "REX": {
       "cik": "0000744187",
       "name": "REX AMERICAN RESOURCES Corp",
@@ -55071,6 +54978,13 @@
       "source": "company_tickers_exchange",
       "status": "RESOLVED"
     },
+    "RITR": {
+      "cik": "0001951229",
+      "name": "Reitar Logtech Holdings Ltd",
+      "exchange": "Nasdaq",
+      "source": "company_tickers_exchange",
+      "status": "RESOLVED"
+    },
     "RITRD": {
       "cik": "0001951229",
       "name": "Reitar Logtech Holdings Ltd",
@@ -55285,13 +55199,6 @@
       "cik": "0000929869",
       "name": "RELX PLC",
       "exchange": "OTC",
-      "source": "company_tickers_exchange",
-      "status": "RESOLVED"
-    },
-    "RLYB": {
-      "cik": "0001739410",
-      "name": "Avenzo Therapeutics, Inc.",
-      "exchange": "Nasdaq",
       "source": "company_tickers_exchange",
       "status": "RESOLVED"
     },
@@ -57521,13 +57428,6 @@
       "source": "company_tickers_exchange",
       "status": "RESOLVED"
     },
-    "SCNLD": {
-      "cik": "0002141116",
-      "name": "Scancell Holdings plc",
-      "exchange": "OTC",
-      "source": "company_tickers_exchange",
-      "status": "RESOLVED"
-    },
     "SCNLF": {
       "cik": "0002141116",
       "name": "Scancell Holdings plc",
@@ -58893,7 +58793,7 @@
       "source": "company_tickers_exchange",
       "status": "RESOLVED"
     },
-    "SIREF": {
+    "SIRED": {
       "cik": "0001577783",
       "name": "Sirios Resources Inc.",
       "exchange": "OTC",
@@ -58910,7 +58810,7 @@
     "SITC": {
       "cik": "0000894315",
       "name": "SITE Centers Corp.",
-      "exchange": "NYSE",
+      "exchange": "OTC",
       "source": "company_tickers_exchange",
       "status": "RESOLVED"
     },
@@ -59245,7 +59145,7 @@
     },
     "SLE": {
       "cik": "0001621672",
-      "name": "Super League Enterprise, Inc.",
+      "name": "Superplanet, Inc.",
       "exchange": "Nasdaq",
       "source": "company_tickers_exchange",
       "status": "RESOLVED"
@@ -59554,7 +59454,7 @@
     "SMDS": {
       "cik": "0002145470",
       "name": "DS SMITH PLC",
-      "exchange": null,
+      "exchange": "NYSE",
       "source": "company_tickers_exchange",
       "status": "RESOLVED"
     },
@@ -60349,13 +60249,6 @@
       "source": "company_tickers_exchange",
       "status": "RESOLVED"
     },
-    "SOPAQ": {
-      "cik": "0001817511",
-      "name": "SOCIETY PASS INCORPORATED.",
-      "exchange": "OTC",
-      "source": "company_tickers_exchange",
-      "status": "RESOLVED"
-    },
     "SOPH": {
       "cik": "0001840706",
       "name": "SOPHiA GENETICS SA",
@@ -60804,13 +60697,6 @@
       "source": "company_tickers_exchange",
       "status": "RESOLVED"
     },
-    "SPST": {
-      "cik": "0001192323",
-      "name": "Superstar Platforms Inc.",
-      "exchange": "OTC",
-      "source": "company_tickers_exchange",
-      "status": "RESOLVED"
-    },
     "SPT": {
       "cik": "0001517375",
       "name": "Sprout Social, Inc.",
@@ -61245,6 +61131,13 @@
       "source": "company_tickers_exchange",
       "status": "RESOLVED"
     },
+    "SSEC": {
+      "cik": "0002152050",
+      "name": "Spirit SPAC Europa Acquisition Corp",
+      "exchange": null,
+      "source": "company_tickers_exchange",
+      "status": "RESOLVED"
+    },
     "SSGC": {
       "cik": "0001584693",
       "name": "SafeSpace Global Corp",
@@ -61347,6 +61240,13 @@
       "cik": "0001549346",
       "name": "Shutterstock, Inc.",
       "exchange": "NYSE",
+      "source": "company_tickers_exchange",
+      "status": "RESOLVED"
+    },
+    "SSTO": {
+      "cik": "0001805833",
+      "name": "System1, Inc.",
+      "exchange": "OTC",
       "source": "company_tickers_exchange",
       "status": "RESOLVED"
     },
@@ -61903,6 +61803,13 @@
       "source": "company_tickers_exchange",
       "status": "RESOLVED"
     },
+    "SUIC": {
+      "cik": "0001394108",
+      "name": "SUIC Worldwide Holdings Ltd.",
+      "exchange": "OTC",
+      "source": "company_tickers_exchange",
+      "status": "RESOLVED"
+    },
     "SUIG": {
       "cik": "0001425355",
       "name": "SUI Group Holdings Ltd.",
@@ -62005,6 +61912,13 @@
       "cik": "0002048958",
       "name": "Stardust Solar Energy Inc.",
       "exchange": "OTC",
+      "source": "company_tickers_exchange",
+      "status": "RESOLVED"
+    },
+    "SUPA": {
+      "cik": "0001621672",
+      "name": "Superplanet, Inc.",
+      "exchange": "Nasdaq",
       "source": "company_tickers_exchange",
       "status": "RESOLVED"
     },
@@ -62597,13 +62511,6 @@
       "cik": "0001636282",
       "name": "Spyre Therapeutics, Inc.",
       "exchange": "Nasdaq",
-      "source": "company_tickers_exchange",
-      "status": "RESOLVED"
-    },
-    "SYTN": {
-      "cik": "0001718728",
-      "name": "Syntiant Corp.",
-      "exchange": null,
       "source": "company_tickers_exchange",
       "status": "RESOLVED"
     },
@@ -63335,13 +63242,6 @@
       "source": "company_tickers_exchange",
       "status": "RESOLVED"
     },
-    "TDSPRV": {
-      "cik": "0001051512",
-      "name": "TELEPHONE & DATA SYSTEMS INC /DE/",
-      "exchange": null,
-      "source": "company_tickers_exchange",
-      "status": "RESOLVED"
-    },
     "TDTH": {
       "cik": "0001983550",
       "name": "Trident Digital Tech Holdings Ltd",
@@ -63969,6 +63869,20 @@
       "cik": "0001635977",
       "name": "abrdn World Healthcare Fund",
       "exchange": "NYSE",
+      "source": "company_tickers_exchange",
+      "status": "RESOLVED"
+    },
+    "THYCF": {
+      "cik": "0001446689",
+      "name": "Taiheiyo Cement Corp",
+      "exchange": "OTC",
+      "source": "company_tickers_exchange",
+      "status": "RESOLVED"
+    },
+    "THYCY": {
+      "cik": "0001446689",
+      "name": "Taiheiyo Cement Corp",
+      "exchange": "OTC",
       "source": "company_tickers_exchange",
       "status": "RESOLVED"
     },
@@ -65141,13 +65055,6 @@
       "source": "company_tickers_exchange",
       "status": "RESOLVED"
     },
-    "TRLEF": {
-      "cik": "0001648636",
-      "name": "Dune Oil Corp.",
-      "exchange": null,
-      "source": "company_tickers_exchange",
-      "status": "RESOLVED"
-    },
     "TRLV": {
       "cik": "0001754195",
       "name": "Trulieve Cannabis Corp.",
@@ -65544,6 +65451,13 @@
       "cik": "0001519061",
       "name": "Trinseo PLC",
       "exchange": "OTC",
+      "source": "company_tickers_exchange",
+      "status": "RESOLVED"
+    },
+    "TSGB": {
+      "cik": "0001905956",
+      "name": "TREASURE GLOBAL INC",
+      "exchange": "Nasdaq",
       "source": "company_tickers_exchange",
       "status": "RESOLVED"
     },
@@ -67332,13 +67246,6 @@
       "source": "company_tickers_exchange",
       "status": "RESOLVED"
     },
-    "UTZ": {
-      "cik": "0001739566",
-      "name": "Utz Brands, Inc.",
-      "exchange": "NYSE",
-      "source": "company_tickers_exchange",
-      "status": "RESOLVED"
-    },
     "UUP": {
       "cik": "0001383151",
       "name": "Invesco DB US Dollar Index Bullish Fund",
@@ -67507,13 +67414,6 @@
       "source": "company_tickers_exchange",
       "status": "RESOLVED"
     },
-    "VAL-WT": {
-      "cik": "0000314808",
-      "name": "Valaris Ltd",
-      "exchange": "NYSE",
-      "source": "company_tickers_exchange",
-      "status": "RESOLVED"
-    },
     "VALE": {
       "cik": "0000917851",
       "name": "Vale S.A.",
@@ -67609,13 +67509,6 @@
       "cik": "0001111335",
       "name": "VISTEON CORP",
       "exchange": "Nasdaq",
-      "source": "company_tickers_exchange",
-      "status": "RESOLVED"
-    },
-    "VCCG": {
-      "cik": "0002052443",
-      "name": "V Capital Consulting Group Ltd",
-      "exchange": null,
       "source": "company_tickers_exchange",
       "status": "RESOLVED"
     },
@@ -67924,6 +67817,13 @@
       "cik": "0002078008",
       "name": "Versigent PLC",
       "exchange": "NYSE",
+      "source": "company_tickers_exchange",
+      "status": "RESOLVED"
+    },
+    "VGTCF": {
+      "cik": "0002131322",
+      "name": "Victory Giant Technology (HuiZhou) Co., Ltd./ADR",
+      "exchange": "OTC",
       "source": "company_tickers_exchange",
       "status": "RESOLVED"
     },
@@ -68550,6 +68450,20 @@
       "source": "company_tickers_exchange",
       "status": "RESOLVED"
     },
+    "VNTEF": {
+      "cik": "0002155175",
+      "name": "Vinte Viviendas Integrales, S.A.B. DE C.V./ADR",
+      "exchange": "OTC",
+      "source": "company_tickers_exchange",
+      "status": "RESOLVED"
+    },
+    "VNTEY": {
+      "cik": "0002155175",
+      "name": "Vinte Viviendas Integrales, S.A.B. DE C.V./ADR",
+      "exchange": "OTC",
+      "source": "company_tickers_exchange",
+      "status": "RESOLVED"
+    },
     "VNTG": {
       "cik": "0002027160",
       "name": "Vantage Corp (Singapore)",
@@ -68692,7 +68606,7 @@
     },
     "VRDN": {
       "cik": "0001590750",
-      "name": "Viridian Therapeutics, Inc.DE",
+      "name": "Viridian Therapeutics, Inc.\\DE",
       "exchange": "Nasdaq",
       "source": "company_tickers_exchange",
       "status": "RESOLVED"
@@ -69358,13 +69272,6 @@
     "WBQNL": {
       "cik": "0001785494",
       "name": "Woodbridge Liquidation Trust",
-      "exchange": "OTC",
-      "source": "company_tickers_exchange",
-      "status": "RESOLVED"
-    },
-    "WBSR": {
-      "cik": "0001645155",
-      "name": "Webstar Technology Group Inc.",
       "exchange": "OTC",
       "source": "company_tickers_exchange",
       "status": "RESOLVED"
@@ -70354,7 +70261,11 @@
       "name": "WISeQey Corp.",
       "exchange": "Nasdaq",
       "source": "company_tickers_exchange",
-      "status": "RESOLVED"
+      "status": "PENDING_SUCCESSION_EVIDENCE",
+      "candidates": [
+        "0001738699"
+      ],
+      "heldBy": []
     },
     "WRAP": {
       "cik": "0001702924",
@@ -71487,13 +71398,6 @@
     "XTRAF": {
       "cik": "0001684505",
       "name": "Xtract One Technologies Inc.",
-      "exchange": "OTC",
-      "source": "company_tickers_exchange",
-      "status": "RESOLVED"
-    },
-    "XTXXF": {
-      "cik": "0001891512",
-      "name": "Adastra Holdings Ltd.",
       "exchange": "OTC",
       "source": "company_tickers_exchange",
       "status": "RESOLVED"

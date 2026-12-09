@@ -1,0 +1,57 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "ACU",
+  "stand": "2026-12-06",
+  "hook": "Der Scherenhersteller, der vor allem *Erste-Hilfe*-Kästen verkauft.",
+  "satz": "Ein über 150 Jahre altes US-Unternehmen, das Verbandskästen, Scheren, Messer und Schärfer an Handel, Büros und Industrie liefert.",
+  "karte": "Erste Hilfe und Schneidwaren",
+  "bausteine": [
+    { "icon": "health", "name": "Erste Hilfe" },
+    { "icon": "gear", "name": "Scheren" },
+    { "icon": "store", "name": "Handel" }
+  ],
+  "segmente": {
+    "gj": 2025,
+    "einheit": "Mio. $",
+    "items": [
+      { "name": "USA (mit Asien)", "icon": "pin", "umsatz": 165.1, "gewinn": 13.4, "text": "Das Kerngeschäft samt Einkauf in Asien. 165,1 Mio. $ Umsatz, 13,4 Mio. $ operativer Gewinn." },
+      { "name": "Kanada", "icon": "globe", "umsatz": 15.1, "gewinn": 1.0, "text": "Vor allem Erste-Hilfe-Produkte für kanadische Kunden. 15,1 Mio. $ Umsatz, 1,0 Mio. $ operativer Gewinn." },
+      { "name": "Europa", "icon": "globe", "umsatz": 16.3, "gewinn": 0.3, "text": "Scheren und Schneidwaren aus Deutschland. 16,3 Mio. $ Umsatz, 0,3 Mio. $ operativer Gewinn." }
+    ]
+  },
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Erste Hilfe und Schutz", "icon": "health", "anteil": 66, "text": "Verbandskästen, Wundtücher und Sicherheitsprodukte, z. B. First Aid Only und My Medic." },
+      { "name": "Schneidwaren USA", "icon": "gear", "anteil": 25, "text": "Scheren, Messer und Schärfer, etwa der Marken Westcott und DMT." },
+      { "name": "Schneidwaren Europa", "icon": "globe", "anteil": 8, "text": "Scheren und Schneidwerkzeuge der deutschen Tochter." },
+      { "name": "Schneidwaren Kanada", "icon": "globe", "anteil": 2, "text": "Schneidwaren für Kunden in Kanada." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Acme ist für Scheren bekannt. Wie viel Prozent vom Umsatz bringt Erste Hilfe?",
+    "antwort": 66,
+    "einheit": "%",
+    "text": "129,6 von 196,5 Mio. $ Umsatz kamen 2025 aus Erste-Hilfe- und Sicherheitsprodukten."
+  },
+  "staerken": [
+    { "icon": "health", "titel": "Erste Hilfe wächst", "kurz": "Rund zwei Drittel vom Umsatz.", "text": "Über neun Jahre stieg der Anteil von Erste-Hilfe- und Medizinprodukten auf etwa 66 %. Das macht Acme weniger abhängig vom Schulbedarf." },
+    { "icon": "factory", "titel": "Eigene Fertigung", "kurz": "Kästen werden in Nordamerika gepackt.", "text": "Erste-Hilfe-Kästen werden in eigenen Werken in Washington, North Carolina, New Hampshire und Kanada zusammengestellt." },
+    { "icon": "box", "titel": "Zukäufe als Methode", "kurz": "My Medic, Schärfer aus Deutschland.", "text": "Acme kauft regelmäßig kleinere Marken zu, zuletzt My Medic und eine Linie für Schneid- und Schärfwerkzeuge in Deutschland." }
+  ],
+  "risiken": [
+    { "icon": "globe", "titel": "Zölle und Asien", "kurz": "Viel Ware kommt aus Asien.", "text": "Die meisten Produkte stammen von Lieferanten in Asien. Zölle führten 2025 zu stornierten Aufträgen bei Schul- und Büroartikeln." },
+    { "icon": "users", "titel": "Zwei Großkunden", "kurz": "Je rund 13 % vom Umsatz.", "text": "Zwei Kunden brachten 2025 jeweils etwa 13 % des Umsatzes. Fällt einer weg, sinken Umsatz und Gewinn spürbar." },
+    { "icon": "pct", "titel": "Kleine Auslandssparten", "kurz": "Europa verdient kaum.", "text": "Europa setzte 16,3 Mio. $ um, blieb aber nur bei 0,3 Mio. $ operativem Gewinn. Fast der ganze Gewinn kommt aus den USA." }
+  ],
+  "quiz": {
+    "frage": "Aus welcher Region kommt der meiste operative Gewinn?",
+    "optionen": ["Europa", "Kanada", "USA"],
+    "richtig": 2,
+    "text": "13,4 von 14,7 Mio. $ operativem Gewinn kamen 2025 aus der US-Sparte."
+  },
+  "belege": [
+    { "titel": "Acme United: Form 10-K für 2025 (SEC, Sparten und Umsatz nach Produktgruppen)", "url": "https://www.sec.gov/Archives/edgar/data/2098/000119312526102079/acu-20251231.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Acme United: Ergebnis viertes Quartal und Gesamtjahr 2025 (Pressemitteilung)", "url": "https://www.stocktitan.net/news/ACU/acme-united-reports-12-increase-in-earnings-per-share-for-the-fourth-6w9q4gff9z9o.html", "abgerufen": "2026-12-06" }
+  ]
+}

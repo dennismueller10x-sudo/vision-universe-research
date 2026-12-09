@@ -1,0 +1,56 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "SKYW",
+  "stand": "2026-12-06",
+  "hook": "Die größte Regionalairline der USA fliegt unter *fremden* Namen.",
+  "satz": "SkyWest fliegt Zubringerstrecken als United Express, Delta Connection, American Eagle und für Alaska – die großen Airlines zahlen dafür feste Sätze.",
+  "karte": "Regionalflieger im Auftrag",
+  "bausteine": [
+    { "icon": "plane", "name": "Flugbetrieb" },
+    { "icon": "key", "name": "Flugzeugmiete" },
+    { "icon": "users", "name": "Partner" }
+  ],
+  "segmente": {
+    "gj": 2025,
+    "einheit": "Mio. $",
+    "items": [
+      { "name": "SkyWest Airlines", "icon": "plane", "umsatz": 3415.1, "gewinn": 263.0, "text": "Flugbetrieb mit Crews und Wartung, dazu Charterflüge. 3.415 Mio. $ Umsatz, 263 Mio. $ Gewinn vor Steuern." },
+      { "name": "SkyWest Leasing", "icon": "key", "umsatz": 643.1, "gewinn": 302.6, "text": "Besitz und Finanzierung der E175-Jets sowie Vermietung von Flugzeugen und Triebwerken. 643 Mio. $ Umsatz, 303 Mio. $ Gewinn." }
+    ]
+  },
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Festpreis-Flüge", "icon": "plane", "anteil": 64, "text": "Partner zahlen je Abflug, Blockstunde und Flugzeug, auch Treibstoff: 2.591 Mio. $." },
+      { "name": "Flugzeuge für Partner", "icon": "key", "anteil": 17, "text": "Der Teil der Verträge, der die eigenen Flugzeuge bezahlt: 684 Mio. $." },
+      { "name": "Eigene Strecken", "icon": "pin", "anteil": 15, "text": "Strecken auf eigenes Risiko mit geteilten Ticketerlösen, dazu Charter: 610 Mio. $." },
+      { "name": "Miete, Wartung, Boden", "icon": "gear", "anteil": 4, "text": "Vermietung an Dritte, Wartung für andere Airlines, Abfertigung: 173 Mio. $." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent des Umsatzes kamen 2025 von nur zwei Partnern, Delta und United?",
+    "antwort": 70,
+    "einheit": "%",
+    "text": "Die Verträge mit Delta und United standen 2025 zusammen für rund 70,3 % des Gesamtumsatzes."
+  },
+  "staerken": [
+    { "icon": "plane", "titel": "Größte Regionalairline", "kurz": "Rund 2.260 Abflüge am Tag.", "text": "Ende 2025 hatte SkyWest 637 Flugzeuge und bot rund 2.260 tägliche Abflüge in den USA, Kanada und Mexiko an, für vier große Partner-Airlines." },
+    { "icon": "shield", "titel": "Feste Vertragssätze", "kurz": "Partner tragen den Treibstoffpreis.", "text": "Rund 84 % der Flugerlöse stammen aus Verträgen mit festen Sätzen je Flug und Flugzeug. Den Treibstoff zahlen dabei die Partner." },
+    { "icon": "cal", "titel": "Neue Jets bestellt", "kurz": "69 E175 bis 2032 fest bestellt.", "text": "SkyWest hatte Ende 2025 eine Kaufverpflichtung über 69 neue Embraer E175. Ein Teil davon ist bereits für United, Delta und Alaska vorgesehen." }
+  ],
+  "risiken": [
+    { "icon": "users", "titel": "Wenige Auftraggeber", "kurz": "Delta und United: rund 70 %.", "text": "Fast das ganze Geschäft hängt an vier Partnern. Kürzen sie Flugpläne oder verlängern Verträge nicht, fehlen Umsatz und Auslastung." },
+    { "icon": "clock", "titel": "Pilotenmangel", "kurz": "Kapitäne wechseln zu großen Airlines.", "text": "2022 und 2023 fehlten Kapitäne, die Flugstunden sanken. Große Airlines und Frachtflieger zahlen oft mehr und werben Piloten ab." },
+    { "icon": "scale", "titel": "Grenzen für Regionaljets", "kurz": "Höchstens 76 Sitze je Flugzeug.", "text": "Tarifverträge der großen Airlines begrenzen Zahl und Größe der Regionaljets. Das beschränkt, wie stark SkyWest bei den Partnern wachsen kann." }
+  ],
+  "quiz": {
+    "frage": "Welche Sparte brachte 2025 mehr Gewinn vor Steuern?",
+    "optionen": ["Flugbetrieb", "Leasing", "Beide gleich viel"],
+    "richtig": 1,
+    "text": "Leasing: 303 Mio. $ Gewinn bei nur 16 % des Umsatzes. Der Flugbetrieb kam auf 263 Mio. $."
+  },
+  "belege": [
+    { "titel": "SkyWest: Jahresbericht 2025 (Form 10-K, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/793733/000110465926016358/skyw-20251231x10k.htm", "abgerufen": "2026-12-06" },
+    { "titel": "SkyWest: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/793733/000110465926007962/skyw-20260129xex99d1.htm", "abgerufen": "2026-12-06" }
+  ]
+}

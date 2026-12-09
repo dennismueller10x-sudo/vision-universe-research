@@ -1,0 +1,51 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "GSAT",
+  "stand": "2026-12-06",
+  "hook": "Fast zwei Drittel des Umsatzes kommen von *einem* Kunden.",
+  "satz": "Ein Satellitenbetreiber, der Netzkapazität im All vermietet und Notruf-Sender sowie Satellitentelefone anbietet.",
+  "karte": "Satellitennetz zur Miete",
+  "bausteine": [
+    { "icon": "antenna", "name": "Satelliten" },
+    { "icon": "key", "name": "Kapazität" },
+    { "icon": "pin", "name": "Ortung" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Großkunden-Kapazität", "icon": "antenna", "anteil": 63, "text": "Ein Großkunde mietet Netzkapazität im großen Stil. 172,7 Mio. $ Umsatz im Jahr 2025." },
+      { "name": "SPOT", "icon": "pin", "anteil": 14, "text": "Kleine Sender für Notruf und Ortung abseits des Handynetzes, mit Abo. 37,3 Mio. $." },
+      { "name": "Industrie-IoT", "icon": "gear", "anteil": 10, "text": "Datenmodule, die Maschinen, Container oder Fahrzeuge per Satellit melden. 27,3 Mio. $." },
+      { "name": "Satellitentelefon", "icon": "phone", "anteil": 6, "text": "Sprach- und Datendienst Duplex für Telefone ohne Mobilfunknetz. 15,2 Mio. $." },
+      { "name": "Geräteverkauf", "icon": "box", "anteil": 6, "text": "Verkauf der Endgeräte für IoT und SPOT. 15,7 Mio. $ Umsatz." },
+      { "name": "Staat und Sonstiges", "icon": "shield", "anteil": 2, "text": "Dienste für Behörden und weitere Leistungen. 4,8 Mio. $." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent vom Umsatz 2025 brachte der größte Kunde, Apple?",
+    "antwort": 63,
+    "einheit": "%",
+    "text": "Laut Jahresbericht stand Apple 2025 für 63 % des Gesamtumsatzes. Kein anderer Kunde kam auf über 10 %."
+  },
+  "staerken": [
+    { "icon": "antenna", "titel": "Eigenes Satellitennetz", "kurz": "Netz im All, schwer nachzubauen.", "text": "Globalstar betreibt eine eigene Satellitenflotte samt Bodenstationen. Ein solches Netz aufzubauen kostet Jahre und viel Geld." },
+    { "icon": "loop", "titel": "Langer Vertrag mit Apple", "kurz": "Planbare Erlöse aus Kapazität.", "text": "Über Dienstverträge nutzt Apple das Netz. Diese Großkunden-Kapazität brachte 2025 172,7 Mio. $ und wuchs gegenüber 145,3 Mio. $ im Vorjahr." },
+    { "icon": "up", "titel": "Rekordumsatz", "kurz": "Viertes Rekordjahr in Folge.", "text": "Der Umsatz stieg 2025 um 9 % auf 273,0 Mio. $. Auch der Geräteverkauf für Industrie-IoT legte deutlich zu." }
+  ],
+  "risiken": [
+    { "icon": "users", "titel": "Abhängigkeit von einem Kunden", "kurz": "Apple steht für 63 % des Umsatzes.", "text": "Ändert oder beendet der Großkunde die Verträge, fehlt ein großer Teil der Erlöse. Der Jahresbericht nennt diese Abhängigkeit ausdrücklich." },
+    { "icon": "down", "titel": "Schwund bei alten Diensten", "kurz": "Duplex und SPOT verlieren Kunden.", "text": "Umsätze mit Satellitentelefonen und SPOT-Sendern gingen 2025 wegen Kündigungen zurück. Das Wachstum kam fast nur aus der Großkunden-Kapazität." },
+    { "icon": "rocket", "titel": "Teure Technik im All", "kurz": "Satelliten müssen ersetzt werden.", "text": "Satelliten haben eine begrenzte Lebensdauer. Neubau und Start kosten viel Geld, Ausfälle im Orbit lassen sich kaum reparieren." }
+  ],
+  "quiz": {
+    "frage": "Womit macht Globalstar den meisten Umsatz?",
+    "optionen": ["Satellitentelefone", "Vermietete Kapazität", "Geräteverkauf"],
+    "richtig": 1,
+    "text": "Die vermietete Netzkapazität brachte 2025 rund 63 % des Umsatzes, Telefone nur rund 6 %."
+  },
+  "belege": [
+    { "titel": "Globalstar: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung)", "url": "https://www.01net.it/globalstar-announces-fourth-quarter-and-full-year-2025-results/", "abgerufen": "2026-12-06" },
+    { "titel": "Globalstar: Jahresbericht 10-K für 2025 (Umsatzaufteilung, Großkunde Apple)", "url": "https://www.boardroomalpha.com/sec/gsat-10-k-2026-02-27-0001366868-26-000012", "abgerufen": "2026-12-06" },
+    { "titel": "Globalstar (GSAT) Q4 2025 Earnings Call Transcript", "url": "https://www.fool.com/earnings/call-transcripts/2026/02/27/globalstar-gsat-q4-2025-earnings-call-transcript/", "abgerufen": "2026-12-06" }
+  ]
+}

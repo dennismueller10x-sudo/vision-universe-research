@@ -1,0 +1,50 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "ENVX",
+  "stand": "2026-12-06",
+  "hook": "Gebaut für Smartphones, das meiste Geld kommt heute aus der *Rüstung*.",
+  "satz": "Ein Batterie-Entwickler aus Kalifornien mit gestapelten Zellen und Silizium-Anode, der Werke in Malaysia und Südkorea betreibt.",
+  "karte": "Akkus mit Silizium-Anode",
+  "bausteine": [
+    { "icon": "bolt", "name": "Akkuzellen" },
+    { "icon": "shield", "name": "Rüstung" },
+    { "icon": "phone", "name": "Smartphones" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Südkorea", "icon": "shield", "anteil": 68, "text": "Vor allem Batterien für südkoreanische Rüstungszulieferer. 21,6 Mio. $ Umsatz." },
+      { "name": "Schweiz", "icon": "globe", "anteil": 14, "text": "Kunden mit Rechnungsadresse in der Schweiz. 4,3 Mio. $ Umsatz." },
+      { "name": "USA", "icon": "pin", "anteil": 7, "text": "Kunden in den USA. 2,1 Mio. $ Umsatz." },
+      { "name": "Norwegen", "icon": "globe", "anteil": 5, "text": "Kunden mit Rechnungsadresse in Norwegen. 1,5 Mio. $ Umsatz." },
+      { "name": "Taiwan", "icon": "chip", "anteil": 3, "text": "Kunden in Taiwan. 1,0 Mio. $ Umsatz." },
+      { "name": "Sonstige Länder", "icon": "dots", "anteil": 4, "text": "Übrige Länder zusammen. 1,2 Mio. $ Umsatz." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent vom Umsatz brachte 2025 der größte Kunde von Enovix?",
+    "antwort": 64,
+    "einheit": "%",
+    "text": "Ein einziger Kunde, ein südkoreanischer Rüstungszulieferer, brachte etwa 64 % der 31,8 Mio. $ Umsatz."
+  },
+  "staerken": [
+    { "icon": "flask", "titel": "Eigene Zellbauweise", "kurz": "Stapeln statt Wickeln.", "text": "Enovix stapelt kurze Elektroden statt sie aufzuwickeln. So soll eine Anode aus reinem Silizium möglich werden, die mehr Energie speichert." },
+    { "icon": "up", "titel": "Umsatz wächst", "kurz": "Plus 38 % in 2025.", "text": "Der Umsatz stieg 2025 von 23,1 auf 31,8 Mio. $, getragen von Lieferungen an Rüstungskunden in Südkorea." },
+    { "icon": "factory", "titel": "Werke in Asien", "kurz": "Malaysia und Südkorea.", "text": "Die Serienfertigung Fab2 in Penang hat ein ISO-9001-Audit bestanden. In Südkorea kamen 2025 ein weiteres Zellwerk und Anlagen von SolarEdge hinzu." }
+  ],
+  "risiken": [
+    { "icon": "down", "titel": "Hohe Verluste", "kurz": "177 Mio. $ operativer Verlust.", "text": "Bei 31,8 Mio. $ Umsatz lag der operative Verlust 2025 bei rund 177 Mio. $. Laut Bericht kann Enovix weiteres Kapital brauchen." },
+    { "icon": "users", "titel": "Ein Kunde dominiert", "kurz": "Rund 64 % von einem Kunden.", "text": "Ein südkoreanischer Rüstungszulieferer brachte die Mehrheit des Umsatzes. Bestellt er weniger, bricht ein großer Teil weg." },
+    { "icon": "phone", "titel": "Smartphone noch offen", "kurz": "Zulassung bei Kunden läuft.", "text": "Die AI-1-Batterie für Smartphones muss erst die Prüfungen der Gerätehersteller bestehen. Wann sie in Serie geht, ist nicht sicher." }
+  ],
+  "quiz": {
+    "frage": "Wo sitzen die Kunden, die den meisten Umsatz bringen?",
+    "optionen": ["USA", "Südkorea", "Taiwan"],
+    "richtig": 1,
+    "text": "21,6 von 31,8 Mio. $ Umsatz wurden 2025 an Kunden in Südkorea berechnet, rund 68 %."
+  },
+  "belege": [
+    { "titel": "Enovix: Form 10-K für das Geschäftsjahr 2025 (SEC, Umsatz nach Regionen, Kundenanteile)", "url": "https://www.sec.gov/Archives/edgar/data/1828318/000182831826000006/envx-20251228.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Enovix: Ergebnis viertes Quartal und Gesamtjahr 2025 (Pressemitteilung)", "url": "https://finviz.com/news/322419/enovix-reports-fourth-quarter-and-full-year-2025-results", "abgerufen": "2026-12-06" }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "WLYB",
+  "stand": "2026-12-07",
+  "hook": "Der Fachverlag, der seine Texte an *KI-Firmen* lizenziert.",
+  "satz": "Ein Verlag für Fachzeitschriften und Lehrbücher, der Forschung veröffentlicht und Wissen an Hochschulen, Firmen und KI-Entwickler verkauft.",
+  "karte": "Wissenschaftsverlag",
+  "bausteine": [
+    { "icon": "flask", "name": "Fachjournale" },
+    { "icon": "users", "name": "Lernen" },
+    { "icon": "brain", "name": "KI-Lizenzen" }
+  ],
+  "segmente": {
+    "gj": 2026,
+    "einheit": "Mio. $",
+    "items": [
+      { "name": "Research", "icon": "flask", "umsatz": 1129.9, "gewinn": 282.6, "text": "Fachzeitschriften und Forschungsdienste. 1.130 Mio. $ Umsatz, 283 Mio. $ bereinigtes operatives Ergebnis." },
+      { "name": "Learning", "icon": "users", "umsatz": 546.6, "gewinn": 166.4, "text": "Lehrbücher, Lernplattformen und Fachbücher für Beruf. 547 Mio. $ Umsatz, 166 Mio. $ bereinigtes Ergebnis." }
+    ]
+  },
+  "geldquellen": {
+    "gj": 2026,
+    "items": [
+      { "name": "Forschungsjournale", "icon": "flask", "anteil": 58, "text": "Abos von Bibliotheken, Open-Access-Gebühren der Autoren und KI-Lizenzen. 965,8 Mio. $." },
+      { "name": "Forschungsdienste", "icon": "gear", "anteil": 10, "text": "Dienste für Firmen und Gesellschaften rund um Forschung. 164,2 Mio. $." },
+      { "name": "Hochschule", "icon": "building", "anteil": 19, "text": "Lehrbücher und digitale Kursmaterialien für Studierende. 318,8 Mio. $." },
+      { "name": "Beruf", "icon": "card", "anteil": 14, "text": "Fach- und Ratgeberbücher für Berufstätige. 227,8 Mio. $." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Welcher Anteil des Umsatzes stammt aus der Forschungs-Sparte?",
+    "antwort": 67,
+    "einheit": "%",
+    "text": "1.129,9 von 1.676,5 Mio. $ kamen im Geschäftsjahr bis April 2026 aus Research, rund 67 %."
+  },
+  "staerken": [
+    { "icon": "loop", "titel": "Wiederkehrende Einnahmen", "kurz": "Bibliotheken zahlen jedes Jahr.", "text": "Ein großer Teil des Research-Umsatzes kommt aus Abos und mehrjährigen Verträgen mit Hochschulen und Forschungseinrichtungen." },
+    { "icon": "brain", "titel": "Neue KI-Einnahmen", "kurz": "Rund 49 Mio. $ KI-Umsatz.", "text": "KI-Entwickler zahlen für den Zugang zu geprüften Fachtexten. Der KI-Umsatz stieg im Geschäftsjahr um 23 % auf rund 49 Mio. $." },
+    { "icon": "pct", "titel": "Hohe Margen", "kurz": "Research mit 33,2 % EBITDA-Marge.", "text": "Beide Sparten arbeiten profitabel. Die bereinigte EBITDA-Marge lag bei Research bei 33,2 %, bei Learning bei 38,0 %." }
+  ],
+  "risiken": [
+    { "icon": "down", "titel": "Learning schrumpft", "kurz": "Umsatz minus 7 %.", "text": "Der Umsatz mit Lehr- und Fachbüchern sank im Geschäftsjahr 2026 um 7 %, unter anderem wegen schwachem Handel und weniger KI-Lizenzen." },
+    { "icon": "scale", "titel": "Wandel bei Open Access", "kurz": "Förderer ändern die Regeln.", "text": "Immer mehr Forschung soll frei lesbar sein. Das verschiebt Einnahmen von Bibliotheks-Abos zu Gebühren, die Autoren oder Förderer zahlen." },
+    { "icon": "brain", "titel": "KI als Konkurrenz", "kurz": "Wissen wird anders gesucht.", "text": "KI-Assistenten können Fach- und Lernbücher teilweise ersetzen. Das kann die Nachfrage nach klassischen Büchern weiter dämpfen." }
+  ],
+  "quiz": {
+    "frage": "Welche Sparte bringt mehr Umsatz?",
+    "optionen": ["Learning", "Research", "Beide gleich viel"],
+    "richtig": 1,
+    "text": "Research brachte 1.129,9 Mio. $, Learning 546,6 Mio. $, also etwa halb so viel."
+  },
+  "belege": [
+    { "titel": "Wiley: Ergebnisse viertes Quartal und Geschäftsjahr 2026 (Pressemitteilung)", "url": "https://newsroom.wiley.com/press-releases/press-release-details/2026/Research-and-AI-Momentum-Record-Margins-and-Cash-Flow-Growth-Highlight-Wileys-Fourth-Quarter-and-Fiscal-2026-Results/default.aspx", "abgerufen": "2026-12-06" },
+    { "titel": "Wiley: Fourth Quarter and Fiscal 2026 Results (Business Wire)", "url": "https://www.businesswire.com/news/home/20260616444615/en/", "abgerufen": "2026-12-06" },
+    { "titel": "Wiley (WLY) Q4 2026 Earnings Transcript (Motley Fool)", "url": "https://www.fool.com/earnings/call-transcripts/2026/06/16/wiley-wly-q4-2026-earnings-transcript/", "abgerufen": "2026-12-06" }
+  ]
+}

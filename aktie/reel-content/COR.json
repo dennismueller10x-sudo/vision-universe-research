@@ -1,0 +1,48 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "COR",
+  "stand": "2026-12-06",
+  "hook": "337 Milliarden Umsatz, und kaum *jemand* kennt den Namen.",
+  "satz": "Ein Pharmagroßhändler, der Medikamente von den Herstellern zu Apotheken, Kliniken und Arztpraxen bringt (früher AmerisourceBergen).",
+  "karte": "Pharmagroßhandel",
+  "bausteine": [
+    { "icon": "truck", "name": "Großhandel" },
+    { "icon": "health", "name": "Spezialmedizin" },
+    { "icon": "globe", "name": "International" }
+  ],
+  "segmente": {
+    "gj": 2026,
+    "einheit": "Mrd. $",
+    "items": [
+      { "name": "USA", "icon": "truck", "umsatz": 298.1, "gewinn": 3.79, "text": "Medikamente für Apotheken, Kliniken und Praxen in den USA. 298,1 Mrd. $ Umsatz, 3,79 Mrd. $ operativer Gewinn." },
+      { "name": "International", "icon": "globe", "umsatz": 30.7, "gewinn": 0.64, "text": "Großhandel und Logistik außerhalb der USA. 30,7 Mrd. $ Umsatz, 0,64 Mrd. $ operativer Gewinn." },
+      { "name": "Sonstiges", "icon": "dots", "umsatz": 8.7, "gewinn": 0.39, "text": "Kleinere Geschäfte, die Cencora gesondert ausweist. 8,7 Mrd. $ Umsatz, 0,39 Mrd. $ operativer Gewinn." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent vom Umsatz bleiben bei Cencora als operativer Gewinn?",
+    "antwort": 1.2,
+    "einheit": "%",
+    "text": "3,93 von 337,4 Mrd. $ Umsatz blieben im Geschäftsjahr 2026 als operativer Gewinn. Das sind rund 1,2 %."
+  },
+  "staerken": [
+    { "icon": "truck", "titel": "Enorme Größe", "kurz": "337,4 Mrd. $ Umsatz im Jahr.", "text": "Wenige Großhändler versorgen fast den ganzen US-Markt. Die Menge erlaubt niedrige Kosten je Packung, die ein kleiner Anbieter kaum erreicht." },
+    { "icon": "health", "titel": "Teure Spezialmedikamente", "kurz": "Krebsmittel brauchen besondere Logistik.", "text": "Cencora beliefert viele Facharztpraxen. Im Februar 2026 kam das Praxisnetz OneOncology für Krebsmedizin dazu." },
+    { "icon": "up", "titel": "Stetiges Wachstum", "kurz": "Umsatz plus 5 % im Geschäftsjahr.", "text": "Der Umsatz stieg im Geschäftsjahr 2026 um 5,0 %. Medikamente werden unabhängig von der Konjunktur gebraucht." }
+  ],
+  "risiken": [
+    { "icon": "pct", "titel": "Sehr dünne Marge", "kurz": "Rund 1 $ je 100 $ Umsatz.", "text": "Vom Umsatz bleibt nur gut ein Prozent als operativer Gewinn. Kleine Änderungen bei Preisen oder Kosten wirken stark." },
+    { "icon": "users", "titel": "Wenige Großkunden", "kurz": "Große Ketten haben Verhandlungsmacht.", "text": "Ein großer Teil des Umsatzes hängt an wenigen Abnehmern wie der Apothekenkette Walgreens. Geht ein Vertrag verloren, fehlt viel Menge." },
+    { "icon": "scale", "titel": "Politik und Verfahren", "kurz": "Arzneipreise stehen unter Druck.", "text": "Gesetze zu Arzneimittelpreisen verändern die Vergütung. Dazu kamen in den USA Verfahren gegen Großhändler wegen der Opioid-Krise." }
+  ],
+  "quiz": {
+    "frage": "Womit macht Cencora den größten Teil des Umsatzes?",
+    "optionen": ["Eigene Medikamente", "Großhandel in den USA", "Apotheken in Europa"],
+    "richtig": 1,
+    "text": "Das US-Geschäft bringt 298,1 von 337,4 Mrd. $ Umsatz, also rund 88 %."
+  },
+  "belege": [
+    { "titel": "Cencora: Ergebnisse viertes Quartal und Geschäftsjahr 2026 (Form 8-K, Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/0001140859/000114085926000038/exhibit991-q42026.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Cencora: Telefonkonferenz zum vierten Quartal 2026 (Mitschrift)", "url": "https://www.roic.ai/quote/COR/transcripts/2026-year/4-quarter", "abgerufen": "2026-12-06" }
+  ]
+}

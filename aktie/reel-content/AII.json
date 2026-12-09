@@ -1,0 +1,47 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "AII",
+  "stand": "2026-12-06",
+  "hook": "Ein Hausversicherer, der fast nur in *Florida* versichert.",
+  "satz": "Ein Versicherer aus Tampa, der Wohngebäude von Hausbesitzern und Wohnungseigentümern versichert, vor allem im Hurrikan-Staat Florida.",
+  "karte": "Wohngebäude-Versicherer in Florida",
+  "bausteine": [
+    { "icon": "home", "name": "Wohngebäude" },
+    { "icon": "shield", "name": "Rückdeckung" },
+    { "icon": "chart", "name": "Kapitalanlage" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Netto-Prämien", "icon": "home", "anteil": 88, "text": "Versicherungsbeiträge, die nach Abgabe an Rückversicherer bleiben. 242,9 Mio. $." },
+      { "name": "Kapitalerträge", "icon": "chart", "anteil": 8, "text": "Zinsen aus der Anlage der eingenommenen Beiträge. 21,7 Mio. $." },
+      { "name": "Policengebühren", "icon": "card", "anteil": 4, "text": "Feste Gebühren für neue und verlängerte Verträge. 10,4 Mio. $." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent der verdienten Brutto-Prämien behielt AII 2025 nach der Rückversicherung?",
+    "antwort": 27,
+    "einheit": "%",
+    "text": "Von 885,0 Mio. $ verdienten Brutto-Prämien gingen 642,0 Mio. $ an Rückversicherer. 242,9 Mio. $ blieben."
+  },
+  "staerken": [
+    { "icon": "clock", "titel": "Erfahrung in Florida", "kurz": "Seit 2006 am Markt.", "text": "Die Firma wurde nach den schweren Hurrikan-Jahren 2004 und 2005 gegründet und ist sechstgrößter Wohngebäude-Versicherer Floridas." },
+    { "icon": "pct", "titel": "Hohe Profitabilität 2025", "kurz": "Combined Ratio 63,7 %.", "text": "2025 gab AII für Schäden und Kosten 63,7 Cent je Prämien-Dollar aus. Der Gewinn stieg auf 99,6 Mio. $." },
+    { "icon": "pin", "titel": "Neue Bundesstaaten", "kurz": "Georgia, South und North Carolina.", "text": "Neben Florida bietet AII Policen in Georgia und South Carolina an. Seit Januar 2026 auch in North Carolina." }
+  ],
+  "risiken": [
+    { "icon": "bolt", "titel": "Hurrikane", "kurz": "Ein Sturm kann alles treffen.", "text": "96,5 % der Prämien stammen aus Florida. Ein schwerer Hurrikan kann sehr viele Kunden zugleich treffen." },
+    { "icon": "shield", "titel": "Teure Rückversicherung", "kurz": "Der größte Teil wird abgegeben.", "text": "AII gibt einen Großteil der Prämien an Rückversicherer ab. Steigen deren Preise, bleibt weniger Ertrag übrig." },
+    { "icon": "building", "titel": "Weniger Citizens-Policen", "kurz": "Eine Wachstumsquelle schrumpft.", "text": "22,5 % der Policen stammen vom staatlichen Versicherer Citizens. Die Firma erwartet, dass weniger passende Policen übernommen werden können." }
+  ],
+  "quiz": {
+    "frage": "Wie viele Policen hatte AII Ende 2025 im Bestand?",
+    "optionen": ["Rund 42.000", "Rund 420.000", "Rund 4,2 Mio."],
+    "richtig": 1,
+    "text": "Ende 2025 waren 421.866 Policen im Bestand, 93,7 % davon in Florida."
+  },
+  "belege": [
+    { "titel": "American Integrity Insurance Group: Jahresbericht 2025 (Form 10-K)", "url": "https://www.sec.gov/Archives/edgar/data/2007587/000200758726000016/aii-20251231.htm", "abgerufen": "2026-12-06" },
+    { "titel": "American Integrity Insurance Group: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung)", "url": "https://www.sec.gov/Archives/edgar/data/2007587/000200758726000007/ye-2025earningsrelease.htm", "abgerufen": "2026-12-06" }
+  ]
+}

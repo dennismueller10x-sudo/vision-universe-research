@@ -1,0 +1,59 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "SIEB",
+  "stand": "2026-12-07",
+  "hook": "Gegründet von der ersten Frau mit eigenem Sitz an der *NYSE*.",
+  "satz": "Discount-Broker, 1967 von Muriel Siebert gegründet, der heute mehr an Aktienleihe und Zinsen verdient als an Handelsprovisionen.",
+  "karte": "Broker mit Aktienleihe",
+  "bausteine": [
+    { "icon": "chart", "name": "Brokerage" },
+    { "icon": "coin", "name": "Aktienleihe" },
+    { "icon": "star", "name": "Musik & Sport" }
+  ],
+  "segmente": {
+    "gj": 2025,
+    "einheit": "Mio. $",
+    "items": [
+      { "name": "Finanzdienste", "icon": "bank", "umsatz": 93.0, "gewinn": 6.8, "text": "Brokerage, Aktienleihe, Eigenhandel, Beratung und Investmentbanking. 6,8 Mio. $ operativer Gewinn." },
+      { "name": "Medien, Sport, Musik", "icon": "star", "umsatz": 1.2, "gewinn": -1.2, "text": "Musiklabel und Vermarktung von College-Sportlern, 2025 erstes volles Jahr. 1,2 Mio. $ operativer Verlust." }
+    ]
+  },
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Aktienleihe", "icon": "coin", "anteil": 31, "text": "Gebühren und Zinsen aus dem Leihen und Verleihen von Aktien zwischen Marktteilnehmern." },
+      { "name": "Zinsen und Vertrieb", "icon": "pct", "anteil": 29, "text": "Zinsen auf Kundengelder und Gebühren aus dem Vertrieb von Fonds und Produkten." },
+      { "name": "Eigenhandel", "icon": "chart", "anteil": 19, "text": "Erträge aus Handel auf eigene Rechnung, 2025 mit einem Gewinn aus einer Beteiligung." },
+      { "name": "Provisionen", "icon": "card", "anteil": 9, "text": "Gebühren, die Kunden für ihre Wertpapierkäufe und -verkäufe zahlen." },
+      { "name": "Beratung", "icon": "users", "anteil": 4, "text": "Honorare für Vermögensberatung, auch über einen automatischen Robo-Berater." },
+      { "name": "Market Making", "icon": "loop", "anteil": 2, "text": "Siebert stellt laufend Kurse für Aktien und Anleihen." },
+      { "name": "Sonstiges", "icon": "dots", "anteil": 6, "text": "Investmentbanking, Musik, Sportler-Vermarktung und weitere Erträge." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent vom Umsatz bringen dem Discount-Broker Siebert die Handelsprovisionen?",
+    "antwort": 9,
+    "einheit": "%",
+    "text": "8,9 von 94,2 Mio. $ Umsatz waren 2025 Provisionen und Gebühren. Mehr brachten Aktienleihe und Zinsen."
+  },
+  "staerken": [
+    { "icon": "clock", "titel": "Lange Geschichte", "kurz": "Seit 1967 im Geschäft.", "text": "Muriel Siebert war die erste Frau mit eigenem Sitz an der New Yorker Börse. Seit 1975 arbeitet ihre Firma als Discount-Broker." },
+    { "icon": "up", "titel": "Aktienleihe wächst", "kurz": "Von 19,2 auf 29,0 Mio. $.", "text": "Die Erträge aus Aktienleihe stiegen 2025 um gut die Hälfte und wurden zur größten Einnahmequelle." },
+    { "icon": "globe", "titel": "Partner aus Korea", "kurz": "Kakaopay hält 20 %.", "text": "Das koreanische Zahlungsunternehmen Kakaopay ist seit 2023 mit rund 20 % an Siebert beteiligt." }
+  ],
+  "risiken": [
+    { "icon": "pct", "titel": "Sinkende Zinsen", "kurz": "Weniger Ertrag auf Kundengelder.", "text": "Zins- und Vertriebserträge fielen 2025 von 32,4 auf 27,6 Mio. $. Sinken die Zinsen weiter, schrumpft diese Quelle." },
+    { "icon": "down", "titel": "Höhere Kosten", "kurz": "Gewinn der Finanzsparte sank stark.", "text": "Neue Geschäftsfelder und mehr Personal ließen den operativen Gewinn der Finanzdienste von 17,6 auf 6,8 Mio. $ fallen." },
+    { "icon": "lock", "titel": "Familie mit Einfluss", "kurz": "Rund 42 % bei der Familie Gebbia.", "text": "Die Familie des Vorstandschefs hält rund 42 % der Aktien und kann sechs Mitglieder des Board benennen. Kleinaktionäre haben wenig Gewicht." }
+  ],
+  "quiz": {
+    "frage": "Welche Einnahmequelle war bei Siebert 2025 die größte?",
+    "optionen": ["Provisionen", "Aktienleihe", "Beratung"],
+    "richtig": 1,
+    "text": "Aktienleihe brachte 29,0 Mio. $, Provisionen nur 8,9 Mio. $."
+  },
+  "belege": [
+    { "titel": "Siebert Financial: Jahresbericht 2025 (Form 10-K, Sparten und Erlösarten)", "url": "https://www.sec.gov/Archives/edgar/data/65596/000121390026036500/ea0281594-10k_siebert.htm", "abgerufen": "2026-12-07" },
+    { "titel": "Siebert Reports 2025 Financial Results (Pressemitteilung, 30.03.2026)", "url": "https://www.globenewswire.com/news-release/2026/03/30/3265082/0/en/Siebert-Reports-2025-Financial-Results.html", "abgerufen": "2026-12-07" }
+  ]
+}

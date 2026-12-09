@@ -1,0 +1,56 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "USIO",
+  "stand": "2026-12-07",
+  "hook": "Ein Zahlungsdienstleister, der auch *Briefe* druckt und verschickt.",
+  "satz": "Usio wickelt Lastschriften, Kartenzahlungen und Prepaid-Karten für Firmen ab und druckt und versendet Rechnungen für Hunderte Kunden.",
+  "karte": "Zahlungen und Rechnungsversand",
+  "bausteine": [
+    { "icon": "card", "name": "Kartenzahlung" },
+    { "icon": "bank", "name": "Lastschrift" },
+    { "icon": "box", "name": "Druck und Post" }
+  ],
+  "segmente": {
+    "gj": 2025,
+    "einheit": "Mio. $",
+    "items": [
+      { "name": "Händlerdienste", "icon": "card", "umsatz": 64.58, "gewinn": 15.68, "text": "Karten, Lastschriften (ACH) und Prepaid-Karten. 64,58 Mio. $ Umsatz, 15,68 Mio. $ Sparten-Bruttogewinn." },
+      { "name": "Output Solutions", "icon": "box", "umsatz": 20.82, "gewinn": 4.01, "text": "Elektronische und gedruckte Rechnungen samt Versand. 20,82 Mio. $ Umsatz, 4,01 Mio. $ Sparten-Bruttogewinn." }
+    ]
+  },
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Kreditkarten", "icon": "card", "anteil": 35, "text": "Abwicklung von Kartenzahlungen für Händler und Software-Partner. 30,0 Mio. $." },
+      { "name": "Lastschriften (ACH)", "icon": "bank", "anteil": 27, "text": "Elektronische Überweisungen und Lastschriften samt Zusatzdiensten. 22,9 Mio. $ inkl. Zinsen." },
+      { "name": "Druck und Versand", "icon": "box", "anteil": 24, "text": "Rechnungen gestalten, drucken und per Post oder digital zustellen. 20,8 Mio. $." },
+      { "name": "Prepaid-Karten", "icon": "wallet", "anteil": 14, "text": "Eigene Prepaid-Kartenprogramme, etwa für Prämien und Auszahlungen. 11,6 Mio. $ inkl. Zinsen." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Von 100 $ Umsatz der Druck- und Versandsparte: Wie viel geht für Porto drauf?",
+    "antwort": 69,
+    "einheit": "$",
+    "text": "14,3 von 20,8 Mio. $ Umsatz der Sparte waren 2025 Portokosten, also rund 69 $ je 100 $."
+  },
+  "staerken": [
+    { "icon": "up", "titel": "Lastschriften wachsen", "kurz": "+33 % im Jahr 2025.", "text": "Der Umsatz mit ACH-Lastschriften stieg 2025 von 16,7 auf 22,2 Mio. $, getrieben von neuen Kunden." },
+    { "icon": "chart", "titel": "Mehr Zahlungsvolumen", "kurz": "8,4 Mrd. $ abgewickelt.", "text": "2025 liefen Zahlungen über 8,4 Mrd. $ durch Usios Systeme, 19 % mehr als die 7,1 Mrd. $ im Vorjahr." },
+    { "icon": "loop", "titel": "Alles aus einer Hand", "kurz": "Zahlung, Karte und Rechnung.", "text": "Usio verbindet Zahlungsannahme, Auszahlung per Prepaid-Karte und Rechnungsversand. Kunden können mehrere Dienste beim selben Anbieter bündeln." }
+  ],
+  "risiken": [
+    { "icon": "down", "titel": "Prepaid-Kunde verloren", "kurz": "Prepaid-Umsatz −22 %.", "text": "Ein großer Endkunde eines Partners fiel 2025 nach einer Übernahme weg. Neues Geschäft soll laut Bericht erst ab der zweiten Jahreshälfte 2026 greifen." },
+    { "icon": "pct", "titel": "Dünne Margen", "kurz": "Hohe Abwicklungskosten.", "text": "Von 64,6 Mio. $ Umsatz der Händlerdienste gingen 2025 48,9 Mio. $ an Abwicklungskosten. Unterm Strich blieb 2025 ein Nettoverlust von 2,5 Mio. $." },
+    { "icon": "bank", "titel": "Abhängig von Partnerbanken", "kurz": "Ohne Sponsor keine Kartenzahlung.", "text": "Für Visa-, Mastercard- und Discover-Zahlungen braucht Usio Sponsorbanken und Abwickler. Kündigen sie, fällt Geschäft weg." }
+  ],
+  "quiz": {
+    "frage": "Welcher Bereich von Usio wuchs 2025 am stärksten?",
+    "optionen": ["Lastschriften (ACH)", "Prepaid-Karten", "Druck und Versand"],
+    "richtig": 0,
+    "text": "ACH-Lastschriften wuchsen um 33 %, Prepaid-Karten schrumpften um 22 %, Druck und Versand blieben gleich."
+  },
+  "belege": [
+    { "titel": "Usio: Jahresbericht 2025 (Form 10-K, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1088034/000143774926008833/usio20251231_10k.htm", "abgerufen": "2026-12-07" },
+    { "titel": "Usio: Quartalsbericht zum 30.09.2026 (Form 10-Q, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1088034/000143774926036140/usio20260930_10q.htm", "abgerufen": "2026-12-07" }
+  ]
+}

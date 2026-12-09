@@ -1,0 +1,39 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "HDSN",
+  "stand": "2026-12-06",
+  "hook": "Macht aus altem Kältemittel wieder *verkaufsfertige* Ware.",
+  "satz": "Verkauft Kältemittel für Klimaanlagen und Kühlsysteme, bereitet gebrauchtes Kältemittel auf und beliefert das US-Militär mit Gasen.",
+  "karte": "Kältemittel-Händler und Aufbereiter",
+  "bausteine": [
+    { "icon": "drop", "name": "Kältemittel" },
+    { "icon": "loop", "name": "Aufbereitung" },
+    { "icon": "factory", "name": "Industriegase" }
+  ],
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent des Umsatzes kamen 2025 von einer Behörde des US-Militärs?",
+    "antwort": 15,
+    "einheit": "%",
+    "text": "Die Defense Logistics Agency brachte 2025 38,2 von 246,6 Mio. $ Umsatz."
+  },
+  "staerken": [
+    { "icon": "leaf", "titel": "Gesetz stützt Aufbereitung", "kurz": "Neue HFC-Produktion wird gedrosselt.", "text": "Der US-AIM-Act senkt die erlaubte Menge neuer HFC-Kältemittel ab 2024 um 40 % unter das Basisniveau. Aufbereitetes Kältemittel fällt nicht unter diese Grenze." },
+    { "icon": "flask", "titel": "Eigene Prüflabore", "kurz": "AHRI-zertifizierte Labore.", "text": "Hudson prüft aufbereitetes Kältemittel in eigenen, AHRI-zertifizierten Laboren. Es muss dieselbe Reinheit wie neue Ware erreichen." },
+    { "icon": "shield", "titel": "Militär als Kunde", "kurz": "Neuer DLA-Vertrag seit Oktober 2025.", "text": "Seit 2016 versorgt Hudson als Hauptauftragnehmer die Defense Logistics Agency mit Kältemitteln und Gasen. Im Oktober 2025 gab es einen neuen Fünfjahresvertrag." }
+  ],
+  "risiken": [
+    { "icon": "down", "titel": "Fallende Preise", "kurz": "Bruttomarge sank auf 25,2 %.", "text": "Niedrigere Verkaufspreise für einige Kältemittel drückten die Bruttomarge 2025 von 27,7 % auf 25,2 %. Der Gewinn sank auf 16,7 Mio. $." },
+    { "icon": "scale", "titel": "Regeln können sich ändern", "kurz": "Geschäft hängt an EPA-Vorgaben.", "text": "Nachfrage und Preise hängen stark an Umweltregeln der US-Behörde EPA. Die aktuelle US-Regierung überprüft Teile dieser Vorschriften." },
+    { "icon": "clock", "titel": "Saison und Wetter", "kurz": "Kühler Sommer, weniger Umsatz.", "text": "Kältemittel wird vor allem in warmen Monaten nachgefüllt. Wetter und Saison lassen Umsatz und Ergebnis von Quartal zu Quartal stark schwanken." }
+  ],
+  "quiz": {
+    "frage": "Wie viel vom Umsatz bringen die Vor-Ort-Dienste (RefrigerantSide)?",
+    "optionen": ["rund 3 %", "rund 30 %", "rund 60 %"],
+    "richtig": 0,
+    "text": "Die Vor-Ort-Dienste brachten 2025 7,2 Mio. $, die übrigen 239,5 Mio. $ kamen aus Verkäufen."
+  },
+  "belege": [
+    { "titel": "Hudson Technologies: Jahresbericht 2025 (Form 10-K)", "url": "https://www.sec.gov/Archives/edgar/data/925528/000110465926028445/hdsn-20251231x10k.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Hudson Technologies: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung)", "url": "https://www.globenewswire.com/news-release/2026/03/04/3249730/0/en/hudson-technologies-reports-fourth-quarter-and-year-end-2025-results.html", "abgerufen": "2026-12-06" }
+  ]
+}

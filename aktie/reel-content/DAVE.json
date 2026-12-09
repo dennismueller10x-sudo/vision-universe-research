@@ -1,0 +1,49 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "DAVE",
+  "stand": "2026-12-06",
+  "hook": "Eine Banking-App, die fast nur an *Vorschüssen* verdient.",
+  "satz": "Eine US-Finanz-App, die Kunden bis zu 500 $ bis zum nächsten Gehalt vorstreckt und dazu ein Girokonto über Partnerbanken bietet.",
+  "karte": "App für Geld bis zum Zahltag",
+  "bausteine": [
+    { "icon": "wallet", "name": "ExtraCash" },
+    { "icon": "card", "name": "Girokonto" },
+    { "icon": "brain", "name": "KI-Prüfung" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "ExtraCash-Gebühren", "icon": "wallet", "anteil": 84, "text": "5 % Gebühr, mindestens 5 $, je Vorschuss. 466,8 Mio. $ im Jahr 2025." },
+      { "name": "Abos", "icon": "loop", "anteil": 7, "text": "Monatsbeitrag für die Mitgliedschaft, für Neukunden 3 $. 37,2 Mio. $." },
+      { "name": "Kartengebühren", "icon": "card", "anteil": 4, "text": "Händler zahlen bei jeder Zahlung mit der Dave-Karte eine kleine Gebühr. 24,4 Mio. $." },
+      { "name": "Trinkgelder", "icon": "heart", "anteil": 1, "text": "Freiwillige Trinkgelder, 2025 abgeschafft. Nur noch 7,5 Mio. $ nach 67,6 Mio. $." },
+      { "name": "Sonstiges", "icon": "dots", "anteil": 3, "text": "Geldautomaten-Gebühren, Vermittlung von Nebenjobs und Weiteres." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent des Umsatzes kommen aus den Gebühren für ExtraCash?",
+    "antwort": 84,
+    "einheit": "%",
+    "text": "466,8 von 554,2 Mio. $ Umsatz waren 2025 Gebühren für die kurzfristigen Vorschüsse."
+  },
+  "staerken": [
+    { "icon": "brain", "titel": "Eigene Kreditprüfung", "kurz": "KI bewertet den Kontostand live.", "text": "Das System CashAI wertet die Kontobewegungen der Kunden in Echtzeit aus und legt fest, wie viel Vorschuss möglich ist, ohne klassische Bonitätsabfrage." },
+    { "icon": "users", "titel": "Viele aktive Nutzer", "kurz": "2,93 Mio. monatlich aktive Kunden.", "text": "Ende 2025 nutzten 2,93 Mio. Mitglieder Dave jeden Monat aktiv, 19 % mehr als ein Jahr zuvor. Über 19 Mio. haben sich insgesamt angemeldet." },
+    { "icon": "pct", "titel": "Einfaches Gebührenmodell", "kurz": "Feste 5 % statt freiwilliger Beträge.", "text": "Seit Februar 2025 gilt eine Pflichtgebühr von 5 % je Vorschuss. Der Umsatz stieg 2025 um 60 % auf 554,2 Mio. $." }
+  ],
+  "risiken": [
+    { "icon": "scale", "titel": "Klage des US-Justizministeriums", "kurz": "Vorwurf: Verstoß gegen Verbraucherrecht.", "text": "Das US-Justizministerium führt eine Zivilklage gegen Dave wegen mutmaßlicher Verstöße gegen Verbraucherschutzgesetze; Ende 2025 klagte auch Baltimore. Der Ausgang ist offen." },
+    { "icon": "bank", "titel": "Abhängig von Partnerbanken", "kurz": "Dave hat keine eigene Banklizenz.", "text": "Konto und Vorschüsse laufen über Partnerbanken. Endet eine Partnerschaft oder schreitet die Aufsicht ein, wäre das Geschäft direkt betroffen." },
+    { "icon": "down", "titel": "Kreditausfälle", "kurz": "Nicht jeder zahlt zurück.", "text": "Die Kunden haben oft wenig finanziellen Spielraum. 2025 bildete Dave 91,0 Mio. $ Vorsorge für ausfallende Vorschüsse." }
+  ],
+  "quiz": {
+    "frage": "Bis zu wie viel Geld streckt Dave über ExtraCash vor?",
+    "optionen": ["50 $", "500 $", "5.000 $"],
+    "richtig": 1,
+    "text": "ExtraCash gibt bis zu 500 $ bis zum nächsten Zahltag, ohne Zinsen, gegen eine Gebühr von 5 %."
+  },
+  "belege": [
+    { "titel": "Dave Inc.: Jahresbericht 2025 (Form 10-K, Umsatzaufteilung)", "url": "https://www.sec.gov/Archives/edgar/data/1841408/000119312526085370/dave-20251231.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Dave: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung)", "url": "https://dave.com/press/news-releases/news-release-details/dave-reports-fourth-quarter-full-year-2025-financial-results", "abgerufen": "2026-12-06" }
+  ]
+}

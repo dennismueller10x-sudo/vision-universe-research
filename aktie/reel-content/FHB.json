@@ -1,0 +1,51 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "FHB",
+  "stand": "2026-12-06",
+  "hook": "Eine Bank, deren Kunden fast alle auf *Inseln* leben.",
+  "satz": "Eine Regionalbank aus Hawaii, die Einlagen sammelt, Kredite an Familien und Firmen vergibt und an Karten- und Vermögensdiensten verdient.",
+  "karte": "Hausbank von Hawaii",
+  "bausteine": [
+    { "icon": "bank", "name": "Einlagen" },
+    { "icon": "home", "name": "Kredite" },
+    { "icon": "card", "name": "Karten" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Zinsüberschuss", "icon": "pct", "anteil": 75, "text": "Zinsen aus Krediten und Anleihen minus Zinsen für Einlagen: 663,7 Mio. $." },
+      { "name": "Karten-Gebühren", "icon": "card", "anteil": 7, "text": "Gebühren aus Kredit- und Debitkarten: 61,8 Mio. $." },
+      { "name": "Andere Gebühren", "icon": "dollar", "anteil": 6, "text": "Sonstige Dienstleistungsgebühren: 53,2 Mio. $." },
+      { "name": "Vermögensverwaltung", "icon": "chart", "anteil": 4, "text": "Treuhand- und Anlagedienste für Kunden: 36,9 Mio. $." },
+      { "name": "Kontogebühren", "icon": "wallet", "anteil": 4, "text": "Gebühren rund ums Einlagenkonto: 31,6 Mio. $." },
+      { "name": "Sonstiges", "icon": "dots", "anteil": 4, "text": "Vor allem Erträge aus bankeigenen Lebensversicherungen und übrige Posten." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent der Erträge von First Hawaiian sind Zinsüberschuss?",
+    "antwort": 75,
+    "einheit": "%",
+    "text": "663,7 von 880,8 Mio. $ Erträgen kamen 2025 aus dem Zinsgeschäft, der Rest aus Gebühren."
+  },
+  "staerken": [
+    { "icon": "pin", "titel": "Fest verankert auf Hawaii", "kurz": "49 Filialen in einem kleinen Markt.", "text": "Die Bank ist mit einem dichten Filialnetz in einem abgeschlossenen Inselmarkt vertreten. Neue Wettbewerber müssen dort erst Kunden gewinnen." },
+    { "icon": "wallet", "titel": "Viele Einlagen", "kurz": "20,5 Mrd. $ Einlagen, 14,3 Mrd. $ Kredite.", "text": "Ende 2025 lagen deutlich mehr Einlagen in der Bank, als sie an Krediten vergeben hatte. Das gibt ihr eine breite Grundlage zur Finanzierung." },
+    { "icon": "card", "titel": "Gebühren als zweites Standbein", "kurz": "217 Mio. $ Erträge ohne Zinsen.", "text": "Karten, Vermögensverwaltung und Kontogebühren brachten 2025 rund ein Viertel der Erträge und hängen weniger am Zinsniveau." }
+  ],
+  "risiken": [
+    { "icon": "pin", "titel": "Abhängig von einer Region", "kurz": "Hawaiis Wirtschaft entscheidet.", "text": "Fast das ganze Geschäft hängt an Hawaii und den Pazifikinseln. Ein Einbruch im Tourismus oder eine Naturkatastrophe trifft die Kunden gleichzeitig." },
+    { "icon": "pct", "titel": "Sinkende Leitzinsen", "kurz": "Drei Viertel der Erträge sind Zinsen.", "text": "Das Unternehmen nannte Zinssenkungen der US-Notenbank als Gegenwind für die Zinsmarge 2026. Schon kleine Margenänderungen bewegen den Gewinn." },
+    { "icon": "home", "titel": "Kreditausfälle", "kurz": "Wenn Kunden nicht zahlen können.", "text": "Steigen Arbeitslosigkeit oder fallen Immobilienpreise auf Hawaii, können mehr Kredite ausfallen und die Bank muss mehr Vorsorge bilden." }
+  ],
+  "quiz": {
+    "frage": "Womit verdient First Hawaiian das meiste Geld?",
+    "optionen": ["Kartengebühren", "Zinsgeschäft", "Vermögensverwaltung"],
+    "richtig": 1,
+    "text": "Der Zinsüberschuss brachte 2025 rund 75 % der Erträge, Kartengebühren nur rund 7 %."
+  },
+  "belege": [
+    { "titel": "First Hawaiian: Ergebnisse viertes Quartal 2025 (Form 8-K, Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/36377/000110465926008314/fhb-20260130xex99d1.htm", "abgerufen": "2026-12-06" },
+    { "titel": "First Hawaiian Investor Relations: Pressemitteilung zum vierten Quartal 2025", "url": "https://ir.fhb.com/node/14206", "abgerufen": "2026-12-06" },
+    { "titel": "Quartr: First Hawaiian Q4 2025, Ausblick zu Zinsmarge und Gebührenerträgen", "url": "https://quartr.com/events/first-hawaiian-inc-fhb-q4-2025_3eCOydoc", "abgerufen": "2026-12-06" }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "COFS",
+  "stand": "2026-12-06",
+  "hook": "Eine Bank aus Michigan, die durch eine *Fusion* um 1,7 Mrd. $ wuchs.",
+  "satz": "ChoiceOne betreibt die ChoiceOne Bank mit 56 Geschäftsstellen in Michigan: Kredite, Konten, Vermögensverwaltung und Versicherungen.",
+  "karte": "Regionalbank in Michigan",
+  "bausteine": [
+    { "icon": "dollar", "name": "Kredite" },
+    { "icon": "bank", "name": "Einlagen" },
+    { "icon": "pin", "name": "Michigan" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Zinserträge", "icon": "pct", "anteil": 89, "text": "Zinsen aus Krediten und Wertpapieren: 203,0 Mio. $." },
+      { "name": "Kartengebühren", "icon": "card", "anteil": 3, "text": "Händler zahlen Gebühren, wenn Kunden mit ChoiceOne-Karten bezahlen: 7,8 Mio. $." },
+      { "name": "Kontogebühren", "icon": "bank", "anteil": 3, "text": "Gebühren für Konten und Leistungen der Bank: 6,0 Mio. $." },
+      { "name": "Vermögen, Versicherung", "icon": "shield", "anteil": 2, "text": "Treuhand, Vermögensverwaltung und Provisionen für Versicherungen und Anlagen: 4,4 Mio. $." },
+      { "name": "Sonstiges", "icon": "dots", "anteil": 3, "text": "Unter anderem Gewinne aus dem Verkauf von Krediten." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Welcher Anteil der Einlagen liegt über der Grenze der Einlagensicherung?",
+    "antwort": 33,
+    "einheit": "%",
+    "text": "Ende 2025 waren 1,2 Mrd. $ oder 33,2 % der Einlagen nicht versichert."
+  },
+  "staerken": [
+    { "icon": "up", "titel": "Größer durch Fusion", "kurz": "Bilanz bei 4,4 Mrd. $.", "text": "Mit der Übernahme von Fentura Financial am 1. März 2025 wuchs die Bilanzsumme um 1,7 Mrd. $ auf 4,4 Mrd. $." },
+    { "icon": "pct", "titel": "Solide Zinsmarge", "kurz": "3,63 % im vierten Quartal.", "text": "Die Zinsmarge, also der Abstand zwischen Kredit- und Einlagenzinsen, lag im vierten Quartal 2025 bei 3,63 %." },
+    { "icon": "shield", "titel": "Wenig Kreditausfälle", "kurz": "0,04 % Ausfälle im Quartal.", "text": "Im vierten Quartal 2025 musste ChoiceOne auf das Jahr gerechnet nur 0,04 % der Kredite netto abschreiben." }
+  ],
+  "risiken": [
+    { "icon": "dollar", "titel": "Fusionskosten", "kurz": "17,4 Mio. $ vor Steuern.", "text": "2025 kostete die Fusion 17,4 Mio. $ vor Steuern. Der Gewinn je Aktie fiel auch deshalb auf 2,01 $ nach 3,25 $ im Vorjahr." },
+    { "icon": "down", "titel": "Mehr Problemkredite", "kurz": "0,98 % statt 0,69 %.", "text": "Notleidende Kredite stiegen bis Ende 2025 auf 0,98 % des Bestands (Ende September: 0,69 %), vor allem durch übernommene Kredite aus der Fusion." },
+    { "icon": "pin", "titel": "Eine Region", "kurz": "Fast alles in Michigan.", "text": "Alle 56 Geschäftsstellen liegen in Michigan. Eine schwache Wirtschaft dort trifft Kredite und Einlagen zugleich." }
+  ],
+  "quiz": {
+    "frage": "Mit welcher Firma hat sich ChoiceOne 2025 zusammengeschlossen?",
+    "optionen": ["Fentura Financial", "Fifth Third", "Huntington"],
+    "richtig": 0,
+    "text": "Seit 1. März 2025 gehört Fentura Financial, die frühere Mutter der The State Bank, zu ChoiceOne."
+  },
+  "belege": [
+    { "titel": "ChoiceOne: Ergebnisse viertes Quartal 2025 (Form 8-K, Exhibit 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/803164/000119312526030504/cofs-ex99_1.htm", "abgerufen": "2026-12-06" },
+    { "titel": "ChoiceOne Financial Services: Geschäftsbericht 2025 (Form ARS)", "url": "https://www.sec.gov/Archives/edgar/data/803164/000114036126014322/ny20060700x2_ars.pdf", "abgerufen": "2026-12-06" }
+  ]
+}

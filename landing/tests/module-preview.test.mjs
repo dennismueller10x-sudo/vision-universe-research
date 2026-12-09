@@ -7,7 +7,7 @@ import {build,root,SITE_PAGES} from '../scripts/build.mjs';
 
 // Story-Website (Owner 17.11.2026). Bis dahin zeigte www eine zeitlose Vorschau ohne Finanzdaten; jetzt zeigt die
 // Seite Beispiele aus der App. Jede Zahl trägt dann ihren Datenstand, nichts lädt von fremden Adressen.
-const PRODUCTS=['discover','fundamental','technical','supertrader','vorsorge','screener','atlas','quant','hedgefonds','elliott','portfolios'];
+const PRODUCTS=['discover','fundamental','technical','supertrader','vorsorge','screener','atlas','quant','hedgefonds','elliott','portfolios','reports','reels'];
 
 test('Story-Website: alle Produkte, Originalsymbole, Datenstand, keine fremden Quellen oder Inline-Skripte',async()=>{
   const icons=JSON.parse(await readFile(resolve(root,'reference/product-icons-source.json'),'utf8'));

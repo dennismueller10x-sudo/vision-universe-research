@@ -1,0 +1,48 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "KG",
+  "stand": "2026-12-07",
+  "hook": "Vermittelt Versicherungen für 188 Mio. $ und behält nur die *Gebühr*.",
+  "satz": "Ein Versicherungsdienstleister aus Bermuda, der Spezialagenturen Zugang zu gut bewerteten US-Versicherern verschafft und dafür Gebühren nimmt.",
+  "karte": "Gebühren statt Versicherungsrisiko",
+  "bausteine": [
+    { "icon": "key", "name": "Zugang" },
+    { "icon": "shield", "name": "Altbestand" },
+    { "icon": "bank", "name": "Kapitalanlage" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Prämien Altbestand", "icon": "shield", "anteil": 37, "text": "Verdiente Prämien aus dem auslaufenden Rückversicherungsgeschäft von Maiden: 12,7 Mio. $." },
+      { "name": "Zinserträge", "icon": "pct", "anteil": 25, "text": "Erträge aus dem Anlagevermögen, vor allem aus dem übernommenen Maiden-Portfolio: 8,3 Mio. $." },
+      { "name": "Anlagegewinne", "icon": "chart", "anteil": 20, "text": "Realisierte und unrealisierte Gewinne auf Kapitalanlagen: 7,0 Mio. $." },
+      { "name": "Vermittlungsgebühren", "icon": "key", "anteil": 18, "text": "Gebühren der Agenturen für den Zugang zu den Versicherern: 6,1 Mio. $, nach 3,6 Mio. $ im Vorjahr." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Welcher Anteil der Gebühreneinnahmen kam 2025 vom größten Kunden?",
+    "antwort": 72,
+    "einheit": "%",
+    "text": "72,1 % der Gebühren kamen 2025 von einem einzigen Kunden, weitere 21,2 % vom zweitgrößten."
+  },
+  "staerken": [
+    { "icon": "shield", "titel": "Gut bewertete Partner", "kurz": "Vier Versicherer mit Note A-.", "text": "Kestrel arbeitet exklusiv mit vier Versicherern der AmTrust-Gruppe, die von A.M. Best mit A- (Excellent) bewertet sind." },
+    { "icon": "scale", "titel": "Wenig eigenes Risiko", "kurz": "Das Schadenrisiko tragen andere.", "text": "Im Vermittlungsgeschäft übernimmt Kestrel in der Regel kein Zeichnungsrisiko; Rückversicherer der Agenturen tragen den Großteil." },
+    { "icon": "up", "titel": "Wachsendes Volumen", "kurz": "Vermittelte Prämien fast verdoppelt.", "text": "Die über Kestrel vermittelten Prämien stiegen 2025 auf 188,3 Mio. $, nach 103,8 Mio. $ im Jahr 2024." }
+  ],
+  "risiken": [
+    { "icon": "users", "titel": "Wenige große Kunden", "kurz": "Zwei Kunden bringen 93 % der Gebühren.", "text": "Zwei Kunden standen 2025 für 72,1 % und 21,2 % der Gebühreneinnahmen. Fällt einer weg, sinken die Gebühren deutlich." },
+    { "icon": "lock", "titel": "Abhängig von AmTrust", "kurz": "Alle Policen laufen über AmTrust.", "text": "Kestrel schreibt Geschäft ausschließlich über die AmTrust-Versicherer. Probleme dort bei Bewertung, Lizenzen oder Ruf treffen Kestrel direkt." },
+    { "icon": "dollar", "titel": "Alte Lasten von Maiden", "kurz": "Altbestand und Schulden kosten Geld.", "text": "Ohne den einmaligen Buchgewinn von 68,3 Mio. $ aus dem Zusammenschluss lag 2025 ein Verlust von 21,6 Mio. $ vor, unter anderem durch Zinsen und den Altbestand." }
+  ],
+  "quiz": {
+    "frage": "Mit welcher Firma hat sich Kestrel 2025 zusammengeschlossen?",
+    "optionen": ["Maiden Holdings", "AmTrust", "Palomar"],
+    "richtig": 0,
+    "text": "Am 27. Mai 2025 schlossen sich Kestrel und Maiden Holdings zur heutigen Kestrel Group zusammen."
+  },
+  "belege": [
+    { "titel": "Kestrel Group: Jahresbericht 2025 (Form 10-K, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/2055116/000162828026017506/kg-20251231.htm", "abgerufen": "2026-12-07" },
+    { "titel": "Kestrel Group: Mitteilung zum Jahresergebnis 2025 (Form 8-K, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/2055116/000162828026017505/kg-20260313.htm", "abgerufen": "2026-12-07" }
+  ]
+}

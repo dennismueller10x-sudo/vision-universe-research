@@ -1,0 +1,57 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "CSGP",
+  "stand": "2026-12-06",
+  "hook": "3,2 Mrd. $ Umsatz, aber nur 7 Mio. $ *Gewinn*.",
+  "satz": "CoStar Group sammelt Daten zu Gewerbeimmobilien und betreibt Immobilienportale wie Apartments.com, LoopNet und Homes.com.",
+  "karte": "Daten und Portale für Immobilien",
+  "bausteine": [
+    { "icon": "search", "name": "Daten" },
+    { "icon": "building", "name": "Gewerbe" },
+    { "icon": "home", "name": "Wohnportale" }
+  ],
+  "segmente": {
+    "gj": 2025,
+    "einheit": "Mio. $",
+    "items": [
+      { "name": "Gewerbeimmobilien", "icon": "building", "umsatz": 1787, "gewinn": 672, "text": "Die CoStar-Datenbank und das Portal LoopNet. 1.787 Mio. $ Umsatz, 672 Mio. $ bereinigtes Ergebnis (EBITDA)." },
+      { "name": "Wohnimmobilien", "icon": "home", "umsatz": 1460, "gewinn": -230, "text": "Apartments.com, Homes.com und weitere Wohnportale. 1.460 Mio. $ Umsatz, 230 Mio. $ bereinigter Verlust (EBITDA)." }
+    ]
+  },
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Wohnportale", "icon": "home", "anteil": 45, "text": "Vermieter und Makler zahlen für Anzeigen auf Apartments.com, Homes.com und weiteren Portalen." },
+      { "name": "CoStar-Datenbank", "icon": "search", "anteil": 39, "text": "Makler, Banken und Eigentümer zahlen im Abo für Daten zu Gewerbeimmobilien. 1.259 Mio. $." },
+      { "name": "LoopNet", "icon": "building", "anteil": 10, "text": "Marktplatz für Büros, Läden und Hallen. Anbieter zahlen für gut sichtbare Anzeigen. 312 Mio. $." },
+      { "name": "Übriges Gewerbe", "icon": "dots", "anteil": 7, "text": "Weitere Angebote rund um Gewerbeimmobilien, zusammen 216 Mio. $ Umsatz." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent vom Umsatz kommen aus dem Geschäft mit Wohnimmobilien?",
+    "antwort": 45,
+    "einheit": "%",
+    "text": "1.460 von 3.247 Mio. $ Umsatz kamen 2025 aus Wohnimmobilien. Diese Sparte schrieb aber Verlust."
+  },
+  "staerken": [
+    { "icon": "search", "titel": "Eigene Datenbank", "kurz": "Über Jahrzehnte gesammelt.", "text": "CoStar erhebt seit Jahrzehnten Mieten, Verkäufe und Leerstände von Gewerbeimmobilien. Diese Daten sind für Wettbewerber schwer nachzubauen." },
+    { "icon": "loop", "titel": "Abo-Geschäft", "kurz": "Kunden zahlen laufend.", "text": "Der größte Teil des Umsatzes kommt aus Abonnements. 2025 gewann CoStar netto neue Abschlüsse im Wert von 308 Mio. $, so viele wie nie zuvor." },
+    { "icon": "up", "titel": "Starkes Umsatzwachstum", "kurz": "19 % Plus im Jahr 2025.", "text": "Der Umsatz stieg 2025 um 19 % auf 3.247 Mio. $, auch durch die Übernahmen von Matterport und Domain." }
+  ],
+  "risiken": [
+    { "icon": "dollar", "titel": "Teures Homes.com", "kurz": "Wohnsparte schreibt Verlust.", "text": "Der Aufbau des Portals Homes.com kostet viel Geld. Die Wohnsparte kam 2025 auf einen bereinigten Verlust von 230 Mio. $." },
+    { "icon": "users", "titel": "Starker Rivale Zillow", "kurz": "Kampf um Hauskäufer und Makler.", "text": "Bei Wohnimmobilien tritt CoStar in den USA gegen das etablierte Portal Zillow an. Ob sich die hohen Ausgaben auszahlen, ist offen." },
+    { "icon": "pct", "titel": "Kaum Gewinn", "kurz": "7 Mio. $ unter dem Strich.", "text": "Vom Umsatz blieb 2025 nur ein Gewinn von 7 Mio. $, auch wegen der Kosten für die Übernahmen von Matterport und Domain." }
+  ],
+  "quiz": {
+    "frage": "Welches Portal gehört zu CoStar Group?",
+    "optionen": ["Zillow", "Apartments.com", "Redfin"],
+    "richtig": 1,
+    "text": "Apartments.com, LoopNet und Homes.com gehören zu CoStar. Zillow ist der größte Rivale."
+  },
+  "belege": [
+    { "titel": "CoStar Group: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung, SEC 8-K)", "url": "https://www.sec.gov/Archives/edgar/data/1057352/000105735226000012/q42025earningspressrelea.htm", "abgerufen": "2026-12-06" },
+    { "titel": "CoStar Group Investor Relations: Full Year 2025 Revenue Increased 19% Year-over-Year", "url": "https://investors.costargroup.com/news-releases/news-release-details/costar-group-full-year-2025-revenue-increased-19-year-over-year", "abgerufen": "2026-12-06" },
+    { "titel": "HousingWire: CoStar Q4 2025 earnings", "url": "https://www.housingwire.com/articles/costar-q4-2025-earnings/", "abgerufen": "2026-12-06" }
+  ]
+}

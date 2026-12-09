@@ -1,0 +1,48 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "RMR",
+  "stand": "2026-12-06",
+  "hook": "Zwei Drittel des Umsatzes sind nur *durchgereichte* Kosten.",
+  "satz": "US-Verwalter, der börsennotierte Immobilienfirmen wie Diversified Healthcare Trust und Service Properties Trust führt und dafür Gebühren erhält.",
+  "karte": "Verwalter für Immobilienfirmen",
+  "bausteine": [
+    { "icon": "building", "name": "Verwaltung" },
+    { "icon": "home", "name": "Hausverwaltung" },
+    { "icon": "chart", "name": "Beratung" }
+  ],
+  "geldquellen": {
+    "gj": 2026,
+    "items": [
+      { "name": "Kostenerstattungen", "icon": "loop", "anteil": 66, "text": "Kunden erstatten Löhne und Ausgaben, die RMR für sie vorstreckt. Dem stehen fast gleich hohe Kosten gegenüber." },
+      { "name": "Verwaltungsgebühren", "icon": "building", "anteil": 27, "text": "Feste Gebühren für Führung, Hausverwaltung und Bauaufsicht sowie für Beratung." },
+      { "name": "Erfolgsgebühren", "icon": "star", "anteil": 4, "text": "Prämien, wenn betreute Immobilienfirmen ihre Vergleichsindizes schlagen. 23,8 Mio. $ im Jahr." },
+      { "name": "Mieten und Kredite", "icon": "home", "anteil": 3, "text": "Mieten aus eigenen Immobilien und Zinsen aus Kreditanlagen." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent des Umsatzes sind Kosten, die Kunden nur erstatten?",
+    "antwort": 66,
+    "einheit": "%",
+    "text": "422,8 von 643,2 Mio. $ im Geschäftsjahr bis September 2026 waren erstattete Kosten der Kunden."
+  },
+  "staerken": [
+    { "icon": "building", "titel": "Großes verwaltetes Vermögen", "kurz": "36,8 Mrd. $ in Betreuung.", "text": "Ende September 2026 verwaltete RMR Immobilienvermögen von 36,8 Mrd. $, darunter Pflegeheime, Logistikflächen, Büros und Hotels." },
+    { "icon": "clock", "titel": "Seit 1986 im Geschäft", "kurz": "Lange Erfahrung mit Immobilien.", "text": "RMR betreut seit 1986 Immobilienfirmen. Die betreuten REITs haben kein eigenes Personal, RMR stellt die Mitarbeiter." },
+    { "icon": "users", "titel": "Chef mit großem Anteil", "kurz": "50,5 % wirtschaftlicher Anteil.", "text": "Vorstandschef Adam Portnoy hält einen wirtschaftlichen Anteil von 50,5 % an der Betriebsgesellschaft RMR LLC." }
+  ],
+  "risiken": [
+    { "icon": "scale", "titel": "Insolvenz eines Kunden", "kurz": "OPI ging 2025 in Chapter 11.", "text": "Der Büro-REIT OPI beantragte im Oktober 2025 Gläubigerschutz und kam im Juni 2026 heraus. Seitdem zahlt OPI zwei Jahre lang eine feste Jahresgebühr von 14,0 Mio. $, ohne Erfolgsgebühren." },
+    { "icon": "users", "titel": "Wenige große Kunden", "kurz": "Vier börsennotierte REITs.", "text": "Ein großer Teil der Gebühren hängt an vier börsennotierten Immobilienfirmen. Schrumpfen deren Werte oder Mieten, sinken die Gebühren." },
+    { "icon": "key", "titel": "Ein Großaktionär bestimmt", "kurz": "Kontrolle über ABP Trust.", "text": "Der Großaktionär ABP Trust, den Adam Portnoy kontrolliert, hat die Stimmenmehrheit. Andere Aktionäre haben weniger Einfluss." }
+  ],
+  "quiz": {
+    "frage": "Wer stellt das Personal der von RMR betreuten REITs?",
+    "optionen": ["Die REITs selbst", "RMR", "Eine Zeitarbeitsfirma"],
+    "richtig": 1,
+    "text": "Die betreuten REITs haben keine eigenen Mitarbeiter. RMR stellt Personal und Dienste."
+  },
+  "belege": [
+    { "titel": "SEC: The RMR Group Inc., Jahresbericht Geschäftsjahr 2026 (Form 10-K)", "url": "https://www.sec.gov/Archives/edgar/data/1644378/000164437826000026/rmr-20260930.htm", "abgerufen": "2026-12-06" },
+    { "titel": "SEC EDGAR: The RMR Group Inc., Jahresberichte (Übersicht)", "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=RMR&type=10-K", "abgerufen": "2026-12-06" }
+  ]
+}

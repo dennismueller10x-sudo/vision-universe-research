@@ -1,4 +1,5 @@
 import {navigate} from '../../quality/browser-navigation.mjs';
+import {szeneMitWiederholung,ohneVorubergehende5xx,holeMitWiederholung,istKonsole5xx} from '../../quality/transient-5xx.mjs';
 /* Local, read-only browser gate. Output must be outside production data. */
 import {createServer} from 'node:http';
 import {readFile, mkdir, writeFile} from 'node:fs/promises';
@@ -14,7 +15,7 @@ const site=siteIndex>=0 ? String(process.argv[siteIndex+1]||'').replace(/\/$/,''
 if(siteIndex>=0 && site!=='https://research.visionuniverse.de')throw Error('LIVE_SITE_NOT_ALLOWED');
 let gate=null;
 if(site){
- const response=await fetch(site+'/__research/config.json');
+ const {response,versuche:cfg5xx}=await holeMitWiederholung(site+'/__research/config.json');if(cfg5xx.length)console.log('vorübergehend '+cfg5xx.join(', ')+', beim Nachladen '+response.status);
  if(response.ok){
   if(!process.env.RESEARCH_ACCESS_PASSWORD)throw Error('NO_AUTHORIZED_TEST_ACCESS');
   const {accessStateFor,STORAGE_KEY}=await import('../../access-gate/build.mjs');
@@ -33,15 +34,36 @@ async function createContext(options){
 }
 const viewTransitionHint=t=>/^Transition was aborted because of invalid state\. ViewTransition opt-in disabled$/.test(String(t).trim());
 const assert=(x,msg)=>{if(!x)throw Error(msg);};
-async function check(name,fn){try{await fn();results.push({name,pass:true});}catch(e){results.push({name,pass:false,error:e.message});}}
+/* Live: eine Prüfung wird nur nach einem 502/503/504 in ihr wiederholt (höchstens zweimal, 5 s/15 s); erholte 5xx samt ihrer
+   Konsolenmeldung sind kein Befund, Status und Pfad stehen als Hinweis im Ergebnis (scripts/quality/transient-5xx.mjs, Steuerung 07.12.2026).
+   Ohne 5xx, bei 4xx, 500 oder anhaltendem 5xx bleibt die Prüfung rot. aktiv: Seite, Fehler und Antworten des laufenden Kontexts. */
+let aktiv=null;
+async function check(name,fn){
+ const a=site?aktiv:null,e0=a?a.errors.length:0,f0=a?a.failed.length:0;
+ const ohne5xxKonsole=()=>{a.errors.splice(e0,Infinity,...a.errors.slice(e0).filter(e=>!istKonsole5xx(e)));};
+ const lauf=a?await szeneMitWiederholung({lauf:fn,fuenfxx:()=>a.failed.slice(f0),neuLaden:async()=>ohne5xxKonsole()}):await fn().then(()=>({fehler:null,wiederholt:0}),e=>({fehler:e,wiederholt:0}));
+ const hinweis=[];
+ if(a){
+  const funde=a.failed.slice(f0);
+  if(lauf.wiederholt)hinweis.push(lauf.wiederholt+'x wiederholt nach '+funde.filter(f=>/^50[234] /.test(f)).join(', '));
+  const rest=await ohneVorubergehende5xx({failed:funde,errs:a.errors.slice(e0),holen:async p=>(await a.context.request.get(new URL(site).origin+p)).status()});
+  a.errors.splice(e0,Infinity,...rest.errs);
+  if(rest.erholt.length)hinweis.push('vorübergehend '+rest.erholt.join(', ')+', beim Nachladen ok');
+  if(rest.failed.length)hinweis.push('Anfragen '+rest.failed.join(', '));
+  if(hinweis.length)console.log(name+': '+hinweis.join('; '));
+ }
+ results.push(lauf.fehler?{name,pass:false,error:lauf.fehler.message,...(hinweis.length?{hinweis}:{})}:{name,pass:true,...(hinweis.length?{hinweis}:{})});
+}
 try{
-if(site){const response=await fetch(site+'/technical/academy/content.json');assert(response.ok,'PUBLISHED_ACADEMY_NOT_READY');assert(JSON.stringify(await response.json())===JSON.stringify(content),'PUBLISHED_CONTENT_DIFFERS_FROM_REVIEWED_SOURCE');}
+if(site){const {response,versuche:c5xx}=await holeMitWiederholung(site+'/technical/academy/content.json');if(c5xx.length)console.log('vorübergehend '+c5xx.join(', ')+', beim Nachladen '+response.status);assert(response.ok,'PUBLISHED_ACADEMY_NOT_READY');assert(JSON.stringify(await response.json())===JSON.stringify(content),'PUBLISHED_CONTENT_DIFFERS_FROM_REVIEWED_SOURCE');}
 for(const width of [360,390,1280])for(const theme of ['light','dark']){
  const context=await createContext({viewport:{width,height:844},deviceScaleFactor:1,isMobile:width<500,hasTouch:width<500});
  await context.addInitScript(t=>localStorage.setItem('vu-discover-theme-v1',t),theme);
  const page=await context.newPage(),errors=[];page.on('pageerror',e=>{if(!viewTransitionHint(e.message))errors.push(e.message);});
  /* Chromium bricht View-Transitions bei Hash-Navigation ab und meldet das als Konsolenfehler oder als unbehandelte Ablehnung (pageerror); Browser-Hinweis, kein App-Fehler. Beide Kanaele gleich filtern. */
  page.on('console',m=>{if(m.type()==='error'&&!viewTransitionHint(m.text()))errors.push(m.text());});
+ const failed=[];if(site)page.on('response',r=>{if(r.status()>=400&&new URL(r.url()).origin===new URL(site).origin)failed.push(r.status()+' '+new URL(r.url()).pathname);});
+ aktiv={context,errors,failed};
  const prefix=width+'-'+theme;
  async function overflow(){assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'horizontal overflow');}
  await check(prefix+' central Academy single strategy entry',async()=>{
@@ -186,7 +208,7 @@ for(const width of [360,390,1280])for(const theme of ['light','dark']){
   assert(/^[1-9]\d* von 32/.test(progress)&&await page.locator('.tc-lp-d i.is-done').count()>=1,'Lernen shows completed lesson');
   journeys.push({width,theme,lesson:id,path:path.title,goal,matches,chart,progress,pass:true});
  });
- await context.close();
+ aktiv=null;await context.close();
 }
 if(!site)await check('central Academy registry failure and retry',async()=>{
  const context=await createContext(),page=await context.newPage(),errors=[];page.on('pageerror',e=>{if(!viewTransitionHint(e.message))errors.push(e.message);});

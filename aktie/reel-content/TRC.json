@@ -1,0 +1,50 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "TRC",
+  "stand": "2026-12-06",
+  "hook": "Eine Ranch in Kalifornien, größer als *Berlin*.",
+  "satz": "Ein Landbesitzer in Kalifornien mit rund 270.000 Acres, der dort Gewerbeparks vermietet, Pistazien anbaut und neue Wohnorte plant.",
+  "karte": "Land, Gewerbe und Farm",
+  "bausteine": [
+    { "icon": "building", "name": "Gewerbepark" },
+    { "icon": "leaf", "name": "Landwirtschaft" },
+    { "icon": "home", "name": "Wohnprojekte" }
+  ],
+  "segmente": {
+    "gj": 2025,
+    "einheit": "Mio. $",
+    "items": [
+      { "name": "Gewerbe/Industrie", "icon": "building", "umsatz": 15.0, "gewinn": 7.0, "text": "Gewerbepark Tejon Ranch Commerce Center und Landverkäufe. 15,0 Mio. $ Umsatz, 7,0 Mio. $ Ergebnis." },
+      { "name": "Landwirtschaft", "icon": "leaf", "umsatz": 18.7, "gewinn": -0.1, "text": "Anbau von Pistazien und anderen Kulturen. 18,7 Mio. $ Umsatz, 0,1 Mio. $ Verlust." },
+      { "name": "Bodenschätze", "icon": "drop", "umsatz": 9.6, "gewinn": 2.8, "text": "Lizenzeinnahmen aus Öl, Gas und Gestein sowie Wasser. 9,6 Mio. $ Umsatz, 2,8 Mio. $ Ergebnis." },
+      { "name": "Ranchbetrieb", "icon": "pin", "umsatz": 5.5, "gewinn": 0.2, "text": "Jagd, Weiderechte und weitere Nutzung des Landes. 5,5 Mio. $ Umsatz, 0,2 Mio. $ Ergebnis." },
+      { "name": "Mietwohnungen", "icon": "home", "umsatz": 0.7, "gewinn": -1.5, "text": "Wohnanlage Terra Vista in der Vermietungsphase. 0,7 Mio. $ Umsatz, 1,5 Mio. $ Verlust." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent der Gewerbeflächen im Industrieteil des Commerce Centers sind vermietet?",
+    "antwort": 100,
+    "einheit": "%",
+    "text": "Die 2,8 Mio. Quadratfuß Industrieflächen waren Ende 2025 zu 100 % vermietet."
+  },
+  "staerken": [
+    { "icon": "pin", "titel": "Riesiger Landbesitz", "kurz": "Rund 270.000 Acres.", "text": "Das Land umfasst rund 270.000 Acres, also etwa 1.100 Quadratkilometer. Dort liegen Gewerbepark, Farmen und geplante Wohnorte." },
+    { "icon": "building", "titel": "Voll vermietete Hallen", "kurz": "Industrie zu 100 % belegt.", "text": "Im Commerce Center sind die Industrieflächen voll und die Gewerbeflächen zu 98 % vermietet. Das bringt laufende Mieteinnahmen." },
+    { "icon": "loop", "titel": "Viele Einnahmequellen", "kurz": "Miete, Ernte, Lizenzen.", "text": "Gewerbe, Landwirtschaft, Bodenschätze und Ranchbetrieb tragen den Umsatz. Fällt eine Quelle schwach aus, gleichen andere teils aus." }
+  ],
+  "risiken": [
+    { "icon": "pct", "titel": "Kaum Gewinn", "kurz": "0,1 Mio. $ Überschuss 2025.", "text": "2025 blieben den Aktionären nur 0,1 Mio. $. Belastet haben unter anderem rund 3,4 Mio. $ Kosten für die Abwehr eines Aktionärsangriffs." },
+    { "icon": "scale", "titel": "Lange Genehmigungen", "kurz": "Wohnprojekte vor Gericht.", "text": "Große Wohnprojekte wie Centennial brauchen Genehmigungen und werden beklagt. Allein im vierten Quartal 2025 kostete der Rechtsstreit 1,1 Mio. $." },
+    { "icon": "leaf", "titel": "Wetter und Ernte", "kurz": "Pistazien schwanken stark.", "text": "Die Landwirtschaft hängt von Ernte, Wasser und Preisen ab. 2024 machte die Sparte 3,6 Mio. $ Verlust, 2025 stieg der Umsatz durch höhere Pistazienernten." }
+  ],
+  "quiz": {
+    "frage": "Welche Sparte brachte Tejon Ranch 2025 den meisten Umsatz?",
+    "optionen": ["Bodenschätze", "Landwirtschaft", "Gewerbe/Industrie"],
+    "richtig": 1,
+    "text": "Die Landwirtschaft brachte 18,7 Mio. $, Gewerbe/Industrie 15,0 Mio. $ und Bodenschätze 9,6 Mio. $."
+  },
+  "belege": [
+    { "titel": "Tejon Ranch: Ergebnisse viertes Quartal und Geschäftsjahr 2025 (Mitteilung, SEC)", "url": "https://sec.gov/Archives/edgar/data/96869/000119312526115207/d201546dex991.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Tejon Ranch Co.: Form 10-K für 2025 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/96869/000162828026019685/trc-20251231.htm", "abgerufen": "2026-12-06" }
+  ]
+}

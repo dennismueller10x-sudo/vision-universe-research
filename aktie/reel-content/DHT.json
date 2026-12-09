@@ -1,0 +1,39 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "DHT",
+  "stand": "2026-12-06",
+  "hook": "Eine Reederei mit genau einer Sorte Schiff: *Supertanker*.",
+  "satz": "DHT besitzt eine Flotte sehr großer Rohöltanker (VLCC) und vermietet sie für einzelne Fahrten oder über feste Charterverträge.",
+  "karte": "Reederei für Supertanker",
+  "bausteine": [
+    { "icon": "drop", "name": "Rohöltanker" },
+    { "icon": "globe", "name": "Spotmarkt" },
+    { "icon": "cal", "name": "Festcharter" }
+  ],
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent des normalen Gewinns will DHT laut eigener Regel ausschütten?",
+    "antwort": 100,
+    "einheit": "%",
+    "text": "DHT gibt als Regel an, 100 % des ordentlichen Nettogewinns auszuschütten."
+  },
+  "staerken": [
+    { "icon": "pct", "titel": "Hohe Marge", "kurz": "225 Mio. $ operativ bei 497 Mio. $.", "text": "2025 blieben von 497,2 Mio. $ Frachtumsatz 225,0 Mio. $ operativer Gewinn, auch dank 52,9 Mio. $ Gewinn aus Schiffsverkäufen." },
+    { "icon": "gear", "titel": "Klare Ausrichtung", "kurz": "22 VLCC, vier Neubauten.", "text": "Ende 2025 bestand die Flotte aus 22 Supertankern. Vier Neubauten aus Korea sind bestellt, der erste kam im Januar 2026." },
+    { "icon": "wallet", "titel": "Ausschüttungsregel", "kurz": "Gewinn geht an Aktionäre.", "text": "Die Kapitalregel sieht vor, 100 % des ordentlichen Nettogewinns auszuschütten. Die Nettoschulden lagen Ende 2025 bei 349,7 Mio. $." }
+  ],
+  "risiken": [
+    { "icon": "chart", "titel": "Schwankende Frachtraten", "kurz": "Spotpreise ändern sich schnell.", "text": "Rund 70 % des Umsatzes 2025 kamen aus Einzelfahrten zu Tagespreisen. Fallen die Raten, sinkt der Umsatz sofort." },
+    { "icon": "drop", "titel": "Abhängig vom Ölhandel", "kurz": "Nur ein Produkt: Rohöl.", "text": "Die Schiffe fahren Rohöl. Fördermengen, Sanktionen und Handelswege bestimmen, wie viele Tanker gebraucht werden." },
+    { "icon": "down", "titel": "Kleinere Flotte", "kurz": "Umsatz 2025 gesunken.", "text": "Der Frachtumsatz fiel von 567,8 auf 497,2 Mio. $, vor allem wegen weniger Schiffstagen nach Verkäufen und niedrigerer Tageserlöse." }
+  ],
+  "quiz": {
+    "frage": "Wie viele Supertanker (VLCC) hatte DHT Ende 2025?",
+    "optionen": ["8 Tanker", "22 Tanker", "65 Tanker"],
+    "richtig": 1,
+    "text": "Die Flotte umfasste 22 VLCC mit zusammen gut 6,8 Mio. Tonnen Tragfähigkeit."
+  },
+  "belege": [
+    { "titel": "DHT Holdings: Ergebnisse viertes Quartal 2025 (Form 6-K, Exhibit 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/1331284/000095015726000086/ex99-1.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Baird Maritime: DHT Holdings reports surge in Q4 and full year 2025 profits", "url": "https://www.bairdmaritime.com/shipping/tankers/dht-holdings-reports-surge-in-q4-and-full-year-2025-profits", "abgerufen": "2026-12-06" }
+  ]
+}

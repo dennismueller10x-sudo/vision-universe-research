@@ -1,0 +1,48 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "TSLX",
+  "stand": "2026-12-06",
+  "hook": "Ein Kreditgeber für Firmen, ganz ohne *Bankschalter*.",
+  "satz": "Sixth Street Specialty Lending leiht mittelgroßen US-Firmen Geld und schüttet regelmäßig Dividenden an seine Aktionäre aus.",
+  "karte": "Firmenkredite als börsennotierter Fonds",
+  "bausteine": [
+    { "icon": "bank", "name": "Firmenkredite" },
+    { "icon": "pct", "name": "Zinsen" },
+    { "icon": "coin", "name": "Ausschüttung" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Zinsen", "icon": "pct", "anteil": 89, "text": "Laufende Zinsen aus den vergebenen Krediten: 400,8 Mio. $." },
+      { "name": "Zinsen als Aufschlag", "icon": "clock", "anteil": 6, "text": "Zinsen, die nicht bar gezahlt, sondern auf den Kredit geschlagen werden: 25,6 Mio. $." },
+      { "name": "Gebühren & Sonstiges", "icon": "dots", "anteil": 5, "text": "Gebühren und sonstige Erträge: 20,3 Mio. $." },
+      { "name": "Dividenden", "icon": "coin", "anteil": 1, "text": "Ausschüttungen aus Beteiligungen: 2,3 Mio. $." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Welcher Anteil des Portfolios sind erstrangige Kredite, die im Ernstfall zuerst bedient werden?",
+    "antwort": 89,
+    "einheit": "%",
+    "text": "Ende 2025 waren 89,2 % des Portfolios (zum Marktwert) erstrangig besicherte Kredite."
+  },
+  "staerken": [
+    { "icon": "shield", "titel": "Erstrangige Kredite", "kurz": "89,2 % stehen vorn in der Reihe.", "text": "Fast alle Kredite sind erstrangig. Geht ein Schuldner pleite, werden diese Gläubiger vor anderen bedient." },
+    { "icon": "pct", "titel": "Hohe Eigenkapitalrendite", "kurz": "13,1 % auf Basis der Zinserträge.", "text": "2025 erzielte die Gesellschaft 13,1 % Rendite auf das Eigenkapital aus den Netto-Zinserträgen, 10,6 % auf Basis des Gesamtergebnisses." },
+    { "icon": "users", "titel": "Große Fondsgruppe dahinter", "kurz": "Sixth Street verwaltet über 125 Mrd. $.", "text": "Verwaltet wird der Fonds von einer Tochter von Sixth Street, einer Investmentfirma mit über 300 Investmentprofis." }
+  ],
+  "risiken": [
+    { "icon": "down", "titel": "Kreditausfälle", "kurz": "0,6 % ohne laufende Zinsen.", "text": "Ende 2025 zahlten Kredite im Wert von 0,6 % des Portfolios keine Zinsen mehr. In einer Rezession könnte dieser Anteil steigen." },
+    { "icon": "scale", "titel": "Arbeitet mit Schulden", "kurz": "1,10 $ Schulden je 1 $ Eigenkapital.", "text": "Der Fonds leiht sich selbst Geld, um mehr Kredite zu vergeben. Das verstärkt Gewinne wie Verluste." },
+    { "icon": "pct", "titel": "Abhängig vom Zinsniveau", "kurz": "Sinkende Zinsen, sinkende Erträge.", "text": "Sinken die Marktzinsen, bringen variabel verzinste Kredite weniger ein. 2025 lag der Nettoinventarwert je Aktie mit 16,98 $ unter dem Vorjahr." }
+  ],
+  "quiz": {
+    "frage": "Woher kam 2025 der Großteil der Erträge?",
+    "optionen": ["Aktienkursgewinne", "Zinsen aus Krediten", "Mieten"],
+    "richtig": 1,
+    "text": "Von 449,1 Mio. $ Erträgen waren rund 89 % laufende Kreditzinsen."
+  },
+  "belege": [
+    { "titel": "Sixth Street Specialty Lending: Ergebnisse Gesamtjahr und viertes Quartal 2025 (8-K, Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/1508655/000119312526048683/tslx-ex99_1.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Sixth Street Specialty Lending Reports Full Year and Fourth Quarter 2025 Earnings Results (Business Wire)", "url": "https://www.businesswire.com/news/home/20260212263909/en/", "abgerufen": "2026-12-06" }
+  ]
+}

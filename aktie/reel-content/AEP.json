@@ -1,0 +1,49 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "AEP",
+  "stand": "2026-12-06",
+  "hook": "Dieser Versorger besitzt das größte *Stromnetz* der USA.",
+  "satz": "Ein Stromversorger aus Ohio, der in elf US-Bundesstaaten rund 5,6 Millionen Kunden beliefert und das größte Übertragungsnetz des Landes betreibt.",
+  "karte": "Strom und Netze in elf Staaten",
+  "bausteine": [
+    { "icon": "antenna", "name": "Leitungen" },
+    { "icon": "factory", "name": "Kraftwerke" },
+    { "icon": "home", "name": "Stromkunden" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Haushalte", "icon": "home", "anteil": 35, "text": "Privatkunden zahlen ihre Stromrechnung: 7,75 Mrd. $ von 21,88 Mrd. $ Umsatz." },
+      { "name": "Gewerbe", "icon": "store", "anteil": 21, "text": "Geschäfte, Büros und Rechenzentren im Gewerbetarif: 4,69 Mrd. $." },
+      { "name": "Industrie", "icon": "factory", "anteil": 15, "text": "Fabriken und andere Großabnehmer: 3,25 Mrd. $." },
+      { "name": "Netz, Großhandel, Rest", "icon": "antenna", "anteil": 28, "text": "Entgelte für die Nutzung der Leitungen, Stromverkauf an andere Versorger und übrige Erlöse." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel vom bereinigten Gewinn brachte 2025 die Sparte, die nur Fernleitungen betreibt?",
+    "antwort": 25,
+    "einheit": "%",
+    "text": "AEP Transmission Holdco kam auf 807 Mio. $ von 3,19 Mrd. $ bereinigtem Gewinn, also rund 25 %."
+  },
+  "staerken": [
+    { "icon": "antenna", "titel": "Größtes Übertragungsnetz", "kurz": "Rund 40.000 Meilen Fernleitungen.", "text": "Nach eigenen Angaben betreibt AEP das größte Übertragungsnetz der USA mit rund 40.000 Meilen Leitungen. Neue Großabnehmer brauchen einen Anschluss an genau diese Leitungen." },
+    { "icon": "building", "titel": "Nachfrage durch Rechenzentren", "kurz": "56 Gigawatt neue Last unter Vertrag.", "text": "Anfang 2026 meldete AEP unterschriebene Vereinbarungen über 56 Gigawatt zusätzliche Last bis 2030, vor allem von Rechenzentren. Im Oktober 2025 waren es noch 28 Gigawatt." },
+    { "icon": "lock", "titel": "Reguliertes Gebietsmonopol", "kurz": "Tarife genehmigt die Aufsicht.", "text": "In ihren Gebieten haben die Versorger von AEP keinen direkten Wettbewerber. Die Aufsichtsbehörden genehmigen die Tarife und damit die Rendite auf das eingesetzte Kapital." }
+  ],
+  "risiken": [
+    { "icon": "gear", "titel": "Sehr hohe Investitionen", "kurz": "72 Mrd. $ in fünf Jahren geplant.", "text": "Von 2026 bis 2030 plant AEP 72 Mrd. $ für Leitungen und Kraftwerke. Das Geld muss über Schulden und neue Aktien beschafft werden, und die Aufsicht muss die Kosten in den Tarifen anerkennen." },
+    { "icon": "scale", "titel": "Abhängig von der Aufsicht", "kurz": "Elf Staaten, viele Tarifverfahren.", "text": "Höhere Tarife müssen in jedem Bundesstaat beantragt werden. Genehmigt eine Behörde weniger oder später als beantragt, sinkt der Gewinn. Steigende Rechnungen erhöhen den politischen Druck." },
+    { "icon": "clock", "titel": "Großkunden müssen auch kommen", "kurz": "Verträge sind noch kein Verbrauch.", "text": "Ein großer Teil der neuen Last stammt von wenigen Rechenzentrums-Betreibern. Werden Projekte verschoben oder gestrichen, fehlen Einnahmen, mit denen der Netzausbau geplant wurde." }
+  ],
+  "quiz": {
+    "frage": "Welche Kundengruppe bringt AEP den meisten Umsatz?",
+    "optionen": ["Industrie", "Haushalte", "Gewerbe"],
+    "richtig": 1,
+    "text": "Haushalte zahlten 2025 rund 7,75 Mrd. $, das sind etwa 35 % vom Umsatz."
+  },
+  "belege": [
+    { "titel": "AEP: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Mitteilung vom 12.02.2026)", "url": "https://www.aep.com/news/stories/view/10752/", "abgerufen": "2026-12-06" },
+    { "titel": "AEP: Form 10-K 2025, Umsatz nach Sparten und Kundengruppen (SEC, XBRL-Tabelle)", "url": "https://www.sec.gov/Archives/edgar/data/4904/000000490426000013/R74.htm", "abgerufen": "2026-12-06" },
+    { "titel": "AEP: Ergebnisbericht viertes Quartal 2025 (PDF)", "url": "https://docs.aep.com/docs/newsroom/resources/earnings/2026-02/4thqtr25earnings.pdf", "abgerufen": "2026-12-06" }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "CHPT",
+  "stand": "2026-12-06",
+  "hook": "Ein Ladenetz, dem die Ladesäulen fast nie *selbst* gehören.",
+  "satz": "ChargePoint verkauft Ladesäulen für Elektroautos an Firmen, Städte und Flottenbetreiber und vernetzt sie mit eigener Software gegen Abo-Gebühr.",
+  "karte": "Ladesäulen plus Abo-Software",
+  "bausteine": [
+    { "icon": "bolt", "name": "Ladesäulen" },
+    { "icon": "cloud", "name": "Software-Abo" },
+    { "icon": "car", "name": "Fahrer-App" }
+  ],
+  "geldquellen": {
+    "gj": 2026,
+    "items": [
+      { "name": "Ladesysteme", "icon": "bolt", "anteil": 53, "text": "Verkauf vernetzter Ladesäulen für Zuhause, Firmen und Flotten: 216,5 Mio. $." },
+      { "name": "Abos", "icon": "loop", "anteil": 39, "text": "Software zur Steuerung der Säulen, Wartungsverträge und Laden als Dienst: 162,4 Mio. $." },
+      { "name": "Sonstiges", "icon": "dots", "anteil": 8, "text": "Ladegebühren an eigenen Standorten, Zahlungsgebühren und Beratung: 32,3 Mio. $." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Abos bringen 39 % vom Umsatz. Wie viel vom Rohertrag?",
+    "antwort": 80,
+    "einheit": "%",
+    "text": "100,5 von 125,6 Mio. $ Rohertrag kamen im Geschäftsjahr bis Januar 2026 aus den Abos. Die Säulen selbst brachten nur 16,8 Mio. $."
+  },
+  "staerken": [
+    { "icon": "pin", "titel": "Großes Netz", "kurz": "Über 1 Mio. Ladepunkte erreichbar.", "text": "Fahrer erreichen über die App mehr als 1 Million Ladepunkte, eigene öffentliche Säulen und solche von Roaming-Partnern zusammengerechnet." },
+    { "icon": "loop", "titel": "Wachsende Abos", "kurz": "Abo-Umsatz plus 12,5 %.", "text": "Der Abo-Umsatz stieg im Geschäftsjahr bis Januar 2026 von 144,3 auf 162,4 Mio. $, weil mehr vernetzte Säulen Software und Wartung gebucht haben." },
+    { "icon": "wallet", "titel": "Wenig eigenes Kapital", "kurz": "Säulen gehören meist den Kunden.", "text": "Laut Jahresbericht besitzt und betreibt ChargePoint nur selten eigene Ladeinfrastruktur. Das Geld fließt eher in Entwicklung als in Standorte." }
+  ],
+  "risiken": [
+    { "icon": "down", "titel": "Anhaltende Verluste", "kurz": "Rund 220 Mio. $ Nettoverlust.", "text": "Im Geschäftsjahr bis Januar 2026 stand ein Nettoverlust von 220,2 Mio. $. Das Unternehmen erwartet laut Bericht vorerst weitere Verluste." },
+    { "icon": "car", "titel": "Abhängig vom E-Auto-Markt", "kurz": "Weniger Säulen verkauft.", "text": "Der Umsatz mit Ladesystemen fiel von 234,8 auf 216,5 Mio. $. Die Nachfrage hängt davon ab, wie schnell E-Autos in den USA und Europa verbreitet werden." },
+    { "icon": "users", "titel": "Starker Wettbewerb", "kurz": "Hardware und Software getrennt.", "text": "Große Kunden beziehen Säulen und Steuerungssoftware teils von verschiedenen Anbietern. Das kann das Komplettangebot von ChargePoint schwächen." }
+  ],
+  "quiz": {
+    "frage": "Wie hoch war der Rohertrag aus dem Verkauf der Ladesäulen?",
+    "optionen": ["16,8 Mio. $", "100,5 Mio. $", "216,5 Mio. $"],
+    "richtig": 0,
+    "text": "216,5 Mio. $ Umsatz mit Ladesystemen standen 199,7 Mio. $ Kosten gegenüber. Übrig blieben 16,8 Mio. $."
+  },
+  "belege": [
+    { "titel": "ChargePoint: Jahresbericht Geschäftsjahr bis 31.01.2026 (Form 10-K)", "url": "https://www.sec.gov/Archives/edgar/data/1777393/000177739326000013/chpt-20260131.htm", "abgerufen": "2026-12-06" },
+    { "titel": "SEC EDGAR: ChargePoint, Einreichung Form 10-K für das Geschäftsjahr 2026", "url": "https://www.sec.gov/Archives/edgar/data/1777393/000177739326000013/0001777393-26-000013-index.htm", "abgerufen": "2026-12-06" }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "NRP",
+  "stand": "2026-12-06",
+  "hook": "Gräbt selbst keine Kohle und verdient trotzdem an *jeder* Tonne.",
+  "satz": "Eine US-Kommanditgesellschaft, die Bodenrechte besitzt und Lizenzgebühren kassiert, wenn andere dort Kohle und Rohstoffe fördern.",
+  "karte": "Eigentümer von Bodenschätzen",
+  "bausteine": [
+    { "icon": "key", "name": "Bodenrechte" },
+    { "icon": "coin", "name": "Lizenzgebühren" },
+    { "icon": "factory", "name": "Soda" }
+  ],
+  "geldquellen": {
+    "gj": 2024,
+    "items": [
+      { "name": "Kohle-Lizenzgebühren", "icon": "factory", "anteil": 59, "text": "159,0 Mio. $ von Bergbaufirmen, die Kohle auf NRP-Flächen fördern." },
+      { "name": "Andere Bodenrechte", "icon": "key", "anteil": 28, "text": "75,1 Mio. $ aus weiteren Rohstoffrechten, davon 15,7 Mio. $ aus Rechten für klimaneutrale Nutzungen." },
+      { "name": "Soda-Beteiligung", "icon": "drop", "anteil": 7, "text": "18,1 Mio. $ Gewinnanteil an Sisecam Wyoming, einem Hersteller von Soda (Natriumcarbonat)." },
+      { "name": "Transport, Verarbeitung", "icon": "truck", "anteil": 4, "text": "10,9 Mio. $ Gebühren für Anlagen zum Verladen und Aufbereiten." },
+      { "name": "Verkaufsgewinne", "icon": "dots", "anteil": 2, "text": "4,8 Mio. $ Gewinne aus dem Verkauf von Anlagen und Flächen." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent der Erlöse 2024 stammten aus Kohle-Lizenzgebühren?",
+    "antwort": 59,
+    "einheit": "%",
+    "text": "159,0 von 268,0 Mio. $ Erlösen und sonstigen Erträgen kamen 2024 aus Kohle-Lizenzgebühren."
+  },
+  "staerken": [
+    { "icon": "pct", "titel": "Sehr hohe Marge", "kurz": "Kaum eigene Förderkosten.", "text": "Die Sparte Bodenrechte erzielte 2024 aus 249,9 Mio. $ Erlösen 206,4 Mio. $ Nettogewinn, weil andere die Förderung bezahlen." },
+    { "icon": "down", "titel": "Schulden stark gesenkt", "kurz": "181 Mio. $ 2024 getilgt.", "text": "Ende 2024 blieben nur rund 142 Mio. $ Finanzschulden. Der freie Cashflow lag 2024 bei 251,2 Mio. $." },
+    { "icon": "coin", "titel": "Ausschüttungen", "kurz": "Sonderzahlung 1,21 $ je Anteil.", "text": "Neben der regulären Ausschüttung kündigte NRP im Februar 2025 eine Sonderausschüttung von 1,21 $ je Anteil an." }
+  ],
+  "risiken": [
+    { "icon": "factory", "titel": "Abhängig von Kohle", "kurz": "59 % der Erlöse aus Kohle.", "text": "Sinkt die Nachfrage nach Kohle für Stahl oder Strom, fördern die Bergbaufirmen weniger und die Lizenzgebühren sinken." },
+    { "icon": "down", "titel": "Schwache Sodapreise", "kurz": "Neue Kapazität drückt Preise.", "text": "Der Soda-Gewinn fiel 2024 um 55,2 Mio. $. Laut NRP bleiben die Preise wegen neuer weltweiter Kapazität auf absehbare Zeit niedrig." },
+    { "icon": "users", "titel": "Abhängig von Pächtern", "kurz": "Andere entscheiden über Förderung.", "text": "NRP fördert nicht selbst. Wie viel abgebaut wird und ob Pächter zahlen können, liegt bei den Bergbaufirmen." }
+  ],
+  "quiz": {
+    "frage": "Wie verdient NRP vor allem Geld?",
+    "optionen": ["Eigene Kohleminen", "Lizenzgebühren", "Stromverkauf"],
+    "richtig": 1,
+    "text": "NRP besitzt Bodenrechte und erhält Gebühren je geförderter Tonne. Gefördert wird von anderen Firmen."
+  },
+  "belege": [
+    { "titel": "SEC: NRP, Form 8-K, Anlage 99.1, Ergebnisse viertes Quartal und Gesamtjahr 2024", "url": "https://www.sec.gov/Archives/edgar/data/1171486/000143774925005572/ex_728401.htm", "abgerufen": "2026-12-06" },
+    { "titel": "SEC: Natural Resource Partners, Form 10-K 2024", "url": "https://www.sec.gov/Archives/edgar/data/1171486/000143774925005715/nrp20241231_10k.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Business Wire: NRP Reports Fourth Quarter and Full Year 2024 Results", "url": "https://www.businesswire.com/news/home/20250228233398/en/Natural-Resource-Partners-L.P.-Reports-Fourth-Quarter-and-Full-Year-2024-Results-and-Announces-Special-Distribution-of-1.21-per-Common-Unit", "abgerufen": "2026-12-06" }
+  ]
+}

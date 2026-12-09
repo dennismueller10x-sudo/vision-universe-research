@@ -1,0 +1,48 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "RNGR",
+  "stand": "2026-12-06",
+  "hook": "Der Kundendienst für *Ölquellen*.",
+  "satz": "Ein US-Dienstleister, der mit mobilen Service-Bohrtürmen und Wireline-Trucks Öl- und Gasquellen fertigstellt, wartet und am Ende verschließt.",
+  "karte": "Service für Öl- und Gasquellen",
+  "bausteine": [
+    { "icon": "gear", "name": "Service-Rigs" },
+    { "icon": "truck", "name": "Wireline" },
+    { "icon": "drop", "name": "Zusatzdienste" }
+  ],
+  "segmente": {
+    "gj": 2025,
+    "einheit": "Mio. $",
+    "items": [
+      { "name": "Service-Rigs", "icon": "gear", "umsatz": 347.0, "gewinn": 46.0, "text": "Mobile Bohrtürme für Fertigstellung und Wartung von Quellen. 347,0 Mio. $ Umsatz, 46,0 Mio. $ Sparten-Ergebnis." },
+      { "name": "Wireline", "icon": "truck", "umsatz": 68.9, "gewinn": -13.9, "text": "Messen und Perforieren per Kabel im Bohrloch. 68,9 Mio. $ Umsatz, 13,9 Mio. $ Verlust." },
+      { "name": "Zusatzdienste", "icon": "drop", "umsatz": 131.0, "gewinn": 14.1, "text": "Mietgeräte, Stilllegung alter Quellen, Transport, Gasaufbereitung. 131,0 Mio. $ Umsatz, 14,1 Mio. $ Ergebnis." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent vom Umsatz kamen 2025 von den fünf größten Kunden?",
+    "antwort": 73,
+    "einheit": "%",
+    "text": "73 % vom Umsatz kamen von nur fünf Kunden, der größte allein brachte rund 30 %."
+  },
+  "staerken": [
+    { "icon": "gear", "titel": "Große Rig-Flotte", "kurz": "431 Service-Rigs im Bestand.", "text": "Ende 2025 zählte Ranger 431 Service-Rigs, einschließlich zum Verkauf stehender und ausgemusterter Anlagen. Sie arbeiten in den meisten großen US-Fördergebieten." },
+    { "icon": "loop", "titel": "Ganzes Leben einer Quelle", "kurz": "Vom Start bis zur Stilllegung.", "text": "Ranger arbeitet an Quellen von der Fertigstellung über die laufende Wartung bis zum Verschließen. Wartung fällt an, solange eine Quelle fördert." },
+    { "icon": "pin", "titel": "Zukauf im Perm-Becken", "kurz": "American Well Services gekauft.", "text": "Mit dem Kauf von American Well Services kamen weitere Rigs im Perm-Becken dazu. Das brachte 2025 zusätzlich 17,1 Mio. $ Umsatz." }
+  ],
+  "risiken": [
+    { "icon": "drop", "titel": "Abhängig vom Ölpreis", "kurz": "Förderer sparen in Flauten.", "text": "Fallen Öl- und Gaspreise, kürzen die Förderfirmen ihre Ausgaben. Dann brauchen sie weniger Service, und der Druck auf die Preise steigt." },
+    { "icon": "users", "titel": "Wenige große Kunden", "kurz": "Ein Kunde bringt rund 30 %.", "text": "2025 brachten drei Kunden rund 30 %, 18 % und 11 % vom Umsatz. Fällt einer weg, fehlt ein großer Teil des Geschäfts." },
+    { "icon": "down", "titel": "Preisdruck bei Wireline", "kurz": "Umsatz der Sparte −37 %.", "text": "Der Wireline-Umsatz fiel 2025 von 110,2 auf 68,9 Mio. $, weil mehr Wettbewerb durch Fracking-Dienstleister die Preise drückte." }
+  ],
+  "quiz": {
+    "frage": "Welche Sparte schrieb 2025 rote Zahlen?",
+    "optionen": ["Service-Rigs", "Wireline", "Zusatzdienste"],
+    "richtig": 1,
+    "text": "Wireline kam auf 13,9 Mio. $ Verlust. Die Service-Rigs brachten mit 46,0 Mio. $ das meiste Ergebnis."
+  },
+  "belege": [
+    { "titel": "Ranger Energy Services: Jahresbericht 2025 (Form 10-K, Sparten und Kunden)", "url": "https://www.sec.gov/Archives/edgar/data/1699039/000162828026015248/rngr-20251231.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Ranger Energy Services: Mitteilung zum Jahresergebnis 2025 (Form 8-K, 05.03.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1699039/000162828026014991/rng-20260305.htm", "abgerufen": "2026-12-06" }
+  ]
+}

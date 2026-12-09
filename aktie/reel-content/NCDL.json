@@ -1,0 +1,47 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "NCDL",
+  "stand": "2026-12-06",
+  "hook": "Leiht Geld an Firmen, die *Finanzinvestoren* gehören.",
+  "satz": "Eine US-Kreditgesellschaft, die mittelgroßen Firmen im Besitz von Private-Equity-Fonds vor allem erstrangig besicherte Kredite gibt.",
+  "karte": "Kredite für den Mittelstand",
+  "bausteine": [
+    { "icon": "bank", "name": "Kredite" },
+    { "icon": "shield", "name": "Sicherheiten" },
+    { "icon": "coin", "name": "Ausschüttung" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Zinsen", "icon": "pct", "anteil": 94, "text": "Laufende Zinsen aus Krediten an rund 227 Firmen. 195,9 Mio. $." },
+      { "name": "Zinsen in Sachform", "icon": "loop", "anteil": 5, "text": "Zinsen, die nicht bar gezahlt, sondern dem Kredit zugeschlagen werden. 9,9 Mio. $." },
+      { "name": "Dividenden, Sonstiges", "icon": "dots", "anteil": 1, "text": "Dividenden aus Anteilen und sonstige Erträge. 2,1 Mio. $." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent der Erträge gingen 2025 als Zinsen an die eigenen Geldgeber?",
+    "antwort": 37,
+    "einheit": "%",
+    "text": "77,9 von 207,9 Mio. $ Erträgen flossen 2025 in Zinsen und Finanzierungskosten der eigenen Schulden."
+  },
+  "staerken": [
+    { "icon": "shield", "titel": "Erstrangig besichert", "kurz": "89,5 % erstrangige Kredite.", "text": "Ende 2025 bestand das Portfolio zu 89,5 % aus erstrangig besicherten Krediten, die bei einer Pleite zuerst bedient werden." },
+    { "icon": "globe", "titel": "Breit gestreut", "kurz": "227 Firmen in 26 Branchen.", "text": "Das Portfolio von 2,0 Mrd. $ verteilt sich auf 227 Firmen in 26 Branchen. Ein einzelner Ausfall wiegt deshalb wenig." },
+    { "icon": "users", "titel": "Großer Verwalter", "kurz": "Teil von Nuveen und TIAA.", "text": "Verwaltet wird NCDL von Churchill, einer Tochter von TIAA. Deren Sparte Nuveen zählt zu den größten Vermögensverwaltern der Welt." }
+  ],
+  "risiken": [
+    { "icon": "down", "titel": "Sinkende Zinsen", "kurz": "Rendite fiel von 10,33 auf 9,48 %.", "text": "Niedrigere Leitzinsen und engere Aufschläge drückten die Erträge 2025 von 224,0 auf 207,9 Mio. $. Die Ausschüttung wurde gesenkt." },
+    { "icon": "health", "titel": "Kreditausfälle", "kurz": "Vier Firmen zahlen nicht.", "text": "Ende 2025 waren Kredite an vier Firmen notleidend, 0,5 % des Marktwerts und 1,2 % der Anschaffungskosten." },
+    { "icon": "dollar", "titel": "Höhere Gebühren", "kurz": "Verwaltungsgebühr stieg auf 1,00 %.", "text": "Seit März 2025 gilt eine höhere Verwaltungsgebühr, und der Verzicht auf Erfolgsgebühren lief aus. Die Kosten stiegen auf 114,3 Mio. $." }
+  ],
+  "quiz": {
+    "frage": "Wem gehören die Firmen, an die NCDL vor allem Geld verleiht?",
+    "optionen": ["Dem Staat", "Private-Equity-Fonds", "Ihren Gründern"],
+    "richtig": 1,
+    "text": "NCDL leiht vor allem an mittelgroße US-Firmen im Besitz von Private-Equity-Fonds."
+  },
+  "belege": [
+    { "titel": "Nuveen Churchill Direct Lending: Ergebnisse viertes Quartal und Gesamtjahr 2025 (8-K, Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/1737924/000173792426000016/ncdl4q25earningspressrelea.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Business Wire: Nuveen Churchill Direct Lending Corp. Announces Fourth Quarter 2025 Results", "url": "https://www.businesswire.com/news/home/20260226756020/en/Nuveen-Churchill-Direct-Lending-Corp.-Announces-Fourth-Quarter-2025-Results", "abgerufen": "2026-12-06" }
+  ]
+}

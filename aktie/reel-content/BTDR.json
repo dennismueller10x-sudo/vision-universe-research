@@ -1,0 +1,49 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "BTDR",
+  "stand": "2026-12-06",
+  "hook": "Ein Bitcoin-Miner, der seine Mining-*Chips* selbst entwickelt.",
+  "satz": "Betreibt große Rechenzentren in den USA, Norwegen und Bhutan, schürft dort Bitcoin und vermietet Platz und Rechenleistung an andere Miner.",
+  "karte": "Bitcoin-Miner mit eigenen Chips",
+  "bausteine": [
+    { "icon": "coin", "name": "Mining" },
+    { "icon": "building", "name": "Rechenzentren" },
+    { "icon": "chip", "name": "Eigene Chips" }
+  ],
+  "geldquellen": {
+    "gj": 2024,
+    "items": [
+      { "name": "Eigenes Mining", "icon": "coin", "anteil": 47, "text": "Bitdeer schürft mit eigenen Maschinen Bitcoin. 163,1 Mio. $ Umsatz." },
+      { "name": "Allgemeines Hosting", "icon": "building", "anteil": 19, "text": "Andere Miner stellen ihre Geräte in Bitdeer-Zentren und zahlen für Platz und Strom. 67,6 Mio. $." },
+      { "name": "Mitglieds-Hosting", "icon": "users", "anteil": 18, "text": "Zweites Hosting-Modell für Kunden-Maschinen, abgerechnet als Mitgliedschaft. 64,0 Mio. $." },
+      { "name": "Cloud-Rechenleistung", "icon": "cloud", "anteil": 11, "text": "Kunden mieten Mining-Rechenleistung samt Strom, ohne eigene Geräte. 39,8 Mio. $." },
+      { "name": "Sonstiges", "icon": "dots", "anteil": 4, "text": "Technik-Dienste, Reparaturen, Mieten, Zubehör, Maschinenverkauf und erste KI-Cloud-Dienste." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Von 100 $ Umsatz: Wie viel blieb 2024 nach den direkten Kosten übrig?",
+    "antwort": 19,
+    "einheit": "$",
+    "text": "66,4 Mio. $ Bruttogewinn bei 349,8 Mio. $ Umsatz: rund 19 $ je 100 $ Umsatz."
+  },
+  "staerken": [
+    { "icon": "chip", "titel": "Eigene Mining-Chips", "kurz": "SEALMINER aus eigener Entwicklung.", "text": "Bitdeer entwickelt eigene ASIC-Chips und Mining-Maschinen (SEALMINER). Sie laufen im eigenen Mining, ein Teil ist für den Verkauf an Kunden bestimmt." },
+    { "icon": "bolt", "titel": "Große Stromkapazität", "kurz": "Allein Texas: 563 MW in Betrieb.", "text": "Der Standort Rockdale (Texas) hatte Ende März 2025 563 MW in Betrieb. Dazu kommen Zentren in Norwegen, Tennessee, Washington und Bhutan." },
+    { "icon": "globe", "titel": "Kunden weltweit", "kurz": "Nutzer in rund 100 Ländern.", "text": "Neben dem eigenen Mining bedient Bitdeer mit Hosting und gemieteter Rechenleistung Kunden in rund 100 Ländern und Regionen." }
+  ],
+  "risiken": [
+    { "icon": "coin", "titel": "Bitcoin-Preis", "kurz": "Ertrag schwankt mit dem Bitcoin.", "text": "Fällt der Bitcoin-Preis, sinken Mining-Erträge und die Nachfrage nach Mining-Maschinen. Einige Käufer baten wegen gefallener Preise schon um Zahlungsaufschub." },
+    { "icon": "cal", "titel": "Halving", "kurz": "Belohnung halbiert sich alle 4 Jahre.", "text": "Im April 2024 halbierte sich die Bitcoin-Belohnung je Block. Zusammen mit mehr Rechenleistung im Netz drückte das die Mining-Erträge." },
+    { "icon": "down", "titel": "Hoher Verlust 2024", "kurz": "Netto minus 599,2 Mio. $.", "text": "2024 stand ein Nettoverlust von 599,2 Mio. $. Allein im 4. Quartal fielen 469,5 Mio. $ nicht zahlungswirksame Verluste auf Derivate an." }
+  ],
+  "quiz": {
+    "frage": "Woher kam 2024 der größte Teil des Umsatzes?",
+    "optionen": ["Eigenes Mining", "Verkauf von Maschinen", "Cloud-Rechenleistung"],
+    "richtig": 0,
+    "text": "47 % kamen 2024 aus eigenem Mining. Der Verkauf von Mining-Maschinen brachte erst 0,6 Mio. $."
+  },
+  "belege": [
+    { "titel": "Bitdeer: Jahresbericht 2024 (SEC, Form 20-F, Umsatz nach Arten, Rechenzentren, Risiken)", "url": "https://www.sec.gov/Archives/edgar/data/1899123/000114036125014766/ef20038928_20f.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Bitdeer: Ergebnisse viertes Quartal und Gesamtjahr 2024 (Pressemitteilung)", "url": "https://www.stocktitan.net/news/BTDR/bitdeer-reports-unaudited-financial-results-for-the-fourth-quarter-dycgjrs21gi1.html", "abgerufen": "2026-12-06" }
+  ]
+}

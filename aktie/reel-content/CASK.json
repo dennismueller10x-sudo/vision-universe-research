@@ -1,0 +1,48 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "CASK",
+  "stand": "2026-12-06",
+  "hook": "Brennt Whiskey für *fremde* Marken und füllt eigenen Bourbon ab.",
+  "satz": "Die frühere MGP Ingredients (seit November 2026 Sempreon) brennt Whiskey für andere Marken, verkauft eigene Spirituosen und stellt Weizenzutaten her.",
+  "karte": "Brennerei mit eigenen Marken",
+  "bausteine": [
+    { "icon": "drop", "name": "Eigene Marken" },
+    { "icon": "factory", "name": "Brennerei" },
+    { "icon": "food", "name": "Weizenzutaten" }
+  ],
+  "segmente": {
+    "gj": 2025,
+    "einheit": "Mio. $",
+    "items": [
+      { "name": "Markenspirituosen", "icon": "drop", "umsatz": 232.9, "gewinn": -127.7, "text": "Bourbon wie Penelope, Rebel und Yellowstone. Verlust wegen 152,6 Mio. $ Abschreibung auf Firmenwert und Marken." },
+      { "name": "Destillation", "icon": "factory", "umsatz": 181.4, "gewinn": 65.1, "text": "Whiskey-Destillat für andere Marken, Lagerung von Fässern, Neutralalkohol. 181,4 Mio. $ Umsatz." },
+      { "name": "Weizenzutaten", "icon": "food", "umsatz": 122.0, "gewinn": 10.5, "text": "Weizenstärke und Weizenprotein für Bäckereien und Lebensmittelhersteller. 122,0 Mio. $ Umsatz." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Um wie viel Prozent sank 2025 der Umsatz mit Whiskey-Destillat für andere Marken?",
+    "antwort": 52,
+    "einheit": "%",
+    "text": "128,5 statt 265,9 Mio. $: minus 52 %. Laut Bericht lagern in der Branche zu viele Whiskey-Fässer."
+  },
+  "staerken": [
+    { "icon": "factory", "titel": "Große eigene Brennereien", "kurz": "Lawrenceburg und Bardstown.", "text": "Die Brennereien in Indiana und Kentucky liefern Bourbon und Rye für eigene Marken und für Kunden. Fässer reifen dort meist zwei bis sechs Jahre." },
+    { "icon": "star", "titel": "Teure Marken wachsen", "kurz": "Premium-Umsatz plus 5 %.", "text": "Die teuersten Marken brachten 2025 116,7 Mio. $, 5 % mehr als im Vorjahr, vor allem dank Penelope Bourbon." },
+    { "icon": "pct", "titel": "Hohe Marge bei Marken", "kurz": "Fast die Hälfte bleibt als Rohertrag.", "text": "Bei den Markenspirituosen lag die Bruttomarge 2025 bei 49,5 %. Das ist mehr als in den anderen beiden Sparten." }
+  ],
+  "risiken": [
+    { "icon": "down", "titel": "Volle Whiskey-Lager", "kurz": "Kunden bestellen weniger Destillat.", "text": "Die Destillations-Sparte verlor 2025 45 % Umsatz, weil die Branche hohe Fass-Bestände hat. Wie lange das dauert, ist offen." },
+    { "icon": "chart", "titel": "Abschreibungen", "kurz": "Zwei Jahre mit hohen Abschreibungen.", "text": "Auf die Marken-Sparte wurden 2024 73,8 Mio. $ und 2025 152,6 Mio. $ Firmenwert und Markenwert abgeschrieben. 2025 ergab das einen Verlust." },
+    { "icon": "users", "titel": "Wenige große Kunden", "kurz": "Ein Kunde: rund 16 % vom Umsatz.", "text": "Ein Kunde der Marken-Sparte brachte 2025 rund 16 % des Konzernumsatzes, ein Kunde der Zutaten-Sparte rund 14 %." }
+  ],
+  "quiz": {
+    "frage": "Welche Sparte brachte 2025 den höchsten Sparten-Gewinn?",
+    "optionen": ["Markenspirituosen", "Destillation", "Weizenzutaten"],
+    "richtig": 1,
+    "text": "Destillation: 65,1 Mio. $ operativer Gewinn. Die Marken-Sparte schrieb wegen Abschreibungen 127,7 Mio. $ Verlust."
+  },
+  "belege": [
+    { "titel": "MGP Ingredients: Jahresbericht 2025 (Form 10-K, Sparten und Umsatzaufteilung)", "url": "https://www.sec.gov/Archives/edgar/data/835011/000083501126000031/mgpi-20251231.htm", "abgerufen": "2026-12-06" },
+    { "titel": "MGP Ingredients: Umbenennung in Sempreon, Inc. (Form 8-K, 15.10.2026)", "url": "https://www.sec.gov/Archives/edgar/data/835011/000083501126000115/mgpi-20261014.htm", "abgerufen": "2026-12-06" }
+  ]
+}

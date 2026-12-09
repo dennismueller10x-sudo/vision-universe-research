@@ -1,0 +1,43 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "ASB",
+  "stand": "2026-12-07",
+  "hook": "Eine Bank, die 4 von 5 Dollar mit *Zinsen* verdient.",
+  "satz": "Associated Banc-Corp ist eine Regionalbank aus Wisconsin mit fast 200 Filialen in Wisconsin, Illinois, Minnesota und Missouri.",
+  "karte": "Regionalbank im Mittleren Westen",
+  "bausteine": [
+    { "icon": "bank", "name": "Kredite" },
+    { "icon": "wallet", "name": "Einlagen" },
+    { "icon": "chart", "name": "Vermögen" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Zinsüberschuss", "icon": "pct", "anteil": 81, "text": "Zinsen auf Kredite und Wertpapiere minus Zinsen auf Einlagen: 1.201,1 Mio. $." },
+      { "name": "Vermögensverwaltung", "icon": "chart", "anteil": 6, "text": "Gebühren für Vermögensverwaltung und Treuhand: 96,6 Mio. $." },
+      { "name": "Kontogebühren", "icon": "wallet", "anteil": 4, "text": "Gebühren für Konten und Einlagen: 53,6 Mio. $." },
+      { "name": "Kartengebühren", "icon": "card", "anteil": 3, "text": "Erlöse aus Debit- und Kreditkarten: 46,6 Mio. $." },
+      { "name": "Übrige Erträge", "icon": "dots", "anteil": 6, "text": "Kapitalmarkt, Hypotheken, Lebensversicherungen und Sonstiges: 89,6 Mio. $." }
+    ]
+  },
+  "staerken": [
+    { "icon": "up", "titel": "Rekordgewinn 2025", "kurz": "463 Mio. $ für Stammaktionäre.", "text": "Der Zinsüberschuss stieg 2025 um 15 % auf 1,2 Mrd. $; der Gewinn für Stammaktionäre erreichte mit 463 Mio. $ einen Rekord." },
+    { "icon": "wallet", "titel": "Breite Einlagenbasis", "kurz": "35,6 Mrd. $ Einlagen.", "text": "Ende 2025 hatte die Bank 35,6 Mrd. $ Einlagen bei 31,2 Mrd. $ Krediten; die Kredite wuchsen um 5 %." },
+    { "icon": "building", "titel": "Übernahme", "kurz": "American National kommt dazu.", "text": "Associated will 2026 die American National Corporation übernehmen und so das Filialnetz erweitern." }
+  ],
+  "risiken": [
+    { "icon": "pct", "titel": "Zinsabhängig", "kurz": "Zinsen bringen 81 % der Erträge.", "text": "Sinken die Marktzinsen oder steigen die Einlagenzinsen, schrumpft der Zinsüberschuss, die wichtigste Ertragsquelle." },
+    { "icon": "shield", "titel": "Kreditausfälle", "kurz": "54 Mio. $ Vorsorge 2025.", "text": "Die Bank legte 2025 54 Mio. $ für mögliche Kreditausfälle zurück. In einer Rezession kann dieser Betrag deutlich steigen." },
+    { "icon": "gear", "titel": "Integration", "kurz": "Zusammenführen kostet Geld.", "text": "Bei der Übernahme von American National können Kosten höher und Vorteile kleiner ausfallen als geplant." }
+  ],
+  "quiz": {
+    "frage": "In welchem Bundesstaat hat Associated Banc-Corp seinen Sitz?",
+    "optionen": ["Texas", "Wisconsin", "Florida"],
+    "richtig": 1,
+    "text": "Associated stammt aus Wisconsin und ist auch in Illinois, Minnesota und Missouri tätig."
+  },
+  "belege": [
+    { "titel": "Associated Banc-Corp: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Form 8-K, Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/0000007789/000000778926000013/asb12312025ex991.htm", "abgerufen": "2026-12-07" },
+    { "titel": "Associated Banc-Corp: Rekord-Nettogewinn 2025 (Pressemitteilung)", "url": "https://investor.associatedbank.com/news/news-details/2026/Associated-Banc-Corp-Delivers-Record-Annual-Net-Income-Available-to-Common-Equity-of-463-Million-in-2025/default.aspx", "abgerufen": "2026-12-07" }
+  ]
+}

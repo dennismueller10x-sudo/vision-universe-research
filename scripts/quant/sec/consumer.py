@@ -64,10 +64,25 @@ REPORTED_METRICS = (
     # Befund c (16.11.2026): kurzfristige Wertpapiere, damit die Nettoverschuldung sichtbar aus Schulden, Bargeld und
     # Wertpapieren desselben Stichtags entsteht.
     "short_term_investments",
+    # 06.12.2026: Bilanz- und Cashflow-Posten, die die Normalisierung schon liefert, fuer Zinsdeckung,
+    # Liquiditaetsgrad, Lager- und Forderungsdauer, Goodwill-Anteil, Rueckkaeufe und die Qualitaetswerte
+    # (Piotroski, Altman). Nur Jahreswerte; kein Faktor liest sie.
+    "interest_expense", "current_assets", "current_liabilities", "inventory", "receivables",
+    "goodwill", "intangible_assets", "retained_earnings", "total_liabilities", "share_repurchases",
+    "sga_expense", "cost_of_revenue",
+)
+# Branchenposten (Registry industry_metrics) fuer Banken, Versicherer und REITs: nur Jahreswerte und nur,
+# wo der Emittent sie meldet. Grundlage der Kennzahlen, die dort EV/EBITDA ersetzen.
+INDUSTRY_REPORTED = (
+    "net_interest_income", "noninterest_income", "noninterest_expense", "provision_for_credit_losses",
+    "deposits", "loans_and_leases_net", "allowance_for_loan_losses",
+    "premiums_earned", "net_investment_income", "benefits_losses_and_expenses", "benefits_and_claims_incurred",
+    "real_estate_net", "real_estate_accumulated_depreciation", "impairment_of_real_estate",
+    "dividends_declared_per_share",
 )
 # Derived by derived.reconstruct (deterministic, with the inputs' provenance).
 DERIVED_METRICS = ("free_cash_flow", "net_debt", "ebitda")
-CONSUMER_METRICS = REPORTED_METRICS + DERIVED_METRICS
+CONSUMER_METRICS = REPORTED_METRICS + INDUSTRY_REPORTED + DERIVED_METRICS
 
 # Metrics that get a quarterly and a TTM series (the rest is annual only:
 # a balance-sheet instant has no TTM, and the product reads it annually).
@@ -130,7 +145,9 @@ def rowdict(row):
 def _facts_for_period(resolver, registry, fiscal_year, fiscal_period, as_of, policy):
     """{metric: NormalizedFact} for one period: reported metrics + derived."""
     out = {}
-    for metric in REPORTED_METRICS:
+    industry = getattr(getattr(resolver, "factbook", None), "industry", None)
+    extra = () if fiscal_period != "FY" else (INDUSTRY_REPORTED if industry else ("dividends_declared_per_share",))
+    for metric in REPORTED_METRICS + extra:
         if registry.get(metric) is None:
             continue
         if fiscal_period == "FY":

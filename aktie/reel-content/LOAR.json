@@ -1,0 +1,49 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "LOAR",
+  "stand": "2026-12-06",
+  "hook": "Ersatzteile für Flugzeuge bringen mehr Umsatz als die *Neubauten*.",
+  "satz": "Loar stellt spezielle Bauteile für Verkehrs- und Militärflugzeuge her und verkauft viele davon später als Ersatzteile.",
+  "karte": "Nischenteile für die Luftfahrt",
+  "bausteine": [
+    { "icon": "plane", "name": "Erstausrüstung" },
+    { "icon": "gear", "name": "Ersatzteile" },
+    { "icon": "shield", "name": "Verteidigung" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Ersatzteile Zivil", "icon": "gear", "anteil": 39, "text": "Teile für Wartung und Reparatur ziviler Flugzeuge. 193,8 Mio. $ Umsatz." },
+      { "name": "Erstausrüstung Zivil", "icon": "plane", "anteil": 31, "text": "Teile für neu gebaute Verkehrs- und Geschäftsflugzeuge. 152,1 Mio. $ Umsatz." },
+      { "name": "Verteidigung", "icon": "shield", "anteil": 25, "text": "Bauteile für militärische Flugzeuge und Systeme. 122,6 Mio. $ Umsatz." },
+      { "name": "Sonstiges", "icon": "dots", "anteil": 6, "text": "Übrige Umsätze außerhalb der drei Hauptmärkte. 27,7 Mio. $." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel bereinigtes EBITDA blieb 2025 von 100 $ Umsatz übrig?",
+    "antwort": 38.1,
+    "einheit": "$",
+    "text": "38,1 $: 189,1 Mio. $ bereinigtes EBITDA bei 496,3 Mio. $ Umsatz."
+  },
+  "staerken": [
+    { "icon": "pct", "titel": "Sehr hohe Marge", "kurz": "38,1 % bereinigte EBITDA-Marge.", "text": "Spezialteile in kleinen Stückzahlen sind schwer zu ersetzen. 2025 blieben 189,1 Mio. $ bereinigtes EBITDA bei 496,3 Mio. $ Umsatz." },
+    { "icon": "loop", "titel": "Ersatzteile kommen wieder", "kurz": "Wartung läuft das ganze Flugzeugleben.", "text": "Fast 40 % des Umsatzes stammen aus Ersatzteilen für zivile Flugzeuge. Sie werden über viele Jahre immer wieder gebraucht." },
+    { "icon": "up", "titel": "Starkes Wachstum", "kurz": "Umsatz plus 23,2 %.", "text": "2025 stieg der Umsatz um 23,2 %, davon 12,7 % aus eigener Kraft. Den Rest brachten Zukäufe." }
+  ],
+  "risiken": [
+    { "icon": "dollar", "titel": "Abhängig von Zukäufen", "kurz": "Wachstum auch über Übernahmen.", "text": "Loar kauft regelmäßig Firmen, zuletzt LMB Fans & Motors und Harper Engineering. Eine schwierige Eingliederung kann das Ergebnis belasten." },
+    { "icon": "bank", "titel": "Zinskosten", "kurz": "Schulden kosten Geld.", "text": "Zukäufe werden teils mit Krediten bezahlt. Steigende Zinskosten schmälern den Teil des Ergebnisses, der am Ende als Gewinn bleibt." },
+    { "icon": "plane", "titel": "Abhängig vom Flugverkehr", "kurz": "Weniger Flüge, weniger Teile.", "text": "Ersatzteile und Erstausrüstung hängen davon ab, wie viel geflogen und wie viele Flugzeuge gebaut werden. Krisen im Luftverkehr treffen beides." }
+  ],
+  "quiz": {
+    "frage": "Welcher Bereich brachte Loar 2025 den meisten Umsatz?",
+    "optionen": ["Verteidigung", "Ersatzteile Zivil", "Erstausrüstung Zivil"],
+    "richtig": 1,
+    "text": "Ersatzteile für zivile Flugzeuge brachten 193,8 Mio. $, Erstausrüstung 152,1 Mio. $ und Verteidigung 122,6 Mio. $."
+  },
+  "belege": [
+    { "titel": "Loar Holdings: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung, Umsatz nach Endmärkten)", "url": "https://ir.loargroup.com/news-events/press-releases/detail/37", "abgerufen": "2026-12-06" },
+    { "titel": "Loar Holdings 8-K vom 26.02.2026, Anlage 99.1", "url": "https://www.boardroomalpha.com/sec/loar-8-k-2026-02-26-0001193125-26-073593/ck0002000178-ex99_1.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Loar Holdings beats Q4 estimates despite higher interest costs (Chartmill)", "url": "https://www.chartmill.com/news/LOAR/Chartmill-43107-Loar-Holdings-Inc-NYSELOAR-Beats-Q4-Estimates-and-Raises-2026-Outlook-Despite-Higher-Interest-Costs", "abgerufen": "2026-12-06" }
+  ]
+}

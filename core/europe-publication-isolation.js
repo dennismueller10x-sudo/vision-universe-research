@@ -9,7 +9,11 @@
  * The blocked list is part of the manifest and bound by SHA-256 to the
  * hash-bound catalog flags. A broad failure never ships quietly as
  * "partial": more than POLICY.maxBlocked blocked securities (5 % of the
- * universe, rounded down) abort the publication. */
+ * universe, rounded down) abort the publication. Not counted (09.12.2026):
+ * listings pre-excluded as known-invalid provider symbols (recorded HTTP 422,
+ * not requested in this run, manifest refresh.preExcluded). They stay BLOCKED
+ * with their reason, but carry no information about the run; the run that
+ * first sees the 422 still counts it. */
 (function (root, factory) {
   'use strict'; var api = factory();
   if (typeof module === 'object' && module.exports) module.exports = api;
@@ -21,13 +25,17 @@
   var POLICY = Object.freeze({universe: UNIVERSE, maxBlockedShare: 0.05, maxBlocked: Math.floor(UNIVERSE * 0.05)});
   // Reason classes shown in the product. Provider failures, unexplained price
   // breaks, outdated closes and any other failed admission check.
-  var CLASSES = Object.freeze(['PROVIDER_DATA_UNAVAILABLE', 'PRICE_DISCONTINUITY_UNRESOLVED', 'PRICES_NOT_CURRENT', 'ADMISSION_CHECK_FAILED']);
+  var CLASSES = Object.freeze(['PROVIDER_DATA_UNAVAILABLE', 'PRICE_DISCONTINUITY_UNRESOLVED', 'PRICES_NOT_CURRENT', 'ADMISSION_CHECK_FAILED', 'DELISTED']);
+  // Delisted (09.12.2026): official delisting notice plus no close from the
+  // provider (manifest refresh.delisted, providers/marketstack/europe-delisting-notices.json).
+  var DELISTED = Object.freeze({reasonClass: 'DELISTED', reasonCode: 'DELISTED_OFFICIAL_NOTICE'});
   var PROVIDER_HOLDS = ['PROVIDER_REQUEST_FAILED', 'PROVIDER_PAGINATION_INCOMPLETE', 'NO_NEW_COMPLETED_SESSION'];
   var PRICE_HOLDS = ['OVERLAP_CLOSE_CONFLICT', 'TAIL_CRITICAL_CLOSE_ISSUE', 'UNEXPLAINED_CLOSE_DISCONTINUITY_AT_JOIN'];
 
   /** hold: refresh hold reason or null; criticalIssues: issues cut from the
    * appended tail; admissionReasons: discoverReasonCodes of the failed gate. */
   function classify(hold, criticalIssues, admissionReasons) {
+    if (hold === DELISTED.reasonCode) return {reasonClass: DELISTED.reasonClass, reasonCode: DELISTED.reasonCode};
     var reasons = (admissionReasons || []).filter(function (r) { return r !== 'PUBLICATION_BLOCKED'; });
     var head = typeof hold === 'string' ? hold.split(':')[0] : null;
     if (head && PROVIDER_HOLDS.indexOf(head) >= 0) return {reasonClass: 'PROVIDER_DATA_UNAVAILABLE', reasonCode: hold};
@@ -38,17 +46,35 @@
     return {reasonClass: 'ADMISSION_CHECK_FAILED', reasonCode: reasons[0] || 'DISCOVER_ADMISSION_FAILED'};
   }
 
+  /** Blocked entries that count against POLICY.maxBlocked: all except those
+   * pre-excluded as known-invalid with the identical provider reason and
+   * those recorded as delisted (refresh.delisted); neither says anything
+   * about the run. */
+  function counted(blocked, preExcluded, delisted) {
+    var known = {}, gone = {};
+    (preExcluded || []).forEach(function (k) { if (k && typeof k.securityId === 'string' && typeof k.reasonCode === 'string' && k.reasonCode.indexOf('PROVIDER_REQUEST_FAILED:') === 0) known[k.securityId] = k.reasonCode; });
+    (delisted || []).forEach(function (d) { if (d && typeof d.securityId === 'string' && d.status === 'DELISTED') gone[d.securityId] = true; });
+    return (blocked || []).filter(function (b) {
+      if (!b) return true;
+      if (known[b.securityId] === b.reasonCode && b.reasonClass === 'PROVIDER_DATA_UNAVAILABLE') return false;
+      return !(gone[b.securityId] && b.reasonClass === DELISTED.reasonClass && b.reasonCode === DELISTED.reasonCode);
+    });
+  }
+
   function sorted(entries) { return entries.slice().sort(function (a, b) { return a.securityId < b.securityId ? -1 : a.securityId > b.securityId ? 1 : 0; }); }
 
   /** Builds the manifest section. digest: JSON-string -> hex SHA-256. */
-  function build(blockedEntries, now, digest) {
+  function build(blockedEntries, now, digest, preExcluded, delisted) {
     var blocked = sorted(blockedEntries.map(function (b) {
       if (!b || typeof b.securityId !== 'string' || CLASSES.indexOf(b.reasonClass) < 0 || typeof b.reasonCode !== 'string' || !b.reasonCode) throw Error('BLOCKED_REASON_REQUIRED');
       return {securityId: b.securityId, ticker: b.ticker || null, mic: b.mic || null, reasonClass: b.reasonClass, reasonCode: b.reasonCode,
         admissionReasons: (b.admissionReasons || []).slice()};
     }));
+    var count = counted(blocked, preExcluded, delisted).length;
+    if (count > POLICY.maxBlocked) throw Error('BLOCKED_SHARE_LIMIT_EXCEEDED:' + count + '>' + POLICY.maxBlocked);
     return {version: VERSION, evaluatedAt: now, universe: UNIVERSE, admitted: UNIVERSE - blocked.length, blockedCount: blocked.length,
-      policy: {kind: 'PER_STOCK_ISOLATION', maxBlocked: POLICY.maxBlocked, maxBlockedShare: POLICY.maxBlockedShare,
+      policy: {kind: 'PER_STOCK_ISOLATION', maxBlocked: POLICY.maxBlocked, maxBlockedShare: POLICY.maxBlockedShare, countedBlocked: count,
+        notCounted: ['PRE_EXCLUDED_KNOWN_INVALID_PROVIDER_SYMBOLS', 'DELISTED_OFFICIAL_NOTICE'],
         rule: 'every admitted security passes the unchanged admission gates individually; blocked securities get no chart or price'},
       blocked: blocked, blockedSha256: digest(JSON.stringify(blocked))};
   }
@@ -68,7 +94,8 @@
       return {admitted: ids, blocked: [], legacy: true};
     }
     if (!p || p.version !== VERSION || p.universe !== UNIVERSE || !Array.isArray(p.blocked) || p.blockedCount !== p.blocked.length || p.admitted + p.blockedCount !== UNIVERSE) throw Error('PUBLICATION_COUNTS_INVALID');
-    if (!p.policy || p.policy.maxBlocked !== POLICY.maxBlocked || p.blocked.length > POLICY.maxBlocked) throw Error('BLOCKED_SHARE_LIMIT_EXCEEDED:' + p.blocked.length + '>' + POLICY.maxBlocked);
+    var count = counted(p.blocked, manifest.refresh && manifest.refresh.preExcluded, manifest.refresh && manifest.refresh.delisted).length;
+    if (!p.policy || p.policy.maxBlocked !== POLICY.maxBlocked || count > POLICY.maxBlocked) throw Error('BLOCKED_SHARE_LIMIT_EXCEEDED:' + count + '>' + POLICY.maxBlocked);
     if (typeof digest === 'function' && digest(JSON.stringify(p.blocked)) !== p.blockedSha256) throw Error('BLOCKED_LIST_HASH_MISMATCH');
     if (JSON.stringify(sorted(p.blocked)) !== JSON.stringify(p.blocked)) throw Error('BLOCKED_LIST_ORDER_INVALID');
     var blocked = {};
@@ -87,5 +114,5 @@
     return {admitted: admitted, blocked: p.blocked.slice(), legacy: false};
   }
 
-  return {VERSION: VERSION, POLICY: POLICY, CLASSES: CLASSES, classify: classify, build: build, verify: verify};
+  return {VERSION: VERSION, POLICY: POLICY, CLASSES: CLASSES, DELISTED: DELISTED, classify: classify, counted: counted, build: build, verify: verify};
 });

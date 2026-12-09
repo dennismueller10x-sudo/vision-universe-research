@@ -14,7 +14,7 @@
   "Aktie bewerten",
   "Fundamentalanalyse"
  ],
- "kurz": "Eine Aktienanalyse beantwortet fünf Fragen: <strong>Was macht die Firma? Wächst der Umsatz? Bleibt Gewinn übrig? Was kostet die Aktie? Wer hält sie?</strong> Bei Microsoft lag der Umsatz der letzten vier Quartale bei 346 Milliarden Dollar, 17,9 % mehr als ein Jahr zuvor. Davon blieben 41 % als Gewinn. Das KGV lag am 20.11.2026 bei 25,3, über dem Median aller US-Aktien von 18,7. Die Antworten ergeben kein Urteil, aber ein klares Bild.",
+ "kurz": "Eine Aktienanalyse beantwortet fünf Fragen: <strong>Was macht die Firma? Wächst der Umsatz? Bleibt Gewinn übrig? Was kostet die Aktie? Wer hält sie?</strong> Bei Microsoft lag der Umsatz der letzten vier Quartale bei {{MSFT.umsatzUSD}}, {{MSFT.umsatzWachstum|apct0}} mehr als ein Jahr zuvor. Davon blieben {{MSFT.marge}} als Gewinn. Das KGV lag am {{stand}} bei {{MSFT.kgv}}, im Vergleich zum Median aller US-Aktien von {{markt.kgvMedian}}. Die Antworten ergeben kein Urteil, aber ein klares Bild.",
  "abschnitte": [
   {
    "id": "ueberblick",
@@ -40,7 +40,7 @@
   {
    "id": "schritt-3",
    "h2": "3. Bleibt Gewinn übrig?",
-   "html": "<p>Die <strong>Marge</strong> zeigt, wie viel von 100 $ Umsatz als Gewinn übrig bleibt. Microsoft kam auf 41 %, Costco auf 3 %. Das ist kein Fehler: Ein Supermarkt verdient an jedem einzelnen Einkauf wenig, aber an sehr vielen. Vergleiche Margen deshalb innerhalb einer Branche.</p>",
+   "html": "<p>Die <strong>Marge</strong> zeigt, wie viel von 100 $ Umsatz als Gewinn übrig bleibt. Microsoft kam auf {{MSFT.marge}}, Costco auf {{COST.marge}}. Das ist kein Fehler: Ein Supermarkt verdient an jedem einzelnen Einkauf wenig, aber an sehr vielen. Vergleiche Margen deshalb innerhalb einer Branche.</p>",
    "grafiken": [
     {
      "typ": "merke",
@@ -51,7 +51,7 @@
   {
    "id": "schritt-4",
    "h2": "4. Was kostet die Aktie?",
-   "html": "<p>Eine gute Firma kann trotzdem einen hohen Preis haben. Das <a href=\"../kgv/\">KGV</a> zeigt, wie viele Jahresgewinne der Markt bezahlt. Microsoft lag bei 25,3, also höher als der Median aller US-Aktien. Der Markt zahlte damit mehr für jeden Dollar Gewinn als bei einer typischen Aktie. Ob das gerechtfertigt ist, hängt davon ab, wie der Gewinn weiter wächst.</p>"
+   "html": "<p>Eine gute Firma kann trotzdem einen hohen Preis haben. Das <a href=\"../kgv/\">KGV</a> zeigt, wie viele Jahresgewinne der Markt bezahlt. Microsoft lag bei {{MSFT.kgv}}, der Median aller US-Aktien bei {{markt.kgvMedian}}. Liegt das KGV darüber, zahlt der Markt mehr für jeden Dollar Gewinn als bei einer typischen Aktie. Ob das gerechtfertigt ist, hängt davon ab, wie der Gewinn weiter wächst.</p>"
   },
   {
    "id": "schritt-5",
@@ -98,7 +98,7 @@
  ],
  "quellen": [
   {
-   "titel": "Beispielwerte: Vision Universe Datenbank, Schlusskurs 20.11.2026, Geschäftszahlen aus den SEC-Quartalsberichten (10-K/10-Q) der Unternehmen"
+   "titel": "Beispielwerte: Vision Universe Datenbank, Schlusskurs {{stand}}, Geschäftszahlen aus den SEC-Quartalsberichten (10-K/10-Q) der Unternehmen"
   },
   {
    "titel": "U.S. Securities and Exchange Commission: Unternehmensberichte (EDGAR)",

@@ -1,0 +1,48 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "QCRH",
+  "stand": "2026-12-07",
+  "hook": "Eine Regionalbank, die groß im *geförderten* Wohnungsbau ist.",
+  "satz": "Holding aus Moline (Illinois) mit vier Regionalbanken in Iowa, Illinois und Missouri, die vor allem Firmen und Bauprojekte finanzieren.",
+  "karte": "Vier Banken im Mittleren Westen",
+  "bausteine": [
+    { "icon": "bank", "name": "Firmenkredite" },
+    { "icon": "building", "name": "Wohnungsbau" },
+    { "icon": "wallet", "name": "Vermögen" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Zinsüberschuss", "icon": "pct", "anteil": 69, "text": "Zinsen aus Krediten minus Zinsen auf Einlagen. 2025 waren das 255,2 Mio. $." },
+      { "name": "Zins-Swap-Gebühren", "icon": "loop", "anteil": 18, "text": "Gebühren, wenn Kreditnehmer ihren Zins per Swap festschreiben, vor allem bei Wohnbaukrediten. 64,7 Mio. $." },
+      { "name": "Vermögensverwaltung", "icon": "wallet", "anteil": 5, "text": "Treuhand- und Beratungsgebühren auf 7,1 Mrd. $ verwaltetes Vermögen." },
+      { "name": "Sonstige Gebühren", "icon": "card", "anteil": 8, "text": "Kontogebühren, Debitkarten, Lebensversicherungen der Bank und weitere Erträge." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent der Gewerbeimmobilien-Kredite stecken in gefördertem Wohnungsbau (LIHTC)?",
+    "antwort": 46,
+    "einheit": "%",
+    "text": "Rund 46 % der Gewerbeimmobilien-Kredite finanzieren steuerlich geförderte Mietwohnungen für Haushalte mit kleinem Einkommen."
+  },
+  "staerken": [
+    { "icon": "home", "titel": "Nische geförderter Wohnbau", "kurz": "Bisher keine Ausfälle dort.", "text": "Laut Jahresbericht gab es bei den Krediten für geförderten Wohnungsbau (LIHTC) bisher keine Verluste. Ende 2025 liefen alle planmäßig." },
+    { "icon": "chart", "titel": "Rekordgewinn 2025", "kurz": "127,2 Mio. $ Nettogewinn.", "text": "2025 verdiente QCR 127,2 Mio. $ nach 113,9 Mio. $ im Vorjahr, das sind 7,49 $ je Aktie." },
+    { "icon": "users", "titel": "Nah am Kunden", "kurz": "Vier Banken mit eigener Marke.", "text": "Quad City Bank & Trust, Cedar Rapids Bank & Trust, Community State Bank und Guaranty Bank treten in ihren Städten jeweils selbst auf." }
+  ],
+  "risiken": [
+    { "icon": "loop", "titel": "Schwankende Swap-Gebühren", "kurz": "2025 minus 8,9 %.", "text": "Die Erträge aus Zins-Swaps fielen 2025 von 71,1 auf 64,7 Mio. $. Sie hängen stark von Zinsniveau und Bautätigkeit ab." },
+    { "icon": "building", "titel": "Viel Immobilienkredit", "kurz": "Gewerbeimmobilien als Schwerpunkt.", "text": "Ein großer Teil der Kredite steckt in Gewerbeimmobilien und Bauprojekten. Fallen Immobilienwerte, steigen die Ausfallrisiken." },
+    { "icon": "pin", "titel": "Regionale Abhängigkeit", "kurz": "Wenige Städte im Mittleren Westen.", "text": "Das Geschäft konzentriert sich auf die Quad Cities, Cedar Rapids, Waterloo/Cedar Falls, Des Moines und Springfield. Eine schwache Regionalwirtschaft trifft die Bank direkt." }
+  ],
+  "quiz": {
+    "frage": "Woher kommt der Großteil der Erträge von QCR?",
+    "optionen": ["Kontogebühren", "Zinsen aus Krediten", "Aktienhandel"],
+    "richtig": 1,
+    "text": "Der Zinsüberschuss machte 2025 rund 69 % der Erträge aus, Gebühren den Rest."
+  },
+  "belege": [
+    { "titel": "QCR Holdings: Jahresbericht 2025 (Form 10-K)", "url": "https://www.sec.gov/Archives/edgar/data/906465/000110465926021531/qcrh-20251231x10k.htm", "abgerufen": "2026-12-07" },
+    { "titel": "QCR Holdings: Quartalsbericht Q3 2026 (Form 10-Q)", "url": "https://www.sec.gov/Archives/edgar/data/906465/000110465926123710/qcrh-20260930x10q.htm", "abgerufen": "2026-12-07" }
+  ]
+}

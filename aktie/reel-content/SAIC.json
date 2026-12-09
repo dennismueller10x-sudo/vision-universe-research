@@ -1,0 +1,55 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "SAIC",
+  "stand": "2026-12-06",
+  "hook": "Fast der ganze Umsatz kommt von einem Kunden: dem *US-Staat*.",
+  "satz": "SAIC betreut für US-Militär, Geheimdienste und Bundesbehörden IT-Systeme, Software und technische Dienste, mit rund 23.000 Beschäftigten.",
+  "karte": "IT-Dienstleister des US-Staats",
+  "bausteine": [
+    { "icon": "shield", "name": "Verteidigung" },
+    { "icon": "eye", "name": "Geheimdienste" },
+    { "icon": "building", "name": "Behörden" }
+  ],
+  "segmente": {
+    "gj": 2026,
+    "einheit": "Mio. $",
+    "items": [
+      { "name": "Verteidigung, Geheimd.", "icon": "shield", "umsatz": 5581, "gewinn": 478, "text": "IT und Technik für Militär und Geheimdienste. 5.581 Mio. $ Umsatz, 478 Mio. $ bereinigter operativer Gewinn." },
+      { "name": "Zivile Behörden", "icon": "building", "umsatz": 1681, "gewinn": 228, "text": "Dienste für zivile Bundes-, Landes- und Kommunalbehörden. 1.681 Mio. $ Umsatz, 228 Mio. $ bereinigter operativer Gewinn." }
+    ]
+  },
+  "geldquellen": {
+    "gj": 2026,
+    "items": [
+      { "name": "Kriegsministerium", "icon": "shield", "anteil": 52, "text": "3.778 Mio. $ vom US-Verteidigungsministerium, das inzwischen Department of War heißt." },
+      { "name": "Geheimdienste & Bund", "icon": "eye", "anteil": 45, "text": "3.303 Mio. $ von Geheimdiensten und anderen Bundesbehörden wie NASA oder Heimatschutz." },
+      { "name": "Sonstige Kunden", "icon": "dots", "anteil": 2, "text": "181 Mio. $ von Firmen, Bundesstaaten, Kommunen und Kunden im Ausland." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Bei wie viel % vom Umsatz ist SAIC selbst Hauptauftragnehmer des US-Staats?",
+    "antwort": 89,
+    "einheit": "%",
+    "text": "6.464 von 7.262 Mio. $ Umsatz stammten im Geschäftsjahr 2026 aus Verträgen, bei denen SAIC direkt für den Bund arbeitet."
+  },
+  "staerken": [
+    { "icon": "cal", "titel": "Großer Auftragsbestand", "kurz": "22,6 Mrd. $ Auftragsbestand.", "text": "Ende Januar 2026 lag der geschätzte Auftragsbestand bei 22,6 Mrd. $, gut dreimal so viel wie ein Jahresumsatz." },
+    { "icon": "lock", "titel": "Sicherheitsfreigaben", "kurz": "Viele Beschäftigte mit Freigabe.", "text": "Die Mehrheit der Belegschaft hat eine aktive Sicherheitsfreigabe. Die braucht man für viele Aufträge, und sie lässt sich nicht schnell aufbauen." },
+    { "icon": "clock", "titel": "Lange Kundenbeziehungen", "kurz": "Über 50 Jahre für den US-Staat.", "text": "SAIC arbeitet seit mehr als 50 Jahren für US-Behörden, rund 1.700 aktive Verträge und Einzelaufträge verteilen das Geschäft." }
+  ],
+  "risiken": [
+    { "icon": "bank", "titel": "Ein einziger Auftraggeber", "kurz": "Fast alles hängt am US-Haushalt.", "text": "Haushaltskürzungen, Übergangshaushalte oder ein Regierungsstillstand treffen SAIC direkt. Der Stillstand 2025 kostete rund 26 Mio. $ Umsatz." },
+    { "icon": "down", "titel": "Sinkender Umsatz", "kurz": "Minus 217 Mio. $ im Jahr 2026.", "text": "Der Umsatz fiel im Geschäftsjahr 2026 von 7.479 auf 7.262 Mio. $, vor allem weil Verträge ausliefen oder weniger abgerufen wurde." },
+    { "icon": "users", "titel": "Harter Wettbewerb", "kurz": "Große Rivalen bei jeder Ausschreibung.", "text": "SAIC konkurriert um Aufträge mit Konzernen wie General Dynamics, Lockheed Martin oder Booz Allen Hamilton. Verlorene Ausschreibungen fehlen über Jahre." }
+  ],
+  "quiz": {
+    "frage": "Welcher Kunde bringt SAIC den meisten Umsatz?",
+    "optionen": ["NASA", "US-Kriegsministerium", "Bundesstaaten"],
+    "richtig": 1,
+    "text": "Das US-Kriegsministerium (früher Verteidigungsministerium) brachte im Geschäftsjahr 2026 rund 52 % des Umsatzes."
+  },
+  "belege": [
+    { "titel": "SAIC: Jahresbericht Form 10-K für das Geschäftsjahr 2026 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1571123/000157112326000029/saic-20260130.htm", "abgerufen": "2026-12-06" },
+    { "titel": "SAIC: Ergebnisse viertes Quartal und Geschäftsjahr 2026 (Pressemitteilung)", "url": "https://investors.saic.com/news-releases/news-release-details/saic-announces-fourth-quarter-and-full-fiscal-year-2026-results", "abgerufen": "2026-12-06" }
+  ]
+}

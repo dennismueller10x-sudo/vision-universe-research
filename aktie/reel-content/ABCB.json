@@ -1,0 +1,48 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "ABCB",
+  "stand": "2026-12-06",
+  "hook": "Eine Regionalbank, die fast jeden achten Dollar mit *Hypotheken* verdient.",
+  "satz": "Eine Regionalbank aus Atlanta mit 163 Filialen im Südosten der USA: Kredite, Einlagen und ein großes Hypothekengeschäft.",
+  "karte": "Regionalbank im US-Südosten",
+  "bausteine": [
+    { "icon": "bank", "name": "Kredite" },
+    { "icon": "wallet", "name": "Einlagen" },
+    { "icon": "home", "name": "Hypotheken" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Zinsüberschuss", "icon": "pct", "anteil": 78, "text": "936,9 Mio. $: Zinsen aus Krediten minus Zinsen, die die Bank für Einlagen zahlt." },
+      { "name": "Hypothekengeschäft", "icon": "home", "anteil": 12, "text": "147,0 Mio. $ aus der Vergabe und dem Verkauf von Baufinanzierungen." },
+      { "name": "Übrige Gebühren", "icon": "card", "anteil": 10, "text": "124,0 Mio. $ aus Kontogebühren und anderen Dienstleistungen." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel % der Kundeneinlagen bei Ameris bringen den Kunden gar keine Zinsen?",
+    "antwort": 29,
+    "einheit": "%",
+    "text": "Ende 2025 waren 28,7 % der 22,38 Mrd. $ Einlagen unverzinst, etwa auf Girokonten."
+  },
+  "staerken": [
+    { "icon": "star", "titel": "Rekordgewinn", "kurz": "412,2 Mio. $ im Jahr 2025.", "text": "Der Jahresgewinn stieg 2025 von 358,7 auf 412,2 Mio. $, das sind 6,00 $ je Aktie." },
+    { "icon": "wallet", "titel": "Günstige Einlagen", "kurz": "28,7 % unverzinst.", "text": "Ein großer Teil der Einlagen kostet die Bank keine Zinsen. Das hält die Refinanzierung günstig." },
+    { "icon": "pin", "titel": "Wachstumsregion", "kurz": "Südosten der USA.", "text": "Ameris hat 163 Filialen im Südosten der USA und sitzt in Atlanta, Georgia." }
+  ],
+  "risiken": [
+    { "icon": "pct", "titel": "Zinsen", "kurz": "Zinsspanne kann schrumpfen.", "text": "Rund 78 % der Erträge stammen aus dem Zinsgeschäft. Ändern sich die Zinsen ungünstig, sinkt die Spanne." },
+    { "icon": "home", "titel": "Hypothekenzyklus", "kurz": "Hohe Zinsen bremsen Baukredite.", "text": "Das Hypothekengeschäft schwankt mit dem Häusermarkt. Bei hohen Bauzinsen werden weniger Finanzierungen abgeschlossen." },
+    { "icon": "down", "titel": "Kreditausfälle", "kurz": "Schwache Konjunktur, mehr Ausfälle.", "text": "Bei 21,5 Mrd. $ Krediten können Ausfälle in einer schwachen Wirtschaftslage das Ergebnis deutlich belasten." }
+  ],
+  "quiz": {
+    "frage": "Wo hat Ameris Bancorp ihren Sitz?",
+    "optionen": ["Atlanta", "Miami", "Charlotte"],
+    "richtig": 0,
+    "text": "Ameris sitzt in Atlanta, Georgia, und betreibt 163 Filialen im Südosten der USA."
+  },
+  "belege": [
+    { "titel": "Ameris Bancorp: Ergebnisse viertes Quartal und Rekord-Gesamtjahr 2025 (Pressemitteilung, Exhibit 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/351569/000035156926000003/exhibit991pressreleasedate.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Ameris Bancorp: Jahresbericht 2025 (Form 10-K)", "url": "https://www.sec.gov/Archives/edgar/data/351569/000035156926000050/abcb-20251231.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Ameris Bancorp Announces Fourth Quarter and Record Full Year 2025 Financial Results", "url": "https://www.businesswire.com/news/home/20260129165225/en/Ameris-Bancorp-Announces-Fourth-Quarter-and-Record-Full-Year-2025-Financial-Results", "abgerufen": "2026-12-06" }
+  ]
+}

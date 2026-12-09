@@ -1,0 +1,59 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "TRU",
+  "stand": "2026-12-06",
+  "hook": "Wer einen Kredit will, wird hier zuerst *nachgeschlagen*.",
+  "satz": "TransUnion sammelt Daten über das Zahlungsverhalten von Menschen und verkauft Banken und anderen Firmen Auskünfte zur Kreditwürdigkeit.",
+  "karte": "Kreditauskunft aus Chicago",
+  "bausteine": [
+    { "icon": "search", "name": "Kreditdaten" },
+    { "icon": "bank", "name": "Auskünfte" },
+    { "icon": "globe", "name": "Ausland" }
+  ],
+  "segmente": {
+    "gj": 2025,
+    "einheit": "Mrd. $",
+    "items": [
+      { "name": "U.S. Markets", "icon": "pin", "umsatz": 3.579, "gewinn": 1.357, "text": "Auskünfte und Datendienste in den USA. 3,58 Mrd. $ Umsatz, 1,36 Mrd. $ bereinigtes Ergebnis (Adjusted EBITDA)." },
+      { "name": "International", "icon": "globe", "umsatz": 1.011, "gewinn": 0.441, "text": "Dasselbe Geschäft in anderen Ländern. 1,01 Mrd. $ Umsatz, 441 Mio. $ bereinigtes Ergebnis (Adjusted EBITDA)." }
+    ]
+  },
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Finanzdienstleister USA", "icon": "bank", "anteil": 37, "text": "Banken und Kreditgeber in den USA fragen Auskünfte ab, bevor sie Kredite vergeben." },
+      { "name": "Weitere Branchen USA", "icon": "building", "anteil": 29, "text": "Kunden außerhalb der Finanzbranche in den USA, im Bericht „Emerging Verticals“ genannt." },
+      { "name": "Verbraucher USA", "icon": "users", "anteil": 13, "text": "Angebote rund um die eigene Kreditauskunft, im Bericht „Consumer Interactive“." },
+      { "name": "Großbritannien", "icon": "globe", "anteil": 6, "text": "Größter Auslandsmarkt mit 270 Mio. $ Umsatz." },
+      { "name": "Indien", "icon": "globe", "anteil": 6, "text": "Fast so groß wie Großbritannien: 264 Mio. $ Umsatz." },
+      { "name": "Kanada", "icon": "globe", "anteil": 4, "text": "167 Mio. $ Umsatz im Nachbarland der USA." },
+      { "name": "Übrige Länder", "icon": "dots", "anteil": 7, "text": "Lateinamerika, Afrika und der asiatisch-pazifische Raum zusammen." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel vom Umsatz macht TransUnion außerhalb der USA?",
+    "antwort": 22,
+    "einheit": "%",
+    "text": "Die Auslandssparte brachte 2025 rund 1,01 von 4,58 Mrd. $ Umsatz, also etwa 22 %."
+  },
+  "staerken": [
+    { "icon": "lock", "titel": "Daten, die kaum einer hat", "kurz": "Über Jahrzehnte gesammelt.", "text": "Kreditauskunfteien leben von Daten, die Banken über viele Jahre melden. Ein neuer Anbieter müsste diesen Bestand erst aufbauen." },
+    { "icon": "pct", "titel": "Hohe Marge im Ausland", "kurz": "Rund 44 $ je 100 $ Umsatz.", "text": "Die Auslandssparte kam 2025 auf 441 Mio. $ bereinigtes Ergebnis bei 1,01 Mrd. $ Umsatz. In den USA waren es 1,36 von 3,58 Mrd. $." },
+    { "icon": "up", "titel": "Umsatz gewachsen", "kurz": "Plus 9 % im Jahr 2025.", "text": "Der Konzernumsatz stieg 2025 um 9 % auf 4,58 Mrd. $. Das Geschäft mit Finanzdienstleistern in den USA war der größte Einzelposten." }
+  ],
+  "risiken": [
+    { "icon": "bank", "titel": "Abhängig vom Kreditgeschäft", "kurz": "Weniger Kredite, weniger Abfragen.", "text": "Vergeben Banken weniger Kredite, etwa bei hohen Zinsen, werden weniger Auskünfte abgefragt. Das trifft den größten Umsatzbereich." },
+    { "icon": "shield", "titel": "Datenpannen", "kurz": "Sensible Daten von Millionen Menschen.", "text": "Wer Finanzdaten von Verbrauchern speichert, ist ein Ziel für Angriffe. Ein Datenleck kann Strafen, Klagen und Vertrauensverlust nach sich ziehen." },
+    { "icon": "scale", "titel": "Strenge Regeln", "kurz": "Auskunfteien sind stark reguliert.", "text": "Verbraucher- und Datenschutzgesetze legen fest, was gespeichert und verkauft werden darf. Schärfere Vorgaben können Kosten erhöhen oder Produkte einschränken." }
+  ],
+  "quiz": {
+    "frage": "Welcher Auslandsmarkt brachte TransUnion 2025 den meisten Umsatz?",
+    "optionen": ["Kanada", "Großbritannien", "Indien"],
+    "richtig": 1,
+    "text": "Großbritannien brachte 270 Mio. $, Indien 264 Mio. $ und Kanada 167 Mio. $."
+  },
+  "belege": [
+    { "titel": "TransUnion: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung, PDF)", "url": "https://investors.transunion.com/~/media/Files/T/Transunion-IR-V2/reports-and-presentations/q4-2025-earnings-release.pdf", "abgerufen": "2026-12-06" },
+    { "titel": "TransUnion Announces Strong Fourth Quarter and Full-Year 2025 Results (Wortlaut der Mitteilung)", "url": "https://finviz.com/news/308680/transunion-announces-strong-fourth-quarter-and-full-year-2025-results", "abgerufen": "2026-12-06" }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "OIS",
+  "stand": "2026-12-06",
+  "hook": "Fast zwei Drittel des Umsatzes kommen aus Technik für Öl auf hoher *See*.",
+  "satz": "Ein Zulieferer aus Houston, der Bauteile für schwimmende Förderanlagen und Bohrschiffe sowie Werkzeuge und Dienste für Öl- und Gasbohrungen liefert.",
+  "karte": "Zulieferer der Öl- und Gasbranche",
+  "bausteine": [
+    { "icon": "drop", "name": "Offshore-Teile" },
+    { "icon": "gear", "name": "Bohrdienste" },
+    { "icon": "bolt", "name": "Bohrloch-Teile" }
+  ],
+  "segmente": {
+    "gj": 2025,
+    "einheit": "Mio. $",
+    "items": [
+      { "name": "Offshore-Produkte", "icon": "drop", "umsatz": 431.1, "gewinn": 69.2, "text": "Verbinder, Lager, Steigrohre und Kräne für Förderanlagen und Unterwasser-Leitungen. 431,1 Mio. $ Umsatz, 69,2 Mio. $ operativer Gewinn." },
+      { "name": "Förder-Dienste", "icon": "gear", "umsatz": 114.5, "gewinn": 4.0, "text": "Ausrüstung und Fachpersonal, damit Öl und Gas aus dem Bohrloch fließt. 114,5 Mio. $ Umsatz, 4,0 Mio. $ operativer Gewinn." },
+      { "name": "Bohrlochtechnik", "icon": "bolt", "umsatz": 123.3, "gewinn": -124.3, "text": "Perforationssysteme und Werkzeuge für das Bohrloch. 123,3 Mio. $ Umsatz, 124,3 Mio. $ operativer Verlust, vor allem durch Abschreibungen." }
+    ]
+  },
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Offshore-Projekte: Teile", "icon": "factory", "anteil": 41, "text": "Maßgefertigte Anlagenteile für einzelne Offshore-Projekte, oft über mehrere Jahre." },
+      { "name": "Offshore-Projekt-Service", "icon": "users", "anteil": 17, "text": "Einbau, Wartung und Service rund um diese Projekte." },
+      { "name": "Militär & Sonstiges", "icon": "shield", "anteil": 6, "text": "Militärprodukte und weitere Teile aus der Offshore-Sparte." },
+      { "name": "Förder-Dienste", "icon": "gear", "anteil": 17, "text": "Kurzfristige Aufträge rund um Bohrung und Förderung." },
+      { "name": "Bohrlochtechnik", "icon": "bolt", "anteil": 18, "text": "Verbrauchsteile wie Perforationssysteme, kurzfristig bestellt." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Um wie viel Prozent schrumpfte 2025 der Umsatz der Sparte Förder-Dienste?",
+    "antwort": 30,
+    "einheit": "%",
+    "text": "Von 163,9 auf 114,5 Mio. $, also rund 30 % weniger. Die Offshore-Sparte wuchs dagegen um 8 %."
+  },
+  "staerken": [
+    { "icon": "clock", "titel": "Volle Auftragsbücher", "kurz": "322,5 Mio. $ langfristiger Auftragsbestand.", "text": "Ende 2025 hatte Oil States 322,5 Mio. $ Aufträge aus Verträgen mit mehr als einem Jahr Laufzeit, davon sollen rund 35 % 2026 Umsatz werden." },
+    { "icon": "drop", "titel": "Offshore trägt den Gewinn", "kurz": "69,2 Mio. $ operativer Gewinn.", "text": "Die Offshore-Sparte steigerte den Umsatz 2025 auf 431,1 Mio. $ und verdiente als einzige Sparte deutlich Geld." },
+    { "icon": "globe", "titel": "Weltweit tätig", "kurz": "USA, Nordsee, Westafrika, Asien.", "text": "Oil States arbeitet in vielen Förderregionen, etwa vor den USA, in der Nordsee, Westafrika, dem Nahen Osten, Südamerika und Asien." }
+  ],
+  "risiken": [
+    { "icon": "drop", "titel": "Abhängig vom Ölgeschäft", "kurz": "Kunden sind fast nur Öl und Gas.", "text": "Laut Bericht liegt die einzige große Häufung von Kreditrisiken in der weltweiten Öl- und Gasbranche. Sinken dort die Investitionen, trifft das alle Sparten." },
+    { "icon": "down", "titel": "Schwache kurzfristige Aufträge", "kurz": "Förder-Dienste mit 30 % weniger Umsatz.", "text": "Die kurzfristigen Aufträge rund um Bohrlöcher gingen 2025 stark zurück. Die Firma schloss und verkaufte Standorte und Anlagen." },
+    { "icon": "scale", "titel": "Hohe Abschreibungen", "kurz": "100,3 Mio. $ Wertminderungen 2025.", "text": "Vor allem in der Bohrlochtechnik wurden Anlagen und Vorräte abgeschrieben. Dadurch stand 2025 ein operativer Verlust von 98,0 Mio. $." }
+  ],
+  "quiz": {
+    "frage": "Welche Sparte schrieb 2025 den größten Verlust?",
+    "optionen": ["Offshore-Produkte", "Förder-Dienste", "Bohrlochtechnik"],
+    "richtig": 2,
+    "text": "Die Bohrlochtechnik verlor operativ 124,3 Mio. $, vor allem durch Abschreibungen auf Anlagen und Vorräte."
+  },
+  "belege": [
+    { "titel": "Oil States International: Jahresbericht Form 10-K/A für 2025 (Sparten, Umsatzaufteilung, Auftragsbestand)", "url": "https://www.sec.gov/Archives/edgar/data/1121484/000112148426000012/ois-20251231.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Oil States Announces Fourth Quarter 2025 Results (Pressemitteilung, 20.02.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1121484/000112148426000004/ois_20260220x991.htm", "abgerufen": "2026-12-06" }
+  ]
+}

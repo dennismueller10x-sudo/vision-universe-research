@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-05T09:23:36.169Z",
+  "generatedAt": "2026-12-08T23:30:30.219Z",
   "gate": "FULL_UNIVERSE",
   "universeSource": "SECURITY_MASTER",
   "universeFile": "quant/data/market/security-master/eligibility.json",
@@ -7,293 +7,293 @@
   "engine": "market-factors-1.0.0",
   "benchmark": {
     "id": "SPY",
-    "bars": 8521,
-    "last": "2026-12-04",
+    "bars": 8523,
+    "last": "2026-12-08",
     "returnBasis": "SPLIT_ADJUSTED_PRICE",
     "priceSource": "RECONSTRUCTED_FROM_SPLIT_FACTOR",
     "adjustmentStatus": "adjusted",
     "adjustmentClaim": null,
     "maxLagSessions": 1,
-    "newestSecurityDate": "2026-12-04",
+    "newestSecurityDate": "2026-12-08",
     "lagBehindNewestSessions": 0,
     "securitiesWithoutRelativeStrength": 0,
     "state": "CURRENT"
   },
   "run": {
     "source": "github-actions",
-    "runId": "47498801849",
-    "commit": "9fe957a1c34d7d37a3595bd914f9b97da329ba5d",
-    "runtimeMs": 24089,
-    "msPerSymbol": 4
+    "runId": "48177031809",
+    "commit": "d968b492aa508d7a4e2fff39ae2902e93b07c1cf",
+    "runtimeMs": 18057,
+    "msPerSymbol": 3
   },
   "redistribution": {
     "priceLevels": "WITHHELD",
     "note": "Absolute Kursniveaus (SMA-Werte, 52-Wochen-Hoch/Tief, letzter Kurs) sind Anbieterkurse und bleiben in der Arbeitsablage. Ausgeliefert werden Zustaende, Abstaende und Renditen."
   },
   "coverage": {
-    "requested": 5790,
-    "computed": 5750,
-    "skipped": 40,
+    "requested": 5785,
+    "computed": 5740,
+    "skipped": 45,
     "skippedByReason": {
-      "FAIL": 38,
+      "FAIL": 43,
       "SOURCE_MISSING": 2
     },
     "fieldCoverage": {
       "sma20": {
-        "CALCULATED": 5750,
+        "CALCULATED": 5740,
         "INSUFFICIENT_HISTORY": 0,
         "SOURCE_MISSING": 0,
         "NOT_APPLICABLE": 0
       },
       "priceAboveSMA20": {
-        "CALCULATED": 5750,
+        "CALCULATED": 5740,
         "INSUFFICIENT_HISTORY": 0,
         "SOURCE_MISSING": 0,
         "NOT_APPLICABLE": 0
       },
       "distanceToSMA20": {
-        "CALCULATED": 5750,
+        "CALCULATED": 5740,
         "INSUFFICIENT_HISTORY": 0,
         "SOURCE_MISSING": 0,
         "NOT_APPLICABLE": 0
       },
       "sma50": {
-        "CALCULATED": 5749,
+        "CALCULATED": 5739,
         "INSUFFICIENT_HISTORY": 1,
         "SOURCE_MISSING": 0,
         "NOT_APPLICABLE": 0
       },
       "priceAboveSMA50": {
-        "CALCULATED": 5749,
+        "CALCULATED": 5739,
         "INSUFFICIENT_HISTORY": 1,
         "SOURCE_MISSING": 0,
         "NOT_APPLICABLE": 0
       },
       "distanceToSMA50": {
-        "CALCULATED": 5749,
+        "CALCULATED": 5739,
         "INSUFFICIENT_HISTORY": 1,
         "SOURCE_MISSING": 0,
         "NOT_APPLICABLE": 0
       },
       "sma100": {
-        "CALCULATED": 5677,
-        "INSUFFICIENT_HISTORY": 73,
+        "CALCULATED": 5672,
+        "INSUFFICIENT_HISTORY": 68,
         "SOURCE_MISSING": 0,
         "NOT_APPLICABLE": 0
       },
       "priceAboveSMA100": {
-        "CALCULATED": 5677,
-        "INSUFFICIENT_HISTORY": 73,
+        "CALCULATED": 5672,
+        "INSUFFICIENT_HISTORY": 68,
         "SOURCE_MISSING": 0,
         "NOT_APPLICABLE": 0
       },
       "distanceToSMA100": {
-        "CALCULATED": 5677,
-        "INSUFFICIENT_HISTORY": 73,
+        "CALCULATED": 5672,
+        "INSUFFICIENT_HISTORY": 68,
         "SOURCE_MISSING": 0,
         "NOT_APPLICABLE": 0
       },
       "sma200": {
-        "CALCULATED": 5460,
-        "INSUFFICIENT_HISTORY": 290,
+        "CALCULATED": 5455,
+        "INSUFFICIENT_HISTORY": 285,
         "SOURCE_MISSING": 0,
         "NOT_APPLICABLE": 0
       },
       "priceAboveSMA200": {
-        "CALCULATED": 5460,
-        "INSUFFICIENT_HISTORY": 290,
+        "CALCULATED": 5455,
+        "INSUFFICIENT_HISTORY": 285,
         "SOURCE_MISSING": 0,
         "NOT_APPLICABLE": 0
       },
       "distanceToSMA200": {
-        "CALCULATED": 5460,
-        "INSUFFICIENT_HISTORY": 290,
+        "CALCULATED": 5455,
+        "INSUFFICIENT_HISTORY": 285,
         "SOURCE_MISSING": 0,
         "NOT_APPLICABLE": 0
       },
       "aboveAllSMA": {
-        "CALCULATED": 5460,
-        "INSUFFICIENT_HISTORY": 290,
+        "CALCULATED": 5455,
+        "INSUFFICIENT_HISTORY": 285,
         "SOURCE_MISSING": 0,
         "NOT_APPLICABLE": 0
       },
       "aboveSMA20And50And200": {
-        "CALCULATED": 5460,
-        "INSUFFICIENT_HISTORY": 290,
+        "CALCULATED": 5455,
+        "INSUFFICIENT_HISTORY": 285,
         "SOURCE_MISSING": 0,
         "NOT_APPLICABLE": 0
       },
       "high52w": {
-        "CALCULATED": 5375,
-        "INSUFFICIENT_HISTORY": 375,
+        "CALCULATED": 5370,
+        "INSUFFICIENT_HISTORY": 370,
         "SOURCE_MISSING": 0,
         "NOT_APPLICABLE": 0
       },
       "low52w": {
-        "CALCULATED": 5375,
-        "INSUFFICIENT_HISTORY": 375,
+        "CALCULATED": 5370,
+        "INSUFFICIENT_HISTORY": 370,
         "SOURCE_MISSING": 0,
         "NOT_APPLICABLE": 0
       },
       "distanceTo52wHigh": {
-        "CALCULATED": 5375,
-        "INSUFFICIENT_HISTORY": 375,
+        "CALCULATED": 5370,
+        "INSUFFICIENT_HISTORY": 370,
         "SOURCE_MISSING": 0,
         "NOT_APPLICABLE": 0
       },
       "distanceTo52wLow": {
-        "CALCULATED": 5375,
-        "INSUFFICIENT_HISTORY": 375,
+        "CALCULATED": 5370,
+        "INSUFFICIENT_HISTORY": 370,
         "SOURCE_MISSING": 0,
         "NOT_APPLICABLE": 0
       },
       "newHigh52w": {
-        "CALCULATED": 5375,
-        "INSUFFICIENT_HISTORY": 375,
+        "CALCULATED": 5370,
+        "INSUFFICIENT_HISTORY": 370,
         "SOURCE_MISSING": 0,
         "NOT_APPLICABLE": 0
       },
       "closeAtHigh52w": {
-        "CALCULATED": 5375,
-        "INSUFFICIENT_HISTORY": 375,
+        "CALCULATED": 5370,
+        "INSUFFICIENT_HISTORY": 370,
         "SOURCE_MISSING": 0,
         "NOT_APPLICABLE": 0
       },
       "within5PctOf52wHigh": {
-        "CALCULATED": 5375,
-        "INSUFFICIENT_HISTORY": 375,
+        "CALCULATED": 5370,
+        "INSUFFICIENT_HISTORY": 370,
         "SOURCE_MISSING": 0,
         "NOT_APPLICABLE": 0
       },
       "returns.1M": {
-        "CALCULATED": 5750,
+        "CALCULATED": 5740,
         "INSUFFICIENT_HISTORY": 0,
         "SOURCE_MISSING": 0,
         "NOT_APPLICABLE": 0
       },
       "returns.3M": {
-        "CALCULATED": 5741,
-        "INSUFFICIENT_HISTORY": 9,
+        "CALCULATED": 5733,
+        "INSUFFICIENT_HISTORY": 7,
         "SOURCE_MISSING": 0,
         "NOT_APPLICABLE": 0
       },
       "returns.6M": {
-        "CALCULATED": 5615,
-        "INSUFFICIENT_HISTORY": 135,
+        "CALCULATED": 5609,
+        "INSUFFICIENT_HISTORY": 131,
         "SOURCE_MISSING": 0,
         "NOT_APPLICABLE": 0
       },
       "returns.12M": {
-        "CALCULATED": 5371,
-        "INSUFFICIENT_HISTORY": 379,
+        "CALCULATED": 5367,
+        "INSUFFICIENT_HISTORY": 373,
         "SOURCE_MISSING": 0,
         "NOT_APPLICABLE": 0
       },
       "return12M1M": {
-        "CALCULATED": 5371,
-        "INSUFFICIENT_HISTORY": 379,
+        "CALCULATED": 5367,
+        "INSUFFICIENT_HISTORY": 373,
         "SOURCE_MISSING": 0,
         "NOT_APPLICABLE": 0
       },
       "momentumAcceleration": {
-        "CALCULATED": 5741,
-        "INSUFFICIENT_HISTORY": 9,
+        "CALCULATED": 5733,
+        "INSUFFICIENT_HISTORY": 7,
         "SOURCE_MISSING": 0,
         "NOT_APPLICABLE": 0
       },
       "volatility20d": {
-        "CALCULATED": 5750,
+        "CALCULATED": 5740,
         "INSUFFICIENT_HISTORY": 0,
         "SOURCE_MISSING": 0,
         "NOT_APPLICABLE": 0
       },
       "volatility60d": {
-        "CALCULATED": 5744,
-        "INSUFFICIENT_HISTORY": 6,
+        "CALCULATED": 5735,
+        "INSUFFICIENT_HISTORY": 5,
         "SOURCE_MISSING": 0,
         "NOT_APPLICABLE": 0
       },
       "volatility252d": {
-        "CALCULATED": 5371,
-        "INSUFFICIENT_HISTORY": 379,
+        "CALCULATED": 5367,
+        "INSUFFICIENT_HISTORY": 373,
         "SOURCE_MISSING": 0,
         "NOT_APPLICABLE": 0
       },
       "downsideVolatility252d": {
-        "CALCULATED": 5371,
-        "INSUFFICIENT_HISTORY": 379,
+        "CALCULATED": 5367,
+        "INSUFFICIENT_HISTORY": 373,
         "SOURCE_MISSING": 0,
         "NOT_APPLICABLE": 0
       },
       "maxDrawdown252d": {
-        "CALCULATED": 5375,
-        "INSUFFICIENT_HISTORY": 375,
+        "CALCULATED": 5370,
+        "INSUFFICIENT_HISTORY": 370,
         "SOURCE_MISSING": 0,
         "NOT_APPLICABLE": 0
       },
       "avgVolume20d": {
-        "CALCULATED": 5750,
+        "CALCULATED": 5740,
         "INSUFFICIENT_HISTORY": 0,
         "SOURCE_MISSING": 0,
         "NOT_APPLICABLE": 0
       },
       "avgVolume60d": {
-        "CALCULATED": 5745,
-        "INSUFFICIENT_HISTORY": 5,
+        "CALCULATED": 5736,
+        "INSUFFICIENT_HISTORY": 4,
         "SOURCE_MISSING": 0,
         "NOT_APPLICABLE": 0
       },
       "volumeRatio20over60": {
-        "CALCULATED": 5744,
-        "INSUFFICIENT_HISTORY": 6,
+        "CALCULATED": 5735,
+        "INSUFFICIENT_HISTORY": 5,
         "SOURCE_MISSING": 0,
         "NOT_APPLICABLE": 0
       },
       "volumeSpikeRatio": {
-        "CALCULATED": 5737,
-        "INSUFFICIENT_HISTORY": 6,
-        "SOURCE_MISSING": 7,
+        "CALCULATED": 5729,
+        "INSUFFICIENT_HISTORY": 5,
+        "SOURCE_MISSING": 6,
         "NOT_APPLICABLE": 0
       },
       "volumeBreakout": {
-        "CALCULATED": 5737,
-        "INSUFFICIENT_HISTORY": 13,
+        "CALCULATED": 5729,
+        "INSUFFICIENT_HISTORY": 11,
         "SOURCE_MISSING": 0,
         "NOT_APPLICABLE": 0
       },
       "relativeStrength.1M": {
-        "CALCULATED": 5750,
+        "CALCULATED": 5740,
         "INSUFFICIENT_HISTORY": 0,
         "SOURCE_MISSING": 0,
         "NOT_APPLICABLE": 0
       },
       "relativeStrength.3M": {
-        "CALCULATED": 5741,
-        "INSUFFICIENT_HISTORY": 9,
+        "CALCULATED": 5733,
+        "INSUFFICIENT_HISTORY": 7,
         "SOURCE_MISSING": 0,
         "NOT_APPLICABLE": 0
       },
       "relativeStrength.6M": {
-        "CALCULATED": 5615,
-        "INSUFFICIENT_HISTORY": 135,
+        "CALCULATED": 5609,
+        "INSUFFICIENT_HISTORY": 131,
         "SOURCE_MISSING": 0,
         "NOT_APPLICABLE": 0
       },
       "relativeStrength.12M": {
-        "CALCULATED": 5371,
-        "INSUFFICIENT_HISTORY": 379,
+        "CALCULATED": 5367,
+        "INSUFFICIENT_HISTORY": 373,
         "SOURCE_MISSING": 0,
         "NOT_APPLICABLE": 0
       },
       "relativeStrength12M1M": {
-        "CALCULATED": 5371,
-        "INSUFFICIENT_HISTORY": 379,
+        "CALCULATED": 5367,
+        "INSUFFICIENT_HISTORY": 373,
         "SOURCE_MISSING": 0,
         "NOT_APPLICABLE": 0
       },
       "beta252d": {
-        "CALCULATED": 5388,
-        "INSUFFICIENT_HISTORY": 362,
+        "CALCULATED": 5380,
+        "INSUFFICIENT_HISTORY": 360,
         "SOURCE_MISSING": 0,
         "NOT_APPLICABLE": 0
       }
@@ -304,14 +304,14 @@
         "from": "ref_WPRT",
         "effective": "2026-10-26",
         "predecessorBars": 956,
-        "successorBars": 29
+        "successorBars": 31
       },
       {
         "ticker": "AZR",
         "from": "ref_ADIL",
         "effective": "2026-10-29",
         "predecessorBars": 959,
-        "successorBars": 26
+        "successorBars": 28
       },
       {
         "ticker": "BRNX",
@@ -323,21 +323,21 @@
         "from": "ref_MGPI",
         "effective": "2026-11-02",
         "predecessorBars": 961,
-        "successorBars": 24
+        "successorBars": 26
       },
       {
         "ticker": "CRMN",
         "from": "ref_KAZR",
         "effective": "2026-11-12",
         "predecessorBars": 454,
-        "successorBars": 16
+        "successorBars": 18
       },
       {
         "ticker": "DRK",
         "from": "ref_ANY",
         "effective": "2026-09-17",
         "predecessorBars": 928,
-        "successorBars": 56
+        "successorBars": 58
       },
       {
         "ticker": "EOCN",
@@ -354,70 +354,70 @@
         "from": "ref_VSME",
         "effective": "2026-10-26",
         "predecessorBars": 772,
-        "successorBars": 29
+        "successorBars": 31
       },
       {
         "ticker": "FFR",
         "from": "ref_AIXC",
         "effective": "2026-09-30",
         "predecessorBars": 938,
-        "successorBars": 47
+        "successorBars": 49
       },
       {
         "ticker": "HUCK",
         "from": "ref_DOMO",
         "effective": "2026-09-24",
         "predecessorBars": 934,
-        "successorBars": 51
+        "successorBars": 53
       },
       {
         "ticker": "MTRI",
         "from": "ref_INM",
         "effective": "2026-11-09",
         "predecessorBars": 966,
-        "successorBars": 19
+        "successorBars": 21
       },
       {
         "ticker": "OPNW",
         "from": "ref_VRME",
         "effective": "2026-10-01",
         "predecessorBars": 939,
-        "successorBars": 46
+        "successorBars": 48
       },
       {
         "ticker": "PTIV",
         "from": "ref_PAPL",
         "effective": "2026-10-26",
         "predecessorBars": 702,
-        "successorBars": 29
+        "successorBars": 31
       },
       {
         "ticker": "QUIT",
         "from": "ref_ACHV",
         "effective": "2026-11-10",
         "predecessorBars": 967,
-        "successorBars": 18
+        "successorBars": 20
       },
       {
         "ticker": "SAEN",
         "from": "ref_GNTA",
         "effective": "2026-11-04",
         "predecessorBars": 963,
-        "successorBars": 22
+        "successorBars": 24
       },
       {
         "ticker": "TXCP",
         "from": "ref_TCBI",
         "effective": "2026-11-09",
         "predecessorBars": 966,
-        "successorBars": 17
+        "successorBars": 19
       },
       {
         "ticker": "XGPU",
         "from": "ref_EZRA",
         "effective": "2026-11-10",
         "predecessorBars": 201,
-        "successorBars": 18
+        "successorBars": 20
       }
     ]
   },
@@ -448,6 +448,11 @@
       "message": "stale_last_bar"
     },
     {
+      "ticker": "BOW",
+      "reason": "FAIL",
+      "message": "stale_last_bar"
+    },
+    {
       "ticker": "BRN",
       "reason": "FAIL",
       "message": "unexplained_adjustment_step"
@@ -468,6 +473,11 @@
       "message": "stale_last_bar"
     },
     {
+      "ticker": "DV",
+      "reason": "FAIL",
+      "message": "stale_last_bar"
+    },
+    {
       "ticker": "ESOA",
       "reason": "FAIL",
       "message": "unexplained_adjustment_step"
@@ -479,6 +489,11 @@
     },
     {
       "ticker": "GWH",
+      "reason": "FAIL",
+      "message": "stale_last_bar"
+    },
+    {
+      "ticker": "HZO",
       "reason": "FAIL",
       "message": "stale_last_bar"
     },
@@ -524,6 +539,11 @@
     },
     {
       "ticker": "PASG",
+      "reason": "FAIL",
+      "message": "stale_last_bar"
+    },
+    {
+      "ticker": "PCRX",
       "reason": "FAIL",
       "message": "stale_last_bar"
     },
@@ -578,6 +598,11 @@
       "message": "stale_last_bar"
     },
     {
+      "ticker": "SSTI",
+      "reason": "FAIL",
+      "message": "stale_last_bar"
+    },
+    {
       "ticker": "THRM",
       "reason": "FAIL",
       "message": "unexplained_adjustment_step"
@@ -598,6 +623,11 @@
       "message": "stale_last_bar"
     },
     {
+      "ticker": "VAL",
+      "reason": "FAIL",
+      "message": "stale_last_bar"
+    },
+    {
       "ticker": "VBNK",
       "reason": "FAIL",
       "message": "stale_last_bar"
@@ -613,11 +643,6 @@
       "message": "stale_last_bar"
     },
     {
-      "ticker": "WTIB",
-      "reason": "FAIL",
-      "message": "stale_last_bar"
-    },
-    {
       "ticker": "YHNA",
       "reason": "FAIL",
       "message": "stale_last_bar"
@@ -626,7 +651,7 @@
   "detail": {
     "location": "repository",
     "file": "quant/data/market/factors/factors-FULL_UNIVERSE.json",
-    "symbols": 5750
+    "symbols": 5740
   },
   "canary": [
     {
@@ -638,55 +663,55 @@
       "instrumentType": "EQUITY_COMMON",
       "dataQuality": "PASS",
       "dataQualityReason": "clean",
-      "bars": 2999,
-      "asOf": "2026-12-04",
+      "bars": 3001,
+      "asOf": "2026-12-08",
       "basis": "close",
       "adjustmentStatus": "adjusted",
       "providedBasis": "TOTAL_RETURN",
       "returnBasis": "SPLIT_ADJUSTED_PRICE",
       "priceSource": "RECONSTRUCTED_FROM_SPLIT_FACTOR",
       "values": {
-        "priceAboveSMA20": false,
-        "distanceToSMA20": -0.015091,
+        "priceAboveSMA20": true,
+        "distanceToSMA20": 0.006705,
         "priceAboveSMA50": true,
-        "distanceToSMA50": 0.003403,
+        "distanceToSMA50": 0.025703,
         "priceAboveSMA100": true,
-        "distanceToSMA100": 0.038067,
+        "distanceToSMA100": 0.061455,
         "priceAboveSMA200": true,
-        "distanceToSMA200": 0.126502,
-        "aboveAllSMA": false,
-        "aboveSMA20And50And200": false,
-        "distanceTo52wHigh": -0.04146,
-        "distanceTo52wLow": 0.420877,
+        "distanceToSMA200": 0.14991,
+        "aboveAllSMA": true,
+        "aboveSMA20And50And200": true,
+        "distanceTo52wHigh": -0.01879,
+        "distanceTo52wLow": 0.454482,
         "newHigh52w": false,
         "closeAtHigh52w": false,
         "within5PctOf52wHigh": true,
         "returns": {
-          "1M": -0.010415,
-          "3M": 0.080945,
-          "6M": 0.125366,
-          "12M": 0.217209
+          "1M": 0.034115,
+          "3M": 0.122756,
+          "6M": 0.218551,
+          "12M": 0.269998
         },
-        "return12M1M": 0.230019,
-        "momentumAcceleration": -0.037397,
-        "volatility20d": 0.182625,
-        "volatility60d": 0.20347,
-        "volatility252d": 0.249422,
-        "downsideVolatility252d": 0.174307,
+        "return12M1M": 0.228101,
+        "momentumAcceleration": -0.006804,
+        "volatility20d": 0.170846,
+        "volatility60d": 0.203102,
+        "volatility252d": 0.249437,
+        "downsideVolatility252d": 0.17374,
         "maxDrawdown252d": -0.127062,
-        "avgVolume20d": 41200491,
-        "avgVolume60d": 42419730,
-        "volumeRatio20over60": 0.9713,
-        "volumeSpikeRatio": 0.8104,
+        "avgVolume20d": 40043520,
+        "avgVolume60d": 42031239,
+        "volumeRatio20over60": 0.9527,
+        "volumeSpikeRatio": 0.9231,
         "volumeBreakout": false,
         "relativeStrength": {
-          "1M": 0.041359,
-          "3M": 0.134062,
-          "6M": 0.131031,
-          "12M": 0.133947
+          "1M": 0.048523,
+          "3M": 0.16697,
+          "6M": 0.21503,
+          "12M": 0.184152
         },
-        "relativeStrength12M1M": 0.092588,
-        "beta252d": 0.559588
+        "relativeStrength12M1M": 0.13563,
+        "beta252d": 0.555886
       },
       "fieldStatus": {
         "sma20": "WITHHELD_REDISTRIBUTION",
@@ -743,12 +768,12 @@
         "basis": "TOTAL_RETURN",
         "priceSource": "PROVIDER_COLUMN",
         "returns": {
-          "1M": -0.010415,
-          "3M": 0.080945,
-          "6M": 0.126352,
-          "12M": 0.220554
+          "1M": 0.034115,
+          "3M": 0.122756,
+          "6M": 0.219618,
+          "12M": 0.273487
         },
-        "return12M1M": 0.233399,
+        "return12M1M": 0.231475,
         "fieldStatus": {
           "returns.1M": "CALCULATED",
           "returns.3M": "CALCULATED",
@@ -767,8 +792,8 @@
       "instrumentType": "EQUITY_COMMON",
       "dataQuality": "PASS",
       "dataQualityReason": "clean",
-      "bars": 2999,
-      "asOf": "2026-12-04",
+      "bars": 3001,
+      "asOf": "2026-12-08",
       "basis": "close",
       "adjustmentStatus": "adjusted",
       "providedBasis": "TOTAL_RETURN",
@@ -776,46 +801,46 @@
       "priceSource": "RECONSTRUCTED_FROM_SPLIT_FACTOR",
       "values": {
         "priceAboveSMA20": false,
-        "distanceToSMA20": -0.030622,
+        "distanceToSMA20": -0.042558,
         "priceAboveSMA50": false,
-        "distanceToSMA50": -0.044497,
+        "distanceToSMA50": -0.060483,
         "priceAboveSMA100": false,
-        "distanceToSMA100": -0.07332,
+        "distanceToSMA100": -0.090209,
         "priceAboveSMA200": false,
-        "distanceToSMA200": -0.023801,
+        "distanceToSMA200": -0.043474,
         "aboveAllSMA": false,
         "aboveSMA20And50And200": false,
-        "distanceTo52wHigh": -0.132742,
-        "distanceTo52wLow": 0.138839,
+        "distanceTo52wHigh": -0.149986,
+        "distanceTo52wLow": 0.116195,
         "newHigh52w": false,
         "closeAtHigh52w": false,
         "within5PctOf52wHigh": false,
         "returns": {
-          "1M": -0.097299,
-          "3M": -0.113735,
-          "6M": 0.017543,
-          "12M": 0.018326
+          "1M": -0.068642,
+          "3M": -0.121733,
+          "6M": -0.003742,
+          "12M": -0.011141
         },
-        "return12M1M": 0.128088,
-        "momentumAcceleration": -0.059387,
-        "volatility20d": 0.228487,
-        "volatility60d": 0.226325,
-        "volatility252d": 0.229705,
-        "downsideVolatility252d": 0.170063,
+        "return12M1M": 0.061738,
+        "momentumAcceleration": -0.028064,
+        "volatility20d": 0.21028,
+        "volatility60d": 0.224542,
+        "volatility252d": 0.229774,
+        "downsideVolatility252d": 0.170625,
         "maxDrawdown252d": -0.154717,
-        "avgVolume20d": 6524209,
-        "avgVolume60d": 7435805,
-        "volumeRatio20over60": 0.8774,
-        "volumeSpikeRatio": 0.8975,
+        "avgVolume20d": 6536668,
+        "avgVolume60d": 7435021,
+        "volumeRatio20over60": 0.8792,
+        "volumeSpikeRatio": 1.5172,
         "volumeBreakout": false,
         "relativeStrength": {
-          "1M": -0.050536,
-          "3M": -0.064513,
-          "6M": 0.030314,
-          "12M": -0.044454
+          "1M": -0.056135,
+          "3M": -0.078622,
+          "6M": 0.013619,
+          "12M": -0.066067
         },
-        "relativeStrength12M1M": 0.006082,
-        "beta252d": 0.756078
+        "relativeStrength12M1M": -0.009932,
+        "beta252d": 0.754619
       },
       "fieldStatus": {
         "sma20": "WITHHELD_REDISTRIBUTION",
@@ -872,12 +897,12 @@
         "basis": "TOTAL_RETURN",
         "priceSource": "PROVIDER_COLUMN",
         "returns": {
-          "1M": -0.097299,
-          "3M": -0.109321,
-          "6M": 0.027153,
-          "12M": 0.037793
+          "1M": -0.068642,
+          "3M": -0.117359,
+          "6M": 0.005667,
+          "12M": 0.007763
         },
-        "return12M1M": 0.149654,
+        "return12M1M": 0.082036,
         "fieldStatus": {
           "returns.1M": "CALCULATED",
           "returns.3M": "CALCULATED",
@@ -896,8 +921,8 @@
       "instrumentType": "EQUITY_COMMON",
       "dataQuality": "PASS",
       "dataQualityReason": "clean",
-      "bars": 2999,
-      "asOf": "2026-12-04",
+      "bars": 3001,
+      "asOf": "2026-12-08",
       "basis": "close",
       "adjustmentStatus": "adjusted",
       "providedBasis": "TOTAL_RETURN",
@@ -905,46 +930,46 @@
       "priceSource": "RECONSTRUCTED_FROM_SPLIT_FACTOR",
       "values": {
         "priceAboveSMA20": false,
-        "distanceToSMA20": -0.101798,
+        "distanceToSMA20": -0.034624,
         "priceAboveSMA50": false,
-        "distanceToSMA50": -0.129158,
+        "distanceToSMA50": -0.073916,
         "priceAboveSMA100": false,
-        "distanceToSMA100": -0.09114,
+        "distanceToSMA100": -0.039576,
         "priceAboveSMA200": true,
-        "distanceToSMA200": 0.006444,
+        "distanceToSMA200": 0.064732,
         "aboveAllSMA": false,
         "aboveSMA20And50And200": false,
-        "distanceTo52wHigh": -0.195207,
-        "distanceTo52wLow": 0.28866,
+        "distanceTo52wHigh": -0.147134,
+        "distanceTo52wLow": 0.365636,
         "newHigh52w": false,
         "closeAtHigh52w": false,
         "within5PctOf52wHigh": false,
         "returns": {
-          "1M": -0.190356,
-          "3M": -0.09946,
-          "6M": 0.079991,
-          "12M": -0.058045
+          "1M": -0.101261,
+          "3M": -0.030042,
+          "6M": 0.182122,
+          "12M": -0.012998
         },
-        "return12M1M": 0.163419,
-        "momentumAcceleration": -0.157203,
-        "volatility20d": 0.256727,
-        "volatility60d": 0.289457,
-        "volatility252d": 0.337576,
+        "return12M1M": 0.098208,
+        "momentumAcceleration": -0.091247,
+        "volatility20d": 0.295229,
+        "volatility60d": 0.300452,
+        "volatility252d": 0.340286,
         "downsideVolatility252d": 0.227227,
         "maxDrawdown252d": -0.282895,
-        "avgVolume20d": 26790841,
-        "avgVolume60d": 24655396,
-        "volumeRatio20over60": 1.0866,
-        "volumeSpikeRatio": 1.0396,
+        "avgVolume20d": 26614636,
+        "avgVolume60d": 24826738,
+        "volumeRatio20over60": 1.072,
+        "volumeSpikeRatio": 0.9874,
         "volumeBreakout": false,
         "relativeStrength": {
-          "1M": -0.159333,
-          "3M": -0.048534,
-          "6M": 0.089876,
-          "12M": -0.122412
+          "1M": -0.091786,
+          "3M": 0.020681,
+          "6M": 0.184679,
+          "12M": -0.067946
         },
-        "relativeStrength12M1M": 0.036921,
-        "beta252d": 0.926008
+        "relativeStrength12M1M": 0.02384,
+        "beta252d": 0.92007
       },
       "fieldStatus": {
         "sma20": "WITHHELD_REDISTRIBUTION",
@@ -1001,12 +1026,12 @@
         "basis": "TOTAL_RETURN",
         "priceSource": "PROVIDER_COLUMN",
         "returns": {
-          "1M": -0.188764,
-          "3M": -0.097689,
-          "6M": 0.084162,
-          "12M": -0.05019
+          "1M": -0.099493,
+          "3M": -0.028134,
+          "6M": 0.186687,
+          "12M": -0.004767
         },
-        "return12M1M": 0.170818,
+        "return12M1M": 0.105192,
         "fieldStatus": {
           "returns.1M": "CALCULATED",
           "returns.3M": "CALCULATED",
@@ -1025,8 +1050,8 @@
       "instrumentType": "EQUITY_COMMON",
       "dataQuality": "PASS",
       "dataQualityReason": "clean",
-      "bars": 2999,
-      "asOf": "2026-12-04",
+      "bars": 3001,
+      "asOf": "2026-12-08",
       "basis": "close",
       "adjustmentStatus": "adjusted",
       "providedBasis": "TOTAL_RETURN",
@@ -1034,46 +1059,46 @@
       "priceSource": "RECONSTRUCTED_FROM_SPLIT_FACTOR",
       "values": {
         "priceAboveSMA20": false,
-        "distanceToSMA20": -0.116305,
+        "distanceToSMA20": -0.144814,
         "priceAboveSMA50": false,
-        "distanceToSMA50": -0.287099,
+        "distanceToSMA50": -0.319562,
         "priceAboveSMA100": false,
-        "distanceToSMA100": -0.323431,
+        "distanceToSMA100": -0.362409,
         "priceAboveSMA200": false,
-        "distanceToSMA200": -0.312055,
+        "distanceToSMA200": -0.354482,
         "aboveAllSMA": false,
         "aboveSMA20And50And200": false,
-        "distanceTo52wHigh": -0.429634,
-        "distanceTo52wLow": 0.11494,
+        "distanceTo52wHigh": -0.466409,
+        "distanceTo52wLow": 0.043052,
         "newHigh52w": false,
         "closeAtHigh52w": false,
         "within5PctOf52wHigh": false,
         "returns": {
-          "1M": -0.306401,
-          "3M": -0.397421,
-          "6M": -0.323208,
-          "12M": -0.227073
+          "1M": -0.304222,
+          "3M": -0.419413,
+          "6M": -0.376243,
+          "12M": -0.288087
         },
-        "return12M1M": 0.114372,
-        "momentumAcceleration": -0.173927,
-        "volatility20d": 1.233522,
-        "volatility60d": 0.778961,
-        "volatility252d": 0.508417,
-        "downsideVolatility252d": 0.341621,
+        "return12M1M": 0.02319,
+        "momentumAcceleration": -0.164418,
+        "volatility20d": 1.230427,
+        "volatility60d": 0.783959,
+        "volatility252d": 0.511232,
+        "downsideVolatility252d": 0.346728,
         "maxDrawdown252d": -0.475297,
-        "avgVolume20d": 368779098,
-        "avgVolume60d": 196585342,
-        "volumeRatio20over60": 1.8759,
-        "volumeSpikeRatio": 0.8931,
+        "avgVolume20d": 364782163,
+        "avgVolume60d": 202162032,
+        "volumeRatio20over60": 1.8044,
+        "volumeSpikeRatio": 0.6285,
         "volumeBreakout": false,
         "relativeStrength": {
-          "1M": -0.314033,
-          "3M": -0.450311,
-          "6M": -0.377469,
-          "12M": -0.320184
+          "1M": -0.347748,
+          "3M": -0.492532,
+          "6M": -0.454627,
+          "12M": -0.394663
         },
-        "relativeStrength12M1M": -0.006151,
-        "beta252d": 2.384161
+        "relativeStrength12M1M": -0.046915,
+        "beta252d": 2.396023
       },
       "fieldStatus": {
         "sma20": "WITHHELD_REDISTRIBUTION",
@@ -1130,12 +1155,12 @@
         "basis": "TOTAL_RETURN",
         "priceSource": "PROVIDER_COLUMN",
         "returns": {
-          "1M": -0.305258,
-          "3M": -0.395737,
-          "6M": -0.321317,
-          "12M": -0.223943
+          "1M": -0.303076,
+          "3M": -0.41779,
+          "6M": -0.3745,
+          "12M": -0.285243
         },
-        "return12M1M": 0.117044,
+        "return12M1M": 0.025587,
         "fieldStatus": {
           "returns.1M": "CALCULATED",
           "returns.3M": "CALCULATED",
@@ -1154,55 +1179,55 @@
       "instrumentType": "EQUITY_COMMON",
       "dataQuality": "PASS",
       "dataQualityReason": "clean",
-      "bars": 2999,
-      "asOf": "2026-12-04",
+      "bars": 3001,
+      "asOf": "2026-12-08",
       "basis": "close",
       "adjustmentStatus": "adjusted",
       "providedBasis": "TOTAL_RETURN",
       "returnBasis": "SPLIT_ADJUSTED_PRICE",
       "priceSource": "RECONSTRUCTED_FROM_SPLIT_FACTOR",
       "values": {
-        "priceAboveSMA20": false,
-        "distanceToSMA20": -0.00413,
+        "priceAboveSMA20": true,
+        "distanceToSMA20": 0.000323,
         "priceAboveSMA50": false,
-        "distanceToSMA50": -0.039162,
+        "distanceToSMA50": -0.03676,
         "priceAboveSMA100": false,
-        "distanceToSMA100": -0.01051,
+        "distanceToSMA100": -0.009734,
         "priceAboveSMA200": true,
-        "distanceToSMA200": 0.03183,
+        "distanceToSMA200": 0.033745,
         "aboveAllSMA": false,
         "aboveSMA20And50And200": false,
-        "distanceTo52wHigh": -0.138992,
-        "distanceTo52wLow": 0.416107,
+        "distanceTo52wHigh": -0.136658,
+        "distanceTo52wLow": 0.419946,
         "newHigh52w": false,
         "closeAtHigh52w": false,
         "within5PctOf52wHigh": false,
         "returns": {
-          "1M": -0.041177,
-          "3M": 0.017746,
-          "6M": 0.082577,
-          "12M": 0.377759
+          "1M": -0.01887,
+          "3M": -0.009073,
+          "6M": 0.092875,
+          "12M": 0.39643
         },
-        "return12M1M": 0.436927,
-        "momentumAcceleration": -0.047092,
-        "volatility20d": 0.217246,
-        "volatility60d": 0.26365,
-        "volatility252d": 0.273373,
-        "downsideVolatility252d": 0.193878,
+        "return12M1M": 0.423288,
+        "momentumAcceleration": -0.015846,
+        "volatility20d": 0.2162,
+        "volatility60d": 0.263369,
+        "volatility252d": 0.273229,
+        "downsideVolatility252d": 0.19373,
         "maxDrawdown252d": -0.206508,
-        "avgVolume20d": 13587067,
-        "avgVolume60d": 13431513,
-        "volumeRatio20over60": 1.0116,
-        "volumeSpikeRatio": 0.7858,
+        "avgVolume20d": 12890941,
+        "avgVolume60d": 13327814,
+        "volumeRatio20over60": 0.9672,
+        "volumeSpikeRatio": 0.7343,
         "volumeBreakout": false,
         "relativeStrength": {
-          "1M": 0.00978,
-          "3M": 0.073817,
-          "6M": 0.092268,
-          "12M": 0.257844
+          "1M": -0.004074,
+          "3M": 0.042069,
+          "6M": 0.106179,
+          "12M": 0.279056
         },
-        "relativeStrength12M1M": 0.248065,
-        "beta252d": -0.483745
+        "relativeStrength12M1M": 0.28313,
+        "beta252d": -0.479366
       },
       "fieldStatus": {
         "sma20": "WITHHELD_REDISTRIBUTION",
@@ -1259,12 +1284,12 @@
         "basis": "TOTAL_RETURN",
         "priceSource": "PROVIDER_COLUMN",
         "returns": {
-          "1M": -0.035029,
-          "3M": 0.024272,
-          "6M": 0.096469,
-          "12M": 0.414189
+          "1M": -0.012579,
+          "3M": -0.002719,
+          "6M": 0.106899,
+          "12M": 0.433355
         },
-        "return12M1M": 0.465525,
+        "return12M1M": 0.451614,
         "fieldStatus": {
           "returns.1M": "CALCULATED",
           "returns.3M": "CALCULATED",

@@ -1,17 +1,22 @@
 {
  "schemaVersion": "discover-series-long-index-1.0.0",
- "generatedAt": "2026-12-06T07:43:44.088Z",
+ "generatedAt": "2026-12-09T04:21:30.480Z",
  "note": "Lange Discover-Kursreihen (Wochenschluss, split-bereinigt) aus der Historienablage. Erzeugt von scripts/market/publish-long-series.mjs; geprueft von assert-public-data-hygiene.mjs.",
  "grain": "weekly",
  "range": "MAX",
- "count": 5601,
+ "count": 5598,
  "pathPattern": "/quant/data/market/discover-series-long/<securityId>.json",
  "summary": {
-  "requested": 5786,
-  "written": 5558,
-  "unchanged": 43,
-  "missing": 1,
-  "tooShort": 184,
+  "requested": 2,
+  "written": 2,
+  "unchanged": 0,
+  "missing": 0,
+  "tooShort": 0,
   "failed": 0
+ },
+ "pruned": {
+  "at": "2026-12-09T06:21:37.975Z",
+  "removed": 2,
+  "reason": "nicht mehr im Umfang (--prune-only)"
  }
 }

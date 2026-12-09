@@ -1,0 +1,48 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "NI",
+  "stand": "2026-12-06",
+  "hook": "Ein Gasversorger baut Kraftwerke für *Amazon*.",
+  "satz": "Ein regulierter Versorger aus Indiana mit rund 3,8 Millionen Kunden in sechs US-Bundesstaaten, die meisten davon Erdgaskunden.",
+  "karte": "Gas und Strom im Mittleren Westen",
+  "bausteine": [
+    { "icon": "drop", "name": "Erdgasnetze" },
+    { "icon": "bolt", "name": "Strom" },
+    { "icon": "building", "name": "Rechenzentren" }
+  ],
+  "segmente": {
+    "gj": 2025,
+    "einheit": "Mio. $",
+    "items": [
+      { "name": "Columbia (Gas)", "icon": "drop", "umsatz": 3330.0, "gewinn": 895.1, "text": "Die Columbia-Gasversorger in mehreren Bundesstaaten. 3.330 Mio. $ Umsatz, 895 Mio. $ operativer Gewinn." },
+      { "name": "NIPSCO (Gas und Strom)", "icon": "bolt", "umsatz": 3307.3, "gewinn": 938.1, "text": "Gas und Strom im Norden Indianas, mit eigenen Kraftwerken. 3.307 Mio. $ Umsatz, 938 Mio. $ operativer Gewinn." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent der rund 3,8 Millionen Kunden von NiSource sind Erdgaskunden?",
+    "antwort": 87,
+    "einheit": "%",
+    "text": "Rund 3,3 Millionen Kunden beziehen Erdgas, rund 0,5 Millionen Strom. Das sind etwa 87 % Gaskunden."
+  },
+  "staerken": [
+    { "icon": "lock", "titel": "Voll reguliertes Geschäft", "kurz": "Tarife genehmigt die Aufsicht.", "text": "Fast der gesamte operative Gewinn stammt laut Jahresbericht aus regulierten Versorgern. Sie haben in ihren Netzgebieten keinen direkten Wettbewerber." },
+    { "icon": "building", "titel": "Vertrag mit Amazon", "kurz": "Strom für Rechenzentren.", "text": "Die Tochter NIPSCO liefert Strom für Rechenzentren von Amazon Data Services. Dafür sollen zwei Gaskraftwerksblöcke mit je 1.300 Megawatt und 400 Megawatt Batteriespeicher entstehen." },
+    { "icon": "gear", "titel": "Großer Investitionsplan", "kurz": "Rund 28 Mrd. $ von 2026 bis 2030.", "text": "NiSource plant von 2026 bis 2030 rund 21 Mrd. $ für das Stammgeschäft und rund 7 Mrd. $ für die Anlagen zum Amazon-Vertrag. Blackstone ist mit 19,9 % an der Kraftwerks-Holding beteiligt." }
+  ],
+  "risiken": [
+    { "icon": "users", "titel": "Abhängig von einem Großkunden", "kurz": "Amazon darf die Menge halbieren.", "text": "Amazon kann die zugesagte Leistung bis Ende März 2029 einmalig auf 1.200 Megawatt halbieren oder den Vertrag kündigen. Dann fielen die erwarteten Erträge niedriger aus." },
+    { "icon": "factory", "titel": "Kohleausstieg mit Hürden", "kurz": "Notverfügung hält Kraftwerk am Netz.", "text": "NiSource will die Kohlekraftwerke ersetzen. Im Dezember 2025 ordnete der US-Energieminister an, dass das Kohlekraftwerk R.M. Schahfer vorerst weiterlaufen muss." },
+    { "icon": "pct", "titel": "Hoher Kapitalbedarf", "kurz": "Bauprojekte kosten Milliarden.", "text": "Die Investitionen werden mit Schulden, neuen Aktien und Partnerkapital bezahlt. Verzögerungen oder höhere Baukosten treffen das Ergebnis, ebenso höhere Zinsen." }
+  ],
+  "quiz": {
+    "frage": "Für welchen Konzern baut NiSource neue Kraftwerke?",
+    "optionen": ["Amazon", "Tesla", "Walmart"],
+    "richtig": 0,
+    "text": "Die Tochter NIPSCO versorgt Rechenzentren von Amazon Data Services und baut dafür Gaskraftwerke und Speicher."
+  },
+  "belege": [
+    { "titel": "NiSource: Form 10-K für das Geschäftsjahr 2025 (Sparten, Kunden, Amazon-Vertrag, Blackstone)", "url": "https://www.sec.gov/Archives/edgar/data/1111711/000111171126000027/nix-20251231.htm", "abgerufen": "2026-12-06" },
+    { "titel": "NiSource Announces Full-Year 2025 Results (11.02.2026)", "url": "https://www.nisource.com/news/article/nisource-announces-full-year-2025-results", "abgerufen": "2026-12-06" },
+    { "titel": "NiSource: Ergänzende Finanzinformationen viertes Quartal 2025", "url": "https://s1.q4cdn.com/829981032/files/doc_earnings/2025/q4/supplemental-info/NiSource-4Q2025-Supplemental-Financial-Information-FINAL.pdf", "abgerufen": "2026-12-06" }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "REKR",
+  "stand": "2026-12-07",
+  "hook": "Eine Firma, die *Autos zählt* und damit Behörden beliefert.",
+  "satz": "Rekor Systems wertet mit KI Verkehrskameras aus: Verkehrsdaten für Straßenplaner, Kennzeichenerkennung für Polizei und Sicherheit.",
+  "karte": "KI für Straße und Verkehr",
+  "bausteine": [
+    { "icon": "car", "name": "Verkehrsdaten" },
+    { "icon": "eye", "name": "Kennzeichen" },
+    { "icon": "cloud", "name": "Software-Abos" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Urbane Mobilität", "icon": "car", "anteil": 60, "text": "Verkehrszählung nach Fahrzeugklasse und Tempo für Behörden, als Datendienst oder mit Geräten. 29,3 Mio. $." },
+      { "name": "Öffentliche Sicherheit", "icon": "shield", "anteil": 36, "text": "Kennzeichen- und Fahrzeugerkennung auf fast jeder Kamera für Polizei und Firmen. 17,4 Mio. $." },
+      { "name": "Verkehrsmanagement", "icon": "antenna", "anteil": 4, "text": "Leitstellen-Software, die Unfälle und Staus früh meldet. 1,7 Mio. $." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent vom Umsatz 2025 waren wiederkehrende Einnahmen aus Abos und Datendiensten?",
+    "antwort": 49,
+    "einheit": "%",
+    "text": "23,9 von 48,5 Mio. $ Umsatz kamen 2025 aus wiederkehrenden Verträgen, der Rest aus Geräten und Projekten."
+  },
+  "staerken": [
+    { "icon": "loop", "titel": "Fast halb wiederkehrend", "kurz": "Abos laufen meist 1–5 Jahre.", "text": "Software- und Datenverträge laufen laut Jahresbericht meist ein bis fünf Jahre. Das macht einen Teil des Umsatzes planbarer." },
+    { "icon": "code", "titel": "Läuft auf vorhandenen Kameras", "kurz": "Keine eigene Hardware nötig.", "text": "Die Kennzeichenerkennung Rekor Scout funktioniert mit fast jeder IP-, Verkehrs- oder Sicherheitskamera." },
+    { "icon": "users", "titel": "Breite Kundschaft", "kurz": "Kein Kunde über 10 %.", "text": "2025 brachte nur ein Kunde genau 10 % des Umsatzes, alle anderen weniger. Kunden sind vor allem Behörden und Firmen." }
+  ],
+  "risiken": [
+    { "icon": "down", "titel": "Hohe Verluste", "kurz": "31,5 Mio. $ Verlust in 2025.", "text": "Bei 48,5 Mio. $ Umsatz verlor Rekor 2025 rund 31,5 Mio. $. Das Unternehmen schreibt seit der Gründung Verluste." },
+    { "icon": "wallet", "titel": "Fortbestand fraglich", "kurz": "Geld reicht nicht für 12 Monate.", "text": "Laut Jahresbericht reicht das vorhandene Geld nicht für die nächsten zwölf Monate. Es bestehen erhebliche Zweifel am Fortbestand." },
+    { "icon": "lock", "titel": "Datenschutz-Regeln", "kurz": "Kennzeichen sind heikle Daten.", "text": "Das Erfassen und Speichern von Fahrzeug- und Personendaten unterliegt strengen Datenschutzgesetzen, die sich ändern können." }
+  ],
+  "quiz": {
+    "frage": "Welcher Bereich bringt Rekor den meisten Umsatz?",
+    "optionen": ["Verkehrsmanagement", "Öffentliche Sicherheit", "Urbane Mobilität"],
+    "richtig": 2,
+    "text": "Urbane Mobilität, also Verkehrsdaten für Straßenplaner, brachte 2025 rund 60 % des Umsatzes."
+  },
+  "belege": [
+    { "titel": "Rekor Systems: Jahresbericht 2025 (Form 10-K)", "url": "https://www.sec.gov/Archives/edgar/data/1697851/000143774926010647/rekr20251231_10k.htm", "abgerufen": "2026-12-07" },
+    { "titel": "Rekor Systems: Mitteilung zum Jahresergebnis 2025 (Form 8-K)", "url": "https://www.sec.gov/Archives/edgar/data/1697851/000143774926010672/rekr20260330_8k.htm", "abgerufen": "2026-12-07" }
+  ]
+}

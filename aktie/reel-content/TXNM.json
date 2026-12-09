@@ -1,0 +1,48 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "TXNM",
+  "stand": "2026-12-06",
+  "hook": "Strom für Albuquerque – und für ein Rechenzentrum von *Meta*.",
+  "satz": "Eine Holding mit zwei regulierten Stromversorgern in New Mexico und Texas, die rund 842.000 Haushalte und Firmen beliefern oder anschließen.",
+  "karte": "Strom für New Mexico und Texas",
+  "bausteine": [
+    { "icon": "bolt", "name": "Kraftwerke" },
+    { "icon": "antenna", "name": "Stromnetz" },
+    { "icon": "scale", "name": "Regulierung" }
+  ],
+  "segmente": {
+    "gj": 2025,
+    "einheit": "Mio. $",
+    "items": [
+      { "name": "PNM (New Mexico)", "icon": "bolt", "umsatz": 1484.3, "gewinn": 87.1, "text": "Erzeugt, transportiert und verteilt Strom, unter anderem in Albuquerque und Santa Fe. 87,1 Mio. $ Sparten-Gewinn." },
+      { "name": "TNMP (Texas)", "icon": "antenna", "umsatz": 681.3, "gewinn": 124.3, "text": "Betreibt nur Leitungen: transportiert Strom für Händler zu Kunden in Texas. 124,3 Mio. $ Sparten-Gewinn." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Das Texas-Netz TNMP bringt knapp ein Drittel vom Umsatz. Wie viel vom Gewinn der beiden Versorger?",
+    "antwort": 59,
+    "einheit": "%",
+    "text": "124,3 von 211,4 Mio. $ Sparten-Gewinn kamen 2025 aus Texas, also rund 59 %."
+  },
+  "staerken": [
+    { "icon": "scale", "titel": "Regulierte Preise", "kurz": "Behörden legen die Tarife fest.", "text": "Beide Versorger arbeiten unter staatlicher Aufsicht. Die Tarife sollen Kosten und eine genehmigte Verzinsung des Kapitals decken." },
+    { "icon": "up", "titel": "Wachsender Strombedarf", "kurz": "Industrieabsatz bei PNM plus 20 %.", "text": "Der Stromabsatz an Industriekunden von PNM stieg 2025 um 20,3 %, unter anderem durch ein Rechenzentrum von Meta." },
+    { "icon": "antenna", "titel": "Reines Netz in Texas", "kurz": "Keine eigenen Kraftwerke.", "text": "TNMP betreibt nur Leitungen und verdient am Transport. Stromhändler zahlen TNMP dafür, dass ihr Strom durch das Netz fließt." }
+  ],
+  "risiken": [
+    { "icon": "building", "titel": "Offene Übernahme", "kurz": "Blackstone will TXNM übernehmen.", "text": "Ein Fonds von Blackstone Infrastructure will TXNM übernehmen. Stand Juli 2026: Texas hat zugestimmt, die Aufsicht in New Mexico noch nicht. Frist: 31.05.2027." },
+    { "icon": "scale", "titel": "Abhängig von Behörden", "kurz": "Tarife brauchen Genehmigung.", "text": "Ob Investitionen über höhere Tarife zurückfließen, entscheiden die Aufsichten in New Mexico und Texas. Kürzungen schmälern den Gewinn." },
+    { "icon": "leaf", "titel": "Umbau der Kraftwerke", "kurz": "Ab 2045 nur noch CO2-frei.", "text": "Ein Gesetz in New Mexico verlangt bis 2045 komplett CO2-freien Strom. PNM will dafür seinen Anteil am Kohlekraftwerk Four Corners abgeben und braucht Ersatz." }
+  ],
+  "quiz": {
+    "frage": "Was macht die Texas-Tochter TNMP?",
+    "optionen": ["Betreibt Kohlekraftwerke", "Transportiert Strom im Netz", "Bohrt nach Gas"],
+    "richtig": 1,
+    "text": "TNMP betreibt Leitungen und bringt Strom von Händlern zu den Kunden. Eigene Kraftwerke hat nur PNM."
+  },
+  "belege": [
+    { "titel": "TXNM Energy: Form 10-K für das Geschäftsjahr 2025 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1108426/000110842626000006/pnm-20251231.htm", "abgerufen": "2026-12-06" },
+    { "titel": "TXNM Energy und Blackstone Infrastructure verlängern die Fusionsvereinbarung (Juli 2026)", "url": "https://www.barchart.com/story/news/3342020/txnm-energy-and-blackstone-infrastructure-extend-merger-agreement", "abgerufen": "2026-12-06" },
+    { "titel": "Albuquerque Journal: TXNM und Blackstone verlängern Frist nach Rückschlag bei der Aufsicht", "url": "https://www.abqjournal.com/business/txnm-blackstone-extend-115-billion-sale-deadline-after-regulatory-setback/3084994", "abgerufen": "2026-12-06" }
+  ]
+}

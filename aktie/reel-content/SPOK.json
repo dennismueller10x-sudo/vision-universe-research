@@ -1,0 +1,50 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "SPOK",
+  "stand": "2026-12-06",
+  "hook": "Rund 675.000 *Pager* dieser Firma sind noch im Einsatz.",
+  "satz": "Anbieter für Kommunikation im Krankenhaus: vermietet Pager über ein eigenes Funknetz und verkauft Software für Alarme und Telefonzentralen.",
+  "karte": "Pager und Klinik-Software",
+  "bausteine": [
+    { "icon": "antenna", "name": "Pager-Netz" },
+    { "icon": "code", "name": "Software" },
+    { "icon": "health", "name": "Kliniken" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Pager-Dienste", "icon": "antenna", "anteil": 49, "text": "Monatliche Gebühren für Pager im eigenen Funknetz. 68,6 Mio. $." },
+      { "name": "Wartung und Abos", "icon": "loop", "anteil": 26, "text": "Laufende Wartung und Abos für die Software Spok Care Connect. 36,4 Mio. $." },
+      { "name": "Projekte", "icon": "gear", "anteil": 11, "text": "Einrichtung und Anpassung der Software in Kliniken. 15,5 Mio. $." },
+      { "name": "Software-Lizenzen", "icon": "key", "anteil": 5, "text": "Einmalige Lizenzen für die Software. 7,3 Mio. $." },
+      { "name": "Managed Services", "icon": "users", "anteil": 5, "text": "Spok betreibt die Software dauerhaft für Kunden. 6,6 Mio. $, doppelt so viel wie 2024." },
+      { "name": "Geräte und Sonstiges", "icon": "box", "anteil": 4, "text": "Verkauf von Geräten und Hardware. 5,3 Mio. $." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent vom Umsatz bringen die Pager-Dienste noch?",
+    "antwort": 49,
+    "einheit": "%",
+    "text": "68,6 von 139,7 Mio. $ Umsatz kamen 2025 aus Pager-Diensten, also fast die Hälfte."
+  },
+  "staerken": [
+    { "icon": "shield", "titel": "Keine Schulden", "kurz": "25,3 Mio. $ Kasse Ende 2025.", "text": "Spok hatte Ende 2025 keine Schulden und 25,3 Mio. $ an Barmitteln. 2025 gingen 27,3 Mio. $ an die Aktionäre zurück." },
+    { "icon": "clock", "titel": "Auftragsbestand", "kurz": "58,2 Mio. $ Software-Backlog.", "text": "Ende 2025 lagen Software-Aufträge über 58,2 Mio. $ vor, oft mehrjährige Verträge und Managed Services." },
+    { "icon": "dollar", "titel": "Mehr Erlös je Pager", "kurz": "8,26 $ im Monat, plus 1,2 %.", "text": "Der Durchschnittserlös je Pager stieg im vierten Quartal 2025 auf 8,26 $. Das bremst den Rückgang der Pager-Erlöse." }
+  ],
+  "risiken": [
+    { "icon": "down", "titel": "Pager-Geschäft schrumpft", "kurz": "720.000 auf 675.000 Geräte.", "text": "Die Zahl der Pager sank 2025 um rund 45.000. Spok erwartet laut Bericht, dass Geräte und Erlöse weiter zurückgehen." },
+    { "icon": "health", "titel": "Abhängig von Kliniken", "kurz": "Budgets und Regeln im Gesundheitswesen.", "text": "Ein großer Teil des Umsatzes kommt von Kunden im Gesundheitswesen. Sparprogramme oder neue Vorschriften dort treffen Spok direkt." },
+    { "icon": "phone", "titel": "Wandel zu Breitband", "kurz": "Kliniken wechseln die Technik.", "text": "Laut Bericht verlagert sich die Nachfrage von Pager-Funk zu Breitband-Diensten. Spok steckte 2025 daher 12,2 Mio. $ in Forschung und Entwicklung." }
+  ],
+  "quiz": {
+    "frage": "Wie hat sich die Zahl der Spok-Pager 2025 entwickelt?",
+    "optionen": ["Gesunken", "Gestiegen", "Gleich geblieben"],
+    "richtig": 0,
+    "text": "Von rund 720.000 auf 675.000 Geräte. Der höhere Preis je Gerät gleicht das nur teilweise aus."
+  },
+  "belege": [
+    { "titel": "Spok: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung, Umsatz nach Art)", "url": "https://www.sec.gov/Archives/edgar/data/1289945/000128994526000005/a4q25-ex991earningspressre.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Spok Holdings: Jahresbericht 2025 (Form 10-K)", "url": "https://www.sec.gov/Archives/edgar/data/1289945/000128994526000010/spok-20251231.htm", "abgerufen": "2026-12-06" }
+  ]
+}

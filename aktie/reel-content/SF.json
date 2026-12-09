@@ -1,0 +1,50 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "SF",
+  "stand": "2026-12-06",
+  "hook": "Eine Investmentbank, die vor allem von *Anlageberatern* lebt.",
+  "satz": "Ein US-Finanzhaus mit Anlageberatung für Privatkunden, einer eigenen Bank und einer Investmentbank für Firmenkunden.",
+  "karte": "Vermögensberater mit Investmentbank",
+  "bausteine": [
+    { "icon": "users", "name": "Berater" },
+    { "icon": "bank", "name": "Bank" },
+    { "icon": "building", "name": "Investmentbank" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Zinserträge", "icon": "pct", "anteil": 30, "text": "Zinsen aus Krediten der eigenen Bank und aus Anlagen. 1,90 Mrd. $ vor Abzug der Zinskosten." },
+      { "name": "Vermögensverwaltung", "icon": "wallet", "anteil": 27, "text": "Gebühren auf verwaltete Kundenvermögen. 1,70 Mrd. $." },
+      { "name": "Investmentbanking", "icon": "building", "anteil": 20, "text": "Beratung bei Übernahmen und Hilfe beim Ausgeben von Aktien und Anleihen. 1,25 Mrd. $." },
+      { "name": "Provisionen", "icon": "coin", "anteil": 13, "text": "Gebühren für Wertpapiergeschäfte im Auftrag von Kunden. 814 Mio. $." },
+      { "name": "Eigenhandel", "icon": "chart", "anteil": 10, "text": "Erträge aus Wertpapiergeschäften auf eigene Rechnung. 645 Mio. $." },
+      { "name": "Sonstiges", "icon": "dots", "anteil": 1, "text": "Übrige Erträge, 34 Mio. $." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent des Netto-Umsatzes bringt die Vermögensberatung für Privatkunden?",
+    "antwort": 64,
+    "einheit": "%",
+    "text": "3,54 von 5,53 Mrd. $ Netto-Umsatz kamen 2025 aus Global Wealth Management, also 64 %."
+  },
+  "staerken": [
+    { "icon": "wallet", "titel": "Großes Kundenvermögen", "kurz": "552 Mrd. $ Kundenvermögen.", "text": "Ende 2025 betreuten die Berater 551,9 Mrd. $ Kundenvermögen, davon 224,5 Mrd. $ in gebührenbasierten Konten." },
+    { "icon": "up", "titel": "Rekord-Umsatz", "kurz": "Netto-Umsatz plus 11 %.", "text": "Der Netto-Umsatz stieg 2025 auf 5,53 Mrd. $ nach 4,97 Mrd. $ im Vorjahr. Die Investmentbank legte besonders zu." },
+    { "icon": "users", "titel": "Berater-Netz wächst", "kurz": "181 neue Berater in 2025.", "text": "Die Vermögensberatung gewann 2025 laut Unternehmen 181 Finanzberater hinzu. Jeder bringt Kunden und deren Vermögen mit." }
+  ],
+  "risiken": [
+    { "icon": "scale", "titel": "Rechtskosten", "kurz": "Rückstellungen drückten 2025.", "text": "Hohe Rückstellungen für Rechtsstreitigkeiten senkten 2025 die Gewinnmarge vor Steuern; das Ergebnis je Aktie fiel von 6,25 auf 5,87 $." },
+    { "icon": "pct", "titel": "Abhängig vom Zins", "kurz": "Zinsen machen viel Umsatz aus.", "text": "Ein großer Teil der Einnahmen sind Zinsen. Sinkende Zinsen können diesen Ertrag verringern." },
+    { "icon": "chart", "titel": "Schwankende Märkte", "kurz": "Weniger Deals in schwachen Jahren.", "text": "Investmentbanking, Handel und vermögensabhängige Gebühren hängen an der Lage der Finanzmärkte und schwanken mit ihr." }
+  ],
+  "quiz": {
+    "frage": "Welche Sparte bringt bei Stifel den meisten Gewinn vor Steuern?",
+    "optionen": ["Investmentbank", "Vermögensberatung", "Eigenhandel"],
+    "richtig": 1,
+    "text": "Die Vermögensberatung: 1,11 Mrd. $ vor Steuern, die Investmentbank 329 Mio. $ (2025)."
+  },
+  "belege": [
+    { "titel": "Stifel: Rekord-Jahresergebnis 2025 (Pressemitteilung)", "url": "https://www.stocktitan.net/news/SF/stifel-reports-record-full-year-results-announces-11-common-stock-fq9gvrb8aigf.html", "abgerufen": "2026-12-06" },
+    { "titel": "Stifel Reports Record Full Year Results (Finviz)", "url": "https://finviz.com/news/289683/stifel-reports-record-full-year-results-announces-11-common-stock-dividend-increase-and-three-for-two-stock-split", "abgerufen": "2026-12-06" }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "AADX",
+  "stand": "2026-12-06",
+  "hook": "Landesysteme für *Raketen* aus einer Firma mit Wurzeln von 1900.",
+  "satz": "US-Zulieferer, der schwer belastbare Baugruppen für Raumfahrt, Militärflugzeuge und Flugkörper entwickelt und in eigenen Werken fertigt.",
+  "karte": "Zulieferer für Raumfahrt und Militär",
+  "bausteine": [
+    { "icon": "rocket", "name": "Raumfahrt" },
+    { "icon": "plane", "name": "Militärflug" },
+    { "icon": "antenna", "name": "Aufklärung" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Raumfahrt & Startsysteme", "icon": "rocket", "anteil": 23, "text": "Teile für Trägerraketen und Satelliten, etwa Landesysteme für wiederverwendbare Raketen." },
+      { "name": "Militärluftfahrt", "icon": "plane", "anteil": 66, "text": "Baugruppen und Ersatzteile für Kampfflugzeuge, Hubschrauber und Drohnen." },
+      { "name": "C5ISR & Präzisionswaffen", "icon": "antenna", "anteil": 11, "text": "Teile für Aufklärung, Kommunikation und Flugkörper, etwa Gehäuse für Raketenmotoren." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Bei wie viel Prozent des Umsatzes ist die Firma einziger oder fest gesetzter Lieferant?",
+    "antwort": 87,
+    "einheit": "%",
+    "text": "Rund 87 % des Umsatzes 2025 stammten aus Aufträgen, bei denen sie alleiniger oder einzeln ausgewählter Lieferant ist."
+  },
+  "staerken": [
+    { "icon": "lock", "titel": "Oft einziger Lieferant", "kurz": "Schwer zu ersetzen.", "text": "Rund 87 % des Umsatzes 2025 kamen aus Aufträgen, bei denen die Firma alleiniger oder fest ausgewählter Lieferant ist." },
+    { "icon": "loop", "titel": "Ersatzteilgeschäft", "kurz": "Ein Drittel des Umsatzes.", "text": "Rund 33 % des Umsatzes 2025 hingen an Ersatzteilen und Wartung für Flotten, die oft Jahrzehnte im Einsatz bleiben." },
+    { "icon": "box", "titel": "Großer Auftragsbestand", "kurz": "1,06 Mrd. $ vertraglich vereinbart.", "text": "Ende März 2026 lag der Auftragsbestand bei 1.060,1 Mio. $, gut doppelt so viel wie der Umsatz 2025 von 498,8 Mio. $." }
+  ],
+  "risiken": [
+    { "icon": "shield", "titel": "Abhängig von Rüstungsbudgets", "kurz": "Fast nur eine Branche als Kunde.", "text": "Fast der gesamte Umsatz kommt aus Luftfahrt, Raumfahrt und Verteidigung. Kunden, auch der US-Staat, können Aufträge oft jederzeit kündigen." },
+    { "icon": "bank", "titel": "Schulden und Verluste", "kurz": "2025 noch 17,0 Mio. $ Verlust.", "text": "Wegen hoher Schulden fließt viel Geld in Zinsen. 2025 stand ein Nettoverlust von 17,0 Mio. $, 2024 waren es 34,8 Mio. $." },
+    { "icon": "users", "titel": "Ein Großaktionär bestimmt", "kurz": "Rund 81 % bei Greenbriar.", "text": "Nach dem Börsengang im Juni 2026 hielten Gesellschaften des Finanzinvestors Greenbriar rund 81 % der Aktien und damit die Kontrolle." }
+  ],
+  "quiz": {
+    "frage": "Welcher Markt brachte 2025 den größten Teil des Umsatzes?",
+    "optionen": ["Raumfahrt", "Militärluftfahrt", "Präzisionswaffen"],
+    "richtig": 1,
+    "text": "Militärluftfahrt brachte 2025 rund 66 % des Umsatzes, Raumfahrt 23 %."
+  },
+  "belege": [
+    { "titel": "SEC: Applied Aerospace & Defense, Börsenprospekt (Form 424B4, Juni 2026)", "url": "https://www.sec.gov/Archives/edgar/data/2118195/000119312526256356/d25758d424b4.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Renaissance Capital: Applied Aerospace and Defense files for IPO", "url": "https://www.renaissancecapital.com/IPO-Center/News/118905/aerospace-equipment-maker-applied-aerospace-and-defense-files-for-an", "abgerufen": "2026-12-06" }
+  ]
+}

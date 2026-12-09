@@ -1,0 +1,47 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "VALU",
+  "stand": "2026-12-06",
+  "hook": "Ein Börsenbrief, der an Fonds mitverdient, über die er *nicht* abstimmen darf.",
+  "satz": "Ein New Yorker Verlag für Aktienanalysen und Börsenbriefe, der zusätzlich Gebühren für seine Ranglisten und Anteile an einer Fondsgesellschaft erhält.",
+  "karte": "Verlag für Aktienanalysen",
+  "bausteine": [
+    { "icon": "chart", "name": "Börsenbriefe" },
+    { "icon": "key", "name": "Lizenzen" },
+    { "icon": "bank", "name": "Fondsanteile" }
+  ],
+  "geldquellen": {
+    "gj": 2026,
+    "items": [
+      { "name": "Digitale Abos", "icon": "code", "anteil": 46, "text": "Online-Zugang zu Analysen von Aktien, Fonds, ETFs und Optionen. 15,4 Mio. $." },
+      { "name": "Gedruckte Abos", "icon": "box", "anteil": 25, "text": "Klassische Börsenbriefe wie The Value Line Investment Survey auf Papier. 8,5 Mio. $." },
+      { "name": "Lizenzgebühren", "icon": "key", "anteil": 29, "text": "Anbieter von ETFs und anderen Produkten zahlen für Marke und Ranglisten, abhängig vom verwalteten Vermögen. 9,6 Mio. $." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Die Fondsgesellschaft EAM zahlte Value Line 2025/26 Erträge. Wie viel im Verhältnis zum eigenen Umsatz?",
+    "antwort": 57,
+    "einheit": "%",
+    "text": "18,97 Mio. $ aus EAM, ohne direkte Kosten. Das entspricht 57 % der 33,45 Mio. $ Umsatz."
+  },
+  "staerken": [
+    { "icon": "star", "titel": "Bekannte Marke", "kurz": "Value Line Investment Survey.", "text": "Die Marke ist bei Anlegern, Bibliotheken und Finanzfirmen bekannt. Darauf bauen auch die Lizenzen für fremde Anlageprodukte." },
+    { "icon": "wallet", "titel": "Erträge ohne eigene Kosten", "kurz": "18,97 Mio. $ aus EAM.", "text": "Value Line hält Anteile an Umsatz und Gewinn der Fondsgesellschaft EAM. Die Erträge fließen ohne direkt zugehörige Ausgaben." },
+    { "icon": "coin", "titel": "Eigene Geldanlagen", "kurz": "62,3 Mio. $ Wertpapiere.", "text": "Ende April 2026 hielt die Firma Wertpapiere im Wert von 62,3 Mio. $, ohne die Anteile an EAM gerechnet." }
+  ],
+  "risiken": [
+    { "icon": "down", "titel": "Schrumpfende Abos", "kurz": "Verlagsumsatz minus 3,3 %.", "text": "Immer weniger Privatanleger verwalten ihr Depot selbst. Die Zahl der Abos sank 2025/26 um 1,4 %, der Verlagsumsatz das dritte Jahr in Folge." },
+    { "icon": "bank", "titel": "Abhängig von EAM", "kurz": "Fondsvermögen minus 20,4 %.", "text": "Das Vermögen der Value-Line-Fonds fiel bis April 2026 auf 3,72 Mrd. $. Sinkt es weiter, sinken auch die Zahlungen an Value Line." },
+    { "icon": "lock", "titel": "Ein Großaktionär", "kurz": "91,98 % bei AB&Co.", "text": "Die Firma Arnold Bernhard & Co. besitzt fast alle Aktien. Nur ein kleiner Teil wird an der Börse gehandelt." }
+  ],
+  "quiz": {
+    "frage": "Wie viel der Value-Line-Aktien gehört dem Mehrheitsaktionär?",
+    "optionen": ["Rund 51 %", "Rund 75 %", "Rund 92 %"],
+    "richtig": 2,
+    "text": "Arnold Bernhard & Co. hielt Ende April 2026 91,98 % der Aktien."
+  },
+  "belege": [
+    { "titel": "Value Line: Jahresbericht Geschäftsjahr bis 30.04.2026 (Form 10-K, Umsatz, EAM-Erträge, Risikofaktoren)", "url": "https://www.sec.gov/Archives/edgar/data/717720/000143774926024817/valu20260430_10k.htm", "abgerufen": "2026-12-06" },
+    { "titel": "SEC EDGAR: Value Line, Jahresberichte (Form 10-K)", "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0000717720&type=10-K", "abgerufen": "2026-12-06" }
+  ]
+}

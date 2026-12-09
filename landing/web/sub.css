@@ -12,6 +12,11 @@
 .ps-how-g{display:grid;gap:22px;margin-top:14px;background:#f3f3f1;border-radius:32px;padding:26px 20px}
 .ps-how-t h2{margin-top:6px}.ps-how-t p.t{margin-top:14px;font-size:clamp(17px,1.5vw,20px);font-weight:600;color:#333;max-width:46ch}
 .ps-how-t>*{max-width:100%}
+/* Schritte in „So funktioniert es“ (Reports, 06.12.2026): nummerierte Liste unter der Frage */
+.ps-steps{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:14px;counter-reset:pss}
+.ps-steps li{counter-increment:pss;position:relative;padding-left:44px;font-size:16px;line-height:1.5;color:#444;max-width:52ch}
+.ps-steps li::before{content:counter(pss);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;background:#000;color:var(--lime);display:grid;place-items:center;font-size:14px;font-weight:900}
+.ps-steps b{display:block;font-size:clamp(17px,1.5vw,20px);font-weight:900;letter-spacing:-.02em;color:#000}
 .ps-how-v{min-height:0;border:0;padding:0;margin:0;background:none;display:block;min-width:0;overflow:hidden}
 .ps-how-v>*{max-width:100%}
 @media(min-width:1000px){.ps-how-g{grid-template-columns:1fr 1fr;align-items:center;padding:48px}}
@@ -118,3 +123,12 @@
 @media (prefers-reduced-motion:reduce){.ts-sl{transition:none}.ts-dots button.on i{animation:none;transform:scaleX(1)}}
 html.ts-dark .nav{background:rgba(8,8,8,.94)}
 html.ts-dark .nav .links>a[aria-current="page"]{background:#fff;color:#000}
+/* /report/: Hinweis auf den Aktienreport Magnificent 7 im Web (scripts/report-mag7.mjs, eingefügt in build.mjs) */
+.mr7-k{display:grid;gap:10px;background:#000;color:#fff;border-radius:28px;padding:26px;text-decoration:none;transition:transform .3s}
+.mr7-k:hover{transform:translateY(-3px)}
+.mr7-t{justify-self:start;background:#c8f531;color:#000;font-size:12.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;border-radius:99px;padding:6px 12px}
+.mr7-k b{font-size:clamp(28px,4.4vw,48px);font-weight:900;letter-spacing:-.04em;line-height:1.05}
+.mr7-k mark{background:none;color:#c8f531}
+.mr7-s{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;font-weight:700;color:#ccc;align-items:center}
+.mr7-s i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:-8px}
+.mr7-l{font-weight:800;color:#c8f531}

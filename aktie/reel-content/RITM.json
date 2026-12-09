@@ -1,0 +1,59 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "RITM",
+  "stand": "2026-12-06",
+  "hook": "Hinter vielen US-Hausdarlehen steckt ein *Vermögensverwalter*.",
+  "satz": "Rithm Capital vergibt und verwaltet über Newrez US-Hypotheken, investiert in Immobilienkredite und betreibt mit Sculptor und Crestline eine Vermögensverwaltung.",
+  "karte": "Hypotheken plus Vermögensverwaltung",
+  "bausteine": [
+    { "icon": "home", "name": "Hypotheken" },
+    { "icon": "bank", "name": "Kredite" },
+    { "icon": "wallet", "name": "Fonds" }
+  ],
+  "segmente": {
+    "gj": 2025,
+    "einheit": "Mio. $",
+    "items": [
+      { "name": "Vergabe und Verwaltung", "icon": "home", "umsatz": 3135.0, "gewinn": 661.7, "text": "Newrez vergibt Hypotheken und verwaltet Darlehen für Investoren. Gewinn vor Steuern: 661,7 Mio. $." },
+      { "name": "Vermögensverwaltung", "icon": "wallet", "umsatz": 698.6, "gewinn": 101.0, "text": "Sculptor, Crestline und weitere Fonds verwalten Geld von Investoren gegen Gebühren." },
+      { "name": "Investmentportfolio", "icon": "chart", "umsatz": 444.5, "gewinn": 171.1, "text": "Eigene Anlagen in Immobilienkrediten, Wertpapieren und Einfamilienhäusern zur Miete." },
+      { "name": "Übergangskredite", "icon": "building", "umsatz": 301.6, "gewinn": 87.7, "text": "Kurzfristige Kredite an Bauträger und Investoren, die Häuser bauen oder sanieren." }
+    ]
+  },
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Zinserträge", "icon": "pct", "anteil": 41, "text": "Zinsen aus Krediten und Wertpapieren: 1.874,3 Mio. $." },
+      { "name": "Kreditverwaltung", "icon": "loop", "anteil": 24, "text": "Gebühren fürs Einziehen von Raten, nach Wertänderungen der Verwaltungsrechte: 1.120,4 Mio. $." },
+      { "name": "Verkauf neuer Kredite", "icon": "home", "anteil": 16, "text": "Gewinne aus neu vergebenen und weiterverkauften Hypotheken: 729,5 Mio. $." },
+      { "name": "Fondsgebühren", "icon": "wallet", "anteil": 14, "text": "Erlöse der Vermögensverwaltung aus Fonds und Mandaten: 627,0 Mio. $." },
+      { "name": "Sonstiges", "icon": "dots", "anteil": 5, "text": "Weitere Erlöse der Sparten außerhalb von Zinsen und Gebühren: 238,9 Mio. $." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent der Erlöse kamen 2025 aus der Vergabe und Verwaltung von Hypotheken?",
+    "antwort": 68,
+    "einheit": "%",
+    "text": "3.135,0 von 4.590,2 Mio. $ Erlösen, also rund 68 %, kamen aus der Sparte rund um Newrez."
+  },
+  "staerken": [
+    { "icon": "star", "titel": "Unter den Top 5", "kurz": "Bei Vergabe und Verwaltung.", "text": "Newrez gehörte Ende 2025 zu den fünf größten Hypothekengebern und -verwaltern der USA, gemessen an Volumen und verwalteten Krediten." },
+    { "icon": "up", "titel": "Wachsendes Fondsgeschäft", "kurz": "Fondsgebühren plus 21 %.", "text": "Die Erlöse der Vermögensverwaltung stiegen 2025 von 520,3 auf 627,0 Mio. $." },
+    { "icon": "globe", "titel": "Breitere Aufstellung", "kurz": "Fonds und Büroimmobilien dazu.", "text": "Im Dezember 2025 kaufte Rithm den Kreditfondsanbieter Crestline für 324,7 Mio. $ und Paramount mit Büros in New York und San Francisco für 1,8 Mrd. $." }
+  ],
+  "risiken": [
+    { "icon": "pct", "titel": "Abhängig von Zinsen", "kurz": "Zinsen bewegen Werte und Volumen.", "text": "2025 minderten Wertänderungen der Kreditverwaltungsrechte die Erlöse um 1.174,5 Mio. $. Zinsänderungen bewegen diese Werte stark." },
+    { "icon": "wallet", "titel": "Hohe Verschuldung", "kurz": "30,4 Mrd. $ Schulden.", "text": "Ende 2025 standen Schulden von 30,4 Mrd. $ einem Eigenkapital von 8,9 Mrd. $ gegenüber. Teure oder knappe Finanzierung trifft das Geschäft." },
+    { "icon": "scale", "titel": "Stark reguliert", "kurz": "Strenge Regeln für Hypotheken.", "text": "Vergabe und Verwaltung von Hypotheken unterliegen vielen Bundes- und Landesregeln. Änderungen oder Verstöße können teuer werden." }
+  ],
+  "quiz": {
+    "frage": "Welche Sparte brachte Rithm 2025 den höchsten Gewinn vor Steuern?",
+    "optionen": ["Vermögensverwaltung", "Vergabe und Verwaltung", "Investmentportfolio"],
+    "richtig": 1,
+    "text": "Vergabe und Verwaltung mit 661,7 Mio. $, vor dem Investmentportfolio mit 171,1 Mio. $."
+  },
+  "belege": [
+    { "titel": "Rithm Capital: Jahresbericht 2025 (Form 10-K, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1556593/000155659326000012/nrz-20251231.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Rithm Capital: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung, 8-K Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/1556593/000155659326000007/ritm-20251231x8xkxex991.htm", "abgerufen": "2026-12-06" }
+  ]
+}

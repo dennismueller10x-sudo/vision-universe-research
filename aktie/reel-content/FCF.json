@@ -1,0 +1,50 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "FCF",
+  "stand": "2026-12-06",
+  "hook": "Eine Regionalbank, die fast nur von *Zinsen* lebt.",
+  "satz": "Eine Regionalbank aus Pennsylvania mit 126 Filialen in Pennsylvania und Ohio, die Einlagen sammelt und Kredite vergibt.",
+  "karte": "Regionalbank aus Pennsylvania",
+  "bausteine": [
+    { "icon": "bank", "name": "Kredite" },
+    { "icon": "wallet", "name": "Einlagen" },
+    { "icon": "pin", "name": "126 Filialen" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Zinsüberschuss", "icon": "pct", "anteil": 81, "text": "Kreditzinsen minus Zinsen auf Einlagen: 426,1 Mio. $ im Jahr 2025." },
+      { "name": "Kontogebühren", "icon": "wallet", "anteil": 4, "text": "Gebühren für Girokonten und andere Einlagen: 22,8 Mio. $." },
+      { "name": "Kartengebühren", "icon": "card", "anteil": 3, "text": "Anteil an jeder Kartenzahlung der Kunden: 15,6 Mio. $." },
+      { "name": "Vermögensverwaltung", "icon": "key", "anteil": 2, "text": "Treuhand- und Vermögensdienste: 12,9 Mio. $." },
+      { "name": "Versicherung & Depot", "icon": "shield", "anteil": 2, "text": "Provisionen für Versicherungen und Wertpapiervermittlung: 12,7 Mio. $." },
+      { "name": "Sonstiges", "icon": "dots", "anteil": 6, "text": "Unter anderem Gewinne aus dem Verkauf von Hypothekenkrediten und anderen Krediten." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent der Erträge kommen aus dem Zinsgeschäft?",
+    "antwort": 81,
+    "einheit": "%",
+    "text": "426,1 von 522,9 Mio. $ Erträgen (Zinsüberschuss plus Provisionen und Gebühren) kamen 2025 aus Zinsen."
+  },
+  "staerken": [
+    { "icon": "pct", "titel": "Höhere Zinsmarge", "kurz": "3,84 % statt 3,55 % im Vorjahr.", "text": "Die Bank verdiente 2025 an jedem verliehenen Dollar mehr als 2024. Der Zinsüberschuss stieg deutlich." },
+    { "icon": "pin", "titel": "Dichtes Filialnetz", "kurz": "126 Filialen in 30 Landkreisen.", "text": "Viele Kunden in West- und Zentral-Pennsylvania und Ohio kennen die Bank vor Ort. Einlagen von 10,25 Mrd. $ finanzieren die Kredite." },
+    { "icon": "up", "titel": "Wachsendes Kreditbuch", "kurz": "Kredite +8,2 % im Jahr 2025.", "text": "Die Kredite stiegen um 743,7 Mio. $, auch durch einen Zukauf. Der Gewinn lag bei 152,3 Mio. $ nach 142,6 Mio. $." }
+  ],
+  "risiken": [
+    { "icon": "down", "titel": "Sinkende Leitzinsen", "kurz": "Marge dürfte etwas nachgeben.", "text": "Das Management erwartete für Anfang 2026 eine um 5 bis 10 Basispunkte niedrigere Zinsmarge, weil Zinssenkungen auf variable Kredite durchschlagen." },
+    { "icon": "pin", "titel": "Abhängig von der Region", "kurz": "Fast alles in Pennsylvania und Ohio.", "text": "Läuft die Wirtschaft in diesen beiden Bundesstaaten schlecht, können mehr Kredite ausfallen. Eine breite Streuung fehlt." },
+    { "icon": "pct", "titel": "Wenig Gebührengeschäft", "kurz": "Nur rund ein Fünftel der Erträge.", "text": "Da der Großteil aus Zinsen kommt, schlagen Zinsänderungen und Kreditausfälle stärker durch als bei Banken mit viel Provisionsgeschäft." }
+  ],
+  "quiz": {
+    "frage": "Wie groß ist die Bilanz von First Commonwealth etwa?",
+    "optionen": ["1,2 Mrd. $", "12,3 Mrd. $", "123 Mrd. $"],
+    "richtig": 1,
+    "text": "Ende 2025 lag die Bilanzsumme bei 12,34 Mrd. $, die Einlagen bei 10,25 Mrd. $."
+  },
+  "belege": [
+    { "titel": "First Commonwealth: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung)", "url": "https://finviz.com/news/289098/first-commonwealth-announces-fourth-quarter-and-full-year-2025-earnings-declares-quarterly-dividend-increases-share-repurchase-authorization", "abgerufen": "2026-12-06" },
+    { "titel": "First Commonwealth: Ergebnisse 2025 (Barchart, Pressemitteilung)", "url": "https://www.barchart.com/story/news/37260176/first-commonwealth-announces-fourth-quarter-and-full-year-2025-earnings-declares-quarterly-dividend-increases-share-repurchase-authorization", "abgerufen": "2026-12-06" }
+  ]
+}

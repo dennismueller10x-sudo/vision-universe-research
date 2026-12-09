@@ -1,0 +1,48 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "GSBC",
+  "stand": "2026-12-06",
+  "hook": "Eine Sparkasse von 1923, die heute vor allem *Gewerbeimmobilien* finanziert.",
+  "satz": "Great Southern ist eine Regionalbank aus Springfield, Missouri, mit 88 Filialen in sechs Bundesstaaten und Kreditbüros in sieben Großstädten.",
+  "karte": "Regionalbank aus Missouri",
+  "bausteine": [
+    { "icon": "building", "name": "Immobilien" },
+    { "icon": "wallet", "name": "Einlagen" },
+    { "icon": "pin", "name": "Filialen" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Zinsüberschuss", "icon": "pct", "anteil": 87, "text": "Zinsen aus Krediten und Anlagen minus Zinsen für Einlagen. 200,2 Mio. $ im Jahr 2025." },
+      { "name": "Karten und Konten", "icon": "card", "anteil": 6, "text": "Gebühren für Kartenzahlungen, Geldautomaten und Kontoführung. 13,2 Mio. $." },
+      { "name": "Überziehungsgebühren", "icon": "wallet", "anteil": 2, "text": "Gebühren für überzogene oder ungedeckte Konten. 5,2 Mio. $." },
+      { "name": "Sonstiges", "icon": "dots", "anteil": 5, "text": "Gewinne aus weitergegebenen Krediten, Provisionen, Mahngebühren und weitere Erträge." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent aller Einlagen stammen aus der Region Springfield?",
+    "antwort": 44,
+    "einheit": "%",
+    "text": "1,97 von 4,48 Mrd. $ Einlagen kamen Ende 2025 aus dem Raum Springfield: rund 44 %."
+  },
+  "staerken": [
+    { "icon": "users", "titel": "Breite Kundenbasis", "kurz": "Rund 192.900 Kunden.", "text": "Die Bank betreut rund 192.900 Kunden in Missouri, Iowa, Kansas, Minnesota, Arkansas und Nebraska über 88 Filialen." },
+    { "icon": "globe", "titel": "Kreditbüros in Großstädten", "kurz": "Von Phoenix bis Atlanta.", "text": "Büros in Atlanta, Charlotte, Chicago, Dallas, Denver, Omaha und Phoenix bringen einen großen Teil der gewerblichen Kredite ein." },
+    { "icon": "up", "titel": "Höherer Gewinn 2025", "kurz": "71,0 statt 61,8 Mio. $.", "text": "Der Nettogewinn stieg 2025 auf 71,0 Mio. $, der Zinsüberschuss auf 200,2 Mio. $." }
+  ],
+  "risiken": [
+    { "icon": "building", "titel": "Immobilienlastig", "kurz": "Rund 72 % Gewerbe und Wohnblocks.", "text": "Ende 2025 entfielen rund 35 % der Kredite auf Gewerbeimmobilien, 31 % auf Mehrfamilienhäuser und 6 % auf Bauprojekte." },
+    { "icon": "pin", "titel": "Regionale Bündelung", "kurz": "Viel Geld aus einer Region.", "text": "Rund 44 % der Einlagen stammen aus dem Raum Springfield. Eine Schwäche der Wirtschaft dort trifft die Bank besonders." },
+    { "icon": "pct", "titel": "Abhängig vom Zinsniveau", "kurz": "87 % der Erträge aus Zinsen.", "text": "Ändern sich die Zinsen, kann der Abstand zwischen Kredit- und Einlagenzinsen schrumpfen. Das trifft den größten Ertragsposten direkt." }
+  ],
+  "quiz": {
+    "frage": "In wie vielen Bundesstaaten betreibt Great Southern Filialen?",
+    "optionen": ["Zwei", "Sechs", "Zwölf"],
+    "richtig": 1,
+    "text": "88 Filialen in sechs Staaten, dazu Kreditbüros in sieben Großstädten."
+  },
+  "belege": [
+    { "titel": "Great Southern Bancorp: Jahresbericht 2025 (Form 10-K)", "url": "https://www.sec.gov/Archives/edgar/data/854560/000110465926024659/gsbc-20251231x10k.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Great Southern Bancorp: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung)", "url": "https://www.sec.gov/Archives/edgar/data/854560/000117184326000379/exh_991.htm", "abgerufen": "2026-12-06" }
+  ]
+}

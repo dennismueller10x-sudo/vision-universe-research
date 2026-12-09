@@ -1,0 +1,49 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "CBU",
+  "stand": "2026-12-06",
+  "hook": "Eine Regionalbank, die fast 40 % ihrer Erträge *ohne Zinsen* verdient.",
+  "satz": "Community Financial System betreibt eine Regionalbank im Nordosten der USA und verwaltet dazu Betriebsrenten, Versicherungen und Vermögen.",
+  "karte": "Regionalbank mit Dienstleistungen",
+  "bausteine": [
+    { "icon": "bank", "name": "Bank" },
+    { "icon": "users", "name": "Vorsorge" },
+    { "icon": "shield", "name": "Versicherung" }
+  ],
+  "segmente": {
+    "gj": 2025,
+    "einheit": "Mio. $",
+    "items": [
+      { "name": "Bank", "icon": "bank", "umsatz": 586.8, "gewinn": 215.5, "text": "Kredite und Einlagen in rund 200 Standorten. 586,8 Mio. $ Erträge, 215,5 Mio. $ Ergebnis vor Steuern." },
+      { "name": "Vorsorge-Verwaltung", "icon": "users", "umsatz": 142.4, "gewinn": 55.8, "text": "Verwaltung von Betriebsrenten-Plänen für Arbeitgeber. 142,4 Mio. $ Erträge, 55,8 Mio. $ Ergebnis vor Steuern." },
+      { "name": "Versicherungsdienste", "icon": "shield", "umsatz": 54.4, "gewinn": 10.5, "text": "Versicherungen für Firmen und Privatleute. 54,4 Mio. $ Erträge, 10,5 Mio. $ Ergebnis vor Steuern." },
+      { "name": "Vermögensverwaltung", "icon": "wallet", "umsatz": 39.4, "gewinn": 12.1, "text": "Geldanlage und Treuhand für Kunden. 39,4 Mio. $ Erträge, 12,1 Mio. $ Ergebnis vor Steuern." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent der Erträge stammten 2025 nicht aus Zinsen?",
+    "antwort": 38,
+    "einheit": "%",
+    "text": "311,4 von 817,9 Mio. $ Erträgen kamen aus Gebühren und Diensten, nicht aus dem Zinsgeschäft."
+  },
+  "staerken": [
+    { "icon": "pct", "titel": "Viele Gebühren-Erträge", "kurz": "Weniger abhängig vom Zins.", "text": "Neben der Bank bringen Vorsorge, Versicherung und Vermögensverwaltung Gebühren. Das macht die Erträge breiter." },
+    { "icon": "up", "titel": "Gewinn gestiegen", "kurz": "210,5 Mio. $ Gewinn 2025.", "text": "Der Gewinn stieg 2025 um 15,3 % auf 210,5 Mio. $. Die Erträge wuchsen auf 818,0 Mio. $." },
+    { "icon": "pin", "titel": "Dichtes Netz", "kurz": "Rund 200 Standorte.", "text": "Die Bank ist mit rund 200 Standorten im Norden New Yorks, in Pennsylvania, Vermont, Massachusetts und New Hampshire vertreten." }
+  ],
+  "risiken": [
+    { "icon": "pct", "titel": "Zinsabhängigkeit", "kurz": "Zinsgeschäft bleibt der größte Teil.", "text": "506,6 Mio. $ der Erträge 2025 waren Zinsüberschuss. Ändern sich die Zinsen, ändert sich die Spanne zwischen Kredit- und Einlagenzins." },
+    { "icon": "card", "titel": "Kreditausfälle", "kurz": "21,4 Mio. $ Vorsorge 2025.", "text": "Zahlen Kreditnehmer nicht zurück, muss die Bank Vorsorge bilden. 2025 waren es 21,4 Mio. $." },
+    { "icon": "globe", "titel": "Regionale Bindung", "kurz": "Kunden vor allem im Nordosten.", "text": "Das Geschäft hängt stark an der Wirtschaft im Norden New Yorks und den Nachbarregionen. Ein Abschwung dort trifft die Bank direkt." }
+  ],
+  "quiz": {
+    "frage": "Welche Sparte ist nach der Bank die zweitgrößte?",
+    "optionen": ["Vermögensverwaltung", "Vorsorge-Verwaltung", "Versicherungsdienste"],
+    "richtig": 1,
+    "text": "Die Verwaltung von Betriebsrenten-Plänen brachte 2025 rund 142 Mio. $ Erträge."
+  },
+  "belege": [
+    { "titel": "Community Financial System: Jahresbericht 2025 (SEC Form 10-K, Spartenangaben)", "url": "https://www.sec.gov/Archives/edgar/data/723188/000110465926021651/cbu-20251231x10k.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Community Financial System, Inc. Reports Fourth Quarter And Full Year 2025 Results", "url": "https://seekingalpha.com/pr/20376785", "abgerufen": "2026-12-06" }
+  ]
+}

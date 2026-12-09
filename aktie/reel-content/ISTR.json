@@ -1,0 +1,48 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "ISTR",
+  "stand": "2026-12-06",
+  "hook": "Eine Bank aus Louisiana, die durch Zukäufe bis nach *Texas* wächst.",
+  "satz": "Eine regionale US-Bank aus Baton Rouge, die Einlagen sammelt und Kredite an Privatleute sowie kleine und mittlere Firmen in Louisiana, Texas und Alabama vergibt.",
+  "karte": "Regionalbank im Süden der USA",
+  "bausteine": [
+    { "icon": "wallet", "name": "Einlagen" },
+    { "icon": "bank", "name": "Kredite" },
+    { "icon": "building", "name": "Gewerbebau" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Zinsen auf Kredite", "icon": "bank", "anteil": 83, "text": "Zinsen und Gebühren auf Kredite an Firmen und Privatleute. 126,7 Mio. $ im Jahr 2025." },
+      { "name": "Zinsen auf Wertpapiere", "icon": "chart", "anteil": 10, "text": "Zinsen aus Anleihen, die die Bank selbst hält. 14,7 Mio. $." },
+      { "name": "Gebühren und Sonstiges", "icon": "card", "anteil": 6, "text": "Kontogebühren, Kartengebühren und andere Erträge. 9,5 Mio. $." },
+      { "name": "Übrige Zinsen", "icon": "dots", "anteil": 2, "text": "Weitere Zinserträge, etwa auf Guthaben bei anderen Banken. 2,6 Mio. $." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent ihrer Zinseinnahmen zahlte die Bank 2025 selbst wieder als Zinsen aus?",
+    "antwort": 44,
+    "einheit": "%",
+    "text": "Von 144,0 Mio. $ Zinseinnahmen gingen 63,2 Mio. $ als Zinsen an Sparer und Geldgeber zurück."
+  },
+  "staerken": [
+    { "icon": "up", "titel": "Zinsüberschuss steigt", "kurz": "Plus 15,8 % in 2025.", "text": "Der Zinsüberschuss stieg 2025 von 69,8 auf 80,8 Mio. $, weil die Bank weniger für Einlagen und Kredite zahlen musste." },
+    { "icon": "shield", "titel": "Gut kapitalisiert", "kurz": "Erfüllt alle Kapitalregeln.", "text": "Ende 2025 erfüllten Konzern und Bank alle Kapitalvorgaben der Aufsicht und galten als „well-capitalized“." },
+    { "icon": "pin", "titel": "Wachstum durch Zukauf", "kurz": "Neue Bank in Texas seit 2026.", "text": "Zum 1. Januar 2026 übernahm Investar die Wichita Falls Bancshares mit Sitz in Texas für rund 112,9 Mio. $ in Geld und Aktien." }
+  ],
+  "risiken": [
+    { "icon": "building", "titel": "Gewerbeimmobilien", "kurz": "Rund 42 % aller Kredite.", "text": "Kredite auf selbst genutzte und vermietete Gewerbeimmobilien machten Ende 2025 zusammen etwa 42 % des Kreditbestands aus." },
+    { "icon": "drop", "titel": "Öl und Wetter", "kurz": "Region hängt an Öl und Stürmen.", "text": "Louisiana und Texas sind stark vom Öl- und Gaspreis abhängig, und Hurrikane wie Ida haben schon Kredite der Bank getroffen." },
+    { "icon": "pct", "titel": "Zinsen bestimmen alles", "kurz": "83 % der Einnahmen sind Kreditzinsen.", "text": "Fast alle Einnahmen hängen an Zinsen. Ändern sich die Leitzinsen, verschiebt sich der Abstand zwischen Kredit- und Einlagenzins." }
+  ],
+  "quiz": {
+    "frage": "In welchen Bundesstaaten ist Investar tätig?",
+    "optionen": ["Florida und Georgia", "Louisiana, Texas, Alabama", "Nur Kalifornien"],
+    "richtig": 1,
+    "text": "Investar kommt aus dem Süden Louisianas und ist nach Texas und Alabama gewachsen."
+  },
+  "belege": [
+    { "titel": "Investar Holding: Form 10-K für 2025 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1602658/000143774926008446/istr20251231_10k.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Investar Holding: Unterlagen bei der SEC (EDGAR)", "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=ISTR&type=10-K", "abgerufen": "2026-12-06" }
+  ]
+}

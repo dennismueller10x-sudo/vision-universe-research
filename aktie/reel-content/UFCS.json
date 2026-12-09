@@ -1,0 +1,50 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "UFCS",
+  "stand": "2026-12-06",
+  "hook": "Ein Versicherer aus Iowa, der vor allem *Firmen* absichert.",
+  "satz": "Ein Sach- und Haftpflichtversicherer, der über rund 850 unabhängige Agenturen vor allem Unternehmen versichert und zusätzlich Rückversicherung übernimmt.",
+  "karte": "Versicherer für den Mittelstand",
+  "bausteine": [
+    { "icon": "shield", "name": "Versicherung" },
+    { "icon": "users", "name": "Agenturen" },
+    { "icon": "bank", "name": "Kapitalanlage" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Haftpflicht für Firmen", "icon": "scale", "anteil": 31, "text": "Absicherung gegen Schadenersatzansprüche. 420,0 Mio. $ gebuchte Prämien." },
+      { "name": "Firmenfahrzeuge", "icon": "car", "anteil": 23, "text": "Kfz-Versicherung für Flotten von Unternehmen. 305,3 Mio. $ gebuchte Prämien." },
+      { "name": "Feuer und Sachschäden", "icon": "building", "anteil": 20, "text": "Gebäude und Anlagen von Firmen gegen Feuer und Unwetter. 265,5 Mio. $ Prämien." },
+      { "name": "Rückversicherung", "icon": "globe", "anteil": 14, "text": "Übernommene Risiken anderer Versicherer, auch über Lloyd's. 195,2 Mio. $ Prämien." },
+      { "name": "Arbeitsunfälle", "icon": "health", "anteil": 6, "text": "Pflichtversicherung für Arbeitsunfälle. 75,5 Mio. $ gebuchte Prämien." },
+      { "name": "Kautionen und Sonstiges", "icon": "dots", "anteil": 6, "text": "Bürgschaften, Privatkunden und Kleineres. Zusammen 84,7 Mio. $ Prämien." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent der gebuchten Prämien kamen 2025 von Privatkunden?",
+    "antwort": 1,
+    "einheit": "%",
+    "text": "Nur 16,4 von 1.346,2 Mio. $ Prämien stammten aus dem Privatkundengeschäft, das ist gut 1 %."
+  },
+  "staerken": [
+    { "icon": "up", "titel": "Profitabler Versicherungsbetrieb", "kurz": "Schaden-Kosten-Quote 94,8 %.", "text": "2025 gingen von 100 $ Prämie 94,8 $ für Schäden und Kosten weg, 2024 waren es noch 99,2 $." },
+    { "icon": "chart", "titel": "Wachsende Prämien", "kurz": "Verdiente Prämien plus 10 %.", "text": "Die verdienten Prämien stiegen 2025 von 1.176,8 auf 1.292,7 Mio. $. Der Nettogewinn lag bei 118,2 Mio. $." },
+    { "icon": "users", "titel": "Breiter Vertrieb", "kurz": "Rund 850 Agenturen, 50 Staaten.", "text": "United Fire ist in allen 50 Bundesstaaten zugelassen und arbeitet mit rund 850 unabhängigen Agenturen." }
+  ],
+  "risiken": [
+    { "icon": "bolt", "titel": "Unwetter und Katastrophen", "kurz": "Stürme treiben die Schäden.", "text": "Katastrophenschäden kosteten 2025 rund 3,2 % der verdienten Prämien. Ein schweres Sturmjahr kann den Gewinn schnell aufzehren." },
+    { "icon": "scale", "titel": "Teure Haftpflichtfälle", "kurz": "Hohe Urteile verteuern Schäden.", "text": "Fast ein Drittel der Prämien kommt aus der Firmenhaftpflicht. Steigende Schadenersatzsummen vor Gericht treffen diesen Bereich direkt." },
+    { "icon": "pct", "titel": "Abhängig von Kapitalerträgen", "kurz": "97,5 Mio. $ Anlageerträge 2025.", "text": "Ein Teil des Gewinns kommt aus angelegten Prämien. Fallen Zinsen oder Kurse, sinkt dieser Beitrag." }
+  ],
+  "quiz": {
+    "frage": "Wie viele unabhängige Agenturen vertreiben Policen von United Fire?",
+    "optionen": ["Rund 85", "Rund 850", "Rund 8.500"],
+    "richtig": 1,
+    "text": "United Fire arbeitet mit rund 850 unabhängigen Agenturen und ist in allen 50 Bundesstaaten zugelassen."
+  },
+  "belege": [
+    { "titel": "United Fire Group: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Form 8-K)", "url": "https://www.sec.gov/Archives/edgar/data/101199/000010119926000006/q42025-pressrelease.htm", "abgerufen": "2026-12-06" },
+    { "titel": "UFG Insurance: United Fire Group, Inc. Reports Fourth Quarter and Full Year 2025 Results", "url": "https://www.ufginsurance.com/home/2026/02/10/united-fire-group-inc.-reports-fourth-quarter-and-full-year-2025-results", "abgerufen": "2026-12-06" }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "NUE",
+  "stand": "2026-12-06",
+  "hook": "Ein Stahlriese, der seinen Stahl vor allem aus *Schrott* kocht.",
+  "satz": "Ein US-Stahlhersteller, der Schrott in Elektroöfen einschmilzt und daraus Bleche, Träger und fertige Bauteile macht.",
+  "karte": "Stahl aus Schrott",
+  "bausteine": [
+    { "icon": "factory", "name": "Stahlwerke" },
+    { "icon": "building", "name": "Bauteile" },
+    { "icon": "loop", "name": "Schrott" }
+  ],
+  "segmente": {
+    "gj": 2025,
+    "einheit": "Mrd. $",
+    "items": [
+      { "name": "Stahlwerke", "icon": "factory", "umsatz": 20.0, "gewinn": 2.38, "text": "Bleche, Träger, Stabstahl und Grobblech. 20,0 Mrd. $ Umsatz mit Kunden, 2,38 Mrd. $ Ergebnis vor Steuern." },
+      { "name": "Stahlprodukte", "icon": "building", "umsatz": 10.33, "gewinn": 1.23, "text": "Fertige Teile wie Dachträger, Rohre, Bewehrung und Tore. 10,33 Mrd. $ Umsatz, 1,23 Mrd. $ Ergebnis vor Steuern." },
+      { "name": "Rohstoffe", "icon": "loop", "umsatz": 2.16, "gewinn": 0.15, "text": "Schrotthandel und eigene Vorprodukte für die Öfen. 2,16 Mrd. $ Umsatz, 0,15 Mrd. $ Ergebnis vor Steuern." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel vom Umsatz mit Kunden bringen die Stahlwerke?",
+    "antwort": 62,
+    "einheit": "%",
+    "text": "Laut Jahresbericht standen die Stahlwerke 2025 für 62 % des Umsatzes mit externen Kunden."
+  },
+  "staerken": [
+    { "icon": "loop", "titel": "Vom Schrott bis zum Bauteil", "kurz": "Drei Stufen in einer Hand.", "text": "Nucor sammelt Schrott, schmilzt ihn zu Stahl und verarbeitet einen Teil selbst weiter. Ein Teil des Stahls geht an die eigenen Werke für Bauteile." },
+    { "icon": "bolt", "titel": "Elektroöfen statt Hochöfen", "kurz": "Produktion lässt sich anpassen.", "text": "Elektroöfen lassen sich leichter hoch- und herunterfahren als Hochöfen. Das hilft, wenn die Nachfrage schwankt." },
+    { "icon": "building", "titel": "Zweites Standbein Bauteile", "kurz": "1,23 Mrd. $ Ergebnis 2025.", "text": "Die Sparte Stahlprodukte lieferte 2025 rund ein Drittel des Sparten-Ergebnisses vor Steuern und hängt weniger am reinen Stahlpreis." }
+  ],
+  "risiken": [
+    { "icon": "chart", "titel": "Stahlpreis schwankt stark", "kurz": "Ergebnis fiel 2025 erneut.", "text": "Das Ergebnis vor Steuern sank 2025 auf 2,57 Mrd. $ nach 2,90 Mrd. $ im Vorjahr. Stahlpreise und Mengen bewegen den Gewinn stark." },
+    { "icon": "home", "titel": "Abhängig vom Bau", "kurz": "Viele Produkte gehen in Gebäude.", "text": "Träger, Bewehrung und Dachkonstruktionen werden gebraucht, wenn gebaut wird. Sinkt die Bautätigkeit, sinken Menge und Preis." },
+    { "icon": "globe", "titel": "Importe und Zölle", "kurz": "Handelspolitik bestimmt mit.", "text": "US-Zölle auf Stahl stützen die Preise im Inland. Werden sie gelockert, drückt günstiger Importstahl auf den Markt." }
+  ],
+  "quiz": {
+    "frage": "Welche Sparte von Nucor ist die größte?",
+    "optionen": ["Rohstoffe", "Stahlprodukte", "Stahlwerke"],
+    "richtig": 2,
+    "text": "Die Stahlwerke brachten 2025 mit 20,0 Mrd. $ den größten Teil des Umsatzes."
+  },
+  "belege": [
+    { "titel": "Nucor: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung)", "url": "https://nucor.com/news-release/nucor-reports-results-for-the-fourth-quarter-of-2025-122985", "abgerufen": "2026-12-06" },
+    { "titel": "Nucor: Jahresbericht Form 10-K für 2025 (Umsatz nach Sparten)", "url": "https://www.sec.gov/Archives/edgar/data/73309/000119312526071575/nue-20251231.htm", "abgerufen": "2026-12-06" }
+  ]
+}

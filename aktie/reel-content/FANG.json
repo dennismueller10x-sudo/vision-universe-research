@@ -1,0 +1,47 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "FANG",
+  "stand": "2026-12-06",
+  "hook": "Ein Ölkonzern, der nur in einem einzigen Becken bohrt: dem *Permian*.",
+  "satz": "Diamondback Energy fördert Öl und Erdgas im Permian-Becken im Westen von Texas und gehört dort zu den größten Förderern.",
+  "karte": "Ölförderer im Permian-Becken",
+  "bausteine": [
+    { "icon": "drop", "name": "Ölförderung" },
+    { "icon": "bolt", "name": "Erdgas" },
+    { "icon": "pin", "name": "Westtexas" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Eigenes Öl und Gas", "icon": "drop", "anteil": 90, "text": "Verkauf von selbst gefördertem Öl, Erdgas und Flüssiggasen. 13,45 Mrd. $ Umsatz." },
+      { "name": "Zugekauftes Öl", "icon": "truck", "anteil": 10, "text": "Öl von Dritten, das Diamondback einkauft und weiterverkauft. 1,48 Mrd. $ Umsatz." },
+      { "name": "Sonstiges", "icon": "dots", "anteil": 1, "text": "Übrige betriebliche Erträge, 97 Mio. $ (Anteile gerundet)." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel der Fördermenge von Diamondback ist Öl, der Rest Gas und Flüssiggase?",
+    "antwort": 54,
+    "einheit": "%",
+    "text": "497 von 921 Tausend Fass Öläquivalent pro Tag waren 2025 Öl, rund 54 %."
+  },
+  "staerken": [
+    { "icon": "pin", "titel": "Alles an einem Ort", "kurz": "Flächen liegen dicht beieinander.", "text": "Liegen die Bohrplätze nah zusammen, lassen sich Bohrtürme, Leitungen und Personal besser auslasten. Das senkt die Kosten je Fass." },
+    { "icon": "drop", "titel": "Hohe Förderung", "kurz": "Fast 500.000 Fass Öl pro Tag.", "text": "Diamondback förderte 2025 im Schnitt 497 Tausend Fass Öl pro Tag, zusammen mit Gas und Flüssiggasen 921 Tausend Fass Öläquivalent." },
+    { "icon": "dollar", "titel": "Aktienrückkäufe", "kurz": "2,0 Mrd. $ im Jahr 2025.", "text": "Das Unternehmen kaufte 2025 rund 13,8 Mio. eigene Aktien für 2,0 Mrd. $ zurück und zahlt zusätzlich eine Dividende." }
+  ],
+  "risiken": [
+    { "icon": "down", "titel": "Abhängig vom Ölpreis", "kurz": "Fast der ganze Umsatz hängt daran.", "text": "Der erzielte Ölpreis lag im vierten Quartal 2025 bei 58,00 $ je Fass, im Gesamtjahr bei 64,04 $. Sinkt der Preis, sinken Umsatz und Gewinn direkt mit." },
+    { "icon": "chart", "titel": "Milliarden-Abschreibung", "kurz": "3,65 Mrd. $ im vierten Quartal 2025.", "text": "Diamondback musste Ende 2025 den Buchwert seiner Öl- und Gasfelder um 3,65 Mrd. $ senken. Das führte im Quartal zu einem Verlust." },
+    { "icon": "pin", "titel": "Nur eine Region", "kurz": "Kein Ausgleich durch andere Gebiete.", "text": "Engpässe bei Pipelines, niedrige regionale Gaspreise oder neue Auflagen in Texas treffen das gesamte Geschäft auf einmal." }
+  ],
+  "quiz": {
+    "frage": "Wo fördert Diamondback Energy sein Öl?",
+    "optionen": ["In der Nordsee", "Im Permian-Becken in Texas", "In Alaska"],
+    "richtig": 1,
+    "text": "Die Förderung liegt im Permian-Becken im Westen von Texas, dem größten Ölgebiet der USA."
+  },
+  "belege": [
+    { "titel": "Diamondback Energy: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Mitteilung des Unternehmens)", "url": "https://boereport.com/2026/02/23/diamondback-energy-inc-announces-fourth-quarter-and-full-year-2025-financial-and-operating-results-increases-base-dividend/", "abgerufen": "2026-12-06" },
+    { "titel": "Diamondback Energy: Pressemitteilung (Investor Relations)", "url": "https://diamondbackenergy.gcs-web.com/node/17316", "abgerufen": "2026-12-06" }
+  ]
+}

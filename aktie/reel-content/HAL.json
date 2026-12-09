@@ -1,0 +1,57 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "HAL",
+  "stand": "2026-12-06",
+  "hook": "Verdient am Öl, ohne selbst ein einziges *Fass* zu fördern.",
+  "satz": "Halliburton ist ein Dienstleister der Ölbranche: Er bohrt, misst und macht Quellen förderbereit, das Öl selbst gehört seinen Kunden.",
+  "karte": "Dienstleister der Ölfelder",
+  "bausteine": [
+    { "icon": "gear", "name": "Bohrtechnik" },
+    { "icon": "drop", "name": "Fracking" },
+    { "icon": "globe", "name": "Weltgeschäft" }
+  ],
+  "segmente": {
+    "gj": 2025,
+    "einheit": "Mrd. $",
+    "items": [
+      { "name": "Completion/Production", "icon": "drop", "umsatz": 12.78, "gewinn": 2.13, "text": "Macht gebohrte Quellen förderbereit: Fracking, Zementieren, Pumpen. 12,78 Mrd. $ Umsatz, 2,13 Mrd. $ operativer Gewinn." },
+      { "name": "Drilling/Evaluation", "icon": "gear", "umsatz": 9.40, "gewinn": 1.38, "text": "Bohrdienste, Bohrköpfe, Messungen im Gestein und Software. 9,40 Mrd. $ Umsatz, 1,38 Mrd. $ operativer Gewinn." }
+    ]
+  },
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Nordamerika", "icon": "pin", "anteil": 41, "text": "Vor allem Schieferöl und Schiefergas in den USA. 9,07 Mrd. $ Umsatz." },
+      { "name": "Naher Osten und Asien", "icon": "globe", "anteil": 26, "text": "Große staatliche Ölgesellschaften als Kunden. 5,83 Mrd. $ Umsatz." },
+      { "name": "Lateinamerika", "icon": "globe", "anteil": 18, "text": "Aufträge an Land und auf See in Mittel- und Südamerika. 3,94 Mrd. $ Umsatz." },
+      { "name": "Europa, Afrika, GUS", "icon": "globe", "anteil": 15, "text": "Unter anderem Arbeiten in der Nordsee und vor Afrika. 3,35 Mrd. $ Umsatz." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Halliburton sitzt in Texas. Wie viel vom Umsatz kommt von außerhalb Nordamerikas?",
+    "antwort": 59,
+    "einheit": "%",
+    "text": "13,1 von 22,2 Mrd. $ Umsatz kamen 2025 aus dem Rest der Welt, also rund 59 %."
+  },
+  "staerken": [
+    { "icon": "globe", "titel": "Weltweit im Einsatz", "kurz": "Mehr als die Hälfte außerhalb Nordamerikas.", "text": "Der Umsatz verteilt sich auf vier Weltregionen. Schwächelt das Geschäft in den USA, können Aufträge aus anderen Regionen einen Teil ausgleichen." },
+    { "icon": "gear", "titel": "Zwei Standbeine", "kurz": "Bohren und Fertigstellen.", "text": "Halliburton begleitet eine Quelle vom ersten Bohrmeter bis zur laufenden Förderung. Beide Sparten arbeiteten 2025 mit operativem Gewinn." },
+    { "icon": "dollar", "titel": "Geld an die Aktionäre", "kurz": "Dividenden und Aktienrückkäufe.", "text": "Laut Unternehmen flossen 2025 rund 85 % des freien Mittelzuflusses über Dividenden und Aktienrückkäufe an die Aktionäre zurück." }
+  ],
+  "risiken": [
+    { "icon": "down", "titel": "Abhängig vom Ölpreis", "kurz": "Sinkt er, wird weniger gebohrt.", "text": "Ölfirmen kürzen bei niedrigen Preisen ihre Budgets für neue Bohrungen. Das trifft Dienstleister wie Halliburton direkt." },
+    { "icon": "pin", "titel": "Schwächeres Nordamerika", "kurz": "Der größte Markt schrumpfte 2025.", "text": "Der Konzernumsatz sank 2025 von 22,9 auf 22,2 Mrd. $. Das Unternehmen nannte geringere Aktivität in Nordamerika als einen Grund." },
+    { "icon": "scale", "titel": "Politik und Auflagen", "kurz": "Arbeit in vielen Ländern.", "text": "Sanktionen, Zölle, Umweltauflagen oder politische Krisen in Förderländern können Aufträge verzögern oder verteuern." }
+  ],
+  "quiz": {
+    "frage": "Welche Sparte bringt bei Halliburton mehr Umsatz?",
+    "optionen": ["Drilling & Evaluation", "Completion & Production", "Beide gleich viel"],
+    "richtig": 1,
+    "text": "Completion & Production brachte 2025 rund 12,8 von 22,2 Mrd. $ Umsatz, also etwa 58 %."
+  },
+  "belege": [
+    { "titel": "Halliburton: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Mitteilung bei der SEC, Sparten und Regionen)", "url": "https://www.sec.gov/Archives/edgar/data/0000045012/000004501226000008/livemastererdocument.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Halliburton Announces Fourth Quarter 2025 Results (Business Wire)", "url": "https://www.businesswire.com/news/home/20260121200751/en/Halliburton-Announces-Fourth-Quarter-2025-Results", "abgerufen": "2026-12-06" },
+    { "titel": "World Oil: Halliburton posts stronger Q4 margins as international activity offsets North America slowdown", "url": "https://worldoil.com/news/2026/1/21/halliburton-posts-stronger-q4-margins-as-international-activity-offsets-north-america-slowdown", "abgerufen": "2026-12-06" }
+  ]
+}

@@ -14,8 +14,8 @@ on:
         default: ''
       content_source:
         type: choice
-        description: Nur für draft; kuratierter App-Newsletter oder bestehender privater Inhalt
-        options: [secret, vision-universe-app]
+        description: Nur für draft; kuratierter App-Newsletter, Insights der Woche (aus insights/artikel.json) oder privater Inhalt
+        options: [secret, vision-universe-app, insights-woche]
         default: secret
       expected_version:
         type: string
@@ -51,7 +51,10 @@ jobs:
         with:
           ref: ${{ github.sha }}
           persist-credentials: false
-          sparse-checkout: scripts/brevo
+          sparse-checkout: |
+            /scripts/brevo/
+            /insights/artikel.json
+          sparse-checkout-cone-mode: false
       - name: Version-bound newsletter execution
         env:
           BREVO_API_KEY: ${{ secrets.BREVO_API_KEY }}

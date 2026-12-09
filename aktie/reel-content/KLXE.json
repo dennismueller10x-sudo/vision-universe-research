@@ -1,0 +1,57 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "KLXE",
+  "stand": "2026-12-07",
+  "hook": "Bohrt nicht selbst nach Öl, macht aber die *Bohrlöcher* fertig.",
+  "satz": "Ein Ölfeld-Dienstleister, der US-Förderfirmen von über 60 Standorten aus beim Bohren, Fertigstellen und Warten ihrer Bohrlöcher hilft.",
+  "karte": "Dienstleister für US-Ölfelder",
+  "bausteine": [
+    { "icon": "drop", "name": "Bohrlöcher" },
+    { "icon": "gear", "name": "Spezialgerät" },
+    { "icon": "users", "name": "Fachpersonal" }
+  ],
+  "segmente": {
+    "gj": 2025,
+    "einheit": "Mio. $",
+    "items": [
+      { "name": "Südwesten", "icon": "pin", "umsatz": 231.6, "gewinn": -3.5, "text": "Permian Basin und Eagle Ford in Texas. 231,6 Mio. $ Umsatz, 3,5 Mio. $ operativer Verlust." },
+      { "name": "Nordost/Mid-Con", "icon": "pin", "umsatz": 206.0, "gewinn": 3.6, "text": "Marcellus, Utica, Haynesville und Oklahoma. 206,0 Mio. $ Umsatz, 3,6 Mio. $ operativer Gewinn." },
+      { "name": "Rocky Mountains", "icon": "pin", "umsatz": 199.0, "gewinn": 5.7, "text": "Bakken, DJ, Uinta und weitere Becken. 199,0 Mio. $ Umsatz, 5,7 Mio. $ operativer Gewinn." }
+    ]
+  },
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Fertigstellung", "icon": "gear", "anteil": 56, "text": "Coiled Tubing, Wireline, Frac-Mietgerät: das Bohrloch wird förderbereit gemacht." },
+      { "name": "Bohren", "icon": "drop", "anteil": 17, "text": "Richtbohren und Bohrunterstützung, etwa mit eigenen Bohrmotoren." },
+      { "name": "Förderung", "icon": "factory", "anteil": 17, "text": "Dienste rund um laufende Bohrlöcher, etwa Pumpen und Testen." },
+      { "name": "Eingriffe", "icon": "shield", "anteil": 10, "text": "Reparaturen und Bergungsarbeiten an bestehenden Bohrlöchern." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent des Umsatzes kamen 2025 von den fünf größten Kunden?",
+    "antwort": 31,
+    "einheit": "%",
+    "text": "Rund 31 % des Umsatzes kamen von den fünf größten Kunden; insgesamt hat KLXE mehr als 550 Kunden."
+  },
+  "staerken": [
+    { "icon": "globe", "titel": "In allen großen US-Becken", "kurz": "Drei Regionen, über 60 Standorte.", "text": "KLXE arbeitet in den aktiven US-Fördergebieten vom Permian Basin bis zum Marcellus und verteilt so das Geschäft auf mehrere Regionen." },
+    { "icon": "users", "titel": "Breite Kundenbasis", "kurz": "Mehr als 550 Kunden.", "text": "2025 brachte kein einzelner Kunde mehr als 10 % des Umsatzes; die fünf größten zusammen etwa 31 %." },
+    { "icon": "flask", "titel": "Eigene Entwicklung", "kurz": "Werkzeuge aus eigener Entwicklung.", "text": "Eine eigene Forschungs- und Fertigungsabteilung entwickelt Werkzeuge wie Bohrmotoren und auflösbare Stopfen für das Bohrloch." }
+  ],
+  "risiken": [
+    { "icon": "down", "titel": "Abhängig vom Ölpreis", "kurz": "Weniger Bohrungen, weniger Aufträge.", "text": "2025 sank der Umsatz um 10,2 % auf 636,6 Mio. $, weil die Förderfirmen weniger bohrten; der Ölpreis fiel zeitweise unter 60 $ je Barrel." },
+    { "icon": "bank", "titel": "Hohe Schulden", "kurz": "45,2 Mio. $ Zinsaufwand in 2025.", "text": "Die Gesamtschulden lagen Ende 2025 bei 258,3 Mio. $. Der Zinsaufwand trug zum Nettoverlust von 77,1 Mio. $ bei." },
+    { "icon": "users", "titel": "Kunden schließen sich zusammen", "kurz": "Große Kunden drücken die Preise.", "text": "Fusionen unter Förderfirmen schaffen größere Kunden mit mehr Verhandlungsmacht und können Budgets für Dienstleister kürzen." }
+  ],
+  "quiz": {
+    "frage": "Welche Leistung brachte KLXE 2025 den meisten Umsatz?",
+    "optionen": ["Bohren", "Fertigstellung", "Eingriffe"],
+    "richtig": 1,
+    "text": "Fertigstellungsdienste brachten 356,5 von 636,6 Mio. $ Umsatz, also 56 %."
+  },
+  "belege": [
+    { "titel": "KLX Energy Services: Jahresbericht 2025 (Form 10-K, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1738827/000173882726000013/klxe-20251231.htm", "abgerufen": "2026-12-07" },
+    { "titel": "KLX Energy Services: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1738827/000173882726000010/klxeq42025earningsreleasee.htm", "abgerufen": "2026-12-07" }
+  ]
+}

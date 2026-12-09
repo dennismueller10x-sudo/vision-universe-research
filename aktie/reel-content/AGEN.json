@@ -1,0 +1,47 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "AGEN",
+  "stand": "2026-12-06",
+  "hook": "Fast der ganze Umsatz stammt aus *Impfstoffen*, die GSK verkauft.",
+  "satz": "US-Biotechfirma, die Antikörper gegen Krebs entwickelt; im Mittelpunkt steht die Kombination Botensilimab plus Balstilimab gegen Darmkrebs.",
+  "karte": "Krebs-Immuntherapie in Entwicklung",
+  "bausteine": [
+    { "icon": "flask", "name": "Krebsmittel" },
+    { "icon": "drop", "name": "Impfzusatz" },
+    { "icon": "coin", "name": "Lizenzen" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Verkaufte Lizenzrechte", "icon": "coin", "anteil": 95, "text": "Gebühren auf GSKs Impfstoffe Shingrix und Arexvy. Die Rechte daran sind verkauft, es fließt kein Geld zu." },
+      { "name": "Abgabe vor Zulassung", "icon": "health", "anteil": 4, "text": "Erlöse mit BOT/BAL, bevor das Mittel zugelassen ist, etwa über Zugangsprogramme." },
+      { "name": "Dienste und Studienware", "icon": "dots", "anteil": 1, "text": "Dienstleistungen und klinisches Material für andere Firmen." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent des Umsatzes 2025 kamen aus längst verkauften Lizenzrechten?",
+    "antwort": 95,
+    "einheit": "%",
+    "text": "108,6 von 114,2 Mio. $ waren Lizenzerlöse ohne Geldzufluss: Die Rechte an den GSK-Gebühren gehören einem Käufer."
+  },
+  "staerken": [
+    { "icon": "users", "titel": "Großer Datensatz", "kurz": "Rund 1.200 Behandelte.", "text": "Botensilimab, allein oder mit Balstilimab, wurde in frühen Studien bei rund 1.200 Patienten in neun Tumorarten eingesetzt." },
+    { "icon": "health", "titel": "Zugang in Frankreich", "kurz": "Erstattet vom Gesundheitssystem.", "text": "Ein französisches Härtefallprogramm erlaubt seit September 2025 die Behandlung von Darmkrebs mit BOT/BAL, bezahlt vom staatlichen System." },
+    { "icon": "factory", "titel": "Partner Zydus", "kurz": "Werke für 91 Mio. $ abgegeben.", "text": "Im Januar 2026 schloss Agenus die Zusammenarbeit mit Zydus ab, inklusive Verkauf zweier Werke, für zusammen 91,0 Mio. $." }
+  ],
+  "risiken": [
+    { "icon": "wallet", "titel": "Sehr wenig Geld in der Kasse", "kurz": "3,0 Mio. $ Ende 2025.", "text": "Ende 2025 lagen nur 3,0 Mio. $ an Barmitteln und kurzfristigen Anlagen vor, noch ohne die Zahlung von Zydus." },
+    { "icon": "scale", "titel": "Noch keine Zulassung", "kurz": "Weder in den USA noch in der EU.", "text": "BOT und BAL sind weder von der US-Behörde FDA noch von der EU-Arzneimittelbehörde zugelassen. Ohne Zulassung gibt es kaum Produktumsatz." },
+    { "icon": "down", "titel": "Hohe aufgelaufene Verluste", "kurz": "2,18 Mrd. $ seit der Gründung.", "text": "Seit der Gründung summieren sich die Verluste auf 2,18 Mrd. $. Die Firma rechnet laut Bericht auch in den nächsten Jahren mit Verlusten." }
+  ],
+  "quiz": {
+    "frage": "Wofür wird der Stoff QS-21 von Agenus genutzt?",
+    "optionen": ["Als Impfstoff-Verstärker", "Als Schmerzmittel", "Als Blutverdünner"],
+    "richtig": 0,
+    "text": "QS-21 ist ein Hilfsstoff, der die Wirkung von Impfstoffen verstärkt, etwa in GSKs Gürtelrose-Impfstoff Shingrix."
+  },
+  "belege": [
+    { "titel": "SEC: Agenus Inc., Jahresbericht 2025 (Form 10-K)", "url": "https://www.sec.gov/Archives/edgar/data/1098972/000119312526108632/agen-20251231.htm", "abgerufen": "2026-12-06" },
+    { "titel": "SEC EDGAR: Agenus Inc., Jahresberichte (Übersicht)", "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=AGEN&type=10-K", "abgerufen": "2026-12-06" }
+  ]
+}

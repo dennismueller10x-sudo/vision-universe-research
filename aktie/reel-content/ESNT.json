@@ -1,0 +1,48 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "ESNT",
+  "stand": "2026-12-06",
+  "hook": "Eine Versicherung, die Banken absichert, wenn *Hauskäufer* nicht zahlen.",
+  "satz": "Essent versichert US-Hypotheken mit wenig Eigenkapital: Fällt ein Kredit aus, zahlt Essent einen Teil des Schadens an den Kreditgeber.",
+  "karte": "Hypothekenversicherer aus den USA",
+  "bausteine": [
+    { "icon": "home", "name": "Hypotheken" },
+    { "icon": "shield", "name": "Versicherung" },
+    { "icon": "loop", "name": "Rückversicher." }
+  ],
+  "segmente": {
+    "gj": 2025,
+    "einheit": "Mio. $",
+    "items": [
+      { "name": "Hypothekenversicherung", "icon": "home", "umsatz": 1053.6, "gewinn": 768.3, "text": "Versicherung für US-Hypotheken. 1.053,6 Mio. $ Erträge, 768,3 Mio. $ Gewinn vor Steuern." },
+      { "name": "Rückversicherung", "icon": "loop", "umsatz": 89.6, "gewinn": 77.6, "text": "Essent Re übernimmt Risiken anderer Versicherer. 89,6 Mio. $ Erträge, 77,6 Mio. $ Gewinn vor Steuern." },
+      { "name": "Titel und Sonstiges", "icon": "dots", "umsatz": 117.7, "gewinn": -24.1, "text": "Grundbuch-Titelversicherung und Holding. 117,7 Mio. $ Erträge, 24,1 Mio. $ Verlust vor Steuern." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Von 100 $ Prämie für Hypothekenversicherung: Wie viel gingen 2025 für Schäden und Kosten drauf?",
+    "antwort": 33,
+    "einheit": "%",
+    "text": "Die kombinierte Schaden-Kosten-Quote lag 2025 bei 32,9 %. Der Rest blieb als Ergebnis vor Kapitalerträgen."
+  },
+  "staerken": [
+    { "icon": "pct", "titel": "Sehr profitables Kerngeschäft", "kurz": "Nettogewinn 2025: 690 Mio. $.", "text": "Bei 1,26 Mrd. $ Erträgen verdiente Essent 2025 netto 690 Mio. $. Die Eigenkapitalrendite lag bei 12 %." },
+    { "icon": "loop", "titel": "Wiederkehrende Prämien", "kurz": "248,4 Mrd. $ versicherte Kredite.", "text": "Der Bestand versicherter Hypotheken lag Ende 2025 bei 248,4 Mrd. $. Für laufende Kredite fließen jeden Monat Prämien." },
+    { "icon": "shield", "titel": "Risiko weitergereicht", "kurz": "Rückversicherung teilt Schäden.", "text": "Essent gibt Teile seines Risikos per Quotenvertrag an Rückversicherer ab. Große Schadenswellen treffen das Unternehmen dadurch nicht voll." }
+  ],
+  "risiken": [
+    { "icon": "home", "titel": "Hauskrise oder Rezession", "kurz": "Mehr Ausfälle, höhere Schäden.", "text": "Steigt die Arbeitslosigkeit oder fallen Hauspreise, können mehr Kreditnehmer nicht zahlen. Die Schadensrückstellung stieg 2025 bereits auf 149,3 Mio. $." },
+    { "icon": "bank", "titel": "Abhängig von Fannie und Freddie", "kurz": "Deren Regeln bestimmen das Geschäft.", "text": "Die staatsnahen Hypothekenaufkäufer legen fest, welche Versicherer und Kapitalregeln gelten. Änderungen dort treffen die ganze Branche." },
+    { "icon": "users", "titel": "Wettbewerb und Staatsprogramme", "kurz": "Kreditgeber haben Alternativen.", "text": "Andere Hypothekenversicherer und staatliche Programme wie die FHA konkurrieren um dieselben Kredite. Das drückt auf die Prämien." }
+  ],
+  "quiz": {
+    "frage": "Wen schützt eine Hypothekenversicherung vor allem?",
+    "optionen": ["Den Hauskäufer", "Den Kreditgeber", "Den Makler"],
+    "richtig": 1,
+    "text": "Die Police zahlt der Kreditnehmer, sie schützt aber den Kreditgeber, falls der Kredit ausfällt."
+  },
+  "belege": [
+    { "titel": "Essent Group: Ergebnisse viertes Quartal und Gesamtjahr 2025 (vollständige Mitteilung, PDF)", "url": "https://www.essent.us/sites/default/files/2026-02/full-earnings-release-4q25_0.pdf", "abgerufen": "2026-12-06" },
+    { "titel": "Essent Group: Announces Fourth Quarter & Full Year 2025 Results (Investor Relations)", "url": "https://ir.essentgroup.com/news-releases/news-release-details/essent-group-ltd-announces-fourth-quarter-full-year-2025-results", "abgerufen": "2026-12-06" }
+  ]
+}

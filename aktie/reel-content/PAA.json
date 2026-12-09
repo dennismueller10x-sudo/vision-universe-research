@@ -1,0 +1,41 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "PAA",
+  "stand": "2026-12-06",
+  "hook": "44 Milliarden Umsatz, aber verdient wird an der *Durchleitung*.",
+  "satz": "Plains All American betreibt Pipelines, Tanklager und Terminals für Rohöl, vor allem aus dem Permian-Becken in Texas.",
+  "karte": "Rohöl-Pipelines in Nordamerika",
+  "bausteine": [
+    { "icon": "drop", "name": "Pipelines" },
+    { "icon": "box", "name": "Tanklager" },
+    { "icon": "truck", "name": "Ölhandel" }
+  ],
+  "segmente": {
+    "gj": 2025,
+    "einheit": "Mio. $",
+    "items": [
+      { "name": "Rohöl", "icon": "drop", "umsatz": 44131, "gewinn": 2344, "text": "Transport, Lagerung und Handel von Rohöl. 44,1 Mrd. $ Umsatz, 2.344 Mio. $ bereinigtes EBITDA der Sparte." },
+      { "name": "Flüssiggase (NGL)", "icon": "flask", "umsatz": 151, "gewinn": -34, "text": "Nur der Rest in den USA: Das Kanada-Geschäft wird verkauft und zählt hier nicht mit. 151 Mio. $ Umsatz, 34 Mio. $ Verlust." }
+    ]
+  },
+  "staerken": [
+    { "icon": "drop", "titel": "Großes Netz im Permian-Becken", "kurz": "7,3 Mio. Barrel am Tag.", "text": "Durch die Pipelines im Permian-Becken flossen 2025 im Schnitt 7,3 Mio. Barrel Rohöl am Tag, nach 6,7 Mio. im Jahr davor." },
+    { "icon": "loop", "titel": "Gebühren statt Ölpreis-Wette", "kurz": "Bezahlt wird je Barrel Transport.", "text": "Ein großer Teil des Ergebnisses stammt aus Gebühren für Transport und Lagerung. Das bereinigte EBITDA lag 2025 bei 2,83 Mrd. $, 2 % über dem Vorjahr." },
+    { "icon": "gear", "titel": "Konzentration auf Rohöl", "kurz": "Kanada-Flüssiggase gehen an Keyera.", "text": "Im Juni 2025 vereinbarte Plains den Verkauf fast des gesamten Flüssiggas-Geschäfts in Kanada an Keyera. Die Rohöl-Anlagen in Kanada bleiben." }
+  ],
+  "risiken": [
+    { "icon": "down", "titel": "Abhängig von der Ölförderung", "kurz": "Weniger Bohrungen, weniger Menge.", "text": "Fördern die Kunden im Permian-Becken weniger, etwa bei niedrigen Ölpreisen, fließt weniger Öl durch die Leitungen. Dann sinken die Gebühren." },
+    { "icon": "bank", "titel": "Schulden", "kurz": "Verschuldung über dem eigenen Ziel.", "text": "Die Verschuldung lag Ende 2025 beim 3,9-Fachen des bereinigten EBITDA. Das eigene Ziel liegt bei 3,25 bis 3,75 und soll nach dem Verkauf erreicht werden." },
+    { "icon": "leaf", "titel": "Lecks und Auflagen", "kurz": "Unfälle sind teuer.", "text": "Ein Leck kann hohe Kosten für Reinigung, Strafen und Klagen auslösen. Strengere Umweltregeln können den Bau und Betrieb von Leitungen erschweren." }
+  ],
+  "quiz": {
+    "frage": "Was fließt vor allem durch die Leitungen von Plains?",
+    "optionen": ["Erdgas", "Rohöl", "Wasserstoff"],
+    "richtig": 1,
+    "text": "Fast der gesamte Umsatz und das Ergebnis kommen aus Transport, Lagerung und Handel von Rohöl."
+  },
+  "belege": [
+    { "titel": "Plains All American: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung, Sparten)", "url": "https://www.sec.gov/Archives/edgar/data/1070423/000107042326000011/paa02062026exhibit991.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Plains All American Reports Fourth-Quarter and Full-Year 2025 Results (Investor Relations)", "url": "https://ir.plains.com/node/21921/html", "abgerufen": "2026-12-06" }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "OWL",
+  "stand": "2026-12-06",
+  "hook": "Diese Firma besitzt Anteile an *anderen* Fondsgesellschaften.",
+  "satz": "Ein New Yorker Vermögensverwalter, der Geld von Pensionskassen und Privatanlegern als Kredite, in Immobilien und in Beteiligungen anlegt.",
+  "karte": "Verwalter für private Märkte",
+  "bausteine": [
+    { "icon": "bank", "name": "Kredite" },
+    { "icon": "building", "name": "Immobilien" },
+    { "icon": "users", "name": "Beteiligungen" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Kredite (Credit)", "icon": "bank", "anteil": 61, "text": "Fonds, die Firmen direkt Geld leihen. 1,75 Mrd. $ Erträge, 157,8 Mrd. $ verwaltetes Vermögen." },
+      { "name": "GP Strategic Capital", "icon": "users", "anteil": 22, "text": "Minderheitsanteile an anderen Fondsgesellschaften. 635,7 Mio. $ Erträge, 69,1 Mrd. $ verwaltet." },
+      { "name": "Real Assets", "icon": "building", "anteil": 17, "text": "Vermietete Immobilien und digitale Infrastruktur wie Rechenzentren. 489,1 Mio. $ Erträge." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent der Verwaltungsgebühren stammen aus Fonds ohne festes Ende?",
+    "antwort": 85,
+    "einheit": "%",
+    "text": "Rund 85 % der Verwaltungsgebühren 2025 kamen aus „Permanent Capital“, also Fonds ohne festes Laufzeitende."
+  },
+  "staerken": [
+    { "icon": "lock", "titel": "Geld bleibt lange", "kurz": "85 % der Gebühren aus Dauer-Fonds.", "text": "Ein Großteil des Geldes liegt in Fonds ohne festes Ende. Anleger können es nicht jederzeit abziehen, das macht die Gebühren gut planbar." },
+    { "icon": "up", "titel": "Starkes Wachstum", "kurz": "307,4 Mrd. $ verwaltet Ende 2025.", "text": "Das verwaltete Vermögen stieg 2025 von 251,1 auf 307,4 Mrd. $. Dazu kam die Übernahme des Rechenzentrums-Investors IPI Partners." },
+    { "icon": "dollar", "titel": "Gebühren statt Wetten", "kurz": "Erfolgsprämien sind ein kleiner Teil.", "text": "Von 2,87 Mrd. $ Erträgen 2025 waren 2,52 Mrd. $ laufende Verwaltungsgebühren und nur 26,8 Mio. $ erfolgsabhängige Erträge." }
+  ],
+  "risiken": [
+    { "icon": "bank", "titel": "Abhängig von Krediten", "kurz": "Rund 60 % der Erträge aus Kreditfonds.", "text": "Fallen viele Kreditnehmer aus oder sinkt die Nachfrage nach privaten Krediten, leiden Fondsergebnisse, Mittelzuflüsse und damit die Gebühren." },
+    { "icon": "users", "titel": "Rückgaben bei Privatanlegern", "kurz": "Manche Fonds erlauben Rücknahmen.", "text": "Einige Fonds für Privatanleger haben regelmäßige Rücknahme-Angebote. Wollen viele Anleger gleichzeitig raus, schrumpft das verwaltete Vermögen." },
+    { "icon": "key", "titel": "Gründer haben die Kontrolle", "kurz": "80 % der Stimmrechte bei Klasse B und D.", "text": "Die Aktien der Klassen B und D, gehalten von Gründern und Führungskräften, bündeln 80 % der Stimmrechte. Andere Aktionäre haben wenig Einfluss." }
+  ],
+  "quiz": {
+    "frage": "Was macht die Sparte GP Strategic Capital?",
+    "optionen": ["Baut Rechenzentren", "Kauft Anteile an Fondsfirmen", "Vergibt Hauskredite"],
+    "richtig": 1,
+    "text": "Sie erwirbt Minderheitsanteile an anderen Vermögensverwaltern und bekommt dafür einen Teil von deren Gebühren."
+  },
+  "belege": [
+    { "titel": "Blue Owl Capital: Jahresbericht 2025 (Form 10-K, Erträge nach Plattform, verwaltetes Vermögen)", "url": "https://www.sec.gov/Archives/edgar/data/1823945/0001823945-26-000009-index.html", "abgerufen": "2026-12-06" },
+    { "titel": "Blue Owl Capital Inc. Fourth Quarter 2025 Results (Pressemitteilung)", "url": "https://www.barchart.com/story/news/41488/blue-owl-capital-inc-fourth-quarter-2025-results", "abgerufen": "2026-12-06" }
+  ]
+}

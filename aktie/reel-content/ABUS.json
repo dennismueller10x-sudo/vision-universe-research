@@ -1,0 +1,47 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "ABUS",
+  "stand": "2026-12-06",
+  "hook": "14 Mio. $ Umsatz, aber *Moderna* zahlt ihr und einem Partner 950 Mio. $.",
+  "satz": "Arbutus entwickelt ein Mittel gegen chronische Hepatitis B und verteidigt Patente auf Fett-Hüllen, mit denen mRNA in Körperzellen gelangt.",
+  "karte": "Biotech mit Patentstreit",
+  "bausteine": [
+    { "icon": "flask", "name": "Hepatitis B" },
+    { "icon": "shield", "name": "LNP-Patente" },
+    { "icon": "key", "name": "Lizenzen" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Qilu (China)", "icon": "globe", "anteil": 73, "text": "Rest einer Vorauszahlung von Qilu, verbucht 2025 nach Ende der Partnerschaft." },
+      { "name": "ONPATTRO-Royalties", "icon": "pct", "anteil": 23, "text": "Anteil an Verkäufen des Medikaments ONPATTRO von Alnylam, das Arbutus-Technik nutzt." },
+      { "name": "Sonstige Zahlungen", "icon": "dots", "anteil": 4, "text": "Eine Meilensteinzahlung über 0,5 Mio. $ im Zusammenhang mit Alnylam." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent der festen Moderna-Zahlung stehen Arbutus nach Prozesskosten zu?",
+    "antwort": 20,
+    "einheit": "%",
+    "text": "Laut Lizenzvertrag mit Genevant 20 % der 950 Mio. $, nach Abzug der Prozesskosten."
+  },
+  "staerken": [
+    { "icon": "shield", "titel": "Wertvolle Patente", "kurz": "Fett-Hüllen für mRNA.", "text": "Die LNP-Technik schützt Erbgut-Moleküle auf dem Weg in die Zelle. Moderna einigte sich im März 2026 auf einen Vergleich mit 950 Mio. $ fester Zahlung." },
+    { "icon": "flask", "titel": "Daten zu Imdusiran", "kurz": "Acht Patienten funktionell geheilt.", "text": "In zwei Phase-2a-Studien erreichten acht Patienten mit chronischer Hepatitis B in Kombination mit anderen Mitteln eine funktionelle Heilung." },
+    { "icon": "pct", "titel": "Beteiligung an Genevant", "kurz": "Rund 16 % am Lizenzpartner.", "text": "Arbutus hält rund 16 % an Genevant, das die LNP-Technik an andere Firmen lizenziert, und ist so an deren Erlösen indirekt beteiligt." }
+  ],
+  "risiken": [
+    { "icon": "scale", "titel": "Abhängig von Gerichten", "kurz": "Pfizer-Klage läuft noch.", "text": "Die Klage gegen Pfizer/BioNTech ist offen. Weitere 1,3 Mrd. $ von Moderna fließen nur, wenn ein Berufungsverfahren zugunsten von Arbutus ausgeht." },
+    { "icon": "flask", "titel": "Kein zugelassenes Produkt", "kurz": "Imdusiran ist noch in Studien.", "text": "Arbutus hat kein eigenes Medikament am Markt. Ob Imdusiran eine Zulassung erhält, ist offen, und eigene Forschung im Labor wurde 2025 eingestellt." },
+    { "icon": "down", "titel": "Laufende Verluste", "kurz": "33,5 Mio. $ Nettoverlust 2025.", "text": "Trotz Stellenabbau um 57 % im Jahr 2025 übersteigen die Kosten die kleinen Lizenzeinnahmen deutlich." }
+  ],
+  "quiz": {
+    "frage": "Woher kam 2025 der größte Teil des Umsatzes von Arbutus?",
+    "optionen": ["Qilu aus China", "Moderna-Vergleich", "Eigenes Medikament"],
+    "richtig": 0,
+    "text": "73 % kamen von Qilu. Der Moderna-Vergleich wurde erst im März 2026 geschlossen."
+  },
+  "belege": [
+    { "titel": "Arbutus Biopharma: Jahresbericht 2025 (Form 10-K, Umsatz, Moderna-Vergleich)", "url": "https://www.sec.gov/Archives/edgar/data/1447028/000144702826000017/abus-20251231.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Arbutus Biopharma: Mitteilung zum Vergleich mit Moderna (Form 8-K, 03.03.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1447028/000117184326001299/f8k_030326.htm", "abgerufen": "2026-12-06" }
+  ]
+}

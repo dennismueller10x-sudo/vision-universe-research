@@ -639,7 +639,7 @@ for (const [vpName, width, height] of VIEWPORTS) {
       else if (m.groups.join('|') + '#' + m.links !== firstMenu) fail(where, 'anderes Menue als auf Discover');
       /* Reihenfolge und KI-Kachel wie das Fenster „Dein Universe“ im Prototyp (App-Konzept 2, build.js T.universe); die KI-Kachel
          heisst seit 16.11.2026 „Vision Universe KI“: Dachzeile „Vision Universe“, Titel „KI“ mit Beta, gleich hoch wie die Nachbarn. */
-      if(m.groups.join('|')!=='Discover|Insights|Quant|Fundamental|Technical|Hedgefonds|Elliott|Supertrader|Portfolios|Screener|Vorsorge|KI Beta') fail(where,'Produktraster falsch: '+m.groups.join('|'));
+      if(m.groups.join('|')!=='Discover|Insights|Reels|Quant|Fundamental|Technical|Hedgefonds|Elliott|Supertrader|Portfolios|Screener|Reports|Vorsorge|KI Beta') fail(where,'Produktraster falsch: '+m.groups.join('|'));
       if(!m.kiTile||m.kiTile.kicker!=='Vision Universe'||m.kiTile.cut||m.kiTile.others.some(h=>Math.abs(h-m.kiTile.h)>1)) fail(where,'Kachel „Vision Universe KI“ falsch: '+JSON.stringify(m.kiTile));
       if(m.moreOpen||!m.hereLinks||!m.search) fail(where,'Menüaufbau falsch: '+JSON.stringify({moreOpen:m.moreOpen,here:m.hereLinks,search:m.search}));
       if(m.title!=='Dein Universe | Alle Module, von jeder Seite aus.'||!m.titleVisible) fail(where,'Überschrift „Dein Universe“ fehlt: '+m.title);
@@ -647,7 +647,7 @@ for (const [vpName, width, height] of VIEWPORTS) {
       // Bis 760 px ein Sheet von unten (Griff, runde Ecken, hoechstens 90 % hoch, volle Breite), darueber die Seitenleiste rechts.
       if(m.vw<=760?(m.panelTop<m.vh*0.1-1||m.radius!=='30px'||!m.grab||m.panelLeft>1||m.panelRight<m.vw-1):(m.panelTop>1||m.radius!=='0px'||m.grab||m.panelRight<m.vw-1||m.panelLeft<m.vw-441)) fail(where,'Menü hat nicht die Form für diese Breite: '+JSON.stringify({top:m.panelTop,left:m.panelLeft,right:m.panelRight,radius:m.radius,grab:m.grab,vw:m.vw,vh:m.vh}));
       if(m.panelBg!=='rgb(21, 21, 22)') fail(where,'Menü trägt nicht den Bogen des Prototyps (#151516): '+m.panelBg);
-      if(m.icons.length!==12||m.icons.some(href=>!href.startsWith('/assets/product-icons.svg#'))) fail(where,'Original Produkticons fehlen');
+      if(m.icons.length!==14||m.icons.some(href=>!href.startsWith('/assets/product-icons.svg#'))) fail(where,'Original Produkticons fehlen');
       await menuOpen(page, where);
       const menuSmall = await smallTargets(page);
       if(menuSmall.length) fail(where,smallText(menuSmall)+' Menüziele kleiner als 44 px');

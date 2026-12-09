@@ -1,0 +1,49 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "NJR",
+  "stand": "2026-12-06",
+  "hook": "Ein Gasversorger, der nebenbei *Solaranlagen* mit 552 Megawatt betreibt.",
+  "satz": "Ein Gasversorger aus New Jersey mit Rohrnetz, Energiehandel, Gasspeichern und eigenen Solaranlagen.",
+  "karte": "Gasnetz mit Solar und Speichern",
+  "bausteine": [
+    { "icon": "bolt", "name": "Gasnetz" },
+    { "icon": "leaf", "name": "Solar" },
+    { "icon": "box", "name": "Gasspeicher" }
+  ],
+  "geldquellen": {
+    "gj": 2026,
+    "items": [
+      { "name": "Gasversorger NJNG", "icon": "home", "anteil": 62, "text": "Liefert Erdgas an Haushalte und Firmen in sechs Bezirken New Jerseys, mit mehr als 620.000 Zählern." },
+      { "name": "Energiehandel", "icon": "chart", "anteil": 24, "text": "Kauft und verkauft Erdgas im Großhandel und managt Speicher- und Leitungskapazität für Kunden." },
+      { "name": "Saubere Energie", "icon": "leaf", "anteil": 6, "text": "Gewerbliche Solaranlagen mit rund 552 MW, Erlöse aus Strom und Solar-Zertifikaten." },
+      { "name": "Speicher und Leitungen", "icon": "box", "anteil": 5, "text": "Gasspeicher Leaf River in Mississippi und die Pipeline Adelphia in Pennsylvania." },
+      { "name": "Sonstiges", "icon": "gear", "anteil": 3, "text": "Vor allem Home Services: Wartung und Einbau von Heizungen und Geräten." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent vom Gewinn der Sparten kam im Geschäftsjahr 2026 aus dem Gasnetz NJNG?",
+    "antwort": 58,
+    "einheit": "%",
+    "text": "214,0 von 368,4 Mio. $ Nettogewinn der Sparten stammten aus dem regulierten Gasversorger NJNG."
+  },
+  "staerken": [
+    { "icon": "shield", "titel": "Reguliertes Netz", "kurz": "Preise legt die Aufsicht fest.", "text": "Das Gasnetz arbeitet mit Tarifen, die die Behörde BPU genehmigt. Kosten etwa für Leitungserneuerung können über Programme an Kunden weitergegeben werden." },
+    { "icon": "pin", "titel": "Dichtes Versorgungsgebiet", "kurz": "1,7 Mio. Menschen im Gebiet.", "text": "NJNG versorgt 110 Gemeinden zwischen New York und Philadelphia, mit rund 7.572 Meilen Verteilleitungen." },
+    { "icon": "box", "titel": "Großer Salzspeicher", "kurz": "Speicher soll auf 55,2 Bcf wachsen.", "text": "Leaf River hat drei Salzkavernen mit 37,6 Mrd. Kubikfuß Arbeitsgas. Im Juli 2026 genehmigte die FERC den Ausbau auf 55,2 Mrd. Kubikfuß." }
+  ],
+  "risiken": [
+    { "icon": "scale", "titel": "Abhängig von der Aufsicht", "kurz": "Tariferhöhungen sind nicht sicher.", "text": "Ob NJNG höhere Tarife und die bisherige Rendite genehmigt bekommt, entscheiden Behörden. Laut Jahresbericht gibt es dafür keine Gewähr." },
+    { "icon": "leaf", "titel": "Klimaziele des Staates", "kurz": "New Jersey will mehr elektrifizieren.", "text": "Der Energieplan des Staates sieht bis 2050 saubere Energie und weitgehende Elektrifizierung von Gebäuden vor. Das kann die Gasnachfrage langfristig drücken." },
+    { "icon": "chart", "titel": "Schwankender Energiehandel", "kurz": "Gaspreise bewegen den Gewinn.", "text": "Im Handel werden Derivate zum Marktwert gebucht. Ihr Nettogewinn: 106,7 Mio. $ (2024), 40,9 Mio. $ (2025), 83,4 Mio. $ (2026)." }
+  ],
+  "quiz": {
+    "frage": "Worin lagert New Jersey Resources Erdgas in Mississippi?",
+    "optionen": ["In Salzkavernen", "In Tankschiffen", "In alten Kohleminen"],
+    "richtig": 0,
+    "text": "Der Speicher Leaf River besteht aus drei unterirdischen Salzkavernen mit 37,6 Mrd. Kubikfuß Arbeitsgas."
+  },
+  "belege": [
+    { "titel": "New Jersey Resources: Jahresbericht Form 10-K, Geschäftsjahr bis 30.09.2026 (Sparten, Umsatzarten, Risiken)", "url": "https://www.sec.gov/Archives/edgar/data/356309/000035630926000040/njr-20260930.htm", "abgerufen": "2026-12-06" },
+    { "titel": "New Jersey Resources: Ergebnis-Mitteilung zum Geschäftsjahr 2026 (Form 8-K, Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/356309/000114036126044760/ef20085865_ex99-1.htm", "abgerufen": "2026-12-06" }
+  ]
+}

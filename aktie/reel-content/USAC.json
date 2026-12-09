@@ -1,0 +1,47 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "USAC",
+  "stand": "2026-12-06",
+  "hook": "Sie verkauft kein Gas, sondern den *Druck*, der es durch die Leitung schiebt.",
+  "satz": "Vermietet Gaskompressoren samt Betrieb an Öl- und Gasfirmen in den USA und erhält dafür feste Gebühren nach Vertrag.",
+  "karte": "Kompressoren zur Miete",
+  "bausteine": [
+    { "icon": "factory", "name": "Kompressoren" },
+    { "icon": "gear", "name": "Wartung" },
+    { "icon": "cal", "name": "Festverträge" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Kompressionsdienste", "icon": "factory", "anteil": 91, "text": "Feste Gebühren für Kompressoren samt Betrieb: 912,0 Mio. $ im Jahr 2025." },
+      { "name": "Energy Transfer", "icon": "users", "anteil": 7, "text": "Dienste für Firmen des Großaktionärs Energy Transfer: 65,0 Mio. $." },
+      { "name": "Teile und Service", "icon": "gear", "anteil": 2, "text": "Verkauf von Ersatzteilen und Reparaturen: 21,1 Mio. $." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent vom Umsatz bringen die zehn größten Kunden?",
+    "antwort": 46,
+    "einheit": "%",
+    "text": "2025 kamen rund 46 % des Umsatzes von den zehn größten der etwa 260 Kunden."
+  },
+  "staerken": [
+    { "icon": "pct", "titel": "Hohe Auslastung", "kurz": "94,7 % der Leistung im Einsatz.", "text": "Ende 2025 waren 94,7 % der Kompressor-Leistung ausgelastet. Die Maschinen stehen also kaum ungenutzt herum." },
+    { "icon": "cal", "titel": "Feste Gebühren", "kurz": "Gaspreis wirkt nur indirekt.", "text": "Kunden zahlen feste Gebühren nach Vertrag, mit Laufzeiten von sechs Monaten bis fünf Jahren. Der Umsatz hängt nicht direkt am Gaspreis." },
+    { "icon": "up", "titel": "Größere Flotte", "kurz": "Plus 1,0 Mio. PS durch Zukauf.", "text": "Mit dem Kauf von J-W Power im Januar 2026 kamen rund 1,0 Mio. PS zur Flotte von 3,9 Mio. PS hinzu." }
+  ],
+  "risiken": [
+    { "icon": "bank", "titel": "Hohe Schulden", "kurz": "2,5 Mrd. $ Verbindlichkeiten.", "text": "Ende 2025 hatte USA Compression 2,5 Mrd. $ Schulden aus Kreditlinie und Anleihen. Zinsen und Refinanzierung schränken den Spielraum ein." },
+    { "icon": "drop", "titel": "Abhängig von Öl und Gas", "kurz": "Weniger Förderung, weniger Bedarf.", "text": "Sinkt die Förderung von Erdgas oder Öl, brauchen Kunden weniger Kompressoren. Das kann Auslastung und Preise drücken." },
+    { "icon": "users", "titel": "Mögliche Interessenkonflikte", "kurz": "Energy Transfer hat das Sagen.", "text": "Energy Transfer besitzt den Komplementär und rund 32 % der Anteile. Der Jahresbericht nennt mögliche Interessenkonflikte mit dem Großaktionär." }
+  ],
+  "quiz": {
+    "frage": "Wie alt sind die Kompressoren von USA Compression im Schnitt?",
+    "optionen": ["3 Jahre", "13 Jahre", "30 Jahre"],
+    "richtig": 1,
+    "text": "Ende 2025 lag das Durchschnittsalter bei etwa 13 Jahren. Gut gewartet halten die Maschinen oft Jahrzehnte."
+  },
+  "belege": [
+    { "titel": "USA Compression Partners: Jahresbericht 2025 (Form 10-K, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1522727/000152272726000015/usac-20251231.htm", "abgerufen": "2026-12-06" },
+    { "titel": "USA Compression Partners: Ergebnisse viertes Quartal 2025 (Pressemitteilung, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1522727/000152272726000010/usacq42025ex991.htm", "abgerufen": "2026-12-06" }
+  ]
+}

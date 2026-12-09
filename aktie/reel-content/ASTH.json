@@ -1,0 +1,49 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "ASTH",
+  "stand": "2026-12-06",
+  "hook": "Bekommt pro Patient eine *Pauschale* und trägt das Kostenrisiko selbst.",
+  "satz": "Ein US-Gesundheitsunternehmen, das für Krankenversicherer die Versorgung von rund 1,6 Millionen Patienten organisiert und dafür feste Beträge pro Kopf erhält.",
+  "karte": "Ärztenetz mit Kopfpauschale",
+  "bausteine": [
+    { "icon": "users", "name": "Ärztenetz" },
+    { "icon": "health", "name": "Praxen" },
+    { "icon": "code", "name": "Verwaltung" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Kopfpauschalen", "icon": "users", "anteil": 92, "text": "Versicherer zahlen je Patient und Monat einen festen Betrag. 2.924 Mio. $." },
+      { "name": "Einzelleistungen", "icon": "health", "anteil": 4, "text": "Bezahlung je Behandlung in eigenen Praxen und Kliniken. 113 Mio. $." },
+      { "name": "Risikotöpfe und Boni", "icon": "pct", "anteil": 3, "text": "Ausschüttungen, wenn Kosten- und Qualitätsziele erreicht werden. 86 Mio. $." },
+      { "name": "Verwaltungsgebühren", "icon": "code", "anteil": 1, "text": "Gebühren für Abrechnung und Verwaltung anderer Ärztegruppen. 30 Mio. $." },
+      { "name": "Sonstiges", "icon": "dots", "anteil": 1, "text": "Weitere kleinere Erlöse. 28 Mio. $." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent des Umsatzes kommen aus festen Pauschalen pro Patient?",
+    "antwort": 92,
+    "einheit": "%",
+    "text": "2.924 von 3.182 Mio. $ Umsatz waren 2025 Kopfpauschalen, also rund 92 %."
+  },
+  "staerken": [
+    { "icon": "up", "titel": "Starkes Wachstum", "kurz": "Umsatz 3,18 Mrd. $.", "text": "Der Umsatz stieg 2025 von 2,03 auf 3,18 Mrd. $, auch durch die Übernahme von Prospect Health." },
+    { "icon": "users", "titel": "Großes Netzwerk", "kurz": "Über 20.000 Ärzte.", "text": "Astrana arbeitet mit mehr als 20.000 Vertragsärzten und betreut rund 1,6 Millionen Patienten in wertorientierten Verträgen." },
+    { "icon": "chart", "titel": "Drei Ebenen", "kurz": "Netz, Praxen und Technik.", "text": "Neben dem Ärztenetz betreibt Astrana über 60 eigene Standorte und verkauft Verwaltung und Technik an andere Ärztegruppen." }
+  ],
+  "risiken": [
+    { "icon": "pct", "titel": "Kostenrisiko", "kurz": "Pauschale fix, Kosten nicht.", "text": "Werden Patienten teurer als erwartet, trägt Astrana die Mehrkosten selbst. Vom Umsatz blieben 2025 nur 78,5 Mio. $ operativer Gewinn." },
+    { "icon": "scale", "titel": "Staatliche Regeln", "kurz": "Medicare bestimmt viel.", "text": "Viele Patienten sind über Medicare oder Medicaid versichert. Neue Regeln oder geringere Sätze dort treffen das Geschäft direkt." },
+    { "icon": "eye", "titel": "Schwäche bei Kontrollen", "kurz": "Mängel in der Buchführung.", "text": "Im Jahresbericht 2025 meldet Astrana eine wesentliche Schwäche der internen Kontrollen über die Finanzberichte, die behoben werden muss." }
+  ],
+  "quiz": {
+    "frage": "Wie viele Patienten betreut Astrana ungefähr?",
+    "optionen": ["160.000", "1,6 Millionen", "16 Millionen"],
+    "richtig": 1,
+    "text": "Ende 2025 koordinierte Astrana die Versorgung von rund 1,6 Millionen Patienten."
+  },
+  "belege": [
+    { "titel": "Astrana Health: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung, Erlösarten, Sparten)", "url": "https://ir.astranahealth.com/sec-filings/all-sec-filings/content/0001104659-26-021893/tm267656d1_ex99-1.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Astrana Health: Jahresbericht 2025 (Form 10-K)", "url": "https://www.sec.gov/Archives/edgar/data/1083446/000119312526103128/asth-20251231.htm", "abgerufen": "2026-12-06" }
+  ]
+}

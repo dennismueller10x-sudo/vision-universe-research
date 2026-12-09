@@ -1,0 +1,56 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "GPRE",
+  "stand": "2026-12-06",
+  "hook": "Aus einem Maiskorn werden hier *Sprit*, Tierfutter und Öl.",
+  "satz": "Ein Ethanol-Hersteller aus Nebraska, der in eigenen Bioraffinerien Mais zu Kraftstoff-Alkohol, Futtermitteln und Maisöl verarbeitet.",
+  "karte": "Bioraffinerien für Mais-Ethanol",
+  "bausteine": [
+    { "icon": "drop", "name": "Ethanol" },
+    { "icon": "leaf", "name": "Futtermittel" },
+    { "icon": "truck", "name": "Handel" }
+  ],
+  "segmente": {
+    "gj": 2025,
+    "einheit": "Mio. $",
+    "items": [
+      { "name": "Ethanol-Produktion", "icon": "factory", "umsatz": 1901.9, "gewinn": 33.2, "text": "Bioraffinerien für Ethanol, Futter und Maisöl. 1.901,9 Mio. $ Umsatz, 33,2 Mio. $ Sparten-EBITDA." },
+      { "name": "Agrarhandel, Energie", "icon": "truck", "umsatz": 213.3, "gewinn": 25.7, "text": "Vermarktung von Futter und Maisöl, Einkauf von Mais und Gas. 213,3 Mio. $ Umsatz, 25,7 Mio. $ Sparten-EBITDA." }
+    ]
+  },
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Ethanol", "icon": "drop", "anteil": 71, "text": "Alkohol aus Mais, der US-Benzin beigemischt wird: 1.489,2 Mio. $." },
+      { "name": "Trockenschlempe", "icon": "leaf", "anteil": 15, "text": "Eiweißreiches Tierfutter aus den Mais-Resten (Distillers Grains): 313,9 Mio. $." },
+      { "name": "Maisöl", "icon": "gem", "anteil": 7, "text": "Rohstoff für Biodiesel und erneuerbaren Diesel: 152,9 Mio. $." },
+      { "name": "Sonstiges", "icon": "dots", "anteil": 6, "text": "Weitere Produkte und Handelsgeschäfte: 135,7 Mio. $." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent vom Umsatz 2025 kamen allein aus dem Verkauf von Ethanol?",
+    "antwort": 71,
+    "einheit": "%",
+    "text": "1.489,2 von 2.091,7 Mio. $ Umsatz kamen aus Ethanol. Der Rest: Futter, Maisöl und Sonstiges."
+  },
+  "staerken": [
+    { "icon": "leaf", "titel": "CO2-Abscheidung läuft", "kurz": "Drei Werke in Nebraska.", "text": "Seit dem vierten Quartal 2025 wird CO2 aus drei Werken in eine Pipeline zur dauerhaften Lagerung geleitet. Das senkt die CO2-Bilanz des Ethanols." },
+    { "icon": "coin", "titel": "Steuergutschriften", "kurz": "45Z-Gutschriften verkauft.", "text": "Sauberer Kraftstoff bringt Steuergutschriften nach Paragraf 45Z. 2025 verbuchte Green Plains daraus einen Steuervorteil von 54,2 Mio. $." },
+    { "icon": "factory", "titel": "Große Kapazität", "kurz": "850 Mio. Gallonen pro Jahr.", "text": "Neun Bioraffinerien in fünf Bundesstaaten können zusammen rund 287 Mio. Scheffel Mais im Jahr verarbeiten." }
+  ],
+  "risiken": [
+    { "icon": "chart", "titel": "Schwankende Margen", "kurz": "Mais, Ethanol und Gas bestimmen alles.", "text": "Die Marge hängt an den Preisen für Mais, Ethanol, Futter und Erdgas, die sich nicht im Gleichschritt bewegen. Die Produktion war zeitweise unrentabel." },
+    { "icon": "down", "titel": "Verluste", "kurz": "121,3 Mio. $ Verlust im Jahr 2025.", "text": "Trotz Steuervorteilen schrieb Green Plains 2025 einen Verlust. Das Werk in Fairmont (Minnesota) wurde im Januar 2025 wegen schwacher Margen stillgelegt." },
+    { "icon": "scale", "titel": "Abhängig von Politik", "kurz": "Beimischquoten und Steuergutschriften.", "text": "Nachfrage und Gewinn hängen an Regeln wie Beimischpflichten für Benzin und den 45Z-Gutschriften. Änderungen können das Geschäft stark treffen." }
+  ],
+  "quiz": {
+    "frage": "Welches Nebenprodukt verkauft Green Plains als Rohstoff für Biodiesel?",
+    "optionen": ["Maisöl", "Zucker", "Stroh"],
+    "richtig": 0,
+    "text": "Erneuerbares Maisöl brachte 2025 152,9 Mio. $ und wird zu Biodiesel und erneuerbarem Diesel verarbeitet."
+  },
+  "belege": [
+    { "titel": "Green Plains: Jahresbericht 2025 (Form 10-K, Sparten, Umsatz nach Produkten, Risiken)", "url": "https://www.sec.gov/Archives/edgar/data/1309402/000130940226000019/gpre-20251231.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Green Plains: Meldung zu den Ergebnissen 2025 (Form 8-K)", "url": "https://www.sec.gov/Archives/edgar/data/1309402/000130940226000016/gpre-20260205.htm", "abgerufen": "2026-12-06" }
+  ]
+}

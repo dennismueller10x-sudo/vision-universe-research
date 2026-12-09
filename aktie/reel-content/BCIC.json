@@ -1,0 +1,49 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "BCIC",
+  "stand": "2026-12-07",
+  "hook": "Ein Kreditgeber, der durch das *Schlucken* anderer Kreditfonds wächst.",
+  "satz": "Eine Beteiligungsgesellschaft (BDC), die mittelständischen US-Firmen Kredite gibt; bis August 2025 hieß sie Portman Ridge Finance.",
+  "karte": "Mittelstandskredite von BC Partners",
+  "bausteine": [
+    { "icon": "bank", "name": "Firmenkredite" },
+    { "icon": "users", "name": "Fusionen" },
+    { "icon": "coin", "name": "Ausschüttung" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Zinsen", "icon": "pct", "anteil": 75, "text": "Laufende Zinsen aus Krediten: 45,8 Mio. $ von 61,2 Mio. $ Anlageertrag 2025." },
+      { "name": "Zinsen in neuen Anteilen", "icon": "loop", "anteil": 17, "text": "10,5 Mio. $ als PIK-Zins: Der Schuldner zahlt nicht bar, sondern die Schuld wächst." },
+      { "name": "Dividenden", "icon": "coin", "anteil": 7, "text": "4,3 Mio. $ aus Beteiligungen, CLO-Anteilen und Gemeinschaftsunternehmen." },
+      { "name": "Gebühren", "icon": "dots", "anteil": 1, "text": "0,5 Mio. $ Gebühren und sonstige Erträge." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Welcher Anteil der Kredite im Bestand ist variabel verzinst?",
+    "antwort": 86,
+    "einheit": "%",
+    "text": "86,3 % der Kredite (zum Nennwert) waren Ende September 2026 variabel verzinst, meist mit Aufschlag auf den Referenzzins SOFR."
+  },
+  "staerken": [
+    { "icon": "chart", "titel": "Breit gestreut", "kurz": "105 Unternehmen, 32 Branchen.", "text": "Ende September 2026 lagen 434,2 Mio. $ in 105 Unternehmen. Die Kredite allein verteilten sich auf 68 Firmen in 32 Branchen." },
+    { "icon": "shield", "titel": "Vorrangige Kredite", "kurz": "64 % First-Lien-Kredite.", "text": "64,0 % des Bestands waren Ende September 2026 erstrangig besicherte Kredite. Sie werden bei einer Pleite zuerst bedient." },
+    { "icon": "users", "titel": "Wachstum durch Übernahmen", "kurz": "Nächste Fusion mit ICMB geplant.", "text": "Nach Garrison, Harvest Capital und Logan Ridge soll Investcorp Credit Management BDC übernommen werden, Abschluss geplant im ersten Quartal 2027." }
+  ],
+  "risiken": [
+    { "icon": "down", "titel": "Sinkender Substanzwert", "kurz": "13,13 $ statt 14,49 $ je Aktie.", "text": "Der Nettoinventarwert fiel im dritten Quartal 2026 von 14,49 $ auf 13,13 $ je Aktie, durch Abwertungen in mehreren Branchen." },
+    { "icon": "pct", "titel": "Ausfälle im Bestand", "kurz": "10 Kredite als notleidend geführt.", "text": "Ende September 2026 wurden bei 10 Krediten an 7 Firmen keine Zinsen mehr laufend verbucht. Sie stehen für 2,8 % des Marktwerts und 6,0 % der Anschaffungskosten." },
+    { "icon": "loop", "titel": "Zinsen nicht in bar", "kurz": "17 % des Ertrags als PIK-Zins.", "text": "2025 kamen 10,5 Mio. $ als PIK-Zins, der nicht bar gezahlt, sondern auf die Schuld aufgeschlagen wird. Ob er später fließt, hängt am Schuldner." }
+  ],
+  "quiz": {
+    "frage": "Wie hieß BCP Investment bis August 2025?",
+    "optionen": ["Logan Ridge Finance", "Portman Ridge Finance", "Oxford Square Capital"],
+    "richtig": 1,
+    "text": "Am 22. August 2025 wurde Portman Ridge Finance in BCP Investment umbenannt, kurz nach der Fusion mit Logan Ridge."
+  },
+  "belege": [
+    { "titel": "BCP Investment Corp.: Form 10-K für 2025 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1372807/000119312526093918/bcic-20251231.htm", "abgerufen": "2026-12-07" },
+    { "titel": "BCP Investment Corp.: Ergebnisse drittes Quartal 2026 (Form 8-K, Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/1372807/000119312526461047/d520705dex991.htm", "abgerufen": "2026-12-07" },
+    { "titel": "Investcorp Credit Management BDC soll mit BCP Investment fusionieren (Form 8-K, Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/1372807/000119312526457103/d182548dex991.htm", "abgerufen": "2026-12-07" }
+  ]
+}

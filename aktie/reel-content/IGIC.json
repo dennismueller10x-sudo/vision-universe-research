@@ -1,0 +1,48 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "IGIC",
+  "stand": "2026-12-06",
+  "hook": "Ein Versicherer, der *Firmen* gegen große Schäden absichert, nicht Privatleute.",
+  "satz": "Ein Spezialversicherer mit Sitz auf den Bermudas, der Gewerberisiken und Rückversicherungen für Unternehmen und andere Versicherer übernimmt.",
+  "karte": "Spezialversicherer für Gewerbe",
+  "bausteine": [
+    { "icon": "shield", "name": "Sachrisiken" },
+    { "icon": "scale", "name": "Haftung" },
+    { "icon": "loop", "name": "Rückversich." }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Specialty Short-tail", "icon": "shield", "anteil": 60, "text": "Schäden, die schnell gemeldet werden, etwa an Gebäuden und Anlagen. 399,4 Mio. $ Bruttoprämien." },
+      { "name": "Specialty Long-tail", "icon": "scale", "anteil": 25, "text": "Haftungsrisiken, deren Schäden oft erst Jahre später feststehen. 167,1 Mio. $ Bruttoprämien." },
+      { "name": "Rückversicherung", "icon": "loop", "anteil": 15, "text": "IGI übernimmt Teile der Risiken anderer Versicherer. 100,2 Mio. $ Bruttoprämien." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Die Rückversicherung bringt 15 % der Prämien. Wie viel vom Versicherungsgewinn?",
+    "antwort": 29,
+    "einheit": "%",
+    "text": "46,0 von 161,1 Mio. $ versicherungstechnischem Gewinn kamen 2025 aus der Rückversicherung."
+  },
+  "staerken": [
+    { "icon": "pct", "titel": "Gewinn aus dem Kerngeschäft", "kurz": "Mehr Prämien als Schäden und Kosten.", "text": "Die Schaden-Kosten-Quote lag 2025 bei 85,9 %. Von 100 $ Prämie blieben also rund 14 $ vor Kapitalerträgen übrig." },
+    { "icon": "chart", "titel": "Hohe Eigenkapitalrendite", "kurz": "18,6 % auf das Eigenkapital 2025.", "text": "Mit 127,2 Mio. $ Nettogewinn erzielte IGI 2025 eine Rendite auf das durchschnittliche Eigenkapital von 18,6 %." },
+    { "icon": "up", "titel": "Wachsende Rückversicherung", "kurz": "Prämien plus 20,1 % in 2025.", "text": "Die Rückversicherungsprämien stiegen 2025 von 83,4 auf 100,2 Mio. $, der Gewinn der Sparte um 28,5 % auf 46,0 Mio. $." }
+  ],
+  "risiken": [
+    { "icon": "bolt", "titel": "Großschäden", "kurz": "Ein Ereignis kann ein Jahr prägen.", "text": "Stürme, Brände oder Großunfälle können viele versicherte Risiken zugleich treffen und den Jahresgewinn stark drücken." },
+    { "icon": "down", "titel": "Schwächere Haftungssparte", "kurz": "Gewinn fiel von 39,5 auf 10,9 Mio. $.", "text": "Im Long-tail-Geschäft sank der Versicherungsgewinn 2025 deutlich; IGI verlängerte dort ein großes Berufshaftpflicht-Paket nicht." },
+    { "icon": "loop", "titel": "Preiszyklus", "kurz": "Prämien sanken 2025 um knapp 5 %.", "text": "Die Bruttoprämien fielen von 700,1 auf 666,7 Mio. $. In weicheren Märkten verzichtet der Versicherer lieber auf Geschäft." }
+  ],
+  "quiz": {
+    "frage": "Aus welcher Sparte kommt der größte Teil der Prämien?",
+    "optionen": ["Rückversicherung", "Specialty Short-tail", "Specialty Long-tail"],
+    "richtig": 1,
+    "text": "Specialty Short-tail brachte 2025 rund 60 % der Bruttoprämien, 399,4 von 666,7 Mio. $."
+  },
+  "belege": [
+    { "titel": "IGI: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Business Wire)", "url": "https://www.businesswire.com/news/home/20260224094005/en/IGI-Reports-Fourth-Quarter-and-Full-Year-2025-Unaudited-Financial-Results-and-Declares-Ordinary-Common-Share-Dividend", "abgerufen": "2026-12-06" },
+    { "titel": "Reinsurance News: IGI-Zahlen 2025 nach Sparten", "url": "https://www.reinsurancene.ws/igi-reports-7-7-rise-in-net-income-for-q425/", "abgerufen": "2026-12-06" },
+    { "titel": "Insurance Business: IGI-Gewinn sinkt nach Bereinigung des Bestands", "url": "https://www.insurancebusinessmag.com/us/news/breaking-news/igi-profits-dip-as-insurer-dumps-underperforming-book-566505.aspx", "abgerufen": "2026-12-06" }
+  ]
+}

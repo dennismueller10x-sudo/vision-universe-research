@@ -1,0 +1,49 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "CF",
+  "stand": "2026-12-06",
+  "hook": "Diese Firma macht aus *Erdgas* Dünger für die Felder.",
+  "satz": "CF Industries stellt aus Erdgas Ammoniak und daraus Stickstoffdünger her, vor allem für Landwirte in Nordamerika.",
+  "karte": "Stickstoffdünger aus Erdgas",
+  "bausteine": [
+    { "icon": "bolt", "name": "Erdgas" },
+    { "icon": "flask", "name": "Ammoniak" },
+    { "icon": "leaf", "name": "Dünger" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Ammoniak", "icon": "flask", "anteil": 31, "text": "Grundstoff für alle Stickstoffdünger, auch direkt verkauft: 2.176 Mio. $." },
+      { "name": "UAN (Flüssigdünger)", "icon": "drop", "anteil": 31, "text": "Flüssige Mischung aus Harnstoff und Ammoniumnitrat: 2.161 Mio. $." },
+      { "name": "Harnstoff-Granulat", "icon": "leaf", "anteil": 25, "text": "Fester Stickstoffdünger in Körnern: 1.781 Mio. $." },
+      { "name": "Ammoniumnitrat", "icon": "factory", "anteil": 6, "text": "Dünger und Industrierohstoff: 421 Mio. $." },
+      { "name": "Sonstiges", "icon": "dots", "anteil": 8, "text": "Weitere Stickstoffprodukte, etwa Abgasreiniger für Dieselmotoren: 545 Mio. $." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent der Produktionskosten entfielen 2025 auf Erdgas?",
+    "antwort": 34,
+    "einheit": "%",
+    "text": "Laut Jahresbericht machte Erdgas 2025 rund 34 % der gesamten Produktionskosten aus."
+  },
+  "staerken": [
+    { "icon": "bolt", "titel": "Günstiges Erdgas in Nordamerika", "kurz": "Der wichtigste Rohstoff ist dort billig.", "text": "Die meisten Werke stehen in den USA und Kanada. 2025 kostete das Erdgas für die Produktion im Schnitt 3,31 $ je MMBtu." },
+    { "icon": "factory", "titel": "Große Werke", "kurz": "Neun Standorte in drei Ländern.", "text": "CF betreibt laut Jahresbericht neun Produktionsstandorte: sechs in den USA, zwei in Kanada und einen in Großbritannien." },
+    { "icon": "pct", "titel": "Hohe Bruttomarge", "kurz": "2,72 Mrd. $ Bruttogewinn 2025.", "text": "Bei 7,08 Mrd. $ Umsatz blieben 2025 rund 2,72 Mrd. $ Bruttogewinn. Im Vorjahr waren es 2,06 Mrd. $." }
+  ],
+  "risiken": [
+    { "icon": "down", "titel": "Schwankende Düngerpreise", "kurz": "Der Weltmarkt bestimmt den Preis.", "text": "Stickstoffdünger ist ein Massenprodukt. Der Umsatz lag 2024 bei 5,94 Mrd. $ und 2025 bei 7,08 Mrd. $, je nach Preisniveau." },
+    { "icon": "bolt", "titel": "Erdgaspreis", "kurz": "Ein Drittel der Kosten ist Gas.", "text": "Steigt der Gaspreis, steigen die Kosten sofort. Gas machte 2025 rund 34 % der Produktionskosten aus." },
+    { "icon": "cloud", "titel": "Wetter und Ernte", "kurz": "Landwirte düngen nach Saison.", "text": "Die Nachfrage hängt an Aussaatflächen und Wetter. Ein nasses Frühjahr kann die Düngesaison verkürzen und Lieferungen verschieben." }
+  ],
+  "quiz": {
+    "frage": "Aus welchem Rohstoff stellt CF Industries seinen Dünger her?",
+    "optionen": ["Erdgas", "Kalisalz", "Phosphatgestein"],
+    "richtig": 0,
+    "text": "Aus Erdgas entsteht Ammoniak, daraus werden die Stickstoffdünger gemacht."
+  },
+  "belege": [
+    { "titel": "CF Industries Holdings: Jahresbericht 2025 (Form 10-K)", "url": "https://www.sec.gov/Archives/edgar/data/1324404/000132440426000007/cf-20251231.htm", "abgerufen": "2026-12-06" },
+    { "titel": "CF Industries: Ergebnisse Gesamtjahr und viertes Quartal 2025 (Business Wire)", "url": "https://www.businesswire.com/news/home/20260218721950/en", "abgerufen": "2026-12-06" }
+  ]
+}

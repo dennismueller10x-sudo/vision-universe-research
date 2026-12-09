@@ -1,0 +1,48 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "ADP",
+  "stand": "2026-12-06",
+  "hook": "ADP verdient *Zinsen* mit Geld, das eigentlich die Löhne anderer sind.",
+  "satz": "ADP rechnet für mehr als 1,1 Millionen Firmen die Löhne ab und übernimmt auf Wunsch die gesamte Personalverwaltung.",
+  "karte": "Lohnabrechnung für Unternehmen",
+  "bausteine": [
+    { "icon": "wallet", "name": "Lohnabrechnung" },
+    { "icon": "users", "name": "Personal" },
+    { "icon": "pct", "name": "Zinsen" }
+  ],
+  "segmente": {
+    "gj": 2026,
+    "einheit": "Mrd. $",
+    "items": [
+      { "name": "Employer Services", "icon": "wallet", "umsatz": 14.83, "gewinn": 5.44, "text": "Software und Service für Lohn, Steuern, Zeiterfassung und Personal. 14,83 Mrd. $ Umsatz, 5,44 Mrd. $ Gewinn vor Steuern." },
+      { "name": "PEO Services", "icon": "users", "umsatz": 7.13, "gewinn": 0.94, "text": "ADP wird Mit-Arbeitgeber und übernimmt Personalarbeit samt Versicherungen. 7,13 Mrd. $ Umsatz, 0,94 Mrd. $ Gewinn vor Steuern." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel vom Umsatz sind Zinsen auf Geld, das ADP für Kunden kurz verwahrt?",
+    "antwort": 6,
+    "einheit": "%",
+    "text": "1,35 von 21,95 Mrd. $ Umsatz waren im Geschäftsjahr 2026 Zinsen auf im Schnitt 40,4 Mrd. $ Kundengelder."
+  },
+  "staerken": [
+    { "icon": "lock", "titel": "Wechsel ist mühsam", "kurz": "Lohn muss jeden Monat stimmen.", "text": "Ein Wechsel der Lohnabrechnung birgt das Risiko falscher Gehälter und Steuermeldungen. Viele Kunden bleiben deshalb lange." },
+    { "icon": "loop", "titel": "Wiederkehrende Erlöse", "kurz": "Abgerechnet wird jede Lohnperiode.", "text": "Kunden zahlen laufend je Beschäftigtem und Abrechnung. Der Umsatz hängt an der Zahl der Beschäftigten, nicht an einzelnen Projekten." },
+    { "icon": "coin", "titel": "Zinsen auf Kundengelder", "kurz": "Im Schnitt 40,4 Mrd. $ verwahrt.", "text": "Zwischen Einzug und Auszahlung von Löhnen und Steuern liegt Geld bei ADP. Im Geschäftsjahr 2026 brachte das 1,35 Mrd. $ Zinsen." }
+  ],
+  "risiken": [
+    { "icon": "down", "titel": "Sinkende Zinsen", "kurz": "Weniger Ertrag auf Kundengelder.", "text": "Fallen die Zinsen, sinkt der Ertrag aus den verwahrten Kundengeldern. Dieser Ertrag fließt fast ohne Zusatzkosten in den Gewinn." },
+    { "icon": "users", "titel": "Abhängig vom Arbeitsmarkt", "kurz": "Weniger Jobs, weniger Abrechnungen.", "text": "Bauen Kunden Stellen ab oder schließen sie, rechnet ADP weniger Löhne ab. Eine Rezession trifft das Geschäft direkt." },
+    { "icon": "pct", "titel": "Dünne Marge im PEO-Geschäft", "kurz": "Viel Umsatz wird nur durchgereicht.", "text": "Von 7,13 Mrd. $ PEO-Umsatz sind 4,61 Mrd. $ durchgereichte Versicherungskosten ohne Marge. Die Sparten-Marge sank im Geschäftsjahr 2026." }
+  ],
+  "quiz": {
+    "frage": "Welche Sparte bringt den meisten Gewinn?",
+    "optionen": ["PEO Services", "Employer Services", "Beide gleich viel"],
+    "richtig": 1,
+    "text": "Employer Services brachte 5,44 Mrd. $ Gewinn vor Steuern, PEO Services 0,94 Mrd. $."
+  },
+  "belege": [
+    { "titel": "ADP: Form 8-K, Ergebnis-Mitteilung viertes Quartal und Geschäftsjahr 2026 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/0000008670/000000867026000025/q4fy26exhibit99.htm", "abgerufen": "2026-12-06" },
+    { "titel": "ADP Reports Fourth Quarter and Fiscal 2026 Results (PR Newswire über Morningstar)", "url": "https://www.morningstar.com/news/pr-newswire/20260729ny13981/adp-reports-fourth-quarter-and-fiscal-2026-results", "abgerufen": "2026-12-06" },
+    { "titel": "ADP: Mitschrift der Telefonkonferenz zum vierten Quartal des Geschäftsjahres 2026", "url": "https://s205.q4cdn.com/887941133/files/doc_financials/2026/q4/ADP-Transcript-4QFY26.pdf", "abgerufen": "2026-12-06" }
+  ]
+}

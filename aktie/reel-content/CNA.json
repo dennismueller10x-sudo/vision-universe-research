@@ -1,0 +1,50 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "CNA",
+  "stand": "2026-12-06",
+  "hook": "Ein Versicherer, der mehr an *Zinsen* verdient als am Versichern.",
+  "satz": "CNA ist einer der größten US-Versicherer für Firmen und Freiberufler und deckt Sach-, Haftpflicht- und Berufsrisiken in den USA, Kanada und Europa.",
+  "karte": "Versicherer für Firmen",
+  "bausteine": [
+    { "icon": "building", "name": "Firmenkunden" },
+    { "icon": "scale", "name": "Haftpflicht" },
+    { "icon": "coin", "name": "Kapitalanlage" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Commercial", "icon": "building", "anteil": 38, "text": "Versicherung für kleine und mittlere Firmen und den Bau. 5.695 Mio. $ verdiente Prämien." },
+      { "name": "Specialty", "icon": "scale", "anteil": 23, "text": "Berufs- und Managerhaftpflicht. 3.472 Mio. $ verdiente Prämien." },
+      { "name": "Kapitalerträge", "icon": "coin", "anteil": 17, "text": "Zinsen und Erträge aus angelegten Prämien: 2.557 Mio. $." },
+      { "name": "International", "icon": "globe", "anteil": 9, "text": "Kanada, Europa und Lloyd's-Syndikat Hardy. 1.311 Mio. $ verdiente Prämien." },
+      { "name": "Pflege-Altbestand", "icon": "health", "anteil": 3, "text": "Auslaufende Pflegeversicherungen (Life & Group). 423 Mio. $ Prämien." },
+      { "name": "Übrige Erträge", "icon": "dots", "anteil": 10, "text": "Unter anderem Erlöse aus Garantieverträgen und sonstige Erträge." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel % von Versicherungsgewinn plus Kapitalerträgen der Sachsparten waren 2025 Kapitalerträge?",
+    "antwort": 74,
+    "einheit": "%",
+    "text": "1.581 Mio. $ Kapitalerträge gegen 551 Mio. $ Versicherungsgewinn, beides vor Steuern."
+  },
+  "staerken": [
+    { "icon": "star", "titel": "Rekordergebnis", "kurz": "Drittes Rekordjahr in Folge.", "text": "Der Kerngewinn erreichte 2025 mit 1.342 Mio. $ den dritten Rekord in Folge. Der Nettogewinn stieg auf 1.278 Mio. $." },
+    { "icon": "coin", "titel": "Hohe Kapitalerträge", "kurz": "2.557 Mio. $ im Jahr 2025.", "text": "CNA legt die Prämien bis zur Schadenszahlung an. Die Erträge daraus stiegen 2025 um 60 Mio. $." },
+    { "icon": "up", "titel": "Prämien wachsen", "kurz": "Nettoprämien plus 5 %.", "text": "Die gebuchten Nettoprämien der Sachsparten stiegen 2025 von 10.176 auf 10.683 Mio. $." }
+  ],
+  "risiken": [
+    { "icon": "bolt", "titel": "Katastrophen", "kurz": "2,3 Punkte der Quote 2025.", "text": "Stürme und andere Katastrophen kosteten 2025 2,3 Prozentpunkte der Schaden-Kosten-Quote, im Jahr davor 3,6 Punkte. Das schwankt stark." },
+    { "icon": "scale", "titel": "Nachreservierung", "kurz": "Alte Schäden wurden teurer.", "text": "Bei Specialty stieg die kombinierte Quote 2025 von 92,6 auf 95,3 %, auch weil Schäden aus früheren Jahren teurer ausfielen als angenommen." },
+    { "icon": "health", "titel": "Pflege-Altbestand", "kurz": "Verlust bei Life & Group.", "text": "Die auslaufenden Pflegeversicherungen machten 2025 einen Kernverlust von 44 Mio. $. Steigende Pflegekosten können das verschärfen." }
+  ],
+  "quiz": {
+    "frage": "Welche Sparte bringt CNA die meisten Prämien?",
+    "optionen": ["Specialty", "Commercial", "International"],
+    "richtig": 1,
+    "text": "Commercial: 5.695 Mio. $ verdiente Prämien 2025, vor Specialty mit 3.472 Mio. $."
+  },
+  "belege": [
+    { "titel": "CNA Financial: Pressemitteilung viertes Quartal und Gesamtjahr 2025", "url": "https://www.cna.com/sites/default/files/assets/d2004c63-54b6-48d6-8c76-82263b475733/q4-2025-press-release.pdf", "abgerufen": "2026-12-06" },
+    { "titel": "Insurance Business: CNA Financial mit Rekordergebnis 2025", "url": "https://www.insurancebusinessmag.com/us/news/breaking-news/cna-financial-posts-record-income-while-underwriting-margins-deteriorate-564706.aspx", "abgerufen": "2026-12-06" }
+  ]
+}

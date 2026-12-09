@@ -1,0 +1,48 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "PEBK",
+  "stand": "2026-12-06",
+  "hook": "Eine Bank von 1912, die nebenbei *Gutachter* für andere Banken vermittelt.",
+  "satz": "Peoples Bancorp ist die Holding der Peoples Bank aus Newton, North Carolina, mit 15 Filialen im Catawba Valley und rund um Charlotte.",
+  "karte": "Regionalbank aus North Carolina",
+  "bausteine": [
+    { "icon": "bank", "name": "Kredite" },
+    { "icon": "wallet", "name": "Einlagen" },
+    { "icon": "home", "name": "Gutachten" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Zinsüberschuss", "icon": "bank", "anteil": 66, "text": "Zinsen aus 1,20 Mrd. $ Krediten minus Zinsen auf Einlagen: 59,0 Mio. $." },
+      { "name": "Gutachten-Vermittlung", "icon": "home", "anteil": 15, "text": "Gebühren für vermittelte Immobiliengutachten, vor Kosten der Gutachter: 13,7 Mio. $." },
+      { "name": "Kontogebühren", "icon": "card", "anteil": 7, "text": "Service- und sonstige Gebühren rund ums Konto: 6,3 Mio. $." },
+      { "name": "Sonstiges", "icon": "dots", "anteil": 12, "text": "Unter anderem 3,0 Mio. $ aus der Enteignung einer alten Filiale für einen Straßenausbau." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent der Erträge 2025 kamen nicht aus Zinsen?",
+    "antwort": 34,
+    "einheit": "%",
+    "text": "31,0 von 90,0 Mio. $ Erträgen waren zinsunabhängig, davon allein 13,7 Mio. $ aus der Vermittlung von Gutachten."
+  },
+  "staerken": [
+    { "icon": "clock", "titel": "Lange Geschichte", "kurz": "Seit 1912 im Catawba Valley.", "text": "Die Bank ist seit über 110 Jahren in der Region und die einzige Bank mit Hauptsitz in Newton, North Carolina." },
+    { "icon": "shield", "titel": "Wenig faule Kredite", "kurz": "Problemfälle: 0,25 % der Bilanz.", "text": "Notleidende Vermögenswerte lagen Ende 2025 bei 4,2 Mio. $, das sind 0,25 % der Bilanzsumme." },
+    { "icon": "home", "titel": "Zweites Standbein", "kurz": "Gebühren aus Gutachten-Vermittlung.", "text": "Die Tochter CBRES vermittelt Immobiliengutachter an andere Gemeindebanken. Die Gebühreneinnahmen stiegen 2025 von 11,7 auf 13,7 Mio. $." }
+  ],
+  "risiken": [
+    { "icon": "pin", "titel": "Regionale Abhängigkeit", "kurz": "Kredite meist mit Immobilien vor Ort.", "text": "Ein großer Teil der Kredite ist mit Immobilien im Catawba Valley besichert. Ein Abschwung in der Region trifft die Bank stärker als große Banken." },
+    { "icon": "users", "titel": "Starker Wettbewerb", "kurz": "Banken, Genossenschaften, Broker.", "text": "Um Einlagen und Kredite konkurriert die Bank mit anderen Banken, Kreditgenossenschaften und Brokern, viele davon deutlich größer." },
+    { "icon": "pct", "titel": "Zinsänderungen", "kurz": "Zinsüberschuss ist die Hauptquelle.", "text": "Rund zwei Drittel der Erträge sind Zinsüberschuss. Die Zinsmarge stieg 2025 auf 3,57 %, sie hängt aber stark vom Zinsniveau ab." }
+  ],
+  "quiz": {
+    "frage": "Wie viele Filialen hat die Peoples Bank?",
+    "optionen": ["5 Filialen", "15 Filialen", "50 Filialen"],
+    "richtig": 1,
+    "text": "15 Filialen in North Carolina, dazu Kreditbüros etwa in Charlotte (Stand Ende 2025)."
+  },
+  "belege": [
+    { "titel": "Peoples Bancorp of North Carolina: Jahresbericht 2025 (Form 10-K)", "url": "https://www.sec.gov/Archives/edgar/data/1093672/000165495426002154/pebk_10k.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Peoples Bancorp: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung, 26.01.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1093672/000165495426000585/pebk_ex99a.htm", "abgerufen": "2026-12-06" }
+  ]
+}

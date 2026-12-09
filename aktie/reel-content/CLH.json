@@ -1,0 +1,47 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "CLH",
+  "stand": "2026-12-06",
+  "hook": "Ein Konzern, der aus altem Motoröl wieder *neues* macht.",
+  "satz": "Ein nordamerikanischer Entsorger für gefährliche Abfälle, der Sondermüll verbrennt, Industrieanlagen reinigt und Altöl wieder aufbereitet.",
+  "karte": "Sondermüll und Altöl",
+  "bausteine": [
+    { "icon": "shield", "name": "Sondermüll" },
+    { "icon": "gear", "name": "Reinigung" },
+    { "icon": "loop", "name": "Altöl" }
+  ],
+  "segmente": {
+    "gj": 2025,
+    "einheit": "Mio. $",
+    "items": [
+      { "name": "Environmental Services", "icon": "shield", "umsatz": 5146.4, "gewinn": 1343.8, "text": "Sammeln, Verbrennen und Deponieren gefährlicher Abfälle, Reinigung und Notfalleinsätze. Gewinn: bereinigtes EBITDA." },
+      { "name": "Altöl (Safety-Kleen)", "icon": "loop", "umsatz": 884.3, "gewinn": 137.5, "text": "Sammelt gebrauchtes Motoröl und bereitet es zu Grundöl und Schmierstoffen auf. Gewinn: bereinigtes EBITDA." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Environmental Services bringt 85 % vom Umsatz. Wie viel vom Ergebnis beider Sparten?",
+    "antwort": 91,
+    "einheit": "%",
+    "text": "1.344 von 1.481 Mio. $ bereinigtem EBITDA der beiden Sparten kamen 2025 aus Environmental Services."
+  },
+  "staerken": [
+    { "icon": "lock", "titel": "Genehmigte Anlagen sind knapp", "kurz": "Verbrennungsöfen und Deponien.", "text": "Anlagen für gefährliche Abfälle brauchen aufwendige Genehmigungen. Wer solche Öfen und Deponien schon betreibt, ist schwer zu verdrängen." },
+    { "icon": "up", "titel": "Marge im Kerngeschäft gestiegen", "kurz": "25,9 % bereinigte EBITDA-Marge.", "text": "In Environmental Services stieg die bereinigte EBITDA-Marge 2025 um 0,6 Prozentpunkte auf 25,9 %." },
+    { "icon": "dollar", "titel": "Hoher freier Mittelzufluss", "kurz": "509 Mio. $ im Jahr 2025.", "text": "Der bereinigte freie Cashflow lag 2025 bei 509,3 Mio. $ nach 357,9 Mio. $ im Vorjahr, bei einem Rekordumsatz von 6,03 Mrd. $." }
+  ],
+  "risiken": [
+    { "icon": "drop", "titel": "Altöl hängt am Ölpreis", "kurz": "Schwache Preise für Grundöl.", "text": "Der Erlös für aufbereitetes Öl schwankt mit dem Markt. Wegen schwächerer Grundölpreise verlangt Clean Harbors inzwischen Geld für das Abholen von Altöl." },
+    { "icon": "factory", "titel": "Abhängig von der Industrie", "kurz": "Weniger Produktion, weniger Abfall.", "text": "Die Abfallmengen kommen aus Chemie, Raffinerien und Fertigung. Läuft die Industrie schwächer, fallen weniger Abfälle und Reinigungsaufträge an." },
+    { "icon": "scale", "titel": "Haftung und Auflagen", "kurz": "Umgang mit gefährlichen Stoffen.", "text": "Unfälle, Verunreinigungen oder schärfere Umweltregeln können hohe Kosten auslösen. Das Geschäft ist eng reguliert." }
+  ],
+  "quiz": {
+    "frage": "Was macht die Sparte Safety-Kleen Sustainability Solutions?",
+    "optionen": ["Altöl aufbereiten", "Hausmüll abholen", "Trinkwasser liefern"],
+    "richtig": 0,
+    "text": "Die Sparte sammelt gebrauchtes Öl und bereitet es wieder auf. 2025 brachte sie 884 Mio. $ Umsatz."
+  },
+  "belege": [
+    { "titel": "Clean Harbors: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Mitteilung, Form 8-K)", "url": "https://www.sec.gov/Archives/edgar/data/822818/000082281826000004/clh-10k2025pressrelease.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Clean Harbors Announces Fourth Quarter and Full Year 2025 Financial Results (Business Wire)", "url": "https://www.businesswire.com/news/home/20260218551945/en/Clean-Harbors-Announces-Fourth-Quarter-and-Full-Year-2025-Financial-Results", "abgerufen": "2026-12-06" }
+  ]
+}

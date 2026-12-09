@@ -1,0 +1,131 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "WTFC",
+  "stand": "2026-12-06",
+  "hook": "Fast ein Drittel der Kredite finanziert *Versicherungsprämien*.",
+  "satz": "Eine Bankengruppe aus dem Großraum Chicago mit örtlichen Banken, Spezialfinanzierungen wie Versicherungsprämien-Krediten und Vermögensverwaltung.",
+  "karte": "Gemeindebanken aus Chicago",
+  "bausteine": [
+    {
+      "icon": "bank",
+      "name": "Banken"
+    },
+    {
+      "icon": "dollar",
+      "name": "Kredite"
+    },
+    {
+      "icon": "shield",
+      "name": "Prämienkredite"
+    }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      {
+        "name": "Zinsüberschuss",
+        "icon": "pct",
+        "anteil": 82,
+        "text": "Zinsen aus Krediten und Anlagen minus Zinsen für Einlagen: 2,22 Mrd. $."
+      },
+      {
+        "name": "Vermögensverwaltung",
+        "icon": "wallet",
+        "anteil": 5,
+        "text": "Gebühren für Geldanlage und Treuhand: 147 Mio. $."
+      },
+      {
+        "name": "Hypotheken",
+        "icon": "home",
+        "anteil": 3,
+        "text": "Erträge aus der Vergabe und dem Verkauf von Eigenheimkrediten: 91 Mio. $."
+      },
+      {
+        "name": "Kontogebühren",
+        "icon": "card",
+        "anteil": 3,
+        "text": "Gebühren für Einlagenkonten: 79 Mio. $."
+      },
+      {
+        "name": "Leasing",
+        "icon": "car",
+        "anteil": 2,
+        "text": "Erträge aus Operating-Leasing, netto: 62 Mio. $."
+      },
+      {
+        "name": "Sonstiges",
+        "icon": "dots",
+        "anteil": 4,
+        "text": "Optionsprämien, Wertpapiergewinne und weitere Erträge: 122 Mio. $."
+      }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent der Erträge von Wintrust stammen aus Zinsen?",
+    "antwort": 82,
+    "einheit": "%",
+    "text": "2,22 von 2,73 Mrd. $ Nettoerträgen waren 2025 Zinsüberschuss. Gebühren spielen eine kleinere Rolle."
+  },
+  "staerken": [
+    {
+      "icon": "up",
+      "titel": "Rekordgewinn 2025",
+      "kurz": "Nettogewinn +19 % auf 824 Mio. $.",
+      "text": "Wintrust verdiente 2025 netto 823,8 Mio. $, so viel wie nie zuvor, nach 695 Mio. $ im Vorjahr."
+    },
+    {
+      "icon": "pin",
+      "titel": "Örtlich verankert",
+      "kurz": "209 Filialen, 16 Banklizenzen.",
+      "text": "Die Gruppe arbeitet mit 16 eigenständigen Tochterbanken und 209 Geschäftsstellen, mit Schwerpunkt im Großraum Chicago."
+    },
+    {
+      "icon": "dollar",
+      "titel": "Großes Einlagenpolster",
+      "kurz": "57,7 Mrd. $ Einlagen.",
+      "text": "Ende 2025 hatte Wintrust 57,7 Mrd. $ Kundeneinlagen bei 53,1 Mrd. $ Krediten und 71,1 Mrd. $ Bilanzsumme."
+    }
+  ],
+  "risiken": [
+    {
+      "icon": "pct",
+      "titel": "Abhängig vom Zins",
+      "kurz": "82 % der Erträge aus Zinsen.",
+      "text": "Sinken die Zinsen oder steigen die Kosten für Einlagen, schrumpft der Zinsüberschuss, die mit Abstand größte Ertragsquelle."
+    },
+    {
+      "icon": "building",
+      "titel": "Gewerbeimmobilien",
+      "kurz": "Rund 14 Mrd. $ Immobilienkredite.",
+      "text": "Ende 2025 entfielen rund 13,9 Mrd. $ der Kredite auf Gewerbeimmobilien, Bau und Grundstücke. Fallen deren Werte, können Ausfälle steigen."
+    },
+    {
+      "icon": "pin",
+      "titel": "Regionale Bündelung",
+      "kurz": "Schwerpunkt Großraum Chicago.",
+      "text": "Ein großer Teil des Geschäfts liegt in einer Region. Eine schwache Wirtschaft dort würde Wintrust stärker treffen als breit gestreute Banken."
+    }
+  ],
+  "quiz": {
+    "frage": "Wie viel Geld hat Wintrust für Versicherungsprämien verliehen?",
+    "optionen": [
+      "Rund 1,7 Mrd. $",
+      "Rund 17 Mrd. $",
+      "Rund 170 Mrd. $"
+    ],
+    "richtig": 1,
+    "text": "Ende 2025 rund 17,2 Mrd. $: 9,0 Mrd. $ für Lebens- und 8,2 Mrd. $ für Sachversicherungen."
+  },
+  "belege": [
+    {
+      "titel": "Wintrust: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Form 8-K, Anlage 99.1, SEC)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1015328/000101532826000004/q4-2025exhibit991.htm",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "Wintrust Financial Corporation Reports Record Net Income (Investor Relations)",
+      "url": "https://ir.wintrust.com/news-and-events/news/news-details/2026/Wintrust-Financial-Corporation-Reports-Record-Net-Income/default.aspx",
+      "abgerufen": "2026-12-06"
+    }
+  ]
+}

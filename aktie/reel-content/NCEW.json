@@ -1,0 +1,47 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "NCEW",
+  "stand": "2026-12-07",
+  "hook": "Ein Spediteur aus Hongkong, der fast nur *Luftfracht* verkauft.",
+  "satz": "Spediteur aus Hongkong, der Frachtraum in Flugzeugen und Schiffen bucht und die Ware samt Papieren und Zoll weiterleitet.",
+  "karte": "Luftfracht-Spediteur aus Hongkong",
+  "bausteine": [
+    { "icon": "plane", "name": "Luftfracht" },
+    { "icon": "box", "name": "Seefracht" },
+    { "icon": "truck", "name": "Abwicklung" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Luftfracht", "icon": "plane", "anteil": 95, "text": "41,9 Mio. $: Frachtraum in Flugzeugen, gebucht direkt, per Blockvertrag oder Charter." },
+      { "name": "Seefracht", "icon": "box", "anteil": 1, "text": "0,56 Mio. $ aus der Weiterleitung von Ware per Schiff." },
+      { "name": "Sonstige Leistungen", "icon": "truck", "anteil": 4, "text": "1,6 Mio. $ für Abholung, Sicherheitskontrolle, Palettieren und Dokumente." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent vom Umsatz kamen im Geschäftsjahr 2025 von den fünf größten Kunden?",
+    "antwort": 39,
+    "einheit": "%",
+    "text": "Rund 39 % (16,9 Mio. $). Ein Jahr zuvor waren es sogar 51 %."
+  },
+  "staerken": [
+    { "icon": "globe", "titel": "Weites Netz", "kurz": "Ziele in über 140 Ländern.", "text": "Seit der Gründung hat das Unternehmen nach eigener Angabe Frachtrouten in mehr als 140 Länder angeboten." },
+    { "icon": "plane", "titel": "Flughafen Hongkong", "kurz": "Sitz an einem großen Frachtknoten.", "text": "Das Geschäft läuft über Hongkong. Die Firma ist IATA-Mitglied und bucht Frachtraum direkt, über Blockverträge oder ganze Charterflüge." },
+    { "icon": "gear", "titel": "Alles aus einer Hand", "kurz": "Abholung bis Zoll.", "text": "Neben dem Frachtraum bietet die Firma Abholung, Sicherheitskontrolle außerhalb des Flughafens, Palettieren, Dokumente und Zollabwicklung." }
+  ],
+  "risiken": [
+    { "icon": "pct", "titel": "Fast keine Marge", "kurz": "0,37 % Bruttomarge im GJ 2025.", "text": "Höhere Luftfrachtkosten ließen den Rohertrag von 4,2 auf 0,16 Mio. $ fallen. Unterm Strich stand ein Verlust von 10,7 Mio. $." },
+    { "icon": "users", "titel": "Wenige große Kunden", "kurz": "Top 5 bringen 39 % vom Umsatz.", "text": "Fällt ein großer Kunde weg, fehlt schnell ein spürbarer Teil des Umsatzes. Die fünf größten Lieferanten stehen für 52 % der Kosten." },
+    { "icon": "pin", "titel": "Standort Hongkong", "kurz": "Politik und Handel wirken direkt.", "text": "Das ganze Geschäft hängt an Hongkong. Politische Lage, Handelsstreit und Nachfrage nach Luftfracht schlagen unmittelbar durch." }
+  ],
+  "quiz": {
+    "frage": "Wie viel Umsatz machte die Firma im Geschäftsjahr bis September 2025?",
+    "optionen": ["Rund 4 Mio. $", "Rund 44 Mio. $", "Rund 440 Mio. $"],
+    "richtig": 1,
+    "text": "44,1 Mio. $, 15,5 % weniger als im Vorjahr mit 52,2 Mio. $."
+  },
+  "belege": [
+    { "titel": "New Century Logistics (BVI): Form 20-F für das Geschäftsjahr bis 30.09.2025 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/0001968043/000149315226006875/form20-f.htm", "abgerufen": "2026-12-07" },
+    { "titel": "New Century Logistics (BVI): Form 20-F/A für das Geschäftsjahr 2025 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/0001968043/000149315226027632/form20-fa.htm", "abgerufen": "2026-12-07" }
+  ]
+}

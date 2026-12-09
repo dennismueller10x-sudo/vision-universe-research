@@ -1,0 +1,48 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "MOS",
+  "stand": "2026-12-06",
+  "hook": "Dieser Konzern gräbt den *Dünger* aus der Erde, der Felder ertragreich macht.",
+  "satz": "Mosaic baut Phosphat und Kali ab, macht daraus Düngemittel und verkauft sie an Landwirte, besonders in Nordamerika und Brasilien.",
+  "karte": "Dünger aus dem Bergwerk",
+  "bausteine": [
+    { "icon": "gem", "name": "Phosphat" },
+    { "icon": "gem", "name": "Kali" },
+    { "icon": "leaf", "name": "Brasilien" }
+  ],
+  "segmente": {
+    "gj": 2025,
+    "einheit": "Mrd. $",
+    "items": [
+      { "name": "Mosaic Fertilizantes", "icon": "leaf", "umsatz": 4.8, "gewinn": 0.277, "text": "Herstellung und Vertrieb von Dünger in Brasilien. 4,8 Mrd. $ Umsatz, 277 Mio. $ operativer Gewinn." },
+      { "name": "Phosphat", "icon": "factory", "umsatz": 4.6, "gewinn": 0.135, "text": "Phosphatdünger aus Minen und Werken in Nordamerika. 4,6 Mrd. $ Umsatz, 135 Mio. $ operativer Gewinn." },
+      { "name": "Kali", "icon": "gem", "umsatz": 2.7, "gewinn": 0.638, "text": "Kalisalz aus Bergwerken in Nordamerika. 2,7 Mrd. $ Umsatz, 638 Mio. $ operativer Gewinn." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Kali ist die kleinste Sparte. Wie viel vom operativen Gewinn der drei Sparten bringt sie?",
+    "antwort": 61,
+    "einheit": "%",
+    "text": "638 von zusammen 1.050 Mio. $ operativem Gewinn der drei Sparten kamen 2025 aus Kali."
+  },
+  "staerken": [
+    { "icon": "gem", "titel": "Eigene Rohstoffe", "kurz": "Minen für Phosphat und Kali.", "text": "Mosaic fördert die beiden Nährstoffe selbst. Solche Lagerstätten sind selten, und neue Bergwerke brauchen viele Jahre und viel Kapital." },
+    { "icon": "dollar", "titel": "Kali verdient am meisten", "kurz": "Kleinste Sparte, größter Gewinn.", "text": "Mit 2,7 Mrd. $ Umsatz erzielte die Kali-Sparte 2025 einen operativen Gewinn von 638 Mio. $, mehr als die beiden größeren Sparten zusammen." },
+    { "icon": "leaf", "titel": "Stark in Brasilien", "kurz": "Eigene Sparte im großen Agrarland.", "text": "Mosaic Fertilizantes ist nach Umsatz die größte Sparte. Ihr operativer Gewinn stieg 2025 um 16 % auf 277 Mio. $." }
+  ],
+  "risiken": [
+    { "icon": "down", "titel": "Düngerpreise schwanken", "kurz": "Der Preis bestimmt den Gewinn.", "text": "Dünger ist ein Massenprodukt. Die Preise hängen an Ernten, Agrarpreisen und dem Angebot anderer Hersteller und ändern sich von Jahr zu Jahr stark." },
+    { "icon": "factory", "titel": "Ausfälle in der Produktion", "kurz": "Stillstände kosteten 2025 Menge.", "text": "In der Phosphat-Sparte fiel der operative Gewinn 2025 von 225 auf 135 Mio. $. Gründe waren längere Stillstände und höhere Kosten für Schwefel." },
+    { "icon": "bank", "titel": "Kreditklemme in Brasilien", "kurz": "Landwirte bestellen vorsichtiger.", "text": "Laut Unternehmen haben Zurückhaltung und knappe Kredite der brasilianischen Landwirte die Absatzmengen 2025 leicht gedrückt." }
+  ],
+  "quiz": {
+    "frage": "Welche Sparte von Mosaic macht den meisten Umsatz?",
+    "optionen": ["Kali", "Phosphat", "Mosaic Fertilizantes"],
+    "richtig": 2,
+    "text": "Das Brasilien-Geschäft Mosaic Fertilizantes setzte 2025 rund 4,8 Mrd. $ um, Phosphat 4,6 und Kali 2,7 Mrd. $."
+  },
+  "belege": [
+    { "titel": "Mosaic: Ergebnisse viertes Quartal und Gesamtjahr 2025 (SEC, Anlage 99.1 zum 8-K)", "url": "https://www.sec.gov/Archives/edgar/data/1285785/000128578526000013/pressreleaseq42025-ex991.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Mosaic: Jahresbericht Form 10-K für 2025", "url": "https://www.sec.gov/Archives/edgar/data/1285785/000128578526000017/mos-20251231.htm", "abgerufen": "2026-12-06" }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "SRFM",
+  "stand": "2026-12-07",
+  "hook": "Eine Fluglinie, die fast nur mit *Cessnas* fliegt.",
+  "satz": "Surf Air Mobility betreibt mit Southern Airways und Mokulele Airlines Kurzstrecken-Linienflüge in kleinen Flugzeugen und vermittelt Charterflüge.",
+  "karte": "Regionale Kurzstrecken-Airline",
+  "bausteine": [
+    { "icon": "plane", "name": "Linienflüge" },
+    { "icon": "star", "name": "Charter" },
+    { "icon": "code", "name": "Software" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "EAS-Zuschüsse", "icon": "bank", "anteil": 42, "text": "Das US-Verkehrsministerium bezahlt Flüge zu kleinen Orten, die sonst keine Anbindung hätten." },
+      { "name": "Linienflüge, übrige", "icon": "plane", "anteil": 30, "text": "Tickets je Sitzplatz und Mitgliedsabos für die festen Strecken." },
+      { "name": "Charter auf Abruf", "icon": "star", "anteil": 28, "text": "Flüge nach Wunsch, meist mit Flugzeugen und Jets fremder Betreiber." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent der 41 eigenen Flugzeuge sind vom Typ Cessna Caravan?",
+    "antwort": 95,
+    "einheit": "%",
+    "text": "39 von 41 Flugzeugen der Flotte waren Ende 2025 Cessna Caravans, kleine Propellerflugzeuge."
+  },
+  "staerken": [
+    { "icon": "plane", "titel": "Großes Streckennetz", "kurz": "Rund 170 Abflüge am Tag.", "text": "Surf Air zählt sich nach Flotte und Abflügen zu den größten Kurzstrecken-Airlines der USA, mit Strecken von der Ostküste bis Hawaii." },
+    { "icon": "shield", "titel": "Feste Staatsaufträge", "kurz": "Zugesagte Zahlungen für Strecken.", "text": "Die EAS-Verträge mit dem Verkehrsministerium sind garantierte Einnahmen für vereinbarte Strecken. 2025 brachten sie 44,8 Mio. $." },
+    { "icon": "code", "titel": "Eigene Software", "kurz": "SurfOS mit Palantir entwickelt.", "text": "Mit Palantir entwickelt Surf Air die Software SurfOS, die später auch anderen Charter-Anbietern angeboten werden soll." }
+  ],
+  "risiken": [
+    { "icon": "wallet", "titel": "Zweifel am Fortbestand", "kurz": "Neues Geld nötig.", "text": "Laut Jahresbericht bestehen erhebliche Zweifel an der Fortführung. 2025 betrug der Nettoverlust 110,6 Mio. $ bei 106,6 Mio. $ Umsatz." },
+    { "icon": "bank", "titel": "Abhängig vom Staat", "kurz": "42 % des Umsatzes aus EAS.", "text": "Kürzt der Kongress das EAS-Programm oder gehen Strecken an Konkurrenten, fällt ein großer Teil der Einnahmen weg." },
+    { "icon": "down", "titel": "Umsatz gesunken", "kurz": "Minus 11 % im Jahr 2025.", "text": "Die Firma gab unrentable Strecken auf. Der Umsatz mit Linienflügen fiel 2025 um 15 % auf 77,0 Mio. $." }
+  ],
+  "quiz": {
+    "frage": "Wer zahlt einen großen Teil von Surf Airs Einnahmen?",
+    "optionen": ["Das US-Verkehrsministerium", "Flugzeugbauer Textron", "Die Börse Nasdaq"],
+    "richtig": 0,
+    "text": "Über das EAS-Programm für kleine Orte kamen 2025 rund 42 % des Umsatzes vom US-Verkehrsministerium."
+  },
+  "belege": [
+    { "titel": "Surf Air Mobility: Jahresbericht Form 10-K 2025 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1936224/000119312526104468/srfm-20251231.htm", "abgerufen": "2026-12-07" },
+    { "titel": "Surf Air Mobility: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung, 12.03.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1936224/000119312526104302/srfm-ex99_1.htm", "abgerufen": "2026-12-07" }
+  ]
+}

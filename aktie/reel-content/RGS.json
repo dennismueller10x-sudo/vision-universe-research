@@ -1,0 +1,57 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "RGS",
+  "stand": "2026-12-07",
+  "hook": "Die Friseurkette, deren Salons fast alle *anderen* gehören.",
+  "satz": "Regis vergibt Lizenzen für Friseurketten wie Supercuts, SmartStyle und Cost Cutters und führt daneben gut 260 eigene Salons.",
+  "karte": "Franchise-Geber für Friseure",
+  "bausteine": [
+    { "icon": "key", "name": "Franchise" },
+    { "icon": "store", "name": "Eigene Salons" },
+    { "icon": "building", "name": "Mietverträge" }
+  ],
+  "segmente": {
+    "gj": 2026,
+    "einheit": "Mio. $",
+    "items": [
+      { "name": "Franchise", "icon": "key", "umsatz": 146.2, "gewinn": 21.1, "text": "Lizenzgebühren, Werbefonds und weitergereichte Mieten von 3.448 Franchise-Salons. 21,1 Mio. $ Sparten-Gewinn." },
+      { "name": "Eigene Salons", "icon": "store", "umsatz": 78.3, "gewinn": 3.4, "text": "264 Salons, die Regis selbst führt, viele aus dem Kauf von Alline 2024. 3,4 Mio. $ Sparten-Gewinn." }
+    ]
+  },
+  "geldquellen": {
+    "gj": 2026,
+    "items": [
+      { "name": "Eigene Salons", "icon": "store", "anteil": 35, "text": "Haarschnitte, Farbe und Pflegeprodukte in den eigenen Salons." },
+      { "name": "Mieten der Franchise", "icon": "building", "anteil": 28, "text": "Regis mietet Läden und gibt die Miete an die Franchise-Nehmer weiter." },
+      { "name": "Lizenzgebühren", "icon": "pct", "anteil": 24, "text": "Ein Anteil am Umsatz jedes Franchise-Salons." },
+      { "name": "Werbefonds", "icon": "mega", "anteil": 10, "text": "Beiträge der Franchise-Nehmer für gemeinsame Werbung, die wieder ausgegeben werden." },
+      { "name": "Gebühren", "icon": "card", "anteil": 3, "text": "Einmalige und laufende Gebühren der Franchise-Nehmer." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent der 3.712 Regis-Salons führen Franchise-Nehmer?",
+    "antwort": 93,
+    "einheit": "%",
+    "text": "3.448 Salons gehören Franchise-Nehmern, nur 264 führt Regis selbst (Stand 30.06.2026)."
+  },
+  "staerken": [
+    { "icon": "key", "titel": "Wenig Kapital nötig", "kurz": "Franchise-Nehmer tragen die Läden.", "text": "Bei 93 % der Salons zahlen Franchise-Nehmer Einrichtung und Personal. Regis kassiert Lizenzgebühren auf deren Umsatz." },
+    { "icon": "star", "titel": "Bekannte Marken", "kurz": "Supercuts, SmartStyle, Cost Cutters.", "text": "Allein Supercuts zählt über 1.600 Franchise-Salons in Nordamerika, dazu kommen SmartStyle und mehrere Regionalmarken." },
+    { "icon": "pin", "titel": "Salons in Walmart-Märkten", "kurz": "984 Salons in Walmart-Filialen.", "text": "SmartStyle- und Cost-Cutters-Salons sitzen direkt in Walmart-Supercentern und profitieren von deren Kundenströmen." }
+  ],
+  "risiken": [
+    { "icon": "down", "titel": "Weniger Salons", "kurz": "Von 3.941 auf 3.712 in einem Jahr.", "text": "Jedes Jahr schließen mehr Salons als neu eröffnen. Weniger Salons bedeuten weniger Lizenzgebühren." },
+    { "icon": "store", "titel": "Abhängig von Walmart", "kurz": "Walmart ist größter Vermieter.", "text": "Fast 1.000 Salons hängen an der Kundschaft in Walmart-Märkten; die Verträge dort laufen meist nur fünf Jahre." },
+    { "icon": "building", "titel": "Mieten für Franchise-Läden", "kurz": "Regis ist oft selbst der Mieter.", "text": "Regis mietet die Läden von rund 79 % der Franchise-Nehmer und vermietet sie weiter. Fällt ein Franchise-Nehmer aus, bleibt der Mietvertrag bei Regis." }
+  ],
+  "quiz": {
+    "frage": "Wie viele Salons zählte Regis Mitte 2026 insgesamt?",
+    "optionen": ["Rund 370", "Rund 3.700", "Rund 37.000"],
+    "richtig": 1,
+    "text": "Am 30.06.2026 waren es 3.712 Salons, davon 3.448 Franchise-Salons, vor allem in Nordamerika."
+  },
+  "belege": [
+    { "titel": "Regis Corporation: Jahresbericht Geschäftsjahr bis 30.06.2026 (Form 10-K, Segmente und Salonzahlen)", "url": "https://www.sec.gov/Archives/edgar/data/716643/000071664326000031/rgs-20260630.htm", "abgerufen": "2026-12-07" },
+    { "titel": "Regis Corporation: Ergebnisse viertes Quartal und Geschäftsjahr 2026 (Pressemitteilung)", "url": "https://www.sec.gov/Archives/edgar/data/716643/000071664326000029/a063026pressrelease.htm", "abgerufen": "2026-12-07" }
+  ]
+}

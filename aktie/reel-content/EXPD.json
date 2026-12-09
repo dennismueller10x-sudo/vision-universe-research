@@ -1,0 +1,48 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "EXPD",
+  "stand": "2026-12-06",
+  "hook": "Milliarden mit Fracht, aber kein eigenes *Schiff* und kein Flugzeug.",
+  "satz": "Expeditors organisiert für Unternehmen weltweit Luft- und Seefracht und erledigt die Zollabwicklung, ohne selbst Schiffe oder Flugzeuge zu besitzen.",
+  "karte": "Frachtorganisator ohne Flotte",
+  "bausteine": [
+    { "icon": "plane", "name": "Luftfracht" },
+    { "icon": "box", "name": "Seefracht" },
+    { "icon": "shield", "name": "Zoll" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Zoll und Sonstiges", "icon": "shield", "anteil": 39, "text": "Zollabwicklung, Lager und weitere Dienste rund um die Lieferkette. 4,27 Mrd. $ Umsatz." },
+      { "name": "Luftfracht", "icon": "plane", "anteil": 36, "text": "Expeditors bucht Laderaum bei Fluggesellschaften und bündelt Sendungen. 3,98 Mrd. $ Umsatz." },
+      { "name": "Seefracht", "icon": "box", "anteil": 25, "text": "Container auf Schiffen fremder Reedereien samt Organisation. 2,81 Mrd. $ Umsatz." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Expeditors sitzt in Seattle. Wie viel vom Umsatz kommt aus den USA?",
+    "antwort": 32,
+    "einheit": "%",
+    "text": "3,58 von 11,07 Mrd. $ Umsatz entfielen 2025 auf die USA, rund 32 %. Der Rest kam aus dem Ausland."
+  },
+  "staerken": [
+    { "icon": "key", "titel": "Wenig eigenes Kapital gebunden", "kurz": "Laderaum wird eingekauft.", "text": "Expeditors mietet Platz bei Reedereien und Fluggesellschaften. Teure Schiffe und Flugzeuge müssen andere finanzieren und auslasten." },
+    { "icon": "globe", "titel": "Weltweites Netz", "kurz": "172 Bezirksbüros auf allen Kontinenten.", "text": "Das Unternehmen nennt 172 Bezirksbüros und viele Zweigstellen mit gut 20.000 Vollzeitstellen. Kunden bekommen so Abholung, Transport und Zoll aus einer Hand." },
+    { "icon": "shield", "titel": "Zoll als Fachgebiet", "kurz": "Größter Umsatzblock 2025.", "text": "Zollabwicklung und sonstige Dienste brachten 2025 mit 4,27 Mrd. $ mehr Umsatz als Luft- oder Seefracht. Laut Unternehmen blieb die Nachfrage hoch." }
+  ],
+  "risiken": [
+    { "icon": "down", "titel": "Schwankende Frachtraten", "kurz": "Seefracht-Preise stark gefallen.", "text": "Im vierten Quartal 2025 lag der Umsatz je Container 41 % unter dem Vorjahr. Sinkende Raten drücken Umsatz und Ergebnis." },
+    { "icon": "globe", "titel": "Abhängig vom Welthandel", "kurz": "Zölle und Krisen ändern Warenströme.", "text": "Weniger Handel bedeutet weniger Sendungen. Im vierten Quartal 2025 sank die Zahl der Seecontainer um 6 %, das operative Ergebnis um 17 %." },
+    { "icon": "users", "titel": "Steigende Kosten", "kurz": "Mehr Personal und Technik.", "text": "Das Unternehmen stellte 2025 vor allem für die Zollabwicklung Personal ein und investierte in Technik. Die Ausgaben lagen laut Management höher als gewünscht." }
+  ],
+  "quiz": {
+    "frage": "Was brachte Expeditors 2025 den meisten Umsatz?",
+    "optionen": ["Seefracht", "Luftfracht", "Zoll und Sonstiges"],
+    "richtig": 2,
+    "text": "Zollabwicklung und sonstige Dienste: 4,27 Mrd. $, vor Luftfracht mit 3,98 Mrd. $."
+  },
+  "belege": [
+    { "titel": "Expeditors Reports Fourth Quarter 2025 EPS of $1.49 (Pressemitteilung, 24.02.2026)", "url": "https://investor.expeditors.com/press-releases/2026/02-24-2026-133044873", "abgerufen": "2026-12-06" },
+    { "titel": "Expeditors: Form 8-K, Anlage 99.1 mit Umsatz nach Diensten und Regionen 2025 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/746515/000119312526066101/expd-ex99_1.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Expeditors numbers reflect difficult ocean freight market in 4Q (FreightWaves)", "url": "https://www.freightwaves.com/news/expeditors-numbers-reflect-difficult-ocean-freight-market-in-4q", "abgerufen": "2026-12-06" }
+  ]
+}

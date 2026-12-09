@@ -1,0 +1,49 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "HESM",
+  "stand": "2026-12-06",
+  "hook": "Fast der ganze Umsatz kommt von *einem* Kunden.",
+  "satz": "Betreibt Leitungen, Gasaufbereitung und Verladestationen in North Dakota und verdient an Gebühren je durchgeleitetem Barrel und Kubikmeter.",
+  "karte": "Pipelines für Öl, Gas und Wasser",
+  "bausteine": [
+    { "icon": "loop", "name": "Sammeln" },
+    { "icon": "gear", "name": "Aufbereiten" },
+    { "icon": "truck", "name": "Verladen" }
+  ],
+  "segmente": {
+    "gj": 2025,
+    "einheit": "Mio. $",
+    "items": [
+      { "name": "Sammelleitungen", "icon": "loop", "umsatz": 870.6, "gewinn": 643.4, "text": "Leitungen für Gas, Öl und Abwasser von den Bohrstellen. 870,6 Mio. $ Umsatz, 643,4 Mio. $ bereinigtes EBITDA." },
+      { "name": "Aufbereitung", "icon": "gear", "umsatz": 620.0, "gewinn": 509.6, "text": "Gasaufbereitung und Speicher. 620,0 Mio. $ Umsatz, 509,6 Mio. $ bereinigtes EBITDA." },
+      { "name": "Verladung und Export", "icon": "truck", "umsatz": 130.7, "gewinn": 94.4, "text": "Öl-Terminals zur Verladung. 130,7 Mio. $ Umsatz, 94,4 Mio. $ bereinigtes EBITDA." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent der Vertragserlöse 2025 stammten von Chevron und verbundenen Firmen?",
+    "antwort": 97,
+    "einheit": "%",
+    "text": "1.573,6 von 1.617,2 Mio. $ Vertragserlösen kamen von verbundenen Unternehmen, nur 43,6 Mio. $ von Dritten."
+  },
+  "staerken": [
+    { "icon": "lock", "titel": "Mindestmengen im Vertrag", "kurz": "Rund 95 % der Erlöse 2026 gesichert.", "text": "Mindestmengen-Zusagen sichern laut Firma etwa 95 % der Erlöse 2026, 90 % 2027 und 80 % 2028, auch wenn weniger fließt." },
+    { "icon": "pct", "titel": "Hohe Marge", "kurz": "Über drei Viertel als EBITDA.", "text": "Von 1.621,3 Mio. $ Umsatz blieben 2025 in den Sparten 1.247,4 Mio. $ bereinigtes EBITDA." },
+    { "icon": "building", "titel": "Großer Ankerkunde", "kurz": "Chevron hält rund 37,9 %.", "text": "Hess gehört inzwischen zu Chevron. Chevron ist damit Hauptkunde und hält indirekt etwa 37,9 % an Hess Midstream." }
+  ],
+  "risiken": [
+    { "icon": "users", "titel": "Ein Hauptkunde", "kurz": "97 % von verbundenen Firmen.", "text": "Fördert oder liefert Chevron in der Region weniger, fehlen Mengen über die Mindestzusagen hinaus." },
+    { "icon": "down", "titel": "Zusagen laufen aus", "kurz": "Absicherung sinkt bis 2028 auf 80 %.", "text": "Der gesicherte Anteil der Erlöse nimmt laut Firma von Jahr zu Jahr ab. Danach zählen die tatsächlichen Mengen stärker." },
+    { "icon": "cal", "titel": "Wetter in North Dakota", "kurz": "Winter senkt die Mengen.", "text": "Starker Winter drückte im vierten Quartal 2025 die Mengen: 4 % weniger Öl-Verladung und 5 % weniger Wasser als ein Jahr zuvor." }
+  ],
+  "quiz": {
+    "frage": "Welche Sparte bringt den meisten Umsatz?",
+    "optionen": ["Sammelleitungen", "Aufbereitung", "Verladung und Export"],
+    "richtig": 0,
+    "text": "Die Sammelleitungen brachten 2025 870,6 von 1.621,3 Mio. $ Umsatz, über die Hälfte."
+  },
+  "belege": [
+    { "titel": "Hess Midstream: Jahresbericht 10-K 2025, Sparten-Daten (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1789832/000119312526071592/R67.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Hess Midstream: Jahresbericht 10-K 2025, Erlöse von verbundenen Unternehmen und Dritten (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1789832/000119312526071592/R45.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Hess Midstream (HESM) Q4 2025 Earnings Transcript", "url": "https://www.aol.com/articles/hess-midstream-hesm-q4-2025-155812255.html", "abgerufen": "2026-12-06" }
+  ]
+}

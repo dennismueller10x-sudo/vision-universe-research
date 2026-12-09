@@ -1,0 +1,47 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "TALO",
+  "stand": "2026-12-06",
+  "hook": "Ein Ölförderer, der fast nur *unter dem Meer* bohrt.",
+  "satz": "Ein US-Förderer von Öl und Gas, der Felder im Golf von Amerika und vor der Küste Mexikos erschließt und betreibt.",
+  "karte": "Öl aus der Tiefsee",
+  "bausteine": [
+    { "icon": "drop", "name": "Öl" },
+    { "icon": "bolt", "name": "Erdgas" },
+    { "icon": "search", "name": "Erkundung" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Öl", "icon": "drop", "anteil": 88, "text": "Rohöl aus Tiefsee-Feldern. 1.560,4 Mio. $ Umsatz im Jahr 2025." },
+      { "name": "Erdgas", "icon": "bolt", "anteil": 10, "text": "Erdgas, das bei der Förderung mit anfällt. 169,4 Mio. $ Umsatz." },
+      { "name": "Flüssiggase (NGL)", "icon": "drop", "anteil": 3, "text": "Ethan, Propan und ähnliche Gase in flüssiger Form. 50,2 Mio. $ Umsatz." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Öl macht 70 % der geförderten Menge aus. Wie viel Prozent vom Umsatz?",
+    "antwort": 88,
+    "einheit": "%",
+    "text": "Öl ist je Einheit viel mehr wert als Gas: 1.560,4 von 1.780,1 Mio. $ Umsatz kamen 2025 aus Öl."
+  },
+  "staerken": [
+    { "icon": "drop", "titel": "Ölreiche Reserven", "kurz": "75 % der Reserven sind Öl.", "text": "Ende 2025 hatte Talos nachgewiesene Reserven von 174,7 Mio. Barrel Öläquivalent, davon 75 % Öl." },
+    { "icon": "gear", "titel": "Eigene Anlagen", "kurz": "Plattformen wie Tarantula und Pompano.", "text": "Talos betreibt eigene Förder- und Verarbeitungsanlagen, an die neue Bohrungen angeschlossen werden. Rund 81 % der Förderung sind selbst betrieben." },
+    { "icon": "wallet", "titel": "Starker Mittelzufluss", "kurz": "935,8 Mio. $ aus dem Betrieb.", "text": "2025 flossen aus dem laufenden Geschäft 935,8 Mio. $ zu, obwohl unter dem Strich ein Verlust stand." }
+  ],
+  "risiken": [
+    { "icon": "down", "titel": "Abhängig vom Ölpreis", "kurz": "Niedriger Preis, hohe Abschreibung.", "text": "Wegen gesunkener Ölpreise schrieb Talos 2025 den Wert seiner Felder um 454,5 Mio. $ ab. Der Nettoverlust lag bei 494,3 Mio. $." },
+    { "icon": "drop", "titel": "Tiefsee ist anspruchsvoll", "kurz": "Ausfälle kosten Förderung.", "text": "Ein defektes Sicherheitsventil legte 2025 die Bohrung Genovesa still und kostete rund 3.000 Barrel Öläquivalent am Tag." },
+    { "icon": "dollar", "titel": "Teure Stilllegung", "kurz": "Alte Anlagen müssen rückgebaut werden.", "text": "Ausgediente Bohrungen und Plattformen müssen verschlossen und entfernt werden. 2025 kostete das 118,9 Mio. $." }
+  ],
+  "quiz": {
+    "frage": "Wo fördert Talos sein Öl hauptsächlich?",
+    "optionen": ["In Texas an Land", "Im Golf von Amerika", "In der Nordsee"],
+    "richtig": 1,
+    "text": "Talos fördert vor allem in der Tiefsee des Golfs von Amerika und ist am Projekt Zama vor Mexiko beteiligt."
+  },
+  "belege": [
+    { "titel": "Talos Energy: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung, PDF)", "url": "https://s204.q4cdn.com/780283343/files/doc_financials/2025/q4/TALO-4Q25-Earnings-Press-Release-vFINAL.pdf", "abgerufen": "2026-12-06" },
+    { "titel": "Energy-pedia: Talos Energy meldet Ergebnisse für Q4 und Gesamtjahr 2025", "url": "https://www.energy-pedia.com/news/gulf-of-mexico/talos-energy-announces-q4-and-full-year-2025-results-203018", "abgerufen": "2026-12-06" }
+  ]
+}

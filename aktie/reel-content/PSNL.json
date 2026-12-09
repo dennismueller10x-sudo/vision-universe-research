@@ -1,0 +1,50 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "PSNL",
+  "stand": "2026-12-06",
+  "hook": "Ein Bluttest, der nach *Spuren* von Krebs sucht, bevor man ihn sieht.",
+  "satz": "Ein US-Genomikunternehmen, das Tumore entschlüsselt und mit dem Bluttest NeXT Personal nach Resten von Krebs nach der Behandlung sucht.",
+  "karte": "Krebs-Genomik und Bluttests",
+  "bausteine": [
+    { "icon": "flask", "name": "Pharma-Tests" },
+    { "icon": "health", "name": "Bluttest" },
+    { "icon": "code", "name": "Erbgut-Analyse" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Pharma-Tests", "icon": "flask", "anteil": 70, "text": "48,7 Mio. $ von Pharmafirmen, die Tumorproben aus Studien analysieren lassen." },
+      { "name": "Bevölkerungsstudie", "icon": "users", "anteil": 17, "text": "11,8 Mio. $ für das Sequenzieren von Erbgut im Million Veteran Program der US-Veteranenbehörde." },
+      { "name": "Natera", "icon": "bank", "anteil": 8, "text": "5,9 Mio. $ aus dem Geschäft mit dem Unternehmenskunden Natera." },
+      { "name": "Klinische Tests", "icon": "health", "anteil": 3, "text": "2,0 Mio. $ mit NeXT Personal für Patienten, getragen von ersten Kostenerstattungen." },
+      { "name": "Sonstiges", "icon": "dots", "anteil": 2, "text": "1,3 Mio. $, darunter rund 1,0 Mio. $ Patentlizenzen." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent des Umsatzes 2025 brachte der Patienten-Bluttest?",
+    "antwort": 3,
+    "einheit": "%",
+    "text": "Nur 2,0 von 69,6 Mio. $. Die Zahl der klinischen Tests stieg aber von 3.285 auf 16.233."
+  },
+  "staerken": [
+    { "icon": "search", "titel": "Sehr empfindlicher Test", "kurz": "Sucht winzige Krebsreste im Blut.", "text": "NeXT Personal wird aus dem Erbgut des eigenen Tumors gebaut und soll Rückfälle früh im Blut aufspüren." },
+    { "icon": "shield", "titel": "Medicare zahlt erste Tests", "kurz": "Brustkrebs und Lungenkrebs.", "text": "Ende 2025 kam die Medicare-Erstattung für die Rückfallüberwachung bei Brustkrebs, Anfang 2026 für Lungenkrebs (NSCLC) Stadium I bis III." },
+    { "icon": "users", "titel": "Vertrieb über Tempus", "kurz": "Partner mit großem Außendienst.", "text": "Tempus AI vertreibt die Bluttests als Partner und bringt ein bestehendes Vertriebsnetz mit." }
+  ],
+  "risiken": [
+    { "icon": "down", "titel": "Hohe Verluste", "kurz": "Netto minus 81,3 Mio. $ 2025.", "text": "Für 2026 erwartet Personalis selbst rund 105 Mio. $ Verlust. Ende 2025 lagen etwa 240 Mio. $ Bargeld und Anlagen bereit." },
+    { "icon": "users", "titel": "Wenige große Kunden", "kurz": "70 % aus Pharma-Aufträgen.", "text": "Der Umsatz fiel 2025 von 84,6 auf 69,6 Mio. $, auch weil Altverträge und Erlöse mit Natera und Moderna zurückgingen." },
+    { "icon": "pct", "titel": "Neue Aktien verwässern", "kurz": "109 Mio. $ über Aktienverkäufe.", "text": "2025 holte das Unternehmen rund 109 Mio. $ netto über laufende Aktienverkäufe am Markt herein. Das verteilt den Besitz auf mehr Aktien." }
+  ],
+  "quiz": {
+    "frage": "Wonach sucht der Bluttest NeXT Personal?",
+    "optionen": ["Nach Viren", "Nach Krebsresten", "Nach Erbkrankheiten"],
+    "richtig": 1,
+    "text": "Der Test sucht nach winzigen Spuren von Krebs (MRD), um einen Rückfall früh zu erkennen."
+  },
+  "belege": [
+    { "titel": "Personalis: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung)", "url": "https://www.biospace.com/press-releases/personalis-reports-fourth-quarter-and-full-year-2025-results-and-recent-highlights", "abgerufen": "2026-12-06" },
+    { "titel": "Personalis Investor Relations: Fourth Quarter and Full Year 2025 Results", "url": "https://investors.personalis.com/news-releases/news-release-details/personalis-reports-fourth-quarter-and-full-year-2025-results-and", "abgerufen": "2026-12-06" },
+    { "titel": "Personalis (PSNL) Q4 2025 Earnings Call Transcript", "url": "https://www.aol.com/finance/personalis-psnl-q4-2025-earnings-234948390.html", "abgerufen": "2026-12-06" }
+  ]
+}

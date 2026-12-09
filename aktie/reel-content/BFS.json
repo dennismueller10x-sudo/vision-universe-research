@@ -1,0 +1,47 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "BFS",
+  "stand": "2026-12-06",
+  "hook": "Ein Vermieter, dessen größter Mieter ein *Supermarkt* ist.",
+  "satz": "Ein Immobilienkonzern (REIT), der Nahversorgungszentren und gemischte Wohn- und Bürotürme rund um Washington, D.C. und Baltimore vermietet.",
+  "karte": "Vermieter von Einkaufszentren",
+  "bausteine": [
+    { "icon": "store", "name": "Fachmärkte" },
+    { "icon": "building", "name": "Mischobjekte" },
+    { "icon": "pin", "name": "Region D.C." }
+  ],
+  "segmente": {
+    "gj": 2025,
+    "einheit": "Mio. $",
+    "items": [
+      { "name": "Einkaufszentren", "icon": "store", "umsatz": 187.6, "gewinn": 142.1, "text": "50 Nahversorgungszentren, oft mit Supermarkt. 187,6 Mio. $ Mieterlöse, 142,1 Mio. $ Netto-Mietertrag." },
+      { "name": "Mischobjekte", "icon": "building", "umsatz": 92.2, "gewinn": 53.2, "text": "Neun Objekte mit Wohnungen, Büros und Läden. 92,2 Mio. $ Mieterlöse, 53,2 Mio. $ Netto-Mietertrag." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent der 50 Einkaufszentren haben einen Supermarkt als Ankermieter?",
+    "antwort": 68,
+    "einheit": "%",
+    "text": "34 der 50 Einkaufszentren waren Ende 2025 um einen Lebensmittelmarkt herum gebaut, also 68 %."
+  },
+  "staerken": [
+    { "icon": "basket", "titel": "Alltagsbedarf als Anker", "kurz": "Supermärkte ziehen Kundschaft.", "text": "Die Zentren bieten vor allem Dinge des täglichen Bedarfs. Größter Mieter ist die Supermarktkette Giant Food mit 4,5 % des Gesamtumsatzes." },
+    { "icon": "home", "titel": "Hohe Vermietungsquote", "kurz": "94,6 % der Gewerbeflächen vermietet.", "text": "Ende 2025 waren 94,6 % der Gewerbeflächen vermietet. Die Wohnungen ohne den Neubau Hampden House waren zu 97,7 % vermietet." },
+    { "icon": "lock", "titel": "Langfristige Schulden", "kurz": "Großteil mit festem Zins.", "text": "Rund 88,4 % der Hypothekendarlehen laufen mit festem Zins und gestaffelten Fälligkeiten von 2026 bis 2041." }
+  ],
+  "risiken": [
+    { "icon": "pin", "titel": "Eine einzige Region", "kurz": "Fast alles rund um Washington.", "text": "Über 85 % des Mietertrags kommen aus dem Raum Washington, D.C./Baltimore. Entscheidungen der Bundesregierung wirken stark auf diesen Immobilienmarkt." },
+    { "icon": "bank", "titel": "Steigende Zinskosten", "kurz": "Zinsaufwand deutlich gestiegen.", "text": "Der Zinsaufwand stieg 2025 auf 70,5 Mio. $ nach 53,7 Mio. $ im Vorjahr, auch weil fertige Neubauten keine Bauzinsen mehr aktivieren dürfen." },
+    { "icon": "building", "titel": "Neubauten in der Anlaufphase", "kurz": "Wohnungen müssen sich füllen.", "text": "Twinbrook Quarter und Hampden House belasteten 2025 das Ergebnis. Im Februar 2026 waren 130 von 366 Wohnungen im Hampden House vermietet." }
+  ],
+  "quiz": {
+    "frage": "Welcher Mieter bringt Saul Centers den meisten Umsatz?",
+    "optionen": ["Eine Bank", "Ein Supermarkt", "Eine Fast-Food-Kette"],
+    "richtig": 1,
+    "text": "Die Supermarktkette Giant Food, Mieter in 11 Zentren, brachte 2025 rund 4,5 % des Gesamtumsatzes."
+  },
+  "belege": [
+    { "titel": "Saul Centers: Form 10-K für 2025 (Sparten, Mieter, Risiken)", "url": "https://www.sec.gov/Archives/edgar/data/907254/000090725426000006/bfs-20251231.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Saul Centers, Inc. Reports Fourth Quarter and Full Year 2025 Earnings", "url": "https://ir.saulcenters.com/news-market-data/press-releases/press-release/2026/Saul-Centers-Inc--Reports-Fourth-Quarter-and-Full-Year-2025-Earnings/default.aspx", "abgerufen": "2026-12-06" }
+  ]
+}

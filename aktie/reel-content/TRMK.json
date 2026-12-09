@@ -1,0 +1,49 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "TRMK",
+  "stand": "2026-12-06",
+  "hook": "Eine Regionalbank, bei der gut vier von fünf Dollar aus *Zinsen* stammen.",
+  "satz": "Regionalbank aus Jackson, Mississippi, mit Filialen in Alabama, Florida, Georgia, Mississippi, Tennessee und Texas.",
+  "karte": "Regionalbank im US-Süden",
+  "bausteine": [
+    { "icon": "bank", "name": "Kredite" },
+    { "icon": "wallet", "name": "Einlagen" },
+    { "icon": "chart", "name": "Vermögen" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Zinsgeschäft und Übriges", "icon": "bank", "anteil": 81, "text": "Vor allem Zinsen aus Krediten minus Zinsen auf Einlagen, dazu kleinere sonstige Erträge." },
+      { "name": "Kontogebühren", "icon": "wallet", "anteil": 5, "text": "Gebühren für Einlagenkonten: 43,7 Mio. $ im Jahr 2025." },
+      { "name": "Vermögensverwaltung", "icon": "chart", "anteil": 5, "text": "Treuhand, Anlage und Brokerage: Rekordwert von 40,1 Mio. $." },
+      { "name": "Karten und Gebühren", "icon": "card", "anteil": 4, "text": "Bankkarten und weitere Gebühren: 33,4 Mio. $." },
+      { "name": "Baufinanzierung", "icon": "home", "anteil": 4, "text": "Vergabe und Verwaltung von Hypotheken: 33,1 Mio. $, plus 24,2 %." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent der Kundeneinlagen hat Trustmark als Kredite verliehen?",
+    "antwort": 88,
+    "einheit": "%",
+    "text": "Ende 2025 entsprachen die Kredite von 13,7 Mrd. $ 88,2 % der Einlagen von 15,5 Mrd. $."
+  },
+  "staerken": [
+    { "icon": "star", "titel": "Rekordgewinn 2025", "kurz": "224,1 Mio. $ Gewinn.", "text": "Trustmark verdiente 2025 netto 224,1 Mio. $ bei einem Rekordumsatz von 799,8 Mio. $. Die Eigenkapitalrendite (materiell) lag bei 12,97 %." },
+    { "icon": "shield", "titel": "Geringe Kreditausfälle", "kurz": "0,13 % der Kredite abgeschrieben.", "text": "Die Netto-Ausfälle lagen 2025 bei 0,13 % der durchschnittlichen Kredite. Das Kernkapital (CET1) betrug 11,72 %." },
+    { "icon": "loop", "titel": "Mehr als nur Kredite", "kurz": "Vermögensverwaltung, Hypotheken.", "text": "Neben dem Kreditgeschäft verdient Trustmark an Vermögensverwaltung, Hypotheken, Kontogebühren und Karten, 2025 zusammen über 150 Mio. $." }
+  ],
+  "risiken": [
+    { "icon": "pct", "titel": "Abhängig vom Zinsniveau", "kurz": "Zinsgeschäft ist die Hauptquelle.", "text": "Der Zinsüberschuss (FTE) betrug 2025 647,2 Mio. $. Ändern sich Leitzinsen und Einlagenzinsen, ändert sich die Marge der Bank." },
+    { "icon": "pin", "titel": "Regionale Bindung", "kurz": "Sechs Bundesstaaten im Süden.", "text": "Das Geschäft hängt an Wirtschaft und Immobilienmärkten im Südosten der USA. Ein regionaler Abschwung trifft viele Kreditnehmer gleichzeitig." },
+    { "icon": "users", "titel": "Wettbewerb um Einlagen", "kurz": "Kunden suchen höhere Zinsen.", "text": "Banken konkurrieren um günstige Einlagen. Nur 19,6 % der Einlagen waren Ende 2025 unverzinst." }
+  ],
+  "quiz": {
+    "frage": "Womit verdient Trustmark das meiste Geld?",
+    "optionen": ["Kontogebühren", "Zinsen", "Vermögensverwaltung"],
+    "richtig": 1,
+    "text": "Rund 81 % der Erträge 2025 kamen aus dem Zinsgeschäft. Kontogebühren brachten 43,7 Mio. $."
+  },
+  "belege": [
+    { "titel": "Trustmark: Ergebnisse viertes Quartal und Geschäftsjahr 2025 (Mitteilung, PDF)", "url": "https://s26.q4cdn.com/658173366/files/doc_financials/2025/q4/Earnings-Release-Complete-for-Q4.pdf", "abgerufen": "2026-12-06" },
+    { "titel": "Trustmark Corporation Announces Fourth Quarter and Fiscal Year 2025 Financial Results (Business Wire)", "url": "https://www.businesswire.com/news/home/20260127663647/en/Trustmark-Corporation-Announces-Fourth-Quarter-and-Fiscal-Year-2025-Financial-Results", "abgerufen": "2026-12-06" }
+  ]
+}

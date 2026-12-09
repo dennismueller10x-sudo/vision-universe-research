@@ -1,0 +1,57 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "DIT",
+  "stand": "2026-12-07",
+  "hook": "3,1 Mrd. $ Umsatz, fast zwei Drittel davon mit *Zigaretten*.",
+  "satz": "AMCON beliefert Tankstellen-Shops und kleine Läden in 35 US-Bundesstaaten mit Zigaretten, Süßwaren und Snacks und betreibt 15 Bioläden.",
+  "karte": "Großhändler für Kioskware",
+  "bausteine": [
+    { "icon": "truck", "name": "Großhandel" },
+    { "icon": "store", "name": "Shops" },
+    { "icon": "leaf", "name": "Bioläden" }
+  ],
+  "segmente": {
+    "gj": 2026,
+    "einheit": "Mio. $",
+    "items": [
+      { "name": "Großhandel", "icon": "truck", "umsatz": 3079.7, "gewinn": 25.5, "text": "Belieferung von Tankstellen-Shops und kleinen Läden aus 13 Lagern. 3.079,7 Mio. $ Umsatz, 25,5 Mio. $ operativer Gewinn." },
+      { "name": "Bioläden", "icon": "leaf", "umsatz": 43.7, "gewinn": -0.6, "text": "15 Naturkostläden im Mittleren Westen und in Florida. 43,7 Mio. $ Umsatz, 0,6 Mio. $ operativer Verlust." }
+    ]
+  },
+  "geldquellen": {
+    "gj": 2026,
+    "items": [
+      { "name": "Zigaretten", "icon": "box", "anteil": 64, "text": "Der größte Posten: Zigaretten für Tankstellen und Kioske. 1.984 Mio. $." },
+      { "name": "Andere Tabakwaren", "icon": "leaf", "anteil": 18, "text": "Tabak und tabaknahe Produkte außer Zigaretten. 576 Mio. $." },
+      { "name": "Imbiss und Sonstiges", "icon": "food", "anteil": 10, "text": "Essen für die Theke, Lebensmittel, Getränke und Bedarfsartikel. 326 Mio. $." },
+      { "name": "Süßwaren", "icon": "gem", "anteil": 6, "text": "Schokoriegel, Bonbons und Kaugummi für die Kasse. 193 Mio. $." },
+      { "name": "Bioläden", "icon": "basket", "anteil": 1, "text": "Naturkost und Vitamine in den eigenen 15 Läden. 44 Mio. $." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Zigaretten bringen 64 % vom Umsatz. Wie viel Prozent vom Rohertrag?",
+    "antwort": 17,
+    "einheit": "%",
+    "text": "Nur rund 17 %. Bei Zigaretten bleibt je Dollar Umsatz sehr wenig hängen, andere Waren sind viel einträglicher."
+  },
+  "staerken": [
+    { "icon": "pin", "titel": "Großes Liefergebiet", "kurz": "Kunden in 35 Bundesstaaten.", "text": "Gemessen am bedienten Gebiet ist AMCON nach eigenen Angaben der drittgrößte Lieferant für Convenience-Shops in den USA." },
+    { "icon": "up", "titel": "Wachsender Großhandel", "kurz": "Großhandel plus 307,5 Mio. $.", "text": "Der Umsatz im Großhandel stieg im Geschäftsjahr 2026 um 307,5 Mio. $, vor allem durch mehr Zigarettenstangen und Preiserhöhungen der Hersteller." },
+    { "icon": "users", "titel": "Dienste für Ladenbesitzer", "kurz": "Mehr als nur Ware.", "text": "Neben der Lieferung bietet AMCON Programme und Dienste, mit denen Ladenbesitzer ihr Geschäft führen und mehr verdienen sollen." }
+  ],
+  "risiken": [
+    { "icon": "down", "titel": "Rauchen geht zurück", "kurz": "Zigaretten sind der Kern.", "text": "Höhere Steuern, Rauchverbote und Gesundheitsbedenken können die Nachfrage nach Zigaretten weiter senken. Das trifft den größten Umsatzposten." },
+    { "icon": "pct", "titel": "Hauchdünne Marge", "kurz": "0,4 % operative Marge.", "text": "Von 3.123 Mio. $ Umsatz blieben 13,8 Mio. $ operativer Gewinn, nach Zinsen nur 3,7 Mio. $ vor Steuern." },
+    { "icon": "bank", "titel": "Zinslast", "kurz": "9,9 Mio. $ Zinsaufwand.", "text": "AMCON nutzt Kreditlinien, etwa für den Kauf eines Lagers in Ohio für 8,0 Mio. $. Die Zinsen fraßen 2026 einen Großteil des operativen Gewinns." }
+  ],
+  "quiz": {
+    "frage": "Was betreibt AMCON neben dem Großhandel?",
+    "optionen": ["Tankstellen", "Bioläden", "Brauereien"],
+    "richtig": 1,
+    "text": "15 Naturkostläden unter den Namen Chamberlin's, Akin's und Earth Origins Market."
+  },
+  "belege": [
+    { "titel": "AMCON Distributing: Jahresbericht Geschäftsjahr 2026 (Form 10-K, Sparten und Umsatzarten)", "url": "https://www.sec.gov/Archives/edgar/data/928465/000110465926124512/dit-20260930x10k.htm", "abgerufen": "2026-12-07" },
+    { "titel": "AMCON Distributing: Ergebnisse Geschäftsjahr 2026 (Pressemitteilung, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/928465/000110465926124504/tm2626093d4_ex99-1.htm", "abgerufen": "2026-12-07" }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "EXP",
+  "stand": "2026-12-06",
+  "hook": "Der Gipsplatten-Hersteller, der das *Papier* für seine Platten selbst recycelt.",
+  "satz": "Ein US-Baustoffhersteller für Zement, Beton, Kies, Gipskartonplatten und recyceltes Karton-Papier.",
+  "karte": "Baustoffe aus den USA",
+  "bausteine": [
+    { "icon": "factory", "name": "Zement" },
+    { "icon": "home", "name": "Gipsplatten" },
+    { "icon": "leaf", "name": "Karton" }
+  ],
+  "segmente": {
+    "gj": 2026,
+    "einheit": "Mio. $",
+    "items": [
+      { "name": "Zement", "icon": "factory", "umsatz": 1144.0, "gewinn": 308.3, "text": "Zementwerke in eigenem Besitz. 1.144,0 Mio. $ Umsatz, 308,3 Mio. $ operativer Gewinn." },
+      { "name": "Beton und Kies", "icon": "truck", "umsatz": 283.3, "gewinn": 12.9, "text": "Transportbeton und Gesteinskörnungen, auch aus zugekauften Betrieben. 283,3 Mio. $ Umsatz." },
+      { "name": "Gipskartonplatten", "icon": "home", "umsatz": 764.5, "gewinn": 286.8, "text": "Platten für Innenwände und Decken. 764,5 Mio. $ Umsatz, 286,8 Mio. $ operativer Gewinn." },
+      { "name": "Recycling-Karton", "icon": "leaf", "umsatz": 116.9, "gewinn": 44.5, "text": "Karton aus Altpapier, ein großer Teil davon für die eigenen Gipsplatten. 116,9 Mio. $ Umsatz an Dritte." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Von 100 $ Umsatz mit Gipsplatten: Wie viel bleibt als operativer Gewinn?",
+    "antwort": 38,
+    "einheit": "$",
+    "text": "286,8 Mio. $ operativer Gewinn bei 764,5 Mio. $ Umsatz im Geschäftsjahr bis März 2026, also rund 38 $ je 100 $."
+  },
+  "staerken": [
+    { "icon": "pct", "titel": "Hohe Margen", "kurz": "Gipsplatten mit rund 38 %.", "text": "Gipskartonplatten und Zement brachten im Geschäftsjahr 2026 zusammen knapp 600 Mio. $ operativen Gewinn." },
+    { "icon": "loop", "titel": "Eigene Lieferkette", "kurz": "Papier aus dem eigenen Werk.", "text": "Die Kartonfabrik liefert Papier an die eigenen Gipsplattenwerke. Interne Lieferungen lagen bei 82,4 Mio. $." },
+    { "icon": "chart", "titel": "Rekordumsatz", "kurz": "2.308,7 Mio. $, plus 2 %.", "text": "Im Geschäftsjahr bis März 2026 erreichte der Umsatz einen Rekord, getragen vom Zement- und Kiesgeschäft." }
+  ],
+  "risiken": [
+    { "icon": "home", "titel": "Abhängig vom Hausbau", "kurz": "Leichtbaustoffe: minus 9 %.", "text": "Der Bereich Leichtbaustoffe verlor 9 % Umsatz, weil weniger Gipsplatten zu niedrigeren Preisen abgesetzt wurden." },
+    { "icon": "down", "titel": "Gewinn gesunken", "kurz": "Nettogewinn minus 9 %.", "text": "Trotz Rekordumsatz sank der Nettogewinn im Geschäftsjahr bis März 2026 um 9 % auf 423,8 Mio. $." },
+    { "icon": "bolt", "titel": "Energie und CO₂", "kurz": "Zementöfen brauchen viel Energie.", "text": "Zement wird bei sehr hohen Temperaturen gebrannt. Steigende Energiepreise oder strengere Klimaregeln erhöhen die Kosten." }
+  ],
+  "quiz": {
+    "frage": "Welche Sparte brachte im Geschäftsjahr 2026 den meisten Umsatz?",
+    "optionen": ["Gipskartonplatten", "Zement", "Recycling-Karton"],
+    "richtig": 1,
+    "text": "Zement aus eigenen Werken brachte 1.144,0 Mio. $, Gipsplatten 764,5 Mio. $."
+  },
+  "belege": [
+    { "titel": "Eagle Materials: Ergebnisse viertes Quartal und Geschäftsjahr 2026 (SEC 8-K, Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/0000918646/000119312526229599/d129453dex991.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Eagle Materials Announces Fourth Quarter and Fiscal Year 2026 Results (Business Wire)", "url": "https://www.businesswire.com/news/home/20260519072601/en/eagle-materials-announces-fourth-quarter-and-fiscal-year-2026-results/", "abgerufen": "2026-12-06" }
+  ]
+}

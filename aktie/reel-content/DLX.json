@@ -1,0 +1,60 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "DLX",
+  "stand": "2026-12-06",
+  "hook": "Ein Zahlungs- und Datenkonzern, der am meisten mit *Schecks* verdient.",
+  "satz": "Druckt Schecks und Geschäftsformulare, wickelt Kartenzahlungen für Händler und Zahlungseingänge für Firmen ab und macht datengestütztes Marketing für Banken.",
+  "karte": "Schecks, Zahlungen und Daten",
+  "bausteine": [
+    { "icon": "card", "name": "Zahlungen" },
+    { "icon": "brain", "name": "Daten" },
+    { "icon": "factory", "name": "Druck" }
+  ],
+  "segmente": {
+    "gj": 2025,
+    "einheit": "Mio. $",
+    "items": [
+      { "name": "Print", "icon": "factory", "umsatz": 1136.8, "gewinn": 366.9, "text": "Schecks, Formulare und Werbeartikel. Gewinn = bereinigtes EBITDA der Sparte, Umsatz minus 5,7 %." },
+      { "name": "Merchant Services", "icon": "card", "umsatz": 398.6, "gewinn": 85.9, "text": "Kartenzahlungen im Laden, online und mobil für Händler. Umsatz plus 3,8 %." },
+      { "name": "Data Solutions", "icon": "brain", "umsatz": 307.3, "gewinn": 86.4, "text": "Datenanalyse und Marketingkampagnen, vor allem für Banken. Umsatz plus 31,3 %." },
+      { "name": "B2B Payments", "icon": "wallet", "umsatz": 290.5, "gewinn": 64.4, "text": "Zahlungseingänge für Firmen: Lockbox, Scan von Schecks, elektronische Auszahlungen." }
+    ]
+  },
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Schecks", "icon": "dollar", "anteil": 32, "text": "Gedruckte Schecks für Privatleute und Unternehmen, die größte einzelne Produktgruppe." },
+      { "name": "Händler-Zahlungen", "icon": "card", "anteil": 19, "text": "Annahme von Karten- und Online-Zahlungen für Händler." },
+      { "name": "Datenmarketing", "icon": "brain", "anteil": 14, "text": "Datengestützte Werbekampagnen und Auswertungen, vor allem für Banken." },
+      { "name": "Firmenzahlungen", "icon": "wallet", "anteil": 14, "text": "Verarbeitung von Zahlungseingängen und Auszahlungen für Unternehmen." },
+      { "name": "Formulare", "icon": "box", "anteil": 11, "text": "Geschäftsformulare, Umschläge, Etiketten und Briefpapier." },
+      { "name": "Werbeartikel", "icon": "mega", "anteil": 10, "text": "Bedruckte Werbeartikel, Kleidung und Online-Shops für Marken." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Print bringt 53 % vom Umsatz. Wie viel % vom bereinigten Sparten-EBITDA?",
+    "antwort": 61,
+    "einheit": "%",
+    "text": "366,9 von 603,6 Mio. $ Sparten-EBITDA kamen 2025 aus dem Druckgeschäft."
+  },
+  "staerken": [
+    { "icon": "dollar", "titel": "Ertragsstarker Druck", "kurz": "32,3 % EBITDA-Marge bei Print.", "text": "Das Scheckgeschäft schrumpft, bleibt aber sehr profitabel. Es finanziert den Ausbau von Zahlungen und Daten." },
+    { "icon": "up", "titel": "Wachstum bei Daten", "kurz": "Data Solutions plus 31,3 %.", "text": "Der Umsatz mit datengestütztem Marketing stieg 2025 von 234,0 auf 307,3 Mio. $, vor allem durch Aufträge von Banken." },
+    { "icon": "bank", "titel": "Enge Bankbeziehungen", "kurz": "Banken sind größte Kundengruppe.", "text": "Im Datenmarketing ist die Bankbranche laut Jahresbericht die größte Kundengruppe, gestützt auf lange Beziehungen." }
+  ],
+  "risiken": [
+    { "icon": "down", "titel": "Weniger Schecks", "kurz": "Print-Umsatz minus 5,7 %.", "text": "Die Nachfrage nach Schecks und Formularen sinkt seit Jahren. Der Print-Umsatz fiel 2025 von 1.205,1 auf 1.136,8 Mio. $." },
+    { "icon": "bank", "titel": "Hohe Schulden", "kurz": "1,43 Mrd. $ Verbindlichkeiten.", "text": "Ende 2025 lagen die Schulden bei 1.429,4 Mio. $, bei 82,1 Mio. $ Jahresgewinn. Zinsen belasten das Ergebnis." },
+    { "icon": "users", "titel": "Harter Zahlungsmarkt", "kurz": "Viele Anbieter für Händler.", "text": "Bei Kartenzahlungen und Firmenzahlungen konkurriert Deluxe mit vielen, teils viel größeren Zahlungsanbietern." }
+  ],
+  "quiz": {
+    "frage": "Welche Deluxe-Sparte wuchs 2025 am stärksten?",
+    "optionen": ["Print", "Data Solutions", "B2B Payments"],
+    "richtig": 1,
+    "text": "Data Solutions wuchs um 31,3 % auf 307,3 Mio. $. Print schrumpfte um 5,7 %."
+  },
+  "belege": [
+    { "titel": "Deluxe: Jahresbericht 2025 (Form 10-K)", "url": "https://www.sec.gov/Archives/edgar/data/27996/000002799626000037/dlx-20251231.htm", "abgerufen": "2026-12-06" },
+    { "titel": "SEC EDGAR: Deluxe, Unternehmensdaten (XBRL)", "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000027996.json", "abgerufen": "2026-12-06" }
+  ]
+}

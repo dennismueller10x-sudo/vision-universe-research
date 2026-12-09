@@ -1,0 +1,58 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "ATRO",
+  "stand": "2026-12-06",
+  "hook": "Fast 70 % des Umsatzes hängen an *Passagierflugzeugen*.",
+  "satz": "Astronics liefert Technik für Flugzeuge wie Stromversorgung, Beleuchtung und Elektronik und baut Prüfsysteme für Militär und Industrie.",
+  "karte": "Zulieferer für Flugzeugtechnik",
+  "bausteine": [
+    { "icon": "plane", "name": "Kabinentechnik" },
+    { "icon": "shield", "name": "Militär" },
+    { "icon": "gear", "name": "Prüfsysteme" }
+  ],
+  "segmente": {
+    "gj": 2025,
+    "einheit": "Mio. $",
+    "items": [
+      { "name": "Luftfahrt", "icon": "plane", "umsatz": 797.3, "gewinn": 113.2, "text": "Technik für Verkehrs-, Militär- und Geschäftsflugzeuge. 797,3 Mio. $ Umsatz, 113,2 Mio. $ operativer Gewinn." },
+      { "name": "Prüfsysteme", "icon": "gear", "umsatz": 64.8, "gewinn": -7.8, "text": "Testgeräte für Militär, Luftfahrt und Industrie. 64,8 Mio. $ Umsatz, 7,8 Mio. $ operativer Verlust." }
+    ]
+  },
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Verkehrsflugzeuge", "icon": "plane", "anteil": 70, "text": "Technik für Passagierjets von Airlines: 599,3 Mio. $, plus 14,2 %." },
+      { "name": "Militärflugzeuge", "icon": "shield", "anteil": 13, "text": "Bauteile für Militärflugzeuge: 116,3 Mio. $, plus 32,1 %." },
+      { "name": "Geschäftsflugzeuge", "icon": "star", "anteil": 8, "text": "Privat- und Geschäftsflugzeuge: 69,8 Mio. $, minus 6,1 %." },
+      { "name": "Prüfsysteme", "icon": "gear", "anteil": 8, "text": "Testgeräte für Militär und Industrie: 64,8 Mio. $." },
+      { "name": "Sonstiges", "icon": "dots", "anteil": 1, "text": "Weitere Luftfahrt-Umsätze: 11,9 Mio. $." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent des Umsatzes 2025 kamen aus Militärflugzeugen?",
+    "antwort": 13,
+    "einheit": "%",
+    "text": "116,3 von 862,1 Mio. $ Umsatz. Dieser Bereich wuchs 2025 aber am schnellsten, um 32,1 %."
+  },
+  "staerken": [
+    { "icon": "clock", "titel": "Rekord-Auftragsbestand", "kurz": "674,5 Mio. $ Ende 2025.", "text": "Ende 2025 lagen Aufträge über 674,5 Mio. $ vor, davon 600,8 Mio. $ in der Luftfahrt. Das ist mehr als drei Viertel eines Jahresumsatzes." },
+    { "icon": "up", "titel": "Wachsende Luftfahrt", "kurz": "Plus 12,8 % in 2025.", "text": "Die Luftfahrt-Sparte wuchs 2025 um 12,8 % auf 797,3 Mio. $. Airlines bauen neue Jets und rüsten Kabinen um." },
+    { "icon": "shield", "titel": "Militär als zweites Standbein", "kurz": "Plus 32,1 % bei Militärjets.", "text": "Umsätze mit Militärflugzeugen stiegen 2025 auf 116,3 Mio. $. Sie hängen weniger an der Reiselust als das Airline-Geschäft." }
+  ],
+  "risiken": [
+    { "icon": "scale", "titel": "Patentstreit", "kurz": "Verfahren mit Lufthansa Technik.", "text": "Lufthansa Technik klagt in mehreren Ländern wegen Patenten. Ein britisches Gericht setzte im Februar 2025 eine Zahlung von 11,9 Mio. $ fest." },
+    { "icon": "down", "titel": "Verlust bei Prüfsystemen", "kurz": "Umsatz minus 27,0 % in 2025.", "text": "Die Sparte Prüfsysteme schrumpfte 2025 auf 64,8 Mio. $ Umsatz und schrieb 7,8 Mio. $ operativen Verlust." },
+    { "icon": "plane", "titel": "Abhängig von Airlines", "kurz": "70 % aus Verkehrsflugzeugen.", "text": "Bestellen Airlines und Flugzeugbauer weniger, etwa in einer Wirtschaftskrise, trifft das den größten Teil des Geschäfts." }
+  ],
+  "quiz": {
+    "frage": "Welcher Markt bringt Astronics den meisten Umsatz?",
+    "optionen": ["Militärflugzeuge", "Verkehrsflugzeuge", "Prüfsysteme"],
+    "richtig": 1,
+    "text": "Verkehrsflugzeuge brachten 2025 599,3 Mio. $, rund 70 % des Umsatzes von 862,1 Mio. $."
+  },
+  "belege": [
+    { "titel": "Astronics: Ergebnisse viertes Quartal und Gesamtjahr 2025 (8-K, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/0000008063/000000806326000018/ex99120251231pr.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Astronics Corporation Reports Strong Fourth Quarter Finish to 2025 (Business Wire)", "url": "https://www.businesswire.com/news/home/20260224562769/en/Astronics-Corporation-Reports-Strong-Fourth-Quarter-Finish-to-2025", "abgerufen": "2026-12-06" },
+    { "titel": "Astronics: Urteil zum Schadensersatz im Verfahren mit Lufthansa Technik in Großbritannien (Business Wire)", "url": "https://www.businesswire.com/news/home/20250220430297/en/Astronics-Corporation-Announces-Damages-Ruling-on-Lufthansa-Technik-Intellectual-Property-Case-in-United-Kingdom", "abgerufen": "2026-12-06" }
+  ]
+}

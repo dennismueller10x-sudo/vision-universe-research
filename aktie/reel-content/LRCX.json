@@ -1,0 +1,59 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "LRCX",
+  "stand": "2026-12-06",
+  "hook": "Diese US-Firma macht 93 % ihres Umsatzes *außerhalb* der USA.",
+  "satz": "Ein Maschinenbauer aus Kalifornien, dessen Anlagen in Chipfabriken hauchdünne Schichten auftragen und winzige Strukturen ätzen.",
+  "karte": "Maschinen für Chipfabriken",
+  "bausteine": [
+    { "icon": "chip", "name": "Ätzanlagen" },
+    { "icon": "drop", "name": "Beschichtung" },
+    { "icon": "gear", "name": "Service" }
+  ],
+  "segmente": {
+    "gj": 2026,
+    "einheit": "Mrd. $",
+    "items": [
+      { "name": "Anlagen", "icon": "chip", "umsatz": 14.9, "text": "Neue Maschinen für Chipfabriken, vor allem zum Ätzen und Beschichten. 14,9 Mrd. $ Umsatz, 29,5 % mehr als im Vorjahr." },
+      { "name": "Service und Teile", "icon": "gear", "umsatz": 8.3, "text": "Ersatzteile, Wartung, Nachrüstung und Anlagen für ältere Chipgenerationen. 8,3 Mrd. $ Umsatz, 20,2 % mehr." }
+    ]
+  },
+  "geldquellen": {
+    "gj": 2026,
+    "items": [
+      { "name": "China", "icon": "globe", "anteil": 34, "text": "Chinesische Chipfabriken sind die größte Kundengruppe nach Regionen." },
+      { "name": "Taiwan", "icon": "chip", "anteil": 22, "text": "Heimat großer Auftragsfertiger wie TSMC." },
+      { "name": "Korea", "icon": "chip", "anteil": 19, "text": "Speicherchip-Hersteller wie Samsung und SK hynix." },
+      { "name": "Japan", "icon": "globe", "anteil": 9, "text": "Japanische Chipfabriken, darunter Speicherhersteller." },
+      { "name": "USA", "icon": "pin", "anteil": 7, "text": "Der Heimatmarkt bringt nur einen kleinen Teil des Umsatzes." },
+      { "name": "Südostasien", "icon": "globe", "anteil": 6, "text": "Chipfabriken in den Ländern Südostasiens." },
+      { "name": "Europa", "icon": "globe", "anteil": 3, "text": "Der kleinste Markt des Unternehmens." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Lam Research sitzt in Kalifornien. Wie viel vom Umsatz kommt aus dem Ausland?",
+    "antwort": 93,
+    "einheit": "%",
+    "text": "Rund 93 % des Umsatzes entstanden im Geschäftsjahr 2026 außerhalb der USA."
+  },
+  "staerken": [
+    { "icon": "chip", "titel": "Spezialist für zwei Schritte", "kurz": "Ätzen und Beschichten.", "text": "Lam konzentriert sich auf das Ätzen und das Auftragen dünner Schichten. Beide Schritte werden bei modernen Chips immer öfter wiederholt." },
+    { "icon": "loop", "titel": "Service an laufenden Anlagen", "kurz": "36 % vom Umsatz.", "text": "Ersatzteile, Wartung und Nachrüstung brachten im Geschäftsjahr 2026 rund 8,3 von 23,2 Mrd. $ Umsatz. Dieses Geschäft läuft auch, wenn wenig neu bestellt wird." },
+    { "icon": "users", "titel": "Kunden an der Spitze", "kurz": "TSMC, Samsung, SK hynix, Micron.", "text": "Zu den wichtigsten Kunden zählen laut Jahresbericht die großen Chiphersteller TSMC, Samsung, SK hynix und Micron." }
+  ],
+  "risiken": [
+    { "icon": "scale", "titel": "Exportregeln für China", "kurz": "34 % des Umsatzes aus China.", "text": "Die USA beschränken die Lieferung von Chiptechnik nach China. Rund 34 % des Umsatzes kamen im Geschäftsjahr 2026 von dort, strengere Regeln träfen Lam direkt." },
+    { "icon": "users", "titel": "Wenige große Kunden", "kurz": "Eine Handvoll Chipkonzerne.", "text": "Ein großer Teil des Umsatzes hängt an wenigen Chipherstellern. Verschiebt einer davon seine Investitionen, fehlt schnell viel Umsatz." },
+    { "icon": "chart", "titel": "Zyklische Branche", "kurz": "Fabrikausbau kommt in Wellen.", "text": "Chiphersteller bauen ihre Fabriken in Schüben aus. Auf Jahre mit starken Bestellungen können Jahre mit deutlich weniger Aufträgen folgen." }
+  ],
+  "quiz": {
+    "frage": "Was stellt Lam Research her?",
+    "optionen": ["Speicherchips", "Maschinen für Chipfabriken", "Smartphones"],
+    "richtig": 1,
+    "text": "Lam baut keine Chips, sondern die Anlagen, mit denen Chips entstehen."
+  },
+  "belege": [
+    { "titel": "Lam Research: Jahresbericht Geschäftsjahr 2026 (Form 10-K, Umsatz nach Art und Region)", "url": "https://www.sec.gov/Archives/edgar/data/0000707549/000070754926000037/lrcx-20260628.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Lam Research: Ergebnisse für das Quartal bis 28. Juni 2026 (Pressemitteilung)", "url": "https://www.barchart.com/story/news/3533702/lam-research-corporation-reports-financial-results-for-the-quarter-ended-june-28-2026", "abgerufen": "2026-12-06" }
+  ]
+}

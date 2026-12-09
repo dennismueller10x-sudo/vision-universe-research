@@ -54,6 +54,12 @@ d.addEventListener("keydown",function(v){if(v.key==="/"&&!/^(INPUT|TEXTAREA|SELE
 <!-- Farbschema vor dem ersten Bild: Hell oder die ausdruecklich gemerkte dunkle Wahl.
      Dieselbe Logik lebt in /discover/engines/theme.js. -->
 <script>(function(){var w="dark";try{if(localStorage.getItem("vu-discover-theme-v1")==="light")w="light";}catch(e){}var h=document.documentElement;h.setAttribute("data-theme",w);h.setAttribute("data-theme-mode",w);var t=document.querySelector('meta[name="theme-color"]');if(t)t.setAttribute("content",w==="dark"?"#08080a":"#ffffff");})();</script>
+<!-- dx-fw: Absatz im Top-10-Kopf bis zur Schrift verstecken (Ladezeit 06.12.2026, Regeln in discover/ui/reihen.css). Nie bei bekannter Schrift im Cache (Merker 10 min = max-age der Schrift),
+     nie ohne JS, nie laenger als 0,6 s nach DOMContentLoaded (= Seite gezeichnet; die Zugangshuelle schreibt das Dokument, requestAnimationFrame laeuft dort schon vorher) und 3 s absolut; Fehler und fehlendes document.fonts nehmen die Klasse sofort weg. -->
+<script>(function(d,w){var h=d.documentElement,K="vu-inter-seen-v1",gone=false;try{var s=+w.localStorage.getItem(K);if(s&&Date.now()-s<6e5)return}catch(e){}
+function off(ok){if(gone)return;gone=true;h.classList.remove("dx-fw");if(ok){try{w.localStorage.setItem(K,String(Date.now()))}catch(e){}}}
+try{h.classList.add("dx-fw");w.setTimeout(off,3000);if(d.readyState==="loading")d.addEventListener("DOMContentLoaded",function(){w.setTimeout(off,600)});else w.setTimeout(off,600);
+if(d.fonts&&d.fonts.load)d.fonts.load("400 12.5px Inter").then(function(){off(true)},function(){off()});else off()}catch(e){off()}})(document,window);</script>
 <link rel="stylesheet" href="/discover/app.css">
 <link rel="stylesheet" href="/discover/home.css">
 <link rel="stylesheet" href="/discover/ui/featured.css">
@@ -184,6 +190,8 @@ if(/^#\/?s\//.test(location.hash)){var m=document.createElement("main");m.id="v2
 <!-- Lesezeichen der persoenlichen Watchlist (docs/accounts/WATCHLIST.md): ohne freigeschaltete Konten unsichtbar, keine Konto-Anfrage. -->
 <script src="/assets/watchlist-button.js" defer></script>
 <script src="/discover/ui/overview.js"></script>
+<!-- Kurs ausserhalb der Hauptsitzung (24x5, nur Anzeige; core/extended-quote.js). -->
+<script src="/core/extended-quote.js"></script>
 <script src="/discover/ui/stock-head.js"></script>
 <script src="/discover/ui/detail.js"></script>
 <script src="/discover/detail.js"></script>

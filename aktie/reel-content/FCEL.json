@@ -1,0 +1,48 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "FCEL",
+  "stand": "2026-12-06",
+  "hook": "Strom aus Gas, ganz *ohne* Flamme.",
+  "satz": "Baut Brennstoffzellen-Kraftwerke, die aus Erdgas oder Biogas chemisch Strom und Wärme machen, und verkauft oft selbst den Strom daraus.",
+  "karte": "Brennstoffzellen-Kraftwerke",
+  "bausteine": [
+    { "icon": "factory", "name": "Kraftwerke" },
+    { "icon": "bolt", "name": "Stromverkauf" },
+    { "icon": "gear", "name": "Wartung" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Anlagen und Module", "icon": "factory", "anteil": 44, "text": "Verkauf von Brennstoffzellen-Modulen, vor allem an den koreanischen Kunden Gyeonggi Green Energy. 69,1 Mio. $." },
+      { "name": "Eigener Stromverkauf", "icon": "bolt", "anteil": 30, "text": "Eigene Kraftwerke liefern Strom über langjährige Abnahmeverträge. 48,0 Mio. $." },
+      { "name": "Forschungsaufträge", "icon": "flask", "anteil": 13, "text": "Bezahlte Entwicklungsarbeit, etwa zur Abscheidung von CO2. 20,6 Mio. $." },
+      { "name": "Wartung", "icon": "gear", "anteil": 13, "text": "Service-Verträge für laufende Anlagen bei Kunden. 20,4 Mio. $." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Der Auftragsbestand liegt bei 1,19 Mrd. $. Wie viel Prozent davon ist künftiger Stromverkauf?",
+    "antwort": 79,
+    "einheit": "%",
+    "text": "945 Mio. $ des Auftragsbestands von 1,19 Mrd. $ (Ende Oktober 2025) stammen aus Stromverträgen eigener Kraftwerke."
+  },
+  "staerken": [
+    { "icon": "clock", "titel": "Lange Stromverträge", "kurz": "Verträge laufen oft 20 Jahre.", "text": "Ein großer Teil des Auftragsbestands besteht aus langjährigen Stromabnahmeverträgen, etwa 20 Jahre für ein 7,4-MW-Kraftwerk in Hartford." },
+    { "icon": "flask", "titel": "Jahrzehnte Erfahrung", "kurz": "Über 55 Jahre an der Technik.", "text": "Das Unternehmen arbeitet seit mehr als 55 Jahren an Brennstoffzellen und hat nach eigenen Angaben fast 200 Module im Einsatz." },
+    { "icon": "chip", "titel": "Strom für Rechenzentren", "kurz": "Lokaler Strom ohne Netzausbau.", "text": "Die Kraftwerke erzeugen Strom direkt vor Ort. Das Management richtet die Strategie gezielt auf Rechenzentren aus, die viel Strom brauchen." }
+  ],
+  "risiken": [
+    { "icon": "down", "titel": "Hohe Verluste", "kurz": "Minus von 191 Mio. $ im Jahr.", "text": "Im Geschäftsjahr 2025 stand ein Nettoverlust von 191,4 Mio. $ bei 158,2 Mio. $ Umsatz, darunter 65,8 Mio. $ Abschreibungen." },
+    { "icon": "users", "titel": "Großkunde in Korea", "kurz": "Ein Kunde trägt viel Umsatz.", "text": "Der Anlagenumsatz hängt stark an Gyeonggi Green Energy in Südkorea, dem Austausch-Module für ein 58,8-MW-Kraftwerk geliefert werden." },
+    { "icon": "gear", "titel": "Mehrfacher Umbau", "kurz": "Drei Sparrunden seit 2024.", "text": "Seit September 2024 gab es drei Restrukturierungen. Der Fokus liegt nun auf der Karbonat-Technik; frühere Investitionen in Festoxid-Zellen wurden abgeschrieben." }
+  ],
+  "quiz": {
+    "frage": "Was verbrennen die Kraftwerke von FuelCell Energy, um Strom zu erzeugen?",
+    "optionen": ["Kohle", "Erdgas", "Nichts"],
+    "richtig": 2,
+    "text": "Nichts: Die Brennstoffzelle wandelt Erdgas oder Biogas chemisch in Strom um, ohne Flamme."
+  },
+  "belege": [
+    { "titel": "FuelCell Energy: Ergebnisse viertes Quartal und Geschäftsjahr 2025 (SEC, Form 8-K, Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/886128/000110465925122295/fcel-20251218xex99d1.htm", "abgerufen": "2026-12-06" },
+    { "titel": "FuelCell Energy Ends FY2025 with Revenue Growth and a Focus on Data Center Opportunities", "url": "https://investor.fce.com/press-releases/press-release-details/2025/FuelCell-Energy-Ends-FY2025-with-Revenue-Growth-and-a-Focus-on-Data-Center-Opportunities/default.aspx", "abgerufen": "2026-12-06" }
+  ]
+}

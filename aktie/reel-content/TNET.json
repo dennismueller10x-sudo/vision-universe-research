@@ -1,0 +1,47 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "TNET",
+  "stand": "2026-12-06",
+  "hook": "Der Personaldienst, dessen Umsatz größtenteils *Krankenversicherung* ist.",
+  "satz": "TriNet übernimmt für kleine und mittlere US-Firmen Lohnabrechnung, Personalarbeit und Krankenversicherung der Beschäftigten.",
+  "karte": "Personalabteilung zum Mieten",
+  "bausteine": [
+    { "icon": "users", "name": "Personal" },
+    { "icon": "wallet", "name": "Lohn" },
+    { "icon": "health", "name": "Versicherung" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Versicherungsdienste", "icon": "health", "anteil": 84, "text": "Kunden zahlen für Kranken- und andere Versicherungen ihrer Beschäftigten. 4,22 Mrd. $." },
+      { "name": "Personaldienste", "icon": "users", "anteil": 14, "text": "Gebühren für Lohnabrechnung, Personalverwaltung und Software. 719 Mio. $." },
+      { "name": "Übrige Erträge", "icon": "dots", "anteil": 1, "text": "Restlicher Umsatz, vor allem Zinsen auf verwaltete Gelder." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent vom Umsatz von TriNet sind Versicherungsdienste?",
+    "antwort": 84,
+    "einheit": "%",
+    "text": "4,22 von 5,01 Mrd. $ Umsatz kamen 2025 aus Versicherungsdiensten."
+  },
+  "staerken": [
+    { "icon": "users", "titel": "Viele betreute Beschäftigte", "kurz": "Über 320.000 Ende 2025.", "text": "Ende 2025 betreute TriNet 323.206 Beschäftigte bei seinen Kundenfirmen, im Jahresschnitt 333.886." },
+    { "icon": "lock", "titel": "Hohe Wechselkosten", "kurz": "Lohn und Versicherung hängen dran.", "text": "Wer Lohnabrechnung und Krankenversicherung über TriNet laufen lässt, wechselt nur mit Aufwand den Anbieter." },
+    { "icon": "dollar", "titel": "Gewinnbringend", "kurz": "155 Mio. $ Nettogewinn.", "text": "Bei rund 5,0 Mrd. $ Umsatz erzielte TriNet 2025 einen Nettogewinn von 155 Mio. $." }
+  ],
+  "risiken": [
+    { "icon": "health", "titel": "Steigende Gesundheitskosten", "kurz": "Versicherung frisst den Umsatz.", "text": "2025 gingen 91 % der Versicherungserlöse für Versicherungskosten drauf. Steigen die Kosten schneller als die Preise, schrumpft die Marge." },
+    { "icon": "down", "titel": "Weniger Beschäftigte", "kurz": "Kunden stellen weniger ein.", "text": "Die Zahl der betreuten Beschäftigten sank 2025 im Schnitt um etwa 5 %. Davon hängen die Gebühren direkt ab." },
+    { "icon": "users", "titel": "Wettbewerb", "kurz": "Viele Anbieter für Lohn und HR.", "text": "Andere Personaldienstleister und reine Software-Anbieter werben um dieselben kleinen und mittleren Firmen." }
+  ],
+  "quiz": {
+    "frage": "Was übernimmt TriNet für seine Kunden?",
+    "optionen": ["Büroreinigung", "Lohn und Versicherung", "Steuerprüfung"],
+    "richtig": 1,
+    "text": "TriNet macht Lohnabrechnung und Personalarbeit und organisiert die Krankenversicherung der Beschäftigten."
+  },
+  "belege": [
+    { "titel": "TriNet: Ergebnisse viertes Quartal und Geschäftsjahr 2025 (Pressemitteilung)", "url": "https://investor.trinet.com/news/news-details/2026/TriNet-Announces-Fourth-Quarter-Fiscal-Year-2025-Results-and-Full-Year-2026-Guidance/default.aspx", "abgerufen": "2026-12-06" },
+    { "titel": "TriNet (TNET) Q4 2025 Earnings Call Transcript", "url": "https://www.fool.com/earnings/call-transcripts/2026/02/12/trinet-tnet-q4-2025-earnings-call-transcript/", "abgerufen": "2026-12-06" }
+  ]
+}

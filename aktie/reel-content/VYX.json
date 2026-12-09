@@ -1,0 +1,56 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "VYX",
+  "stand": "2026-12-06",
+  "hook": "Sie verkauft Kassen, will sie aber nicht mehr selbst *bauen*.",
+  "satz": "Ein Anbieter von Kassen- und Selbstbedienungssystemen samt Software, Bezahldiensten und Wartung für Supermärkte, Läden und Restaurants.",
+  "karte": "Kassensysteme für Handel und Gastro",
+  "bausteine": [
+    { "icon": "code", "name": "Software" },
+    { "icon": "card", "name": "Bezahlen" },
+    { "icon": "gear", "name": "Service" }
+  ],
+  "segmente": {
+    "gj": 2025,
+    "einheit": "Mio. $",
+    "items": [
+      { "name": "Handel", "icon": "basket", "umsatz": 1842, "gewinn": 350, "text": "Kassen, Selbstbedienungskassen und Software für Supermärkte und Läden. 350 Mio. $ bereinigtes EBITDA." },
+      { "name": "Restaurants", "icon": "food", "umsatz": 818, "gewinn": 267, "text": "Kassensysteme, Software und Bezahldienste für Restaurants. 267 Mio. $ bereinigtes EBITDA, 32,6 % Marge." }
+    ]
+  },
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "USA", "icon": "pin", "anteil": 61, "text": "1.641 Mio. $ Umsatz mit Kunden in den USA." },
+      { "name": "Europa, Nahost, Afrika", "icon": "globe", "anteil": 22, "text": "587 Mio. $ Umsatz, der einzige Raum mit Wachstum gegenüber 2024." },
+      { "name": "Asien-Pazifik", "icon": "globe", "anteil": 10, "text": "271 Mio. $ Umsatz im Raum Asien-Pazifik." },
+      { "name": "Übriges Amerika", "icon": "plane", "anteil": 7, "text": "188 Mio. $ Umsatz in Kanada und Lateinamerika." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Welcher Anteil vom Umsatz 2025 war wiederkehrend (Abos, Wartung, Bezahldienste)?",
+    "antwort": 62,
+    "einheit": "%",
+    "text": "62 % des Umsatzes von 2.687 Mio. $ waren 2025 wiederkehrend. Dieser Teil wuchs um 3 %."
+  },
+  "staerken": [
+    { "icon": "loop", "titel": "Wiederkehrende Erlöse", "kurz": "62 % vom Umsatz kommen immer wieder.", "text": "Software-Abos, Wartung und Bezahldienste laufen über Jahre. Der Software-Jahresumsatz (ARR) lag Ende 2025 bei 783 Mio. $." },
+    { "icon": "store", "titel": "Große Kundenbasis", "kurz": "80.000 Standorte auf der Plattform.", "text": "Ende 2025 liefen 80.000 Standorte auf der Voyix-Plattform, 8 % mehr als ein Jahr zuvor, dazu mehr als 8.500 Standorte mit Bezahldienst." },
+    { "icon": "food", "titel": "Profitable Restaurant-Sparte", "kurz": "32,6 % EBITDA-Marge.", "text": "Das Restaurant-Geschäft steigerte 2025 sein bereinigtes EBITDA um 6 % auf 267 Mio. $, obwohl der Umsatz leicht sank." }
+  ],
+  "risiken": [
+    { "icon": "down", "titel": "Schrumpfender Umsatz", "kurz": "2025: minus 5 %.", "text": "Der Umsatz sank 2025 von 2.818 auf 2.687 Mio. $. Vor allem Hardware und einmalige Software-Lizenzen gingen zurück." },
+    { "icon": "factory", "titel": "Umbau der Hardware", "kurz": "Kassen baut künftig Ennoconn.", "text": "Ennoconn soll Kassen und Selbstbedienungskassen entwickeln und fertigen. NCR Voyix bucht dann nur noch Provision; der Jahresbericht nennt Umsetzungsrisiken." },
+    { "icon": "bank", "titel": "Schulden", "kurz": "1,1 Mrd. $ langfristige Schulden.", "text": "Ende 2025 standen 1.100 Mio. $ langfristige Schulden in der Bilanz. Zins und Tilgung binden einen Teil des Geldflusses." }
+  ],
+  "quiz": {
+    "frage": "Welche Sparte hat die höhere EBITDA-Marge?",
+    "optionen": ["Handel", "Restaurants", "Beide gleich"],
+    "richtig": 1,
+    "text": "Restaurants: 32,6 % Marge, Handel: 19,0 % – obwohl der Handel mehr als doppelt so viel Umsatz bringt."
+  },
+  "belege": [
+    { "titel": "NCR Voyix: Jahresbericht 2025 (Form 10-K)", "url": "https://www.sec.gov/Archives/edgar/data/70866/000007086626000006/ncr-20251231.htm", "abgerufen": "2026-12-06" },
+    { "titel": "NCR Voyix Reports Fourth Quarter and Full Year 2025 Results (Pressemitteilung)", "url": "https://www.businesswire.com/news/home/20260226726680/en/NCR-Voyix-Reports-Fourth-Quarter-and-Full-Year-2025-Results/", "abgerufen": "2026-12-06" }
+  ]
+}

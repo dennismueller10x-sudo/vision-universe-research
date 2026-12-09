@@ -1,0 +1,50 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "SBFG",
+  "stand": "2026-12-06",
+  "hook": "Diese Bank sitzt in einer Stadt namens *Defiance*, zu Deutsch „Trotz“.",
+  "satz": "Eine Regionalbank aus dem Nordwesten Ohios mit 27 Filialen, die Kredite vergibt, Hypotheken weiterverkauft und Vermögen verwaltet.",
+  "karte": "Regionalbank aus Ohio",
+  "bausteine": [
+    { "icon": "bank", "name": "Kredite" },
+    { "icon": "home", "name": "Hypotheken" },
+    { "icon": "wallet", "name": "Vermögen" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Zinsüberschuss", "icon": "bank", "anteil": 74, "text": "Kreditzinsen minus Einlagenzinsen. 48,5 Mio. $ von 65,6 Mio. $ Betriebserträgen." },
+      { "name": "Hypothekengeschäft", "icon": "home", "anteil": 10, "text": "Gewinne aus dem Verkauf von Baukrediten und Gebühren für deren Verwaltung." },
+      { "name": "Kontogebühren", "icon": "card", "anteil": 5, "text": "Gebühren für Konten und Bankdienste von Privat- und Firmenkunden." },
+      { "name": "Vermögensverwaltung", "icon": "wallet", "anteil": 5, "text": "Gebühren für Anlage und Treuhand, bei 566 Mio. $ verwaltetem Vermögen." },
+      { "name": "Grundstückstitel", "icon": "key", "anteil": 3, "text": "Die Tochter SBFG Title versichert Eigentumstitel bei Immobilienkäufen." },
+      { "name": "Sonstiges", "icon": "dots", "anteil": 2, "text": "Übrige Erträge, etwa aus dem Verkauf anderer Kredite." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent der Erträge kommen aus Gebühren statt aus Zinsen?",
+    "antwort": 26,
+    "einheit": "%",
+    "text": "17,1 Mio. $ Gebührenerträge waren 2025 26,1 % der gesamten Betriebserträge."
+  },
+  "staerken": [
+    { "icon": "clock", "titel": "Lange Geschichte", "kurz": "123 Jahre in Nordwest-Ohio.", "text": "Die Bank ist seit 123 Jahren durchgehend in ihrer Heimatregion tätig und dort fest verankert." },
+    { "icon": "shield", "titel": "Wenig faule Kredite", "kurz": "0,30 % der Bilanzsumme.", "text": "Notleidende Vermögenswerte lagen Ende 2025 bei 4,7 Mio. $, das sind 0,30 % der Bilanzsumme von 1,55 Mrd. $." },
+    { "icon": "dots", "titel": "Mehrere Ertragsquellen", "kurz": "Hypotheken, Titel, Vermögen.", "text": "Neben Zinsen verdient die Bank an Hypothekenverkäufen, Vermögensverwaltung und Titelversicherung." }
+  ],
+  "risiken": [
+    { "icon": "pct", "titel": "Zinsänderungen", "kurz": "Einlagen kosten mehr Zinsen.", "text": "2025 zahlte die Bank 25,5 Mio. $ Zinsen, vor allem auf Einlagen. Steigen diese Kosten schneller als die Kreditzinsen, sinkt der Zinsüberschuss." },
+    { "icon": "pin", "titel": "Eine Region", "kurz": "Fast nur Ohio und Indiana.", "text": "Kredite und Einlagen stammen aus wenigen Landkreisen. Läuft die Wirtschaft dort schlecht, trifft das die Bank direkt." },
+    { "icon": "home", "titel": "Schwankender Hypothekenmarkt", "kurz": "Weniger Anträge bei hohen Zinsen.", "text": "Die Erträge aus weitergegebenen Baukrediten hängen davon ab, wie viele Menschen Häuser finanzieren oder umschulden." }
+  ],
+  "quiz": {
+    "frage": "Wie viele Filialen betreibt die State Bank?",
+    "optionen": ["7 Filialen", "27 Filialen", "270 Filialen"],
+    "richtig": 1,
+    "text": "Die State Bank betreibt 27 Filialen in Ohio und Indiana, dazu vier Kreditbüros."
+  },
+  "belege": [
+    { "titel": "SB Financial Group: Jahresbericht Form 10-K zum Geschäftsjahr 2025 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/767405/000121390026024471/ea0279644-10k_sbfinancial.htm", "abgerufen": "2026-12-06" },
+    { "titel": "SB Financial Group Announces Fourth Quarter 2025 Results (Pressemitteilung, 29.01.2026)", "url": "https://www.sec.gov/Archives/edgar/data/767405/000121390026010201/ea027485101ex99-1_sbfin.htm", "abgerufen": "2026-12-06" }
+  ]
+}

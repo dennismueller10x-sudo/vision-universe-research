@@ -1,0 +1,50 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "SNDR",
+  "stand": "2026-12-06",
+  "hook": "Von 100 $ Umsatz bleiben dieser Spedition nur rund *3 $*.",
+  "satz": "Schneider National transportiert Waren in Nordamerika per Lkw, kombiniert Lkw und Güterzug und vermittelt Ladungen an fremde Fuhrunternehmen.",
+  "karte": "Lkw- und Bahnspedition aus den USA",
+  "bausteine": [
+    { "icon": "truck", "name": "Lkw-Fracht" },
+    { "icon": "box", "name": "Container" },
+    { "icon": "users", "name": "Vermittlung" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Feste Lkw für Kunden", "icon": "truck", "anteil": 31, "text": "Lkw und Fahrer fahren mit langen Verträgen nur für einen Kunden (Dedicated). 1.738 Mio. $." },
+      { "name": "Einzelfahrten per Lkw", "icon": "pin", "anteil": 13, "text": "Einzelne Ladungen von A nach B im eigenen Netz (Network). 731 Mio. $." },
+      { "name": "Container auf der Bahn", "icon": "box", "anteil": 19, "text": "Lange Strecken per Güterzug, die letzten Kilometer per Lkw (Intermodal). 1.075 Mio. $." },
+      { "name": "Logistik", "icon": "users", "anteil": 23, "text": "Schneider vermittelt Ladungen an fremde Fuhrunternehmen. 1.333 Mio. $." },
+      { "name": "Treibstoffzuschläge", "icon": "drop", "anteil": 10, "text": "Kunden zahlen den Diesel über Zuschläge mit. 580 Mio. $." },
+      { "name": "Sonstiges", "icon": "dots", "anteil": 7, "text": "Lkw-Leasing an selbstständige Fahrer und Versicherung. Interne Verrechnungen sind nicht abgezogen." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent vom Umsatz blieben Schneider 2025 als operativer Gewinn?",
+    "antwort": 3,
+    "einheit": "%",
+    "text": "168,9 Mio. $ operativer Gewinn bei 5.674 Mio. $ Umsatz, also rund 3 %."
+  },
+  "staerken": [
+    { "icon": "truck", "titel": "Wachstum mit festen Verträgen", "kurz": "Im Schnitt 8.504 Lkw im Dedicated.", "text": "Mit dem Kauf von Cowan Systems Ende 2024 stieg die Zahl der fest an Kunden gebundenen Lkw im Schnitt von 6.829 auf 8.504." },
+    { "icon": "box", "titel": "Eigenes Bahngeschäft", "kurz": "442.740 Bahn-Aufträge 2025.", "text": "Schneider hat 26.376 eigene Container und Verträge mit den großen Bahnen Nordamerikas. Die Zahl der Aufträge stieg 2025 um gut 5 %." },
+    { "icon": "loop", "titel": "Drei Wege für eine Ladung", "kurz": "Lkw, Bahn oder Vermittlung.", "text": "Kunden können zwischen eigenem Lkw, Bahn und vermitteltem Fremd-Lkw wählen. So kann Schneider Ladungen je nach Lage verschieben." }
+  ],
+  "risiken": [
+    { "icon": "pct", "titel": "Sehr dünne Marge", "kurz": "Rund 3 % operative Marge.", "text": "Die Kosten fraßen 2025 rund 97 % des Umsatzes. Steigen Löhne, Diesel oder Versicherung, schlägt das schnell auf den Gewinn durch." },
+    { "icon": "down", "titel": "Schwacher Frachtmarkt", "kurz": "Preise je Fahrt unter Druck.", "text": "Der Umsatz je Bahn-Auftrag sank 2025 um 2 %. In der Logistik fiel der operative Gewinn von 32,7 auf 25,0 Mio. $." },
+    { "icon": "users", "titel": "Fahrer und Bahnen", "kurz": "Abhängig von Dritten.", "text": "Schneider braucht genug Fahrer und selbstständige Fuhrunternehmer. Im Bahngeschäft hängt der Service von den Eisenbahnen ab." }
+  ],
+  "quiz": {
+    "frage": "Welche Sparte machte 2025 den höchsten operativen Gewinn?",
+    "optionen": ["Logistik", "Lkw (Truckload)", "Bahn (Intermodal)"],
+    "richtig": 1,
+    "text": "Truckload kam auf 108,0 Mio. $, Intermodal auf 64,7 Mio. $ und Logistik auf 25,0 Mio. $."
+  },
+  "belege": [
+    { "titel": "Schneider National: Ergebnisse viertes Quartal 2025 (Pressemitteilung, Sparten, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1692063/000169206326000008/a2025q4exhibit991earnings.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Schneider National: Jahresbericht 2025 (Form 10-K)", "url": "https://www.sec.gov/Archives/edgar/data/1692063/000169206326000013/sndr-20251231.htm", "abgerufen": "2026-12-06" }
+  ]
+}

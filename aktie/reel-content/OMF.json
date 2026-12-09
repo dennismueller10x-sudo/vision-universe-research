@@ -1,0 +1,48 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "OMF",
+  "stand": "2026-12-06",
+  "hook": "Der Kreditgeber für Menschen, denen die *Bank* nichts leiht.",
+  "satz": "Ein US-Konsumentenkreditgeber: Er vergibt Ratenkredite, Autokredite und Kreditkarten an Kunden mit schwächerer Bonität, über 1.300 Filialen und online.",
+  "karte": "Ratenkredite für Nicht-Prime-Kunden",
+  "bausteine": [
+    { "icon": "wallet", "name": "Ratenkredite" },
+    { "icon": "car", "name": "Autokredite" },
+    { "icon": "card", "name": "Kreditkarten" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Zinsen", "icon": "pct", "anteil": 88, "text": "Zinsen auf Kredite und Kreditkarten: 5.455 Mio. $. Raten- und Autokredite brachten im Schnitt 22,6 % im Jahr." },
+      { "name": "Versicherungen", "icon": "shield", "anteil": 7, "text": "Freiwillige Kredit- und andere Versicherungen, die Kunden zum Kredit abschließen: 445 Mio. $." },
+      { "name": "Kapitalanlagen", "icon": "chart", "anteil": 2, "text": "Erträge aus Wertpapieren, vor allem aus dem Versicherungsgeschäft: 98 Mio. $." },
+      { "name": "Sonstiges", "icon": "dots", "anteil": 3, "text": "Unter anderem Gebühren rund um Kreditkarten und Gewinne aus verkauften Kreditpaketen." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent der Zinseinnahmen legte OneMain 2025 für Kreditausfälle zurück?",
+    "antwort": 37,
+    "einheit": "%",
+    "text": "Die Vorsorge für Kreditausfälle betrug 1.997 Mio. $, bei 5.455 Mio. $ Zinseinnahmen. Das sind rund 37 %."
+  },
+  "staerken": [
+    { "icon": "pin", "titel": "Großes Filialnetz", "kurz": "Über 1.300 Standorte in 44 Staaten.", "text": "Kunden können vor Ort mit Mitarbeitern sprechen oder alles online erledigen. Dazu kommen Autohändler als Vermittler." },
+    { "icon": "users", "titel": "Viele Kunden", "kurz": "Rund 3,8 Mio. Kundenkonten.", "text": "Ende 2025 standen 26,3 Mrd. $ an Krediten aus rund 3,8 Mio. Kundenkonten aus, nach 3,4 Mio. ein Jahr zuvor." },
+    { "icon": "card", "titel": "Neue Standbeine", "kurz": "Kreditkarten und Autokredite wachsen.", "text": "Die Zahl offener BrightWay-Kreditkarten stieg 2025 von rund 783.000 auf über 1,08 Mio. Die Autokredite wuchsen auf 2,5 Mrd. $." }
+  ],
+  "risiken": [
+    { "icon": "down", "titel": "Hohe Kreditausfälle", "kurz": "7,65 % netto abgeschrieben.", "text": "Die Kunden haben oft wenig Polster. 2025 wurden netto 7,65 % der durchschnittlichen Kredite abgeschrieben. In einer Rezession kann das steigen." },
+    { "icon": "scale", "titel": "Zinsobergrenzen", "kurz": "Gesetze könnten Zinsen deckeln.", "text": "Bund oder Staaten könnten die Zinsen, die Kreditgeber ohne Banklizenz verlangen dürfen, gesetzlich begrenzen. Das würde die Einnahmen senken." },
+    { "icon": "bank", "titel": "Abhängig vom Kapitalmarkt", "kurz": "Kredite sind mit Schulden finanziert.", "text": "OneMain nimmt kein Spargeld an und finanziert sich über Anleihen und Kreditverbriefungen. 2025 kostete das 1.272 Mio. $ Zinsen." }
+  ],
+  "quiz": {
+    "frage": "Welches Produkt macht den größten Teil der OneMain-Kredite aus?",
+    "optionen": ["Kreditkarten", "Ratenkredite", "Autokredite"],
+    "richtig": 1,
+    "text": "Ende 2025 waren 21,4 Mrd. $ Ratenkredite offen, dazu 2,5 Mrd. $ Autokredite und 0,9 Mrd. $ Kreditkarten."
+  },
+  "belege": [
+    { "titel": "OneMain Holdings: Form 10-K für das Geschäftsjahr 2025 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1584207/000158420726000008/omf-20251231.htm", "abgerufen": "2026-12-06" },
+    { "titel": "OneMain Holdings: Ergebnisse viertes Quartal 2025 (Pressemitteilung, SEC Form 8-K)", "url": "https://www.sec.gov/Archives/edgar/data/1584207/000158420726000004/exhibit991earningsreleaseo.htm", "abgerufen": "2026-12-06" }
+  ]
+}

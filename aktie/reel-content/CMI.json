@@ -1,0 +1,50 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "CMI",
+  "stand": "2026-12-06",
+  "hook": "Der Motorenbauer, der sein Geld immer öfter mit *Notstrom* verdient.",
+  "satz": "Cummins baut Diesel- und Gasmotoren, Bauteile und Stromaggregate für Lastwagen, Baumaschinen und Rechenzentren.",
+  "karte": "Motoren und Stromaggregate",
+  "bausteine": [
+    { "icon": "gear", "name": "Motoren" },
+    { "icon": "bolt", "name": "Stromerzeuger" },
+    { "icon": "truck", "name": "Service" }
+  ],
+  "segmente": {
+    "gj": 2025,
+    "einheit": "Mio. $",
+    "items": [
+      { "name": "Distribution", "icon": "store", "umsatz": 12386, "gewinn": 1808, "text": "Vertrieb, Ersatzteile und Wartung über das eigene Händlernetz. 12.386 Mio. $ Außenumsatz, 1.808 Mio. $ EBITDA." },
+      { "name": "Components", "icon": "box", "umsatz": 8643, "gewinn": 1398, "text": "Bauteile wie Achsen, Bremsen und Abgastechnik. 8.643 Mio. $ Außenumsatz, 1.398 Mio. $ EBITDA." },
+      { "name": "Engine", "icon": "gear", "umsatz": 8104, "gewinn": 1382, "text": "Motoren für Lastwagen, Busse und Baumaschinen. 8.104 Mio. $ Außenumsatz, 1.382 Mio. $ EBITDA." },
+      { "name": "Power Systems", "icon": "bolt", "umsatz": 4114, "gewinn": 1694, "text": "Große Motoren und Stromaggregate, etwa für Rechenzentren. 4.114 Mio. $ Außenumsatz, 1.694 Mio. $ EBITDA." },
+      { "name": "Accelera", "icon": "leaf", "umsatz": 423, "gewinn": -896, "text": "Batterien, Elektroantriebe und Wasserstofftechnik. 423 Mio. $ Außenumsatz, 896 Mio. $ EBITDA-Verlust." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Power Systems bringt 12 % vom Außenumsatz. Wie viel vom Konzern-EBITDA?",
+    "antwort": 31,
+    "einheit": "%",
+    "text": "1.694 von 5.385 Mio. $ EBITDA kamen 2025 aus der Sparte mit den Stromaggregaten."
+  },
+  "staerken": [
+    { "icon": "bolt", "titel": "Stromaggregate gefragt", "kurz": "Power Systems mit Rekordjahr.", "text": "Die Sparte Power Systems steigerte ihren Umsatz 2025 um 16 % auf 7,5 Mrd. $ (inklusive Lieferungen an andere Sparten) und erreichte eine EBITDA-Marge von 22,7 %." },
+    { "icon": "store", "titel": "Eigenes Servicenetz", "kurz": "Wartung bringt laufende Erlöse.", "text": "Die Sparte Distribution vertreibt und wartet die Produkte selbst. Sie erzielte 2025 einen Rekordumsatz von 12,4 Mrd. $, 9 % mehr als im Vorjahr." },
+    { "icon": "gear", "titel": "Mehrere Standbeine", "kurz": "Vier Sparten verdienen Geld.", "text": "Motoren, Bauteile, Vertrieb und Stromerzeugung lieferten 2025 jeweils mehr als 1,3 Mrd. $ EBITDA. Schwäche in einer Sparte kann eine andere ausgleichen." }
+  ],
+  "risiken": [
+    { "icon": "truck", "titel": "Schwankender Lkw-Markt", "kurz": "Weniger Lastwagen, weniger Motoren.", "text": "Der Umsatz der Motorensparte fiel 2025 um 7 %, der der Bauteilesparte um 10 %. Die Nachfrage nach Lastwagen in Nordamerika schwankt stark mit der Konjunktur." },
+    { "icon": "leaf", "titel": "Verluste bei neuer Technik", "kurz": "Accelera schreibt rote Zahlen.", "text": "Die Sparte für Batterien und Wasserstoff machte 2025 einen EBITDA-Verlust von 896 Mio. $, darin 458 Mio. $ Belastungen aus dem Elektrolyseur-Geschäft." },
+    { "icon": "scale", "titel": "Abgasregeln", "kurz": "Vorschriften bestimmen die Technik.", "text": "Motoren müssen in jedem Markt die geltenden Abgasvorschriften erfüllen. Ändern sich die Regeln, entstehen Entwicklungskosten, und Kunden verschieben Bestellungen." }
+  ],
+  "quiz": {
+    "frage": "Welche Sparte von Cummins hat die höchste EBITDA-Marge?",
+    "optionen": ["Engine", "Power Systems", "Accelera"],
+    "richtig": 1,
+    "text": "Power Systems kam 2025 auf 22,7 % EBITDA-Marge, die Motorensparte auf 12,7 %."
+  },
+  "belege": [
+    { "titel": "Cummins: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Mitteilung mit Sparten-Tabellen)", "url": "https://investor.cummins.com/news/detail/689/cummins-reports-strong-fourth-quarter-and-full-year-2025", "abgerufen": "2026-12-06" },
+    { "titel": "Business Wire: Cummins Reports Strong Fourth Quarter and Full Year 2025 Results", "url": "https://www.businesswire.com/news/home/20260205124135/en/Cummins-Reports-Strong-Fourth-Quarter-and-Full-Year-2025-Results-Records-Charges-Associated-with-Electrolyzer-Business-Strategic-Review", "abgerufen": "2026-12-06" }
+  ]
+}

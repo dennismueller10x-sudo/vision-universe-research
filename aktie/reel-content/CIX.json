@@ -1,0 +1,47 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "CIX",
+  "stand": "2026-12-06",
+  "hook": "Gut ein Viertel des Umsatzes kommt von der *US-Post*.",
+  "satz": "Ein kleiner US-Hersteller von Schlössern für Briefkästen, Möbel und Werkzeugschränke, der außerdem Teile für Sportboote baut.",
+  "karte": "Schlösser und Bootsteile",
+  "bausteine": [
+    { "icon": "lock", "name": "Schlösser" },
+    { "icon": "drop", "name": "Bootsteile" },
+    { "icon": "factory", "name": "Fertigung" }
+  ],
+  "segmente": {
+    "gj": 2025,
+    "einheit": "Mio. $",
+    "items": [
+      { "name": "Sicherheitsprodukte", "icon": "lock", "umsatz": 120.7, "gewinn": 22.5, "text": "Schlösser für Post, Möbel, Werkzeugschränke und Medizinwagen. 120,7 Mio. $ Umsatz, 22,5 Mio. $ operativer Gewinn." },
+      { "name": "Bootskomponenten", "icon": "drop", "umsatz": 37.6, "gewinn": 7.5, "text": "Wake-Systeme, Auspuffanlagen, Anzeigen und Gashebel für Sportboote. 37,6 Mio. $ Umsatz, 7,5 Mio. $ Gewinn." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent des Umsatzes kamen 2025 vom größten Kunden, der US-Post?",
+    "antwort": 26,
+    "einheit": "%",
+    "text": "26 % des Umsatzes kamen 2025 vom United States Postal Service. Die zehn größten Kunden brachten zusammen 52 %."
+  },
+  "staerken": [
+    { "icon": "shield", "titel": "Profitables Kerngeschäft", "kurz": "Schlösser tragen den Gewinn.", "text": "Die Sparte Sicherheitsprodukte erzielte 2025 rund 22,5 Mio. $ operativen Gewinn bei 120,7 Mio. $ Umsatz." },
+    { "icon": "star", "titel": "Nische bei Sportbooten", "kurz": "Teile für Wakeboard-Boote.", "text": "Die Bootsteile sind Präzisionsteile für Wakeboard- und Rennboote. Laut Bericht gibt es hier kaum ausländische Konkurrenz." },
+    { "icon": "users", "titel": "Großer Mutterkonzern", "kurz": "NL Industries hält rund 87 %.", "text": "CompX gehört mehrheitlich zu NL Industries und damit zur Contran-Gruppe. Das sorgt für eine stabile Eigentümerstruktur." }
+  ],
+  "risiken": [
+    { "icon": "users", "titel": "Abhängig von wenigen Kunden", "kurz": "Ein Kunde bringt 26 % Umsatz.", "text": "Die zehn größten Kunden stehen für 52 % des Umsatzes. Kunden bestellen ohne langfristige Verträge, die Mengen können also schwanken." },
+    { "icon": "factory", "titel": "Rohstoffkosten", "kurz": "Zink, Messing, Edelstahl, Alu.", "text": "Steigen Metallpreise oder Zölle auf importierte Rohstoffe, kann CompX das laut Bericht nicht immer über höhere Preise weitergeben." },
+    { "icon": "drop", "titel": "Schwankender Bootsmarkt", "kurz": "Freizeitboote sind Luxusgüter.", "text": "Der Bootsumsatz fiel 2024 von 40,1 auf 30,7 Mio. $ und stieg 2025 wieder auf 37,6 Mio. $. Die Nachfrage schwankt deutlich." }
+  ],
+  "quiz": {
+    "frage": "Wofür baut CompX neben Schlössern Teile?",
+    "optionen": ["Flugzeuge", "Sportboote", "Elektroautos"],
+    "richtig": 1,
+    "text": "Die zweite Sparte baut Wake-Systeme, Auspuffanlagen und Anzeigen für Wakeboard- und Rennboote."
+  },
+  "belege": [
+    { "titel": "CompX International: Jahresbericht 2025 (Form 10-K, Sparten, Kunden, Risiken)", "url": "https://www.sec.gov/Archives/edgar/data/1049606/000110465926023463/cix-20251231x10k.htm", "abgerufen": "2026-12-06" },
+    { "titel": "CompX Reports Fourth Quarter 2025 Results (GlobeNewswire)", "url": "https://www.globenewswire.com/news-release/2026/03/04/3249738/0/en/COMPX-REPORTS-FOURTH-QUARTER-2025-RESULTS.html", "abgerufen": "2026-12-06" }
+  ]
+}

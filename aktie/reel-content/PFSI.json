@@ -1,0 +1,41 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "PFSI",
+  "stand": "2026-12-06",
+  "hook": "Hier laufen die Raten von *2,8 Millionen* US-Hauskrediten ein.",
+  "satz": "PennyMac vergibt und kauft Hypotheken für US-Hauskäufer, verkauft sie gebündelt weiter und betreut danach die Rückzahlung.",
+  "karte": "Hypotheken-Spezialist ohne Bank",
+  "bausteine": [
+    { "icon": "home", "name": "Kreditvergabe" },
+    { "icon": "loop", "name": "Betreuung" },
+    { "icon": "bank", "name": "Fonds" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Kreditvergabe", "icon": "home", "anteil": 62, "text": "Gewinne aus dem Weiterverkauf neuer Hypotheken und Gebühren: 1.260 Mio. $, 370 Mio. $ vor Steuern." },
+      { "name": "Kreditbetreuung", "icon": "loop", "anteil": 36, "text": "Gebühren dafür, Raten einzuziehen und Kredite zu verwalten: 737 Mio. $, 325 Mio. $ vor Steuern." },
+      { "name": "Sonstiges", "icon": "dots", "anteil": 2, "text": "Vor allem Gebühren für die Verwaltung des Hypothekenfonds PMT: 49 Mio. $." }
+    ]
+  },
+  "staerken": [
+    { "icon": "loop", "titel": "Zwei Standbeine", "kurz": "Beide Sparten mit Gewinn.", "text": "2025 verdiente die Kreditvergabe 370 Mio. $ und die Kreditbetreuung 325 Mio. $ vor Steuern. Steigen die Zinsen, entwickeln sich die beiden Teile oft unterschiedlich." },
+    { "icon": "users", "titel": "Großer Kundenstamm", "kurz": "2,8 Mio. betreute Kredite.", "text": "Wer seinen Kredit bei PennyMac abbezahlt, ist ein möglicher Kunde für die nächste Finanzierung. Diesen Bestand nutzt die Firma für ihr Direktgeschäft." },
+    { "icon": "store", "titel": "Viele Vertriebswege", "kurz": "152,4 Mrd. $ neue Kredite 2025.", "text": "PennyMac kauft Kredite von anderen Kreditgebern, arbeitet mit Maklern und vergibt Kredite direkt. 2025 kamen so 152,4 Mrd. $ Kreditvolumen zusammen." }
+  ],
+  "risiken": [
+    { "icon": "pct", "titel": "Zinsen", "kurz": "Zinsen steuern Neugeschäft und Bestand.", "text": "Steigende Zinsen bremsen Neukredite und Umschuldungen. Sinkende Zinsen lassen den Wert der Betreuungsrechte fallen, weil mehr Kredite früh abgelöst werden." },
+    { "icon": "bank", "titel": "Abhängig von Staatsstellen", "kurz": "Fannie Mae, Freddie Mac, Ginnie Mae.", "text": "PennyMac verkauft die Kredite vor allem über staatsnahe Stellen weiter. Ändern diese ihre Regeln oder Preise, trifft das das ganze Geschäftsmodell." },
+    { "icon": "scale", "titel": "Strenge Aufsicht", "kurz": "Lizenzen in jedem Bundesstaat.", "text": "Kreditvergabe und Kreditbetreuung sind auf Bundes- und Landesebene reguliert. Neue Vorschriften oder Verstöße können Kosten und Strafen auslösen." }
+  ],
+  "quiz": {
+    "frage": "Wie viele Hauskredite betreute PennyMac Ende 2025?",
+    "optionen": ["28.000", "280.000", "2,8 Millionen"],
+    "richtig": 2,
+    "text": "Ende 2025 waren es 2,8 Millionen Kredite. Die Betreuungsrechte allein deckten Kredite über 462 Mrd. $ ab."
+  },
+  "belege": [
+    { "titel": "PennyMac Financial Services: Jahresbericht 2025 (Form 10-K, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1745916/000110465926018142/pfsi-20251231x10k.htm", "abgerufen": "2026-12-06" },
+    { "titel": "PennyMac Financial Services: Ergebnisse viertes Quartal 2025 (Pressemitteilung, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1745916/000110465926008004/tm264391d1_ex99-1.htm", "abgerufen": "2026-12-06" }
+  ]
+}

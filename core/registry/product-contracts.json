@@ -36,7 +36,8 @@
         "scripts/research/europe-gap-aware/pilot.mjs",
         "scripts/research/holdout/holdout.test.cjs",
         "scripts/research/holdout/ledger.mjs",
-        "scripts/research/holdout/protocol-pin.cjs"
+        "scripts/research/holdout/protocol-pin.cjs",
+        "scripts/quality/transient-5xx.mjs"
       ],
       "ci": "ci.yml",
       "contractTests": ["scripts/supertrader/tests/*.test.mjs"],
@@ -224,6 +225,7 @@
         "vercel.json",
         "vorsorge/engines/series-codec.js",
         "vu2/index.html",
+        "worker/tests/extended-quote.test.mjs",
         "worker/tests/vu-live.test.mjs",
         "workers/vu-ask/tests/vu-ask.test.mjs"
       ],

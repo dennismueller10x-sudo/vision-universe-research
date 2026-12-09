@@ -1,0 +1,48 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "GLP",
+  "stand": "2026-12-06",
+  "hook": "18,6 Mrd. $ Umsatz, doch das Geld kommt von der *Tankstelle*.",
+  "satz": "Ein Kraftstoffhändler aus dem Nordosten der USA mit Tanklagern, Großhandel und rund 1.700 belieferten oder betriebenen Tankstellen.",
+  "karte": "Sprithändler mit Tankstellennetz",
+  "bausteine": [
+    { "icon": "drop", "name": "Großhandel" },
+    { "icon": "car", "name": "Tankstellen" },
+    { "icon": "building", "name": "Tanklager" }
+  ],
+  "segmente": {
+    "gj": 2025,
+    "einheit": "Mio. $",
+    "items": [
+      { "name": "Großhandel", "icon": "drop", "umsatz": 12659, "gewinn": 322, "text": "Benzin, Diesel, Heizöl und Biokraftstoffe an Händler. 12,7 Mrd. $ Umsatz, 322 Mio. $ Produktmarge." },
+      { "name": "Tankstellen (GDSO)", "icon": "car", "umsatz": 4784, "gewinn": 846, "text": "Sprit an Tankstellen plus Shop und Imbiss. 4,8 Mrd. $ Umsatz, 846 Mio. $ Produktmarge." },
+      { "name": "Gewerbekunden", "icon": "factory", "umsatz": 1119, "gewinn": 26, "text": "Kraftstoff für Firmen, Behörden und Schiffe. 1,1 Mrd. $ Umsatz, 26 Mio. $ Produktmarge." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Die Tankstellen-Sparte bringt rund 26 % vom Umsatz. Wie viel von der Produktmarge?",
+    "antwort": 71,
+    "einheit": "%",
+    "text": "846 von 1.194 Mio. $ Produktmarge kamen 2025 aus Tankstellen und Shops, also rund 71 %."
+  },
+  "staerken": [
+    { "icon": "building", "titel": "Eigene Tanklager", "kurz": "54 Terminals für flüssige Energie.", "text": "Global Partners betreibt oder nutzt fest 54 Tanklager. Damit kann die Firma Kraftstoff selbst lagern und weiterverteilen." },
+    { "icon": "car", "titel": "Großes Tankstellennetz", "kurz": "Rund 1.700 Standorte.", "text": "Die Firma besitzt, betreibt oder beliefert rund 1.700 Tankstellen. Das sorgt für einen stetigen Absatz neben dem schwankenden Großhandel." },
+    { "icon": "store", "titel": "Shops neben der Zapfsäule", "kurz": "272 Mio. $ Marge aus dem Ladengeschäft.", "text": "Shop, Imbiss und Mieten an den Tankstellen brachten 2025 rund 272 Mio. $ Produktmarge, weitgehend unabhängig vom Spritpreis." }
+  ],
+  "risiken": [
+    { "icon": "pct", "titel": "Hauchdünne Marge", "kurz": "Viel Umsatz, wenig Ergebnis.", "text": "Von 18,6 Mrd. $ Umsatz blieben 2025 rund 98 Mio. $ Gewinn. Schon kleine Preisbewegungen können das Ergebnis deutlich verändern." },
+    { "icon": "down", "titel": "Schwankende Großhandelsmärkte", "kurz": "Das vierte Quartal war schwächer.", "text": "Die Großhandels-Marge fiel im vierten Quartal 2025 auf 58,3 Mio. $ nach 79,8 Mio. $, wegen ungünstigerer Marktbedingungen für Benzin und Diesel." },
+    { "icon": "leaf", "titel": "Abschied vom Verbrenner", "kurz": "Weniger Sprit pro Auto.", "text": "Sparsamere Autos und Elektroautos können die verkaufte Menge an Benzin und Diesel auf Dauer verringern." }
+  ],
+  "quiz": {
+    "frage": "Welche Sparte bringt den meisten Umsatz?",
+    "optionen": ["Tankstellen", "Großhandel", "Gewerbekunden"],
+    "richtig": 1,
+    "text": "Der Großhandel bringt rund 68 % des Umsatzes. Die meiste Marge verdienen aber die Tankstellen."
+  },
+  "belege": [
+    { "titel": "Global Partners: Jahresbericht 2025 (Form 10-K, Sparten und Produktmarge)", "url": "https://www.sec.gov/Archives/edgar/data/1323468/000110465926021381/glp-20251231x10k.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Global Partners: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung, Form 8-K)", "url": "https://www.sec.gov/Archives/edgar/data/1323468/000110465926021027/tm267339d1_ex99-1.htm", "abgerufen": "2026-12-06" }
+  ]
+}

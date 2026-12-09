@@ -1,0 +1,47 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "QUIK",
+  "stand": "2026-12-06",
+  "hook": "Dieser Chipentwickler verdient mehr mit *Bauplänen* als mit Chips.",
+  "satz": "QuickLogic entwickelt programmierbare Chip-Bausteine (eFPGA), lizenziert sie an Chipfirmen und verkauft dazu eigene FPGA-Chips.",
+  "karte": "Baupläne für flexible Chips",
+  "bausteine": [
+    { "icon": "key", "name": "Lizenzen" },
+    { "icon": "gear", "name": "Entwicklung" },
+    { "icon": "chip", "name": "FPGA-Chips" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "eFPGA-Technik & Dienste", "icon": "key", "anteil": 69, "text": "Vor allem Ingenieurleistungen, die eFPGA-Technik in Kundenchips einbauen, dazu Lizenzen." },
+      { "name": "Neuere Chips", "icon": "chip", "anteil": 7, "text": "Eigene FPGA-Chips aus Fertigungen mit 180 Nanometer oder feiner." },
+      { "name": "Ältere Chips", "icon": "box", "anteil": 24, "text": "Chips aus älteren, gröberen Fertigungsverfahren für langjährige Kunden." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent vom Umsatz brachte 2025 ein einziger Kunde?",
+    "antwort": 44,
+    "einheit": "%",
+    "text": "Ein Kunde stand 2025 für rund 44 % des Umsatzes von 13,8 Mio. $, ein zweiter für 11 %."
+  },
+  "staerken": [
+    { "icon": "chip", "titel": "Technik auch für Intel 18A", "kurz": "Für alte und modernste Fertigung.", "text": "Die eFPGA-Technik gibt es für viele Fertigungsverfahren, darunter Intels modernes 18A und Strukturen von 12 bis 350 Nanometer." },
+    { "icon": "shield", "titel": "Kunden aus der Verteidigung", "kurz": "US-Staat und Rüstungszulieferer.", "text": "QuickLogic arbeitet an Aufträgen des US-Verteidigungsministeriums und für Rüstungszulieferer, die flexible Chips brauchen." },
+    { "icon": "factory", "titel": "Ohne eigene Fabrik", "kurz": "Fertigung bei GlobalFoundries und TSMC.", "text": "QuickLogic lässt seine Chips vor allem bei GlobalFoundries und TSMC fertigen und braucht so keine teuren eigenen Werke." }
+  ],
+  "risiken": [
+    { "icon": "down", "titel": "Umsatz gesunken", "kurz": "Minus 30 % im Jahr 2025.", "text": "Der Umsatz fiel 2025 um rund 30 % auf 13,8 Mio. $, vor allem weil weniger eFPGA-Projekte abgerechnet wurden." },
+    { "icon": "users", "titel": "Wenige große Kunden", "kurz": "Zwei Kunden: 55 % vom Umsatz.", "text": "Zwei Kunden brachten 2025 zusammen 55 % des Umsatzes. Fällt einer weg, fehlt ein großer Teil der Einnahmen." },
+    { "icon": "pct", "titel": "Verluste", "kurz": "Im Jahr 2025 klar im Minus.", "text": "2025 stand ein Verlust aus fortgeführten Geschäften von 12,3 Mio. $ bei 13,8 Mio. $ Umsatz." }
+  ],
+  "quiz": {
+    "frage": "Womit verdiente QuickLogic 2025 das meiste Geld?",
+    "optionen": ["Eigene Chips", "eFPGA-Technik", "Software-Abos"],
+    "richtig": 1,
+    "text": "Die eFPGA-Technik samt Ingenieurleistungen brachte 9,5 Mio. $, rund 69 % vom Umsatz."
+  },
+  "belege": [
+    { "titel": "QuickLogic: Jahresbericht 2025 (Form 10-K, Umsatzarten und Kunden)", "url": "https://www.sec.gov/Archives/edgar/data/882508/000143774926010089/quicklo20251208_10k.htm", "abgerufen": "2026-12-06" },
+    { "titel": "SEC EDGAR: QuickLogic, Jahresberichte (Form 10-K)", "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=QUIK&type=10-K", "abgerufen": "2026-12-06" }
+  ]
+}

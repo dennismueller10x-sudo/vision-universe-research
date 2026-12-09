@@ -1,0 +1,48 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "HFBL",
+  "stand": "2026-12-07",
+  "hook": "Eine Bank, die 1924 als *Bausparverein* in Shreveport begann.",
+  "satz": "Home Federal Bancorp ist die Mutter der Home Federal Bank, einer kleinen Regionalbank, die in Nord-Louisiana Einlagen sammelt und Kredite vergibt.",
+  "karte": "Regionalbank in Louisiana",
+  "bausteine": [
+    { "icon": "wallet", "name": "Einlagen" },
+    { "icon": "home", "name": "Kredite" },
+    { "icon": "bank", "name": "Filialen" }
+  ],
+  "geldquellen": {
+    "gj": 2026,
+    "items": [
+      { "name": "Zinsen aus Krediten", "icon": "home", "anteil": 84, "text": "29,5 Mio. $ von 35,2 Mio. $ gesamten Erträgen im Geschäftsjahr bis Juni 2026." },
+      { "name": "Zinsen aus Wertpapieren", "icon": "chart", "anteil": 7, "text": "2,3 Mio. $, vor allem aus hypothekenbesicherten Anleihen." },
+      { "name": "Sonstige Zinsen", "icon": "pct", "anteil": 2, "text": "0,7 Mio. $ aus Guthaben bei anderen Banken." },
+      { "name": "Gebühren und Verkäufe", "icon": "card", "anteil": 8, "text": "2,7 Mio. $, unter anderem Kontogebühren und Gewinne aus verkauften Hauskrediten." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent der Kredite sind klassische Hauskredite für Ein- bis Vierfamilienhäuser?",
+    "antwort": 34,
+    "einheit": "%",
+    "text": "164,2 von 480,5 Mio. $ Krediten (34 %). Fast 88 % aller Kredite sind durch Immobilien gesichert."
+  },
+  "staerken": [
+    { "icon": "up", "titel": "Mehr Gewinn", "kurz": "6,2 statt 3,9 Mio. $.", "text": "Der Zinsüberschuss stieg im Geschäftsjahr 2026 um 3,1 auf 21,8 Mio. $: höhere Kreditzinsen, billigere Einlagen. Der Gewinn wuchs auf 6,2 Mio. $." },
+    { "icon": "shield", "titel": "Wenig faule Kredite", "kurz": "0,57 % der Bilanz.", "text": "Notleidende Vermögenswerte lagen Ende Juni 2026 bei 3,6 Mio. $ oder 0,57 % der Bilanzsumme von 643,3 Mio. $." },
+    { "icon": "users", "titel": "Nah am Kunden", "kurz": "Entscheidungen vor Ort.", "text": "Die Bank setzt auf örtliche Kreditentscheidungen und verkauft in ihren Filialen mehrere Produkte an dieselben Kunden." }
+  ],
+  "risiken": [
+    { "icon": "pin", "titel": "Eine Region", "kurz": "Alles rund um Shreveport.", "text": "Hauptsitz und Filialen liegen in drei Bezirken Nord-Louisianas. Schwächelt die Wirtschaft dort, etwa Gesundheit, Kasinos oder Energie, trifft das die Bank direkt." },
+    { "icon": "pct", "titel": "Zinsänderungen", "kurz": "Marge hängt am Zinsniveau.", "text": "Der Gewinn hängt vom Abstand zwischen Kredit- und Einlagenzinsen ab. Steigen die Einlagenzinsen schneller, schrumpft die Marge." },
+    { "icon": "building", "titel": "Immobilienlastig", "kurz": "Fast 88 % Immobilienkredite.", "text": "Sinkende Immobilienpreise in der Region würden die Sicherheiten hinter dem Großteil der Kredite schwächen." }
+  ],
+  "quiz": {
+    "frage": "Womit verdient Home Federal Bank den größten Teil ihres Geldes?",
+    "optionen": ["Kontogebühren", "Zinsen aus Krediten", "Vermögensverwaltung"],
+    "richtig": 1,
+    "text": "Rund 84 % aller Erträge sind Zinsen aus Krediten, vor allem für Häuser und Gewerbeimmobilien."
+  },
+  "belege": [
+    { "titel": "Home Federal Bancorp, Inc. of Louisiana: Jahresbericht Form 10-K für das Geschäftsjahr bis 30.06.2026 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1500375/000114036126037680/ef20074914_10k.htm", "abgerufen": "2026-12-07" },
+    { "titel": "Home Federal Bancorp: Einreichung Form 10-K 2026, Dokumentenübersicht (SEC EDGAR)", "url": "https://www.sec.gov/Archives/edgar/data/1500375/000114036126037680/", "abgerufen": "2026-12-07" }
+  ]
+}

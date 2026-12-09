@@ -34,6 +34,7 @@
     { id: 'hedgefonds', name: 'Hedgefonds', href: '/hedgefonds/', text: 'Was Investoren halten' },
     { id: 'elliott', name: 'Elliott', href: '/elliott/', text: 'Wellenstruktur' },
     { id: 'screener', name: 'Screener', href: '/screener/', text: 'Eigene Filter' },
+    { id: 'reports', name: 'Reports', href: '/reports/', text: 'Eigene Listen als PDF' },
     { id: 'vorsorge', name: 'Vorsorge', href: '/vorsorge/#/', text: 'Sparplan und Rente' },
     { id: 'atlas', name: 'Vision Universe KI', href: '/ask/', text: 'Frag in deinen Worten' }
   ];

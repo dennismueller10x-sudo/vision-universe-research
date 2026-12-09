@@ -15,6 +15,7 @@ import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
 import { createRequire } from 'node:module';
+import { szeneMitWiederholung, wiederholungNach } from '../quality/transient-5xx.mjs';
 
 const args = Object.fromEntries(process.argv.slice(2).map((a) => { const [k, v] = a.replace(/^--/, '').split('='); return [k, v ?? true]; }));
 const SITE = path.resolve(args.site || '.');
@@ -169,6 +170,9 @@ async function main() {
       const PRODUCT = '.st-r-intro, .st-x-lt, .st-k-funnel, .st-hero';
       const pass = process.env.RESEARCH_ACCESS_PASSWORD || '';
       const p = await ctx.newPage();
+      // Antworten der Login-Seite mit Status und Pfad (Befund 07.12.2026: drei Login-Fehlschläge ohne Status im Protokoll).
+      const loginAntworten = [];
+      p.on('response', (r) => { try { const u = new URL(r.url()); if (r.status() >= 400 && u.origin === new URL(base).origin && !/favicon/.test(u.pathname)) loginAntworten.push(r.status() + ' ' + u.pathname); } catch { /* keine Adresse */ } });
       await p.goto(base + '/supertrader/', { waitUntil: 'domcontentloaded' });
       await p.locator('#research-access-gate').waitFor({ timeout: 30000 });
       await p.waitForTimeout(1500);
@@ -186,11 +190,24 @@ async function main() {
       else {
         await p.locator('#research-password').fill(pass);
         await p.locator('#research-access-form button').click();
-        try { await p.locator(PRODUCT).first().waitFor({ timeout: 60000 }); } catch { failures.push(`${vpName} Login ueber die Zugangsmaske fehlgeschlagen`); }
+        // Nach dem Formular liegt der Schluessel im Speicher; die Maske laedt den Inhalt per fetch. Scheitert das an 502/503/504,
+        // wird die Seite hoechstens zweimal neu geladen (5 s, 15 s). Ohne solchen 5xx bleibt der Login sofort rot, immer mit Status und Pfad.
+        const a0 = loginAntworten.length;
+        const lauf = await szeneMitWiederholung({
+          lauf: () => p.locator(PRODUCT).first().waitFor({ timeout: 60000 }),
+          fuenfxx: () => loginAntworten.slice(a0),
+          neuLaden: () => p.reload({ waitUntil: 'domcontentloaded' }).catch(() => null),
+        });
+        const gesehen = loginAntworten.slice(a0);
+        if (lauf.fehler) failures.push(`${vpName} Login ueber die Zugangsmaske fehlgeschlagen (Antworten: ${gesehen.length ? gesehen.join(', ') : 'keine ab 400'}${lauf.wiederholt ? `; ${lauf.wiederholt}x neu geladen` : ''}; ${String(lauf.fehler.message).split('\n')[0].slice(0, 120)})`);
+        else if (lauf.wiederholt) console.log(`  ${vpName} Login: vorübergehend ${gesehen.join(', ')}, nach ${lauf.wiederholt}x Neuladen ok`);
       }
       await p.close();
     }
     for (const [name, url, selector, theme, techSym] of routes) {
+      // Vorübergehende 5xx vom Rand (scripts/quality/transient-5xx.mjs, Steuerung 07.12.2026): Zeigt ein Aufruf http 502/503/504,
+      // wird er höchstens zweimal neu geprüft (nach 5 s und 15 s). Ohne solchen 5xx bleibt jeder Befund sofort rot.
+      for (let versuch = 0; ; versuch++) {
       const page = await ctx.newPage();
       if (theme) await page.addInitScript((t) => { try { localStorage.setItem('vu-discover-theme-v1', t); } catch (e) { /* ohne Speicher Hell */ } }, theme);
       const techRequests = [];
@@ -354,9 +371,20 @@ async function main() {
       const shot = path.join(OUT, `${vpName}-${name}.png`);
       if (/^tech-/.test(name)) { const n = page.locator('#st-technical'); if (await n.count()) await n.scrollIntoViewIfNeeded(); }
       await page.screenshot({ path: shot, fullPage: name === 'home' || name === 'lens' || /^sf-|^tech-/.test(name) });
-      report.push({ viewport: vpName, route: url, ms: Date.now() - t0, errors });
-      if (errors.length) failures.push(`${vpName} ${url}: ${errors.join(' | ')}`);
+      const httpCodes = errors.map((e) => (/^http (\d{3}): /.exec(e) || [])[1]).filter(Boolean);
+      const warte = wiederholungNach(httpCodes, versuch);
+      if (warte !== null) {
+        console.log(`  vorübergehend ${vpName} ${url}: ${errors.filter((e) => /^http \d{3}: /.test(e)).map((e) => e.replace(/^http (\d+): (https?:\/\/[^/]+)?/, '$1 ')).join(', ')}; neue Prüfung in ${warte / 1000} s`);
+        await page.close();
+        await new Promise((r) => setTimeout(r, warte));
+        continue;
+      }
+      report.push({ viewport: vpName, route: url, ms: Date.now() - t0, errors, ...(versuch ? { wiederholt: versuch } : {}) });
+      if (errors.length) failures.push(`${vpName} ${url}: ${errors.join(' | ')}${versuch ? ` (nach ${versuch} Wiederholung${versuch > 1 ? 'en' : ''})` : ''}`);
+      else if (versuch) console.log(`  ${vpName} ${url}: nach ${versuch} Wiederholung${versuch > 1 ? 'en' : ''} ok`);
       await page.close();
+      break;
+      }
     }
     await ctx.close();
   }

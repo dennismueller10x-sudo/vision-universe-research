@@ -1,0 +1,58 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "TX",
+  "stand": "2026-12-07",
+  "hook": "Ein Stahlkonzern aus Lateinamerika, der sein *Eisenerz* selbst abbaut.",
+  "satz": "Ternium walzt Flachstahl für Autos, Hausgeräte und Bau in Mexiko, Brasilien und Argentinien und fördert Eisenerz in eigenen Minen.",
+  "karte": "Flachstahl für Lateinamerika",
+  "bausteine": [
+    { "icon": "factory", "name": "Stahlwerke" },
+    { "icon": "gem", "name": "Eisenerz" },
+    { "icon": "car", "name": "Autoindustrie" }
+  ],
+  "segmente": {
+    "gj": 2025,
+    "einheit": "Mrd. $",
+    "items": [
+      { "name": "Stahl", "icon": "factory", "umsatz": 15.04, "gewinn": 0.97, "text": "Flachstahl, Bleche und Profile. 15,04 Mrd. $ Umsatz, 968 Mio. $ operativer Gewinn (Sicht der Konzernführung)." },
+      { "name": "Bergbau", "icon": "gem", "umsatz": 1.14, "gewinn": -0.14, "text": "Eisenerzminen in Mexiko und Brasilien. 1,14 Mrd. $ Umsatz, die Hälfte an die eigenen Werke; 141 Mio. $ Verlust." }
+    ]
+  },
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Stahl Mexiko", "icon": "pin", "anteil": 46, "text": "Größter Markt: 7,43 Mio. Tonnen Stahl für 7,12 Mrd. $." },
+      { "name": "Stahl Brasilien", "icon": "pin", "anteil": 24, "text": "Über Usiminas, Brasiliens größten Flachstahlhersteller: 3,70 Mrd. $." },
+      { "name": "Stahl Südregion", "icon": "pin", "anteil": 15, "text": "Vor allem Argentinien: 2,33 Mrd. $." },
+      { "name": "Stahl andere Märkte", "icon": "globe", "anteil": 10, "text": "Stahlverkäufe in allen übrigen Ländern: 1,59 Mrd. $." },
+      { "name": "Eisenerz an Dritte", "icon": "gem", "anteil": 4, "text": "Erz, das nicht in die eigenen Werke geht: 568 Mio. $." },
+      { "name": "Andere Stahlprodukte", "icon": "dots", "anteil": 2, "text": "Weitere Erzeugnisse der Stahlsparte: 306 Mio. $." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent des Ternium-Umsatzes kommen aus Mexiko?",
+    "antwort": 46,
+    "einheit": "%",
+    "text": "7,12 von 15,61 Mrd. $ Umsatz kamen 2025 aus Stahlverkäufen in Mexiko, rund 46 %."
+  },
+  "staerken": [
+    { "icon": "gem", "titel": "Eigene Erzminen", "kurz": "Rohstoff teils aus eigener Hand.", "text": "Ternium baut Eisenerz in Mexiko und Brasilien ab. 2025 gingen 570 Mio. $ Erz direkt an die eigenen Stahlwerke." },
+    { "icon": "factory", "titel": "Großer Ausbau in Mexiko", "kurz": "Neues Werk in Pesquería.", "text": "Im Industriezentrum Pesquería baut Ternium ein neues Stahlwerk. Laut Bericht ist es das größte Ausbauprogramm der Firmengeschichte." },
+    { "icon": "globe", "titel": "Breite Präsenz", "kurz": "Werke in mehreren Ländern.", "text": "Ternium ist in Mexiko, Brasilien und Argentinien stark vertreten und verkaufte 2025 gut 15 Mio. Tonnen Stahl." }
+  ],
+  "risiken": [
+    { "icon": "down", "titel": "Fallende Stahlpreise", "kurz": "Umsatz je Tonne 10 % tiefer.", "text": "2025 sank der Erlös je Tonne Stahl um 10 %. Der operative Gewinn fiel von 1,26 auf 0,71 Mrd. $." },
+    { "icon": "scale", "titel": "Zölle und Handelsstreit", "kurz": "USA erhöhten Stahlzoll auf 50 %.", "text": "Die USA hoben 2025 ihre Zölle auf Stahl und Stahlprodukte auf 50 % an. Das trifft Lieferketten zwischen Mexiko und den USA." },
+    { "icon": "users", "titel": "Weltweite Überkapazität", "kurz": "Billigimporte drücken Preise.", "text": "Ternium nennt überschüssige Stahlkapazitäten und unfaire Importe als Risiko für Absatz und Margen in seinen Märkten." }
+  ],
+  "quiz": {
+    "frage": "Welche Ternium-Sparte machte 2025 operativ Verlust?",
+    "optionen": ["Stahl", "Bergbau", "Keine"],
+    "richtig": 1,
+    "text": "Der Bergbau schrieb 141 Mio. $ Verlust, die Stahlsparte 968 Mio. $ operativen Gewinn."
+  },
+  "belege": [
+    { "titel": "Ternium: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Form 6-K, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1342874/000134287426000004/prternium4q2025.htm", "abgerufen": "2026-12-07" },
+    { "titel": "Ternium S.A.: Jahresbericht Form 20-F für 2025 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1342874/000134287426000020/tx-20251231.htm", "abgerufen": "2026-12-07" }
+  ]
+}

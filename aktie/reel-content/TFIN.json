@@ -1,0 +1,48 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "TFIN",
+  "stand": "2026-12-06",
+  "hook": "Eine Bank, die vor allem von *Lastwagen* lebt.",
+  "satz": "Triumph Financial ist eine Bank aus Dallas, die Speditionen Rechnungen abkauft und Zahlungen zwischen Frachtvermittlern und Fuhrunternehmen abwickelt.",
+  "karte": "Bank für die Lkw-Branche",
+  "bausteine": [
+    { "icon": "bank", "name": "Bank" },
+    { "icon": "truck", "name": "Factoring" },
+    { "icon": "card", "name": "Zahlungen" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Banking", "icon": "bank", "anteil": 57, "text": "Klassisches Bankgeschäft mit Krediten und Filialen. Vorsteuergewinn 2025: 106,6 Mio. $." },
+      { "name": "Factoring", "icon": "truck", "anteil": 31, "text": "Ankauf von Frachtrechnungen, damit Fuhrunternehmen sofort Geld haben. Vorsteuergewinn: 48,6 Mio. $." },
+      { "name": "Payments", "icon": "card", "anteil": 11, "text": "Zahlungsnetz zwischen Frachtvermittlern und Fuhrunternehmen. 2025 knapp im Verlust (2,8 Mio. $)." },
+      { "name": "Intelligence", "icon": "chart", "anteil": 1, "text": "Daten und Preisinformationen für den Frachtmarkt, seit Ende 2024. Verlust 2025: 14,5 Mio. $." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Welcher Anteil vom Segment-Umsatz kommt aus dem Ankauf von Frachtrechnungen?",
+    "antwort": 31,
+    "einheit": "%",
+    "text": "Das Factoring brachte 2025 31 % des Segment-Umsatzes. Dafür kaufte Triumph Rechnungen über 11,7 Mrd. $."
+  },
+  "staerken": [
+    { "icon": "truck", "titel": "Spezialist für Fracht", "kurz": "Rechnungen über 11,7 Mrd. $ gekauft.", "text": "2025 kaufte das Factoring Rechnungen im Wert von 11,699 Mrd. $ an, nach 10,370 Mrd. $ im Vorjahr. Kunden sind vom Ein-Lkw-Betrieb bis zur großen Flotte." },
+    { "icon": "loop", "titel": "Zahlungsnetz der Branche", "kurz": "33,6 Mio. Rechnungen bearbeitet.", "text": "Das Zahlungsnetz bearbeitete 2025 33,6 Mio. Rechnungen und zahlte 40,5 Mrd. $ an Fuhrunternehmen aus, nach 27,8 Mrd. $ im Vorjahr." },
+    { "icon": "bank", "titel": "Eigene Bank", "kurz": "Einlagen finanzieren das Geschäft.", "text": "Über die Tochter TBK Bank hat Triumph Kundeneinlagen und Filialen, unter anderem in Iowa, Illinois und Colorado." }
+  ],
+  "risiken": [
+    { "icon": "down", "titel": "Abhängig vom Frachtmarkt", "kurz": "Schwache Frachtpreise drücken Umsatz.", "text": "Factoring und Zahlungen hängen stark an den Frachtpreisen. Sinken sie, werden die angekauften Rechnungen kleiner und die Erträge fallen." },
+    { "icon": "users", "titel": "Starke Konkurrenz", "kurz": "Viele Anbieter von Fracht-Technik.", "text": "Der Markt für Zahlungs- und Datensoftware im Lkw-Verkehr ändert sich schnell. Wettbewerber können eigene, passgenaue Angebote entwickeln." },
+    { "icon": "pct", "titel": "Hohe Kosten", "kurz": "Wenig Gewinn übrig im Jahr 2025.", "text": "Den Segment-Gewinnen standen hohe Konzernkosten gegenüber. Vor Steuern blieben 2025 nur rund 33 Mio. $ übrig." }
+  ],
+  "quiz": {
+    "frage": "Wie viel zahlte das Zahlungsnetz 2025 an Fuhrunternehmen aus?",
+    "optionen": ["4 Mrd. $", "40,5 Mrd. $", "405 Mrd. $"],
+    "richtig": 1,
+    "text": "Triumph wickelte 2025 Zahlungen über 40,5 Mrd. $ an Fuhrunternehmen ab, für 33,6 Mio. Rechnungen."
+  },
+  "belege": [
+    { "titel": "Triumph Financial: Jahresbericht 2025 (Form 10-K, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1539638/000153963826000007/tfin-20251231.htm", "abgerufen": "2026-12-06" },
+    { "titel": "SEC EDGAR: Berichte von Triumph Financial", "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001539638&type=10-K", "abgerufen": "2026-12-06" }
+  ]
+}

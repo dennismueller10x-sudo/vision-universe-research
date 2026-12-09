@@ -84,8 +84,8 @@ async function premiumMobileAudit(page,key){
     („Weiter ansehen“ nur mit angesehenen Aktien, davor), dann wie im Prototyp „Wie steht die Börse?“ und „Alle N Reihen“. Die uebrigen Reihen
     der Startseite folgen danach in der Reihenfolge von Reihen.homePlan. Nur Weiss, Schwarz, Neongruen und Graustufen (kein Rot, kein Gruen). */
  await page.waitForFunction(()=>document.querySelector('.dr-sec--top10 .dr-poster'),null,{timeout:15000}).catch(()=>{});
- const top=await page.evaluate(()=>Array.from(document.querySelectorAll('.v2-journey > :not(h1)')).map(n=>n.classList.contains('dr-bb')?'billboard':n.classList.contains('dr-sec--recent')?'recent':n.classList.contains('dr-sec--top10')?'top10':n.classList.contains('dr-sec--themes')?'themes':n.classList.contains('dp-moves')?'moves':n.dataset.row||n.className).filter(x=>x!=='recent').slice(0,6));
- /* Owner 22.11.2026 (Menü im Kopf): keine Reiter im Inhalt mehr; nach der Aktie des Tages folgen direkt die Blöcke. */assert.deepEqual(top,['billboard','top10','themes','new-52-week-highs','moves','langfristige-compounder'],'n-home: oben die Aktie des Tages, dann die Bloecke des Prototyps: '+top.join(' | '));
+ const top=await page.evaluate(()=>Array.from(document.querySelectorAll('.v2-journey > :not(h1)')).map(n=>n.classList.contains('dr-bb')?'billboard':n.classList.contains('dr-sec--recent')?'recent':n.classList.contains('dr-sec--top10')?'top10':n.classList.contains('dr-sec--themes')?'themes':n.classList.contains('dp-moves')?'moves':n.classList.contains('dr-reel')?'reel':n.dataset.row||n.className).filter(x=>x!=='recent').slice(0,6));
+ /* Owner 22.11.2026 (Menü im Kopf): keine Reiter im Inhalt mehr; nach der Aktie des Tages folgen direkt die Blöcke. *//* Owner 07.12.2026: „Reel des Tages“ direkt nach den Top 10. */assert.deepEqual(top,['billboard','top10','reel','themes','new-52-week-highs','moves'],'n-home: oben die Aktie des Tages, dann die Bloecke des Prototyps: '+top.join(' | '));
  const order=await page.locator('.v2-journey > section .dr-head h2').allTextContents();
  const proto=order.filter(t=>t!=='Weiter ansehen').slice(0,5);
  assert.deepEqual(proto.map(t=>t.replace(/^\d+ Themen$/,'N Themen')),['Top 10 heute','N Themen','Neue Jahreshochs','Was sich heute bewegt','Langfristige Compounder'],'Bloecke des Prototyps in seiner Reihenfolge: '+order.join(' | '));
@@ -471,7 +471,9 @@ for(const width of (engine==='webkit'?[390]:[320,390,1440]))for(const colorSchem
   await page.locator('.dr-sec[data-row="bekannte-namen"]').scrollIntoViewIfNeeded();await page.locator('.dr-sec[data-row="bekannte-namen"] .dr-poster').first().waitFor({timeout:15000});
   assert.equal(await page.locator('.dv3-swipecard[href="#/swipen"]').count(),1,'Swipe teaser');
   /* n-preview: Halten oder Rechtsklick auf ein Poster zeigt die Vorschau mit den Reihen der Aktie, ohne die Seite zu verlassen. */
-  const pvPoster=page.locator('.dr-sec[data-row="new-52-week-highs"] .dr-poster').first();await pvPoster.scrollIntoViewIfNeeded();await pvPoster.waitFor();
+  /* Reihen fuellen sich erst nahe am Bild (whenNear); seit dem „Reel des Tages“ (07.12.2026) liegt die Reihe tiefer: erst den Abschnitt holen. */
+  await page.locator('.dr-sec[data-row="new-52-week-highs"]').scrollIntoViewIfNeeded();
+  const pvPoster=page.locator('.dr-sec[data-row="new-52-week-highs"] .dr-poster').first();await pvPoster.waitFor({timeout:15000});await pvPoster.scrollIntoViewIfNeeded();await pvPoster.waitFor();
   const pvUrl=page.url();await pvPoster.click({button:'right'});await page.locator('.dr-pvsheet:not([hidden])').waitFor();
   await page.waitForFunction(()=>/^Steht heute in \d+ Reihen?$|keiner/.test(document.querySelector('.dr-pv__in')?.textContent||''));
   assert.equal(page.url(),pvUrl,'Preview keeps the page');await screenshot(page,key+'-preview');await page.keyboard.press('Escape');

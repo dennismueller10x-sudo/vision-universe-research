@@ -1,0 +1,49 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "VTR",
+  "stand": "2026-12-06",
+  "hook": "Ein Immobilienkonzern, der vom *Älterwerden* lebt.",
+  "satz": "Ventas besitzt rund 1.400 Gesundheitsimmobilien, vor allem Seniorenwohnanlagen, dazu Ärztehäuser und Forschungsgebäude.",
+  "karte": "Seniorenwohnen und Ärztehäuser",
+  "bausteine": [
+    { "icon": "home", "name": "Seniorenwohnen" },
+    { "icon": "health", "name": "Ärztehäuser" },
+    { "icon": "flask", "name": "Forschung" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Seniorenwohnen (Betrieb)", "icon": "home", "anteil": 73, "text": "Bewohner zahlen monatlich für Wohnen und Betreuung. Ventas trägt hier Erlöse und Kosten selbst." },
+      { "name": "Ärztehäuser, Forschung", "icon": "health", "anteil": 15, "text": "Miete von Arztpraxen, Kliniken und Forschungseinrichtungen. Rund 895 Mio. $." },
+      { "name": "Verpachtete Immobilien", "icon": "key", "anteil": 10, "text": "Betreiber pachten ganze Häuser und zahlen alle Nebenkosten selbst. Rund 602 Mio. $." },
+      { "name": "Sonstiges", "icon": "dots", "anteil": 1, "text": "Zinsen aus Darlehen und Gebühren für die Verwaltung fremder Gelder." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent vom Umsatz kommen bei Ventas aus den Zahlungen der Bewohner?",
+    "antwort": 73,
+    "einheit": "%",
+    "text": "4,28 von 5,83 Mrd. $ Umsatz kamen 2025 aus Entgelten der Bewohner von Seniorenwohnanlagen."
+  },
+  "staerken": [
+    { "icon": "users", "titel": "Mehr ältere Menschen", "kurz": "Die Zahl der über 80-Jährigen wächst.", "text": "Der Bedarf an betreutem Wohnen steigt mit der Zahl der Hochbetagten. Ventas besitzt mehr als 850 Seniorenwohnanlagen." },
+    { "icon": "up", "titel": "Steigende Auslastung", "kurz": "90,1 % im Schlussquartal 2025.", "text": "In den vergleichbaren, selbst betriebenen Anlagen stieg die Auslastung im vierten Quartal 2025 um 3 Prozentpunkte auf 90,1 %." },
+    { "icon": "health", "titel": "Mehrere Standbeine", "kurz": "Wohnen, Praxen, Forschung.", "text": "Neben dem Seniorenwohnen bringen Ärztehäuser und Forschungsgebäude sowie verpachtete Häuser rund ein Viertel des Umsatzes aus Mietverträgen." }
+  ],
+  "risiken": [
+    { "icon": "pct", "titel": "Kosten im eigenen Betrieb", "kurz": "Pflegekräfte sind knapp und teuer.", "text": "Bei 73 % des Umsatzes trägt Ventas die Betriebskosten selbst. Steigen Löhne für Pflege und Service oder sinkt die Auslastung, schrumpft das Ergebnis direkt." },
+    { "icon": "gear", "titel": "Abhängig von Betreibern", "kurz": "Fremde Firmen führen die Häuser.", "text": "Ventas lässt seine Anlagen von Betreibergesellschaften führen oder verpachtet sie. Arbeitet ein Betreiber schlecht oder gerät in Not, trifft das die Einnahmen." },
+    { "icon": "bank", "titel": "Schulden", "kurz": "Nettoschulden beim 5,2-Fachen.", "text": "Die Nettoschulden lagen Ende 2025 beim 5,2-Fachen des bereinigten Betriebsergebnisses. Zukäufe und höhere Zinsen belasten die Finanzierung." }
+  ],
+  "quiz": {
+    "frage": "Was ist der größte Umsatzbringer von Ventas?",
+    "optionen": ["Ärztehäuser", "Seniorenwohnen", "Forschungsgebäude"],
+    "richtig": 1,
+    "text": "Rund 73 % des Umsatzes kommen aus selbst betriebenen Seniorenwohnanlagen."
+  },
+  "belege": [
+    { "titel": "Ventas: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung, Investor Relations)", "url": "https://ir.ventasreit.com/news/news-details/2026/Ventas-Reports-Fourth-Quarter-and-Full-Year-2025-Results-Provides-2026-Outlook-and-Increases-Dividend/default.aspx", "abgerufen": "2026-12-06" },
+    { "titel": "Ventas Reports 2025 Fourth Quarter Results (PDF des Unternehmens)", "url": "https://s203.q4cdn.com/581756553/files/doc_financials/2025/q4/Ventas-Reports_2025_Fourth_Quarter_Results.pdf", "abgerufen": "2026-12-06" },
+    { "titel": "Nasdaq/Zacks: Ventas Q4 FFO Meet, Revenues Beat Estimates, Same-Store Cash NOI Rises", "url": "https://www.nasdaq.com/articles/ventas-q4-ffo-meet-revenues-beat-estimates-same-store-cash-noi-rises", "abgerufen": "2026-12-06" }
+  ]
+}

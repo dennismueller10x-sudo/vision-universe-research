@@ -1,0 +1,49 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "WSBC",
+  "stand": "2026-12-06",
+  "hook": "Eine Regionalbank aus *Wheeling*, die mit einer Übernahme um 73 Filialen wuchs.",
+  "satz": "Wesbanco ist eine Regionalbank aus West Virginia mit 251 Filialen in sieben US-Bundesstaaten, dazu Vermögensverwaltung, Versicherung und Wertpapierhandel.",
+  "karte": "Regionalbank im Ohio-Tal",
+  "bausteine": [
+    { "icon": "wallet", "name": "Einlagen" },
+    { "icon": "bank", "name": "Kredite" },
+    { "icon": "key", "name": "Treuhand" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Zinsüberschuss", "icon": "pct", "anteil": 83, "text": "Zinsen aus Krediten und Wertpapieren minus Zinsen für Einlagen. 814,3 Mio. $." },
+      { "name": "Kontogebühren", "icon": "card", "anteil": 4, "text": "Gebühren für Giro- und Geschäftskonten. 41,4 Mio. $." },
+      { "name": "Treuhand", "icon": "key", "anteil": 4, "text": "Verwaltung von Vermögen und Stiftungen für Kunden. 37,1 Mio. $." },
+      { "name": "Digitales Banking", "icon": "phone", "anteil": 3, "text": "Einnahmen aus Kartenzahlungen und Onlinebanking. 26,5 Mio. $." },
+      { "name": "Sonstiges", "icon": "dots", "anteil": 6, "text": "Unter anderem Lebensversicherungen der Bank, Wertpapierhandel, Zinstausch und Hypothekengeschäft." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent seiner Erträge verdient Wesbanco mit Zinsen statt mit Gebühren?",
+    "antwort": 83,
+    "einheit": "%",
+    "text": "814,3 Mio. $ Zinsüberschuss standen 2025 nur 166,8 Mio. $ Gebühren und sonstigen Erträgen gegenüber."
+  },
+  "staerken": [
+    { "icon": "building", "titel": "Mehr Größe durch Premier", "kurz": "73 Filialen in Ohio und Michigan.", "text": "Im Februar 2025 übernahm Wesbanco die Premier Financial Corp. mit rund 7,9 Mrd. $ Vermögen. Die Bilanzsumme stieg auf etwa 27,7 Mrd. $." },
+    { "icon": "users", "titel": "Viele Spareinlagen", "kurz": "Breite Basis aus Privatkunden.", "text": "Einlagen sind die wichtigste Geldquelle der Bank. Ohne Festgeld stiegen sie 2025 im Schnitt um 5,2 Mrd. $, vor allem durch die Übernahme." },
+    { "icon": "key", "titel": "Vermögensverwaltung", "kurz": "7,9 Mrd. $ betreutes Vermögen.", "text": "Die Treuhand-Sparte verwaltet Vermögen und eigene WesMark-Fonds. Ihre Gebühren stiegen 2025 um 20,9 %." }
+  ],
+  "risiken": [
+    { "icon": "pct", "titel": "Abhängig von Zinsen", "kurz": "Zinsüberschuss ist die Hauptquelle.", "text": "Ändern sich Leitzinsen oder Zinskurve, ändert sich der Abstand zwischen Kredit- und Einlagenzinsen und damit der größte Ertragsposten." },
+    { "icon": "gear", "titel": "Integration der Übernahme", "kurz": "Kosten und Kontrollschwäche.", "text": "2025 fielen 56,8 Mio. $ Fusionskosten an. Die Bank meldete eine wesentliche Schwäche bei Kontrollen zur Bewertung der übernommenen Vermögenswerte." },
+    { "icon": "users", "titel": "Starke Konkurrenz", "kurz": "Großbanken, Direktbanken, Fintechs.", "text": "In größeren Städten trifft Wesbanco auf Banken mit mehr Kapital und Kunden. Das kann Zinsen für Einlagen nach oben und für Kredite nach unten drücken." }
+  ],
+  "quiz": {
+    "frage": "In welcher Stadt hat Wesbanco seinen Sitz?",
+    "optionen": ["Wheeling", "Pittsburgh", "Chicago"],
+    "richtig": 0,
+    "text": "Wesbanco sitzt seit seiner Gründung als Holding 1968 in Wheeling, West Virginia."
+  },
+  "belege": [
+    { "titel": "Wesbanco: Jahresbericht 2025 (Form 10-K, Erträge, Filialen, Premier-Übernahme)", "url": "https://www.sec.gov/Archives/edgar/data/203596/000119312526085463/wsbc-20251231.htm", "abgerufen": "2026-12-06" },
+    { "titel": "SEC EDGAR: Jahresberichte von Wesbanco (Form 10-K)", "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=WSBC&type=10-K", "abgerufen": "2026-12-06" }
+  ]
+}

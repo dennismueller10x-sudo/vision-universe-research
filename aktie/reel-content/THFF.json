@@ -1,0 +1,48 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "THFF",
+  "stand": "2026-12-06",
+  "hook": "Eine Bank aus Terre Haute mit *79* Filialen in fünf Bundesstaaten.",
+  "satz": "First Financial ist eine Regionalbank aus Indiana, die in fünf US-Bundesstaaten Kredite an Firmen und Privatkunden vergibt und Einlagen verwaltet.",
+  "karte": "Regionalbank aus dem Mittleren Westen",
+  "bausteine": [
+    { "icon": "bank", "name": "Kredite" },
+    { "icon": "wallet", "name": "Einlagen" },
+    { "icon": "pin", "name": "Filialnetz" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Zinsüberschuss", "icon": "pct", "anteil": 84, "text": "Zinsen aus Krediten und Anlagen minus Zinsen für Einlagen. 219,9 Mio. $ im Jahr 2025." },
+      { "name": "Kontogebühren", "icon": "card", "anteil": 12, "text": "Gebühren und Entgelte für Girokonten und Einlagen. 31,4 Mio. $." },
+      { "name": "Vermögensverwaltung", "icon": "key", "anteil": 2, "text": "Treuhand- und Finanzdienste für Kunden. 5,8 Mio. $." },
+      { "name": "Sonstiges", "icon": "dots", "anteil": 2, "text": "Hypotheken-Verwaltung, weitere Gebühren, abzüglich 4,6 Mio. $ Verlust aus Wertpapieren." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent der Erträge kamen 2025 aus dem Zinsgeschäft?",
+    "antwort": 84,
+    "einheit": "%",
+    "text": "219,9 Mio. $ Zinsüberschuss von zusammen 261,8 Mio. $ Erträgen: rund 84 %."
+  },
+  "staerken": [
+    { "icon": "pin", "titel": "Stark vor Ort", "kurz": "Größte Bank im Vigo County.", "text": "Die Bank ist die größte im Heimatkreis Vigo County in Indiana und betreibt dort sechs Filialen, dazu 73 weitere in Indiana und vier Nachbarstaaten." },
+    { "icon": "up", "titel": "Gewinn deutlich gestiegen", "kurz": "79,2 statt 47,3 Mio. $.", "text": "Der Nettogewinn stieg 2025 auf 79,2 Mio. $. Der Zinsüberschuss wuchs auf 219,9 Mio. $, auch dank der 2024 übernommenen SimplyBank." },
+    { "icon": "building", "titel": "Wachstum durch Zukäufe", "kurz": "SimplyBank und CedarStone.", "text": "Nach SimplyBank im Jahr 2024 übernahm First Financial am 1. März 2026 die CedarStone Financial aus Tennessee für rund 25 Mio. $." }
+  ],
+  "risiken": [
+    { "icon": "building", "titel": "Viele Firmenkredite", "kurz": "58,6 % gewerbliche Kredite.", "text": "Ende 2025 waren 58,6 % der Kredite gewerbliche oder Gewerbeimmobilien-Kredite. Diese gelten laut Bank als ausfallanfälliger als private Baukredite." },
+    { "icon": "pct", "titel": "Abhängig vom Zinsniveau", "kurz": "84 % der Erträge aus Zinsen.", "text": "Ändern sich die Zinsen, kann der Abstand zwischen Kredit- und Einlagenzinsen schrumpfen. Das trifft den größten Ertragsposten direkt." },
+    { "icon": "lock", "titel": "Cyberangriffe", "kurz": "Abhängig von IT-Dienstleistern.", "text": "Online-Banking, Zahlungsverkehr und Buchhaltung laufen teils über externe Anbieter. Ausfälle oder Angriffe dort können den Bankbetrieb stören." }
+  ],
+  "quiz": {
+    "frage": "In welchem Bundesstaat hat First Financial die meisten Filialen?",
+    "optionen": ["Indiana", "Illinois", "Georgia"],
+    "richtig": 1,
+    "text": "24 Filialen in Illinois, 21 in Indiana, 16 in Kentucky, 15 in Tennessee und 3 in Georgia."
+  },
+  "belege": [
+    { "titel": "First Financial Corporation: Jahresbericht 2025 (Form 10-K)", "url": "https://www.sec.gov/Archives/edgar/data/714562/000071456226000014/thff-20251231x10k.htm", "abgerufen": "2026-12-06" },
+    { "titel": "First Financial Corporation: Ergebnisse viertes Quartal 2025 (Pressemitteilung)", "url": "https://www.sec.gov/Archives/edgar/data/714562/000071456226000008/thff-20260203xex99d1.htm", "abgerufen": "2026-12-06" }
+  ]
+}

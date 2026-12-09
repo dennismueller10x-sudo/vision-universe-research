@@ -1,0 +1,57 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "SBGI",
+  "stand": "2026-12-06",
+  "hook": "Ein TV-Konzern, der mehr an *Kabelgebühren* verdient als an Werbung.",
+  "satz": "Einer der größten Betreiber lokaler Fernsehsender in den USA: 179 Sender in 81 Märkten, dazu der Sportkanal Tennis Channel.",
+  "karte": "Lokalfernsehen und Tennis Channel",
+  "bausteine": [
+    { "icon": "antenna", "name": "Lokalsender" },
+    { "icon": "mega", "name": "Werbung" },
+    { "icon": "film", "name": "Tennis Channel" }
+  ],
+  "segmente": {
+    "gj": 2025,
+    "einheit": "Mio. $",
+    "items": [
+      { "name": "Lokale Medien", "icon": "antenna", "umsatz": 2774, "gewinn": 179, "text": "179 Fernsehsender mit FOX, ABC, CBS, NBC und mehr. 2.774 Mio. $ Umsatz, 179 Mio. $ operativer Gewinn." },
+      { "name": "Tennis", "icon": "film", "umsatz": 265, "gewinn": 52, "text": "Der Kabelsender Tennis Channel mit Streaming. 265 Mio. $ Umsatz, 52 Mio. $ operativer Gewinn." },
+      { "name": "Sonstiges", "icon": "dots", "umsatz": 166, "gewinn": 17, "text": "Digitales, Sendetechnik und Beteiligungen. 166 Mio. $ Umsatz, 17 Mio. $ operativer Gewinn." }
+    ]
+  },
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Einspeisegebühren", "icon": "loop", "anteil": 55, "text": "Kabel-, Satelliten- und Streaming-Anbieter zahlen dafür, die Sender verbreiten zu dürfen." },
+      { "name": "Werbung", "icon": "mega", "anteil": 40, "text": "Firmen zahlen für Werbezeit, vor allem im lokalen Programm und in den Nachrichten." },
+      { "name": "Politische Werbung", "icon": "users", "anteil": 1, "text": "Wahlkampf-Spots. 2025 war kein Wahljahr: 32 Mio. $ statt 405 Mio. $ im Lokalgeschäft 2024." },
+      { "name": "Sonstiges", "icon": "dots", "anteil": 4, "text": "Übrige Medien- und Nicht-Medien-Erlöse, etwa Technik und Dienstleistungen." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent der lokalen Werbeeinnahmen waren im Wahljahr 2024 politische Werbung?",
+    "antwort": 26,
+    "einheit": "%",
+    "text": "Im Wahljahr 2024 machte politische Werbung 26 % der Werbeerlöse im Lokalgeschäft aus. 2025 brach sie um 92 % ein."
+  },
+  "staerken": [
+    { "icon": "pin", "titel": "Viel lokale Reichweite", "kurz": "179 Sender in 81 Märkten.", "text": "Sinclair produziert pro Woche mehr als 2.300 Stunden Nachrichten an 106 Sendern in 69 Märkten und gehört damit zu den größten Lokalnachrichten-Produzenten der USA." },
+    { "icon": "loop", "titel": "Feste Einspeisegebühren", "kurz": "Mehr als die Hälfte des Umsatzes.", "text": "1.745 Mio. $ kamen 2025 aus Gebühren von Kabel-, Satelliten- und Streaming-Anbietern. Diese laufen über mehrjährige Verträge." },
+    { "icon": "antenna", "titel": "Neue Sendetechnik", "kurz": "Früh dabei bei NextGen TV.", "text": "Sinclair investiert in den Standard ATSC 3.0, der Sendefrequenzen auch für Datendienste nutzbar macht, und hält dazu eigene Patente." }
+  ],
+  "risiken": [
+    { "icon": "cal", "titel": "Schwankung nach Wahljahr", "kurz": "Ungerade Jahre bringen weniger.", "text": "Politische Werbung fiel 2025 im Lokalgeschäft von 405 auf 32 Mio. $. Der operative Gewinn des Konzerns sank von 551 auf 173 Mio. $." },
+    { "icon": "bank", "titel": "Hohe Schulden", "kurz": "4,4 Mrd. $ ausstehende Schulden.", "text": "Ende 2025 standen 4.438 Mio. $ Schulden aus. Die Zinskosten des Lokalgeschäfts stiegen 2025 auf 395 Mio. $." },
+    { "icon": "down", "titel": "Weniger Kabelkunden", "kurz": "Streaming drängt auf die Gebühren.", "text": "Verlieren Kabelanbieter Abonnenten, sinken die Einspeisegebühren. Zwei Verbreiter brachten 2025 je 11 % des Umsatzes." }
+  ],
+  "quiz": {
+    "frage": "Womit verdient Sinclair das meiste Geld?",
+    "optionen": ["Werbung", "Einspeisegebühren", "Tennis-Turniere"],
+    "richtig": 1,
+    "text": "Einspeisegebühren brachten 2025 1.745 von 3.169 Mio. $ Umsatz, rund 55 %."
+  },
+  "belege": [
+    { "titel": "Sinclair, Inc.: Jahresbericht 2025 (Form 10-K)", "url": "https://www.sec.gov/Archives/edgar/data/1971213/000197121326000012/sbgi-20251231.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Sinclair: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung)", "url": "https://www.sec.gov/Archives/edgar/data/912752/000197121326000009/exhibit991-4q25pressreleas.htm", "abgerufen": "2026-12-06" }
+  ]
+}

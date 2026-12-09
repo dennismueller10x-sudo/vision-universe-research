@@ -1,0 +1,48 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "BANL",
+  "stand": "2026-12-07",
+  "hook": "Tankt Containerschiffe in über *70 Häfen*, ohne eigenes Tankschiff.",
+  "satz": "CBL International aus Malaysia organisiert Schiffstreibstoff für Reedereien: Es kauft bei Lieferanten vor Ort ein und lässt direkt an Bord liefern.",
+  "karte": "Tankstellen-Vermittler für Schiffe",
+  "bausteine": [
+    { "icon": "drop", "name": "Schiffsdiesel" },
+    { "icon": "pin", "name": "Häfen" },
+    { "icon": "leaf", "name": "Biokraftstoff" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "China", "icon": "pin", "anteil": 70, "text": "Lieferungen in chinesischen Häfen. 378,7 Mio. $ Umsatz 2025." },
+      { "name": "Hongkong", "icon": "pin", "anteil": 26, "text": "Lieferungen im Hafen Hongkong. 139,4 Mio. $ Umsatz." },
+      { "name": "Malaysia", "icon": "pin", "anteil": 2, "text": "Lieferungen in Malaysia, etwa in Port Klang. 8,7 Mio. $ Umsatz." },
+      { "name": "Singapur und andere", "icon": "globe", "anteil": 2, "text": "Singapur, Südkorea und weitere Häfen. Zusammen rund 11,7 Mio. $." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent des Umsatzes kamen 2025 von den fünf größten Kunden?",
+    "antwort": 60,
+    "einheit": "%",
+    "text": "Die fünf größten Kunden brachten 60,0 % des Umsatzes. 2023 waren es noch 70,3 %."
+  },
+  "staerken": [
+    { "icon": "globe", "titel": "Großes Hafennetz", "kurz": "Über 70 Häfen in vielen Ländern.", "text": "Das Liefernetz reicht von China und Hongkong bis nach Europa, Australien, Afrika und Mittelamerika." },
+    { "icon": "leaf", "titel": "Biokraftstoff im Angebot", "kurz": "B24-Mischung in mehreren Häfen.", "text": "CBL liefert seit 2023 zertifizierten Biokraftstoff, unter anderem in Hongkong, Singapur und Port Klang. Die Menge stieg 2025 um 7,1 %." },
+    { "icon": "box", "titel": "Ohne eigene Flotte", "kurz": "Wenig Kapital gebunden.", "text": "CBL kauft den Treibstoff bei Händlern vor Ort und schlägt einen Aufpreis je Tonne auf. Eigene Tankschiffe braucht es dafür nicht." }
+  ],
+  "risiken": [
+    { "icon": "pct", "titel": "Hauchdünne Marge", "kurz": "Viel Umsatz, wenig Gewinn.", "text": "Bei 538,5 Mio. $ Umsatz stand 2025 ein Nettoverlust von 3,0 Mio. $. Steigt der Ölpreis, sinkt die Marge weiter." },
+    { "icon": "users", "titel": "Wenige große Kunden", "kurz": "Top 5 bringen 60 % vom Umsatz.", "text": "Fällt eine große Reederei weg, fehlt ein großer Teil des Geschäfts." },
+    { "icon": "pin", "titel": "Stark auf China", "kurz": "70 % vom Umsatz in China.", "text": "Ändern Reedereien ihre Routen oder ändern sich Regeln in China, trifft das den Großteil der Lieferungen." }
+  ],
+  "quiz": {
+    "frage": "In welchem Land lieferte CBL 2025 den meisten Treibstoff aus?",
+    "optionen": ["Malaysia", "Singapur", "China"],
+    "richtig": 2,
+    "text": "Lieferungen in China brachten 378,7 Mio. $ und damit rund 70 % des Umsatzes."
+  },
+  "belege": [
+    { "titel": "CBL International: Jahresbericht 2025 (Form 20-F, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1914805/000149315226017832/form20-f.htm", "abgerufen": "2026-12-07" },
+    { "titel": "SEC EDGAR: Berichte von CBL International Ltd", "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001914805&type=20-F", "abgerufen": "2026-12-07" }
+  ]
+}

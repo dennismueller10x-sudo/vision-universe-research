@@ -1,0 +1,48 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "OVLY",
+  "stand": "2026-12-06",
+  "hook": "Eine Bank, die *99 %* ihrer Kredite in einem einzigen Tal vergibt.",
+  "satz": "Regionalbank aus Oakdale in Kalifornien mit 19 Filialen im Central Valley und in der östlichen Sierra Nevada, vor allem für Betriebe und Immobilienkäufer.",
+  "karte": "Regionalbank im Central Valley",
+  "bausteine": [
+    { "icon": "building", "name": "Gewerbekredite" },
+    { "icon": "wallet", "name": "Einlagen" },
+    { "icon": "pin", "name": "Filialen" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Zinsüberschuss", "icon": "pct", "anteil": 91, "text": "Zinsen aus Krediten und Wertpapieren minus Zinsen für Einlagen: 74,6 Mio. $ im Jahr 2025." },
+      { "name": "Kontogebühren", "icon": "bank", "anteil": 2, "text": "Gebühren für Girokonten und Überziehungen: 1,8 Mio. $." },
+      { "name": "Debitkarten", "icon": "card", "anteil": 2, "text": "Gebühren aus Zahlungen mit den Karten der Kunden: 1,7 Mio. $." },
+      { "name": "Sonstige Erträge", "icon": "dots", "anteil": 4, "text": "Unter anderem Erträge aus Lebensversicherungen der Bank und weitere Gebühren." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent der Kredite vergibt die Bank im kalifornischen Central Valley?",
+    "antwort": 99,
+    "einheit": "%",
+    "text": "Rund 99 % der Kredite und 90 % der Einlagen stammen aus dem Central Valley, der Rest aus der östlichen Sierra Nevada."
+  },
+  "staerken": [
+    { "icon": "up", "titel": "Wachsende Bilanz", "kurz": "2,02 Mrd. $ Bilanzsumme.", "text": "2025 wuchs die Bilanzsumme um 6,4 % auf 2,02 Mrd. $, die Einlagen um 5,7 % auf 1,79 Mrd. $." },
+    { "icon": "chart", "titel": "Solide Rendite", "kurz": "12,6 % Eigenkapitalrendite.", "text": "2025 verdiente die Bank 23,9 Mio. $, das sind 12,60 % auf das durchschnittliche Eigenkapital." },
+    { "icon": "clock", "titel": "Lange vor Ort", "kurz": "Seit 1991 in Oakdale.", "text": "Die Bank startete 1991 mit einer Filiale in Oakdale und hat heute 19 Filialen zwischen Sacramento, Stockton, Modesto und Mammoth Lakes." }
+  ],
+  "risiken": [
+    { "icon": "pin", "titel": "Eine Region", "kurz": "Fast alles im Central Valley.", "text": "Fast alle Kredite stammen aus einer Region. Ein Abschwung dort, etwa in der Landwirtschaft oder bei Immobilien, trifft die Bank voll." },
+    { "icon": "building", "titel": "Viel Gewerbeimmobilie", "kurz": "Immobilienkredite: 91 %.", "text": "91 % der Kredite sind durch Immobilien gesichert, davon 97 % Gewerbeimmobilien wie Büros, Lager, Hotels und Läden." },
+    { "icon": "pct", "titel": "Abhängig von Zinsen", "kurz": "91 % des Ertrags aus Zinsen.", "text": "Sinken die Zinsen für Kredite schneller als die Zinsen für Einlagen, schrumpft der Zinsüberschuss und damit fast der ganze Ertrag." }
+  ],
+  "quiz": {
+    "frage": "Was ist die wichtigste Einnahmequelle der Bank?",
+    "optionen": ["Kontogebühren", "Zinsüberschuss", "Kartengebühren"],
+    "richtig": 1,
+    "text": "Der Zinsüberschuss von 74,6 Mio. $ macht rund 91 % des Ertrags aus, Gebühren nur 7,1 Mio. $."
+  },
+  "belege": [
+    { "titel": "SEC: Oak Valley Bancorp, Jahresbericht 2025 (Form 10-K)", "url": "https://www.sec.gov/Archives/edgar/data/1431567/000143774926009757/ovly20251231_10k.htm", "abgerufen": "2026-12-06" },
+    { "titel": "SEC EDGAR: Oak Valley Bancorp, Jahresberichte (Übersicht)", "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=OVLY&type=10-K", "abgerufen": "2026-12-06" }
+  ]
+}

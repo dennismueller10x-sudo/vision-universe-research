@@ -1,0 +1,56 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "CLB",
+  "stand": "2026-12-06",
+  "hook": "Ein Labor, das für Ölkonzerne *Gestein* aus der Tiefe vermisst.",
+  "satz": "Core Lab untersucht Gesteins- und Ölproben für Ölkonzerne und liefert Technik, mit der Bohrlöcher für die Förderung geöffnet werden.",
+  "karte": "Labor für Öl- und Gasfelder",
+  "bausteine": [
+    { "icon": "flask", "name": "Gesteinslabor" },
+    { "icon": "drop", "name": "Ölproben" },
+    { "icon": "bolt", "name": "Perforation" }
+  ],
+  "segmente": {
+    "gj": 2025,
+    "einheit": "Mio. $",
+    "items": [
+      { "name": "Reservoir Description", "icon": "flask", "umsatz": 347.7, "gewinn": 43.9, "text": "Analysen von Gestein, Öl und Gas aus Lagerstätten. 347,7 Mio. $ Umsatz, 43,9 Mio. $ Sparten-Betriebsgewinn." },
+      { "name": "Production Enhancement", "icon": "bolt", "umsatz": 178.8, "gewinn": 12.1, "text": "Perforationstechnik und Diagnose von Bohrlöchern. 178,8 Mio. $ Umsatz, 12,1 Mio. $ Sparten-Betriebsgewinn." }
+    ]
+  },
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Labordienste", "icon": "flask", "anteil": 64, "text": "Gesteins- und Flüssigkeitsanalysen, Studien für mehrere Ölfirmen gemeinsam." },
+      { "name": "Perforationsprodukte", "icon": "factory", "anteil": 22, "text": "Selbst gefertigte Systeme, die Bohrlöcher zur Lagerstätte hin öffnen." },
+      { "name": "Bohrloch-Diagnose", "icon": "search", "anteil": 12, "text": "Dienste, die prüfen, wie gut eine Bohrung nach dem Fracking fördert." },
+      { "name": "Laborgeräte", "icon": "gear", "anteil": 2, "text": "Verkauf selbst gebauter Messgeräte für Labore." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent des Umsatzes erzielt Core Lab außerhalb der USA?",
+    "antwort": 66,
+    "einheit": "%",
+    "text": "66 % des Umsatzes 2025 entstanden außerhalb der USA. Core Lab hat über 70 Standorte in mehr als 50 Ländern."
+  },
+  "staerken": [
+    { "icon": "globe", "titel": "Weltweites Labornetz", "kurz": "Über 70 Standorte, 50 Länder.", "text": "Fünf große Technikzentren, etwa in Aberdeen, Abu Dhabi und Houston, stützen mehr als 50 regionale Speziallabore." },
+    { "icon": "key", "titel": "Patente und Fachwissen", "kurz": "Eigene Verfahren seit 1936.", "text": "Core Lab hält Patente und Betriebsgeheimnisse für Messverfahren und Perforationstechnik und baut viele Laborgeräte selbst." },
+    { "icon": "drop", "titel": "Breites Probengeschäft", "kurz": "Fluide machen zwei Drittel aus.", "text": "Rund zwei Drittel des Umsatzes der Sparte Reservoir Description kommen aus Analysen von Öl, Gas, Wasser und Treibstoffen." }
+  ],
+  "risiken": [
+    { "icon": "down", "titel": "Abhängig von Bohraktivität", "kurz": "Weniger Bohrungen, weniger Aufträge.", "text": "Die Zahl der Bohranlagen an Land in den USA sank 2025 um 6 %. Abgesagte Explorationsprojekte kosteten Laboraufträge." },
+    { "icon": "scale", "titel": "Sanktionen", "kurz": "Russland-Geschäft eingeschränkt.", "text": "Sanktionen von USA, EU und Großbritannien gegen Russland betreffen Teile des Geschäfts und müssen laufend geprüft werden." },
+    { "icon": "bank", "titel": "Schulden", "kurz": "113 Mio. $ langfristige Schulden.", "text": "Ende 2025 standen 113 Mio. $ langfristige Schulden in der Bilanz. Zinsen und Tilgung müssen aus dem laufenden Geschäft kommen." }
+  ],
+  "quiz": {
+    "frage": "Welche Sparte bringt Core Lab den meisten Umsatz?",
+    "optionen": ["Reservoir Description", "Production Enhancement", "Software"],
+    "richtig": 0,
+    "text": "Reservoir Description: 347,7 von 526,5 Mio. $ Umsatz 2025, also rund 66 %."
+  },
+  "belege": [
+    { "titel": "Core Laboratories: Jahresbericht 2025 (Form 10-K, Sparten und Umsatz nach Regionen)", "url": "https://www.sec.gov/Archives/edgar/data/1958086/000119312526118177/clb-20251231.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Core Lab: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung)", "url": "https://www.sec.gov/Archives/edgar/data/1958086/000119312526037789/clb-ex99_1.htm", "abgerufen": "2026-12-06" }
+  ]
+}

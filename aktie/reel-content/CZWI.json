@@ -1,0 +1,47 @@
+{
+  "schema": "vu-reel-content-1",
+  "ticker": "CZWI",
+  "stand": "2026-12-06",
+  "hook": "Eine Regionalbank, deren Kredite zur Hälfte an *Gewerbeimmobilien* hängen.",
+  "satz": "Eine Regionalbank aus Eau Claire, die mit 21 Filialen in Wisconsin und Minnesota Firmen, Landwirte und Privatkunden betreut.",
+  "karte": "Regionalbank in Wisconsin",
+  "bausteine": [
+    { "icon": "building", "name": "Firmenkredite" },
+    { "icon": "leaf", "name": "Agrarkredite" },
+    { "icon": "bank", "name": "Einlagen" }
+  ],
+  "geldquellen": {
+    "gj": 2025,
+    "items": [
+      { "name": "Zinsen auf Kredite", "icon": "building", "anteil": 78, "text": "Zinsen und Gebühren auf Kredite: 77,5 Mio. $ im Jahr 2025." },
+      { "name": "Zinsen auf Anlagen", "icon": "bank", "anteil": 10, "text": "Zinsen auf Barmittel und Wertpapiere: 10,1 Mio. $." },
+      { "name": "Gebühren und Sonstiges", "icon": "card", "anteil": 11, "text": "Kontogebühren, Kartenentgelte, Kreditverwaltung und Kreditverkäufe: 11,1 Mio. $." }
+    ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent aller Kredite der Bank sind Gewerbeimmobilien-Kredite?",
+    "antwort": 51,
+    "einheit": "%",
+    "text": "683,1 Mio. $ von 1,34 Mrd. $ Krediten waren Ende 2025 Gewerbeimmobilien-Kredite, das sind 51,0 %."
+  },
+  "staerken": [
+    { "icon": "pin", "titel": "Feste Region", "kurz": "21 Filialen in zwei Bundesstaaten.", "text": "Die Bank kennt ihre Märkte: Chippewa Valley in Wisconsin, die Twin Cities und Mankato in Minnesota sowie ländliche Gemeinden." },
+    { "icon": "up", "titel": "Mehr Zinsüberschuss", "kurz": "Plus 10 % im Jahr 2025.", "text": "Der Zinsüberschuss stieg 2025 auf 51,2 Mio. $ nach 46,5 Mio. $, weil die Zinskosten für Einlagen deutlich sanken." },
+    { "icon": "leaf", "titel": "Landwirtschaft als Nische", "kurz": "Kredite für Höfe und Betrieb.", "text": "Neben Firmen und Privatkunden finanziert die Bank Agrarflächen und den laufenden Betrieb von Landwirten." }
+  ],
+  "risiken": [
+    { "icon": "building", "titel": "Gewerbeimmobilien", "kurz": "Rund die Hälfte aller Kredite.", "text": "Gewerbe- und Agrarimmobilien machen den größten Teil der Kredite aus. Sinken dort Werte oder Mieten, drohen höhere Ausfälle." },
+    { "icon": "pct", "titel": "Zinsabhängigkeit", "kurz": "Zinsen bestimmen den Gewinn.", "text": "Rund 89 % der Erträge sind Zinserträge. Ändern sich die Zinsen, verschiebt sich der Abstand zwischen Kredit- und Einlagezinsen." },
+    { "icon": "users", "titel": "Starker Wettbewerb", "kurz": "Banken und andere Anbieter.", "text": "Die Bank konkurriert um Einlagen und Kredite mit anderen Banken, Kreditgenossenschaften und Anbietern ohne Banklizenz." }
+  ],
+  "quiz": {
+    "frage": "In welchen zwei Bundesstaaten hat die Bank ihre Filialen?",
+    "optionen": ["Wisconsin und Minnesota", "Iowa und Illinois", "Ohio und Michigan"],
+    "richtig": 0,
+    "text": "Die 21 Filialen liegen in Wisconsin und Minnesota, der Sitz ist in Eau Claire, Wisconsin."
+  },
+  "belege": [
+    { "titel": "Citizens Community Bancorp: Jahresbericht 2025 (Form 10-K, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1367859/000136785926000017/czwi-20251231.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Citizens Community Bancorp: Ergebnisse viertes Quartal 2025 (Pressemitteilung, 26.01.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1367859/000136785926000005/exhibit991earningsrelczwi2.htm", "abgerufen": "2026-12-06" }
+  ]
+}

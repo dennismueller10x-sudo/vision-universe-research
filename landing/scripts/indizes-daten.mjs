@@ -92,9 +92,13 @@ export function auszug(id, h) {
   };
 }
 
+export function bauen(erzeugt = new Date().toISOString().slice(0, 10)) {
+  return {schema: 'vu-ratgeber-indizes-1', erzeugt, quelle: 'SEC Form N-PORT (öffentlicher Teil), über vorsorge/data/holdings', indizes: INDIZES.map(([id, sym]) => auszug(id, etfDatei(sym)))};
+}
+
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const out = process.argv.includes('--out') ? resolve(process.argv[process.argv.indexOf('--out') + 1]) : resolve(landing, 'ratgeber-inhalt/indizes.json');
-  const indizes = INDIZES.map(([id, sym]) => auszug(id, etfDatei(sym)));
-  writeFileSync(out, JSON.stringify({schema: 'vu-ratgeber-indizes-1', erzeugt: new Date().toISOString().slice(0, 10), quelle: 'SEC Form N-PORT (öffentlicher Teil), über vorsorge/data/holdings', indizes}, null, 1) + '\n');
+  const {indizes} = bauen();
+  writeFileSync(out, JSON.stringify(bauen(), null, 1) + '\n');
   for (const i of indizes) console.log(`${i.id.padEnd(22)} ${i.etf.symbol.padEnd(5)} Stichtag ${i.stichtag}, ${i.positionen} Positionen, Top 10 ${(i.konzentration.top10 * 100).toFixed(1)} %, ${i.top[0][0]}`);
 }

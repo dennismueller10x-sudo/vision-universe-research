@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "generated": true,
-  "generated_at_utc": "2026-12-06T06:24:58.596Z",
+  "generated_at_utc": "2026-12-09T11:26:06.823Z",
   "generator": "scripts/universe/build-sec-universe.mjs",
   "description": "SEC-Universum aus dem kanonischen Company Master. NICHT von Hand pflegen - Aenderungen gehoeren in den Master oder in die CIK-Zuordnung. quant/config/sec-universe.json bleibt der handgepflegte Validierungssatz und steht hier an erster Stelle; eine Regression an diesen fuenf Titeln faellt damit weiterhin zuerst auf. Das Feld `cik` ist wie dort ein Hinweis: die Pipeline loest den Ticker gegen die SEC-Ticker-Map auf. Fuer ein generiertes Universum gehoert `--skip-unresolved` dazu - ein Kuerzel, das die SEC nicht kennt, ist hier der Normalfall und kein Konfigurationsfehler.",
   "sources": {
@@ -9,7 +9,7 @@
     "cikMap": {
       "file": "quant/data/universe/cik-map.json",
       "status": "OK",
-      "generatedAt": "2026-12-02T11:26:24.090Z"
+      "generatedAt": "2026-12-09T11:26:04.438Z"
     },
     "validationSet": "quant/config/sec-universe.json",
     "deliveredStockPages": "discover/data/stock-index/US_REAL.json"
@@ -27,7 +27,7 @@
     "candidates": 5478,
     "companies": 5479,
     "validationSet": 5,
-    "withDeliveredStockPage": 5222,
+    "withDeliveredStockPage": 5214,
     "excluded": {
       "noCik": 1200,
       "notUs": 0,
@@ -8373,17 +8373,6 @@
       "role": "deliveredStockPage"
     },
     {
-      "ticker": "BOW",
-      "name": "Bowhead Specialty Holdings Inc.",
-      "cik": "0002002473",
-      "instrumentId": "vu_c32918f245bc2d",
-      "exchange": "NYSE",
-      "active": true,
-      "cikSource": "sec:company_tickers_exchange",
-      "why": "Traegt heute eine Aktienseite.",
-      "role": "deliveredStockPage"
-    },
-    {
       "ticker": "BOX",
       "name": "Box Inc",
       "cik": "0001372612",
@@ -14638,7 +14627,7 @@
     },
     {
       "ticker": "CWT",
-      "name": "California Water Service Group",
+      "name": "Watermark Utilities",
       "cik": "0001035201",
       "instrumentId": "vu_353f46ccca34ac",
       "exchange": "NYSE",
@@ -16596,17 +16585,6 @@
       "role": "deliveredStockPage"
     },
     {
-      "ticker": "DV",
-      "name": "DoubleVerify Holdings, Inc.",
-      "cik": "0001819928",
-      "instrumentId": "vu_adcfac5e828977",
-      "exchange": "NYSE",
-      "active": true,
-      "cikSource": "sec:company_tickers_exchange",
-      "why": "Traegt heute eine Aktienseite.",
-      "role": "deliveredStockPage"
-    },
-    {
       "ticker": "DVA",
       "name": "Davita Inc.",
       "cik": "0000927066",
@@ -16905,7 +16883,7 @@
     },
     {
       "ticker": "EBMT",
-      "name": "Opportunity Bancorp, Inc.",
+      "name": "Eagle Bancorp Montana",
       "cik": "0001478454",
       "instrumentId": "vu_4c32ffe99f19fc",
       "exchange": "NASDAQ",
@@ -17424,7 +17402,7 @@
     },
     {
       "ticker": "EHGO",
-      "name": "EShallGo Inc.",
+      "name": "Eshallgo International Inc",
       "cik": "0001879754",
       "instrumentId": "vu_fd7de4bc39a87e",
       "exchange": "NASDAQ",
@@ -24304,17 +24282,6 @@
       "role": "deliveredStockPage"
     },
     {
-      "ticker": "HAIN",
-      "name": "Hain Celestial Group Inc",
-      "cik": "0000910406",
-      "instrumentId": "vu_9f4c5e2f1b6987",
-      "exchange": "NASDAQ",
-      "active": true,
-      "cikSource": "sec:company_tickers_exchange",
-      "why": "Traegt heute eine Aktienseite.",
-      "role": "deliveredStockPage"
-    },
-    {
       "ticker": "HAL",
       "name": "Halliburton Company",
       "cik": "0000045012",
@@ -26226,17 +26193,6 @@
       "role": "deliveredStockPage"
     },
     {
-      "ticker": "HZO",
-      "name": "Marinemax Inc",
-      "cik": "0001057060",
-      "instrumentId": "vu_2e66dd09074700",
-      "exchange": "NYSE",
-      "active": true,
-      "cikSource": "sec:company_tickers_exchange",
-      "why": "Traegt heute eine Aktienseite.",
-      "role": "deliveredStockPage"
-    },
-    {
       "ticker": "IACO",
       "name": "Idea Acquisition Corp.",
       "cik": "0002091176",
@@ -27659,17 +27615,6 @@
       "role": "deliveredStockPage"
     },
     {
-      "ticker": "INV",
-      "name": "Innventure, Inc.",
-      "cik": "0002001557",
-      "instrumentId": "vu_7d4e6a582fa7f9",
-      "exchange": "NASDAQ",
-      "active": true,
-      "cikSource": "sec:company_tickers_exchange",
-      "why": "Traegt heute eine Aktienseite.",
-      "role": "deliveredStockPage"
-    },
-    {
       "ticker": "INVA",
       "name": "Innoviva, Inc.",
       "cik": "0001080014",
@@ -27858,7 +27803,7 @@
     },
     {
       "ticker": "IPFX",
-      "name": "Inflection Point Acquisition Corp. VI",
+      "name": "Inflection Point Acquisition Corp VI",
       "cik": "0002102041",
       "instrumentId": "vu_c0f570f4cb6c3d",
       "exchange": "NASDAQ",
@@ -27987,7 +27932,7 @@
     },
     {
       "ticker": "IPXG",
-      "name": "Inflection Point Acquisition Corp. VII",
+      "name": "Elroy Air, Inc.",
       "cik": "0002088805",
       "instrumentId": "vu_25620523b24d46",
       "exchange": "NASDAQ",
@@ -36802,7 +36747,7 @@
     },
     {
       "ticker": "NG",
-      "name": "Novagold Resources Inc",
+      "name": "NovaGold Corp",
       "cik": "0001173420",
       "instrumentId": "vu_20cb94c5302086",
       "exchange": "AMEX",
@@ -38221,7 +38166,7 @@
     },
     {
       "ticker": "NVGS",
-      "name": "Navigator Holdings Ltd.",
+      "name": "Navigator Gas plc",
       "cik": "0001581804",
       "instrumentId": "vu_c1a0412ea52649",
       "exchange": "NYSE",
@@ -41058,17 +41003,6 @@
       "cik": "0001611052",
       "instrumentId": "vu_d8134744d78e59",
       "exchange": "NYSE",
-      "active": true,
-      "cikSource": "sec:company_tickers_exchange",
-      "why": "Traegt heute eine Aktienseite.",
-      "role": "deliveredStockPage"
-    },
-    {
-      "ticker": "PCRX",
-      "name": "Pacira BioSciences",
-      "cik": "0001396814",
-      "instrumentId": "vu_f58df9742969c1",
-      "exchange": "NASDAQ",
       "active": true,
       "cikSource": "sec:company_tickers_exchange",
       "why": "Traegt heute eine Aktienseite.",
@@ -48576,7 +48510,7 @@
     },
     {
       "ticker": "SLE",
-      "name": "Super League Enterprise, Inc.",
+      "name": "Superplanet, Inc.",
       "cik": "0001621672",
       "instrumentId": "vu_e725e6b512c22c",
       "exchange": "NASDAQ",
@@ -50187,17 +50121,6 @@
       "cik": "0001805833",
       "instrumentId": "vu_106bb8687dd509",
       "exchange": "NYSE",
-      "active": true,
-      "cikSource": "sec:company_tickers_exchange",
-      "why": "Traegt heute eine Aktienseite.",
-      "role": "deliveredStockPage"
-    },
-    {
-      "ticker": "SSTI",
-      "name": "SoundThinking",
-      "cik": "0001351636",
-      "instrumentId": "vu_2d8a46fab5e2b1",
-      "exchange": "NASDAQ",
       "active": true,
       "cikSource": "sec:company_tickers_exchange",
       "why": "Traegt heute eine Aktienseite.",
@@ -55209,17 +55132,6 @@
       "role": "deliveredStockPage"
     },
     {
-      "ticker": "VAL",
-      "name": "Valaris Ltd",
-      "cik": "0000314808",
-      "instrumentId": "vu_9a4f1115a2786b",
-      "exchange": "NYSE",
-      "active": true,
-      "cikSource": "sec:company_tickers_exchange",
-      "why": "Traegt heute eine Aktienseite.",
-      "role": "deliveredStockPage"
-    },
-    {
       "ticker": "VALE",
       "name": "Vale S.A.",
       "cik": "0000917851",
@@ -56167,7 +56079,7 @@
     },
     {
       "ticker": "VRDN",
-      "name": "Viridian Therapeutics, Inc.DE",
+      "name": "Viridian Therapeutics, Inc.\\DE",
       "cik": "0001590750",
       "instrumentId": "vu_80f271c18877b6",
       "exchange": "NASDAQ",
@@ -59988,7 +59900,7 @@
     },
     {
       "ticker": "BKHA",
-      "name": "Vesicor Therapeutics Holdings, Inc.",
+      "name": "Vesicor Therapeutics Holdings",
       "cik": "0002000775",
       "instrumentId": "vu_7c40f04fe33f5d",
       "exchange": "NASDAQ",
@@ -60007,6 +59919,17 @@
       "cik": "0000834365",
       "instrumentId": "vu_ef3fdc1236bedb",
       "exchange": "NASDAQ",
+      "active": true,
+      "cikSource": "sec:company_tickers_exchange",
+      "why": "Aus dem Company Master; US-Emittent mit CIK.",
+      "role": "universe"
+    },
+    {
+      "ticker": "BOW",
+      "name": "Bowhead Specialty Holdings Inc.",
+      "cik": "0002002473",
+      "instrumentId": "vu_c32918f245bc2d",
+      "exchange": "NYSE",
       "active": true,
       "cikSource": "sec:company_tickers_exchange",
       "why": "Aus dem Company Master; US-Emittent mit CIK.",
@@ -60525,6 +60448,17 @@
       "role": "universe"
     },
     {
+      "ticker": "DV",
+      "name": "DoubleVerify Holdings, Inc.",
+      "cik": "0001819928",
+      "instrumentId": "vu_adcfac5e828977",
+      "exchange": "NYSE",
+      "active": true,
+      "cikSource": "sec:company_tickers_exchange",
+      "why": "Aus dem Company Master; US-Emittent mit CIK.",
+      "role": "universe"
+    },
+    {
       "ticker": "DVLT",
       "name": "Datavault AI Inc.",
       "cik": "0001682149",
@@ -60720,7 +60654,7 @@
     },
     {
       "ticker": "FNGR",
-      "name": "FingerMotion, Inc.",
+      "name": "FingerMotion",
       "cik": "0001602409",
       "instrumentId": "vu_7eda43065e6fae",
       "exchange": "NASDAQ",
@@ -60882,6 +60816,17 @@
       "role": "universe"
     },
     {
+      "ticker": "HAIN",
+      "name": "Hain Celestial Group Inc",
+      "cik": "0000910406",
+      "instrumentId": "vu_9f4c5e2f1b6987",
+      "exchange": "NASDAQ",
+      "active": true,
+      "cikSource": "sec:company_tickers_exchange",
+      "why": "Aus dem Company Master; US-Emittent mit CIK.",
+      "role": "universe"
+    },
+    {
       "ticker": "HCHL",
       "name": "Happy City Holdings Ltd",
       "cik": "0002046656",
@@ -60955,6 +60900,17 @@
       "role": "universe"
     },
     {
+      "ticker": "HZO",
+      "name": "Marinemax Inc",
+      "cik": "0001057060",
+      "instrumentId": "vu_2e66dd09074700",
+      "exchange": "NYSE",
+      "active": true,
+      "cikSource": "sec:company_tickers_exchange",
+      "why": "Aus dem Company Master; US-Emittent mit CIK.",
+      "role": "universe"
+    },
+    {
       "ticker": "IGACR",
       "name": "Invest Green Acquisition Corp",
       "cik": "0002075068",
@@ -61021,6 +60977,17 @@
       "alsoTickers": [
         "MTRI"
       ],
+      "role": "universe"
+    },
+    {
+      "ticker": "INV",
+      "name": "Innventure, Inc.",
+      "cik": "0002001557",
+      "instrumentId": "vu_7d4e6a582fa7f9",
+      "exchange": "NASDAQ",
+      "active": true,
+      "cikSource": "sec:company_tickers_exchange",
+      "why": "Aus dem Company Master; US-Emittent mit CIK.",
       "role": "universe"
     },
     {
@@ -61312,7 +61279,7 @@
     },
     {
       "ticker": "MACI",
-      "name": "Everli Global Holdings Inc.",
+      "name": "Everli Global Holdings",
       "cik": "0002016221",
       "instrumentId": "vu_0689a3c9859a89",
       "exchange": "NASDAQ",
@@ -61385,7 +61352,7 @@
     },
     {
       "ticker": "MERC",
-      "name": "Mercer International Inc.",
+      "name": "Mercer International",
       "cik": "0001333274",
       "instrumentId": "vu_77b8cbba5d9683",
       "exchange": "NASDAQ",
@@ -61654,7 +61621,7 @@
     },
     {
       "ticker": "PASG",
-      "name": "Remix Therapeutics, Inc.",
+      "name": "Remix Therapeutics",
       "cik": "0001787297",
       "instrumentId": "vu_ce34227a863f94",
       "exchange": "NASDAQ",
@@ -61679,6 +61646,17 @@
       "name": "Premium Catering (Holdings) Ltd",
       "cik": "0001998056",
       "instrumentId": "vu_f4d6444297e93e",
+      "exchange": "NASDAQ",
+      "active": true,
+      "cikSource": "sec:company_tickers_exchange",
+      "why": "Aus dem Company Master; US-Emittent mit CIK.",
+      "role": "universe"
+    },
+    {
+      "ticker": "PCRX",
+      "name": "Pacira BioSciences",
+      "cik": "0001396814",
+      "instrumentId": "vu_f58df9742969c1",
       "exchange": "NASDAQ",
       "active": true,
       "cikSource": "sec:company_tickers_exchange",
@@ -61849,7 +61827,7 @@
     },
     {
       "ticker": "RITR",
-      "name": "Reitar Logtech Holdings Class A",
+      "name": "Reitar Logtech Holdings Ltd",
       "cik": "0001951229",
       "instrumentId": "vu_e90c705c9889cc",
       "exchange": "NASDAQ",
@@ -61860,7 +61838,7 @@
     },
     {
       "ticker": "RLYB",
-      "name": "Avenzo Therapeutics, Inc.",
+      "name": "Avenzo Therapeutics",
       "cik": "0001739410",
       "instrumentId": "vu_c4cff8cadda432",
       "exchange": "NASDAQ",
@@ -62132,6 +62110,17 @@
       "role": "universe"
     },
     {
+      "ticker": "SSTI",
+      "name": "SoundThinking",
+      "cik": "0001351636",
+      "instrumentId": "vu_2d8a46fab5e2b1",
+      "exchange": "NASDAQ",
+      "active": true,
+      "cikSource": "sec:company_tickers_exchange",
+      "why": "Aus dem Company Master; US-Emittent mit CIK.",
+      "role": "universe"
+    },
+    {
       "ticker": "SVA",
       "name": "Sinovac Biotech Ltd",
       "cik": "0001084201",
@@ -62336,7 +62325,7 @@
     },
     {
       "ticker": "UTZ",
-      "name": "Utz Brands, Inc.",
+      "name": "Utz Brands Class A",
       "cik": "0001739566",
       "instrumentId": "vu_52fcbcd7a4e3f5",
       "exchange": "NYSE",
@@ -62361,6 +62350,17 @@
       "name": "Viking Acquisition Corp I Class A",
       "cik": "0002080023",
       "instrumentId": "vu_f13d79f9999feb",
+      "exchange": "NYSE",
+      "active": true,
+      "cikSource": "sec:company_tickers_exchange",
+      "why": "Aus dem Company Master; US-Emittent mit CIK.",
+      "role": "universe"
+    },
+    {
+      "ticker": "VAL",
+      "name": "Valaris Ltd",
+      "cik": "0000314808",
+      "instrumentId": "vu_9a4f1115a2786b",
       "exchange": "NYSE",
       "active": true,
       "cikSource": "sec:company_tickers_exchange",
