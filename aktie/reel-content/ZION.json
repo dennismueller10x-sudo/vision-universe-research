@@ -1,24 +1,64 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "ZION",
-  "stand": "2026-12-06",
+  "stand": "2026-12-09",
+  "datenstand": "2026-09-30",
   "hook": "Eine Bank, die in *11 Staaten* unter verschiedenen Namen auftritt.",
   "satz": "Eine Regionalbank aus Salt Lake City für Firmenkunden, Mittelstand und Privatkunden im Westen der USA, mit eigenen lokalen Bankmarken.",
   "karte": "Mittelstandsbank des US-Westens",
   "bausteine": [
-    { "icon": "bank", "name": "Kredite" },
-    { "icon": "wallet", "name": "Einlagen" },
-    { "icon": "card", "name": "Gebühren" }
+    {
+      "icon": "bank",
+      "name": "Kredite"
+    },
+    {
+      "icon": "wallet",
+      "name": "Einlagen"
+    },
+    {
+      "icon": "card",
+      "name": "Gebühren"
+    }
   ],
   "geldquellen": {
     "gj": 2025,
     "items": [
-      { "name": "Zinsüberschuss", "icon": "pct", "anteil": 78, "text": "Zinsen aus Krediten und Wertpapieren abzüglich der Zinsen für Einlagen: 2.627 Mio. $." },
-      { "name": "Kontogebühren Firmen", "icon": "building", "anteil": 5, "text": "Gebühren für Geschäftskonten und Zahlungsverkehr: 185 Mio. $." },
-      { "name": "Kapitalmarkt", "icon": "chart", "anteil": 3, "text": "Beratung und Geschäfte rund um Anleihen, Zinsabsicherung und Finanzierung." },
-      { "name": "Kartengebühren", "icon": "card", "anteil": 3, "text": "Gebühren aus Kredit- und Debitkarten: 95 Mio. $." },
-      { "name": "Weitere Kundengebühren", "icon": "users", "anteil": 8, "text": "Privat- und Geschäftskunden, Kreditgebühren, Vermögensverwaltung und mehr." },
-      { "name": "Sonstige Erträge", "icon": "dots", "anteil": 3, "text": "Dividenden, sonstige Erträge und Gewinne aus Wertpapierverkäufen." }
+      {
+        "name": "Zinsüberschuss",
+        "icon": "pct",
+        "anteil": 78,
+        "text": "Zinsen aus Krediten und Wertpapieren abzüglich der Zinsen für Einlagen: 2.627 Mio. $."
+      },
+      {
+        "name": "Kontogebühren Firmen",
+        "icon": "building",
+        "anteil": 5,
+        "text": "Gebühren für Geschäftskonten und Zahlungsverkehr: 185 Mio. $."
+      },
+      {
+        "name": "Kapitalmarkt",
+        "icon": "chart",
+        "anteil": 3,
+        "text": "Beratung und Geschäfte rund um Anleihen, Zinsabsicherung und Finanzierung."
+      },
+      {
+        "name": "Kartengebühren",
+        "icon": "card",
+        "anteil": 3,
+        "text": "Gebühren aus Kredit- und Debitkarten: 95 Mio. $."
+      },
+      {
+        "name": "Weitere Kundengebühren",
+        "icon": "users",
+        "anteil": 8,
+        "text": "Privat- und Geschäftskunden, Kreditgebühren, Vermögensverwaltung und mehr."
+      },
+      {
+        "name": "Sonstige Erträge",
+        "icon": "dots",
+        "anteil": 3,
+        "text": "Dividenden, sonstige Erträge und Gewinne aus Wertpapierverkäufen."
+      }
     ]
   },
   "schaetzfrage": {
@@ -28,24 +68,75 @@
     "text": "2.627 von 3.385 Mio. $ Erträgen waren Zinsüberschuss, rund 78 %. Gebühren brachten 758 Mio. $."
   },
   "staerken": [
-    { "icon": "pin", "titel": "Lokale Marken", "kurz": "Eigene Namen in jedem Markt.", "text": "Zions arbeitet mit lokalen Führungsteams und eigenen Bankmarken in 11 Staaten des US-Westens, von Texas bis Washington." },
-    { "icon": "up", "titel": "Mehr Zinsertrag", "kurz": "Zinsüberschuss plus 8 %.", "text": "Der Zinsüberschuss stieg 2025 von 2.430 auf 2.627 Mio. $, vor allem weil die Bank weniger für Einlagen zahlen musste." },
-    { "icon": "building", "titel": "Stark im Mittelstand", "kurz": "Kleine und mittlere Firmen.", "text": "Zions gewinnt regelmäßig Kundenpreise im Geschäft mit kleinen und mittleren Firmen und vergibt viele staatlich gestützte SBA-Kredite." }
+    {
+      "icon": "pin",
+      "titel": "Lokale Marken",
+      "kurz": "Eigene Namen in jedem Markt.",
+      "text": "Zions arbeitet mit lokalen Führungsteams und eigenen Bankmarken in 11 Staaten des US-Westens, von Texas bis Washington."
+    },
+    {
+      "icon": "up",
+      "titel": "Mehr Zinsertrag",
+      "kurz": "Q3 2026: 684 Mio. $, plus 2 %.",
+      "text": "Der Zinsüberschuss stieg im dritten Quartal 2026 auf 684 Mio. $. Der Gewinn je Aktie lag bei 1,78 $ nach 1,48 $ im Vorjahresquartal."
+    },
+    {
+      "icon": "shield",
+      "titel": "Kaum Kreditausfälle",
+      "kurz": "Q3 2026: 0,02 % der Kredite.",
+      "text": "Im dritten Quartal 2026 schrieb Zions netto nur 3 Mio. $ an Krediten ab, aufs Jahr gerechnet 0,02 % des Bestands. Ein Jahr zuvor waren es 0,37 %."
+    }
   ],
   "risiken": [
-    { "icon": "pct", "titel": "Abhängig von Zinsen", "kurz": "Rund 78 % aus dem Zinsgeschäft.", "text": "Ändern sich die Zinsen oder müssen Banken mehr für Einlagen zahlen, schrumpft die Spanne, von der Zions vor allem lebt." },
-    { "icon": "wallet", "titel": "Einlagen können abfließen", "kurz": "75,6 Mrd. $ Kundeneinlagen.", "text": "Regionalbanken finanzieren Kredite mit Einlagen. Ziehen Kunden Geld ab, wie 2023 bei mehreren US-Regionalbanken, wird es eng." },
-    { "icon": "building", "titel": "Kreditausfälle", "kurz": "60,9 Mrd. $ Kredite im Bestand.", "text": "Gewerbeimmobilien und Firmenkredite können ausfallen, wenn die Wirtschaft im Westen der USA schwächer wird." }
+    {
+      "icon": "pct",
+      "titel": "Abhängig von Zinsen",
+      "kurz": "Rund 78 % aus dem Zinsgeschäft.",
+      "text": "Ändern sich die Zinsen oder müssen Banken mehr für Einlagen zahlen, schrumpft die Spanne, von der Zions vor allem lebt."
+    },
+    {
+      "icon": "wallet",
+      "titel": "Einlagen können abfließen",
+      "kurz": "77,9 Mrd. $ Kundeneinlagen.",
+      "text": "Regionalbanken finanzieren Kredite mit Einlagen, bei Zions Ende September 2026 77,9 Mrd. $. Ziehen Kunden Geld ab, wie 2023 bei mehreren US-Regionalbanken, wird es eng."
+    },
+    {
+      "icon": "building",
+      "titel": "Gewerbeimmobilien",
+      "kurz": "14,2 Mrd. $ von 62,5 Mrd. $ Krediten.",
+      "text": "Ende September 2026 entfielen 14,2 Mrd. $ der Kredite auf Gewerbeimmobilien. Fallen deren Werte oder wird die Wirtschaft im Westen der USA schwächer, steigen Ausfälle."
+    }
   ],
   "quiz": {
     "frage": "In wie vielen US-Staaten ist Zions mit eigenen Bankmarken vertreten?",
-    "optionen": ["3 Staaten", "11 Staaten", "Alle 50 Staaten"],
+    "optionen": [
+      "3 Staaten",
+      "11 Staaten",
+      "Alle 50 Staaten"
+    ],
     "richtig": 1,
     "text": "Zions ist in 11 Staaten im Westen der USA aktiv, unter anderem in Utah, Texas, Kalifornien und Arizona."
   },
   "belege": [
-    { "titel": "Zions Bancorporation: Ergebnisse viertes Quartal 2025 (Exhibit 99.1, PDF)", "url": "https://s203.q4cdn.com/215756951/files/doc_financials/2025/q4/EXH-99-1-Earnings-Release-8-K-2025-12-31-FINAL-1-20-2026-1.pdf", "abgerufen": "2026-12-06" },
-    { "titel": "Zions Bancorporation: Form 10-K 2025 (PDF)", "url": "https://s203.q4cdn.com/215756951/files/doc_events/2026/May/01/Zions-10K-2025.pdf", "abgerufen": "2026-12-06" },
-    { "titel": "Zacks: Zions Revenues Rise in 2025", "url": "https://www.zacks.com/stock/news/2881659/zions-revenues-rise-in-2025-what-will-drive-growth-ahead", "abgerufen": "2026-12-06" }
+    {
+      "titel": "Zions Bancorporation: Ergebnisse drittes Quartal 2026 (Form 8-K, Exhibit 99.1, SEC)",
+      "url": "https://www.sec.gov/Archives/edgar/data/109380/000010938026000125/exh991earningsrelease20260.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Zions Bancorporation: Quartalsbericht Form 10-Q zum 30.09.2026 (SEC)",
+      "url": "https://www.sec.gov/Archives/edgar/data/109380/000010938026000127/zions-20260930.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Zions Bancorporation: Ergebnisse viertes Quartal 2025 (Exhibit 99.1, PDF)",
+      "url": "https://s203.q4cdn.com/215756951/files/doc_financials/2025/q4/EXH-99-1-Earnings-Release-8-K-2025-12-31-FINAL-1-20-2026-1.pdf",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Zions Bancorporation: Form 10-K 2025 (SEC)",
+      "url": "https://www.sec.gov/Archives/edgar/data/109380/000010938026000046/zions-20251231.htm",
+      "abgerufen": "2026-12-09"
+    }
   ]
 }

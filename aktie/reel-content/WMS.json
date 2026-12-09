@@ -1,21 +1,43 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "WMS",
-  "stand": "2026-12-06",
+  "stand": "2026-12-09",
+  "datenstand": "2026-09-30",
   "hook": "Aus alten Plastikflaschen werden Rohre für *Regenwasser*.",
   "satz": "Advanced Drainage Systems stellt Kunststoffrohre, Tanks und Kammern her, die Regenwasser ableiten und Abwasser von Häusern ohne Kanalanschluss reinigen.",
   "karte": "Rohre für Regen- und Abwasser",
   "bausteine": [
-    { "icon": "drop", "name": "Regenwasser" },
-    { "icon": "home", "name": "Abwasser" },
-    { "icon": "factory", "name": "64 Werke" }
+    {
+      "icon": "drop",
+      "name": "Regenwasser"
+    },
+    {
+      "icon": "home",
+      "name": "Abwasser"
+    },
+    {
+      "icon": "factory",
+      "name": "64 Werke"
+    }
   ],
   "segmente": {
     "gj": 2026,
     "einheit": "Mio. $",
     "items": [
-      { "name": "Regenwasser", "icon": "drop", "umsatz": 2433.9, "gewinn": 703.1, "text": "Wellrohre und Zubehör für Straßen, Baugebiete und Felder. 2.433,9 Mio. $ Umsatz, 703,1 Mio. $ bereinigtes EBITDA." },
-      { "name": "Abwasser", "icon": "home", "umsatz": 714.5, "gewinn": 311.5, "text": "Tochter Infiltrator: Tanks und Sickerkammern für Hauskläranlagen. 714,5 Mio. $ Umsatz, 311,5 Mio. $ bereinigtes EBITDA." }
+      {
+        "name": "Regenwasser",
+        "icon": "drop",
+        "umsatz": 2433.9,
+        "gewinn": 703.1,
+        "text": "Wellrohre und Zubehör für Straßen, Baugebiete und Felder. 2.433,9 Mio. $ Umsatz, 703,1 Mio. $ bereinigtes EBITDA."
+      },
+      {
+        "name": "Abwasser",
+        "icon": "home",
+        "umsatz": 714.5,
+        "gewinn": 311.5,
+        "text": "Tochter Infiltrator: Tanks und Sickerkammern für Hauskläranlagen. 714,5 Mio. $ Umsatz, 311,5 Mio. $ bereinigtes EBITDA."
+      }
     ]
   },
   "schaetzfrage": {
@@ -25,23 +47,85 @@
     "text": "Laut Jahresbericht brachten die zehn größten Kunden im Geschäftsjahr 2026 rund 50 % des Umsatzes."
   },
   "staerken": [
-    { "icon": "leaf", "titel": "Viel Recycling-Kunststoff", "kurz": "Altplastik als Rohstoff.", "text": "ADS verarbeitet jedes Jahr rund 225 Mio. Pfund recyceltes HDPE und 140 Mio. Pfund recyceltes Polypropylen zu Rohren und Kammern." },
-    { "icon": "truck", "titel": "Dichtes Werksnetz", "kurz": "64 Werke, 41 Lager.", "text": "Rohre sind sperrig und teuer im Transport. Mit 64 Werken und 41 Verteilzentren liefert ADS kurze Wege zu Baustellen in Nordamerika." },
-    { "icon": "pct", "titel": "Hohe Marge im Abwasser", "kurz": "Rund 44 % EBITDA-Marge.", "text": "Die Abwassersparte erzielte im Geschäftsjahr 2026 311,5 Mio. $ bereinigtes EBITDA auf 714,5 Mio. $ Umsatz." }
+    {
+      "icon": "leaf",
+      "titel": "Viel Recycling-Kunststoff",
+      "kurz": "Altplastik als Rohstoff.",
+      "text": "ADS verarbeitet jedes Jahr rund 225 Mio. Pfund recyceltes HDPE und 140 Mio. Pfund recyceltes Polypropylen zu Rohren und Kammern."
+    },
+    {
+      "icon": "truck",
+      "titel": "Dichtes Werksnetz",
+      "kurz": "64 Werke, 41 Lager.",
+      "text": "Rohre sind sperrig und teuer im Transport. Mit 64 Werken und 41 Verteilzentren liefert ADS kurze Wege zu Baustellen in Nordamerika."
+    },
+    {
+      "icon": "up",
+      "titel": "Wachstum mit Zukäufen",
+      "kurz": "Halbjahr 2026/27: Umsatz +12,5 %.",
+      "text": "Im Halbjahr bis Ende September 2026 stieg der Umsatz auf 1.890,5 Mio. $, auch dank NDS (Februar 2026, rund 1,0 Mrd. $). Im November 2026 kam StormTrap für rund 530 Mio. $ hinzu."
+    }
   ],
   "risiken": [
-    { "icon": "drop", "titel": "Kunststoffpreise", "kurz": "Harz ist der Hauptrohstoff.", "text": "ADS kauft jährlich mehr als 1 Mrd. Pfund Kunststoffharz. Steigen die Preise und lassen sie sich nicht weitergeben, sinkt die Marge." },
-    { "icon": "building", "titel": "Abhängig vom Bau", "kurz": "Weniger Bau, weniger Rohre.", "text": "Die Nachfrage hängt an Wohnungsbau, Gewerbebau und öffentlicher Infrastruktur. Hohe Zinsen oder knappe Budgets bremsen diese Märkte." },
-    { "icon": "users", "titel": "Wenige große Kunden", "kurz": "Top 10 bringen rund die Hälfte.", "text": "Mit vielen Kunden gibt es keine langen Verträge. Bestellen große Händler weniger oder wechseln sie, fehlt schnell Umsatz." }
+    {
+      "icon": "drop",
+      "titel": "Kunststoffpreise",
+      "kurz": "Harz ist der Hauptrohstoff.",
+      "text": "ADS kauft jährlich mehr als 1 Mrd. Pfund Kunststoffharz. Steigen die Preise und lassen sie sich nicht weitergeben, sinkt die Marge."
+    },
+    {
+      "icon": "building",
+      "titel": "Abhängig vom Bau",
+      "kurz": "Q2 2026/27: Gewinn minus 14,6 %.",
+      "text": "Die Nachfrage hängt an Wohnungs-, Gewerbe- und Straßenbau. Im Quartal bis Ende September 2026 sank der Gewinn aus fortgeführtem Geschäft trotz 4,6 % mehr Umsatz auf 133,6 Mio. $."
+    },
+    {
+      "icon": "users",
+      "titel": "Wenige große Kunden",
+      "kurz": "Top 10 bringen rund die Hälfte.",
+      "text": "Mit vielen Kunden gibt es keine langen Verträge. Bestellen große Händler weniger oder wechseln sie, fehlt schnell Umsatz."
+    }
   ],
   "quiz": {
     "frage": "Welche Sparte brachte im Geschäftsjahr 2026 mehr Umsatz?",
-    "optionen": ["Abwasser", "Regenwasser", "Beide gleich"],
+    "optionen": [
+      "Abwasser",
+      "Regenwasser",
+      "Beide gleich"
+    ],
     "richtig": 1,
     "text": "Regenwasser brachte 2.433,9 Mio. $, Abwasser 714,5 Mio. $, jeweils inklusive Lieferungen an die andere Sparte."
   },
   "belege": [
-    { "titel": "Advanced Drainage Systems: Jahresbericht Form 10-K Geschäftsjahr bis 31.03.2026 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1604028/000160402826000019/wms-20260331.htm", "abgerufen": "2026-12-06" },
-    { "titel": "Advanced Drainage Systems: Ergebnisse viertes Quartal Geschäftsjahr 2026 (Pressemitteilung, SEC Exhibit 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/1604028/000160402826000014/wms-05212026x8kex991.htm", "abgerufen": "2026-12-06" }
+    {
+      "titel": "Advanced Drainage Systems: Ergebnisse zweites Quartal Geschäftsjahr 2027 (Pressemitteilung, SEC Exhibit 99.1)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1604028/000160402826000043/wms-11052026x8kex991.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Advanced Drainage Systems: Quartalsbericht Form 10-Q zum 30.09.2026 (SEC)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1604028/000160402826000046/wms-20260930.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Advanced Drainage Systems: Vertrag zum Kauf von StormTrap (Form 8-K, 01.10.2026, SEC)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1604028/000119312526413092/d119803d8k.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Advanced Drainage Systems: Abschluss der StormTrap-Übernahme (Form 8-K, 12.11.2026, SEC)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1604028/000119312526458605/d144189d8k.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Advanced Drainage Systems: Abschluss der NDS-Übernahme (Form 8-K, 02.02.2026, SEC)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1604028/000160402826000002/wms-20260202.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Advanced Drainage Systems: Jahresbericht Form 10-K Geschäftsjahr bis 31.03.2026 (SEC)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1604028/000160402826000019/wms-20260331.htm",
+      "abgerufen": "2026-12-09"
+    }
   ]
 }
