@@ -1,24 +1,63 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "HWC",
-  "stand": "2026-12-06",
+  "stand": "2026-12-09",
   "hook": "Eine Regionalbank, deren Risiko-Kapitel *Hurrikane* ausdrücklich nennt.",
-  "satz": "Hancock Whitney aus Gulfport (Mississippi) ist eine Regionalbank an der US-Golfküste mit 180 Standorten für Privat- und Firmenkunden sowie Vermögensverwaltung.",
+  "satz": "Hancock Whitney aus Gulfport (Mississippi) ist eine Regionalbank an der US-Golfküste für Privat- und Firmenkunden sowie Vermögensverwaltung.",
   "karte": "Regionalbank an der Golfküste",
   "bausteine": [
-    { "icon": "bank", "name": "Kredite" },
-    { "icon": "wallet", "name": "Einlagen" },
-    { "icon": "key", "name": "Treuhand" }
+    {
+      "icon": "bank",
+      "name": "Kredite"
+    },
+    {
+      "icon": "wallet",
+      "name": "Einlagen"
+    },
+    {
+      "icon": "key",
+      "name": "Treuhand"
+    }
   ],
   "geldquellen": {
     "gj": 2025,
     "items": [
-      { "name": "Zinsüberschuss", "icon": "pct", "anteil": 73, "text": "Zinsen aus Krediten und Wertpapieren minus Zinsen auf Einlagen: 1.108,8 Mio. $." },
-      { "name": "Kontogebühren", "icon": "card", "anteil": 7, "text": "Gebühren für Konten, Überziehungen und Firmenkonten: 99,2 Mio. $." },
-      { "name": "Treuhandgebühren", "icon": "key", "anteil": 6, "text": "Vermögensverwaltung und Treuhand: 89,6 Mio. $, plus 25 % zum Vorjahr." },
-      { "name": "Karten und Automaten", "icon": "card", "anteil": 6, "text": "Gebühren aus Bankkarten und Geldautomaten: 86,1 Mio. $." },
-      { "name": "Anlage und Versicherung", "icon": "shield", "anteil": 3, "text": "Anlageprodukte, Rentenverträge und Versicherungsprovisionen: 49,2 Mio. $." },
-      { "name": "Sonstiges", "icon": "dots", "anteil": 5, "text": "Hypothekenverkauf, Lebensversicherungen der Bank, Kreditgebühren und Weiteres." }
+      {
+        "name": "Zinsüberschuss",
+        "icon": "pct",
+        "anteil": 73,
+        "text": "Zinsen aus Krediten und Wertpapieren minus Zinsen auf Einlagen: 1.108,8 Mio. $."
+      },
+      {
+        "name": "Kontogebühren",
+        "icon": "card",
+        "anteil": 7,
+        "text": "Gebühren für Konten, Überziehungen und Firmenkonten: 99,2 Mio. $."
+      },
+      {
+        "name": "Treuhandgebühren",
+        "icon": "key",
+        "anteil": 6,
+        "text": "Vermögensverwaltung und Treuhand: 89,6 Mio. $, plus 25 % zum Vorjahr."
+      },
+      {
+        "name": "Karten und Automaten",
+        "icon": "card",
+        "anteil": 6,
+        "text": "Gebühren aus Bankkarten und Geldautomaten: 86,1 Mio. $."
+      },
+      {
+        "name": "Anlage und Versicherung",
+        "icon": "shield",
+        "anteil": 3,
+        "text": "Anlageprodukte, Rentenverträge und Versicherungsprovisionen: 49,2 Mio. $."
+      },
+      {
+        "name": "Sonstiges",
+        "icon": "dots",
+        "anteil": 5,
+        "text": "Hypothekenverkauf, Lebensversicherungen der Bank, Kreditgebühren und Weiteres."
+      }
     ]
   },
   "schaetzfrage": {
@@ -28,23 +67,71 @@
     "text": "1.108,8 von zusammen 1.515,2 Mio. $ Zinsüberschuss und zinsunabhängigen Erträgen, also rund 73 %."
   },
   "staerken": [
-    { "icon": "pin", "titel": "Tief verwurzelt im Süden", "kurz": "180 Standorte, 221 Automaten.", "text": "Die Bank ist in Mississippi, Alabama, Louisiana, Florida und Texas vertreten und hat Büros in Nashville und Atlanta." },
-    { "icon": "up", "titel": "Wachsende Gebühren", "kurz": "Plus 12 % bei Nicht-Zinserträgen.", "text": "Die zinsunabhängigen Erträge stiegen 2025 von 364,1 auf 406,4 Mio. $. Der Kauf von Sabal Trust brachte rund 3 Mrd. $ verwaltetes Vermögen." },
-    { "icon": "chart", "titel": "Steigender Gewinn", "kurz": "486,1 Mio. $ Gewinn in 2025.", "text": "Der Gewinn stieg 2025 von 460,8 auf 486,1 Mio. $. Die Bilanzsumme lag Ende 2025 bei rund 35,5 Mrd. $." }
+    {
+      "icon": "pin",
+      "titel": "Tief verwurzelt im Süden",
+      "kurz": "Ende 2025: 180 Standorte.",
+      "text": "Die Bank war Ende 2025 in Mississippi, Alabama, Louisiana, Florida und Texas vertreten und hatte Büros in Nashville und Atlanta. Am 1. August 2026 kam die One Florida Bank hinzu."
+    },
+    {
+      "icon": "up",
+      "titel": "Wachsende Gebühren",
+      "kurz": "Plus 12 % bei Nicht-Zinserträgen.",
+      "text": "Die zinsunabhängigen Erträge stiegen 2025 von 364,1 auf 406,4 Mio. $. Der Kauf von Sabal Trust brachte rund 3 Mrd. $ verwaltetes Vermögen."
+    },
+    {
+      "icon": "chart",
+      "titel": "Wachsende Bilanz",
+      "kurz": "38,6 Mrd. $ Bilanzsumme im September.",
+      "text": "Die Bilanzsumme stieg von 35,5 Mrd. $ Ende 2025 auf 38,6 Mrd. $ Ende September 2026, die Einlagen auf 32,2 Mrd. $. Mit dem Kauf der One Florida Bank kamen 1,9 Mrd. $ Einlagen dazu."
+    }
   ],
   "risiken": [
-    { "icon": "drop", "titel": "Hurrikane und Fluten", "kurz": "Stürme treffen Kunden und Pfänder.", "text": "Hurrikane und Überschwemmungen können Filialen, Häuser von Kreditnehmern und Sicherheiten beschädigen und die regionale Wirtschaft bremsen." },
-    { "icon": "pct", "titel": "Abhängig vom Zinsniveau", "kurz": "73 % der Erträge sind Zinsen.", "text": "Der Zinsüberschuss ist die größte Ertragsquelle. Ändern sich Leitzinsen oder Zinskurve, kann die Zinsmarge schrumpfen." },
-    { "icon": "globe", "titel": "Regionale Konjunktur", "kurz": "Alles hängt an der Golfküste.", "text": "Fast das gesamte Geschäft liegt in einer Region. Läuft die Wirtschaft an der Golfküste schlecht, leiden Kreditnachfrage und Rückzahlungen." }
+    {
+      "icon": "drop",
+      "titel": "Hurrikane und Fluten",
+      "kurz": "Stürme treffen Kunden und Pfänder.",
+      "text": "Hurrikane und Überschwemmungen können Filialen, Häuser von Kreditnehmern und Sicherheiten beschädigen und die regionale Wirtschaft bremsen."
+    },
+    {
+      "icon": "pct",
+      "titel": "Abhängig vom Zinsniveau",
+      "kurz": "73 % der Erträge 2025 waren Zinsen.",
+      "text": "Der Zinsüberschuss ist die größte Ertragsquelle. Ein Umbau des Wertpapierbestands kostete 2026 98,6 Mio. $; der Gewinn der ersten neun Monate 2026 sank auf 284,4 Mio. $ (Vorjahr 360,5)."
+    },
+    {
+      "icon": "users",
+      "titel": "Große Fusion steht an",
+      "kurz": "Trustmark für rund 3,2 Mrd. $ in Aktien.",
+      "text": "Im November 2026 vereinbarte Hancock Whitney die Übernahme von Trustmark (19,1 Mrd. $ Bilanzsumme) gegen eigene Aktien. Abschluss geplant Ende des ersten Quartals 2027, Zustimmungen offen."
+    }
   ],
   "quiz": {
     "frage": "Wo hat Hancock Whitney seinen Hauptsitz?",
-    "optionen": ["New Orleans", "Gulfport", "Houston"],
+    "optionen": [
+      "New Orleans",
+      "Gulfport",
+      "Houston"
+    ],
     "richtig": 1,
     "text": "In Gulfport, Mississippi. Die Bank ist ein Kreditinstitut nach dem Recht des Bundesstaats Mississippi."
   },
   "belege": [
-    { "titel": "Hancock Whitney: Jahresbericht 2025 (Form 10-K, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/750577/000119312526077903/hwc-20251231.htm", "abgerufen": "2026-12-06" },
-    { "titel": "Hancock Whitney: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung, 8-K Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/750577/000119312526016535/hwc-ex99_1.htm", "abgerufen": "2026-12-06" }
-  ]
+    {
+      "titel": "Hancock Whitney: Jahresbericht 2025 (Form 10-K, SEC)",
+      "url": "https://www.sec.gov/Archives/edgar/data/750577/000119312526077903/hwc-20251231.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Hancock Whitney: Ergebnisse drittes Quartal 2026 (Pressemitteilung)",
+      "url": "https://finviz.com/news/404799/hancock-whitney-reports-third-quarter-2026-eps-of-136",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Hancock Whitney Corporation to Acquire Trustmark Corporation (Pressemitteilung, 12.11.2026)",
+      "url": "https://finviz.com/news/421671/hancock-whitney-corporation-to-acquire-trustmark-corporation",
+      "abgerufen": "2026-12-09"
+    }
+  ],
+  "datenstand": "2026-09-30"
 }
