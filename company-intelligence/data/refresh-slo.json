@@ -1,18 +1,18 @@
 {
  "schema": 1,
- "asOf": "2026-12-09T04:58:06.012Z",
- "reportAsOf": "2026-12-09T03:16:17Z",
+ "asOf": "2026-12-09T08:58:11.296Z",
+ "reportAsOf": "2026-12-09T07:08:22Z",
  "status": "WARNING",
  "refreshBasis": "BACKLOG_RATIO_FULL_SCOPE",
  "refreshSLO": "WARNING",
  "backlogSLO": "WARNING",
- "backlogRatio": 0.102,
+ "backlogRatio": 0.103,
  "backlogBasis": "AVAILABLE_SOURCES_EXCL_BLOCKED_BY_OPERATOR",
- "backlogRatioRaw": 0.095,
- "dueOverSevenDays": 500,
- "eligibleSources": 5250,
- "dueOverSevenDaysAvailable": 411,
- "eligibleSourcesAvailable": 4019,
+ "backlogRatioRaw": 0.096,
+ "dueOverSevenDays": 504,
+ "eligibleSources": 5248,
+ "dueOverSevenDaysAvailable": 415,
+ "eligibleSourcesAvailable": 4017,
  "dueOverSevenDaysBlocked": 89,
  "blockedByOperator": {
   "sources": 1231,
@@ -27,8 +27,8 @@
  "freezeSLO": "HEALTHY",
  "rollbackFreeze": {
   "state": "VALID",
-  "hoursToExpiry": 120.3,
-  "expiresAt": "2026-12-14T05:12:33.000Z"
+  "hoursToExpiry": 164.2,
+  "expiresAt": "2026-12-16T05:11:21.000Z"
  },
  "statusDrivers": [
   "refreshSLO",
@@ -38,21 +38,21 @@
  "blockedByOperatorSLO": "WARNING",
  "blockedByOperatorState": "MEASURED",
  "blockedByOperatorAsOf": "2026-12-09T03:55:12.806Z",
- "pythonRuntimeSeconds": 1106.306,
+ "pythonRuntimeSeconds": 1100.932,
  "runtimeSLO": "HEALTHY",
  "newsLaneSLO": "HEALTHY",
  "secLaneSLO": "HEALTHY",
  "robotsRun": {
-  "failed": 36,
-  "checked": 149,
-  "share": 0.2416,
+  "failed": 2,
+  "checked": 136,
+  "share": 0.0147,
   "basis": "ROBOTS_TEMPORARY_FAILURE_OF_CHECKED_SOURCES_IN_RUN"
  },
  "robotsRolling3": {
   "runs": 3,
-  "failed": 36,
-  "checked": 396,
-  "share": 0.0909,
+  "failed": 38,
+  "checked": 402,
+  "share": 0.0945,
   "slo": "HEALTHY"
  },
  "history": [
@@ -759,6 +759,23 @@
    "robotsFailed": 36,
    "robotsChecked": 149,
    "robotsShare": 0.2416
+  },
+  {
+   "asOf": "2026-12-09T07:08:22Z",
+   "status": "WARNING",
+   "backlogRatio": 0.103,
+   "dueOverSevenDays": 504,
+   "eligibleSources": 5248,
+   "blockedByOperatorShare": 0.2298,
+   "blockedByOperatorSources": 1231,
+   "backlogRatioRaw": 0.096,
+   "dueOverSevenDaysAvailable": 415,
+   "dueOverSevenDaysBlocked": 89,
+   "blockedByOperatorOverdue": 89,
+   "blockedByOperatorLongRest": 13,
+   "robotsFailed": 2,
+   "robotsChecked": 136,
+   "robotsShare": 0.0147
   }
  ],
  "privateOperationalRowsIncluded": false,
