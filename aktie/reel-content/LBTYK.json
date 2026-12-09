@@ -2,21 +2,21 @@
   "schema": "vu-reel-content-1",
   "ticker": "LBTYK",
   "stand": "2026-12-09",
-  "hook": "Die zweite Hälfte von VodafoneZiggo gehört seit Juli 2026 *auch* dazu.",
-  "satz": "Eine Telekom-Holding mit Netzen in Belgien, den Niederlanden und Irland sowie 50 % an Virgin Media O2.",
-  "karte": "Telekom-Holding für Europa",
+  "hook": "VodafoneZiggo gehört seit Juli 2026 *ganz* zu Liberty Global.",
+  "satz": "Holding für Kabel-, Internet- und Mobilfunknetze in Europa: Telenet in Belgien, VodafoneZiggo in den Niederlanden, Virgin Media in Irland und die Hälfte von VMO2.",
+  "karte": "Europäische Kabelnetz-Holding",
   "bausteine": [
     {
       "icon": "antenna",
-      "name": "Netze"
+      "name": "Kabelnetze"
     },
     {
-      "icon": "users",
-      "name": "Joint Venture"
+      "icon": "phone",
+      "name": "Mobilfunk"
     },
     {
-      "icon": "rocket",
-      "name": "Investments"
+      "icon": "key",
+      "name": "Beteiligungen"
     }
   ],
   "segmente": {
@@ -27,27 +27,37 @@
         "name": "Telenet (Belgien)",
         "icon": "antenna",
         "umsatz": 3207.9,
-        "text": "Kabel, Internet und Mobilfunk in Belgien, auch mit der Marke BASE. 3.208 Mio. $ Umsatz."
+        "gewinn": 1303.8,
+        "text": "Kabel, Internet und Mobilfunk in Belgien. 3.207,9 Mio. $ Umsatz, 1.303,8 Mio. $ bereinigtes EBITDA."
       },
       {
-        "name": "Virgin Media Ireland",
+        "name": "VM Ireland",
         "icon": "globe",
         "umsatz": 494.8,
-        "text": "Breitband, TV und Mobilfunk in Irland, Glasfaser-Ausbau bis 2026. 495 Mio. $ Umsatz."
+        "gewinn": 180.3,
+        "text": "Virgin Media in Irland. 494,8 Mio. $ Umsatz, 180,3 Mio. $ bereinigtes EBITDA."
       },
       {
         "name": "Liberty Growth",
         "icon": "rocket",
         "umsatz": 330.2,
-        "text": "Beteiligungen, etwa die Rennserie Formula E und UPC Slowakei. 330 Mio. $ Umsatz."
+        "gewinn": -38.6,
+        "text": "Beteiligungen außerhalb der Netze. 330,2 Mio. $ Umsatz, minus 38,6 Mio. $ bereinigtes EBITDA."
       },
       {
-        "name": "Dienste & Zentrale",
+        "name": "Services und Zentrale",
         "icon": "gear",
         "umsatz": 1011.1,
-        "text": "Dienste für Partner wie Vodafone und Sunrise sowie Konzernfunktionen. 1.011 Mio. $ Umsatz."
+        "gewinn": -129.3,
+        "text": "Technik und Dienste für die Konzernfirmen, dazu die Zentrale. 1.011,1 Mio. $ Umsatz."
       }
     ]
+  },
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent vom Konzernumsatz kommen von Telenet in Belgien?",
+    "antwort": 66,
+    "einheit": "%",
+    "text": "3.207,9 von 4.878,5 Mio. $ Konzernumsatz kamen 2025 von Telenet."
   },
   "staerken": [
     {
@@ -90,14 +100,14 @@
     }
   ],
   "quiz": {
-    "frage": "Welche Firma setzt mehr um als ganz Liberty Global?",
+    "frage": "Welche Firma setzt am meisten um?",
     "optionen": [
       "Telenet",
-      "Virgin Media O2",
-      "Virgin Media Ireland"
+      "VMO2",
+      "VodafoneZiggo"
     ],
     "richtig": 1,
-    "text": "Virgin Media O2: 13,3 Mrd. $ Umsatz 2025. Liberty Global selbst: 4,9 Mrd. $, weil der 50-%-Anteil an VMO2 nicht einfließt."
+    "text": "VMO2 in Großbritannien: 13.335,2 Mio. $. Telenet: 3.207,9 Mio. $, VodafoneZiggo: 4.518,5 Mio. $."
   },
   "belege": [
     {
@@ -121,13 +131,13 @@
       "abgerufen": "2026-12-09"
     },
     {
-      "titel": "Liberty Global: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Form 8-K, Anlage 99.1)",
+      "titel": "Liberty Global: Ergebnisse viertes Quartal und Gesamtjahr 2025 (SEC 8-K, Anlage 99.1)",
       "url": "https://www.sec.gov/Archives/edgar/data/1570585/000157058526000015/ex991lgq42025pressrelease.htm",
       "abgerufen": "2026-12-06"
     },
     {
-      "titel": "Liberty Global: Präsentation zum vierten Quartal 2025 (Form 8-K)",
-      "url": "https://www.sec.gov/Archives/edgar/data/1570585/000157058526000026/ex992-q42025earningsdeck.htm",
+      "titel": "Liberty Global: Jahresbericht Form 10-K 2025",
+      "url": "https://www.sec.gov/Archives/edgar/data/1570585/000157058526000014/lbtya-20251231.htm",
       "abgerufen": "2026-12-06"
     }
   ],

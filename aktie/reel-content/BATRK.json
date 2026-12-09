@@ -3,59 +3,159 @@
   "ticker": "BATRK",
   "stand": "2026-12-09",
   "datenstand": "2026-09-30",
-  "hook": "Beim Baseballklub verdient das *Viertel* ums Stadion mehr als das Team.",
-  "satz": "Die Firma hinter dem Baseballteam Atlanta Braves, dem Stadion Truist Park und dem Viertel The Battery Atlanta mit Läden, Büros und Hotels.",
-  "karte": "Baseballteam mit eigenem Stadtviertel",
+  "hook": "Ein Baseballclub, der am meisten mit *Immobilien* verdient.",
+  "satz": "Besitzt das Baseballteam Atlanta Braves, das Stadion Truist Park und das Wohn-, Büro- und Ladenviertel The Battery Atlanta direkt daneben.",
+  "karte": "Baseballteam mit Stadtviertel",
   "bausteine": [
-    { "icon": "star", "name": "Baseball" },
-    { "icon": "play", "name": "TV-Rechte" },
-    { "icon": "building", "name": "Stadtviertel" }
+    {
+      "icon": "star",
+      "name": "Braves"
+    },
+    {
+      "icon": "film",
+      "name": "TV-Rechte"
+    },
+    {
+      "icon": "building",
+      "name": "The Battery"
+    }
   ],
   "segmente": {
     "gj": 2025,
     "einheit": "Mio. $",
     "items": [
-      { "name": "Baseball", "icon": "star", "umsatz": 635.1, "gewinn": 51.1, "text": "Team, Stadion, Tickets, TV-Rechte und Fanartikel. 51,1 Mio. $ bereinigtes OIBDA." },
-      { "name": "Stadtviertel", "icon": "building", "umsatz": 97.4, "gewinn": 68.5, "text": "Mieten, Parken und Sponsoren in The Battery Atlanta. 68,5 Mio. $ bereinigtes OIBDA." }
+      {
+        "name": "Baseball",
+        "icon": "star",
+        "umsatz": 635.1,
+        "gewinn": 51.1,
+        "text": "Tickets, TV-Rechte und Fanartikel der Braves. 635,1 Mio. $ Umsatz, 51,1 Mio. $ bereinigtes OIBDA."
+      },
+      {
+        "name": "Gemischte Bebauung",
+        "icon": "building",
+        "umsatz": 97.4,
+        "gewinn": 68.5,
+        "text": "Mieten aus The Battery Atlanta. 97,4 Mio. $ Umsatz, 68,5 Mio. $ bereinigtes OIBDA."
+      }
     ]
   },
   "geldquellen": {
     "gj": 2025,
     "items": [
-      { "name": "Spieltage", "icon": "users", "anteil": 49, "text": "Tickets, Essen und Getränke, Sponsoren, Logen und Premiumplätze." },
-      { "name": "TV- und Radiorechte", "icon": "play", "anteil": 26, "text": "Lokale Übertragungsrechte und Anteil an den nationalen MLB-Verträgen." },
-      { "name": "Stadtviertel", "icon": "building", "anteil": 13, "text": "Vor allem Mieten von Läden, Büros und Hotels rund ums Stadion." },
-      { "name": "Fanartikel und Lizenzen", "icon": "store", "anteil": 6, "text": "Trikots, Mützen und Lizenzgebühren für das Braves-Logo." },
-      { "name": "Sonstiges", "icon": "dots", "anteil": 6, "text": "Weitere Einnahmen rund um das Baseballgeschäft." }
+      {
+        "name": "Spieltage",
+        "icon": "users",
+        "anteil": 49,
+        "text": "Tickets, Essen und Getränke bei den Heimspielen im Truist Park."
+      },
+      {
+        "name": "TV und Streaming",
+        "icon": "film",
+        "anteil": 26,
+        "text": "Geld für die Rechte, Spiele im Fernsehen und per Streaming zu zeigen."
+      },
+      {
+        "name": "Fanartikel und Lizenzen",
+        "icon": "store",
+        "anteil": 6,
+        "text": "Trikots, Kappen und Lizenzgebühren für das Logo."
+      },
+      {
+        "name": "Sonstiges Baseball",
+        "icon": "dots",
+        "anteil": 6,
+        "text": "Weitere Veranstaltungen im Stadion, etwa Konzerte."
+      },
+      {
+        "name": "Immobilien",
+        "icon": "building",
+        "anteil": 13,
+        "text": "Mieten von Büros, Läden, Wohnungen und Hotel rund um das Stadion."
+      }
     ]
   },
   "schaetzfrage": {
-    "frage": "Das Viertel ums Stadion bringt 13 % vom Umsatz. Wie viel Prozent vom Sparten-OIBDA?",
+    "frage": "Das Immobilienviertel bringt 13 % vom Umsatz. Wie viel vom Sparten-Ergebnis (OIBDA)?",
     "antwort": 57,
     "einheit": "%",
-    "text": "68,5 von 119,6 Mio. $ bereinigtem Sparten-OIBDA kamen 2025 aus dem Stadtviertel, 51,1 Mio. $ aus dem Baseball."
+    "text": "68,5 von 119,6 Mio. $ bereinigtem OIBDA der beiden Sparten kamen 2025 aus den Immobilien."
   },
   "staerken": [
-    { "icon": "heart", "titel": "Treue Fans", "kurz": "Mehr Zuschauer, wieder in den Playoffs.", "text": "Im dritten Quartal 2026 kamen im Schnitt 14 % mehr Zuschauer zu den regulären Heimspielen. Die Braves erreichten wieder die Playoffs." },
-    { "icon": "building", "titel": "Viertel am Stadion", "kurz": "Mieten auch ohne Spieltag.", "text": "The Battery Atlanta bringt das ganze Jahr Mieten. In den ersten neun Monaten 2026 stieg der Umsatz der Sparte um 19 % auf 84,0 Mio. $." },
-    { "icon": "film", "titel": "Eigener Sender", "kurz": "BravesVision zeigt die Spiele.", "text": "Der eigene Sender BravesVision lief 2026 seine erste reguläre Saison. Laut Firma hatte er die meisten Direkt-Abonnenten im Heimatmarkt aller Teams der Liga." }
+    {
+      "icon": "heart",
+      "titel": "Treue Fans",
+      "kurz": "Mehr Zuschauer, wieder in den Playoffs.",
+      "text": "Im dritten Quartal 2026 kamen im Schnitt 14 % mehr Zuschauer zu den regulären Heimspielen. Die Braves erreichten wieder die Playoffs."
+    },
+    {
+      "icon": "building",
+      "titel": "Viertel am Stadion",
+      "kurz": "Mieten auch ohne Spieltag.",
+      "text": "The Battery Atlanta bringt das ganze Jahr Mieten. In den ersten neun Monaten 2026 stieg der Umsatz der Sparte um 19 % auf 84,0 Mio. $."
+    },
+    {
+      "icon": "film",
+      "titel": "Eigener Sender",
+      "kurz": "BravesVision zeigt die Spiele.",
+      "text": "Der eigene Sender BravesVision lief 2026 seine erste reguläre Saison. Laut Firma hatte er die meisten Direkt-Abonnenten im Heimatmarkt aller Teams der Liga."
+    }
   ],
   "risiken": [
-    { "icon": "down", "titel": "Verlust im Betrieb", "kurz": "Neun Monate 2026 im Minus.", "text": "In den ersten neun Monaten 2026 lag das operative Ergebnis bei minus 51,1 Mio. $, nach plus 36,3 Mio. $ im Vorjahreszeitraum." },
-    { "icon": "dollar", "titel": "Steigende Spielergehälter", "kurz": "Kader kostet mehr Geld.", "text": "Höhere Gehälter der Profis drückten 2026 das Ergebnis. Das bereinigte OIBDA der Baseball-Sparte lag nach neun Monaten bei minus 12,5 Mio. $." },
-    { "icon": "bank", "titel": "Schulden", "kurz": "813,3 Mio. $ Ende September 2026.", "text": "Ende September 2026 standen 813,3 Mio. $ Schulden in der Bilanz, davon 333,0 Mio. $ innerhalb eines Jahres fällig. Sie müssen bezahlt oder neu finanziert werden." }
+    {
+      "icon": "down",
+      "titel": "Verlust im Betrieb",
+      "kurz": "Neun Monate 2026 im Minus.",
+      "text": "In den ersten neun Monaten 2026 lag das operative Ergebnis bei minus 51,1 Mio. $, nach plus 36,3 Mio. $ im Vorjahreszeitraum."
+    },
+    {
+      "icon": "dollar",
+      "titel": "Steigende Spielergehälter",
+      "kurz": "Kader kostet mehr Geld.",
+      "text": "Höhere Gehälter der Profis drückten 2026 das Ergebnis. Das bereinigte OIBDA der Baseball-Sparte lag nach neun Monaten bei minus 12,5 Mio. $."
+    },
+    {
+      "icon": "bank",
+      "titel": "Schulden",
+      "kurz": "813,3 Mio. $ Ende September 2026.",
+      "text": "Ende September 2026 standen 813,3 Mio. $ Schulden in der Bilanz, davon 333,0 Mio. $ innerhalb eines Jahres fällig. Sie müssen bezahlt oder neu finanziert werden."
+    }
   ],
   "quiz": {
-    "frage": "In welcher Stadt wurden die Braves 1871 gegründet?",
-    "optionen": ["Atlanta", "Boston", "Milwaukee"],
+    "frage": "Woher kam 2025 der größte Teil des Baseball-Umsatzes?",
+    "optionen": [
+      "TV-Rechte",
+      "Spieltage",
+      "Fanartikel"
+    ],
     "richtig": 1,
-    "text": "Die Braves begannen 1871 in Boston als Boston Red Stockings und spielen heute in Atlanta."
+    "text": "Spieltage brachten 357,8 Mio. $, TV und Streaming 188,6 Mio. $, Fanartikel 46,5 Mio. $."
   },
   "belege": [
-    { "titel": "Atlanta Braves Holdings: Ergebnisse drittes Quartal 2026 (SEC 8-K, Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/1958140/000110465926122376/batra-ex99d1.htm", "abgerufen": "2026-12-09" },
-    { "titel": "Atlanta Braves Holdings: Quartalsbericht drittes Quartal 2026 (Form 10-Q)", "url": "https://www.sec.gov/Archives/edgar/data/1958140/000110465926122382/batra-20260930x10q.htm", "abgerufen": "2026-12-09" },
-    { "titel": "Atlanta Braves Holdings: Ergebnisse viertes Quartal und Gesamtjahr 2025 (SEC 8-K, Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/1958140/000110465926019413/batra-20260225xex99d1.htm", "abgerufen": "2026-12-06" },
-    { "titel": "Atlanta Braves Holdings: Jahresbericht Form 10-K 2025", "url": "https://www.sec.gov/Archives/edgar/data/1958140/000110465926020650/batra-20251231x10k.htm", "abgerufen": "2026-12-06" },
-    { "titel": "Atlanta Braves Holdings: Pressemitteilung zum Gesamtjahr 2025", "url": "https://www.bravesholdings.com/news/press-releases/detail/215/atlanta-braves-holdings-reports-fourth-quarter-and-year-end", "abgerufen": "2026-12-06" }
+    {
+      "titel": "Atlanta Braves Holdings: Ergebnisse drittes Quartal 2026 (SEC 8-K, Anlage 99.1)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1958140/000110465926122376/batra-ex99d1.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Atlanta Braves Holdings: Quartalsbericht drittes Quartal 2026 (Form 10-Q)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1958140/000110465926122382/batra-20260930x10q.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Atlanta Braves Holdings: Ergebnisse viertes Quartal und Gesamtjahr 2025 (SEC 8-K, Anlage 99.1)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1958140/000110465926019413/batra-20260225xex99d1.htm",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "Atlanta Braves Holdings: Jahresbericht Form 10-K 2025",
+      "url": "https://www.sec.gov/Archives/edgar/data/1958140/000110465926020650/batra-20251231x10k.htm",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "Atlanta Braves Holdings: Pressemitteilung zum Gesamtjahr 2025",
+      "url": "https://www.bravesholdings.com/news/press-releases/detail/215/atlanta-braves-holdings-reports-fourth-quarter-and-year-end",
+      "abgerufen": "2026-12-06"
+    }
   ]
 }

@@ -576,6 +576,12 @@ Schätzfrage, Wissensfrage und eine Firmenkarte für die eigene Sammlung (Punkte
 
 **Aktualität (Owner 09.12.2026):** Ein Reel liegt höchstens ein paar Wochen hinter den Meldungen der Firma. Jede Datei trägt `datenstand` (Periodenende des jüngsten gelesenen 10-Q/10-K); `products/aktie/producer/reel-queue.mjs` meldet sie als veraltet, sobald die SEC einen jüngeren Bericht hat, der seit 21 Tagen eingereicht ist, oder der Stand älter als 4 Monate ist. Die Recherche liest außer dem Jahresbericht den jüngsten 10-Q und alle 8-K seitdem (Skill `reel-inhalte`). Anlass: Stichprobe 09.12.2026 (40 Reels) – Zahlen stimmten, aber Texte standen auf dem Stand des Jahresberichts (Umbenennung DCOM, Zukäufe TLN, abgeschlossene Übernahme WAT).
 
+**Nicht falsch, nicht veraltet, nicht doppelt (Owner 09.12.2026):** drei Prüfungen ohne KI laufen bei jeder Änderung (`reel-check.mjs`, Tests RL-9 bis RL-11).
+- *Falsch:* `products/aktie/producer/reel-fakten.mjs` gleicht jede Datei mit den SEC-Zahlen der Firma ab (`quant/data/sec/consumer`). Ein Datenstand, der kein Periodenende eines Berichts ist, Geldquellen-Anteile neben 100 % oder eine Margen-Schätzfrage zum Konzern, die mehr als 1,5 Punkte von den SEC-Zahlen abweicht, blockieren. Dollarbeträge ohne passende SEC-Kennzahl (meist Sparten) stehen als „offen“ im Aktualisierungs-Paket und brauchen einen Beleg. Stand 09.12.2026: 64 % aller Beträge automatisch bestätigt.
+- *Veraltet:* `reel-queue.mjs --veraltet` (neuer Bericht nach 21 Tagen) und `reel-paket.mjs --ereignisse` (wesentliche 8-K, Form 25, Fusionsunterlagen nach dem Stand der Datei).
+- *Doppelt:* eine Firma, ein Inhalt. Aktiengattungen derselben CIK teilen sich die Datei der Hauptgattung; `reel-klassen.mjs --sync` schreibt die Kopien (vorher liefen 22 von 42 Firmen auseinander).
+- *Schnell:* Aktualisieren heißt nicht neu recherchieren. `reel-paket.mjs` legt Kennzahlen, Meldungen seit dem Datenstand und offene Beträge zusammen; gelesen wird nur die Ergebnis-Mitteilung und jede wesentliche Meldung, geändert nur, was der neue Stand berührt.
+
 Regeln für recherchierte Inhalte: Zahlen nur aus Bericht oder Mitteilung des Unternehmens, mindestens zwei Belege mit Adresse
 und Abrufdatum, Wortwahl nach `docs/legal/WORTWAHL.md` (die Prüfung in `VUReel.validateContent` lehnt Empfehlungsworte ab).
 Eine ungültige Datei wird nicht gezeigt; die Seite fällt auf das automatische Reel zurück. Nach jeder Änderung:

@@ -2,11 +2,13 @@
 /* Prüft Reel-Inhaltsdateien gegen Schema, Wortwahl und die Geschäftszahlen der Aktiendatei.
    node products/aktie/producer/reel-check.mjs --info AAPL MSFT   zeigt, was die Aktiendatei weiß (Name, Geschäftsjahr, Umsatz)
    node products/aktie/producer/reel-check.mjs AAPL MSFT          prüft aktie/reel-content/<T>.json (ohne Ticker: alle)
-   Regel: die Summe der Sparten-Umsätze weicht höchstens 6 % vom Konzernumsatz desselben Geschäftsjahrs ab. Schreibt nichts. */
+   Regel: die Summe der Sparten-Umsätze weicht höchstens 6 % vom Konzernumsatz desselben Geschäftsjahrs ab; dazu die Widersprüche
+   der Faktenprüfung (reel-fakten.mjs: Datenstand, Geldquellen-Anteile, Margen-Schätzfrage). Schreibt nichts. */
 import { readFileSync, readdirSync, existsSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { createRequire } from "node:module";
+import { pruefe, bundle } from "./reel-fakten.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..", "..", "..");
 const R = createRequire(import.meta.url)(join(ROOT, "aktie", "reel.js"));
@@ -43,6 +45,8 @@ export function check(t) {
     }
   }
   if (c.geldquellen && k.geschaeftsjahr && c.geldquellen.gj !== k.geschaeftsjahr) e.push("geldquellen.gj " + c.geldquellen.gj + " ist nicht das Geschäftsjahr der Aktiendatei (" + k.geschaeftsjahr + ")");
+  /* Faktenprüfung gegen die SEC-Zahlen der Firma (reel-fakten.mjs, Owner 09.12.2026): Widersprüche blockieren. */
+  e.push(...pruefe(c, bundle(t)).fehler);
   if (!e.length && !R.compose(d, c).deep) e.push("Reel nimmt die Datei nicht an");
   return e;
 }

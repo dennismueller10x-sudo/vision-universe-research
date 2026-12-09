@@ -2,58 +2,123 @@
   "schema": "vu-reel-content-1",
   "ticker": "UONEK",
   "stand": "2026-12-07",
-  "hook": "Ein Radiokonzern, der das meiste Geld mit *Kabelfernsehen* verdient.",
-  "satz": "Urban One betreibt Radiosender, die Kabelsender TV One und CLEO TV sowie Webseiten für ein afroamerikanisches Publikum in den USA.",
-  "karte": "Medienhaus für Black America",
+  "hook": "Ein Radiokonzern, der das meiste Geld mit *Fernsehen* verdient.",
+  "satz": "Medienhaus für Schwarze Amerikaner: 76 Sender in 13 Märkten, der Kabelsender TV One, landesweite Radioshows und Digitalangebote.",
+  "karte": "Medien für Schwarze Amerikaner",
   "bausteine": [
-    { "icon": "antenna", "name": "Radio" },
-    { "icon": "film", "name": "Kabel-TV" },
-    { "icon": "globe", "name": "Digital" }
+    {
+      "icon": "antenna",
+      "name": "Radio"
+    },
+    {
+      "icon": "film",
+      "name": "Kabel-TV"
+    },
+    {
+      "icon": "phone",
+      "name": "Digital"
+    }
   ],
   "segmente": {
     "gj": 2025,
     "einheit": "Mio. $",
     "items": [
-      { "name": "Kabelfernsehen", "icon": "film", "umsatz": 159.0, "gewinn": 60.4, "text": "TV One und CLEO TV. 159,0 Mio. $ Umsatz, 60,4 Mio. $ bereinigtes Sparten-EBITDA." },
-      { "name": "Radio", "icon": "antenna", "umsatz": 139.1, "gewinn": 25.6, "text": "Eigene Radiosender in 13 US-Märkten wie Atlanta und Houston. 139,1 Mio. $ Umsatz, 25,6 Mio. $ EBITDA." },
-      { "name": "Digital", "icon": "globe", "umsatz": 47.8, "gewinn": 2.5, "text": "Webseiten und Online-Werbung unter iONE Digital. 47,8 Mio. $ Umsatz, 2,5 Mio. $ EBITDA." },
-      { "name": "Reach Media", "icon": "mega", "umsatz": 31.1, "gewinn": -1.6, "text": "Landesweit ausgestrahlte Radioshows wie die Rickey Smiley Morning Show. 31,1 Mio. $ Umsatz, −1,6 Mio. $ EBITDA." }
-    ]
-  },
-  "geldquellen": {
-    "gj": 2025,
-    "items": [
-      { "name": "Radiowerbung", "icon": "antenna", "anteil": 40, "text": "Werbespots in den eigenen Sendern und Shows, inklusive Wahlwerbung." },
-      { "name": "TV-Werbung", "icon": "film", "anteil": 24, "text": "Werbekunden zahlen für Spots auf TV One und CLEO TV." },
-      { "name": "Gebühren der Kabelfirmen", "icon": "card", "anteil": 19, "text": "Kabel- und Streaminganbieter zahlen dafür, die Sender verbreiten zu dürfen." },
-      { "name": "Digitale Werbung", "icon": "globe", "anteil": 13, "text": "Anzeigen auf Webseiten, in Podcasts und Streams." },
-      { "name": "Events und Sonstiges", "icon": "star", "anteil": 4, "text": "Veranstaltungen und weitere Erlöse rund um die Marken." }
+      {
+        "name": "Kabelfernsehen",
+        "icon": "film",
+        "umsatz": 159,
+        "gewinn": 60.4,
+        "text": "Sender wie TV One. 159,0 Mio. $ Umsatz, 60,4 Mio. $ bereinigtes EBITDA."
+      },
+      {
+        "name": "Radio",
+        "icon": "antenna",
+        "umsatz": 139.1,
+        "gewinn": 25.6,
+        "text": "Lokale Radiosender in 13 Märkten. 139,1 Mio. $ Umsatz, 25,6 Mio. $ bereinigtes EBITDA."
+      },
+      {
+        "name": "Digital",
+        "icon": "phone",
+        "umsatz": 47.8,
+        "gewinn": 2.5,
+        "text": "Webseiten, Podcasts und Streaming. 47,8 Mio. $ Umsatz, 2,5 Mio. $ bereinigtes EBITDA."
+      },
+      {
+        "name": "Reach Media",
+        "icon": "mega",
+        "umsatz": 31.1,
+        "gewinn": -1.6,
+        "text": "Landesweite Radioshows und Events. 31,1 Mio. $ Umsatz, 1,6 Mio. $ Minus beim bereinigten EBITDA."
+      }
     ]
   },
   "schaetzfrage": {
-    "frage": "Kabel-TV bringt 42 % vom Umsatz. Wie viel vom bereinigten EBITDA aller Sparten?",
-    "antwort": 69,
+    "frage": "Um wie viel Prozent sank der Konzernumsatz 2025?",
+    "antwort": 17,
     "einheit": "%",
-    "text": "60,4 von 86,9 Mio. $ Sparten-EBITDA kamen 2025 aus dem Kabelfernsehen."
+    "text": "Der Umsatz fiel 2025 um 16,7 % auf 374,4 Mio. $, nach 449,7 Mio. $ im Jahr davor."
   },
   "staerken": [
-    { "icon": "users", "titel": "Klare Zielgruppe", "kurz": "Medien für Afroamerikaner.", "text": "Radio, Fernsehen und Web richten sich an ein afroamerikanisches Publikum. Werbekunden erreichen diese Gruppe über alle Kanäle aus einer Hand." },
-    { "icon": "antenna", "titel": "Sender in großen Städten", "kurz": "Viele Hörer in Atlanta und Houston.", "text": "Urban One betreibt Radiosender in 13 Märkten mit großem afroamerikanischem Bevölkerungsanteil, darunter Atlanta, Washington und Houston." },
-    { "icon": "loop", "titel": "Feste Gebühren", "kurz": "Kabelfirmen zahlen je Abonnent.", "text": "69,4 Mio. $ kamen 2025 aus Verbreitungsgebühren der Kabelanbieter. Diese Einnahmen hängen weniger von der Werbekonjunktur ab." }
+    {
+      "icon": "users",
+      "titel": "Klare Zielgruppe",
+      "kurz": "Schwarze Amerikaner im Fokus.",
+      "text": "Radio, Fernsehen und Digitalangebote richten sich an dasselbe Publikum. Werbekunden erreichen es über mehrere Kanäle aus einer Hand."
+    },
+    {
+      "icon": "film",
+      "titel": "Starker TV-Sender",
+      "kurz": "TV One in über 30 Mio. Haushalten.",
+      "text": "Das Kabelfernsehen bringt den größten Teil des Sparten-EBITDA: 60,4 Mio. $ im Jahr 2025."
+    },
+    {
+      "icon": "down",
+      "titel": "Schulden gesenkt",
+      "kurz": "430 statt 579 Mio. $.",
+      "text": "Die langfristigen Schulden sanken bis Ende 2025 auf 429,7 Mio. $, nach 579,1 Mio. $ ein Jahr zuvor."
+    }
   ],
   "risiken": [
-    { "icon": "down", "titel": "Sinkender Umsatz", "kurz": "2025 minus 16,7 %.", "text": "Der Umsatz fiel 2025 von 449,7 auf 374,4 Mio. $. Radio- und TV-Werbung sowie Kabelgebühren gingen zurück, Wahlwerbung fiel fast ganz weg." },
-    { "icon": "bank", "titel": "Hohe Schulden", "kurz": "Rund 363 Mio. $ Anleihen.", "text": "Ende 2025 standen Anleihen von rund 363 Mio. $ aus, verzinst mit 7,4 bis 10,5 %. 2025 kostete das 38,8 Mio. $ Zinsen." },
-    { "icon": "eye", "titel": "Schwächen in der Kontrolle", "kurz": "Mängel bei internen Kontrollen.", "text": "Das Unternehmen meldet wesentliche Schwächen der internen Finanzkontrollen zum Jahresende 2025. Deren Behebung kostet Zeit und Geld." }
+    {
+      "icon": "mega",
+      "titel": "Weniger Werbegeld",
+      "kurz": "Radio-Umsatz um 16 % gesunken.",
+      "text": "Radio und Digital leben von Werbung. 2025 fielen die Radio-Erlöse auf 139,1 Mio. $ nach 165,8 Mio. $."
+    },
+    {
+      "icon": "chart",
+      "titel": "Hohe Abschreibungen",
+      "kurz": "191,8 Mio. $ im Jahr 2025.",
+      "text": "Urban One schrieb 2025 Firmenwerte und Senderlizenzen um 191,8 Mio. $ ab. Daraus entstand ein Nettoverlust von 146,9 Mio. $."
+    },
+    {
+      "icon": "pct",
+      "titel": "Teure Schulden",
+      "kurz": "Zinsen bis 10,5 %.",
+      "text": "Ein Teil der Anleihen trägt 7,4 bis 10,5 % Zinsen. Die Zinslast drückt bei sinkenden Umsätzen stärker auf das Ergebnis."
+    }
   ],
   "quiz": {
-    "frage": "Welche Sparte von Urban One bringt den meisten Umsatz?",
-    "optionen": ["Radio", "Kabelfernsehen", "Digital"],
+    "frage": "Welche Sparte brachte 2025 den meisten Umsatz?",
+    "optionen": [
+      "Radio",
+      "Kabelfernsehen",
+      "Digital"
+    ],
     "richtig": 1,
-    "text": "Kabelfernsehen mit TV One und CLEO TV brachte 2025 rund 159 Mio. $, Radio 139 Mio. $."
+    "text": "Das Kabelfernsehen lag mit 159,0 Mio. $ knapp vor dem Radio mit 139,1 Mio. $."
   },
   "belege": [
-    { "titel": "Urban One: Jahresbericht 2025 (Form 10-K, Sparten, Erlösarten, Schulden)", "url": "https://www.sec.gov/Archives/edgar/data/1041657/000104165726000016/uone-20251231.htm", "abgerufen": "2026-12-07" },
-    { "titel": "Urban One: Pflichtmitteilungen bei der SEC (EDGAR)", "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001041657&type=10-K", "abgerufen": "2026-12-07" }
+    {
+      "titel": "Urban One: Jahresbericht 2025 (Form 10-K, SEC)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1041657/000104165726000016/uone-20251231.htm",
+      "abgerufen": "2026-12-07"
+    },
+    {
+      "titel": "Urban One, Inc. Reports Fourth Quarter 2025 Results (Finviz)",
+      "url": "https://finviz.com/news/336745/urban-one-inc-reports-fourth-quarter-2025-results",
+      "abgerufen": "2026-12-07"
+    }
   ]
 }

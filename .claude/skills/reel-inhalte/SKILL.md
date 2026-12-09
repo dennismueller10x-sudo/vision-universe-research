@@ -20,7 +20,17 @@ Aufbau, Ton und Länge: `aktie/reel-content/AMZN.json`. Regeln: `docs/publishing
    im Universum) → bei neuem Kürzel unter dem neuen Kürzel neu anlegen, sonst die Datei entfernen. Aktien ohne eigenes Geschäft
    (SPAC, Fonds, Trust, börsennotierte Anleihe, delistet) bekommen keine Datei, sondern einen Eintrag mit Grund in
    `products/aktie/producer/reel-ausgelassen.json`; die Warteschlange überspringt sie dann. Nennt der Auftrag Aktien, gelten die.
-3. **Recherchieren, je Aktie.** Zuerst die Quellen des Unternehmens: Jahresbericht (Form 10-K), Ergebnis-Mitteilung zum
+3. **Aktualisieren (schneller Weg, Owner 09.12.2026).** Für jede Datei mit Grund „neuer Bericht“, „neues Geschäftsjahr“ oder
+   „ohne Datenstand“ zuerst das Paket bauen: `node products/aktie/producer/reel-paket.mjs <T …> --out <ordner>`. Es enthält die
+   SEC-Kennzahlen (Jahr, Quartale), alle Meldungen seit dem Datenstand mit Adresse (wesentliche markiert: Übernahme/Verkauf
+   abgeschlossen, Delisting, Insolvenz, Kontrollwechsel, Fusionsunterlagen), die offenen Beträge der Faktenprüfung und die
+   Gattungen derselben Firma. Dann nur lesen, was das Paket nennt: die Ergebnis-Mitteilung zum neuen Bericht (8-K Item 2.02,
+   Anlage 99.1) und jede wesentliche Meldung; den 10-Q/10-K nur für eine Zahl, die dort allein steht. Nur die Sätze ändern,
+   die der neue Stand berührt (Zahlen mit Zeitraum, Ereignisse, Zeitform); was stimmt, bleibt. `datenstand` auf das Periodenende
+   des neuen Berichts. Bei mehreren Gattungen nur die Hauptdatei schreiben, dann `node products/aktie/producer/reel-klassen.mjs --sync`.
+   Geschäftsjahr neu (10-K): Sparten und Geldquellen auf das neue Jahr bringen, dann wie eine neue Datei prüfen.
+   Ein Betrag unter „offen“ in Hook, Schätzfrage oder Quiz braucht einen Beleg, der ihn wörtlich nennt; sonst ersetzen oder streichen.
+4. **Recherchieren, je Aktie (neue Datei).** Zuerst die Quellen des Unternehmens: Jahresbericht (Form 10-K), Ergebnis-Mitteilung zum
    Geschäftsjahr, Investor-Relations-Seite; danach große Medien. Mindestens zwei Belege mit Adresse.
    - **Identität zuerst (Audit 08.12.2026):** Ticker, Firmenname und CIK der Aktiendatei müssen zum Emittenten der Belege
      passen. Nach Übernahme, Umbenennung oder Tickerwechsel (SUPN: seit 03.11.2026 Indivior unter neuem Namen, nicht mehr
@@ -40,14 +50,16 @@ Aufbau, Ton und Länge: `aktie/reel-content/AMZN.json`. Regeln: `docs/publishing
      jüngsten Geschäftsjahr; laufende Zahlen aus dem 10-Q dürfen in Stärken/Risiken stehen, mit Zeitraum.
    - **`datenstand`** (Pflicht): Periodenende des jüngsten berücksichtigten 10-Q oder 10-K (JJJJ-MM-TT), z. B. `2026-09-30`.
      Die Warteschlange vergleicht ihn mit den SEC-Meldungen; nur eintragen, was wirklich gelesen wurde.
-4. **Schreiben.** Felder wie in der Vorlage. Der Hook ist ein Satz, der überrascht und stimmt (höchstens 90 Zeichen, ein Wort
+5. **Schreiben.** Felder wie in der Vorlage. Der Hook ist ein Satz, der überrascht und stimmt (höchstens 90 Zeichen, ein Wort
    darf mit `*Sternen*` hervorgehoben sein). Die Schätzfrage fragt nach einer Zahl von 0 bis 100, die überrascht. Icons nur aus
    `VUReel.ICONS`. Ton: einfach, konkret, kein Hype. Keine Empfehlung, kein Kursziel, keine Aussage über den künftigen Kurs.
-5. **Prüfen.** `node products/aktie/producer/build-reel-index.mjs` (prüft jede Datei, schreibt das Verzeichnis), dann
+6. **Prüfen.** `node products/aktie/producer/reel-check.mjs <T …>` (Schema, Sparten, Faktenprüfung gegen die SEC-Zahlen: Datenstand,
+   Geldquellen, Margen-Schätzfrage), `node products/aktie/producer/reel-klassen.mjs` (eine Firma, ein Inhalt), dann
+   `node products/aktie/producer/build-reel-index.mjs` (prüft jede Datei, schreibt das Verzeichnis), dann
    `node --test products/aktie/tests/reel.test.mjs`. Jede Zahl der Datei noch einmal gegen ihren Beleg lesen.
    Wer AMZN oder TSLA ändert (oder `aktie/reel.js`/`reel.css`): `node landing/scripts/reels.mjs`, denn die Website
    www.visionuniverse.de zeigt diese beiden Reels mit demselben Player (`landing/web/reel/`, Test `core/tests/www-reels.test.mjs`).
-6. **Veröffentlichen.** Ein Commit, ein PR „Reel-Inhalte: <Ticker …>“, Label `merge-bereit`.
+7. **Veröffentlichen.** Ein Commit, ein PR „Reel-Inhalte: <Ticker …>“, Label `merge-bereit`.
 
 Nicht nehmen: Zahlen, die nur ein Dritter nennt; Vorwürfe gegen Personen; alles, was sich nicht belegen lässt. Lieber eine
 Szene weniger (Feld weglassen) als eine unbelegte Zahl.

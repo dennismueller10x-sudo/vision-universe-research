@@ -1,0 +1,128 @@
+#!/usr/bin/env node
+/* Aktualisierungs-Paket je Reel (Owner 09.12.2026: schnell und günstig aktualisieren, nichts falsch, veraltet oder doppelt).
+   Statt ganze Berichte zu lesen, bekommt der Schreiber je Aktie ein kurzes Paket:
+   - die SEC-Kennzahlen der Firma (jüngstes Jahr, jüngste Quartale, neun Monate) aus quant/data/sec/consumer (ohne Netz),
+   - alle Meldungen seit dem Datenstand der Datei (data.sec.gov/submissions: 10-Q/10-K/20-F/6-K/8-K mit Items, Form 25 usw.)
+     mit Adresse, die wesentlichen markiert (Übernahme, Verkauf, Delisting, Insolvenz, Chefwechsel, Fusion),
+   - die offenen Beträge der Faktenprüfung (reel-fakten.mjs) und die Gattungen derselben Firma (reel-klassen.mjs).
+   node products/aktie/producer/reel-paket.mjs NVDA MSFT [--out <ordner>] [--cache <ordner>] [--json]
+   node products/aktie/producer/reel-paket.mjs --ereignisse [--seit 2026-12-01]   wesentliche Meldungen nach dem Stand aller Dateien
+   Netz nur für data.sec.gov/submissions (User-Agent aus SEC_USER_AGENT, sonst ohne Kontakt). Schreibt nur nach --out/--cache. */
+import { readFileSync, writeFileSync, readdirSync, existsSync, mkdirSync } from "node:fs";
+import { join, dirname } from "node:path";
+import { tmpdir } from "node:os";
+import { fileURLToPath } from "node:url";
+import { bundle, pruefe } from "./reel-fakten.mjs";
+import { gruppen } from "./reel-klassen.mjs";
+
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..", "..", "..");
+const STOCKS = join(ROOT, "discover", "data", "stocks", "US_REAL"), DIR = join(ROOT, "aktie", "reel-content");
+const UA = process.env.SEC_USER_AGENT || "VisionUniverse research";
+
+/* 8-K-Items, die den Text eines Reels ändern können (Form 8-K, General Instructions). */
+export const ITEMS = {
+  "1.01": "Wesentlicher Vertrag", "1.02": "Vertrag beendet", "1.03": "Insolvenz", "2.01": "Kauf oder Verkauf abgeschlossen",
+  "2.02": "Ergebnis-Mitteilung", "2.05": "Restrukturierung", "2.06": "Wertminderung", "3.01": "Börsennotierung gefährdet oder beendet",
+  "3.03": "Rechte der Aktionäre geändert", "5.01": "Kontrollwechsel", "5.02": "Vorstand oder Aufsichtsrat geändert",
+  "5.03": "Satzung oder Geschäftsjahr geändert", "7.01": "Mitteilung (Reg FD)", "8.01": "Sonstiges Ereignis"
+};
+export const WESENTLICH = new Set(["1.03", "2.01", "3.01", "5.01", "2.05", "2.06"]);
+const FORMEN = /^(10-K|10-Q|20-F|40-F|6-K|8-K|25|25-NSE|15-12[BG]|DEFM14A|PREM14A|SC 14D9|SC TO-T|S-4|F-4|NT 10-[KQ])(\/A)?$/;
+const WESENTLICHE_FORM = /^(25|25-NSE|15-12[BG]|DEFM14A|PREM14A|SC 14D9|SC TO-T|S-4|F-4|NT 10-[KQ])$/;
+
+export function meldungen(sub, seit) {
+  const r = (sub && sub.filings && sub.filings.recent) || {}, out = [];
+  for (let i = 0; i < (r.form || []).length; i++) {
+    const form = r.form[i], datum = r.filingDate[i];
+    if (datum <= seit || !FORMEN.test(form)) continue;
+    const items = String(r.items[i] || "").split(",").map((x) => x.trim()).filter(Boolean);
+    const accn = r.accessionNumber[i], cik = String(+sub.cik);
+    out.push({ datum, form, periode: r.reportDate[i] || null, items: items.map((x) => x + (ITEMS[x] ? " " + ITEMS[x] : "")),
+      wesentlich: WESENTLICHE_FORM.test(form.replace(/\/A$/, "")) || items.some((x) => WESENTLICH.has(x)),
+      url: "https://www.sec.gov/Archives/edgar/data/" + cik + "/" + accn.replace(/-/g, "") + "/" + (r.primaryDocument[i] || "") });
+  }
+  return out.sort((a, b) => a.datum.localeCompare(b.datum));
+}
+
+async function submissions(cik, cache) {
+  const id = String(cik).padStart(10, "0"), f = join(cache, "CIK" + id + ".json"), heute = new Date().toISOString().slice(0, 10);
+  if (existsSync(f)) { const j = JSON.parse(readFileSync(f, "utf8")); if (j._abgerufen === heute) return j; }
+  for (let v = 0; v < 3; v++) {
+    const res = await fetch("https://data.sec.gov/submissions/CIK" + id + ".json", { headers: { "User-Agent": UA, "Accept": "application/json" } });
+    if (res.ok) { const j = await res.json(); j._abgerufen = heute; writeFileSync(f, JSON.stringify(j)); await new Promise((r) => setTimeout(r, 120)); return j; }
+    await new Promise((r) => setTimeout(r, 1000 * (v + 1)));
+  }
+  return null;
+}
+
+/* Kennzahlen aus dem SEC-Bündel: jüngstes Geschäftsjahr und die jüngsten Quartale. */
+export function kennzahlen(b) {
+  if (!b) return null;
+  const M = ["revenue", "gross_profit", "operating_income", "net_income", "operating_cash_flow", "cash_and_equivalents", "long_term_debt", "total_debt"];
+  const row = (art, m, pick) => { const rows = ((b[art] || {})[m] || []).filter((r) => Array.isArray(r)); return pick(rows); };
+  const jahr = {}, quartale = {};
+  for (const m of M) {
+    const a = row("annual", m, (r) => r.filter((x) => x[1] === "FY").slice(-2));
+    if (a.length) jahr[m] = a.map((x) => ({ gj: x[0], ende: x[2], wert: x[3], eingereicht: x[4] }));
+    const q = row("quarterly", m, (r) => r.slice(-5));
+    if (q.length) quartale[m] = q.map((x) => ({ gj: x[0], q: x[1], ende: x[2], wert: x[3] }));
+  }
+  return { name: b.name, jahr, quartale };
+}
+
+export async function paket(t, { cache = join(tmpdir(), "vu-sec-submissions") } = {}) {
+  mkdirSync(cache, { recursive: true });
+  const c = JSON.parse(readFileSync(join(DIR, t + ".json"), "utf8"));
+  const d = existsSync(join(STOCKS, t + ".json")) ? JSON.parse(readFileSync(join(STOCKS, t + ".json"), "utf8")) : null;
+  const cik = d && d.fundamentals && d.fundamentals.cik, b = bundle(t);
+  const seit = c.datenstand || (c.stand ? new Date(Date.parse(c.stand) - 120 * 864e5).toISOString().slice(0, 10) : "2025-01-01");
+  const sub = cik ? await submissions(cik, cache) : null;
+  const g = gruppen().find((x) => x.haupt === t || x.kopien.includes(t));
+  return { ticker: t, firma: (sub && sub.name) || (d && d.companyName), cik: cik || null, frueherNamen: ((sub && sub.formerNames) || []).slice(0, 3).map((x) => x.name),
+    tickerBeiSec: (sub && sub.tickers) || [], boerse: (sub && sub.exchanges) || [], stand: c.stand, datenstand: c.datenstand || null,
+    gattungen: g ? { haupt: g.haupt, kopien: g.kopien } : null,
+    meldungenSeitDatenstand: sub ? meldungen(sub, seit) : null, kennzahlen: kennzahlen(b), pruefung: pruefe(c, b), inhalt: c };
+}
+
+const md = (p) => {
+  const z = (v) => typeof v === "number" ? (Math.abs(v) >= 1e9 ? (v / 1e9).toFixed(2) + " Mrd." : (v / 1e6).toFixed(1) + " Mio.") : "–";
+  const L = ["# " + p.ticker + " – " + (p.firma || "") + " (CIK " + p.cik + ")", "Datei: stand " + p.stand + ", datenstand " + (p.datenstand || "fehlt") +
+    (p.gattungen ? "; Gattungen: Haupt " + p.gattungen.haupt + ", Kopien " + p.gattungen.kopien.join(", ") + " (nur die Hauptdatei schreiben, dann reel-klassen.mjs --sync)" : ""),
+    "SEC: Ticker " + p.tickerBeiSec.join(", ") + " · Börse " + p.boerse.join(", ") + (p.frueherNamen.length ? " · früher: " + p.frueherNamen.join("; ") : ""), "", "## Meldungen seit dem Datenstand"];
+  if (!p.meldungenSeitDatenstand) L.push("(SEC-Liste nicht abrufbar)");
+  else if (!p.meldungenSeitDatenstand.length) L.push("keine");
+  for (const m of p.meldungenSeitDatenstand || []) L.push("- " + (m.wesentlich ? "**WESENTLICH** " : "") + m.datum + " " + m.form + (m.periode ? " (Periode " + m.periode + ")" : "") + (m.items.length ? " – " + m.items.join("; ") : "") + " – " + m.url);
+  L.push("", "## SEC-Kennzahlen (USD)");
+  for (const [m, rows] of Object.entries((p.kennzahlen && p.kennzahlen.jahr) || {})) L.push("- " + m + " Jahr: " + rows.map((r) => "GJ" + r.gj + " (bis " + r.ende + ") " + z(r.wert)).join(" · "));
+  for (const [m, rows] of Object.entries((p.kennzahlen && p.kennzahlen.quartale) || {})) L.push("- " + m + " Quartale: " + rows.map((r) => r.gj + r.q + " (bis " + r.ende + ") " + z(r.wert)).join(" · "));
+  L.push("", "## Prüfung", ...p.pruefung.fehler.map((x) => "- FEHLER " + x), ...p.pruefung.offen.map((x) => "- offen (Beleg nötig oder ersetzen) " + x), "", "## Inhalt", "```json", JSON.stringify(p.inhalt), "```");
+  return L.join("\n");
+};
+
+const MAIN = process.argv[1] === fileURLToPath(import.meta.url);
+if (MAIN) {
+  const a = process.argv.slice(2), arg = (k) => { const i = a.indexOf(k); return i >= 0 ? a[i + 1] : null; };
+  const cache = arg("--cache") || join(tmpdir(), "vu-sec-submissions"), out = arg("--out");
+  const ts = a.filter((x, i) => !x.startsWith("--") && !["--out", "--cache", "--seit"].includes(a[i - 1]));
+  if (a.includes("--ereignisse")) {
+    /* Für Dateien, die schon aktuell sind: wesentliche Meldungen nach dem Stand der Datei. */
+    const list = ts.length ? ts : readdirSync(DIR).filter((f) => f.endsWith(".json") && f !== "index.json").map((f) => f.slice(0, -5));
+    const seitMin = arg("--seit") || "0000", treffer = [];
+    for (const t of list) {
+      const c = JSON.parse(readFileSync(join(DIR, t + ".json"), "utf8")), d = existsSync(join(STOCKS, t + ".json")) ? JSON.parse(readFileSync(join(STOCKS, t + ".json"), "utf8")) : null;
+      const cik = d && d.fundamentals && d.fundamentals.cik; if (!cik) continue;
+      mkdirSync(cache, { recursive: true });
+      const sub = await submissions(cik, cache), seit = c.stand > seitMin ? c.stand : seitMin;
+      const w = sub ? meldungen(sub, seit).filter((m) => m.wesentlich) : [];
+      if (w.length) treffer.push({ ticker: t, stand: c.stand, meldungen: w });
+    }
+    if (a.includes("--json")) console.log(JSON.stringify(treffer, null, 1));
+    else { console.log(treffer.length + " Reels mit wesentlichen Meldungen nach ihrem Stand:"); for (const x of treffer) console.log(x.ticker.padEnd(7) + x.meldungen.map((m) => m.datum + " " + m.form + (m.items.length ? " " + m.items.join("/") : "")).join("; ")); }
+  } else {
+    for (const t of ts) {
+      const p = await paket(t, { cache });
+      const text = a.includes("--json") ? JSON.stringify(p, null, 1) : md(p);
+      if (out) { mkdirSync(out, { recursive: true }); writeFileSync(join(out, t + (a.includes("--json") ? ".json" : ".md")), text + "\n"); } else console.log(text + "\n");
+    }
+  }
+}

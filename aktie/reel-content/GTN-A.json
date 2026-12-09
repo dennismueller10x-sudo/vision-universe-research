@@ -2,13 +2,13 @@
   "schema": "vu-reel-content-1",
   "ticker": "GTN-A",
   "stand": "2026-12-09",
-  "hook": "Fast die Hälfte des Umsatzes zahlen *Kabelanbieter*, nicht Werbekunden.",
-  "satz": "Einer der größten Betreiber lokaler Fernsehsender in den USA, der an Werbung und an Gebühren der Kabel- und Streaminganbieter verdient.",
+  "hook": "Fast die Hälfte des Geldes zahlen *Kabelanbieter*, nicht Werbekunden.",
+  "satz": "Einer der größten Besitzer von Lokalsendern in den USA. Laut Jahresbericht 2025 in 114 Fernsehmärkten, 2026 kamen weitere Sender durch Zukäufe hinzu.",
   "karte": "Lokalfernsehen in 114 US-Märkten",
   "bausteine": [
     {
       "icon": "antenna",
-      "name": "TV-Sender"
+      "name": "Lokalsender"
     },
     {
       "icon": "mega",
@@ -24,18 +24,18 @@
     "einheit": "Mio. $",
     "items": [
       {
-        "name": "Rundfunk",
+        "name": "Fernsehen",
         "icon": "antenna",
         "umsatz": 2988,
         "gewinn": 513,
-        "text": "Lokale TV-Sender, meist mit Netzwerken wie CBS, NBC, ABC oder FOX. 2.988 Mio. $ Umsatz, 513 Mio. $ Ergebnis."
+        "text": "Lokalsender mit Werbung und Einspeisegebühren. 2.988 Mio. $ Umsatz, 513 Mio. $ operativer Sparten-Gewinn."
       },
       {
         "name": "Produktionsfirmen",
         "icon": "film",
         "umsatz": 107,
         "gewinn": -6,
-        "text": "Raycom Sports, PowerNation Studios und Filmstudios in Atlanta. 107 Mio. $ Umsatz, 6 Mio. $ Verlust."
+        "text": "Sportproduktion, Studios wie Assembly Atlanta, Auto-Sendungen. 107 Mio. $ Umsatz, 6 Mio. $ operativer Verlust."
       }
     ]
   },
@@ -43,61 +43,61 @@
     "gj": 2025,
     "items": [
       {
-        "name": "Werbung",
+        "name": "Lokale Werbung",
         "icon": "mega",
         "anteil": 47,
-        "text": "Lokale und landesweite Werbekunden zahlen für Sendezeit und digitale Werbung."
+        "text": "Werbespots im Fernsehen und digital, ohne Wahlwerbung: 1.452 Mio. $."
       },
       {
         "name": "Einspeisegebühren",
         "icon": "loop",
         "anteil": 46,
-        "text": "Kabel-, Satelliten- und Streaminganbieter zahlen für das Recht, die Sender zu zeigen."
+        "text": "Kabel- und Satellitenanbieter zahlen, um die Sender weiterzuverbreiten: 1.429 Mio. $."
       },
       {
         "name": "Produktionsfirmen",
         "icon": "film",
         "anteil": 3,
-        "text": "Sportproduktionen, TV-Formate und Studiovermietung."
-      },
-      {
-        "name": "Politische Werbung",
-        "icon": "users",
-        "anteil": 1,
-        "text": "Wahlwerbung, im Jahr ohne große Wahl sehr gering."
+        "text": "Sportproduktion, Veranstaltungen und Studiovermietung: 107 Mio. $."
       },
       {
         "name": "Sonstiges",
         "icon": "dots",
         "anteil": 2,
-        "text": "Weitere, kleinere Erlöse des Konzerns."
+        "text": "Unter anderem Turmvermietung und Auftragsproduktionen: 65 Mio. $."
+      },
+      {
+        "name": "Wahlwerbung",
+        "icon": "users",
+        "anteil": 1,
+        "text": "Politische Werbung: 2025 nur 42 Mio. $, im Wahljahr 2024 waren es 497 Mio. $."
       }
     ]
   },
   "schaetzfrage": {
-    "frage": "Wie viel Prozent des Umsatzes kamen 2024, im Wahljahr, aus politischer Werbung?",
-    "antwort": 14,
+    "frage": "Wahlwerbung brachte im Wahljahr 2024 497 Mio. $. Wie viele Prozent davon blieben 2025?",
+    "antwort": 8,
     "einheit": "%",
-    "text": "2024 brachte Wahlwerbung 497 Mio. $ oder 14 % des Umsatzes, 2025 nur 42 Mio. $ oder 1 %."
+    "text": "2025 kamen nur 42 Mio. $ aus politischer Werbung, rund 8 % des Vorjahres. Der Umsatz schwankt deshalb mit dem Wahlkalender."
   },
   "staerken": [
     {
       "icon": "star",
       "titel": "Oft Marktführer",
-      "kurz": "Nummer eins in 77 Märkten.",
-      "text": "In 77 von 113 gemessenen Märkten hat Gray laut Nielsen den meistgesehenen Sender, in 97 Märkten den ersten oder zweiten."
+      "kurz": "Nr. 1 in 77 von 113 Märkten.",
+      "text": "Laut Nielsen hatten Grays Sender 2025 in 77 von 113 gemessenen Märkten die höchste Reichweite, in 97 Märkten Platz 1 oder 2."
     },
     {
-      "icon": "globe",
-      "titel": "Große Reichweite",
-      "kurz": "Rund 37 % der US-Haushalte.",
-      "text": "Laut Jahresbericht 2025 deckten die Sender 114 Märkte ab und erreichten etwa 37 % aller US-Fernsehhaushalte. 2026 kamen weitere Sender durch Zukäufe hinzu."
+      "icon": "dollar",
+      "titel": "Feste Gebühreneinnahmen",
+      "kurz": "1.429 Mio. $ von Verbreitern.",
+      "text": "Kabel- und Satellitenanbieter zahlen für die Weiterverbreitung der Sender. Diese Einnahmen hängen nicht vom Werbemarkt ab."
     },
     {
-      "icon": "loop",
-      "titel": "Feste Gebühren",
-      "kurz": "46 % Umsatz aus Einspeisung.",
-      "text": "Einspeisegebühren der Kabel- und Streaminganbieter brachten 2025 rund 1,43 Mrd. $ und hängen nicht von Wahljahren ab."
+      "icon": "pin",
+      "titel": "Lokale Nachrichten",
+      "kurz": "Eigene Inhalte in jeder Region.",
+      "text": "Laut Gray prägen vor allem selbst produzierte Lokalnachrichten die Marke eines Senders. Darauf baut das Unternehmen in seinen Märkten."
     }
   ],
   "risiken": [
@@ -109,9 +109,9 @@
     },
     {
       "icon": "down",
-      "titel": "Kabelkunden kündigen",
-      "kurz": "Weniger klassische TV-Abos.",
-      "text": "Viele Haushalte verzichten auf Kabelfernsehen oder verkleinern ihr Abo. Das kann die Einspeisegebühren und die Reichweite schmälern."
+      "titel": "Abwanderung zum Streaming",
+      "kurz": "Weniger klassische Kabelkunden.",
+      "text": "Wer sein Kabelabo kündigt oder verkleinert, senkt Einspeisegebühren und Reichweite. Gray nennt das im Jahresbericht als Risiko."
     },
     {
       "icon": "cal",
@@ -121,14 +121,14 @@
     }
   ],
   "quiz": {
-    "frage": "Wie viele Stimmen hat eine A-Aktie von Gray Media?",
+    "frage": "Wie hieß Gray Media bis Anfang 2025?",
     "optionen": [
-      "Eine",
-      "Fünf",
-      "Zehn"
+      "Gray Television",
+      "Gray Broadcasting",
+      "Albany Herald"
     ],
-    "richtig": 2,
-    "text": "Die Class-A-Aktie hat 10 Stimmen je Aktie, die Stammaktie eine. Bei der Dividende sind beide gleichgestellt."
+    "richtig": 0,
+    "text": "Am 1. Januar 2025 wurde aus Gray Television Gray Media. Gegründet wurde die Firma 1897 als Verlag des Albany Herald."
   },
   "belege": [
     {
@@ -142,13 +142,13 @@
       "abgerufen": "2026-12-09"
     },
     {
-      "titel": "Gray Media: Form 10-K für 2025 (Sparten, Erlösarten, Reichweite, Risiken)",
+      "titel": "Gray Media: Jahresbericht 2025 (Form 10-K, Sparten und Umsatzarten)",
       "url": "https://www.sec.gov/Archives/edgar/data/43196/000143774926005803/gtn20251231_10k.htm",
       "abgerufen": "2026-12-06"
     },
     {
-      "titel": "Gray Media Reports Fourth Quarter Results Exceeding Guidance",
-      "url": "https://www.globenewswire.com/news-release/2026/02/26/3245349/0/en/Gray-Media-Reports-Fourth-Quarter-Results-Exceeding-Guidance.html",
+      "titel": "Gray Media: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung)",
+      "url": "https://www.sec.gov/Archives/edgar/data/43196/000143774926005740/ex_924265.htm",
       "abgerufen": "2026-12-06"
     }
   ],

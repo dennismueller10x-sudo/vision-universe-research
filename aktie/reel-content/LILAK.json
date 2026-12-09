@@ -2,49 +2,124 @@
   "schema": "vu-reel-content-1",
   "ticker": "LILAK",
   "stand": "2026-12-06",
-  "hook": "Ein Netzbetreiber für Inseln, verbunden durch fast 35.000 km *Unterseekabel*.",
-  "satz": "Ein Telekomkonzern, der Internet, Mobilfunk, Fernsehen und Firmennetze in Puerto Rico, Panama, Costa Rica und der Karibik anbietet.",
-  "karte": "Telekom für Karibik und Mittelamerika",
+  "hook": "Ein Telefonkonzern für über *20* Länder in Lateinamerika und der Karibik.",
+  "satz": "Ein Kommunikationskonzern, der in der Karibik und Lateinamerika Mobilfunk, Internet und Fernsehen anbietet und Seekabel betreibt.",
+  "karte": "Telekom für die Karibik",
   "bausteine": [
-    { "icon": "antenna", "name": "Mobilfunk" },
-    { "icon": "home", "name": "Internet" },
-    { "icon": "globe", "name": "Seekabel" }
+    {
+      "icon": "phone",
+      "name": "Mobilfunk"
+    },
+    {
+      "icon": "home",
+      "name": "Festnetz, TV"
+    },
+    {
+      "icon": "antenna",
+      "name": "Seekabel"
+    }
   ],
   "segmente": {
     "gj": 2025,
     "einheit": "Mio. $",
     "items": [
-      { "name": "Karibik", "icon": "globe", "umsatz": 1455.0, "gewinn": 672.9, "text": "Über 20 Länder, darunter Jamaika. 1.455 Mio. $ Umsatz, 672,9 Mio. $ bereinigtes Ergebnis vor Abschreibungen." },
-      { "name": "Puerto Rico", "icon": "antenna", "umsatz": 1199.2, "gewinn": 353.4, "text": "Puerto Rico und die US-Jungferninseln. 1.199 Mio. $ Umsatz, 353,4 Mio. $ Ergebnis vor Abschreibungen." },
-      { "name": "Panama", "icon": "phone", "umsatz": 783.5, "gewinn": 298.9, "text": "Mobilfunk, Internet und Firmenkunden in Panama. 783,5 Mio. $ Umsatz, 298,9 Mio. $ Ergebnis vor Abschreibungen." },
-      { "name": "Costa Rica", "icon": "home", "umsatz": 632.2, "gewinn": 235.5, "text": "Mobilfunk und Kabelnetz in Costa Rica. 632,2 Mio. $ Umsatz, 235,5 Mio. $ Ergebnis vor Abschreibungen." },
-      { "name": "Liberty Networks", "icon": "globe", "umsatz": 471.0, "gewinn": 258.4, "text": "Seekabel und Glasfaser für Netzbetreiber und Großkunden. 471,0 Mio. $ Umsatz, 258,4 Mio. $ Ergebnis vor Abschreibungen." }
+      {
+        "name": "Liberty Caribbean",
+        "icon": "globe",
+        "umsatz": 1455,
+        "gewinn": 672.9,
+        "text": "Karibik-Inseln wie Jamaika. 1.455,0 Mio. $ Umsatz, 672,9 Mio. $ bereinigtes OIBDA."
+      },
+      {
+        "name": "Liberty Puerto Rico",
+        "icon": "pin",
+        "umsatz": 1199.2,
+        "gewinn": 353.4,
+        "text": "Mobilfunk und Internet in Puerto Rico. 1.199,2 Mio. $ Umsatz, 353,4 Mio. $ bereinigtes OIBDA."
+      },
+      {
+        "name": "C&W Panama",
+        "icon": "phone",
+        "umsatz": 783.5,
+        "gewinn": 298.9,
+        "text": "Mobilfunk und Firmenkunden in Panama. 783,5 Mio. $ Umsatz, 298,9 Mio. $ bereinigtes OIBDA."
+      },
+      {
+        "name": "Liberty Costa Rica",
+        "icon": "phone",
+        "umsatz": 632.2,
+        "gewinn": 235.5,
+        "text": "Mobilfunk und Festnetz in Costa Rica. 632,2 Mio. $ Umsatz, 235,5 Mio. $ bereinigtes OIBDA."
+      },
+      {
+        "name": "Liberty Networks",
+        "icon": "antenna",
+        "umsatz": 471,
+        "gewinn": 258.4,
+        "text": "Seekabel und Netze für Firmen. 471,0 Mio. $ Umsatz, 258,4 Mio. $ bereinigtes OIBDA."
+      }
     ]
   },
-  "schaetzfrage": {
-    "frage": "Wie viel Prozent vom Umsatz bleiben bei der Seekabel-Sparte vor Abschreibungen als Ergebnis?",
-    "antwort": 55,
-    "einheit": "%",
-    "text": "Bei Liberty Networks waren es 2025 rund 54,9 %, in Puerto Rico nur 29,5 %."
-  },
   "staerken": [
-    { "icon": "globe", "titel": "Eigenes Seekabelnetz", "kurz": "Fast 35.000 km unter Wasser.", "text": "Liberty Networks verbindet über Seekabel und Glasfaser mehr als 30 Märkte in der Region und vermietet Kapazität an andere Netzbetreiber." },
-    { "icon": "antenna", "titel": "5G in Puerto Rico", "kurz": "Über 95 % der Bevölkerung erreicht.", "text": "In Puerto Rico und auf den US-Jungferninseln erreicht das 5G-fähige Netz laut Jahresbericht über 95 % der Bevölkerung." },
-    { "icon": "users", "titel": "Viele Länder, viele Kunden", "kurz": "Rund 9.000 Vollzeitkräfte.", "text": "Das Geschäft verteilt sich auf mehr als 20 Länder sowie Privat- und Firmenkunden. Das bereinigte Ergebnis vor Abschreibungen stieg 2025 auf 1.706 Mio. $." }
+    {
+      "icon": "up",
+      "titel": "Mehr Ergebnis aus dem Betrieb",
+      "kurz": "Bereinigtes OIBDA plus 9 %.",
+      "text": "Das bereinigte OIBDA stieg 2025 um 9 % auf 1.706,3 Mio. $, vor allem dank Puerto Rico und Panama."
+    },
+    {
+      "icon": "antenna",
+      "titel": "Eigenes Seekabelnetz",
+      "kurz": "Verbindet über 30 Märkte.",
+      "text": "Ein Netz aus See- und Landkabeln verbindet über 30 Märkte der Region. Firmen und andere Anbieter mieten darauf Leitungen."
+    },
+    {
+      "icon": "phone",
+      "titel": "Viele Mobilfunkkunden",
+      "kurz": "Rund 6,8 Mio. Mobilfunkkunden.",
+      "text": "Ende 2025 zählte der Konzern 6.794.000 Mobilfunkkunden. Im vierten Quartal kamen netto 111.300 dazu."
+    }
   ],
   "risiken": [
-    { "icon": "down", "titel": "Schwäche in Puerto Rico", "kurz": "Abschreibung von 494 Mio. $.", "text": "Der Umsatz in Puerto Rico sank 2025 um 51 Mio. $. Auf dortige Funklizenzen wurden 494 Mio. $ abgeschrieben, unterm Strich stand ein Verlust von 611 Mio. $." },
-    { "icon": "drop", "titel": "Wirbelstürme", "kurz": "Hurrikan Melissa traf Jamaika.", "text": "Ende Oktober 2025 beschädigte Hurrikan Melissa Netze in Jamaika. Rund 136.000 Anschlüsse wurden ausgebucht, die Firma erwartet auch 2026 weniger Umsatz." },
-    { "icon": "bank", "titel": "Hohe Schulden", "kurz": "Kredite mit teils über 10 % Zins.", "text": "Der Konzern ist stark über Anleihen und Kredite finanziert, etwa in Costa Rica mit 10,875 % Zins. Hohe Zinszahlungen belasten das Ergebnis." }
+    {
+      "icon": "bolt",
+      "titel": "Wirbelstürme",
+      "kurz": "Hurrikan Melissa traf Jamaika.",
+      "text": "Ende Oktober 2025 beschädigte Hurrikan Melissa Netze in Jamaika. Der Konzern strich rund 136.000 Anschlüsse aus seinen Zahlen."
+    },
+    {
+      "icon": "down",
+      "titel": "Schwäche in Puerto Rico",
+      "kurz": "Umsatz minus 4 %.",
+      "text": "Liberty Puerto Rico fiel 2025 von 1.250,4 auf 1.199,2 Mio. $ Umsatz, unter anderem nach Problemen beim Umzug des Mobilfunknetzes."
+    },
+    {
+      "icon": "users",
+      "titel": "Weniger Festnetzkunden",
+      "kurz": "Kundenzahl sank im vierten Quartal.",
+      "text": "Die Zahl der Kunden fiel im vierten Quartal 2025 auf 1.834.900. Festnetz und Fernsehen stehen unter Druck."
+    }
   ],
   "quiz": {
     "frage": "Welche Sparte brachte 2025 den meisten Umsatz?",
-    "optionen": ["Puerto Rico", "Karibik", "Panama"],
+    "optionen": [
+      "Liberty Puerto Rico",
+      "Liberty Caribbean",
+      "C&W Panama"
+    ],
     "richtig": 1,
-    "text": "Die Karibik-Sparte, unter anderem mit Jamaika, brachte 1.455 Mio. $, Puerto Rico 1.199 Mio. $."
+    "text": "Liberty Caribbean brachte 1.455,0 Mio. $, knapp vor Puerto Rico mit 1.199,2 Mio. $."
   },
   "belege": [
-    { "titel": "Liberty Latin America: Jahresbericht 2025 (SEC Form 10-K)", "url": "https://www.sec.gov/Archives/edgar/data/1712184/000171218426000023/lila-20251231.htm", "abgerufen": "2026-12-06" },
-    { "titel": "Liberty Latin America: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung, SEC Form 8-K)", "url": "https://www.sec.gov/Archives/edgar/data/1712184/000171218426000025/ex991toform_llaq42025earni.htm", "abgerufen": "2026-12-06" }
+    {
+      "titel": "Liberty Latin America: Ergebnisse Q4 und Gesamtjahr 2025 (Pressemitteilung, PDF)",
+      "url": "https://lla.com/sites/default/files/2026-02/Liberty%20Latin%20America%20Reports%20Q4%20%20FY%202025%20Results.pdf",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "Liberty Latin America Reports Q4 and FY 2025 Results (Business Wire)",
+      "url": "https://www.businesswire.com/news/home/20260218360119/en",
+      "abgerufen": "2026-12-06"
+    }
   ]
 }

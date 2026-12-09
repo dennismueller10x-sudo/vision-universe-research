@@ -3,50 +3,128 @@
   "ticker": "Z",
   "stand": "2026-12-09",
   "datenstand": "2026-09-30",
-  "hook": "Das Immobilienportal verdient sein Geld vor allem mit *Maklern*.",
-  "satz": "Zillow betreibt das große US-Portal für Häuser und Wohnungen und verdient an Maklern, Vermietern und Baufinanzierungen.",
-  "karte": "Portal für Kauf und Miete",
+  "hook": "Das Immobilienportal verdient vor allem an *Maklern*, nicht an Käufern.",
+  "satz": "Betreibt das US-Immobilienportal Zillow und verdient an Werbung und Diensten für Makler, an Mietanzeigen und an Baufinanzierungen.",
+  "karte": "Immobilienportal mit Maklerwerbung",
   "bausteine": [
-    { "icon": "home", "name": "Hauskauf" },
-    { "icon": "building", "name": "Mieten" },
-    { "icon": "bank", "name": "Kredite" }
+    {
+      "icon": "home",
+      "name": "Hausverkauf"
+    },
+    {
+      "icon": "building",
+      "name": "Mieten"
+    },
+    {
+      "icon": "bank",
+      "name": "Kredite"
+    }
   ],
   "geldquellen": {
     "gj": 2025,
     "items": [
-      { "name": "Wohnimmobilien", "icon": "home", "anteil": 66, "text": "1.704 Mio. $, vor allem von Maklern, die für Kontakte zu Kaufinteressenten zahlen." },
-      { "name": "Mieten", "icon": "building", "anteil": 24, "text": "630 Mio. $ von Vermietern und Wohnanlagen für Anzeigen, 39 % mehr als 2024." },
-      { "name": "Baufinanzierung", "icon": "bank", "anteil": 8, "text": "199 Mio. $ aus der eigenen Hypothekenvermittlung, 37 % mehr als 2024." },
-      { "name": "Sonstiges", "icon": "dots", "anteil": 2, "text": "50 Mio. $ aus weiteren Diensten." }
+      {
+        "name": "Wohnimmobilien",
+        "icon": "home",
+        "anteil": 66,
+        "text": "Makler zahlen für Kontakte zu Kaufinteressenten und für Software. 1.704 Mio. $ Umsatz 2025."
+      },
+      {
+        "name": "Vermietung",
+        "icon": "building",
+        "anteil": 24,
+        "text": "Vermieter und Wohnanlagen zahlen für Anzeigen. 630 Mio. $, 39 % mehr als 2024."
+      },
+      {
+        "name": "Baufinanzierung",
+        "icon": "bank",
+        "anteil": 8,
+        "text": "Eigene Hypothekenvermittlung für Hauskäufer. 199 Mio. $ Umsatz 2025."
+      },
+      {
+        "name": "Sonstiges",
+        "icon": "dots",
+        "anteil": 2,
+        "text": "Weitere Dienste, zusammen 50 Mio. $ Umsatz."
+      }
     ]
   },
   "schaetzfrage": {
-    "frage": "Wie viel % mehr Umsatz machte Zillow 2025 mit Mietanzeigen als im Vorjahr?",
+    "frage": "Um wie viel Prozent wuchs Zillows Umsatz mit Mietanzeigen 2025?",
     "antwort": 39,
     "einheit": "%",
-    "text": "Der Mieten-Umsatz stieg von 453 auf 630 Mio. $, also um 39 %. Der Gesamtumsatz wuchs um 16 %."
+    "text": "Der Mietumsatz stieg 2025 um 39 % auf 630 Mio. $, bei großen Wohnanlagen sogar um 58 %."
   },
   "staerken": [
-    { "icon": "users", "titel": "Sehr große Reichweite", "kurz": "215 Mio. Nutzer im Monat.", "text": "Im dritten Quartal 2026 besuchten im Schnitt 215 Millionen Menschen pro Monat die Apps und Seiten von Zillow, 3 % weniger als ein Jahr zuvor." },
-    { "icon": "building", "titel": "Mieten wächst schnell", "kurz": "Plus 26 % im dritten Quartal 2026.", "text": "Das Mietgeschäft brachte im dritten Quartal 2026 220 Mio. $ Umsatz. Bei großen Wohnanlagen wuchs der Umsatz sogar um 35 %." },
-    { "icon": "bank", "titel": "Hypotheken legen zu", "kurz": "Plus 32 % im dritten Quartal 2026.", "text": "Die eigene Baufinanzierung brachte im dritten Quartal 2026 70 Mio. $ Umsatz. Das Volumen neuer Kaufkredite stieg um 55 % auf 2,0 Mrd. $." }
+    {
+      "icon": "users",
+      "titel": "Riesige Reichweite",
+      "kurz": "215 Mio. Nutzer im Monat.",
+      "text": "Im dritten Quartal 2026 besuchten im Schnitt 215 Mio. Menschen pro Monat die Zillow-Angebote, 3 % weniger als ein Jahr zuvor, bei 2,3 Mrd. Besuchen."
+    },
+    {
+      "icon": "up",
+      "titel": "Mietgeschäft wächst schnell",
+      "kurz": "Neun Monate 2026: plus 32 %.",
+      "text": "Mietanzeigen brachten in den ersten neun Monaten 2026 612 Mio. $ nach 462 Mio. $. Im dritten Quartal wuchs das Geschäft mit großen Wohnanlagen um 35 %."
+    },
+    {
+      "icon": "pct",
+      "titel": "Hohe Bruttomarge",
+      "kurz": "71 % vom Umsatz.",
+      "text": "Ein Online-Portal braucht kaum Wareneinsatz: Im dritten Quartal 2026 blieben 516 Mio. $ Bruttogewinn bei 724 Mio. $ Umsatz."
+    }
   ],
   "risiken": [
-    { "icon": "scale", "titel": "Teure Rechtsstreite", "kurz": "212,5 Mio. $ Vergleich im Oktober 2026.", "text": "Zillow einigte sich im Oktober 2026 in einer Aktionärs-Sammelklage zum früheren Hauskauf-Geschäft auf 212,5 Mio. $, vor Gericht noch zu bestätigen. Eine weitere Sammelklage von 2026 läuft." },
-    { "icon": "home", "titel": "Abhängig vom Hausmarkt", "kurz": "Wenig Verkäufe, wenig Umsatz.", "text": "Rund zwei Drittel des Umsatzes hängen an Hausverkäufen. Im dritten Quartal 2026 sank dieser Umsatz um 4 %, weil hohe Hypothekenzinsen die Verkäufe bremsten." },
-    { "icon": "users", "titel": "Makler als Hauptkunden", "kurz": "Ändern sich deren Regeln, wackelt es.", "text": "Das Kerngeschäft lebt davon, dass Makler für Kontakte zahlen. Neue Provisionsregeln oder Streit mit Maklerfirmen treffen Zillow direkt." }
+    {
+      "icon": "scale",
+      "titel": "Teure Rechtsstreite",
+      "kurz": "212,5 Mio. $ Vergleich im Oktober 2026.",
+      "text": "Zillow einigte sich im Oktober 2026 in einer Aktionärs-Sammelklage zum früheren Hauskauf-Geschäft auf 212,5 Mio. $, vor Gericht noch zu bestätigen. Eine weitere Sammelklage von 2026 läuft."
+    },
+    {
+      "icon": "home",
+      "titel": "Abhängig vom Häusermarkt",
+      "kurz": "Hohe Zinsen bremsen Verkäufe.",
+      "text": "Im dritten Quartal 2026 sank der Umsatz mit Wohnimmobilien um 4 % auf 419 Mio. $, weil höhere Hypothekenzinsen die Zahl der Hausverkäufe drückten."
+    },
+    {
+      "icon": "down",
+      "titel": "Wieder im Minus",
+      "kurz": "Neun Monate 2026: 116 Mio. $ Verlust.",
+      "text": "Nach 20 Mio. $ Gewinn im Vorjahreszeitraum schrieb Zillow in den ersten neun Monaten 2026 einen Nettoverlust von 116 Mio. $. Der Vergleich und ein Stellenabbau von rund 7 % belasteten."
+    }
   ],
   "quiz": {
-    "frage": "Womit macht Zillow den meisten Umsatz?",
-    "optionen": ["Mietanzeigen", "Wohnimmobilien", "Baufinanzierung"],
+    "frage": "Womit verdient Zillow das meiste Geld?",
+    "optionen": [
+      "Mietanzeigen",
+      "Dienste für Makler",
+      "Hypotheken"
+    ],
     "richtig": 1,
-    "text": "Wohnimmobilien, vor allem Zahlungen von Maklern, brachten 2025 66 % des Umsatzes."
+    "text": "Der Bereich Wohnimmobilien mit Diensten für Makler brachte 2025 rund zwei Drittel des Umsatzes."
   },
   "belege": [
-    { "titel": "Zillow Group: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Form 8-K, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1617640/000161764026000012/q42025991.htm", "abgerufen": "2026-12-09" },
-    { "titel": "Zillow Group: Pressemitteilung zum Gesamtjahr 2025", "url": "https://zillowgroup.mediaroom.com/2026-02-10-Zillow-Group-Reports-Fourth-Quarter-and-Full-Year-2025-Financial-Results", "abgerufen": "2026-12-09" },
-    { "titel": "Zillow Group: Quartalsbericht drittes Quartal 2026 (Form 10-Q, Umsatz, Rechtsstreite)", "url": "https://www.sec.gov/Archives/edgar/data/1617640/000161764026000069/z-20260930.htm", "abgerufen": "2026-12-09" },
-    { "titel": "Zillow Group: Ergebnisse drittes Quartal 2026 (SEC, Form 8-K, Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/1617640/000161764026000068/q32026991.htm", "abgerufen": "2026-12-09" },
-    { "titel": "Zillow Group: Vergleich in der Aktionärs-Sammelklage, 212,5 Mio. $ (SEC, Form 8-K vom 28.10.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1617640/000161764026000063/z-20261027.htm", "abgerufen": "2026-12-09" }
+    {
+      "titel": "Zillow Group: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung, SEC 8-K)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1617640/000161764026000012/q42025991.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Zillow Group: Quartalsbericht drittes Quartal 2026 (Form 10-Q, Umsatz, Rechtsstreite)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1617640/000161764026000069/z-20260930.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Zillow Group: Ergebnisse drittes Quartal 2026 (SEC, Form 8-K, Anlage 99.1)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1617640/000161764026000068/q32026991.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Zillow Group: Vergleich in der Aktionärs-Sammelklage, 212,5 Mio. $ (SEC, Form 8-K vom 28.10.2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1617640/000161764026000063/z-20261027.htm",
+      "abgerufen": "2026-12-09"
+    }
   ]
 }
