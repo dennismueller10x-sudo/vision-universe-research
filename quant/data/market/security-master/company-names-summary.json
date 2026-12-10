@@ -1,26 +1,26 @@
 {
   "version": "company-names-1.0.0",
-  "generatedAt": "2026-12-09T09:42:54.205Z",
+  "generatedAt": "2026-12-10T06:21:51.298Z",
   "master": {
     "file": "quant/data/market/security-master/eligibility.json",
     "version": "us-security-master-1.3.0",
-    "sha256": "16e9d94de2962b4cd8c6a0ce4167106303b28d58df6494f0e6fd6e322a6951dd",
-    "productUniverse": 5783
+    "sha256": "838467091c489f33ee4b106dd0a85b92b905ad5e1e841a3f8c6d025701109d0f",
+    "productUniverse": 5780
   },
   "coverage": {
     "companyMasterTotal": 7835,
-    "productUniverse": 5783,
-    "activeEquities": 5062,
-    "withName": 5774,
+    "productUniverse": 5780,
+    "activeEquities": 5061,
+    "withName": 5771,
     "withoutName": 9,
     "pct": 99.84,
-    "activeWithName": 5059,
+    "activeWithName": 5058,
     "activePct": 99.94,
     "bySource": {
-      "TIINGO_METADATA": 5548,
-      "SEC_COMPANY_TICKERS": 226
+      "TIINGO_METADATA": 5546,
+      "SEC_COMPANY_TICKERS": 225
     },
-    "conflicts": 186,
+    "conflicts": 185,
     "unresolvedReasons": {
       "PROVIDER_NOT_QUERIED_YET": 6,
       "PROVIDER_HAS_NO_NAME": 3
@@ -33,14 +33,7 @@
     }
   },
   "stats": {
-    "sec": {
-      "entries": 10338,
-      "matched": 6263,
-      "unmatched": 1572,
-      "nyseAmericanAsNyse": 212,
-      "asOf": "2026-12-09",
-      "source": "https://www.sec.gov/files/company_tickers_exchange.json"
-    },
+    "sec": null,
     "tiingo": null
   },
   "spotCheck": [
