@@ -325,6 +325,9 @@ for(const width of (engine==='webkit'?[390]:[320,390,1440]))for(const colorSchem
   if(sym){assert.equal(href,'/aktie/#/'+sym,'Poster targets the shared stock page');await next.click();await page.locator('[data-vsk-ticker="'+sym+'"] .vu-sheet-ui').first().waitFor({timeout:15000});
    await page.locator('[data-vsk-ticker="'+sym+'"] [data-vsk-open]').first().click();
    await page.waitForURL(url=>url.pathname==='/aktie/'&&url.hash==='#/'+sym);await page.locator('h1').first().waitFor();
+   /* 10.12.2026 (main 48419437441, 48449893711, PR #2803): die Aktienseite laedt nach dem h1 weiter (reel-content, discover-series-long);
+      die naechste Pruefung navigierte mitten hinein, WebKit meldete die abgebrochenen Abrufe als Seitenfehler. Erst ruhig werden lassen. */
+   await quiet();
    interactionEvidence.push({key,type:'stock-onward',from:'AAPL',to:href});return;}
   else await next.click();
   await page.waitForURL(url=>url.hash===href);await page.locator('.dx-chart-hero').first().waitFor();
