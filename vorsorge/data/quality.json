@@ -7,47 +7,47 @@
   "report": {
    "schemaVersion": "vu-vorsorge-ingest-report-1.0.0",
    "ingest": "vorsorge-ingest-2.0.0",
-   "activeTickers": 332,
-   "extraEtfs": 283,
+   "activeTickers": 331,
+   "extraEtfs": 276,
    "onlyExtra": true,
    "universeRows": 7586,
-   "keptFromPreviousRuns": 7303,
-   "processedOk": 283,
+   "keptFromPreviousRuns": 7311,
+   "processedOk": 275,
    "notFound": 0,
-   "noPrices": 49,
-   "failed": 49,
+   "noPrices": 56,
+   "failed": 56,
    "pending": 0,
    "complete": true,
    "stoppedBecause": null,
    "thisRun": {
-    "requests": 3,
+    "requests": 15,
     "rateLimited": 0,
     "minutes": 0,
-    "newlyAttempted": 1
+    "newlyAttempted": 7
    }
   },
   "catalog": {
    "schemaVersion": "vu-vorsorge-catalog-stats-1.0.0",
    "source": "https://apimedia.tiingo.com/docs/tiingo/daily/supported_tickers.zip",
-   "catalogRows": 109447,
-   "etfRows": 10192,
-   "malformedRows": 187,
-   "activeRows": 7352,
+   "catalogRows": 109359,
+   "etfRows": 10207,
+   "malformedRows": 188,
+   "activeRows": 7366,
    "inactiveRows": 2653,
    "rowsWithoutPriceDates": 0,
-   "uniqueTickers": 9787,
-   "tickersWithMultipleRows": 214,
-   "activeUniqueTickers": 7352,
+   "uniqueTickers": 9800,
+   "tickersWithMultipleRows": 215,
+   "activeUniqueTickers": 7366,
    "byExchange": {
     "SHE": 436,
     "SHG": 442,
-    "NYSE": 2974,
-    "BATS": 1886,
-    "NYSE ARCA": 1648,
-    "NASDAQ": 1667,
+    "NYSE": 2977,
+    "BATS": 1891,
+    "NYSE ARCA": 1649,
+    "NASDAQ": 1670,
     "NYSE MKT": 24,
     "PINK": 554,
-    "OTCMKTS": 137,
+    "OTCMKTS": 139,
     "AMEX": 50,
     "OTCQB": 8,
     "OTCGREY": 129,
@@ -58,19 +58,19 @@
     "OTCCE": 1
    },
    "byCurrency": {
-    "USD": 9249,
+    "USD": 9263,
     "CNY": 754,
     "AUD": 2
    },
    "activeByExchange": {
     "SHE": 408,
     "SHG": 442,
-    "NYSE": 2664,
-    "BATS": 1543,
-    "NYSE ARCA": 310,
-    "NASDAQ": 1340,
+    "NYSE": 2667,
+    "BATS": 1548,
+    "NYSE ARCA": 311,
+    "NASDAQ": 1343,
     "PINK": 454,
-    "OTCMKTS": 115,
+    "OTCMKTS": 117,
     "AMEX": 31,
     "OTCQB": 7,
     "OTCGREY": 29,
@@ -79,16 +79,16 @@
     "NMFQS": 1
    },
    "otherAssetTypes": {
-    "Stock": 49293,
-    "Mutual Fund": 49962
+    "Stock": 49191,
+    "Mutual Fund": 49961
    },
-   "staleBefore": "2026-11-08",
-   "maxEndDate": "2026-12-08"
+   "staleBefore": "2026-11-09",
+   "maxEndDate": "2026-12-09"
   },
-  "failedCount": 49
+  "failedCount": 56
  },
  "layers": {
-  "raw": 10192,
+  "raw": 10207,
   "canonical": 7580,
   "listings": 7597,
   "publicAnalysis": 3976,
