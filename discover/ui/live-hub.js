@@ -155,25 +155,64 @@
     return Object.keys(st.subs).reduce(function (n, k) { return n + st.subs[k].length; }, 0);
   }
 
-  /** Das Verzeichnis: welche Titel haben fuer welche Sitzung einen Snapshot. */
-  function loadIndex(frisch) {
+  /* Startverzeichnis (Ladezeit 10.12.2026, meta.realtime.intraday.startIndex, Schema intraday-index-start-1.0.0, Erzeuger
+     scripts/market/lib/intraday-start-index.mjs): nur die Eintraege des Discover-Umfangs, ohne available und ohne die Felder, die
+     sich ableiten lassen (~10 KB statt ~40 KB uebertragen). expandStart setzt securityId, sessionDate und path wieder ein; danach sieht
+     jeder Eintrag aus wie im vollen Verzeichnis. Braucht eine Seite einen Titel ausserhalb des Umfangs, laedt entryAsync das volle. */
+  var START_SCHEMA = "intraday-index-start-1.0.0";
+  function expandStart(x) {
+    var ds = x.defaultSession, ex = x.idExceptions || {}, entries = {}, out = {}, k;
+    var pat = String(x.pathPattern || "/quant/data/market/intraday/<sessionDate>/<securityId>.json"), idp = String(x.idPattern || "ref_<symbol>");
+    Object.keys(x.entries || {}).forEach(function (sym) {
+      var c = x.entries[sym], e = {}, d = c.sessionDate || ds, id = ex[sym] || idp.replace("<symbol>", sym), f;
+      for (f in c) e[f] = c[f];
+      e.securityId = id; e.sessionDate = d; e.path = pat.replace("<sessionDate>", d).replace("<securityId>", id);
+      entries[sym] = e;
+    });
+    for (k in x) if (k !== "entries") out[k] = x[k];
+    out.entries = entries; out.start = true;
+    return out;
+  }
+
+  /** Das Verzeichnis: welche Titel haben fuer welche Sitzung einen Snapshot. voll: das ganze Verzeichnis (mit available). */
+  function loadIndex(frisch, voll) {
     if (!st.enabled) return Promise.resolve(null);
-    if (st.index && !frisch) return Promise.resolve(st.index);
-    if (st.indexPromise) return st.indexPromise;
+    var startUrl = st.meta.intraday.startIndex || null;
+    var wantFull = !!voll || st.needFull || !startUrl || !!(st.index && !st.index.start && !st.index.missing);
+    if (st.index && !frisch && (!wantFull || !st.index.start)) return Promise.resolve(st.index);
+    if (st.indexPromise) {
+      if (!wantFull || st.indexKind === "full") return st.indexPromise;
+      return st.indexPromise.then(function () { return loadIndex(frisch, true); });
+    }
     st.stats.indexLoads++;
-    st.indexPromise = laden(st.meta.intraday.index, !!frisch).then(function (idx) {
+    st.indexKind = wantFull ? "full" : "start";
+    st.indexPromise = laden(wantFull ? st.meta.intraday.index : startUrl, !!frisch).then(function (idx) {
+      if (!wantFull) {
+        if (!idx || idx.schemaVersion !== START_SCHEMA || !idx.entries) throw new Error("Startverzeichnis ungueltig");
+        idx = expandStart(idx);
+      }
       st.index = idx && idx.entries ? idx : { entries: {}, sessions: {}, missing: true };
       st.indexPromise = null;
       return st.index;
     }).catch(function () {
-      st.stats.failures++;
       st.indexPromise = null;
+      /* Fehlt das Startverzeichnis (aelterer Datenstand) oder ist es kaputt: das volle, wie bisher. */
+      if (!wantFull) { st.needFull = true; return loadIndex(frisch, true); }
+      st.stats.failures++;
       /* Ohne Verzeichnis gibt es keine Snapshots - und keinen Fehler auf
          der Karte: sie zeigt dann die Tagesreihe. */
       if (!st.index) st.index = { entries: {}, sessions: {}, missing: true };
       return st.index;
     });
     return st.indexPromise;
+  }
+
+  /** Eintrag eines Titels; steht er nicht im Startverzeichnis, erst das volle Verzeichnis laden (Aktienseite, Kategorie). */
+  function entryAsync(symbol) {
+    var e = resolveEntry(symbol);
+    if (e || !st.index || !st.index.start) return Promise.resolve(e);
+    st.needFull = true;
+    return loadIndex(false, true).then(function () { return resolveEntry(symbol); });
   }
 
   function entryFor(symbol) {
@@ -245,12 +284,13 @@
   }
 
   function deliver(symbol, cb) {
-    var e = resolveEntry(symbol);
-    if (!e) { cb(payload(symbol, null)); return; }
-    loadSnapshot(e.path, false).then(function (s) {
-      st.stats.notifications++;
-      cb(payload(symbol, s));
-    }).catch(function () { cb(payload(symbol, null)); });
+    entryAsync(symbol).then(function (e) {
+      if (!e) { cb(payload(symbol, null)); return; }
+      loadSnapshot(e.path, false).then(function (s) {
+        st.stats.notifications++;
+        cb(payload(symbol, s));
+      }).catch(function () { cb(payload(symbol, null)); });
+    });
   }
 
   /**
@@ -299,8 +339,7 @@
   /** Vorladen ohne Abonnement: die naechste Karte beim Wischen. */
   function prefetch(symbol) {
     if (!st.enabled) return;
-    loadIndex(false).then(function () {
-      var e = resolveEntry(symbol);
+    loadIndex(false).then(function () { return entryAsync(symbol); }).then(function (e) {
       if (e && !st.snapshots[e.path] && !st.inflight[e.path]) loadSnapshot(e.path, false).catch(function () {});
     });
   }

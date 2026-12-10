@@ -289,3 +289,55 @@ test("LH-V5 · Fuenf Abonnements an einen gemeinsamen Abschnitt: alle zugleich i
   assert.equal(Hub.stats().subscribers, 0, "Reihe verlassen: alle gekuendigt");
   assert.equal(Hub.stats().unsubscriptions, 5);
 });
+
+/* ---------- Startverzeichnis (Ladezeit 10.12.2026, meta.realtime.intraday.startIndex) ---------- */
+function fensterStart(antworten, now) {
+  const f = fenster(antworten, now);
+  f.Hub.init({ realtime: { available: true, intraday: { index: "/idx.json", startIndex: "/idx-start.json", refreshMinutes: 10 } },
+               calendar: CAL, now: () => new Date(now), fetch: f.w.fetch });
+  return f;
+}
+
+test("LH-S1 · Rundweg Erzeuger -> Verbraucher: das Startverzeichnis ergibt dieselben Eintraege wie das volle (echter Index)", async () => {
+  const { startIndex } = await import("../../scripts/market/lib/intraday-start-index.mjs");
+  const voll = JSON.parse(src("quant/data/market/intraday/index.json"));
+  const start = startIndex(voll);
+  assert.equal(start.schemaVersion, "intraday-index-start-1.0.0");
+  assert.equal(start.available, undefined, "ohne available");
+  assert.ok(JSON.stringify(start).length < JSON.stringify(voll).length * 0.7, "deutlich kleiner");
+  const s = snap("AAPL", 4, false);
+  const { Hub, calls } = fensterStart({ "/idx-start.json": start, "/idx.json": voll }, "2026-09-11T14:00:00Z");
+  const idx = await Hub.loadIndex();
+  assert.deepEqual(calls.map((c) => c.url), ["/idx-start.json"], "nur das Startverzeichnis");
+  for (const [sym, e] of Object.entries(voll.entries)) assert.deepEqual({ ...idx.entries[sym] }, e, sym);
+});
+
+test("LH-S2 · Titel ausserhalb des Startverzeichnisses: volles Verzeichnis nachladen, dann liefern (Aktienseite)", async () => {
+  const s = snap("ZZZ", 3, false);
+  const start = { schemaVersion: "intraday-index-start-1.0.0", defaultSession: "2026-09-11", pathPattern: "/snap/<sessionDate>/<securityId>.json",
+                  idPattern: "ref_<symbol>", idExceptions: {}, displaySession: { sessionDate: "2026-09-11" }, sessions: {}, entries: { AAPL: { asOf: s.asOf, asOfLocal: s.asOfLocal, points: 3, regularComplete: false } } };
+  const voll = { entries: {}, sessions: {}, displaySession: { sessionDate: "2026-09-11" }, available: { "2026-09-11": ["ZZZ"] },
+                 pathPattern: "/snap/<sessionDate>/<securityId>.json", idPattern: "ref_<symbol>", idExceptions: {} };
+  const { Hub, calls } = fensterStart({ "/idx-start.json": start, "/idx.json": voll, "/snap/2026-09-11/ref_ZZZ.json": s }, "2026-09-11T14:00:00Z");
+  const got = await new Promise((r) => Hub.subscribe("ZZZ", r));
+  await tickMicro();
+  assert.deepEqual(calls.map((c) => c.url), ["/idx-start.json", "/idx.json", "/snap/2026-09-11/ref_ZZZ.json"]);
+  assert.equal(got.snapshot && got.snapshot.symbol, "ZZZ");
+});
+
+test("LH-S3 · Startverzeichnis fehlt (404) oder hat ein fremdes Schema: wie bisher das volle Verzeichnis", async () => {
+  const s = snap("AAPL", 4, false);
+  for (const start of [undefined, { schemaVersion: "anders", entries: {} }]) {
+    const { Hub, calls } = fensterStart({ "/idx-start.json": start, "/idx.json": idx({ AAPL: eintrag("AAPL", s) }) }, "2026-09-11T14:00:00Z");
+    const i = await Hub.loadIndex();
+    assert.ok(i.entries.AAPL, "Eintrag aus dem vollen Verzeichnis");
+    assert.deepEqual(calls.map((c) => c.url), ["/idx-start.json", "/idx.json"]);
+  }
+});
+
+test("LH-S4 · ohne startIndex in meta: genau ein Abruf des vollen Verzeichnisses (unveraendert)", async () => {
+  const s = snap("AAPL", 4, false);
+  const { Hub, calls } = fenster({ "/idx.json": idx({ AAPL: eintrag("AAPL", s) }) }, "2026-09-11T14:00:00Z");
+  await Hub.loadIndex();
+  assert.deepEqual(calls.map((c) => c.url), ["/idx.json"]);
+});

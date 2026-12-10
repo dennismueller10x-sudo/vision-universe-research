@@ -2638,6 +2638,9 @@ function realtimeMeta() {
     basis: intraday.basis || null, checkedAt: intraday.checkedAt || null,
     intraday: verfuegbar ? {
       index: "/quant/data/market/intraday/index.json",
+      /* Startverzeichnis (Ladezeit 10.12.2026, scripts/market/lib/intraday-start-index.mjs): nur genannt, wenn der Intraday-Lauf es
+         schon geschrieben hat; discover/ui/live-hub.js faellt sonst und bei jedem Fehler auf index.json zurueck. */
+      ...(existsSync(join(root, "quant", "data", "market", "intraday", "index-start.json")) ? { startIndex: "/quant/data/market/intraday/index-start.json" } : {}),
       pathPattern: "/quant/data/market/intraday/<sessionDate>/<securityId>.json",
       interval: cfg.interval || "5min", refreshMinutes: cfg.refreshMinutes || 10,
       extendedHours: cfg.extendedHours !== false, provider: "tiingo", venue: "IEX",
