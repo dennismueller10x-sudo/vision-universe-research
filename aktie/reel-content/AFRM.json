@@ -1,23 +1,57 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "AFRM",
-  "stand": "2026-12-06",
+  "stand": "2026-12-09",
   "hook": "Später zahlen klingt gratis. Fast die Hälfte des Umsatzes sind *Zinsen*.",
   "satz": "Affirm lässt Kunden Einkäufe in Raten zahlen und verdient an Zinsen, an Gebühren der Händler und am Weiterverkauf der Kredite.",
   "karte": "Ratenkauf an der Kasse",
   "bausteine": [
-    { "icon": "card", "name": "Ratenkauf" },
-    { "icon": "store", "name": "Händlernetz" },
-    { "icon": "bank", "name": "Kredite" }
+    {
+      "icon": "card",
+      "name": "Ratenkauf"
+    },
+    {
+      "icon": "store",
+      "name": "Händlernetz"
+    },
+    {
+      "icon": "bank",
+      "name": "Kredite"
+    }
   ],
   "geldquellen": {
     "gj": 2026,
     "items": [
-      { "name": "Zinsen", "icon": "pct", "anteil": 48, "text": "Zinsen auf Kredite, die Affirm selbst in den Büchern hält. 2.047 Mio. $." },
-      { "name": "Händlergebühren", "icon": "store", "anteil": 27, "text": "Händler zahlen eine Gebühr, wenn ein Kunde mit Affirm bezahlt. 1.150 Mio. $." },
-      { "name": "Kreditverkauf", "icon": "dollar", "anteil": 14, "text": "Gewinn aus dem Verkauf von Krediten an Investoren. 597 Mio. $." },
-      { "name": "Kartengebühren", "icon": "card", "anteil": 7, "text": "Gebühren aus Zahlungen mit der Affirm Card und über Kartennetze. 294 Mio. $." },
-      { "name": "Kreditverwaltung", "icon": "gear", "anteil": 4, "text": "Entgelt für das Verwalten verkaufter Kredite. 173 Mio. $." }
+      {
+        "name": "Zinsen",
+        "icon": "pct",
+        "anteil": 48,
+        "text": "Zinsen auf Kredite, die Affirm selbst in den Büchern hält. 2.047 Mio. $."
+      },
+      {
+        "name": "Händlergebühren",
+        "icon": "store",
+        "anteil": 27,
+        "text": "Händler zahlen eine Gebühr, wenn ein Kunde mit Affirm bezahlt. 1.150 Mio. $."
+      },
+      {
+        "name": "Kreditverkauf",
+        "icon": "dollar",
+        "anteil": 14,
+        "text": "Gewinn aus dem Verkauf von Krediten an Investoren. 597 Mio. $."
+      },
+      {
+        "name": "Kartengebühren",
+        "icon": "card",
+        "anteil": 7,
+        "text": "Gebühren aus Zahlungen mit der Affirm Card und über Kartennetze. 294 Mio. $."
+      },
+      {
+        "name": "Kreditverwaltung",
+        "icon": "gear",
+        "anteil": 4,
+        "text": "Entgelt für das Verwalten verkaufter Kredite. 173 Mio. $."
+      }
     ]
   },
   "schaetzfrage": {
@@ -27,23 +61,81 @@
     "text": "70 % des Volumens im Geschäftsjahr 2026 waren verzinste Ratenkredite, 14 % Ratenkredite mit 0 % Zins."
   },
   "staerken": [
-    { "icon": "store", "titel": "Großes Händlernetz", "kurz": "Rund 571.000 aktive Händler.", "text": "Ende Juni 2026 boten rund 571.000 Händler Affirm an. Je mehr Kassen Affirm zeigen, desto öfter greifen Kunden darauf zurück." },
-    { "icon": "users", "titel": "Kunden kommen wieder", "kurz": "27,8 Mio. aktive Kunden.", "text": "27,8 Mio. aktive Kunden nutzten Affirm, im Schnitt für rund 7 Käufe pro Kopf. Das Kaufvolumen lag im Geschäftsjahr 2026 bei 50,2 Mrd. $." },
-    { "icon": "bank", "titel": "Mehrere Geldgeber", "kurz": "Vier Wege der Finanzierung.", "text": "Affirm finanziert Kredite über Kreditlinien, Verbriefungen und zwei Arten von Kreditverkäufen an Investoren. Das verteilt die Abhängigkeit auf mehrere Quellen." }
+    {
+      "icon": "store",
+      "titel": "Großes Händlernetz",
+      "kurz": "Rund 571.000 aktive Händler.",
+      "text": "Ende Juni 2026 boten rund 571.000 Händler Affirm an. Je mehr Kassen Affirm zeigen, desto öfter greifen Kunden darauf zurück."
+    },
+    {
+      "icon": "users",
+      "titel": "Kunden kommen wieder",
+      "kurz": "28,7 Mio. aktive Kunden.",
+      "text": "Ende September 2026 nutzten 28,7 Mio. aktive Kunden Affirm, im Schnitt für 7,3 Käufe in zwölf Monaten. Das Kaufvolumen lag im Geschäftsjahr 2026 bei 50,2 Mrd. $."
+    },
+    {
+      "icon": "bank",
+      "titel": "Mehrere Geldgeber",
+      "kurz": "Vier Wege der Finanzierung.",
+      "text": "Affirm finanziert Kredite über Kreditlinien, Verbriefungen und zwei Arten von Kreditverkäufen an Investoren. Das verteilt die Abhängigkeit auf mehrere Quellen."
+    }
   ],
   "risiken": [
-    { "icon": "down", "titel": "Kreditausfälle", "kurz": "Nicht jeder zahlt zurück.", "text": "Zahlen Kunden ihre Raten nicht, trägt Affirm den Verlust bei Krediten in den eigenen Büchern. In einer Wirtschaftskrise steigen solche Ausfälle meist." },
-    { "icon": "dollar", "titel": "Angewiesen auf Kapitalmarkt", "kurz": "Ohne Geldgeber keine Kredite.", "text": "Affirm braucht laufend frisches Geld von Banken und Investoren. Wird das teurer oder knapper, kann Affirm weniger Kredite vergeben oder verdient weniger daran." },
-    { "icon": "eye", "titel": "Gewinn durch Steuereffekt", "kurz": "Rund 1,5 Mrd. $ Einmaleffekt.", "text": "Der Jahresgewinn von 1,93 Mrd. $ enthält einen einmaligen Steuerertrag von rund 1,5 Mrd. $ ohne Geldzufluss. Das operative Ergebnis lag bei 417 Mio. $." }
+    {
+      "icon": "down",
+      "titel": "Kreditausfälle",
+      "kurz": "Nicht jeder zahlt zurück.",
+      "text": "Zahlen Kunden ihre Raten nicht, trägt Affirm den Verlust bei Krediten in den eigenen Büchern. In einer Wirtschaftskrise steigen solche Ausfälle meist."
+    },
+    {
+      "icon": "dollar",
+      "titel": "Angewiesen auf Kapitalmarkt",
+      "kurz": "Ohne Geldgeber keine Kredite.",
+      "text": "Affirm braucht laufend frisches Geld von Banken und Investoren. Wird das teurer oder knapper, kann Affirm weniger Kredite vergeben oder verdient weniger daran."
+    },
+    {
+      "icon": "eye",
+      "titel": "Gewinn durch Steuereffekt",
+      "kurz": "Rund 1,5 Mrd. $ Einmaleffekt.",
+      "text": "Der Gewinn von 1,93 Mrd. $ im Geschäftsjahr 2026 enthält einen einmaligen Steuerertrag von rund 1,5 Mrd. $ ohne Geldzufluss. Juli bis September 2026: 164 Mio. $ Gewinn."
+    }
   ],
   "quiz": {
     "frage": "Was ist die größte Geldquelle von Affirm?",
-    "optionen": ["Gebühren der Händler", "Zinsen auf Kredite", "Jahresgebühr der Kunden"],
+    "optionen": [
+      "Gebühren der Händler",
+      "Zinsen auf Kredite",
+      "Jahresgebühr der Kunden"
+    ],
     "richtig": 1,
     "text": "Zinsen brachten im Geschäftsjahr 2026 rund 48 % des Umsatzes, Händlergebühren 27 %."
   },
   "belege": [
-    { "titel": "Affirm Holdings: Jahresbericht Geschäftsjahr 2026 (Form 10-K, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/0001820953/000162828026059279/afrm-20260630.htm", "abgerufen": "2026-12-06" },
-    { "titel": "Affirm Reports Fourth Fiscal Quarter 2026 Results (Barchart)", "url": "https://www.barchart.com/story/news/4242612/affirm-reports-fourth-fiscal-quarter-2026-results", "abgerufen": "2026-12-06" }
-  ]
+    {
+      "titel": "Affirm Holdings: Jahresbericht Geschäftsjahr 2026 (Form 10-K, SEC)",
+      "url": "https://www.sec.gov/Archives/edgar/data/0001820953/000162828026059279/afrm-20260630.htm",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "Affirm Reports Fourth Fiscal Quarter 2026 Results (Barchart)",
+      "url": "https://www.barchart.com/story/news/4242612/affirm-reports-fourth-fiscal-quarter-2026-results",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "Affirm Holdings: Quartalsbericht Form 10-Q zum 30.09.2026 (SEC)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1820953/000162828026071153/afrm-20260930.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Affirm Holdings: Ergebnis erstes Quartal Geschäftsjahr 2027 (Form 8-K, SEC)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1820953/000162828026071005/afrm-20261105.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "American Banker: Affirm 'firing on all cylinders' with earnings beat",
+      "url": "https://www.americanbanker.com/payments/news/affirm-firing-on-all-cylinders-with-earnings-beat",
+      "abgerufen": "2026-12-09"
+    }
+  ],
+  "datenstand": "2026-09-30"
 }

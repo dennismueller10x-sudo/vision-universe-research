@@ -1,14 +1,15 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "EGO",
-  "stand": "2026-12-06",
+  "stand": "2026-12-09",
+  "datenstand": "2026-09-30",
   "hook": "Ein kanadischer Goldförderer mit Minen in der *Türkei* und Griechenland.",
-  "satz": "Eldorado Gold fördert Gold in Kanada, der Türkei und Griechenland und baut in Griechenland die Kupfer-Gold-Mine Skouries.",
+  "satz": "Eldorado Gold fördert Gold in Kanada, der Türkei und Griechenland. Die Kupfer-Gold-Mine Skouries in Griechenland lief im September 2026 an.",
   "karte": "Goldminen in drei Ländern",
   "bausteine": [
     { "icon": "gem", "name": "Gold" },
-    { "icon": "pin", "name": "Vier Minen" },
-    { "icon": "factory", "name": "Neubau" }
+    { "icon": "pin", "name": "Minen" },
+    { "icon": "factory", "name": "Kupfer" }
   ],
   "segmente": {
     "gj": 2025,
@@ -17,7 +18,7 @@
       { "name": "Lamaque (Kanada)", "icon": "gem", "umsatz": 658.2, "text": "Untertage-Mine in Québec. 187.208 Unzen Gold, 658,2 Mio. $ Umsatz." },
       { "name": "Kışladağ (Türkei)", "icon": "gem", "umsatz": 595.8, "text": "Große Tagebau-Mine in der Türkei. 168.701 Unzen Gold, 595,8 Mio. $ Umsatz." },
       { "name": "Olympias (Griechenl.)", "icon": "pin", "umsatz": 289.9, "text": "Mine mit Gold, Silber, Blei und Zink. 59.877 Unzen Gold, 289,9 Mio. $ Umsatz." },
-      { "name": "Efemçukuru (Türkei)", "icon": "pin", "umsatz": 275.0, "text": "Untertage-Mine in der Westtürkei. 72.482 Unzen Gold, 275,0 Mio. $ Umsatz." }
+      { "name": "Efemçukuru (Türkei)", "icon": "pin", "umsatz": 275, "text": "Untertage-Mine in der Westtürkei. 72.482 Unzen Gold, 275,0 Mio. $ Umsatz." }
     ]
   },
   "schaetzfrage": {
@@ -27,14 +28,14 @@
     "text": "Gesamtkosten (AISC) 1.664 $ je Unze bei einem erzielten Preis von 3.505 $: rund 47 %."
   },
   "staerken": [
-    { "icon": "dollar", "titel": "Hoher Goldpreis", "kurz": "Umsatz stieg auf 1,82 Mrd. $.", "text": "Mit einem erzielten Preis von 3.505 $ je Unze stieg der Umsatz 2025 von 1.322,6 auf 1.818,9 Mio. $." },
-    { "icon": "globe", "titel": "Mehrere Minen, drei Länder", "kurz": "Nicht von einer Grube abhängig.", "text": "Vier fördernde Minen in Kanada, der Türkei und Griechenland. Fällt eine aus, laufen die anderen weiter." },
-    { "icon": "rocket", "titel": "Neue Mine Skouries", "kurz": "Kupfer und Gold ab 2026.", "text": "Die erste Produktion war für Anfang des dritten Quartals 2026 geplant. Für 2026 erwartete Eldorado dort 60.000 bis 100.000 Unzen Gold." }
+    { "icon": "dollar", "titel": "Hoher Goldpreis", "kurz": "Im Schnitt 4.527 $ je Unze.", "text": "In den ersten neun Monaten 2026 erzielte Eldorado im Schnitt 4.527 $ je Unze. Der Umsatz stieg auf 1.531,7 Mio. $, nach 1.241,7 Mio. $ im Vorjahreszeitraum." },
+    { "icon": "globe", "titel": "Mehrere Minen, drei Länder", "kurz": "Nicht von einer Grube abhängig.", "text": "Vier fördernde Minen in Kanada, der Türkei und Griechenland. Seit April 2026 gehört mit Foran Mining auch das Kupfer-Zink-Projekt McIlvenna Bay in Kanada dazu." },
+    { "icon": "rocket", "titel": "Skouries liefert", "kurz": "Erstes Konzentrat seit September 2026.", "text": "Am 08.09.2026 kam das erste Kupfer-Gold-Konzentrat aus Skouries. Seit Dezember 2026 geht es per Lkw zur Hütte von Aurubis in Bulgarien." }
   ],
   "risiken": [
-    { "icon": "down", "titel": "Goldpreis schwankt", "kurz": "Fällt der Preis, schrumpft die Marge.", "text": "Die Kosten je Unze sind weitgehend fest. Ein niedrigerer Goldpreis drückt den Gewinn deshalb überproportional." },
-    { "icon": "factory", "titel": "Teurer Minenbau", "kurz": "Freier Cashflow 2025 negativ.", "text": "Allein 2025 flossen 475,2 Mio. $ in den Bau von Skouries. Der freie Cashflow lag bei minus 232,9 Mio. $. Der Start verzögerte sich." },
-    { "icon": "scale", "titel": "Länderrisiken", "kurz": "Türkei und Griechenland im Fokus.", "text": "Genehmigungen, Steuern und Umweltauflagen in der Türkei und Griechenland können Förderung und Kosten verändern." }
+    { "icon": "down", "titel": "Kosten je Unze steigen", "kurz": "2.050 $ im dritten Quartal 2026.", "text": "Die Gesamtkosten (AISC) stiegen im dritten Quartal 2026 auf 2.050 $ je Unze, nach 1.679 $ ein Jahr zuvor. Fällt der Goldpreis, schrumpft die Marge schnell." },
+    { "icon": "factory", "titel": "Skouries läuft langsamer an", "kurz": "Prognose 2026 deutlich gesenkt.", "text": "Für 2026 erwartet Eldorado aus Skouries nur noch 10.000 bis 35.000 statt 60.000 bis 100.000 Unzen. Freier Cashflow erste neun Monate 2026: minus 654,3 Mio. $." },
+    { "icon": "bank", "titel": "Mehr Schulden", "kurz": "1,99 Mrd. $ Ende September 2026.", "text": "Für den Bau von Skouries ist ein Kredit über 740,4 Mio. € voll gezogen. Die Schulden lagen am 30.09.2026 bei 1.985,4 Mio. $." }
   ],
   "quiz": {
     "frage": "Welche Mine brachte 2025 das meiste Gold?",
@@ -44,6 +45,9 @@
   },
   "belege": [
     { "titel": "Eldorado Gold: Ergebnisse Gesamtjahr und viertes Quartal 2025 (Form 6-K)", "url": "https://www.sec.gov/Archives/edgar/data/918608/000091860826000003/eldoradogoldreports2025yea.htm", "abgerufen": "2026-12-06" },
-    { "titel": "Eldorado Gold: Pressemitteilung zum Gesamtjahr 2025", "url": "https://www.eldoradogold.com/investors/news-releases/eldorado-gold-delivers-strong-2025-full-year-and-fourth-quarter-financial", "abgerufen": "2026-12-06" }
+    { "titel": "Eldorado Gold: Pressemitteilung zum Gesamtjahr 2025", "url": "https://www.eldoradogold.com/investors/news-releases/eldorado-gold-delivers-strong-2025-full-year-and-fourth-quarter-financial", "abgerufen": "2026-12-06" },
+    { "titel": "Eldorado Gold: Ergebnisse drittes Quartal 2026 (Form 6-K, Pressemitteilung)", "url": "https://www.sec.gov/Archives/edgar/data/918608/000091860826000025/eldoradogoldreportsq32026f.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Eldorado Gold: Übernahme von Foran Mining abgeschlossen (Form 6-K, 14.04.2026)", "url": "https://www.sec.gov/Archives/edgar/data/918608/000110465926042888/tm2611738d1_ex99-1.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Eldorado Gold: Erste Lieferungen von Skouries-Konzentrat an Hütte in Europa (Form 6-K, 07.12.2026)", "url": "https://www.sec.gov/Archives/edgar/data/918608/000110465926135137/tm2631394d1_ex99-1.htm", "abgerufen": "2026-12-09" }
   ]
 }

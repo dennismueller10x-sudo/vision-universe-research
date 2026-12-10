@@ -1,30 +1,72 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "NOVT",
-  "stand": "2026-12-06",
+  "stand": "2026-12-09",
+  "datenstand": "2026-10-02",
   "hook": "Steckt in Robotern und OP-Geräten, aber der Name steht *nicht* drauf.",
   "satz": "Novanta baut Präzisionsteile wie Laser-Scanner, Antriebe, Kameras und OP-Pumpen, die andere Hersteller in ihre Maschinen und Medizingeräte einbauen.",
   "karte": "Zulieferer für Präzisionstechnik",
   "bausteine": [
-    { "icon": "gear", "name": "Automation" },
-    { "icon": "health", "name": "Medizintechnik" },
-    { "icon": "factory", "name": "Zulieferer" }
+    {
+      "icon": "gear",
+      "name": "Automation"
+    },
+    {
+      "icon": "health",
+      "name": "Medizintechnik"
+    },
+    {
+      "icon": "factory",
+      "name": "Zulieferer"
+    }
   ],
   "segmente": {
     "gj": 2025,
     "einheit": "Mio. $",
     "items": [
-      { "name": "Automation", "icon": "gear", "umsatz": 500.8, "gewinn": 114.5, "text": "Laser-Scanner, Laserquellen, Robotik und Präzisionsantriebe. 500,8 Mio. $ Umsatz, 114,5 Mio. $ operativer Gewinn." },
-      { "name": "Medical Solutions", "icon": "health", "umsatz": 479.8, "gewinn": 51.2, "text": "OP-Pumpen, Bildgebung, RFID und Antriebe für Medizingeräte. 479,8 Mio. $ Umsatz, 51,2 Mio. $ operativer Gewinn." }
+      {
+        "name": "Automation",
+        "icon": "gear",
+        "umsatz": 500.8,
+        "gewinn": 114.5,
+        "text": "Laser-Scanner, Laserquellen, Robotik und Präzisionsantriebe. 500,8 Mio. $ Umsatz, 114,5 Mio. $ operativer Gewinn."
+      },
+      {
+        "name": "Medical Solutions",
+        "icon": "health",
+        "umsatz": 479.8,
+        "gewinn": 51.2,
+        "text": "OP-Pumpen, Bildgebung, RFID und Antriebe für Medizingeräte. 479,8 Mio. $ Umsatz, 51,2 Mio. $ operativer Gewinn."
+      }
     ]
   },
   "geldquellen": {
     "gj": 2025,
     "items": [
-      { "name": "Robotik & Automation", "icon": "gear", "anteil": 32, "text": "Präzisionsantriebe und Robotik-Komponenten für Maschinen und Roboter." },
-      { "name": "Chirurgie-Technik", "icon": "health", "anteil": 25, "text": "Technik für minimal-invasive Operationen, etwa Pumpen und Insufflatoren." },
-      { "name": "Präzisionsmedizin", "icon": "eye", "anteil": 24, "text": "Komponenten für Medizin- und Laborgeräte, darunter Bildgebung und RFID." },
-      { "name": "Präzisionsfertigung", "icon": "bolt", "anteil": 19, "text": "Technik für die präzise Bearbeitung von Material in Fabriken, etwa mit Lasern." }
+      {
+        "name": "Robotik & Automation",
+        "icon": "gear",
+        "anteil": 32,
+        "text": "Präzisionsantriebe und Robotik-Komponenten für Maschinen und Roboter."
+      },
+      {
+        "name": "Chirurgie-Technik",
+        "icon": "health",
+        "anteil": 25,
+        "text": "Technik für minimal-invasive Operationen, etwa Pumpen und Insufflatoren."
+      },
+      {
+        "name": "Präzisionsmedizin",
+        "icon": "eye",
+        "anteil": 24,
+        "text": "Komponenten für Medizin- und Laborgeräte, darunter Bildgebung und RFID."
+      },
+      {
+        "name": "Präzisionsfertigung",
+        "icon": "bolt",
+        "anteil": 19,
+        "text": "Technik für die präzise Bearbeitung von Material in Fabriken, etwa mit Lasern."
+      }
     ]
   },
   "schaetzfrage": {
@@ -34,24 +76,80 @@
     "text": "Rund 53 % des Umsatzes kamen 2025 aus dem Medizinmarkt, rund 47 % aus der Industrie."
   },
   "staerken": [
-    { "icon": "lock", "titel": "Fest eingebaut", "kurz": "Teil im Gerät wechselt man selten.", "text": "Die Teile werden in die Geräte von Herstellern (OEM) eingeplant. Ein Wechsel des Zulieferers bedeutet für den Kunden neue Tests und Zulassungen." },
-    { "icon": "scale", "titel": "Zwei Standbeine", "kurz": "Medizin und Industrie je etwa halb.", "text": "53 % Medizin, 47 % Industrie: Schwächelt ein Markt, kann der andere einen Teil auffangen. 2025 wuchs Chirurgie-Technik um 33,7 Mio. $." },
-    { "icon": "up", "titel": "Volle Auftragsbücher", "kurz": "Bestellungen 2025 plus 14 %.", "text": "Die Kundenbestellungen stiegen 2025 laut Unternehmen um 14 %, im vierten Quartal um 25 %." }
+    {
+      "icon": "lock",
+      "titel": "Fest eingebaut",
+      "kurz": "Teil im Gerät wechselt man selten.",
+      "text": "Die Teile werden in die Geräte von Herstellern (OEM) eingeplant. Ein Wechsel des Zulieferers bedeutet für den Kunden neue Tests und Zulassungen."
+    },
+    {
+      "icon": "scale",
+      "titel": "Zwei Standbeine",
+      "kurz": "Medizin und Industrie je etwa halb.",
+      "text": "53 % Medizin, 47 % Industrie: Schwächelt ein Markt, kann der andere einen Teil auffangen. 2025 wuchs Chirurgie-Technik um 33,7 Mio. $."
+    },
+    {
+      "icon": "up",
+      "titel": "Volle Auftragsbücher",
+      "kurz": "Bestellungen Q3 2026 plus 29 %.",
+      "text": "Im dritten Quartal 2026 stiegen die Kundenbestellungen um 29 %, der Auftragsbestand lag bei 543 Mio. $. Der Umsatz wuchs um 23,1 % auf 305,0 Mio. $, aus eigener Kraft um 9,9 %."
+    }
   ],
   "risiken": [
-    { "icon": "users", "titel": "Zwei Großkunden", "kurz": "Zusammen rund 23 % vom Umsatz.", "text": "Zwei Medizintechnik-Hersteller standen 2025 für etwa 12 % und 11 % des Umsatzes. Bestellen sie weniger, merkt Novanta das deutlich." },
-    { "icon": "globe", "titel": "Zölle und Ausland", "kurz": "47 % Umsatz außerhalb der USA.", "text": "Zölle und Handelsstreit treiben Kosten. Novanta verlagert dafür die Fertigung in die Regionen, was 2025 Geld im Umlauf band." },
-    { "icon": "down", "titel": "Schwache Teilbereiche", "kurz": "Präzisionsfertigung schrumpfte.", "text": "Der Umsatz mit Präzisionsfertigung fiel 2025 um 20,0 Mio. $, Präzisionsmedizin um 12,6 Mio. $. Der operative Gewinn sank auf 94,0 Mio. $." }
+    {
+      "icon": "users",
+      "titel": "Zwei Großkunden",
+      "kurz": "Zusammen rund 23 % vom Umsatz.",
+      "text": "Zwei Medizintechnik-Hersteller standen 2025 für etwa 12 % und 11 % des Umsatzes. Bestellen sie weniger, merkt Novanta das deutlich."
+    },
+    {
+      "icon": "globe",
+      "titel": "Zölle und Ausland",
+      "kurz": "47 % Umsatz außerhalb der USA.",
+      "text": "Zölle und Handelsstreit treiben Kosten. Novanta verlagert dafür die Fertigung in die Regionen, was 2025 Geld im Umlauf band."
+    },
+    {
+      "icon": "bank",
+      "titel": "Größter Zukauf",
+      "kurz": "Riverpoint Medical für 1,2 Mrd. $.",
+      "text": "Im Juli 2026 kaufte Novanta Riverpoint Medical für rund 1,2 Mrd. $ in bar, bis Januar 2027 können weitere 250 Mio. $ hinzukommen. Die Nettoschuld lag am 02.10.2026 bei 689,4 Mio. $."
+    }
   ],
   "quiz": {
     "frage": "Welcher Bereich brachte 2025 den meisten Umsatz?",
-    "optionen": ["Präzisionsfertigung", "Robotik & Automation", "Chirurgie-Technik"],
+    "optionen": [
+      "Präzisionsfertigung",
+      "Robotik & Automation",
+      "Chirurgie-Technik"
+    ],
     "richtig": 1,
     "text": "Robotik & Automation brachte 318,6 Mio. $, rund 32 % des Umsatzes von 980,6 Mio. $."
   },
   "belege": [
-    { "titel": "Novanta: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung, SEC 8-K Exhibit 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/1076930/000119312526064191/novt-ex99_1.htm", "abgerufen": "2026-12-06" },
-    { "titel": "Novanta: Jahresbericht 2025 (Form 10-K, Sparten und Umsatz nach Produktgruppen)", "url": "https://www.sec.gov/Archives/edgar/data/1076930/000119312526064230/novt-20251231.htm", "abgerufen": "2026-12-06" },
-    { "titel": "Business Wire: Novanta Announces Financial Results for the Fourth Quarter and Full Year 2025", "url": "https://www.businesswire.com/news/home/20260223300264/en/Novanta-Announces-Financial-Results-for-the-Fourth-Quarter-and-Full-Yea", "abgerufen": "2026-12-06" }
+    {
+      "titel": "Novanta: Ergebnisse drittes Quartal 2026 (SEC 8-K Exhibit 99.1)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1076930/000119312526453760/novt-ex99_1.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Novanta: Abschluss der Übernahme (SEC Form 8-K, 27.07.2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1076930/000119312526316947/novt-20260722.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Novanta: Quartalsbericht zum 02.10.2026 (Form 10-Q)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1076930/000119312526453802/novt-20261002.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Novanta: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung, SEC 8-K Exhibit 99.1)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1076930/000119312526064191/novt-ex99_1.htm",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "Novanta: Jahresbericht 2025 (Form 10-K, Sparten und Umsatz nach Produktgruppen)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1076930/000119312526064230/novt-20251231.htm",
+      "abgerufen": "2026-12-06"
+    }
   ]
 }

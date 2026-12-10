@@ -1,21 +1,41 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "SHOP",
-  "stand": "2026-12-06",
+  "stand": "2026-12-09",
+  "datenstand": "2026-09-30",
   "hook": "Shopify verkauft selbst *nichts* und verdient an jedem Verkauf mit.",
   "satz": "Shopify liefert Händlern die Software für den eigenen Online-Shop und wickelt für sie Zahlungen und Versand ab.",
   "karte": "Baukasten für Online-Shops",
   "bausteine": [
-    { "icon": "store", "name": "Shop-Software" },
-    { "icon": "card", "name": "Zahlungen" },
-    { "icon": "truck", "name": "Versand" }
+    {
+      "icon": "store",
+      "name": "Shop-Software"
+    },
+    {
+      "icon": "card",
+      "name": "Zahlungen"
+    },
+    {
+      "icon": "truck",
+      "name": "Versand"
+    }
   ],
   "segmente": {
     "gj": 2025,
     "einheit": "Mrd. $",
     "items": [
-      { "name": "Händler-Dienste", "icon": "card", "umsatz": 8.8, "text": "Vor allem Gebühren für Zahlungen über Shopify Payments, dazu Versand und Kredite. 8,80 Mrd. $ Umsatz." },
-      { "name": "Abos", "icon": "store", "umsatz": 2.75, "text": "Monatliche Gebühr der Händler für die Shop-Software. 2,75 Mrd. $ Umsatz." }
+      {
+        "name": "Händler-Dienste",
+        "icon": "card",
+        "umsatz": 8.8,
+        "text": "Vor allem Gebühren für Zahlungen über Shopify Payments, dazu Versand und Kredite. 8,80 Mrd. $ Umsatz."
+      },
+      {
+        "name": "Abos",
+        "icon": "store",
+        "umsatz": 2.75,
+        "text": "Monatliche Gebühr der Händler für die Shop-Software. 2,75 Mrd. $ Umsatz."
+      }
     ]
   },
   "schaetzfrage": {
@@ -25,24 +45,75 @@
     "text": "Nur 2,75 von 11,56 Mrd. $ kamen 2025 aus Abos. Der große Rest sind Gebühren, vor allem für Zahlungen."
   },
   "staerken": [
-    { "icon": "up", "titel": "Wächst mit seinen Händlern", "kurz": "Mehr Verkäufe, mehr Gebühren.", "text": "Über Shopify-Shops wurden 2025 Waren für rund 378 Mrd. $ verkauft. An den Zahlungen dafür verdient Shopify mit, der Umsatz stieg um 30 %." },
-    { "icon": "lock", "titel": "Der Shop zieht ungern um", "kurz": "Wechsel kostet Zeit und Umsatz.", "text": "Produkte, Bestellungen, Zahlungen und Zusatzprogramme laufen über eine Plattform. Ein Umzug zu einem anderen Anbieter ist aufwendig." },
-    { "icon": "dollar", "titel": "Geschäft wirft Geld ab", "kurz": "Rund 2 Mrd. $ freier Geldzufluss.", "text": "2025 blieben rund 2 Mrd. $ als freier Geldzufluss übrig, das sind 17 % vom Umsatz." }
+    {
+      "icon": "up",
+      "titel": "Wächst mit seinen Händlern",
+      "kurz": "Mehr Verkäufe, mehr Gebühren.",
+      "text": "2025 wurden über Shopify-Shops Waren für rund 378 Mrd. $ verkauft. In den neun Monaten bis 30.09.2026 waren es 335,5 Mrd. $, 32 % mehr; der Umsatz stieg um 33 % auf 10,5 Mrd. $."
+    },
+    {
+      "icon": "lock",
+      "titel": "Der Shop zieht ungern um",
+      "kurz": "Wechsel kostet Zeit und Umsatz.",
+      "text": "Produkte, Bestellungen, Zahlungen und Zusatzprogramme laufen über eine Plattform. Ein Umzug zu einem anderen Anbieter ist aufwendig."
+    },
+    {
+      "icon": "dollar",
+      "titel": "Geschäft wirft Geld ab",
+      "kurz": "22 % vom Umsatz bleiben frei.",
+      "text": "Im dritten Quartal 2026 blieben 816 Mio. $ als freier Geldzufluss übrig, 22 % vom Umsatz. 2025 waren es rund 2 Mrd. $ im ganzen Jahr."
+    }
   ],
   "risiken": [
-    { "icon": "basket", "titel": "Abhängig vom Konsum", "kurz": "Weniger Bestellungen, weniger Gebühren.", "text": "Drei Viertel des Umsatzes hängen am Verkaufsvolumen der Händler. Geben Verbraucher weniger aus, spürt Shopify das sofort." },
-    { "icon": "pct", "titel": "Zahlungen mit kleiner Marge", "kurz": "Der wachsende Teil ist der dünnere.", "text": "Von den Gebühren für Zahlungen geht ein großer Teil an Banken und Kartennetze weiter. Dieser Bereich wächst schneller als die margenstarken Abos." },
-    { "icon": "users", "titel": "Starke Konkurrenz", "kurz": "Amazon und andere Plattformen.", "text": "Händler können ihre Ware auch über Marktplätze wie Amazon oder über andere Shop-Systeme anbieten. Shopify muss laufend in neue Funktionen investieren." }
+    {
+      "icon": "basket",
+      "titel": "Abhängig vom Konsum",
+      "kurz": "Weniger Bestellungen, weniger Gebühren.",
+      "text": "Drei Viertel des Umsatzes hängen am Verkaufsvolumen der Händler. Geben Verbraucher weniger aus, spürt Shopify das sofort."
+    },
+    {
+      "icon": "pct",
+      "titel": "Zahlungen mit kleiner Marge",
+      "kurz": "Der wachsende Teil ist der dünnere.",
+      "text": "Von den Zahlungsgebühren geht viel an Banken und Kartennetze. Der Bereich wächst schneller als die Abos; in den neun Monaten bis 30.09.2026 sank die Bruttomarge auf 48 % (Vorjahr 49 %)."
+    },
+    {
+      "icon": "users",
+      "titel": "Starke Konkurrenz",
+      "kurz": "Amazon und andere Plattformen.",
+      "text": "Händler können ihre Ware auch über Marktplätze wie Amazon oder über andere Shop-Systeme anbieten. Shopify muss laufend in neue Funktionen investieren."
+    }
   ],
   "quiz": {
     "frage": "Womit macht Shopify den meisten Umsatz?",
-    "optionen": ["Eigener Warenverkauf", "Abos für die Software", "Gebühren, v. a. Zahlungen"],
+    "optionen": [
+      "Eigener Warenverkauf",
+      "Abos für die Software",
+      "Gebühren, v. a. Zahlungen"
+    ],
     "richtig": 2,
     "text": "Die Händler-Dienste brachten 2025 8,80 Mrd. $, die Abos 2,75 Mrd. $. Eigene Ware verkauft Shopify nicht."
   },
   "belege": [
-    { "titel": "Shopify: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung)", "url": "https://www.shopify.com/news/shopify-q4-2025-financial-results", "abgerufen": "2026-12-06" },
-    { "titel": "Shopify posts 30% revenue growth and launches $2bn buyback (Yahoo Finance)", "url": "https://finance.yahoo.com/news/shopify-posts-30-revenue-growth-113122526.html", "abgerufen": "2026-12-06" },
-    { "titel": "Shopify Q4 2025 Earnings Call Transcript (The Motley Fool)", "url": "https://www.fool.com/earnings/call-transcripts/2026/02/11/shopify-shop-q4-2025-earnings-call-transcript/", "abgerufen": "2026-12-06" }
+    {
+      "titel": "Shopify: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung)",
+      "url": "https://www.shopify.com/news/shopify-q4-2025-financial-results",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "Shopify: Ergebnisse drittes Quartal 2026 (8-K, Anlage 99.1)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1594805/000159480526000067/exhibit991pressreleaseq320.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Shopify: Quartalsbericht drittes Quartal 2026 (Form 10-Q)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1594805/000159480526000068/shop-20260930.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Shopify posts 30% revenue growth and launches $2bn buyback (Yahoo Finance)",
+      "url": "https://finance.yahoo.com/news/shopify-posts-30-revenue-growth-113122526.html",
+      "abgerufen": "2026-12-06"
+    }
   ]
 }

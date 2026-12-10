@@ -1,14 +1,23 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "KREF",
-  "stand": "2026-12-06",
+  "stand": "2026-12-09",
   "hook": "Ein Kreditgeber, dem am Ende manchmal das *Haus* gehört.",
-  "satz": "KKR Real Estate Finance Trust ist ein Immobilienfonds (REIT), der große Gewerbe- und Wohnimmobilien mit erstrangigen Krediten finanziert.",
+  "satz": "Ein Immobilienfonds (REIT) von KKR, der große Gewerbe- und Wohnimmobilien mit erstrangigen Krediten finanziert und seit Juli 2026 einen Verkauf prüft.",
   "karte": "Kreditgeber für Großimmobilien",
   "bausteine": [
-    { "icon": "bank", "name": "Kredite" },
-    { "icon": "building", "name": "Immobilien" },
-    { "icon": "coin", "name": "Dividende" }
+    {
+      "icon": "bank",
+      "name": "Kredite"
+    },
+    {
+      "icon": "building",
+      "name": "Immobilien"
+    },
+    {
+      "icon": "coin",
+      "name": "Dividende"
+    }
   ],
   "schaetzfrage": {
     "frage": "Wie viel % des Kreditportfolios sind durch Mietwohnhäuser besichert?",
@@ -17,23 +26,81 @@
     "text": "40,3 % Ende 2025, vor Büros mit 22,8 % und Logistik mit 17,9 %. Ein Jahr zuvor waren es 46,7 % Wohnhäuser."
   },
   "staerken": [
-    { "icon": "shield", "titel": "Erstrangige Kredite", "kurz": "Fast nur erstrangig besichert.", "text": "KREF vergibt vor allem erstrangige Kredite. Bei Vergabe lagen sie im Schnitt bei 66 % des Immobilienwerts, der Eigentümer trägt die ersten Verluste." },
-    { "icon": "users", "titel": "KKR als Partner", "kurz": "KKR hält 15,5 % der Aktien.", "text": "KREF wird von einer Tochter des Finanzinvestors KKR verwaltet und kann auf dessen Immobilienteams zugreifen. KKR besaß Ende 2025 15,5 % der Aktien." },
-    { "icon": "lock", "titel": "Ruhige Finanzierung", "kurz": "74 % ohne Nachschusspflicht.", "text": "74 % der eigenen Finanzierung müssen bei fallenden Immobilienwerten nicht sofort nachbesichert werden. Konzernschulden werden erst 2030 fällig." }
+    {
+      "icon": "shield",
+      "titel": "Erstrangige Kredite",
+      "kurz": "Fast nur erstrangig besichert.",
+      "text": "KREF vergibt vor allem erstrangige Kredite. Bei Vergabe lagen sie im Schnitt bei 66 % des Immobilienwerts, der Eigentümer trägt die ersten Verluste."
+    },
+    {
+      "icon": "users",
+      "titel": "KKR als Partner",
+      "kurz": "KKR hält 15,5 % der Aktien.",
+      "text": "KREF wird von einer Tochter des Finanzinvestors KKR verwaltet und kann auf dessen Immobilienteams zugreifen. KKR besaß Ende 2025 15,5 % der Aktien."
+    },
+    {
+      "icon": "wallet",
+      "titel": "Viel Liquidität",
+      "kurz": "853,5 Mio. $ Ende September 2026.",
+      "text": "Kunden zahlten 2026 bis Ende September 2,4 Mrd. $ an Krediten zurück. Die Liquidität stieg auf 853,5 Mio. $, das Kreditbuch schrumpfte auf 3,2 Mrd. $."
+    }
   ],
   "risiken": [
-    { "icon": "building", "titel": "Büros und Laborgebäude", "kurz": "Über ein Drittel des Portfolios.", "text": "22,8 % der Kredite hängen an Büros, 13,7 % an Laborgebäuden für Biotech. Beide Märkte stehen unter Druck, mehrere Kredite sind als Problemfälle eingestuft." },
-    { "icon": "down", "titel": "Verluste 2025", "kurz": "Minus 1,05 $ je Aktie.", "text": "2025 stand ein Verlust von 69,9 Mio. $. Die Rückstellung für Kreditausfälle stieg auf 204,1 Mio. $, das sind 3,15 $ je Aktie." },
-    { "icon": "home", "titel": "Häuser übernommen", "kurz": "Pfand statt Rückzahlung.", "text": "2025 übernahm KREF Wohnhäuser in West Hollywood und Raleigh statt einer Rückzahlung. Das brachte 34,8 Mio. $ realisierte Verluste." }
+    {
+      "icon": "building",
+      "titel": "Büros und Laborgebäude",
+      "kurz": "Über ein Drittel des Portfolios.",
+      "text": "22,8 % der Kredite hängen an Büros, 13,7 % an Laborgebäuden für Biotech. Beide Märkte stehen unter Druck, mehrere Kredite sind als Problemfälle eingestuft."
+    },
+    {
+      "icon": "down",
+      "titel": "Hohe Verluste",
+      "kurz": "173,4 Mio. $ Minus in neun Monaten.",
+      "text": "In den neun Monaten bis Ende September 2026 stand ein Verlust von 173,4 Mio. $. Der Buchwert je Aktie fiel von 13,04 $ Ende 2025 auf 10,14 $."
+    },
+    {
+      "icon": "search",
+      "titel": "Zukunft offen",
+      "kurz": "Verkauf oder Fusion möglich.",
+      "text": "Seit Juli 2026 prüft ein Ausschuss unabhängiger Direktoren Optionen bis hin zu Verkauf oder Fusion. Einen Zeitplan oder ein Ergebnis gibt es noch nicht."
+    }
   ],
   "quiz": {
-    "frage": "Wie hoch war der Buchwert je Aktie Ende 2025?",
-    "optionen": ["13,04 $", "3,15 $", "30,40 $"],
+    "frage": "Wie hoch war der Buchwert je Aktie Ende September 2026?",
+    "optionen": [
+      "10,14 $",
+      "3,15 $",
+      "30,40 $"
+    ],
     "richtig": 0,
-    "text": "13,04 $ je Aktie, nach Abzug der Rückstellung für Kreditausfälle von 3,15 $ je Aktie."
+    "text": "10,14 $ je Aktie am 30.09.2026, nach 13,04 $ Ende 2025."
   },
   "belege": [
-    { "titel": "KKR Real Estate Finance Trust: Jahresbericht Form 10-K 2025 (Portfolio, Finanzierung, Risiken)", "url": "https://www.sec.gov/Archives/edgar/data/1631596/000162828026005092/kref-20251231.htm", "abgerufen": "2026-12-06" },
-    { "titel": "KKR Real Estate Finance Trust: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung)", "url": "https://www.sec.gov/Archives/edgar/data/1631596/000162828026005088/a202512-exhibit99x1.htm", "abgerufen": "2026-12-06" }
-  ]
+    {
+      "titel": "KKR Real Estate Finance Trust: Quartalsbericht Form 10-Q, Quartal bis 30.09.2026 (SEC)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1631596/000162828026067912/kref-20260930.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "KKR Real Estate Finance Trust: Ergebnisse drittes Quartal 2026 (Zusammenfassung der Pressemitteilung)",
+      "url": "https://www.quiverquant.com/news/KREF+Reports+%246.4+Million+Third-Quarter+Net+Loss",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "The Real Deal: KKR-Immobilienkreditgeber prüft möglichen Verkauf (23.07.2026)",
+      "url": "https://therealdeal.com/national/2026/07/23/kkr-real-estate-lending-arm-up-for-potential-sale",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "KKR Real Estate Finance Trust: Jahresbericht Form 10-K 2025 (Portfolio, Finanzierung, Risiken)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1631596/000162828026005092/kref-20251231.htm",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "KKR Real Estate Finance Trust: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1631596/000162828026005088/a202512-exhibit99x1.htm",
+      "abgerufen": "2026-12-06"
+    }
+  ],
+  "datenstand": "2026-09-30"
 }

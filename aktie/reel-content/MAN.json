@@ -1,7 +1,8 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "MAN",
-  "stand": "2026-12-06",
+  "stand": "2026-12-09",
+  "datenstand": "2026-09-30",
   "hook": "Ein US-Konzern, der in *Frankreich* mehr umsetzt als in den USA.",
   "satz": "ManpowerGroup vermittelt Zeitarbeitskräfte und Fachpersonal an Unternehmen, über rund 2.100 Büros in mehr als 70 Ländern und Gebieten.",
   "karte": "Weltweiter Personaldienstleister",
@@ -15,7 +16,7 @@
     "einheit": "Mio. $",
     "items": [
       { "name": "Amerika", "icon": "globe", "umsatz": 4348.8, "gewinn": 136.9, "text": "USA und übriges Amerika. 136,9 Mio. $ operativer Spartengewinn." },
-      { "name": "Südeuropa", "icon": "pin", "umsatz": 8436.3, "gewinn": 260.6, "text": "Vor allem Frankreich, Italien und Spanien. Die größte Region mit 260,6 Mio. $ Spartengewinn." },
+      { "name": "Südeuropa", "icon": "pin", "umsatz": 8436.3, "gewinn": 260.6, "text": "Vor allem Frankreich, Italien und Spanien. Die größte Region nach Umsatz." },
       { "name": "Nordeuropa", "icon": "building", "umsatz": 3161.1, "gewinn": -43.3, "text": "Vor allem Großbritannien, Skandinavien, Deutschland, Niederlande. 43,3 Mio. $ operativer Verlust." },
       { "name": "Asien-Pazifik/Nahost", "icon": "globe", "umsatz": 2041.9, "gewinn": 100.6, "text": "Asien, Pazifik und Nahost, vor allem Japan und Indien. 100,6 Mio. $ Spartengewinn." }
     ]
@@ -23,8 +24,8 @@
   "geldquellen": {
     "gj": 2025,
     "items": [
-      { "name": "Zeitarbeit", "icon": "users", "anteil": 88, "text": "Arbeitskräfte auf Zeit, die bei Kunden eingesetzt werden. 15,88 Mrd. $ Umsatz." },
-      { "name": "Ergebnisdienste/Beratung", "icon": "brain", "anteil": 7, "text": "Projekte mit festem Ergebnis und Beratung, etwa für Personalplanung. 1,19 Mrd. $." },
+      { "name": "Zeitarbeit", "icon": "users", "anteil": 88, "text": "Arbeitskräfte auf Zeit, die bei Kunden eingesetzt werden. Der größte Teil des Umsatzes." },
+      { "name": "Ergebnisdienste/Beratung", "icon": "brain", "anteil": 7, "text": "Projekte mit festem Ergebnis und Beratung, etwa für Personalplanung." },
       { "name": "Dauervermittlung", "icon": "search", "anteil": 2, "text": "Gebühr für die Vermittlung fester Stellen. 442,3 Mio. $." },
       { "name": "Sonstiges", "icon": "dots", "anteil": 3, "text": "Weitere Dienste und Erlöse. 476,6 Mio. $." }
     ]
@@ -37,22 +38,24 @@
   },
   "staerken": [
     { "icon": "globe", "titel": "Weltweites Netz", "kurz": "Rund 2.100 Büros, über 70 Länder.", "text": "ManpowerGroup kann große Kunden in vielen Ländern zugleich mit Personal versorgen. Das schaffen nur wenige Anbieter." },
-    { "icon": "star", "titel": "Bekannte Marken", "kurz": "Manpower, Experis, Talent Solutions.", "text": "Die Marken decken Zeitarbeit, IT-Fachkräfte und Personalberatung ab. Kunden aus fast allen Branchen nutzen sie." },
-    { "icon": "pin", "titel": "Starkes Südeuropa", "kurz": "260,6 Mio. $ Spartengewinn.", "text": "Frankreich, Italien und das übrige Südeuropa brachten 2025 fast die Hälfte des Umsatzes und den größten Spartengewinn." }
+    { "icon": "star", "titel": "Neue Chefin ab 2027", "kurz": "Frankiewicz folgt am 1. Januar auf Prising.", "text": "Rebecca Frankiewicz, bisher President und Chief Strategy Officer, wird am 1. Januar 2027 Chefin. Jonas Prising wird Executive Chair." },
+    { "icon": "pin", "titel": "Starkes Südeuropa", "kurz": "Größte Region nach Umsatz.", "text": "Frankreich, Italien und das übrige Südeuropa brachten 2025 fast die Hälfte des Umsatzes und den größten Spartengewinn." }
   ],
   "risiken": [
-    { "icon": "down", "titel": "Hängt an der Konjunktur", "kurz": "Zeitarbeit wird zuerst gestrichen.", "text": "In schwachen Phasen kürzen Firmen zuerst Zeitarbeit. Der operative Gewinn sank 2025 von 306,0 auf 150,1 Mio. $." },
-    { "icon": "pct", "titel": "Dünne Marge", "kurz": "Rohertrag nur 16,7 % vom Umsatz.", "text": "Der größte Teil des Umsatzes geht als Lohn an die Zeitarbeitskräfte. Steigende Kosten lassen wenig Puffer." },
+    { "icon": "down", "titel": "Hängt an der Konjunktur", "kurz": "Zeitarbeit wird zuerst gestrichen.", "text": "In schwachen Phasen kürzen Firmen zuerst Zeitarbeit. Im dritten Quartal 2026 sank der Umsatz in Frankreich um 3,5 % auf 1.132,9 Mio. $." },
+    { "icon": "pct", "titel": "Dünne Marge", "kurz": "2025: Rohertrag nur 16,7 % vom Umsatz.", "text": "Der größte Teil des Umsatzes geht als Lohn an die Zeitarbeitskräfte. Steigende Kosten lassen wenig Puffer." },
     { "icon": "brain", "titel": "Wandel durch KI", "kurz": "Neue Fähigkeiten gefragt.", "text": "Generative KI und Digitalisierung verändern laut Bericht, welche Fähigkeiten Firmen suchen. Das kann die Nachfrage nach einzelnen Diensten verschieben." }
   ],
   "quiz": {
     "frage": "Welche Region brachte 2025 einen operativen Verlust?",
     "optionen": ["Südeuropa", "Nordeuropa", "Amerika"],
     "richtig": 1,
-    "text": "Nordeuropa machte 43,3 Mio. $ Verlust. Südeuropa verdiente mit 260,6 Mio. $ am meisten."
+    "text": "Nordeuropa machte 43,3 Mio. $ Verlust. Südeuropa verdiente am meisten."
   },
   "belege": [
     { "titel": "ManpowerGroup: Jahresbericht Form 10-K 2025, Segmentinformationen (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/871763/000119312526064113/man-20251231.htm", "abgerufen": "2026-12-06" },
-    { "titel": "SEC EDGAR: ManpowerGroup, Übersicht der Jahresberichte", "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=MAN&type=10-K", "abgerufen": "2026-12-06" }
+    { "titel": "SEC EDGAR: ManpowerGroup, Übersicht der Jahresberichte", "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=MAN&type=10-K", "abgerufen": "2026-12-06" },
+    { "titel": "ManpowerGroup: Ergebnisse drittes Quartal 2026 (Pressemitteilung, SEC 8-K Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/871763/000119312526422291/man-ex99_1.htm", "abgerufen": "2026-12-09" },
+    { "titel": "ManpowerGroup: Wechsel an der Spitze zum 1. Januar 2027 (Form 8-K, Item 5.02)", "url": "https://www.sec.gov/Archives/edgar/data/871763/000119312526422283/d147845d8k.htm", "abgerufen": "2026-12-09" }
   ]
 }

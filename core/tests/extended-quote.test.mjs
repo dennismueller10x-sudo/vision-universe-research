@@ -81,3 +81,33 @@ test("XC-6 Prozent nur gegen den Schluss der passenden Sitzung", () => {
   assert.equal(XQ.view(nb, { phase: "AFTER_HOURS" }, { price: 130.87, date: "2026-12-07" }, spaet).changePct, null);
   assert.ok(Math.abs(XQ.view(nb, { phase: "AFTER_HOURS" }, { price: 132, date: "2026-12-08" }, spaet).changePct - (133.4 / 132 - 1) * 100) < 1e-9);
 });
+
+test("XC-7 Uhrzeit in deutscher Zeit mit MEZ/MESZ (Owner 10.12.2026); Handelstag bleibt New York", () => {
+  assert.deepEqual(XQ.berlinTime("2026-12-10T02:01:00.000Z"), { time: "03:01", zone: "MEZ", text: "03:01 Uhr MEZ" });
+  assert.deepEqual(XQ.berlinTime("2026-07-10T20:30:00.000Z"), { time: "22:30", zone: "MESZ", text: "22:30 Uhr MESZ" });
+  assert.equal(XQ.berlinTime("kein Datum"), null);
+  const v = XQ.view(item(), { phase: "OVERNIGHT" }, REF, NACHT, calendar);
+  assert.equal(v.timeDe, "03:04 Uhr MEZ");
+  assert.equal(v.timeNy, "21:04", "New-York-Zeit bleibt fuer Bestandsanzeigen");
+});
+
+test("XC-8 Discover-Kopf und Aktienseite nennen dieselbe Uhrzeit (deutsche Zeit mit Zone)", async () => {
+  const { readFileSync } = await import("node:fs");
+  const detail = readFileSync(new URL("../../discover/ui/detail.js", import.meta.url), "utf8");
+  assert.match(detail, /v\.timeDe \|\| \(\(v\.timeNy \|\| "\?"\) \+ " New York"\)/);
+});
+
+test("XC-9 Verlauf ausserhalb der Hauptsitzung: Abschnitte, Bezug nur zum passenden Schluss, deutsche Uhrzeit", () => {
+  const d = { schemaVersion: "vu-extended-bars-1.0.0", usage: "DISPLAY_ONLY", symbol: "NVDA", afterSession: "2026-12-09", points: [
+    ["2026-12-09T21:05:00.000Z", 132.9, "AFTER_HOURS"], ["2026-12-10T01:05:00.000Z", 131.5, "OVERNIGHT"],
+    ["2026-12-10T02:00:00.000Z", 131.9, "OVERNIGHT"], ["2026-12-10T10:40:00.000Z", 133.31, "PRE_MARKET"],
+    ["2026-12-10T10:45:00.000Z", 133.0, "REGULAR"]] };
+  const v = XQ.barsView(d, { price: 132.82, date: "2026-12-09" });
+  assert.equal(v.points.length, 4, "kein Hauptsitzungspunkt");
+  assert.deepEqual(v.segments.map((s) => [s.label, s.index]), [["Nachbörslich", 0], ["Nachthandel", 1], ["Vorbörslich", 3]]);
+  assert.equal(v.last, 133.31); assert.equal(v.base, 132.82);
+  assert.ok(Math.abs(v.changePct - 0.3689) < 0.001);
+  assert.equal(v.fromDe, "22:05"); assert.equal(v.toDe, "11:40 Uhr MEZ");
+  assert.equal(XQ.barsView(d, { price: 130, date: "2026-12-08" }).changePct, null, "falscher Schluss: keine Prozentangabe");
+  assert.equal(XQ.barsView(Object.assign({}, d, { usage: "ANALYTICS" }), null), null, "nur Anzeige-Antworten");
+});

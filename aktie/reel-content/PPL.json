@@ -1,22 +1,50 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "PPL",
-  "stand": "2026-12-06",
+  "stand": "2026-12-09",
+  "datenstand": "2026-09-30",
   "hook": "In Pennsylvania liefert PPL Strom, besitzt dort aber kein *Kraftwerk*.",
   "satz": "Ein Versorger mit drei regulierten Gebieten: Stromnetz in Pennsylvania, Kraftwerke und Netze in Kentucky, Strom und Gas in Rhode Island.",
   "karte": "Strom und Gas in drei Regionen",
   "bausteine": [
-    { "icon": "bolt", "name": "Stromnetze" },
-    { "icon": "factory", "name": "Kraftwerke" },
-    { "icon": "drop", "name": "Erdgas" }
+    {
+      "icon": "bolt",
+      "name": "Stromnetze"
+    },
+    {
+      "icon": "factory",
+      "name": "Kraftwerke"
+    },
+    {
+      "icon": "drop",
+      "name": "Erdgas"
+    }
   ],
   "segmente": {
     "gj": 2025,
     "einheit": "Mio. $",
     "items": [
-      { "name": "Kentucky", "icon": "factory", "umsatz": 3760, "gewinn": 674, "text": "LG&E und KU: eigene Kraftwerke, Stromnetz und Gas in Kentucky. 3.760 Mio. $ Umsatz, 674 Mio. $ Gewinn." },
-      { "name": "Pennsylvania", "icon": "bolt", "umsatz": 3113, "gewinn": 639, "text": "PPL Electric: Stromnetz für rund 1,5 Millionen Kunden, ohne eigene Kraftwerke. 3.113 Mio. $ Umsatz, 639 Mio. $ Gewinn." },
-      { "name": "Rhode Island", "icon": "drop", "umsatz": 2168, "gewinn": 85, "text": "Rhode Island Energy: Strom und Gas für fast den ganzen Bundesstaat. 2.168 Mio. $ Umsatz, 85 Mio. $ Gewinn." }
+      {
+        "name": "Kentucky",
+        "icon": "factory",
+        "umsatz": 3760,
+        "gewinn": 674,
+        "text": "LG&E und KU: eigene Kraftwerke, Stromnetz und Gas in Kentucky. 3.760 Mio. $ Umsatz, 674 Mio. $ Gewinn."
+      },
+      {
+        "name": "Pennsylvania",
+        "icon": "bolt",
+        "umsatz": 3113,
+        "gewinn": 639,
+        "text": "PPL Electric: Stromnetz für rund 1,5 Millionen Kunden, ohne eigene Kraftwerke. 3.113 Mio. $ Umsatz, 639 Mio. $ Gewinn."
+      },
+      {
+        "name": "Rhode Island",
+        "icon": "drop",
+        "umsatz": 2168,
+        "gewinn": 85,
+        "text": "Rhode Island Energy: Strom und Gas für fast den ganzen Bundesstaat. 2.168 Mio. $ Umsatz, 85 Mio. $ Gewinn."
+      }
     ]
   },
   "schaetzfrage": {
@@ -26,24 +54,85 @@
     "text": "85 von 1.398 Mio. $ Sparten-Gewinn kamen 2025 aus Rhode Island. Kentucky und Pennsylvania lieferten den Rest."
   },
   "staerken": [
-    { "icon": "lock", "titel": "Reguliertes Gebietsmonopol", "kurz": "Tarife genehmigt die Aufsicht.", "text": "Alle drei Sparten sind regulierte Versorger ohne direkten Wettbewerber im Netzgebiet. Zusammen beliefern sie mehr als 3,6 Millionen Kunden." },
-    { "icon": "gear", "titel": "Großer Investitionsplan", "kurz": "23 Mrd. $ von 2026 bis 2029.", "text": "PPL plant von 2026 bis 2029 Investitionen von 23 Mrd. $ in Netze und Kraftwerke, nach 20 Mrd. $ im vorherigen Plan. Genehmigte Investitionen fließen in die Tarife ein." },
-    { "icon": "building", "titel": "Nachfrage durch Rechenzentren", "kurz": "Gemeinschaftsfirma mit Blackstone.", "text": "Mit Blackstone Infrastructure hat PPL eine Gemeinschaftsfirma gegründet, die in Pennsylvania neue Kraftwerke für Rechenzentren bauen soll. Voraussetzung sind langfristige Lieferverträge." }
+    {
+      "icon": "lock",
+      "titel": "Reguliertes Gebietsmonopol",
+      "kurz": "Tarife genehmigt die Aufsicht.",
+      "text": "Alle drei Sparten sind regulierte Versorger ohne direkten Wettbewerber im Netzgebiet. Zusammen beliefern sie mehr als 3,6 Millionen Kunden."
+    },
+    {
+      "icon": "gear",
+      "titel": "Großer Investitionsplan",
+      "kurz": "25 Mrd. $ von 2027 bis 2030.",
+      "text": "PPL plant von 2027 bis 2030 Investitionen von 25 Mrd. $ in Netze und Kraftwerke, 2 Mrd. $ mehr als im Plan davor, vor allem für ein weiteres Gaskraftwerk in Kentucky."
+    },
+    {
+      "icon": "building",
+      "titel": "Nachfrage durch Rechenzentren",
+      "kurz": "Gemeinschaftsfirma mit Blackstone.",
+      "text": "Invitium Energy, Gemeinschaftsfirma mit Blackstone Infrastructure, hat sich im dritten Quartal 2026 mit QTS auf Eckpunkte für rund 2 Gigawatt geeinigt, noch unverbindlich."
+    }
   ],
   "risiken": [
-    { "icon": "scale", "titel": "Abhängig von der Aufsicht", "kurz": "Tarife müssen genehmigt werden.", "text": "Die Behörden in Pennsylvania, Kentucky und Rhode Island entscheiden über Tarife und Kosten. Erkennen sie Ausgaben nicht an, trägt PPL sie selbst." },
-    { "icon": "building", "titel": "Wette auf Rechenzentren", "kurz": "Kommt die Nachfrage wie geplant?", "text": "Der Investitionsplan hängt laut Jahresbericht zum Teil am Wachstum von Rechenzentren und Großkunden. Bleibt die erwartete Stromnachfrage aus, passen Plan und Bedarf nicht mehr zusammen." },
-    { "icon": "factory", "titel": "Kohle in Kentucky", "kurz": "Umweltauflagen kosten Geld.", "text": "LG&E und KU betreiben Kohlekraftwerke. Seit 2010 wurden rund 1.500 Megawatt Kohleleistung stillgelegt. Auflagen für Abgase und Asche verursachen weitere Kosten." }
+    {
+      "icon": "scale",
+      "titel": "Abhängig von der Aufsicht",
+      "kurz": "Tarife müssen genehmigt werden.",
+      "text": "Die Behörden in Pennsylvania, Kentucky und Rhode Island entscheiden über Tarife und Kosten. Erkennen sie Ausgaben nicht an, trägt PPL sie selbst."
+    },
+    {
+      "icon": "coin",
+      "titel": "Hoher Kapitalbedarf",
+      "kurz": "Rund 3 Mrd. $ neues Eigenkapital.",
+      "text": "Für den Investitionsplan braucht PPL laut Mitteilung vom November 2026 rund 3,0 Mrd. $ zusätzliches Eigenkapital. Neue Aktien verteilen den Gewinn auf mehr Anteile."
+    },
+    {
+      "icon": "factory",
+      "titel": "Kohle in Kentucky",
+      "kurz": "Umweltauflagen kosten Geld.",
+      "text": "LG&E und KU betreiben Kohlekraftwerke. Seit 2010 wurden rund 1.500 Megawatt Kohleleistung stillgelegt. Auflagen für Abgase und Asche verursachen weitere Kosten."
+    }
   ],
   "quiz": {
     "frage": "In welchem Gebiet betreibt PPL eigene Kraftwerke?",
-    "optionen": ["Pennsylvania", "Kentucky", "Rhode Island"],
+    "optionen": [
+      "Pennsylvania",
+      "Kentucky",
+      "Rhode Island"
+    ],
     "richtig": 1,
     "text": "Nur in Kentucky erzeugt PPL selbst Strom. In Pennsylvania und Rhode Island betreibt der Konzern Netze."
   },
   "belege": [
-    { "titel": "PPL Corporation: Form 10-K für das Geschäftsjahr 2025 (Sparten-Umsätze und Sparten-Gewinne, Kunden, Risiken)", "url": "https://www.sec.gov/Archives/edgar/data/922224/000092222426000008/ppl-20251231.htm", "abgerufen": "2026-12-06" },
-    { "titel": "PPL Corporation reports 2025 earnings results; provides business plan update through 2029 (20.02.2026)", "url": "https://news.pplweb.com/2026-02-20-PPL-Corporation-reports-2025-earnings-results-provides-business-plan-update-through-2029,-extending-EPS-growth-targets", "abgerufen": "2026-12-06" },
-    { "titel": "PPL Corporation reports 2025 earnings results (PR Newswire)", "url": "https://www.prnewswire.com/news-releases/ppl-corporation-reports-2025-earnings-results-provides-business-plan-update-through-2029-extending-eps-growth-targets-302693327.html", "abgerufen": "2026-12-06" }
+    {
+      "titel": "PPL: Ergebnisse drittes Quartal 2026 (Mitteilung vom 06.11.2026, Abdruck bei Finviz)",
+      "url": "https://finviz.com/news/418298/ppl-corporation-delivers-strong-third-quarter-2026-earnings-raises-long-term-eps-growth-outlook",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "PPL: Ergebnisse drittes Quartal 2026 (Form 8-K, Anlage 99.1)",
+      "url": "https://www.sec.gov/Archives/edgar/data/0000922224/000092222426000050/ppl-9302026exhibit991.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "PPL Corporation: Form 10-K für das Geschäftsjahr 2025 (Sparten-Umsätze und Sparten-Gewinne, Kunden, Risiken)",
+      "url": "https://www.sec.gov/Archives/edgar/data/922224/000092222426000008/ppl-20251231.htm",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "PPL Corporation reports 2025 earnings results; provides business plan update through 2029 (20.02.2026)",
+      "url": "https://news.pplweb.com/2026-02-20-PPL-Corporation-reports-2025-earnings-results-provides-business-plan-update-through-2029,-extending-EPS-growth-targets",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "PPL Corporation reports 2025 earnings results (PR Newswire)",
+      "url": "https://www.prnewswire.com/news-releases/ppl-corporation-reports-2025-earnings-results-provides-business-plan-update-through-2029-extending-eps-growth-targets-302693327.html",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "SEC: Meldungen von PPL Corp (10-Q)",
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0000922224&type=10-Q",
+      "abgerufen": "2026-12-09"
+    }
   ]
 }

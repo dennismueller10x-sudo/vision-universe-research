@@ -1,22 +1,51 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "POLA",
-  "stand": "2026-12-07",
+  "stand": "2026-12-09",
   "hook": "Gleichstrom-Generatoren, die *Mobilfunkmasten* am Laufen halten.",
   "satz": "Ein kalifornischer Hersteller von Gleichstrom-Generatoren und Hybrid-Stromsystemen, vor allem für Mobilfunkmasten großer US-Netzbetreiber.",
   "karte": "Strom für Funkmasten",
   "bausteine": [
-    { "icon": "bolt", "name": "Generatoren" },
-    { "icon": "antenna", "name": "Funkmasten" },
-    { "icon": "leaf", "name": "Hybridsysteme" }
+    {
+      "icon": "bolt",
+      "name": "Generatoren"
+    },
+    {
+      "icon": "antenna",
+      "name": "Funkmasten"
+    },
+    {
+      "icon": "leaf",
+      "name": "Hybridsysteme"
+    }
   ],
   "geldquellen": {
     "gj": 2025,
     "items": [
-      { "name": "Telekommunikation", "icon": "antenna", "anteil": 88, "text": "Stromsysteme für Mobilfunkmasten, vor allem für große US-Netzbetreiber." },
-      { "name": "Militär", "icon": "shield", "anteil": 8, "text": "Mobile Gleichstrom-Generatoren für Streitkräfte." },
-      { "name": "Schiffe", "icon": "drop", "anteil": 1, "text": "Generatoren für Boote und Schiffe." },
-      { "name": "Sonstiges", "icon": "dots", "anteil": 1, "text": "Unter anderem Industrie und Laden von Elektroautos." }
+      {
+        "name": "Telekommunikation",
+        "icon": "antenna",
+        "anteil": 88,
+        "text": "Stromsysteme für Mobilfunkmasten, vor allem für große US-Netzbetreiber."
+      },
+      {
+        "name": "Militär",
+        "icon": "shield",
+        "anteil": 8,
+        "text": "Mobile Gleichstrom-Generatoren für Streitkräfte."
+      },
+      {
+        "name": "Schiffe",
+        "icon": "drop",
+        "anteil": 1,
+        "text": "Generatoren für Boote und Schiffe."
+      },
+      {
+        "name": "Sonstiges",
+        "icon": "dots",
+        "anteil": 1,
+        "text": "Unter anderem Industrie und Laden von Elektroautos."
+      }
     ]
   },
   "schaetzfrage": {
@@ -26,23 +55,81 @@
     "text": "Rund 66 % des Umsatzes 2025 hingen an wenigen großen US-Netzbetreibern, 2024 waren es 50 %."
   },
   "staerken": [
-    { "icon": "gear", "titel": "Eigene Technik", "kurz": "Generatoren von 5 bis 50 kW.", "text": "Polar Power entwickelt und baut seine Gleichstrom-Generatoren, Hybrid- und Solarsysteme selbst in Kalifornien." },
-    { "icon": "antenna", "titel": "Große Kunden im Mobilfunk", "kurz": "Lieferant für US-Netzbetreiber.", "text": "Die großen US-Mobilfunkbetreiber setzen die Systeme als Stromversorgung an Funkmasten ein. Ende 2025 lagen Aufträge über 4,3 Mio. $ vor." },
-    { "icon": "leaf", "titel": "Hybrid mit Batterie", "kurz": "Weniger Laufzeit des Motors.", "text": "Hybridsysteme mit Lithium-Ionen-Batterien und Solarmodulen lassen den Generator seltener laufen und sparen Treibstoff." }
+    {
+      "icon": "gear",
+      "titel": "Eigene Technik",
+      "kurz": "Generatoren von 5 bis 50 kW.",
+      "text": "Polar Power entwickelt und baut seine Gleichstrom-Generatoren, Hybrid- und Solarsysteme selbst in Kalifornien."
+    },
+    {
+      "icon": "antenna",
+      "titel": "Kunden im Mobilfunk",
+      "kurz": "Lieferant für Netzbetreiber.",
+      "text": "Mobilfunkbetreiber setzen die Systeme als Stromversorgung an Funkmasten ein. Im September 2026 kam ein Testauftrag über 50 Propan-Generatoren aus Südostasien."
+    },
+    {
+      "icon": "bank",
+      "titel": "Schulden abgebaut",
+      "kurz": "Rund 5,2 Mio. $ weniger Kredite 2026.",
+      "text": "Bis Anfang Dezember 2026 sanken die Kredite netto um rund 5,2 Mio. $, teils durch Umwandlung in Aktien. Bei der Pinnacle Bank blieben rund 0,8 Mio. $ offen."
+    }
   ],
   "risiken": [
-    { "icon": "users", "titel": "Abhängig von wenigen Kunden", "kurz": "88 % aus dem Mobilfunk.", "text": "Kürzen die großen Netzbetreiber ihre Budgets, bricht der Umsatz ein. 2025 fiel er um mehr als die Hälfte auf 6,3 Mio. $." },
-    { "icon": "bank", "titel": "Zweifel am Fortbestand", "kurz": "Kredit und Miete in Verzug.", "text": "Laut Jahresbericht 2025 bestehen erhebliche Zweifel am Fortbestand. Die Firma verletzte eine Kreditauflage und ist bei Mieten im Rückstand." },
-    { "icon": "pct", "titel": "Verluste", "kurz": "9,1 Mio. $ Verlust 2025.", "text": "Einem Umsatz von 6,3 Mio. $ stand 2025 ein Verlust von 9,1 Mio. $ gegenüber. Neue Aktien zur Geldbeschaffung verwässern den Anteil der Aktionäre." }
+    {
+      "icon": "down",
+      "titel": "Umsatz schrumpft weiter",
+      "kurz": "Nur 0,7 Mio. $ im dritten Quartal.",
+      "text": "In den neun Monaten bis September 2026 fiel der Umsatz auf 3,5 Mio. $ nach 5,7 Mio. $ im Vorjahreszeitraum. Der Verlust betrug 3,9 Mio. $."
+    },
+    {
+      "icon": "wallet",
+      "titel": "Knappe Kasse",
+      "kurz": "16.000 $ Bargeld Ende September.",
+      "text": "Ende September 2026 hatte Polar Power 16.000 $ Bargeld. Die Firma nennt selbst anhaltende Liquiditätsprobleme; die Pinnacle Bank hält eine Stillhaltevereinbarung."
+    },
+    {
+      "icon": "pct",
+      "titel": "Verwässerung und Börsenauflagen",
+      "kurz": "Aktienzahl mehr als verdoppelt.",
+      "text": "Die Aktienzahl stieg von 3,6 Mio. im April auf 8,2 Mio. im November 2026. Nasdaq bestätigte das Mindest-Eigenkapital, verlangt den Nachweis aber auch im nächsten Bericht."
+    }
   ],
   "quiz": {
     "frage": "Für welchen Markt baut Polar Power den Großteil seiner Stromsysteme?",
-    "optionen": ["Militär", "Mobilfunk", "Schifffahrt"],
+    "optionen": [
+      "Militär",
+      "Mobilfunk",
+      "Schifffahrt"
+    ],
     "richtig": 1,
     "text": "88 % des Umsatzes 2025 kamen aus der Telekommunikation, vor allem von Mobilfunkmasten."
   },
   "belege": [
-    { "titel": "Polar Power: Jahresbericht 2025 (Form 10-K, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1622345/000149315226016671/form10-k.htm", "abgerufen": "2026-12-07" },
-    { "titel": "Polar Power: Ergebnisse drittes Quartal 2025", "url": "https://www.barchart.com/story/news/36239465/polar-power-reports-third-quarter-2025-financial-results", "abgerufen": "2026-12-07" }
-  ]
+    {
+      "titel": "Polar Power: Jahresbericht 2025 (Form 10-K, SEC)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1622345/000149315226016671/form10-k.htm",
+      "abgerufen": "2026-12-07"
+    },
+    {
+      "titel": "SEC: Meldungen von Polar Power (10-Q zum 30.09.2026)",
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001622345&type=10-Q",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Polar Power: Kredite 2026 um rund 5,2 Mio. $ gesenkt (08.12.2026)",
+      "url": "https://ir.polarpower.com/press-releases/detail/106/polar-power-reduces-loan-debt-by-approximately-5-2-million",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Polar Power: Nasdaq bestätigt Eigenkapital-Vorgabe, Umbau geht weiter (04.11.2026)",
+      "url": "https://ir.polarpower.com/press-releases/detail/103/polar-power-receives-nasdaq-confirmation-of-stockholders",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Polar Power: neue Doppelspitze mit Co-CEO Chris Mayer (Oktober 2026)",
+      "url": "https://ir.polarpower.com/press-releases/detail/101/polar-power-announces-management-restructuring-with-new-ceo",
+      "abgerufen": "2026-12-09"
+    }
+  ],
+  "datenstand": "2026-09-30"
 }

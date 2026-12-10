@@ -1,40 +1,116 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "KTTA",
-  "stand": "2026-12-07",
-  "hook": "Ein Ring-Molekül gegen *gutartige Nerventumoren*.",
-  "satz": "Eine Biotechfirma, die mit PAS-004 eine Tablette gegen Nerventumoren bei Neurofibromatose Typ 1 und gegen bestimmte Krebsarten entwickelt.",
+  "stand": "2026-12-09",
+  "hook": "Bei allen 15 auswertbaren Patienten wurden die Hauttumoren *kleiner*.",
+  "satz": "Eine Biotechfirma, die mit PAS-004 eine Tablette gegen Nerven- und Hauttumoren bei Neurofibromatose Typ 1 und gegen bestimmte Krebsarten entwickelt.",
   "karte": "Biotech in frühen Studien",
   "bausteine": [
-    { "icon": "flask", "name": "PAS-004" },
-    { "icon": "health", "name": "NF1-Studie" },
-    { "icon": "chip", "name": "Krebsstudie" }
+    {
+      "icon": "flask",
+      "name": "PAS-004"
+    },
+    {
+      "icon": "health",
+      "name": "NF1-Studien"
+    },
+    {
+      "icon": "search",
+      "name": "Krebsstudie"
+    }
   ],
   "schaetzfrage": {
-    "frage": "Bei wie viel Prozent der vorbehandelten BRAF-Patienten hielt PAS-004 den Krebs anfangs in Schach?",
-    "antwort": 71.4,
+    "frage": "Um wie viel Prozent schrumpften die Hauttumoren im Median bestenfalls (Studie PAS-004)?",
+    "antwort": 41,
     "einheit": "%",
-    "text": "Die anfängliche Krankheitskontrollrate lag bei 71,4 % der auswertbaren Patienten mit BRAF-Mutation (Nov. 2025)."
+    "text": "Über alle Dosen lag die mediane beste Verkleinerung bei 41 % (15 auswertbare Patienten, Daten vom November 2026)."
   },
   "staerken": [
-    { "icon": "wallet", "titel": "Frisches Geld", "kurz": "60 Mio. $ im Dezember 2025.", "text": "Ein öffentliches Angebot brachte im Dezember 2025 brutto 60 Mio. $. Das Geld soll laut Firma mindestens bis ins erste Halbjahr 2028 reichen." },
-    { "icon": "drop", "titel": "Als Tablette", "kurz": "Einnahme zu Hause möglich.", "text": "PAS-004 ist ein MEK-Hemmer der nächsten Generation, der als Tablette geschluckt wird." },
-    { "icon": "flask", "titel": "Zwei Studien laufen", "kurz": "NF1 und fortgeschrittener Krebs.", "text": "Die NF1-Studie hat die ersten vier Dosisgruppen mit 12 Patienten voll. Eine zweite Studie läuft bei fortgeschrittenem Krebs." }
+    {
+      "icon": "flask",
+      "titel": "Erste Studiendaten",
+      "kurz": "Tumoren bei allen 15 kleiner.",
+      "text": "Im November 2026 zeigte Pasithea erste Daten: Bei allen 15 auswertbaren NF1-Patienten schrumpften die Hauttumoren, ohne schwere Nebenwirkungen durch das Mittel."
+    },
+    {
+      "icon": "shield",
+      "titel": "Fast Track der FDA",
+      "kurz": "Schnellerer Austausch mit der Behörde.",
+      "text": "Im Dezember 2026 erhielt PAS-004 den Fast-Track-Status für Hauttumoren bei NF1. Dafür gibt es laut Firma noch kein zugelassenes Medikament."
+    },
+    {
+      "icon": "drop",
+      "titel": "Als Tablette",
+      "kurz": "Einmal täglich, zu Hause.",
+      "text": "PAS-004 ist ein MEK-Hemmer der nächsten Generation, der einmal täglich als Tablette geschluckt wird."
+    }
   ],
   "risiken": [
-    { "icon": "flask", "titel": "Frühe Phase", "kurz": "Erst Phase 1.", "text": "PAS-004 wird erst in Phase-1-Studien geprüft. Spätere Ergebnisse können schlechter ausfallen als die ersten Beobachtungen." },
-    { "icon": "users", "titel": "Zugelassene Konkurrenz", "kurz": "MEK-Hemmer gibt es schon.", "text": "Gegen NF1-Nerventumoren sind bereits MEK-Hemmer zugelassen. PAS-004 muss sich gegen sie abheben." },
-    { "icon": "box", "titel": "Ein Hauptwirkstoff", "kurz": "Vieles hängt an PAS-004.", "text": "Die Firma hat ihr ALS-Programm PAS-003 eingestellt und setzt fast alles auf PAS-004; PAS-001 ist noch sehr früh." }
+    {
+      "icon": "flask",
+      "titel": "Frühe Phase",
+      "kurz": "Phase 2 erst geplant.",
+      "text": "Die FDA hat eine Phase-2-Studie mit rund 200 Erwachsenen freigegeben; ein Starttermin ist nicht genannt. Spätere Ergebnisse können schlechter ausfallen als die ersten."
+    },
+    {
+      "icon": "dollar",
+      "titel": "Geld wird verbraucht",
+      "kurz": "41,2 Mio. $ Ende September 2026.",
+      "text": "In den neun Monaten bis Ende September 2026 verlor Pasithea 14,7 Mio. $. Die Kasse sank von 55,2 auf 41,2 Mio. $; größere Studien kosten mehr."
+    },
+    {
+      "icon": "down",
+      "titel": "Mindestkurs der Nasdaq",
+      "kurz": "Frist bis 16. Februar 2027.",
+      "text": "Die Aktie lag länger unter 1 $. Die Nasdaq gab im August 2026 eine zweite Frist bis zum 16.02.2027; wird sie verfehlt, droht der Ausschluss von der Börse."
+    }
   ],
   "quiz": {
     "frage": "Welches Programm hat Pasithea eingestellt?",
-    "optionen": ["PAS-004 gegen NF1", "PAS-003 gegen ALS", "PAS-004 gegen Krebs"],
+    "optionen": [
+      "PAS-004 gegen NF1",
+      "PAS-003 gegen ALS",
+      "PAS-004 gegen Krebs"
+    ],
     "richtig": 1,
     "text": "Pasithea hat PAS-003 gegen ALS eingestellt, um sich auf PAS-004 zu konzentrieren."
   },
   "belege": [
-    { "titel": "Pasithea Therapeutics: Ausblick auf die PAS-004-Studien (13.01.2026)", "url": "https://www.biospace.com/press-releases/pasithea-therapeutics-provides-outlook-on-pas-004-clinical-programs-and-data-release-timelines", "abgerufen": "2026-12-07" },
-    { "titel": "Pasithea Therapeutics: Ausblick auf die PAS-004-Studien (GlobeNewswire)", "url": "https://www.globenewswire.com/news-release/2026/01/13/3217645/0/en/pasithea-therapeutics-provides-outlook-on-pas-004-clinical-programs-and-data-release-timelines.html", "abgerufen": "2026-12-07" },
-    { "titel": "Pasithea Therapeutics: Jahresbericht 2025 (Form 10-K)", "url": "https://www.boardroomalpha.com/sec/ktta-10-k-2026-03-30-0001213900-26-036434", "abgerufen": "2026-12-07" }
-  ]
+    {
+      "titel": "Pasithea Therapeutics: Quartalsbericht 3. Quartal 2026 (Form 10-Q, Periode bis 30.09.2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1841330/000121390026119886/ea0310948-10q_pasithea.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Pasithea: Initial Phase 1/1b data for PAS-004 at the 2026 European Neurofibromatosis Conference (13.11.2026)",
+      "url": "https://finviz.com/news/422450/pasithea-therapeutics-presents-positive-initial-phase-11b-data-for-pas-004-showing-substantial-reductions-in-cutaneous-neurofibroma-size-and-early-activity-in-plexiform-neurofibromas-at-the-2026-european-neurofibromatosis-conference",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Pasithea: FDA Fast Track Designation for PAS-004 in NF1-associated cutaneous neurofibromas (02.12.2026)",
+      "url": "https://finviz.com/news/429022/pasithea-therapeutics-granted-fda-fast-track-designation-for-pas-004-for-the-treatment-of-neurofibromatosis-type-1-nf1-associated-cutaneous-neurofibromas-causing-significant-morbidity",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Boardroom Alpha: Pasithea 8-K vom 21.08.2026 (Nasdaq-Fristverlängerung Mindestkurs)",
+      "url": "https://www.boardroomalpha.com/sec/ktta-8-k-2026-08-21-0001213900-26-092672",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Pasithea Therapeutics: Ausblick auf die PAS-004-Studien (13.01.2026)",
+      "url": "https://www.biospace.com/press-releases/pasithea-therapeutics-provides-outlook-on-pas-004-clinical-programs-and-data-release-timelines",
+      "abgerufen": "2026-12-07"
+    },
+    {
+      "titel": "Pasithea Therapeutics: Ausblick auf die PAS-004-Studien (GlobeNewswire)",
+      "url": "https://www.globenewswire.com/news-release/2026/01/13/3217645/0/en/pasithea-therapeutics-provides-outlook-on-pas-004-clinical-programs-and-data-release-timelines.html",
+      "abgerufen": "2026-12-07"
+    },
+    {
+      "titel": "Pasithea Therapeutics: Jahresbericht 2025 (Form 10-K)",
+      "url": "https://www.boardroomalpha.com/sec/ktta-10-k-2026-03-30-0001213900-26-036434",
+      "abgerufen": "2026-12-07"
+    }
+  ],
+  "datenstand": "2026-09-30"
 }

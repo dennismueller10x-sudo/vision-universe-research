@@ -1,24 +1,64 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "PIPR",
-  "stand": "2026-12-06",
+  "stand": "2026-12-09",
+  "datenstand": "2026-09-30",
   "hook": "Eine Bank, die kaum Kredite vergibt, sondern vor allem *berät*.",
   "satz": "Eine US-Investmentbank mittlerer Größe: Sie berät Firmen bei Übernahmen, bringt Aktien und Anleihen an den Markt und handelt für Profi-Anleger.",
   "karte": "Investmentbank für den Mittelstand",
   "bausteine": [
-    { "icon": "users", "name": "Beratung" },
-    { "icon": "bank", "name": "Emissionen" },
-    { "icon": "chart", "name": "Handel" }
+    {
+      "icon": "users",
+      "name": "Beratung"
+    },
+    {
+      "icon": "bank",
+      "name": "Emissionen"
+    },
+    {
+      "icon": "chart",
+      "name": "Handel"
+    }
   ],
   "geldquellen": {
     "gj": 2025,
     "items": [
-      { "name": "Übernahmeberatung", "icon": "users", "anteil": 55, "text": "Honorare für Beratung bei Firmenkäufen, Verkäufen und Umstrukturierungen. 1.038,0 Mio. $." },
-      { "name": "Emissionen für Firmen", "icon": "bank", "anteil": 11, "text": "Gebühren dafür, Aktien und Anleihen von Unternehmen bei Anlegern unterzubringen." },
-      { "name": "Kommunalanleihen", "icon": "building", "anteil": 8, "text": "Finanzierungen für Städte, Schulbezirke und andere öffentliche Träger." },
-      { "name": "Aktienhandel", "icon": "chart", "anteil": 12, "text": "Handel, Research und Ausführung von Aktienaufträgen für Fonds und Profi-Anleger." },
-      { "name": "Anleihenhandel", "icon": "scale", "anteil": 11, "text": "Handel mit Anleihen und Zinsprodukten für institutionelle Kunden." },
-      { "name": "Zinsen und Anlagen", "icon": "pct", "anteil": 4, "text": "Zinserträge und Erträge aus eigenen Beteiligungen." }
+      {
+        "name": "Übernahmeberatung",
+        "icon": "users",
+        "anteil": 55,
+        "text": "Honorare für Beratung bei Firmenkäufen, Verkäufen und Umstrukturierungen. 1.038,0 Mio. $."
+      },
+      {
+        "name": "Emissionen für Firmen",
+        "icon": "bank",
+        "anteil": 11,
+        "text": "Gebühren dafür, Aktien und Anleihen von Unternehmen bei Anlegern unterzubringen."
+      },
+      {
+        "name": "Kommunalanleihen",
+        "icon": "building",
+        "anteil": 8,
+        "text": "Finanzierungen für Städte, Schulbezirke und andere öffentliche Träger."
+      },
+      {
+        "name": "Aktienhandel",
+        "icon": "chart",
+        "anteil": 12,
+        "text": "Handel, Research und Ausführung von Aktienaufträgen für Fonds und Profi-Anleger."
+      },
+      {
+        "name": "Anleihenhandel",
+        "icon": "scale",
+        "anteil": 11,
+        "text": "Handel mit Anleihen und Zinsprodukten für institutionelle Kunden."
+      },
+      {
+        "name": "Zinsen und Anlagen",
+        "icon": "pct",
+        "anteil": 4,
+        "text": "Zinserträge und Erträge aus eigenen Beteiligungen."
+      }
     ]
   },
   "schaetzfrage": {
@@ -28,23 +68,75 @@
     "text": "62,5 % des Nettoumsatzes, rund 1.186 Mio. $, waren Personalkosten. Bei einer Investmentbank sind die Leute das Kapital."
   },
   "staerken": [
-    { "icon": "users", "titel": "Starke Übernahmeberatung", "kurz": "Über 1 Mrd. $ Beratungshonorare.", "text": "Die Beratung bei Firmenkäufen und -verkäufen brachte 2025 1.038,0 Mio. $, 28,3 % mehr als im Vorjahr und gut die Hälfte des Nettoumsatzes." },
-    { "icon": "loop", "titel": "Mehrere Standbeine", "kurz": "Beratung, Emissionen, Handel.", "text": "Neben der Beratung verdient Piper Sandler am Platzieren von Aktien und Anleihen und am Wertpapierhandel für Profi-Anleger." },
-    { "icon": "clock", "titel": "Lange Geschichte", "kurz": "Über 130 Jahre am Markt.", "text": "Das Haus blickt laut Jahresbericht auf mehr als 130 Jahre Geschäftstätigkeit zurück und beschäftigte Ende 2025 1.858 Vollzeitkräfte." }
+    {
+      "icon": "users",
+      "titel": "Starke Übernahmeberatung",
+      "kurz": "Plus 18,3 % im dritten Quartal 2026.",
+      "text": "Die Beratung bei Firmenkäufen brachte 2025 1.038,0 Mio. $. Im dritten Quartal 2026 stiegen die Honorare auf 250,3 Mio. $, vor allem durch höhere Gebühren je Auftrag."
+    },
+    {
+      "icon": "loop",
+      "titel": "Mehrere Standbeine",
+      "kurz": "Beratung, Emissionen, Handel.",
+      "text": "Neben der Beratung verdient Piper Sandler am Platzieren von Aktien und Anleihen und am Wertpapierhandel für Profi-Anleger."
+    },
+    {
+      "icon": "clock",
+      "titel": "Lange Geschichte",
+      "kurz": "Über 130 Jahre am Markt.",
+      "text": "Das Haus blickt laut Jahresbericht auf mehr als 130 Jahre Geschäftstätigkeit zurück und beschäftigte Ende 2025 1.858 Vollzeitkräfte."
+    }
   ],
   "risiken": [
-    { "icon": "chart", "titel": "Abhängig vom Marktumfeld", "kurz": "Weniger Deals, weniger Honorare.", "text": "Fallen Börsen oder steigen die Zinsen stark, verschieben Firmen Übernahmen und Börsengänge. Dann sinken die Honorare schnell." },
-    { "icon": "users", "titel": "Kampf um Talente", "kurz": "Berater können zur Konkurrenz gehen.", "text": "Das Geschäft hängt an wenigen erfahrenen Bankern. Wechseln sie zu Wettbewerbern, können Kundenbeziehungen mitgehen." },
-    { "icon": "bank", "titel": "Große Konkurrenz", "kurz": "Großbanken und Boutiquen.", "text": "Piper Sandler konkurriert mit großen Investmentbanken mit mehr Kapital und mit kleinen, spezialisierten Beratungshäusern." }
+    {
+      "icon": "chart",
+      "titel": "Abhängig vom Marktumfeld",
+      "kurz": "Emissionen minus 28,6 % im Q3 2026.",
+      "text": "Im dritten Quartal 2026 sank der Nettoumsatz um 8 % auf 443,0 Mio. $. Die Firmen-Emissionen fielen auf 56,6 Mio. $, weil weniger Finanzierungen abgeschlossen wurden."
+    },
+    {
+      "icon": "users",
+      "titel": "Kampf um Talente",
+      "kurz": "Berater können zur Konkurrenz gehen.",
+      "text": "Das Geschäft hängt an wenigen erfahrenen Bankern. Wechseln sie zu Wettbewerbern, können Kundenbeziehungen mitgehen."
+    },
+    {
+      "icon": "bank",
+      "titel": "Große Konkurrenz",
+      "kurz": "Großbanken und Boutiquen.",
+      "text": "Piper Sandler konkurriert mit großen Investmentbanken mit mehr Kapital und mit kleinen, spezialisierten Beratungshäusern."
+    }
   ],
   "quiz": {
     "frage": "Womit verdiente Piper Sandler 2025 das meiste Geld?",
-    "optionen": ["Aktienhandel", "Übernahmeberatung", "Zinsen auf Kredite"],
+    "optionen": [
+      "Aktienhandel",
+      "Übernahmeberatung",
+      "Zinsen auf Kredite"
+    ],
     "richtig": 1,
     "text": "Die Beratung bei Übernahmen brachte rund 55 % des Nettoumsatzes, mehr als 1 Mrd. $."
   },
   "belege": [
-    { "titel": "Piper Sandler Companies: Jahresbericht 2025 (Form 10-K, Erlösarten, Mitarbeiter, Risiken)", "url": "https://www.sec.gov/Archives/edgar/data/1230245/000123024526000013/pipr-20251231.htm", "abgerufen": "2026-12-06" },
-    { "titel": "Piper Sandler: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung, Form 8-K)", "url": "https://www.sec.gov/Archives/edgar/data/1230245/000123024526000008/q42025ex99earningspressrel.htm", "abgerufen": "2026-12-06" }
+    {
+      "titel": "Piper Sandler: Ergebnisse drittes Quartal 2026 (Pressemitteilung, Form 8-K)",
+      "url": "https://www.sec.gov/Archives/edgar/data/0001230245/000123024526000038/q32026ex99earningspressrel.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Piper Sandler: Ergebnisse 2025, Sonderdividende und Aktiensplit 4:1 (Pressemitteilung)",
+      "url": "https://www.pipersandler.com/news/piper-sandler-companies-reports-fourth-quarter-and-full-year-2025-results-declares-special-dividend-500-share-and-quarterly-dividend-070-share-announces-4-1-stock-split",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Piper Sandler Companies: Jahresbericht 2025 (Form 10-K, Erlösarten, Mitarbeiter, Risiken)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1230245/000123024526000013/pipr-20251231.htm",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "Piper Sandler: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung, Form 8-K)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1230245/000123024526000008/q42025ex99earningspressrel.htm",
+      "abgerufen": "2026-12-06"
+    }
   ]
 }

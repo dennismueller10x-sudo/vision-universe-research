@@ -1,47 +1,119 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "FG",
-  "stand": "2026-12-06",
+  "stand": "2026-12-09",
   "hook": "Ein Versicherer, der die Hälfte seiner Erlöse mit *Zinsen* verdient.",
   "satz": "F&G verkauft in den USA Rentenverträge (Annuitäten) und Lebensversicherungen und legt das Geld der Kunden langfristig an.",
   "karte": "Renten- und Lebensversicherer",
   "bausteine": [
-    { "icon": "wallet", "name": "Rentenverträge" },
-    { "icon": "shield", "name": "Versicherung" },
-    { "icon": "bank", "name": "Kapitalanlage" }
+    {
+      "icon": "wallet",
+      "name": "Rentenverträge"
+    },
+    {
+      "icon": "shield",
+      "name": "Versicherung"
+    },
+    {
+      "icon": "bank",
+      "name": "Kapitalanlage"
+    }
   ],
   "geldquellen": {
     "gj": 2025,
     "items": [
-      { "name": "Zins- und Anlageerträge", "icon": "bank", "anteil": 50, "text": "Erträge aus dem angelegten Geld der Kunden. 2,84 Mrd. $ im Jahr 2025." },
-      { "name": "Prämien und Gebühren", "icon": "shield", "anteil": 49, "text": "Beiträge für Lebensversicherungen und Rentenübernahmen sowie Vertragsgebühren. 2,80 Mrd. $." },
-      { "name": "Eigener Vertrieb", "icon": "users", "anteil": 2, "text": "Erlöse aus eigenen Vertriebsfirmen. 89 Mio. $." }
+      {
+        "name": "Zins- und Anlageerträge",
+        "icon": "bank",
+        "anteil": 50,
+        "text": "Erträge aus dem angelegten Geld der Kunden. 2,84 Mrd. $ im Jahr 2025."
+      },
+      {
+        "name": "Prämien und Gebühren",
+        "icon": "shield",
+        "anteil": 49,
+        "text": "Beiträge für Lebensversicherungen und Rentenübernahmen sowie Vertragsgebühren. 2,80 Mrd. $."
+      },
+      {
+        "name": "Eigener Vertrieb",
+        "icon": "users",
+        "anteil": 2,
+        "text": "Erlöse aus eigenen Vertriebsfirmen. 89 Mio. $."
+      }
     ]
   },
   "schaetzfrage": {
     "frage": "Wie viel Prozent von F&G gehören dem Mutterkonzern FNF?",
     "antwort": 70,
     "einheit": "%",
-    "text": "Nach einer Aktienausschüttung Ende 2025 hält Fidelity National Financial rund 70 % und behält die Kontrolle."
+    "text": "Nach einer Aktienausschüttung Ende 2025 hielt Fidelity National Financial rund 70 % und behielt die Kontrolle."
   },
   "staerken": [
-    { "icon": "chart", "titel": "Rekordvermögen", "kurz": "73,1 Mrd. $ verwaltet.", "text": "Das verwaltete Vermögen vor Weitergabe an Rückversicherer stieg 2025 um 12 % auf 73,1 Mrd. $. Darauf verdient F&G Anlageerträge." },
-    { "icon": "cart", "titel": "Hoher Absatz", "kurz": "14,6 Mrd. $ Neugeschäft.", "text": "2025 verkaufte F&G Verträge über 14,6 Mrd. $, knapp unter dem Rekord von 2024. Größter Einzelposten waren indexgebundene Rentenverträge." },
-    { "icon": "building", "titel": "Starker Mutterkonzern", "kurz": "FNF hält rund 70 %.", "text": "Fidelity National Financial, ein großer US-Versicherer für Grundstückstitel, kontrolliert F&G und bleibt Hauptaktionär." }
+    {
+      "icon": "chart",
+      "titel": "Wachsendes Vermögen",
+      "kurz": "76,2 Mrd. $ verwaltet.",
+      "text": "Das verwaltete Vermögen vor Weitergabe an Rückversicherer lag Ende September 2026 bei 76,2 Mrd. $, 7 % mehr als ein Jahr zuvor. Darauf verdient F&G Anlageerträge."
+    },
+    {
+      "icon": "cart",
+      "titel": "Hoher Absatz",
+      "kurz": "8,9 Mrd. $ in neun Monaten.",
+      "text": "In den ersten neun Monaten 2026 verkaufte F&G Verträge über 8,9 Mrd. $. 2025 waren es 14,6 Mrd. $, größter Posten waren indexgebundene Rentenverträge."
+    },
+    {
+      "icon": "building",
+      "titel": "Starker Mutterkonzern",
+      "kurz": "FNF ist Hauptaktionär.",
+      "text": "Fidelity National Financial, ein großer US-Versicherer für Grundstückstitel, kontrolliert F&G. Seit 30. Juni 2026 ist Conor Murphy, zuvor Finanzchef, Vorstandschef."
+    }
   ],
   "risiken": [
-    { "icon": "pct", "titel": "Zinsen und Kapitalmarkt", "kurz": "Anlagen tragen das Ergebnis.", "text": "Die Hälfte der Erlöse stammt aus Anlagen. Fallende Zinsen, Kreditausfälle oder Kursverluste bei Anleihen drücken das Ergebnis." },
-    { "icon": "down", "titel": "Gewinn gesunken", "kurz": "Bereinigt 482 statt 546 Mio. $.", "text": "Der bereinigte Gewinn fiel 2025 auf 482 Mio. $ nach 546 Mio. $ im Jahr davor." },
-    { "icon": "lock", "titel": "Wenig Einfluss für Minderheit", "kurz": "FNF entscheidet mit.", "text": "Weil FNF rund 70 % hält, bestimmt der Mutterkonzern wichtige Entscheidungen. Andere Aktionäre haben wenig Gewicht." }
+    {
+      "icon": "pct",
+      "titel": "Zinsen und Kapitalmarkt",
+      "kurz": "Anlagen tragen das Ergebnis.",
+      "text": "Die Hälfte der Erlöse stammt aus Anlagen. Fallende Zinsen, Kreditausfälle oder Kursverluste bei Anleihen drücken das Ergebnis."
+    },
+    {
+      "icon": "down",
+      "titel": "Schwankende Ergebnisse",
+      "kurz": "Marktwerte bewegen den Gewinn stark.",
+      "text": "Im dritten Quartal 2026 lag der Gewinn bei 736 Mio. $, davon 648 Mio. $ aus Marktwert-Effekten. Bereinigt waren es 96 Mio. $. Im zweiten Quartal stand ein Verlust."
+    },
+    {
+      "icon": "lock",
+      "titel": "Wenig Einfluss für Minderheit",
+      "kurz": "FNF entscheidet mit.",
+      "text": "Weil FNF rund 70 % hält, bestimmt der Mutterkonzern wichtige Entscheidungen. Andere Aktionäre haben wenig Gewicht."
+    }
   ],
   "quiz": {
     "frage": "Was verkauft F&G vor allem?",
-    "optionen": ["Autoversicherungen", "Rentenverträge", "Krankenversicherungen"],
+    "optionen": [
+      "Autoversicherungen",
+      "Rentenverträge",
+      "Krankenversicherungen"
+    ],
     "richtig": 1,
     "text": "Indexgebundene Rentenverträge brachten 6,7 der 14,6 Mrd. $ Absatz 2025."
   },
   "belege": [
-    { "titel": "F&G Annuities & Life: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung, 19.02.2026)", "url": "https://investors.fglife.com/news/news-details/2026/FG-Annuities--Life-Reports-Fourth-Quarter-and-Full-Year-2025-Results/default.aspx", "abgerufen": "2026-12-06" },
-    { "titel": "F&G: Earnings Release 4Q25 (PDF)", "url": "https://s1.q4cdn.com/478245285/files/doc_financials/2025/q4/4Q25-FG-Earnings-Release_F.pdf", "abgerufen": "2026-12-06" }
-  ]
+    {
+      "titel": "F&G Annuities & Life: Ergebnisse drittes Quartal 2026 (Form 8-K, Anlage 99.1)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1934850/000193485026000105/a3q26fgearningsrelease_f.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "F&G Annuities & Life: Wechsel an der Spitze (Form 8-K, 16.06.2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1934850/000193485026000061/fg-20260615.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "F&G Annuities & Life: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung, 19.02.2026)",
+      "url": "https://investors.fglife.com/news/news-details/2026/FG-Annuities--Life-Reports-Fourth-Quarter-and-Full-Year-2025-Results/default.aspx",
+      "abgerufen": "2026-12-09"
+    }
+  ],
+  "datenstand": "2026-09-30"
 }

@@ -1,22 +1,49 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "CVSA",
-  "stand": "2026-12-06",
+  "stand": "2026-12-09",
   "hook": "Eine Hochschul-Gruppe, die *Pflegekräfte* und Ärzte ausbildet.",
   "satz": "Ein US-Bildungskonzern mit Hochschulen für Pflege und Gesundheit, darunter Chamberlain und Walden, sowie Schulen für Human- und Tiermedizin.",
   "karte": "Hochschulen für Gesundheitsberufe",
   "bausteine": [
-    { "icon": "health", "name": "Pflege" },
-    { "icon": "users", "name": "Hochschulen" },
-    { "icon": "heart", "name": "Medizin" }
+    {
+      "icon": "health",
+      "name": "Pflege"
+    },
+    {
+      "icon": "users",
+      "name": "Hochschulen"
+    },
+    {
+      "icon": "heart",
+      "name": "Medizin"
+    }
   ],
   "segmente": {
     "gj": 2026,
     "einheit": "Mio. $",
     "items": [
-      { "name": "Chamberlain", "icon": "health", "umsatz": 750.2, "gewinn": 141.6, "text": "Pflegeschule mit 39.501 Studierenden. 750,2 Mio. $ Umsatz, 141,6 Mio. $ operativer Gewinn." },
-      { "name": "Walden", "icon": "users", "umsatz": 804.9, "gewinn": 227.8, "text": "Hochschule mit 54.851 Studierenden. 804,9 Mio. $ Umsatz, 227,8 Mio. $ operativer Gewinn." },
-      { "name": "Medizin & Tiermedizin", "icon": "heart", "umsatz": 398.9, "gewinn": 79.1, "text": "Schulen für Human- und Tiermedizin mit 5.120 Studierenden. 398,9 Mio. $ Umsatz, 79,1 Mio. $ Gewinn." }
+      {
+        "name": "Chamberlain",
+        "icon": "health",
+        "umsatz": 750.2,
+        "gewinn": 141.6,
+        "text": "Pflegeschule mit 39.501 Studierenden. 750,2 Mio. $ Umsatz, 141,6 Mio. $ operativer Gewinn."
+      },
+      {
+        "name": "Walden",
+        "icon": "users",
+        "umsatz": 804.9,
+        "gewinn": 227.8,
+        "text": "Hochschule mit 54.851 Studierenden. 804,9 Mio. $ Umsatz, 227,8 Mio. $ operativer Gewinn."
+      },
+      {
+        "name": "Medizin & Tiermedizin",
+        "icon": "heart",
+        "umsatz": 398.9,
+        "gewinn": 79.1,
+        "text": "Schulen für Human- und Tiermedizin mit 5.120 Studierenden. 398,9 Mio. $ Umsatz, 79,1 Mio. $ Gewinn."
+      }
     ]
   },
   "schaetzfrage": {
@@ -26,24 +53,81 @@
     "text": "5.120 von 99.472 Studierenden, aber 398,9 von 1.954,1 Mio. $ Umsatz im Geschäftsjahr 2026: rund 20 %."
   },
   "staerken": [
-    { "icon": "users", "titel": "Mehr Studierende", "kurz": "Einschreibungen +8,4 % im Q4.", "text": "Im vierten Quartal des Geschäftsjahres 2026 lag die Zahl der Studierenden 8,4 % über dem Vorjahr, insgesamt rund 99.500." },
-    { "icon": "up", "titel": "Walden wächst kräftig", "kurz": "Umsatz +16,1 %, Gewinn +28 %.", "text": "Die Hochschule Walden steigerte im Geschäftsjahr 2026 ihren Umsatz auf 804,9 Mio. $ und ihren operativen Gewinn auf 227,8 Mio. $." },
-    { "icon": "pct", "titel": "Hohe Marge", "kurz": "Knapp 20 % operative Marge.", "text": "383,4 Mio. $ operativer Gewinn bei 1.954,1 Mio. $ Umsatz: Von 100 $ Einnahmen blieben im Geschäftsjahr 2026 knapp 20 $." }
+    {
+      "icon": "users",
+      "titel": "Mehr Studierende",
+      "kurz": "Einschreibungen +7,6 %.",
+      "text": "Ende September 2026 waren 104.713 Studierende eingeschrieben, 7,6 % mehr als ein Jahr zuvor. Der Umsatz stieg im Quartal Juli bis September 2026 um 10,7 % auf 511,5 Mio. $."
+    },
+    {
+      "icon": "up",
+      "titel": "Walden wächst kräftig",
+      "kurz": "Umsatz +16,1 %, Gewinn +28 %.",
+      "text": "Die Hochschule Walden steigerte im Geschäftsjahr 2026 ihren Umsatz auf 804,9 Mio. $ und ihren operativen Gewinn auf 227,8 Mio. $."
+    },
+    {
+      "icon": "pct",
+      "titel": "Hohe Marge",
+      "kurz": "Knapp 20 % operative Marge.",
+      "text": "383,4 Mio. $ operativer Gewinn bei 1.954,1 Mio. $ Umsatz: Von 100 $ Einnahmen blieben im Geschäftsjahr 2026 knapp 20 $."
+    }
   ],
   "risiken": [
-    { "icon": "bank", "titel": "Staatliche Studienhilfe", "kurz": "Viel Geld kommt über US-Förderung.", "text": "Viele Studierende zahlen mit Hilfen des US-Bildungsministeriums. Neue Regeln oder Kürzungen dort treffen private Hochschulen direkt." },
-    { "icon": "scale", "titel": "Strenge Aufsicht", "kurz": "Behörden prüfen private Hochschulen.", "text": "Private Hochschulen stehen unter Aufsicht von Ministerium, Akkreditierern und Bundesstaaten. Verstöße können Strafen oder Auflagen bringen." },
-    { "icon": "down", "titel": "Chamberlain schwächer", "kurz": "Gewinn dort -6,5 %.", "text": "Die Pflegeschule Chamberlain wuchs im Geschäftsjahr 2026 nur um 3,4 %, ihr operativer Gewinn sank um 6,5 % auf 141,6 Mio. $." }
+    {
+      "icon": "bank",
+      "titel": "Staatliche Studienhilfe",
+      "kurz": "Viel Geld kommt über US-Förderung.",
+      "text": "Viele Studierende zahlen mit Hilfen des US-Bildungsministeriums. Neue Regeln oder Kürzungen dort treffen private Hochschulen direkt."
+    },
+    {
+      "icon": "scale",
+      "titel": "Strenge Aufsicht",
+      "kurz": "Behörden prüfen private Hochschulen.",
+      "text": "Private Hochschulen stehen unter Aufsicht von Ministerium, Akkreditierern und Bundesstaaten. Verstöße können Strafen oder Auflagen bringen."
+    },
+    {
+      "icon": "down",
+      "titel": "Chamberlain wächst langsam",
+      "kurz": "Einschreibungen nur +1,3 %.",
+      "text": "Die Pflegeschule Chamberlain wuchs im Geschäftsjahr 2026 nur um 3,4 %. Im Quartal Juli bis September 2026 stiegen ihre Einschreibungen nur um 1,3 % auf 40.351."
+    }
   ],
   "quiz": {
     "frage": "Welche Sparte macht den meisten operativen Gewinn?",
-    "optionen": ["Chamberlain", "Walden", "Medizin & Tiermedizin"],
+    "optionen": [
+      "Chamberlain",
+      "Walden",
+      "Medizin & Tiermedizin"
+    ],
     "richtig": 1,
     "text": "Walden: 227,8 Mio. $ operativer Gewinn im Geschäftsjahr 2026, deutlich mehr als Chamberlain mit 141,6 Mio. $."
   },
   "belege": [
-    { "titel": "Covista: Ergebnisse Geschäftsjahr 2026 (SEC Form 8-K, Anlage 99.1, Sparten und Einschreibungen)", "url": "https://www.sec.gov/Archives/edgar/data/0000730464/000073046426000037/cvsa-20260806xex99d1.htm", "abgerufen": "2026-12-06" },
-    { "titel": "Covista: Fiscal Year 2026 Results (Investor Relations)", "url": "https://investors.covista.com/press-releases/news-details/2026/Covista-Announces-Fiscal-Year-2026-Results-Exceeds-Financial-Guidance-Initiates-Fiscal-Year-2027-Guidance/default.aspx", "abgerufen": "2026-12-06" },
-    { "titel": "Covista: Jahresbericht Geschäftsjahr 2026 (SEC Form 10-K)", "url": "https://www.sec.gov/Archives/edgar/data/0000730464/000110465926092044/cvsa-20260630x10k.htm", "abgerufen": "2026-12-06" }
-  ]
+    {
+      "titel": "Covista: Ergebnisse Geschäftsjahr 2026 (SEC Form 8-K, Anlage 99.1, Sparten und Einschreibungen)",
+      "url": "https://www.sec.gov/Archives/edgar/data/0000730464/000073046426000037/cvsa-20260806xex99d1.htm",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "Covista: Fiscal Year 2026 Results (Investor Relations)",
+      "url": "https://investors.covista.com/press-releases/news-details/2026/Covista-Announces-Fiscal-Year-2026-Results-Exceeds-Financial-Guidance-Initiates-Fiscal-Year-2027-Guidance/default.aspx",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "Covista: Jahresbericht Geschäftsjahr 2026 (SEC Form 10-K)",
+      "url": "https://www.sec.gov/Archives/edgar/data/0000730464/000110465926092044/cvsa-20260630x10k.htm",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "Covista: Ergebnisse erstes Quartal Geschäftsjahr 2027 (Pressemitteilung, Finviz)",
+      "url": "https://finviz.com/news/412110/covista-reports-first-quarter-fiscal-year-2027-results-raises-fiscal-year-2027-revenue-and-adjusted-eps-guidance",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "SEC: Einreichungen Covista (submissions)",
+      "url": "https://data.sec.gov/submissions/CIK0000730464.json",
+      "abgerufen": "2026-12-09"
+    }
+  ],
+  "datenstand": "2026-09-30"
 }

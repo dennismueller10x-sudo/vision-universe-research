@@ -1,30 +1,31 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "AGPU",
-  "stand": "2026-12-07",
+  "stand": "2026-12-09",
+  "datenstand": "2026-09-30",
   "hook": "Vom Tumor-Labor zum Vermittler für *KI-Rechenleistung*.",
-  "satz": "Axe Compute, früher Predictive Oncology, vermittelt Rechenleistung von Grafikchips über das Aethir-Netz und hält dessen Token ATH als Reserve.",
+  "satz": "Axe Compute (früher Predictive Oncology) bietet GPU-Rechenleistung an. Chef ist Christopher Miglino; das Krebsgeschäft wurde im September 2026 verkauft.",
   "karte": "KI-Rechenleistung und Token-Reserve",
   "bausteine": [
     { "icon": "chip", "name": "GPU-Rechnen" },
     { "icon": "coin", "name": "ATH-Token" },
-    { "icon": "flask", "name": "Tumor-Daten" }
+    { "icon": "building", "name": "Eigene GPUs" }
   ],
   "schaetzfrage": {
     "frage": "Welcher Anteil aller ATH-Token gehörte Axe Compute Ende 2025, gesperrte mitgezählt?",
     "antwort": 15,
     "einheit": "%",
-    "text": "6,348 Mrd. von insgesamt 42 Mrd. ATH, gut 15 %. Davon waren 3,511 Mrd. noch gesperrt."
+    "text": "6,348 Mrd. von insgesamt 42 Mrd. ATH, gut 15 %. Davon waren 3,511 Mrd. noch gesperrt. Ende September 2026 waren es noch rund 2,6 Mrd. ATH."
   },
   "staerken": [
-    { "icon": "coin", "titel": "Großer Token-Bestand", "kurz": "Rund 54,6 Mio. $ Marktwert.", "text": "Ende 2025 hielt das Unternehmen 6,348 Mrd. ATH samt Ansprüchen, zum Schlusskurs rund 54,6 Mio. $ wert, wenn alle Token freigegeben wären." },
-    { "icon": "chip", "titel": "Zugang zu GPU-Netz", "kurz": "Rechenleistung ohne eigene Hallen.", "text": "Über das dezentrale Aethir-Netz kann Axe Compute Grafikchip-Leistung für KI-Kunden beschaffen, ohne selbst Rechenzentren zu bauen." },
-    { "icon": "health", "titel": "Große Tumor-Biobank", "kurz": "Über 150.000 Gewebeproben.", "text": "Das alte Geschäft nutzt eine Sammlung von mehr als 150.000 Tumorproben und KI, um Pharmafirmen bei der Wirkstoffsuche zu helfen." }
+    { "icon": "coin", "titel": "Token-Bestand", "kurz": "Rund 2,6 Mrd. ATH im Bestand.", "text": "Ende September 2026 hielt das Unternehmen rund 2,6 Mrd. ATH. Die digitalen Vermögenswerte standen mit 15,3 Mio. $ in den Büchern, dazu kamen 16,3 Mio. $ Forderungen." },
+    { "icon": "chip", "titel": "Eigener GPU-Cluster", "kurz": "2.304 NVIDIA-B300-Chips in Georgia.", "text": "Am 30. September 2026 kaufte Axe Compute einen Cluster mit 2.304 Grafikchips in Georgia für 124,4 Mio. $. Der Kundenvertrag läuft nun fünf Jahre bis 2031." },
+    { "icon": "up", "titel": "Umsatz und Kasse wachsen", "kurz": "7,2 Mio. $ Umsatz im 3. Quartal.", "text": "Im Quartal bis 30. September 2026 stieg der Umsatz auf 7,2 Mio. $, nach 3,2 Mio. $ im Quartal davor. Die Barmittel lagen bei 147,7 Mio. $, vor allem wegen Kundenvorauszahlungen." }
   ],
   "risiken": [
-    { "icon": "down", "titel": "Ein einziger Token", "kurz": "Vermögen hängt an ATH.", "text": "Das Vermögen ist stark auf einen Krypto-Wert konzentriert. Probleme im Aethir-Netz oder ein Preisverfall bei ATH treffen das Unternehmen direkt." },
-    { "icon": "pct", "titel": "Kaum Umsatz, hoher Verlust", "kurz": "125.284 $ Umsatz im Jahr 2025.", "text": "2025 standen 125.284 $ Umsatz einem Nettoverlust von 233,1 Mio. $ gegenüber, unter anderem durch 52,7 Mio. $ Verlust aus Derivaten." },
-    { "icon": "search", "titel": "Altgeschäft auf dem Prüfstand", "kurz": "Strategische Optionen geprüft.", "text": "Seit Februar 2026 prüft das Unternehmen Alternativen für das Krebsforschungs-Geschäft. Die Neuausrichtung ist noch jung und unerprobt." }
+    { "icon": "down", "titel": "Gewinn aus Token-Kursen", "kurz": "Quartalsgewinn teils nur auf dem Papier.", "text": "Im Quartal bis 30. September 2026 stand ein Nettogewinn von 11,5 Mio. $, mit 10,5 Mio. $ unbaren Gewinnen aus digitalen Werten. Fällt der ATH-Kurs, kann es kippen." },
+    { "icon": "pct", "titel": "Hohe Verluste", "kurz": "233,1 Mio. $ Verlust im Jahr 2025.", "text": "2025 standen 125.284 $ Umsatz einem Nettoverlust von 233,1 Mio. $ gegenüber. In den ersten neun Monaten 2026 betrug der Nettoverlust 13,4 Mio. $." },
+    { "icon": "cal", "titel": "Aufträge noch zu liefern", "kurz": "569,3 Mio. $ Vorauszahlungen.", "text": "Die Vertragsverbindlichkeiten stiegen bis 30. September 2026 auf 569,3 Mio. $. Der erste Build-Cluster soll erst im vierten Quartal 2026 starten, die Leistung steht also noch aus." }
   ],
   "quiz": {
     "frage": "Wie hieß Axe Compute vor der Umbenennung im Dezember 2025?",
@@ -34,6 +35,9 @@
   },
   "belege": [
     { "titel": "Axe Compute: Jahresbericht Form 10-K für 2025 (ATH-Bestand, Biobank, Ergebnis)", "url": "https://www.sec.gov/Archives/edgar/data/1446159/000117184326002094/poai20251231_10k.htm", "abgerufen": "2026-12-07" },
-    { "titel": "Axe Compute: Quartalsbericht Form 10-Q zum 30.09.2026", "url": "https://www.sec.gov/Archives/edgar/data/1446159/000117184326007507/agpu20260930_10q.htm", "abgerufen": "2026-12-07" }
+    { "titel": "Axe Compute: Quartalsbericht Form 10-Q zum 30.09.2026", "url": "https://www.sec.gov/Archives/edgar/data/1446159/000117184326007507/agpu20260930_10q.htm", "abgerufen": "2026-12-07" },
+    { "titel": "Axe Compute: Ergebnisse drittes Quartal 2026 (Pressemitteilung, SEC 8-K vom 17.11.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1446159/000117184326007509/exh_991.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Axe Compute: Verkauf von Helomics an DataMeds (SEC 8-K vom 17.09.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1446159/000117184326006093/f8k_091626.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Axe Compute: Wechsel im Verwaltungsrat (SEC 8-K vom 02.11.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1446159/000117184326007036/f8k_110226.htm", "abgerufen": "2026-12-09" }
   ]
 }

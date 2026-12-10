@@ -1,22 +1,51 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "BYND",
-  "stand": "2026-12-07",
+  "stand": "2026-12-09",
   "hook": "Ein Fleischersatz-Hersteller, der 2025 Gewinn machte – dank *Schuldenumbau*.",
   "satz": "Beyond Meat stellt pflanzliche Alternativen zu Burgern, Würstchen und Hack her und verkauft sie an Supermärkte und Gastronomie.",
   "karte": "Fleischersatz aus Pflanzen",
   "bausteine": [
-    { "icon": "leaf", "name": "Pflanzen" },
-    { "icon": "store", "name": "Supermarkt" },
-    { "icon": "food", "name": "Gastronomie" }
+    {
+      "icon": "leaf",
+      "name": "Pflanzen"
+    },
+    {
+      "icon": "store",
+      "name": "Supermarkt"
+    },
+    {
+      "icon": "food",
+      "name": "Gastronomie"
+    }
   ],
   "geldquellen": {
     "gj": 2025,
     "items": [
-      { "name": "US-Supermärkte", "icon": "store", "anteil": 45, "text": "Handel in den USA: 124,5 Mio. $ im Jahr 2025." },
-      { "name": "US-Gastronomie", "icon": "food", "anteil": 14, "text": "Restaurants und Großküchen in den USA: 39,0 Mio. $." },
-      { "name": "Ausland-Handel", "icon": "globe", "anteil": 19, "text": "Supermärkte außerhalb der USA: 53,2 Mio. $." },
-      { "name": "Ausland-Gastronomie", "icon": "food", "anteil": 21, "text": "Restaurants außerhalb der USA: 58,9 Mio. $." }
+      {
+        "name": "US-Supermärkte",
+        "icon": "store",
+        "anteil": 45,
+        "text": "Handel in den USA: 124,5 Mio. $ im Jahr 2025."
+      },
+      {
+        "name": "US-Gastronomie",
+        "icon": "food",
+        "anteil": 14,
+        "text": "Restaurants und Großküchen in den USA: 39,0 Mio. $."
+      },
+      {
+        "name": "Ausland-Handel",
+        "icon": "globe",
+        "anteil": 19,
+        "text": "Supermärkte außerhalb der USA: 53,2 Mio. $."
+      },
+      {
+        "name": "Ausland-Gastronomie",
+        "icon": "food",
+        "anteil": 21,
+        "text": "Restaurants außerhalb der USA: 58,9 Mio. $."
+      }
     ]
   },
   "schaetzfrage": {
@@ -26,23 +55,96 @@
     "text": "Die Bruttomarge lag 2025 bei nur 2,8 %: 7,6 Mio. $ Bruttogewinn bei 275,5 Mio. $ Umsatz."
   },
   "staerken": [
-    { "icon": "globe", "titel": "Breiter Vertrieb", "kurz": "USA und Ausland, Handel und Küche.", "text": "2025 kamen 163,4 Mio. $ Umsatz aus den USA und 112,1 Mio. $ aus dem Ausland, verteilt auf Supermärkte und Gastronomie." },
-    { "icon": "bank", "titel": "Schulden umgebaut", "kurz": "Buchgewinn 548,7 Mio. $.", "text": "Ein Tausch alter Wandelanleihen in neue Anleihen mit Fälligkeit 2030 brachte 2025 einen Buchgewinn von 548,7 Mio. $ und schob Fälligkeiten hinaus." },
-    { "icon": "wallet", "titel": "Bargeldpolster", "kurz": "203,9 Mio. $ Ende 2025.", "text": "Ende 2025 hatte Beyond Meat 203,9 Mio. $ an Bargeld und Bargeldäquivalenten, mit gebundenem Geld 217,5 Mio. $." }
+    {
+      "icon": "globe",
+      "titel": "Breiter Vertrieb",
+      "kurz": "USA und Ausland, Handel und Küche.",
+      "text": "2025 kamen 163,4 Mio. $ Umsatz aus den USA und 112,1 Mio. $ aus dem Ausland, verteilt auf Supermärkte und Gastronomie."
+    },
+    {
+      "icon": "bank",
+      "titel": "Schulden umgebaut",
+      "kurz": "313,9 Mio. $ Schulden im Sept. 2026.",
+      "text": "Ein Anleihetausch brachte 2025 einen Buchgewinn von 548,7 Mio. $. 2026 wurden weitere Anleihen in Aktien getauscht; der Buchwert der Schulden sank von 415,7 auf 313,9 Mio. $."
+    },
+    {
+      "icon": "pct",
+      "titel": "Bessere Marge",
+      "kurz": "Bruttomarge Q3 2026: 19,3 %.",
+      "text": "Im dritten Quartal 2026 lag die Bruttomarge bei 19,3 % nach 7,4 % im Vorjahresquartal. Ende September 2026 hatte die Firma 169,3 Mio. $ Bargeld einschließlich gebundener Mittel."
+    }
   ],
   "risiken": [
-    { "icon": "down", "titel": "Sinkende Nachfrage", "kurz": "Umsatz −15,6 % in 2025.", "text": "Der Umsatz fiel 2025 um 15,6 % auf 275,5 Mio. $, die verkaufte Menge um 15,9 % auf 58,9 Mio. Pfund." },
-    { "icon": "pct", "titel": "Kaum Marge", "kurz": "Bruttomarge 2,8 %.", "text": "Nach den Herstellkosten blieb 2025 kaum etwas übrig. Der bereinigte Verlust vor Zinsen, Steuern und Abschreibungen lag bei über 178 Mio. $." },
-    { "icon": "bank", "titel": "Hohe Schulden", "kurz": "415,7 Mio. $ Buchwert.", "text": "Ende 2025 standen Schulden mit einem Buchwert von 415,7 Mio. $, vor allem Anleihen mit Fälligkeit 2030 und Darlehen." }
+    {
+      "icon": "down",
+      "titel": "Sinkende Nachfrage",
+      "kurz": "Q3 2026: Umsatz −8,1 %.",
+      "text": "Der Umsatz fiel 2025 um 15,6 % auf 275,5 Mio. $. Im dritten Quartal 2026 sank er erneut um 8,1 % auf 64,5 Mio. $, die verkaufte Menge um 10,9 %."
+    },
+    {
+      "icon": "wallet",
+      "titel": "Hohe Verluste",
+      "kurz": "82,8 Mio. $ Minus im 3. Quartal.",
+      "text": "Im dritten Quartal 2026 lag der Verlust bei 82,8 Mio. $, darunter 57,1 Mio. $ Abschreibungen. Ihr Programm zur laufenden Ausgabe neuer Aktien kann die Firma derzeit nicht nutzen."
+    },
+    {
+      "icon": "scale",
+      "titel": "Streit um Markenrecht",
+      "kurz": "Urteil über 15,4 Mio. $.",
+      "text": "Im Markenstreit mit Sonate sprach ein US-Gericht im September 2026 ein Urteil über 15,4 Mio. $ gegen Beyond Meat. Beide Seiten können weitere Anträge stellen oder in Berufung gehen."
+    }
   ],
   "quiz": {
     "frage": "Welcher Vertriebsweg brachte Beyond Meat 2025 den meisten Umsatz?",
-    "optionen": ["US-Supermärkte", "US-Gastronomie", "Ausland-Gastronomie"],
+    "optionen": [
+      "US-Supermärkte",
+      "US-Gastronomie",
+      "Ausland-Gastronomie"
+    ],
     "richtig": 0,
     "text": "US-Supermärkte brachten 124,5 Mio. $, rund 45 % des Umsatzes."
   },
   "belege": [
-    { "titel": "Beyond Meat Reports Fourth Quarter and Full Year 2025 Financial Results (Finviz, Pressemitteilung)", "url": "https://finviz.com/news/341497/beyond-meat-reports-fourth-quarter-and-full-year-2025-financial-results", "abgerufen": "2026-12-07" },
-    { "titel": "Beyond Meat: Q4 Earnings Call (Yahoo Finance)", "url": "https://finance.yahoo.com/markets/stocks/articles/beyond-meat-q4-earnings-call-230706949.html", "abgerufen": "2026-12-07" }
-  ]
+    {
+      "titel": "Beyond Meat: Ergebnisse drittes Quartal 2026 (Pressemitteilung, Form 8-K, SEC)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1655210/000165521026000071/ex991pressrelease-q32026ea.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Beyond Meat: Quartalsbericht zum 26.09.2026 (Form 10-Q, SEC)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1655210/000165521026000079/bynd-20260926.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Beyond Meat: Aktienzusammenlegung 1:30 (Form 8-K, 13.08.2026, SEC)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1655210/000165521026000059/bynd-20260813.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Beyond Meat: Nasdaq-Mindestkurs wieder erfüllt (Form 8-K, 28.08.2026, SEC)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1655210/000165521026000062/bynd-20260828.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Beyond Meat: Urteil im Verfahren Sonate (Form 8-K, 18.09.2026, SEC)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1655210/000165521026000064/bynd-20260918.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Beyond Meat: Jahresbericht 2025 (Form 10-K, SEC)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1655210/000165521026000022/bynd-20251231.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Beyond Meat Reports Fourth Quarter and Full Year 2025 Financial Results (Finviz, Pressemitteilung)",
+      "url": "https://finviz.com/news/341497/beyond-meat-reports-fourth-quarter-and-full-year-2025-financial-results",
+      "abgerufen": "2026-12-07"
+    },
+    {
+      "titel": "Beyond Meat: Q4 Earnings Call (Yahoo Finance)",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/beyond-meat-q4-earnings-call-230706949.html",
+      "abgerufen": "2026-12-07"
+    }
+  ],
+  "datenstand": "2026-09-26"
 }

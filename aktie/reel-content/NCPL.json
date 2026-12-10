@@ -1,9 +1,10 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "NCPL",
-  "stand": "2026-12-07",
+  "stand": "2026-12-10",
+  "datenstand": "2026-01-31",
   "hook": "Eine Online-Börse, auf der Privatleute in *Start-ups* investieren.",
-  "satz": "Netcapital betreibt eine Online-Plattform, über die junge Firmen Geld von Privatanlegern einsammeln, dazu Beratung und einen eigenen Wertpapierhändler.",
+  "satz": "Netcapital betreibt eine Plattform, über die junge Firmen Geld von Privatanlegern einsammeln, dazu Beratung und einen Händler. Chef seit 13. April 2026: Todd Violette.",
   "karte": "Plattform für Start-up-Finanzierung",
   "bausteine": [
     { "icon": "users", "name": "Funding-Portal" },
@@ -11,10 +12,10 @@
     { "icon": "chart", "name": "Beratung" }
   ],
   "schaetzfrage": {
-    "frage": "Wie viel Prozent des Vorjahresumsatzes blieben im Geschäftsjahr 2025 übrig?",
-    "antwort": 18,
+    "frage": "Wie viel Prozent des Vorjahresumsatzes blieben in den ersten neun Monaten bis Januar 2026 übrig?",
+    "antwort": 72,
     "einheit": "%",
-    "text": "Rund 18 %: 869.460 $ statt 4,95 Mio. $, vor allem weil die Beratung gegen Firmenanteile eingestellt wurde."
+    "text": "Rund 72 %: 335.481 $ statt 465.437 $ in den neun Monaten bis 31. Januar 2026."
   },
   "staerken": [
     { "icon": "shield", "titel": "Eigene Zulassungen", "kurz": "Portal und Broker bei der SEC.", "text": "Das Funding-Portal und der Wertpapierhändler Netcapital Securities sind bei der SEC registriert und Mitglied der FINRA. Die Broker-Lizenz kam 2025 dazu." },
@@ -22,19 +23,23 @@
     { "icon": "pct", "titel": "Gebühr in Anteilen", "kurz": "1 % je abgeschlossener Runde.", "text": "Jede Firma, die eine Runde abschließt, zahlt 1 % Gebühr in eigenen Wertpapieren. So hält Netcapital kleine Anteile an vielen Firmen." }
   ],
   "risiken": [
-    { "icon": "down", "titel": "Umsatz eingebrochen", "kurz": "869.460 $ im Geschäftsjahr 2025.", "text": "Nach dem Ende der Beratung gegen Firmenanteile fiel der Umsatz von 4,95 Mio. $ auf 0,87 Mio. $. Auch Portal- und Listinggebühren sanken." },
-    { "icon": "scale", "titel": "Hohe Abschreibungen", "kurz": "19,9 Mio. $ Wertminderung.", "text": "Der Wert gehaltener Beteiligungen wurde stark gesenkt. Der Verlust stieg im Geschäftsjahr 2025 auf 28,3 Mio. $." },
-    { "icon": "wallet", "titel": "Wenig Geld in der Kasse", "kurz": "289.428 $ Ende April 2025.", "text": "Mit so wenig Bargeld braucht das Unternehmen laufend neues Kapital, was die Zahl der Aktien erhöhen kann." }
+    { "icon": "down", "titel": "Umsatz klein und fallend", "kurz": "335.481 $ in neun Monaten.", "text": "Der Umsatz lag in den neun Monaten bis 31. Januar 2026 bei 335.481 $, nach 465.437 $ im Vorjahreszeitraum. Der operative Verlust betrug 7,58 Mio. $." },
+    { "icon": "scale", "titel": "Alte Abschlüsse unzuverlässig", "kurz": "Prüfer trat zurück, SEC klagt.", "text": "Der Prüfer trat am 12. August 2026 zurück. Anleger sollen Abschlüssen bis 2025 nicht mehr vertrauen. Hintergrund ist eine SEC-Klage vom 10. August 2026, nicht gerichtlich geklärt." },
+    { "icon": "wallet", "titel": "Wenig Geld in der Kasse", "kurz": "715.443 $ Ende Januar 2026.", "text": "Mit so wenig Bargeld braucht das Unternehmen laufend neues Kapital, was die Zahl der Aktien erhöhen kann. Nasdaq setzte für verspätete Berichte eine Frist bis 9. Februar 2027." }
   ],
   "quiz": {
     "frage": "Was zahlt eine Firma, die über das Portal Geld einsammelt, als Erfolgsgebühr?",
     "optionen": ["Nichts", "1 % in Wertpapieren", "10 % in bar"],
     "richtig": 1,
-    "text": "1 % in eigenen Wertpapieren. Im Geschäftsjahr 2025 waren das zusammen 72.090 $."
+    "text": "1 % in eigenen Wertpapieren. So hält Netcapital kleine Anteile an den Firmen des Portals."
   },
   "belege": [
     { "titel": "Netcapital: Ergebnisse Geschäftsjahr 2025 (bis 30.04.2025), aktualisierte Mitteilung", "url": "https://investingnews.com/netcapital-announces-full-year-fiscal-2025-financial-results-updated/", "abgerufen": "2026-12-07" },
     { "titel": "Netcapital: Ergebnisse Geschäftsjahr 2025 (Barchart)", "url": "https://www.barchart.com/story/news/34092406/netcapital-announces-full-year-fiscal-2025-financial-results-updated", "abgerufen": "2026-12-07" },
-    { "titel": "TipRanks: Netcapital meldet Umsatzrückgang", "url": "https://www.tipranks.com/news/company-announcements/netcapital-inc-reports-revenue-decline-amid-strategic-expansion", "abgerufen": "2026-12-07" }
+    { "titel": "TipRanks: Netcapital meldet Umsatzrückgang", "url": "https://www.tipranks.com/news/company-announcements/netcapital-inc-reports-revenue-decline-amid-strategic-expansion", "abgerufen": "2026-12-09" },
+    { "titel": "Netcapital: Quartalsbericht Form 10-Q zum 31.01.2026 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1414767/000149315226011686/form10-q.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Netcapital: 8-K vom 16.04.2026, neuer Chef Todd Violette (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1414767/000149315226017093/form8-k.htm", "abgerufen": "2026-12-10" },
+    { "titel": "Netcapital: 8-K vom 18.08.2026, Prüferwechsel und Abschlüsse (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1414767/000149315226038853/form8-k.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Netcapital: 8-K vom 09.11.2026, Nasdaq-Mitteilung (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1414767/000149315226050625/form8-k.htm", "abgerufen": "2026-12-09" }
   ]
 }

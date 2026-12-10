@@ -1,21 +1,46 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "MUSA",
-  "stand": "2026-12-06",
+  "stand": "2026-12-09",
+  "datenstand": "2026-09-30",
   "hook": "Die Tankstelle, die meist gleich bei *Walmart* steht.",
   "satz": "Murphy USA betreibt rund 1.800 günstige Tankstellen mit Laden in den USA, die meisten nahe an Walmart-Märkten, dazu die Kette QuickChek.",
   "karte": "Tankstellen-Kette neben Walmart",
   "bausteine": [
-    { "icon": "car", "name": "Tankstellen" },
-    { "icon": "basket", "name": "Shops" },
-    { "icon": "truck", "name": "Großhandel" }
+    {
+      "icon": "car",
+      "name": "Tankstellen"
+    },
+    {
+      "icon": "basket",
+      "name": "Shops"
+    },
+    {
+      "icon": "truck",
+      "name": "Großhandel"
+    }
   ],
   "geldquellen": {
     "gj": 2025,
     "items": [
-      { "name": "Kraftstoff", "icon": "drop", "anteil": 77, "text": "Benzin und Diesel an eigenen Tankstellen, dazu Großhandel: 14.863 Mio. $ Umsatz." },
-      { "name": "Shop-Waren", "icon": "basket", "anteil": 22, "text": "Tabak, Getränke, Snacks und mehr im Laden: 4.304 Mio. $ Umsatz." },
-      { "name": "Sonstiges", "icon": "dots", "anteil": 1, "text": "Übrige Erlöse, vor allem aus dem Verkauf von Biokraftstoff-Zertifikaten (RINs)." }
+      {
+        "name": "Kraftstoff",
+        "icon": "drop",
+        "anteil": 77,
+        "text": "Benzin und Diesel an eigenen Tankstellen, dazu Großhandel: 14.863 Mio. $ Umsatz."
+      },
+      {
+        "name": "Shop-Waren",
+        "icon": "basket",
+        "anteil": 22,
+        "text": "Tabak, Getränke, Snacks und mehr im Laden: 4.304 Mio. $ Umsatz."
+      },
+      {
+        "name": "Sonstiges",
+        "icon": "dots",
+        "anteil": 1,
+        "text": "Übrige Erlöse, vor allem aus dem Verkauf von Biokraftstoff-Zertifikaten (RINs)."
+      }
     ]
   },
   "schaetzfrage": {
@@ -25,23 +50,75 @@
     "text": "2025 brachte der Laden 869 Mio. $ Rohertrag, der Kraftstoff 1.489 Mio. $. Der Laden stand damit für 37 %."
   },
   "staerken": [
-    { "icon": "pin", "titel": "Platz neben Walmart", "kurz": "Kunden kommen sowieso vorbei.", "text": "Die meisten Tankstellen liegen nahe an Walmart-Märkten. Das bringt laut Unternehmen viel Kundschaft, die auf niedrige Preise achtet." },
-    { "icon": "dollar", "titel": "Günstige Preise", "kurz": "Kleine Läden, niedrige Kosten.", "text": "Murphy USA setzt auf kleine, günstig betriebene Stationen und niedrige Spritpreise, damit viele Liter je Standort durch die Zapfsäulen gehen." },
-    { "icon": "building", "titel": "Neue Standorte", "kurz": "51 neue Tankstellen 2025.", "text": "2025 eröffnete Murphy USA 51 neue Tankstellen. Für 2026 plant das Unternehmen 45 bis 55 weitere." }
+    {
+      "icon": "pin",
+      "titel": "Platz neben Walmart",
+      "kurz": "Kunden kommen sowieso vorbei.",
+      "text": "Die meisten Tankstellen liegen nahe an Walmart-Märkten. Das bringt laut Unternehmen viel Kundschaft, die auf niedrige Preise achtet."
+    },
+    {
+      "icon": "dollar",
+      "titel": "Günstige Preise",
+      "kurz": "Kleine Läden, niedrige Kosten.",
+      "text": "Murphy USA setzt auf kleine, günstig betriebene Stationen und niedrige Spritpreise, damit viele Liter je Standort durch die Zapfsäulen gehen."
+    },
+    {
+      "icon": "building",
+      "titel": "Neue Standorte",
+      "kurz": "1.808 Tankstellen Ende September.",
+      "text": "2025 eröffnete Murphy USA 51 neue Tankstellen. Bis Ende September 2026 kamen 16 neue hinzu, insgesamt waren es dann 1.808, davon 146 QuickChek."
+    }
   ],
   "risiken": [
-    { "icon": "drop", "titel": "Schwankende Spritmargen", "kurz": "Wenige Cent je Gallone entscheiden.", "text": "2025 blieben im Schnitt 28,1 Cent je Gallone als Marge an der Zapfsäule. Schon kleine Änderungen bewegen den Gewinn stark." },
-    { "icon": "car", "titel": "Weniger Sprit pro Auto", "kurz": "Sparsame und E-Autos.", "text": "Sparsamere Motoren und Elektroautos können die verkauften Mengen auf Dauer senken. 2025 sank die Menge an bestehenden Stationen um 2,6 %." },
-    { "icon": "scale", "titel": "Tabak im Laden", "kurz": "Viel Ertrag mit Zigaretten & Co.", "text": "Ein großer Teil des Ladenertrags kommt aus Tabak und Nikotin. Strengere Regeln oder höhere Steuern können diesen Ertrag treffen." }
+    {
+      "icon": "drop",
+      "titel": "Schwankende Spritmargen",
+      "kurz": "Wenige Cent je Gallone entscheiden.",
+      "text": "Im dritten Quartal 2026 blieben 27,4 Cent je Gallone als Marge an der Zapfsäule, nach 28,3 Cent ein Jahr zuvor. Schon kleine Änderungen bewegen den Gewinn stark."
+    },
+    {
+      "icon": "car",
+      "titel": "Weniger Sprit pro Auto",
+      "kurz": "Sparsame und E-Autos.",
+      "text": "Sparsamere Motoren und Elektroautos können die verkauften Mengen auf Dauer senken. 2025 sank die Menge an bestehenden Stationen um 2,6 %."
+    },
+    {
+      "icon": "scale",
+      "titel": "Tabak im Laden",
+      "kurz": "Viel Ertrag mit Zigaretten & Co.",
+      "text": "Ein großer Teil des Ladenertrags kommt aus Tabak und Nikotin. Strengere Regeln oder höhere Steuern können diesen Ertrag treffen."
+    }
   ],
   "quiz": {
     "frage": "Wie viele Gallonen Kraftstoff setzte Murphy USA 2025 an seinen Tankstellen ab?",
-    "optionen": ["48 Millionen", "480 Millionen", "4,8 Milliarden"],
+    "optionen": [
+      "48 Millionen",
+      "480 Millionen",
+      "4,8 Milliarden"
+    ],
     "richtig": 2,
     "text": "Es waren rund 4,8 Milliarden Gallonen, also gut 18 Milliarden Liter – gleich viel wie im Jahr davor."
   },
   "belege": [
-    { "titel": "Murphy USA: Jahresbericht 2025 (Form 10-K, Standorte, Segment)", "url": "https://www.sec.gov/Archives/edgar/data/1573516/000157351626000090/musa-20251231.htm", "abgerufen": "2026-12-06" },
-    { "titel": "Murphy USA: Ergebnisse viertes Quartal 2025 und Ausblick 2026 (Pressemitteilung)", "url": "https://s22.q4cdn.com/506259022/files/doc_financials/2025/q4/Murphy-USA-4Q25-Earnings-Release.pdf", "abgerufen": "2026-12-06" }
+    {
+      "titel": "Murphy USA: Jahresbericht 2025 (Form 10-K, Standorte, Segment)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1573516/000157351626000090/musa-20251231.htm",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "Murphy USA: Ergebnisse viertes Quartal 2025 und Ausblick 2026 (Pressemitteilung)",
+      "url": "https://s22.q4cdn.com/506259022/files/doc_financials/2025/q4/Murphy-USA-4Q25-Earnings-Release.pdf",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "Murphy USA Inc. Reports Third Quarter 2026 Results (Business Wire)",
+      "url": "https://finviz.com/news/410717/murphy-usa-inc-reports-third-quarter-2026-results",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Murphy USA: Quartalsbericht bis 30.09.2026 (Form 10-Q, XBRL-Zahlen der SEC)",
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001573516.json",
+      "abgerufen": "2026-12-09"
+    }
   ]
 }

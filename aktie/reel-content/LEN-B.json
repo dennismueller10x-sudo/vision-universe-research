@@ -1,49 +1,140 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "LEN-B",
-  "stand": "2026-12-06",
+  "stand": "2026-12-09",
+  "datenstand": "2026-08-31",
   "hook": "Über *82.000* neue Häuser in einem einzigen Jahr.",
-  "satz": "Lennar baut in den USA Einfamilienhäuser in großer Stückzahl und vermittelt den Käufern gleich die passende Hypothek dazu.",
-  "karte": "Großer US-Hausbauer",
+  "satz": "Einer der größten Hausbauer der USA, der Einfamilienhäuser baut, verkauft und die Hypothek gleich mit vermittelt.",
+  "karte": "Hausbauer mit eigener Finanzierung",
   "bausteine": [
-    { "icon": "home", "name": "Hausbau" },
-    { "icon": "bank", "name": "Hypotheken" },
-    { "icon": "building", "name": "Mietwohnungen" }
+    {
+      "icon": "home",
+      "name": "Hausbau"
+    },
+    {
+      "icon": "bank",
+      "name": "Hypotheken"
+    },
+    {
+      "icon": "building",
+      "name": "Mietwohnungen"
+    }
   ],
   "segmente": {
     "gj": 2025,
     "einheit": "Mrd. $",
     "items": [
-      { "name": "Hausbau", "icon": "home", "umsatz": 32.27, "gewinn": 3.02, "text": "Bau und Verkauf von Häusern, 82.583 Stück im Jahr. 32,27 Mrd. $ Umsatz, 3,02 Mrd. $ operatives Ergebnis." },
-      { "name": "Finanzdienste", "icon": "bank", "umsatz": 1.2, "gewinn": 0.61, "text": "Hypotheken und Abwicklung für die Hauskäufer. 1,20 Mrd. $ Umsatz, 0,61 Mrd. $ operatives Ergebnis." },
-      { "name": "Mietwohnungen", "icon": "building", "umsatz": 0.68, "gewinn": -0.08, "text": "Entwicklung von Mietwohnanlagen. 0,68 Mrd. $ Umsatz, operativer Verlust von 0,08 Mrd. $." },
-      { "name": "Sonstiges", "icon": "dots", "umsatz": 0.04, "gewinn": -0.02, "text": "Vor allem Beteiligungen an Technikfirmen. 0,04 Mrd. $ Umsatz, 0,02 Mrd. $ Verlust." }
+      {
+        "name": "Hausbau",
+        "icon": "home",
+        "umsatz": 32.3,
+        "gewinn": 3,
+        "text": "Bau und Verkauf von 82.583 Häusern zu im Schnitt 391.000 $. 32,3 Mrd. $ Umsatz, 3,0 Mrd. $ operatives Ergebnis."
+      },
+      {
+        "name": "Finanzdienste",
+        "icon": "bank",
+        "umsatz": 1.2,
+        "gewinn": 0.61,
+        "text": "Hypotheken und Versicherungen rund um den Hauskauf. 1,2 Mrd. $ Umsatz, 0,61 Mrd. $ operatives Ergebnis."
+      },
+      {
+        "name": "Mehrfamilienhäuser",
+        "icon": "building",
+        "umsatz": 0.68,
+        "gewinn": -0.08,
+        "text": "Entwicklung von Mietwohnanlagen. 0,68 Mrd. $ Umsatz, 0,08 Mrd. $ operativer Verlust."
+      },
+      {
+        "name": "Sonstiges",
+        "icon": "dots",
+        "umsatz": 0.04,
+        "gewinn": -0.02,
+        "text": "Beteiligungen, unter anderem an Technikfirmen. 0,04 Mrd. $ Umsatz, 0,02 Mrd. $ operativer Verlust."
+      }
     ]
   },
   "schaetzfrage": {
-    "frage": "Finanzdienste bringen 3,5 % vom Umsatz. Wie viel vom Ergebnis aller Sparten?",
-    "antwort": 17,
+    "frage": "Wie viel Prozent vom Hauspreis blieben Lennar 2025 nach den Baukosten?",
+    "antwort": 18,
     "einheit": "%",
-    "text": "0,61 von 3,53 Mrd. $ operativem Ergebnis der Sparten kamen 2025 aus Hypotheken und Abwicklung."
+    "text": "Die Bruttomarge auf Hausverkäufe lag im Geschäftsjahr 2025 bei 17,7 %."
   },
   "staerken": [
-    { "icon": "scale", "titel": "Größe", "kurz": "82.583 Häuser im Geschäftsjahr 2025.", "text": "Lennar lieferte 2025 3 % mehr Häuser aus als im Vorjahr. Große Stückzahlen senken die Kosten für Material und Handwerker je Haus." },
-    { "icon": "bank", "titel": "Hypothek aus eigener Hand", "kurz": "Finanzierung gleich mit dabei.", "text": "Die Finanzsparte vermittelt Käufern den Kredit und verdient daran mit: 0,61 Mrd. $ operatives Ergebnis bei 1,20 Mrd. $ Umsatz." },
-    { "icon": "loop", "titel": "Weniger eigenes Bauland", "kurz": "Grundstücke teils ausgelagert.", "text": "Lennar hat einen großen Teil seines Baulands in die eigenständige Firma Millrose ausgelagert und kauft Grundstücke nach Bedarf zurück. Das bindet weniger Kapital." }
+    {
+      "icon": "factory",
+      "titel": "Bauen in großer Stückzahl",
+      "kurz": "82.583 Häuser im Jahr.",
+      "text": "Wer so viele Häuser baut, kann Material und Handwerker in großen Mengen einkaufen und Baupläne immer wieder verwenden."
+    },
+    {
+      "icon": "bank",
+      "titel": "Hypothek aus einer Hand",
+      "kurz": "Hausbau und Finanzierung zusammen.",
+      "text": "Die Finanzsparte vermittelt Käufern die Hypothek. Sie brachte im Geschäftsjahr 2025 rund 0,61 Mrd. $ operatives Ergebnis."
+    },
+    {
+      "icon": "loop",
+      "titel": "Gleichmäßiger Bautakt",
+      "kurz": "Die Baustellen laufen durch.",
+      "text": "Lennar hält die Zahl der gebauten Häuser bewusst stabil und passt lieber Preise und Kaufanreize an. So bleiben Bautrupps und Lieferanten ausgelastet."
+    }
   ],
   "risiken": [
-    { "icon": "pct", "titel": "Hohe Hypothekenzinsen", "kurz": "Teure Kredite bremsen Käufer.", "text": "Steigen die Zinsen, können sich weniger Familien ein Haus leisten. Lennar gleicht das mit Preisnachlässen und Zinszuschüssen aus." },
-    { "icon": "down", "titel": "Sinkende Marge", "kurz": "17,0 % nach 22,1 % im Schlussquartal.", "text": "Im 4. Quartal 2025 fiel die Bruttomarge im Hausverkauf auf 17,0 %. Der durchschnittliche Verkaufspreis sank von 430.000 auf 386.000 $." },
-    { "icon": "cal", "titel": "Zyklisches Geschäft", "kurz": "Hausbau schwankt mit der Konjunktur.", "text": "In Abschwüngen brechen Hausverkäufe schnell ein, während Grundstücke und begonnene Bauten weiter Geld binden." }
+    {
+      "icon": "pct",
+      "titel": "Hohe Hypothekenzinsen",
+      "kurz": "Teure Kredite bremsen Käufer.",
+      "text": "Steigen die Zinsen, können sich weniger Familien ein Haus leisten. Im 3. Quartal 2026 gingen 9 % weniger Bestellungen ein als ein Jahr zuvor, der Durchschnittspreis sank auf 372.000 $."
+    },
+    {
+      "icon": "down",
+      "titel": "Sinkende Marge",
+      "kurz": "15,8 % nach 17,5 % im Vorjahr.",
+      "text": "Um den Absatz zu halten, gibt Lennar mehr Nachlässe. Die Bruttomarge auf Hausverkäufe fiel im 3. Quartal 2026 (bis Ende August) auf 15,8 % nach 17,5 % ein Jahr zuvor."
+    },
+    {
+      "icon": "bank",
+      "titel": "Mehr Schulden",
+      "kurz": "Weniger Puffer als vor einem Jahr.",
+      "text": "Die Schulden im Hausbau lagen Ende August 2026 bei 16,6 % des Gesamtkapitals nach 13,5 % ein Jahr zuvor. Im Oktober 2026 nahm Lennar 600 Mio. $ über neue Anleihen auf."
+    }
   ],
   "quiz": {
-    "frage": "Was kostete ein Lennar-Haus 2025 im Durchschnitt?",
-    "optionen": ["Rund 191.000 $", "Rund 391.000 $", "Rund 791.000 $"],
-    "richtig": 1,
+    "frage": "Was kostete ein Lennar-Haus 2025 im Schnitt?",
+    "optionen": [
+      "Rund 391.000 $",
+      "Rund 590.000 $",
+      "Rund 790.000 $"
+    ],
+    "richtig": 0,
     "text": "Der durchschnittliche Verkaufspreis lag im Geschäftsjahr 2025 bei 391.000 $."
   },
   "belege": [
-    { "titel": "Lennar: Ergebnisse viertes Quartal und Geschäftsjahr 2025 (Pressemitteilung)", "url": "https://investors.lennar.com/press-releases/2025/12-16-2025-213022894", "abgerufen": "2026-12-06" },
-    { "titel": "Lennar Corp: Form 8-K mit Ergebnis-Mitteilung Geschäftsjahr 2025 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/920760/000162828025057408/ex991-20251130x8kq4.htm", "abgerufen": "2026-12-06" }
+    {
+      "titel": "Lennar: Ergebnisse drittes Quartal 2026 (Pressemitteilung, 16.09.2026)",
+      "url": "https://investors.lennar.com/press-releases/2026/09-16-2026-213038087",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Lennar Corp.: Quartalsbericht Form 10-Q bis 31.08.2026 (SEC)",
+      "url": "https://www.sec.gov/Archives/edgar/data/920760/000162828026064557/len-20260831.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Lennar Corp.: Form 8-K zur Ausgabe von Anleihen über 600 Mio. $ (15.10.2026, SEC)",
+      "url": "https://www.sec.gov/Archives/edgar/data/920760/000119312526422909/d11207d8k.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Lennar: Ergebnisse viertes Quartal und Geschäftsjahr 2025 (Pressemitteilung, 16.12.2025)",
+      "url": "https://investors.lennar.com/press-releases/2025/12-16-2025-213022894",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "Lennar Corp.: Form 8-K mit Ergebnismitteilung zum Geschäftsjahr 2025",
+      "url": "https://www.sec.gov/Archives/edgar/data/920760/000162828025057408/ex991-20251130x8kq4.htm",
+      "abgerufen": "2026-12-06"
+    }
   ]
 }

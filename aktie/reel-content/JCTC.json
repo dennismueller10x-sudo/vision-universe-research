@@ -1,14 +1,23 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "JCTC",
-  "stand": "2026-12-07",
+  "stand": "2026-12-09",
   "hook": "Ein Gartenzaun-Händler, dem *Stahlzölle* die Marge auffressen.",
   "satz": "Jewett-Cameron aus North Plains, Oregon, verkauft Metallzäune, Tore, Tierbedarf, Gewächshäuser und Taschen und handelt mit Holz.",
   "karte": "Zäune, Tore und Tierbedarf",
   "bausteine": [
-    { "icon": "home", "name": "Zäune und Tore" },
-    { "icon": "heart", "name": "Tierbedarf" },
-    { "icon": "leaf", "name": "Garten, Holz" }
+    {
+      "icon": "home",
+      "name": "Zäune und Tore"
+    },
+    {
+      "icon": "heart",
+      "name": "Tierbedarf"
+    },
+    {
+      "icon": "leaf",
+      "name": "Garten, Holz"
+    }
   ],
   "schaetzfrage": {
     "frage": "Wie hoch war die Bruttomarge von Jewett-Cameron im Geschäftsjahr bis August 2026?",
@@ -17,23 +26,76 @@
     "text": "11,0 %, nach 15,1 % im Vorjahr. Gründe: höhere Stahlzölle, teurere Logistik und Lagerabverkäufe teils unter Einstand."
   },
   "staerken": [
-    { "icon": "star", "titel": "Viele eigene Marken", "kurz": "Adjust-A-Gate, Lucky Dog.", "text": "Zum Sortiment gehören Marken wie Adjust-A-Gate und Fit-Right für Tore und Zäune, Lucky Dog für Tierbedarf und Early Start für Gewächshäuser." },
-    { "icon": "down", "titel": "Schulden abgebaut", "kurz": "Alle Bankkredite getilgt.", "text": "Die Lager sanken von 15,9 auf 6,5 Mio. $, aus dem Geschäft flossen 3,7 Mio. $ zu, und alle Bankkredite wurden zurückgezahlt." },
-    { "icon": "building", "titel": "Grundstück als Reserve", "kurz": "Verkauf für 5,9 Mio. $ geplant.", "text": "Ein früheres Firmengrundstück soll für 5,9 Mio. $ an Washington County gehen. Der Verkauf hängt noch an Prüfung und Zustimmung des Kreises." }
+    {
+      "icon": "star",
+      "titel": "Viele eigene Marken",
+      "kurz": "Adjust-A-Gate, Lucky Dog.",
+      "text": "Zum Sortiment gehören Marken wie Adjust-A-Gate und Fit-Right für Tore und Zäune, Lucky Dog für Tierbedarf und Early Start für Gewächshäuser."
+    },
+    {
+      "icon": "down",
+      "titel": "Schulden abgebaut",
+      "kurz": "Alle Bankkredite getilgt.",
+      "text": "Die Lager sanken von 15,9 auf 6,5 Mio. $, aus dem Geschäft flossen 3,7 Mio. $ zu, und alle Bankkredite wurden zurückgezahlt."
+    },
+    {
+      "icon": "building",
+      "titel": "Grundstück als Reserve",
+      "kurz": "Verkauf für 5,9 Mio. $ geplant.",
+      "text": "Ein früheres Firmengrundstück soll für 5,9 Mio. $ an Washington County gehen. Der Verkauf hängt noch an Prüfung und Zustimmung des Kreises."
+    }
   ],
   "risiken": [
-    { "icon": "globe", "titel": "Zölle auf Stahl", "kurz": "Stahlprodukte werden teurer.", "text": "Höhere Stahlzölle trugen dazu bei, dass die Bruttomarge 2026 von 15,1 % auf 11,0 % fiel. Einmalig wurden 1,1 Mio. $ Zölle erstattet." },
-    { "icon": "users", "titel": "Großkunde verloren", "kurz": "Umsatz minus 11 %.", "text": "Vor allem wegen des Verlusts eines großen Abnehmers von Zedernholz fiel der Umsatz auf 36,7 Mio. $. Der Verlust lag bei 6,4 Mio. $." },
-    { "icon": "loop", "titel": "Zukunft offen", "kurz": "Verkauf der Firma wird geprüft.", "text": "Vorstand und Verwaltungsrat prüfen Optionen bis hin zum Verkauf der Firma oder einzelner Sparten. Ein Ergebnis ist nicht sicher." }
+    {
+      "icon": "globe",
+      "titel": "Zölle auf Stahl",
+      "kurz": "Stahlprodukte werden teurer.",
+      "text": "Höhere Stahlzölle trugen dazu bei, dass die Bruttomarge 2026 von 15,1 % auf 11,0 % fiel. Einmalig wurden 1,1 Mio. $ Zölle erstattet."
+    },
+    {
+      "icon": "users",
+      "titel": "Großkunde verloren",
+      "kurz": "Umsatz minus 11 %.",
+      "text": "Vor allem wegen des Verlusts eines großen Abnehmers von Zedernholz fiel der Umsatz auf 36,7 Mio. $. Der Verlust lag bei 6,4 Mio. $."
+    },
+    {
+      "icon": "loop",
+      "titel": "Zukunft offen",
+      "kurz": "Verkauf der Firma wird geprüft.",
+      "text": "Vorstand und Verwaltungsrat prüfen weiter strategische Alternativen, auch einen Verkauf der Firma oder von Sparten. Ein Ergebnis ist nicht sicher."
+    }
   ],
   "quiz": {
     "frage": "Wie viele Vollzeitkräfte hatte Jewett-Cameron nach dem Sparprogramm 2026?",
-    "optionen": ["34", "340", "3.400"],
+    "optionen": [
+      "34",
+      "340",
+      "3.400"
+    ],
     "richtig": 0,
     "text": "Die Zahl der Vollzeitkräfte sank von 45 auf 34. Löhne und Sozialleistungen fielen um 14 %."
   },
   "belege": [
-    { "titel": "Jewett-Cameron: Ergebnisse Geschäftsjahr 2026 (Pressemitteilung, 19.11.2026)", "url": "https://finviz.com/news/425623/jewett-cameron-reports-fiscal-2026-operational-and-financial-results", "abgerufen": "2026-12-07" },
-    { "titel": "Jewett-Cameron: Ergebnisse drittes Quartal Geschäftsjahr 2026", "url": "https://finviz.com/news/368092/jewett-cameron-reports-fiscal-2026-third-quarter-operational-and-financial-results", "abgerufen": "2026-12-07" }
-  ]
+    {
+      "titel": "Jewett-Cameron: Ergebnisse Geschäftsjahr 2026 (Pressemitteilung, 19.11.2026)",
+      "url": "https://finviz.com/news/425623/jewett-cameron-reports-fiscal-2026-operational-and-financial-results",
+      "abgerufen": "2026-12-07"
+    },
+    {
+      "titel": "Jewett-Cameron: Ergebnisse drittes Quartal Geschäftsjahr 2026",
+      "url": "https://finviz.com/news/368092/jewett-cameron-reports-fiscal-2026-third-quarter-operational-and-financial-results",
+      "abgerufen": "2026-12-07"
+    },
+    {
+      "titel": "Jewett-Cameron: Jahresbericht 10-K für das Geschäftsjahr bis 31.08.2026 (SEC)",
+      "url": "https://www.sec.gov/Archives/edgar/data/885307/000140025326000045/jctc_10k-083126.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Jewett-Cameron: Vertrag über den Grundstücksverkauf an Washington County (Form 8-K, 23.10.2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/885307/000107997326001395/jctc_8k.htm",
+      "abgerufen": "2026-12-09"
+    }
+  ],
+  "datenstand": "2026-08-31"
 }

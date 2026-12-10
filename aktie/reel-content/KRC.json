@@ -1,39 +1,106 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "KRC",
-  "stand": "2026-12-06",
+  "stand": "2026-12-09",
   "hook": "Büros für Tech-Firmen und *Labore* für Biotech.",
   "satz": "Ein Immobilienkonzern (REIT), der Büro- und Laborgebäude an der US-Westküste und in Austin baut, besitzt und an Unternehmen vermietet.",
   "karte": "Vermieter von Büros und Laboren",
   "bausteine": [
-    { "icon": "building", "name": "Büros" },
-    { "icon": "flask", "name": "Labore" },
-    { "icon": "home", "name": "Wohnungen" }
+    {
+      "icon": "building",
+      "name": "Büros"
+    },
+    {
+      "icon": "flask",
+      "name": "Labore"
+    },
+    {
+      "icon": "home",
+      "name": "Wohnungen"
+    }
   ],
   "schaetzfrage": {
-    "frage": "Wie viel Prozent der fertigen Büro- und Laborflächen waren Ende 2025 belegt?",
-    "antwort": 82,
+    "frage": "Wie viel Prozent der fertigen Büro- und Laborflächen waren Ende September 2026 belegt?",
+    "antwort": 77,
     "einheit": "%",
-    "text": "81,6 % der rund 16,3 Mio. Quadratfuß im stabilisierten Bestand waren am 31.12.2025 belegt, 83,8 % vermietet."
+    "text": "76,9 % der rund 17,1 Mio. Quadratfuß im stabilisierten Bestand waren am 30.09.2026 belegt, 83,0 % vermietet."
   },
   "staerken": [
-    { "icon": "pin", "titel": "Lagen an der Westküste", "kurz": "LA, San Diego, Bay Area, Seattle.", "text": "Die Gebäude stehen in Los Angeles, San Diego, der San Francisco Bay Area, Seattle und Austin, wo viele Tech-, Medien- und Biotech-Firmen sitzen." },
-    { "icon": "flask", "titel": "Laborflächen", "kurz": "Großer Mietvertrag mit der UCSF.", "text": "Im Projekt Kilroy Oyster Point 2 mietet die Universität UCSF ein ganzes Gebäude mit rund 280.000 Quadratfuß. 2025 wurden dort 384.000 Quadratfuß vermietet." },
-    { "icon": "coin", "titel": "Verkäufe bringen Geld", "kurz": "2025 Gebäude für 466 Mio. $ verkauft.", "text": "Kilroy verkaufte 2025 drei Objekte, darunter einen Campus im Silicon Valley für 365 Mio. $. Zusammen brachten die Verkäufe 466 Mio. $." }
+    {
+      "icon": "pin",
+      "titel": "Lagen an der Westküste",
+      "kurz": "LA, San Diego, Bay Area, Seattle.",
+      "text": "Die Gebäude stehen in Los Angeles, San Diego, der San Francisco Bay Area, Seattle und Austin, wo viele Tech-, Medien- und Biotech-Firmen sitzen."
+    },
+    {
+      "icon": "flask",
+      "titel": "Vermietung zieht an",
+      "kurz": "815.000 Quadratfuß im Quartal.",
+      "text": "Im 3. Quartal 2026 schloss Kilroy Mietverträge über rund 815.000 Quadratfuß, darunter eine 12-jährige Verlängerung mit Box über rund 243.000 Quadratfuß."
+    },
+    {
+      "icon": "coin",
+      "titel": "Verkäufe bringen Geld",
+      "kurz": "2025 Gebäude für 466 Mio. $ verkauft.",
+      "text": "Kilroy verkaufte 2025 drei Objekte, darunter einen Campus im Silicon Valley für 365 Mio. $. Zusammen brachten die Verkäufe 466 Mio. $."
+    }
   ],
   "risiken": [
-    { "icon": "down", "titel": "Leerstand", "kurz": "Fast ein Fünftel ist nicht belegt.", "text": "Ende 2025 waren 81,6 % der Flächen belegt. Leere Flächen bringen keine Miete, kosten aber weiter Unterhalt und Steuern." },
-    { "icon": "users", "titel": "Abhängig von Tech-Mietern", "kurz": "Sparen Mieter Fläche, fehlt Nachfrage.", "text": "Zu den Mietern zählen vor allem Technologie-, Medien- und Life-Science-Firmen. Weniger Personal oder mehr Homeoffice dort senkt den Bedarf an Büros." },
-    { "icon": "pct", "titel": "Zinsen", "kurz": "Kredite verteuern Bauprojekte.", "text": "Immobilienfirmen arbeiten mit viel Fremdkapital. Höhere Zinsen erhöhen die Finanzierungskosten und können den Wert von Gebäuden senken." }
+    {
+      "icon": "down",
+      "titel": "Leerstand",
+      "kurz": "Fast ein Viertel ist nicht belegt.",
+      "text": "Ende September 2026 waren 76,9 % der Flächen belegt, ein Jahr zuvor 81,0 %. Leere Flächen bringen keine Miete, kosten aber Unterhalt und Steuern."
+    },
+    {
+      "icon": "users",
+      "titel": "Abhängig von Tech-Mietern",
+      "kurz": "Sparen Mieter Fläche, fehlt Nachfrage.",
+      "text": "Zu den Mietern zählen vor allem Technologie-, Medien- und Life-Science-Firmen. Weniger Personal oder mehr Homeoffice dort senkt den Bedarf an Büros."
+    },
+    {
+      "icon": "pct",
+      "titel": "Zinsen und Schulden",
+      "kurz": "Kredite verteuern Bauprojekte.",
+      "text": "Immobilienfirmen arbeiten mit viel Fremdkapital. Im Juli 2026 zahlte Kilroy Anleihen über 200 Mio. $ zurück. Höhere Zinsen verteuern neue Kredite."
+    }
   ],
   "quiz": {
     "frage": "Woher kommen fast alle Einnahmen von Kilroy?",
-    "optionen": ["Mieten", "Verkauf von Bauland", "Beratung"],
+    "optionen": [
+      "Mieten",
+      "Verkauf von Bauland",
+      "Beratung"
+    ],
     "richtig": 0,
     "text": "1.093,6 von 1.112,7 Mio. $ Umsatz waren 2025 Mieteinnahmen, also über 98 %."
   },
   "belege": [
-    { "titel": "Kilroy Realty: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung)", "url": "https://investors.kilroyrealty.com/investors/press-room/news-details/2026/Kilroy-Realty-Corporation-Reports-Fourth-Quarter-and-Full-Year-Financial-Results/default.aspx", "abgerufen": "2026-12-06" },
-    { "titel": "Business Wire: Kilroy Realty Corporation Reports Fourth Quarter and Full Year Financial Results", "url": "https://www.businesswire.com/news/home/20260209538423/en", "abgerufen": "2026-12-06" }
-  ]
+    {
+      "titel": "Kilroy Realty: Quartalsbericht Form 10-Q, Quartal bis 30.09.2026 (SEC)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1025996/000162828026067051/krc-20260930.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Kilroy Realty: Ergebnisse drittes Quartal 2026 (Pressemitteilung, 22.10.2026)",
+      "url": "https://finviz.com/news/406807/kilroy-realty-corporation-reports-third-quarter-financial-and-operational-results",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Kilroy Realty: Wechsel beim Finanzvorstand (Pressemitteilung, 11.08.2026)",
+      "url": "https://www.barchart.com/story/news/3787935/kilroy-realty-announces-chief-financial-officer-transition",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Kilroy Realty: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung)",
+      "url": "https://investors.kilroyrealty.com/investors/press-room/news-details/2026/Kilroy-Realty-Corporation-Reports-Fourth-Quarter-and-Full-Year-Financial-Results/default.aspx",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "Business Wire: Kilroy Realty Corporation Reports Fourth Quarter and Full Year Financial Results",
+      "url": "https://www.businesswire.com/news/home/20260209538423/en",
+      "abgerufen": "2026-12-06"
+    }
+  ],
+  "datenstand": "2026-09-30"
 }

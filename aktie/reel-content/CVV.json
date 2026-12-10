@@ -1,10 +1,11 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "CVV",
-  "stand": "2026-12-07",
-  "hook": "Baut die Anlagen, in denen Keramik für *Triebwerke* entsteht.",
-  "satz": "Ein Maschinenbauer aus New York, der Anlagen für Beschichtungen, Hochleistungs-Werkstoffe und die Zucht von Siliziumkarbid-Kristallen baut.",
-  "karte": "Anlagenbauer für neue Werkstoffe",
+  "stand": "2026-12-09",
+  "datenstand": "2026-09-30",
+  "hook": "Baute die Anlagen, in denen Keramik für *Triebwerke* entsteht.",
+  "satz": "Ein Maschinenbauer aus New York, der Anlagen für Beschichtung und Kristallzucht baute, seit 9/2026 ohne neue Systemaufträge.",
+  "karte": "Anlagenbauer in Abwicklung",
   "bausteine": [
     { "icon": "plane", "name": "Luftfahrt" },
     { "icon": "factory", "name": "Industrie" },
@@ -14,7 +15,7 @@
     "gj": 2025,
     "einheit": "Mio. $",
     "items": [
-      { "name": "CVD Equipment", "icon": "gear", "umsatz": 18.1, "gewinn": -0.5, "text": "Anlagen für Beschichtung, Kristallzucht und Wärmebehandlung. 18,1 Mio. $ Umsatz, 0,5 Mio. $ Segmentverlust." },
+      { "name": "CVD Equipment", "icon": "gear", "umsatz": 18.1, "gewinn": -0.5, "text": "Anlagen für Beschichtung, Kristallzucht und Wärmebehandlung. Dafür gibt es seit September 2026 keine neuen Aufträge mehr." },
       { "name": "SDC (Gassysteme)", "icon": "drop", "umsatz": 7.9, "gewinn": 1.7, "text": "Hochreine Gasversorgung, etwa für Chipfabriken. 7,9 Mio. $ Umsatz, 1,7 Mio. $ Ergebnis. Im April 2026 an Atlas Copco verkauft." }
     ]
   },
@@ -34,22 +35,24 @@
   },
   "staerken": [
     { "icon": "plane", "titel": "Kunden in der Luftfahrt", "kurz": "Anlagen für Keramik-Verbundstoffe.", "text": "Zu den Kunden zählen laut Bericht zwei führende Hersteller von Gasturbinen-Triebwerken. Sie fertigen mit CVD-Anlagen Keramik-Verbundstoffe für Triebwerksteile." },
-    { "icon": "wallet", "titel": "Geld aus dem SDC-Verkauf", "kurz": "Rund 15,6 Mio. $ netto im April 2026.", "text": "Nach dem Verkauf der Sparte SDC an Atlas Copco blieben laut Quartalsbericht rund 15,6 Mio. $ netto. Das Geld soll Spielraum schaffen und mögliche Zukäufe ermöglichen." },
+    { "icon": "wallet", "titel": "Geld aus dem SDC-Verkauf", "kurz": "23,5 Mio. $ Bargeld, keine Schulden.", "text": "Nach dem Verkauf der Sparte SDC an Atlas Copco meldete CVD Ende September 2026 rund 23,5 Mio. $ Bargeld und keine Finanzschulden." },
     { "icon": "flask", "titel": "Über 40 Jahre Erfahrung", "kurz": "Eigenes Anwendungslabor.", "text": "Seit mehr als 40 Jahren baut CVD Anlagen für Abscheidung aus der Gasphase und Kristallzucht. Im eigenen Labor testen Kunden ihre Verfahren." }
   ],
   "risiken": [
-    { "icon": "down", "titel": "Auftragsbestand geschrumpft", "kurz": "6,6 statt 19,4 Mio. $.", "text": "Ende 2025 lagen Aufträge über 6,6 Mio. $ vor, ein Jahr zuvor waren es 19,4 Mio. $. Neue Bestellungen fielen 2025 um 54 % auf 13,0 Mio. $." },
+    { "icon": "down", "titel": "Auftragsbestand geschrumpft", "kurz": "3,0 statt 3,9 Mio. $.", "text": "Ende September 2026 lagen Aufträge über 3,0 Mio. $ vor, Ende Juni waren es 3,9 Mio. $. Neue Bestellungen: nur 0,7 Mio. $ im Quartal." },
     { "icon": "users", "titel": "Wenige große Kunden", "kurz": "Zwei Kunden: 41 % vom Umsatz.", "text": "2025 brachten zwei Kunden 27,6 % und 13,7 % des Umsatzes. Bestellt einer von ihnen weniger, fehlt schnell ein großer Teil." },
-    { "icon": "chip", "titel": "Flaute bei Siliziumkarbid", "kurz": "Zu viele Wafer am Weltmarkt.", "text": "Weltweit gibt es zu viele 150- und 200-mm-Wafer aus Siliziumkarbid. Das drückt laut Bericht die Nachfrage nach den PVT-Anlagen zur Kristallzucht." }
+    { "icon": "chip", "titel": "Abwicklung, Chef weg", "kurz": "Belegschaft etwa halbiert.", "text": "Am 3.9.2026 schied Chef Emmanuel Lakios aus, Warren Cheesman führt kommissarisch. Der Vorstand prüft strategische Alternativen." }
   ],
   "quiz": {
     "frage": "Welcher Kundenmarkt brachte CVD 2025 den meisten Umsatz?",
     "optionen": ["Luftfahrt", "Industrie", "Forschung"],
     "richtig": 1,
-    "text": "Industrie-Kunden brachten 11,6 von 25,8 Mio. $, vor der Luftfahrt mit 8,0 Mio. $."
+    "text": "Industrie-Kunden brachten 2025 rund 45 % des Umsatzes von 25,8 Mio. $, vor der Luftfahrt mit 31 %."
   },
   "belege": [
     { "titel": "CVD Equipment: Jahresbericht Form 10-K für 2025 (SEC, Sparten und Endmärkte)", "url": "https://www.sec.gov/Archives/edgar/data/766792/000149315226013567/form10-k.htm", "abgerufen": "2026-12-07" },
-    { "titel": "CVD Equipment: Quartalsbericht Form 10-Q (SEC, November 2026, Verkauf von SDC)", "url": "https://www.sec.gov/Archives/edgar/data/766792/000149315226050264/form10-q.htm", "abgerufen": "2026-12-07" }
+    { "titel": "CVD Equipment: Quartalsbericht Form 10-Q (SEC, November 2026, Verkauf von SDC)", "url": "https://www.sec.gov/Archives/edgar/data/766792/000149315226050264/form10-q.htm", "abgerufen": "2026-12-07" },
+    { "titel": "CVD Equipment: Ergebnis drittes Quartal 2026 (Form 8-K, Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/766792/000149315226050262/ex99-1.htm", "abgerufen": "2026-12-09" },
+    { "titel": "CVD Equipment: Restrukturierung und Chefwechsel (Form 8-K, 03.09.2026)", "url": "https://www.sec.gov/Archives/edgar/data/766792/000149315226042189/form8-k.htm", "abgerufen": "2026-12-09" }
   ]
 }

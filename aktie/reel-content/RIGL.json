@@ -1,9 +1,10 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "RIGL",
-  "stand": "2026-12-06",
+  "stand": "2026-12-09",
+  "datenstand": "2026-09-30",
   "hook": "Mehr als die Hälfte des Umsatzes kommt aus einer einzigen *Tablette*.",
-  "satz": "Rigel verkauft drei zugelassene Medikamente gegen Blut- und Krebserkrankungen in den USA und erhält Geld von Partnern, die sie im Ausland vertreiben.",
+  "satz": "Rigel verkauft vier zugelassene Medikamente gegen Blut- und Krebserkrankungen in den USA und erhält Geld von Partnern, die sie im Ausland vertreiben.",
   "karte": "Medikamente für Blut und Krebs",
   "bausteine": [
     { "icon": "health", "name": "Medikamente" },
@@ -16,7 +17,7 @@
       { "name": "TAVALISSE", "icon": "health", "anteil": 54, "text": "Tablette gegen einen chronischen Mangel an Blutplättchen (ITP), 158,8 Mio. $." },
       { "name": "GAVRETO", "icon": "heart", "anteil": 14, "text": "Mittel gegen bestimmte Lungen- und Schilddrüsenkrebse, seit Mitte 2024, 42,1 Mio. $." },
       { "name": "REZLIDHIA", "icon": "flask", "anteil": 11, "text": "Mittel gegen eine Form akuter Leukämie mit IDH1-Mutation, 31,0 Mio. $." },
-      { "name": "Partnererlöse", "icon": "users", "anteil": 21, "text": "Zahlungen von Partnern wie Lilly, Grifols und Kissei; davon 40,0 Mio. $ ohne Geldfluss aus dem Lilly-Vertrag." }
+      { "name": "Partnererlöse", "icon": "users", "anteil": 21, "text": "62,3 Mio. $ von Partnern wie Grifols und Kissei; davon 40,0 Mio. $ ohne Geldfluss aus dem Lilly-Vertrag." }
     ]
   },
   "schaetzfrage": {
@@ -37,12 +38,14 @@
   ],
   "quiz": {
     "frage": "Wie viele zugelassene Medikamente verkauft Rigel in den USA?",
-    "optionen": ["Eines", "Drei", "Zehn"],
+    "optionen": ["Zwei", "Vier", "Zehn"],
     "richtig": 1,
-    "text": "TAVALISSE, REZLIDHIA und GAVRETO. Zusammen brachten sie 2025 rund 232 Mio. $."
+    "text": "TAVALISSE, GAVRETO, REZLIDHIA und seit dem 13. August 2026 VEPPANU. Die ersten drei brachten 2025 zusammen rund 232 Mio. $."
   },
   "belege": [
     { "titel": "Rigel Pharmaceuticals: Jahresbericht 2025 (Form 10-K, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1034842/000103484226000015/rigl-20251231.htm", "abgerufen": "2026-12-06" },
-    { "titel": "Rigel: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung)", "url": "https://d1io3yog0oux5.cloudfront.net/_5f5977e0adbaa86b765cbe335500aafb/rigel/news/2026-03-03_Rigel_Provides_Fourth_Quarter_and_Full_Year_2025_433.pdf", "abgerufen": "2026-12-06" }
+    { "titel": "Rigel: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung)", "url": "https://d1io3yog0oux5.cloudfront.net/_5f5977e0adbaa86b765cbe335500aafb/rigel/news/2026-03-03_Rigel_Provides_Fourth_Quarter_and_Full_Year_2025_433.pdf", "abgerufen": "2026-12-06" },
+    { "titel": "Rigel: Ergebnisse drittes Quartal 2026 (Pressemitteilung, SEC 8-K Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/1034842/000103484226000062/rigl-20261105xex991q32026r.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Rigel Pharmaceuticals: Quartalsbericht 30.09.2026 (Form 10-Q, VEPPANU, Lilly-Vertrag beendet)", "url": "https://www.sec.gov/Archives/edgar/data/1034842/000103484226000061/rigl-20260930.htm", "abgerufen": "2026-12-09" }
   ]
 }

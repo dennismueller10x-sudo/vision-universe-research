@@ -1,9 +1,10 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "CISS",
-  "stand": "2026-12-07",
-  "hook": "Eine Reederei mit nur vier Schiffen – und *ohne* Bankkredit.",
-  "satz": "Eine kleine Reederei, die drei Massengutfrachter und einen großen Öltanker an Kunden verchartert.",
+  "stand": "2026-12-10",
+  "datenstand": "2026-09-30",
+  "hook": "Eine Reederei mit sechs Schiffen – und *ohne* Bankkredit.",
+  "satz": "Eine kleine Reederei, die drei Massengutfrachter, einen großen Öltanker und zwei Produkttanker an Kunden verchartert.",
   "karte": "Kleine Reederei für Tanker und Frachter",
   "bausteine": [
     { "icon": "box", "name": "Frachter" },
@@ -17,23 +18,25 @@
     "text": "65,3 %: 953 von 1.460 Tagen. Der Rest lief auf dem Spotmarkt mit wechselnden Tagespreisen."
   },
   "staerken": [
-    { "icon": "lock", "titel": "Schiffe ohne Bankschulden", "kurz": "Alle vier Schiffe sind lastenfrei.", "text": "Laut Jahresmitteilung sind alle Schiffe unbelastet. Die Verkäufer-Finanzierung für die Eco Spitfire wurde im April 2025 zurückgezahlt." },
-    { "icon": "up", "titel": "Gewinn 2025", "kurz": "10,5 Mio. $ Nettogewinn.", "text": "Trotz weniger Umsatz (34,8 nach 42,3 Mio. $) erzielte C3is 2025 einen Nettogewinn von 10,5 Mio. $ nach einem Verlust im Vorjahr." },
-    { "icon": "drop", "titel": "Flotte wächst", "kurz": "Zwei Produkttanker gekauft.", "text": "Für 39,8 Mio. $ kauft C3is zwei Produkttanker, Lieferung 2026. Bezahlt wird mit einem zinslosen Darlehen über ein Jahr." }
+    { "icon": "lock", "titel": "Schiffe ohne Bankschulden", "kurz": "Alle sechs Schiffe sind lastenfrei.", "text": "Laut Bericht zum dritten Quartal 2026 gibt es keine Bankschulden, alle Schiffe sind unbelastet. Offen sind 42,3 Mio. $ an nahestehende Parteien für die Tanker (fällig Januar 2027)." },
+    { "icon": "up", "titel": "Umsatz mehr als verdoppelt", "kurz": "52,4 Mio. $ in neun Monaten 2026.", "text": "Neun Monate 2026: Umsatz 52,4 Mio. $ (Vorjahr 24,2), Nettogewinn 12,0 Mio. $. Das dritte Quartal allein brachte 1,2 Mio. $ Nettoverlust bei 16,7 Mio. $ Umsatz." },
+    { "icon": "drop", "titel": "Flotte gewachsen", "kurz": "Zwei Produkttanker übernommen.", "text": "Im dritten Quartal 2026 übernahm C3is den zweiten von zwei MR-Produkttankern. Die Flotte hat nun sechs Schiffe mit zusammen 311.431 dwt." }
   ],
   "risiken": [
-    { "icon": "chart", "titel": "Schwankende Frachtraten", "kurz": "Tagesertrag fiel um 28 %.", "text": "Der durchschnittliche Tagesertrag je Schiff sank 2025 auf 15.317 $ nach 21.233 $. Die Raten hängen stark vom Weltmarkt ab." },
-    { "icon": "globe", "titel": "Geopolitik auf See", "kurz": "Rotes Meer, Ukraine, Nahost.", "text": "Angriffe im Roten Meer, Krieg in der Ukraine und Zölle können Routen, Versicherung und Nachfrage verändern." },
-    { "icon": "dots", "titel": "Wenige Schiffe", "kurz": "Ein Ausfall wiegt schwer.", "text": "Mit nur vier Schiffen trifft jede Werftzeit hart: Wegen Dockzeit des Aframax-Tankers sank die Auslastung 2025 auf 82,7 %." }
+    { "icon": "chart", "titel": "Schwankende Frachtraten", "kurz": "Tagesertrag stark im Wandel.", "text": "Der Tagesertrag je Schiff lag 2025 bei 15.317 $ nach 21.233 $, im dritten Quartal 2026 bei 20.492 $ nach 8.733 $ im Vorjahresquartal. Die Raten hängen stark vom Weltmarkt ab." },
+    { "icon": "scale", "titel": "Aktien zusammengelegt", "kurz": "1:5 im November 2026.", "text": "C3is legte die Aktien im November 2026 im Verhältnis 1:5 zusammen, danach gab es rund 0,84 Mio. Aktien. Rotes Meer und Hormus können Routen und Raten verändern." },
+    { "icon": "dots", "titel": "Wenige Schiffe", "kurz": "Ein Ausfall wiegt schwer.", "text": "Mit nur sechs Schiffen trifft jede Werftzeit hart: Wegen Dockzeit des Aframax-Tankers sank die Auslastung 2025 auf 82,7 %." }
   ],
   "quiz": {
-    "frage": "Welches Schiff der Flotte fährt auf dem Spotmarkt?",
-    "optionen": ["Die Massengutfrachter", "Der Aframax-Tanker", "Keines"],
+    "frage": "Wie viele Schiffe hat die Flotte nach der Lieferung der Produkttanker?",
+    "optionen": ["Vier", "Sechs", "Zehn"],
     "richtig": 1,
-    "text": "Der Tanker Afrapearl II fährt auf dem Spotmarkt, die drei Handysize-Frachter in kurzen Zeitchartern."
+    "text": "Drei Massengutfrachter, ein Aframax-Tanker und zwei MR-Produkttanker: sechs Schiffe mit zusammen 311.431 dwt."
   },
   "belege": [
     { "titel": "C3is: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung)", "url": "https://finviz.com/news/315728/c3is-inc-reports-fourth-quarter-and-twelve-months-2025-financial-and-operating-results", "abgerufen": "2026-12-07" },
-    { "titel": "Baird Maritime: C3is reports sharp rise in 2025 net income", "url": "https://www.bairdmaritime.com/shipping/tankers/c3is-reports-sharp-rise-in-2025-net-income", "abgerufen": "2026-12-07" }
+    { "titel": "Baird Maritime: C3is reports sharp rise in 2025 net income", "url": "https://www.bairdmaritime.com/shipping/tankers/c3is-reports-sharp-rise-in-2025-net-income", "abgerufen": "2026-12-07" },
+    { "titel": "C3is: Ergebnisse drittes Quartal und neun Monate 2026 (Form 6-K, Anlage 99.1, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1951067/000119312526466261/d152931dex991.htm", "abgerufen": "2026-12-10" },
+    { "titel": "C3is: Aktienzusammenlegung 1:5 (SEC, Form 6-K, 9. November 2026)", "url": "https://www.sec.gov/Archives/edgar/data/1951067/000119312526452731/d500520d6k.htm", "abgerufen": "2026-12-10" }
   ]
 }

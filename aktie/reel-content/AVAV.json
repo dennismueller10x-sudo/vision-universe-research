@@ -1,31 +1,78 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "AVAV",
-  "stand": "2026-12-06",
+  "stand": "2026-12-09",
+  "datenstand": "2026-10-31",
   "hook": "Die Firma hinter der Kamikaze-Drohne *Switchblade*.",
   "satz": "Ein US-Rüstungstechnikkonzern, der Drohnen, Lenkdrohnen, Drohnenabwehr sowie Raumfahrt- und Cybertechnik vor allem an Streitkräfte liefert.",
   "karte": "Drohnenbauer fürs Militär",
   "bausteine": [
-    { "icon": "plane", "name": "Drohnen" },
-    { "icon": "shield", "name": "Abwehr" },
-    { "icon": "rocket", "name": "Raumfahrt" }
+    {
+      "icon": "plane",
+      "name": "Drohnen"
+    },
+    {
+      "icon": "shield",
+      "name": "Abwehr"
+    },
+    {
+      "icon": "rocket",
+      "name": "Raumfahrt"
+    }
   ],
   "segmente": {
     "gj": 2026,
     "einheit": "Mio. $",
     "items": [
-      { "name": "Autonome Systeme", "icon": "plane", "umsatz": 1358.1, "gewinn": 288.7, "text": "Aufklärungsdrohnen, Switchblade, Drohnenabwehr, Unterwasserfahrzeuge. Gewinn als bereinigtes EBITDA der Sparte." },
-      { "name": "Raumfahrt, Cyber", "icon": "rocket", "umsatz": 618.8, "gewinn": -2.6, "text": "Mit BlueHalo zugekauft: Satellitentechnik, Cyber und Laserwaffen. Bereinigtes EBITDA knapp im Minus." }
+      {
+        "name": "Autonome Systeme",
+        "icon": "plane",
+        "umsatz": 1358.1,
+        "gewinn": 288.7,
+        "text": "Aufklärungsdrohnen, Switchblade, Drohnenabwehr, Unterwasserfahrzeuge. Gewinn als bereinigtes EBITDA der Sparte."
+      },
+      {
+        "name": "Raumfahrt, Cyber",
+        "icon": "rocket",
+        "umsatz": 618.8,
+        "gewinn": -2.6,
+        "text": "Mit BlueHalo zugekauft: Satellitentechnik, Cyber und Laserwaffen. Bereinigtes EBITDA knapp im Minus."
+      }
     ]
   },
   "geldquellen": {
     "gj": 2026,
     "items": [
-      { "name": "Präzisionsschlag, Abwehr", "icon": "shield", "anteil": 43, "text": "Switchblade-Lenkdrohnen, Drohnenabwehr und elektronische Kampfführung." },
-      { "name": "Unbemannte Flugzeuge", "icon": "plane", "anteil": 18, "text": "Kleine und mittlere Aufklärungsdrohnen wie Puma und JUMP 20." },
-      { "name": "Cyber und Missionen", "icon": "code", "anteil": 17, "text": "Cyberabwehr, Software und Dienstleistungen für Einsätze." },
-      { "name": "Raumfahrt und Laser", "icon": "rocket", "anteil": 14, "text": "Satellitentechnik und Waffen mit gebündelter Energie." },
-      { "name": "Sonstiges", "icon": "dots", "anteil": 7, "text": "Weitere Produkte und Dienste, etwa Bodenroboter und Entwicklungsaufträge." }
+      {
+        "name": "Präzisionsschlag, Abwehr",
+        "icon": "shield",
+        "anteil": 43,
+        "text": "Switchblade-Lenkdrohnen, Drohnenabwehr und elektronische Kampfführung."
+      },
+      {
+        "name": "Unbemannte Flugzeuge",
+        "icon": "plane",
+        "anteil": 18,
+        "text": "Kleine und mittlere Aufklärungsdrohnen wie Puma und JUMP 20."
+      },
+      {
+        "name": "Cyber und Missionen",
+        "icon": "code",
+        "anteil": 17,
+        "text": "Cyberabwehr, Software und Dienstleistungen für Einsätze."
+      },
+      {
+        "name": "Raumfahrt und Laser",
+        "icon": "rocket",
+        "anteil": 14,
+        "text": "Satellitentechnik und Waffen mit gebündelter Energie."
+      },
+      {
+        "name": "Sonstiges",
+        "icon": "dots",
+        "anteil": 7,
+        "text": "Weitere Produkte und Dienste, etwa Bodenroboter und Entwicklungsaufträge."
+      }
     ]
   },
   "schaetzfrage": {
@@ -35,23 +82,75 @@
     "text": "Rund 85 % des Umsatzes stammten direkt oder über Zulieferer vom US-Staat, inklusive Rüstungsverkäufen an Verbündete."
   },
   "staerken": [
-    { "icon": "plane", "titel": "Bekannte Drohnenfamilien", "kurz": "Switchblade, Puma, Raven.", "text": "Die Systeme sind bei vielen Streitkräften im Einsatz. Das schafft Erfahrung, Ersatzteil- und Trainingsgeschäft." },
-    { "icon": "up", "titel": "Hoher Auftragseingang", "kurz": "2,7 Mrd. $ neue Aufträge im Jahr.", "text": "Im Geschäftsjahr 2026 kamen Aufträge über 2,7 Mrd. $ herein, das 1,4-Fache des Umsatzes. Der finanzierte Auftragsbestand lag bei 1,2 Mrd. $." },
-    { "icon": "gear", "titel": "Breiteres Angebot", "kurz": "Durch BlueHalo jetzt auch im All.", "text": "Mit dem Zukauf kamen Raumfahrt, Cyber und Laserwaffen dazu. Das Geschäft hängt weniger an einer einzigen Drohnenfamilie." }
+    {
+      "icon": "plane",
+      "titel": "Bekannte Drohnenfamilien",
+      "kurz": "Switchblade, Puma, Raven.",
+      "text": "Die Systeme sind bei vielen Streitkräften im Einsatz. Das schafft Erfahrung, Ersatzteil- und Trainingsgeschäft."
+    },
+    {
+      "icon": "up",
+      "titel": "Hoher Auftragseingang",
+      "kurz": "1,97 Mrd. $ vertraglich zugesagt.",
+      "text": "Im Geschäftsjahr 2026 kamen Aufträge über 2,7 Mrd. $ herein. Ende Oktober 2026 waren Leistungen über 1,97 Mrd. $ vertraglich zugesagt, aber noch nicht erbracht."
+    },
+    {
+      "icon": "gear",
+      "titel": "Breiteres Angebot",
+      "kurz": "Durch BlueHalo jetzt auch im All.",
+      "text": "Mit dem Zukauf kamen Raumfahrt, Cyber und Laserwaffen dazu. Das Geschäft hängt weniger an einer einzigen Drohnenfamilie."
+    }
   ],
   "risiken": [
-    { "icon": "bank", "titel": "Abhängig vom US-Staat", "kurz": "Rund 85 % des Umsatzes.", "text": "Kürzungen oder Verzögerungen im US-Verteidigungshaushalt treffen das Geschäft direkt. Aufträge können jederzeit gestoppt oder gekündigt werden." },
-    { "icon": "down", "titel": "Abschreibung in der Raumfahrt", "kurz": "240,7 Mio. $ Firmenwert gestrichen.", "text": "Nach dem Abbruch eines Antennenauftrags der Space Force schrieb AV 240,7 Mio. $ Firmenwert ab. Daher der operative Verlust im Geschäftsjahr 2026." },
-    { "icon": "pct", "titel": "Festpreisverträge", "kurz": "Rund 70 % des Umsatzes.", "text": "Bei Festpreisen trägt AV Mehrkosten selbst. Technische Probleme oder teurere Bauteile drücken direkt auf das Ergebnis." }
+    {
+      "icon": "bank",
+      "titel": "Abhängig vom US-Staat",
+      "kurz": "Rund 85 % des Umsatzes.",
+      "text": "Kürzungen oder Verzögerungen im US-Verteidigungshaushalt treffen das Geschäft direkt. Aufträge können jederzeit gestoppt oder gekündigt werden."
+    },
+    {
+      "icon": "down",
+      "titel": "Abschreibung und Bilanzfehler",
+      "kurz": "240,7 Mio. $ Firmenwert gestrichen.",
+      "text": "Nach dem Abbruch eines Space-Force-Auftrags schrieb AV 240,7 Mio. $ Firmenwert ab. Im Juni 2026 musste AV einen Quartalsbericht korrigieren und meldete eine Schwäche der Kontrollen."
+    },
+    {
+      "icon": "pct",
+      "titel": "Festpreisverträge",
+      "kurz": "Rund 70 % des Umsatzes.",
+      "text": "Bei Festpreisen trägt AV Mehrkosten selbst. Im ersten Halbjahr bis 31.10.2026 lag das operative Ergebnis bei 1.030 Mio. $ Umsatz knapp im Minus (3,7 Mio. $)."
+    }
   ],
   "quiz": {
     "frage": "Welche Produktgruppe bringt AeroVironment den meisten Umsatz?",
-    "optionen": ["Aufklärungsdrohnen", "Präzisionsschlag, Abwehr", "Raumfahrt und Laser"],
+    "optionen": [
+      "Aufklärungsdrohnen",
+      "Präzisionsschlag, Abwehr",
+      "Raumfahrt und Laser"
+    ],
     "richtig": 1,
     "text": "Präzisionsschlag und Abwehr, vor allem Switchblade, brachte 848 Mio. $ und damit 43 % des Umsatzes."
   },
   "belege": [
-    { "titel": "AeroVironment: Jahresbericht Form 10-K für das Geschäftsjahr bis 30.04.2026 (Sparten, Produktgruppen, Risiken)", "url": "https://www.sec.gov/Archives/edgar/data/1368622/000110465926078906/avav-20260430x10k.htm", "abgerufen": "2026-12-06" },
-    { "titel": "AeroVironment: Ergebnisse viertes Quartal und Geschäftsjahr 2026 (Pressemitteilung, 29.06.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1368622/000110465926078824/avav-20260629xex99d1.htm", "abgerufen": "2026-12-06" }
+    {
+      "titel": "AeroVironment: Ergebnisse zweites Quartal Geschäftsjahr 2027 (SEC 8-K, Exhibit 99.1, 08.12.2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1368622/000110465926135575/avav-ex99d1.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "SEC: Finanzdaten von AeroVironment (XBRL, Quartalsbericht zum 31.10.2026)",
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001368622.json",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Bloomberg Law: AeroVironment 10-Q Requires Restatement (Juni 2026)",
+      "url": "https://news.bloomberglaw.com/financial-accounting/aerovironment-10-q-requires-restatement",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "AeroVironment: Jahresbericht Form 10-K für das Geschäftsjahr bis 30.04.2026 (Sparten, Produktgruppen, Risiken)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1368622/000110465926078906/avav-20260430x10k.htm",
+      "abgerufen": "2026-12-06"
+    }
   ]
 }

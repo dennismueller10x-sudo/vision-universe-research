@@ -1,7 +1,8 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "VALU",
-  "stand": "2026-12-06",
+  "stand": "2026-12-09",
+  "datenstand": "2026-07-31",
   "hook": "Ein Börsenbrief, der an Fonds mitverdient, über die er *nicht* abstimmen darf.",
   "satz": "Ein New Yorker Verlag für Aktienanalysen und Börsenbriefe, der zusätzlich Gebühren für seine Ranglisten und Anteile an einer Fondsgesellschaft erhält.",
   "karte": "Verlag für Aktienanalysen",
@@ -30,18 +31,19 @@
     { "icon": "coin", "titel": "Eigene Geldanlagen", "kurz": "62,3 Mio. $ Wertpapiere.", "text": "Ende April 2026 hielt die Firma Wertpapiere im Wert von 62,3 Mio. $, ohne die Anteile an EAM gerechnet." }
   ],
   "risiken": [
-    { "icon": "down", "titel": "Schrumpfende Abos", "kurz": "Verlagsumsatz minus 3,3 %.", "text": "Immer weniger Privatanleger verwalten ihr Depot selbst. Die Zahl der Abos sank 2025/26 um 1,4 %, der Verlagsumsatz das dritte Jahr in Folge." },
-    { "icon": "bank", "titel": "Abhängig von EAM", "kurz": "Fondsvermögen minus 20,4 %.", "text": "Das Vermögen der Value-Line-Fonds fiel bis April 2026 auf 3,72 Mrd. $. Sinkt es weiter, sinken auch die Zahlungen an Value Line." },
-    { "icon": "lock", "titel": "Ein Großaktionär", "kurz": "91,98 % bei AB&Co.", "text": "Die Firma Arnold Bernhard & Co. besitzt fast alle Aktien. Nur ein kleiner Teil wird an der Börse gehandelt." }
+    { "icon": "down", "titel": "Schrumpfende Abos", "kurz": "Verlagsumsatz minus 3,3 %.", "text": "Immer weniger Privatanleger verwalten ihr Depot selbst. Die Zahl der Abos sank 2025/26 um 1,4 %, der Verlagsumsatz das dritte Jahr in Folge. Quartalsumsatz Juli 2026: 8,1 Mio. $ nach 8,6." },
+    { "icon": "bank", "titel": "Abhängig von EAM", "kurz": "Fondsvermögen minus 32,2 %.", "text": "Das Vermögen der Value-Line-Fonds fiel bis Ende Juli 2026 auf 3,40 Mrd. $, 32,2 % weniger als ein Jahr zuvor. Sinkt es weiter, sinken auch die Zahlungen an Value Line." },
+    { "icon": "lock", "titel": "Ein Großaktionär", "kurz": "92,01 % bei AB&Co.", "text": "Die Firma Arnold Bernhard & Co. besitzt fast alle Aktien. Nur ein kleiner Teil wird an der Börse gehandelt." }
   ],
   "quiz": {
     "frage": "Wie viel der Value-Line-Aktien gehört dem Mehrheitsaktionär?",
     "optionen": ["Rund 51 %", "Rund 75 %", "Rund 92 %"],
     "richtig": 2,
-    "text": "Arnold Bernhard & Co. hielt Ende April 2026 91,98 % der Aktien."
+    "text": "Arnold Bernhard & Co. hielt laut Quartalsbericht bis 31. Juli 2026 92,01 % der Aktien."
   },
   "belege": [
     { "titel": "Value Line: Jahresbericht Geschäftsjahr bis 30.04.2026 (Form 10-K, Umsatz, EAM-Erträge, Risikofaktoren)", "url": "https://www.sec.gov/Archives/edgar/data/717720/000143774926024817/valu20260430_10k.htm", "abgerufen": "2026-12-06" },
-    { "titel": "SEC EDGAR: Value Line, Jahresberichte (Form 10-K)", "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0000717720&type=10-K", "abgerufen": "2026-12-06" }
+    { "titel": "SEC EDGAR: Value Line, Jahresberichte (Form 10-K)", "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0000717720&type=10-K", "abgerufen": "2026-12-06" },
+    { "titel": "Value Line: Quartalsbericht bis 31.07.2026 (Form 10-Q, Umsatz, EAM-Fondsvermögen, Mehrheitsaktionär)", "url": "https://www.sec.gov/Archives/edgar/data/717720/000143774926030292/valu20260731_10q.htm", "abgerufen": "2026-12-09" }
   ]
 }

@@ -1,8 +1,9 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "BP",
-  "stand": "2026-12-07",
-  "hook": "Die Ölförderung bringt kaum Umsatz, aber den *meisten* Gewinn.",
+  "stand": "2026-12-10",
+  "datenstand": "2026-09-30",
+  "hook": "Ölförderung: 2025 kaum Umsatz, aber den *meisten* Gewinn.",
   "satz": "BP fördert Öl und Gas, handelt mit Gas und Strom, betreibt Raffinerien und verkauft Kraftstoff an Tankstellen in vielen Ländern.",
   "karte": "Ölkonzern mit Tankstellennetz",
   "bausteine": [
@@ -14,46 +15,49 @@
     "gj": 2025,
     "einheit": "Mrd. $",
     "items": [
-      { "name": "Kunden und Produkte", "icon": "car", "umsatz": 148.7, "gewinn": 4.1, "text": "Raffinerien, Tankstellen, Schmierstoffe (Castrol) und Ölhandel. 148,7 Mrd. $ Umsatz, 4,1 Mrd. $ Gewinn vor Zinsen und Steuern." },
-      { "name": "Gas und Low Carbon", "icon": "bolt", "umsatz": 38.5, "gewinn": 1.3, "text": "Gasförderung, Flüssiggas, Handel und Windkraft. 38,5 Mrd. $ Umsatz, 1,3 Mrd. $ Gewinn nach hohen Abschreibungen." },
-      { "name": "Ölförderung", "icon": "drop", "umsatz": 1.7, "gewinn": 8.6, "text": "Fördert Öl und verkauft es meist an andere BP-Sparten. 1,7 Mrd. $ Außenumsatz, 8,6 Mrd. $ Gewinn." }
+      { "name": "Kunden und Produkte", "icon": "car", "umsatz": 148.7, "gewinn": 4.1, "text": "Raffinerien, Tankstellen, Schmierstoffe (Castrol) und Ölhandel. Größte Sparte nach Umsatz, Gewinn vor Zinsen und Steuern." },
+      { "name": "Gas und Low Carbon", "icon": "bolt", "umsatz": 38.5, "gewinn": 1.3, "text": "Gasförderung, Flüssiggas, Handel und Windkraft. Gewinn 2025 nach hohen Abschreibungen." },
+      { "name": "Ölförderung", "icon": "drop", "umsatz": 1.7, "gewinn": 8.6, "text": "Fördert Öl und verkauft es meist an andere BP-Sparten. Kaum Außenumsatz, aber der größte Gewinn der Sparten." }
     ]
   },
   "geldquellen": {
     "gj": 2025,
     "items": [
-      { "name": "Ölprodukte", "icon": "car", "anteil": 60, "text": "Benzin, Diesel, Kerosin und andere Produkte aus Raffinerien: 114,2 Mrd. $." },
-      { "name": "Rohstoffhandel", "icon": "chart", "anteil": 16, "text": "Sonstige Erlöse, vor allem aus Handelsgeschäften mit Öl, Gas und Strom: 30,5 Mrd. $." },
-      { "name": "Gas und Flüssiggas", "icon": "bolt", "anteil": 15, "text": "Erdgas, verflüssigtes Erdgas (LNG) und Flüssiggas: 27,5 Mrd. $." },
-      { "name": "Läden und Sonstiges", "icon": "store", "anteil": 8, "text": "Produkte ohne Öl und sonstige Kundenerlöse, etwa aus Tankstellen-Shops: 15,1 Mrd. $." },
-      { "name": "Rohöl", "icon": "drop", "anteil": 1, "text": "Direkter Verkauf von Rohöl an Kunden: 2,1 Mrd. $." }
+      { "name": "Ölprodukte", "icon": "car", "anteil": 60, "text": "Benzin, Diesel, Kerosin und andere Produkte aus Raffinerien." },
+      { "name": "Rohstoffhandel", "icon": "chart", "anteil": 16, "text": "Sonstige Erlöse, vor allem aus Handelsgeschäften mit Öl, Gas und Strom." },
+      { "name": "Gas und Flüssiggas", "icon": "bolt", "anteil": 15, "text": "Erdgas, verflüssigtes Erdgas (LNG) und Flüssiggas." },
+      { "name": "Läden und Sonstiges", "icon": "store", "anteil": 8, "text": "Produkte ohne Öl und sonstige Kundenerlöse, etwa aus Tankstellen-Shops." },
+      { "name": "Rohöl", "icon": "drop", "anteil": 1, "text": "Direkter Verkauf von Rohöl an Kunden." }
     ]
   },
   "schaetzfrage": {
     "frage": "Die Ölförderung bringt 1 % des Außenumsatzes. Wie viel Prozent vom Gewinn vor Zinsen?",
     "antwort": 61,
     "einheit": "%",
-    "text": "8,6 von 13,9 Mrd. $ Gewinn der Sparten (vor Zinsen und Steuern) kamen 2025 aus der Ölförderung."
+    "text": "61 % des Gewinns der Sparten (vor Zinsen und Steuern) kamen 2025 aus der Ölförderung."
   },
   "staerken": [
     { "icon": "gear", "titel": "Verlässliche Anlagen", "kurz": "Förderung und Raffinerien liefen rund.", "text": "2025 erreichten die Förderanlagen eine Zuverlässigkeit von 96,1 % und die Raffinerien eine Verfügbarkeit von 96,3 %, jeweils Rekordwerte." },
     { "icon": "globe", "titel": "Ganze Kette in einer Hand", "kurz": "Vom Bohrloch bis zur Zapfsäule.", "text": "BP fördert, verarbeitet, handelt und verkauft selbst. Die Sparte Kunden erzielte 2025 ihr bestes bereinigtes Ergebnis seit 2019." },
-    { "icon": "dollar", "titel": "Hoher Mittelzufluss", "kurz": "24,5 Mrd. $ aus dem Geschäft.", "text": "2025 flossen 24,5 Mrd. $ aus dem laufenden Geschäft zu. Die Nettoschulden sanken bis Jahresende auf 22,2 Mrd. $." }
+    { "icon": "dollar", "titel": "Hoher Mittelzufluss", "kurz": "24,5 Mrd. $ aus dem Geschäft.", "text": "2025 flossen 24,5 Mrd. $ aus dem laufenden Geschäft zu. Die Nettoschulden sanken von 22,2 Mrd. $ Ende 2025 auf 13,9 Mrd. $ Ende September 2026." }
   ],
   "risiken": [
-    { "icon": "down", "titel": "Abhängig vom Ölpreis", "kurz": "Preise bestimmen den Gewinn.", "text": "Der bereinigte Gewinn sank 2025 von 8,9 auf 7,5 Mrd. $, auch wegen niedrigerer Ölpreise. Dem Aktionär blieben nur 0,1 Mrd. $." },
-    { "icon": "leaf", "titel": "Teurer Strategiewechsel", "kurz": "Milliarden-Abschreibungen 2025.", "text": "Im vierten Quartal 2025 schrieb BP rund 4 Mrd. $ vor allem auf Geschäfte rund um die Energiewende ab." },
-    { "icon": "scale", "titel": "Altlast Ölpest", "kurz": "Zahlungen für Deepwater Horizon.", "text": "Für den Unfall im Golf von Mexiko 2010 erwartet BP 2026 noch Vergleichszahlungen von rund 1,6 Mrd. $ vor Steuern." }
+    { "icon": "down", "titel": "Abhängig vom Ölpreis", "kurz": "Preise bestimmen den Gewinn.", "text": "Der bereinigte Gewinn schwankt stark: Im 3. Quartal 2026 lag er bei 8,5 Mrd. $ nach 2,2 Mrd. $ im 3. Quartal 2025." },
+    { "icon": "leaf", "titel": "Teurer Strategiewechsel", "kurz": "Milliarden-Abschreibungen 2025 und 2026.", "text": "Nach rund 4 Mrd. $ im 4. Quartal 2025 fielen im 3. Quartal 2026 weitere 4,1 Mrd. $ an, vor allem bei Energiewende-Geschäften." },
+    { "icon": "scale", "titel": "Altlast Ölpest", "kurz": "Zahlungen für Deepwater Horizon.", "text": "Für den Unfall im Golf von Mexiko 2010 erwartet BP 2026 noch rund 1,6 Mrd. $ Vergleichszahlungen vor Steuern. Am 3. Dezember 2026 richtete BP dafür einen Treuhandfonds über 6,1 Mrd. $ ein." }
   ],
   "quiz": {
-    "frage": "Welche bekannte Marke hat BP Ende 2025 zu 65 % verkauft?",
+    "frage": "Welche bekannte Marke verkaufte BP zu 65 % an Stonepeak?",
     "optionen": ["Aral", "Castrol", "Shell"],
     "richtig": 1,
-    "text": "BP verkauft 65 % am Schmierstoff-Geschäft Castrol an Stonepeak, erwarteter Nettoerlös rund 6 Mrd. $."
+    "text": "BP verkaufte 65 % an Castrol, Erlös rund 6 Mrd. $ nach Steuern. Abschluss am 2. November 2026; BP behält 35 %."
   },
   "belege": [
     { "titel": "BP: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Mitteilung, Sparten und Umsatzarten)", "url": "https://www.rns-pdf.londonstockexchange.com/rns/3210S_1-2026-2-9.pdf", "abgerufen": "2026-12-07" },
     { "titel": "BP: Pressemitteilung zum vierten Quartal 2025", "url": "https://www.bp.com/press-and-publications/press-releases/fourth-quarter-2025-results", "abgerufen": "2026-12-07" },
-    { "titel": "BP p.l.c.: Form 20-F 2025 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/0000313807/000031380726000006/bp-20251231.htm", "abgerufen": "2026-12-07" }
+    { "titel": "BP p.l.c.: Form 20-F 2025 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/0000313807/000031380726000006/bp-20251231.htm", "abgerufen": "2026-12-07" },
+    { "titel": "BP: Ergebnisse drittes Quartal 2026 (Form 6-K, 30.10.2026)", "url": "https://www.sec.gov/Archives/edgar/data/313807/000031380726000018/a30092026bp6kq3.htm", "abgerufen": "2026-12-09" },
+    { "titel": "BP: Castrol-Verkauf an Stonepeak abgeschlossen (Pressemitteilung, 02.11.2026)", "url": "https://www.bp.com/press-and-publications/press-releases/bp-completes-castrol-transaction", "abgerufen": "2026-12-10" },
+    { "titel": "BP: Treuhandfonds für verbleibende Deepwater-Horizon-Zahlungen (Form 6-K, 03.12.2026)", "url": "https://www.sec.gov/Archives/edgar/data/313807/000165495426010326/a8368f.htm", "abgerufen": "2026-12-10" }
   ]
 }

@@ -1,21 +1,40 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "CLWT",
-  "stand": "2026-12-07",
+  "stand": "2026-12-09",
   "hook": "Eine Hongkonger Firma, die Schiffen das *Ballastwasser* reinigt.",
   "satz": "Euro Tech aus Hongkong vertreibt Wasseraufbereitungs- und Messgeräte in China und plant über Töchter Anlagen für Abwasser und saubere Luft.",
   "karte": "Wassertechnik aus Hongkong",
   "bausteine": [
-    { "icon": "drop", "name": "Wassertechnik" },
-    { "icon": "flask", "name": "Laborgeräte" },
-    { "icon": "factory", "name": "Engineering" }
+    {
+      "icon": "drop",
+      "name": "Wassertechnik"
+    },
+    {
+      "icon": "flask",
+      "name": "Laborgeräte"
+    },
+    {
+      "icon": "factory",
+      "name": "Engineering"
+    }
   ],
   "segmente": {
     "gj": 2025,
     "einheit": "Mio. $",
     "items": [
-      { "name": "Handel und Fertigung", "icon": "box", "umsatz": 7.38, "text": "Vertrieb von Wasseraufbereitung, Laborinstrumenten, Analysegeräten und Messtechnik. 7,38 Mio. $ Umsatz." },
-      { "name": "Engineering", "icon": "factory", "umsatz": 5.88, "text": "Bau von Anlagen für Abwasser und Luftreinhaltung über die Tochter Pact-Yixing. 5,88 Mio. $ Umsatz." }
+      {
+        "name": "Handel und Fertigung",
+        "icon": "box",
+        "umsatz": 7.38,
+        "text": "Vertrieb von Wasseraufbereitung, Laborinstrumenten, Analysegeräten und Messtechnik. 7,38 Mio. $ Umsatz."
+      },
+      {
+        "name": "Engineering",
+        "icon": "factory",
+        "umsatz": 5.88,
+        "text": "Bau von Anlagen für Abwasser und Luftreinhaltung über die Tochter Pact-Yixing. 5,88 Mio. $ Umsatz."
+      }
     ]
   },
   "schaetzfrage": {
@@ -25,23 +44,66 @@
     "text": "5,88 von 13,27 Mio. $ Umsatz kamen 2025 aus dem Bau von Umweltanlagen, der Rest aus dem Handel."
   },
   "staerken": [
-    { "icon": "shield", "titel": "Stabiles Engineering", "kurz": "Umsatz hielt sich bei 5,9 Mio. $.", "text": "Während der Handel schrumpfte, blieb das Engineering 2025 mit 5,88 Mio. $ auf Vorjahresniveau. Die Aufträge wuchsen zweistellig." },
-    { "icon": "wallet", "titel": "Polster in der Kasse", "kurz": "4,28 Mio. $ Bargeld.", "text": "Ende 2025 hatte Euro Tech 4,28 Mio. $ an Barmitteln, bei kaum nennenswerten Finanzierungskosten im Jahr." },
-    { "icon": "drop", "titel": "Ballastwasser für Häfen", "kurz": "Dienst HarborBallast.", "text": "Neben Anlagen auf Schiffen bietet Euro Tech mit HarborBallast eine Reinigung des Ballastwassers direkt im Hafen an." }
+    {
+      "icon": "shield",
+      "titel": "Stabiles Engineering",
+      "kurz": "Umsatz hielt sich bei 5,9 Mio. $.",
+      "text": "Während der Handel schrumpfte, stieg der Umsatz im Engineering 2025 leicht um 47.000 $ auf 5,88 Mio. $."
+    },
+    {
+      "icon": "wallet",
+      "titel": "Polster in der Kasse",
+      "kurz": "4,28 Mio. $ Bargeld.",
+      "text": "Ende 2025 hatte Euro Tech 4,28 Mio. $ an Barmitteln. Laut Jahresbericht reichen Kasse, Mittel aus dem Betrieb und Kreditlinien für den geplanten Bedarf."
+    },
+    {
+      "icon": "drop",
+      "titel": "Ballastwasser im Hafen",
+      "kurz": "Acht Hafenprojekte in China.",
+      "text": "Neben Anlagen auf Schiffen baut die Tochter Pact-Yixing Systeme, die Ballastwasser direkt im Hafen reinigen. Bis zum Jahresbericht 2025 waren acht solche Projekte in China fertig."
+    }
   ],
   "risiken": [
-    { "icon": "globe", "titel": "Zollstreit USA–China", "kurz": "Weniger US-Ware für China.", "text": "Der Umsatz fiel 2025 um 13,8 %, vor allem weil nach US-Zöllen und chinesischen Gegenmaßnahmen weniger US-Produkte nach China gingen." },
-    { "icon": "down", "titel": "Schrumpfender Handel", "kurz": "7,38 statt 9,55 Mio. $.", "text": "Der Handel ist die größere Sparte und verliert seit Jahren an Umsatz: 2023 waren es noch 12,14 Mio. $." },
-    { "icon": "pct", "titel": "Kaum Gewinn", "kurz": "Kosten fressen den Rohertrag.", "text": "Verwaltungskosten von 3,91 Mio. $ lagen 2025 über dem Rohertrag von 3,67 Mio. $. Operativ blieb ein kleiner Verlust." }
+    {
+      "icon": "globe",
+      "titel": "Zollstreit USA–China",
+      "kurz": "Weniger US-Ware für China.",
+      "text": "Der Umsatz fiel 2025 um 13,8 %, vor allem weil nach US-Zöllen und chinesischen Gegenmaßnahmen weniger US-Produkte nach China gingen. Diese Verkäufe halbierten sich laut Jahresbericht etwa."
+    },
+    {
+      "icon": "down",
+      "titel": "Schrumpfender Handel",
+      "kurz": "7,38 statt 9,55 Mio. $.",
+      "text": "Der Handel ist die größere Sparte und verliert seit Jahren an Umsatz: 2023 waren es noch 12,14 Mio. $."
+    },
+    {
+      "icon": "pct",
+      "titel": "Kaum Gewinn",
+      "kurz": "Kosten fressen den Rohertrag.",
+      "text": "Verwaltungskosten von 3,91 Mio. $ lagen 2025 über dem Rohertrag von 3,67 Mio. $. Operativ blieb ein kleiner Verlust."
+    }
   ],
   "quiz": {
     "frage": "Welche Sparte brachte 2025 mehr Umsatz?",
-    "optionen": ["Handel und Fertigung", "Engineering", "Beide gleich viel"],
+    "optionen": [
+      "Handel und Fertigung",
+      "Engineering",
+      "Beide gleich viel"
+    ],
     "richtig": 0,
     "text": "Handel und Fertigung brachten 7,38 Mio. $, das Engineering 5,88 Mio. $."
   },
   "belege": [
-    { "titel": "Euro Tech Holdings: Jahresbericht 2025 (Form 20-F, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1026662/000165495426004167/clwt_20f.htm", "abgerufen": "2026-12-07" },
-    { "titel": "Euro Tech Holdings Company Limited Reports 2025 Year-End Results (Finviz)", "url": "https://finviz.com/news/349723/euro-tech-holdings-company-limited-reports-2025-year-end-results", "abgerufen": "2026-12-07" }
-  ]
+    {
+      "titel": "Euro Tech Holdings: Jahresbericht 2025 (Form 20-F, SEC)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1026662/000165495426004167/clwt_20f.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Euro Tech Holdings: Hauptversammlung 19.11.2026 (Form 6-K, SEC)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1026662/000165495426010104/clwt_6k.htm",
+      "abgerufen": "2026-12-09"
+    }
+  ],
+  "datenstand": "2025-12-31"
 }

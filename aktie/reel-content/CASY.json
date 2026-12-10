@@ -1,22 +1,52 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "CASY",
-  "stand": "2026-12-06",
+  "stand": "2026-12-09",
+  "datenstand": "2026-10-31",
   "hook": "Der Sprit bringt den Umsatz, aber der *Laden* den größeren Ertrag.",
   "satz": "Casey's betreibt rund 2.900 Tankstellenshops in den USA und verkauft dort Kraftstoff, Lebensmittel und frisch zubereitetes Essen.",
   "karte": "Tankstellenshops mit eigener Küche",
   "bausteine": [
-    { "icon": "drop", "name": "Kraftstoff" },
-    { "icon": "basket", "name": "Shop" },
-    { "icon": "food", "name": "Küche" }
+    {
+      "icon": "drop",
+      "name": "Kraftstoff"
+    },
+    {
+      "icon": "basket",
+      "name": "Shop"
+    },
+    {
+      "icon": "food",
+      "name": "Küche"
+    }
   ],
   "geldquellen": {
     "gj": 2026,
     "items": [
-      { "name": "Kraftstoff", "icon": "drop", "anteil": 60, "text": "Benzin und Diesel an der Zapfsäule. Viel Umsatz, aber nur rund 14 % Rohmarge." },
-      { "name": "Lebensmittel und Waren", "icon": "basket", "anteil": 26, "text": "Getränke, Snacks, Tabak und Alltagsartikel im Shop. Rohmarge rund 36 %." },
-      { "name": "Essen und Getränke", "icon": "food", "anteil": 10, "text": "Frisch zubereitete Speisen und Getränke aus dem Automaten. Rohmarge rund 59 %." },
-      { "name": "Sonstiges", "icon": "dots", "anteil": 3, "text": "Übrige Erlöse, die das Unternehmen nicht den drei Hauptgruppen zuordnet." }
+      {
+        "name": "Kraftstoff",
+        "icon": "drop",
+        "anteil": 60,
+        "text": "Benzin und Diesel an der Zapfsäule. Viel Umsatz, aber nur rund 14 % Rohmarge."
+      },
+      {
+        "name": "Lebensmittel und Waren",
+        "icon": "basket",
+        "anteil": 26,
+        "text": "Getränke, Snacks, Tabak und Alltagsartikel im Shop. Rohmarge rund 36 %."
+      },
+      {
+        "name": "Essen und Getränke",
+        "icon": "food",
+        "anteil": 10,
+        "text": "Frisch zubereitete Speisen und Getränke aus dem Automaten. Rohmarge rund 59 %."
+      },
+      {
+        "name": "Sonstiges",
+        "icon": "dots",
+        "anteil": 3,
+        "text": "Übrige Erlöse, die das Unternehmen nicht den drei Hauptgruppen zuordnet."
+      }
     ]
   },
   "schaetzfrage": {
@@ -26,23 +56,75 @@
     "text": "Rund 1,50 von 4,32 Mrd. $ Rohertrag kamen im Geschäftsjahr 2026 aus Kraftstoff, also etwa 35 %."
   },
   "staerken": [
-    { "icon": "food", "titel": "Eigene Küche im Shop", "kurz": "Essen mit hoher Rohmarge.", "text": "Zubereitete Speisen und Getränke bringen rund 59 % Rohmarge und damit deutlich mehr je Dollar Umsatz als Kraftstoff mit rund 14 %." },
-    { "icon": "store", "titel": "Dichtes Filialnetz", "kurz": "2.944 Shops zum Geschäftsjahresende.", "text": "Im Geschäftsjahr 2026 kamen 40 Neubauten und 40 übernommene Standorte hinzu. Viele Filialen in einer Region erleichtern Belieferung und Einkauf." },
-    { "icon": "loop", "titel": "Tanken bringt Kundschaft", "kurz": "Wer tankt, kauft oft auch ein.", "text": "Die Zapfsäule holt regelmäßig Kunden auf das Gelände. Ein Teil davon kauft im Shop Getränke, Snacks oder Essen mit höherer Marge." }
+    {
+      "icon": "food",
+      "titel": "Eigene Küche im Shop",
+      "kurz": "Essen mit hoher Rohmarge.",
+      "text": "Zubereitete Speisen und Getränke brachten von August bis Oktober 2026 59,7 % Rohmarge, Kraftstoff im Geschäftsjahr 2026 nur rund 14 %."
+    },
+    {
+      "icon": "store",
+      "titel": "Dichtes Filialnetz",
+      "kurz": "2.974 Shops Ende Oktober 2026.",
+      "text": "Von Mai bis Oktober 2026 kamen 31 Neubauten und 15 übernommene Standorte hinzu, 16 wurden geschlossen oder abgegeben. Viele Filialen in einer Region erleichtern Belieferung und Einkauf."
+    },
+    {
+      "icon": "loop",
+      "titel": "Tanken bringt Kundschaft",
+      "kurz": "Wer tankt, kauft oft auch ein.",
+      "text": "Die Zapfsäule holt regelmäßig Kunden auf das Gelände. Ein Teil davon kauft im Shop Getränke, Snacks oder Essen mit höherer Marge."
+    }
   ],
   "risiken": [
-    { "icon": "drop", "titel": "Schwankende Kraftstoffmarge", "kurz": "Der Ertrag je Gallone ändert sich.", "text": "Die Marge je Gallone hängt von Großhandelspreisen und Wettbewerb ab. Im Geschäftsjahr 2026 lag sie bei 42,6 Cent, sie kann aber spürbar schwanken." },
-    { "icon": "car", "titel": "Weniger Spritverbrauch", "kurz": "Sparsame Autos und E-Autos.", "text": "Sinkt der Kraftstoffverbrauch auf Dauer, kommen weniger Kunden an die Zapfsäule. Das kann auch die Verkäufe im Shop treffen." },
-    { "icon": "users", "titel": "Viel Wettbewerb", "kurz": "Tankstellen, Supermärkte, Imbisse.", "text": "Casey's konkurriert mit anderen Tankstellenketten, Supermärkten und Schnellrestaurants um dieselben Kunden und um Personal." }
+    {
+      "icon": "drop",
+      "titel": "Schwankende Kraftstoffmarge",
+      "kurz": "Der Ertrag je Gallone ändert sich.",
+      "text": "Die Marge je Gallone hängt von Großhandelspreisen und Wettbewerb ab. Im Geschäftsjahr 2026 lag sie bei 42,6 Cent, im Quartal August bis Oktober 2026 bei 43,5 Cent."
+    },
+    {
+      "icon": "car",
+      "titel": "Weniger Spritverbrauch",
+      "kurz": "Sparsame Autos und E-Autos.",
+      "text": "Von Mai bis Oktober 2026 sank die verkaufte Kraftstoffmenge in vergleichbaren Shops um 0,9 %. Kommen weniger Kunden an die Zapfsäule, kann das auch die Verkäufe im Shop treffen."
+    },
+    {
+      "icon": "users",
+      "titel": "Viel Wettbewerb",
+      "kurz": "Tankstellen, Supermärkte, Imbisse.",
+      "text": "Casey's konkurriert mit anderen Tankstellenketten, Supermärkten und Schnellrestaurants um dieselben Kunden und um Personal."
+    }
   ],
   "quiz": {
     "frage": "Welche Warengruppe hat bei Casey's die höchste Rohmarge?",
-    "optionen": ["Kraftstoff", "Lebensmittel und Waren", "Zubereitetes Essen"],
+    "optionen": [
+      "Kraftstoff",
+      "Lebensmittel und Waren",
+      "Zubereitetes Essen"
+    ],
     "richtig": 2,
     "text": "Zubereitete Speisen und Getränke kamen auf rund 59 % Rohmarge, Kraftstoff auf rund 14 %."
   },
   "belege": [
-    { "titel": "Casey's General Stores: Ergebnisse viertes Quartal und Geschäftsjahr 2026 (Pressemitteilung, Form 8-K)", "url": "https://www.sec.gov/Archives/edgar/data/0000726958/000072695826000033/ex991q42026pressrelease.htm", "abgerufen": "2026-12-06" },
-    { "titel": "Business Wire: Casey's Announces Fourth Quarter and Fiscal Year Results", "url": "https://www.businesswire.com/news/home/20260609792833/en/Caseys-Announces-Fourth-Quarter-and-Fiscal-Year-Results", "abgerufen": "2026-12-06" }
+    {
+      "titel": "Casey's General Stores: Ergebnisse viertes Quartal und Geschäftsjahr 2026 (Pressemitteilung, Form 8-K)",
+      "url": "https://www.sec.gov/Archives/edgar/data/0000726958/000072695826000033/ex991q42026pressrelease.htm",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "Business Wire: Casey's Announces Fourth Quarter and Fiscal Year Results",
+      "url": "https://www.businesswire.com/news/home/20260609792833/en/Caseys-Announces-Fourth-Quarter-and-Fiscal-Year-Results",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "Casey's General Stores: Ergebnisse zweites Quartal Geschäftsjahr 2027 (Pressemitteilung, Form 8-K, 08.12.2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/726958/000072695826000093/q2fy2027earningspressrelea.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Casey's General Stores: Quartalsbericht zum 31.10.2026 (Form 10-Q)",
+      "url": "https://www.sec.gov/Archives/edgar/data/726958/000072695826000094/casy-20261031.htm",
+      "abgerufen": "2026-12-09"
+    }
   ]
 }

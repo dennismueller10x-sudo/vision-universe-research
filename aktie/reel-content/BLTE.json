@@ -1,14 +1,24 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "BLTE",
-  "stand": "2026-12-06",
+  "stand": "2026-12-09",
+  "datenstand": "2026-09-30",
   "hook": "Eine Firma ohne Umsatz, deren *Tablette* gegen Erblindung die FDA gerade prüft.",
   "satz": "Ein Pharma-Entwickler aus San Diego, der eine Tablette gegen erbliche und altersbedingte Netzhautschäden erforscht.",
   "karte": "Netzhaut-Forschung ohne Umsatz",
   "bausteine": [
-    { "icon": "eye", "name": "Netzhaut" },
-    { "icon": "flask", "name": "Studien" },
-    { "icon": "scale", "name": "Zulassung" }
+    {
+      "icon": "eye",
+      "name": "Netzhaut"
+    },
+    {
+      "icon": "flask",
+      "name": "Studien"
+    },
+    {
+      "icon": "scale",
+      "name": "Zulassung"
+    }
   ],
   "schaetzfrage": {
     "frage": "Um wie viel Prozent bremste Tinlarebant in der DRAGON-Studie das Wachstum der Netzhautschäden?",
@@ -17,24 +27,75 @@
     "text": "Die geschädigten Stellen wuchsen mit Tinlarebant 36 % langsamer als mit Placebo. 104 junge Patienten nahmen teil."
   },
   "staerken": [
-    { "icon": "star", "titel": "Erste erfolgreiche Studie", "kurz": "Phase 3 bei Morbus Stargardt.", "text": "Laut Firma war DRAGON die erste erfolgreiche Zulassungsstudie bei Morbus Stargardt Typ 1, einer erblichen Augenkrankheit, die oft im Kindesalter beginnt." },
-    { "icon": "search", "titel": "Bisher keine Therapie", "kurz": "Weltweit nichts zugelassen.", "text": "Für Morbus Stargardt Typ 1 gibt es bisher kein zugelassenes Mittel. In den USA sind laut Firma mehr als 50.000 Menschen betroffen." },
-    { "icon": "health", "titel": "Tablette statt Spritze", "kurz": "Einmal täglich zum Schlucken.", "text": "Tinlarebant ist eine Tablette. Bei der geografischen Atrophie, einer Spätform der Makuladegeneration, gibt es in den USA noch kein zugelassenes Mittel zum Einnehmen." }
+    {
+      "icon": "star",
+      "titel": "Erste erfolgreiche Studie",
+      "kurz": "Phase 3 bei Morbus Stargardt.",
+      "text": "Laut Firma war DRAGON die erste erfolgreiche Zulassungsstudie bei Morbus Stargardt Typ 1, einer erblichen Augenkrankheit, die oft im Kindesalter beginnt."
+    },
+    {
+      "icon": "search",
+      "titel": "Bisher keine Therapie",
+      "kurz": "Weltweit nichts zugelassen.",
+      "text": "Für Morbus Stargardt Typ 1 gibt es bisher kein zugelassenes Mittel. In den USA sind laut Firma mehr als 50.000 Menschen betroffen."
+    },
+    {
+      "icon": "wallet",
+      "titel": "Gut gefüllte Kasse",
+      "kurz": "Rund 774 Mio. $ Ende September 2026.",
+      "text": "Ende September 2026 hatte Belite Bio 271,3 Mio. $ Bargeld und 502,7 Mio. $ in US-Staatsanleihen. Zulassungsanträge liegen auch in Japan, Großbritannien, der Schweiz und Singapur."
+    }
   ],
   "risiken": [
-    { "icon": "cal", "titel": "Zulassung offen", "kurz": "FDA-Entscheid auf Mai 2027 verschoben.", "text": "Die FDA hat die Prüfung des Zulassungsantrags um drei Monate verlängert. Der neue Stichtag ist der 12. Mai 2027. Ein positiver Bescheid ist nicht sicher." },
-    { "icon": "pct", "titel": "Hohe Verluste", "kurz": "2025 rund 77,6 Mio. $ Verlust.", "text": "Belite Bio hat noch nie Umsatz erzielt. Der Nettoverlust stieg von 36,1 Mio. $ (2024) auf 77,6 Mio. $ (2025)." },
-    { "icon": "users", "titel": "Großaktionär mit Einfluss", "kurz": "Lin Bioscience hält viele Aktien.", "text": "Der größte Aktionär Lin Bioscience International kann laut Jahresbericht wichtige Entscheidungen beeinflussen. Interessenkonflikte sind möglich." }
+    {
+      "icon": "cal",
+      "titel": "Zulassung offen",
+      "kurz": "FDA-Entscheid auf Mai 2027 verschoben.",
+      "text": "Die FDA hat die Prüfung des Zulassungsantrags um drei Monate verlängert. Der neue Stichtag ist der 12. Mai 2027. Ein positiver Bescheid ist nicht sicher."
+    },
+    {
+      "icon": "pct",
+      "titel": "Hohe Verluste",
+      "kurz": "85,6 Mio. $ Verlust in neun Monaten.",
+      "text": "Belite Bio hat noch nie Umsatz erzielt. 2025 lag der Nettoverlust bei 77,6 Mio. $, in den ersten neun Monaten 2026 bei 85,6 Mio. $ nach 52,3 Mio. $ im Vorjahreszeitraum."
+    },
+    {
+      "icon": "users",
+      "titel": "Großaktionär mit Einfluss",
+      "kurz": "Lin Bioscience hält viele Aktien.",
+      "text": "Der größte Aktionär Lin Bioscience International kann laut Jahresbericht wichtige Entscheidungen beeinflussen. Interessenkonflikte sind möglich."
+    }
   ],
   "quiz": {
     "frage": "Welches Organ soll Tinlarebant schützen?",
-    "optionen": ["Die Leber", "Die Netzhaut im Auge", "Das Herz"],
+    "optionen": [
+      "Die Leber",
+      "Die Netzhaut im Auge",
+      "Das Herz"
+    ],
     "richtig": 1,
     "text": "Tinlarebant soll verhindern, dass sich giftige Abbauprodukte von Vitamin A in der Netzhaut ansammeln."
   },
   "belege": [
-    { "titel": "Belite Bio: Jahresbericht Form 20-F 2025 (Studien, Verluste, Risiken)", "url": "https://www.sec.gov/Archives/edgar/data/1889109/000110465926037374/blte-20251231x20f.htm", "abgerufen": "2026-12-06" },
-    { "titel": "Belite Bio: Ergebnisse der Phase-3-Studie DRAGON (Pressemitteilung, 01.12.2025)", "url": "https://www.sec.gov/Archives/edgar/data/1889109/000110465925117048/tm2532416d1_ex99-1.htm", "abgerufen": "2026-12-06" },
-    { "titel": "Belite Bio: FDA verlängert Prüfung des Zulassungsantrags (Pressemitteilung, 20.11.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1889109/000110465926130425/tm2630348d1_ex99-1.htm", "abgerufen": "2026-12-06" }
+    {
+      "titel": "Belite Bio: Jahresbericht Form 20-F 2025 (Studien, Verluste, Risiken)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1889109/000110465926037374/blte-20251231x20f.htm",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "Belite Bio: Ergebnisse der Phase-3-Studie DRAGON (Pressemitteilung, 01.12.2025)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1889109/000110465925117048/tm2532416d1_ex99-1.htm",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "Belite Bio: FDA verlängert Prüfung des Zulassungsantrags (Pressemitteilung, 20.11.2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1889109/000110465926130425/tm2630348d1_ex99-1.htm",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "Belite Bio: Ergebnisse drittes Quartal 2026 (Form 6-K, Pressemitteilung 12.11.2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1889109/000110465926125573/tm2629321d1_ex99-1.htm",
+      "abgerufen": "2026-12-09"
+    }
   ]
 }

@@ -1,10 +1,11 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "ASPI",
-  "stand": "2026-12-06",
-  "hook": "Der Isotopen-Spezialist verdient am meisten mit *Straßenbau* in Hongkong.",
-  "satz": "Ein junges Unternehmen, das seltene Isotopen für Medizin und Chips trennt, Uran-Brennstoff für neue Reaktoren plant und in Hongkong baut.",
-  "karte": "Isotopen, Kernbrennstoff und Bau",
+  "stand": "2026-12-09",
+  "datenstand": "2026-09-30",
+  "hook": "Isotope, Kernbrennstoff und *Helium* unter einem Dach.",
+  "satz": "Ein junges Unternehmen, das seltene Isotopen für Medizin und Chips trennt, Uran-Brennstoff für neue Reaktoren plant und über Renergen Helium herstellt.",
+  "karte": "Isotopen, Kernbrennstoff und Helium",
   "bausteine": [
     {
       "icon": "flask",
@@ -15,35 +16,15 @@
       "name": "Kernbrennstoff"
     },
     {
-      "icon": "building",
-      "name": "Bau"
+      "icon": "factory",
+      "name": "Helium"
     }
   ],
-  "segmente": {
-    "gj": 2025,
-    "einheit": "Mio. $",
-    "items": [
-      {
-        "name": "Bauleistungen",
-        "icon": "building",
-        "umsatz": 18.2,
-        "gewinn": 0.4,
-        "text": "Straßen- und Kanalbau in Hongkong (Skyline, seit August 2025). 18,2 Mio. $ Umsatz, 0,4 Mio. $ Sparten-Ergebnis."
-      },
-      {
-        "name": "Spezial-Isotopen",
-        "icon": "flask",
-        "umsatz": 5.7,
-        "gewinn": -40.3,
-        "text": "Isotopen und Radiopharmazie, etwa PET Labs in Südafrika. 5,7 Mio. $ Umsatz, 40,3 Mio. $ operativer Verlust."
-      }
-    ]
-  },
   "schaetzfrage": {
-    "frage": "Wie viel Prozent des Umsatzes 2025 kamen aus dem Bau in Hongkong?",
-    "antwort": 76,
-    "einheit": "%",
-    "text": "18,2 von 23,8 Mio. $ Umsatz stammten 2025 aus der zugekauften Baufirma Skyline in Hongkong."
+    "frage": "Im 3. Quartal 2026: Wie viel operativer Verlust fiel je 1 $ Umsatz an?",
+    "antwort": 8,
+    "einheit": "$",
+    "text": "Der operative Verlust lag bei 40,5 Mio. $, der Umsatz bei 5,1 Mio. $: rund 8 $ Verlust je 1 $ Umsatz."
   },
   "staerken": [
     {
@@ -55,45 +36,45 @@
     {
       "icon": "wallet",
       "titel": "Hohe Barmittel",
-      "kurz": "Rund 333 Mio. $ Ende 2025.",
-      "text": "Ende 2025 verfügte das Unternehmen über rund 333 Mio. $ an Barmitteln und Wertpapieren für den Bau seiner Anlagen."
+      "kurz": "201,7 Mio. $ Ende September 2026.",
+      "text": "Ende September 2026 hatte ASP Isotopes 201,7 Mio. $ an Barmitteln, nach 279,6 Mio. $ Ende 2025. Das Geld ist für den Bau der Anlagen gedacht."
     },
     {
-      "icon": "health",
-      "titel": "Erste Umsätze in Medizin",
-      "kurz": "Radiopharmazie in Südafrika.",
-      "text": "Über PET Labs liefert das Unternehmen bereits Stoffe für die nuklearmedizinische Bildgebung. Die Sparte brachte 2025 5,7 Mio. $ Umsatz."
+      "icon": "factory",
+      "titel": "Helium läuft",
+      "kurz": "Tetra4 produziert stabil.",
+      "text": "Tetra4, eine Tochter von Renergen, meldete am 26. Oktober 2026 stabile Produktion von flüssigem Helium."
     }
   ],
   "risiken": [
     {
       "icon": "pct",
       "titel": "Hohe Verluste",
-      "kurz": "Nettoverlust 159,8 Mio. $.",
-      "text": "2025 lag der operative Verlust bei 59,9 Mio. $, der Verlust vor Minderheiten bei 159,8 Mio. $, vor allem wegen Wertänderungen von Wandelanleihen."
+      "kurz": "40,5 Mio. $ Verlust im Quartal.",
+      "text": "Im 3. Quartal 2026 lag der operative Verlust bei 40,5 Mio. $ bei 5,1 Mio. $ Umsatz; in den ersten neun Monaten bei 99,6 Mio. $."
     },
     {
       "icon": "factory",
       "titel": "Anlagen erst im Bau",
       "kurz": "Uran-Anreicherung ist noch Plan.",
-      "text": "Die Anreicherungsanlage in Pelindaba (Südafrika) muss erst gebaut und genehmigt werden. Verzögerungen und Mehrkosten sind möglich."
+      "text": "Die Anreicherungsanlage in Pelindaba (Südafrika) muss erst gebaut werden. Am 15. Oktober 2026 schloss eine Tochter dafür mit Necsa eine Rahmenvereinbarung."
     },
     {
-      "icon": "globe",
-      "titel": "Länderrisiken",
-      "kurz": "Südafrika und Hongkong.",
-      "text": "Wichtige Teile des Geschäfts liegen in Südafrika und Hongkong. Politik, Genehmigungen und Wechselkurse dort wirken direkt auf das Unternehmen."
+      "icon": "scale",
+      "titel": "Fusion braucht Zustimmung",
+      "kurz": "Noble Africa soll in ENDRA aufgehen.",
+      "text": "Noble Africa soll mit ENDRA zusammengehen; ENDRA reichte dafür am 2. Oktober 2026 eine S-4-Unterlage ein. Die Zustimmung der ENDRA-Aktionäre ist nötig."
     }
   ],
   "quiz": {
-    "frage": "Welche Sparte machte 2025 den größten operativen Verlust?",
+    "frage": "Welches Gas stellt die Renergen-Tochter Tetra4 laut Firma stabil her?",
     "optionen": [
-      "Bauleistungen",
-      "Spezial-Isotopen",
-      "Kernbrennstoff"
+      "Helium",
+      "Wasserstoff",
+      "Neon"
     ],
-    "richtig": 1,
-    "text": "Spezial-Isotopen: 40,3 Mio. $ Minus. Kernbrennstoff (noch ohne Umsatz): 19,9 Mio. $ Minus."
+    "richtig": 0,
+    "text": "Tetra4 meldete am 26. Oktober 2026 stabile Produktion von flüssigem Helium."
   },
   "belege": [
     {
@@ -105,6 +86,26 @@
       "titel": "Yahoo Finance: ASP Isotopes, Telefonkonferenz zum vierten Quartal 2025",
       "url": "https://finance.yahoo.com/markets/stocks/articles/asp-isotopes-q4-earnings-call-143655691.html",
       "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "ASP Isotopes Inc.: Form 10-Q zum dritten Quartal 2026 (SEC)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1921865/000119312526463698/aspi-20260930.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "ASP Isotopes: Helium-Produktion bei Tetra4 (Form 8-K, SEC, 26.10.2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1921865/000119312526431084/aspi-20261026.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "ASP Isotopes: Rahmenvereinbarung mit Necsa (Form 8-K, SEC, 15.10.2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1921865/000119312526422325/aspi-20261015.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "ASP Isotopes: ENDRA-Fusion, S-4 (Form 8-K, SEC, 02.10.2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1921865/000147793226005971/aspi_8k.htm",
+      "abgerufen": "2026-12-09"
     }
   ]
 }

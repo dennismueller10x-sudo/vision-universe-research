@@ -1,43 +1,95 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "ICL",
-  "stand": "2026-12-06",
+  "stand": "2026-12-09",
   "hook": "Dieser Konzern holt seine Rohstoffe aus dem *Toten Meer*.",
   "satz": "Ein israelischer Mineralien-Konzern, der aus dem Toten Meer Kali und Brom gewinnt und daraus Dünger, Lebensmittelzusätze und Industriechemie macht.",
   "karte": "Mineralien aus dem Toten Meer",
   "bausteine": [
-    { "icon": "drop", "name": "Totes Meer" },
-    { "icon": "leaf", "name": "Dünger" },
-    { "icon": "flask", "name": "Spezialchemie" }
+    {
+      "icon": "drop",
+      "name": "Totes Meer"
+    },
+    {
+      "icon": "leaf",
+      "name": "Dünger"
+    },
+    {
+      "icon": "flask",
+      "name": "Spezialchemie"
+    }
   ],
-  "segmente": {
-    "gj": 2025,
-    "einheit": "Mio. $",
-    "items": [
-      { "name": "Industrieprodukte", "icon": "flask", "umsatz": 1254, "gewinn": 220, "text": "Brom und Brom-Verbindungen, etwa für Flammschutz. 1.254 Mio. $ Umsatz, 220 Mio. $ operativer Gewinn." },
-      { "name": "Kali", "icon": "drop", "umsatz": 1714, "gewinn": 298, "text": "Kalidünger aus dem Toten Meer und aus Spanien. 1.714 Mio. $ Umsatz, 298 Mio. $ operativer Gewinn." },
-      { "name": "Phosphat-Lösungen", "icon": "food", "umsatz": 2333, "gewinn": 342, "text": "Phosphat für Dünger und Lebensmittel. 2.333 Mio. $ Umsatz, 342 Mio. $ operativer Gewinn." },
-      { "name": "Pflanzen-Ernährung", "icon": "leaf", "umsatz": 2063, "gewinn": 135, "text": "Spezialdünger für Landwirte weltweit. 2.063 Mio. $ Umsatz, 135 Mio. $ operativer Gewinn." }
-    ]
-  },
   "staerken": [
-    { "icon": "drop", "titel": "Seltene Rohstoffquelle", "kurz": "Brom und Kali aus dem Toten Meer.", "text": "Das Tote Meer enthält eine sehr konzentrierte Salzlösung. ICL gewinnt daraus Brom und Kali durch Verdunstung in der Sonne." },
-    { "icon": "globe", "titel": "Kunden in aller Welt", "kurz": "China, Brasilien, USA vorn.", "text": "Im vierten Quartal 2025 kamen 20 % der Umsätze aus China, 19 % aus Brasilien und 17 % aus den USA." },
-    { "icon": "gear", "titel": "Vier Standbeine", "kurz": "Industrie, Kali, Phosphat, Dünger.", "text": "Alle vier Sparten schrieben 2025 operative Gewinne. Schwankungen bei einem Rohstoff treffen nicht den ganzen Konzern." }
+    {
+      "icon": "drop",
+      "titel": "Seltene Rohstoffquelle",
+      "kurz": "Brom und Kali aus dem Toten Meer.",
+      "text": "Das Tote Meer enthält eine sehr konzentrierte Salzlösung. ICL gewinnt daraus Brom und Kali durch Verdunstung in der Sonne."
+    },
+    {
+      "icon": "globe",
+      "titel": "Kunden in aller Welt",
+      "kurz": "China, Brasilien, USA vorn.",
+      "text": "Im vierten Quartal 2025 kamen 20 % der Umsätze aus China, 19 % aus Brasilien und 17 % aus den USA."
+    },
+    {
+      "icon": "up",
+      "titel": "Mehr Umsatz 2026",
+      "kurz": "Plus 11 % in neun Monaten.",
+      "text": "In den ersten neun Monaten 2026 stieg der Umsatz auf 6.068 Mio. $ nach 5.452 Mio. $. Der Gewinn für die Aktionäre wuchs auf 383 Mio. $ nach 299 Mio. $."
+    }
   ],
   "risiken": [
-    { "icon": "shield", "titel": "Sicherheitslage in Israel", "kurz": "Krieg störte Lieferwege.", "text": "Der Krieg seit Oktober 2023 brachte gestörte Schifffahrtswege, fehlendes Personal durch Reservedienst und höhere Kosten." },
-    { "icon": "scale", "titel": "Abgaben am Toten Meer", "kurz": "Gericht verlangte Wassergebühren.", "text": "Nach einem Urteil des Obersten Gerichts zu Wasserentnahmegebühren bildete ICL 2025 eine Rückstellung von 80 Mio. $." },
-    { "icon": "chart", "titel": "Schwankende Düngerpreise", "kurz": "Kalipreis bestimmt den Gewinn.", "text": "Der Kalipreis lag 2025 im Schnitt bei 316 $ je Tonne, nach 299 $ im Vorjahr. Solche Preisbewegungen schlagen direkt durch." }
+    {
+      "icon": "shield",
+      "titel": "Sicherheitslage in Israel",
+      "kurz": "Krieg störte Lieferwege.",
+      "text": "Der Krieg seit Oktober 2023 brachte gestörte Schifffahrtswege, fehlendes Personal durch Reservedienst und höhere Kosten."
+    },
+    {
+      "icon": "scale",
+      "titel": "Konzession am Toten Meer",
+      "kurz": "Die Lizenz läuft 2030 aus.",
+      "text": "ICL muss die neue Konzession für das Tote Meer ab 2030 erst gewinnen. Im November 2026 einigte sich ICL zudem mit dem Fiskus auf rund 225 Mio. $ Steuern und Abgaben für frühere Jahre."
+    },
+    {
+      "icon": "chart",
+      "titel": "Schwankende Düngerpreise",
+      "kurz": "Kalipreis bestimmt den Gewinn.",
+      "text": "Der Kalipreis lag im dritten Quartal 2026 im Schnitt bei 370 $ je Tonne, nach 353 $ ein Jahr zuvor. Solche Preisbewegungen schlagen direkt auf den Gewinn durch."
+    }
   ],
   "quiz": {
     "frage": "Welche ICL-Sparte hatte 2025 den größten Umsatz?",
-    "optionen": ["Kali", "Phosphat-Lösungen", "Industrieprodukte"],
+    "optionen": [
+      "Kali",
+      "Phosphat-Lösungen",
+      "Industrieprodukte"
+    ],
     "richtig": 1,
     "text": "Phosphat-Lösungen kamen auf 2.333 Mio. $ Umsatz, vor Pflanzen-Ernährung mit 2.063 Mio. $."
   },
   "belege": [
-    { "titel": "ICL Group: Ergebnisse viertes Quartal 2025 (Form 6-K, Sparten- und Länderangaben)", "url": "https://s205.q4cdn.com/697440571/files/doc_financials/2025/q4/ICL-4Q-25-6K-FINAL.pdf", "abgerufen": "2026-12-06" },
-    { "titel": "Business Wire: ICL Reports Fourth Quarter and Full Year 2025 Results", "url": "https://www.businesswire.com/news/home/20260217956054/en/icl-reports-fourth-quarter-and-full-year-2025-results/", "abgerufen": "2026-12-06" }
-  ]
+    {
+      "titel": "ICL Group: Bericht drittes Quartal 2026 mit Zwischenabschluss zum 30.09.2026 (Form 6-K, 10.11.2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/941221/000117891326005126/zk2636351.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "ICL Group: Präsentation drittes Quartal 2026 (Form 6-K, 10.11.2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/941221/000117891326005128/zk2636381.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "ICL Group: Einigung mit der israelischen Steuerbehörde (Form 6-K, 10.11.2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/941221/000117891326005125/zk2636385.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "ICL Group: Ergebnisse viertes Quartal 2025 (Form 6-K, Sparten- und Länderangaben)",
+      "url": "https://s205.q4cdn.com/697440571/files/doc_financials/2025/q4/ICL-4Q-25-6K-FINAL.pdf",
+      "abgerufen": "2026-12-06"
+    }
+  ],
+  "datenstand": "2026-09-30"
 }

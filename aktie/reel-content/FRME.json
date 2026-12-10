@@ -1,14 +1,23 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "FRME",
-  "stand": "2026-12-06",
-  "hook": "Die Bank öffnete *1893* in Muncie, heute hat sie 19 Mrd. $ Bilanzsumme.",
+  "stand": "2026-12-09",
+  "hook": "Die Bank öffnete *1893* in Muncie, heute hat sie 21 Mrd. $ Bilanzsumme.",
   "satz": "First Merchants ist eine Regionalbank aus Muncie, Indiana, mit über 100 Filialen in Indiana, Ohio und Michigan, die vor allem Firmenkredite vergibt.",
   "karte": "Regionalbank aus dem Mittleren Westen",
   "bausteine": [
-    { "icon": "building", "name": "Firmenkredite" },
-    { "icon": "home", "name": "Baukredite" },
-    { "icon": "wallet", "name": "Vermögen" }
+    {
+      "icon": "building",
+      "name": "Firmenkredite"
+    },
+    {
+      "icon": "home",
+      "name": "Baukredite"
+    },
+    {
+      "icon": "wallet",
+      "name": "Vermögen"
+    }
   ],
   "schaetzfrage": {
     "frage": "Wie viel Prozent ihrer Erträge verdiente die Bank 2025 mit Zinsen?",
@@ -17,23 +26,71 @@
     "text": "536,0 Mio. $ Zinsüberschuss und 126,9 Mio. $ übrige Erträge: rund 81 % kamen 2025 aus dem Zinsgeschäft."
   },
   "staerken": [
-    { "icon": "chart", "titel": "Rekordgewinn 2025", "kurz": "224,1 Mio. $ für die Aktionäre.", "text": "Der Gewinn für die Stammaktionäre stieg 2025 von 199,5 auf 224,1 Mio. $, je Aktie von 3,41 auf 3,88 $." },
-    { "icon": "shield", "titel": "Wenige Kreditausfälle", "kurz": "Ausfälle bei 0,14 % der Kredite.", "text": "2025 musste die Bank netto 18,4 Mio. $ an Krediten abschreiben, 0,14 % der durchschnittlichen Kredite. Im Vorjahr waren es 0,39 %." },
-    { "icon": "pin", "titel": "Wachstum durch Zukauf", "kurz": "First Savings seit Februar 2026 dabei.", "text": "Mit First Savings aus Jeffersonville kamen 16 Filialen in Süd-Indiana und rund 1,9 Mrd. $ Kredite hinzu." }
+    {
+      "icon": "chart",
+      "titel": "Rekordgewinn 2025",
+      "kurz": "224,1 Mio. $ für die Aktionäre.",
+      "text": "Der Gewinn für die Stammaktionäre stieg 2025 von 199,5 auf 224,1 Mio. $, je Aktie von 3,41 auf 3,88 $."
+    },
+    {
+      "icon": "pct",
+      "titel": "Steigende Zinsmarge",
+      "kurz": "3,44 % im dritten Quartal 2026.",
+      "text": "Die Zinsmarge stieg im dritten Quartal 2026 auf 3,44 %, nach 3,38 % im Vorquartal. Der Gewinn je Aktie lag bei 1,09 $ nach 0,98 $ ein Jahr zuvor."
+    },
+    {
+      "icon": "pin",
+      "titel": "Wachstum durch Zukauf",
+      "kurz": "First Savings seit Februar 2026 dabei.",
+      "text": "Mit First Savings aus Jeffersonville kamen 16 Filialen in Süd-Indiana und rund 1,9 Mrd. $ Kredite hinzu."
+    }
   ],
   "risiken": [
-    { "icon": "building", "titel": "Gewerbeimmobilien", "kurz": "Rund ein Viertel der Kredite.", "text": "Ende 2025 entfielen 26 % der Kredite auf Gewerbeimmobilien. Fallen deren Werte oder Mieten, steigen die Ausfälle." },
-    { "icon": "pct", "titel": "Abhängig von Zinsen", "kurz": "Rund 81 % der Erträge aus Zinsen.", "text": "Der Zinsüberschuss ist die wichtigste Einnahme. Ändern sich die Leitzinsen, kann die Spanne zwischen Kredit- und Einlagezinsen schrumpfen." },
-    { "icon": "loop", "titel": "Zusammenführung", "kurz": "Neue Bank muss integriert werden.", "text": "Nach der Übernahme von First Savings müssen Systeme, Filialen und Kunden zusammengeführt werden. Das bindet Kräfte und verursacht Kosten." }
+    {
+      "icon": "building",
+      "titel": "Gewerbeimmobilien",
+      "kurz": "Rund ein Viertel der Kredite.",
+      "text": "Ende 2025 entfielen 26 % der Kredite auf Gewerbeimmobilien. Fallen deren Werte oder Mieten, steigen die Ausfälle."
+    },
+    {
+      "icon": "down",
+      "titel": "Mehr Kreditausfälle",
+      "kurz": "29,4 Mio. $ abgeschrieben im 3. Quartal.",
+      "text": "In den ersten neun Monaten 2026 schrieb die Bank netto 43,6 Mio. $ an Krediten ab, davon 29,4 Mio. $ im dritten Quartal. 2025 waren es im ganzen Jahr 18,4 Mio. $."
+    },
+    {
+      "icon": "loop",
+      "titel": "Integration und Führungswechsel",
+      "kurz": "Neue Bank, neuer Chef ab 2027.",
+      "text": "First Savings muss integriert werden, die Übernahme kostete in neun Monaten 2026 bereits 21,7 Mio. $. Am 1. Januar 2027 folgt Michael Stewart auf Vorstandschef Mark Hardwick."
+    }
   ],
   "quiz": {
     "frage": "Welche Kreditart war bei First Merchants Ende 2025 die größte?",
-    "optionen": ["Wohnungsbaukredite", "Firmenkredite", "Privatkredite"],
+    "optionen": [
+      "Wohnungsbaukredite",
+      "Firmenkredite",
+      "Privatkredite"
+    ],
     "richtig": 1,
     "text": "Firmenkredite für Betrieb und Ausrüstung machten 32,4 % aus, Wohnungsbau 17,5 %, Privatkredite 1,1 %."
   },
   "belege": [
-    { "titel": "First Merchants Corporation: Jahresbericht Form 10-K 2025 (Kredite, Risiken, Übernahme First Savings)", "url": "https://www.sec.gov/Archives/edgar/data/712534/000071253426000022/frme-20251231.htm", "abgerufen": "2026-12-06" },
-    { "titel": "First Merchants Corporation Announces Fourth Quarter 2025 Earnings Per Share (SEC Form 8-K)", "url": "https://www.sec.gov/Archives/edgar/data/712534/000071253426000011/a4q25earningsreleaseex991.htm", "abgerufen": "2026-12-06" }
-  ]
+    {
+      "titel": "First Merchants Corporation: Ergebnisse drittes Quartal 2026 (Form 8-K, Anlage 99.1)",
+      "url": "https://www.sec.gov/Archives/edgar/data/712534/000071253426000073/a3q26earningsreleaseex991.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "First Merchants Corporation: Wechsel an der Spitze zum 01.01.2027 (Form 8-K, 01.10.2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/712534/000071253426000067/frme-20261001.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "First Merchants Corporation: Jahresbericht Form 10-K 2025 (Kredite, Risiken, Übernahme First Savings)",
+      "url": "https://www.sec.gov/Archives/edgar/data/712534/000071253426000022/frme-20251231.htm",
+      "abgerufen": "2026-12-09"
+    }
+  ],
+  "datenstand": "2026-09-30"
 }

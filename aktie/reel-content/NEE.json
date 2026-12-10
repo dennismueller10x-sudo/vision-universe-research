@@ -1,9 +1,10 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "NEE",
-  "stand": "2026-12-06",
+  "stand": "2026-12-09",
+  "datenstand": "2026-09-30",
   "hook": "Ein Stromversorger aus Florida baut *Windparks* im ganzen Land.",
-  "satz": "NextEra besteht aus dem regulierten Stromversorger FPL in Florida und einem der größten Betreiber von Wind-, Solar- und Speicheranlagen der USA.",
+  "satz": "Der Florida-Versorger FPL plus einer der größten Betreiber von Wind-, Solar- und Speicheranlagen der USA. Ein Zusammenschluss mit Dominion Energy ist vereinbart.",
   "karte": "Florida-Strom plus Ökostrom-Bauer",
   "bausteine": [
     { "icon": "bolt", "name": "Stromnetz" },
@@ -18,20 +19,15 @@
       { "name": "Sonstiges", "icon": "dots", "anteil": 1, "text": "Konzernzentrale und übrige Aktivitäten. 0,4 Mrd. $ Umsatz." }
     ]
   },
-  "schaetzfrage": {
-    "frage": "FPL bringt 67 % vom Umsatz. Wie viel vom Konzerngewinn?",
-    "antwort": 73,
-    "einheit": "%",
-    "text": "5,0 von 6,8 Mrd. $ Konzerngewinn kamen 2025 vom Florida-Versorger FPL."
-  },
+  "schaetzfrage": { "frage": "FPL bringt 67 % vom Umsatz. Wie viel vom Konzerngewinn?", "antwort": 73, "einheit": "%", "text": "5,0 von 6,8 Mrd. $ Konzerngewinn kamen 2025 vom Florida-Versorger FPL." },
   "staerken": [
-    { "icon": "home", "titel": "Reguliertes Kerngeschäft", "kurz": "Feste Kundschaft in Florida.", "text": "FPL versorgt rund 12 Millionen Menschen und investierte 2025 etwa 8,9 Mrd. $. Die Preise genehmigt eine Behörde, das macht Einnahmen planbar." },
-    { "icon": "leaf", "titel": "Großer Auftragsbestand", "kurz": "Rund 30 Gigawatt in Planung.", "text": "Die Ökostrom-Sparte hat laut Unternehmen einen Bestand von rund 30 Gigawatt an vertraglich zugesagten Projekten." },
+    { "icon": "home", "titel": "Reguliertes Kerngeschäft", "kurz": "Feste Kundschaft in Florida.", "text": "FPL versorgt rund 12 Millionen Menschen und verdiente in den ersten neun Monaten 2026 rund 4,5 Mrd. $. Die Preise genehmigt eine Behörde, das macht Einnahmen planbar." },
+    { "icon": "leaf", "titel": "Großer Auftragsbestand", "kurz": "Rund 36,7 Gigawatt in der Pipeline.", "text": "Die Ökostrom-Sparte meldete Ende September 2026 rund 36,7 Gigawatt an vertraglich zugesagten Wind-, Solar- und Speicherprojekten, 3,7 Gigawatt davon neu im dritten Quartal." },
     { "icon": "up", "titel": "Zuzug nach Florida", "kurz": "Mehr als 90.000 neue Anschlüsse.", "text": "FPL gewann 2025 nach Unternehmensangaben mehr als 90.000 neue Kundenanschlüsse hinzu." }
   ],
   "risiken": [
+    { "icon": "scale", "titel": "Zusammenschluss mit Dominion", "kurz": "Genehmigungen stehen noch aus.", "text": "Vereinbart am 15.05.2026, von den Aktionären am 03.09.2026 gebilligt. Aufsichtsbehörden in mehreren Bundesstaaten und in Washington müssen noch zustimmen; Abschluss erwartet 2. Hälfte 2027." },
     { "icon": "pct", "titel": "Zinsen", "kurz": "Kraftwerke werden auf Kredit gebaut.", "text": "Netze, Wind- und Solarparks kosten viele Milliarden und werden zu einem großen Teil mit Schulden bezahlt. Steigende Zinsen verteuern das." },
-    { "icon": "scale", "titel": "Politik und Förderung", "kurz": "Regeln für Ökostrom ändern sich.", "text": "Steuervorteile, Zölle auf Solarmodule und Genehmigungen bestimmen, wie rentabel neue Projekte sind. Sie hängen an der Politik in Washington." },
     { "icon": "drop", "titel": "Hurrikane", "kurz": "Florida liegt in der Sturmzone.", "text": "Schwere Stürme können Leitungen und Anlagen beschädigen. Reparaturen kosten viel und müssen erst von der Aufsicht anerkannt werden." }
   ],
   "quiz": {
@@ -41,8 +37,11 @@
     "text": "FPL verdiente 2025 rund 5,0 Mrd. $, die Ökostrom-Sparte Energy Resources rund 3,0 Mrd. $."
   },
   "belege": [
+    { "titel": "NextEra Energy: Form 10-K 2025", "url": "https://www.sec.gov/Archives/edgar/data/753308/000075330826000015/nee-20251231.htm", "abgerufen": "2026-12-09" },
     { "titel": "NextEra Energy: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Form 8-K, Sparten)", "url": "https://last10k.com/sec-filings/37634/0000753308-26-000007.htm", "abgerufen": "2026-12-06" },
     { "titel": "NextEra Energy: Mitteilung zu den Ergebnissen 2025 (27.01.2026)", "url": "https://www.investor.nexteraenergy.com/news-and-events/news-releases/2026/01-27-2026-123433702", "abgerufen": "2026-12-06" },
-    { "titel": "NextEra Energy (NEE) Q4 2025 Earnings Transcript", "url": "https://www.fool.com/earnings/call-transcripts/2026/01/27/nextera-energy-nee-q4-2025-earnings-transcript/", "abgerufen": "2026-12-06" }
+    { "titel": "NextEra Energy: Ergebnisse drittes Quartal 2026 (Form 8-K, Exhibit 99, 21.10.2026)", "url": "https://last10k.com/sec-filings/nee/0000753308-26-000077.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Utility Dive: NextEra-Dominion merger would create world's largest regulated electric utility", "url": "https://www.utilitydive.com/news/nextera-dominion-merger-would-create-worlds-largest-regulated-electric-ut/820457/", "abgerufen": "2026-12-09" },
+    { "titel": "Power Technology: Aktionäre von NextEra und Dominion stimmen dem Zusammenschluss zu", "url": "https://www.power-technology.com/news/nextera-dominion-merger-shareholder-approval/", "abgerufen": "2026-12-09" }
   ]
 }

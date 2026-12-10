@@ -1,47 +1,124 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "SBRA",
-  "stand": "2026-12-06",
+  "stand": "2026-12-09",
+  "datenstand": "2026-09-30",
   "hook": "Ein Vermieter, dessen Mieter vor allem *Pflegeheime* sind.",
   "satz": "Eine Immobilienfirma (REIT), die Pflegeheime, Seniorenresidenzen und Fachkliniken in den USA und Kanada besitzt und an Betreiber vermietet.",
   "karte": "Vermieter von Pflegeimmobilien",
   "bausteine": [
-    { "icon": "building", "name": "Pflegeheime" },
-    { "icon": "home", "name": "Seniorenheime" },
-    { "icon": "key", "name": "Mieten" }
+    {
+      "icon": "building",
+      "name": "Pflegeheime"
+    },
+    {
+      "icon": "home",
+      "name": "Seniorenheime"
+    },
+    {
+      "icon": "key",
+      "name": "Mieten"
+    }
   ],
   "geldquellen": {
     "gj": 2025,
     "items": [
-      { "name": "Mieten", "icon": "key", "anteil": 48, "text": "Feste Mieten von Betreibern, die Wartung, Steuern und Versicherung selbst tragen." },
-      { "name": "Bewohnergebühren", "icon": "home", "anteil": 46, "text": "Seniorenresidenzen, die Verwalter für Sabra führen. Die Gebühren der Bewohner gehen an Sabra." },
-      { "name": "Zinsen und Sonstiges", "icon": "bank", "anteil": 6, "text": "Zinsen aus Krediten und Beteiligungen an Betreibern und Projekten." }
+      {
+        "name": "Mieten",
+        "icon": "key",
+        "anteil": 48,
+        "text": "Feste Mieten von Betreibern, die Wartung, Steuern und Versicherung selbst tragen."
+      },
+      {
+        "name": "Bewohnergebühren",
+        "icon": "home",
+        "anteil": 46,
+        "text": "Seniorenresidenzen, die Verwalter für Sabra führen. Die Gebühren der Bewohner gehen an Sabra."
+      },
+      {
+        "name": "Zinsen und Sonstiges",
+        "icon": "bank",
+        "anteil": 6,
+        "text": "Zinsen aus Krediten und Beteiligungen an Betreibern und Projekten."
+      }
     ]
   },
   "schaetzfrage": {
-    "frage": "Wie viel Prozent der 360 Sabra-Immobilien sind Pflegeheime?",
-    "antwort": 58,
+    "frage": "Wie viel Prozent der 364 Sabra-Immobilien sind Pflegeheime?",
+    "antwort": 57,
     "einheit": "%",
-    "text": "210 von 360 Immobilien sind Pflegeeinrichtungen (Skilled Nursing), das sind gut 58 %."
+    "text": "207 von 364 Immobilien waren Ende September 2026 Pflegeeinrichtungen (Skilled Nursing), knapp 57 %."
   },
   "staerken": [
-    { "icon": "users", "titel": "Kein dominanter Mieter", "kurz": "Kein Mieter mit 10 % vom Umsatz.", "text": "2025 brachte keine Mieterbeziehung 10 % oder mehr der Einnahmen. Sabra arbeitet mit 61 Betreibern und Partnern zusammen." },
-    { "icon": "pin", "titel": "Breit verteilt", "kurz": "Kein Staat mit mehr als 16 % der Betten.", "text": "Die 360 Immobilien liegen in vielen US-Bundesstaaten und in Kanada. Kein Staat oder keine Provinz stellt mehr als 16 % der Betten." },
-    { "icon": "lock", "titel": "Triple-Net-Verträge", "kurz": "Restlaufzeiten bis zu 18 Jahre.", "text": "273 Häuser sind per Triple-Net vermietet: Die Mieter tragen Instandhaltung, Versicherung und Steuern selbst." }
+    {
+      "icon": "users",
+      "titel": "Kein dominanter Mieter",
+      "kurz": "Kein Mieter mit 10 % vom Umsatz.",
+      "text": "2025 brachte keine Mieterbeziehung 10 % oder mehr der Einnahmen. Sabra arbeitet mit 61 Betreibern und Partnern zusammen."
+    },
+    {
+      "icon": "up",
+      "titel": "Wachstum durch Zukäufe",
+      "kurz": "747,2 Mio. $ investiert bis September.",
+      "text": "Der Umsatz stieg in den neun Monaten bis September 2026 auf 707,2 Mio. $ (Vorjahr 562,7 Mio. $). Im dritten Quartal kamen sieben Seniorenresidenzen für 222,8 Mio. $ dazu."
+    },
+    {
+      "icon": "lock",
+      "titel": "Triple-Net-Verträge",
+      "kurz": "Mieter tragen die Nebenkosten.",
+      "text": "Bei den vermieteten Häusern tragen die Mieter Instandhaltung, Versicherung und Steuern selbst. Im Oktober 2026 gingen 26 Avamere-Häuser an neue Mieter, zu höherer Miete."
+    }
   ],
   "risiken": [
-    { "icon": "bank", "titel": "Staatliche Kassen", "kurz": "Mieter leben von Medicare und Medicaid.", "text": "Viele Pflegeheime der Mieter rechnen mit Medicare und Medicaid ab. Kürzungen dort schwächen die Fähigkeit, die Miete zu zahlen." },
-    { "icon": "home", "titel": "Direktes Betreiberrisiko", "kurz": "87 Residenzen auf eigene Rechnung.", "text": "Bei verwalteten Seniorenresidenzen trägt Sabra Belegung, Preise und Kosten selbst. Leere Zimmer oder steigende Löhne treffen direkt." },
-    { "icon": "users", "titel": "Personalmangel", "kurz": "Pflegekräfte sind knapp.", "text": "Mieter und Verwalter haben Mühe, Fachkräfte zu finden und zu halten. Das treibt Kosten und kann die Belegung begrenzen." }
+    {
+      "icon": "bank",
+      "titel": "Staatliche Kassen",
+      "kurz": "Mieter leben von Medicare und Medicaid.",
+      "text": "Viele Pflegeheime der Mieter rechnen mit Medicare und Medicaid ab. Kürzungen dort schwächen die Fähigkeit, die Miete zu zahlen."
+    },
+    {
+      "icon": "home",
+      "titel": "Direktes Betreiberrisiko",
+      "kurz": "101 Residenzen auf eigene Rechnung.",
+      "text": "Bei verwalteten Seniorenresidenzen trägt Sabra Belegung, Preise und Kosten selbst. Ende September 2026 waren es 101 Häuser. Leere Zimmer oder steigende Löhne treffen direkt."
+    },
+    {
+      "icon": "users",
+      "titel": "Personalmangel",
+      "kurz": "Pflegekräfte sind knapp.",
+      "text": "Mieter und Verwalter haben Mühe, Fachkräfte zu finden und zu halten. Das treibt Kosten und kann die Belegung begrenzen."
+    }
   ],
   "quiz": {
     "frage": "In welchem Bundesstaat steckt das meiste Sabra-Kapital?",
-    "optionen": ["Kalifornien", "Texas", "Florida"],
+    "optionen": [
+      "Kalifornien",
+      "Texas",
+      "Florida"
+    ],
     "richtig": 1,
-    "text": "Texas: 56 Immobilien und 12,9 % des investierten Kapitals. Kalifornien folgt mit 11,8 %."
+    "text": "Texas: Ende 2025 56 Immobilien und 12,9 % des investierten Kapitals. Kalifornien folgte mit 11,8 %."
   },
   "belege": [
-    { "titel": "Sabra Health Care REIT: Jahresbericht 2025 (Form 10-K, Portfolio, Erlöse, Risiken)", "url": "https://www.sec.gov/Archives/edgar/data/1492298/000149229826000008/sbra-20251231.htm", "abgerufen": "2026-12-06" },
-    { "titel": "Sabra Health Care REIT: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung, Exhibit 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/1492298/000149229826000007/sbraex9912025q4.htm", "abgerufen": "2026-12-06" }
+    {
+      "titel": "Sabra Health Care REIT: Jahresbericht 2025 (Form 10-K, Portfolio, Erlöse, Risiken)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1492298/000149229826000008/sbra-20251231.htm",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "Sabra Health Care REIT: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung, Exhibit 99.1)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1492298/000149229826000007/sbraex9912025q4.htm",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "Sabra: Ergebnisse drittes Quartal 2026 (Pressemitteilung, Portfolio, Zukäufe, Avamere)",
+      "url": "https://finviz.com/news/413552/sabra-reports-third-quarter-2026-results-updates-2026-guidance",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "SEC: Sabra Health Care REIT, Meldungen (10-Q)",
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001492298&type=10-Q",
+      "abgerufen": "2026-12-09"
+    }
   ]
 }

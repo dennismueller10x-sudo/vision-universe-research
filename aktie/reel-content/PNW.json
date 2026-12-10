@@ -1,22 +1,52 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "PNW",
-  "stand": "2026-12-06",
+  "stand": "2026-12-09",
+  "datenstand": "2026-09-30",
   "hook": "Mitten in der Wüste betreibt dieser Versorger ein riesiges *Atomkraftwerk*.",
   "satz": "Die Muttergesellschaft von Arizona Public Service, dem größten Stromversorger Arizonas mit rund 1,4 Millionen Kunden in 11 von 15 Countys.",
   "karte": "Strom für Arizona",
   "bausteine": [
-    { "icon": "bolt", "name": "Stromnetz" },
-    { "icon": "factory", "name": "Kraftwerke" },
-    { "icon": "users", "name": "Endkunden" }
+    {
+      "icon": "bolt",
+      "name": "Stromnetz"
+    },
+    {
+      "icon": "factory",
+      "name": "Kraftwerke"
+    },
+    {
+      "icon": "users",
+      "name": "Endkunden"
+    }
   ],
   "geldquellen": {
     "gj": 2025,
     "items": [
-      { "name": "Privathaushalte", "icon": "home", "anteil": 48, "text": "Strom für Wohnungen und Häuser, im heißen Sommer vor allem für Klimaanlagen. 2.541 Mio. $ Umsatz." },
-      { "name": "Unternehmen", "icon": "building", "anteil": 48, "text": "Gewerbe, Industrie und andere Großverbraucher. 2.543 Mio. $ Umsatz, mehr als im Vorjahr." },
-      { "name": "Netz und Sonstiges", "icon": "bolt", "anteil": 3, "text": "Andere Unternehmen zahlen für die Nutzung der Leitungen. Zusammen 147 Mio. $ Umsatz." },
-      { "name": "Großhandel", "icon": "chart", "anteil": 2, "text": "Stromverkauf an andere Versorger und den Markt. 109 Mio. $ Umsatz." }
+      {
+        "name": "Privathaushalte",
+        "icon": "home",
+        "anteil": 48,
+        "text": "Strom für Wohnungen und Häuser, im heißen Sommer vor allem für Klimaanlagen. 2.541 Mio. $ Umsatz."
+      },
+      {
+        "name": "Unternehmen",
+        "icon": "building",
+        "anteil": 48,
+        "text": "Gewerbe, Industrie und andere Großverbraucher. 2.543 Mio. $ Umsatz, mehr als im Vorjahr."
+      },
+      {
+        "name": "Netz und Sonstiges",
+        "icon": "bolt",
+        "anteil": 3,
+        "text": "Andere Unternehmen zahlen für die Nutzung der Leitungen. Zusammen 147 Mio. $ Umsatz."
+      },
+      {
+        "name": "Großhandel",
+        "icon": "chart",
+        "anteil": 2,
+        "text": "Stromverkauf an andere Versorger und den Markt. 109 Mio. $ Umsatz."
+      }
     ]
   },
   "schaetzfrage": {
@@ -26,24 +56,80 @@
     "text": "APS betreibt die drei Blöcke und hält 29,1 %, den größten Anteil aller Miteigentümer. Das sind 1.146 Megawatt."
   },
   "staerken": [
-    { "icon": "lock", "titel": "Reguliertes Gebietsmonopol", "kurz": "95 % Umsatz mit Endkunden.", "text": "Fast alle Erlöse stammen von der Tochter APS. 2025 kamen 95 % des Umsatzes aus der Stromlieferung an Endkunden. Die Tarife genehmigt die Aufsicht in Arizona." },
-    { "icon": "up", "titel": "Wachsende Region", "kurz": "2,4 % mehr Kunden im Jahr 2025.", "text": "Die Zahl der Kunden stieg 2025 um 2,4 %, im Schnitt der letzten drei Jahre um 2,2 % pro Jahr. Dazu kommen Anfragen von Rechenzentren und großen Fabriken." },
-    { "icon": "shield", "titel": "Kernkraftwerk Palo Verde", "kurz": "Größtes im Westen der USA.", "text": "APS betreibt Palo Verde, das größte Kernkraftwerk im Westen der USA. Es steht für rund 18 % der eigenen und gepachteten Kraftwerksleistung von APS." }
+    {
+      "icon": "lock",
+      "titel": "Reguliertes Gebietsmonopol",
+      "kurz": "95 % Umsatz mit Endkunden.",
+      "text": "Fast alle Erlöse stammen von der Tochter APS. 2025 kamen 95 % des Umsatzes aus der Stromlieferung an Endkunden. Die Tarife genehmigt die Aufsicht in Arizona."
+    },
+    {
+      "icon": "up",
+      "titel": "Wachsende Region",
+      "kurz": "Absatz plus 9,5 % im dritten Quartal.",
+      "text": "Im dritten Quartal 2026 stieg die Kundenzahl um 1,8 %, der wetterbereinigte Stromabsatz um 9,5 %. Dazu kommen Anfragen von Rechenzentren und großen Fabriken."
+    },
+    {
+      "icon": "shield",
+      "titel": "Kernkraftwerk Palo Verde",
+      "kurz": "Größtes im Westen der USA.",
+      "text": "APS betreibt Palo Verde, das größte Kernkraftwerk im Westen der USA. Es steht für rund 18 % der eigenen und gepachteten Kraftwerksleistung von APS."
+    }
   ],
   "risiken": [
-    { "icon": "pin", "titel": "Ein Bundesstaat, eine Aufsicht", "kurz": "Alles hängt an Arizona.", "text": "Praktisch der gesamte Umsatz und Gewinn stammen aus Arizona. Entscheidet die dortige Aufsicht ungünstig über Tarife oder Kosten, gibt es kein zweites Geschäft als Ausgleich." },
-    { "icon": "bolt", "titel": "Extreme Sommerhitze", "kurz": "Rekordlast am 7. August 2025.", "text": "Die Spitzenlast stieg 2025 auf 8.648 Megawatt nach 8.210 Megawatt im Vorjahr. Das Netz muss für wenige sehr heiße Stunden ausgelegt sein, das verlangt hohe Investitionen." },
-    { "icon": "building", "titel": "Großkunden schwer planbar", "kurz": "Rechenzentren und Chipfabriken.", "text": "Laut Jahresbericht können Rechenzentren und Fabriken langsamer hochfahren oder woanders bauen. Umgekehrt kann APS die verlangte Leistung womöglich nicht rechtzeitig bereitstellen." }
+    {
+      "icon": "pin",
+      "titel": "Ein Bundesstaat, eine Aufsicht",
+      "kurz": "Tarifentscheid steht noch aus.",
+      "text": "Fast der ganze Umsatz stammt aus Arizona. Über den Tarifantrag von APS aus 2025 hatte die Aufsicht Anfang Dezember 2026 noch nicht entschieden."
+    },
+    {
+      "icon": "bolt",
+      "titel": "Extreme Sommerhitze",
+      "kurz": "Rekordlast am 2. August 2026.",
+      "text": "Die Spitzenlast stieg 2026 auf 9.166 Megawatt nach 8.648 Megawatt im Vorjahr. Das Netz muss für wenige sehr heiße Stunden ausgelegt sein, das verlangt hohe Investitionen."
+    },
+    {
+      "icon": "building",
+      "titel": "Großkunden schwer planbar",
+      "kurz": "Rechenzentren und Chipfabriken.",
+      "text": "Laut Jahresbericht können Rechenzentren und Fabriken langsamer hochfahren oder woanders bauen. Umgekehrt kann APS die verlangte Leistung womöglich nicht rechtzeitig bereitstellen."
+    }
   ],
   "quiz": {
     "frage": "Wann ist die Stromnachfrage bei APS am höchsten?",
-    "optionen": ["Im Winter", "Im Frühjahr", "Im Sommer"],
+    "optionen": [
+      "Im Winter",
+      "Im Frühjahr",
+      "Im Sommer"
+    ],
     "richtig": 2,
-    "text": "In Arizona erreicht der Verbrauch in den heißen Sommermonaten seinen Höchststand, 2025 am 7. August."
+    "text": "In Arizona erreicht der Verbrauch in den heißen Sommermonaten seinen Höchststand, 2026 am 2. August mit 9.166 Megawatt."
   },
   "belege": [
-    { "titel": "Pinnacle West Capital: Form 10-K für das Geschäftsjahr 2025 (Umsatzquellen, Palo Verde, Spitzenlast, Risiken)", "url": "https://www.sec.gov/Archives/edgar/data/764622/000076462226000011/pnw-20251231.htm", "abgerufen": "2026-12-06" },
-    { "titel": "Pinnacle West Reports 2025 Full-Year and Fourth-Quarter Results (Pressemitteilung, 25.02.2026)", "url": "https://s22.q4cdn.com/464697698/files/doc_financials/2025/q4/PR-4Q-2025-Earnings-Final-02-25-26.pdf", "abgerufen": "2026-12-06" },
-    { "titel": "Pinnacle West: Geschäftsbericht 2025", "url": "https://s22.q4cdn.com/464697698/files/doc_financials/2025/ar/PNW_2025_Annual_Report_.pdf", "abgerufen": "2026-12-06" }
+    {
+      "titel": "Pinnacle West Reports 2026 Third-Quarter Financial Results (Pressemitteilung, 03.11.2026)",
+      "url": "https://finviz.com/news/414281/pinnacle-west-reports-2026-third-quarter-financial-results",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "APS: Anhörung im Tarifverfahren beendet (10.07.2026)",
+      "url": "https://www.aps.com/en/About/Our-Company/Newsroom/Articles/APS-Rate-Case-Hearing-Concludes-Process-Moves-to-Next-Phase",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Arizona Corporation Commission: Wie es im APS-Tarifverfahren weitergeht",
+      "url": "https://azcc.gov/news/home/2026/07/10/what-s-next-in-the-aps-rate-case",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Pinnacle West Capital: Form 10-K für das Geschäftsjahr 2025 (Umsatzquellen, Palo Verde, Spitzenlast, Risiken)",
+      "url": "https://www.sec.gov/Archives/edgar/data/764622/000076462226000011/pnw-20251231.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Pinnacle West Reports 2025 Full-Year and Fourth-Quarter Results (Pressemitteilung, 25.02.2026)",
+      "url": "https://s22.q4cdn.com/464697698/files/doc_financials/2025/q4/PR-4Q-2025-Earnings-Final-02-25-26.pdf",
+      "abgerufen": "2026-12-09"
+    }
   ]
 }

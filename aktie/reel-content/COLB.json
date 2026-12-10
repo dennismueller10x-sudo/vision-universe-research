@@ -1,40 +1,96 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "COLB",
-  "stand": "2026-12-06",
+  "stand": "2026-12-09",
   "hook": "Eine Regionalbank aus *Tacoma*, die durch Übernahmen bis Kalifornien reicht.",
   "satz": "Regionalbank im Westen der USA, die Kredite an Firmen und Private vergibt und Einlagen verwaltet; Sitz in Tacoma, Washington.",
   "karte": "Regionalbank im US-Westen",
   "bausteine": [
-    { "icon": "bank", "name": "Kredite" },
-    { "icon": "wallet", "name": "Einlagen" },
-    { "icon": "users", "name": "Firmenkunden" }
+    {
+      "icon": "bank",
+      "name": "Kredite"
+    },
+    {
+      "icon": "wallet",
+      "name": "Einlagen"
+    },
+    {
+      "icon": "users",
+      "name": "Firmenkunden"
+    }
   ],
   "schaetzfrage": {
-    "frage": "Wie viel Prozent betrug die Nettozinsmarge im vierten Quartal 2025?",
-    "antwort": 4.06,
+    "frage": "Wie viel Prozent betrug die Nettozinsmarge im dritten Quartal 2026?",
+    "antwort": 4.11,
     "einheit": "%",
-    "text": "Die Nettozinsmarge lag im vierten Quartal 2025 bei 4,06 %, auch dank eines Einmaleffekts aus der Übernahme."
+    "text": "Die Nettozinsmarge lag im dritten Quartal 2026 bei 4,11 %, 0,18 Prozentpunkte mehr als im Quartal davor."
   },
   "staerken": [
-    { "icon": "up", "titel": "Größer durch Zukauf", "kurz": "Pacific Premier seit August 2025.", "text": "Am 31. August 2025 übernahm Columbia die Pacific Premier Bancorp und baute damit das Geschäft in Kalifornien aus." },
-    { "icon": "pct", "titel": "Solide Zinsmarge", "kurz": "4,06 % im 4. Quartal 2025.", "text": "Der Zinsüberschuss stieg im vierten Quartal 2025 auf 627 Mio. $, die Nettozinsmarge auf 4,06 %." },
-    { "icon": "dollar", "titel": "Profitabel", "kurz": "550 Mio. $ Gewinn 2025.", "text": "Der Nettogewinn nach US-Rechnungslegung stieg 2025 um 3 % auf rund 550 Mio. $." }
+    {
+      "icon": "up",
+      "titel": "Größer durch Zukauf",
+      "kurz": "Pacific Premier seit August 2025.",
+      "text": "Am 31. August 2025 übernahm Columbia die Pacific Premier Bancorp und baute damit das Geschäft in Kalifornien aus."
+    },
+    {
+      "icon": "pct",
+      "titel": "Solide Zinsmarge",
+      "kurz": "4,11 % im 3. Quartal 2026.",
+      "text": "Der Zinsüberschuss stieg im dritten Quartal 2026 um 26 Mio. $ auf 615 Mio. $, die Nettozinsmarge auf 4,11 %."
+    },
+    {
+      "icon": "dollar",
+      "titel": "Profitabel",
+      "kurz": "220 Mio. $ Gewinn im 3. Quartal 2026.",
+      "text": "Der Nettogewinn lag 2025 bei rund 550 Mio. $ und im dritten Quartal 2026 bei 220 Mio. $. Neu genehmigt: Aktienrückkäufe für bis zu 1,2 Mrd. $."
+    }
   ],
   "risiken": [
-    { "icon": "pct", "titel": "Zinsabhängigkeit", "kurz": "Der Zinsüberschuss trägt die Bank.", "text": "Sinken die Zinsen oder steigen die Kosten für Einlagen, schrumpft die Marge. Teile der Marge 2025 wiederholen sich laut Bank nicht." },
-    { "icon": "home", "titel": "Kreditausfälle", "kurz": "Vorsorge 2025 in Millionenhöhe.", "text": "Die Risikovorsorge für Kredite lag im dritten Quartal 2025 bei 70 Mio. $, im vierten bei 23 Mio. $. Eine Rezession könnte sie erhöhen." },
-    { "icon": "gear", "titel": "Integration", "kurz": "Zwei Banken werden eine.", "text": "Systeme, Filialen und Teams von Pacific Premier müssen zusammengeführt werden. Das kostet Zeit und Geld." }
+    {
+      "icon": "pct",
+      "titel": "Zinsabhängigkeit",
+      "kurz": "Der Zinsüberschuss trägt die Bank.",
+      "text": "Sinken die Zinsen oder steigen die Kosten für Einlagen, schrumpft die Marge. Teile der Marge 2025 wiederholen sich laut Bank nicht."
+    },
+    {
+      "icon": "home",
+      "titel": "Kreditausfälle",
+      "kurz": "33 Mio. $ Vorsorge im 3. Quartal 2026.",
+      "text": "Die Risikovorsorge für Kredite lag im dritten Quartal 2026 bei 33 Mio. $ nach 27 Mio. $ im Quartal davor. Eine Rezession könnte sie erhöhen."
+    },
+    {
+      "icon": "down",
+      "titel": "Weniger Kredite",
+      "kurz": "Kreditbestand leicht gesunken.",
+      "text": "Die Kredite sanken von 47,8 Mrd. $ Ende 2025 auf 46,9 Mrd. $ Ende September 2026. Ein kleinerer Kreditbestand bringt auf Dauer weniger Zinserträge."
+    }
   ],
   "quiz": {
     "frage": "Welche Bank übernahm Columbia im August 2025?",
-    "optionen": ["Pacific Premier", "Wells Fargo", "First Republic"],
+    "optionen": [
+      "Pacific Premier",
+      "Wells Fargo",
+      "First Republic"
+    ],
     "richtig": 0,
     "text": "Die Übernahme der Pacific Premier Bancorp wurde am 31. August 2025 abgeschlossen."
   },
   "belege": [
-    { "titel": "Columbia Banking System: Ergebnisse viertes Quartal 2025 (Pressemitteilung, PDF)", "url": "https://s26.q4cdn.com/577104185/files/doc_earnings/2025/q4/earnings-result/COLB-2025-Q4-Earnings-Release.pdf", "abgerufen": "2026-12-06" },
-    { "titel": "Columbia Banking System: Ergebnisse viertes Quartal 2025 (Barchart)", "url": "https://www.barchart.com/story/news/37182185/columbia-banking-system-inc-reports-fourth-quarter-2025-results", "abgerufen": "2026-12-06" },
-    { "titel": "Zacks: COLB übertrifft im 4. Quartal die Erwartungen", "url": "https://finviz.com/news/285215/colbs-q4-earnings-beat-on-higher-revenues-provisions-dip-yy", "abgerufen": "2026-12-06" }
-  ]
+    {
+      "titel": "Columbia Banking System: Ergebnisse viertes Quartal 2025 (Pressemitteilung, PDF)",
+      "url": "https://s26.q4cdn.com/577104185/files/doc_earnings/2025/q4/earnings-result/COLB-2025-Q4-Earnings-Release.pdf",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Columbia Banking System: Ergebnisse drittes Quartal 2026 (Pressemitteilung, PDF)",
+      "url": "https://s26.q4cdn.com/577104185/files/doc_earnings/2026/q3/earnings-result/COLB-2026-Q3-Earnings-Release.pdf",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Columbia Banking System: Quartalsbericht drittes Quartal 2026 (Form 10-Q, XBRL-Daten SEC)",
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000887343.json",
+      "abgerufen": "2026-12-09"
+    }
+  ],
+  "datenstand": "2026-09-30"
 }

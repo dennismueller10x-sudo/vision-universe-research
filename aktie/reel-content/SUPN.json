@@ -1,52 +1,52 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "SUPN",
-  "stand": "2026-12-06",
-  "hook": "Das größte Produkt ist ein ADHS-Mittel *ohne* Stimulans.",
-  "satz": "Ein Pharmaunternehmen für Krankheiten des Gehirns: Medikamente gegen ADHS, Parkinson, Epilepsie und seit 2025 auch gegen Wochenbettdepression.",
-  "karte": "Pharma für Gehirn und Nerven",
+  "stand": "2026-12-09",
+  "datenstand": "2026-09-30",
+  "hook": "Eine Monatsspritze gegen *Opioid-Sucht* bringt 69 % des Umsatzes.",
+  "satz": "Früher Indivior, seit November 2026 Supernus, Inc.: Mittel gegen Opioid-Abhängigkeit, dazu die Gehirn-Medikamente der übernommenen Supernus Pharmaceuticals.",
+  "karte": "Pharma gegen Opioid-Sucht",
   "bausteine": [
-    { "icon": "brain", "name": "ADHS" },
-    { "icon": "health", "name": "Parkinson" },
+    { "icon": "health", "name": "Suchtmedizin" },
+    { "icon": "brain", "name": "Gehirn, Nerven" },
     { "icon": "flask", "name": "Neue Mittel" }
   ],
   "geldquellen": {
     "gj": 2025,
     "items": [
-      { "name": "Qelbree (ADHS)", "icon": "brain", "anteil": 42, "text": "ADHS-Mittel ohne Stimulans. 304,7 Mio. $ Netto-Umsatz 2025, ein Plus von 26 %." },
-      { "name": "GOCOVRI (Parkinson)", "icon": "health", "anteil": 20, "text": "Mittel gegen Bewegungsstörungen bei Parkinson. 146,8 Mio. $ Netto-Umsatz." },
-      { "name": "Epilepsie-Mittel", "icon": "pct", "anteil": 12, "text": "Trokendi XR und Oxtellar XR, zusammen 83,1 Mio. $. Beide haben schon Nachahmer-Konkurrenz." },
-      { "name": "APOKYN und ONAPGO", "icon": "heart", "anteil": 9, "text": "Weitere Parkinson-Mittel, zusammen 65,1 Mio. $. ONAPGO ist eine neue Pumpentherapie." },
-      { "name": "ZURZUVAE-Anteil", "icon": "users", "anteil": 7, "text": "Hälfte der Biogen-Erlöse mit dem Mittel gegen Wochenbettdepression, seit Juli 2025: 53,0 Mio. $." },
-      { "name": "Lizenzen", "icon": "key", "anteil": 5, "text": "Lizenzgebühren, u. a. auf Nachahmer von Trokendi XR und Oxtellar XR: 39,4 Mio. $." },
-      { "name": "Weitere Produkte", "icon": "dots", "anteil": 4, "text": "MYOBLOC, XADAGO und Osmolex ER, zusammen 26,9 Mio. $." }
+      { "name": "SUBLOCADE", "icon": "health", "anteil": 69, "text": "Spritze gegen Opioid-Abhängigkeit, einmal im Monat. 856 Mio. $ Netto-Umsatz 2025, 13 % mehr als 2024." },
+      { "name": "Tabletten und Film", "icon": "pct", "anteil": 28, "text": "Ältere Mittel wie SUBOXONE Film und SUBUTEX, die unter der Zunge zergehen. 351 Mio. $, 7 % weniger als 2024." },
+      { "name": "PERSERIS", "icon": "brain", "anteil": 2, "text": "Spritze gegen Schizophrenie. 24 Mio. $, 39 % weniger als 2024." },
+      { "name": "OPVEE", "icon": "dots", "anteil": 1, "text": "Nasenspray gegen Opioid-Überdosis. 8 Mio. $; Vertrieb und Werbung wurden 2025 eingestellt." }
     ]
   },
   "schaetzfrage": {
-    "frage": "Wie viel Prozent vom Gesamtumsatz 2025 kamen aus einem einzigen Mittel, Qelbree?",
-    "antwort": 42,
+    "frage": "Die Firma hat ihre Wurzeln in Großbritannien. Wie viel Prozent vom Umsatz 2025 kamen aus den USA?",
+    "antwort": 85,
     "einheit": "%",
-    "text": "304,7 von 719,0 Mio. $ Umsatz kamen 2025 aus dem ADHS-Mittel Qelbree."
+    "text": "1.053 von 1.239 Mio. $ Netto-Umsatz kamen 2025 aus den USA."
   },
   "staerken": [
-    { "icon": "up", "titel": "Wachsendes ADHS-Mittel", "kurz": "Qelbree legte 2025 um 26 % zu.", "text": "Rund 67.000 Verschreibungen im Jahr, 14 % mehr als 2024. Qelbree ist inzwischen das wichtigste Produkt." },
-    { "icon": "brain", "titel": "Klarer Schwerpunkt", "kurz": "Alles dreht sich um Gehirn und Nerven.", "text": "ADHS, Parkinson, Epilepsie und Depression: Vertrieb und Forschung richten sich an dieselben Fachärzte." },
-    { "icon": "star", "titel": "Zukauf von Sage", "kurz": "Neue Erlösquelle seit Juli 2025.", "text": "Mit Sage Therapeutics kam der hälftige Anteil an ZURZUVAE dazu, einem Mittel gegen Wochenbettdepression, das Biogen verkauft." }
+    { "icon": "up", "titel": "SUBLOCADE wächst", "kurz": "Plus 25 % in neun Monaten.", "text": "In den ersten neun Monaten 2026 brachte SUBLOCADE 753 Mio. $ Umsatz nach 604 Mio. $ ein Jahr zuvor." },
+    { "icon": "dollar", "titel": "Hoher operativer Gewinn", "kurz": "477 Mio. $ in neun Monaten.", "text": "Bei 1.016 Mio. $ Umsatz in den ersten neun Monaten 2026 blieben 477 Mio. $ operativer Gewinn, nach 181 Mio. $ ein Jahr zuvor." },
+    { "icon": "star", "titel": "Breiter nach dem Zusammenschluss", "kurz": "Supernus kam am 2. November 2026 dazu.", "text": "Mit Supernus Pharmaceuticals kamen Mittel gegen ADHS, Parkinson und Epilepsie dazu, darunter Qelbree. Supernus setzte 2025 allein 719 Mio. $ um." }
   ],
   "risiken": [
-    { "icon": "pct", "titel": "Nachahmer-Mittel", "kurz": "Patente laufen aus.", "text": "Trokendi XR und Oxtellar XR haben schon Generika-Konkurrenz. Läuft der Schutz weiterer Mittel aus, fallen deren Umsätze meist deutlich." },
-    { "icon": "scale", "titel": "Abhängigkeit von Qelbree", "kurz": "42 % vom Umsatz aus einem Mittel.", "text": "Läuft Qelbree schwächer, etwa durch Rabatte an Abrechnungsstellen der Krankenkassen, trifft das den ganzen Konzern." },
-    { "icon": "dollar", "titel": "Hohe Rabatte", "kurz": "Fast die Hälfte geht als Rabatt weg.", "text": "Bei Qelbree lag der Abschlag vom Listenpreis zum Netto-Erlös 2025 bei rund 49 %. Höhere Rabatte drücken den Erlös je Packung." }
+    { "icon": "scale", "titel": "Abhängigkeit von SUBLOCADE", "kurz": "69 % vom Umsatz aus einem Mittel.", "text": "Der Jahresbericht nennt die starke Abhängigkeit von SUBLOCADE als Risiko. Wettbewerber, Rabatte oder Lieferprobleme treffen den ganzen Konzern." },
+    { "icon": "users", "titel": "Klagen wegen Zahnschäden", "kurz": "Rund 22.100 Klägerinnen und Kläger.", "text": "In einem gebündelten US-Verfahren zu SUBOXONE Film liefen Ende Oktober 2026 rund 1.925 Fälle. Eine Schätzung möglicher Verluste nennt die Firma nicht." },
+    { "icon": "bank", "titel": "Neue Schulden", "kurz": "650 Mio. $ Kredit zum Zusammenschluss.", "text": "Am 2. November 2026 nahm die Firma einen besicherten Kredit über 650 Mio. $ auf, auch um die Sonderdividende von 8,13 $ je Aktie zu bezahlen." }
   ],
   "quiz": {
-    "frage": "Wogegen wirkt Qelbree, das umsatzstärkste Mittel?",
-    "optionen": ["Parkinson", "ADHS", "Epilepsie"],
+    "frage": "Wogegen wirkt SUBLOCADE, das umsatzstärkste Mittel?",
+    "optionen": ["ADHS", "Opioid-Abhängigkeit", "Parkinson"],
     "richtig": 1,
-    "text": "Qelbree behandelt ADHS ohne Stimulans und brachte 2025 304,7 Mio. $ Netto-Umsatz."
+    "text": "SUBLOCADE behandelt Opioid-Abhängigkeit und brachte 2025 856 von 1.239 Mio. $ Netto-Umsatz."
   },
   "belege": [
-    { "titel": "Supernus: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung)", "url": "https://ir.supernus.com/node/15851", "abgerufen": "2026-12-06" },
-    { "titel": "Supernus Announces Record Fourth Quarter and Full Year 2025 Financial Results (Finviz)", "url": "https://finviz.com/news/320882/supernus-announces-record-fourth-quarter-and-full-year-2025-financial-results", "abgerufen": "2026-12-06" },
-    { "titel": "Supernus Pharmaceuticals Q4 2025 Earnings Call Summary (Yahoo Finance)", "url": "https://finance.yahoo.com/news/supernus-pharmaceuticals-inc-q4-2025-133000546.html", "abgerufen": "2026-12-06" }
+    { "titel": "Indivior Pharmaceuticals: Jahresbericht 2025 (Form 10-K)", "url": "https://www.sec.gov/Archives/edgar/data/1625297/000162828026012237/indv-20251231.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Indivior Pharmaceuticals: Quartalsbericht drittes Quartal 2026 (Form 10-Q)", "url": "https://www.sec.gov/Archives/edgar/data/1625297/000162828026068013/indv-20260930.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Supernus, Inc.: Abschluss des Zusammenschlusses mit Supernus Pharmaceuticals, Kredit, neue Führung (8-K, 02.11.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1625297/000110465926121013/tm2628720d1_8k.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Indivior: Sonderdividende 8,13 $ je Aktie (8-K, 17.09.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1625297/000110465926108417/tm2623753d7_8k.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Supernus, Inc.: Verkauf des SUBUTEX-Geschäfts in Frankreich und Deutschland abgeschlossen (8-K, 02.12.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1625297/000162529726000038/supn-20261202.htm", "abgerufen": "2026-12-09" }
   ]
 }

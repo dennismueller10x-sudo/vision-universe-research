@@ -458,3 +458,12 @@ test('Instagram-Folie: negative Kennzahlen behalten ihr Minuszeichen', () => {
   assert.match(html, /−3,1 %/);
   assert.match(html, /−0,9 %/);
 });
+
+test("MB-0 Vorzeichen folgt dem gerundeten Wert: kein „−0,0 %“", async () => {
+  const { createRequire } = await import("node:module");
+  const E = createRequire(import.meta.url)("../briefing/engine.js");
+  assert.equal(E.fmtPct(-0.04), "0,0 %");
+  assert.equal(E.fmtPct(0.04), "0,0 %");
+  assert.equal(E.fmtPct(-0.06), "−0,1 %");
+  assert.equal(E.fmtPct(1.25, 2), "+1,25 %");
+});

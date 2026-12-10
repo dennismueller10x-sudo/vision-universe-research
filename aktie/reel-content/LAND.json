@@ -1,22 +1,51 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "LAND",
-  "stand": "2026-12-06",
-  "hook": "Der Vermieter von 144 *Farmen*.",
-  "satz": "Eine Immobiliengesellschaft (REIT), die Ackerland in 14 US-Bundesstaaten besitzt und an Landwirte verpachtet, etwa für Beeren, Gemüse und Mandeln.",
+  "stand": "2026-12-09",
+  "hook": "Ein Vermieter von rund 98.000 Acres *Ackerland*.",
+  "satz": "Eine Immobiliengesellschaft (REIT), die Farmen in 14 US-Bundesstaaten besitzt und an Landwirte verpachtet, etwa für Beeren, Gemüse, Mandeln und Pistazien.",
   "karte": "Verpächter von US-Ackerland",
   "bausteine": [
-    { "icon": "leaf", "name": "Ackerland" },
-    { "icon": "key", "name": "Pacht" },
-    { "icon": "drop", "name": "Wasserrechte" }
+    {
+      "icon": "leaf",
+      "name": "Ackerland"
+    },
+    {
+      "icon": "key",
+      "name": "Pacht"
+    },
+    {
+      "icon": "drop",
+      "name": "Wasserrechte"
+    }
   ],
   "geldquellen": {
     "gj": 2025,
     "items": [
-      { "name": "Feste Pacht", "icon": "key", "anteil": 58, "text": "Landwirte zahlen eine feste Pacht für die Farmen. 51,2 Mio. $ im Jahr 2025." },
-      { "name": "Pacht nach Ernte", "icon": "leaf", "anteil": 23, "text": "Zusatzpacht, die vom Ernteerlös des Pächters abhängt. 20,0 Mio. $, mehr als doppelt so viel wie 2024." },
-      { "name": "Eigene Ernte", "icon": "basket", "anteil": 14, "text": "Auf einigen selbst bewirtschafteten Farmen verkauft die Firma die Ernte selbst. 12,2 Mio. $." },
-      { "name": "Sonstiges", "icon": "dots", "anteil": 6, "text": "Vor allem Zahlungen für vorzeitig beendete Pachtverträge (4,4 Mio. $)." }
+      {
+        "name": "Feste Pacht",
+        "icon": "key",
+        "anteil": 58,
+        "text": "Landwirte zahlen eine feste Pacht für die Farmen. 51,2 Mio. $ im Jahr 2025."
+      },
+      {
+        "name": "Pacht nach Ernte",
+        "icon": "leaf",
+        "anteil": 23,
+        "text": "Zusatzpacht, die vom Ernteerlös des Pächters abhängt. 20,0 Mio. $, mehr als doppelt so viel wie 2024."
+      },
+      {
+        "name": "Eigene Ernte",
+        "icon": "basket",
+        "anteil": 14,
+        "text": "Auf einigen selbst bewirtschafteten Farmen verkauft die Firma die Ernte selbst. 12,2 Mio. $."
+      },
+      {
+        "name": "Sonstiges",
+        "icon": "dots",
+        "anteil": 6,
+        "text": "Vor allem Zahlungen für vorzeitig beendete Pachtverträge (4,4 Mio. $)."
+      }
     ]
   },
   "schaetzfrage": {
@@ -26,23 +55,81 @@
     "text": "Laut Jahresbericht waren rund 97,9 % der Kredite fest verzinst (Stand 24.02.2026)."
   },
   "staerken": [
-    { "icon": "globe", "titel": "Breit verteilt", "kurz": "82 Pächter, über 60 Kulturen.", "text": "Die 144 Farmen liegen in 14 Bundesstaaten und sind an 82 verschiedene Pächter vergeben, die über 60 verschiedene Pflanzen anbauen." },
-    { "icon": "drop", "titel": "Eigene Wasserrechte", "kurz": "55.532 Acre-Feet in Kalifornien.", "text": "Neben dem Land besitzt die Firma Wasserrechte und gespeichertes Wasser in Kalifornien, wo Wasser für die Landwirtschaft knapp und wertvoll ist." },
-    { "icon": "lock", "titel": "Feste Zinsen", "kurz": "Kaum variable Kredite.", "text": "Rund 97,9 % der Schulden sind fest verzinst, im Schnitt noch 6,6 Jahre lang. Steigende Zinsen treffen die Firma daher erst spät." }
+    {
+      "icon": "globe",
+      "titel": "Breit verteilt",
+      "kurz": "142 Farmen in 14 Bundesstaaten.",
+      "text": "Ende September 2026 besaß die Firma 142 Farmen mit rund 98.100 Acres in 14 Bundesstaaten. 97,7 % der Flächen waren verpachtet."
+    },
+    {
+      "icon": "drop",
+      "titel": "Eigene Wasserrechte",
+      "kurz": "55.657 Acre-Feet Wasser.",
+      "text": "Neben dem Land besitzt die Firma Wasserrechte und gespeichertes Wasser, vor allem in Kalifornien, wo Wasser für die Landwirtschaft knapp und wertvoll ist (Stand Ende September 2026)."
+    },
+    {
+      "icon": "leaf",
+      "titel": "Pacht nach Ernte",
+      "kurz": "16,8 statt 5,4 Mio. $ im Quartal.",
+      "text": "Im 3. Quartal 2026 stiegen die ernteabhängigen Pachten auf 16,8 Mio. $, vor allem weil ein Pistazien-Verarbeiter seinen Bonus früher festlegte. Der Umsatz wuchs um 77 %."
+    }
   ],
   "risiken": [
-    { "icon": "leaf", "titel": "Ernte und Preise", "kurz": "Ein Teil der Pacht schwankt.", "text": "Bei einem Teil der Verträge hängt die Pacht vom Ernteerlös ab. Schlechte Ernten oder fallende Preise für die Früchte senken dann die Einnahmen." },
-    { "icon": "dollar", "titel": "Vorzugsaktien zuerst", "kurz": "Stammaktionären blieb ein Minus.", "text": "2025 standen 13,5 Mio. $ Gewinn 24,0 Mio. $ Dividenden für Vorzugsaktien gegenüber. Für Stammaktionäre ergab sich rechnerisch ein Verlust von 10,5 Mio. $." },
-    { "icon": "users", "titel": "Externes Management", "kurz": "Führung kommt vom Berater.", "text": "Die Firma hat keine eigenen Angestellten; sie wird von einem Berater der Gladstone-Gruppe geführt, der dafür Gebühren erhält (2025: 8,0 Mio. $ Grundgebühr)." }
+    {
+      "icon": "leaf",
+      "titel": "Ernte und Preise",
+      "kurz": "Ein Teil der Pacht schwankt.",
+      "text": "Bei einem Teil der Verträge hängt die Pacht vom Ernteerlös ab. Schlechte Ernten oder fallende Preise für die Früchte senken dann die Einnahmen."
+    },
+    {
+      "icon": "dollar",
+      "titel": "Vorzugsaktien zuerst",
+      "kurz": "Stammaktionären blieb ein Minus.",
+      "text": "2025 standen 13,5 Mio. $ Gewinn 24,0 Mio. $ Dividenden für Vorzugsaktien gegenüber. Für Stammaktionäre ergab sich rechnerisch ein Verlust von 10,5 Mio. $."
+    },
+    {
+      "icon": "users",
+      "titel": "Externes Management",
+      "kurz": "Führung kommt vom Berater.",
+      "text": "Die Firma hat keine eigenen Angestellten; ein Berater der Gladstone-Gruppe führt sie gegen Gebühren (2025: 8,0 Mio. $ Grundgebühr)."
+    }
   ],
   "quiz": {
     "frage": "Woher kam 2025 der größte Teil der Einnahmen?",
-    "optionen": ["Eigene Ernte", "Feste Pacht", "Wasserverkauf"],
+    "optionen": [
+      "Eigene Ernte",
+      "Feste Pacht",
+      "Wasserverkauf"
+    ],
     "richtig": 1,
     "text": "Feste Pachtzahlungen brachten 51,2 von 88,3 Mio. $ Umsatz, rund 58 %."
   },
   "belege": [
-    { "titel": "Gladstone Land: Jahresbericht 2025 (Form 10-K, Pachterlöse und Bestand)", "url": "https://www.sec.gov/Archives/edgar/data/1495240/000149524026000007/land-20251231.htm", "abgerufen": "2026-12-06" },
-    { "titel": "Gladstone Land: Mitteilung zum Jahresergebnis 2025 (Form 8-K, 24.02.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1495240/000149524026000008/land-20260224.htm", "abgerufen": "2026-12-06" }
-  ]
+    {
+      "titel": "Gladstone Land: Jahresbericht 2025 (Form 10-K, Pachterlöse und Bestand)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1495240/000149524026000007/land-20251231.htm",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "Gladstone Land: Mitteilung zum Jahresergebnis 2025 (Form 8-K, 24.02.2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1495240/000149524026000008/land-20260224.htm",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "Gladstone Land: Quartalsbericht 3. Quartal 2026 (Form 10-Q)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1495240/000149524026000028/land-20260930.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Gladstone Land: Ergebnisse drittes Quartal 2026 (Pressemitteilung, 10.11.2026)",
+      "url": "https://www.valuethemarkets.com/news/press-releases/gladstone-land-announces-third-quarter-2026-results",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Gladstone Land: Telefonkonferenz zum 3. Quartal 2026 (Mitschrift)",
+      "url": "https://www.mitrade.com/insights/news/live-news/article-8-2248908-20261112",
+      "abgerufen": "2026-12-09"
+    }
+  ],
+  "datenstand": "2026-09-30"
 }

@@ -1,23 +1,57 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "DHI",
-  "stand": "2026-12-06",
+  "stand": "2026-12-09",
+  "datenstand": "2026-09-30",
   "hook": "Diese Firma baut über *84.000* Häuser in einem einzigen Jahr.",
   "satz": "D.R. Horton baut und verkauft in den USA Einfamilienhäuser in Serie und liefert Grundstück, Finanzierung und Mietobjekte gleich mit.",
   "karte": "Hausbauer in Serie",
   "bausteine": [
-    { "icon": "home", "name": "Hausbau" },
-    { "icon": "pin", "name": "Grundstücke" },
-    { "icon": "bank", "name": "Finanzierung" }
+    {
+      "icon": "home",
+      "name": "Hausbau"
+    },
+    {
+      "icon": "pin",
+      "name": "Grundstücke"
+    },
+    {
+      "icon": "bank",
+      "name": "Finanzierung"
+    }
   ],
   "segmente": {
     "gj": 2026,
     "einheit": "Mio. $",
     "items": [
-      { "name": "Hausbau", "icon": "home", "umsatz": 30661.1, "gewinn": 3423.6, "text": "Bau und Verkauf von 84.202 Häusern. 30.661 Mio. $ Umsatz, 3.424 Mio. $ Gewinn vor Steuern." },
-      { "name": "Forestar (Bauland)", "icon": "pin", "umsatz": 1635.1, "gewinn": 192.1, "text": "Tochter, die Bauland erschließt, zum großen Teil für D.R. Horton. 1.635 Mio. $ Umsatz, 192 Mio. $ Gewinn vor Steuern." },
-      { "name": "Mietobjekte", "icon": "building", "umsatz": 1234.5, "gewinn": 18.2, "text": "Mietshäuser und Wohnanlagen, die gebaut und an Investoren verkauft werden. 1.235 Mio. $ Umsatz, 18 Mio. $ Gewinn vor Steuern." },
-      { "name": "Finanzdienste", "icon": "bank", "umsatz": 817.3, "gewinn": 258.1, "text": "Hypotheken und Abwicklung für die eigenen Hauskäufer. 817 Mio. $ Umsatz, 258 Mio. $ Gewinn vor Steuern." }
+      {
+        "name": "Hausbau",
+        "icon": "home",
+        "umsatz": 30661.1,
+        "gewinn": 3423.6,
+        "text": "Bau und Verkauf von 84.202 Häusern. 30.661 Mio. $ Umsatz, 3.424 Mio. $ Gewinn vor Steuern."
+      },
+      {
+        "name": "Forestar (Bauland)",
+        "icon": "pin",
+        "umsatz": 1635.1,
+        "gewinn": 192.1,
+        "text": "Tochter, die Bauland erschließt, zum großen Teil für D.R. Horton. 1.635 Mio. $ Umsatz, 192 Mio. $ Gewinn vor Steuern."
+      },
+      {
+        "name": "Mietobjekte",
+        "icon": "building",
+        "umsatz": 1234.5,
+        "gewinn": 18.2,
+        "text": "Mietshäuser und Wohnanlagen, die gebaut und an Investoren verkauft werden. 1.235 Mio. $ Umsatz, 18 Mio. $ Gewinn vor Steuern."
+      },
+      {
+        "name": "Finanzdienste",
+        "icon": "bank",
+        "umsatz": 817.3,
+        "gewinn": 258.1,
+        "text": "Hypotheken und Abwicklung für die eigenen Hauskäufer. 817 Mio. $ Umsatz, 258 Mio. $ Gewinn vor Steuern."
+      }
     ]
   },
   "schaetzfrage": {
@@ -27,24 +61,80 @@
     "text": "68 % der verkauften Häuser standen auf Grundstücken, die Forestar oder Dritte erschlossen haben."
   },
   "staerken": [
-    { "icon": "factory", "titel": "Größe und Serie", "kurz": "84.202 Häuser im Geschäftsjahr.", "text": "Wer so viele Häuser baut, kauft Material und Handwerkerleistung in großen Mengen ein. Das Unternehmen ist nach eigenen Angaben in 128 Märkten in 38 Bundesstaaten tätig." },
-    { "icon": "pin", "titel": "Bauland ohne viel Eigenkapital", "kurz": "Grundstücke kommen oft von Partnern.", "text": "68 % der Häuser entstanden 2026 auf Grundstücken, die Forestar oder Dritte erschlossen haben. So bindet D.R. Horton weniger Geld in Land." },
-    { "icon": "bank", "titel": "Finanzierung im Haus", "kurz": "Hypothek gleich mit dabei.", "text": "Die eigene Finanzsparte vergibt Hypotheken an die Käufer. Sie brachte 2026 bei 817 Mio. $ Umsatz 258 Mio. $ Gewinn vor Steuern." }
+    {
+      "icon": "factory",
+      "titel": "Größe und Serie",
+      "kurz": "84.202 Häuser im Geschäftsjahr.",
+      "text": "Wer so viele Häuser baut, kauft Material und Handwerkerleistung in großen Mengen ein. Das Unternehmen ist nach eigenen Angaben in 128 Märkten in 38 Bundesstaaten tätig."
+    },
+    {
+      "icon": "pin",
+      "titel": "Bauland ohne viel Eigenkapital",
+      "kurz": "Grundstücke kommen oft von Partnern.",
+      "text": "68 % der Häuser entstanden 2026 auf Grundstücken, die Forestar oder Dritte erschlossen haben. So bindet D.R. Horton weniger Geld in Land."
+    },
+    {
+      "icon": "bank",
+      "titel": "Finanzierung im Haus",
+      "kurz": "Hypothek gleich mit dabei.",
+      "text": "Die eigene Finanzsparte vergibt Hypotheken an die Käufer. Sie brachte 2026 bei 817 Mio. $ Umsatz 258 Mio. $ Gewinn vor Steuern."
+    }
   ],
   "risiken": [
-    { "icon": "pct", "titel": "Hypothekenzinsen", "kurz": "Hohe Zinsen bremsen Käufer.", "text": "Steigen die Zinsen, wird die Monatsrate teurer und weniger Haushalte können sich ein Haus leisten. Bestellungen und Preise geraten dann unter Druck." },
-    { "icon": "down", "titel": "Zyklisches Geschäft", "kurz": "Gewinn 2026 um 19 % gesunken.", "text": "Der Hausbau schwankt mit der Konjunktur. Im Geschäftsjahr 2026 sank der Gewinn um 19 % auf 2,9 Mrd. $, der Umsatz im Hausbau um 3 %." },
-    { "icon": "building", "titel": "Abschreibungen bei Mietobjekten", "kurz": "Wertminderungen im Schlussquartal.", "text": "Im vierten Quartal 2026 buchte die Mietsparte 91,4 Mio. $ Wertminderungen auf Bestände. Fallen Immobilienwerte, drohen weitere Abschreibungen." }
+    {
+      "icon": "pct",
+      "titel": "Hypothekenzinsen",
+      "kurz": "Hohe Zinsen bremsen Käufer.",
+      "text": "Steigen die Zinsen, wird die Monatsrate teurer und weniger Haushalte können sich ein Haus leisten. Bestellungen und Preise geraten dann unter Druck."
+    },
+    {
+      "icon": "down",
+      "titel": "Zyklisches Geschäft",
+      "kurz": "Gewinn 2026 um 19 % gesunken.",
+      "text": "Der Hausbau schwankt mit der Konjunktur. Im Geschäftsjahr 2026 sank der Gewinn um 19 % auf 2,9 Mrd. $, der Umsatz im Hausbau um 3 %."
+    },
+    {
+      "icon": "building",
+      "titel": "Abschreibungen bei Mietobjekten",
+      "kurz": "Wertminderungen im Schlussquartal.",
+      "text": "Im vierten Quartal 2026 buchte die Mietsparte 91,4 Mio. $ Wertminderungen auf Bestände. Fallen Immobilienwerte, drohen weitere Abschreibungen."
+    }
   ],
   "quiz": {
     "frage": "Womit macht D.R. Horton den größten Teil des Umsatzes?",
-    "optionen": ["Hypotheken", "Verkauf neuer Häuser", "Vermietung"],
+    "optionen": [
+      "Hypotheken",
+      "Verkauf neuer Häuser",
+      "Vermietung"
+    ],
     "richtig": 1,
     "text": "Der Hausbau brachte 2026 rund 30,7 Mrd. $ von 33,0 Mrd. $ Konzernumsatz."
   },
   "belege": [
-    { "titel": "D.R. Horton: Ergebnisse viertes Quartal und Geschäftsjahr 2026 (Mitteilung, Form 8-K)", "url": "https://last10k.com/sec-filings/dhi/0000882184-26-000119.htm", "abgerufen": "2026-12-06" },
-    { "titel": "Builder: Higher Rates, Affordability Pressure D.R. Horton Orders and Closings", "url": "https://www.builderonline.com/?p=178223", "abgerufen": "2026-12-06" },
-    { "titel": "HousingWire: D.R. Horton Ausblick 2027", "url": "https://www.housingwire.com/articles/dr-horton-2027-outlook/", "abgerufen": "2026-12-06" }
+    {
+      "titel": "D.R. Horton: Ergebnisse viertes Quartal und Geschäftsjahr 2026 (Mitteilung, Form 8-K)",
+      "url": "https://last10k.com/sec-filings/dhi/0000882184-26-000119.htm",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "Builder: Higher Rates, Affordability Pressure D.R. Horton Orders and Closings",
+      "url": "https://www.builderonline.com/?p=178223",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "HousingWire: D.R. Horton Ausblick 2027",
+      "url": "https://www.housingwire.com/articles/dr-horton-2027-outlook/",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "SEC: D.R. Horton Form 10-K Geschäftsjahr bis 30.09.2026 (Zahlen)",
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000882184.json",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "SEC: D.R. Horton Meldungen (10-K 18.11.2026, 8-K)",
+      "url": "https://data.sec.gov/submissions/CIK0000882184.json",
+      "abgerufen": "2026-12-09"
+    }
   ]
 }

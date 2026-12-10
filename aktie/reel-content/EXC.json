@@ -1,44 +1,129 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "EXC",
-  "stand": "2026-12-06",
+  "stand": "2026-12-09",
   "hook": "Ein Stromriese ganz ohne eigenes *Kraftwerk*.",
   "satz": "Ein Netzbetreiber aus Chicago, der über sechs Versorger mehr als 10,9 Millionen Kunden Strom und Gas ins Haus liefert, aber selbst keinen Strom erzeugt.",
   "karte": "Strom- und Gasnetze für Großstädte",
   "bausteine": [
-    { "icon": "antenna", "name": "Stromnetze" },
-    { "icon": "drop", "name": "Gasnetze" },
-    { "icon": "building", "name": "Großstädte" }
+    {
+      "icon": "antenna",
+      "name": "Stromnetze"
+    },
+    {
+      "icon": "drop",
+      "name": "Gasnetze"
+    },
+    {
+      "icon": "building",
+      "name": "Großstädte"
+    }
   ],
   "segmente": {
     "gj": 2025,
     "einheit": "Mrd. $",
     "items": [
-      { "name": "ComEd (Chicago)", "icon": "building", "umsatz": 7.27, "gewinn": 1.15, "text": "Stromnetz für Chicago und den Norden von Illinois, rund 4,2 Mio. Kunden. 7,27 Mrd. $ Umsatz, 1,15 Mrd. $ Gewinn." },
-      { "name": "PHI (Washington)", "icon": "pin", "umsatz": 7.14, "gewinn": 0.8, "text": "Pepco, Delmarva Power und Atlantic City Electric rund um Washington. 7,14 Mrd. $ Umsatz, 0,80 Mrd. $ Gewinn." },
-      { "name": "BGE (Baltimore)", "icon": "drop", "umsatz": 5.22, "gewinn": 0.58, "text": "Strom und Gas für Baltimore und Umgebung. 5,22 Mrd. $ Umsatz, 0,58 Mrd. $ Gewinn." },
-      { "name": "PECO (Philadelphia)", "icon": "home", "umsatz": 4.68, "gewinn": 0.81, "text": "Strom und Gas für Philadelphia und Umgebung. 4,68 Mrd. $ Umsatz, 0,81 Mrd. $ Gewinn." }
+      {
+        "name": "ComEd (Chicago)",
+        "icon": "building",
+        "umsatz": 7.27,
+        "gewinn": 1.15,
+        "text": "Stromnetz für Chicago und den Norden von Illinois, rund 4,2 Mio. Kunden. 7,27 Mrd. $ Umsatz, 1,15 Mrd. $ Gewinn."
+      },
+      {
+        "name": "PHI (Washington)",
+        "icon": "pin",
+        "umsatz": 7.14,
+        "gewinn": 0.8,
+        "text": "Pepco, Delmarva Power und Atlantic City Electric rund um Washington. 7,14 Mrd. $ Umsatz, 0,80 Mrd. $ Gewinn."
+      },
+      {
+        "name": "BGE (Baltimore)",
+        "icon": "drop",
+        "umsatz": 5.22,
+        "gewinn": 0.58,
+        "text": "Strom und Gas für Baltimore und Umgebung. 5,22 Mrd. $ Umsatz, 0,58 Mrd. $ Gewinn."
+      },
+      {
+        "name": "PECO (Philadelphia)",
+        "icon": "home",
+        "umsatz": 4.68,
+        "gewinn": 0.81,
+        "text": "Strom und Gas für Philadelphia und Umgebung. 4,68 Mrd. $ Umsatz, 0,81 Mrd. $ Gewinn."
+      }
     ]
   },
   "staerken": [
-    { "icon": "lock", "titel": "Reines Netzgeschäft", "kurz": "Tarife genehmigt die Aufsicht.", "text": "Exelon hat seine Kraftwerke 2022 als Constellation abgespalten. Übrig sind regulierte Netze ohne direkten Wettbewerber, deren Tarife und Rendite die Aufsichtsbehörden genehmigen." },
-    { "icon": "users", "titel": "Mehr als 10,9 Mio. Kunden", "kurz": "Vier Ballungsräume, sechs Versorger.", "text": "Chicago, Philadelphia, Baltimore und Washington liegen in verschiedenen Bundesstaaten mit je eigener Aufsicht. Eine ungünstige Entscheidung trifft nur einen Teil des Geschäfts." },
-    { "icon": "up", "titel": "Wachsende Netzbasis", "kurz": "41,3 Mrd. $ Ausbau in vier Jahren.", "text": "Exelon plant 41,3 Mrd. $ Investitionen in vier Jahren. Das Netzvermögen, auf das die Aufsicht eine Rendite zulässt, soll dadurch laut Unternehmen um 7,9 % pro Jahr wachsen." }
+    {
+      "icon": "lock",
+      "titel": "Reines Netzgeschäft",
+      "kurz": "Tarife genehmigt die Aufsicht.",
+      "text": "Exelon hat seine Kraftwerke 2022 als Constellation abgespalten. Übrig sind regulierte Netze ohne direkten Wettbewerber, deren Tarife und Rendite die Aufsichtsbehörden genehmigen."
+    },
+    {
+      "icon": "users",
+      "titel": "Mehr als 10,9 Mio. Kunden",
+      "kurz": "Vier Ballungsräume, sechs Versorger.",
+      "text": "Chicago, Philadelphia, Baltimore und Washington liegen in verschiedenen Bundesstaaten mit je eigener Aufsicht. Eine ungünstige Entscheidung trifft nur einen Teil des Geschäfts."
+    },
+    {
+      "icon": "up",
+      "titel": "Wachsende Netzbasis",
+      "kurz": "41,3 Mrd. $ Ausbau in vier Jahren.",
+      "text": "Anfang 2026 plante Exelon 41,3 Mrd. $ Investitionen in vier Jahren. Das Netzvermögen, auf das die Aufsicht eine Rendite zulässt, soll dadurch laut Unternehmen um 7,9 % pro Jahr wachsen."
+    }
   ],
   "risiken": [
-    { "icon": "scale", "titel": "Abhängig von der Aufsicht", "kurz": "Tarifverfahren in jedem Gebiet.", "text": "Höhere Tarife müssen bei jeder Aufsichtsbehörde beantragt werden. Genehmigt sie weniger oder später als beantragt, sinkt der Gewinn. Steigende Rechnungen erhöhen den politischen Druck." },
-    { "icon": "gear", "titel": "Hoher Kapitalbedarf", "kurz": "Ausbau läuft über Schulden und Aktien.", "text": "Die Investitionen übersteigen das Geld aus dem laufenden Geschäft. Exelon braucht dafür neue Schulden und neue Aktien. Steigende Zinsen machen den Ausbau teurer." },
-    { "icon": "bolt", "titel": "Strompreis nicht in eigener Hand", "kurz": "Den Strom erzeugen andere.", "text": "Exelon liefert Strom, den andere erzeugen. Steigen die Preise am Strommarkt, steigt die Rechnung der Kunden, auch wenn Exelon daran nichts verdient. Das belastet Tarifverfahren." }
+    {
+      "icon": "scale",
+      "titel": "Abhängig von der Aufsicht",
+      "kurz": "Tarifverfahren in jedem Gebiet.",
+      "text": "Höhere Tarife muss Exelon bei jeder Aufsicht beantragen. Im dritten Quartal 2026 belasteten Aufsichtsthemen den Gewinn mit 130 Mio. $; je Aktie sank er auf 0,70 $ nach 0,86 $."
+    },
+    {
+      "icon": "gear",
+      "titel": "Hoher Kapitalbedarf",
+      "kurz": "Ausbau läuft über Schulden und Aktien.",
+      "text": "Die Investitionen übersteigen das Geld aus dem laufenden Geschäft. Exelon braucht dafür neue Schulden und neue Aktien. Steigende Zinsen machen den Ausbau teurer."
+    },
+    {
+      "icon": "bolt",
+      "titel": "Strompreis nicht in eigener Hand",
+      "kurz": "Den Strom erzeugen andere.",
+      "text": "Exelon liefert Strom, den andere erzeugen. Steigen die Preise am Strommarkt, steigt die Rechnung der Kunden, auch wenn Exelon daran nichts verdient. Das belastet Tarifverfahren."
+    }
   ],
   "quiz": {
     "frage": "Welcher Exelon-Versorger machte 2025 den höchsten Gewinn?",
-    "optionen": ["BGE (Baltimore)", "PECO (Philadelphia)", "ComEd (Chicago)"],
+    "optionen": [
+      "BGE (Baltimore)",
+      "PECO (Philadelphia)",
+      "ComEd (Chicago)"
+    ],
     "richtig": 2,
     "text": "ComEd kam 2025 auf 1,15 Mrd. $ Gewinn bei 7,27 Mrd. $ Umsatz."
   },
   "belege": [
-    { "titel": "Exelon Reports Fourth Quarter and Full Year 2025 Results (Mitteilung vom 12.02.2026)", "url": "https://investors.exeloncorp.com/news-releases/news-release-details/exelon-reports-fourth-quarter-and-full-year-2025-results-and", "abgerufen": "2026-12-06" },
-    { "titel": "Exelon: Ergebnisse 2025 mit Tabellen je Versorger (Business Wire über FinancialContent)", "url": "https://www.financialcontent.com/article/bizwire-2026-2-12-exelon-reports-fourth-quarter-and-full-year-2025-results-and-initiates-2026-financial-outlook", "abgerufen": "2026-12-06" },
-    { "titel": "Exelon Reports Fourth Quarter and Full Year 2025 Results (Business Wire)", "url": "https://www.businesswire.com/news/home/20260212104487/en/Exelon-Reports-Fourth-Quarter-and-Full-Year-2025-Results-and-Initiates-2026-Financial-Outlook", "abgerufen": "2026-12-06" }
-  ]
+    {
+      "titel": "Exelon Reports Third Quarter 2026 Results (Mitteilung vom 30.10.2026)",
+      "url": "https://finviz.com/news/412437/exelon-reports-third-quarter-2026-results",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Exelon Reports Fourth Quarter and Full Year 2025 Results (Mitteilung vom 12.02.2026)",
+      "url": "https://investors.exeloncorp.com/news-releases/news-release-details/exelon-reports-fourth-quarter-and-full-year-2025-results-and",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "Exelon: Ergebnisse 2025 mit Tabellen je Versorger (Business Wire über FinancialContent)",
+      "url": "https://www.financialcontent.com/article/bizwire-2026-2-12-exelon-reports-fourth-quarter-and-full-year-2025-results-and-initiates-2026-financial-outlook",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "Exelon Reports Fourth Quarter and Full Year 2025 Results (Business Wire)",
+      "url": "https://www.businesswire.com/news/home/20260212104487/en/Exelon-Reports-Fourth-Quarter-and-Full-Year-2025-Results-and-Initiates-2026-Financial-Outlook",
+      "abgerufen": "2026-12-06"
+    }
+  ],
+  "datenstand": "2026-09-30"
 }

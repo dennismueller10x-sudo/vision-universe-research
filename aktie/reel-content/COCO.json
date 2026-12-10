@@ -1,29 +1,66 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "COCO",
-  "stand": "2026-12-06",
+  "stand": "2026-12-09",
+  "datenstand": "2026-09-30",
   "hook": "Eine Getränkefirma ohne eigene *Fabrik* für ihr Kokoswasser.",
-  "satz": "Die Marke Vita Coco verkauft Kokoswasser, das Partnerbetriebe in Asien und Südamerika abfüllen, dazu Eigenmarken für große Händler.",
+  "satz": "Die Marke Vita Coco verkauft Kokoswasser, das Partner in Asien und Südamerika abfüllen; seit Juli 2026 gehört auch der Thai-Kokoswasser-Hersteller Copra dazu.",
   "karte": "Marktführer bei Kokoswasser",
   "bausteine": [
-    { "icon": "drop", "name": "Kokoswasser" },
-    { "icon": "store", "name": "Eigenmarken" },
-    { "icon": "globe", "name": "Lieferkette" }
+    {
+      "icon": "drop",
+      "name": "Kokoswasser"
+    },
+    {
+      "icon": "store",
+      "name": "Eigenmarken"
+    },
+    {
+      "icon": "globe",
+      "name": "Lieferkette"
+    }
   ],
   "segmente": {
     "gj": 2025,
     "einheit": "Mio. $",
     "items": [
-      { "name": "Amerika", "icon": "pin", "umsatz": 508.8, "gewinn": 187.3, "text": "Vor allem USA und Kanada. 508,8 Mio. $ Umsatz, 187,3 Mio. $ Bruttogewinn als Sparten-Ergebnis." },
-      { "name": "International", "icon": "globe", "umsatz": 101.0, "gewinn": 35.3, "text": "Vor allem Großbritannien und Deutschland. 101,0 Mio. $ Umsatz, 35,3 Mio. $ Bruttogewinn." }
+      {
+        "name": "Amerika",
+        "icon": "pin",
+        "umsatz": 508.8,
+        "gewinn": 187.3,
+        "text": "Vor allem USA und Kanada. 508,8 Mio. $ Umsatz, 187,3 Mio. $ Bruttogewinn als Sparten-Ergebnis."
+      },
+      {
+        "name": "International",
+        "icon": "globe",
+        "umsatz": 101.0,
+        "gewinn": 35.3,
+        "text": "Vor allem Großbritannien und Deutschland. 101,0 Mio. $ Umsatz, 35,3 Mio. $ Bruttogewinn."
+      }
     ]
   },
   "geldquellen": {
     "gj": 2025,
     "items": [
-      { "name": "Vita Coco Kokoswasser", "icon": "drop", "anteil": 81, "text": "Die eigene Marke, 2025 mit 496,3 Mio. $ Umsatz und 26 % Wachstum." },
-      { "name": "Eigenmarken", "icon": "store", "anteil": 15, "text": "Kokoswasser und Kokosöl unter dem Namen von Händlern, 88,7 Mio. $." },
-      { "name": "Sonstiges", "icon": "dots", "anteil": 4, "text": "Weitere Getränke wie Vita Coco Treats und PWR LIFT, 24,8 Mio. $." }
+      {
+        "name": "Vita Coco Kokoswasser",
+        "icon": "drop",
+        "anteil": 81,
+        "text": "Die eigene Marke, 2025 mit 496,3 Mio. $ Umsatz und 26 % Wachstum."
+      },
+      {
+        "name": "Eigenmarken",
+        "icon": "store",
+        "anteil": 15,
+        "text": "Kokoswasser und Kokosöl unter dem Namen von Händlern, 88,7 Mio. $."
+      },
+      {
+        "name": "Sonstiges",
+        "icon": "dots",
+        "anteil": 4,
+        "text": "Weitere Getränke wie Vita Coco Treats und PWR LIFT, 24,8 Mio. $."
+      }
     ]
   },
   "schaetzfrage": {
@@ -33,23 +70,75 @@
     "text": "Laut Circana hielt Vita Coco Ende 2025 rund 80 % am britischen Kokoswasser-Markt, in den USA über 40 %."
   },
   "staerken": [
-    { "icon": "star", "titel": "Klarer Marktführer", "kurz": "Über 40 % Anteil in den USA.", "text": "Vita Coco ist laut Circana die führende Kokoswasser-Marke in den USA mit über 40 % Marktanteil und in Großbritannien mit rund 80 %." },
-    { "icon": "up", "titel": "Wachsende Marke", "kurz": "Kokoswasser plus 26 % in 2025.", "text": "Der Umsatz stieg 2025 um 18 % auf 609,8 Mio. $. Die Marke Vita Coco Kokoswasser wuchs dabei um 26 %." },
-    { "icon": "globe", "titel": "Breites Partnernetz", "kurz": "Rund 16 Partnerfabriken.", "text": "Das Kokoswasser kommt aus rund 16 fremden Fabriken in sechs Ländern, etwa auf den Philippinen, in Thailand und Brasilien. Das spart eigene Werke." }
+    {
+      "icon": "star",
+      "titel": "Klarer Marktführer",
+      "kurz": "Über 40 % Anteil in den USA.",
+      "text": "Vita Coco ist laut Circana die führende Kokoswasser-Marke in den USA mit über 40 % Marktanteil und in Großbritannien mit rund 80 %."
+    },
+    {
+      "icon": "up",
+      "titel": "Wachsende Marke",
+      "kurz": "Plus 34 % im dritten Quartal 2026.",
+      "text": "Im dritten Quartal 2026 stieg der Umsatz auf 243,8 Mio. $, ohne den Zukauf Copra um 18 %. In den neun Monaten bis September 2026 waren es 639,7 Mio. $."
+    },
+    {
+      "icon": "globe",
+      "titel": "Breites Partnernetz",
+      "kurz": "Rund 16 Partnerfabriken.",
+      "text": "Das Kokoswasser kommt aus rund 16 fremden Fabriken in sechs Ländern, etwa auf den Philippinen, in Thailand und Brasilien. Das spart eigene Werke."
+    }
   ],
   "risiken": [
-    { "icon": "plane", "titel": "Zölle und Frachtkosten", "kurz": "Ware kommt aus Übersee.", "text": "Fast alles wird in Asien und Südamerika abgefüllt. US-Zölle und höhere Produktkosten drückten 2025 die Bruttomarge von 39 % auf 37 %." },
-    { "icon": "users", "titel": "Wenige große Kunden", "kurz": "Zwei Kunden, rund 44 % Umsatz.", "text": "Der größte Großhändler und der größte direkte Händlerkunde standen 2025 zusammen für rund 44 % des Umsatzes." },
-    { "icon": "down", "titel": "Schwankende Eigenmarken", "kurz": "Händler wechseln Lieferanten.", "text": "Der Umsatz mit Eigenmarken für Händler fiel 2025 um 19 %, weil Kunden Aufträge zurückfuhren." }
+    {
+      "icon": "plane",
+      "titel": "Zölle und Frachtkosten",
+      "kurz": "Ware kommt aus Übersee.",
+      "text": "Fast alles wird in Asien und Südamerika abgefüllt. Für das vierte Quartal 2026 erwartet die Firma wegen höherer Kosten nur rund 33 % Bruttomarge, nach 38 % im dritten."
+    },
+    {
+      "icon": "users",
+      "titel": "Wenige große Kunden",
+      "kurz": "Zwei Kunden, rund 44 % Umsatz.",
+      "text": "Der größte Großhändler und der größte direkte Händlerkunde standen 2025 zusammen für rund 44 % des Umsatzes."
+    },
+    {
+      "icon": "cart",
+      "titel": "Großer Zukauf",
+      "kurz": "Copra kostete viel Geld.",
+      "text": "Für Copra zahlte Vita Coco rund 139 Mio. $ netto in bar und 35 Mio. $ in Aktien, dazu kommt eine erfolgsabhängige Zahlung. Die Kasse sank bis Ende September 2026 auf 152,0 Mio. $."
+    }
   ],
   "quiz": {
     "frage": "Wo füllt Vita Coco den Großteil seines Kokoswassers ab?",
-    "optionen": ["In eigenen US-Fabriken", "Bei Partnern in Asien", "In Deutschland"],
+    "optionen": [
+      "In eigenen US-Fabriken",
+      "Bei Partnern in Asien",
+      "In Deutschland"
+    ],
     "richtig": 1,
     "text": "Partnerbetriebe in Ländern wie den Philippinen, Thailand und Vietnam füllen ab; Vita Coco selbst entwickelt und vermarktet."
   },
   "belege": [
-    { "titel": "The Vita Coco Company: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung, SEC 8-K)", "url": "https://www.sec.gov/Archives/edgar/data/1482981/000148298126000019/coco-20251231xexx991pressr.htm", "abgerufen": "2026-12-06" },
-    { "titel": "The Vita Coco Company: Jahresbericht 2025 (Form 10-K)", "url": "https://www.sec.gov/Archives/edgar/data/1482981/000148298126000022/coco-20251231.htm", "abgerufen": "2026-12-06" }
+    {
+      "titel": "The Vita Coco Company: Ergebnisse drittes Quartal 2026 (Pressemitteilung, SEC 8-K Anlage 99.1)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1482981/000148298126000183/coco-20260930xexx991pressr.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "The Vita Coco Company: Ergebnisse drittes Quartal 2026 (Finviz)",
+      "url": "https://finviz.com/news/406249/the-vita-coco-company-reports-third-quarter-2026-financial-results-and-raises-full-year-guidance",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "The Vita Coco Company: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung, SEC 8-K)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1482981/000148298126000019/coco-20251231xexx991pressr.htm",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "The Vita Coco Company: Jahresbericht 2025 (Form 10-K)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1482981/000148298126000022/coco-20251231.htm",
+      "abgerufen": "2026-12-06"
+    }
   ]
 }

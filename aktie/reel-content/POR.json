@@ -1,23 +1,58 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "POR",
-  "stand": "2026-12-06",
+  "stand": "2026-12-09",
+  "datenstand": "2026-09-30",
   "hook": "Nur 286 Industriekunden ziehen mehr Strom als alle *Haushalte* zusammen.",
   "satz": "Portland General Electric erzeugt, kauft und verteilt Strom für rund 960.000 Kunden in Oregon, rund um die Stadt Portland.",
   "karte": "Stromversorger in Oregon",
   "bausteine": [
-    { "icon": "bolt", "name": "Erzeugung" },
-    { "icon": "antenna", "name": "Netz" },
-    { "icon": "home", "name": "Kunden" }
+    {
+      "icon": "bolt",
+      "name": "Erzeugung"
+    },
+    {
+      "icon": "antenna",
+      "name": "Netz"
+    },
+    {
+      "icon": "home",
+      "name": "Kunden"
+    }
   ],
   "geldquellen": {
     "gj": 2025,
     "items": [
-      { "name": "Haushalte", "icon": "home", "anteil": 42, "text": "Rund 840.000 Haushaltskunden brachten 1.486 Mio. $ Umsatz." },
-      { "name": "Gewerbe", "icon": "store", "anteil": 28, "text": "Läden, Büros und kleinere Betriebe: 985 Mio. $ Umsatz." },
-      { "name": "Industrie", "icon": "factory", "anteil": 16, "text": "Nur 286 Großkunden wie Chipfabriken und Rechenzentren: 561 Mio. $ Umsatz." },
-      { "name": "Großhandel", "icon": "loop", "anteil": 12, "text": "Überschüssiger Strom wird an andere Versorger verkauft: 418 Mio. $ Umsatz." },
-      { "name": "Sonstiges", "icon": "dots", "anteil": 4, "text": "Weitere Betriebserlöse und von der Aufsicht genehmigte Ausgleichsposten." }
+      {
+        "name": "Haushalte",
+        "icon": "home",
+        "anteil": 42,
+        "text": "Rund 840.000 Haushaltskunden brachten 1.486 Mio. $ Umsatz."
+      },
+      {
+        "name": "Gewerbe",
+        "icon": "store",
+        "anteil": 28,
+        "text": "Läden, Büros und kleinere Betriebe: 985 Mio. $ Umsatz."
+      },
+      {
+        "name": "Industrie",
+        "icon": "factory",
+        "anteil": 16,
+        "text": "Nur 286 Großkunden wie Chipfabriken und Rechenzentren: 561 Mio. $ Umsatz."
+      },
+      {
+        "name": "Großhandel",
+        "icon": "loop",
+        "anteil": 12,
+        "text": "Überschüssiger Strom wird an andere Versorger verkauft: 418 Mio. $ Umsatz."
+      },
+      {
+        "name": "Sonstiges",
+        "icon": "dots",
+        "anteil": 4,
+        "text": "Weitere Betriebserlöse und von der Aufsicht genehmigte Ausgleichsposten."
+      }
     ]
   },
   "schaetzfrage": {
@@ -27,23 +62,80 @@
     "text": "Industriekunden bekamen 2025 35 % des gelieferten Stroms, Haushalte nur 34 %. Beim Umsatz sind es dagegen 18 % zu 48 %."
   },
   "staerken": [
-    { "icon": "pin", "titel": "Festes Versorgungsgebiet", "kurz": "4.000 Quadratmeilen in Oregon.", "text": "PGE beliefert ein vom Staat zugeteiltes Gebiet mit 51 Städten. Die Preise genehmigt die Aufsicht OPUC, inklusive einer erlaubten Eigenkapitalrendite." },
-    { "icon": "chip", "titel": "Rechenzentren wachsen", "kurz": "Industrie-Strom plus 14,1 %.", "text": "Neue Rechenzentren und Hightech-Fabriken ließen die Stromlieferungen an Industriekunden 2025 um 14,1 % steigen." },
-    { "icon": "users", "titel": "Mehr Kunden", "kurz": "10.000 neue Kunden in 2025.", "text": "Das Versorgungsgebiet wächst: 2025 kamen rund 10.000 Kunden dazu. Kein einzelner Kunde bringt mehr als 9 % der Endkundenerlöse." }
+    {
+      "icon": "pin",
+      "titel": "Festes Versorgungsgebiet",
+      "kurz": "4.000 Quadratmeilen in Oregon.",
+      "text": "PGE beliefert ein vom Staat zugeteiltes Gebiet mit 51 Städten. Die Preise genehmigt die Aufsicht OPUC, inklusive einer erlaubten Eigenkapitalrendite."
+    },
+    {
+      "icon": "chip",
+      "titel": "Rechenzentren wachsen",
+      "kurz": "Industrie-Strom plus 14,1 %.",
+      "text": "Neue Rechenzentren und Hightech-Fabriken ließen die Stromlieferungen an Industriekunden 2025 um 14,1 % steigen, in den neun Monaten bis September 2026 um weitere 10,1 %."
+    },
+    {
+      "icon": "users",
+      "titel": "Mehr Kunden",
+      "kurz": "10.000 neue Kunden in 2025.",
+      "text": "Das Versorgungsgebiet wächst: 2025 kamen rund 10.000 Kunden dazu. Kein einzelner Kunde bringt mehr als 9 % der Endkundenerlöse."
+    }
   ],
   "risiken": [
-    { "icon": "leaf", "titel": "Waldbrände", "kurz": "Leitungen können Feuer auslösen.", "text": "Lösen Stromleitungen einen Waldbrand aus, drohen Haftung und Klagen. Nach den Bränden vom Labor Day 2020 musste PGE Anlagen neu aufbauen." },
-    { "icon": "scale", "titel": "Preise vom Staat", "kurz": "Aufsicht entscheidet über Tarife.", "text": "Die Aufsichtsbehörde OPUC muss Preiserhöhungen genehmigen. Werden Kosten nicht anerkannt, bleibt PGE darauf sitzen." },
-    { "icon": "chip", "titel": "Abhängig von Großkunden", "kurz": "Rechenzentren könnten ausbleiben.", "text": "PGE investiert für neue Rechenzentren. Kommen diese nicht oder ziehen weg, lassen sich die Kosten womöglich nicht zurückholen." }
+    {
+      "icon": "leaf",
+      "titel": "Waldbrände",
+      "kurz": "Leitungen können Feuer auslösen.",
+      "text": "Lösen Stromleitungen einen Waldbrand aus, drohen Haftung und Klagen. Nach den Bränden vom Labor Day 2020 musste PGE Anlagen neu aufbauen."
+    },
+    {
+      "icon": "scale",
+      "titel": "Preise vom Staat",
+      "kurz": "Aufsicht entscheidet über Tarife.",
+      "text": "Die Aufsicht OPUC muss Preiserhöhungen genehmigen. Ab Juli 2027 beantragt PGE rund 4,8 % mehr. Werden Kosten nicht anerkannt, bleibt PGE darauf sitzen."
+    },
+    {
+      "icon": "globe",
+      "titel": "Großer Zukauf in Washington",
+      "kurz": "1,9 Mrd. $ für PacifiCorp-Gebiet.",
+      "text": "Im Februar 2026 vereinbarte PGE, das Stromgeschäft von PacifiCorp in Washington mit rund 140.000 Kunden zu übernehmen. Mehrere Behörden müssen noch zustimmen."
+    }
   ],
   "quiz": {
     "frage": "Wie viele Kunden versorgt Portland General Electric mit Strom?",
-    "optionen": ["Rund 96.000", "Rund 960.000", "Rund 9,6 Millionen"],
+    "optionen": [
+      "Rund 96.000",
+      "Rund 960.000",
+      "Rund 9,6 Millionen"
+    ],
     "richtig": 1,
     "text": "Ende 2025 waren es rund 960.000 Kunden, fast alle davon Haushalte, alle im Bundesstaat Oregon."
   },
   "belege": [
-    { "titel": "Portland General Electric: Jahresbericht 2025 (Form 10-K, Kunden, Erlöse, Risiken)", "url": "https://www.sec.gov/Archives/edgar/data/784977/000119312526052750/por-20251231.htm", "abgerufen": "2026-12-06" },
-    { "titel": "Portland General Electric: Ergebnisse Gesamtjahr 2025 (Pressemitteilung)", "url": "https://www.sec.gov/Archives/edgar/data/784977/000119312526052759/por-ex99_1.htm", "abgerufen": "2026-12-06" }
+    {
+      "titel": "Portland General Electric: Jahresbericht 2025 (Form 10-K, Kunden, Erlöse, Risiken)",
+      "url": "https://www.sec.gov/Archives/edgar/data/784977/000119312526052750/por-20251231.htm",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "Portland General Electric: Ergebnisse Gesamtjahr 2025 (Pressemitteilung)",
+      "url": "https://www.sec.gov/Archives/edgar/data/784977/000119312526052759/por-ex99_1.htm",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "Portland General Electric: Ergebnisse drittes Quartal 2026 (Pressemitteilung)",
+      "url": "https://finviz.com/news/411117/portland-general-electric-announces-third-quarter-2026-results",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "OPB: PGE kauft Washingtoner Geschäft von PacifiCorp (17.02.2026)",
+      "url": "https://www.opb.org/article/2026/02/17/portland-general-electric-pacificorp-oregon-washington/",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "SEC: Portland General Electric, Meldungen (8-K)",
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0000784977&type=8-K",
+      "abgerufen": "2026-12-09"
+    }
   ]
 }

@@ -1,23 +1,58 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "FBP",
-  "stand": "2026-12-06",
+  "stand": "2026-12-09",
+  "datenstand": "2026-09-30",
   "hook": "Eine Bank, die fast ihr ganzes Geld mit *Zinsen* verdient.",
   "satz": "Bankkonzern aus Puerto Rico mit Krediten, Konten und Karten für Privatleute und Firmen, auch in Florida und auf den Jungferninseln.",
   "karte": "Großbank in Puerto Rico",
   "bausteine": [
-    { "icon": "bank", "name": "Kredite" },
-    { "icon": "wallet", "name": "Einlagen" },
-    { "icon": "card", "name": "Karten" }
+    {
+      "icon": "bank",
+      "name": "Kredite"
+    },
+    {
+      "icon": "wallet",
+      "name": "Einlagen"
+    },
+    {
+      "icon": "card",
+      "name": "Karten"
+    }
   ],
   "geldquellen": {
     "gj": 2025,
     "items": [
-      { "name": "Zinserträge", "icon": "pct", "anteil": 89, "text": "Zinsen aus Krediten und Wertpapieren. 1.123 Mio. $ im Jahr 2025, vor Zinskosten." },
-      { "name": "Karten und Zahlungen", "icon": "card", "anteil": 4, "text": "Gebühren aus Kredit- und Debitkarten und der Zahlungsabwicklung. 47 Mio. $." },
-      { "name": "Kontogebühren", "icon": "wallet", "anteil": 3, "text": "Gebühren für Einlagenkonten. 39 Mio. $." },
-      { "name": "Hypothekengeschäft", "icon": "home", "anteil": 1, "text": "Erträge aus Vergabe und Verwaltung von Hauskrediten. 14 Mio. $." },
-      { "name": "Sonstiges", "icon": "dots", "anteil": 2, "text": "Übrige Erträge, zusammen 31 Mio. $." }
+      {
+        "name": "Zinserträge",
+        "icon": "pct",
+        "anteil": 89,
+        "text": "Zinsen aus Krediten und Wertpapieren. 1.123 Mio. $ im Jahr 2025, vor Zinskosten."
+      },
+      {
+        "name": "Karten und Zahlungen",
+        "icon": "card",
+        "anteil": 4,
+        "text": "Gebühren aus Kredit- und Debitkarten und der Zahlungsabwicklung. 47 Mio. $."
+      },
+      {
+        "name": "Kontogebühren",
+        "icon": "wallet",
+        "anteil": 3,
+        "text": "Gebühren für Einlagenkonten. 39 Mio. $."
+      },
+      {
+        "name": "Hypothekengeschäft",
+        "icon": "home",
+        "anteil": 1,
+        "text": "Erträge aus Vergabe und Verwaltung von Hauskrediten. 14 Mio. $."
+      },
+      {
+        "name": "Sonstiges",
+        "icon": "dots",
+        "anteil": 2,
+        "text": "Übrige Erträge, zusammen 31 Mio. $."
+      }
     ]
   },
   "schaetzfrage": {
@@ -27,23 +62,75 @@
     "text": "254 Mio. $ Zinskosten bei 1.123 Mio. $ Zinserträgen. Übrig blieben 869 Mio. $ Zinsüberschuss."
   },
   "staerken": [
-    { "icon": "chart", "titel": "Rekordgewinn", "kurz": "344,9 Mio. $ im Jahr 2025.", "text": "Der Gewinn stieg 2025 auf 344,9 Mio. $ nach 298,7 Mio. $ im Vorjahr. Die Rendite auf das Vermögen lag bei 1,81 %." },
-    { "icon": "pct", "titel": "Hohe Zinsmarge", "kurz": "4,68 % im vierten Quartal.", "text": "Die Nettozinsmarge, also was die Bank zwischen Kredit- und Einlagenzinsen verdient, stieg im vierten Quartal 2025 auf 4,68 %." },
-    { "icon": "gear", "titel": "Schlanke Kosten", "kurz": "Effizienzquote unter 50 %.", "text": "Im vierten Quartal 2025 lag die Effizienzquote bei 49,33 %: Für 100 $ Erträge fielen gut 49 $ Kosten an." }
+    {
+      "icon": "chart",
+      "titel": "Rekordgewinn",
+      "kurz": "344,9 Mio. $ im Jahr 2025.",
+      "text": "Der Gewinn stieg 2025 auf 344,9 Mio. $ nach 298,7 Mio. $ im Vorjahr. In den ersten neun Monaten 2026 kamen 281,0 Mio. $ zusammen."
+    },
+    {
+      "icon": "pct",
+      "titel": "Hohe Zinsmarge",
+      "kurz": "4,73 % im dritten Quartal 2026.",
+      "text": "Die Nettozinsmarge, also was die Bank zwischen Kredit- und Einlagenzinsen verdient, lag im dritten Quartal 2026 bei 4,73 %, nach 4,87 % im Quartal davor."
+    },
+    {
+      "icon": "gear",
+      "titel": "Schlanke Kosten",
+      "kurz": "Effizienzquote um 50 %.",
+      "text": "Im dritten Quartal 2026 lag die Effizienzquote bei 50,06 %: Für 100 $ Erträge fielen rund 50 $ Kosten an."
+    }
   ],
   "risiken": [
-    { "icon": "pin", "titel": "Abhängig von Puerto Rico", "kurz": "Eine Inselwirtschaft trägt viel.", "text": "Der größte Teil von Krediten und Einlagen stammt aus Puerto Rico. Wirtschaftliche oder politische Probleme dort treffen die Bank direkt." },
-    { "icon": "drop", "titel": "Wirbelstürme", "kurz": "Naturkatastrophen in der Karibik.", "text": "Puerto Rico, Florida und die Jungferninseln liegen in einem Hurrikangebiet. Schwere Stürme können Kreditnehmer und Filialen treffen." },
-    { "icon": "card", "titel": "Kreditausfälle", "kurz": "86 Mio. $ Vorsorge für Kredite.", "text": "Für mögliche Kreditausfälle legte die Bank 2025 rund 86 Mio. $ zurück, mehr als die 63 Mio. $ im Vorjahr." }
+    {
+      "icon": "pin",
+      "titel": "Abhängig von Puerto Rico",
+      "kurz": "Eine Inselwirtschaft trägt viel.",
+      "text": "Der größte Teil von Krediten und Einlagen stammt aus Puerto Rico. Wirtschaftliche oder politische Probleme dort treffen die Bank direkt."
+    },
+    {
+      "icon": "drop",
+      "titel": "Wirbelstürme",
+      "kurz": "Naturkatastrophen in der Karibik.",
+      "text": "Puerto Rico, Florida und die Jungferninseln liegen in einem Hurrikangebiet. Schwere Stürme können Kreditnehmer und Filialen treffen."
+    },
+    {
+      "icon": "card",
+      "titel": "Kreditausfälle",
+      "kurz": "49,2 Mio. $ Vorsorge in neun Monaten.",
+      "text": "Für mögliche Kreditausfälle legte die Bank in den ersten neun Monaten 2026 49,2 Mio. $ zurück, 2025 waren es rund 86 Mio. $ im ganzen Jahr."
+    }
   ],
   "quiz": {
     "frage": "Wo sitzt First BanCorp?",
-    "optionen": ["Florida", "Puerto Rico", "Kuba"],
+    "optionen": [
+      "Florida",
+      "Puerto Rico",
+      "Kuba"
+    ],
     "richtig": 1,
     "text": "First BanCorp kommt aus Puerto Rico und ist auch in Florida und auf den Jungferninseln tätig."
   },
   "belege": [
-    { "titel": "First BanCorp: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung, PDF)", "url": "https://s29.q4cdn.com/196528818/files/doc_financials/2025/q4/Press-Release-Q42025-vFinal.pdf", "abgerufen": "2026-12-06" },
-    { "titel": "Business Wire: First BanCorp Announces Earnings for the Quarter and Year Ended December 31, 2025", "url": "https://www.businesswire.com/news/home/20260127184155/en/First-BanCorp.-Announces-Earnings-for-the-Quarter-and-Year-Ended-December-31-2025", "abgerufen": "2026-12-06" }
+    {
+      "titel": "First BanCorp: Ergebnisse drittes Quartal 2026 (Business Wire über Finviz, 22.10.2026)",
+      "url": "https://finviz.com/news/406270/first-bancorp-announces-earnings-for-the-quarter-ended-september-30-2026",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "First BanCorp: Rücktritt des Finanzchefs Orlando Berges, Nachfolger Said Ortiz (Business Wire, 09.02.2026)",
+      "url": "https://www.businesswire.com/news/home/20260209781481/en/First-BanCorp.-Announces-Retirement-of-Chief-Financial-Officer-Orlando-Berges-and-Appointment-of-Successor-Said-Ortiz",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "First BanCorp: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung, PDF)",
+      "url": "https://s29.q4cdn.com/196528818/files/doc_financials/2025/q4/Press-Release-Q42025-vFinal.pdf",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "Business Wire: First BanCorp Announces Earnings for the Quarter and Year Ended December 31, 2025",
+      "url": "https://www.businesswire.com/news/home/20260127184155/en/First-BanCorp.-Announces-Earnings-for-the-Quarter-and-Year-Ended-December-31-2025",
+      "abgerufen": "2026-12-06"
+    }
   ]
 }

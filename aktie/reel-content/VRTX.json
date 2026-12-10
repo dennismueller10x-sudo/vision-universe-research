@@ -1,21 +1,45 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "VRTX",
-  "stand": "2026-12-06",
+  "stand": "2026-12-09",
   "hook": "Fast der ganze Umsatz hängt an *einer* seltenen Krankheit.",
-  "satz": "Vertex entwickelt Medikamente gegen die Erbkrankheit Mukoviszidose und baut daneben Schmerzmittel und Gentherapien auf.",
+  "satz": "Vertex entwickelt Mittel gegen die Erbkrankheit Mukoviszidose und baut daneben Schmerzmittel, Gentherapien und seit 2026 Mittel gegen Hormonstörungen auf.",
   "karte": "Spezialist für Mukoviszidose",
   "bausteine": [
-    { "icon": "flask", "name": "Forschung" },
-    { "icon": "health", "name": "Mukoviszidose" },
-    { "icon": "rocket", "name": "Neue Mittel" }
+    {
+      "icon": "flask",
+      "name": "Forschung"
+    },
+    {
+      "icon": "health",
+      "name": "Mukoviszidose"
+    },
+    {
+      "icon": "rocket",
+      "name": "Neue Mittel"
+    }
   ],
   "geldquellen": {
     "gj": 2025,
     "items": [
-      { "name": "Trikafta/Kaftrio", "icon": "health", "anteil": 86, "text": "Dreifach-Kombination gegen Mukoviszidose, in Europa als Kaftrio verkauft. 10,31 Mrd. $ Umsatz." },
-      { "name": "Alyftrek", "icon": "rocket", "anteil": 7, "text": "Neueres Mukoviszidose-Mittel, das nur einmal am Tag genommen wird. 838 Mio. $ Umsatz." },
-      { "name": "Übrige Medikamente", "icon": "dots", "anteil": 7, "text": "Ältere Mukoviszidose-Mittel, dazu Casgevy (116 Mio. $) und das Schmerzmittel Journavx (60 Mio. $)." }
+      {
+        "name": "Trikafta/Kaftrio",
+        "icon": "health",
+        "anteil": 86,
+        "text": "Dreifach-Kombination gegen Mukoviszidose, in Europa als Kaftrio verkauft. 10,31 Mrd. $ Umsatz."
+      },
+      {
+        "name": "Alyftrek",
+        "icon": "rocket",
+        "anteil": 7,
+        "text": "Neueres Mukoviszidose-Mittel, das nur einmal am Tag genommen wird. 838 Mio. $ Umsatz."
+      },
+      {
+        "name": "Übrige Medikamente",
+        "icon": "dots",
+        "anteil": 7,
+        "text": "Ältere Mukoviszidose-Mittel, dazu Casgevy (116 Mio. $) und das Schmerzmittel Journavx (60 Mio. $)."
+      }
     ]
   },
   "schaetzfrage": {
@@ -25,24 +49,81 @@
     "text": "10,31 von 12,0 Mrd. $ Umsatz kamen 2025 aus Trikafta/Kaftrio."
   },
   "staerken": [
-    { "icon": "star", "titel": "Führend bei Mukoviszidose", "kurz": "Mittel für die Ursache der Krankheit.", "text": "Die Medikamente von Vertex setzen an der Ursache der Mukoviszidose an und werden dauerhaft eingenommen. 2025 stieg der Umsatz um 9 % auf 12,0 Mrd. $." },
-    { "icon": "rocket", "titel": "Drei neue Produkte", "kurz": "Alyftrek, Journavx und Casgevy.", "text": "Mit Alyftrek, dem Schmerzmittel Journavx und der Gentherapie Casgevy sind drei neue Mittel auf dem Markt. Casgevy brachte 2025 116 Mio. $ Umsatz." },
-    { "icon": "pct", "titel": "Hohe Marge", "kurz": "Viel Gewinn je Dollar Umsatz.", "text": "Bei 12,0 Mrd. $ Umsatz blieben 2025 rund 4,2 Mrd. $ operativer Gewinn. Das gibt Spielraum für die eigene Forschung." }
+    {
+      "icon": "star",
+      "titel": "Führend bei Mukoviszidose",
+      "kurz": "Mittel für die Ursache der Krankheit.",
+      "text": "Die Medikamente von Vertex setzen an der Ursache der Mukoviszidose an und werden dauerhaft eingenommen. 2025 stieg der Umsatz um 9 % auf 12,0 Mrd. $."
+    },
+    {
+      "icon": "rocket",
+      "titel": "Drei neue Produkte",
+      "kurz": "Alyftrek, Journavx, Casgevy und mehr.",
+      "text": "In den ersten neun Monaten 2026 brachte Alyftrek 1,70 Mrd. $ Umsatz und die Gentherapie Casgevy 219 Mio. $. Mit Crinetics kam 2026 Palsonify gegen eine Hormonstörung dazu."
+    },
+    {
+      "icon": "pct",
+      "titel": "Hohe Marge",
+      "kurz": "Viel Gewinn je Dollar Umsatz.",
+      "text": "Bei 12,0 Mrd. $ Umsatz blieben 2025 rund 4,2 Mrd. $ operativer Gewinn. Das gibt Spielraum für die eigene Forschung."
+    }
   ],
   "risiken": [
-    { "icon": "pin", "titel": "Abhängigkeit von einem Gebiet", "kurz": "Mukoviszidose trägt fast alles.", "text": "Rund 86 % des Umsatzes kommen aus einem einzigen Medikament. Ein besseres Mittel eines Wettbewerbers oder Preisdruck träfe fast das ganze Geschäft." },
-    { "icon": "flask", "titel": "Forschung kann scheitern", "kurz": "Studien enden oft ohne Zulassung.", "text": "Neue Medikamente brauchen lange und teure Studien. Viele Wirkstoffe erreichen ihr Ziel nicht, die Ausgaben sind dann verloren." },
-    { "icon": "clock", "titel": "Neue Mittel starten langsam", "kurz": "Hohe Kosten, noch wenig Umsatz.", "text": "Journavx brachte 2025 erst 60 Mio. $ Umsatz, während die Kosten für die Markteinführung stiegen. Bei Casgevy wurden 2025 64 Patienten behandelt." }
+    {
+      "icon": "pin",
+      "titel": "Abhängigkeit von einem Gebiet",
+      "kurz": "Mukoviszidose trägt fast alles.",
+      "text": "2025 kamen rund 86 % des Umsatzes aus Trikafta/Kaftrio, in den ersten neun Monaten 2026 rund 75 %. Ein besseres Mittel eines Wettbewerbers oder Preisdruck träfe den Kern."
+    },
+    {
+      "icon": "flask",
+      "titel": "Forschung kann scheitern",
+      "kurz": "Studien enden oft ohne Zulassung.",
+      "text": "Neue Medikamente brauchen lange und teure Studien. Viele Wirkstoffe erreichen ihr Ziel nicht, die Ausgaben sind dann verloren."
+    },
+    {
+      "icon": "clock",
+      "titel": "Neue Mittel starten langsam",
+      "kurz": "Hohe Kosten, noch wenig Umsatz.",
+      "text": "Journavx brachte in den ersten neun Monaten 2026 erst 137 Mio. $. Im dritten Quartal sank der operative Gewinn auf 713 Mio. $ nach 1,19 Mrd. $, auch durch Kosten der Crinetics-Übernahme."
+    }
   ],
   "quiz": {
     "frage": "Gegen welche Krankheit wirken die wichtigsten Mittel von Vertex?",
-    "optionen": ["Diabetes", "Mukoviszidose", "Bluthochdruck"],
+    "optionen": [
+      "Diabetes",
+      "Mukoviszidose",
+      "Bluthochdruck"
+    ],
     "richtig": 1,
     "text": "Mukoviszidose ist eine Erbkrankheit der Lunge und anderer Organe. Sie trägt den größten Teil des Umsatzes."
   },
   "belege": [
-    { "titel": "Vertex: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung, 12.02.2026)", "url": "https://investors.vrtx.com/news-releases/news-release-details/vertex-reports-fourth-quarter-and-full-year-2025-financial", "abgerufen": "2026-12-06" },
-    { "titel": "Vertex Reports Fourth Quarter and Full Year 2025 Financial Results (Abdruck mit Produkttabelle)", "url": "https://www.biospace.com/press-releases/vertex-reports-fourth-quarter-and-full-year-2025-financial-results", "abgerufen": "2026-12-06" },
-    { "titel": "Vertex Reports Fourth Quarter and Full Year 2025 Financial Results (Business Wire)", "url": "https://www.businesswire.com/news/home/20260212596146/en", "abgerufen": "2026-12-06" }
-  ]
+    {
+      "titel": "Vertex: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung, 12.02.2026)",
+      "url": "https://investors.vrtx.com/news-releases/news-release-details/vertex-reports-fourth-quarter-and-full-year-2025-financial",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Vertex Reports Fourth Quarter and Full Year 2025 Financial Results (Abdruck mit Produkttabelle)",
+      "url": "https://www.biospace.com/press-releases/vertex-reports-fourth-quarter-and-full-year-2025-financial-results",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Vertex Reports Fourth Quarter and Full Year 2025 Financial Results (Business Wire)",
+      "url": "https://www.businesswire.com/news/home/20260212596146/en",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Vertex: Ergebnisse drittes Quartal 2026 (Form 8-K, Exhibit 99.1, 02.11.2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/875320/000087532026000287/ex-991_q32026.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Vertex: Quartalsbericht zum 30.09.2026 (Form 10-Q, Übernahme von Crinetics)",
+      "url": "https://www.sec.gov/Archives/edgar/data/875320/000087532026000291/vrtx-20260930.htm",
+      "abgerufen": "2026-12-09"
+    }
+  ],
+  "datenstand": "2026-09-30"
 }

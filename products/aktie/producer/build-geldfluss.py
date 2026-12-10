@@ -46,11 +46,20 @@ CIK_OVERRIDE = {"XOM": "0000034088"}
 
 
 # ------------------------------------------------------------------------------------------- Netz
+def shared_user_agent(root):
+    """SEC-Kennung aus der einen Stelle im Repo (scripts/quant/sec/http_client.py), wie alle SEC-Laeufe."""
+    if not os.environ.get("SEC_USER_AGENT", "").strip():
+        os.environ.pop("SEC_USER_AGENT", None)  # leer gesetzt (Workflow ohne Secret): Standard der gemeinsamen Stelle
+    sys.path.insert(0, os.path.join(os.path.abspath(root), "scripts"))
+    from quant.sec.http_client import DEFAULT_USER_AGENT
+    return DEFAULT_USER_AGENT
+
+
 class Sec:
     """SEC-Abruf mit Gleichverteilung (≤ 8 Anfragen/s, SEC-Grenze 10/s) und Wiederholung."""
     def __init__(self, ua, rate=7.5):
         if not ua or "@" not in ua:
-            raise SystemExit("SEC_USER_AGENT fehlt (die SEC verlangt eine Kennung mit Kontaktadresse)")
+            raise SystemExit("SEC-Kennung fehlt (scripts/quant/sec/http_client.py, DEFAULT_USER_AGENT)")
         self.h = {"User-Agent": ua, "Accept-Encoding": "gzip"}
         self.gap = 1.0 / rate; self.lock = threading.Lock(); self.last = 0.0; self.count = 0
 
@@ -536,7 +545,7 @@ def main(argv=None):
     uni, n_symbols = load_universe(a.root, only, a.universe_file)
     de = json.load(open(LABELS_DE))
     prev, prev_skip = read_previous(a.out)
-    sec = None if a.offline else Sec(os.environ.get("SEC_USER_AGENT", ""))
+    sec = None if a.offline else Sec(shared_user_agent(a.root))
     rows = {}; skipped = {}; counts = defaultdict(int); lock = threading.Lock()
 
     def cached(t):

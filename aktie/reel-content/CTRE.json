@@ -1,21 +1,45 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "CTRE",
-  "stand": "2026-12-06",
+  "stand": "2026-12-09",
   "hook": "Der Vermieter von *Pflegeheimen*, der die Häuser nicht selbst betreibt.",
   "satz": "Ein Immobilienfonds (REIT), der Pflegeheime und Seniorenwohnungen in den USA und Großbritannien erwirbt und langfristig an Pflegebetreiber vermietet.",
   "karte": "Vermieter von Pflegeimmobilien",
   "bausteine": [
-    { "icon": "building", "name": "Pflegeheime" },
-    { "icon": "key", "name": "Vermietung" },
-    { "icon": "bank", "name": "Kredite" }
+    {
+      "icon": "building",
+      "name": "Pflegeheime"
+    },
+    {
+      "icon": "key",
+      "name": "Vermietung"
+    },
+    {
+      "icon": "bank",
+      "name": "Kredite"
+    }
   ],
   "geldquellen": {
     "gj": 2025,
     "items": [
-      { "name": "Mieten", "icon": "key", "anteil": 77, "text": "Betreiber zahlen Miete und tragen Steuern, Versicherung und Instandhaltung selbst. 368,2 Mio. $." },
-      { "name": "Zinsen aus Krediten", "icon": "bank", "anteil": 20, "text": "Hypotheken- und Mezzanine-Kredite an Pflegebetreiber und sonstige Erträge. 95,5 Mio. $." },
-      { "name": "Finanzierungsforderung", "icon": "pct", "anteil": 2, "text": "Zinsen aus Geschäften, die als Finanzierung gebucht werden. 11,5 Mio. $." }
+      {
+        "name": "Mieten",
+        "icon": "key",
+        "anteil": 77,
+        "text": "Betreiber zahlen Miete und tragen Steuern, Versicherung und Instandhaltung selbst. 368,2 Mio. $."
+      },
+      {
+        "name": "Zinsen aus Krediten",
+        "icon": "bank",
+        "anteil": 20,
+        "text": "Hypotheken- und Mezzanine-Kredite an Pflegebetreiber und sonstige Erträge. 95,5 Mio. $."
+      },
+      {
+        "name": "Finanzierungsforderung",
+        "icon": "pct",
+        "anteil": 2,
+        "text": "Zinsen aus Geschäften, die als Finanzierung gebucht werden. 11,5 Mio. $."
+      }
     ]
   },
   "schaetzfrage": {
@@ -25,24 +49,86 @@
     "text": "Ende 2025 zahlte Ensign 92,1 Mio. $ jährliche Vertragsmiete für 113 Häuser, rund 23 % des Gesamtwerts."
   },
   "staerken": [
-    { "icon": "lock", "titel": "Lange Mietverträge", "kurz": "Verträge über mehr als zehn Jahre.", "text": "Die Mieter schließen meist Verträge über viele Jahre ab und tragen Steuern, Versicherung und Reparaturen selbst (Triple-Net)." },
-    { "icon": "up", "titel": "Jährliche Mieterhöhung", "kurz": "Mieten folgen der Inflation.", "text": "Viele Verträge, auch die mit Ensign, sehen eine jährliche Erhöhung nach dem Verbraucherpreisindex vor." },
-    { "icon": "pin", "titel": "Breit verteilt", "kurz": "34 US-Bundesstaaten und Großbritannien.", "text": "Die Immobilien liegen in 34 Bundesstaaten und in Großbritannien. Kein einzelner Bundesstaat bringt mehr als 19 % des laufenden Umsatzes." }
+    {
+      "icon": "lock",
+      "titel": "Lange Mietverträge",
+      "kurz": "Verträge über mehr als zehn Jahre.",
+      "text": "Die Mieter schließen meist Verträge über viele Jahre ab und tragen Steuern, Versicherung und Reparaturen selbst (Triple-Net)."
+    },
+    {
+      "icon": "up",
+      "titel": "Jährliche Mieterhöhung",
+      "kurz": "Mieten folgen der Inflation.",
+      "text": "Viele Verträge, auch die mit Ensign, sehen eine jährliche Erhöhung nach dem Verbraucherpreisindex vor."
+    },
+    {
+      "icon": "up",
+      "titel": "Wachstum durch Zukäufe",
+      "kurz": "Rund 2,9 Mrd. $ investiert 2026.",
+      "text": "2026 investierte CareTrust bis Anfang November rund 2,9 Mrd. $, auch in Großbritannien. Der Umsatz stieg im dritten Quartal auf 176,4 Mio. $ nach 132,4 Mio. $ im Vorjahr."
+    }
   ],
   "risiken": [
-    { "icon": "users", "titel": "Großer Einzelmieter", "kurz": "Ensign zahlt fast ein Viertel der Miete.", "text": "Kann ein großer Betreiber wie Ensign seine Miete nicht mehr zahlen, fehlen CareTrust schnell erhebliche Einnahmen." },
-    { "icon": "health", "titel": "Abhängig von Staatsgeld", "kurz": "Medicaid und Medicare zahlen viel.", "text": "Pflegeheime leben stark von staatlichen Kostenträgern. Kürzungen bei Medicaid-Sätzen schwächen die Betreiber und damit deren Mietzahlungen." },
-    { "icon": "pct", "titel": "Zinsen und Kapitalbedarf", "kurz": "Wachstum braucht neues Geld.", "text": "Ein REIT schüttet mindestens 90 % des steuerpflichtigen Gewinns aus. Zukäufe finanziert er daher mit neuen Aktien oder Krediten." }
+    {
+      "icon": "users",
+      "titel": "Großer Einzelmieter",
+      "kurz": "Ensign zahlte Ende 2025 fast ein Viertel.",
+      "text": "Kann ein großer Betreiber wie Ensign seine Miete nicht mehr zahlen, fehlen CareTrust schnell erhebliche Einnahmen."
+    },
+    {
+      "icon": "health",
+      "titel": "Abhängig von Staatsgeld",
+      "kurz": "Medicaid und Medicare zahlen viel.",
+      "text": "Pflegeheime leben stark von staatlichen Kostenträgern. Kürzungen bei Medicaid-Sätzen schwächen die Betreiber und damit deren Mietzahlungen."
+    },
+    {
+      "icon": "pct",
+      "titel": "Wachstum braucht neues Geld",
+      "kurz": "Neue Aktien für rund 638 Mio. $.",
+      "text": "Ein REIT schüttet den Großteil des Gewinns aus und bezahlt Zukäufe mit neuen Aktien oder Krediten. Im November 2026 bot CareTrust 17 Mio. neue Aktien für rund 637,5 Mio. $ an."
+    }
   ],
   "quiz": {
     "frage": "Wer betreibt die Pflegeheime von CareTrust?",
-    "optionen": ["CareTrust selbst", "Pflegefirmen als Mieter", "Der Staat"],
+    "optionen": [
+      "CareTrust selbst",
+      "Pflegefirmen als Mieter",
+      "Der Staat"
+    ],
     "richtig": 1,
     "text": "CareTrust vermietet die Häuser an Pflegebetreiber wie Ensign. 2025 kamen 77 % des Umsatzes aus Mieten."
   },
   "belege": [
-    { "titel": "CareTrust REIT: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung)", "url": "https://investor.caretrustreit.com/files/doc_news/CareTrust-REIT-Announces-Fourth-Quarter--Full-Year-2025-Operating-Results-2026.pdf", "abgerufen": "2026-12-06" },
-    { "titel": "CareTrust REIT: Geschäftsbericht 2025 (Form 10-K)", "url": "https://investor.caretrustreit.com/files/doc_financials/2025/ar/ARS-Final.pdf", "abgerufen": "2026-12-06" },
-    { "titel": "CareTrust REIT Announces Fourth Quarter & Full Year 2025 Operating Results (Business Wire)", "url": "https://www.businesswire.com/news/home/20260211543182/en/caretrust-reit-announces-fourth-quarter-full-year-2025-operating-results/", "abgerufen": "2026-12-06" }
-  ]
+    {
+      "titel": "CareTrust REIT: Ergebnisse drittes Quartal 2026 (Pressemitteilung vom 05.11.2026)",
+      "url": "https://finviz.com/news/417864/caretrust-reit-announces-third-quarter-2026-operating-results-updates-2026-guidance",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "CareTrust REIT: Preisfestsetzung der Aktienplatzierung (Pressemitteilung vom 11.11.2026)",
+      "url": "https://finviz.com/news/421354/caretrust-reit-inc-announces-pricing-of-public-offering-of-common-stock",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "SEC: Meldungen von CareTrust REIT (10-Q zum 30.09.2026, 8-K)",
+      "url": "https://data.sec.gov/submissions/CIK0001590717.json",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "CareTrust REIT: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung)",
+      "url": "https://investor.caretrustreit.com/files/doc_news/CareTrust-REIT-Announces-Fourth-Quarter--Full-Year-2025-Operating-Results-2026.pdf",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "CareTrust REIT: Geschäftsbericht 2025 (Form 10-K)",
+      "url": "https://investor.caretrustreit.com/files/doc_financials/2025/ar/ARS-Final.pdf",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "CareTrust REIT Announces Fourth Quarter & Full Year 2025 Operating Results (Business Wire)",
+      "url": "https://www.businesswire.com/news/home/20260211543182/en/caretrust-reit-announces-fourth-quarter-full-year-2025-operating-results/",
+      "abgerufen": "2026-12-06"
+    }
+  ],
+  "datenstand": "2026-09-30"
 }

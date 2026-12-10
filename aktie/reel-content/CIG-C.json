@@ -1,23 +1,58 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "CIG-C",
-  "stand": "2026-12-07",
+  "stand": "2026-12-10",
+  "datenstand": "2026-09-30",
   "hook": "Die Stromerzeugung bringt wenig Umsatz, aber ein *Viertel* des Ergebnisses.",
   "satz": "Cemig versorgt den brasilianischen Bundesstaat Minas Gerais mit Strom und Gas: aus eigenen Wasserkraftwerken, über eigene Leitungen bis ins Haus.",
   "karte": "Stromversorger aus Brasilien",
   "bausteine": [
-    { "icon": "bolt", "name": "Stromnetz" },
-    { "icon": "drop", "name": "Wasserkraft" },
-    { "icon": "factory", "name": "Erdgas" }
+    {
+      "icon": "bolt",
+      "name": "Stromnetz"
+    },
+    {
+      "icon": "drop",
+      "name": "Wasserkraft"
+    },
+    {
+      "icon": "factory",
+      "name": "Erdgas"
+    }
   ],
   "geldquellen": {
     "gj": 2025,
     "items": [
-      { "name": "Stromverteilung", "icon": "home", "anteil": 68, "text": "Strom über das eigene Netz bis zu 9,6 Mio. Kunden. 28,95 Mrd. R$ Umsatz mit Dritten 2025." },
-      { "name": "Stromhandel", "icon": "scale", "anteil": 20, "text": "Kauf und Verkauf von Strom an große Abnehmer. 8,42 Mrd. R$ Umsatz." },
-      { "name": "Gas (Gasmig)", "icon": "drop", "anteil": 7, "text": "Gasmig verteilt als einziger Anbieter Erdgas per Leitung in Minas Gerais. 2,79 Mrd. R$." },
-      { "name": "Stromerzeugung", "icon": "bolt", "anteil": 4, "text": "Vor allem Wasserkraftwerke. 1,60 Mrd. R$ Umsatz mit Dritten, dazu Lieferungen im Konzern." },
-      { "name": "Übertragung", "icon": "antenna", "anteil": 2, "text": "Hochspannungsleitungen, für die Cemig feste Entgelte erhält. 0,87 Mrd. R$." }
+      {
+        "name": "Stromverteilung",
+        "icon": "home",
+        "anteil": 68,
+        "text": "Strom über das eigene Netz bis zu 9,7 Mio. Kunden. 28,95 Mrd. R$ Umsatz mit Dritten 2025."
+      },
+      {
+        "name": "Stromhandel",
+        "icon": "scale",
+        "anteil": 20,
+        "text": "Kauf und Verkauf von Strom an große Abnehmer. 8,42 Mrd. R$ Umsatz."
+      },
+      {
+        "name": "Gas (Gasmig)",
+        "icon": "drop",
+        "anteil": 7,
+        "text": "Gasmig verteilt als einziger Anbieter Erdgas per Leitung in Minas Gerais. 2,79 Mrd. R$."
+      },
+      {
+        "name": "Stromerzeugung",
+        "icon": "bolt",
+        "anteil": 4,
+        "text": "Vor allem Wasserkraftwerke. 1,60 Mrd. R$ Umsatz mit Dritten, dazu Lieferungen im Konzern."
+      },
+      {
+        "name": "Übertragung",
+        "icon": "antenna",
+        "anteil": 2,
+        "text": "Hochspannungsleitungen, für die Cemig feste Entgelte erhält. 0,87 Mrd. R$."
+      }
     ]
   },
   "schaetzfrage": {
@@ -27,23 +62,80 @@
     "text": "2,03 von 8,28 Mrd. R$ EBITDA (Ergebnis vor Zinsen, Steuern und Abschreibungen) kamen 2025 aus der Erzeugung."
   },
   "staerken": [
-    { "icon": "users", "titel": "Großer Kundenstamm", "kurz": "Rund 9,6 Mio. Kunden.", "text": "Im Dezember 2025 stellte Cemig rund 9,6 Mio. Kunden Rechnungen, 192.000 mehr als ein Jahr zuvor." },
-    { "icon": "shield", "titel": "Reguliertes Netzgeschäft", "kurz": "Entgelte von der Aufsicht festgelegt.", "text": "Verteilung und Übertragung sind regulierte Netze. Die Entgelte setzt die Aufsicht fest, das macht Einnahmen planbarer als im freien Handel." },
-    { "icon": "star", "titel": "Hohe Bonität", "kurz": "Moody’s hob die Note 2025 an.", "text": "Moody’s stufte Cemig im September 2025 auf AAA hoch. Die Investitionen erreichten 2025 mit 6,6 Mrd. R$ einen Rekord." }
+    {
+      "icon": "users",
+      "titel": "Großer Kundenstamm",
+      "kurz": "Rund 9,7 Mio. Kunden.",
+      "text": "Im September 2026 stellte Cemig rund 9,7 Mio. Kunden Rechnungen, 176.000 mehr als ein Jahr zuvor."
+    },
+    {
+      "icon": "shield",
+      "titel": "Reguliertes Netzgeschäft",
+      "kurz": "Entgelte von der Aufsicht festgelegt.",
+      "text": "Verteilung und Übertragung sind regulierte Netze. Die Entgelte setzt die Aufsicht fest, das macht Einnahmen planbarer als im freien Handel."
+    },
+    {
+      "icon": "star",
+      "titel": "Hohe Bonität",
+      "kurz": "AAA bei Moody’s und S&P.",
+      "text": "Moody’s stufte Cemig im September 2025 auf AAA hoch, S&P zog 2026 nach. Im September 2026 wählte der Verwaltungsrat Marco Aurélio Martins da Costa Vasconcelos zum Chef."
+    }
   ],
   "risiken": [
-    { "icon": "cal", "titel": "Auslaufende Konzessionen", "kurz": "Große Kraftwerke bis 2027.", "text": "Die Konzessionen der Wasserkraftwerke Emborcação und Nova Ponte laufen laut Bericht 2027 aus. Ohne Verlängerung fehlt diese Erzeugung." },
-    { "icon": "pct", "titel": "Strompreise im Handel", "kurz": "EBITDA im Handel 518 Mio. R$ tiefer.", "text": "Im Stromhandel musste Cemig 2025 offene Positionen zu höheren Preisen schließen. Das senkte das EBITDA dieses Bereichs um 518 Mio. R$." },
-    { "icon": "down", "titel": "Kunden wandern ab", "kurz": "Eigene Solaranlagen, freier Markt.", "text": "Industriekunden wechseln in den freien Strommarkt, andere erzeugen Strom selbst. Im 4. Quartal 2025 sank der Verbrauch der Industrie um 7,7 %." }
+    {
+      "icon": "cal",
+      "titel": "Auslaufende Konzessionen",
+      "kurz": "Große Kraftwerke bis 2027.",
+      "text": "Die Konzessionen der Wasserkraftwerke Emborcação und Nova Ponte laufen laut Bericht 2027 aus. Ohne Verlängerung fehlt diese Erzeugung."
+    },
+    {
+      "icon": "pct",
+      "titel": "Strompreise im Handel",
+      "kurz": "EBITDA im Handel 518 Mio. R$ tiefer.",
+      "text": "Im Stromhandel musste Cemig 2025 offene Positionen zu höheren Preisen schließen. Das senkte das EBITDA dieses Bereichs um 518 Mio. R$."
+    },
+    {
+      "icon": "down",
+      "titel": "Kunden wandern ab",
+      "kurz": "Eigene Solaranlagen, freier Markt.",
+      "text": "Industrie wechselt in den freien Markt. Dort sank der Verbrauch im 3. Quartal 2026 um 1,7 %. Gewinn: 1.717,0 Mio. R$ nach 796,7, dank aufgelöster Rückstellungen."
+    }
   ],
   "quiz": {
     "frage": "Welcher Bereich bringt den meisten Umsatz?",
-    "optionen": ["Stromerzeugung", "Erdgas", "Stromverteilung"],
+    "optionen": [
+      "Stromerzeugung",
+      "Erdgas",
+      "Stromverteilung"
+    ],
     "richtig": 2,
     "text": "Die Verteilung über das eigene Netz brachte 2025 rund 68 % vom Umsatz mit Dritten."
   },
   "belege": [
-    { "titel": "Cemig: Ergebnis-Mitteilung 4. Quartal und Jahr 2025 (Earnings Release)", "url": "https://ri.cemig.com.br/docs/Press-release-Cemig-2025-12-31-q6tmjLKD.pdf", "abgerufen": "2026-12-07" },
-    { "titel": "Cemig: Konzernabschluss 2025 mit Segmentinformation", "url": "https://ri.cemig.com.br/docs/Cemig-2025-12-31-bQLKTDqm.pdf", "abgerufen": "2026-12-07" }
+    {
+      "titel": "Cemig: Ergebnis-Mitteilung 4. Quartal und Jahr 2025 (Earnings Release)",
+      "url": "https://ri.cemig.com.br/docs/Press-release-Cemig-2025-12-31-q6tmjLKD.pdf",
+      "abgerufen": "2026-12-07"
+    },
+    {
+      "titel": "Cemig: Konzernabschluss 2025 mit Segmentinformation",
+      "url": "https://ri.cemig.com.br/docs/Cemig-2025-12-31-bQLKTDqm.pdf",
+      "abgerufen": "2026-12-07"
+    },
+    {
+      "titel": "Cemig: Form 6-K September 2026 mit Ergebnis 2. Quartal 2026, S&P-Note, Vizepräsidenten (SEC)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1157557/000129281426004500/cig20260908_6k.htm",
+      "abgerufen": "2026-12-10"
+    },
+    {
+      "titel": "Cemig: Form 6-K November 2026 mit Wahl des Vorstandschefs und Konzession Sá Carvalho (SEC)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1157557/000129281426005138/cig20261103_6k.htm",
+      "abgerufen": "2026-12-10"
+    },
+    {
+      "titel": "Cemig: Ergebnis-Mitteilung 3. Quartal 2026 (Earnings Release, Investor Relations)",
+      "url": "https://ri.cemig.com.br/en/docs/Press-release-Cemig-2026-09-30-76ghpCgz.pdf",
+      "abgerufen": "2026-12-10"
+    }
   ]
 }

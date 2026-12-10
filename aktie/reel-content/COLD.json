@@ -1,31 +1,78 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "COLD",
-  "stand": "2026-12-06",
+  "stand": "2026-12-09",
   "hook": "Ein Immobilienkonzern, dessen Gebäude fast alle *Kühlschränke* sind.",
-  "satz": "Ein US-Immobilienkonzern (REIT), der 231 Kühl- und Tiefkühllager betreibt und für Lebensmittelfirmen lagert, umschlägt und transportiert.",
+  "satz": "Ein US-Immobilienkonzern (REIT), der Kühl- und Tiefkühllager betreibt und für Lebensmittelfirmen lagert, umschlägt und transportiert.",
   "karte": "Kühlhaus-Vermieter für Lebensmittel",
   "bausteine": [
-    { "icon": "building", "name": "Kühlhäuser" },
-    { "icon": "box", "name": "Lagerdienste" },
-    { "icon": "truck", "name": "Transport" }
+    {
+      "icon": "building",
+      "name": "Kühlhäuser"
+    },
+    {
+      "icon": "box",
+      "name": "Lagerdienste"
+    },
+    {
+      "icon": "truck",
+      "name": "Transport"
+    }
   ],
   "segmente": {
     "gj": 2025,
     "einheit": "Mio. $",
     "items": [
-      { "name": "Lagerhäuser", "icon": "building", "umsatz": 2377.1, "gewinn": 799.5, "text": "Kühllager vermieten und Ware ein- und auslagern. 2.377,1 Mio. $ Umsatz, 799,5 Mio. $ Sparten-Ergebnis (NOI)." },
-      { "name": "Transport", "icon": "truck", "umsatz": 188.2, "gewinn": 31.2, "text": "Organisiert gekühlte Lkw-Transporte. 188,2 Mio. $ Umsatz, 31,2 Mio. $ Sparten-Ergebnis (NOI)." },
-      { "name": "Fremdverwaltung", "icon": "key", "umsatz": 36.5, "gewinn": 8.7, "text": "Betreibt Lager, die anderen gehören. 36,5 Mio. $ Umsatz, 8,7 Mio. $ Sparten-Ergebnis (NOI)." }
+      {
+        "name": "Lagerhäuser",
+        "icon": "building",
+        "umsatz": 2377.1,
+        "gewinn": 799.5,
+        "text": "Kühllager vermieten und Ware ein- und auslagern. 2.377,1 Mio. $ Umsatz, 799,5 Mio. $ Sparten-Ergebnis (NOI)."
+      },
+      {
+        "name": "Transport",
+        "icon": "truck",
+        "umsatz": 188.2,
+        "gewinn": 31.2,
+        "text": "Organisiert gekühlte Lkw-Transporte. 188,2 Mio. $ Umsatz, 31,2 Mio. $ Sparten-Ergebnis (NOI)."
+      },
+      {
+        "name": "Fremdverwaltung",
+        "icon": "key",
+        "umsatz": 36.5,
+        "gewinn": 8.7,
+        "text": "Betreibt Lager, die anderen gehören. 36,5 Mio. $ Umsatz, 8,7 Mio. $ Sparten-Ergebnis (NOI)."
+      }
     ]
   },
   "geldquellen": {
     "gj": 2025,
     "items": [
-      { "name": "Miete und Lagerung", "icon": "building", "anteil": 40, "text": "Kunden zahlen für Stellplätze in den Kühlräumen. 1.031,5 Mio. $." },
-      { "name": "Lagerdienste", "icon": "box", "anteil": 52, "text": "Ein- und Auslagern, Kommissionieren, Schockfrosten. 1.345,6 Mio. $." },
-      { "name": "Transport", "icon": "truck", "anteil": 7, "text": "Gekühlte Transporte zwischen Herstellern, Lagern und Händlern. 188,2 Mio. $." },
-      { "name": "Fremdverwaltung", "icon": "key", "anteil": 1, "text": "Gebühren für das Betreiben fremder Lager. 36,5 Mio. $." }
+      {
+        "name": "Miete und Lagerung",
+        "icon": "building",
+        "anteil": 40,
+        "text": "Kunden zahlen für Stellplätze in den Kühlräumen. 1.031,5 Mio. $."
+      },
+      {
+        "name": "Lagerdienste",
+        "icon": "box",
+        "anteil": 52,
+        "text": "Ein- und Auslagern, Kommissionieren, Schockfrosten. 1.345,6 Mio. $."
+      },
+      {
+        "name": "Transport",
+        "icon": "truck",
+        "anteil": 7,
+        "text": "Gekühlte Transporte zwischen Herstellern, Lagern und Händlern. 188,2 Mio. $."
+      },
+      {
+        "name": "Fremdverwaltung",
+        "icon": "key",
+        "anteil": 1,
+        "text": "Gebühren für das Betreiben fremder Lager. 36,5 Mio. $."
+      }
     ]
   },
   "schaetzfrage": {
@@ -35,24 +82,81 @@
     "text": "2025 brachten die 25 größten Kunden 52 % des Umsatzes der Lagersparte. Im Schnitt sind sie seit über 35 Jahren Kunde."
   },
   "staerken": [
-    { "icon": "globe", "titel": "Großes Kühlnetz", "kurz": "231 Lager, 1,4 Mrd. Kubikfuß.", "text": "Ende 2025 betrieb Americold 231 temperaturgeführte Lager: 188 in Nordamerika, 23 in Europa, 18 in Asien-Pazifik und 2 in Südamerika." },
-    { "icon": "loop", "titel": "Treue Großkunden", "kurz": "Im Schnitt über 35 Jahre dabei.", "text": "Die 25 größten Kunden der Lagersparte arbeiten im Schnitt seit mehr als 35 Jahren mit Americold." },
-    { "icon": "pct", "titel": "Lager als Gewinnquelle", "kurz": "Ein Drittel des Umsatzes bleibt.", "text": "Die Lagersparte behielt 2025 von 2.377,1 Mio. $ Umsatz 799,5 Mio. $ als Sparten-Ergebnis vor Zinsen, Abschreibungen und Zentralkosten." }
+    {
+      "icon": "globe",
+      "titel": "Großes Kühlnetz",
+      "kurz": "231 Lager Ende 2025.",
+      "text": "Ende 2025 betrieb Americold 231 temperaturgeführte Lager: 188 in Nordamerika, 23 in Europa, 18 in Asien-Pazifik und 2 in Südamerika."
+    },
+    {
+      "icon": "bank",
+      "titel": "Schulden gesenkt",
+      "kurz": "1,15 Mrd. $ weniger Schulden.",
+      "text": "Am 31.08.2026 brachte Americold 12 US-Lager in ein Gemeinschaftsunternehmen mit dem Investor EQT ein (EQT hält 70 %) und erhielt rund 1,1 Mrd. $. Die Schulden sanken um 1,15 Mrd. $."
+    },
+    {
+      "icon": "pct",
+      "titel": "Lager als Gewinnquelle",
+      "kurz": "Ein Drittel des Umsatzes bleibt.",
+      "text": "Die Lagersparte behielt 2025 von 2.377,1 Mio. $ Umsatz 799,5 Mio. $ als Sparten-Ergebnis vor Zinsen, Abschreibungen und Zentralkosten."
+    }
   ],
   "risiken": [
-    { "icon": "box", "titel": "Freie Kühlräume", "kurz": "Belegung bei 74,6 %.", "text": "2025 war die Lagersparte im Jahresschnitt zu 74,6 % wirtschaftlich belegt. Leere Kühlräume kosten trotzdem Strom und Personal." },
-    { "icon": "down", "titel": "Rückläufiger Umsatz", "kurz": "Minus 2,4 % und Nettoverlust.", "text": "Der Umsatz sank 2025 um 2,4 % auf 2,6 Mrd. $, unterm Strich stand ein Nettoverlust von 114,5 Mio. $." },
-    { "icon": "users", "titel": "Abhängig von Großkunden", "kurz": "25 Kunden bringen gut die Hälfte.", "text": "Die 25 größten Kunden stehen für 52 % des Lagerumsatzes. Lagert einer von ihnen weniger ein, fehlt viel Umsatz auf einmal." }
+    {
+      "icon": "box",
+      "titel": "Freie Kühlräume",
+      "kurz": "Belegung 76,7 % im 3. Quartal 2026.",
+      "text": "Im dritten Quartal 2026 waren die Lager (ohne die EQT-Lager) zu 76,7 % wirtschaftlich belegt. Leere Kühlräume kosten trotzdem Strom und Personal."
+    },
+    {
+      "icon": "down",
+      "titel": "Abschreibung auf Speziallager",
+      "kurz": "309,6 Mio. $ im 2. Quartal 2026.",
+      "text": "Nach einer Einigung mit einem Kunden, den Betrieb zweier Lager in Lancaster und Plainville zu beenden, schrieb Americold im zweiten Quartal 2026 309,6 Mio. $ ab. Nettoverlust: 342,8 Mio. $."
+    },
+    {
+      "icon": "users",
+      "titel": "Abhängig von Großkunden",
+      "kurz": "25 Kunden bringen gut die Hälfte.",
+      "text": "Die 25 größten Kunden standen 2025 für 52 % des Lagerumsatzes. Lagert einer von ihnen weniger ein, fehlt viel Umsatz auf einmal."
+    }
   ],
   "quiz": {
     "frage": "Wie viele Kühllager betrieb Americold Ende 2025?",
-    "optionen": ["31", "231", "2.310"],
+    "optionen": [
+      "31",
+      "231",
+      "2.310"
+    ],
     "richtig": 1,
     "text": "231 Lager mit rund 1,4 Mrd. Kubikfuß gekühltem Raum, die meisten davon in Nordamerika."
   },
   "belege": [
-    { "titel": "Americold: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Form 8-K, Pressemitteilung)", "url": "https://www.sec.gov/Archives/edgar/data/1455863/000162828026009471/q42025-pressrelease.htm", "abgerufen": "2026-12-06" },
-    { "titel": "Americold Realty Trust: Jahresbericht 2025 (Form 10-K)", "url": "https://www.sec.gov/Archives/edgar/data/1455863/000162828026012274/art-20251231.htm", "abgerufen": "2026-12-06" },
-    { "titel": "Americold: Pressemitteilung Gesamtjahr 2025 (Investor Relations)", "url": "https://ir.americold.com/press-releases/news-details/2026/Americold-Announces-Fourth-Quarter-and-Full-Year-2025-Results/default.aspx", "abgerufen": "2026-12-06" }
-  ]
+    {
+      "titel": "Americold Realty Trust: Jahresbericht 2025 (Form 10-K)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1455863/000162828026012274/art-20251231.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Americold: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Form 8-K, Pressemitteilung)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1455863/000162828026009471/q42025-pressrelease.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Americold: Ergebnisse zweites Quartal 2026 (Pressemitteilung, PDF)",
+      "url": "https://s29.q4cdn.com/867481375/files/doc_financials/2026/q2/V2/Q2-2026-Press-Release.pdf",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Americold: Ergebnisse drittes Quartal 2026 (Pressemitteilung)",
+      "url": "https://stockanalysis.com/news/pr/592-americold-announces-third-quarter-2026-results/",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Americold schließt Gemeinschaftsunternehmen mit EQT ab (Pressemitteilung, 31.08.2026)",
+      "url": "https://www.americold.com/?p=7260",
+      "abgerufen": "2026-12-09"
+    }
+  ],
+  "datenstand": "2026-09-30"
 }

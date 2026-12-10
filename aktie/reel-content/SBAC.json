@@ -1,21 +1,45 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "SBAC",
-  "stand": "2026-12-06",
+  "stand": "2026-12-09",
   "hook": "Die meisten *Masten* stehen im Ausland, das meiste Geld kommt aus den USA.",
-  "satz": "SBA Communications besitzt über 46.000 Funkmasten in Amerika und Afrika und vermietet Platz darauf an Mobilfunknetze.",
+  "satz": "SBA Communications besitzt über 45.000 Funkmasten in Amerika und Afrika und vermietet Platz darauf an Mobilfunknetze.",
   "karte": "Funkmasten in den USA und im Ausland",
   "bausteine": [
-    { "icon": "antenna", "name": "Funkmasten" },
-    { "icon": "globe", "name": "Ausland" },
-    { "icon": "gear", "name": "Aufbau-Dienste" }
+    {
+      "icon": "antenna",
+      "name": "Funkmasten"
+    },
+    {
+      "icon": "globe",
+      "name": "Ausland"
+    },
+    {
+      "icon": "gear",
+      "name": "Aufbau-Dienste"
+    }
   ],
   "geldquellen": {
     "gj": 2025,
     "items": [
-      { "name": "Mastmiete USA", "icon": "antenna", "anteil": 66, "text": "Miete der Netzbetreiber für Plätze auf 17.394 Masten in den USA. Rund 1.866 Mio. $." },
-      { "name": "Mastmiete Ausland", "icon": "globe", "anteil": 25, "text": "Miete für 28.934 Masten außerhalb der USA, im übrigen Amerika und in Afrika. Rund 705 Mio. $." },
-      { "name": "Aufbau-Dienste", "icon": "gear", "anteil": 9, "text": "SBA plant und montiert Antennen im Auftrag der Netzbetreiber. Rund 244 Mio. $." }
+      {
+        "name": "Mastmiete USA",
+        "icon": "antenna",
+        "anteil": 66,
+        "text": "Miete der Netzbetreiber für Plätze auf 17.394 Masten in den USA. Rund 1.866 Mio. $."
+      },
+      {
+        "name": "Mastmiete Ausland",
+        "icon": "globe",
+        "anteil": 25,
+        "text": "Miete für 28.934 Masten außerhalb der USA, im übrigen Amerika und in Afrika. Rund 705 Mio. $."
+      },
+      {
+        "name": "Aufbau-Dienste",
+        "icon": "gear",
+        "anteil": 9,
+        "text": "SBA plant und montiert Antennen im Auftrag der Netzbetreiber. Rund 244 Mio. $."
+      }
     ]
   },
   "schaetzfrage": {
@@ -25,23 +49,71 @@
     "text": "1.866 von 2.571 Mio. $ Mastmiete kamen 2025 aus den USA, von 17.394 der 46.328 Masten."
   },
   "staerken": [
-    { "icon": "antenna", "titel": "Miete statt Bauauftrag", "kurz": "91 % vom Umsatz sind Mastmiete.", "text": "2.571 von 2.815 Mio. $ Umsatz waren 2025 laufende Mieteinnahmen für Mastplätze. Das Geschäft mit einmaligen Aufträgen ist klein." },
-    { "icon": "users", "titel": "Ein Mast, mehrere Mieter", "kurz": "Zusätzliche Antennen kosten wenig.", "text": "Auf einem Mast können mehrere Netzbetreiber Antennen anbringen. Der Mast steht schon, weitere Mieter bringen vor allem zusätzliche Miete." },
-    { "icon": "globe", "titel": "Wachstum im Ausland", "kurz": "Über 2.000 Masten von Millicom.", "text": "Im vierten Quartal 2025 kamen 2.020 Masten aus dem Kauf von Millicom dazu. Die Auslandsmiete stieg in dem Quartal um 15,6 %." }
+    {
+      "icon": "antenna",
+      "titel": "Miete statt Bauauftrag",
+      "kurz": "91 % vom Umsatz sind Mastmiete.",
+      "text": "2.571 von 2.815 Mio. $ Umsatz waren 2025 laufende Mieteinnahmen für Mastplätze. Das Geschäft mit einmaligen Aufträgen ist klein."
+    },
+    {
+      "icon": "users",
+      "titel": "Ein Mast, mehrere Mieter",
+      "kurz": "Zusätzliche Antennen kosten wenig.",
+      "text": "Auf einem Mast können mehrere Netzbetreiber Antennen anbringen. Der Mast steht schon, weitere Mieter bringen vor allem zusätzliche Miete."
+    },
+    {
+      "icon": "globe",
+      "titel": "Wachstum im Ausland",
+      "kurz": "Auslandsmiete plus 13,3 %.",
+      "text": "Im dritten Quartal 2026 stieg die Mastmiete außerhalb der USA auf 211,0 Mio. $, 13,3 % mehr als ein Jahr zuvor. Masten in Chile und Ecuador hat SBA im September 2026 verkauft."
+    }
   ],
   "risiken": [
-    { "icon": "bank", "titel": "Hohe Schulden", "kurz": "12,5 Mrd. $ Nettoschulden.", "text": "Ende 2025 lagen die Nettoschulden bei 12,5 Mrd. $, dem 6,4-Fachen des hochgerechneten bereinigten Jahresergebnisses (EBITDA). Zinsen sind ein großer Kostenblock." },
-    { "icon": "down", "titel": "Heimatmarkt schrumpft leicht", "kurz": "US-Mastmiete zuletzt rückläufig.", "text": "Im vierten Quartal 2025 sank die Mastmiete in den USA um 1,6 % gegenüber dem Vorjahr. Wenige große Netzbetreiber bestimmen dort die Nachfrage." },
-    { "icon": "dollar", "titel": "Fremde Währungen", "kurz": "Wechselkurse bewegen das Ergebnis.", "text": "Ein Viertel des Umsatzes entsteht im Ausland. Ohne Wechselkurseffekte wäre die Auslandsmiete im vierten Quartal um 10,2 % statt 15,6 % gestiegen." }
+    {
+      "icon": "bank",
+      "titel": "Hohe Schulden",
+      "kurz": "12,5 Mrd. $ Nettoschulden.",
+      "text": "Ende September 2026 lagen die Nettoschulden bei 12,5 Mrd. $, dem 6,4-Fachen des hochgerechneten bereinigten Ergebnisses (EBITDA). Zinsen sind ein großer Kostenblock."
+    },
+    {
+      "icon": "down",
+      "titel": "Heimatmarkt schrumpft",
+      "kurz": "US-Mastmiete minus 3,4 %.",
+      "text": "Im dritten Quartal 2026 sank die Mastmiete in den USA auf 454,4 Mio. $, 3,4 % weniger als ein Jahr zuvor. Kündigungen nach Fusionen von Netzbetreibern belasten."
+    },
+    {
+      "icon": "dollar",
+      "titel": "Fremde Währungen",
+      "kurz": "Wechselkurse bewegen das Ergebnis.",
+      "text": "Ein großer Teil der Miete entsteht im Ausland. Ohne Wechselkurseffekte wäre die Auslandsmiete im dritten Quartal 2026 um 9,8 % statt 13,3 % gestiegen."
+    }
   ],
   "quiz": {
     "frage": "Wo stehen die meisten Masten von SBA?",
-    "optionen": ["In den USA", "Außerhalb der USA", "In Europa"],
+    "optionen": [
+      "In den USA",
+      "Außerhalb der USA",
+      "In Europa"
+    ],
     "richtig": 1,
-    "text": "28.934 der 46.328 Masten stehen außerhalb der USA, das meiste Geld kommt trotzdem aus den USA."
+    "text": "Ende 2025 standen 28.934 der 46.328 Masten außerhalb der USA, das meiste Geld kam trotzdem aus den USA."
   },
   "belege": [
-    { "titel": "SBA Communications: Ergebnisse viertes Quartal 2025 (Form 8-K, Pressemitteilung)", "url": "https://www.sec.gov/Archives/edgar/data/1034054/000119312526076767/d106126dex991.htm", "abgerufen": "2026-12-06" },
-    { "titel": "SBA Communications Corporation Reports Fourth Quarter 2025 Results (Business Wire)", "url": "https://www.businesswire.com/news/home/20260226183750/en/SBA-Communications-Corporation-Reports-Fourth-Quarter-2025-Results-Provides-Full-Year-2026-Outlook-and-Declares-Quarterly-Cash-Dividend", "abgerufen": "2026-12-06" }
-  ]
+    {
+      "titel": "SBA Communications: Ergebnisse drittes Quartal 2026 (Pressemitteilung, 02.11.2026)",
+      "url": "https://s21.q4cdn.com/242389464/files/content_files/11-02-2026_Q3-2026-8K-Earnings-Release-FINAL.pdf",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "SBA Communications Corporation Reports Fourth Quarter 2025 Results (Business Wire)",
+      "url": "https://www.businesswire.com/news/home/20260226183750/en/SBA-Communications-Corporation-Reports-Fourth-Quarter-2025-Results-Provides-Full-Year-2026-Outlook-and-Declares-Quarterly-Cash-Dividend",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "SEC: Meldungsliste SBA Communications (10-Q)",
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001034054&type=10-Q",
+      "abgerufen": "2026-12-09"
+    }
+  ],
+  "datenstand": "2026-09-30"
 }

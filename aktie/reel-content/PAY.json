@@ -1,14 +1,24 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "PAY",
-  "stand": "2026-12-06",
+  "stand": "2026-12-09",
+  "datenstand": "2026-09-30",
   "hook": "724 Millionen *Zahlungen* in einem Jahr, vor allem für Rechnungen.",
   "satz": "Ein US-Softwareanbieter, über dessen Plattform Kunden von Versorgern, Versicherern und Behörden ihre Rechnungen online bezahlen.",
   "karte": "Bezahlplattform für Rechnungen",
   "bausteine": [
-    { "icon": "card", "name": "Zahlungen" },
-    { "icon": "code", "name": "Rechnungs-Apps" },
-    { "icon": "bank", "name": "Bankpartner" }
+    {
+      "icon": "card",
+      "name": "Zahlungen"
+    },
+    {
+      "icon": "code",
+      "name": "Rechnungs-Apps"
+    },
+    {
+      "icon": "bank",
+      "name": "Bankpartner"
+    }
   ],
   "schaetzfrage": {
     "frage": "Wie viel Prozent vom Umsatz bleiben nach Gebühren an Kartennetze und Zahlungsabwickler?",
@@ -17,23 +27,75 @@
     "text": "2025 blieben von 1.196,5 Mio. $ Umsatz 386,3 Mio. $ als „Contribution Profit“, also rund 32 %."
   },
   "staerken": [
-    { "icon": "basket", "titel": "Rechnungen, die man zahlen muss", "kurz": "Strom, Wasser, Versicherung.", "text": "Die Kunden von Paymentus sind vor allem Anbieter unverzichtbarer Leistungen wie Versorger, Versicherer und Behörden. Diese Rechnungen kommen jeden Monat." },
-    { "icon": "up", "titel": "Schnelles Wachstum", "kurz": "Umsatz plus 37,3 % in 2025.", "text": "Der Umsatz stieg 2025 um 37,3 % auf 1.196,5 Mio. $, die Zahl der Zahlungen um 21,3 % auf 724,0 Mio." },
-    { "icon": "loop", "titel": "Netzwerk mit Partnern", "kurz": "Banken bringen neue Kunden.", "text": "Partner wie JPMorgan Chase, U.S. Bank und Software-Anbieter wie Oracle bauen Paymentus in ihre Angebote ein und vermitteln neue Rechnungssteller." }
+    {
+      "icon": "basket",
+      "titel": "Rechnungen, die man zahlen muss",
+      "kurz": "Strom, Wasser, Versicherung.",
+      "text": "Die Kunden von Paymentus sind vor allem Anbieter unverzichtbarer Leistungen wie Versorger, Versicherer und Behörden. Diese Rechnungen kommen jeden Monat."
+    },
+    {
+      "icon": "up",
+      "titel": "Schnelles Wachstum",
+      "kurz": "Q3 2026: Umsatz plus 19,8 %.",
+      "text": "2025 stieg der Umsatz um 37,3 % auf 1.196,5 Mio. $. Im dritten Quartal 2026 kamen 372,2 Mio. $ Umsatz (plus 19,8 %) und 219,0 Mio. Zahlungen (plus 20,1 %) hinzu."
+    },
+    {
+      "icon": "loop",
+      "titel": "Netzwerk mit Partnern",
+      "kurz": "Banken bringen neue Kunden.",
+      "text": "Partner wie JPMorgan Chase, U.S. Bank und Software-Anbieter wie Oracle bauen Paymentus in ihre Angebote ein und vermitteln neue Rechnungssteller."
+    }
   ],
   "risiken": [
-    { "icon": "card", "titel": "Hohe Kartengebühren", "kurz": "Zwei Drittel gehen an Netzwerke.", "text": "Ein großer Teil des Umsatzes fließt als Gebühr an Kartennetze und Zahlungsabwickler weiter. Steigen diese Gebühren, schrumpft die Marge." },
-    { "icon": "scale", "titel": "Umstrittene Zusatzgebühren", "kurz": "Kunden zahlen oft eine Gebühr.", "text": "Ein bedeutender Teil des Umsatzes stammt aus Gebühren, die an Verbraucher weitergegeben werden. Laut Jahresbericht sind sie unbeliebt und können strenger reguliert werden." },
-    { "icon": "users", "titel": "Abhängig von Partnern", "kurz": "Banken und Software vermitteln.", "text": "Ein Teil des Umsatzes kommt über Partner. Endet eine wichtige Partnerschaft, kann das Wachstum spürbar leiden." }
+    {
+      "icon": "card",
+      "titel": "Hohe Kartengebühren",
+      "kurz": "Zwei Drittel gehen an Netzwerke.",
+      "text": "Ein großer Teil des Umsatzes fließt als Gebühr an Kartennetze und Zahlungsabwickler weiter. Steigen diese Gebühren, schrumpft die Marge."
+    },
+    {
+      "icon": "scale",
+      "titel": "Umstrittene Zusatzgebühren",
+      "kurz": "Kunden zahlen oft eine Gebühr.",
+      "text": "Ein bedeutender Teil des Umsatzes stammt aus Gebühren, die an Verbraucher weitergegeben werden. Laut Jahresbericht sind sie unbeliebt und können strenger reguliert werden."
+    },
+    {
+      "icon": "users",
+      "titel": "Abhängig von Partnern",
+      "kurz": "Banken und Software vermitteln.",
+      "text": "Ein Teil des Umsatzes kommt über Partner; ein Wiederverkäufer stand am 30.09.2026 für mehr als 10 % der offenen Forderungen. Endet eine wichtige Partnerschaft, leidet das Wachstum."
+    }
   ],
   "quiz": {
     "frage": "Wie viele Zahlungen liefen 2025 über Paymentus?",
-    "optionen": ["72 Millionen", "724 Millionen", "7,2 Milliarden"],
+    "optionen": [
+      "72 Millionen",
+      "724 Millionen",
+      "7,2 Milliarden"
+    ],
     "richtig": 1,
     "text": "724,0 Millionen Zahlungen, 21,3 % mehr als 2024."
   },
   "belege": [
-    { "titel": "Paymentus: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung)", "url": "https://www.barchart.com/story/news/372067/paymentus-reports-fourth-quarter-and-full-year-2025-financial-results", "abgerufen": "2026-12-06" },
-    { "titel": "Paymentus Holdings: Jahresbericht 2025 (Form 10-K)", "url": "https://www.sec.gov/Archives/edgar/data/1841156/000119312526064510/pay-20251231.htm", "abgerufen": "2026-12-06" }
+    {
+      "titel": "Paymentus: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung)",
+      "url": "https://www.barchart.com/story/news/372067/paymentus-reports-fourth-quarter-and-full-year-2025-financial-results",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "Paymentus Holdings: Jahresbericht 2025 (Form 10-K)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1841156/000119312526064510/pay-20251231.htm",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "Paymentus: Ergebnisse drittes Quartal 2026 (Pressemitteilung, SEC 8-K Exhibit 99.1)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1841156/000119312526443656/pay-ex99_1.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "SEC: Paymentus Holdings Form 10-Q, drittes Quartal 2026",
+      "url": "https://www.sec.gov/Archives/edgar/data/1841156/000119312526443966/pay-20260930.htm",
+      "abgerufen": "2026-12-09"
+    }
   ]
 }

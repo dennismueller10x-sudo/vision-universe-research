@@ -1,21 +1,22 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "GMAB",
-  "stand": "2026-12-07",
+  "stand": "2026-12-09",
+  "datenstand": "2026-09-30",
   "hook": "Die Biotech-Firma, die vor allem an *fremden* Verkäufen verdient.",
   "satz": "Ein dänisches Biotech-Unternehmen, das Antikörper gegen Krebs und andere Krankheiten erfindet und an den Verkäufen seiner Partner mitverdient.",
   "karte": "Antikörper-Entwickler aus Dänemark",
   "bausteine": [
-    { "icon": "flask", "name": "Forschung" },
-    { "icon": "coin", "name": "Lizenzen" },
-    { "icon": "health", "name": "Eigene Mittel" }
+    {"icon": "flask", "name": "Forschung"},
+    {"icon": "coin", "name": "Lizenzen"},
+    {"icon": "health", "name": "Eigene Mittel"}
   ],
   "geldquellen": {
     "gj": 2025,
     "items": [
-      { "name": "Lizenzgebühren", "icon": "coin", "anteil": 83, "text": "3.102 Mio. $ 2025, vor allem auf DARZALEX von J&J und Kesimpta von Novartis." },
-      { "name": "Eigene Produktverkäufe", "icon": "health", "anteil": 10, "text": "379 Mio. $ aus eigenen Verkäufen in den USA und Japan, etwa des Krebsmittels EPKINLY." },
-      { "name": "Übrige Erlöse", "icon": "dots", "anteil": 6, "text": "Übrige Einnahmen, unter anderem aus Partnerschaften." }
+      {"name": "Lizenzgebühren", "icon": "coin", "anteil": 83, "text": "3.102 Mio. $ 2025, vor allem auf DARZALEX von J&J und Kesimpta von Novartis."},
+      {"name": "Eigene Produktverkäufe", "icon": "health", "anteil": 10, "text": "379 Mio. $ aus eigenen Verkäufen in den USA und Japan, etwa des Krebsmittels EPKINLY."},
+      {"name": "Übrige Erlöse", "icon": "dots", "anteil": 6, "text": "Übrige Einnahmen, unter anderem aus Partnerschaften."}
     ]
   },
   "schaetzfrage": {
@@ -25,24 +26,29 @@
     "text": "3.102 von 3.720 Mio. $ Umsatz waren 2025 Lizenzgebühren, das sind 83 %."
   },
   "staerken": [
-    { "icon": "up", "titel": "Wachsende Lizenzeinnahmen", "kurz": "Plus 23 % im Jahr 2025.", "text": "Die Lizenzgebühren stiegen 2025 um 585 Mio. $ auf 3.102 Mio. $, vor allem durch höhere Verkäufe von DARZALEX und Kesimpta." },
-    { "icon": "star", "titel": "Starker Partner-Erfolg", "kurz": "DARZALEX: 14,4 Mrd. $ Umsatz.", "text": "J&J verkaufte 2025 DARZALEX gegen Blutkrebs für 14.351 Mio. $. Genmab erhält darauf Lizenzgebühren, ohne den Vertrieb selbst zu tragen." },
-    { "icon": "flask", "titel": "Eigene Pipeline", "kurz": "Mehr Mittel selbst im Verkauf.", "text": "Mit EPKINLY und der Übernahme von Merus samt dem Antikörper Petosemtamab baut Genmab eigene Produkte auf. Eigene Verkäufe: 379 Mio. $ 2025." }
+    {"icon": "up", "titel": "Wachsende Lizenzeinnahmen", "kurz": "Plus 22 % in neun Monaten 2026.", "text": "Der Umsatz stieg in den ersten neun Monaten 2026 auf 3.238 Mio. $, nach 2.662 Mio. $. Die Lizenzgebühren wuchsen auf 2.699 Mio. $, nach 2.219 Mio. $."},
+    {"icon": "star", "titel": "Starker Partner-Erfolg", "kurz": "DARZALEX: 12,4 Mrd. $ in neun Monaten.", "text": "J&J verkaufte DARZALEX gegen Blutkrebs in den ersten neun Monaten 2026 für 12.410 Mio. $, plus 19 %. Genmab erhält darauf Lizenzgebühren, ohne den Vertrieb selbst zu tragen."},
+    {"icon": "flask", "titel": "Eigene Pipeline", "kurz": "Petosemtamab mit positiver Studie.", "text": "Seit der Übernahme von Merus (Dezember 2025) gehört Petosemtamab zu Genmab. Im Oktober 2026 erreichte eine Phase-3-Studie bei Kopf-Hals-Krebs beide Hauptziele."}
   ],
   "risiken": [
-    { "icon": "lock", "titel": "Abhängig von einem Mittel", "kurz": "DARZALEX trägt die Einnahmen.", "text": "Der größte Teil der Lizenzgebühren hängt an DARZALEX. Läuft der Schutz aus oder sinken dessen Verkäufe, fehlt Genmab ein Großteil des Umsatzes." },
-    { "icon": "flask", "titel": "Studienrisiko", "kurz": "Nicht jede Studie gelingt.", "text": "Neue Mittel wie Petosemtamab müssen sich erst in großen Studien beweisen und zugelassen werden. Rückschläge sind in der Biotechnik häufig." },
-    { "icon": "dollar", "titel": "Höhere Kosten", "kurz": "Aufbau von Vertrieb und Studien.", "text": "Die Betriebskosten ohne Übernahmeposten stiegen 2025 auf 2.219 Mio. $, getrieben von Merus, späten Studien und eigenem Vertrieb." }
+    {"icon": "lock", "titel": "Abhängig von einem Mittel", "kurz": "DARZALEX trägt die Einnahmen.", "text": "Der größte Teil der Lizenzgebühren hängt an DARZALEX. Läuft der Schutz aus oder sinken dessen Verkäufe, fehlt Genmab ein Großteil des Umsatzes."},
+    {"icon": "flask", "titel": "Studien- und Zulassungsrisiko", "kurz": "Ein US-Antrag verzögert sich.", "text": "Im Dezember 2026 verschoben Genmab und AbbVie nach Rückmeldung der FDA den US-Antrag für Epcoritamab bei neu erkranktem Lymphom. Erst soll eine weitere unabhängige Prüfung der Daten folgen."},
+    {"icon": "bank", "titel": "Schulden nach Zukauf", "kurz": "4.992 Mio. $ Kredite Ende September.", "text": "Für den Kauf von Merus löste Genmab seine Wertpapiere auf. Die Kredite lagen Ende September 2026 bei 4.992 Mio. $. Der Nettogewinn sank in neun Monaten auf 698 Mio. $, nach 932 Mio. $."}
   ],
   "quiz": {
     "frage": "Wer verkauft das Blutkrebsmittel DARZALEX, an dem Genmab mitverdient?",
-    "optionen": ["Novartis", "Johnson & Johnson", "Genmab selbst"],
+    "optionen": [
+      "Novartis",
+      "Johnson & Johnson",
+      "Genmab selbst"
+    ],
     "richtig": 1,
     "text": "J&J verkauft DARZALEX und zahlt Genmab Lizenzgebühren. Der Umsatz des Mittels lag 2025 bei 14.351 Mio. $."
   },
   "belege": [
-    { "titel": "Genmab: Jahresbericht 2025 veröffentlicht (Mitteilung, GlobeNewswire)", "url": "https://www.globenewswire.com/news-release/2026/02/17/3239535/0/en/Genmab-Publishes-2025-Annual-Report.html", "abgerufen": "2026-12-07" },
-    { "titel": "Genmab A/S: Jahresbericht 2025 (Ritzau)", "url": "https://via.ritzau.dk/pressemeddelelse/14795965/genmab-as?lang=en", "abgerufen": "2026-12-07" },
-    { "titel": "Genmab: Jahresbericht 2025 (ESEF-Fassung)", "url": "https://filings.xbrl.org/529900MTJPDPE4MHJ122/2025-12-31/ESEF/DK/0/genmab-2025-12-31-1-en/reports/genmab-2025-12-31-1-en.xhtml", "abgerufen": "2026-12-07" }
+    {"titel": "Genmab: Zwischenbericht erste neun Monate 2026 (Form 6-K, 05.11.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1434265/000143426526000146/genmabinterimreportq32026.htm", "abgerufen": "2026-12-09"},
+    {"titel": "Genmab und AbbVie: Zeitplan für Epcoritamab-Antrag (Form 6-K, 04.12.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1434265/000143426526000177/gmab_20261204xex99d1.htm", "abgerufen": "2026-12-09"},
+    {"titel": "Genmab: Jahresbericht 2025 veröffentlicht (Mitteilung, GlobeNewswire)", "url": "https://www.globenewswire.com/news-release/2026/02/17/3239535/0/en/Genmab-Publishes-2025-Annual-Report.html", "abgerufen": "2026-12-07"},
+    {"titel": "Genmab: Jahresbericht 2025 (ESEF-Fassung)", "url": "https://filings.xbrl.org/529900MTJPDPE4MHJ122/2025-12-31/ESEF/DK/0/genmab-2025-12-31-1-en/reports/genmab-2025-12-31-1-en.xhtml", "abgerufen": "2026-12-07"}
   ]
 }

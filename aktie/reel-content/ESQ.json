@@ -1,9 +1,10 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "ESQ",
-  "stand": "2026-12-06",
+  "stand": "2026-12-09",
+  "datenstand": "2026-09-30",
   "hook": "Eine Bank, deren wichtigste Kunden *Anwaltskanzleien* sind.",
-  "satz": "Eine Bank aus Jericho (New York), die vor allem Kanzleien und Klagen finanziert und für kleine Händler Kartenzahlungen abwickelt.",
+  "satz": "Eine Bank aus Jericho (New York), die vor allem Kanzleien und Klagen finanziert und für kleine Händler Kartenzahlungen abwickelt. Seit August 2026 gehört Signature dazu.",
   "karte": "Bank für Kanzleien und Händler",
   "bausteine": [
     { "icon": "scale", "name": "Kanzleikredite" },
@@ -14,7 +15,7 @@
     "gj": 2025,
     "items": [
       { "name": "Zinsüberschuss", "icon": "bank", "anteil": 83, "text": "Zinsen vor allem aus Krediten an Kanzleien, abzüglich Einlagenzinsen. Rund 121,5 Mio. $." },
-      { "name": "Zahlungsabwicklung", "icon": "card", "anteil": 14, "text": "Gebühren für 39,5 Mrd. $ Kartenumsatz kleiner Händler. 20,2 Mio. $." },
+      { "name": "Zahlungsabwicklung", "icon": "card", "anteil": 14, "text": "Gebühren für den Kartenumsatz kleiner Händler. 2025 der zweitgrößte Posten nach dem Zinsüberschuss." },
       { "name": "Sonstiges", "icon": "dots", "anteil": 3, "text": "Gebühren für ausgelagerte Kundeneinlagen (Sweep) und weitere Erträge." }
     ]
   },
@@ -27,12 +28,12 @@
   "staerken": [
     { "icon": "pct", "titel": "Hohe Zinsmarge", "kurz": "6,02 % Nettozinsmarge 2025.", "text": "Kredite an Kanzleien bringen hohe Zinsen, während die Einlagen günstig sind: Die Kerneinlagen kosteten Ende 2025 rund 1 % Zins." },
     { "icon": "scale", "titel": "Spezialwissen Recht", "kurz": "Nische Prozessfinanzierung.", "text": "Esquire bietet Kanzleien in den ganzen USA passende Kredite, Konten und Treuhandkonten für Vergleichsgelder an." },
-    { "icon": "card", "titel": "Zweites Standbein", "kurz": "93.000 kleine Händler.", "text": "Die Zahlungsplattform wickelte 2025 Kartenzahlungen über 39,5 Mrd. $ in 590,4 Mio. Transaktionen ab." }
+    { "icon": "card", "titel": "Zweites Standbein", "kurz": "93.000 kleine Händler.", "text": "Die Zahlungsplattform von Esquire wickelte im dritten Quartal 2026 Kartenzahlungen über 10,5 Mrd. $ in 152,2 Mio. Transaktionen ab (ohne Signature)." }
   ],
   "risiken": [
     { "icon": "scale", "titel": "Abhängig von Rechtsbranche", "kurz": "Ein Kundenkreis dominiert.", "text": "Produkte für die Rechtsbranche sind eine wesentliche Einnahmequelle. Änderungen dort, etwa bei Massenklagen, treffen die Bank direkt." },
-    { "icon": "building", "titel": "Mehrfamilienhaus-Kredite", "kurz": "21,2 % des Kreditbuchs.", "text": "Kredite auf Mietshäuser sind der größte Immobilienblock: 372,8 Mio. $ Ende 2025. 2025 musste die Bank einen davon um 2,9 Mio. $ abschreiben." },
-    { "icon": "down", "titel": "Händlerrisiken", "kurz": "Zahlungserlöse leicht gesunken.", "text": "Die Erlöse aus Zahlungsabwicklung sanken 2025 um 0,66 Mio. $, weil Esquire seine Händler-Auswahl änderte. Ein Händlerkredit kostete 3,3 Mio. $." }
+    { "icon": "building", "titel": "Zukauf eingliedern", "kurz": "Signature seit 1. August 2026.", "text": "Mit Signature stieg die Bilanzsumme Ende September 2026 auf 4,81 Mrd. $. Die Nettozinsmarge sank im dritten Quartal auf 5,74 % nach 5,96 % im Quartal davor." },
+    { "icon": "down", "titel": "Händlerrisiken", "kurz": "Zahlungserlöse leicht gesunken.", "text": "Die Erlöse aus Zahlungsabwicklung sanken 2025 um 0,66 Mio. $, weil Esquire seine Händler-Auswahl änderte. Ein Händlerkredit belastete das Ergebnis." }
   ],
   "quiz": {
     "frage": "Wie hoch war Esquires Nettozinsmarge im Jahr 2025?",
@@ -42,6 +43,8 @@
   },
   "belege": [
     { "titel": "Esquire Financial: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1531031/000110465926005642/esq-20260122xex99d1.htm", "abgerufen": "2026-12-06" },
-    { "titel": "Esquire Financial: Jahresbericht 2025 (Form 10-K)", "url": "https://www.sec.gov/Archives/edgar/data/1531031/000110465926027706/esq-20251231x10k.htm", "abgerufen": "2026-12-06" }
+    { "titel": "Esquire Financial: Jahresbericht 2025 (Form 10-K)", "url": "https://www.sec.gov/Archives/edgar/data/1531031/000110465926027706/esq-20251231x10k.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Esquire Financial: Ergebnisse drittes Quartal 2026 (8-K, Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/1531031/000110465926118993/esq-ex99d1.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Esquire Financial: Abschluss der Übernahme von Signature Bancorporation (8-K/A)", "url": "https://www.sec.gov/Archives/edgar/data/1531031/000110465926115958/tm2627509d1_8ka.htm", "abgerufen": "2026-12-09" }
   ]
 }

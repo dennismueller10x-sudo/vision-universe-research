@@ -1,21 +1,46 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "CTAS",
-  "stand": "2026-12-06",
+  "stand": "2026-12-09",
+  "datenstand": "2026-08-31",
   "hook": "Milliarden mit Arbeitskleidung, die niemand *kauft*.",
   "satz": "Cintas vermietet Berufskleidung an Betriebe, wäscht sie jede Woche und liefert dazu Matten, Verbandskästen und Feuerlöscher.",
   "karte": "Berufskleidung zur Miete",
   "bausteine": [
-    { "icon": "users", "name": "Mietkleidung" },
-    { "icon": "truck", "name": "Liefertouren" },
-    { "icon": "shield", "name": "Arbeitsschutz" }
+    {
+      "icon": "users",
+      "name": "Mietkleidung"
+    },
+    {
+      "icon": "truck",
+      "name": "Liefertouren"
+    },
+    {
+      "icon": "shield",
+      "name": "Arbeitsschutz"
+    }
   ],
   "geldquellen": {
     "gj": 2026,
     "items": [
-      { "name": "Mietkleidung, Betrieb", "icon": "loop", "anteil": 77, "text": "Miete und Wäsche von Berufskleidung, dazu Matten, Tücher und Waschraumbedarf. 8,6 Mrd. $." },
-      { "name": "Erste Hilfe, Sicherheit", "icon": "health", "anteil": 12, "text": "Verbandskästen, Schutzausrüstung und Schulungen für Betriebe. 1,4 Mrd. $." },
-      { "name": "Brandschutz u. a.", "icon": "shield", "anteil": 11, "text": "Prüfung von Feuerlöschern und Alarmanlagen sowie Kleidung zum Kauf." }
+      {
+        "name": "Mietkleidung, Betrieb",
+        "icon": "loop",
+        "anteil": 77,
+        "text": "Miete und Wäsche von Berufskleidung, dazu Matten, Tücher und Waschraumbedarf. 8,6 Mrd. $."
+      },
+      {
+        "name": "Erste Hilfe, Sicherheit",
+        "icon": "health",
+        "anteil": 12,
+        "text": "Verbandskästen, Schutzausrüstung und Schulungen für Betriebe. 1,4 Mrd. $."
+      },
+      {
+        "name": "Brandschutz u. a.",
+        "icon": "shield",
+        "anteil": 11,
+        "text": "Prüfung von Feuerlöschern und Alarmanlagen sowie Kleidung zum Kauf."
+      }
     ]
   },
   "schaetzfrage": {
@@ -25,24 +50,95 @@
     "text": "Im Geschäftsjahr 2026 blieben 2,61 von 11,26 Mrd. $ Umsatz als operativer Gewinn, also 23,1 %."
   },
   "staerken": [
-    { "icon": "loop", "titel": "Wiederkehrende Einnahmen", "kurz": "Der Fahrer kommt jede Woche.", "text": "Kunden schließen laufende Verträge für Kleidung und Betriebsbedarf. Das bringt planbare Einnahmen statt einmaliger Verkäufe." },
-    { "icon": "truck", "titel": "Dichtes Tourennetz", "kurz": "Mehr Produkte je Halt.", "text": "Derselbe Fahrer liefert Kleidung, Matten und Verbandsmaterial. Jedes zusätzliche Produkt beim selben Kunden kostet kaum mehr Fahrt." },
-    { "icon": "pct", "titel": "Hohe Marge", "kurz": "Bruttomarge von 50,7 %.", "text": "Im Geschäftsjahr 2026 erreichte die Bruttomarge laut Unternehmen mit 50,7 % einen Höchstwert, das operative Ergebnis lag bei 23,1 % vom Umsatz." }
+    {
+      "icon": "loop",
+      "titel": "Wiederkehrende Einnahmen",
+      "kurz": "Der Fahrer kommt jede Woche.",
+      "text": "Kunden schließen laufende Verträge für Kleidung und Betriebsbedarf. Das bringt planbare Einnahmen statt einmaliger Verkäufe."
+    },
+    {
+      "icon": "truck",
+      "titel": "Dichtes Tourennetz",
+      "kurz": "Mehr Produkte je Halt.",
+      "text": "Derselbe Fahrer liefert Kleidung, Matten und Verbandsmaterial. Jedes zusätzliche Produkt beim selben Kunden kostet kaum mehr Fahrt."
+    },
+    {
+      "icon": "pct",
+      "titel": "Hohe Marge",
+      "kurz": "Bruttomarge von 50,7 %.",
+      "text": "Im Geschäftsjahr 2026 erreichte die Bruttomarge laut Unternehmen 50,7 %, die operative Marge 23,1 %. Im Quartal bis 31.8.2026 stieg der Umsatz um 10,9 % auf 3,01 Mrd. $."
+    }
   ],
   "risiken": [
-    { "icon": "factory", "titel": "Abhängig von Beschäftigung", "kurz": "Weniger Mitarbeiter, weniger Kleidung.", "text": "Bauen Kunden Stellen ab oder schließen Betriebe, brauchen sie weniger Kleidung und Service. Ein Abschwung trifft das Geschäft direkt." },
-    { "icon": "scale", "titel": "Übernahme von UniFirst offen", "kurz": "Die Kartellbehörde prüft.", "text": "Cintas will den Wettbewerber UniFirst übernehmen. Die US-Behörde FTC hat weitere Unterlagen angefordert; Dauer und Ausgang der Prüfung sind offen." },
-    { "icon": "bolt", "titel": "Löhne und Energie", "kurz": "Waschen und Fahren kostet.", "text": "Wäschereien und Lieferflotte brauchen viel Personal, Energie und Kraftstoff. Steigen diese Kosten, muss Cintas die Preise anheben oder verdient weniger." }
+    {
+      "icon": "factory",
+      "titel": "Abhängig von Beschäftigung",
+      "kurz": "Weniger Mitarbeiter, weniger Kleidung.",
+      "text": "Bauen Kunden Stellen ab oder schließen Betriebe, brauchen sie weniger Kleidung und Service. Ein Abschwung trifft das Geschäft direkt."
+    },
+    {
+      "icon": "scale",
+      "titel": "Kartellklage gegen UniFirst-Kauf",
+      "kurz": "FTC will die Übernahme stoppen.",
+      "text": "Anfang Dezember 2026 klagten die FTC und mehrere US-Staaten gegen den Kauf von UniFirst (rund 5,5 Mrd. $). Auch Kanadas Wettbewerbsbehörde will ihn stoppen. Cintas will ihn verteidigen."
+    },
+    {
+      "icon": "bolt",
+      "titel": "Löhne und Energie",
+      "kurz": "Waschen und Fahren kostet.",
+      "text": "Wäschereien und Lieferflotte brauchen viel Personal, Energie und Kraftstoff. Steigen diese Kosten, muss Cintas die Preise anheben oder verdient weniger."
+    }
   ],
   "quiz": {
     "frage": "Womit macht Cintas den meisten Umsatz?",
-    "optionen": ["Verkauf von Kleidung", "Miete von Berufskleidung", "Brandschutz"],
+    "optionen": [
+      "Verkauf von Kleidung",
+      "Miete von Berufskleidung",
+      "Brandschutz"
+    ],
     "richtig": 1,
     "text": "Die Sparte rund um Mietkleidung und Betriebsbedarf bringt 77 % vom Umsatz."
   },
   "belege": [
-    { "titel": "Cintas: Jahresbericht Geschäftsjahr 2026 (Form 10-K, Sparten)", "url": "https://www.sec.gov/Archives/edgar/data/723254/000072325426000028/ctas-20260531.htm", "abgerufen": "2026-12-06" },
-    { "titel": "Cintas Corporation Announces Fiscal 2026 Fourth Quarter and Full Year Results", "url": "https://www.cintas.ca/newsroom/details/news/2026/07/17/cintas-corporation-announces-fiscal-2026-fourth-quarter-and-full-year-results/", "abgerufen": "2026-12-06" },
-    { "titel": "Cintas: Mitteilung zum Geschäftsjahr 2026 (Business Wire)", "url": "https://www.businesswire.com/news/home/20260715947245/en/", "abgerufen": "2026-12-06" }
+    {
+      "titel": "Cintas: Jahresbericht Geschäftsjahr 2026 (Form 10-K, Sparten)",
+      "url": "https://www.sec.gov/Archives/edgar/data/723254/000072325426000028/ctas-20260531.htm",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "Cintas Corporation Announces Fiscal 2026 Fourth Quarter and Full Year Results",
+      "url": "https://www.cintas.ca/newsroom/details/news/2026/07/17/cintas-corporation-announces-fiscal-2026-fourth-quarter-and-full-year-results/",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "Cintas: Mitteilung zum Geschäftsjahr 2026 (Business Wire)",
+      "url": "https://www.businesswire.com/news/home/20260715947245/en/",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "SEC: Meldungen von Cintas (10-Q, 10-K, 8-K)",
+      "url": "https://data.sec.gov/submissions/CIK0000723254.json",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "FTC: Cintas/UniFirst, Klage auf Unterlassung (03.12.2026)",
+      "url": "https://www.ftc.gov/legal-library/browse/cases-proceedings/cintasunifirst-timeline-item-2026-12-03",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Transport Topics: FTC und Bundesstaaten klagen gegen Cintas-UniFirst (Dezember 2026)",
+      "url": "https://www.ttnews.com/articles/ftc-challenge-cintas-unifirst",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Cintas to Acquire UniFirst in $5.5 Billion Transaction (Pressemitteilung, 10.03.2026, bei Barchart)",
+      "url": "https://www.barchart.com/story/news/683727/cintas-to-acquire-unifirst-in-5-5-billion-transaction-that-expands-service-capabilities-enhances-workday-solutions-and-advances-industry-innovation",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "SEC: Cintas Unternehmenszahlen (XBRL, Quartal bis 31.08.2026)",
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000723254.json",
+      "abgerufen": "2026-12-09"
+    }
   ]
 }

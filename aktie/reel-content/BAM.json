@@ -1,35 +1,26 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "BAM",
-  "stand": "2026-12-07",
+  "stand": "2026-12-09",
+  "datenstand": "2026-09-30",
   "hook": "Verwaltet rund *1 Billion* Dollar, die fast alle anderen gehören.",
-  "satz": "Brookfield Asset Management sammelt Geld von Pensionskassen und Anlegern ein und investiert es in Infrastruktur, Energie, Immobilien und Kredite.",
+  "satz": "Brookfield Asset Management legt Geld von Pensionskassen und Anlegern in Sachwerte und Kredite an; im Juli 2026 übernahm sie die restlichen 26 % an Oaktree.",
   "karte": "Vermögensverwalter für Sachwerte",
   "bausteine": [
     { "icon": "users", "name": "Anlegergeld" },
     { "icon": "building", "name": "Sachwerte" },
     { "icon": "dollar", "name": "Gebühren" }
   ],
-  "geldquellen": {
-    "gj": 2025,
-    "items": [
-      { "name": "Kredite", "icon": "bank", "anteil": 31, "text": "Kreditfonds, unter anderem über Oaktree. 1.726 Mio. $ Gebühren 2025." },
-      { "name": "Infrastruktur", "icon": "antenna", "anteil": 23, "text": "Leitungen, Häfen, Datenzentren und Mobilfunkmasten. 1.287 Mio. $ Gebühren." },
-      { "name": "Immobilien", "icon": "building", "anteil": 20, "text": "Büros, Wohnungen, Logistik und Einkaufszentren. 1.090 Mio. $ Gebühren." },
-      { "name": "Erneuerbare Energie", "icon": "bolt", "anteil": 15, "text": "Wasser-, Wind- und Solarkraftwerke. 828 Mio. $ Gebühren." },
-      { "name": "Private Equity", "icon": "factory", "anteil": 10, "text": "Beteiligungen an Unternehmen, etwa aus Industrie und Dienstleistung. 556 Mio. $ Gebühren." }
-    ]
-  },
   "schaetzfrage": {
-    "frage": "Wie viel Prozent der Gebühreneinnahmen 2025 waren feste Verwaltungsgebühren?",
-    "antwort": 89,
+    "frage": "Um wie viel Prozent wuchs das gebührenpflichtige Kapital binnen eines Jahres bis Ende September 2026?",
+    "antwort": 13,
     "einheit": "%",
-    "text": "4.896 von 5.487 Mio. $ Gebühren waren Grundgebühren für die Verwaltung. Erfolgsprämien spielen nur eine kleine Rolle."
+    "text": "Das gebührenpflichtige Kapital stieg bis zum 30. September 2026 auf 682 Mrd. $, rund 13 % mehr als ein Jahr zuvor."
   },
   "staerken": [
     { "icon": "clock", "titel": "Langfristig gebundenes Geld", "kurz": "87 % langfristig oder unbefristet.", "text": "Von 603 Mrd. $ gebührenpflichtigem Kapital Ende 2025 waren 87 % langfristig oder unbefristet angelegt. Das macht die Gebühren gut planbar." },
-    { "icon": "up", "titel": "Wachsendes Kapital", "kurz": "Plus 12 % in einem Jahr.", "text": "Das gebührenpflichtige Kapital stieg 2025 von 539 auf 603 Mrd. $, vor allem durch neu eingesammeltes Geld." },
-    { "icon": "globe", "titel": "Breite Aufstellung", "kurz": "Fünf Anlagefelder weltweit.", "text": "Infrastruktur, erneuerbare Energie, Private Equity, Immobilien und Kredite. Kein Feld bringt mehr als ein Drittel der Gebühren." }
+    { "icon": "up", "titel": "Viel neues Geld", "kurz": "123 Mrd. $ in neun Monaten 2026.", "text": "BAM sammelte im dritten Quartal 2026 rund 25 Mrd. $ ein, seit Jahresbeginn 123 Mrd. $. Das gebührenpflichtige Kapital stieg auf 682 Mrd. $." },
+    { "icon": "globe", "titel": "Breite Aufstellung", "kurz": "Fünf Anlagefelder weltweit.", "text": "Infrastruktur, erneuerbare Energie, Private Equity, Immobilien und Kredite. Ende 2025 lagen 279 Mrd. $ gebührenpflichtiges Kapital in Krediten, 106 Mrd. $ in Infrastruktur." }
   ],
   "risiken": [
     { "icon": "users", "titel": "Abhängig vom Einsammeln", "kurz": "Neues Geld treibt das Wachstum.", "text": "Wenn Pensionskassen und andere Anleger weniger in Fonds investieren, wächst das gebührenpflichtige Kapital langsamer." },
@@ -37,13 +28,15 @@
     { "icon": "pct", "titel": "Zinsen und Bewertungen", "kurz": "Märkte bewegen die Gebühren.", "text": "Ein Teil der Gebühren hängt am Börsenwert der verwalteten Gesellschaften und am Wert der Fonds. Fallen Märkte, sinken auch diese Einnahmen." }
   ],
   "quiz": {
-    "frage": "Welches Anlagefeld brachte 2025 die meisten Gebühren?",
+    "frage": "Welches Anlagefeld hatte Ende 2025 das meiste gebührenpflichtige Kapital?",
     "optionen": ["Immobilien", "Infrastruktur", "Kredite"],
     "richtig": 2,
-    "text": "Kredite brachten 1.726 Mio. $ und damit 31 % der Gebühreneinnahmen."
+    "text": "Kredite hatten Ende 2025 279 Mrd. $ gebührenpflichtiges Kapital, mehr als Infrastruktur mit 106 und Immobilien mit 102 Mrd. $."
   },
   "belege": [
     { "titel": "Brookfield Asset Management: Jahresbericht 2025 (Form 10-K, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1937926/000162828026013098/bam-20251231.htm", "abgerufen": "2026-12-07" },
+    { "titel": "Brookfield Asset Management: Quartalsbericht bis 30.09.2026 (Form 10-Q, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1937926/000162828026071827/bam-20260930.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Brookfield Asset Management: Ergebnisse drittes Quartal 2026 (Form 8-K, Anlage 99.1, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1937926/000117184326007210/exh_991.htm", "abgerufen": "2026-12-09" },
     { "titel": "SEC EDGAR: Berichte von Brookfield Asset Management Ltd.", "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001937926&type=10-K", "abgerufen": "2026-12-07" }
   ]
 }

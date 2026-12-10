@@ -39,9 +39,23 @@
     } catch (e) { return null; }
   }
 
+  /** Uhrzeit HH:MM in deutscher Zeit (Europe/Berlin) mit Zonenkuerzel MEZ/MESZ - nur Formatierung (Owner 10.12.2026:
+      deutsche Kunden); Handelstag und Phase rechnen weiter in New York. */
+  function berlinTime(iso) {
+    var d = new Date(iso);
+    if (!isFinite(d)) return null;
+    try {
+      var hm = new Intl.DateTimeFormat("de-DE", { timeZone: "Europe/Berlin", hour: "2-digit", minute: "2-digit" }).format(d);
+      /* Sommerzeit erkennen ohne Zonennamen (nicht jede Laufzeit kennt "MESZ"): Abstand Berlin - UTC in Stunden. */
+      var h = Number(new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Berlin", hour: "2-digit", hourCycle: "h23" }).format(d));
+      var diff = ((h - d.getUTCHours()) % 24 + 24) % 24;
+      return { time: hm, zone: diff === 2 ? "MESZ" : "MEZ", text: hm + " Uhr " + (diff === 2 ? "MESZ" : "MEZ") };
+    } catch (e) { return null; }
+  }
+
   /**
    * Anzeigezustand aus Antwort, Phase und Bezugskurs (letzter Schluss).
-   * @returns {null|object} {phase, label, price, changePct, at, timeNy, fresh, source}
+   * @returns {null|object} {phase, label, price, changePct, at, timeNy, timeDe, fresh, source}
    */
   /* Bezug fuer die Prozentangabe: nur der Schluss der passenden Sitzung. Nachboerse: Schluss desselben Tages;
      Vorboerse und Nachthandel: der Schluss, den der Anbieter selbst als Vortag nennt (prevDate). Passt das Datum
@@ -70,6 +84,7 @@
       changePct: (function (r) { return isNum(r) ? (item.price / r - 1) * 100 : null; })(bezug(item, referenz, calendar)),
       at: item.at,
       timeNy: nyTime(item.at),
+      timeDe: (function (b) { return b ? b.text : null; })(berlinTime(item.at)),
       fresh: alter >= -60000 && alter <= FRESH_MS,
       source: item.source || null
     };
@@ -130,7 +145,52 @@
     return stop;
   }
 
-  var api = { ENDPOINT: ENDPOINT, POLL_MS: POLL_MS, FRESH_MS: FRESH_MS, view: view, watch: watch, nyTime: nyTime };
+  /* ------------------------------------------------------------------
+     Verlauf ausserhalb der Hauptsitzung (Owner-Auftrag 10.12.2026, Schritt 3):
+     GET /quote/bars?symbol=<T> (worker/src/extended-bars.mjs) liefert 5-Minuten-
+     Punkte seit dem letzten Schluss der Hauptsitzung (Nachboerse, Nachthandel,
+     Vorboerse). Die Seite zeichnet sie als eigenen, gestrichelten Teil unter dem
+     1T-Chart. NUR ANZEIGE (ADR-002): nie in Reihen, Schluesse, Renditen, Scores.
+     ------------------------------------------------------------------ */
+  var BARS_ENDPOINT = "https://live.visionuniverse.de/quote/bars";
+
+  /**
+   * Anzeigezustand des Verlaufs. referenz {price, date} zaehlt nur, wenn date der Sitzung entspricht,
+   * nach deren Schluss der Verlauf beginnt (afterSession) - sonst keine Prozentangabe.
+   * @returns {null|{points:Array<{t:string,v:number,phase:string}>, segments:Array<{phase:string,label:string,index:number}>,
+   *   last:number, changePct:number|null, base:number|null, fromDe:string|null, toDe:string|null, afterSession:string}}
+   */
+  function barsView(d, referenz) {
+    if (!d || d.schemaVersion !== "vu-extended-bars-1.0.0" || d.usage !== "DISPLAY_ONLY" || !Array.isArray(d.points)) return null;
+    var pts = d.points.filter(function (p) { return Array.isArray(p) && isNum(p[1]) && isFinite(Date.parse(p[0])) && EXTENDED[p[2]]; })
+      .map(function (p) { return { t: p[0], v: p[1], phase: p[2] }; });
+    if (pts.length < 2) return null;
+    var segments = [];
+    pts.forEach(function (p, i) {
+      if (!i || pts[i - 1].phase !== p.phase) segments.push({ phase: p.phase, label: (MH && MH.EXTENDED_LABELS[p.phase]) || p.phase, index: i });
+    });
+    var base = referenz && isNum(referenz.price) && referenz.price > 0 && typeof referenz.date === "string" &&
+      d.afterSession && referenz.date.slice(0, 10) === d.afterSession ? referenz.price : null;
+    var last = pts[pts.length - 1].v, von = berlinTime(pts[0].t), bis = berlinTime(pts[pts.length - 1].t);
+    return { points: pts, segments: segments, last: last, base: base, changePct: base ? (last / base - 1) * 100 : null,
+      fromDe: von ? von.time : null, toDe: bis ? bis.text : null, afterSession: d.afterSession || null };
+  }
+
+  /** Einmal abrufen; Promise auf die Antwort oder null (fremde Herkunft, Netzfehler). */
+  function loadBars(symbol, opts) {
+    opts = opts || {};
+    var f = opts.fetchImpl || (typeof fetch === "function" && herkunftFreigegeben() ? fetch.bind(global) : null);
+    var sym = String(symbol || "").toUpperCase();
+    if (!f || !/^[A-Z][A-Z0-9.\-]{0,9}$/.test(sym)) return Promise.resolve(null);
+    return f((opts.endpoint || BARS_ENDPOINT) + "?symbol=" + encodeURIComponent(sym), { credentials: "omit" })
+      .then(function (r) { return r && r.ok ? r.json() : null; })
+      .then(function (d) { return d && d.symbol === sym ? d : null; }, function () { return null; });
+  }
+
+  /** Aktuelle Phase ausserhalb der Hauptsitzung? (fuer den Takt der Aufrufer) */
+  function isExtendedNow(now, calendar) { var ph = phaseNow(now || Date.now(), calendar); return !!(ph && EXTENDED[ph.phase]); }
+
+  var api = { ENDPOINT: ENDPOINT, BARS_ENDPOINT: BARS_ENDPOINT, barsView: barsView, loadBars: loadBars, isExtendedNow: isExtendedNow, POLL_MS: POLL_MS, FRESH_MS: FRESH_MS, view: view, watch: watch, nyTime: nyTime, berlinTime: berlinTime };
   if (isNode) module.exports = api;
   else global.VUExtendedQuote = api;
 })(typeof window !== "undefined" ? window : globalThis);

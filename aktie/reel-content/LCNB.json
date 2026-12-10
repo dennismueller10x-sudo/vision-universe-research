@@ -1,23 +1,57 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "LCNB",
-  "stand": "2026-12-06",
+  "stand": "2026-12-09",
   "hook": "Eine Bank aus einer Kleinstadt, gegründet *1877*.",
   "satz": "LCNB ist eine Regionalbank aus Lebanon, Ohio: Kredite und Konten für Familien, Landwirte und Firmen, dazu Vermögensverwaltung und Treuhand.",
   "karte": "Regionalbank in Ohio",
   "bausteine": [
-    { "icon": "bank", "name": "Kredite" },
-    { "icon": "wallet", "name": "Konten" },
-    { "icon": "key", "name": "Treuhand" }
+    {
+      "icon": "bank",
+      "name": "Kredite"
+    },
+    {
+      "icon": "wallet",
+      "name": "Konten"
+    },
+    {
+      "icon": "key",
+      "name": "Treuhand"
+    }
   ],
   "geldquellen": {
     "gj": 2025,
     "items": [
-      { "name": "Kreditzinsen", "icon": "bank", "anteil": 76, "text": "Zinsen und Gebühren auf Kredite für Firmen, Immobilien, Höfe und Autos. 94,3 Mio. $." },
-      { "name": "Vermögensverwaltung", "icon": "key", "anteil": 8, "text": "Treuhand, Nachlässe und Anlageverwaltung für Kunden. 9,5 Mio. $." },
-      { "name": "Wertpapiere und Anlagen", "icon": "chart", "anteil": 7, "text": "Zinsen auf Anleihen und sonstige Geldanlagen der Bank. 8,4 Mio. $." },
-      { "name": "Kontogebühren", "icon": "card", "anteil": 6, "text": "Gebühren rund um Girokonten, etwa für Überziehungen. 7,4 Mio. $." },
-      { "name": "Sonstiges", "icon": "dots", "anteil": 4, "text": "Vor allem Gewinne aus weiterverkauften Krediten und Lebensversicherungen. 4,9 Mio. $." }
+      {
+        "name": "Kreditzinsen",
+        "icon": "bank",
+        "anteil": 76,
+        "text": "Zinsen und Gebühren auf Kredite für Firmen, Immobilien, Höfe und Autos. 94,3 Mio. $."
+      },
+      {
+        "name": "Vermögensverwaltung",
+        "icon": "key",
+        "anteil": 8,
+        "text": "Treuhand, Nachlässe und Anlageverwaltung für Kunden. 9,5 Mio. $."
+      },
+      {
+        "name": "Wertpapiere und Anlagen",
+        "icon": "chart",
+        "anteil": 7,
+        "text": "Zinsen auf Anleihen und sonstige Geldanlagen der Bank. 8,4 Mio. $."
+      },
+      {
+        "name": "Kontogebühren",
+        "icon": "card",
+        "anteil": 6,
+        "text": "Gebühren rund um Girokonten, etwa für Überziehungen. 7,4 Mio. $."
+      },
+      {
+        "name": "Sonstiges",
+        "icon": "dots",
+        "anteil": 4,
+        "text": "Vor allem Gewinne aus weiterverkauften Krediten und Lebensversicherungen. 4,9 Mio. $."
+      }
     ]
   },
   "schaetzfrage": {
@@ -27,23 +61,81 @@
     "text": "Rund 32 $: 32,5 von 102,7 Mio. $ Zinseinnahmen gingen als Zinsen an Sparer und Geldgeber."
   },
   "staerken": [
-    { "icon": "clock", "titel": "Sehr lange Geschichte", "kurz": "Bank seit 1877.", "text": "Die LCNB National Bank wurde 1877 gegründet. Sie setzt auf persönlichen Kontakt und direkten Zugang zur Bankleitung." },
-    { "icon": "pin", "titel": "Dichtes Filialnetz", "kurz": "35 Filialen, 34 Geldautomaten.", "text": "Ende 2025 hatte die Bank 35 Geschäftsstellen in Süd- und Südwest-Ohio. Laut Bericht hängt sie von keinem einzelnen Großkunden ab." },
-    { "icon": "up", "titel": "Gewachsen durch Fusionen", "kurz": "Zwei Banken seit 2023 übernommen.", "text": "Cincinnati Bancorp kam im November 2023 dazu, Eagle Financial im April 2024. Der Gewinn stieg 2025 auf 23,1 Mio. $ nach 13,5 Mio. $." }
+    {
+      "icon": "clock",
+      "titel": "Sehr lange Geschichte",
+      "kurz": "Bank seit 1877.",
+      "text": "Die LCNB National Bank wurde 1877 gegründet. Sie setzt auf persönlichen Kontakt und direkten Zugang zur Bankleitung."
+    },
+    {
+      "icon": "pin",
+      "titel": "Dichtes Filialnetz",
+      "kurz": "35 Filialen, 34 Geldautomaten.",
+      "text": "Ende 2025 hatte die Bank 35 Geschäftsstellen in Süd- und Südwest-Ohio. Laut Bericht hängt sie von keinem einzelnen Großkunden ab."
+    },
+    {
+      "icon": "up",
+      "titel": "Gewachsen durch Fusionen",
+      "kurz": "Zwei Banken seit 2023 übernommen.",
+      "text": "Cincinnati Bancorp kam 2023 dazu, Eagle Financial 2024. In den neun Monaten bis Ende September 2026 verdiente LCNB 19,2 Mio. $, im 3. Quartal 7,3 Mio. $."
+    }
   ],
   "risiken": [
-    { "icon": "pct", "titel": "Abhängig vom Zinsniveau", "kurz": "Zinsen bestimmen den Gewinn.", "text": "Der Großteil des Ertrags ist der Abstand zwischen Kredit- und Sparzinsen. Ändern sich die Marktzinsen, kann dieser Abstand schrumpfen." },
-    { "icon": "building", "titel": "Gewerbekredite", "kurz": "Mehr Risiko als Wohnkredite.", "text": "Ein großer Teil der Kredite geht an Firmen und Gewerbeimmobilien. Laut Bericht sind diese riskanter als Kredite für Wohnungen oder Verbraucher." },
-    { "icon": "pin", "titel": "Eine Region", "kurz": "Wohl und Wehe von Ohio.", "text": "Die Bank arbeitet fast nur in Süd-Ohio und Nord-Kentucky. Sinken dort Immobilienpreise oder steigt die Arbeitslosigkeit, drohen mehr Kreditausfälle." }
+    {
+      "icon": "pct",
+      "titel": "Abhängig vom Zinsniveau",
+      "kurz": "Zinsen bestimmen den Gewinn.",
+      "text": "Der Großteil des Ertrags ist der Abstand zwischen Kredit- und Sparzinsen. Im 3. Quartal 2026 lag die Zinsmarge bei 3,92 %. Ändern sich die Marktzinsen, kann sie schrumpfen."
+    },
+    {
+      "icon": "building",
+      "titel": "Gewerbekredite und Schulden",
+      "kurz": "Neue Anleihe über 25 Mio. $.",
+      "text": "Viele Kredite gehen an Firmen und Gewerbeimmobilien, die riskanter sind. Im August 2026 nahm LCNB 25 Mio. $ über nachrangige Anleihen zu 6,50 % mit Fälligkeit 2036 auf."
+    },
+    {
+      "icon": "pin",
+      "titel": "Eine Region",
+      "kurz": "Wohl und Wehe von Ohio.",
+      "text": "Die Bank arbeitet fast nur in Süd-Ohio und Nord-Kentucky. Sinken dort Immobilienpreise oder steigt die Arbeitslosigkeit, drohen mehr Kreditausfälle."
+    }
   ],
   "quiz": {
     "frage": "Womit verdient LCNB den größten Teil seiner Erträge?",
-    "optionen": ["Kontogebühren", "Kreditzinsen", "Vermögensverwaltung"],
+    "optionen": [
+      "Kontogebühren",
+      "Kreditzinsen",
+      "Vermögensverwaltung"
+    ],
     "richtig": 1,
     "text": "Zinsen und Gebühren auf Kredite brachten 2025 rund drei Viertel der gesamten Erträge."
   },
   "belege": [
-    { "titel": "LCNB Corp.: Jahresbericht 10-K für 2025 (Gewinn- und Verlustrechnung, Geschäft, Risiken)", "url": "https://www.sec.gov/Archives/edgar/data/1074902/000143774926007758/lcnb20251231_10k.htm", "abgerufen": "2026-12-06" },
-    { "titel": "SEC EDGAR: Jahresberichte von LCNB Corp.", "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=LCNB&type=10-K", "abgerufen": "2026-12-06" }
-  ]
+    {
+      "titel": "LCNB Corp.: Quartalsbericht Form 10-Q zum 30.09.2026",
+      "url": "https://www.sec.gov/Archives/edgar/data/1074902/000143774926034930/lcnb20260930_10q.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "LCNB Corp.: Ergebnisse drittes Quartal 2026 (Pressemitteilung, SEC 8-K, 15.10.2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1074902/000143774926032709/ex_1016711.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "LCNB Corp.: Abschluss der nachrangigen Anleihe (Business Wire, 10.08.2026)",
+      "url": "https://www.businesswire.com/news/home/20260810056610/en/LCNB-Corp.-Announces-Closing-of-Subordinated-Notes-Offering",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "LCNB Corp.: Jahresbericht 10-K für 2025 (Gewinn- und Verlustrechnung, Geschäft, Risiken)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1074902/000143774926007758/lcnb20251231_10k.htm",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "SEC EDGAR: Jahresberichte von LCNB Corp.",
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=LCNB&type=10-K",
+      "abgerufen": "2026-12-06"
+    }
+  ],
+  "datenstand": "2026-09-30"
 }

@@ -1,23 +1,58 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "IBCP",
-  "stand": "2026-12-06",
+  "stand": "2026-12-09",
+  "datenstand": "2026-09-30",
   "hook": "Eine Bank, die *1864* als First National Bank of Ionia begann.",
   "satz": "Independent Bank ist eine Regionalbank in Michigans Unterer Halbinsel: Sie sammelt Einlagen und vergibt Kredite an Firmen und Privatleute.",
   "karte": "Regionalbank aus Michigan",
   "bausteine": [
-    { "icon": "wallet", "name": "Einlagen" },
-    { "icon": "building", "name": "Firmenkredite" },
-    { "icon": "home", "name": "Baukredite" }
+    {
+      "icon": "wallet",
+      "name": "Einlagen"
+    },
+    {
+      "icon": "building",
+      "name": "Firmenkredite"
+    },
+    {
+      "icon": "home",
+      "name": "Baukredite"
+    }
   ],
   "geldquellen": {
     "gj": 2025,
     "items": [
-      { "name": "Zinsüberschuss", "icon": "pct", "anteil": 80, "text": "Kreditzinsen minus Zinsen für Einlagen: 180,0 Mio. $." },
-      { "name": "Kartengebühren", "icon": "card", "anteil": 6, "text": "Händlergebühren bei Zahlungen mit Karten der Bank: 13,9 Mio. $." },
-      { "name": "Kontogebühren", "icon": "bank", "anteil": 5, "text": "Gebühren für Girokonten und andere Einlagen: 12,0 Mio. $." },
-      { "name": "Hypothekenverkauf", "icon": "home", "anteil": 3, "text": "Gewinne aus dem Weiterverkauf vergebener Baukredite: 6,8 Mio. $." },
-      { "name": "Sonstiges", "icon": "dots", "anteil": 6, "text": "Unter anderem Provisionen für Anlagen und Versicherungen und Kreditverwaltung." }
+      {
+        "name": "Zinsüberschuss",
+        "icon": "pct",
+        "anteil": 80,
+        "text": "Kreditzinsen minus Zinsen für Einlagen: 180,0 Mio. $."
+      },
+      {
+        "name": "Kartengebühren",
+        "icon": "card",
+        "anteil": 6,
+        "text": "Händlergebühren bei Zahlungen mit Karten der Bank: 13,9 Mio. $."
+      },
+      {
+        "name": "Kontogebühren",
+        "icon": "bank",
+        "anteil": 5,
+        "text": "Gebühren für Girokonten und andere Einlagen: 12,0 Mio. $."
+      },
+      {
+        "name": "Hypothekenverkauf",
+        "icon": "home",
+        "anteil": 3,
+        "text": "Gewinne aus dem Weiterverkauf vergebener Baukredite: 6,8 Mio. $."
+      },
+      {
+        "name": "Sonstiges",
+        "icon": "dots",
+        "anteil": 6,
+        "text": "Unter anderem Provisionen für Anlagen und Versicherungen und Kreditverwaltung."
+      }
     ]
   },
   "schaetzfrage": {
@@ -27,24 +62,75 @@
     "text": "2,21 von 4,28 Mrd. $ Krediten Ende 2025 waren Firmenkredite, 1,52 Mrd. $ Baukredite, 0,54 Mrd. $ Ratenkredite."
   },
   "staerken": [
-    { "icon": "up", "titel": "Höhere Zinsmarge", "kurz": "3,56 % statt 3,38 %.", "text": "2025 verdiente die Bank mehr am Abstand zwischen Kredit- und Einlagenzinsen. Der Zinsüberschuss stieg um 8,3 % auf 180,0 Mio. $." },
-    { "icon": "users", "titel": "Breite Kundenbasis", "kurz": "4,76 Mrd. $ Einlagen.", "text": "Die Bank finanziert sich vor allem über Einlagen von Privatleuten und Firmen in Michigan. Ein durchschnittliches Privatkonto lag bei rund 11.700 $." },
-    { "icon": "clock", "titel": "Lange Geschichte", "kurz": "Seit 1864 in Michigan.", "text": "Die Bank begann als First National Bank of Ionia. Heute hat der Konzern 5,5 Mrd. $ Bilanzsumme und verdiente 2025 68,5 Mio. $." }
+    {
+      "icon": "up",
+      "titel": "Höhere Zinsmarge",
+      "kurz": "3,79 % im dritten Quartal 2026.",
+      "text": "Die Zinsmarge stieg von 3,38 % (2024) über 3,56 % (2025) auf 3,79 % im dritten Quartal 2026. Der Zinsüberschuss lag dort bei 55,3 Mio. $ nach 45,4 Mio. $."
+    },
+    {
+      "icon": "building",
+      "titel": "Zukauf abgeschlossen",
+      "kurz": "Highpoint seit 1. Juli 2026 dabei.",
+      "text": "Am 1. Juli 2026 übernahm Independent Bank die HCB Financial Corp. mit der Highpoint Community Bank, bei Ankündigung rund 70 Mio. $ wert. Die Bilanzsumme stieg auf 6,26 Mrd. $."
+    },
+    {
+      "icon": "clock",
+      "titel": "Lange Geschichte",
+      "kurz": "Seit 1864 in Michigan.",
+      "text": "Die Bank begann als First National Bank of Ionia. In den ersten neun Monaten 2026 verdiente der Konzern 53,5 Mio. $ nach 50,0 Mio. $ im Vorjahreszeitraum."
+    }
   ],
   "risiken": [
-    { "icon": "pct", "titel": "Abhängig von Zinsen", "kurz": "80 % der Erträge sind Zinsen.", "text": "Ändern sich die Leitzinsen, verschiebt sich der Abstand zwischen Kredit- und Einlagenzinsen, und damit der größte Teil der Erträge." },
-    { "icon": "eye", "titel": "Mehr Problemkredite", "kurz": "0,54 % statt 0,15 % der Kredite.", "text": "Ende 2025 stiegen die notleidenden Kredite deutlich, vor allem wegen eines einzelnen Firmenkunden in finanziellen Schwierigkeiten." },
-    { "icon": "pin", "titel": "Ein Bundesstaat", "kurz": "Fast alles hängt an Michigan.", "text": "Filialen und Kunden liegen in Michigan. Leidet die Wirtschaft dort, trifft das Kredite und Einlagen zugleich." }
+    {
+      "icon": "pct",
+      "titel": "Abhängig von Zinsen",
+      "kurz": "80 % der Erträge sind Zinsen.",
+      "text": "Ändern sich die Leitzinsen, verschiebt sich der Abstand zwischen Kredit- und Einlagenzinsen, und damit der größte Teil der Erträge."
+    },
+    {
+      "icon": "eye",
+      "titel": "Mehr Problemkredite",
+      "kurz": "0,80 % statt 0,48 % der Kredite.",
+      "text": "Ende September 2026 galten 39,2 Mio. $ oder 0,80 % der Kredite als notleidend, ein Jahr zuvor waren es 0,48 %. Ende 2024 lag die Quote noch bei 0,15 %."
+    },
+    {
+      "icon": "gear",
+      "titel": "Zusammenführung",
+      "kurz": "Kosten durch den Zukauf.",
+      "text": "Die Übernahme von Highpoint kostete im dritten Quartal 2026 vor Steuern 3,5 Mio. $ an Sonderkosten. Die Umstellung der Systeme war für November 2026 geplant."
+    }
   ],
   "quiz": {
     "frage": "Wie viel verdiente Independent Bank 2025?",
-    "optionen": ["6,9 Mio. $", "68,5 Mio. $", "685 Mio. $"],
+    "optionen": [
+      "6,9 Mio. $",
+      "68,5 Mio. $",
+      "685 Mio. $"
+    ],
     "richtig": 1,
     "text": "68,5 Mio. $ oder 3,27 $ je Aktie, nach 66,8 Mio. $ im Jahr 2024."
   },
   "belege": [
-    { "titel": "Independent Bank Corporation: Ergebnis viertes Quartal 2025 (SEC, Anlage 99.1 zum 8-K)", "url": "https://www.sec.gov/Archives/edgar/data/39311/000003931126000004/ibcp-2026122ex991.htm", "abgerufen": "2026-12-06" },
-    { "titel": "Independent Bank Corporation: Präsentation zum vierten Quartal 2025 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/39311/000003931126000004/ibcp20254qearningsdeck_1.htm", "abgerufen": "2026-12-06" },
-    { "titel": "Independent Bank Corporation Reports Fourth Quarter Earnings of $0.89 per Diluted Share", "url": "https://ir.independentbank.com/news-releases/news-release-details/independent-bank-corporation-reports-fourth-quarter-earnings-089", "abgerufen": "2026-12-06" }
+    {
+      "titel": "Independent Bank Corporation: Ergebnis drittes Quartal 2026 (Pressemitteilung, finviz)",
+      "url": "https://finviz.com/news/408465/independent-bank-corporation-reports-2026-third-quarter-earnings-of-080-per-diluted-share",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Independent Bank Corporation: Ergebnis viertes Quartal und Gesamtjahr 2025 (Pressemitteilung, finviz)",
+      "url": "https://finviz.com/news/283640/independent-bank-corporation-reports-fourth-quarter-earnings-of-089-per-diluted-share-board-authorizes-5-stock-repurchase-plan",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Independent Bank Corporation und HCB Financial Corp.: Fusionsvertrag (Pressemitteilung 18.03.2026)",
+      "url": "https://ir.independentbank.com/news-releases/news-release-details/independent-bank-corporation-and-hcb-financial-corp-announce",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "SEC: Independent Bank Corp /MI/, XBRL-Finanzdaten (companyfacts, 10-Q Q3 2026)",
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000039311.json",
+      "abgerufen": "2026-12-09"
+    }
   ]
 }

@@ -1,22 +1,52 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "PRSO",
-  "stand": "2026-12-07",
+  "stand": "2026-12-09",
+  "datenstand": "2026-09-30",
   "hook": "Bringt schnelles Internet per *Funkstrahl* statt per Kabel ins Haus.",
   "satz": "Peraso entwickelt Funkchips und Antennenmodule für das 60-GHz-Band, mit denen Internetanbieter Häuser ohne Kabel ans schnelle Netz bringen.",
   "karte": "Chipentwickler für Millimeterwellen",
   "bausteine": [
-    { "icon": "chip", "name": "Funkchips" },
-    { "icon": "antenna", "name": "Antennen" },
-    { "icon": "key", "name": "Lizenzen" }
+    {
+      "icon": "chip",
+      "name": "Funkchips"
+    },
+    {
+      "icon": "antenna",
+      "name": "Antennen"
+    },
+    {
+      "icon": "key",
+      "name": "Lizenzen"
+    }
   ],
   "geldquellen": {
     "gj": 2025,
     "items": [
-      { "name": "mmWave-Chips", "icon": "chip", "anteil": 55, "text": "Funkchips für das 60-GHz-Band. 6,7 Mio. $ im Jahr 2025 nach nur 0,3 Mio. $ im Jahr davor." },
-      { "name": "Speicherchips (Auslauf)", "icon": "box", "anteil": 22, "text": "Alte Speicherchips, deren Fertigung eingestellt wurde. 2,7 Mio. $, nach 2025 kaum noch Umsatz erwartet." },
-      { "name": "mmWave-Module", "icon": "antenna", "anteil": 19, "text": "Fertige Antennenmodule mit eigenem Chip für Funkstrecken. 2,3 Mio. $ im Jahr 2025." },
-      { "name": "Lizenzen und Sonstiges", "icon": "key", "anteil": 4, "text": "Lizenzgebühren, Entwicklungsaufträge für Kunden und weitere kleine Produkte." }
+      {
+        "name": "mmWave-Chips",
+        "icon": "chip",
+        "anteil": 55,
+        "text": "Funkchips für das 60-GHz-Band. 6,7 Mio. $ im Jahr 2025 nach nur 0,3 Mio. $ im Jahr davor."
+      },
+      {
+        "name": "Speicherchips (Auslauf)",
+        "icon": "box",
+        "anteil": 22,
+        "text": "Alte Speicherchips, deren Fertigung eingestellt wurde. 2,7 Mio. $, nach 2025 kaum noch Umsatz erwartet."
+      },
+      {
+        "name": "mmWave-Module",
+        "icon": "antenna",
+        "anteil": 19,
+        "text": "Fertige Antennenmodule mit eigenem Chip für Funkstrecken. 2,3 Mio. $ im Jahr 2025."
+      },
+      {
+        "name": "Lizenzen und Sonstiges",
+        "icon": "key",
+        "anteil": 4,
+        "text": "Lizenzgebühren, Entwicklungsaufträge für Kunden und weitere kleine Produkte."
+      }
     ]
   },
   "schaetzfrage": {
@@ -26,23 +56,70 @@
     "text": "Nur noch 22 %, also 2,7 von 12,2 Mio. $. Die Funkchips füllen die Lücke: Ihr Umsatz stieg auf 6,7 Mio. $."
   },
   "staerken": [
-    { "icon": "up", "titel": "Funkchips wachsen", "kurz": "mmWave-Chips von 0,3 auf 6,7 Mio. $.", "text": "Der Umsatz mit 60-GHz-Chips stieg 2025 von 0,3 auf 6,7 Mio. $. Damit ersetzt das neue Geschäft schon einen großen Teil der auslaufenden Speicherchips." },
-    { "icon": "globe", "titel": "Kabel ist teurer", "kurz": "Funk spart das Graben von Leitungen.", "text": "Ein Funklink bringt über 1 Gbit/s ins Haus, ohne Kabel zu verlegen. Peraso hält das für deutlich günstiger als neue Leitungen." },
-    { "icon": "shield", "titel": "Einsatz beim Militär", "kurz": "Gerichteter Funk ist schwer abzuhören.", "text": "Ein Kunde nutzt Perasos 60-GHz-Technik in einem System zur Freund-Feind-Erkennung, weil der schmale Funkstrahl schwer zu orten ist." }
+    {
+      "icon": "box",
+      "titel": "Großauftrag im Oktober",
+      "kurz": "Über 2 Mio. $ für Funkstrecken.",
+      "text": "Im Oktober 2026 erhielt Peraso einen Produktionsauftrag über mehr als 2 Mio. $ für 60-GHz-Funk ins Haus, laut Firma der größte solche Auftrag seit sechs Quartalen."
+    },
+    {
+      "icon": "globe",
+      "titel": "Kabel ist teurer",
+      "kurz": "Funk spart das Graben von Leitungen.",
+      "text": "Ein Funklink bringt über 1 Gbit/s ins Haus, ohne Kabel zu verlegen. Peraso hält das für deutlich günstiger als neue Leitungen."
+    },
+    {
+      "icon": "shield",
+      "titel": "Einsatz bei Drohnen und Militär",
+      "kurz": "Störfestes Funkmodul PRM2145.",
+      "text": "Peraso hat mit dem PRM2145 ein störfestes Funkmodul für Drohnen und Verteidigung vorgestellt. Der schmale 60-GHz-Funkstrahl ist schwer zu orten."
+    }
   ],
   "risiken": [
-    { "icon": "pct", "titel": "Fortbestand ungewiss", "kurz": "Verluste, Kapitalbedarf.", "text": "Firma und Prüfer sehen erhebliche Zweifel am Fortbestand für die nächsten zwölf Monate, falls kein neues Kapital gelingt. 2025 lag der Verlust bei 4,8 Mio. $." },
-    { "icon": "users", "titel": "Wenige große Kunden", "kurz": "Fünf Kunden mit je über 10 %.", "text": "2025 brachte allein UI Limited 29 % des Umsatzes. Vier weitere Kunden lagen bei je 12 bis 13 %. Fällt einer aus, fehlt schnell viel Umsatz." },
-    { "icon": "box", "titel": "Altgeschäft fällt weg", "kurz": "Speicherchips laufen aus.", "text": "Der einzige Auftragsfertiger hat das Verfahren für die Speicherchips eingestellt. Ab 2026 erwartet Peraso daraus kaum noch Umsatz." }
+    {
+      "icon": "down",
+      "titel": "Umsatz eingebrochen",
+      "kurz": "0,28 Mio. $ im dritten Quartal 2026.",
+      "text": "Im dritten Quartal 2026 fiel der Umsatz auf 0,28 Mio. $ nach 3,2 Mio. $ ein Jahr zuvor, weil Kunden für Funkstrecken unregelmäßig bestellten. Verlust: 2,66 Mio. $."
+    },
+    {
+      "icon": "users",
+      "titel": "Wenige große Kunden",
+      "kurz": "Fünf Kunden mit je über 10 %.",
+      "text": "2025 brachte allein UI Limited 29 % des Umsatzes. Vier weitere Kunden lagen bei je 12 bis 13 %. Fällt einer aus, fehlt schnell viel Umsatz."
+    },
+    {
+      "icon": "wallet",
+      "titel": "Neue Aktien als Geldquelle",
+      "kurz": "Aktienzahl von 12,6 auf 20,9 Mio.",
+      "text": "Ende September 2026 hatte Peraso rund 0,6 Mio. $ Bargeld. Im Oktober kamen rund 10 Mio. $ von Nant Capital. Die Aktienzahl stieg von März bis November 2026 von 12,6 auf 20,9 Mio."
+    }
   ],
   "quiz": {
     "frage": "In welchem Frequenzband funken die meisten Peraso-Produkte?",
-    "optionen": ["2,4 Gigahertz", "60 Gigahertz", "900 Megahertz"],
+    "optionen": [
+      "2,4 Gigahertz",
+      "60 Gigahertz",
+      "900 Megahertz"
+    ],
     "richtig": 1,
     "text": "Im lizenzfreien 60-GHz-Band. Dort reichen Funkstrecken mit mehreren Gigabit pro Sekunde bis zu 25 Kilometer weit."
   },
   "belege": [
-    { "titel": "Peraso Inc.: Jahresbericht Form 10-K für 2025 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/890394/000121390026036514/ea0282892-10k_peraso.htm", "abgerufen": "2026-12-07" },
-    { "titel": "Peraso Inc.: Unterlagen bei der SEC (EDGAR)", "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=890394&type=10-K", "abgerufen": "2026-12-07" }
+    {
+      "titel": "Peraso: Ergebnisse drittes Quartal 2026 (Pressemitteilung, 12.11.2026)",
+      "url": "https://finviz.com/news/422164/peraso-announces-third-quarter-2026-results",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Peraso Inc.: Jahresbericht Form 10-K für 2025 (SEC)",
+      "url": "https://www.sec.gov/Archives/edgar/data/890394/000121390026036514/ea0282892-10k_peraso.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "SEC EDGAR: Quartalsberichte von Peraso",
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0000890394&type=10-Q",
+      "abgerufen": "2026-12-09"
+    }
   ]
 }

@@ -1,63 +1,25 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "TSN",
-  "stand": "2026-12-06",
+  "stand": "2026-12-09",
+  "datenstand": "2026-10-03",
   "hook": "Am meisten Umsatz bringt Rind, und genau dort macht Tyson *Verlust*.",
-  "satz": "Tyson Foods schlachtet und verarbeitet Rind, Schwein und Hähnchen und verkauft daraus Frischfleisch und Fertigprodukte.",
+  "satz": "Tyson Foods verarbeitet Rind, Schwein und Hähnchen zu Frischfleisch und Fertigprodukten. Seit Oktober 2026 führt Jeff Schomburger den Konzern.",
   "karte": "Größter US-Fleischkonzern",
   "bausteine": [
-    {
-      "icon": "factory",
-      "name": "Schlachtung"
-    },
-    {
-      "icon": "food",
-      "name": "Fleisch"
-    },
-    {
-      "icon": "basket",
-      "name": "Fertigware"
-    }
+    { "icon": "factory", "name": "Schlachtung" },
+    { "icon": "food", "name": "Fleisch" },
+    { "icon": "basket", "name": "Fertigware" }
   ],
   "segmente": {
     "gj": 2026,
     "einheit": "Mrd. $",
     "items": [
-      {
-        "name": "Rind",
-        "icon": "food",
-        "umsatz": 21.7,
-        "gewinn": -1.22,
-        "text": "Schlachtung und Zerlegung von Rindern. 21,7 Mrd. $ Umsatz, aber 1,22 Mrd. $ operativer Verlust, weil Schlachtvieh knapp ist."
-      },
-      {
-        "name": "Hähnchen",
-        "icon": "food",
-        "umsatz": 17.6,
-        "gewinn": 1.75,
-        "text": "Eigene Aufzucht bis zum fertigen Produkt. 17,6 Mrd. $ Umsatz, 1,75 Mrd. $ operativer Gewinn."
-      },
-      {
-        "name": "Fertigprodukte",
-        "icon": "basket",
-        "umsatz": 10.5,
-        "gewinn": 1.33,
-        "text": "Marken wie Jimmy Dean und Hillshire Farm. 10,5 Mrd. $ Umsatz, 1,33 Mrd. $ operativer Gewinn."
-      },
-      {
-        "name": "Schwein",
-        "icon": "food",
-        "umsatz": 6.3,
-        "gewinn": 0.14,
-        "text": "Schlachtung und Zerlegung von Schweinen. 6,3 Mrd. $ Umsatz, 0,14 Mrd. $ operativer Gewinn."
-      },
-      {
-        "name": "International",
-        "icon": "globe",
-        "umsatz": 2.4,
-        "gewinn": 0.18,
-        "text": "Geschäft außerhalb der USA. 2,4 Mrd. $ Umsatz, 0,18 Mrd. $ Gewinn. Die Sparten liefern sich auch gegenseitig."
-      }
+      { "name": "Rind", "icon": "food", "umsatz": 21.7, "gewinn": -1.22, "text": "Schlachtung und Zerlegung von Rindern. 21,7 Mrd. $ Umsatz, aber 1,22 Mrd. $ operativer Verlust, weil Schlachtvieh knapp ist." },
+      { "name": "Hähnchen", "icon": "food", "umsatz": 17.6, "gewinn": 1.75, "text": "Eigene Aufzucht bis zum fertigen Produkt. 17,6 Mrd. $ Umsatz, 1,75 Mrd. $ operativer Gewinn." },
+      { "name": "Fertigprodukte", "icon": "basket", "umsatz": 10.5, "gewinn": 1.33, "text": "Marken wie Jimmy Dean und Hillshire Farm. 10,5 Mrd. $ Umsatz, 1,33 Mrd. $ operativer Gewinn." },
+      { "name": "Schwein", "icon": "food", "umsatz": 6.3, "gewinn": 0.14, "text": "Schlachtung und Zerlegung von Schweinen. 6,3 Mrd. $ Umsatz, 0,14 Mrd. $ operativer Gewinn." },
+      { "name": "International", "icon": "globe", "umsatz": 2.4, "gewinn": 0.18, "text": "Geschäft außerhalb der USA. 2,4 Mrd. $ Umsatz, 0,18 Mrd. $ Gewinn. Die Sparten liefern sich auch gegenseitig." }
     ]
   },
   "schaetzfrage": {
@@ -67,65 +29,25 @@
     "text": "1,75 von 2,18 Mrd. $ Sparten-Gewinn kamen aus Hähnchen. Rind zog das Ergebnis nach unten."
   },
   "staerken": [
-    {
-      "icon": "loop",
-      "titel": "Drei Fleischarten",
-      "kurz": "Rind, Schwein und Hähnchen.",
-      "text": "Läuft eine Fleischart schlecht, können die anderen ausgleichen. 2026 verdienten Hähnchen und Fertigprodukte, während Rind Verlust machte."
-    },
-    {
-      "icon": "star",
-      "titel": "Marken bei Fertigprodukten",
-      "kurz": "Jimmy Dean, Hillshire Farm.",
-      "text": "Fertigprodukte brachten 1,33 Mrd. $ operativen Gewinn bei 10,5 Mrd. $ Umsatz und damit deutlich mehr je Dollar als Frischfleisch."
-    },
-    {
-      "icon": "truck",
-      "titel": "Größe in der Lieferkette",
-      "kurz": "Vom Stall bis ins Regal.",
-      "text": "Bei Hähnchen steuert Tyson Aufzucht, Futter, Schlachtung und Verarbeitung selbst. Das gibt Kontrolle über Kosten und Menge."
-    }
+    { "icon": "loop", "titel": "Drei Fleischarten", "kurz": "Rind, Schwein und Hähnchen.", "text": "Läuft eine Fleischart schlecht, können die anderen ausgleichen. 2026 verdienten Hähnchen und Fertigprodukte, während Rind Verlust machte." },
+    { "icon": "star", "titel": "Marken bei Fertigprodukten", "kurz": "Jimmy Dean, Hillshire Farm.", "text": "Fertigprodukte brachten 1,33 Mrd. $ operativen Gewinn bei 10,5 Mrd. $ Umsatz und damit deutlich mehr je Dollar als Frischfleisch." },
+    { "icon": "bank", "titel": "Schulden gesenkt", "kurz": "Minus 1,08 Mrd. $ im Geschäftsjahr 2026.", "text": "Im Geschäftsjahr 2026 senkte Tyson die Schulden um 1,08 Mrd. $ auf 7,75 Mrd. $. Die verfügbaren Mittel lagen Anfang Oktober 2026 bei 4,1 Mrd. $." }
   ],
   "risiken": [
-    {
-      "icon": "down",
-      "titel": "Verlust im Rindergeschäft",
-      "kurz": "Zu wenig Schlachtvieh.",
-      "text": "Die Rind-Sparte schrieb im Geschäftsjahr 2026 einen operativen Verlust von 1,22 Mrd. $. Knappes Vieh macht den Einkauf teuer."
-    },
-    {
-      "icon": "pct",
-      "titel": "Dünne Marge",
-      "kurz": "Wenig Gewinn je Dollar Umsatz.",
-      "text": "Von 56,4 Mrd. $ Umsatz blieben 1,1 Mrd. $ operativer Gewinn. Schwankende Futter- und Viehpreise schlagen schnell durch."
-    },
-    {
-      "icon": "health",
-      "titel": "Tierseuchen und Rückrufe",
-      "kurz": "Risiko in jeder Fleischkette.",
-      "text": "Krankheiten in Tierbeständen oder Probleme bei der Lebensmittelsicherheit können Werke stilllegen und Exporte stoppen."
-    }
+    { "icon": "down", "titel": "Verlust im Rindergeschäft", "kurz": "Zu wenig Schlachtvieh.", "text": "Die Rind-Sparte schrieb im Geschäftsjahr 2026 einen operativen Verlust von 1,22 Mrd. $. Knappes Vieh macht den Einkauf teuer, Tyson schloss 2026 zwei Rinderwerke." },
+    { "icon": "pct", "titel": "Dünne Marge", "kurz": "Wenig Gewinn je Dollar Umsatz.", "text": "Von 56,4 Mrd. $ Umsatz blieben 1,1 Mrd. $ operativer Gewinn. Schwankende Futter- und Viehpreise schlagen schnell durch." },
+    { "icon": "scale", "titel": "Kartell- und Lohnklagen", "kurz": "393 Mio. $ Rückstellungen 2026.", "text": "Gegen Tyson laufen Kartellklagen zu Rind, Schwein und Hähnchen sowie Klagen zu Löhnen. Im Geschäftsjahr 2026 kosteten Rückstellungen dafür 393 Mio. $." }
   ],
   "quiz": {
     "frage": "Welche Sparte brachte Tyson 2026 den meisten Gewinn?",
-    "optionen": [
-      "Rind",
-      "Hähnchen",
-      "Schwein"
-    ],
+    "optionen": ["Rind", "Hähnchen", "Schwein"],
     "richtig": 1,
     "text": "Hähnchen brachte 1,75 Mrd. $ operativen Gewinn. Rind hatte den meisten Umsatz, aber Verlust."
   },
   "belege": [
-    {
-      "titel": "Tyson Foods: Ergebnisse viertes Quartal und Geschäftsjahr 2026 (Pressemitteilung, SEC)",
-      "url": "https://www.sec.gov/Archives/edgar/data/0000100493/000010049326000077/tsn2026q4exh-991.htm",
-      "abgerufen": "2026-12-06"
-    },
-    {
-      "titel": "Feedstuffs: Tyson reports Q4 and fiscal 2026 results",
-      "url": "https://www.feedstuffs.com/agribusiness-news/tyson-reports-q4-and-fiscal-2026-results",
-      "abgerufen": "2026-12-06"
-    }
+    { "titel": "Tyson Foods: Ergebnisse viertes Quartal und Geschäftsjahr 2026 (Pressemitteilung, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/0000100493/000010049326000077/tsn2026q4exh-991.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Feedstuffs: Tyson reports Q4 and fiscal 2026 results", "url": "https://www.feedstuffs.com/agribusiness-news/tyson-reports-q4-and-fiscal-2026-results", "abgerufen": "2026-12-06" },
+    { "titel": "Tyson Foods: Jahresbericht Form 10-K zum Geschäftsjahr 2026 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/100493/000010049326000079/tsn-20261003.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Tyson Foods: Neues Mitglied im Verwaltungsrat und Halteprämien (Form 8-K, 20.11.2026)", "url": "https://www.sec.gov/Archives/edgar/data/100493/000010049326000085/tsn-20261119.htm", "abgerufen": "2026-12-09" }
   ]
 }

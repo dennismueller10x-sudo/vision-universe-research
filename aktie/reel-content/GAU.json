@@ -1,14 +1,23 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "GAU",
-  "stand": "2026-12-06",
-  "hook": "Eine kanadische Firma, deren ganzes Geschäft *eine* Goldmine in Ghana ist.",
+  "stand": "2026-12-09",
+  "hook": "Eine kanadische Firma, die fast ganz von *einer* Goldmine in Ghana lebt.",
   "satz": "Galiano Gold aus Vancouver besitzt 90 % der Asanko-Goldmine in Ghana, fördert dort Erz im Tagebau und verkauft das gewonnene Gold an Banken.",
   "karte": "Goldmine in Westafrika",
   "bausteine": [
-    { "icon": "factory", "name": "Tagebau" },
-    { "icon": "gear", "name": "Aufbereitung" },
-    { "icon": "coin", "name": "Goldverkauf" }
+    {
+      "icon": "factory",
+      "name": "Tagebau"
+    },
+    {
+      "icon": "gear",
+      "name": "Aufbereitung"
+    },
+    {
+      "icon": "coin",
+      "name": "Goldverkauf"
+    }
   ],
   "schaetzfrage": {
     "frage": "Gold für 447,8 Mio. $ verkauft. Wie viel Prozent davon kosteten Verluste aus Preisabsicherungen?",
@@ -17,23 +26,76 @@
     "text": "119,3 Mio. $ Verlust aus Gold-Absicherungen. Vom Umsatz blieben 2025 so netto 328,4 Mio. $."
   },
   "staerken": [
-    { "icon": "gem", "titel": "Große Goldvorräte", "kurz": "1,97 Mio. Unzen Reserven.", "text": "Laut Schätzung vom Februar 2026 liegen in der Mine nachgewiesene und wahrscheinliche Reserven von 1,97 Mio. Unzen Gold. Dazu kommen erste Funde für einen Untertagebau." },
-    { "icon": "wallet", "titel": "Keine Schulden", "kurz": "108,3 Mio. $ Kasse.", "text": "Ende 2025 hatte Galiano 108,3 Mio. $ an Barmitteln und keine Schulden. Aus dem Betrieb flossen 2025 158,0 Mio. $ zu." },
-    { "icon": "gear", "titel": "Ausgebaute Anlage", "kurz": "Neuer Brecher seit Juli 2025.", "text": "Ein neuer Brechkreislauf ging Ende Juli 2025 in Betrieb. Danach verarbeitete die Mühle im zweiten Halbjahr rund 16 % mehr Erz als im ersten." }
+    {
+      "icon": "gem",
+      "titel": "Große Goldvorräte",
+      "kurz": "1,97 Mio. Unzen Reserven.",
+      "text": "Laut Schätzung vom Februar 2026 liegen in der Mine nachgewiesene und wahrscheinliche Reserven von 1,97 Mio. Unzen Gold. Dazu kommen erste Funde für einen Untertagebau."
+    },
+    {
+      "icon": "wallet",
+      "titel": "Keine Schulden",
+      "kurz": "112,7 Mio. $ Kasse Ende September 2026.",
+      "text": "Ende September 2026 hatte Galiano 112,7 Mio. $ Barmittel (davon 25,9 Mio. $ gebunden) und keine Schulden. In den ersten neun Monaten 2026 verdiente es 135,1 Mio. $."
+    },
+    {
+      "icon": "gear",
+      "titel": "Längere Lizenzen",
+      "kurz": "Abbaurechte bis 2041 und 2043.",
+      "text": "Im Oktober 2026 verlängerte Ghana die Abbaurechte für Abirem bis 2041 und für Miradani bis 2043. Dort liegen auch die Aufbereitungsanlage und die Grube Nkran."
+    }
   ],
   "risiken": [
-    { "icon": "pin", "titel": "Nur eine Mine", "kurz": "Alles hängt an Asanko.", "text": "Fällt die Anlage aus, fehlt der Umsatz. 2025 stand die Aufbereitung wegen einer Reparatur an der Mühle 14 Tage still." },
-    { "icon": "coin", "titel": "Abhängig vom Goldpreis", "kurz": "Und von Absicherungsgeschäften.", "text": "Umsatz und Gewinn schwanken mit dem Goldpreis. Absicherungen kosteten 2025 119,3 Mio. $, der Nettoverlust lag bei 29,3 Mio. $." },
-    { "icon": "bank", "titel": "Staat Ghana", "kurz": "Höhere Abgaben seit März 2026.", "text": "Ghana hält 10 % an der Mine. Seit dem 10. März 2026 steigt die Förderabgabe mit dem Goldpreis von bisher fest 5 % auf bis zu 12 % des Umsatzes." }
+    {
+      "icon": "pin",
+      "titel": "Nur eine Mine",
+      "kurz": "Alles hängt an Asanko.",
+      "text": "Fällt die Anlage aus, fehlt der Umsatz. 2025 stand die Aufbereitung wegen einer Reparatur an der Mühle 14 Tage still."
+    },
+    {
+      "icon": "coin",
+      "titel": "Abhängig vom Goldpreis",
+      "kurz": "Und von Absicherungsgeschäften.",
+      "text": "Umsatz und Gewinn schwanken mit dem Goldpreis. Wegen Absicherungen blieben im dritten Quartal 2026 je Unze 3.557 $ statt 4.247 $; 15.000 Unzen laufen bis Ende 2026."
+    },
+    {
+      "icon": "bank",
+      "titel": "Staat Ghana",
+      "kurz": "Höhere Abgaben seit März 2026.",
+      "text": "Ghana hält 10 % an der Mine. Seit dem 10. März 2026 steigt die Förderabgabe mit dem Goldpreis von bisher fest 5 % auf bis zu 12 % des Umsatzes."
+    }
   ],
   "quiz": {
     "frage": "Wie viel Gold verkaufte die Asanko-Mine im Jahr 2025?",
-    "optionen": ["Rund 12.700 Unzen", "Rund 127.000 Unzen", "Rund 1,27 Mio. Unzen"],
+    "optionen": [
+      "Rund 12.700 Unzen",
+      "Rund 127.000 Unzen",
+      "Rund 1,27 Mio. Unzen"
+    ],
     "richtig": 1,
     "text": "127.134 Unzen zu durchschnittlich 3.516 $ je Unze, ohne Absicherungsverluste."
   },
   "belege": [
-    { "titel": "Galiano Gold: Annual Information Form 2025 (Anlage zum Form 40-F, Produktion, Reserven, Risiken)", "url": "https://www.sec.gov/Archives/edgar/data/1377757/000106299326001389/exhibit99-5.htm", "abgerufen": "2026-12-06" },
-    { "titel": "Galiano Gold: Konzernabschluss 2025 (Anlage zum Form 40-F)", "url": "https://www.sec.gov/Archives/edgar/data/1377757/000106299326001389/exhibit99-6.htm", "abgerufen": "2026-12-06" }
-  ]
+    {
+      "titel": "Galiano Gold: Ergebnisse drittes Quartal 2026 (Pressemitteilung, Anlage zum Form 6-K)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1377757/000106299326005779/exhibit99-5.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Galiano Gold: Verlängerung der Abbaurechte (Pressemitteilung, Anlage zum Form 6-K, 08.10.2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1377757/000106299326005239/exhibit99-1.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Galiano Gold: Annual Information Form 2025 (Anlage zum Form 40-F, Produktion, Reserven, Risiken)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1377757/000106299326001389/exhibit99-5.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Galiano Gold: Konzernabschluss 2025 (Anlage zum Form 40-F)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1377757/000106299326001389/exhibit99-6.htm",
+      "abgerufen": "2026-12-09"
+    }
+  ],
+  "datenstand": "2026-09-30"
 }

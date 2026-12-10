@@ -1,33 +1,93 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "EL",
-  "stand": "2026-12-06",
+  "stand": "2026-12-09",
+  "datenstand": "2026-09-30",
   "hook": "Fast der ganze Gewinn kommt aus *Cremes*.",
   "satz": "Estée Lauder verkauft teure Hautpflege, Make-up und Parfüm unter Marken wie La Mer, MAC und Tom Ford in Kaufhäusern, Parfümerien und online.",
   "karte": "Luxus-Kosmetik mit vielen Marken",
   "bausteine": [
-    { "icon": "drop", "name": "Hautpflege" },
-    { "icon": "gem", "name": "Make-up" },
-    { "icon": "star", "name": "Parfüm" }
+    {
+      "icon": "drop",
+      "name": "Hautpflege"
+    },
+    {
+      "icon": "gem",
+      "name": "Make-up"
+    },
+    {
+      "icon": "star",
+      "name": "Parfüm"
+    }
   ],
   "segmente": {
     "gj": 2026,
     "einheit": "Mio. $",
     "items": [
-      { "name": "Hautpflege", "icon": "drop", "umsatz": 7338, "gewinn": 1416, "text": "Cremes und Seren von La Mer, Estée Lauder und The Ordinary. 7.338 Mio. $ Umsatz, 1.416 Mio. $ operativer Gewinn." },
-      { "name": "Make-up", "icon": "gem", "umsatz": 4276, "gewinn": -70, "text": "Marken wie MAC, Bobbi Brown und Too Faced. 4.276 Mio. $ Umsatz, 70 Mio. $ operativer Verlust." },
-      { "name": "Parfüm", "icon": "star", "umsatz": 2779, "gewinn": 204, "text": "Luxusdüfte von Le Labo, Tom Ford und Kilian Paris. 2.779 Mio. $ Umsatz, 204 Mio. $ operativer Gewinn." },
-      { "name": "Haarpflege", "icon": "leaf", "umsatz": 565, "gewinn": -4, "text": "Vor allem die Marke Aveda. 565 Mio. $ Umsatz, 4 Mio. $ operativer Verlust." },
-      { "name": "Sonstiges", "icon": "dots", "umsatz": 103, "gewinn": 57, "text": "Übrige Erlöse. 103 Mio. $ Umsatz, 57 Mio. $ operativer Gewinn." }
+      {
+        "name": "Hautpflege",
+        "icon": "drop",
+        "umsatz": 7338,
+        "gewinn": 1416,
+        "text": "Cremes und Seren von La Mer, Estée Lauder und The Ordinary. 7.338 Mio. $ Umsatz, 1.416 Mio. $ operativer Gewinn."
+      },
+      {
+        "name": "Make-up",
+        "icon": "gem",
+        "umsatz": 4276,
+        "gewinn": -70,
+        "text": "Marken wie MAC, Bobbi Brown und Too Faced. 4.276 Mio. $ Umsatz, 70 Mio. $ operativer Verlust."
+      },
+      {
+        "name": "Parfüm",
+        "icon": "star",
+        "umsatz": 2779,
+        "gewinn": 204,
+        "text": "Luxusdüfte von Le Labo, Tom Ford und Kilian Paris. 2.779 Mio. $ Umsatz, 204 Mio. $ operativer Gewinn."
+      },
+      {
+        "name": "Haarpflege",
+        "icon": "leaf",
+        "umsatz": 565,
+        "gewinn": -4,
+        "text": "Vor allem die Marke Aveda. 565 Mio. $ Umsatz, 4 Mio. $ operativer Verlust."
+      },
+      {
+        "name": "Sonstiges",
+        "icon": "dots",
+        "umsatz": 103,
+        "gewinn": 57,
+        "text": "Übrige Erlöse. 103 Mio. $ Umsatz, 57 Mio. $ operativer Gewinn."
+      }
     ]
   },
   "geldquellen": {
     "gj": 2026,
     "items": [
-      { "name": "Amerika", "icon": "pin", "anteil": 30, "text": "Nord- und Lateinamerika: 4.463 Mio. $ Umsatz." },
-      { "name": "Europa, Schwellenländer", "icon": "globe", "anteil": 25, "text": "Europa, Großbritannien, Irland und Schwellenländer: 3.794 Mio. $ Umsatz." },
-      { "name": "Asien-Pazifik", "icon": "globe", "anteil": 25, "text": "Asien und Pazifikraum ohne Festlandchina: 3.746 Mio. $ Umsatz." },
-      { "name": "Festlandchina", "icon": "globe", "anteil": 20, "text": "Ein einzelnes Land als eigene Region: 3.058 Mio. $ Umsatz." }
+      {
+        "name": "Amerika",
+        "icon": "pin",
+        "anteil": 30,
+        "text": "Nord- und Lateinamerika: 4.463 Mio. $ Umsatz."
+      },
+      {
+        "name": "Europa, Schwellenländer",
+        "icon": "globe",
+        "anteil": 25,
+        "text": "Europa, Großbritannien, Irland und Schwellenländer: 3.794 Mio. $ Umsatz."
+      },
+      {
+        "name": "Asien-Pazifik",
+        "icon": "globe",
+        "anteil": 25,
+        "text": "Asien und Pazifikraum ohne Festlandchina: 3.746 Mio. $ Umsatz."
+      },
+      {
+        "name": "Festlandchina",
+        "icon": "globe",
+        "anteil": 20,
+        "text": "Ein einzelnes Land als eigene Region: 3.058 Mio. $ Umsatz."
+      }
     ]
   },
   "schaetzfrage": {
@@ -37,23 +97,75 @@
     "text": "1.416 von 1.603 Mio. $ operativem Gewinn der Produktgruppen kamen aus Hautpflege, vor Kosten für den Umbau."
   },
   "staerken": [
-    { "icon": "gem", "titel": "Starke Luxusmarken", "kurz": "La Mer, MAC, Tom Ford, Le Labo.", "text": "Der Konzern bündelt viele bekannte Marken im teuren Segment. Parfüm wuchs im Geschäftsjahr 2026 um rund 10 %." },
-    { "icon": "pct", "titel": "Hautpflege mit hoher Marge", "kurz": "Rund 19 % operative Marge.", "text": "Von 7.338 Mio. $ Umsatz in der Hautpflege blieben 1.416 Mio. $ als operativer Gewinn der Sparte." },
-    { "icon": "up", "titel": "Zurück in den schwarzen Zahlen", "kurz": "Nach Verlust im Vorjahr wieder Gewinn.", "text": "Der Umsatz stieg im Geschäftsjahr 2026 um 5 % auf 15.049 Mio. $. Das operative Ergebnis lag bei 780 Mio. $ nach einem Verlust von 785 Mio. $." }
+    {
+      "icon": "gem",
+      "titel": "Starke Luxusmarken",
+      "kurz": "La Mer, MAC, Tom Ford, Le Labo.",
+      "text": "Der Konzern bündelt viele bekannte Marken im teuren Segment. Parfüm wuchs im Geschäftsjahr 2026 um rund 10 %, im Quartal bis 30.09.2026 um 19 % auf 861 Mio. $."
+    },
+    {
+      "icon": "pct",
+      "titel": "Hautpflege mit hoher Marge",
+      "kurz": "Rund 19 % operative Marge.",
+      "text": "Von 7.338 Mio. $ Umsatz in der Hautpflege blieben 1.416 Mio. $ als operativer Gewinn der Sparte."
+    },
+    {
+      "icon": "up",
+      "titel": "Zurück in den schwarzen Zahlen",
+      "kurz": "Nach Verlust im Vorjahr wieder Gewinn.",
+      "text": "Im Geschäftsjahr 2026 stieg der Umsatz um 5 % auf 15.049 Mio. $. Im Quartal bis 30.09.2026 wuchs er um 7 % auf 3.715 Mio. $, das operative Ergebnis stieg auf 408 Mio. $."
+    }
   ],
   "risiken": [
-    { "icon": "gear", "titel": "Teurer Konzernumbau", "kurz": "823 Mio. $ Umbaukosten in einem Jahr.", "text": "Der Umbau kostete im Geschäftsjahr 2026 operativ 823 Mio. $. Insgesamt sollen netto 10.000 Stellen wegfallen." },
-    { "icon": "globe", "titel": "Abhängig von Asien", "kurz": "Zwei Regionen bringen drei Viertel.", "text": "Asien-Pazifik und Festlandchina brachten zusammen 1.196 von 1.603 Mio. $ operativem Gewinn der Regionen. Schwäche dort trifft den Konzern stark." },
-    { "icon": "down", "titel": "Make-up schreibt Verlust", "kurz": "Zweitgrößte Sparte ohne Gewinn.", "text": "Make-up brachte 4.276 Mio. $ Umsatz, aber 70 Mio. $ operativen Verlust. Der Umsatz der Sparte stagnierte nahezu." }
+    {
+      "icon": "gear",
+      "titel": "Teurer Konzernumbau",
+      "kurz": "823 Mio. $ Umbaukosten in einem Jahr.",
+      "text": "Der Umbau kostete im Geschäftsjahr 2026 operativ 823 Mio. $. Insgesamt sollen netto 10.000 Stellen wegfallen."
+    },
+    {
+      "icon": "globe",
+      "titel": "Abhängig von Asien",
+      "kurz": "Zwei Regionen bringen drei Viertel.",
+      "text": "Asien-Pazifik und Festlandchina brachten zusammen 1.196 von 1.603 Mio. $ operativem Gewinn der Regionen. Schwäche dort trifft den Konzern stark."
+    },
+    {
+      "icon": "down",
+      "titel": "Make-up schreibt Verlust",
+      "kurz": "Zweitgrößte Sparte ohne Gewinn.",
+      "text": "Make-up brachte im Geschäftsjahr 2026 4.276 Mio. $ Umsatz, aber 70 Mio. $ operativen Verlust. Im Quartal bis 30.09.2026 wuchs die Sparte nur um 2 %."
+    }
   ],
   "quiz": {
     "frage": "Welche Produktgruppe bringt Estée Lauder den meisten Umsatz?",
-    "optionen": ["Make-up", "Parfüm", "Hautpflege"],
+    "optionen": [
+      "Make-up",
+      "Parfüm",
+      "Hautpflege"
+    ],
     "richtig": 2,
     "text": "Hautpflege brachte im Geschäftsjahr 2026 mit 7.338 Mio. $ rund 49 % des Umsatzes."
   },
   "belege": [
-    { "titel": "The Estée Lauder Companies: Ergebnisse Geschäftsjahr 2026 (Mitteilung vom 19.08.2026)", "url": "https://www.elcompanies.com/en/news-and-media/newsroom/press-releases/2026/08-19-2026-110037466", "abgerufen": "2026-12-06" },
-    { "titel": "The Estée Lauder Companies Reports Fiscal 2026 Results (Wortlaut der Mitteilung)", "url": "https://finviz.com/news/383547/the-estee-lauder-companies-reports-fiscal-2026-results", "abgerufen": "2026-12-06" }
+    {
+      "titel": "The Estée Lauder Companies: Ergebnisse Geschäftsjahr 2026 (Mitteilung vom 19.08.2026)",
+      "url": "https://www.elcompanies.com/en/news-and-media/newsroom/press-releases/2026/08-19-2026-110037466",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Estée Lauder: Jahresbericht (Form 10-K) Geschäftsjahr bis 30.06.2026",
+      "url": "https://www.sec.gov/Archives/edgar/data/1001250/000100125026000041/el-20260630.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Estée Lauder: Quartalsbericht (Form 10-Q) bis 30.09.2026",
+      "url": "https://www.sec.gov/Archives/edgar/data/1001250/000100125026000060/el-20260930.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Estée Lauder: Ergebnisse erstes Quartal Geschäftsjahr 2027 (Mitteilung, Form 8-K vom 02.11.2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1001250/000100125026000057/fy2027q1exhibit991.htm",
+      "abgerufen": "2026-12-09"
+    }
   ]
 }

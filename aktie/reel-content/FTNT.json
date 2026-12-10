@@ -1,14 +1,24 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "FTNT",
-  "stand": "2026-12-06",
+  "stand": "2026-12-09",
+  "datenstand": "2026-09-30",
   "hook": "Verkauft Sicherheits-Geräte, verdient aber vor allem an den *Abos* danach.",
   "satz": "Fortinet baut Firewalls mit eigenen Chips und verkauft dazu Sicherheits-Abos und Support, die Firmennetze vor Angriffen schützen.",
   "karte": "Firewalls plus Sicherheits-Abos",
   "bausteine": [
-    { "icon": "shield", "name": "Firewalls" },
-    { "icon": "chip", "name": "Eigene Chips" },
-    { "icon": "loop", "name": "Abos" }
+    {
+      "icon": "shield",
+      "name": "Firewalls"
+    },
+    {
+      "icon": "chip",
+      "name": "Eigene Chips"
+    },
+    {
+      "icon": "loop",
+      "name": "Abos"
+    }
   ],
   "schaetzfrage": {
     "frage": "Wie viel vom Umsatz kommt aus Abos und Support statt aus Geräten?",
@@ -17,24 +27,70 @@
     "text": "4,58 von 6,80 Mrd. $ Umsatz waren 2025 Service-Erlöse. Produkte brachten 2,22 Mrd. $."
   },
   "staerken": [
-    { "icon": "chip", "titel": "Eigene Sicherheits-Chips", "kurz": "Mehr Leistung je Gerät.", "text": "Fortinet entwickelt eigene Spezialchips für seine Firewalls. Das Unternehmen nennt höhere Leistung und niedrigere Betriebskosten als Vorteil." },
-    { "icon": "loop", "titel": "Wiederkehrende Erlöse", "kurz": "Zwei Drittel sind Service.", "text": "Zu jedem Gerät gehören Sicherheits-Abos und Support, die regelmäßig verlängert werden. 2025 kamen 67 % des Umsatzes aus Service." },
-    { "icon": "gear", "titel": "Ein Betriebssystem für alles", "kurz": "Alle Produkte sprechen eine Sprache.", "text": "Firewall, Netzwerk und Cloud-Schutz laufen auf einem gemeinsamen Betriebssystem. Das erleichtert Kunden den Zukauf weiterer Produkte." }
+    {
+      "icon": "chip",
+      "titel": "Eigene Sicherheits-Chips",
+      "kurz": "Mehr Leistung je Gerät.",
+      "text": "Fortinet entwickelt eigene Spezialchips für seine Firewalls. Das Unternehmen nennt höhere Leistung und niedrigere Betriebskosten als Vorteil."
+    },
+    {
+      "icon": "loop",
+      "titel": "Wiederkehrende Erlöse",
+      "kurz": "Zwei Drittel sind Service.",
+      "text": "Zu jedem Gerät gehören Sicherheits-Abos und Support, die regelmäßig verlängert werden. 2025 kamen 67 % des Umsatzes aus Service, im dritten Quartal 2026 waren es 1,31 von 2,08 Mrd. $."
+    },
+    {
+      "icon": "gear",
+      "titel": "Ein Betriebssystem für alles",
+      "kurz": "Alle Produkte sprechen eine Sprache.",
+      "text": "Firewall, Netzwerk und Cloud-Schutz laufen auf einem gemeinsamen Betriebssystem. Das erleichtert Kunden den Zukauf weiterer Produkte."
+    }
   ],
   "risiken": [
-    { "icon": "lock", "titel": "Lücken in eigenen Produkten", "kurz": "Sicherheitsfirmen sind selbst Ziel.", "text": "Angreifer suchen gezielt nach Schwachstellen in Firewalls. Werden Lücken ausgenutzt, leidet das Vertrauen der Kunden in den Hersteller." },
-    { "icon": "users", "titel": "Starker Wettbewerb", "kurz": "Palo Alto, Cisco, Cloud-Anbieter.", "text": "Netzwerksicherheit wandert teilweise in die Cloud. Dort trifft Fortinet auf Anbieter, die ohne eigene Geräte arbeiten." },
-    { "icon": "clock", "titel": "Erneuerungszyklen", "kurz": "Gerätekäufe kommen in Wellen.", "text": "Kunden tauschen Firewalls alle paar Jahre aus. Zwischen solchen Wellen kann der Produktumsatz deutlich langsamer wachsen." }
+    {
+      "icon": "lock",
+      "titel": "Lücken in eigenen Produkten",
+      "kurz": "Sicherheitsfirmen sind selbst Ziel.",
+      "text": "Angreifer suchen gezielt nach Schwachstellen in Firewalls. Werden Lücken ausgenutzt, leidet das Vertrauen der Kunden in den Hersteller."
+    },
+    {
+      "icon": "users",
+      "titel": "Starker Wettbewerb",
+      "kurz": "Palo Alto, Cisco, Cloud-Anbieter.",
+      "text": "Netzwerksicherheit wandert teilweise in die Cloud. Dort trifft Fortinet auf Anbieter, die ohne eigene Geräte arbeiten."
+    },
+    {
+      "icon": "clock",
+      "titel": "Erneuerungszyklen",
+      "kurz": "Gerätekäufe kommen in Wellen.",
+      "text": "Kunden tauschen Firewalls alle paar Jahre aus. In den ersten neun Monaten 2026 stieg der Produktumsatz um 43 % auf 2,18 Mrd. $. Nach so einer Welle kann er wieder langsamer wachsen."
+    }
   ],
   "quiz": {
     "frage": "Wie stark wuchs der Umsatz von Fortinet 2025?",
-    "optionen": ["4 %", "14 %", "40 %"],
+    "optionen": [
+      "4 %",
+      "14 %",
+      "40 %"
+    ],
     "richtig": 1,
     "text": "Der Umsatz stieg 2025 um 14 % auf 6,80 Mrd. $, der Produktumsatz um 16 % auf 2,22 Mrd. $."
   },
   "belege": [
-    { "titel": "Fortinet Reports Strong Fourth Quarter and Full Year 2025 Financial Results (Pressemitteilung)", "url": "https://seekingalpha.com/pr/20390557", "abgerufen": "2026-12-06" },
-    { "titel": "Fortinet Investor Relations: Ergebnis-Mitteilung viertes Quartal und Gesamtjahr 2025", "url": "https://investor.fortinet.com/node/27446/html", "abgerufen": "2026-12-06" },
-    { "titel": "Fortinet (FTNT) Q4 2025 Earnings Call Transcript", "url": "https://www.fool.com/earnings/call-transcripts/2026/02/05/fortinet-ftnt-q4-2025-earnings-call-transcript/", "abgerufen": "2026-12-06" }
+    {
+      "titel": "Fortinet: Jahresbericht 2025 (Form 10-K, Umsatz nach Produkt und Service, Risiken)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1262039/000126203926000007/ftnt-20251231.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Fortinet: Quartalsbericht drittes Quartal 2026 (Form 10-Q)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1262039/000126203926000027/ftnt-20260930.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Fortinet Investor Relations: Ergebnis-Mitteilung viertes Quartal und Gesamtjahr 2025",
+      "url": "https://investor.fortinet.com/node/27446/html",
+      "abgerufen": "2026-12-09"
+    }
   ]
 }

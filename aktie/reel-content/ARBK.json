@@ -1,9 +1,10 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "ARBK",
-  "stand": "2026-12-07",
-  "hook": "Ein Bitcoin-Schürfer, der 2024 nur gut *2* Bitcoin am Tag fand.",
-  "satz": "Argo Blockchain betreibt Rechenzentren, die mit spezialisierten Computern Bitcoin schürfen, vor allem in Baie-Comeau in Kanada.",
+  "stand": "2026-12-09",
+  "datenstand": "2025-12-31",
+  "hook": "Ein Bitcoin-Schürfer fand 2025 nur *150* Bitcoin, 2024 waren es 755.",
+  "satz": "Argo Blockchain schürfte mit spezialisierten Computern Bitcoin, vor allem in Baie-Comeau in Kanada; dort stellte die Firma das Mining am 30. November 2026 ein.",
   "karte": "Bitcoin-Mining aus Kanada",
   "bausteine": [
     { "icon": "chip", "name": "Mining-Rechner" },
@@ -11,28 +12,31 @@
     { "icon": "coin", "name": "Bitcoin" }
   ],
   "schaetzfrage": {
-    "frage": "Um wie viel Prozent sank die Zahl der von Argo geschürften Bitcoin 2024?",
-    "antwort": 57,
+    "frage": "Um wie viel Prozent sank die Zahl der von Argo geschürften Bitcoin 2025?",
+    "antwort": 80,
     "einheit": "%",
-    "text": "755 Bitcoin statt 1.760 im Jahr 2023: ein Minus von rund 57 %."
+    "text": "150 Bitcoin statt 755 im Jahr 2024: ein Minus von rund 80 %."
   },
   "staerken": [
-    { "icon": "leaf", "titel": "Ökostrom in Québec", "kurz": "Zu 99 % erneuerbare Energie.", "text": "Das Rechenzentrum in Baie-Comeau hat 15 MW Anschlussleistung aus zu 99 % erneuerbarem Strom und darf auf 23 MW wachsen." },
-    { "icon": "dollar", "titel": "Positive Mining-Marge", "kurz": "33 % Marge im Bergbau 2024.", "text": "Nach Stromkosten blieben 2024 rund 33 % der Mining-Erlöse übrig, nach 43 % im Jahr 2023." },
-    { "icon": "users", "titel": "Neuer Großaktionär", "kurz": "Growler übernahm die Mehrheit.", "text": "Im Umbau Ende 2025 brachte Growler Mining Geld und Mining-Anlagen ein und erhielt 87,5 % der Firma; die Nasdaq-Notiz blieb." }
+    { "icon": "up", "titel": "Gewinn dank Umbau", "kurz": "5,1 Mio. $ Gewinn 2025.", "text": "Wegen Gewinnen aus dem Umbau im Dezember 2025 stand für 2025 ein Jahresgewinn von 5,1 Mio. $, nach 55,1 Mio. $ Verlust im Jahr 2024." },
+    { "icon": "dollar", "titel": "Positive Mining-Marge", "kurz": "19 % Marge im Bergbau 2025.", "text": "Nach Stromkosten blieben 2025 rund 19 % der Mining-Erlöse übrig, nach 33 % im Jahr 2024." },
+    { "icon": "users", "titel": "Neuer Großaktionär", "kurz": "Growler übernahm die Mehrheit.", "text": "Im Umbau Ende 2025 brachte Growler Mining Geld und Mining-Anlagen ein und erhielt 87,5 % der Firma, laut Jahresbericht 2025 später rund 88,6 %; die Nasdaq-Notiz blieb." }
   ],
   "risiken": [
-    { "icon": "down", "titel": "Hohe Verluste", "kurz": "55,1 Mio. $ Verlust 2024.", "text": "Bei 47,1 Mio. $ Umsatz stand 2024 ein Nettoverlust von 55,1 Mio. $. Die Schulden wurden 2025 nur durch einen Umbau neu geordnet." },
-    { "icon": "coin", "titel": "Bitcoin-Halving", "kurz": "Weniger Bitcoin je Rechenleistung.", "text": "Durch die Halbierung der Belohnung 2024 sank der Ertrag je Rechenleistung; der Umsatz fiel um 7 %." },
+    { "icon": "down", "titel": "Umsatz eingebrochen", "kurz": "15,5 Mio. $ Umsatz 2025.", "text": "Der Umsatz fiel 2025 von 47,0 auf 15,5 Mio. $. Am 30. November 2026 stellte Argo das Mining in Baie-Comeau ein; die Firma nennt unsichere Energiekosten und wenig Spielraum für mehr Strom." },
+    { "icon": "users", "titel": "Chefposten offen", "kurz": "CEO Nolan ging Ende August 2026.", "text": "Justin Nolan schied am 30. August 2026 als Chef aus. Der Verwaltungsrat sucht eine Nachfolge, auch mit Erfahrung in KI-Rechenzentren." },
     { "icon": "pct", "titel": "Starke Verwässerung", "kurz": "Altaktionäre halten nur 2,5 %.", "text": "Beim Umbau erhielten Growler 87,5 % und Anleihegläubiger 10 %; bisherige Aktionäre behielten 2,5 % vor weiterer Verwässerung." }
   ],
   "quiz": {
-    "frage": "Wo steht Argos verbliebenes Rechenzentrum?",
+    "frage": "Wo stellte Argo Ende November 2026 das Mining ein?",
     "optionen": ["Texas", "Québec", "Island"],
     "richtig": 1,
-    "text": "Nach dem Verkauf des Standorts Mirabel betreibt Argo sein Rechenzentrum in Baie-Comeau, Québec."
+    "text": "Am 30. November 2026 stellte Argo das Mining in Baie-Comeau, Québec, ein und kündigte den 15-MW-Stromvertrag mit der Stadt."
   },
   "belege": [
+    { "titel": "Argo Blockchain: Jahresbericht 2025 (Form 20-F, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1841675/000110465926051793/arbk-20251231x20f.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Argo Blockchain: Einstellung des Minings in Baie-Comeau (Form 6-K, Anlage, 4.12.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1841675/000119312526488414/arbk-ex1.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Argo Blockchain: Wechsel an der Spitze (Form 6-K, 3.9.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1841675/000110465926105069/tm2624343d1_6k.htm", "abgerufen": "2026-12-09" },
     { "titel": "Argo Blockchain: Jahresergebnis 2024 und Wiederaufnahme der Notierung (Form 6-K)", "url": "https://www.sec.gov/Archives/edgar/data/1841675/000165495425005344/a9889h.htm", "abgerufen": "2026-12-07" },
     { "titel": "Argo Blockchain: Jahresbericht Form 20-F 2024", "url": "https://www.sec.gov/Archives/edgar/data/1841675/000110465925049311/arbk-20241231x20f.htm", "abgerufen": "2026-12-07" },
     { "titel": "Clifford Chance: Re Argo Blockchain plc (Restrukturierungsplan, Januar 2026)", "url": "https://www.cliffordchance.com/content/dam/cliffordchance/briefings/2026/01/re-argo-blockchain-plc%20.pdf", "abgerufen": "2026-12-07" }

@@ -1,33 +1,90 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "CNTX",
-  "stand": "2026-12-07",
+  "stand": "2026-12-09",
+  "datenstand": "2026-09-30",
   "hook": "Antikörper mit zwei Armen: einer greift den Tumor, einer die *Abwehr*.",
   "satz": "Context Therapeutics entwickelt bispezifische Antikörper, die Immunzellen gezielt an Krebszellen binden, noch ohne zugelassenes Produkt.",
   "karte": "Biotech gegen solide Tumoren",
   "bausteine": [
-    { "icon": "flask", "name": "Antikörper" },
-    { "icon": "shield", "name": "Immunzellen" },
-    { "icon": "search", "name": "Studien" }
+    {
+      "icon": "flask",
+      "name": "Antikörper"
+    },
+    {
+      "icon": "shield",
+      "name": "Immunzellen"
+    },
+    {
+      "icon": "search",
+      "name": "Studien"
+    }
   ],
   "staerken": [
-    { "icon": "flask", "titel": "Drei Wirkstoffe", "kurz": "CTIM-76, CT-95 und CT-202.", "text": "CTIM-76 zielt auf Claudin 6, CT-95 auf Mesothelin, CT-202 auf Nectin-4. Die ersten beiden sind in Phase 1, CT-202 sollte 2026 in die Klinik." },
-    { "icon": "health", "titel": "Erstes Ansprechen", "kurz": "Tumor schrumpfte bei CTIM-76.", "text": "Bis Ende Oktober 2025 erhielten 12 Patienten CTIM-76; die Firma meldete erste Anzeichen von Wirkung, darunter ein anhaltendes Tumoransprechen." },
-    { "icon": "wallet", "titel": "Geldpolster", "kurz": "66,0 Mio. $ Ende 2025.", "text": "Ende 2025 hatte Context 66,0 Mio. $ an Barmitteln. Das soll laut Firma bis Mitte 2027 reichen." }
+    {
+      "icon": "flask",
+      "titel": "Drei Wirkstoffe",
+      "kurz": "CTIM-76, CT-95 und CT-202.",
+      "text": "CTIM-76 zielt auf Claudin 6, CT-95 auf Mesothelin, CT-202 auf Nectin-4. Laut Jahresbericht 2025 waren die ersten beiden in Phase-1-Studien."
+    },
+    {
+      "icon": "health",
+      "titel": "Erstes Ansprechen",
+      "kurz": "Tumor schrumpfte bei CTIM-76.",
+      "text": "Bis Ende Oktober 2025 erhielten 12 Patienten CTIM-76; die Firma meldete erste Anzeichen von Wirkung, darunter ein anhaltendes Tumoransprechen."
+    },
+    {
+      "icon": "wallet",
+      "titel": "Kaum Schulden",
+      "kurz": "34,4 Mio. $ Barmittel Ende September 2026.",
+      "text": "Am 30.09.2026 hatte Context 34,4 Mio. $ Barmittel bei 5,5 Mio. $ Verbindlichkeiten. Ende 2025 waren es noch 66,0 Mio. $ Barmittel."
+    }
   ],
   "risiken": [
-    { "icon": "flask", "titel": "Sehr frühe Phase", "kurz": "Nur Phase-1-Studien.", "text": "Alle Wirkstoffe sind in Phase 1 oder davor. Bis zu einer Zulassung vergehen Jahre, und viele Kandidaten scheitern unterwegs." },
-    { "icon": "dollar", "titel": "Steigender Verlust", "kurz": "36,1 Mio. $ Verlust 2025.", "text": "Der Verlust stieg 2025 auf 36,1 Mio. $ nach 26,7 Mio. $ im Vorjahr; die Forschungskosten wuchsen auf 31,9 Mio. $." },
-    { "icon": "users", "titel": "Viel Konkurrenz", "kurz": "Große Firmen mit T-Zell-Antikörpern.", "text": "Bispezifische T-Zell-Antikörper gegen solide Tumoren entwickeln auch große Pharmakonzerne mit deutlich mehr Geld." }
+    {
+      "icon": "flask",
+      "titel": "Sehr frühe Phase",
+      "kurz": "Nur Phase-1-Studien.",
+      "text": "Alle Wirkstoffe sind in Phase 1 oder davor. Bis zu einer Zulassung vergehen Jahre, und viele Kandidaten scheitern unterwegs."
+    },
+    {
+      "icon": "dollar",
+      "titel": "Hoher Geldverbrauch",
+      "kurz": "30,9 Mio. $ Verlust in neun Monaten.",
+      "text": "In den neun Monaten bis 30.09.2026 lag der Verlust bei 30,9 Mio. $, davon 25,3 Mio. $ Forschungskosten. 2025 waren es 36,1 Mio. $ Verlust. Für weitere Studien braucht es neues Geld."
+    },
+    {
+      "icon": "down",
+      "titel": "Börsenregel zum Mindestkurs",
+      "kurz": "Nasdaq-Hinweis im Juli 2026.",
+      "text": "Im Juli 2026 meldete Context einen Hinweis der Nasdaq, weil der Aktienkurs unter der Mindestgrenze lag. Die Aktionäre sollen über eine Zusammenlegung von Aktien abstimmen."
+    }
   ],
   "quiz": {
     "frage": "Was machen die Wirkstoffe von Context?",
-    "optionen": ["Impfen gegen Viren", "Immunzellen an Krebs binden", "Blutzucker senken"],
+    "optionen": [
+      "Impfen gegen Viren",
+      "Immunzellen an Krebs binden",
+      "Blutzucker senken"
+    ],
     "richtig": 1,
     "text": "Die bispezifischen Antikörper binden an ein Tumor-Merkmal und an CD3 auf T-Zellen und bringen so beide zusammen."
   },
   "belege": [
-    { "titel": "Context Therapeutics: Ergebnisse Gesamtjahr 2025 (GlobeNewswire über FinancialContent)", "url": "https://www.financialcontent.com/article/gnwcq-2026-3-23-context-therapeutics-reports-full-year-2025-operating-and-financial-results", "abgerufen": "2026-12-07" },
-    { "titel": "Context Therapeutics: Ergebnisse drittes Quartal 2025 (GlobeNewswire)", "url": "https://www.globenewswire.com/news-release/2025/11/05/3182001/0/en/Context-Therapeutics-Reports-Third-Quarter-2025-Operating-and-Financial-Results.html", "abgerufen": "2026-12-07" }
+    {
+      "titel": "SEC EDGAR: Geschäftszahlen von Context Therapeutics aus 10-K und 10-Q (XBRL, bis 30.09.2026)",
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001842952.json",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "SEC EDGAR: Meldungsliste von Context Therapeutics (u. a. 8-K vom 31.07.2026, Punkt 3.01; Vollmachtsunterlage 07.12.2026)",
+      "url": "https://data.sec.gov/submissions/CIK0001842952.json",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Context Therapeutics: Ergebnisse Gesamtjahr 2025 (GlobeNewswire über FinancialContent)",
+      "url": "https://www.financialcontent.com/article/gnwcq-2026-3-23-context-therapeutics-reports-full-year-2025-operating-and-financial-results",
+      "abgerufen": "2026-12-09"
+    }
   ]
 }

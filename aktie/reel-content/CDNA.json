@@ -1,21 +1,46 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "CDNA",
-  "stand": "2026-12-06",
+  "stand": "2026-12-09",
+  "datenstand": "2026-09-30",
   "hook": "Ein Bluttest, der zeigt, ob ein *Spenderorgan* abgestoßen wird.",
-  "satz": "Ein Diagnostik-Unternehmen, das Tests, Software und Laborprodukte rund um Organtransplantationen anbietet.",
+  "satz": "Ein Diagnostik-Unternehmen mit Tests und Software rund um Organtransplantationen, seit Juli 2026 auch mit einem Krebs-Bluttest.",
   "karte": "Tests für Transplantierte",
   "bausteine": [
-    { "icon": "flask", "name": "Labortests" },
-    { "icon": "code", "name": "Software" },
-    { "icon": "box", "name": "Laborprodukte" }
+    {
+      "icon": "flask",
+      "name": "Labortests"
+    },
+    {
+      "icon": "code",
+      "name": "Software"
+    },
+    {
+      "icon": "search",
+      "name": "Krebs-Tests"
+    }
   ],
   "geldquellen": {
     "gj": 2025,
     "items": [
-      { "name": "Testleistungen", "icon": "flask", "anteil": 72, "text": "275 Mio. $ aus rund 200.000 Tests, etwa auf Abstoßung nach Herz- oder Nierentransplantation." },
-      { "name": "Patienten- und Digital", "icon": "code", "anteil": 15, "text": "57 Mio. $ aus Software für Transplantationszentren und Diensten für Patienten, 31 % mehr als 2024." },
-      { "name": "Laborprodukte", "icon": "box", "anteil": 13, "text": "48 Mio. $ aus Testkits, die Labore weltweit selbst einsetzen, 19 % mehr als im Vorjahr." }
+      {
+        "name": "Testleistungen",
+        "icon": "flask",
+        "anteil": 72,
+        "text": "275 Mio. $ aus rund 200.000 Tests, etwa auf Abstoßung nach Herz- oder Nierentransplantation."
+      },
+      {
+        "name": "Patienten- und Digital",
+        "icon": "code",
+        "anteil": 15,
+        "text": "57 Mio. $ aus Software für Transplantationszentren und Diensten für Patienten, 31 % mehr als 2024."
+      },
+      {
+        "name": "Laborprodukte",
+        "icon": "box",
+        "anteil": 13,
+        "text": "48 Mio. $ aus Testkits für Labore. Diese Sparte verkaufte CareDx zum 30.06.2026 für 171,7 Mio. $ an Eurobio Scientific."
+      }
     ]
   },
   "schaetzfrage": {
@@ -25,24 +50,80 @@
     "text": "Rund 200.000 Tests, 14 % mehr als 2024. Der Umsatz mit Testleistungen stieg um 10 % auf 275 Mio. $."
   },
   "staerken": [
-    { "icon": "up", "titel": "Wachstum in allen Bereichen", "kurz": "Umsatz plus 14 % auf 380 Mio. $.", "text": "2025 wuchsen Tests (+10 %), Patienten- und Digitaldienste (+31 %) und Laborprodukte (+19 %); der Gesamtumsatz stieg um 14 %." },
-    { "icon": "health", "titel": "Spezialist für Transplantation", "kurz": "Fokus auf Organgesundheit.", "text": "CareDx konzentriert sich auf Transplantierte: von Tests auf Abstoßung bis zu Software für Kliniken. Für HeartCare gibt es Daten aus dem SHORE-Register." },
-    { "icon": "wallet", "titel": "Keine Bankschulden", "kurz": "201 Mio. $ Barmittel.", "text": "Ende 2025 hatte CareDx 201 Mio. $ an Barmitteln und Wertpapieren; die Bilanz zeigt keine Kredite. 2025 kaufte die Firma Aktien für 88 Mio. $ zurück." }
+    {
+      "icon": "up",
+      "titel": "Starkes Wachstum",
+      "kurz": "Umsatz plus 39 % im dritten Quartal.",
+      "text": "Im dritten Quartal 2026 stieg der Umsatz auf 139,4 Mio. $, obwohl die verkauften Laborprodukte fehlen. Der Umsatz mit Testleistungen wuchs um 65 %, die Zahl der Tests um 51 %."
+    },
+    {
+      "icon": "search",
+      "titel": "Neues Standbein Krebs",
+      "kurz": "Naveris seit 01.07.2026 an Bord.",
+      "text": "CareDx übernahm Naveris mit dem Krebs-Bluttest NavDx. Im dritten Quartal 2026 brachte NavDx rund 12 Mio. $ Umsatz."
+    },
+    {
+      "icon": "wallet",
+      "titel": "Keine Bankschulden",
+      "kurz": "250 Mio. $ Barmittel.",
+      "text": "Am 30.09.2026 hatte CareDx 250,5 Mio. $ an Barmitteln; die Bilanz zeigt keine Kredite. Im dritten Quartal 2026 stand ein Nettogewinn von 19,3 Mio. $."
+    }
   ],
   "risiken": [
-    { "icon": "bank", "titel": "Abhängig von Medicare", "kurz": "Neue Erstattungsregel belastet.", "text": "Eine neue Medicare-Regel (LCD) kostet nach Firmenangaben im ersten Halbjahr ihrer Geltung rund 7,5 Mio. $ Umsatz. Erstattungen bestimmen das Testgeschäft." },
-    { "icon": "down", "titel": "Noch Verlust", "kurz": "21 Mio. $ Nettoverlust 2025.", "text": "2025 schrieb CareDx einen Nettoverlust von 21 Mio. $. Der Gewinn von 2024 war durch die Auflösung einer Rückstellung für einen Rechtsstreit geprägt." },
-    { "icon": "users", "titel": "Wettbewerb", "kurz": "Andere Labore bieten Ähnliches.", "text": "Auch andere Diagnostik-Firmen bieten Bluttests zur Überwachung nach Transplantationen an. Preisdruck und Streit um Patente sind möglich." }
+    {
+      "icon": "bank",
+      "titel": "Abhängig von Medicare",
+      "kurz": "Rund 30 % des Umsatzes.",
+      "text": "In den neun Monaten bis 30.09.2026 kamen rund 30 % des Umsatzes von Medicare. Änderungen bei Kostenübernahme und Erstattungssätzen treffen das Testgeschäft direkt."
+    },
+    {
+      "icon": "gear",
+      "titel": "Umbau des Konzerns",
+      "kurz": "Ein Kauf und ein Verkauf in einem Jahr.",
+      "text": "Für Naveris zahlte CareDx 161,8 Mio. $ in bar; bis zu 100 Mio. $ mehr werden fällig, wenn Umsatzziele für 2026 und 2027 erreicht werden. Die Eingliederung kostet Zeit und Geld."
+    },
+    {
+      "icon": "scale",
+      "titel": "Wettbewerb und Rechtsstreit",
+      "kurz": "Patentstreit mit Natera läuft weiter.",
+      "text": "Andere Labore bieten ähnliche Bluttests nach Transplantationen an. Mit dem Wettbewerber Natera streitet CareDx seit Jahren über Werbung und Patente."
+    }
   ],
   "quiz": {
     "frage": "Womit verdient CareDx das meiste Geld?",
-    "optionen": ["Laborprodukte", "Testleistungen", "Software"],
+    "optionen": [
+      "Laborprodukte",
+      "Testleistungen",
+      "Software"
+    ],
     "richtig": 1,
     "text": "Testleistungen brachten 2025 275 von 380 Mio. $ Umsatz, also rund 72 %."
   },
   "belege": [
-    { "titel": "CareDx: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung)", "url": "https://www.caredx.com/newsroom/press-releases/caredx-announces-fourth-quarter-and-full-year-2025-financial-results", "abgerufen": "2026-12-06" },
-    { "titel": "CareDx Investor Relations: Fourth Quarter and Full Year 2025 Financial Results", "url": "https://investors.caredx.com/news/news-details/2026/CareDx-Announces-Fourth-Quarter-and-Full-Year-2025-Financial-Results/default.aspx", "abgerufen": "2026-12-06" },
-    { "titel": "SEC: CareDx Form 10-K 2025", "url": "https://www.sec.gov/Archives/edgar/data/1217234/000121723426000018/cdna-20251231.htm", "abgerufen": "2026-12-06" }
+    {
+      "titel": "CareDx: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung)",
+      "url": "https://www.caredx.com/newsroom/press-releases/caredx-announces-fourth-quarter-and-full-year-2025-financial-results",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "SEC: CareDx Form 10-K 2025",
+      "url": "https://www.sec.gov/Archives/edgar/data/1217234/000121723426000018/cdna-20251231.htm",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "SEC: CareDx Form 8-K, Verkauf der Laborprodukte an Eurobio und Übernahme von Naveris (07.07.2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1217234/000121723426000038/cdna-20260630.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "CareDx: Ergebnisse drittes Quartal 2026 (Pressemitteilung, Exhibit 99.1)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1217234/000121723426000059/cdna-20261029_earningsrele.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "SEC: CareDx Form 10-Q, drittes Quartal 2026",
+      "url": "https://www.sec.gov/Archives/edgar/data/1217234/000121723426000061/cdna-20260930.htm",
+      "abgerufen": "2026-12-09"
+    }
   ]
 }

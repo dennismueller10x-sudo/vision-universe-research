@@ -1,33 +1,90 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "FBK",
-  "stand": "2026-12-06",
-  "hook": "Eine Bank aus *Nashville* mit 90 Filialen in vier Bundesstaaten.",
+  "stand": "2026-12-09",
+  "datenstand": "2026-09-30",
+  "hook": "Eine Bank aus *Nashville* mit 91 Filialen in fünf Bundesstaaten.",
   "satz": "FB Financial ist die Muttergesellschaft der FirstBank: Einlagen sammeln, Kredite vergeben, im Süden der USA.",
   "karte": "Regionalbank im US-Süden",
   "bausteine": [
-    { "icon": "wallet", "name": "Einlagen" },
-    { "icon": "bank", "name": "Kredite" },
-    { "icon": "pin", "name": "Filialen" }
+    {
+      "icon": "wallet",
+      "name": "Einlagen"
+    },
+    {
+      "icon": "bank",
+      "name": "Kredite"
+    },
+    {
+      "icon": "pin",
+      "name": "Filialen"
+    }
   ],
   "staerken": [
-    { "icon": "pin", "titel": "Filialnetz im Süden", "kurz": "90 Filialen in 4 Bundesstaaten.", "text": "FirstBank betreibt 90 Filialen in Tennessee, Kentucky, Alabama und Georgia. Sitz ist Nashville." },
-    { "icon": "shield", "titel": "Wenige Kreditausfälle", "kurz": "0,06 % Nettoabschreibungen.", "text": "2025 musste die Bank nur 6,7 Mio. $ an Krediten abschreiben, 0,06 % der Kredite im Bestand." },
-    { "icon": "up", "titel": "Gewachsen durch Zukauf", "kurz": "Bilanz 16,3 statt 13,2 Mrd. $.", "text": "Mit der Eingliederung der Southern States Bank wuchs die Bilanzsumme 2025 von 13,16 auf 16,30 Mrd. $." }
+    {
+      "icon": "pin",
+      "titel": "Filialnetz im Süden",
+      "kurz": "91 Filialen in 5 Bundesstaaten.",
+      "text": "FirstBank betreibt 91 Filialen in Tennessee, Kentucky, Alabama, Georgia und North Carolina. Sitz ist Nashville."
+    },
+    {
+      "icon": "shield",
+      "titel": "Wenige Kreditausfälle",
+      "kurz": "0,04 % Nettoabschreibungen.",
+      "text": "Im dritten Quartal 2026 schrieb die Bank aufs Jahr gerechnet nur 0,04 % ihrer Kredite ab, nach 0,06 % im Quartal davor."
+    },
+    {
+      "icon": "up",
+      "titel": "Gewachsen durch Zukauf",
+      "kurz": "Bilanz rund 17,1 Mrd. $.",
+      "text": "Mit der Southern States Bank (übernommen im Juli 2025) wuchs die Bilanzsumme von 13,16 Mrd. $ Ende 2024 auf rund 17,1 Mrd. $ Ende September 2026."
+    }
   ],
   "risiken": [
-    { "icon": "pct", "titel": "Zinsabhängigkeit", "kurz": "Zinsmarge bei 3,98 %.", "text": "Die Bank verdient vor allem an der Differenz zwischen Kredit- und Einlagenzinsen. Ändern sich die Zinsen, ändert sich der Ertrag." },
-    { "icon": "pin", "titel": "Regionale Abhängigkeit", "kurz": "Nur vier Bundesstaaten.", "text": "Fast das ganze Geschäft liegt im Südosten der USA. Eine schwache regionale Wirtschaft trifft Kredite und Einlagen zugleich." },
-    { "icon": "gear", "titel": "Integrationskosten", "kurz": "Fusion kostete 2025 extra.", "text": "Die Eingliederung der Southern States Bank verursachte 2025 Sonderkosten, allein 16,1 Mio. $ im dritten Quartal." }
+    {
+      "icon": "pct",
+      "titel": "Zinsabhängigkeit",
+      "kurz": "Zinsmarge sank auf 3,83 %.",
+      "text": "Die Bank verdient vor allem an der Differenz zwischen Kredit- und Einlagenzinsen. Im dritten Quartal 2026 sank die Nettozinsmarge auf 3,83 %, nach 3,95 % im Quartal davor."
+    },
+    {
+      "icon": "pin",
+      "titel": "Regionale Abhängigkeit",
+      "kurz": "Fast nur der US-Südosten.",
+      "text": "Fast das ganze Geschäft liegt im Südosten der USA. Eine schwache regionale Wirtschaft trifft Kredite und Einlagen zugleich."
+    },
+    {
+      "icon": "down",
+      "titel": "Problemkredite",
+      "kurz": "1,13 % der Bilanz notleidend.",
+      "text": "Ende September 2026 entsprachen notleidende Vermögenswerte 1,13 % der Bilanzsumme. Werden daraus Ausfälle, belastet das den Gewinn."
+    }
   ],
   "quiz": {
     "frage": "Wie viele Filialen betreibt FirstBank?",
-    "optionen": ["Rund 30", "90", "Über 500"],
+    "optionen": [
+      "Rund 30",
+      "91",
+      "Über 500"
+    ],
     "richtig": 1,
-    "text": "FirstBank betreibt 90 Filialen in Tennessee, Kentucky, Alabama und Georgia."
+    "text": "FirstBank betreibt 91 Filialen in Tennessee, Kentucky, Alabama, Georgia und North Carolina."
   },
   "belege": [
-    { "titel": "FB Financial: Ergebnisse viertes Quartal 2025 (Pressemitteilung, SEC 8-K)", "url": "https://www.sec.gov/Archives/edgar/data/1649749/000164974926000003/a4q25pressreleasetablesfor.htm", "abgerufen": "2026-12-06" },
-    { "titel": "FB Financial Corporation Reports Fourth Quarter 2025 Financial Results (Investor Relations)", "url": "https://investors.firstbankonline.com/news/press-release/2026/FB-Financial-Corporation-Reports-Fourth-Quarter-2025-Financial-Results/default.aspx", "abgerufen": "2026-12-06" }
+    {
+      "titel": "FB Financial Corporation Reports Third Quarter 2026 Financial Results (Pressemitteilung über Finviz)",
+      "url": "https://finviz.com/news/401520/fb-financial-corporation-reports-third-quarter-2026-financial-results",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "FB Financial: Ergebnisse viertes Quartal 2025 (Pressemitteilung, SEC 8-K)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1649749/000164974926000003/a4q25pressreleasetablesfor.htm",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "FB Financial Corporation Reports Fourth Quarter 2025 Financial Results (Investor Relations)",
+      "url": "https://investors.firstbankonline.com/news/press-release/2026/FB-Financial-Corporation-Reports-Fourth-Quarter-2025-Financial-Results/default.aspx",
+      "abgerufen": "2026-12-06"
+    }
   ]
 }

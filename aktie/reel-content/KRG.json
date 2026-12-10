@@ -1,21 +1,45 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "KRG",
-  "stand": "2026-12-06",
+  "stand": "2026-12-09",
   "hook": "Der Vermieter, dem der *Supermarkt* die Kunden bringt.",
   "satz": "Ein US-Immobilienkonzern (REIT), der offene Einkaufszentren mit Supermarkt vermietet, vor allem in schnell wachsenden Südstaaten.",
   "karte": "Vermieter von Einkaufszentren",
   "bausteine": [
-    { "icon": "store", "name": "Fachmärkte" },
-    { "icon": "basket", "name": "Supermärkte" },
-    { "icon": "key", "name": "Mieten" }
+    {
+      "icon": "store",
+      "name": "Fachmärkte"
+    },
+    {
+      "icon": "basket",
+      "name": "Supermärkte"
+    },
+    {
+      "icon": "key",
+      "name": "Mieten"
+    }
   ],
   "geldquellen": {
     "gj": 2025,
     "items": [
-      { "name": "Grundmiete", "icon": "key", "anteil": 78, "text": "Vertraglich feste Mieten der Läden: 655,6 Mio. $ im Jahr 2025." },
-      { "name": "Nebenkosten-Umlagen", "icon": "building", "anteil": 21, "text": "Mieter erstatten Grundsteuer, Pflege und Betriebskosten der Zentren: 177,0 Mio. $." },
-      { "name": "Sonstiges", "icon": "dots", "anteil": 1, "text": "Umsatzabhängige Mieten, Gebühren und weitere Erträge, abzüglich Mietausfällen." }
+      {
+        "name": "Grundmiete",
+        "icon": "key",
+        "anteil": 78,
+        "text": "Vertraglich feste Mieten der Läden: 655,6 Mio. $ im Jahr 2025."
+      },
+      {
+        "name": "Nebenkosten-Umlagen",
+        "icon": "building",
+        "anteil": 21,
+        "text": "Mieter erstatten Grundsteuer, Pflege und Betriebskosten der Zentren: 177,0 Mio. $."
+      },
+      {
+        "name": "Sonstiges",
+        "icon": "dots",
+        "anteil": 1,
+        "text": "Umsatzabhängige Mieten, Gebühren und weitere Erträge, abzüglich Mietausfällen."
+      }
     ]
   },
   "schaetzfrage": {
@@ -25,23 +49,81 @@
     "text": "Ende 2025 stammten 79 % der Jahresgrundmiete aus Zentren mit Lebensmittel-Anker, Getränkemärkte mitgezählt."
   },
   "staerken": [
-    { "icon": "basket", "titel": "Lebensmittel als Anker", "kurz": "Supermärkte bringen täglich Kunden.", "text": "Supermärkte ziehen Kunden für den täglichen Bedarf an. Davon profitieren auch die Nachbarläden im selben Zentrum." },
-    { "icon": "users", "titel": "Breit gestreute Mieter", "kurz": "Kein Mieter über 2,6 % der Miete.", "text": "Größter Mieter ist TJX (T.J. Maxx, Marshalls, HomeGoods) mit 2,6 % der Miete. Fällt ein Mieter aus, trifft das den Konzern nur begrenzt." },
-    { "icon": "up", "titel": "Steigende Mieten", "kurz": "13,8 % mehr bei neuen Verträgen.", "text": "2025 schloss Kite 683 Mietverträge über rund 4,6 Mio. Quadratfuß ab, bei vergleichbaren Flächen im Schnitt 13,8 % über der vorherigen Miete." }
+    {
+      "icon": "basket",
+      "titel": "Lebensmittel als Anker",
+      "kurz": "Supermärkte bringen täglich Kunden.",
+      "text": "Supermärkte ziehen Kunden für den täglichen Bedarf an. Davon profitieren auch die Nachbarläden im selben Zentrum."
+    },
+    {
+      "icon": "users",
+      "titel": "Breit gestreute Mieter",
+      "kurz": "Kein Mieter über 2,6 % der Miete.",
+      "text": "Größter Mieter ist TJX (T.J. Maxx, Marshalls, HomeGoods) mit 2,6 % der Miete. Fällt ein Mieter aus, trifft das den Konzern nur begrenzt."
+    },
+    {
+      "icon": "up",
+      "titel": "Steigende Mieten",
+      "kurz": "14,6 % mehr bei neuen Verträgen.",
+      "text": "Im 3. Quartal 2026 schloss Kite 160 Mietverträge über rund 1,2 Mio. Quadratfuß, bei vergleichbaren Flächen 14,6 % über der alten Miete. 95,3 % der Fläche waren vermietet."
+    }
   ],
   "risiken": [
-    { "icon": "cart", "titel": "Onlinehandel", "kurz": "Läden könnten Flächen abgeben.", "text": "Bestellen Kunden mehr online, verkleinern Händler womöglich ihre Filialnetze. Das kann Nachfrage und Mieten in den Zentren drücken." },
-    { "icon": "pin", "titel": "Regionale Ballung", "kurz": "Texas allein 28,1 % der Miete.", "text": "Texas, Florida, Indiana, Virginia und Maryland bringen zusammen über die Hälfte der Miete. Eine regionale Krise trifft Kite stärker." },
-    { "icon": "pct", "titel": "Zinsen und Schulden", "kurz": "132,6 Mio. $ Zinskosten 2025.", "text": "Als REIT muss Kite mindestens 90 % des steuerpflichtigen Gewinns ausschütten und braucht daher oft fremdes Geld für Wachstum. Höhere Zinsen verteuern das." }
+    {
+      "icon": "cart",
+      "titel": "Onlinehandel",
+      "kurz": "Läden könnten Flächen abgeben.",
+      "text": "Bestellen Kunden mehr online, verkleinern Händler womöglich ihre Filialnetze. Das kann Nachfrage und Mieten in den Zentren drücken."
+    },
+    {
+      "icon": "pin",
+      "titel": "Regionale Ballung",
+      "kurz": "Texas allein 28,1 % der Miete.",
+      "text": "Texas, Florida, Indiana, Virginia und Maryland bringen zusammen über die Hälfte der Miete. Eine regionale Krise trifft Kite stärker."
+    },
+    {
+      "icon": "pct",
+      "titel": "Zinsen und Schulden",
+      "kurz": "2,8 Mrd. $ Schulden Ende September 2026.",
+      "text": "Im Juli 2026 lieh sich Kite 345 Mio. $ über in Aktien umtauschbare Anleihen bis 2032, unter anderem für eine 2026 fällige Anleihe über 300 Mio. $. Höhere Zinsen verteuern neue Kredite."
+    }
   ],
   "quiz": {
     "frage": "Welcher Bundesstaat bringt Kite die meiste Miete?",
-    "optionen": ["Florida", "Texas", "Indiana"],
+    "optionen": [
+      "Florida",
+      "Texas",
+      "Indiana"
+    ],
     "richtig": 1,
     "text": "Texas brachte Ende 2025 rund 28,1 % der Jahresgrundmiete, vor Florida mit 11,4 %."
   },
   "belege": [
-    { "titel": "Kite Realty Group: Jahresbericht Form 10-K 2025 (Erträge, Mieter, Regionen, Risiken)", "url": "https://www.sec.gov/Archives/edgar/data/1286043/000128604326000009/krg-20251231.htm", "abgerufen": "2026-12-06" },
-    { "titel": "Kite Realty Group: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung, 17.02.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1286043/000128604326000005/exhibit99_1xq42025.htm", "abgerufen": "2026-12-06" }
-  ]
+    {
+      "titel": "Kite Realty Group: Quartalsbericht Form 10-Q, Quartal bis 30.09.2026 (SEC)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1286043/000128604326000058/krg-20260930.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Kite Realty Group: Ergebnisse drittes Quartal 2026 (Pressemitteilung, 30.10.2026)",
+      "url": "https://www.financialcontent.com/article/gnwcq-2026-10-30-kite-realty-group-reports-third-quarter-2026-operating-results",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Kite Realty Group: Platzierung umtauschbarer Anleihen über 300 Mio. $ (Pressemitteilung, 29.06.2026)",
+      "url": "https://www.barchart.com/story/news/3048197/kite-realty-group-announces-pricing-of-300-million-exchangeable-senior-notes-offering",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Kite Realty Group: Jahresbericht Form 10-K 2025 (Erträge, Mieter, Regionen, Risiken)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1286043/000128604326000009/krg-20251231.htm",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "Kite Realty Group: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung, 17.02.2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1286043/000128604326000005/exhibit99_1xq42025.htm",
+      "abgerufen": "2026-12-06"
+    }
+  ],
+  "datenstand": "2026-09-30"
 }

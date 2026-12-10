@@ -50,6 +50,10 @@ den Stand nennen („Schlusskurs vom …“) und die nächsten Termine. Grundlag
    mit `"daten": "<TICKER>"`. Ton: sachlich, konkret, kein Hype, keine Empfehlung, kein Kursziel (auch keine Kursziele
    Dritter), keine Aufforderung. Wörtliche Zitate nur mit Sprecher und Medium, englische als „(übersetzt)“.
    Privatpersonen, gegen die nur Vorwürfe bestehen, nicht namentlich nennen.
+   Fondsdaten (`daten.aktien.<T>.fonds`): `anzahl` sind die Fonds, die die Aktie **halten**; `verkaeufer` zählt auch
+   Komplettverkäufer, die nicht mehr halten. Daher nie „Unter den N Fonds gab es K Käufer und V Verkäufer“, sondern
+   „Von den großen Fonds … haben K aufgestockt oder sind neu eingestiegen, V haben reduziert oder sind ausgestiegen; N halten die Aktie.“
+   Kursangaben Dritter („laut …“) gegen die Quelle prüfen, nicht aus der Erinnerung; „erstmals“, „größter seit …“ nur mit Beleg.
 4b. **Diagramme (Owner 18.11.2026).** Wo der Text Zahlen nennt, kommt mindestens ein Diagramm dazu, in der Regel eins
    bis zwei je Artikel: `abschnitte[].diagramm` (Objekt oder Liste) mit `titel`, `art` (`saeulen` für Zeitreihen wie
    Quartalsumsätze, `balken` für Vergleiche wie Sparten oder Börsenwerte), `einheit`, `werte` (`[["Q3 26", 16.9, true], …]`,
@@ -99,6 +103,15 @@ den Stand nennen („Schlusskurs vom …“) und die nächsten Termine. Grundlag
    (`scripts/website/www-news.mjs` → `www-artikel.mjs`): dieselbe Geschichte, lesbar ohne App und ohne Konto. Nichts
    extra zu tun, aber die Seite gehört in denselben Commit (`landing/` nicht vergessen) und wird nach dem Merge unter
    `https://www.visionuniverse.de/news/<slug>/` mitgeprüft.
+6b. **Faktenprüfung vor dem Veröffentlichen (Pflicht, Audit 08.12.2026).** Im Audit waren 26 Aussagen in 20 Artikeln
+   falsch, ungenau oder nicht belegbar: Zahlen einer anderen Quelle zugeschrieben („laut CNN“ ohne CNN-Beleg), Zitate, die
+   es nicht gibt, gerundete Zwischenstände als Schlusskurse, „Vereinbarungen“, wo die Quelle „Partnerumfeld“ sagt. Darum
+   vor Schritt 7 jede Zahl, jedes Zitat und jede Rangaussage einzeln gegen die Quelle stellen, die der Text nennt, mit
+   abgerufener Seite (nicht aus der Suchvorschau oder Erinnerung). Unabhängig ein Subagent (frischer Kontext, nur Artikel
+   und Quellenliste): je Aussage Fundstelle wörtlich oder „nicht belegt“. Nicht belegt heißt umformulieren, eine
+   abrufbare Quelle nennen und in `quellen` aufnehmen oder streichen. Eine nicht abrufbare Seite (Paywall, 403, 451) ist
+   kein Beleg. Zwischenstände im Handel heißen „im Tagesverlauf“ oder „vorbörslich“, nie wie ein Schluss. Wörtliche
+   Zitate nur, wenn der Wortlaut in einer abgerufenen Quelle steht.
 7. **Bauen und prüfen.** `node products/insights/build.mjs`, dann
    `node --test "products/insights/tests/*.test.mjs" "core/tests/*.test.mjs"`. Jede Quellenadresse einmal abrufen; tote
    Adressen ersetzen. Die Artikelseite im Browser ansehen (Desktop und 390 px): keine leeren Bilder, kein Überlauf.

@@ -1,29 +1,65 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "LASR",
-  "stand": "2026-12-06",
+  "stand": "2026-12-09",
   "hook": "Ein Laserhersteller, der zwei Drittel mit *Verteidigung* umsetzt.",
   "satz": "Ein Hersteller von Hochleistungslasern aus dem US-Bundesstaat Washington für Laserwaffen, optische Sensoren und die industrielle Fertigung.",
   "karte": "Hochleistungslaser",
   "bausteine": [
-    { "icon": "bolt", "name": "Laser" },
-    { "icon": "shield", "name": "Verteidigung" },
-    { "icon": "factory", "name": "Industrie" }
+    {
+      "icon": "bolt",
+      "name": "Laser"
+    },
+    {
+      "icon": "shield",
+      "name": "Verteidigung"
+    },
+    {
+      "icon": "factory",
+      "name": "Industrie"
+    }
   ],
   "segmente": {
     "gj": 2025,
     "einheit": "Mio. $",
     "items": [
-      { "name": "Laserprodukte", "icon": "bolt", "umsatz": 179.2, "gewinn": 67.8, "text": "Verkauf von Lasern und Bauteilen. 179,2 Mio. $ Umsatz, 67,8 Mio. $ Bruttogewinn." },
-      { "name": "Entwicklungsaufträge", "icon": "flask", "umsatz": 82.1, "gewinn": 10.2, "text": "Bezahlte Entwicklung neuer Lasersysteme, vor allem für die Verteidigung. 10,2 Mio. $ Bruttogewinn." }
+      {
+        "name": "Laserprodukte",
+        "icon": "bolt",
+        "umsatz": 179.2,
+        "gewinn": 67.8,
+        "text": "Verkauf von Lasern und Bauteilen. 179,2 Mio. $ Umsatz, 67,8 Mio. $ Bruttogewinn."
+      },
+      {
+        "name": "Entwicklungsaufträge",
+        "icon": "flask",
+        "umsatz": 82.1,
+        "gewinn": 10.2,
+        "text": "Bezahlte Entwicklung neuer Lasersysteme, vor allem für die Verteidigung. 10,2 Mio. $ Bruttogewinn."
+      }
     ]
   },
   "geldquellen": {
     "gj": 2025,
     "items": [
-      { "name": "Luftfahrt, Verteidigung", "icon": "shield", "anteil": 67, "text": "Laser für Laserwaffen und Sensorik: 175,3 Mio. $, 60 % mehr als 2024." },
-      { "name": "Mikrofertigung", "icon": "chip", "anteil": 18, "text": "Laser für feine Bearbeitung, etwa in der Elektronikfertigung: 47,2 Mio. $." },
-      { "name": "Industrie", "icon": "factory", "anteil": 15, "text": "Laser für Fertigung wie den 3D-Metalldruck: 38,8 Mio. $." }
+      {
+        "name": "Luftfahrt, Verteidigung",
+        "icon": "shield",
+        "anteil": 67,
+        "text": "Laser für Laserwaffen und Sensorik: 175,3 Mio. $, 60 % mehr als 2024."
+      },
+      {
+        "name": "Mikrofertigung",
+        "icon": "chip",
+        "anteil": 18,
+        "text": "Laser für feine Bearbeitung, etwa in der Elektronikfertigung: 47,2 Mio. $."
+      },
+      {
+        "name": "Industrie",
+        "icon": "factory",
+        "anteil": 15,
+        "text": "Laser für Fertigung wie den 3D-Metalldruck: 38,8 Mio. $."
+      }
     ]
   },
   "schaetzfrage": {
@@ -33,24 +69,86 @@
     "text": "175,3 von 261,3 Mio. $ Umsatz kamen 2025 aus Luftfahrt und Verteidigung, also rund zwei Drittel."
   },
   "staerken": [
-    { "icon": "up", "titel": "Starkes Wachstum", "kurz": "Umsatz plus 32 % in 2025.", "text": "Der Umsatz stieg 2025 von 198,5 auf den Rekordwert von 261,3 Mio. $, getrieben vom Verteidigungsgeschäft." },
-    { "icon": "shield", "titel": "Rolle bei Laserwaffen", "kurz": "Laser für Verteidigungsprogramme.", "text": "nLIGHT liefert Hochleistungslaser für Programme mit gerichteter Energie, etwa das Laser-Flugabwehrsystem DE M-SHORAD der US-Armee." },
-    { "icon": "factory", "titel": "Eigene Chips und Fertigung", "kurz": "Kernbauteile selbst gebaut.", "text": "nLIGHT stellt die Halbleiterlaser für seine Systeme selbst her, mit rund 850 Beschäftigten in den USA, Europa und Asien." }
+    {
+      "icon": "up",
+      "titel": "Wachstum mit Verteidigung",
+      "kurz": "Plus 15 % im 3. Quartal 2026.",
+      "text": "Im 3. Quartal 2026 brachte Verteidigung und Raumfahrt 52,5 Mio. $ von 73,8 Mio. $ Umsatz. In den neun Monaten bis Ende September 2026 lag der Umsatz bei 236,5 Mio. $."
+    },
+    {
+      "icon": "shield",
+      "titel": "Rolle bei Laserwaffen",
+      "kurz": "Laser für Verteidigungsprogramme.",
+      "text": "nLIGHT liefert Hochleistungslaser für Programme mit gerichteter Energie, etwa das Laser-Flugabwehrsystem DE M-SHORAD der US-Armee."
+    },
+    {
+      "icon": "wallet",
+      "titel": "Volle Kasse",
+      "kurz": "279,4 Mio. $ Bargeld Ende Sept. 2026.",
+      "text": "Im Februar 2026 verkaufte nLIGHT neue Aktien für rund 201 Mio. $ (brutto). Ende 2025 hatte die Firma 98,7 Mio. $ Bargeld."
+    }
   ],
   "risiken": [
-    { "icon": "down", "titel": "Noch Verluste", "kurz": "23,5 Mio. $ Nettoverlust 2025.", "text": "Trotz Rekordumsatz schrieb nLIGHT 2025 nach US-Bilanzregeln einen Nettoverlust von 23,5 Mio. $." },
-    { "icon": "bank", "titel": "Abhängig von Staatsaufträgen", "kurz": "Budgets entscheiden mit.", "text": "Zwei Drittel des Umsatzes hängen an Verteidigungsprogrammen. Verzögerte oder gekürzte Budgets treffen das Geschäft direkt." },
-    { "icon": "factory", "titel": "Rückzug aus Industrie-Teilen", "kurz": "Schneiden und Schweißen fallen weg.", "text": "nLIGHT steigt aus Lasern zum Schneiden und Schweißen aus. Für 2026 rechnet das Unternehmen dadurch mit 25 bis 30 Mio. $ weniger Umsatz." }
+    {
+      "icon": "down",
+      "titel": "Noch Verluste",
+      "kurz": "7,2 Mio. $ Verlust im 3. Quartal 2026.",
+      "text": "Nach US-Bilanzregeln stand im 3. Quartal 2026 ein Nettoverlust von 7,2 Mio. $, in den neun Monaten bis Ende September 7,9 Mio. $. 2025 waren es 23,5 Mio. $."
+    },
+    {
+      "icon": "bank",
+      "titel": "Abhängig von Staatsaufträgen",
+      "kurz": "Budgets entscheiden mit.",
+      "text": "Zwei Drittel des Umsatzes hängen an Verteidigungsprogrammen. Verzögerte oder gekürzte Budgets treffen das Geschäft direkt."
+    },
+    {
+      "icon": "box",
+      "titel": "Engpass bei Optik-Teilen",
+      "kurz": "Rund 15 Mio. $ verschoben.",
+      "text": "Wegen fehlender optischer Bauteile nimmt nLIGHT rund 15 Mio. $ Produktumsatz, die im 4. Quartal 2026 geliefert werden sollten, aus der Prognose. Lieferung laut Firma im 1. Halbjahr 2027."
+    }
   ],
   "quiz": {
     "frage": "Wofür setzt das Militär Hochleistungslaser von nLIGHT ein?",
-    "optionen": ["Funkverkehr", "Laserwaffen", "Satelliten-TV"],
+    "optionen": [
+      "Funkverkehr",
+      "Laserwaffen",
+      "Satelliten-TV"
+    ],
     "richtig": 1,
     "text": "nLIGHT liefert Laser für Waffen mit gerichteter Energie, etwa für die Abwehr von Drohnen."
   },
   "belege": [
-    { "titel": "nLIGHT: Rekordergebnisse viertes Quartal und Gesamtjahr 2025 (Investor Relations)", "url": "https://investors.nlight.net/news-releases/news-details/2026/nLIGHT-Inc--Announces-Record-Fourth-Quarter-and-Full-Year-2025-Results/default.aspx", "abgerufen": "2026-12-06" },
-    { "titel": "nLIGHT Q4 2025: Mitschrift der Telefonkonferenz (The Motley Fool)", "url": "https://www.fool.com/earnings/call-transcripts/2026/02/26/nlight-lasr-q4-2025-earnings-call-transcript", "abgerufen": "2026-12-06" },
-    { "titel": "Yahoo Finance: nLIGHT Q4 2025 Ergebnisse", "url": "https://finance.yahoo.com/news/nlight-lasr-q4-2025-earnings-232349867.html", "abgerufen": "2026-12-06" }
-  ]
+    {
+      "titel": "nLIGHT: Rekordergebnisse viertes Quartal und Gesamtjahr 2025 (Investor Relations)",
+      "url": "https://investors.nlight.net/news-releases/news-details/2026/nLIGHT-Inc--Announces-Record-Fourth-Quarter-and-Full-Year-2025-Results/default.aspx",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "nLIGHT Q4 2025: Mitschrift der Telefonkonferenz (The Motley Fool)",
+      "url": "https://www.fool.com/earnings/call-transcripts/2026/02/26/nlight-lasr-q4-2025-earnings-call-transcript",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "Yahoo Finance: nLIGHT Q4 2025 Ergebnisse",
+      "url": "https://finance.yahoo.com/news/nlight-lasr-q4-2025-earnings-232349867.html",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "nLIGHT: Quartalsbericht 3. Quartal 2026 (Form 10-Q)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1124796/000112479626000043/lasr-20260930.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "nLIGHT: Ergebnisse drittes Quartal 2026 (Pressemitteilung, 05.11.2026)",
+      "url": "https://finviz.com/news/417791/nlight-inc-announces-third-quarter-2026-results",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "nLIGHT: Mehrzuteilung der Aktienplatzierung ausgeübt (Business Wire, 09.02.2026)",
+      "url": "https://www.businesswire.com/news/home/20260209495301/en/nLIGHT-Inc.-Announces-Full-Exercise-of-Underwriters-Option-to-Purchase-Additional-Shares",
+      "abgerufen": "2026-12-09"
+    }
+  ],
+  "datenstand": "2026-09-30"
 }

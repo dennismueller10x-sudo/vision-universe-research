@@ -1,22 +1,52 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "ESTC",
-  "stand": "2026-12-06",
+  "stand": "2026-12-09",
+  "datenstand": "2026-10-31",
   "hook": "Die Suchmaschine, die Firmen für ihre *eigenen* Daten nutzen.",
   "satz": "Elastic entwickelt Elasticsearch, eine Software, mit der Firmen riesige Datenmengen durchsuchen, ihre IT überwachen und Angriffe aufspüren.",
   "karte": "Suchsoftware für Unternehmen",
   "bausteine": [
-    { "icon": "search", "name": "Suche" },
-    { "icon": "eye", "name": "Überwachung" },
-    { "icon": "shield", "name": "Sicherheit" }
+    {
+      "icon": "search",
+      "name": "Suche"
+    },
+    {
+      "icon": "eye",
+      "name": "Überwachung"
+    },
+    {
+      "icon": "shield",
+      "name": "Sicherheit"
+    }
   ],
   "geldquellen": {
     "gj": 2026,
     "items": [
-      { "name": "Cloud mit Jahresvertrag", "icon": "cloud", "anteil": 37, "text": "Elastic betreibt die Software selbst, Kunden zahlen über feste Jahresverträge. Plus 28 % zum Vorjahr." },
-      { "name": "Cloud monatlich", "icon": "cal", "anteil": 11, "text": "Dieselbe Cloud ohne feste Bindung, abgerechnet nach Verbrauch am Monatsende." },
-      { "name": "Abos für eigene Server", "icon": "key", "anteil": 46, "text": "Kunden betreiben die Software selbst und zahlen für Lizenz, Zusatzfunktionen und Support." },
-      { "name": "Dienstleistungen", "icon": "users", "anteil": 6, "text": "Beratung, Einrichtung und Schulungen." }
+      {
+        "name": "Cloud mit Jahresvertrag",
+        "icon": "cloud",
+        "anteil": 37,
+        "text": "Elastic betreibt die Software selbst, Kunden zahlen über feste Jahresverträge. Plus 28 % zum Vorjahr."
+      },
+      {
+        "name": "Cloud monatlich",
+        "icon": "cal",
+        "anteil": 11,
+        "text": "Dieselbe Cloud ohne feste Bindung, abgerechnet nach Verbrauch am Monatsende."
+      },
+      {
+        "name": "Abos für eigene Server",
+        "icon": "key",
+        "anteil": 46,
+        "text": "Kunden betreiben die Software selbst und zahlen für Lizenz, Zusatzfunktionen und Support."
+      },
+      {
+        "name": "Dienstleistungen",
+        "icon": "users",
+        "anteil": 6,
+        "text": "Beratung, Einrichtung und Schulungen."
+      }
     ]
   },
   "schaetzfrage": {
@@ -26,23 +56,80 @@
     "text": "Im Geschäftsjahr bis April 2026 kamen 46 % des Umsatzes von Kunden außerhalb der USA, zwei Jahre zuvor 42 %."
   },
   "staerken": [
-    { "icon": "code", "titel": "Offener Quellcode", "kurz": "Viele Entwickler kennen die Software.", "text": "Der Kern von Elasticsearch und Kibana ist quelloffen. Entwickler probieren ihn kostenlos aus und bringen ihn später in ihre Firmen." },
-    { "icon": "cloud", "titel": "Wachsende Cloud", "kurz": "Fast die Hälfte des Umsatzes.", "text": "Der Cloud-Anteil stieg von 43 % auf 48 % des Umsatzes in zwei Jahren. Die Cloud mit Jahresvertrag wuchs zuletzt um 28 %." },
-    { "icon": "loop", "titel": "Ein Produkt, viele Zwecke", "kurz": "Suche, Überwachung und Sicherheit.", "text": "Auf derselben Software laufen Suche, IT-Überwachung und Abwehr von Angriffen. Kunden erweitern ihre Nutzung oft über die Jahre." }
+    {
+      "icon": "code",
+      "titel": "Offener Quellcode",
+      "kurz": "Viele Entwickler kennen die Software.",
+      "text": "Der Kern von Elasticsearch und Kibana ist quelloffen. Entwickler probieren ihn kostenlos aus und bringen ihn später in ihre Firmen."
+    },
+    {
+      "icon": "up",
+      "titel": "Wachsender Umsatz",
+      "kurz": "Plus 17 % im Quartal.",
+      "text": "Im Quartal bis Oktober 2026 stieg der Umsatz um 17 % auf 496 Mio. $. Über 1.830 Kunden zahlten mehr als 100.000 $ im Jahr, ein Jahr zuvor über 1.600."
+    },
+    {
+      "icon": "loop",
+      "titel": "Ein Produkt, viele Zwecke",
+      "kurz": "Suche, Überwachung und Sicherheit.",
+      "text": "Auf derselben Software laufen Suche, IT-Überwachung und Abwehr von Angriffen. Kunden erweitern ihre Nutzung oft über die Jahre."
+    }
   ],
   "risiken": [
-    { "icon": "pct", "titel": "Operativ noch im Minus", "kurz": "Gewinn kam aus einem Steuereffekt.", "text": "Der operative Verlust lag bei 33,5 Mio. $. Den Nettogewinn von 367,8 Mio. $ brachte vor allem die Auflösung einer Steuer-Wertberichtigung." },
-    { "icon": "users", "titel": "Starke Konkurrenz", "kurz": "Große Cloud-Anbieter bieten Ähnliches.", "text": "Elastic konkurriert mit großen Cloud- und Softwarefirmen. Laut Jahresbericht muss es mit technischen Neuerungen und Wettbewerbern Schritt halten." },
-    { "icon": "clock", "titel": "Schwer planbarer Verbrauch", "kurz": "Cloud-Umsatz folgt der Nutzung.", "text": "Viele Cloud-Kunden zahlen nach Verbrauch. Laut Jahresbericht lässt sich deshalb schwer vorhersagen, wie stark Nutzung und Verlängerungen ausfallen." }
+    {
+      "icon": "pct",
+      "titel": "Knapp an der Gewinnschwelle",
+      "kurz": "Halbjahr operativ leicht im Minus.",
+      "text": "Im Halbjahr bis Oktober 2026 lag der operative Verlust bei 1,5 Mio. $, im Quartal gab es 22 Mio. $ Gewinn. Der Nettogewinn 2026 kam vor allem aus einem Steuereffekt."
+    },
+    {
+      "icon": "users",
+      "titel": "Umbau mit Stellenabbau",
+      "kurz": "Rund 7 % der Stellen gestrichen.",
+      "text": "Im Juni 2026 kündigte Elastic an, rund 7 % der Stellen abzubauen und stärker auf KI und Automatisierung zu setzen. Der Produktchef verließ die Firma."
+    },
+    {
+      "icon": "clock",
+      "titel": "Schwer planbarer Verbrauch",
+      "kurz": "Cloud-Umsatz folgt der Nutzung.",
+      "text": "Viele Cloud-Kunden zahlen nach Verbrauch. Laut Jahresbericht lässt sich deshalb schwer vorhersagen, wie stark Nutzung und Verlängerungen ausfallen."
+    }
   ],
   "quiz": {
     "frage": "Wie viel Prozent des Umsatzes stammen aus Abonnements?",
-    "optionen": ["94 %", "70 %", "50 %"],
+    "optionen": [
+      "94 %",
+      "70 %",
+      "50 %"
+    ],
     "richtig": 0,
     "text": "94 % des Umsatzes sind Abos für Cloud oder eigene Server. Nur 6 % kommen aus Beratung und Schulungen."
   },
   "belege": [
-    { "titel": "Elastic N.V.: Jahresbericht Geschäftsjahr 2026 (Form 10-K, Umsatz nach Erlösart)", "url": "https://www.sec.gov/Archives/edgar/data/1707753/000170775326000018/estc-20260430.htm", "abgerufen": "2026-12-06" },
-    { "titel": "Elastic: Ergebnisse viertes Quartal und Geschäftsjahr 2026 (Pressemitteilung)", "url": "https://businesswire.com/news/home/20260527847546/en/Elastic-Reports-Fourth-Quarter-and-Fiscal-2026-Financial-Results", "abgerufen": "2026-12-06" }
+    {
+      "titel": "Elastic N.V.: Jahresbericht Geschäftsjahr 2026 (Form 10-K, Umsatz nach Erlösart)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1707753/000170775326000018/estc-20260430.htm",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "Elastic: Ergebnisse viertes Quartal und Geschäftsjahr 2026 (Pressemitteilung)",
+      "url": "https://businesswire.com/news/home/20260527847546/en/Elastic-Reports-Fourth-Quarter-and-Fiscal-2026-Financial-Results",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "Elastic: Ergebnisse zweites Quartal Geschäftsjahr 2027 (Pressemitteilung, 19.11.2026)",
+      "url": "https://finviz.com/news/425525/elastic-reports-second-quarter-fiscal-2027-financial-results",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Elastic: Form 8-K vom 24.06.2026 zu Umbau und Stellenabbau (Zusammenfassung)",
+      "url": "https://www.boardroomalpha.com/sec/estc-8-k-2026-06-24-0001707753-26-000024",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "The Register: Elastic streicht rund 7 % der Stellen",
+      "url": "https://www.theregister.com/a/5261993",
+      "abgerufen": "2026-12-09"
+    }
   ]
 }

@@ -1,21 +1,43 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "KEX",
-  "stand": "2026-12-06",
+  "stand": "2026-12-09",
+  "datenstand": "2026-09-30",
   "hook": "Mehr als *1.100* Tankkähne fahren für Kirby über Amerikas Flüsse.",
   "satz": "Kirby transportiert Chemikalien und Öl mit Schubverbänden auf US-Flüssen und an der Küste und wartet Motoren und Stromaggregate.",
   "karte": "Binnenschiffer mit Werkstatt",
   "bausteine": [
-    { "icon": "drop", "name": "Tankkähne" },
-    { "icon": "gear", "name": "Service" },
-    { "icon": "bolt", "name": "Stromtechnik" }
+    {
+      "icon": "drop",
+      "name": "Tankkähne"
+    },
+    {
+      "icon": "gear",
+      "name": "Service"
+    },
+    {
+      "icon": "bolt",
+      "name": "Stromtechnik"
+    }
   ],
   "segmente": {
     "gj": 2025,
     "einheit": "Mio. $",
     "items": [
-      { "name": "Schifffahrt", "icon": "drop", "umsatz": 1935.3, "gewinn": 374.5, "text": "Tankkähne auf Flüssen und an der Küste. 1.935 Mio. $ Umsatz, 374,5 Mio. $ operativer Gewinn." },
-      { "name": "Service und Vertrieb", "icon": "gear", "umsatz": 1428.7, "gewinn": 130.8, "text": "Motoren, Getriebe und Stromaggregate für Industrie, Öl und Gas. 1.429 Mio. $ Umsatz, 130,8 Mio. $ Gewinn." }
+      {
+        "name": "Schifffahrt",
+        "icon": "drop",
+        "umsatz": 1935.3,
+        "gewinn": 374.5,
+        "text": "Tankkähne auf Flüssen und an der Küste. 1.935 Mio. $ Umsatz, 374,5 Mio. $ operativer Gewinn."
+      },
+      {
+        "name": "Service und Vertrieb",
+        "icon": "gear",
+        "umsatz": 1428.7,
+        "gewinn": 130.8,
+        "text": "Motoren, Getriebe und Stromaggregate für Industrie, Öl und Gas. 1.429 Mio. $ Umsatz, 130,8 Mio. $ Gewinn."
+      }
     ]
   },
   "schaetzfrage": {
@@ -25,23 +47,75 @@
     "text": "374,5 von 505,3 Mio. $ Sparten-Gewinn kamen 2025 aus der Schifffahrt."
   },
   "staerken": [
-    { "icon": "drop", "titel": "Große Flotte", "kurz": "1.105 Tankkähne im Binnenland.", "text": "Kirby betreibt 1.105 Binnen-Tankkähne mit 24,5 Mio. Barrel Ladefähigkeit, dazu 28 Küsten-Tankkähne. So eine Flotte baut man nicht schnell nach." },
-    { "icon": "bolt", "titel": "Stromgeschäft wächst", "kurz": "+47 % im vierten Quartal 2025.", "text": "Im Service-Geschäft stieg der Umsatz mit Stromerzeugungs-Anlagen im vierten Quartal 2025 um 47 %, getragen von abgearbeiteten Aufträgen." },
-    { "icon": "pct", "titel": "Hohe Marge auf dem Wasser", "kurz": "19,3 % operative Marge.", "text": "Die Schifffahrt behielt 2025 von 100 $ Umsatz 19,3 $ als operativen Gewinn, im vierten Quartal sogar 20,8 $." }
+    {
+      "icon": "drop",
+      "titel": "Große Flotte",
+      "kurz": "1.105 Tankkähne im Binnenland.",
+      "text": "Kirby betreibt 1.105 Binnen-Tankkähne mit 24,5 Mio. Barrel Ladefähigkeit, dazu 28 Küsten-Tankkähne. So eine Flotte baut man nicht schnell nach."
+    },
+    {
+      "icon": "bolt",
+      "titel": "Stromgeschäft wächst",
+      "kurz": "+8 % im dritten Quartal 2026.",
+      "text": "Im Service-Geschäft stieg der Umsatz mit Stromerzeugungs-Anlagen im dritten Quartal 2026 um 8 %, der Gewinn damit um 13 %. Laut Kirby gefragt: Notstrom und Strom direkt beim Kunden."
+    },
+    {
+      "icon": "pct",
+      "titel": "Hohe Marge auf dem Wasser",
+      "kurz": "19,7 % operative Marge im 3. Quartal 2026.",
+      "text": "Die Schifffahrt behielt 2025 von 100 $ Umsatz 19,3 $ als operativen Gewinn. Im dritten Quartal 2026 waren es 19,7 $ bei 568,7 Mio. $ Umsatz, 17 % mehr als ein Jahr zuvor."
+    }
   ],
   "risiken": [
-    { "icon": "factory", "titel": "Abhängig von der Chemie", "kurz": "Fracht folgt der Industrie.", "text": "Kirby fährt vor allem Chemikalien und Ölprodukte. Läuft die Petrochemie schwächer, gibt es weniger Fracht." },
-    { "icon": "down", "titel": "Öl- und Gasgeschäft schwach", "kurz": "−45 % im vierten Quartal.", "text": "Im Service-Geschäft fiel der Umsatz mit der Öl- und Gasbranche im vierten Quartal 2025 um 45 % gegenüber dem Vorjahr." },
-    { "icon": "dollar", "titel": "Preisdruck bei Verträgen", "kurz": "Verlängerungen leicht billiger.", "text": "Im vierten Quartal 2025 wurden auslaufende Laufzeitverträge in der Binnenschifffahrt zu Preisen im niedrigen einstelligen Prozentbereich darunter verlängert." }
+    {
+      "icon": "factory",
+      "titel": "Abhängig von der Chemie",
+      "kurz": "Fracht folgt der Industrie.",
+      "text": "Kirby fährt vor allem Chemikalien und Ölprodukte. Läuft die Petrochemie schwächer, gibt es weniger Fracht."
+    },
+    {
+      "icon": "down",
+      "titel": "Öl- und Gasgeschäft schwach",
+      "kurz": "−9 % im dritten Quartal 2026.",
+      "text": "Im Service-Geschäft fiel der Umsatz mit der Öl- und Gasbranche im vierten Quartal 2025 um 45 % und im dritten Quartal 2026 um weitere 9 % gegenüber dem Vorjahr."
+    },
+    {
+      "icon": "drop",
+      "titel": "Teurer Treibstoff",
+      "kurz": "3,91 $ je Gallone statt 2,46 $.",
+      "text": "Im dritten Quartal 2026 kostete Treibstoff Kirby im Schnitt 3,91 $ je Gallone nach 2,46 $ ein Jahr zuvor. Laut Kirby glichen Preisanpassungen das nicht ganz aus."
+    }
   ],
   "quiz": {
     "frage": "Welche Sparte macht bei Kirby mehr Umsatz?",
-    "optionen": ["Schifffahrt", "Service und Vertrieb", "Beide gleich viel"],
+    "optionen": [
+      "Schifffahrt",
+      "Service und Vertrieb",
+      "Beide gleich viel"
+    ],
     "richtig": 0,
     "text": "Schifffahrt: 1.935 Mio. $, Service und Vertrieb: 1.429 Mio. $ Umsatz im Jahr 2025."
   },
   "belege": [
-    { "titel": "Kirby Corporation: Ergebnisse viertes Quartal und Gesamtjahr 2025 (SEC, Form 8-K, Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/56047/000119312526028839/kex-ex99_1.htm", "abgerufen": "2026-12-06" },
-    { "titel": "Marine Log: Kirby Corporation reports a record year", "url": "https://www.marinelog.com/inland-coastal/kirby-corporation-reports-a-record-year/", "abgerufen": "2026-12-06" }
+    {
+      "titel": "Kirby Corporation Announces Third Quarter 2026 Results (Pressemitteilung über Finviz)",
+      "url": "https://finviz.com/news/409817/kirby-corporation-announces-third-quarter-2026-results",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Kirby: Quartalsbericht Form 10-Q zum 30.09.2026 (SEC)",
+      "url": "https://www.sec.gov/Archives/edgar/data/56047/000119312526451723/kex-20260930.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Kirby Corporation: Ergebnisse viertes Quartal und Gesamtjahr 2025 (SEC, Form 8-K, Anlage 99.1)",
+      "url": "https://www.sec.gov/Archives/edgar/data/56047/000119312526028839/kex-ex99_1.htm",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "Marine Log: Kirby Corporation reports a record year",
+      "url": "https://www.marinelog.com/inland-coastal/kirby-corporation-reports-a-record-year/",
+      "abgerufen": "2026-12-06"
+    }
   ]
 }

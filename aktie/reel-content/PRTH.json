@@ -1,22 +1,47 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "PRTH",
-  "stand": "2026-12-06",
+  "stand": "2026-12-09",
+  "datenstand": "2026-09-30",
   "hook": "Die kleinste Umsatz-Sparte liefert den *meisten* Gewinn.",
   "satz": "Priority Technology wickelt Kartenzahlungen für Händler ab, automatisiert Firmenzahlungen und bietet Konten und Geldflüsse für andere Firmen an.",
   "karte": "Zahlungsdienstleister aus den USA",
   "bausteine": [
-    { "icon": "card", "name": "Kartenzahlung" },
-    { "icon": "wallet", "name": "Firmenzahlung" },
-    { "icon": "bank", "name": "Kontodienste" }
+    {
+      "icon": "card",
+      "name": "Kartenzahlung"
+    },
+    {
+      "icon": "wallet",
+      "name": "Firmenzahlung"
+    },
+    {
+      "icon": "bank",
+      "name": "Kontodienste"
+    }
   ],
   "segmente": {
     "gj": 2025,
     "einheit": "Mio. $",
     "items": [
-      { "name": "Merchant Solutions", "icon": "card", "umsatz": 642.1, "text": "Kartenzahlungen für Händler. 642,1 Mio. $ Umsatz, 111,8 Mio. $ bereinigtes EBITDA." },
-      { "name": "Payables", "icon": "wallet", "umsatz": 100.9, "text": "Zahlt Rechnungen für Firmen automatisch aus. 100,9 Mio. $ Umsatz, 14,6 Mio. $ bereinigtes EBITDA." },
-      { "name": "Treasury Solutions", "icon": "bank", "umsatz": 215.8, "text": "Konten und Geldflüsse für Partnerfirmen. 215,8 Mio. $ Umsatz, 182,2 Mio. $ bereinigtes EBITDA." }
+      {
+        "name": "Merchant Solutions",
+        "icon": "card",
+        "umsatz": 642.1,
+        "text": "Kartenzahlungen für Händler. 642,1 Mio. $ Umsatz, 111,8 Mio. $ bereinigtes EBITDA."
+      },
+      {
+        "name": "Payables",
+        "icon": "wallet",
+        "umsatz": 100.9,
+        "text": "Zahlt Rechnungen für Firmen automatisch aus. 100,9 Mio. $ Umsatz, 14,6 Mio. $ bereinigtes EBITDA."
+      },
+      {
+        "name": "Treasury Solutions",
+        "icon": "bank",
+        "umsatz": 215.8,
+        "text": "Konten und Geldflüsse für Partnerfirmen. 215,8 Mio. $ Umsatz, 182,2 Mio. $ bereinigtes EBITDA."
+      }
     ]
   },
   "schaetzfrage": {
@@ -26,24 +51,75 @@
     "text": "182,2 von 308,6 Mio. $ bereinigtem EBITDA der drei Sparten (vor Konzernkosten) kamen 2025 aus Treasury Solutions."
   },
   "staerken": [
-    { "icon": "card", "titel": "Großes Zahlungsvolumen", "kurz": "72,4 Mrd. $ Kartenumsatz.", "text": "Über Merchant Solutions liefen 2025 Kartenzahlungen über 72,4 Mrd. $ in rund 889 Mio. Transaktionen." },
-    { "icon": "wallet", "titel": "Geld auf Konten", "kurz": "1,19 Mrd. $ im Schnitt.", "text": "Auf den Konten von Treasury Solutions lagen 2025 im Schnitt 1,19 Mrd. $. Diese Guthaben bringen Zinserträge und machen die Sparte sehr profitabel." },
-    { "icon": "up", "titel": "Stetiges Wachstum", "kurz": "Umsatz plus 8,3 %.", "text": "Der Umsatz stieg 2025 von 879,7 auf 953,0 Mio. $, davon 7,7 % aus eigener Kraft. Das bereinigte EBITDA wuchs um 10,2 % auf 225,2 Mio. $." }
+    {
+      "icon": "card",
+      "titel": "Großes Zahlungsvolumen",
+      "kurz": "57,2 Mrd. $ in neun Monaten.",
+      "text": "Über Merchant Solutions liefen 2025 Kartenzahlungen über 72,4 Mrd. $. In den neun Monaten bis September 2026 waren es 57,2 Mrd. $."
+    },
+    {
+      "icon": "bank",
+      "titel": "Geld auf Konten",
+      "kurz": "1,54 Mrd. $ im Schnitt.",
+      "text": "Auf den Konten von Treasury Solutions lagen im dritten Quartal 2026 im Schnitt 1,54 Mrd. $. Die Sparte brachte 48,1 Mio. $ bereinigtes EBITDA bei 60,3 Mio. $ Umsatz."
+    },
+    {
+      "icon": "up",
+      "titel": "Stetiges Wachstum",
+      "kurz": "Umsatz plus 11,3 % im Quartal.",
+      "text": "Im dritten Quartal 2026 stieg der Umsatz um 11,3 % auf 268,6 Mio. $, davon 9,2 % aus eigener Kraft. Der Nettogewinn lag bei 12,2 Mio. $."
+    }
   ],
   "risiken": [
-    { "icon": "pct", "titel": "Zinsabhängigkeit", "kurz": "Kontoguthaben bringen Zinsen.", "text": "Ein großer Teil des Gewinns von Treasury Solutions hängt an Zinsen auf Kundenguthaben. Fallen die Zinsen, sinkt dieser Ertrag." },
-    { "icon": "users", "titel": "Starker Wettbewerb", "kurz": "Viele Anbieter für Kartenzahlung.", "text": "Bei der Kartenabwicklung für Händler gibt es zahlreiche große und kleine Anbieter. Das drückt auf die Gebühren je Zahlung." },
-    { "icon": "bank", "titel": "Hohe Konzernkosten", "kurz": "Vorsteuergewinn nur 46,3 Mio. $.", "text": "Nach Konzernkosten, Zinsen und Abschreibungen blieben 2025 vom Umsatz von 953,0 Mio. $ nur 46,3 Mio. $ Gewinn vor Steuern." }
+    {
+      "icon": "pct",
+      "titel": "Zinsabhängigkeit",
+      "kurz": "Kontoguthaben bringen Zinsen.",
+      "text": "Ein großer Teil des Gewinns von Treasury Solutions hängt an Zinsen auf Kundenguthaben. Fallen die Zinsen, sinkt dieser Ertrag."
+    },
+    {
+      "icon": "dollar",
+      "titel": "Hohe Schulden",
+      "kurz": "Rund 1,05 Mrd. $ Kredite.",
+      "text": "Ende September 2026 standen 1.044,4 Mio. $ langfristige Schulden in der Bilanz. In den neun Monaten bis September 2026 blieben von 102,3 Mio. $ operativem Gewinn 31,8 Mio. $ netto."
+    },
+    {
+      "icon": "lock",
+      "titel": "Rückzug von der Börse geplant",
+      "kurz": "8,05 $ je Aktie in bar vereinbart.",
+      "text": "Im September 2026 vereinbarte Priority die Übernahme durch eine Gruppe um Chef Thomas Priore. Nötig sind Zustimmungen der Aktionäre und Behörden, Abschluss geplant im ersten Halbjahr 2027."
+    }
   ],
   "quiz": {
     "frage": "Wie viel Kartenzahlungsvolumen lief 2025 über Priority?",
-    "optionen": ["Rund 7 Mrd. $", "Rund 72 Mrd. $", "Rund 720 Mrd. $"],
+    "optionen": [
+      "Rund 7 Mrd. $",
+      "Rund 72 Mrd. $",
+      "Rund 720 Mrd. $"
+    ],
     "richtig": 1,
     "text": "72,4 Mrd. $ Kartenumsatz in rund 889 Mio. Transaktionen, alles in der Sparte Merchant Solutions."
   },
   "belege": [
-    { "titel": "Priority Technology Holdings: Ergebnisse viertes Quartal und Gesamtjahr 2025 (SEC 8-K, Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/1653558/000165355826000063/ex991-prthq42025earningsre.htm", "abgerufen": "2026-12-06" },
-    { "titel": "Priority Technology Holdings Announces Fourth Quarter and Full Year 2025 Financial Results (Barchart)", "url": "https://www.barchart.com/story/news/660459/priority-technology-holdings-inc-announces-fourth-quarter-and-full-year-2025-financial-results", "abgerufen": "2026-12-06" },
-    { "titel": "Priority Tech (PRTH) Q4 2025 Earnings Transcript (Motley Fool)", "url": "https://www.fool.com/earnings/call-transcripts/2026/03/10/priority-tech-prth-q4-2025-earnings-transcript", "abgerufen": "2026-12-06" }
+    {
+      "titel": "Priority Technology Holdings: Ergebnisse drittes Quartal 2026 (Pressemitteilung, 05.11.2026)",
+      "url": "https://finviz.com/news/416833/priority-technology-holdings-inc-reports-third-quarter-financial-results",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Priority Technology Holdings: Form 10-Q drittes Quartal 2026 (Fusionsvertrag vom 18.09.2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/0001653558/000165355826000166/prth-20260930.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Priority Technology Holdings: Ergebnisse viertes Quartal und Gesamtjahr 2025 (SEC 8-K, Anlage 99.1)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1653558/000165355826000063/ex991-prthq42025earningsre.htm",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "SEC: Meldungen von Priority Technology Holdings (10-Q)",
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001653558&type=10-Q",
+      "abgerufen": "2026-12-09"
+    }
   ]
 }

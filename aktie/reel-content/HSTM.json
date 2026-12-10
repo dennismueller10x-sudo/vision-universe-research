@@ -1,14 +1,23 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "HSTM",
-  "stand": "2026-12-06",
+  "stand": "2026-12-09",
   "hook": "Pflichtschulungen für *Krankenhaus*-Personal, verkauft im Abo.",
   "satz": "HealthStream verkauft Krankenhäusern Software im Abo für Schulung, Dienstpläne und die Prüfung von Zulassungen ihrer Ärzte und Pflegekräfte.",
   "karte": "Abo-Software für Klinikpersonal",
   "bausteine": [
-    { "icon": "brain", "name": "Schulung" },
-    { "icon": "cal", "name": "Dienstpläne" },
-    { "icon": "shield", "name": "Zulassungen" }
+    {
+      "icon": "brain",
+      "name": "Schulung"
+    },
+    {
+      "icon": "cal",
+      "name": "Dienstpläne"
+    },
+    {
+      "icon": "shield",
+      "name": "Zulassungen"
+    }
   ],
   "schaetzfrage": {
     "frage": "Wie viel Prozent des Umsatzes stammen aus Abonnements?",
@@ -17,23 +26,76 @@
     "text": "293,6 von 304,1 Mio. $ Umsatz kamen 2025 aus Abos. Der Rest sind Einführung, Beratung und Training."
   },
   "staerken": [
-    { "icon": "loop", "titel": "Wiederkehrende Erlöse", "kurz": "Fast der ganze Umsatz sind Abos.", "text": "Kunden zahlen laufend für Zugang zur Software und zu Kursen. Das macht den Umsatz besser planbar als Einmalverkäufe." },
-    { "icon": "clock", "titel": "Großer Auftragsbestand", "kurz": "691 Mio. $ vertraglich zugesagt.", "text": "Ende 2025 standen 691 Mio. $ künftiger Umsatz aus bestehenden Verträgen aus, mehr als das Doppelte des Jahresumsatzes." },
-    { "icon": "scale", "titel": "Schulungspflicht", "kurz": "Gesetze verlangen Fortbildung.", "text": "Behörden und Prüfstellen wie die Joint Commission schreiben Krankenhauspersonal regelmäßige Schulungen vor, etwa zu Hygiene und Sicherheit." }
+    {
+      "icon": "loop",
+      "titel": "Wiederkehrende Erlöse",
+      "kurz": "Fast der ganze Umsatz sind Abos.",
+      "text": "Kunden zahlen laufend für Software und Kurse. In den neun Monaten bis 30.09.2026 stieg der Umsatz auf 248,2 Mio. $, nach 224,4 Mio. $ im Vorjahreszeitraum."
+    },
+    {
+      "icon": "clock",
+      "titel": "Großer Auftragsbestand",
+      "kurz": "686 Mio. $ vertraglich zugesagt.",
+      "text": "Am 30.09.2026 standen 686 Mio. $ künftiger Umsatz aus bestehenden Verträgen aus, mehr als das Doppelte des Jahresumsatzes 2025."
+    },
+    {
+      "icon": "scale",
+      "titel": "Schulungspflicht",
+      "kurz": "Gesetze verlangen Fortbildung.",
+      "text": "Behörden und Prüfstellen wie die Joint Commission schreiben Krankenhauspersonal regelmäßige Schulungen vor, etwa zu Hygiene und Sicherheit."
+    }
   ],
   "risiken": [
-    { "icon": "users", "titel": "Große Konkurrenten", "kurz": "Workday, Oracle, SAP und andere.", "text": "HealthStream konkurriert mit großen Softwarehäusern, die Personal-Software für viele Branchen anbieten, und mit Spezialisten." },
-    { "icon": "health", "titel": "Abhängig von Krankenhäusern", "kurz": "Kliniken stehen unter Kostendruck.", "text": "Ein großer Teil des Umsatzes kommt von relativ wenigen Gesundheitsanbietern. Sparen Kliniken, kann das Neuabschlüsse bremsen." },
-    { "icon": "lock", "titel": "Sensible Daten", "kurz": "Cyberangriffe und Datenschutz.", "text": "Die Software verarbeitet viele Daten von Klinikpersonal für Gesundheitsfirmen. Ein Datenleck könnte Strafen und Vertrauensverlust bei Kunden bringen." }
+    {
+      "icon": "users",
+      "titel": "Große Konkurrenten",
+      "kurz": "Workday, Oracle, SAP und andere.",
+      "text": "HealthStream konkurriert mit großen Softwarehäusern, die Personal-Software für viele Branchen anbieten, und mit Spezialisten."
+    },
+    {
+      "icon": "health",
+      "titel": "Abhängig von Krankenhäusern",
+      "kurz": "Kliniken stehen unter Kostendruck.",
+      "text": "Ein großer Teil des Umsatzes kommt von relativ wenigen Gesundheitsanbietern. Sparen Kliniken, kann das Neuabschlüsse bremsen."
+    },
+    {
+      "icon": "lock",
+      "titel": "Sensible Daten",
+      "kurz": "Cyberangriffe und Datenschutz.",
+      "text": "Die Software verarbeitet viele Daten von Klinikpersonal für Gesundheitsfirmen. Ein Datenleck könnte Strafen und Vertrauensverlust bei Kunden bringen."
+    }
   ],
   "quiz": {
-    "frage": "Wer sind die Hauptkunden von HealthStream?",
-    "optionen": ["Krankenhäuser", "Autohersteller", "Supermärkte"],
-    "richtig": 0,
-    "text": "Vor allem Krankenhäuser und andere Gesundheitsanbieter. Kein einzelner Kunde brachte 2025 10 % des Umsatzes."
+    "frage": "Wer kaufte im September 2026 neue HealthStream-Aktien für 40 Mio. $?",
+    "optionen": [
+      "Eine Krankenhauskette",
+      "Der Gründer von Copart",
+      "Der Staat Tennessee"
+    ],
+    "richtig": 1,
+    "text": "WJRJJ Ventures von Copart-Gründer Willis Johnson zahlte 29,50 $ je Aktie für 1.355.932 neue Aktien."
   },
   "belege": [
-    { "titel": "HealthStream: Jahresbericht 2025 (Form 10-K, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1095565/000143774926005916/hstm20251231_10k.htm", "abgerufen": "2026-12-06" },
-    { "titel": "HealthStream: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung)", "url": "https://ir.healthstream.com/news-releases/news-release-details/healthstream-announces-fourth-quarter-full-year-2025-results", "abgerufen": "2026-12-06" }
-  ]
+    {
+      "titel": "HealthStream: Jahresbericht 2025 (Form 10-K, SEC)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1095565/000143774926005916/hstm20251231_10k.htm",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "HealthStream: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung)",
+      "url": "https://ir.healthstream.com/news-releases/news-release-details/healthstream-announces-fourth-quarter-full-year-2025-results",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "HealthStream: Quartalsbericht drittes Quartal 2026 (Form 10-Q, SEC)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1095565/000143774926035320/",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "HealthStream schließt Privatplatzierung über 40 Mio. $ ab (Pressemitteilung, 15.09.2026)",
+      "url": "https://finviz.com/news/392224/healthstream-completes-40-million-private-placement-of-its-common-stock",
+      "abgerufen": "2026-12-09"
+    }
+  ],
+  "datenstand": "2026-09-30"
 }

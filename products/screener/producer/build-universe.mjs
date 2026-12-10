@@ -22,7 +22,7 @@ import { readFile, readdir, writeFile, mkdir } from 'node:fs/promises';
 import { resolve, join } from 'node:path';
 import { gunzipSync } from 'node:zlib';
 import { fileURLToPath } from 'node:url';
-import { MAJOR_GROUPS, DIVISIONS, SECTORS, SIC_SECTOR_VERSION, sectorFromSic } from './sic.mjs';
+import { MAJOR_GROUPS, DIVISIONS, SECTORS, SIC_SECTOR_VERSION, sectorForIssuer } from './sic.mjs';
 import { createRequire } from 'node:module';
 /* Formationsnamen aus dem Technical-Katalog (eine Quelle), ins Artefakt-Woerterbuch uebernommen. */
 const FORMATION_LABELS = createRequire(import.meta.url)('../../../quant/engines/technical/technical-query.js').FORMATION_TYPES;
@@ -490,7 +490,7 @@ export async function buildUniverse({ root = process.cwd(), log = () => {} } = {
     const pe = num(m.f_pe);
     const row = {
       s: d.symbol, n: d.companyName || d.symbol, ex: d.exchange || inst.exchange || null, co: inst.country || null,
-      cls: inst.securityClass || null, sec: sic4 ? sectorFromSic(sic4) : null, sic2: sic4 ? sic4.slice(0, 2) : null,
+      cls: inst.securityClass || null, sec: sic4 ? sectorForIssuer(sic4, d.symbol) : null, sic2: sic4 ? sic4.slice(0, 2) : null,
       ipo: inst.firstTradeDate || null,
       idx: Array.isArray(d.indexMemberships) && d.indexMemberships.length ? d.indexMemberships.map((x) => x.indexId).filter(Boolean) : null,
       th: themeIds(d.themes, false), thx: themeIds(d.themes, true),

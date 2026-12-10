@@ -1,22 +1,52 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "DG",
-  "stand": "2026-12-06",
-  "hook": "Fast *21.000* Läden, die meisten dort, wo sonst keiner hinzieht.",
+  "stand": "2026-12-09",
+  "datenstand": "2026-10-30",
+  "hook": "Über *21.000* Läden, die meisten dort, wo sonst keiner hinzieht.",
   "satz": "Dollar General betreibt kleine Discount-Läden vor allem in ländlichen Gegenden der USA und verkauft dort Dinge des täglichen Bedarfs.",
   "karte": "Discounter für das Land",
   "bausteine": [
-    { "icon": "store", "name": "Kleine Läden" },
-    { "icon": "basket", "name": "Alltagsware" },
-    { "icon": "truck", "name": "Logistik" }
+    {
+      "icon": "store",
+      "name": "Kleine Läden"
+    },
+    {
+      "icon": "basket",
+      "name": "Alltagsware"
+    },
+    {
+      "icon": "truck",
+      "name": "Logistik"
+    }
   ],
   "geldquellen": {
     "gj": 2025,
     "items": [
-      { "name": "Verbrauchsgüter", "icon": "basket", "anteil": 82, "text": "Lebensmittel, Getränke, Putzmittel, Körperpflege und Tierfutter. 35,1 Mrd. $ Umsatz." },
-      { "name": "Saisonware", "icon": "cal", "anteil": 10, "text": "Deko, Spielzeug, Party- und Gartenartikel je nach Jahreszeit. 4,3 Mrd. $ Umsatz." },
-      { "name": "Haushaltswaren", "icon": "home", "anteil": 5, "text": "Küchenartikel, Kleinmöbel, Bettwäsche und Wohndeko. 2,2 Mrd. $ Umsatz." },
-      { "name": "Bekleidung", "icon": "users", "anteil": 3, "text": "Einfache Kleidung, Socken und Schuhe für die ganze Familie. 1,1 Mrd. $ Umsatz." }
+      {
+        "name": "Verbrauchsgüter",
+        "icon": "basket",
+        "anteil": 82,
+        "text": "Lebensmittel, Getränke, Putzmittel, Körperpflege und Tierfutter. 35,1 Mrd. $ Umsatz."
+      },
+      {
+        "name": "Saisonware",
+        "icon": "cal",
+        "anteil": 10,
+        "text": "Deko, Spielzeug, Party- und Gartenartikel je nach Jahreszeit. 4,3 Mrd. $ Umsatz."
+      },
+      {
+        "name": "Haushaltswaren",
+        "icon": "home",
+        "anteil": 5,
+        "text": "Küchenartikel, Kleinmöbel, Bettwäsche und Wohndeko. 2,2 Mrd. $ Umsatz."
+      },
+      {
+        "name": "Bekleidung",
+        "icon": "users",
+        "anteil": 3,
+        "text": "Einfache Kleidung, Socken und Schuhe für die ganze Familie. 1,1 Mrd. $ Umsatz."
+      }
     ]
   },
   "schaetzfrage": {
@@ -26,24 +56,90 @@
     "text": "35,1 von 42,7 Mrd. $ Umsatz kamen im Geschäftsjahr 2025 aus Verbrauchsgütern wie Lebensmitteln und Putzmitteln."
   },
   "staerken": [
-    { "icon": "pin", "titel": "Dichtes Filialnetz", "kurz": "20.893 Läden zum Jahresende.", "text": "Ende des Geschäftsjahres 2025 gab es 20.893 Läden. Viele stehen in kleinen Orten, in denen der nächste große Supermarkt weit entfernt ist." },
-    { "icon": "basket", "titel": "Ware, die immer gebraucht wird", "kurz": "82 % Verbrauchsgüter.", "text": "Lebensmittel, Putzmittel und Körperpflege werden auch in schwachen Zeiten gekauft. Das macht die Umsätze weniger abhängig von der Konjunktur." },
-    { "icon": "up", "titel": "Mehr Kunden im Laden", "kurz": "Flächenbereinigt plus 3,0 %.", "text": "Auf vergleichbarer Fläche stieg der Umsatz im Geschäftsjahr 2025 um 3,0 %, der Konzernumsatz um 5,2 % auf 42,7 Mrd. $. 581 Läden kamen in den USA neu dazu." }
+    {
+      "icon": "pin",
+      "titel": "Dichtes Filialnetz",
+      "kurz": "20.893 Läden zum Jahresende.",
+      "text": "Ende des Geschäftsjahres 2025 gab es 20.893 Läden, Ende Oktober 2026 schon 21.220. Viele stehen in kleinen Orten, in denen der nächste große Supermarkt weit entfernt ist."
+    },
+    {
+      "icon": "basket",
+      "titel": "Ware, die immer gebraucht wird",
+      "kurz": "82 % Verbrauchsgüter.",
+      "text": "Lebensmittel, Putzmittel und Körperpflege werden auch in schwachen Zeiten gekauft. Das macht die Umsätze weniger abhängig von der Konjunktur."
+    },
+    {
+      "icon": "up",
+      "titel": "Mehr Kunden im Laden",
+      "kurz": "Flächenbereinigt plus 3,0 %.",
+      "text": "Auf vergleichbarer Fläche stieg der Umsatz im Geschäftsjahr 2025 um 3,0 %. In den ersten drei Quartalen 2026 wuchs der Umsatz um 4,4 % auf 33,2 Mrd. $."
+    }
   ],
   "risiken": [
-    { "icon": "pct", "titel": "Dünne Marge", "kurz": "Rund 5 $ je 100 $ Umsatz.", "text": "Von 42,7 Mrd. $ Umsatz blieben 2025 rund 2,2 Mrd. $ operativer Gewinn. Verbrauchsgüter bringen weniger Marge als Saison- oder Haushaltsware." },
-    { "icon": "wallet", "titel": "Kunden mit knappem Budget", "kurz": "Wenig Spielraum für Preiserhöhungen.", "text": "Viele Kunden haben ein niedriges Einkommen. Steigen Mieten oder Benzinpreise, geben sie weniger aus oder nehmen nur noch das Nötigste mit." },
-    { "icon": "users", "titel": "Starke Konkurrenz", "kurz": "Walmart, Dollar Tree, Aldi.", "text": "Große Händler wie Walmart werben mit niedrigen Preisen und Lieferung um dieselben Kunden. Dollar General muss laufend Läden umbauen, 2025 mehr als 4.000." }
+    {
+      "icon": "pct",
+      "titel": "Dünne Marge",
+      "kurz": "Rund 5 $ je 100 $ Umsatz.",
+      "text": "Von 42,7 Mrd. $ Umsatz blieben 2025 rund 2,2 Mrd. $ operativer Gewinn. Verbrauchsgüter bringen weniger Marge als Saison- oder Haushaltsware."
+    },
+    {
+      "icon": "wallet",
+      "titel": "Kunden mit knappem Budget",
+      "kurz": "Wenig Spielraum für Preiserhöhungen.",
+      "text": "Viele Kunden haben ein niedriges Einkommen. Steigen Mieten oder Benzinpreise, geben sie weniger aus oder nehmen nur noch das Nötigste mit."
+    },
+    {
+      "icon": "users",
+      "titel": "Starke Konkurrenz",
+      "kurz": "Walmart, Dollar Tree, Aldi.",
+      "text": "Walmart und andere werben mit niedrigen Preisen um dieselben Kunden. Den Umbau der Läden führt ab 1. Januar 2027 ein neuer Chef: Jerry Fleeman, bisher bei Ahold Delhaize USA."
+    }
   ],
   "quiz": {
     "frage": "Was verkauft Dollar General am meisten?",
-    "optionen": ["Bekleidung", "Verbrauchsgüter", "Saisonware"],
+    "optionen": [
+      "Bekleidung",
+      "Verbrauchsgüter",
+      "Saisonware"
+    ],
     "richtig": 1,
     "text": "Verbrauchsgüter wie Lebensmittel und Putzmittel bringen 82 % des Umsatzes."
   },
   "belege": [
-    { "titel": "Dollar General: Ergebnisse viertes Quartal und Geschäftsjahr 2025 (Mitteilung, Form 8-K)", "url": "https://www.sec.gov/Archives/edgar/data/29534/000110465926026697/tm268519d1_ex99.htm", "abgerufen": "2026-12-06" },
-    { "titel": "Dollar General Corporation Reports Strong Fourth Quarter and Fiscal Year 2025 Results (Business Wire)", "url": "https://www.businesswire.com/news/home/20260312957701/en/Dollar-General-Corporation-Reports-Strong-Fourth-Quarter-and-Fiscal-Year-2025-Results", "abgerufen": "2026-12-06" },
-    { "titel": "Nasdaq/Zacks: Dollar General's Q4 Earnings Beat Mark, Same-Store Sales Rise 4.3%", "url": "https://www.nasdaq.com/articles/dollar-generals-q4-earnings-beat-mark-same-store-sales-rise-43", "abgerufen": "2026-12-06" }
+    {
+      "titel": "Dollar General: Ergebnisse viertes Quartal und Geschäftsjahr 2025 (Mitteilung, Form 8-K)",
+      "url": "https://www.sec.gov/Archives/edgar/data/29534/000110465926026697/tm268519d1_ex99.htm",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "Dollar General Corporation Reports Strong Fourth Quarter and Fiscal Year 2025 Results (Business Wire)",
+      "url": "https://www.businesswire.com/news/home/20260312957701/en/Dollar-General-Corporation-Reports-Strong-Fourth-Quarter-and-Fiscal-Year-2025-Results",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "Nasdaq/Zacks: Dollar General's Q4 Earnings Beat Mark, Same-Store Sales Rise 4.3%",
+      "url": "https://www.nasdaq.com/articles/dollar-generals-q4-earnings-beat-mark-same-store-sales-rise-43",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "Dollar General Corporation Reports Third Quarter 2026 Results (Business Wire)",
+      "url": "https://www.morningstar.com/news/business-wire/20261203296835/dollar-general-corporation-reports-third-quarter-2026-results",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Dollar General: Mitteilung zum dritten Quartal 2026 (Form 8-K, Läden 21.220)",
+      "url": "https://last10k.com/sec-filings/dg/0001104659-26-134075.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Dollar General Corporation Appoints Jerry W. (JJ) Fleeman Jr. as Chief Executive Officer (Business Wire)",
+      "url": "https://www.businesswire.com/news/home/20260324256477/en",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "SEC: Dollar General Quartalszahlen (10-Q 30.10.2026)",
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000029534.json",
+      "abgerufen": "2026-12-09"
+    }
   ]
 }

@@ -1,7 +1,7 @@
 {
   "schemaVersion": "deploy-preconditions-1.0.0",
   "auftrag": "Owner-Freigabe 17.09.2026: Deployment nur bei gruenen Nachweisen",
-  "checkedAt": "2026-12-09T15:36:59.115Z",
+  "checkedAt": "2026-12-10T11:59:51.255Z",
   "maxAgeHours": 24,
   "conditions": [
     {
@@ -66,9 +66,9 @@
     {
       "name": "REALTIME_FALLBACK",
       "status": "PASS",
-      "reason": "239 Tests gruen, darunter Abriss, Ablehnung, erschoepftes Kontingent und geschlossene Boerse.",
+      "reason": "242 Tests gruen, darunter Abriss, Ablehnung, erschoepftes Kontingent und geschlossene Boerse.",
       "evidence": {
-        "total": 239,
+        "total": 242,
         "suites": [
           {
             "suite": "subscription-manager",
@@ -102,6 +102,15 @@
             "pattern": "worker/tests/extended-quote.test.mjs",
             "tests": 4,
             "pass": 4,
+            "fail": 0,
+            "exitCode": 0,
+            "ok": true
+          },
+          {
+            "suite": "worker/extended-bars",
+            "pattern": "worker/tests/extended-bars.test.mjs",
+            "tests": 3,
+            "pass": 3,
             "fail": 0,
             "exitCode": 0,
             "ok": true
@@ -184,15 +193,15 @@
     {
       "name": "SECRET_SCAN",
       "status": "PASS",
-      "reason": "24868 Dateien geprueft, keine Zugangsdaten.",
+      "reason": "28357 Dateien geprueft, keine Zugangsdaten.",
       "evidence": {
-        "files": 24868
+        "files": 28357
       }
     },
     {
       "name": "PAID_SERVICES_ENABLED",
       "status": "PASS",
-      "reason": "Nichts Kostenpflichtiges konfiguriert; die Durable-Object-Klasse ist SQLite-gestuetzt, wie es der kostenlose Tarif verlangt; und in 2005 ausfuehrbaren Dateien steht kein Aufruf, der einen Tarif aendern koennte.",
+      "reason": "Nichts Kostenpflichtiges konfiguriert; die Durable-Object-Klasse ist SQLite-gestuetzt, wie es der kostenlose Tarif verlangt; und in 2009 ausfuehrbaren Dateien steht kein Aufruf, der einen Tarif aendern koennte.",
       "evidence": {
         "found": [],
         "sqliteBacked": true,

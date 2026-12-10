@@ -1,14 +1,24 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "FMNB",
-  "stand": "2026-12-06",
+  "stand": "2026-12-09",
+  "datenstand": "2026-09-30",
   "hook": "Die Bank aus Ohio, die auch *Vermögen* verwaltet und Altersvorsorge plant.",
-  "satz": "Farmers National Banc betreibt die Farmers National Bank of Canfield mit 62 Bankstellen im Nordosten Ohios und die Vermögensverwaltung Farmers Trust.",
+  "satz": "Farmers National Banc betreibt die Farmers National Bank of Canfield mit 80 Bankstellen in Ohio und im Westen Pennsylvanias und die Vermögensverwaltung Farmers Trust.",
   "karte": "Regionalbank mit Vermögensverwaltung",
   "bausteine": [
-    { "icon": "bank", "name": "Kredite" },
-    { "icon": "shield", "name": "Trust" },
-    { "icon": "leaf", "name": "Agrarkredite" }
+    {
+      "icon": "bank",
+      "name": "Kredite"
+    },
+    {
+      "icon": "shield",
+      "name": "Trust"
+    },
+    {
+      "icon": "leaf",
+      "name": "Agrarkredite"
+    }
   ],
   "schaetzfrage": {
     "frage": "Wie viel Prozent der Erträge nach Zinskosten kommen aus Gebühren statt aus Zinsen?",
@@ -17,23 +27,70 @@
     "text": "2025: 46,1 Mio. $ Gebühren und andere Erträge neben 142,4 Mio. $ Zinsüberschuss, also rund 24 %."
   },
   "staerken": [
-    { "icon": "up", "titel": "Höhere Zinsmarge", "kurz": "Von 2,69 % auf 2,95 %.", "text": "Kredite brachten 2025 mehr ein und die Einlagen kosteten weniger. Der Zinsüberschuss stieg von 128,4 auf 142,4 Mio. $." },
-    { "icon": "shield", "titel": "Wachsende Vermögensverwaltung", "kurz": "Trust-Gebühren 11,1 Mio. $.", "text": "Farmers Trust verwaltet Vermögen, Nachlässe und Betriebsrenten. Die Gebühren stiegen 2025 von 10,1 auf 11,1 Mio. $." },
-    { "icon": "users", "titel": "Größer durch Fusion", "kurz": "Middlefield seit März 2026 dabei.", "text": "Mit Middlefield Banc kamen rund 1,9 Mrd. $ Bilanzsumme und 21 Filialen hinzu. Farmers selbst hatte Ende 2025 rund 5,2 Mrd. $." }
+    {
+      "icon": "up",
+      "titel": "Höhere Zinsmarge",
+      "kurz": "3,54 % im 3. Quartal 2026.",
+      "text": "Die Nettozinsmarge stieg 2025 von 2,69 % auf 2,95 % und lag im dritten Quartal 2026 bei 3,54 %. Der Zinsüberschuss 2025 betrug 142,4 Mio. $."
+    },
+    {
+      "icon": "shield",
+      "titel": "Wachsende Vermögensverwaltung",
+      "kurz": "Trust-Gebühren 11,1 Mio. $.",
+      "text": "Farmers Trust verwaltet Vermögen, Nachlässe und Betriebsrenten. Die Gebühren stiegen 2025 von 10,1 auf 11,1 Mio. $."
+    },
+    {
+      "icon": "users",
+      "titel": "Größer durch Fusion",
+      "kurz": "Middlefield seit März 2026 dabei.",
+      "text": "Mit Middlefield Banc kamen rund 1,82 Mrd. $ Bilanzsumme hinzu. Ende September 2026 lag die Bilanzsumme bei 7,12 Mrd. $."
+    }
   ],
   "risiken": [
-    { "icon": "gear", "titel": "Integration der Fusion", "kurz": "Systeme und Teams zusammenführen.", "text": "Zwei Banken zu verbinden kostet Zeit und Geld. Die Bank nennt das Risiko, dass erhoffte Einsparungen und Mehrerlöse ausbleiben oder später kommen." },
-    { "icon": "leaf", "titel": "Agrarkredite", "kurz": "266 Mio. $ an Landwirte.", "text": "Kredite für Milchviehbetriebe, Ackerbau, Geflügel und Rinder hängen an Ernten, Preisen und Wetter." },
-    { "icon": "pct", "titel": "Zinsabhängigkeit", "kurz": "Zinsen sind die Haupteinnahme.", "text": "Rund drei Viertel der Erträge nach Zinskosten sind Zinsüberschuss. Ändern sich die Marktzinsen, ändert sich auch die Marge." }
+    {
+      "icon": "gear",
+      "titel": "Integration der Fusion",
+      "kurz": "11,8 Mio. $ Fusionskosten in 9 Monaten.",
+      "text": "Die Systeme wurden im dritten Quartal 2026 umgestellt. Einsparungen erwartet die Bank erst ab dem vierten Quartal 2026; bleiben sie aus, fehlt ein Teil des geplanten Gewinns."
+    },
+    {
+      "icon": "leaf",
+      "titel": "Agrarkredite",
+      "kurz": "266 Mio. $ an Landwirte.",
+      "text": "Kredite für Milchviehbetriebe, Ackerbau, Geflügel und Rinder hängen an Ernten, Preisen und Wetter."
+    },
+    {
+      "icon": "pct",
+      "titel": "Zinsabhängigkeit",
+      "kurz": "Zinsen sind die Haupteinnahme.",
+      "text": "Rund drei Viertel der Erträge nach Zinskosten sind Zinsüberschuss. Ändern sich die Marktzinsen, ändert sich auch die Marge."
+    }
   ],
   "quiz": {
     "frage": "Welche Bank übernahm Farmers im März 2026?",
-    "optionen": ["Middlefield Banc", "Huntington", "KeyCorp"],
+    "optionen": [
+      "Middlefield Banc",
+      "Huntington",
+      "KeyCorp"
+    ],
     "richtig": 0,
     "text": "Am 2. März 2026 wurde Middlefield Banc übernommen. Je Middlefield-Aktie gab es 2,6 Farmers-Aktien."
   },
   "belege": [
-    { "titel": "Farmers National Banc: Jahresbericht 2025 (Form 10-K, Sparten, Erträge, Fusion mit Middlefield)", "url": "https://www.sec.gov/Archives/edgar/data/709337/000143774926007084/fmnb20251231_10k.htm", "abgerufen": "2026-12-06" },
-    { "titel": "SEC EDGAR: Jahresberichte von Farmers National Banc", "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=FMNB&type=10-K", "abgerufen": "2026-12-06" }
+    {
+      "titel": "Farmers National Banc: Jahresbericht 2025 (Form 10-K, Erträge, Fusion mit Middlefield)",
+      "url": "https://www.sec.gov/Archives/edgar/data/709337/000143774926007084/fmnb20251231_10k.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Farmers National Banc: Ergebnisse drittes Quartal 2026 (Form 8-K, Anlage 99.1)",
+      "url": "https://www.sec.gov/Archives/edgar/data/709337/000143774926033702/ex_1032464.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Farmers National Banc: Quartalsbericht 10-Q zum 30.09.2026 (SEC)",
+      "url": "https://www.sec.gov/Archives/edgar/data/709337/000143774926035413/fmnb20260930_10q.htm",
+      "abgerufen": "2026-12-09"
+    }
   ]
 }
