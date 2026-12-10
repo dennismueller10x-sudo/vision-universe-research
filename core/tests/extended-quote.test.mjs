@@ -81,3 +81,12 @@ test("XC-6 Prozent nur gegen den Schluss der passenden Sitzung", () => {
   assert.equal(XQ.view(nb, { phase: "AFTER_HOURS" }, { price: 130.87, date: "2026-12-07" }, spaet).changePct, null);
   assert.ok(Math.abs(XQ.view(nb, { phase: "AFTER_HOURS" }, { price: 132, date: "2026-12-08" }, spaet).changePct - (133.4 / 132 - 1) * 100) < 1e-9);
 });
+
+test("XC-7 Uhrzeit in deutscher Zeit mit MEZ/MESZ (Owner 10.12.2026); Handelstag bleibt New York", () => {
+  assert.deepEqual(XQ.berlinTime("2026-12-10T02:01:00.000Z"), { time: "03:01", zone: "MEZ", text: "03:01 Uhr MEZ" });
+  assert.deepEqual(XQ.berlinTime("2026-07-10T20:30:00.000Z"), { time: "22:30", zone: "MESZ", text: "22:30 Uhr MESZ" });
+  assert.equal(XQ.berlinTime("kein Datum"), null);
+  const v = XQ.view(item(), { phase: "OVERNIGHT" }, REF, NACHT, calendar);
+  assert.equal(v.timeDe, "03:04 Uhr MEZ");
+  assert.equal(v.timeNy, "21:04", "New-York-Zeit bleibt fuer Bestandsanzeigen");
+});

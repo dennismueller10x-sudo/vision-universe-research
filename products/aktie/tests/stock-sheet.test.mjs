@@ -332,3 +332,16 @@ test("AK-18 · Seite /aktie/: Abschnitt Leerverkäufe mit Fenster, Stufen im Ver
   assert.match(app, /id === "short" \? !v\.shortData/, "Fenster nur mit Daten");
   for (const bad of [/Short-Squeeze/i, /Kaufsignal|Verkaufssignal/i, /\bempfehlen\b|wir empfehlen/i]) assert.doesNotMatch(app, bad);
 });
+
+test("AK-12 · Kurs außerhalb der Hauptsitzung: Zeile unter dem Kurs über core/extended-quote.js, nur Anzeige, deutsche Uhrzeit", () => {
+  const html = read("aktie/index.html"), app = read("aktie/app.js");
+  const o = ["/quant/engines/realtime/market-hours.js", "/core/extended-quote.js", "/aktie/app.js"].map((s) => html.indexOf(s));
+  assert.ok(o.every((x, i) => x > 0 && (!i || x > o[i - 1])), "Phase und Baustein vor der Seite");
+  assert.match(app, /id="ak-erweitert" hidden/);
+  assert.match(app, /XQ\.watch\(st\.ticker/);
+  assert.match(app, /v\.timeDe/, "Uhrzeit in deutscher Zeit");
+  assert.doesNotMatch(app, /timeNy/, "keine New-York-Uhrzeit auf der Aktienseite");
+  // ADR-002: der Wert geht nur in die eigene Zeile, nie in Kurs groß, Pille, Chart oder Modell.
+  const block = app.slice(app.indexOf("function erweitertZeichnen"), app.indexOf("function erweitert()"));
+  assert.doesNotMatch(block, /ak-move|ak-since|st\.view\.price\s*=|st\.daily|S\.model/);
+});

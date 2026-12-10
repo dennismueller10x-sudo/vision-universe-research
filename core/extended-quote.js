@@ -39,9 +39,23 @@
     } catch (e) { return null; }
   }
 
+  /** Uhrzeit HH:MM in deutscher Zeit (Europe/Berlin) mit Zonenkuerzel MEZ/MESZ - nur Formatierung (Owner 10.12.2026:
+      deutsche Kunden); Handelstag und Phase rechnen weiter in New York. */
+  function berlinTime(iso) {
+    var d = new Date(iso);
+    if (!isFinite(d)) return null;
+    try {
+      var hm = new Intl.DateTimeFormat("de-DE", { timeZone: "Europe/Berlin", hour: "2-digit", minute: "2-digit" }).format(d);
+      /* Sommerzeit erkennen ohne Zonennamen (nicht jede Laufzeit kennt "MESZ"): Abstand Berlin - UTC in Stunden. */
+      var h = Number(new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Berlin", hour: "2-digit", hourCycle: "h23" }).format(d));
+      var diff = ((h - d.getUTCHours()) % 24 + 24) % 24;
+      return { time: hm, zone: diff === 2 ? "MESZ" : "MEZ", text: hm + " Uhr " + (diff === 2 ? "MESZ" : "MEZ") };
+    } catch (e) { return null; }
+  }
+
   /**
    * Anzeigezustand aus Antwort, Phase und Bezugskurs (letzter Schluss).
-   * @returns {null|object} {phase, label, price, changePct, at, timeNy, fresh, source}
+   * @returns {null|object} {phase, label, price, changePct, at, timeNy, timeDe, fresh, source}
    */
   /* Bezug fuer die Prozentangabe: nur der Schluss der passenden Sitzung. Nachboerse: Schluss desselben Tages;
      Vorboerse und Nachthandel: der Schluss, den der Anbieter selbst als Vortag nennt (prevDate). Passt das Datum
@@ -70,6 +84,7 @@
       changePct: (function (r) { return isNum(r) ? (item.price / r - 1) * 100 : null; })(bezug(item, referenz, calendar)),
       at: item.at,
       timeNy: nyTime(item.at),
+      timeDe: (function (b) { return b ? b.text : null; })(berlinTime(item.at)),
       fresh: alter >= -60000 && alter <= FRESH_MS,
       source: item.source || null
     };
@@ -130,7 +145,7 @@
     return stop;
   }
 
-  var api = { ENDPOINT: ENDPOINT, POLL_MS: POLL_MS, FRESH_MS: FRESH_MS, view: view, watch: watch, nyTime: nyTime };
+  var api = { ENDPOINT: ENDPOINT, POLL_MS: POLL_MS, FRESH_MS: FRESH_MS, view: view, watch: watch, nyTime: nyTime, berlinTime: berlinTime };
   if (isNode) module.exports = api;
   else global.VUExtendedQuote = api;
 })(typeof window !== "undefined" ? window : globalThis);
