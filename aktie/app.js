@@ -56,7 +56,9 @@
     if (!host || !st || !st.view || host.getAttribute("data-mounted") === st.ticker) return;
     host.setAttribute("data-mounted", st.ticker);
     if (st.chart) st.chart.dispose();
-    S.chart.mount(host, st.ticker, { label: st.view.name, onRange: function (r) {
+    S.chart.mount(host, st.ticker, { label: st.view.name, extended: true,
+      extendedReference: function () { var p = st.view && st.view.price; return p && isNum(p.value) && p.date ? { price: p.value, date: String(p.date).slice(0, 10) } : null; },
+      onRange: function (r) {
       if (state !== st) return;
       var mv = doc.getElementById("ak-move"), since = doc.getElementById("ak-since"), note = doc.getElementById("ak-chart-note");
       /* 1T: die amtliche Tagesveränderung zum Vortagesschluss (wie bisher), nicht der letzte 5-Minuten-Kurs. */
