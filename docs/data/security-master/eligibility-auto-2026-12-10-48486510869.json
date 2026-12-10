@@ -1,0 +1,20 @@
+{
+  "schema": "vu-research-freeze-1",
+  "id": "eligibility-auto-2026-12-10-48486510869",
+  "zweck": "Einfrierliste aus dem Eignungslauf selbst (scripts/market/freeze-research-leavers.mjs, Steuerung 04.12.2026): Abgaenge mit Forschungsreihe ohne Kopie im Fixture. Nur die Forschungsreihen werden kopiert; die Entscheidung trifft der Eignungslauf.",
+  "sourceRun": "48486510869",
+  "leave": [
+    {
+      "ticker": "CCXI",
+      "securityId": "ref_CCXI",
+      "reason": "ENDED_LISTING:MASTER_INACTIVE",
+      "evidence": "Eignungslauf 48486510869"
+    },
+    {
+      "ticker": "SURG",
+      "securityId": "ref_SURG",
+      "reason": "DORMANT_LISTING:PENNY_PRICE",
+      "evidence": "Eignungslauf 48486510869, letzter Schluss 0.0986 USD (2026-12-09)"
+    }
+  ]
+}

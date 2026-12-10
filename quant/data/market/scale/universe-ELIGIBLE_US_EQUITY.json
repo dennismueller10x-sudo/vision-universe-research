@@ -1,18 +1,18 @@
 {
- "generatedAt": "2026-12-09T06:21:14.049Z",
+ "generatedAt": "2026-12-10T06:21:33.501Z",
  "gate": "ELIGIBLE_US_EQUITY",
  "derivedFrom": "quant/data/market/scale/universe-FULL_UNIVERSE.json",
  "derivedFromSha256": "cb1203a26108baddb3923f3afd313b795bc64648628fccc027dfdac58c891451",
  "version": "us-security-master-1.3.0",
- "today": "2026-12-09",
+ "today": "2026-12-10",
  "method": "PRODUCT_ELIGIBILITY_LAYER",
  "provider": "tiingo",
- "actualSize": 5783,
+ "actualSize": 5780,
  "counts": {
-  "ELIGIBLE": 5062,
-  "SEPARATE_CLASS": 684,
-  "REVIEW": 37,
-  "EXCLUDED_NOT_LISTED_HERE": 2052
+  "ELIGIBLE": 5061,
+  "SEPARATE_CLASS": 683,
+  "REVIEW": 36,
+  "EXCLUDED_NOT_LISTED_HERE": 2055
  },
  "note": "Abgeleitet, nicht gepflegt. Die Mitgliedschaft steht in universe-FULL_UNIVERSE.json und bleibt dort vollstaendig. Verdachtsfaelle (REVIEW) sind enthalten und markiert.",
  "securities": [
@@ -37137,26 +37137,6 @@
    "productEligibility": "ELIGIBLE"
   },
   {
-   "securityId": "ref_SURG",
-   "ticker": "SURG",
-   "company": null,
-   "exchange": "NASDAQ",
-   "country": "US",
-   "currency": "USD",
-   "assetType": "Stock",
-   "instrumentType": "COMMON_STOCK",
-   "active": true,
-   "providerSymbol": "SURG",
-   "provider": "tiingo",
-   "sector": null,
-   "sectorStatus": "SOURCE_MISSING",
-   "industry": null,
-   "industryStatus": "SOURCE_MISSING",
-   "startDate": "2005-09-22",
-   "selection": "inheritedFrom:GATE_2000",
-   "productEligibility": "ELIGIBLE"
-  },
-  {
    "securityId": "ref_AAL",
    "ticker": "AAL",
    "company": null,
@@ -46455,26 +46435,6 @@
    "startDate": "2012-02-02",
    "selection": "ruleBased",
    "productEligibility": "ELIGIBLE"
-  },
-  {
-   "securityId": "ref_CCXI",
-   "ticker": "CCXI",
-   "company": null,
-   "exchange": "NASDAQ",
-   "country": "US",
-   "currency": "USD",
-   "assetType": "Stock",
-   "instrumentType": "COMMON_STOCK",
-   "active": true,
-   "providerSymbol": "CCXI",
-   "provider": "tiingo",
-   "sector": null,
-   "sectorStatus": "SOURCE_MISSING",
-   "industry": null,
-   "industryStatus": "SOURCE_MISSING",
-   "startDate": "2012-02-08",
-   "selection": "ruleBased",
-   "productEligibility": "REVIEW"
   },
   {
    "securityId": "ref_EPAM",
@@ -99617,26 +99577,6 @@
    "productEligibility": "ELIGIBLE"
   },
   {
-   "securityId": "ref_CDT",
-   "ticker": "CDT",
-   "company": null,
-   "exchange": "NASDAQ",
-   "country": "US",
-   "currency": "USD",
-   "assetType": "Stock",
-   "instrumentType": "COMMON_STOCK",
-   "active": true,
-   "providerSymbol": "CDT",
-   "provider": "tiingo",
-   "sector": null,
-   "sectorStatus": "SOURCE_MISSING",
-   "industry": null,
-   "industryStatus": "SOURCE_MISSING",
-   "startDate": "2023-09-25",
-   "selection": "appendedFrom:US_SECURITY_MASTER",
-   "productEligibility": "ELIGIBLE"
-  },
-  {
    "securityId": "ref_CDTG",
    "ticker": "CDTG",
    "company": null,
@@ -104374,7 +104314,7 @@
    "industryStatus": "SOURCE_MISSING",
    "startDate": "2026-08-27",
    "selection": "appendedFrom:US_SECURITY_MASTER",
-   "productEligibility": "SEPARATE_CLASS"
+   "productEligibility": "ELIGIBLE"
   },
   {
    "securityId": "ref_IQMX",
@@ -110397,6 +110337,26 @@
    "productEligibility": "SEPARATE_CLASS"
   },
   {
+   "securityId": "ref_RITR",
+   "ticker": "RITR",
+   "company": null,
+   "exchange": "NASDAQ",
+   "country": "US",
+   "currency": "USD",
+   "assetType": "Stock",
+   "instrumentType": "COMMON_STOCK",
+   "active": true,
+   "providerSymbol": "RITR",
+   "provider": "tiingo",
+   "sector": null,
+   "sectorStatus": "SOURCE_MISSING",
+   "industry": null,
+   "industryStatus": "SOURCE_MISSING",
+   "startDate": "2024-08-23",
+   "selection": "appendedFrom:US_SECURITY_MASTER",
+   "productEligibility": "ELIGIBLE"
+  },
+  {
    "securityId": "ref_RMCO",
    "ticker": "RMCO",
    "company": null,
@@ -113833,26 +113793,6 @@
    "industry": null,
    "industryStatus": "SOURCE_MISSING",
    "startDate": "2025-02-27",
-   "selection": "appendedFrom:US_SECURITY_MASTER",
-   "productEligibility": "ELIGIBLE"
-  },
-  {
-   "securityId": "ref_WFF",
-   "ticker": "WFF",
-   "company": null,
-   "exchange": "NASDAQ",
-   "country": "US",
-   "currency": "USD",
-   "assetType": "Stock",
-   "instrumentType": "COMMON_STOCK",
-   "active": true,
-   "providerSymbol": "WFF",
-   "provider": "tiingo",
-   "sector": null,
-   "sectorStatus": "SOURCE_MISSING",
-   "industry": null,
-   "industryStatus": "SOURCE_MISSING",
-   "startDate": "2025-03-27",
    "selection": "appendedFrom:US_SECURITY_MASTER",
    "productEligibility": "ELIGIBLE"
   },
