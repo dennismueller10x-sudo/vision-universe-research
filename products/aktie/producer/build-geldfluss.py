@@ -32,7 +32,7 @@ Ausgabe:
   <out>/meta.json               Stand, Zähler, ausgelassene Aktien mit Grund, Bezeichnungen ohne Deutsch
   <out>/rows/<shardKey>.json    {asOf, rows: {Kürzel: Geldfluss}}  (Scherben je core/identity.js#shardKey)
 """
-import argparse, datetime, gzip, html, itertools, json, os, re, sys, threading, time, urllib.request
+import argparse, datetime, gzip, html, itertools, json, os, re, sys, threading, time, urllib.error, urllib.request
 from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor
 
@@ -528,6 +528,60 @@ def relabel(row, de):
     return row
 
 
+# ------------------------------------------------------------------------- Abgleich mit der SEC
+# Jede Zeile wird vor der Veroeffentlichung gegen die Kennzahlen geprueft, die das Unternehmen selbst
+# an die SEC meldet (XBRL-Frames: ein Wert je Firma und Kalenderjahr). Stimmen Umsatz oder Ergebnis
+# eines Jahres nicht auf 2 %, oder laesst sich kein Jahr pruefen, wird die Aktie nicht gezeigt.
+REF_REV = ("Revenues", "RevenueFromContractWithCustomerExcludingAssessedTax", "SalesRevenueNet",
+           "RevenuesNetOfInterestExpense", "RevenueFromContractWithCustomerIncludingAssessedTax")
+REF_NI = ("NetIncomeLoss", "ProfitLoss")
+REF_TOL = 0.02
+
+
+def ref_years(today=None):
+    y = (today or datetime.date.today()).year
+    return list(range(y - 5, y + 1))
+
+
+def load_reference(sec=None, ref_dir="", years=None):
+    """(cik, Periodenende) -> {"rev": {Werte}, "ni": {Werte}} aus den SEC-Frames (online) oder einem Ordner
+    mit <Konzept>_<Jahr>.json (offline, Tests). Online scheitert der Lauf, wenn die Frames fehlen."""
+    ref = defaultdict(lambda: {"rev": set(), "ni": set()})
+    n = 0
+    for c in REF_REV + REF_NI:
+        for y in years or ref_years():
+            if sec:
+                try: data = json.loads(sec.get("https://data.sec.gov/api/xbrl/frames/us-gaap/%s/USD/CY%d.json" % (c, y)))
+                except urllib.error.HTTPError as e:
+                    if e.code == 404: continue
+                    raise
+            else:
+                fn = os.path.join(ref_dir, "%s_%d.json" % (c, y))
+                if not os.path.exists(fn): continue
+                data = json.load(open(fn))
+            for x in data.get("data", []):
+                ref[(int(x["cik"]), x["end"])]["rev" if c in REF_REV else "ni"].add(x["val"]); n += 1
+    return ref, n
+
+
+def check_row(row, ref):
+    """None, wenn mindestens ein Jahr geprueft ist und alle geprueften Werte stimmen; sonst der Grund."""
+    def near(v, vals): return any(abs(v - b) <= REF_TOL * max(abs(b), 1) for b in vals)
+    cik = int(row["cik"]); checked = 0
+    for p in row["periods"]:
+        if not p["k"].startswith("fy:"): continue
+        R = ref.get((cik, p["end"]))
+        if not R: continue
+        rev = p.get("rev") or sum(v for k, v in p["S"] if k != "loss")
+        if R["rev"]:
+            checked += 1
+            if not near(rev, R["rev"]): return "Abgleich mit der SEC: Umsatz weicht ab", {"end": p["end"], "art": "Umsatz", "wert": rev, "sec": sorted(R["rev"])}
+        if R["ni"] and p.get("ni") is not None:
+            checked += 1
+            if not near(p["ni"], R["ni"]): return "Abgleich mit der SEC: Ergebnis weicht ab", {"end": p["end"], "art": "Ergebnis", "wert": p["ni"], "sec": sorted(R["ni"])}
+    return (None, None) if checked else ("Abgleich mit der SEC: kein Jahr pruefbar", None)
+
+
 def read_previous(out):
     prev = {}; meta = {}
     try: meta = json.load(open(os.path.join(out, "meta.json")))
@@ -555,6 +609,7 @@ def main(argv=None):
     ap.add_argument("--budget-minutes", type=float, default=150)
     ap.add_argument("--workers", type=int, default=6)
     ap.add_argument("--universe-file", default="")
+    ap.add_argument("--reference-dir", default="", help="offline: Ordner mit SEC-Frames <Konzept>_<Jahr>.json; ohne ihn kein Abgleich")
     a = ap.parse_args(argv)
     t0 = time.time()
     only = {x.strip().upper() for x in a.tickers.split(",") if x.strip()}
@@ -608,6 +663,20 @@ def main(argv=None):
                 elif grund: skipped[t] = {"grund": grund, "basis": b}
                 if done % 250 == 0: print("%d/%d  mit Geldfluss %d  (%.0f min, %d Anfragen)" % (done, len(items), len(rows), (time.time() - t0) / 60, sec.count if sec else 0), flush=True)
 
+    validation = {"mode": "aus"}
+    if sec or a.reference_dir:
+        ref, nref = load_reference(sec, a.reference_dir)
+        if sec and nref < 10000: raise SystemExit("SEC-Frames unvollstaendig (%d Werte), Abgleich nicht moeglich" % nref)
+        mism = {}; removed = 0
+        for t in sorted(rows):
+            grund, detail = check_row(rows[t], ref)
+            if grund:
+                skipped[t] = {"grund": grund, "basis": rows[t].get("basis")}
+                if detail: mism[t] = detail
+                del rows[t]; removed += 1
+        validation = {"mode": "SEC-Frames" if sec else "Ordner", "referenceValues": nref, "tolerance": REF_TOL,
+                      "removed": removed,
+                      "mismatches": mism}
     missing = sorted({L["en"] for r in rows.values() for L in r["labels"].values() if not L.get("de")})
     os.makedirs(os.path.join(a.out, "rows"), exist_ok=True)
     shards = defaultdict(dict)
@@ -627,6 +696,7 @@ def main(argv=None):
         "counts": {"universe": n_symbols, "withCik": len(uni), "withFlow": len(rows), "skipped": len(skipped),
                    "unchanged": counts["gleich"], "rebuilt": counts["neu"], "errors": counts["fehler"], "deferred": counts["zeit"],
                    "requests": sec.count if sec else 0, "labelsWithoutGerman": len(missing)},
+        "validation": validation,
         "skippedReasons": dict(sorted(reasons.items(), key=lambda x: -x[1])),
         "skipped": dict(sorted(skipped.items())),
         "labelsWithoutGerman": missing,
