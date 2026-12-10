@@ -15,6 +15,14 @@ const R = createRequire(import.meta.url)(join(ROOT, "aktie", "reel.js"));
 const STOCKS = join(ROOT, "discover", "data", "stocks", "US_REAL"), DIR = join(ROOT, "aktie", "reel-content");
 const UNIT = { "Mrd. $": 1e9, "Mio. $": 1e6 };
 const detail = (t) => { const p = join(STOCKS, t + ".json"); return existsSync(p) ? JSON.parse(readFileSync(p, "utf8")) : null; };
+/* Geschäftsjahr von Sparten und Geldquellen: das der Aktiendatei oder das nächste, wenn die Aktiendatei nachhinkt (ausländische
+   Emittenten, Owner 10.12.2026: neue Jahreszahlen dürfen nicht an der Aktiendatei scheitern). Älter oder weiter voraus blockiert. */
+export function gjFehler(feld, gj, aktieGj, jahr = new Date().getFullYear()) {
+  if (gj === aktieGj) return null;
+  if (typeof gj === "number" && gj === aktieGj + 1 && gj <= jahr) return null;
+  return feld + ".gj " + gj + " ist nicht das Geschäftsjahr der Aktiendatei (" + aktieGj + ") oder das folgende";
+}
+
 const facts = (d) => {
   const f = d.fundamentals || {}, a = (f.latest && f.latest.annual) || {}, v = (k) => (a[k] && typeof a[k].v === "number" ? a[k].v : null);
   const gj = (f.latest && f.latest.fiscalYear) || null;
@@ -40,11 +48,13 @@ export function check(t) {
     if (!u) e.push("segmente.einheit: „Mrd. $“ oder „Mio. $“");
     else if (k.umsatz) {
       const sum = c.segmente.items.reduce((a, s) => a + (s.umsatz || 0), 0) * u, dev = sum / k.umsatz - 1;
-      if (c.segmente.gj !== k.geschaeftsjahr) e.push("segmente.gj " + c.segmente.gj + " ist nicht das Geschäftsjahr der Aktiendatei (" + k.geschaeftsjahr + ")");
+      const gjF = gjFehler("segmente", c.segmente.gj, k.geschaeftsjahr);
+      if (gjF) e.push(gjF);
+      else if (c.segmente.gj !== k.geschaeftsjahr) { /* neueres Jahr als die Aktiendatei: Summe nicht vergleichbar */ }
       else if (Math.abs(dev) > 0.06) e.push("Sparten-Umsätze ergeben " + R.usd(sum) + ", Konzernumsatz " + R.usd(k.umsatz) + " (" + (dev * 100).toFixed(1) + " %)");
     }
   }
-  if (c.geldquellen && k.geschaeftsjahr && c.geldquellen.gj !== k.geschaeftsjahr) e.push("geldquellen.gj " + c.geldquellen.gj + " ist nicht das Geschäftsjahr der Aktiendatei (" + k.geschaeftsjahr + ")");
+  if (c.geldquellen && k.geschaeftsjahr) { const gjF = gjFehler("geldquellen", c.geldquellen.gj, k.geschaeftsjahr); if (gjF) e.push(gjF); }
   /* Faktenprüfung gegen die SEC-Zahlen der Firma (reel-fakten.mjs, Owner 09.12.2026): Widersprüche blockieren. */
   e.push(...pruefe(c, bundle(t)).fehler);
   if (!e.length && !R.compose(d, c).deep) e.push("Reel nimmt die Datei nicht an");

@@ -219,3 +219,12 @@ test("RL-Z Zeitreise: Story-Satz und Diagramm zeigen denselben Zeitraum (sonst k
   const w = R.compose(d, null).scenes.find((s) => s.kind === "verlauf");
   assert.equal(w.title, "Umsatz seit 2018");
 });
+
+test("RL-13 Geschäftsjahr: Aktiendatei oder das folgende, wenn sie nachhinkt; älter oder weiter voraus blockiert", async () => {
+  const { gjFehler } = await import("../producer/reel-check.mjs");
+  assert.equal(gjFehler("segmente", 2025, 2025, 2026), null);
+  assert.equal(gjFehler("segmente", 2026, 2025, 2026), null, "Aktiendatei hinkt ein Jahr nach (DEO, AMX)");
+  assert.match(gjFehler("segmente", 2024, 2025, 2026), /nicht das Geschäftsjahr/);
+  assert.match(gjFehler("segmente", 2027, 2025, 2026), /nicht das Geschäftsjahr/);
+  assert.match(gjFehler("geldquellen", 2027, 2026, 2026), /nicht das Geschäftsjahr/, "nicht in der Zukunft");
+});
