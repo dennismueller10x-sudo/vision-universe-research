@@ -1333,6 +1333,10 @@ div.tc-signal{grid-template-columns:44px minmax(0,1fr) auto}
 .tk-ak .tk-krow .tc-row-text{flex:1;min-width:0;display:flex;flex-direction:column}
 /* Pillen der anderen Module vor der Fußzeile; Fußzeile mittig wie im Entwurf */
 .tk-ak .vu-sothers{margin-top:26px}
+/* Ladezeit (10.12.2026, Monitor CLS 0,156): Die Pillen „Diese Aktie in anderen Modulen“ haengt der Aktienkopf zuerst ans Ende von <main>;
+   die Einsteigeransicht setzt sie nach dem Laden vor die Fusszeile (others.place). Solange der Chart laedt, stuenden sie sichtbar unter dem
+   Platzhalter und verschwaenden dann (Layout-Verschiebung 0,065). Bis dahin bleiben sie aus dem Layout; danach stehen sie gleich am Ziel. */
+.tk-ak > .tc-studio[aria-busy="true"] ~ .vu-sothers{display:none}
 .tk-ak .tc-foot{text-align:center;margin:28px 0 0;color:var(--tk-mut);font-size:12.5px;line-height:1.45}
 /* Am Schreibtisch eine ruhige Spalte wie im Entwurf (statt des Studio-Rasters mit zwei Spalten). */
 .tc.tk-ak{max-width:760px}
