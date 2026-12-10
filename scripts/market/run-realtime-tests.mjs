@@ -32,6 +32,7 @@ const REIHEN = [
   { name: "free-budget", muster: "quant/tests/free-budget.test.mjs" },
   { name: "worker/vu-live", muster: "worker/tests/vu-live.test.mjs" },
   { name: "worker/extended-quote", muster: "worker/tests/extended-quote.test.mjs" },
+  { name: "worker/extended-bars", muster: "worker/tests/extended-bars.test.mjs" },
   { name: "discover/live-stream", muster: "discover/tests/live-stream.test.mjs" },
   { name: "discover/live-hub", muster: "discover/tests/live-hub.test.mjs" },
   /* Die bestehenden Reihen des Realtime-Stacks. Sie sind nicht neu, und

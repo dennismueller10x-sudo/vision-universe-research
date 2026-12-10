@@ -34,6 +34,7 @@
 
 export { VuLive } from "./vu-live.mjs";
 import { handleQuote } from "./extended-quote.mjs";
+import { handleBars } from "./extended-bars.mjs";
 
 const VERSION = "vu-live-worker-1.0.0";
 
@@ -146,7 +147,7 @@ export default {
       return json({
         service: "vu-live",
         version: VERSION,
-        endpoints: ["/live (WebSocket)", "/quote?symbols= (24x5, nur Anzeige)", "/health", "/version"],
+        endpoints: ["/live (WebSocket)", "/quote?symbols= (24x5, nur Anzeige)", "/quote/bars?symbol= (24x5-Verlauf ausserhalb der Hauptsitzung, nur Anzeige)", "/health", "/version"],
         priceType: "REALTIME_REFERENCE",
         source: "TIINGO_IEX_LEVEL6",
         note: "Kursreferenz aus einem Teilmarkt, kein offizieller Abschluss."
@@ -191,6 +192,15 @@ export default {
                     429, null);
       }
       return objekt(env).fetch(request);
+    }
+
+    if (pfad === "/quote/bars") {
+      /* Verlauf ausserhalb der Hauptsitzung (24x5, nur Anzeige; extended-bars.mjs). Regeln wie /quote. */
+      if (request.method !== "GET") return json({ error: "methodNotAllowed" }, 405, ursprung);
+      if (!ursprung) return json({ error: "originNotAllowed", message: "Dieser Ursprung ist fuer vu-live nicht freigegeben." }, 403, null);
+      if (!quoteLimit(request, env, Date.now())) return json({ error: "rateLimited" }, 429, ursprung);
+      return handleBars(request, env, ctx, (daten, status, maxAge) =>
+        json(daten, status, ursprung, maxAge ? { "cache-control": "public, max-age=" + Math.min(30, maxAge) } : null));
     }
 
     if (pfad === "/quote") {

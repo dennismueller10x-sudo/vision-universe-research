@@ -332,3 +332,28 @@ test("AK-18 · Seite /aktie/: Abschnitt Leerverkäufe mit Fenster, Stufen im Ver
   assert.match(app, /id === "short" \? !v\.shortData/, "Fenster nur mit Daten");
   for (const bad of [/Short-Squeeze/i, /Kaufsignal|Verkaufssignal/i, /\bempfehlen\b|wir empfehlen/i]) assert.doesNotMatch(app, bad);
 });
+
+test("AK-12 · Kurs außerhalb der Hauptsitzung: Zeile unter dem Kurs über core/extended-quote.js, nur Anzeige, deutsche Uhrzeit", () => {
+  const html = read("aktie/index.html"), app = read("aktie/app.js");
+  const o = ["/quant/engines/realtime/market-hours.js", "/core/extended-quote.js", "/aktie/app.js"].map((s) => html.indexOf(s));
+  assert.ok(o.every((x, i) => x > 0 && (!i || x > o[i - 1])), "Phase und Baustein vor der Seite");
+  assert.match(app, /id="ak-erweitert" hidden/);
+  assert.match(app, /XQ\.watch\(st\.ticker/);
+  assert.match(app, /v\.timeDe/, "Uhrzeit in deutscher Zeit");
+  assert.doesNotMatch(app, /timeNy/, "keine New-York-Uhrzeit auf der Aktienseite");
+  // ADR-002: der Wert geht nur in die eigene Zeile, nie in Kurs groß, Pille, Chart oder Modell.
+  const block = app.slice(app.indexOf("function erweitertZeichnen"), app.indexOf("function erweitert()"));
+  assert.doesNotMatch(block, /ak-move|ak-since|st\.view\.price\s*=|st\.daily|S\.model/);
+});
+
+test("AK-13 · Verlauf außerhalb der Hauptsitzung: eigener Teil unter dem 1T-Chart, nur bei 1T, nur Anzeige", () => {
+  const sheet = read("assets/vu-stock-sheet.js"), app = read("aktie/app.js"), css = read("assets/vu-stock-sheet.css");
+  const part = sheet.slice(sheet.indexOf("function extendedPart"), sheet.indexOf("function mountChart"));
+  assert.match(part, /XQ\.loadBars\(ticker\)/); assert.match(part, /XQ\.barsView\(/);
+  assert.match(part, /host\.parentNode\.insertBefore\(box, host\.nextSibling\)/, "eigene Fläche neben dem Hauptchart, nicht darin");
+  assert.match(part, /nur zur Anzeige/);
+  assert.doesNotMatch(part, /C\.render|C\.mount|getJSON|localStorage/, "zeichnet nicht in den Hauptchart, speichert nichts");
+  assert.match(sheet, /if \(ext\) ext\.show\(id === "1T"\)/);
+  assert.match(app, /extended: true,/);
+  assert.match(css, /\.vsk-ext-line\{[^}]*stroke-dasharray/, "gestrichelt");
+});

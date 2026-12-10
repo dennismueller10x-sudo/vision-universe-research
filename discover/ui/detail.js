@@ -359,7 +359,7 @@ var series = detail.series || {}; if (detail.region === "EUROPE" && series.sourc
   }
 
   /* Kurs ausserhalb der Hauptsitzung (Owner-Auftrag 08.12.2026, Tiingo 24x5): eine beschriftete Zeile im Chart-Kopf
-     ("Nachthandel 133,45 $ +1,97 % · 21:04 New York"), gerechnet gegen den letzten veroeffentlichten Schluss. Nur
+     ("Nachthandel 133,45 $ +1,97 % · 03:04 Uhr MEZ"), gerechnet gegen den letzten veroeffentlichten Schluss. Nur
      Anzeige (ADR-002): Kopfkurs, Pille, 1T-Linie und Reihen bleiben auf der regulaeren Sitzung. Nur US-Titel; der
      Baustein fragt nur vor-, nach- und nachboerslich und endet, wenn der Kopf ersetzt wird. */
   function erweitertAnbinden(state, kopfMeta, waehrung) {
@@ -375,7 +375,8 @@ var series = detail.series || {}; if (detail.region === "EUROPE" && series.sourc
         el("b", { text: v.label + " " }),
         el("span", { class: "num", text: alsAngezeigt(v.price, waehrung) }),
         isNum(v.changePct) ? el("span", { class: "num " + C().toneClass(v.changePct), text: " " + C().pctPoints(v.changePct) }) : null,
-        el("span", { text: " · " + (v.fresh ? "" : "Stand ") + (v.timeNy || "?") + " New York" })
+        /* Uhrzeit in deutscher Zeit mit Zone (Owner 10.12.2026); die Zeile nennt ihre Zone selbst. */
+        el("span", { text: " · " + (v.fresh ? "" : "Stand ") + (v.timeDe || ((v.timeNy || "?") + " New York")) })
       ].filter(Boolean));
       if (zeile && zeile.parentNode) zeile.parentNode.replaceChild(neu, zeile); else kopfMeta.insertBefore(neu, kopfMeta.firstChild);
       zeile = neu;

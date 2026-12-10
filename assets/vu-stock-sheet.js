@@ -543,6 +543,60 @@
       return pts.length > 1 ? { points: pts, base: isNum(snap.previousClose) ? snap.previousClose : undefined, sessionEnd: snap.sessionCloseLocal ? iso(snap.sessionCloseLocal) : undefined } : null;
     }).catch(function () { return null; });
   }
+  /* ---------------------------------------------- Verlauf außerhalb der Hauptsitzung
+     Owner-Auftrag 10.12.2026 (Tiingo 24x5): unter dem 1T-Chart ein eigener, klar abgesetzter Teil mit der
+     gestrichelten Linie seit dem letzten Schluss (Nachbörse, Nachthandel, Vorbörse), beschriftet und mit Uhrzeiten
+     in deutscher Zeit. Nur Anzeige (ADR-002): Hauptchart, Pille, Reihen und Modelle bleiben auf der Hauptsitzung.
+     Quelle core/extended-quote.js#loadBars (live.visionuniverse.de/quote/bars, 60 s Kanten-Cache); nichts wird
+     gespeichert. Nur bei gewähltem 1T; neu abgefragt höchstens einmal je Minute, nur außerhalb der Hauptsitzung,
+     nur bei sichtbarem Tab. Ohne Baustein (Seiten ohne core/extended-quote.js) oder ohne Daten bleibt er weg. */
+  var EXT_POLL_MS = 60000;
+  function extendedPart(host, ticker, reference) {
+    var XQ = root.VUExtendedQuote, doc = root.document;
+    if (!XQ || !XQ.loadBars || !host.parentNode) return null;
+    var box = doc.createElement("div");
+    box.className = "vsk-ext"; box.hidden = true; box.setAttribute("data-vsk-extended", ticker);
+    host.parentNode.insertBefore(box, host.nextSibling);
+    var an = false, timer = null, aus = false;
+    function draw(v) {
+      if (!v) { box.hidden = true; box.innerHTML = ""; return; }
+      var W = Math.max(280, Math.round((host.clientWidth || 624) - 24)), H = 96, pt = 8, pb = 22, vals = v.points.map(function (p) { return p.v; }).concat(v.base ? [v.base] : []);
+      var lo = Math.min.apply(null, vals), hi = Math.max.apply(null, vals), span = hi - lo || hi * 0.002 || 1;
+      var t0 = Date.parse(v.points[0].t), t1 = Date.parse(v.points[v.points.length - 1].t), ts = Math.max(1, t1 - t0);
+      var X = function (t) { return 2 + (Date.parse(t) - t0) / ts * (W - 4); }, Y = function (x) { return pt + (hi - x) / span * (H - pt - pb); };
+      var d = v.points.map(function (p, i) { return (i ? "L" : "M") + X(p.t).toFixed(1) + " " + Y(p.v).toFixed(1); }).join(" ");
+      var marks = v.segments.map(function (sg, i) {
+        var x = X(v.points[sg.index].t), anchor = i === 0 ? "start" : x > W - 70 ? "end" : "start";
+        return (i ? '<line class="vsk-ext-sep" x1="' + x.toFixed(1) + '" x2="' + x.toFixed(1) + '" y1="' + pt + '" y2="' + (H - pb) + '"/>' : "") +
+          '<text class="vsk-ext-seg" x="' + (i ? x + 3 : x).toFixed(1) + '" y="' + (H - 6) + '" text-anchor="' + anchor + '">' + esc(sg.label) + "</text>";
+      }).join("");
+      var basis = v.base ? '<line class="vsk-ext-base" x1="0" x2="' + W + '" y1="' + Y(v.base).toFixed(1) + '" y2="' + Y(v.base).toFixed(1) + '"/>' : "";
+      var dir = v.changePct == null ? "" : v.changePct > 0 ? "up" : v.changePct < 0 ? "down" : "flat";
+      box.innerHTML = '<div class="vsk-ext-head"><b>Vor-/Nachbörse, Nachthandel</b><span>' + esc(money(v.last, "USD")) +
+        (v.changePct != null ? ' <i class="vsk-ext-' + dir + '">' + esc(pct(v.changePct, 2)) + "</i>" : "") + " · " + esc((v.fromDe || "") + "–" + (v.toDe || "")) + "</span></div>" +
+        '<svg viewBox="0 0 ' + W + " " + H + '" width="' + W + '" height="' + H + '" role="img" aria-label="Kursverlauf außerhalb der Hauptsitzung von ' + esc(v.fromDe || "") + " bis " + esc(v.toDe || "") + ', nur zur Anzeige">' +
+        basis + '<path class="vsk-ext-line" d="' + d + '"/>' + marks + "</svg>" +
+        '<p class="vsk-ext-note">Kurse aus dem 24-Stunden-Handel (Tiingo, konsolidiert), nur zur Anzeige. Chart oben, Kurs und Tagesveränderung beruhen auf der Hauptsitzung.' + (v.base ? "" : " Ohne Prozentangabe: Der passende Schlusskurs ist noch nicht veröffentlicht.") + "</p>";
+      box.hidden = !an;
+    }
+    function runde() {
+      timer = null;
+      if (aus || !an) return;
+      if (!box.isConnected) { stop(); return; }
+      if (!doc.hidden) XQ.loadBars(ticker).then(function (d) { if (!aus) draw(XQ.barsView(d, reference ? reference() : null)); });
+      if (XQ.isExtendedNow()) timer = setTimeout(runde, EXT_POLL_MS);
+    }
+    function stop() { aus = true; if (timer) clearTimeout(timer); timer = null; if (box.parentNode) box.parentNode.removeChild(box); }
+    return {
+      show: function (on) {
+        an = !!on;
+        if (!an) { box.hidden = true; if (timer) clearTimeout(timer); timer = null; return; }
+        if (box.innerHTML) box.hidden = false;
+        if (!timer) runde();
+      },
+      dispose: stop
+    };
+  }
   /**
    * Kurschart mit der einen Zeitleiste in host. opt: {onRange({id, pct, label}), height, label}.
    * @returns {Promise<{dispose:function}|null>}
@@ -552,6 +606,7 @@
     return Promise.all([root.VUChart ? true : script("/assets/vu-chart.js"), loadSeries(ticker)]).then(function (r) {
       var C = root.VUChart, daily = r[1];
       if (!C || !host.isConnected) return null;
+      var ext = o.extended ? extendedPart(host, ticker, o.extendedReference) : null;
       var longP = null;
       function long() {
         if (!longP) longP = loadSeries(ticker, true).then(function (lp) {
@@ -572,9 +627,11 @@
       var initial = "1J";
       try { var mem = root.localStorage.getItem(RANGE_KEY); if (mem) initial = C.canonRange(mem === "MAX" ? "Max" : mem); } catch (e) { /* ohne Gedächtnis */ }
       if (C.RANGES.indexOf(initial) < 0) initial = "1J";
-      return C.mount(host, { ranges: ranges, initial: initial, fullBar: true, bleed: o.bleed, currency: "USD", label: o.label || ticker, height: o.height,
+      var chart = C.mount(host, { ranges: ranges, initial: initial, fullBar: true, bleed: o.bleed, currency: "USD", label: o.label || ticker, height: o.height,
         onSelect: function (id) { try { root.localStorage.setItem(RANGE_KEY, id === "Max" ? "MAX" : id); } catch (e) { /* ohne Gedächtnis */ } },
-        onRange: function (id, g) { if (o.onRange) o.onRange(Object.assign({ id: id }, C.rangeChange(id, g))); } });
+        onRange: function (id, g) { if (ext) ext.show(id === "1T"); if (o.onRange) o.onRange(Object.assign({ id: id }, C.rangeChange(id, g))); } });
+      if (ext && chart) { var dispose = chart.dispose; chart.dispose = function () { ext.dispose(); if (dispose) dispose.apply(chart, arguments); }; }
+      return chart;
     });
   }
   function loadDetail(ticker) { return getJSON("/discover/data/stocks/US_REAL/" + encodeURIComponent(ticker) + ".json"); }
