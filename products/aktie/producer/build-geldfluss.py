@@ -48,6 +48,8 @@ CIK_OVERRIDE = {"XOM": "0000034088"}
 # ------------------------------------------------------------------------------------------- Netz
 def shared_user_agent(root):
     """SEC-Kennung aus der einen Stelle im Repo (scripts/quant/sec/http_client.py), wie alle SEC-Laeufe."""
+    if not os.environ.get("SEC_USER_AGENT", "").strip():
+        os.environ.pop("SEC_USER_AGENT", None)  # leer gesetzt (Workflow ohne Secret): Standard der gemeinsamen Stelle
     sys.path.insert(0, os.path.join(os.path.abspath(root), "scripts"))
     from quant.sec.http_client import DEFAULT_USER_AGENT
     return DEFAULT_USER_AGENT
