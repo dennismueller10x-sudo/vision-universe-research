@@ -1046,12 +1046,25 @@
     if (pts.length && (!last || snap.sessionDate > last.d)) {
       var lp = pts[pts.length - 1], prev = isFinite(snap.previousClose) ? snap.previousClose : null;
       var ds = CS ? CS.displaySnapshot(snap, 'USD') : { snap: snap, currency: 'USD' }, dp = ds.snap.points[ds.snap.points.length - 1];
-      return { value: dp[1], currency: ds.currency, changePct: prev ? (lp[1] / prev - 1) * 100 : null, changeLabel: 'heute', kind: snap.regularComplete ? 'intraday' : 'delayed', at: dateShort(snap.sessionDate) + ', ' + lp[0] + ' Uhr ET' };
+      // Uhrzeit in deutscher Zeit (Owner 10.12.2026; Chartstandard je Datum), ohne Chartstandard New York (ET).
+      var bz = CS && CS.berlinFromNy ? CS.berlinFromNy(snap.sessionDate, lp[0]) : null;
+      return { value: dp[1], currency: ds.currency, changePct: prev ? (lp[1] / prev - 1) * 100 : null, changeLabel: 'heute', kind: snap.regularComplete ? 'intraday' : 'delayed', at: dateShort(snap.sessionDate) + ', ' + (bz ? bz.text : lp[0] + ' Uhr ET') };
     }
     if (!last) return null;
     var two = last.p ? [[last.pd, last.p], [last.d, last.c]] : [[last.d, last.c], [last.d, last.c]];
     var dc = CS ? CS.displaySeries(two, 'USD') : { points: two, currency: 'USD' }, dv = dc.points[dc.points.length - 1][1], dp0 = dc.points[0][1];
     return { value: dv, currency: dc.currency, changePct: last.p && dc.points.length === 2 && dp0 > 0 ? (dv / dp0 - 1) * 100 : null, changeLabel: 'zum Vortag', kind: 'close', at: dateShort(last.d) };
+  }
+  /* Baustein für die Anzeige außerhalb der Hauptsitzung (Phase + Abruf), erst beim ersten 1T nachgeladen. */
+  var extendedLoad = null;
+  function loadExtended() {
+    if (!extendedLoad) extendedLoad = ['/quant/engines/realtime/market-hours.js', '/core/extended-quote.js'].reduce(function (p, src) {
+      return p.then(function () {
+        if (src.indexOf('market-hours') >= 0 && window.VURealtime && window.VURealtime.MarketHours) return null;
+        return new Promise(function (done) { var t = document.createElement('script'); t.src = src; t.async = false; t.onload = t.onerror = function () { done(); }; document.head.appendChild(t); });
+      });
+    }, Promise.resolve());
+    return extendedLoad;
   }
   function intradaySnap(sym) {
     return fetch('/quant/data/market/intraday/index.json', { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (idx) {
@@ -1126,6 +1139,9 @@
       ranges = ids.map(function (id) {
         if (id === '1T') {
           if (!day) return { id: id, label: id, disabled: true, reason: dayReason };
+          /* Achse in deutscher Zeit (CS.berlinSession, je Datum; Snapshot bleibt New York), sonst wie bisher New York. */
+          var bs = CS.berlinSession ? CS.berlinSession({ sessionDate: snap.sessionDate, sessionOpenLocal: snap.sessionOpenLocal, sessionCloseLocal: snap.sessionCloseLocal, points: day.points }) : null;
+          if (bs && bs.points.length > 1) return { id: id, label: id, points: bs.points, base: isFinite(day.previousClose) ? day.previousClose : undefined, sessionEnd: bs.close.iso };
           return { id: id, label: id, points: day.points.map(function (p) { return [snap.sessionDate + 'T' + p[0], p[1]]; }), base: isFinite(day.previousClose) ? day.previousClose : undefined, sessionEnd: snap.sessionDate + 'T' + (snap.sessionCloseLocal || '16:00') };
         }
         var src = CS.covers(dAll.points, id) || !dLong ? dAll.points : dLong;
@@ -1134,9 +1150,21 @@
       });
     }
     var usable = function (id) { return ranges.some(function (r) { return r.id === id && !r.disabled; }); };
+    /* Vor-/Nachbörse, Nachthandel (Owner 10.12.2026, jede 1T-Ansicht): gemeinsamer Teil unter dem Chart, nur bei 1T,
+       nur Anzeige (core/extended-quote.js#mountPart). Bezug: Schluss der Tagesreihe (USD). */
+    var ext = null, sym = snap && snap.symbol ? String(snap.symbol).toUpperCase() : null, lastBar = all[all.length - 1];
+    function extShow(on) {
+      if (!sym) return;
+      if (!ext && on) {
+        var XQ = window.VUExtendedQuote;
+        if (!XQ || !XQ.mountPart) { loadExtended().then(function () { if (window.VUExtendedQuote) extShow(true); }); return; }
+        ext = XQ.mountPart(host, sym, { reference: function () { return { price: lastBar[1], date: String(lastBar[0]).slice(0, 10) }; } });
+      }
+      if (ext) ext.show(on);
+    }
     var api = window.VUChart.mount(host, { currency: cur, initial: CS ? CS.startRange(usable) : '1J', ranges: ranges, label: 'Kursverlauf',
       onSelect: function (id) { if (CS) CS.rememberRange(id); },
-      onRange: function (id, g) { state.geo = g; drawLevels(host.querySelector('.vu-chart svg'), g, state.levels); } });
+      onRange: function (id, g) { state.geo = g; drawLevels(host.querySelector('.vu-chart svg'), g, state.levels); extShow(id === '1T'); } });
     return { api: api, setLevels: function (lv) {
       state.levels = displayLevels(lv, CS, cur);
       // Marken bleiben in jedem Zeitraum im Bild, auch in 1T (VUChart zeichnet neu und ruft onRange).

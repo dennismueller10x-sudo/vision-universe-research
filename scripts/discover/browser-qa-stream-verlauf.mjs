@@ -91,7 +91,8 @@ for (const breite of [390, 1440]) {
       ueberlauf: document.documentElement.scrollWidth - document.documentElement.clientWidth
     };
   });
-  ok(breite + "px Fussnote nennt den Verlauf aus dem Strom", !!befund.note && /Verlauf ab 09:3\d aus dem Live-Strom/.test(befund.note), String(befund.note).slice(0, 220));
+  /* Uhrzeiten in deutscher Zeit (Owner 10.12.2026): 09:3x New York ist 15:3x MEZ (in den Umstellungswochen 14:3x). */
+  ok(breite + "px Fussnote nennt den Verlauf aus dem Strom", !!befund.note && /Verlauf ab 1[45]:3\d aus dem Live-Strom/.test(befund.note) && /Uhrzeiten deutsche Zeit \((?:MEZ|MESZ)\)/.test(befund.note), String(befund.note).slice(0, 220));
   ok(breite + "px nicht als alter Stand beschriftet", !befund.stale && !/nicht aktuell|heutige Kurse fehlen/.test(befund.label || ""), befund.label);
   ok(breite + "px letzter Kurs ist der Strom-Kurs", (befund.kopf || "").includes(de(P3)), (befund.kopf || "").slice(0, 80));
   ok(breite + "px kein horizontaler Ueberlauf", befund.ueberlauf <= 1, String(befund.ueberlauf));

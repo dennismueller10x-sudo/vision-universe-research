@@ -102,17 +102,6 @@
 @media(prefers-reduced-motion:reduce){.vsk .k-tile,.vsk .k-tap,.vsk-toast{transition:none}}
 /* Klickentwurf 17.11.2026: Schließen-Knopf der Fenster (34 px sichtbar, Tippfläche 44 px über transparenten Rand). */
 .vsk .k-x{width:34px;height:34px;box-sizing:content-box;border:5px solid transparent;margin:-5px;background:var(--k-track);background-clip:padding-box;color:var(--k-hi);cursor:pointer;padding:0}
-/* Verlauf außerhalb der Hauptsitzung unter dem 1T-Chart (vu-stock-sheet.js#extendedPart, 24x5, nur Anzeige):
-   klar abgesetzt vom Hauptchart – eigene Fläche, gestrichelte gedämpfte Linie, Beschriftung je Abschnitt. */
-.vsk-ext{margin:10px 0 0;padding:10px 12px 8px;border:1px dashed var(--k-ol,rgba(255,255,255,.28));border-radius:14px}
-.vsk-ext-head{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;justify-content:space-between;font-size:12px;color:var(--k-mut,#a1a7af)}
-.vsk-ext-head b{color:var(--k-ink,#f4f5f1);font-weight:800}
-.vsk-ext-head span{font-variant-numeric:tabular-nums;font-weight:700}
-.vsk-ext-head i{font-style:normal}
-.vsk-ext-up{color:var(--k-lc,#c8f531)}
-.vsk-ext svg{display:block;max-width:100%;height:auto;margin-top:6px;overflow:visible}
-.vsk-ext-line{fill:none;stroke:var(--k-sec,#c3c7cc);stroke-width:2;stroke-dasharray:5 4;stroke-linejoin:round;stroke-linecap:round}
-.vsk-ext-base{stroke:var(--k-line,#3a3a3d);stroke-width:1;stroke-dasharray:2 4}
-.vsk-ext-sep{stroke:var(--k-line,#3a3a3d);stroke-width:1}
-.vsk-ext-seg{fill:var(--k-mut,#a1a7af);font:700 10.5px/1 Inter,-apple-system,sans-serif}
-.vsk-ext-note{margin:6px 0 0;font-size:10.5px;line-height:1.35;color:var(--k-mut,#a1a7af)}
+/* Verlauf außerhalb der Hauptsitzung unter dem 1T-Chart: gemeinsamer Teil aus core/extended-quote.js#mountPart
+   (Grundstil dort); hier nur die Farben der Aktienseite. */
+.vsk-ext{--vu-ext-rand:var(--k-ol,rgba(255,255,255,.28));--vu-ext-up:var(--k-lc,#c8f531);color:var(--k-ink,#f4f5f1)}

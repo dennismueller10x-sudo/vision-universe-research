@@ -190,7 +190,102 @@
   /** Aktuelle Phase ausserhalb der Hauptsitzung? (fuer den Takt der Aufrufer) */
   function isExtendedNow(now, calendar) { var ph = phaseNow(now || Date.now(), calendar); return !!(ph && EXTENDED[ph.phase]); }
 
-  var api = { ENDPOINT: ENDPOINT, BARS_ENDPOINT: BARS_ENDPOINT, barsView: barsView, loadBars: loadBars, isExtendedNow: isExtendedNow, POLL_MS: POLL_MS, FRESH_MS: FRESH_MS, view: view, watch: watch, nyTime: nyTime, berlinTime: berlinTime };
+  /* ------------------------------------------------------------------
+     Der gemeinsame Anzeigeteil "Vor-/Nachbörse, Nachthandel" (Owner 10.12.2026: in JEDER 1T-Ansicht): eine eigene,
+     gestrichelt umrandete Flaeche DIREKT NACH einem Anker (dem 1T-Chart), nie im Chart. Genutzt von Aktienseite
+     (assets/vu-stock-sheet.js), Discover (discover/ui/detail.js), Technical und Supertrader. Abfrage hoechstens
+     einmal je Minute, nur ausserhalb der Hauptsitzung, nur bei sichtbarem Tab; endet, wenn der Anker verschwindet.
+     ------------------------------------------------------------------ */
+  var EXT_POLL_MS = 60000, STIL_ID = "vu-ext-stil";
+  var STIL = ".vu-ext{margin:10px 0 0;padding:10px 12px 8px;border:1px dashed var(--vu-ext-rand,rgba(128,128,128,.45));border-radius:14px;color:inherit}" +
+    ".vu-ext-head{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;justify-content:space-between;font-size:12px;opacity:.95}" +
+    ".vu-ext-head b{font-weight:800}.vu-ext-head span{font-variant-numeric:tabular-nums;font-weight:700;opacity:.8}" +
+    ".vu-ext-head i{font-style:normal}.vu-ext-up{color:var(--vu-ext-up,#8fbf1f)}" +
+    ".vu-ext svg{display:block;max-width:100%;height:auto;margin-top:6px;overflow:visible}" +
+    ".vu-ext-line{fill:none;stroke:currentColor;opacity:.75;stroke-width:2;stroke-dasharray:5 4;stroke-linejoin:round;stroke-linecap:round}" +
+    ".vu-ext-base{stroke:currentColor;opacity:.3;stroke-width:1;stroke-dasharray:2 4}.vu-ext-sep{stroke:currentColor;opacity:.25;stroke-width:1}" +
+    ".vu-ext-seg{fill:currentColor;opacity:.7;font:700 10.5px/1 Inter,-apple-system,sans-serif}" +
+    ".vu-ext-note{margin:6px 0 0;font-size:10.5px;line-height:1.35;opacity:.7}";
+  function stil(doc) {
+    if (doc.getElementById(STIL_ID)) return;
+    var st = doc.createElement("style"); st.id = STIL_ID; st.textContent = STIL; (doc.head || doc.documentElement).appendChild(st);
+  }
+  function escHtml(x) { return String(x == null ? "" : x).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  function zahlDe(v, d) { return v.toLocaleString("de-DE", { minimumFractionDigits: d, maximumFractionDigits: d }); }
+  function geldDe(v, cur) { var z = { USD: "$", EUR: "€" }[cur || "USD"] || cur || "$"; return zahlDe(v, Math.abs(v) >= 1000 ? 0 : 2) + " " + z; }
+  function prozentDe(v) { return (v > 0 ? "+" : v < 0 ? "−" : "") + zahlDe(Math.abs(v), 2) + " %"; }
+
+  /** SVG-Markup und Kopf des Teils aus barsView(). width in px. */
+  function partHtml(v, width, cur) {
+    var W = Math.max(260, Math.round(width || 600)), H = 96, pt = 8, pb = 22;
+    var vals = v.points.map(function (p) { return p.v; }).concat(v.base ? [v.base] : []);
+    var lo = Math.min.apply(null, vals), hi = Math.max.apply(null, vals), span = hi - lo || hi * 0.002 || 1;
+    var t0 = Date.parse(v.points[0].t), ts = Math.max(1, Date.parse(v.points[v.points.length - 1].t) - t0);
+    var X = function (t) { return 2 + (Date.parse(t) - t0) / ts * (W - 4); }, Y = function (x) { return pt + (hi - x) / span * (H - pt - pb); };
+    var d = v.points.map(function (p, i) { return (i ? "L" : "M") + X(p.t).toFixed(1) + " " + Y(p.v).toFixed(1); }).join(" ");
+    var marks = v.segments.map(function (sg, i) {
+      var x = X(v.points[sg.index].t), anchor = i === 0 ? "start" : x > W - 70 ? "end" : "start";
+      return (i ? '<line class="vu-ext-sep" x1="' + x.toFixed(1) + '" x2="' + x.toFixed(1) + '" y1="' + pt + '" y2="' + (H - pb) + '"/>' : "") +
+        '<text class="vu-ext-seg" x="' + (i ? x + 3 : x).toFixed(1) + '" y="' + (H - 6) + '" text-anchor="' + anchor + '">' + escHtml(sg.label) + "</text>";
+    }).join("");
+    var basis = v.base ? '<line class="vu-ext-base" x1="0" x2="' + W + '" y1="' + Y(v.base).toFixed(1) + '" y2="' + Y(v.base).toFixed(1) + '"/>' : "";
+    var cls = v.changePct == null ? "" : v.changePct > 0 ? "vu-ext-up" : "";
+    var zeit = (v.fromDe || "") + "–" + (v.toDe || "");
+    return '<div class="vu-ext-head"><b>Vor-/Nachbörse, Nachthandel</b><span>' + escHtml(geldDe(v.last, cur)) +
+      (v.changePct != null ? ' <i class="' + cls + '">' + escHtml(prozentDe(v.changePct)) + "</i>" : "") + " · " + escHtml(zeit) + "</span></div>" +
+      '<svg viewBox="0 0 ' + W + " " + H + '" width="' + W + '" height="' + H + '" role="img" aria-label="Kursverlauf außerhalb der Hauptsitzung ' + escHtml(zeit) + ', nur zur Anzeige">' +
+      basis + '<path class="vu-ext-line" d="' + d + '"/>' + marks + "</svg>" +
+      '<p class="vu-ext-note">Kurse aus dem 24-Stunden-Handel (Tiingo, konsolidiert), nur zur Anzeige. Der Chart darüber, Kurs und Tagesveränderung beruhen auf der Hauptsitzung.' +
+      (v.base ? "" : " Ohne Prozentangabe: Der passende Schlusskurs ist noch nicht veröffentlicht.") + "</p>";
+  }
+
+  /**
+   * Teil nach `anchor` einhaengen. opts: {reference: () => {price,date}|null, className, currency, width: () => px}.
+   * @returns {{show:function(boolean), dispose:function, el:Element}|null}
+   */
+  function mountPart(anchor, symbol, opts) {
+    opts = opts || {};
+    var doc = anchor && anchor.ownerDocument;
+    if (!doc || !anchor.parentNode || !herkunftFreigegeben() && !opts.fetchImpl) return null;
+    stil(doc);
+    var box = doc.createElement("div");
+    box.className = "vu-ext" + (opts.className ? " " + opts.className : ""); box.hidden = true;
+    box.setAttribute("data-vu-extended", String(symbol || "").toUpperCase());
+    anchor.parentNode.insertBefore(box, anchor.nextSibling);
+    var an = false, timer = null, aus = false, war = false, verpasst = 0;
+    function draw(v) {
+      if (!v) { box.hidden = true; box.innerHTML = ""; return; }
+      var w = opts.width ? opts.width() : (anchor.clientWidth || 600) - 24;
+      box.innerHTML = partHtml(v, w, opts.currency);
+      box.hidden = !an;
+    }
+    function runde() {
+      timer = null;
+      if (aus || !an) return;
+      /* Der Aufrufer haengt seinen Chart oft erst nach dem Aufbau ein: erst nach dem ersten Anhaengen zaehlt ein Abhaengen als Ende. */
+      if (!box.isConnected || !anchor.isConnected) {
+        if (war || ++verpasst > 3) { stop(); return; }
+        timer = setTimeout(runde, 500); return;
+      }
+      war = true;
+      if (!doc.hidden) loadBars(symbol, opts).then(function (d) { if (!aus) draw(barsView(d, opts.reference ? opts.reference() : null)); });
+      if (isExtendedNow()) timer = setTimeout(runde, EXT_POLL_MS);
+    }
+    function stop() { aus = true; if (timer) clearTimeout(timer); timer = null; if (box.parentNode) box.parentNode.removeChild(box); }
+    return {
+      el: box,
+      show: function (on) {
+        an = !!on;
+        if (!an) { box.hidden = true; if (timer) clearTimeout(timer); timer = null; return; }
+        if (box.innerHTML) box.hidden = false;
+        if (!timer) timer = setTimeout(runde, 0);
+      },
+      dispose: stop
+    };
+  }
+
+  var api = { ENDPOINT: ENDPOINT, BARS_ENDPOINT: BARS_ENDPOINT, barsView: barsView, loadBars: loadBars, isExtendedNow: isExtendedNow,
+    partHtml: partHtml, mountPart: mountPart, POLL_MS: POLL_MS, FRESH_MS: FRESH_MS, view: view, watch: watch, nyTime: nyTime, berlinTime: berlinTime };
   if (isNode) module.exports = api;
   else global.VUExtendedQuote = api;
 })(typeof window !== "undefined" ? window : globalThis);

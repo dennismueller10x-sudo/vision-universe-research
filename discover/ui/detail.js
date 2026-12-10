@@ -747,7 +747,7 @@ var series = detail.series || {}; if (detail.region === "EUROPE" && series.sourc
     var kh = detail.kurzhistorie, stand = kh.stand || {};
     var quelle = stand.art === "TAGESSCHLUSS"
       ? (stand.sessionDate ? "Kurs: Schlusskurs vom " + stand.sessionDate + ". " : "")
-      : (stand.sessionDate ? "Kurs: letzter Punkt der Sitzung vom " + stand.sessionDate + (stand.lokal ? ", " + stand.lokal + " Uhr (Ortszeit New York)" : "") + ". " : "");
+      : (stand.sessionDate ? "Kurs: letzter Punkt der Sitzung vom " + stand.sessionDate + (stand.lokal ? ", " + (function (b) { return b ? b.time + " Uhr " + b.zone : stand.lokal + " Uhr (Ortszeit New York)"; })(global.VUCore && global.VUCore.ChartStandard && global.VUCore.ChartStandard.berlinFromNy ? global.VUCore.ChartStandard.berlinFromNy(stand.sessionDate, stand.lokal) : null) : "") + ". " : "");
     return el("section", { class: "dx-chapter dx-chapter--kurzhistorie dx-fade", "data-kurzhistorie": "1" }, [
       el("p", { class: "dx-kicker", text: "Neu an der Börse" }),
       el("h2", { text: kh.label || "Zu kurze Historie" }),
@@ -1504,9 +1504,12 @@ var series = detail.series || {}; if (detail.region === "EUROPE" && series.sourc
       resolution: D.LiveHub && D.LiveHub.resolution ? D.LiveHub.resolution() : null,
       snapshot: p.snapshot, live: p.live, now: new Date()
     }) : null;
+    /* Owner 10.12.2026: Uhrzeiten der Anzeige in deutscher Zeit (MEZ/MESZ) über VUCore.ChartStandard; Snapshot, __punkte,
+       Live-Hub und Relay bleiben New York - umgerechnet wird nur, was der Nutzer liest. */
+    var uhr = MC && MC.anzeigeUhr ? MC.anzeigeUhr(snap) : { zeit: function (hm) { return hm; }, zone: "New Yorker Zeit", berlin: false };
     var etikett = quelle
       ? { label: quelle.label, tone: quelle.tone, state: quelle.state,
-          timezoneNote: "Uhrzeiten in New Yorker Zeit" }
+          timezoneNote: uhr.berlin ? "Uhrzeiten in " + uhr.zone : "Uhrzeiten in New Yorker Zeit" }
       : p.label;
     var quellenText = quelle && quelle.sourceText ? quelle.sourceText : "5-Minuten-Kurse";
     if (snap.fromStream) quellenText = "Live-Kurse im Minutentakt (Kursreferenz aus einem Teilmarkt)";
@@ -1536,6 +1539,8 @@ var series = detail.series || {}; if (detail.region === "EUROPE" && series.sourc
       ])
     ]);
     chartBox.appendChild(kopf);
+    /* Auch im 1T-Kopf: die beschriftete Zeile außerhalb der Hauptsitzung (wie bei den Zeiträumen, Owner 10.12.2026). */
+    erweitertAnbinden(state, kopf.querySelector(".dx-chart-hero-meta"), waehrung);
     var mass = chartMass(chartBox, mobil);
     if (dollarKopf) kopfMass(mass, chartBox, mobil);
     /* Auch der Tagesverlauf wird in der Anzeigewaehrung gezeichnet.
@@ -1545,9 +1550,13 @@ var series = detail.series || {}; if (detail.region === "EUROPE" && series.sourc
        Punkte gehoeren zu einem Tag, es gilt also ein Kurs; er kommt
        trotzdem aus dem Vertrag und nicht aus einer Rechnung hier. */
     var tag = String(snap.sessionDate || "").slice(0, 10), iso = function (hm) { return tag + "T" + String(hm).slice(0, 5) + ":00"; };
-    var svgNode = (dollarKopf && tag && gemeinsamerChart((snap.points || []).filter(function (q) { return q && isNum(q[1]); }).map(function (q) { return [iso(q[0]), q[1]]; }),
+    var CSt = global.VUCore && global.VUCore.ChartStandard, berlin = uhr.berlin && CSt && CSt.berlinSession ? CSt.berlinSession(snap) : null;
+    var nyPunkte = (snap.points || []).filter(function (q) { return q && isNum(q[1]); });
+    var chartPunkte = berlin && berlin.points.length === nyPunkte.length ? berlin.points : nyPunkte.map(function (q) { return [iso(q[0]), q[1]]; });
+    var chartEnde = berlin && chartPunkte === berlin.points ? berlin.close.iso : ((snap.sessionCloseLocal || snap.closeLocal) ? iso(snap.sessionCloseLocal || snap.closeLocal) : undefined);
+    var svgNode = (dollarKopf && tag && gemeinsamerChart(chartPunkte,
         { width: mass.w, height: mass.h, base: isNum(snap.previousClose) ? snap.previousClose : undefined, previousClose: snap.previousClose, intraday: true,
-          sessionEnd: (snap.sessionCloseLocal || snap.closeLocal) ? iso(snap.sessionCloseLocal || snap.closeLocal) : undefined, label: state.detail.symbol + " heute", range: "1D" }))
+          sessionEnd: chartEnde, label: state.detail.symbol + " heute", range: "1D" }))
       || MC.renderIntraday(snap, { width: mass.w, height: mass.h,
                                             axis: true, symbol: state.detail.symbol,
                                             label: p.label && p.label.label });
@@ -1555,11 +1564,17 @@ var series = detail.series || {}; if (detail.region === "EUROPE" && series.sourc
       /* Erster Live-Kurs des Tages (13.11.2026): Kopf, Kurs und Tagesveraenderung stehen schon; die Linie braucht zwei Punkte. */
       if (snap.fromStream) {
         chartBox.appendChild(C().emptyState("Der Verlauf beginnt gleich",
-          "Der erste Live-Kurs des Tages ist da (" + snap.fromStreamSince + " New York); die Linie erscheint mit dem nächsten Kurs."));
+          "Der erste Live-Kurs des Tages ist da (" + (uhr.berlin ? uhr.zeit(snap.fromStreamSince) + " Uhr" : snap.fromStreamSince + " New York") + "); die Linie erscheint mit dem nächsten Kurs."));
         return;
       }
       chartBox.appendChild(C().emptyState("Kein Tagesverlauf", "Der Snapshot dieses Titels ist unvollständig."));
       return;
+    }
+    /* Die Achse zeigt Berliner Zeit; __punkte und __basis tragen weiter die New-Yorker Zeit des Snapshots
+       (Live-Fortschreibung, Relay, QA). Die Beruehrung rechnet beim Anzeigen um. */
+    if (berlin && chartPunkte === berlin.points && Array.isArray(svgNode.__punkte) && svgNode.__punkte.length === nyPunkte.length) {
+      svgNode.__punkte.forEach(function (q, i) { q.time = String(nyPunkte[i][0]).slice(0, 5); });
+      if (svgNode.__basis) svgNode.__basis.time = String(nyPunkte[0][0]).slice(0, 5);
     }
     svgNode.classList.add("dx-intraday-chart");
     var rahmen = el("div", { class: "dx-intraday",
@@ -1572,12 +1587,24 @@ var series = detail.series || {}; if (detail.region === "EUROPE" && series.sourc
                              "data-direction": svgNode.getAttribute("data-direction") });
     rahmen.appendChild(svgNode);
     chartBox.appendChild(rahmen);
+    /* Vor-/Nachbörse, Nachthandel (Owner 10.12.2026, jede 1T-Ansicht): eigener Teil direkt unter dem Tagesverlauf
+       (core/extended-quote.js#mountPart, Tiingo 24x5). Nur Anzeige: Linie, Kopf und Kennzahlen bleiben auf der Hauptsitzung. */
+    var XQ = global.VUExtendedQuote;
+    if (state.erweitertTeil) { state.erweitertTeil.dispose(); state.erweitertTeil = null; }
+    if (XQ && XQ.mountPart && dollarKopf && state.detail.region !== "EUROPE") {
+      state.erweitertTeil = XQ.mountPart(rahmen, state.detail.symbol, { className: "dx-erweitert-teil",
+        reference: function () {
+          var t = (state.dailyPoints || []).filter(function (q) { return q && isNum(q[1]); });
+          return t.length ? { price: t[t.length - 1][1], date: String(t[t.length - 1][0]).slice(0, 10) } : null;
+        } });
+      if (state.erweitertTeil) state.erweitertTeil.show(true);
+    }
     beruehrung(svgNode, kopf, {
       /* Die Punkte dieses Charts sind bereits umgerechnet (siehe
          inAnzeigewaehrungSnapshot) - hier wird nur noch formatiert. */
       preis: function (pt) { return alsAngezeigt(pt.close, waehrung); },
       delta: function (pt) { return isNum(basis) && basis > 0 ? (pt.close / basis - 1) * 100 : null; },
-      wann: function (pt) { return pt.time + " New York"; },
+      wann: function (pt) { return uhr.berlin ? uhr.zeit(pt.time) + " Uhr" : pt.time + " New York"; },
       wort: snap.regularComplete ? "am " + C().dateShort(snap.sessionDate) : "heute"
     });
     /* Die Fussnote folgt dem Zustand, nicht mehr einer Kette von Flags. */
@@ -1589,9 +1616,9 @@ var series = detail.series || {}; if (detail.region === "EUROPE" && series.sourc
     };
     /* Verlauf aus dem Live-Strom (13.11.2026): bis der Tagesverlauf des Datenlaufs da ist, beginnt die Linie mit dem ersten Tick. */
     var ausStrom = snap.fromStream
-      ? " · Verlauf ab " + snap.fromStreamSince + " aus dem Live-Strom; der frühere Tagesverlauf folgt mit dem nächsten Datenlauf"
+      ? " · Verlauf ab " + uhr.zeit(snap.fromStreamSince) + " aus dem Live-Strom; der frühere Tagesverlauf folgt mit dem nächsten Datenlauf"
       : "";
-    var text = " · " + quellenText + ausStrom + " · Uhrzeiten New York" +
+    var text = " · " + quellenText + ausStrom + (uhr.berlin ? " · Uhrzeiten " + uhr.zone.replace(/^deutscher Zeit/, "deutsche Zeit") : " · Uhrzeiten New York") +
       (isNum(snap.previousClose) ? " · Startlinie: Vortagesschluss" : " · Startlinie: erster Kurs des Tages") +
       (quelle && quelle.state === "STALE"
         ? staleSatzAusZustand(quelle)

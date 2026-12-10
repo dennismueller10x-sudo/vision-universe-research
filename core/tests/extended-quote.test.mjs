@@ -111,3 +111,25 @@ test("XC-9 Verlauf ausserhalb der Hauptsitzung: Abschnitte, Bezug nur zum passen
   assert.equal(XQ.barsView(d, { price: 130, date: "2026-12-08" }).changePct, null, "falscher Schluss: keine Prozentangabe");
   assert.equal(XQ.barsView(Object.assign({}, d, { usage: "ANALYTICS" }), null), null, "nur Anzeige-Antworten");
 });
+
+test("XC-10 Gemeinsamer Teil: Kopf, Abschnitte, gestrichelte Linie, Hinweis nur Anzeige", () => {
+  const d = { schemaVersion: "vu-extended-bars-1.0.0", usage: "DISPLAY_ONLY", symbol: "NVDA", afterSession: "2026-12-09", points: [
+    ["2026-12-09T21:05:00.000Z", 132.9, "AFTER_HOURS"], ["2026-12-10T01:05:00.000Z", 131.5, "OVERNIGHT"], ["2026-12-10T10:40:00.000Z", 133.31, "PRE_MARKET"]] };
+  const html = XQ.partHtml(XQ.barsView(d, { price: 132.82, date: "2026-12-09" }), 400, "USD");
+  for (const s of ["Vor-/Nachbörse, Nachthandel", "133,31 $", "+0,37 %", "22:05–11:40 Uhr MEZ", "Nachbörslich", "Nachthandel", "Vorbörslich", "vu-ext-line", "nur zur Anzeige"]) assert.ok(html.includes(s), s);
+  assert.equal(typeof XQ.mountPart, "function");
+});
+
+test("XC-11 Jede 1T-Ansicht: Achse in deutscher Zeit über den Chartstandard, Teil außerhalb der Hauptsitzung angebunden", async () => {
+  const { readFileSync } = await import("node:fs");
+  const r = (f) => readFileSync(new URL("../../" + f, import.meta.url), "utf8");
+  assert.match(r("assets/vu-stock-sheet.js"), /CS\.berlinSession\(snap\)/);
+  assert.match(r("discover/ui/detail.js"), /CSt\.berlinSession\(snap\)/);
+  assert.match(r("discover/ui/detail.js"), /XQ\.mountPart\(rahmen, state\.detail\.symbol/);
+  assert.match(r("discover/ui/microchart.js"), /function anzeigeUhr\(snap\)/);
+  assert.match(r("discover/ui/cards.js"), /function etikettZeit\(text, snap\)/);
+  assert.match(r("supertrader/assets/supertrader.js"), /CS\.berlinSession\(\{ sessionDate: snap\.sessionDate/);
+  assert.match(r("supertrader/assets/supertrader.js"), /XQ\.mountPart\(host, sym/);
+  // __punkte bleiben New York (Live-Fortschreibung, Relay): die Achse wechselt, der Snapshot nicht.
+  assert.match(r("discover/ui/detail.js"), /svgNode\.__punkte\.forEach\(function \(q, i\) \{ q\.time = String\(nyPunkte\[i\]\[0\]\)\.slice\(0, 5\); \}\)/);
+});
