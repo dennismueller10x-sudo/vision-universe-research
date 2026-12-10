@@ -143,7 +143,7 @@ if (MAIN) {
       const cik = d && d.fundamentals && d.fundamentals.cik; if (!cik) continue;
       mkdirSync(cache, { recursive: true });
       const sub = await submissions(cik, cache), seit = c.stand > seitMin ? c.stand : seitMin;
-      const w = sub ? meldungen(sub, seit).filter((m) => m.wesentlich) : [];
+      const w = sub ? meldungen(sub, seit).filter((m) => m.wesentlich || m.items.some((x) => x.startsWith("5.02"))) : []; /* Chefwechsel zählen mit (Wochenlauf, Owner 10.12.2026) */
       if (w.length) treffer.push({ ticker: t, stand: c.stand, meldungen: w });
     }
     if (a.includes("--json")) console.log(JSON.stringify(treffer, null, 1));
