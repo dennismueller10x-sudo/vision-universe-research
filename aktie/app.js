@@ -64,7 +64,9 @@
       /* 1T: die amtliche Tagesveränderung zum Vortagesschluss (wie bisher), nicht der letzte 5-Minuten-Kurs. */
       var pct = r.id === "1T" && st.view.price && isNum(st.view.price.changePct) ? st.view.price.changePct : r.pct;
       if (mv && isNum(pct)) mv.innerHTML = D.move(pct, true);
-      if (since) since.textContent = r.label;
+      /* 1T: Uhrzeiten der Achse in deutscher Zeit (assets/vu-stock-sheet.js#loadIntraday) - die Zone steht dabei. */
+      var CS = root.VUCore && root.VUCore.ChartStandard, zone = r.id === "1T" && CS && CS.berlinFromIso ? (CS.berlinFromIso(new Date().toISOString()) || {}).zone : null;
+      if (since) since.textContent = r.label + (zone ? " · Uhrzeiten " + zone : "");
       if (note && isNum(pct)) note.textContent = F.pct(pct, 1) + " · " + r.label;
     } }).then(function (c) { if (state === st) st.chart = c; else if (c) c.dispose(); });
   }
