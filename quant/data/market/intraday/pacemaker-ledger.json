@@ -10,7 +10,7 @@
     "blockMaxMs": 20700000,
     "branch": "main"
   },
-  "updatedAt": "2026-12-10T16:39:11.805Z",
+  "updatedAt": "2026-12-10T16:45:16.975Z",
   "cycles": [
     {
       "cycle": 12,
@@ -1536,10 +1536,10 @@
       "written": 1684,
       "requests": 1903,
       "notPublishable": 156,
-      "addAt": "2026-12-10T16:33:06.910Z",
-      "commitAt": "2026-12-10T16:33:07.165Z",
-      "pushAt": "2026-12-10T16:33:09.644Z",
-      "sha": "02015f45e0",
+      "addAt": "2026-12-10T16:39:11.805Z",
+      "commitAt": "2026-12-10T16:39:12.060Z",
+      "pushAt": "2026-12-10T16:39:14.882Z",
+      "sha": "b7a580d981",
       "changed": true,
       "ok": true,
       "reason": null,
@@ -1575,11 +1575,53 @@
           "fetchEndAt": "2026-12-10T16:39:11.804Z",
           "ok": true,
           "written": 555,
-          "requests": 634
+          "requests": 634,
+          "sha": "b7a580d981",
+          "pushAt": "2026-12-10T16:39:14.882Z",
+          "changed": true
         }
       ],
       "snapshotAt": "2026-12-10T16:39:11.788Z",
-      "pushed": true
+      "pushed": true,
+      "watchdog": {
+        "verdict": "FAIL",
+        "codes": [
+          "auslieferungZuWeitHinterher",
+          "seiteStandZuAlt"
+        ]
+      }
+    },
+    {
+      "cycle": 8,
+      "runId": "48551479847",
+      "triggerAt": "2026-12-10T16:39:15.224Z",
+      "marketStateAtTrigger": "OPEN",
+      "localTimeAtTrigger": "11:39:15",
+      "fetchStartAt": "2026-12-10T16:39:15.224Z",
+      "fetchEndAt": "2026-12-10T16:45:16.973Z",
+      "session": "2026-12-10",
+      "written": 557,
+      "requests": 635,
+      "notPublishable": 47,
+      "addAt": null,
+      "commitAt": null,
+      "pushAt": null,
+      "sha": null,
+      "changed": false,
+      "ok": true,
+      "reason": null,
+      "parts": [
+        {
+          "part": 1,
+          "of": 3,
+          "fetchStartAt": "2026-12-10T16:39:15.224Z",
+          "fetchEndAt": "2026-12-10T16:45:16.973Z",
+          "ok": true,
+          "written": 557,
+          "requests": 635
+        }
+      ],
+      "snapshotAt": "2026-12-10T16:45:16.966Z"
     }
   ]
 }
