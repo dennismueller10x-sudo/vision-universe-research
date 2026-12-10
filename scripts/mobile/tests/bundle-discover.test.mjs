@@ -1,6 +1,7 @@
 import {test} from 'node:test';import assert from 'node:assert/strict';
 import {mkdtemp,mkdir,writeFile,readFile,rm} from 'node:fs/promises';import {join} from 'node:path';import {tmpdir} from 'node:os';
 import {bundleDiscover} from '../bundle-discover.mjs';
+import {stampAssets} from '../../vu2/release-id.mjs';
 test('Discover delivery preserves dependency order, lazy boundaries, view budgets and inline code',async()=>{
  const dir=await mkdtemp(join(tmpdir(),'e5-bundle-')),root=join(dir,'root'),output=join(dir,'out');
  try{
@@ -33,13 +34,18 @@ test('Discover start bundles are preloaded only after the first frame (no static
   await writeFile(join(dir,'discover/index.html'),'<head><link rel="stylesheet" href="/a.css"></head><template id="dx-start">'+tags('s',2)+'</template><template id="dx-lazy-x">'+tags('l',2)+'</template>');
   const chunks=await bundleDiscover({root:dir,output:dir,readSource:async()=>'x'}),html=await readFile(join(dir,'discover/index.html'),'utf8');
   assert.doesNotMatch(html,/<link rel="preload"/,'kein statischer Preload im Kopf: CSS, Schrift und Navigation haben die Leitung zuerst');
-  const m=html.match(/<script data-dx-preload>requestAnimationFrame\(function\(\)\{requestAnimationFrame\(function\(\)\{(\[[^\]]*\])\.forEach/);
+  const m=html.match(/<script data-dx-preload>requestAnimationFrame\(function\(\)\{requestAnimationFrame\(function\(\)\{([\s\S]*?)\}\)\}\)<\/script>/);
   assert(m,'Kopfskript haengt die Preloads im zweiten Animationsbild ein');
-  const urls=JSON.parse(m[1]);
+  const urls=[...m[1].matchAll(/l\.href="([^"]+)"/g)].map(x=>x[1]);
   assert.equal(urls.length,1);assert(/^\/discover\/delivery\/dx-start-1\.js\?v=[0-9a-f]{16}$/.test(urls[0]));
   assert(html.includes('<script src="'+urls[0]+'"></script>'),'derselbe Pfad wird als Skript genutzt');
   assert(html.indexOf('data-dx-preload')<html.indexOf('</head>'),'Kopfskript steht im Kopf');
   assert(!/dx-lazy/.test(m[1]),'lazy-Gruppen werden nie vorgeladen');
+  // Release-Stempel nach dem Verkleinern (scripts/vu2/release-id.mjs): Preload und <script> bekommen denselben neuen ?v= (Live 10.12.2026: doppelt geladen).
+  await writeFile(join(dir,urls[0].slice(1).split('?')[0]),'verkleinert');await writeFile(join(dir,'a.css'),'a{}');
+  const stamped=await stampAssets(html,dir),again=[...stamped.matchAll(/l\.href="([^"]+)"/g)].map(x=>x[1]);
+  assert.notEqual(again[0],urls[0],'der Stempel erreicht die Preload-Adresse');
+  assert(stamped.includes('<script src="'+again[0]+'"></script>'),'Preload und Skript tragen nach dem Stempel denselben ?v=');
   assert.equal(chunks.length,2);
  }finally{await rm(dir,{recursive:true});}
 });
