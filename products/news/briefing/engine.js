@@ -408,6 +408,18 @@
     });
     return { label: c.label || null, unit: c.rebase ? "" : (c.unit || ""), rebase: !!c.rebase, digits: c.digits == null ? 1 : c.digits, series: series };
   }
+  /* Wortwahl (docs/legal/WORTWAHL.md): sichtbare Texte einer Karte Dritter tragen dieselben Wörter nicht, die die
+     Startseite prüft (landing/tests/module-preview.test.mjs); auch nicht im Zitat. Titel und Zitat werden zum Bild-Alt
+     des Startseiten-Teasers (www.js#teaser). Übersetzte Zitate wählen ein beschreibendes Wort (10.12.2026). */
+  var WORTWAHL = /Empfehlung|Kaufsignal|Kursziel|\bSignal/;
+  function wortwahl(it) {
+    var hit = null;
+    ["kicker", "title", "sub", "quote", "speaker"].forEach(function (k) {
+      var m = !hit && typeof it[k] === "string" && it[k].replace(/keine (?:Anlage)?[Ee]mpfehlung/g, "").match(WORTWAHL);
+      if (m) hit = k + ": " + m[0];
+    });
+    return hit;
+  }
   function thirdCards(radar, session, now) {
     // Bei X zählt das Konto (source), nicht die Plattform: zwei Karten je Konto.
     var kept = [], dropped = [], per = {}, key = function (it) { return it.publisher === "X" ? it.source : it.publisher; };
@@ -418,6 +430,7 @@
       else if (it.published !== session && !(daysBetween(session, it.published) === 1 && now && now.slice(0, 10) === it.published)) why = "nicht vom Handelstag (" + it.published + ")";
       else if ((per[key(it)] || 0) >= MAX_PER_SOURCE) why = "mehr als " + MAX_PER_SOURCE + " Karten von " + key(it);
       else if (!it.url || !/^https:\/\//.test(it.url)) why = "keine Quell-URL";
+      else if (wortwahl(it)) why = "Wortwahl (docs/legal/WORTWAHL.md), " + wortwahl(it);
       if (why) { dropped.push({ index: i, title: it && it.title, reason: why }); return; }
       per[key(it)] = (per[key(it)] || 0) + 1;
       kept.push({ id: "third-" + (kept.length + 1), type: "THIRD", kicker: it.kicker || "Thema des Tages", title: it.title, sub: it.sub || null,
