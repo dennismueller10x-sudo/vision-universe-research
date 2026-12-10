@@ -47,10 +47,13 @@ export function betraege(b) {
 }
 
 /* Perioden-Enden eingereichter Berichte (Quartal und Jahr). */
+/* Nur Ergebniskennzahlen zählen: Stichtage von Bestandsgrößen (Aktienzahl auf dem Deckblatt u. Ä.) sind keine Berichtszeiträume
+   (OKYO, RCT 10.12.2026: 2026-07-15 als „jüngster Bericht“). Fehlen sie, alle Kennzahlen. */
+const ERGEBNIS = ["revenue", "net_income", "operating_income", "gross_profit"];
 export function periodenEnden(b) {
-  const s = new Set();
-  for (const art of ["annual", "quarterly"]) for (const rows of Object.values((b && b[art]) || {})) for (const r of rows || []) if (Array.isArray(r) && typeof r[2] === "string") s.add(r[2]);
-  return [...s].sort();
+  const s = new Set(), alle = new Set();
+  for (const art of ["annual", "quarterly"]) for (const [m, rows] of Object.entries((b && b[art]) || {})) for (const r of rows || []) if (Array.isArray(r) && typeof r[2] === "string") { alle.add(r[2]); if (ERGEBNIS.includes(m)) s.add(r[2]); }
+  return [...(s.size ? s : alle)].sort();
 }
 
 /* Jüngster Bericht (Periodenende), der spätestens zwei Tage vor `bis` eingereicht war. */
@@ -150,6 +153,29 @@ export function pruefe(c, b) {
   return { fehler, offen };
 }
 
+/* Aktualität (Owner 10.12.2026: „aktuell“ heißt, der Text nennt Zahlen des jüngsten Berichts): Nennt irgendein Text der Datei
+   einen Betrag, der zu einer SEC-Kennzahl genau des Zeitraums `datenstand` passt (Quartal, Jahr, laufende Summe bis dahin)?
+   null = nicht prüfbar (kein Datenstand, keine SEC-Zahlen zu diesem Zeitraum). Blockiert nicht; Prüfliste. */
+export function nenntDatenstand(c, b) {
+  if (!c || !c.datenstand || !b) return null;
+  const werte = [];
+  for (const art of ["annual", "quarterly", "ttm"]) for (const [m, rows] of Object.entries(b[art] || {})) {
+    if (!Array.isArray(rows) || (b.units && b.units[m] && b.units[m] !== "USD")) continue;
+    for (const r of rows) if (Array.isArray(r) && typeof r[3] === "number" && typeof r[2] === "string" && tage(r[2], c.datenstand) <= 4) werte.push(Math.abs(r[3]));
+    if (art === "quarterly") {
+      const byFy = {};
+      for (const r of rows) if (Array.isArray(r) && /^Q[1-4]$/.test(r[1]) && typeof r[3] === "number") (byFy[r[0]] ||= {})[r[1]] = r;
+      for (const q of Object.values(byFy)) for (const n of [2, 3]) {
+        const ks = ["Q1", "Q2", "Q3", "Q4"].slice(0, n);
+        if (ks.every((k) => q[k]) && tage(q[ks[n - 1]][2], c.datenstand) <= 4) werte.push(Math.abs(ks.reduce((a, k) => a + q[k][3], 0)));
+      }
+    }
+  }
+  if (!werte.length) return null;
+  for (const [, text] of texte(c)) for (const z of zahlen(text)) if (werte.some((v) => Math.abs(v - z.v) <= Math.max(z.step * 0.51, v * 0.005))) return true;
+  return false;
+}
+
 export function pruefeTicker(t, p = PATHS) {
   const f = join(p.dir, t + ".json");
   if (!existsSync(f)) return { ticker: t, fehler: ["Datei fehlt"], offen: [] };
@@ -159,6 +185,14 @@ export function pruefeTicker(t, p = PATHS) {
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const args = process.argv.slice(2), json = args.includes("--json");
   const bi = args.indexOf("--basis"), basis = bi >= 0 ? args[bi + 1] : null, ts = args.filter((x, i) => !x.startsWith("--") && !(bi >= 0 && i === bi + 1));
+  if (args.includes("--aktualitaet")) {
+    /* Dateien, deren Text keine Zahl des eingetragenen Datenstands nennt: node reel-fakten.mjs --aktualitaet [T …] */
+    const list = ts.length ? ts : readdirSync(PATHS.dir).filter((f) => f.endsWith(".json") && f !== "index.json").map((f) => f.slice(0, -5));
+    const r = { ja: [], nein: [], unpruefbar: [] };
+    for (const t of list) { const x = nenntDatenstand(JSON.parse(readFileSync(join(PATHS.dir, t + ".json"), "utf8")), bundle(t)); r[x === null ? "unpruefbar" : x ? "ja" : "nein"].push(t); }
+    console.log(json ? JSON.stringify(r) : "nennt Zahlen des Datenstands: " + r.ja.length + ", nennt keine: " + r.nein.length + ", nicht prüfbar: " + r.unpruefbar.length + (r.nein.length ? "\n" + r.nein.join(" ") : ""));
+    process.exit(0);
+  }
   if (basis) {
     /* Nur-Datum-Änderungen gegenüber einem Git-Stand: node reel-fakten.mjs --basis <ref> [T …] */
     const { execFileSync } = await import("node:child_process");

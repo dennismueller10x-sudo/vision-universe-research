@@ -228,3 +228,18 @@ test("RL-13 Geschäftsjahr: Aktiendatei oder das folgende, wenn sie nachhinkt; �
   assert.match(gjFehler("segmente", 2027, 2025, 2026), /nicht das Geschäftsjahr/);
   assert.match(gjFehler("geldquellen", 2027, 2026, 2026), /nicht das Geschäftsjahr/, "nicht in der Zukunft");
 });
+
+test("RL-14 Aktualität: neuere SEC-Meldung erkennen, Zahlen des Datenstands im Text, Stichtage von Bestandsgrößen zählen nicht", async () => {
+  const { neuereMeldung } = await import("../producer/reel-paket.mjs");
+  const { nenntDatenstand, periodenEnden } = await import("../producer/reel-fakten.mjs");
+  const sub = (form, filingDate, reportDate, items = "") => ({ filings: { recent: { form: [form], filingDate: [filingDate], reportDate: [reportDate], items: [items] } } });
+  assert.equal(neuereMeldung(sub("10-Q", "2026-12-09", "2026-10-25"), "2026-07-26").periode, "2026-10-25", "NVDA: neuer 10-Q");
+  assert.equal(neuereMeldung(sub("8-K", "2026-11-17", "2026-11-17", "2.02,9.01"), "2026-07-26").form, "8-K 2.02", "Ergebnis-Mitteilung vor dem 10-Q");
+  assert.equal(neuereMeldung(sub("8-K", "2026-08-26", "2026-08-26", "2.02"), "2026-07-26"), null, "Mitteilung zum Datenstand selbst");
+  assert.equal(neuereMeldung(sub("10-Q", "2026-08-26", "2026-07-26"), "2026-07-26"), null);
+  const b = { quarterly: { revenue: [[2027, "Q1", "2026-04-26", 81.6e9, "2026-05-20"], [2027, "Q2", "2026-07-26", 96.2e9, "2026-08-26"]] }, annual: { shares: [[2026, "FY", "2026-08-20", 24e9, "2026-08-26"]] } };
+  assert.deepEqual(periodenEnden(b), ["2026-04-26", "2026-07-26"]);
+  assert.equal(nenntDatenstand({ datenstand: "2026-07-26", satz: "Umsatz im Quartal 96,2 Mrd. $." }, b), true);
+  assert.equal(nenntDatenstand({ datenstand: "2026-07-26", satz: "Halbjahr: 177,8 Mrd. $ Umsatz." }, b), true, "laufende Summe Q1+Q2");
+  assert.equal(nenntDatenstand({ datenstand: "2026-07-26", satz: "Im Geschäftsjahr 215,9 Mrd. $ Umsatz." }, b), false, "nur Jahreszahl: veraltet");
+});

@@ -45,6 +45,22 @@ export function meldungen(sub, seit) {
   return out.sort((a, b) => a.datum.localeCompare(b.datum));
 }
 
+/* Neuerer Bericht laut SEC-Meldungsliste (nicht laut Zahlen-Bündel, das erst mit dem 10-Q nachzieht; NVDA 10.12.2026:
+   Ergebnis per 8-K am 17.11., 10-Q erst am 9.12.). Neuer: ein Periodenbericht mit Periode nach dem Datenstand, oder eine
+   Ergebnis-Mitteilung (8-K Item 2.02, 6-K) mehr als 100 Tage nach dem Datenstand (die zum Datenstand selbst kommt früher). */
+const PERIODISCH = /^(10-Q|10-K|20-F|40-F)(\/A)?$/;
+export function neuereMeldung(sub, datenstand) {
+  const r = (sub && sub.filings && sub.filings.recent) || {};
+  if (!datenstand) return null;
+  const grenze = new Date(Date.parse(datenstand) + 100 * 864e5).toISOString().slice(0, 10), nach = new Date(Date.parse(datenstand) + 4 * 864e5).toISOString().slice(0, 10);
+  for (let i = 0; i < (r.form || []).length; i++) {
+    const form = r.form[i], datum = r.filingDate[i], periode = r.reportDate[i] || "";
+    if (PERIODISCH.test(form) && periode > nach) return { datum, form, periode };
+    if (/^8-K/.test(form) && String(r.items[i] || "").split(",").includes("2.02") && datum > grenze) return { datum, form: "8-K 2.02", periode: null };
+  }
+  return null;
+}
+
 async function submissions(cik, cache) {
   const id = String(cik).padStart(10, "0"), f = join(cache, "CIK" + id + ".json"), heute = new Date().toISOString().slice(0, 10);
   if (existsSync(f)) { const j = JSON.parse(readFileSync(f, "utf8")); if (j._abgerufen === heute) return j; }
@@ -105,7 +121,20 @@ if (MAIN) {
   const a = process.argv.slice(2), arg = (k) => { const i = a.indexOf(k); return i >= 0 ? a[i + 1] : null; };
   const cache = arg("--cache") || join(tmpdir(), "vu-sec-submissions"), out = arg("--out");
   const ts = a.filter((x, i) => !x.startsWith("--") && !["--out", "--cache", "--seit"].includes(a[i - 1]));
-  if (a.includes("--ereignisse")) {
+  if (a.includes("--veraltet")) {
+    /* Reels, zu denen die SEC einen neueren Bericht oder eine neuere Ergebnis-Mitteilung führt als ihr Datenstand. */
+    const list = ts.length ? ts : readdirSync(DIR).filter((f) => f.endsWith(".json") && f !== "index.json").map((f) => f.slice(0, -5));
+    const treffer = [];
+    mkdirSync(cache, { recursive: true });
+    for (const t of list) {
+      const c = JSON.parse(readFileSync(join(DIR, t + ".json"), "utf8")), d = existsSync(join(STOCKS, t + ".json")) ? JSON.parse(readFileSync(join(STOCKS, t + ".json"), "utf8")) : null;
+      const cik = d && d.fundamentals && d.fundamentals.cik; if (!cik) continue;
+      const sub = await submissions(cik, cache), n = sub && neuereMeldung(sub, c.datenstand);
+      if (n) treffer.push({ ticker: t, datenstand: c.datenstand, ...n });
+    }
+    if (a.includes("--json")) console.log(JSON.stringify(treffer, null, 1));
+    else { console.log(treffer.length + " Reels mit neuerem Bericht bei der SEC:"); for (const x of treffer) console.log(x.ticker.padEnd(7) + x.datenstand + " -> " + x.datum + " " + x.form + (x.periode ? " (Periode " + x.periode + ")" : "")); }
+  } else if (a.includes("--ereignisse")) {
     /* Für Dateien, die schon aktuell sind: wesentliche Meldungen nach dem Stand der Datei. */
     const list = ts.length ? ts : readdirSync(DIR).filter((f) => f.endsWith(".json") && f !== "index.json").map((f) => f.slice(0, -5));
     const seitMin = arg("--seit") || "0000", treffer = [];
