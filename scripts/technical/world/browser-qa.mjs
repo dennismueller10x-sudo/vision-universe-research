@@ -471,7 +471,7 @@ async function main() {
         assert(m.heads.includes("Technical") && m.heads.includes("Fundamental") && m.tile === "technical", "Technical-Kachel fehlt oder nicht aktiv: " + JSON.stringify(m));
       }
       /* App-Konzept 2: „Vorlagen“ und „Lernen“ stehen als Unterpunkte (und damit als Reiter des Rahmens) neben den früheren fünf. */
-      assert(m.links.join(",") === "/technical/#/,/technical/#/screener,/technical/#/chart,/technical/#/screener?reiter=vorlagen,/technical/#/screener/gespeichert,/technical/#/muster,/technical/#/lernen", "Unterpunkte: " + m.links.join(","));
+      assert(m.links.join(",") === "/technical/#/,/technical/#/screener,/technical/ideen/,/technical/#/chart,/technical/#/screener?reiter=vorlagen,/technical/#/screener/gespeichert,/technical/#/muster,/technical/#/lernen", "Unterpunkte: " + m.links.join(","));
       assert(m.open === "true" && m.current === "Chart Studio", "Chart Studio nicht aktiv: " + JSON.stringify(m));
       await page.keyboard.press("Escape");
       await clean("Menue");

@@ -1,9 +1,9 @@
 {
  "schemaVersion": "backtest-readiness-2.0.0",
- "generatedAt": "2026-12-09T10:30:41.851Z",
+ "generatedAt": "2026-12-10T00:50:04.781Z",
  "signalStudy": {
   "asOf": "2026-12-11",
-  "generatedAt": "2026-12-09T10:28:34.085Z",
+  "generatedAt": "2026-12-10T00:47:44.671Z",
   "returnType": "TOTAL_RETURN",
   "studySchemaVersion": "signal-backtest-study-2.0.0",
   "studyEngineVersion": "signal-backtest-2.0.0",
@@ -18,7 +18,7 @@
    "coverage": {
     "unit": "SECURITY_PRICE_SERIES",
     "titles": 5598,
-    "withTotalReturn": 5481,
+    "withTotalReturn": 5480,
     "share": 0.979,
     "minimumShare": 0.95
    }
@@ -49,10 +49,10 @@
   {
    "id": "setupObservations",
    "label": "Setup-Beobachtungen und Wechsel",
-   "count": 50,
+   "count": 51,
    "from": "2026-09-10",
-   "to": "2026-12-08",
-   "spanDays": 89,
+   "to": "2026-12-09",
+   "spanDays": 90,
    "replay": {
     "titles": 164,
     "observations": 131616,
@@ -62,17 +62,17 @@
   {
    "id": "factorSnapshots",
    "label": "Faktor-Snapshots",
-   "count": 50,
+   "count": 51,
    "from": "2026-09-23",
-   "to": "2026-12-08",
-   "spanDays": 76
+   "to": "2026-12-09",
+   "spanDays": 77
   },
   {
    "id": "strategyAssignments",
    "label": "Strategie-Zuordnungen und Wechsel",
-   "count": 50,
-   "from": "2026-12-07",
-   "to": "2026-12-08",
+   "count": 51,
+   "from": "2026-12-08",
+   "to": "2026-12-09",
    "spanDays": 1
   },
   {
@@ -105,14 +105,14 @@
    "label": "Kurshistorie Gesamtrendite",
    "weekly": {
     "unit": "SECURITY_PRICE_SERIES",
-    "titles": 5481,
+    "titles": 5480,
     "eligibleTitles": 5598,
     "share": 0.979,
     "state": "AVAILABLE",
     "reason": null,
     "contract": "canonical-total-return-1.0.0",
     "asOf": "2026-12-11",
-    "generatedAt": "2026-12-09T10:28:34.085Z"
+    "generatedAt": "2026-12-10T00:47:44.671Z"
    },
    "daily": {
     "titles": 5,
@@ -128,7 +128,7 @@
   {
    "id": "regimeHistory",
    "label": "Marktphasen-Historie",
-   "count": 50,
+   "count": 51,
    "from": "2026-09-10",
    "derivable": {
     "from": "1995-01-03",
@@ -154,7 +154,7 @@
   {
    "id": "levels",
    "label": "Einstieg, Invalidierung, Ziele",
-   "publishedSnapshots": 50,
+   "publishedSnapshots": 51,
    "reconstructible": {
     "titles": 5
    }
@@ -242,7 +242,7 @@
      "id": "pit",
      "label": "Point-in-Time-Wiederholung",
      "state": "PASS",
-     "value": "7756 veröffentlichte Stände exakt nachgerechnet, 0 Verstöße",
+     "value": "7906 veröffentlichte Stände exakt nachgerechnet, 0 Verstöße",
      "reason": null
     },
     {
@@ -324,7 +324,7 @@
      "id": "totalReturn",
      "label": "Gesamtrendite",
      "state": "PASS",
-     "value": "5481 von 5598 Wertpapier-Zeitreihen (97.9 %), canonical-total-return-1.0.0",
+     "value": "5480 von 5598 Wertpapier-Zeitreihen (97.9 %), canonical-total-return-1.0.0",
      "reason": null
     },
     {
@@ -346,40 +346,40 @@
     {
      "id": "MOMENTUM_IMPROVED",
      "trust": "LIMITED",
-     "n": 87060,
-     "titles": 4865,
+     "n": 87055,
+     "titles": 4864,
      "displayAllowed": true,
      "returnType": "TOTAL_RETURN"
     },
     {
      "id": "MOMENTUM_DETERIORATED",
      "trust": "LIMITED",
-     "n": 86837,
-     "titles": 4868,
+     "n": 86832,
+     "titles": 4867,
      "displayAllowed": true,
      "returnType": "TOTAL_RETURN"
     },
     {
      "id": "TREND_UP",
      "trust": "LIMITED",
-     "n": 84332,
-     "titles": 4838,
+     "n": 84327,
+     "titles": 4837,
      "displayAllowed": true,
      "returnType": "TOTAL_RETURN"
     },
     {
      "id": "TREND_DOWN",
      "trust": "LIMITED",
-     "n": 83900,
-     "titles": 4832,
+     "n": 83895,
+     "titles": 4831,
      "displayAllowed": true,
      "returnType": "TOTAL_RETURN"
     },
     {
      "id": "NEW_52W_HIGH",
      "trust": "LIMITED",
-     "n": 55200,
-     "titles": 4632,
+     "n": 55198,
+     "titles": 4631,
      "displayAllowed": true,
      "returnType": "TOTAL_RETURN"
     }
@@ -414,7 +414,7 @@
      "id": "pitFactors",
      "label": "Faktorhistorie point-in-time",
      "state": "PASS",
-     "value": "50 Faktor-Snapshots seit 2026-09-23",
+     "value": "51 Faktor-Snapshots seit 2026-09-23",
      "reason": null
     },
     {
@@ -456,7 +456,7 @@
      "id": "factorHistory",
      "label": "Faktorhistorie",
      "state": "PASS",
-     "value": "50 Snapshots über 76 Tage",
+     "value": "51 Snapshots über 77 Tage",
      "reason": null
     },
     {
