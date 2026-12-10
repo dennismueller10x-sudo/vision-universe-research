@@ -432,7 +432,14 @@
       ext.hidden = false;
     }
     function loadExtended() {
-      var EQ = global.VUExtendedQuote;
+      var EQ = global.VUExtendedQuote, doc = global.document;
+      /* Der Baustein wird beim ersten 1T nachgeladen (wie der Chartstandard); ohne ihn oder ohne loadBars bleibt es still. */
+      if (!EQ && doc && doc.head && !st.extScript) {
+        st.extScript = true;
+        var sc = doc.createElement("script"); sc.src = "/core/extended-quote.js"; sc.onload = function () { st.extAt = 0; if (!st.disposed && st.range === "1D") loadExtended(); };
+        doc.head.appendChild(sc);
+        return;
+      }
       if (!EQ || !EQ.loadBars || !EQ.isExtendedNow || !EQ.isExtendedNow() || st.disposed || (st.extAt && Date.now() - st.extAt < 60000)) return;
       st.extAt = Date.now();
       EQ.loadBars(o.ticker).then(function (d) { if (!st.disposed && st.range === "1D") drawExtended(d); }, function () { /* ohne Daten kein Teil */ });
