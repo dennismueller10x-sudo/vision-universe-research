@@ -1,24 +1,64 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "FNV",
-  "stand": "2026-12-06",
+  "stand": "2026-12-09",
+  "datenstand": "2026-09-30",
   "hook": "Verdient an Gold, ohne selbst zu *graben*.",
   "satz": "Franco-Nevada finanziert Minen und Ölfelder und erhält dafür einen festen Anteil an deren Förderung oder Umsatz, ohne sie selbst zu betreiben.",
   "karte": "Gold-Beteiligungen ohne Mine",
   "bausteine": [
-    { "icon": "pct", "name": "Lizenzanteile" },
-    { "icon": "gem", "name": "Edelmetalle" },
-    { "icon": "drop", "name": "Öl und Gas" }
+    {
+      "icon": "pct",
+      "name": "Lizenzanteile"
+    },
+    {
+      "icon": "gem",
+      "name": "Edelmetalle"
+    },
+    {
+      "icon": "drop",
+      "name": "Öl und Gas"
+    }
   ],
   "geldquellen": {
     "gj": 2025,
     "items": [
-      { "name": "Gold", "icon": "gem", "anteil": 70, "text": "Anteile an der Goldförderung fremder Minen: 1.275,8 Mio. $ Umsatz." },
-      { "name": "Silber", "icon": "coin", "anteil": 13, "text": "Silber aus Lieferverträgen mit Minen: 235,6 Mio. $ Umsatz." },
-      { "name": "Öl, Gas und NGL", "icon": "drop", "anteil": 11, "text": "Anteile an Öl- und Gasfeldern in Nordamerika: 203,8 Mio. $ Umsatz." },
-      { "name": "Eisenerz und Sonstige", "icon": "factory", "anteil": 3, "text": "Eisenerz und andere Bergbau-Beteiligungen: 56,1 Mio. $ Umsatz." },
-      { "name": "Platinmetalle", "icon": "flask", "anteil": 2, "text": "Platin und Palladium aus Minenbeteiligungen: 37,3 Mio. $ Umsatz." },
-      { "name": "Zinserträge", "icon": "bank", "anteil": 1, "text": "Zinsen auf vergebene Darlehen und Guthaben: 14,2 Mio. $." }
+      {
+        "name": "Gold",
+        "icon": "gem",
+        "anteil": 70,
+        "text": "Anteile an der Goldförderung fremder Minen: 1.275,8 Mio. $ Umsatz."
+      },
+      {
+        "name": "Silber",
+        "icon": "coin",
+        "anteil": 13,
+        "text": "Silber aus Lieferverträgen mit Minen: 235,6 Mio. $ Umsatz."
+      },
+      {
+        "name": "Öl, Gas und NGL",
+        "icon": "drop",
+        "anteil": 11,
+        "text": "Anteile an Öl- und Gasfeldern in Nordamerika: 203,8 Mio. $ Umsatz."
+      },
+      {
+        "name": "Eisenerz und Sonstige",
+        "icon": "factory",
+        "anteil": 3,
+        "text": "Eisenerz und andere Bergbau-Beteiligungen: 56,1 Mio. $ Umsatz."
+      },
+      {
+        "name": "Platinmetalle",
+        "icon": "flask",
+        "anteil": 2,
+        "text": "Platin und Palladium aus Minenbeteiligungen: 37,3 Mio. $ Umsatz."
+      },
+      {
+        "name": "Zinserträge",
+        "icon": "bank",
+        "anteil": 1,
+        "text": "Zinsen auf vergebene Darlehen und Guthaben: 14,2 Mio. $."
+      }
     ]
   },
   "schaetzfrage": {
@@ -28,24 +68,75 @@
     "text": "85 % von 1.822,8 Mio. $ Umsatz kamen 2025 aus Edelmetallen, 2024 waren es 77 %."
   },
   "staerken": [
-    { "icon": "shield", "titel": "Keine Schulden", "kurz": "Der Konzern ist schuldenfrei.", "text": "Franco-Nevada hat nach eigenen Angaben keine Schulden. Das gibt Spielraum, um neuen Minen Geld zu geben und dafür weitere Anteile zu erhalten." },
-    { "icon": "pct", "titel": "Kaum eigene Betriebskosten", "kurz": "Die Mine betreibt jemand anderes.", "text": "Löhne, Maschinen und Energie zahlt der Minenbetreiber. Von 1.822,8 Mio. $ Umsatz blieben 2025 unter dem Strich 1.112,1 Mio. $ Gewinn." },
-    { "icon": "up", "titel": "Rekordjahr 2025", "kurz": "Umsatz stieg um 64 %.", "text": "Der Umsatz stieg 2025 um 64 % auf einen Rekordwert. Die abgerechnete Menge wuchs um 12 % auf 519.106 Unzen Goldäquivalent." }
+    {
+      "icon": "shield",
+      "titel": "Bisher ohne Schulden",
+      "kurz": "Ende September 2026 schuldenfrei.",
+      "text": "Ende September 2026 hatte Franco-Nevada keine Schulden und 4,8 Mrd. $ verfügbares Kapital. Das gibt Spielraum, um Minen Geld zu geben und dafür Anteile zu erhalten."
+    },
+    {
+      "icon": "pct",
+      "titel": "Kaum eigene Betriebskosten",
+      "kurz": "Die Mine betreibt jemand anderes.",
+      "text": "Löhne, Maschinen und Energie zahlt der Minenbetreiber. Von 1.822,8 Mio. $ Umsatz blieben 2025 unter dem Strich 1.112,1 Mio. $ Gewinn."
+    },
+    {
+      "icon": "up",
+      "titel": "Rekord nach neun Monaten",
+      "kurz": "Umsatz plus 45 % bis September 2026.",
+      "text": "In den ersten neun Monaten 2026 stieg der Umsatz um 45 % auf 1.780,9 Mio. $. 2025 war mit 1.822,8 Mio. $ Umsatz schon ein Rekordjahr."
+    }
   ],
   "risiken": [
-    { "icon": "pin", "titel": "Stillstand bei Cobre Panamá", "kurz": "Wichtige Mine fördert seit 2023 nicht.", "text": "Die Kupfermine Cobre Panamá steht seit November 2023 still. Sie könnte Franco-Nevada bei vollem Betrieb 150.000 bis 175.000 Unzen Goldäquivalent im Jahr bringen." },
-    { "icon": "chart", "titel": "Abhängig vom Goldpreis", "kurz": "70 % vom Umsatz kommen aus Gold.", "text": "Fällt der Goldpreis, sinken Umsatz und Gewinn fast direkt mit. Franco-Nevada kann den Preis nicht beeinflussen." },
-    { "icon": "users", "titel": "Abhängig von Betreibern", "kurz": "Kein Einfluss auf den Minenbetrieb.", "text": "Ob eine Mine fördert, ausbaut oder schließt, entscheidet der Betreiber. Streit mit Regierungen, wie in Panama, kann Franco-Nevada nicht selbst lösen." }
+    {
+      "icon": "pin",
+      "titel": "Stillstand bei Cobre Panamá",
+      "kurz": "Wichtige Mine fördert seit 2023 nicht.",
+      "text": "Die Kupfermine Cobre Panamá steht seit November 2023 still. Im November 2026 kündigte Panamas Regierung formelle Gespräche mit dem Betreiber First Quantum über einen neuen Vertrag an."
+    },
+    {
+      "icon": "chart",
+      "titel": "Abhängig vom Goldpreis",
+      "kurz": "70 % vom Umsatz kommen aus Gold.",
+      "text": "Fällt der Goldpreis, sinken Umsatz und Gewinn fast direkt mit. Franco-Nevada kann den Preis nicht beeinflussen."
+    },
+    {
+      "icon": "bank",
+      "titel": "Erstmals ein großer Kredit",
+      "kurz": "1,0 Mrd. $ für den Rio-Tinto-Deal.",
+      "text": "Für den Silberstrom mit Rio Tinto (2,75 Mrd. $ Vorauszahlung, angekündigt am 08.12.2026) will Franco-Nevada einen Kredit über 1,0 Mrd. $ mit drei Jahren Laufzeit aufnehmen."
+    }
   ],
   "quiz": {
-    "frage": "Wie viele Schulden hat Franco-Nevada?",
-    "optionen": ["Keine", "Rund 1 Mrd. $", "Rund 5 Mrd. $"],
-    "richtig": 0,
-    "text": "Franco-Nevada bezeichnet sich als schuldenfrei."
+    "frage": "Wie viel zahlt Franco-Nevada vorab für Silber aus der Kennecott-Mine von Rio Tinto?",
+    "optionen": [
+      "275 Mio. $",
+      "2,75 Mrd. $",
+      "27,5 Mrd. $"
+    ],
+    "richtig": 1,
+    "text": "Am 08.12.2026 angekündigt: 2,75 Mrd. $ Vorauszahlung, erste Lieferungen sollen Anfang des zweiten Quartals 2027 kommen."
   },
   "belege": [
-    { "titel": "Franco-Nevada: Ergebnisse Gesamtjahr 2025 (Form 6-K, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1456346/000110465926025955/fnv-20251231xex99d1.htm", "abgerufen": "2026-12-06" },
-    { "titel": "Franco-Nevada Reports Record 2025 Results (Pressemitteilung, Barchart)", "url": "https://www.barchart.com/story/news/675551/franco-nevada-reports-record-2025-results", "abgerufen": "2026-12-06" },
-    { "titel": "Franco-Nevada: Form 40-F Geschäftsjahr 2025 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1456346/000110465926032133/fnv-20251231xex99d2.htm", "abgerufen": "2026-12-06" }
+    {
+      "titel": "Franco-Nevada: Ergebnisse Gesamtjahr 2025 (Form 6-K, SEC)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1456346/000110465926025955/fnv-20251231xex99d1.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Franco-Nevada Reports Q3 2026 Results (Form 6-K, SEC)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1456346/000110465926125540/fnv-ex99d1.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Franco-Nevada Announces $2.75 Billion Silver Stream with Rio Tinto (Form 6-K, SEC, 08.12.2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1456346/000110465926135643/fnv-ex99d1.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Cobre Panamá Update: Commencement of Formal Discussions (Form 6-K, SEC, 17.11.2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1456346/000110465926128783/fnv-ex99d1.htm",
+      "abgerufen": "2026-12-09"
+    }
   ]
 }

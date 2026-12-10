@@ -1,7 +1,8 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "BTDR",
-  "stand": "2026-12-06",
+  "stand": "2026-12-10",
+  "datenstand": "2026-06-30",
   "hook": "Ein Bitcoin-Miner, der seine Mining-*Chips* selbst entwickelt.",
   "satz": "Betreibt große Rechenzentren in den USA, Norwegen und Bhutan, schürft dort Bitcoin und vermietet Platz und Rechenleistung an andere Miner.",
   "karte": "Bitcoin-Miner mit eigenen Chips",
@@ -11,39 +12,40 @@
     { "icon": "chip", "name": "Eigene Chips" }
   ],
   "geldquellen": {
-    "gj": 2024,
+    "gj": 2025,
     "items": [
-      { "name": "Eigenes Mining", "icon": "coin", "anteil": 47, "text": "Bitdeer schürft mit eigenen Maschinen Bitcoin. 163,1 Mio. $ Umsatz." },
-      { "name": "Allgemeines Hosting", "icon": "building", "anteil": 19, "text": "Andere Miner stellen ihre Geräte in Bitdeer-Zentren und zahlen für Platz und Strom. 67,6 Mio. $." },
-      { "name": "Mitglieds-Hosting", "icon": "users", "anteil": 18, "text": "Zweites Hosting-Modell für Kunden-Maschinen, abgerechnet als Mitgliedschaft. 64,0 Mio. $." },
-      { "name": "Cloud-Rechenleistung", "icon": "cloud", "anteil": 11, "text": "Kunden mieten Mining-Rechenleistung samt Strom, ohne eigene Geräte. 39,8 Mio. $." },
-      { "name": "Sonstiges", "icon": "dots", "anteil": 4, "text": "Technik-Dienste, Reparaturen, Mieten, Zubehör, Maschinenverkauf und erste KI-Cloud-Dienste." }
+      { "name": "Eigenes Mining", "icon": "coin", "anteil": 64, "text": "Bitdeer schürft mit eigenen Maschinen Bitcoin. 396,0 Mio. $ Umsatz." },
+      { "name": "Maschinenverkauf", "icon": "chip", "anteil": 17, "text": "Verkauf von Mining-Maschinen und Zubehör: 108,3 Mio. $." },
+      { "name": "Mitglieds-Hosting", "icon": "users", "anteil": 10, "text": "Hosting für Kunden-Maschinen, abgerechnet als Mitgliedschaft. 61,2 Mio. $." },
+      { "name": "Allgemeines Hosting", "icon": "building", "anteil": 6, "text": "Andere Miner stellen ihre Geräte in Bitdeer-Zentren und zahlen für Platz und Strom. 35,0 Mio. $." },
+      { "name": "Sonstiges", "icon": "dots", "anteil": 3, "text": "Cloud-Rechenleistung, KI-Cloud-Dienste, Co-Mining und weitere Dienste." }
     ]
   },
   "schaetzfrage": {
-    "frage": "Von 100 $ Umsatz: Wie viel blieb 2024 nach den direkten Kosten übrig?",
-    "antwort": 19,
+    "frage": "Von 100 $ Umsatz im ersten Halbjahr 2026: Wie viel kam aus eigenem Mining?",
+    "antwort": 75,
     "einheit": "$",
-    "text": "66,4 Mio. $ Bruttogewinn bei 349,8 Mio. $ Umsatz: rund 19 $ je 100 $ Umsatz."
+    "text": "315,2 Mio. $ Mining-Umsatz bei 417,7 Mio. $ Gesamtumsatz: rund 75 $ je 100 $ Umsatz."
   },
   "staerken": [
     { "icon": "chip", "titel": "Eigene Mining-Chips", "kurz": "SEALMINER aus eigener Entwicklung.", "text": "Bitdeer entwickelt eigene ASIC-Chips und Mining-Maschinen (SEALMINER). Sie laufen im eigenen Mining, ein Teil ist für den Verkauf an Kunden bestimmt." },
-    { "icon": "bolt", "titel": "Große Stromkapazität", "kurz": "Allein Texas: 563 MW in Betrieb.", "text": "Der Standort Rockdale (Texas) hatte Ende März 2025 563 MW in Betrieb. Dazu kommen Zentren in Norwegen, Tennessee, Washington und Bhutan." },
-    { "icon": "globe", "titel": "Kunden weltweit", "kurz": "Nutzer in rund 100 Ländern.", "text": "Neben dem eigenen Mining bedient Bitdeer mit Hosting und gemieteter Rechenleistung Kunden in rund 100 Ländern und Regionen." }
+    { "icon": "bolt", "titel": "Große Stromkapazität", "kurz": "Rund 3,0 GW Gesamtkapazität.", "text": "Alle Standorte zusammen kommen auf rund 3,0 GW Stromkapazität, bestehend und geplant. Allein in Milam County (Texas) sind es 742 MW." },
+    { "icon": "up", "titel": "Umsatz stark gewachsen", "kurz": "417,7 Mio. $ im 1. Halbjahr 2026.", "text": "Im ersten Halbjahr 2026 stieg der Umsatz auf 417,7 Mio. $, nach 225,7 Mio. $ ein Jahr zuvor. Das eigene Mining wuchs um 226,5 %." }
   ],
   "risiken": [
     { "icon": "coin", "titel": "Bitcoin-Preis", "kurz": "Ertrag schwankt mit dem Bitcoin.", "text": "Fällt der Bitcoin-Preis, sinken Mining-Erträge und die Nachfrage nach Mining-Maschinen. Einige Käufer baten wegen gefallener Preise schon um Zahlungsaufschub." },
     { "icon": "cal", "titel": "Halving", "kurz": "Belohnung halbiert sich alle 4 Jahre.", "text": "Im April 2024 halbierte sich die Bitcoin-Belohnung je Block. Zusammen mit mehr Rechenleistung im Netz drückte das die Mining-Erträge." },
-    { "icon": "down", "titel": "Hoher Verlust 2024", "kurz": "Netto minus 599,2 Mio. $.", "text": "2024 stand ein Nettoverlust von 599,2 Mio. $. Allein im 4. Quartal fielen 469,5 Mio. $ nicht zahlungswirksame Verluste auf Derivate an." }
+    { "icon": "down", "titel": "Verlust 2026", "kurz": "Netto minus 251,8 Mio. $ im Halbjahr.", "text": "Im ersten Halbjahr 2026 stand ein Nettoverlust von 251,8 Mio. $, nach 42,4 Mio. $ Gewinn im Vorjahreszeitraum. Der Bruttogewinn war mit minus 47,6 Mio. $ negativ." }
   ],
   "quiz": {
-    "frage": "Woher kam 2024 der größte Teil des Umsatzes?",
+    "frage": "Woher kam 2025 der größte Teil des Umsatzes?",
     "optionen": ["Eigenes Mining", "Verkauf von Maschinen", "Cloud-Rechenleistung"],
     "richtig": 0,
-    "text": "47 % kamen 2024 aus eigenem Mining. Der Verkauf von Mining-Maschinen brachte erst 0,6 Mio. $."
+    "text": "Rund 64 % kamen 2025 aus eigenem Mining: 396,0 von 620,3 Mio. $."
   },
   "belege": [
-    { "titel": "Bitdeer: Jahresbericht 2024 (SEC, Form 20-F, Umsatz nach Arten, Rechenzentren, Risiken)", "url": "https://www.sec.gov/Archives/edgar/data/1899123/000114036125014766/ef20038928_20f.htm", "abgerufen": "2026-12-06" },
-    { "titel": "Bitdeer: Ergebnisse viertes Quartal und Gesamtjahr 2024 (Pressemitteilung)", "url": "https://www.stocktitan.net/news/BTDR/bitdeer-reports-unaudited-financial-results-for-the-fourth-quarter-dycgjrs21gi1.html", "abgerufen": "2026-12-06" }
+    { "titel": "Bitdeer: Zwischenbericht Halbjahr 2026, Recent Developments (SEC, Form 6-K, 29.09.2026, Anlage 99.2)", "url": "https://www.sec.gov/Archives/edgar/data/1899123/000121390026104638/ea030647301ex99-2.htm", "abgerufen": "2026-12-10" },
+    { "titel": "Bitdeer: Zwischenabschluss zum 30.06.2026 (SEC, Form 6-K, Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/1899123/000121390026104638/ea030647301ex99-1.htm", "abgerufen": "2026-12-10" },
+    { "titel": "Bitdeer: Jahresbericht 2025 (SEC, Form 20-F, Umsatz nach Arten, Rechenzentren, Risiken)", "url": "https://www.sec.gov/Archives/edgar/data/1899123/000121390026049770/ea0282628-20f_bitdeer.htm", "abgerufen": "2026-12-10" }
   ]
 }

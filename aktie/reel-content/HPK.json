@@ -1,14 +1,23 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "HPK",
-  "stand": "2026-12-06",
+  "stand": "2026-12-09",
   "hook": "Ein Ölförderer, der 9 von 10 Dollar mit *Rohöl* verdient.",
   "satz": "HighPeak Energy bohrt im Midland-Becken in West-Texas nach Öl und Gas und verkauft vor allem Rohöl.",
   "karte": "Ölförderer aus West-Texas",
   "bausteine": [
-    { "icon": "drop", "name": "Rohöl" },
-    { "icon": "bolt", "name": "Gas und NGL" },
-    { "icon": "pin", "name": "West-Texas" }
+    {
+      "icon": "drop",
+      "name": "Rohöl"
+    },
+    {
+      "icon": "bolt",
+      "name": "Gas und NGL"
+    },
+    {
+      "icon": "pin",
+      "name": "West-Texas"
+    }
   ],
   "schaetzfrage": {
     "frage": "Wie viel Prozent des Umsatzes 2025 kamen aus dem Verkauf von Rohöl?",
@@ -17,23 +26,76 @@
     "text": "786,0 von 863,4 Mio. $ Umsatz kamen 2025 aus Rohöl, der Rest aus Gas und Flüssiggasen."
   },
   "staerken": [
-    { "icon": "drop", "titel": "Ölreiche Förderung", "kurz": "68 % der Menge ist Rohöl.", "text": "2025 förderte HighPeak im Schnitt 48.300 Barrel Öläquivalent pro Tag, rund 68 % davon Rohöl und 85 % flüssig." },
-    { "icon": "dollar", "titel": "Hoher Mittelzufluss", "kurz": "511,6 Mio. $ aus dem Betrieb.", "text": "Der operative Mittelzufluss lag 2025 bei 511,6 Mio. $, das EBITDAX bei 607,1 Mio. $." },
-    { "icon": "pin", "titel": "Ein Kerngebiet", "kurz": "Fokus auf das Midland-Becken.", "text": "Alle Bohrungen liegen im Midland-Becken in West-Texas. 2025 brachte HighPeak 49 neue Bohrungen in Förderung." }
+    {
+      "icon": "drop",
+      "titel": "Ölreiche Förderung",
+      "kurz": "Rund 67 % der Menge ist Rohöl.",
+      "text": "Im dritten Quartal 2026 verkaufte HighPeak im Schnitt 44.200 Barrel Öläquivalent pro Tag, rund 67 % davon Rohöl und 84 % flüssig."
+    },
+    {
+      "icon": "dollar",
+      "titel": "Hoher Mittelzufluss",
+      "kurz": "290,1 Mio. $ in neun Monaten.",
+      "text": "In den neun Monaten bis 30.09.2026 flossen 290,1 Mio. $ aus dem laufenden Betrieb zu, das EBITDAX lag bei 444,9 Mio. $."
+    },
+    {
+      "icon": "pin",
+      "titel": "Ein Kerngebiet",
+      "kurz": "Fokus auf das Midland-Becken.",
+      "text": "Alle Bohrungen liegen im Midland-Becken in West-Texas. 2025 brachte HighPeak 49 neue Bohrungen in Förderung."
+    }
   ],
   "risiken": [
-    { "icon": "down", "titel": "Abhängig vom Ölpreis", "kurz": "91 % des Umsatzes aus Rohöl.", "text": "2025 erzielte HighPeak im Schnitt 65,43 $ je Barrel. Fällt der Ölpreis, sinken Umsatz und Mittelzufluss direkt." },
-    { "icon": "bank", "titel": "Hohe Schulden", "kurz": "Rund 1,19 Mrd. $ Schulden.", "text": "Ende 2025 standen rund 1,19 Mrd. $ Schulden in der Bilanz. Der freie Mittelzufluss war 2025 mit minus 37,8 Mio. $ negativ." },
-    { "icon": "coin", "titel": "Dividende ausgesetzt", "kurz": "Seit Anfang 2026 keine Dividende.", "text": "Der Verwaltungsrat setzte die Quartalsdividende im ersten Quartal 2026 aus und prüft strategische Alternativen." }
+    {
+      "icon": "down",
+      "titel": "Abhängig vom Ölpreis",
+      "kurz": "91 % des Umsatzes 2025 aus Rohöl.",
+      "text": "Im dritten Quartal 2026 erzielte HighPeak im Schnitt 86,86 $ je Barrel ohne Absicherungen. Fällt der Ölpreis, sinken Umsatz und Mittelzufluss direkt."
+    },
+    {
+      "icon": "bank",
+      "titel": "Hohe Schulden",
+      "kurz": "600 Mio. $ neue Bankkredite.",
+      "text": "Im November 2026 löste HighPeak den alten Kredit über rund 1,2 Mrd. $ ab: mit 450 Mio. $ Vorzugsaktien, 600 Mio. $ neuen Bankkrediten und eigenem Geld."
+    },
+    {
+      "icon": "coin",
+      "titel": "Verlust und keine Dividende",
+      "kurz": "Minus 100,9 Mio. $ in neun Monaten.",
+      "text": "In den neun Monaten bis 30.09.2026 stand ein Nettoverlust von 100,9 Mio. $. Eine Dividende wurde 2026 bis Ende September nicht beschlossen."
+    }
   ],
   "quiz": {
     "frage": "In welchem US-Bundesstaat fördert HighPeak Öl?",
-    "optionen": ["Alaska", "Texas", "North Dakota"],
+    "optionen": [
+      "Alaska",
+      "Texas",
+      "North Dakota"
+    ],
     "richtig": 1,
     "text": "HighPeak fördert im Midland-Becken im Westen von Texas, einem Teil des Perm-Beckens."
   },
   "belege": [
-    { "titel": "HighPeak Energy: Ergebnisse viertes Quartal und Gesamtjahr 2025 (8-K, Pressemitteilung)", "url": "https://www.sec.gov/Archives/edgar/data/1792849/000143774926007766/ex_931457.htm", "abgerufen": "2026-12-06" },
-    { "titel": "HighPeak Energy: Ergebnisse 2025 und Ausblick 2026 (Investor Relations)", "url": "https://highpeakenergy.gcs-web.com/news-releases/news-release-details/highpeak-energy-inc-announces-fourth-quarter-and-year-end-2025", "abgerufen": "2026-12-06" }
-  ]
+    {
+      "titel": "HighPeak Energy: Form 10-Q zum dritten Quartal 2026 (SEC-Filing, Zahlen per XBRL)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1792849/000143774926035881/",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "HighPeak Energy: Ergebnisse drittes Quartal 2026 (Pressemitteilung, 09.11.2026)",
+      "url": "https://finviz.com/news/419433/highpeak-energy-inc-announces-third-quarter-2026-financial-and-operating-results-and-guidance-update",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "HighPeak Energy: Refinanzierung abgeschlossen (Pressemitteilung, 23.11.2026)",
+      "url": "https://stockanalysis.com/news/pr/5070-highpeak-energy-inc-completes-comprehensive-refinancing/",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "HighPeak Energy: Ergebnisse viertes Quartal und Gesamtjahr 2025 (8-K, Pressemitteilung)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1792849/000143774926007766/ex_931457.htm",
+      "abgerufen": "2026-12-06"
+    }
+  ],
+  "datenstand": "2026-09-30"
 }

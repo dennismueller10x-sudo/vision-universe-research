@@ -1,14 +1,24 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "CCC",
-  "stand": "2026-12-06",
+  "stand": "2026-12-09",
+  "datenstand": "2026-09-30",
   "hook": "Nach dem Blechschaden rechnet oft *Software* aus, was die Reparatur kostet.",
   "satz": "CCC verkauft Cloud-Software, mit der Autoversicherer, Werkstätten und Teilehändler Unfallschäden schätzen, abwickeln und abrechnen.",
   "karte": "Software für Kfz-Schäden",
   "bausteine": [
-    { "icon": "shield", "name": "Versicherer" },
-    { "icon": "gear", "name": "Werkstätten" },
-    { "icon": "cloud", "name": "Cloud-Software" }
+    {
+      "icon": "shield",
+      "name": "Versicherer"
+    },
+    {
+      "icon": "gear",
+      "name": "Werkstätten"
+    },
+    {
+      "icon": "cloud",
+      "name": "Cloud-Software"
+    }
   ],
   "schaetzfrage": {
     "frage": "Wie viel Prozent des CCC-Umsatzes stammten 2025 aus Software-Abos?",
@@ -17,24 +27,80 @@
     "text": "1.013,9 von 1.057,0 Mio. $ Umsatz kamen 2025 aus Software-Abonnements, rund 96 %."
   },
   "staerken": [
-    { "icon": "users", "titel": "Großes Netzwerk", "kurz": "Über 300 Versicherer, 30.500 Werkstätten.", "text": "Auf der Plattform sind mehr als 300 Versicherer mit über 30.500 Werkstätten verbunden. Je mehr Teilnehmer, desto nützlicher ist sie für alle." },
-    { "icon": "loop", "titel": "Wiederkehrende Umsätze", "kurz": "Fast alles kommt aus Abos.", "text": "Rund 96 % des Umsatzes sind Software-Abonnements. Der Umsatz wuchs 2025 um 12 % auf 1.057,0 Mio. $." },
-    { "icon": "brain", "titel": "KI im Schadenprozess", "kurz": "Rund 10 % Umsatz mit KI-Lösungen.", "text": "KI-Lösungen, etwa für Schadensschätzungen, brachten 2025 knapp 100 Mio. $. Über 125 Versicherer und 15.000 Werkstätten nutzen sie." }
+    {
+      "icon": "users",
+      "titel": "Großes Netzwerk",
+      "kurz": "Über 300 Versicherer, 30.500 Werkstätten.",
+      "text": "Auf der Plattform sind mehr als 300 Versicherer mit über 30.500 Werkstätten verbunden. Je mehr Teilnehmer, desto nützlicher ist sie für alle."
+    },
+    {
+      "icon": "loop",
+      "titel": "Wiederkehrende Umsätze",
+      "kurz": "Fast alles kommt aus Abos.",
+      "text": "Rund 96 % des Umsatzes 2025 waren Software-Abonnements. Im dritten Quartal 2026 wuchs der Umsatz um 10 % auf 294,1 Mio. $."
+    },
+    {
+      "icon": "brain",
+      "titel": "KI im Schadenprozess",
+      "kurz": "Rund 10 % Umsatz mit KI-Lösungen.",
+      "text": "KI-Lösungen, etwa für Schadensschätzungen, brachten 2025 knapp 100 Mio. $. Über 125 Versicherer und 15.000 Werkstätten nutzen sie."
+    }
   ],
   "risiken": [
-    { "icon": "shield", "titel": "Abhängig von Versicherern", "kurz": "Kunden sind vor allem Versicherer.", "text": "Die größten Kunden sind Versicherer. Laut Jahresbericht können deren Verluste aus Naturkatastrophen ihre Zahlungen und Budgets belasten." },
-    { "icon": "pct", "titel": "Kaum Reingewinn", "kurz": "1,7 Mio. $ bei 1 Mrd. $ Umsatz.", "text": "Trotz 1.057,0 Mio. $ Umsatz blieben 2025 unter dem Strich nur rund 1,7 Mio. $ Reingewinn." },
-    { "icon": "dollar", "titel": "Teure Zukäufe", "kurz": "674 Mio. $ für EvolutionIQ.", "text": "Im Januar 2025 kaufte CCC die KI-Firma EvolutionIQ für 674,3 Mio. $. Ob sich solche Zukäufe auszahlen, zeigt sich erst über Jahre." }
+    {
+      "icon": "shield",
+      "titel": "Abhängig von Versicherern",
+      "kurz": "Kunden sind vor allem Versicherer.",
+      "text": "Die größten Kunden sind Versicherer. Laut Jahresbericht können deren Verluste aus Naturkatastrophen ihre Zahlungen und Budgets belasten."
+    },
+    {
+      "icon": "scale",
+      "titel": "Übernahme noch offen",
+      "kurz": "7,75 $ je Aktie in bar vereinbart.",
+      "text": "Fonds von GTCR wollen CCC übernehmen (Vertrag vom 14.10.2026). Die Aktionäre stimmen am 30.12.2026 ab. Schließt der Kauf nicht bis 14.04.2027, kann der Vertrag enden."
+    },
+    {
+      "icon": "pct",
+      "titel": "Dünner Reingewinn",
+      "kurz": "2025: 1,7 Mio. $ bei 1 Mrd. $ Umsatz.",
+      "text": "2025 blieben bei 1.057,0 Mio. $ Umsatz nur rund 1,7 Mio. $ Reingewinn. In den neun Monaten bis 30.09.2026 waren es 66,4 Mio. $."
+    }
   ],
   "quiz": {
     "frage": "Wie viele der 30 größten US-Autoversicherer sind Kunden von CCC?",
-    "optionen": ["12", "21", "27"],
+    "optionen": [
+      "12",
+      "21",
+      "27"
+    ],
     "richtig": 2,
     "text": "27 der 30 größten US-Autoversicherer haben laut Jahresbericht einen Vertrag mit CCC."
   },
   "belege": [
-    { "titel": "CCC Intelligent Solutions: Ergebnisse viertes Quartal und Geschäftsjahr 2025 (Pressemitteilung, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1818201/000119312526066949/ccc-ex99_1.htm", "abgerufen": "2026-12-06" },
-    { "titel": "CCC Intelligent Solutions: Jahresbericht 2025 (Form 10-K, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1818201/000119312526067448/ccc-20251231.htm", "abgerufen": "2026-12-06" },
-    { "titel": "CCC Investor Relations: Ergebnisse 2025", "url": "https://cccis.gcs-web.com/news-releases/news-release-details/ccc-intelligent-solutions-holdings-inc-announces-fourth-4", "abgerufen": "2026-12-06" }
+    {
+      "titel": "CCC Intelligent Solutions: Jahresbericht 2025 (Form 10-K, SEC)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1818201/000119312526067448/ccc-20251231.htm",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "CCC Intelligent Solutions: Quartalsbericht drittes Quartal 2026 (Form 10-Q, SEC)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1818201/000119312526437061/ccc-20260930.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "CCC Intelligent Solutions: Fusionsvertrag mit Mozart Parent (Form 8-K, 14.10.2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1818201/000119312526422320/d140608d8k.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "CCC Intelligent Solutions: Einladung zur Hauptversammlung über die Übernahme (DEFM14A, 30.11.2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1818201/000114036126045928/ny20084609x2_defm14a.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "CCC Intelligent Solutions: Ergebnisse viertes Quartal und Geschäftsjahr 2025 (Pressemitteilung, SEC)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1818201/000119312526066949/ccc-ex99_1.htm",
+      "abgerufen": "2026-12-06"
+    }
   ]
 }

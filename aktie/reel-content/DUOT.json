@@ -1,20 +1,21 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "DUOT",
-  "stand": "2026-12-07",
-  "hook": "Bekannt für Güterzug-Scanner, verdient heute vor allem mit *Gasturbinen*.",
-  "satz": "Duos Technologies baut Kamera-Prüfstationen für Güterwagen, kleine Rechenzentren und verwaltet eine Flotte mobiler Gasturbinen für einen Partner.",
-  "karte": "Bahntechnik, Rechenzentren, Strom",
+  "stand": "2026-12-09",
+  "datenstand": "2026-09-30",
+  "hook": "Gab die Güterzug-Scanner ab und setzt auf *Rechenzentren*.",
+  "satz": "Duos Technologies baut und betreibt über Duos Edge AI kleine Rechenzentren. Die Bahn-Prüfsparte und eine GPU-Tochter hat die Firma 2026 abgegeben.",
+  "karte": "Rechenzentren und Technikdienste",
   "bausteine": [
-    { "icon": "eye", "name": "Bahn-Scanner" },
+    { "icon": "chip", "name": "Technik" },
     { "icon": "cloud", "name": "Rechenzentren" },
-    { "icon": "bolt", "name": "Strom" }
+    { "icon": "gear", "name": "Beratung" }
   ],
   "geldquellen": {
     "gj": 2025,
     "items": [
       { "name": "Turbinen-Verwaltung", "icon": "bolt", "anteil": 83, "text": "Betrieb und Vermarktung mobiler Gasturbinen für New APR Energy, ein nahestehendes Unternehmen. 22,4 Mio. $." },
-      { "name": "Service und Beratung", "icon": "gear", "anteil": 14, "text": "Wartung, Software und Daten für bestehende Bahn-Prüfanlagen. 3,9 Mio. $." },
+      { "name": "Service und Beratung", "icon": "gear", "anteil": 14, "text": "Wartung, Software und Daten für die Bahn-Prüfanlagen, die 2026 verkauft wurden. 3,9 Mio. $." },
       { "name": "Technik und Sonstiges", "icon": "chip", "anteil": 3, "text": "Bahn-Prüfanlagen, Technikbeschaffung für Rechenzentren und erste Hosting-Erlöse. 0,8 Mio. $." }
     ]
   },
@@ -25,23 +26,27 @@
     "text": "69 % von 27,0 Mio. $ kamen von einem nahestehenden Kunden, ein zweiter brachte 13 %."
   },
   "staerken": [
-    { "icon": "up", "titel": "Umsatz fast vervierfacht", "kurz": "Von 7,3 auf 27,0 Mio. $.", "text": "2025 stieg der Umsatz um 271 %, vor allem durch den Verwaltungsvertrag für die Gasturbinen-Flotte von New APR Energy." },
-    { "icon": "eye", "titel": "Eigene KI-Bildtechnik", "kurz": "Prüft Güterzüge bei voller Fahrt.", "text": "Das Railcar Inspection Portal fotografiert vorbeifahrende Waggons und erkennt Schäden mit maschinellem Sehen und künstlicher Intelligenz." },
+    { "icon": "up", "titel": "Umsatz verdoppelt", "kurz": "Quartal: von 5,2 auf 10,5 Mio. $.", "text": "Im Quartal bis 30. September 2026 stieg der Umsatz um 103 % auf 10,50 Mio. $. Unterm Strich stand ein Gewinn von 0,9 Mio. $ nach einem Verlust von 1,0 Mio. $." },
+    { "icon": "bolt", "titel": "Großer Vertrag in Aussicht", "kurz": "20 MW über zehn Jahre.", "text": "Laut Duos gibt es einen Zehnjahresvertrag über 20 MW mit einem Cloud-Anbieter, Wert über 400 Mio. $. Die Umsetzung soll im zweiten Quartal 2027 beginnen." },
     { "icon": "cloud", "titel": "Kleine Rechenzentren", "kurz": "Rechenleistung nah am Nutzer.", "text": "Duos Edge AI baut modulare Rechenzentren für kleinere Städte, Schulen und Kliniken, die schnell aufgestellt werden können. Viele stehen bisher in Texas." }
   ],
   "risiken": [
-    { "icon": "users", "titel": "Ein Großkunde dominiert", "kurz": "69 % vom Umsatz an einem Kunden.", "text": "82 % des Umsatzes 2025 kamen von zwei nahestehenden Kunden. Endet der Verwaltungsvertrag, fehlt der größte Teil des Umsatzes." },
-    { "icon": "down", "titel": "Weiter Verluste", "kurz": "9,8 Mio. $ Nettoverlust 2025.", "text": "Trotz 27,0 Mio. $ Umsatz lag der Nettoverlust 2025 bei rund 9,8 Mio. $. Der Ausbau der Rechenzentren kostet viel Geld." },
-    { "icon": "clock", "titel": "Verzögerte Bahnprojekte", "kurz": "Zwei Prüfanlagen warten.", "text": "Zwei fast fertige Hochgeschwindigkeits-Prüfstationen konnten 2025 nicht aufgebaut werden, weil der Kunde den Standort noch nicht vorbereitet hatte." }
+    { "icon": "users", "titel": "Kundenabhängigkeit", "kurz": "2025: 69 % vom Umsatz an einem Kunden.", "text": "82 % des Umsatzes 2025 kamen von zwei nahestehenden Kunden. Im dritten Quartal 2026 waren es mit Dienstleistungen an nahestehende Firmen nur noch 0,07 Mio. $ (Vorjahr 5,2 Mio. $)." },
+    { "icon": "down", "titel": "Weiter Verluste", "kurz": "Fortgeführtes Geschäft: 9,2 Mio. $ Verlust.", "text": "Im dritten Quartal 2026 lag das Ergebnis der fortgeführten Geschäfte bei minus 9,2 Mio. $. Der Gewinn von 0,9 Mio. $ stammt aus den abgegebenen Bereichen." },
+    { "icon": "users", "titel": "Umbau mit Nähe zur Firma", "kurz": "Neue Führung, Bahn-Tochter verkauft.", "text": "Seit April 2026 führt F. Douglas Recker die Firma, Finanzchef ist seit 24. August Christopher DeAlmeida. Käufer der Bahn-Tochter war unter anderem der damalige Interim-Finanzchef." }
   ],
   "quiz": {
-    "frage": "Was verwaltet Duos Energy für New APR Energy?",
-    "optionen": ["Windräder", "Mobile Gasturbinen", "Solarparks"],
-    "richtig": 1,
-    "text": "Eine Flotte mobiler Gasturbinen. Der Vertrag brachte 2025 rund 18,7 Mio. $, dazu 3,6 Mio. $ aus einer Beteiligung."
+    "frage": "Unter welcher Marke baut Duos heute Rechenzentren?",
+    "optionen": ["Duos Edge AI", "Duos Rail", "Duos Wind"],
+    "richtig": 0,
+    "text": "Über Duos Edge AI bietet die Firma Rechenzentrums-Infrastruktur an. Die Bahn-Tochter wurde 2026 abgegeben."
   },
   "belege": [
     { "titel": "Duos Technologies Group: Jahresbericht 2025 (Form 10-K)", "url": "https://www.sec.gov/Archives/edgar/data/1396536/000107997326000405/duos_10k-123125.htm", "abgerufen": "2026-12-07" },
-    { "titel": "Duos Technologies Group: Ergebnisse Gesamtjahr 2025 (Pressemitteilung, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1396536/000155335026000039/ex99x1.htm", "abgerufen": "2026-12-07" }
+    { "titel": "Duos Technologies Group: Ergebnisse Gesamtjahr 2025 (Pressemitteilung, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1396536/000155335026000039/ex99x1.htm", "abgerufen": "2026-12-07" },
+    { "titel": "Duos Technologies Group: Ergebnisse drittes Quartal 2026 (SEC, Form 8-K, Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/1396536/000107997326001549/ex99x1.htm", "abgerufen": "2026-12-09"},
+    { "titel": "Duos Technologies Group: Quartalsbericht drittes Quartal 2026 (Form 10-Q)", "url": "https://www.sec.gov/Archives/edgar/data/1396536/000107997326001535/duos_10q-093026.htm", "abgerufen": "2026-12-09"},
+    { "titel": "Duos Technologies Group: Verkauf der Bahn-Tochter (SEC, Form 8-K)", "url": "https://www.sec.gov/Archives/edgar/data/1396536/000107997326001029/duot_8k.htm", "abgerufen": "2026-12-09"},
+    { "titel": "Duos Technologies Group: Ernennung Finanzchef (SEC, Form 8-K)", "url": "https://www.sec.gov/Archives/edgar/data/1396536/000107997326001181/duot_8k.htm", "abgerufen": "2026-12-09"}
   ]
 }

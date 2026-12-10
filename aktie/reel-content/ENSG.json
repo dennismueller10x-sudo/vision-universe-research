@@ -1,14 +1,24 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "ENSG",
-  "stand": "2026-12-06",
+  "stand": "2026-12-09",
+  "datenstand": "2026-09-30",
   "hook": "Ein Pflegeheimbetreiber mit eigener *Immobilienfirma* im Konzern.",
-  "satz": "Ein US-Betreiber von Pflegeheimen und Seniorenwohnungen mit 373 Häusern in 17 Bundesstaaten, der viele Gebäude selbst besitzt.",
+  "satz": "Ein US-Betreiber von Pflegeheimen und Seniorenwohnungen mit 418 Betrieben in 18 Bundesstaaten, der viele Gebäude selbst besitzt.",
   "karte": "Pflegeheime mit eigenen Gebäuden",
   "bausteine": [
-    { "icon": "health", "name": "Pflegeheime" },
-    { "icon": "home", "name": "Seniorenwohnen" },
-    { "icon": "building", "name": "Immobilien" }
+    {
+      "icon": "health",
+      "name": "Pflegeheime"
+    },
+    {
+      "icon": "home",
+      "name": "Seniorenwohnen"
+    },
+    {
+      "icon": "building",
+      "name": "Immobilien"
+    }
   ],
   "schaetzfrage": {
     "frage": "Wie viel Prozent des Umsatzes zahlten 2025 staatliche Kostenträger wie Medicaid und Medicare?",
@@ -17,23 +27,75 @@
     "text": "69,5 % des Umsatzes kamen 2025 von staatlichen Kostenträgern mit festen Vergütungssätzen, allein Medicaid stand für 45,8 %."
   },
   "staerken": [
-    { "icon": "pin", "titel": "Viele Standorte", "kurz": "373 Häuser in 17 Bundesstaaten.", "text": "Ende 2025 gehörten 357 Pflegeheime mit 37.911 Betten und 47 Seniorenwohnanlagen zum Konzern. Das verteilt das Geschäft auf viele Orte." },
-    { "icon": "building", "titel": "Eigene Gebäude", "kurz": "158 Immobilien im Besitz.", "text": "152 der 158 eigenen Immobilien liegen in der Tochter Standard Bearer, die Gebäude an Pflegebetriebe vermietet. Das macht weniger abhängig von fremden Vermietern." },
-    { "icon": "health", "titel": "Klarer Schwerpunkt", "kurz": "Rund 96 % aus der Pflege.", "text": "Pflegeheime brachten 2025 rund 95,6 % des Umsatzes. Ensign konzentriert sich damit auf ein Geschäft, das es seit Jahren betreibt." }
+    {
+      "icon": "pin",
+      "titel": "Viele Standorte",
+      "kurz": "418 Betriebe in 18 Bundesstaaten.",
+      "text": "Im Oktober 2026 meldete Ensign 418 Betriebe, 34 davon mit Seniorenwohnen. Ende 2025 waren es 357 Pflegeheime und 47 Seniorenwohnanlagen."
+    },
+    {
+      "icon": "building",
+      "titel": "Eigene Gebäude",
+      "kurz": "189 Immobilien im Besitz.",
+      "text": "183 der 189 eigenen Immobilien liegen in der Tochter Standard Bearer (Stand Oktober 2026), die Gebäude an Pflegebetriebe vermietet. Das senkt die Abhängigkeit von Vermietern."
+    },
+    {
+      "icon": "up",
+      "titel": "Wachstum 2026",
+      "kurz": "Quartalsumsatz plus 14,5 %.",
+      "text": "Im dritten Quartal 2026 stieg der Umsatz um 14,5 % auf 1,48 Mrd. $, der Gewinn um 24,4 % auf 104,3 Mio. $. Dazu trugen auch Zukäufe bei."
+    }
   ],
   "risiken": [
-    { "icon": "bank", "titel": "Abhängig vom Staat", "kurz": "69,5 % von staatlichen Kassen.", "text": "Medicaid und Medicare zahlen feste Sätze. Kürzt der Staat die Vergütung oder ändert die Regeln, trifft das den Großteil des Umsatzes." },
-    { "icon": "pin", "titel": "Drei große Bundesstaaten", "kurz": "Arizona, Kalifornien, Texas.", "text": "Die Töchter in Arizona, Kalifornien und Texas bringen laut Jahresbericht den größten Teil des Umsatzes. Regeln in diesen Staaten wiegen schwer." },
-    { "icon": "scale", "titel": "Strenge Aufsicht", "kurz": "Viele Regeln für Pflegeheime.", "text": "Pflegeheime unterliegen Kontrollen, Lizenzen und Abrechnungsregeln. Verstöße können zu Rückforderungen, Strafen oder Aufnahmestopps führen." }
+    {
+      "icon": "bank",
+      "titel": "Abhängig vom Staat",
+      "kurz": "68,5 % von staatlichen Kassen.",
+      "text": "Im dritten Quartal 2026 kamen 68,5 % der Erlöse aus Medicaid und Medicare mit festen Sätzen. Kürzt der Staat die Vergütung, trifft das den Großteil des Umsatzes."
+    },
+    {
+      "icon": "pin",
+      "titel": "Großer Zukauf in Texas",
+      "kurz": "38 Pflegeheime für 1,06 Mrd. $.",
+      "text": "Im Dezember 2026 vereinbarte Ensign den Kauf von 38 Pflegeheimen von Cantex in Texas, Abschluss geplant um den 1. März 2027. Die Häuser waren zu 78,7 % belegt."
+    },
+    {
+      "icon": "scale",
+      "titel": "Strenge Aufsicht",
+      "kurz": "Viele Regeln für Pflegeheime.",
+      "text": "Pflegeheime unterliegen Kontrollen, Lizenzen und Abrechnungsregeln. Verstöße können zu Rückforderungen, Strafen oder Aufnahmestopps führen."
+    }
   ],
   "quiz": {
     "frage": "Wie heißt die Immobilientochter von Ensign?",
-    "optionen": ["Standard Bearer", "Ensign Homes", "Care Realty"],
+    "optionen": [
+      "Standard Bearer",
+      "Ensign Homes",
+      "Care Realty"
+    ],
     "richtig": 0,
-    "text": "Standard Bearer hält 152 Immobilien und vermietet sie an Pflegebetriebe."
+    "text": "Standard Bearer hielt im Oktober 2026 183 Immobilien und vermietet sie an Pflegebetriebe."
   },
   "belege": [
-    { "titel": "Ensign Group: Jahresbericht 2025 (Form 10-K)", "url": "https://www.sec.gov/Archives/edgar/data/1125376/000112537626000007/ensg-20251231.htm", "abgerufen": "2026-12-06" },
-    { "titel": "Ensign Group: Einreichung des Jahresberichts 2025 bei der SEC (Übersicht)", "url": "https://www.sec.gov/Archives/edgar/data/1125376/000112537626000007/0001125376-26-000007-index.htm", "abgerufen": "2026-12-06" }
+    {
+      "titel": "Ensign Group: Jahresbericht 2025 (Form 10-K)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1125376/000112537626000007/ensg-20251231.htm",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "Ensign Group: Ergebnisse drittes Quartal 2026 (Pressemitteilung, GlobeNewswire)",
+      "url": "https://finviz.com/news/409292/the-ensign-group-reports-third-quarter-2026-results-raises-2026-annual-earnings-guidance",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Ensign Group: Vereinbarung zum Kauf von 38 Pflegeheimen von Cantex (Form 8-K, Anlage 99.1)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1125376/000112537626000050/pressrelease-cantex.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "SEC: Ensign Group, Zahlen aus dem 10-Q zum 30.09.2026 (XBRL Company Facts)",
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001125376.json",
+      "abgerufen": "2026-12-09"
+    }
   ]
 }

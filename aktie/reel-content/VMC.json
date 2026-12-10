@@ -1,22 +1,49 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "VMC",
-  "stand": "2026-12-06",
+  "stand": "2026-12-09",
   "hook": "Ein Milliardengeschäft aus *Schotter*, Sand und Kies.",
-  "satz": "Ein US-Baustoffkonzern, der in Steinbrüchen Schotter, Sand und Kies abbaut und daraus auch Asphalt und Beton herstellt.",
+  "satz": "Ein US-Baustoffkonzern, der in Steinbrüchen Schotter, Sand und Kies abbaut und daraus Asphalt und Beton herstellt. Chef ist seit Januar 2026 Ronnie Pruitt.",
   "karte": "Schotter, Sand und Kies",
   "bausteine": [
-    { "icon": "truck", "name": "Schotter" },
-    { "icon": "car", "name": "Asphalt" },
-    { "icon": "building", "name": "Beton" }
+    {
+      "icon": "truck",
+      "name": "Schotter"
+    },
+    {
+      "icon": "car",
+      "name": "Asphalt"
+    },
+    {
+      "icon": "building",
+      "name": "Beton"
+    }
   ],
   "segmente": {
     "gj": 2025,
     "einheit": "Mio. $",
     "items": [
-      { "name": "Zuschlagstoffe", "icon": "truck", "umsatz": 5800.1, "gewinn": 1964.8, "text": "Schotter, Sand und Kies. 5.800 Mio. $ Umsatz nach Abzug interner Lieferungen, 1.965 Mio. $ Bruttogewinn." },
-      { "name": "Asphalt", "icon": "car", "umsatz": 1294.4, "gewinn": 173.9, "text": "Asphalt für Straßen und Parkplätze. 1.294 Mio. $ Umsatz, 174 Mio. $ Bruttogewinn." },
-      { "name": "Beton", "icon": "building", "umsatz": 846.6, "gewinn": 35.9, "text": "Transportbeton für Baustellen. 847 Mio. $ Umsatz, 36 Mio. $ Bruttogewinn." }
+      {
+        "name": "Zuschlagstoffe",
+        "icon": "truck",
+        "umsatz": 5800.1,
+        "gewinn": 1964.8,
+        "text": "Schotter, Sand und Kies. 5.800 Mio. $ Umsatz nach Abzug interner Lieferungen, 1.965 Mio. $ Bruttogewinn."
+      },
+      {
+        "name": "Asphalt",
+        "icon": "car",
+        "umsatz": 1294.4,
+        "gewinn": 173.9,
+        "text": "Asphalt für Straßen und Parkplätze. 1.294 Mio. $ Umsatz, 174 Mio. $ Bruttogewinn."
+      },
+      {
+        "name": "Beton",
+        "icon": "building",
+        "umsatz": 846.6,
+        "gewinn": 35.9,
+        "text": "Transportbeton für Baustellen. 847 Mio. $ Umsatz, 36 Mio. $ Bruttogewinn."
+      }
     ]
   },
   "schaetzfrage": {
@@ -26,23 +53,76 @@
     "text": "1.965 von 2.175 Mio. $ Bruttogewinn kamen 2025 aus den Zuschlagstoffen, also rund 90 %."
   },
   "staerken": [
-    { "icon": "pin", "titel": "Steinbruch in der Nähe zählt", "kurz": "Schotter fährt man nicht weit.", "text": "Schotter ist schwer und billig, der Transport ist teuer. Wer den Steinbruch nahe an der Baustelle hat, ist vor Ort schwer zu verdrängen." },
-    { "icon": "up", "titel": "Mehr Gewinn je Tonne", "kurz": "11,33 $ je Tonne im Jahr 2025.", "text": "Vulcan lieferte 2025 rund 226,8 Mio. Tonnen aus. Der Bruttogewinn vor Abschreibungen je Tonne lag bei 11,33 $." },
-    { "icon": "lock", "titel": "Neue Steinbrüche sind selten", "kurz": "Genehmigungen dauern lange.", "text": "Ein neuer Steinbruch braucht Fläche und Genehmigungen, oft gegen Widerstand der Anwohner. Bestehende Standorte sind deshalb wertvoll." }
+    {
+      "icon": "pin",
+      "titel": "Steinbruch in der Nähe zählt",
+      "kurz": "Schotter fährt man nicht weit.",
+      "text": "Schotter ist schwer und billig, der Transport ist teuer. Wer den Steinbruch nahe an der Baustelle hat, ist vor Ort schwer zu verdrängen."
+    },
+    {
+      "icon": "up",
+      "titel": "Mehr Gewinn je Tonne",
+      "kurz": "11,68 $ je Tonne in neun Monaten 2026.",
+      "text": "Der Bruttogewinn vor Abschreibungen je Tonne Zuschlagstoffe lag in den ersten neun Monaten 2026 bei 11,68 $, nach 11,52 $ ein Jahr zuvor. 2025 waren es 11,33 $."
+    },
+    {
+      "icon": "lock",
+      "titel": "Neue Steinbrüche sind selten",
+      "kurz": "Genehmigungen dauern lange.",
+      "text": "Ein neuer Steinbruch braucht Fläche und Genehmigungen, oft gegen Widerstand der Anwohner. Im dritten Quartal 2026 kaufte Vulcan zwei Betriebe in Tennessee und Ohio zu."
+    }
   ],
   "risiken": [
-    { "icon": "home", "titel": "Abhängig von der Bautätigkeit", "kurz": "Ohne Baustellen kein Absatz.", "text": "Schotter, Asphalt und Beton werden nur gebraucht, wenn gebaut wird. Hohe Zinsen bremsen vor allem den Wohnungsbau." },
-    { "icon": "bank", "titel": "Öffentliche Haushalte", "kurz": "Straßenbau hängt am Staat.", "text": "Ein großer Teil der Nachfrage kommt aus Straßen und anderer Infrastruktur. Kürzen Bund und Bundesstaaten die Mittel, sinkt der Absatz." },
-    { "icon": "drop", "titel": "Wetter und Energiepreise", "kurz": "Regen stoppt Baustellen.", "text": "Lange Regenphasen und Stürme verzögern Bauarbeiten. Diesel und Bitumen sind wichtige Kosten, deren Preise stark schwanken." }
+    {
+      "icon": "down",
+      "titel": "Abhängig von der Bautätigkeit",
+      "kurz": "Umsatz im 3. Quartal 2026 minus 5 %.",
+      "text": "Im dritten Quartal 2026 sank der Umsatz auf 2.185 Mio. $ nach 2.292 Mio. $, der Absatz an Zuschlagstoffen um 3 %. Schotter, Asphalt und Beton werden nur gebraucht, wenn gebaut wird."
+    },
+    {
+      "icon": "bank",
+      "titel": "Öffentliche Haushalte",
+      "kurz": "Straßenbau hängt am Staat.",
+      "text": "Ein großer Teil der Nachfrage kommt aus Straßen und anderer Infrastruktur. Kürzen Bund und Bundesstaaten die Mittel, sinkt der Absatz."
+    },
+    {
+      "icon": "drop",
+      "titel": "Wetter und Energiepreise",
+      "kurz": "Energie wurde 2026 teurer.",
+      "text": "Lange Regenphasen verzögern Bauarbeiten. Diesel und Bitumen sind wichtige Kosten; laut Mitteilung zum dritten Quartal 2026 hielt die erhöhte Energieteuerung bis ins vierte Quartal an."
+    }
   ],
   "quiz": {
     "frage": "Was ist das Kerngeschäft von Vulcan Materials?",
-    "optionen": ["Schotter, Sand, Kies", "Stahlträger", "Fertighäuser"],
+    "optionen": [
+      "Schotter, Sand, Kies",
+      "Stahlträger",
+      "Fertighäuser"
+    ],
     "richtig": 0,
-    "text": "Zuschlagstoffe wie Schotter, Sand und Kies bringen den größten Teil von Umsatz und Gewinn."
+    "text": "Zuschlagstoffe bringen den größten Teil von Umsatz und Gewinn. Das Betongeschäft in Kalifornien verkaufte Vulcan 2026."
   },
   "belege": [
-    { "titel": "Vulcan Reports Fourth Quarter and Full Year 2025 Results (Pressemitteilung)", "url": "https://finviz.com/news/312352/vulcan-reports-fourth-quarter-and-full-year-2025-results", "abgerufen": "2026-12-06" },
-    { "titel": "Vulcan Materials: Mitteilung zum vierten Quartal 2025 (PDF)", "url": "https://assets.contentstack.io/v3/assets/bltfd7cf707acd5b8e3/blt8f68d41546807653/6993a82673e3df0008d2cb17/VMC_4Q_2025_Earnings_Release.pdf", "abgerufen": "2026-12-06" }
-  ]
+    {
+      "titel": "Vulcan Materials: Jahresbericht 2025 (Form 10-K)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1396009/000162828026009546/vmc-20251231.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Vulcan Materials: Mitteilung zum vierten Quartal 2025 (PDF)",
+      "url": "https://assets.contentstack.io/v3/assets/bltfd7cf707acd5b8e3/blt8f68d41546807653/6993a82673e3df0008d2cb17/VMC_4Q_2025_Earnings_Release.pdf",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Vulcan Materials: Ergebnisse drittes Quartal 2026 (Form 8-K, Exhibit 99.1)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1396009/000114036126041095/ef20084525_ex99-1.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Vulcan Materials: Quartalsbericht zum 30.09.2026 (Form 10-Q)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1396009/000162828026068102/vmc-20260930.htm",
+      "abgerufen": "2026-12-09"
+    }
+  ],
+  "datenstand": "2026-09-30"
 }

@@ -1,21 +1,42 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "HTZ",
-  "stand": "2026-12-06",
+  "stand": "2026-12-09",
   "hook": "Bei diesem Autovermieter entscheidet oft der *Gebrauchtwagenpreis* über den Gewinn.",
   "satz": "Hertz vermietet mit den Marken Hertz, Dollar und Thrifty Autos an Flughäfen und in Städten weltweit und gibt die Wagen nach rund anderthalb Jahren wieder ab.",
   "karte": "Autovermieter mit drei Marken",
   "bausteine": [
-    { "icon": "car", "name": "Mietwagen" },
-    { "icon": "plane", "name": "Flughäfen" },
-    { "icon": "loop", "name": "Autoverkauf" }
+    {
+      "icon": "car",
+      "name": "Mietwagen"
+    },
+    {
+      "icon": "plane",
+      "name": "Flughäfen"
+    },
+    {
+      "icon": "loop",
+      "name": "Autoverkauf"
+    }
   ],
   "segmente": {
     "gj": 2025,
     "einheit": "Mio. $",
     "items": [
-      { "name": "Amerika", "icon": "car", "umsatz": 6759, "gewinn": -172, "text": "USA, Kanada, Lateinamerika und Karibik. 6.759 Mio. $ Umsatz, bereinigtes EBITDA −172 Mio. $." },
-      { "name": "International", "icon": "globe", "umsatz": 1745, "gewinn": 124, "text": "Vor allem Europa und Australien. 1.745 Mio. $ Umsatz, bereinigtes EBITDA 124 Mio. $." }
+      {
+        "name": "Amerika",
+        "icon": "car",
+        "umsatz": 6759,
+        "gewinn": -172,
+        "text": "USA, Kanada, Lateinamerika und Karibik. 6.759 Mio. $ Umsatz, bereinigtes EBITDA −172 Mio. $."
+      },
+      {
+        "name": "International",
+        "icon": "globe",
+        "umsatz": 1745,
+        "gewinn": 124,
+        "text": "Vor allem Europa und Australien. 1.745 Mio. $ Umsatz, bereinigtes EBITDA 124 Mio. $."
+      }
     ]
   },
   "schaetzfrage": {
@@ -25,23 +46,81 @@
     "text": "68 % des Umsatzes der Sparte Amerika kamen 2025 von Flughäfen, 2024 waren es 69 %."
   },
   "staerken": [
-    { "icon": "pin", "titel": "Dichtes Stationsnetz", "kurz": "Rund 3.500 Flughafen-Stationen.", "text": "Ende 2025 hatte Hertz etwa 2.000 Flughafen-Stationen in Amerika und 1.500 international, dazu tausende Stationen in Städten." },
-    { "icon": "store", "titel": "Drei Marken, drei Preislagen", "kurz": "Hertz, Dollar und Thrifty.", "text": "Die Marken teilen sich eine Flotte und Werkstätten, sprechen aber Kunden mit unterschiedlichem Budget an." },
-    { "icon": "up", "titel": "Ausland mit Gewinn", "kurz": "International wuchs 2025 um 6 %.", "text": "Die Sparte International steigerte den Umsatz 2025 auf 1.745 Mio. $ und erzielte ein positives bereinigtes EBITDA von 124 Mio. $." }
+    {
+      "icon": "pin",
+      "titel": "Dichtes Stationsnetz",
+      "kurz": "Rund 3.500 Flughafen-Stationen.",
+      "text": "Ende 2025 hatte Hertz etwa 2.000 Flughafen-Stationen in Amerika und 1.500 international, dazu tausende Stationen in Städten."
+    },
+    {
+      "icon": "store",
+      "titel": "Drei Marken, drei Preislagen",
+      "kurz": "Hertz, Dollar und Thrifty.",
+      "text": "Die Marken teilen sich eine Flotte und Werkstätten, sprechen aber Kunden mit unterschiedlichem Budget an."
+    },
+    {
+      "icon": "up",
+      "titel": "Ausland mit Gewinn",
+      "kurz": "International wuchs 2025 um 6 %.",
+      "text": "Die Sparte International steigerte den Umsatz 2025 auf 1.745 Mio. $ und erzielte ein positives bereinigtes EBITDA von 124 Mio. $."
+    }
   ],
   "risiken": [
-    { "icon": "car", "titel": "Wiederverkaufswerte", "kurz": "Gebrauchtwagenpreise bestimmen Kosten.", "text": "Fallen die Preise für gebrauchte Autos, verliert die eigene Flotte an Wert. Hertz nennt dieses Restwertrisiko ausdrücklich im Jahresbericht." },
-    { "icon": "bank", "titel": "Hohe Schulden", "kurz": "463 Mio. $ Zinsen nur auf Firmenkredite.", "text": "2025 zahlte Hertz 463 Mio. $ Zinsen auf Unternehmensschulden und 541 Mio. $ auf Fahrzeugkredite. Der Jahresverlust lag bei 747 Mio. $." },
-    { "icon": "down", "titel": "Schwaches Amerika-Geschäft", "kurz": "Umsatz minus 9 % im Jahr 2025.", "text": "In Amerika sanken Preise und Mietvolumen. Der Spartenumsatz fiel von 7.398 auf 6.759 Mio. $, das bereinigte EBITDA blieb negativ." }
+    {
+      "icon": "car",
+      "titel": "Wiederverkaufswerte",
+      "kurz": "Gebrauchtwagenpreise bestimmen Kosten.",
+      "text": "Fallen die Preise für gebrauchte Autos, verliert die eigene Flotte an Wert. Hertz nennt dieses Restwertrisiko ausdrücklich im Jahresbericht."
+    },
+    {
+      "icon": "bank",
+      "titel": "Hohe Schulden",
+      "kurz": "251 Mio. $ Zinsen im 3. Quartal 2026.",
+      "text": "Im dritten Quartal 2026 zahlte Hertz 251 Mio. $ Nettozinsen. Im Juni 2026 kamen Umtauschanleihen über 350 Mio. $ mit 6,75 % Zins und Fälligkeit 2030 hinzu."
+    },
+    {
+      "icon": "down",
+      "titel": "Weiter im Minus",
+      "kurz": "153 Mio. $ Verlust in neun Monaten.",
+      "text": "Im dritten Quartal 2026 verdiente Hertz 116 Mio. $. In den neun Monaten bis 30.09.2026 blieb ein Nettoverlust von 153 Mio. $, nach 553 Mio. $ ein Jahr zuvor."
+    }
   ],
   "quiz": {
     "frage": "Welche Mietwagenmarke gehört NICHT zu Hertz?",
-    "optionen": ["Dollar", "Thrifty", "Sixt"],
+    "optionen": [
+      "Dollar",
+      "Thrifty",
+      "Sixt"
+    ],
     "richtig": 2,
     "text": "Hertz betreibt die Marken Hertz, Dollar und Thrifty. Sixt ist ein eigenständiger Wettbewerber aus Deutschland."
   },
   "belege": [
-    { "titel": "Hertz Global Holdings: Jahresbericht Form 10-K für 2025 (SEC, Sparten und Kennzahlen)", "url": "https://www.sec.gov/Archives/edgar/data/1657853/000165785326000008/htz-20251231.htm", "abgerufen": "2026-12-06" },
-    { "titel": "Hertz: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung)", "url": "https://newsroom.hertz.com/press-releases/press-release-details/hertz-transformation-drives-structural-revenue-gains-and-builds-sustainable-momentum/", "abgerufen": "2026-12-06" }
-  ]
+    {
+      "titel": "Hertz: Ergebnisse drittes Quartal 2026 (Pressemitteilung, 05.11.2026)",
+      "url": "https://finviz.com/news/416966/hertz-announces-q3-2026-results-strongest-quarterly-revenue-and-ebitda-performance-in-three-years",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Hertz Global Holdings: Quartalsbericht Form 10-Q bis 30.09.2026 (SEC-Einreichung)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1657853/000165785326000086/",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Hertz: Preis der Umtauschanleihe über 350 Mio. $ mit Fälligkeit 2030 (Mitteilung, Juni 2026)",
+      "url": "https://lasvegassun.com/news/2026/jun/24/hertz-announces-pricing-of-upsized-350-million-of-/",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Hertz Global Holdings: Jahresbericht Form 10-K für 2025 (SEC, Sparten und Kennzahlen)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1657853/000165785326000008/htz-20251231.htm",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "Hertz: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung)",
+      "url": "https://newsroom.hertz.com/press-releases/press-release-details/hertz-transformation-drives-structural-revenue-gains-and-builds-sustainable-momentum/",
+      "abgerufen": "2026-12-06"
+    }
+  ],
+  "datenstand": "2026-09-30"
 }

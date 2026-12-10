@@ -1,7 +1,8 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "DGXX",
-  "stand": "2026-12-06",
+  "stand": "2026-12-09",
+  "datenstand": "2026-09-30",
   "hook": "Ein Bitcoin-Schürfer mit eigenem *Gaskraftwerk*, der jetzt Rechenzentren vermietet.",
   "satz": "Digi Power X betreibt Rechenzentren in New York und Alabama, vermietet Platz und Strom für Server, schürft Kryptowährungen und verkauft Energie.",
   "karte": "Strom, Server und Bitcoin",
@@ -15,8 +16,8 @@
     "einheit": "Mio. $",
     "items": [
       { "name": "Colocation", "icon": "building", "umsatz": 17.5, "gewinn": -6.6, "text": "Kunden stellen eigene Server in die Hallen und zahlen für Platz und Strom. 17,5 Mio. $ Umsatz, 6,6 Mio. $ Verlust." },
-      { "name": "Energie", "icon": "bolt", "umsatz": 13.2, "gewinn": -14.2, "text": "Verkauf von Strom und Energie, etwa aus dem eigenen Gaskraftwerk. 13,2 Mio. $ Umsatz, 14,2 Mio. $ Verlust." },
-      { "name": "Krypto-Mining", "icon": "coin", "umsatz": 3.5, "gewinn": -7.5, "text": "Eigene Rechner schürfen Kryptowährungen. 3,5 Mio. $ Umsatz, 7,5 Mio. $ Verlust." }
+      { "name": "Energie", "icon": "bolt", "umsatz": 13.2, "gewinn": -14.2, "text": "Verkauf von Strom und Energie, etwa aus dem eigenen Gaskraftwerk. 13,2 Mio. $ Umsatz." },
+      { "name": "Krypto-Mining", "icon": "coin", "umsatz": 3.5, "gewinn": -7.5, "text": "Eigene Rechner schürfen Kryptowährungen. 3,5 Mio. $ Umsatz." }
     ]
   },
   "schaetzfrage": {
@@ -28,10 +29,10 @@
   "staerken": [
     { "icon": "bolt", "titel": "Eigene Stromquelle", "kurz": "60-MW-Gaskraftwerk.", "text": "In North Tonawanda (New York) besitzt die Firma ein Gaskraftwerk mit 60 MW, das bei Spitzenbedarf Strom ins Netz liefert." },
     { "icon": "building", "titel": "Rechenzentren in Betrieb", "kurz": "Colocation ist größte Sparte.", "text": "Die Vermietung von Platz und Strom für fremde Server brachte 2025 mit 17,5 Mio. $ gut die Hälfte des Umsatzes." },
-    { "icon": "chip", "titel": "KI-Ausbau geplant", "kurz": "Tier-III-Rechenzentrum für KI.", "text": "Die Firma plant ein Rechenzentrum der Klasse Tier III für KI-Rechner und hat für ihre Modulbauweise ARMS 200 ein Patent angemeldet." }
+    { "icon": "chip", "titel": "KI-Geschäft wächst", "kurz": "5,66 Mio. $ KI-Umsatz im 3. Quartal.", "text": "Im dritten Quartal 2026 brachte das KI-Geschäft 5,66 Mio. $ Umsatz. Mit Cerebras besteht ein zehnjähriger Colocation-Vertrag mit fester Abnahme." }
   ],
   "risiken": [
-    { "icon": "down", "titel": "Verluste in allen Sparten", "kurz": "28,4 Mio. $ Nettoverlust 2025.", "text": "Alle drei Sparten mit Umsatz schrieben 2025 Verluste, zusammen 28,4 Mio. $ bei 34,2 Mio. $ Umsatz." },
+    { "icon": "down", "titel": "Verluste in allen Sparten", "kurz": "28,4 Mio. $ Nettoverlust 2025.", "text": "2025 schrieben alle drei Sparten Verluste, zusammen 28,4 Mio. $ bei 34,2 Mio. $ Umsatz. Im dritten Quartal 2026 stand bei 12,2 Mio. $ Umsatz ein Gewinn von 1,0 Mio. $." },
     { "icon": "coin", "titel": "Bitcoin-Halbierung", "kurz": "Belohnung halbiert sich.", "text": "Die Belohnung fürs Schürfen halbiert sich etwa alle vier Jahre. Ohne steigende Kurse sinkt damit der Ertrag je Rechner." },
     { "icon": "users", "titel": "Wenige große Kunden", "kurz": "Rechenzentren an wenige vermietet.", "text": "Laut Jahresbericht hängen die Rechenzentren von bedeutenden Einzelkunden ab. Kündigt einer oder zahlt nicht, fehlt ein großer Teil der Einnahmen." }
   ],
@@ -43,6 +44,8 @@
   },
   "belege": [
     { "titel": "Digi Power X: Jahresbericht 2025 (Form 10-K, Sparten, Kraftwerk, Risiken)", "url": "https://www.sec.gov/Archives/edgar/data/1854368/000121390026037677/ea0283764-10k_digipower.htm", "abgerufen": "2026-12-06" },
-    { "titel": "Digi Power X: Jahresbericht 2025, Änderung (Form 10-K/A)", "url": "https://www.sec.gov/Archives/edgar/data/1854368/000121390026050340/ea0288276-10ka1_digipower.htm", "abgerufen": "2026-12-06" }
+    { "titel": "Digi Power X: Jahresbericht 2025, Änderung (Form 10-K/A)", "url": "https://www.sec.gov/Archives/edgar/data/1854368/000121390026050340/ea0288276-10ka1_digipower.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Digi Power X: Ergebnisse drittes Quartal 2026 (Pressemitteilung)", "url": "https://www.sec.gov/Archives/edgar/data/1854368/000121390026119211/ea031212101ex99-1.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Digi Power X: Quartalsbericht 30. September 2026 (Form 10-Q)", "url": "https://www.sec.gov/Archives/edgar/data/1854368/000121390026119394/ea0312132-10q_digipower.htm", "abgerufen": "2026-12-09" }
   ]
 }

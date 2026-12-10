@@ -1,21 +1,46 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "FICO",
-  "stand": "2026-12-06",
+  "stand": "2026-12-09",
+  "datenstand": "2026-09-30",
   "hook": "Eine *Zahl* entscheidet in den USA über fast jeden Kredit.",
   "satz": "Fair Isaac berechnet den FICO Score, mit dem US-Banken die Kreditwürdigkeit prüfen, und liefert Banken Software für Entscheidungen.",
   "karte": "Der Kredit-Score der USA",
   "bausteine": [
-    { "icon": "chart", "name": "Kredit-Score" },
-    { "icon": "code", "name": "Software" },
-    { "icon": "bank", "name": "Banken" }
+    {
+      "icon": "chart",
+      "name": "Kredit-Score"
+    },
+    {
+      "icon": "code",
+      "name": "Software"
+    },
+    {
+      "icon": "bank",
+      "name": "Banken"
+    }
   ],
   "geldquellen": {
     "gj": 2026,
     "items": [
-      { "name": "Scores", "icon": "chart", "anteil": 65, "text": "Gebühren für jeden abgerufenen FICO Score, etwa bei Hauskrediten und Kreditkarten. 1.652 Mio. $ Umsatz." },
-      { "name": "Software", "icon": "code", "anteil": 32, "text": "Programme, mit denen Banken Anträge prüfen und Betrug erkennen, als Lizenz oder aus der Cloud. 808 Mio. $." },
-      { "name": "Dienstleistungen", "icon": "users", "anteil": 3, "text": "Beratung und Einrichtung rund um die Software. 75 Mio. $ Umsatz." }
+      {
+        "name": "Scores",
+        "icon": "chart",
+        "anteil": 65,
+        "text": "Gebühren für jeden abgerufenen FICO Score, etwa bei Hauskrediten und Kreditkarten. 1.652 Mio. $ Umsatz."
+      },
+      {
+        "name": "Software",
+        "icon": "code",
+        "anteil": 32,
+        "text": "Programme, mit denen Banken Anträge prüfen und Betrug erkennen, als Lizenz oder aus der Cloud. 808 Mio. $."
+      },
+      {
+        "name": "Dienstleistungen",
+        "icon": "users",
+        "anteil": 3,
+        "text": "Beratung und Einrichtung rund um die Software. 75 Mio. $ Umsatz."
+      }
     ]
   },
   "schaetzfrage": {
@@ -25,24 +50,75 @@
     "text": "1.652 von 2.535 Mio. $ Umsatz kamen im Geschäftsjahr 2026 aus den Scores, also rund 65 %."
   },
   "staerken": [
-    { "icon": "star", "titel": "Der Standard im Kreditmarkt", "kurz": "Banken rechnen seit Jahrzehnten damit.", "text": "Der FICO Score ist in den USA tief in Kreditprüfung, Regeln und Verträge eingebaut. Ein Wechsel auf eine andere Kennzahl ist für Banken aufwendig." },
-    { "icon": "pct", "titel": "Sehr hohe Marge", "kurz": "Rund die Hälfte bleibt operativ.", "text": "Im Geschäftsjahr 2026 blieben von 2.535 Mio. $ Umsatz 1.266 Mio. $ als operativer Gewinn. Einen Score zu berechnen kostet wenig." },
-    { "icon": "dollar", "titel": "Viel freier Mittelzufluss", "kurz": "1,034 Mrd. $ im Geschäftsjahr 2026.", "text": "Der freie Mittelzufluss stieg im Geschäftsjahr 2026 um 40 % auf 1,034 Mrd. $. Das Geld floss vor allem in Aktienrückkäufe." }
+    {
+      "icon": "star",
+      "titel": "Der Standard im Kreditmarkt",
+      "kurz": "Banken rechnen seit Jahrzehnten damit.",
+      "text": "Der FICO Score ist in den USA tief in Kreditprüfung, Regeln und Verträge eingebaut. Ein Wechsel auf eine andere Kennzahl ist für Banken aufwendig."
+    },
+    {
+      "icon": "pct",
+      "titel": "Sehr hohe Marge",
+      "kurz": "Rund die Hälfte bleibt operativ.",
+      "text": "Im Geschäftsjahr 2026 blieben von 2.535 Mio. $ Umsatz 1.266 Mio. $ als operativer Gewinn. Einen Score zu berechnen kostet wenig."
+    },
+    {
+      "icon": "dollar",
+      "titel": "Viel freier Mittelzufluss",
+      "kurz": "1,034 Mrd. $ im Geschäftsjahr 2026.",
+      "text": "Der freie Mittelzufluss stieg im Geschäftsjahr 2026 um 40 % auf 1,034 Mrd. $. Das Geld floss vor allem in Aktienrückkäufe."
+    }
   ],
   "risiken": [
-    { "icon": "scale", "titel": "Kartellstreit um Preise", "kurz": "65 Mio. $ für einen Vergleich.", "text": "FICO hat im Geschäftsjahr 2026 65 Mio. $ für einen vorgeschlagenen Vergleich in einem Kartellverfahren rund um die Scores zurückgestellt." },
-    { "icon": "home", "titel": "Abhängig von Hauskrediten", "kurz": "Wenig Kredite, weniger Abrufe.", "text": "Ein großer Teil der Score-Erlöse hängt an Hauskrediten. Wegen neuer Preismodelle und schwacher Nachfrage gab das Management keinen Ausblick für 2027." },
-    { "icon": "bank", "titel": "Hohe Schulden", "kurz": "Rückkäufe auf Kredit.", "text": "FICO kaufte im Geschäftsjahr 2026 eigene Aktien für 3,03 Mrd. $ zurück. Die Nettoschulden lagen zuletzt beim 3,29-Fachen des operativen Ergebnisses (EBITDA)." }
+    {
+      "icon": "scale",
+      "titel": "Kartellstreit um Preise",
+      "kurz": "65 Mio. $ für einen Vergleich.",
+      "text": "FICO hat im Geschäftsjahr 2026 65 Mio. $ für einen vorgeschlagenen Vergleich in einem Kartellverfahren rund um die Scores zurückgestellt."
+    },
+    {
+      "icon": "home",
+      "titel": "Abhängig von Hauskrediten",
+      "kurz": "Wenig Kredite, weniger Abrufe.",
+      "text": "Ein großer Teil der Score-Erlöse hängt an Hauskrediten. Wegen neuer Preismodelle und schwacher Nachfrage gab das Management keinen Ausblick für 2027."
+    },
+    {
+      "icon": "bank",
+      "titel": "Hohe Schulden",
+      "kurz": "Rückkäufe auf Kredit.",
+      "text": "FICO kaufte im Geschäftsjahr 2026 eigene Aktien für 3,03 Mrd. $ zurück. Die langfristigen Schulden stiegen bis 30.09.2026 auf 5,26 Mrd. $, nach 3,06 Mrd. $ ein Jahr zuvor."
+    }
   ],
   "quiz": {
     "frage": "Womit verdient Fair Isaac am meisten?",
-    "optionen": ["Kredite vergeben", "Kredit-Scores berechnen", "Kreditkarten ausgeben"],
+    "optionen": [
+      "Kredite vergeben",
+      "Kredit-Scores berechnen",
+      "Kreditkarten ausgeben"
+    ],
     "richtig": 1,
     "text": "FICO vergibt selbst keine Kredite. Es verdient an jedem Score, den Banken abrufen."
   },
   "belege": [
-    { "titel": "Fair Isaac: Ergebnisse viertes Quartal und Geschäftsjahr 2026 (Pressemitteilung, SEC 8-K)", "url": "https://www.sec.gov/Archives/edgar/data/0000814547/000081454726000037/exhibit991erq42026.htm", "abgerufen": "2026-12-06" },
-    { "titel": "Zacks: FICO Q4 Earnings Beat on Scores Pricing and Software Growth", "url": "https://zacks.com/stock/news/3024757/fico-q4-earnings-beat-on-scores-pricing-and-software-growth", "abgerufen": "2026-12-06" },
-    { "titel": "Zacks: FICO Q4'26 Earnings Call Highlights Pricing Uncertainty for FY27", "url": "https://zacks.com/stock/news/3024569/fico-q4-26-earnings-call-highlights-pricing-uncertainty-for-fy27", "abgerufen": "2026-12-06" }
+    {
+      "titel": "Fair Isaac: Ergebnisse viertes Quartal und Geschäftsjahr 2026 (Pressemitteilung, SEC 8-K)",
+      "url": "https://www.sec.gov/Archives/edgar/data/0000814547/000081454726000037/exhibit991erq42026.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Fair Isaac Corp: Jahresbericht (Form 10-K) für das Geschäftsjahr bis 30.09.2026",
+      "url": "https://www.sec.gov/Archives/edgar/data/814547/000081454726000042/fico-20260930.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Zacks: FICO Q4 Earnings Beat on Scores Pricing and Software Growth",
+      "url": "https://zacks.com/stock/news/3024757/fico-q4-earnings-beat-on-scores-pricing-and-software-growth",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Zacks: FICO Q4'26 Earnings Call Highlights Pricing Uncertainty for FY27",
+      "url": "https://zacks.com/stock/news/3024569/fico-q4-26-earnings-call-highlights-pricing-uncertainty-for-fy27",
+      "abgerufen": "2026-12-09"
+    }
   ]
 }

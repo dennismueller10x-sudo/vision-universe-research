@@ -1,21 +1,43 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "FTV",
-  "stand": "2026-12-06",
+  "stand": "2026-12-09",
+  "datenstand": "2026-10-02",
   "hook": "Das gelbe *Messgerät* des Elektrikers gehört zu diesem Konzern.",
   "satz": "Fortive bündelt Messgeräte, Software für Betrieb und Wartung von Anlagen sowie Produkte zur Sterilisation in Kliniken.",
   "karte": "Messtechnik und Kliniksoftware",
   "bausteine": [
-    { "icon": "gear", "name": "Messgeräte" },
-    { "icon": "code", "name": "Software" },
-    { "icon": "health", "name": "Kliniktechnik" }
+    {
+      "icon": "gear",
+      "name": "Messgeräte"
+    },
+    {
+      "icon": "code",
+      "name": "Software"
+    },
+    {
+      "icon": "health",
+      "name": "Kliniktechnik"
+    }
   ],
   "segmente": {
     "gj": 2025,
     "einheit": "Mio. $",
     "items": [
-      { "name": "Intelligent Operating", "icon": "gear", "umsatz": 2856, "gewinn": 738, "text": "Messgeräte der Marke Fluke, Gaswarner und Software für Gebäude und Anlagen. 2.856 Mio. $ Umsatz, 738 Mio. $ operativer Gewinn." },
-      { "name": "Advanced Healthcare", "icon": "health", "umsatz": 1303, "gewinn": 139, "text": "Sterilisation von OP-Instrumenten und Software für Kliniken. 1.303 Mio. $ Umsatz, 139 Mio. $ operativer Gewinn." }
+      {
+        "name": "Intelligent Operating",
+        "icon": "gear",
+        "umsatz": 2856,
+        "gewinn": 738,
+        "text": "Messgeräte der Marke Fluke, Gaswarner und Software für Gebäude und Anlagen. 2.856 Mio. $ Umsatz, 738 Mio. $ operativer Gewinn."
+      },
+      {
+        "name": "Advanced Healthcare",
+        "icon": "health",
+        "umsatz": 1303,
+        "gewinn": 139,
+        "text": "Sterilisation von OP-Instrumenten und Software für Kliniken. 1.303 Mio. $ Umsatz, 139 Mio. $ operativer Gewinn."
+      }
     ]
   },
   "schaetzfrage": {
@@ -25,23 +47,75 @@
     "text": "738 von zusammen 877 Mio. $ Sparten-Ergebnis kamen 2025 aus Intelligent Operating Solutions."
   },
   "staerken": [
-    { "icon": "star", "titel": "Bekannte Marke Fluke", "kurz": "Standard bei vielen Elektrikern.", "text": "Fluke-Messgeräte sind bei Fachleuten weit verbreitet. Wer mit einer Marke gelernt hat, kauft sie oft wieder." },
-    { "icon": "pct", "titel": "Hohe Marge in der Hauptsparte", "kurz": "25,8 % operative Marge.", "text": "Intelligent Operating Solutions kam 2025 auf 25,8 % operative Marge, nach 25,3 % im Jahr davor." },
-    { "icon": "loop", "titel": "Software und Verbrauchsmaterial", "kurz": "Einnahmen, die wiederkommen.", "text": "Neben Geräten verkauft Fortive Software-Abos und Material für die Sterilisation. Solche Umsätze fallen regelmäßig an, nicht nur einmal." }
+    {
+      "icon": "star",
+      "titel": "Bekannte Marke Fluke",
+      "kurz": "Standard bei vielen Elektrikern.",
+      "text": "Fluke-Messgeräte sind bei Fachleuten weit verbreitet. Wer mit einer Marke gelernt hat, kauft sie oft wieder."
+    },
+    {
+      "icon": "pct",
+      "titel": "Hohe Marge in der Hauptsparte",
+      "kurz": "29,1 % im dritten Quartal 2026.",
+      "text": "Intelligent Operating Solutions kam 2025 auf 25,8 % operative Marge und im dritten Quartal 2026 auf 29,1 %, bei 9,8 % mehr Umsatz als im Vorjahresquartal."
+    },
+    {
+      "icon": "loop",
+      "titel": "Software und Verbrauchsmaterial",
+      "kurz": "Einnahmen, die wiederkommen.",
+      "text": "Neben Geräten verkauft Fortive Software-Abos und Material für die Sterilisation. Solche Umsätze fallen regelmäßig an, nicht nur einmal."
+    }
   ],
   "risiken": [
-    { "icon": "down", "titel": "Kaum Wachstum", "kurz": "2025 nur plus 1,9 % Umsatz.", "text": "Der Umsatz stieg 2025 um 1,9 % auf 4,16 Mrd. $. Die Kliniksparte wuchs nur um 1,2 %." },
-    { "icon": "health", "titel": "Schwächere Kliniksparte", "kurz": "10,6 % Marge, leicht gesunken.", "text": "Advanced Healthcare Solutions verdient deutlich weniger je Dollar Umsatz als die Hauptsparte. Die operative Marge sank 2025 von 10,8 % auf 10,6 %." },
-    { "icon": "scale", "titel": "Kleiner nach der Abspaltung", "kurz": "Ein Teil wurde 2025 abgetrennt.", "text": "Fortive hat 2025 sein Geschäft mit Präzisionstechnik als eigene Firma Ralliant abgespalten. Der Konzern ist seitdem kleiner und weniger breit aufgestellt." }
+    {
+      "icon": "bank",
+      "titel": "Mehr Schulden",
+      "kurz": "3,51 Mrd. $ langfristige Schulden.",
+      "text": "Die langfristigen Schulden stiegen von 3,21 Mrd. $ Ende 2025 auf 3,51 Mrd. $ am 2. Oktober 2026. Im Mai 2026 gab Fortive neue Anleihen über 1,1 Mrd. $ aus."
+    },
+    {
+      "icon": "health",
+      "titel": "Schwächere Kliniksparte",
+      "kurz": "Marge im dritten Quartal gesunken.",
+      "text": "Advanced Healthcare Solutions verdient deutlich weniger je Dollar Umsatz. Die operative Marge lag 2025 bei 10,6 % und im dritten Quartal 2026 bei 11,2 % nach 12,9 % ein Jahr zuvor."
+    },
+    {
+      "icon": "scale",
+      "titel": "Kleiner nach der Abspaltung",
+      "kurz": "Ein Teil wurde 2025 abgetrennt.",
+      "text": "Fortive hat 2025 sein Geschäft mit Präzisionstechnik als eigene Firma Ralliant abgespalten. Der Konzern ist seitdem kleiner und weniger breit aufgestellt."
+    }
   ],
   "quiz": {
     "frage": "Was gehört zum Geschäft von Fortive?",
-    "optionen": ["Messgeräte von Fluke", "Smartphones", "Flugzeugtriebwerke"],
+    "optionen": [
+      "Messgeräte von Fluke",
+      "Smartphones",
+      "Flugzeugtriebwerke"
+    ],
     "richtig": 0,
     "text": "Fluke gehört zur Sparte Intelligent Operating Solutions, die 2.856 Mio. $ Umsatz brachte."
   },
   "belege": [
-    { "titel": "Fortive Reports Fourth Quarter and Full Year 2025 Results (Pressemitteilung)", "url": "https://investors.fortive.com/news-events/press-releases/detail/280", "abgerufen": "2026-12-06" },
-    { "titel": "Fortive Reports Fourth Quarter and Full Year 2025 Results (Business Wire)", "url": "https://www.businesswire.com/news/home/20260204655839/en", "abgerufen": "2026-12-06" }
+    {
+      "titel": "Fortive Reports Fourth Quarter and Full Year 2025 Results (Pressemitteilung)",
+      "url": "https://investors.fortive.com/news-events/press-releases/detail/280",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Fortive Reports Fourth Quarter and Full Year 2025 Results (Business Wire)",
+      "url": "https://www.businesswire.com/news/home/20260204655839/en",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Fortive: Ergebnisse drittes Quartal 2026 (Pressemitteilung, Anlage 99.1 zum 8-K vom 28.10.2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1659166/000165916626000039/ftv-q3x2026xearningsxpress.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Fortive: Anleihen über 1,1 Mrd. $ (Form 8-K vom 14.05.2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1659166/000110465926061244/tm2614559d1_8k.htm",
+      "abgerufen": "2026-12-09"
+    }
   ]
 }

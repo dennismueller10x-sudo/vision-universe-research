@@ -458,7 +458,8 @@
   function thousands(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, "."); }
   function fmtPct(x, d) {
     var v = Math.abs(x).toFixed(d == null ? 1 : d).replace(".", ",");
-    return (x > 0 ? "+" : x < 0 ? "−" : "") + v + " %";
+    /* Vorzeichen nach dem gerundeten Wert: −0,04 % ist „0,0 %“, nicht „−0,0 %“. */
+    return (/[1-9]/.test(v) ? (x > 0 ? "+" : x < 0 ? "−" : "") : "") + v + " %";
   }
 
   /* buildBriefing(inputs) -> Briefing

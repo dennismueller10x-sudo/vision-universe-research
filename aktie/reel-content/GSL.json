@@ -1,9 +1,10 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "GSL",
-  "stand": "2026-12-06",
+  "stand": "2026-12-10",
+  "datenstand": "2026-09-30",
   "hook": "Eine Reederei ohne eigene Fracht: Sie *vermietet* ihre Containerschiffe.",
-  "satz": "Global Ship Lease besitzt 71 Containerschiffe und vermietet sie über mehrjährige Verträge an große Linienreedereien wie Maersk.",
+  "satz": "Global Ship Lease besitzt Containerschiffe (Ende September 2026: 71, dazu 17 Neubauten) und vermietet sie über mehrjährige Verträge an große Linienreedereien wie Maersk.",
   "karte": "Vermieter von Containerschiffen",
   "bausteine": [
     { "icon": "globe", "name": "Schiffe" },
@@ -11,41 +12,40 @@
     { "icon": "users", "name": "Reedereien" }
   ],
   "geldquellen": {
-    "gj": 2025,
+    "gj": 2026,
     "items": [
-      { "name": "Maersk", "icon": "globe", "anteil": 30, "text": "Größter Kunde, aus Dänemark: 232,0 Mio. $ Mieteinnahmen im Jahr 2025." },
-      { "name": "Hapag-Lloyd", "icon": "box", "anteil": 21, "text": "Deutsche Reederei: 161,1 Mio. $, rund dreimal so viel wie 2024." },
-      { "name": "CMA CGM", "icon": "box", "anteil": 18, "text": "Französische Reederei: 139,0 Mio. $." },
-      { "name": "MSC", "icon": "box", "anteil": 11, "text": "Reederei aus der Schweiz: 86,2 Mio. $." },
-      { "name": "ZIM", "icon": "box", "anteil": 9, "text": "Israelische Reederei: 67,2 Mio. $." },
-      { "name": "Übrige Reedereien", "icon": "dots", "anteil": 11, "text": "COSCO, OOCL, ONE, Matson, Wan Hai und andere: zusammen 81,1 Mio. $." }
+      { "name": "Maersk", "icon": "globe", "anteil": 29, "text": "Größter Kunde, aus Dänemark: 174,9 Mio. $ Einnahmen in den ersten neun Monaten 2026." },
+      { "name": "Hapag-Lloyd", "icon": "box", "anteil": 19, "text": "Deutsche Reederei: 111,8 Mio. $." },
+      { "name": "CMA CGM", "icon": "box", "anteil": 20, "text": "Französische Reederei: 117,4 Mio. $." },
+      { "name": "MSC", "icon": "box", "anteil": 15, "text": "Reederei aus der Schweiz: 89,4 Mio. $." },
+      { "name": "ZIM", "icon": "box", "anteil": 6, "text": "Israelische Reederei: 38,5 Mio. $." },
+      { "name": "Übrige Reedereien", "icon": "dots", "anteil": 11, "text": "Alle anderen Kunden zusammen: rund 11 % der Einnahmen." }
     ]
   },
   "schaetzfrage": {
-    "frage": "Wie viel % des Jahres 2026 waren Anfang 2026 schon fest vermietet?",
-    "antwort": 99,
+    "frage": "Wie viel % der Schiffskapazität für 2027 waren Ende September 2026 schon fest vermietet?",
+    "antwort": 98,
     "einheit": "%",
-    "text": "Laut Jahresmitteilung waren 99 % für 2026 und rund 80 % für 2027 vertraglich gedeckt."
+    "text": "Laut Quartalsmitteilung waren 100 % für 2026, 98 % für 2027 und 74 % für 2028 vertraglich gedeckt."
   },
   "staerken": [
-    { "icon": "lock", "titel": "Lange Verträge", "kurz": "2,24 Mrd. $ fest vereinbart.", "text": "Ende 2025 waren Mieteinnahmen von 2,24 Mrd. $ vertraglich gesichert, im Schnitt für noch 2,7 Jahre." },
-    { "icon": "users", "titel": "Große Kunden", "kurz": "Maersk, Hapag-Lloyd, CMA CGM, MSC.", "text": "Die Schiffe sind an große Linienreedereien vermietet. Maersk allein brachte 2025 rund 30 % der Einnahmen." },
-    { "icon": "up", "titel": "Hoher Gewinn", "kurz": "406,9 Mio. $ für Aktionäre 2025.", "text": "Bei 766,5 Mio. $ Umsatz verdiente GSL 2025 406,9 Mio. $ für die Stammaktionäre, auch dank Gewinnen aus Schiffsverkäufen." }
+    { "icon": "lock", "titel": "Lange Verträge", "kurz": "3,4 Mrd. $ fest vereinbart.", "text": "Ende September 2026 waren Mieteinnahmen von 3,4 Mrd. $ vertraglich gesichert, im Schnitt für noch 3,5 Jahre." },
+    { "icon": "users", "titel": "Große Kunden", "kurz": "Maersk, Hapag-Lloyd, CMA CGM, MSC.", "text": "Die Schiffe sind an große Linienreedereien vermietet. Maersk allein brachte in den ersten neun Monaten 2026 rund 29 % der Einnahmen." },
+    { "icon": "up", "titel": "Hoher Gewinn", "kurz": "287,0 Mio. $ Gewinn in neun Monaten.", "text": "Bei 598,1 Mio. $ Umsatz verdiente GSL in den ersten neun Monaten 2026 287,0 Mio. $ Nettogewinn, davon 279,9 Mio. $ für die Stammaktionäre." }
   ],
   "risiken": [
-    { "icon": "clock", "titel": "Alte Flotte", "kurz": "Im Schnitt 17,9 Jahre alt.", "text": "Ältere Schiffe brauchen mehr Wartung und verlieren mit strengeren Umweltregeln an Wert. GSL verkauft laufend alte Schiffe und kauft jüngere." },
-    { "icon": "users", "titel": "Wenige Kunden", "kurz": "Drei Reedereien: 69 % der Einnahmen.", "text": "Maersk, Hapag-Lloyd und CMA CGM brachten 2025 zusammen 69 %. Verlängert ein großer Kunde nicht, fehlen viele Einnahmen auf einmal." },
-    { "icon": "bank", "titel": "Schulden", "kurz": "694,7 Mio. $ Ende 2025.", "text": "Schiffe werden zum Teil mit Krediten bezahlt. Sinken die Charterraten bei neuen Verträgen, wird die Rückzahlung schwerer." }
+    { "icon": "clock", "titel": "Alte Flotte", "kurz": "Im Schnitt 18,7 Jahre alt.", "text": "Ältere Schiffe brauchen mehr Wartung und verlieren mit Umweltregeln an Wert. GSL verkauft alte Schiffe und kauft jüngere. Im Oktober 2026 übte GSL Optionen für zwei weitere Neubauten aus." },
+    { "icon": "users", "titel": "Wenige Kunden", "kurz": "Drei Reedereien: rund 68 % der Einnahmen.", "text": "Maersk, Hapag-Lloyd und CMA CGM brachten in den ersten neun Monaten 2026 zusammen rund 68 %. Verlängert ein großer Kunde nicht, fehlen viele Einnahmen auf einmal." },
+    { "icon": "bank", "titel": "Schulden", "kurz": "637,8 Mio. $ Ende September 2026.", "text": "Schiffe werden zum Teil mit Krediten bezahlt. Sinken die Charterraten bei neuen Verträgen, wird die Rückzahlung schwerer." }
   ],
   "quiz": {
-    "frage": "Welche Reederei war 2025 der größte Kunde von Global Ship Lease?",
+    "frage": "Welche Reederei war 2026 bisher der größte Kunde von Global Ship Lease?",
     "optionen": ["Maersk", "MSC", "Hapag-Lloyd"],
     "richtig": 0,
-    "text": "Maersk brachte 2025 232,0 Mio. $, das sind 30 % der Einnahmen."
+    "text": "Maersk brachte in den ersten neun Monaten 2026 174,9 Mio. $, das sind 29 % der Einnahmen."
   },
   "belege": [
-    { "titel": "Global Ship Lease Reports Results for the Fourth Quarter of 2025 (Pressemitteilung, Umsatz nach Charterern)", "url": "https://finviz.com/news/330613/global-ship-lease-reports-results-for-the-fourth-quarter-of-2025", "abgerufen": "2026-12-06" },
-    { "titel": "Global Ship Lease: Q4 Earnings", "url": "https://finance.yahoo.com/news/global-ship-lease-q4-earnings-085319315.html", "abgerufen": "2026-12-06" },
-    { "titel": "Global Ship Lease: Prospekt 2025 (Form 424B5, Flotte)", "url": "https://www.sec.gov/Archives/edgar/data/1430725/000114036125035784/ny20055581x2_424b5.htm", "abgerufen": "2026-12-06" }
+    { "titel": "Global Ship Lease: Ergebnisse drittes Quartal 2026 (Form 6-K, Anlage 99.1, 09.11.2026, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1430725/000114036126043055/ef20085197_ex99-1.htm", "abgerufen": "2026-12-10" },
+    { "titel": "Global Ship Lease: Meldung Form 6-K vom 07.10.2026, Optionen für zwei Neubauten (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1430725/000114036126038917/ef20083463_6k.htm", "abgerufen": "2026-12-09" }
   ]
 }

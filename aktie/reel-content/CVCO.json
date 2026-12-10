@@ -1,21 +1,43 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "CVCO",
-  "stand": "2026-12-06",
+  "stand": "2026-12-09",
+  "datenstand": "2026-09-26",
   "hook": "Baut ganze Häuser in der *Fabrik* und liefert sie per Lkw aus.",
   "satz": "Ein US-Hersteller von Fertig- und Modulhäusern, der seinen Käufern über eigene Töchter auch Kredite und Versicherungen anbietet.",
   "karte": "Häuser vom Fließband",
   "bausteine": [
-    { "icon": "factory", "name": "Hausfabriken" },
-    { "icon": "home", "name": "Fertighäuser" },
-    { "icon": "bank", "name": "Kredite" }
+    {
+      "icon": "factory",
+      "name": "Hausfabriken"
+    },
+    {
+      "icon": "home",
+      "name": "Fertighäuser"
+    },
+    {
+      "icon": "bank",
+      "name": "Kredite"
+    }
   ],
   "segmente": {
     "gj": 2026,
     "einheit": "Mio. $",
     "items": [
-      { "name": "Fertighäuser", "icon": "home", "umsatz": 2157.4, "gewinn": 205.2, "text": "Bau und Verkauf von Fabrikhäusern, auch über eigene Händler. 2.157,4 Mio. $ Umsatz, 205,2 Mio. $ operativer Gewinn." },
-      { "name": "Finanzdienste", "icon": "bank", "umsatz": 87.1, "gewinn": 23.3, "text": "Hauskredite und Versicherungen für Käufer. 87,1 Mio. $ Umsatz, 23,3 Mio. $ operativer Gewinn." }
+      {
+        "name": "Fertighäuser",
+        "icon": "home",
+        "umsatz": 2157.4,
+        "gewinn": 205.2,
+        "text": "Bau und Verkauf von Fabrikhäusern, auch über eigene Händler. 2.157,4 Mio. $ Umsatz, 205,2 Mio. $ operativer Gewinn."
+      },
+      {
+        "name": "Finanzdienste",
+        "icon": "bank",
+        "umsatz": 87.1,
+        "gewinn": 23.3,
+        "text": "Hauskredite und Versicherungen für Käufer. 87,1 Mio. $ Umsatz, 23,3 Mio. $ operativer Gewinn."
+      }
     ]
   },
   "schaetzfrage": {
@@ -25,24 +47,80 @@
     "text": "Nur knapp 4 % des Umsatzes (87,1 von 2.244,5 Mio. $), aber rund 10 % des operativen Gewinns im Geschäftsjahr bis März 2026."
   },
   "staerken": [
-    { "icon": "factory", "titel": "Bauen unter einem Dach", "kurz": "Wetterfest und am Fließband.", "text": "Die Häuser entstehen in Fabrikhallen statt auf der Baustelle. Das macht den Bau planbarer als bei klassisch gebauten Häusern." },
-    { "icon": "up", "titel": "Rekord bei den Stückzahlen", "kurz": "20.842 Häuser verkauft.", "text": "Im Geschäftsjahr bis März 2026 verkaufte Cavco 20.842 Häuser, ein Rekord. Der Umsatz stieg um 11,4 % auf 2,24 Mrd. $." },
-    { "icon": "dollar", "titel": "Günstiger als neu gebaut", "kurz": "Rund 103.500 $ je Haus.", "text": "Ein Fabrikhaus brachte im Schnitt 103.510 $ Umsatz. Damit spricht Cavco Käufer an, für die ein klassischer Neubau oft zu teuer ist." }
+    {
+      "icon": "factory",
+      "titel": "Bauen unter einem Dach",
+      "kurz": "Wetterfest und am Fließband.",
+      "text": "Die Häuser entstehen in Fabrikhallen statt auf der Baustelle. Das macht den Bau planbarer als bei klassisch gebauten Häusern."
+    },
+    {
+      "icon": "up",
+      "titel": "Mehr Häuser verkauft",
+      "kurz": "Q2: 5.972 Häuser, plus 15,3 %.",
+      "text": "Im Geschäftsjahr bis März 2026 verkaufte Cavco 20.842 Häuser, ein Rekord. Im Quartal bis 26.09.2026 stieg der Umsatz um 17,9 % auf 656,4 Mio. $."
+    },
+    {
+      "icon": "dollar",
+      "titel": "Günstiger als neu gebaut",
+      "kurz": "Rund 106.000 $ je Haus.",
+      "text": "Ein Fabrikhaus brachte im Quartal bis September 2026 im Schnitt 106.118 $ Umsatz. Damit spricht Cavco Käufer an, für die ein klassischer Neubau oft zu teuer ist."
+    }
   ],
   "risiken": [
-    { "icon": "pct", "titel": "Abhängig von Zinsen", "kurz": "Teure Kredite bremsen Käufe.", "text": "Viele Käufer finanzieren ihr Haus mit einem Kredit. Steigen die Zinsen, können sich weniger Menschen ein Haus leisten." },
-    { "icon": "cal", "titel": "Wetter und Produktion", "kurz": "Ausfälle im Winter.", "text": "Im Januar und Anfang Februar 2026 kostete schlechtes Wetter Produktionstage; der Quartalsumsatz sank um 5 % zum Vorquartal." },
-    { "icon": "dollar", "titel": "Steigende Kosten je Haus", "kurz": "Marge der Häuser sank.", "text": "Im vierten Quartal fiel die Bruttomarge der Fertighäuser von 22,3 % auf 21,2 %, weil die Kosten je verkauftem Haus stiegen." }
+    {
+      "icon": "pct",
+      "titel": "Abhängig von Zinsen",
+      "kurz": "Teure Kredite bremsen Käufe.",
+      "text": "Viele Käufer finanzieren ihr Haus mit einem Kredit. Steigen die Zinsen, können sich weniger Menschen ein Haus leisten."
+    },
+    {
+      "icon": "cal",
+      "titel": "Weniger neue Aufträge",
+      "kurz": "Bestellungen unter dem Vorquartal.",
+      "text": "Im Quartal bis September 2026 lagen die Bestellungen laut Cavco unter dem Tempo des Vorquartals. Der Auftragsbestand wuchs trotzdem auf 348 Mio. $."
+    },
+    {
+      "icon": "dollar",
+      "titel": "Steigende Kosten je Haus",
+      "kurz": "Marge der Häuser sank.",
+      "text": "Im Quartal bis September 2026 fiel die Bruttomarge der Fertighäuser von 22,9 % auf 21,1 %, im Halbjahr von 22,7 % auf 21,0 %."
+    }
   ],
   "quiz": {
     "frage": "Wie viele Häuser verkaufte Cavco im Geschäftsjahr bis März 2026?",
-    "optionen": ["Rund 2.000", "Rund 20.800", "Rund 208.000"],
+    "optionen": [
+      "Rund 2.000",
+      "Rund 20.800",
+      "Rund 208.000"
+    ],
     "richtig": 1,
     "text": "20.842 Häuser, so viele wie nie zuvor. Im Schnitt brachte jedes Haus 103.510 $ Umsatz."
   },
   "belege": [
-    { "titel": "Cavco Industries: Ergebnisse viertes Quartal und Geschäftsjahr 2026 (SEC, Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/0000278166/000162828026037575/cvco-2026328xex991.htm", "abgerufen": "2026-12-06" },
-    { "titel": "Cavco Industries: Geschäftsbericht Geschäftsjahr 2026 (SEC, Form ARS)", "url": "https://www.sec.gov/Archives/edgar/data/0000278166/000162828026043488/ars_fy26file.htm", "abgerufen": "2026-12-06" },
-    { "titel": "Cavco Industries Q4 Earnings Call Highlights (Nasdaq)", "url": "https://www.nasdaq.com/articles/cavco-industries-q4-earnings-call-highlights", "abgerufen": "2026-12-06" }
+    {
+      "titel": "Cavco Industries: Ergebnisse viertes Quartal und Geschäftsjahr 2026 (SEC, Anlage 99.1)",
+      "url": "https://www.sec.gov/Archives/edgar/data/0000278166/000162828026037575/cvco-2026328xex991.htm",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "Cavco Industries: Geschäftsbericht Geschäftsjahr 2026 (SEC, Form ARS)",
+      "url": "https://www.sec.gov/Archives/edgar/data/0000278166/000162828026043488/ars_fy26file.htm",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "Cavco Industries Q4 Earnings Call Highlights (Nasdaq)",
+      "url": "https://www.nasdaq.com/articles/cavco-industries-q4-earnings-call-highlights",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "Cavco Industries Reports Fiscal 2027 Second Quarter Results (Pressemitteilung, 29.10.2026)",
+      "url": "https://finviz.com/news/412045/cavco-industries-reports-fiscal-2027-second-quarter-results",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "SEC: Meldungen von Cavco Industries (10-Q bis 26.09.2026, 8-K)",
+      "url": "https://data.sec.gov/submissions/CIK0000278166.json",
+      "abgerufen": "2026-12-09"
+    }
   ]
 }

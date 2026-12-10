@@ -1,29 +1,66 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "EPR",
-  "stand": "2026-12-06",
+  "stand": "2026-12-09",
+  "datenstand": "2026-09-30",
   "hook": "Der Vermieter hinter Kinos, *Topgolf* und Skipisten.",
   "satz": "EPR Properties besitzt und finanziert Freizeit-Immobilien in den USA und Kanada: Kinos, Erlebnisgastronomie, Freizeitparks, Skigebiete und Fitnessanlagen.",
   "karte": "Vermieter für Freizeit-Immobilien",
   "bausteine": [
-    { "icon": "film", "name": "Kinos" },
-    { "icon": "game", "name": "Eat & Play" },
-    { "icon": "building", "name": "Vermietung" }
+    {
+      "icon": "film",
+      "name": "Kinos"
+    },
+    {
+      "icon": "game",
+      "name": "Eat & Play"
+    },
+    {
+      "icon": "building",
+      "name": "Vermietung"
+    }
   ],
   "segmente": {
     "gj": 2025,
     "einheit": "Mio. $",
     "items": [
-      { "name": "Experiential", "icon": "film", "umsatz": 680.2, "gewinn": 576.2, "text": "Kinos, Eat & Play, Freizeitparks, Ski, Fitness und mehr. 94 % der Investitionen von rund 7,0 Mrd. $." },
-      { "name": "Education", "icon": "users", "umsatz": 37.7, "gewinn": 37.7, "text": "Kitas und Privatschulen. Hier will EPR keine neuen Investitionen mehr suchen." }
+      {
+        "name": "Experiential",
+        "icon": "film",
+        "umsatz": 680.2,
+        "gewinn": 576.2,
+        "text": "Kinos, Eat & Play, Freizeitparks, Ski, Fitness und mehr. 94 % der Investitionen von rund 7,0 Mrd. $."
+      },
+      {
+        "name": "Education",
+        "icon": "users",
+        "umsatz": 37.7,
+        "gewinn": 37.7,
+        "text": "Kitas und Privatschulen. Hier will EPR keine neuen Investitionen mehr suchen."
+      }
     ]
   },
   "geldquellen": {
     "gj": 2025,
     "items": [
-      { "name": "Mieten", "icon": "building", "anteil": 85, "text": "Mieteinnahmen aus langfristigen Verträgen: 608,6 Mio. $." },
-      { "name": "Hypothekenzinsen", "icon": "pct", "anteil": 9, "text": "Zinsen aus Darlehen an Betreiber, etwa von Skigebieten: 64,2 Mio. $." },
-      { "name": "Sonstige Erträge", "icon": "dots", "anteil": 6, "text": "Vor allem Erlöse aus Objekten, die EPR über Verwalter selbst betreibt: 45,6 Mio. $." }
+      {
+        "name": "Mieten",
+        "icon": "building",
+        "anteil": 85,
+        "text": "Mieteinnahmen aus langfristigen Verträgen: 608,6 Mio. $."
+      },
+      {
+        "name": "Hypothekenzinsen",
+        "icon": "pct",
+        "anteil": 9,
+        "text": "Zinsen aus Darlehen an Betreiber, etwa von Skigebieten: 64,2 Mio. $."
+      },
+      {
+        "name": "Sonstige Erträge",
+        "icon": "dots",
+        "anteil": 6,
+        "text": "Vor allem Erlöse aus Objekten, die EPR über Verwalter selbst betreibt: 45,6 Mio. $."
+      }
     ]
   },
   "schaetzfrage": {
@@ -33,23 +70,80 @@
     "text": "40,2 %: 244,5 Mio. $ von 608,6 Mio. $ Mieteinnahmen kamen aus 148 Kino-Objekten."
   },
   "staerken": [
-    { "icon": "building", "titel": "Triple-Net-Mieten", "kurz": "Mieter tragen die Nebenkosten.", "text": "Die Mieter zahlen in der Regel Steuern, Versicherung und Instandhaltung selbst. Die Verträge sehen meist steigende Mieten über die Laufzeit vor." },
-    { "icon": "key", "titel": "Hohe Vermietungsquote", "kurz": "98,7 % vermietet.", "text": "Ende 2025 waren die eigenen Objekte zu 98,7 % vermietet, verteilt auf 43 US-Bundesstaaten und Kanada." },
-    { "icon": "car", "titel": "Ziele mit dem Auto", "kurz": "Keine Flugreise nötig.", "text": "Die Skigebiete liegen nahe großen Städten. Auch Freizeitparks und Ferienanlagen sind meist ohne Flug mit dem Auto erreichbar." }
+    {
+      "icon": "building",
+      "titel": "Triple-Net-Mieten",
+      "kurz": "Mieter tragen die Nebenkosten.",
+      "text": "Die Mieter zahlen in der Regel Steuern, Versicherung und Instandhaltung selbst. Die Verträge sehen meist steigende Mieten über die Laufzeit vor."
+    },
+    {
+      "icon": "key",
+      "titel": "Hohe Vermietungsquote",
+      "kurz": "99 % vermietet oder betrieben.",
+      "text": "Ende September 2026 waren die eigenen Freizeit-Objekte zu 99 % vermietet oder betrieben. Ende 2025 lag die Quote bei 98,7 %, verteilt auf 43 US-Bundesstaaten und Kanada."
+    },
+    {
+      "icon": "chart",
+      "titel": "Wachsender Bestand",
+      "kurz": "664,5 Mio. $ neu investiert.",
+      "text": "In den neun Monaten bis 30.09.2026 investierte EPR 664,5 Mio. $, etwa in eine Fitnessanlage von Life Time und eine Konzerthalle für Live Nation."
+    }
   ],
   "risiken": [
-    { "icon": "users", "titel": "Wenige große Mieter", "kurz": "Drei Mieter, fast 40 % Umsatz.", "text": "Topgolf brachte 2025 14,2 % des Umsatzes, AMC 13,6 % und Regal 11,5 %. Fällt einer davon aus, fehlt viel Miete." },
-    { "icon": "film", "titel": "Kinos unter Druck", "kurz": "Größter Teil der Mieten.", "text": "Kinos bringen 40 % der Mieten. Kommen weniger Besucher, geraten Kinobetreiber unter Druck. Regal hat bereits ein Insolvenzverfahren durchlaufen." },
-    { "icon": "leaf", "titel": "Wetter und Konjunktur", "kurz": "Freizeit wird zuerst gespart.", "text": "Ski und Freizeitparks hängen von Schnee und Wetter ab. In einer Rezession geben Menschen weniger für teure Freizeit aus." }
+    {
+      "icon": "users",
+      "titel": "Wenige große Mieter",
+      "kurz": "Drei Mieter, fast 38 % Umsatz.",
+      "text": "In den neun Monaten bis 30.09.2026 brachte Topgolf 13,3 % des Umsatzes, AMC 13,1 % und Regal 11,3 %. Fällt einer davon aus, fehlt viel Miete."
+    },
+    {
+      "icon": "film",
+      "titel": "Kinos unter Druck",
+      "kurz": "Größter Teil der Mieten.",
+      "text": "Kinos bringen 40 % der Mieten. Kommen weniger Besucher, geraten Kinobetreiber unter Druck. Regal hat bereits ein Insolvenzverfahren durchlaufen."
+    },
+    {
+      "icon": "bank",
+      "titel": "Schulden und neue Aktien",
+      "kurz": "575 Mio. $ Wandelanleihen.",
+      "text": "Im November 2026 gab EPR 575 Mio. $ Wandelanleihen zu 4,5 % bis 2032 aus; bei Umwandlung entstehen neue Aktien. Ende September 2026 lag die Nettoschuld beim 5,0-Fachen des EBITDAre."
+    }
   ],
   "quiz": {
     "frage": "Welcher Mieter brachte EPR 2025 den meisten Umsatz?",
-    "optionen": ["AMC", "Topgolf", "Regal"],
+    "optionen": [
+      "AMC",
+      "Topgolf",
+      "Regal"
+    ],
     "richtig": 1,
     "text": "Topgolf mit 102,3 Mio. $ oder 14,2 % des Umsatzes, vor AMC mit 13,6 % und Regal mit 11,5 %."
   },
   "belege": [
-    { "titel": "EPR Properties: Jahresbericht 2025 (Form 10-K, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1045450/000104545026000007/epr-20251231.htm", "abgerufen": "2026-12-06" },
-    { "titel": "EPR Properties: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung, 8-K Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/1045450/000104545026000003/ex991-eprx12312025earnings.htm", "abgerufen": "2026-12-06" }
+    {
+      "titel": "EPR Properties: Ergebnisse drittes Quartal 2026 (SEC Form 8-K, Anlage 99.1)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1045450/000104545026000050/ex991-eprx9302026earningsr.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "EPR Properties: Quartalsbericht zum 30.09.2026 (Form 10-Q)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1045450/000104545026000051/epr-20260930.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "EPR Properties: Wandelanleihe 4,5 % bis 2032 (SEC Form 8-K, 16.11.2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1045450/000119312526463901/d136944d8k.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "EPR Properties: Jahresbericht 2025 (Form 10-K, SEC)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1045450/000104545026000007/epr-20251231.htm",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "EPR Properties: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung, 8-K Anlage 99.1)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1045450/000104545026000003/ex991-eprx12312025earnings.htm",
+      "abgerufen": "2026-12-06"
+    }
   ]
 }

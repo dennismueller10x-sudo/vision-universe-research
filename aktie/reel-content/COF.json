@@ -1,30 +1,73 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "COF",
-  "stand": "2026-12-06",
+  "stand": "2026-12-09",
+  "datenstand": "2026-09-30",
   "hook": "Diese Bank besitzt seit 2025 ein eigenes *Zahlungsnetz* – wie Visa oder Mastercard.",
   "satz": "Eine US-Bank, die vor allem von Kreditkarten lebt und 2025 den Kartenanbieter Discover samt dessen Zahlungsnetz übernommen hat.",
   "karte": "Kreditkartenbank mit eigenem Netz",
   "bausteine": [
-    { "icon": "card", "name": "Kreditkarten" },
-    { "icon": "car", "name": "Autokredite" },
-    { "icon": "bank", "name": "Einlagen" }
+    {
+      "icon": "card",
+      "name": "Kreditkarten"
+    },
+    {
+      "icon": "car",
+      "name": "Autokredite"
+    },
+    {
+      "icon": "bank",
+      "name": "Einlagen"
+    }
   ],
   "segmente": {
     "gj": 2025,
     "einheit": "Mrd. $",
     "items": [
-      { "name": "Kreditkarten", "icon": "card", "umsatz": 39.6, "gewinn": 0.6, "text": "Karten für Privat- und Geschäftskunden. 39,6 Mrd. $ Erträge, 645 Mio. $ Ergebnis nach Steuern – belastet durch 19,1 Mrd. $ Risikovorsorge." },
-      { "name": "Privatkundenbank", "icon": "car", "umsatz": 10.4, "gewinn": 1.2, "text": "Konten, Sparprodukte, Autokredite und das Zahlungsnetz. 10,4 Mrd. $ Erträge, 1,2 Mrd. $ Ergebnis nach Steuern." },
-      { "name": "Firmenkundenbank", "icon": "building", "umsatz": 3.7, "gewinn": 1.0, "text": "Kredite und Dienste für Unternehmen und Immobilieninvestoren. 3,7 Mrd. $ Erträge, 1,0 Mrd. $ Ergebnis nach Steuern." }
+      {
+        "name": "Kreditkarten",
+        "icon": "card",
+        "umsatz": 39.6,
+        "gewinn": 0.6,
+        "text": "Karten für Privat- und Geschäftskunden. 39,6 Mrd. $ Erträge, 645 Mio. $ Ergebnis nach Steuern – belastet durch 19,1 Mrd. $ Risikovorsorge."
+      },
+      {
+        "name": "Privatkundenbank",
+        "icon": "car",
+        "umsatz": 10.4,
+        "gewinn": 1.2,
+        "text": "Konten, Sparprodukte, Autokredite und das Zahlungsnetz. 10,4 Mrd. $ Erträge, 1,2 Mrd. $ Ergebnis nach Steuern."
+      },
+      {
+        "name": "Firmenkundenbank",
+        "icon": "building",
+        "umsatz": 3.7,
+        "gewinn": 1.0,
+        "text": "Kredite und Dienste für Unternehmen und Immobilieninvestoren. 3,7 Mrd. $ Erträge, 1,0 Mrd. $ Ergebnis nach Steuern."
+      }
     ]
   },
   "geldquellen": {
     "gj": 2025,
     "items": [
-      { "name": "Zinsüberschuss", "icon": "pct", "anteil": 80, "text": "Zinsen auf Kartenschulden und Kredite abzüglich der Zinsen für Einlagen: 42,9 Mrd. $." },
-      { "name": "Händlergebühren", "icon": "card", "anteil": 12, "text": "Bei jeder Kartenzahlung fließt ein kleiner Anteil vom Händler an die Bank: 6,4 Mrd. $ netto." },
-      { "name": "Übrige Gebühren", "icon": "dots", "anteil": 8, "text": "Servicegebühren und sonstige Erträge außerhalb des Zinsgeschäfts." }
+      {
+        "name": "Zinsüberschuss",
+        "icon": "pct",
+        "anteil": 80,
+        "text": "Zinsen auf Kartenschulden und Kredite abzüglich der Zinsen für Einlagen: 42,9 Mrd. $."
+      },
+      {
+        "name": "Händlergebühren",
+        "icon": "card",
+        "anteil": 12,
+        "text": "Bei jeder Kartenzahlung fließt ein kleiner Anteil vom Händler an die Bank: 6,4 Mrd. $ netto."
+      },
+      {
+        "name": "Übrige Gebühren",
+        "icon": "dots",
+        "anteil": 8,
+        "text": "Servicegebühren und sonstige Erträge außerhalb des Zinsgeschäfts."
+      }
     ]
   },
   "schaetzfrage": {
@@ -34,23 +77,75 @@
     "text": "39,6 von 53,4 Mrd. $ Erträgen kamen 2025 aus der Kartensparte."
   },
   "staerken": [
-    { "icon": "antenna", "titel": "Eigenes Zahlungsnetz", "kurz": "Mit Discover seit Mai 2025.", "text": "Zum Konzern gehören nun die Netze Discover, PULSE und Diners Club International. Zahlungen können so über die eigene Infrastruktur laufen." },
-    { "icon": "up", "titel": "Deutlich größer geworden", "kurz": "Erträge 2025 plus 37 %.", "text": "Durch die Übernahme stiegen die Erträge 2025 auf 53,4 Mrd. $. Die Kartenkredite lagen Ende 2025 bei 279,6 Mrd. $." },
-    { "icon": "cloud", "titel": "Technik als Schwerpunkt", "kurz": "Komplett in der öffentlichen Cloud.", "text": "Capital One beschreibt sich als einzige große US-Bank, die ihre IT vollständig in die öffentliche Cloud verlagert hat, und setzt stark auf Datenanalyse." }
+    {
+      "icon": "antenna",
+      "titel": "Eigenes Zahlungsnetz",
+      "kurz": "Mit Discover seit Mai 2025.",
+      "text": "Zum Konzern gehören nun die Netze Discover, PULSE und Diners Club International. Zahlungen können so über die eigene Infrastruktur laufen."
+    },
+    {
+      "icon": "up",
+      "titel": "Deutlich größer geworden",
+      "kurz": "Discover 2025, Brex im April 2026.",
+      "text": "Durch Discover stiegen die Erträge 2025 auf 53,4 Mrd. $. Am 7. April 2026 kam der Firmenkarten-Anbieter Brex hinzu, für rund 2,56 Mrd. $ in bar und 10,6 Mio. eigene Aktien."
+    },
+    {
+      "icon": "cloud",
+      "titel": "Technik als Schwerpunkt",
+      "kurz": "Komplett in der öffentlichen Cloud.",
+      "text": "Capital One beschreibt sich als einzige große US-Bank, die ihre IT vollständig in die öffentliche Cloud verlagert hat, und setzt stark auf Datenanalyse."
+    }
   ],
   "risiken": [
-    { "icon": "down", "titel": "Kreditausfälle", "kurz": "20,7 Mrd. $ Risikovorsorge 2025.", "text": "Kartenkredite sind unbesichert. Verlieren Kunden ihre Arbeit, steigen die Ausfälle schnell. 2025 kam die Vorsorge für übernommene Discover-Kredite hinzu." },
-    { "icon": "loop", "titel": "Integration von Discover", "kurz": "1,1 Mrd. $ Integrationskosten 2025.", "text": "Systeme, Marken und Netze zweier großer Anbieter müssen zusammengeführt werden. Das kostet Geld und kann länger dauern als geplant." },
-    { "icon": "scale", "titel": "Regulierung von Gebühren", "kurz": "Zinsen und Entgelte im Blick der Politik.", "text": "Regeln zu Kartenzinsen, Säumnis- oder Händlergebühren würden die wichtigste Ertragsquelle direkt treffen: 80 % der Erträge sind Zinsüberschuss." }
+    {
+      "icon": "down",
+      "titel": "Kreditausfälle",
+      "kurz": "20,7 Mrd. $ Risikovorsorge 2025.",
+      "text": "Kartenkredite sind unbesichert. Verlieren Kunden ihre Arbeit, steigen die Ausfälle schnell. Im dritten Quartal 2026: 3,1 Mrd. $ Nettoabschreibungen, 2,9 Mrd. $ Risikovorsorge."
+    },
+    {
+      "icon": "loop",
+      "titel": "Zwei Übernahmen integrieren",
+      "kurz": "385 Mio. $ Kosten im 3. Quartal 2026.",
+      "text": "Systeme, Marken und Netze von Discover und Brex müssen zusammengeführt werden. Im dritten Quartal 2026 kostete das 338 Mio. $ für Discover und 47 Mio. $ für Brex vor Steuern."
+    },
+    {
+      "icon": "scale",
+      "titel": "Regulierung von Gebühren",
+      "kurz": "Zinsen und Entgelte im Blick der Politik.",
+      "text": "Regeln zu Kartenzinsen, Säumnis- oder Händlergebühren würden die wichtigste Ertragsquelle direkt treffen: 80 % der Erträge sind Zinsüberschuss."
+    }
   ],
   "quiz": {
     "frage": "Welches Unternehmen hat Capital One 2025 übernommen?",
-    "optionen": ["American Express", "Discover", "PayPal"],
+    "optionen": [
+      "American Express",
+      "Discover",
+      "PayPal"
+    ],
     "richtig": 1,
     "text": "Die Übernahme von Discover wurde am 18. Mai 2025 abgeschlossen, bezahlt wurde in Aktien."
   },
   "belege": [
-    { "titel": "Capital One: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Mitteilung mit Finanztabellen, Tabelle 9 Segmente)", "url": "https://fortune.com/company-assets/1767/quartr/earnings-release-8-k-3abc0-2026-01-22-09-11-12.pdf", "abgerufen": "2026-12-06" },
-    { "titel": "Capital One Reports Fourth Quarter 2025 Net Income of $2.1 Billion (Investor Relations)", "url": "https://investor.capitalone.com/news-releases/news-release-details/capital-one-reports-fourth-quarter-2025-net-income-21-billion-or", "abgerufen": "2026-12-06" }
+    {
+      "titel": "Capital One: Jahresbericht 2025 (Form 10-K)",
+      "url": "https://www.sec.gov/Archives/edgar/data/927628/000092762826000024/cof-20251231.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Capital One: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Mitteilung mit Finanztabellen, Tabelle 9 Segmente)",
+      "url": "https://fortune.com/company-assets/1767/quartr/earnings-release-8-k-3abc0-2026-01-22-09-11-12.pdf",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Capital One: Abschluss der Übernahme von Brex (Form 8-K vom 07.04.2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/927628/000119312526145764/d85207d8k.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Capital One: Ergebnisse drittes Quartal 2026 (Form 8-K, Exhibit 99.1)",
+      "url": "https://www.sec.gov/Archives/edgar/data/927628/000092762826000142/ex991q32026earningsrelease.htm",
+      "abgerufen": "2026-12-09"
+    }
   ]
 }

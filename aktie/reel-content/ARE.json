@@ -1,40 +1,96 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "ARE",
-  "stand": "2026-12-06",
+  "stand": "2026-12-09",
+  "datenstand": "2026-09-30",
   "hook": "Dieser Vermieter baut keine Büros, sondern *Labore* für Forscher.",
   "satz": "Ein Immobilienkonzern, der Laborgebäude und ganze Forschungs-Campusse an Pharma- und Biotechfirmen in den USA vermietet.",
   "karte": "Vermieter von Forschungslaboren",
   "bausteine": [
-    { "icon": "flask", "name": "Labore" },
-    { "icon": "building", "name": "Campusse" },
-    { "icon": "key", "name": "Vermietung" }
+    {
+      "icon": "flask",
+      "name": "Labore"
+    },
+    {
+      "icon": "building",
+      "name": "Campusse"
+    },
+    {
+      "icon": "key",
+      "name": "Vermietung"
+    }
   ],
   "schaetzfrage": {
     "frage": "Wie viel Prozent der Jahresmiete kommen von den großen „Megacampus“-Standorten?",
-    "antwort": 78,
+    "antwort": 80,
     "einheit": "%",
-    "text": "78 % der Jahresmiete stammten Ende 2025 von den Megacampus-Standorten."
+    "text": "80 % der Jahresmiete stammten Ende September 2026 von den Megacampus-Standorten."
   },
   "staerken": [
-    { "icon": "pin", "titel": "Standorte bei den Forschern", "kurz": "Boston, San Francisco, San Diego.", "text": "Die Gebäude stehen in den großen Biotech-Regionen der USA, unter anderem im Großraum Boston, in der Bucht von San Francisco und in San Diego." },
-    { "icon": "shield", "titel": "Zahlungskräftige Mieter", "kurz": "53 % der Miete von großen Firmen.", "text": "53 % der Jahresmiete kamen Ende 2025 von Mietern mit guter Bonitätsnote oder von großen börsennotierten Konzernen." },
-    { "icon": "clock", "titel": "Lange Mietverträge", "kurz": "Im Schnitt noch 7,5 Jahre.", "text": "Die Verträge liefen Ende 2025 im Schnitt noch 7,5 Jahre, bei den 20 größten Mietern 9,7 Jahre. 97 % der Verträge enthalten jährliche Mieterhöhungen." }
+    {
+      "icon": "pin",
+      "titel": "Standorte bei den Forschern",
+      "kurz": "Boston, San Francisco, San Diego.",
+      "text": "Die Gebäude stehen in den großen Biotech-Regionen der USA, unter anderem im Großraum Boston, in der Bucht von San Francisco und in San Diego."
+    },
+    {
+      "icon": "shield",
+      "titel": "Zahlungskräftige Mieter",
+      "kurz": "57 % der Miete von großen Firmen.",
+      "text": "57 % der Jahresmiete kamen Ende September 2026 von Mietern mit guter Bonitätsnote oder von großen börsennotierten Konzernen."
+    },
+    {
+      "icon": "clock",
+      "titel": "Lange Mietverträge",
+      "kurz": "Im Schnitt noch 7,7 Jahre.",
+      "text": "Die Verträge liefen Ende September 2026 im Schnitt noch 7,7 Jahre, bei den 20 größten Mietern 10,0 Jahre."
+    }
   ],
   "risiken": [
-    { "icon": "down", "titel": "Hohe Abschreibungen", "kurz": "2,2 Mrd. $ Wertminderung in 2025.", "text": "2025 schrieb Alexandria 2,2 Mrd. $ auf Immobilien ab. Bei 3,03 Mrd. $ Erlös stand am Ende ein Jahresverlust von 1,43 Mrd. $." },
-    { "icon": "home", "titel": "Mehr Leerstand", "kurz": "Auslastung bei 90,9 %.", "text": "Ende 2025 waren 90,9 % der betriebenen Flächen in Nordamerika belegt. Für Ende 2026 nannte das Unternehmen selbst eine Spanne von 87,7 bis 89,3 %." },
-    { "icon": "dollar", "titel": "Gekürzte Dividende", "kurz": "Minus 45 % im vierten Quartal.", "text": "Die Quartalsdividende sank Ende 2025 von 1,32 $ auf 0,72 $ je Aktie. Das Unternehmen begründete das mit dem Schutz der Bilanz und der Liquidität." }
+    {
+      "icon": "down",
+      "titel": "Hohe Abschreibungen",
+      "kurz": "637,9 Mio. $ im dritten Quartal 2026.",
+      "text": "2025 schrieb Alexandria 2,2 Mrd. $ auf Immobilien ab. In den ersten neun Monaten 2026 kamen 865,9 Mio. $ dazu, vor allem auf Gebäude, die verkauft werden sollen."
+    },
+    {
+      "icon": "home",
+      "titel": "Mehr Leerstand",
+      "kurz": "Auslastung bei 87,1 %.",
+      "text": "Ende September 2026 waren 87,1 % der betriebenen Flächen belegt, Ende 2025 waren es in Nordamerika 90,9 %. Für Ende 2026 nennt das Unternehmen 86,2 bis 87,8 %."
+    },
+    {
+      "icon": "dollar",
+      "titel": "Gekürzte Dividende",
+      "kurz": "0,72 $ statt 1,32 $ je Quartal.",
+      "text": "Ende 2025 sank die Quartalsdividende von 1,32 $ auf 0,72 $ je Aktie, zum Schutz von Bilanz und Liquidität. Im dritten Quartal 2026 blieb sie bei 0,72 $."
+    }
   ],
   "quiz": {
     "frage": "An wen vermietet Alexandria vor allem?",
-    "optionen": ["Supermärkte", "Pharma- und Biotechfirmen", "Hotelketten"],
+    "optionen": [
+      "Supermärkte",
+      "Pharma- und Biotechfirmen",
+      "Hotelketten"
+    ],
     "richtig": 1,
     "text": "Alexandria hat sich auf Labor- und Forschungsgebäude spezialisiert."
   },
   "belege": [
-    { "titel": "Alexandria Real Estate Equities: Mitteilung zum vierten Quartal und Gesamtjahr 2025 (mit Zusatzdaten)", "url": "https://s2.q4cdn.com/884574073/files/doc_news/2026/01/4Q25-Supp-Press-Release.pdf", "abgerufen": "2026-12-06" },
-    { "titel": "Alexandria Real Estate Equities: Bericht zum vierten Quartal 2025", "url": "https://www.are.com/fs/2025q4.pdf", "abgerufen": "2026-12-06" },
-    { "titel": "Zacks: Alexandria's Q4 AFFO & Revenues Beat Estimates, Occupancy Decline Y/Y", "url": "https://finviz.com/news/288721/alexandrias-q4-affo-revenues-beat-estimates-occupancy-decline-yy", "abgerufen": "2026-12-06" }
+    {
+      "titel": "Alexandria Real Estate Equities: Ergebnisse drittes Quartal 2026 (Pressemitteilung, 26.10.2026)",
+      "url": "https://finviz.com/news/408084/alexandria-real-estate-equities-inc-reports-3q26-and-ytd-3q26-net-loss-per-share-diluted-of-374-and-206-respectively-and-3q26-and-ytd-3q26-ffo-per-share-diluted-as-adjusted-of-154-and-500-respectively",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "SEC: Finanzdaten von Alexandria (XBRL, Quartalsbericht zum 30.09.2026)",
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001035443.json",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Alexandria Real Estate Equities: Mitteilung zum vierten Quartal und Gesamtjahr 2025 (mit Zusatzdaten)",
+      "url": "https://s2.q4cdn.com/884574073/files/doc_news/2026/01/4Q25-Supp-Press-Release.pdf",
+      "abgerufen": "2026-12-06"
+    }
   ]
 }

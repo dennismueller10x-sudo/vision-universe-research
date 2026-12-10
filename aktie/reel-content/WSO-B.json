@@ -1,42 +1,128 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "WSO-B",
-  "stand": "2026-12-07",
+  "stand": "2026-12-09",
+  "datenstand": "2026-09-30",
   "hook": "Kein Hersteller, sondern der Händler, bei dem *Installateure* einkaufen.",
-  "satz": "Watsco verkauft Klimaanlagen, Heizungen, Ersatzteile und Kältetechnik an Handwerksbetriebe, die sie bei Kunden einbauen.",
+  "satz": "Watsco verkauft Klimaanlagen, Heizungen, Ersatzteile und Kältetechnik an Handwerksbetriebe. 2026 kamen die Händler Jackson Supply und Granite Group dazu.",
   "karte": "Großhandel für Klimatechnik",
   "bausteine": [
-    { "icon": "box", "name": "Großhandel" },
-    { "icon": "home", "name": "Klimaanlagen" },
-    { "icon": "gear", "name": "Ersatzteile" }
+    {
+      "icon": "box",
+      "name": "Großhandel"
+    },
+    {
+      "icon": "home",
+      "name": "Klimaanlagen"
+    },
+    {
+      "icon": "gear",
+      "name": "Ersatzteile"
+    }
   ],
   "geldquellen": {
     "gj": 2025,
     "items": [
-      { "name": "Klimageräte", "icon": "home", "anteil": 67, "text": "Klimaanlagen, Wärmepumpen und Heizungen. 2025 sank dieser Umsatz um 7 %." },
-      { "name": "Teile und Zubehör", "icon": "gear", "anteil": 29, "text": "Ersatzteile, Kältemittel, Leitungen und Werkzeug für Installateure." },
-      { "name": "Gewerbekälte", "icon": "food", "anteil": 4, "text": "Kühltechnik für Supermärkte, Restaurants und Gewerbe." }
+      {
+        "name": "Klimageräte",
+        "icon": "home",
+        "anteil": 67,
+        "text": "Klimaanlagen, Wärmepumpen und Heizungen. 2025 sank dieser Umsatz um 7 %."
+      },
+      {
+        "name": "Teile und Zubehör",
+        "icon": "gear",
+        "anteil": 29,
+        "text": "Ersatzteile, Kältemittel, Leitungen und Werkzeug für Installateure."
+      },
+      {
+        "name": "Gewerbekälte",
+        "icon": "food",
+        "anteil": 4,
+        "text": "Kühltechnik für Supermärkte, Restaurants und Gewerbe."
+      }
     ]
   },
   "staerken": [
-    { "icon": "loop", "titel": "Ersatzbedarf", "kurz": "Alte Geräte müssen ersetzt werden.", "text": "Ein großer Teil der Nachfrage entsteht, wenn alte Klimaanlagen ausfallen. Das passiert auch in schwachen Jahren." },
-    { "icon": "pct", "titel": "Rekord bei der Bruttomarge", "kurz": "28,0 % im Jahr 2025.", "text": "Trotz 5 % weniger Umsatz erreichte die Bruttomarge 2025 mit 28,0 % einen Rekord." },
-    { "icon": "pin", "titel": "Dichtes Filialnetz", "kurz": "Teile schnell beim Installateur.", "text": "Viele Standorte nahe bei den Kunden sorgen dafür, dass Handwerker Geräte und Teile schnell abholen können." }
+    {
+      "icon": "loop",
+      "titel": "Ersatzbedarf",
+      "kurz": "Alte Geräte müssen ersetzt werden.",
+      "text": "Ein großer Teil der Nachfrage entsteht, wenn alte Klimaanlagen ausfallen. Im dritten Quartal 2026 wuchs der Absatz von Wohngeräten wieder, um 5 % mehr Stück."
+    },
+    {
+      "icon": "pin",
+      "titel": "Mehr Filialen durch Zukäufe",
+      "kurz": "Jackson Supply und Granite Group.",
+      "text": "Im Juni 2026 kam Jackson Supply (rund 230 Mio. $ Umsatz, 25 Standorte) dazu, im Oktober 2026 die Granite Group (rund 500 Mio. $, 82 Standorte im Nordosten der USA)."
+    },
+    {
+      "icon": "dollar",
+      "titel": "Mehr Geld aus dem Geschäft",
+      "kurz": "304 Mio. $ in neun Monaten.",
+      "text": "In den ersten neun Monaten 2026 flossen 304 Mio. $ aus dem laufenden Geschäft zu, 79 % mehr als im Vorjahreszeitraum. Die Dividende stieg im April 2026 um 10 %."
+    }
   ],
   "risiken": [
-    { "icon": "flask", "titel": "Neue Kältemittel-Regeln", "kurz": "Umstieg auf A2L-Geräte.", "text": "Neue Vorschriften zwangen 2025 zum Wechsel auf Geräte mit A2L-Kältemitteln. Das störte den Absatz von Klimageräten." },
-    { "icon": "home", "titel": "Wetter und Wohnungsbau", "kurz": "Milde Sommer, weniger Neubau.", "text": "Ein kühler Sommer oder wenig Neubau senkt die Nachfrage nach neuen Anlagen spürbar." },
-    { "icon": "down", "titel": "Rückläufiger Umsatz", "kurz": "Minus 5 % im Jahr 2025.", "text": "2025 sank der Umsatz um 5 % auf 7,24 Mrd. $, der operative Gewinn um 8 % auf 720 Mio. $." }
+    {
+      "icon": "pct",
+      "titel": "Sinkende Bruttomarge",
+      "kurz": "26,4 % statt 27,5 % im dritten Quartal.",
+      "text": "Im dritten Quartal 2026 sank die Bruttomarge auf 26,4 %. Der operative Gewinn fiel trotz 7 % mehr Umsatz um 4 % auf 225 Mio. $. Gründe laut Watsco: Kundenmix und Herstellerpreise."
+    },
+    {
+      "icon": "home",
+      "titel": "Wetter und Bauwirtschaft",
+      "kurz": "Milde Sommer, weniger Neubau.",
+      "text": "Ein kühler Sommer oder wenig Neubau senkt die Nachfrage nach neuen Anlagen spürbar. Gewerbegeräte lagen im dritten Quartal 2026 um 5 % unter dem Vorjahr."
+    },
+    {
+      "icon": "gear",
+      "titel": "Zukäufe eingliedern",
+      "kurz": "Zwei größere Händler in einem Jahr.",
+      "text": "Jackson Supply und Granite Group müssen in das Filialnetz eingebunden werden. Granite bringt zudem Sanitärprodukte, ein für Watsco neueres Feld. Bezahlt wurde teils mit neuen Aktien."
+    }
   ],
   "quiz": {
     "frage": "Was bringt Watsco den meisten Umsatz?",
-    "optionen": ["Ersatzteile", "Klimageräte", "Gewerbekälte"],
+    "optionen": [
+      "Ersatzteile",
+      "Klimageräte",
+      "Gewerbekälte"
+    ],
     "richtig": 1,
-    "text": "Klimageräte brachten 2025 rund 67 % des Umsatzes, Teile und Zubehör 29 %."
+    "text": "Klimageräte brachten 2025 rund 67 % des Umsatzes, Teile und Zubehör 29 %. Im dritten Quartal 2026 war es ebenfalls rund 67 %."
   },
   "belege": [
-    { "titel": "Watsco: Geschäftsbericht 2025, Anlage zum Form 10-K (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/105016/000119312526082486/wso-ex13.htm", "abgerufen": "2026-12-06" },
-    { "titel": "Watsco Reports Record Full Year Gross Margin (Pressemitteilung)", "url": "https://www.nasdaq.com/press-release/watsco-reports-record-full-year-gross-margin-meets-inventory-reduction-target-and", "abgerufen": "2026-12-06" },
-    { "titel": "Modern Distribution Management: Watsco 2025 Sales Ended Down 5%, but Margins Rise to Annual Record", "url": "https://www.mdm.com/news/operations/earnings/watsco-2025-sales-ended-down-5-but-margins-rise-to-annual-record/", "abgerufen": "2026-12-06" }
+    {
+      "titel": "Watsco: Form 10-Q, drittes Quartal 2026 (SEC)",
+      "url": "https://www.sec.gov/Archives/edgar/data/105016/000119312526451798/wso-20260930.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Watsco: Ergebnisse drittes Quartal 2026 (Form 8-K, Anlage 99.1, SEC)",
+      "url": "https://www.sec.gov/Archives/edgar/data/105016/000119312526432680/wso-ex99_1.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Watsco: Form 8-K, Übernahme der Granite Group (SEC)",
+      "url": "https://www.sec.gov/Archives/edgar/data/105016/000119312526394393/wso-20260912.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Watsco: Form 8-K, neue Kreditlinie 750 Mio. $ (Oktober 2026, SEC)",
+      "url": "https://www.sec.gov/Archives/edgar/data/105016/000119312526434422/wso-20261021.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Watsco: Geschäftsbericht 2025, Anlage zum Form 10-K (SEC)",
+      "url": "https://www.sec.gov/Archives/edgar/data/105016/000119312526082486/wso-ex13.htm",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "Watsco Reports Record Full Year Gross Margin (Pressemitteilung)",
+      "url": "https://www.nasdaq.com/press-release/watsco-reports-record-full-year-gross-margin-meets-inventory-reduction-target-and",
+      "abgerufen": "2026-12-06"
+    }
   ]
 }

@@ -1,33 +1,36 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "PCSA",
-  "stand": "2026-12-07",
-  "hook": "Neue Krebsmittel aus *alten* Wirkstoffen.",
-  "satz": "Biotech-Firma aus Maryland, die bekannte Krebsmedikamente so verändert, dass sie im Körper anders verarbeitet werden und besser verträglich sein sollen.",
+  "stand": "2026-12-09",
+  "datenstand": "2026-09-30",
+  "hook": "Aus einer Krebs-Biotech wurde per Zukauf eine *Immunologie*-Firma.",
+  "satz": "Biotech-Firma aus Florida, früher mit Krebsmitteln, seit dem Kauf von Vidya im Juli 2026 mit dem Wirkstoff VT-7208 gegen Allergie und Entzündung.",
   "karte": "Biotech ohne Umsatz",
   "bausteine": [
     { "icon": "flask", "name": "Forschung" },
-    { "icon": "health", "name": "Krebsstudien" },
+    { "icon": "health", "name": "Studien" },
     { "icon": "key", "name": "Lizenzen" }
   ],
   "staerken": [
-    { "icon": "flask", "titel": "Bekannte Wirkstoffe", "kurz": "Basis sind zugelassene Mittel.", "text": "Processa verändert, wie der Körper bestehende Krebsmittel wie Capecitabin abbaut oder verteilt. Die Grundwirkstoffe sind seit Jahren bekannt." },
-    { "icon": "health", "titel": "Phase-2-Studie läuft", "kurz": "NGC-Cap bei Brustkrebs.", "text": "NGC-Cap kombiniert PCS6422, das das Enzym DPD hemmt, mit Capecitabin. Die Studie vergleicht zwei Dosen mit der üblichen Capecitabin-Therapie." },
-    { "icon": "gem", "titel": "Weitere Kandidaten", "kurz": "NGC-Iri in der Vorklinik.", "text": "NGC-Iri ist eine Abwandlung von SN-38 und soll gezielter in Krebszellen gelangen. Zwei weitere Mittel sollen auslizenziert werden." }
+    { "icon": "gem", "titel": "Neuer Hauptkandidat", "kurz": "VT-7208 per Zukauf.", "text": "Am 28. Juli 2026 kaufte Processa Vidya Therapeutics für 175,0 Mio. $. VT-7208 soll in drei Phase-2-Studien gegen Nahrungsmittelallergie, Nesselsucht und Multiple Sklerose laufen." },
+    { "icon": "wallet", "titel": "Frisches Kapital", "kurz": "180,2 Mio. $ Ende September 2026.", "text": "Eine Privatplatzierung brachte brutto 200,0 Mio. $. Ende September 2026 lagen 180,2 Mio. $ in der Kasse, nach 5,5 Mio. $ Ende 2025. Laut Firma reicht das bis in die zweite Hälfte 2029." },
+    { "icon": "users", "titel": "Neue Führung", "kurz": "Executive Chair und COO neu.", "text": "Im Oktober 2026 wurde Sheila Gujrathi nicht angestellte Executive Chair, im November 2026 kam Gregory Flesher als Chief Operating Officer, zuvor Chef von Reneo und Ambros." }
   ],
   "risiken": [
-    { "icon": "wallet", "titel": "Wenig Geld", "kurz": "5,5 Mio. $ Ende 2025.", "text": "Ende 2025 lagen 5,5 Mio. $ in der Kasse bei 13,6 Mio. $ Verlust im Jahr. Laut 10-K braucht die Firma im zweiten Quartal 2026 neues Kapital." },
-    { "icon": "scale", "titel": "Fortbestand fraglich", "kurz": "Going-Concern-Hinweis im 10-K.", "text": "Der Jahresbericht nennt erhebliche Zweifel am Fortbestand der Firma. Neue Aktien zur Finanzierung verwässern bestehende Aktionäre." },
-    { "icon": "flask", "titel": "Ein Hauptprojekt", "kurz": "Alles hängt an NGC-Cap.", "text": "Ohne Umsatz hängt der Wert vor allem an einer Studie mit geplant 60 bis 90 Patientinnen. Schwache Daten würden die Firma hart treffen." }
+    { "icon": "down", "titel": "Hoher Verlust", "kurz": "183,2 Mio. $ im 3. Quartal 2026.", "text": "Im dritten Quartal 2026 stand ein Nettoverlust von 183,2 Mio. $, vor allem wegen 178,0 Mio. $ Forschungsaufwand aus dem Vidya-Kauf. Im Quartal davor waren es 3,3 Mio. $." },
+    { "icon": "scale", "titel": "Fortbestand fraglich", "kurz": "Going-Concern-Hinweis im 10-Q.", "text": "Der Quartalsbericht zum 30. September 2026 nennt erhebliche Zweifel am Fortbestand, weil bei ausbleibender Aktionärszustimmung zur Umwandlung der Vorzugsaktien eine Barzahlung drohen kann." },
+    { "icon": "flask", "titel": "Börsenhinweis und Studienende", "kurz": "Nasdaq-Mindestkapital unterschritten.", "text": "Am 19. November 2026 meldete Nasdaq, dass das Eigenkapital unter 2,5 Mio. $ liegt; bis 4. Januar 2027 ist ein Plan fällig. Die Krebsstudie NGC-Cap wird beendet." }
   ],
   "quiz": {
-    "frage": "Wie viele Beschäftigte hatte Processa im März 2026?",
-    "optionen": ["12", "120", "1.200"],
+    "frage": "Was kaufte Processa im Juli 2026 für 175 Mio. $?",
+    "optionen": ["Vidya Therapeutics", "Eine Klinikkette", "Eine Chip-Fabrik"],
     "richtig": 0,
-    "text": "Laut Jahresbericht waren es 12 Voll- und Teilzeitkräfte. Studien werden über externe Dienstleister geführt."
+    "text": "Mit Vidya Therapeutics kam der Wirkstoff VT-7208 zu Processa, der in drei Phase-2-Studien getestet werden soll."
   },
   "belege": [
     { "titel": "Processa Pharmaceuticals: Form 10-K für das Geschäftsjahr 2025 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1533743/000149315226011204/form10-k.htm", "abgerufen": "2026-12-07" },
-    { "titel": "RTTNews: Processa nears interim data for Phase 2 NGC-Cap breast cancer study", "url": "https://www.rttnews.com/amp/3613775/processa-nears-q1-interim-data-for-phase-2-ngc-cap-breast-cancer-study.aspx", "abgerufen": "2026-12-07" }
+    { "titel": "Processa: Form 10-Q zum 30.09.2026 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1533743/000149315226051827/form10-q.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Processa: Form 8-K zur Nasdaq-Mitteilung vom 19.11.2026 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1533743/000114036126045720/ef20086244_8k.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Processa: Form 8-K zur Berufung des COO, 04.11.2026 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1533743/000114036126041901/ef20084865_8k.htm", "abgerufen": "2026-12-09" }
   ]
 }

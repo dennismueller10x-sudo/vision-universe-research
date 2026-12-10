@@ -1,23 +1,58 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "HBM",
-  "stand": "2026-12-06",
+  "stand": "2026-12-09",
+  "datenstand": "2026-09-30",
   "hook": "Ein Kupferkonzern, dessen Umsatz zu fast 40 % aus *Gold* kommt.",
-  "satz": "Hudbay fördert Kupfer und Gold in Minen in Peru und Kanada und plant ein großes Kupferprojekt in Arizona.",
+  "satz": "Hudbay fördert Kupfer und Gold in Peru und Kanada und hat 2026 mit Mitsubishi den Bau der Kupfermine Copper World in Arizona beschlossen.",
   "karte": "Kupfer- und Goldförderer",
   "bausteine": [
-    { "icon": "factory", "name": "Kupfer" },
-    { "icon": "gem", "name": "Gold" },
-    { "icon": "pin", "name": "Minen" }
+    {
+      "icon": "factory",
+      "name": "Kupfer"
+    },
+    {
+      "icon": "gem",
+      "name": "Gold"
+    },
+    {
+      "icon": "pin",
+      "name": "Minen"
+    }
   ],
   "geldquellen": {
     "gj": 2025,
     "items": [
-      { "name": "Kupfer", "icon": "factory", "anteil": 53, "text": "Das Hauptprodukt: 1.171,7 Mio. $ Erlös, vor allem aus der Mine Constancia in Peru." },
-      { "name": "Gold", "icon": "gem", "anteil": 38, "text": "858,2 Mio. $ Erlös, viel davon aus den Minen in Manitoba (Kanada)." },
-      { "name": "Silber", "icon": "coin", "anteil": 4, "text": "Fällt beim Abbau von Kupfer und Gold mit an. 90,7 Mio. $ Erlös." },
-      { "name": "Molybdän", "icon": "gear", "anteil": 3, "text": "Ein Stahlveredler aus Peru. 65,7 Mio. $ Erlös." },
-      { "name": "Zink", "icon": "box", "anteil": 2, "text": "Kleiner Nebenertrag aus Manitoba. 43,2 Mio. $ Erlös." }
+      {
+        "name": "Kupfer",
+        "icon": "factory",
+        "anteil": 53,
+        "text": "Das Hauptprodukt: 1.171,7 Mio. $ Erlös, vor allem aus der Mine Constancia in Peru."
+      },
+      {
+        "name": "Gold",
+        "icon": "gem",
+        "anteil": 38,
+        "text": "858,2 Mio. $ Erlös, viel davon aus den Minen in Manitoba (Kanada)."
+      },
+      {
+        "name": "Silber",
+        "icon": "coin",
+        "anteil": 4,
+        "text": "Fällt beim Abbau von Kupfer und Gold mit an. 90,7 Mio. $ Erlös."
+      },
+      {
+        "name": "Molybdän",
+        "icon": "gear",
+        "anteil": 3,
+        "text": "Ein Stahlveredler aus Peru. 65,7 Mio. $ Erlös."
+      },
+      {
+        "name": "Zink",
+        "icon": "box",
+        "anteil": 2,
+        "text": "Kleiner Nebenertrag aus Manitoba. 43,2 Mio. $ Erlös."
+      }
     ]
   },
   "schaetzfrage": {
@@ -27,24 +62,80 @@
     "text": "Laut Hudbay kamen 2025 38 % des Umsatzes aus Gold, im vierten Quartal sogar 41 %."
   },
   "staerken": [
-    { "icon": "pct", "titel": "Niedrige Kosten in Peru", "kurz": "1,08 $ Barkosten je Pfund Kupfer.", "text": "In Peru lagen die Barkosten 2025 bei 1,08 $ je Pfund Kupfer und damit unter der eigenen Planspanne." },
-    { "icon": "gem", "titel": "Zwei Metalle", "kurz": "Kupfer und Gold tragen den Umsatz.", "text": "Mit 267.934 Unzen Gold und 118.188 Tonnen Kupfer 2025 hängt Hudbay nicht nur an einem Metallpreis." },
-    { "icon": "users", "titel": "Partner für Arizona", "kurz": "Mitsubishi zahlt 600 Mio. $ für 30 %.", "text": "Für das Projekt Copper World in Arizona ist seit Januar 2026 Mitsubishi mit 30 % beteiligt. Das senkt den eigenen Kapitalbedarf." }
+    {
+      "icon": "pct",
+      "titel": "Niedrige Kosten in Peru",
+      "kurz": "1,08 $ Barkosten je Pfund Kupfer.",
+      "text": "In Peru lagen die Barkosten 2025 bei 1,08 $ je Pfund Kupfer und damit unter der eigenen Planspanne."
+    },
+    {
+      "icon": "gem",
+      "titel": "Zwei Metalle",
+      "kurz": "Kupfer und Gold tragen den Umsatz.",
+      "text": "Mit 267.934 Unzen Gold und 118.188 Tonnen Kupfer 2025 hängt Hudbay nicht nur an einem Metallpreis."
+    },
+    {
+      "icon": "users",
+      "titel": "Partner für Arizona",
+      "kurz": "Mitsubishi zahlt 600 Mio. $ für 30 %.",
+      "text": "An Copper World in Arizona ist seit Januar 2026 Mitsubishi mit 30 % beteiligt. Ende September 2026 lag die Nettoverschuldung praktisch bei null, nach 439,7 Mio. $ Ende 2025."
+    }
   ],
   "risiken": [
-    { "icon": "chart", "titel": "Schwankende Metallpreise", "kurz": "Kupfer- und Goldpreis bestimmen alles.", "text": "Hudbay kann seine Preise nicht selbst festlegen. Fallen Kupfer oder Gold an den Weltmärkten, sinken Umsatz und Gewinn direkt." },
-    { "icon": "bolt", "titel": "Störungen im Betrieb", "kurz": "Waldbrände legten 2025 Manitoba lahm.", "text": "2025 mussten Standorte in Manitoba wegen Waldbränden geräumt werden, und Produktion verschob sich. Auch in Peru gab es eine Unterbrechung." },
-    { "icon": "building", "titel": "Große Bauprojekte", "kurz": "Neue Minen kosten Milliarden.", "text": "Copper World soll erst nach einer Machbarkeitsstudie beschlossen werden. Solche Projekte können teurer werden oder sich verzögern." }
+    {
+      "icon": "chart",
+      "titel": "Schwankende Metallpreise",
+      "kurz": "Kupfer- und Goldpreis bestimmen alles.",
+      "text": "Hudbay kann seine Preise nicht selbst festlegen. Fallen Kupfer oder Gold an den Weltmärkten, sinken Umsatz und Gewinn direkt."
+    },
+    {
+      "icon": "bolt",
+      "titel": "Störungen im Betrieb",
+      "kurz": "Waldbrände legten 2025 Manitoba lahm.",
+      "text": "2025 mussten Standorte in Manitoba wegen Waldbränden geräumt werden, und Produktion verschob sich. Auch in Peru gab es eine Unterbrechung."
+    },
+    {
+      "icon": "building",
+      "titel": "Große Bauprojekte",
+      "kurz": "Copper World kostet rund 2 Mrd. $.",
+      "text": "Im Oktober 2026 fiel der Baubeschluss für Copper World, erste Förderung ist für das zweite Halbjahr 2029 geplant. Anfangsinvestition: 2,07 Mrd. $. Solche Projekte können teurer werden."
+    }
   ],
   "quiz": {
     "frage": "In welchem Land liegt Hudbays größte Kupfermine?",
-    "optionen": ["Chile", "Peru", "Australien"],
+    "optionen": [
+      "Chile",
+      "Peru",
+      "Australien"
+    ],
     "richtig": 1,
     "text": "Peru lieferte 2025 85.155 der 118.188 Tonnen Kupfer, also mehr als zwei Drittel."
   },
   "belege": [
-    { "titel": "Hudbay: Rekordergebnis viertes Quartal und Gesamtjahr 2025 (Pressemitteilung)", "url": "https://hudbayminerals.com/investors/press-releases/press-release-details/2026/Hudbay-Delivers-Record-Fourth-Quarter-and-Full-Year-2025-Results-Achieves-2025-Consolidated-Copper-and-Gold-Production-and-Cost-Guidance/default.aspx", "abgerufen": "2026-12-06" },
-    { "titel": "Hudbay: Lagebericht (MD&A) zum Geschäftsjahr 2025, Umsatz nach Metallen", "url": "https://s23.q4cdn.com/405985100/files/doc_financials/2025/q4/MDA226.pdf", "abgerufen": "2026-12-06" },
-    { "titel": "Hudbay: Jahresbericht 2025", "url": "https://s23.q4cdn.com/405985100/files/doc_downloads/2026/05/Hudbay-2025-Annual-Report.pdf", "abgerufen": "2026-12-06" }
+    {
+      "titel": "Hudbay: Ergebnisse drittes Quartal 2026 (Pressemitteilung, 12.11.2026; auch Form 6-K)",
+      "url": "https://finviz.com/news/421405/hudbay-delivers-record-third-quarter-2026-results-further-improves-cost-guidance-and-advances-copper-growth-pipeline",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Hudbay: Form 6-K mit Zwischenbericht zum 30.09.2026 (SEC, Filing-Index)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1322422/000106299326005991/",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Hudbay: Rekordergebnis viertes Quartal und Gesamtjahr 2025 (Pressemitteilung)",
+      "url": "https://hudbayminerals.com/investors/press-releases/press-release-details/2026/Hudbay-Delivers-Record-Fourth-Quarter-and-Full-Year-2025-Results-Achieves-2025-Consolidated-Copper-and-Gold-Production-and-Cost-Guidance/default.aspx",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "Hudbay: Lagebericht (MD&A) zum Geschäftsjahr 2025, Umsatz nach Metallen",
+      "url": "https://s23.q4cdn.com/405985100/files/doc_financials/2025/q4/MDA226.pdf",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "Hudbay: Jahresbericht 2025",
+      "url": "https://s23.q4cdn.com/405985100/files/doc_downloads/2026/05/Hudbay-2025-Annual-Report.pdf",
+      "abgerufen": "2026-12-06"
+    }
   ]
 }

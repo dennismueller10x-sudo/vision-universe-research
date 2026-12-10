@@ -1,21 +1,41 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "SRE",
-  "stand": "2026-12-06",
+  "stand": "2026-12-09",
+  "datenstand": "2026-09-30",
   "hook": "Sitz in Kalifornien, aber das größte Wachstum liegt in *Texas*.",
   "satz": "Ein Energiekonzern aus San Diego mit Gas- und Stromversorgern in Kalifornien und der Mehrheit am texanischen Stromnetzbetreiber Oncor.",
   "karte": "Gas und Strom in zwei Staaten",
   "bausteine": [
-    { "icon": "drop", "name": "Erdgas" },
-    { "icon": "bolt", "name": "Strom" },
-    { "icon": "antenna", "name": "Netze" }
+    {
+      "icon": "drop",
+      "name": "Erdgas"
+    },
+    {
+      "icon": "bolt",
+      "name": "Strom"
+    },
+    {
+      "icon": "antenna",
+      "name": "Netze"
+    }
   ],
   "segmente": {
     "gj": 2025,
     "einheit": "Mrd. $",
     "items": [
-      { "name": "Kalifornien", "icon": "home", "umsatz": 11.82, "text": "SDG&E und SoCalGas: rund 7,1 Mio. Gas- und 1,6 Mio. Stromzähler. 11,82 Mrd. $ Umsatz, 1,43 Mrd. $ Gewinn." },
-      { "name": "Infrastruktur", "icon": "globe", "umsatz": 1.97, "text": "Flüssiggas-Terminals, Pipelines und Kraftwerke in den USA und Mexiko. 1,97 Mrd. $ Umsatz, 2025 ein Verlust von 0,16 Mrd. $." }
+      {
+        "name": "Kalifornien",
+        "icon": "home",
+        "umsatz": 11.82,
+        "text": "SDG&E und SoCalGas: rund 7,1 Mio. Gas- und 1,6 Mio. Stromzähler. 11,82 Mrd. $ Umsatz, 1,43 Mrd. $ Gewinn."
+      },
+      {
+        "name": "Infrastruktur",
+        "icon": "globe",
+        "umsatz": 1.97,
+        "text": "Flüssiggas-Terminals, Pipelines, Kraftwerke. 1,97 Mrd. $ Umsatz, 2025 Verlust von 0,16 Mrd. $. Seit 12.11.2026 hält Sempra nur noch 25 %."
+      }
     ]
   },
   "schaetzfrage": {
@@ -25,23 +45,80 @@
     "text": "Sempra hält 80,25 % an Oncor. Weil Oncor nur als Beteiligung zählt, taucht sein Umsatz bei Sempra nicht auf."
   },
   "staerken": [
-    { "icon": "antenna", "titel": "Texas-Netz Oncor", "kurz": "4,1 Mio. Zähler, 861 Mio. $ Gewinn.", "text": "Oncor liefert Strom an rund 4,1 Millionen Zähler in Texas. Die Texas-Sparte steuerte 2025 einen Gewinn von 861 Mio. $ bei, obwohl sie keinen eigenen Umsatz ausweist." },
-    { "icon": "lock", "titel": "Regulierte Netze", "kurz": "Tarife genehmigt die Aufsicht.", "text": "Die Versorger in Kalifornien und Texas haben in ihren Gebieten keinen direkten Wettbewerber. Die Aufsichtsbehörden genehmigen die Tarife und damit die Rendite auf das Kapital." },
-    { "icon": "dollar", "titel": "Geld aus Anteilsverkauf", "kurz": "10 Mrd. $ für 45 % der Infrastruktur.", "text": "Sempra hat vereinbart, 45 % an seiner Infrastruktur-Tochter für 10 Mrd. $ an den Finanzinvestor KKR abzugeben. Das Geld soll den Ausbau der Netze in Texas und Kalifornien mitfinanzieren." }
+    {
+      "icon": "antenna",
+      "titel": "Texas-Netz Oncor",
+      "kurz": "4,1 Mio. Zähler, 861 Mio. $ Gewinn.",
+      "text": "Oncor liefert Strom an rund 4,1 Millionen Zähler in Texas. Die Texas-Sparte steuerte 2025 einen Gewinn von 861 Mio. $ bei, obwohl sie keinen eigenen Umsatz ausweist."
+    },
+    {
+      "icon": "lock",
+      "titel": "Regulierte Netze",
+      "kurz": "Tarife genehmigt die Aufsicht.",
+      "text": "Die Versorger in Kalifornien und Texas haben in ihren Gebieten keinen direkten Wettbewerber. Die Aufsichtsbehörden genehmigen die Tarife und damit die Rendite auf das Kapital."
+    },
+    {
+      "icon": "dollar",
+      "titel": "Geld aus Anteilsverkauf",
+      "kurz": "4,56 Mrd. $ bar beim Abschluss.",
+      "text": "Am 12.11.2026 schloss Sempra den Verkauf von 45 % der Infrastruktur-Tochter an KKR ab. Sempra erhielt 4,56 Mrd. $ in bar, der Rest folgt später. Sempra behält 25 %."
+    }
   ],
   "risiken": [
-    { "icon": "leaf", "titel": "Waldbrände in Kalifornien", "kurz": "Leitungen können Brände auslösen.", "text": "Lösen Stromleitungen einen Waldbrand aus, haften Versorger in Kalifornien weitgehend für die Schäden. Sempra nennt das in seinen Berichten als wesentliches Risiko für die Tochter SDG&E." },
-    { "icon": "gear", "titel": "Sehr hohe Investitionen", "kurz": "65 Mrd. $ in fünf Jahren geplant.", "text": "Von 2026 bis 2030 plant Sempra rund 65 Mrd. $, nach 56 Mrd. $ im Plan davor. Das muss finanziert werden, und die Aufsicht muss die Kosten in den Tarifen anerkennen." },
-    { "icon": "scale", "titel": "Abhängig von der Aufsicht", "kurz": "Kalifornien entscheidet über Tarife.", "text": "Der größte Teil des Umsatzes kommt aus Kalifornien, wo hohe Energiepreise politisch umstritten sind. Genehmigt die Aufsicht weniger als beantragt, sinkt der Gewinn." }
+    {
+      "icon": "leaf",
+      "titel": "Waldbrände in Kalifornien",
+      "kurz": "Leitungen können Brände auslösen.",
+      "text": "Lösen Stromleitungen einen Waldbrand aus, haften Versorger in Kalifornien weitgehend für die Schäden. Sempra nennt das in seinen Berichten als wesentliches Risiko für die Tochter SDG&E."
+    },
+    {
+      "icon": "gear",
+      "titel": "Sehr hohe Investitionen",
+      "kurz": "Rund 10 Mrd. $ in neun Monaten.",
+      "text": "In den neun Monaten bis 30.09.2026 investierten die Sempra-Firmen rund 10 Mrd. $. Für 2026 bis 2030 waren rund 65 Mrd. $ geplant. Die Aufsicht muss die Kosten in den Tarifen anerkennen."
+    },
+    {
+      "icon": "scale",
+      "titel": "Abhängig von der Aufsicht",
+      "kurz": "Kalifornien entscheidet über Tarife.",
+      "text": "Der größte Teil des Umsatzes kommt aus Kalifornien. Im dritten Quartal 2026 belasteten Kosten, die die Aufsicht nicht anerkannte, das Ergebnis mit 149 Mio. $ nach Steuern."
+    }
   ],
   "quiz": {
     "frage": "Wo liegt der Netzbetreiber Oncor, an dem Sempra die Mehrheit hält?",
-    "optionen": ["Kalifornien", "Texas", "Mexiko"],
+    "optionen": [
+      "Kalifornien",
+      "Texas",
+      "Mexiko"
+    ],
     "richtig": 1,
     "text": "Oncor betreibt Stromleitungen in Texas. Sempra hält 80,25 % der Anteile."
   },
   "belege": [
-    { "titel": "Sempra Reports 2025 Financial and Business Results (Mitteilung vom 26.02.2026, Sparten und Zähler)", "url": "https://sempra.mediaroom.com/2026-02-26-Sempra-Reports-2025-Financial-and-Business-Results", "abgerufen": "2026-12-06" },
-    { "titel": "Sempra: Ergebnisse 2025 (Investor Relations)", "url": "https://investor.sempra.com/node/46501", "abgerufen": "2026-12-06" }
+    {
+      "titel": "Sempra Reports 2025 Financial and Business Results (Mitteilung vom 26.02.2026, Sparten und Zähler)",
+      "url": "https://sempra.mediaroom.com/2026-02-26-Sempra-Reports-2025-Financial-and-Business-Results",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "Sempra: Ergebnisse 2025 (Investor Relations)",
+      "url": "https://investor.sempra.com/node/46501",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "Sempra Reports Third-Quarter 2026 Results (Form 8-K, Anlage 99.1)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1032208/000103220826000051/ex99_1x20260930xearningsta.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Sempra: Form 8-K zum Abschluss des Anteilsverkaufs an KKR (12.11.2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1032208/000103220826000057/sempra-20261112.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Sempra: Quartalsbericht Form 10-Q zum 30.09.2026 (SEC)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1032208/000103220826000054/sre-20260930.htm",
+      "abgerufen": "2026-12-09"
+    }
   ]
 }

@@ -1,23 +1,58 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "EQX",
-  "stand": "2026-12-06",
-  "hook": "Über 40 % des Umsatzes holt dieser Goldförderer aus einer einzigen *Mine*.",
-  "satz": "Kanadischer Goldförderer mit Minen in Kanada, den USA und Nicaragua. Das Geschäft in Brasilien wurde Anfang 2026 verkauft.",
+  "stand": "2026-12-09",
+  "datenstand": "2026-09-30",
+  "hook": "Im dritten Quartal 2026 kam fast *60 %* des Goldes aus Kanada.",
+  "satz": "Kanadischer Goldförderer mit Minen in Kanada, den USA, Mexiko und Nicaragua. Seit Ende Juli 2026 gehören die Minen von Orla Mining dazu.",
   "karte": "Goldminen in Nord- und Mittelamerika",
   "bausteine": [
-    { "icon": "gem", "name": "Gold" },
-    { "icon": "pin", "name": "Minen" },
-    { "icon": "search", "name": "Exploration" }
+    {
+      "icon": "gem",
+      "name": "Gold"
+    },
+    {
+      "icon": "pin",
+      "name": "Minen"
+    },
+    {
+      "icon": "search",
+      "name": "Exploration"
+    }
   ],
   "geldquellen": {
     "gj": 2025,
     "items": [
-      { "name": "Greenstone (Kanada)", "icon": "gem", "anteil": 43, "text": "Große Tagebaumine in Ontario. 777,3 Mio. $ Umsatz, 223.843 Unzen Gold." },
-      { "name": "Nicaragua", "icon": "pin", "anteil": 27, "text": "Minen um die Werke Limon und Libertad, seit Juni 2025 im Konzern. 483,8 Mio. $ Umsatz." },
-      { "name": "Mesquite (USA)", "icon": "pin", "anteil": 16, "text": "Tagebau mit Haufenlaugung in Kalifornien. 286,8 Mio. $ Umsatz." },
-      { "name": "Valentine (Kanada)", "icon": "rocket", "anteil": 4, "text": "Neue Mine in Neufundland, liefert seit dem vierten Quartal 2025 Umsatz. 80,5 Mio. $." },
-      { "name": "Übrige", "icon": "dots", "anteil": 10, "text": "Weitere Minen und Projekte in den USA und Mexiko, darunter Pan und Los Filos." }
+      {
+        "name": "Greenstone (Kanada)",
+        "icon": "gem",
+        "anteil": 43,
+        "text": "Große Tagebaumine in Ontario. 777,3 Mio. $ Umsatz, 223.843 Unzen Gold."
+      },
+      {
+        "name": "Nicaragua",
+        "icon": "pin",
+        "anteil": 27,
+        "text": "Minen um die Werke Limon und Libertad, seit Juni 2025 im Konzern. 483,8 Mio. $ Umsatz."
+      },
+      {
+        "name": "Mesquite (USA)",
+        "icon": "pin",
+        "anteil": 16,
+        "text": "Tagebau mit Haufenlaugung in Kalifornien. 286,8 Mio. $ Umsatz."
+      },
+      {
+        "name": "Valentine (Kanada)",
+        "icon": "rocket",
+        "anteil": 4,
+        "text": "Neue Mine in Neufundland, liefert seit dem vierten Quartal 2025 Umsatz. 80,5 Mio. $."
+      },
+      {
+        "name": "Übrige",
+        "icon": "dots",
+        "anteil": 10,
+        "text": "Weitere Minen und Projekte in den USA und Mexiko, darunter Pan und Los Filos."
+      }
     ]
   },
   "schaetzfrage": {
@@ -27,24 +62,75 @@
     "text": "777,3 von 1.817,2 Mio. $ Umsatz der fortgeführten Geschäfte kamen 2025 aus Greenstone, rund 43 %."
   },
   "staerken": [
-    { "icon": "gem", "titel": "Zwei neue Minen in Kanada", "kurz": "Greenstone und Valentine.", "text": "Greenstone in Ontario und Valentine in Neufundland brachten 2025 zusammen rund 47 % des Umsatzes. Beide sind erst seit 2024 bzw. 2025 in Förderung." },
-    { "icon": "coin", "titel": "Höherer Goldpreis", "kurz": "3.465 $ statt 2.423 $ je Unze.", "text": "Der erzielte Durchschnittspreis je Unze Gold lag 2025 um gut 40 % über dem Vorjahr. Das hob Umsatz und Ergebnis deutlich." },
-    { "icon": "wallet", "titel": "Schulden abgebaut", "kurz": "Über 1,1 Mrd. $ weniger Schulden.", "text": "Laut Unternehmen sanken die Schulden 2025 um mehr als 1,1 Mrd. $. Zum ersten Mal kündigte Equinox eine Dividende an." }
+    {
+      "icon": "gem",
+      "titel": "Zwei neue Minen in Kanada",
+      "kurz": "Greenstone und Valentine.",
+      "text": "Greenstone in Ontario und Valentine in Neufundland brachten 2025 zusammen rund 47 % des Umsatzes. Beide sind erst seit 2024 bzw. 2025 in Förderung."
+    },
+    {
+      "icon": "coin",
+      "titel": "Höherer Goldpreis",
+      "kurz": "4.157 $ je Unze im dritten Quartal.",
+      "text": "Im dritten Quartal 2026 erzielte Equinox im Schnitt 4.157 $ je Unze, 2025 waren es 3.465 $. Der Quartalsumsatz erreichte 1,05 Mrd. $."
+    },
+    {
+      "icon": "wallet",
+      "titel": "Schulden abgebaut",
+      "kurz": "Ende September mehr Geld als Schulden.",
+      "text": "Ende September 2026 lagen die Barmittel um 15,9 Mio. $ über den Schulden von 512 Mio. $. Im August 2026 hob Equinox die Dividende um 50 % an."
+    }
   ],
   "risiken": [
-    { "icon": "down", "titel": "Abhängig vom Goldpreis", "kurz": "Ein Rohstoff, ein Preis.", "text": "Fast der ganze Umsatz ist Gold. Fällt der Goldpreis, sinken Umsatz und Gewinn, während die Kosten der Minen bleiben." },
-    { "icon": "gear", "titel": "Hochlauf bei Greenstone", "kurz": "Volle Kapazität noch nicht erreicht.", "text": "Greenstone war Ende 2025 noch im Hochlauf auf die volle Kapazität. Weil die Mine über 40 % des Umsatzes bringt, wiegen Störungen dort schwer." },
-    { "icon": "pin", "titel": "Länderrisiken", "kurz": "Nicaragua und Mexiko.", "text": "In Nicaragua birgt viel Kleinbergbau neben La Libertad Konfliktrisiken. Los Filos in Mexiko ist seit April 2025 auf unbestimmte Zeit stillgelegt." }
+    {
+      "icon": "down",
+      "titel": "Abhängig vom Goldpreis",
+      "kurz": "Ein Rohstoff, ein Preis.",
+      "text": "Fast der ganze Umsatz ist Gold. Fällt der Goldpreis, sinken Umsatz und Gewinn, während die Kosten der Minen bleiben."
+    },
+    {
+      "icon": "gear",
+      "titel": "Hochlauf bei Greenstone",
+      "kurz": "Reparatur bremste die Mine.",
+      "text": "Im August 2026 wurden bei Greenstone Mahlwalzen ersetzt, der Durchsatz sank auf 23.682 t pro Tag. Laut Unternehmen ist die Mine in der letzten Phase des Hochlaufs."
+    },
+    {
+      "icon": "pin",
+      "titel": "Länderrisiken",
+      "kurz": "Nicaragua und Mexiko.",
+      "text": "In Nicaragua birgt viel Kleinbergbau neben La Libertad Konfliktrisiken. Los Filos in Mexiko ist seit April 2025 auf unbestimmte Zeit stillgelegt."
+    }
   ],
   "quiz": {
-    "frage": "In welchem Land liegt Greenstone, die umsatzstärkste Mine?",
-    "optionen": ["Kanada", "Nicaragua", "USA"],
+    "frage": "Mit welcher Firma schloss sich Equinox Gold im Juli 2026 zusammen?",
+    "optionen": [
+      "Orla Mining",
+      "Barrick",
+      "Agnico Eagle"
+    ],
     "richtig": 0,
-    "text": "Greenstone liegt in Ontario, Kanada, und brachte 2025 rund 43 % des Umsatzes."
+    "text": "Die Fusion mit Orla Mining brachte Musselwhite und Camino Rojo. Seit 1. November 2026 führt Jason Simpson den Konzern."
   },
   "belege": [
-    { "titel": "Equinox Gold: Lagebericht (MD&A) zum Geschäftsjahr 2025, Minen, Umsatz, Risiken", "url": "https://www.sec.gov/Archives/edgar/data/1756607/000162828026010153/eqx-20251231mda.htm", "abgerufen": "2026-12-06" },
-    { "titel": "Equinox Gold: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung)", "url": "https://www.equinoxgold.com/wp-content/uploads/2026/02/20260218-EQX-Q4-and-FY-2025-Financial-Results-News-Release-Final.pdf", "abgerufen": "2026-12-06" },
-    { "titel": "Mining Weekly: Equinox startet Dividende und Aktienrückkauf (19.02.2026)", "url": "https://www.miningweekly.com/article/equinox-launches-dividend-share-buyback-after-record-year-2026-02-19", "abgerufen": "2026-12-06" }
+    {
+      "titel": "Equinox Gold: Lagebericht (MD&A) zum Geschäftsjahr 2025, Minen, Umsatz, Risiken",
+      "url": "https://www.sec.gov/Archives/edgar/data/1756607/000162828026010153/eqx-20251231mda.htm",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "Equinox Gold: Ergebnisse drittes Quartal 2026 (Pressemitteilung, Minen, Schulden, Chefwechsel)",
+      "url": "https://finviz.com/news/419631/equinox-gold-reports-q3-results-transformational-combination-begins-to-deliver",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Equinox Gold: Zwischenbericht drittes Quartal 2026 (Form 6-K)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1756607/000175660726000013/form6-k2026q3.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Equinox Gold: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung)",
+      "url": "https://www.equinoxgold.com/wp-content/uploads/2026/02/20260218-EQX-Q4-and-FY-2025-Financial-Results-News-Release-Final.pdf",
+      "abgerufen": "2026-12-06"
+    }
   ]
 }

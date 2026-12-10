@@ -1,14 +1,24 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "LAES",
-  "stand": "2026-12-06",
+  "stand": "2026-12-09",
+  "datenstand": "2026-06-30",
   "hook": "Ein Chip, der schon heute gegen *Quantenrechner* schützen soll.",
   "satz": "SEALSQ aus Genf entwickelt Sicherheitschips und digitale Zertifikate, die Geräte im Internet der Dinge vor Angriffen schützen.",
   "karte": "Sicherheitschips aus der Schweiz",
   "bausteine": [
-    { "icon": "chip", "name": "Chips" },
-    { "icon": "key", "name": "Zertifikate" },
-    { "icon": "code", "name": "Chipdesign" }
+    {
+      "icon": "chip",
+      "name": "Chips"
+    },
+    {
+      "icon": "key",
+      "name": "Zertifikate"
+    },
+    {
+      "icon": "code",
+      "name": "Chipdesign"
+    }
   ],
   "schaetzfrage": {
     "frage": "Wie viel % des Jahresumsatzes 2025 kamen allein im vierten Quartal?",
@@ -17,24 +27,85 @@
     "text": "Rund 8 von 18,3 Mio. $ Umsatz entfielen auf das vierte Quartal 2025."
   },
   "staerken": [
-    { "icon": "wallet", "titel": "Viel Bargeld", "kurz": "417,7 Mio. $ Ende 2025.", "text": "Ende 2025 hatte SEALSQ 417,7 Mio. $ an flüssigen Mitteln, mehr als das Zwanzigfache des Jahresumsatzes." },
-    { "icon": "lock", "titel": "Post-Quanten-Chip", "kurz": "QS7001 seit Ende 2025 im Verkauf.", "text": "Der Chip QS7001 enthält vom US-Normeninstitut NIST standardisierte Verfahren gegen künftige Quantenrechner direkt in der Hardware." },
-    { "icon": "up", "titel": "Schnelles Wachstum", "kurz": "Umsatz plus 66 %.", "text": "Der Umsatz stieg 2025 von 11,0 auf 18,3 Mio. $. Rund 3,5 Mio. $ kamen vom Chipdesigner IC'ALPS, der seit August 2025 dazugehört." }
+    {
+      "icon": "wallet",
+      "titel": "Viel Bargeld",
+      "kurz": "486,1 Mio. $ Ende Juni 2026.",
+      "text": "Ende Juni 2026 hatte SEALSQ 486,1 Mio. $ an flüssigen Mitteln. Im November 2026 unterzeichnete die Firma eine Absichtserklärung zum Kauf von QuintessenceLabs aus Australien."
+    },
+    {
+      "icon": "lock",
+      "titel": "Post-Quanten-Chip",
+      "kurz": "QS7001 seit Ende 2025 im Verkauf.",
+      "text": "Der Chip QS7001 enthält vom US-Normeninstitut NIST standardisierte Verfahren gegen künftige Quantenrechner direkt in der Hardware."
+    },
+    {
+      "icon": "up",
+      "titel": "Schnelles Wachstum",
+      "kurz": "Umsatz plus 131 % im 1. Halbjahr 2026.",
+      "text": "Im 1. Halbjahr 2026 stieg der Umsatz von 4,8 auf 11,2 Mio. $. 2025 waren es 18,3 Mio. $ nach 11,0 Mio. $ im Vorjahr."
+    }
   ],
   "risiken": [
-    { "icon": "down", "titel": "Hohe Verluste", "kurz": "39,8 Mio. $ operatives Minus.", "text": "Der operative Verlust wuchs 2025 von 17,2 auf 39,8 Mio. $, mehr als das Doppelte des Umsatzes." },
-    { "icon": "clock", "titel": "Zertifizierung offen", "kurz": "Serienumsatz erst ab Ende 2026.", "text": "Umsatz aus der Serienfertigung des QS7001 erwartet SEALSQ erst Ende 2026, abhängig von noch ausstehenden Zertifizierungen." },
-    { "icon": "users", "titel": "Wenige große Kunden", "kurz": "Abhängigkeit von Einzelkunden.", "text": "SEALSQ nennt selbst als Risiko, dass ein großer Teil des Umsatzes von einer begrenzten Zahl wichtiger Kunden kommt." }
+    {
+      "icon": "down",
+      "titel": "Hohe Verluste",
+      "kurz": "32,2 Mio. $ operatives Minus im 1. Halbjahr.",
+      "text": "Im 1. Halbjahr 2026 lag der operative Verlust bei 32,2 Mio. $, fast das Dreifache des Umsatzes. 2025 waren es 39,8 Mio. $."
+    },
+    {
+      "icon": "clock",
+      "titel": "Zertifizierung offen",
+      "kurz": "Größere Umsätze erst ab 2027.",
+      "text": "Erste Umsätze mit dem QS7001 erwartet SEALSQ gegen Ende 2026, mehr erst ab 2027. Das hängt von Zertifizierung und Freigaben der Kunden ab."
+    },
+    {
+      "icon": "users",
+      "titel": "Wenige große Kunden",
+      "kurz": "Abhängigkeit von Einzelkunden.",
+      "text": "SEALSQ nennt selbst als Risiko, dass ein großer Teil des Umsatzes von einer begrenzten Zahl wichtiger Kunden kommt."
+    }
   ],
   "quiz": {
     "frage": "Wer ist der Mutterkonzern von SEALSQ?",
-    "optionen": ["Infineon", "WISeKey", "STMicroelectronics"],
+    "optionen": [
+      "Infineon",
+      "WISeKey",
+      "STMicroelectronics"
+    ],
     "richtig": 1,
     "text": "SEALSQ ist eine Tochter der Schweizer WISeKey International Holding, die auch an der Nasdaq notiert ist."
   },
   "belege": [
-    { "titel": "SEALSQ: geprüfte Finanzergebnisse 2025 (Investor Relations)", "url": "https://www.sealsq.com/investors/news-releases/sealsq-announces-fy-2025-audited-financial-results-reaffirms-q1-2026-expectations-fy-2026-guidance-updates-on-partnerships-and-qs7001-cer-1774986684216", "abgerufen": "2026-12-06" },
-    { "titel": "SEALSQ Announces FY 2025 Audited Financial Results (Barchart, GlobeNewswire)", "url": "https://www.barchart.com/story/news/1073756/sealsq-announces-fy-2025-audited-financial-results-reaffirms-q1-2026-expectations-fy-2026-guidance-updates-on-partnerships-and-qs7001-certification-go-to-market-execution", "abgerufen": "2026-12-06" },
-    { "titel": "SEALSQ Releases Preliminary 2025 Financial Metrics (The Quantum Insider)", "url": "https://thequantuminsider.com/2026/02/17/sealsq-preliminary-2025-financial-results/", "abgerufen": "2026-12-06" }
+    {
+      "titel": "SEALSQ: Halbjahresbericht 1. Halbjahr 2026 (Form 6-K, SEC)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1951222/000121390026099476/ea0305139-6k_sealsq.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "SEALSQ Reports H1 2026 Financial and Operational Results (Pressemitteilung)",
+      "url": "https://finviz.com/news/391242/sealsq-reports-h1-2026-financial-and-operational-results-revenue-increases-131-to-112-million-fy2026-guidance-reaffirmed",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "SEALSQ Signs a LOI to Acquire QuintessenceLabs (Pressemitteilung, November 2026)",
+      "url": "https://finviz.com/news/424434/sealsq-signs-a-loi-to-acquire-quintessencelabs-with-the-objective-of-creating-a-world-leader-in-the-vertical-quantum-security-stack",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "SEALSQ: geprüfte Finanzergebnisse 2025 (Investor Relations)",
+      "url": "https://www.sealsq.com/investors/news-releases/sealsq-announces-fy-2025-audited-financial-results-reaffirms-q1-2026-expectations-fy-2026-guidance-updates-on-partnerships-and-qs7001-cer-1774986684216",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "SEALSQ Announces FY 2025 Audited Financial Results (Barchart, GlobeNewswire)",
+      "url": "https://www.barchart.com/story/news/1073756/sealsq-announces-fy-2025-audited-financial-results-reaffirms-q1-2026-expectations-fy-2026-guidance-updates-on-partnerships-and-qs7001-certification-go-to-market-execution",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "SEALSQ Releases Preliminary 2025 Financial Metrics (The Quantum Insider)",
+      "url": "https://thequantuminsider.com/2026/02/17/sealsq-preliminary-2025-financial-results/",
+      "abgerufen": "2026-12-06"
+    }
   ]
 }

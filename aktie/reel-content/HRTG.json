@@ -1,14 +1,23 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "HRTG",
-  "stand": "2026-12-06",
+  "stand": "2026-12-09",
   "hook": "Ein Versicherer, dessen Jahr vom *Hurrikan*-Kalender bestimmt wird.",
   "satz": "Ein Sachversicherer aus Tampa, der Häuser, Wohnungen und Wohnanlagen in 16 Küsten- und Golfstaaten der USA gegen Schäden versichert.",
   "karte": "Hausversicherer an der Küste",
   "bausteine": [
-    { "icon": "home", "name": "Wohngebäude" },
-    { "icon": "building", "name": "Wohnanlagen" },
-    { "icon": "shield", "name": "Rückversichert" }
+    {
+      "icon": "home",
+      "name": "Wohngebäude"
+    },
+    {
+      "icon": "building",
+      "name": "Wohnanlagen"
+    },
+    {
+      "icon": "shield",
+      "name": "Rückversichert"
+    }
   ],
   "schaetzfrage": {
     "frage": "Wie viel Prozent der verdienten Prämien gibt Heritage an Rückversicherer weiter?",
@@ -17,23 +26,76 @@
     "text": "2025 waren es 44,5 % der verdienten Bruttoprämien. So teuer ist der Schutz gegen große Stürme."
   },
   "staerken": [
-    { "icon": "shield", "titel": "Breiter Rückversicherungsschutz", "kurz": "Schutz gegen große Stürme.", "text": "Heritage kauft jedes Jahr ab 1. Juni Rückversicherung bei hoch bewerteten Partnern, die Schäden aus Katastrophen oberhalb des Eigenanteils übernehmen." },
-    { "icon": "pct", "titel": "Auskömmliche Tarife", "kurz": "Über 90 % des Bestands passt.", "text": "Nach Jahren mit Preiserhöhungen und strenger Auswahl hält Heritage die Tarife in mehr als 90 % des Bestands für ausreichend." },
-    { "icon": "users", "titel": "Großes Maklernetz", "kurz": "Über 2.500 unabhängige Agenten.", "text": "Die Policen werden über ein breites Netz unabhängiger Versicherungsmakler verkauft, ohne eigene teure Vertriebsmannschaft." }
+    {
+      "icon": "shield",
+      "titel": "Breiter Rückversicherungsschutz",
+      "kurz": "Schutz gegen große Stürme.",
+      "text": "Heritage kauft jedes Jahr ab 1. Juni Rückversicherung bei hoch bewerteten Partnern, die Schäden aus Katastrophen oberhalb des Eigenanteils übernehmen."
+    },
+    {
+      "icon": "up",
+      "titel": "Mehr Gewinn 2026",
+      "kurz": "149,3 Mio. $ in neun Monaten.",
+      "text": "In den neun Monaten bis 30.09.2026 verdiente Heritage 149,3 Mio. $, 15,8 % mehr als ein Jahr zuvor. Für Schäden und Kosten flossen 72,9 % der Prämien ab."
+    },
+    {
+      "icon": "users",
+      "titel": "Großes Maklernetz",
+      "kurz": "Über 2.500 unabhängige Agenten.",
+      "text": "Die Policen werden über ein breites Netz unabhängiger Versicherungsmakler verkauft, ohne eigene teure Vertriebsmannschaft."
+    }
   ],
   "risiken": [
-    { "icon": "drop", "titel": "Stürme an der Küste", "kurz": "Hurrikane von Juni bis November.", "text": "Das Geschäft konzentriert sich auf Küstenstaaten wie Florida. Ein schwerer Hurrikan oder Wintersturm kann sehr hohe Schäden auslösen." },
-    { "icon": "dollar", "titel": "Teure Rückversicherung", "kurz": "Preise schwanken je Jahr.", "text": "Steigen die Preise für Rückversicherung, bleibt weniger von den Prämien. Höhere Tarife muss die Aufsicht oft erst genehmigen." },
-    { "icon": "up", "titel": "Teurere Schäden", "kurz": "Material und Löhne steigen.", "text": "Inflation verteuert Reparaturen. Dazu kommen Klagen und Abtretungen von Ansprüchen, die Schäden in der Branche zusätzlich verteuern." }
+    {
+      "icon": "drop",
+      "titel": "Stürme an der Küste",
+      "kurz": "15,8 Mio. $ Katastrophenschäden im Q3.",
+      "text": "Im dritten Quartal 2026 kosteten die Hurrikane Lala und Lowell sowie andere Unwetter 15,8 Mio. $ vor Steuern. Ein schwerer Hurrikan kann sehr hohe Schäden auslösen."
+    },
+    {
+      "icon": "dollar",
+      "titel": "Teure Rückversicherung",
+      "kurz": "Preise schwanken je Jahr.",
+      "text": "Steigen die Preise für Rückversicherung, bleibt weniger von den Prämien. Im dritten Quartal 2026 gab Heritage 41,7 % der Prämien ab, nach 46,1 % ein Jahr zuvor."
+    },
+    {
+      "icon": "down",
+      "titel": "Kleinerer Bestand",
+      "kurz": "Policen minus 4,2 % in einem Jahr.",
+      "text": "Ende September 2026 hatte Heritage 347.920 Policen, 4,2 % weniger als ein Jahr zuvor. Bei Wohnanlagen drückt Preiswettbewerb die Prämien."
+    }
   ],
   "quiz": {
     "frage": "Wie viele Policen hatte Heritage Ende 2025 im Bestand?",
-    "optionen": ["Rund 36.000", "Rund 357.000", "Rund 3,6 Millionen"],
+    "optionen": [
+      "Rund 36.000",
+      "Rund 357.000",
+      "Rund 3,6 Millionen"
+    ],
     "richtig": 1,
     "text": "357.275 Policen mit 1,4 Mrd. $ Jahresprämie, davon 123.437 in Florida."
   },
   "belege": [
-    { "titel": "Heritage Insurance Holdings: Jahresbericht 2025 (Form 10-K)", "url": "https://www.sec.gov/Archives/edgar/data/1598665/000119312526103715/hrtg-20251231.htm", "abgerufen": "2026-12-06" },
-    { "titel": "Heritage Insurance Holdings: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung)", "url": "https://www.sec.gov/Archives/edgar/data/1598665/000119312526097583/d89191dex991.htm", "abgerufen": "2026-12-06" }
-  ]
+    {
+      "titel": "Heritage Insurance Holdings: Form 10-Q zum dritten Quartal 2026 (SEC-Filing, Zahlen per XBRL)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1598665/000119312526451363/",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Heritage: Ergebnisse drittes Quartal 2026 (Pressemitteilung, 28.10.2026)",
+      "url": "https://finviz.com/news/410656/heritage-reports-third-quarter-2026-results",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Heritage Insurance Holdings: Jahresbericht 2025 (Form 10-K)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1598665/000119312526103715/hrtg-20251231.htm",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "Heritage Insurance Holdings: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1598665/000119312526097583/d89191dex991.htm",
+      "abgerufen": "2026-12-06"
+    }
+  ],
+  "datenstand": "2026-09-30"
 }

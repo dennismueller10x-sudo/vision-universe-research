@@ -1,21 +1,46 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "AXS",
-  "stand": "2026-12-06",
+  "stand": "2026-12-09",
+  "datenstand": "2026-09-30",
   "hook": "Ein Versicherer, der auch *andere Versicherer* versichert.",
   "satz": "AXIS Capital aus Bermuda versichert Spezialrisiken von Firmen und übernimmt als Rückversicherer Risiken anderer Versicherer.",
   "karte": "Spezialversicherer aus Bermuda",
   "bausteine": [
-    { "icon": "shield", "name": "Spezialpolicen" },
-    { "icon": "scale", "name": "Rückversich." },
-    { "icon": "bank", "name": "Kapitalanlage" }
+    {
+      "icon": "shield",
+      "name": "Spezialpolicen"
+    },
+    {
+      "icon": "scale",
+      "name": "Rückversich."
+    },
+    {
+      "icon": "bank",
+      "name": "Kapitalanlage"
+    }
   ],
   "geldquellen": {
     "gj": 2025,
     "items": [
-      { "name": "Versicherung", "icon": "shield", "anteil": 65, "text": "Verdiente Beiträge aus Spezialversicherungen für Firmen: 4.291 Mio. $." },
-      { "name": "Rückversicherung", "icon": "scale", "anteil": 22, "text": "Verdiente Beiträge anderer Versicherer, die Teile ihrer Risiken abgeben: 1.423 Mio. $." },
-      { "name": "Kapitalerträge", "icon": "bank", "anteil": 12, "text": "Zinsen und Erträge aus dem angelegten Beitragsgeld: 767 Mio. $." }
+      {
+        "name": "Versicherung",
+        "icon": "shield",
+        "anteil": 65,
+        "text": "Verdiente Beiträge aus Spezialversicherungen für Firmen: 4.291 Mio. $."
+      },
+      {
+        "name": "Rückversicherung",
+        "icon": "scale",
+        "anteil": 22,
+        "text": "Verdiente Beiträge anderer Versicherer, die Teile ihrer Risiken abgeben: 1.423 Mio. $."
+      },
+      {
+        "name": "Kapitalerträge",
+        "icon": "bank",
+        "anteil": 12,
+        "text": "Zinsen und Erträge aus dem angelegten Beitragsgeld: 767 Mio. $."
+      }
     ]
   },
   "schaetzfrage": {
@@ -25,24 +50,75 @@
     "text": "597 von 725 Mio. $ versicherungstechnischem Gewinn kamen 2025 aus der Versicherung, 128 Mio. $ aus der Rückversicherung."
   },
   "staerken": [
-    { "icon": "pct", "titel": "Gewinn aus dem Kerngeschäft", "kurz": "Schaden-Kosten-Quote 89,8 %.", "text": "Von 100 $ verdienter Beiträge gingen 2025 nur 89,80 $ für Schäden und Kosten weg. Der versicherungstechnische Gewinn stieg um 27 % auf 725 Mio. $." },
-    { "icon": "up", "titel": "Wachsende Beiträge", "kurz": "Rekord: 9,6 Mrd. $ Bruttobeiträge.", "text": "Die gebuchten Bruttobeiträge stiegen 2025 um 7 % auf 9,6 Mrd. $, in der Versicherung um 9 %." },
-    { "icon": "bank", "titel": "Zweite Ertragsquelle", "kurz": "767 Mio. $ aus Kapitalanlagen.", "text": "Beiträge fließen vor den Schäden. Das Geld wird bis dahin angelegt und brachte 2025 Kapitalerträge von 767 Mio. $." }
+    {
+      "icon": "pct",
+      "titel": "Gewinn aus dem Kerngeschäft",
+      "kurz": "Schaden-Kosten-Quote 89,8 %.",
+      "text": "Von 100 $ verdienter Beiträge gingen 2025 nur 89,80 $ für Schäden und Kosten weg. Der versicherungstechnische Gewinn stieg um 27 % auf 725 Mio. $."
+    },
+    {
+      "icon": "up",
+      "titel": "Wachsende Beiträge",
+      "kurz": "Plus 9 % in neun Monaten 2026.",
+      "text": "Die gebuchten Bruttobeiträge stiegen 2025 um 7 % auf 9,6 Mrd. $. In den ersten neun Monaten 2026 legten sie um 9 % auf 8,1 Mrd. $ zu."
+    },
+    {
+      "icon": "bank",
+      "titel": "Zweite Ertragsquelle",
+      "kurz": "767 Mio. $ aus Kapitalanlagen.",
+      "text": "Beiträge fließen vor den Schäden. Das Geld wird bis dahin angelegt und brachte 2025 Kapitalerträge von 767 Mio. $."
+    }
   ],
   "risiken": [
-    { "icon": "drop", "titel": "Naturkatastrophen", "kurz": "159 Mio. $ Katastrophenschäden 2025.", "text": "Stürme und andere Unwetter kosteten AXIS 2025 netto 159 Mio. $. Ein schweres Katastrophenjahr kann den Gewinn stark drücken." },
-    { "icon": "scale", "titel": "Neue Steuer in Bermuda", "kurz": "15 % Unternehmenssteuer seit 2025.", "text": "Seit Januar 2025 erhebt Bermuda 15 % Steuer auf Unternehmensgewinne. Deshalb sank der Nettogewinn 2025 trotz höherem operativem Ergebnis um 7 %." },
-    { "icon": "clock", "titel": "Unsichere Rückstellungen", "kurz": "Schäden zeigen sich oft erst spät.", "text": "Versicherer legen Geld für künftige Schadenzahlungen zurück. Fallen Schäden höher aus als geschätzt, muss nachgebessert werden." }
+    {
+      "icon": "drop",
+      "titel": "Naturkatastrophen",
+      "kurz": "203 Mio. $ Unwetterschäden bis Sept. 2026.",
+      "text": "Stürme und andere Unwetter kosteten AXIS 2025 netto 159 Mio. $, in den ersten neun Monaten 2026 netto 203 Mio. $. Ein schweres Katastrophenjahr kann den Gewinn stark drücken."
+    },
+    {
+      "icon": "scale",
+      "titel": "Neue Steuer in Bermuda",
+      "kurz": "15 % Unternehmenssteuer seit 2025.",
+      "text": "Seit Januar 2025 erhebt Bermuda 15 % Steuer auf Unternehmensgewinne. Deshalb sank der Nettogewinn 2025 trotz höherem operativem Ergebnis um 7 %."
+    },
+    {
+      "icon": "pct",
+      "titel": "Schrumpfende Margen",
+      "kurz": "Gewinn im 3. Quartal 2026 gesunken.",
+      "text": "Im dritten Quartal 2026 sank der Gewinn für Stammaktionäre auf 202 Mio. $, das Versicherungsergebnis lag bei 134 Mio. $. Schäden fallen zudem oft höher aus als geschätzt."
+    }
   ],
   "quiz": {
     "frage": "Was macht ein Rückversicherer?",
-    "optionen": ["Versichert Autos", "Versichert Versicherer", "Verwaltet Renten"],
+    "optionen": [
+      "Versichert Autos",
+      "Versichert Versicherer",
+      "Verwaltet Renten"
+    ],
     "richtig": 1,
     "text": "Rückversicherer übernehmen Teile der Risiken anderer Versicherer. Bei AXIS brachte das 2025 1.423 Mio. $ Beiträge."
   },
   "belege": [
-    { "titel": "AXIS Capital: Ergebnisse viertes Quartal und Gesamtjahr 2025 (SEC, Pressemitteilung)", "url": "https://www.sec.gov/Archives/edgar/data/1214816/000121481626000067/q42025pressrelease.htm", "abgerufen": "2026-12-06" },
-    { "titel": "Reinsurance News: AXIS Capital, Versicherungsergebnis 2025", "url": "https://www.reinsurancene.ws/axis-capitals-underwriting-result-strengthens-amid-lower-cat-losses-and-favourable-pyd/", "abgerufen": "2026-12-06" },
-    { "titel": "Insurance Business: Neue Steuer in Bermuda belastet AXIS Capital", "url": "https://www.insurancebusinessmag.com/us/news/breaking-news/bermudas-new-tax-regime-weighs-on-axis-capital-despite-stellar-operating-year-563744.aspx", "abgerufen": "2026-12-06" }
+    {
+      "titel": "SEC: Finanzdaten von AXIS Capital (XBRL, Quartalsbericht zum 30.09.2026)",
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001214816.json",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Reinsurance News: AXIS Capital, Ergebnis drittes Quartal 2026",
+      "url": "https://www.reinsurancene.ws/axis-capital-posts-134m-underwriting-result-as-premiums-rise-11-in-q326/",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "AXIS Capital: Ergebnisse viertes Quartal und Gesamtjahr 2025 (SEC, Pressemitteilung)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1214816/000121481626000067/q42025pressrelease.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Insurance Business: Neue Steuer in Bermuda belastet AXIS Capital",
+      "url": "https://www.insurancebusinessmag.com/us/news/breaking-news/bermudas-new-tax-regime-weighs-on-axis-capital-despite-stellar-operating-year-563744.aspx",
+      "abgerufen": "2026-12-06"
+    }
   ]
 }

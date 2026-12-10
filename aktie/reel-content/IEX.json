@@ -1,22 +1,50 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "IEX",
-  "stand": "2026-12-06",
+  "stand": "2026-12-09",
+  "datenstand": "2026-09-30",
   "hook": "Mehr als 50 kleine Firmen, die man einzeln *nie* bemerkt.",
   "satz": "IDEX bündelt mehr als 50 Spezialfirmen, die Pumpen, Dosiertechnik, Laborteile und Rettungsgeräte für Nischenmärkte bauen.",
   "karte": "Sammlung von Nischen-Technikfirmen",
   "bausteine": [
-    { "icon": "flask", "name": "Labor & Optik" },
-    { "icon": "drop", "name": "Pumpen" },
-    { "icon": "shield", "name": "Feuerwehr" }
+    {
+      "icon": "flask",
+      "name": "Labor & Optik"
+    },
+    {
+      "icon": "drop",
+      "name": "Pumpen"
+    },
+    {
+      "icon": "shield",
+      "name": "Feuerwehr"
+    }
   ],
   "segmente": {
     "gj": 2025,
     "einheit": "Mio. $",
     "items": [
-      { "name": "Gesundheit & Forschung", "icon": "flask", "umsatz": 1495.5, "gewinn": 397.8, "text": "Bauteile für Labor, Halbleiter, Rechenzentren und Raumfahrt. 1.495,5 Mio. $ Umsatz, 397,8 Mio. $ bereinigtes EBITDA." },
-      { "name": "Pumpen & Messtechnik", "icon": "drop", "umsatz": 1224.0, "gewinn": 406.8, "text": "Pumpen und Zähler für Wasser, Chemie und Energie. 1.224,0 Mio. $ Umsatz, 406,8 Mio. $ bereinigtes EBITDA." },
-      { "name": "Feuerwehr & Sonstiges", "icon": "shield", "umsatz": 745.3, "gewinn": 213.5, "text": "Feuerwehr- und Rettungsgeräte sowie weitere Spezialprodukte. 745,3 Mio. $ Umsatz, 213,5 Mio. $ bereinigtes EBITDA." }
+      {
+        "name": "Gesundheit & Forschung",
+        "icon": "flask",
+        "umsatz": 1495.5,
+        "gewinn": 397.8,
+        "text": "Bauteile für Labor, Halbleiter, Rechenzentren und Raumfahrt. 1.495,5 Mio. $ Umsatz, 397,8 Mio. $ bereinigtes EBITDA."
+      },
+      {
+        "name": "Pumpen & Messtechnik",
+        "icon": "drop",
+        "umsatz": 1224.0,
+        "gewinn": 406.8,
+        "text": "Pumpen und Zähler für Wasser, Chemie und Energie. 1.224,0 Mio. $ Umsatz, 406,8 Mio. $ bereinigtes EBITDA."
+      },
+      {
+        "name": "Feuerwehr & Sonstiges",
+        "icon": "shield",
+        "umsatz": 745.3,
+        "gewinn": 213.5,
+        "text": "Feuerwehr- und Rettungsgeräte sowie weitere Spezialprodukte. 745,3 Mio. $ Umsatz, 213,5 Mio. $ bereinigtes EBITDA."
+      }
     ]
   },
   "schaetzfrage": {
@@ -26,24 +54,70 @@
     "text": "406,8 Mio. $ bereinigtes EBITDA bei 1.224,0 Mio. $ Umsatz im Jahr 2025, also rund 33 %."
   },
   "staerken": [
-    { "icon": "gem", "titel": "Nischen mit hoher Marge", "kurz": "26,8 % bereinigte EBITDA-Marge.", "text": "Die Produkte sind oft kleine, aber kritische Teile einer Anlage. Konzernweit blieben 2025 von 100 $ Umsatz 26,8 $ als bereinigtes EBITDA." },
-    { "icon": "dots", "titel": "Breit gestreut", "kurz": "Mehr als 50 Firmen, viele Branchen.", "text": "Von Wasserwerken über Labore bis zur Feuerwehr: Schwächelt eine Branche, fängt eine andere das teilweise auf." },
-    { "icon": "chip", "titel": "Nachfrage aus Rechenzentren", "kurz": "Die Forschungs-Sparte wächst.", "text": "IDEX nennt KI-Projekte, etwa Stromversorgung für Rechenzentren und Halbleiter-Anwendungen, als Treiber. Der Spartenumsatz stieg 2025 von 1.298 auf 1.496 Mio. $." }
+    {
+      "icon": "gem",
+      "titel": "Nischen mit hoher Marge",
+      "kurz": "26,8 % bereinigte EBITDA-Marge.",
+      "text": "Die Produkte sind oft kleine, aber kritische Teile einer Anlage. Konzernweit blieben 2025 von 100 $ Umsatz 26,8 $ als bereinigtes EBITDA."
+    },
+    {
+      "icon": "dots",
+      "titel": "Breit gestreut",
+      "kurz": "Mehr als 50 Firmen, viele Branchen.",
+      "text": "Von Wasserwerken über Labore bis zur Feuerwehr: Schwächelt eine Branche, fängt eine andere das teilweise auf."
+    },
+    {
+      "icon": "chip",
+      "titel": "Nachfrage aus Rechenzentren",
+      "kurz": "Forschungs-Sparte organisch plus 13 %.",
+      "text": "Der Spartenumsatz stieg 2025 von 1.298 auf 1.496 Mio. $. Im dritten Quartal 2026 wuchs die Sparte organisch um 13 %, getragen von Stromversorgung für KI-Rechenzentren und Halbleitern."
+    }
   ],
   "risiken": [
-    { "icon": "down", "titel": "Schwache Industrie-Nachfrage", "kurz": "Zwei Sparten mit weniger Menge.", "text": "2025 meldete IDEX geringere Stückzahlen in der Pumpen- und in der Feuerwehr-Sparte. Aus eigener Kraft wuchs der Konzern nur um 1 %." },
-    { "icon": "search", "titel": "Wachstum hängt an Zukäufen", "kurz": "5 Punkte Plus kamen von außen.", "text": "Der Umsatz stieg 2025 um 6 %, organisch aber nur um 1 %. Der Rest stammt vor allem aus Übernahmen wie Mott. Übernahmen können auch misslingen." },
-    { "icon": "globe", "titel": "Zölle und Wechselkurse", "kurz": "Weltweites Geschäft, weltweite Risiken.", "text": "IDEX fertigt und verkauft in vielen Ländern. Handelskonflikte und schwankende Währungen nennt das Unternehmen selbst als Risiken." }
+    {
+      "icon": "down",
+      "titel": "Industrie-Sparten langsamer",
+      "kurz": "Pumpen plus 4 %, Feuerwehr plus 6 %.",
+      "text": "2025 verkaufte IDEX in der Pumpen- und der Feuerwehr-Sparte weniger Stück. Im dritten Quartal 2026 wuchsen beide organisch um 4 und 6 %, deutlich langsamer als die Forschungs-Sparte."
+    },
+    {
+      "icon": "search",
+      "titel": "Wachstum hängt an Zukäufen",
+      "kurz": "5 Punkte Plus kamen von außen.",
+      "text": "Der Umsatz stieg 2025 um 6 %, organisch aber nur um 1 %. Der Rest stammt vor allem aus Übernahmen wie Mott. Übernahmen können auch misslingen."
+    },
+    {
+      "icon": "globe",
+      "titel": "Zölle und Wechselkurse",
+      "kurz": "Weltweites Geschäft, weltweite Risiken.",
+      "text": "IDEX fertigt und verkauft in vielen Ländern. Handelskonflikte und schwankende Währungen nennt das Unternehmen selbst als Risiken."
+    }
   ],
   "quiz": {
     "frage": "Welche Sparte von IDEX hat den meisten Umsatz?",
-    "optionen": ["Gesundheit & Forschung", "Pumpen & Messtechnik", "Feuerwehr & Sonstiges"],
+    "optionen": [
+      "Gesundheit & Forschung",
+      "Pumpen & Messtechnik",
+      "Feuerwehr & Sonstiges"
+    ],
     "richtig": 0,
     "text": "Gesundheit & Forschung bringt 1.495,5 Mio. $. Die Pumpen-Sparte liegt mit 406,8 Mio. $ beim bereinigten EBITDA vorn."
   },
   "belege": [
-    { "titel": "IDEX Q4 2025 Earnings Release (Sparten-Umsatz und bereinigtes EBITDA je Sparte)", "url": "https://investors.idexcorp.com/files/doc_earnings/2025/q4/earnings-result/IDEX-Q4-2025-Earnings-Release.pdf", "abgerufen": "2026-12-06" },
-    { "titel": "IDEX Reports Fourth Quarter and Full Year 2025 Results", "url": "https://idexcorp.com/news/news-item/idex-reports-fourth-quarter-and-full-year-2025-results", "abgerufen": "2026-12-06" },
-    { "titel": "IDEX Corp: Annual Report to Shareholders für 2025 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/832101/000119312526125469/d928412dars.pdf", "abgerufen": "2026-12-06" }
+    {
+      "titel": "IDEX Q4 2025 Earnings Release (Sparten-Umsatz und bereinigtes EBITDA je Sparte)",
+      "url": "https://investors.idexcorp.com/files/doc_earnings/2025/q4/earnings-result/IDEX-Q4-2025-Earnings-Release.pdf",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "IDEX Reports Fourth Quarter and Full Year 2025 Results",
+      "url": "https://idexcorp.com/news/news-item/idex-reports-fourth-quarter-and-full-year-2025-results",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "IDEX: Ergebnisse drittes Quartal 2026 (Pressemitteilung 28.10.2026, Sparten organisch)",
+      "url": "https://finviz.com/news/409852/idex-reports-record-third-quarter-results",
+      "abgerufen": "2026-12-09"
+    }
   ]
 }

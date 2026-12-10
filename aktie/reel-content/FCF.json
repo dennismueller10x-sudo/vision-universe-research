@@ -1,24 +1,64 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "FCF",
-  "stand": "2026-12-06",
+  "stand": "2026-12-09",
+  "datenstand": "2026-09-30",
   "hook": "Eine Regionalbank, die fast nur von *Zinsen* lebt.",
   "satz": "Eine Regionalbank aus Pennsylvania mit 126 Filialen in Pennsylvania und Ohio, die Einlagen sammelt und Kredite vergibt.",
   "karte": "Regionalbank aus Pennsylvania",
   "bausteine": [
-    { "icon": "bank", "name": "Kredite" },
-    { "icon": "wallet", "name": "Einlagen" },
-    { "icon": "pin", "name": "126 Filialen" }
+    {
+      "icon": "bank",
+      "name": "Kredite"
+    },
+    {
+      "icon": "wallet",
+      "name": "Einlagen"
+    },
+    {
+      "icon": "pin",
+      "name": "126 Filialen"
+    }
   ],
   "geldquellen": {
     "gj": 2025,
     "items": [
-      { "name": "Zinsüberschuss", "icon": "pct", "anteil": 81, "text": "Kreditzinsen minus Zinsen auf Einlagen: 426,1 Mio. $ im Jahr 2025." },
-      { "name": "Kontogebühren", "icon": "wallet", "anteil": 4, "text": "Gebühren für Girokonten und andere Einlagen: 22,8 Mio. $." },
-      { "name": "Kartengebühren", "icon": "card", "anteil": 3, "text": "Anteil an jeder Kartenzahlung der Kunden: 15,6 Mio. $." },
-      { "name": "Vermögensverwaltung", "icon": "key", "anteil": 2, "text": "Treuhand- und Vermögensdienste: 12,9 Mio. $." },
-      { "name": "Versicherung & Depot", "icon": "shield", "anteil": 2, "text": "Provisionen für Versicherungen und Wertpapiervermittlung: 12,7 Mio. $." },
-      { "name": "Sonstiges", "icon": "dots", "anteil": 6, "text": "Unter anderem Gewinne aus dem Verkauf von Hypothekenkrediten und anderen Krediten." }
+      {
+        "name": "Zinsüberschuss",
+        "icon": "pct",
+        "anteil": 81,
+        "text": "Kreditzinsen minus Zinsen auf Einlagen: 426,1 Mio. $ im Jahr 2025."
+      },
+      {
+        "name": "Kontogebühren",
+        "icon": "wallet",
+        "anteil": 4,
+        "text": "Gebühren für Girokonten und andere Einlagen: 22,8 Mio. $."
+      },
+      {
+        "name": "Kartengebühren",
+        "icon": "card",
+        "anteil": 3,
+        "text": "Anteil an jeder Kartenzahlung der Kunden: 15,6 Mio. $."
+      },
+      {
+        "name": "Vermögensverwaltung",
+        "icon": "key",
+        "anteil": 2,
+        "text": "Treuhand- und Vermögensdienste: 12,9 Mio. $."
+      },
+      {
+        "name": "Versicherung & Depot",
+        "icon": "shield",
+        "anteil": 2,
+        "text": "Provisionen für Versicherungen und Wertpapiervermittlung: 12,7 Mio. $."
+      },
+      {
+        "name": "Sonstiges",
+        "icon": "dots",
+        "anteil": 6,
+        "text": "Unter anderem Gewinne aus dem Verkauf von Hypothekenkrediten und anderen Krediten."
+      }
     ]
   },
   "schaetzfrage": {
@@ -28,23 +68,75 @@
     "text": "426,1 von 522,9 Mio. $ Erträgen (Zinsüberschuss plus Provisionen und Gebühren) kamen 2025 aus Zinsen."
   },
   "staerken": [
-    { "icon": "pct", "titel": "Höhere Zinsmarge", "kurz": "3,84 % statt 3,55 % im Vorjahr.", "text": "Die Bank verdiente 2025 an jedem verliehenen Dollar mehr als 2024. Der Zinsüberschuss stieg deutlich." },
-    { "icon": "pin", "titel": "Dichtes Filialnetz", "kurz": "126 Filialen in 30 Landkreisen.", "text": "Viele Kunden in West- und Zentral-Pennsylvania und Ohio kennen die Bank vor Ort. Einlagen von 10,25 Mrd. $ finanzieren die Kredite." },
-    { "icon": "up", "titel": "Wachsendes Kreditbuch", "kurz": "Kredite +8,2 % im Jahr 2025.", "text": "Die Kredite stiegen um 743,7 Mio. $, auch durch einen Zukauf. Der Gewinn lag bei 152,3 Mio. $ nach 142,6 Mio. $." }
+    {
+      "icon": "pct",
+      "titel": "Höhere Zinsmarge",
+      "kurz": "4,11 % im dritten Quartal 2026.",
+      "text": "Die Zinsmarge stieg im dritten Quartal 2026 auf 4,11 %, ein Jahr zuvor waren es 3,92 %. Der Zinsüberschuss lag im Quartal bei 116,3 Mio. $."
+    },
+    {
+      "icon": "pin",
+      "titel": "Dichtes Filialnetz",
+      "kurz": "126 Filialen in 30 Landkreisen.",
+      "text": "Viele Kunden in West- und Zentral-Pennsylvania und Ohio kennen die Bank vor Ort. Einlagen von 10,27 Mrd. $ (Ende September 2026) finanzieren die Kredite."
+    },
+    {
+      "icon": "up",
+      "titel": "Mehr Gewinn",
+      "kurz": "Plus 18 % in neun Monaten.",
+      "text": "Von Januar bis September 2026 verdiente die Bank 127,1 Mio. $ nach 107,4 Mio. $ im Vorjahreszeitraum."
+    }
   ],
   "risiken": [
-    { "icon": "down", "titel": "Sinkende Leitzinsen", "kurz": "Marge dürfte etwas nachgeben.", "text": "Das Management erwartete für Anfang 2026 eine um 5 bis 10 Basispunkte niedrigere Zinsmarge, weil Zinssenkungen auf variable Kredite durchschlagen." },
-    { "icon": "pin", "titel": "Abhängig von der Region", "kurz": "Fast alles in Pennsylvania und Ohio.", "text": "Läuft die Wirtschaft in diesen beiden Bundesstaaten schlecht, können mehr Kredite ausfallen. Eine breite Streuung fehlt." },
-    { "icon": "pct", "titel": "Wenig Gebührengeschäft", "kurz": "Nur rund ein Fünftel der Erträge.", "text": "Da der Großteil aus Zinsen kommt, schlagen Zinsänderungen und Kreditausfälle stärker durch als bei Banken mit viel Provisionsgeschäft." }
+    {
+      "icon": "down",
+      "titel": "Mehr Problemkredite",
+      "kurz": "95,2 Mio. $ notleidende Kredite.",
+      "text": "Ende September 2026 galten 95,2 Mio. $ Kredite als notleidend, 13,6 Mio. $ mehr als im Vorquartal. Die Risikovorsorge lag im dritten Quartal bei 14,2 Mio. $."
+    },
+    {
+      "icon": "pin",
+      "titel": "Abhängig von der Region",
+      "kurz": "Fast alles in Pennsylvania und Ohio.",
+      "text": "Läuft die Wirtschaft in diesen beiden Bundesstaaten schlecht, können mehr Kredite ausfallen. Eine breite Streuung fehlt."
+    },
+    {
+      "icon": "pct",
+      "titel": "Wenig Gebührengeschäft",
+      "kurz": "Nur rund ein Fünftel der Erträge.",
+      "text": "Da der Großteil aus Zinsen kommt, schlagen Zinsänderungen und Kreditausfälle stärker durch als bei Banken mit viel Provisionsgeschäft."
+    }
   ],
   "quiz": {
     "frage": "Wie groß ist die Bilanz von First Commonwealth etwa?",
-    "optionen": ["1,2 Mrd. $", "12,3 Mrd. $", "123 Mrd. $"],
+    "optionen": [
+      "1,2 Mrd. $",
+      "12,3 Mrd. $",
+      "123 Mrd. $"
+    ],
     "richtig": 1,
-    "text": "Ende 2025 lag die Bilanzsumme bei 12,34 Mrd. $, die Einlagen bei 10,25 Mrd. $."
+    "text": "Ende September 2026 lag die Bilanzsumme bei 12,20 Mrd. $, die Einlagen bei 10,27 Mrd. $."
   },
   "belege": [
-    { "titel": "First Commonwealth: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung)", "url": "https://finviz.com/news/289098/first-commonwealth-announces-fourth-quarter-and-full-year-2025-earnings-declares-quarterly-dividend-increases-share-repurchase-authorization", "abgerufen": "2026-12-06" },
-    { "titel": "First Commonwealth: Ergebnisse 2025 (Barchart, Pressemitteilung)", "url": "https://www.barchart.com/story/news/37260176/first-commonwealth-announces-fourth-quarter-and-full-year-2025-earnings-declares-quarterly-dividend-increases-share-repurchase-authorization", "abgerufen": "2026-12-06" }
+    {
+      "titel": "First Commonwealth: Ergebnisse drittes Quartal 2026 (Pressemitteilung, 27.10.2026)",
+      "url": "https://finviz.com/news/409448/first-commonwealth-announces-third-quarter-2026-earnings-declares-quarterly-dividend-and-announces-additional-share-repurchase-authorization",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "SEC: XBRL-Finanzdaten First Commonwealth (Form 10-Q zum 30.09.2026)",
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000712537.json",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "First Commonwealth: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung)",
+      "url": "https://finviz.com/news/289098/first-commonwealth-announces-fourth-quarter-and-full-year-2025-earnings-declares-quarterly-dividend-increases-share-repurchase-authorization",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "First Commonwealth: Ergebnisse 2025 (Barchart, Pressemitteilung)",
+      "url": "https://www.barchart.com/story/news/37260176/first-commonwealth-announces-fourth-quarter-and-full-year-2025-earnings-declares-quarterly-dividend-increases-share-repurchase-authorization",
+      "abgerufen": "2026-12-06"
+    }
   ]
 }

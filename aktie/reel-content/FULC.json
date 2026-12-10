@@ -1,39 +1,43 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "FULC",
-  "stand": "2026-12-06",
-  "hook": "Eine Tablette soll Blut wie vor der *Geburt* bilden lassen.",
-  "satz": "Ein Biotech-Unternehmen aus Massachusetts, das eine Tablette gegen Sichelzellanämie entwickelt und noch kein Medikament verkauft.",
-  "karte": "Biotech ohne Umsatz, ein Hauptwirkstoff",
+  "stand": "2026-12-09",
+  "datenstand": "2026-09-30",
+  "hook": "Aus der Sichelzell-Firma soll eine *Migräne*-Firma werden.",
+  "satz": "Fulcrum hat sein Mittel gegen Sichelzellanämie 2026 aufgegeben und soll mit Slate Medicines verschmelzen, die einen Antikörper gegen Migräne entwickelt.",
+  "karte": "Biotech im Umbau zu Slate Medicines",
   "bausteine": [
     { "icon": "flask", "name": "Forschung" },
-    { "icon": "health", "name": "Sichelzellen" },
+    { "icon": "brain", "name": "Migräne" },
     { "icon": "wallet", "name": "Kasse" }
   ],
   "schaetzfrage": {
-    "frage": "Wie hoch stieg der Anteil an fetalem Hämoglobin (HbF) nach 12 Wochen mit 20 mg Pociredir im Mittel (in %)?",
-    "antwort": 19,
+    "frage": "Wie viel Prozent der vereinten Firma sollen die bisherigen Fulcrum-Aktionäre halten?",
+    "antwort": 5,
     "einheit": "%",
-    "text": "Von 7,1 % zu Beginn auf 19,3 % nach 12 Wochen, laut den Studiendaten der Phase 1b (PIONEER)."
+    "text": "Rund 5,0 %. Slate-Aktionäre sollen rund 55,9 % halten, neue Investoren rund 39,1 % (voll verwässert, laut Fusionsvertrag vom August 2026)."
   },
   "staerken": [
-    { "icon": "wallet", "titel": "Viel Geld in der Kasse", "kurz": "Rund 352 Mio. $ Ende 2025.", "text": "Ende 2025 hatte Fulcrum 352,3 Mio. $ an Barmitteln und Wertpapieren. Laut Unternehmen reicht das für den Betrieb bis ins Jahr 2029." },
-    { "icon": "flask", "titel": "Ermutigende frühe Daten", "kurz": "HbF stieg in Phase 1b deutlich.", "text": "In der 20-mg-Gruppe der PIONEER-Studie stieg das fetale Hämoglobin im Mittel von 7,1 % auf 19,3 %. Bis Ende 2025 wurden keine behandlungsbedingten schweren Nebenwirkungen gemeldet." },
-    { "icon": "key", "titel": "Alle Rechte im Haus", "kurz": "Kein Partner teilt am Hauptmittel.", "text": "Fulcrum hält alle Rechte an Pociredir und plant, ein zugelassenes Mittel selbst mit einem kleinen Vertrieb zu vermarkten." }
+    { "icon": "wallet", "titel": "Neues Geld für Studien", "kurz": "245 Mio. $ von Investoren zugesagt.", "text": "Zur Fusion sollen Investoren rund 245 Mio. $ in Slate einzahlen. Laut Unternehmen reicht das Geld für Slates geplanten Betrieb bis ins Jahr 2029." },
+    { "icon": "brain", "titel": "Zwei Ziele mit einem Mittel", "kurz": "Antikörper gegen PACAP und VIP.", "text": "SLTE-1009 bindet zwei Botenstoffe, die bei Migräne eine Rolle spielen. Er soll unter die Haut gespritzt werden und seltener nötig sein." },
+    { "icon": "users", "titel": "Aktionäre stimmten zu", "kurz": "Ja zur Fusion am 3. Dezember 2026.", "text": "Die Hauptversammlung billigte am 3. Dezember 2026 die Ausgabe der neuen Aktien und eine mögliche Aktienzusammenlegung. Der Abschluss wird um den 11. Dezember 2026 erwartet." }
   ],
   "risiken": [
-    { "icon": "dollar", "titel": "Kein Umsatz", "kurz": "Nettoverlust 74,9 Mio. $ in 2025.", "text": "Fulcrum verkauft kein Medikament. 2025 lag der Umsatz bei null, der Nettoverlust bei 74,9 Mio. $. Neue Kapitalerhöhungen sind möglich." },
-    { "icon": "flask", "titel": "Ein Wirkstoff trägt alles", "kurz": "Studien können scheitern.", "text": "Fast alles hängt an Pociredir. Das frühere Mittel Losmapimod scheiterte 2024 in Phase 3, danach beendete Partner Sanofi die Lizenz." },
-    { "icon": "shield", "titel": "Sicherheitsfragen", "kurz": "FDA stoppte die Studie schon einmal.", "text": "Die US-Behörde FDA hatte die Pociredir-Studie vorübergehend gestoppt und den Stopp im August 2023 aufgehoben. Neue Nebenwirkungen sind nicht auszuschließen." }
+    { "icon": "flask", "titel": "Sehr frühe Studienphase", "kurz": "Erste Daten erst Mitte 2027 erwartet.", "text": "SLTE-1009 steht in Phase 1, die Studie läuft in Australien. Erste Daten zu Sicherheit und Wirkstoffspiegel werden Mitte 2027 erwartet. Es gibt keinen Umsatz." },
+    { "icon": "shield", "titel": "Pociredir gestoppt", "kurz": "FDA sah Krebsrisiko der Wirkstoffklasse.", "text": "Nach Bedenken der FDA zum Krebsrisiko von PRC2-Hemmern gab Fulcrum Pociredir im Juni 2026 auf und baute 85 % der Stellen ab, von 57 auf 9." },
+    { "icon": "pct", "titel": "Kleiner Anteil nach der Fusion", "kurz": "Altaktionäre halten danach rund 5 %.", "text": "Die bisherigen Fulcrum-Aktionäre sollen nach der Fusion nur rund 5 % halten. Die Firma soll dann Slate Medicines heißen; bis zum Abschluss müssen alle Bedingungen erfüllt sein." }
   ],
   "quiz": {
-    "frage": "Wie viele Menschen in den USA haben laut Fulcrum etwa Sichelzellanämie?",
-    "optionen": ["Rund 10.000", "Rund 100.000", "Rund 1 Million"],
-    "richtig": 1,
-    "text": "In den USA, wo Neugeborene darauf getestet werden, sind es geschätzt rund 100.000 Menschen."
+    "frage": "Gegen welche Krankheit entwickelt Slate seinen Hauptwirkstoff SLTE-1009?",
+    "optionen": ["Migräne", "Sichelzellanämie", "Diabetes"],
+    "richtig": 0,
+    "text": "SLTE-1009 soll Migräne vorbeugen. Das Sichelzellmittel Pociredir hat Fulcrum im Juni 2026 aufgegeben."
   },
   "belege": [
-    { "titel": "Fulcrum Therapeutics: Geschäftsentwicklung und Ergebnisse viertes Quartal und Gesamtjahr 2025 (8-K, Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/1680581/000119312526065190/fulc-ex99_1.htm", "abgerufen": "2026-12-06" },
-    { "titel": "Fulcrum Therapeutics: Jahresbericht 2025 (Form 10-K)", "url": "https://www.sec.gov/Archives/edgar/data/1680581/000119312526065197/fulc-20251231.htm", "abgerufen": "2026-12-06" }
+    { "titel": "Fulcrum Therapeutics und Slate Medicines: Fusionsvertrag (Pressemitteilung, 8-K Anlage 99.1, August 2026)", "url": "https://www.sec.gov/Archives/edgar/data/0001680581/000119312526353278/d136791dex991.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Fulcrum Therapeutics: Einstellung von Pociredir und Prüfung strategischer Optionen (8-K Anlage 99.1, 01.06.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1680581/000119312526251394/fulc-ex99_1.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Fulcrum Therapeutics: Sonderdividende und erwarteter Abschluss (8-K, 27.11.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1680581/000119312526479975/d150924d8k.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Fulcrum Therapeutics: Ergebnis der Hauptversammlung (8-K, 03.12.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1680581/000119312526486988/d182662d8k.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Fulcrum Therapeutics: Quartalsbericht drittes Quartal 2026 (Form 10-Q)", "url": "https://www.sec.gov/Archives/edgar/data/1680581/000119312526458453/fulc-20260930.htm", "abgerufen": "2026-12-09" }
   ]
 }

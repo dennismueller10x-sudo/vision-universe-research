@@ -1,48 +1,129 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "CUBE",
-  "stand": "2026-12-06",
+  "stand": "2026-12-09",
   "hook": "Über 1 Mrd. $ Umsatz mit der Miete für *Abstellräume*.",
   "satz": "Ein US-Immobilienfonds (REIT), der Selfstorage-Lager besitzt und vermietet und zusätzlich Lager für andere Eigentümer verwaltet.",
   "karte": "Selfstorage-Vermieter",
   "bausteine": [
-    { "icon": "box", "name": "Lagerräume" },
-    { "icon": "building", "name": "Immobilien" },
-    { "icon": "key", "name": "Verwaltung" }
+    {
+      "icon": "box",
+      "name": "Lagerräume"
+    },
+    {
+      "icon": "building",
+      "name": "Immobilien"
+    },
+    {
+      "icon": "key",
+      "name": "Verwaltung"
+    }
   ],
   "geldquellen": {
     "gj": 2025,
     "items": [
-      { "name": "Miete", "icon": "key", "anteil": 85, "text": "Kunden mieten Lagerräume monatlich. 956,6 Mio. $ Mieteinnahmen." },
-      { "name": "Nebenerlöse", "icon": "box", "anteil": 11, "text": "Weitere Erlöse rund um die Lager, die keine Miete sind. 126,2 Mio. $." },
-      { "name": "Verwaltung für Dritte", "icon": "building", "anteil": 4, "text": "Gebühren für Lager, die CubeSmart für andere Eigentümer betreibt. 40,2 Mio. $." }
+      {
+        "name": "Miete",
+        "icon": "key",
+        "anteil": 85,
+        "text": "Kunden mieten Lagerräume monatlich. 956,6 Mio. $ Mieteinnahmen."
+      },
+      {
+        "name": "Nebenerlöse",
+        "icon": "box",
+        "anteil": 11,
+        "text": "Weitere Erlöse rund um die Lager, die keine Miete sind. 126,2 Mio. $."
+      },
+      {
+        "name": "Verwaltung für Dritte",
+        "icon": "building",
+        "anteil": 4,
+        "text": "Gebühren für Lager, die CubeSmart für andere Eigentümer betreibt. 40,2 Mio. $."
+      }
     ]
   },
   "schaetzfrage": {
     "frage": "Wie viel Prozent der von CubeSmart betriebenen Lager stehen im eigenen Bestand?",
     "antwort": 43,
     "einheit": "%",
-    "text": "662 Lager im eigenen (konsolidierten) Bestand, 862 für Dritte verwaltet: rund 43 %."
+    "text": "662 Lager im eigenen (konsolidierten) Bestand, 882 für Dritte verwaltet (Stand 30.09.2026): rund 43 %."
   },
   "staerken": [
-    { "icon": "loop", "titel": "Viele kleine Mieter", "kurz": "Kein Kunde ist allein wichtig.", "text": "Die Einnahmen verteilen sich auf sehr viele Privat- und Geschäftskunden mit kleinen Monatsmieten." },
-    { "icon": "users", "titel": "Großes Verwaltungsnetz", "kurz": "862 Lager für Dritte.", "text": "Ende 2025 verwaltete CubeSmart 862 Lager anderer Eigentümer. 2025 kamen 136 dazu. Daraus können spätere Zukäufe entstehen." },
-    { "icon": "pin", "titel": "Große Städte", "kurz": "Fokus auf Ballungsräume.", "text": "Laut Unternehmen stammt der Großteil des Ertrags der eigenen Lager aus den 40 größten Ballungsräumen der USA." }
+    {
+      "icon": "loop",
+      "titel": "Viele kleine Mieter",
+      "kurz": "Kein Kunde ist allein wichtig.",
+      "text": "Die Einnahmen verteilen sich auf sehr viele Privat- und Geschäftskunden mit kleinen Monatsmieten."
+    },
+    {
+      "icon": "users",
+      "titel": "Großes Verwaltungsnetz",
+      "kurz": "882 Lager für Dritte.",
+      "text": "Ende September 2026 verwaltete CubeSmart 882 Lager anderer Eigentümer. In den ersten neun Monaten 2026 kamen 90 Lager dazu. Daraus können spätere Zukäufe entstehen."
+    },
+    {
+      "icon": "pin",
+      "titel": "Große Städte",
+      "kurz": "Fokus auf Ballungsräume.",
+      "text": "Laut Unternehmen stammt der Großteil des Ertrags der eigenen Lager aus den 40 größten Ballungsräumen der USA."
+    }
   ],
   "risiken": [
-    { "icon": "down", "titel": "Sinkende Auslastung", "kurz": "88,6 % statt 89,3 %.", "text": "Die Belegung der vergleichbaren Lager sank Ende 2025 auf 88,6 % nach 89,3 % ein Jahr zuvor." },
-    { "icon": "pct", "titel": "Steigende Kosten", "kurz": "Kosten wachsen schneller als Mieten.", "text": "Im vierten Quartal 2025 stiegen die Betriebskosten vergleichbarer Lager um 2,9 %, während die Einnahmen leicht sanken." },
-    { "icon": "users", "titel": "Neue Lager in der Nähe", "kurz": "Angebot kann Mieten drücken.", "text": "Selfstorage-Lager sind relativ schnell gebaut. Neue Anlagen von Konkurrenten in der Nachbarschaft können die Mieten unter Druck setzen." }
+    {
+      "icon": "pct",
+      "titel": "Kosten wachsen schneller",
+      "kurz": "Plus 3,8 % Kosten, 1,1 % Einnahmen.",
+      "text": "In den ersten neun Monaten 2026 stiegen die Betriebskosten vergleichbarer Lager um 3,8 %, die Einnahmen nur um 1,1 %. Der Betriebsüberschuss dieser Lager blieb dadurch gleich."
+    },
+    {
+      "icon": "bank",
+      "titel": "Mehr Kredit mit variablem Zins",
+      "kurz": "Kreditlinie mit 850 Mio. $ genutzt.",
+      "text": "CubeSmart zahlte im September 2026 eine Anleihe über 300 Mio. $ aus der Kreditlinie zurück. Ende September waren dort 850,1 Mio. $ beansprucht, nach 378,8 Mio. $ Ende 2025."
+    },
+    {
+      "icon": "users",
+      "titel": "Neue Lager in der Nähe",
+      "kurz": "Angebot kann Mieten drücken.",
+      "text": "Selfstorage-Lager sind relativ schnell gebaut. Neue Anlagen von Konkurrenten in der Nachbarschaft können die Mieten unter Druck setzen."
+    }
   ],
   "quiz": {
     "frage": "Woher kommt der größte Teil des Umsatzes?",
-    "optionen": ["Verwaltungsgebühren", "Miete für Lagerräume", "Verkauf von Immobilien"],
+    "optionen": [
+      "Verwaltungsgebühren",
+      "Miete für Lagerräume",
+      "Verkauf von Immobilien"
+    ],
     "richtig": 1,
     "text": "956,6 von 1.123,1 Mio. $ waren 2025 Mieteinnahmen, rund 85 %."
   },
   "belege": [
-    { "titel": "CubeSmart: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung)", "url": "https://finviz.com/news/324295/cubesmart-reports-fourth-quarter-and-annual-2025-results", "abgerufen": "2026-12-06" },
-    { "titel": "CubeSmart: Supplemental Package Q4 2025", "url": "https://s205.q4cdn.com/638877794/files/doc_financials/2025/q4/CUBE-Q4-2025-Supplemental-Package-FINAL.pdf", "abgerufen": "2026-12-06" },
-    { "titel": "CubeSmart: Investorenpräsentation September 2025 (Form 8-K, Exhibit 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/1298675/000129867525000038/cube-20250908xex99d1.htm", "abgerufen": "2026-12-06" }
-  ]
+    {
+      "titel": "CubeSmart: Ergebnisse drittes Quartal 2026 (Pressemitteilung vom 29.10.2026)",
+      "url": "https://stockanalysis.com/news/pr/138558-cubesmart-reports-third-quarter-2026-results/",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "SEC: Meldungen von CubeSmart (10-Q zum 30.09.2026, 8-K)",
+      "url": "https://data.sec.gov/submissions/CIK0001298675.json",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "CubeSmart: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung)",
+      "url": "https://finviz.com/news/324295/cubesmart-reports-fourth-quarter-and-annual-2025-results",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "CubeSmart: Supplemental Package Q4 2025",
+      "url": "https://s205.q4cdn.com/638877794/files/doc_financials/2025/q4/CUBE-Q4-2025-Supplemental-Package-FINAL.pdf",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "CubeSmart: Investorenpräsentation September 2025 (Form 8-K, Exhibit 99.1)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1298675/000129867525000038/cube-20250908xex99d1.htm",
+      "abgerufen": "2026-12-06"
+    }
+  ],
+  "datenstand": "2026-09-30"
 }

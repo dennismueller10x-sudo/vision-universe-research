@@ -1,14 +1,24 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "IAUX",
-  "stand": "2026-12-06",
+  "stand": "2026-12-09",
+  "datenstand": "2026-09-30",
   "hook": "Ein Goldförderer, der sein Erz bisher in *fremden* Anlagen verarbeiten lässt.",
   "satz": "i-80 Gold fördert Gold in Nevada und baut mehrere Minen und eine eigene Aufbereitungsanlage auf, um deutlich mehr zu produzieren.",
   "karte": "Goldminen in Nevada im Aufbau",
   "bausteine": [
-    { "icon": "gem", "name": "Goldminen" },
-    { "icon": "factory", "name": "Aufbereitung" },
-    { "icon": "pin", "name": "Nevada" }
+    {
+      "icon": "gem",
+      "name": "Goldminen"
+    },
+    {
+      "icon": "factory",
+      "name": "Aufbereitung"
+    },
+    {
+      "icon": "pin",
+      "name": "Nevada"
+    }
   ],
   "schaetzfrage": {
     "frage": "Wie viel Prozent des 2025 geförderten Goldes kam aus der Untertage-Mine Granite Creek?",
@@ -17,23 +27,80 @@
     "text": "22.977 von 31.930 Unzen, also rund 72 %. Den Rest lieferten zwei auslaufende Haufenlaugungen."
   },
   "staerken": [
-    { "icon": "up", "titel": "Umsatz fast verdoppelt", "kurz": "95,2 Mio. $ nach 50,3 Mio. $.", "text": "2025 verkaufte i-80 Gold 28.196 Unzen Gold zu durchschnittlich 3.368 $ je Unze. Der Umsatz stieg auf 95,2 Mio. $." },
-    { "icon": "pin", "titel": "Mehrere Projekte in Nevada", "kurz": "Granite Creek, Archimedes, Cove.", "text": "Alle Vorhaben liegen in Nevada. Der Plan sieht drei Stufen bis Anfang der 2030er-Jahre vor, mit mehr als 600.000 Unzen im Jahr als Ziel." },
-    { "icon": "bank", "titel": "Finanzierung vereinbart", "kurz": "Paket über bis zu 500 Mio. $.", "text": "Ein Lizenzverkauf an Franco-Nevada (250 Mio. $) und eine Gold-Vorauszahlung von Banken sollen alte Schulden ablösen und den Ausbau bezahlen." }
+    {
+      "icon": "bank",
+      "titel": "Finanzierung abgeschlossen",
+      "kurz": "411,4 Mio. $ Kasse Ende September 2026.",
+      "text": "Im März 2026 schloss i-80 Gold einen Lizenzverkauf an Franco-Nevada, eine Gold-Vorauszahlung und Wandelanleihen über 287,5 Mio. $ ab und löste alte Schulden ab."
+    },
+    {
+      "icon": "pin",
+      "titel": "Archimedes fördert",
+      "kurz": "Abbau seit November 2026.",
+      "text": "Im November 2026 begann in der Untertage-Mine Archimedes der Abbau. Das Gold aus dem oxidischen Erz soll ab dem ersten Quartal 2027 auf der Laugungshalde gewonnen werden."
+    },
+    {
+      "icon": "gem",
+      "titel": "Erste Reserven",
+      "kurz": "556.500 Unzen bei Granite Creek.",
+      "text": "Die Machbarkeitsstudie vom September 2026 weist für die Untertage-Mine Granite Creek erstmals Reserven von 556.500 Unzen Gold aus, bei 8,5 Jahren Laufzeit."
+    }
   ],
   "risiken": [
-    { "icon": "down", "titel": "Hohe Verluste", "kurz": "198,8 Mio. $ Verlust 2025.", "text": "Trotz höherem Umsatz stand 2025 ein Nettoverlust von 198,8 Mio. $. Der Ausbau kostet viel Geld, bevor er Gold bringt." },
-    { "icon": "factory", "titel": "Abhängig von fremder Anlage", "kurz": "Verzögerungen beim Verarbeiter.", "text": "Sulfiderz wird bei einem Dritten verarbeitet. Verzögerungen dort ließen Ende 2025 über 6.500 Unzen auf Halde liegen." },
-    { "icon": "gear", "titel": "Großer Umbau nötig", "kurz": "430 Mio. $ für die Lone-Tree-Anlage.", "text": "Die eigene Aufbereitungsanlage Lone Tree soll für 430 Mio. $ erneuert werden und Ende 2027 anlaufen. Bauprojekte können teurer und später werden." }
+    {
+      "icon": "down",
+      "titel": "Hohe Verluste",
+      "kurz": "179,5 Mio. $ Minus in neun Monaten.",
+      "text": "In den ersten neun Monaten 2026 stand bei 109,5 Mio. $ Umsatz ein Nettoverlust von 179,5 Mio. $. Der Ausbau kostet viel Geld, bevor er Gold bringt."
+    },
+    {
+      "icon": "factory",
+      "titel": "Abhängig von fremder Anlage",
+      "kurz": "Eigene Anlage erst Ende 2027.",
+      "text": "Sulfiderz wird bis zur Fertigstellung der eigenen Anlage bei einem Dritten verarbeitet. Verzögerungen dort ließen Ende 2025 über 6.500 Unzen auf Halde liegen."
+    },
+    {
+      "icon": "gear",
+      "titel": "Großer Umbau nötig",
+      "kurz": "430 Mio. $ für die Lone-Tree-Anlage.",
+      "text": "Die eigene Anlage Lone Tree soll für 430 Mio. $ erneuert werden, erstes Gold ist für Ende 2027 geplant. Die Lohnkosten lagen im September 2026 laut Firma 5 bis 10 % über Plan."
+    }
   ],
   "quiz": {
     "frage": "In welchem US-Bundesstaat liegen die Minen von i-80 Gold?",
-    "optionen": ["Alaska", "Nevada", "Texas"],
+    "optionen": [
+      "Alaska",
+      "Nevada",
+      "Texas"
+    ],
     "richtig": 1,
     "text": "Alle Minen und Projekte liegen in Nevada, darunter Granite Creek, Archimedes auf Ruby Hill und Cove."
   },
   "belege": [
-    { "titel": "i-80 Gold: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung, PDF)", "url": "https://www.i80gold.com/wp-content/uploads/2026/02/02-19-26-i-80-Gold-Corp-Press-Release-Q4-Full-Year-2025-Results-Final-.pdf", "abgerufen": "2026-12-06" },
-    { "titel": "i-80 Gold Reports Fourth Quarter and Full Year 2025 Results (Investing News)", "url": "https://investingnews.com/i-80-gold-reports-fourth-quarter-and-full-year-2025-results-continues-to-advance-development-plan/", "abgerufen": "2026-12-06" }
+    {
+      "titel": "i-80 Gold: Ergebnisse drittes Quartal 2026 (Pressemitteilung 02.11.2026, ariva.de)",
+      "url": "https://www.ariva.de/news/i-80-gold-reports-third-quarter-2026-results-archimedes-12191735",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "i-80 Gold: Start des Abbaus in Archimedes Underground (Pressemitteilung 23.11.2026)",
+      "url": "https://www.cantechletter.com/newswires/i-80-gold-announces-the-start-of-production-mining-at-archimedes-underground/",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "i-80 Gold: Gold-Vorauszahlung abgeschlossen, Rekapitalisierung beendet (Pressemitteilung März 2026)",
+      "url": "https://finviz.com/news/339429/i-80-gold-closes-gold-prepayment-facility-for-up-to-250-million-completes-recapitalization-establishing-a-fully-funded-development-plan",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "i-80 Gold: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung, PDF)",
+      "url": "https://www.i80gold.com/wp-content/uploads/2026/02/02-19-26-i-80-Gold-Corp-Press-Release-Q4-Full-Year-2025-Results-Final-.pdf",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "SEC: i-80 Gold, XBRL-Finanzdaten (companyfacts, 10-Q Q3 2026)",
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001853962.json",
+      "abgerufen": "2026-12-09"
+    }
   ]
 }

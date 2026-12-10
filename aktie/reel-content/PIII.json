@@ -1,14 +1,24 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "PIII",
-  "stand": "2026-12-07",
+  "stand": "2026-12-09",
+  "datenstand": "2026-09-30",
   "hook": "Diese Firma bekommt eine *Pauschale* pro Patient und trägt die Arztkosten selbst.",
-  "satz": "US-Gesundheitsfirma, die mit über 2.400 Hausärzten die Versorgung von Medicare-Advantage-Versicherten gegen feste Monatspauschalen übernimmt.",
+  "satz": "US-Gesundheitsfirma, die mit über 2.000 Hausärzten die Versorgung von Medicare-Advantage-Versicherten gegen feste Monatspauschalen übernimmt.",
   "karte": "Hausarztnetz mit Kopfpauschale",
   "bausteine": [
-    { "icon": "users", "name": "Hausärzte" },
-    { "icon": "health", "name": "Patienten" },
-    { "icon": "cal", "name": "Pauschalen" }
+    {
+      "icon": "users",
+      "name": "Hausärzte"
+    },
+    {
+      "icon": "health",
+      "name": "Patienten"
+    },
+    {
+      "icon": "cal",
+      "name": "Pauschalen"
+    }
   ],
   "schaetzfrage": {
     "frage": "Von 100 $ Kopfpauschale 2025: Wie viel ging direkt für Behandlungen und Klinikrechnungen weg?",
@@ -17,23 +27,70 @@
     "text": "Rund 98 $: 1,41 Mrd. $ Leistungskosten standen 1,43 Mrd. $ Kopfpauschalen gegenüber."
   },
   "staerken": [
-    { "icon": "users", "titel": "Großes Ärztenetz", "kurz": "Über 2.400 Hausärzte.", "text": "P3 arbeitet mit mehr als 2.400 angeschlossenen Hausärzten in 23 Bezirken in vier Bundesstaaten zusammen." },
-    { "icon": "dollar", "titel": "Hohe Umsatzbasis", "kurz": "1,46 Mrd. $ Umsatz 2025.", "text": "2025 setzte P3 rund 1,46 Mrd. $ um, fast alles aus Kopfpauschalen. Die Pauschale je Mitglied und Monat stieg um 5 % auf 1.026 $." },
-    { "icon": "heart", "titel": "Ärzte geführt", "kurz": "Von Ärzten gegründet.", "text": "P3 unterstützt Hausärzte bei Koordination und Verwaltung, damit Patienten besser versorgt und Kosten gesenkt werden sollen." }
+    {
+      "icon": "users",
+      "titel": "Großes Ärztenetz",
+      "kurz": "Über 2.000 Hausärzte.",
+      "text": "P3 arbeitet laut Mitteilung zum dritten Quartal 2026 mit mehr als 2.000 angeschlossenen Hausärzten in 26 Bezirken in fünf Bundesstaaten zusammen."
+    },
+    {
+      "icon": "up",
+      "titel": "Wende zum Gewinn",
+      "kurz": "49,5 Mio. $ Gewinn in neun Monaten.",
+      "text": "In den neun Monaten bis September 2026 verdiente P3 netto 49,5 Mio. $, nach 157,4 Mio. $ Verlust im Vorjahreszeitraum. Der Umsatz stieg auf 1,17 Mrd. $."
+    },
+    {
+      "icon": "dollar",
+      "titel": "Wachsender Umsatz",
+      "kurz": "Plus 15 % im dritten Quartal 2026.",
+      "text": "Im dritten Quartal 2026 stieg der Umsatz um 15 % auf 396,3 Mio. $, obwohl P3 mit rund 105.000 Mitgliedern 9 % weniger betreute."
+    }
   ],
   "risiken": [
-    { "icon": "down", "titel": "Hohe Verluste", "kurz": "323 Mio. $ Minus 2025.", "text": "Der Nettoverlust lag 2025 bei 323,1 Mio. $ nach 310,4 Mio. $ im Vorjahr. Die Leistungskosten waren höher als der Umsatz." },
-    { "icon": "health", "titel": "Kostenrisiko", "kurz": "Teure Behandlungen gehen zulasten P3.", "text": "Steigen die Behandlungskosten, trägt P3 die Differenz. Im vierten Quartal 2025 war die medizinische Marge mit minus 28,7 Mio. $ negativ." },
-    { "icon": "scale", "titel": "Abhängig von Medicare", "kurz": "Regeln der US-Regierung zählen.", "text": "Die Pauschalen kommen aus Medicare-Advantage-Verträgen. Änderungen der staatlichen Vergütung wirken direkt auf die Einnahmen." }
+    {
+      "icon": "pct",
+      "titel": "Teure Vorzugsaktien",
+      "kurz": "Bis 19,5 % Dividende im Jahr.",
+      "text": "P3 hat sich mit Vorzugsaktien finanziert, die bis zu 19,5 % Dividende tragen. Im dritten Quartal 2026 gingen dafür 15,2 Mio. $ vom Gewinn ab."
+    },
+    {
+      "icon": "health",
+      "titel": "Kostenrisiko",
+      "kurz": "Teure Behandlungen gehen zulasten P3.",
+      "text": "Steigen die Behandlungskosten, trägt P3 die Differenz. Im dritten Quartal 2026 halfen 8,9 Mio. $ aus Nachzahlungen und Vorjahreseffekten der Marge."
+    },
+    {
+      "icon": "scale",
+      "titel": "Abhängig von Medicare",
+      "kurz": "Regeln der US-Regierung zählen.",
+      "text": "Die Pauschalen kommen aus Medicare-Advantage-Verträgen. Änderungen der staatlichen Vergütung wirken direkt auf die Einnahmen."
+    }
   ],
   "quiz": {
     "frage": "Wie viele Mitglieder betreute P3 Ende 2025 mit vollem Kostenrisiko?",
-    "optionen": ["Rund 16.000", "Rund 116.000", "Rund 1,16 Mio."],
+    "optionen": [
+      "Rund 16.000",
+      "Rund 116.000",
+      "Rund 1,16 Mio."
+    ],
     "richtig": 1,
     "text": "Rund 116.000 Mitglieder, etwa 8 % weniger als ein Jahr zuvor, weil P3 sein Netz gezielt bereinigt hat."
   },
   "belege": [
-    { "titel": "P3 Health Partners: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung, PDF)", "url": "https://d1io3yog0oux5.cloudfront.net/_2d92c845aed43f7a09c756594bf8c39d/p3hp/news/2026-03-26_P3_Health_Partners_Announces_Fourth_Quarter_and_133.pdf", "abgerufen": "2026-12-07" },
-    { "titel": "Business Wire: P3 Health Partners Announces Fourth Quarter and Full Year 2025 Results", "url": "https://businesswire.com/news/home/20260326027105/en/P3-Health-Partners-Announces-Fourth-Quarter-and-Full-Year-2025-Results", "abgerufen": "2026-12-07" }
+    {
+      "titel": "P3 Health Partners: Ergebnisse drittes Quartal 2026 (Pressemitteilung, 09.11.2026)",
+      "url": "https://www.biopharmawatch.com/news/PIII/p3-health-partners-q3-2026-results",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "P3 Health Partners: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung, PDF)",
+      "url": "https://d1io3yog0oux5.cloudfront.net/_2d92c845aed43f7a09c756594bf8c39d/p3hp/news/2026-03-26_P3_Health_Partners_Announces_Fourth_Quarter_and_133.pdf",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "SEC EDGAR: Quartalsberichte von P3 Health Partners",
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001832511&type=10-Q",
+      "abgerufen": "2026-12-09"
+    }
   ]
 }

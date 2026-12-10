@@ -1,40 +1,41 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "SOAR",
-  "stand": "2026-12-07",
-  "hook": "Eine Firma mit *13* Vollzeitkräften und 78 Mio. $ Umsatz.",
-  "satz": "Ein kleines Luftfahrt-Technikunternehmen aus den USA: Es vermittelt Leerflüge von Privatjets per App und verkauft Flugzeuge weiter.",
-  "karte": "Privatjet-App und Flugzeughandel",
+  "stand": "2026-12-09",
+  "datenstand": "2026-09-30",
+  "hook": "Aus der Privatjet-App wird ein Anbieter von *KI*-Rechenzentren.",
+  "satz": "SOAR AI (früher Volato) aus den USA baut seit der Fusion mit Alignment Engine im September 2026 KI-Rechenleistung auf und betreibt daneben die Privatjet-App Vaunt.",
+  "karte": "KI-Rechenzentren und Privatjet-App",
   "bausteine": [
-    { "icon": "plane", "name": "Flugzeughandel" },
+    { "icon": "chip", "name": "Rechenzentren" },
     { "icon": "phone", "name": "App Vaunt" },
-    { "icon": "code", "name": "Software" }
+    { "icon": "plane", "name": "Flug-Software" }
   ],
   "schaetzfrage": {
-    "frage": "Wie viel Prozent vom Umsatz 2025 brachten die Abos der Flug-App Vaunt?",
-    "antwort": 2,
-    "einheit": "%",
-    "text": "Nur 1,5 von 78,6 Mio. $. Fast alles, 77,1 Mio. $, kam 2025 aus dem Verkauf von drei Flugzeugen."
+    "frage": "Wie viele Mio. Dollar Barmittel hatte SOAR AI am 30. September 2026?",
+    "antwort": 41,
+    "einheit": "Mio.",
+    "text": "Es waren 41,2 Mio. $, Ende 2025 nur 4,7 Mio. $. Der Umsatz im dritten Quartal 2026 lag bei 1,3 Mio. $."
   },
   "staerken": [
-    { "icon": "phone", "titel": "App mit Nutzern", "kurz": "Über 190.000 Downloads.", "text": "Über Vaunt buchen Kunden freie Plätze auf Leerflügen von Privatjets. 2025 liefen darüber 1.145 Flüge." },
-    { "icon": "down", "titel": "Weniger Schulden", "kurz": "Verbindlichkeiten stark gesenkt.", "text": "Bis 30.09.2025 sanken die gesamten Verbindlichkeiten auf 9,5 Mio. $. Das war eine Bedingung der geplanten Fusion." },
-    { "icon": "dollar", "titel": "Gewinn im Jahr 2025", "kurz": "5,2 Mio. $ Überschuss.", "text": "Dank der Flugzeugverkäufe meldete Volato für 2025 einen Gewinn von 5,2 Mio. $. Der Umsatz verdoppelte sich etwa." }
+    { "icon": "dollar", "titel": "Große Aufträge", "kurz": "1,17 Mrd. $ Auftragswert.", "text": "Die Tochter Alignment Engine meldet für KI-Rechenleistung einen Gesamtauftragswert von 1,17 Mrd. $ aus einem Rahmenvertrag und zwei Take-or-Pay-Aufträgen über vier Jahre." },
+    { "icon": "wallet", "titel": "Mehr Geld in der Kasse", "kurz": "41,2 Mio. $ Barmittel.", "text": "Am 30. September 2026 hatte SOAR AI 41,2 Mio. $ an Barmitteln, Ende 2025 waren es 4,7 Mio. $." },
+    { "icon": "phone", "titel": "App mit Nutzern", "kurz": "Vaunt mit 5,9 Mio. $ ARR.", "text": "Über Vaunt buchen Kunden freie Plätze auf Leerflügen von Privatjets. Die jährlich wiederkehrenden Einnahmen (ARR) liegen bei rund 5,9 Mio. $." }
   ],
   "risiken": [
-    { "icon": "pct", "titel": "Zweifel am Fortbestand", "kurz": "Prüfer äußern Bedenken.", "text": "Der Jahresbericht 2025 nennt erhebliche Zweifel, ob die Firma fortbestehen kann, wegen wiederholter Verluste aus dem laufenden Geschäft." },
-    { "icon": "loop", "titel": "Umsatz schwankt stark", "kurz": "Hängt an einzelnen Flugzeugen.", "text": "Fast der ganze Umsatz kam aus wenigen Flugzeugverkäufen. Im dritten Quartal 2025 lag der Umsatz nur bei 0,4 Mio. $." },
-    { "icon": "users", "titel": "Fusion ändert alles", "kurz": "Neue Eigentümer, neues Feld.", "text": "Nach der geplanten Fusion mit M2i Global (Software für kritische Rohstoffe) sollen deren Aktionäre etwa 85 % der neuen Firma halten." }
+    { "icon": "down", "titel": "Hoher Verlust", "kurz": "33,2 Mio. $ im Quartal.", "text": "Im dritten Quartal 2026 stand bei 1,3 Mio. $ Umsatz ein Nettoverlust von 33,2 Mio. $. Darin stecken nicht zahlungswirksame Effekte der Fusion, vor allem 25,1 Mio. $ aus einer Wandelanleihe." },
+    { "icon": "pct", "titel": "Kasse stammt von Kunden", "kurz": "45,7 Mio. $ Anzahlungen.", "text": "Erhaltene Vorauszahlungen und Anzahlungen betrugen Ende September 2026 45,7 Mio. $. Der Ohio-Campus soll erst zum 31. Dezember 2026 in Betrieb gehen." },
+    { "icon": "users", "titel": "Neues Geschäft, neuer Chef", "kurz": "Chris Ensey führt die Firma.", "text": "Nach der Fusion im September 2026 wurde Chris Ensey Chef, im Oktober folgte die Umbenennung von Volato Group in SOAR AI. Das Geschäft ist ein ganz anderes als früher." }
   ],
   "quiz": {
-    "frage": "Was ist die App Vaunt von Volato?",
+    "frage": "Was ist die App Vaunt von SOAR AI?",
     "optionen": ["Ein Flugticket-Vergleich", "Leerflüge von Privatjets", "Eine Wetter-App"],
     "richtig": 1,
-    "text": "Vaunt vermittelt freie Plätze auf Privatjets, die ohnehin leer fliegen müssten. 2025: 1.145 Flüge."
+    "text": "Vaunt vermittelt freie Plätze auf Privatjets, die ohnehin leer fliegen müssten. Die Firma hieß bis Oktober 2026 Volato Group."
   },
   "belege": [
-    { "titel": "Volato Group: Jahresbericht 2025 (Form 10-K, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1853070/000162828026017343/soar-20251231.htm", "abgerufen": "2026-12-07" },
-    { "titel": "Business Wire: Volato und die Fusion mit M2i Global", "url": "https://www.businesswire.com/news/home/20251215965666/en/Volato-Group-Files-Updated-S-4-and-Advances-M2i-Global-Merger-Amid-320-Billion-U.S.-Critical-Minerals-Market-Expansion/", "abgerufen": "2026-12-07" },
-    { "titel": "Business Wire: Volato verdoppelt Vaunt-Abo-Umsatz und senkt Schulden", "url": "https://www.businesswire.com/news/home/20260323981673/en/Volato-Doubles-Vaunt-ARR-to-%243M-Reduces-Debt-80-Ahead-of-Merger-Vote", "abgerufen": "2026-12-07" }
+    { "titel": "SOAR AI: Ergebnisse drittes Quartal 2026 (Form 8-K, Anlage 99.1, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/0001853070/000149315226053633/ex99-1.htm", "abgerufen": "2026-12-09" },
+    { "titel": "SOAR AI: Investor Relations, Pressemitteilungen", "url": "https://ir.soarai.com/news-events/press-releases", "abgerufen": "2026-12-09" },
+    { "titel": "Volato Group: Jahresbericht 2025 (Form 10-K, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1853070/000162828026017343/soar-20251231.htm", "abgerufen": "2026-12-07" }
   ]
 }

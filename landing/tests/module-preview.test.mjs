@@ -35,6 +35,10 @@ test('Story-Website: alle Produkte, Originalsymbole, Datenstand, keine fremden Q
     for(const m of html.matchAll(/(?:src|href|data-img|data-vid)="(\.{1,2}\/[^"?#]*\.(?:css|js|png|jpg|svg|mp4|woff2))(?:\?v=[0-9a-f]{16})?"/g))
       await readFile(resolve(output,path,'..',m[1]));
   }
+
+  // Direktlink-Seiten (Partner, Instagram) laden die research-Navigation ebenfalls nicht (404 auf www).
+  for(const path of ['partner/index.html','instagram/index.html','instagram/robotaxi/index.html','instagram/energie/index.html','instagram/zonen/index.html','instagram/robotaxi-nebenwerte/index.html','instagram/ki-unterstuetzung/index.html'])
+    assert.doesNotMatch(await readFile(resolve(output,path),'utf8'),/site-navigation|<vu-navigation>/,`${path}: keine research-Navigation (404 auf www)`);
 });
 
 // Landingpage /start/ (Owner 17.11.2026): kurz, ein Ziel. Das Formular ist Zeichen für Zeichen das der Startseite

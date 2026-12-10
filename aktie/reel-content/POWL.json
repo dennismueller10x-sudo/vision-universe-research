@@ -1,24 +1,63 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "POWL",
-  "stand": "2026-12-06",
+  "stand": "2026-12-09",
   "hook": "Der Auftragsbestand ist mehr als *doppelt* so groß wie ein Jahresumsatz.",
   "satz": "Powell baut maßgefertigte Schaltanlagen und begehbare Stromzentralen in Modulbauweise für Raffinerien, Stromnetze und Rechenzentren.",
   "karte": "Schaltanlagen nach Maß aus Houston",
   "bausteine": [
-    { "icon": "bolt", "name": "Schaltanlagen" },
-    { "icon": "building", "name": "E-Houses" },
-    { "icon": "gear", "name": "Service" }
+    {
+      "icon": "bolt",
+      "name": "Schaltanlagen"
+    },
+    {
+      "icon": "building",
+      "name": "E-Houses"
+    },
+    {
+      "icon": "gear",
+      "name": "Service"
+    }
   ],
   "geldquellen": {
     "gj": 2026,
     "items": [
-      { "name": "Öl und Gas", "icon": "drop", "anteil": 36, "text": "Förderung, Pipelines, LNG-Terminals und Raffinerien brauchen robuste Stromverteilung." },
-      { "name": "Stromversorger", "icon": "bolt", "anteil": 27, "text": "Umspannwerke und Kraftwerke für Energieversorger. Der Anteil stieg von 19 % im Jahr 2024." },
-      { "name": "Gewerbe und Industrie", "icon": "building", "anteil": 23, "text": "Unter anderem Rechenzentren, Bergbau und Papierfabriken. 2025 waren es erst 16 %." },
-      { "name": "Petrochemie", "icon": "flask", "anteil": 7, "text": "Chemiewerke, die aus Öl und Gas etwa Kunststoffe und Dünger herstellen." },
-      { "name": "Stadtbahnen", "icon": "car", "anteil": 3, "text": "Anlagen für die Stromversorgung von Straßen- und Stadtbahnen." },
-      { "name": "Sonstige", "icon": "dots", "anteil": 4, "text": "Unter anderem Universitäten und Behörden." }
+      {
+        "name": "Öl und Gas",
+        "icon": "drop",
+        "anteil": 36,
+        "text": "Förderung, Pipelines, LNG-Terminals und Raffinerien brauchen robuste Stromverteilung."
+      },
+      {
+        "name": "Stromversorger",
+        "icon": "bolt",
+        "anteil": 27,
+        "text": "Umspannwerke und Kraftwerke für Energieversorger. Der Anteil stieg von 19 % im Jahr 2024."
+      },
+      {
+        "name": "Gewerbe und Industrie",
+        "icon": "building",
+        "anteil": 23,
+        "text": "Unter anderem Rechenzentren, Bergbau und Papierfabriken. 2025 waren es erst 16 %."
+      },
+      {
+        "name": "Petrochemie",
+        "icon": "flask",
+        "anteil": 7,
+        "text": "Chemiewerke, die aus Öl und Gas etwa Kunststoffe und Dünger herstellen."
+      },
+      {
+        "name": "Stadtbahnen",
+        "icon": "car",
+        "anteil": 3,
+        "text": "Anlagen für die Stromversorgung von Straßen- und Stadtbahnen."
+      },
+      {
+        "name": "Sonstige",
+        "icon": "dots",
+        "anteil": 4,
+        "text": "Unter anderem Universitäten und Behörden."
+      }
     ]
   },
   "schaetzfrage": {
@@ -28,23 +67,76 @@
     "text": "36 % kamen aus Öl und Gas, 2024 waren es noch 41 %. Stromversorger und Rechenzentren legten zu."
   },
   "staerken": [
-    { "icon": "cal", "titel": "Hoher Auftragsbestand", "kurz": "2,7 Mrd. $ zum 30.09.2026.", "text": "Der Auftragsbestand stieg binnen eines Jahres von 1,4 auf 2,7 Mrd. $. Etwa 1,3 Mrd. $ davon sollen im folgenden Geschäftsjahr zu Umsatz werden." },
-    { "icon": "gear", "titel": "Alles aus einer Hand", "kurz": "Planung, Bau und Einbau.", "text": "Jede Anlage wird für den Kunden entworfen, gebaut und als fertiges Paket geliefert. Das verlangt viel Ingenieurwissen, das schwer zu kopieren ist." },
-    { "icon": "factory", "titel": "Mehr Fertigungsfläche", "kurz": "Werk in Houston deutlich erweitert.", "text": "Am Standort Jacintoport kamen rund 335.000 Quadratfuß Montagefläche hinzu, 62 % mehr als zuvor. Weitere Flächen in Houston und Ohio wurden gemietet." }
+    {
+      "icon": "cal",
+      "titel": "Hoher Auftragsbestand",
+      "kurz": "2,7 Mrd. $ zum 30.09.2026.",
+      "text": "Der Auftragsbestand stieg binnen eines Jahres von 1,4 auf 2,7 Mrd. $. Neue Aufträge im Geschäftsjahr 2026: 2,6 Mrd. $, darunter rund 250 Mio. $ für ein LNG-Projekt."
+    },
+    {
+      "icon": "gear",
+      "titel": "Alles aus einer Hand",
+      "kurz": "Planung, Bau und Einbau.",
+      "text": "Jede Anlage wird für den Kunden entworfen, gebaut und als fertiges Paket geliefert. Das verlangt viel Ingenieurwissen, das schwer zu kopieren ist."
+    },
+    {
+      "icon": "factory",
+      "titel": "Mehr Fertigungsfläche",
+      "kurz": "Werk in Houston deutlich erweitert.",
+      "text": "Am Standort Jacintoport kamen rund 335.000 Quadratfuß Montagefläche hinzu, 62 % mehr als zuvor. Weitere Flächen in Houston und Ohio wurden gemietet."
+    }
   ],
   "risiken": [
-    { "icon": "cal", "titel": "Aufträge können wegfallen", "kurz": "Projekte werden verschoben.", "text": "Kunden können Projekte stornieren, verkleinern oder verzögern. Der Auftragsbestand ist deshalb kein sicherer Umsatz." },
-    { "icon": "coin", "titel": "Teure Rohstoffe", "kurz": "Material: rund 45 % vom Umsatz.", "text": "Steigen Preise für Rohstoffe oder Bauteile, etwa durch Zölle, kann Powell sie bei Festpreisverträgen oft nicht weitergeben." },
-    { "icon": "users", "titel": "Fachkräfte knapp", "kurz": "Wachstum braucht viele Hände.", "text": "Der volle Auftragsbestand fordert Werke und Personal. Fehlen Fachkräfte, drohen verspätete Lieferungen und Vertragsstrafen." }
+    {
+      "icon": "cal",
+      "titel": "Aufträge können wegfallen",
+      "kurz": "Projekte werden verschoben.",
+      "text": "Kunden können Projekte stornieren, verkleinern oder verzögern. Der Auftragsbestand ist deshalb kein fest zugesagter Umsatz."
+    },
+    {
+      "icon": "coin",
+      "titel": "Teure Rohstoffe",
+      "kurz": "Material: rund 45 % vom Umsatz.",
+      "text": "Steigen Preise für Rohstoffe oder Bauteile, etwa durch Zölle, kann Powell sie bei Festpreisverträgen oft nicht weitergeben."
+    },
+    {
+      "icon": "users",
+      "titel": "Fachkräfte knapp",
+      "kurz": "Wachstum braucht viele Hände.",
+      "text": "Der volle Auftragsbestand fordert Werke und Personal. Fehlen Fachkräfte, drohen verspätete Lieferungen und Vertragsstrafen."
+    }
   ],
   "quiz": {
     "frage": "In welchem Jahr wurde Powell Industries gegründet?",
-    "optionen": ["1907", "1947", "1997"],
+    "optionen": [
+      "1907",
+      "1947",
+      "1997"
+    ],
     "richtig": 1,
     "text": "William E. Powell gründete die Firma 1947. Sitz ist bis heute Houston in Texas."
   },
   "belege": [
-    { "titel": "Powell Industries: Jahresbericht Form 10-K für das Geschäftsjahr 2026 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/80420/000008042026000143/powl-20260930.htm", "abgerufen": "2026-12-06" },
-    { "titel": "SEC EDGAR: Einreichungen von Powell Industries", "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=80420&type=10-K", "abgerufen": "2026-12-06" }
-  ]
+    {
+      "titel": "Powell Industries: Ergebnisse viertes Quartal und Geschäftsjahr 2026 (Pressemitteilung, 16.11.2026)",
+      "url": "https://finviz.com/news/423478/powell-industries-announces-fourth-quarter-and-full-year-fiscal-2026-results",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Powell Industries: Aktiensplit drei zu eins (Pressemitteilung, 06.03.2026)",
+      "url": "https://www.globenewswire.com/news-release/2026/03/06/3251300/0/en/powell-industries-announces-three-for-one-stock-split.html",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Powell Industries: Jahresbericht Form 10-K für das Geschäftsjahr 2026 (SEC)",
+      "url": "https://www.sec.gov/Archives/edgar/data/80420/000008042026000143/powl-20260930.htm",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "SEC EDGAR: Einreichungen von Powell Industries",
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=80420&type=10-K",
+      "abgerufen": "2026-12-06"
+    }
+  ],
+  "datenstand": "2026-09-30"
 }

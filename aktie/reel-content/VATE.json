@@ -1,22 +1,23 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "VATE",
-  "stand": "2026-12-07",
-  "hook": "97 % vom Umsatz kommen aus dem *Stahlbau* für Großprojekte.",
-  "satz": "Eine US-Holding mit drei Geschäften: Stahlbau für Großprojekte (DBM Global), Medizintechnik und ein Netz kleiner TV-Sender.",
-  "karte": "Holding mit Stahlbau im Kern",
+  "stand": "2026-12-09",
+  "datenstand": "2026-09-30",
+  "hook": "Der *Stahlbau* ist verkauft – übrig bleiben Medizintechnik und TV-Anteil.",
+  "satz": "Eine US-Holding im Umbau: Den Stahlbau DBM Global verkaufte sie im Oktober 2026 an IES, die TV-Sender im September 2026 mehrheitlich. Bleibt die Medizintechnik.",
+  "karte": "Holding im Umbau",
   "bausteine": [
-    { "icon": "building", "name": "Stahlbau" },
+    { "icon": "building", "name": "Stahlbau (alt)" },
     { "icon": "health", "name": "Medizintechnik" },
-    { "icon": "antenna", "name": "TV-Sender" }
+    { "icon": "antenna", "name": "TV-Anteil 25 %" }
   ],
   "segmente": {
     "gj": 2025,
     "einheit": "Mio. $",
     "items": [
-      { "name": "Infrastruktur", "icon": "building", "umsatz": 1210.3, "text": "DBM Global mit Banker Steel: Stahlbau, Montage und Planung für Großbauten, dazu Industriewartung." },
+      { "name": "Infrastruktur", "icon": "building", "umsatz": 1210.3, "text": "DBM Global mit Banker Steel: Stahlbau, Montage und Planung für Großbauten; im Oktober 2026 an IES verkauft." },
       { "name": "Life Sciences", "icon": "health", "umsatz": 12.5, "text": "Medizintechnik, vor allem R2 mit den Glacial-Geräten, dazu MediBeacon und Pansend." },
-      { "name": "Spectrum", "icon": "antenna", "umsatz": 23.2, "text": "Ein Netz von Fernsehsendern, die Programme von Partnern ausstrahlen, etwa MovieSphere Gold." }
+      { "name": "Spectrum", "icon": "antenna", "umsatz": 23.2, "text": "Ein Netz von Fernsehsendern, die Programme von Partnern ausstrahlen, etwa MovieSphere Gold; seit September 2026 hält INNOVATE noch 25 %." }
     ]
   },
   "schaetzfrage": {
@@ -26,24 +27,28 @@
     "text": "1.210,3 von 1.246,0 Mio. $ Umsatz kamen 2025 aus der Sparte Infrastruktur rund um DBM Global."
   },
   "staerken": [
-    { "icon": "up", "titel": "Umsatz wächst", "kurz": "1,25 Mrd. $, plus 12,5 %.", "text": "2025 stieg der Konzernumsatz von 1.107,1 auf 1.246,0 Mio. $, getragen fast ganz von der Sparte Infrastruktur." },
-    { "icon": "box", "titel": "Voller Auftragsbestand", "kurz": "1,7 Mrd. $ bei DBM Global.", "text": "Der Auftragsbestand von DBM Global stieg bis Ende 2025 auf 1,7 Mrd. $, nach 1,0 Mrd. $ ein Jahr zuvor." },
-    { "icon": "pin", "titel": "Großprojekte in New York", "kurz": "Viel Aktivität im NYC-Markt.", "text": "Das Unternehmen nennt wachsende Projektaktivität in New York und in den westlichen US-Märkten." }
+    { "icon": "bank", "titel": "Verkaufserlös", "kurz": "Rund 413 Mio. $ bar für den Stahlbau.", "text": "IES Holdings zahlte für den INNOVATE-Anteil an DBM Global rund 413 Mio. $ bar plus 430.974 IES-Aktien. Der Kaufpreis ist noch nicht endgültig." },
+    { "icon": "health", "titel": "Medizintechnik im Aufbau", "kurz": "Über 120 Einrichtungen.", "text": "MediBeacon treibt den US-Start des TGFR-Systems voran (über 120 Einrichtungen) und hat 600 TGFR-Monitore für China bestellt." },
+    { "icon": "up", "titel": "Erlöse für die Schulden", "kurz": "Alle Nettoerlöse an die Gläubiger.", "text": "INNOVATE will alle Nettoerlöse des Verkaufs nutzen, um Schulden zu senken: Revolver und die Anleihen mit Fälligkeit 2027." }
   ],
   "risiken": [
-    { "icon": "bank", "titel": "Hohe Schulden", "kurz": "Zinsen 89,0 Mio. $ im Jahr.", "text": "2025 stiegen die Zinskosten auf 89,0 Mio. $. Kurzfristig fällige Schulden lagen Ende 2025 bei 581,4 Mio. $." },
-    { "icon": "down", "titel": "Verlust unterm Strich", "kurz": "60,6 Mio. $ Nettoverlust.", "text": "Trotz Gewinn im Stahlbau stand 2025 ein Nettoverlust von 60,6 Mio. $, vor allem durch Zinsen sowie Verluste bei Medizintechnik und TV." },
-    { "icon": "antenna", "titel": "Schwaches TV-Geschäft", "kurz": "Umsatz von 25,7 auf 23,2 Mio. $.", "text": "Die Sendersparte litt 2025 unter schwacher Werbung und gekündigten Programmen; der Umsatz sank um 2,5 Mio. $." }
+    { "icon": "bank", "titel": "Zweifel an Fortführung", "kurz": "Schulden 574,5 Mio. $ kurzfristig.", "text": "Die Firma nennt erhebliche Zweifel an der Fortführung als Risiko; kurzfristige Schulden: 574,5 Mio. $ (30.09.2026). Eine Zinszahlung am 30.11.2026 blieb offen." },
+    { "icon": "down", "titel": "Kleines Restgeschäft", "kurz": "R2: 1,2 Mio. $ Umsatz im Quartal.", "text": "Nach den Verkäufen bleiben die Medizintechnik (R2: 1,2 Mio. $ Umsatz im Quartal bis 30.09.2026) und 25 % an den TV-Sendern, deren Verkauf offen ist." },
+    { "icon": "antenna", "titel": "Erlös aus IES-Aktien", "kurz": "Fehlende Erlöse könnten Ausfälle auslösen.", "text": "Ein Teil des Preises sind IES-Aktien. Fehlende oder verspätete Erlöse aus deren Verkauf könnten laut Firma zu Zahlungsausfällen bei Schulden führen." }
   ],
   "quiz": {
-    "frage": "Welche Firma steckt hinter dem Stahlbau von INNOVATE?",
-    "optionen": ["DBM Global", "US Steel", "Nucor"],
+    "frage": "Wer kaufte im Oktober 2026 den Stahlbau DBM Global von INNOVATE?",
+    "optionen": ["IES Holdings", "US Steel", "Nucor"],
     "richtig": 0,
-    "text": "DBM Global mit Banker Steel bringt fast den ganzen Umsatz: 1.210,3 Mio. $ im Jahr 2025."
+    "text": "DBM Global brachte 2025 fast den ganzen Umsatz (1.210,3 Mio. $). IES Holdings schloss den Kauf am 5. Oktober 2026 ab."
   },
   "belege": [
     { "titel": "INNOVATE Corp. Announces Fourth Quarter and Full Year 2025 Results (Stockwatch)", "url": "https://www.stockwatch.com/News/Item/U-z9679290-U!VATE-20260326/U/VATE", "abgerufen": "2026-12-07" },
     { "titel": "INNOVATE Corp.: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Investor Relations)", "url": "https://hc2.gcs-web.com/news-releases/news-release-details/innovate-corp-announces-fourth-quarter-and-full-year-2025", "abgerufen": "2026-12-07" },
-    { "titel": "INNOVATE Corp. Announces Fourth Quarter and Full Year 2025 Results (Barchart)", "url": "https://www.barchart.com/story/news/990832/innovate-corp-announces-fourth-quarter-and-full-year-2025-results", "abgerufen": "2026-12-07" }
+    { "titel": "INNOVATE Corp. Announces Fourth Quarter and Full Year 2025 Results (Barchart)", "url": "https://www.barchart.com/story/news/990832/innovate-corp-announces-fourth-quarter-and-full-year-2025-results", "abgerufen": "2026-12-07" },
+    { "titel": "INNOVATE: Ergebnisse drittes Quartal 2026 (Pressemitteilung, 12.11.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1006837/000100683726000128/exhibit991-q32026pressrele.htm", "abgerufen": "2026-12-09" },
+    { "titel": "INNOVATE: Form 8-K zum Verkauf von DBMG an IES (05.10.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1006837/000100683726000118/hchc-20261002.htm", "abgerufen": "2026-12-09" },
+    { "titel": "INNOVATE: Form 8-K zum Verkauf der Sender an CONX (02.09.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1006837/000100683726000110/hchc-20260828.htm", "abgerufen": "2026-12-09" },
+    { "titel": "INNOVATE: Form 8-K zum Verzicht auf Cross-Defaults (01.12.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1006837/000100683726000144/hchc-20261130.htm", "abgerufen": "2026-12-09" }
   ]
 }

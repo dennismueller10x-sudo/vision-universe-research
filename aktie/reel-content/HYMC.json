@@ -1,39 +1,101 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "HYMC",
-  "stand": "2026-12-07",
+  "stand": "2026-12-09",
+  "datenstand": "2026-09-30",
   "hook": "Eine Goldmine, die gerade als *Silber*-Lagerstätte neu entdeckt wird.",
   "satz": "Hycroft Mining erkundet in Nevada eine frühere Gold- und Silbermine und sucht dort vor allem nach hochgradigem Silber.",
   "karte": "Silber-Erkunder in Nevada",
   "bausteine": [
-    { "icon": "search", "name": "Bohrungen" },
-    { "icon": "gem", "name": "Silber" },
-    { "icon": "coin", "name": "Gold" }
+    {
+      "icon": "search",
+      "name": "Bohrungen"
+    },
+    {
+      "icon": "gem",
+      "name": "Silber"
+    },
+    {
+      "icon": "coin",
+      "name": "Gold"
+    }
   ],
   "schaetzfrage": {
-    "frage": "Um wie viel Prozent wuchsen Hycrofts Gold- und Silberressourcen laut Jahresbericht 2025?",
-    "antwort": 55,
-    "einheit": "%",
-    "text": "Rund 55 %: auf 16,4 Mio. Unzen Gold und 562,6 Mio. Unzen Silber (gemessen und angezeigt)."
+    "frage": "Wie viele Jahre soll die Hycroft-Mine laut erster Studie von 2026 laufen?",
+    "antwort": 51,
+    "einheit": "J.",
+    "text": "51 Jahre. Die Lagerstätte umfasst 16,4 Mio. Unzen Gold und 562,6 Mio. Unzen Silber (gemessen und angezeigt)."
   },
   "staerken": [
-    { "icon": "wallet", "titel": "Viel Geld, keine Schulden", "kurz": "181,7 Mio. $ Kasse Ende 2025.", "text": "Ende 2025 hatte Hycroft 181,7 Mio. $ an Barmitteln und keine Schulden. Bis Ende Februar 2026 stieg die Kasse auf 194,1 Mio. $." },
-    { "icon": "up", "titel": "Ressource gewachsen", "kurz": "Gold und Silber rund 55 % mehr.", "text": "Die ausgewiesenen Gold- und Silberressourcen stiegen um rund 55 %. Darin stecken 90,2 Mio. Unzen hochgradiges Silber." },
-    { "icon": "pin", "titel": "Bergbau-Region Nevada", "kurz": "Mine bei Winnemucca.", "text": "Die Mine liegt im Norden Nevadas, einer der wichtigsten Bergbauregionen der Welt, und hat eine lange Geschichte im Haufenlaugungsverfahren." }
+    {
+      "icon": "wallet",
+      "titel": "Viel Geld, keine Schulden",
+      "kurz": "211,2 Mio. $ Kasse Ende Sept. 2026.",
+      "text": "Ende September 2026 hatte Hycroft 211,2 Mio. $ frei verfügbare Barmittel und keine Schulden. Geld kam 2026 aus Optionsscheinen und neuen Aktien."
+    },
+    {
+      "icon": "search",
+      "titel": "Erste Studie liegt vor",
+      "kurz": "Plan für 51 Jahre Abbau.",
+      "text": "Die im Juni 2026 veröffentlichte Erstbewertung beschreibt einen Tagebau mit 51 Jahren Laufzeit und im Schnitt 6,8 Mio. Unzen Silber und 204.000 Unzen Gold pro Jahr."
+    },
+    {
+      "icon": "pin",
+      "titel": "Bergbau-Region Nevada",
+      "kurz": "Mine bei Winnemucca.",
+      "text": "Die Mine liegt im Norden Nevadas, einer der wichtigsten Bergbauregionen der Welt, und hat eine lange Geschichte im Haufenlaugungsverfahren."
+    }
   ],
   "risiken": [
-    { "icon": "dollar", "titel": "Kein laufender Umsatz", "kurz": "Erkundung kostet Geld.", "text": "Hycroft fördert derzeit nicht und erzielt keinen Umsatz aus dem Bergbau. Bohrungen und Studien werden aus der Kasse bezahlt." },
-    { "icon": "clock", "titel": "Studie verzögert", "kurz": "Wirtschaftlichkeit noch offen.", "text": "Die erste Wirtschaftlichkeitsstudie (PEA) sollte bis Ende März 2026 fertig sein und verzögert sich. Ob und wann wieder gefördert wird, ist offen." },
-    { "icon": "chart", "titel": "Abhängig vom Silberpreis", "kurz": "Preise schwanken stark.", "text": "Der Wert einer Lagerstätte hängt am Silber- und Goldpreis. Fallen die Preise, kann ein Abbau unwirtschaftlich werden." }
+    {
+      "icon": "dollar",
+      "titel": "Kein laufender Umsatz",
+      "kurz": "95,2 Mio. $ Verlust in neun Monaten.",
+      "text": "Hycroft fördert nicht und hat keinen Umsatz. Von Januar bis September 2026 lag der Verlust bei 95,2 Mio. $, davon 45,0 Mio. $ für Aktienzusagen an das Management."
+    },
+    {
+      "icon": "factory",
+      "titel": "Teurer Bau",
+      "kurz": "2,4 Mrd. $ Anfangsinvestition.",
+      "text": "Laut Erstbewertung kostet der Aufbau rund 2,4 Mrd. $. Die Studie ist vorläufig, belegt keine Wirtschaftlichkeit, und Hycroft hat keine nachgewiesenen Reserven."
+    },
+    {
+      "icon": "chart",
+      "titel": "Abhängig vom Silberpreis",
+      "kurz": "Preise schwanken stark.",
+      "text": "Der Wert einer Lagerstätte hängt am Silber- und Goldpreis. Fallen die Preise, kann ein Abbau unwirtschaftlich werden."
+    }
   ],
   "quiz": {
     "frage": "In welchem US-Bundesstaat liegt die Hycroft-Mine?",
-    "optionen": ["Nevada", "Alaska", "Arizona"],
+    "optionen": [
+      "Nevada",
+      "Alaska",
+      "Arizona"
+    ],
     "richtig": 0,
     "text": "Die Mine liegt bei Winnemucca im Norden Nevadas."
   },
   "belege": [
-    { "titel": "Hycroft Files 2025 10-K and Provides Corporate Update (Stock Titan)", "url": "https://www.stocktitan.net/news/HYMC/hycroft-files-2025-10-k-and-provides-corporate-4znypzpw6wpk.html", "abgerufen": "2026-12-07" },
-    { "titel": "Hycroft Files 2025 10-K and Provides Corporate Update (Investing News)", "url": "https://investingnews.com/hycroft-files-2025-10-k-and-provides-corporate-update/", "abgerufen": "2026-12-07" }
+    {
+      "titel": "Hycroft Mining: Quartalsbericht zum 30.09.2026 (Form 10-Q)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1718405/000171840526000030/hymc-20260930.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Hycroft Mining: Erstbewertung der Hycroft-Mine (Form 8-K mit Pressemitteilung, 02.06.2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1718405/000149315226026891/ex99-1.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Hycroft Mining: Jahresbericht 2025 (Form 10-K)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1718405/000171840526000009/hymc-20251231.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Hycroft Mining: Wechsel beim Finanzchef (Form 8-K, 27.10.2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1718405/000149315226048626/form8-k.htm",
+      "abgerufen": "2026-12-09"
+    }
   ]
 }

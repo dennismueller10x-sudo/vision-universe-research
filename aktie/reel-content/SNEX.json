@@ -1,23 +1,57 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "SNEX",
-  "stand": "2026-12-06",
+  "stand": "2026-12-09",
+  "datenstand": "2026-09-30",
   "hook": "162 Mrd. $ Umsatz, aber nur ein *Bruchteil* davon bleibt als Ertrag.",
   "satz": "Ein Finanzdienstleister, der für Firmen, Profis und Privatleute Rohstoffe, Wertpapiere und Devisen handelt und internationale Zahlungen abwickelt.",
   "karte": "Handel und Zahlungen weltweit",
   "bausteine": [
-    { "icon": "factory", "name": "Rohstoffe" },
-    { "icon": "chart", "name": "Wertpapiere" },
-    { "icon": "globe", "name": "Zahlungen" }
+    {
+      "icon": "factory",
+      "name": "Rohstoffe"
+    },
+    {
+      "icon": "chart",
+      "name": "Wertpapiere"
+    },
+    {
+      "icon": "globe",
+      "name": "Zahlungen"
+    }
   ],
   "segmente": {
     "gj": 2026,
     "einheit": "Mio. $",
     "items": [
-      { "name": "Commercial", "icon": "factory", "umsatz": 158413.6, "gewinn": 801.2, "text": "Rohstoffhandel und Absicherung für Firmen, darunter Edelmetalle. Fast alles ist durchlaufender Warenwert. 801 Mio. $ Gewinn." },
-      { "name": "Institutional", "icon": "bank", "umsatz": 3449.3, "gewinn": 480.7, "text": "Handel und Abwicklung von Aktien, Anleihen und Termingeschäften für Banken und Fonds. 480,7 Mio. $ Sparten-Gewinn." },
-      { "name": "Privatkunden", "icon": "users", "umsatz": 372.9, "gewinn": 79.8, "text": "Online-Handel mit Devisen, Differenzkontrakten und Edelmetallen für Privatleute. 372,9 Mio. $ Umsatz, 79,8 Mio. $ Gewinn." },
-      { "name": "Payments", "icon": "globe", "umsatz": 235.4, "gewinn": 135.1, "text": "Internationale Zahlungen in Landeswährung für Firmen und Organisationen. 235,4 Mio. $ Umsatz, 135,1 Mio. $ Gewinn." }
+      {
+        "name": "Commercial",
+        "icon": "factory",
+        "umsatz": 158413.6,
+        "gewinn": 801.2,
+        "text": "Rohstoffhandel und Absicherung für Firmen, darunter Edelmetalle. Fast alles ist durchlaufender Warenwert. 801 Mio. $ Gewinn."
+      },
+      {
+        "name": "Institutional",
+        "icon": "bank",
+        "umsatz": 3449.3,
+        "gewinn": 480.7,
+        "text": "Handel und Abwicklung von Aktien, Anleihen und Termingeschäften für Banken und Fonds. 480,7 Mio. $ Sparten-Gewinn."
+      },
+      {
+        "name": "Privatkunden",
+        "icon": "users",
+        "umsatz": 372.9,
+        "gewinn": 79.8,
+        "text": "Online-Handel mit Devisen, Differenzkontrakten und Edelmetallen für Privatleute. 372,9 Mio. $ Umsatz, 79,8 Mio. $ Gewinn."
+      },
+      {
+        "name": "Payments",
+        "icon": "globe",
+        "umsatz": 235.4,
+        "gewinn": 135.1,
+        "text": "Internationale Zahlungen in Landeswährung für Firmen und Organisationen. 235,4 Mio. $ Umsatz, 135,1 Mio. $ Gewinn."
+      }
     ]
   },
   "schaetzfrage": {
@@ -27,24 +61,65 @@
     "text": "801,2 von 1.496,8 Mio. $ Sparten-Gewinn kamen im Geschäftsjahr 2026 aus Commercial."
   },
   "staerken": [
-    { "icon": "loop", "titel": "Breit aufgestellt", "kurz": "Vier Sparten, viele Märkte.", "text": "Rohstoffe, Wertpapiere, Privatkunden und Zahlungen ergänzen sich. Ruhige Phasen in einem Markt treffen nicht alle Sparten gleich." },
-    { "icon": "users", "titel": "Große Kundenbasis", "kurz": "Über 80.000 Firmenkunden.", "text": "Laut Unternehmen betreut StoneX mehr als 80.000 Firmen-, Profi- und Zahlungskunden sowie über 400.000 Privatkonten." },
-    { "icon": "up", "titel": "Rekordjahr 2026", "kurz": "Nettogewinn 525,4 Mio. $.", "text": "Der Nettogewinn stieg im Geschäftsjahr bis September 2026 um 72 % auf 525,4 Mio. $, ein Rekord für die Firma." }
+    {
+      "icon": "loop",
+      "titel": "Breit aufgestellt",
+      "kurz": "Vier Sparten, viele Märkte.",
+      "text": "Rohstoffe, Wertpapiere, Privatkunden und Zahlungen ergänzen sich. Ruhige Phasen in einem Markt treffen nicht alle Sparten gleich."
+    },
+    {
+      "icon": "users",
+      "titel": "Große Kundenbasis",
+      "kurz": "Über 80.000 Firmenkunden.",
+      "text": "Laut Unternehmen betreut StoneX mehr als 80.000 Firmen-, Profi- und Zahlungskunden sowie über 400.000 Privatkonten."
+    },
+    {
+      "icon": "up",
+      "titel": "Rekordjahr 2026",
+      "kurz": "Nettogewinn 525,4 Mio. $.",
+      "text": "Der Nettogewinn stieg im Geschäftsjahr bis September 2026 um 72 % auf 525,4 Mio. $, ein Rekord für die Firma."
+    }
   ],
   "risiken": [
-    { "icon": "pct", "titel": "Hauchdünne Spanne", "kurz": "Riesiger Umsatz, kleiner Rest.", "text": "Beim Rohstoffhandel zählt der volle Warenwert als Umsatz. Von 162,4 Mrd. $ Umsatz blieben 525,4 Mio. $ Nettogewinn." },
-    { "icon": "chart", "titel": "Abhängig vom Handel", "kurz": "Ruhige Märkte, weniger Ertrag.", "text": "Handeln Kunden weniger, sinken die Erträge. Bei Privatkunden fiel der Sparten-Gewinn im letzten Quartal von 14,5 auf 6,4 Mio. $." },
-    { "icon": "scale", "titel": "Strenge Aufsicht", "kurz": "Viele Länder, viele Regeln.", "text": "Als Broker und Zahlungsdienstleister unterliegt StoneX vielen Finanzaufsichten. Verstöße oder neue Regeln können teuer werden." }
+    {
+      "icon": "pct",
+      "titel": "Hauchdünne Spanne",
+      "kurz": "Riesiger Umsatz, kleiner Rest.",
+      "text": "Beim Rohstoffhandel zählt der volle Warenwert als Umsatz. Von 162,4 Mrd. $ Umsatz blieben 525,4 Mio. $ Nettogewinn."
+    },
+    {
+      "icon": "chart",
+      "titel": "Abhängig vom Handel",
+      "kurz": "Ruhige Märkte, weniger Ertrag.",
+      "text": "Handeln Kunden weniger, sinken die Erträge. Bei Privatkunden fiel der Sparten-Gewinn im Quartal Juli bis September 2026 von 14,5 auf 6,4 Mio. $."
+    },
+    {
+      "icon": "scale",
+      "titel": "Strenge Aufsicht",
+      "kurz": "Viele Länder, viele Regeln.",
+      "text": "Als Broker und Zahlungsdienstleister unterliegt StoneX vielen Finanzaufsichten. Verstöße oder neue Regeln können teuer werden."
+    }
   ],
   "quiz": {
     "frage": "Welche Sparte machte 2026 den kleinsten Umsatz?",
-    "optionen": ["Commercial", "Privatkunden", "Payments"],
+    "optionen": [
+      "Commercial",
+      "Privatkunden",
+      "Payments"
+    ],
     "richtig": 2,
     "text": "Payments brachte 235,4 Mio. $ Umsatz, aber mit 135,1 Mio. $ den höchsten Gewinn je Dollar."
   },
   "belege": [
-    { "titel": "StoneX Group: Ergebnisse viertes Quartal Geschäftsjahr 2026 (Form 8-K, Sparten-Tabelle)", "url": "https://www.sec.gov/Archives/edgar/data/0000913760/000091376026000044/snex2026er_exhq4roll.htm", "abgerufen": "2026-12-06" },
-    { "titel": "StoneX Group Inc. Reports Fiscal 2026 Fourth Quarter Financial Results", "url": "https://finviz.com/news/424888/stonex-group-inc-reports-fiscal-2026-fourth-quarter-financial-results", "abgerufen": "2026-12-06" },
-    { "titel": "StoneX Group: Form 10-K Geschäftsjahr 2026", "url": "https://www.sec.gov/Archives/edgar/data/0000913760/000091376026000049/intl-20260930.htm", "abgerufen": "2026-12-06" }
+    {
+      "titel": "StoneX Group: Ergebnisse viertes Quartal und Geschäftsjahr 2026 (Form 8-K, Anlage mit Sparten-Tabelle)",
+      "url": "https://www.sec.gov/Archives/edgar/data/0000913760/000091376026000044/snex2026er_exhq4roll.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "StoneX Group: Jahresbericht Geschäftsjahr 2026 (Form 10-K, Kunden, Risiken)",
+      "url": "https://www.sec.gov/Archives/edgar/data/0000913760/000091376026000049/intl-20260930.htm",
+      "abgerufen": "2026-12-09"
+    }
   ]
 }

@@ -461,6 +461,64 @@
       "IMPLAUSIBLE_FILING_FY " + anchors + " bei " + iA + " Emittenten; FUTURE_PERIOD_END " + quarantined + " bei " + iQ + " Emittenten.");
   }
 
+  /** DQ-SEC-4: Der Jahresumsatz geht in der GuV auf: Umsatz = Bruttogewinn + Herstellkosten (letztes Geschaeftsjahr
+   *  mit allen drei Werten). Audit 08.12.2026: Hasbro, Molson Coors und Republic Services trugen einen Bruttowert,
+   *  JAKKS Pacific einen Quartalswert als Jahresumsatz. Nur Bericht: Versicherer und Emittenten mit eigener
+   *  Bruttogewinn-Definition weichen fachlich ab; die Liste ist der Arbeitsvorrat. */
+  function secRevenueIdentity(bundles, tolerance) {
+    var tol = tolerance || 0.01, checked = 0, fail = [];
+    (bundles || []).forEach(function (b) {
+      var a = b.annual || {}, idx = function (m) { var o = {}; (a[m] || []).forEach(function (r) { if (Array.isArray(r) && r[1] === "FY" && typeof r[3] === "number") o[r[0]] = r[3]; }); return o; };
+      var R = idx("revenue"), G = idx("gross_profit"), C = idx("cost_of_revenue");
+      var ys = Object.keys(R).filter(function (y) { return y in G && y in C; }).map(Number).sort(function (x, y) { return x - y; });
+      if (!ys.length) return;
+      var y = ys[ys.length - 1], r = R[y], sum = G[y] + C[y];
+      checked++;
+      if (Math.abs(r - sum) > tol * Math.max(Math.abs(r), 1)) fail.push(secName(b) + ": GJ " + y + " Umsatz " + r + " gegen Bruttogewinn + Herstellkosten " + sum);
+    });
+    return result("DQ-SEC-4", "SEC-Jahresumsatz = Bruttogewinn + Herstellkosten (letztes Geschaeftsjahr)", "WARN", checked, fail,
+      "Abweichung ueber " + (tol * 100) + " %. Ursachen: Bruttowert vor Eliminierungen oder Verbrauchsteuer, vertauschte Konzepte, Quartalswert mit Jahreskontext, eigene Bruttogewinn-Definition (Versicherer).");
+  }
+
+  /** DQ-SEC-5: kein negativer Umsatz (Jahr, Quartal). Ein negatives abgeleitetes Q4 entsteht, wenn der Jahreswert
+   *  kleiner ist als die Summe der Quartale (JAKKS Pacific Q4/2025: -330 Mio., Audit 08.12.2026). */
+  function secNegativeRevenue(bundles) {
+    var checked = 0, fail = [];
+    (bundles || []).forEach(function (b) {
+      ["annual", "quarterly"].forEach(function (k) {
+        ((b[k] || {}).revenue || []).forEach(function (r) {
+          if (!Array.isArray(r) || typeof r[3] !== "number") return;
+          checked++;
+          if (r[3] < 0) fail.push(secName(b) + ": " + k + " " + r[0] + " " + r[1] + " Umsatz " + r[3]);
+        });
+      });
+    });
+    return result("DQ-SEC-5", "SEC-Umsatz ist nie negativ", "WARN", checked, fail,
+      "Meist ein falscher Jahreswert (Quartalswert mit Jahreskontext), aus dem das vierte Quartal abgeleitet wird.");
+  }
+
+  /** DQ-PX-9: Ein Titel mit offener Nachfolgepruefung (cik-map successionGuard.pending: die SEC fuehrt das Kuerzel
+   *  unter einer neuen CIK) und einem Tagessprung ab `threshold` in den letzten `window` Sitzungen ist ein
+   *  Identitaetsbruch, bis das Nachfolge-Register ihn klaert (SUPN 03.11.2026: -33 %, zwei Firmen in einer Reihe;
+   *  DQ-PX-3 greift erst ab 60 %). pending: {Ticker: true}. */
+  function pendingIdentityJumps(seriesList, pending, threshold, window) {
+    var t = threshold || 0.25, w = window || 60, checked = 0, fail = [], p = pending || {};
+    seriesList.forEach(function (s) {
+      if (!p[String(s.ticker || "").toUpperCase()]) return;
+      checked++;
+      var pts = (s.points || []).slice(-w), worst = null;
+      for (var i = 1; i < pts.length; i++) {
+        var a = pts[i - 1][1], b = pts[i][1];
+        if (!(a > 0 && b > 0)) continue;
+        var r = b / a - 1;
+        if (Math.abs(r) >= t && (!worst || Math.abs(r) > Math.abs(worst[1]))) worst = [pts[i][0], r];
+      }
+      if (worst) fail.push(s.securityId + ": " + (worst[1] * 100).toFixed(1) + " % am " + worst[0] + " bei offener Nachfolgepruefung (neue CIK)");
+    });
+    return result("DQ-PX-9", "Kein Kurssprung ab " + (t * 100) + " % bei Titeln mit offener Nachfolgepruefung", "WARN", checked, fail,
+      "Klaeren ueber quant/config/ticker-successions.json (gleiche CIK, Beleg) oder Ausschluss; bis dahin kann die Reihe zwei Emittenten verbinden.");
+  }
+
   /** DQ-TW-5: Wochen-/Monatsspalten (`feld@1W`, `feld@1M`) sind belegt, sobald die Materialisierung sie liefert.
    *  need[feld] = kleinste `technical-mtf`-Version, die das Feld liefert; bundleVersions = Versionen der Buendel.
    *  Ein Feld, das noch kein Buendel liefern kann, ist kein Fehler, sondern steht als "wartet" in der Notiz. */
@@ -972,6 +1030,7 @@
     indexMembersResolve: indexMembersResolve,
     technicalFreshness: technicalFreshness, technicalEmptyFields: technicalEmptyFields, technicalCloseParity: technicalCloseParity, technicalCoverage: technicalCoverage, technicalTimeframeFields: technicalTimeframeFields, technicalStaleEvents: technicalStaleEvents, technicalContract: technicalContract, technicalTemplateWickLows: technicalTemplateWickLows,
     secFiscalYearLabels: secFiscalYearLabels, secFuturePeriods: secFuturePeriods, secRefusals: secRefusals,
+    secRevenueIdentity: secRevenueIdentity, secNegativeRevenue: secNegativeRevenue, pendingIdentityJumps: pendingIdentityJumps,
     SF8_CEILING: SF8_CEILING, SF8_BUDGET: SF8_BUDGET, SF8_STRUCTURE_LEVELS: SF8_STRUCTURE_LEVELS, SF8_PIVOT_KINDS: SF8_PIVOT_KINDS, SF8_DESCRIPTIVE_FEATURES: SF8_DESCRIPTIVE_FEATURES, SF8_FEATURES_HIDDEN: SF8_FEATURES_HIDDEN, SF8_TREND_HIDDEN: SF8_TREND_HIDDEN, SF8_SUBFIELDS_HIDDEN: SF8_SUBFIELDS_HIDDEN, SF8_PIVOT_LEVEL: SF8_PIVOT_LEVEL, SF8_VIEW_KEYS: SF8_VIEW_KEYS, SF8_TREND_KEYS: SF8_TREND_KEYS, SF8_SORT_KEYS: SF8_SORT_KEYS,
     sf8Freshness: sf8Freshness, sf8Identity: sf8Identity, sf8StageLock: sf8StageLock, sf8NoOrderBelowModel: sf8NoOrderBelowModel,
     sf8Quarantine: sf8Quarantine, sf8Contracts: sf8Contracts, sf8Budget: sf8Budget, sf8PriceParity: sf8PriceParity, sf8Rules: sf8Rules,

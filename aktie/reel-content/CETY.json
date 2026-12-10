@@ -1,7 +1,8 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "CETY",
-  "stand": "2026-12-07",
+  "stand": "2026-12-09",
+  "datenstand": "2026-09-30",
   "hook": "Diese Firma macht aus *Abwärme* von Fabriken Strom.",
   "satz": "Kleine Energiefirma aus Kalifornien: Generatoren, die Abwärme in Strom verwandeln, Anlagen für Strom aus Abfall und Erdgashandel in China.",
   "karte": "Strom aus Abwärme und Abfall",
@@ -10,15 +11,21 @@
     { "icon": "leaf", "name": "Abfallenergie" },
     { "icon": "drop", "name": "Gas in China" }
   ],
+  "schaetzfrage": {
+    "frage": "Wie viel Prozent des Umsatzes kamen in den ersten neun Monaten 2026 aus dem Erdgashandel in China?",
+    "antwort": 98,
+    "einheit": "%",
+    "text": "1,73 von 1,76 Mio. $ Umsatz stammten aus dem Gashandel. Die Abwärme-Generatoren brachten nur 27.433 $."
+  },
   "staerken": [
     { "icon": "bolt", "titel": "Clean-Cycle-Generator", "kurz": "Über 123 Anlagen verbaut.", "text": "Der patentierte Generator macht aus Industrie-Abwärme Strom, je Gerät 140 kW. Mehrere Geräte lassen sich bis 1 MW zusammenschalten." },
     { "icon": "leaf", "titel": "Strom aus Abfall", "kurz": "Pyrolyse-Technik HTAP.", "text": "Mit lizenzierten HTAP-Reaktoren sollen aus Abfällen Strom, erneuerbares Gas, Wasserstoff und Pflanzenkohle entstehen." },
     { "icon": "gear", "titel": "Planung aus einer Hand", "kurz": "Eigene Ingenieurleistungen.", "text": "Die Firma plant und baut Projekte für Stromerzeugung, Abfallenergie und Wärmerückgewinnung auch für andere Kunden." }
   ],
   "risiken": [
-    { "icon": "down", "titel": "Fortbestand fraglich", "kurz": "Prüfer äußert erhebliche Zweifel.", "text": "Der Jahresbericht 2025 nennt erhebliche Zweifel an der Fähigkeit, den Betrieb fortzuführen. Der Nettoverlust lag 2025 bei 6,8 Mio. $." },
-    { "icon": "globe", "titel": "Geschäft in China", "kurz": "Eingriffe des Staates möglich.", "text": "Die Tochter CETY HK handelt Erdgas im Südwesten Chinas. Staatliche Eingriffe und Devisenregeln können das Geschäft und Geldflüsse treffen." },
-    { "icon": "scale", "titel": "Korrigierte Zahlen", "kurz": "Vorjahr 2024 neu berechnet.", "text": "Die Abschlüsse für 2024 mussten nachträglich korrigiert werden. Der Bericht für 2025 kam erst im Juni 2026." }
+    { "icon": "down", "titel": "Fortbestand fraglich", "kurz": "Nur 0,2 Mio. $ Bargeld im September.", "text": "Der Quartalsbericht zum September 2026 kam verspätet, nach einem Nasdaq-Hinweis. Er nennt erhebliche Zweifel an der Fortführung; in der Kasse lagen 224.629 $." },
+    { "icon": "globe", "titel": "Geschäft in China", "kurz": "Eingriffe des Staates möglich.", "text": "Die Tochter CETY HK handelt Erdgas im Südwesten Chinas und bringt fast den ganzen Umsatz. Staatliche Eingriffe und Devisenregeln können Geschäft und Geldflüsse treffen." },
+    { "icon": "pct", "titel": "Teure Wandelkredite", "kurz": "12 % Zins, Umtausch mit Abschlag.", "text": "2026 lieh sich die Firma mehrfach Geld über Wandelanleihen, etwa 2 Mio. $ zu 12 % Zins im November. Wandeln Geldgeber mit 15 % Abschlag in Aktien um, steigt die Aktienzahl." }
   ],
   "quiz": {
     "frage": "Wie viele Mitarbeiter hat CETY ungefähr (ohne China)?",
@@ -28,6 +35,9 @@
   },
   "belege": [
     { "titel": "Clean Energy Technologies: Jahresbericht Form 10-K für 2025 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1329606/000149315226027409/form10-k.htm", "abgerufen": "2026-12-07" },
-    { "titel": "Panabee: Clean Energy Technologies – Financial Headwinds and Strategic Pivot", "url": "https://www.panabee.com/news/clean-energy-earnings-2025-annual", "abgerufen": "2026-12-07" }
+    { "titel": "Panabee: Clean Energy Technologies – Financial Headwinds and Strategic Pivot", "url": "https://www.panabee.com/news/clean-energy-earnings-2025-annual", "abgerufen": "2026-12-07" },
+    { "titel": "Clean Energy Technologies: Quartalsbericht Form 10-Q zum 30.09.2026 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1329606/000149315226055325/form10-q.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Clean Energy Technologies: Wandelanleihe über 2 Mio. $ (SEC Form 8-K, 06.11.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1329606/000149315226050525/form8-k.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Clean Energy Technologies: Nasdaq-Hinweis wegen verspätetem Quartalsbericht (SEC Form 8-K, 02.12.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1329606/000149315226054872/form8-k.htm", "abgerufen": "2026-12-09" }
   ]
 }

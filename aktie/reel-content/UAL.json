@@ -1,47 +1,124 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "UAL",
-  "stand": "2026-12-06",
-  "hook": "Jeder fünfte Dollar Umsatz fließt direkt in den *Tank*.",
+  "stand": "2026-12-09",
+  "hook": "Neun Monate 2026: Gut jeder vierte Dollar Umsatz floss in den *Tank*.",
   "satz": "Eine der größten Fluggesellschaften der Welt, die Passagiere und Fracht von US-Drehkreuzen aus rund um den Globus fliegt.",
   "karte": "Weltweites Flugnetz aus den USA",
   "bausteine": [
-    { "icon": "plane", "name": "Flüge" },
-    { "icon": "star", "name": "Meilenprogramm" },
-    { "icon": "box", "name": "Fracht" }
+    {
+      "icon": "plane",
+      "name": "Flüge"
+    },
+    {
+      "icon": "star",
+      "name": "Meilenprogramm"
+    },
+    {
+      "icon": "box",
+      "name": "Fracht"
+    }
   ],
   "geldquellen": {
     "gj": 2025,
     "items": [
-      { "name": "Passagiere", "icon": "plane", "anteil": 90, "text": "Tickets vom günstigen Basistarif bis zur Business Class. 53,4 Mrd. $ im Jahr 2025." },
-      { "name": "Sonstiges", "icon": "star", "anteil": 7, "text": "Vor allem das Meilenprogramm MileagePlus, etwa über Kreditkarten-Partner. 3,9 Mrd. $." },
-      { "name": "Fracht", "icon": "box", "anteil": 3, "text": "Pakete und Güter im Bauch der Passagierflugzeuge. 1,8 Mrd. $." }
+      {
+        "name": "Passagiere",
+        "icon": "plane",
+        "anteil": 90,
+        "text": "Tickets vom günstigen Basistarif bis zur Business Class. 53,4 Mrd. $ im Jahr 2025."
+      },
+      {
+        "name": "Sonstiges",
+        "icon": "star",
+        "anteil": 7,
+        "text": "Vor allem das Meilenprogramm MileagePlus, etwa über Kreditkarten-Partner. 3,9 Mrd. $."
+      },
+      {
+        "name": "Fracht",
+        "icon": "box",
+        "anteil": 3,
+        "text": "Pakete und Güter im Bauch der Passagierflugzeuge. 1,8 Mrd. $."
+      }
     ]
   },
   "schaetzfrage": {
-    "frage": "Wie viel Prozent vom Umsatz gab United 2025 allein für Kerosin aus?",
-    "antwort": 19,
+    "frage": "Wie viel Prozent vom Umsatz gab United in den ersten neun Monaten 2026 für Kerosin aus?",
+    "antwort": 26,
     "einheit": "%",
-    "text": "11,4 Mrd. $ von 59,1 Mrd. $ Umsatz gingen 2025 für Treibstoff weg, rund 19 %."
+    "text": "12,99 von 50,16 Mrd. $ Umsatz gingen in neun Monaten 2026 für Treibstoff weg. Im Jahr 2025 waren es rund 19 %."
   },
   "staerken": [
-    { "icon": "globe", "titel": "Großes Streckennetz", "kurz": "Rund 1.490 Flugzeuge in der Flotte.", "text": "United flog Ende 2025 mit 1.490 Flugzeugen. Drehkreuze in großen US-Städten bündeln Umsteiger und füllen Langstrecken nach Europa, Asien und Lateinamerika." },
-    { "icon": "gem", "titel": "Teure Sitze wachsen", "kurz": "Premium-Umsatz 2025 plus 11 %.", "text": "Der Umsatz mit Premium-Sitzen stieg 2025 laut United um 11 %. Diese Plätze bringen je Sitz deutlich mehr ein als die Economy." },
-    { "icon": "loop", "titel": "Meilenprogramm", "kurz": "Loyalitäts-Umsatz 2025 plus 9 %.", "text": "MileagePlus bindet Vielflieger und bringt Geld von Partnern wie Kreditkartenbanken. Der Umsatz daraus stieg 2025 um 9 %." }
+    {
+      "icon": "globe",
+      "titel": "Großes Streckennetz",
+      "kurz": "1.575 Flugzeuge Ende September 2026.",
+      "text": "United hatte am 30.09.2026 1.575 Flugzeuge, 6 % mehr als ein Jahr zuvor. Drehkreuze in großen US-Städten bündeln Umsteiger für Langstrecken nach Europa, Asien und Lateinamerika."
+    },
+    {
+      "icon": "gem",
+      "titel": "Teure Sitze wachsen",
+      "kurz": "Premium-Umsatz 3. Quartal 2026 plus 17 %.",
+      "text": "Der Umsatz mit Premium-Sitzen stieg im dritten Quartal 2026 laut United um 17 %. Diese Plätze bringen je Sitz deutlich mehr ein als die Economy."
+    },
+    {
+      "icon": "loop",
+      "titel": "Meilenprogramm",
+      "kurz": "Loyalitäts-Umsatz 3. Quartal 2026 plus 17 %.",
+      "text": "MileagePlus bindet Vielflieger und bringt Geld von Partnern wie Kreditkartenbanken. Der Umsatz daraus stieg im dritten Quartal 2026 um 17 %."
+    }
   ],
   "risiken": [
-    { "icon": "drop", "titel": "Kerosinpreis", "kurz": "11,4 Mrd. $ Treibstoffkosten.", "text": "Treibstoff ist einer der größten Kostenblöcke. Steigt der Ölpreis, steigen die Kosten sofort, die Ticketpreise lassen sich aber nicht immer anheben." },
-    { "icon": "users", "titel": "Hohe Personalkosten", "kurz": "17,6 Mrd. $ für Löhne im Jahr 2025.", "text": "Piloten, Flugbegleiter und Techniker sind gewerkschaftlich organisiert. Neue Tarifverträge können die Kosten auf Jahre erhöhen." },
-    { "icon": "down", "titel": "Schwankende Nachfrage", "kurz": "Reisen wird zuerst gestrichen.", "text": "In einer Wirtschaftsflaute sparen Firmen und Urlauber an Flügen. Flugzeuge, Personal und Flughafengebühren kosten trotzdem fast gleich viel." }
+    {
+      "icon": "drop",
+      "titel": "Kerosinpreis",
+      "kurz": "Treibstoff 9 Monate 2026 plus 53 %.",
+      "text": "In den ersten neun Monaten 2026 kostete Treibstoff 12,99 Mrd. $, 53 % mehr als ein Jahr zuvor. Im dritten Quartal zahlte United im Schnitt 3,90 $ je Gallone."
+    },
+    {
+      "icon": "users",
+      "titel": "Hohe Personalkosten",
+      "kurz": "14,2 Mrd. $ Löhne in neun Monaten 2026.",
+      "text": "Piloten, Flugbegleiter und Techniker sind gewerkschaftlich organisiert. Die Lohnkosten stiegen in neun Monaten 2026 um 8 %, auch durch neue Verträge mit den Flugbegleitern."
+    },
+    {
+      "icon": "down",
+      "titel": "Schwankende Nachfrage",
+      "kurz": "Reisen wird zuerst gestrichen.",
+      "text": "In einer Wirtschaftsflaute sparen Firmen und Urlauber an Flügen. Flugzeuge, Personal und Flughafengebühren kosten trotzdem fast gleich viel."
+    }
   ],
   "quiz": {
     "frage": "Womit macht United den größten Teil seines Umsatzes?",
-    "optionen": ["Fracht", "Passagiertickets", "Meilenprogramm"],
+    "optionen": [
+      "Fracht",
+      "Passagiertickets",
+      "Meilenprogramm"
+    ],
     "richtig": 1,
     "text": "Rund 90 % des Umsatzes kamen 2025 aus dem Passagiergeschäft, Fracht brachte etwa 3 %."
   },
   "belege": [
-    { "titel": "United Airlines: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung, 20.01.2026)", "url": "https://united.mediaroom.com/2026-01-20-United-Airlines-Q4-and-Full-Year-EPS-Beat-Wall-Street-Expectations,-With-Full-Year-EPS-Up-Year-Over-Year", "abgerufen": "2026-12-06" },
-    { "titel": "AviationPros: United Airlines Reports Strong 2025 Financial Results", "url": "https://www.aviationpros.com/ground-support-worldwide/airlines/news/55351950/united-airlines-reports-strong-2025-financial-results-driven-by-operational-reliability-and-network-growth", "abgerufen": "2026-12-06" }
-  ]
+    {
+      "titel": "United Airlines Holdings: Jahresbericht 2025 (Form 10-K)",
+      "url": "https://www.sec.gov/Archives/edgar/data/100517/000010051726000023/ual-20251231.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "United Airlines: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung, 20.01.2026)",
+      "url": "https://united.mediaroom.com/2026-01-20-United-Airlines-Q4-and-Full-Year-EPS-Beat-Wall-Street-Expectations,-With-Full-Year-EPS-Up-Year-Over-Year",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "United Airlines: Ergebnisse drittes Quartal 2026 (Form 8-K, Exhibit 99.1)",
+      "url": "https://www.sec.gov/Archives/edgar/data/100517/000010051726000184/ual_erx09302026xex991.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "United Airlines Holdings: Quartalsbericht zum 30.09.2026 (Form 10-Q)",
+      "url": "https://www.sec.gov/Archives/edgar/data/100517/000010051726000186/ual-20260930.htm",
+      "abgerufen": "2026-12-09"
+    }
+  ],
+  "datenstand": "2026-09-30"
 }

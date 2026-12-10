@@ -1,63 +1,25 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "GMRS",
-  "stand": "2026-12-06",
+  "stand": "2026-12-09",
+  "datenstand": "2026-09-30",
   "hook": "Rund jeder *zehnte* Notruf in den USA landet bei dieser Firma.",
   "satz": "Der größte Rettungsdienst der USA (Global Medical Response) mit Rettungswagen, Rettungshubschraubern und Ambulanzflugzeugen in rund 1.400 Landkreisen.",
   "karte": "Rettungsdienst am Boden und in der Luft",
   "bausteine": [
-    {
-      "icon": "car",
-      "name": "Rettungswagen"
-    },
-    {
-      "icon": "plane",
-      "name": "Luftrettung"
-    },
-    {
-      "icon": "health",
-      "name": "Notfallmedizin"
-    }
+    {"icon": "car", "name": "Rettungswagen"},
+    {"icon": "plane", "name": "Luftrettung"},
+    {"icon": "health", "name": "Notfallmedizin"}
   ],
   "geldquellen": {
     "gj": 2025,
     "items": [
-      {
-        "name": "Private Krankenkassen",
-        "icon": "shield",
-        "anteil": 57,
-        "text": "Einsätze, die private Versicherer und Managed-Care-Anbieter bezahlen. 3,27 Mrd. $."
-      },
-      {
-        "name": "Medicare",
-        "icon": "health",
-        "anteil": 23,
-        "text": "Staatliche Krankenversicherung für Ältere. 1,35 Mrd. $ Transporterlöse."
-      },
-      {
-        "name": "Medicaid",
-        "icon": "bank",
-        "anteil": 8,
-        "text": "Staatliche Krankenversicherung für Geringverdiener. 451 Mio. $."
-      },
-      {
-        "name": "Andere Zahler",
-        "icon": "dots",
-        "anteil": 7,
-        "text": "Weitere Dritte, deren Zahlungen nicht an einen einzelnen Transport gebunden sind. 393 Mio. $."
-      },
-      {
-        "name": "Zusatzleistungen",
-        "icon": "star",
-        "anteil": 3,
-        "text": "Sanitätsdienst bei Veranstaltungen und Katastropheneinsätze, etwa für FEMA. 180 Mio. $."
-      },
-      {
-        "name": "Selbstzahler",
-        "icon": "wallet",
-        "anteil": 2,
-        "text": "Patienten, die selbst bezahlen. 102 Mio. $."
-      }
+      {"name": "Private Krankenkassen", "icon": "shield", "anteil": 57, "text": "Einsätze, die private Versicherer und Managed-Care-Anbieter bezahlen. 3,27 Mrd. $."},
+      {"name": "Medicare", "icon": "health", "anteil": 23, "text": "Staatliche Krankenversicherung für Ältere. 1,35 Mrd. $ Transporterlöse."},
+      {"name": "Medicaid", "icon": "bank", "anteil": 8, "text": "Staatliche Krankenversicherung für Geringverdiener. 451 Mio. $."},
+      {"name": "Andere Zahler", "icon": "dots", "anteil": 7, "text": "Weitere Dritte, deren Zahlungen nicht an einen einzelnen Transport gebunden sind. 393 Mio. $."},
+      {"name": "Zusatzleistungen", "icon": "star", "anteil": 3, "text": "Sanitätsdienst bei Veranstaltungen und Katastropheneinsätze, etwa für FEMA. 180 Mio. $."},
+      {"name": "Selbstzahler", "icon": "wallet", "anteil": 2, "text": "Patienten, die selbst bezahlen. 102 Mio. $."}
     ]
   },
   "schaetzfrage": {
@@ -67,44 +29,14 @@
     "text": "Rund 37 % der dringenden Luftrettungs-Anfragen und rund 10 % aller Notrufe (911) entfielen Ende 2025 auf GMR."
   },
   "staerken": [
-    {
-      "icon": "globe",
-      "titel": "Landesweites Netz",
-      "kurz": "Rund 1.400 Landkreise.",
-      "text": "Das Einsatzgebiet umfasst rund 1.400 US-Landkreise mit über 60 % der Bevölkerung. Am Boden und in der Luft aus einer Hand bietet das sonst niemand landesweit."
-    },
-    {
-      "icon": "users",
-      "titel": "Viele Fachkräfte",
-      "kurz": "Über 24.000 Sanitäter und Pflegekräfte.",
-      "text": "Von rund 34.000 Beschäftigten sind fast drei Viertel Rettungssanitäter, Notfallsanitäter und Pflegekräfte. Pro Tag versorgen sie rund 15.000 Patienten."
-    },
-    {
-      "icon": "up",
-      "titel": "Mehr Erlös je Einsatz",
-      "kurz": "Transporterlöse plus 10,9 %.",
-      "text": "2025 stiegen die Transporterlöse auf 5,56 Mrd. $, weil der Erlös je Transport um 11,8 % zulegte. Der Gewinn lag bei 206,2 Mio. $."
-    }
+    {"icon": "globe", "titel": "Landesweites Netz", "kurz": "Rund 1.400 Landkreise.", "text": "Das Einsatzgebiet umfasst rund 1.400 US-Landkreise mit über 60 % der Bevölkerung. Am Boden und in der Luft aus einer Hand bietet das sonst niemand landesweit."},
+    {"icon": "users", "titel": "Viele Fachkräfte", "kurz": "Über 24.000 Sanitäter und Pflegekräfte.", "text": "Von rund 34.000 Beschäftigten sind fast drei Viertel Rettungssanitäter, Notfallsanitäter und Pflegekräfte. Pro Tag versorgen sie rund 15.000 Patienten."},
+    {"icon": "up", "titel": "Mehr Erlös je Einsatz", "kurz": "Umsatz plus 5,3 % in neun Monaten.", "text": "In den ersten neun Monaten 2026 stieg der Umsatz auf 4.543,4 Mio. $. Je Rettungstransport erlöste GMR 1.386 $, nach 1.332 $. Der Gewinn lag bei 213,6 Mio. $."}
   ],
   "risiken": [
-    {
-      "icon": "bank",
-      "titel": "Hohe Schulden",
-      "kurz": "Über 4 Mrd. $ langfristige Schulden.",
-      "text": "Das Unternehmen trägt langfristige Schulden von über 4 Mrd. $. Das macht es anfälliger für höhere Zinsen und schränkt den finanziellen Spielraum ein."
-    },
-    {
-      "icon": "scale",
-      "titel": "Regeln zur Abrechnung",
-      "kurz": "No Surprises Act und Medicare-Sätze.",
-      "text": "Gesetze gegen überraschende Arztrechnungen und Kürzungen bei Medicare oder Medicaid können die Erlöse je Einsatz senken, besonders in der Luftrettung."
-    },
-    {
-      "icon": "key",
-      "titel": "Ein Großaktionär",
-      "kurz": "KKR hält rund drei Viertel der Stimmen.",
-      "text": "Nach dem Börsengang im Mai 2026 hält der Finanzinvestor KKR rund 77,6 % der Stimmrechte und bestimmt damit wichtige Entscheidungen."
-    }
+    {"icon": "bank", "titel": "Hohe Schulden", "kurz": "Rund 4,3 Mrd. $ Kredite.", "text": "Ende September 2026 standen rund 4,26 Mrd. $ Kredite in der Bilanz. Im September zahlte GMR 200 Mio. $ zurück und senkte den Zinsaufschlag auf den Hauptkredit um 0,5 Prozentpunkte."},
+    {"icon": "scale", "titel": "Regeln zur Abrechnung", "kurz": "No Surprises Act und Medicare-Sätze.", "text": "Gesetze gegen überraschende Arztrechnungen und Kürzungen bei Medicare oder Medicaid können die Erlöse je Einsatz senken, besonders in der Luftrettung."},
+    {"icon": "key", "titel": "Ein Großaktionär", "kurz": "KKR hält rund drei Viertel der Stimmen.", "text": "Nach dem Börsengang im Mai 2026 hält der Finanzinvestor KKR rund 77,6 % der Stimmrechte und bestimmt damit wichtige Entscheidungen."}
   ],
   "quiz": {
     "frage": "Wer bezahlt den größten Teil der Einsätze von GMR?",
@@ -117,15 +49,10 @@
     "text": "Private Krankenkassen zahlten 2025 3,27 von 5,74 Mrd. $ Umsatz, also rund 57 %."
   },
   "belege": [
-    {
-      "titel": "GMR Solutions Inc.: Wertpapierprospekt zum Börsengang (424B4, Mai 2026, Geschäftsjahr 2025)",
-      "url": "https://www.sec.gov/Archives/edgar/data/1898718/000110465926060835/tm2518736-29_424b5.htm",
-      "abgerufen": "2026-12-06"
-    },
-    {
-      "titel": "Yahoo Finance: KKR-backed ambulance giant GMR Solutions raises $479 million in US IPO",
-      "url": "https://finance.yahoo.com/news/kkr-backed-ambulance-giant-gmr-010456073.html",
-      "abgerufen": "2026-12-06"
-    }
+    {"titel": "GMR Solutions: Quartalsbericht Form 10-Q zum 30.09.2026 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1898718/000110465926124582/gmrs-20260930x10q.htm", "abgerufen": "2026-12-09"},
+    {"titel": "GMR Solutions: Ergebnisse drittes Quartal 2026 (Form 8-K, Exhibit 99.1, 09.11.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1898718/000110465926124559/gmrs-ex99d1.htm", "abgerufen": "2026-12-09"},
+    {"titel": "GMR Solutions: Neuverhandlung des Hauptkredits (Form 8-K, 17.09.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1898718/000110465926108602/tm2625598d1_8k.htm", "abgerufen": "2026-12-09"},
+    {"titel": "GMR Solutions Inc.: Wertpapierprospekt zum Börsengang (424B4, Mai 2026, Geschäftsjahr 2025)", "url": "https://www.sec.gov/Archives/edgar/data/1898718/000110465926060835/tm2518736-29_424b5.htm", "abgerufen": "2026-12-06"},
+    {"titel": "Yahoo Finance: KKR-backed ambulance giant GMR Solutions raises $479 million in US IPO", "url": "https://finance.yahoo.com/news/kkr-backed-ambulance-giant-gmr-010456073.html", "abgerufen": "2026-12-06"}
   ]
 }

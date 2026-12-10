@@ -1,14 +1,24 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "HYNE",
-  "stand": "2026-12-06",
+  "stand": "2026-12-09",
+  "datenstand": "2026-09-30",
   "hook": "Seit 1887 eine Sparbank, erst seit Dezember 2025 an der *Börse*.",
   "satz": "Hoyne Savings Bank ist eine kleine Sparbank in Chicago mit sechs Filialen, die Einlagen sammelt und Haus- und Firmenkredite vergibt.",
   "karte": "Sparbank aus Chicago",
   "bausteine": [
-    { "icon": "bank", "name": "Einlagen" },
-    { "icon": "home", "name": "Hauskredite" },
-    { "icon": "building", "name": "Firmenkredite" }
+    {
+      "icon": "bank",
+      "name": "Einlagen"
+    },
+    {
+      "icon": "home",
+      "name": "Hauskredite"
+    },
+    {
+      "icon": "building",
+      "name": "Firmenkredite"
+    }
   ],
   "schaetzfrage": {
     "frage": "Welcher Anteil der Kredite ging Ende 2025 an Firmen und Gewerbeimmobilien?",
@@ -17,23 +27,75 @@
     "text": "56,2 % oder 155,3 Mio. $, obwohl die Bank solche Kredite erst seit 2023 anbietet."
   },
   "staerken": [
-    { "icon": "shield", "titel": "Viel Eigenkapital", "kurz": "161,4 Mio. $ bei 489,4 Mio. $ Bilanz.", "text": "Nach dem Börsengang im Dezember 2025 mit 79,4 Mio. $ Bruttoerlös entspricht das Eigenkapital rund einem Drittel der Bilanzsumme." },
-    { "icon": "cal", "titel": "Lange Geschichte", "kurz": "Gegründet 1887 in Chicago.", "text": "Die Bank betreut seit über 130 Jahren Kunden in Cook County rund um Chicago, ursprünglich vor allem mit Hauskrediten." },
-    { "icon": "up", "titel": "Wieder Gewinn", "kurz": "0,2 Mio. $ nach 2,0 Mio. $ Verlust.", "text": "Höhere Zinseinnahmen aus Krediten (+21,2 % auf 20,4 Mio. $) brachten 2025 einen kleinen Nettogewinn von 233.000 $." }
+    {
+      "icon": "shield",
+      "titel": "Viel Eigenkapital",
+      "kurz": "159,2 Mio. $ bei 479,0 Mio. $ Bilanz.",
+      "text": "Nach dem Börsengang im Dezember 2025 entsprach das Eigenkapital Ende September 2026 rund einem Drittel der Bilanzsumme."
+    },
+    {
+      "icon": "cal",
+      "titel": "Lange Geschichte",
+      "kurz": "Gegründet 1887 in Chicago.",
+      "text": "Die Bank betreut seit über 130 Jahren Kunden in Cook County rund um Chicago, ursprünglich vor allem mit Hauskrediten."
+    },
+    {
+      "icon": "up",
+      "titel": "Mehr Zinsüberschuss",
+      "kurz": "13,3 Mio. $ in neun Monaten 2026.",
+      "text": "Von Januar bis September 2026 stieg der Zinsüberschuss auf 13,3 Mio. $ nach 9,9 Mio. $ im Vorjahreszeitraum: mehr Zinsen aus Krediten, weniger Zinskosten für Einlagen."
+    }
   ],
   "risiken": [
-    { "icon": "building", "titel": "Gewerbekredite", "kurz": "Mehr Risiko als Hauskredite.", "text": "Laut Bericht sind Gewerbeimmobilien-Kredite riskanter: Die Beträge sind größer, und die Rückzahlung hängt vom Erfolg des Projekts oder Betriebs ab." },
-    { "icon": "pct", "titel": "Zinsänderungen", "kurz": "Zinsspanne reagiert auf den Leitzins.", "text": "Bei 3 Prozentpunkten höheren Zinsen würde der Zinsüberschuss laut Bankmodell um 1,5 % auf 17,6 Mio. $ sinken." },
-    { "icon": "pin", "titel": "Nur eine Region", "kurz": "Kredite fast nur im Raum Chicago.", "text": "Die meisten Kredite gingen an Kunden im Geschäftsgebiet der Bank. Eine schwache Wirtschaft oder fallende Immobilienpreise dort treffen sie direkt." }
+    {
+      "icon": "building",
+      "titel": "Gewerbekredite",
+      "kurz": "Mehr Risiko als Hauskredite.",
+      "text": "Laut Bericht sind Gewerbeimmobilien-Kredite riskanter: Die Beträge sind größer, und die Rückzahlung hängt vom Erfolg des Projekts oder Betriebs ab."
+    },
+    {
+      "icon": "pct",
+      "titel": "Kaum Gewinn",
+      "kurz": "0,16 Mio. $ in neun Monaten 2026.",
+      "text": "Trotz höherem Zinsüberschuss blieb in den ersten neun Monaten 2026 nur ein Nettogewinn von 161.000 $. Die Einlagen sanken seit Jahresende von 321,6 auf 309,0 Mio. $."
+    },
+    {
+      "icon": "pin",
+      "titel": "Nur eine Region",
+      "kurz": "Kredite fast nur im Raum Chicago.",
+      "text": "Die meisten Kredite gingen an Kunden im Geschäftsgebiet der Bank. Eine schwache Wirtschaft oder fallende Immobilienpreise dort treffen sie direkt."
+    }
   ],
   "quiz": {
     "frage": "Wem gehörte Hoyne Savings Bank vor Dezember 2025?",
-    "optionen": ["Einer Großbank", "Einer Gegenseitigkeit", "Der Stadt Chicago"],
+    "optionen": [
+      "Einer Großbank",
+      "Einer Gegenseitigkeit",
+      "Der Stadt Chicago"
+    ],
     "richtig": 1,
     "text": "Die Bank gehörte einer Holding auf Gegenseitigkeit (mutual). Am 3.12.2025 wurde sie umgewandelt und verkaufte Aktien zu je 10 $."
   },
   "belege": [
-    { "titel": "Hoyne Bancorp: Jahresbericht 2025 (Form 10-K)", "url": "https://www.sec.gov/Archives/edgar/data/2073153/000110465926035156/hyne-20251231x10k.htm", "abgerufen": "2026-12-06" },
-    { "titel": "SEC EDGAR: Unterlagen von Hoyne Bancorp (Jahresberichte)", "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=2073153&type=10-K", "abgerufen": "2026-12-06" }
+    {
+      "titel": "Hoyne Bancorp: Jahresbericht 2025 (Form 10-K)",
+      "url": "https://www.sec.gov/Archives/edgar/data/2073153/000110465926035156/hyne-20251231x10k.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Hoyne Bancorp: Quartalsbericht zum 30.09.2026 (Form 10-Q)",
+      "url": "https://www.sec.gov/Archives/edgar/data/2073153/000110465926125140/hyne-20260930x10q.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Hoyne Bancorp: Wechsel des Abschlussprüfers (Form 8-K, 22.06.2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/2073153/000110465926077320/tm2618563d1_8k.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Hoyne Bancorp: Neue Sparte für Zahlungsverkehr (Form 8-K, 19.11.2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/2073153/000110465926130197/tm2630174d1_8k.htm",
+      "abgerufen": "2026-12-09"
+    }
   ]
 }

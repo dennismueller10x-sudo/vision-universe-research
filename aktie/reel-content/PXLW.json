@@ -1,14 +1,24 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "PXLW",
-  "stand": "2026-12-07",
+  "stand": "2026-12-09",
+  "datenstand": "2026-09-30",
   "hook": "Früher Chips für Handys, heute Software gegen *ruckelnde* Kinobilder.",
   "satz": "Eine Technikfirma aus Oregon, die ihr Chipgeschäft in China verkauft hat und nun die Bildtechnik TrueCut Motion an Filmstudios, Kinos und Gerätehersteller lizenziert.",
   "karte": "Lizenzen für flüssige Filmbilder",
   "bausteine": [
-    { "icon": "film", "name": "Filmstudios" },
-    { "icon": "code", "name": "Bildsoftware" },
-    { "icon": "key", "name": "Lizenzen" }
+    {
+      "icon": "film",
+      "name": "Filmstudios"
+    },
+    {
+      "icon": "code",
+      "name": "Bildsoftware"
+    },
+    {
+      "icon": "key",
+      "name": "Lizenzen"
+    }
   ],
   "schaetzfrage": {
     "frage": "Ende 2025 hatte Pixelworks 163 Mitarbeiter. Wie viel Prozent bleiben nach dem Verkauf des Chipgeschäfts?",
@@ -17,24 +27,80 @@
     "text": "Nach dem Verkauf rechnet die Firma mit rund 23 Vollzeitkräften, also etwa 14 % der 163 Mitarbeiter von Ende 2025."
   },
   "staerken": [
-    { "icon": "wallet", "titel": "Viel Geld in der Kasse", "kurz": "Rund 50 Mio. $ Ende September 2026.", "text": "Der Verkauf der Chiptochter in Shanghai brachte im Januar 2026 rund 51,0 Mio. $ netto. Ende September 2026 lagen rund 50 Mio. $ in Kasse und Wertpapieren." },
-    { "icon": "film", "titel": "Partner aus Hollywood", "kurz": "Studios und Meta als Kunden.", "text": "TrueCut Motion wurde etwa beim DreamWorks-Film Forgotten Island eingesetzt. 2026 schloss Pixelworks einen mehrjährigen Vertrag mit Meta für dessen VR-Geräte." },
-    { "icon": "chip", "titel": "Lange Erfahrung", "kurz": "Bildtechnik seit 1997.", "text": "Die Technik beruht auf Bewegungsberechnung, die Pixelworks über viele Jahre für eigene Bildchips in Beamern und Smartphones entwickelt hat." }
+    {
+      "icon": "wallet",
+      "titel": "Viel Geld in der Kasse",
+      "kurz": "Rund 50 Mio. $ Ende September 2026.",
+      "text": "Der Verkauf der Chiptochter brachte im Januar 2026 rund 51,0 Mio. $ netto. Ende September 2026 lagen rund 50 Mio. $ in Kasse und Wertpapieren; der Rückkaufrahmen stieg auf 10 Mio. $."
+    },
+    {
+      "icon": "film",
+      "titel": "Partner aus Hollywood",
+      "kurz": "Studios und Meta als Kunden.",
+      "text": "TrueCut Motion wurde etwa beim DreamWorks-Film Forgotten Island eingesetzt. 2026 schloss Pixelworks einen mehrjährigen Vertrag mit Meta für dessen VR-Geräte."
+    },
+    {
+      "icon": "chip",
+      "titel": "Lange Erfahrung",
+      "kurz": "Bildtechnik seit 1997.",
+      "text": "Die Technik beruht auf Bewegungsberechnung, die Pixelworks über viele Jahre für eigene Bildchips in Beamern und Smartphones entwickelt hat."
+    }
   ],
   "risiken": [
-    { "icon": "pct", "titel": "Winziger Umsatz", "kurz": "Nur 0,7 Mio. $ im Jahr 2025.", "text": "Ohne das verkaufte Chipgeschäft lag der Umsatz 2025 bei 0,7 Mio. $, die Ausgaben für Forschung und Verwaltung bei über 12 Mio. $." },
-    { "icon": "flask", "titel": "Unerprobtes Modell", "kurz": "Neues Geschäft muss erst wachsen.", "text": "Ob Studios, Kinos und Gerätehersteller in großer Zahl Lizenzen für Bewegungs-Feinschliff abschließen, ist noch offen." },
-    { "icon": "users", "titel": "Mögliche Konkurrenz", "kurz": "Große Bildtechnik-Firmen.", "text": "Laut Jahresbericht könnten etwa Anbieter wie Dolby Laboratories rasch ähnliche Lösungen für die Nachbearbeitung von Filmen anbieten." }
+    {
+      "icon": "pct",
+      "titel": "Winziger Umsatz",
+      "kurz": "0,9 Mio. $ in neun Monaten 2026.",
+      "text": "In den neun Monaten bis September 2026 lag der Umsatz bei 0,9 Mio. $, der operative Verlust bei 11,7 Mio. $. Im ganzen Jahr 2025 waren es 0,7 Mio. $ Umsatz."
+    },
+    {
+      "icon": "flask",
+      "titel": "Unerprobtes Modell",
+      "kurz": "Neues Geschäft muss erst wachsen.",
+      "text": "Ob Studios, Kinos und Gerätehersteller in großer Zahl Lizenzen für Bewegungs-Feinschliff abschließen, ist noch offen."
+    },
+    {
+      "icon": "users",
+      "titel": "Mögliche Konkurrenz",
+      "kurz": "Große Bildtechnik-Firmen.",
+      "text": "Laut Jahresbericht könnten etwa Anbieter wie Dolby Laboratories rasch ähnliche Lösungen für die Nachbearbeitung von Filmen anbieten."
+    }
   ],
   "quiz": {
     "frage": "Was hat Pixelworks im Januar 2026 verkauft?",
-    "optionen": ["Sein Chipgeschäft", "Seine Kinos", "Seine Patente für TV-Ton"],
+    "optionen": [
+      "Sein Chipgeschäft",
+      "Seine Kinos",
+      "Seine Patente für TV-Ton"
+    ],
     "richtig": 0,
     "text": "Pixelworks verkaufte die Chiptochter in Shanghai mit dem Geschäft für Smartphones und Beamer und konzentriert sich nun auf TrueCut Motion."
   },
   "belege": [
-    { "titel": "Pixelworks: Jahresbericht Form 10-K 2025 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1040161/000104016126000019/pxlw-20251231.htm", "abgerufen": "2026-12-07" },
-    { "titel": "Pixelworks: Ergebnisse drittes Quartal 2026 (Pressemitteilung, 11.11.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1040161/000104016126000046/pxlw_q3x26xearningsrelease.htm", "abgerufen": "2026-12-07" },
-    { "titel": "Pixelworks: Ergebnisse viertes Quartal 2025 (Pressemitteilung)", "url": "https://www.sec.gov/Archives/edgar/data/1040161/000104016126000018/pxlw_q4x25xearningsrelease.htm", "abgerufen": "2026-12-07" }
+    {
+      "titel": "Pixelworks: Ergebnisse drittes Quartal 2026 (Pressemitteilung, 11.11.2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1040161/000104016126000046/pxlw_q3x26xearningsrelease.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Pixelworks: Ergebnisse drittes Quartal 2026 (Pressemitteilung, Kopie)",
+      "url": "https://finviz.com/news/421195/pixelworks-reports-third-quarter-2026-financial-results",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Pixelworks: Erweitertes Aktienrückkaufprogramm (Pressemitteilung, 16.11.2026)",
+      "url": "https://finviz.com/news/423069/pixelworks-announces-board-authorization-of-expanded-stock-repurchase-program",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Pixelworks: Jahresbericht Form 10-K 2025 (SEC)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1040161/000104016126000019/pxlw-20251231.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Pixelworks: Ergebnisse viertes Quartal 2025 (Pressemitteilung)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1040161/000104016126000018/pxlw_q4x25xearningsrelease.htm",
+      "abgerufen": "2026-12-09"
+    }
   ]
 }

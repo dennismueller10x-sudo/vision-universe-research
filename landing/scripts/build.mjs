@@ -190,6 +190,8 @@ export async function build({output = resolve(root,'dist'), config = {}, product
   await writeFile(resolve(output,'404.html'),stampPage(ratgeber.fehler.replace('<head>','<head>\n  <meta http-equiv="Content-Security-Policy" content="'+esc(csp)+'">\n  <meta name="referrer" content="no-referrer">'),'/').replace('<meta name="vu-ga" content="">',`<meta name="vu-ga" content="${ga}">`));
   // The partner presentation is shared by direct link only and stays out of search.
   let partner=await readFile(resolve(output,'partner/index.html'),'utf8');
+  // Auch hier gibt es /assets/site-navigation.* auf www nicht (404 in der Konsole); die Seiten haben ihren eigenen Kopf.
+  partner=partner.replace('<link rel="stylesheet" href="/assets/site-navigation.css">','').replace('<vu-navigation></vu-navigation>','').replace('<script src="/assets/site-navigation.js"></script>','');
   partner=partner.replace('<head>','<head>\n  <meta http-equiv="Content-Security-Policy" content="'+esc(csp)+'">\n  <meta name="referrer" content="no-referrer">');
   for(const asset of ['partner.css','partner.js']){
     const version=createHash('sha256').update(await readFile(resolve(output,'partner',asset))).digest('hex').slice(0,16);
@@ -198,7 +200,7 @@ export async function build({output = resolve(root,'dist'), config = {}, product
   await writeFile(resolve(output,'partner/index.html'),partner);
   // Instagram pages reuse the partner layout and media; each list is a subpage.
   for(const page of ['instagram/index.html','instagram/robotaxi/index.html','instagram/energie/index.html','instagram/zonen/index.html','instagram/robotaxi-nebenwerte/index.html','instagram/ki-unterstuetzung/index.html']){
-    let html=await readFile(resolve(output,page),'utf8');
+    let html=(await readFile(resolve(output,page),'utf8')).replace('<link rel="stylesheet" href="/assets/site-navigation.css">','').replace('<vu-navigation></vu-navigation>','').replace('<script src="/assets/site-navigation.js"></script>','');
     html=html.replace('<head>','<head>\n  <meta http-equiv="Content-Security-Policy" content="'+esc(csp)+'">\n  <meta name="referrer" content="no-referrer">');
     for(const asset of ['partner/partner.css','partner/partner.js','instagram/instagram.css']){
       const version=createHash('sha256').update(await readFile(resolve(output,asset))).digest('hex').slice(0,16);

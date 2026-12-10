@@ -1,14 +1,24 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "INTR",
-  "stand": "2026-12-07",
-  "hook": "Eine Bank ohne Filialen mit über *43 Millionen* Kunden.",
+  "stand": "2026-12-09",
+  "datenstand": "2026-09-30",
+  "hook": "Eine Bank ohne Filialen mit über *46 Millionen* Kunden.",
   "satz": "Inter&Co ist eine brasilianische Digitalbank: Konto, Kredite, Geldanlage, Versicherungen und Einkaufen in einer einzigen App.",
   "karte": "Brasiliens Digitalbank mit Super-App",
   "bausteine": [
-    { "icon": "phone", "name": "Konto-App" },
-    { "icon": "bank", "name": "Kredite" },
-    { "icon": "cart", "name": "Shopping" }
+    {
+      "icon": "phone",
+      "name": "Konto-App"
+    },
+    {
+      "icon": "bank",
+      "name": "Kredite"
+    },
+    {
+      "icon": "cart",
+      "name": "Shopping"
+    }
   ],
   "schaetzfrage": {
     "frage": "Wie viel Prozent der Nettoerlöse 2025 kamen aus Zinsen statt aus Gebühren?",
@@ -17,24 +27,75 @@
     "text": "Von 8,4 Mrd. Real (R$) Nettoerlösen waren 6,27 Mrd. Zinsüberschuss, 2,13 Mrd. kamen aus Gebühren."
   },
   "staerken": [
-    { "icon": "users", "titel": "Schnelles Kundenwachstum", "kurz": "4,4 Mio. neue aktive Kunden 2025.", "text": "Ende 2025 hatte Inter 43,1 Mio. Kunden, davon rund 25 Mio. aktive Nutzer. Täglich wurden im Schnitt 21,5 Mio. Anmeldungen in der App gezählt." },
-    { "icon": "home", "titel": "Breites Kreditangebot", "kurz": "Kreditbestand plus 36 %.", "text": "Neben Kreditkarten wachsen Baufinanzierung (10 Mrd. R$, plus 48 %) und Lohnkredite, die über den Arbeitgeber abgesichert sind." },
-    { "icon": "loop", "titel": "Viele Dienste in einer App", "kurz": "Anlage, Versicherung, Auslandskonto.", "text": "10,1 Mio. aktive Versicherungsverträge und über 5,4 Mio. Kunden des Dollar-Kontos zeigen, dass Kunden mehr als nur das Girokonto nutzen." }
+    {
+      "icon": "users",
+      "titel": "Schnelles Kundenwachstum",
+      "kurz": "27,1 Mio. aktive Kunden im 3Q26.",
+      "text": "Ende September 2026 hatte Inter 46,8 Mio. Kunden, davon 27,1 Mio. aktive Nutzer. Täglich wurden im 3. Quartal 2026 im Schnitt 22 Mio. Anmeldungen in der App gezählt."
+    },
+    {
+      "icon": "home",
+      "titel": "Breites Kreditangebot",
+      "kurz": "Kreditbestand plus 25 %.",
+      "text": "Der Kreditbestand lag Ende 3Q26 bei 58,1 Mrd. R$ (plus 25 % zum Vorjahr). Neben Kreditkarten wachsen Immobilienkredite (plus 37 %) und Lohnkredite, die über den Arbeitgeber abgesichert sind."
+    },
+    {
+      "icon": "loop",
+      "titel": "Viele Dienste in einer App",
+      "kurz": "Anlage, Versicherung, Auslandskonto.",
+      "text": "Ende 2025 zählte Inter 10,1 Mio. aktive Versicherungsverträge und über 5,4 Mio. Kunden des Dollar-Kontos; Kunden nutzen also mehr als nur das Girokonto."
+    }
   ],
   "risiken": [
-    { "icon": "pct", "titel": "Abhängig vom Zinsniveau", "kurz": "Drei Viertel der Erlöse sind Zinsen.", "text": "Steigen oder fallen die Leitzinsen in Brasilien stark, ändern sich Finanzierungskosten und Kreditnachfrage der Bank." },
-    { "icon": "shield", "titel": "Kreditausfälle", "kurz": "Schnelles Kreditwachstum birgt Risiko.", "text": "Wenn viele Privatkunden ihre Kredite oder Kreditkarten nicht zurückzahlen, muss die Bank mehr Geld für Ausfälle zurücklegen." },
-    { "icon": "scale", "titel": "Regeln der Zentralbank", "kurz": "Neue Vorschriften trafen Gebühren.", "text": "Laut Bericht drückten 2025 neue Bilanzregeln der brasilianischen Zentralbank (Resolution 4966) und harter Wettbewerb im Handel die Gebührenerlöse." }
+    {
+      "icon": "pct",
+      "titel": "Abhängig vom Zinsniveau",
+      "kurz": "Drei Viertel der Erlöse sind Zinsen.",
+      "text": "Im 3. Quartal 2026 stammten rund 78 % der Nettoerlöse aus Zinsen. Ändern sich die Leitzinsen in Brasilien stark, ändern sich Finanzierungskosten und Kreditnachfrage."
+    },
+    {
+      "icon": "shield",
+      "titel": "Kreditausfälle",
+      "kurz": "Schnelles Kreditwachstum birgt Risiko.",
+      "text": "Wenn viele Privatkunden ihre Kredite oder Kreditkarten nicht zurückzahlen, muss die Bank mehr Geld für Ausfälle zurücklegen."
+    },
+    {
+      "icon": "scale",
+      "titel": "Regeln der Zentralbank",
+      "kurz": "Neue Vorschriften trafen Gebühren.",
+      "text": "Laut Bericht drückten 2025 neue Bilanzregeln der brasilianischen Zentralbank (Resolution 4966) und harter Wettbewerb im Handel die Gebührenerlöse."
+    }
   ],
   "quiz": {
     "frage": "In welchem Land hat Inter&Co den Großteil seiner Kunden?",
-    "optionen": ["Mexiko", "Brasilien", "Argentinien"],
+    "optionen": [
+      "Mexiko",
+      "Brasilien",
+      "Argentinien"
+    ],
     "richtig": 1,
     "text": "Inter ist aus der brasilianischen Banco Inter entstanden. Der Sitz der Holding liegt in Miami, das Geschäft vor allem in Brasilien."
   },
   "belege": [
-    { "titel": "Inter&Co: Earnings Release 4Q2025 (Februar 2026)", "url": "https://api.mziq.com/mzfilemanager/v2/d/b4dc0b14-a83a-40a9-9545-d9e4f18ed7af/2df972a4-e6aa-8adc-92be-5046d5b7c25a?origin=2", "abgerufen": "2026-12-07" },
-    { "titel": "Inter&Co Reports Record Results, Driven by 36% Credit Expansion and 45% Net Income Growth in 2025", "url": "https://finviz.com/news/306956/interco-reports-record-results-driven-by-36-credit-expansion-and-45-net-income-growth-in-2025", "abgerufen": "2026-12-07" },
-    { "titel": "CNN Brasil: Inter&Co tem lucro líquido de R$ 1,3 bilhão em 2025", "url": "https://www.cnnbrasil.com.br/economia/negocios/interco-tem-lucro-liquido-de-r-13-bilhao-em-2025/", "abgerufen": "2026-12-07" }
+    {
+      "titel": "Inter&Co: Earnings Release 4Q2025 (Februar 2026)",
+      "url": "https://api.mziq.com/mzfilemanager/v2/d/b4dc0b14-a83a-40a9-9545-d9e4f18ed7af/2df972a4-e6aa-8adc-92be-5046d5b7c25a?origin=2",
+      "abgerufen": "2026-12-07"
+    },
+    {
+      "titel": "Inter&Co Reports Record Results, Driven by 36% Credit Expansion and 45% Net Income Growth in 2025",
+      "url": "https://finviz.com/news/306956/interco-reports-record-results-driven-by-36-credit-expansion-and-45-net-income-growth-in-2025",
+      "abgerufen": "2026-12-07"
+    },
+    {
+      "titel": "CNN Brasil: Inter&Co tem lucro líquido de R$ 1,3 bilhão em 2025",
+      "url": "https://www.cnnbrasil.com.br/economia/negocios/interco-tem-lucro-liquido-de-r-13-bilhao-em-2025/",
+      "abgerufen": "2026-12-07"
+    },
+    {
+      "titel": "Inter&Co 6-K: 3Q26 Earnings Release (Anlage 99.1)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1864163/000186416326000089/a1-interco3q26earningsre.htm",
+      "abgerufen": "2026-12-09"
+    }
   ]
 }

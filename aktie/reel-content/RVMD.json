@@ -1,34 +1,100 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "RVMD",
-  "stand": "2026-12-06",
-  "hook": "2025: kein Dollar Umsatz, aber über eine Milliarde Dollar *Verlust*.",
+  "stand": "2026-12-09",
+  "datenstand": "2026-09-30",
+  "hook": "Erstes Mittel zugelassen: 197,6 Mio. $ Umsatz in rund *fünf* Wochen.",
   "satz": "Ein Biotech-Unternehmen, das Krebsmedikamente gegen veränderte RAS-Eiweiße entwickelt, vor allem gegen Bauchspeicheldrüsenkrebs.",
   "karte": "Krebsforschung gegen RAS",
   "bausteine": [
-    { "icon": "flask", "name": "Forschung" },
-    { "icon": "health", "name": "Studien" },
-    { "icon": "shield", "name": "Zulassung" }
+    {
+      "icon": "flask",
+      "name": "Forschung"
+    },
+    {
+      "icon": "health",
+      "name": "Studien"
+    },
+    {
+      "icon": "dollar",
+      "name": "Verkauf"
+    }
   ],
   "staerken": [
-    { "icon": "star", "titel": "Erste Zulassung", "kurz": "FDA-Freigabe im August 2026.", "text": "Die US-Behörde FDA hat Daraxonrasib (Rasonque) am 26.08.2026 für vorbehandelten Bauchspeicheldrüsenkrebs mit Metastasen zugelassen, als erstes Mittel seiner Klasse." },
-    { "icon": "flask", "titel": "Mehrere Wirkstoffe", "kurz": "Fünf große Studien liefen Anfang 2026.", "text": "Neben Daraxonrasib werden Zoldonrasib und Elironrasib entwickelt. Anfang 2026 liefen laut Unternehmen fünf Studien der Phase 3, drei weitere waren geplant." },
-    { "icon": "bank", "titel": "Finanzierung gesichert", "kurz": "2,03 Mrd. $ Ende 2025.", "text": "Ende 2025 lagen 2,03 Mrd. $ in der Kasse. Dazu kommen laut Unternehmen 1,75 Mrd. $ zugesagtes Kapital von Royalty Pharma." }
+    {
+      "icon": "star",
+      "titel": "Zugelassen in USA und EU",
+      "kurz": "FDA im August, EU im November 2026.",
+      "text": "Die FDA hat Daraxonrasib (Rasonque) am 26.08.2026 für vorbehandelten Bauchspeicheldrüsenkrebs mit Metastasen zugelassen, die EU-Kommission folgte am 16.11.2026."
+    },
+    {
+      "icon": "up",
+      "titel": "Schneller Verkaufsstart",
+      "kurz": "197,6 Mio. $ im dritten Quartal 2026.",
+      "text": "Im dritten Quartal 2026 brachte Rasonque 197,6 Mio. $ Umsatz, nach rund fünf Wochen am US-Markt. Laut Unternehmen erhielten bis Ende September mehr als 5.000 Patienten das Mittel."
+    },
+    {
+      "icon": "bank",
+      "titel": "Volle Kasse",
+      "kurz": "3,65 Mrd. $ Ende September 2026.",
+      "text": "Ende September 2026 lagen 3,65 Mrd. $ in Kasse und Wertpapieren. Im Oktober kamen 250 Mio. $ von Royalty Pharma hinzu; bis zu 1 Mrd. $ weitere stehen laut Unternehmen bereit."
+    }
   ],
   "risiken": [
-    { "icon": "down", "titel": "Hohe Verluste", "kurz": "1,13 Mrd. $ Verlust im Jahr 2025.", "text": "2025 stand ein Verlust von 1,13 Mrd. $, fast doppelt so viel wie 2024. Für 2026 plant das Unternehmen Kosten von 1,6 bis 1,7 Mrd. $." },
-    { "icon": "scale", "titel": "Alles hängt an RAS", "kurz": "Ein Forschungsansatz, ein Hauptmittel.", "text": "Alle Wirkstoffe zielen auf dieselbe Gruppe von Eiweißen. Der Erfolg hängt stark am ersten Mittel Daraxonrasib und seinen weiteren Studien." },
-    { "icon": "clock", "titel": "Offene Studien", "kurz": "Ergebnisse stehen noch aus.", "text": "Für frühere Behandlungsstufen und für Lungenkrebs laufen die Studien noch. Fallen sie schwächer aus, bleibt die Anwendung des Mittels begrenzt." }
+    {
+      "icon": "down",
+      "titel": "Hohe Verluste",
+      "kurz": "1,51 Mrd. $ Verlust in neun Monaten.",
+      "text": "In den neun Monaten bis September 2026 stand ein Verlust von 1,51 Mrd. $. Für 2026 plant das Unternehmen Betriebskosten von 2,1 bis 2,2 Mrd. $."
+    },
+    {
+      "icon": "scale",
+      "titel": "Alles hängt an RAS",
+      "kurz": "Ein Forschungsansatz, ein Hauptmittel.",
+      "text": "Alle Wirkstoffe zielen auf dieselbe Gruppe von Eiweißen. Der Erfolg hängt stark am ersten Mittel Daraxonrasib und seinen weiteren Studien."
+    },
+    {
+      "icon": "clock",
+      "titel": "Offene Studien",
+      "kurz": "Lungenkrebs-Daten erst 2027.",
+      "text": "Für die Erstbehandlung von Bauchspeicheldrüsenkrebs und für Lungenkrebs laufen die Studien noch; erste Lungenkrebs-Daten erwartet das Unternehmen 2027."
+    }
   ],
   "quiz": {
     "frage": "Gegen welche Krankheit wurde das erste Mittel zugelassen?",
-    "optionen": ["Bauchspeicheldrüsenkrebs", "Diabetes", "Alzheimer"],
+    "optionen": [
+      "Bauchspeicheldrüsenkrebs",
+      "Diabetes",
+      "Alzheimer"
+    ],
     "richtig": 0,
-    "text": "Die FDA ließ Daraxonrasib im August 2026 für Bauchspeicheldrüsenkrebs mit Metastasen zu."
+    "text": "FDA (August 2026) und EU-Kommission (November 2026) ließen Daraxonrasib für Bauchspeicheldrüsenkrebs mit Metastasen zu."
   },
   "belege": [
-    { "titel": "Revolution Medicines: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Mitteilung vom 25.02.2026)", "url": "https://ir.revmed.com/news-releases/news-release-details/revolution-medicines-reports-fourth-quarter-and-full-year-2025/", "abgerufen": "2026-12-06" },
-    { "titel": "FDA approves daraxonrasib for metastatic pancreatic adenocarcinoma", "url": "https://www.fda.gov/drugs/resources-information-approved-drugs/fda-approves-daraxonrasib-metastatic-pancreatic-adenocarcinoma", "abgerufen": "2026-12-06" },
-    { "titel": "Revolution Medicines: Mitteilung zum Gesamtjahr 2025 (Abdruck bei Finviz)", "url": "https://finviz.com/news/322382/revolution-medicines-reports-fourth-quarter-and-full-year-2025-financial-results-and-update-on-corporate-progress", "abgerufen": "2026-12-06" }
+    {
+      "titel": "Revolution Medicines: Ergebnisse drittes Quartal 2026 (Mitteilung vom 04.11.2026)",
+      "url": "https://ir.revmed.com/news-releases/news-release-details/revolution-medicines-reports-third-quarter-2026-financial",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Revolution Medicines: Mitteilung zum dritten Quartal 2026 (Abdruck bei Finviz)",
+      "url": "https://finviz.com/news/415773/revolution-medicines-reports-third-quarter-2026-financial-results-and-update-on-corporate-progress",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Revolution Medicines: EU-Kommission lässt Rasonque zu (Mitteilung vom 16.11.2026)",
+      "url": "https://ir.revmed.com/news-releases/news-release-details/european-commission-approves-revolution-medicines-rasonquer/",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "FDA approves daraxonrasib for metastatic pancreatic adenocarcinoma",
+      "url": "https://www.fda.gov/drugs/resources-information-approved-drugs/fda-approves-daraxonrasib-metastatic-pancreatic-adenocarcinoma",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "SEC: Meldungen von Revolution Medicines (10-Q)",
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001628171&type=10-Q",
+      "abgerufen": "2026-12-09"
+    }
   ]
 }

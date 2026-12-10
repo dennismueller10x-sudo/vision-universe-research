@@ -1,24 +1,63 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "MRK",
-  "stand": "2026-12-06",
+  "stand": "2026-12-09",
   "hook": "Fast jeder zweite Dollar kommt aus einem einzigen *Krebsmittel*.",
   "satz": "Ein US-Pharmakonzern, der Krebsmedikamente, Impfstoffe und Arzneien für Tiere entwickelt und außerhalb Nordamerikas MSD heißt.",
   "karte": "Krebsmittel, Impfstoffe, Tierarznei",
   "bausteine": [
-    { "icon": "health", "name": "Krebsmittel" },
-    { "icon": "shield", "name": "Impfstoffe" },
-    { "icon": "heart", "name": "Tierarznei" }
+    {
+      "icon": "health",
+      "name": "Krebsmittel"
+    },
+    {
+      "icon": "shield",
+      "name": "Impfstoffe"
+    },
+    {
+      "icon": "heart",
+      "name": "Tierarznei"
+    }
   ],
   "geldquellen": {
     "gj": 2025,
     "items": [
-      { "name": "Keytruda", "icon": "health", "anteil": 49, "text": "Infusion, die das Immunsystem gegen viele Krebsarten aktiviert. 31,7 Mrd. $ Umsatz, 7 % mehr als im Vorjahr." },
-      { "name": "Tiergesundheit", "icon": "heart", "anteil": 10, "text": "Arzneien und Impfstoffe für Nutztiere und Haustiere. 6,4 Mrd. $ Umsatz." },
-      { "name": "Gardasil", "icon": "shield", "anteil": 8, "text": "Impfstoff gegen HPV-Viren, die Gebärmutterhalskrebs auslösen können. 5,2 Mrd. $." },
-      { "name": "Januvia und Janumet", "icon": "drop", "anteil": 4, "text": "Tabletten gegen Typ-2-Diabetes. 2,5 Mrd. $ Umsatz." },
-      { "name": "Kinderimpfstoffe", "icon": "users", "anteil": 4, "text": "Impfstoffe gegen Masern, Mumps, Röteln und Windpocken. 2,5 Mrd. $." },
-      { "name": "Übrige Medikamente", "icon": "dots", "anteil": 25, "text": "Alle anderen Mittel, darunter Winrevair gegen Lungenhochdruck mit 1,4 Mrd. $." }
+      {
+        "name": "Keytruda",
+        "icon": "health",
+        "anteil": 49,
+        "text": "Infusion, die das Immunsystem gegen viele Krebsarten aktiviert. 31,7 Mrd. $ Umsatz, 7 % mehr als im Vorjahr."
+      },
+      {
+        "name": "Tiergesundheit",
+        "icon": "heart",
+        "anteil": 10,
+        "text": "Arzneien und Impfstoffe für Nutztiere und Haustiere. 6,4 Mrd. $ Umsatz."
+      },
+      {
+        "name": "Gardasil",
+        "icon": "shield",
+        "anteil": 8,
+        "text": "Impfstoff gegen HPV-Viren, die Gebärmutterhalskrebs auslösen können. 5,2 Mrd. $."
+      },
+      {
+        "name": "Januvia und Janumet",
+        "icon": "drop",
+        "anteil": 4,
+        "text": "Tabletten gegen Typ-2-Diabetes. 2,5 Mrd. $ Umsatz."
+      },
+      {
+        "name": "Kinderimpfstoffe",
+        "icon": "users",
+        "anteil": 4,
+        "text": "Impfstoffe gegen Masern, Mumps, Röteln und Windpocken. 2,5 Mrd. $."
+      },
+      {
+        "name": "Übrige Medikamente",
+        "icon": "dots",
+        "anteil": 25,
+        "text": "Alle anderen Mittel, darunter Winrevair gegen Lungenhochdruck mit 1,4 Mrd. $."
+      }
     ]
   },
   "schaetzfrage": {
@@ -28,24 +67,86 @@
     "text": "31,7 von 65,0 Mrd. $ Umsatz kamen 2025 aus Keytruda."
   },
   "staerken": [
-    { "icon": "star", "titel": "Keytruda", "kurz": "Eines der umsatzstärksten Medikamente.", "text": "Keytruda ist für viele Krebsarten zugelassen und brachte 2025 allein 31,7 Mrd. $. Eine neue Form als Spritze unter die Haut kam 2025 dazu." },
-    { "icon": "heart", "titel": "Zweites Standbein Tiermedizin", "kurz": "6,4 Mrd. $ Umsatz, 8 % Wachstum.", "text": "Das Geschäft mit Tierarzneien hängt nicht an denselben Patenten und Preisregeln wie die Medikamente für Menschen." },
-    { "icon": "flask", "titel": "Neue Mittel wachsen nach", "kurz": "Winrevair schon bei 1,4 Mrd. $.", "text": "Das Lungenhochdruck-Mittel Winrevair erreichte 2025 einen Umsatz von 1,4 Mrd. $. Solche Neuheiten sollen die Abhängigkeit von Keytruda senken." }
+    {
+      "icon": "star",
+      "titel": "Keytruda",
+      "kurz": "Eines der umsatzstärksten Medikamente.",
+      "text": "Keytruda ist für viele Krebsarten zugelassen und brachte 2025 allein 31,7 Mrd. $. Im Quartal bis 30.09.2026 waren es 8,6 Mrd. $, davon 830 Mio. $ mit der neuen Spritze Keytruda Qlex."
+    },
+    {
+      "icon": "heart",
+      "titel": "Zweites Standbein Tiermedizin",
+      "kurz": "6,4 Mrd. $ Umsatz, 8 % Wachstum.",
+      "text": "Das Geschäft mit Tierarzneien hängt nicht an denselben Patenten und Preisregeln wie die Medikamente für Menschen."
+    },
+    {
+      "icon": "flask",
+      "titel": "Neue Mittel wachsen nach",
+      "kurz": "Winrevair im Quartal plus 93 %.",
+      "text": "Das Lungenhochdruck-Mittel Winrevair brachte 2025 1,4 Mrd. $ und im Quartal bis 30.09.2026 694 Mio. $, 93 % mehr als ein Jahr zuvor."
+    }
   ],
   "risiken": [
-    { "icon": "pct", "titel": "Abhängigkeit von Keytruda", "kurz": "49 % des Umsatzes aus einem Mittel.", "text": "Kaum ein großer Pharmakonzern hängt so stark an einem Produkt. Läuft der Patentschutz aus, dürfen Nachahmer das Mittel günstiger anbieten." },
-    { "icon": "down", "titel": "Schwäche bei Gardasil", "kurz": "Weniger Nachfrage aus China.", "text": "Der Umsatz mit dem HPV-Impfstoff Gardasil fiel 2025 um 39 % auf 5,2 Mrd. $. Für das vierte Quartal nannte Merck geringere Nachfrage in China und Japan als Grund." },
-    { "icon": "scale", "titel": "Staatlicher Preisdruck", "kurz": "Die USA verhandeln Medikamentenpreise.", "text": "Die staatliche Krankenversicherung Medicare darf für ausgewählte Medikamente niedrigere Preise aushandeln. Das trifft umsatzstarke Mittel." }
+    {
+      "icon": "pct",
+      "titel": "Abhängigkeit von Keytruda",
+      "kurz": "49 % des Umsatzes aus einem Mittel.",
+      "text": "Kaum ein großer Pharmakonzern hängt so stark an einem Produkt. Läuft der Patentschutz aus, dürfen Nachahmer das Mittel günstiger anbieten."
+    },
+    {
+      "icon": "dollar",
+      "titel": "Teure Zukäufe",
+      "kurz": "Rund 16 Mrd. $ für zwei Firmen 2026.",
+      "text": "Merck kaufte 2026 Cidara (9,2 Mrd. $) und Terns (6,8 Mrd. $). Die Sonderkosten dafür führten in den ersten neun Monaten 2026 zu einem Verlust von 510 Mio. $."
+    },
+    {
+      "icon": "scale",
+      "titel": "Staatlicher Preisdruck",
+      "kurz": "Die USA verhandeln Medikamentenpreise.",
+      "text": "Die staatliche Krankenversicherung Medicare darf für ausgewählte Medikamente niedrigere Preise aushandeln. Das trifft umsatzstarke Mittel."
+    }
   ],
   "quiz": {
     "frage": "Wie heißt Merck & Co. außerhalb Nordamerikas?",
-    "optionen": ["MSD", "Merck KGaA", "Keytruda AG"],
+    "optionen": [
+      "MSD",
+      "Merck KGaA",
+      "Keytruda AG"
+    ],
     "richtig": 0,
     "text": "Außerhalb der USA und Kanadas tritt der Konzern als MSD auf. Die Merck KGaA aus Darmstadt ist eine andere Firma."
   },
   "belege": [
-    { "titel": "Merck: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung, 03.02.2026)", "url": "https://www.merck.com/news/merck-highlights-progress-advancing-broad-diverse-pipeline/", "abgerufen": "2026-12-06" },
-    { "titel": "Merck: Earnings Announcement 4Q25 (PDF)", "url": "https://www.merck.com/wp-content/uploads/sites/124/2026/02/4Q25-Merck-Earnings-Announcement.pdf", "abgerufen": "2026-12-06" },
-    { "titel": "Merck: Form 10-K für das Geschäftsjahr 2025 (PDF)", "url": "https://www.merck.com/wp-content/uploads/sites/124/2026/02/MRK-12.31.2025-10K-FINAL.pdf", "abgerufen": "2026-12-06" }
-  ]
+    {
+      "titel": "Merck: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung, 03.02.2026)",
+      "url": "https://www.merck.com/news/merck-highlights-progress-advancing-broad-diverse-pipeline/",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "Merck: Earnings Announcement 4Q25 (PDF)",
+      "url": "https://www.merck.com/wp-content/uploads/sites/124/2026/02/4Q25-Merck-Earnings-Announcement.pdf",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "Merck: Form 10-K für das Geschäftsjahr 2025 (PDF)",
+      "url": "https://www.merck.com/wp-content/uploads/sites/124/2026/02/MRK-12.31.2025-10K-FINAL.pdf",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "Merck: Ergebnisse drittes Quartal 2026 (Form 8-K, Anlage 99.1, 29.10.2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/310158/000110465926119825/tm2628203d1_ex99-1.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Merck: Form 10-Q für das Quartal bis 30.09.2026 (Zukäufe Cidara und Terns)",
+      "url": "https://www.sec.gov/Archives/edgar/data/310158/000031015826000248/mrk-20260930.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Merck: Anleihen über 6,0 Mrd. $ (Form 8-K, 22.05.2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/310158/000162828026037738/mrk-20260522.htm",
+      "abgerufen": "2026-12-09"
+    }
+  ],
+  "datenstand": "2026-09-30"
 }

@@ -37,7 +37,7 @@ import { fileURLToPath } from "node:url";
 import { createRequire } from "node:module";
 import { ohneKarte } from "./not-delivered.mjs";
 import { loadThemeMembership } from "./theme-membership-input.mjs";
-import { MAJOR_GROUPS, SECTORS, sectorFromSic } from "../../products/screener/producer/sic.mjs";
+import { MAJOR_GROUPS, SECTORS, sectorForIssuer } from "../../products/screener/producer/sic.mjs";
 
 const require = createRequire(import.meta.url);
 const here = dirname(fileURLToPath(import.meta.url));
@@ -451,6 +451,15 @@ function pickFactorsFile() {
 /* SEC-SIC je Ticker (quant/data/product/sic-peer-taxonomy-v1.json, Erzeuger
    scripts/quant/build-sic-peer-taxonomy.mjs). Fehlt die Datei, bleibt die
    Branche leer - geraten wird nichts. */
+/* Finanzfirmen nach SIC (Banken, Kreditinstitute, Wertpapierhandel, Versicherungen, Holdings; ohne Immobilien und
+   REIT 6798): dort ist ein Gewinn ueber dem SEC-Umsatz ein Zeichen fuer ein unvollstaendiges Umsatzkonzept. */
+let sicIndexCache = null;
+function istFinanzfirma(ticker) {
+  if (!sicIndexCache) sicIndexCache = loadSicIndex();
+  const c = Number(sicIndexCache.get(ticker));
+  return Number.isInteger(c) && ((c >= 6000 && c <= 6499) || (c >= 6700 && c <= 6797));
+}
+
 function loadSicIndex() {
   const map = new Map();
   const pfad = join(root, "quant", "data", "product", "sic-peer-taxonomy-v1.json");
@@ -472,8 +481,8 @@ const SECTOR_LABEL_DE = {
 };
 
 /** Sektor und Branche zur Anzeige: {sectorLabel, industry, classificationSource}. */
-function classificationFor(sector, sic4) {
-  const sicSector = sic4 ? sectorFromSic(sic4) : null;
+function classificationFor(sector, sic4, ticker) {
+  const sicSector = sic4 || ticker ? sectorForIssuer(sic4, ticker) : null;
   const gruppe = sic4 ? sic4.slice(0, 2) : null;
   const industry = gruppe && gruppe !== "99" ? (MAJOR_GROUPS[gruppe] || null) : null;
   const kuratiert = sector ? (SECTOR_LABEL_DE[sector] || sector) : null;
@@ -604,7 +613,7 @@ function buildRealUniverse(nameMap, goldenBars, compactSeries) {
          Screener, products/screener/producer/sic.mjs). `sector`/`sectorStatus`
          bleiben unberuehrt - Ranglisten und "Im Blick" rechnen weiter nur mit
          der kuratierten Zuordnung. */
-      ...classificationFor(sec.sector || ref.sector || (named && named.sector) || null, sicByTicker.get(sec.ticker)),
+      ...classificationFor(sec.sector || ref.sector || (named && named.sector) || null, sicByTicker.get(sec.ticker), sec.ticker),
       /* Absolute Kursniveaus realer Titel bleiben nach der
          Redistributionsregel des Bestandssystems zurueck. Die Card zeigt
          deshalb keinen Preis - und sagt warum, statt eine Null. */
@@ -751,7 +760,7 @@ function attachFundamentals(stock, model) {
   m.f_marginExpansion3y = v(sig.marginExpansion3y);
   const latest = Fundamentals.latest(model, fopts);
   m.f_roe = latest.derived && isNum(latest.derived.roe) ? latest.derived.roe : null;
-  const g = Unternehmen.ausConsumerBundle(model, { preis: Contract.valueOf(stock.price), preisStatus: Contract.statusOf(stock.price) });
+  const g = Unternehmen.ausConsumerBundle(model, { preis: Contract.valueOf(stock.price), preisStatus: Contract.statusOf(stock.price), veraltet: stale, finanz: istFinanzfirma(stock.symbol) });
   m.f_revenueGrowthTTM = isNum(g.umsatzWachstum) ? g.umsatzWachstum : null;
   /* Bewertung: Kurs x Aktien gegen Umsatz/FCF, Kurs gegen Gewinn je Aktie.
      Basis (TTM oder FY) steht dran; nichts wird gemischt. */
@@ -843,9 +852,31 @@ function splitBestaetigt(model, gemeldet, splits) {
   if (Math.abs(q.v / erwartet - 1) > 0.15) return null;
   return Object.assign({}, q, { splitFaktor: faktor, splitTag: letzter });
 }
-function currentShares(model) {
+/* Schutz gegen Teilzahlen (Audit 09.12.2026): Bei mehreren Aktienklassen nennt das 10-Q-Deckblatt oft nur die
+   boersennotierte Klasse (Mobileye: 252 Mio. Klasse A von 813 Mio.). Liegt die Quartalszahl unter 60 % der juengsten
+   verwaesserten Jahreszahl (umgerechnet um eindeutige Splits dazwischen), zaehlt sie nicht. Kapitalerhoehungen nach
+   oben bleiben erlaubt. */
+const SHARE_PARTIAL_FLOOR = 0.6;
+function quartalsAktien(model, splits) {
+  const rows = model.quarterly && model.quarterly.shares_outstanding;
+  const q = rows && rows.length ? rows[rows.length - 1] : null;
+  if (!q || !isNum(q.v) || q.v <= 0 || !q.end) return null;
+  const dil = model.annual.diluted_weighted_average_shares;
+  const ref = dil && dil.length ? dil[dil.length - 1] : null;
+  if (ref && isNum(ref.v) && ref.v > 0 && ref.end) {
+    const faktor = (Array.isArray(splits) ? splits : [])
+      .filter(([tag, f]) => String(tag) > String(ref.end) && String(tag) <= String(q.end) && glatterSplit(f))
+      .reduce((x, [, f]) => x * f, 1);
+    if (q.v < SHARE_PARTIAL_FLOOR * ref.v * faktor) return null;
+  }
+  return q;
+}
+function currentShares(model, splits) {
   const pick = (rows) => (rows && rows.length ? rows[rows.length - 1] : null);
-  const cands = [pick(model.annual.shares_outstanding), pick(model.annual.diluted_weighted_average_shares)]
+  /* Audit 09.12.2026: auch die ausstehende Aktienzahl aus dem juengsten Quartalsbericht (Deckblatt 10-Q) zaehlt; bei
+     gleichem Stichtag gewinnt sie (Reihenfolge, stabile Sortierung). Vorher nur die Jahreszahl: 36 von 56 geprueften
+     Titeln hatten einen veralteten Boersenwert (HBAN nach der Veritex-Uebernahme 1,57 statt 2,02 Mrd. Aktien). */
+  const cands = [quartalsAktien(model, splits), pick(model.annual.shares_outstanding), pick(model.annual.diluted_weighted_average_shares)]
     .filter((r) => r && isNum(r.v) && r.v > 0 && r.end);
   if (!cands.length) return null;
   cands.sort((a, b) => String(b.end).localeCompare(String(a.end)));
@@ -859,7 +890,7 @@ function currentShares(model) {
 function shareBasis(model, preis, avgDollarVolume, splits) {
   const currency = model.units && (model.units.revenue || model.units.net_income || model.units.stockholders_equity || model.units.total_assets) || null;
   if (currency && currency !== "USD") return { ok: false, reason: "NON_USD_REPORTING", currency };
-  const gemeldet = currentShares(model);
+  const gemeldet = currentShares(model, splits);
   if (!gemeldet) return { ok: false, reason: "NO_CURRENT_SHARE_COUNT" };
   const aktien = splitBestaetigt(model, gemeldet, splits) || gemeldet;
   const mcap = preis * aktien.v;
@@ -1896,7 +1927,8 @@ function geschaeftszahlen(stock, secFakten, fundamentalsByTicker) {
   const model = fundamentalsByTicker && fundamentalsByTicker.get(stock.symbol);
   if (model) {
     return Unternehmen.ausConsumerBundle(model, {
-      preis: Contract.valueOf(stock.price), preisStatus: Contract.statusOf(stock.price)
+      preis: Contract.valueOf(stock.price), preisStatus: Contract.statusOf(stock.price), veraltet: Fundamentals.staleness(model),
+      finanz: istFinanzfirma(stock.symbol)
     });
   }
   const fakten = secFakten.get(stock.symbol);

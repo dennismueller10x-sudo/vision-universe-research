@@ -1,32 +1,85 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "CAT",
-  "stand": "2026-12-06",
+  "stand": "2026-12-09",
+  "datenstand": "2026-09-30",
   "hook": "Der Baggerbauer verdient sein meistes Geld mit *Motoren* und Turbinen.",
   "satz": "Der weltgrößte Hersteller von Baumaschinen, der auch Bergbaugeräte, Motoren und Stromaggregate baut und über Händler vertreibt.",
   "karte": "Baumaschinen und Motoren",
   "bausteine": [
-    { "icon": "factory", "name": "Baumaschinen" },
-    { "icon": "gem", "name": "Bergbau" },
-    { "icon": "bolt", "name": "Energie" }
+    {
+      "icon": "factory",
+      "name": "Baumaschinen"
+    },
+    {
+      "icon": "gem",
+      "name": "Bergbau"
+    },
+    {
+      "icon": "bolt",
+      "name": "Energie"
+    }
   ],
   "segmente": {
     "gj": 2025,
     "einheit": "Mrd. $",
     "items": [
-      { "name": "Energie und Antriebe", "icon": "bolt", "umsatz": 32.2, "gewinn": 6.4, "text": "Motoren, Turbinen und Stromaggregate, etwa für Rechenzentren, Öl und Gas. 32,2 Mrd. $ Umsatz, 6,4 Mrd. $ Spartengewinn." },
-      { "name": "Baumaschinen", "icon": "factory", "umsatz": 25.1, "gewinn": 4.7, "text": "Bagger, Radlader und Raupen für Straßen- und Hochbau. 25,1 Mrd. $ Umsatz, 4,7 Mrd. $ Spartengewinn." },
-      { "name": "Bergbau und Rohstoffe", "icon": "gem", "umsatz": 12.5, "gewinn": 2.0, "text": "Riesige Muldenkipper und Geräte für Minen und Steinbrüche. 12,5 Mrd. $ Umsatz, 2,0 Mrd. $ Spartengewinn." }
+      {
+        "name": "Energie und Antriebe",
+        "icon": "bolt",
+        "umsatz": 32.2,
+        "gewinn": 6.4,
+        "text": "Motoren, Turbinen und Stromaggregate, etwa für Rechenzentren, Öl und Gas. 32,2 Mrd. $ Umsatz, 6,4 Mrd. $ Spartengewinn."
+      },
+      {
+        "name": "Baumaschinen",
+        "icon": "factory",
+        "umsatz": 25.1,
+        "gewinn": 4.7,
+        "text": "Bagger, Radlader und Raupen für Straßen- und Hochbau. 25,1 Mrd. $ Umsatz, 4,7 Mrd. $ Spartengewinn."
+      },
+      {
+        "name": "Bergbau und Rohstoffe",
+        "icon": "gem",
+        "umsatz": 12.5,
+        "gewinn": 2.0,
+        "text": "Riesige Muldenkipper und Geräte für Minen und Steinbrüche. 12,5 Mrd. $ Umsatz, 2,0 Mrd. $ Spartengewinn."
+      }
     ]
   },
   "geldquellen": {
     "gj": 2025,
     "items": [
-      { "name": "Nordamerika", "icon": "pin", "anteil": 51, "text": "Maschinen und Motoren für Kunden in den USA und Kanada, der mit Abstand größte Markt." },
-      { "name": "Europa, Afrika, Nahost", "icon": "globe", "anteil": 18, "text": "Maschinen und Motoren für Europa, Afrika und den Nahen Osten." },
-      { "name": "Asien/Pazifik", "icon": "globe", "anteil": 16, "text": "Unter anderem China, Indien und Australien mit seinen Minen." },
-      { "name": "Lateinamerika", "icon": "globe", "anteil": 10, "text": "Vor allem Bergbau und Bau in Süd- und Mittelamerika." },
-      { "name": "Finanzierung", "icon": "bank", "anteil": 5, "text": "Kredite und Leasing für Kunden und Händler über Cat Financial." }
+      {
+        "name": "Nordamerika",
+        "icon": "pin",
+        "anteil": 51,
+        "text": "Maschinen und Motoren für Kunden in den USA und Kanada, der mit Abstand größte Markt."
+      },
+      {
+        "name": "Europa, Afrika, Nahost",
+        "icon": "globe",
+        "anteil": 18,
+        "text": "Maschinen und Motoren für Europa, Afrika und den Nahen Osten."
+      },
+      {
+        "name": "Asien/Pazifik",
+        "icon": "globe",
+        "anteil": 16,
+        "text": "Unter anderem China, Indien und Australien mit seinen Minen."
+      },
+      {
+        "name": "Lateinamerika",
+        "icon": "globe",
+        "anteil": 10,
+        "text": "Vor allem Bergbau und Bau in Süd- und Mittelamerika."
+      },
+      {
+        "name": "Finanzierung",
+        "icon": "bank",
+        "anteil": 5,
+        "text": "Kredite und Leasing für Kunden und Händler über Cat Financial."
+      }
     ]
   },
   "schaetzfrage": {
@@ -36,24 +89,80 @@
     "text": "Der Auftragsbestand stieg von 30,0 auf 51,2 Mrd. $, also um rund 71 %."
   },
   "staerken": [
-    { "icon": "store", "titel": "Weltweites Händlernetz", "kurz": "Service und Teile vor Ort.", "text": "Caterpillar vertreibt und wartet seine Maschinen über selbstständige Händler auf allen Kontinenten. Kunden bekommen Ersatzteile und Service in ihrer Nähe." },
-    { "icon": "bolt", "titel": "Strom für Rechenzentren", "kurz": "Energie-Sparte wuchs um 12 %.", "text": "Die Sparte für Motoren und Turbinen steigerte den Umsatz 2025 um 12 % auf 32,2 Mrd. $. Gefragt waren unter anderem Stromaggregate für Rechenzentren." },
-    { "icon": "box", "titel": "Rekord beim Auftragsbestand", "kurz": "51,2 Mrd. $ zum Jahresende 2025.", "text": "Ende 2025 standen feste Aufträge über rund 51,2 Mrd. $ in den Büchern. Ein Jahr zuvor waren es 30,0 Mrd. $." }
+    {
+      "icon": "store",
+      "titel": "Weltweites Händlernetz",
+      "kurz": "Service und Teile vor Ort.",
+      "text": "Caterpillar vertreibt und wartet seine Maschinen über selbstständige Händler auf allen Kontinenten. Kunden bekommen Ersatzteile und Service in ihrer Nähe."
+    },
+    {
+      "icon": "bolt",
+      "titel": "Strom für Rechenzentren",
+      "kurz": "Energie-Sparte wuchs um 12 %.",
+      "text": "Die Sparte für Motoren und Turbinen wuchs 2025 um 12 % auf 32,2 Mrd. $ und im dritten Quartal 2026 um 18 % auf 8,78 Mrd. $. Gefragt sind unter anderem Stromaggregate für Rechenzentren."
+    },
+    {
+      "icon": "box",
+      "titel": "Rekord beim Auftragsbestand",
+      "kurz": "Rund 78 Mrd. $ im dritten Quartal 2026.",
+      "text": "Ende 2025 standen feste Aufträge über rund 51,2 Mrd. $ in den Büchern, ein Jahr zuvor 30,0 Mrd. $. Im dritten Quartal 2026 erreichte der Auftragsbestand rund 78 Mrd. $."
+    }
   ],
   "risiken": [
-    { "icon": "chart", "titel": "Abhängig von der Konjunktur", "kurz": "Bau und Bergbau schwanken stark.", "text": "Wird weniger gebaut oder fallen die Rohstoffpreise, verschieben Kunden teure Anschaffungen. Umsatz und Gewinn können dann deutlich sinken." },
-    { "icon": "scale", "titel": "Zölle", "kurz": "Höhere Kosten in der Fertigung.", "text": "Höhere Zölle verteuerten 2025 die Herstellung. Der Gewinn der Baumaschinen-Sparte sank um 24 %, der der Bergbau-Sparte um 22 %." },
-    { "icon": "users", "titel": "Harter Wettbewerb", "kurz": "Rivalen aus Japan und China.", "text": "Hersteller wie Komatsu aus Japan und Anbieter aus China konkurrieren weltweit über Preis und Technik, vor allem bei Baumaschinen." }
+    {
+      "icon": "chart",
+      "titel": "Abhängig von der Konjunktur",
+      "kurz": "Bau und Bergbau schwanken stark.",
+      "text": "Wird weniger gebaut oder fallen die Rohstoffpreise, verschieben Kunden teure Anschaffungen. Umsatz und Gewinn können dann deutlich sinken."
+    },
+    {
+      "icon": "scale",
+      "titel": "Zölle",
+      "kurz": "Höhere Kosten in der Fertigung.",
+      "text": "Höhere Zölle verteuerten 2025 die Herstellung; der Gewinn der Baumaschinen-Sparte sank um 24 %. Auch im dritten Quartal 2026 nannte Caterpillar höhere Materialkosten, auch durch Zölle."
+    },
+    {
+      "icon": "users",
+      "titel": "Harter Wettbewerb",
+      "kurz": "Rivalen aus Japan und China.",
+      "text": "Hersteller wie Komatsu aus Japan und Anbieter aus China konkurrieren weltweit über Preis und Technik, vor allem bei Baumaschinen."
+    }
   ],
   "quiz": {
     "frage": "Welche Sparte brachte Caterpillar 2025 den meisten Umsatz?",
-    "optionen": ["Baumaschinen", "Energie und Antriebe", "Bergbau und Rohstoffe"],
+    "optionen": [
+      "Baumaschinen",
+      "Energie und Antriebe",
+      "Bergbau und Rohstoffe"
+    ],
     "richtig": 1,
     "text": "Energie und Antriebe lag mit 32,2 Mrd. $ vor den Baumaschinen mit 25,1 Mrd. $."
   },
   "belege": [
-    { "titel": "Caterpillar: Jahresbericht 2025 (Form 10-K, Sparten, Regionen, Auftragsbestand)", "url": "https://fortune.com/company-assets/1662/quartr/annual-report-10-k-eb5ef-2026-02-13-03-49-19.pdf", "abgerufen": "2026-12-06" },
-    { "titel": "Caterpillar: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung)", "url": "https://investors.caterpillar.com/news/news-details/2026/Caterpillar-Reports-Fourth-Quarter-and-Full-Year-2025-Results/default.aspx", "abgerufen": "2026-12-06" },
-    { "titel": "Yahoo Finance: Caterpillar Says Higher Tariffs Impacted Profit Margins", "url": "https://finance.yahoo.com/news/caterpillar-says-higher-tariffs-impacted-131933676.html", "abgerufen": "2026-12-06" }
+    {
+      "titel": "Caterpillar: Jahresbericht 2025 (Form 10-K, Sparten, Regionen, Auftragsbestand)",
+      "url": "https://fortune.com/company-assets/1662/quartr/annual-report-10-k-eb5ef-2026-02-13-03-49-19.pdf",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "Caterpillar: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung)",
+      "url": "https://investors.caterpillar.com/news/news-details/2026/Caterpillar-Reports-Fourth-Quarter-and-Full-Year-2025-Results/default.aspx",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "Yahoo Finance: Caterpillar Says Higher Tariffs Impacted Profit Margins",
+      "url": "https://finance.yahoo.com/news/caterpillar-says-higher-tariffs-impacted-131933676.html",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "Caterpillar: Ergebnisse drittes Quartal 2026 (Pressemitteilung, Form 8-K, 29.10.2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/18230/000001823026000052/ex991toformcat3q2026earnin.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Manufacturing Dive: Caterpillar posts highest sales quarter ever (Auftragsbestand Q3 2026)",
+      "url": "https://www.manufacturingdive.com/news/caterpillar-posts-highest-sales-quarter-ever-data-centers-q3-2026/873176/",
+      "abgerufen": "2026-12-09"
+    }
   ]
 }

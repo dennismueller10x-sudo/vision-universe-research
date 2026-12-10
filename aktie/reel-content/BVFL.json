@@ -1,39 +1,116 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "BVFL",
-  "stand": "2026-12-06",
+  "stand": "2026-12-09",
   "hook": "Eine Regionalbank, deren Bilanz zu einem *Fünftel* aus Eigenkapital besteht.",
   "satz": "BV Financial ist die Muttergesellschaft der BayVanguard Bank, einer kleinen Regionalbank aus Baltimore (Maryland), die Einlagen sammelt und Kredite vergibt.",
   "karte": "Regionalbank aus Maryland",
   "bausteine": [
-    { "icon": "wallet", "name": "Einlagen" },
-    { "icon": "home", "name": "Kredite" },
-    { "icon": "pin", "name": "Filialen" }
+    {
+      "icon": "wallet",
+      "name": "Einlagen"
+    },
+    {
+      "icon": "home",
+      "name": "Kredite"
+    },
+    {
+      "icon": "pin",
+      "name": "Filialen"
+    }
   ],
   "schaetzfrage": {
-    "frage": "Wie viel Prozent der Bilanzsumme von BV Financial waren Ende 2025 Eigenkapital?",
-    "antwort": 20,
+    "frage": "Wie viel Prozent der Bilanzsumme von BV Financial waren Ende September 2026 Eigenkapital?",
+    "antwort": 21,
     "einheit": "%",
-    "text": "183,8 Mio. $ Eigenkapital bei 912,2 Mio. $ Bilanzsumme: rund 20 %. Der Rest sind vor allem Kundeneinlagen."
+    "text": "184,2 Mio. $ Eigenkapital bei 877,9 Mio. $ Bilanzsumme zum 30.09.2026: rund 21 %. Der Rest sind vor allem Kundeneinlagen."
   },
   "staerken": [
-    { "icon": "pct", "titel": "Hohe Zinsmarge", "kurz": "4,35 % Nettozinsmarge 2025.", "text": "Die Nettozinsmarge stieg 2025 von 4,27 % auf 4,35 %. Der Zinsüberschuss wuchs auf 36,9 Mio. $." },
-    { "icon": "shield", "titel": "Viel Eigenkapital", "kurz": "183,8 Mio. $ Polster.", "text": "Das Eigenkapital entspricht rund einem Fünftel der Bilanzsumme. Das ist ein großer Puffer für mögliche Kreditausfälle." },
-    { "icon": "down", "titel": "Wenige Problemkredite", "kurz": "Notleidend nur 2,3 Mio. $.", "text": "Die notleidenden Vermögenswerte sanken bis Ende 2025 von 4,2 Mio. $ auf 2,3 Mio. $, bei 748,5 Mio. $ Nettokrediten." }
+    {
+      "icon": "pct",
+      "titel": "Hohe Zinsmarge",
+      "kurz": "4,47 % in den ersten neun Monaten 2026.",
+      "text": "Die Nettozinsmarge lag in den ersten neun Monaten 2026 bei 4,47 %, nach 4,29 % im Vorjahreszeitraum. Im Gesamtjahr 2025 waren es 4,35 %."
+    },
+    {
+      "icon": "shield",
+      "titel": "Viel Eigenkapital",
+      "kurz": "184,2 Mio. $ Polster.",
+      "text": "Das Eigenkapital entsprach Ende September 2026 rund einem Fünftel der Bilanzsumme. Das ist ein großer Puffer für mögliche Kreditausfälle."
+    },
+    {
+      "icon": "loop",
+      "titel": "Rückkauf eigener Aktien",
+      "kurz": "Neues Programm über 10 %.",
+      "text": "Im Mai 2026 erhielt die Firma die Zustimmung der Notenbank für ein weiteres Rückkaufprogramm über bis zu 10 % der Aktien. Im dritten Quartal 2026 kaufte sie 163.540 Aktien zurück."
+    }
   ],
   "risiken": [
-    { "icon": "pin", "titel": "Klein und regional", "kurz": "12 Standorte, ein Markt.", "text": "Mit 12 Geschäftsstellen und rund 100 Vollzeitkräften hängt die Bank stark von der Wirtschaft in ihrer Region ab." },
-    { "icon": "pct", "titel": "Zinsabhängigkeit", "kurz": "Fast alles kommt aus Zinsen.", "text": "2025 standen 36,9 Mio. $ Zinsüberschuss nur 2,7 Mio. $ sonstige Erträge gegenüber. Ändern sich die Zinsen, ändert sich der Ertrag." },
-    { "icon": "users", "titel": "Führungswechsel", "kurz": "Neue Spitze angekündigt.", "text": "Mit den Jahreszahlen im Januar 2026 kündigte BV Financial einen Wechsel in der Geschäftsleitung an." }
+    {
+      "icon": "pin",
+      "titel": "Klein und regional",
+      "kurz": "12 Standorte, ein Markt.",
+      "text": "Mit 12 Geschäftsstellen und rund 100 Vollzeitkräften (Stand Jahresbericht 2025) hängt die Bank stark von der Wirtschaft in ihrer Region ab."
+    },
+    {
+      "icon": "pct",
+      "titel": "Zinsabhängigkeit",
+      "kurz": "Fast alles kommt aus Zinsen.",
+      "text": "2025 standen 36,9 Mio. $ Zinsüberschuss nur 2,7 Mio. $ sonstige Erträge gegenüber. Ändern sich die Zinsen, ändert sich der Ertrag."
+    },
+    {
+      "icon": "down",
+      "titel": "Mehr Problemkredite",
+      "kurz": "3,2 statt 2,3 Mio. $.",
+      "text": "Die notleidenden Vermögenswerte stiegen bis 30.09.2026 auf 3,2 Mio. $, nach 2,3 Mio. $ Ende 2025. Die Nettokredite sanken im selben Zeitraum um 3,0 % auf 726,3 Mio. $."
+    }
   ],
   "quiz": {
     "frage": "Wie viel Gewinn erzielte BV Financial im Jahr 2025?",
-    "optionen": ["1,4 Mio. $", "13,5 Mio. $", "135 Mio. $"],
+    "optionen": [
+      "1,4 Mio. $",
+      "13,5 Mio. $",
+      "135 Mio. $"
+    ],
     "richtig": 1,
     "text": "Der Nettogewinn stieg 2025 auf 13,5 Mio. $ oder 1,43 $ je Aktie, nach 11,7 Mio. $ im Vorjahr."
   },
   "belege": [
-    { "titel": "BV Financial, Inc. Announces Financial Results (Jahreszahlen 2025, Januar 2026)", "url": "https://www.stocktitan.net/news/BVFL/bv-financial-inc-announces-financial-rv2m47lr4ah7.html", "abgerufen": "2026-12-06" },
-    { "titel": "ACCESS Newswire: BV Financial, Inc. Announces Financial Results", "url": "https://www.accessnewswire.com/newsroom/en/banking-and-financial-services/bv-financial-inc.-announces-financial-results-1130203", "abgerufen": "2026-12-06" }
-  ]
+    {
+      "titel": "BV Financial: Ergebnisse drittes Quartal 2026 (Form 8-K, Anlage 99.1, SEC)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1302387/000119312526429564/bvfl-ex99_1.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "BV Financial: Quartalsbericht zum 30.09.2026 (Form 10-Q, SEC)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1302387/000119312526459848/bvfl-20260930.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "BV Financial: neues Rückkaufprogramm (Form 8-K, 05.05.2026, SEC)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1302387/000119312526209167/bvfl-20260505.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "BV Financial: Prindle Vorsitzender des Verwaltungsrats (Form 8-K, 01.06.2026, SEC)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1302387/000119312526250363/bvfl-20260601.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "BV Financial: Rücktritt Co-Chef David M. Flair (Form 8-K, 22.01.2026, SEC)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1302387/000094337426000014/form8k_012226.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "BV Financial, Inc. Announces Financial Results (Jahreszahlen 2025, Januar 2026)",
+      "url": "https://www.stocktitan.net/news/BVFL/bv-financial-inc-announces-financial-rv2m47lr4ah7.html",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "ACCESS Newswire: BV Financial, Inc. Announces Financial Results",
+      "url": "https://www.accessnewswire.com/newsroom/en/banking-and-financial-services/bv-financial-inc.-announces-financial-results-1130203",
+      "abgerufen": "2026-12-06"
+    }
+  ],
+  "datenstand": "2026-09-30"
 }

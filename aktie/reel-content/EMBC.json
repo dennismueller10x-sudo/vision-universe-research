@@ -1,23 +1,58 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "EMBC",
-  "stand": "2026-12-06",
+  "stand": "2026-12-09",
+  "datenstand": "2026-06-30",
   "hook": "Fast drei Viertel des Umsatzes kommen von winzigen *Pen-Nadeln*.",
   "satz": "Ein Diabetes-Spezialist, abgespalten von Becton Dickinson, der Nadeln für Insulin-Pens, Spritzen und Sicherheitsprodukte für die Insulingabe herstellt.",
   "karte": "Insulin-Nadeln und Spritzen",
   "bausteine": [
-    { "icon": "health", "name": "Pen-Nadeln" },
-    { "icon": "drop", "name": "Spritzen" },
-    { "icon": "shield", "name": "Sicherheit" }
+    {
+      "icon": "health",
+      "name": "Pen-Nadeln"
+    },
+    {
+      "icon": "drop",
+      "name": "Spritzen"
+    },
+    {
+      "icon": "shield",
+      "name": "Sicherheit"
+    }
   ],
   "geldquellen": {
     "gj": 2025,
     "items": [
-      { "name": "Pen-Nadeln", "icon": "health", "anteil": 73, "text": "Nadeln zum Aufschrauben auf Insulin-Pens: 784,1 Mio. $ im Geschäftsjahr bis September 2025." },
-      { "name": "Spritzen", "icon": "drop", "anteil": 12, "text": "Insulinspritzen: 124,6 Mio. $." },
-      { "name": "Sicherheitsprodukte", "icon": "shield", "anteil": 13, "text": "Nadeln und Spritzen mit Schutz vor Stichverletzungen: 137,8 Mio. $." },
-      { "name": "Auftragsfertigung", "icon": "factory", "anteil": 2, "text": "Fertigung für andere Firmen: 19,9 Mio. $." },
-      { "name": "Sonstiges", "icon": "dots", "anteil": 1, "text": "Übrige Produkte: 14,0 Mio. $." }
+      {
+        "name": "Pen-Nadeln",
+        "icon": "health",
+        "anteil": 73,
+        "text": "Nadeln zum Aufschrauben auf Insulin-Pens: 784,1 Mio. $ im Geschäftsjahr bis September 2025."
+      },
+      {
+        "name": "Spritzen",
+        "icon": "drop",
+        "anteil": 12,
+        "text": "Insulinspritzen: 124,6 Mio. $."
+      },
+      {
+        "name": "Sicherheitsprodukte",
+        "icon": "shield",
+        "anteil": 13,
+        "text": "Nadeln und Spritzen mit Schutz vor Stichverletzungen: 137,8 Mio. $."
+      },
+      {
+        "name": "Auftragsfertigung",
+        "icon": "factory",
+        "anteil": 2,
+        "text": "Fertigung für andere Firmen: 19,9 Mio. $."
+      },
+      {
+        "name": "Sonstiges",
+        "icon": "dots",
+        "anteil": 1,
+        "text": "Übrige Produkte: 14,0 Mio. $."
+      }
     ]
   },
   "schaetzfrage": {
@@ -27,23 +62,85 @@
     "text": "579,1 von 1.080,4 Mio. $ kamen im Geschäftsjahr 2025 aus den USA, 501,3 Mio. $ aus dem Ausland."
   },
   "staerken": [
-    { "icon": "clock", "titel": "Lange Geschichte", "kurz": "Fast 100 Jahre Insulingabe.", "text": "Embecta beruft sich auf eine fast hundertjährige Erfahrung in der Insulingabe, die aus dem früheren Mutterkonzern Becton Dickinson stammt." },
-    { "icon": "globe", "titel": "Weltweit vertreten", "kurz": "46 % des Umsatzes im Ausland.", "text": "501,3 Mio. $ von 1.080,4 Mio. $ Umsatz kamen im Geschäftsjahr 2025 von außerhalb der USA." },
-    { "icon": "dollar", "titel": "Profitabel", "kurz": "95,4 Mio. $ Gewinn.", "text": "Im Geschäftsjahr 2025 verdiente Embecta 95,4 Mio. $ und baute die Schulden um rund 184,5 Mio. $ ab." }
+    {
+      "icon": "heart",
+      "titel": "Zukauf Owen Mumford",
+      "kurz": "Britischer Hersteller seit Mai 2026.",
+      "text": "Am 15.05.2026 übernahm Embecta Owen Mumford für 100 Mio. £ plus bis zu 50 Mio. £ je nach Erfolg. Im Geschäftsjahr bis 30.09.2026 brachte der Zukauf 41,4 Mio. $ Umsatz."
+    },
+    {
+      "icon": "globe",
+      "titel": "Weltweit vertreten",
+      "kurz": "46 % des Umsatzes im Ausland.",
+      "text": "501,3 Mio. $ von 1.080,4 Mio. $ Umsatz kamen im Geschäftsjahr 2025 von außerhalb der USA."
+    },
+    {
+      "icon": "dollar",
+      "titel": "Profitabel",
+      "kurz": "127,1 Mio. $ Gewinn 2026.",
+      "text": "Im Geschäftsjahr bis 30.09.2026 verdiente Embecta 127,1 Mio. $ nach 95,4 Mio. $ im Vorjahr und zahlte rund 165 Mio. $ Schulden zurück."
+    }
   ],
   "risiken": [
-    { "icon": "bank", "titel": "Hohe Schulden", "kurz": "1,417 Mrd. $ Kredite offen.", "text": "Ende September 2025 standen Schulden von 1,417 Mrd. $ aus, mehr als ein ganzer Jahresumsatz." },
-    { "icon": "down", "titel": "Pen-Nadeln rückläufig", "kurz": "Minus 7,1 % im Jahr 2025.", "text": "Der Umsatz mit Pen-Nadeln, dem mit Abstand größten Produkt, sank im Geschäftsjahr 2025 um 7,1 %, unter anderem wegen China und Preisdruck." },
-    { "icon": "dots", "titel": "Ein Produkt dominiert", "kurz": "73 % aus Pen-Nadeln.", "text": "Fast drei Viertel des Umsatzes hängen an einer Produktgruppe. Ändert sich die Insulingabe, trifft das Embecta stark." }
+    {
+      "icon": "bank",
+      "titel": "Hohe Schulden",
+      "kurz": "1,432 Mrd. $ Kredite offen.",
+      "text": "Ende September 2026 standen Schulden von 1,432 Mrd. $ aus, mehr als ein ganzer Jahresumsatz. Für den Kauf von Owen Mumford lieh sich Embecta 180 Mio. $."
+    },
+    {
+      "icon": "down",
+      "titel": "Pen-Nadeln rückläufig",
+      "kurz": "Minus 9,3 % im Geschäftsjahr 2026.",
+      "text": "Im Geschäftsjahr bis 30.09.2026 sank der Umsatz mit Pen-Nadeln um 9,3 % auf 711,0 Mio. $. Der Umsatz in den USA fiel um 14,5 %."
+    },
+    {
+      "icon": "dots",
+      "titel": "Ein Produkt dominiert",
+      "kurz": "73 % aus Pen-Nadeln.",
+      "text": "Fast drei Viertel des Umsatzes hängen an einer Produktgruppe. Ändert sich die Insulingabe, trifft das Embecta stark."
+    }
   ],
   "quiz": {
     "frage": "Von welchem Konzern wurde Embecta abgespalten?",
-    "optionen": ["Johnson & Johnson", "Becton Dickinson", "Medtronic"],
+    "optionen": [
+      "Johnson & Johnson",
+      "Becton Dickinson",
+      "Medtronic"
+    ],
     "richtig": 1,
     "text": "Embecta entstand durch die Abspaltung des Diabetes-Geschäfts von Becton, Dickinson and Company (BD)."
   },
   "belege": [
-    { "titel": "Embecta: Ergebnisse viertes Quartal und Geschäftsjahr 2025 (Form 8-K, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1872789/000187278925000033/q42025ex-991.htm", "abgerufen": "2026-12-06" },
-    { "titel": "Embecta Corp. Reports Fiscal 2025 Fourth Quarter and Full Year Financial Results (Finviz)", "url": "https://finviz.com/news/238217/embecta-corp-reports-fiscal-2025-fourth-quarter-and-full-year-financial-results-provides-initial-fiscal-year-2026-financial-guidance", "abgerufen": "2026-12-06" }
+    {
+      "titel": "Embecta: Ergebnisse viertes Quartal und Geschäftsjahr 2025 (Form 8-K, SEC)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1872789/000187278925000033/q42025ex-991.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Embecta Corp. Reports Fiscal 2025 Fourth Quarter and Full Year Financial Results (Finviz)",
+      "url": "https://finviz.com/news/238217/embecta-corp-reports-fiscal-2025-fourth-quarter-and-full-year-financial-results-provides-initial-fiscal-year-2026-financial-guidance",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Embecta: Jahresbericht Form 10-K für das Geschäftsjahr bis 30.09.2025",
+      "url": "https://www.sec.gov/Archives/edgar/data/1872789/000187278925000036/embc-20250930.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Embecta: Quartalsbericht Form 10-Q zum 30.06.2026",
+      "url": "https://www.sec.gov/Archives/edgar/data/1872789/000187278926000033/embc-20260630.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Embecta: Ergebnisse Geschäftsjahr 2026 (Form 8-K, Anlage 99.1, 24.11.2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1872789/000187278926000037/q42026ex-991.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Embecta: Form 8-K zum Abschluss der Übernahme von Owen Mumford (15.05.2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1872789/000094787126000546/ss6329586_8k.htm",
+      "abgerufen": "2026-12-09"
+    }
   ]
 }

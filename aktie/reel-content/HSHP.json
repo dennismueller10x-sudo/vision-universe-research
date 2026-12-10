@@ -1,14 +1,23 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "HSHP",
-  "stand": "2026-12-06",
+  "stand": "2026-12-09",
   "hook": "Zwölf baugleiche Riesenfrachter, die auch mit *Flüssiggas* fahren.",
   "satz": "Himalaya Shipping besitzt zwölf neue Massengutfrachter mit je rund 210.000 Tonnen Tragfähigkeit und vermietet sie für Erz- und Bauxit-Transporte.",
   "karte": "Reederei für Erz-Riesenfrachter",
   "bausteine": [
-    { "icon": "globe", "name": "Frachter" },
-    { "icon": "cal", "name": "Charter" },
-    { "icon": "leaf", "name": "LNG-Antrieb" }
+    {
+      "icon": "globe",
+      "name": "Frachter"
+    },
+    {
+      "icon": "cal",
+      "name": "Charter"
+    },
+    {
+      "icon": "leaf",
+      "name": "LNG-Antrieb"
+    }
   ],
   "schaetzfrage": {
     "frage": "Um wie viel Prozent weniger CO2 stößt ein Himalaya-Schiff pro Tag aus als ein älterer Capesize-Frachter?",
@@ -17,23 +26,76 @@
     "text": "Mit Flüssiggas sind es laut Himalaya 78 Tonnen CO2 pro Tag statt 138 Tonnen bei einem Capesize-Schiff von 2014/15."
   },
   "staerken": [
-    { "icon": "clock", "titel": "Sehr junge Flotte", "kurz": "Im Schnitt 2,2 Jahre alt.", "text": "Ende 2025 waren die Schiffe im Mittel 2,2 Jahre alt. Die Capesize-Flotte weltweit kommt auf durchschnittlich 11,5 Jahre." },
-    { "icon": "loop", "titel": "Einfaches Geschäftsmodell", "kurz": "Zwölf gleiche Schiffe.", "text": "Alle Schiffe haben dieselbe Bauart. Das vereinfacht Wartung, Ersatzteile und Vermarktung an Charterkunden." },
-    { "icon": "dollar", "titel": "Über dem Marktdurchschnitt", "kurz": "31.233 $ pro Tag und Schiff 2025.", "text": "Die Schiffe verdienten 2025 im Schnitt 31.233 $ pro Tag (brutto). Der Capesize-Index lag im Jahresmittel bei 21.297 $." }
+    {
+      "icon": "clock",
+      "titel": "Sehr junge Flotte",
+      "kurz": "Im Schnitt 2,2 Jahre alt.",
+      "text": "Ende 2025 waren die Schiffe im Mittel 2,2 Jahre alt. Die Capesize-Flotte weltweit kommt auf durchschnittlich 11,5 Jahre."
+    },
+    {
+      "icon": "loop",
+      "titel": "Einfaches Geschäftsmodell",
+      "kurz": "Zwölf gleiche Schiffe.",
+      "text": "Alle Schiffe haben dieselbe Bauart. Das vereinfacht Wartung, Ersatzteile und Vermarktung an Charterkunden."
+    },
+    {
+      "icon": "dollar",
+      "titel": "Über dem Marktdurchschnitt",
+      "kurz": "58.400 $ pro Tag im 3. Quartal 2026.",
+      "text": "Im dritten Quartal 2026 verdienten die Schiffe im Schnitt rund 58.400 $ pro Tag (brutto). Der Capesize-Index lag bei 41.369 $. Der Gewinn betrug 33,3 Mio. $."
+    }
   ],
   "risiken": [
-    { "icon": "chart", "titel": "Schwankende Frachtraten", "kurz": "Charter hängen an einem Index.", "text": "Elf der zwölf Schiffe fahren mit Charterraten, die an einen Marktindex gekoppelt sind. Fallen die Raten, sinkt der Umsatz direkt." },
-    { "icon": "globe", "titel": "Abhängig von China", "kurz": "Brasilien und Australien nach China.", "text": "Die wichtigsten Routen führen Erz nach China. Eine schwächere Stahlnachfrage dort würde weniger Fracht bedeuten." },
-    { "icon": "bank", "titel": "Hohe Finanzierungskosten", "kurz": "49,5 Mio. $ Zinszahlungen 2025.", "text": "Die Schiffe sind über Sale-and-Leaseback finanziert. 2025 flossen 49,5 Mio. $ in Zinsen, bei 131,9 Mio. $ Umsatz." }
+    {
+      "icon": "chart",
+      "titel": "Schwankende Frachtraten",
+      "kurz": "Die meisten Charter hängen am Index.",
+      "text": "Die meisten Schiffe fahren zu Raten, die an einen Marktindex gekoppelt sind; einige wurden 2026 zeitweise auf feste Raten umgestellt. Fallen die Raten, sinkt der Umsatz."
+    },
+    {
+      "icon": "globe",
+      "titel": "Abhängig von China",
+      "kurz": "Brasilien und Australien nach China.",
+      "text": "Die wichtigsten Routen führen Erz nach China. Eine schwächere Stahlnachfrage dort würde weniger Fracht bedeuten."
+    },
+    {
+      "icon": "bank",
+      "titel": "Hohe Finanzierungskosten",
+      "kurz": "49,5 Mio. $ Zinszahlungen 2025.",
+      "text": "Die Schiffe sind über Sale-and-Leaseback finanziert. 2025 flossen 49,5 Mio. $ in Zinsen, bei 131,9 Mio. $ Umsatz."
+    }
   ],
   "quiz": {
     "frage": "Wie viele Charterkunden brachten 2025 den gesamten Umsatz?",
-    "optionen": ["Vier", "Vierzig", "Über 100"],
+    "optionen": [
+      "Vier",
+      "Vierzig",
+      "Über 100"
+    ],
     "richtig": 0,
     "text": "Vier Charterer standen 2025 für den gesamten Umsatz. Die Miete wird 15 Tage im Voraus gezahlt."
   },
   "belege": [
-    { "titel": "Himalaya Shipping: Jahresbericht 2025 (Form 20-F, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1959455/000195945526000024/hshp-20251231.htm", "abgerufen": "2026-12-06" },
-    { "titel": "Himalaya Shipping: Vorläufige Ergebnisse 2025 (Mitteilung, Euronext)", "url": "https://live.euronext.com/en/products/equities/company-news/2026-02-10-himalaya-shipping-ltd-hshp-announces-its-preliminary", "abgerufen": "2026-12-06" }
-  ]
+    {
+      "titel": "Himalaya Shipping: Vorläufige Ergebnisse drittes Quartal 2026 (Mitteilung, 10.11.2026)",
+      "url": "https://www.inderes.dk/releases/himalaya-shipping-ltd-hshp-announces-its-preliminary-results-for-the-three-and-nine-months-ended-september-30-2026",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Himalaya Shipping: Zwischenbericht drittes Quartal 2026 (Form 6-K, SEC)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1959455/000195945526000134/",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Himalaya Shipping: Jahresbericht 2025 (Form 20-F, SEC)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1959455/000195945526000024/hshp-20251231.htm",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "Himalaya Shipping: Vorläufige Ergebnisse 2025 (Mitteilung, Euronext)",
+      "url": "https://live.euronext.com/en/products/equities/company-news/2026-02-10-himalaya-shipping-ltd-hshp-announces-its-preliminary",
+      "abgerufen": "2026-12-06"
+    }
+  ],
+  "datenstand": "2026-09-30"
 }

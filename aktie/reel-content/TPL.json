@@ -1,71 +1,31 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "TPL",
-  "stand": "2026-12-06",
+  "stand": "2026-12-09",
+  "datenstand": "2026-09-30",
   "hook": "Diese Firma verdient an Öl, ohne selbst zu *bohren*.",
-  "satz": "Texas Pacific Land besitzt rund 882.000 Acres Land in West-Texas und kassiert Förderabgaben, Wassergebühren und Wegerechte von Ölfirmen.",
+  "satz": "Texas Pacific Land besitzt rund 896.000 Acres Land in West-Texas und kassiert Förderabgaben, Wassergebühren und Wegerechte von Ölfirmen.",
   "karte": "Landbesitzer im Ölgebiet Permian",
   "bausteine": [
-    {
-      "icon": "pin",
-      "name": "Land"
-    },
-    {
-      "icon": "drop",
-      "name": "Wasser"
-    },
-    {
-      "icon": "coin",
-      "name": "Förderabgaben"
-    }
+    { "icon": "pin", "name": "Land" },
+    { "icon": "drop", "name": "Wasser" },
+    { "icon": "coin", "name": "Förderabgaben" }
   ],
   "segmente": {
     "gj": 2025,
     "einheit": "Mio. $",
     "items": [
-      {
-        "name": "Land und Rohstoffe",
-        "icon": "pin",
-        "umsatz": 490.7,
-        "gewinn": 394.4,
-        "text": "Förderabgaben auf Öl und Gas, Wegerechte und Pachten. 490,7 Mio. $ Umsatz, 394,4 Mio. $ operativer Gewinn."
-      },
-      {
-        "name": "Wasser",
-        "icon": "drop",
-        "umsatz": 307.5,
-        "gewinn": 197.8,
-        "text": "Wasser für Bohrungen und Gebühren für Lagerstättenwasser. 307,5 Mio. $ Umsatz, 197,8 Mio. $ operativer Gewinn."
-      }
+      { "name": "Land und Rohstoffe", "icon": "pin", "umsatz": 490.7, "gewinn": 394.4, "text": "Förderabgaben auf Öl und Gas, Wegerechte und Pachten. 490,7 Mio. $ Umsatz, 394,4 Mio. $ operativer Gewinn." },
+      { "name": "Wasser", "icon": "drop", "umsatz": 307.5, "gewinn": 197.8, "text": "Wasser für Bohrungen und Gebühren für Lagerstättenwasser. 307,5 Mio. $ Umsatz, 197,8 Mio. $ operativer Gewinn." }
     ]
   },
   "geldquellen": {
     "gj": 2025,
     "items": [
-      {
-        "name": "Öl- und Gas-Abgaben",
-        "icon": "coin",
-        "anteil": 52,
-        "text": "Ölfirmen fördern auf dem Land und zahlen einen Anteil an jedem Barrel. 411,7 Mio. $."
-      },
-      {
-        "name": "Wasserlieferung",
-        "icon": "drop",
-        "anteil": 21,
-        "text": "Wasser, das Ölfirmen für ihre Bohrungen brauchen. 169,7 Mio. $."
-      },
-      {
-        "name": "Lagerstättenwasser",
-        "icon": "loop",
-        "anteil": 16,
-        "text": "Gebühren für Wasser, das bei der Förderung mit hochkommt und entsorgt wird. 124,2 Mio. $."
-      },
-      {
-        "name": "Wegerechte und Pacht",
-        "icon": "key",
-        "anteil": 11,
-        "text": "Zahlungen für Leitungen, Straßen und Anlagen auf dem Land. 91,8 Mio. $."
-      }
+      { "name": "Öl- und Gas-Abgaben", "icon": "coin", "anteil": 52, "text": "Ölfirmen fördern auf dem Land und zahlen einen Anteil an jedem Barrel. 411,7 Mio. $." },
+      { "name": "Wasserlieferung", "icon": "drop", "anteil": 21, "text": "Wasser, das Ölfirmen für ihre Bohrungen brauchen. 169,7 Mio. $." },
+      { "name": "Lagerstättenwasser", "icon": "loop", "anteil": 16, "text": "Gebühren für Wasser, das bei der Förderung mit hochkommt und entsorgt wird. 124,2 Mio. $." },
+      { "name": "Wegerechte und Pacht", "icon": "key", "anteil": 11, "text": "Zahlungen für Leitungen, Straßen und Anlagen auf dem Land. 91,8 Mio. $." }
     ]
   },
   "schaetzfrage": {
@@ -75,70 +35,28 @@
     "text": "2025 blieben von 798,2 Mio. $ Umsatz 592,2 Mio. $ operativer Gewinn, also rund 74 $ je 100 $."
   },
   "staerken": [
-    {
-      "icon": "coin",
-      "titel": "Abgaben ohne Bohrkosten",
-      "kurz": "Andere investieren, TPL kassiert mit.",
-      "text": "Die Ölfirmen tragen die Kosten für Bohrungen und Anlagen. Texas Pacific Land erhält seinen Anteil an der Förderung, ohne selbst zu investieren."
-    },
-    {
-      "icon": "pct",
-      "titel": "Sehr hohe Marge",
-      "kurz": "Rund 74 $ je 100 $ Umsatz.",
-      "text": "Wer Land und Rechte verpachtet, hat wenig laufende Kosten. 2025 blieben 592,2 Mio. $ operativer Gewinn bei 798,2 Mio. $ Umsatz."
-    },
-    {
-      "icon": "drop",
-      "titel": "Zweites Standbein Wasser",
-      "kurz": "Wasser bringt 307,5 Mio. $.",
-      "text": "Bohrungen brauchen viel Wasser und erzeugen Abwasser. Dieses Geschäft brachte 2025 mehr als ein Drittel des Umsatzes."
-    }
+    { "icon": "coin", "titel": "Abgaben ohne Bohrkosten", "kurz": "Andere investieren, TPL kassiert mit.", "text": "Die Ölfirmen tragen die Kosten für Bohrungen. Im dritten Quartal 2026 stiegen die Öl- und Gas-Abgaben auf 167,3 Mio. $ nach 108,7 Mio. $ ein Jahr zuvor." },
+    { "icon": "pct", "titel": "Sehr hohe Marge", "kurz": "Rund 74 $ je 100 $ Umsatz.", "text": "Wer Land und Rechte verpachtet, hat wenig laufende Kosten. 2025 blieben 592,2 Mio. $ operativer Gewinn bei 798,2 Mio. $ Umsatz. Der Kreditrahmen war Ende September 2026 nicht genutzt." },
+    { "icon": "drop", "titel": "Zweites Standbein Wasser", "kurz": "Wasser bringt 307,5 Mio. $.", "text": "Bohrungen brauchen viel Wasser und erzeugen Abwasser. Dieses Geschäft brachte 2025 mehr als ein Drittel des Umsatzes." }
   ],
   "risiken": [
-    {
-      "icon": "down",
-      "titel": "Abhängig vom Ölpreis",
-      "kurz": "Die Abgaben folgen dem Preis.",
-      "text": "Gut die Hälfte des Umsatzes sind Förderabgaben auf Öl und Gas. Fallen die Preise, sinken diese Einnahmen direkt mit."
-    },
-    {
-      "icon": "gear",
-      "titel": "Andere entscheiden übers Bohren",
-      "kurz": "TPL fördert nicht selbst.",
-      "text": "Wie viel gebohrt wird, bestimmen die Ölfirmen. Fahren sie ihre Aktivität zurück, fließen weniger Abgaben und weniger Wassergebühren."
-    },
-    {
-      "icon": "pin",
-      "titel": "Alles in einer Region",
-      "kurz": "Das Land liegt in West-Texas.",
-      "text": "Das Geschäft hängt am Permian-Becken. Neue Regeln, Engpässe bei Leitungen oder nachlassende Förderung dort treffen das ganze Unternehmen."
-    }
+    { "icon": "down", "titel": "Abhängig von den Ölfirmen", "kurz": "Abgaben folgen Preis und Bohrtempo.", "text": "Fallen die Preise oder bohren die Ölfirmen weniger, sinken Abgaben und Wassergeschäft. Im dritten Quartal 2026 fiel der Wasserverkauf auf 28,4 Mio. $ nach 44,6 Mio. $." },
+    { "icon": "scale", "titel": "Große Übernahme offen", "kurz": "EagleRock für rund 3 Mrd. $ in Aktien.", "text": "Im November 2026 vereinbarte TPL, EagleRock Land mit rund 288.000 Acres im Tausch gegen neue Aktien zu übernehmen. Der Abschluss braucht noch Zustimmungen und ist für 2027 geplant." },
+    { "icon": "pin", "titel": "Alles in einer Region", "kurz": "Das Land liegt im Permian-Becken.", "text": "Das Geschäft hängt am Permian-Becken. Neue Regeln, Engpässe bei Leitungen oder nachlassende Förderung dort treffen das ganze Unternehmen." }
   ],
   "quiz": {
     "frage": "Was bringt Texas Pacific Land den meisten Umsatz?",
-    "optionen": [
-      "Landverkäufe",
-      "Wasserlieferung",
-      "Öl- und Gas-Abgaben"
-    ],
+    "optionen": ["Landverkäufe", "Wasserlieferung", "Öl- und Gas-Abgaben"],
     "richtig": 2,
     "text": "Förderabgaben auf Öl und Gas brachten 2025 mit 411,7 Mio. $ gut die Hälfte des Umsatzes."
   },
   "belege": [
-    {
-      "titel": "Texas Pacific Land: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung, SEC)",
-      "url": "https://www.sec.gov/Archives/edgar/data/1811074/000181107426000016/exhibit991q42025earningsre.htm",
-      "abgerufen": "2026-12-06"
-    },
-    {
-      "titel": "Texas Pacific Land: Fourth Quarter and Full Year 2025 Results (Investor Relations)",
-      "url": "https://www.texaspacific.com/investors/news-events/press-releases/detail/179",
-      "abgerufen": "2026-12-06"
-    },
-    {
-      "titel": "Business Wire: Texas Pacific Land Corporation Announces Fourth Quarter and Full Year 2025 Results",
-      "url": "https://www.businesswire.com/news/home/20260218569843/en/texas-pacific-land-corporation-announces-fourth-quarter-and-full-year-2025-results/",
-      "abgerufen": "2026-12-06"
-    }
+    { "titel": "Texas Pacific Land: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1811074/000181107426000016/exhibit991q42025earningsre.htm", "abgerufen": "2026-12-06" },
+    { "titel": "Texas Pacific Land: Fourth Quarter and Full Year 2025 Results (Investor Relations)", "url": "https://www.texaspacific.com/investors/news-events/press-releases/detail/179", "abgerufen": "2026-12-06" },
+    { "titel": "Business Wire: Texas Pacific Land Corporation Announces Fourth Quarter and Full Year 2025 Results", "url": "https://www.businesswire.com/news/home/20260218569843/en/texas-pacific-land-corporation-announces-fourth-quarter-and-full-year-2025-results/", "abgerufen": "2026-12-06" },
+    { "titel": "Texas Pacific Land: Quartalsbericht Form 10-Q zum 30.09.2026 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1811074/000181107426000077/tpl-20260930.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Texas Pacific Land: Fusionsvertrag mit EagleRock Land (Form 8-K, 23.11.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1811074/000119312526472518/d166244d8k.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Texas Pacific Land und EagleRock: gemeinsame Pressemitteilung zur Übernahme (Anlage 99.1, 23.11.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1811074/000119312526472518/d166244dex991.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Texas Pacific Land: Sitzverlegung von Delaware nach Texas (Form 8-K12B, 10.11.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1811074/000110465926125225/tm2629232d1_8k12b.htm", "abgerufen": "2026-12-09" }
   ]
 }

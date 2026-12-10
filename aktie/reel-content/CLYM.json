@@ -1,39 +1,101 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "CLYM",
-  "stand": "2026-12-06",
-  "hook": "Eine Biotech-Firma mit 28 Vollzeit-Angestellten und *null* Umsatz.",
+  "stand": "2026-12-09",
+  "hook": "Eine Biotech-Firma ohne Umsatz, die zwei *zugekaufte* Antikörper erprobt.",
   "satz": "Ein Biotech-Unternehmen, das Antikörper gegen Autoimmunkrankheiten wie Nierenentzündungen und Lupus in klinischen Studien testet.",
   "karte": "Biotech gegen Autoimmunkrankheiten",
   "bausteine": [
-    { "icon": "flask", "name": "Antikörper" },
-    { "icon": "health", "name": "Studien" },
-    { "icon": "key", "name": "Lizenzen" }
+    {
+      "icon": "flask",
+      "name": "Antikörper"
+    },
+    {
+      "icon": "health",
+      "name": "Studien"
+    },
+    {
+      "icon": "key",
+      "name": "Lizenzen"
+    }
   ],
   "schaetzfrage": {
-    "frage": "Bei wie viel Prozent der Patienten einer frühen Studie verschwand der Eiweißverlust im Urin ganz?",
-    "antwort": 60,
+    "frage": "Bei wie viel Prozent der Patienten der ersten Phase-2-Gruppe verschwanden die Krankheits-Antikörper?",
+    "antwort": 38,
     "einheit": "%",
-    "text": "In der Phase-1b-Studie zur Nierenkrankheit pMN erreichten 3 von 5 Patienten (60 %) eine vollständige Remission."
+    "text": "In der Studie PrisMN zur Nierenkrankheit pMN erreichten in der 200-mg-Gruppe 5 von 13 Patienten (38 %) nach 12 Wochen eine immunologische Remission."
   },
   "staerken": [
-    { "icon": "flask", "titel": "Zwei Wirkstoffe", "kurz": "Budoprutug und CLYM116.", "text": "Budoprutug zielt auf das Merkmal CD19 von B-Zellen, CLYM116 blockiert das Signal APRIL. Beide setzen an verschiedenen Stellen der Immunabwehr an." },
-    { "icon": "health", "titel": "Mehrere Krankheiten", "kurz": "Ein Mittel, mehrere Studien.", "text": "Budoprutug wird bei den Krankheiten pMN, ITP und Lupus geprüft. Laut Firma gibt es in den USA über 500.000 Patienten mit den Zielkrankheiten." },
-    { "icon": "wallet", "titel": "Geld bis 2028", "kurz": "160,7 Mio. $ Reserve.", "text": "Ende 2025 hatte Climb Bio 160,7 Mio. $ an Geld und Wertpapieren. Das soll nach eigener Planung den Betrieb bis ins Jahr 2028 finanzieren." }
+    {
+      "icon": "flask",
+      "titel": "Zwei Wirkstoffe",
+      "kurz": "Budoprutug und CLYM116.",
+      "text": "Budoprutug zielt auf das Merkmal CD19 von B-Zellen, CLYM116 blockiert das Signal APRIL. Beide setzen an verschiedenen Stellen der Immunabwehr an."
+    },
+    {
+      "icon": "health",
+      "titel": "Mehrere Krankheiten",
+      "kurz": "Ein Mittel, mehrere Studien.",
+      "text": "Budoprutug wird bei den Krankheiten pMN, ITP und Lupus geprüft. Für pMN erhielt es im April 2026 von der US-Behörde FDA den beschleunigten Status Fast Track."
+    },
+    {
+      "icon": "wallet",
+      "titel": "Geld bis 2028",
+      "kurz": "227,6 Mio. $ Reserve.",
+      "text": "Am 30.09.2026 hatte Climb Bio 227,6 Mio. $ an Geld und Wertpapieren. Das soll nach eigener Planung den Betrieb bis in die zweite Hälfte 2028 finanzieren."
+    }
   ],
   "risiken": [
-    { "icon": "flask", "titel": "Frühe Studien", "kurz": "Zulassung ist ungewiss.", "text": "Kein Mittel ist zugelassen, beide stecken in frühen Studien. Scheitert eine Studie, kann ein großer Teil der Arbeit wertlos werden." },
-    { "icon": "dollar", "titel": "Kein Umsatz, hohe Kosten", "kurz": "59,9 Mio. $ Verlust 2025.", "text": "Die Firma verdient noch kein Geld und verlor 2025 rund 59,9 Mio. $. Für spätere Studien braucht sie voraussichtlich frisches Kapital." },
-    { "icon": "users", "titel": "Starke Konkurrenz", "kurz": "Große Konzerne forschen mit.", "text": "Auch Amgen, AbbVie und andere arbeiten an Mitteln gegen CD19. Amgen hat mit Uplizna bereits ein zugelassenes Medikament dieser Art." }
+    {
+      "icon": "flask",
+      "titel": "Frühe Studien",
+      "kurz": "Zulassung ist ungewiss.",
+      "text": "Kein Mittel ist zugelassen, beide stecken in frühen Studien. Scheitert eine Studie, kann ein großer Teil der Arbeit wertlos werden."
+    },
+    {
+      "icon": "dollar",
+      "titel": "Verluste und neue Aktien",
+      "kurz": "41,8 Mio. $ Verlust in neun Monaten.",
+      "text": "In den neun Monaten bis 30.09.2026 verlor die Firma 41,8 Mio. $. Im April 2026 holte sie netto 103,4 Mio. $ über neue Aktien, im Oktober weitere 10,1 Mio. $ über Verkäufe an der Börse."
+    },
+    {
+      "icon": "scale",
+      "titel": "Streit um Meilensteinzahlung",
+      "kurz": "Klage mit Alumis offen.",
+      "text": "Climb Bio lässt gerichtlich klären, dass für Budoprutug keine Meilensteinzahlung an die Firma Alumis fällig ist. Eine Entscheidung stand im 10-Q zum 30.09.2026 noch aus."
+    }
   ],
   "quiz": {
     "frage": "Woher stammen die Wirkstoffe von Climb Bio?",
-    "optionen": ["Eigene Labore", "Zugekauft und lizenziert", "Staatliche Forschung"],
+    "optionen": [
+      "Eigene Labore",
+      "Zugekauft und lizenziert",
+      "Staatliche Forschung"
+    ],
     "richtig": 1,
     "text": "Beide Wirkstoffe wurden über Kauf- und Lizenzverträge erworben, CLYM116 etwa von der chinesischen Firma Mabworks."
   },
   "belege": [
-    { "titel": "Climb Bio: Jahresbericht 2025 (Form 10-K)", "url": "https://www.sec.gov/Archives/edgar/data/1768446/000119312526092546/clym-20251231.htm", "abgerufen": "2026-12-06" },
-    { "titel": "Climb Bio: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung)", "url": "https://www.sec.gov/Archives/edgar/data/1768446/000119312526092520/clym-ex99_1.htm", "abgerufen": "2026-12-06" }
-  ]
+    {
+      "titel": "Climb Bio: Quartalsbericht bis 30.09.2026 (Form 10-Q)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1768446/000119312526448567/clym-20260930.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Climb Bio: Erste Phase-2-Daten PrisMN (Form 8-K, 24.10.2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1768446/000119312526430997/clym-20261024.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Climb Bio: Privatplatzierung April 2026 (Form 8-K)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1768446/000119312526183711/d153155d8k.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Climb Bio: Jahresbericht 2025 (Form 10-K)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1768446/000119312526092546/clym-20251231.htm",
+      "abgerufen": "2026-12-09"
+    }
+  ],
+  "datenstand": "2026-09-30"
 }

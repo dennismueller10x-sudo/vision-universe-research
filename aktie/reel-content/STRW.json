@@ -1,8 +1,9 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "STRW",
-  "stand": "2026-12-06",
-  "hook": "Der Vermieter von *143 Pflegeheimen*, der sie nicht selbst betreibt.",
+  "stand": "2026-12-09",
+  "datenstand": "2026-09-30",
+  "hook": "Der Vermieter von *Pflegeheimen*, der sie nicht selbst betreibt.",
   "satz": "Ein Immobilienfonds (REIT), der Pflegeheime und andere Gesundheitsimmobilien in zehn US-Bundesstaaten kauft und langfristig an Betreiber vermietet.",
   "karte": "Vermieter von Pflegeheimen",
   "bausteine": [
@@ -11,20 +12,20 @@
     { "icon": "coin", "name": "Anleihen" }
   ],
   "schaetzfrage": {
-    "frage": "Wie viel Prozent der 143 Häuser sind Pflegeheime für Fachpflege?",
-    "antwort": 92,
+    "frage": "Wie viel Prozent der Einrichtungen waren Ende September 2026 Pflegeheime für Fachpflege?",
+    "antwort": 90,
     "einheit": "%",
-    "text": "131 der 143 Häuser sind Pflegeheime (Skilled Nursing). Dazu kommen 10 Häuser für betreutes Wohnen und 2 Spezialkliniken."
+    "text": "131 von 145 Einrichtungen sind Pflegeheime (Skilled Nursing). Dazu kommen 10 für betreutes Wohnen, 2 Spezialkliniken, 1 Krankenhaus, 1 Ärztehaus."
   },
   "staerken": [
     { "icon": "lock", "titel": "Lange Mietverträge", "kurz": "Neue Verträge über 10 Jahre.", "text": "Die 2025 neu geschlossenen Mietverträge laufen 10 Jahre mit Verlängerungsoptionen. Die Miete steigt jährlich um 3 % oder mit der Inflation." },
     { "icon": "chart", "titel": "Starkes Wachstum", "kurz": "Mieteinnahmen plus 32,4 %.", "text": "Durch Zukäufe in Kentucky, Kansas, Missouri und Oklahoma stiegen die Mieteinnahmen 2025 auf 155,0 Mio. $." },
-    { "icon": "shield", "titel": "Volle Mietzahlung", "kurz": "100 % der Mieten erhalten.", "text": "Laut Firma kamen 2025 alle vertraglich vereinbarten Mieten herein." }
+    { "icon": "coin", "titel": "Verkauf mit Gewinn", "kurz": "13 Häuser für 90,0 Mio. $.", "text": "Im November 2026 verkaufte die Firma 13 Einrichtungen in Arkansas mit 1.568 Betten an einen Dritten, Gewinn rund 55,4 Mio. $." }
   ],
   "risiken": [
     { "icon": "health", "titel": "Abhängig von Betreibern", "kurz": "Mieter sind Pflegebetreiber.", "text": "Die Miete hängt am Erfolg der Heimbetreiber, deren Einnahmen stark von staatlichen Gesundheitsprogrammen abhängen." },
-    { "icon": "bank", "titel": "Hohe Zinskosten", "kurz": "48,6 Mio. $ Zinsen 2025.", "text": "Von 84,3 Mio. $ operativem Ergebnis gingen 2025 rund 48,6 Mio. $ für Zinsen ab. Ein Teil der Schulden sind Anleihen in Tel Aviv." },
-    { "icon": "globe", "titel": "Schulden in Schekel", "kurz": "Anleihen in fremder Währung.", "text": "2025 gab die Firma Anleihen über 312 Mio. Schekel aus. Schwankt der Wechselkurs, ändert sich die Last in Dollar." }
+    { "icon": "bank", "titel": "Hohe Zinskosten", "kurz": "12,9 Mio. $ Zinsen im 3. Quartal.", "text": "Von 23,4 Mio. $ operativem Ergebnis gingen im 3. Quartal 2026 rund 12,9 Mio. $ für Zinsen ab. Ein Teil der Schulden sind Anleihen in Tel Aviv." },
+    { "icon": "globe", "titel": "Schulden in Schekel", "kurz": "24,6 Mio. $ Währungsverlust im Quartal.", "text": "Der Wechselkurs belastete das 3. Quartal 2026 mit 24,6 Mio. $; die Aktionäre trugen 3,6 Mio. $ Verlust. Im September kamen Anleihen über rund 17 Mio. $ hinzu." }
   ],
   "quiz": {
     "frage": "Wer betreibt die Pflegeheime von Strawberry Fields?",
@@ -34,6 +35,9 @@
   },
   "belege": [
     { "titel": "Strawberry Fields REIT: Ergebnisse Gesamtjahr 2025 (Form 8-K, Anlage 99.1)", "url": "https://www.boardroomalpha.com/sec/strw-8-k-2026-02-19-0001493152-26-007477/ex99-1.htm", "abgerufen": "2026-12-06" },
-    { "titel": "Finviz: Strawberry Fields REIT Announces 2025 Year-End Operating Results", "url": "https://finviz.com/news/316524/strawberry-fields-reit-announces-2025-year-end-operating-results", "abgerufen": "2026-12-06" }
+    { "titel": "Finviz: Strawberry Fields REIT Announces 2025 Year-End Operating Results", "url": "https://finviz.com/news/316524/strawberry-fields-reit-announces-2025-year-end-operating-results", "abgerufen": "2026-12-06" },
+    { "titel": "Strawberry Fields REIT: Quartalsbericht 30.09.2026 (SEC Form 10-Q)", "url": "https://www.sec.gov/Archives/edgar/data/1782430/000149315226050265/form10-q.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Strawberry Fields REIT: Verkauf von 13 Einrichtungen in Arkansas (SEC Form 8-K, 17.11.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1782430/000149315226052684/form8-k.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Strawberry Fields REIT: Anleihen und Optionsscheine in Israel (SEC Form 8-K, 18.09.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1782430/000149315226043261/form8-k.htm", "abgerufen": "2026-12-09" }
   ]
 }

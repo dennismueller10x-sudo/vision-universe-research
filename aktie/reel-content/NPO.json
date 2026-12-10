@@ -1,33 +1,90 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "NPO",
-  "stand": "2026-12-06",
+  "stand": "2026-12-09",
+  "datenstand": "2026-09-30",
   "hook": "Der Dichtungshersteller, der fast ein Drittel mit *Chipfabriken* umsetzt.",
   "satz": "Ein US-Industriekonzern für Dichtungen, Spezialteile und Oberflächenbehandlung, vor allem für Chipfabriken, Lkw, Luftfahrt und Industrie.",
   "karte": "Industrie-Zulieferer für Chips",
   "bausteine": [
-    { "icon": "lock", "name": "Dichtungen" },
-    { "icon": "chip", "name": "Chip-Technik" },
-    { "icon": "gear", "name": "Industrie" }
+    {
+      "icon": "lock",
+      "name": "Dichtungen"
+    },
+    {
+      "icon": "chip",
+      "name": "Chip-Technik"
+    },
+    {
+      "icon": "gear",
+      "name": "Industrie"
+    }
   ],
   "segmente": {
     "gj": 2025,
     "einheit": "Mio. $",
     "items": [
-      { "name": "Dichtungstechnik", "icon": "lock", "umsatz": 732.4, "gewinn": 240.7, "text": "Dichtungen und Spezialteile für Lkw, Luftfahrt, Industrie. 732,4 Mio. $ Umsatz, 240,7 Mio. $ Sparten-EBITDA." },
-      { "name": "Oberflächentechnik", "icon": "chip", "umsatz": 411.6, "gewinn": 83.9, "text": "Beschichtung und Reinigung, vor allem für Chipanlagen. 411,6 Mio. $ Umsatz, 83,9 Mio. $ Sparten-EBITDA." }
+      {
+        "name": "Dichtungstechnik",
+        "icon": "lock",
+        "umsatz": 732.4,
+        "gewinn": 240.7,
+        "text": "Dichtungen und Spezialteile für Lkw, Luftfahrt, Industrie. 732,4 Mio. $ Umsatz, 240,7 Mio. $ Sparten-EBITDA."
+      },
+      {
+        "name": "Oberflächentechnik",
+        "icon": "chip",
+        "umsatz": 411.6,
+        "gewinn": 83.9,
+        "text": "Beschichtung und Reinigung, vor allem für Chipanlagen. 411,6 Mio. $ Umsatz, 83,9 Mio. $ Sparten-EBITDA."
+      }
     ]
   },
   "geldquellen": {
     "gj": 2025,
     "items": [
-      { "name": "Halbleiter", "icon": "chip", "anteil": 32, "text": "Teile und Dienste für Anlagen, die Computerchips herstellen." },
-      { "name": "Allgemeine Industrie", "icon": "factory", "anteil": 26, "text": "Dichtungen und Bauteile für Maschinen und Anlagen." },
-      { "name": "Nutzfahrzeuge", "icon": "truck", "anteil": 15, "text": "Teile für schwere Lkw und Anhänger." },
-      { "name": "Luftfahrt", "icon": "plane", "anteil": 8, "text": "Dichtungen und Bauteile für Flugzeuge und Triebwerke." },
-      { "name": "Lebensmittel/Pharma", "icon": "health", "anteil": 7, "text": "Saubere Dichtungen für Lebensmittel- und Biopharma-Anlagen." },
-      { "name": "Stromerzeugung", "icon": "bolt", "anteil": 6, "text": "Teile für Kraftwerke." },
-      { "name": "Öl und Gas", "icon": "drop", "anteil": 6, "text": "Dichtungen für Förderung, Leitungen und Raffinerien." }
+      {
+        "name": "Halbleiter",
+        "icon": "chip",
+        "anteil": 32,
+        "text": "Teile und Dienste für Anlagen, die Computerchips herstellen."
+      },
+      {
+        "name": "Allgemeine Industrie",
+        "icon": "factory",
+        "anteil": 26,
+        "text": "Dichtungen und Bauteile für Maschinen und Anlagen."
+      },
+      {
+        "name": "Nutzfahrzeuge",
+        "icon": "truck",
+        "anteil": 15,
+        "text": "Teile für schwere Lkw und Anhänger."
+      },
+      {
+        "name": "Luftfahrt",
+        "icon": "plane",
+        "anteil": 8,
+        "text": "Dichtungen und Bauteile für Flugzeuge und Triebwerke."
+      },
+      {
+        "name": "Lebensmittel/Pharma",
+        "icon": "health",
+        "anteil": 7,
+        "text": "Saubere Dichtungen für Lebensmittel- und Biopharma-Anlagen."
+      },
+      {
+        "name": "Stromerzeugung",
+        "icon": "bolt",
+        "anteil": 6,
+        "text": "Teile für Kraftwerke."
+      },
+      {
+        "name": "Öl und Gas",
+        "icon": "drop",
+        "anteil": 6,
+        "text": "Dichtungen für Förderung, Leitungen und Raffinerien."
+      }
     ]
   },
   "schaetzfrage": {
@@ -37,23 +94,75 @@
     "text": "Laut Jahresbericht 2025 stand ein Kunde für rund 24 % des Konzernumsatzes."
   },
   "staerken": [
-    { "icon": "pct", "titel": "Hohe Marge bei Dichtungen", "kurz": "Fast ein Drittel als EBITDA.", "text": "Die Dichtungstechnik machte 2025 aus 732,4 Mio. $ Umsatz 240,7 Mio. $ bereinigtes Sparten-EBITDA." },
-    { "icon": "globe", "titel": "Viele Endmärkte", "kurz": "Sieben Branchen als Kunden.", "text": "Vom Chip über den Lkw bis zum Kraftwerk: Keine Branche außer Halbleitern bringt mehr als gut ein Viertel des Umsatzes." },
-    { "icon": "shield", "titel": "Teile für kritische Stellen", "kurz": "Ausfall wäre für Kunden teuer.", "text": "Enpro liefert Bauteile für Anwendungen, in denen ein Ausfall teuer oder gefährlich wäre, etwa in Flugzeugen und Chipanlagen." }
+    {
+      "icon": "pct",
+      "titel": "Hohe Marge bei Dichtungen",
+      "kurz": "Fast ein Drittel als EBITDA.",
+      "text": "Die Dichtungstechnik machte 2025 aus 732,4 Mio. $ Umsatz 240,7 Mio. $ bereinigtes Sparten-EBITDA."
+    },
+    {
+      "icon": "globe",
+      "titel": "Viele Endmärkte",
+      "kurz": "Sieben Branchen als Kunden.",
+      "text": "Vom Chip über den Lkw bis zum Kraftwerk: Keine Branche außer Halbleitern bringt mehr als gut ein Viertel des Umsatzes."
+    },
+    {
+      "icon": "up",
+      "titel": "Wachstum 2026",
+      "kurz": "3. Quartal: 22,4 % mehr Umsatz.",
+      "text": "Im dritten Quartal 2026 stieg der Umsatz auf 350,8 Mio. $, die Oberflächentechnik wuchs um 25,8 %. Ende 2025 kaufte Enpro AlpHa Measurement Solutions und Overlook Industries."
+    }
   ],
   "risiken": [
-    { "icon": "users", "titel": "Großkunde", "kurz": "Ein Kunde mit rund 24 % Umsatz.", "text": "Die Oberflächentechnik hängt an wenigen Kunden. Kauft ein großer Kunde weniger, fehlt schnell ein spürbarer Teil des Umsatzes." },
-    { "icon": "loop", "titel": "Zyklische Märkte", "kurz": "Chips und Lkw schwanken stark.", "text": "Halbleiter, Lkw-Bau und Industrieanlagen laufen in Zyklen. In Abschwüngen bestellen Kunden deutlich weniger." },
-    { "icon": "globe", "titel": "Zölle und Rohstoffe", "kurz": "Teure Vorprodukte, Lieferketten.", "text": "Der Jahresbericht nennt steigende Rohstoffkosten, Zölle und Seltene Erden, die bisher indirekt aus China kommen." }
+    {
+      "icon": "users",
+      "titel": "Großkunde",
+      "kurz": "Ein Kunde mit rund 24 % Umsatz.",
+      "text": "Die Oberflächentechnik hängt an wenigen Kunden. Kauft ein großer Kunde weniger, fehlt schnell ein spürbarer Teil des Umsatzes."
+    },
+    {
+      "icon": "loop",
+      "titel": "Zyklische Märkte",
+      "kurz": "Chips und Lkw schwanken stark.",
+      "text": "Halbleiter, Lkw-Bau und Industrieanlagen laufen in Zyklen. In Abschwüngen bestellen Kunden deutlich weniger."
+    },
+    {
+      "icon": "globe",
+      "titel": "Zölle und Rohstoffe",
+      "kurz": "Teure Vorprodukte, Lieferketten.",
+      "text": "Der Jahresbericht nennt steigende Rohstoffkosten, Zölle und Seltene Erden, die bisher indirekt aus China kommen."
+    }
   ],
   "quiz": {
     "frage": "Welcher Endmarkt brachte Enpro 2025 den meisten Umsatz?",
-    "optionen": ["Luftfahrt", "Halbleiter", "Öl und Gas"],
+    "optionen": [
+      "Luftfahrt",
+      "Halbleiter",
+      "Öl und Gas"
+    ],
     "richtig": 1,
     "text": "Halbleiter brachten 367,1 Mio. $, das sind 32 % von 1.143,3 Mio. $ Umsatz."
   },
   "belege": [
-    { "titel": "Enpro Inc.: Jahresbericht 2025 (Form 10-K, Sparten und Endmärkte)", "url": "https://www.sec.gov/Archives/edgar/data/1164863/000162828026009798/npo-20251231.htm", "abgerufen": "2026-12-06" },
-    { "titel": "Business Wire: Enpro Reports Fourth Quarter and Full Year 2025 Results", "url": "https://www.businesswire.com/news/home/20260218627011/en/Enpro-Reports-Fourth-Quarter-and-Full-Year-2025-Results-Introduces-2026", "abgerufen": "2026-12-06" }
+    {
+      "titel": "Enpro Inc.: Jahresbericht 2025 (Form 10-K, Sparten und Endmärkte)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1164863/000162828026009798/npo-20251231.htm",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "Business Wire: Enpro Reports Fourth Quarter and Full Year 2025 Results",
+      "url": "https://www.businesswire.com/news/home/20260218627011/en/Enpro-Reports-Fourth-Quarter-and-Full-Year-2025-Results-Introduces-2026",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "Enpro: Ergebnisse drittes Quartal 2026 (Pressemitteilung, SEC)",
+      "url": "https://www.sec.gov/Archives/edgar/data/0001164863/000162828026069122/q32026npoearningsrelease.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Enpro: Quartalsbericht bis 30.09.2026 (Form 10-Q, SEC)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1164863/000162828026069211/npo-20260930.htm",
+      "abgerufen": "2026-12-09"
+    }
   ]
 }

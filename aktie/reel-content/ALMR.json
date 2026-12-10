@@ -1,21 +1,46 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "ALMR",
-  "stand": "2026-12-07",
+  "stand": "2026-12-09",
+  "datenstand": "2026-09-30",
   "hook": "Das Gerät ist der Anfang, das Geld bringen die *Testkits*.",
   "satz": "Alamar Biosciences baut Messgeräte und Testkits, mit denen Forscher viele Proteine im Blut gleichzeitig messen, auch in winzigen Mengen.",
   "karte": "Proteinmessung für die Forschung",
   "bausteine": [
-    { "icon": "gear", "name": "ARGO-Geräte" },
-    { "icon": "box", "name": "Testkits" },
-    { "icon": "flask", "name": "Labordienst" }
+    {
+      "icon": "gear",
+      "name": "ARGO-Geräte"
+    },
+    {
+      "icon": "box",
+      "name": "Testkits"
+    },
+    {
+      "icon": "flask",
+      "name": "Labordienst"
+    }
   ],
   "geldquellen": {
     "gj": 2026,
     "items": [
-      { "name": "Testkits", "icon": "box", "anteil": 53, "text": "Verbrauchsmaterial für die Messungen, 47,3 Mio. $ in den ersten neun Monaten 2026." },
-      { "name": "Messgeräte", "icon": "gear", "anteil": 27, "text": "Verkauf der ARGO-Geräte an Labore, 23,6 Mio. $ in den ersten neun Monaten 2026." },
-      { "name": "Dienstleistungen", "icon": "flask", "anteil": 20, "text": "Messungen im eigenen Labor, eigens entwickelte Tests und Wartung, 18,1 Mio. $." }
+      {
+        "name": "Testkits",
+        "icon": "box",
+        "anteil": 53,
+        "text": "Verbrauchsmaterial für die Messungen, 47,3 Mio. $ in den ersten neun Monaten 2026."
+      },
+      {
+        "name": "Messgeräte",
+        "icon": "gear",
+        "anteil": 27,
+        "text": "Verkauf der ARGO-Geräte an Labore, 23,6 Mio. $ in den ersten neun Monaten 2026."
+      },
+      {
+        "name": "Dienstleistungen",
+        "icon": "flask",
+        "anteil": 20,
+        "text": "Messungen im eigenen Labor, eigens entwickelte Tests und Wartung, 18,1 Mio. $."
+      }
     ]
   },
   "schaetzfrage": {
@@ -25,23 +50,70 @@
     "text": "47,3 von 89,0 Mio. $ Umsatz stammten aus Verbrauchsmaterial. Jedes neue Gerät zieht weitere Kit-Käufe nach sich."
   },
   "staerken": [
-    { "icon": "up", "titel": "Schnelles Wachstum", "kurz": "Umsatz plus 81 % in neun Monaten.", "text": "Von Januar bis September 2026 stieg der Umsatz auf 89,0 Mio. $, nach 49,2 Mio. $ im Vorjahreszeitraum." },
-    { "icon": "loop", "titel": "Wiederkehrende Käufe", "kurz": "Geräte ziehen Kits nach sich.", "text": "Die Zahl der aufgestellten ARGO-Geräte wuchs von 36 Ende 2024 auf 102 Ende 2025. Jedes Gerät braucht laufend neue Testkits." },
-    { "icon": "wallet", "titel": "Volle Kasse nach Börsengang", "kurz": "226,6 Mio. $ Ende September.", "text": "Der Börsengang im April 2026 brachte netto 197,8 Mio. $. Das Geld reicht laut Unternehmen für mindestens zwölf Monate." }
+    {
+      "icon": "up",
+      "titel": "Schnelles Wachstum",
+      "kurz": "Umsatz plus 81 % in neun Monaten.",
+      "text": "Von Januar bis September 2026 stieg der Umsatz auf 89,0 Mio. $, nach 49,2 Mio. $ im Vorjahreszeitraum."
+    },
+    {
+      "icon": "loop",
+      "titel": "Wiederkehrende Käufe",
+      "kurz": "Geräte ziehen Kits nach sich.",
+      "text": "Die Zahl der aufgestellten ARGO-Geräte wuchs von 36 Ende 2024 auf 102 Ende 2025. Jedes Gerät braucht laufend neue Testkits."
+    },
+    {
+      "icon": "wallet",
+      "titel": "Volle Kasse nach Börsengang",
+      "kurz": "226,6 Mio. $ Ende September.",
+      "text": "Der Börsengang im April 2026 brachte netto 197,8 Mio. $. Das Geld reicht laut Unternehmen für mindestens zwölf Monate."
+    }
   ],
   "risiken": [
-    { "icon": "down", "titel": "Noch Verluste", "kurz": "47,9 Mio. $ Verlust in neun Monaten.", "text": "Forschung, Vertrieb und Verwaltung kosten mehr, als der Bruttogewinn einbringt. Das Unternehmen rechnet vorerst mit weiteren Verlusten." },
-    { "icon": "scale", "titel": "Patentklage von Olink", "kurz": "Verfahren seit 2023.", "text": "Der Wettbewerber Olink wirft Alamar vor, mit der NULISA-Technik ein Patent zu verletzen. Ein Urteil gegen Alamar könnte das Geschäft einschränken." },
-    { "icon": "box", "titel": "Einzelne Lieferanten", "kurz": "Nicht für alle Teile Ersatz.", "text": "Für manche Materialien und Bauteile gibt es nur einen Lieferanten. Fällt er aus, kann die Produktion von Geräten und Kits stocken." }
+    {
+      "icon": "down",
+      "titel": "Noch Verluste",
+      "kurz": "47,9 Mio. $ Verlust in neun Monaten.",
+      "text": "Forschung, Vertrieb und Verwaltung kosten mehr, als der Bruttogewinn einbringt. Das Unternehmen rechnet vorerst mit weiteren Verlusten."
+    },
+    {
+      "icon": "scale",
+      "titel": "Patentklage von Olink",
+      "kurz": "Verfahren seit 2023.",
+      "text": "Der Wettbewerber Olink wirft Alamar vor, mit der NULISA-Technik ein Patent zu verletzen. Ein Urteil gegen Alamar könnte das Geschäft einschränken."
+    },
+    {
+      "icon": "box",
+      "titel": "Einzelne Lieferanten",
+      "kurz": "Nicht für alle Teile Ersatz.",
+      "text": "Für manche Materialien und Bauteile gibt es nur einen Lieferanten. Fällt er aus, kann die Produktion von Geräten und Kits stocken."
+    }
   ],
   "quiz": {
     "frage": "Wann ging Alamar Biosciences an die Börse?",
-    "optionen": ["April 2026", "März 2021", "Oktober 2018"],
+    "optionen": [
+      "April 2026",
+      "März 2021",
+      "Oktober 2018"
+    ],
     "richtig": 0,
     "text": "Im April 2026 zu 17 $ je Aktie. Gegründet wurde das Unternehmen 2018."
   },
   "belege": [
-    { "titel": "Alamar Biosciences: Quartalsbericht Form 10-Q zum 30.09.2026 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/2104204/000119312526445905/ck0002104204-20260930.htm", "abgerufen": "2026-12-07" },
-    { "titel": "Alamar Biosciences: Wertpapierprospekt zum Börsengang, April 2026 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/2104204/000119312526161647/d39680d424b4.htm", "abgerufen": "2026-12-07" }
+    {
+      "titel": "Alamar Biosciences: Quartalsbericht Form 10-Q zum 30.09.2026 (SEC)",
+      "url": "https://www.sec.gov/Archives/edgar/data/2104204/000119312526445905/ck0002104204-20260930.htm",
+      "abgerufen": "2026-12-07"
+    },
+    {
+      "titel": "Alamar Biosciences: Wertpapierprospekt zum Börsengang, April 2026 (SEC)",
+      "url": "https://www.sec.gov/Archives/edgar/data/2104204/000119312526161647/d39680d424b4.htm",
+      "abgerufen": "2026-12-07"
+    },
+    {
+      "titel": "Alamar Biosciences: Ergebnisse drittes Quartal 2026 und Rückzug des Präsidenten zum 31.12.2026 (Form 8-K)",
+      "url": "https://www.sec.gov/Archives/edgar/data/2104204/000119312526445353/ck0002104204-20261030.htm",
+      "abgerufen": "2026-12-09"
+    }
   ]
 }

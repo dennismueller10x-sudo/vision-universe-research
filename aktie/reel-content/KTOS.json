@@ -1,21 +1,42 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "KTOS",
-  "stand": "2026-12-06",
+  "stand": "2026-12-09",
   "hook": "Baut Kampfdrohnen, verdient aber das meiste mit *Elektronik*.",
-  "satz": "Ein US-Rüstungszulieferer für Mikrowellen-Elektronik, Raketenantriebe, Satellitentechnik und unbemannte Flugzeuge wie die Drohne Valkyrie.",
+  "satz": "US-Rüstungszulieferer für Mikrowellen-Elektronik, Raketenantriebe, Satellitentechnik und Drohnen wie Valkyrie; seit März 2026 gehört Orbit aus Israel dazu.",
   "karte": "Rüstungstechnik und Drohnen",
   "bausteine": [
-    { "icon": "chip", "name": "Elektronik" },
-    { "icon": "rocket", "name": "Antriebe" },
-    { "icon": "plane", "name": "Drohnen" }
+    {
+      "icon": "chip",
+      "name": "Elektronik"
+    },
+    {
+      "icon": "rocket",
+      "name": "Antriebe"
+    },
+    {
+      "icon": "plane",
+      "name": "Drohnen"
+    }
   ],
   "segmente": {
     "gj": 2025,
     "einheit": "Mio. $",
     "items": [
-      { "name": "Government Solutions", "icon": "shield", "umsatz": 1054.8, "gewinn": 60.6, "text": "Mikrowellen-Elektronik, Satelliten- und Raketentechnik für Behörden. 1.054,8 Mio. $ Umsatz, 60,6 Mio. $ Ergebnis." },
-      { "name": "Unmanned Systems", "icon": "plane", "umsatz": 292.0, "gewinn": 2.6, "text": "Zieldrohnen und unbemannte Kampfflugzeuge wie Valkyrie. 292,0 Mio. $ Umsatz, 2,6 Mio. $ Ergebnis." }
+      {
+        "name": "Government Solutions",
+        "icon": "shield",
+        "umsatz": 1054.8,
+        "gewinn": 60.6,
+        "text": "Mikrowellen-Elektronik, Satelliten- und Raketentechnik für Behörden. 1.054,8 Mio. $ Umsatz, 60,6 Mio. $ Ergebnis."
+      },
+      {
+        "name": "Unmanned Systems",
+        "icon": "plane",
+        "umsatz": 292.0,
+        "gewinn": 2.6,
+        "text": "Zieldrohnen und unbemannte Kampfflugzeuge wie Valkyrie. 292,0 Mio. $ Umsatz, 2,6 Mio. $ Ergebnis."
+      }
     ]
   },
   "schaetzfrage": {
@@ -25,24 +46,91 @@
     "text": "Nur 2,6 von 63,2 Mio. $ Sparten-Ergebnis kamen 2025 aus Unmanned Systems."
   },
   "staerken": [
-    { "icon": "chart", "titel": "Volle Auftragsbücher", "kurz": "Auftragsbestand 1,57 Mrd. $.", "text": "Ende 2025 lagen Aufträge über 1,573 Mrd. $ vor. Im Jahr kamen mehr neue Aufträge herein, als abgearbeitet wurden (1,1 zu 1)." },
-    { "icon": "rocket", "titel": "Hyperschall und Raketen", "kurz": "Feststoffmotoren sind bestellt.", "text": "Kratos wurde für die Entwicklung eines neuen Hyperschall-Flugkörpers ausgewählt und hat 120 Zeus- und Oriole-Raketenmotoren in den Büchern." },
-    { "icon": "plane", "titel": "Günstige Kampfdrohne", "kurz": "Valkyrie geht in Serie.", "text": "Die Drohne Valkyrie soll bis Ende 2027 in einer Stückzahl von etwa 40 Flugzeugen pro Jahr gebaut werden." }
+    {
+      "icon": "chart",
+      "titel": "Volle Auftragsbücher",
+      "kurz": "Auftragsbestand 2,65 Mrd. $.",
+      "text": "Ende September 2026 lagen Aufträge über 2,65 Mrd. $ vor. Im 3. Quartal 2026 kamen 2,2-mal so viele neue Aufträge herein, wie abgearbeitet wurden."
+    },
+    {
+      "icon": "up",
+      "titel": "Starkes Wachstum",
+      "kurz": "Plus 35,7 % im 3. Quartal 2026.",
+      "text": "Der Umsatz stieg im 3. Quartal 2026 auf 471,8 Mio. $, ohne Zukäufe um 23,2 %. Getragen von Raumfahrt, Hyperschall und Mikrowellen-Elektronik."
+    },
+    {
+      "icon": "dollar",
+      "titel": "Viel frisches Kapital",
+      "kurz": "Rund 1,4 Mrd. $ aus neuen Aktien.",
+      "text": "Im Februar 2026 verkaufte Kratos neue Aktien für rund 1,4 Mrd. $ und übernahm im März 2026 die israelische Firma Orbit Technologies für rund 353 Mio. $ in bar."
+    }
   ],
   "risiken": [
-    { "icon": "pct", "titel": "Dünne Marge", "kurz": "Wenig Gewinn je Dollar Umsatz.", "text": "2025 blieben von 1.346,8 Mio. $ Umsatz nur 25,6 Mio. $ operativer Gewinn. Kostensteigerungen schlagen schnell durch." },
-    { "icon": "scale", "titel": "Festpreisverträge", "kurz": "Teurere Teile zahlt Kratos.", "text": "Bei mehrjährigen Festpreisverträgen der Drohnensparte drücken höhere Material- und Zulieferkosten die Marge, bis der Vertrag erneuert wird." },
-    { "icon": "bank", "titel": "Abhängig vom Staat", "kurz": "Kunde ist vor allem das Militär.", "text": "Der Großteil des Geschäfts hängt an US-Verteidigungshaushalten. Kürzungen oder verschobene Programme treffen Kratos direkt." }
+    {
+      "icon": "pct",
+      "titel": "Kaum Gewinn",
+      "kurz": "Operativ im Minus.",
+      "text": "In den neun Monaten bis Ende September 2026 standen bei 1.301,6 Mio. $ Umsatz 1,8 Mio. $ operativer Verlust. Kostensteigerungen schlagen schnell durch."
+    },
+    {
+      "icon": "scale",
+      "titel": "Festpreisverträge",
+      "kurz": "Teurere Teile zahlt Kratos.",
+      "text": "Bei mehrjährigen Festpreisverträgen der Drohnensparte drücken höhere Material- und Zulieferkosten die Marge, bis der Vertrag erneuert wird."
+    },
+    {
+      "icon": "bank",
+      "titel": "Abhängig vom Staat",
+      "kurz": "Kunde ist vor allem das Militär.",
+      "text": "Der Großteil hängt an US-Verteidigungshaushalten; Kratos rechnet mit einem Übergangshaushalt bis ins Jahr 2027. Verschobene Programme treffen Kratos direkt."
+    }
   ],
   "quiz": {
     "frage": "Wie heißt die unbemannte Kampfdrohne von Kratos?",
-    "optionen": ["Valkyrie", "Reaper", "Global Hawk"],
+    "optionen": [
+      "Valkyrie",
+      "Reaper",
+      "Global Hawk"
+    ],
     "richtig": 0,
     "text": "Valkyrie kommt von Kratos. Reaper und Global Hawk stammen von anderen Herstellern."
   },
   "belege": [
-    { "titel": "Kratos: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung)", "url": "https://ir.kratosdefense.com/node/32181", "abgerufen": "2026-12-06" },
-    { "titel": "Kratos Reports Fourth Quarter and Full Year 2025 Financial Results (Wiedergabe, Spartentabelle)", "url": "https://finviz.com/news/319326/kratos-reports-fourth-quarter-and-full-year-2025-financial-results", "abgerufen": "2026-12-06" },
-    { "titel": "Kratos (KTOS) Q4 2025 Earnings Call Transcript", "url": "https://www.fool.com/earnings/call-transcripts/2026/02/23/kratos-ktos-q4-2025-earnings-call-transcript", "abgerufen": "2026-12-06" }
-  ]
+    {
+      "titel": "Kratos: Quartalsbericht 3. Quartal 2026 (Form 10-Q, Periode bis 27.09.2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1069258/000106925826000088/ktos-20260927.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Kratos Reports Third Quarter 2026 Financial Results (Pressemitteilung, 05.11.2026)",
+      "url": "https://finviz.com/news/417590/kratos-reports-third-quarter-2026-financial-results",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Boardroom Alpha: Kratos 8-K vom 06.03.2026 (Abschluss Übernahme Orbit Technologies)",
+      "url": "https://www.boardroomalpha.com/sec/ktos-8-k-2026-03-06-0001069258-26-000026",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Baird: Kratos 1,4 Mrd. $ Follow-On Offering (Februar 2026)",
+      "url": "https://www.rwbaird.com/transactions/investment-banking/dealcard/6666/",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Kratos: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung)",
+      "url": "https://ir.kratosdefense.com/node/32181",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "Kratos Reports Fourth Quarter and Full Year 2025 Financial Results (Wiedergabe, Spartentabelle)",
+      "url": "https://finviz.com/news/319326/kratos-reports-fourth-quarter-and-full-year-2025-financial-results",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "Kratos (KTOS) Q4 2025 Earnings Call Transcript",
+      "url": "https://www.fool.com/earnings/call-transcripts/2026/02/23/kratos-ktos-q4-2025-earnings-call-transcript",
+      "abgerufen": "2026-12-06"
+    }
+  ],
+  "datenstand": "2026-09-27"
 }

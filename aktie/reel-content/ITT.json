@@ -1,22 +1,50 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "ITT",
-  "stand": "2026-12-06",
+  "stand": "2026-12-09",
+  "datenstand": "2026-10-03",
   "hook": "Ein Konzern für *Bremsbeläge*, Pumpen und Stecker.",
   "satz": "ITT fertigt Bremsbeläge und Stoßdämpfer, Industriepumpen und Ventile sowie Steckverbinder für Luftfahrt, Verteidigung und Industrie.",
   "karte": "Bremsen, Pumpen, Stecker",
   "bausteine": [
-    { "icon": "car", "name": "Bremsbeläge" },
-    { "icon": "drop", "name": "Pumpen" },
-    { "icon": "bolt", "name": "Stecker" }
+    {
+      "icon": "car",
+      "name": "Bremsbeläge"
+    },
+    {
+      "icon": "drop",
+      "name": "Pumpen"
+    },
+    {
+      "icon": "bolt",
+      "name": "Stecker"
+    }
   ],
   "segmente": {
     "gj": 2025,
     "einheit": "Mrd. $",
     "items": [
-      { "name": "Industrial Process", "icon": "drop", "umsatz": 1.496, "gewinn": 0.315, "text": "Pumpen, Ventile und Service für Industrieanlagen. 1,50 Mrd. $ Umsatz, 315 Mio. $ operativer Gewinn." },
-      { "name": "Motion Technologies", "icon": "car", "umsatz": 1.428, "gewinn": 0.276, "text": "Bremsbeläge sowie Stoß- und Schwingungsdämpfer. 1,43 Mrd. $ Umsatz, 276 Mio. $ operativer Gewinn." },
-      { "name": "Connect & Control", "icon": "bolt", "umsatz": 1.017, "gewinn": 0.178, "text": "Steckverbinder und Steuerteile, viel für Luftfahrt und Verteidigung. 1,02 Mrd. $ Umsatz, 178 Mio. $ operativer Gewinn." }
+      {
+        "name": "Flow Technologies",
+        "icon": "drop",
+        "umsatz": 1.496,
+        "gewinn": 0.315,
+        "text": "Pumpen, Ventile und Service für Industrieanlagen, bis März 2026 Industrial Process. 1,50 Mrd. $ Umsatz, 315 Mio. $ operativer Gewinn."
+      },
+      {
+        "name": "Motion Technologies",
+        "icon": "car",
+        "umsatz": 1.428,
+        "gewinn": 0.276,
+        "text": "Bremsbeläge sowie Stoß- und Schwingungsdämpfer. 1,43 Mrd. $ Umsatz, 276 Mio. $ operativer Gewinn."
+      },
+      {
+        "name": "Connect & Control",
+        "icon": "bolt",
+        "umsatz": 1.017,
+        "gewinn": 0.178,
+        "text": "Steckverbinder und Steuerteile, viel für Luftfahrt und Verteidigung. 1,02 Mrd. $ Umsatz, 178 Mio. $ operativer Gewinn."
+      }
     ]
   },
   "schaetzfrage": {
@@ -26,24 +54,80 @@
     "text": "684,5 Mio. $ operativer Gewinn bei 3.938,5 Mio. $ Umsatz ergeben 17,4 % Marge."
   },
   "staerken": [
-    { "icon": "scale", "titel": "Drei etwa gleich große Sparten", "kurz": "Keine Sparte über 38 % vom Umsatz.", "text": "Pumpen, Bremsen und Stecker bringen jeweils zwischen 1,0 und 1,5 Mrd. $. Schwächelt ein Markt, tragen die anderen mit." },
-    { "icon": "loop", "titel": "Verschleißteile und Service", "kurz": "Bremsbeläge und Pumpen nutzen sich ab.", "text": "Bremsbeläge werden regelmäßig getauscht, Pumpen brauchen Ersatzteile und Wartung. Das bringt Geschäft nach dem ersten Auftrag." },
-    { "icon": "up", "titel": "Umsatz gewachsen", "kurz": "Plus 8,5 % im Jahr 2025.", "text": "Der Umsatz stieg 2025 von 3,63 auf 3,94 Mrd. $. Ohne Zukäufe und Währungseffekte lag das Plus bei 4,8 %." }
+    {
+      "icon": "scale",
+      "titel": "Drei etwa gleich große Sparten",
+      "kurz": "Keine Sparte über 38 % vom Umsatz.",
+      "text": "Pumpen, Bremsen und Stecker bringen jeweils zwischen 1,0 und 1,5 Mrd. $. Schwächelt ein Markt, tragen die anderen mit."
+    },
+    {
+      "icon": "loop",
+      "titel": "Verschleißteile und Service",
+      "kurz": "Bremsbeläge und Pumpen nutzen sich ab.",
+      "text": "Bremsbeläge werden regelmäßig getauscht, Pumpen brauchen Ersatzteile und Wartung. Das bringt Geschäft nach dem ersten Auftrag."
+    },
+    {
+      "icon": "up",
+      "titel": "Größer durch SPX FLOW",
+      "kurz": "Neun Monate: Umsatz plus 43 %.",
+      "text": "Mit dem Zukauf von SPX FLOW stieg der Umsatz in den ersten neun Monaten 2026 um 43 % auf 4,13 Mrd. $. SPX FLOW gehört seit März 2026 zur Sparte Flow Technologies."
+    }
   ],
   "risiken": [
-    { "icon": "car", "titel": "Abhängig von der Autobranche", "kurz": "Weniger Autos, weniger Bremsbeläge.", "text": "Ein großer Teil von Motion Technologies hängt an der Produktion und Nutzung von Autos. Sinkt die Fertigung, sinkt der Absatz." },
-    { "icon": "factory", "titel": "Investitionen der Industrie", "kurz": "Pumpenprojekte lassen sich verschieben.", "text": "Kunden aus Chemie, Energie und Bergbau bestellen große Pumpen nur, wenn sie investieren. In schwachen Jahren werden Projekte verschoben." },
-    { "icon": "bank", "titel": "Große Übernahme", "kurz": "SPX FLOW muss eingegliedert werden.", "text": "ITT hat die Übernahme des Pumpen- und Ventilherstellers SPX FLOW angekündigt. Große Zukäufe bringen Schulden und Aufwand bei der Eingliederung." }
+    {
+      "icon": "car",
+      "titel": "Abhängig von der Autobranche",
+      "kurz": "Weniger Autos, weniger Bremsbeläge.",
+      "text": "Ein großer Teil von Motion Technologies hängt an der Produktion und Nutzung von Autos. Sinkt die Fertigung, sinkt der Absatz."
+    },
+    {
+      "icon": "factory",
+      "titel": "Investitionen der Industrie",
+      "kurz": "Pumpenprojekte lassen sich verschieben.",
+      "text": "Kunden aus Chemie, Energie und Bergbau bestellen große Pumpen nur, wenn sie investieren. In schwachen Jahren werden Projekte verschoben."
+    },
+    {
+      "icon": "bank",
+      "titel": "Mehr Schulden nach Zukauf",
+      "kurz": "Schulden von 0,78 auf 3,51 Mrd. $.",
+      "text": "Für SPX FLOW (Kaufpreis 4,775 Mrd. $, Geld und Aktien) stiegen die Schulden bis Anfang Oktober 2026 auf 3,51 Mrd. $. Der Nettogewinn der ersten neun Monate sank um 20 % auf 286 Mio. $."
+    }
   ],
   "quiz": {
     "frage": "Welche Sparte von ITT brachte 2025 den meisten Umsatz?",
-    "optionen": ["Connect & Control", "Motion Technologies", "Industrial Process"],
+    "optionen": [
+      "Connect & Control",
+      "Motion Technologies",
+      "Flow Technologies"
+    ],
     "richtig": 2,
-    "text": "Industrial Process lag mit 1,50 Mrd. $ knapp vor Motion Technologies mit 1,43 Mrd. $."
+    "text": "Die Pumpensparte (damals Industrial Process) lag 2025 mit 1,50 Mrd. $ knapp vor Motion Technologies mit 1,43 Mrd. $."
   },
   "belege": [
-    { "titel": "ITT: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung)", "url": "https://www.stocktitan.net/news/ITT/itt-reports-fourth-quarter-earnings-per-share-eps-of-1-64-adjusted-3tffwi18ap5v.html", "abgerufen": "2026-12-06" },
-    { "titel": "ITT: Jahresbericht 2025 (Form 10-K, Beschreibung der Sparten)", "url": "https://www.sec.gov/Archives/edgar/data/216228/000021622826000012/R13.htm", "abgerufen": "2026-12-06" },
-    { "titel": "ITT Reports Fourth Quarter and Full Year 2025 Results (Business Wire)", "url": "https://www.businesswire.com/news/home/20260205938051/en", "abgerufen": "2026-12-06" }
+    {
+      "titel": "ITT: Jahresbericht 2025 (Form 10-K, Beschreibung der Sparten)",
+      "url": "https://www.sec.gov/Archives/edgar/data/216228/000021622826000012/R13.htm",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "ITT Reports Fourth Quarter and Full Year 2025 Results (Business Wire)",
+      "url": "https://www.businesswire.com/news/home/20260205938051/en",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "ITT: Abschluss der Übernahme von SPX FLOW (Form 8-K, Pressemitteilung, 02.03.2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/216228/000021622826000020/pressrelease_spxflowacquis.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "ITT: Quartalsbericht drittes Quartal 2026 (Form 10-Q, Zahlen über SEC-XBRL)",
+      "url": "https://www.sec.gov/Archives/edgar/data/216228/000021622826000076/itt-20261003.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "ITT completes acquisition of SPX FLOW (Chemical Engineering)",
+      "url": "https://www.chemengonline.com/itt-completes-acquisition-of-spx-flow/",
+      "abgerufen": "2026-12-09"
+    }
   ]
 }

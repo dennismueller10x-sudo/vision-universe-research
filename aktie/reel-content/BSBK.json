@@ -1,14 +1,23 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "BSBK",
-  "stand": "2026-12-07",
+  "stand": "2026-12-09",
   "hook": "Eine Sparkasse aus New Jersey, die es schon seit *1893* gibt.",
   "satz": "Bogota Financial ist die Mutter der Bogota Savings Bank, einer kleinen Sparkasse in New Jersey, die vor allem Hauskredite vergibt.",
   "karte": "Sparkasse in New Jersey",
   "bausteine": [
-    { "icon": "wallet", "name": "Einlagen" },
-    { "icon": "home", "name": "Hauskredite" },
-    { "icon": "building", "name": "Filialen" }
+    {
+      "icon": "wallet",
+      "name": "Einlagen"
+    },
+    {
+      "icon": "home",
+      "name": "Hauskredite"
+    },
+    {
+      "icon": "building",
+      "name": "Filialen"
+    }
   ],
   "schaetzfrage": {
     "frage": "Wie viel Prozent der Kredite sind Hypotheken auf Wohnhäuser (erster Rang)?",
@@ -17,23 +26,86 @@
     "text": "Rund 68 %: 443,9 von 650,2 Mio. $ Krediten waren Ende 2025 erstrangige Wohnhypotheken."
   },
   "staerken": [
-    { "icon": "clock", "titel": "Lange Geschichte", "kurz": "Seit 1893 in New Jersey.", "text": "Die Bogota Savings Bank betreut seit 1893 Kunden in New Jersey, heute in sieben Filialen und einem Kreditbüro." },
-    { "icon": "up", "titel": "Zinsgeschäft erholt", "kurz": "Zinsüberschuss plus 46,6 %.", "text": "Der Zinsüberschuss stieg 2025 auf 15,5 Mio. $, die Zinsmarge von 1,16 % auf 1,80 %. Unterm Strich standen 2,1 Mio. $ Gewinn." },
-    { "icon": "wallet", "titel": "Stabile Einlagen", "kurz": "652,4 Mio. $ Einlagen.", "text": "Die Kundeneinlagen stiegen 2025 um 1,6 % auf 652,4 Mio. $, obwohl die Bilanz insgesamt kleiner wurde." }
+    {
+      "icon": "clock",
+      "titel": "Lange Geschichte",
+      "kurz": "Seit 1893 in New Jersey.",
+      "text": "Die Bogota Savings Bank betreut seit 1893 Kunden in New Jersey, heute in sieben Filialen und einem Kreditbüro."
+    },
+    {
+      "icon": "up",
+      "titel": "Zinsgeschäft erholt",
+      "kurz": "Zinsmarge 2,10 % in neun Monaten.",
+      "text": "Die Zinsmarge stieg in den ersten neun Monaten 2026 um 0,37 Prozentpunkte auf 2,10 %. Der Gewinn lag in diesem Zeitraum bei 1,9 Mio. $ nach 1,4 Mio. $ im Vorjahreszeitraum."
+    },
+    {
+      "icon": "building",
+      "titel": "Fusion mit GSL",
+      "kurz": "Bilanz wächst auf rund 1 Mrd. $.",
+      "text": "Die GSL Savings Bank (Guttenberg und Fairview, New Jersey) soll in der Bogota Savings Bank aufgehen. Alle Genehmigungen liegen vor; der Abschluss ist für etwa 01.01.2027 geplant."
+    }
   ],
   "risiken": [
-    { "icon": "pct", "titel": "Schmale Zinsmarge", "kurz": "Nur 1,80 % Zinsmarge.", "text": "Mit 1,80 % Zinsmarge bleibt wenig Puffer. Steigen die Zinsen auf Einlagen, schrumpft der Ertrag schnell." },
-    { "icon": "home", "titel": "Klumpen Wohnimmobilien", "kurz": "Viel Geld in Hauskrediten.", "text": "Rund zwei Drittel der Kredite sind Wohnhypotheken in einer Region. Fallen dort die Hauspreise, steigt das Ausfallrisiko." },
-    { "icon": "down", "titel": "Weniger Kredite", "kurz": "Kreditbestand minus 9 %.", "text": "Die Nettokredite sanken 2025 um 9,0 % auf 647,6 Mio. $, die Bilanzsumme um 6,9 % auf 904,9 Mio. $." }
+    {
+      "icon": "pct",
+      "titel": "Schmale Zinsmarge",
+      "kurz": "2,19 % im 3. Quartal 2026.",
+      "text": "Mit 2,19 % Zinsmarge im dritten Quartal 2026 bleibt wenig Puffer. Steigen die Zinsen auf Einlagen, schrumpft der Ertrag schnell."
+    },
+    {
+      "icon": "home",
+      "titel": "Klumpen Wohnimmobilien",
+      "kurz": "Viel Geld in Hauskrediten.",
+      "text": "Rund zwei Drittel der Kredite sind Wohnhypotheken in einer Region. Fallen dort die Hauspreise, steigt das Ausfallrisiko."
+    },
+    {
+      "icon": "down",
+      "titel": "Mehr Problemkredite",
+      "kurz": "28,3 statt 15,1 Mio. $.",
+      "text": "Die notleidenden Vermögenswerte stiegen bis 30.09.2026 auf 28,3 Mio. $ nach 15,1 Mio. $ Ende 2025. Die Einlagen sanken im selben Zeitraum um 10,9 % auf 581,3 Mio. $."
+    }
   ],
   "quiz": {
     "frage": "In welchem US-Bundesstaat ist die Bogota Savings Bank tätig?",
-    "optionen": ["Florida", "New Jersey", "Texas"],
+    "optionen": [
+      "Florida",
+      "New Jersey",
+      "Texas"
+    ],
     "richtig": 1,
     "text": "Die Bank hat Filialen unter anderem in Bogota, Newark, Teaneck und Parsippany, alle in New Jersey."
   },
   "belege": [
-    { "titel": "Bogota Financial: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Form 8-K, Anlage 99.1, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1787414/000094337426000085/ex99-1.htm", "abgerufen": "2026-12-07" },
-    { "titel": "Bogota Financial: Jahresbericht 2025 (Form 10-K, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1787414/000143774926010056/bsbk20251231_10k.htm", "abgerufen": "2026-12-07" }
-  ]
+    {
+      "titel": "Bogota Financial: Ergebnisse drittes Quartal 2026 (Form 8-K, Anlage 99.1, SEC)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1787414/000094337426000471/exhibit99-1.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Bogota Financial: Quartalsbericht zum 30.09.2026 (Form 10-Q, SEC)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1787414/000143774926037072/bsbk20260930_10q.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Bogota Financial und GSL Savings Bank: Fusionsvertrag (Pressemitteilung, 01.06.2026, SEC)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1787414/000119312526250015/d151612dex991.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Bogota Financial: alle Genehmigungen für die Fusion erteilt (Form 8-K, 04.12.2026, SEC)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1787414/000094337426000498/bsbk-20261204.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Bogota Financial: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Form 8-K, Anlage 99.1, SEC)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1787414/000094337426000085/ex99-1.htm",
+      "abgerufen": "2026-12-07"
+    },
+    {
+      "titel": "Bogota Financial: Jahresbericht 2025 (Form 10-K, SEC)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1787414/000143774926010056/bsbk20251231_10k.htm",
+      "abgerufen": "2026-12-07"
+    }
+  ],
+  "datenstand": "2026-09-30"
 }

@@ -1,31 +1,78 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "FSTR",
-  "stand": "2026-12-06",
+  "stand": "2026-12-09",
+  "datenstand": "2026-09-30",
   "hook": "Der Bahnzulieferer, der auch *Toilettenhäuschen* für Parks baut.",
   "satz": "Ein US-Industrieunternehmen von 1902, das Teile und Überwachungstechnik für Bahngleise sowie Betonfertigteile und Stahlteile für Brücken herstellt.",
   "karte": "Gleise, Beton und Stahl",
   "bausteine": [
-    { "icon": "truck", "name": "Bahntechnik" },
-    { "icon": "building", "name": "Betonteile" },
-    { "icon": "factory", "name": "Stahlteile" }
+    {
+      "icon": "truck",
+      "name": "Bahntechnik"
+    },
+    {
+      "icon": "building",
+      "name": "Betonteile"
+    },
+    {
+      "icon": "factory",
+      "name": "Stahlteile"
+    }
   ],
   "segmente": {
     "gj": 2025,
     "einheit": "Mio. $",
     "items": [
-      { "name": "Bahn und Technik", "icon": "truck", "umsatz": 305.7, "gewinn": 15.6, "text": "Gleisteile, Schmiersysteme und Gleisüberwachung. 305,7 Mio. $ Umsatz, 15,6 Mio. $ operativer Gewinn." },
-      { "name": "Infrastruktur", "icon": "building", "umsatz": 234.3, "gewinn": 15.8, "text": "Betonfertigteile, Brückenteile aus Stahl und Rohrbeschichtung. 234,3 Mio. $ Umsatz, 15,8 Mio. $ operativer Gewinn." }
+      {
+        "name": "Bahn und Technik",
+        "icon": "truck",
+        "umsatz": 305.7,
+        "gewinn": 15.6,
+        "text": "Gleisteile, Schmiersysteme und Gleisüberwachung. 305,7 Mio. $ Umsatz, 15,6 Mio. $ operativer Gewinn."
+      },
+      {
+        "name": "Infrastruktur",
+        "icon": "building",
+        "umsatz": 234.3,
+        "gewinn": 15.8,
+        "text": "Betonfertigteile, Brückenteile aus Stahl und Rohrbeschichtung. 234,3 Mio. $ Umsatz, 15,8 Mio. $ operativer Gewinn."
+      }
     ]
   },
   "geldquellen": {
     "gj": 2025,
     "items": [
-      { "name": "Gleisprodukte", "icon": "truck", "anteil": 35, "text": "Schienen, isolierte Schienenstöße und Zubehör für Güter- und Personenbahnen." },
-      { "name": "Betonfertigteile", "icon": "building", "anteil": 30, "text": "Marke CXT: Toilettenhäuschen für Parks, Lärmschutzwände, Wände und Brückenträger." },
-      { "name": "Reibungstechnik", "icon": "drop", "anteil": 15, "text": "Systeme, die Schmiermittel zwischen Rad und Schiene bringen und so Verschleiß senken." },
-      { "name": "Stahlprodukte", "icon": "factory", "anteil": 13, "text": "Brückenteile aus Stahl, Schutzbeschichtung für Pipelines und Rohre für Brunnen." },
-      { "name": "Technik und Service", "icon": "eye", "anteil": 7, "text": "Überwachung von Gleisen und Rädern, Anzeigen und Steuertechnik für Bahnen." }
+      {
+        "name": "Gleisprodukte",
+        "icon": "truck",
+        "anteil": 35,
+        "text": "Schienen, isolierte Schienenstöße und Zubehör für Güter- und Personenbahnen."
+      },
+      {
+        "name": "Betonfertigteile",
+        "icon": "building",
+        "anteil": 30,
+        "text": "Marke CXT: Toilettenhäuschen für Parks, Lärmschutzwände, Wände und Brückenträger."
+      },
+      {
+        "name": "Reibungstechnik",
+        "icon": "drop",
+        "anteil": 15,
+        "text": "Systeme, die Schmiermittel zwischen Rad und Schiene bringen und so Verschleiß senken."
+      },
+      {
+        "name": "Stahlprodukte",
+        "icon": "factory",
+        "anteil": 13,
+        "text": "Brückenteile aus Stahl, Schutzbeschichtung für Pipelines und Rohre für Brunnen."
+      },
+      {
+        "name": "Technik und Service",
+        "icon": "eye",
+        "anteil": 7,
+        "text": "Überwachung von Gleisen und Rädern, Anzeigen und Steuertechnik für Bahnen."
+      }
     ]
   },
   "schaetzfrage": {
@@ -35,23 +82,75 @@
     "text": "Rund 11 % des Umsatzes kamen 2025 aus dem Ausland, 2024 waren es noch 14 %."
   },
   "staerken": [
-    { "icon": "clock", "titel": "Lange Geschichte", "kurz": "Gegründet 1902.", "text": "Die Firma beliefert Bahnen seit mehr als 120 Jahren und kennt die Anforderungen von Güter- und Personenbahnen genau." },
-    { "icon": "building", "titel": "Wachsendes Betongeschäft", "kurz": "Fertigteile legten 2025 zu.", "text": "Der Umsatz mit Betonfertigteilen stieg 2025 von 136,0 auf 163,1 Mio. $. 2025 kam ein neues Werk in Florida dazu." },
-    { "icon": "shield", "titel": "Geschützte Technik", "kurz": "Patente in mehreren Sparten.", "text": "Patente und Marken gibt es vor allem bei Reibungstechnik, Gleisüberwachung und Betonfertigteilen." }
+    {
+      "icon": "down",
+      "titel": "Wenig Schulden",
+      "kurz": "28,7 Mio. $ Ende September 2026.",
+      "text": "Die Schulden sanken binnen eines Jahres um 30,0 Mio. $ auf 28,7 Mio. $ am 30.09.2026, laut Firma der tiefste Stand seit über zehn Jahren."
+    },
+    {
+      "icon": "building",
+      "titel": "Wachsendes Betongeschäft",
+      "kurz": "Zukauf im Oktober 2026.",
+      "text": "Der Umsatz mit Betonfertigteilen stieg 2025 von 136,0 auf 163,1 Mio. $. Im Oktober 2026 kaufte die Tochter CXT das Abwasser-Fertigteilgeschäft von Dulworth für 52,2 Mio. $."
+    },
+    {
+      "icon": "shield",
+      "titel": "Geschützte Technik",
+      "kurz": "Patente in mehreren Sparten.",
+      "text": "Patente und Marken gibt es vor allem bei Reibungstechnik, Gleisüberwachung und Betonfertigteilen."
+    }
   ],
   "risiken": [
-    { "icon": "down", "titel": "Schwankende Bahnaufträge", "kurz": "Bahnumsatz 2025 gesunken.", "text": "Der Umsatz der Bahnsparte fiel 2025 um 6,5 %, weil Kunden in der ersten Jahreshälfte weniger bestellten." },
-    { "icon": "factory", "titel": "Stahlpreise und Zölle", "kurz": "Rohstoff ist ein Kostenfaktor.", "text": "Viele Produkte bestehen aus Stahl. Preise, Verfügbarkeit und Zölle schwanken und drücken bei Anstieg auf die Marge." },
-    { "icon": "users", "titel": "Wenige große Kunden", "kurz": "Bahnen geben den Takt vor.", "text": "Kürzen große Bahngesellschaften ihre Investitionen, sinken Bestellungen. Laut Bericht hängt die Firma von Schlüsselkunden ab." }
+    {
+      "icon": "down",
+      "titel": "Schwankende Bahnaufträge",
+      "kurz": "Auf und ab je nach Bestellungen.",
+      "text": "Der Bahnumsatz fiel 2025 um 6,5 % und stieg in den ersten neun Monaten 2026 um 20,2 %. Der Auftragsbestand der Bahnsparte lag Ende September 2026 aber 9,8 % unter Vorjahr."
+    },
+    {
+      "icon": "factory",
+      "titel": "Stahlpreise und Zölle",
+      "kurz": "Rohstoff ist ein Kostenfaktor.",
+      "text": "Viele Produkte bestehen aus Stahl. Preise, Verfügbarkeit und Zölle schwanken und drücken bei Anstieg auf die Marge."
+    },
+    {
+      "icon": "users",
+      "titel": "Wenige große Kunden",
+      "kurz": "Bahnen geben den Takt vor.",
+      "text": "Kürzen große Bahngesellschaften ihre Investitionen, sinken Bestellungen. Laut Bericht hängt die Firma von Schlüsselkunden ab."
+    }
   ],
   "quiz": {
     "frage": "Was stellt die Betonsparte unter der Marke CXT unter anderem her?",
-    "optionen": ["Toilettenhäuschen", "Windräder", "Garagentore"],
+    "optionen": [
+      "Toilettenhäuschen",
+      "Windräder",
+      "Garagentore"
+    ],
     "richtig": 0,
     "text": "CXT baut fertige Toiletten- und Kioskgebäude für Nationalparks, Landesparks und Gemeinden."
   },
   "belege": [
-    { "titel": "L.B. Foster: Jahresbericht 10-K 2025 (Note 2, Sparten und Umsatz nach Produktlinien)", "url": "https://www.sec.gov/Archives/edgar/data/352825/000035282526000016/fstr-20251231.htm", "abgerufen": "2026-12-06" },
-    { "titel": "SEC EDGAR: Firmenseite L.B. Foster mit Pflichtmitteilungen", "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=FSTR&type=10-K", "abgerufen": "2026-12-06" }
+    {
+      "titel": "L.B. Foster: Jahresbericht 10-K 2025 (Note 2, Sparten und Umsatz nach Produktlinien)",
+      "url": "https://www.sec.gov/Archives/edgar/data/352825/000035282526000016/fstr-20251231.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "L.B. Foster: Ergebnisse drittes Quartal 2026 (Pressemitteilung, 04.11.2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/352825/000035282526000055/ex-991q32026.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "L.B. Foster: Quartalsbericht bis 30.09.2026 (Form 10-Q)",
+      "url": "https://www.sec.gov/Archives/edgar/data/352825/000035282526000058/fstr-20260930.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "L.B. Foster: Kauf des Geschäfts von Dulworth Enterprises (Form 8-K, 29.10.2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/352825/000035282526000053/fstr-20261028.htm",
+      "abgerufen": "2026-12-09"
+    }
   ]
 }

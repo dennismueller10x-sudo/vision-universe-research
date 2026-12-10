@@ -1,23 +1,57 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "FRPH",
-  "stand": "2026-12-06",
+  "stand": "2026-12-09",
+  "datenstand": "2026-09-30",
   "hook": "Ein Immobilienkonzern, der am meisten an *Steinbrüchen* verdient.",
   "satz": "FRP Holdings vermietet Wohnungen in Washington und Greenville, Lagerhallen bei Baltimore und Land, auf dem Steinbrüche Schotter und Sand abbauen.",
   "karte": "Wohnungen, Lager und Steinbrüche",
   "bausteine": [
-    { "icon": "home", "name": "Wohnungen" },
-    { "icon": "gem", "name": "Steinbrüche" },
-    { "icon": "box", "name": "Lagerhallen" }
+    {
+      "icon": "home",
+      "name": "Wohnungen"
+    },
+    {
+      "icon": "gem",
+      "name": "Steinbrüche"
+    },
+    {
+      "icon": "box",
+      "name": "Lagerhallen"
+    }
   ],
   "segmente": {
     "gj": 2025,
     "einheit": "Mio. $",
     "items": [
-      { "name": "Wohnungen", "icon": "home", "umsatz": 21.9, "gewinn": 4.7, "text": "Beteiligungen an Wohnhäusern mit 1.827 Wohnungen. 21,9 Mio. $ Umsatz, 4,7 Mio. $ Gewinn vor Verwaltung." },
-      { "name": "Abbauland", "icon": "gem", "umsatz": 14.4, "gewinn": 13.3, "text": "Steinbruchfirmen zahlen Abgaben je Tonne Gestein. 14,4 Mio. $ Umsatz, 13,3 Mio. $ Gewinn vor Verwaltung." },
-      { "name": "Gewerbe", "icon": "box", "umsatz": 5.2, "gewinn": 1.7, "text": "Lagerhallen und ein Bürohaus in Maryland. 5,2 Mio. $ Umsatz, 1,7 Mio. $ Gewinn vor Verwaltung." },
-      { "name": "Projektentwicklung", "icon": "building", "umsatz": 1.5, "gewinn": -2.0, "text": "Grundstücke und neue Bauprojekte. 1,5 Mio. $ Umsatz, 2,0 Mio. $ Verlust vor Verwaltung." }
+      {
+        "name": "Wohnungen",
+        "icon": "home",
+        "umsatz": 21.9,
+        "gewinn": 4.7,
+        "text": "Beteiligungen an Wohnhäusern mit 1.827 Wohnungen. 21,9 Mio. $ Umsatz, 4,7 Mio. $ Gewinn vor Verwaltung."
+      },
+      {
+        "name": "Abbauland",
+        "icon": "gem",
+        "umsatz": 14.4,
+        "gewinn": 13.3,
+        "text": "Steinbruchfirmen zahlen Abgaben je Tonne Gestein. 14,4 Mio. $ Umsatz, 13,3 Mio. $ Gewinn vor Verwaltung."
+      },
+      {
+        "name": "Gewerbe",
+        "icon": "box",
+        "umsatz": 5.2,
+        "gewinn": 1.7,
+        "text": "Lagerhallen und ein Bürohaus in Maryland. 5,2 Mio. $ Umsatz, 1,7 Mio. $ Gewinn vor Verwaltung."
+      },
+      {
+        "name": "Projektentwicklung",
+        "icon": "building",
+        "umsatz": 1.5,
+        "gewinn": -2.0,
+        "text": "Grundstücke und neue Bauprojekte. 1,5 Mio. $ Umsatz, 2,0 Mio. $ Verlust vor Verwaltung."
+      }
     ]
   },
   "schaetzfrage": {
@@ -27,23 +61,75 @@
     "text": "13,3 von 17,7 Mio. $ Spartengewinn vor Verwaltungskosten kamen 2025 aus den Abgaben für Steinbrüche."
   },
   "staerken": [
-    { "icon": "gem", "titel": "Abgaben ohne viel Aufwand", "kurz": "14 Steinbrüche auf eigenem Land.", "text": "FRP besitzt rund 16.640 Acres mit 14 Steinbrüchen in Florida, Georgia und Virginia. Die Betreiber bauen ab, FRP kassiert Abgaben je Tonne." },
-    { "icon": "home", "titel": "Gut vermietete Wohnungen", "kurz": "93 % der Wohnungen belegt.", "text": "Die sechs Wohnanlagen, unter anderem gegenüber dem Baseballstadion Nationals Park in Washington, waren Ende 2025 zu 93 % vermietet." },
-    { "icon": "bank", "titel": "Viel Bargeld", "kurz": "105,4 Mio. $ Kasse Ende 2025.", "text": "Ende 2025 hatte FRP 105,4 Mio. $ an Barmitteln. Das Geld fließt in neue Lagerhallen und Wohnprojekte." }
+    {
+      "icon": "gem",
+      "titel": "Abgaben ohne viel Aufwand",
+      "kurz": "14 Steinbrüche auf eigenem Land.",
+      "text": "FRP besitzt rund 16.640 Acres mit 14 Steinbrüchen in Florida, Georgia und Virginia. Die Betreiber bauen ab, FRP kassiert Abgaben je Tonne."
+    },
+    {
+      "icon": "home",
+      "titel": "Gut vermietete Wohnungen",
+      "kurz": "93 % der Wohnungen belegt.",
+      "text": "Die Wohnanlagen, unter anderem gegenüber dem Baseballstadion Nationals Park in Washington, waren im dritten Quartal 2026 im Schnitt zu 93,0 % vermietet."
+    },
+    {
+      "icon": "up",
+      "titel": "Abgaben steigen",
+      "kurz": "Plus 12,3 % in neun Monaten 2026.",
+      "text": "Die Einnahmen aus dem Abbauland stiegen in den ersten neun Monaten 2026 von 10,5 auf 11,8 Mio. $, vor allem durch höhere Erlöse je Tonne."
+    }
   ],
   "risiken": [
-    { "icon": "users", "titel": "Ein großer Mieter", "kurz": "Vulcan bringt 26 % des Umsatzes.", "text": "Der Baustoffkonzern Vulcan Materials brachte 2025 26 % des Konzernumsatzes. Fällt er aus oder zahlt weniger, trifft das FRP stark." },
-    { "icon": "building", "titel": "Neubau kostet erst", "kurz": "Gewinn 2025 fast halbiert.", "text": "Der Gewinn fiel 2025 von 6,4 auf 3,3 Mio. $, auch wegen Kosten für den Kauf von Altman Logistics. Laut Management drücken neue Projekte vorerst die Ergebnisse." },
-    { "icon": "down", "titel": "Abhängig vom Bau", "kurz": "Abbau folgt der Bautätigkeit.", "text": "Die Abgaben hängen davon ab, wie viel Schotter und Sand für Häuser, Straßen und Gewerbebau gebraucht wird. 2025 wurden 500.000 Tonnen weniger abgebaut." }
+    {
+      "icon": "users",
+      "titel": "Ein großer Mieter",
+      "kurz": "Vulcan bringt 26 % des Umsatzes.",
+      "text": "Der Baustoffkonzern Vulcan Materials brachte 2025 26 % des Konzernumsatzes. Fällt er aus oder zahlt weniger, trifft das FRP stark."
+    },
+    {
+      "icon": "building",
+      "titel": "Neubau kostet erst",
+      "kurz": "Verlust in neun Monaten 2026.",
+      "text": "In den ersten neun Monaten 2026 stand ein Verlust von 1,1 Mio. $. Die Schulden stiegen seit Ende 2025 von 192,6 auf 231,7 Mio. $, Projekte im Bau von 45,0 auf 112,8 Mio. $."
+    },
+    {
+      "icon": "down",
+      "titel": "Abhängig vom Bau",
+      "kurz": "Abbau folgt der Bautätigkeit.",
+      "text": "Die Abgaben hängen davon ab, wie viel Schotter und Sand für Häuser, Straßen und Gewerbebau gebraucht wird. 2025 wurden 500.000 Tonnen weniger abgebaut."
+    }
   ],
   "quiz": {
     "frage": "Welche Sparte von FRP bringt den meisten Umsatz?",
-    "optionen": ["Wohnungen", "Abbauland", "Lagerhallen"],
+    "optionen": [
+      "Wohnungen",
+      "Abbauland",
+      "Lagerhallen"
+    ],
     "richtig": 0,
     "text": "Die Wohnungen brachten 2025 21,9 von 42,8 Mio. $ Umsatz. Den meisten Gewinn bringt aber das Abbauland."
   },
   "belege": [
-    { "titel": "FRP Holdings: Jahresbericht Form 10-K 2025 (Sparten, Steinbrüche, Wohnanlagen, Risiken)", "url": "https://www.sec.gov/Archives/edgar/data/844059/000084405926000037/frph-20251231.htm", "abgerufen": "2026-12-06" },
-    { "titel": "FRP Holdings: Ergebnisse 2025 (Pressemitteilung, Anlage zum 8-K)", "url": "https://www.sec.gov/Archives/edgar/data/844059/000084405926000030/frph-20260304xexx99.htm", "abgerufen": "2026-12-06" }
+    {
+      "titel": "FRP Holdings: Jahresbericht Form 10-K 2025 (Sparten, Steinbrüche, Wohnanlagen, Risiken)",
+      "url": "https://www.sec.gov/Archives/edgar/data/844059/000084405926000037/frph-20251231.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "FRP Holdings: Ergebnisse drittes Quartal 2026 (Pressemitteilung, 04.11.2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/844059/000084405926000090/frph-20261104xexx99.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "FRP Holdings: Quartalsbericht bis 30.09.2026 (Form 10-Q)",
+      "url": "https://www.sec.gov/Archives/edgar/data/844059/000084405926000093/frph-20260930.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "FRP Holdings: Ergebnisse 2025 (Pressemitteilung, Anlage zum 8-K)",
+      "url": "https://www.sec.gov/Archives/edgar/data/844059/000084405926000030/frph-20260304xexx99.htm",
+      "abgerufen": "2026-12-09"
+    }
   ]
 }

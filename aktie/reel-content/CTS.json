@@ -1,22 +1,51 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "CTS",
-  "stand": "2026-12-06",
+  "stand": "2026-12-09",
   "hook": "Ein Autozulieferer, der sich Richtung *Medizin* und Militär bewegt.",
   "satz": "US-Hersteller von Sensoren, Verbindungs- und Antriebsteilen für Fahrzeuge, Industrie, Medizintechnik sowie Luftfahrt und Verteidigung.",
   "karte": "Sensoren und Bauteile",
   "bausteine": [
-    { "icon": "eye", "name": "Sensoren" },
-    { "icon": "loop", "name": "Verbinden" },
-    { "icon": "gear", "name": "Bewegen" }
+    {
+      "icon": "eye",
+      "name": "Sensoren"
+    },
+    {
+      "icon": "loop",
+      "name": "Verbinden"
+    },
+    {
+      "icon": "gear",
+      "name": "Bewegen"
+    }
   ],
   "geldquellen": {
     "gj": 2025,
     "items": [
-      { "name": "Transport", "icon": "car", "anteil": 43, "text": "Bauteile für Autos und Nutzfahrzeuge. 2024 waren es noch 49 % vom Umsatz." },
-      { "name": "Industrie", "icon": "factory", "anteil": 26, "text": "Sensoren und Bauteile für Maschinen und Anlagen." },
-      { "name": "Medizin", "icon": "health", "anteil": 16, "text": "Bauteile für Medizingeräte; im vierten Quartal 2025 plus 41 %." },
-      { "name": "Luftfahrt & Verteidigung", "icon": "plane", "anteil": 15, "text": "Teile für Flugzeuge und Verteidigungstechnik." }
+      {
+        "name": "Transport",
+        "icon": "car",
+        "anteil": 43,
+        "text": "Bauteile für Autos und Nutzfahrzeuge. 2024 waren es noch 49 % vom Umsatz."
+      },
+      {
+        "name": "Industrie",
+        "icon": "factory",
+        "anteil": 26,
+        "text": "Sensoren und Bauteile für Maschinen und Anlagen."
+      },
+      {
+        "name": "Medizin",
+        "icon": "health",
+        "anteil": 16,
+        "text": "Bauteile für Medizingeräte; im vierten Quartal 2025 plus 41 %."
+      },
+      {
+        "name": "Luftfahrt & Verteidigung",
+        "icon": "plane",
+        "anteil": 15,
+        "text": "Teile für Flugzeuge und Verteidigungstechnik."
+      }
     ]
   },
   "schaetzfrage": {
@@ -26,24 +55,86 @@
     "text": "Toyota stand 2025 für 11,2 % des Umsatzes, Cummins für 8,4 %."
   },
   "staerken": [
-    { "icon": "chart", "titel": "Breitere Aufstellung", "kurz": "57 % nicht mehr aus Fahrzeugen.", "text": "Industrie, Medizin sowie Luftfahrt und Verteidigung brachten 2025 zusammen 57 % vom Umsatz; diese Märkte wuchsen um 16 %." },
-    { "icon": "health", "titel": "Medizin wächst", "kurz": "Plus 41 % im vierten Quartal.", "text": "Der Umsatz mit Medizinkunden stieg im vierten Quartal 2025 um 41 % zum Vorjahr; der Anteil am Jahresumsatz lag bei 16 %." },
-    { "icon": "pct", "titel": "Solide Marge", "kurz": "12,1 % Nettogewinn vom Umsatz.", "text": "2025 blieben 65 Mio. $ Nettogewinn bei 541 Mio. $ Umsatz. Die bereinigte EBITDA-Marge lag bei 22,8 %." }
+    {
+      "icon": "chart",
+      "titel": "Breitere Aufstellung",
+      "kurz": "60 % nicht mehr aus Fahrzeugen.",
+      "text": "Industrie, Medizin sowie Luftfahrt und Verteidigung brachten 2025 zusammen 57 % vom Umsatz, im dritten Quartal 2026 schon 60 %."
+    },
+    {
+      "icon": "health",
+      "titel": "Zukauf in der Medizin",
+      "kurz": "Millar für 50 Mio. $ übernommen.",
+      "text": "Am 23.10.2026 schloss CTS die Übernahme von Millar ab, einem Hersteller von Drucksensoren für Medizingeräte: 50 Mio. $ ohne übernommene Kasse und Schulden, plus erfolgsabhängige Zahlungen."
+    },
+    {
+      "icon": "pct",
+      "titel": "Höhere Marge 2026",
+      "kurz": "Neun Monate: 54,1 Mio. $ Gewinn.",
+      "text": "In den ersten neun Monaten 2026 stieg der Umsatz auf 433,6 Mio. $ (Vorjahr 404,0) und der Nettogewinn auf 54,1 Mio. $ (Vorjahr 45,6), darin 12,5 Mio. $ Versicherungszahlung."
+    }
   ],
   "risiken": [
-    { "icon": "users", "titel": "Wenige Großkunden", "kurz": "Toyota und Cummins: fast 20 %.", "text": "Toyota brachte 2025 11,2 % und Cummins 8,4 % des Umsatzes. Weniger Aufträge eines dieser Kunden wären deutlich spürbar." },
-    { "icon": "car", "titel": "Schwächeres Autogeschäft", "kurz": "Transport minus 7 %.", "text": "Der Umsatz im größten Markt Transport sank 2025 um 7 %. Fahrzeugmärkte sind zyklisch und schwanken mit der Konjunktur." },
-    { "icon": "globe", "titel": "Zölle und Rohstoffe", "kurz": "Handelsstreit trifft Kosten.", "text": "Höhere Zölle können Preise und Nachfrage belasten. China hat die Ausfuhr bestimmter Rohstoffe schon beschränkt und könnte das wieder tun." }
+    {
+      "icon": "users",
+      "titel": "Wenige Großkunden",
+      "kurz": "Toyota und Cummins: fast 20 %.",
+      "text": "Toyota brachte 2025 11,2 % und Cummins 8,4 % des Umsatzes. Weniger Aufträge eines dieser Kunden wären deutlich spürbar."
+    },
+    {
+      "icon": "car",
+      "titel": "Zyklisches Autogeschäft",
+      "kurz": "Transport 2025 minus 7 %.",
+      "text": "Der Umsatz im Markt Transport sank 2025 um 7 % und lag im dritten Quartal 2026 nur 2 % über dem Vorjahr. Fahrzeugmärkte schwanken mit der Konjunktur."
+    },
+    {
+      "icon": "globe",
+      "titel": "Zölle und Rohstoffe",
+      "kurz": "Handelsstreit trifft Kosten.",
+      "text": "Höhere Zölle können Preise und Nachfrage belasten. China hat die Ausfuhr bestimmter Rohstoffe schon beschränkt und könnte das wieder tun."
+    }
   ],
   "quiz": {
     "frage": "Welcher Markt ist für CTS der größte?",
-    "optionen": ["Medizin", "Transport", "Industrie"],
+    "optionen": [
+      "Medizin",
+      "Transport",
+      "Industrie"
+    ],
     "richtig": 1,
     "text": "Transport brachte 2025 43 % vom Umsatz, 2024 waren es noch 49 %."
   },
   "belege": [
-    { "titel": "CTS Corp: Jahresbericht 2025 (Form 10-K, Umsatz nach Endmärkten, Großkunden, Risiken)", "url": "https://www.sec.gov/Archives/edgar/data/26058/000119312526067039/cts-20251231.htm", "abgerufen": "2026-12-06" },
-    { "titel": "CTS Announces Fourth Quarter and Full Year 2025 Results", "url": "https://www.financialcontent.com/article/gnwcq-2026-2-10-cts-announces-fourth-quarter-and-full-year-2025-results", "abgerufen": "2026-12-06" },
-    { "titel": "CTS: Ergebnisse viertes Quartal 2025 (Medizin +41 %)", "url": "https://finviz.com/news/305463/cts-announces-fourth-quarter-and-full-year-2025-results", "abgerufen": "2026-12-06" }
-  ]
+    {
+      "titel": "CTS Corp: Jahresbericht 2025 (Form 10-K, Umsatz nach Endmärkten, Großkunden, Risiken)",
+      "url": "https://www.sec.gov/Archives/edgar/data/26058/000119312526067039/cts-20251231.htm",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "CTS Announces Third Quarter 2026 Results (GlobeNewswire via FinancialContent)",
+      "url": "https://www.financialcontent.com/article/gnwcq-2026-10-27-cts-announces-third-quarter-2026-results",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "CTS Corporation Completes Acquisition of Millar (Pressemitteilung, 23.10.2026)",
+      "url": "https://s29.q4cdn.com/203066540/files/doc_news/2026/CTS-Corporation-Completes-Acquisition-of-Millar_Final.pdf",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "CTS Corporation Names COO Pratik Trivedi CEO and President (25.06.2026)",
+      "url": "https://finviz.com/news/363994/cts-corporation-names-coo-pratik-trivedi-ceo-and-president",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "SEC: CTS Corp, Meldungen (submissions)",
+      "url": "https://data.sec.gov/submissions/CIK0000026058.json",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "CTS Announces Fourth Quarter and Full Year 2025 Results",
+      "url": "https://www.financialcontent.com/article/gnwcq-2026-2-10-cts-announces-fourth-quarter-and-full-year-2025-results",
+      "abgerufen": "2026-12-06"
+    }
+  ],
+  "datenstand": "2026-09-30"
 }

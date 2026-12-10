@@ -1,35 +1,105 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "SPGI",
-  "stand": "2026-12-06",
+  "stand": "2026-12-09",
+  "datenstand": "2026-09-30",
   "hook": "Wer sich viel Geld leihen will, zahlt hier zuerst für eine *Note*.",
   "satz": "S&P Global bewertet die Kreditwürdigkeit von Firmen und Staaten, berechnet Börsenindizes wie den S&P 500 und liefert Finanz- und Rohstoffdaten.",
   "karte": "Ratings, Indizes und Finanzdaten",
   "bausteine": [
-    { "icon": "scale", "name": "Ratings" },
-    { "icon": "chart", "name": "Indizes" },
-    { "icon": "search", "name": "Daten" }
+    {
+      "icon": "scale",
+      "name": "Ratings"
+    },
+    {
+      "icon": "chart",
+      "name": "Indizes"
+    },
+    {
+      "icon": "search",
+      "name": "Daten"
+    }
   ],
   "segmente": {
     "gj": 2025,
     "einheit": "Mrd. $",
     "items": [
-      { "name": "Market Intelligence", "icon": "search", "umsatz": 4.92, "gewinn": 0.99, "text": "Finanzdaten und Analysewerkzeuge im Abo für Banken und Investoren. 4,9 Mrd. $ Umsatz, 1,0 Mrd. $ operativer Gewinn." },
-      { "name": "Ratings", "icon": "scale", "umsatz": 4.72, "gewinn": 3.01, "text": "Bonitätsnoten für Anleihen von Firmen und Staaten. 4,7 Mrd. $ Umsatz, 3,0 Mrd. $ operativer Gewinn." },
-      { "name": "Energie und Rohstoffe", "icon": "drop", "umsatz": 2.3, "gewinn": 0.94, "text": "Preisdaten und Analysen für Öl, Gas, Strom und Metalle. 2,3 Mrd. $ Umsatz, 0,9 Mrd. $ operativer Gewinn." },
-      { "name": "Indizes", "icon": "chart", "umsatz": 1.85, "gewinn": 1.27, "text": "Lizenzgebühren für Indizes wie S&P 500 und Dow Jones. 1,9 Mrd. $ Umsatz, 1,3 Mrd. $ operativer Gewinn." },
-      { "name": "Mobility", "icon": "car", "umsatz": 1.75, "gewinn": 0.38, "text": "Daten für die Autobranche, etwa Fahrzeughistorien. 1,7 Mrd. $ Umsatz, 0,4 Mrd. $ operativer Gewinn." }
+      {
+        "name": "Market Intelligence",
+        "icon": "search",
+        "umsatz": 4.92,
+        "gewinn": 0.99,
+        "text": "Finanzdaten und Analysewerkzeuge im Abo für Banken und Investoren. 4,9 Mrd. $ Umsatz, 1,0 Mrd. $ operativer Gewinn."
+      },
+      {
+        "name": "Ratings",
+        "icon": "scale",
+        "umsatz": 4.72,
+        "gewinn": 3.01,
+        "text": "Bonitätsnoten für Anleihen von Firmen und Staaten. 4,7 Mrd. $ Umsatz, 3,0 Mrd. $ operativer Gewinn."
+      },
+      {
+        "name": "Energie und Rohstoffe",
+        "icon": "drop",
+        "umsatz": 2.3,
+        "gewinn": 0.94,
+        "text": "Preisdaten und Analysen für Öl, Gas, Strom und Metalle. 2,3 Mrd. $ Umsatz, 0,9 Mrd. $ operativer Gewinn."
+      },
+      {
+        "name": "Indizes",
+        "icon": "chart",
+        "umsatz": 1.85,
+        "gewinn": 1.27,
+        "text": "Lizenzgebühren für Indizes wie S&P 500 und Dow Jones. 1,9 Mrd. $ Umsatz, 1,3 Mrd. $ operativer Gewinn."
+      },
+      {
+        "name": "Mobility",
+        "icon": "car",
+        "umsatz": 1.75,
+        "gewinn": 0.38,
+        "text": "Daten für die Autobranche, etwa Fahrzeughistorien. 1,7 Mrd. $ Umsatz, 0,4 Mrd. $ operativer Gewinn. Seit 01.07.2026 eigenständig."
+      }
     ]
   },
   "geldquellen": {
     "gj": 2025,
     "items": [
-      { "name": "Abos", "icon": "loop", "anteil": 51, "text": "Feste Gebühren für Daten, Analysen und Werkzeuge. 7,9 Mrd. $." },
-      { "name": "Gebühren je Geschäft", "icon": "card", "anteil": 21, "text": "Vor allem Ratings für neue Anleihen. Schwankt mit der Menge neuer Schulden. 3,1 Mrd. $." },
-      { "name": "Laufende Rating-Gebühr", "icon": "cal", "anteil": 13, "text": "Jährliche Überwachung bestehender Ratings und ähnliche Entgelte. 2,1 Mrd. $." },
-      { "name": "Gebühr auf Fondsvermögen", "icon": "pct", "anteil": 8, "text": "Anbieter von Indexfonds zahlen einen Anteil am verwalteten Vermögen. 1,2 Mrd. $." },
-      { "name": "Wiederkehrend variabel", "icon": "chart", "anteil": 4, "text": "Verträge mit festem Rahmen, aber mengenabhängigem Entgelt. 0,6 Mrd. $." },
-      { "name": "Lizenzen nach Nutzung", "icon": "key", "anteil": 3, "text": "Gebühren von Börsen für Termingeschäfte auf Indizes. 0,4 Mrd. $." }
+      {
+        "name": "Abos",
+        "icon": "loop",
+        "anteil": 51,
+        "text": "Feste Gebühren für Daten, Analysen und Werkzeuge. 7,9 Mrd. $."
+      },
+      {
+        "name": "Gebühren je Geschäft",
+        "icon": "card",
+        "anteil": 21,
+        "text": "Vor allem Ratings für neue Anleihen. Schwankt mit der Menge neuer Schulden. 3,1 Mrd. $."
+      },
+      {
+        "name": "Laufende Rating-Gebühr",
+        "icon": "cal",
+        "anteil": 13,
+        "text": "Jährliche Überwachung bestehender Ratings und ähnliche Entgelte. 2,1 Mrd. $."
+      },
+      {
+        "name": "Gebühr auf Fondsvermögen",
+        "icon": "pct",
+        "anteil": 8,
+        "text": "Anbieter von Indexfonds zahlen einen Anteil am verwalteten Vermögen. 1,2 Mrd. $."
+      },
+      {
+        "name": "Wiederkehrend variabel",
+        "icon": "chart",
+        "anteil": 4,
+        "text": "Verträge mit festem Rahmen, aber mengenabhängigem Entgelt. 0,6 Mrd. $."
+      },
+      {
+        "name": "Lizenzen nach Nutzung",
+        "icon": "key",
+        "anteil": 3,
+        "text": "Gebühren von Börsen für Termingeschäfte auf Indizes. 0,4 Mrd. $."
+      }
     ]
   },
   "schaetzfrage": {
@@ -39,24 +109,80 @@
     "text": "Die Rating-Sparte machte 2025 aus 4,7 Mrd. $ Umsatz 3,0 Mrd. $ operativen Gewinn."
   },
   "staerken": [
-    { "icon": "scale", "titel": "Ratings sind fast Pflicht", "kurz": "Viele Investoren verlangen eine Note.", "text": "Große Anleihen kommen kaum ohne Bonitätsnote einer anerkannten Agentur an den Markt. Nur wenige Agenturen haben dieses Gewicht." },
-    { "icon": "chart", "titel": "Indizes als Marke", "kurz": "Der S&P 500 ist Maßstab weltweit.", "text": "Indexfonds und Terminbörsen zahlen Lizenzgebühren für die Nutzung der Indizes. Die Indexsparte machte 2025 aus 1,9 Mrd. $ Umsatz 1,3 Mrd. $ Gewinn." },
-    { "icon": "loop", "titel": "Viel Abo-Umsatz", "kurz": "Rund die Hälfte kommt aus Abos.", "text": "51 % des Umsatzes stammten 2025 aus Abonnements. Diese Erlöse fallen regelmäßig an und schwanken weniger als Gebühren je Geschäft." }
+    {
+      "icon": "scale",
+      "titel": "Ratings sind fast Pflicht",
+      "kurz": "Viele Investoren verlangen eine Note.",
+      "text": "Große Anleihen kommen kaum ohne Bonitätsnote einer anerkannten Agentur an den Markt. Nur wenige Agenturen haben dieses Gewicht."
+    },
+    {
+      "icon": "chart",
+      "titel": "Indizes als Marke",
+      "kurz": "Der S&P 500 ist Maßstab weltweit.",
+      "text": "Indexfonds und Terminbörsen zahlen Lizenzgebühren. 2025 machte die Indexsparte aus 1,9 Mrd. $ Umsatz 1,3 Mrd. $ Gewinn; in den neun Monaten bis 30.09.2026 wuchs ihr Umsatz um 19 %."
+    },
+    {
+      "icon": "loop",
+      "titel": "Viel Abo-Umsatz",
+      "kurz": "Rund die Hälfte kommt aus Abos.",
+      "text": "51 % des Umsatzes stammten 2025 aus Abonnements. Diese Erlöse fallen regelmäßig an und schwanken weniger als Gebühren je Geschäft."
+    }
   ],
   "risiken": [
-    { "icon": "down", "titel": "Abhängig vom Anleihemarkt", "kurz": "Weniger neue Schulden, weniger Ratings.", "text": "Geben Firmen wegen hoher Zinsen oder Unsicherheit weniger Anleihen aus, sinken die Gebühren je Geschäft in der gewinnstärksten Sparte." },
-    { "icon": "shield", "titel": "Aufsicht und Klagen", "kurz": "Ratingagenturen stehen unter Beobachtung.", "text": "Ratings werden von Behörden in vielen Ländern beaufsichtigt. Fehler bei Bewertungen können zu Verfahren und strengeren Regeln führen." },
-    { "icon": "loop", "titel": "Umbau des Konzerns", "kurz": "Mobility soll abgetrennt werden.", "text": "S&P Global hat angekündigt, die Sparte Mobility als eigenes Unternehmen abzutrennen. Ein solcher Umbau verursacht Kosten und Aufwand." }
+    {
+      "icon": "down",
+      "titel": "Abhängig vom Anleihemarkt",
+      "kurz": "Weniger neue Schulden, weniger Ratings.",
+      "text": "Geben Firmen weniger Anleihen aus, sinken die Gebühren der gewinnstärksten Sparte. In den neun Monaten bis 30.09.2026 wuchs der Rating-Umsatz um 11 %, im dritten Quartal nur um 2 %."
+    },
+    {
+      "icon": "shield",
+      "titel": "Aufsicht und Klagen",
+      "kurz": "Ratingagenturen stehen unter Beobachtung.",
+      "text": "Ratings werden von Behörden in vielen Ländern beaufsichtigt. Fehler bei Bewertungen können zu Verfahren und strengeren Regeln führen."
+    },
+    {
+      "icon": "loop",
+      "titel": "Umbau des Konzerns",
+      "kurz": "Nächste Abtrennung wird geprüft.",
+      "text": "Die Sparte Mobility ist seit 01.07.2026 ein eigenes Unternehmen. Im Oktober 2026 kündigte S&P Global an, auch für Capital IQ und verbundene Datengeschäfte eine Abtrennung zu prüfen."
+    }
   ],
   "quiz": {
     "frage": "Welche Sparte bringt den meisten operativen Gewinn?",
-    "optionen": ["Market Intelligence", "Indizes", "Ratings"],
+    "optionen": [
+      "Market Intelligence",
+      "Indizes",
+      "Ratings"
+    ],
     "richtig": 2,
     "text": "Ratings brachte 3,0 Mrd. $ operativen Gewinn, obwohl Market Intelligence mehr Umsatz macht."
   },
   "belege": [
-    { "titel": "S&P Global: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Mitteilung bei der SEC, Form 8-K)", "url": "https://www.sec.gov/Archives/edgar/data/64040/000006404026000007/a4q2025earningsrelease.htm", "abgerufen": "2026-12-06" },
-    { "titel": "S&P Global: Jahresbericht 2025 (Form 10-K)", "url": "https://www.sec.gov/Archives/edgar/data/64040/000006404026000013/spgi-20251231.htm", "abgerufen": "2026-12-06" },
-    { "titel": "S&P Global Reports Fourth Quarter and Full-Year 2025 Results", "url": "https://investor.spglobal.com/news-releases/news-details/2026/SP-Global-Reports-Fourth-Quarter-and-Full-Year-2025-Results/default.aspx", "abgerufen": "2026-12-06" }
+    {
+      "titel": "S&P Global: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Mitteilung bei der SEC, Form 8-K)",
+      "url": "https://www.sec.gov/Archives/edgar/data/64040/000006404026000007/a4q2025earningsrelease.htm",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "S&P Global: Jahresbericht 2025 (Form 10-K)",
+      "url": "https://www.sec.gov/Archives/edgar/data/64040/000006404026000013/spgi-20251231.htm",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "S&P Global: Ergebnisse drittes Quartal 2026 und Prüfung für Capital IQ (8-K, Anlage 99)",
+      "url": "https://www.sec.gov/Archives/edgar/data/64040/000006404026000053/spgi3q2026-earningsrelease.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "S&P Global: Quartalsbericht drittes Quartal 2026 (Form 10-Q)",
+      "url": "https://www.sec.gov/Archives/edgar/data/64040/000006404026000058/spgi-20260930.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "S&P Global: Abtrennung von Mobility Global abgeschlossen (8-K, Anlage 99.1, 01.07.2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/64040/000110465926080005/tm2619099d1_ex99-1.htm",
+      "abgerufen": "2026-12-09"
+    }
   ]
 }

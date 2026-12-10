@@ -1,24 +1,64 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "CNA",
-  "stand": "2026-12-06",
+  "stand": "2026-12-09",
+  "datenstand": "2026-09-30",
   "hook": "Ein Versicherer, der mehr an *Zinsen* verdient als am Versichern.",
   "satz": "CNA ist einer der größten US-Versicherer für Firmen und Freiberufler und deckt Sach-, Haftpflicht- und Berufsrisiken in den USA, Kanada und Europa.",
   "karte": "Versicherer für Firmen",
   "bausteine": [
-    { "icon": "building", "name": "Firmenkunden" },
-    { "icon": "scale", "name": "Haftpflicht" },
-    { "icon": "coin", "name": "Kapitalanlage" }
+    {
+      "icon": "building",
+      "name": "Firmenkunden"
+    },
+    {
+      "icon": "scale",
+      "name": "Haftpflicht"
+    },
+    {
+      "icon": "coin",
+      "name": "Kapitalanlage"
+    }
   ],
   "geldquellen": {
     "gj": 2025,
     "items": [
-      { "name": "Commercial", "icon": "building", "anteil": 38, "text": "Versicherung für kleine und mittlere Firmen und den Bau. 5.695 Mio. $ verdiente Prämien." },
-      { "name": "Specialty", "icon": "scale", "anteil": 23, "text": "Berufs- und Managerhaftpflicht. 3.472 Mio. $ verdiente Prämien." },
-      { "name": "Kapitalerträge", "icon": "coin", "anteil": 17, "text": "Zinsen und Erträge aus angelegten Prämien: 2.557 Mio. $." },
-      { "name": "International", "icon": "globe", "anteil": 9, "text": "Kanada, Europa und Lloyd's-Syndikat Hardy. 1.311 Mio. $ verdiente Prämien." },
-      { "name": "Pflege-Altbestand", "icon": "health", "anteil": 3, "text": "Auslaufende Pflegeversicherungen (Life & Group). 423 Mio. $ Prämien." },
-      { "name": "Übrige Erträge", "icon": "dots", "anteil": 10, "text": "Unter anderem Erlöse aus Garantieverträgen und sonstige Erträge." }
+      {
+        "name": "Commercial",
+        "icon": "building",
+        "anteil": 38,
+        "text": "Versicherung für kleine und mittlere Firmen und den Bau. 5.695 Mio. $ verdiente Prämien."
+      },
+      {
+        "name": "Specialty",
+        "icon": "scale",
+        "anteil": 23,
+        "text": "Berufs- und Managerhaftpflicht. 3.472 Mio. $ verdiente Prämien."
+      },
+      {
+        "name": "Kapitalerträge",
+        "icon": "coin",
+        "anteil": 17,
+        "text": "Zinsen und Erträge aus angelegten Prämien: 2.557 Mio. $."
+      },
+      {
+        "name": "International",
+        "icon": "globe",
+        "anteil": 9,
+        "text": "Kanada, Europa und Lloyd's-Syndikat Hardy. 1.311 Mio. $ verdiente Prämien."
+      },
+      {
+        "name": "Pflege-Altbestand",
+        "icon": "health",
+        "anteil": 3,
+        "text": "Auslaufende Pflegeversicherungen (Life & Group). 423 Mio. $ Prämien."
+      },
+      {
+        "name": "Übrige Erträge",
+        "icon": "dots",
+        "anteil": 10,
+        "text": "Unter anderem Erlöse aus Garantieverträgen und sonstige Erträge."
+      }
     ]
   },
   "schaetzfrage": {
@@ -28,23 +68,75 @@
     "text": "1.581 Mio. $ Kapitalerträge gegen 551 Mio. $ Versicherungsgewinn, beides vor Steuern."
   },
   "staerken": [
-    { "icon": "star", "titel": "Rekordergebnis", "kurz": "Drittes Rekordjahr in Folge.", "text": "Der Kerngewinn erreichte 2025 mit 1.342 Mio. $ den dritten Rekord in Folge. Der Nettogewinn stieg auf 1.278 Mio. $." },
-    { "icon": "coin", "titel": "Hohe Kapitalerträge", "kurz": "2.557 Mio. $ im Jahr 2025.", "text": "CNA legt die Prämien bis zur Schadenszahlung an. Die Erträge daraus stiegen 2025 um 60 Mio. $." },
-    { "icon": "up", "titel": "Prämien wachsen", "kurz": "Nettoprämien plus 5 %.", "text": "Die gebuchten Nettoprämien der Sachsparten stiegen 2025 von 10.176 auf 10.683 Mio. $." }
+    {
+      "icon": "star",
+      "titel": "Rekordjahr 2025",
+      "kurz": "Drittes Rekordjahr in Folge.",
+      "text": "Der Kerngewinn erreichte 2025 mit 1.342 Mio. $ den dritten Rekord in Folge. In den neun Monaten bis 30.09.2026 lag er bei 752 Mio. $ nach 1.020 Mio. $ im Vorjahreszeitraum."
+    },
+    {
+      "icon": "coin",
+      "titel": "Hohe Kapitalerträge",
+      "kurz": "1.946 Mio. $ in neun Monaten.",
+      "text": "CNA legt die Prämien bis zur Schadenszahlung an. In den neun Monaten bis 30.09.2026 brachte das 1.946 Mio. $, nach 1.904 Mio. $ ein Jahr zuvor."
+    },
+    {
+      "icon": "up",
+      "titel": "Prämien wachsen",
+      "kurz": "Nettoprämien plus 5 %.",
+      "text": "Die gebuchten Nettoprämien der Sachsparten stiegen 2025 von 10.176 auf 10.683 Mio. $."
+    }
   ],
   "risiken": [
-    { "icon": "bolt", "titel": "Katastrophen", "kurz": "2,3 Punkte der Quote 2025.", "text": "Stürme und andere Katastrophen kosteten 2025 2,3 Prozentpunkte der Schaden-Kosten-Quote, im Jahr davor 3,6 Punkte. Das schwankt stark." },
-    { "icon": "scale", "titel": "Nachreservierung", "kurz": "Alte Schäden wurden teurer.", "text": "Bei Specialty stieg die kombinierte Quote 2025 von 92,6 auf 95,3 %, auch weil Schäden aus früheren Jahren teurer ausfielen als angenommen." },
-    { "icon": "health", "titel": "Pflege-Altbestand", "kurz": "Verlust bei Life & Group.", "text": "Die auslaufenden Pflegeversicherungen machten 2025 einen Kernverlust von 44 Mio. $. Steigende Pflegekosten können das verschärfen." }
+    {
+      "icon": "bolt",
+      "titel": "Katastrophen",
+      "kurz": "78 Mio. $ im dritten Quartal 2026.",
+      "text": "Katastrophen kosteten im dritten Quartal 2026 vor Steuern 78 Mio. $ nach 41 Mio. $. Die Schaden-Kosten-Quote der Sachsparten stieg auf 97,0 % nach 92,8 %."
+    },
+    {
+      "icon": "scale",
+      "titel": "Nachreservierung",
+      "kurz": "Alte Schäden wurden teurer.",
+      "text": "Bei Specialty stieg die kombinierte Quote 2025 von 92,6 auf 95,3 %, auch weil Schäden aus früheren Jahren teurer ausfielen als angenommen."
+    },
+    {
+      "icon": "health",
+      "titel": "Pflege-Altbestand",
+      "kurz": "171 Mio. $ Kernverlust im 3. Quartal.",
+      "text": "Die auslaufenden Pflegeversicherungen machten im dritten Quartal 2026 einen Kernverlust von 171 Mio. $, vor allem wegen neuer Annahmen zu den Reserven (137 Mio. $ nach Steuern)."
+    }
   ],
   "quiz": {
     "frage": "Welche Sparte bringt CNA die meisten Prämien?",
-    "optionen": ["Specialty", "Commercial", "International"],
+    "optionen": [
+      "Specialty",
+      "Commercial",
+      "International"
+    ],
     "richtig": 1,
     "text": "Commercial: 5.695 Mio. $ verdiente Prämien 2025, vor Specialty mit 3.472 Mio. $."
   },
   "belege": [
-    { "titel": "CNA Financial: Pressemitteilung viertes Quartal und Gesamtjahr 2025", "url": "https://www.cna.com/sites/default/files/assets/d2004c63-54b6-48d6-8c76-82263b475733/q4-2025-press-release.pdf", "abgerufen": "2026-12-06" },
-    { "titel": "Insurance Business: CNA Financial mit Rekordergebnis 2025", "url": "https://www.insurancebusinessmag.com/us/news/breaking-news/cna-financial-posts-record-income-while-underwriting-margins-deteriorate-564706.aspx", "abgerufen": "2026-12-06" }
+    {
+      "titel": "CNA Financial: Ergebnisse drittes Quartal 2026 (Form 8-K, Anlage 99.1)",
+      "url": "https://www.sec.gov/Archives/edgar/data/0000021175/000002117526000055/q32026exhibit991.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Reinsurance News: CNA's Q3'26 net income drops to $196m, P&C COR up to 97%",
+      "url": "https://www.reinsurancene.ws/cnas-q326-net-income-drops-to-196m-pc-cor-up-to-97-amid-higher-cat-losses/",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "CNA Financial: Pressemitteilung viertes Quartal und Gesamtjahr 2025",
+      "url": "https://www.cna.com/sites/default/files/assets/d2004c63-54b6-48d6-8c76-82263b475733/q4-2025-press-release.pdf",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "SEC: Finanzdaten von CNA Financial aus den Pflichtberichten (XBRL, inkl. 10-Q drittes Quartal 2026)",
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000021175.json",
+      "abgerufen": "2026-12-09"
+    }
   ]
 }

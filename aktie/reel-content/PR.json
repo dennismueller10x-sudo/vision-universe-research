@@ -1,21 +1,45 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "PR",
-  "stand": "2026-12-06",
+  "stand": "2026-12-09",
   "hook": "Fördert Erdgas in Mengen und bekommt dafür fast *nichts*.",
   "satz": "Permian Resources fördert Öl, Erdgas und Flüssiggase im Delaware-Becken in Westtexas und New Mexico, einem Teil des Permian-Beckens.",
   "karte": "Ölförderer im Permian-Becken",
   "bausteine": [
-    { "icon": "drop", "name": "Öl" },
-    { "icon": "bolt", "name": "Erdgas" },
-    { "icon": "pin", "name": "Bohrrechte" }
+    {
+      "icon": "drop",
+      "name": "Öl"
+    },
+    {
+      "icon": "bolt",
+      "name": "Erdgas"
+    },
+    {
+      "icon": "pin",
+      "name": "Bohrrechte"
+    }
   ],
   "geldquellen": {
     "gj": 2025,
     "items": [
-      { "name": "Öl", "icon": "drop", "anteil": 84, "text": "Rohöl, im Schnitt für 64,06 $ je Fass vor Absicherung. 4,25 von 5,07 Mrd. $ Umsatz." },
-      { "name": "Flüssiggase (NGL)", "icon": "flask", "anteil": 13, "text": "Ethan, Propan und Butan, die mit dem Erdgas aus dem Boden kommen. 659 Mio. $." },
-      { "name": "Erdgas", "icon": "bolt", "anteil": 3, "text": "Nur 0,53 $ je 1.000 Kubikfuß vor Absicherung. 132 Mio. $, dazu 24 Mio. $ aus Gashandel." }
+      {
+        "name": "Öl",
+        "icon": "drop",
+        "anteil": 84,
+        "text": "Rohöl, im Schnitt für 64,06 $ je Fass vor Absicherung. 4,25 von 5,07 Mrd. $ Umsatz."
+      },
+      {
+        "name": "Flüssiggase (NGL)",
+        "icon": "flask",
+        "anteil": 13,
+        "text": "Ethan, Propan und Butan, die mit dem Erdgas aus dem Boden kommen. 659 Mio. $."
+      },
+      {
+        "name": "Erdgas",
+        "icon": "bolt",
+        "anteil": 3,
+        "text": "Nur 0,53 $ je 1.000 Kubikfuß vor Absicherung. 132 Mio. $, dazu 24 Mio. $ aus Gashandel."
+      }
     ]
   },
   "schaetzfrage": {
@@ -25,24 +49,86 @@
     "text": "4,25 von 5,07 Mrd. $ Umsatz kamen 2025 aus Öl. Gas und Flüssiggase sind je Einheit Energie viel weniger wert."
   },
   "staerken": [
-    { "icon": "pin", "titel": "Großes Gebiet in einem Becken", "kurz": "Rund 480.000 Netto-Acres.", "text": "Die Flächen liegen im Kern des Delaware-Beckens. 2025 kamen durch Zukäufe rund 30.000 Netto-Acres an Förderflächen dazu." },
-    { "icon": "up", "titel": "Steigende Förderung", "kurz": "14 % mehr Öl als 2024.", "text": "Die Förderung stieg 2025 von 343.500 auf 392.600 Fass Öläquivalent am Tag. Davon waren 181.800 Fass Öl." },
-    { "icon": "shield", "titel": "Preise teilweise abgesichert", "kurz": "Termingeschäfte glätten die Einnahmen.", "text": "2025 brachten Absicherungsgeschäfte beim Öl im Schnitt 2,40 $ je Fass zusätzlich. Auch für 2026 ist ein Teil der Förderung zu festen Preisen abgesichert." }
+    {
+      "icon": "pin",
+      "titel": "Großes Gebiet in einem Becken",
+      "kurz": "Rund 560.000 Netto-Acres.",
+      "text": "Die Flächen liegen im Kern des Delaware-Beckens. Am 30. Oktober 2026 hat die Firma Ridge Runner Resources für rund 1,025 Mrd. $ in bar übernommen."
+    },
+    {
+      "icon": "up",
+      "titel": "Steigende Förderung",
+      "kurz": "208.000 Fass Öl am Tag.",
+      "text": "Im dritten Quartal 2026 förderte die Firma 457.528 Fass Öläquivalent am Tag, davon 208.029 Fass Öl. Im Jahr 2025 waren es im Schnitt 392.600 Fass Öläquivalent."
+    },
+    {
+      "icon": "bank",
+      "titel": "Wenig Schulden",
+      "kurz": "Seit März 2026 mit Investment-Grade.",
+      "text": "Die Nettoschulden lagen im dritten Quartal 2026 beim 0,5-Fachen des hochgerechneten Quartalsergebnisses vor Abschreibungen (EBITDAX)."
+    }
   ],
   "risiken": [
-    { "icon": "chart", "titel": "Abhängig vom Ölpreis", "kurz": "84 % des Umsatzes sind Öl.", "text": "Fällt der Ölpreis, sinken Umsatz und Gewinn fast im selben Maß. Die Absicherung deckt nur einen Teil der Förderung und nur für begrenzte Zeit." },
-    { "icon": "bolt", "titel": "Sehr niedriger Gaspreis vor Ort", "kurz": "0,53 $ je 1.000 Kubikfuß im Jahr 2025.", "text": "In Westtexas gibt es zeitweise mehr Erdgas, als die Pipelines abtransportieren können. Der Preis am dortigen Handelspunkt Waha liegt deshalb oft weit unter dem US-Richtwert." },
-    { "icon": "globe", "titel": "Alles in einer Region", "kurz": "Nur das Delaware-Becken.", "text": "Sämtliche Flächen liegen in Westtexas und im Südosten von New Mexico. Neue Auflagen, Engpässe oder Wetter dort treffen das ganze Unternehmen." }
+    {
+      "icon": "chart",
+      "titel": "Abhängig vom Ölpreis",
+      "kurz": "84 % des Umsatzes 2025 waren Öl.",
+      "text": "Fällt der Ölpreis, sinken Umsatz und Gewinn fast im selben Maß. Im dritten Quartal 2026 senkten Absicherungen den Ölerlös von 85,73 $ auf 79,96 $ je Fass."
+    },
+    {
+      "icon": "bolt",
+      "titel": "Sehr niedriger Gaspreis vor Ort",
+      "kurz": "Unter 1 $ je 1.000 Kubikfuß.",
+      "text": "In Westtexas gibt es zeitweise mehr Erdgas, als die Pipelines abtransportieren können. 2025 erzielte die Firma 0,53 $, im dritten Quartal 2026 weniger als 1 $ je 1.000 Kubikfuß."
+    },
+    {
+      "icon": "globe",
+      "titel": "Alles in einer Region",
+      "kurz": "Nur das Delaware-Becken.",
+      "text": "Sämtliche Flächen liegen in Westtexas und im Südosten von New Mexico. Neue Auflagen, Engpässe oder Wetter dort treffen das ganze Unternehmen."
+    }
   ],
   "quiz": {
     "frage": "Wo fördert Permian Resources Öl und Gas?",
-    "optionen": ["In der Nordsee", "In Texas und New Mexico", "In Alaska"],
+    "optionen": [
+      "In der Nordsee",
+      "In Texas und New Mexico",
+      "In Alaska"
+    ],
     "richtig": 1,
     "text": "Alle Flächen liegen im Delaware-Becken in Westtexas und im Südosten von New Mexico."
   },
   "belege": [
-    { "titel": "Permian Resources Announces Strong Fourth Quarter 2025 Results and Provides Full Year 2026 Plan (Unternehmensmitteilung)", "url": "https://permianres.com/permian-resources-announces-strong-fourth-quarter-2025-results-and-provides-full-year-2026-plan-with-improved-capital-efficiency-and-increased-base-dividend/", "abgerufen": "2026-12-06" },
-    { "titel": "Permian Resources: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Business Wire)", "url": "https://www.businesswire.com/news/home/20260225249341/en", "abgerufen": "2026-12-06" },
-    { "titel": "Permian Resources: Geschäftsbericht 2025 (PDF)", "url": "https://permianres.com/wp-content/uploads/2026/05/2025-Annual-Report.pdf", "abgerufen": "2026-12-06" }
-  ]
+    {
+      "titel": "Permian Resources Announces Strong Third Quarter 2026 Results and Updated Full Year Guidance (Unternehmensmitteilung)",
+      "url": "https://permianres.com/permian-resources-announces-strong-third-quarter-2026-results-and-updated-full-year-guidance/",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Permian Resources Achieves Investment Grade Credit Ratings (Unternehmensmitteilung, 17.03.2026)",
+      "url": "https://permianres.com/permian-resources-achieves-investment-grade-credit-ratings/",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Permian Resources Announces Strong Fourth Quarter 2025 Results and Provides Full Year 2026 Plan (Unternehmensmitteilung)",
+      "url": "https://permianres.com/permian-resources-announces-strong-fourth-quarter-2025-results-and-provides-full-year-2026-plan-with-improved-capital-efficiency-and-increased-base-dividend/",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Permian Resources: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Business Wire)",
+      "url": "https://www.businesswire.com/news/home/20260225249341/en",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Permian Resources: Geschäftsbericht 2025 (PDF)",
+      "url": "https://permianres.com/wp-content/uploads/2026/05/2025-Annual-Report.pdf",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "SEC: Meldungsliste Permian Resources (10-Q)",
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001658566&type=10-Q",
+      "abgerufen": "2026-12-09"
+    }
+  ],
+  "datenstand": "2026-09-30"
 }

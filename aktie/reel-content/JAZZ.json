@@ -1,24 +1,64 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "JAZZ",
-  "stand": "2026-12-06",
+  "stand": "2026-12-09",
+  "datenstand": "2026-09-30",
   "hook": "Ein Pharmakonzern, dessen zweitgrößtes Mittel aus *Cannabis* stammt.",
   "satz": "Ein irischer Pharmakonzern, der vor allem mit Mitteln gegen Schlafkrankheit, Epilepsie und Krebs Geld verdient.",
   "karte": "Schlafmedizin, Epilepsie, Krebs",
   "bausteine": [
-    { "icon": "clock", "name": "Schlafmedizin" },
-    { "icon": "leaf", "name": "Epilepsie" },
-    { "icon": "flask", "name": "Krebsmittel" }
+    {
+      "icon": "clock",
+      "name": "Schlafmedizin"
+    },
+    {
+      "icon": "leaf",
+      "name": "Epilepsie"
+    },
+    {
+      "icon": "flask",
+      "name": "Krebsmittel"
+    }
   ],
   "geldquellen": {
     "gj": 2025,
     "items": [
-      { "name": "Xywav", "icon": "clock", "anteil": 39, "text": "Mittel gegen Narkolepsie und krankhafte Tagesschläfrigkeit. 1.657 Mio. $ Umsatz im Jahr 2025." },
-      { "name": "Epidiolex", "icon": "leaf", "anteil": 25, "text": "Mittel aus Cannabidiol gegen seltene, schwere Formen der Epilepsie. 1.059 Mio. $ Umsatz." },
-      { "name": "Rylaze", "icon": "flask", "anteil": 9, "text": "Mittel für die Behandlung einer Form von Blutkrebs, vor allem bei Kindern. 403 Mio. $ Umsatz." },
-      { "name": "Zepzelca", "icon": "health", "anteil": 7, "text": "Mittel gegen kleinzelligen Lungenkrebs. 307 Mio. $ Umsatz." },
-      { "name": "Xyrem", "icon": "down", "anteil": 3, "text": "Das ältere Schlafmittel, dessen Umsatz seit dem Start von Nachahmern schrumpft. 146 Mio. $." },
-      { "name": "Übrige und Lizenzen", "icon": "dots", "anteil": 16, "text": "Weitere Mittel wie Ziihera und Modeyso sowie Lizenzeinnahmen, unter anderem auf Nachahmer von Xyrem." }
+      {
+        "name": "Xywav",
+        "icon": "clock",
+        "anteil": 39,
+        "text": "Mittel gegen Narkolepsie und krankhafte Tagesschläfrigkeit. 1.657 Mio. $ Umsatz im Jahr 2025."
+      },
+      {
+        "name": "Epidiolex",
+        "icon": "leaf",
+        "anteil": 25,
+        "text": "Mittel aus Cannabidiol gegen seltene, schwere Formen der Epilepsie. 1.059 Mio. $ Umsatz."
+      },
+      {
+        "name": "Rylaze",
+        "icon": "flask",
+        "anteil": 9,
+        "text": "Mittel für die Behandlung einer Form von Blutkrebs, vor allem bei Kindern. 403 Mio. $ Umsatz."
+      },
+      {
+        "name": "Zepzelca",
+        "icon": "health",
+        "anteil": 7,
+        "text": "Mittel gegen kleinzelligen Lungenkrebs. 307 Mio. $ Umsatz."
+      },
+      {
+        "name": "Xyrem",
+        "icon": "down",
+        "anteil": 3,
+        "text": "Das ältere Schlafmittel, dessen Umsatz seit dem Start von Nachahmern schrumpft. 146 Mio. $."
+      },
+      {
+        "name": "Übrige und Lizenzen",
+        "icon": "dots",
+        "anteil": 16,
+        "text": "Weitere Mittel wie Ziihera und Modeyso sowie Lizenzeinnahmen, unter anderem auf Nachahmer von Xyrem."
+      }
     ]
   },
   "schaetzfrage": {
@@ -28,23 +68,80 @@
     "text": "1.657 von 4.268 Mio. $ Umsatz kamen aus Xywav, also rund 39 %."
   },
   "staerken": [
-    { "icon": "clock", "titel": "Starke Stellung im Schlafmarkt", "kurz": "Xywav wuchs 2025 um 12 %.", "text": "Xywav enthält deutlich weniger Natrium als das Vorgängermittel Xyrem. Der Umsatz stieg 2025 um 12 % auf rund 1,7 Mrd. $." },
-    { "icon": "leaf", "titel": "Zweites Milliardenmittel", "kurz": "Epidiolex über 1 Mrd. $ Umsatz.", "text": "Das Epilepsiemittel Epidiolex legte 2025 um 9 % zu und brachte erstmals mehr als 1 Mrd. $ Umsatz im Jahr." },
-    { "icon": "flask", "titel": "Wachsende Krebssparte", "kurz": "Neue Mittel durch Übernahmen.", "text": "Mit der Übernahme von Chimerix für 944 Mio. $ in bar kam 2025 das Hirntumormittel Modeyso dazu, das im ersten Jahr 48 Mio. $ Umsatz brachte." }
+    {
+      "icon": "clock",
+      "titel": "Starke Stellung im Schlafmarkt",
+      "kurz": "Xywav wuchs 2025 um 12 %.",
+      "text": "Xywav enthält deutlich weniger Natrium als das Vorgängermittel Xyrem. Der Umsatz stieg 2025 um 12 % auf rund 1,7 Mrd. $."
+    },
+    {
+      "icon": "leaf",
+      "titel": "Zweites Milliardenmittel",
+      "kurz": "Epidiolex über 1 Mrd. $ Umsatz.",
+      "text": "Das Epilepsiemittel Epidiolex legte 2025 um 9 % zu und brachte erstmals mehr als 1 Mrd. $ Umsatz im Jahr."
+    },
+    {
+      "icon": "flask",
+      "titel": "Wachsende Krebssparte",
+      "kurz": "Neue Mittel durch Übernahmen.",
+      "text": "Mit Chimerix kam 2025 das Hirntumormittel Modeyso dazu; es brachte im dritten Quartal 2026 61 Mio. $. Ziihera erhielt im August 2026 eine US-Zulassung bei Magen-/Speiseröhrenkrebs."
+    }
   ],
   "risiken": [
-    { "icon": "pct", "titel": "Abhängigkeit von zwei Mitteln", "kurz": "Xywav und Epidiolex: 64 % vom Umsatz.", "text": "Fast zwei Drittel des Umsatzes hängen an zwei Medikamenten. Verliert eines davon Marktanteile oder Patentschutz, trifft das den ganzen Konzern." },
-    { "icon": "users", "titel": "Wettbewerb bei Schlafmitteln", "kurz": "Nachahmer und neue Anbieter.", "text": "Für das ältere Xyrem gibt es bereits Nachahmer, der Umsatz lag 2025 nur noch bei 146 Mio. $. Auch andere Hersteller bieten Mittel gegen Narkolepsie an." },
-    { "icon": "down", "titel": "Verlust im Jahr 2025", "kurz": "Trotz Rekordumsatz rote Zahlen.", "text": "Bei 4,27 Mrd. $ Umsatz stand 2025 unter dem Strich ein Verlust von 356 Mio. $. Übernahmen und Sonderkosten können das Ergebnis stark bewegen." }
+    {
+      "icon": "pct",
+      "titel": "Abhängigkeit von zwei Mitteln",
+      "kurz": "Xywav und Epidiolex: 64 % vom Umsatz.",
+      "text": "Fast zwei Drittel des Umsatzes hängen an zwei Medikamenten. Verliert eines davon Marktanteile oder Patentschutz, trifft das den ganzen Konzern."
+    },
+    {
+      "icon": "users",
+      "titel": "Wettbewerb bei Schlafmitteln",
+      "kurz": "Nachahmer und neue Anbieter.",
+      "text": "Für das ältere Xyrem gibt es bereits Nachahmer, der Umsatz lag 2025 nur noch bei 146 Mio. $. Auch andere Hersteller bieten Mittel gegen Narkolepsie an."
+    },
+    {
+      "icon": "down",
+      "titel": "Verluste durch Zukäufe",
+      "kurz": "Drittes Quartal 2026: 483 Mio. $ Verlust.",
+      "text": "2025 stand ein Verlust von 356 Mio. $. Im dritten Quartal 2026 kamen 483 Mio. $ Verlust hinzu, vor allem durch 754 Mio. $ Aufwand für den Kauf von Actio Biosciences (820 Mio. $ vorab)."
+    }
   ],
   "quiz": {
     "frage": "Aus welchem Stoff wird das Epilepsiemittel Epidiolex gewonnen?",
-    "optionen": ["Cannabidiol aus Cannabis", "Schlangengift", "Schimmelpilz"],
+    "optionen": [
+      "Cannabidiol aus Cannabis",
+      "Schlangengift",
+      "Schimmelpilz"
+    ],
     "richtig": 0,
     "text": "Epidiolex enthält gereinigtes Cannabidiol aus der Cannabispflanze und brachte 2025 rund 1,06 Mrd. $ Umsatz."
   },
   "belege": [
-    { "titel": "Jazz Pharmaceuticals: Jahresbericht 2025 (Form 10-K)", "url": "https://www.sec.gov/Archives/edgar/data/1232524/000123252426000013/jazz-20251231.htm", "abgerufen": "2026-12-06" },
-    { "titel": "Jazz Pharmaceuticals: Ergebnisse Gesamtjahr und viertes Quartal 2025 (Pressemitteilung)", "url": "https://investor.jazzpharma.com/news-releases/news-release-details/jazz-pharmaceuticals-announces-full-year-and-fourth-quarter-2025", "abgerufen": "2026-12-06" }
+    {
+      "titel": "Jazz Pharmaceuticals: Jahresbericht 2025 (Form 10-K)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1232524/000123252426000013/jazz-20251231.htm",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "Jazz Pharmaceuticals: Ergebnisse Gesamtjahr und viertes Quartal 2025 (Pressemitteilung)",
+      "url": "https://investor.jazzpharma.com/news-releases/news-release-details/jazz-pharmaceuticals-announces-full-year-and-fourth-quarter-2025",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "Jazz Pharmaceuticals: Ergebnisse drittes Quartal 2026 (Pressemitteilung, Abdruck bei Finviz)",
+      "url": "https://finviz.com/news/413488/jazz-pharmaceuticals-announces-third-quarter-2026-financial-results",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Jazz Pharmaceuticals: Abschluss der Übernahme von Actio Biosciences (Form 8-K, Anlage 99.1, 15.09.2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1232524/000162828026061978/exhibit991closingpr.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Jazz Pharmaceuticals: Quartalsbericht drittes Quartal 2026 (Form 10-Q, Zahlen über SEC-XBRL)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1232524/000123252426000057/jazz-20260930.htm",
+      "abgerufen": "2026-12-09"
+    }
   ]
 }

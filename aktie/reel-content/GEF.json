@@ -1,7 +1,8 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "GEF",
-  "stand": "2026-12-07",
+  "stand": "2026-12-09",
+  "datenstand": "2026-09-30",
   "hook": "Die *Fässer*, in denen Chemie und Lebensmittel um die Welt reisen.",
   "satz": "Ein Hersteller von Industrieverpackungen aus Ohio: Stahlfässer, Kunststoffbehälter, Papphülsen und Verschlüsse für Chemie-, Öl- und Lebensmittelfirmen.",
   "karte": "Fässer und Behälter für die Industrie",
@@ -15,7 +16,7 @@
     "einheit": "Mrd. $",
     "items": [
       { "name": "Metall", "icon": "factory", "umsatz": 1.53, "gewinn": 0.23, "text": "Stahlfässer samt Farben, Innenbeschichtung und Abfüllung. 1,53 Mrd. $ Umsatz, 0,23 Mrd. $ bereinigtes EBITDA." },
-      { "name": "Kunststoff", "icon": "box", "umsatz": 1.40, "gewinn": 0.19, "text": "Kunststoffbehälter wie Fässer und Großbehälter. 1,40 Mrd. $ Umsatz, 0,19 Mrd. $ bereinigtes EBITDA." },
+      { "name": "Kunststoff", "icon": "box", "umsatz": 1.4, "gewinn": 0.19, "text": "Kunststoffbehälter wie Fässer und Großbehälter. 1,40 Mrd. $ Umsatz, 0,19 Mrd. $ bereinigtes EBITDA." },
       { "name": "Faser/Pappe", "icon": "leaf", "umsatz": 1.34, "gewinn": 0.17, "text": "Recyclingpappe, Hülsen, Altpapierhandel und Klebstoffe. 1,34 Mrd. $ Umsatz, 0,17 Mrd. $ bereinigtes EBITDA." },
       { "name": "Verschlüsse", "icon": "lock", "umsatz": 0.11, "gewinn": 0.04, "text": "Deckel und Verschlüsse für Behälter. 0,11 Mrd. $ Umsatz, 0,04 Mrd. $ bereinigtes EBITDA." }
     ]
@@ -27,24 +28,29 @@
     "text": "36,1 von 107,6 Mio. $ Umsatz, also 34 %. Im ganzen Konzern waren es im Geschäftsjahr 2026 14 %."
   },
   "staerken": [
-    { "icon": "dollar", "titel": "Fokus nach Verkauf", "kurz": "Wellpappe-Geschäft für 1,8 Mrd. $ verkauft.", "text": "2025 verkaufte Greif sein Wellpappen-Geschäft für 1,8 Mrd. $ in bar an Packaging Corporation of America und konzentriert sich nun auf Industrieverpackungen." },
+    { "icon": "dollar", "titel": "Fokus nach Verkäufen", "kurz": "Wellpappe für 1,8 Mrd. $ verkauft.", "text": "2025 verkaufte Greif sein Wellpappen-Geschäft für 1,8 Mrd. $ an Packaging Corporation of America, im Geschäftsjahr 2026 auch das Forstgeschäft Soterra. Übrig sind Industrieverpackungen." },
     { "icon": "up", "titel": "Höhere Ertragskraft", "kurz": "Bereinigtes EBITDA plus 11,7 %.", "text": "Im Geschäftsjahr bis Ende September 2026 stieg das bereinigte EBITDA auf 625,7 Mio. $, bei 4,38 Mrd. $ Umsatz." },
     { "icon": "shield", "titel": "Weniger Schulden", "kurz": "Verschuldung 1,2-mal EBITDA.", "text": "Die Nettoschulden sanken bis Ende September 2026 um 144,9 Mio. $ auf 800,9 Mio. $. Das entspricht laut Greif dem 1,2-Fachen des bereinigten EBITDA." }
   ],
   "risiken": [
     { "icon": "down", "titel": "Abhängig von der Industrie", "kurz": "Mengen fielen zuletzt.", "text": "Im vierten Quartal 2026 gingen die Mengen bei Kunststoff und Metall um je 2,3 % zurück. Läuft die Chemieindustrie schwächer, braucht sie weniger Fässer." },
     { "icon": "drop", "titel": "Rohstoffkosten", "kurz": "Stahl, Kunststoff, Altpapier.", "text": "Höhere Kosten für Rohstoffe und Produktion drückten im vierten Quartal 2026 das EBITDA der Pappe-Sparte um 9,5 Mio. $." },
-    { "icon": "factory", "titel": "Werksschließungen", "kurz": "36,5 Mio. $ Wertminderung.", "text": "Im vierten Quartal 2026 buchte Greif Wertminderungen von 36,5 Mio. $, vor allem für die Schließung der Pappefabrik Sweetwater in Georgia." }
+    { "icon": "factory", "titel": "Werksschließungen", "kurz": "36,5 Mio. $ Wertminderung.", "text": "Im vierten Quartal 2026 buchte Greif Wertminderungen von 36,5 Mio. $, vor allem für die Schließung der Pappefabrik Sweetwater in Georgia. Greif steigt aus beschichteter Recyclingpappe aus." }
   ],
   "quiz": {
     "frage": "Welche Sparte brachte im Geschäftsjahr 2026 den meisten Umsatz?",
-    "optionen": ["Kunststoff", "Metall", "Faser/Pappe"],
+    "optionen": [
+      "Kunststoff",
+      "Metall",
+      "Faser/Pappe"
+    ],
     "richtig": 1,
     "text": "Metall mit 1,53 Mrd. $, vor Kunststoff mit 1,40 und Pappe mit 1,34 Mrd. $."
   },
   "belege": [
-    { "titel": "Greif: Ergebnisse viertes Quartal und Geschäftsjahr 2026 (Mitteilung, Form 8-K)", "url": "https://www.sec.gov/Archives/edgar/data/0000043920/000162828026071783/gef2026q48-kerex991.htm", "abgerufen": "2026-12-07" },
-    { "titel": "Greif: Ergebnisse viertes Quartal und Geschäftsjahr 2026 (Finviz)", "url": "https://finviz.com/news/414660/greif-reports-fourth-quarter-and-fiscal-2026-results", "abgerufen": "2026-12-07" },
-    { "titel": "Greif Q4 2026: Spartenergebnisse (Earnings Whispers)", "url": "https://www.earningswhispers.com/article/GEF/r1337", "abgerufen": "2026-12-07" }
+    { "titel": "Greif: Ergebnisse viertes Quartal und Geschäftsjahr 2026 (Mitteilung, Form 8-K)", "url": "https://www.sec.gov/Archives/edgar/data/0000043920/000162828026071783/gef2026q48-kerex991.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Greif: Jahresbericht Geschäftsjahr 2026 (Form 10-K, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/43920/000162828026074759/gef-20260930.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Greif: Ergebnisse viertes Quartal und Geschäftsjahr 2026 (Finviz)", "url": "https://finviz.com/news/414660/greif-reports-fourth-quarter-and-fiscal-2026-results", "abgerufen": "2026-12-09" },
+    { "titel": "Greif Q4 2026: Spartenergebnisse (Earnings Whispers)", "url": "https://www.earningswhispers.com/article/GEF/r1337", "abgerufen": "2026-12-09" }
   ]
 }
