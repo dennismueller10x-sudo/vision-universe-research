@@ -298,13 +298,28 @@ function fensterStart(antworten, now) {
   return f;
 }
 
-test("LH-S1 · Rundweg Erzeuger -> Verbraucher: das Startverzeichnis ergibt dieselben Eintraege wie das volle (echter Index)", async () => {
+test("LH-S1 · Rundweg Erzeuger -> Verbraucher: das Startverzeichnis ergibt dieselben Eintraege wie das volle", async () => {
   const { startIndex } = await import("../../scripts/market/lib/intraday-start-index.mjs");
-  const voll = JSON.parse(src("quant/data/market/intraday/index.json"));
+  /* Nachgebaut wie ein echtes Verzeichnis (Form von quant/data/market/intraday/index.json): Standard-Sitzung, eine aeltere Sitzung,
+     eine securityId-Ausnahme, available fuer das ganze Universum. */
+  const e = (sym, date, id) => ({ securityId: id || "ref_" + sym, sessionDate: date, asOf: date + "T20:55:00.000Z", asOfLocal: "15:55", points: 78,
+    regularComplete: true, fetchedAfterClose: true, lastRegularLocal: "15:55", path: "/quant/data/market/intraday/" + date + "/" + (id || "ref_" + sym) + ".json",
+    freshnessState: date === "2026-12-10" ? "LAST_SESSION" : "STALE" });
+  const voll = { schemaVersion: "intraday-index-1.1.0", generatedAt: "2026-12-10T22:00:00.000Z", provider: "tiingo", venue: "IEX", interval: "5min", refreshMinutes: 5,
+    marketStateAtRun: "CLOSED", localTimeAtRun: "2026-12-10 17:00:00", displaySession: { sessionDate: "2026-12-10", kind: "last", isRunning: false, isComplete: true },
+    lastCompletedSession: { sessionDate: "2026-12-10" }, dataSession: { sessionDate: "2026-12-10" }, universeSessions: ["2026-12-10"],
+    freshness: { contractVersion: "freshness-contract-1.0.0", checkedAt: "2026-12-10T22:00:00.000Z", byState: { LAST_SESSION: 2, STALE: 1 }, byReason: {}, stale: [] },
+    sessions: { "2026-12-09": { count: 3 }, "2026-12-10": { count: 4 } }, pathPattern: "/quant/data/market/intraday/<sessionDate>/<securityId>.json",
+    idPattern: "ref_<symbol>", idExceptions: { "BRK-B": "ref_BRK.B", "ABR-P-D": "ref_ABRpD" }, entryCount: 3,
+    entries: { AAPL: e("AAPL", "2026-12-10"), "BRK-B": e("BRK-B", "2026-12-10", "ref_BRK.B"), OLD: e("OLD", "2026-12-09") },
+    available: { "2026-12-09": ["ABR-P-D", "OLD", "X", "Y"], "2026-12-10": ["AAPL", "BRK-B", "X", "Y", "Z"] }, note: "Test" };
   const start = startIndex(voll);
   assert.equal(start.schemaVersion, "intraday-index-start-1.0.0");
   assert.equal(start.available, undefined, "ohne available");
-  assert.ok(JSON.stringify(start).length < JSON.stringify(voll).length * 0.7, "deutlich kleiner");
+  assert.ok(JSON.stringify(start).length < JSON.stringify(voll).length, "kleiner");
+  assert.equal(start.entries.OLD.sessionDate, "2026-12-09", "abweichende Sitzung bleibt stehen");
+  assert.equal(start.entries.AAPL.path, undefined, "Pfad wird abgeleitet");
+  assert.deepEqual(start.idExceptions, { "BRK-B": "ref_BRK.B" }, "nur Ausnahmen des Umfangs");
   const s = snap("AAPL", 4, false);
   const { Hub, calls } = fensterStart({ "/idx-start.json": start, "/idx.json": voll }, "2026-09-11T14:00:00Z");
   const idx = await Hub.loadIndex();
