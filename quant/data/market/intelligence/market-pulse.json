@@ -2,7 +2,7 @@
  "schemaVersion": "vu-market-pulse-1.1.0",
  "methodVersion": "market-pulse-1.0.0",
  "configVersion": "vu-market-pulse-config-1.0.0",
- "generatedAt": "2026-12-10T15:23:28.907Z",
+ "generatedAt": "2026-12-10T18:23:23.510Z",
  "kind": "DESCRIPTIVE_MARKET_PULSE",
  "notes": {
   "quantMarketRegime": "FAIL_CLOSED - nicht verwendet, nicht imitiert",
@@ -105,7 +105,7 @@
   "disclaimer": "Einordnung des Marktumfelds aus festen Regeln – keine Anlageberatung, keine Kauf- oder Verkaufsempfehlung, keine Prognose."
  },
  "evaluation": {
-  "generatedAt": "2026-12-10T15:23:28.907Z",
+  "generatedAt": "2026-12-10T18:23:23.510Z",
   "dataAsOf": "2026-12-09",
   "previousDataAsOf": "2026-12-08",
   "schedule": {
@@ -715,11 +715,11 @@
     {
      "key": "EURUSD",
      "label": "EUR/USD",
-     "text": "−2,8 % · 1,4-fach typisch (deutlich)",
-     "change": -2.796,
-     "ratio": -1.41,
+     "text": "−3,2 % · 1,6-fach typisch (deutlich)",
+     "change": -3.201,
+     "ratio": -1.62,
      "notable": true,
-     "asOf": "2026-12-09",
+     "asOf": "2026-12-10",
      "kind": "PERCENT"
     }
    ],
@@ -1262,13 +1262,13 @@
   },
   "EURUSD": {
    "kind": "PRICE",
-   "asOf": "2026-12-09",
-   "last": 1.088,
-   "observations": 7154,
+   "asOf": "2026-12-10",
+   "last": 1.0855,
+   "observations": 7155,
    "changes": {
-    "1M": -2.8,
-    "3M": -6.63,
-    "1Y": -6.51
+    "1M": -3.2,
+    "3M": -6.55,
+    "1Y": -6.7
    },
    "high52w": {
     "date": "2026-01-28",
@@ -1278,18 +1278,18 @@
     "date": "2026-12-04",
     "value": 1.0801
    },
-   "rangePosition": 6.7,
-   "dist50": -1.94,
-   "dist200": -4.95,
+   "rangePosition": 4.6,
+   "dist50": -2.09,
+   "dist200": -5.14,
    "trend": "NEGATIVE",
-   "drawdown52w": -9.14,
-   "vol20": 5.03,
+   "drawdown52w": -9.35,
+   "vol20": 4.92,
    "volContext": {
     "median": 6.7,
     "p25": 5.3,
     "p75": 8.6,
-    "samples": 1279,
-    "from": "2021-12-10",
+    "samples": 1280,
+    "from": "2021-12-11",
     "state": "LOWER"
    },
    "roles": [
@@ -1297,7 +1297,7 @@
      "dimension": "CROSS_ASSET",
      "state": "OBSERVED",
      "stateLabel": "Auffällige Bewegungen",
-     "text": "Teil des Cross-Asset-Kontexts. Über einen Monat: −2,8 % – das 1,4-Fache einer typischen Monatsbewegung, also deutlich."
+     "text": "Teil des Cross-Asset-Kontexts. Über einen Monat: −3,2 % – das 1,6-Fache einer typischen Monatsbewegung, also deutlich."
     }
    ]
   },
@@ -1827,7 +1827,7 @@
    },
    "EURUSD": {
     "symbol": "EURUSD",
-    "asOf": "2026-12-09",
+    "asOf": "2026-12-10",
     "horizon": 22,
     "samples": 2558
    }
