@@ -26,6 +26,9 @@ import { MAJOR_GROUPS, DIVISIONS, SECTORS, SIC_SECTOR_VERSION, sectorFromSic } f
 import { createRequire } from 'node:module';
 /* Formationsnamen aus dem Technical-Katalog (eine Quelle), ins Artefakt-Woerterbuch uebernommen. */
 const FORMATION_LABELS = createRequire(import.meta.url)('../../../quant/engines/technical/technical-query.js').FORMATION_TYPES;
+/* Kennzahlen aus dem Fundamental-Katalog (eine Rechnung fuer Fundamental-Seite und Screener). */
+const Catalog = createRequire(import.meta.url)('../../../fundamental/engine/catalog.js');
+import { projectHistory, consumerHistories } from '../../fundamental/producer/build-history.mjs';
 
 export const SCHEMA = 'vu-screener-universe-1.0.0';
 const UNIVERSE = 'US_REAL';
@@ -41,6 +44,13 @@ export const FORMULAS = {
   roa: 'Jahresueberschuss / Bilanzsumme (letztes Geschaeftsjahr)',
   roic: 'Operatives Ergebnis x (1 - Steuerquote) / (Eigenkapital + Finanzschulden - Kasse)',
   cashConversion: 'Operativer Cashflow / Jahresueberschuss (nur bei Gewinn)',
+  curRatio: 'Umlaufvermoegen / kurzfristige Verbindlichkeiten (letztes Geschaeftsjahr)',
+  intCov: 'Operatives Ergebnis / Zinsaufwand (letztes Geschaeftsjahr)',
+  altZ: "Altman Z'' = 6,56 x Working Capital/Bilanzsumme + 3,26 x Gewinnruecklagen/Bilanzsumme + 6,72 x EBIT/Bilanzsumme + 1,05 x Eigenkapital/Verbindlichkeiten",
+  pioF: 'Piotroski F-Score: 9 Pruefpunkte zu Ertrag, Verschuldung und Effizienz, je 1 Punkt',
+  divGr: 'Dividende je Aktie / Vorjahr - 1 (beschlossene Dividende, sonst gezahlte Dividenden / verwaesserte Aktien)',
+  divYrs: 'Geschaeftsjahre in Folge mit hoeherer Dividende je Aktie (split-bereinigt, ab Beginn der SEC-Daten)',
+  payout: '(Dividenden + Aktienrueckkaeufe) / Free Cashflow',
   debtToEquity: 'Finanzschulden / Eigenkapital',
   netDebtEbitda: '(Finanzschulden - Kasse) / EBITDA',
   pb: 'Marktkapitalisierung / Eigenkapital',
@@ -116,10 +126,11 @@ export function indicators(points) {
 // lesen: jede Spalte laedt jedes Telefon mit (SIC-Division und RS 12M las
 // niemand und sind entfallen).
 export const COLUMNS = [
-  's', 'n', 'ex', 'co', 'cls', 'sec', 'sic2', 'ipo', 'idx', 'was',
+  's', 'n', 'ex', 'co', 'cls', 'sec', 'sic2', 'ipo', 'idx', 'th', 'thx', 'was',
   'price', 'chg1d', 'mcap', 'ev', 'avgVol', 'dollarVol', 'beta', 'relVol',
   'revGrowth', 'revCagr3', 'revCagr10', 'epsGrowth', 'epsCagr3', 'niGrowthTtm', 'fcfGrowth', 'marginExp3y',
   'grossMargin', 'opMargin', 'netMargin', 'fcfMargin', 'roe', 'roa', 'roic', 'cashConversion',
+  'curRatio', 'intCov', 'altZ', 'pioF', 'divGr', 'divYrs', 'payout',
   'debtToEquity', 'netDebtEbitda', 'cash', 'totalDebt', 'netCash', 'revenue', 'fcf', 'eps',
   'pe', 'peg', 'ps', 'pb', 'evSales', 'evEbitda', 'pFcf', 'fcfYield',
   'perf1w', 'perf1m', 'perf3m', 'perf6m', 'perfYtd', 'perf1y', 'rs6m', 'rsPct', 'momPct',
@@ -181,6 +192,22 @@ export function negativeValues(row, x) {
     if (code && debt !== null && x.cash !== null) put('netDebtEbitda', (debt - x.cash) / eb.v, code);
   }
   return out.length ? out : null;
+}
+
+// Kennzahlen aus dem Fundamental-Katalog (fundamental/engine/catalog.js#current): derselbe Wert wie auf der
+// Fundamental-Seite, aus dem Kennzahlen-Buch der SEC-Verbraucherdatei. Leer nur mit Grund: FIN_NA (fuer Banken und
+// Versicherer nicht definiert), NOT_REPORTED (Eingangswerte fehlen in den SEC-Meldungen), NO_SEC_DATA (fuer die
+// Aktie liegt keine SEC-Verbraucherdatei vor, etwa ohne CIK).
+export const CATALOG_COLUMNS = { curRatio: 'current_ratio', intCov: 'interest_coverage', altZ: 'altman_z', pioF: 'piotroski_f', divGr: 'dividend_growth', divYrs: 'dividend_streak', payout: 'shareholder_payout' };
+export function catalogColumns(book) {
+  const values = {}, reasons = [];
+  for (const [col, id] of Object.entries(CATALOG_COLUMNS)) {
+    const c = book ? Catalog.current(book, Catalog.BY_ID[id]) : null;
+    const v = c && typeof c.v === 'number' && isFinite(c.v) ? c.v : null;
+    values[col] = v;
+    if (v === null) reasons.push(col, null, !book ? 'NO_SEC_DATA' : c && c.reason === 'FIN_NA' ? 'FIN_NA' : 'NOT_REPORTED');
+  }
+  return { values, reasons };
 }
 
 // EBITDA ohne gemeldete Abschreibungen (nur Anzeige, Owner 05.12.2026: Naeherung, klar markiert):
@@ -249,7 +276,9 @@ export function grossMarginEstimates(cols, eligible) {
 // nv: Werte, die eine Kennzahlenspalte leer laesst (negativer Nenner, geschaetzte
 // Schulden), als Tripel [spalte, wert, code] (negativeValues). Nur die Anzeige
 // liest sie (Owner 05.12.2026); Filter, Ranglisten und Scores lesen die Spalte.
-const LIST = new Set(['idx', 'stMeth', 'stV1', 'nv']);
+// th/thx: Themenzugehoerigkeit nach Regel aus Discover (stock.themes, discover/engines/theme-membership.js):
+// th = Kern, thx = Kern und erweiterter Kreis.
+const LIST = new Set(['idx', 'th', 'thx', 'stMeth', 'stV1', 'nv']);
 const TEXT = new Set(['s', 'n', 'ex', 'co', 'cls', 'sec', 'sic2', 'ipo', 'was', 'vq', 'tiOut', 'tiStr', 'tiEw', 'twForm', 'twFormC', 'twFormO', 'stStage', 'tqStructure', 'tqCandleBullish', 'tqCandleBearish', 'tqCandleNeutral', 'tqFormationConfirmedUp', 'tqFormationConfirmedDown']);
 
 // CHARTBILD (Technical Intelligence)
@@ -341,6 +370,11 @@ export const MAX_TURNOVER = 1;
 export const SHARE_BASIS_COLUMNS = ['mcap', 'ev', 'pe', 'peg', 'ps', 'pb', 'evSales', 'evEbitda', 'pFcf', 'fcfYield', 'eps'];
 export const CURRENCY_COLUMNS = ['revenue', 'fcf', 'cash', 'totalDebt', 'netCash', 'eps'];
 
+/** Themen-Kennungen einer Aktie aus Discover; wide=false nur Kern, wide=true Kern und erweiterter Kreis. */
+function themeIds(themes, wide) {
+  const ids = (Array.isArray(themes) ? themes : []).filter((t) => t && t.id && (wide || t.tier !== 'erweitert')).map((t) => t.id);
+  return ids.length ? ids : null;
+}
 async function loadJson(path) { return JSON.parse(await readFile(path, 'utf8')); }
 
 export async function buildUniverse({ root = process.cwd(), log = () => {} } = {}) {
@@ -386,9 +420,14 @@ export async function buildUniverse({ root = process.cwd(), log = () => {} } = {
     st = supertraderColumns(await loadJson(join(root, 'supertrader/data/sf-candidates/index.json')), screenerColumns);
   } catch (err) { log('Supertrader-Methoden fehlen: ' + err.message); }
   // Redaktionelle Einzeiler
+  const themeTitles = {};
+  try { for (const t of (await loadJson(join(root, 'discover/config/themes.json'))).themes || []) themeTitles[t.id] = t.title; } catch { /* optional */ }
   let recognition = { companies: {}, businessDescriptions: {} };
   try { recognition = await loadJson(join(root, 'discover/config/company-recognition.json')); } catch { /* optional */ }
 
+  // Aeltere Geschaeftsjahre der SEC-Verbraucherdaten (Dividendenjahre wie auf der Fundamental-Seite)
+  let histories = new Map();
+  try { histories = await consumerHistories(join(root, 'quant/data/sec/consumer-history')); } catch (err) { log('Verbraucher-Historie fehlt: ' + err.message); }
   const cols = Object.fromEntries(COLUMNS.map((c) => [c, []]));
   // Offensichtlich unmoegliche Quellwerte werden nicht gezeigt, sondern gezaehlt.
   const sanitized = { grossMarginAbove100: 0, FOREIGN_FILER: 0, NON_USD_REPORTING: 0, IMPLAUSIBLE_SHARE_BASIS: 0 };
@@ -454,6 +493,7 @@ export async function buildUniverse({ root = process.cwd(), log = () => {} } = {
       cls: inst.securityClass || null, sec: sic4 ? sectorFromSic(sic4) : null, sic2: sic4 ? sic4.slice(0, 2) : null,
       ipo: inst.firstTradeDate || null,
       idx: Array.isArray(d.indexMemberships) && d.indexMemberships.length ? d.indexMemberships.map((x) => x.indexId).filter(Boolean) : null,
+      th: themeIds(d.themes, false), thx: themeIds(d.themes, true),
       was: recognition.businessDescriptions?.[d.symbol] || recognition.companies?.[d.symbol]?.was || null,
       price, chg1d: num(d.changePercent?.value) !== null ? d.changePercent.value / 100 : null,
       mcap, ev, avgVol: num(rv.avgVolume20d), dollarVol: num(d.qualification?.avgDollarVolume20d), beta: num(rv.beta252d), relVol: num(rv.volumeRatio20over60),
@@ -485,11 +525,14 @@ export async function buildUniverse({ root = process.cwd(), log = () => {} } = {
     };
     /* Wie im Quant-Screener (quantV2.factorEvidence.availableFactors): Anzahl der Faktoren mit Wert; ohne Faktorevidenz leer. */
     { const fs7 = [row.fQuality, row.fGrowth, row.fMomentum, row.fValue, row.fProfitability, row.fRevisions, row.fRisk]; row.fAvail = factors.has(d.symbol) ? fs7.filter((v) => v !== null).length : null; }
-    let ebitdaEst = null;
-    if (ebitda === null && f?.cik && row.sec !== 'fin') {
-      const consumer = await loadJson(join(root, 'quant/data/sec/consumer/CIK' + String(f.cik).padStart(10, '0') + '.json')).catch(() => null);
-      ebitdaEst = ebitdaEstimate(f, consumer);
-    }
+    let ebitdaEst = null, consumer = null;
+    const cik10 = f?.cik ? String(f.cik).padStart(10, '0') : null;
+    if (cik10) consumer = await loadJson(join(root, 'quant/data/sec/consumer/CIK' + cik10 + '.json')).catch(() => null);
+    if (ebitda === null && f?.cik && row.sec !== 'fin') ebitdaEst = ebitdaEstimate(f, consumer);
+    const projected = consumer ? projectHistory(consumer, d.symbol, histories.get(cik10) || null) : null;
+    if (projected) projected.sic4 = sic4; // wie products/fundamental/producer/build-history.mjs (Branche fuer FIN_NA und Nur-Branche-Kennzahlen)
+    const cat = catalogColumns(projected ? Catalog.fromHistory(projected, d) : null);
+    Object.assign(row, cat.values);
     const finNa = bankOrInsurer(sic4);
     if (finNa) for (const c of FIN_NA_COLUMNS) row[c] = null;
     row.nv = negativeValues(row, { finNa, lender: lender(sic4), price, mcap, ev: finNa ? null : ev, equity, totalDebt, cash, ebitda, ebitdaEst, fcfTtm, ni, ocf, epsCagr3, revTtm });
@@ -497,6 +540,7 @@ export async function buildUniverse({ root = process.cwd(), log = () => {} } = {
     if (!currencyOk) for (const c of CURRENCY_COLUMNS) row[c] = null;
     if (vq !== 'OK' || !currencyOk) row.nv = null;
     { const mv = marginValues(row, f); if (mv.length) row.nv = (row.nv || []).concat(mv); }
+    if (cat.reasons.length) row.nv = (row.nv || []).concat(cat.reasons);
     if (row.grossMargin === null && annual(f, 'revenue') > 0 && annual(f, 'gross_profit') === null && annual(f, 'cost_of_revenue') === null && row.sec !== 'fin') noCogs.push(cols.s.length);
     row.vq = vq;
     Object.assign(row, ti.byTicker.get(d.symbol) || { tiOut: null, tiStr: null, tiEw: null });
@@ -530,7 +574,7 @@ export async function buildUniverse({ root = process.cwd(), log = () => {} } = {
     factorPublication: factorMeta ? { ...factorMeta.publication, asOf: factorMeta.asOf } : { compositeAllowed: false, rankingAllowed: false, reason: 'SOURCE_MISSING' },
     valuationPolicy: { minTurnover: MIN_TURNOVER, maxTurnover: MAX_TURNOVER, foreignMinTurnover: FOREIGN_MIN_TURNOVER, maxMarketCap: MAX_MARKET_CAP, withheld: SHARE_BASIS_COLUMNS },
     formulas: FORMULAS,
-    dict: { sectors: SECTORS, majorGroups: MAJOR_GROUPS, divisions: DIVISIONS, formations: FORMATION_LABELS },
+    dict: { sectors: SECTORS, majorGroups: MAJOR_GROUPS, divisions: DIVISIONS, formations: FORMATION_LABELS, themes: themeTitles },
     coverage, columns: COLUMNS, cols
   };
 }

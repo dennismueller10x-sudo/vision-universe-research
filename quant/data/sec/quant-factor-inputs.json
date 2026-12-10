@@ -1,13 +1,13 @@
 {
   "schemaVersion": "1.0",
-  "generatedAtUtc": "2026-12-08T23:30:31.325Z",
+  "generatedAtUtc": "2026-12-09T23:31:13.927Z",
   "note": "Praekomputierte SEC- und (wenn veroeffentlicht) Tiingo-basierte Faktor-Rohwerte fuer das Golden Universe (Phase 5). Kein VU Quant Score: eine Peer-Perzentilierung ueber fuenf Titel aus vier Sektoren waere scheinpraezise, keine echte Kennzahl (normalization.js verlangt eine Mindest-Peergroesse von 12). Value/Momentum/Risk nutzen echte Tiingo-EOD-Kurse, wenn quant/data/market/golden-preview/daily/ eine Reihe fuer den Titel enthaelt, sonst bleiben sie UNAVAILABLE statt einen Kurs zu erfinden. beta/relativeStrength bleiben immer UNAVAILABLE: der gleichgewichtete Durchschnitt dieser fuenf Titel ist kein echter Marktindex.",
   "methodologyReference": "quant/methodology/quant-v1.json",
   "source": "providers/sec/adapter.js + quant/data/market/golden-preview/ -> quant/engines/{sec-fact-panel,panel-builder}.js -> quant/engines/factors.js",
   "pricePanel": {
-    "tradingDays": 3001,
+    "tradingDays": 3002,
     "from": "2015-01-02",
-    "to": "2026-12-08",
+    "to": "2026-12-09",
     "benchmark": "synthetic equal-weighted (Golden Five only, kein echter Marktindex)"
   },
   "versions": {
@@ -35,25 +35,25 @@
       "marketData": {
         "provider": "tiingo",
         "scope": "development_preview",
-        "asOf": "2026-12-08",
+        "asOf": "2026-12-09",
         "note": "Echter Tiingo-EOD-Schlusskurs, Development Preview (Eigentuemerentscheidung, siehe quant/config/development-preview.json). Momentum/Risk direkt aus der Kursreihe; Value nutzt denselben Schlusskurs fuer die Marktkapitalisierung."
       },
       "fundamentals": {
         "revenue": 478834,
         "freeCashFlow": 136056,
         "netIncome": 132175,
-        "marketCap": 5145119.04,
+        "marketCap": 5119251.75,
         "roic": 81.136,
         "grossProfitability": 0.5774,
         "fcfMargin": 28.414,
         "operatingMargin": 33.01,
         "balanceSheetQuality": 81.01,
         "leverage": 0.125,
-        "earningsYield": 2.569,
-        "fcfYield": 2.644,
-        "evToEbitda": 30.128,
-        "evToSales": 10.79,
-        "priceToFcf": 37.816,
+        "earningsYield": 2.582,
+        "fcfYield": 2.658,
+        "evToEbitda": 29.977,
+        "evToSales": 10.736,
+        "priceToFcf": 37.626,
         "revenueGrowth": 15.06,
         "epsGrowth": 19.96,
         "fcfGrowth": 37.755,
@@ -64,18 +64,18 @@
         "_asOfAvailableAt": "2026-11-03",
         "_restatementStatus": "original",
         "_revisionId": 0,
-        "price": 354.05,
-        "momentum3m": 12.276,
-        "momentum6m": 21.962,
-        "momentum12m": 27.349,
-        "momentum12m1m": 23.148,
-        "distanceTo52wHigh": 1.252,
-        "priceTo50dma": 2.57,
-        "priceTo200dma": 14.991,
-        "volatility": 24.924,
-        "downsideVolatility": 24.413,
+        "price": 352.27,
+        "momentum3m": 7.87,
+        "momentum6m": 20.92,
+        "momentum12m": 27.114,
+        "momentum12m1m": 26.544,
+        "distanceTo52wHigh": 1.749,
+        "priceTo50dma": 1.92,
+        "priceTo200dma": 14.264,
+        "volatility": 24.928,
+        "downsideVolatility": 24.42,
         "maxDrawdown": 12.706,
-        "avgDollarVolume": 14451.198
+        "avgDollarVolume": 14456.769
       },
       "coverage": {
         "quality": {
@@ -167,35 +167,35 @@
             {
               "fieldId": "earningsYield",
               "real": true,
-              "value": 2.569,
+              "value": 2.582,
               "notApplicable": false,
               "reason": null
             },
             {
               "fieldId": "fcfYield",
               "real": true,
-              "value": 2.644,
+              "value": 2.658,
               "notApplicable": false,
               "reason": null
             },
             {
               "fieldId": "evToEbitda",
               "real": true,
-              "value": 30.128,
+              "value": 29.977,
               "notApplicable": false,
               "reason": null
             },
             {
               "fieldId": "evToSales",
               "real": true,
-              "value": 10.79,
+              "value": 10.736,
               "notApplicable": false,
               "reason": null
             },
             {
               "fieldId": "priceToFcf",
               "real": true,
-              "value": 37.816,
+              "value": 37.626,
               "notApplicable": false,
               "reason": null
             },
@@ -216,21 +216,21 @@
             {
               "fieldId": "momentum12m1m",
               "real": true,
-              "value": 23.148,
+              "value": 26.544,
               "notApplicable": false,
               "reason": null
             },
             {
               "fieldId": "momentum6m",
               "real": true,
-              "value": 21.962,
+              "value": 20.92,
               "notApplicable": false,
               "reason": null
             },
             {
               "fieldId": "momentum3m",
               "real": true,
-              "value": 12.276,
+              "value": 7.87,
               "notApplicable": false,
               "reason": null
             },
@@ -244,21 +244,21 @@
             {
               "fieldId": "distanceTo52wHigh",
               "real": true,
-              "value": 1.252,
+              "value": 1.749,
               "notApplicable": false,
               "reason": null
             },
             {
               "fieldId": "priceTo50dma",
               "real": true,
-              "value": 2.57,
+              "value": 1.92,
               "notApplicable": false,
               "reason": null
             },
             {
               "fieldId": "priceTo200dma",
               "real": true,
-              "value": 14.991,
+              "value": 14.264,
               "notApplicable": false,
               "reason": null
             }
@@ -272,14 +272,14 @@
             {
               "fieldId": "volatility",
               "real": true,
-              "value": 24.924,
+              "value": 24.928,
               "notApplicable": false,
               "reason": null
             },
             {
               "fieldId": "downsideVolatility",
               "real": true,
-              "value": 24.413,
+              "value": 24.42,
               "notApplicable": false,
               "reason": null
             },
@@ -340,25 +340,25 @@
       "marketData": {
         "provider": "tiingo",
         "scope": "development_preview",
-        "asOf": "2026-12-08",
+        "asOf": "2026-12-09",
         "note": "Echter Tiingo-EOD-Schlusskurs, Development Preview (Eigentuemerentscheidung, siehe quant/config/development-preview.json). Momentum/Risk direkt aus der Kursreihe; Value nutzt denselben Schlusskurs fuer die Marktkapitalisierung."
       },
       "fundamentals": {
         "revenue": 346445,
         "freeCashFlow": 59957,
         "netIncome": 142631,
-        "marketCap": 3541403.66,
+        "marketCap": 3400380.22,
         "roic": 26.543,
         "grossProfitability": 0.3007,
         "fcfMargin": 17.306,
         "operatingMargin": 47.104,
         "balanceSheetQuality": 92.74,
         "leverage": -0.144,
-        "earningsYield": 4.028,
-        "fcfYield": 1.693,
-        "evToEbitda": 17.432,
-        "evToSales": 10.138,
-        "priceToFcf": 59.066,
+        "earningsYield": 4.195,
+        "fcfYield": 1.763,
+        "evToEbitda": 16.732,
+        "evToSales": 9.731,
+        "priceToFcf": 56.714,
         "revenueGrowth": 17.914,
         "epsGrowth": 36.066,
         "fcfGrowth": -23.149,
@@ -369,18 +369,18 @@
         "_asOfAvailableAt": "2026-10-28",
         "_restatementStatus": "original",
         "_revisionId": 0,
-        "price": 476.88,
-        "momentum3m": -2.813,
-        "momentum6m": 18.669,
-        "momentum12m": -0.477,
-        "momentum12m1m": 10.519,
-        "distanceTo52wHigh": 14.199,
-        "priceTo50dma": -7.392,
-        "priceTo200dma": 6.473,
-        "volatility": 34.457,
-        "downsideVolatility": 31.089,
+        "price": 457.89,
+        "momentum3m": -6.833,
+        "momentum6m": 15.678,
+        "momentum12m": -5.97,
+        "momentum12m1m": 11.736,
+        "distanceTo52wHigh": 17.616,
+        "priceTo50dma": -10.903,
+        "priceTo200dma": 2.155,
+        "volatility": 34.651,
+        "downsideVolatility": 31.465,
         "maxDrawdown": 27.97,
-        "avgDollarVolume": 12719.348
+        "avgDollarVolume": 12773.159
       },
       "coverage": {
         "quality": {
@@ -472,35 +472,35 @@
             {
               "fieldId": "earningsYield",
               "real": true,
-              "value": 4.028,
+              "value": 4.195,
               "notApplicable": false,
               "reason": null
             },
             {
               "fieldId": "fcfYield",
               "real": true,
-              "value": 1.693,
+              "value": 1.763,
               "notApplicable": false,
               "reason": null
             },
             {
               "fieldId": "evToEbitda",
               "real": true,
-              "value": 17.432,
+              "value": 16.732,
               "notApplicable": false,
               "reason": null
             },
             {
               "fieldId": "evToSales",
               "real": true,
-              "value": 10.138,
+              "value": 9.731,
               "notApplicable": false,
               "reason": null
             },
             {
               "fieldId": "priceToFcf",
               "real": true,
-              "value": 59.066,
+              "value": 56.714,
               "notApplicable": false,
               "reason": null
             },
@@ -521,21 +521,21 @@
             {
               "fieldId": "momentum12m1m",
               "real": true,
-              "value": 10.519,
+              "value": 11.736,
               "notApplicable": false,
               "reason": null
             },
             {
               "fieldId": "momentum6m",
               "real": true,
-              "value": 18.669,
+              "value": 15.678,
               "notApplicable": false,
               "reason": null
             },
             {
               "fieldId": "momentum3m",
               "real": true,
-              "value": -2.813,
+              "value": -6.833,
               "notApplicable": false,
               "reason": null
             },
@@ -549,21 +549,21 @@
             {
               "fieldId": "distanceTo52wHigh",
               "real": true,
-              "value": 14.199,
+              "value": 17.616,
               "notApplicable": false,
               "reason": null
             },
             {
               "fieldId": "priceTo50dma",
               "real": true,
-              "value": -7.392,
+              "value": -10.903,
               "notApplicable": false,
               "reason": null
             },
             {
               "fieldId": "priceTo200dma",
               "real": true,
-              "value": 6.473,
+              "value": 2.155,
               "notApplicable": false,
               "reason": null
             }
@@ -577,14 +577,14 @@
             {
               "fieldId": "volatility",
               "real": true,
-              "value": 34.457,
+              "value": 34.651,
               "notApplicable": false,
               "reason": null
             },
             {
               "fieldId": "downsideVolatility",
               "real": true,
-              "value": 31.089,
+              "value": 31.465,
               "notApplicable": false,
               "reason": null
             },
@@ -645,25 +645,25 @@
       "marketData": {
         "provider": "tiingo",
         "scope": "development_preview",
-        "asOf": "2026-12-08",
+        "asOf": "2026-12-09",
         "note": "Echter Tiingo-EOD-Schlusskurs, Development Preview (Eigentuemerentscheidung, siehe quant/config/development-preview.json). Momentum/Risk direkt aus der Kursreihe; Value nutzt denselben Schlusskurs fuer die Marktkapitalisierung."
       },
       "fundamentals": {
         "revenue": 302969,
         "freeCashFlow": 127006,
         "netIncome": 192879,
-        "marketCap": 3129626,
+        "marketCap": 3200962,
         "roic": 65.062,
         "grossProfitability": 0.7064,
         "fcfMargin": 41.92,
         "operatingMargin": 65.214,
         "balanceSheetQuality": 78.88,
         "leverage": -0.115,
-        "earningsYield": 6.163,
-        "fcfYield": 4.058,
-        "evToEbitda": 15.434,
-        "evToSales": 10.253,
-        "priceToFcf": 24.642,
+        "earningsYield": 6.026,
+        "fcfYield": 3.968,
+        "evToEbitda": 15.789,
+        "evToSales": 10.489,
+        "priceToFcf": 25.203,
         "revenueGrowth": 83.375,
         "epsGrowth": 124.58,
         "fcfGrowth": 76.341,
@@ -674,18 +674,18 @@
         "_asOfAvailableAt": "2026-08-26",
         "_restatementStatus": "original",
         "_revisionId": 0,
-        "price": 129.86,
-        "momentum3m": -41.779,
-        "momentum6m": -37.45,
-        "momentum12m": -28.524,
-        "momentum12m1m": 2.559,
-        "distanceTo52wHigh": 45.72,
-        "priceTo50dma": -31.956,
-        "priceTo200dma": -35.448,
-        "volatility": 53.113,
+        "price": 132.82,
+        "momentum3m": -39.074,
+        "momentum6m": -33.544,
+        "momentum12m": -28.132,
+        "momentum12m1m": -3.482,
+        "distanceTo52wHigh": 44.483,
+        "priceTo50dma": -29.71,
+        "priceTo200dma": -33.878,
+        "volatility": 53.135,
         "downsideVolatility": 46.396,
         "maxDrawdown": 47.53,
-        "avgDollarVolume": 35758.46
+        "avgDollarVolume": 35993.117
       },
       "coverage": {
         "quality": {
@@ -777,35 +777,35 @@
             {
               "fieldId": "earningsYield",
               "real": true,
-              "value": 6.163,
+              "value": 6.026,
               "notApplicable": false,
               "reason": null
             },
             {
               "fieldId": "fcfYield",
               "real": true,
-              "value": 4.058,
+              "value": 3.968,
               "notApplicable": false,
               "reason": null
             },
             {
               "fieldId": "evToEbitda",
               "real": true,
-              "value": 15.434,
+              "value": 15.789,
               "notApplicable": false,
               "reason": null
             },
             {
               "fieldId": "evToSales",
               "real": true,
-              "value": 10.253,
+              "value": 10.489,
               "notApplicable": false,
               "reason": null
             },
             {
               "fieldId": "priceToFcf",
               "real": true,
-              "value": 24.642,
+              "value": 25.203,
               "notApplicable": false,
               "reason": null
             },
@@ -826,21 +826,21 @@
             {
               "fieldId": "momentum12m1m",
               "real": true,
-              "value": 2.559,
+              "value": -3.482,
               "notApplicable": false,
               "reason": null
             },
             {
               "fieldId": "momentum6m",
               "real": true,
-              "value": -37.45,
+              "value": -33.544,
               "notApplicable": false,
               "reason": null
             },
             {
               "fieldId": "momentum3m",
               "real": true,
-              "value": -41.779,
+              "value": -39.074,
               "notApplicable": false,
               "reason": null
             },
@@ -854,21 +854,21 @@
             {
               "fieldId": "distanceTo52wHigh",
               "real": true,
-              "value": 45.72,
+              "value": 44.483,
               "notApplicable": false,
               "reason": null
             },
             {
               "fieldId": "priceTo50dma",
               "real": true,
-              "value": -31.956,
+              "value": -29.71,
               "notApplicable": false,
               "reason": null
             },
             {
               "fieldId": "priceTo200dma",
               "real": true,
-              "value": -35.448,
+              "value": -33.878,
               "notApplicable": false,
               "reason": null
             }
@@ -882,7 +882,7 @@
             {
               "fieldId": "volatility",
               "real": true,
-              "value": 53.113,
+              "value": 53.135,
               "notApplicable": false,
               "reason": null
             },
@@ -950,7 +950,7 @@
       "marketData": {
         "provider": "tiingo",
         "scope": "development_preview",
-        "asOf": "2026-12-08",
+        "asOf": "2026-12-09",
         "note": "Echter Tiingo-EOD-Schlusskurs, Development Preview (Eigentuemerentscheidung, siehe quant/config/development-preview.json). Momentum/Risk direkt aus der Kursreihe; Value nutzt denselben Schlusskurs fuer die Marktkapitalisierung."
       },
       "fundamentals": {
@@ -979,18 +979,18 @@
         "_asOfAvailableAt": "2026-11-03",
         "_restatementStatus": "original",
         "_revisionId": 0,
-        "price": 311.53,
-        "momentum3m": -11.736,
-        "momentum6m": 0.567,
-        "momentum12m": 0.776,
-        "momentum12m1m": 8.204,
-        "distanceTo52wHigh": 14.691,
-        "priceTo50dma": -6.048,
-        "priceTo200dma": -4.347,
-        "volatility": 23.015,
+        "price": 312.69,
+        "momentum3m": -11.119,
+        "momentum6m": 2.104,
+        "momentum12m": 1.097,
+        "momentum12m1m": 10.599,
+        "distanceTo52wHigh": 14.374,
+        "priceTo50dma": -5.571,
+        "priceTo200dma": -4.014,
+        "volatility": 23.018,
         "downsideVolatility": 24.745,
         "maxDrawdown": 15.472,
-        "avgDollarVolume": 2484.874
+        "avgDollarVolume": 2450.453
       },
       "coverage": {
         "quality": {
@@ -1131,21 +1131,21 @@
             {
               "fieldId": "momentum12m1m",
               "real": true,
-              "value": 8.204,
+              "value": 10.599,
               "notApplicable": false,
               "reason": null
             },
             {
               "fieldId": "momentum6m",
               "real": true,
-              "value": 0.567,
+              "value": 2.104,
               "notApplicable": false,
               "reason": null
             },
             {
               "fieldId": "momentum3m",
               "real": true,
-              "value": -11.736,
+              "value": -11.119,
               "notApplicable": false,
               "reason": null
             },
@@ -1159,21 +1159,21 @@
             {
               "fieldId": "distanceTo52wHigh",
               "real": true,
-              "value": 14.691,
+              "value": 14.374,
               "notApplicable": false,
               "reason": null
             },
             {
               "fieldId": "priceTo50dma",
               "real": true,
-              "value": -6.048,
+              "value": -5.571,
               "notApplicable": false,
               "reason": null
             },
             {
               "fieldId": "priceTo200dma",
               "real": true,
-              "value": -4.347,
+              "value": -4.014,
               "notApplicable": false,
               "reason": null
             }
@@ -1187,7 +1187,7 @@
             {
               "fieldId": "volatility",
               "real": true,
-              "value": 23.015,
+              "value": 23.018,
               "notApplicable": false,
               "reason": null
             },
@@ -1255,25 +1255,25 @@
       "marketData": {
         "provider": "tiingo",
         "scope": "development_preview",
-        "asOf": "2026-12-08",
+        "asOf": "2026-12-09",
         "note": "Echter Tiingo-EOD-Schlusskurs, Development Preview (Eigentuemerentscheidung, siehe quant/config/development-preview.json). Momentum/Risk direkt aus der Kursreihe; Value nutzt denselben Schlusskurs fuer die Marktkapitalisierung."
       },
       "fundamentals": {
         "revenue": 334246,
         "freeCashFlow": 18792,
         "netIncome": 25314,
-        "marketCap": 674557.3,
+        "marketCap": 676919.95,
         "roic": null,
         "grossProfitability": null,
         "fcfMargin": 5.622,
         "operatingMargin": null,
         "balanceSheetQuality": 90.41,
         "leverage": 0.095,
-        "earningsYield": 3.753,
-        "fcfYield": 2.786,
-        "evToEbitda": 10.571,
-        "evToSales": 2.036,
-        "priceToFcf": 35.896,
+        "earningsYield": 3.74,
+        "fcfYield": 2.776,
+        "evToEbitda": 10.607,
+        "evToSales": 2.043,
+        "priceToFcf": 36.022,
         "revenueGrowth": -4.401,
         "epsGrowth": -20.653,
         "fcfGrowth": -33.317,
@@ -1284,18 +1284,18 @@
         "_asOfAvailableAt": "2026-05-04",
         "_restatementStatus": "original",
         "_revisionId": 0,
-        "price": 162.74,
-        "momentum3m": -0.272,
-        "momentum6m": 10.69,
-        "momentum12m": 43.335,
-        "momentum12m1m": 45.161,
-        "distanceTo52wHigh": 13.089,
-        "priceTo50dma": -3.676,
-        "priceTo200dma": 3.375,
-        "volatility": 27.299,
-        "downsideVolatility": 28.65,
+        "price": 163.31,
+        "momentum3m": -0.528,
+        "momentum6m": 9.817,
+        "momentum12m": 44.532,
+        "momentum12m1m": 44.86,
+        "distanceTo52wHigh": 12.785,
+        "priceTo50dma": -3.361,
+        "priceTo200dma": 3.69,
+        "volatility": 27.292,
+        "downsideVolatility": 28.773,
         "maxDrawdown": 20.133,
-        "avgDollarVolume": 2235.392
+        "avgDollarVolume": 2232.402
       },
       "coverage": {
         "quality": {
@@ -1387,35 +1387,35 @@
             {
               "fieldId": "earningsYield",
               "real": true,
-              "value": 3.753,
+              "value": 3.74,
               "notApplicable": false,
               "reason": null
             },
             {
               "fieldId": "fcfYield",
               "real": true,
-              "value": 2.786,
+              "value": 2.776,
               "notApplicable": false,
               "reason": null
             },
             {
               "fieldId": "evToEbitda",
               "real": true,
-              "value": 10.571,
+              "value": 10.607,
               "notApplicable": false,
               "reason": null
             },
             {
               "fieldId": "evToSales",
               "real": true,
-              "value": 2.036,
+              "value": 2.043,
               "notApplicable": false,
               "reason": null
             },
             {
               "fieldId": "priceToFcf",
               "real": true,
-              "value": 35.896,
+              "value": 36.022,
               "notApplicable": false,
               "reason": null
             },
@@ -1436,21 +1436,21 @@
             {
               "fieldId": "momentum12m1m",
               "real": true,
-              "value": 45.161,
+              "value": 44.86,
               "notApplicable": false,
               "reason": null
             },
             {
               "fieldId": "momentum6m",
               "real": true,
-              "value": 10.69,
+              "value": 9.817,
               "notApplicable": false,
               "reason": null
             },
             {
               "fieldId": "momentum3m",
               "real": true,
-              "value": -0.272,
+              "value": -0.528,
               "notApplicable": false,
               "reason": null
             },
@@ -1464,21 +1464,21 @@
             {
               "fieldId": "distanceTo52wHigh",
               "real": true,
-              "value": 13.089,
+              "value": 12.785,
               "notApplicable": false,
               "reason": null
             },
             {
               "fieldId": "priceTo50dma",
               "real": true,
-              "value": -3.676,
+              "value": -3.361,
               "notApplicable": false,
               "reason": null
             },
             {
               "fieldId": "priceTo200dma",
               "real": true,
-              "value": 3.375,
+              "value": 3.69,
               "notApplicable": false,
               "reason": null
             }
@@ -1492,14 +1492,14 @@
             {
               "fieldId": "volatility",
               "real": true,
-              "value": 27.299,
+              "value": 27.292,
               "notApplicable": false,
               "reason": null
             },
             {
               "fieldId": "downsideVolatility",
               "real": true,
-              "value": 28.65,
+              "value": 28.773,
               "notApplicable": false,
               "reason": null
             },

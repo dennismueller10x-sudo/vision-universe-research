@@ -358,6 +358,40 @@ var series = detail.series || {}; if (detail.region === "EUROPE" && series.sourc
     };
   }
 
+  /* Kurs ausserhalb der Hauptsitzung (Owner-Auftrag 08.12.2026, Tiingo 24x5): eine beschriftete Zeile im Chart-Kopf
+     ("Nachthandel 133,45 $ +1,97 % · 21:04 New York"), gerechnet gegen den letzten veroeffentlichten Schluss. Nur
+     Anzeige (ADR-002): Kopfkurs, Pille, 1T-Linie und Reihen bleiben auf der regulaeren Sitzung. Nur US-Titel; der
+     Baustein fragt nur vor-, nach- und nachboerslich und endet, wenn der Kopf ersetzt wird. */
+  function erweitertAnbinden(state, kopfMeta, waehrung) {
+    var XQ = global.VUExtendedQuote;
+    if (state.erweitertStop) { state.erweitertStop(); state.erweitertStop = null; }
+    state.erweitertVerbunden = false; state.erweitertVersuche = 0;
+    if (!XQ || !kopfMeta || !state.detail || state.detail.region === "EUROPE") return;
+    var zeile = null;
+    state.erweitertStop = XQ.watch(state.detail.symbol, function (v) {
+      if (!v) { if (zeile && zeile.parentNode) zeile.parentNode.removeChild(zeile); zeile = null; return; }
+      var neu = el("span", { class: "dx-live-label dx-kopf-erweitert", "data-phase": v.phase,
+        title: v.label + ": Kursreferenz aus dem 24-Stunden-Handel (" + (v.source === "TIINGO_IEX" ? "IEX" : "konsolidiert") + "), nur zur Anzeige. Schlusskurs und Charts beruhen auf der Hauptsitzung." }, [
+        el("b", { text: v.label + " " }),
+        el("span", { class: "num", text: alsAngezeigt(v.price, waehrung) }),
+        isNum(v.changePct) ? el("span", { class: "num " + C().toneClass(v.changePct), text: " " + C().pctPoints(v.changePct) }) : null,
+        el("span", { text: " · " + (v.fresh ? "" : "Stand ") + (v.timeNy || "?") + " New York" })
+      ].filter(Boolean));
+      if (zeile && zeile.parentNode) zeile.parentNode.replaceChild(neu, zeile); else kopfMeta.insertBefore(neu, kopfMeta.firstChild);
+      zeile = neu;
+    }, {
+      reference: function () {
+        var t = (state.dailyPoints || []).filter(function (p) { return p && isNum(p[1]); });
+        return t.length ? { price: t[t.length - 1][1], date: String(t[t.length - 1][0]).slice(0, 10) } : null;
+      },
+      /* Der Kopf wird gebaut, bevor er im Dokument haengt: erst nach dem ersten Anhaengen zaehlt ein Abhaengen als Ende. */
+      isAlive: function () {
+        if (kopfMeta && kopfMeta.isConnected) { state.erweitertVerbunden = true; return true; }
+        return !state.erweitertVerbunden && (state.erweitertVersuche = (state.erweitertVersuche || 0) + 1) <= 3;
+      }
+    });
+  }
+
   /* Der Kopf wird beim ersten Zeichnen gebaut, der Strom kommt erst
      danach. Statt den ganzen Kopf neu zu bauen - was bei jedem Tick
      einen Sprung im Layout ergaebe - werden die beiden Zahlen darin
@@ -1296,6 +1330,7 @@ var series = detail.series || {}; if (detail.region === "EUROPE" && series.sourc
       if (alt) kopfMeta.replaceChild(neu, alt); else kopfMeta.insertBefore(neu, kopfMeta.firstChild);
     } : null;
     if (state.chartKopfLive) state.chartKopfLive();
+    erweitertAnbinden(state, kopfMeta, waehrung);
     /* V4.1 §5: der Chart ist die Hauptflaeche. Die viewBox ist pixelgenau
        (Breite des Kastens, Hoehe als Anteil des Bildschirms), damit die
        Schrift nicht mitskaliert und die Linie auf dem Telefon so hoch ist

@@ -156,7 +156,7 @@ export async function build({output = resolve(root,'dist'), config = {}, product
   for(const path of [...SITE_PAGES,...mbPages,...newsPages]){
     let page=await readFile(resolve(output,path),'utf8');
     // /report/: Hinweis auf den Aktienreport im Web (Magnificent 7), sobald er freigegeben ist.
-    if(path==='report/index.html'&&report.oeffentlich)page=page.replace('<section class="full pvabout">',report.teaser('../')+'<section class="full pvabout">');
+    if(path==='report/index.html'&&report.oeffentlich)page=page.replace('<!--NEWS:page--><section class="ahero pvhero"','<!--NEWS:page-->'+report.teaser('../')+'<section class="ahero pvhero"');
     if(path==='start/index.html')page=formState(page);
     // Der Sync-Lauf („Integrate shared navigation on new pages“) fügt die research-Navigation in neue Seiten ein. Auf www gibt
     // es /assets/site-navigation.* nicht (404); die Story-Seiten haben ihr eigenes Menü. Wie bei index.html hier entfernen.

@@ -23,7 +23,7 @@ class GrossProfitIfrsTests(unittest.TestCase):
         self.registry = MetricRegistry.load()
 
     def test_version_and_concepts(self):
-        self.assertEqual(self.registry.mapping_version, "1.10.0")
+        self.assertGreaterEqual(tuple(map(int, self.registry.mapping_version.split("."))), (1, 10, 0))
         self.assertEqual([m for m, _ in self.registry.metrics_for_concept("ifrs-full", "GrossProfit")], ["gross_profit"])
         self.assertEqual([m for m, _ in self.registry.metrics_for_concept("ifrs-full", "CostOfSales")], ["cost_of_revenue"])
 

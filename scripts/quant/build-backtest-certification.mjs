@@ -236,7 +236,29 @@ const doc = { schemaVersion: C.VERSION, generatedAt: new Date().toISOString(), a
 const errors = C.certificationViolations(doc);
 if (errors.length) { console.error(errors); process.exit(1); }
 const outArg = process.argv.indexOf("--out");
-writeFileSync(outArg >= 0 ? process.argv[outArg + 1] : P("quant/data/product/backtest-certification-v1.json"), JSON.stringify(doc, null, 1) + "\n");
+const outFile = outArg >= 0 ? process.argv[outArg + 1] : P("quant/data/product/backtest-certification-v1.json");
+/* Stammfolge (--survivorship-only, Steuerung 09.12.2026, Vertrag MS-3): Ein neuer Security Master aendert nur die
+   Zaehlung im Abschnitt survivorship (ueber survivorship-control-v1.json --master-only). Die Laeufe, die den Stamm
+   committen, haben die Eingaben der Materialisierung nicht (--oos-rows), deshalb ersetzt dieser Modus im
+   committeten Zertifikat genau den Abschnitt survivorship und laesst alles andere (Arten, Gates, generatedAt, asOf)
+   stehen. Aendert sich durch den neuen Stamm mehr als dieser Abschnitt (Gate- oder Kontrollzustand), bricht er ab:
+   das ist eine fachliche Aenderung und gehoert in die Materialisierung. */
+if (process.argv.includes("--survivorship-only")) {
+  const committed = JSON.parse(readFileSync(P("quant/data/product/backtest-certification-v1.json"), "utf8"));
+  const prev = committed.survivorship || {};
+  if (prev.gate !== survivorship.gate || prev.control !== survivorship.control || JSON.stringify(prev.SURVIVORSHIP_GATE) !== JSON.stringify(survivorship.SURVIVORSHIP_GATE) ||
+      JSON.stringify(prev.SURVIVORSHIP_CONTROL) !== JSON.stringify(survivorship.SURVIVORSHIP_CONTROL)) {
+    console.error("survivorship-only: Gate oder Kontrolle aendern sich (" + prev.gate + "/" + prev.control + " -> " + survivorship.gate + "/" + survivorship.control + ") - nur die Materialisierung baut das Zertifikat");
+    process.exit(2);
+  }
+  const next = { ...committed, survivorship };
+  const errs = C.certificationViolations(next);
+  if (errs.length) { console.error(errs); process.exit(1); }
+  writeFileSync(outFile, JSON.stringify(next, null, 1) + "\n");
+  console.log("survivorship-only", JSON.stringify({ DELISTED_IDENTIFIED: [prev.DELISTED_IDENTIFIED, survivorship.DELISTED_IDENTIFIED], DELISTED_WITH_HISTORY: [prev.DELISTED_WITH_HISTORY, survivorship.DELISTED_WITH_HISTORY], tickerReuseAmbiguous: [prev.tickerReuseAmbiguous, survivorship.tickerReuseAmbiguous] }));
+  process.exit(0);
+}
+writeFileSync(outFile, JSON.stringify(doc, null, 1) + "\n");
 for (const k of kinds) console.log(k.id.padEnd(24), k.tier.padEnd(9), k.status.padEnd(19), k.readiness.padEnd(16), k.reason || "");
 for (const r of signalRules) console.log("  ", r.id.padEnd(22), r.status, r.reason, r.baseRate ? "Δ " + r.baseRate.delta : "");
 console.log("survivorship", JSON.stringify({ gate: survivorship.gate, control: survivorship.control, DELISTED_IDENTIFIED: survivorship.DELISTED_IDENTIFIED, DELISTED_WITH_HISTORY: survivorship.DELISTED_WITH_HISTORY }));

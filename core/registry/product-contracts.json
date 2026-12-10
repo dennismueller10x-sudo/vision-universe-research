@@ -51,6 +51,7 @@
         "ask/index.html",
         "assets/*",
         "company-intelligence/api/contract.js",
+        "company-intelligence/config/company-profiles.json",
         "company-intelligence/ui/stock-section.js",
         "core/*",
         "core/registry/data-branch.json",
@@ -224,6 +225,7 @@
         "vercel.json",
         "vorsorge/engines/series-codec.js",
         "vu2/index.html",
+        "worker/tests/extended-quote.test.mjs",
         "worker/tests/vu-live.test.mjs",
         "workers/vu-ask/tests/vu-ask.test.mjs"
       ],
@@ -270,6 +272,9 @@
       "reads": [
         "core/*",
         "discover/config/company-recognition.json",
+        "discover/config/themes.json",
+        "fundamental/engine/catalog.js",
+        "products/fundamental/producer/build-history.mjs",
         "quant/api/screener-workspace.js",
         "quant/app/pages.js",
         "quant/engines/technical/technical-query.js",
