@@ -54,8 +54,12 @@ export async function bundleDiscover({root,output,readSource = p => readFile(res
   const tag=html.match(new RegExp('<script src="(/'+c.path.replace(/[.]/g,'\\.')+'\\?v=[0-9a-f]+)"></script>'));
   return tag?tag[1]:null;
  }).filter(Boolean);
+ // Jede Adresse steht als l.href="...": Der Release-Schritt scripts/vu2/release-id.mjs stempelt nach dem Verkleinern jedes src/href mit dem
+ // Hash der AUSGELIEFERTEN Bytes neu (?v=). Eine JSON-Liste erreichte er nicht; Preload und <script> trugen dann verschiedene ?v=, und jedes
+ // Startbuendel lud zweimal (Live 10.12.2026: 2 x ~567 KB dekodiert, vu-home-drawn 4,87 s). So tragen beide denselben Stempel.
  if(startUrls.length&&!/data-dx-preload/.test(html)){
-  const script='<script data-dx-preload>requestAnimationFrame(function(){requestAnimationFrame(function(){'+JSON.stringify(startUrls)+'.forEach(function(h){var l=document.createElement("link");l.rel="preload";l.as="script";l.href=h;document.head.appendChild(l)})})})</script>';
+  const script='<script data-dx-preload>requestAnimationFrame(function(){requestAnimationFrame(function(){var d=document,l,p=function(){l.rel="preload";l.as="script";d.head.appendChild(l)};'
+   +startUrls.map(u=>'l=d.createElement("link");l.href="'+u+'";p();').join('')+'})})</script>';
   const at=html.indexOf('</head>');
   if(at>=0)html=html.slice(0,at)+script+html.slice(at);
  }
