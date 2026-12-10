@@ -1,13 +1,14 @@
 {
  "schemaVersion": "short-data-1.1.0",
- "generatedAt": "2026-12-09T02:20:56.517Z",
- "asOf": "2026-12-08",
- "shortInterestAsOf": "2026-11-13",
+ "generatedAt": "2026-12-10T02:21:30.012Z",
+ "asOf": "2026-12-09",
+ "shortInterestAsOf": "2026-11-30",
  "label": "Short-Daten (Angaben Dritter: FINRA, Nasdaq, NYSE). Keine Empfehlung.",
  "sources": {
   "shortVolume": {
    "name": "FINRA Reg SHO Daily Short Sale Volume",
    "dates": [
+    "2026-12-09",
     "2026-12-08",
     "2026-12-07",
     "2026-12-04",
@@ -26,26 +27,26 @@
     "2026-11-16",
     "2026-11-13",
     "2026-11-12",
-    "2026-11-11",
-    "2026-11-10"
+    "2026-11-11"
    ],
    "note": "Anteil der als Leerverkauf gemeldeten Umsätze an FINRA-Meldestellen; enthält Market-Maker-Geschäfte."
   },
   "shortInterest": {
    "name": "FINRA Consolidated Short Interest",
    "dates": [
+    "2026-11-30",
     "2026-11-13",
     "2026-10-30",
     "2026-10-15",
     "2026-09-30",
-    "2026-09-15",
-    "2026-08-31"
+    "2026-09-15"
    ],
    "note": "Offene Short-Position zum Stichtag, zweimal im Monat, mit Days to Cover."
   },
   "threshold": {
    "name": "Reg SHO Threshold Lists (Nasdaq, NYSE, NYSE American, NYSE Arca)",
    "dates": [
+    "2026-12-09",
     "2026-12-08",
     "2026-12-07",
     "2026-12-04",
@@ -54,8 +55,7 @@
     "2026-12-01",
     "2026-11-30",
     "2026-11-27",
-    "2026-11-25",
-    "2026-11-24"
+    "2026-11-25"
    ],
    "lists": {
     "nasdaq": null,
@@ -130,17 +130,17 @@
  },
  "shardBy": "core/identity.js#shardKey",
  "counts": {
-  "universe": 5314,
-  "withVolume": 5208,
-  "withShortInterest": 5302,
-  "withQuote": 3765,
+  "universe": 5312,
+  "withVolume": 5207,
+  "withShortInterest": 5296,
+  "withQuote": 3755,
   "onThresholdList": 0,
   "quoteWithheld": {
-   "NO_SHARE_COUNT": 1290,
-   "SPLIT_AFTER_SHARE_COUNT": 233,
-   "IMPLAUSIBLE_ABOVE_SHARES": 14
+   "NO_SHARE_COUNT": 1286,
+   "SPLIT_AFTER_SHARE_COUNT": 239,
+   "IMPLAUSIBLE_ABOVE_SHARES": 16
   },
-  "withPressure": 3765,
+  "withPressure": 3755,
   "shards": 629
  }
 }
