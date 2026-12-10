@@ -20,60 +20,57 @@
     "PRODUCT_TITLES": 5780,
     "R2_HISTORY_AVAILABLE": 5779,
     "R2_HISTORY_UNAVAILABLE": 1,
-    "TECHNICAL_HISTORY_ELIGIBLE": 5345,
-    "TECHNICAL_INSUFFICIENT_HISTORY": 435,
+    "TECHNICAL_HISTORY_ELIGIBLE": 5346,
+    "TECHNICAL_INSUFFICIENT_HISTORY": 434,
     "R2_AND_FUNDAMENTAL": 5447,
     "R2_WITHOUT_FUNDAMENTAL": 332,
     "TECHNICAL_WITHOUT_FUNDAMENTAL": 316,
     "PIT_AND_R2": 5312,
-    "PIT_R2_AND_TECHNICAL": 4942,
+    "PIT_R2_AND_TECHNICAL": 4943,
     "PIT_R2_TECHNICAL_AND_CORE_FUNDAMENTALS": 4324,
     "MARKET_HISTORY_AVAILABLE": 5779,
-    "TECHNICAL_COVERED": 5345,
+    "TECHNICAL_COVERED": 5346,
     "FUNDAMENTAL_COMPANY_FACTS_AVAILABLE": 5447,
     "PIT_READY": 5312,
-    "TECHNICAL_AND_FUNDAMENTAL": 5029,
+    "TECHNICAL_AND_FUNDAMENTAL": 5030,
     "TECHNICAL_WITHOUT_FUNDAMENTALS": 316,
-    "FUNDAMENTALS_WITHOUT_TECHNICAL": 418,
+    "FUNDAMENTALS_WITHOUT_TECHNICAL": 417,
     "HISTORICAL_PRICE_AND_FUNDAMENTAL": 5447,
-    "PIT_AND_TECHNICAL": 4942,
+    "PIT_AND_TECHNICAL": 4943,
     "PIT_AND_HISTORICAL_PRICE": 5312,
-    "PIT_TECHNICAL_AND_HISTORICAL_PRICE": 4942,
+    "PIT_TECHNICAL_AND_HISTORICAL_PRICE": 4943,
     "percentOfProductUniverse": {
       "MARKET_HISTORY_AVAILABLE": 99.9827,
-      "TECHNICAL_COVERED": 92.474,
+      "TECHNICAL_COVERED": 92.4913,
       "FUNDAMENTAL_COMPANY_FACTS_AVAILABLE": 94.2388,
       "PIT_READY": 91.9031,
-      "TECHNICAL_AND_FUNDAMENTAL": 87.0069
+      "TECHNICAL_AND_FUNDAMENTAL": 87.0242
     },
     "acceptedMarketDataState": {
       "status": "CANONICAL_PER_INSTRUMENT",
       "owner": "R2-/Marktdaten-Workstream",
-      "sourceRunId": "48243554731",
+      "sourceRunId": "48487341904",
       "provenance": "quant/data/market/history/CANONICAL_SOURCE.json",
       "accepted": {
-        "PRODUCT_TITLES": 5783,
+        "PRODUCT_TITLES": 5780,
         "R2_SERIES_AVAILABLE": 7833,
-        "HISTORICAL_CHART_AVAILABLE": 5782,
+        "HISTORICAL_CHART_AVAILABLE": 5779,
         "HISTORICAL_CHART_AVAILABLE_PERCENT": 99.96,
-        "TECHNICAL_HISTORY_ELIGIBLE": 5348,
+        "TECHNICAL_HISTORY_ELIGIBLE": 5346,
         "TECHNICAL_HISTORY_ELIGIBLE_PERCENT": 84.42
       },
       "computed": {
         "HISTORICAL_CHART_AVAILABLE": 5779,
-        "TECHNICAL_HISTORY_ELIGIBLE": 5345,
+        "TECHNICAL_HISTORY_ELIGIBLE": 5346,
         "PRODUCT_TITLES": 5780
       },
       "delta": {
-        "HISTORICAL_CHART_AVAILABLE": -3,
-        "TECHNICAL_HISTORY_ELIGIBLE": -3
+        "HISTORICAL_CHART_AVAILABLE": 0,
+        "TECHNICAL_HISTORY_ELIGIBLE": 0
       },
-      "reconciled": false,
-      "explanation": "Die eigene Rechnung weicht vom abgenommenen Stand ab. Moegliche Ursachen, in dieser Reihenfolge zu pruefen: (1) das Produktuniversum hier ist nicht dasselbe wie das, gegen das die Kennzahlen gerechnet wurden, (2) eine Ausnahmeliste wurde unvollstaendig gelesen, (3) der Identitaetsjoin trifft nicht jeden Titel. KEIN neuer Nenner ohne geklaerte Ursache (\u00a74).",
-      "explainedDelta": {
-        "class": "NOT_AUTO_ACCEPTED",
-        "reason": "Zugaenge ohne Freigabe neben den Abgaengen: ref_RITR"
-      },
+      "reconciled": true,
+      "explanation": null,
+      "explainedDelta": null,
       "note": "R2_SERIES_AVAILABLE (7.802) zaehlt gegen den WERTPAPIERSTAMM (7.803), nicht gegen das Produktuniversum (7.004) - es ist die Ablagedeckung und keine Produktkennzahl. Sie wird hier gefuehrt und NICHT in die Schnittmengen gerechnet.",
       "evidenceSources": [
         {
@@ -145,85 +142,85 @@
   },
   "coreMetrics": {
     "denominator": {
-      "TECHNICAL_UNIVERSE": 5345
+      "TECHNICAL_UNIVERSE": 5346
     },
     "metrics": {
       "TECHNICAL_WITH_REVENUE": {
         "COUNT": 4328,
-        "PERCENT_OF_TECHNICAL_UNIVERSE": 80.9729
+        "PERCENT_OF_TECHNICAL_UNIVERSE": 80.9577
       },
       "TECHNICAL_WITH_NET_INCOME": {
-        "COUNT": 4922,
-        "PERCENT_OF_TECHNICAL_UNIVERSE": 92.0861
+        "COUNT": 4923,
+        "PERCENT_OF_TECHNICAL_UNIVERSE": 92.0875
       },
       "TECHNICAL_WITH_EPS": {
-        "COUNT": 4678,
-        "PERCENT_OF_TECHNICAL_UNIVERSE": 87.521
+        "COUNT": 4679,
+        "PERCENT_OF_TECHNICAL_UNIVERSE": 87.5234
       },
       "TECHNICAL_WITH_OPERATING_CASH_FLOW": {
-        "COUNT": 4911,
-        "PERCENT_OF_TECHNICAL_UNIVERSE": 91.8803
+        "COUNT": 4912,
+        "PERCENT_OF_TECHNICAL_UNIVERSE": 91.8818
       },
       "TECHNICAL_WITH_FCF": {
-        "COUNT": 4445,
-        "PERCENT_OF_TECHNICAL_UNIVERSE": 83.1618
+        "COUNT": 4446,
+        "PERCENT_OF_TECHNICAL_UNIVERSE": 83.165
       },
       "TECHNICAL_WITH_ASSETS": {
-        "COUNT": 4936,
-        "PERCENT_OF_TECHNICAL_UNIVERSE": 92.348
+        "COUNT": 4937,
+        "PERCENT_OF_TECHNICAL_UNIVERSE": 92.3494
       },
       "TECHNICAL_WITH_DEBT": {
-        "COUNT": 2801,
-        "PERCENT_OF_TECHNICAL_UNIVERSE": 52.4041
+        "COUNT": 2802,
+        "PERCENT_OF_TECHNICAL_UNIVERSE": 52.413
       },
       "TECHNICAL_WITH_EQUITY": {
-        "COUNT": 4911,
-        "PERCENT_OF_TECHNICAL_UNIVERSE": 91.8803
+        "COUNT": 4912,
+        "PERCENT_OF_TECHNICAL_UNIVERSE": 91.8818
       }
     }
   },
   "history": {
     "denominator": {
-      "TECHNICAL_UNIVERSE": 5345
+      "TECHNICAL_UNIVERSE": 5346
     },
     "annual": {
       "TECHNICAL_WITH_ANNUAL_1Y": {
         "COUNT": 4914,
-        "PERCENT_OF_TECHNICAL_UNIVERSE": 91.9364
+        "PERCENT_OF_TECHNICAL_UNIVERSE": 91.9192
       },
       "TECHNICAL_WITH_ANNUAL_3Y": {
         "COUNT": 4785,
-        "PERCENT_OF_TECHNICAL_UNIVERSE": 89.5229
+        "PERCENT_OF_TECHNICAL_UNIVERSE": 89.5062
       },
       "TECHNICAL_WITH_ANNUAL_5Y": {
         "COUNT": 4378,
-        "PERCENT_OF_TECHNICAL_UNIVERSE": 81.9083
+        "PERCENT_OF_TECHNICAL_UNIVERSE": 81.893
       },
       "TECHNICAL_WITH_ANNUAL_10Y": {
         "COUNT": 3119,
-        "PERCENT_OF_TECHNICAL_UNIVERSE": 58.3536
+        "PERCENT_OF_TECHNICAL_UNIVERSE": 58.3427
       },
       "TECHNICAL_WITH_ANNUAL_15Y": {
         "COUNT": 2262,
-        "PERCENT_OF_TECHNICAL_UNIVERSE": 42.3199
+        "PERCENT_OF_TECHNICAL_UNIVERSE": 42.312
       }
     },
     "quarterly": {
       "TECHNICAL_WITH_QUARTERLY_1Y": {
-        "COUNT": 4925,
-        "PERCENT_OF_TECHNICAL_UNIVERSE": 92.1422
+        "COUNT": 4926,
+        "PERCENT_OF_TECHNICAL_UNIVERSE": 92.1437
       },
       "TECHNICAL_WITH_QUARTERLY_3Y": {
         "COUNT": 4157,
-        "PERCENT_OF_TECHNICAL_UNIVERSE": 77.7736
+        "PERCENT_OF_TECHNICAL_UNIVERSE": 77.7591
       },
       "TECHNICAL_WITH_QUARTERLY_5Y": {
         "COUNT": 3655,
-        "PERCENT_OF_TECHNICAL_UNIVERSE": 68.3817
+        "PERCENT_OF_TECHNICAL_UNIVERSE": 68.3689
       },
       "TECHNICAL_WITH_QUARTERLY_10Y": {
         "COUNT": 2711,
-        "PERCENT_OF_TECHNICAL_UNIVERSE": 50.7203
+        "PERCENT_OF_TECHNICAL_UNIVERSE": 50.7108
       }
     }
   },
@@ -401,5 +398,5 @@
       }
     }
   },
-  "generatedAtUtc": "2026-12-10T06:29:24+00:00"
+  "generatedAtUtc": "2026-12-10T07:36:41+00:00"
 }
