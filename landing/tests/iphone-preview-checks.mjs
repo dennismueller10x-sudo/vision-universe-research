@@ -26,7 +26,11 @@ export async function checkIphonePreview(page){
   await page.locator('.vw-tile[data-open="k-quant"]').click();
   assert.equal(await page.locator('.vw-pan #k-quant').count(),1,'Kapitel Quant geöffnet');
   assert.equal(await page.locator('.vw-tile[data-open="k-quant"]').getAttribute('aria-expanded'),'true');
+  // Öffnen scrollt weich zum Kapitel (home.js#openPan). Erst klicken, wenn die Seite steht, sonst trifft der Klick
+  // mitten im Scrollen daneben (Flake 10.12.2026, PR #2828); dann auf das Schließen warten.
+  await page.waitForFunction(()=>new Promise(r=>{const y=scrollY;setTimeout(()=>r(scrollY===y),150);}),null,{timeout:5000});
   await page.locator('.vw-pan .px').click();
+  await page.locator('.vw-pan').waitFor({state:'detached',timeout:5000});
   assert.equal(await page.locator('.vw-pan').count(),0);assert.equal(await page.locator('.chapters #k-quant').count(),1,'Kapitel zurück');
   await page.evaluate(()=>scrollTo(0,0));
 }
