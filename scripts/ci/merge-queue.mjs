@@ -5,7 +5,7 @@
      - nur PRs auf main, kein Entwurf, kein Konflikt (sonst: Label weg, Kommentar mit Grund);
      - Check `ci-gate` am AKTUELLEN Head grün (rot = Label weg; offen = warten; nie über Rot oder Offen);
      - 15 min Abstand zum letzten PR-Merge auf main über alle Sitzungen (commits?sha=main, erste Zeile endet auf "(#N)");
-     - `scripts/ci/pages-frei.sh --pr N` Exit 0 (Börsenfenster, wartender Dispatch, Takt-Auslieferung = warten; meldet es
+     - `scripts/ci/pages-frei.sh --pr N` Exit 0 (wartender Dispatch, Takt-Auslieferung = warten; meldet es
        "Branch von main aktualisieren", zieht die Warteschlange main nach (update-branch) und wartet auf das neue Gate);
      - Squash-Merge mit `sha` = geprüfter Head, Kommentar im PR. Höchstens ein Merge je Takt.
    Warum ein Skript und kein Actions-Workflow (RUNBOOK §14): Merge und update-branch mit dem GITHUB_TOKEN lösen keine Workflows aus
@@ -138,12 +138,12 @@ export function gibLease({ api = ghApi, lauf, issue, jetzt = () => Date.now() })
 export function ghApi(pfad, { methode = "GET", body } = {}) {
   const args = ["api", "-X", methode, pfad, "-H", "Accept: application/vnd.github+json"];
   if (body !== undefined) args.push("--input", "-");
-  const out = execFileSync("gh", args, { encoding: "utf8", input: body !== undefined ? JSON.stringify(body) : undefined, stdio: ["pipe", "pipe", "pipe"] });
+  const out = execFileSync("gh", args, { encoding: "utf8", input: body !== undefined ? JSON.stringify(body) : undefined, stdio: ["pipe", "pipe", "pipe"], maxBuffer: 256 * 1024 * 1024 });
   return out.trim() ? JSON.parse(out) : null;
 }
 
 export function pagesFrei(nr) {
-  const r = spawnSync("bash", [join(HIER, "pages-frei.sh"), "--pr", String(nr)], { encoding: "utf8" });
+  const r = spawnSync("bash", [join(HIER, "pages-frei.sh"), "--pr", String(nr)], { encoding: "utf8", maxBuffer: 64 * 1024 * 1024 });
   return { status: r.status ?? 2, text: `${r.stdout || ""}\n${r.stderr || ""}` };
 }
 

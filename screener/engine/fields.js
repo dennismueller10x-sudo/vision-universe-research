@@ -26,6 +26,7 @@
     { id: 'growth', label: 'Wachstum', icon: 'growth' },
     { id: 'quality', label: 'Qualität', icon: 'quality' },
     { id: 'balance', label: 'Bilanz', icon: 'balance', pro: true },
+    { id: 'dividend', label: 'Dividende & Rückkäufe', icon: 'dividend' },
     { id: 'valuation', label: 'Bewertung', icon: 'valuation' },
     { id: 'momentum', label: 'Momentum', icon: 'momentum' },
     { id: 'technical', label: 'Technik', icon: 'technical' },
@@ -59,6 +60,10 @@
       desc: 'Wertpapierklasse laut Stammdaten: Stammaktie, REIT, SPAC, Trust oder ADR.', keywords: ['reit', 'spac', 'adr', 'type'] }),
     n('index', { col: 'idx', group: 'company', kind: 'enum', multi: true, label: 'Indexmitglied', en: 'Index', source: 'master',
       desc: 'Mitgliedschaft in S&P 500, Nasdaq-100 oder Dow Jones laut Indexanbieter.', keywords: ['s&p', 'nasdaq-100', 'dow', 'index'] }),
+    n('theme', { col: 'th', group: 'company', kind: 'enum', multi: true, since: '2026-12-06', label: 'Thema (Kern)', short: 'Thema', en: 'Theme', source: 'classification',
+      desc: 'Themenwelt aus Discover, Kern: Das Geschäft hängt wesentlich am Thema (redaktionelle Liste, SEC-Branchencode oder tragender Bezug in der Geschäftsbeschreibung des Jahresberichts). Eine Einordnung, keine Bewertung der Aktie.', keywords: ['thema', 'themenwelt', 'ki', 'künstliche intelligenz', 'theme', 'robotik', 'halbleiter'] }),
+    n('themeWide', { col: 'thx', group: 'company', kind: 'enum', multi: true, since: '2026-12-06', label: 'Thema (Kern und erweiterter Kreis)', short: 'Thema erweitert', en: 'Theme (extended)', source: 'classification',
+      desc: 'Themenwelt aus Discover, Kern und erweiterter Kreis: zusätzlich Firmen, deren Geschäftsbeschreibung im SEC-Jahresbericht das Thema deutlich nennt, ohne dass es das Geschäft trägt. Eine Einordnung, keine Bewertung der Aktie.', keywords: ['thema', 'themenwelt', 'erweitert', 'theme'] }),
 
     // ---------------- GRÖSSE & MARKT ----------------
     n('marketCap', { col: 'mcap', group: 'size', unit: 'usd', label: 'Marktkapitalisierung', short: 'Market Cap', en: 'Market Cap', source: 'fundamentals', scale: 'log',
@@ -113,14 +118,26 @@
       desc: 'Operatives Ergebnis nach Steuern im Verhältnis zum eingesetzten Kapital. Nur wo Schulden berichtet sind.', keywords: ['roic', 'return on invested capital', 'kapitalrendite'], presets: [['> 10 %', 'gt', 0.1], ['> 20 %', 'gt', 0.2]] }),
     n('cashConversion', { col: 'cashConversion', group: 'quality', unit: 'x', label: 'Cash Conversion', en: 'Cash Conversion', source: 'fundamentals', timeframe: 'FY', domain: [0, 3, 0.05], pro: true, better: 1, formula: 'cashConversion',
       desc: 'Operativer Cashflow je Dollar Gewinn. Über 1 heißt: der Gewinn kommt als Geld an.', keywords: ['cash conversion', 'cashflow'], presets: [['> 1', 'gt', 1]] }),
-    n('interestCoverage', { group: 'quality', unit: 'x', label: 'Zinsdeckung', en: 'Interest Coverage', source: 'fundamentals', available: false, reason: 'Der Zinsaufwand wird aus den Meldedaten noch nicht normalisiert.', keywords: ['interest coverage', 'zins'] }),
+    n('interestCoverage', { col: 'intCov', group: 'quality', unit: 'x', label: 'Zinsdeckung', en: 'Interest Coverage', source: 'fundamentals', timeframe: 'FY', domain: [0, 50, 0.5], formula: 'intCov',
+      desc: 'Operatives Ergebnis je Dollar Zinsaufwand im letzten Geschäftsjahr. Für Banken und Versicherer nicht definiert.', keywords: ['interest coverage', 'zinsdeckung', 'zins'], presets: [['> 3', 'gt', 3], ['> 10', 'gt', 10]] }),
+    n('piotroski', { since: '2026-12-07', col: 'pioF', group: 'quality', unit: 'score', label: 'Piotroski F-Score', short: 'F-Score', en: 'Piotroski F-Score', source: 'fundamentals', timeframe: 'FY', domain: [0, 9, 1], pro: true, formula: 'pioF',
+      desc: 'Rechengröße aus neun Prüfpunkten zu Ertrag, Verschuldung und Effizienz (Piotroski 2000), 0 bis 9 Punkte. Keine Einstufung. Für Banken und Versicherer nicht definiert.', keywords: ['piotroski', 'f-score', 'fscore'], presets: [['≥ 7', 'gte', 7], ['≤ 2', 'lte', 2]] }),
 
     // ---------------- BILANZ ----------------
     n('debtToEquity', { col: 'debtToEquity', group: 'balance', unit: 'x', label: 'Verschuldungsgrad (D/E)', short: 'Debt/Equity', en: 'Debt / Equity', source: 'fundamentals', domain: [0, 3, 0.05], better: -1, formula: 'debtToEquity',
       desc: 'Finanzschulden im Verhältnis zum Eigenkapital.', keywords: ['debt', 'schulden', 'verschuldung', 'd/e'], presets: [['< 0,5', 'lt', 0.5], ['< 1', 'lt', 1]] }),
     n('netDebtEbitda', { col: 'netDebtEbitda', group: 'balance', unit: 'x', label: 'Nettoverschuldung / EBITDA', short: 'Net Debt/EBITDA', en: 'Net Debt / EBITDA', source: 'fundamentals', domain: [-3, 6, 0.1], better: -1, formula: 'netDebtEbitda',
       desc: 'In wie vielen Jahren das operative Ergebnis die Nettoschulden tilgen könnte.', keywords: ['net debt', 'ebitda', 'schulden'], presets: [['< 2', 'lt', 2], ['Netto-Cash (< 0)', 'lt', 0]] }),
-    n('currentRatio', { group: 'balance', unit: 'x', label: 'Liquiditätsgrad (Current Ratio)', en: 'Current Ratio', source: 'fundamentals', available: false, reason: 'Kurzfristige Vermögenswerte und Verbindlichkeiten sind noch nicht normalisiert.', keywords: ['current ratio', 'liquidität'] }),
+    n('currentRatio', { col: 'curRatio', group: 'balance', unit: 'x', label: 'Liquiditätsgrad (Current Ratio)', short: 'Current Ratio', en: 'Current Ratio', source: 'fundamentals', timeframe: 'FY', domain: [0, 5, 0.05], formula: 'curRatio',
+      desc: 'Umlaufvermögen je Dollar kurzfristiger Verbindlichkeiten zum letzten Jahresstichtag. Für Banken und Versicherer nicht definiert.', keywords: ['current ratio', 'liquidität', 'liquiditätsgrad'], presets: [['> 1', 'gt', 1], ['> 2', 'gt', 2]] }),
+    n('altmanZ', { since: '2026-12-07', col: 'altZ', group: 'balance', unit: 'num', label: "Altman Z''-Score", short: 'Altman Z', en: 'Altman Z-Score', source: 'fundamentals', timeframe: 'FY', domain: [-5, 15, 0.1], pro: true, formula: 'altZ',
+      desc: "Rechengröße aus Working Capital, Gewinnrücklagen, EBIT und Eigenkapital je Bilanzsumme (Altman Z'', Buchwerte). Keine Einstufung. Für Banken und Versicherer nicht definiert.", keywords: ['altman', 'z-score', 'zscore'], presets: [['> 2,6', 'gt', 2.6], ['< 1,1', 'lt', 1.1]] }),
+    n('dividendGrowth', { since: '2026-12-07', col: 'divGr', group: 'dividend', unit: 'pct', label: 'Dividendenwachstum', en: 'Dividend Growth', source: 'fundamentals', timeframe: 'FY', domain: [-0.5, 0.5, 0.01], formula: 'divGr',
+      desc: 'Veränderung der Dividende je Aktie zum Vorjahr, letztes Geschäftsjahr.', keywords: ['dividend growth', 'dividendenwachstum', 'dividende'], presets: [['> 0 %', 'gt', 0], ['> 10 %', 'gt', 0.1]] }),
+    n('dividendStreak', { since: '2026-12-07', col: 'divYrs', group: 'dividend', unit: 'num', label: 'Jahre mit steigender Dividende', short: 'Dividendenjahre', en: 'Dividend Growth Streak', source: 'fundamentals', timeframe: 'FY', domain: [0, 20, 1], formula: 'divYrs',
+      desc: 'Geschäftsjahre in Folge, in denen die Dividende je Aktie gestiegen ist (split-bereinigt). Gezählt ab Beginn der SEC-Daten (meist 2009); längere Reihen erscheinen gekappt.', keywords: ['dividend streak', 'dividendenaristokrat', 'dividende', 'jahre'], presets: [['≥ 5', 'gte', 5], ['≥ 10', 'gte', 10]] }),
+    n('shareholderPayout', { since: '2026-12-07', col: 'payout', group: 'dividend', unit: 'pct', label: 'Ausschüttung an Aktionäre zum Free Cashflow', short: 'Ausschüttung/FCF', en: 'Shareholder Payout / FCF', source: 'fundamentals', timeframe: 'FY', domain: [0, 2, 0.01], formula: 'payout',
+      desc: 'Dividenden und Aktienrückkäufe zusammen im Verhältnis zum Free Cashflow des letzten Geschäftsjahrs.', keywords: ['payout', 'ausschüttung', 'rückkauf', 'buyback', 'dividende'], presets: [['< 50 %', 'lt', 0.5], ['> 100 %', 'gt', 1]] }),
     n('cash', { col: 'cash', group: 'balance', unit: 'usd', label: 'Kasse', en: 'Cash', source: 'fundamentals', scale: 'log',
       desc: 'Zahlungsmittel laut letzter Bilanz.', keywords: ['cash', 'kasse', 'liquide mittel'] }),
     n('netCash', { col: 'netCash', group: 'balance', unit: 'usd', label: 'Netto-Cash', en: 'Net Cash', source: 'fundamentals', scale: 'signedlog', better: 1,
@@ -369,6 +386,10 @@
     roe: ['Wie gut verzinst sich das Eigenkapital?', 'Return on Equity'], roa: ['Wie effizient arbeitet das gesamte Vermögen?', 'Return on Assets'],
     roic: ['Wie gut verzinst sich das eingesetzte Kapital?', 'Return on Invested Capital'], cashConversion: ['Kommt der Gewinn als Geld an?', 'Operativer Cashflow je Gewinn'],
     debtToEquity: ['Wie hoch ist die Verschuldung?', 'Schulden im Verhältnis zum Eigenkapital'], netDebtEbitda: ['Wie schnell wären die Schulden getilgt?', 'Jahre operativen Ergebnisses'],
+    interestCoverage: ['Wie oft deckt das operative Ergebnis die Zinsen?', 'Operatives Ergebnis je Zinsaufwand'], piotroski: ['Wie viele der neun Piotroski-Prüfpunkte sind erfüllt?', 'Rechengröße 0–9, keine Einstufung'],
+    currentRatio: ['Wie stehen Umlaufvermögen und kurzfristige Schulden zueinander?', 'Umlaufvermögen je kurzfristige Verbindlichkeiten'], altmanZ: ['Wie lautet der Altman-Z-Wert aus der Bilanz?', 'Rechengröße aus Buchwerten, keine Einstufung'],
+    dividendGrowth: ['Wie hat sich die Dividende je Aktie verändert?', 'Letztes Geschäftsjahr ggü. Vorjahr'], dividendStreak: ['Wie viele Jahre in Folge stieg die Dividende?', 'Split-bereinigt, ab Beginn der SEC-Daten'],
+    shareholderPayout: ['Wie viel vom freien Cashflow geht an die Aktionäre?', 'Dividenden und Rückkäufe je Free Cashflow'],
     cash: ['Wie viel Geld liegt in der Kasse?', 'Zahlungsmittel'], netCash: ['Mehr Geld als Schulden?', 'Kasse minus Finanzschulden'], totalDebt: ['Wie viele Schulden hat das Unternehmen?', 'Kurz- und langfristig'],
     pe: ['Wie teuer ist der Gewinn?', 'Kurs-Gewinn-Verhältnis'], peg: ['Ist das KGV durch Wachstum gedeckt?', 'KGV je Prozent EPS-Wachstum'], ps: ['Wie teuer ist der Umsatz?', 'Kurs-Umsatz-Verhältnis'],
     pb: ['Wie teuer ist das Eigenkapital?', 'Kurs-Buchwert-Verhältnis'], evSales: ['Wie teuer ist der Umsatz inklusive Schulden?', 'EV / Umsatz'],
@@ -473,7 +494,7 @@
       case 'pct': return pct(v, opts.signed !== undefined ? opts.signed : isSigned(field));
       case 'pp': return (v > 0 ? '+' : v < 0 ? '−' : '') + de(Math.abs(v), 1) + NBSP + 'Pp.';
       case 'usd': return field.id === 'price' ? de(v, v < 1 ? 3 : 2) + NBSP + '$' : field.id === 'eps' ? (v < 0 ? '−' : '') + de(Math.abs(v), 2) + NBSP + '$' : compactUsd(v);
-      case 'x': return de(v, Math.abs(v) >= 100 ? 0 : 1) + (field.id === 'cashConversion' || field.id === 'relativeVolume' ? '×' : '');
+      case 'x': return de(v, Math.abs(v) >= 100 ? 0 : 1) + (field.id === 'cashConversion' || field.id === 'relativeVolume' || field.id === 'interestCoverage' || field.id === 'currentRatio' ? '×' : '');
       case 'score': return de(v, 0);
       case 'count': return compactCount(v);
       case 'year': return String(Math.round(v));
@@ -481,7 +502,7 @@
     }
   }
   function isSigned(field) {
-    return ['growth', 'momentum', 'technical'].indexOf(field.group) >= 0 && field.unit === 'pct' && field.id !== 'volatility';
+    return (['growth', 'momentum', 'technical'].indexOf(field.group) >= 0 || field.id === 'dividendGrowth') && field.unit === 'pct' && field.id !== 'volatility';
   }
   function enumLabel(field, v, dict) {
     var id = typeof field === 'string' ? field : field.id;
@@ -493,6 +514,7 @@
       if (id === 'sector' && D.sectors && D.sectors[v]) return D.sectors[v];
       if ((id === 'stMethods' || id === 'stV1') && D.stMethods && D.stMethods[v]) return D.stMethods[v];
       if (id === 'stStage' && D.stStages && D.stStages[v]) return D.stStages[v];
+      if ((id === 'theme' || id === 'themeWide') && D.themes && D.themes[v]) return D.themes[v];
       if (id === 'industry' && D.majorGroups && D.majorGroups[v]) return D.majorGroups[v];
     }
     return String(v);
@@ -534,6 +556,8 @@
     var name = f.short || f.label;
     if (f.kind === 'enum') {
       var vals = (filter.value || []).map(function (v) { return enumLabel(f, v, dict); });
+      /* Themen tragen ihr Kriterium im Text, sonst stünde nur „Künstliche Intelligenz“ im Satz. */
+      if ((f.id === 'theme' || f.id === 'themeWide') && vals.length && vals.length <= 2) return name + ': ' + vals.join(', ');
       if (vals.length <= 2) return vals.join(', ') || name;
       return name + ': ' + vals.slice(0, 2).join(', ') + ' +' + (vals.length - 2);
     }

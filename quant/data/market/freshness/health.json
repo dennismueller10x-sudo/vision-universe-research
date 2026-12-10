@@ -1,62 +1,63 @@
 {
   "schemaVersion": "freshness-health-1.0.0",
   "contractVersion": "freshness-contract-1.0.0",
-  "checkedAt": "2026-12-07T23:31:23.457Z",
+  "checkedAt": "2026-12-09T23:33:20.345Z",
   "target": "repository",
   "market": {
     "state": "AFTER_HOURS",
-    "localDate": "2026-12-07",
-    "localTime": "18:31:23",
-    "lastCompletedSession": "2026-12-07",
-    "currentSession": "2026-12-07",
-    "expectedIntradaySession": "2026-12-07"
+    "localDate": "2026-12-09",
+    "localTime": "18:33:20",
+    "lastCompletedSession": "2026-12-09",
+    "currentSession": "2026-12-09",
+    "expectedIntradaySession": "2026-12-09"
   },
   "intraday": {
-    "indexGeneratedAt": "2026-12-07T21:00:00.757Z",
+    "indexGeneratedAt": "2026-12-09T21:11:38.924Z",
     "indexSchema": "intraday-index-1.1.0",
     "displaySession": {
-      "sessionDate": "2026-12-07",
+      "sessionDate": "2026-12-09",
       "kind": "current",
-      "isRunning": true,
-      "isComplete": false
+      "isRunning": false,
+      "isComplete": true
     },
     "dataSession": {
-      "sessionDate": "2026-12-07",
-      "asOf": "2026-12-07T20:55:00.000Z",
-      "asOfLocal": "15:55",
+      "sessionDate": "2026-12-09",
+      "asOf": "2026-12-09T21:05:00.000Z",
+      "asOfLocal": "16:05",
       "regularComplete": false,
-      "snapshots": 1373,
+      "snapshots": 1822,
       "fetchedAfterClose": false,
-      "afterCloseSnapshots": 0,
-      "finalSlotSnapshots": 0,
+      "afterCloseSnapshots": 605,
+      "finalSlotSnapshots": 579,
       "universe": false
     },
     "dataState": "STALE",
     "dataReason": "closeMissing",
-    "dataLabel": "Heute · Stand 15:55 · nicht aktuell",
-    "entries": 1385,
+    "dataLabel": "Heute · Stand 16:05 · nicht aktuell",
+    "entries": 1848,
     "byState": {
       "LIVE": 0,
-      "LAST_SESSION": 0,
-      "STALE": 1385,
+      "LAST_SESSION": 605,
+      "STALE": 1243,
       "UNAVAILABLE": 0
     },
     "byReason": {
-      "closeMissing": 1373,
-      "lastSessionMissing": 12
+      "closeMissing": 1217,
+      "lastCompletedSession": 579,
+      "lastSessionMissing": 26,
+      "sessionCompleteNoLateTrades": 26
     },
     "staleSample": [
       "A",
-      "AAMI",
+      "AAL",
       "AAOI",
       "AAON",
       "AAPL",
       "AAUC",
-      "ABBV",
-      "ABLV",
+      "ABEV",
+      "ABG",
       "ABNB",
       "ABSI",
-      "ABT",
       "ABTC",
       "ABX",
       "ACCO",
@@ -65,22 +66,23 @@
       "ACHR",
       "ACM",
       "ACMR",
-      "ACN",
+      "ACNB",
       "ACTG",
-      "ACU",
-      "AD",
       "ADBE",
-      "ADC"
+      "ADC",
+      "ADM",
+      "ADMA",
+      "ADPT"
     ],
     "universeSessions": [
-      "2026-12-04"
+      "2026-12-08"
     ],
     "universeCoversLastSession": false,
     "state": "STALE"
   },
   "daily": {
-    "universeAsOf": "2026-12-07",
-    "generatedAt": "2026-12-07T23:31:19.777Z",
+    "universeAsOf": "2026-12-09",
+    "generatedAt": "2026-12-09T23:33:13.458Z",
     "state": "LAST_SESSION",
     "basis": "series",
     "summaryState": "LAST_SESSION",
@@ -88,28 +90,25 @@
     "label": "Schluss Heute",
     "seriesState": "LAST_SESSION",
     "summaryContradictsSeries": false,
-    "expectedSession": "2026-12-07",
+    "expectedSession": "2026-12-09",
     "sample": {
       "sample": 40,
       "byState": {
         "LIVE": 0,
-        "LAST_SESSION": 39,
-        "STALE": 1,
+        "LAST_SESSION": 40,
+        "STALE": 0,
         "UNAVAILABLE": 0
       },
       "byReason": {
-        "lastCompletedSession": 39,
-        "olderThanLastSession": 1
+        "lastCompletedSession": 40
       },
-      "staleSample": [
-        "AES"
-      ],
-      "seriesIndexCount": 5778
+      "staleSample": [],
+      "seriesIndexCount": 5775
     }
   },
   "overall": "STALE",
   "findings": [
-    "Intraday STALE: Datenstand 2026-12-07, erwartet 2026-12-07 (closeMissing)"
+    "Intraday STALE: Datenstand 2026-12-09, erwartet 2026-12-09 (closeMissing)"
   ],
   "note": "Health-Check des Freshness-Vertrags (quant/engines/realtime/freshness.js). Keine Kurse - nur Zustaende, Zaehlungen, Gruende."
 }

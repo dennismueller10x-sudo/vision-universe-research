@@ -1,7 +1,7 @@
 {
   "schemaVersion": "rejection-ledger-1.0.0",
   "auftrag": "Owner 18.09.2026 P0: Rejection-Checkpoint klassifizieren statt loeschen",
-  "checkedAt": "2026-12-07T22:32:07.225Z",
+  "checkedAt": "2026-12-09T22:32:08.894Z",
   "applied": true,
   "staleAfterDays": 7,
   "checkpointsFound": 1,
@@ -9,28 +9,28 @@
     {
       "file": ".market-cache/tiingo/checkpoints/incremental.json",
       "runId": "incremental",
-      "total": 4,
+      "total": 5,
       "byClass": {
         "PERMANENT_REJECT": 0,
-        "TEMPORARY_REJECT": 4,
+        "TEMPORARY_REJECT": 5,
         "STALE_REJECT": 0
       },
       "byCode": {
         "unexplained_adjustment_step": 1,
-        "adjustment_status_contradicted": 3
+        "adjustment_status_contradicted": 4
       },
-      "retryDue": 4,
+      "retryDue": 5,
       "keptBlocked": 0,
-      "oldest": "2026-12-04T22:50:56.376Z",
-      "newest": "2026-12-04T23:17:01.037Z",
+      "oldest": "2026-12-08T22:50:56.044Z",
+      "newest": "2026-12-08T23:17:01.242Z",
       "keptExamples": [],
-      "removed": 4
+      "removed": 5
     }
   ],
   "totals": {
-    "before": 4,
-    "retryDue": 4,
+    "before": 5,
+    "retryDue": 5,
     "keptBlocked": 0,
-    "removed": 4
+    "removed": 5
   }
 }

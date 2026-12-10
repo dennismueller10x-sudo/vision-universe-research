@@ -1,25 +1,34 @@
 {
-  "generatedAt": "2026-09-24T07:29:22.517Z",
+  "generatedAt": "2026-12-09T15:21:32.318Z",
   "gate": "GATE_100",
   "universeSource": {
     "file": ".market-cache/tiingo/universe/universe.json",
-    "generatedAt": "2026-09-09T16:07:59.170Z",
-    "rows": 108573
+    "generatedAt": "2026-12-09T15:20:26.761Z",
+    "rows": 109393
   },
   "universeFile": null,
   "provider": "tiingo",
   "engine": "market-factors-1.0.0",
   "benchmark": {
     "id": "SPY",
-    "status": "SOURCE_MISSING",
-    "note": "Keine Benchmarkreihe in der Arbeitsablage. Relative Staerke bleibt fuer alle Titel leer."
+    "bars": 8523,
+    "last": "2026-12-08",
+    "returnBasis": "SPLIT_ADJUSTED_PRICE",
+    "priceSource": "RECONSTRUCTED_FROM_SPLIT_FACTOR",
+    "adjustmentStatus": "adjusted",
+    "adjustmentClaim": null,
+    "maxLagSessions": 1,
+    "newestSecurityDate": "2026-12-08",
+    "lagBehindNewestSessions": 0,
+    "securitiesWithoutRelativeStrength": 0,
+    "state": "CURRENT"
   },
   "run": {
-    "source": "local",
-    "runId": null,
-    "commit": null,
-    "runtimeMs": 4,
-    "msPerSymbol": null
+    "source": "github-actions",
+    "runId": "48333951148",
+    "commit": "33fd0773649bf2b332e46bd168ca85bf201ee064",
+    "runtimeMs": 2431,
+    "msPerSymbol": 24
   },
   "redistribution": {
     "priceLevels": "WITHHELD",
@@ -27,519 +36,922 @@
   },
   "coverage": {
     "requested": 100,
-    "computed": 0,
-    "skipped": 100,
-    "skippedByReason": {
-      "SOURCE_MISSING": 100
+    "computed": 100,
+    "skipped": 0,
+    "skippedByReason": {},
+    "fieldCoverage": {
+      "sma20": {
+        "CALCULATED": 100,
+        "INSUFFICIENT_HISTORY": 0,
+        "SOURCE_MISSING": 0,
+        "NOT_APPLICABLE": 0
+      },
+      "priceAboveSMA20": {
+        "CALCULATED": 100,
+        "INSUFFICIENT_HISTORY": 0,
+        "SOURCE_MISSING": 0,
+        "NOT_APPLICABLE": 0
+      },
+      "distanceToSMA20": {
+        "CALCULATED": 100,
+        "INSUFFICIENT_HISTORY": 0,
+        "SOURCE_MISSING": 0,
+        "NOT_APPLICABLE": 0
+      },
+      "sma50": {
+        "CALCULATED": 100,
+        "INSUFFICIENT_HISTORY": 0,
+        "SOURCE_MISSING": 0,
+        "NOT_APPLICABLE": 0
+      },
+      "priceAboveSMA50": {
+        "CALCULATED": 100,
+        "INSUFFICIENT_HISTORY": 0,
+        "SOURCE_MISSING": 0,
+        "NOT_APPLICABLE": 0
+      },
+      "distanceToSMA50": {
+        "CALCULATED": 100,
+        "INSUFFICIENT_HISTORY": 0,
+        "SOURCE_MISSING": 0,
+        "NOT_APPLICABLE": 0
+      },
+      "sma100": {
+        "CALCULATED": 100,
+        "INSUFFICIENT_HISTORY": 0,
+        "SOURCE_MISSING": 0,
+        "NOT_APPLICABLE": 0
+      },
+      "priceAboveSMA100": {
+        "CALCULATED": 100,
+        "INSUFFICIENT_HISTORY": 0,
+        "SOURCE_MISSING": 0,
+        "NOT_APPLICABLE": 0
+      },
+      "distanceToSMA100": {
+        "CALCULATED": 100,
+        "INSUFFICIENT_HISTORY": 0,
+        "SOURCE_MISSING": 0,
+        "NOT_APPLICABLE": 0
+      },
+      "sma200": {
+        "CALCULATED": 100,
+        "INSUFFICIENT_HISTORY": 0,
+        "SOURCE_MISSING": 0,
+        "NOT_APPLICABLE": 0
+      },
+      "priceAboveSMA200": {
+        "CALCULATED": 100,
+        "INSUFFICIENT_HISTORY": 0,
+        "SOURCE_MISSING": 0,
+        "NOT_APPLICABLE": 0
+      },
+      "distanceToSMA200": {
+        "CALCULATED": 100,
+        "INSUFFICIENT_HISTORY": 0,
+        "SOURCE_MISSING": 0,
+        "NOT_APPLICABLE": 0
+      },
+      "aboveAllSMA": {
+        "CALCULATED": 100,
+        "INSUFFICIENT_HISTORY": 0,
+        "SOURCE_MISSING": 0,
+        "NOT_APPLICABLE": 0
+      },
+      "aboveSMA20And50And200": {
+        "CALCULATED": 100,
+        "INSUFFICIENT_HISTORY": 0,
+        "SOURCE_MISSING": 0,
+        "NOT_APPLICABLE": 0
+      },
+      "high52w": {
+        "CALCULATED": 100,
+        "INSUFFICIENT_HISTORY": 0,
+        "SOURCE_MISSING": 0,
+        "NOT_APPLICABLE": 0
+      },
+      "low52w": {
+        "CALCULATED": 100,
+        "INSUFFICIENT_HISTORY": 0,
+        "SOURCE_MISSING": 0,
+        "NOT_APPLICABLE": 0
+      },
+      "distanceTo52wHigh": {
+        "CALCULATED": 100,
+        "INSUFFICIENT_HISTORY": 0,
+        "SOURCE_MISSING": 0,
+        "NOT_APPLICABLE": 0
+      },
+      "distanceTo52wLow": {
+        "CALCULATED": 100,
+        "INSUFFICIENT_HISTORY": 0,
+        "SOURCE_MISSING": 0,
+        "NOT_APPLICABLE": 0
+      },
+      "newHigh52w": {
+        "CALCULATED": 100,
+        "INSUFFICIENT_HISTORY": 0,
+        "SOURCE_MISSING": 0,
+        "NOT_APPLICABLE": 0
+      },
+      "closeAtHigh52w": {
+        "CALCULATED": 100,
+        "INSUFFICIENT_HISTORY": 0,
+        "SOURCE_MISSING": 0,
+        "NOT_APPLICABLE": 0
+      },
+      "within5PctOf52wHigh": {
+        "CALCULATED": 100,
+        "INSUFFICIENT_HISTORY": 0,
+        "SOURCE_MISSING": 0,
+        "NOT_APPLICABLE": 0
+      },
+      "returns.1M": {
+        "CALCULATED": 100,
+        "INSUFFICIENT_HISTORY": 0,
+        "SOURCE_MISSING": 0,
+        "NOT_APPLICABLE": 0
+      },
+      "returns.3M": {
+        "CALCULATED": 100,
+        "INSUFFICIENT_HISTORY": 0,
+        "SOURCE_MISSING": 0,
+        "NOT_APPLICABLE": 0
+      },
+      "returns.6M": {
+        "CALCULATED": 100,
+        "INSUFFICIENT_HISTORY": 0,
+        "SOURCE_MISSING": 0,
+        "NOT_APPLICABLE": 0
+      },
+      "returns.12M": {
+        "CALCULATED": 100,
+        "INSUFFICIENT_HISTORY": 0,
+        "SOURCE_MISSING": 0,
+        "NOT_APPLICABLE": 0
+      },
+      "return12M1M": {
+        "CALCULATED": 100,
+        "INSUFFICIENT_HISTORY": 0,
+        "SOURCE_MISSING": 0,
+        "NOT_APPLICABLE": 0
+      },
+      "momentumAcceleration": {
+        "CALCULATED": 100,
+        "INSUFFICIENT_HISTORY": 0,
+        "SOURCE_MISSING": 0,
+        "NOT_APPLICABLE": 0
+      },
+      "volatility20d": {
+        "CALCULATED": 100,
+        "INSUFFICIENT_HISTORY": 0,
+        "SOURCE_MISSING": 0,
+        "NOT_APPLICABLE": 0
+      },
+      "volatility60d": {
+        "CALCULATED": 100,
+        "INSUFFICIENT_HISTORY": 0,
+        "SOURCE_MISSING": 0,
+        "NOT_APPLICABLE": 0
+      },
+      "volatility252d": {
+        "CALCULATED": 100,
+        "INSUFFICIENT_HISTORY": 0,
+        "SOURCE_MISSING": 0,
+        "NOT_APPLICABLE": 0
+      },
+      "downsideVolatility252d": {
+        "CALCULATED": 100,
+        "INSUFFICIENT_HISTORY": 0,
+        "SOURCE_MISSING": 0,
+        "NOT_APPLICABLE": 0
+      },
+      "maxDrawdown252d": {
+        "CALCULATED": 100,
+        "INSUFFICIENT_HISTORY": 0,
+        "SOURCE_MISSING": 0,
+        "NOT_APPLICABLE": 0
+      },
+      "avgVolume20d": {
+        "CALCULATED": 100,
+        "INSUFFICIENT_HISTORY": 0,
+        "SOURCE_MISSING": 0,
+        "NOT_APPLICABLE": 0
+      },
+      "avgVolume60d": {
+        "CALCULATED": 100,
+        "INSUFFICIENT_HISTORY": 0,
+        "SOURCE_MISSING": 0,
+        "NOT_APPLICABLE": 0
+      },
+      "volumeRatio20over60": {
+        "CALCULATED": 100,
+        "INSUFFICIENT_HISTORY": 0,
+        "SOURCE_MISSING": 0,
+        "NOT_APPLICABLE": 0
+      },
+      "volumeSpikeRatio": {
+        "CALCULATED": 100,
+        "INSUFFICIENT_HISTORY": 0,
+        "SOURCE_MISSING": 0,
+        "NOT_APPLICABLE": 0
+      },
+      "volumeBreakout": {
+        "CALCULATED": 100,
+        "INSUFFICIENT_HISTORY": 0,
+        "SOURCE_MISSING": 0,
+        "NOT_APPLICABLE": 0
+      },
+      "relativeStrength.1M": {
+        "CALCULATED": 100,
+        "INSUFFICIENT_HISTORY": 0,
+        "SOURCE_MISSING": 0,
+        "NOT_APPLICABLE": 0
+      },
+      "relativeStrength.3M": {
+        "CALCULATED": 100,
+        "INSUFFICIENT_HISTORY": 0,
+        "SOURCE_MISSING": 0,
+        "NOT_APPLICABLE": 0
+      },
+      "relativeStrength.6M": {
+        "CALCULATED": 100,
+        "INSUFFICIENT_HISTORY": 0,
+        "SOURCE_MISSING": 0,
+        "NOT_APPLICABLE": 0
+      },
+      "relativeStrength.12M": {
+        "CALCULATED": 100,
+        "INSUFFICIENT_HISTORY": 0,
+        "SOURCE_MISSING": 0,
+        "NOT_APPLICABLE": 0
+      },
+      "relativeStrength12M1M": {
+        "CALCULATED": 100,
+        "INSUFFICIENT_HISTORY": 0,
+        "SOURCE_MISSING": 0,
+        "NOT_APPLICABLE": 0
+      },
+      "beta252d": {
+        "CALCULATED": 100,
+        "INSUFFICIENT_HISTORY": 0,
+        "SOURCE_MISSING": 0,
+        "NOT_APPLICABLE": 0
+      }
     },
-    "fieldCoverage": {}
+    "successorsJoined": []
   },
-  "skipped": [
-    {
-      "ticker": "AAPL",
-      "reason": "SOURCE_MISSING",
-      "message": "Keine Kursreihe in der Arbeitsablage."
-    },
-    {
-      "ticker": "MSFT",
-      "reason": "SOURCE_MISSING",
-      "message": "Keine Kursreihe in der Arbeitsablage."
-    },
-    {
-      "ticker": "NVDA",
-      "reason": "SOURCE_MISSING",
-      "message": "Keine Kursreihe in der Arbeitsablage."
-    },
-    {
-      "ticker": "AVGO",
-      "reason": "SOURCE_MISSING",
-      "message": "Keine Kursreihe in der Arbeitsablage."
-    },
-    {
-      "ticker": "CSCO",
-      "reason": "SOURCE_MISSING",
-      "message": "Keine Kursreihe in der Arbeitsablage."
-    },
-    {
-      "ticker": "ORCL",
-      "reason": "SOURCE_MISSING",
-      "message": "Keine Kursreihe in der Arbeitsablage."
-    },
-    {
-      "ticker": "CRM",
-      "reason": "SOURCE_MISSING",
-      "message": "Keine Kursreihe in der Arbeitsablage."
-    },
-    {
-      "ticker": "ADBE",
-      "reason": "SOURCE_MISSING",
-      "message": "Keine Kursreihe in der Arbeitsablage."
-    },
-    {
-      "ticker": "AMD",
-      "reason": "SOURCE_MISSING",
-      "message": "Keine Kursreihe in der Arbeitsablage."
-    },
-    {
-      "ticker": "INTC",
-      "reason": "SOURCE_MISSING",
-      "message": "Keine Kursreihe in der Arbeitsablage."
-    },
-    {
-      "ticker": "TXN",
-      "reason": "SOURCE_MISSING",
-      "message": "Keine Kursreihe in der Arbeitsablage."
-    },
-    {
-      "ticker": "QCOM",
-      "reason": "SOURCE_MISSING",
-      "message": "Keine Kursreihe in der Arbeitsablage."
-    },
-    {
-      "ticker": "IBM",
-      "reason": "SOURCE_MISSING",
-      "message": "Keine Kursreihe in der Arbeitsablage."
-    },
-    {
-      "ticker": "ACN",
-      "reason": "SOURCE_MISSING",
-      "message": "Keine Kursreihe in der Arbeitsablage."
-    },
-    {
-      "ticker": "NOW",
-      "reason": "SOURCE_MISSING",
-      "message": "Keine Kursreihe in der Arbeitsablage."
-    },
-    {
-      "ticker": "INTU",
-      "reason": "SOURCE_MISSING",
-      "message": "Keine Kursreihe in der Arbeitsablage."
-    },
-    {
-      "ticker": "AMAT",
-      "reason": "SOURCE_MISSING",
-      "message": "Keine Kursreihe in der Arbeitsablage."
-    },
-    {
-      "ticker": "MU",
-      "reason": "SOURCE_MISSING",
-      "message": "Keine Kursreihe in der Arbeitsablage."
-    },
-    {
-      "ticker": "JPM",
-      "reason": "SOURCE_MISSING",
-      "message": "Keine Kursreihe in der Arbeitsablage."
-    },
-    {
-      "ticker": "BAC",
-      "reason": "SOURCE_MISSING",
-      "message": "Keine Kursreihe in der Arbeitsablage."
-    },
-    {
-      "ticker": "WFC",
-      "reason": "SOURCE_MISSING",
-      "message": "Keine Kursreihe in der Arbeitsablage."
-    },
-    {
-      "ticker": "GS",
-      "reason": "SOURCE_MISSING",
-      "message": "Keine Kursreihe in der Arbeitsablage."
-    },
-    {
-      "ticker": "MS",
-      "reason": "SOURCE_MISSING",
-      "message": "Keine Kursreihe in der Arbeitsablage."
-    },
-    {
-      "ticker": "C",
-      "reason": "SOURCE_MISSING",
-      "message": "Keine Kursreihe in der Arbeitsablage."
-    },
-    {
-      "ticker": "BLK",
-      "reason": "SOURCE_MISSING",
-      "message": "Keine Kursreihe in der Arbeitsablage."
-    },
-    {
-      "ticker": "SCHW",
-      "reason": "SOURCE_MISSING",
-      "message": "Keine Kursreihe in der Arbeitsablage."
-    },
-    {
-      "ticker": "AXP",
-      "reason": "SOURCE_MISSING",
-      "message": "Keine Kursreihe in der Arbeitsablage."
-    },
-    {
-      "ticker": "USB",
-      "reason": "SOURCE_MISSING",
-      "message": "Keine Kursreihe in der Arbeitsablage."
-    },
-    {
-      "ticker": "PNC",
-      "reason": "SOURCE_MISSING",
-      "message": "Keine Kursreihe in der Arbeitsablage."
-    },
-    {
-      "ticker": "TFC",
-      "reason": "SOURCE_MISSING",
-      "message": "Keine Kursreihe in der Arbeitsablage."
-    },
-    {
-      "ticker": "CB",
-      "reason": "SOURCE_MISSING",
-      "message": "Keine Kursreihe in der Arbeitsablage."
-    },
-    {
-      "ticker": "AON",
-      "reason": "SOURCE_MISSING",
-      "message": "Keine Kursreihe in der Arbeitsablage."
-    },
-    {
-      "ticker": "JNJ",
-      "reason": "SOURCE_MISSING",
-      "message": "Keine Kursreihe in der Arbeitsablage."
-    },
-    {
-      "ticker": "UNH",
-      "reason": "SOURCE_MISSING",
-      "message": "Keine Kursreihe in der Arbeitsablage."
-    },
-    {
-      "ticker": "PFE",
-      "reason": "SOURCE_MISSING",
-      "message": "Keine Kursreihe in der Arbeitsablage."
-    },
-    {
-      "ticker": "MRK",
-      "reason": "SOURCE_MISSING",
-      "message": "Keine Kursreihe in der Arbeitsablage."
-    },
-    {
-      "ticker": "ABBV",
-      "reason": "SOURCE_MISSING",
-      "message": "Keine Kursreihe in der Arbeitsablage."
-    },
-    {
-      "ticker": "LLY",
-      "reason": "SOURCE_MISSING",
-      "message": "Keine Kursreihe in der Arbeitsablage."
-    },
-    {
-      "ticker": "TMO",
-      "reason": "SOURCE_MISSING",
-      "message": "Keine Kursreihe in der Arbeitsablage."
-    },
-    {
-      "ticker": "ABT",
-      "reason": "SOURCE_MISSING",
-      "message": "Keine Kursreihe in der Arbeitsablage."
-    },
-    {
-      "ticker": "AMGN",
-      "reason": "SOURCE_MISSING",
-      "message": "Keine Kursreihe in der Arbeitsablage."
-    },
-    {
-      "ticker": "GILD",
-      "reason": "SOURCE_MISSING",
-      "message": "Keine Kursreihe in der Arbeitsablage."
-    },
-    {
-      "ticker": "BMY",
-      "reason": "SOURCE_MISSING",
-      "message": "Keine Kursreihe in der Arbeitsablage."
-    },
-    {
-      "ticker": "CVS",
-      "reason": "SOURCE_MISSING",
-      "message": "Keine Kursreihe in der Arbeitsablage."
-    },
-    {
-      "ticker": "MDT",
-      "reason": "SOURCE_MISSING",
-      "message": "Keine Kursreihe in der Arbeitsablage."
-    },
-    {
-      "ticker": "AMZN",
-      "reason": "SOURCE_MISSING",
-      "message": "Keine Kursreihe in der Arbeitsablage."
-    },
-    {
-      "ticker": "TSLA",
-      "reason": "SOURCE_MISSING",
-      "message": "Keine Kursreihe in der Arbeitsablage."
-    },
-    {
-      "ticker": "HD",
-      "reason": "SOURCE_MISSING",
-      "message": "Keine Kursreihe in der Arbeitsablage."
-    },
-    {
-      "ticker": "MCD",
-      "reason": "SOURCE_MISSING",
-      "message": "Keine Kursreihe in der Arbeitsablage."
-    },
-    {
-      "ticker": "NKE",
-      "reason": "SOURCE_MISSING",
-      "message": "Keine Kursreihe in der Arbeitsablage."
-    },
-    {
-      "ticker": "LOW",
-      "reason": "SOURCE_MISSING",
-      "message": "Keine Kursreihe in der Arbeitsablage."
-    },
-    {
-      "ticker": "SBUX",
-      "reason": "SOURCE_MISSING",
-      "message": "Keine Kursreihe in der Arbeitsablage."
-    },
-    {
-      "ticker": "TJX",
-      "reason": "SOURCE_MISSING",
-      "message": "Keine Kursreihe in der Arbeitsablage."
-    },
-    {
-      "ticker": "BKNG",
-      "reason": "SOURCE_MISSING",
-      "message": "Keine Kursreihe in der Arbeitsablage."
-    },
-    {
-      "ticker": "GM",
-      "reason": "SOURCE_MISSING",
-      "message": "Keine Kursreihe in der Arbeitsablage."
-    },
-    {
-      "ticker": "F",
-      "reason": "SOURCE_MISSING",
-      "message": "Keine Kursreihe in der Arbeitsablage."
-    },
-    {
-      "ticker": "PG",
-      "reason": "SOURCE_MISSING",
-      "message": "Keine Kursreihe in der Arbeitsablage."
-    },
-    {
-      "ticker": "KO",
-      "reason": "SOURCE_MISSING",
-      "message": "Keine Kursreihe in der Arbeitsablage."
-    },
-    {
-      "ticker": "PEP",
-      "reason": "SOURCE_MISSING",
-      "message": "Keine Kursreihe in der Arbeitsablage."
-    },
-    {
-      "ticker": "WMT",
-      "reason": "SOURCE_MISSING",
-      "message": "Keine Kursreihe in der Arbeitsablage."
-    },
-    {
-      "ticker": "COST",
-      "reason": "SOURCE_MISSING",
-      "message": "Keine Kursreihe in der Arbeitsablage."
-    },
-    {
-      "ticker": "PM",
-      "reason": "SOURCE_MISSING",
-      "message": "Keine Kursreihe in der Arbeitsablage."
-    },
-    {
-      "ticker": "MO",
-      "reason": "SOURCE_MISSING",
-      "message": "Keine Kursreihe in der Arbeitsablage."
-    },
-    {
-      "ticker": "CL",
-      "reason": "SOURCE_MISSING",
-      "message": "Keine Kursreihe in der Arbeitsablage."
-    },
-    {
-      "ticker": "GIS",
-      "reason": "SOURCE_MISSING",
-      "message": "Keine Kursreihe in der Arbeitsablage."
-    },
-    {
-      "ticker": "CAT",
-      "reason": "SOURCE_MISSING",
-      "message": "Keine Kursreihe in der Arbeitsablage."
-    },
-    {
-      "ticker": "BA",
-      "reason": "SOURCE_MISSING",
-      "message": "Keine Kursreihe in der Arbeitsablage."
-    },
-    {
-      "ticker": "HON",
-      "reason": "SOURCE_MISSING",
-      "message": "Keine Kursreihe in der Arbeitsablage."
-    },
-    {
-      "ticker": "UNP",
-      "reason": "SOURCE_MISSING",
-      "message": "Keine Kursreihe in der Arbeitsablage."
-    },
-    {
-      "ticker": "GE",
-      "reason": "SOURCE_MISSING",
-      "message": "Keine Kursreihe in der Arbeitsablage."
-    },
-    {
-      "ticker": "MMM",
-      "reason": "SOURCE_MISSING",
-      "message": "Keine Kursreihe in der Arbeitsablage."
-    },
-    {
-      "ticker": "LMT",
-      "reason": "SOURCE_MISSING",
-      "message": "Keine Kursreihe in der Arbeitsablage."
-    },
-    {
-      "ticker": "RTX",
-      "reason": "SOURCE_MISSING",
-      "message": "Keine Kursreihe in der Arbeitsablage."
-    },
-    {
-      "ticker": "DE",
-      "reason": "SOURCE_MISSING",
-      "message": "Keine Kursreihe in der Arbeitsablage."
-    },
-    {
-      "ticker": "UPS",
-      "reason": "SOURCE_MISSING",
-      "message": "Keine Kursreihe in der Arbeitsablage."
-    },
-    {
-      "ticker": "FDX",
-      "reason": "SOURCE_MISSING",
-      "message": "Keine Kursreihe in der Arbeitsablage."
-    },
-    {
-      "ticker": "EMR",
-      "reason": "SOURCE_MISSING",
-      "message": "Keine Kursreihe in der Arbeitsablage."
-    },
-    {
-      "ticker": "XOM",
-      "reason": "SOURCE_MISSING",
-      "message": "Keine Kursreihe in der Arbeitsablage."
-    },
-    {
-      "ticker": "CVX",
-      "reason": "SOURCE_MISSING",
-      "message": "Keine Kursreihe in der Arbeitsablage."
-    },
-    {
-      "ticker": "COP",
-      "reason": "SOURCE_MISSING",
-      "message": "Keine Kursreihe in der Arbeitsablage."
-    },
-    {
-      "ticker": "SLB",
-      "reason": "SOURCE_MISSING",
-      "message": "Keine Kursreihe in der Arbeitsablage."
-    },
-    {
-      "ticker": "EOG",
-      "reason": "SOURCE_MISSING",
-      "message": "Keine Kursreihe in der Arbeitsablage."
-    },
-    {
-      "ticker": "PSX",
-      "reason": "SOURCE_MISSING",
-      "message": "Keine Kursreihe in der Arbeitsablage."
-    },
-    {
-      "ticker": "VLO",
-      "reason": "SOURCE_MISSING",
-      "message": "Keine Kursreihe in der Arbeitsablage."
-    },
-    {
-      "ticker": "OXY",
-      "reason": "SOURCE_MISSING",
-      "message": "Keine Kursreihe in der Arbeitsablage."
-    },
-    {
-      "ticker": "NEE",
-      "reason": "SOURCE_MISSING",
-      "message": "Keine Kursreihe in der Arbeitsablage."
-    },
-    {
-      "ticker": "DUK",
-      "reason": "SOURCE_MISSING",
-      "message": "Keine Kursreihe in der Arbeitsablage."
-    },
-    {
-      "ticker": "SO",
-      "reason": "SOURCE_MISSING",
-      "message": "Keine Kursreihe in der Arbeitsablage."
-    },
-    {
-      "ticker": "D",
-      "reason": "SOURCE_MISSING",
-      "message": "Keine Kursreihe in der Arbeitsablage."
-    },
-    {
-      "ticker": "AEP",
-      "reason": "SOURCE_MISSING",
-      "message": "Keine Kursreihe in der Arbeitsablage."
-    },
-    {
-      "ticker": "EXC",
-      "reason": "SOURCE_MISSING",
-      "message": "Keine Kursreihe in der Arbeitsablage."
-    },
-    {
-      "ticker": "XEL",
-      "reason": "SOURCE_MISSING",
-      "message": "Keine Kursreihe in der Arbeitsablage."
-    },
-    {
-      "ticker": "AMT",
-      "reason": "SOURCE_MISSING",
-      "message": "Keine Kursreihe in der Arbeitsablage."
-    },
-    {
-      "ticker": "PLD",
-      "reason": "SOURCE_MISSING",
-      "message": "Keine Kursreihe in der Arbeitsablage."
-    },
-    {
-      "ticker": "CCI",
-      "reason": "SOURCE_MISSING",
-      "message": "Keine Kursreihe in der Arbeitsablage."
-    },
-    {
-      "ticker": "EQIX",
-      "reason": "SOURCE_MISSING",
-      "message": "Keine Kursreihe in der Arbeitsablage."
-    },
-    {
-      "ticker": "SPG",
-      "reason": "SOURCE_MISSING",
-      "message": "Keine Kursreihe in der Arbeitsablage."
-    },
-    {
-      "ticker": "PSA",
-      "reason": "SOURCE_MISSING",
-      "message": "Keine Kursreihe in der Arbeitsablage."
-    },
-    {
-      "ticker": "O",
-      "reason": "SOURCE_MISSING",
-      "message": "Keine Kursreihe in der Arbeitsablage."
-    },
-    {
-      "ticker": "WELL",
-      "reason": "SOURCE_MISSING",
-      "message": "Keine Kursreihe in der Arbeitsablage."
-    }
-  ],
+  "skipped": [],
   "detail": {
     "location": "repository",
     "file": "quant/data/market/factors/factors-GATE_100.json",
-    "symbols": 0
+    "symbols": 100
   },
-  "canary": []
+  "canary": [
+    {
+      "ticker": "AAPL",
+      "securityId": "ref_AAPL",
+      "exchange": "NASDAQ",
+      "sector": "Technology",
+      "sectorStatus": "CURATED",
+      "instrumentType": "COMMON_STOCK",
+      "dataQuality": "WARNING",
+      "dataQualityReason": "large_move_matching_split_ratio",
+      "bars": 9302,
+      "asOf": "2026-12-08",
+      "basis": "close",
+      "adjustmentStatus": "adjusted",
+      "providedBasis": "TOTAL_RETURN",
+      "returnBasis": "SPLIT_ADJUSTED_PRICE",
+      "priceSource": "RECONSTRUCTED_FROM_SPLIT_FACTOR",
+      "values": {
+        "priceAboveSMA20": true,
+        "distanceToSMA20": 0.006705,
+        "priceAboveSMA50": true,
+        "distanceToSMA50": 0.025703,
+        "priceAboveSMA100": true,
+        "distanceToSMA100": 0.061455,
+        "priceAboveSMA200": true,
+        "distanceToSMA200": 0.14991,
+        "aboveAllSMA": true,
+        "aboveSMA20And50And200": true,
+        "distanceTo52wHigh": -0.01879,
+        "distanceTo52wLow": 0.454482,
+        "newHigh52w": false,
+        "closeAtHigh52w": false,
+        "within5PctOf52wHigh": true,
+        "returns": {
+          "1M": 0.034115,
+          "3M": 0.122756,
+          "6M": 0.218551,
+          "12M": 0.269998
+        },
+        "return12M1M": 0.228101,
+        "momentumAcceleration": -0.006804,
+        "volatility20d": 0.170846,
+        "volatility60d": 0.203102,
+        "volatility252d": 0.249437,
+        "downsideVolatility252d": 0.17374,
+        "maxDrawdown252d": -0.127062,
+        "avgVolume20d": 41184274,
+        "avgVolume60d": 42709764,
+        "volumeRatio20over60": 0.9643,
+        "volumeSpikeRatio": 0.9247,
+        "volumeBreakout": false,
+        "relativeStrength": {
+          "1M": 0.048523,
+          "3M": 0.16697,
+          "6M": 0.21503,
+          "12M": 0.184152
+        },
+        "relativeStrength12M1M": 0.13563,
+        "beta252d": 0.555886
+      },
+      "fieldStatus": {
+        "sma20": "WITHHELD_REDISTRIBUTION",
+        "priceAboveSMA20": "CALCULATED",
+        "distanceToSMA20": "CALCULATED",
+        "sma50": "WITHHELD_REDISTRIBUTION",
+        "priceAboveSMA50": "CALCULATED",
+        "distanceToSMA50": "CALCULATED",
+        "sma100": "WITHHELD_REDISTRIBUTION",
+        "priceAboveSMA100": "CALCULATED",
+        "distanceToSMA100": "CALCULATED",
+        "sma200": "WITHHELD_REDISTRIBUTION",
+        "priceAboveSMA200": "CALCULATED",
+        "distanceToSMA200": "CALCULATED",
+        "aboveAllSMA": "CALCULATED",
+        "aboveSMA20And50And200": "CALCULATED",
+        "high52w": "WITHHELD_REDISTRIBUTION",
+        "low52w": "WITHHELD_REDISTRIBUTION",
+        "distanceTo52wHigh": "CALCULATED",
+        "distanceTo52wLow": "CALCULATED",
+        "newHigh52w": "CALCULATED",
+        "closeAtHigh52w": "CALCULATED",
+        "within5PctOf52wHigh": "CALCULATED",
+        "returns": {
+          "1M": "CALCULATED",
+          "3M": "CALCULATED",
+          "6M": "CALCULATED",
+          "12M": "CALCULATED"
+        },
+        "return12M1M": "CALCULATED",
+        "momentumAcceleration": "CALCULATED",
+        "volatility20d": "CALCULATED",
+        "volatility60d": "CALCULATED",
+        "volatility252d": "CALCULATED",
+        "downsideVolatility252d": "CALCULATED",
+        "maxDrawdown252d": "CALCULATED",
+        "avgVolume20d": "CALCULATED",
+        "avgVolume60d": "CALCULATED",
+        "volumeRatio20over60": "CALCULATED",
+        "volumeSpikeRatio": "CALCULATED",
+        "volumeBreakout": "CALCULATED",
+        "relativeStrength": {
+          "1M": "CALCULATED",
+          "3M": "CALCULATED",
+          "6M": "CALCULATED",
+          "12M": "CALCULATED"
+        },
+        "relativeStrength12M1M": "CALCULATED",
+        "beta252d": "CALCULATED"
+      },
+      "investorReturn": {
+        "state": "AVAILABLE",
+        "reason": null,
+        "basis": "TOTAL_RETURN",
+        "priceSource": "PROVIDER_COLUMN",
+        "returns": {
+          "1M": 0.034902,
+          "3M": 0.123611,
+          "6M": 0.220546,
+          "12M": 0.274456
+        },
+        "return12M1M": 0.231475,
+        "fieldStatus": {
+          "returns.1M": "CALCULATED",
+          "returns.3M": "CALCULATED",
+          "returns.6M": "CALCULATED",
+          "returns.12M": "CALCULATED",
+          "return12M1M": "CALCULATED"
+        }
+      }
+    },
+    {
+      "ticker": "MSFT",
+      "securityId": "ref_MSFT",
+      "exchange": "NASDAQ",
+      "sector": "Technology",
+      "sectorStatus": "CURATED",
+      "instrumentType": "COMMON_STOCK",
+      "dataQuality": "PASS",
+      "dataQualityReason": "clean",
+      "bars": 9302,
+      "asOf": "2026-12-08",
+      "basis": "close",
+      "adjustmentStatus": "adjusted",
+      "providedBasis": "TOTAL_RETURN",
+      "returnBasis": "SPLIT_ADJUSTED_PRICE",
+      "priceSource": "RECONSTRUCTED_FROM_SPLIT_FACTOR",
+      "values": {
+        "priceAboveSMA20": false,
+        "distanceToSMA20": -0.034624,
+        "priceAboveSMA50": false,
+        "distanceToSMA50": -0.073916,
+        "priceAboveSMA100": false,
+        "distanceToSMA100": -0.039576,
+        "priceAboveSMA200": true,
+        "distanceToSMA200": 0.064732,
+        "aboveAllSMA": false,
+        "aboveSMA20And50And200": false,
+        "distanceTo52wHigh": -0.147134,
+        "distanceTo52wLow": 0.365636,
+        "newHigh52w": false,
+        "closeAtHigh52w": false,
+        "within5PctOf52wHigh": false,
+        "returns": {
+          "1M": -0.101261,
+          "3M": -0.030042,
+          "6M": 0.182122,
+          "12M": -0.012998
+        },
+        "return12M1M": 0.098208,
+        "momentumAcceleration": -0.091247,
+        "volatility20d": 0.295229,
+        "volatility60d": 0.300452,
+        "volatility252d": 0.340286,
+        "downsideVolatility252d": 0.227227,
+        "maxDrawdown252d": -0.282895,
+        "avgVolume20d": 27294760,
+        "avgVolume60d": 25135896,
+        "volumeRatio20over60": 1.0859,
+        "volumeSpikeRatio": 1.0008,
+        "volumeBreakout": false,
+        "relativeStrength": {
+          "1M": -0.091786,
+          "3M": 0.020681,
+          "6M": 0.184679,
+          "12M": -0.067946
+        },
+        "relativeStrength12M1M": 0.02384,
+        "beta252d": 0.92007
+      },
+      "fieldStatus": {
+        "sma20": "WITHHELD_REDISTRIBUTION",
+        "priceAboveSMA20": "CALCULATED",
+        "distanceToSMA20": "CALCULATED",
+        "sma50": "WITHHELD_REDISTRIBUTION",
+        "priceAboveSMA50": "CALCULATED",
+        "distanceToSMA50": "CALCULATED",
+        "sma100": "WITHHELD_REDISTRIBUTION",
+        "priceAboveSMA100": "CALCULATED",
+        "distanceToSMA100": "CALCULATED",
+        "sma200": "WITHHELD_REDISTRIBUTION",
+        "priceAboveSMA200": "CALCULATED",
+        "distanceToSMA200": "CALCULATED",
+        "aboveAllSMA": "CALCULATED",
+        "aboveSMA20And50And200": "CALCULATED",
+        "high52w": "WITHHELD_REDISTRIBUTION",
+        "low52w": "WITHHELD_REDISTRIBUTION",
+        "distanceTo52wHigh": "CALCULATED",
+        "distanceTo52wLow": "CALCULATED",
+        "newHigh52w": "CALCULATED",
+        "closeAtHigh52w": "CALCULATED",
+        "within5PctOf52wHigh": "CALCULATED",
+        "returns": {
+          "1M": "CALCULATED",
+          "3M": "CALCULATED",
+          "6M": "CALCULATED",
+          "12M": "CALCULATED"
+        },
+        "return12M1M": "CALCULATED",
+        "momentumAcceleration": "CALCULATED",
+        "volatility20d": "CALCULATED",
+        "volatility60d": "CALCULATED",
+        "volatility252d": "CALCULATED",
+        "downsideVolatility252d": "CALCULATED",
+        "maxDrawdown252d": "CALCULATED",
+        "avgVolume20d": "CALCULATED",
+        "avgVolume60d": "CALCULATED",
+        "volumeRatio20over60": "CALCULATED",
+        "volumeSpikeRatio": "CALCULATED",
+        "volumeBreakout": "CALCULATED",
+        "relativeStrength": {
+          "1M": "CALCULATED",
+          "3M": "CALCULATED",
+          "6M": "CALCULATED",
+          "12M": "CALCULATED"
+        },
+        "relativeStrength12M1M": "CALCULATED",
+        "beta252d": "CALCULATED"
+      },
+      "investorReturn": {
+        "state": "AVAILABLE",
+        "reason": null,
+        "basis": "TOTAL_RETURN",
+        "priceSource": "PROVIDER_COLUMN",
+        "returns": {
+          "1M": -0.099493,
+          "3M": -0.028134,
+          "6M": 0.186687,
+          "12M": -0.004767
+        },
+        "return12M1M": 0.105192,
+        "fieldStatus": {
+          "returns.1M": "CALCULATED",
+          "returns.3M": "CALCULATED",
+          "returns.6M": "CALCULATED",
+          "returns.12M": "CALCULATED",
+          "return12M1M": "CALCULATED"
+        }
+      }
+    },
+    {
+      "ticker": "NVDA",
+      "securityId": "ref_NVDA",
+      "exchange": "NASDAQ",
+      "sector": "Technology",
+      "sectorStatus": "CURATED",
+      "instrumentType": "COMMON_STOCK",
+      "dataQuality": "WARNING",
+      "dataQualityReason": "large_move",
+      "bars": 7013,
+      "asOf": "2026-12-08",
+      "basis": "close",
+      "adjustmentStatus": "adjusted",
+      "providedBasis": "TOTAL_RETURN",
+      "returnBasis": "SPLIT_ADJUSTED_PRICE",
+      "priceSource": "RECONSTRUCTED_FROM_SPLIT_FACTOR",
+      "values": {
+        "priceAboveSMA20": false,
+        "distanceToSMA20": -0.144814,
+        "priceAboveSMA50": false,
+        "distanceToSMA50": -0.319562,
+        "priceAboveSMA100": false,
+        "distanceToSMA100": -0.362409,
+        "priceAboveSMA200": false,
+        "distanceToSMA200": -0.354482,
+        "aboveAllSMA": false,
+        "aboveSMA20And50And200": false,
+        "distanceTo52wHigh": -0.466409,
+        "distanceTo52wLow": 0.043052,
+        "newHigh52w": false,
+        "closeAtHigh52w": false,
+        "within5PctOf52wHigh": false,
+        "returns": {
+          "1M": -0.304222,
+          "3M": -0.419413,
+          "6M": -0.376243,
+          "12M": -0.288087
+        },
+        "return12M1M": 0.02319,
+        "momentumAcceleration": -0.164418,
+        "volatility20d": 1.230427,
+        "volatility60d": 0.783959,
+        "volatility252d": 0.511232,
+        "downsideVolatility252d": 0.346728,
+        "maxDrawdown252d": -0.475297,
+        "avgVolume20d": 376948271,
+        "avgVolume60d": 206676682,
+        "volumeRatio20over60": 1.8239,
+        "volumeSpikeRatio": 0.6161,
+        "volumeBreakout": false,
+        "relativeStrength": {
+          "1M": -0.347748,
+          "3M": -0.492532,
+          "6M": -0.454627,
+          "12M": -0.394663
+        },
+        "relativeStrength12M1M": -0.046915,
+        "beta252d": 2.396023
+      },
+      "fieldStatus": {
+        "sma20": "WITHHELD_REDISTRIBUTION",
+        "priceAboveSMA20": "CALCULATED",
+        "distanceToSMA20": "CALCULATED",
+        "sma50": "WITHHELD_REDISTRIBUTION",
+        "priceAboveSMA50": "CALCULATED",
+        "distanceToSMA50": "CALCULATED",
+        "sma100": "WITHHELD_REDISTRIBUTION",
+        "priceAboveSMA100": "CALCULATED",
+        "distanceToSMA100": "CALCULATED",
+        "sma200": "WITHHELD_REDISTRIBUTION",
+        "priceAboveSMA200": "CALCULATED",
+        "distanceToSMA200": "CALCULATED",
+        "aboveAllSMA": "CALCULATED",
+        "aboveSMA20And50And200": "CALCULATED",
+        "high52w": "WITHHELD_REDISTRIBUTION",
+        "low52w": "WITHHELD_REDISTRIBUTION",
+        "distanceTo52wHigh": "CALCULATED",
+        "distanceTo52wLow": "CALCULATED",
+        "newHigh52w": "CALCULATED",
+        "closeAtHigh52w": "CALCULATED",
+        "within5PctOf52wHigh": "CALCULATED",
+        "returns": {
+          "1M": "CALCULATED",
+          "3M": "CALCULATED",
+          "6M": "CALCULATED",
+          "12M": "CALCULATED"
+        },
+        "return12M1M": "CALCULATED",
+        "momentumAcceleration": "CALCULATED",
+        "volatility20d": "CALCULATED",
+        "volatility60d": "CALCULATED",
+        "volatility252d": "CALCULATED",
+        "downsideVolatility252d": "CALCULATED",
+        "maxDrawdown252d": "CALCULATED",
+        "avgVolume20d": "CALCULATED",
+        "avgVolume60d": "CALCULATED",
+        "volumeRatio20over60": "CALCULATED",
+        "volumeSpikeRatio": "CALCULATED",
+        "volumeBreakout": "CALCULATED",
+        "relativeStrength": {
+          "1M": "CALCULATED",
+          "3M": "CALCULATED",
+          "6M": "CALCULATED",
+          "12M": "CALCULATED"
+        },
+        "relativeStrength12M1M": "CALCULATED",
+        "beta252d": "CALCULATED"
+      },
+      "investorReturn": {
+        "state": "AVAILABLE",
+        "reason": null,
+        "basis": "TOTAL_RETURN",
+        "priceSource": "PROVIDER_COLUMN",
+        "returns": {
+          "1M": -0.303076,
+          "3M": -0.41779,
+          "6M": -0.3745,
+          "12M": -0.285243
+        },
+        "return12M1M": 0.025587,
+        "fieldStatus": {
+          "returns.1M": "CALCULATED",
+          "returns.3M": "CALCULATED",
+          "returns.6M": "CALCULATED",
+          "returns.12M": "CALCULATED",
+          "return12M1M": "CALCULATED"
+        }
+      }
+    },
+    {
+      "ticker": "JPM",
+      "securityId": "ref_JPM",
+      "exchange": "NYSE",
+      "sector": "Financials",
+      "sectorStatus": "CURATED",
+      "instrumentType": "COMMON_STOCK",
+      "dataQuality": "PASS",
+      "dataQualityReason": "clean",
+      "bars": 9302,
+      "asOf": "2026-12-08",
+      "basis": "close",
+      "adjustmentStatus": "adjusted",
+      "providedBasis": "TOTAL_RETURN",
+      "returnBasis": "SPLIT_ADJUSTED_PRICE",
+      "priceSource": "RECONSTRUCTED_FROM_SPLIT_FACTOR",
+      "values": {
+        "priceAboveSMA20": false,
+        "distanceToSMA20": -0.042558,
+        "priceAboveSMA50": false,
+        "distanceToSMA50": -0.060483,
+        "priceAboveSMA100": false,
+        "distanceToSMA100": -0.090209,
+        "priceAboveSMA200": false,
+        "distanceToSMA200": -0.043474,
+        "aboveAllSMA": false,
+        "aboveSMA20And50And200": false,
+        "distanceTo52wHigh": -0.149986,
+        "distanceTo52wLow": 0.116195,
+        "newHigh52w": false,
+        "closeAtHigh52w": false,
+        "within5PctOf52wHigh": false,
+        "returns": {
+          "1M": -0.068642,
+          "3M": -0.121733,
+          "6M": -0.003742,
+          "12M": -0.011141
+        },
+        "return12M1M": 0.061738,
+        "momentumAcceleration": -0.028064,
+        "volatility20d": 0.21028,
+        "volatility60d": 0.224542,
+        "volatility252d": 0.229774,
+        "downsideVolatility252d": 0.170625,
+        "maxDrawdown252d": -0.154717,
+        "avgVolume20d": 6754218,
+        "avgVolume60d": 7609964,
+        "volumeRatio20over60": 0.8875,
+        "volumeSpikeRatio": 1.4781,
+        "volumeBreakout": false,
+        "relativeStrength": {
+          "1M": -0.056135,
+          "3M": -0.078622,
+          "6M": 0.013619,
+          "12M": -0.066067
+        },
+        "relativeStrength12M1M": -0.009932,
+        "beta252d": 0.754619
+      },
+      "fieldStatus": {
+        "sma20": "WITHHELD_REDISTRIBUTION",
+        "priceAboveSMA20": "CALCULATED",
+        "distanceToSMA20": "CALCULATED",
+        "sma50": "WITHHELD_REDISTRIBUTION",
+        "priceAboveSMA50": "CALCULATED",
+        "distanceToSMA50": "CALCULATED",
+        "sma100": "WITHHELD_REDISTRIBUTION",
+        "priceAboveSMA100": "CALCULATED",
+        "distanceToSMA100": "CALCULATED",
+        "sma200": "WITHHELD_REDISTRIBUTION",
+        "priceAboveSMA200": "CALCULATED",
+        "distanceToSMA200": "CALCULATED",
+        "aboveAllSMA": "CALCULATED",
+        "aboveSMA20And50And200": "CALCULATED",
+        "high52w": "WITHHELD_REDISTRIBUTION",
+        "low52w": "WITHHELD_REDISTRIBUTION",
+        "distanceTo52wHigh": "CALCULATED",
+        "distanceTo52wLow": "CALCULATED",
+        "newHigh52w": "CALCULATED",
+        "closeAtHigh52w": "CALCULATED",
+        "within5PctOf52wHigh": "CALCULATED",
+        "returns": {
+          "1M": "CALCULATED",
+          "3M": "CALCULATED",
+          "6M": "CALCULATED",
+          "12M": "CALCULATED"
+        },
+        "return12M1M": "CALCULATED",
+        "momentumAcceleration": "CALCULATED",
+        "volatility20d": "CALCULATED",
+        "volatility60d": "CALCULATED",
+        "volatility252d": "CALCULATED",
+        "downsideVolatility252d": "CALCULATED",
+        "maxDrawdown252d": "CALCULATED",
+        "avgVolume20d": "CALCULATED",
+        "avgVolume60d": "CALCULATED",
+        "volumeRatio20over60": "CALCULATED",
+        "volumeSpikeRatio": "CALCULATED",
+        "volumeBreakout": "CALCULATED",
+        "relativeStrength": {
+          "1M": "CALCULATED",
+          "3M": "CALCULATED",
+          "6M": "CALCULATED",
+          "12M": "CALCULATED"
+        },
+        "relativeStrength12M1M": "CALCULATED",
+        "beta252d": "CALCULATED"
+      },
+      "investorReturn": {
+        "state": "AVAILABLE",
+        "reason": null,
+        "basis": "TOTAL_RETURN",
+        "priceSource": "PROVIDER_COLUMN",
+        "returns": {
+          "1M": -0.068642,
+          "3M": -0.117359,
+          "6M": 0.005667,
+          "12M": 0.007763
+        },
+        "return12M1M": 0.082036,
+        "fieldStatus": {
+          "returns.1M": "CALCULATED",
+          "returns.3M": "CALCULATED",
+          "returns.6M": "CALCULATED",
+          "returns.12M": "CALCULATED",
+          "return12M1M": "CALCULATED"
+        }
+      }
+    },
+    {
+      "ticker": "XOM",
+      "securityId": "ref_XOM",
+      "exchange": "NYSE",
+      "sector": "Energy",
+      "sectorStatus": "CURATED",
+      "instrumentType": "COMMON_STOCK",
+      "dataQuality": "PASS",
+      "dataQualityReason": "clean",
+      "bars": 9302,
+      "asOf": "2026-12-08",
+      "basis": "close",
+      "adjustmentStatus": "adjusted",
+      "providedBasis": "TOTAL_RETURN",
+      "returnBasis": "SPLIT_ADJUSTED_PRICE",
+      "priceSource": "RECONSTRUCTED_FROM_SPLIT_FACTOR",
+      "values": {
+        "priceAboveSMA20": true,
+        "distanceToSMA20": 0.000323,
+        "priceAboveSMA50": false,
+        "distanceToSMA50": -0.03676,
+        "priceAboveSMA100": false,
+        "distanceToSMA100": -0.009734,
+        "priceAboveSMA200": true,
+        "distanceToSMA200": 0.033745,
+        "aboveAllSMA": false,
+        "aboveSMA20And50And200": false,
+        "distanceTo52wHigh": -0.136658,
+        "distanceTo52wLow": 0.419946,
+        "newHigh52w": false,
+        "closeAtHigh52w": false,
+        "within5PctOf52wHigh": false,
+        "returns": {
+          "1M": -0.01887,
+          "3M": -0.009073,
+          "6M": 0.092875,
+          "12M": 0.39643
+        },
+        "return12M1M": 0.423288,
+        "momentumAcceleration": -0.015846,
+        "volatility20d": 0.2162,
+        "volatility60d": 0.263369,
+        "volatility252d": 0.273229,
+        "downsideVolatility252d": 0.19373,
+        "maxDrawdown252d": -0.206508,
+        "avgVolume20d": 13584478,
+        "avgVolume60d": 13604370,
+        "volumeRatio20over60": 0.9985,
+        "volumeSpikeRatio": 0.6978,
+        "volumeBreakout": false,
+        "relativeStrength": {
+          "1M": -0.004074,
+          "3M": 0.042069,
+          "6M": 0.106179,
+          "12M": 0.279056
+        },
+        "relativeStrength12M1M": 0.28313,
+        "beta252d": -0.479366
+      },
+      "fieldStatus": {
+        "sma20": "WITHHELD_REDISTRIBUTION",
+        "priceAboveSMA20": "CALCULATED",
+        "distanceToSMA20": "CALCULATED",
+        "sma50": "WITHHELD_REDISTRIBUTION",
+        "priceAboveSMA50": "CALCULATED",
+        "distanceToSMA50": "CALCULATED",
+        "sma100": "WITHHELD_REDISTRIBUTION",
+        "priceAboveSMA100": "CALCULATED",
+        "distanceToSMA100": "CALCULATED",
+        "sma200": "WITHHELD_REDISTRIBUTION",
+        "priceAboveSMA200": "CALCULATED",
+        "distanceToSMA200": "CALCULATED",
+        "aboveAllSMA": "CALCULATED",
+        "aboveSMA20And50And200": "CALCULATED",
+        "high52w": "WITHHELD_REDISTRIBUTION",
+        "low52w": "WITHHELD_REDISTRIBUTION",
+        "distanceTo52wHigh": "CALCULATED",
+        "distanceTo52wLow": "CALCULATED",
+        "newHigh52w": "CALCULATED",
+        "closeAtHigh52w": "CALCULATED",
+        "within5PctOf52wHigh": "CALCULATED",
+        "returns": {
+          "1M": "CALCULATED",
+          "3M": "CALCULATED",
+          "6M": "CALCULATED",
+          "12M": "CALCULATED"
+        },
+        "return12M1M": "CALCULATED",
+        "momentumAcceleration": "CALCULATED",
+        "volatility20d": "CALCULATED",
+        "volatility60d": "CALCULATED",
+        "volatility252d": "CALCULATED",
+        "downsideVolatility252d": "CALCULATED",
+        "maxDrawdown252d": "CALCULATED",
+        "avgVolume20d": "CALCULATED",
+        "avgVolume60d": "CALCULATED",
+        "volumeRatio20over60": "CALCULATED",
+        "volumeSpikeRatio": "CALCULATED",
+        "volumeBreakout": "CALCULATED",
+        "relativeStrength": {
+          "1M": "CALCULATED",
+          "3M": "CALCULATED",
+          "6M": "CALCULATED",
+          "12M": "CALCULATED"
+        },
+        "relativeStrength12M1M": "CALCULATED",
+        "beta252d": "CALCULATED"
+      },
+      "investorReturn": {
+        "state": "AVAILABLE",
+        "reason": null,
+        "basis": "TOTAL_RETURN",
+        "priceSource": "PROVIDER_COLUMN",
+        "returns": {
+          "1M": -0.012579,
+          "3M": -0.002719,
+          "6M": 0.106899,
+          "12M": 0.433355
+        },
+        "return12M1M": 0.451614,
+        "fieldStatus": {
+          "returns.1M": "CALCULATED",
+          "returns.3M": "CALCULATED",
+          "returns.6M": "CALCULATED",
+          "returns.12M": "CALCULATED",
+          "return12M1M": "CALCULATED"
+        }
+      }
+    }
+  ]
 }

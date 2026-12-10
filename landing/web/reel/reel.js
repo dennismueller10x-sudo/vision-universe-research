@@ -440,9 +440,8 @@
         (c.sub ? '<div class="vr-card-s">' + esc(c.sub) + "</div>" : "") +
         '<div class="vr-card-f"><div><b>' + pts + "</b><span>Punkte</span></div><div><b>" + Object.keys(st.seen).length + "/" + reel.scenes.length + "</b><span>Szenen</span></div>" + (c.fact ? "<div><b>" + esc(c.fact.wert) + "</b><span>" + esc(c.fact.label) + "</span></div>" : "") + "</div></div>" +
         '<button type="button" class="vr-a vr-btn vr-btn-fg" data-vr="restart" style="--d:1s">Reel noch einmal ansehen</button>' +
-        '<button type="button" class="vr-a vr-link" data-vr="belege" aria-expanded="' + !!st.belege + '" style="--d:1.1s">Quellen und Hinweise</button>' +
-        (st.belege ? '<div class="vr-src">' + (reel.belege.length ? reel.belege.map(function (b) { return '<a href="' + esc(b.url) + '" target="_blank" rel="noopener noreferrer">' + esc(b.titel) + "</a>"; }).join("") : "") +
-          "<p>Zahlen: Pflichtmeldungen an die US-Börsenaufsicht (SEC)" + (reel.fy ? ", Geschäftsjahr " + reel.fy : "") + (reel.stand ? ". Recherche-Stand " + reel.stand.split("-").reverse().join(".") : "") + ". Beschreibung des Unternehmens, keine Anlageberatung und keine Empfehlung.</p></div>" : "");
+        /* Owner 09.12.2026: kein Quellen-Knopf mehr am Ende; der Pflichthinweis bleibt als eine Zeile. */
+        '<p class="vr-a vr-sm vr-fine" style="--d:1.1s">Zahlen aus Pflichtmeldungen an die US-Börsenaufsicht (SEC)' + (reel.fy ? ", Geschäftsjahr " + reel.fy : "") + ". Beschreibung des Unternehmens, keine Anlageberatung und keine Empfehlung.</p>";
     }
   };
   function guessVerdict(g, a) {
@@ -460,7 +459,7 @@
     if (!doc || !reel || !reel.scenes || !reel.scenes.length) return null;
     opts = opts || {};
     var calm = root.matchMedia && root.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    var st = { cur: 0, seen: {}, paused: false, guess: 30, revealed: false, mode: "rev", touched: false, seg: -1, src: 0, track: 0, open: null, answer: null, card: null, belege: false };
+    var st = { cur: 0, seen: {}, paused: false, guess: 30, revealed: false, mode: "rev", touched: false, seg: -1, src: 0, track: 0, open: null, answer: null, card: null };
     var el = doc.createElement("div"), prevFocus = doc.activeElement, flip = null;
     el.className = "vr"; el.tabIndex = -1; el.setAttribute("role", "dialog"); el.setAttribute("aria-modal", "true"); el.setAttribute("aria-label", "Reel: " + reel.name);
     el.innerHTML = '<div class="vr-stage" data-theme="dark"><button type="button" class="vr-zone vr-zone-l" data-vr="prev" aria-label="Vorherige Szene"></button><button type="button" class="vr-zone vr-zone-r" data-vr="next" aria-label="Nächste Szene"></button>' +
@@ -535,7 +534,7 @@
       if (k === "next") return st.cur === reel.scenes.length - 1 ? null : go(st.cur + 1);
       if (k === "prev") return go(st.cur - 1);
       if (k === "pause") { st.paused = !st.paused; return paintChrome(); }
-      if (k === "restart") { st.answer = null; st.revealed = false; st.touched = false; st.mode = "rev"; st.belege = false; return go(0); }
+      if (k === "restart") { st.answer = null; st.revealed = false; st.touched = false; st.mode = "rev"; return go(0); }
       st.paused = true;
       if (k === "mode") { st.touched = true; setMode(act[1]); return paintChrome(); }
       if (k === "seg") {
@@ -548,7 +547,6 @@
       else if (k === "src") st.src = v;
       else if (k === "track") st.track = v;
       else if (k === "open") st.open = st.open === v ? null : v;
-      else if (k === "belege") st.belege = !st.belege;
       else if (k === "pick") { st.answer = v; st.card = collect(reel.ticker, score(st, reel)); return paint(false); }
       paint(k !== "track");
     });

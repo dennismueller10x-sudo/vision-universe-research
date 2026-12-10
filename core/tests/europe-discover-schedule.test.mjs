@@ -57,7 +57,7 @@ test('schedule decision: no request on a weekend, before the close, after a comp
 
 test('a scheduled run on a non-session day makes no provider request and writes nothing',async()=>{
  const b=await base(),now=weekendAfter(b),out=await mkdtemp(join(tmpdir(),'eu-sched-')),calls={n:0};
- try{const r=await R.refreshPublication({root,out,now,apiKey:'test-key',scheduled:true,fetchImpl:transport(b.catalog,{now,calls}),sleep:async()=>{}});
+ try{const r=await R.refreshPublication({delistingNoticesPath:null,root,out,now,apiKey:'test-key',scheduled:true,fetchImpl:transport(b.catalog,{now,calls}),sleep:async()=>{}});
   assert.equal(r.skipped,true);assert.equal(r.decision.reason,'NO_EUROPE_SESSION_TODAY');assert.equal(r.requests,0);assert.equal(calls.n,0);
   await assert.rejects(readFile(join(out,'manifest.json')));
  }finally{await rm(out,{recursive:true,force:true});}
@@ -66,7 +66,7 @@ test('a scheduled run on a non-session day makes no provider request and writes 
 test('the live quota reserve stops after the first billed response; nothing is published',async()=>{
  const b=await base(),now=sessionRunDate(b),out=await mkdtemp(join(tmpdir(),'eu-sched-')),priv=await mkdtemp(join(tmpdir(),'eu-sched-private-')),report=join(out,'..',out.split('/').pop()+'-report.json'),calls={n:0};
  try{
-  await assert.rejects(R.refreshPublication({root,out,privateDir:join(priv,'run'),now,apiKey:'test-key',scheduled:true,reportPath:report,fetchImpl:transport(b.catalog,{now,quotaStart:5300,calls}),sleep:async()=>{}}),/PROVIDER_RUN_STOPPED:QUOTA_RESERVE_REACHED/);
+  await assert.rejects(R.refreshPublication({delistingNoticesPath:null,root,out,privateDir:join(priv,'run'),now,apiKey:'test-key',scheduled:true,reportPath:report,fetchImpl:transport(b.catalog,{now,quotaStart:5300,calls}),sleep:async()=>{}}),/PROVIDER_RUN_STOPPED:QUOTA_RESERVE_REACHED/);
   assert.equal(calls.n,1,'exactly one billed request reveals the remainder');
   const r=JSON.parse(await readFile(report,'utf8'));assert.equal(r.run.quota.remaining,5299);assert.equal(r.run.actualBilledCredits,1);
   await assert.rejects(readFile(join(out,'manifest.json')),'nothing is published');
@@ -77,7 +77,7 @@ test('scheduled path: one faulty stock is isolated as BLOCKED, 448 are admitted,
  const b=await base(),now=sessionRunDate(b),out=await mkdtemp(join(tmpdir(),'eu-sched-')),priv=await mkdtemp(join(tmpdir(),'eu-sched-private-')),calls={n:0};
  const conflict=b.catalog.securities.find(s=>s.listings[0].mic==='XETR'&&s.securityId!=='ref_RHM_DE_XETR').securityId;
  try{
-  const r=await R.refreshPublication({root,out,privateDir:join(priv,'run'),now,apiKey:'test-key',scheduled:true,reprobeKnownInvalid:true,fetchImpl:transport(b.catalog,{now,conflict:new Set([conflict]),calls}),sleep:async()=>{}});
+  const r=await R.refreshPublication({delistingNoticesPath:null,root,out,privateDir:join(priv,'run'),now,apiKey:'test-key',scheduled:true,reprobeKnownInvalid:true,fetchImpl:transport(b.catalog,{now,conflict:new Set([conflict]),calls}),sleep:async()=>{}});
   assert.equal(r.failure,null);assert.equal(r.admitted,448);assert.deepEqual(r.blocked.map(x=>x.securityId),[conflict]);
   // Billing comes through the real client (providers/marketstack/client.js reads x-increment-usage / x-quota-*).
   assert.equal(r.run.requests,449);assert.equal(r.run.actualBilledCredits,449);assert.equal(r.run.quota.remaining,90000-449);assert.equal(r.run.scheduled,true);

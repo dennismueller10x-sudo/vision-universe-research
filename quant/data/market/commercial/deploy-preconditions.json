@@ -1,15 +1,15 @@
 {
   "schemaVersion": "deploy-preconditions-1.0.0",
   "auftrag": "Owner-Freigabe 17.09.2026: Deployment nur bei gruenen Nachweisen",
-  "checkedAt": "2026-11-30T21:07:35.843Z",
+  "checkedAt": "2026-12-09T15:36:59.115Z",
   "maxAgeHours": 24,
   "conditions": [
     {
       "name": "ZERO_COST",
       "status": "PASS",
-      "reason": "Kein Lauf ueber PROTECT. Hoechster Anteil: 0.1 %.",
+      "reason": "Kein Lauf ueber PROTECT. Hoechster Anteil: 0 %.",
       "evidence": {
-        "highestRequestShare": 0.001,
+        "highestRequestShare": 0,
         "verdicts": [
           {
             "symbols": 1,
@@ -43,10 +43,10 @@
         "session": "REGULAR",
         "evidence": {
           "baselineLeak": 0,
-          "addObserved": 101,
-          "aDuringAdd": 87,
+          "addObserved": 45,
+          "aDuringAdd": 65,
           "aAfterRemove": 0,
-          "bAfterRemove": 124,
+          "bAfterRemove": 54,
           "socketStayedOpen": true,
           "explicitRejection": null
         }
@@ -55,20 +55,20 @@
     {
       "name": "50_ACTIVE_SYMBOL_LOAD",
       "status": "PASS",
-      "reason": "50 von 50 Titeln abonniert, 16.23 Ereignisse/s, CPU 0.45 %, Kontingent 0.1 %.",
+      "reason": "50 von 50 Titeln abonniert, 13.77 Ereignisse/s, CPU 0.7 %, Kontingent 0 %.",
       "evidence": {
         "symbols": 50,
         "coverageOk": true,
-        "eventsPerSecond": 16.23,
-        "cpuPercent": 0.45
+        "eventsPerSecond": 13.77,
+        "cpuPercent": 0.7
       }
     },
     {
       "name": "REALTIME_FALLBACK",
       "status": "PASS",
-      "reason": "233 Tests gruen, darunter Abriss, Ablehnung, erschoepftes Kontingent und geschlossene Boerse.",
+      "reason": "239 Tests gruen, darunter Abriss, Ablehnung, erschoepftes Kontingent und geschlossene Boerse.",
       "evidence": {
-        "total": 233,
+        "total": 239,
         "suites": [
           {
             "suite": "subscription-manager",
@@ -98,10 +98,19 @@
             "ok": true
           },
           {
+            "suite": "worker/extended-quote",
+            "pattern": "worker/tests/extended-quote.test.mjs",
+            "tests": 4,
+            "pass": 4,
+            "fail": 0,
+            "exitCode": 0,
+            "ok": true
+          },
+          {
             "suite": "discover/live-stream",
             "pattern": "discover/tests/live-stream.test.mjs",
-            "tests": 25,
-            "pass": 25,
+            "tests": 27,
+            "pass": 27,
             "fail": 0,
             "exitCode": 0,
             "ok": true
@@ -175,15 +184,15 @@
     {
       "name": "SECRET_SCAN",
       "status": "PASS",
-      "reason": "25283 Dateien geprueft, keine Zugangsdaten.",
+      "reason": "24868 Dateien geprueft, keine Zugangsdaten.",
       "evidence": {
-        "files": 25283
+        "files": 24868
       }
     },
     {
       "name": "PAID_SERVICES_ENABLED",
       "status": "PASS",
-      "reason": "Nichts Kostenpflichtiges konfiguriert; die Durable-Object-Klasse ist SQLite-gestuetzt, wie es der kostenlose Tarif verlangt; und in 1967 ausfuehrbaren Dateien steht kein Aufruf, der einen Tarif aendern koennte.",
+      "reason": "Nichts Kostenpflichtiges konfiguriert; die Durable-Object-Klasse ist SQLite-gestuetzt, wie es der kostenlose Tarif verlangt; und in 2005 ausfuehrbaren Dateien steht kein Aufruf, der einen Tarif aendern koennte.",
       "evidence": {
         "found": [],
         "sqliteBacked": true,

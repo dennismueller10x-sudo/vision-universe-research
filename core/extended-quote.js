@@ -1,0 +1,136 @@
+/* =========================================================================
+   VISION UNIVERSE — core/extended-quote.js
+
+   Kurs ausserhalb der Hauptsitzung fuer die Anzeige (Owner-Auftrag
+   08.12.2026, Tiingo 24x5): vorboerslich, nachboerslich, Nachthandel.
+
+   Quelle: GET https://live.visionuniverse.de/quote?symbols=<T>
+   (worker/src/extended-quote.mjs; 24x5, Rueckfall IEX). Abgefragt wird
+   nur, wenn die Phase (market-hours.js#extendedPhaseAt) Handel ausserhalb
+   der Hauptsitzung meldet, hoechstens einmal je Minute, nicht in einem
+   verborgenen Tab, und nur solange der Anzeigeknoten im Dokument steht.
+   In der Hauptsitzung fuehrt der bestehende Live-Strom (live-hub,
+   live-relay-client) - dieser Baustein schweigt dann.
+
+   NUR ANZEIGE (ADR-002): Der Wert geht in keinen Schluss, keine Reihe,
+   keinen Score. Er steht beschriftet neben dem Schlusskurs.
+   ========================================================================= */
+(function (global) {
+  "use strict";
+  var isNode = typeof module !== "undefined" && module.exports;
+  var MH = isNode ? require("../quant/engines/realtime/market-hours.js") : (global.VURealtime && global.VURealtime.MarketHours);
+
+  var ENDPOINT = "https://live.visionuniverse.de/quote";
+  var POLL_MS = 60000;
+  var FRESH_MS = 15 * 60000;            /* aelter: kein Etikett "laufend", nur der Stand */
+  var EXTENDED = { PRE_MARKET: 1, AFTER_HOURS: 1, OVERNIGHT: 1 };
+
+  function phaseNow(now, calendar) {
+    return MH ? MH.extendedPhaseAt(now, calendar ? { calendar: calendar } : {}) : null;
+  }
+  function isNum(v) { return typeof v === "number" && isFinite(v); }
+
+  /** Uhrzeit HH:MM in New York zu einem ISO-Zeitpunkt. */
+  function nyTime(iso) {
+    var d = new Date(iso);
+    if (!isFinite(d)) return null;
+    try {
+      return new Intl.DateTimeFormat("de-DE", { timeZone: "America/New_York", hour: "2-digit", minute: "2-digit" }).format(d);
+    } catch (e) { return null; }
+  }
+
+  /**
+   * Anzeigezustand aus Antwort, Phase und Bezugskurs (letzter Schluss).
+   * @returns {null|object} {phase, label, price, changePct, at, timeNy, fresh, source}
+   */
+  /* Bezug fuer die Prozentangabe: nur der Schluss der passenden Sitzung. Nachboerse: Schluss desselben Tages;
+     Vorboerse und Nachthandel: der Schluss, den der Anbieter selbst als Vortag nennt (prevDate). Passt das Datum
+     der veroeffentlichten Reihe nicht (Abendlauf noch nicht durch), bleibt die Prozentangabe leer statt falsch. */
+  function bezug(item, referenz, calendar) {
+    if (!referenz || typeof referenz !== "object" || !isNum(referenz.price) || referenz.price <= 0 || typeof referenz.date !== "string") return null;
+    var soll = null;
+    if (item.phase === "AFTER_HOURS") { var ph = phaseNow(Date.parse(item.at), calendar); soll = ph && ph.sessionDate; }
+    else soll = typeof item.prevDate === "string" ? item.prevDate.slice(0, 10) : null;
+    return soll && referenz.date.slice(0, 10) === soll ? referenz.price : null;
+  }
+
+  function view(item, phase, referenz, now, calendar) {
+    if (!item || !isNum(item.price) || !phase || !EXTENDED[phase.phase]) return null;
+    var at = Date.parse(item.at);
+    if (!isFinite(at)) return null;
+    var alter = (now || Date.now()) - at;
+    /* Nur ein Stand AUS einer erweiterten Phase wird gezeigt, mit seinem eigenen Etikett (Nachboerse 19:58 bleibt
+       "Nachbörslich", auch wenn schon Nachthandel ist). Ein Stand aus der Hauptsitzung ist der Schluss - der steht schon da. */
+    var p = item.phase && EXTENDED[item.phase] ? item.phase : null;
+    if (!p) return null;
+    return {
+      phase: p,
+      label: (MH && MH.EXTENDED_LABELS[p]) || p,
+      price: item.price,
+      changePct: (function (r) { return isNum(r) ? (item.price / r - 1) * 100 : null; })(bezug(item, referenz, calendar)),
+      at: item.at,
+      timeNy: nyTime(item.at),
+      fresh: alter >= -60000 && alter <= FRESH_MS,
+      source: item.source || null
+    };
+  }
+
+  /**
+   * Beobachtet einen Titel. cb(view|null) bei jeder Aenderung.
+   * opts: {calendar, reference: () => {price, date}|null, isAlive: () => bool, fetchImpl, now, timers, endpoint}
+   * @returns {function} stop
+   */
+  /* Der Worker beantwortet nur diese Herkuenfte (worker/src/index.mjs ORIGINS);
+     von anderswo (Vorschau, lokale QA) wuerde der Abruf nur an CORS scheitern. */
+  var ORIGINS = ["https://research.visionuniverse.de", "https://visionuniverse.de", "https://www.visionuniverse.de"];
+  function herkunftFreigegeben() {
+    try { return !!(global.location && ORIGINS.indexOf(global.location.origin) !== -1); } catch (e) { return false; }
+  }
+
+  function watch(symbol, cb, opts) {
+    opts = opts || {};
+    var f = opts.fetchImpl || (typeof fetch === "function" && herkunftFreigegeben() ? fetch.bind(global) : null);
+    // Eigene Huellen: WebKit verlangt setTimeout mit window als this.
+    var timers = opts.timers || {
+      setTimeout: function (fn, ms) { return setTimeout(fn, ms); },
+      clearTimeout: function (id) { clearTimeout(id); }
+    };
+    var uhr = opts.now || function () { return Date.now(); };
+    var lebt = opts.isAlive || function () { return true; };
+    var aus = false, timer = null, letzte = null;
+    var sym = String(symbol || "").toUpperCase();
+    if (!f || !/^[A-Z][A-Z0-9.\-]{0,9}$/.test(sym)) return function () {};
+
+    function melde(v) {
+      var key = v ? [v.phase, v.price, v.at, v.fresh].join("|") : "";
+      if (key === letzte) return;
+      letzte = key;
+      try { cb(v); } catch (e) { /* Anzeige darf den Takt nicht beenden */ }
+    }
+    function plane() { if (!aus) timer = timers.setTimeout(runde, POLL_MS); }
+    function runde() {
+      if (aus) return;
+      if (!lebt()) { stop(); return; }
+      var ph = phaseNow(uhr(), opts.calendar);
+      if (!ph || !EXTENDED[ph.phase]) { melde(null); plane(); return; }
+      if (typeof document !== "undefined" && document.hidden) { plane(); return; }
+      f((opts.endpoint || ENDPOINT) + "?symbols=" + encodeURIComponent(sym), { credentials: "omit" })
+        .then(function (r) { return r && r.ok ? r.json() : null; })
+        .then(function (d) {
+          if (aus) return;
+          var item = d && d.schemaVersion === "vu-extended-quote-1.0.0" && Array.isArray(d.items)
+            ? d.items.filter(function (x) { return x && x.symbol === sym; })[0] : null;
+          melde(item ? view(item, ph, opts.reference ? opts.reference() : null, uhr(), opts.calendar) : null);
+        }, function () { /* Netzfehler: Anzeige bleibt beim letzten Stand */ })
+        .then(plane, plane);
+    }
+    function stop() { aus = true; if (timer) timers.clearTimeout(timer); }
+    /* Erster Takt erst nach dem laufenden Aufbau: der Aufrufer haengt seinen Knoten oft danach ein. */
+    timer = timers.setTimeout(runde, 0);
+    return stop;
+  }
+
+  var api = { ENDPOINT: ENDPOINT, POLL_MS: POLL_MS, FRESH_MS: FRESH_MS, view: view, watch: watch, nyTime: nyTime };
+  if (isNode) module.exports = api;
+  else global.VUExtendedQuote = api;
+})(typeof window !== "undefined" ? window : globalThis);

@@ -1,67 +1,35 @@
 {
  "schemaVersion": "vu-ti-api-3.0.0",
- "generatedAt": "2026-12-08T06:03:49.063Z",
+ "generatedAt": "2026-12-10T06:13:13.677Z",
  "previousIndex": true,
  "suppressed": null,
- "skippedUnchanged": 4772,
+ "skippedUnchanged": 4771,
  "events": [
   {
-   "type": "TARGET_REACHED",
-   "text": "Zielzone 1 erreicht",
-   "symbol": "AAPL",
-   "asOf": "2026-12-07",
-   "zone": [
-    349,
-    354
+   "type": "ENTRY_ZONE_REACHED",
+   "text": "Kurs hat die Einstiegszone erreicht",
+   "symbol": "INVZ",
+   "asOf": "2026-12-09",
+   "levels": [
+    2.25,
+    2.65
    ]
+  },
+  {
+   "type": "SCENARIO_CHANGED",
+   "text": "Hauptszenario hat die Richtung gewechselt",
+   "symbol": "MSFT",
+   "asOf": "2026-12-09",
+   "from": "BULLISH",
+   "to": "BEARISH"
   },
   {
    "type": "ENTRY_ZONE_REACHED",
    "text": "Kurs hat die Einstiegszone erreicht",
-   "symbol": "FRSX",
-   "asOf": "2026-12-07",
+   "symbol": "PRZO",
+   "asOf": "2026-12-09",
    "levels": [
-    3.35,
-    3.95
-   ]
-  },
-  {
-   "type": "ENTRY_ZONE_REACHED",
-   "text": "Kurs hat die Einstiegszone erreicht",
-   "symbol": "MYND",
-   "asOf": "2026-12-07",
-   "levels": [
-    0.9,
-    1.1
-   ]
-  },
-  {
-   "type": "ENTRY_ZONE_REACHED",
-   "text": "Kurs hat die Einstiegszone erreicht",
-   "symbol": "OGEN",
-   "asOf": "2026-12-07",
-   "levels": [
-    0.77,
-    0.99
-   ]
-  },
-  {
-   "type": "ENTRY_ZONE_REACHED",
-   "text": "Kurs hat die Einstiegszone erreicht",
-   "symbol": "OPNW",
-   "asOf": "2026-12-07",
-   "levels": [
-    4.1,
-    5.3
-   ]
-  },
-  {
-   "type": "ENTRY_ZONE_REACHED",
-   "text": "Kurs hat die Einstiegszone erreicht",
-   "symbol": "VIVS",
-   "asOf": "2026-12-07",
-   "levels": [
-    3.3,
+    3.7,
     4.3
    ]
   }

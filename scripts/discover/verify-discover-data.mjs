@@ -26,6 +26,7 @@ import { readFileSync, existsSync, readdirSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { createRequire } from "node:module";
+import { loadThemeMembership } from "./theme-membership-input.mjs";
 
 const require = createRequire(import.meta.url);
 const root = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
@@ -41,9 +42,10 @@ const Relevance = require(join(root, "discover", "engines", "relevance.js"));
 const RECOGNITION = JSON.parse(readFileSync(join(root, "discover", "config", "company-recognition.json"), "utf8")).companies || {};
 const THEMES = JSON.parse(readFileSync(join(root, "discover", "config", "themes.json"), "utf8"));
 /* Dieselbe Reihenliste wie im Build: Methodik plus Themen. */
+const THEME_MEMBERSHIP = loadThemeMembership(root);
 const ROWS = METHODOLOGY.rows.concat((THEMES.themes || []).map((t) => ({
   id: "thema-" + t.id, title: t.title, sort: "leadershipScore", direction: "desc",
-  filter: "thema", tickers: t.tickers, theme: t.id
+  filter: "thema", tickers: THEME_MEMBERSHIP.byTheme[t.id].kern, theme: t.id
 })));
 
 const PREVIEW = JSON.parse(readFileSync(join(root, "quant", "config", "development-preview.json"), "utf8"));
@@ -257,10 +259,10 @@ for (const universe of meta.universes) {
             `${file}: ${card.symbol} priceSeries ${ps.status} traegt trotzdem Punkte oder Verweis`);
         }
       }
-      /* Themenreihen: nur, was in der Themenliste steht. */
+      /* Themenreihen: nur, was nach der Regel zum Kern des Themas gehoert. */
       if (config && config.filter === "thema") {
         check(config.tickers.indexOf(card.symbol) !== -1,
-          `${file}: ${card.symbol} steht nicht in der Themenliste ${config.theme}`);
+          `${file}: ${card.symbol} gehoert nicht zum Kern des Themas ${config.theme}`);
       }
       for (const key of ["leadershipPercentile", "momentumPercentile", "relativeStrengthPercentile"]) {
         const v = card.metrics[key];
