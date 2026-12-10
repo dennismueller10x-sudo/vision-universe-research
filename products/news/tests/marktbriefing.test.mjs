@@ -113,6 +113,15 @@ test('MB-3 Themen Dritter: nur Handelstag, nur Quellenliste, höchstens zwei je 
   assert.equal(b.counts.THIRD, 1);
 });
 
+test('MB-4b Wortwahl auch bei Themen Dritter: Karte mit „Signal“ im Titel oder Zitat wird verworfen (Startseiten-Teaser)', () => {
+  const it = (o) => Object.assign({ title: 'Fed hebt an', source: 'X · @a', publisher: 'X', published: SESSION, url: 'https://x.com/a/1' }, o);
+  const r = Engine.thirdCards({ items: [it({ title: '„Ein unmissverständliches Signal“' }), it({ source: 'X · @b', quote: 'ein klares Signal für die Fed' }),
+    it({ source: 'X · @c', sub: 'keine Anlageempfehlung' }), it({ source: 'X · @d', title: 'Chartsignale im Blick' })] }, SESSION);
+  assert.deepEqual(r.kept.map((k) => k.source.split(' · ')[0]), ['X', 'X']);
+  assert.deepEqual(r.kept.map((k) => k.title), ['Fed hebt an', 'Chartsignale im Blick']);
+  assert.deepEqual(r.dropped.map((d) => d.reason), ['Wortwahl (docs/legal/WORTWAHL.md), title: Signal', 'Wortwahl (docs/legal/WORTWAHL.md), quote: Signal']);
+});
+
 test('MB-4 Wortwahl: keine Gewinner/Verlierer, keine Empfehlung, kein Signal, kein Datenanbieter (docs/legal/WORTWAHL.md)', () => {
   const text = JSON.stringify(Engine.buildBriefing(inputs()).cards);
   for (const w of ['Gewinner', 'Verlierer', 'Empfehlung', 'Signal', 'Kaufen', 'unterbewertet', 'Top-Pick']) assert.ok(!text.includes(w), w);
