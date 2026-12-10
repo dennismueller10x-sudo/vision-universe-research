@@ -232,10 +232,11 @@
     }
     var bar = el("div", { class: "vu-ranges qc-ranges", role: "group", "aria-label": "Zeitraum des Charts", tabindex: "0" }); /* scrollbar auf schmalen Schirmen */
     var note = el("p", { class: "qc-note" });
+    var ext = el("div", { class: "qc-ext", hidden: "" }); /* Vor-/Nach-/Nachtboerse: eigene Anzeige, siehe drawExtended */
     /* Anzeigewaehrung waehlen: der vorhandene Umschalter der FX-Schicht (VUFx.Switch, wie in Discover). */
     var fxHost = el("p", { class: "qc-fx" });
     var node = el("section", { class: "qc-chart", "aria-label": "Kursverlauf " + o.ticker }, [
-      el("h2", { class: "qx-sr", text: "Kursverlauf" }), headNode, box, zoomBar, bar,
+      el("h2", { class: "qx-sr", text: "Kursverlauf" }), headNode, box, ext, zoomBar, bar,
       el("details", { class: "vu-more qc-about" }, [el("summary", { text: "Über diesen Chart" }), el("div", { class: "vu-more-body qv-more-body" }, [fxHost, note])])
     ]);
 
@@ -400,6 +401,49 @@
       var day = heute();
       return CS.intradayView(snap, { today: day, stream: st.stream && st.stream.day === day ? st.stream.pts : null });
     }
+    /* Anzeigezeit (Owner 10.12.2026): Uhrzeiten in deutscher Zeit (MEZ/MESZ), je Datum ueber core/chart-standard.js#berlinFromNy.
+       Nur Darstellung: Handelstag, Sitzung, Relay und Snapshot bleiben New York. Ohne den Standard bleibt die Angabe New York. */
+    function stdCS() { return st.cs || (global.VUCore && global.VUCore.ChartStandard); }
+    function uhr(day, hm) {
+      var CS = stdCS(), t = hm ? String(hm).slice(0, 5) : "", b = CS && CS.berlinFromNy && t ? CS.berlinFromNy(String(day || "").slice(0, 10), t) : null;
+      return b ? b.text : (t ? t + " Uhr New York" : "");
+    }
+    /* Vor-, Nach- und Nachtboerse (Tiingo 24x5): eigene gestrichelte Anzeige unter dem Chart, getrennt von Linie, Kopfkurs und Kennzahlen.
+       Quelle ist GET /quote/bars (core/extended-quote.js#loadBars), keine zweite Abfrage; ohne Daten erscheint nichts. */
+    function drawExtended(d) {
+      var CS = stdCS(), v = CS && CS.extendedView ? CS.extendedView(d) : null, ns = "http://www.w3.org/2000/svg";
+      ext.replaceChildren();
+      if (!v) { ext.hidden = true; return; }
+      var all = []; v.segments.forEach(function (sg) { sg.points.forEach(function (p) { all.push(p); }); });
+      var lo = Math.min.apply(null, all.map(function (p) { return p[1]; })), hi = Math.max.apply(null, all.map(function (p) { return p[1]; }));
+      var t0 = Date.parse(all[0][0]), t1 = Date.parse(all[all.length - 1][0]), W = 600, H = 48, span = Math.max(1, t1 - t0), rng = hi - lo || 1;
+      var svg = document.createElementNS(ns, "svg");
+      svg.setAttribute("viewBox", "0 0 " + W + " " + H); svg.setAttribute("class", "qc-ext-svg"); svg.setAttribute("role", "img");
+      svg.setAttribute("aria-label", v.last.label);
+      v.segments.forEach(function (sg) {
+        var pl = document.createElementNS(ns, "polyline");
+        pl.setAttribute("fill", "none"); pl.setAttribute("stroke", "currentColor"); pl.setAttribute("stroke-width", "1.5");
+        pl.setAttribute("stroke-dasharray", "4 3"); pl.setAttribute("data-phase", sg.phase);
+        pl.setAttribute("points", sg.points.map(function (p) { return (2 + (Date.parse(p[0]) - t0) / span * (W - 4)).toFixed(1) + "," + (H - 3 - (p[1] - lo) / rng * (H - 6)).toFixed(1); }).join(" "));
+        svg.appendChild(pl);
+      });
+      ext.appendChild(svg);
+      ext.appendChild(el("p", { class: "qc-ext-label", text: v.last.label + " · Anzeige, nicht in Linie und Kennzahlen" }));
+      ext.hidden = false;
+    }
+    function loadExtended() {
+      var EQ = global.VUExtendedQuote, doc = global.document;
+      /* Der Baustein wird beim ersten 1T nachgeladen (wie der Chartstandard); ohne ihn oder ohne loadBars bleibt es still. */
+      if (!EQ && doc && doc.head && !st.extScript) {
+        st.extScript = true;
+        var sc = doc.createElement("script"); sc.src = "/core/extended-quote.js"; sc.onload = function () { st.extAt = 0; if (!st.disposed && st.range === "1D") loadExtended(); };
+        doc.head.appendChild(sc);
+        return;
+      }
+      if (!EQ || !EQ.loadBars || !EQ.isExtendedNow || !EQ.isExtendedNow() || st.disposed || (st.extAt && Date.now() - st.extAt < 60000)) return;
+      st.extAt = Date.now();
+      EQ.loadBars(o.ticker).then(function (d) { if (!st.disposed && st.range === "1D") drawExtended(d); }, function () { /* ohne Daten kein Teil */ });
+    }
     /* Der Tagesstand (letzter Kurs, Bezug, Quelle) - fuer den 1T-Chart und fuer den Kurs im Kopf der Seite, auch
        wenn ein anderer Zeitraum gezeigt wird (Start 1J, UI-Konzept 23.10.2026). */
     function intradayFacts() {
@@ -420,8 +464,8 @@
     function reportPrice(f) {
       if (!o.onPrice || !f || !f.pts.length) return;
       var snap = f.snap, q = f.q, frozen = f.frozen, time = snap.asOfLocal ? String(snap.asOfLocal).slice(0, 5) : null;
-      o.onPrice({ price: f.last, delta: f.delta, when: frozen ? "Letzter 5-Minuten-Kurs am " + dateDe(snap.sessionDate) : "Stand " + dateDe(snap.sessionDate) + (time ? ", " + time + " Uhr New York" : ""), live: !frozen && !(q && q.state === "STALE"),
-        kind: q && q.state === "REALTIME" ? "live" : "delayed", at: dateDe(snap.sessionDate) + (time ? ", " + time + " Uhr New York" : "") });
+      o.onPrice({ price: f.last, delta: f.delta, when: frozen ? "Letzter 5-Minuten-Kurs am " + dateDe(snap.sessionDate) : "Stand " + dateDe(snap.sessionDate) + (time ? ", " + uhr(snap.sessionDate, time) : ""), live: !frozen && !(q && q.state === "STALE"),
+        kind: q && q.state === "REALTIME" ? "live" : "delayed", at: dateDe(snap.sessionDate) + (time ? ", " + uhr(snap.sessionDate, time) : "") });
     }
     function reportIntraday() { if (st.intraday && st.intraday.snapshot && !st.disposed) reportPrice(intradayFacts()); }
 
@@ -434,25 +478,27 @@
       var bis = snap.lastRegularLocal || snap.asOfLocal;
       reportRange(isNum(snap.previousClose) ? delta : null, null);
       head(last, delta, isNum(snap.previousClose) ? "seit Vortagesschluss" : "seit dem ersten Kurs des Tages",
-        (datiert ? (f.view && f.view.mode === "last" ? f.view.label + ", " : "") + dateDe(snap.sessionDate).slice(0, 6) + (bis ? ", bis " + String(bis).slice(0, 5) + " Uhr New York" : "") : "heute" + (bis ? ", " + String(bis).slice(0, 5) + " Uhr New York" : "")) +
+        (datiert ? (f.view && f.view.mode === "last" ? f.view.label + ", " : "") + dateDe(snap.sessionDate).slice(0, 6) + (bis ? ", bis " + uhr(snap.sessionDate, bis) : "") : "heute" + (bis ? ", " + uhr(snap.sessionDate, bis) : "")) +
         (q && q.state === "STALE" ? " · nicht aktuell" : q && q.state === "FINAL_SESSION" ? " · Sitzung beendet" : ""));
-      /* Uhrzeiten New York als Zeitpunkte des Sitzungstags; die Achse reicht bis zum Handelsschluss. */
+      /* Uhrzeiten in deutscher Zeit (je Datum umgerechnet, nie +6 Stunden) als Zeitpunkte; die Achse reicht bis zum umgerechneten Handelsschluss. */
       var day = String(snap.sessionDate || "").slice(0, 10), iso = function (hm) { return day + "T" + String(hm).slice(0, 5) + ":00"; };
-      var svg = paint(pts.map(function (x) { return [iso(x[0]), x[1]]; }), { intraday: true, snap: snap, base: isNum(snap.previousClose) ? snap.previousClose : undefined,
-        sessionEnd: day && (snap.sessionCloseLocal || snap.closeLocal) ? iso(snap.sessionCloseLocal || snap.closeLocal) : undefined, label: q && q.label });
+      var CSb = stdCS(), bs = CSb && CSb.berlinSession ? CSb.berlinSession(snap) : null, zone = bs ? bs.zone : "New York";
+      var svg = paint(bs ? bs.points : pts.map(function (x) { return [iso(x[0]), x[1]]; }), { intraday: true, snap: snap, base: isNum(snap.previousClose) ? snap.previousClose : undefined,
+        sessionEnd: bs ? bs.close.iso : (day && (snap.sessionCloseLocal || snap.closeLocal) ? iso(snap.sessionCloseLocal || snap.closeLocal) : undefined), label: q && q.label });
       if (!svg) { empty("Kein Tagesverlauf", "Der Tagesverlauf dieses Titels ist unvollständig."); return; }
       svg.classList.add("qc-svg");
       plot.className = "qc-plot";
       place(svg);
       plot.dataset.sourceState = q ? q.state : "";
       plot.dataset.live = frozen ? "complete" : (snap.streaming ? "streaming" : "running");
-      scrub(svg, base, function (t) { return String(t).slice(11, 16) + " New York"; });
+      scrub(svg, base, function (t) { return String(t).slice(11, 16) + " " + zone; });
       var satz = { REALTIME: "Der Kurs läuft mit; die letzte Zahl ist eine Kursreferenz aus einem Teilmarkt, kein Abschluss.",
         SNAPSHOT: "Die Sitzung läuft; der Verlauf wächst mit dem nächsten Stand.",
         FINAL_SESSION: "Die Sitzung ist abgeschlossen; dieser Verlauf bleibt so stehen." };
-      note.textContent = (q && q.label ? q.label + ". " : "") + ((q && q.sourceText) || "5-Minuten-Kurse") + " · Uhrzeiten New York · Startlinie: " +
+      note.textContent = (q && q.label ? q.label + ". " : "") + ((q && q.sourceText) || "5-Minuten-Kurse") + " · " + (bs ? bs.zoneNote : "Uhrzeiten New York") + " · Startlinie: " +
         (isNum(snap.previousClose) ? "Vortagesschluss" : "erster Kurs des Tages") + ". " + ((q && satz[q.state]) || "");
       reportPrice(f);
+      loadExtended();
     }
 
     function drawRange(r) {
@@ -583,6 +629,7 @@
       var r = RANGES.filter(function (x) { return x.id === id; })[0] || RANGES[6];
       st.range = r.id;
       node.dataset.range = r.id;
+      if (r.id !== "1D") ext.hidden = true;
       syncButtons();
       if (r.id === "1D") {
         if (o.zoom) { st.zoom = null; st.zoomFull = 0; syncZoom(); }
