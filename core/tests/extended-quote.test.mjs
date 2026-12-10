@@ -90,3 +90,9 @@ test("XC-7 Uhrzeit in deutscher Zeit mit MEZ/MESZ (Owner 10.12.2026); Handelstag
   assert.equal(v.timeDe, "03:04 Uhr MEZ");
   assert.equal(v.timeNy, "21:04", "New-York-Zeit bleibt fuer Bestandsanzeigen");
 });
+
+test("XC-8 Discover-Kopf und Aktienseite nennen dieselbe Uhrzeit (deutsche Zeit mit Zone)", async () => {
+  const { readFileSync } = await import("node:fs");
+  const detail = readFileSync(new URL("../../discover/ui/detail.js", import.meta.url), "utf8");
+  assert.match(detail, /v\.timeDe \|\| \(\(v\.timeNy \|\| "\?"\) \+ " New York"\)/);
+});
