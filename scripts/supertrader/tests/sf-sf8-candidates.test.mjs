@@ -876,6 +876,16 @@ test('SF8-KK-MOMENTUM: O-6 – Perzentil >= 98 als gekennzeichnete Modell-Interp
   assert.equal(DETECTORS.SF_KK_BREAKOUT(a, { momentum: new Map([[a.id, { bestPercentile: 100 }]]), dq }).detected, false);
 });
 
+test('SF8-KK-CLOSE-AT-LOW: Schluss auf dem Tagestief ergibt keinen Plan, sondern STOP_NOT_BELOW_ENTRY (Fall MOD 2026-12-09)', () => {
+  const s = structuredClone(securities().find((x) => x.ticker === 'BOLT')), dq = { checks: [{ id: 'LIQUIDITY_RESEARCH_UNIVERSE', status: 'PASS' }] };
+  const b = s.bars[s.bars.length - 1];
+  b.low = b.close; b.open = Math.max(b.open, b.close); // Ausbruch bleibt (Schluss unveraendert), Stop = Tief = Schluss
+  const r = DETECTORS.SF_KK_BREAKOUT(s, { momentum: new Map([[s.id, { bestPercentile: 99.1 }]]), dq });
+  assert.equal(r.detected, true, 'bleibt Kandidat');
+  assert.equal(r.plan, null, 'kein Plan mit Stop auf dem Einstieg');
+  assert.ok(r.planBlockers.includes('STOP_NOT_BELOW_ENTRY'), r.planBlockers.join(','));
+});
+
 test('SF8-PRODUCER-OUT: Producer verlangt --out und verweigert committete Datenbereiche', () => {
   const cli = path.join(ROOT, 'scripts/supertrader/source-faithful/product/build-candidates.mjs');
   assert.equal(spawnSync(process.execPath, [cli], { encoding: 'utf8' }).status, 2);
