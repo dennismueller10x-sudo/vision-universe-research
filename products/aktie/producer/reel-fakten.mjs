@@ -204,7 +204,8 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
       if (ts.length && !ts.includes(t)) continue;
       let alt = null, neu = null;
       try { alt = JSON.parse(git(["show", basis + ":" + f])); neu = JSON.parse(readFileSync(join(ROOT, f), "utf8")); } catch { continue; }
-      if (nurDatum(alt, neu)) treffer.push(t);
+      /* Text unverändert, aber er nennt schon Zahlen genau des neuen Datenstands (AGBK, AGIG 10.12.2026): ehrlich, kein Treffer. */
+      if (nurDatum(alt, neu) && nenntDatenstand(neu, bundle(t)) !== true) treffer.push(t);
     }
     console.log(json ? JSON.stringify(treffer) : geaendert.length + " geänderte Dateien, davon nur Datum: " + treffer.length + (treffer.length ? "\n" + treffer.join(" ") : ""));
     process.exit(0);
