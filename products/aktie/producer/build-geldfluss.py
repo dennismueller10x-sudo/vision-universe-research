@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Geldfluss je Aktie (Datenart geldfluss, core/registry/domains.json): woher das Geld kommt, wohin es geht.
 
-Quelle: die XBRL-Daten der Jahres- und Quartalsberichte bei der SEC (10-K, 10-Q), ohne Schlüssel.
+Quelle: die XBRL-Daten der Jahres- und Quartalsberichte bei der SEC (10-K, 20-F, 40-F, 10-Q), ohne Schlüssel.
 Je Aktie werden der letzte Jahresbericht (K0), der Jahresbericht von vor zwei Jahren (K2, für ältere
 Geschäftsjahre) und ein neuerer Quartalsbericht (Q, für die letzten zwölf Monate) gelesen.
 
@@ -133,11 +133,14 @@ def parse_labels(xml):
     return res
 
 
+ANNUAL = ("10-K", "20-F", "40-F")  # Jahresberichte; ausländische Emittenten nach US-GAAP berichten im 20-F/40-F
+
+
 def pick_filings(sub):
     """Welche Berichte gelesen werden: K0 (letzter Jahresbericht), K2 (zwei davor), Q (neuerer Quartalsbericht)."""
     r = sub["filings"]["recent"]
     rows = list(zip(r["form"], r["accessionNumber"], r["reportDate"], r["filingDate"]))
-    ks = [(a, d, fd, f) for f, a, d, fd in rows if f == "10-K"]
+    ks = [(a, d, fd, f) for f, a, d, fd in rows if f in ANNUAL]
     qs = [(a, d, fd, f) for f, a, d, fd in rows if f == "10-Q"]
     pick = {}
     if ks: pick["K0"] = ks[0]
@@ -331,7 +334,7 @@ def best_tree(co, P):
 
 def build_periods(raw):
     co = Co(raw); fys = fy_periods(co)
-    if not fys: return "keine Jahreswerte (kein 10-K nach US-GAAP)"
+    if not fys: return "keine Jahreswerte nach US-GAAP (z. B. IFRS-Bericht)"
     last = fys[-1]; T = best_tree(co, last)
     if not T or len(T[1]) < 2: return "keine Berechnungsstruktur im Bericht"
     root, leaves, rev_c = T
@@ -512,6 +515,19 @@ def shard_key(t):
     return (s + "_")[:2] if s else "_"
 
 
+def relabel(row, de):
+    """Unveraenderte Zeile: deutsche Bezeichnungen nachtragen, die seit dem letzten Bau ins Woerterbuch kamen
+    (gleiche Regel wie build_flow: eine schon vergebene deutsche Bezeichnung bleibt beim ersten Posten)."""
+    if not row: return row
+    labs = row.get("labels") or {}
+    used = {L["de"] for L in labs.values() if L.get("de")}
+    for L in labs.values():
+        if L.get("de"): continue
+        d = de["labels"].get(L.get("en"))
+        if d and d not in used: L["de"] = d; used.add(d)
+    return row
+
+
 def read_previous(out):
     prev = {}; meta = {}
     try: meta = json.load(open(os.path.join(out, "meta.json")))
@@ -562,12 +578,12 @@ def main(argv=None):
                 pick = {k: (v["accn"], v.get("report"), v.get("filed"), v.get("form")) for k, v in raw["filings"].items()}
             else:
                 if time.time() - t0 > a.budget_minutes * 60:
-                    return t, prev.get(t), (prev_skip.get(t) or {}).get("grund"), (prev.get(t) or prev_skip.get(t) or {}).get("basis"), "zeit"
+                    return t, relabel(prev.get(t), de), (prev_skip.get(t) or {}).get("grund"), (prev.get(t) or prev_skip.get(t) or {}).get("basis"), "zeit"
                 sub = json.loads(sec.get("https://data.sec.gov/submissions/CIK%s.json" % cik))
                 pick = pick_filings(sub)
-                if "K0" not in pick: return t, None, "kein Jahresbericht 10-K (z. B. ausländischer Emittent)", basis_of(pick), "neu"
+                if "K0" not in pick: return t, None, "kein Jahresbericht (10-K, 20-F, 40-F)", basis_of(pick), "neu"
                 b = basis_of(pick)
-                if t in prev and prev[t].get("basis") == b: return t, prev[t], None, b, "gleich"
+                if t in prev and prev[t].get("basis") == b: return t, relabel(prev[t], de), None, b, "gleich"
                 if t in prev_skip and prev_skip[t].get("basis") == b: return t, None, prev_skip[t]["grund"], b, "gleich"
                 raw = cached(t)
                 if not raw or basis_of({k: (v["accn"],) for k, v in raw["filings"].items()}) != b:
@@ -606,7 +622,7 @@ def main(argv=None):
     for s in skipped.values(): reasons[s["grund"]] += 1
     meta = {
         "schemaVersion": SCHEMA, "method": METHOD, "generatedAt": as_of,
-        "source": "SEC EDGAR XBRL (10-K, 10-Q): Rechenstruktur, Werte und Bezeichnungen der Berichte",
+        "source": "SEC EDGAR XBRL (10-K, 20-F, 40-F, 10-Q): Rechenstruktur, Werte und Bezeichnungen der Berichte",
         "shardBy": "core/identity.js#shardKey", "rows": "rows/<shardKey>.json",
         "counts": {"universe": n_symbols, "withCik": len(uni), "withFlow": len(rows), "skipped": len(skipped),
                    "unchanged": counts["gleich"], "rebuilt": counts["neu"], "errors": counts["fehler"], "deferred": counts["zeit"],
