@@ -247,7 +247,11 @@
       '<span class="dr-ms__scale dp-mk__scale" aria-hidden="true"></span><span class="dp-mk__ends"><span></span><span></span></span><span class="vu-visually-hidden">, Märkte ansehen</span></a>' +
       '<div class="dp-tile dp-idx" aria-label="Große US-Indizes heute">' + [['QQQ', 'Nasdaq'], ['SPY', 'S&P 500'], ['DIA', 'Dow Jones']].map(function (x) { return '<span class="dr-ms__i" data-s="' + x[0] + '"><span>' + esc(x[1]) + '</span>' + U().chg(null) + '</span>'; }).join('') + '</div>';
     var a = sec.querySelector('.dp-mk'), lvl = a.querySelector('.dr-ms__lvl');
-    K().load('/quant/data/market/intelligence/market-pulse.json').then(function (p) {
+    /* Ladezeit (10.12.2026): Die Sektion steht weit unter den Postern. Ihre Daten (Marktbarometer, multi-asset/snapshot.json ~34 KB,
+       Konfiguration) laufen erst, wenn die Seite zur Ruhe gekommen ist (Lazy.settled: geladen, Leerlauf, vu-home-drawn), wie der
+       Marktbarometer-Teaser in home-market.js. Vorher teilten sie die 1,6-Mbit/s-Leitung mit den Startbuendeln und verzoegerten die Poster. */
+    var later = function (fn) { return (D.Lazy && D.Lazy.settled ? D.Lazy.settled() : Promise.resolve()).then(fn); };
+    later(function () { return K().load('/quant/data/market/intelligence/market-pulse.json'); }).then(function (p) {
       var env = p && p.environment; if (!a.isConnected) return;
       if (!env || !isNum(env.level)) { lvl.querySelector('b').textContent = 'Keine Einordnung'; return; }
       var scale = env.scale || [], steps = scale.length || 5;
@@ -265,7 +269,7 @@
         var hist = a.querySelector('.dp-mk__hist'); hist.querySelector('b').textContent = Math.round(x.positiveShare); hist.hidden = false;
       }).catch(function () {});
     }).catch(function () { if (a.isConnected) lvl.querySelector('b').textContent = 'Nicht verfügbar'; });
-    Promise.all([K().load('/quant/data/market/multi-asset/snapshot.json'), K().load('/quant/config/multi-asset.json').catch(function () { return null; })]).then(function (r) {
+    later(function () { return Promise.all([K().load('/quant/data/market/multi-asset/snapshot.json'), K().load('/quant/config/multi-asset.json').catch(function () { return null; })]); }).then(function (r) {
       if (!sec.isConnected) return;
       var MA = global.VUMultiAssetContract;
       ['QQQ', 'SPY', 'DIA'].forEach(function (symbol) {

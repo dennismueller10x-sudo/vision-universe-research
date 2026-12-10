@@ -284,8 +284,10 @@ test('Startseite: meta.json und Kalender sofort, Skripte und Daten starten, soba
   window.__vuParsed(); await tick(); await tick();
   assert.deepEqual(appended.filter(n => n.tag === 'script').map(n => [n.src, n.async]), [['/a.js', false], ['/b.js', false]]);
   const urls = calls.map(c => c[0]);
-  for (const url of ['/discover/data/home/US_REAL.json', '/quant/data/market/intraday/index.json', '/discover/live/im-blick-US_REAL.json', '/quant/data/market/multi-asset/snapshot.json',
-    '/quant/config/multi-asset.json', '/quant/config/fx-license.json', '/quant/data/market/fx/ecb/index.json', '/quant/data/market/fx/ecb/EURUSD.json']) assert.ok(urls.includes(url), url);
+  for (const url of ['/discover/data/home/US_REAL.json', '/quant/data/market/intraday/index.json', '/discover/live/im-blick-US_REAL.json',
+    '/quant/config/fx-license.json', '/quant/data/market/fx/ecb/index.json', '/quant/data/market/fx/ecb/EURUSD.json']) assert.ok(urls.includes(url), url);
+  // Ladezeit (10.12.2026): die Marktsektion steht weit unter den Postern und laedt ihre Daten erst nach Lazy.settled(); kein Vorladen im Kopf.
+  for (const url of ['/quant/data/market/multi-asset/snapshot.json', '/quant/config/multi-asset.json']) assert.ok(!urls.includes(url), url + ' wird nicht vorgeladen');
   assert.equal(urls.filter(u => u === '/discover/data/home/US_REAL.json').length, 1);
   // Cache-Modi wie bei den spaeteren Aufrufen: loadJSON = no-cache, Verzeichnis und Wechselkurse = Standard
   const mode = Object.fromEntries(calls.map(c => [c[0], c[1]]));
