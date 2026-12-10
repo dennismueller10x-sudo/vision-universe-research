@@ -44,8 +44,8 @@ const CALC = [["IncomeStatement", "us-gaap_NetIncomeLoss", "us-gaap_Revenues", 1
   ["IncomeStatement", "us-gaap_NetIncomeLoss", "us-gaap_SellingGeneralAndAdministrativeExpense", -1], ["IncomeStatement", "us-gaap_NetIncomeLoss", "us-gaap_ResearchAndDevelopmentExpense", -1],
   ["IncomeStatement", "us-gaap_NetIncomeLoss", "us-gaap_IncomeTaxExpenseBenefit", -1]];
 const LABELS = { "us-gaap_Revenues": "Revenues", "us-gaap_CostOfRevenue": "Cost of revenue", "tst_CloudMember": "Cloud Services", "tst_AdsMember": "Advertising", "tst_StoreMember": "Online Stores" };
-function rawOf(ticker, withCalc) {
-  return { ticker, cik: "0000000001", name: "TEST CORP", sic: "7372", filings: {
+function rawOf(ticker, withCalc, cik = "0000000001") {
+  return { ticker, cik, name: "TEST CORP", sic: "7372", filings: {
     K0: { accn: "0000000001-25-000001", report: "2024-12-31", filed: "2025-02-01", form: "10-K", facts: facts(["2023", "2024"], FY), calc: withCalc ? CALC : [], labels: LABELS },
     K2: { accn: "0000000001-23-000001", report: "2022-12-31", filed: "2023-02-01", form: "10-K", facts: facts(["2022", "2023"], FY), calc: withCalc ? CALC : [] },
     Q: { accn: "0000000001-25-000009", report: "2025-06-30", filed: "2025-08-01", form: "10-Q", facts: facts(["cur", "prev"], H1), calc: [] }
@@ -122,4 +122,36 @@ test("GF-4 Einbindung: Aktienseite lädt den Baustein, Reel ohne Knopf „Quelle
   assert.equal(G.PATH, "/quant/data/product/geldfluss/rows/");
   assert.doesNotMatch(reel, /Quellen und Hinweise/);
   assert.doesNotMatch(read("aktie/geldfluss.js"), /\b(kaufen|verkaufen|Kaufempfehlung|Kursziel)\b/i);
+});
+
+test("GF-5 Abgleich mit der SEC: nur Aktien, deren Umsatz und Ergebnis stimmen, werden veröffentlicht", () => {
+  const dir = mkdtempSync(join(tmpdir(), "geldfluss-ref-"));
+  const cache = join(dir, "raw"), ref = join(dir, "ref"), o = join(dir, "out");
+  mkdirSync(cache); mkdirSync(ref);
+  writeFileSync(join(cache, "TSTA.json"), JSON.stringify(rawOf("TSTA", true, "0000000001")));
+  writeFileSync(join(cache, "TSTB.json"), JSON.stringify(rawOf("TSTB", true, "0000000002")));
+  writeFileSync(join(cache, "TSTC.json"), JSON.stringify(rawOf("TSTC", true, "0000000003")));
+  writeFileSync(join(dir, "uni.json"), JSON.stringify({ TSTA: "1", TSTB: "2", TSTC: "3" }));
+  // TSTA: SEC-Werte wie im Bericht; TSTB: Umsatz laut SEC 1,5 Mrd. statt 1 Mrd.; TSTC: keine SEC-Werte.
+  writeFileSync(join(ref, "Revenues_2024.json"), JSON.stringify({ data: [
+    { cik: 1, end: "2024-12-31", val: 1000 * M }, { cik: 2, end: "2024-12-31", val: 1500 * M }] }));
+  writeFileSync(join(ref, "NetIncomeLoss_2024.json"), JSON.stringify({ data: [
+    { cik: 1, end: "2024-12-31", val: 200 * M }, { cik: 2, end: "2024-12-31", val: 200 * M }] }));
+  execFileSync("python3", [join(ROOT, "products/aktie/producer/build-geldfluss.py"), "--out=" + o, "--raw-cache=" + cache, "--offline",
+    "--reference-dir=" + ref, "--universe-file=" + join(dir, "uni.json"), "--workers=1"], { stdio: "pipe" });
+  const meta = JSON.parse(readFileSync(join(o, "meta.json"), "utf8"));
+  assert.equal(meta.validation.mode, "Ordner");
+  assert.equal(meta.counts.withFlow, 1);
+  assert.ok(existsSync(join(o, "rows", Identity.shardKey("TSTA") + ".json")));
+  assert.match(meta.skipped.TSTB.grund, /Umsatz weicht ab/);
+  assert.equal(meta.validation.mismatches.TSTB.sec[0], 1500 * M);
+  assert.match(meta.skipped.TSTC.grund, /kein Jahr pruefbar/);
+  assert.equal(meta.validation.removed, 2);
+});
+
+test("GF-6 Abgleich: ein Datenlauf mit Netz prüft immer (SEC-Frames), ohne Netz nur mit Referenzordner", () => {
+  const src = read("products/aktie/producer/build-geldfluss.py");
+  assert.match(src, /if sec or a\.reference_dir:/);
+  assert.match(src, /api\/xbrl\/frames\/us-gaap/);
+  assert.match(src, /SEC-Frames unvollstaendig/);
 });
