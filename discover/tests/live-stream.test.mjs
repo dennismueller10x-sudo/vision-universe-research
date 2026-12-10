@@ -562,7 +562,7 @@ test("LS-27 der Kopf des Zeitraum-Charts (1J usw.) fuehrt bei offener Boerse und
 
 test("LS-21 die Detailseite beschriftet den Verlauf aus dem Strom ehrlich und holt die Startlinie aus der Tagesreihe", () => {
   const d = src("discover/ui/detail.js");
-  assert.match(d, /Verlauf ab " \+ snap\.fromStreamSince \+ " aus dem Live-Strom/);
+  assert.match(d, /Verlauf ab " \+ uhr\.zeit\(snap\.fromStreamSince\) \+ " aus dem Live-Strom/, "Uhrzeit in deutscher Zeit (Owner 10.12.2026)");
   assert.match(d, /snap\.fromStream && letzterTag < snap\.sessionDate/);
   assert.match(d, /Der Verlauf beginnt gleich/, "mit nur einem Punkt: Kopf live, Linie folgt");
   assert.match(d, /vortagSchlussAusTagesreihe\(state && state\.dailyPoints, heute\)/, "Tagesveraenderung gegen den Vortagesschluss der Tagesreihe");

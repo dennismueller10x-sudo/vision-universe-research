@@ -339,7 +339,11 @@
     var x = function (m) { return padX + ((m - openMin) / span) * (w - padX - padRight); };
     var y = function (v) { return h - padBottom - ((v - lo) / (hi - lo)) * (h - padTop - padBottom); };
 
-    var text = beschreibungIntraday(snap, opt.symbol, opt.label);
+    /* Owner 10.12.2026: Uhrzeiten der Anzeige in deutscher Zeit (VUCore.ChartStandard.berlinFromNy, je Datum, nie fest
+       +6 h). Lage der Punkte, Snapshot und __punkte bleiben New York; nur die Beschriftung wechselt. Der Abstand
+       New York - Berlin ist innerhalb einer Sitzung fest, die Stundenmarken bleiben also volle Stunden. */
+    var uhr = anzeigeUhr(snap);
+    var text = beschreibungIntraday(snap, opt.symbol, opt.label, uhr);
     var node = svg("svg", {
       class: "dx-micro dx-micro--intraday" + (up ? "" : " dx-micro--down") + (laeuft ? " dx-micro--running" : ""),
       viewBox: "0 0 " + w + " " + h, preserveAspectRatio: "none", role: "img",
@@ -397,12 +401,12 @@
         node.appendChild(svg("line", { class: "dx-micro-grid", x1: x(m).toFixed(1), x2: x(m).toFixed(1),
           y1: padTop, y2: (h - padBottom).toFixed(1) }));
         node.appendChild(svg("text", { class: "dx-micro-axis", x: x(m).toFixed(1), y: h - 4,
-          "text-anchor": "middle", text: pad2(Math.floor(m / 60)) + ":00" }));
+          "text-anchor": "middle", text: uhr.zeit(pad2(Math.floor(m / 60)) + ":00") }));
       });
       node.appendChild(svg("text", { class: "dx-micro-axis", x: padX, y: h - 4, "text-anchor": "start",
-        text: snap.sessionOpenLocal || "09:30" }));
+        text: uhr.zeit(snap.sessionOpenLocal || "09:30") }));
       node.appendChild(svg("text", { class: "dx-micro-axis", x: (w - padRight).toFixed(1), y: h - 4,
-        "text-anchor": "end", text: snap.sessionCloseLocal || "16:00" }));
+        "text-anchor": "end", text: uhr.zeit(snap.sessionCloseLocal || "16:00") }));
       node.appendChild(svg("text", { class: "dx-micro-axis dx-micro-price", x: (w - padRight + 6).toFixed(1),
         y: (y(last) + 3.5).toFixed(1), "text-anchor": "start", text: preis(last) }));
       if (isNum(snap.previousClose) && Math.abs(y(base) - y(last)) > 12) {
@@ -420,11 +424,21 @@
     return parseInt(p[0], 10) * 60 + parseInt(p[1], 10);
   }
 
-  function beschreibungIntraday(snap, symbol, label) {
-    var erster = snap.points[0][0], letzter = snap.points[snap.points.length - 1][0];
+  /** Anzeige-Uhr einer Sitzung: {zeit(hm NY) -> hm Berlin, zone "deutscher Zeit (MEZ)"}; ohne Chartstandard New York. */
+  function anzeigeUhr(snap) {
+    var CS = global.VUCore && global.VUCore.ChartStandard, day = String(snap && snap.sessionDate || "").slice(0, 10);
+    var probe = CS && CS.berlinFromNy && day ? CS.berlinFromNy(day, (snap && snap.sessionCloseLocal) || "16:00") : null;
+    if (!probe) return { zeit: function (hm) { return hm; }, zone: "New Yorker Zeit", berlin: false };
+    return { zeit: function (hm) { var b = CS.berlinFromNy(day, String(hm).slice(0, 5)); return b ? b.time : hm; },
+             zone: "deutscher Zeit (" + probe.zone + ")", berlin: true };
+  }
+
+  function beschreibungIntraday(snap, symbol, label, uhr) {
+    uhr = uhr || anzeigeUhr(snap);
+    var erster = uhr.zeit(snap.points[0][0]), letzter = uhr.zeit(snap.points[snap.points.length - 1][0]);
     return (symbol ? symbol + ": " : "") + "Tagesverlauf " + datum(snap.sessionDate) + ", " +
            (snap.interval === "5min" ? "5-Minuten-Kurse" : "Intraday-Kurse") + " von " + erster + " bis " + letzter +
-           " New Yorker Zeit" + (isNum(snap.previousClose) ? ", Startlinie Vortagesschluss" : ", Startlinie erster Kurs") +
+           " " + uhr.zone + (isNum(snap.previousClose) ? ", Startlinie Vortagesschluss" : ", Startlinie erster Kurs") +
            (label ? " — " + label : "") + " — 5-Minuten-Kurse" +
            ", Stand " + (snap.asOfLocal || snap.asOf || "unbekannt");
   }
@@ -538,7 +552,7 @@
   global.VUDiscover = global.VUDiscover || {};
   global.VUDiscover.MicroChart = { renderRange: renderRange,
     MODULE_VERSION: MODULE_VERSION, hasSeries: hasSeries, pointsFor: pointsFor,
-    render: render, renderIntraday: renderIntraday, ladder: ladder, ladderInto: ladderInto,
+    render: render, renderIntraday: renderIntraday, anzeigeUhr: anzeigeUhr, ladder: ladder, ladderInto: ladderInto,
     prozent: prozent, RANGE_BARS: RANGE_BARS
   };
 })(window);
