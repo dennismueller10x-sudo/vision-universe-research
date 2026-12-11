@@ -196,7 +196,14 @@
    */
   function boot(options) {
     options = options || {};
-    if (state.booted) return Promise.resolve(state.layer);
+    if (state.booted) {
+      /* Wer ohne recent bootet (Charts ueber Jahre, core/chart-standard.js#ensureDisplay), nachdem eine Seite mit der kurzen
+         Startreihe gebootet hat (Discover, boot({recent:true}), Ladezeit 11.12.2026), wartet auf die ganzen Reihen. */
+      if (!options.recent && state.ready) return state.ready.then(function () {
+        return Promise.all(Object.keys(state.partial).map(function (c) { return completeHistory(c).catch(function () { return null; }); }));
+      }).then(function () { return state.layer; }, function () { return state.layer; });
+      return Promise.resolve(state.layer);
+    }
 
     if (!VUFx.Rates || !VUFx.Contract || !VUFx.Providers) {
       log("Currency Core nicht vollstaendig geladen - die Seite bleibt in der Originalwaehrung");
@@ -246,7 +253,7 @@
       });
       return Promise.all((options.eager || EAGER).map(function (c) { return ensureCurrency(c, { recent: !!options.recent }); }));
     });
-    return vorgeladen.then(function (ok) {
+    var fertig = vorgeladen.then(function (ok) {
       emit("vu-fx-ready", {
         layer: state.layer,
         displayCurrency: state.layer.preference.get(),
@@ -255,6 +262,8 @@
       if (Object.keys(state.partial).length) afterLoad(function () { Object.keys(state.partial).forEach(completeHistory); });
       return state.layer;
     });
+    if (options.recent) state.ready = fertig;
+    return fertig;
   }
 
   /** Die Quellennennungen der tatsaechlich geladenen Reihen. */

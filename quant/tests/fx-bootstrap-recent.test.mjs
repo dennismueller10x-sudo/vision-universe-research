@@ -1,5 +1,5 @@
 /* Kurze Startreihe (Ladezeit 11.12.2026): boot({recent:true}) laedt zuerst <pair>.recent.json, die ganze Reihe nach dem load-Ereignis
-   im Leerlauf; danach vu-fx-ready mit history. Wer die ganze braucht (ensureCurrency ohne recent), wartet auf sie.
+   im Leerlauf; danach vu-fx-ready mit history. Wer die ganze braucht (ensureCurrency oder ein zweites boot() ohne recent, z. B. Charts), wartet auf sie.
    Ohne recent oder ohne kurze Reihe im Verzeichnis: unveraendert die ganze Reihe. Erzeuger: scripts/market/lib/fx-recent.mjs. */
 import test from "node:test";
 import assert from "node:assert/strict";
@@ -74,4 +74,18 @@ test("FXR-4 · ohne recent oder ohne kurze Reihe (Verzeichnis alt, Datei fehlt):
     assert.ok(ctx.calls.includes(BASE + "EURUSD.json"), "ganze Reihe");
     assert.equal(ctx.events.filter((e) => e.type === "vu-fx-ready").length, 1);
   }
+});
+
+test("FXR-5 · zweites boot() ohne recent (Charts, core/chart-standard.js#ensureDisplay) nach boot({recent:true}): wartet auf die ganze Reihe; mit recent sofort", async () => {
+  const ctx = context({ [BASE + "index.json"]: index(true), [BASE + "EURUSD.recent.json"]: kurz, [BASE + "EURUSD.json"]: voll });
+  const erst = ctx.VUFx.Bootstrap.boot({ license, storage: ctx.localStorage, recent: true });
+  const chart = ctx.VUFx.Bootstrap.boot({ license, storage: ctx.localStorage });
+  const layer = await chart;
+  assert.equal(layer, await erst);
+  assert.ok(ctx.calls.includes(BASE + "EURUSD.json"), "Chart-Boot laedt die ganze");
+  const alt = voll.points.find((p) => p[0] < kurz.window.from)[0];
+  assert.equal(layer.series([[alt, 100], [voll.last, 100]], "USD").points.length, 2, "Chart sieht die ganze Historie");
+  const ctx2 = context({ [BASE + "index.json"]: index(true), [BASE + "EURUSD.json"]: voll });
+  const l2 = await ctx2.VUFx.Bootstrap.boot({ license, storage: ctx2.localStorage });
+  assert.equal(await ctx2.VUFx.Bootstrap.boot({ license, storage: ctx2.localStorage }), l2, "ohne recent-Boot: wie bisher");
 });

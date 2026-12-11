@@ -398,9 +398,7 @@
       var B = g.VUFx && g.VUFx.Bootstrap, pack = g.VUFx && g.VUFx.PACK;
       var opts = pack ? { license: pack.license || undefined, preload: pack.series || [] } : {};
       opts.defaultCurrency = DEFAULT_DISPLAY;
-      /* Charts reichen ueber Jahre zurueck: hat eine Seite die Schicht mit der kurzen Startreihe gebootet (Discover,
-         boot({recent:true}), Ladezeit 11.12.2026), wartet der Chart hier auf die ganze USD-Reihe. */
-      return B ? B.boot(opts).then(function (l) { return B.ensureCurrency ? B.ensureCurrency("USD").then(function () { return l; }) : l; }).catch(function () { return null; }) : null;
+      return B ? B.boot(opts).catch(function () { return null; }) : null;
     }).then(function () { return layerOf(null); });
     return displayReady;
   }
