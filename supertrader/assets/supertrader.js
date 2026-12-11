@@ -1036,21 +1036,19 @@
     list.forEach(function (x) { if (!n && x.s.name && x.s.name !== sym) n = x.s.name; });
     return n;
   }
-  /* Kurs fuer den Kopf: EIN Kurs mit Art und Zeitbezug. Intraday (IEX, verzoegert) nur, wenn er
-     juenger ist als der letzte Tagesschluss; sonst der Schlusskurs. Keine Zahl ohne Datengrundlage. */
+  /* Kurs fuer den Kopf: EIN Kurs mit Art und Zeitbezug. Solange der amtliche Schluss der juengsten Sitzung fehlt, der
+     letzte Kurs der Hauptsitzung, „vorläufig · Stand HH:MM Uhr MEZ“ gegen den Vortagesschluss (Owner-Lesart 11.12.2026,
+     eine Regel fuer alle Koepfe: core/session-quote.js; nie Vor-/Nachboerse). Sonst der Schlusskurs. Keine Zahl ohne Datengrundlage. */
   function headPrice(bars, snap, CS) {
     var n = bars ? bars.close.length : 0, last = n ? { d: bars.date[n - 1], c: bars.close[n - 1], p: n > 1 ? bars.close[n - 2] : null, pd: n > 1 ? bars.date[n - 2] : null } : null;
-    var pts = (snap && snap.points) || [];
-    // Anzeige in der gewaehlten Waehrung (Chartstandard). Veraenderung aus den angezeigten Werten wie in Discover:
-    // im Tagesverlauf ein Kurs fuer die Sitzung (Prozent wie an der Boerse), zum Vortag je Tag sein EZB-Kurs.
-    if (pts.length && (!last || snap.sessionDate > last.d)) {
-      var lp = pts[pts.length - 1], prev = isFinite(snap.previousClose) ? snap.previousClose : null;
-      var ds = CS ? CS.displaySnapshot(snap, 'USD') : { snap: snap, currency: 'USD' }, dp = ds.snap.points[ds.snap.points.length - 1];
-      // Uhrzeit in deutscher Zeit (Owner 10.12.2026; Chartstandard je Datum), ohne Chartstandard New York (ET).
-      var bz = CS && CS.berlinFromNy ? CS.berlinFromNy(snap.sessionDate, lp[0]) : null;
-      return { value: dp[1], currency: ds.currency, changePct: prev ? (lp[1] / prev - 1) * 100 : null, changeLabel: 'heute', kind: snap.regularComplete ? 'intraday' : 'delayed', at: dateShort(snap.sessionDate) + ', ' + (bz ? bz.text : lp[0] + ' Uhr ET') };
-    }
     if (!last) return null;
+    var SQ = window.VUCore && VUCore.SessionQuote, q = SQ ? SQ.provisional({ value: last.c, date: last.d }, snap) : null;
+    if (q) {
+      // Anzeige in der gewaehlten Waehrung (Chartstandard): derselbe Punkt des Tagesverlaufs, mit dem Kurs seines Tages umgerechnet.
+      var ds = CS ? CS.displaySnapshot(snap, 'USD') : { snap: snap, currency: 'USD' }, dv = q.value;
+      (ds.snap.points || []).forEach(function (p) { if (p && String(p[0]).slice(0, 5) === q.nyTime && isFinite(p[1])) dv = p[1]; });
+      return { value: dv, currency: ds.currency, changePct: q.changePct, changeLabel: 'zum Vortag', kind: q.label, at: '' };
+    }
     var two = last.p ? [[last.pd, last.p], [last.d, last.c]] : [[last.d, last.c], [last.d, last.c]];
     var dc = CS ? CS.displaySeries(two, 'USD') : { points: two, currency: 'USD' }, dv = dc.points[dc.points.length - 1][1], dp0 = dc.points[0][1];
     return { value: dv, currency: dc.currency, changePct: last.p && dc.points.length === 2 && dp0 > 0 ? (dv / dp0 - 1) * 100 : null, changeLabel: 'zum Vortag', kind: 'close', at: dateShort(last.d) };
@@ -1217,7 +1215,7 @@
     var prices = kit.catch(function () {}).then(function () {
       return chartStandard().then(function (CS) {
         var wp = chartRef && chartRef.weeklyPath || (window.VUCore && VUCore.Identity ? '/quant/data/market/discover-series-long/' + VUCore.Identity.securityIdForTicker(sym) + '.json' : null);
-        return Promise.all([window.STChart ? STChart.loadBars(shard(), sym).catch(function () { return null; }) : null, intradaySnap(sym),
+        return Promise.all([window.STChart ? STChart.loadBars(shard(), sym).catch(function () { return null; }) : null, loadScript('/core/session-quote.js').catch(function () { return null; }).then(function () { return intradaySnap(sym); }),
           wp && window.STChart ? STChart.loadWeekly(wp).catch(function () { return null; }) : null, CS]);
       });
     });

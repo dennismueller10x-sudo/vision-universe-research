@@ -129,7 +129,7 @@ export function goldenChartView(payload){
    Nachlade-Skript (Chartbild, Evidenz, Backtesting) und kein Gast (Elliott) braucht - quant/tests/release-packs.test.mjs.
    Nicht hier: assets/stock-navigator.js und quant/engines/technical/ti/explain.js (Chartbild), company-intelligence/**
    (die Auslieferung von Company Intelligence schreibt in das Buendel), Engines, die die Produkt-API beim Laden bindet. */
-export const QUANT_HEAD=Object.freeze(['core/identity.js','core/stock-context.js','assets/stock-navigator.js','quant/app/stock-boot.js']);
+export const QUANT_HEAD=Object.freeze(['core/identity.js','core/stock-context.js','assets/stock-navigator.js','core/session-quote.js','quant/app/stock-boot.js']);
 export const QUANT_PACKS=Object.freeze({
  stock:Object.freeze(['quant/engines/series-sampling.js','quant/api/live-relay-client.js','quant/engines/journey-shape.js',
   'discover/ui/live-hub.js','discover/ui/microchart.js','assets/vu-chart.js','quant/app/chart.js','quant/app/page-stock.js']),

@@ -905,4 +905,17 @@
 
   global.VUDiscover = global.VUDiscover || {};
   global.VUDiscover.LiveHub = api;
+  /* Vorläufiger Tageskurs im Kopf (core/session-quote.js): der Kopf liest den Snapshot dieses Hubs mit, statt ihn ein
+     zweites Mal zu laden (Quant-Aktienseite, Anfrage-Budget). Ein Abruf: abonnieren, erste Antwort nehmen, kündigen. */
+  var SQ = global.VUCore && global.VUCore.SessionQuote;
+  if (SQ && SQ.registerSource) SQ.registerSource(function (symbol) {
+    if (!st.enabled) return Promise.resolve(null);
+    return new Promise(function (done) {
+      var off = null, fertig = false;
+      off = subscribe(symbol, function (p) {
+        if (fertig) return; fertig = true; done(p && p.snapshot || null);
+        global.setTimeout(function () { if (off) off(); }, 0);
+      });
+    });
+  });
 })(window);

@@ -338,10 +338,20 @@ var series = detail.series || {}; if (detail.region === "EUROPE" && series.sourc
     return (Date.parse(heute) - Date.parse(tag)) / 86400000 <= 4 ? vor : null;
   }
 
+  /* Ohne laufenden Strom (Owner-Lesart 11.12.2026, core/session-quote.js): solange der amtliche Schluss der juengsten
+     Sitzung fehlt, der letzte Kurs der Hauptsitzung aus dem Snapshot, „vorläufig · Stand HH:MM Uhr MEZ“, gegen den
+     veroeffentlichten Vortagesschluss. Nie Vor-/Nachboerse; nur Anzeige. */
+  function vorlaeufig(detail, snap) {
+    var SQ = global.VUCore && global.VUCore.SessionQuote, preis = C().valueOf(detail.price);
+    if (!SQ || !snap || detail.region === "EUROPE" || !isNum(preis) || typeof detail.asOf !== "string") return { hat: false };
+    var q = SQ.provisional({ value: preis, date: detail.asOf.slice(0, 10) }, snap);
+    return q ? { hat: true, preis: q.value, change: q.changePct, label: " zum Vortag · " + q.label } : { hat: false };
+  }
+
   function heroKurs(detail, state) {
     var live = state && state.intraday && state.intraday.live;
     var snap = vortagAusReihe(state && state.intraday && state.intraday.snapshot, state && state.dailyPoints);
-    if (!live || !live.fresh || !isNum(live.price)) return { hat: false };
+    if (!live || !live.fresh || !isNum(live.price)) return vorlaeufig(detail, state && state.intraday && state.intraday.snapshot);
     var basis = snap && isNum(snap.previousClose) ? snap.previousClose : null;
     /* Kein Snapshot der laufenden Sitzung (13.11.2026): dessen Vortagesschluss waere der falsche Bezug - es gilt der letzte
        veroeffentlichte Tagesschluss vor heute aus der Tagesreihe. */
@@ -406,7 +416,7 @@ var series = detail.series || {}; if (detail.region === "EUROPE" && series.sourc
     var span = knoten.querySelector("span.num, span");
     if (b) b.textContent = C().money(k.preis);
     if (span && isNum(k.change)) {
-      span.textContent = C().pctPoints(k.change) + " heute";
+      span.textContent = C().pctPoints(k.change) + (k.label || " heute");
       span.className = C().toneClass(k.change);
     }
   }
@@ -450,7 +460,7 @@ var series = detail.series || {}; if (detail.region === "EUROPE" && series.sourc
           el("span", { class: C().toneClass(change),
                        /* Schluss gegen Vortagesschluss - am Wochenende ist das nicht "heute".
                           Mit laufendem Kurs ist es das sehr wohl, und dann steht es auch da. */
-                       text: isNum(change) ? C().pctPoints(change) + (heute ? " heute" : " zum Vortag") : "" })
+                       text: isNum(change) ? C().pctPoints(change) + (mitLive.label || (heute ? " heute" : " zum Vortag")) : "" })
         ]))
       : (text.zahl
           ? el("div", { class: "dx-price" }, [

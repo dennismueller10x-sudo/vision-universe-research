@@ -108,7 +108,7 @@
     var p = raw && raw.price, at = raw && raw.asOf;
     if (!p || !isNum(p.value) || p.value <= 0 || p.reason || typeof at !== 'string' || !/^\d{4}-\d{2}-\d{2}/.test(at)) return null;
     var c = raw.changePercent, ch = c && isNum(c.value) && !c.reason ? c.value : null;
-    return { value: p.value, currency: 'USD', changePct: ch, changeLabel: ch == null ? null : 'zum Vortag', kind: 'close', at: M.dateDe(at.slice(0, 10)) };
+    return { value: p.value, currency: 'USD', changePct: ch, changeLabel: ch == null ? null : 'zum Vortag', kind: 'close', at: M.dateDe(at.slice(0, 10)), date: at.slice(0, 10) };
   }
 
   /* Lange Wochenreihe (Kurs + Split-Beleg) und daraus die gepruefte Bewertung nach jedem Jahresbericht (catalog.js#historicalValuation). */
@@ -1073,7 +1073,13 @@
     var host = el('div', { class: 'fu-shead' });
     var SN = global.VUStockNavigator, SCX = global.VUCore && global.VUCore.StockContext, ctx = null;
     try { ctx = SN && SCX ? SCX.fromUs(t, { name: co && co.name }) : null; } catch (e) { ctx = null; }
-    if (ctx) { SN.head(host, { ctx: ctx, current: 'fundamental', name: (co && co.name) || t, exchange: co && co.exchange, price: co && co.quote, back: { href: '#/', label: 'Fundamental' }, others: others || undefined }); return host; }
+    if (ctx) {
+      var hd = SN.head(host, { ctx: ctx, current: 'fundamental', name: (co && co.name) || t, exchange: co && co.exchange, price: co && co.quote, back: { href: '#/', label: 'Fundamental' }, others: others || undefined });
+      /* Vorläufiger Sitzungskurs, solange der amtliche Schluss der Sitzung fehlt (Owner-Lesart 11.12.2026, core/session-quote.js). */
+      var SQ = global.VUCore && global.VUCore.SessionQuote;
+      if (SQ && co && co.quote) SQ.attach(hd, t, co.quote);
+      return host;
+    }
     host.append(el('header', { class: 'fu-head' }, [backLink('#/', 'Fundamental'), el('h1', { class: 'fu-h1', text: (co && co.name) || t })]));
     return host;
   }

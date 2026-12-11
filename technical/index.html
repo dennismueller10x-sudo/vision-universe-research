@@ -35,6 +35,7 @@
 <script>(function(){var m=/^#\/?chart\/([^\/?]+)/.exec(location.hash),t=m?decodeURIComponent(m[1]).toUpperCase():"";if(!/^[A-Z0-9.-]{1,12}$/.test(t)||!window.VUCore||!VUCore.Identity)return;var l=document.createElement("link");l.rel="preload";l.as="fetch";l.crossOrigin="anonymous";l.href="/quant/data/market/discover-series/"+VUCore.Identity.securityIdForTicker(t)+".json";document.head.appendChild(l);})();</script>
 <script src="/core/stock-context.js"></script>
 <script src="/assets/stock-navigator.js"></script>
+<script src="/core/session-quote.js"></script>
 <script src="/assets/vu-ui.js"></script>
 <script src="/assets/vu-chart.js"></script>
 <script src="/core/query-engine.js"></script>
