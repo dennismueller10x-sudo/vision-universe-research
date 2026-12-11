@@ -3,16 +3,20 @@
  "welt": "kennzahlen",
  "titel": "Free Cashflow einfach erklärt",
  "kurztitel": "Free Cashflow",
- "seitentitel": "Free Cashflow einfach erklärt: Berechnung und Beispiele · Vision Universe Ratgeber",
- "h1": "Free Cashflow: <mark>das Geld, das wirklich übrig bleibt</mark>",
+ "seitentitel": "Free Cashflow berechnen: Formel, Beispiele, Rendite",
+ "h1": "Free Cashflow berechnen: <mark>das Geld, das wirklich übrig bleibt</mark>",
  "untertitel": "Warum Gewinn nicht gleich Geld ist, wie man den Free Cashflow berechnet und was er über Microsoft, Apple und Amazon verrät. Zum Ausprobieren.",
  "teaser": "Gewinn ist nicht gleich Geld: wie viel bei Apple, Microsoft und Amazon wirklich übrig bleibt.",
- "beschreibung": "Free Cashflow einfach erklärt: operativer Cashflow minus Investitionen, warum er wichtiger als der Gewinn sein kann und echte Beispiele von Apple, Microsoft und Amazon.",
+ "beschreibung": "Free Cashflow berechnen: operativer Cashflow minus Investitionen. Formel, Cashflow-Marge und echte Beispiele von Apple, Microsoft und Amazon erklärt.",
  "suchbegriffe": [
   "Free Cashflow",
   "Free Cashflow berechnen",
   "freier Cashflow",
-  "Cashflow einfach erklärt"
+  "Cashflow einfach erklärt",
+  "Cashflow berechnen",
+  "operativer Cashflow",
+  "Cashflow-Marge",
+  "Free-Cashflow-Rendite"
  ],
  "kurz": "Der <strong>Free Cashflow</strong> ist das Geld, das einer Firma nach allen laufenden Ausgaben und Investitionen tatsächlich übrig bleibt. Er berechnet sich als <strong>operativer Cashflow minus Investitionen</strong>. In den letzten vier Quartalen kam Apple auf {{AAPL.cashflowUSD}} Cashflow aus dem Geschäft und investierte {{AAPL.investitionenUSD|mrd0}}: Free Cashflow <strong>{{AAPL.freeCashflowUSD}}</strong>. Amazon investierte mit {{AMZN.investitionenUSD}} mehr, als das Geschäft einbrachte: Free Cashflow <strong>minus {{AMZN.freeCashflowUSD|mrd0}}</strong>. Aus dem Free Cashflow zahlen Firmen Dividenden, Aktienrückkäufe und Schulden.",
  "abschnitte": [
@@ -29,6 +33,38 @@
       "NVDA",
       "AMZN",
       "KO"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cashflow-berechnen",
+   "h2": "Cashflow berechnen: Schritt für Schritt",
+   "html": "<p>Den operativen Cashflow, also das Geld aus dem laufenden Geschäft, berechnen Firmen meist <strong>indirekt</strong>: Sie starten beim Gewinn und rechnen alles heraus, bei dem kein Geld geflossen ist. Selbst rechnen musst du das nicht. Die fertigen Zahlen stehen in der Kapitalflussrechnung des Geschäftsberichts.</p>",
+   "grafiken": [
+    {
+     "typ": "schrittkarten",
+     "items": [
+      {
+       "titel": "Gewinn",
+       "text": "Der Jahresüberschuss aus der Gewinn- und Verlustrechnung."
+      },
+      {
+       "titel": "+ Abschreibungen",
+       "text": "Sie mindern den Gewinn, aber es fließt dabei kein Geld."
+      },
+      {
+       "titel": "± Veränderung im Umlaufvermögen",
+       "text": "Mehr Vorräte oder offene Kundenrechnungen binden Geld, mehr offene Lieferantenrechnungen setzen Geld frei."
+      },
+      {
+       "titel": "= operativer Cashflow",
+       "text": "Das Geld, das das Geschäft eingebracht hat."
+      },
+      {
+       "titel": "− Investitionen = Free Cashflow",
+       "text": "Abzüglich der Ausgaben für Gebäude, Maschinen und Rechenzentren (Capex)."
+      }
      ]
     }
    ]
@@ -93,7 +129,12 @@
   {
    "id": "rendite",
    "h2": "Free-Cashflow-Rendite",
-   "html": "<p>Teilt man den Free Cashflow durch den Börsenwert, erhält man die <strong>Free-Cashflow-Rendite</strong>. Bei Apple: {{AAPL.freeCashflowUSD}} ÷ {{AAPL.marktwertUSD}} Börsenwert = {{=AAPL.freeCashflowUSD/AAPL.marktwertUSD|pct}}. Sie ähnelt der Gewinnrendite, rechnet aber mit echtem Geld statt mit Buchgewinn.</p>"
+   "html": "<p>Teilt man den Free Cashflow durch den Börsenwert, erhält man die <strong>Free-Cashflow-Rendite</strong>. Bei Apple: {{AAPL.freeCashflowUSD}} ÷ {{AAPL.marktwertUSD}} Börsenwert = {{=AAPL.freeCashflowUSD/AAPL.marktwertUSD|pct}}. Sie ähnelt der Gewinnrendite, rechnet aber mit echtem Geld statt mit Buchgewinn. Aus diesem Geld zahlen Firmen ihre <a href=\"../dividende/\">Dividende</a> und bauen <a href=\"../verschuldung/\">Schulden</a> ab.</p>"
+  },
+  {
+   "id": "cashflow-marge",
+   "h2": "Cashflow-Marge: Free Cashflow im Verhältnis zum Umsatz",
+   "html": "<p>Wie die <a href=\"../marge/\">Gewinnmarge</a> lässt sich auch der Cashflow ins Verhältnis zum Umsatz setzen. Die <strong>Free-Cashflow-Marge</strong> zeigt, wie viel von 100 $ Umsatz als freies Geld übrig bleibt.</p><div class=\"rg-formel\"><span>Free Cashflow</span><em>÷</em><span>Umsatz</span><em>=</em><span class=\"l\">Free-Cashflow-Marge</span></div><p>Apple kam in den letzten vier Quartalen auf {{=AAPL.freeCashflowUSD/AAPL.umsatzUSD|pct}}, Microsoft auf {{=MSFT.freeCashflowUSD/MSFT.umsatzUSD|pct}}. Microsoft investiert gerade besonders viel in Rechenzentren, das drückt den Free Cashflow im Verhältnis zum Umsatz. Rechnet man mit dem operativen Cashflow statt mit dem Free Cashflow, heißt die Kennzahl <strong>Cashflow-Marge</strong>.</p>"
   }
  ],
  "app": {
@@ -108,12 +149,20 @@
    "a": "Operativer Cashflow minus Investitionen in Sachanlagen (Capex). Beide Zahlen stehen in der Kapitalflussrechnung des Geschäftsberichts."
   },
   {
+   "f": "Wie berechnet man den operativen Cashflow?",
+   "a": "Meist indirekt: Gewinn plus Abschreibungen und andere Buchungen ohne Geldfluss, plus oder minus die Veränderung bei Vorräten, Forderungen und Verbindlichkeiten. Das Ergebnis steht fertig in der Kapitalflussrechnung des Geschäftsberichts."
+  },
+  {
    "f": "Ist ein negativer Free Cashflow schlecht?",
    "a": "Nicht immer. Wachsende Firmen investieren oft mehr, als sie einnehmen. Dauerhaft negativ heißt aber, dass Geld von außen kommen muss, etwa über Schulden oder neue Aktien."
   },
   {
    "f": "Was ist der Unterschied zwischen Gewinn und Cashflow?",
    "a": "Der Gewinn ist eine buchhalterische Größe mit Abschreibungen und Rückstellungen. Der Cashflow misst, wie viel Geld tatsächlich geflossen ist."
+  },
+  {
+   "f": "Was ist die Cashflow-Marge?",
+   "a": "Der Cashflow geteilt durch den Umsatz. Mit dem operativen Cashflow heißt sie Cashflow-Marge, mit dem Free Cashflow Free-Cashflow-Marge. Sie zeigt, wie viel von jedem Umsatz-Dollar als Geld übrig bleibt."
   }
  ],
  "quellen": [

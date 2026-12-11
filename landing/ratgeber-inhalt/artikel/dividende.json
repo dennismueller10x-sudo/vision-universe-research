@@ -3,28 +3,32 @@
  "welt": "aktien-verstehen",
  "titel": "Dividende einfach erklärt",
  "kurztitel": "Dividende",
- "seitentitel": "Dividende einfach erklärt: Rendite, Termine, Steuern · Vision Universe Ratgeber",
+ "seitentitel": "Dividende einfach erklärt: Rendite, Ex-Tag, Steuern",
  "h1": "Dividende einfach erklärt: <mark>Gewinn zum Ausschütten</mark>",
  "untertitel": "Was eine Dividende ist, wie man die Dividendenrendite berechnet und was du beim Termin und bei der Steuer wissen musst. Mit echten Beispielen.",
  "teaser": "Wie viel Coca-Cola, PepsiCo oder Microsoft ausschütten und was 10.000 $ im Jahr bringen.",
- "beschreibung": "Dividende einfach erklärt: Dividendenrendite berechnen, Ex-Tag, Ausschüttungsquote und Steuern, mit echten Beispielen von Coca-Cola, PepsiCo, Microsoft und Nvidia.",
+ "beschreibung": "Dividende einfach erklärt: wie Aktien Gewinn ausschütten, Dividendenrendite berechnen, Ex-Tag, Ausschüttungsquote und Steuern, mit echten Beispielen.",
  "suchbegriffe": [
   "Dividende",
   "Dividendenrendite",
   "was ist eine Dividende",
-  "Dividende Steuer"
+  "Dividende Steuer",
+  "Aktiendividende",
+  "Dividendenrendite berechnen",
+  "Ex-Tag Dividende",
+  "Ausschüttungsquote"
  ],
  "kurz": "Eine <strong>Dividende</strong> ist der Teil des Gewinns, den eine Firma an ihre Aktionäre auszahlt. Die <strong>Dividendenrendite</strong> setzt die Dividende eines Jahres ins Verhältnis zum Kurs. Am {{stand}} lag sie bei PepsiCo bei <strong>{{PEP.dividendenRendite}}</strong>, bei Coca-Cola bei {{KO.dividendenRendite}}, bei Microsoft bei {{MSFT.dividendenRendite}} und bei Nvidia fast bei null. Wer die Aktie vor dem <strong>Ex-Tag</strong> besitzt, bekommt die Dividende. In Deutschland sind Dividenden über dem Sparer-Pauschbetrag von 1.000 € im Jahr steuerpflichtig.",
  "abschnitte": [
   {
    "id": "was-ist",
    "h2": "Was ist eine Dividende?",
-   "html": "<p>Macht eine Firma Gewinn, kann sie ihn behalten, um zu wachsen, oder einen Teil an die Eigentümer auszahlen. Diese Auszahlung ist die Dividende. US-Firmen zahlen meist vierteljährlich, deutsche Firmen meist einmal im Jahr nach der Hauptversammlung.</p>"
+   "html": "<p>Eine Dividende ist eine Gewinnausschüttung an die Aktionäre, gezahlt als fester Betrag je Aktie. Wer 10 Aktien hält und 1 $ Dividende je Aktie erhält, bekommt 10 $ vor Steuern.</p><p>Macht eine Firma Gewinn, kann sie ihn behalten, um zu wachsen, oder einen Teil an die Eigentümer auszahlen. Diese Auszahlung ist die Dividende. US-Firmen zahlen meist vierteljährlich, deutsche Firmen meist einmal im Jahr nach der Hauptversammlung.</p><p>Auch ETFs reichen die Dividenden ihrer Firmen weiter: Ein ausschüttender ETF zahlt sie aus, ein <a href=\"../thesaurierend/\">thesaurierender ETF</a> legt sie direkt wieder an.</p>"
   },
   {
    "id": "rendite",
    "h2": "Dividendenrendite: echte Beispiele",
-   "html": "<div class=\"rg-formel\"><span>Dividende im Jahr</span><em>÷</em><span>Aktienkurs</span><em>=</em><span class=\"l\">Dividendenrendite</span></div><p>So viel haben die Firmen in den zwölf Monaten bis November 2026 ausgezahlt, gemessen am Kurs:</p>",
+   "html": "<div class=\"rg-formel\"><span>Dividende im Jahr</span><em>÷</em><span>Aktienkurs</span><em>=</em><span class=\"l\">Dividendenrendite</span></div><p>So viel haben die Firmen in den zwölf Monaten bis zum {{stand}} ausgezahlt, gemessen am Kurs:</p>",
    "grafiken": [
     {
      "typ": "dividende",
@@ -43,7 +47,7 @@
   {
    "id": "quote",
    "h2": "Ausschüttungsquote: wie viel vom Gewinn ausgezahlt wird",
-   "html": "<p>Die Ausschüttungsquote teilt die Dividende durch den Gewinn. Zahlt eine Firma 2 $ Dividende je Aktie bei 4 $ Gewinn je Aktie, liegt sie bei 50 %. Liegt die Quote über 100 %, zahlt die Firma mehr aus, als sie verdient. Das geht nur eine Weile gut.</p>",
+   "html": "<p>Die Ausschüttungsquote teilt die Dividende durch den Gewinn. Zahlt eine Firma 2 $ Dividende je Aktie bei 4 $ Gewinn je Aktie, liegt sie bei 50 %. Liegt die Quote über 100 %, zahlt die Firma mehr aus, als sie verdient. Das geht nur eine Weile gut. Ob genug Geld dafür da ist, zeigt der <a href=\"../free-cashflow/\">Free Cashflow</a>, aus dem Firmen ihre Dividenden bezahlen.</p>",
    "grafiken": [
     {
      "typ": "merke",
@@ -112,6 +116,14 @@
  },
  "faq": [
   {
+   "f": "Was ist eine Aktiendividende?",
+   "a": "Meist ist damit einfach die Dividende einer Aktie gemeint: der Teil des Gewinns, den eine Firma je Aktie an ihre Aktionäre auszahlt. Im engeren Sinn heißt Aktiendividende (auch Stockdividende) eine Ausschüttung in Form neuer Aktien statt in Geld. Manche Firmen bieten eine Wahldividende an, bei der die Aktionäre zwischen Geld und Aktien wählen."
+  },
+  {
+   "f": "Wie berechnet man die Dividendenrendite?",
+   "a": "Dividende im Jahr geteilt durch den Aktienkurs, mal 100. Zahlt eine Firma 3 $ im Jahr und kostet die Aktie 100 $, liegt die Dividendenrendite bei 3 %. Steigt der Kurs, sinkt die Rendite, auch wenn die Dividende gleich bleibt."
+  },
+  {
    "f": "Was ist eine gute Dividendenrendite?",
    "a": "Eine allgemein gute Höhe gibt es nicht. Wichtiger als die Höhe ist, ob die Firma die Dividende aus ihrem Gewinn bezahlen kann und ob sie über die Jahre stabil bleibt oder wächst."
   },
@@ -141,9 +153,9 @@
   }
  ],
  "weiter": [
-  "kgv",
-  "was-ist-eine-aktie",
-  "etf-sparplan"
+  "free-cashflow",
+  "thesaurierend",
+  "kgv"
  ],
  "stand": "2026-11-23"
 }

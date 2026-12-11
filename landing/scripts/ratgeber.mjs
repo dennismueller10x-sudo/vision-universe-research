@@ -500,14 +500,21 @@ function indexArtikel(t, I, stand) {
     {f: `Wie viel machen die zehn größten Aktien im ${n} aus?`, a: `Zusammen ${p1(t10)} (Stand ${datum(I.stichtag)}). Je höher dieser Anteil, desto stärker hängt der Index von wenigen Firmen ab.`},
   ];
   if (t.laender && us > 0.2) faq.push({f: `Wie hoch ist der USA-Anteil im ${n}?`, a: `Rund ${p1(us, 0)} des Gewichts entfielen am ${datum(I.stichtag)} auf Firmen aus den USA.`});
+  // SEO 11.12.2026: Anteil einzelner Firmen aus den Daten (t.anteil: [[Anzeigename, Name in indizes.json]]) und eigene Fragen
+  // aus indizes-texte.json (t.faq); eine eigene Frage mit gleichem Wortlaut ersetzt die erzeugte.
+  for (const [zeige, name = zeige] of t.anteil || []) {
+    const i = I.top.findIndex((x) => x[0] === name);
+    if (i >= 0) faq.push({f: `Wie hoch ist der Anteil von ${zeige} im ${n}?`, a: `Am ${datum(I.stichtag)} hatte ${esc(zeige)} ein Gewicht von ${p1(I.top[i][1])} im ${n} und war damit ${i === 0 ? 'die größte Position' : `auf Platz ${i + 1}`}. Der Anteil ändert sich mit dem Börsenwert der Firma.`});
+  }
+  for (const e of t.faq || []) { const i = faq.findIndex((x) => x.f === e.f); if (i >= 0) faq[i] = e; else faq.push(e); }
   faq.push({f: `Wie kann ich in den ${n} investieren?`, a: `Über einen ETF, der den ${n} nachbildet, in einem <a href="../depot/">Depot</a>: einmalig oder mit einem <a href="../etf-sparplan/">Sparplan</a>. Den Index selbst kann man nicht kaufen.`});
   return {
     slug, welt: 'indizes', titel: `${n}: Welche Aktien sind drin?`, kurztitel: `${n}-Aktien`,
-    seitentitel: `${n} Aktien: Liste, Gewichtung, Top 10${t.laender ? ', Länder' : ''} · Vision Universe`,
+    seitentitel: t.seitentitel || `${n} Aktien: Liste, Gewichtung, Top 10`,
     h1: `${esc(n)}: <mark>Welche Aktien sind drin?</mark>`,
     untertitel: `Die größten Firmen im ${n}, ihr Gewicht${t.laender ? ', Länder' : ''}${I.branchen ? ' und Branchen' : ''}, mit Liste zum Durchsuchen. Stand ${datum(I.stichtag)}.`,
     teaser: `Top 10, Gewichtung und die Liste der größten Aktien im ${n}, Stand ${datum(I.stichtag)}.`,
-    beschreibung: `Welche Aktien sind im ${n}? Die ${I.top.length} größten Positionen mit Gewichtung, Top 10${t.laender ? ', Länder' : ''}${I.branchen ? ', Branchen' : ''} und durchsuchbarer Liste. Stand ${datum(I.stichtag)}.`,
+    beschreibung: t.beschreibung || `Welche Aktien sind im ${n}? Die ${I.top.length} größten Positionen mit Gewichtung, Top 10${t.laender ? ', Länder' : ''}${I.branchen ? ', Branchen' : ''} und durchsuchbarer Liste. Stand ${datum(I.stichtag)}.`,
     suchbegriffe: t.suchbegriffe, stand,
     kurz: `Der <strong>${esc(n)}</strong> ${t.satz}. Die größte Position war am ${datum(I.stichtag)} <strong>${esc(eins[0])}</strong> mit ${p1(eins[1])}. Die zehn größten Aktien machten zusammen <strong>${p1(t10)}</strong> aus.${t.laender && us > 0.2 ? ` Firmen aus den USA hatten einen Anteil von rund ${p1(us, 0)}.` : ''} Gemessen am ETF ${esc(I.etf.symbol)}, der den Index nachbildet.`,
     abschnitte, faq,
@@ -524,6 +531,13 @@ function grafik(g, D) {
 }
 
 /* ------------------------------------------------------------------ Seiten ------------------------------------------------------------------ */
+// Seitentitel für Google (SEO 11.12.2026): Google zeigt etwa 60 Zeichen. Der Suchbegriff steht vorn, die Marke kommt nur dazu,
+// wenn sie noch hineinpasst. Alte Titel mit Marken-Anhang werden auf den Kern gekürzt.
+export function googleTitel(t) {
+  const kern = String(t).replace(/\s*[·|–-]\s*Vision Universe( Ratgeber)?\s*$/, '').trim();
+  return kern.length <= 42 ? `${kern} | Vision Universe` : kern;
+}
+
 function chrome(newsHtml, tiefe, aktiv = 'ratgeber') {
   const bodyStart = newsHtml.indexOf('>', newsHtml.indexOf('<body')) + 1;
   let top = newsHtml.slice(bodyStart, newsHtml.indexOf('<main'));
@@ -634,7 +648,7 @@ ${weiter ? `<section class="rg-weiter w"><h2>Weiterlesen</h2><div class="rg-grid
     ...((a.faq || []).length ? [{'@type': 'FAQPage', '@id': url + '#fragen', mainEntity: a.faq.map((f) => ({'@type': 'Question', name: f.f, acceptedAnswer: {'@type': 'Answer', text: strip(f.a)}}))}] : []),
     ldKrumen([['Vision Universe', `${SITE}/`], ['Ratgeber', `${SITE}/ratgeber/`], [w.name, `${SITE}/ratgeber/thema/${w.id}/`], [a.kurztitel || a.titel, url]]),
   ];
-  return {pfad, stand: a.stand, html: seite({pfad, titel: a.seitentitel || `${a.titel} · Vision Universe Ratgeber`, beschreibung: a.beschreibung, ld, body, newsHtml})};
+  return {pfad, stand: a.stand, html: seite({pfad, titel: googleTitel(a.seitentitel || a.titel), beschreibung: a.beschreibung, ld, body, newsHtml})};
 }
 
 const WELT_BILD = {indizes: 'vorsorge', altersvorsorge: 'vorsorge', einstieg: 'discover', 'aktien-verstehen': 'apple', kennzahlen: 'fundamental', 'etf-sparplan': 'portfolios', investoren: 'hedgefonds'};
@@ -684,7 +698,7 @@ ${liste}<p class="rg-leer" hidden data-rg-leer>Dazu gibt es noch keinen Ratgeber
   const ld = [{'@type': 'CollectionPage', '@id': url + '#ratgeber', name: 'Ratgeber: Geld und Börse, einfach erklärt', url, inLanguage: 'de-DE', publisher: ORG,
     hasPart: Object.values(artikel).map((a) => ({'@type': 'Article', headline: a.titel, url: `${SITE}/ratgeber/${a.slug}/`}))}, ldKrumen([['Vision Universe', `${SITE}/`], ['Ratgeber', url]])];
   const stand = Object.values(artikel).map((a) => a.stand).sort().at(-1);
-  return {pfad: 'ratgeber/index.html', stand, html: seite({pfad: 'ratgeber/index.html', titel: 'Ratgeber: Aktien, ETFs und Altersvorsorge einfach erklärt · Vision Universe', beschreibung: 'Wie funktionieren Aktien, was ist ein KGV, was bringt das Altersvorsorgedepot? Antworten in einfachen Sätzen, mit Grafiken zum Ausprobieren und echten Beispielen.', ld, body, newsHtml})};
+  return {pfad: 'ratgeber/index.html', stand, html: seite({pfad: 'ratgeber/index.html', titel: 'Aktien-Ratgeber: Aktien, ETFs und Vorsorge erklärt', beschreibung: 'Wie funktionieren Aktien, was ist ein KGV, was bringt das Altersvorsorgedepot? Antworten in einfachen Sätzen, mit Grafiken und echten Beispielen.', ld, body, newsHtml})};
 }
 
 function weltSeite(w, ctx) {
@@ -700,7 +714,7 @@ ${bald.length ? `<p class="rg-bald-l"><span class="rg-bald">Bald</span> ${bald.m
 <p class="rg-zur"><a href="${pre}ratgeber/">← Alle Themenwelten</a></p></section>`;
   const ld = [{'@type': 'CollectionPage', '@id': url, name: `${w.name}: ${w.satz}`, description: w.beschreibung, url, inLanguage: 'de-DE', publisher: ORG, isPartOf: {'@id': `${SITE}/ratgeber/#ratgeber`},
     hasPart: da.map((a) => ({'@type': 'Article', headline: a.titel, url: `${SITE}/ratgeber/${a.slug}/`}))}, ldKrumen([['Vision Universe', `${SITE}/`], ['Ratgeber', `${SITE}/ratgeber/`], [w.name, url]])];
-  return {pfad, stand: da.map((a) => a.stand).sort().at(-1) || null, html: seite({pfad, titel: `${w.name}: ${w.satz} · Vision Universe Ratgeber`, beschreibung: w.beschreibung, ld, body, newsHtml})};
+  return {pfad, stand: da.map((a) => a.stand).sort().at(-1) || null, html: seite({pfad, titel: googleTitel(w.seitentitel || `${w.name}: ${w.satz}`), beschreibung: w.beschreibung, ld, body, newsHtml})};
 }
 
 // Startseiten-Balken (Platzhalter <!--RATGEBER:balken-->…<!--/RATGEBER:balken--> in landing/index.html).
