@@ -185,7 +185,7 @@ ${wand}</div>
     hasPart: daten.firmen.filter((f) => reports[f.ticker]).map((f) => ({'@type': 'Article', headline: reports[f.ticker].titel, url: `${SITE}/report/magnificent-7/${f.slug}/`}))},
   {'@type': 'FAQPage', mainEntity: s.faq.map((f) => ({'@type': 'Question', name: f.f, acceptedAnswer: {'@type': 'Answer', text: strip(f.a)}}))},
   ldKrumen([['Vision Universe', `${SITE}/`], ['Aktienreport', `${SITE}/report/`], ['Magnificent 7', url]])];
-  return {pfad, stand: daten.stand, html: seite({pfad, titel: `${s.titel} · Vision Universe`, beschreibung: s.beschreibung, ld, body, newsHtml: ctx.newsHtml, aktiv: 'report', kopf: KOPF(pre),
+  return {pfad, stand: daten.stand, html: seite({pfad, titel: s.seitentitel ? `${s.seitentitel} | Vision Universe` : `${s.titel} · Vision Universe`, beschreibung: s.beschreibung, ld, body, newsHtml: ctx.newsHtml, aktiv: 'report', kopf: KOPF(pre),
     bild: existsSync(resolve(root, teilDatei(pfad))) ? `${SITE}/${teilDatei(pfad)}` : `${SITE}/web/img/report/mag7/mag7-logos-hoch.jpg`})};
 }
 
@@ -254,7 +254,7 @@ ${kap.join('\n')}
     image: `${SITE}/web/img/report/mag7/${a.aufmacher.src}`, about: {'@type': 'Corporation', name: f.firma, tickerSymbol: f.ticker}, isPartOf: {'@id': `${SITE}/report/magnificent-7/`}},
   {'@type': 'FAQPage', mainEntity: a.faq.map((x) => ({'@type': 'Question', name: x.f, acceptedAnswer: {'@type': 'Answer', text: strip(x.a)}}))},
   ldKrumen([['Vision Universe', `${SITE}/`], ['Aktienreport', `${SITE}/report/`], ['Magnificent 7', `${SITE}/report/magnificent-7/`], [f.name, url]])];
-  return {pfad, stand: daten.stand, html: seite({pfad, titel: `${a.titel} · Vision Universe`, beschreibung: a.beschreibung, ld, body, newsHtml: ctx.newsHtml, aktiv: 'report', kopf: KOPF(pre),
+  return {pfad, stand: daten.stand, html: seite({pfad, titel: a.seitentitel || `${a.titel} · Vision Universe`, beschreibung: a.beschreibung, ld, body, newsHtml: ctx.newsHtml, aktiv: 'report', kopf: KOPF(pre),
     bild: existsSync(resolve(root, teilDatei(pfad))) ? `${SITE}/${teilDatei(pfad)}` : `${SITE}/web/img/report/mag7/${a.aufmacher.src}`})};
 }
 
