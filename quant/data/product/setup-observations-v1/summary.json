@@ -3,7 +3,7 @@
  "engineVersion": "vu-setup-1.0.0",
  "mappingVersion": "setup-mapping-1.0.0",
  "methodologyVersion": "setup-state-v1.0.0",
- "generatedAt": "2026-12-11T00:16:34.000Z",
+ "generatedAt": "2026-12-11T06:53:45.000Z",
  "asOf": "2026-12-10",
  "approval": {
   "state": "APPROVED",
@@ -323,11 +323,11 @@
    "predicateHash": null
   }
  ],
- "universe": 5336,
- "observed": 5336,
+ "universe": 5334,
+ "observed": 5334,
  "unavailable": 0,
  "stateCounts": {
-  "NO_SETUP": 4472,
+  "NO_SETUP": 4470,
   "WATCH": 479,
   "SETUP_FORMING": 369,
   "CONFIRMED": 16,
@@ -338,7 +338,7 @@
  },
  "ruleCounts": {
   "setup.forming.complete-setup-awaiting-trigger": 369,
-  "setup.none.fallback": 4472,
+  "setup.none.fallback": 4470,
   "setup.watch.bullish-trend": 374,
   "setup.watch.confirmed-structure-near-high": 105,
   "setup.confirmed.structure-trend-volume": 16
@@ -418,7 +418,7 @@
  "inputs": {
   "technical": {
    "artifact": "technical-product-artifact-1.0.0",
-   "instruments": 5336
+   "instruments": 5334
   }
  },
  "shards": [
@@ -1050,9 +1050,20 @@
   "ZY",
   "Z_"
  ],
- "observationDrift": null,
+ "observationDrift": {
+  "asOf": "2026-12-10",
+  "publishedHash": "49a6719c20883a82b7f6e5cfdcfff494",
+  "recomputedHash": "ee16c05b4fc83224739769343da5c0fa",
+  "rowsPublished": 5282,
+  "rowsToday": 5281,
+  "rowsAdded": 0,
+  "rowsChanged": 1,
+  "addedOnly": false,
+  "columnsDiffer": false,
+  "note": "Die veroeffentlichte Beobachtung bleibt unveraendert. Sie wurde an diesem Stichtag veroeffentlicht und wird nicht durch eine heutige Neuberechnung ersetzt - auch nicht durch eine, die nur Zeilen hinzufuegen wuerde."
+ },
  "staleBundles": {
-  "count": 54,
+  "count": 53,
   "cutoff": "2026-12-10",
   "rule": "Bundles mit dataCutoff vor dem Stichtag gehen nicht in die Beobachtung dieses Stichtags ein.",
   "byDataCutoff": {
@@ -1069,7 +1080,6 @@
    "2026-12-03": 1,
    "2026-10-02": 2,
    "2026-11-30": 2,
-   "2026-11-02": 1,
    "2026-12-07": 2,
    "2026-11-19": 2,
    "2026-10-26": 1,
@@ -1178,10 +1188,6 @@
     "dataCutoff": "2026-11-30"
    },
    {
-    "ticker": "INDV",
-    "dataCutoff": "2026-11-02"
-   },
-   {
     "ticker": "JBDI",
     "dataCutoff": "2026-12-07"
    },
@@ -1280,6 +1286,10 @@
    {
     "ticker": "WALD",
     "dataCutoff": "2026-10-02"
+   },
+   {
+    "ticker": "WRB-P-F",
+    "dataCutoff": "2026-12-09"
    }
   ]
  }

@@ -1,6 +1,6 @@
 {
  "schemaVersion": "evidence-status-1.0.0",
- "generatedAt": "2026-12-11T00:33:40.449Z",
+ "generatedAt": "2026-12-11T07:12:00.652Z",
  "kinds": [
   {
    "id": "HISTORICAL_REPLAY",
@@ -35,21 +35,21 @@
     "outOfSample": "nicht anwendbar - beschreibt, prüft keine Regel"
    },
    "coverage": {
-    "universe": 5336,
-    "covered": 5042,
-    "available": 4127,
+    "universe": 5334,
+    "covered": 5040,
+    "available": 4124,
     "sufficient": {
-     "m1": 2056,
-     "m3": 1984,
-     "m6": 1931,
-     "m12": 1850
+     "m1": 2055,
+     "m3": 1983,
+     "m6": 1930,
+     "m12": 1849
     },
     "broad": {
      "m6": 735
     },
     "reasons": {
      "NOT_COVERED": 294,
-     "NO_PRICE_CONDITION_TODAY": 843,
+     "NO_PRICE_CONDITION_TODAY": 844,
      "NO_COMPARABLE_CASE": 72
     }
    }
@@ -78,10 +78,10 @@
     }
    },
    "trust": {
-    "sample": 928657,
+    "sample": 928506,
     "period": [
      "1992-01-31",
-     "2026-12-09"
+     "2026-12-10"
     ],
     "costs": {
      "roundTripBps": 20,
@@ -116,7 +116,7 @@
      "id": "SURVIVORSHIP",
      "label": "Dekotierte Titel mit Kurshistorie, Überlebenden-Kontrolle",
      "required": "Kontrolle aktiv",
-     "measured": "223 Titel mit Historie, Kontrolle nicht aktiv",
+     "measured": "221 Titel mit Historie, Kontrolle nicht aktiv",
      "state": "FAIL"
     },
     {
@@ -130,7 +130,7 @@
      "id": "PIT_FUNDAMENTALS",
      "label": "Fundamentaldaten zeitpunktgenau",
      "required": "datierbar je Wert",
-     "measured": "4943 von 5780 Titeln",
+     "measured": "4940 von 5777 Titeln",
      "state": "PASS"
     },
     {
@@ -263,8 +263,8 @@
     {
      "id": "MOMENTUM_IMPROVED",
      "trust": "LIMITED",
-     "n": 87047,
-     "titles": 4863,
+     "n": 87040,
+     "titles": 4862,
      "displayAllowed": true,
      "failed": [
       "survivorship",
@@ -274,8 +274,8 @@
     {
      "id": "MOMENTUM_DETERIORATED",
      "trust": "LIMITED",
-     "n": 86825,
-     "titles": 4866,
+     "n": 86820,
+     "titles": 4865,
      "displayAllowed": true,
      "failed": [
       "oos",
@@ -287,8 +287,8 @@
     {
      "id": "TREND_UP",
      "trust": "LIMITED",
-     "n": 84318,
-     "titles": 4836,
+     "n": 84311,
+     "titles": 4835,
      "displayAllowed": true,
      "failed": [
       "survivorship",
@@ -298,8 +298,8 @@
     {
      "id": "TREND_DOWN",
      "trust": "LIMITED",
-     "n": 83886,
-     "titles": 4830,
+     "n": 83877,
+     "titles": 4829,
      "displayAllowed": true,
      "failed": [
       "oos",
@@ -312,7 +312,7 @@
     {
      "id": "NEW_52W_HIGH",
      "trust": "LIMITED",
-     "n": 55193,
+     "n": 55188,
      "titles": 4630,
      "displayAllowed": true,
      "failed": [
@@ -337,21 +337,21 @@
    "setupRules": 9
   },
   "HISTORICAL_REPLAY_COVERAGE": {
-   "universe": 5336,
-   "covered": 5042,
-   "available": 4127,
+   "universe": 5334,
+   "covered": 5040,
+   "available": 4124,
    "sufficient": {
-    "m1": 2056,
-    "m3": 1984,
-    "m6": 1931,
-    "m12": 1850
+    "m1": 2055,
+    "m3": 1983,
+    "m6": 1930,
+    "m12": 1849
    },
    "broad": {
     "m6": 735
    },
    "reasons": {
     "NOT_COVERED": 294,
-    "NO_PRICE_CONDITION_TODAY": 843,
+    "NO_PRICE_CONDITION_TODAY": 844,
     "NO_COMPARABLE_CASE": 72
    }
   }

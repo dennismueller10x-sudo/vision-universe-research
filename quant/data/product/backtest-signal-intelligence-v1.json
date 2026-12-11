@@ -1,6 +1,6 @@
 {
  "schemaVersion": "backtest-signal-intelligence-1.0.0",
- "generatedAt": "2026-12-11T00:33:41.850Z",
+ "generatedAt": "2026-12-11T07:12:02.060Z",
  "radarAsOf": "2026-12-10",
  "signalAsOf": "2026-12-11",
  "setupAsOf": "2026-12-10",
@@ -15,7 +15,7 @@
     "SETUP_OUTCOMES_NOT_CERTIFIED"
    ],
    "replayTitles": 164,
-   "parity": "8055/8055"
+   "parity": "8060/8060"
   },
   "SIGNAL_BACKTEST_READY": {
    "ready": true,
@@ -27,7 +27,7 @@
   },
   "SIGNAL_STUDY_SOURCE": {
    "asOf": "2026-12-11",
-   "generatedAt": "2026-12-11T00:31:17.271Z",
+   "generatedAt": "2026-12-11T07:09:33.968Z",
    "returnType": "TOTAL_RETURN",
    "studySchemaVersion": "signal-backtest-study-2.0.0",
    "studyEngineVersion": "signal-backtest-2.0.0",
@@ -41,8 +41,8 @@
     "contract": "canonical-total-return-1.0.0",
     "coverage": {
      "unit": "SECURITY_PRICE_SERIES",
-     "titles": 5594,
-     "withTotalReturn": 5476,
+     "titles": 5591,
+     "withTotalReturn": 5474,
      "share": 0.979,
      "minimumShare": 0.95
     }
@@ -187,7 +187,7 @@
    "next": "Beobachten (1/2)",
    "evidence": "BROAD",
    "events": [
-    "TREND_DOWN:LIMITED n=83886"
+    "TREND_DOWN:LIMITED n=83877"
    ]
   },
   {
@@ -199,7 +199,7 @@
    "next": "Beobachten (1/1)",
    "evidence": "BROAD",
    "events": [
-    "MOMENTUM_DETERIORATED:LIMITED n=86825"
+    "MOMENTUM_DETERIORATED:LIMITED n=86820"
    ]
   },
   {
@@ -243,7 +243,7 @@
    "next": "Beobachten (1/1)",
    "evidence": "BROAD",
    "events": [
-    "MOMENTUM_DETERIORATED:LIMITED n=86825",
+    "MOMENTUM_DETERIORATED:LIMITED n=86820",
     "STRATEGY_MATCH_LOST:WITHHELD MEMBERSHIP_AND_FACTOR_HISTORY_TOO_SHORT"
    ]
   },
