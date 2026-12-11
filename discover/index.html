@@ -25,7 +25,7 @@ meta.then(function(m){var h=(m.home||[]).filter(function(x){return x.universeId=
 go("/discover/data/rows/US_REAL/im-blick.json",N);
 go("/discover/live/im-blick-US_REAL.json",N);
 go("/quant/config/fx-license.json");
-go("/quant/data/market/fx/ecb/index.json").then(json).then(function(x){var p=(x.pairs||[]).filter(function(q){return q.base==="EUR"&&q.quote==="USD"})[0];if(p&&p.file)go("/quant/data/market/fx/ecb/"+p.file)}).catch(function(){})}
+go("/quant/data/market/fx/ecb/index.json").then(json).then(function(x){var p=(x.pairs||[]).filter(function(q){return q.base==="EUR"&&q.quote==="USD"})[0];if(p&&p.file)go("/quant/data/market/fx/ecb/"+(p.recent&&p.recent.file||p.file))}).catch(function(){})}
 function start(){if(started||!ready||!parsed)return;started=true;
 var t=d.getElementById("dx-start"),s=t.content.querySelectorAll("script[src]"),i,n;
 if(meta)data();

@@ -57,6 +57,8 @@
     index: null,
     indexPromise: null,
     loading: Object.create(null),   /* code -> Promise */
+    partial: Object.create(null),   /* code -> Datei der ganzen Reihe, solange nur die kurze geladen ist (boot({recent:true})) */
+    completing: Object.create(null),
     loaded: Object.create(null),    /* code -> true|false */
     attributions: Object.create(null)
   };
@@ -108,20 +110,30 @@
     return true;
   }
 
-  function ensureCurrency(code) {
-    var c = (code || "").toUpperCase();
+  /* recent (nur boot({recent:true}), Discover-Startseite, Ladezeit 11.12.2026): zuerst die kurze Reihe der letzten gut zwei Jahre
+     (<pair>.recent.json, scripts/market/lib/fx-recent.mjs); die ganze laedt completeHistory nach. Ohne recent, oder wenn das
+     Verzeichnis keine kurze Reihe nennt, wie bisher die ganze Reihe. Wer die ganze braucht, waehrend nur die kurze da ist, wartet auf sie. */
+  function ensureCurrency(code, opts) {
+    var c = (code || "").toUpperCase(), recent = !!(opts && opts.recent);
     if (!c || c === "EUR") return Promise.resolve(true);
+    if (state.partial[c] && !recent) return completeHistory(c);
     if (state.loaded[c] !== undefined) return Promise.resolve(state.loaded[c]);
-    if (state.loading[c]) return state.loading[c];
+    if (state.loading[c]) return recent ? state.loading[c] : state.loading[c].then(function () { return state.partial[c] ? completeHistory(c) : state.loaded[c]; });
 
     state.loading[c] = loadIndex().then(function (ix) {
       var entry = (ix.pairs || []).find(function (p) {
         return p.base === "EUR" && p.quote === c;
       });
       if (!entry) { state.loaded[c] = false; return false; }
-      return json(state.basePath + entry.file).then(function (d) {
+      var kurz = recent && entry.recent && entry.recent.file ? entry.recent.file : null;
+      return json(state.basePath + (kurz || entry.file)).catch(function (err) {
+        if (!kurz) throw err;
+        kurz = null;   /* kurze Reihe fehlt: die ganze, wie bisher */
+        return json(state.basePath + entry.file);
+      }).then(function (d) {
         if (!ingestDoc(d)) { state.loaded[c] = false; return false; }
         state.loaded[c] = true;
+        if (kurz) state.partial[c] = entry.file;
         return true;
       });
     }).catch(function (err) {
@@ -130,6 +142,32 @@
       return false;
     });
     return state.loading[c];
+  }
+
+  /** Die ganze Reihe zu einer nur kurz geladenen Waehrung nachladen; sie ersetzt die kurze (dieselbe Quelle im Store).
+      Danach meldet die Seite vu-fx-ready mit history: true; wer beim Zeichnen keine Umrechnung bekam, zeichnet neu. */
+  function completeHistory(code) {
+    var c = (code || "").toUpperCase(), file = state.partial[c];
+    if (!file) return Promise.resolve(!!state.loaded[c]);
+    if (state.completing[c]) return state.completing[c];
+    state.completing[c] = json(state.basePath + file).then(function (d) {
+      if (ingestDoc(d)) delete state.partial[c];
+      delete state.completing[c];
+      emit("vu-fx-ready", { layer: state.layer, displayCurrency: state.layer ? state.layer.preference.get() : null, history: true, currency: c });
+      return true;
+    }).catch(function (err) {
+      log("ganze Reihe fuer " + c + " nicht ladbar", err);
+      delete state.completing[c];
+      return true;   /* die kurze bleibt; Tage davor bleiben ohne Umrechnung, wie ohne Kurs */
+    });
+    return state.completing[c];
+  }
+
+  /* Ganze Reihen erst, wenn die Seite steht: nach dem load-Ereignis und im Leerlauf (spaetestens 5 s danach). */
+  function afterLoad(fn) {
+    var idle = function () { if (typeof global.requestIdleCallback === "function") global.requestIdleCallback(fn, { timeout: 5000 }); else global.setTimeout(fn, 1500); };
+    if (!global.document || global.document.readyState === "complete" || typeof global.addEventListener !== "function") global.setTimeout(idle, 0);
+    else global.addEventListener("load", idle, { once: true });
   }
 
   /**
@@ -206,7 +244,7 @@
       (options.preload || []).forEach(function (d) {
         try { ingestDoc(d); } catch (err) { log("mitgelieferte Reihe nicht lesbar", err); }
       });
-      return Promise.all((options.eager || EAGER).map(ensureCurrency));
+      return Promise.all((options.eager || EAGER).map(function (c) { return ensureCurrency(c, { recent: !!options.recent }); }));
     });
     return vorgeladen.then(function (ok) {
       emit("vu-fx-ready", {
@@ -214,6 +252,7 @@
         displayCurrency: state.layer.preference.get(),
         loaded: ok.filter(Boolean).length
       });
+      if (Object.keys(state.partial).length) afterLoad(function () { Object.keys(state.partial).forEach(completeHistory); });
       return state.layer;
     });
   }

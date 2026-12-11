@@ -107,6 +107,10 @@
     const layer=global.VUFx&&global.VUFx.layer;if(!layer||layer.__vuFxWatch)return;
     ['money','metric'].forEach(name=>{const original=layer[name];if(typeof original!=='function')return;
       layer[name]=function(){const result=original.apply(layer,arguments);if(result&&result.conversionAvailable===false)fxStale=true;return result;};});
+    /* Reihen (Charts): mit der kurzen Startreihe (boot({recent:true})) fehlt der Kurs fuer Tage vor gut zwei Jahren; die Reihe kaeme gekuerzt.
+       Kommt die ganze Reihe nach (vu-fx-ready mit history), zeichnet die Seite dann neu. */
+    const series=layer.series;if(typeof series==='function')layer.series=function(points){const result=series.apply(layer,arguments);
+      if(result&&result.displayCurrency!==result.nativeCurrency&&(result.available===false||(Array.isArray(points)&&result.points&&result.points.length<points.length)))fxStale=true;return result;};
     layer.__vuFxWatch=true;
   }
   async function route(k) {
@@ -208,7 +212,9 @@
       document.addEventListener('vu-currency-change',()=>route(1));
       document.addEventListener('vu-fx-ready',()=>{if(fxStale)route(1);});
       if(global.VUFx&&global.VUFx.Bootstrap){
-        fxReady=global.VUFx.Bootstrap.boot().catch(()=>{ /* ohne Kurse bleibt die Originalwaehrung */ });
+        /* Kurze Startreihe nur, wenn die Seite auf der Startseite beginnt (Ladezeit 11.12.2026); Direktlinks laden die ganze sofort. */
+        const fxRecent=!/^(s|settings|suche|aktien|watchlist|welten|strategien|thema|c|einzeln|swipen|maerkte|daten|reihen)$/.test(location.hash.replace(/^#\/?/,'').split(/[/?]/)[0]);
+        fxReady=global.VUFx.Bootstrap.boot({recent:fxRecent}).catch(()=>{ /* ohne Kurse bleibt die Originalwaehrung */ });
         watchFx();
       }
       await route();
