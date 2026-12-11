@@ -43,3 +43,21 @@ body.ak-body{margin:0;background:#fff}
 }
 /* Kurs außerhalb der Hauptsitzung (aktie/app.js#erweitert): beschriftete Zeile unter dem Kurs, nur Anzeige. */
 .ak .ak-erweitert .ak-erw-label{font-weight:800}
+/* Aktienanalyse (Owner 11.12.2026, Prototyp „Aktienreport neu gedacht“): eigener Bereich unter /aktie/#/<T>/analyse.
+   Titel mit Hook, Sprungchips, dann je Teil eine Reihe mit Überschrift und Satz (Reel, Geldfluss). Hell und dunkel. */
+.ak .ak-an-top{padding-top:4px}
+.ak .ak-an-back{display:inline-flex;align-items:center;gap:4px;font:800 15px Inter,sans-serif;color:var(--k-ink);text-decoration:none;padding:6px 0}
+.ak .ak-an-hero{padding-top:18px}
+.ak .ak-an-eb{font:700 13px Inter,sans-serif;color:var(--k-mut)}
+.ak .ak-an-h{margin:8px 0 0;font:900 34px/1.06 Inter,sans-serif;letter-spacing:-.02em;color:var(--k-ink);overflow-wrap:anywhere}
+.ak .ak-an-h mark{background:none;color:inherit;box-shadow:inset 0 -.42em 0 #c8f531;padding:0 .04em}
+:root[data-theme=dark] .ak .ak-an-h mark{color:#c8f531;box-shadow:none}
+.ak .ak-an-sub{margin:12px 0 0;font:500 17px/1.45 Inter,sans-serif;color:var(--k-sec)}
+.ak .ak-an-chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.ak .ak-an-chip{display:inline-flex;align-items:center;height:38px;padding:0 16px;border-radius:99px;font:800 14px Inter,sans-serif;text-decoration:none;color:var(--k-ink);box-shadow:inset 0 0 0 1.5px var(--k-line)}
+.ak .ak-an-chip:first-child{background:var(--k-ink);color:var(--k-bg);box-shadow:none}
+.ak .ak-an-sec{margin-top:34px;scroll-margin-top:12px}
+.ak .ak-an-sh h2{margin:0;font:900 24px/1.15 Inter,sans-serif;color:var(--k-ink)}
+.ak .ak-an-sh p{margin:6px 0 12px;font:500 15px/1.4 Inter,sans-serif;color:var(--k-mut)}
+.ak .ak-an-tile .gf-mini{display:block}
+.ak .ak-an-mini-reel{display:flex;align-items:center;justify-content:center;width:56px;height:56px;border-radius:16px;background:#c8f531;color:#101318}
