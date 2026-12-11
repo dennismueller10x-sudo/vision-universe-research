@@ -10,75 +10,8 @@
     "blockMaxMs": 20700000,
     "branch": "main"
   },
-  "updatedAt": "2026-12-11T17:15:43.952Z",
+  "updatedAt": "2026-12-11T17:21:49.546Z",
   "cycles": [
-    {
-      "cycle": 10,
-      "runId": "48551479847",
-      "triggerAt": "2026-12-10T17:15:48.540Z",
-      "marketStateAtTrigger": "OPEN",
-      "localTimeAtTrigger": "12:15:48",
-      "fetchStartAt": "2026-12-10T17:15:48.540Z",
-      "fetchEndAt": "2026-12-10T17:33:59.973Z",
-      "session": "2026-12-10",
-      "written": 1688,
-      "requests": 1903,
-      "notPublishable": 143,
-      "addAt": "2026-12-10T17:33:59.974Z",
-      "commitAt": "2026-12-10T17:34:00.234Z",
-      "pushAt": "2026-12-10T17:34:03.021Z",
-      "sha": "f503f48dae",
-      "changed": true,
-      "ok": true,
-      "reason": null,
-      "parts": [
-        {
-          "part": 1,
-          "of": 3,
-          "fetchStartAt": "2026-12-10T17:15:48.540Z",
-          "fetchEndAt": "2026-12-10T17:21:50.469Z",
-          "ok": true,
-          "written": 565,
-          "requests": 635,
-          "sha": "67178b7c83",
-          "pushAt": "2026-12-10T17:21:52.938Z",
-          "changed": true
-        },
-        {
-          "part": 2,
-          "of": 3,
-          "fetchStartAt": "2026-12-10T17:21:52.938Z",
-          "fetchEndAt": "2026-12-10T17:27:54.804Z",
-          "ok": true,
-          "written": 567,
-          "requests": 634,
-          "sha": "03e018d7e5",
-          "pushAt": "2026-12-10T17:27:57.859Z",
-          "changed": true
-        },
-        {
-          "part": 3,
-          "of": 3,
-          "fetchStartAt": "2026-12-10T17:27:57.859Z",
-          "fetchEndAt": "2026-12-10T17:33:59.973Z",
-          "ok": true,
-          "written": 556,
-          "requests": 634,
-          "sha": "f503f48dae",
-          "pushAt": "2026-12-10T17:34:03.021Z",
-          "changed": true
-        }
-      ],
-      "snapshotAt": "2026-12-10T17:33:59.956Z",
-      "pushed": true,
-      "watchdog": {
-        "verdict": "FAIL",
-        "codes": [
-          "auslieferungZuWeitHinterher",
-          "seiteStandZuAlt"
-        ]
-      }
-    },
     {
       "cycle": 11,
       "runId": "48551479847",
@@ -1395,10 +1328,10 @@
       "written": 1700,
       "requests": 1904,
       "notPublishable": 141,
-      "addAt": "2026-12-11T17:09:32.706Z",
-      "commitAt": "2026-12-11T17:09:32.983Z",
-      "pushAt": "2026-12-11T17:09:42.298Z",
-      "sha": "34ef83d33f",
+      "addAt": "2026-12-11T17:15:43.952Z",
+      "commitAt": "2026-12-11T17:15:44.220Z",
+      "pushAt": "2026-12-11T17:15:47.463Z",
+      "sha": "c2c94709e9",
       "changed": true,
       "ok": true,
       "reason": null,
@@ -1434,11 +1367,52 @@
           "fetchEndAt": "2026-12-11T17:15:43.951Z",
           "ok": true,
           "written": 561,
-          "requests": 634
+          "requests": 634,
+          "sha": "c2c94709e9",
+          "pushAt": "2026-12-11T17:15:47.463Z",
+          "changed": true
         }
       ],
       "snapshotAt": "2026-12-11T17:15:43.941Z",
-      "pushed": true
+      "pushed": true,
+      "watchdog": {
+        "verdict": "FAIL",
+        "codes": [
+          "auslieferungZuWeitHinterher"
+        ]
+      }
+    },
+    {
+      "cycle": 10,
+      "runId": "48787687905",
+      "triggerAt": "2026-12-11T17:15:47.855Z",
+      "marketStateAtTrigger": "OPEN",
+      "localTimeAtTrigger": "12:15:47",
+      "fetchStartAt": "2026-12-11T17:15:47.855Z",
+      "fetchEndAt": "2026-12-11T17:21:49.544Z",
+      "session": "2026-12-11",
+      "written": 575,
+      "requests": 635,
+      "notPublishable": 40,
+      "addAt": null,
+      "commitAt": null,
+      "pushAt": null,
+      "sha": null,
+      "changed": false,
+      "ok": true,
+      "reason": null,
+      "parts": [
+        {
+          "part": 1,
+          "of": 3,
+          "fetchStartAt": "2026-12-11T17:15:47.855Z",
+          "fetchEndAt": "2026-12-11T17:21:49.544Z",
+          "ok": true,
+          "written": 575,
+          "requests": 635
+        }
+      ],
+      "snapshotAt": "2026-12-11T17:21:49.529Z"
     }
   ]
 }
