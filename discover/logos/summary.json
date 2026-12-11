@@ -1,12 +1,12 @@
 {
- "generatedAt": "2026-12-10T04:21:40.511Z",
- "universe": 5301,
- "withLogo": 4075,
- "pct": 76.9,
+ "generatedAt": "2026-12-11T04:22:18.347Z",
+ "universe": 5293,
+ "withLogo": 4065,
+ "pct": 76.8,
  "withoutExpected": 223,
  "pctOfLogoCapable": 80.2,
- "downloaded": 397,
- "unchanged": 3765,
+ "downloaded": 400,
+ "unchanged": 3759,
  "pending": [
   "ADC",
   "AETR",
@@ -53,10 +53,12 @@
   "HCC",
   "HSDT",
   "HUCK",
+  "HYFM",
   "IAUX",
   "IFF",
   "INTT",
   "IRLA",
+  "IRM",
   "JBS",
   "JG",
   "KIDS",
@@ -78,6 +80,7 @@
   "NVT",
   "OPNW",
   "OSTX",
+  "PFAI",
   "PRTH",
   "PSNL",
   "PTHS",
@@ -86,6 +89,7 @@
   "RDI",
   "RDIB",
   "RH",
+  "RITR",
   "RR",
   "RSKD",
   "SBMT",
@@ -110,36 +114,37 @@
   "ZSTK"
  ],
  "bySource": {
-  "WIKIMEDIA_COMMONS": 969,
-  "WEBSITE": 2710,
-  "SEC_FILING": 396
+  "WIKIMEDIA_COMMONS": 968,
+  "WEBSITE": 2704,
+  "SEC_FILING": 393
  },
  "byVia": {
-  "CIK": 708,
+  "CIK": 707,
   "TICKER": 237,
   "WIKIDATA_CIK": 633,
   "WIKIDATA_TICKER": 373,
-  "SEC_10K": 1270,
+  "SEC_10K": 1267,
   "NAME": 24,
   "KURATIERT": 9,
-  "WIKIDATA_NAME": 128,
-  "SEC_20F": 257,
+  "WIKIDATA_NAME": 127,
+  "SEC_20F": 255,
   "SEC_40F": 30,
   "SEC_F1": 5,
   "SEC_10Q": 7,
   "SEC_8K": 2,
   "SEC_S1": 1,
   "SEC_424B4": 1,
-  "SEC_CIK": 390
+  "SEC_CIK": 387
  },
  "indexCoverage": {
   "SP500": {
    "members": 497,
-   "withLogo": 490,
+   "withLogo": 489,
    "missing": [
     "ESS:WEB_KEIN_ICON",
     "FDXF:WEB_KEIN_ICON",
     "IFF:WARTET_AUF_SICHTPRUEFUNG",
+    "IRM:WARTET_AUF_SICHTPRUEFUNG",
     "MCD:WARTET_AUF_SICHTPRUEFUNG",
     "NRG:WARTET_AUF_SICHTPRUEFUNG",
     "SWKS:WARTET_AUF_SICHTPRUEFUNG",
@@ -168,8 +173,8 @@
   {
    "symbol": "AETR",
    "firstSeen": "2026-12-01",
-   "runs": 9,
-   "lastRun": "2026-12-10",
+   "runs": 10,
+   "lastRun": "2026-12-11",
    "reason": "WARTET_AUF_SICHTPRUEFUNG",
    "nameMissing": false,
    "cikMissing": false
@@ -177,8 +182,8 @@
   {
    "symbol": "ANT",
    "firstSeen": "2026-11-23",
-   "runs": 16,
-   "lastRun": "2026-12-10",
+   "runs": 17,
+   "lastRun": "2026-12-11",
    "reason": "WARTET_AUF_SICHTPRUEFUNG",
    "nameMissing": false,
    "cikMissing": false
@@ -186,8 +191,8 @@
   {
    "symbol": "AXNX",
    "firstSeen": "2026-11-23",
-   "runs": 16,
-   "lastRun": "2026-12-10",
+   "runs": 17,
+   "lastRun": "2026-12-11",
    "reason": "WARTET_AUF_SICHTPRUEFUNG",
    "nameMissing": false,
    "cikMissing": false
@@ -195,8 +200,8 @@
   {
    "symbol": "CASK",
    "firstSeen": "2026-11-26",
-   "runs": 13,
-   "lastRun": "2026-12-10",
+   "runs": 14,
+   "lastRun": "2026-12-11",
    "reason": "WARTET_AUF_SICHTPRUEFUNG",
    "nameMissing": false,
    "cikMissing": false
@@ -204,15 +209,24 @@
   {
    "symbol": "FCDH",
    "firstSeen": "2026-11-26",
-   "runs": 13,
-   "lastRun": "2026-12-10",
+   "runs": 14,
+   "lastRun": "2026-12-11",
    "reason": "WARTET_AUF_SICHTPRUEFUNG",
+   "nameMissing": false,
+   "cikMissing": false
+  },
+  {
+   "symbol": "SCAG",
+   "firstSeen": "2026-12-10",
+   "runs": 2,
+   "lastRun": "2026-12-11",
+   "reason": "WEB_ICON_ZU_KLEIN",
    "nameMissing": false,
    "cikMissing": false
   }
  ],
  "byLicense": {
-  "pd": 891,
+  "pd": 890,
   "cc-by-sa-4.0": 50,
   "cc-by-sa-3.0": 9,
   "cc0": 10,
@@ -222,15 +236,15 @@
   "apache-2.0": 1
  },
  "excluded": {
-  "WARTET_AUF_SICHTPRUEFUNG": 100,
-  "WEB_ICON_ZU_KLEIN": 172,
+  "WARTET_AUF_SICHTPRUEFUNG": 104,
+  "WEB_ICON_ZU_KLEIN": 159,
   "KEIN_LOGO_ERWARTET": 223,
-  "KEIN_WIKIDATA_LOGO": 2198,
-  "WEB_KEIN_ICON": 218,
-  "KEINE_WEBSITE_BEKANNT": 375,
+  "KEIN_WIKIDATA_LOGO": 2192,
+  "WEB_KEIN_ICON": 231,
+  "KEINE_WEBSITE_BEKANNT": 374,
   "NAME_ODER_CIK_WIDERSPRICHT": 109,
   "WEB_ICON_GENERISCH": 16,
-  "WEB_KEIN_BILD": 101,
+  "WEB_KEIN_BILD": 100,
   "MEHRERE_ITEMS": 18,
   "WEB_ICON_FORMAT": 4,
   "EINSCHRAENKUNG": 1,
