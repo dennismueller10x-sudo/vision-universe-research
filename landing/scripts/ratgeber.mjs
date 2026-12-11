@@ -698,7 +698,7 @@ ${liste}<p class="rg-leer" hidden data-rg-leer>Dazu gibt es noch keinen Ratgeber
   const ld = [{'@type': 'CollectionPage', '@id': url + '#ratgeber', name: 'Ratgeber: Geld und Börse, einfach erklärt', url, inLanguage: 'de-DE', publisher: ORG,
     hasPart: Object.values(artikel).map((a) => ({'@type': 'Article', headline: a.titel, url: `${SITE}/ratgeber/${a.slug}/`}))}, ldKrumen([['Vision Universe', `${SITE}/`], ['Ratgeber', url]])];
   const stand = Object.values(artikel).map((a) => a.stand).sort().at(-1);
-  return {pfad: 'ratgeber/index.html', stand, html: seite({pfad: 'ratgeber/index.html', titel: 'Ratgeber: Aktien, ETFs und Altersvorsorge einfach erklärt · Vision Universe', beschreibung: 'Wie funktionieren Aktien, was ist ein KGV, was bringt das Altersvorsorgedepot? Antworten in einfachen Sätzen, mit Grafiken zum Ausprobieren und echten Beispielen.', ld, body, newsHtml})};
+  return {pfad: 'ratgeber/index.html', stand, html: seite({pfad: 'ratgeber/index.html', titel: 'Aktien-Ratgeber: Aktien, ETFs und Vorsorge erklärt', beschreibung: 'Wie funktionieren Aktien, was ist ein KGV, was bringt das Altersvorsorgedepot? Antworten in einfachen Sätzen, mit Grafiken und echten Beispielen.', ld, body, newsHtml})};
 }
 
 function weltSeite(w, ctx) {
