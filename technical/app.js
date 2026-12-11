@@ -1434,6 +1434,8 @@
     var SN = global.VUStockNavigator, SCX = global.VUCore && global.VUCore.StockContext, api = null;
     try { if (SN && SCX) api = SN.head(host, { ctx: SCX.fromUs(T, name ? { name: name } : undefined), current: "technical", name: name || null, pendingPrice: true, back: { href: "#/", label: "Technical" } }); } catch (e) { api = null; }
     if (!api || !api.el) { put(host, h(U.stockHead({ ticker: T, name: name || T, backHref: "#/" }, { active: "technical" }))); api = { setPrice: function () {}, el: host.firstChild }; }
+    /* Vorläufiger Sitzungskurs, solange der amtliche Schluss der Sitzung fehlt (Owner-Lesart 11.12.2026, core/session-quote.js). */
+    else if (global.VUCore && global.VUCore.SessionQuote) global.VUCore.SessionQuote.attach(api, T);
     return api;
   }
   /* Karte „Ideen-Engine“ auf der Aktienseite: liest das Aktienblatt der Ideen-Engine (technical/data/ideen/<shard>.json,
@@ -1483,13 +1485,13 @@
     /* Ladezeit (06.12.2026): Der Kopfkurs steht, sobald der veroeffentlichte Schluss (kleine Datei) da ist, nicht erst nach dem grossen Instrument-Dokument.
        Zeigt die Tagesreihe spaeter einen neueren Analysebalken, ueberschreibt headP ihn weiter unten (wie bisher). */
     publishedP.then(function (pub0) {
-      if (pub0 && headHost.isConnected && !headPriced) { headPriced = true; head.setPrice({ value: pub0.value, currency: "USD", changePct: isNum(pub0.changePct) ? pub0.changePct : null, changeLabel: "zum Vortag", kind: "close", at: M.dateDe(pub0.date) }); }
+      if (pub0 && headHost.isConnected && !headPriced) { headPriced = true; head.setPrice({ value: pub0.value, currency: "USD", changePct: isNum(pub0.changePct) ? pub0.changePct : null, changeLabel: "zum Vortag", kind: "close", at: M.dateDe(pub0.date), date: pub0.date }); }
     });
     var headP = Promise.all([instrumentP, publishedP]).then(function (r) {
       if (!headHost.isConnected) return;
       var b = r[0].inst.bars, t = b.close.length - 1, pub = r[1], bar = String(b.timestamps[t]).slice(0, 10);
-      if (pub && pub.date >= bar) head.setPrice({ value: pub.value, currency: "USD", changePct: isNum(pub.changePct) ? pub.changePct : null, changeLabel: "zum Vortag", kind: "close", at: M.dateDe(pub.date) });
-      else { var chg = b.close[t] / b.close[t - 1] - 1; head.setPrice({ value: b.close[t], currency: "USD", changePct: isNum(chg) ? chg * 100 : null, changeLabel: "zum Vortag", kind: "close", at: M.dateDe(b.timestamps[t]) }); }
+      if (pub && pub.date >= bar) head.setPrice({ value: pub.value, currency: "USD", changePct: isNum(pub.changePct) ? pub.changePct : null, changeLabel: "zum Vortag", kind: "close", at: M.dateDe(pub.date), date: pub.date });
+      else { var chg = b.close[t] / b.close[t - 1] - 1; head.setPrice({ value: b.close[t], currency: "USD", changePct: isNum(chg) ? chg * 100 : null, changeLabel: "zum Vortag", kind: "close", at: M.dateDe(b.timestamps[t]), date: String(b.timestamps[t]).slice(0, 10) }); }
       if (typeof global.requestAnimationFrame === "function") return new Promise(function (done) { global.requestAnimationFrame(function () { global.requestAnimationFrame(done); }); });
     });
     Promise.all([instrumentP, loadEngines(), loadIndex().catch(function () { return null; }), loadEvidence(), headP]).then(function (r) {

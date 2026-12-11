@@ -1036,7 +1036,7 @@
     var p = raw && raw.price, at = raw && raw.asOf;
     if (!p || typeof p.value !== "number" || !isFinite(p.value) || p.value <= 0 || p.reason || typeof at !== "string") return null;
     var c = raw.changePercent, ch = c && typeof c.value === "number" && !c.reason ? c.value : null;
-    return { value: p.value, currency: "USD", changePct: ch, changeLabel: ch == null ? null : "zum Vortag", kind: "close", at: dateDE(at.slice(0, 10)) };
+    return { value: p.value, currency: "USD", changePct: ch, changeLabel: ch == null ? null : "zum Vortag", kind: "close", at: dateDE(at.slice(0, 10)), date: at.slice(0, 10) };
   }
   function stockHeadFallback(item, name, back, backLabel) {
     return backLink(back, backLabel) + '<header class="hf-shead-plain">' + logo(item, "xl") + "<div><h1>" + esc(name) + "</h1>" +
@@ -1049,6 +1049,8 @@
     if (!ctx) return;
     var slot = document.getElementById("hf-others"), opts = { ctx: ctx, current: "hedgefonds", name: name, back: { href: back, label: backLabel }, others: slot || undefined };
     api = SN.head(host, opts);
+    /* Vorläufiger Sitzungskurs, solange der amtliche Schluss der Sitzung fehlt (Owner-Lesart 11.12.2026, core/session-quote.js). */
+    if (window.VUCore.SessionQuote) window.VUCore.SessionQuote.attach(api, ticker);
     getJSON("/discover/data/stocks/US_REAL/" + encodeURIComponent(ticker) + ".json").then(function (raw) {
       var q = quoteFrom(raw);
       if (!api || !api.el || !api.el.isConnected) return;

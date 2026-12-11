@@ -1175,12 +1175,15 @@
     if (entries.length) priced();
     function setPrice() {
     /* C04: veröffentlichter Schluss (ADR-002) */
-    Promise.all([ser(), X.loadScript('/quant/engines/published-close.js').catch(function () {}), headApi]).then(function (r) {
+    Promise.all([ser(), X.loadScript('/quant/engines/published-close.js').catch(function () {}), headApi, X.loadScript('/core/session-quote.js').catch(function () {})]).then(function (r) {
       var PC = window.VUPublishedClose, s = r[0], hd = r[2]; if (!hd) return; if (!PC) { hd.setPrice(null); headHost.classList.remove('st-r-pending-head'); return; }
       var lp = PC.lastPoint(s, new Date().toISOString().slice(0, 10)); if (!lp) { hd.setPrice(null); headHost.classList.remove('st-r-pending-head'); return; }
       var pts = s.points, prev = pts.length > 1 ? pts[pts.length - 2][1] : null;
       headHost.classList.remove('st-r-pending-head');
-      hd.setPrice({ value: lp.close, currency: lp.currency, changePct: isNum(prev) && prev > 0 ? (lp.close / prev - 1) * 100 : null, changeLabel: 'zum Vortag', kind: 'close', at: dShort(lp.date) });
+      /* Vorläufiger Sitzungskurs, solange der amtliche Schluss der Sitzung fehlt (Owner-Lesart 11.12.2026, core/session-quote.js). */
+      var SQ = window.VUCore && window.VUCore.SessionQuote;
+      if (SQ) SQ.attach(hd, sym);
+      hd.setPrice({ value: lp.close, currency: lp.currency, changePct: isNum(prev) && prev > 0 ? (lp.close / prev - 1) * 100 : null, changeLabel: 'zum Vortag', kind: 'close', at: dShort(lp.date), date: lp.date });
     }).catch(function () { headApi.then(function (h) { if (h) h.setPrice(null); headHost.classList.remove('st-r-pending-head'); }); });
     }
 

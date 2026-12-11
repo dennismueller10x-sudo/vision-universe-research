@@ -58,17 +58,25 @@
     if (st.chart) st.chart.dispose();
     S.chart.mount(host, st.ticker, { label: st.view.name, extended: true,
       extendedReference: function () { var p = st.view && st.view.price; return p && isNum(p.value) && p.date ? { price: p.value, date: String(p.date).slice(0, 10) } : null; },
-      onRange: function (r) {
-      if (state !== st) return;
-      var mv = doc.getElementById("ak-move"), since = doc.getElementById("ak-since"), note = doc.getElementById("ak-chart-note");
-      /* 1T: die amtliche Tagesveränderung zum Vortagesschluss (wie bisher), nicht der letzte 5-Minuten-Kurs. */
-      var pct = r.id === "1T" && st.view.price && isNum(st.view.price.changePct) ? st.view.price.changePct : r.pct;
-      if (mv && isNum(pct)) mv.innerHTML = D.move(pct, true);
-      /* 1T: Uhrzeiten der Achse in deutscher Zeit (assets/vu-stock-sheet.js#loadIntraday) - die Zone steht dabei. */
-      var CS = root.VUCore && root.VUCore.ChartStandard, zone = r.id === "1T" && CS && CS.berlinFromIso ? (CS.berlinFromIso(new Date().toISOString()) || {}).zone : null;
-      if (since) since.textContent = r.label + (zone ? " · Uhrzeiten " + zone : "");
-      if (note && isNum(pct)) note.textContent = F.pct(pct, 1) + " · " + r.label;
-    } }).then(function (c) { if (state === st) st.chart = c; else if (c) c.dispose(); });
+      onRange: function (r) { if (state !== st) return; st.lastRange = r; paintHead(); } }).then(function (c) { if (state === st) st.chart = c; else if (c) c.dispose(); });
+  }
+
+  /* Kopf: Kurs, Pille und Bezugszeile. 1T: die Tagesveränderung zum Vortagesschluss - amtlich, oder solange der amtliche
+     Schluss der laufenden bzw. eben beendeten Hauptsitzung fehlt, der vorläufige Sitzungskurs (Owner-Lesart 11.12.2026,
+     core/session-quote.js: „vorläufig · Stand HH:MM Uhr MEZ“; nie Vor-/Nachbörse). Andere Zeiträume: Bewegung des Charts. */
+  function paintHead() {
+    var st = state, v = st && st.view, r = st && st.lastRange, q = st && st.quote;
+    if (!v || !v.price) return;
+    var px = doc.getElementById("ak-price"), mv = doc.getElementById("ak-move"), since = doc.getElementById("ak-since"), note = doc.getElementById("ak-chart-note");
+    if (px) px.textContent = F.money(q ? q.value : v.price.value, v.price.currency);
+    var day = !r || r.id === "1T";
+    var pct = day ? (q ? q.changePct : isNum(v.price.changePct) ? v.price.changePct : r && r.pct) : r.pct;
+    if (mv && isNum(pct)) mv.innerHTML = D.move(pct, true);
+    /* 1T: Uhrzeiten der Achse in deutscher Zeit (assets/vu-stock-sheet.js#loadIntraday) - die Zone steht dabei. */
+    var CS = root.VUCore && root.VUCore.ChartStandard, zone = r && r.id === "1T" && !q && CS && CS.berlinFromIso ? (CS.berlinFromIso(new Date().toISOString()) || {}).zone : null;
+    var label = r ? r.label : "1 Tag · zum Vortag";
+    if (since) since.textContent = q ? (day ? "1 Tag · " + q.label + " · zum Vortag" : label + " · Kurs " + q.label) : label + (zone ? " · Uhrzeiten " + zone : "");
+    if (note && isNum(pct) && r) note.textContent = F.pct(pct, 1) + " · " + (q && day ? q.label + " · zum Vortag" : r.label);
   }
 
   /* ------------------------------------------------------------- Kacheln */
@@ -347,7 +355,7 @@
     var n = moduleCount(v), note = moduleNote(v), partner = S.ui.comparePartner(v), d = v.modules.discover;
     return '<header class="k-px k-fl k-g12" data-vu-stock="' + esc(v.ticker) + '" data-vu-stock-name="' + esc(v.name) + '">' + D.logo(v.ticker, "x") + '<div class="k-f1" style="min-width:0"><h1 style="margin:0;font-size:34px;line-height:1.02;overflow-wrap:anywhere">' + esc(v.short) + '</h1><div class="k-sm k-mut k-mt4">' + esc([v.what || v.rest, v.ticker].filter(Boolean).join(" · ")) + "</div>" + (v.sector || v.industry ? '<div class="k-sm k-mut k-mt4" id="ak-branche">' + esc([v.sector, v.industry].filter(Boolean).join(" · ")) + "</div>" : "") + "</div>" +
       '<button type="button" class="k-rnd k-tap k-heart" data-vsk-heart="' + esc(v.ticker) + '" aria-pressed="false" style="width:46px;height:46px">' + D.HEART + "</button></header>" +
-      (v.price ? '<div class="k-px k-fl k-g10 k-mt12" style="align-items:flex-end;flex-wrap:wrap"><span class="k-num" style="font-size:52px">' + esc(F.money(v.price.value, v.price.currency)) + '</span><div style="padding-bottom:4px" id="ak-move">' + D.move(v.price.changePct, true) + "</div></div>" +
+      (v.price ? '<div class="k-px k-fl k-g10 k-mt12" style="align-items:flex-end;flex-wrap:wrap"><span class="k-num" style="font-size:52px" id="ak-price">' + esc(F.money(v.price.value, v.price.currency)) + '</span><div style="padding-bottom:4px" id="ak-move">' + D.move(v.price.changePct, true) + "</div></div>" +
         '<div class="k-px k-xs k-b7 k-mut k-mt4" id="ak-since">1 Tag · zum Vortag</div><div class="k-px k-xs k-b7 k-mt4 ak-erweitert" id="ak-erweitert" hidden></div>' : "") +
       '<div id="ak-chart" class="k-px" style="margin-top:6px;position:relative;min-height:230px"></div><span id="ak-chart-note" class="ak-sr" aria-live="polite"></span>' +
       '<div class="k-px k-mt12" id="ak-reel-slot" hidden></div>' +
@@ -382,7 +390,7 @@
     main.setAttribute("aria-busy", "false");
     doc.title = v.name + " (" + v.ticker + ") · Aktie — Vision Universe®";
     S.ui.bindHearts(main);
-    drawChart(); storyLine(); sparks(); reelTeaser(); flowSection(); erweitert();
+    paintHead(); drawChart(); storyLine(); sparks(); reelTeaser(); flowSection(); erweitert();
   }
   /* ------------------------------------------------------- Außerhalb der Hauptsitzung
      Owner-Auftrag 08./10.12.2026 (Tiingo 24x5): unter dem Kurs eine beschriftete Zeile „Nachthandel 131,86 $ −0,73 % ·
@@ -469,6 +477,7 @@
       if (!src.detail && !src.watch) { st.pending = null; clearContext(ticker); blank("Keine Daten zu " + ticker, "Für dieses Kürzel liegt keine Aktie vor."); return; }
       st.src = src; st.view = S.model.summarize(src);
       fill();
+      if (S.data.sessionQuote) S.data.sessionQuote(ticker, st.view.price).then(function (q) { if (state !== st || !q) return; st.quote = q; paintHead(); });
       loadReelContent(st);
       loadFlow(st);
       var hedge = hedgeOf(ticker).then(function (h) { if (state !== st || !h) return; st.src.hedge = h; st.view = S.model.summarize(st.src); refreshModules(); });
