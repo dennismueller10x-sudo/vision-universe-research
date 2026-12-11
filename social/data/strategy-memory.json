@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-08T06:42:00.638Z",
+  "generatedAt": "2026-12-11T06:41:09.758Z",
   "currentVersionId": "strategy_initial",
   "versions": [
     {
@@ -341,6 +341,160 @@
       ],
       "previousRegime": "BOOTSTRAP",
       "transitionReason": "Uebergang BOOTSTRAP -> BOOTSTRAP, ausgeloest durch gemessene Evidenz: 25 Beitraege. Kein Datum, keine Handeingabe."
+    },
+    {
+      "evidenceRegime": "BOOTSTRAP",
+      "assessedAt": "2026-12-11T06:41:09.758Z",
+      "sampleSize": 39,
+      "cohorts": [
+        {
+          "cohort": "REEL",
+          "regime": "GROWING",
+          "sampleSize": 24,
+          "activeDimensions": [
+            "reach",
+            "engagement",
+            "retention",
+            "shares",
+            "saves"
+          ],
+          "activeWeightShare": 0.68,
+          "excluded": [
+            {
+              "dimension": "followerConversion",
+              "state": "NOT_APPLICABLE",
+              "reason": "Die Plattform meldet diese Groesse fuer diesen Medientyp nicht."
+            },
+            {
+              "dimension": "quality",
+              "state": "NO_INPUT",
+              "reason": "Interne Bewertung, die nur fuer selbst erzeugte Beitraege vorliegt. Fuer uebernommene Bestandsbeitraege gibt es sie nicht — das ist kein Messfehler."
+            },
+            {
+              "dimension": "brandFit",
+              "state": "NO_INPUT",
+              "reason": "Interne Bewertung, die nur fuer selbst erzeugte Beitraege vorliegt. Fuer uebernommene Bestandsbeitraege gibt es sie nicht — das ist kein Messfehler."
+            },
+            {
+              "dimension": "strategicValue",
+              "state": "NO_INPUT",
+              "reason": "Interne Bewertung, die nur fuer selbst erzeugte Beitraege vorliegt. Fuer uebernommene Bestandsbeitraege gibt es sie nicht — das ist kein Messfehler."
+            }
+          ],
+          "baselineSufficient": true,
+          "methodologyVersion": "1.0.0+growing.reel",
+          "reason": "Von der kanonischen Gewichtung sind 68 % belegt, bei 24 Beitraegen. Fuer GROWING genuegt das; fuer die naechste Stufe fehlen Gewichtung 68 % von 85 % und Stichprobe 24 von 50 (Ziel: MATURE)."
+        },
+        {
+          "cohort": "CAROUSEL",
+          "regime": "BOOTSTRAP",
+          "sampleSize": 12,
+          "activeDimensions": [
+            "reach",
+            "engagement"
+          ],
+          "activeWeightShare": 0.24,
+          "excluded": [
+            {
+              "dimension": "retention",
+              "state": "NOT_APPLICABLE",
+              "reason": "Die Plattform meldet diese Groesse fuer diesen Medientyp nicht."
+            },
+            {
+              "dimension": "shares",
+              "state": "DEGENERATE",
+              "reason": "Alle 12 Werte sind 0. Eine Groesse, die nicht unterscheidet, kann keinen Beitrag von einem anderen trennen — als 0-Leistung gelesen wuerde sie jeden abwerten."
+            },
+            {
+              "dimension": "saves",
+              "state": "DEGENERATE",
+              "reason": "Alle 12 Werte sind 0. Eine Groesse, die nicht unterscheidet, kann keinen Beitrag von einem anderen trennen — als 0-Leistung gelesen wuerde sie jeden abwerten."
+            },
+            {
+              "dimension": "followerConversion",
+              "state": "DEGENERATE",
+              "reason": "Alle 12 Werte sind 0. Eine Groesse, die nicht unterscheidet, kann keinen Beitrag von einem anderen trennen — als 0-Leistung gelesen wuerde sie jeden abwerten."
+            },
+            {
+              "dimension": "quality",
+              "state": "NO_INPUT",
+              "reason": "Interne Bewertung, die nur fuer selbst erzeugte Beitraege vorliegt. Fuer uebernommene Bestandsbeitraege gibt es sie nicht — das ist kein Messfehler."
+            },
+            {
+              "dimension": "brandFit",
+              "state": "NO_INPUT",
+              "reason": "Interne Bewertung, die nur fuer selbst erzeugte Beitraege vorliegt. Fuer uebernommene Bestandsbeitraege gibt es sie nicht — das ist kein Messfehler."
+            },
+            {
+              "dimension": "strategicValue",
+              "state": "NO_INPUT",
+              "reason": "Interne Bewertung, die nur fuer selbst erzeugte Beitraege vorliegt. Fuer uebernommene Bestandsbeitraege gibt es sie nicht — das ist kein Messfehler."
+            }
+          ],
+          "baselineSufficient": true,
+          "methodologyVersion": "1.0.0+bootstrap.carousel",
+          "reason": "Von der kanonischen Gewichtung sind 24 % belegt, bei 12 Beitraegen. Fuer BOOTSTRAP genuegt das; fuer die naechste Stufe fehlen Gewichtung 24 % von 45 % und Stichprobe 12 von 20 (Ziel: GROWING)."
+        },
+        {
+          "cohort": "IMAGE",
+          "regime": "BOOTSTRAP",
+          "sampleSize": 3,
+          "activeDimensions": [],
+          "activeWeightShare": 0,
+          "excluded": [
+            {
+              "dimension": "reach",
+              "state": "INSUFFICIENT_EVIDENCE",
+              "reason": "Nur 3 Messwerte; ab 5 entsteht eine Vergleichsbasis."
+            },
+            {
+              "dimension": "engagement",
+              "state": "INSUFFICIENT_EVIDENCE",
+              "reason": "Nur 3 Messwerte; ab 5 entsteht eine Vergleichsbasis."
+            },
+            {
+              "dimension": "retention",
+              "state": "NOT_APPLICABLE",
+              "reason": "Die Plattform meldet diese Groesse fuer diesen Medientyp nicht."
+            },
+            {
+              "dimension": "shares",
+              "state": "INSUFFICIENT_EVIDENCE",
+              "reason": "Nur 3 Messwerte; ab 5 entsteht eine Vergleichsbasis."
+            },
+            {
+              "dimension": "saves",
+              "state": "INSUFFICIENT_EVIDENCE",
+              "reason": "Nur 3 Messwerte; ab 5 entsteht eine Vergleichsbasis."
+            },
+            {
+              "dimension": "followerConversion",
+              "state": "INSUFFICIENT_EVIDENCE",
+              "reason": "Nur 3 Messwerte; ab 5 entsteht eine Vergleichsbasis."
+            },
+            {
+              "dimension": "quality",
+              "state": "NO_INPUT",
+              "reason": "Interne Bewertung, die nur fuer selbst erzeugte Beitraege vorliegt. Fuer uebernommene Bestandsbeitraege gibt es sie nicht — das ist kein Messfehler."
+            },
+            {
+              "dimension": "brandFit",
+              "state": "NO_INPUT",
+              "reason": "Interne Bewertung, die nur fuer selbst erzeugte Beitraege vorliegt. Fuer uebernommene Bestandsbeitraege gibt es sie nicht — das ist kein Messfehler."
+            },
+            {
+              "dimension": "strategicValue",
+              "state": "NO_INPUT",
+              "reason": "Interne Bewertung, die nur fuer selbst erzeugte Beitraege vorliegt. Fuer uebernommene Bestandsbeitraege gibt es sie nicht — das ist kein Messfehler."
+            }
+          ],
+          "baselineSufficient": false,
+          "methodologyVersion": "1.0.0+bootstrap.image",
+          "reason": "Von der kanonischen Gewichtung sind 0 % belegt, bei 3 Beitraegen. Fuer BOOTSTRAP genuegt das; fuer die naechste Stufe fehlen Gewichtung 0 % von 45 % und Stichprobe 3 von 20 (Ziel: GROWING)."
+        }
+      ],
+      "previousRegime": "BOOTSTRAP",
+      "transitionReason": "Uebergang BOOTSTRAP -> BOOTSTRAP, ausgeloest durch gemessene Evidenz: 39 Beitraege. Kein Datum, keine Handeingabe."
     }
   ],
   "currentRegime": "BOOTSTRAP"
