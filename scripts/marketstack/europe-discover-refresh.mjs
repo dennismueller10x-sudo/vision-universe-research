@@ -112,7 +112,7 @@ export function europeDelistings(notices,catalog,now){
  const today=new Date(now).toISOString().slice(0,10),min=notices.policy.minSessionsWithoutClose,byId=new Map(catalog.securities.map(s=>[s.securityId,s])),out=[];
  for(const n of notices.notices){const s=byId.get(n?.securityId),l=s?.listings?.[0];
   if(!s||!l||n.isin!==s.isin||n.providerSymbol!==l.providerSymbol||n.mic!==l.mic||!Array.isArray(n.sources)||!n.sources.length||!n.sources.every(x=>typeof x?.url==='string'&&x.url.startsWith('https://')))throw Error('EUROPE_DELISTING_NOTICE_NOT_BOUND:'+n?.securityId);
-  const last=l.discoverChart.lastDate,sessions=Calendar.sessions(l.mic,shift(last,1),today).filter(x=>x.date>last&&x.date<=today).length;
+  const last=l.discoverChart.lastDate,sessions=shift(last,1)>today?0:Calendar.sessions(l.mic,shift(last,1),today).filter(x=>x.date>last&&x.date<=today).length;
   const effective=typeof n.effectiveDate==='string'&&n.effectiveDate<=today;
   out.push({securityId:s.securityId,isin:s.isin,ticker:l.ticker,providerSymbol:l.providerSymbol,mic:l.mic,kind:n.kind,announcedAt:n.announcedAt,effectiveDate:n.effectiveDate??null,lastPublishedClose:last,sessionsWithoutClose:sessions,minSessionsWithoutClose:min,
    status:effective||sessions>=min?'DELISTED':'ANNOUNCED',basis:effective?'EFFECTIVE_DATE_REACHED':sessions>=min?'NOTICE_AND_NO_CLOSE':'NOTICE_ONLY',noticeSha256:hash(n)});}

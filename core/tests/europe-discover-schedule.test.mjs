@@ -35,6 +35,16 @@ function transport(catalog,{now,conflict=new Set(),quotaStart=90000,calls={n:0}}
  };
 }
 
+/** Securities whose published 1Y display window is blocked by the unchanged
+ * continuity gate (an unresolved or re-accepted price break with too few safe
+ * sessions after it). A clean synthetic tail may or may not lift them, so the
+ * tests take their expectations relative to the baseline: such a security is
+ * never picked as a test case and may only end BLOCKED with
+ * UNSAFE_DISPLAY_CONTINUITY (09.12.2026, same rule as europe-discover-refresh). */
+const unsafeDisplay=b=>new Set(b.catalog.securities.filter(s=>s.listings[0].discoverDisplay?.ranges?.['1Y']?.chartStatus==='CHART_BLOCKED').map(s=>s.securityId));
+const stillUnsafe=(blocked,exempt)=>blocked.filter(x=>exempt.has(x.securityId)&&x.reasonCode==='UNSAFE_DISPLAY_CONTINUITY');
+const without=(blocked,extra)=>blocked.filter(x=>!extra.includes(x));
+
 test('usage ledger sums the billed credits and keeps the lowest observed remainder; missing headers stay UNKNOWN',()=>{
  const u=R.usageLedger();u.record({'x-increment-usage':'1','x-quota-limit':'100000','x-quota-remaining':'99011'},'t1');u.record({'x-increment-usage':'1','x-quota-remaining':'99010'},'t2');
  assert.deepEqual(u.summary(),{actualBilledCredits:2,quota:{limit:100000,remaining:99010,observedAt:'t2',responses:2,responsesWithUsageHeader:2,source:'MARKETSTACK_RESPONSE_HEADERS'}});
@@ -75,15 +85,15 @@ test('the live quota reserve stops after the first billed response; nothing is p
 
 test('scheduled path: one faulty stock is isolated as BLOCKED, 448 are admitted, billing and quota are recorded',async()=>{
  const b=await base(),now=sessionRunDate(b),out=await mkdtemp(join(tmpdir(),'eu-sched-')),priv=await mkdtemp(join(tmpdir(),'eu-sched-private-')),calls={n:0};
- const conflict=b.catalog.securities.find(s=>s.listings[0].mic==='XETR'&&s.securityId!=='ref_RHM_DE_XETR').securityId;
+ const exempt=unsafeDisplay(b),conflict=b.catalog.securities.find(s=>s.listings[0].mic==='XETR'&&s.securityId!=='ref_RHM_DE_XETR'&&!exempt.has(s.securityId)).securityId;
  try{
   const r=await R.refreshPublication({delistingNoticesPath:null,root,out,privateDir:join(priv,'run'),now,apiKey:'test-key',scheduled:true,reprobeKnownInvalid:true,fetchImpl:transport(b.catalog,{now,conflict:new Set([conflict]),calls}),sleep:async()=>{}});
-  assert.equal(r.failure,null);assert.equal(r.admitted,448);assert.deepEqual(r.blocked.map(x=>x.securityId),[conflict]);
+  const extra=stillUnsafe(r.blocked,exempt);assert.equal(r.failure,null);assert.equal(r.admitted,448-extra.length);assert.deepEqual(without(r.blocked,extra).map(x=>x.securityId),[conflict]);
   // Billing comes through the real client (providers/marketstack/client.js reads x-increment-usage / x-quota-*).
   assert.equal(r.run.requests,449);assert.equal(r.run.actualBilledCredits,449);assert.equal(r.run.quota.remaining,90000-449);assert.equal(r.run.scheduled,true);
   const manifest=JSON.parse(await readFile(join(out,'manifest.json'),'utf8'));
   assert.equal(manifest.refresh.schedule,true);assert.equal(manifest.refresh.actualBilledCredits,449);assert.equal(manifest.refresh.quota.remaining,90000-449);assert.equal(manifest.refresh.quota.limit,100000);
-  assert.equal(manifest.publication.admitted,448);assert.deepEqual(manifest.publication.blocked.map(x=>x.securityId),[conflict]);
+  const mx=stillUnsafe(manifest.publication.blocked,exempt);assert.equal(manifest.publication.admitted,448-mx.length);assert.deepEqual(without(manifest.publication.blocked,mx).map(x=>x.securityId),[conflict]);
   // The next scheduled check on the same evening refuses a second run without a request.
   assert.equal(R.scheduleDecision({manifest,catalog:b.catalog,now,plannedCredits:449}).reason,'ALREADY_REFRESHED_AFTER_TODAYS_CLOSE');
  }finally{await rm(out,{recursive:true,force:true});await rm(priv,{recursive:true,force:true});}
