@@ -27,7 +27,6 @@
 })(typeof globalThis !== "undefined" ? globalThis : this, function (root) {
   "use strict";
 
-  var INDEX = "/quant/data/market/intraday/index.json";
   var PATTERN = "/quant/data/market/intraday/<sessionDate>/<securityId>.json";
   /* Vortagesschluss des Snapshots und veröffentlichter Schluss müssen zusammenpassen; sonst fehlt eine Sitzung
      (veralteter Schluss) oder ein Split liegt dazwischen - dann kein vorläufiger Kurs, es gilt der amtliche. */
@@ -98,40 +97,77 @@
   /** „09.12.2026“ (Kopfdatum der Seiten) -> „2026-12-09“; kurze Formen ohne Jahr gelten nicht (kein geratenes Jahr). */
   function deDay(s) { var m = /^(\d{2})\.(\d{2})\.(\d{4})$/.exec(String(s || "").trim()); return m ? m[3] + "-" + m[2] + "-" + m[1] : null; }
 
-  /* ----------------------------------------------------------------- Laden */
+  /* ----------------------------------------------------------------- Laden
+     Kein Verzeichnis (index.json, 600 KB): gebraucht wird nur die Sitzung NACH dem veröffentlichten Schluss. Gefragt wird
+     deshalb direkt nach den Werktagen nach dem Schlussdatum bis heute (New York; heute erst ab der Eröffnung), jüngster
+     zuerst, höchstens drei. Liegt kein Werktag dazwischen (amtlicher Schluss aktuell, vor der Eröffnung, Wochenende),
+     gibt es keine Anfrage. Meldet die Seite eine eigene Quelle an (registerSource; der Tagesverlauf-Hub
+     discover/ui/live-hub.js auf der Quant-Aktienseite), liest der Kopf deren Snapshot mit, statt selbst zu laden. */
   var cache = {};
   function fetchJSON(path) {
     if (!root.fetch) return Promise.resolve(null);
     return root.fetch(path, { credentials: "omit" }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
   }
+  /** New Yorker Datum und Minute des Tages zum Zeitpunkt ms. */
+  function nyNow(ms) {
+    var parts = {};
+    try {
+      new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hourCycle: "h23" })
+        .formatToParts(new Date(ms)).forEach(function (x) { parts[x.type] = x.value; });
+    } catch (e) { return null; }
+    return { day: parts.year + "-" + parts.month + "-" + parts.day, minute: (+parts.hour % 24) * 60 + +parts.minute };
+  }
+  /** Mögliche Sitzungen nach after (YYYY-MM-DD) bis heute, jüngste zuerst, Wochenenden ausgelassen. */
+  function sessionsAfter(after, ms) {
+    var n = nyNow(ms == null ? Date.now() : ms), out = [];
+    if (!n || !isDay(after)) return out;
+    var d = new Date(n.day + "T12:00:00Z");
+    if (n.minute < 9 * 60 + 30) d = new Date(d.getTime() - 864e5);
+    for (var i = 0; i < 10 && out.length < 3; i++, d = new Date(d.getTime() - 864e5)) {
+      var iso = d.toISOString().slice(0, 10);
+      if (iso <= after) break;
+      var wd = d.getUTCDay();
+      if (wd !== 0 && wd !== 6) out.push(iso);
+    }
+    return out;
+  }
+  var source = null;
+  /** Quelle der Seite anmelden: fn(ticker) -> Promise<Snapshot|null> (null abmelden). */
+  function registerSource(fn) { source = typeof fn === "function" ? fn : null; }
   /**
-   * Jüngster Intraday-Snapshot einer US-Aktie (Index -> Pfad -> Snapshot), je Kürzel eine Minute gemerkt.
-   * opt: {getJSON(path) -> Promise, identity (core/identity.js)}.
+   * Snapshot der jüngsten Sitzung nach dem Schlussdatum after (oder null), je Kürzel und Datum eine Minute gemerkt.
+   * opt: {getJSON(path), identity (core/identity.js), now (ms), waitSource (ms: so lange auf die Quelle der Seite warten)}.
    */
-  function loadSnapshot(ticker, opt) {
+  function loadSnapshot(ticker, after, opt) {
     var o = opt || {}, get = o.getJSON || fetchJSON, t = String(ticker || "").toUpperCase();
     var I = o.identity || (root.VUCore && root.VUCore.Identity);
-    if (!t) return Promise.resolve(null);
-    var hit = cache[t];
+    var days = sessionsAfter(after, o.now);
+    if (!t || !days.length) return Promise.resolve(null);
+    var key = t + "|" + after, hit = cache[key];
     if (hit && Date.now() - hit.at < 60000) return hit.p;
-    var p = Promise.resolve(get(INDEX)).then(function (ix) {
-      if (!ix) return null;
-      var e = ix.entries && ix.entries[t], path = e && e.path;
-      if (!path && ix.available && I && I.securityIdForTicker) {
-        var dates = Object.keys(ix.available).sort();
-        for (var i = dates.length - 1; i >= 0 && !path; i--) if ((ix.available[dates[i]] || []).indexOf(t) >= 0)
-          path = String(ix.pathPattern || PATTERN).replace("<sessionDate>", dates[i]).replace("<securityId>", I.securityIdForTicker(t));
-      }
-      return path ? get(path) : null;
+    function direct() {
+      if (!I || !I.securityIdForTicker) return Promise.resolve(null);
+      var id = I.securityIdForTicker(t);
+      return days.reduce(function (pr, day) {
+        return pr.then(function (s) { return s || Promise.resolve(get(PATTERN.replace("<sessionDate>", day).replace("<securityId>", id))).catch(function () { return null; }); });
+      }, Promise.resolve(null));
+    }
+    var p = new Promise(function (done) {
+      var bis = Date.now() + (o.waitSource || 0);
+      (function warte() {
+        if (source) return done(Promise.resolve(source(t)).catch(function () { return null; }));
+        if (Date.now() < bis) return setTimeout(warte, 250);
+        done(direct());
+      })();
     }).then(function (s) { return s && Array.isArray(s.points) ? s : null; }).catch(function () { return null; });
-    cache[t] = { at: Date.now(), p: p };
+    cache[key] = { at: Date.now(), p: p };
     return p;
   }
 
   /** Vorläufigen Kurs für ticker laden: Promise<provisional|null>. */
   function load(ticker, official, opt) {
     if (!official || !isDay(official.date)) return Promise.resolve(null);
-    return loadSnapshot(ticker, opt).then(function (s) { return provisional(official, s); });
+    return loadSnapshot(ticker, official.date, opt).then(function (s) { return provisional(official, s); });
   }
 
   /**
@@ -142,15 +178,14 @@
    */
   function attach(head, ticker, initial, opt) {
     if (!head || typeof head.setPrice !== "function" || head.__vuSessionQuote) return head;
-    var set = head.setPrice, snapP = null, last = null;
+    var set = head.setPrice, last = null;
     head.__vuSessionQuote = true;
     head.setPrice = function (p) {
       last = p;
       set.call(head, p);
       var day = p && (isDay(p.date) ? p.date : deDay(p.at));
       if (!p || p.kind !== "close" || !day || p.currency && p.currency !== "USD") return;
-      if (!snapP) snapP = loadSnapshot(ticker, opt);
-      snapP.then(function (s) {
+      loadSnapshot(ticker, day, opt).then(function (s) {
         if (last !== p) return;
         var q = provisional({ value: p.value, date: day }, s);
         if (q) set.call(head, headPrice(q, "USD"));
@@ -161,5 +196,5 @@
   }
 
   return { provisional: provisional, headPrice: headPrice, regularPoints: regularPoints, berlinTime: berlinTime,
-    loadSnapshot: loadSnapshot, load: load, attach: attach, BASE_TOLERANCE: BASE_TOLERANCE };
+    loadSnapshot: loadSnapshot, registerSource: registerSource, sessionsAfter: sessionsAfter, load: load, attach: attach, BASE_TOLERANCE: BASE_TOLERANCE };
 });

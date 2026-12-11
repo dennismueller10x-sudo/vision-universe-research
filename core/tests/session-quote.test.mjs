@@ -66,16 +66,31 @@ test("SQ-8 Modulkopf: attach ersetzt einen amtlichen Schluss durch den jüngeren
   const shown = [];
   const head = { setPrice(p) { shown.push(p); } };
   const s = snap([["15:55", 125.44]]);
-  const getJSON = async (path) => path.endsWith("index.json") ? { entries: { NVDA: { path: "/x/NVDA.json" } } } : s;
-  SQ.attach(head, "NVDA", null, { getJSON });
+  const asked = [];
+  const getJSON = async (path) => { asked.push(path); return path === "/quant/data/market/intraday/2026-12-10/ref_NVDA.json" ? s : null; };
+  const identity = { securityIdForTicker: (t) => "ref_" + t };
+  SQ.attach(head, "NVDA", null, { getJSON, identity, now: Date.parse("2026-12-10T22:20:00Z") });
   head.setPrice({ value: 132.82, currency: "USD", changePct: 2.28, changeLabel: "zum Vortag", kind: "close", at: "09.12.2026" });
   await new Promise((r) => setTimeout(r, 10));
   const last = shown[shown.length - 1];
   assert.equal(last.value, 125.44);
   assert.equal(last.kind, "vorläufig · Stand 21:55 Uhr MEZ");
   assert.equal(last.changeLabel, "zum Vortag");
+  assert.deepEqual(asked, ["/quant/data/market/intraday/2026-12-10/ref_NVDA.json"], "kein Verzeichnis, nur die eine Sitzungsdatei");
   shown.length = 0;
   head.setPrice({ value: 130, currency: "USD", kind: "delayed", at: "21:50" });
   await new Promise((r) => setTimeout(r, 10));
   assert.equal(shown.length, 1);
+});
+
+test("SQ-9 Sitzungen nach dem Schlussdatum: vor der Eröffnung und am Wochenende keine Anfrage", () => {
+  // Do 10.12. 23:20 MEZ = 17:20 New York: Schluss 09.12. -> Sitzung 10.12.
+  assert.deepEqual(SQ.sessionsAfter("2026-12-09", Date.parse("2026-12-10T22:20:00Z")), ["2026-12-10"]);
+  // Fr 11.12. 08:00 MEZ = 02:00 New York, Schluss 10.12. veröffentlicht -> nichts zu laden
+  assert.deepEqual(SQ.sessionsAfter("2026-12-10", Date.parse("2026-12-11T07:00:00Z")), []);
+  // Fr 11.12. 17:00 MEZ = 11:00 New York -> Sitzung 11.12.
+  assert.deepEqual(SQ.sessionsAfter("2026-12-10", Date.parse("2026-12-11T16:00:00Z")), ["2026-12-11"]);
+  // Sa 12.12., Schluss Fr 11.12. -> nichts; Mo 14.12. vor der Eröffnung, Schluss Do 10.12. (EOD Fr fehlt) -> Fr
+  assert.deepEqual(SQ.sessionsAfter("2026-12-11", Date.parse("2026-12-12T15:00:00Z")), []);
+  assert.deepEqual(SQ.sessionsAfter("2026-12-10", Date.parse("2026-12-14T12:00:00Z")), ["2026-12-11"]);
 });
