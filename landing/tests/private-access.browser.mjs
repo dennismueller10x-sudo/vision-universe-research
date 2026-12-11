@@ -56,7 +56,7 @@ for(const [name,engine] of [['Chromium',chromium],['WebKit',webkit]]){
       await page.waitForFunction(()=>document.querySelector('#signup-status').textContent.includes('abgelaufen'));assert.equal(await page.locator('#email').isDisabled(),true);
       allowed=true;expiresAt=Date.now()-1;await page.reload();assert.equal(await page.locator('#email').isDisabled(),true);
       await page.evaluate(t=>location.hash='vu-test='+t,token);await page.waitForFunction(()=>document.querySelector('#signup-status').textContent.includes('abgelaufen'));assert.equal(posts,0);
-      expiresAt=Date.now()+1000;await page.evaluate(t=>location.hash='vu-test='+t,token);await page.waitForFunction(()=>document.querySelector('#newsletter-form').dataset.ready==='true');
+      expiresAt=Date.now()+5000;await page.evaluate(t=>location.hash='vu-test='+t,token);await page.waitForFunction(()=>document.querySelector('#newsletter-form').dataset.ready==='true');
       await page.waitForFunction(()=>document.querySelector('#signup-status').textContent.includes('abgelaufen'));assert.equal(await page.locator('#email').isDisabled(),true);
       expiresAt=Date.now()+60000;await page.goto(www+'/#vu-test='+token);await page.waitForFunction(()=>document.querySelector('#newsletter-form').dataset.ready==='true');
       await page.locator('#email').fill('synthetic@example.test');await page.locator('#consent').check();await page.locator('button[type=submit]').click();

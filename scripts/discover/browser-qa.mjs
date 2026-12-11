@@ -23,6 +23,14 @@ const base=arg('url','http://127.0.0.1:8765').replace(/\/$/,'');
 const out=arg('out','/tmp/discover-qa');await mkdir(out,{recursive:true});
 const engine=arg('engine','chromium');assert(['chromium','webkit'].includes(engine));
 const browser=await playwright[engine].launch({headless:true,...(engine==='chromium'?{executablePath:process.env.CHROMIUM_PATH||undefined}:{})});
+/* WebKit meldet einen beim Seitenwechsel oder Neuladen abgebrochenen Abruf als Seitenfehler "<url> due to access control
+   checks.", auch wenn die Seite den Fehler abfaengt (.catch). Gleiche Herkunft kann keinen echten CORS-Fehler haben.
+   Solche Meldungen zaehlen nur nicht, wenn genau dieser Abruf nachweislich abgebrochen wurde (requestfailed); jede andere
+   Meldung bleibt ein Fehler. Anlass: 09./10.12.2026 rot auf main und PRs (reel-content/CSCO.json, hedgefonds/data/stocks,
+   discover-series-long/ref_CSCO.json), obwohl quiet() vor jedem reload wartet. */
+const abgebrochen=new Set();
+const merkeAbbruch=r=>{try{const u=new URL(r.url());if(u.origin===new URL(base).origin)abgebrochen.add(u.pathname);}catch{}};
+const istAbbruchMeldung=(message,pfade)=>{const m=/[^\s/]+(\/\S*?)(?:\?\S*)? due to access control checks\.$/.exec(String(message||''));return Boolean(m&&pfade.has(m[1]));};
 const checks=[],errors=[],shots=[],performance=[],accessibility=[],firstScreenEvidence=[],interactionEvidence=[],screenshotEvidence=[],designEvidence=[];
 let axePath;try{axePath=require.resolve('axe-core/axe.min.js');}catch{}
 async function a11y(page,key){if(!axePath)throw Error('axe-core required for accessibility gate');await page.addScriptTag({path:axePath});const result=await page.evaluate(()=>axe.run(document,{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa']}}));accessibility.push({key,violations:result.violations,incomplete:result.incomplete});assert.deepEqual(result.violations.filter(v=>['critical','serious'].includes(v.impact)).map(v=>({id:v.id,nodes:v.nodes.map(n=>n.target)})),[]);}
@@ -122,7 +130,7 @@ for(const width of (engine==='webkit'?[390]:[320,390,1440]))for(const colorSchem
  const ctx=await browser.newContext({viewport:{width,height:width<500?844:900},colorScheme,hasTouch:width<500,isMobile:width<500,deviceScaleFactor:1});
  await ctx.addInitScript(()=>{window.__dv2Vitals={cls:0,longTasks:0,longTaskMs:0,shiftSources:[]};try{new PerformanceObserver(list=>list.getEntries().forEach(e=>{if(!e.hadRecentInput){window.__dv2Vitals.cls+=e.value;window.__dv2Vitals.shiftSources.push({value:e.value,sources:(e.sources||[]).map(s=>({node:s.node?.className||s.node?.tagName,previousRect:s.previousRect,currentRect:s.currentRect}))});}})).observe({type:'layout-shift',buffered:true});new PerformanceObserver(list=>list.getEntries().forEach(e=>{window.__dv2Vitals.longTasks++;window.__dv2Vitals.longTaskMs+=e.duration;})).observe({type:'longtask',buffered:true});}catch{}});
  const page=await ctx.newPage();const key=width+'-'+colorScheme+(engine==='webkit'?'-webkit':'');
- page.on('pageerror',e=>errors.push({key,message:e.message}));
+ page.on('pageerror',e=>errors.push({key,message:e.message}));page.on('requestfailed',merkeAbbruch);
  /* Offene Abrufe der Seite zählen: Ein Hash-Wechsel wartet in Playwright nicht auf networkidle, ein reload direkt danach bricht
     laufende Abrufe ab (WebKit meldet sie als Seitenfehler „access control checks“). Vor jedem reload erst ruhig werden lassen. */
  const inflight=new Set();page.on('request',r=>inflight.add(r));page.on('requestfinished',r=>inflight.delete(r));page.on('requestfailed',r=>inflight.delete(r));
@@ -433,7 +441,7 @@ for(const width of (engine==='webkit'?[390]:[320,390,1440]))for(const colorSchem
  if(engine==='chromium'&&width===390&&colorScheme==='dark')await check(key+' deep session resume loads a bounded canonical suffix',async()=>{
   const feed=await (await page.request.get(base+'/discover/data/feed/US_REAL.json')).json();const position=Math.min(120,feed.order.length-24);
   await page.evaluate(index=>window.VUDiscover.memory.setPosition('feed:US_REAL',index),position);
-  const deep=await ctx.newPage(),requests=[];deep.on('pageerror',error=>errors.push({key:key+'-deep-resume',message:error.message}));deep.on('request',request=>{if(new URL(request.url()).pathname.startsWith('/discover/data/stocks/US_REAL/'))requests.push(request.url());});
+  const deep=await ctx.newPage(),requests=[];deep.on('pageerror',error=>errors.push({key:key+'-deep-resume',message:error.message}));deep.on('requestfailed',merkeAbbruch);deep.on('request',request=>{if(new URL(request.url()).pathname.startsWith('/discover/data/stocks/US_REAL/'))requests.push(request.url());});
   try{await deep.goto(base+'/discover/#/swipen',{waitUntil:'networkidle'});await deep.locator('.v2-feed-resume').waitFor();await waitCounter(deep,position+1);
    assert.equal((await visibleFeedStock(deep)).symbol,feed.order[position].s);assert(requests.length<=4,'Deep resume fetched '+requests.length+' stock bundles');
    interactionEvidence.push({key,type:'deep-feed-resume',position,stockRequests:requests.length});await screenshot(deep,key+'-feed-deep-resume');}finally{await deep.close();}
@@ -521,7 +529,7 @@ await check('direct links to lazy-loaded routes render on every fresh load',asyn
  }
  assert.deepEqual(failures,[]);
 });
-await check('no uncaught page errors',async()=>assert.deepEqual(errors,[]));
+await check('no uncaught page errors',async()=>assert.deepEqual(errors.filter(e=>!(engine==='webkit'&&istAbbruchMeldung(e.message,abgebrochen))),[]));
 }catch(e){checks.push({name:'browser suite completion',pass:false,error:e.stack||e.message});}finally{await browser.close();}
 const report={status:checks.every(x=>x.pass)?'PASS':'FAIL',checks,errors,shots,performance,designEvidence,limitations:['Five-second check is an automated content heuristic, not an independent human usability test.','Premium feel still requires the documented screenshot critique; material and composition checks only provide objective evidence.','A closed-market run cannot prove receipt of a new regular-session realtime tick.','Automated structural checks are not a WCAG certification.','Local resource measurements are not a production latency SLA.']};
 report.engine=engine;report.knownDefects=known.summary();known.report('browser-qa '+engine);report.firstScreenEvidence=firstScreenEvidence;report.interactionEvidence=interactionEvidence;report.screenshotEvidence=screenshotEvidence;
