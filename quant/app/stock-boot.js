@@ -41,15 +41,22 @@
      Prüfung 29.11.2026: Die Kursansicht golden-preview/daily/<id>.chart.json gibt es nur für die Titel mit voller Historie
      (development-preview.json#fullHistory). Der Vorab-Abruf kennt diese Liste nicht und fragte sie für jede Aktie an (404):
      er entfällt hier; product-services.js ruft sie für die Titel der Liste selbst ab. */
+  var warmLater=null;
   (function warm(){
     var map=w.__vuEarly=w.__vuEarly||{},tech=(ticker+'_').slice(0,2).replace(/[^A-Z0-9._-]/g,'_'),P='/quant/data/';
-    [P+'universe/instruments/'+key+'.json',P+'universe/capability-shards/'+key+'.json',P+'market/factors/product-shards/'+key+'.json',
-     P+'product/universe-list-shards/'+key+'.json','/discover/data/stocks/US_REAL/'+ticker+'.json',
-     P+'product/technical-signals-v1/by-ticker/'+ticker+'.json.gz',P+'product/pattern-match-v1/'+tech+'.json.gz',P+'product/factor-evidence-v1/'+tech+'.json.gz',
-     P+'product/setup-observations-v1/'+tech+'.json.gz',P+'product/radar-ticker-v1/'+tech+'.json.gz'].forEach(function(path){
+    function go(path){
       if(map[path])return;var f=fetch(path,{cache:'no-cache',priority:'low'});f.catch(function(){});map[path]=f;
       setTimeout(function(){if(map[path]===f)delete map[path];},30000);
-    });
+    }
+    [P+'universe/instruments/'+key+'.json',P+'universe/capability-shards/'+key+'.json',P+'market/factors/product-shards/'+key+'.json',
+     P+'product/universe-list-shards/'+key+'.json',P+'product/setup-observations-v1/'+tech+'.json.gz',P+'product/radar-ticker-v1/'+tech+'.json.gz'].forEach(go);
+    /* Ladezeit 11.12.2026: Die vier grossen Abrufe (Signale ~114 KB, Muster, Faktor-Belege, Discover-Seite; zusammen ~170 KB) liest erst
+       das Aktienpaket (~4,4 s). Sie teilten sich die Leitung mit stock.css, auf das der Kurs im Kopf (LCP) wartet (Monitor 4x 2580-2600 ms,
+       stock.css 7,6 KB brauchte 530 ms). Sie starten jetzt, sobald Kopfdaten und Stile da sind (unten nach data). */
+    warmLater=function(){
+      ['/discover/data/stocks/US_REAL/'+ticker+'.json',P+'product/technical-signals-v1/by-ticker/'+ticker+'.json.gz',
+       P+'product/pattern-match-v1/'+tech+'.json.gz',P+'product/factor-evidence-v1/'+tech+'.json.gz'].forEach(go);
+    };
   })();
   var data=fetch('/quant/data/product/stock-head-v1/'+key+'.json',{cache:'no-cache',credentials:'omit',priority:'high'}).then(function(r){if(!r.ok)throw Error('HEAD_UNAVAILABLE');return r.json();}).then(function(d){
     var record=d&&d.entries&&d.entries[ticker];
@@ -57,6 +64,7 @@
     return record;
   });
   data.catch(function(){});
+  Promise.all([data.catch(function(){}),api.styleReady]).then(function(){warmLater();});
   function mount(){
     var root=doc.getElementById('qx-app');if(!root||!live)return false;
     /* Klickentwurf 17.11.2026: die Modul-Aktienseite zeigt die Reiterzeile des Rahmens nicht (page-stock.js setzt dasselbe). */
