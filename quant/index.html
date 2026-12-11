@@ -22,7 +22,10 @@
  if((!location.hash||/^#\/?$/.test(location.hash))&&!/[?&]view=/.test(location.search)){early("/quant/data/product/market-regime-v1.json");
   /* Startseite: die Daten der Bloecke parallel zu den Skripten holen statt erst nach deren Start (zweite Welle). */
   ["/quant/data/product/radar-home-v1.json.gz","/quant/data/product/strategy-index-v1.json.gz","/quant/data/product/setup-observations-v1/screen-index.json.gz",
-   "/quant/data/product/factor-evidence-v1/screening.json.gz","/quant/data/product/universe-names-v1.json.gz","/quant/methodology/strategy-profiles-v1.json"].forEach(function(p){early(p)});}
+   "/quant/methodology/strategy-profiles-v1.json"].forEach(function(p){early(p)});
+  /* Ladezeit 11.12.2026: Faktor-Screening (92 KB) und Namensliste (68 KB) braucht erst das Buendel; im ersten Fenster teilten sie sich die Leitung mit den
+     Stilen, auf die das Lage-Kachel-LCP wartet (Monitor 4x 2440-2520 ms bei Schwelle 2500). Sie starten im Skript nach dem letzten Stylesheet, also wenn die Stile da sind. */
+  window.__vuEarlyFn=early;window.__vuEarlyAfterCss=["/quant/data/product/factor-evidence-v1/screening.json.gz","/quant/data/product/universe-names-v1.json.gz"];}
  if(/^#\/aktie\/[A-Z0-9.-]{1,12}(?:$|\?)/i.test(location.hash))[
   "/quant/config/development-preview.json","/quant/config/feature-gates.json",
   "/quant/data/sec/quant-factor-inputs.json","/quant/config/market-calendar.json"
@@ -43,6 +46,7 @@
 <link rel="stylesheet" href="/company-intelligence/ui/stock-section.css">
 <link rel="stylesheet" href="/assets/stock-navigator.css">
 <link rel="stylesheet" href="/assets/vu-ui.css">
+<script>(function(){var f=window.__vuEarlyFn,l=window.__vuEarlyAfterCss;if(f&&l)l.forEach(function(p){f(p)})})();</script>
 </head>
 <body class="dx qd qx">
 <a class="qx-skip" href="#qx-main">Zum Inhalt</a>
