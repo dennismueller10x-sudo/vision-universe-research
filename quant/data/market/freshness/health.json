@@ -1,88 +1,88 @@
 {
   "schemaVersion": "freshness-health-1.0.0",
   "contractVersion": "freshness-contract-1.0.0",
-  "checkedAt": "2026-12-09T23:33:20.345Z",
+  "checkedAt": "2026-12-10T23:30:45.044Z",
   "target": "repository",
   "market": {
     "state": "AFTER_HOURS",
-    "localDate": "2026-12-09",
-    "localTime": "18:33:20",
-    "lastCompletedSession": "2026-12-09",
-    "currentSession": "2026-12-09",
-    "expectedIntradaySession": "2026-12-09"
+    "localDate": "2026-12-10",
+    "localTime": "18:30:45",
+    "lastCompletedSession": "2026-12-10",
+    "currentSession": "2026-12-10",
+    "expectedIntradaySession": "2026-12-10"
   },
   "intraday": {
-    "indexGeneratedAt": "2026-12-09T21:11:38.924Z",
+    "indexGeneratedAt": "2026-12-10T21:17:48.364Z",
     "indexSchema": "intraday-index-1.1.0",
     "displaySession": {
-      "sessionDate": "2026-12-09",
+      "sessionDate": "2026-12-10",
       "kind": "current",
       "isRunning": false,
       "isComplete": true
     },
     "dataSession": {
-      "sessionDate": "2026-12-09",
-      "asOf": "2026-12-09T21:05:00.000Z",
-      "asOfLocal": "16:05",
+      "sessionDate": "2026-12-10",
+      "asOf": "2026-12-10T21:15:00.000Z",
+      "asOfLocal": "16:15",
       "regularComplete": false,
-      "snapshots": 1822,
-      "fetchedAfterClose": false,
-      "afterCloseSnapshots": 605,
-      "finalSlotSnapshots": 579,
+      "snapshots": 1813,
+      "fetchedAfterClose": true,
+      "afterCloseSnapshots": 1206,
+      "finalSlotSnapshots": 1177,
       "universe": false
     },
-    "dataState": "STALE",
-    "dataReason": "closeMissing",
-    "dataLabel": "Heute · Stand 16:05 · nicht aktuell",
-    "entries": 1848,
+    "dataState": "LAST_SESSION",
+    "dataReason": "sessionCompleteNoLateTrades",
+    "dataLabel": "Heute · Schluss · letzter Kurs 16:15",
+    "entries": 1838,
     "byState": {
       "LIVE": 0,
-      "LAST_SESSION": 605,
-      "STALE": 1243,
+      "LAST_SESSION": 1206,
+      "STALE": 632,
       "UNAVAILABLE": 0
     },
     "byReason": {
-      "closeMissing": 1217,
-      "lastCompletedSession": 579,
-      "lastSessionMissing": 26,
-      "sessionCompleteNoLateTrades": 26
+      "closeMissing": 607,
+      "lastCompletedSession": 1177,
+      "sessionCompleteNoLateTrades": 29,
+      "lastSessionMissing": 25
     },
     "staleSample": [
       "A",
-      "AAL",
       "AAOI",
-      "AAON",
       "AAPL",
-      "AAUC",
-      "ABEV",
       "ABG",
-      "ABNB",
       "ABSI",
-      "ABTC",
       "ABX",
-      "ACCO",
       "ACEL",
-      "ACHC",
       "ACHR",
-      "ACM",
       "ACMR",
-      "ACNB",
       "ACTG",
-      "ADBE",
       "ADC",
-      "ADM",
       "ADMA",
-      "ADPT"
+      "ADSK",
+      "AEE",
+      "AEO",
+      "AFRI",
+      "AGL",
+      "AHR",
+      "AIN",
+      "AIRI",
+      "AIRJ",
+      "AIZ",
+      "AKA",
+      "AKAM",
+      "ALAB"
     ],
     "universeSessions": [
-      "2026-12-08"
+      "2026-12-09"
     ],
     "universeCoversLastSession": false,
-    "state": "STALE"
+    "state": "OK"
   },
   "daily": {
-    "universeAsOf": "2026-12-09",
-    "generatedAt": "2026-12-09T23:33:13.458Z",
+    "universeAsOf": "2026-12-10",
+    "generatedAt": "2026-12-10T23:30:40.848Z",
     "state": "LAST_SESSION",
     "basis": "series",
     "summaryState": "LAST_SESSION",
@@ -90,7 +90,7 @@
     "label": "Schluss Heute",
     "seriesState": "LAST_SESSION",
     "summaryContradictsSeries": false,
-    "expectedSession": "2026-12-09",
+    "expectedSession": "2026-12-10",
     "sample": {
       "sample": 40,
       "byState": {
@@ -103,12 +103,10 @@
         "lastCompletedSession": 40
       },
       "staleSample": [],
-      "seriesIndexCount": 5775
+      "seriesIndexCount": 5772
     }
   },
-  "overall": "STALE",
-  "findings": [
-    "Intraday STALE: Datenstand 2026-12-09, erwartet 2026-12-09 (closeMissing)"
-  ],
+  "overall": "OK",
+  "findings": [],
   "note": "Health-Check des Freshness-Vertrags (quant/engines/realtime/freshness.js). Keine Kurse - nur Zustaende, Zaehlungen, Gruende."
 }
