@@ -3,18 +3,22 @@
  "welt": "kennzahlen",
  "titel": "Umsatz, Gewinn, Marge",
  "kurztitel": "Marge",
- "seitentitel": "Umsatz, Gewinn und Marge einfach erklärt · Vision Universe Ratgeber",
- "h1": "Umsatz, Gewinn, Marge: <mark>Was bleibt übrig?</mark>",
+ "seitentitel": "Marge berechnen: Formel, Beispiele, Umsatz vs. Gewinn",
+ "h1": "Marge berechnen: Umsatz, Gewinn und <mark>was übrig bleibt</mark>",
  "untertitel": "Der Unterschied zwischen Umsatz und Gewinn und was die Marge über ein Geschäft verrät. Mit echten Beispielen von Nvidia bis Costco.",
  "teaser": "Von 100 $ Umsatz bleiben bei Nvidia {{NVDA.marge|cent}} $, bei Costco {{COST.marge|cent}} $. Was die Marge verrät, zum Ausprobieren.",
- "beschreibung": "Umsatz, Gewinn und Marge einfach erklärt: Was die Nettomarge zeigt, warum sie zwischen Branchen so verschieden ist, mit echten Beispielen von Nvidia, Microsoft und Costco.",
+ "beschreibung": "Marge berechnen: Gewinn geteilt durch Umsatz mal 100. Formeln für Brutto-, operative und Nettomarge, Unterschied zum Aufschlag und echte Beispiele.",
  "suchbegriffe": [
   "Marge",
   "Gewinnmarge",
   "Umsatz und Gewinn Unterschied",
-  "Nettomarge berechnen"
+  "Nettomarge berechnen",
+  "Marge berechnen",
+  "Berechnung der Marge",
+  "Marge Formel",
+  "Marge und Aufschlag"
  ],
- "kurz": "<strong>Umsatz</strong> ist alles Geld, das eine Firma mit ihren Produkten einnimmt. <strong>Gewinn</strong> ist, was nach allen Kosten und Steuern übrig bleibt. Die <strong>Marge</strong> setzt beides ins Verhältnis: Von 100 $ Umsatz blieben in den letzten vier Quartalen bei Nvidia rund <strong>{{NVDA.marge|cent}} $</strong> als Gewinn, bei Microsoft {{MSFT.marge|cent}} $, bei Coca-Cola {{KO.marge|cent}} $ und bei Costco <strong>{{COST.marge|cent}} $</strong>. Eine niedrige Marge ist nicht schlecht: Supermärkte verdienen wenig am einzelnen Einkauf, aber an sehr vielen.",
+ "kurz": "Die <strong>Marge</strong> berechnet man so: <strong>Gewinn ÷ Umsatz × 100</strong>. <strong>Umsatz</strong> ist alles Geld, das eine Firma mit ihren Produkten einnimmt. <strong>Gewinn</strong> ist, was nach allen Kosten und Steuern übrig bleibt. Von 100 $ Umsatz blieben in den letzten vier Quartalen bei Nvidia rund <strong>{{NVDA.marge|cent}} $</strong> als Gewinn, bei Microsoft {{MSFT.marge|cent}} $, bei Coca-Cola {{KO.marge|cent}} $ und bei Costco <strong>{{COST.marge|cent}} $</strong>. Eine niedrige Marge ist nicht schlecht: Supermärkte verdienen wenig am einzelnen Einkauf, aber an sehr vielen.",
  "abschnitte": [
   {
    "id": "begriffe",
@@ -45,6 +49,11 @@
    ]
   },
   {
+   "id": "berechnen",
+   "h2": "Marge berechnen: Formel und Rechenbeispiel",
+   "html": "<div class=\"rg-formel\"><span>Gewinn</span><em>÷</em><span>Umsatz</span><em>× 100</em><span class=\"l\">Marge in %</span></div><p>Beispiel Coca-Cola, letzte vier Quartale: {{KO.gewinnUSD|mrd1}} Gewinn ÷ {{KO.umsatzUSD|mrd1}} Umsatz × 100 = <strong>{{KO.marge|pct}}</strong>. Je nachdem, welchen Gewinn man nimmt, entstehen verschiedene Margen:</p><table class=\"rg-tab\"><tr><th>Marge</th><th>Formel</th></tr><tr><td><strong>Bruttomarge</strong></td><td>(Umsatz − Herstellkosten) ÷ Umsatz × 100</td></tr><tr><td><strong>Operative Marge</strong> (EBIT-Marge)</td><td>operativer Gewinn ÷ Umsatz × 100</td></tr><tr><td><strong>Nettomarge</strong></td><td>Gewinn nach Zinsen und Steuern ÷ Umsatz × 100</td></tr></table><p><strong>Marge oder Aufschlag?</strong> Im Handel wird oft verwechselt, worauf sich die Prozente beziehen. Kauft ein Händler für 80 € ein und verkauft für 100 €, liegt die Marge bei 20 % (20 € von 100 € Verkaufspreis). Der Aufschlag liegt bei 25 % (20 € auf 80 € Einkaufspreis).</p>"
+  },
+  {
    "id": "beispiele",
    "h2": "Wie viel übrig bleibt: echte Beispiele",
    "html": "<p>Wähl eine Firma und sieh, wie viel von 100 $ Umsatz als Gewinn bleibt:</p>",
@@ -65,7 +74,7 @@
   {
    "id": "warum",
    "h2": "Warum Margen so verschieden sind",
-   "html": "",
+   "html": "<p>Margen hängen stark vom Geschäftsmodell ab. Deshalb lohnt der Vergleich nur innerhalb einer Branche, etwa bei der <a href=\"../aktienanalyse/\">Aktienanalyse</a>. Ob aus dem Gewinn auch echtes Geld wird, zeigt der <a href=\"../free-cashflow/\">Free Cashflow</a>.</p>",
    "grafiken": [
     {
      "typ": "icons",
@@ -134,6 +143,14 @@
    "a": "Gewinn geteilt durch Umsatz, mal 100. Coca-Cola: {{KO.gewinnUSD|mrd1}} Gewinn ÷ {{KO.umsatzUSD|mrd1}} Umsatz = {{KO.marge|pct}}."
   },
   {
+   "f": "Was ist der Unterschied zwischen Marge und Aufschlag?",
+   "a": "Die Marge rechnet den Gewinn in Prozent vom Verkaufspreis, der Aufschlag in Prozent vom Einkaufspreis. Einkauf 80 €, Verkauf 100 €: Marge 20 %, Aufschlag 25 %."
+  },
+  {
+   "f": "Wie berechnet man die Bruttomarge?",
+   "a": "Umsatz minus direkte Herstellkosten, geteilt durch den Umsatz, mal 100. Sie ist immer höher als die Nettomarge, weil Verwaltung, Forschung, Zinsen und Steuern noch nicht abgezogen sind."
+  },
+  {
    "f": "Ist hoher Umsatz immer gut?",
    "a": "Nur wenn auch etwas übrig bleibt. Eine Firma kann viel Umsatz machen und trotzdem Verlust schreiben, wenn die Kosten höher sind."
   }
@@ -148,8 +165,8 @@
   }
  ],
  "weiter": [
-  "kgv",
   "free-cashflow",
+  "kgv",
   "aktienanalyse"
  ],
  "stand": "2026-11-23"

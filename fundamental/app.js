@@ -1850,6 +1850,8 @@
       var st = STATEMENTS[tab], cols = period === 'quarterly' ? b.quarters.map(function (q) { return q.fy * 4 + q.q - 1; }) : b.years.slice();
       var defs = st.rows.map(function (id) { return C.BY_ID[id]; }).filter(function (d) { return period === 'annual' || d.q; });
       var series = {}; defs.forEach(function (d) { var m = {}; C.seriesOf(b, d, period).forEach(function (x) { m[x.key] = x; }); series[d.id] = m; });
+      var notes = [], noteOf = function (code) { var text = C.reason(code || null), i = notes.indexOf(text); if (i < 0) { notes.push(text); i = notes.length - 1; } return String.fromCharCode(97 + i); };
+      var gap = function (x) { return ['–', el('sup', { class: 'fu-gapnote', text: noteOf(x && x.reason) })]; };
       // nur Spalten, in denen mindestens eine Zeile einen Wert hat; neueste zuerst
       cols = cols.filter(function (k) { return defs.some(function (d) { return series[d.id][k] && isNum(series[d.id][k].v); }); }).reverse();
       var chartAll = cols.slice(0, period === 'quarterly' ? 8 : 12).reverse();
@@ -1867,10 +1869,13 @@
           el('tbody', {}, defs.map(function (d) {
             var sub = d.kind === 'ratio' || d.kind === 'growth' || d.kind === 'multiple';
             return el('tr', { class: sub ? 'is-sub' : '' }, [el('th', { scope: 'row' }, el('a', { href: href(t, 'kennzahl', '&k=' + d.id + (period === 'quarterly' ? '&p=q' : '')) }, short(d.label)))].concat(cols.slice().reverse().map(function (k, i, arr) {
-              var x = series[d.id][k];
-              return el('td', { class: 'r fu-num' + (i === arr.length - 1 ? ' is-cur' : '') + (x && isNum(x.v) ? '' : ' is-none'), text: x && isNum(x.v) ? (msc && d.kind === 'money' ? msc.f(x.v) : compactVal(d, x.v, cu)) : '–' });
+              var x = series[d.id][k], cls = 'r fu-num' + (i === arr.length - 1 ? ' is-cur' : '');
+              if (x && isNum(x.v)) return el('td', { class: cls, text: msc && d.kind === 'money' ? msc.f(x.v) : compactVal(d, x.v, cu) });
+              // Jede Luecke mit Grund als Fussnote, wie in der Bewertungstabelle (Owner 05.12.2026).
+              return el('td', { class: cls + ' is-none', title: C.reason(x && x.reason || null) }, gap(x));
             })));
           }))])),
+        notes.length ? el('ul', { class: 'fu-gapnotes' }, notes.map(function (t, i) { return el('li', {}, [el('sup', { class: 'fu-gapnote', text: String.fromCharCode(97 + i) }), ' ' + t]); })) : null,
         el('p', { class: 'fu-note', text: (period === 'quarterly' ? 'Eigenständige Quartale (aus Halbjahres- und Jahreswerten herausgerechnet, wo nötig). ' : '') + fyNote(b) + ' · Beträge in ' + (cu === 'USD' ? 'US-Dollar' : cu) + ' · Zeile antippen für Verlauf und Quelle.' }));
     }
     paint();

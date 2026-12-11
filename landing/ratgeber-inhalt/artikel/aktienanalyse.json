@@ -3,23 +3,29 @@
  "welt": "aktien-verstehen",
  "titel": "Aktienanalyse in 5 Schritten",
  "kurztitel": "Aktienanalyse",
- "seitentitel": "Aktienanalyse in 5 Schritten: so prüfst du eine Aktie · Vision Universe Ratgeber",
- "h1": "Aktienanalyse in <mark>5 Schritten</mark>: So prüfst du eine Aktie",
- "untertitel": "Fünf Fragen, mit denen du jede Firma einschätzen kannst, ohne Finanzstudium. Durchgespielt am Beispiel Microsoft.",
- "teaser": "Fünf Fragen für jede Firma, durchgespielt an Microsoft: Geschäft, Wachstum, Gewinn, Preis, große Anleger.",
- "beschreibung": "Aktienanalyse einfach erklärt: In 5 Schritten eine Aktie prüfen, mit Umsatz, Gewinn, Marge, KGV und 13F-Meldungen, am echten Beispiel Microsoft.",
+ "seitentitel": "Aktienanalyse: Aktien richtig analysieren – Checkliste",
+ "h1": "Aktienanalyse: <mark>Aktien richtig analysieren</mark> in 5 Schritten",
+ "untertitel": "Fünf Fragen und eine Checkliste, mit denen du jede Firma einschätzen kannst, ohne Finanzstudium. Mit Kennzahlen zur Aktienbewertung, Fundamental- und Chartanalyse im Vergleich und dem Beispiel Microsoft.",
+ "teaser": "Aktien analysieren in fünf Schritten, mit Checkliste und Kennzahlen zur Bewertung, durchgespielt an Microsoft.",
+ "beschreibung": "Aktienanalyse für Einsteiger: Aktien richtig analysieren in 5 Schritten, mit Checkliste, Kennzahlen zur Aktienbewertung und dem Beispiel Microsoft.",
  "suchbegriffe": [
   "Aktienanalyse",
   "Aktie analysieren",
   "Aktie bewerten",
-  "Fundamentalanalyse"
+  "Fundamentalanalyse",
+  "Aktien analysieren",
+  "Aktien richtig analysieren",
+  "Aktienbewertung",
+  "Aktien bewerten Kennzahlen",
+  "Fundamentalanalyse vs. Chartanalyse",
+  "Aktienanalyse Checkliste"
  ],
- "kurz": "Eine Aktienanalyse beantwortet fünf Fragen: <strong>Was macht die Firma? Wächst der Umsatz? Bleibt Gewinn übrig? Was kostet die Aktie? Wer hält sie?</strong> Bei Microsoft lag der Umsatz der letzten vier Quartale bei {{MSFT.umsatzUSD}}, {{MSFT.umsatzWachstum|apct0}} mehr als ein Jahr zuvor. Davon blieben {{MSFT.marge}} als Gewinn. Das KGV lag am {{stand}} bei {{MSFT.kgv}}, im Vergleich zum Median aller US-Aktien von {{markt.kgvMedian}}. Die Antworten ergeben kein Urteil, aber ein klares Bild.",
+ "kurz": "Eine <strong>Aktienanalyse</strong> prüft das Geschäft einer Firma und den Preis ihrer Aktie. Dafür beantwortest du fünf Fragen: <strong>Was macht die Firma? Wächst der Umsatz? Bleibt Gewinn übrig? Was kostet die Aktie? Wer hält sie?</strong> Bei Microsoft lag der Umsatz der letzten vier Quartale bei {{MSFT.umsatzUSD}}, {{MSFT.umsatzWachstum|apct0}} mehr als ein Jahr zuvor. Davon blieben {{MSFT.marge}} als Gewinn. Das KGV lag am {{stand}} bei {{MSFT.kgv}}, im Vergleich zum Median aller US-Aktien von {{markt.kgvMedian}}. Die Antworten ergeben kein Urteil, aber ein klares Bild.",
  "abschnitte": [
   {
    "id": "ueberblick",
    "h2": "Die fünf Schritte am Beispiel Microsoft",
-   "html": "<p>Diese Reihenfolge funktioniert für fast jede Firma. Die Zahlen stammen aus den Pflichtberichten an die US-Börsenaufsicht SEC.</p>",
+   "html": "<p>Aktien richtig analysieren heißt: erst das Geschäft verstehen, dann Umsatz und Gewinn prüfen, zuletzt den Preis bewerten. Diese Reihenfolge funktioniert für fast jede Firma. Die Zahlen stammen aus den Pflichtberichten an die US-Börsenaufsicht SEC.</p>",
    "grafiken": [
     {
      "typ": "schritte",
@@ -40,7 +46,7 @@
   {
    "id": "schritt-3",
    "h2": "3. Bleibt Gewinn übrig?",
-   "html": "<p>Die <strong>Marge</strong> zeigt, wie viel von 100 $ Umsatz als Gewinn übrig bleibt. Microsoft kam auf {{MSFT.marge}}, Costco auf {{COST.marge}}. Das ist kein Fehler: Ein Supermarkt verdient an jedem einzelnen Einkauf wenig, aber an sehr vielen. Vergleiche Margen deshalb innerhalb einer Branche.</p>",
+   "html": "<p>Die <strong><a href=\"../marge/\">Marge</a></strong> zeigt, wie viel von 100 $ Umsatz als Gewinn übrig bleibt. Microsoft kam auf {{MSFT.marge}}, Costco auf {{COST.marge}}. Das ist kein Fehler: Ein Supermarkt verdient an jedem einzelnen Einkauf wenig, aber an sehr vielen. Vergleiche Margen deshalb innerhalb einer Branche. Wie viel davon als echtes Geld übrig bleibt, zeigt der <a href=\"../free-cashflow/\">Free Cashflow</a>.</p>",
    "grafiken": [
     {
      "typ": "merke",
@@ -56,7 +62,43 @@
   {
    "id": "schritt-5",
    "h2": "5. Wer hält die Aktie?",
-   "html": "<p>Große Fonds mit mehr als 100 Millionen Dollar müssen der SEC jedes Quartal melden, welche US-Aktien sie halten. Diese <strong>13F-Meldungen</strong> zeigen, ob große Anleger zukaufen oder verkaufen. Das ersetzt keine eigene Prüfung, aber es ist eine interessante zweite Meinung, mit Verzögerung von bis zu 45 Tagen nach Quartalsende.</p>"
+   "html": "<p>Große Fonds mit mehr als 100 Millionen Dollar müssen der SEC jedes Quartal melden, welche US-Aktien sie halten. Diese <strong><a href=\"../13f/\">13F-Meldungen</a></strong> zeigen, ob große Anleger zukaufen oder verkaufen. Das ersetzt keine eigene Prüfung, aber es ist eine interessante zweite Meinung, mit Verzögerung von bis zu 45 Tagen nach Quartalsende.</p>"
+  },
+  {
+   "id": "bewertung",
+   "h2": "Aktienbewertung: Welche Kennzahlen helfen?",
+   "html": "<p>Für die Bewertung einer Aktie gibt es nicht die eine Zahl. Jede Kennzahl beleuchtet eine andere Seite. Die wichtigsten, mit den Werten von Microsoft:</p><table class=\"rg-tab\"><tr><th>Kennzahl</th><th>Was sie zeigt</th><th>Microsoft</th></tr><tr><td><strong><a href=\"../kgv/\">KGV</a></strong></td><td>wie viele Jahresgewinne der Kurs kostet</td><td>{{MSFT.kgv}} (Markt-Median {{markt.kgvMedian}})</td></tr><tr><td><strong><a href=\"../marge/\">Nettomarge</a></strong></td><td>wie viel von 100 $ Umsatz als Gewinn bleibt</td><td>{{MSFT.marge}}</td></tr><tr><td><strong><a href=\"../free-cashflow/\">Free-Cashflow-Rendite</a></strong></td><td>freies Geld im Jahr im Verhältnis zum Börsenwert</td><td>{{=MSFT.freeCashflowUSD/MSFT.marktwertUSD|pct}}</td></tr><tr><td><strong><a href=\"../dividende/\">Dividendenrendite</a></strong></td><td>Ausschüttung im Jahr im Verhältnis zum Kurs</td><td>{{MSFT.dividendenRendite}}</td></tr><tr><td><strong><a href=\"../verschuldung/\">Schulden</a></strong></td><td>wie viel die Firma geliehen hat, verglichen mit ihrem Bargeld</td><td>{{MSFT.schuldenUSD}} Schulden, {{MSFT.barUSD}} Bargeld</td></tr></table><p>Profis rechnen zusätzlich mit Modellen, die künftige Cashflows auf heute abzinsen (DCF-Modell). Das Ergebnis hängt aber stark von Annahmen über die Zukunft ab. Für den Einstieg reicht der Vergleich: mit der Branche, mit der eigenen Vergangenheit der Firma und mit dem ganzen Markt.</p>",
+   "grafiken": [
+    {
+     "typ": "merke",
+     "text": "Eine Kennzahl ist ein Startpunkt für Fragen, kein Urteil über die Aktie. Erst mehrere Zahlen zusammen ergeben ein Bild."
+    }
+   ]
+  },
+  {
+   "id": "checkliste",
+   "h2": "Checkliste: Aktie analysieren in 20 Minuten",
+   "html": "<p>Diese Punkte kannst du für jede Firma abhaken. Alles, was du dafür brauchst, steht im Geschäftsbericht oder in der App.</p>",
+   "grafiken": [
+    {
+     "typ": "check",
+     "items": [
+      "Ich kann in zwei Sätzen erklären, womit die Firma Geld verdient.",
+      "Ich habe den Umsatz über mindestens drei bis fünf Jahre angesehen, nicht nur ein Quartal.",
+      "Ich habe die Marge mit zwei oder drei Firmen derselben Branche verglichen.",
+      "Der Free Cashflow ist positiv, oder ich weiß, warum er negativ ist.",
+      "Ich kenne die Schulden im Verhältnis zu Bargeld und Gewinn.",
+      "Ich habe das KGV mit der Branche, der Vergangenheit der Firma und dem Markt verglichen.",
+      "Ich habe die drei größten Risiken notiert, etwa Konkurrenz, Abhängigkeit von wenigen Kunden oder Regulierung.",
+      "Ich habe aufgeschrieben, was passieren müsste, damit meine Einschätzung falsch ist."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fundamental-chart",
+   "h2": "Fundamentalanalyse oder Chartanalyse?",
+   "html": "<p>Es gibt zwei Wege, Aktien zu analysieren. Die <strong>Fundamentalanalyse</strong> prüft das Geschäft, die <strong>Chartanalyse</strong> (technische Analyse) nur den Kursverlauf. Die fünf Schritte oben sind Fundamentalanalyse.</p><table class=\"rg-tab\"><tr><th></th><th>Fundamentalanalyse</th><th>Chartanalyse</th></tr><tr><td><strong>Frage</strong></td><td>Was ist die Firma wert?</td><td>Wie hat sich der Kurs bewegt?</td></tr><tr><td><strong>Daten</strong></td><td>Geschäftsberichte: Umsatz, Gewinn, Cashflow, Schulden</td><td>Kurs und Handelsvolumen</td></tr><tr><td><strong>Werkzeuge</strong></td><td>KGV, Marge, Free Cashflow, Dividende</td><td>Trend, gleitender Durchschnitt, Unterstützung und Widerstand, Momentum</td></tr><tr><td><strong>Zeitraum</strong></td><td>meist Jahre</td><td>oft Tage bis Monate</td></tr><tr><td><strong>Grenze</strong></td><td>Zahlen stammen aus der Vergangenheit, der Kurs kann lange anders laufen</td><td>sagt nichts über das Geschäft, Muster sind oft erst im Nachhinein klar</td></tr></table><p>Viele Anleger verbinden beides: Sie prüfen das Geschäft und schauen zusätzlich auf den Kursverlauf. Die Grundbegriffe der Chartanalyse erklärt der Artikel <a href=\"../charttechnik/\">Charttechnik</a>, die Kursstärke der Artikel <a href=\"../momentum/\">Momentum</a>.</p>"
   },
   {
    "id": "fehler",
@@ -84,6 +126,14 @@
  },
  "faq": [
   {
+   "f": "Wie analysiert man eine Aktie richtig?",
+   "a": "Mit einer festen Reihenfolge: Erst verstehen, womit die Firma Geld verdient. Dann prüfen, ob der Umsatz wächst und Gewinn übrig bleibt. Danach den Preis bewerten, etwa mit dem KGV im Vergleich zur Branche, und zuletzt die Risiken notieren. Die Checkliste oben fasst das in acht Punkten zusammen."
+  },
+  {
+   "f": "Wie bewertet man eine Aktie?",
+   "a": "Am einfachsten über Kennzahlen im Vergleich: KGV, Free-Cashflow-Rendite und Dividendenrendite zeigen, was der Markt für Gewinn und Geld der Firma bezahlt. Aussagekräftig werden sie erst im Vergleich mit ähnlichen Firmen, mit der Vergangenheit und mit dem Markt. Bewertungsmodelle wie das DCF-Modell hängen stark von Annahmen über die Zukunft ab."
+  },
+  {
    "f": "Was ist der Unterschied zwischen Fundamentalanalyse und Chartanalyse?",
    "a": "Die Fundamentalanalyse prüft das Geschäft: Umsatz, Gewinn, Schulden, Bewertung. Die Chartanalyse (technische Analyse) betrachtet nur den Kursverlauf und das Handelsvolumen."
   },
@@ -94,6 +144,14 @@
   {
    "f": "Wie lange dauert eine Aktienanalyse?",
    "a": "Für einen ersten Überblick mit diesen fünf Fragen reichen oft 20 Minuten. Wer tiefer einsteigen will, liest den Geschäftsbericht und vergleicht mit der Konkurrenz."
+  },
+  {
+   "f": "Welche Kennzahlen sind für die Aktienanalyse am wichtigsten?",
+   "a": "Für den Einstieg reichen fünf: Umsatzwachstum, Marge, Free Cashflow, Schulden und KGV. Zusammen zeigen sie, ob das Geschäft wächst, ob es Geld verdient, wie solide es finanziert ist und was die Aktie kostet."
+  },
+  {
+   "f": "Kann man Aktien kostenlos analysieren?",
+   "a": "Ja. Die Geschäftsberichte von US-Firmen stehen kostenlos in der Datenbank EDGAR der SEC, deutsche Firmen veröffentlichen ihre Berichte auf ihren Investor-Relations-Seiten. Kurse zeigt jede Depotbank."
   }
  ],
  "quellen": [
@@ -110,8 +168,8 @@
  ],
  "weiter": [
   "kgv",
-  "dividende",
-  "was-ist-eine-aktie"
+  "free-cashflow",
+  "charttechnik"
  ],
  "stand": "2026-11-23"
 }
