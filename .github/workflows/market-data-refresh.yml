@@ -344,7 +344,14 @@ jobs:
         # 37085599297, 37120824516, 38063088760). Europa hat einen eigenen
         # Erzeuger und bleibt ausgenommen. quant/tests/push-with-retry.test.mjs
         # (PR11) prueft die Liste gegen das Register.
+        # Ausnahme vom eigenen Stand: GLOBAL.json und home.json lesen auch die
+        # Europa-Veroeffentlichung (eigener Erzeuger). Nach jedem Neuaufsetzen
+        # baut push-with-retry.sh sie aus dem zusammengefuehrten Baum neu;
+        # sonst schob dieser Lauf am 10.12. (1d4fd1fcbb) seine vor dem
+        # Europa-Lauf gebaute Suche ueber den neuen Europa-Stand (Vertragstest GS).
         env:
+          PUSH_REGENERATE_PATHS: "discover/data/search/GLOBAL.json discover/data/global/home.json"
+          PUSH_REGENERATE: "node scripts/discover/global-search-index.mjs"
           PUSH_OWNED_PATHS: "discover/data/ !discover/data/europe/ !discover/data/europe-esef/ quant/data/technical/ quant/data/market/factors/ quant/data/market/discover-series/ quant/data/market/discover-series-kurz/ quant/data/market/golden-preview/ quant/data/market/listing-continuity-v1.json"
         # Der Push laeuft ueber scripts/ci/push-with-retry.sh: Autostash
         # gegen die ungestagten Zeitstempel der Regressionssuite (Lauf
