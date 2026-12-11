@@ -171,6 +171,12 @@ jobs:
       - name: Commit producer-owned display artifacts
         id: commit
         if: steps.refresh.outcome == 'success' && github.ref == 'refs/heads/main'
+        # GLOBAL.json und home.json fassen die US-Suche (Discover-Erzeuger) und
+        # Europa zusammen. Nach jedem Neuaufsetzen baut push-with-retry.sh sie
+        # aus dem zusammengefuehrten Baum neu (Vertragstest GS, 11.12.2026).
+        env:
+          PUSH_REGENERATE_PATHS: "discover/data/search/GLOBAL.json discover/data/global/home.json"
+          PUSH_REGENERATE: "node scripts/discover/global-search-index.mjs"
         run: |
           set -euo pipefail
           git config user.name "github-actions[bot]"
