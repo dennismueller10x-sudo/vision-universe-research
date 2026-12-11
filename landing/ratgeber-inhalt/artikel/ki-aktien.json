@@ -3,17 +3,22 @@
  "welt": "aktien-verstehen",
  "titel": "KI-Aktien einfach erklärt: Wer an künstlicher Intelligenz verdient",
  "kurztitel": "KI-Aktien",
- "seitentitel": "KI-Aktien: Aktien für künstliche Intelligenz einfach erklärt (Nvidia, AMD, Micron) · Vision Universe",
+ "seitentitel": "KI-Aktien: Wer an künstlicher Intelligenz verdient",
  "h1": "KI-Aktien: <mark>Wer an künstlicher Intelligenz verdient</mark>",
  "untertitel": "Von Chips über Rechenzentren bis zum Strom: Hinter künstlicher Intelligenz steht eine ganze Kette von Firmen. Hier siehst du, wer dazugehört und wie unterschiedlich sie sind.",
  "teaser": "Chips, Rechenzentren, Strom und Software: wer an KI verdient, mit echten Zahlen von Nvidia, AMD, Broadcom, Micron und den großen Cloud-Firmen.",
- "beschreibung": "Was sind KI-Aktien? Die ganze KI-Kette von Chips bis Strom, mit echten Zahlen von Nvidia, AMD, Micron, Broadcom und Microsoft: Wachstum, Margen und Bewertung.",
+ "beschreibung": "KI-Aktien: welche Aktien an künstlicher Intelligenz verdienen, von Chips über Rechenzentren bis Strom, mit Zahlen zu Nvidia, AMD, Micron und Microsoft.",
  "suchbegriffe": [
   "KI-Aktien",
   "Aktien künstliche Intelligenz",
   "in KI investieren",
   "in künstliche Intelligenz investieren",
-  "KI Aktien Vergleich"
+  "KI Aktien Vergleich",
+  "Aktien KI",
+  "AI Aktien",
+  "Aktien mit künstlicher Intelligenz",
+  "Artificial Intelligence Aktien",
+  "KI-Aktien Risiken"
  ],
  "stand": "2026-12-06",
  "aufmacher": {
@@ -24,7 +29,7 @@
   "w": 1600,
   "h": 900
  },
- "kurz": "<strong>KI-Aktien</strong> sind Aktien von Firmen, die an künstlicher Intelligenz verdienen. Dazu gehören nicht nur Chipfirmen wie <strong>Nvidia</strong>, sondern eine ganze Kette: Speicher, Netzwerk, Rechenzentren, Strom und Software. Die vier großen Cloud-Firmen Microsoft, Amazon, Alphabet und Meta investierten in zwölf Monaten zusammen rund <strong>{{=MSFT.investitionenUSD+AMZN.investitionenUSD+GOOGL.investitionenUSD+META.investitionenUSD|mrd0}}</strong>, vor allem in KI-Rechenzentren. Wie unterschiedlich KI-Aktien sind, zeigt der Vergleich: Micron hatte am {{stand}} ein KGV von {{MU.kgv|d0}}, AMD von {{AMD.kgv|d0}}.",
+ "kurz": "<strong>KI-Aktien</strong> (englisch AI-Aktien) sind Aktien von Firmen, die an künstlicher Intelligenz verdienen. Dazu gehören nicht nur Chipfirmen wie <strong>Nvidia</strong>, sondern eine ganze Kette: Speicher, Netzwerk, Rechenzentren, Strom und Software. Die vier großen Cloud-Firmen Microsoft, Amazon, Alphabet und Meta investierten in zwölf Monaten zusammen rund <strong>{{=MSFT.investitionenUSD+AMZN.investitionenUSD+GOOGL.investitionenUSD+META.investitionenUSD|mrd0}}</strong>, vor allem in KI-Rechenzentren. Wie unterschiedlich KI-Aktien sind, zeigt der Vergleich: Micron hatte am {{stand}} ein KGV von {{MU.kgv|d0}}, AMD von {{AMD.kgv|d0}}.",
  "abschnitte": [
   {
    "id": "was-sind",
@@ -225,12 +230,30 @@
      ]
     }
    ],
-   "nach": "<p>Micron legte um {{MU.rendite12m|apct0}} zu, AMD um {{AMD.rendite12m|apct0}}. Nvidia lag dagegen {{NVDA.rendite12m|apct0}} tiefer, obwohl der Umsatz um {{NVDA.umsatzWachstum|apct0}} wuchs. Gutes Geschäft und steigender Kurs sind nicht dasselbe.</p>"
+   "nach": "<p>Micron legte um {{MU.rendite12m|apct0}} zu, AMD um {{AMD.rendite12m|apct0}}. Nvidia lag dagegen {{NVDA.rendite12m|apct0}} tiefer, obwohl der Umsatz um {{NVDA.umsatzWachstum|apct0}} wuchs. Gutes Geschäft und steigender Kurs sind nicht dasselbe. Wie man solche Kursstärke misst, erklärt der Artikel <a href=\"../momentum/\">Momentum</a>.</p>"
+  },
+  {
+   "id": "risiken",
+   "h2": "Risiken von KI-Aktien",
+   "html": "<p>KI ist ein großes Thema, aber kein Selbstläufer an der Börse. Diese Risiken betreffen viele KI-Aktien zugleich. Allgemein zu Risiken bei Aktien: <a href=\"../risiken/\">Risiken einfach erklärt</a>.</p>",
+   "grafiken": [
+    {
+     "typ": "check",
+     "art": "nein",
+     "items": [
+      "Hohe Erwartungen: Ein hohes KGV setzt voraus, dass die Gewinne weiter stark wachsen.",
+      "Abhängigkeit von wenigen Kunden: Die Chipfirmen verkaufen einen großen Teil an wenige Cloud-Firmen. Kürzen diese ihre Investitionen, trifft das die ganze Kette.",
+      "Schwankende Preise: Speicherchips sind ein Geschäft mit starken Auf- und Abschwüngen.",
+      "Politik: Exportbeschränkungen für Chips, etwa nach China, können Umsatz kosten.",
+      "Klumpenrisiko: KI-Aktien laufen oft gemeinsam. Wer nur auf das Thema setzt, hat wenig Streuung."
+     ]
+    }
+   ]
   },
   {
    "id": "einstieg",
    "h2": "Einzelaktie, ETF oder beides?",
-   "html": "<p>Wer in KI investieren will, kann einzelne Aktien kaufen oder einen ETF, der viele davon bündelt. Beides hat Vor- und Nachteile:</p>",
+   "html": "<p>Wer in KI investieren will, kann einzelne Aktien kaufen oder einen <a href=\"../etf/\">ETF</a>, der viele davon bündelt. Beides hat Vor- und Nachteile:</p>",
    "grafiken": [
     {
      "typ": "vergleich",
@@ -262,7 +285,7 @@
        "ok": true
       },
       {
-       "t": "Breite Indizes wie der MSCI World enthalten die großen KI-Firmen bereits mit hohem Gewicht.",
+       "t": "Breite Indizes wie der <a href=\"../msci-world/\">MSCI World</a> enthalten die großen KI-Firmen bereits mit hohem Gewicht.",
        "ok": true
       },
       {
@@ -282,8 +305,8 @@
  },
  "faq": [
   {
-   "f": "Was sind KI-Aktien?",
-   "a": "Aktien von Firmen, die an künstlicher Intelligenz verdienen: Chiphersteller wie Nvidia und AMD, Speicherhersteller wie Micron, Cloud-Firmen wie Microsoft und Amazon und Zulieferer für Strom und Kühlung."
+   "f": "Was sind KI-Aktien (AI-Aktien)?",
+   "a": "Aktien von Firmen, die an künstlicher Intelligenz verdienen, auf Englisch AI-Aktien (Artificial Intelligence). Dazu gehören Chiphersteller wie Nvidia und AMD, Speicherhersteller wie Micron, Cloud-Firmen wie Microsoft und Amazon und Zulieferer für Strom und Kühlung."
   },
   {
    "f": "Welche sind die bekanntesten KI-Aktien?",
@@ -294,12 +317,20 @@
    "a": "Ja, Nvidia ist der größte Anbieter von KI-Chips. Der Umsatz wuchs in zwölf Monaten um {{NVDA.umsatzWachstum|apct0}} auf {{NVDA.umsatzUSD}}. Die Kursveränderung über zwölf Monate lag am {{stand}} bei {{NVDA.rendite12m}}."
   },
   {
+   "f": "Wie erkenne ich, wie viel KI in einer Aktie steckt?",
+   "a": "Im Geschäftsbericht. Viele Firmen weisen den Umsatz nach Sparten aus, etwa mit Rechenzentren oder Cloud. Je größer dieser Anteil und je schneller er wächst, desto stärker hängt die Firma an KI. Der Name oder das Etikett „KI“ allein sagt wenig."
+  },
+  {
    "f": "Gibt es ETFs auf KI-Aktien?",
    "a": "Ja, es gibt Themen-ETFs zu künstlicher Intelligenz und Robotik. Auch breite ETFs wie auf den MSCI World enthalten die großen KI-Firmen mit hohem Gewicht. Was genau drin ist, steht in der Positionsliste des ETFs."
   },
   {
    "f": "Sind KI-Aktien zu teuer?",
    "a": "Das lässt sich nicht allgemein sagen. Das KGV lag am {{stand}} zwischen {{MU.kgv|d0}} bei Micron und {{AMD.kgv|d0}} bei AMD. Ob ein Preis hoch ist, zeigt erst der Vergleich mit Wachstum und Branche."
+  },
+  {
+   "f": "Welche Risiken haben KI-Aktien?",
+   "a": "Vor allem hohe Erwartungen, die Abhängigkeit von den Investitionen weniger Cloud-Firmen, schwankende Chippreise und politische Eingriffe wie Exportbeschränkungen. Weil KI-Aktien oft gemeinsam steigen und fallen, ist die Streuung innerhalb des Themas gering."
   },
   {
    "f": "Wie kann man in künstliche Intelligenz investieren?",

@@ -3,16 +3,21 @@
  "welt": "kennzahlen",
  "titel": "KGV einfach erklärt",
  "kurztitel": "KGV",
- "seitentitel": "KGV einfach erklärt: Kurs-Gewinn-Verhältnis mit echten Beispielen · Vision Universe",
+ "seitentitel": "KGV (Kurs-Gewinn-Verhältnis): Formel, Beispiel, Rechner",
  "h1": "KGV einfach erklärt: <mark>Wie viele Jahre Gewinn</mark> kostet eine Aktie?",
  "untertitel": "Das Kurs-Gewinn-Verhältnis ist die bekannteste Kennzahl der Börse. Hier siehst du, wie es funktioniert, zum Ausprobieren und an echten Firmen.",
  "teaser": "Die bekannteste Kennzahl der Börse, zum Ausprobieren: Coca-Cola, Nvidia, Tesla und der ganze Markt im Vergleich.",
- "beschreibung": "Was ist das KGV? Das Kurs-Gewinn-Verhältnis einfach erklärt, mit Rechner zum Ausprobieren und echten Beispielen von Coca-Cola, Nvidia, Apple und Tesla.",
+ "beschreibung": "Was ist das KGV? Das Kurs-Gewinn-Verhältnis zeigt, wie viele Jahresgewinne eine Aktie kostet. Formel, Rechner, gute Werte und Beispiele wie Coca-Cola.",
  "suchbegriffe": [
   "KGV",
   "Kurs-Gewinn-Verhältnis",
   "KGV berechnen",
-  "KGV Aktie"
+  "KGV Aktie",
+  "was ist das KGV",
+  "KGV Börse",
+  "KGV Formel",
+  "gutes KGV",
+  "KGV Bedeutung"
  ],
  "stand": "2026-11-23",
  "kurz": "Das <strong>KGV (Kurs-Gewinn-Verhältnis)</strong> teilt den Aktienkurs durch den Gewinn je Aktie eines Jahres. Es sagt, wie viele Jahresgewinne du beim Kauf bezahlst, wenn der Gewinn gleich bliebe. Coca-Cola kostete am {{stand}} rund {{KO.kurs|usd0}} bei {{KO.gewinnJeAktie}} Gewinn je Aktie: <strong>KGV {{KO.kgv}}</strong>. Der Median aller {{markt.anzahl}} US-Aktien mit Gewinn lag bei <strong>{{markt.kgvMedian}}</strong>. Ein hohes KGV heißt: Anleger zahlen viel für heutigen Gewinn, meist weil sie mehr Wachstum erwarten.",
@@ -89,7 +94,7 @@
   {
    "id": "grenzen",
    "h2": "Wo das KGV an seine Grenzen kommt",
-   "html": "",
+   "html": "<p>Das KGV ist schnell gerechnet, aber es hat Schwächen. Wer sie kennt, liest es richtiger. Der Gewinn je Aktie (<a href=\"../eps/\">EPS</a>) im Nenner ist dabei die empfindlichste Stelle.</p>",
    "grafiken": [
     {
      "typ": "icons",
@@ -121,7 +126,7 @@
   {
    "id": "berechnen",
    "h2": "KGV selbst berechnen: in drei Schritten",
-   "html": "<p>Den umgekehrten Wert nennt man <strong>Gewinnrendite</strong>: {{KO.gewinnJeAktie|d2}} ÷ {{KO.kurs|d2}} = {{=KO.gewinnJeAktie/KO.kurs|pct}}. So viel Gewinn erwirtschaftet die Firma im Jahr, gemessen am Kurs.</p>",
+   "html": "<p>Den umgekehrten Wert nennt man <strong>Gewinnrendite</strong>: {{KO.gewinnJeAktie|d2}} ÷ {{KO.kurs|d2}} = {{=KO.gewinnJeAktie/KO.kurs|pct}}. So viel Gewinn erwirtschaftet die Firma im Jahr, gemessen am Kurs. Wie sich das KGV mit anderen Zahlen zu einem Bild fügt, zeigt die <a href=\"../aktienanalyse/\">Aktienanalyse in 5 Schritten</a>.</p>",
    "grafiken": [
     {
      "typ": "schrittkarten",
@@ -141,6 +146,17 @@
      ]
     }
    ]
+  },
+  {
+   "id": "verwandte",
+   "h2": "KGV, KUV, KCV und PEG: verwandte Kennzahlen",
+   "html": "<p>Das KGV hat Geschwister. Sie teilen den Börsenwert nicht durch den Gewinn, sondern durch eine andere Größe. Das hilft vor allem, wenn der Gewinn klein, negativ oder verzerrt ist.</p><table class=\"rg-tab\"><tr><th>Kennzahl</th><th>Rechnung</th><th>Wofür</th></tr><tr><td><strong>KGV</strong></td><td>Kurs ÷ Gewinn je Aktie</td><td>der Klassiker, braucht Gewinn</td></tr><tr><td><strong>KUV</strong> (Kurs-Umsatz-Verhältnis)</td><td>Börsenwert ÷ Umsatz</td><td>auch bei Verlust nutzbar, Microsoft: {{=MSFT.marktwertUSD/MSFT.umsatzUSD|d1}}</td></tr><tr><td><strong>KCV</strong> (Kurs-Cashflow-Verhältnis)</td><td>Börsenwert ÷ operativer Cashflow</td><td>rechnet mit echtem Geld statt Buchgewinn, siehe <a href=\"../free-cashflow/\">Free Cashflow</a></td></tr><tr><td><strong>KBV</strong> (Kurs-Buchwert-Verhältnis)</td><td>Börsenwert ÷ Eigenkapital</td><td>oft bei Banken und Versicherern</td></tr><tr><td><strong>PEG</strong></td><td>KGV ÷ erwartetes Gewinnwachstum in %</td><td>setzt das KGV ins Verhältnis zum Wachstum, beruht auf Schätzungen</td></tr></table>",
+   "grafiken": [
+    {
+     "typ": "merke",
+     "text": "Börsenwert ÷ Jahresgewinn ergibt dasselbe KGV wie Kurs ÷ Gewinn je Aktie: Beide Male stehen Preis und Gewinn der ganzen Firma im Verhältnis."
+    }
+   ]
   }
  ],
  "app": {
@@ -150,6 +166,14 @@
   "text": "Die App zeigt für jede Aktie das KGV, den Median des Markts und in einem Satz, was der Unterschied bedeutet."
  },
  "faq": [
+  {
+   "f": "Was bedeutet das KGV an der Börse?",
+   "a": "Das KGV (Kurs-Gewinn-Verhältnis) zeigt, wie viel Anleger an der Börse für einen Euro oder Dollar Jahresgewinn einer Firma bezahlen. Ein KGV von 20 heißt: Der Kurs entspricht dem Gewinn von 20 Jahren, wenn der Gewinn gleich bliebe."
+  },
+  {
+   "f": "Wie berechnet man das KGV?",
+   "a": "Aktienkurs geteilt durch den Gewinn je Aktie der letzten vier Quartale. Coca-Cola: {{KO.kurs|d2}} ÷ {{KO.gewinnJeAktie|d2}} = {{KO.kgv}}. Gleich ist das Ergebnis, wenn man den Börsenwert durch den Jahresgewinn der ganzen Firma teilt."
+  },
   {
    "f": "Was ist ein gutes KGV?",
    "a": "Ein allgemein gutes KGV gibt es nicht. Ob ein KGV hoch oder niedrig ist, zeigt erst der Vergleich: mit der Branche, mit der eigenen Vergangenheit der Firma und mit dem Markt. Der Median aller US-Aktien mit Gewinn lag am {{stand}} bei {{markt.kgvMedian}}."
@@ -165,6 +189,10 @@
   {
    "f": "Ist ein niedriges KGV automatisch ein gutes Zeichen?",
    "a": "Nicht unbedingt. Ein niedriges KGV kann auch bedeuten, dass der Markt sinkende Gewinne erwartet. Das KGV ist ein Startpunkt für Fragen, kein Urteil über die Aktie."
+  },
+  {
+   "f": "Was bedeutet ein KGV von 20?",
+   "a": "Der Markt bezahlt das 20-Fache des Jahresgewinns. Umgekehrt gerechnet erwirtschaftet die Firma im Jahr 5 % ihres Kurses als Gewinn (1 ÷ 20, die Gewinnrendite)."
   }
  ],
  "quellen": [
@@ -178,7 +206,7 @@
  ],
  "weiter": [
   "aktienanalyse",
-  "dividende",
-  "was-ist-eine-aktie"
+  "eps",
+  "free-cashflow"
  ]
 }

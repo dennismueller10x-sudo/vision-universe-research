@@ -3,18 +3,22 @@
  "welt": "investoren",
  "titel": "Momentum einfach erklärt",
  "kurztitel": "Momentum",
- "seitentitel": "Momentum einfach erklärt: Stärke im Kursverlauf · Vision Universe Ratgeber",
- "h1": "Momentum: <mark>Starke Aktien bleiben oft stark?</mark>",
+ "seitentitel": "Momentum: Bedeutung an der Börse einfach erklärt",
+ "h1": "Momentum an der Börse: <mark>Starke Aktien bleiben oft stark?</mark>",
  "untertitel": "Was Momentum bedeutet, wie man es misst und warum es zu den bekanntesten Effekten der Börsenforschung gehört. Mit echten Zahlen.",
  "teaser": "Was Momentum bedeutet und wie es sich misst: neun bekannte Aktien über zwölf Monate.",
- "beschreibung": "Momentum einfach erklärt: Was der Momentum-Effekt ist, wie man ihn über die Kursveränderung misst, was die Forschung dazu sagt und wo die Grenzen liegen.",
+ "beschreibung": "Momentum Bedeutung: was Momentum an der Börse heißt, wie man es über die Kursveränderung misst und was die Forschung zum Momentum-Effekt sagt.",
  "suchbegriffe": [
   "Momentum Aktien",
   "Momentum Strategie",
   "Momentum Effekt",
-  "relative Stärke"
+  "relative Stärke",
+  "Momentum Bedeutung",
+  "Momentum Börse",
+  "Momentum Indikator",
+  "was ist Momentum"
  ],
- "kurz": "<strong>Momentum</strong> beschreibt die Beobachtung, dass Aktien, die in den letzten Monaten stark gestiegen sind, sich im Schnitt eine Zeit lang weiter besser entwickelt haben als schwache Aktien. Gemessen wird es meist über die <strong>Kursveränderung der letzten 6 bis 12 Monate</strong>. In zwölf Monaten bis zum {{stand}} veränderte sich Coca-Cola um {{KO.rendite12m}}, Apple um {{AAPL.rendite12m}}, Nvidia um {{NVDA.rendite12m}}. Der Effekt ist in der Forschung gut belegt, kann aber abrupt drehen.",
+ "kurz": "Das Wort <strong>Momentum</strong> bedeutet Schwung oder Antrieb. An der Börse beschreibt es die Beobachtung, dass Aktien, die in den letzten Monaten stark gestiegen sind, sich im Schnitt eine Zeit lang weiter besser entwickelt haben als schwache Aktien. Gemessen wird es meist über die <strong>Kursveränderung der letzten 6 bis 12 Monate</strong>. In zwölf Monaten bis zum {{stand}} veränderte sich Coca-Cola um {{KO.rendite12m}}, Apple um {{AAPL.rendite12m}}, Nvidia um {{NVDA.rendite12m}}. Der Effekt ist in der Forschung gut belegt, kann aber abrupt drehen.",
  "abschnitte": [
   {
    "id": "zahlen",
@@ -40,7 +44,7 @@
   {
    "id": "idee",
    "h2": "Die Idee dahinter",
-   "html": "",
+   "html": "<p>Warum sollte ein Kurs, der gestiegen ist, weiter steigen? Die Forschung nennt vor allem zwei Gründe. Eine ganz andere Erklärung für Trends liefert das <a href=\"../elliott-wellen/\">Elliott-Wellen-Prinzip</a>.</p>",
    "grafiken": [
     {
      "typ": "icons",
@@ -67,7 +71,7 @@
   {
    "id": "messen",
    "h2": "Wie man Momentum misst",
-   "html": "",
+   "html": "<div class=\"rg-formel\"><span>Kurs heute</span><em>÷</em><span>Kurs vor 12 Monaten</span><em>− 1 =</em><span class=\"l\">Momentum</span></div><p>In der <a href=\"../charttechnik/\">Charttechnik</a> gibt es dazu den <strong>Momentum-Indikator</strong>: Er vergleicht den heutigen Kurs mit dem Kurs vor einer festen Zahl von Tagen und zeigt, ob die Bewegung schneller oder langsamer wird. Verwandt ist der RSI (Relative-Stärke-Index), der Anstiege und Rückgänge der letzten Tage gegeneinander rechnet.</p>",
    "grafiken": [
     {
      "typ": "schrittkarten",
@@ -117,6 +121,10 @@
  },
  "faq": [
   {
+   "f": "Was bedeutet Momentum?",
+   "a": "Momentum kommt aus dem Lateinischen und bedeutet Bewegung oder Antrieb, im Deutschen meist Schwung. An der Börse heißt es: Eine Aktie, die in den letzten Monaten stark gestiegen ist, hat Schwung. Gemessen wird das über die Kursveränderung, oft der letzten 6 bis 12 Monate."
+  },
+  {
    "f": "Was ist der Momentum-Effekt?",
    "a": "Die Beobachtung, dass Aktien mit starker Kursentwicklung in den vergangenen Monaten sich im Schnitt eine Zeit lang weiter besser entwickelten als schwache. Er gehört zu den bekanntesten Effekten der Kapitalmarktforschung."
   },
@@ -127,6 +135,14 @@
   {
    "f": "Funktioniert Momentum immer?",
    "a": "Nein. Es gab Phasen, in denen Momentum-Strategien stark verloren haben, oft nach scharfen Wendepunkten am Markt."
+  },
+  {
+   "f": "Was ist ein Momentum-Indikator?",
+   "a": "Ein Werkzeug der Charttechnik, das den heutigen Kurs mit dem Kurs vor einer festen Zahl von Tagen vergleicht, etwa 10 oder 14 Tagen. Steigt der Wert, beschleunigt sich die Bewegung, fällt er, verliert sie an Schwung."
+  },
+  {
+   "f": "Was ist eine Momentum-Strategie?",
+   "a": "Eine Regel, die regelmäßig die Aktien mit der stärksten Kursentwicklung der letzten Monate auswählt und schwache meidet. In der Forschung (Jegadeesh und Titman, 1993) zeigte sich das über lange Zeiträume, mit teils starken Einbrüchen. Für die Zukunft folgt daraus nichts Sicheres."
   }
  ],
  "quellen": [
@@ -140,7 +156,7 @@
  "weiter": [
   "charttechnik",
   "elliott-wellen",
-  "13f"
+  "aktienkurs"
  ],
  "stand": "2026-11-23"
 }
