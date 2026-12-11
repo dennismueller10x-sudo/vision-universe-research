@@ -1,9 +1,9 @@
 {
  "schemaVersion": "backtest-readiness-2.0.0",
- "generatedAt": "2026-12-10T07:30:22.331Z",
+ "generatedAt": "2026-12-11T00:33:21.523Z",
  "signalStudy": {
   "asOf": "2026-12-11",
-  "generatedAt": "2026-12-10T07:27:13.844Z",
+  "generatedAt": "2026-12-11T00:31:17.271Z",
   "returnType": "TOTAL_RETURN",
   "studySchemaVersion": "signal-backtest-study-2.0.0",
   "studyEngineVersion": "signal-backtest-2.0.0",
@@ -49,10 +49,10 @@
   {
    "id": "setupObservations",
    "label": "Setup-Beobachtungen und Wechsel",
-   "count": 51,
+   "count": 52,
    "from": "2026-09-10",
-   "to": "2026-12-09",
-   "spanDays": 90,
+   "to": "2026-12-10",
+   "spanDays": 91,
    "replay": {
     "titles": 164,
     "observations": 131616,
@@ -62,17 +62,17 @@
   {
    "id": "factorSnapshots",
    "label": "Faktor-Snapshots",
-   "count": 51,
+   "count": 52,
    "from": "2026-09-23",
-   "to": "2026-12-09",
-   "spanDays": 77
+   "to": "2026-12-10",
+   "spanDays": 78
   },
   {
    "id": "strategyAssignments",
    "label": "Strategie-Zuordnungen und Wechsel",
-   "count": 51,
-   "from": "2026-12-08",
-   "to": "2026-12-09",
+   "count": 52,
+   "from": "2026-12-09",
+   "to": "2026-12-10",
    "spanDays": 1
   },
   {
@@ -97,7 +97,7 @@
    },
    "daily": {
     "titlesFullHistory": 5,
-    "titlesLastYear": 5771
+    "titlesLastYear": 5772
    }
   },
   {
@@ -112,7 +112,7 @@
     "reason": null,
     "contract": "canonical-total-return-1.0.0",
     "asOf": "2026-12-11",
-    "generatedAt": "2026-12-10T07:27:13.844Z"
+    "generatedAt": "2026-12-11T00:31:17.271Z"
    },
    "daily": {
     "titles": 5,
@@ -128,7 +128,7 @@
   {
    "id": "regimeHistory",
    "label": "Marktphasen-Historie",
-   "count": 51,
+   "count": 52,
    "from": "2026-09-10",
    "derivable": {
     "from": "1995-01-03",
@@ -140,7 +140,7 @@
    "label": "Muster-Beobachtungen",
    "studyFindings": 163,
    "robust": 97,
-   "matchSnapshots": 38
+   "matchSnapshots": 39
   },
   {
    "id": "technicalStates",
@@ -154,7 +154,7 @@
   {
    "id": "levels",
    "label": "Einstieg, Invalidierung, Ziele",
-   "publishedSnapshots": 51,
+   "publishedSnapshots": 52,
    "reconstructible": {
     "titles": 5
    }
@@ -186,7 +186,7 @@
   {
    "id": "pitFundamentals",
    "label": "Fundamentaldaten point-in-time",
-   "ready": 4942,
+   "ready": 4943,
    "of": 5780
   },
   {
@@ -242,7 +242,7 @@
      "id": "pit",
      "label": "Point-in-Time-Wiederholung",
      "state": "PASS",
-     "value": "7906 veröffentlichte Stände exakt nachgerechnet, 0 Verstöße",
+     "value": "8055 veröffentlichte Stände exakt nachgerechnet, 0 Verstöße",
      "reason": null
     },
     {
@@ -414,7 +414,7 @@
      "id": "pitFactors",
      "label": "Faktorhistorie point-in-time",
      "state": "PASS",
-     "value": "51 Faktor-Snapshots seit 2026-09-23",
+     "value": "52 Faktor-Snapshots seit 2026-09-23",
      "reason": null
     },
     {
@@ -456,14 +456,14 @@
      "id": "factorHistory",
      "label": "Faktorhistorie",
      "state": "PASS",
-     "value": "51 Snapshots über 77 Tage",
+     "value": "52 Snapshots über 78 Tage",
      "reason": null
     },
     {
      "id": "pitFundamentals",
      "label": "Fundamentaldaten datierbar",
      "state": "PASS",
-     "value": "4942 von 5780 Titeln",
+     "value": "4943 von 5780 Titeln",
      "reason": null
     },
     {

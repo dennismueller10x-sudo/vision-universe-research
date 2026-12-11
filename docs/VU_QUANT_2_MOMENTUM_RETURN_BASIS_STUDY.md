@@ -4,7 +4,7 @@
 
 | | |
 |---|---|
-| Stand der Messung | 2026-12-10T06:46:42.000Z |
+| Stand der Messung | 2026-12-11T00:04:15.000Z |
 | Bestand | `CANONICAL_HISTORY` |
 | Studienlogik | `1.0.0` · Reihen `vu-return-series-1.0.0` · Vergleich `vu-return-basis-comparison-1.0.0` |
 | Entscheidung | **PENDING_METHOD_DECISION** |
@@ -59,8 +59,8 @@ An einem Ex-Tag ohne Split muss gelten: `(adj_vor/close_vor) / (adj_jetzt/close_
 |---|---:|
 | Urteil | **TOTAL_RETURN_NOT_UNIFORM** |
 | geprüfte Titel | 2.880 |
-| geprüfte Ereignisse | 57.717 |
-| davon konsistent | 56.916 |
+| geprüfte Ereignisse | 57.723 |
+| davon konsistent | 56.919 |
 | schlechtester Fehler | 131,0514 % |
 | Toleranz | 0,20 % |
 
@@ -68,7 +68,7 @@ An einem Ex-Tag ohne Split muss gelten: `(adj_vor/close_vor) / (adj_jetzt/close_
 
 | Einordnung | Ereignisse | |
 |---|---:|---|
-| `ADJUSTED_BUT_NOT_BY_THE_CASH_AMOUNT` | 722 | bereinigt, aber nicht um den gemeldeten Barbetrag — die Signatur einer Abspaltung: der Anbieter rechnet den Wert der verteilten Anteile am Ex-Tag heraus, nicht die Zahl in der Dividendenspalte |
+| `ADJUSTED_BUT_NOT_BY_THE_CASH_AMOUNT` | 725 | bereinigt, aber nicht um den gemeldeten Barbetrag — die Signatur einer Abspaltung: der Anbieter rechnet den Wert der verteilten Anteile am Ex-Tag heraus, nicht die Zahl in der Dividendenspalte |
 | `NO_ADJUSTMENT_AT_ALL` | 50 | **gar nicht bereinigt** — an diesem Tag ist die Spalte keine Gesamtrendite |
 | `ADJUSTMENT_INCONSISTENT` | 23 | bereinigt, aber weit außerhalb des Bandes um die Ausschüttung — was dort herausgerechnet wurde, erklärt diese Prüfung nicht |
 | `ADJUSTMENT_ON_NEIGHBOURING_DAY` | 6 | bereinigt am Nachbartag — ein Datumsversatz, keine fehlende Bereinigung |
@@ -78,13 +78,13 @@ Als *bereinigt* zählt ein Tag, dessen implizite Ausschüttung zwischen dem 0,60
 | Größe der Ausschüttung | `ADJUSTED_BUT_NOT_BY_THE_CASH_AMOUNT` | `ADJUSTMENT_ON_NEIGHBOURING_DAY` | `NO_ADJUSTMENT_AT_ALL` | `ADJUSTMENT_INCONSISTENT` |
 |---|---:|---:|---:|---:|
 | `LARGE_DISTRIBUTION` | 495 | 2 | 11 | 12 |
-| `ORDINARY_DIVIDEND` | 227 | 4 | 39 | 11 |
+| `ORDINARY_DIVIDEND` | 230 | 4 | 39 | 11 |
 
 `ORDINARY_DIVIDEND` ist eine Ausschüttung unter fünf Prozent des Kurses, `LARGE_DISTRIBUTION` alles darüber — der Sache nach meist eine Abspaltung oder Sonderausschüttung.
 
-Betroffen sind 457 von 2.880 geprüften Titeln (15,87 %).
+Betroffen sind 460 von 2.880 geprüften Titeln (15,97 %).
 
-**Erklärt: 728 · unerklärt: 73** (0,127 % aller geprüften Ereignisse). Das Urteil steht auf den unerklärten: eine Reihe, die eine Dividende gar nicht oder nur zum Teil herausrechnet, ist an diesem Tag keine Gesamtrendite-Reihe, und keine Einordnung erklärt das weg.
+**Erklärt: 731 · unerklärt: 73** (0,127 % aller geprüften Ereignisse). Das Urteil steht auf den unerklärten: eine Reihe, die eine Dividende gar nicht oder nur zum Teil herausrechnet, ist an diesem Tag keine Gesamtrendite-Reihe, und keine Einordnung erklärt das weg.
 
 Titel mit Abweichungen (erste 10 von 50 aufgezeichneten): `ref_MMM` 23/24 · `ref_DD` 23/24 · `ref_UIS` 1/3 · `ref_AXR` 5/6 · `ref_NYT` 23/24 · `ref_PHI` 23/24 · `ref_SIEB` 22/24 · `ref_SSL` 23/24 · `ref_AIRT` 16/19 · `ref_T` 23/24.
 
@@ -95,8 +95,8 @@ Diese Frage stand im Return-Semantics-Vertrag als `UNKNOWN_UNTIL_MEASURED`. Sie 
 | | |
 |---|---|
 | Artefakt | `quant/data/product/factor-evidence-v1` |
-| Einträge | 5.719 |
-| Preisbasis | `close` 5.719 |
+| Einträge | 5.716 |
+| Preisbasis | `close` 5.716 |
 | gemessene Quant-V2-Momentumbasis | **MIXED_OR_UNCONFIRMED** |
 
 **Befund: Methodiktext und Rechnung sagen nicht dasselbe.**
@@ -117,17 +117,17 @@ Die Golden Five stehen im Regressionsumfang (`quant/tests/return-series.test.mjs
 
 ## 4 & 5 · Der Rangvergleich über das Universum
 
-Stichtag **2026-12-09**, 5.388 Titel mit ausreichender Historie.
+Stichtag **2026-12-10**, 5.389 Titel mit ausreichender Historie.
 
 **Ausgeschlossen, weil die Gesamtrendite-Reihe in genau diesem Fenster nicht belegt ist:**
 
 | Stichtag | Titel im Fenster | ausgeschlossen | verglichen | betroffene Titel |
 |---|---:|---:|---:|---|
-| 2026-12-09 | 5.421 | 33 | 5.388 | CMCSA, THRM, FCX, DSWL, CIB, HIHO, FMX, AU, SITC, HQI, KNDI, CVI, BIP, TFII, BPOPM, CARE, VISN, BWLP, CMBT, FSV, NEEPN, CTVA, DCOMP, VOXR, CCNEP, BIP-P-A, BIP-P-B, RLYB, JCSE, HSHP, FER, AEBI, OCCIM |
-| 2025-12-08 | 5.066 | 0 | 5.066 |  |
-| 2024-12-04 | 4.846 | 0 | 4.846 |  |
-| 2023-12-04 | 4.672 | 11 | 4.661 | NYT, GAP, CUZ, BNS, PKBK, OC, ACM, BRX, NFE, CDZIP, SLVM |
-| 2022-12-01 | 4.489 | 0 | 4.489 |  |
+| 2026-12-10 | 5.422 | 33 | 5.389 | CMCSA, THRM, FCX, DSWL, CIB, HIHO, FMX, AU, SITC, HQI, KNDI, CVI, BIP, TFII, BPOPM, CARE, VISN, BWLP, CMBT, FSV, NEEPN, CTVA, DCOMP, VOXR, CCNEP, BIP-P-A, BIP-P-B, RLYB, JCSE, HSHP, FER, AEBI, OCCIM |
+| 2025-12-09 | 5.069 | 0 | 5.069 |  |
+| 2024-12-05 | 4.846 | 0 | 4.846 |  |
+| 2023-12-05 | 4.672 | 11 | 4.661 | NYT, GAP, CUZ, BNS, PKBK, OC, ACM, BRX, NFE, CDZIP, SLVM |
+| 2022-12-02 | 4.490 | 0 | 4.490 |  |
 
 Diese Titel tragen einen Bereinigungstag, den die Prüfung oben nicht erklären kann, **innerhalb** des Fensters, über das hier gerechnet wird. Ihre Gesamtrendite-Reihe ist dort nicht belegt — also hat sie in einem Vergleich beider Basen nichts verloren. Die Alternative wäre eine Toleranz gewesen; die Zahl steht hier, damit sichtbar bleibt, wie klein der Ausschluss ist. Wären es viele, taugte die Studie nichts.
 
@@ -135,11 +135,11 @@ Ein Faktorwert ist im Produkt kein Prozentwert, sondern ein Perzentil. Deshalb i
 
 | Messgröße | `UNIVERSE_N` | ρ | Median Rang | P90 | P95 | Max | ≥1 Pz | ≥5 Pz | ≥10 Pz | Dezil ab/zu |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|
-| `3M` | 5.388 | 0,9915 | 27 | 98 | 115 | 5.307 | 1.614 | 52 | 14 | 16 / 16 |
-| `6M` | 5.388 | 0,9909 | 31 | 150 | 186 | 5.295 | 1.937 | 123 | 29 | 15 / 15 |
-| `12M` | 5.388 | 0,9909 | 45 | 202 | 249,5 | 5.078 | 2.474 | 245 | 38 | 21 / 21 |
-| `12M-1M` | 5.388 | 0,9921 | 45 | 210 | 256,6 | 5.182 | 2.462 | 253 | 38 | 20 / 20 |
-| `RELATIVE_STRENGTH` | 5.388 | 0,9909 | 45 | 202 | 249,5 | 5.078 | 2.474 | 245 | 38 | 21 / 21 |
+| `3M` | 5.389 | 0,9914 | 25 | 95 | 118 | 5.308 | 1.659 | 52 | 17 | 14 / 14 |
+| `6M` | 5.389 | 0,9913 | 33 | 148,1 | 188,6 | 5.299 | 1.938 | 124 | 26 | 13 / 13 |
+| `12M` | 5.389 | 0,9906 | 46 | 203 | 259,6 | 5.092 | 2.525 | 258 | 39 | 20 / 20 |
+| `12M-1M` | 5.389 | 0,9923 | 44 | 202 | 255 | 5.163 | 2.463 | 258 | 32 | 24 / 24 |
+| `RELATIVE_STRENGTH` | 5.389 | 0,9906 | 46 | 203 | 259,6 | 5.092 | 2.525 | 258 | 39 | 20 / 20 |
 
 `ρ` ist die Spearman-Rangkorrelation zwischen beiden Basen, `Pz` Perzentilpunkte, `Dezil ab/zu` der Wechsel im obersten Zehntel. Aus einem Median allein folgt nichts: ein Median von null Rängen und ein P95 von mehreren hundert sind gleichzeitig wahr, und nur der zweite Wert entscheidet, ob ein Titel aus dem obersten Dezil fällt.
 
@@ -147,21 +147,21 @@ Ein Faktorwert ist im Produkt kein Prozentwert, sondern ein Perzentil. Deshalb i
 
 | Titel | Sektor | Segment | Rendite Kurs | Rendite gesamt | Pz Kurs | Pz gesamt | Δ Pz | Δ Rang |
 |---|---|---|---:|---:|---:|---:|---:|---:|
-| NWGL | D · Manufacturing | `NO_DIVIDEND` | -97,0 % | 142,7 % | 2,1 | 98,3 | 96,2 | -5.182 |
-| ZONE | D · Manufacturing | `NO_DIVIDEND` | -83,8 % | 871,2 % | 6,0 | 99,9 | 93,8 | -5.054 |
-| AZTR | D · Manufacturing | `NO_DIVIDEND` | -83,2 % | 67,7 % | 6,2 | 93,3 | 87,1 | -4.694 |
-| TORO | E · Transportation, Communications, Electric, Gas, And Sanitary Services | `HIGH_YIELD` | -25,1 % | 50,9 % | 30,6 | 89,7 | 59,1 | -3.181 |
-| YARW | D · Manufacturing | `HIGH_YIELD` | -15,5 % | 51,3 % | 37,0 | 89,8 | 52,8 | -2.844 |
-| SACH | H · Finance, Insurance, And Real Estate | `HIGH_YIELD` | -26,7 % | 23,0 % | 29,6 | 74,6 | 45,0 | -2.424 |
-| TASK | I · Services | `HIGH_YIELD` | -24,7 % | 17,3 % | 30,9 | 69,8 | 38,9 | -2.096 |
-| RILY | H · Finance, Insurance, And Real Estate | `HIGH_YIELD` | -3,0 % | 41,4 % | 51,1 | 85,8 | 34,7 | -1.870 |
-| NLOP | H · Finance, Insurance, And Real Estate | `HIGH_YIELD` | -62,1 % | -7,7 % | 13,0 | 41,6 | 28,6 | -1.539 |
-| TLF | D · Manufacturing | `HIGH_YIELD` | -20,6 % | 4,7 % | 33,2 | 57,4 | 24,1 | -1.300 |
-| PDX | (unclassified) | `HIGH_YIELD` | -5,2 % | 18,1 % | 48,5 | 70,5 | 22,0 | -1.187 |
-| AD | E · Transportation, Communications, Electric, Gas, And Sanitary Services | `HIGH_YIELD` | -38,6 % | -5,0 % | 23,6 | 45,1 | 21,5 | -1.160 |
-| TDS | E · Transportation, Communications, Electric, Gas, And Sanitary Services | `HIGH_YIELD` | -10,9 % | 10,2 % | 42,2 | 63,2 | 21,1 | -1.135 |
-| VOC | B · Mining | `HIGH_YIELD` | -2,0 % | 21,0 % | 52,2 | 72,9 | 20,7 | -1.115 |
-| MIDD | D · Manufacturing | `HIGH_YIELD` | 7,7 % | 34,7 % | 63,2 | 82,8 | 19,5 | -1.052 |
+| NWGL | D · Manufacturing | `NO_DIVIDEND` | -97,2 % | 125,9 % | 2,2 | 98,0 | 95,8 | -5.163 |
+| ZONE | D · Manufacturing | `NO_DIVIDEND` | -87,3 % | 664,9 % | 5,3 | 99,8 | 94,5 | -5.093 |
+| AZTR | D · Manufacturing | `NO_DIVIDEND` | -84,1 % | 59,2 % | 6,1 | 92,1 | 86,0 | -4.631 |
+| TORO | E · Transportation, Communications, Electric, Gas, And Sanitary Services | `HIGH_YIELD` | -26,8 % | 47,5 % | 30,4 | 88,6 | 58,2 | -3.138 |
+| YARW | D · Manufacturing | `HIGH_YIELD` | -17,8 % | 47,1 % | 36,2 | 88,5 | 52,3 | -2.818 |
+| SACH | H · Finance, Insurance, And Real Estate | `HIGH_YIELD` | -27,9 % | 21,0 % | 30,0 | 73,8 | 43,8 | -2.360 |
+| TASK | I · Services | `HIGH_YIELD` | -24,4 % | 17,8 % | 31,9 | 71,1 | 39,2 | -2.111 |
+| RILY | H · Finance, Insurance, And Real Estate | `HIGH_YIELD` | -12,6 % | 27,4 % | 41,6 | 78,8 | 37,1 | -2.001 |
+| NLOP | H · Finance, Insurance, And Real Estate | `HIGH_YIELD` | -62,3 % | -8,0 % | 13,3 | 42,8 | 29,5 | -1.588 |
+| PDX | (unclassified) | `HIGH_YIELD` | -6,1 % | 17,0 % | 48,7 | 70,3 | 21,6 | -1.166 |
+| TLF | D · Manufacturing | `HIGH_YIELD` | -23,0 % | 1,6 % | 32,7 | 53,5 | 20,8 | -1.119 |
+| VOC | B · Mining | `HIGH_YIELD` | 0,0 % | 23,5 % | 55,4 | 76,1 | 20,6 | -1.111 |
+| TDS | E · Transportation, Communications, Electric, Gas, And Sanitary Services | `HIGH_YIELD` | -13,4 % | 7,1 % | 40,7 | 60,9 | 20,3 | -1.091 |
+| MIDD | D · Manufacturing | `HIGH_YIELD` | 7,2 % | 34,2 % | 63,9 | 83,2 | 19,3 | -1.041 |
+| AD | E · Transportation, Communications, Electric, Gas, And Sanitary Services | `HIGH_YIELD` | -41,2 % | -9,1 % | 22,8 | 41,5 | 18,6 | -1.004 |
 
 ## 6 · Dividendenschieflage
 
@@ -171,19 +171,19 @@ Segmentiert nach nachlaufender Zwölfmonatsrendite: jede Ausschüttung gegen den
 
 | Segment | Titel | Δ Rendite (Median) | Δ Rang (Median) | Δ Perzentil (Median) | Δ Perzentil (P95) |
 |---|---:|---:|---:|---:|---:|
-| `NO_DIVIDEND` | 3.023 | 0,00 % | 35 | -0,65 | 3,95 |
-| `LOW_YIELD` | 710 | 0,95 % | 47 | -0,87 | 3,29 |
-| `MEDIUM_YIELD` | 642 | 2,84 % | -12 | 0,22 | 1,86 |
-| `HIGH_YIELD` | 1.013 | 6,27 % | -158 | 2,93 | 8,76 |
+| `NO_DIVIDEND` | 3.024 | 0,00 % | 35 | -0,64 | 3,77 |
+| `LOW_YIELD` | 706 | 0,96 % | 47 | -0,86 | 3,17 |
+| `MEDIUM_YIELD` | 642 | 2,83 % | -13 | 0,23 | 1,71 |
+| `HIGH_YIELD` | 1.017 | 6,21 % | -151 | 2,80 | 8,70 |
 
 **`12M`**
 
 | Segment | Titel | Δ Rendite (Median) | Δ Rang (Median) | Δ Perzentil (Median) | Δ Perzentil (P95) |
 |---|---:|---:|---:|---:|---:|
-| `NO_DIVIDEND` | 3.023 | 0,00 % | 31 | -0,58 | 3,81 |
-| `LOW_YIELD` | 710 | 1,12 % | 51 | -0,94 | 3,25 |
-| `MEDIUM_YIELD` | 642 | 3,11 % | -13 | 0,24 | 1,52 |
-| `HIGH_YIELD` | 1.013 | 6,49 % | -142 | 2,64 | 8,60 |
+| `NO_DIVIDEND` | 3.024 | 0,00 % | 31 | -0,58 | 3,86 |
+| `LOW_YIELD` | 706 | 1,07 % | 55 | -1,02 | 3,35 |
+| `MEDIUM_YIELD` | 642 | 3,01 % | -11 | 0,20 | 1,67 |
+| `HIGH_YIELD` | 1.017 | 6,40 % | -143 | 2,65 | 8,91 |
 
 ## 7 · Sektorschieflage
 
@@ -193,20 +193,20 @@ Klassifikation: **SIC_DIVISION**, aus `quant/data/product/factor-evidence-v1 (pe
 
 | Sektor | Titel | Δ Rendite (Median) | Δ Rang (Median) | Δ Perzentil (Median) | Δ Perzentil (P95) |
 |---|---:|---:|---:|---:|---:|
-| (unclassified) | 467 | 6,08 % | -161 | 2,99 | 8,56 |
-| REITs | 186 | 5,53 % | -112 | 2,08 | 8,13 |
-| Utilities | 141 | 2,82 % | -2 | 0,04 | 4,18 |
-| Energy | 146 | 1,83 % | 4 | -0,07 | 6,41 |
-| Consumer Staples | 112 | 0,69 % | 8 | -0,15 | 3,84 |
-| Real Estate | 67 | 0,00 % | 9 | -0,17 | 7,72 |
-| Financials | 877 | 1,45 % | 9 | -0,17 | 4,36 |
-| Health Care | 917 | 0,00 % | 18 | -0,33 | 3,75 |
-| Communication | 125 | 0,00 % | 18 | -0,33 | 3,97 |
-| (other) | 489 | 0,00 % | 23 | -0,43 | 3,91 |
-| Consumer Discretionary | 423 | 0,00 % | 25 | -0,46 | 3,76 |
-| Materials | 293 | 0,00 % | 30 | -0,56 | 4,01 |
-| Industrials | 432 | 0,00 % | 33 | -0,61 | 3,84 |
-| Technology | 713 | 0,00 % | 34 | -0,63 | 4,07 |
+| (unclassified) | 467 | 6,04 % | -152 | 2,82 | 8,54 |
+| REITs | 186 | 5,45 % | -118 | 2,19 | 7,99 |
+| Utilities | 141 | 2,72 % | -1 | 0,02 | 3,95 |
+| Energy | 146 | 1,99 % | 4 | -0,06 | 6,37 |
+| Consumer Staples | 112 | 0,70 % | 6 | -0,10 | 3,74 |
+| Financials | 878 | 1,49 % | 8 | -0,15 | 4,33 |
+| Real Estate | 67 | 0,00 % | 9 | -0,17 | 7,50 |
+| Communication | 125 | 0,00 % | 18 | -0,33 | 3,95 |
+| Health Care | 917 | 0,00 % | 18 | -0,33 | 3,72 |
+| (other) | 489 | 0,00 % | 24 | -0,45 | 3,80 |
+| Consumer Discretionary | 423 | 0,00 % | 26 | -0,48 | 3,60 |
+| Materials | 293 | 0,00 % | 29 | -0,54 | 3,61 |
+| Industrials | 432 | 0,00 % | 31 | -0,58 | 3,76 |
+| Technology | 713 | 0,00 % | 32 | -0,59 | 3,84 |
 
 > Einteilung `AUDIT_LOCAL_SIC_RANGES`. Gilt nur fuer diese Studie und ist keine Produkttaxonomie. Die Bereiche stehen hier, damit jede Zuordnung nachrechenbar ist. Die SIC-Bereiche: Energy 1200–1399/2900–2999/4600–4619 · Utilities 4900–4991 · REITs 6798 · Financials 6000–6499/6700–6797/6799 · Real Estate 6500–6599 · Health Care 2833–2836/3826/3841–3851/8000–8099 · Technology 3570–3579/3600–3699/7370–7379 · Communication 2700–2799/4800–4899/7800–7841 · Materials 1000–1099/1400–1499/2600–2699/2800–2824/2840–2899/3200–3399 · Consumer Staples 2000–2199/2825–2832/5400–5499/5912 · Consumer Discretionary 2200–2399/3700–3799/5200–5399/5500–5911/5913–5999/7000–7099/7900–7999 · Industrials 1500–1799/3400–3569/3580–3599/3710–3728/4000–4599/4620–4799/8700–8748.
 
@@ -214,16 +214,16 @@ Klassifikation: **SIC_DIVISION**, aus `quant/data/product/factor-evidence-v1 (pe
 
 | Sektor | Titel | Δ Rendite (Median) | Δ Rang (Median) | Δ Perzentil (Median) | Δ Perzentil (P95) |
 |---|---:|---:|---:|---:|---:|
-| (unclassified) | 467 | 6,08 % | -161 | 2,99 | 8,56 |
-| H · Finance, Insurance, And Real Estate | 1.130 | 1,93 % | 4 | -0,07 | 6,07 |
-| E · Transportation, Communications, Electric, Gas, And Sanitary Services | 385 | 1,43 % | 8 | -0,15 | 4,94 |
-| F · Wholesale Trade | 101 | 0,00 % | 19 | -0,35 | 3,58 |
-| D · Manufacturing | 1.903 | 0,00 % | 23 | -0,43 | 3,82 |
-| I · Services | 871 | 0,00 % | 26 | -0,48 | 4,05 |
-| G · Retail Trade | 216 | 0,00 % | 29 | -0,53 | 3,79 |
-| B · Mining | 238 | 0,00 % | 29 | -0,53 | 4,35 |
-| A · Agriculture, Forestry, And Fishing | 18 | 0,00 % | 42 | -0,78 | 4,07 |
-| C · Construction | 59 | 0,00 % | 52 | -0,97 | 3,73 |
+| (unclassified) | 467 | 6,04 % | -152 | 2,82 | 8,54 |
+| H · Finance, Insurance, And Real Estate | 1.131 | 1,95 % | 4 | -0,07 | 6,02 |
+| E · Transportation, Communications, Electric, Gas, And Sanitary Services | 385 | 1,40 % | 7 | -0,13 | 4,73 |
+| F · Wholesale Trade | 101 | 0,00 % | 16 | -0,30 | 3,73 |
+| B · Mining | 238 | 0,00 % | 23 | -0,43 | 4,03 |
+| D · Manufacturing | 1.903 | 0,00 % | 24 | -0,45 | 3,73 |
+| I · Services | 871 | 0,00 % | 25 | -0,46 | 3,84 |
+| G · Retail Trade | 216 | 0,00 % | 27 | -0,50 | 3,63 |
+| A · Agriculture, Forestry, And Fishing | 18 | 0,00 % | 39 | -0,71 | 3,82 |
+| C · Construction | 59 | 0,00 % | 60 | -1,11 | 3,72 |
 
 Sektoren mit weniger als zehn Titeln sind ausgelassen: aus vier Titeln einen Sektorbefund zu machen wäre eine Zahl ohne Aussage.
 
@@ -234,20 +234,20 @@ Die Momentumnote wird auf beiden Basen aus denselben sechs Komponenten und dense
 | | |
 |---|---:|
 | Grundlage | `EVIDENCE_AT_OR_BEFORE_CUTOFF` |
-| veröffentlichtes Evidence vom | 2026-12-09 (0 Tage nach dem Stichtag) |
+| veröffentlichtes Evidence vom | 2026-12-09 (-1 Tage nach dem Stichtag) |
 | ausgeschlossen, weil Fundamentaldaten erst nach dem Stichtag öffentlich | 0 |
-| ρ Simulation (Gesamtrendite) zur veröffentlichten Note | 0,9511 |
-| ρ Simulation (Kursrendite) zur veröffentlichten Note | 0,9598 |
-| bewertete Titel: veröffentlicht / Kurs / gesamt | 4.758 / 5.388 / 5.388 |
+| ρ Simulation (Gesamtrendite) zur veröffentlichten Note | 0,9398 |
+| ρ Simulation (Kursrendite) zur veröffentlichten Note | 0,9497 |
+| bewertete Titel: veröffentlicht / Kurs / gesamt | 4.758 / 5.389 / 5.389 |
 
-**Die Momentumnote selbst, Kurs gegen gesamt:** ρ 0,9920 · Median 47 Ränge · P95 256,6 · Maximum 5.220 · 242 Titel bewegen sich um mindestens 5 Perzentilpunkte, 53 um mindestens 10.
+**Die Momentumnote selbst, Kurs gegen gesamt:** ρ 0,9921 · Median 46 Ränge · P95 261,3 · Maximum 5.230 · 251 Titel bewegen sich um mindestens 5 Perzentilpunkte, 46 um mindestens 10.
 
 | Strategie | Treffer auf Kursrendite | auf Gesamtrendite | fallen heraus | kommen hinzu | Wechselanteil |
 |---|---:|---:|---:|---:|---:|
-| Momentum Leader (`momentum-leader`) | 411 | 402 | 18 | 9 | 6,6 % |
-| Quality Momentum (`quality-momentum`) | 42 | 37 | 5 | 0 | 11,9 % |
-| Future Leader (`future-leader`) | 22 | 23 | 0 | 1 | 4,4 % |
-| Value Momentum (`value-momentum`) | 208 | 204 | 7 | 3 | 4,8 % |
+| Momentum Leader (`momentum-leader`) | 412 | 403 | 17 | 8 | 6,1 % |
+| Quality Momentum (`quality-momentum`) | 39 | 37 | 2 | 0 | 5,1 % |
+| Future Leader (`future-leader`) | 19 | 19 | 1 | 1 | 10,5 % |
+| Value Momentum (`value-momentum`) | 200 | 197 | 8 | 5 | 6,5 % |
 
 Keine Produktionsstrategie wurde dabei überschrieben. Die Simulation läuft neben der Produktion.
 
@@ -257,11 +257,11 @@ Derselbe Vergleich an mehreren Stichtagen. Jeder Stichtag sieht ausschließlich 
 
 | Stichtag | Handelstage zurück | Titel | ρ `12M-1M` | Median Rang | P95 | ≥5 Pz | Dezil ab/zu |
 |---|---:|---:|---:|---:|---:|---:|---|
-| 2026-12-09 | 0 | 5.388 | 0,9921 | 45 | 256,6 | 253 | 20 / 20 |
-| 2025-12-08 | 252 | 5.066 | 0,9929 | 46 | 301 | 468 | 9 / 9 |
-| 2024-12-04 | 504 | 4.846 | 0,9923 | 46 | 294 | 523 | 14 / 14 |
-| 2023-12-04 | 756 | 4.661 | 0,9406 | 80 | 282 | 427 | 65 / 65 |
-| 2022-12-01 | 1.008 | 4.489 | 0,9959 | 37 | 192,6 | 170 | 20 / 20 |
+| 2026-12-10 | 0 | 5.389 | 0,9923 | 44 | 255 | 258 | 24 / 24 |
+| 2025-12-09 | 252 | 5.069 | 0,9928 | 47 | 302 | 465 | 8 / 8 |
+| 2024-12-05 | 504 | 4.846 | 0,9924 | 49 | 288,8 | 517 | 14 / 14 |
+| 2023-12-05 | 756 | 4.661 | 0,9405 | 78 | 288 | 445 | 60 / 60 |
+| 2022-12-02 | 1.008 | 4.490 | 0,9960 | 34 | 193 | 171 | 18 / 18 |
 
 An den historischen Stichtagen gibt es **keine** Strategiewirkung: die nicht-momentumbasierten Faktornoten liegen nur zu einem Stichtag vor, und sie auf ein früheres Datum zu legen wäre Future Leakage. Dort steht `PUBLISHED_FACTOR_EVIDENCE_IS_NOT_POINT_IN_TIME` statt einer Zahl.
 
@@ -271,7 +271,7 @@ An den historischen Stichtagen gibt es **keine** Strategiewirkung: die nicht-mom
 |---|---|
 | `FULL_UNIVERSE_RETURN_AUDIT` | `PASS` |
 | `DUAL_RETURN_SERIES_CAPABLE_UNIVERSE` | `5779` |
-| `PRICE_VS_TOTAL_RANK_CORRELATION` | `3M` 0,9915 · `6M` 0,9909 · `12M` 0,9909 · `12M-1M` 0,9921 · `RELATIVE_STRENGTH` 0,9909 |
+| `PRICE_VS_TOTAL_RANK_CORRELATION` | `3M` 0,9914 · `6M` 0,9913 · `12M` 0,9906 · `12M-1M` 0,9923 · `RELATIVE_STRENGTH` 0,9906 |
 | `DIVIDEND_BIAS` | `MEASURED` |
 | `SECTOR_BIAS` | `MEASURED` |
 | `STRATEGY_IMPACT` | `MEASURED` |
