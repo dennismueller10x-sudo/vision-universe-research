@@ -136,7 +136,7 @@
       "artifact": "/quant/data/market/fx/ecb-coverage.json",
       "timestamp": ["latest"],
       "records": "daysParsed",
-      "role": "EZB-Referenzkurse je Tag fuer die EUR-Anzeige (quant/engines/fx). Stand = letzter Beobachtungstag der EZB.",
+      "role": "EZB-Referenzkurse je Tag fuer die EUR-Anzeige (quant/engines/fx). Stand = letzter Beobachtungstag der EZB. Je Paar zusaetzlich <pair>.recent.json (letzte 731 Kalendertage, scripts/market/lib/fx-recent.mjs; index.json nennt sie unter pairs[].recent) fuer den Start der Discover-Startseite; die ganze Reihe laedt quant/engines/fx/bootstrap.js danach nach.",
       "producer": "scripts/market/build-fx-history-ecb.mjs --publish",
       "workflow": "pipeline-daily.yml (Teil ezb), currency-fx-verify.yml",
       "schedule": "werktags 15:47 UTC",
