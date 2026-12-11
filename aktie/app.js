@@ -40,7 +40,7 @@
     var m = /^#\/([A-Za-z0-9][A-Za-z0-9. _-]{0,11})(?:\/([a-z]{1,16}))?\/?$/.exec(hash), A = root.VUCore && root.VUCore.StockAddress;
     var t = m ? (A && A.normalizeTicker ? A.normalizeTicker(m[1]) : m[1].toUpperCase()) : null;
     if (t && m[1] !== t && US_TICKER.test(t) && root.history && root.history.replaceState) root.history.replaceState(root.history.state, "", root.location.pathname + root.location.search + "#/" + t + (m[2] ? "/" + m[2] : ""));
-    return t && US_TICKER.test(t) ? { ticker: t, mod: m[2] && (SHEET_IDS.indexOf(m[2]) >= 0 || m[2] === "reel") ? m[2] : null } : null;
+    return t && US_TICKER.test(t) ? { ticker: t, mod: m[2] && (SHEET_IDS.indexOf(m[2]) >= 0 || m[2] === "reel" || m[2] === "analyse") ? m[2] : null } : null;
   }
   function sh(title, more, attr) { return '<div class="k-sh"><h2>' + esc(title) + "</h2>" + (more ? "<button type=\"button\" class=\"k-tap\" " + (attr || "") + "><span>" + esc(more) + " ›</span></button>" : "") + "</div>"; }
   var MARK = { strong: "▲", weak: "▼", mid: "●" };
@@ -89,6 +89,7 @@
   }
   function modulesHtml(v) {
     var m = v.modules, t = [];
+    if (analyseReady()) t.push(analyseTile());
     if (m.fundamental) t.push(mtile("fundamental", "Fundamental", tonePill(m.fundamental.word, m.fundamental.tone), D.bars(m.fundamental.series, 130, 62)));
     if (m.quant) t.push(mtile("quant", "Quant", tonePill(m.quant.word, "mid"), D.radar(S.model.PROFILE_KEYS.map(function (k) { return m.quant.profile[k]; }), 96)));
     if (m.technical) t.push(mtile("technical", "Technical", tonePill(m.technical.word, m.technical.tone),
@@ -102,7 +103,7 @@
         : '<svg width="120" height="54" aria-hidden="true"><path class="ak-ew-none" d="M4 44 28 20 44 32 70 8 86 24 116 14" fill="none" stroke-width="2.2" stroke-dasharray="4 5" stroke-linejoin="round"/></svg>'));
     return t.join("");
   }
-  function moduleCount(v) { return Object.keys(v.modules).length; }
+  function moduleCount(v) { return Object.keys(v.modules).length + (analyseReady() ? 1 : 0); }
   function moduleNote(v) {
     var tones = ["fundamental", "technical", "hedgefonds"].map(function (k) { return v.modules[k] && v.modules[k].word ? v.modules[k].tone : null; });
     var s = tones.filter(function (x) { return x === "strong"; }).length, w = tones.filter(function (x) { return x === "weak"; }).length;
@@ -315,8 +316,41 @@
     }).then(function (c) {
       if (state !== st) return;
       st.reelContent = c && !R.validateContent(c).length && c.ticker === st.ticker ? c : null;
-      st.reelReady = true; reelTeaser(); openPending();
+      st.reelReady = true; if (st.mode === "analyse") fillAnalyse(); else { reelTeaser(); refreshModules(); } openPending();
     });
+  }
+
+  /* --------------------------------------------------------- Aktienanalyse
+     Owner 11.12.2026: eigener Bereich mit eigenem Layout (Prototyp „Aktienreport neu gedacht“), erreichbar über die Kachel
+     „Aktienanalyse“ in „Analyse aus N Modulen“ und unter /aktie/#/<T>/analyse. Darin das Unternehmen in Teilen: das Reel
+     und der Geldfluss; weitere Teile (Geschäftsfelder im Vergleich, Zahlen, Branche) kommen hier dazu. Die Aktienseite
+     selbst zeigt Reel und Geldfluss nicht mehr. */
+  function analyseReady() { return !!reelOf(state) || !!(state && state.flow); }
+  function analyseTile() {
+    var st = state, parts = ["Reel"].filter(function () { return !!reelOf(st); }).concat(st.flow ? ["Geldfluss"] : []);
+    var g = st.flow && G ? G.mini(st.flow, doc.documentElement.getAttribute("data-theme") === "light" ? "light" : "dark") : '<span class="ak-an-mini-reel" aria-hidden="true">' + (R ? R.svg("chart", 30) : "") + "</span>";
+    return '<a class="k-tile k-tap ak-an-tile" href="#/' + encodeURIComponent(st.ticker) + '/analyse" style="padding:13px;min-height:158px;display:flex;flex-direction:column;text-decoration:none;color:inherit">' +
+      '<div class="k-fl k-g8"><div class="k-hud" style="width:30px;height:30px;border-radius:9px">' + D.icon("fundamental", 17) + '</div><b class="k-sm">Aktienanalyse</b></div>' +
+      '<div class="k-f1 k-fl" style="justify-content:center;padding:6px 0">' + g + "</div>" + tonePill(parts.join(" · "), "plain") + "</a>";
+  }
+  function analyseHtml(v) {
+    var st = state, c = st.reelContent, t = encodeURIComponent(v.ticker);
+    var hook = c && c.hook ? esc(c.hook).replace(/\*([^*]{2,40})\*/g, "<mark>$1</mark>") : esc(v.short) + " in Teilen erklärt";
+    var chips = [reelOf(st) ? '<a class="ak-an-chip k-tap" href="#ak-an-reel" data-ak-an-go="ak-an-reel">Reel</a>' : "", st.flow ? '<a class="ak-an-chip k-tap" href="#ak-an-geld" data-ak-an-go="ak-an-geld">Geldfluss</a>' : ""].join("");
+    return '<div class="ak-an">' +
+      '<div class="k-px ak-an-top"><a class="ak-an-back k-tap" href="#/' + t + '">‹ ' + esc(v.short) + "</a></div>" +
+      '<div class="k-px ak-an-hero"><div class="ak-an-eb">Aktienanalyse · ' + esc(v.name) + " · " + esc(v.ticker) + '</div><h1 class="ak-an-h">' + hook + "</h1>" +
+      (c && c.satz ? '<p class="ak-an-sub">' + esc(c.satz) + "</p>" : "") + (chips ? '<nav class="ak-an-chips" aria-label="Teile der Aktienanalyse">' + chips + "</nav>" : "") + "</div>" +
+      '<section id="ak-an-reel" class="ak-an-sec"' + (reelOf(st) ? "" : " hidden") + '><div class="ak-an-sh k-px"><h2>Das Reel</h2><p>Das Unternehmen in ein bis zwei Minuten.</p></div><div class="k-px" id="ak-reel-slot" hidden></div></section>' +
+      '<section id="ak-an-geld" class="ak-an-sec"' + (st.flow ? "" : " hidden") + '><div class="ak-an-sh k-px"><h2>Das Geld</h2><p>Woher der Umsatz kommt und was davon übrig bleibt.</p></div><div id="ak-gf-slot" hidden></div></section>' +
+      "</div>";
+  }
+  function fillAnalyse() {
+    var st = state, v = st.view;
+    main.innerHTML = analyseHtml(v);
+    main.setAttribute("aria-busy", "false");
+    doc.title = "Aktienanalyse " + v.name + " (" + v.ticker + ") — Vision Universe®";
+    reelTeaser(); flowSection();
   }
 
   /* ---------------------------------------------------------------- Seite */
@@ -358,8 +392,6 @@
       (v.price ? '<div class="k-px k-fl k-g10 k-mt12" style="align-items:flex-end;flex-wrap:wrap"><span class="k-num" style="font-size:52px" id="ak-price">' + esc(F.money(v.price.value, v.price.currency)) + '</span><div style="padding-bottom:4px" id="ak-move">' + D.move(v.price.changePct, true) + "</div></div>" +
         '<div class="k-px k-xs k-b7 k-mut k-mt4" id="ak-since">1 Tag · zum Vortag</div><div class="k-px k-xs k-b7 k-mt4 ak-erweitert" id="ak-erweitert" hidden></div>' : "") +
       '<div id="ak-chart" class="k-px" style="margin-top:6px;position:relative;min-height:230px"></div><span id="ak-chart-note" class="ak-sr" aria-live="polite"></span>' +
-      '<div class="k-px k-mt12" id="ak-reel-slot" hidden></div>' +
-      '<div id="ak-gf-slot" hidden></div>' +
       storyHtml(v) +
       (n ? sh("Analyse aus " + n + " Modulen", "") .replace("</h2>", "</h2>" + (note ? "<span>" + esc(note) + "</span>" : "")) + '<div class="k-px" id="ak-mods" style="display:grid;grid-template-columns:1fr 1fr;gap:10px">' + modulesHtml(v) + "</div>" : "") +
       (d ? '<div class="k-px k-mt8"><button type="button" class="k-tile k-tap k-fl k-g10" data-ak-sheet="discover" aria-haspopup="dialog" style="padding:12px 14px;text-align:left"><div class="k-hud" style="width:30px;height:30px;border-radius:9px">' + D.icon("discover", 17) + '</div><div class="k-f1"><b class="k-sm">Discover</b><div class="k-xs k-mut" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">' + (d.best ? "Platz " + d.best.rank + " · " + esc(titleCase(d.best.title)) : "Anlass, Kurs und Unternehmen im Überblick") + "</div></div>" + (d.rows ? '<span class="k-pill">' + d.rows + (d.rows === 1 ? " Reihe" : " Reihen") + "</span>" : "") + "</button></div>" : "") +
@@ -385,6 +417,7 @@
   }
   function fill() {
     var st = state, v = st.view;
+    if (st.mode === "analyse") return fillAnalyse();
     main.innerHTML = pageHtml(v);
     lazyCovers(main);
     main.setAttribute("aria-busy", "false");
@@ -429,13 +462,13 @@
     if (!slot) return;
     if (!G || !st || !st.flow) { slot.hidden = true; slot.innerHTML = ""; return; }
     slot.hidden = false;
-    slot.innerHTML = sh("Woher das Geld kommt") + '<div class="k-px"><div class="k-tile" style="padding:16px" id="ak-gf"></div></div>';
+    slot.innerHTML = '<div class="k-px"><div class="k-tile" style="padding:16px" id="ak-gf"></div></div>';
     gfHandle = G.mount(doc.getElementById("ak-gf"), st.flow);
   }
   function loadFlow(st) {
     var I = root.VUCore && root.VUCore.Identity;
     if (!G || !I) return;
-    G.load(st.ticker, I.shardKey(st.ticker), S.data.getJSON).then(function (r) { if (state !== st || !r) return; st.flow = r; flowSection(); });
+    G.load(st.ticker, I.shardKey(st.ticker), S.data.getJSON).then(function (r) { if (state !== st || !r) return; st.flow = r; if (st.mode === "analyse") fillAnalyse(); else refreshModules(); });
   }
   /* „Mehr wie …“: die Kurslinie jeder Karte aus ihrer kanonischen Jahresreihe (bis sie da ist: der Verlauf der Discover-Karte). */
   function sparks() {
@@ -469,7 +502,7 @@
   }
   function show(ticker, mod) {
     if (state && state.erweitertStop) state.erweitertStop();
-    var st = state = { ticker: ticker, range: "1J", daily: null, long: null, src: null, view: null, pending: mod || null, settled: false };
+    var st = state = { ticker: ticker, range: "1J", daily: null, long: null, src: null, view: null, mode: mod === "analyse" ? "analyse" : "page", pending: mod && mod !== "analyse" ? mod : null, settled: false };
     main.setAttribute("aria-busy", "true");
     root.scrollTo(0, 0);
     S.data.load(ticker).then(function (src) {
@@ -497,13 +530,20 @@
     if (r) {
       doc.documentElement.setAttribute("data-state", "PAGE");
       /* Dieselbe Aktie (z. B. nach dem Schließen des Fensters oder #/<T> → #/<T>/<modul>): nicht neu laden, nur das Fenster. */
-      if (state && state.ticker === r.ticker && state.view) { if (r.mod) { state.pending = r.mod; openPending(); } return; }
+      if (state && state.ticker === r.ticker && state.view) {
+        var mode = r.mod === "analyse" ? "analyse" : "page";
+        if (mode !== state.mode) { state.mode = mode; root.scrollTo(0, 0); fill(); }
+        if (r.mod && r.mod !== "analyse") { state.pending = r.mod; openPending(); }
+        return;
+      }
       show(r.ticker, r.mod);
     }
     else if (root.location.hash.length > 2) blank("Welche Aktie willst du sehen?", "Diese Adresse nennt kein gültiges Kürzel. Suche die Aktie in Discover.");
   }
 
   main.addEventListener("click", function (e) {
+    var go = e.target.closest("[data-ak-an-go]");
+    if (go) { e.preventDefault(); var to = doc.getElementById(go.getAttribute("data-ak-an-go")); if (to) to.scrollIntoView({ behavior: "smooth", block: "start" }); return; }
     var n = e.target.closest("[data-ak-sheet],[data-ak-track],[data-ak-compare],[data-ak-reel]");
     if (!n || !state || !state.view) return;
     if (n.hasAttribute("data-ak-reel")) return openReel();
