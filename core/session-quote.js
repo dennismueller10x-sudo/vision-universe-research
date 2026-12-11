@@ -27,6 +27,7 @@
 })(typeof globalThis !== "undefined" ? globalThis : this, function (root) {
   "use strict";
 
+  var INDEX = "/quant/data/market/intraday/index.json";
   var PATTERN = "/quant/data/market/intraday/<sessionDate>/<securityId>.json";
   /* Vortagesschluss des Snapshots und veröffentlichter Schluss müssen zusammenpassen; sonst fehlt eine Sitzung
      (veralteter Schluss) oder ein Split liegt dazwischen - dann kein vorläufiger Kurs, es gilt der amtliche. */
@@ -113,10 +114,9 @@
   }
 
   /* ----------------------------------------------------------------- Laden
-     Kein Verzeichnis (index.json, 600 KB): gebraucht wird nur die Sitzung NACH dem veröffentlichten Schluss. Gefragt wird
-     deshalb direkt nach den Werktagen nach dem Schlussdatum bis heute (New York; heute erst ab der Eröffnung), jüngster
-     zuerst, höchstens drei. Liegt kein Werktag dazwischen (amtlicher Schluss aktuell, vor der Eröffnung, Wochenende),
-     gibt es keine Anfrage. Meldet die Seite eine eigene Quelle an (registerSource; der Tagesverlauf-Hub
+     Gebraucht wird nur die Sitzung NACH dem veröffentlichten Schluss: die Werktage nach dem Schlussdatum bis heute (New
+     York; heute erst ab der Eröffnung), jüngster zuerst, höchstens drei. Liegt kein Werktag dazwischen (amtlicher Schluss
+     aktuell, vor der Eröffnung, Wochenende), gibt es keine Anfrage; sonst Verzeichnis und die eine Datei, die es nennt. Meldet die Seite eine eigene Quelle an (registerSource; der Tagesverlauf-Hub
      discover/ui/live-hub.js auf der Quant-Aktienseite), liest der Kopf deren Snapshot mit, statt selbst zu laden. */
   var cache = {};
   function fetchJSON(path) {
@@ -160,12 +160,21 @@
     if (!t || !days.length) return Promise.resolve(null);
     var key = t + "|" + after, hit = cache[key];
     if (hit && Date.now() - hit.at < 60000) return hit.p;
+    /* Nur Dateien, die das Verzeichnis nennt (index.json: entries = laufender Umfang, available = je Sitzung): ein Titel
+       ausserhalb des laufenden Umfangs hat waehrend der Sitzung keine Datei, ein blinder Abruf waere ein 404 (QA, Konsole).
+       Das Verzeichnis wird nur geladen, wenn nach dem Schluss eine Sitzung liegen kann (days), und teilt sich den
+       Zwischenspeicher mit dem 1T-Chart der Seite (getJSON). */
     function direct() {
-      if (!I || !I.securityIdForTicker) return Promise.resolve(null);
-      var id = I.securityIdForTicker(t);
-      return days.reduce(function (pr, day) {
-        return pr.then(function (s) { return s || Promise.resolve(get(PATTERN.replace("<sessionDate>", day).replace("<securityId>", id))).catch(function () { return null; }); });
-      }, Promise.resolve(null));
+      return Promise.resolve(get(INDEX)).then(function (ix) {
+        if (!ix) return null;
+        var e = ix.entries && ix.entries[t], path = e && e.path && e.sessionDate > after ? e.path : null;
+        if (!path && ix.available) {
+          var id = (ix.idExceptions && ix.idExceptions[t]) || (I && I.securityIdForTicker ? I.securityIdForTicker(t) : null);
+          for (var i = 0; i < days.length && !path && id; i++) if ((ix.available[days[i]] || []).indexOf(t) >= 0)
+            path = String(ix.pathPattern || PATTERN).replace("<sessionDate>", days[i]).replace("<securityId>", id);
+        }
+        return path ? get(path) : null;
+      }).catch(function () { return null; });
     }
     var p = new Promise(function (done) {
       var bis = Date.now() + (o.waitSource || 0);
