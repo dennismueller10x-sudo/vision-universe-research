@@ -399,3 +399,20 @@ test("App-Konzept 2: Grafiken zeigen nur gelieferte Werte (Anteil im Plus, Treff
   /* Der Prototyp zeigt Tagesrunde, Serie, Entdecker-Pass, Quiz und Stufen mit Beispielwerten; dafür gibt es keine Daten. */
   for (const f of ["v3.js", "reihen.js", "overview.js"]) assert.doesNotMatch(readFileSync(join(root, "discover", "ui", f), "utf8"), /Tagesrunde|Entdecker-Pass|Quiz|Abzeichen/, f);
 });
+
+/* Ladezeit 11.12.2026: Das Poster der Startseite wartet nur auf die Eingangsflaeche (reihen.js#home liest chunks[0] und nimmt daraus
+   die hero-Flaeche; index.html laedt chunks[0] vorab). Der Erzeuger legt sie deshalb allein ins erste Stueck; die Daten dazu
+   entstehen im naechsten Discover-Lauf. Sobald sie da sind, prueft der zweite Teil sie. */
+test("Erstes Stueck der Startseite: nur die Eingangsflaeche (Erzeuger und Verbraucher)", () => {
+  const erzeuger = readFileSync(join(root, "scripts", "discover", "build-discover-data.mjs"), "utf8");
+  assert.match(erzeuger, /if \(rest\.length > 1 && rest\[0\]\.type === "hero"\) stuecke\.push\(\[rest\.shift\(\)\]\);/);
+  const reihen = readFileSync(join(root, "discover", "ui", "reihen.js"), "utf8");
+  assert.match(reihen, /K\(\)\.load\(entry\.chunks\[0\]\)\.then\(function \(c\) \{ return \(c\.surfaces \|\| \[\]\)\.filter\(function \(s\) \{ return s\.type === 'hero'; \}\)\[0\]/);
+  const html = readFileSync(join(root, "discover", "index.html"), "utf8");
+  assert.match(html, /h\.chunks&&h\.chunks\[0\]\)go\(h\.chunks\[0\],N\)/);
+  if (!vorhanden) return;
+  for (const h of meta.home) {
+    const erstes = readJSON(join(DATA, h.chunks[0].replace("/discover/data/", "")));
+    if (erstes.surfaces.length === 1) assert.equal(erstes.surfaces[0].type, "hero", h.universeId);
+  }
+});
