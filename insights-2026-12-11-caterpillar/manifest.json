@@ -1,0 +1,49 @@
+{
+  "job_id": "insights-2026-12-11-caterpillar",
+  "purpose": "Insights 11.12.2026 Frühlauf: Caterpillar nach dem Kursrutsch, Baupause eines KI-Rechenzentrums, Stromerzeugung für Rechenzentren, Auftragsbestand. KI-Bilder eigens für den Artikel nach Skill insights-tageslauf Stufe 3 (dauerhafte Owner-Freigabe 10.11.2026, Owner 07.12.2026: nie App-Bild als Aufmacher), Limit 0,30 USD.",
+  "job_file": "brand-media/publishing/image-jobs/insights-2026-12-11-caterpillar.json",
+  "estimate_total_usd": "0.150",
+  "budget_usd": "0.30",
+  "actual_cost": null,
+  "social_upload": false,
+  "images": [
+    {
+      "id": "generatoren-rechenzentrum",
+      "model": "qwen-image-3",
+      "request_id": "01a26342-b401-7cd8-9148-7ae6debd4bfd",
+      "prompt": "Wide editorial photograph of a row of large industrial power generator enclosures and gas turbine units beside a huge modern data center building with plain grey walls, on a clear morning in a rural valley with green hills, cooling units on the roof, power lines in the distance. Calm, factual, premium finance magazine look, soft sunlight, the scene fills the frame edge to edge, high detail, photorealistic, no text, no logos.",
+      "parameters": {
+        "resolution": "2k",
+        "aspect_ratio": "16:9",
+        "negative_prompt": "text, letters, numbers, logo, watermark, brand name, emblem, flag, face, recognizable person, cartoon, fantasy, yellow brand livery, gloomy, night",
+        "prompt_extend": false,
+        "enable_thinking": false
+      },
+      "references": [],
+      "estimate_usd": "0.075",
+      "status": "completed",
+      "files": [
+        "generatoren-rechenzentrum.png"
+      ]
+    },
+    {
+      "id": "baustelle-stillstand",
+      "model": "qwen-image-3",
+      "request_id": "01a26342-fc56-7210-af7b-47f8562d48c0",
+      "prompt": "Wide editorial aerial photograph of a large data center construction site in a wooded hilly landscape on an overcast calm day, construction paused: unfinished concrete foundations and steel frames, parked excavators and bulldozers standing still, empty access roads, no workers visible. Calm, factual, premium finance magazine look, the scene fills the frame edge to edge, high detail, photorealistic, no text, no logos.",
+      "parameters": {
+        "resolution": "2k",
+        "aspect_ratio": "16:9",
+        "negative_prompt": "text, letters, numbers, logo, watermark, brand name, emblem, flag, face, recognizable person, cartoon, fantasy, gloomy, night, ruins",
+        "prompt_extend": false,
+        "enable_thinking": false
+      },
+      "references": [],
+      "estimate_usd": "0.075",
+      "status": "completed",
+      "files": [
+        "baustelle-stillstand.png"
+      ]
+    }
+  ]
+}
