@@ -711,7 +711,8 @@
         var mv = el.querySelector("[data-vsk-move]"), since = el.querySelector("[data-vsk-since]"), px = el.querySelector("[data-vsk-price]");
         if (px && quote) px.textContent = money(quote.value, v.price.currency);
         var day = !r || r.id === "1T";
-        var pct = day ? (quote ? quote.changePct : v.price && isNum(v.price.changePct) ? v.price.changePct : r && r.pct) : r.pct;
+        var SQ = root.VUCore && root.VUCore.SessionQuote;
+        var pct = day ? (quote ? quote.changePct : v.price && isNum(v.price.changePct) ? v.price.changePct : r && r.pct) : quote && SQ ? SQ.rangePct(r, quote) : r.pct;
         if (mv && isNum(pct)) mv.innerHTML = move(pct);
         if (since) since.textContent = quote ? (day ? quote.label + " · zum Vortag" : r.label + " · Kurs " + quote.label) : r ? r.label : "1 Tag · zum Vortag";
       }

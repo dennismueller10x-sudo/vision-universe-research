@@ -94,3 +94,37 @@ test("SQ-9 Sitzungen nach dem Schlussdatum: vor der Eröffnung und am Wochenende
   assert.deepEqual(SQ.sessionsAfter("2026-12-11", Date.parse("2026-12-12T15:00:00Z")), []);
   assert.deepEqual(SQ.sessionsAfter("2026-12-10", Date.parse("2026-12-14T12:00:00Z")), ["2026-12-11"]);
 });
+
+test("SQ-10 Spannen gegen den vorläufigen Kurs, nie gemischt (Steuerung 11.12.2026)", () => {
+  // Befund 11.12., 16:03 MEZ: Kopf 124,52 $ (vorläufig), 1J-Pille −32,11 % gegen den Schluss 125,57 $.
+  const q = { value: 124.52, base: 125.57, changePct: (124.52 / 125.57 - 1) * 100 };
+  const start = 125.57 / (1 - 0.3211);
+  const r1j = SQ.rangePct({ id: "1J", pct: -32.11 }, q);
+  assert.ok(Math.abs(r1j - (124.52 / start - 1) * 100) < 1e-9, "1J vom ersten Punkt bis zum vorläufigen Kurs");
+  assert.equal(Math.round(r1j * 100) / 100, -32.68);
+  assert.equal(SQ.rangePct({ id: "1T", pct: 1.5 }, q), q.changePct);
+  assert.equal(SQ.rangePct({ id: "1D", pct: 1.5 }, q), q.changePct);
+  assert.equal(SQ.rangePct({ id: "1J", pct: -32.11 }, null), -32.11, "ohne vorläufigen Kurs bleibt die Chart-Spanne");
+  assert.equal(SQ.rangePct({ id: "1J", pct: null }, q), null);
+});
+
+test("SQ-11 Modulkopf: setRange folgt dem vorläufigen Kurs, auch wenn die Spanne vor dem Kurs kam", async () => {
+  const prices = [], ranges = [];
+  const head = { setPrice(p) { prices.push(p); }, setRange(r) { ranges.push(r); } };
+  const s = snap([["15:55", 125.44]]);
+  const getJSON = async (path) => path === "/quant/data/market/intraday/2026-12-10/ref_NVDA.json" ? s : null;
+  SQ.attach(head, "NVDA", null, { getJSON, identity: { securityIdForTicker: (t) => "ref_" + t }, now: Date.parse("2026-12-10T22:20:00Z") });
+  head.setRange({ id: "1J", pct: -30, label: "1 Jahr · seit 10.12.2025" });
+  assert.equal(ranges.at(-1).pct, -30, "vor dem vorläufigen Kurs unverändert");
+  head.setPrice({ value: 132.82, currency: "USD", changePct: 2.28, kind: "close", date: "2026-12-09" });
+  await new Promise((r) => setTimeout(r, 10));
+  assert.equal(prices.at(-1).value, 125.44);
+  const want = (0.7 * 125.44 / 132.82 - 1) * 100;
+  assert.ok(Math.abs(ranges.at(-1).pct - want) < 1e-9, "1J gegen den vorläufigen Kurs");
+  assert.equal(ranges.at(-1).label, "1 Jahr · seit 10.12.2025");
+  head.setRange({ id: "1T", pct: 9, label: "1 Tag · zum Vortag" });
+  assert.ok(Math.abs(ranges.at(-1).pct - (125.44 / 132.82 - 1) * 100) < 1e-9);
+  head.setPrice({ value: 125.44, currency: "USD", changePct: -5.56, kind: "close", date: "2026-12-10" });
+  await new Promise((r) => setTimeout(r, 10));
+  assert.equal(ranges.at(-1).pct, 9, "amtlicher Schluss: Chart-Spanne unverändert");
+});
