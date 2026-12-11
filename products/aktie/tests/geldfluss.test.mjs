@@ -155,3 +155,16 @@ test("GF-6 Abgleich: ein Datenlauf mit Netz prüft immer (SEC-Frames), ohne Netz
   assert.match(src, /api\/xbrl\/frames\/us-gaap/);
   assert.match(src, /SEC-Frames unvollstaendig/);
 });
+
+test("GF-7 Aktienanalyse: eigene Ansicht #/<T>/analyse mit Reel und Geldfluss, Kachel in „Analyse aus N Modulen“", () => {
+  const app = read("aktie/app.js");
+  assert.match(app, /m\[2\] === "analyse"/);
+  assert.match(app, /function analyseHtml\(v\)/);
+  assert.match(app, /if \(analyseReady\(\)\) t\.push\(analyseTile\(\)\)/);
+  assert.match(app, /'\/analyse" style=/);
+  const page = /function pageHtml\(v\) \{[\s\S]*?\n  \}/.exec(app)[0];
+  assert.doesNotMatch(page, /ak-reel-slot|ak-gf-slot/, "Reel und Geldfluss stehen nur in der Aktienanalyse");
+  const an = /function analyseHtml\(v\) \{[\s\S]*?\n  \}/.exec(app)[0];
+  assert.match(an, /id="ak-reel-slot"/); assert.match(an, /id="ak-gf-slot"/);
+  assert.equal(typeof G.mini, "function");
+});

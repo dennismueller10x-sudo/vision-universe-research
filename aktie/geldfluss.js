@@ -250,6 +250,21 @@
   }
 
   /** Zeile einer Aktie laden (getJSON: Funktion url → Promise). null, wenn es keinen Geldfluss gibt. */
+  /** Vorschau für die Kachel „Aktienanalyse“: beide Säulen des letzten Geschäftsjahres als kleine Blöcke (SVG). */
+  function mini(row, theme) {
+    var ps = periods(row);
+    if (!ps.length) return "";
+    var P = ps[startIndex(ps)], sp = split(row, P.d, theme || "dark"), W = 120, H = 64, w = 50, gap = 3;
+    function col(items, x) {
+      var tot = items.reduce(function (s, it) { return s + it.v; }, 0) || 1, y = 0, n = items.length;
+      return items.map(function (it) {
+        var h = Math.max(1.5, (H - gap * (n - 1)) * it.v / tot), r = '<rect x="' + x + '" y="' + y.toFixed(1) + '" width="' + w + '" height="' + h.toFixed(1) + '" rx="3" fill="' + it.col + '"/>';
+        y += h + gap; return r;
+      }).join("");
+    }
+    return '<svg class="gf-mini" width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + " " + H + '" aria-hidden="true">' + col(sp.S, 6) + col(sp.U, W - 6 - w) + "</svg>";
+  }
+
   function load(ticker, shardKey, getJSON) {
     return Promise.resolve(getJSON(PATH + shardKey + ".json")).then(function (d) {
       var r = d && d.rows && d.rows[ticker];
@@ -259,5 +274,5 @@
     }, function () { return null; });
   }
 
-  return { PATH: PATH, money: money, periods: periods, startIndex: startIndex, split: split, colors: colors, headline: headline, prevValue: prevValue, periodLabel: periodLabel, sourceText: sourceText, tableHtml: tableHtml, infoHtml: infoHtml, mount: mount, load: load };
+  return { PATH: PATH, money: money, periods: periods, startIndex: startIndex, split: split, colors: colors, headline: headline, prevValue: prevValue, periodLabel: periodLabel, sourceText: sourceText, tableHtml: tableHtml, infoHtml: infoHtml, mount: mount, mini: mini, load: load };
 });
