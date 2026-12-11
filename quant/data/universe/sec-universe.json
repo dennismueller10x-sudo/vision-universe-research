@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "generated": true,
-  "generated_at_utc": "2026-12-10T06:28:44.427Z",
+  "generated_at_utc": "2026-12-11T06:27:43.489Z",
   "generator": "scripts/universe/build-sec-universe.mjs",
   "description": "SEC-Universum aus dem kanonischen Company Master. NICHT von Hand pflegen - Aenderungen gehoeren in den Master oder in die CIK-Zuordnung. quant/config/sec-universe.json bleibt der handgepflegte Validierungssatz und steht hier an erster Stelle; eine Regression an diesen fuenf Titeln faellt damit weiterhin zuerst auf. Das Feld `cik` ist wie dort ein Hinweis: die Pipeline loest den Ticker gegen die SEC-Ticker-Map auf. Fuer ein generiertes Universum gehoert `--skip-unresolved` dazu - ein Kuerzel, das die SEC nicht kennt, ist hier der Normalfall und kein Konfigurationsfehler.",
   "sources": {
@@ -27,7 +27,7 @@
     "candidates": 5478,
     "companies": 5479,
     "validationSet": 5,
-    "withDeliveredStockPage": 5214,
+    "withDeliveredStockPage": 5206,
     "excluded": {
       "noCik": 1200,
       "notUs": 0,
@@ -1350,17 +1350,6 @@
       "cik": "0001853044",
       "instrumentId": "vu_75ab194b35cc32",
       "exchange": "NASDAQ",
-      "active": true,
-      "cikSource": "sec:company_tickers_exchange",
-      "why": "Traegt heute eine Aktienseite.",
-      "role": "deliveredStockPage"
-    },
-    {
-      "ticker": "AES",
-      "name": "Aes Corp",
-      "cik": "0000874761",
-      "instrumentId": "vu_d65410a97316db",
-      "exchange": "NYSE",
       "active": true,
       "cikSource": "sec:company_tickers_exchange",
       "why": "Traegt heute eine Aktienseite.",
@@ -8208,17 +8197,6 @@
       "role": "deliveredStockPage"
     },
     {
-      "ticker": "BNT",
-      "name": "Brookfield Wealth Solutions Ltd.",
-      "cik": "0001837429",
-      "instrumentId": "vu_50d3e17e15c96e",
-      "exchange": "NYSE",
-      "active": true,
-      "cikSource": "sec:company_tickers_exchange",
-      "why": "Traegt heute eine Aktienseite.",
-      "role": "deliveredStockPage"
-    },
-    {
       "ticker": "BNTC",
       "name": "Benitec Biopharma Inc.",
       "cik": "0001808898",
@@ -10704,20 +10682,6 @@
       "why": "Traegt heute eine Aktienseite.",
       "alsoTickers": [
         "CDROW"
-      ],
-      "role": "deliveredStockPage"
-    },
-    {
-      "ticker": "CDT",
-      "name": "CDT Equity Inc.",
-      "cik": "0001896212",
-      "instrumentId": "vu_a1709c16ac1bc4",
-      "exchange": "NASDAQ",
-      "active": true,
-      "cikSource": "sec:company_tickers_exchange",
-      "why": "Traegt heute eine Aktienseite.",
-      "alsoTickers": [
-        "CDTTW"
       ],
       "role": "deliveredStockPage"
     },
@@ -16865,17 +16829,6 @@
       "cik": "0000033002",
       "instrumentId": "vu_cc231c513ec612",
       "exchange": "NYSE",
-      "active": true,
-      "cikSource": "sec:company_tickers_exchange",
-      "why": "Traegt heute eine Aktienseite.",
-      "role": "deliveredStockPage"
-    },
-    {
-      "ticker": "EBMT",
-      "name": "Eagle Bancorp Montana",
-      "cik": "0001478454",
-      "instrumentId": "vu_4c32ffe99f19fc",
-      "exchange": "NASDAQ",
       "active": true,
       "cikSource": "sec:company_tickers_exchange",
       "why": "Traegt heute eine Aktienseite.",
@@ -27917,21 +27870,6 @@
       "active": true,
       "cikSource": "sec:company_tickers_exchange",
       "why": "Traegt heute eine Aktienseite.",
-      "role": "deliveredStockPage"
-    },
-    {
-      "ticker": "IPXG",
-      "name": "Elroy Air, Inc.",
-      "cik": "0002088805",
-      "instrumentId": "vu_25620523b24d46",
-      "exchange": "NASDAQ",
-      "active": true,
-      "cikSource": "sec:company_tickers_exchange",
-      "why": "Traegt heute eine Aktienseite.",
-      "alsoTickers": [
-        "IPXGU",
-        "IPXGW"
-      ],
       "role": "deliveredStockPage"
     },
     {
@@ -45348,6 +45286,17 @@
       "role": "deliveredStockPage"
     },
     {
+      "ticker": "RITR",
+      "name": "Reitar Logtech Holdings Ltd",
+      "cik": "0001951229",
+      "instrumentId": "vu_e90c705c9889cc",
+      "exchange": "NASDAQ",
+      "active": true,
+      "cikSource": "sec:company_tickers_exchange",
+      "why": "Traegt heute eine Aktienseite.",
+      "role": "deliveredStockPage"
+    },
+    {
       "ticker": "RIVN",
       "name": "Rivian Automotive, Inc. / DE",
       "cik": "0001874178",
@@ -48512,17 +48461,6 @@
       "role": "deliveredStockPage"
     },
     {
-      "ticker": "SLE",
-      "name": "Superplanet, Inc.",
-      "cik": "0001621672",
-      "instrumentId": "vu_e725e6b512c22c",
-      "exchange": "NASDAQ",
-      "active": true,
-      "cikSource": "sec:company_tickers_exchange",
-      "why": "Traegt heute eine Aktienseite.",
-      "role": "deliveredStockPage"
-    },
-    {
       "ticker": "SLF",
       "name": "Sun Life Financial Inc",
       "cik": "0001097362",
@@ -50119,17 +50057,6 @@
       "role": "deliveredStockPage"
     },
     {
-      "ticker": "SST",
-      "name": "System1, Inc.",
-      "cik": "0001805833",
-      "instrumentId": "vu_106bb8687dd509",
-      "exchange": "NYSE",
-      "active": true,
-      "cikSource": "sec:company_tickers_exchange",
-      "why": "Traegt heute eine Aktienseite.",
-      "role": "deliveredStockPage"
-    },
-    {
       "ticker": "SSTK",
       "name": "Shutterstock, Inc.",
       "cik": "0001549346",
@@ -50750,17 +50677,6 @@
       "cik": "0001517399",
       "instrumentId": "vu_679ded92f93f13",
       "exchange": "NYSE",
-      "active": true,
-      "cikSource": "sec:company_tickers_exchange",
-      "why": "Traegt heute eine Aktienseite.",
-      "role": "deliveredStockPage"
-    },
-    {
-      "ticker": "SURG",
-      "name": "SurgePays, Inc.",
-      "cik": "0001392694",
-      "instrumentId": "vu_6b7ed0acf79aa7",
-      "exchange": "NASDAQ",
       "active": true,
       "cikSource": "sec:company_tickers_exchange",
       "why": "Traegt heute eine Aktienseite.",
@@ -56963,17 +56879,6 @@
       "role": "deliveredStockPage"
     },
     {
-      "ticker": "WFF",
-      "name": "WF Holding Ltd",
-      "cik": "0001980210",
-      "instrumentId": "vu_218b48ea9ea72c",
-      "exchange": "NASDAQ",
-      "active": true,
-      "cikSource": "sec:company_tickers_exchange",
-      "why": "Traegt heute eine Aktienseite.",
-      "role": "deliveredStockPage"
-    },
-    {
       "ticker": "WFG",
       "name": "West Fraser Timber Co., Ltd",
       "cik": "0001402388",
@@ -59525,6 +59430,17 @@
       "role": "universe"
     },
     {
+      "ticker": "AES",
+      "name": "Aes Corp",
+      "cik": "0000874761",
+      "instrumentId": "vu_d65410a97316db",
+      "exchange": "NYSE",
+      "active": true,
+      "cikSource": "sec:company_tickers_exchange",
+      "why": "Aus dem Company Master; US-Emittent mit CIK.",
+      "role": "universe"
+    },
+    {
       "ticker": "AESPU",
       "name": "Aeon Acquisition I Corp.",
       "cik": "0002082526",
@@ -59928,6 +59844,17 @@
       "role": "universe"
     },
     {
+      "ticker": "BNT",
+      "name": "Brookfield Wealth Solutions Ltd.",
+      "cik": "0001837429",
+      "instrumentId": "vu_50d3e17e15c96e",
+      "exchange": "NYSE",
+      "active": true,
+      "cikSource": "sec:company_tickers_exchange",
+      "why": "Aus dem Company Master; US-Emittent mit CIK.",
+      "role": "universe"
+    },
+    {
       "ticker": "BOW",
       "name": "Bowhead Specialty Holdings Inc.",
       "cik": "0002002473",
@@ -60118,6 +60045,20 @@
       "alsoTickers": [
         "CCXIU",
         "CCXIW"
+      ],
+      "role": "universe"
+    },
+    {
+      "ticker": "CDT",
+      "name": "CDT Equity Inc.",
+      "cik": "0001896212",
+      "instrumentId": "vu_a1709c16ac1bc4",
+      "exchange": "NASDAQ",
+      "active": true,
+      "cikSource": "sec:company_tickers_exchange",
+      "why": "Aus dem Company Master; US-Emittent mit CIK.",
+      "alsoTickers": [
+        "CDTTW"
       ],
       "role": "universe"
     },
@@ -60477,6 +60418,17 @@
       "name": "Datavault AI Inc.",
       "cik": "0001682149",
       "instrumentId": "vu_c93f8d191e9582",
+      "exchange": "NASDAQ",
+      "active": true,
+      "cikSource": "sec:company_tickers_exchange",
+      "why": "Aus dem Company Master; US-Emittent mit CIK.",
+      "role": "universe"
+    },
+    {
+      "ticker": "EBMT",
+      "name": "Eagle Bancorp Montana",
+      "cik": "0001478454",
+      "instrumentId": "vu_4c32ffe99f19fc",
       "exchange": "NASDAQ",
       "active": true,
       "cikSource": "sec:company_tickers_exchange",
@@ -61039,6 +60991,21 @@
       "active": true,
       "cikSource": "sec:company_tickers_exchange",
       "why": "Aus dem Company Master; US-Emittent mit CIK.",
+      "role": "universe"
+    },
+    {
+      "ticker": "IPXG",
+      "name": "Elroy Air, Inc.",
+      "cik": "0002088805",
+      "instrumentId": "vu_25620523b24d46",
+      "exchange": "NASDAQ",
+      "active": true,
+      "cikSource": "sec:company_tickers_exchange",
+      "why": "Aus dem Company Master; US-Emittent mit CIK.",
+      "alsoTickers": [
+        "IPXGU",
+        "IPXGW"
+      ],
       "role": "universe"
     },
     {
@@ -61840,17 +61807,6 @@
       "role": "universe"
     },
     {
-      "ticker": "RITR",
-      "name": "Reitar Logtech Holdings Ltd",
-      "cik": "0001951229",
-      "instrumentId": "vu_e90c705c9889cc",
-      "exchange": "NASDAQ",
-      "active": true,
-      "cikSource": "sec:company_tickers_exchange",
-      "why": "Aus dem Company Master; US-Emittent mit CIK.",
-      "role": "universe"
-    },
-    {
       "ticker": "RLYB",
       "name": "Avenzo Therapeutics",
       "cik": "0001739410",
@@ -62025,6 +61981,17 @@
       "role": "universe"
     },
     {
+      "ticker": "SLE",
+      "name": "Superplanet, Inc.",
+      "cik": "0001621672",
+      "instrumentId": "vu_e725e6b512c22c",
+      "exchange": "NASDAQ",
+      "active": true,
+      "cikSource": "sec:company_tickers_exchange",
+      "why": "Aus dem Company Master; US-Emittent mit CIK.",
+      "role": "universe"
+    },
+    {
       "ticker": "SLP",
       "name": "Simulations Plus",
       "cik": "0001023459",
@@ -62110,10 +62077,32 @@
       "role": "universe"
     },
     {
+      "ticker": "SST",
+      "name": "System1, Inc.",
+      "cik": "0001805833",
+      "instrumentId": "vu_106bb8687dd509",
+      "exchange": "NYSE",
+      "active": true,
+      "cikSource": "sec:company_tickers_exchange",
+      "why": "Aus dem Company Master; US-Emittent mit CIK.",
+      "role": "universe"
+    },
+    {
       "ticker": "SSTI",
       "name": "SoundThinking",
       "cik": "0001351636",
       "instrumentId": "vu_2d8a46fab5e2b1",
+      "exchange": "NASDAQ",
+      "active": true,
+      "cikSource": "sec:company_tickers_exchange",
+      "why": "Aus dem Company Master; US-Emittent mit CIK.",
+      "role": "universe"
+    },
+    {
+      "ticker": "SURG",
+      "name": "SurgePays, Inc.",
+      "cik": "0001392694",
+      "instrumentId": "vu_6b7ed0acf79aa7",
       "exchange": "NASDAQ",
       "active": true,
       "cikSource": "sec:company_tickers_exchange",
@@ -62484,6 +62473,17 @@
       "cik": "0001609151",
       "instrumentId": "vu_19bcd72fb9259b",
       "exchange": "NYSE",
+      "active": true,
+      "cikSource": "sec:company_tickers_exchange",
+      "why": "Aus dem Company Master; US-Emittent mit CIK.",
+      "role": "universe"
+    },
+    {
+      "ticker": "WFF",
+      "name": "WF Holding Ltd",
+      "cik": "0001980210",
+      "instrumentId": "vu_218b48ea9ea72c",
+      "exchange": "NASDAQ",
       "active": true,
       "cikSource": "sec:company_tickers_exchange",
       "why": "Aus dem Company Master; US-Emittent mit CIK.",
