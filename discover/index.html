@@ -21,7 +21,7 @@ function json(r){return r.clone().json()}
 if(home&&f){w.fetch=function(u){var r=typeof u==="string"&&e[u];if(r){delete e[u];return r}return f.apply(this,arguments)};
 meta=go("/discover/data/meta.json",N).then(json);meta.catch(function(){});go("/quant/config/market-calendar.json",N)}
 function data(){
-meta.then(function(m){var h=(m.home||[]).filter(function(x){return x.universeId==="US_REAL"})[0],r=m.realtime;if(h&&h.chunks&&h.chunks[0])go(h.chunks[0],N);if(r&&r.available===true&&r.intraday&&r.intraday.index)go(r.intraday.index)}).catch(function(){});
+meta.then(function(m){var h=(m.home||[]).filter(function(x){return x.universeId==="US_REAL"})[0],r=m.realtime;if(h&&h.chunks&&h.chunks[0])go(h.chunks[0],N);if(r&&r.available===true&&r.intraday&&r.intraday.index)go(r.intraday.startIndex||r.intraday.index)}).catch(function(){});
 go("/discover/data/rows/US_REAL/im-blick.json",N);
 go("/discover/live/im-blick-US_REAL.json",N);
 go("/quant/config/fx-license.json");

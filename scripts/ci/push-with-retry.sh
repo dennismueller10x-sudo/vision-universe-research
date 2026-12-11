@@ -126,6 +126,7 @@ ERZEUGT=(
   "quant/data/product/capabilities-v1.json"
   "quant/data/product/capabilities-summary-v1.json"
   "quant/data/market/intraday/index.json"
+  "quant/data/market/intraday/index-start.json"
   "quant/data/market/intraday/status.json"
   "quant/data/market/intraday/pacemaker-ledger.json"
 )

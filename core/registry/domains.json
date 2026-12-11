@@ -153,7 +153,7 @@
       "artifact": "/quant/data/market/intraday/index.json",
       "timestamp": ["generatedAt"],
       "records": "entryCount",
-      "role": "Tagesverlauf (Tiingo IEX, 5 Minuten) fuer den Discover-Umfang waehrend der Sitzung, Universum nach Schluss. previousClose aus discover-series.",
+      "role": "Tagesverlauf (Tiingo IEX, 5 Minuten) fuer den Discover-Umfang waehrend der Sitzung, Universum nach Schluss. previousClose aus discover-series. Daneben das Startverzeichnis index-start.json (Schema intraday-index-start-1.0.0, nur Discover-Umfang, ohne available und abgeleitete Felder; scripts/market/lib/intraday-start-index.mjs) fuer die Discover-Startseite.",
       "producer": "scripts/market/ingest-intraday.mjs (run-pacemaker.mjs)",
       "workflow": "intraday-pacemaker.yml, intraday-snapshots.yml, pipeline-intraday.yml",
       "schedule": "Mo-Fr stuendlich 13-20 UTC (Takt 5 min), 21:35 UTC Universum",

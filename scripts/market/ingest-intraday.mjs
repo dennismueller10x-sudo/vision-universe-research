@@ -50,6 +50,7 @@ import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { createRequire } from "node:module";
 import { loadPreviewConfig, resolveScope, expandPreviewConfig } from "./preview-scope.mjs";
+import { startIndex } from "./lib/intraday-start-index.mjs";
 
 const require = createRequire(import.meta.url);
 const DEFAULT_ROOT = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
@@ -527,8 +528,10 @@ function writeIndex() {
   };
   mkdirSync(OUT_DIR, { recursive: true });
   writeFileSync(join(OUT_DIR, "index.json"), JSON.stringify(index));
+  writeFileSync(join(OUT_DIR, "index-start.json"), JSON.stringify(startIndex(index, INTRADAY_DIR)));
   return index;
 }
+
 
 function writeStatus(extra) {
   const stats = provider ? provider.stats() : null;
