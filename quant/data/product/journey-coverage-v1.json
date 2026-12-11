@@ -1,10 +1,10 @@
 {
  "schemaVersion": "journey-coverage-1.1.0",
- "generatedAt": "2026-12-10T07:32:16.000Z",
+ "generatedAt": "2026-12-11T00:34:31.000Z",
  "universe": 5780,
  "sample": 500,
  "sampling": "jeder 11. Titel der alphabetisch sortierten Liste - deterministisch, damit zwei Laeufe vergleichbar sind",
- "evidenceAsOf": "2026-12-09",
+ "evidenceAsOf": "2026-12-10",
  "evidenceMethodologyVersion": "vu-factor-evidence-2.0.0",
  "stations": [
   {
@@ -54,13 +54,13 @@
   {
    "id": "setup",
    "label": "Baut sich eine Situation auf",
-   "answered": 465,
+   "answered": 467,
    "findings": 0,
    "findingReasons": {},
-   "withheld": 35,
-   "share": 0.93,
+   "withheld": 33,
+   "share": 0.934,
    "reasons": {
-    "INSUFFICIENT_HISTORY": 33,
+    "INSUFFICIENT_HISTORY": 31,
     "TECHNICAL_WINDOW_OUTSIDE_CALENDAR": 1,
     "SOURCE_MISSING": 1
    }
@@ -68,13 +68,13 @@
   {
    "id": "setupChange",
    "label": "Was diesen Zustand aendern wuerde",
-   "answered": 465,
+   "answered": 467,
    "findings": 0,
    "findingReasons": {},
-   "withheld": 35,
-   "share": 0.93,
+   "withheld": 33,
+   "share": 0.934,
    "reasons": {
-    "INSUFFICIENT_HISTORY": 33,
+    "INSUFFICIENT_HISTORY": 31,
     "TECHNICAL_WINDOW_OUTSIDE_CALENDAR": 1,
     "SOURCE_MISSING": 1
    }
@@ -97,9 +97,9 @@
    "id": "strategy",
    "label": "Welcher Anlagestil passt",
    "answered": 414,
-   "findings": 132,
+   "findings": 138,
    "findingReasons": {
-    "NO_PROFILE_FITS_WELL": 132
+    "NO_PROFILE_FITS_WELL": 138
    },
    "withheld": 86,
    "share": 0.828,
@@ -123,13 +123,13 @@
   {
    "id": "technical",
    "label": "Kursstruktur",
-   "answered": 465,
+   "answered": 467,
    "findings": 0,
    "findingReasons": {},
-   "withheld": 35,
-   "share": 0.93,
+   "withheld": 33,
+   "share": 0.934,
    "reasons": {
-    "INSUFFICIENT_HISTORY": 34,
+    "INSUFFICIENT_HISTORY": 32,
     "TECHNICAL_WINDOW_OUTSIDE_CALENDAR": 1
    }
   },
@@ -147,31 +147,31 @@
  "answeredStationsPerTitle": {
   "4": 1,
   "6": 23,
-  "7": 11,
+  "7": 9,
   "8": 6,
   "9": 5,
-  "10": 69,
+  "10": 71,
   "11": 385
  },
  "shapes": {
-  "full": 454,
-  "reduced": 46,
+  "full": 456,
+  "reduced": 44,
   "minimal": 0,
-  "noticeBoxesBefore": 354,
+  "noticeBoxesBefore": 347,
   "noticeBoxesAfter": 211,
   "worstPageNoticeBoxes": 4,
-  "dataPoorPages": 46,
-  "dataPoorNoticeBoxesBefore": 234,
-  "dataPoorNoticeBoxesAfter": 91,
+  "dataPoorPages": 44,
+  "dataPoorNoticeBoxesBefore": 225,
+  "dataPoorNoticeBoxesAfter": 89,
   "substantiveStationsPerTitle": {
    "3": 1,
-   "4": 4,
-   "5": 18,
+   "4": 3,
+   "5": 19,
    "6": 3,
-   "7": 15,
+   "7": 13,
    "8": 5,
    "9": 51,
-   "10": 18,
+   "10": 20,
    "11": 385
   },
   "causes": {

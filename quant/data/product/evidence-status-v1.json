@@ -1,6 +1,6 @@
 {
  "schemaVersion": "evidence-status-1.0.0",
- "generatedAt": "2026-12-10T07:30:53.906Z",
+ "generatedAt": "2026-12-11T00:33:40.449Z",
  "kinds": [
   {
    "id": "HISTORICAL_REPLAY",
@@ -35,7 +35,7 @@
     "outOfSample": "nicht anwendbar - beschreibt, prüft keine Regel"
    },
    "coverage": {
-    "universe": 5331,
+    "universe": 5336,
     "covered": 5042,
     "available": 4127,
     "sufficient": {
@@ -48,7 +48,7 @@
      "m6": 735
     },
     "reasons": {
-     "NOT_COVERED": 289,
+     "NOT_COVERED": 294,
      "NO_PRICE_CONDITION_TODAY": 843,
      "NO_COMPARABLE_CASE": 72
     }
@@ -130,7 +130,7 @@
      "id": "PIT_FUNDAMENTALS",
      "label": "Fundamentaldaten zeitpunktgenau",
      "required": "datierbar je Wert",
-     "measured": "4942 von 5780 Titeln",
+     "measured": "4943 von 5780 Titeln",
      "state": "PASS"
     },
     {
@@ -169,7 +169,7 @@
      "id": "PIT",
      "label": "Stände unverändert (contentHash)",
      "required": "bestanden",
-     "measured": "51 von 51 geprüft",
+     "measured": "52 von 52 geprüft",
      "state": "PASS"
     },
     {
@@ -183,14 +183,14 @@
      "id": "HISTORYDATES",
      "label": "veröffentlichte Stichtage",
      "required": "120",
-     "measured": "51",
+     "measured": "52",
      "state": "FAIL"
     },
     {
      "id": "HISTORYSPAN",
      "label": "Spanne der Historie",
      "required": "180 Tage",
-     "measured": "90 Tage",
+     "measured": "91 Tage",
      "state": "FAIL"
     },
     {
@@ -337,7 +337,7 @@
    "setupRules": 9
   },
   "HISTORICAL_REPLAY_COVERAGE": {
-   "universe": 5331,
+   "universe": 5336,
    "covered": 5042,
    "available": 4127,
    "sufficient": {
@@ -350,7 +350,7 @@
     "m6": 735
    },
    "reasons": {
-    "NOT_COVERED": 289,
+    "NOT_COVERED": 294,
     "NO_PRICE_CONDITION_TODAY": 843,
     "NO_COMPARABLE_CASE": 72
    }
