@@ -11,7 +11,7 @@
      - die Box unter dem Kurs heißt „Vorbörse“ bzw. „Nachbörse“, in der Hauptsitzung gibt es keine,
      - kein gestrichelter Kasten „Vor-/Nachbörse, Nachthandel“ mehr, keine Zeile „… · zum Vortag“ im 1T,
      - Live-Ticks: ein simulierter Strom (live.visionuniverse.de/quote, /quote/bars) verlängert die Linie,
-     - kein horizontales Scrollen, keine Seitenfehler.
+     - kein horizontales Scrollen, keine Seitenfehler, kein 404 auf einen Tagesverlauf.
    Screenshots (390 px) je Welt und Zeitpunkt nach --out.
 
    Aufruf: node scripts/quality/day-chart-qa.mjs [--worlds aktie,vorschau,quant,technical,discover,supertrader,fundamental,hedgefonds]
@@ -126,6 +126,8 @@ async function main() {
     await page.clock.setFixedTime(new Date(AT[time]));
     page.on("pageerror", (e) => errors.push("PAGEERROR " + e.message));
     page.on("console", (m) => { if (m.type() === "error" && !/Failed to load resource|WebSocket/.test(m.text())) errors.push("CONSOLE " + m.text()); });
+    /* Kein blinder Abruf eines Tagesverlaufs (404 in Konsole und QA der Welten, Hinweis CB 12.12.2026). */
+    page.on("response", (r) => { const u = new URL(r.url()); if (r.status() === 404 && /^\/quant\/data\/market\/intraday\/\d{4}-/.test(u.pathname)) errors.push("404 " + u.pathname); });
     const fails = [];
     try {
       await page.goto(origin + ROUTE[world], { waitUntil: "load" });

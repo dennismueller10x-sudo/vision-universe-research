@@ -38,7 +38,7 @@
 
   var QUOTE_URL = "https://live.visionuniverse.de/quote", BARS_URL = "https://live.visionuniverse.de/quote/bars";
   var ORIGINS = ["https://research.visionuniverse.de", "https://visionuniverse.de", "https://www.visionuniverse.de"];
-  var CAL_URL = "/quant/config/market-calendar.json", SNAP = "/quant/data/market/intraday/<day>/<id>.json";
+  var CAL_URL = "/quant/config/market-calendar.json";
   var HEIGHT = 190, LIVE = "#d4f53c";
   var conf = { fetch: null, now: null };
 
@@ -124,7 +124,7 @@
     ".vu-day-cross{stroke:currentColor;opacity:.35;stroke-width:1}" +
     ".vu-day-empty{margin:0;padding:24px 0;font-size:13px;opacity:.7;text-align:center}" +
     /* Box unter dem Kurs (Referenzbild Steuerung 12.12.2026). */
-    ".vu-day-box{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:10px 0 0;padding:10px 14px;border-radius:14px;background:var(--vu-day-box,#141414);font-variant-numeric:tabular-nums;max-width:420px}" +
+    ".vu-day-box{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:10px 0 0;padding:10px 14px;border-radius:14px;background:var(--vu-day-box,#141414);font-variant-numeric:tabular-nums;box-sizing:border-box;width:100%;flex:1 1 100%;max-width:520px}" +
     ".vu-day-box[hidden]{display:none}" +
     ".vu-day-box-k{font-size:13px;font-weight:650;color:var(--vu-day-box-k,#9a9da3)}" +
     ".vu-day-box-v{display:inline-flex;gap:10px;align-items:baseline;font-size:14px;font-weight:800;color:var(--vu-day-box-v,#fff)}" +
@@ -170,31 +170,23 @@
     });
   }
   function ensure() {
-    if (dv() && root.VURealtime && root.VURealtime.MarketHours) return Promise.resolve(dv());
+    if (dv() && root.VURealtime && root.VURealtime.MarketHours && root.VUCore.SessionQuote) return Promise.resolve(dv());
     if (!ensureP) ensureP = Promise.all([
       root.VURealtime && root.VURealtime.MarketHours ? null : loadScript("/quant/engines/realtime/market-hours.js"),
-      dv() ? null : loadScript("/core/day-view.js")
+      dv() ? null : loadScript("/core/day-view.js"),
+      root.VUCore && root.VUCore.SessionQuote ? null : loadScript("/core/session-quote.js")
     ]).then(function () { return dv(); });
     return ensureP;
   }
-  var idP = null;
-  function identity() {
-    var I = root.VUCore && root.VUCore.Identity;
-    if (I && I.securityIdForTicker) return Promise.resolve(I);
-    if (!idP) idP = new Promise(function (ok) {
-      var doc = root.document;
-      if (!doc) return ok(null);
-      var s = doc.createElement("script"); s.src = "/core/identity.js"; s.async = false;
-      s.onload = s.onerror = function () { ok(root.VUCore && root.VUCore.Identity || null); };
-      (doc.head || doc.documentElement).appendChild(s);
-    });
-    return idP;
-  }
+  /* Tagesverlauf eines Handelstags: über core/session-quote.js#loadSnapshot (dieselbe Quelle wie der Kopfkurs: die angemeldete
+     Quelle der Seite oder nur Dateien, die das Verzeichnis nennt - nie ein blinder Abruf, der 404 ergäbe). Gefragt wird die
+     jüngste Sitzung nach dem Vortag von `day`; passt ihr Datum nicht, gibt es für diesen Tag (noch) keinen Verlauf. */
   function loadSnap(symbol, day) {
-    return identity().then(function (I) {
-      if (!I || !I.securityIdForTicker) return null;
-      return getJSON(SNAP.replace("<day>", day).replace("<id>", I.securityIdForTicker(symbol)), false);
-    }).then(function (s) { return s && s.sessionDate === day && Array.isArray(s.points) ? s : null; });
+    var SQ = root.VUCore && root.VUCore.SessionQuote;
+    if (!SQ || !SQ.loadSnapshot) return Promise.resolve(null);
+    var before = new Date(Date.parse(day + "T12:00:00Z") - 864e5).toISOString().slice(0, 10);
+    return Promise.resolve(SQ.loadSnapshot(symbol, before, { now: now() })).catch(function () { return null; })
+      .then(function (s) { return s && s.sessionDate === day && Array.isArray(s.points) ? s : null; });
   }
 
   /* ------------------------------------------------------------ Feed je Kürzel */
@@ -203,7 +195,7 @@
     var sym = String(symbol || "").toUpperCase();
     if (!/^[A-Z][A-Z0-9.\-]{0,9}$/.test(sym)) return null;
     if (feeds[sym]) return feeds[sym];
-    var F = { symbol: sym, cal: null, st: null, snaps: {}, bars: {}, quote: null, ticks: [], official: null, subs: [], timer: null,
+    var F = { symbol: sym, cal: null, st: null, snaps: {}, bars: {}, quote: null, ticks: [], official: null, subs: [], timer: null, charts: 0,
       loadSnapshot: null, lastQuote: 0, lastBars: {}, lastSnap: {} };
     function emit() { F.subs.slice().forEach(function (fn) { try { fn(F); } catch (e) { /* eine Ansicht darf den Takt nicht beenden */ } }); }
     function snapFor(day, force) {
@@ -244,12 +236,15 @@
       if (dayChanged) F.ticks = [];
       var jobs = [];
       if (!hidden || first) {
-        var rolling = st.live;
-        jobs.push(snapFor(st.day, first || dayChanged));
-        if (st.refSession !== st.day) jobs.push(snapFor(st.refSession, first || dayChanged));
-        if (first || dayChanged || rolling) jobs.push(barsFor(st.day, first || dayChanged));
-        if (st.box && st.refSession !== st.day) jobs.push(barsFor(st.refSession, first || dayChanged));
-        if (first || ((rolling || st.box) && now() - F.lastQuote >= dv().QUOTE_MS - 500)) jobs.push(quoteNow());
+        var rolling = st.live, charts = F.charts > 0, t = now();
+        /* Tagesverlauf des gezeigten Tags nur für einen Chart und erst ab der Eröffnung (vorher gibt es keine Datei). */
+        if (charts && t >= st.session.open) jobs.push(snapFor(st.day, first || dayChanged));
+        /* Bezug der Box: der amtliche Schluss, wenn er zur Bezugssitzung gehört; sonst ihr Tagesverlauf. */
+        var needRef = st.box && !(F.official && F.official.date === st.refSession) && !(charts && st.refSession === st.day && t >= st.session.open);
+        if (needRef) jobs.push(snapFor(st.refSession, first || dayChanged));
+        if (charts && (first || dayChanged || rolling)) jobs.push(barsFor(st.day, first || dayChanged));
+        if (st.box && (!charts || st.refSession !== st.day)) jobs.push(barsFor(st.refSession, first || dayChanged));
+        if (first || ((rolling || st.box) && t - F.lastQuote >= dv().QUOTE_MS - 500)) jobs.push(quoteNow());
       }
       emit();
       Promise.all(jobs).then(emit, emit).then(function () {
@@ -333,6 +328,7 @@
       box.setAttribute("data-points", String(model.points.length));
       if (o.onUpdate) o.onUpdate(model);
     }
+    F.charts++;
     var unsub = F.sub(draw);
     function scrub(e) {
       if (!geo || !model || !model.points.length) return;
@@ -346,7 +342,7 @@
     box.addEventListener("pointermove", scrub); box.addEventListener("pointerdown", scrub); box.addEventListener("pointerleave", leave);
     var ro = root.ResizeObserver ? new root.ResizeObserver(function () { if (geo && Math.abs(width() - geo.w) > 4) draw(); }) : null;
     if (ro) ro.observe(box);
-    function dispose() { alive = false; unsub(); if (ro) ro.disconnect(); }
+    function dispose() { if (!alive) return; alive = false; F.charts--; unsub(); if (ro) ro.disconnect(); }
     return { el: box, feed: F, tick: F.tick, dispose: dispose, redraw: draw, model: function () { return model; } };
   }
 
