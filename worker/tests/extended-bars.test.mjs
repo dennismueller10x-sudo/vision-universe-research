@@ -49,3 +49,24 @@ test("XB-3 Worker: /quote/bars nur fuer eigene Urspruenge, gueltiges Symbol, 24x
   assert.equal(d.points.length, 3);
   assert.match(aufrufe[0], /\/tiingo\/equity\/intraday\/nvda\/prices\?startDate=2026-12-05&resampleFreq=5min&afterHours=true/);
 });
+
+test("XB-9 Tagesmodus (Variante G): alle Balken ausserhalb der Hauptsitzung, die zum Handelstag gehoeren", async () => {
+  const r = B.dayPoints(BARS, "2026-12-09", Date.UTC(2026, 11, 9, 22, 0));
+  assert.equal(r.day, "2026-12-09");
+  assert.deepEqual(r.points.map((p) => [p[1], p[2]]), [[131.5, "OVERNIGHT"], [132.0, "PRE_MARKET"], [132.9, "AFTER_HOURS"]]);
+  assert.deepEqual(B.dayPoints(BARS, "2026-12-08", Date.UTC(2026, 11, 9, 22, 0)).points.map((p) => p[1]), [131.0]);
+  assert.equal(B.parseDay("2026-12-09", Date.UTC(2026, 11, 9, 22, 0)), "2026-12-09");
+  assert.equal(B.parseDay("2026-11-01", Date.UTC(2026, 11, 9, 22, 0)), null);
+  assert.equal(B.parseDay("gestern", Date.UTC(2026, 11, 9, 22, 0)), null);
+  const aufrufe = [];
+  const env = { TIINGO_API_KEY: "geheim-0815", __now: () => Date.UTC(2026, 11, 9, 22, 0),
+    __fetch: async (url) => { aufrufe.push(String(url)); return new Response(JSON.stringify(BARS), { status: 200 }); } };
+  const res = await worker.fetch(anfrage("/quote/bars?symbol=nvda&day=2026-12-09"), env, {});
+  const d = await res.json();
+  assert.equal(res.status, 200);
+  assert.equal(d.day, "2026-12-09");
+  assert.equal(d.points.length, 3);
+  assert.match(aufrufe[0], /startDate=2026-12-08&endDate=2026-12-10/);
+  const falsch = await worker.fetch(anfrage("/quote/bars?symbol=nvda&day=1999-01-01"), env, {});
+  assert.equal(falsch.status, 400);
+});

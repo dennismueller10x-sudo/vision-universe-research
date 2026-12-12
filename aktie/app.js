@@ -56,7 +56,7 @@
     if (!host || !st || !st.view || host.getAttribute("data-mounted") === st.ticker) return;
     host.setAttribute("data-mounted", st.ticker);
     if (st.chart) st.chart.dispose();
-    S.chart.mount(host, st.ticker, { label: st.view.name, extended: true,
+    S.chart.mount(host, st.ticker, { label: st.view.name,
       extendedReference: function () { var p = st.view && st.view.price; return p && isNum(p.value) && p.date ? { price: p.value, date: String(p.date).slice(0, 10) } : null; },
       onRange: function (r) { if (state !== st) return; st.lastRange = r; paintHead(); } }).then(function (c) { if (state === st) st.chart = c; else if (c) c.dispose(); });
   }
@@ -75,8 +75,11 @@
     /* 1T: Uhrzeiten der Achse in deutscher Zeit (assets/vu-stock-sheet.js#loadIntraday) - die Zone steht dabei. */
     var CS = root.VUCore && root.VUCore.ChartStandard, zone = r && r.id === "1T" && !q && CS && CS.berlinFromIso ? (CS.berlinFromIso(new Date().toISOString()) || {}).zone : null;
     var label = r ? r.label : "1 Tag · zum Vortag";
-    if (since) since.textContent = q ? (day ? "1 Tag · " + q.label + " · zum Vortag" : label + " · Kurs " + q.label) : label + (zone ? " · Uhrzeiten " + zone : "");
-    if (note && isNum(pct) && r) note.textContent = F.pct(pct, 1) + " · " + (q && day ? q.label + " · zum Vortag" : r.label);
+    /* Variante G (Owner 12.12.2026): im 1T keine Zeile unter dem Kurs, die Box „Vorbörse“/„Nachbörse“ steht direkt darunter. */
+    void zone;
+    if (since) { since.hidden = day; since.textContent = day ? "" : q ? label + " · Kurs " + q.label : label; }
+    if (st.dayHead) st.dayHead.setRange(day ? "1T" : r.id);
+    if (note && isNum(pct) && r) note.textContent = F.pct(pct, 1) + " · " + (day ? "zum Vortag" : r.label);
   }
 
   /* ------------------------------------------------------------- Kacheln */
@@ -395,7 +398,7 @@
     return '<header class="k-px k-fl k-g12" data-vu-stock="' + esc(v.ticker) + '" data-vu-stock-name="' + esc(v.name) + '">' + D.logo(v.ticker, "x") + '<div class="k-f1" style="min-width:0"><h1 style="margin:0;font-size:34px;line-height:1.02;overflow-wrap:anywhere">' + esc(v.short) + '</h1><div class="k-sm k-mut k-mt4">' + esc([v.what || v.rest, v.ticker].filter(Boolean).join(" · ")) + "</div>" + (v.sector || v.industry ? '<div class="k-sm k-mut k-mt4" id="ak-branche">' + esc([v.sector, v.industry].filter(Boolean).join(" · ")) + "</div>" : "") + "</div>" +
       '<button type="button" class="k-rnd k-tap k-heart" data-vsk-heart="' + esc(v.ticker) + '" aria-pressed="false" style="width:46px;height:46px">' + D.HEART + "</button></header>" +
       (v.price ? '<div class="k-px k-fl k-g10 k-mt12" style="align-items:flex-end;flex-wrap:wrap"><span class="k-num" style="font-size:52px" id="ak-price">' + esc(F.money(v.price.value, v.price.currency)) + '</span><div style="padding-bottom:4px" id="ak-move">' + D.move(v.price.changePct, true) + "</div></div>" +
-        '<div class="k-px k-xs k-b7 k-mut k-mt4" id="ak-since">1 Tag · zum Vortag</div><div class="k-px k-xs k-b7 k-mt4 ak-erweitert" id="ak-erweitert" hidden></div>' : "") +
+        '<div class="k-px k-xs k-b7 k-mut k-mt4" id="ak-since" hidden></div>' : "") +
       '<div id="ak-chart" class="k-px" style="margin-top:6px;position:relative;min-height:230px"></div><span id="ak-chart-note" class="ak-sr" aria-live="polite"></span>' +
       storyHtml(v) +
       (n ? sh("Analyse aus " + n + " Modulen", "") .replace("</h2>", "</h2>" + (note ? "<span>" + esc(note) + "</span>" : "")) + '<div class="k-px" id="ak-mods" style="display:grid;grid-template-columns:1fr 1fr;gap:10px">' + modulesHtml(v) + "</div>" : "") +
@@ -430,32 +433,20 @@
     S.ui.bindHearts(main);
     paintHead(); drawChart(); storyLine(); sparks(); reelTeaser(); flowSection(); erweitert();
   }
-  /* ------------------------------------------------------- Außerhalb der Hauptsitzung
-     Owner-Auftrag 08./10.12.2026 (Tiingo 24x5): unter dem Kurs eine beschriftete Zeile „Nachthandel 131,86 $ −0,73 % ·
-     03:01 Uhr MEZ“ (core/extended-quote.js, live.visionuniverse.de/quote). Nur Anzeige (ADR-002): Kurs groß, Pille, Chart
-     und alle Module bleiben auf dem Schluss der Hauptsitzung; Prozent nur gegen den Schluss der passenden Sitzung.
-     Uhrzeit in deutscher Zeit (deutsche Kunden); Handelstag und Phase rechnet der Baustein in New York. */
-  function erweitertZeichnen(st) {
-    var box = doc.getElementById("ak-erweitert"), v = st.erweitert;
-    if (!box) return;
-    if (!v) { box.hidden = true; box.textContent = ""; box.removeAttribute("data-phase"); return; }
-    box.setAttribute("data-phase", v.phase);
-    box.title = v.label + ": Kurs aus dem 24-Stunden-Handel (" + (v.source === "TIINGO_IEX" ? "IEX" : "konsolidiert") + "), nur zur Anzeige. Kurs groß und Chart beruhen auf der Hauptsitzung.";
-    box.innerHTML = '<span class="ak-erw-label">' + esc(v.label) + '</span> <span class="k-num">' + esc(F.money(v.price, (st.view.price && st.view.price.currency) || "USD")) + "</span>" +
-      (isNum(v.changePct) ? ' <span class="k-num ' + (v.changePct < 0 ? "" : "k-lc") + '">' + esc(F.pct(v.changePct, 2)) + "</span>" : "") +
-      ' <span class="k-mut">· ' + (v.fresh ? "" : "Stand ") + esc(v.timeDe || "") + "</span>";
-    box.hidden = false;
-  }
+  /* ------------------------------------------------------- Vorbörse / Nachbörse
+     Variante G (Owner 12.12.2026): genau eine Box direkt unter dem Kurs, „Vorbörse“ bzw. „Nachbörse“ mit Kurs und
+     Prozent (assets/vu-day-chart.js#headBox, Regel core/day-view.js); in der Hauptsitzung keine. Nur Anzeige (ADR-002):
+     Kurs groß, Pille und alle Module bleiben auf der Hauptsitzung. */
   function erweitert() {
-    var st = state, XQ = root.VUExtendedQuote;
-    if (!st || !st.view || !st.view.price || !XQ) return;
-    if (!st.erweitertStop) {
-      st.erweitertStop = XQ.watch(st.ticker, function (v) { if (state !== st) return; st.erweitert = v; erweitertZeichnen(st); }, {
-        reference: function () { var p = st.view && st.view.price; return p && isNum(p.value) && p.date ? { price: p.value, date: String(p.date).slice(0, 10) } : null; },
-        isAlive: function () { return state === st; }
-      });
-    }
-    erweitertZeichnen(st);
+    var st = state, row = doc.getElementById("ak-price");
+    if (!st || !st.view || !st.view.price || !row || st.dayHeadP) return;
+    if (st.dayHead) { if (st.dayHead.el.isConnected) return; st.dayHead.dispose(); st.dayHead = null; }
+    st.dayHeadP = S.chart.dayHead(row.parentNode, st.ticker, st.view.price).then(function (h) {
+      st.dayHeadP = null;
+      if (!h) return;
+      if (state !== st) { h.dispose(); return; }
+      st.dayHead = h; paintHead();
+    });
   }
   /* ------------------------------------------------------------- Geldfluss
      Woher das Geld kommt, wohin es geht (aktie/geldfluss.js, Owner 09.12.2026), aus den SEC-Berichten
@@ -506,7 +497,7 @@
     });
   }
   function show(ticker, mod) {
-    if (state && state.erweitertStop) state.erweitertStop();
+    if (state && state.dayHead) state.dayHead.dispose();
     var st = state = { ticker: ticker, range: "1J", daily: null, long: null, src: null, view: null, mode: mod === "analyse" ? "analyse" : "page", pending: mod && mod !== "analyse" ? mod : null, settled: false };
     main.setAttribute("aria-busy", "true");
     root.scrollTo(0, 0);

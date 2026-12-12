@@ -519,8 +519,11 @@
     var name = (ctx && ctx.names && ctx.names[ticker]) || ticker, SN = global.VUStockNavigator, SCX = global.VUCore && global.VUCore.StockContext, sctx = null, api = null;
     try { if (SN && SCX) { sctx = SCX.fromUs(ticker, { name: name }); api = SN.head(host, { ctx: sctx, current: current, name: name }); } } catch (e) { api = null; }
     if (!api || !api.el) { host.replaceChildren(el("h1", { class: "qx-h1 cb-name", text: name })); return { setPrice: function () {}, setCurrent: function () {} }; }
+    /* Variante G (Owner 12.12.2026): derselbe Kopfkurs wie in allen Welten (vorläufiger Sitzungskurs, core/session-quote.js) und die Box
+       Vorbörse/Nachbörse unter dem Kurs (assets/vu-day-chart.js#attachHead). Das Chartbild selbst bleibt, wie es ist. */
+    if (global.VUDayChart && global.VUDayChart.attachHead) global.VUDayChart.attachHead(api, ticker, null, null);
     return {
-      setPrice: api.setPrice,
+      setPrice: function (p) { api.setPrice(p); },
       /* Technik und Elliott sind dasselbe Aktienbild (Einfach | Profi): der Navigator folgt der Ansicht. */
       setCurrent: function (cur) { var nav = api.el.querySelector(".vu-shead-nav"); if (nav && cur !== current) { current = cur; try { SN.mount(nav, sctx, cur); } catch (e) { /* Navigator bleibt */ } } }
     };
