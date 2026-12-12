@@ -489,7 +489,12 @@
       var DC = global.VUDayChart;
       if (!DC || !DC.mount) { dayScripts(); return false; }
       head(null, null, "", "");
-      reportRange(isNum(f.snap.previousClose) ? f.delta : null, null);
+      /* Pille im 1T = Veraenderung des Kopfkurses zum Vortag, eine Vortags-Wahrheit (ADR-002): liegt der veroeffentlichte Schluss dieser
+         Sitzung vor (Tagesreihe), zaehlt er gegen den vorigen veroeffentlichten Schluss - nicht der letzte 5-Minuten-Punkt (NVDA 11.12.:
+         127,53 gegen 125,57 = +1,56 %, nicht 127,40). Laeuft die Sitzung noch, die Veraenderung des Tagesverlaufs. */
+      var dayDelta = isNum(f.snap.previousClose) ? f.delta : null, sd = f.snap && f.snap.sessionDate;
+      if (eod.length >= 2 && sd && String(eod[eod.length - 1][0]).slice(0, 10) >= sd && eod[eod.length - 2][1] > 0) dayDelta = (eod[eod.length - 1][1] / eod[eod.length - 2][1] - 1) * 100;
+      reportRange(dayDelta, null);
       ext.hidden = true;
       if (!st.day || !st.day.el.isConnected || st.day.el.parentNode !== st.dayHolder || st.dayHolder.parentNode !== plot) {
         if (st.day) st.day.dispose();

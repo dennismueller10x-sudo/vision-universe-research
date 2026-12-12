@@ -14,7 +14,7 @@
      - kein horizontales Scrollen, keine Seitenfehler, kein 404 auf einen Tagesverlauf.
    Screenshots (390 px) je Welt und Zeitpunkt nach --out.
 
-   Aufruf: node scripts/quality/day-chart-qa.mjs [--worlds aktie,vorschau,quant,technical,discover,supertrader,fundamental,hedgefonds]
+   Aufruf: node scripts/quality/day-chart-qa.mjs [--alter-worker] [--worlds aktie,vorschau,quant,technical,discover,supertrader,fundamental,hedgefonds]
            [--times vor,sitzung,nach,wochenende] [--ticker NVDA] [--width 390] [--out DIR] [--ticks]
    Exit 1 bei einem Befund.
    ========================================================================= */
@@ -30,6 +30,8 @@ const arg = (n, d) => { const i = process.argv.indexOf("--" + n); return i > 0 ?
 const WORLDS = arg("worlds", "aktie,vorschau,quant,technical,discover,supertrader,fundamental,hedgefonds").split(",");
 const TIMES = arg("times", "vor,sitzung,nach,wochenende").split(",");
 const T = arg("ticker", "NVDA"), WIDTH = Number(arg("width", "390")), out = arg("out", null), TICKS = process.argv.includes("--ticks");
+/* --alter-worker: der ausgelieferte Kursdienst kennt /quote/bars?day= noch nicht (Rueckfall des Frontends pruefen). */
+const ALT = process.argv.includes("--alter-worker");
 const Identity = require("../../core/identity.js");
 
 /* Simulierte Zeitpunkte (UTC) rund um die letzte Sitzung im Repository. */
@@ -66,7 +68,8 @@ function serve(dir) {
 }
 
 /** Simulierter 24x5-Strom: Balken außerhalb der Hauptsitzung und ein Kurs, der bei jedem Abruf ein wenig weiterläuft. */
-function initScript({ prevClose, close }) {
+function initScript({ prevClose, close, alt }) {
+  window.__qaAltWorker = !!alt;
   const FIVE = 300000;
   const phaseOf = (ms) => {
     const f = new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", hourCycle: "h23", hour: "2-digit", minute: "2-digit", weekday: "short" });
@@ -78,6 +81,13 @@ function initScript({ prevClose, close }) {
   const wave = (ms, base) => base * (1 + 0.003 * Math.sin(ms / 5.1e6) + 0.0008 * Math.sin(ms / 1.3e6));
   const fake = (url) => {
     const u = new URL(url), now = Date.now(), sym = (u.searchParams.get("symbol") || u.searchParams.get("symbols") || "").toUpperCase();
+    if (u.pathname === "/quote/bars" && window.__qaAltWorker) {
+      /* Alter Worker ohne Tagesmodus: Balken ausserhalb der Hauptsitzung seit dem letzten Schluss, ohne Feld day. */
+      let t0 = now; while (t0 > now - 5 * 864e5 && phaseOf(t0) !== "REGULAR") t0 -= FIVE;
+      const pts = [];
+      for (let t = Math.ceil(t0 / FIVE) * FIVE + FIVE; t <= now; t += FIVE) { const ph = phaseOf(t); if (ph !== "REGULAR" && ph !== "CLOSED") pts.push([new Date(t).toISOString(), +wave(t, close).toFixed(2), ph]); }
+      return { schemaVersion: "vu-extended-bars-1.0.0", state: "AVAILABLE", symbol: sym, usage: "DISPLAY_ONLY", afterSession: "x", points: pts };
+    }
     if (u.pathname === "/quote/bars") {
       const day = u.searchParams.get("day"), pts = [];
       const from = Date.parse(day + "T00:00:00Z") - 4 * 3600e3, to = Date.parse(day + "T23:59:00Z") + 6 * 3600e3;
@@ -115,7 +125,7 @@ async function main() {
   const server = await serve(root), origin = "http://127.0.0.1:" + server.address().port;
   const browser = await chromium.launch();
   const snap = JSON.parse(await readFile(join(root, "quant/data/market/intraday", SESSION, Identity.securityIdForTicker(T) + ".json"), "utf8"));
-  const data = { prevClose: snap.previousClose, close: snap.points[snap.points.length - 1][1] };
+  const data = { prevClose: snap.previousClose, close: snap.points[snap.points.length - 1][1], alt: ALT };
   if (out) await mkdir(out, { recursive: true });
   const results = [];
   for (const time of TIMES) for (const world of WORLDS) {
