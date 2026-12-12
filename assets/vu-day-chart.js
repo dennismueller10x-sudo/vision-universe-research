@@ -156,7 +156,10 @@
   }
   var calP = null;
   function calendar() {
-    if (!calP) calP = getJSON(CAL_URL, false).then(function (c) { return c && c.exchanges ? c : null; });
+    /* Den Kalender hat die Quant-Seite meist schon (QuantShell.loadJSON, zwischengespeichert): kein zweiter Abruf (Anfrage-Budget „stock“). */
+    var S = root.QuantShell;
+    if (!calP) calP = (S && S.loadJSON && !conf.fetch ? Promise.resolve(S.loadJSON(CAL_URL)).catch(function () { return null; }) : getJSON(CAL_URL, false))
+      .then(function (c) { return c && c.exchanges ? c : null; });
     return calP;
   }
   /* Regel (core/day-view.js) und Phasen (market-hours.js) nachladen, wo die Seite sie nicht selbst einbindet. */
