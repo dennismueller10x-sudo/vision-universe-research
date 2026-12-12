@@ -115,5 +115,41 @@ class ConceptCensusCompositionTests(unittest.TestCase):
         self.assertIn("methodology change", self.report["note"])
 
 
+class ConceptCensusSicFilterTests(unittest.TestCase):
+    """--sic misst nur die Emittenten einer Branche; der SIC-Code kommt aus den
+    Emittenten-Shards wie im Consumer. Daraus wird die Branchenschicht belegt."""
+
+    def test_only_issuers_in_the_sic_range_are_counted(self):
+        from quant.sec.consumer import load_product_universe_ciks
+        names = ROOT / "quant" / "data" / "market" / "security-master" / "company-names.json"
+        by_cik, _ = load_product_universe_ciks(names)
+        ciks = sorted(by_cik)[:3]
+        self.assertEqual(len(ciks), 3)
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            issuers = root / "issuers"
+            issuers.mkdir()
+            (issuers / "00.json").write_text(json.dumps({"issuers": [
+                {"cik": ciks[0], "sic": "6022"}, {"cik": ciks[1], "sic": "6021"},
+                {"cik": ciks[2], "sic": "3571"}]}), encoding="utf-8")
+            archive = root / "companyfacts.zip"
+            loans = "us-gaap:FinancingReceivableExcludingAccruedInterestBeforeAllowanceForCreditLoss"
+            with zipfile.ZipFile(archive, "w") as bundle:
+                for cik in ciks:
+                    bundle.writestr(f"CIK{cik}.json", json.dumps(company_facts(cik, [loans])))
+            out = root / "banks.json"
+            result = subprocess.run(
+                [sys.executable, str(ROOT / "scripts" / "quant" / "cli.py"), "--log-level", "WARNING",
+                 "concept-census", "--archive", str(archive), "--sic", "6020-6036",
+                 "--issuers", str(issuers), "--metrics", "loans_and_leases_net",
+                 "--pattern", "loansandleases|financingreceivable", "--out", str(out)],
+                capture_output=True, text=True, cwd=str(ROOT))
+            self.assertEqual(result.returncode, 0, result.stderr[-2000:])
+            report = json.loads(out.read_text(encoding="utf-8"))
+        self.assertEqual(report["sic"], "6020-6036")
+        self.assertEqual(report["issuers"], 2)
+        self.assertEqual({r["concept"]: r["issuers"] for r in report["unmapped"]}, {loans: 2})
+
+
 if __name__ == "__main__":
     unittest.main()

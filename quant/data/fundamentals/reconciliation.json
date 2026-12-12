@@ -49,14 +49,14 @@
     "acceptedMarketDataState": {
       "status": "CANONICAL_PER_INSTRUMENT",
       "owner": "R2-/Marktdaten-Workstream",
-      "sourceRunId": "48728157693",
+      "sourceRunId": "48941516029",
       "provenance": "quant/data/market/history/CANONICAL_SOURCE.json",
       "accepted": {
-        "PRODUCT_TITLES": 5777,
+        "PRODUCT_TITLES": 5774,
         "R2_SERIES_AVAILABLE": 7833,
-        "HISTORICAL_CHART_AVAILABLE": 5776,
+        "HISTORICAL_CHART_AVAILABLE": 5773,
         "HISTORICAL_CHART_AVAILABLE_PERCENT": 99.96,
-        "TECHNICAL_HISTORY_ELIGIBLE": 5348,
+        "TECHNICAL_HISTORY_ELIGIBLE": 5345,
         "TECHNICAL_HISTORY_ELIGIBLE_PERCENT": 84.42
       },
       "computed": {
@@ -65,25 +65,12 @@
         "PRODUCT_TITLES": 5774
       },
       "delta": {
-        "HISTORICAL_CHART_AVAILABLE": -3,
-        "TECHNICAL_HISTORY_ELIGIBLE": -3
+        "HISTORICAL_CHART_AVAILABLE": 0,
+        "TECHNICAL_HISTORY_ELIGIBLE": 0
       },
       "reconciled": true,
       "explanation": null,
-      "explainedDelta": {
-        "class": "APPROVED_UNIVERSE_EXIT",
-        "count": 3,
-        "members": [
-          "ref_BDMD",
-          "ref_SRTM",
-          "ref_SXTC"
-        ],
-        "additions": [],
-        "reasons": [
-          "DORMANT_LISTING:PENNY_PRICE"
-        ],
-        "text": "3 belegte Abgaenge seit der Abnahme (DORMANT_LISTING:PENNY_PRICE) automatisch angenommen; die naechste Deckungsmessung (pipeline-weekly, Teil deckung) nimmt den neuen Umfang in den Stand auf."
-      },
+      "explainedDelta": null,
       "note": "R2_SERIES_AVAILABLE (7.802) zaehlt gegen den WERTPAPIERSTAMM (7.803), nicht gegen das Produktuniversum (7.004) - es ist die Ablagedeckung und keine Produktkennzahl. Sie wird hier gefuehrt und NICHT in die Schnittmengen gerechnet.",
       "evidenceSources": [
         {
@@ -411,5 +398,5 @@
       }
     }
   },
-  "generatedAtUtc": "2026-12-12T06:27:13+00:00"
+  "generatedAtUtc": "2026-12-12T07:34:49+00:00"
 }

@@ -18,7 +18,7 @@ Text sagt das („Schlusskurs vom Freitag“). Kein Abbruch, nur weil die Börse
 
 **Story statt Tagesmeldung:** Die Artikel werden Stunden später gelesen, und der Kurs kann bis dahin drehen. Deshalb nie
 nur „Aktie X stieg um Y Prozent“: Der Kursausschlag ist der Anlass, das Thema ist die Geschichte dahinter (Geschäft,
-Branche, Zahlen, was als Nächstes ansteht). Titel und Teaser so, dass sie auch nach einer Gegenbewegung stimmen. Im Text
+Branche, Zahlen, was als Nächstes ansteht). Titel und Teaser so, dass sie auch nach einer Gegenbewegung stimmen. Dazu ein **`googleTitel`** (höchstens 60 Zeichen, Test IN-4): Firma bzw. Aktie und Anlass vorn, etwa „Micron-Aktie: Rückkauf über 35 Mrd. Dollar nach CHIPS Act“. Das ist der Titel in der Google-Suche; die lange Überschrift bleibt `titel`/`seoTitel`. Original jedes Artikels ist www.visionuniverse.de/news/<slug>/, research ist nur der Platzhalter der App (Owner 12.12.2026). Im Text
 den Stand nennen („Schlusskurs vom …“) und die nächsten Termine. Grundlage und Regeln:
 `docs/publishing/HANDBUCH.md` Abschnitt 6 und 8, `docs/legal/WORTWAHL.md`. Vorlage für Aufbau und Ton: die Artikel in
 `products/insights/artikel/` (Nvidia, Take-Two).
@@ -123,7 +123,7 @@ den Stand nennen („Schlusskurs vom …“) und die nächsten Termine. Grundlag
    iPhone-Profil mit frischem Browserkontext prüfen, nicht nur per `curl`.
 8. **Veröffentlichen.** Commit, Push, PR „Insights <Datum> <Früh|Mittag>: <Titel>“. Bei grüner CI (das Vercel-Limit
    „rate limited“ zählt nicht) mit Squash mergen. Konflikte mit `main` durch Einspielen von `main` lösen, nie Force-Push.
-   Danach prüfen, dass der Artikel unter research.visionuniverse.de antwortet (die Auslieferung kann wegen der
+   Danach prüfen, dass der Artikel unter www.visionuniverse.de/news/<slug>/ antwortet (das Original; IndexNow meldet ihn um 07:23 bzw. 13:23 UTC) und unter research.visionuniverse.de (die Auslieferung kann wegen der
    Datenläufe bis zu einer Stunde dauern; `/insights/` ist öffentlich, ohne Passwortmaske).
 9. **Melden.** Zum Schluss zwei Zeilen: welcher Artikel live ist (Adresse) oder warum nichts erschien. Meldet der
    Search-Console-Bericht einen älteren Artikel als nicht indexiert (`urteil` nicht `PASS`), das in einem Satz dazuschreiben.

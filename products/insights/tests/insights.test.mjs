@@ -52,7 +52,10 @@ test('IN-3 · Wortwahl (docs/legal/WORTWAHL.md): keine Empfehlungs- oder Verspre
 test('IN-4 · Artikelseite: Kanonische Adresse, NewsArticle-JSON-LD, KI-Bild-Hinweis, Pflichthinweis, Quellenliste', () => {
   for (const a of artikel) {
     const html = read(`insights/${a.slug}/index.html`);
-    assert.match(html, new RegExp(`<link rel="canonical" href="https://research.visionuniverse.de/insights/${a.slug}/">`));
+    // Original ist www.visionuniverse.de/news/ (Owner 12.12.2026), research ist der Platzhalter der App.
+    assert.match(html, new RegExp(`<link rel="canonical" href="https://www.visionuniverse.de/news/${a.slug}/">`));
+    assert.ok(a.googleTitel && a.googleTitel.length <= 60, `${a.slug}: googleTitel fehlt oder ist länger als 60 Zeichen`);
+    assert.ok(html.includes(`<title>${a.googleTitel.replace(/&/g, '&amp;')}</title>`), `${a.slug}: Seitentitel ist nicht googleTitel`);
     const ld = JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/)[1]);
     assert.equal(ld['@type'], 'NewsArticle'); assert.equal(ld.datePublished.slice(0, 10), a.datum);
     assert.match(html, a.bild.typ === 'app' ? /<figcaption>Vision-Universe-App<\/figcaption>/ : a.bild.ki ? /<figcaption>KI-Bild<\/figcaption>/ : new RegExp(`<figcaption>Bild: ${a.bild.quelle}</figcaption>`));
@@ -65,9 +68,11 @@ test('IN-4 · Artikelseite: Kanonische Adresse, NewsArticle-JSON-LD, KI-Bild-Hin
   }
 });
 
-test('IN-5 · Übersicht, Reports, Feed und Sitemap nennen jeden Artikel und jeden Report', () => {
+test('IN-5 · Übersicht und Feed nennen jeden Artikel, die Sitemap jeden Report und keinen Artikel', () => {
   const hub = read('insights/index.html'), rep = read('insights/reports/index.html'), feed = read('insights/feed.xml'), map = read('insights/sitemap.xml');
-  for (const a of artikel) for (const t of [hub, feed, map]) assert.ok(t.includes(`/insights/${a.slug}/`), a.slug);
+  for (const a of artikel) for (const t of [hub, feed]) assert.ok(t.includes(`/insights/${a.slug}/`), a.slug);
+  // Artikel stehen nur in der www-Sitemap: ihre kanonische Adresse ist www.visionuniverse.de/news/<slug>/ (Owner 12.12.2026).
+  for (const a of artikel) assert.ok(!map.includes(`/insights/${a.slug}/`), `${a.slug}: gehört nicht in die research-Sitemap`);
   for (const r of loadReports()) { assert.ok(rep.includes(`href="${r.href}"`)); assert.ok(fs.existsSync('.' + r.href + 'index.html'), r.href); }
   assert.ok(map.includes('/insights/reports/'));
 });
