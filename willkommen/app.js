@@ -409,6 +409,30 @@
     if (s.kind === 'briefing') return BRIEFING_ICON;
     return U().logo(s.ticker);
   }
+  /* Briefing-Bilder: erst zeigen, wenn das Bild geladen und dekodiert ist; bis dahin bleibt die vorige Folie stehen. Sonst zeigte iOS-Safari
+     beim Weitertippen eine leere oder halb gezeichnete Fläche (Owner 12.12.2026). Höchstens 4 s warten, dann trotzdem zeigen.
+     Der Speicher gilt für die ganze Seite: die Startseite lädt die ersten Szenen schon vor dem Antippen (warmBriefing). */
+  var shots = {};
+  function shot(src) {
+    if (!src) return Promise.resolve();
+    if (!shots[src]) shots[src] = new Promise(function (done) {
+      var im = new Image(), t = setTimeout(done, 4000);
+      im.onload = function () { clearTimeout(t); if (im.decode) im.decode().then(done, done); else done(); };
+      im.onerror = function () { clearTimeout(t); done(); };
+      im.src = src;
+    });
+    return shots[src];
+  }
+  /* Nacheinander statt alle 18 auf einmal: so bekommt die gerade gebrauchte Szene die Leitung zuerst. */
+  function shotChain(list) {
+    return list.reduce(function (p, src) { return p.then(function () { return shot(src); }); }, Promise.resolve());
+  }
+  function warmBriefing(s, n) {
+    if (!s || s.kind !== 'briefing' || !s.slides) return;
+    var c = global.navigator && global.navigator.connection;
+    if (c && c.saveData && n !== Infinity) return; /* Datensparmodus: erst beim Antippen laden */
+    shotChain(s.slides.slice(0, n).map(function (x) { return x.image; }));
+  }
   var homeStories = [];
   function renderStories(pulse, insights, briefing) {
     var host = doc.getElementById('wk-stories');
@@ -421,6 +445,12 @@
     }).join(''); /* nur maskierte Werte */
     host.hidden = false;
     host.onclick = function (e) { var b = e.target.closest && e.target.closest('[data-wk-story]'); if (b) openHomeStory(b.getAttribute('data-wk-story')); };
+    /* Briefing vorladen: die ersten drei Szenen, sobald die Startseite ruhig ist; beim ersten Berühren des Kreises die ganze Ausgabe. */
+    var brief = homeStories[0] && homeStories[0].kind === 'briefing' ? homeStories[0] : null;
+    if (brief) {
+      (global.requestIdleCallback || function (f) { return setTimeout(f, 800); })(function () { warmBriefing(brief, 3); });
+      host.addEventListener('pointerdown', function (e) { if (e.target.closest && e.target.closest('[data-wk-story="marktbriefing"]')) warmBriefing(brief, Infinity); }, { passive: true });
+    }
     // Menü „Insights → Marktbriefing“ führt auf /willkommen/#marktbriefing und öffnet die Story direkt.
     if (global.location.hash === '#marktbriefing' && homeStories[0] && homeStories[0].id === 'marktbriefing') openHomeStory('marktbriefing');
   }
@@ -434,24 +464,13 @@
     var at = homeStories.findIndex(function (s) { return s.id === id; }), slide = 0, el = null;
     if (at < 0) return;
     function slides(s) { return s.slides ? Promise.resolve(s.slides) : themeSlides(s).then(function (x) { s.slides = x; return x; }); }
-    /* Briefing-Bilder: erst zeigen, wenn das Bild geladen und dekodiert ist; bis dahin bleibt die vorige Folie stehen. Sonst zeigte iOS-Safari
-       beim Weitertippen eine leere oder halb gezeichnete Fläche (Owner 12.12.2026). Höchstens 4 s warten, dann trotzdem zeigen. */
-    var shots = {};
-    function shot(src) {
-      if (!src) return Promise.resolve();
-      if (!shots[src]) shots[src] = new Promise(function (done) {
-        var im = new Image(), t = setTimeout(done, 4000);
-        im.onload = function () { clearTimeout(t); if (im.decode) im.decode().then(done, done); else done(); };
-        im.onerror = function () { clearTimeout(t); done(); };
-        im.src = src;
-      });
-      return shots[src];
-    }
     function paint() {
       var s = homeStories[at], want = slide;
       slides(s).then(function (list) {
-        list.forEach(function (x) { if (x.image) shot(x.image); }); /* ganze Story vorladen */
-        return shot(list[slide] && list[slide].image).then(function () { return list; });
+        var now = shot(list[slide] && list[slide].image);
+        /* danach die folgenden Szenen der Reihe nach vorladen */
+        now.then(function () { shotChain(list.slice(slide + 1).map(function (x) { return x.image; }).filter(Boolean)); });
+        return now.then(function () { return list; });
       }).then(function (list) {
         if (!el || !el.isConnected || homeStories[at] !== s || slide !== want) return; /* schnelles Weitertippen: nur die jüngste Folie zeichnen */
         var sl = list[slide], last = slide === list.length - 1, body = el.querySelector('.vu-sheet-body');
