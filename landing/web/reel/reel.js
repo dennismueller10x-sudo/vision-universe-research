@@ -212,6 +212,7 @@
         if (!Array.isArray(g.worauf) || g.worauf.length < 2 || g.worauf.length > 3) e.push("burggraben.worauf: 2 bis 3 Punkte");
         else g.worauf.forEach(function (w, i) { var p = "burggraben.worauf[" + i + "]"; icon(w.icon, p + ".icon"); str(w.titel, 32, p + ".titel"); str(w.text, 120, p + ".text", 15); });
       } else if (g.worauf !== undefined) e.push("burggraben.worauf: nur bei „keiner“");
+      if (g.begruendung !== undefined) str(g.begruendung, 220, "burggraben.begruendung", 30);
       belegIdx(g.beleg, "burggraben.beleg");
     }
     if (c.zuletzt !== undefined) {

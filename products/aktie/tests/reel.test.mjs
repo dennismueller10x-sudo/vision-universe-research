@@ -286,3 +286,13 @@ test("RL-15 Geschäftsmodell, Burggraben und Zuletzt passiert: drei Fälle, Bele
   assert.match(fehler({ zuletzt: [{ datum: "2026-12-01", art: "gerücht", text: "Ein Ereignis ohne passende Art.", beleg: [0] }] }), /art:/);
   assert.match(fehler({ burggraben: { fall: "nische", satz: "Eine große Chance für Anleger in dieser Nische.", beleg: [0] } }), /Wortwahl/);
 });
+
+test("RL-16 Burggraben gegen die Zahlen: „keiner“ bei hoher Marge und „klar“ bei Verlust brauchen eine Begründung", async () => {
+  const { grabenFehler } = await import("../producer/reel-check.mjs");
+  assert.match(grabenFehler({ fall: "keiner" }, 100, 25), /Nettomarge 25 %/);
+  assert.equal(grabenFehler({ fall: "keiner" }, 100, 5), null);
+  assert.equal(grabenFehler({ fall: "keiner", begruendung: "Rohstoffpreis auf Rekordhoch, Marge im Mehrjahresschnitt niedrig." }, 100, 25), null);
+  assert.match(grabenFehler({ fall: "klar" }, 100, -3), /Verlust/);
+  assert.equal(grabenFehler({ fall: "nische" }, 100, -3), null);
+  assert.equal(grabenFehler(undefined, 100, 25), null);
+});
