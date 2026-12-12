@@ -138,9 +138,13 @@ async function main() {
       const scope = world === "vorschau" ? "[data-vsk-ticker] " : "";
       /* 1T wählen, wo die Welt eine Leiste hat. */
       if (!HEAD_ONLY[world]) {
-        await page.waitForFunction((s) => [...document.querySelectorAll(s + "button")].some((b) => b.textContent.trim() === "1T" && !b.disabled && b.offsetParent), scope, { timeout: 60000 });
-        await page.evaluate((s) => { const b = [...document.querySelectorAll(s + "button")].find((x) => x.textContent.trim() === "1T" && !x.disabled && x.offsetParent); b.click(); }, scope);
-        await page.waitForSelector(scope + ".vu-day-svg", { timeout: 30000 });
+        /* Klicken, sobald 1T bedienbar ist, und wiederholen, bis der 1T-Chart steht (die Welt kann die Leiste nach dem Laden neu bauen). */
+        await page.waitForFunction((s) => {
+          if (document.querySelector(s + ".vu-day-svg")) return true;
+          const b = [...document.querySelectorAll(s + "button")].find((x) => x.textContent.trim() === "1T" && !x.disabled && x.offsetParent);
+          if (b && b.getAttribute("aria-pressed") !== "true") b.click();
+          return false;
+        }, scope, { timeout: 90000, polling: 500 });
       }
       await page.waitForTimeout(4000);
       if (TICKS && time !== "wochenende" && !HEAD_ONLY[world]) {

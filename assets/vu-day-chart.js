@@ -278,10 +278,11 @@
       var st = F.st;
       if (!st) return null;
       var snap = F.snaps[st.day] || null;
-      var regular = dv().snapshotPoints(snap), bars = dv().barsPoints(F.bars[st.day]);
-      var ticks = F.ticks.filter(function (p) { return p[0] >= st.axis.from && p[0] <= st.axis.to; });
-      var t = now();
-      var points = dv().mergeLine(st, regular, bars, st.live ? ticks : []).filter(function (p) { return p[0] <= t + 60000; });
+      /* Nichts aus der Zukunft (ein Verlauf kann bis zum Abruf weiterlaufen): erst zuschneiden, dann hängen Live-Punkte hinten an. */
+      var t = now(), bisJetzt = function (p) { return p[0] <= t + 60000; };
+      var regular = dv().snapshotPoints(snap).filter(bisJetzt), bars = dv().barsPoints(F.bars[st.day]).filter(bisJetzt);
+      var ticks = F.ticks.filter(function (p) { return p[0] >= st.axis.from && p[0] <= st.axis.to; }).filter(bisJetzt);
+      var points = dv().mergeLine(st, regular, bars, st.live ? ticks : []);
       var base = snap && isNum(snap.previousClose) ? snap.previousClose : null;
       if (!isNum(base) && F.official && F.official.date < st.day) base = F.official.value;
       return { st: st, points: points, base: base, live: st.live && points.length > 0 };
