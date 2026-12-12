@@ -542,7 +542,7 @@ den redaktionellen **Aktienreports** unter `/insights/reports/` (Abschnitt 8). K
 | Seite, Oberfläche, Stile | `reports/index.html`, `reports/app.js`, `reports/app.css` (feste Fläche zwischen Kopf und unterem Rand, Rahmen von `assets/site-navigation.js`; Vollbild-Leser `#/p/…`) |
 | Rechenkern und PDF-Seiten | `reports/core.js`, `reports/pdf.css` (alle Regeln nur in `#pdf`) |
 | Datenstand | `products/reports/producer/build-data.mjs` → `/reports/data/data.js` und `status.json`; entsteht im Release-Bau (`scripts/vu2/build-release.mjs`) aus dem Screener-Universum desselben Baus, `discover/data/rows/US_REAL` und `quant/data/market/discover-series`; nie committet (`.gitignore`) |
-| Tests | `products/reports/tests/reports.test.mjs` (RP-1 bis RP-4) |
+| Tests | `products/reports/tests/reports.test.mjs` (RP-1 bis RP-6) |
 
 Regeln:
 - **Ein Report ist ein Rezept**, keine Datei: Ort (alle US-Aktien, S&P 500, Nasdaq-100, Dow Jones, Watchlist, Discover-Reihe,
@@ -560,8 +560,38 @@ Regeln:
 - Fehlt der Datenstand (Erzeuger im Release-Bau gescheitert), zeigt die Seite eine Meldung; der Bau der übrigen Seite läuft weiter.
 - **PDF nur in der App (Owner 07.12.2026):** `#/p/…` öffnet einen Vollbild-Leser wie ein Kiosk-Leser für Zeitschriften: Seiten nebeneinander zum Wischen, doppelt tippen oder zwei Finger zum Vergrößern, Pfeiltasten am Desktop, ganzer Bildschirm wo der Browser es erlaubt. Kein Speichern als Datei, kein Drucken (`@media print` zeigt nur einen Hinweis), kein „Link teilen“; Verweise in den Seiten sind im Leser still. Firmenlogos bleiben im PDF, ohne Quellenangabe (Owner-Entscheidung 07.12.2026, Risiko bewusst getragen). Bildschirmfotos kann eine Web-App nicht verhindern.
 
-Offen: „Meine Reports“ ins Konto (wie die Watchlist), Knopf „Als Report“ an Discover-Reihen, Kennzahlen aus
-`screener/engine/fields.js` statt der eigenen Liste in `core.js`, Report-Abo per E-Mail (Pro), gespeicherte Ausgabe eines Reports (eingefrorener Stand statt neu gerechnet).
+**Ausbau (Owner 12.12.2026, „Punkt 1 bis 10 komplett“):**
+- **Fertige Reports auf der Startseite:** Diese Woche (Zahlen in 7 Tagen, S&P 500 in 14 Tagen, gerade gemeldet, Watchlist-Woche),
+  Beliebt, alle 24 Discover-Reihen (Anzeigenamen und Blickwinkel in `LISTN`, `reports/app.js`), Themen (zwölf auf der Startseite,
+  alle 54 unter `#/alle-themen`, Reihenfolge und Namen aus `discover/themes.js` über `data.js#themes`), Rückblick (Woche, Monat,
+  Jahr: stärkste und schwächste), Dividende (fünf), Sektoren (Markt nach Sektoren und elf Sektor-Reports, Grundmenge `sec:<id>`),
+  Quant (sieben Einzelfaktoren). Ein fertiger Report darf feste Spalten, Sortierung und feste Bedingungen tragen (`c`, `s`, `x`).
+- **Report des Tages** wechselt täglich durch alle fertigen Reports mit Frage (`POOL`). Übersprungen wird, was an dem Tag unter fünf
+  Treffer hat.
+- **Neue Bedingungen:** Dividendenrendite, Dividende steigt seit Jahren, Dividende wächst, Zahlen bald (geschätzt), gerade Zahlen
+  gemeldet, Quant Bewertung, Momentum, ruhiger Kurs, starke Woche, RSI niedrig/hoch, KBV, EV/EBITDA, FCF-Marge. Neue Blickwinkel:
+  Woche, Cashflow, Dividende, Termine, Gemeldet.
+- **Was auffällt:** drei bis fünf Sätze aus den Zahlen (`VUR.facts`, `core.js`) im Report und auf der PDF-Seite „Auf einen Blick“.
+  Inhalt: Sektor-Schwerpunkt, Kurs gegen den Gesamtmarkt, Abstand zum Hoch, stärkste und schwächste Woche, Termine, Dividende.
+  Im Gerät zusätzlich „neu seit dem letzten Datenstand“ (`vu-rs-seen`). Die Sätze sind Bausteine, ohne KI, und beschreiben nur.
+  Auf derselben PDF-Seite stehen bei Termin-Reports die Termine nach Tag. Breite Reports ab 20 Treffern bekommen dort eine Tabelle
+  nach Sektor.
+- **Termine sind eine eigene Schätzung.** Gemeldet ist der Tag, an dem der jüngste Quartals- oder Jahresbericht bei der SEC
+  eingereicht wurde. „Nächste Zahlen“ ist das Ende des nächsten Quartals plus der Abstand zwischen Quartalsende und Einreichung beim
+  jüngsten Bericht. Ein Jahresbericht bekommt 20 Tage mehr. Die Daten kommen aus `quant/data/sec/consumer`
+  (`build-data.mjs#reportCalendar`). Das ist kein vom Unternehmen genannter Termin. Künftige Termine haben keine freie offizielle
+  Quelle (`quant/data/market/capabilities/free-source-map.json`, Fähigkeit L). Beschriftet ist das überall als „geschätzt“ mit „~“.
+  Fehlt ein jüngerer Bericht in den SEC-Daten, bleibt die Schätzung leer und gilt als überfällig.
+- **Dividendenrendite** = gezahlte Dividenden des letzten Geschäftsjahres / Börsenwert heute. Nur gezählt, wenn das Geschäftsjahr
+  höchstens 18 Monate zurückliegt. Dividendenwachstum, Jahre in Folge und Ausschüttung / FCF kommen aus dem Screener-Universum.
+- **Ausgaben (wie ein Heft):** Im Leser legt „Ablegen“ den Report mit dem Datenstand des Tages im Gerät ab (`vu-rs-ed`, höchstens
+  zwölf, die ältesten fallen bei vollem Speicher heraus). Unter „Meine Ausgaben“ öffnet er sich unverändert im Leser (`#/e/<n>`).
+  Es wird nicht neu gerechnet. Es gibt keine Datei, keinen Druck und kein Teilen.
+- **Kosten:** Gerechnet wird im Browser auf der Datendatei des Abends. Es gibt keinen Server-Aufruf und keinen KI-Aufruf je Nutzer.
+
+Offen: „Meine Reports“ und Ausgaben ins Konto (wie die Watchlist), Knopf „Als Report“ an Discover-Reihen, Kennzahlen aus
+`screener/engine/fields.js` statt der eigenen Liste in `core.js`, Report-Abo per E-Mail (Pro), Termine aus einer bestätigten Quelle
+statt der Schätzung (sobald eine freie oder lizenzierte Quelle steht).
 
 ## 12. Unternehmens-Reel der Aktienseite
 

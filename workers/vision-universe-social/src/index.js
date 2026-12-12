@@ -56,14 +56,14 @@ import {
   mediaInsights, MEDIA_INSIGHT_CALLS,
   fetchPermissions, probeAccount, accountInsights, recentMedia, revokePermissions,
   REQUIRED_SCOPES, DEFAULT_API_VERSION,
-  hashtagId, hashtagMedia, profileDetails, listMedia, createReelContainer
+  hashtagId, hashtagMedia, profileDetails, listMedia, createReelContainer, createStoryContainer
 } from "./graph.js";
 import { deriveCapabilities, assessConnection } from "./capabilities.js";
 import { readConnection, writeConnection, deleteConnection, readPublic, updateHealth, readSmokeLog, appendSmokeLog,
          readClaim, claimPublish, settleClaim, readDecision, settleDecision,
          readPendingReels, addPendingReel, removePendingReel,
          readQueue, writeQueue, putReelItem,
-         listDecisions, markDecisionConsumed
+         listDecisions, markDecisionConsumed, putStoryAsset, readStoryAsset
 } from "./store.js";
 import { redact, redactText, fingerprint, contentHash } from "./redact.js";
 import { successPage, errorPage, disconnectedPage, indexPage, htmlResponse } from "./pages.js";
@@ -1242,10 +1242,253 @@ async function verarbeiteWartendeReels(env) {
   return { geprueft: ergebnisse.length, ergebnisse };
 }
 
+/* =====================================================================
+   STORIES — VORBEREITEN, AUSLIEFERN, VEROEFFENTLICHEN
+
+   Ablauf wie beim Reel (jeder Schritt bricht VOR der Veroeffentlichung ab):
+     prepare   POST /social/story/prepare     Admin: JPEG-Bytes annehmen, messen,
+                                              im Worker ablegen, Karte in die Schlange
+     freigabe  Owner im Approval Center       sieht alle Story-Bilder, gibt frei
+     publish   Freigabe -> publishCore        Anspruch, jedes Bild erneut gegen den
+                                              Abdruck, je Bild Container + Freigabe
+
+   Die Bilder liegen im Worker (KV) und werden unter
+   /social/story/asset/<token>/<n>.jpg oeffentlich ausgeliefert: Meta holt sie
+   dort ab, ohne auf eine Pages-Auslieferung zu warten. Das Token ist zufaellig;
+   vor der Vorbereitung kennt niemand die Adresse.
+
+   Mehrere Bilder sind bei Instagram mehrere Story-Beitraege. Scheitert Bild 2,
+   ist Bild 1 schon oeffentlich - der Anspruch haelt fest, welche Bilder
+   entstanden sind, und ein zweiter Versuch sendet nichts doppelt (der
+   Anspruch sperrt ihn).
+   ===================================================================== */
+const STORY_ASSET_RE = /^\/social\/story\/asset\/([a-f0-9]{32})\/([1-9]|10)\.jpg$/;
+const STORY_MAX_BYTES = 8 * 1024 * 1024;
+const STORY_MAX_FRAMES = 10;
+
+function storyIdAus(contentId) {
+  return "cand_story_" + String(contentId).toLowerCase().replace(/[^a-z0-9_-]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 60);
+}
+
+function basisAdresse(env) {
+  return String(env.PUBLIC_BASE_URL || "").replace(/\/+$/, "");
+}
+
+/* Ein fetch, der die EIGENEN Story-Adressen aus dem Speicher beantwortet. Ein Worker
+   kann sich ueber seine eigene Domain nicht zuverlaessig selbst abrufen; die Bytes,
+   die Meta gleich holt, sind dieselben, die hier gelesen werden. */
+function storyFetch(env, fallback) {
+  const basis = basisAdresse(env);
+  return async (adresse, init) => {
+    let treffer = null;
+    try {
+      const u = new URL(String(adresse));
+      if (basis && u.origin === new URL(basis).origin) treffer = u.pathname.match(STORY_ASSET_RE);
+    } catch (err) { treffer = null; }
+    if (!treffer) return (fallback || fetch)(adresse, init);
+    const bytes = await readStoryAsset(env, treffer[1], Number(treffer[2]));
+    if (!bytes) return new Response("", { status: 404 });
+    return new Response(bytes, { status: 200, headers: { "content-type": "image/jpeg" } });
+  };
+}
+
+/* Oeffentlich und nur lesend: genau die abgelegten Bytes, sonst 404. */
+async function handleStoryAsset(path, env) {
+  const m = path.match(STORY_ASSET_RE);
+  if (!m) return new Response("Not found", { status: 404 });
+  const bytes = await readStoryAsset(env, m[1], Number(m[2]));
+  if (!bytes) return new Response("Not found", { status: 404 });
+  return new Response(bytes, { status: 200, headers: {
+    "content-type": "image/jpeg", "content-length": String(bytes.byteLength),
+    "cache-control": "public, max-age=300", "x-content-type-options": "nosniff" } });
+}
+
+function ausBase64(text) {
+  const bin = atob(String(text || "").replace(/\s+/g, ""));
+  const out = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i += 1) out[i] = bin.charCodeAt(i);
+  return out;
+}
+
+async function handleStoryPrepare(request, url, env) {
+  const gate = requireAdmin(request, url, env);
+  if (!gate.ok) return gate.response;
+
+  let body = {};
+  try { body = await request.json(); } catch (err) { body = {}; }
+  const contentId = String((body && body.contentId) || "").trim();
+  const frames = Array.isArray(body && body.frames) ? body.frames : [];
+
+  if (!contentId || !/^[A-Za-z0-9_.:-]{3,80}$/.test(contentId)) {
+    return json({ error: "contentIdInvalid", prepared: false,
+      message: "contentId: 3-80 Zeichen aus A-Z a-z 0-9 _ . : -" }, 400);
+  }
+  if (!frames.length || frames.length > STORY_MAX_FRAMES) {
+    return json({ error: "framesInvalid", prepared: false,
+      message: "Eine Story braucht 1 bis " + STORY_MAX_FRAMES + " Bilder." }, 400);
+  }
+  if (!env.VU_SOCIAL_KV) return json({ error: "noStorage", prepared: false }, 503);
+  if (!basisAdresse(env)) return json({ error: "publicBaseUrlMissing", prepared: false }, 500);
+
+  const claim = await readClaim(env, contentId);
+  if (claim) {
+    return json({ error: claim.state === "PUBLISHED" ? "alreadyPublished" : "claimExists", prepared: false,
+      message: "Zu diesem Inhaltsobjekt gab es schon einen Sendeversuch. Eine neue Story braucht eine neue contentId." }, 409);
+  }
+
+  const gemessen = [];
+  for (let i = 0; i < frames.length; i += 1) {
+    let bytes;
+    try { bytes = ausBase64(frames[i] && frames[i].jpegBase64); } catch (err) { bytes = new Uint8Array(0); }
+    if (!(bytes.length > 3 && bytes[0] === 0xFF && bytes[1] === 0xD8 && bytes[2] === 0xFF)) {
+      return json({ error: "frameNotJpeg", frame: i + 1, prepared: false,
+        message: "Bild " + (i + 1) + " ist kein JPEG. Instagram nimmt fuer Stories JPEG." }, 400);
+    }
+    if (bytes.length > STORY_MAX_BYTES) {
+      return json({ error: "frameTooLarge", frame: i + 1, prepared: false,
+        message: "Bild " + (i + 1) + " ist groesser als 8 MB." }, 400);
+    }
+    const masse = jpegMasse(bytes);
+    if (!masse) {
+      return json({ error: "frameDimensionsUnknown", frame: i + 1, prepared: false,
+        message: "Die Masse von Bild " + (i + 1) + " lassen sich nicht lesen." }, 400);
+    }
+    const titel = frames[i] && typeof frames[i].label === "string" ? frames[i].label.slice(0, 120) : null;
+    gemessen.push({ bytes, masse, sha256: await bytesAbdruck(bytes), titel });
+  }
+
+  const zufall = new Uint8Array(16);
+  crypto.getRandomValues(zufall);
+  const token = Array.from(zufall).map((b) => b.toString(16).padStart(2, "0")).join("");
+  const urls = [];
+  for (let i = 0; i < gemessen.length; i += 1) {
+    await putStoryAsset(env, token, i + 1, gemessen[i].bytes);
+    urls.push(basisAdresse(env) + "/social/story/asset/" + token + "/" + (i + 1) + ".jpg");
+  }
+
+  const abdruck = await contentHash({ contentId, imageUrl: urls[0], imageUrls: urls, caption: "", mediaType: "STORIES" });
+  const jetzt = new Date().toISOString();
+  const slides = urls.map((u, i) => ({ url: u, zustand: "ASSET_PUBLICLY_REACHABLE",
+    sha256: gemessen[i].sha256, dimensions: gemessen[i].masse, sizeBytes: gemessen[i].bytes.length }));
+  const hochkant = gemessen.every((g) => g.masse.height > g.masse.width);
+  const item = {
+    candidateId: storyIdAus(contentId),
+    version: 1, state: "AWAITING_OWNER", createdAt: jetzt,
+    payload: { kind: "STORY", contentId, imageUrl: urls[0], imageUrls: urls, videoUrl: null, caption: "" },
+    contentHash: abdruck,
+    carousel: null,
+    storyFrames: gemessen.map((g, i) => ({ url: urls[i], titel: g.titel })),
+    text: { captionBase: null, hashtags: [], hashtagSatz: "Eine Story hat keinen Text und keine Hashtags." },
+    asset: {
+      zustand: "ASSET_PUBLICLY_REACHABLE", grund: null, erreichbar: true, url: urls[0],
+      sha256: slides[0].sha256, dimensions: slides[0].dimensions, slides,
+      satz: urls.length + (urls.length === 1 ? " Story-Bild" : " Story-Bilder") + " (JPEG, " +
+        slides[0].dimensions.width + "x" + slides[0].dimensions.height + ") liegen im Worker. " +
+        "Gesendet werden genau diese Bytes.",
+      gemessenAm: jetzt
+    },
+    anzeige: { thema: typeof body.title === "string" ? body.title.slice(0, 160) : null, hook: null,
+      familie: null, familieBasis: null, kernfrage: null, format: "STORY",
+      bildform: null, storyRichtung: null, hookStrategie: null, visualStrategie: null, modus: null,
+      modusGrund: null, geplanteStundeUtc: null, zeitGrund: null, strategieVersion: null },
+    guete: null,
+    warum: { thema: null, einstieg: null, visual: null }
+  };
+  await putReelItem(env, item);
+
+  return json({
+    prepared: true, published: false, candidateId: item.candidateId, contentId,
+    frames: urls.length, imageUrls: urls, contentHash: abdruck,
+    warnings: hochkant ? [] : ["FRAME_NOT_PORTRAIT"],
+    approvalUrl: basisAdresse(env) + "/approval/" + item.candidateId,
+    message: "Die Story liegt im Approval Center zur Freigabe. Es wurde NICHTS veroeffentlicht."
+  }, 201);
+}
+
+async function storyVeroeffentlichen(env, ctx, record, auftrag) {
+  const { contentId, urls, body, erwartetesBild, genehmigung, beginn } = auftrag;
+  const holen = storyFetch(env, ctx.fetchImpl);
+  const erwartet = Array.isArray(body && body.assetSlides) ? body.assetSlides
+    : (body && body.approval && Array.isArray(body.approval.assetSlides) ? body.approval.assetSlides : []);
+
+  /* Erst ALLE Bilder pruefen, dann das erste senden: ein kaputtes Bild 3 soll
+     nicht erst auffallen, wenn Bild 1 und 2 schon oeffentlich sind. */
+  for (let i = 0; i < urls.length; i += 1) {
+    const e = erwartet.find((x) => x && x.url === urls[i]) || (i === 0 ? erwartetesBild : {});
+    const b = await pruefeBild(urls[i], holen,
+      { sha256: e.sha256 ? String(e.sha256).toLowerCase() : null, dimensions: e.dimensions || null });
+    if (!b.ok) {
+      await settleClaim(env, contentId, { state: "FAILED", stage: "imageCheck",
+        error: { reason: b.reason, message: b.message, slide: i + 1 }, now: beginn });
+      return json({ error: b.reason, message: "Story-Bild " + (i + 1) + ": " + b.message,
+        stage: "imageCheck", slide: i + 1, published: false, contentId,
+        expectedSha256: b.expectedSha256 || null, actualSha256: b.actualSha256 || null }, 400);
+    }
+  }
+
+  const fertig = [];
+  for (let i = 0; i < urls.length; i += 1) {
+    const container = await createStoryContainer(ctx, { instagramAccountId: record.instagramAccountId,
+      accessToken: record.pageAccessToken, imageUrl: urls[i] });
+    if (!container.ok) {
+      const fehler = metaFehlerdaten(container, env);
+      await settleClaim(env, contentId, { state: "FAILED", stage: "createContainer", storyFrames: fertig,
+        error: Object.assign({ slide: i + 1 }, fehler), now: beginn });
+      return json({ error: container.reason, stage: "createContainer", slide: i + 1, meta: fehler,
+        published: false, partial: fertig.length, storyFrames: fertig, contentId }, 502);
+    }
+    let zustand = null;
+    for (let t = 0; t < CONTAINER_TRIES; t += 1) {
+      const s = await mediaContainerStatus(ctx, { containerId: container.data.containerId,
+        accessToken: record.pageAccessToken });
+      zustand = s.ok ? s.data : null;
+      if (!zustand || zustand.statusCode === "FINISHED" || zustand.statusCode === null) break;
+      if (zustand.statusCode === "ERROR" || zustand.statusCode === "EXPIRED") break;
+    }
+    if (zustand && (zustand.statusCode === "ERROR" || zustand.statusCode === "EXPIRED")) {
+      await settleClaim(env, contentId, { state: "FAILED", stage: "containerStatus", storyFrames: fertig,
+        error: { reason: "containerNotReady", status: zustand.statusCode, slide: i + 1 }, now: beginn });
+      return json({ error: "containerNotReady", stage: "containerStatus", slide: i + 1,
+        status: zustand.statusCode, published: false, partial: fertig.length, storyFrames: fertig, contentId,
+        message: "Der Container fuer Story-Bild " + (i + 1) + " ist nicht freigabefaehig." }, 502);
+    }
+    const freigabe = await publishMediaContainer(ctx, { instagramAccountId: record.instagramAccountId,
+      accessToken: record.pageAccessToken, containerId: container.data.containerId });
+    if (!freigabe.ok) {
+      const fehler = metaFehlerdaten(freigabe, env);
+      await settleClaim(env, contentId, { state: "IN_FLIGHT", stage: "publish", storyFrames: fertig,
+        error: Object.assign({ slide: i + 1 }, fehler), uncertain: true, now: beginn });
+      return json({ error: freigabe.reason, stage: "publish", slide: i + 1, meta: fehler,
+        published: false, uncertain: true, partial: fertig.length, storyFrames: fertig, contentId,
+        message: "Die Freigabe von Story-Bild " + (i + 1) + " schlug fehl. Ob es entstanden ist, ist NICHT " +
+          "sicher - vor einem zweiten Versuch im Konto nachsehen." }, 502);
+    }
+    fertig.push({ slide: i + 1, mediaId: freigabe.data.mediaId, containerId: container.data.containerId });
+    await settleClaim(env, contentId, { state: "IN_FLIGHT", stage: "story", storyFrames: fertig, now: beginn });
+  }
+
+  const geprueft = await verifyMedia(ctx, { mediaId: fertig[0].mediaId, accessToken: record.pageAccessToken });
+  const claim = await settleClaim(env, contentId, { state: "PUBLISHED", stage: "verify", storyFrames: fertig,
+    mediaId: fertig[0].mediaId, permalink: geprueft.ok ? geprueft.data.permalink : null,
+    verified: geprueft.ok, now: beginn });
+
+  return json({
+    published: true, idempotent: false, contentId, mediaType: "STORY",
+    via: genehmigung ? "APPROVAL" : "AUTOPUBLISH", approval: genehmigung,
+    mediaId: fertig[0].mediaId, mediaIds: fertig.map((f) => f.mediaId),
+    permalink: claim.permalink, slides: fertig.length,
+    timestamp: geprueft.ok ? geprueft.data.timestamp : null,
+    account: record.instagramUsername, verified: geprueft.ok
+  }, geprueft.ok ? 200 : 207);
+}
+
 async function publishCore(body, env) {
   /* REELS laufen ueber einen eigenen Pfad (publishReelCore): Video-Verarbeitung dauert Minuten und
      braucht einen fortsetzbaren Anspruch. Bild und Carousel bleiben unveraendert. */
   if (body && (body.videoUrl || body.mediaType === "REELS")) return await publishReelCore(body, env);
+  /* STORIES: dieselben Tore wie Bild und Carousel (Freigabe, Abdruck, Anspruch, Bildpruefung),
+     aber je Bild ein eigener Story-Container und eine eigene Freigabe bei Meta. */
+  const istStory = Boolean(body && body.mediaType === "STORIES");
   const contentId = String((body && body.contentId) || "").trim();
   const imageUrl = String((body && body.imageUrl) || "").trim();
   const caption = String(body && body.caption === undefined ? "" : body.caption);
@@ -1261,6 +1504,10 @@ async function publishCore(body, env) {
   if (imageUrls && imageUrls.length > 10) {
     return json({ error: "carouselTooLong", published: false,
       message: "Ein Instagram-Carousel hat hoechstens 10 Slides." }, 400);
+  }
+  if (istStory && caption) {
+    return json({ error: "storyWithCaption", published: false,
+      message: "Eine Story hat keinen Text. Gesendet wuerde etwas anderes als freigegeben." }, 400);
   }
 
   /* -------------------------------------------------------------------
@@ -1317,7 +1564,8 @@ async function publishCore(body, env) {
     /* Nachgerechnet aus dem, was TATSAECHLICH gesendet werden soll —
        nicht aus dem, was die Freigabe behauptet. Eine Freigabe, die
        ihren eigenen Gegenstand mitbringt, prueft nichts. */
-    const tatsaechlich = await contentHash({ contentId, imageUrl, imageUrls, caption });
+    const tatsaechlich = await contentHash({ contentId, imageUrl, imageUrls, caption,
+      mediaType: istStory ? "STORIES" : undefined });
 
     if (tatsaechlich !== gewuenscht) {
       return json({
@@ -1424,6 +1672,11 @@ async function publishCore(body, env) {
 
   /* ------------------------------------------------ DIE VEROEFFENTLICHUNG */
   const ctx = graphContext(env);
+
+  if (istStory) {
+    return await storyVeroeffentlichen(env, ctx, record, {
+      contentId, urls: imageUrls || [imageUrl], body, erwartetesBild, genehmigung, beginn });
+  }
 
   const bild = await pruefeBild(imageUrl, ctx.fetchImpl, erwartetesBild);
   if (!bild.ok) {
@@ -2872,6 +3125,11 @@ export default {
 
       /* Der Callback traegt keinen Admin-Schluessel — Meta wuerde ihn
          nicht mitschicken. Er ist durch state und Cookie geschuetzt. */
+      /* Story-Bilder: oeffentlich und nur lesend, weil Meta sie ohne Schluessel abholt. */
+      if (path.startsWith("/social/story/asset/")) {
+        if (request.method !== "GET" && request.method !== "HEAD") return json({ error: "methodNotAllowed" }, 405);
+        return await handleStoryAsset(path, env);
+      }
       if (path === "/social/meta/callback") {
         if (request.method !== "GET") return json({ error: "methodNotAllowed" }, 405);
         return await handleCallback(request, url, env);
@@ -2948,6 +3206,10 @@ export default {
       if (path === "/social/reel/prepare") {
         if (request.method !== "POST") return json({ error: "methodNotAllowed", prepared: false }, 405);
         return await handleReelPrepare(request, url, env);
+      }
+      if (path === "/social/story/prepare") {
+        if (request.method !== "POST") return json({ error: "methodNotAllowed", prepared: false }, 405);
+        return await handleStoryPrepare(request, url, env);
       }
       if (path === "/social/reel/status") {
         if (request.method !== "GET") return json({ error: "methodNotAllowed" }, 405);
