@@ -114,10 +114,15 @@ const web = await context(false);
 const wp = await web.newPage();
 await wp.goto(SITE + '/discover/');
 await wp.waitForSelector('#vu-dock button.menu', {state: 'attached', timeout: 30000});
-await openMenu(wp.mainFrame());
 const [label, href] = LEGAL.appLinks.find(([, h]) => new URL(h).origin !== SITE);
 const pages = web.pages().length;
-await wp.locator('vu-navigation .legal-links a', {hasText: label}).first().tap();
+/* Die Startseite baut die Navigation nach dem Laden teils noch einmal auf (WebKit: Menü offen, Link "nicht stabil", dann abgehängt
+   und das Menü zu). Geprüft wird das Verhalten des Links, nicht dieser Zeitpunkt: Menü öffnen und tippen, höchstens dreimal. */
+for (let versuch = 1; ; versuch++) {
+  await openMenu(wp.mainFrame());
+  const ok = await wp.locator('vu-navigation .legal-links a', {hasText: label}).first().tap({timeout: 8000}).then(() => true, (e) => { if (versuch >= 3) throw e; return false; });
+  if (ok) break;
+}
 await wp.waitForURL(href, {timeout: 8000}).catch(() => {});
 check(`Web: „${label}“ öffnet wie bisher im selben Fenster`, wp.url() === href && web.pages().length === pages, wp.url());
 await web.close();
