@@ -118,12 +118,14 @@ const [label, href] = LEGAL.appLinks.find(([, h]) => new URL(h).origin !== SITE)
 const pages = web.pages().length;
 /* Die Startseite baut die Navigation nach dem Laden teils noch einmal auf (WebKit: Menü offen, Link "nicht stabil", dann abgehängt
    und das Menü zu). Geprüft wird das Verhalten des Links, nicht dieser Zeitpunkt: Menü öffnen und tippen, höchstens dreimal. */
-for (let versuch = 1; ; versuch++) {
-  await openMenu(wp.mainFrame());
-  const ok = await wp.locator('vu-navigation .legal-links a', {hasText: label}).first().tap({timeout: 8000}).then(() => true, (e) => { if (versuch >= 3) throw e; return false; });
-  if (ok) break;
+/* Ein Tipp, der wegen des Neuaufbaus ins Leere geht, laesst die Seite stehen (Menue zu, Adresse unveraendert): dann noch einmal.
+   Geprueft wird danach unveraendert streng - dieselbe Adresse, dasselbe Fenster. */
+for (let versuch = 1; versuch <= 3; versuch++) {
+  if (wp.url() === href) break;
+  await openMenu(wp.mainFrame()).catch((e) => { if (versuch >= 3) throw e; });
+  const tapped = await wp.locator('vu-navigation .legal-links a', {hasText: label}).first().tap({timeout: 8000}).then(() => true, (e) => { if (versuch >= 3) throw e; return false; });
+  if (tapped) await wp.waitForURL(href, {timeout: 8000}).catch(() => {});
 }
-await wp.waitForURL(href, {timeout: 8000}).catch(() => {});
 check(`Web: „${label}“ öffnet wie bisher im selben Fenster`, wp.url() === href && web.pages().length === pages, wp.url());
 await web.close();
 await browser.close();
