@@ -163,7 +163,8 @@ NORMALIZATION_SCHEMA_VERSION = "1.0.0"
 #          Die Factbook kennt dafuer die Registry-Branche (normalize.py).
 # 1.19.0 — derived.py: ebenso nicht fuer SIC 6199 (Kreditgeber), 6211 (Broker-Haendler) und
 #          6726 (Investmentgesellschaften, BDCs); die Factbook kennt dafuer den SIC-Code (Formel 1.5.2).
-NORMALIZATION_LOGIC_VERSION = "1.19.0"
+# 1.20.0 — derived.py: Banken-Nettokredite aus brutto minus Risikovorsorge, wenn netto fehlt (Formel 1.6.0).
+NORMALIZATION_LOGIC_VERSION = "1.20.0"
 
 # Bumped by quant/config/sec-metric-registry.json itself; this is the minimum the
 # code understands.
@@ -178,7 +179,8 @@ METRIC_REGISTRY_MIN_VERSION = 1
 # 1.5.0 — EBITDA: ohne operatives Ergebnis pretax_income + interest_expense + D&A (05.12.2026).
 # 1.5.1 — ... ausser fuer Banken und Versicherer (BANK, INSURER).
 # 1.5.2 — ... und ausser fuer SIC 6199, 6211, 6726 (Zinsaufwand operativ, INTEREST_OPERATING_SIC).
-FORMULA_VERSION = "1.5.2"
+# 1.6.0 — Banken: loans_and_leases_net = brutto - Risikovorsorge, wenn netto nicht gemeldet (11.12.2026).
+FORMULA_VERSION = "1.6.0"
 
 # The SEC access adapter (endpoints, fair-access behaviour).
 PROVIDER_ADAPTER_VERSION = "sec-edgar-1.0.0"
@@ -202,7 +204,7 @@ NORMALIZATION_SOURCES = (
 # sha256 over NORMALIZATION_SOURCES, recorded when the version above was last
 # bumped. Update BOTH together.
 NORMALIZATION_SOURCE_DIGEST = (
-    "ae013bb327a7f439b8bf8739aa394b2c3a57463d56de4aa039952753c7e0c8a2"
+    "b8d909dc6aa5b07ec9b0ea3e7a75e4f10c622faed1d4f23774a8d760d68d0e0a"
 )
 
 

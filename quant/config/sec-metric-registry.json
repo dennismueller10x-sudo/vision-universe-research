@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "mapping_version": "1.11.0",
+  "mapping_version": "1.12.0",
   "description": "Canonical Metric Registry. Maps Vision Universe metrics onto accepted SEC XBRL concepts. Central, config-driven, extensible. No company-specific rules are permitted here or anywhere downstream: a mapping is either generic or it does not exist. Stand 1.1.0: 13 Kennzahlen ergaenzt, damit die Fundamentalhistorie die Positionen aus dem Auftrag (§5) tragen kann - Abschreibungen (und damit EBITDA), kurzfristige Aktiva und Passiva, Vorraete, Forderungen, Gewinnruecklagen, Goodwill, immaterielle Vermoegenswerte, Investitions- und Finanzierungscashflow, Aktienrueckkaeufe, Schuldenaufnahme und -tilgung. Neue Kennzahlen sind optional: ein Emittent, der eine Position nicht ausweist, ist kein Fehlerfall. Version 1.2.0 ergaenzt die IFRS-Taxonomie (ifrs-full) fuer 20-F- und 40-F-Einreicher sowie die Bilanzidentitaet LiabilitiesAndStockholdersEquity. Jedes ergaenzte Konzept wurde im Bestand GEMESSEN (quant/data/fundamentals/unmapped-concepts.json, Lauf 34743708708), keines aus dem Gedaechtnis uebernommen. Version 1.8.0 (16.11.2026, Befund c): us-gaap:DebtSecuritiesCurrent als vierter Rueckfall fuer short_term_investments - gemessen in den SEC-Frames CY2025Q4I/CY2026Q2I melden 16 bzw. 12 Emittenten das Konzept, 10 davon ohne eines der drei bisherigen (u. a. NVIDIA ab dem 10-Q vom 26.07.2026 statt MarketableSecuritiesCurrent, Archer-Daniels-Midland, IDT, Xencor). Version 1.9.0 (03.12.2026): long_term_debt und short_term_debt kennen zusaetzlich Wandelanleihen, Notes, Darlehen, besicherte/unbesicherte Schulden, Kreditlinien und Commercial Paper (jeweils nur die lang- bzw. kurzfristige Seite, nie Leasing, nie Gesamtbetraege ueber beide Seiten); gemessen an 2.149 Produkttiteln ohne total_debt: 51 -> 235 mit Gesamtschulden am Jahresstichtag (u. a. Cloudflare). Zusammen mit der Regel eine Seite ohne Konzept = 0 (derived.py, Formel 1.4.0, Owner 05.12.2026, quant/methodology/fundamentals-debt-v1.json) bis zu 1.122.",
   "sector_rules": [
     {
@@ -318,6 +318,35 @@
       ],
       "note": "Measured in run 34766155710 (unmapped-concepts-banks.json, 270 of 329 issuers in SIC scope). 1.11.0: CECL net loans (since 2020) and LoansReceivableNet as fallbacks; latest-year coverage 9 -> 207 of 298 banks."
     },
+    "loans_and_leases_gross": {
+      "label": "Loans and leases receivable, gross",
+      "kind": "instant",
+      "statement": "balance_sheet",
+      "units": [
+        "USD"
+      ],
+      "industries": [
+        "BANK"
+      ],
+      "concepts": [
+        {
+          "taxonomy": "us-gaap",
+          "concept": "LoansAndLeasesReceivableNetOfDeferredIncome",
+          "priority": 10
+        },
+        {
+          "taxonomy": "us-gaap",
+          "concept": "FinancingReceivableExcludingAccruedInterestBeforeAllowanceForCreditLoss",
+          "priority": 20
+        },
+        {
+          "taxonomy": "us-gaap",
+          "concept": "LoansAndLeasesReceivableGrossCarryingAmount",
+          "priority": 30
+        }
+      ],
+      "note": "1.12.0: Nur Eingang fuer loans_and_leases_net = brutto - Risikovorsorge (derived.py, Formel 1.6.0), wenn netto nicht gemeldet ist. Gemessen 11.12.2026 (SEC companyfacts, 61 Banken mit Luecken): mit der bisherigen Vorsorge (LoansAndLeasesReceivableAllowance) z. B. JPMorgan 2019; CECL-Vorsorge bleibt ungemappt (siehe allowance_for_loan_losses)."
+    },
     "allowance_for_loan_losses": {
       "label": "Allowance for loan and lease losses",
       "kind": "instant",
@@ -335,7 +364,7 @@
           "priority": 10
         }
       ],
-      "note": "Measured in run 34766155710 (unmapped-concepts-banks.json, 273 of 329 issuers in SIC scope)."
+      "note": "Measured in run 34766155710 (unmapped-concepts-banks.json, 273 of 329 issuers in SIC scope). 1.12.0: CECL-Konzepte (FinancingReceivableAllowanceForCreditLoss...) bewusst NICHT als Ersatz: spaetere 10-K melden unter dem Stichtag 31.12.2019 den Bestand nach CECL-Einfuehrung (Bank of America 9,42 -> 12,36 Mrd., Citigroup 12,78 -> 16,54 Mrd.), der juengste Wert wuerde den Jahresendwert verfaelschen."
     },
     "available_for_sale_debt_securities": {
       "label": "Available-for-sale debt securities",

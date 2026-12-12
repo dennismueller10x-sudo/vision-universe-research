@@ -1,0 +1,293 @@
+{
+  "schema": "sec-concept-census-1.0.0",
+  "generated_at_utc": "2026-12-12T15:06:03+00:00",
+  "versions": {
+    "census_logic": "1.1.0",
+    "metric_registry": {
+      "schema_version": 1,
+      "mapping_version": "1.12.0"
+    }
+  },
+  "metrics": [
+    "loans_and_leases_net",
+    "deposits"
+  ],
+  "pattern": "loansandleases|financingreceivable",
+  "sic": "6020-6036",
+  "issuers": 324,
+  "mapped": [
+    {
+      "concept": "us-gaap:Deposits",
+      "servesMetrics": [
+        "deposits"
+      ],
+      "issuers": 292
+    },
+    {
+      "concept": "us-gaap:LoansAndLeasesReceivableNetReportedAmount",
+      "servesMetrics": [
+        "loans_and_leases_net"
+      ],
+      "issuers": 266
+    },
+    {
+      "concept": "us-gaap:FinancingReceivableExcludingAccruedInterestAfterAllowanceForCreditLoss",
+      "servesMetrics": [
+        "loans_and_leases_net"
+      ],
+      "issuers": 205
+    },
+    {
+      "concept": "us-gaap:LoansReceivableNet",
+      "servesMetrics": [
+        "loans_and_leases_net"
+      ],
+      "issuers": 63
+    }
+  ],
+  "unmapped": [
+    {
+      "concept": "us-gaap:FinancingReceivableIndividuallyEvaluatedForImpairment",
+      "issuers": 270
+    },
+    {
+      "concept": "us-gaap:FinancingReceivableAllowanceForCreditLossesIndividuallyEvaluatedForImpairment1",
+      "issuers": 269
+    },
+    {
+      "concept": "us-gaap:LoansAndLeasesReceivableAllowance",
+      "issuers": 269
+    },
+    {
+      "concept": "us-gaap:FinancingReceivableCollectivelyEvaluatedForImpairment",
+      "issuers": 266
+    },
+    {
+      "concept": "us-gaap:FinancingReceivableRecordedInvestmentNonaccrualStatus",
+      "issuers": 265
+    },
+    {
+      "concept": "us-gaap:InterestAndFeeIncomeLoansAndLeases",
+      "issuers": 265
+    },
+    {
+      "concept": "us-gaap:FinancingReceivableAllowanceForCreditLossesCollectivelyEvaluatedForImpairment",
+      "issuers": 265
+    },
+    {
+      "concept": "us-gaap:ImpairedFinancingReceivableRelatedAllowance",
+      "issuers": 262
+    },
+    {
+      "concept": "us-gaap:ImpairedFinancingReceivableAverageRecordedInvestment",
+      "issuers": 255
+    },
+    {
+      "concept": "us-gaap:ImpairedFinancingReceivableRecordedInvestment",
+      "issuers": 250
+    },
+    {
+      "concept": "us-gaap:FinancingReceivableAllowanceForCreditLossesWriteOffs",
+      "issuers": 249
+    },
+    {
+      "concept": "us-gaap:FinancingReceivableModificationsNumberOfContracts2",
+      "issuers": 248
+    },
+    {
+      "concept": "us-gaap:FinancingReceivableAllowanceForCreditLosses",
+      "issuers": 244
+    },
+    {
+      "concept": "us-gaap:ImpairedFinancingReceivableUnpaidPrincipalBalance",
+      "issuers": 241
+    },
+    {
+      "concept": "us-gaap:FinancingReceivableAllowanceForCreditLossesRecovery",
+      "issuers": 240
+    },
+    {
+      "concept": "us-gaap:FinancingReceivableModificationsRecordedInvestment",
+      "issuers": 236
+    },
+    {
+      "concept": "us-gaap:PaymentsForProceedsFromLoansAndLeases",
+      "issuers": 231
+    },
+    {
+      "concept": "us-gaap:FinancingReceivableModificationsPostModificationRecordedInvestment2",
+      "issuers": 231
+    },
+    {
+      "concept": "us-gaap:ImpairedFinancingReceivableWithRelatedAllowanceRecordedInvestment",
+      "issuers": 226
+    },
+    {
+      "concept": "us-gaap:ImpairedFinancingReceivableWithNoRelatedAllowanceRecordedInvestment",
+      "issuers": 225
+    },
+    {
+      "concept": "us-gaap:FinancingReceivableRecordedInvestmentCurrent",
+      "issuers": 223
+    },
+    {
+      "concept": "us-gaap:LoansAndLeasesReceivableGrossCarryingAmount",
+      "issuers": 218
+    },
+    {
+      "concept": "us-gaap:FinancingReceivableRecordedInvestment90DaysPastDueAndStillAccruing",
+      "issuers": 214
+    },
+    {
+      "concept": "us-gaap:FinancingReceivableAllowanceForCreditLossExcludingAccruedInterest",
+      "issuers": 213
+    },
+    {
+      "concept": "us-gaap:FinancingReceivableRecordedInvestmentPastDue",
+      "issuers": 209
+    },
+    {
+      "concept": "us-gaap:FinancingReceivableModificationsSubsequentDefaultRecordedInvestment1",
+      "issuers": 206
+    },
+    {
+      "concept": "us-gaap:ImpairedFinancingReceivableInterestIncomeAccrualMethod",
+      "issuers": 202
+    },
+    {
+      "concept": "us-gaap:FinancingReceivableModificationsSubsequentDefaultNumberOfContracts1",
+      "issuers": 199
+    },
+    {
+      "concept": "us-gaap:FinancingReceivableExcludingAccruedInterestBeforeAllowanceForCreditLoss",
+      "issuers": 197
+    },
+    {
+      "concept": "us-gaap:LoansAndLeasesReceivableRelatedParties",
+      "issuers": 192
+    },
+    {
+      "concept": "us-gaap:FinancingReceivableExcludingAccruedInterestAllowanceForCreditLossWriteoff",
+      "issuers": 185
+    },
+    {
+      "concept": "us-gaap:FinancingReceivableModificationsPreModificationRecordedInvestment2",
+      "issuers": 178
+    },
+    {
+      "concept": "us-gaap:LoansAndLeasesReceivableNetOfDeferredIncome",
+      "issuers": 176
+    },
+    {
+      "concept": "us-gaap:FinancingReceivableExcludingAccruedInterestCreditLossExpenseReversal",
+      "issuers": 170
+    },
+    {
+      "concept": "us-gaap:LoansAndLeasesReceivableRelatedPartiesAdditions",
+      "issuers": 165
+    },
+    {
+      "concept": "us-gaap:FinancingReceivableNonaccrualNoAllowance",
+      "issuers": 165
+    },
+    {
+      "concept": "us-gaap:ImpairedFinancingReceivableWithRelatedAllowanceUnpaidPrincipalBalance",
+      "issuers": 162
+    },
+    {
+      "concept": "us-gaap:FinancingReceivableExcludingAccruedInterestAllowanceForCreditLossRecovery",
+      "issuers": 162
+    },
+    {
+      "concept": "us-gaap:ImpairedFinancingReceivableWithNoRelatedAllowanceUnpaidPrincipalBalance",
+      "issuers": 160
+    },
+    {
+      "concept": "us-gaap:LoansAndLeasesReceivableDeferredIncome",
+      "issuers": 157
+    }
+  ],
+  "slots": [
+    {
+      "slot": "LT",
+      "concepts": [
+        "us-gaap:LongTermDebtNoncurrent",
+        "us-gaap:LongTermDebt",
+        "ifrs-full:LongtermBorrowings"
+      ],
+      "issuers": 0
+    },
+    {
+      "slot": "ST",
+      "concepts": [
+        "us-gaap:LongTermDebtCurrent",
+        "us-gaap:ShortTermBorrowings",
+        "us-gaap:DebtCurrent",
+        "us-gaap:OtherShortTermBorrowings",
+        "ifrs-full:ShorttermBorrowings"
+      ],
+      "issuers": 0
+    },
+    {
+      "slot": "FL",
+      "concepts": [
+        "us-gaap:FinanceLeaseLiabilityNoncurrent",
+        "us-gaap:FinanceLeaseLiabilityCurrent",
+        "us-gaap:FinanceLeaseLiability"
+      ],
+      "issuers": 0
+    },
+    {
+      "slot": "COMBINED",
+      "concepts": [
+        "us-gaap:DebtLongtermAndShorttermCombinedAmount",
+        "ifrs-full:Borrowings"
+      ],
+      "issuers": 0
+    }
+  ],
+  "compositions": [
+    {
+      "id": "A_heute_nur_gemeldet",
+      "requires": [
+        "COMBINED"
+      ],
+      "issuers": 0,
+      "semantics": "Nur die gemeldete Sammelangabe. Der heutige Registry-Stand ohne Ableitung."
+    },
+    {
+      "id": "B_heute_mit_ableitung",
+      "requires": [
+        "COMBINED|LT+ST"
+      ],
+      "issuers": 0,
+      "semantics": "Sammelangabe, sonst long_term_debt + short_term_debt. Das ist der heutige Zustand."
+    },
+    {
+      "id": "C_langfrist_allein",
+      "requires": [
+        "LT"
+      ],
+      "issuers": 0,
+      "semantics": "Nur die langfristige Schuld. Weitere Reichweite, aber eine ANDERE Kennzahl: kurzfristige Schulden fehlen darin, und das ist keine Abdeckungsluecke, sondern eine andere Aussage."
+    },
+    {
+      "id": "D_mit_finanzierungsleasing",
+      "requires": [
+        "COMBINED|LT+ST",
+        "FL"
+      ],
+      "issuers": 0,
+      "semantics": "Wie heute, zusaetzlich Finanzierungsleasing-Verbindlichkeiten. Nach ASC 842 schuldaehnlich; ob sie in 'Gesamtverschuldung' gehoeren, ist eine Methodikentscheidung und keine Messung."
+    },
+    {
+      "id": "E_heute_oder_finanzierungsleasing",
+      "requires": [
+        "COMBINED|LT+ST|FL"
+      ],
+      "issuers": 0,
+      "semantics": "Wie heute, und wo das nicht traegt, ersatzweise Finanzierungsleasing allein. Zur Vollstaendigkeit gemessen; semantisch am wenigsten sauber."
+    }
+  ],
+  "note": "Presence per issuer, not per fact. An unmapped concept with high coverage is a candidate, not a decision: adding it changes what an existing published metric means, and that is a methodology change with its own version."
+}
