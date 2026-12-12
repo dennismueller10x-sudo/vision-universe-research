@@ -141,7 +141,7 @@ export function artikelSeite(a, { alle = [], shell, aufName = null }) {
     "@context": "https://schema.org", "@type": "NewsArticle", headline: a.seoTitel || a.titel, description: a.teaser,
     image: auf ? [`${WWW}/web/img/news/${auf}`] : undefined, datePublished: iso, dateModified: iso, articleSection: a.rubrik,
     isAccessibleForFree: true, inLanguage: "de-DE", mainEntityOfPage: url, keywords: (a.tags || []).join(", "),
-    author: { "@type": "Organization", name: "Redaktion Vision Universe", url: WWW + "/" },
+    author: { "@type": "Organization", "@id": WWW + "/ueber-uns/#redaktion", name: "Redaktion Vision Universe", url: WWW + "/ueber-uns/#redaktion" },
     publisher: { "@type": "Organization", name: "Vision Universe", logo: { "@type": "ImageObject", url: `${WWW}/assets/vision-universe-logo-web.png` } },
   };
   const koerper = a.abschnitte.map((s, i) => {
@@ -183,6 +183,7 @@ ${auf ? `<meta property="og:image" content="${WWW}/web/img/news/${auf}">\n<meta 
 <meta name="vu-ga" content="">
 <link rel="stylesheet" href="/assets/site-navigation.css">
 <script type="application/ld+json">${JSON.stringify(ld).replace(/</g, "\\u003c")}</script>
+<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Vision Universe", item: WWW + "/" }, { "@type": "ListItem", position: 2, name: "News", item: WWW + "/news/" }, { "@type": "ListItem", position: 3, name: a.titel, item: url }] }).replace(/</g, "\\u003c")}</script>
 </head>
 `;
   const main = `<main id="inhalt" class="na">
@@ -192,7 +193,7 @@ ${auf ? `<meta property="og:image" content="${WWW}/web/img/news/${auf}">\n<meta 
   <p class="na-k">${esc(a.rubrik)} · <time datetime="${a.datum}">${datumLang(a.datum)}</time></p>
   <h1>${esc(a.titel)}</h1>
   <p class="na-lead">${esc(a.unterzeile)}</p>
-  <p class="na-by">Redaktion Vision Universe · Stand ${esc(a.stand)} · ${lesezeit(a)} Min. Lesezeit</p>
+  <p class="na-by"><a href="${R}ueber-uns/#redaktion">Redaktion Vision Universe</a> · Stand ${esc(a.stand)} · ${lesezeit(a)} Min. Lesezeit</p>
 </header>
 ${auf ? `<figure class="na-auf"><div class="w"><img src="${R}web/img/news/${auf}" alt="${esc(aufBild.alt)}" style="aspect-ratio:16/9;height:auto" fetchpriority="high"><figcaption>${aufBild.ki ? "KI-Bild" : "Bild: " + esc(aufBild.quelle)}</figcaption></div></figure>` : ""}
 <div class="w na-text">
