@@ -1,0 +1,49 @@
+{
+  "job_id": "insights-2026-12-12-dell",
+  "purpose": "Insights 12.12.2026 Frühlauf: Dell nach dem Kursrutsch, Nvidia ändert die Lieferung von KI-Systemen an regionale Cloud-Anbieter, KI-Server und Auftragsbestand. KI-Bilder eigens für den Artikel nach Skill insights-tageslauf Stufe 3 (dauerhafte Owner-Freigabe 10.11.2026, Owner 07.12.2026: nie App-Bild als Aufmacher), Limit 0,30 USD.",
+  "job_file": "brand-media/publishing/image-jobs/insights-2026-12-12-dell.json",
+  "estimate_total_usd": "0.150",
+  "budget_usd": "0.30",
+  "actual_cost": null,
+  "social_upload": false,
+  "images": [
+    {
+      "id": "ki-server-montage",
+      "model": "qwen-image-3",
+      "request_id": "01a26869-4da6-7f17-9166-fcc98f18a209",
+      "prompt": "Wide editorial photograph inside a bright server assembly and integration hall: tall black AI server racks being assembled in a row, thick bundles of cables and liquid cooling tubes visible in an open rack in the foreground, technicians in dark work clothes seen from behind testing equipment, clean floor, large windows. Calm, factual, premium finance magazine look, the scene fills the frame edge to edge, high detail, photorealistic, no text, no logos.",
+      "parameters": {
+        "resolution": "2k",
+        "aspect_ratio": "16:9",
+        "negative_prompt": "text, letters, numbers, logo, watermark, brand name, emblem, flag, face, recognizable person, cartoon, fantasy, hologram, neon, gloomy",
+        "prompt_extend": false,
+        "enable_thinking": false
+      },
+      "references": [],
+      "estimate_usd": "0.075",
+      "status": "completed",
+      "files": [
+        "ki-server-montage.png"
+      ]
+    },
+    {
+      "id": "regionales-rechenzentrum",
+      "model": "qwen-image-3",
+      "request_id": "01a26869-9276-7bbc-a9df-3aa515db418b",
+      "prompt": "Wide editorial photograph of a mid-sized modern data center building on the edge of a European-looking small city on a clear winter morning, flat grey facade, rooftop cooling units, a delivery truck with large wooden crates at the loading dock, a few bare trees. Calm, factual, premium finance magazine look, soft daylight, the scene fills the frame edge to edge, high detail, photorealistic, no text, no logos.",
+      "parameters": {
+        "resolution": "2k",
+        "aspect_ratio": "16:9",
+        "negative_prompt": "text, letters, numbers, logo, watermark, brand name, emblem, flag, face, recognizable person, cartoon, fantasy, gloomy, night",
+        "prompt_extend": false,
+        "enable_thinking": false
+      },
+      "references": [],
+      "estimate_usd": "0.075",
+      "status": "completed",
+      "files": [
+        "regionales-rechenzentrum.png"
+      ]
+    }
+  ]
+}
