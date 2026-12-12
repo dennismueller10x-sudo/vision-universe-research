@@ -449,6 +449,7 @@
           '<h2 class="wk-s-h' + (sl.title.length > 28 ? ' is-long' : '') + '">' + esc(sl.title) + '</h2><p class="wk-s-p">' + esc(sl.text) + '</p><div class="wk-s-act">' +
           '<a class="wk-btn wk-tap" href="' + esc(sl.cta.href) + '">' + esc(sl.cta.label) + '</a><button class="wk-btn wk-btn--ol wk-tap" type="button" data-wk-next>' + (last && at === homeStories.length - 1 ? 'Fertig' : 'Weiter') + '</button></div></div></div>'; /* nur maskierte Werte */
         el.querySelector('.vu-sheet-ui').setAttribute('aria-label', s.label + ': ' + sl.title);
+        el.querySelector('.vu-sheet-ui').scrollTop = 0; /* neue Folie beginnt oben (Briefing-Bilder scrollen) */
         if (last) storyMark(s);
         var next = function () {
           if (!last) { slide++; paint(); return; }
