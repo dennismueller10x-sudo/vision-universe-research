@@ -629,7 +629,7 @@ function artikelSeite(a, ctx) {
 <section class="fh ps-hero rg-art-hero"><div class="w fh-g"><div class="fh-copy">${krumen(pre, [['Ratgeber', `${pre}ratgeber/`], [w.name, `${pre}ratgeber/thema/${w.id}/`], [a.kurztitel || a.titel, null]])}
 <span class="rg-tag"><span class="ic">${ic(w.icon, 16)}</span>${esc(w.name)}</span>
 <h1>${a.h1}</h1><p class="fh-sub">${esc(a.untertitel)}</p>
-<p class="rg-meta"><span class="rg-av" aria-hidden="true">VU</span>Redaktion Vision Universe · Stand ${datum(a.stand)} · ${lesezeit(a)} Min. Lesezeit</p></div>${heldBild}</div></section>
+<p class="rg-meta"><span class="rg-av" aria-hidden="true">VU</span><a href="${pre}ueber-uns/#redaktion">Redaktion Vision Universe</a> · Stand ${datum(a.stand)} · ${lesezeit(a)} Min. Lesezeit</p></div>${heldBild}</div></section>
 ${a.aufmacher ? `<div class="w rg-aufmacher-w">${fotoFig(a.aufmacher, ' aufmacher').replace(' loading="lazy"', ' fetchpriority="high"')}</div>` : ''}
 <div class="rg-body w"><div class="rg-text">
 <aside class="rg-kurz"><span>Kurz gesagt</span><p>${a.kurz}</p></aside>
@@ -643,7 +643,7 @@ ${weiter ? `<section class="rg-weiter w"><h2>Weiterlesen</h2><div class="rg-grid
 </article>`;
   const ld = [
     {'@type': 'Article', '@id': url + '#artikel', headline: a.titel, description: a.beschreibung, inLanguage: 'de-DE', datePublished: a.erschienen || a.stand, dateModified: a.stand, mainEntityOfPage: url,
-      author: {'@type': 'Organization', name: 'Redaktion Vision Universe', url: `${SITE}/`}, publisher: ORG,
+      author: {'@type': 'Organization', '@id': `${SITE}/ueber-uns/#redaktion`, name: 'Redaktion Vision Universe', url: `${SITE}/ueber-uns/#redaktion`}, publisher: ORG,
       image: [a.aufmacher ? `${SITE}/web/img/ratgeber/${a.aufmacher.src}` : null, teilBild(pfad)].filter(Boolean), about: (a.suchbegriffe || []).slice(0, 3), isPartOf: {'@id': `${SITE}/ratgeber/#ratgeber`}},
     ...((a.faq || []).length ? [{'@type': 'FAQPage', '@id': url + '#fragen', mainEntity: a.faq.map((f) => ({'@type': 'Question', name: f.f, acceptedAnswer: {'@type': 'Answer', text: strip(f.a)}}))}] : []),
     ldKrumen([['Vision Universe', `${SITE}/`], ['Ratgeber', `${SITE}/ratgeber/`], [w.name, `${SITE}/ratgeber/thema/${w.id}/`], [a.kurztitel || a.titel, url]]),

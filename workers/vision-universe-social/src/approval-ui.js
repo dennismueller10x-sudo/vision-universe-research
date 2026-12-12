@@ -735,6 +735,22 @@ function slidesBlock(i, bild) {
   Adresse.${hinweis}</figcaption>
 </figure>`;
   }
+  if (i.payload && i.payload.kind === "STORY") {
+    const liste = urls && urls.length ? urls : [i.payload.imageUrl];
+    const titel = Array.isArray(i.storyFrames) ? i.storyFrames : [];
+    const bilder = liste.map((u, n) => {
+      const t = titel.find((x) => x && x.url === u) || {};
+      return `<figure>
+  <img src="${escapeHtml(u)}" alt="Story-Bild ${n + 1}" width="1080" height="1920" loading="${n ? "lazy" : "eager"}">
+  <figcaption class="leise">Story-Bild ${n + 1} von ${liste.length}${t.titel ? " — " + escapeHtml(t.titel) : ""}</figcaption>
+</figure>`;
+    }).join("\n");
+    return `<div class="karussell" aria-label="Story mit ${liste.length} Bildern">
+${bilder}
+</div>
+<p class="leise">Instagram-Story mit ${liste.length} ${liste.length === 1 ? "Bild" : "Bildern"} — zur Seite wischen.
+Genau diese Bilder wuerden als Story gepostet, in dieser Reihenfolge. Kein Text, keine Hashtags.${hinweis}</p>`;
+  }
   if (!c || !urls || urls.length < 2) {
     return `<figure>
   <img src="${escapeHtml(i.payload.imageUrl)}" alt="" width="1080" height="1350">
