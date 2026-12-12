@@ -12,7 +12,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 
 export const SCHEMA = 'vu-reports-data-1';
 
-export function buildReportData({ root, uni }) {
+export function buildReportData({ root, uni, consumerDir }) {
   const COLS = ['s', 'n', 'ex', 'sec', 'idx', 'was', 'price', 'chg1d', 'mcap', 'revGrowth', 'niGrowthTtm', 'grossMargin', 'opMargin', 'netMargin',
     'roic', 'debtToEquity', 'fcfYield', 'pe', 'ps', 'pb', 'evEbitda', 'perf1m', 'perf3m', 'perf6m', 'perfYtd', 'perf1y', 'dist52wH', 'newHigh',
     'rsi14', 'rsPct', 'fQuality', 'fGrowth', 'fMomentum', 'fValue', 'fProfitability', 'fRisk',
@@ -36,7 +36,7 @@ export function buildReportData({ root, uni }) {
   cols.ps1y = keep.map((i) => prior(c.ps[i], c.revGrowth[i], c.perf1y[i]));
 
   // Dividendenrendite und Berichtstermine aus den SEC-Verbraucherdaten (quant/data/sec/consumer, ein Satz je CIK)
-  const rep = reportCalendar({ root, tickers: cols.s, asOf: uni.asOf });
+  const rep = reportCalendar({ root, dir: consumerDir, tickers: cols.s, asOf: uni.asOf });
   cols.divYield = keep.map((i, k) => { const d = rep.div[cols.s[k]]; return d > 0 && c.mcap[i] > 0 ? r4(d / c.mcap[i]) : null; });
   cols.repAgo = cols.s.map((t) => rep.ago[t] ?? null);
   cols.repIn = cols.s.map((t) => rep.next[t] ?? null);

@@ -32,7 +32,7 @@ function universe() {
   for (const k of COLS) cols[k] = rows.map((r) => (k in r ? r[k] : null));
   return { schema: 'vu-screener-universe-1.0.0', asOf: '2026-12-04', fundamentalsAsOf: '2026-12-03', count: rows.length, cols, dict: { sectors: ['Technologie'] }, factorPublication: { compositeAllowed: false } };
 }
-const data = buildReportData({ root, uni: universe() });
+const data = buildReportData({ root, uni: universe(), consumerDir: join(tmpdir(), 'vu-rp-keine-sec-daten') }); // ohne SEC-Daten: Termine und Dividende leer
 
 test('RP-1 · Erzeuger: Schema, Mindestgröße, eigene Rechnung nur in Grenzen, Kurse nur als Form', () => {
   assert.equal(data.schema, SCHEMA);
@@ -123,6 +123,7 @@ test('RP-6 · Termine, Dividende, Sektor, Was auffällt, Ausgaben', () => {
 
   const V = core({ 'vu-discover-watchlist-v1': '[]' });
   for (const k of ['divYield', 'repIn', 'repAgo', 'perf1w', 'divYrs']) assert.ok(Array.isArray(V.C[k]) && V.C[k].length === 3, 'Spalte ' + k);
+  assert.ok(V.C.repIn.every((v) => v === null) && V.C.divYield.every((v) => v === null), 'ohne SEC-Daten nichts erfunden');
   V.C.repIn[0] = 3; V.C.repAgo[1] = 2; V.C.sec = ['tech', 'tech', 'fin']; V.D.sectors = { tech: 'Technologie', fin: 'Finanzen' };
   assert.equal(V.fmt('repIn', 3), '~ Mo 07.12.', 'Schätzung als Tag mit Tilde');
   assert.equal(V.fmt('repAgo', 2), 'Mi 02.12.');
