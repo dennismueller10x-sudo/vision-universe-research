@@ -408,9 +408,9 @@ var series = detail.series || {}; if (detail.region === "EUROPE" && series.sourc
     if (state.erweitertTeil) { state.erweitertTeil.dispose(); state.erweitertTeil = null; }
     if (state.erweitertStop) { state.erweitertStop(); state.erweitertStop = null; }
     var tage = (state.dailyPoints || []).filter(function (q) { return q && isNum(q[1]); });
-    var schluss = tage.length ? tage[tage.length - 1] : null;
+    var schluss = tage.length ? tage[tage.length - 1] : null, waehrung = "USD";   /* Überblick C04: Dollar wie an der Börse */
     var tagPct = tage.length >= 2 && tage[tage.length - 2][1] > 0 ? (tage[tage.length - 1][1] / tage[tage.length - 2][1] - 1) * 100 : null;
-    var preisB = el("b", { class: "num", text: schluss ? alsAngezeigt(schluss[1], "USD") : "" });
+    var preisB = el("b", { class: "num", text: schluss ? alsAngezeigt(schluss[1], waehrung) : "" });
     var pctS = el("span", { class: "num " + C().toneClass(tagPct), text: isNum(tagPct) ? prozentGross(tagPct) : "" });
     var kopf = el("div", { class: "dx-chart-hero dx-chart-hero--c04 dx-chart-hero--g", "data-range": "1D" }, [
       el("div", { class: "dx-chart-hero-preis" }, [preisB, pctS, el("span", { class: "dx-chart-hero-wort" })])]);
@@ -425,7 +425,7 @@ var series = detail.series || {}; if (detail.region === "EUROPE" && series.sourc
     state.chartKopfLive = function () {
       var k = heroKurs(state.detail, state);
       if (!k.hat || !isNum(k.preis)) return;
-      preisB.textContent = alsAngezeigt(k.preis, "USD");
+      preisB.textContent = alsAngezeigt(k.preis, waehrung);
       if (isNum(k.change)) { pctS.textContent = prozentGross(k.change); pctS.className = "num " + C().toneClass(k.change); }
     };
     state.chartKopfLive();
