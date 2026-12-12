@@ -1434,8 +1434,9 @@
     var SN = global.VUStockNavigator, SCX = global.VUCore && global.VUCore.StockContext, api = null;
     try { if (SN && SCX) api = SN.head(host, { ctx: SCX.fromUs(T, name ? { name: name } : undefined), current: "technical", name: name || null, pendingPrice: true, back: { href: "#/", label: "Technical" } }); } catch (e) { api = null; }
     if (!api || !api.el) { put(host, h(U.stockHead({ ticker: T, name: name || T, backHref: "#/" }, { active: "technical" }))); api = { setPrice: function () {}, el: host.firstChild }; }
-    /* Vorläufiger Sitzungskurs, solange der amtliche Schluss der Sitzung fehlt (Owner-Lesart 11.12.2026, core/session-quote.js). */
-    else if (global.VUCore && global.VUCore.SessionQuote) global.VUCore.SessionQuote.attach(api, T);
+    /* Vorläufiger Sitzungskurs (core/session-quote.js) hier vorerst NICHT: Quant, Technical und Discover zeigen denselben
+       Kopfkurs (scripts/quality/chart-worlds-qa.mjs „Kopfkurs gleich“); Quant folgt erst mit Owner-Freigabe für
+       quant/app/page-stock.js und page-chartbild.js (Rückfall 12.12.2026), dann alle drei zusammen. */
     return api;
   }
   /* Karte „Ideen-Engine“ auf der Aktienseite: liest das Aktienblatt der Ideen-Engine (technical/data/ideen/<shard>.json,
