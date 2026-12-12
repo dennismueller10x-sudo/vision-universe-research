@@ -9,6 +9,7 @@ name: Social (Buendel social)
 #   hashtag-probe                vormals social-hashtag-capability.yml
 #   kandidat                     vormals social-publish-candidate.yml
 #   reel                         vormals social-reel.yml
+#   story                        Instagram-Story aus Marktbriefing und News: baut die Bilder, legt die Karte im Approval Center an (veroeffentlicht nichts)
 #   web-fortsetzen               vormals social-resume-verified-web.yml
 #   smoke-publish                vormals social-smoke-publish.yml
 #   lieferung                    vormals social-work-delivery.yml
@@ -29,6 +30,7 @@ on:
           - hashtag-probe
           - kandidat
           - reel
+          - story
           - web-fortsetzen
           - smoke-publish
       action:
@@ -137,6 +139,7 @@ jobs:
       hashtag_probe: ${{ steps.wahl.outputs.hashtag_probe }}
       kandidat: ${{ steps.wahl.outputs.kandidat }}
       reel: ${{ steps.wahl.outputs.reel }}
+      story: ${{ steps.wahl.outputs.story }}
       web_fortsetzen: ${{ steps.wahl.outputs.web_fortsetzen }}
       smoke_publish: ${{ steps.wahl.outputs.smoke_publish }}
       lieferung: ${{ steps.wahl.outputs.lieferung }}
@@ -173,7 +176,7 @@ jobs:
           export PUSH_FILES PUSH_FILES_UNKNOWN
           python3 - <<'PY'
           import fnmatch, json, os, re
-          SPEC = json.loads(r"""{"cloudflare": {"crons": [], "dispatch": true, "push": {"branches": ["claude/**"], "paths": [".github/workflows/social.yml", "products/social/producer/preflight-worker.mjs", "products/social/producer/provision-cloudflare.mjs", "products/social/producer/verify-worker.mjs", "workers/vision-universe-social/**"]}, "required": ["action"]}, "extern-beobachten": {"crons": [], "dispatch": true, "required": []}, "extern-recherche": {"crons": [], "dispatch": true, "required": []}, "hashtag-probe": {"crons": [], "dispatch": true, "required": []}, "kandidat": {"crons": [], "dispatch": true, "required": ["aktion"]}, "lieferung": {"crons": [], "dispatch": false, "push": {"branches": ["authoring/request/**"], "paths": ["authoring/requests/**/authoring-result.json"]}, "required": []}, "reel": {"crons": [], "dispatch": true, "required": ["content_id"]}, "smoke-publish": {"crons": [], "dispatch": true, "required": ["smoke_publish_bestaetigung"]}, "web-fortsetzen": {"crons": [], "dispatch": true, "required": []}}""")
+          SPEC = json.loads(r"""{"cloudflare": {"crons": [], "dispatch": true, "push": {"branches": ["claude/**"], "paths": [".github/workflows/social.yml", "products/social/producer/preflight-worker.mjs", "products/social/producer/provision-cloudflare.mjs", "products/social/producer/verify-worker.mjs", "workers/vision-universe-social/**"]}, "required": ["action"]}, "extern-beobachten": {"crons": [], "dispatch": true, "required": []}, "extern-recherche": {"crons": [], "dispatch": true, "required": []}, "hashtag-probe": {"crons": [], "dispatch": true, "required": []}, "kandidat": {"crons": [], "dispatch": true, "required": ["aktion"]}, "lieferung": {"crons": [], "dispatch": false, "push": {"branches": ["authoring/request/**"], "paths": ["authoring/requests/**/authoring-result.json"]}, "required": []}, "reel": {"crons": [], "dispatch": true, "required": ["content_id"]}, "story": {"crons": [], "dispatch": true, "required": []}, "smoke-publish": {"crons": [], "dispatch": true, "required": ["smoke_publish_bestaetigung"]}, "web-fortsetzen": {"crons": [], "dispatch": true, "required": []}}""")
           ev, ref = os.environ.get("EVENT", ""), os.environ.get("REF", "")
           def glob_re(p):
               # GitHub-Filtermuster: ** beliebig, * ohne '/', ? ein Zeichen, [..] Klasse; Praefix '!' = Ausschluss
@@ -1684,6 +1687,55 @@ jobs:
           else
             node products/social/producer/ig-reel.mjs status --content-id "$CONTENT_ID"
           fi
+
+  # --- story: Instagram-Story aus Marktbriefing und News (www.visionuniverse.de)
+  # Baut 1080x1920-Bilder aus der Live-Seite und legt EINE Karte im Approval Center an.
+  # Veroeffentlicht nichts: gepostet wird nur nach Freigabe des Owners (/approval).
+  story:
+    needs: [auswahl]
+    if: >-
+      needs.auswahl.outputs.story == 'true'
+    permissions:
+      contents: read
+    concurrency:
+      group: social-story-${{ github.ref_name }}
+      cancel-in-progress: false
+    env:
+      VU_SOCIAL_WORKER_URL: https://social.visionuniverse.de
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Playwright (nur Chromium, ausserhalb des Repos)
+        run: |
+          set -euo pipefail
+          npm install --prefix /tmp/story-deps --no-audit --no-fund playwright@1.57.0
+          node /tmp/story-deps/node_modules/playwright/cli.js install --with-deps chromium
+      - name: Story-Bilder bauen
+        env:
+          PLAYWRIGHT_MODULE: /tmp/story-deps/node_modules/playwright/index.mjs
+        run: |
+          set -euo pipefail
+          node products/social/producer/ig-story.mjs build --out "$RUNNER_TEMP/story"
+      - name: Karte im Approval Center anlegen
+        env:
+          VU_SOCIAL_ADMIN_KEY: ${{ secrets.VU_SOCIAL_ADMIN_KEY }}
+        run: |
+          set -euo pipefail
+          node products/social/producer/ig-story.mjs prepare --out "$RUNNER_TEMP/story"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: story
+          path: |
+            ${{ runner.temp }}/story/*.jpg
+            ${{ runner.temp }}/story/*.json
+          retention-days: 14
 
   # --- web-fortsetzen: vormals social-resume-verified-web.yml
   web-fortsetzen:

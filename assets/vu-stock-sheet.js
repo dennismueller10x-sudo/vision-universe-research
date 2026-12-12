@@ -716,7 +716,8 @@
         var mv = el.querySelector("[data-vsk-move]"), since = el.querySelector("[data-vsk-since]"), px = el.querySelector("[data-vsk-price]");
         if (px && quote) px.textContent = money(quote.value, v.price.currency);
         var day = !r || r.id === "1T";
-        var pct = day ? (quote ? quote.changePct : v.price && isNum(v.price.changePct) ? v.price.changePct : r && r.pct) : r.pct;
+        var SQ = root.VUCore && root.VUCore.SessionQuote;
+        var pct = day ? (quote ? quote.changePct : v.price && isNum(v.price.changePct) ? v.price.changePct : r && r.pct) : quote && SQ ? SQ.rangePct(r, quote) : r.pct;
         if (mv && isNum(pct)) mv.innerHTML = move(pct);
         /* Variante G: im 1T keine Zeile unter dem Kurs; die Box „Vorbörse“/„Nachbörse“ steht direkt darunter. */
         if (since) { since.hidden = day; since.textContent = day ? "" : quote ? r.label + " · Kurs " + quote.label : r.label; }

@@ -44,9 +44,18 @@
     fProfitability: { l: 'Quant-Faktor Profitabilität', s: 'Profitab.', u: 'score', q: 1, g: 'Quant', d: 'Quant-Faktor Profitabilität, 0 bis 100.' },
     fValue: { l: 'Quant-Faktor Bewertung', s: 'Bewertung', u: 'score', q: 1, g: 'Quant', d: 'Quant-Faktor Bewertung, 0 bis 100.' },
     fMomentum: { l: 'Quant-Faktor Momentum', s: 'Momentum', u: 'score', q: 1, g: 'Quant', d: 'Quant-Faktor Momentum, 0 bis 100.' },
-    fRisk: { l: 'Quant-Faktor Risiko', s: 'Risiko', u: 'score', q: 1, g: 'Quant', d: 'Quant-Faktor Risiko, 0 bis 100 (höher = ruhiger).' }
+    fRisk: { l: 'Quant-Faktor Risiko', s: 'Risiko', u: 'score', q: 1, g: 'Quant', d: 'Quant-Faktor Risiko, 0 bis 100 (höher = ruhiger).' },
+    perf1w: { l: 'Woche', u: 'pct', tone: 1, g: 'Kurs', d: 'Kursveränderung über fünf Handelstage.' },
+    fcfMargin: { l: 'FCF-Marge', u: 'pct', g: 'Geschäft', d: 'Freier Cashflow / Umsatz (TTM).' },
+    roe: { l: 'Eigenkapitalrendite', s: 'EK-Rendite', u: 'pct', g: 'Geschäft', d: 'Gewinn / Eigenkapital.' },
+    divYield: { l: 'Dividendenrendite', s: 'Div.-Rendite', u: 'pct', g: 'Dividende', d: 'Gezahlte Dividenden des letzten Geschäftsjahres / Börsenwert heute.' },
+    divGr: { l: 'Dividendenwachstum', s: 'Div. +', u: 'pct', tone: 1, g: 'Dividende', d: 'Dividende je Aktie gegenüber dem Vorjahr.' },
+    divYrs: { l: 'Dividende steigt seit', s: 'Steigt seit', u: 'yrs', g: 'Dividende', d: 'Geschäftsjahre in Folge mit höherer Dividende je Aktie (split-bereinigt, ab Beginn der SEC-Daten).' },
+    payout: { l: 'Ausschüttung / Free Cashflow', s: 'Ausschüttung', u: 'pct', g: 'Dividende', d: '(Dividenden + Aktienrückkäufe) / freier Cashflow. Über 100 %: Es wird mehr ausgeschüttet, als an freiem Cashflow entsteht.' },
+    repAgo: { l: 'Zahlen gemeldet am', s: 'Gemeldet', u: 'ago', g: 'Termine', d: 'Tag, an dem der jüngste Quartals- oder Jahresbericht bei der SEC eingereicht wurde.' },
+    repIn: { l: 'Nächste Zahlen (geschätzt)', s: 'Nächste Zahlen', u: 'in', g: 'Termine', d: 'Eigene Schätzung aus dem bisherigen Berichtsrhythmus (Quartalsende plus übliche Frist bis zur Einreichung bei der SEC). Kein vom Unternehmen genannter Termin.' }
   };
-  var GROUPS = ['Kurs', 'Bewertung', 'Geschäft', 'Quant'];
+  var GROUPS = ['Kurs', 'Bewertung', 'Geschäft', 'Dividende', 'Termine', 'Quant'];
   var PER = 22; /* Tabellenzeilen je A4-Seite */
   var QF = ['fQuality', 'fGrowth', 'fProfitability', 'fValue', 'fMomentum', 'fRisk'];
   C.dpe = C.pe.map(function (v, i) { return v > 0 && C.pe1y[i] > 0 ? v / C.pe1y[i] - 1 : null; });
@@ -62,7 +71,11 @@
     if (!M) return nf(v, dec == null ? 2 : 0) + ' USD';
     return dec == null ? M.formatPrice(v, 'USD', { numberLocale: 'de-DE' }) : M.formatCompact(v, 'USD', { numberLocale: 'de-DE', decimals: dec, trimZeros: dec === 1 });
   };
-  var limit = function (k, v) { var u = F[k].u; return u === 'big' ? usd(v * 1e9, 1) : u === 'usd' ? usd(v) : nf(v, v % 1 ? 1 : 0) + (u === 'pct' ? ' %' : ''); };
+  var limit = function (k, v) { var u = F[k].u; return u === 'big' ? usd(v * 1e9, 1) : u === 'usd' ? usd(v) : u === 'yrs' ? v + ' Jahren' : u === 'ago' || u === 'in' ? v + ' Tage' : nf(v, v % 1 ? 1 : 0) + (u === 'pct' ? ' %' : ''); };
+  /* Tag relativ zum Datenstand: ago = vor v Tagen, in = in v Tagen */
+  var WD = ['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa'];
+  function dayOf(v) { var t = Date.parse(D.asOf + 'T12:00:00Z') + v * 864e5, d = new Date(t); return d; }
+  function dayDe(v, wd) { var d = dayOf(v); return (wd ? WD[d.getUTCDay()] + ' ' : '') + ('0' + d.getUTCDate()).slice(-2) + '.' + ('0' + (d.getUTCMonth() + 1)).slice(-2) + '.'; }
   function fmt(k, v) {
     if (v == null || !isFinite(v)) return '–';
     var u = F[k].u;
@@ -71,6 +84,9 @@
     if (u === 'usd') return usd(v);
     if (u === 'big') return usd(v, v >= 1e12 ? 2 : v >= 1e9 ? 1 : 0);
     if (u === 'score') return nf(v, 0);
+    if (u === 'yrs') return nf(v, 0) + (v === 1 ? ' Jahr' : ' Jahren');
+    if (u === 'ago') return dayDe(-v, 1);
+    if (u === 'in') return '~ ' + dayDe(v, 1);
     return nf(v, 1);
   }
   var plain = function (k, v) { return fmt(k, v).replace(/^\+/, ''); };
@@ -81,11 +97,12 @@
   /* ---------- Rezept ---------- */
   var BASES = [['all', 'Alle US-Aktien'], ['SP500', 'S&P 500'], ['NDX', 'Nasdaq-100'], ['DJIA', 'Dow Jones'], ['wl', 'Meine Watchlist']];
   var BLOCKS = [['cover', 'Deckblatt mit Kennzahlen'], ['chart', 'Grafiken'], ['table', 'Tabelle'], ['cards', 'Steckbriefe der ersten sechs'], ['method', 'Regeln, Definitionen, Hinweise']];
-  function baseLabel(b) { if (b.indexOf('list:') === 0) { var l = LISTS[b.slice(5)]; return 'Discover: ' + cap(l ? l.title : b.slice(5)); } return (BASES.filter(function (x) { return x[0] === b; })[0] || [0, b])[1]; }
+  var NAMES = {}; /* Anzeigenamen der Discover-Reihen und Themen, gesetzt von app.js (VUR.names) */
+  function baseLabel(b) { if (NAMES[b]) return (b.indexOf('list:thema-') === 0 ? 'Thema ' : 'Discover: ') + NAMES[b]; if (b.indexOf('sec:') === 0) return 'Sektor ' + (D.sectors[b.slice(4)] || b.slice(4)); if (b.indexOf('list:') === 0) { var l = LISTS[b.slice(5)]; return 'Discover: ' + cap(l ? l.title : b.slice(5)); } return (BASES.filter(function (x) { return x[0] === b; })[0] || [0, b])[1]; }
   function cap(t) { return t.charAt(0) + t.slice(1).toLowerCase().replace(/(^|[\s+–-])([a-zäöü])/g, function (m, a, b) { return a + b; }); }
   var enc = function (r) { return btoa(unescape(encodeURIComponent(JSON.stringify(r)))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); };
   var dec = function (s) { try { return JSON.parse(decodeURIComponent(escape(atob(s.replace(/-/g, '+').replace(/_/g, '/'))))); } catch (e) { return null; } };
-  var ALLK = ['cover', 'chart', 'table', 'cards', 'method'];
+  var ALLK = ['cover', 'notes', 'chart', 'table', 'cards', 'method'];
   var store = { get: function (k, d) { try { return JSON.parse(localStorage.getItem(k)) || d; } catch (e) { return d; } }, set: function (k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { } } };
   /* Watchlist: dieselbe Liste im Gerät wie Discover und Screener (screener/engine/store.js) */
   var watchlist = function () { var a = store.get('vu-discover-watchlist-v1', []); return (Array.isArray(a) ? a : []).filter(function (s) { return IDX[s] != null; }); };
@@ -95,6 +112,7 @@
     var ids = [];
     if (r.b.indexOf('list:') === 0) (LISTS[r.b.slice(5)] || { symbols: [] }).symbols.forEach(function (s) { ids.push(IDX[s]); });
     else if (r.b === 'wl') watchlist().forEach(function (s) { ids.push(IDX[s]); });
+    else if (r.b.indexOf('sec:') === 0) { for (var j = 0; j < N; j++) if (C.sec[j] === r.b.slice(4)) ids.push(j); }
     else for (var i = 0; i < N; i++) if (r.b === 'all' || (C.idx[i] || []).indexOf(r.b) >= 0) ids.push(i);
     var base = ids.length;
     r.f.forEach(function (c) {
@@ -112,7 +130,36 @@
     return p.join(' · ') + ' · sortiert nach ' + F[r.s[0]].l + (r.s[1] < 0 ? ' (höchste zuerst)' : ' (niedrigste zuerst)');
   }
 
-  var cur = null, res = null;
+  var cur = null, res = null, lastHtml = '';
+
+  /* ---------- Was auffällt: Sätze aus den Zahlen (beschreibend, keine Bewertung), für App und PDF ---------- */
+  var secKey = function (i) { return D.sectors[C.sec[i]] && C.sec[i] !== 'other' ? C.sec[i] : 'other'; };
+  var pctTxt = function (v) { return fmt('perf1y', v); };
+  var names = function (ids, n) { var a = ids.slice(0, n || 3).map(function (i) { return C.n[i]; }); return a.length > 1 ? a.slice(0, -1).join(', ') + ' und ' + a[a.length - 1] : a[0] || ''; };
+  function facts(r, out) {
+    var all = out.all, n = all.length, f = [];
+    if (!n) return f;
+    var sec = {}; all.forEach(function (i) { var k = secKey(i); sec[k] = (sec[k] || 0) + 1; });
+    var sk = Object.keys(sec).sort(function (a, b) { return sec[b] - sec[a]; });
+    if (r.b.indexOf('sec:') !== 0 && n >= 5) {
+      if (sec[sk[0]] / n >= 0.4) f.push(sec[sk[0]] + ' von ' + n + ' Treffern gehören zum Sektor ' + (D.sectors[sk[0]] || 'Sonstige') + '.');
+      else if (sk.length >= 4) f.push('Breit gestreut: Die ' + n + ' Treffer verteilen sich auf ' + sk.filter(function (k) { return k !== 'other'; }).length + ' Sektoren, am häufigsten ' + (D.sectors[sk[0]] || 'Sonstige') + ' mit ' + sec[sk[0]] + '.');
+    }
+    var m1 = median(all.map(function (i) { return C.perf1y[i]; })), mA = median(C.perf1y);
+    if (m1 != null && mA != null && n >= 3) f.push('Kurs über ein Jahr im Median ' + pctTxt(m1) + ', über alle ' + nf(N, 0) + ' Aktien im Datenstand ' + pctTxt(mA) + '.');
+    var near = all.filter(function (i) { return C.dist52wH[i] != null && C.dist52wH[i] >= -0.05; }), far = all.filter(function (i) { return C.dist52wH[i] != null && C.dist52wH[i] <= -0.3; });
+    if (near.length >= Math.max(2, n * 0.3)) f.push(near.length + ' von ' + n + ' notieren weniger als 5 % unter ihrem 52-Wochen-Hoch.');
+    else if (far.length >= Math.max(2, n * 0.3)) f.push(far.length + ' von ' + n + ' liegen mehr als 30 % unter ihrem 52-Wochen-Hoch.');
+    var wk = all.filter(function (i) { return C.perf1w[i] != null; }).sort(function (a, b) { return C.perf1w[b] - C.perf1w[a]; });
+    if (wk.length >= 3 && C.perf1w[wk[0]] > 0.02) f.push('Stärkste Woche: ' + C.n[wk[0]] + ' (' + fmt('perf1w', C.perf1w[wk[0]]) + ')' + (C.perf1w[wk[wk.length - 1]] < -0.02 ? ', schwächste: ' + C.n[wk[wk.length - 1]] + ' (' + fmt('perf1w', C.perf1w[wk[wk.length - 1]]) + ').' : '.'));
+    var soon = all.filter(function (i) { return C.repIn[i] != null && C.repIn[i] <= 14; }).sort(function (a, b) { return C.repIn[a] - C.repIn[b]; });
+    var just = all.filter(function (i) { return C.repAgo[i] != null && C.repAgo[i] <= 7; });
+    if (soon.length && r.s[0] !== 'repIn') f.push(soon.length === 1 ? names(soon) + ' legt voraussichtlich in den nächsten 14 Tagen Zahlen vor (geschätzt).' : soon.length + ' legen voraussichtlich in den nächsten 14 Tagen Zahlen vor (geschätzt), zuerst ' + names(soon) + '.');
+    if (just.length && r.s[0] !== 'repAgo') f.push(just.length === 1 ? names(just) + ' hat in den letzten 7 Tagen neue Zahlen gemeldet.' : just.length + ' haben in den letzten 7 Tagen neue Zahlen gemeldet, darunter ' + names(just) + '.');
+    var dv = all.filter(function (i) { return C.divYield[i] > 0; });
+    if (dv.length >= Math.max(3, n * 0.5) && r.s[0] !== 'divYield') f.push(dv.length + ' von ' + n + ' zahlen eine Dividende, Rendite im Median ' + plain('divYield', median(dv.map(function (i) { return C.divYield[i]; }))) + '.');
+    return f.slice(0, 5);
+  }
 
   /* ---------- PDF (A4 hoch, Heft-Design) ---------- */
   function pill(k, v) {
@@ -144,6 +191,24 @@
       '<div class="pod3">' + rows.slice(0, 3).map(function (i, n) { return '<div class="pc"><div class="pr"><span class="pn2">' + (n + 1) + '</span>' + plogo(i, 'b') + '</div>' + link(i, '<b>' + esc(C.n[i]) + '</b>') + '<span class="tk">' + C.s[i] + ' · ' + esc(D.sectors[C.sec[i]] || '') + '</span><div class="psp">' + pspark(i, 200, 46) + '</div><div class="pv"><span class="mu">' + esc(F[sf].l) + '</span>' + pill(sf, C[sf][i]) + '</div></div>'; }).join('') + '</div>' +
       (rows.length > 3 ? '<div class="h3">Plätze 4 bis ' + Math.min(TOPN, rows.length) + ' nach ' + esc(F[sf].l) + '</div><table class="t top8"><tbody>' + rows.slice(3, TOPN).map(function (i, n) { return '<tr><td class="rk">' + (n + 4) + '</td><td>' + link(i, plogo(i) + '<b>' + esc(C.n[i]) + '</b> <span class="tk">' + C.s[i] + '</span>') + '</td><td class="mu">' + esc(D.sectors[C.sec[i]] || '') + '</td><td class="r">' + pill(sf, C[sf][i]) + '</td></tr>'; }).join('') + '</tbody></table>' : '') +
       '</div>' + foot() + '</div>');
+    if (has('notes') && rows.length) {
+      var fx = facts(r, res), cal = '';
+      if (r.c.indexOf('repIn') >= 0 || r.s[0] === 'repIn') {
+        var byDay = {}; rows.filter(function (i) { return C.repIn[i] != null; }).forEach(function (i) { (byDay[C.repIn[i]] = byDay[C.repIn[i]] || []).push(i); });
+        var days = Object.keys(byDay).map(Number).sort(function (a, b) { return a - b; }).slice(0, 10);
+        if (days.length) cal = '<div class="h3">Voraussichtliche Termine nach Tag (geschätzt)</div><table class="t cal"><tbody>' + days.map(function (d) { return '<tr><td class="dd">' + dayDe(d, 1) + '</td><td>' + byDay[d].map(function (i) { return link(i, plogo(i) + '<b>' + esc(C.n[i]) + '</b> <span class="tk">' + C.s[i] + '</span>'); }).join('<br>') + '</td></tr>'; }).join('') + '</tbody></table>';
+      }
+      var secT = '';
+      if (r.b.indexOf('list:') !== 0 && r.b.indexOf('sec:') !== 0 && r.b !== 'wl' && res.all.length >= 20) {
+        var g = {}; res.all.forEach(function (i) { var k = secKey(i); (g[k] = g[k] || []).push(i); });
+        var gk = Object.keys(g).sort(function (a, b) { return (a === 'other') - (b === 'other') || g[b].length - g[a].length; });
+        var md = function (ids, k) { return median(ids.map(function (i) { return C[k][i]; })); };
+        secT = '<div class="h3">Die Treffer nach Sektor (Median)</div><table class="t"><thead><tr><th>Sektor</th><th class="r">Aktien</th><th class="r">1 Jahr</th><th class="r">KGV</th><th class="r">Umsatz +</th><th class="r">Nettomarge</th></tr></thead><tbody>' +
+          gk.map(function (k) { var ids = g[k]; return '<tr><td><b>' + esc(D.sectors[k] || 'Sonstige') + '</b></td><td class="r">' + ids.length + '</td><td class="r">' + pill('perf1y', md(ids, 'perf1y')) + '</td><td class="r">' + fmt('pe', md(ids, 'pe')) + '</td><td class="r">' + fmt('revGrowth', md(ids, 'revGrowth')) + '</td><td class="r">' + fmt('netMargin', md(ids, 'netMargin')) + '</td></tr>'; }).join('') + '</tbody></table>';
+      }
+      if (fx.length || cal || secT) pages.push('<div class="page">' + run_ + '<div class="pad"><span class="kick">Auf einen Blick</span><div class="h2">Was auffällt</div>' +
+        (fx.length ? '<ol class="fx">' + fx.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ol>' : '') + cal + secT + '</div>' + foot() + '</div>');
+    }
     if (has('chart') && rows.length > 1) {
       var top = rows.filter(function (i) { return C[sf][i] != null; }).slice(0, 12), mx = Math.max.apply(null, top.map(function (i) { return Math.abs(C[sf][i]); })) || 1;
       var bars = top.map(function (i) { var v = C[sf][i]; return '<div class="br"><span class="bn">' + link(i, esc(C.s[i])) + '</span><span class="bt"><i class="' + (v < 0 ? 'neg' : '') + '" style="width:' + (Math.abs(v) / mx * 100).toFixed(1) + '%"></i></span><span class="bv">' + fmt(sf, v) + '</span></div>'; }).join('');
@@ -184,7 +249,8 @@
         '<div class="h3">Hinweise</div><p class="sm">Dieser Report ist eine Trefferliste nach den oben genannten, von der Nutzerin oder dem Nutzer eingestellten Regeln. Er beschreibt Kennzahlen und Kursverhalten zum Datenstand. Er ist keine Anlageberatung, keine Empfehlung und enthält kein Kursziel. Quant-Faktoren sind relative Kennzahlen innerhalb des Universums und keine Wahrscheinlichkeiten. Wertentwicklungen der Vergangenheit sagen nichts über die Zukunft.</p>' +
         '</div>' + foot() + '</div>');
     }
-    $('#pdf').innerHTML = '<div class="sheets">' + pages.join('') + '</div>';
+    lastHtml = '<div class="sheets">' + pages.join('') + '</div>';
+    $('#pdf').innerHTML = lastHtml;
     [].forEach.call(document.querySelectorAll('#pdf .pn'), function (e, i, a) { e.textContent = (i + 1) + ' / ' + a.length; });
     fit();
   }
@@ -201,5 +267,6 @@
   window.addEventListener('resize', fit);
 
   window.VUR = { F: F, C: C, D: D, run: run, enc: enc, dec: dec, fmt: fmt, limit: limit, nf: nf, ruleText: ruleText, baseLabel: baseLabel, dateDe: dateDe, watchlist: watchlist, store: store,
+    names: NAMES, facts: facts, dayDe: dayDe, html: function () { return lastHtml; }, number: function () { [].forEach.call(document.querySelectorAll('#pdf .pn'), function (e, i, a) { e.textContent = (i + 1) + ' / ' + a.length; }); },
     pdf: function (r) { cur = r; res = run(r); renderPdf(); return res; } };
 })();

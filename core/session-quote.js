@@ -27,6 +27,7 @@
 })(typeof globalThis !== "undefined" ? globalThis : this, function (root) {
   "use strict";
 
+  var INDEX = "/quant/data/market/intraday/index.json";
   var PATTERN = "/quant/data/market/intraday/<sessionDate>/<securityId>.json";
   /* Vortagesschluss des Snapshots und veröffentlichter Schluss müssen zusammenpassen; sonst fehlt eine Sitzung
      (veralteter Schluss) oder ein Split liegt dazwischen - dann kein vorläufiger Kurs, es gilt der amtliche. */
@@ -97,11 +98,25 @@
   /** „09.12.2026“ (Kopfdatum der Seiten) -> „2026-12-09“; kurze Formen ohne Jahr gelten nicht (kein geratenes Jahr). */
   function deDay(s) { var m = /^(\d{2})\.(\d{2})\.(\d{4})$/.exec(String(s || "").trim()); return m ? m[3] + "-" + m[2] + "-" + m[1] : null; }
 
+  /**
+   * Veränderung eines Chart-Zeitraums, solange der Kopf den vorläufigen Kurs q zeigt (Steuerung 11.12.2026: nie gemischt).
+   * range: {id, pct} aus dem Chart; die Tagesschluss-Reihe des Charts endet am veröffentlichten Schluss (q.base).
+   * 1T/1D: die Veränderung des vorläufigen Kurses zum Vortag; jede andere Spanne: vom ersten Punkt bis zum vorläufigen Kurs,
+   * ((1 + pct) · q.value / q.base − 1). Ohne q oder ohne Prozent bleibt range.pct.
+   */
+  function rangePct(range, q) {
+    var pct = range && range.pct;
+    if (!q || !isNum(q.value) || !isNum(q.base) || q.base <= 0) return pct;
+    var id = range && range.id;
+    if (id === "1T" || id === "1D") return q.changePct;
+    if (!isNum(pct)) return pct;
+    return ((1 + pct / 100) * q.value / q.base - 1) * 100;
+  }
+
   /* ----------------------------------------------------------------- Laden
-     Kein Verzeichnis (index.json, 600 KB): gebraucht wird nur die Sitzung NACH dem veröffentlichten Schluss. Gefragt wird
-     deshalb direkt nach den Werktagen nach dem Schlussdatum bis heute (New York; heute erst ab der Eröffnung), jüngster
-     zuerst, höchstens drei. Liegt kein Werktag dazwischen (amtlicher Schluss aktuell, vor der Eröffnung, Wochenende),
-     gibt es keine Anfrage. Meldet die Seite eine eigene Quelle an (registerSource; der Tagesverlauf-Hub
+     Gebraucht wird nur die Sitzung NACH dem veröffentlichten Schluss: die Werktage nach dem Schlussdatum bis heute (New
+     York; heute erst ab der Eröffnung), jüngster zuerst, höchstens drei. Liegt kein Werktag dazwischen (amtlicher Schluss
+     aktuell, vor der Eröffnung, Wochenende), gibt es keine Anfrage; sonst Verzeichnis und die eine Datei, die es nennt. Meldet die Seite eine eigene Quelle an (registerSource; der Tagesverlauf-Hub
      discover/ui/live-hub.js auf der Quant-Aktienseite), liest der Kopf deren Snapshot mit, statt selbst zu laden. */
   var cache = {};
   function fetchJSON(path) {
@@ -145,12 +160,21 @@
     if (!t || !days.length) return Promise.resolve(null);
     var key = t + "|" + after, hit = cache[key];
     if (hit && Date.now() - hit.at < 60000) return hit.p;
+    /* Nur Dateien, die das Verzeichnis nennt (index.json: entries = laufender Umfang, available = je Sitzung): ein Titel
+       ausserhalb des laufenden Umfangs hat waehrend der Sitzung keine Datei, ein blinder Abruf waere ein 404 (QA, Konsole).
+       Das Verzeichnis wird nur geladen, wenn nach dem Schluss eine Sitzung liegen kann (days), und teilt sich den
+       Zwischenspeicher mit dem 1T-Chart der Seite (getJSON). */
     function direct() {
-      if (!I || !I.securityIdForTicker) return Promise.resolve(null);
-      var id = I.securityIdForTicker(t);
-      return days.reduce(function (pr, day) {
-        return pr.then(function (s) { return s || Promise.resolve(get(PATTERN.replace("<sessionDate>", day).replace("<securityId>", id))).catch(function () { return null; }); });
-      }, Promise.resolve(null));
+      return Promise.resolve(get(INDEX)).then(function (ix) {
+        if (!ix) return null;
+        var e = ix.entries && ix.entries[t], path = e && e.path && e.sessionDate > after ? e.path : null;
+        if (!path && ix.available) {
+          var id = (ix.idExceptions && ix.idExceptions[t]) || (I && I.securityIdForTicker ? I.securityIdForTicker(t) : null);
+          for (var i = 0; i < days.length && !path && id; i++) if ((ix.available[days[i]] || []).indexOf(t) >= 0)
+            path = String(ix.pathPattern || PATTERN).replace("<sessionDate>", days[i]).replace("<securityId>", id);
+        }
+        return path ? get(path) : null;
+      }).catch(function () { return null; });
     }
     var p = new Promise(function (done) {
       var bis = Date.now() + (o.waitSource || 0);
@@ -178,17 +202,24 @@
    */
   function attach(head, ticker, initial, opt) {
     if (!head || typeof head.setPrice !== "function" || head.__vuSessionQuote) return head;
-    var set = head.setPrice, last = null;
+    var set = head.setPrice, setR = typeof head.setRange === "function" ? head.setRange : null, last = null, q = null, range = null;
     head.__vuSessionQuote = true;
+    /* Zeitraum-Pille (setRange): zeigt der Kopf den vorläufigen Kurs, rechnet jede Spanne gegen genau diesen Kurs (rangePct). */
+    function paintRange() { if (setR) setR.call(head, range && q ? Object.assign({}, range, { pct: rangePct(range, q) }) : range); }
+    if (setR) head.setRange = function (r) { range = r; paintRange(); };
     head.setPrice = function (p) {
-      last = p;
+      last = p; q = null;
       set.call(head, p);
+      paintRange();
       var day = p && (isDay(p.date) ? p.date : deDay(p.at));
       if (!p || p.kind !== "close" || !day || p.currency && p.currency !== "USD") return;
       loadSnapshot(ticker, day, opt).then(function (s) {
         if (last !== p) return;
-        var q = provisional({ value: p.value, date: day }, s);
-        if (q) set.call(head, headPrice(q, "USD"));
+        var x = provisional({ value: p.value, date: day }, s);
+        if (!x) return;
+        q = x;
+        set.call(head, headPrice(q, "USD"));
+        paintRange();
       });
     };
     if (initial) head.setPrice(initial);
@@ -196,5 +227,5 @@
   }
 
   return { provisional: provisional, headPrice: headPrice, regularPoints: regularPoints, berlinTime: berlinTime,
-    loadSnapshot: loadSnapshot, registerSource: registerSource, sessionsAfter: sessionsAfter, load: load, attach: attach, BASE_TOLERANCE: BASE_TOLERANCE };
+    rangePct: rangePct, loadSnapshot: loadSnapshot, registerSource: registerSource, sessionsAfter: sessionsAfter, load: load, attach: attach, BASE_TOLERANCE: BASE_TOLERANCE };
 });

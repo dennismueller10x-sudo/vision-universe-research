@@ -4,13 +4,15 @@
 //   RP-3  Seite: Rahmen, Reihenfolge der Skripte, PDF-Regeln nur in #pdf, Release-Bau schreibt den Datenstand
 //   RP-5  PDF nur im Leser der App (Owner 07.12.2026): Vollbild, kein Drucken, kein Speichern als Datei, kein Teilen
 //   RP-4  Wortwahl: keine Empfehlung, kein Kursziel, kein Signal
+//   RP-6  Termine und Dividende (eigene Schätzung aus dem Berichtsrhythmus), Sektor als Grundmenge, Was auffällt, Ausgaben
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readFileSync, mkdtempSync, mkdirSync, writeFileSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import vm from 'node:vm';
-import { buildReportData, SCHEMA } from '../producer/build-data.mjs';
+import { buildReportData, reportCalendar, SCHEMA } from '../producer/build-data.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../../..');
 const read = (p) => readFileSync(join(root, p), 'utf8');
@@ -30,7 +32,7 @@ function universe() {
   for (const k of COLS) cols[k] = rows.map((r) => (k in r ? r[k] : null));
   return { schema: 'vu-screener-universe-1.0.0', asOf: '2026-12-04', fundamentalsAsOf: '2026-12-03', count: rows.length, cols, dict: { sectors: ['Technologie'] }, factorPublication: { compositeAllowed: false } };
 }
-const data = buildReportData({ root, uni: universe() });
+const data = buildReportData({ root, uni: universe(), consumerDir: join(tmpdir(), 'vu-rp-keine-sec-daten') }); // ohne SEC-Daten: Termine und Dividende leer
 
 test('RP-1 · Erzeuger: Schema, Mindestgröße, eigene Rechnung nur in Grenzen, Kurse nur als Form', () => {
   assert.equal(data.schema, SCHEMA);
@@ -100,4 +102,40 @@ test('RP-5 · PDF nur im Vollbild-Leser der App: kein Drucken, kein Speichern al
   assert.match(css, /body\.pv #pdf \.rd-zm a\{pointer-events:none\}/, 'Verweise in den Seiten führen im Leser nicht weg');
   for (const id of ['rdx', 'rdp', 'rdn', 'rdtrack']) assert.ok(app.includes(id), 'Leser-Teil ' + id);
   assert.ok(!/In der App öffnen|Rezept dieses Reports/.test(core), 'keine Hinweise für weitergegebene PDFs');
+});
+
+test('RP-6 · Termine, Dividende, Sektor, Was auffällt, Ausgaben', () => {
+  // Berichtsrhythmus: jüngster Zeitraum Q3 (Ende 27.09., eingereicht 05.11. = 39 Tage), Q4 des Vorjahres endete am 28.12.
+  // Nächstes Quartalsende 27.12. (+364 Tage), Jahresbericht 20 Tage länger: 59 Tage -> 24.02.; ältere Zeiträume tragen das Datum der Wiederholung
+  const tmp = mkdtempSync(join(tmpdir(), 'vu-rp6-'));
+  try {
+    const dir = join(tmp, 'consumer'); mkdirSync(dir, { recursive: true });
+    const q = [[2025, 'Q4', '2025-12-28', 1, '2026-11-05'], [2026, 'Q1', '2026-03-29', 1, '2026-11-05'], [2026, 'Q2', '2026-06-28', 1, '2026-11-05'], [2026, 'Q3', '2026-09-27', 1, '2026-11-05']];
+    writeFileSync(join(dir, 'CIK1.json'), JSON.stringify({ tickers: ['AAPL'], quarterly: { revenue: q }, annual: { dividends_paid: [[2025, 'FY', '2025-12-28', -2e9, '2026-02-20']] } }));
+    writeFileSync(join(dir, 'CIK2.json'), JSON.stringify({ tickers: ['ALT'], quarterly: { revenue: [[2019, 'Q1', '2019-03-31', 1, '2019-05-01']] }, annual: { dividends_paid: [[2018, 'FY', '2018-12-31', -1e9, '2019-02-20']] } }));
+    const r = reportCalendar({ dir, tickers: ['AAPL', 'ALT'], asOf: '2026-12-04' });
+    assert.equal(r.ago.AAPL, 29, 'gemeldet vor 29 Tagen (05.11.)');
+    assert.equal(r.next.AAPL, 82, 'geschätzt 24.02.2027');
+    assert.equal(r.div.AAPL, 2e9);
+    assert.equal(r.next.ALT, undefined, 'überfällige Schätzung bleibt leer');
+    assert.equal(r.div.ALT, undefined, 'alte Dividende zählt nicht');
+  } finally { rmSync(tmp, { recursive: true, force: true }); }
+
+  const V = core({ 'vu-discover-watchlist-v1': '[]' });
+  for (const k of ['divYield', 'repIn', 'repAgo', 'perf1w', 'divYrs']) assert.ok(Array.isArray(V.C[k]) && V.C[k].length === 3, 'Spalte ' + k);
+  assert.ok(V.C.repIn.every((v) => v === null) && V.C.divYield.every((v) => v === null), 'ohne SEC-Daten nichts erfunden');
+  V.C.repIn[0] = 3; V.C.repAgo[1] = 2; V.C.sec = ['tech', 'tech', 'fin']; V.D.sectors = { tech: 'Technologie', fin: 'Finanzen' };
+  assert.equal(V.fmt('repIn', 3), '~ Mo 07.12.', 'Schätzung als Tag mit Tilde');
+  assert.equal(V.fmt('repAgo', 2), 'Mi 02.12.');
+  assert.equal(V.fmt('divYrs', 12), '12 Jahren');
+  const base = { t: 'T', sub: '', c: ['repIn'], s: ['repIn', 1], n: 25, k: ['cover'] };
+  assert.deepEqual(Array.from(V.run({ ...base, b: 'all', f: [['repIn', 'lte', 7]] }).all, (i) => V.C.s[i]), ['NVDA'], 'feste Bedingung in Tagen');
+  assert.deepEqual(Array.from(V.run({ ...base, b: 'sec:tech', f: [] }).all, (i) => V.C.s[i]).sort(), ['AAPL', 'NVDA'], 'Sektor als Grundmenge');
+  assert.match(V.ruleText({ ...base, b: 'sec:fin', f: [] }), /^Sektor Finanzen/);
+  const fx = V.facts({ ...base, b: 'all', s: ['perf1y', -1], f: [] }, V.run({ ...base, b: 'all', f: [] }));
+  assert.ok(fx.some((t) => /NVIDIA legt voraussichtlich/.test(t)) && fx.some((t) => /Apple hat in den letzten 7 Tagen/.test(t)), 'Was auffällt nennt Termine');
+  for (const t of fx) assert.ok(!/Empfehlung|Kursziel|\bSignal\b|kaufen|verkaufen/i.test(t), 'beschreibend: ' + t);
+  const app = read('reports/app.js');
+  assert.match(app, /localStorage\.setItem\('vu-rs-ed'/, 'Ausgaben liegen nur im Gerät');
+  assert.ok(app.includes('rdkeep') && app.includes("'#/alle-themen'"), 'Ablegen im Leser, Seite mit allen Themen');
 });

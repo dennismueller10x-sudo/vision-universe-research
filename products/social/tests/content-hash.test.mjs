@@ -115,3 +115,14 @@ test("CH-R · Ein Reel hat einen eigenen Abdruck; die Videoadresse zaehlt, ein l
     Repo.contentHash({ contentId: "p", imageUrl: "https://x.invalid/p.jpg", videoUrl: "", caption: "t" }));
   assert.equal(Repo.contentHash(a), await workerHash(a));
 });
+
+test("CH-S · Eine Story hat einen eigenen Abdruck; Bild und Carousel bleiben unveraendert", async () => {
+  const bild = { contentId: "s", imageUrl: "https://x.invalid/1.jpg", caption: "" };
+  const story = Object.assign({}, bild, { mediaType: "STORIES" });
+  const mehr = { contentId: "s", imageUrl: "https://x.invalid/1.jpg",
+    imageUrls: ["https://x.invalid/1.jpg", "https://x.invalid/2.jpg"], mediaType: "STORIES", caption: "" };
+  assert.notEqual(Repo.contentHash(bild), Repo.contentHash(story));
+  assert.equal(Repo.contentHash(bild), Repo.contentHash(Object.assign({}, bild, { mediaType: "REELS" })));
+  assert.equal(Repo.contentHash(story), await workerHash(story));
+  assert.equal(Repo.contentHash(mehr), await workerHash(mehr));
+});
