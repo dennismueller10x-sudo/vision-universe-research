@@ -1,0 +1,326 @@
+#!/usr/bin/env node
+/* =========================================================================
+   Instagram-Story aus Marktbriefing und News (www.visionuniverse.de)
+
+     node products/social/producer/ig-story.mjs build   --out <ordner> [--news 2] [--date JJJJ-MM-TT]
+     node products/social/producer/ig-story.mjs prepare --out <ordner>
+
+   build    liest die LIVE-Seite (das, was Leser sehen): das juengste Marktbriefing
+            und die juengsten News-Artikel, baut daraus Story-Bilder 1080x1920 (JPEG)
+            und schreibt <ordner>/story.json. Veroeffentlicht nichts, ruft keinen
+            Worker auf.
+   prepare  schickt die Bilder an den Social-Worker (/social/story/prepare). Der
+            legt eine Karte im Approval Center an. Veroeffentlicht wird
+            AUSSCHLIESSLICH dort, durch den Owner. Dieses Skript hat bewusst keinen
+            publish-Befehl. Der Admin-Schluessel kommt aus der Umgebung
+            (VU_SOCIAL_ADMIN_KEY), nie aus Datei oder Argument.
+
+   Texte und Zahlen werden nur uebernommen, nie umformuliert oder ergaenzt:
+   Titel, Einleitung und Kennzahlen-Chips des Briefings, Titel, Beschreibung und
+   Bild der Artikel. Was die Seite nicht sagt, steht auch nicht auf der Story.
+
+   Playwright: aus PLAYWRIGHT_MODULE (Pfad zu playwright/index.mjs) oder "playwright".
+   ========================================================================= */
+import { mkdirSync, readFileSync, writeFileSync, existsSync } from "node:fs";
+import { join, dirname, resolve } from "node:path";
+import { fileURLToPath, pathToFileURL } from "node:url";
+import { createHash } from "node:crypto";
+
+const HIER = dirname(fileURLToPath(import.meta.url));
+const ROOT = resolve(HIER, "../../..");
+export const SITE = "https://www.visionuniverse.de";
+
+/* ------------------------------------------------------------- Parser */
+
+const ENT = { amp: "&", lt: "<", gt: ">", quot: "\"", apos: "'", nbsp: " " };
+export function entity(text) {
+  return String(text || "")
+    .replace(/&#x([0-9a-f]+);/gi, (_, h) => String.fromCodePoint(parseInt(h, 16)))
+    .replace(/&#(\d+);/g, (_, d) => String.fromCodePoint(Number(d)))
+    .replace(/&([a-z]+);/gi, (m, n) => (n.toLowerCase() in ENT ? ENT[n.toLowerCase()] : m));
+}
+const ohneTags = (html) => entity(String(html || "").replace(/<[^>]+>/g, " ")).replace(/\s+/g, " ").trim();
+
+export function meta(html, name) {
+  const re = new RegExp(`<meta\\s+(?:property|name)="${name.replace(/[.:]/g, "\\$&")}"\\s+content="([^"]*)"`, "i");
+  const m = String(html).match(re);
+  return m ? entity(m[1]) : null;
+}
+
+/** Links auf Artikel in der Reihenfolge der News-Seite, ohne Doppelte. */
+export function newsLinks(html) {
+  const out = [];
+  for (const m of String(html).matchAll(/href="(\/news\/[a-z0-9][a-z0-9-]*\/)"/g)) {
+    if (!out.includes(m[1])) out.push(m[1]);
+  }
+  return out;
+}
+
+/** Links auf Briefing-Ausgaben (JJJJ-MM-TT), juengste zuerst. */
+export function briefingDates(html) {
+  const out = new Set();
+  for (const m of String(html).matchAll(/marktbriefing\/(\d{4}-\d{2}-\d{2})\/|href="(\d{4}-\d{2}-\d{2})\/"/g)) out.add(m[1] || m[2]);
+  return [...out].sort().reverse();
+}
+
+/** Der Kopf einer Briefing-Ausgabe: Zeile, Titel, Einleitung, Chips. */
+export function parseBriefing(html) {
+  const s = String(html);
+  const eye = (s.match(/<p class="mb-eye">([\s\S]*?)<\/p>/) || [])[1];
+  const h1 = (s.match(/<h1 class="mb-claim[^"]*">([\s\S]*?)<\/h1>/) || [])[1];
+  const say = (s.match(/<p class="mb-say">([\s\S]*?)<\/p>/) || [])[1];
+  const chipsHtml = (s.match(/<div class="mb-chips">([\s\S]*?)<\/div><div class="mb-acts">/) || [])[1] || "";
+  const chips = [...chipsHtml.matchAll(/<div class="mb-chip">([\s\S]*?)<b[^>]*>([\s\S]*?)<\/b><\/div>/g)]
+    .map((m) => ({ label: ohneTags(m[1]), value: ohneTags(m[2]), negativ: /^[−-]/.test(ohneTags(m[2])) }));
+  if (!h1 || !say) return null;
+  const einleitung = ohneTags(say);
+  /* Saetze an ". " + Grossbuchstabe trennen - "1,3 %" oder "S&P 500" bleiben ganz. */
+  const saetze = einleitung.split(/(?<=\.)\s+(?=[A-ZÄÖÜ])/).map((x) => x.trim()).filter(Boolean);
+  return {
+    zeile: ohneTags(eye).replace(/^Marktbriefing\s*·\s*/i, "").replace(/\s+\d{4}$/, ""),
+    titel: ohneTags(h1), saetze, chips: chips.slice(0, 4)
+  };
+}
+
+/** Ein Artikel aus seinen eigenen Meta-Angaben. */
+export function parseArticle(html, path) {
+  const titel = meta(html, "og:title");
+  if (!titel) return null;
+  /* "Dell faellt um fast 9 Prozent: Was ..." -> Marke "Dell faellt um fast 9 Prozent", Titel "Was ...".
+     Nur wenn der Teil vor dem Doppelpunkt kurz ist; sonst bleibt der Titel ganz. */
+  const i = titel.indexOf(": ");
+  const geteilt = i > 2 && i <= 42;
+  return {
+    path, url: SITE + path,
+    marke: geteilt ? titel.slice(0, i) : null,
+    titel: geteilt ? titel.slice(i + 2) : titel,
+    teaser: meta(html, "og:description") || meta(html, "description") || "",
+    bild: meta(html, "og:image"),
+    veroeffentlicht: meta(html, "article:published_time")
+  };
+}
+
+export function contentIdFor(datum, teile) {
+  const h = createHash("sha256").update(JSON.stringify(teile)).digest("hex").slice(0, 8);
+  return "story_" + datum + "_" + h;
+}
+
+/* ------------------------------------------------------------- Seite holen */
+
+async function holen(url) {
+  const r = await fetch(url, { headers: { "user-agent": "VisionUniverse-Story/1.0" }, redirect: "follow" });
+  if (!r.ok) throw new Error("HTTP " + r.status + " fuer " + url);
+  return await r.text();
+}
+
+async function bildAlsDataUrl(url) {
+  const r = await fetch(url);
+  if (!r.ok) throw new Error("Bild HTTP " + r.status + ": " + url);
+  const typ = r.headers.get("content-type") || "image/jpeg";
+  return "data:" + typ + ";base64," + Buffer.from(await r.arrayBuffer()).toString("base64");
+}
+
+export async function sammeln({ anzahlNews = 2, heute = new Date(), maxBriefingAlterTage = 2 } = {}) {
+  const index = await holen(SITE + "/news/");
+  const kandidaten = [];
+  for (const p of newsLinks(index).slice(0, 8)) {
+    try { const a = parseArticle(await holen(SITE + p), p); if (a) kandidaten.push(a); } catch (err) { /* naechster */ }
+  }
+  kandidaten.sort((a, b) => String(b.veroeffentlicht || "").localeCompare(String(a.veroeffentlicht || "")));
+  const news = kandidaten.slice(0, anzahlNews);
+
+  let briefing = null;
+  const daten = briefingDates(await holen(SITE + "/marktbriefing/"));
+  if (daten.length) {
+    const alter = (heute - new Date(daten[0] + "T22:00:00Z")) / 86400000;
+    /* Ein Briefing von vorgestern ist keine Tagesnachricht mehr (Wochenende: Freitag zaehlt bis Sonntag). */
+    const grenze = maxBriefingAlterTage + ([0, 1].includes(heute.getUTCDay()) ? 1.5 : 0);
+    if (alter <= grenze) {
+      const b = parseBriefing(await holen(SITE + "/marktbriefing/" + daten[0] + "/"));
+      if (b) briefing = Object.assign(b, { datum: daten[0], url: SITE + "/marktbriefing/" + daten[0] + "/" });
+    }
+  }
+  return { briefing, news };
+}
+
+/* ------------------------------------------------------------- Gestaltung */
+
+const esc = (t) => String(t == null ? "" : t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;" }[c]));
+/* "4,8 %" nicht umbrechen. */
+const nb = (t) => esc(t).replace(/(\d) %/g, "$1&nbsp;%");
+
+export function slidesHtml({ briefing, news }, assets) {
+  const n = (briefing ? 1 : 0) + news.length;
+  const prog = (k) => `<div class="prog">${Array.from({ length: n }, (_, i) => `<i class="${i <= k ? "on" : ""}"></i>`).join("")}</div>`;
+  const slides = [];
+  if (briefing) {
+    slides.push(`<div class="s lime">${prog(slides.length)}<div class="logo"><img src="${assets.logo}" alt=""></div>
+ <div class="inhalt"><div class="kick">Marktbriefing</div><div class="date">${esc(briefing.zeile)}</div>
+ <h1>${nb(briefing.titel)}</h1>
+ <div class="pills">${briefing.chips.map((c) => `<div class="pill">${esc(c.label)}<b class="${c.negativ ? "neg" : ""}">${nb(c.value)}</b></div>`).join("")}</div>
+ <ul>${briefing.saetze.slice(0, 4).map((x) => `<li>${nb(x)}</li>`).join("")}</ul></div>
+ <div class="cta">Briefing · Link in Bio <span>visionuniverse.de/marktbriefing</span></div></div>`);
+  }
+  news.forEach((a) => {
+    slides.push(`<div class="s dark">${prog(slides.length)}<div class="logo"><img src="${assets.logo}" alt=""></div>
+ <div class="inhalt"><div class="kick">News</div>
+ ${a.bildData ? `<div class="img" style="background-image:url(${a.bildData})"></div>` : ""}
+ ${a.marke ? `<div class="big${a.marke.length > 18 ? " lang" : ""}">${nb(a.marke)}</div>` : ""}
+ <h1>${nb(a.titel)}</h1><p class="teaser">${nb(a.teaser)}</p></div>
+ <div class="cta">Artikel lesen · Link in Bio <span>visionuniverse.de/news</span></div></div>`);
+  });
+  return `<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><style>
+@font-face{font-family:Inter;src:url(${assets.font}) format("woff2");font-weight:100 900}
+*{box-sizing:border-box;margin:0;padding:0}body{font-family:Inter,sans-serif;background:#222}
+.s{width:1080px;height:1920px;position:relative;overflow:hidden;padding:250px 80px 0}
+.lime{background:#c8f531;color:#000}.dark{background:#000;color:#fff}
+/* Die Logodatei hat breiten Rand (Inhalt 1052x85 von 1086x362): ausgeschnitten statt verkleinert. */
+.logo{position:absolute;top:150px;left:80px;height:42px;width:520px;overflow:hidden}
+.logo img{height:179px;margin:-60px 0 0 -8px}.dark .logo img{filter:invert(1)}
+.prog{position:absolute;top:110px;left:80px;right:80px;display:flex;gap:10px}
+.prog i{flex:1;height:6px;border-radius:3px;background:rgba(0,0,0,.2)}.dark .prog i{background:rgba(255,255,255,.25)}
+.prog i.on{background:#000}.dark .prog i.on{background:#c8f531}
+.kick{display:flex;align-items:center;gap:16px;font-weight:800;font-size:34px;letter-spacing:.12em;text-transform:uppercase;margin-top:60px}
+.kick:before{content:"";width:20px;height:20px;border-radius:50%;background:currentColor}.dark .kick{color:#c8f531}
+.date{font-weight:600;font-size:36px;opacity:.7;margin-top:22px}
+h1{font-weight:900;font-size:112px;line-height:.98;letter-spacing:-.035em;margin-top:44px}.dark h1{font-size:84px}
+.pills{display:flex;flex-wrap:wrap;gap:20px;margin-top:48px}
+.pill{background:#000;color:#fff;border-radius:999px;padding:22px 34px;font-weight:700;font-size:40px}
+.pill b{color:#c8f531;font-weight:800;margin-left:10px}.pill b.neg{color:#fff}
+ul{list-style:none;margin-top:44px}
+li{font-size:38px;line-height:1.3;font-weight:500;padding:20px 0 20px 50px;border-top:3px solid rgba(0,0,0,.15);position:relative}
+li:before{content:"";position:absolute;left:0;top:36px;width:18px;height:18px;border-radius:50%;background:#000}
+.img{width:100%;height:430px;border-radius:44px;background-size:cover;background-position:center;margin-top:60px}
+.big{display:inline-block;margin-top:48px;background:#c8f531;color:#000;font-weight:900;font-size:76px;line-height:1.05;letter-spacing:-.03em;border-radius:28px;padding:10px 34px}
+.big.lang{font-size:60px}
+p.teaser{font-size:38px;line-height:1.36;margin-top:36px;color:#d6d6d6}
+.cta{position:absolute;left:80px;right:80px;bottom:220px;border-radius:44px;padding:32px 48px;display:flex;flex-direction:column;align-items:flex-start;gap:8px;font-weight:800;font-size:42px}
+.lime .cta{background:#000;color:#fff}.dark .cta{background:#c8f531;color:#000}
+.cta span{font-weight:600;opacity:.75;font-size:36px;white-space:nowrap}
+</style></head><body>${slides.join("\n")}</body></html>`;
+}
+
+/* Text verkleinern, bis er ueber dem Hinweis unten endet. Laeuft im Browser. */
+function passeAn() {
+  const fertig = [];
+  for (const s of document.querySelectorAll(".s")) {
+    const inhalt = s.querySelector(".inhalt");
+    const cta = s.querySelector(".cta");
+    const grenze = () => cta.getBoundingClientRect().top - s.getBoundingClientRect().top - 40;
+    const unten = () => inhalt.getBoundingClientRect().bottom - s.getBoundingClientRect().top;
+    const stufen = [["h1", 6, 56], [".teaser", 2, 28], ["li", 2, 30], [".big", 4, 48], [".img", 30, 240]];
+    let runde = 0;
+    while (unten() > grenze() && runde < 200) {
+      runde += 1;
+      let geaendert = false;
+      for (const [sel, schritt, min] of stufen) {
+        for (const el of s.querySelectorAll(sel)) {
+          const prop = sel === ".img" ? "height" : "fontSize";
+          const wert = parseFloat(getComputedStyle(el)[prop]);
+          if (wert - schritt >= min) { el.style[prop] = (wert - schritt) + "px"; geaendert = true; }
+        }
+        if (unten() <= grenze()) break;
+      }
+      if (!geaendert) break;
+    }
+    fertig.push(unten() <= grenze());
+  }
+  return fertig;
+}
+
+export async function rendern(daten, outDir) {
+  const mod = process.env.PLAYWRIGHT_MODULE ? pathToFileURL(process.env.PLAYWRIGHT_MODULE).href : "playwright";
+  const { chromium } = await import(mod);
+  const assets = {
+    logo: "data:image/png;base64," + readFileSync(join(ROOT, "assets/vision-universe-logo-web.png")).toString("base64"),
+    font: "data:font/woff2;base64," + readFileSync(join(ROOT, "assets/fonts/inter-latin.woff2")).toString("base64")
+  };
+  const html = slidesHtml(daten, assets);
+  writeFileSync(join(outDir, "story.html"), html);
+  const browser = await chromium.launch();
+  try {
+    const page = await browser.newPage({ viewport: { width: 1080, height: 1920 }, deviceScaleFactor: 1 });
+    await page.setContent(html, { waitUntil: "load" });
+    await page.evaluate(() => document.fonts.ready);
+    const passt = await page.evaluate(passeAn);
+    const dateien = [];
+    const slides = await page.$$(".s");
+    for (let i = 0; i < slides.length; i += 1) {
+      const datei = join(outDir, `story-${i + 1}.jpg`);
+      await slides[i].screenshot({ path: datei, type: "jpeg", quality: 90 });
+      dateien.push(datei);
+    }
+    return { dateien, passt };
+  } finally { await browser.close(); }
+}
+
+/* ------------------------------------------------------------- Befehle */
+
+export function parseArgs(argv) {
+  const out = { _: [] };
+  for (let i = 0; i < argv.length; i += 1) {
+    const a = argv[i];
+    if (a.startsWith("--")) out[a.slice(2)] = argv[i + 1] !== undefined && !argv[i + 1].startsWith("--") ? argv[++i] : true;
+    else out._.push(a);
+  }
+  return out;
+}
+
+async function build(args) {
+  const out = resolve(String(args.out || "story-out"));
+  mkdirSync(out, { recursive: true });
+  const heute = args.date ? new Date(args.date + "T12:00:00Z") : new Date();
+  const daten = await sammeln({ anzahlNews: Number(args.news || 2), heute });
+  if (!daten.briefing && !daten.news.length) throw new Error("Weder Briefing noch News gefunden - keine Story.");
+  for (const a of daten.news) a.bildData = a.bild ? await bildAlsDataUrl(a.bild).catch(() => null) : null;
+  const { dateien, passt } = await rendern(daten, out);
+  const datum = heute.toISOString().slice(0, 10);
+  const quellen = [daten.briefing && daten.briefing.url, ...daten.news.map((a) => a.url)].filter(Boolean);
+  const labels = [daten.briefing && ("Marktbriefing: " + daten.briefing.titel), ...daten.news.map((a) => (a.marke ? a.marke + ": " : "") + a.titel)].filter(Boolean);
+  const story = {
+    contentId: contentIdFor(datum, quellen.concat(dateien.map((d) => createHash("sha256").update(readFileSync(d)).digest("hex")))),
+    datum, title: "Story " + datum + ": " + (daten.briefing ? "Marktbriefing + " : "") + daten.news.length + " News",
+    frames: dateien.map((d, i) => ({ file: d.split("/").pop(), label: labels[i] || null, source: quellen[i] || null })),
+    textFits: passt
+  };
+  writeFileSync(join(out, "story.json"), JSON.stringify(story, null, 2) + "\n");
+  console.log(JSON.stringify(story, null, 2));
+  if (passt.some((p) => !p)) console.error("::warning::Auf mindestens einem Bild passt der Text auch verkleinert nicht ganz.");
+}
+
+async function prepare(args) {
+  const out = resolve(String(args.out || "story-out"));
+  const key = process.env.VU_SOCIAL_ADMIN_KEY;
+  if (!key) { console.error("VU_SOCIAL_ADMIN_KEY ist nicht gesetzt (Umgebung, nicht Datei)."); process.exit(3); }
+  if (!existsSync(join(out, "story.json"))) throw new Error("Zuerst build: " + join(out, "story.json") + " fehlt.");
+  const story = JSON.parse(readFileSync(join(out, "story.json"), "utf8"));
+  const base = String(process.env.VU_SOCIAL_WORKER_URL || "https://social.visionuniverse.de").replace(/\/+$/, "");
+  const body = { contentId: story.contentId, title: story.title,
+    frames: story.frames.map((f) => ({ label: f.label, jpegBase64: readFileSync(join(out, f.file)).toString("base64") })) };
+  const res = await fetch(base + "/social/story/prepare", { method: "POST",
+    headers: { authorization: "Bearer " + key, "content-type": "application/json" }, body: JSON.stringify(body) });
+  const antwort = await res.json().catch(() => ({}));
+  console.log(JSON.stringify(antwort, null, 2));
+  writeFileSync(join(out, "prepare.json"), JSON.stringify(antwort, null, 2) + "\n");
+  if (process.env.GITHUB_STEP_SUMMARY && antwort.prepared) {
+    writeFileSync(process.env.GITHUB_STEP_SUMMARY, [
+      "## Story wartet auf Freigabe", "",
+      "Freigeben: " + antwort.approvalUrl, "",
+      ...antwort.imageUrls.map((u, i) => `${i + 1}. ${story.frames[i].label || ""}  \n   ![Bild ${i + 1}](${u})`), ""
+    ].join("\n"), { flag: "a" });
+  }
+  if (!res.ok) process.exit(1);
+}
+
+async function main() {
+  const args = parseArgs(process.argv.slice(2));
+  const cmd = args._[0];
+  if (cmd === "build") return build(args);
+  if (cmd === "prepare") return prepare(args);
+  console.error("Befehle: build | prepare");
+  process.exit(2);
+}
+
+if (process.argv[1] === fileURLToPath(import.meta.url)) {
+  main().catch((err) => { console.error(err && err.message ? err.message : err); process.exit(1); });
+}
