@@ -42,7 +42,7 @@ const AT = {
 };
 const ROUTE = {
   aktie: "/aktie/#/" + T, vorschau: "/aktie/#/" + T, quant: "/quant/#/aktie/" + T, technical: "/technical/#/chart/" + T,
-  discover: "/discover/#/s/US_REAL/" + T, supertrader: "/supertrader/stock/" + T + "/", fundamental: "/fundamental/#/aktie/" + T, hedgefonds: "/hedgefonds/#/aktie/" + T
+  discover: "/discover/#/s/US_REAL/" + T, supertrader: "/supertrader/stock/" + T + "/", fundamental: "/fundamental/#/" + T, hedgefonds: "/hedgefonds/#/aktie/" + T
 };
 /* Welten ohne 1T-Chart zeigen nur Kopf und Box. */
 const HEAD_ONLY = { fundamental: 1, hedgefonds: 1, supertrader: 1 };
@@ -174,6 +174,9 @@ async function main() {
       if (m.zumVortag) fails.push("Zeile „1 Tag · … zum Vortag“ sichtbar");
       if (m.overflow > 1) fails.push("horizontales Scrollen " + m.overflow + " px");
       if (errors.length) fails.push(errors.slice(0, 3).join(" | "));
+      /* Bildausschnitt: Kurs, Box und (wo vorhanden) der 1T-Chart. */
+      await page.evaluate((s) => { const n = document.querySelector(s + ".vu-day") || document.querySelector(s + ".vu-day-box") || document.querySelector(".vu-shead-pricebox"); if (n) n.scrollIntoView({ block: "center" }); }, scope);
+      await page.waitForTimeout(300);
       if (out) await page.screenshot({ path: join(out, `${world}-${time}.png`), fullPage: false });
       results.push({ name, pass: !fails.length, ...(fails.length ? { error: fails.join("; ") } : {}), boxes: m.boxes, points: m.points });
     } catch (e) {

@@ -375,10 +375,22 @@ var series = detail.series || {}; if (detail.region === "EUROPE" && series.sourc
   function tagKopfBox(detail, state) {
     var DC = global.VUDayChart, knoten = state && state.heroPreisKnoten;
     if (state && state.tagBox) { state.tagBox.dispose(); state.tagBox = null; }
+    /* Im Überblick (Kopf C04) steht der Kurs im Chart-Kopf; die Box kommt dort hin (chartKopfBox). */
+    if (D.Overview && D.Reihen) return;
     if (!DC || !DC.headBox || !knoten || detail.region === "EUROPE" || detail.dataMode !== "real") return;
     var preis = C().valueOf(detail.price);
     state.tagBox = DC.headBox({ symbol: detail.symbol, after: knoten, head: knoten, currency: "USD",
       official: isNum(preis) && typeof detail.asOf === "string" ? { value: preis, date: detail.asOf.slice(0, 10) } : null });
+  }
+
+  /* Box Vorbörse/Nachbörse direkt unter dem Kurs des Chart-Kopfs C04 (Überblick), in jedem Zeitraum; Bezug ist der letzte Tagesschluss. */
+  function chartKopfBox(state, kopf) {
+    var DC = global.VUDayChart, preis = kopf && kopf.querySelector(".dx-chart-hero-preis");
+    if (state.kopfBox) { state.kopfBox.dispose(); state.kopfBox = null; }
+    if (!DC || !DC.headBox || !preis || !state.detail || state.detail.region === "EUROPE" || state.detail.dataMode !== "real") return;
+    var tage = (state.dailyPoints || []).filter(function (q) { return q && isNum(q[1]); }), t = tage[tage.length - 1];
+    state.kopfBox = DC.headBox({ symbol: state.detail.symbol, after: preis, head: kopf, currency: "USD",
+      official: t ? { value: t[1], date: String(t[0]).slice(0, 10) } : null });
   }
 
   /* 1T „Variante G“: der gemeinsame 1-Tages-Chart (Achse 07:30–23:00 Uhr deutsche Zeit, live nachgeführt). Der Kopf darüber
@@ -403,6 +415,7 @@ var series = detail.series || {}; if (detail.region === "EUROPE" && series.sourc
     var kopf = el("div", { class: "dx-chart-hero dx-chart-hero--c04 dx-chart-hero--g", "data-range": "1D" }, [
       el("div", { class: "dx-chart-hero-preis" }, [preisB, pctS, el("span", { class: "dx-chart-hero-wort" })])]);
     chartBox.appendChild(kopf);
+    chartKopfBox(state, kopf);
     var rahmen = el("div", { class: "dx-intraday dx-intraday--g" });
     chartBox.appendChild(rahmen);
     var chart = DC.mount(rahmen, { symbol: state.detail.symbol, currency: "USD",
@@ -1358,6 +1371,7 @@ var series = detail.series || {}; if (detail.region === "EUROPE" && series.sourc
     } : null;
     if (state.chartKopfLive) state.chartKopfLive();
     if (state.erweitertStop) { state.erweitertStop(); state.erweitertStop = null; }   /* Variante G: Vor-/Nachbörse nur in der Box unter dem Kurs */
+    if (dollarKopf) chartKopfBox(state, kopf);
     /* V4.1 §5: der Chart ist die Hauptflaeche. Die viewBox ist pixelgenau
        (Breite des Kastens, Hoehe als Anteil des Bildschirms), damit die
        Schrift nicht mitskaliert und die Linie auf dem Telefon so hoch ist

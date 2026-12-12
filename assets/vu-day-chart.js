@@ -108,7 +108,7 @@
   /* ------------------------------------------------------------ Stil */
   var STIL_ID = "vu-day-stil";
   var STIL =
-    ".vu-day{position:relative;color:inherit;--vu-day-live:" + LIVE + "}" +
+    ".vu-day{position:relative;color:#fff;--vu-day-live:" + LIVE + "}:root:not([data-theme=dark]) .vu-day{color:#000}" +
     ".vu-day-svg{display:block;width:100%;height:auto;overflow:visible;-webkit-user-select:none;user-select:none;touch-action:pan-y}" +
     ".vu-day-session{fill:currentColor;opacity:.045}" +
     ".vu-day-line{fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}" +
@@ -134,7 +134,7 @@
     ":root:not([data-theme=dark]) .vu-day-dot.is-live .vu-day-point{stroke:#000;stroke-width:1.5}" +
     /* Kopf: außerhalb der Hauptsitzung Prozent grau ohne Hintergrund; im 1T ohne Zeile darunter. */
     "[data-vu-day-mode=ruhe] .vu-shead-change{background:none!important;color:var(--vu-mute,#8a8f98)!important;padding-left:0;padding-right:0}" +
-    "[data-vu-day-mode=ruhe] .k-move,[data-vu-day-mode=ruhe] .dx-tagesdelta,[data-vu-day-mode=ruhe] .vu-day-pill{background:none!important;color:var(--vu-mute,#8a8f98)!important;padding-left:0!important;padding-right:0!important}" +
+    "[data-vu-day-mode=ruhe] .k-move,[data-vu-day-mode=ruhe] .dx-chart-hero-preis>span.num,[data-vu-day-mode=ruhe].dx-price>span,[data-vu-day-mode=ruhe] .vu-day-pill{background:none!important;color:var(--vu-mute,#8a8f98)!important;padding-left:0!important;padding-right:0!important}" +
     "[data-vu-day-1t] .vu-shead-when,[data-vu-day-1t] [data-vu-day-line]{display:none!important}";
   function stil(doc) {
     if (!doc || doc.getElementById(STIL_ID)) return;
