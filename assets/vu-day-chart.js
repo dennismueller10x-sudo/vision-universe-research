@@ -396,7 +396,7 @@
     }
     var unsub = F.sub(draw);
     function dispose() { alive = false; unsub(); if (el.parentNode) el.parentNode.removeChild(el); }
-    return { el: el, feed: F, dispose: dispose, setOfficial: F.setOfficial,
+    return { el: el, feed: F, dispose: dispose, setOfficial: F.setOfficial, range: function () { return range; },
       setRange: function (id) { range = String(id || "") === "1D" ? "1T" : String(id || ""); if (F.st) mark(F.st); } };
   }
 
@@ -417,8 +417,13 @@
     if (!hb) return null;
     if (typeof head.setRange === "function") {
       var sr = head.setRange;
-      head.setRange = function (r) { sr.call(head, r); hb.setRange(r && r.id ? r.id : "1T"); };
+      head.setRange = function (r) { hb.setRange(r && r.id ? r.id : "1T"); sr.call(head, r); dropWhen(); };
     }
+    /* Im 1T gibt es die Zeile „Schlusskurs … · 1 Tag · zum Vortag“ nicht (Variante G): nicht nur verborgen, sondern entfernt,
+       auch wenn der Kopf sich später neu zeichnet (vorläufiger Kurs, Live-Kurs). */
+    function dropWhen() { if (hb.range() === "1T") [].forEach.call(head.el.querySelectorAll(".vu-shead-when"), function (n) { n.parentNode.removeChild(n); }); }
+    if (pb && root.MutationObserver) new root.MutationObserver(dropWhen).observe(pb, { childList: true, subtree: true });
+    dropWhen();
     var setPrice = head.setPrice;
     /* Spätere amtliche Schlüsse (Seite lädt nach) werden Bezug der Box. */
     head.setPrice = function (p) {
