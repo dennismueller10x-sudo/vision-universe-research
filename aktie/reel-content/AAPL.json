@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "AAPL",
-  "stand": "2026-12-09",
+  "stand": "2026-12-12",
   "datenstand": "2026-09-26",
   "hook": "Mehr als jeder zweite Dollar bei Apple kommt vom *iPhone*.",
   "satz": "Apple baut iPhone, Mac, iPad und Uhren und verdient an Diensten wie App Store und iCloud. Seit 1. September 2026 ist John Ternus Chef, Tim Cook Executive Chairman.",
@@ -28,7 +28,7 @@
     "text": "123,3 von 478,8 Mrd. $ Umsatz kamen im Geschäftsjahr 2026 aus Diensten, also rund 26 %."
   },
   "staerken": [
-    { "icon": "loop", "titel": "Geräte, die zusammenspielen", "kurz": "Wer ein iPhone hat, bleibt oft.", "text": "iPhone, Mac, Uhr und Kopfhörer arbeiten eng zusammen, Fotos und Daten liegen in der iCloud. Ein Wechsel zu einem anderen System ist umständlich." },
+    { "icon": "loop", "titel": "Geräte, die zusammenspielen", "kurz": "87 % der US-Käufer bleiben beim iPhone.", "text": "iPhone, Mac, Uhr und Kopfhörer arbeiten eng zusammen, Fotos und Daten liegen in der iCloud. Im 1. Quartal 2026 kauften laut CIRP 87 % der US-iPhone-Käufer wieder ein iPhone." },
     { "icon": "cloud", "titel": "Dienste als zweites Standbein", "kurz": "123,3 Mrd. $ Umsatz im Jahr.", "text": "Dienste brachten 2026 mehr Umsatz als Mac, iPad und Wearables zusammen. Sie wuchsen von 109,2 auf 123,3 Mrd. $." },
     { "icon": "chip", "titel": "Eigene Chips", "kurz": "Hardware und Software aus einer Hand.", "text": "Apple entwirft die Prozessoren für iPhone und Mac selbst. So lassen sich Geräte, Betriebssystem und Dienste genau aufeinander abstimmen." }
   ],
@@ -48,6 +48,50 @@
     { "titel": "Apple Inc.: Form 10-K für das Geschäftsjahr 2026", "url": "https://www.sec.gov/Archives/edgar/data/0000320193/000032019326000026/aapl-20260926.htm", "abgerufen": "2026-12-06" },
     { "titel": "Apple Newsroom: Tim Cook wird Executive Chairman, John Ternus CEO ab 01.09.2026 (20.04.2026)", "url": "https://www.apple.com/newsroom/2026/04/tim-cook-to-become-apple-executive-chairman-john-ternus-to-become-apple-ceo/", "abgerufen": "2026-12-09" },
     { "titel": "Apple Inc.: Form 8-K Ergebnisse viertes Quartal Geschäftsjahr 2026 (02.11.2026)", "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000024/aapl-20261102.htm", "abgerufen": "2026-12-09" },
-    { "titel": "9to5Mac: Apple reports Q4 2026 earnings", "url": "https://9to5mac.com/2026/11/02/apple-reports-q4-2026-earnings/", "abgerufen": "2026-12-06" }
+    { "titel": "9to5Mac: Apple reports Q4 2026 earnings", "url": "https://9to5mac.com/2026/11/02/apple-reports-q4-2026-earnings/", "abgerufen": "2026-12-06" },
+    {"titel":"Apple Newsroom: Ergebnisse 1. Quartal 2026, über 2,5 Mrd. aktive Geräte (29.01.2026)","url":"https://www.apple.com/newsroom/2026/01/apple-reports-first-quarter-results/","abgerufen":"2026-12-12"},
+    {"titel":"Counterpoint Research: Weltweite Smartphone-Auslieferungen 2025, Apple 20 %, Samsung 19 %, Xiaomi 13 %","url":"https://counterpointresearch.com/en/insights/global-smartphone-shipments-grew-2-percent-YoY-in-2025.","abgerufen":"2026-12-12"},
+    {"titel":"MacRumors: iPhone-Treuequote 87 % im ersten Quartal 2026 (Erhebung CIRP, 17.07.2026)","url":"https://macrumors.com/2026/07/17/iphone-loyalty-rate-climbs-to-87","abgerufen":"2026-12-12"},
+    {"titel":"RTÉ: Apple führt den Smartphone-Markt 2025 an (Samsung 19 %, Xiaomi 13 %, 12.01.2026)","url":"https://www.rte.ie/news/business/2026/0112/1552622-apple-lead-smartphone-market","abgerufen":"2026-12-12"}
+  ],
+  "geschaeft": {
+    "schritte": [
+      { "icon": "phone", "titel": "Wer zahlt", "text": "Privatleute sowie kleine und mittlere Firmen; rund 60 % des Umsatzes laufen über Händler." },
+      { "icon": "box", "titel": "Wofür", "text": "Geräte (iPhone, Mac, iPad, Uhren) und Dienste wie App Store, iCloud, Werbung und Zahlungen." },
+      { "icon": "loop", "titel": "Wie das Geld fließt", "text": "Geräte: einmal bezahlt. Dienste: laufend. Bei Apps Dritter behält Apple eine Provision." }
+    ],
+    "beleg": [1]
+  },
+  "burggraben": {
+    "fall": "klar",
+    "arten": [
+      "wechselkosten"
+    ],
+    "satz": "Wer iPhone, Mac und Uhr nutzt, müsste beim Wechsel Apps, Daten und Gewohnheiten umziehen: 87 % der US-Käufer blieben zuletzt beim iPhone (CIRP).",
+    "vergleich": [
+      {
+        "name": "Samsung",
+        "text": "Baut Smartphones mit Googles Android; weltweit Platz 2 mit 19 % Anteil 2025, knapp hinter Apple mit 20 %."
+      },
+      {
+        "name": "Xiaomi",
+        "text": "Setzt auf Android-Geräte, getragen von Schwellenländern; Platz 3 mit 13 % Anteil 2025."
+      }
+    ],
+    "beleg": [
+      5,
+      7,
+      6,
+      8,
+      1
+    ]
+  },
+  "zuletzt": [
+    {
+      "datum": "2026-11-02",
+      "art": "ergebnis",
+      "text": "Apple meldet das Geschäftsjahr 2026: 478,8 Mrd. $ Umsatz, davon 123,3 Mrd. $ aus Diensten.",
+      "beleg": [3, 0]
+    }
   ]
 }

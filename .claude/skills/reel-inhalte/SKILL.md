@@ -84,7 +84,13 @@ Aufbau, Ton und Länge: `aktie/reel-content/AMZN.json`. Regeln: `docs/publishing
        über Jahre mit `keiner` sind fast immer ein Recherchefehler. `arten` leer; `worauf`: 2–3 Punkte, wovon das Geschäft abhängt
        (bei Biotech: Studienphase und nächster Termin, Zulassung, wie lange das Geld laut Bericht reicht; bei Rohstoffen:
        Preis und Kosten je Einheit). Patente eines nicht zugelassenen Wirkstoffs sind kein Burggraben.
-   - **`burggraben.satz`** nennt etwas, das nur auf diese Firma zutrifft (Produkt, Zahl, Jahr). Verboten sind Floskeln ohne
+   - **`burggraben.satz`** erklärt zuerst in einfachen Worten, *warum* Kunden bleiben oder Wettbewerber es schwer haben
+     (z. B. „Wer iPhone, Mac und Uhr nutzt, müsste beim Wechsel Apps und Daten umziehen“), und stützt das dann mit einer
+     belegten Zahl. Eine bloße Zahlenreihe erklärt nichts. `vergleich.text` sagt, was der Wettbewerber anders macht
+     (Angebot, Preislage, Region); ist nur die Rangfolge belegt, die Rangfolge mit Quelle und Jahr.
+   - **Keine Vorwürfe:** Aussagen aus laufenden Verfahren (Klage, Ermittlung) nur zu Marktanteil oder Wechselaufwand und immer
+     mit „laut <Behörde>-Klage“; nie Vorwürfe über Absprachen, Preisverhalten oder Fehlverhalten.
+   - Der Satz nennt etwas, das nur auf diese Firma zutrifft (Produkt, Zahl, Jahr). Verboten sind Floskeln ohne
      Tatsache („hohe Eintrittsbarrieren“, „starke Marke“, „führender Anbieter“) – außer mit Zahl und Beleg.
    - **Stärken passen zum Fall:** Bei `keiner` oder `nische` keine Stärke, die einen breiten Schutz behauptet. „Marktführer“ nur
      mit belegtem Marktanteil. Das Reel wählt den Titel der Stärken-Folie nach dem Fall.

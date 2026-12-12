@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "MSFT",
-  "stand": "2026-12-09",
+  "stand": "2026-12-12",
   "datenstand": "2026-09-30",
   "hook": "Das meiste Geld bringt nicht Windows, sondern die *Cloud*.",
   "satz": "Microsoft vermietet Büro-Software und Rechenleistung an Firmen in aller Welt und verdient daneben an Windows, Xbox und LinkedIn.",
@@ -48,10 +48,10 @@
   },
   "staerken": [
     {
-      "icon": "lock",
-      "titel": "Tief in Firmen verankert",
-      "kurz": "Office, Teams und Windows im Alltag.",
-      "text": "Sehr viele Unternehmen arbeiten täglich mit Office, Teams und Windows. Ein Wechsel würde Schulungen, Umbauten und Risiken bedeuten."
+      "icon": "users",
+      "titel": "Viele Wege zum Kunden",
+      "kurz": "Direkt, über Partner, vorinstalliert.",
+      "text": "Microsoft vertreibt direkt, über ein Partnernetz und vorinstalliert auf Geräten (Windows OEM). So erreicht es Firmen und Privatleute auf mehreren Wegen."
     },
     {
       "icon": "loop",
@@ -121,6 +121,71 @@
       "titel": "Microsoft: Anleihen über 25 Mrd. $ (Form 8-K, 04.11.2026)",
       "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526447173/d178557d8k.htm",
       "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Microsoft: Form 10-K für das Geschäftsjahr 2026 (Item 1: Wettbewerb, Vertrieb, Erlösarten)",
+      "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/msft-20260630.htm",
+      "abgerufen": "2026-12-12"
+    },
+    {"titel":"Synergy Research (TechInsights): Cloud-Anteile 3. Quartal 2026, Amazon 26 %, Microsoft 19 % (30.10.2026)","url":"https://techinsights.com/blog/global-cloud-market-q3-2026-growth","abgerufen":"2026-12-12"}
+  ],
+  "geschaeft": {
+    "schritte": [
+      {
+        "icon": "users",
+        "titel": "Wer zahlt",
+        "text": "Firmen, Behörden und Privatleute; Vertrieb direkt, über Partner und vorinstalliert auf Geräten."
+      },
+      {
+        "icon": "cloud",
+        "titel": "Wofür",
+        "text": "Büro-Software, Cloud und KI (Azure), Windows, Xbox und LinkedIn."
+      },
+      {
+        "icon": "loop",
+        "titel": "Wie das Geld fließt",
+        "text": "Azure nach Verbrauch, Dynamics je Nutzerlizenz, Windows je Gerätelizenz, Xbox per Abo und Inhalten."
+      }
+    ],
+    "beleg": [
+      5
+    ]
+  },
+  "burggraben": {
+    "fall": "klar",
+    "arten": [
+      "wechselkosten"
+    ],
+    "satz": "Firmen bauen ihre IT auf Windows, Office und die Cloud Azure; ein Umzug ist aufwendig. Offen sind Aufträge über 678 Mrd. $, die Marge stieg auf 46,8 %.",
+    "vergleich": [
+      {
+        "name": "Amazon (AWS)",
+        "text": "Größter Cloud-Anbieter mit 26 % Anteil im 3. Quartal 2026; Microsoft folgt mit 19 %."
+      },
+      {
+        "name": "Google",
+        "text": "Dritter mit 16 % Anteil im 3. Quartal 2026, hinter Amazon und Microsoft."
+      },
+      {
+        "name": "Oracle, CoreWeave",
+        "text": "Wuchsen laut Synergy zuletzt am schnellsten; die Neocloud-Anbieter drücken die Anteile der Großen."
+      }
+    ],
+    "beleg": [
+      5,
+      3,
+      6
+    ]
+  },
+  "zuletzt": [
+    {
+      "datum": "2026-10-28",
+      "art": "ergebnis",
+      "text": "Erstes Quartal 2027 (bis 30.09.2026): Umsatz 92,3 Mrd. $ nach 77,7 Mrd. $ im Vorjahresquartal.",
+      "beleg": [
+        1,
+        3
+      ]
     }
   ]
 }
