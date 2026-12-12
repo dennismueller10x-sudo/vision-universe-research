@@ -2360,6 +2360,10 @@ for (const universe of universes) {
   const chunkMaxBytes = (METHODOLOGY.home && METHODOLOGY.home.chunkMaxBytes) || 300 * 1024;
   const stuecke = [];
   let rest = home.surfaces.slice();
+  /* Ladezeit 11.12.2026: Die Eingangsflaeche (hero) steht allein im ersten Stueck. Die Startseite wartet fuer das Poster nur auf sie
+     (discover/ui/reihen.js#home, heroP); vorher lud sie dafuer das ganze erste Stueck (live 34 KB uebertragen, 285 KB dekodiert, davon
+     22 KB hero) im geteilten Startfenster. Die uebrigen Stuecke folgen nach chunkSizes wie bisher (Strategien-Seite liest alle). */
+  if (rest.length > 1 && rest[0].type === "hero") stuecke.push([rest.shift()]);
   for (let i = 0; rest.length; i++) {
     const n = i < chunkSizes.length ? chunkSizes[i] : rest.length;
     const teil = [];
