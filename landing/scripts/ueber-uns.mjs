@@ -4,13 +4,12 @@
 // Die Seite zeigt Firma, Datenquellen, Arbeitsweise und Redaktion, bewusst ohne Gesichter und Namen einzelner Personen.
 // Artikel, News und Reports verweisen als Autor „Redaktion Vision Universe“ auf #redaktion dieser Seite.
 // Der Bau (scripts/build.mjs) hängt die Seite an die Ratgeber-Seiten an (gleicher Rahmen, Sitemap, llms.txt).
-import {readFileSync} from 'node:fs';
-import {resolve} from 'node:path';
-import {root, seite} from './ratgeber.mjs';
+import {seite} from './ratgeber.mjs';
 
 const SITE = 'https://www.visionuniverse.de';
 export const STAND = '2026-12-12';
-const LEGAL = JSON.parse(readFileSync(resolve(root, '../assets/legal-notices.json'), 'utf8'));
+// Links wie in assets/legal-notices.json (links). Fest eingetragen: die Landing-CI checkt nur landing/ aus.
+const LINKS = {impressum: 'https://konto.visionuniverse.de/rechtliches/impressum', kontakt: 'https://konto.visionuniverse.de/kontakt', methodik: 'https://konto.visionuniverse.de/rechtliches/methodik', quellen: 'https://research.visionuniverse.de/infos/#quellen'};
 
 const QUELLEN = [
   ['Geschäftszahlen und Pflichtmeldungen', 'U.S. Securities and Exchange Commission (SEC EDGAR): Jahres- und Quartalsberichte, Fondsmeldungen 13F, Fondsbestände N-PORT. Gemeinfrei.'],
@@ -63,11 +62,11 @@ export function ueberUnsSeite({newsHtml}) {
 <section class="rg-sec" id="grundsaetze"><h2>Wie wir arbeiten</h2>${liste(GRUNDSAETZE)}</section>
 <section class="rg-sec" id="daten"><h2>Woher die Daten kommen</h2><p>Wir nutzen vor allem amtliche Pflichtmeldungen und lizenzierte Kursdaten. Wo wir Angaben Dritter zeigen, steht das dabei.</p>
 <div class="rg-tab"><table><thead><tr><th>Bereich</th><th>Quelle</th></tr></thead><tbody>${QUELLEN.map(([b, q]) => `<tr><td>${esc(b)}</td><td>${esc(q)}</td></tr>`).join('')}</tbody></table></div>
-<p>Die vollständige Liste mit allen Quellen je Produkt steht unter <a href="${LEGAL.links.quellen}">Datenquellen und Methodik</a>, die Regeln je Methode unter <a href="${LEGAL.links.methodik}">Methodik, Quellen und Interessen</a>.</p></section>
+<p>Die vollständige Liste mit allen Quellen je Produkt steht unter <a href="${LINKS.quellen}">Datenquellen und Methodik</a>, die Regeln je Methode unter <a href="${LINKS.methodik}">Methodik, Quellen und Interessen</a>.</p></section>
 <section class="rg-sec" id="redaktion"><h2>Redaktion</h2><p>Die Redaktion Vision Universe schreibt News, Ratgeber, Reports und das Marktbriefing. Alle Inhalte folgen denselben Grundsätzen: belegte Zahlen, einfache Sätze, keine Empfehlungen. Unter jedem Artikel stehen die Quellen und wie er entstanden ist.</p>${liste(REDAKTION)}</section>
-<section class="rg-sec" id="firma"><h2>Die Firma</h2><p>Vision Universe ist ein Produkt der <b>RAM Consulting UG (haftungsbeschränkt)</b>, Bahnhofplatz 15, 74189 Weinsberg. Alle Pflichtangaben stehen im <a href="${LEGAL.links.impressum}">Impressum</a>; für Fragen und Hinweise gibt es das <a href="${LEGAL.links.kontakt}">Kontaktformular</a>.</p></section>
+<section class="rg-sec" id="firma"><h2>Die Firma</h2><p>Vision Universe ist ein Produkt der <b>RAM Consulting UG (haftungsbeschränkt)</b>, Bahnhofplatz 15, 74189 Weinsberg. Alle Pflichtangaben stehen im <a href="${LINKS.impressum}">Impressum</a>; für Fragen und Hinweise gibt es das <a href="${LINKS.kontakt}">Kontaktformular</a>.</p></section>
 <section class="rg-sec" id="fragen"><h2>Häufige Fragen</h2><div class="rg-faq">${FAQ.map(([f, a]) => `<details><summary>${esc(f)}<i aria-hidden="true">+</i></summary><p>${esc(a)}</p></details>`).join('')}</div></section>
-<section class="rg-quellen"><p>${esc(LEGAL.notices.footer.text)}</p></section>
+<section class="rg-quellen"><p>Allgemeine Information, keine Anlage-, Steuer- oder Rechtsberatung. Vision Universe erklärt und vergleicht, empfiehlt aber keine Wertpapiere.</p></section>
 </div><aside class="rg-side"><div class="rg-side-in"><span class="rg-gk">Auf dieser Seite</span><ol>${toc.map(([i, t]) => `<li><a href="#${i}">${t}</a></li>`).join('')}</ol><div class="rg-side-app"><b>Zum Start der App</b><p>Wir sagen Bescheid, sobald die App da ist.</p><a class="rg-btn lime" href="${pre}#newsletter">Benachrichtigen <span aria-hidden="true">→</span></a></div></div></aside></div>
 </article>`;
   const ld = [
