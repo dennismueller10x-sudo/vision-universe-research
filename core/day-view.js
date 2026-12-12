@@ -240,7 +240,10 @@
     return TICKS.map(function (t) { return { label: t, at: (berlin(st.day, t) - st.axis.from) / span }; });
   }
 
-  return { VERSION: VERSION, AXIS_FROM: AXIS_FROM, AXIS_TO: AXIS_TO, TICKS: TICKS, POINT_MS: POINT_MS, QUOTE_MS: QUOTE_MS, BARS_MS: BARS_MS,
+  /** Letzter Handelstag vor day. */
+  function previousTradingDay(day, calendar) { return tradingOnOrBefore(addDays(day, -1), calendar); }
+
+  return { VERSION: VERSION, previousTradingDay: previousTradingDay, AXIS_FROM: AXIS_FROM, AXIS_TO: AXIS_TO, TICKS: TICKS, POINT_MS: POINT_MS, QUOTE_MS: QUOTE_MS, BARS_MS: BARS_MS,
     state: state, phaseAt: phaseAt, session: session, isTradingDay: isTradingDay, snapshotPoints: snapshotPoints, barsPoints: barsPoints,
     mergeLine: mergeLine, refClose: refClose, boxView: boxView, headMode: headMode, axisTicks: axisTicks, berlin: berlin, ny: ny, berlinHm: berlinHm };
 });

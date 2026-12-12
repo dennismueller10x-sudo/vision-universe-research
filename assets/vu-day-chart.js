@@ -188,7 +188,8 @@
     var SQ = root.VUCore && root.VUCore.SessionQuote;
     if (!SQ || !SQ.loadSnapshot) return Promise.resolve(null);
     var before = new Date(Date.parse(day + "T12:00:00Z") - 864e5).toISOString().slice(0, 10);
-    return Promise.resolve(SQ.loadSnapshot(symbol, before, { now: now() })).catch(function () { return null; })
+    /* Quant: auf die Quelle der Seite warten (Tagesverlauf-Hub meldet sich mit dem Aktienpaket an), statt selbst zu laden (Anfrage-Budget „stock“). */
+    return Promise.resolve(SQ.loadSnapshot(symbol, before, { now: now(), waitSource: root.QuantShell ? 4000 : 0 })).catch(function () { return null; })
       .then(function (s) { return s && s.sessionDate === day && Array.isArray(s.points) ? s : null; });
   }
 
@@ -243,7 +244,10 @@
         /* Tagesverlauf des gezeigten Tags nur für einen Chart und erst ab der Eröffnung (vorher gibt es keine Datei). */
         if (charts && t >= st.session.open) jobs.push(snapFor(st.day, first || dayChanged));
         /* Bezug der Box: der amtliche Schluss, wenn er zur Bezugssitzung gehört; sonst ihr Tagesverlauf. */
-        var needRef = st.box && !(F.official && F.official.date === st.refSession) && !(charts && st.refSession === st.day && t >= st.session.open);
+        /* Nur wenn der amtliche Schluss genau eine Sitzung zurückliegt (Abendlauf noch nicht durch); ist der Datenstand älter, gibt es
+           für die Bezugssitzung keinen veröffentlichten Verlauf - dann bleibt die Prozentzahl der Box leer, ohne Abruf ins Leere. */
+        var offDay = F.official && F.official.date, prevRef = dv().previousTradingDay ? dv().previousTradingDay(st.refSession, F.cal) : null;
+        var needRef = st.box && offDay !== st.refSession && (!prevRef || offDay === prevRef) && !(charts && st.refSession === st.day && t >= st.session.open);
         if (needRef) jobs.push(snapFor(st.refSession, first || dayChanged));
         if (charts && (first || dayChanged || rolling)) jobs.push(barsFor(st.day, first || dayChanged));
         if (st.box && (!charts || st.refSession !== st.day)) jobs.push(barsFor(st.refSession, first || dayChanged));
@@ -407,7 +411,7 @@
     if (!head || !head.el || head.__vuDayHead) return null;
     head.__vuDayHead = true;
     var SQ = root.VUCore && root.VUCore.SessionQuote;
-    if (SQ && SQ.attach) { try { SQ.attach(head, ticker, initial || null); } catch (e) { /* Kopf bleibt beim amtlichen Schluss */ } }
+    if (SQ && SQ.attach) { try { SQ.attach(head, ticker, initial || null, root.QuantShell ? { waitSource: 4000 } : undefined); } catch (e) { /* Kopf bleibt beim amtlichen Schluss */ } }
     var pb = head.el.querySelector(".vu-shead-pricebox");
     var hb = headBox({ symbol: ticker, after: pb, head: head.el, currency: "USD", official: official });
     if (!hb) return null;
