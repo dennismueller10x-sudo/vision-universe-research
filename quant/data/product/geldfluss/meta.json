@@ -1,42 +1,50 @@
 {
  "schemaVersion": "geldfluss-1.0.0",
  "method": "geldfluss-m1",
- "generatedAt": "2026-12-11T05:02:19Z",
+ "generatedAt": "2026-12-12T05:01:51Z",
  "source": "SEC EDGAR XBRL (10-K, 20-F, 40-F, 10-Q): Rechenstruktur, Werte und Bezeichnungen der Berichte",
  "shardBy": "core/identity.js#shardKey",
  "rows": "rows/<shardKey>.json",
  "counts": {
-  "universe": 5304,
-  "withCik": 5289,
-  "withFlow": 3692,
+  "universe": 5300,
+  "withCik": 5287,
+  "withFlow": 3690,
   "skipped": 1597,
-  "unchanged": 5042,
-  "rebuilt": 247,
+  "unchanged": 5047,
+  "rebuilt": 240,
   "errors": 0,
   "deferred": 0,
-  "requests": 5518,
-  "labelsWithoutGerman": 606
+  "requests": 5453,
+  "labelsWithoutGerman": 611
  },
  "validation": {
   "mode": "SEC-Frames",
-  "referenceValues": 83519,
+  "referenceValues": 83547,
   "tolerance": 0.02,
-  "removed": 1,
+  "removed": 2,
   "mismatches": {
-   "IDT": {
-    "end": "2024-07-31",
+   "CULP": {
+    "end": "2024-04-28",
     "art": "Ergebnis",
-    "wert": 64454000,
+    "wert": -13819000,
     "sec": [
-     68264000
+     -13819
+    ]
+   },
+   "PENG": {
+    "end": "2024-08-30",
+    "art": "Ergebnis",
+    "wert": -52472000,
+    "sec": [
+     -49933000
     ]
    }
   }
  },
  "skippedReasons": {
   "keine Jahreswerte nach US-GAAP (z. B. IFRS-Bericht)": 548,
-  "Abgleich mit der SEC: Ergebnis weicht ab": 307,
-  "Abgleich mit der SEC: Umsatz weicht ab": 254,
+  "Abgleich mit der SEC: Ergebnis weicht ab": 308,
+  "Abgleich mit der SEC: Umsatz weicht ab": 253,
   "kein Jahresbericht (10-K, 20-F, 40-F)": 228,
   "keine Jahreswerte (kein 10-K nach US-GAAP)": 115,
   "keine Berechnungsstruktur im Bericht": 78,
@@ -1741,14 +1749,6 @@
     "K2": "0001193125-24-064823"
    }
   },
-  "BURU": {
-   "grund": "Abgleich mit der SEC: Umsatz weicht ab",
-   "basis": {
-    "K0": "0001193125-26-134922",
-    "K2": "0000950170-24-044503",
-    "Q": "0001193125-26-472658"
-   }
-  },
   "BUSE": {
    "grund": "Abgleich mit der SEC: Umsatz weicht ab",
    "basis": {
@@ -2639,7 +2639,7 @@
    "basis": {
     "K0": "0001193125-26-307064",
     "K2": "0000950170-24-083115",
-    "Q": "0001193125-26-388759"
+    "Q": "0001193125-26-494042"
    }
   },
   "CVE": {
@@ -7655,6 +7655,13 @@
    "grund": "kein Jahresbericht (10-K, 20-F, 40-F)",
    "basis": {}
   },
+  "PENG": {
+   "grund": "Abgleich mit der SEC: Ergebnis weicht ab",
+   "basis": {
+    "K0": "0001616533-26-000050",
+    "K2": "0001628280-24-043646"
+   }
+  },
   "PERI": {
    "grund": "keine Berechnungsstruktur im Bericht",
    "basis": {
@@ -11300,6 +11307,7 @@
   "Impairment of investment under equity method",
   "Impairment on Advance and Other Assets",
   "Impairment to loan to third parties",
+  "Implementation",
   "Income (Loss) from Discontinued Operations, Net of Tax, Attributable to Parent, Total",
   "Income Tax Expense (Benefit)",
   "Income from Government Grants",
@@ -11365,6 +11373,7 @@
   "Loss from bad debt",
   "Machining Services Member",
   "Mah Jong And Casino Casual Games",
+  "Maintenance, Support, and Learning",
   "Maintenance, repairs, spares and stores",
   "Manachised And Franchised Hotels",
   "Market Place Revenue",
@@ -11402,6 +11411,7 @@
   "Operating Rental Expenses",
   "Operating lease expenses, related party",
   "Operation and Maintenance of Intelligent Projects",
+  "Optical Networking",
   "Origination Servicing And Other Operating Costs",
   "OriginationAndServicingExpensesAndOtherCostOfRevenue",
   "Other Collaboration Licensing Revenue",
@@ -11443,6 +11453,7 @@
   "PayrollGeneralAndAdministrativeRelatedExpenses",
   "PayrollMarketingAndSalesRelatedExpenses",
   "Personnel Cost",
+  "Platform Software and Services",
   "Port charges",
   "Post-origination Service",
   "Postfacilitation Service Fees [Member",
@@ -11535,6 +11546,7 @@
   "Revenues Supply Chain Management And Others Member",
   "Reversal of the allowance for the expected credit loss",
   "Robot Revenue",
+  "Routing and Switching",
   "Royalty",
   "Royalty Revenue",
   "Rpgs",
