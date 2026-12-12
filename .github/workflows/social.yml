@@ -1703,19 +1703,28 @@ jobs:
     env:
       VU_SOCIAL_WORKER_URL: https://social.visionuniverse.de
     runs-on: ubuntu-latest
+    # Browser aus dem Playwright-Image (wie ci.yml): auf dem Runner (Ubuntu 26.04) installiert
+    # Playwright 1.57 kein Chromium (Lauf 48993316932). Version = npm playwright@ unten.
+    container:
+      image: mcr.microsoft.com/playwright:v1.57.0-noble
+      options: --ipc=host
+    defaults:
+      run:
+        shell: bash
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
         with:
           ref: ${{ github.ref }}
+      - name: Workspace fuer git freigeben (Container laeuft als root)
+        run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Playwright (nur Chromium, ausserhalb des Repos)
+      - name: Playwright (Paket passend zum Image, ausserhalb des Repos)
         run: |
           set -euo pipefail
           npm install --prefix /tmp/story-deps --no-audit --no-fund playwright@1.57.0
-          node /tmp/story-deps/node_modules/playwright/cli.js install --with-deps chromium
       - name: Story-Bilder bauen
         env:
           PLAYWRIGHT_MODULE: /tmp/story-deps/node_modules/playwright/index.mjs
