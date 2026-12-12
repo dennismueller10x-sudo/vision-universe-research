@@ -64,6 +64,37 @@ export function extendedPoints(rows, now) {
   return { afterSession: letzter.session, points };
 }
 
+/**
+ * Tagesmodus (Owner 12.12.2026, Variante G: 1T-Achse 07:30-23:00 Uhr deutsche Zeit): alle Balken ausserhalb der
+ * Hauptsitzung, die zum Handelstag `day` gehoeren (Nachthandel ab 20:00 ET des Vortags, Vorboerse, Nachboerse bis
+ * 20:00 ET) - ohne die Balken der Hauptsitzung. Die Seite schneidet auf ihre Achse zu.
+ * @returns {{day:string, points:Array<[string, number, string]>}}
+ */
+export function dayPoints(rows, day, now) {
+  const points = [];
+  for (const r of Array.isArray(rows) ? rows : []) {
+    const t = r && Date.parse(r.date), c = r && r.close;
+    if (!isFinite(t) || typeof c !== "number" || !isFinite(c) || c <= 0 || t > now) continue;
+    const ph = MarketHours.extendedPhaseAt(t, { calendar: kalender });
+    if (!ERWEITERT[ph.phase]) continue;
+    /* Nachboerse gehoert zum eigenen Tag, Nachthandel und Vorboerse zum folgenden Handelstag (sessionDate). */
+    if (ph.sessionDate !== day) continue;
+    points.push([new Date(t).toISOString(), c, ph.phase]);
+  }
+  points.sort((a, b) => Date.parse(a[0]) - Date.parse(b[0]));
+  return { day, points };
+}
+
+function tagPlus(day, n) { return new Date(Date.parse(day + "T12:00:00Z") + n * 864e5).toISOString().slice(0, 10); }
+
+/** Gueltiger Tag fuer den Tagesmodus: Format und hoechstens 10 Tage zurueck, nicht in der Zukunft. */
+export function parseDay(text, now) {
+  const s = String(text || "").trim();
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(s)) return null;
+  const heute = nyDatum(now);
+  return s <= tagPlus(heute, 1) && s >= tagPlus(heute, -10) ? s : null;
+}
+
 export async function buildBars(symbol, opts) {
   const key = opts.apiKey, fetchImpl = opts.fetchImpl || fetch, now = opts.now ? opts.now() : Date.now();
   const jetzt = MarketHours.extendedPhaseAt(now, { calendar: kalender });
@@ -71,19 +102,21 @@ export async function buildBars(symbol, opts) {
     phase: jetzt.phase, phaseLabel: jetzt.label, priceType: "REFERENCE", usage: "DISPLAY_ONLY", source: "TIINGO_24X5",
     resolution: "5min", afterSession: null, points: [], sourceErrors: [] };
   if (!key) { out.sourceErrors.push("TIINGO_KEY_MISSING"); return out; }
-  /* Vier Kalendertage zurueck decken Wochenende und einen Feiertag. */
-  const start = nyDatum(now - 4 * 864e5);
+  const day = opts.day || null;
+  if (day) out.day = day;
+  /* Vier Kalendertage zurueck decken Wochenende und einen Feiertag; im Tagesmodus der Vortag (Nachthandel) bis zum Folgetag. */
+  const start = day ? tagPlus(day, -1) : nyDatum(now - 4 * 864e5);
   try {
     const r = await fetchImpl(BASE + "/tiingo/equity/intraday/" + encodeURIComponent(symbol.toLowerCase()) +
-      "/prices?startDate=" + start + "&resampleFreq=5min&afterHours=true&columns=open,high,low,close", {
+      "/prices?startDate=" + start + (day ? "&endDate=" + tagPlus(day, 1) : "") + "&resampleFreq=5min&afterHours=true&columns=open,high,low,close", {
       headers: { Authorization: "Token " + key, "Content-Type": "application/json" },
       signal: AbortSignal.timeout(8000)
     });
     if (!r.ok) throw new Error("HTTP_" + r.status);
     const body = await r.json();
     if (!Array.isArray(body)) throw new Error("KEINE_LISTE");
-    const p = extendedPoints(body, now);
-    out.afterSession = p.afterSession; out.points = p.points;
+    const p = day ? dayPoints(body, day, now) : extendedPoints(body, now);
+    out.afterSession = p.afterSession || null; out.points = p.points;
     out.state = p.points.length ? "AVAILABLE" : "EMPTY";
   } catch (e) { out.sourceErrors.push("TIINGO_24X5:" + String(e.message || e).slice(0, 40)); }
   return out;
@@ -93,14 +126,18 @@ export async function handleBars(request, env, ctx, antworte) {
   const url = new URL(request.url);
   const symbol = parseSymbol(url.searchParams.get("symbol"));
   if (!symbol) return antworte({ error: "badSymbol", message: "symbol=NVDA" }, 400);
+  const jetzt = typeof env.__now === "function" ? env.__now() : Date.now();
+  const roh = url.searchParams.get("day");
+  const day = roh == null ? null : parseDay(roh, jetzt);
+  if (roh != null && !day) return antworte({ error: "badDay", message: "day=YYYY-MM-DD (hoechstens 10 Tage zurueck)" }, 400);
   const cache = typeof caches !== "undefined" && caches.default ? caches.default : null;
-  const schluessel = new Request("https://vu-live.cache/quote/bars?symbol=" + symbol);
+  const schluessel = new Request("https://vu-live.cache/quote/bars?symbol=" + symbol + (day ? "&day=" + day : ""));
   if (cache) {
     const alt = await cache.match(schluessel);
     if (alt) return antworte(await alt.json(), 200, BARS_CACHE_SECONDS);
   }
   const daten = await buildBars(symbol, {
-    apiKey: env.TIINGO_API_KEY,
+    apiKey: env.TIINGO_API_KEY, day,
     fetchImpl: typeof env.__fetch === "function" ? env.__fetch : undefined,
     now: typeof env.__now === "function" ? env.__now : undefined
   });

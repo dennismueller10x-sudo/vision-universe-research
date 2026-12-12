@@ -194,6 +194,7 @@ var series = detail.series || {}; if (detail.region === "EUROPE" && series.sourc
       document.createTextNode("← Discover")
     ]));
     root.appendChild(hero(detail, state));
+    tagKopfBox(detail, state);
 
     var kurz = !!detail.kurzhistorie; /* Neu an der Börse: Kopf, Chart (ab 2 Schlusskursen) und Etikett, keine Kapitel */
 
@@ -351,9 +352,8 @@ var series = detail.series || {}; if (detail.region === "EUROPE" && series.sourc
   function heroKurs(detail, state) {
     var live = state && state.intraday && state.intraday.live;
     var snap = vortagAusReihe(state && state.intraday && state.intraday.snapshot, state && state.dailyPoints);
-    /* Ohne Strom vorerst kein vorläufiger Kurs (vorlaeufig): Quant, Technical und Discover zeigen denselben Kopfkurs, die drei
-       Welten folgen zusammen mit der Owner-Freigabe für die Quant-Köpfe (Rückfall 12.12.2026). */
-    if (!live || !live.fresh || !isNum(live.price)) return { hat: false };
+    /* Ohne Strom der vorläufige Kurs der Hauptsitzung (vorlaeufig), wie in Quant und Technical (Variante G, 12.12.2026). */
+    if (!live || !live.fresh || !isNum(live.price)) { var v = vorlaeufig(detail, state && state.intraday && state.intraday.snapshot); return v.hat ? { hat: true, preis: v.preis, change: v.change, label: "", vorlaeufig: true } : { hat: false }; }
     var basis = snap && isNum(snap.previousClose) ? snap.previousClose : null;
     /* Kein Snapshot der laufenden Sitzung (13.11.2026): dessen Vortagesschluss waere der falsche Bezug - es gilt der letzte
        veroeffentlichte Tagesschluss vor heute aus der Tagesreihe. */
@@ -370,39 +370,53 @@ var series = detail.series || {}; if (detail.region === "EUROPE" && series.sourc
     };
   }
 
-  /* Kurs ausserhalb der Hauptsitzung (Owner-Auftrag 08.12.2026, Tiingo 24x5): eine beschriftete Zeile im Chart-Kopf
-     ("Nachthandel 133,45 $ +1,97 % · 03:04 Uhr MEZ"), gerechnet gegen den letzten veroeffentlichten Schluss. Nur
-     Anzeige (ADR-002): Kopfkurs, Pille, 1T-Linie und Reihen bleiben auf der regulaeren Sitzung. Nur US-Titel; der
-     Baustein fragt nur vor-, nach- und nachboerslich und endet, wenn der Kopf ersetzt wird. */
-  function erweitertAnbinden(state, kopfMeta, waehrung) {
-    var XQ = global.VUExtendedQuote;
+  /* 1T „Variante G“ (Owner 12.12.2026): genau eine Box „Vorbörse“/„Nachbörse“ direkt unter dem Kurs (assets/vu-day-chart.js,
+     Regel core/day-view.js), Kopf-Modus sitzung/ruhe. Nur US-Titel, nur Anzeige (ADR-002). */
+  function tagKopfBox(detail, state) {
+    var DC = global.VUDayChart, knoten = state && state.heroPreisKnoten;
+    if (state && state.tagBox) { state.tagBox.dispose(); state.tagBox = null; }
+    if (!DC || !DC.headBox || !knoten || detail.region === "EUROPE" || detail.dataMode !== "real") return;
+    var preis = C().valueOf(detail.price);
+    state.tagBox = DC.headBox({ symbol: detail.symbol, after: knoten, head: knoten, currency: "USD",
+      official: isNum(preis) && typeof detail.asOf === "string" ? { value: preis, date: detail.asOf.slice(0, 10) } : null });
+  }
+
+  /* 1T „Variante G“: der gemeinsame 1-Tages-Chart (Achse 07:30–23:00 Uhr deutsche Zeit, live nachgeführt). Der Kopf darüber
+     zeigt denselben Kurs wie Quant und Technical (heroKurs: Live-Kurs, sonst vorläufiger Sitzungskurs, sonst Schluss),
+     die Prozentzahl zum Vortag ohne Beschriftung; keine Zeile darunter, kein Kasten Vor-/Nachbörse unter dem Chart. */
+  function tagG(state, chartBox, paneHost, controls) {
+    var DC = global.VUDayChart, live = state.intraday && state.intraday.live;
+    if (state.tagG && state.tagG.chart && state.tagG.chart.el.isConnected && chartBox.contains(state.tagG.chart.el)) {
+      if (live && live.fresh && isNum(live.price)) state.tagG.chart.tick(live.price, Date.parse(live.at));
+      if (state.chartKopfLive) state.chartKopfLive();
+      return;
+    }
+    if (state.tagG && state.tagG.chart) state.tagG.chart.dispose();
+    S.clear(chartBox); S.clear(paneHost); S.clear(controls);
+    if (state.erweitertTeil) { state.erweitertTeil.dispose(); state.erweitertTeil = null; }
     if (state.erweitertStop) { state.erweitertStop(); state.erweitertStop = null; }
-    state.erweitertVerbunden = false; state.erweitertVersuche = 0;
-    if (!XQ || !kopfMeta || !state.detail || state.detail.region === "EUROPE") return;
-    var zeile = null;
-    state.erweitertStop = XQ.watch(state.detail.symbol, function (v) {
-      if (!v) { if (zeile && zeile.parentNode) zeile.parentNode.removeChild(zeile); zeile = null; return; }
-      var neu = el("span", { class: "dx-live-label dx-kopf-erweitert", "data-phase": v.phase,
-        title: v.label + ": Kursreferenz aus dem 24-Stunden-Handel (" + (v.source === "TIINGO_IEX" ? "IEX" : "konsolidiert") + "), nur zur Anzeige. Schlusskurs und Charts beruhen auf der Hauptsitzung." }, [
-        el("b", { text: v.label + " " }),
-        el("span", { class: "num", text: alsAngezeigt(v.price, waehrung) }),
-        isNum(v.changePct) ? el("span", { class: "num " + C().toneClass(v.changePct), text: " " + C().pctPoints(v.changePct) }) : null,
-        /* Uhrzeit in deutscher Zeit mit Zone (Owner 10.12.2026); die Zeile nennt ihre Zone selbst. */
-        el("span", { text: " · " + (v.fresh ? "" : "Stand ") + (v.timeDe || ((v.timeNy || "?") + " New York")) })
-      ].filter(Boolean));
-      if (zeile && zeile.parentNode) zeile.parentNode.replaceChild(neu, zeile); else kopfMeta.insertBefore(neu, kopfMeta.firstChild);
-      zeile = neu;
-    }, {
-      reference: function () {
-        var t = (state.dailyPoints || []).filter(function (p) { return p && isNum(p[1]); });
-        return t.length ? { price: t[t.length - 1][1], date: String(t[t.length - 1][0]).slice(0, 10) } : null;
-      },
-      /* Der Kopf wird gebaut, bevor er im Dokument haengt: erst nach dem ersten Anhaengen zaehlt ein Abhaengen als Ende. */
-      isAlive: function () {
-        if (kopfMeta && kopfMeta.isConnected) { state.erweitertVerbunden = true; return true; }
-        return !state.erweitertVerbunden && (state.erweitertVersuche = (state.erweitertVersuche || 0) + 1) <= 3;
-      }
-    });
+    var tage = (state.dailyPoints || []).filter(function (q) { return q && isNum(q[1]); });
+    var schluss = tage.length ? tage[tage.length - 1] : null;
+    var tagPct = tage.length >= 2 && tage[tage.length - 2][1] > 0 ? (tage[tage.length - 1][1] / tage[tage.length - 2][1] - 1) * 100 : null;
+    var preisB = el("b", { class: "num", text: schluss ? alsAngezeigt(schluss[1], "USD") : "" });
+    var pctS = el("span", { class: "num " + C().toneClass(tagPct), text: isNum(tagPct) ? prozentGross(tagPct) : "" });
+    var kopf = el("div", { class: "dx-chart-hero dx-chart-hero--c04 dx-chart-hero--g", "data-range": "1D" }, [
+      el("div", { class: "dx-chart-hero-preis" }, [preisB, pctS, el("span", { class: "dx-chart-hero-wort" })])]);
+    chartBox.appendChild(kopf);
+    var rahmen = el("div", { class: "dx-intraday dx-intraday--g" });
+    chartBox.appendChild(rahmen);
+    var chart = DC.mount(rahmen, { symbol: state.detail.symbol, currency: "USD",
+      official: schluss ? { value: schluss[1], date: String(schluss[0]).slice(0, 10) } : null,
+      loadSnapshot: function (day) { var s = state.intraday && state.intraday.snapshot; return s && s.sessionDate === day ? s : null; } });
+    state.tagG = { chart: chart };
+    state.chartKopfLive = function () {
+      var k = heroKurs(state.detail, state);
+      if (!k.hat || !isNum(k.preis)) return;
+      preisB.textContent = alsAngezeigt(k.preis, "USD");
+      if (isNum(k.change)) { pctS.textContent = prozentGross(k.change); pctS.className = "num " + C().toneClass(k.change); }
+    };
+    state.chartKopfLive();
+    if (chart && live && live.fresh && isNum(live.price)) chart.tick(live.price, Date.parse(live.at));
   }
 
   /* Der Kopf wird beim ersten Zeichnen gebaut, der Strom kommt erst
@@ -418,7 +432,7 @@ var series = detail.series || {}; if (detail.region === "EUROPE" && series.sourc
     var span = knoten.querySelector("span.num, span");
     if (b) b.textContent = C().money(k.preis);
     if (span && isNum(k.change)) {
-      span.textContent = C().pctPoints(k.change) + (k.label || " heute");
+      span.textContent = C().pctPoints(k.change);   /* Variante G: Prozent zum Vortag ohne Beschriftung */
       span.className = C().toneClass(k.change);
     }
   }
@@ -462,7 +476,7 @@ var series = detail.series || {}; if (detail.region === "EUROPE" && series.sourc
           el("span", { class: C().toneClass(change),
                        /* Schluss gegen Vortagesschluss - am Wochenende ist das nicht "heute".
                           Mit laufendem Kurs ist es das sehr wohl, und dann steht es auch da. */
-                       text: isNum(change) ? C().pctPoints(change) + (mitLive.label || (heute ? " heute" : " zum Vortag")) : "" })
+                       text: isNum(change) ? C().pctPoints(change) + (heute ? "" : "") : "" })   /* Variante G: zum Vortag, ohne Beschriftung */
         ]))
       : (text.zahl
           ? el("div", { class: "dx-price" }, [
@@ -1334,7 +1348,7 @@ var series = detail.series || {}; if (detail.region === "EUROPE" && series.sourc
       if (!k.hat || !isNum(k.preis)) return;
       kopfPreis.textContent = alsAngezeigt(k.preis, waehrung);
       var SS = global.VURealtime && global.VURealtime.SourceState, p = state.intraday;
-      if (!kopfMeta || !SS || !p || !p.snapshot) return;
+      if (!kopfMeta || !SS || !p || !p.snapshot || k.vorlaeufig) return;
       var quelle = SS.bestimme({ resolution: D.LiveHub && D.LiveHub.resolution ? D.LiveHub.resolution() : null, snapshot: p.snapshot, live: p.live, now: new Date() });
       var alt = kopfMeta.querySelector("[data-kopf-live]");
       var neu = C().liveLabel({ label: quelle.label, tone: quelle.tone, state: quelle.state, timezoneNote: "Uhrzeiten in New Yorker Zeit" }, p.snapshot);
@@ -1343,7 +1357,7 @@ var series = detail.series || {}; if (detail.region === "EUROPE" && series.sourc
       if (alt) kopfMeta.replaceChild(neu, alt); else kopfMeta.insertBefore(neu, kopfMeta.firstChild);
     } : null;
     if (state.chartKopfLive) state.chartKopfLive();
-    erweitertAnbinden(state, kopfMeta, waehrung);
+    if (state.erweitertStop) { state.erweitertStop(); state.erweitertStop = null; }   /* Variante G: Vor-/Nachbörse nur in der Box unter dem Kurs */
     /* V4.1 §5: der Chart ist die Hauptflaeche. Die viewBox ist pixelgenau
        (Breite des Kastens, Hoehe als Anteil des Bildschirms), damit die
        Schrift nicht mitskaliert und die Linie auf dem Telefon so hoch ist
@@ -1469,6 +1483,7 @@ var series = detail.series || {}; if (detail.region === "EUROPE" && series.sourc
   function ueberblickUS(state) { return !!(state && state.detail && state.detail.region !== "EUROPE" && D.Overview && D.Reihen); }
 
   function zeichneIntraday(state, chartBox, paneHost, controls) {
+    if (ueberblickUS(state) && global.VUDayChart && global.VUDayChart.mount) { tagG(state, chartBox, paneHost, controls); return; }
     state.chartKopfLive = null;   /* der 1T-Kopf fuehrt sich selbst nach */
     var MC = D.MicroChart;
     var p = state.intraday;
@@ -1551,8 +1566,6 @@ var series = detail.series || {}; if (detail.region === "EUROPE" && series.sourc
       ])
     ]);
     chartBox.appendChild(kopf);
-    /* Auch im 1T-Kopf: die beschriftete Zeile außerhalb der Hauptsitzung (wie bei den Zeiträumen, Owner 10.12.2026). */
-    erweitertAnbinden(state, kopf.querySelector(".dx-chart-hero-meta"), waehrung);
     var mass = chartMass(chartBox, mobil);
     if (dollarKopf) kopfMass(mass, chartBox, mobil);
     /* Auch der Tagesverlauf wird in der Anzeigewaehrung gezeichnet.
@@ -1599,18 +1612,8 @@ var series = detail.series || {}; if (detail.region === "EUROPE" && series.sourc
                              "data-direction": svgNode.getAttribute("data-direction") });
     rahmen.appendChild(svgNode);
     chartBox.appendChild(rahmen);
-    /* Vor-/Nachbörse, Nachthandel (Owner 10.12.2026, jede 1T-Ansicht): eigener Teil direkt unter dem Tagesverlauf
-       (core/extended-quote.js#mountPart, Tiingo 24x5). Nur Anzeige: Linie, Kopf und Kennzahlen bleiben auf der Hauptsitzung. */
-    var XQ = global.VUExtendedQuote;
+    /* Der frühere Kasten Vor-/Nachbörse unter dem Tagesverlauf entfällt (Variante G, 12.12.2026): die Box steht unter dem Kurs. */
     if (state.erweitertTeil) { state.erweitertTeil.dispose(); state.erweitertTeil = null; }
-    if (XQ && XQ.mountPart && dollarKopf && state.detail.region !== "EUROPE") {
-      state.erweitertTeil = XQ.mountPart(rahmen, state.detail.symbol, { className: "dx-erweitert-teil",
-        reference: function () {
-          var t = (state.dailyPoints || []).filter(function (q) { return q && isNum(q[1]); });
-          return t.length ? { price: t[t.length - 1][1], date: String(t[t.length - 1][0]).slice(0, 10) } : null;
-        } });
-      if (state.erweitertTeil) state.erweitertTeil.show(true);
-    }
     beruehrung(svgNode, kopf, {
       /* Die Punkte dieses Charts sind bereits umgerechnet (siehe
          inAnzeigewaehrungSnapshot) - hier wird nur noch formatiert. */

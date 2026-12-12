@@ -469,8 +469,47 @@
     }
     function reportIntraday() { if (st.intraday && st.intraday.snapshot && !st.disposed) reportPrice(intradayFacts()); }
 
+    /* 1T „Variante G“ (Owner 12.12.2026): der gemeinsame 1-Tages-Chart aus assets/vu-day-chart.js (Regel core/day-view.js),
+       in allen Welten gleich - Achse 07:30-23:00 Uhr deutsche Zeit, eine Linie, Vortagsschluss gestrichelt, Punkt live.
+       Bausteine werden beim ersten 1T nachgeladen; bis dahin (und ohne sie) bleibt der bisherige Tagesverlauf. Der
+       gestrichelte Kasten Vor-/Nachboerse entfaellt; die Box steht unter dem Kurs im Kopf der Seite. Nur Anzeige (ADR-002). */
+    function dayScripts() {
+      var doc = global.document;
+      if (global.VUDayChart || st.dayLoading || !doc || !doc.head) return;
+      st.dayLoading = true;
+      ["/quant/engines/realtime/market-hours.js", "/core/day-view.js", "/assets/vu-day-chart.js"].forEach(function (src, i, all) {
+        if (src === all[0] && global.VURealtime && global.VURealtime.MarketHours) return;
+        if (doc.querySelector('script[src="' + src + '"]')) return;
+        var sc = doc.createElement("script"); sc.src = src; sc.async = false;
+        if (i === all.length - 1) sc.onload = function () { if (!st.disposed && st.range === "1D") draw("1D"); };
+        doc.head.appendChild(sc);
+      });
+    }
+    function drawDay(f) {
+      var DC = global.VUDayChart;
+      if (!DC || !DC.mount) { dayScripts(); return false; }
+      head(null, null, "", "");
+      reportRange(isNum(f.snap.previousClose) ? f.delta : null, null);
+      ext.hidden = true;
+      if (!st.day || !st.day.el.isConnected || st.day.el.parentNode !== st.dayHolder || st.dayHolder.parentNode !== plot) {
+        if (st.day) st.day.dispose();
+        st.dayHolder = el("div", { class: "qc-day" });
+        plot.className = "qc-plot"; plot.replaceChildren(st.dayHolder, headPrice); headPrice.hidden = true;
+        delete box.dataset.direction;
+        st.day = DC.mount(st.dayHolder, { symbol: o.ticker, currency: "USD", official: o.official ? o.official() : null,
+          loadSnapshot: function (day) { var s = st.intraday && st.intraday.snapshot; return s && s.sessionDate === day ? s : null; } });
+      }
+      plot.style.minHeight = DC.HEIGHT + "px";
+      if (st.day && st.trade && st.trade.fresh) st.day.tick(st.trade.price, Date.parse(st.trade.at));
+      note.textContent = "Uhrzeiten deutsche Zeit · Vor- und Nachbörse nur zur Anzeige.";
+      reportPrice(f);
+      return true;
+    }
+
     function drawIntraday() {
-      var f = intradayFacts(), p = f.p, snap = f.snap, pts = f.pts, last = f.last, base = f.base, delta = f.delta, q = f.q, frozen = f.frozen;
+      var f0 = intradayFacts();
+      if (drawDay(f0)) return;
+      var f = f0, p = f.p, snap = f.snap, pts = f.pts, last = f.last, base = f.base, delta = f.delta, q = f.q, frozen = f.frozen;
       /* Ein Stand, der nicht live ist (STALE: Schluss fehlt, Takt steht),
          heisst nicht "heute" - er traegt sein Datum und seine Uhrzeit. */
       var datiert = frozen || !!(q && q.state === "STALE") || !!(f.view && f.view.mode === "last");

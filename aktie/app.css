@@ -41,8 +41,6 @@ body.ak-body{margin:0;background:#fff}
   .ak .k-rail:has(>.k-cover){grid-template-columns:repeat(4,minmax(0,1fr))}
   .ak .k-rail>.k-cover{height:auto!important;aspect-ratio:16/10}
 }
-/* Kurs außerhalb der Hauptsitzung (aktie/app.js#erweitert): beschriftete Zeile unter dem Kurs, nur Anzeige. */
-.ak .ak-erweitert .ak-erw-label{font-weight:800}
 /* Aktienanalyse (Owner 11.12.2026, Prototyp „Aktienreport neu gedacht“): eigener Bereich unter /aktie/#/<T>/analyse.
    Titel mit Hook, Sprungchips, dann je Teil eine Reihe mit Überschrift und Satz (Reel, Geldfluss). Hell und dunkel. */
 .ak .ak-an-top{padding-top:4px}

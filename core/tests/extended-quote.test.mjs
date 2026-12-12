@@ -120,16 +120,20 @@ test("XC-10 Gemeinsamer Teil: Kopf, Abschnitte, gestrichelte Linie, Hinweis nur 
   assert.equal(typeof XQ.mountPart, "function");
 });
 
-test("XC-11 Jede 1T-Ansicht: Achse in deutscher Zeit über den Chartstandard, Teil außerhalb der Hauptsitzung angebunden", async () => {
+test("XC-11 Jede 1T-Ansicht: gemeinsamer 1-Tages-Chart „Variante G“ (Owner 12.12.2026), kein Kasten Vor-/Nachbörse mehr unter dem Chart", async () => {
   const { readFileSync } = await import("node:fs");
   const r = (f) => readFileSync(new URL("../../" + f, import.meta.url), "utf8");
+  /* Aktienseite/Vorschau, Discover, Quant/Technical und Supertrader zeichnen 1T mit assets/vu-day-chart.js. */
+  assert.match(r("assets/vu-stock-sheet.js"), /DC\.mount\(el, \{ symbol: ticker/);
+  assert.match(r("discover/ui/detail.js"), /DC\.mount\(rahmen, \{ symbol: state\.detail\.symbol/);
+  assert.match(r("quant/app/chart.js"), /DC\.mount\(st\.dayHolder, \{ symbol: o\.ticker/);
+  assert.match(r("supertrader/assets/supertrader.js"), /window\.VUDayChart\.mount\(el, \{ symbol: sym/);
+  for (const f of ["assets/vu-stock-sheet.js", "discover/ui/detail.js", "supertrader/assets/supertrader.js"]) assert.doesNotMatch(r(f), /XQ\.mountPart\(/, f);
+  /* Rückfall ohne Baustein: der bisherige Tagesverlauf in deutscher Zeit. */
   assert.match(r("assets/vu-stock-sheet.js"), /CS\.berlinSession\(snap\)/);
   assert.match(r("discover/ui/detail.js"), /CSt\.berlinSession\(snap\)/);
-  assert.match(r("discover/ui/detail.js"), /XQ\.mountPart\(rahmen, state\.detail\.symbol/);
   assert.match(r("discover/ui/microchart.js"), /function anzeigeUhr\(snap\)/);
   assert.match(r("discover/ui/cards.js"), /function etikettZeit\(text, snap\)/);
   assert.match(r("supertrader/assets/supertrader.js"), /CS\.berlinSession\(\{ sessionDate: snap\.sessionDate/);
-  assert.match(r("supertrader/assets/supertrader.js"), /XQ\.mountPart\(host, sym/);
-  // __punkte bleiben New York (Live-Fortschreibung, Relay): die Achse wechselt, der Snapshot nicht.
   assert.match(r("discover/ui/detail.js"), /svgNode\.__punkte\.forEach\(function \(q, i\) \{ q\.time = String\(nyPunkte\[i\]\[0\]\)\.slice\(0, 5\); \}\)/);
 });

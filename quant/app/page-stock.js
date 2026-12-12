@@ -1131,6 +1131,10 @@
     } catch (e) { headApi = null; /* Kuerzel ausserhalb des Kontexts: Kopf ohne Navigator */ }
     if (headApi && headApi.el) {
       disposers.push(headApi.dispose);
+      /* 1T „Variante G“ (Owner 12.12.2026): vorläufiger Sitzungskurs wie in allen Welten (core/session-quote.js), Box
+         Vorbörse/Nachbörse unter dem Kurs, im 1T keine Zeile darunter (assets/vu-day-chart.js#attachHead). Nur Anzeige. */
+      if (global.VUDayChart && closePrice && s.price) global.VUDayChart.attachHead(headApi, ticker,
+        { value: s.price.value, date: String(s.price.asOf || (last && last[0]) || "").slice(0, 10) }, closePrice);
       var meta = headApi.el.querySelector(".vu-shead-meta");
       /* Klickentwurf 17.11.2026: Zeile unter dem Namen wie im gemeinsamen Kopf (Rest des Namens · Kürzel · Börse, VUStockNavigator.subLine);
          das Kürzel bleibt <b> (Anker der Release-Prüfung), Branche und Papierart folgen. Quant führt keine Börse. */

@@ -1077,7 +1077,10 @@
       var hd = SN.head(host, { ctx: ctx, current: 'fundamental', name: (co && co.name) || t, exchange: co && co.exchange, price: co && co.quote, back: { href: '#/', label: 'Fundamental' }, others: others || undefined });
       /* Vorläufiger Sitzungskurs, solange der amtliche Schluss der Sitzung fehlt (Owner-Lesart 11.12.2026, core/session-quote.js). */
       var SQ = global.VUCore && global.VUCore.SessionQuote;
-      if (SQ && co && co.quote) SQ.attach(hd, t, co.quote);
+      /* Variante G (Owner 12.12.2026): dazu die Box Vorbörse/Nachbörse unter dem Kurs (assets/vu-day-chart.js#attachHead). */
+      var DC = global.VUDayChart, q = co && co.quote;
+      if (DC && DC.attachHead && q) DC.attachHead(hd, t, typeof q.value === 'number' && /^\d{4}-\d{2}-\d{2}/.test(String(q.date || '')) ? { value: q.value, date: String(q.date).slice(0, 10) } : null, q);
+      else if (SQ && q) SQ.attach(hd, t, q);
       return host;
     }
     host.append(el('header', { class: 'fu-head' }, [backLink('#/', 'Fundamental'), el('h1', { class: 'fu-h1', text: (co && co.name) || t })]));

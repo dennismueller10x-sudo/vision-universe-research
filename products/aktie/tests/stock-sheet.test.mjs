@@ -243,15 +243,12 @@ test("AK-12 · Gleiche Aussagen: die Lesarten sind die der Modulseiten (Regeln a
   assert.ok(read("assets/vu-stock-sheet.js").includes('var EW_INDEX = "/quant/data/technical-intelligence/v3/elliott-home.json";'));
 });
 
-test("AK-13 · Verlauf außerhalb der Hauptsitzung: gemeinsamer Teil unter dem 1T-Chart, nur bei 1T, nur Anzeige", () => {
-  const sheet = read("assets/vu-stock-sheet.js"), app = read("aktie/app.js"), xq = read("core/extended-quote.js");
-  const part = xq.slice(xq.indexOf("function mountPart"), xq.indexOf("var api ="));
-  assert.match(part, /loadBars\(symbol, opts\)/); assert.match(part, /barsView\(/);
-  assert.match(part, /anchor\.parentNode\.insertBefore\(box, anchor\.nextSibling\)/, "eigene Fläche neben dem Hauptchart, nicht darin");
-  assert.match(xq, /nur zur Anzeige/);
-  assert.doesNotMatch(part, /VUChart|localStorage/, "zeichnet nicht in den Hauptchart, speichert nichts");
-  assert.match(xq, /\.vu-ext-line\{[^}]*stroke-dasharray/, "gestrichelt");
-  assert.match(sheet, /XQ\.mountPart\(host, ticker/);
-  assert.match(sheet, /if \(ext\) ext\.show\(id === "1T"\)/);
-  assert.match(app, /extended: true,/);
+test("AK-13 · 1T „Variante G“ (Owner 12.12.2026): gemeinsamer 1-Tages-Chart, eine Box Vorbörse/Nachbörse unter dem Kurs, nur Anzeige", () => {
+  const sheet = read("assets/vu-stock-sheet.js"), app = read("aktie/app.js"), dc = read("assets/vu-day-chart.js");
+  assert.match(sheet, /id: "1T", custom: function \(el\)/, "1T zeichnet sich selbst");
+  assert.match(sheet, /DC\.headBox\(\{ symbol: ticker, after: row, head: row/);
+  assert.doesNotMatch(sheet, /XQ\.mountPart\(/, "kein gestrichelter Kasten mehr unter dem Chart");
+  assert.match(app, /S\.chart\.dayHead\(row\.parentNode, st\.ticker, st\.view\.price\)/);
+  assert.match(app, /since\.hidden = day/, "im 1T keine Zeile „… · zum Vortag“");
+  assert.doesNotMatch(dc, /localStorage\.setItem|published-close/, "speichert nichts, leitet keinen Schluss ab");
 });
