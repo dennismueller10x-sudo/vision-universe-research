@@ -247,3 +247,42 @@ test("RL-14 Aktualität: neuere SEC-Meldung erkennen, Zahlen des Datenstands im 
   assert.equal(nenntDatenstand({ datenstand: "2026-07-26", satz: "Halbjahr: 177,8 Mrd. $ Umsatz." }, b), true, "laufende Summe Q1+Q2");
   assert.equal(nenntDatenstand({ datenstand: "2026-07-26", satz: "Im Geschäftsjahr 215,9 Mrd. $ Umsatz." }, b), false, "nur Jahreszahl: veraltet");
 });
+
+test("RL-15 Geschäftsmodell, Burggraben und Zuletzt passiert: drei Fälle, Belege, Ablauf nach 183 Tagen, Stärken behaupten nie mehr", () => {
+  const base = () => Object.assign(content(), { stand: "2026-12-10" });
+  const titel = (c) => R.compose(detail(), c, "2026-12-12").scenes.filter((s) => s.kind === "list")[0].title;
+  assert.equal(titel(base()), "Worin Test stark ist", "ohne Einordnung: neutraler Titel");
+
+  const klar = Object.assign(base(), {
+    geschaeft: { schritte: [{ icon: "users", titel: "Kunden", text: "Firmen bestellen Prüfstände." }, { icon: "box", titel: "Produkt", text: "Geräte und Software." }, { icon: "loop", titel: "Wiederkehrend", text: "Wartungsverträge über Jahre." }], beleg: [0] },
+    burggraben: { fall: "klar", arten: ["wechselkosten"], satz: "Wer einmal umgestellt hat, wechselt nur mit großem Aufwand.", vergleich: [{ name: "Firma A", text: "Bietet nur Geräte ohne Software an." }, { name: "Firma B", text: "Kleiner, vor allem in Europa tätig." }], beleg: [0, 1] },
+    zuletzt: [{ datum: "2026-11-20", art: "chefwechsel", text: "Neue Finanzchefin seit 20.11.2026.", beleg: [1] }, { datum: "2026-01-05", art: "uebernahme", text: "Kauf eines Zulieferers abgeschlossen.", beleg: [0] }]
+  });
+  assert.deepEqual(R.validateContent(klar), []);
+  const r = R.compose(detail(), klar, "2026-12-12"), kinds = r.scenes.map((s) => s.kind);
+  assert.ok(kinds.indexOf("geschaeft") === kinds.indexOf("satz") + 1, "Geschäftsmodell direkt nach dem Satz");
+  assert.ok(kinds.includes("graben") && kinds.indexOf("graben") < kinds.indexOf("list"));
+  assert.equal(titel(klar), "Was Test schwer angreifbar macht");
+  const z = r.scenes.find((s) => s.kind === "zuletzt");
+  assert.equal(z.items.length, 1, "Eintrag älter als 183 Tage verschwindet");
+  assert.equal(z.items[0].datum, "20.11.2026");
+  assert.equal(R.compose(detail(), Object.assign(base(), { zuletzt: [klar.zuletzt[1]] }), "2026-12-12").scenes.some((s) => s.kind === "zuletzt"), false);
+
+  const keiner = Object.assign(base(), { burggraben: { fall: "keiner", satz: "Viele Anbieter fördern dasselbe Öl, der Preis entscheidet.", worauf: [{ icon: "drop", titel: "Ölpreis", text: "Bestimmt den Umsatz je Barrel." }, { icon: "coin", titel: "Kosten je Barrel", text: "Entscheidet, was übrig bleibt." }], beleg: [0] } });
+  assert.deepEqual(R.validateContent(keiner), []);
+  assert.equal(titel(keiner), "Was Test mitbringt");
+  assert.equal(titel(Object.assign(base(), { burggraben: { fall: "nische", satz: "Stark in einer kleinen Nische mit wenigen Anbietern.", beleg: [0] } })), "Worin Test sich abhebt");
+
+  const fehler = (patch) => R.validateContent(Object.assign(base(), patch)).join(" | ");
+  assert.match(fehler({ burggraben: { fall: "klar", satz: "Ein Satz, der lang genug ist für die Prüfung.", beleg: [0] } }), /mindestens eine Art/);
+  assert.match(fehler({ burggraben: { fall: "klar", arten: ["marke"], satz: "Ein Satz, der lang genug ist für die Prüfung.", beleg: [0] } }), /vergleich: 2 bis 3/);
+  assert.match(fehler({ burggraben: { fall: "keiner", arten: ["marke"], satz: "Ein Satz, der lang genug ist für die Prüfung.", worauf: keiner.burggraben.worauf, beleg: [0] } }), /bei „keiner“ leer/);
+  assert.match(fehler({ burggraben: { fall: "stark", satz: "Ein Satz, der lang genug ist für die Prüfung.", beleg: [0] } }), /klar, nische oder keiner/);
+  assert.match(fehler({ burggraben: { fall: "nische", arten: ["groesse"], satz: "Ein Satz, der lang genug ist für die Prüfung.", beleg: [0] } }), /arten\[0\]/);
+  assert.match(fehler({ burggraben: { fall: "nische", satz: "Ein Satz, der lang genug ist für die Prüfung.", beleg: [99] } }), /Beleg 99 gibt es nicht/);
+  assert.match(fehler({ burggraben: { fall: "nische", satz: "Ein Satz, der lang genug ist für die Prüfung." } }), /Nummer des Belegs fehlt/);
+  assert.match(fehler({ geschaeft: { schritte: klar.geschaeft.schritte.slice(0, 2), beleg: [0] } }), /genau 3/);
+  assert.match(fehler({ zuletzt: [{ datum: "2026-12-11", art: "ergebnis", text: "Quartal nach dem Stand gemeldet.", beleg: [0] }] }), /nicht nach dem Stand/);
+  assert.match(fehler({ zuletzt: [{ datum: "2026-12-01", art: "gerücht", text: "Ein Ereignis ohne passende Art.", beleg: [0] }] }), /art:/);
+  assert.match(fehler({ burggraben: { fall: "nische", satz: "Eine große Chance für Anleger in dieser Nische.", beleg: [0] } }), /Wortwahl/);
+});

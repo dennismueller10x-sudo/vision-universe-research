@@ -91,7 +91,13 @@
   var HEALTH = {
     growth: ["up", "Wachstum"], profitability: ["pct", "Profitabilität"], cashflow: ["dollar", "Cashflow"], balance: ["scale", "Bilanz"]
   };
-  var DUR = { cover: 6, satz: 8, stats: 8, guess: 0, karte: 13, verlauf: 11, hundert: 10, quellen: 12, check: 11, list: 11, bewertung: 9, finale: 0 };
+  var DUR = { cover: 6, satz: 8, geschaeft: 10, stats: 8, guess: 0, karte: 13, verlauf: 11, hundert: 10, quellen: 12, graben: 12, check: 11, list: 11, zuletzt: 9, bewertung: 9, finale: 0 };
+  /* Burggraben (Owner 12.12.2026): je Aktie recherchiert, drei Fälle. Feste Arten, damit nichts frei erfunden wird. */
+  var GRABEN_FALL = { klar: "Der Burggraben", nische: "Wo sie sich abheben", keiner: "Worauf es ankommt" };
+  var GRABEN_ART = { netzwerk: ["users", "Netzwerkeffekt"], wechselkosten: ["lock", "Wechselkosten"], marke: ["star", "Marke"], kosten: ["coin", "Kostenvorteil"], lizenz: ["key", "Lizenz oder Patent"] };
+  /* „Zuletzt passiert“: nur wesentliche Ereignisse aus Pflichtmeldungen; ein Eintrag verschwindet nach 183 Tagen von selbst. */
+  var ZULETZT_ART = { uebernahme: "building", verkauf: "wallet", chefwechsel: "users", ergebnis: "chart", zulassung: "health", boerse: "down", sonstiges: "cal" };
+  var ZULETZT_TAGE = 183;
 
   /* ----------------------------------------------------------------- Helfer */
   function isNum(v) { return typeof v === "number" && isFinite(v); }
@@ -180,6 +186,43 @@
       if (!Array.isArray(c[k]) || c[k].length !== 3) { e.push(k + ": genau 3"); return; }
       c[k].forEach(function (s, i) { var p = k + "[" + i + "]"; icon(s.icon, p + ".icon"); str(s.titel, 32, p + ".titel"); str(s.kurz, 44, p + ".kurz"); str(s.text, 190, p + ".text", 20); });
     });
+    var belegIdx = function (v, path) {
+      if (!Array.isArray(v) || !v.length) { e.push(path + ": Nummer des Belegs fehlt"); return; }
+      v.forEach(function (n) { if (!Number.isInteger(n) || !Array.isArray(c.belege) || n < 0 || n >= c.belege.length) e.push(path + ": Beleg " + n + " gibt es nicht"); });
+    };
+    if (c.geschaeft !== undefined) {
+      var gs = c.geschaeft && c.geschaeft.schritte;
+      if (!Array.isArray(gs) || gs.length !== 3) e.push("geschaeft.schritte: genau 3");
+      else gs.forEach(function (s, i) { var p = "geschaeft.schritte[" + i + "]"; icon(s.icon, p + ".icon"); str(s.titel, 24, p + ".titel"); str(s.text, 100, p + ".text", 10); });
+      belegIdx(c.geschaeft && c.geschaeft.beleg, "geschaeft.beleg");
+    }
+    if (c.burggraben !== undefined) {
+      var g = c.burggraben || {}, arten = g.arten || [];
+      if (!GRABEN_FALL[g.fall]) e.push("burggraben.fall: klar, nische oder keiner");
+      str(g.satz, 170, "burggraben.satz", 30);
+      if (!Array.isArray(arten) || arten.length > 2) e.push("burggraben.arten: höchstens 2");
+      else arten.forEach(function (x, i) { if (!GRABEN_ART[x]) e.push("burggraben.arten[" + i + "]: netzwerk, wechselkosten, marke, kosten oder lizenz"); });
+      if (g.fall === "klar" && !arten.length) e.push("burggraben.arten: bei „klar“ mindestens eine Art");
+      if (g.fall === "keiner" && arten.length) e.push("burggraben.arten: bei „keiner“ leer");
+      if (g.vergleich !== undefined || g.fall === "klar") {
+        if (!Array.isArray(g.vergleich) || g.vergleich.length < (g.fall === "klar" ? 2 : 1) || g.vergleich.length > 3) e.push("burggraben.vergleich: " + (g.fall === "klar" ? "2" : "1") + " bis 3 Wettbewerber");
+        else g.vergleich.forEach(function (v, i) { var p = "burggraben.vergleich[" + i + "]"; str(v.name, 28, p + ".name"); str(v.text, 120, p + ".text", 15); });
+      }
+      if (g.fall === "keiner") {
+        if (!Array.isArray(g.worauf) || g.worauf.length < 2 || g.worauf.length > 3) e.push("burggraben.worauf: 2 bis 3 Punkte");
+        else g.worauf.forEach(function (w, i) { var p = "burggraben.worauf[" + i + "]"; icon(w.icon, p + ".icon"); str(w.titel, 32, p + ".titel"); str(w.text, 120, p + ".text", 15); });
+      } else if (g.worauf !== undefined) e.push("burggraben.worauf: nur bei „keiner“");
+      belegIdx(g.beleg, "burggraben.beleg");
+    }
+    if (c.zuletzt !== undefined) {
+      if (!Array.isArray(c.zuletzt) || c.zuletzt.length < 1 || c.zuletzt.length > 3) e.push("zuletzt: 1 bis 3 Ereignisse");
+      else c.zuletzt.forEach(function (z, i) {
+        var p = "zuletzt[" + i + "]";
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(z.datum || "") || z.datum > (c.stand || "")) e.push(p + ".datum: JJJJ-MM-TT, nicht nach dem Stand");
+        if (!ZULETZT_ART[z.art]) e.push(p + ".art: " + Object.keys(ZULETZT_ART).join(", "));
+        str(z.text, 150, p + ".text", 20); belegIdx(z.beleg, p + ".beleg");
+      });
+    }
     if (c.schaetzfrage) {
       str(c.schaetzfrage.frage, 110, "schaetzfrage.frage", 12); str(c.schaetzfrage.text, 150, "schaetzfrage.text", 10); str(c.schaetzfrage.einheit, 4, "schaetzfrage.einheit", 1);
       if (!isNum(c.schaetzfrage.antwort) || c.schaetzfrage.antwort < 0 || c.schaetzfrage.antwort > 100) e.push("schaetzfrage.antwort: 0 bis 100");
@@ -205,7 +248,7 @@
    * Baut die Szenen eines Reels. detail = Discover-Aktiendatei, content = geprüfte Inhaltsdatei oder null.
    * Liefert null, wenn zu wenig Stoff da ist (weniger als drei Inhaltsszenen).
    */
-  function compose(detail, content) {
+  function compose(detail, content, heute) {
     var d = detail || {}, c = content && !validateContent(content).length ? content : null;
     var ticker = String(d.symbol || (c && c.ticker) || "").toUpperCase(), name = d.companyName || ticker, short = shortName(name);
     var f = d.fundamentals && d.fundamentals.available !== false ? d.fundamentals : {}, la = (f.latest && f.latest.annual) || {}, fy = f.latest && f.latest.fiscalYear;
@@ -219,6 +262,9 @@
     var satz = c ? c.satz : d.was ? short + ": " + d.was + "." : industry ? short + " gehört zur Branche „" + industry + "“" + (sector ? " im Sektor " + sector : "") + "." : "";
     var trio = c ? c.bausteine : [sector && { icon: sIcon, name: sector }, d.exchange && { icon: "pin", name: d.exchange }, index && { icon: "star", name: index }].filter(Boolean);
     if (satz) S("satz", "In einem Satz", { text: satz, trio: trio });
+
+    /* So verdient die Firma ihr Geld (recherchiert): drei Schritte */
+    if (c && c.geschaeft) S("geschaeft", "Das Geschäftsmodell", { title: "So verdient " + short + " Geld", steps: c.geschaeft.schritte });
 
     /* Die Größenordnung */
     var stats = [];
@@ -271,9 +317,20 @@
     if (c && c.geldquellen) S("quellen", "Die Geldquellen", { gj: c.geldquellen.gj, items: c.geldquellen.items.slice().sort(function (a, b) { return b.anteil - a.anteil; }).map(function (s) { return { name: s.name, icon: s.icon, pct: s.anteil, text: s.text }; }) });
 
     /* Stärken und Risiken (recherchiert) */
+    /* Der Burggraben (recherchiert): klar, Nische oder keiner; der Titel der Stärken folgt dem Fall und behauptet nie mehr. */
+    var gb = c && c.burggraben;
+    if (gb) S("graben", GRABEN_FALL[gb.fall], { fall: gb.fall, satz: gb.satz, arten: (gb.arten || []).map(function (x) { return { icon: GRABEN_ART[x][0], name: GRABEN_ART[x][1] }; }), vergleich: gb.vergleich || [], worauf: gb.worauf || [], short: short });
     if (c) {
-      S("list", "Die Stärken", { kicker: "Die Stärken", title: "Was " + short + " schwer angreifbar macht", items: c.staerken });
+      var sTitel = !gb ? "Worin " + short + " stark ist" : gb.fall === "klar" ? "Was " + short + " schwer angreifbar macht" : gb.fall === "nische" ? "Worin " + short + " sich abhebt" : "Was " + short + " mitbringt";
+      S("list", "Die Stärken", { kicker: "Die Stärken", title: sTitel, items: c.staerken });
       S("list", "Die Kehrseite", { kicker: "Die Kehrseite", title: "Was das Geschäft belasten kann", items: c.risiken });
+    }
+
+    /* Zuletzt passiert (recherchiert): nur Einträge der letzten 183 Tage, neueste zuerst */
+    if (c && c.zuletzt) {
+      var h = heute || new Date().toISOString().slice(0, 10), grenze = new Date(Date.parse(h) - ZULETZT_TAGE * 864e5).toISOString().slice(0, 10);
+      var zl = c.zuletzt.filter(function (z) { return z.datum >= grenze && z.datum <= h; }).sort(function (x, y) { return x.datum < y.datum ? 1 : -1; });
+      if (zl.length) S("zuletzt", "Zuletzt passiert", { items: zl.map(function (z) { return { icon: ZULETZT_ART[z.art], datum: z.datum.slice(8, 10) + "." + z.datum.slice(5, 7) + "." + z.datum.slice(0, 4), text: z.text }; }) });
     }
 
     /* Zahlen-Check (automatisch) */
@@ -306,7 +363,7 @@
     /* Farbschnitte: Karten und Verläufe auf Schwarz, dazwischen wechseln Neongrün und Weiß; Anfang und Ende dunkel. */
     var n = 0;
     scenes.forEach(function (s, i) {
-      s.theme = i === 0 || i === scenes.length - 1 || s.kind === "karte" || s.kind === "quellen" || s.kind === "verlauf" ? "dark" : n++ % 2 ? "white" : "lime";
+      s.theme = i === 0 || i === scenes.length - 1 || s.kind === "karte" || s.kind === "quellen" || s.kind === "verlauf" || s.kind === "graben" ? "dark" : n++ % 2 ? "white" : "lime";
     });
 
     return { ticker: ticker, name: name, short: short, deep: !!c, fy: fy || null, asOf: f.asOf || d.asOf || null, stand: c ? c.stand : null, belege: c ? c.belege : [], scenes: scenes };
@@ -407,6 +464,30 @@
           return '<div class="vr-pop" style="left:' + (b[0] + off) + "px;top:" + (b[1] + off) + "px;--d:" + (0.1 + i * 0.12) + 's"><button type="button" class="' + (i === 0 ? "vr-c-fg" : i === 2 ? "vr-c-acc" : i === 3 ? "vr-c-fg" : "vr-c-mid") + '" data-vr="src:' + i + '" aria-label="' + esc(p.name + ", " + p.pct + " Prozent") + '" aria-pressed="' + (p === sel) + '" style="width:' + size + "px;height:" + size + 'px">' + svg(p.icon, Math.round(size * (size >= 70 ? 0.3 : 0.5))) + (size >= 70 ? '<b style="font-size:' + Math.round(size / 5.5) + 'px">' + num(p.pct, 0) + " %</b>" : "") + "</button></div>";
         }).join("") + "</div>" +
         '<div class="vr-tile"><div class="vr-row2"><b style="font-size:17px">' + esc(sel.name) + '</b><b class="vr-acc" style="font-size:17px">' + num(sel.pct, 0) + ' %</b></div><p class="vr-sm" style="margin-top:4px">' + esc(sel.text) + "</p></div>";
+    },
+    geschaeft: function (s) {
+      return "<div" + a(0, "vr-kick") + ">Das Geschäftsmodell</div>" +
+        '<p class="vr-a vr-big" style="--d:.1s;font-size:' + sizeBy(s.title.length, [[30, 33], [44, 28], [999, 24]]) + 'px">' + esc(s.title) + "</p>" +
+        '<ol class="vr-steps">' + s.steps.map(function (k, i) {
+          return '<li class="vr-a" style="--d:' + (0.3 + i * 0.35) + 's">' + circle(k.icon, "vr-ic-l") + "<span><b>" + esc(k.titel) + "</b><span>" + esc(k.text) + "</span></span></li>";
+        }).join("") + "</ol>";
+    },
+    graben: function (s) {
+      var head = s.fall === "keiner" ? "Kein dauerhafter Vorsprung erkennbar" : s.fall === "klar" ? "Was " + s.short + " schützt" : "Was " + s.short + " besonders macht";
+      var rows = s.fall === "keiner" ? s.worauf.map(function (w) { return { icon: w.icon, titel: w.titel, text: w.text }; })
+        : s.vergleich.map(function (v) { return { icon: "search", titel: "Im Vergleich: " + v.name, text: v.text }; });
+      return "<div" + a(0, "vr-kick vr-acc") + ">" + esc(GRABEN_FALL[s.fall]) + "</div>" +
+        '<p class="vr-a vr-big" style="--d:.1s;font-size:' + sizeBy(head.length, [[30, 31], [44, 27], [999, 23]]) + 'px">' + esc(head) + "</p>" +
+        (s.arten.length ? '<div class="vr-a vr-arten" style="--d:.25s">' + s.arten.map(function (x) { return '<span class="vr-chip vr-chip-acc">' + svg(x.icon, 16) + " " + esc(x.name) + "</span>"; }).join("") + "</div>" : "") +
+        '<p class="vr-a vr-sm" style="--d:.4s">' + esc(s.satz) + "</p>" +
+        rows.map(function (k, i) {
+          return '<div class="vr-a vr-li vr-li-static" style="--d:' + (0.6 + i * 0.2) + 's">' + circle(k.icon) + "<span><b>" + esc(k.titel) + "</b><span>" + esc(k.text) + "</span></span></div>";
+        }).join("");
+    },
+    zuletzt: function (s) {
+      return "<div" + a(0, "vr-kick") + '>Zuletzt passiert</div><p class="vr-a vr-big" style="--d:.1s;font-size:31px">Was sich zuletzt getan hat</p>' + s.items.map(function (z, i) {
+        return '<div class="vr-a vr-li vr-li-static" style="--d:' + (0.3 + i * 0.25) + 's">' + circle(z.icon, "vr-ic-l") + "<span><b>" + esc(z.datum) + "</b><span>" + esc(z.text) + "</span></span></div>";
+      }).join("") + '<p class="vr-xs">Aus Pflichtmeldungen der Firma. Einträge verschwinden nach sechs Monaten.</p>';
     },
     list: function (s, st) {
       return "<div" + a(0, "vr-kick") + ">" + esc(s.kicker) + "</div>" +

@@ -1,6 +1,6 @@
 ---
 name: reel-inhalte
-description: Recherchiert und schreibt die Inhaltsdateien für das Unternehmens-Reel der Aktienseite (aktie/reel-content/<T>.json: Hook, Satz, Sparten, Geldquellen, Stärken, Risiken, Fragen, Belege). Nutzen im geplanten Lauf oder wenn der Owner "Reel für <Aktie>" oder "weitere Reels" möchte.
+description: Recherchiert und schreibt die Inhaltsdateien für das Unternehmens-Reel der Aktienseite (aktie/reel-content/<T>.json: Hook, Satz, Geschäftsmodell, Sparten, Geldquellen, Burggraben, Stärken, Risiken, Zuletzt passiert, Fragen, Belege). Nutzen im geplanten Lauf oder wenn der Owner "Reel für <Aktie>" oder "weitere Reels" möchte.
 ---
 
 # Reel-Inhalte
@@ -55,6 +55,40 @@ Aufbau, Ton und Länge: `aktie/reel-content/AMZN.json`. Regeln: `docs/publishing
      jüngsten Geschäftsjahr; laufende Zahlen aus dem 10-Q dürfen in Stärken/Risiken stehen, mit Zeitraum.
    - **`datenstand`** (Pflicht): Periodenende des jüngsten berücksichtigten 10-Q oder 10-K (JJJJ-MM-TT), z. B. `2026-09-30`.
      Die Warteschlange vergleicht ihn mit den SEC-Meldungen; nur eintragen, was wirklich gelesen wurde.
+4b. **Geschäftsmodell, Burggraben, Zuletzt passiert (Owner 12.12.2026: je Aktie einzeln recherchiert, keine Vorlage je Branche).**
+   Gilt für neue Dateien und für den Auftrag „erweitern“ (bestehende Datei: nur diese drei Felder ergänzen, dazu die Stärken
+   prüfen, ob sie zum Fall passen; sonst nichts ändern, `stand` auf heute, `datenstand` bleibt).
+   Pflichtlektüre je Firma: Jahresbericht (10-K Item 1 „Business“ mit den Abschnitten Competition, Customers, Intellectual
+   Property/Patents, Regulation; ausländisch 20-F Item 4) und der jüngste Quartalsbericht. Was dort nicht steht oder sich nicht
+   mit einer Zahl stützen lässt, kommt nicht hinein.
+   - **`geschaeft`**: genau drei Schritte `{icon, titel, text}`, z. B. „Wer zahlt“ → „Wofür“ → „Wie oft / wie das Geld fließt“
+     (einmaliger Verkauf, Abo, Gebühr je Vorgang, Zinsen, Miete, Lizenz). Quelle: Item 1 und die Erlös-Erläuterung (Revenue
+     Recognition) im Anhang. `beleg`: Nummern der Belege in `belege` (ab 0).
+   - **`burggraben.fall`** – eine Entscheidung je Firma, im Zweifel der schwächere Fall:
+     - `klar`: Der Bericht beschreibt einen konkreten Schutz **und** Zahlen stützen ihn über mehrere Jahre (z. B. Marktanteil,
+       Bruttomarge deutlich über den genannten Wettbewerbern, Kundenbindung in Zahlen, installierte Basis, Patentlaufzeit eines
+       zugelassenen Hauptprodukts bis Jahr X). `arten` 1–2 aus `netzwerk`, `wechselkosten`, `marke`, `kosten`, `lizenz`.
+       `vergleich`: 2–3 Wettbewerber, die der Bericht selbst nennt (oder ein großes Medium mit Beleg), je ein Satz, was sie
+       anders machen. Kein Wettbewerber erfunden, keiner aus dem Gedächtnis.
+     - `nische`: Vorsprung nur in einem begrenzten Markt (Region, Spezialprodukt, wenige Anbieter), belegt. `arten` 0–2,
+       `vergleich` 1–3 optional.
+     - `keiner`: Der Bericht beschreibt Preiswettbewerb („compete primarily on price“, austauschbares Produkt, Rohstoff),
+       oder die Firma hat noch kein zugelassenes/verkauftes Hauptprodukt (Biotech in Studien, Explorer ohne Förderung),
+       oder es fehlt jeder Beleg für einen Schutz. `arten` leer; `worauf`: 2–3 Punkte, wovon das Geschäft abhängt
+       (bei Biotech: Studienphase und nächster Termin, Zulassung, wie lange das Geld laut Bericht reicht; bei Rohstoffen:
+       Preis und Kosten je Einheit). Patente eines nicht zugelassenen Wirkstoffs sind kein Burggraben.
+   - **`burggraben.satz`** nennt etwas, das nur auf diese Firma zutrifft (Produkt, Zahl, Jahr). Verboten sind Floskeln ohne
+     Tatsache („hohe Eintrittsbarrieren“, „starke Marke“, „führender Anbieter“) – außer mit Zahl und Beleg.
+   - **Stärken passen zum Fall:** Bei `keiner` oder `nische` keine Stärke, die einen breiten Schutz behauptet. „Marktführer“ nur
+     mit belegtem Marktanteil. Das Reel wählt den Titel der Stärken-Folie nach dem Fall.
+   - **`zuletzt`**: 1–3 wesentliche Ereignisse der letzten sechs Monate, nur aus Pflichtmeldungen (8-K Item 1.01, 1.03, 2.01,
+     2.02, 3.01, 5.02; 6-K; Zulassungsbescheid laut Firmenmitteilung) `{datum, art, text, beleg}`, `art` aus `uebernahme`,
+     `verkauf`, `chefwechsel`, `ergebnis`, `zulassung`, `boerse`, `sonstiges`. Keine Gerüchte, keine Analystenmeinung, keine
+     Kursbewegung. Das Reel blendet Einträge nach 183 Tagen selbst aus. Nichts Wesentliches passiert: Feld weglassen.
+   - **Wortwahl:** Die Prüfung sperrt auch beschreibend gemeinte Wörter wie „kaufen“, „verkaufen“, „Chance“: „bestellen“,
+     „Abnehmer“, „Anbieter“, „Absatz“ nehmen.
+   - **Gegenprüfung:** Jede Datei mit `fall: "klar"` liest ein zweiter Unteragent gegen ihre Belege (Fall, Arten, Wettbewerber,
+     Zahl im Satz). Hält etwas nicht, wird der Fall herabgestuft oder die Aussage gestrichen.
 5. **Schreiben.** Felder wie in der Vorlage. Der Hook ist ein Satz, der überrascht und stimmt (höchstens 90 Zeichen, ein Wort
    darf mit `*Sternen*` hervorgehoben sein). Die Schätzfrage fragt nach einer Zahl von 0 bis 100, die überrascht. Icons nur aus
    `VUReel.ICONS`. Ton: einfach, konkret, kein Hype. Keine Empfehlung, kein Kursziel, keine Aussage über den künftigen Kurs.

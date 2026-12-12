@@ -148,6 +148,17 @@ html.vr-lock{overflow:hidden}
 .vr-li b{display:block;font-weight:900;font-size:18px;letter-spacing:-.02em;line-height:1.15}
 .vr-li span span{display:block;font-size:13.5px;margin-top:3px}
 
+/* Geschäftsmodell (drei Schritte mit Pfeil), Burggraben (Arten), Zuletzt passiert (Owner 12.12.2026) */
+.vr-steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:22px}
+.vr-steps li{position:relative;display:flex;gap:14px;align-items:center;background:var(--tile);border-radius:26px;padding:13px}
+.vr-steps li+li::before{content:"";position:absolute;left:38px;top:-20px;width:2px;height:18px;background:currentColor;opacity:.5}
+.vr-steps li>span:last-child{display:block;min-width:0}
+.vr-steps b{display:block;font-weight:900;font-size:18px;letter-spacing:-.02em;line-height:1.15}
+.vr-steps span span{display:block;font-size:13.5px;margin-top:3px}
+.vr-arten{display:flex;flex-wrap:wrap;gap:8px}
+.vr-arten .vr-chip{display:inline-flex;align-items:center;gap:6px}
+.vr .vr-li-static{cursor:default}
+
 /* Abschluss: Frage und Firmenkarte */
 .vr .vr-opt{min-height:72px;border-radius:26px;padding:0 16px;display:flex;align-items:center;gap:14px;font-weight:900;font-size:19px;background:var(--tile);width:100%}
 .vr-card{position:relative;margin:24px 10px 0;background:#c8f531;color:#000;border-radius:30px;padding:22px;animation:vr-card .8s .2s both}
@@ -172,6 +183,8 @@ html.vr-lock{overflow:hidden}
   .vr-stat{padding:11px}
   .vr-guess{font-size:64px}
   .vr .vr-li{padding:9px}
+  .vr-steps li{padding:9px}
+  .vr-steps{gap:16px}
   .vr-ic-l{width:50px;height:50px}
   .vr-big{font-size:23px!important}
   .vr-h{font-size:25px}
