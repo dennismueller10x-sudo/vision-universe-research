@@ -281,13 +281,13 @@ test('the dock respects safe areas, keeps touch targets and sits below overlays 
   assert.match(dockDark, /env\(safe-area-inset-bottom\)/);
   assert.match(dockDark, /nav\{[^}]*display:flex;align-items:center;[^}]*height:68px/, 'vier gleich breite Plaetze um den Knopf in der Mitte');
   assert.match(dockDark, /a\{flex:1 1 0;/);
-  assert.match(dockDark, /nav\{[^}]*border-radius:28px;background:rgba\(12,12,13,\.92\);[^}]*backdrop-filter:blur\(16px\);border:1px solid rgba\(255,255,255,\.14\)/, 'Leiste wie im Prototyp (shell.js .dock)');
+  assert.match(dockDark, /nav\{[^}]*border-radius:28px;background:#0c0c0d;[^}]*border:1px solid rgba\(255,255,255,\.14\)/, 'Leiste deckend (Owner 12.12.2026: Inhalt darunter schien durch)');
   assert.match(dockDark, /a\[aria-current=page\],a\[aria-current=page\]:hover\{color:#c8f531\}/, 'aktiver Platz in Lime (App-Konzept 2)');
   // Universe-Knopf: rund, 62px, lime, ueber der Leiste
   assert.match(dockDark, /\.uni\{flex:none;width:62px;height:62px;margin:-22px 6px 0;[^}]*border-radius:99px;background:#c8f531;color:#101318;box-shadow:0 0 0 6px #000,0 8px 30px rgba\(200,245,49,\.35\)\}/);
   assert.match(dockDark, /a\{flex:1 1 0;gap:3px;min-width:0;height:56px;[^}]*color:#a1a7af;font-size:10\.5px;font-weight:700/);
   assert.match(dockDark, /z-index:900/);
-  assert.match(dockLight, /nav\{[^}]*border-radius:28px;background:rgba\(255,255,255,\.92\);[^}]*border:1px solid rgba\(0,0,0,\.1\);color:#000\}/, 'Hell: helle Leiste');
+  assert.match(dockLight, /nav\{[^}]*border-radius:28px;background:#fff;[^}]*border:1px solid rgba\(0,0,0,\.1\);color:#000\}/, 'Hell: helle, deckende Leiste');
   assert.match(dockLight, /a\[aria-current=page\],a\[aria-current=page\]:hover\{color:#000\}/, 'Hell: aktiver Platz schwarz (Owner 22.11.2026: kein Dunkelgrün, nur Schwarz oder Neongrün)');
   assert.match(dockLight, /box-shadow:0 0 0 6px #fff,0 8px 30px/, 'Hell: Ring um den Universe-Knopf in Seitenweiss');
   assert.match(dockLight, /color:#5d636b;font-size:10\.5px/);
