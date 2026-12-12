@@ -148,7 +148,7 @@ async function main() {
         await page.clock.setFixedTime(new Date(Date.parse(AT[time]) + 35000));
         await page.waitForTimeout(17000);
         const after = await page.evaluate((s) => +(document.querySelector(s + ".vu-day")?.getAttribute("data-points") || 0), scope);
-        if (!(after > before)) fails.push("Live-Tick verlängert die Linie nicht (" + before + " -> " + after + ")");
+        if (!(after > before)) fails.push("Live-Tick verlängert die Linie nicht (" + before + " -> " + after + ") " + await page.evaluate((T) => { const F = window.VUDayChart && window.VUDayChart.feed(T); return F ? JSON.stringify({ ticks: F.ticks.slice(-3).map((p) => [new Date(p[0]).toISOString(), p[1]]), live: F.st && F.st.live, lastQuote: new Date(F.lastQuote).toISOString(), now: new Date().toISOString(), qa: window.__qaLive, tail: (F.model() || { points: [] }).points.slice(-2).map((p) => new Date(p[0]).toISOString()) }) : "kein Feed"; }, T));
       }
       const m = await page.evaluate((s) => {
         const day = document.querySelector(s + ".vu-day"), svg = day && day.querySelector("svg");
