@@ -24,6 +24,20 @@ async function showChapter(page,attempts=3){
   catch(e){if(n>=attempts||e?.name!=='TimeoutError')throw e;}
  }
 }
+/* Kapitel fertig dargestellt: Navigation genau einmal, Kapitel nicht mehr im Laden (aria-busy=false) und mit Links. Begrenzt
+   wiederholbar (3 Versuche je 15 s; vor jedem weiteren Versuch das Kapitel erneut sichtbar machen), nie ein Pruefpunkt: die
+   Pruefungen danach bleiben unveraendert: nach dem letzten Versuch faellt der Schritt ohne eigenen Fehler auf sie durch, ein
+   dauerhaft falscher Zustand scheitert also weiter mit demselben AssertionError (gleiche Klassifizierung REAL). Anlass: 09.12.2026, Pages-Lauf
+   48302748119 (achte Abschaltung). Discover hing das Kapitel nach showChapter neu ein (index.json zweimal geladen); das neue
+   Kapitel lud noch und lag im wieder geschlossenen <details>, als das 5-s-Fenster von eventually ablief -> 0 Links, REAL,
+   Rollback, Gate zu. Dieselbe Generation 4d0b98e1 hatte die Live-QA um 10:40 UTC bestanden. */
+async function chapterSettled(page,attempts=3){
+ for(let n=1;;n++){
+  try{await page.waitForFunction(()=>document.querySelectorAll('vu-navigation').length===1&&[...document.querySelectorAll('.ci-company-intelligence')].some(c=>c.getAttribute('aria-busy')==='false'&&c.querySelector('a')),null,{timeout:15000});return;}
+  catch(e){if(e?.name!=='TimeoutError')throw e;if(n>=attempts)return;}
+  try{await showChapter(page);}catch(e){if(e?.name!=='TimeoutError')throw e;return;}
+ }
+}
 /* Darstellungs-Timing ist kein Pruefpunkt (Audit 21.11.2026, fuenfte Abschaltung). Begrenzt wiederholbar, nie unbegrenzt:
    - eventually: wartet hoechstens ~5 s (10 x 500 ms) darauf, dass eine Zustandsabfrage wahr wird, und gibt den letzten Wert zurueck.
      Die anschliessende Pruefung bleibt unveraendert; ein dauerhaft falscher Zustand scheitert also weiter sofort mit demselben Fehler.
@@ -92,7 +106,7 @@ try{
   await gotoWithRetry(page,origin+'/discover/#/s/US_REAL/'+ticker,{waitUntil:'domcontentloaded'});await showChapter(page);
   const chapter=page.locator('.ci-company-intelligence');assert(!(await chapter.innerText()).includes('derzeit nicht verfügbar'),ticker);assert.deepEqual(errors,[]);await eventually(async()=>!(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth)));assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
   assertConsumerResponses(responses,ticker);
-  await eventually(async()=>(await page.locator('vu-navigation').count())===1&&(await chapter.locator('a').count())>0);assert.equal(await page.locator('vu-navigation').count(),1);assert(await chapter.locator('a').count()>0);await scrollForScreenshot(chapter);const screenshot=await shoot(page,out+'/'+ticker+'-390.png');
+  await chapterSettled(page);assert.equal(await page.locator('vu-navigation').count(),1);assert(await chapter.locator('a').count()>0);await scrollForScreenshot(chapter);const screenshot=await shoot(page,out+'/'+ticker+'-390.png');
   cases.push({ticker,width:390,status:'PASS',screenshot,consumerRequests:responses});await page.close();
  }
  writeReport({status:'PASS',origin,sourceCommit:release.sourceCommit,generation:delivery.generation,verifiedAssetHashes:assetEntries.length,deliveryRetries,routine,protectedExistingAccessGate:true,noQueryOptIn:true,attempt,previousFailure,propagation:brief(propagation),cases});
