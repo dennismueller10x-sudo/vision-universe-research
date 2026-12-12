@@ -28,7 +28,7 @@ LOGGER = logging.getLogger("vu.sec.derived")
 
 # Canonical metrics this module reconstructs, in dependency order.
 RECONSTRUCTED = ("gross_profit", "ebitda", "free_cash_flow", "total_debt", "net_debt",
-                 "invested_capital", "accruals")
+                 "invested_capital", "accruals", "loans_and_leases_net")
 
 FORMULAS = {
     "gross_profit": "revenue - cost_of_revenue",
@@ -47,6 +47,10 @@ FORMULAS = {
     "net_debt": "total_debt - cash_and_equivalents - short_term_investments (falls gemeldet)",
     "invested_capital": "total_debt + stockholders_equity - cash_and_equivalents",
     "accruals": "(net_income - operating_cash_flow) / total_assets",
+    # Formel 1.6.0 (11.12.2026): Manche Banken melden in einzelnen Jahren nur die Kredite brutto und die Risikovorsorge
+    # getrennt (JPMorgan 2019: LoansAndLeasesReceivableNetOfDeferredIncome und LoansAndLeasesReceivableAllowance).
+    # Netto ist dann exakt brutto minus Vorsorge, beides gemeldet; nur Banken, nur wenn netto fehlt.
+    "loans_and_leases_net": "loans_and_leases_gross - allowance_for_loan_losses (nur Banken, nur ohne gemeldeten Nettowert)",
 }
 
 # Canonical metrics a filer may report directly. `reconstruct` prefers the
@@ -54,7 +58,7 @@ FORMULAS = {
 # of them may legitimately carry source SEC_EDGAR_XBRL. Every other metric here
 # exists only as a computation, and an SEC label on one would be a false claim
 # about where the number came from -- which is what DERIVED_SEPARATION checks.
-PASS_THROUGH_METRICS = ("gross_profit", "total_debt")
+PASS_THROUGH_METRICS = ("gross_profit", "total_debt", "loans_and_leases_net")
 
 
 # Registry-Branchen, deren Zinsaufwand operativ ist (kein EBIT aus dem Vorsteuerergebnis).
@@ -312,6 +316,15 @@ def reconstruct(resolver, fiscal_year, fiscal_period, as_of,
         emit("net_debt", ("total_debt", "cash_and_equivalents"), lambda debt, cash: debt - cash)
     emit("invested_capital", ("total_debt", "stockholders_equity", "cash_and_equivalents"),
          lambda debt, equity, cash: debt + equity - cash)
+
+    # Nettokredite der Banken (Formel 1.6.0): gemeldet bevorzugt, sonst brutto minus Risikovorsorge desselben Stichtags.
+    if getattr(resolver.factbook, "industry", None) == "BANK":
+        reported_loans = read("loans_and_leases_net")
+        if reported_loans.available:
+            out["loans_and_leases_net"] = reported_loans
+        else:
+            emit("loans_and_leases_net", ("loans_and_leases_gross", "allowance_for_loan_losses"),
+                 lambda gross, allowance: gross - allowance)
 
     accrual_inputs = ("net_income", "operating_cash_flow", "total_assets")
     assets = read("total_assets")

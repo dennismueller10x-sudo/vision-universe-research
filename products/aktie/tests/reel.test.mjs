@@ -179,6 +179,10 @@ test("RL-10 Faktenprüfung: Beträge, Datenstand, Geldquellen-Anteile und Margen
   const b2 = { ...b, quarterly: { revenue: b.quarterly.revenue.map((r, i) => [...r.slice(0, 4), i < 2 ? "2026-08-10" : "2026-11-10", ...r.slice(5)]) } };
   assert.match(pruefe({ ...c, stand: "2026-12-01", datenstand: "2026-06-30" }, b2).fehler.join(), /älter als der jüngste Bericht/);
   assert.deepEqual(pruefe({ ...c, stand: "2026-11-11", datenstand: "2026-06-30" }, b2).fehler, [], "Bericht erst einen Tag alt");
+  /* Jahresende nur mit Bilanzwerten (MAYS 12.12.2026): Datenstand gilt, auch wenn danach schon ein Quartal kam. */
+  const b3 = { ...b, annual: { ...b.annual, assets: [[2026, "FY", "2026-12-31", 9e9, "2027-02-20", "e", 0]] },
+    quarterly: { revenue: [...b.quarterly.revenue, [2027, "Q1", "2027-03-31", 210e6, "2027-05-01", "f", 0]] } };
+  assert.deepEqual(pruefe({ ...c, stand: "2027-04-01", datenstand: "2026-12-31" }, b3).fehler, []);
   const alle = readdirSync(DIR).filter((f) => f.endsWith(".json") && f !== "index.json").map((f) => pruefeTicker(f.slice(0, -5))).filter((r) => r.fehler.length);
   assert.deepEqual(alle.map((r) => r.ticker + ": " + r.fehler.join("; ")), []);
 });
