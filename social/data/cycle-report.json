@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-11T06:41:09.758Z",
+  "generatedAt": "2026-12-12T06:41:27.829Z",
   "provider": "mock",
   "creativeProvider": [],
   "health": {
-    "generatedAt": "2026-12-11T06:41:09.758Z",
+    "generatedAt": "2026-12-12T06:41:27.829Z",
     "overall": "UNAVAILABLE",
     "counts": {
       "PASS": 6,
@@ -58,9 +58,9 @@
         "state": "WARNING",
         "dataSource": "social/data/signals.json",
         "lastSuccessAt": "2026-09-19T15:46:36.650Z",
-        "failureMode": "Letzter Erfolg vor 1983 h (Frist 48 h).",
+        "failureMode": "Letzter Erfolg vor 2007 h (Frist 48 h).",
         "nextAction": "Pruefen, warum der Lauf ueberfaellig ist.",
-        "detail": "Letzter Erfolg vor 1983 h (Frist 48 h)."
+        "detail": "Letzter Erfolg vor 2007 h (Frist 48 h)."
       },
       {
         "component": "signals.market",
@@ -147,7 +147,7 @@
         "label": "Warteschlange",
         "state": "PASS",
         "dataSource": null,
-        "lastSuccessAt": "2026-12-11T06:41:09.758Z",
+        "lastSuccessAt": "2026-12-12T06:41:27.829Z",
         "failureMode": null,
         "nextAction": null,
         "detail": "Letzter Erfolg vor 0 h."
@@ -177,7 +177,7 @@
         "label": "Kill Switch",
         "state": "PASS",
         "dataSource": "social/config/kill-switch.json",
-        "lastSuccessAt": "2026-12-11T06:41:09.758Z",
+        "lastSuccessAt": "2026-12-12T06:41:27.829Z",
         "failureMode": null,
         "nextAction": null,
         "detail": "Letzter Erfolg vor 0 h."
@@ -421,7 +421,7 @@
   "slate": {
     "ok": false,
     "grund": "PLATTE_VERALTET",
-    "erklaerung": "Die Platte ist 1868 Stunden alt; zulaessig sind 36. Ihre Kursbelege waeren heute falsch datiert.",
+    "erklaerung": "Die Platte ist 1892 Stunden alt; zulaessig sind 36. Ihre Kursbelege waeren heute falsch datiert.",
     "generatedAt": null,
     "themen": 0
   },
@@ -439,7 +439,7 @@
     "evidenceRegime": "BOOTSTRAP",
     "evidenceRecord": {
       "evidenceRegime": "BOOTSTRAP",
-      "assessedAt": "2026-12-11T06:41:09.758Z",
+      "assessedAt": "2026-12-12T06:41:27.829Z",
       "sampleSize": 39,
       "cohorts": [
         {
@@ -589,8 +589,8 @@
         }
       ]
     },
-    "regimeChanged": true,
-    "regimeReason": "Uebergang BOOTSTRAP -> BOOTSTRAP, ausgeloest durch gemessene Evidenz: 39 Beitraege. Kein Datum, keine Handeingabe.",
+    "regimeChanged": false,
+    "regimeReason": "Unveraendert: BOOTSTRAP.",
     "crossRegimeExcluded": 10,
     "scoreablePosts": 12,
     "dataPoints": 12,
@@ -615,7 +615,7 @@
         "sampleSize": 2
       },
       "9": {
-        "mean": 45.5,
+        "mean": 29,
         "sampleSize": 2
       },
       "10": {
@@ -627,19 +627,19 @@
         "sampleSize": 3
       },
       "12": {
-        "mean": 50,
+        "mean": 28.666666666666668,
         "sampleSize": 3
       },
       "13": {
-        "mean": 51.5,
+        "mean": 35,
         "sampleSize": 4
       },
       "14": {
-        "mean": 49.5,
+        "mean": 18.25,
         "sampleSize": 4
       },
       "15": {
-        "mean": 51.5,
+        "mean": 35.5,
         "sampleSize": 2
       },
       "17": {

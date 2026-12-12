@@ -70,10 +70,12 @@ test('the build writes each pack, keeps it out of the bundle and ties the bundle
   const warm=[...page.matchAll(/<script>([\s\S]*?)<\/script>/g)].find(m=>m[1].includes('l.rel="preload"'))[1];
   const bundleId=page.match(/release-bundle\.js\?v=([a-f0-9]+)/)[1];
   for(const hash of ['#/aktie/NVDA','#/aktien'])for(const id of [null,'abcdef1234567890','invalid']){
-   const css={media:'not all'},links=[],document={querySelector:sel=>sel.includes('vu-stock-style')?css:(id?{getAttribute:k=>k==='content'?id:'quant'}:null),createElement:()=>({}),head:{appendChild:l=>links.push(l)}};
-   runInNewContext(warm,{location:{hash},document});
+   const on={},timers=[],css={media:'not all',addEventListener:(e,f)=>{(on[e]=on[e]||[]).push(f);}},links=[],document={querySelector:sel=>sel.includes('vu-stock-style')?css:(id?{getAttribute:k=>k==='content'?id:'quant'}:null),createElement:()=>({}),head:{appendChild:l=>links.push(l)}};
+   runInNewContext(warm,{location:{hash},document,setTimeout:f=>timers.push(f)});
    if(hash==='#/aktien'){assert.equal(links.length,0);assert.equal(css.media,'not all');continue;}
-   assert.equal(css.media,'all');const valid=id==='abcdef1234567890';assert.deepEqual(links.map(l=>[l.rel,l.as,l.href]),[['preload','script','/quant/app/pack-stock.js?v='+(valid?id:bundleId)]]);
+   /* Ladezeit 11.12.2026: das Paket startet erst nach stock.css (load/error, spaetestens per Zeitgeber), genau einmal. */
+   assert.equal(css.media,'all');assert.equal(links.length,0,'Paket wartet auf stock.css');
+   on.load.forEach(f=>f());on.error.forEach(f=>f());timers.forEach(f=>f());const valid=id==='abcdef1234567890';assert.deepEqual(links.map(l=>[l.rel,l.as,l.href]),[['preload','script','/quant/app/pack-stock.js?v='+(valid?id:bundleId)]]);
   }
 
   await writeFile(join(out,'quant/app/stock.css'),'/* final delivered CSS */');

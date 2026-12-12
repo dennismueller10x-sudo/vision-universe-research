@@ -157,7 +157,9 @@ def _facts_for_period(resolver, registry, fiscal_year, fiscal_period, as_of, pol
         if fact.available:
             out[metric] = (fact, False)
     derived = reconstruct(resolver, fiscal_year, fiscal_period, as_of, policy=policy)
-    for metric in DERIVED_METRICS + ("gross_profit", "total_debt"):
+    # Nettokredite der Banken nur im Jahr (Formel 1.6.0): Quartale fuehren die Kennzahl nicht.
+    banks = ("loans_and_leases_net",) if fiscal_period == "FY" and industry == "BANK" else ()
+    for metric in DERIVED_METRICS + ("gross_profit", "total_debt") + banks:
         fact = derived.get(metric)
         if fact is not None and fact.available and metric not in out:
             out[metric] = (fact, True)

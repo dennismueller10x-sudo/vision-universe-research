@@ -330,9 +330,14 @@
   function analyseReady() { return !!reelOf(state) || !!(state && state.flow); }
   function analyseTile() {
     var st = state, parts = ["Reel"].filter(function () { return !!reelOf(st); }).concat(st.flow ? ["Geldfluss"] : []);
-    var g = st.flow && G ? G.mini(st.flow, doc.documentElement.getAttribute("data-theme") === "light" ? "light" : "dark") : '<span class="ak-an-mini-reel" aria-hidden="true">' + (R ? R.svg("chart", 30) : "") + "</span>";
+    var g = '<svg class="ak-an-reelart" aria-hidden="true" width="120" height="76" viewBox="0 0 120 76">' +
+      '<rect class="ak-an-ra3" x="14" y="10" width="36" height="58" rx="8" transform="rotate(-10 32 39)"/>' +
+      '<rect class="ak-an-ra3" x="70" y="10" width="36" height="58" rx="8" transform="rotate(10 88 39)"/>' +
+      '<rect class="ak-an-ra1" x="38" y="2" width="44" height="72" rx="9"/>' +
+      '<circle class="ak-an-ra2" cx="60" cy="34" r="12"/><path class="ak-an-ra4" d="M56 28.5v11l9-5.5z"/>' +
+      '<rect class="ak-an-ra5" x="44" y="64" width="32" height="3" rx="1.5"/><rect class="ak-an-ra2" x="44" y="64" width="13" height="3" rx="1.5"/></svg>';
     return '<a class="k-tile k-tap ak-an-tile" href="#/' + encodeURIComponent(st.ticker) + '/analyse" style="padding:13px;min-height:158px;display:flex;flex-direction:column;text-decoration:none;color:inherit">' +
-      '<div class="k-fl k-g8"><div class="k-hud" style="width:30px;height:30px;border-radius:9px">' + D.icon("fundamental", 17) + '</div><b class="k-sm">Aktienanalyse</b></div>' +
+      '<div class="k-fl k-g8"><div class="k-hud" style="width:30px;height:30px;border-radius:9px">' + (R ? R.svg("play", 17) : D.icon("fundamental", 17)) + '</div><b class="k-sm">Aktienanalyse</b></div>' +
       '<div class="k-f1 k-fl" style="justify-content:center;padding:6px 0">' + g + "</div>" + tonePill(parts.join(" · "), "plain") + "</a>";
   }
   function analyseHtml(v) {

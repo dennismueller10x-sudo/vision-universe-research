@@ -108,11 +108,14 @@ export function pruefe(c, b) {
   if (!b) return { fehler, offen, ohneSec: true };
   /* Datenstand: Periodenende eines Berichts der Firma (±4 Tage, Kalenderwochen-Firmen) und nicht nach dem jüngsten
      eingereichten Bericht. Ausländische Emittenten ohne Quartalszahlen bei der SEC: nur Jahresenden bekannt, dann nicht prüfbar. */
-  const enden = periodenEnden(b), hatQuartale = Object.values(b.quarterly || {}).some((r) => r && r.length);
+  /* Ein Geschäftsjahresende zählt auch, wenn vom Jahresbericht bisher nur Bilanzwerte im Bündel stehen (MAYS 31.07.2026,
+     12.12.2026: Bilanz da, Umsatz und Ergebnis des Jahres noch nicht; das folgende Quartal schon). */
+  const jahresEnden = Object.values(b.annual || {}).flatMap((rows) => (rows || []).filter((r) => Array.isArray(r) && r[1] === "FY" && typeof r[2] === "string").map((r) => r[2]));
+  const enden = periodenEnden(b), alleEnden = [...new Set([...enden, ...jahresEnden])].sort(), hatQuartale = Object.values(b.quarterly || {}).some((r) => r && r.length);
   if (c.datenstand && hatQuartale && enden.length) {
     const letzt = enden[enden.length - 1];
     if (c.datenstand > letzt && tage(c.datenstand, letzt) > 4) { /* jünger als die SEC-Daten: Bündel kann einen Tag zurückliegen, nicht prüfbar */ }
-    else if (!enden.some((e) => tage(e, c.datenstand) <= 4)) fehler.push("datenstand " + c.datenstand + " ist kein Periodenende eines Berichts der Firma (jüngste: " + enden.slice(-3).join(", ") + ")");
+    else if (!alleEnden.some((e) => tage(e, c.datenstand) <= 4)) fehler.push("datenstand " + c.datenstand + " ist kein Periodenende eines Berichts der Firma (jüngste: " + enden.slice(-3).join(", ") + ")");
   }
   /* Wer eine Datei schreibt (stand), schreibt sie auf den jüngsten Bericht, der an diesem Tag eingereicht war (Pilot 09.12.2026:
      ACHR blieb auf Q2, obwohl Q2 und Q3 am selben Tag kamen). Gnade 2 Tage für die Nachlieferung der SEC-Daten. */

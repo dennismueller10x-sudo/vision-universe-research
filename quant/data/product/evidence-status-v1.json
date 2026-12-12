@@ -1,6 +1,6 @@
 {
  "schemaVersion": "evidence-status-1.0.0",
- "generatedAt": "2026-12-11T07:12:00.652Z",
+ "generatedAt": "2026-12-12T07:29:02.890Z",
  "kinds": [
   {
    "id": "HISTORICAL_REPLAY",
@@ -35,9 +35,9 @@
     "outOfSample": "nicht anwendbar - beschreibt, prüft keine Regel"
    },
    "coverage": {
-    "universe": 5334,
-    "covered": 5040,
-    "available": 4124,
+    "universe": 5331,
+    "covered": 5037,
+    "available": 4121,
     "sufficient": {
      "m1": 2055,
      "m3": 1983,
@@ -78,10 +78,10 @@
     }
    },
    "trust": {
-    "sample": 928506,
+    "sample": 928418,
     "period": [
      "1992-01-31",
-     "2026-12-10"
+     "2026-12-11"
     ],
     "costs": {
      "roundTripBps": 20,
@@ -130,7 +130,7 @@
      "id": "PIT_FUNDAMENTALS",
      "label": "Fundamentaldaten zeitpunktgenau",
      "required": "datierbar je Wert",
-     "measured": "4940 von 5777 Titeln",
+     "measured": "4942 von 5774 Titeln",
      "state": "PASS"
     },
     {
@@ -169,7 +169,7 @@
      "id": "PIT",
      "label": "Stände unverändert (contentHash)",
      "required": "bestanden",
-     "measured": "52 von 52 geprüft",
+     "measured": "53 von 53 geprüft",
      "state": "PASS"
     },
     {
@@ -183,14 +183,14 @@
      "id": "HISTORYDATES",
      "label": "veröffentlichte Stichtage",
      "required": "120",
-     "measured": "52",
+     "measured": "53",
      "state": "FAIL"
     },
     {
      "id": "HISTORYSPAN",
      "label": "Spanne der Historie",
      "required": "180 Tage",
-     "measured": "91 Tage",
+     "measured": "92 Tage",
      "state": "FAIL"
     },
     {
@@ -263,8 +263,8 @@
     {
      "id": "MOMENTUM_IMPROVED",
      "trust": "LIMITED",
-     "n": 87040,
-     "titles": 4862,
+     "n": 87037,
+     "titles": 4860,
      "displayAllowed": true,
      "failed": [
       "survivorship",
@@ -274,8 +274,8 @@
     {
      "id": "MOMENTUM_DETERIORATED",
      "trust": "LIMITED",
-     "n": 86820,
-     "titles": 4865,
+     "n": 86817,
+     "titles": 4863,
      "displayAllowed": true,
      "failed": [
       "oos",
@@ -287,8 +287,8 @@
     {
      "id": "TREND_UP",
      "trust": "LIMITED",
-     "n": 84311,
-     "titles": 4835,
+     "n": 84307,
+     "titles": 4833,
      "displayAllowed": true,
      "failed": [
       "survivorship",
@@ -298,8 +298,8 @@
     {
      "id": "TREND_DOWN",
      "trust": "LIMITED",
-     "n": 83877,
-     "titles": 4829,
+     "n": 83873,
+     "titles": 4827,
      "displayAllowed": true,
      "failed": [
       "oos",
@@ -337,9 +337,9 @@
    "setupRules": 9
   },
   "HISTORICAL_REPLAY_COVERAGE": {
-   "universe": 5334,
-   "covered": 5040,
-   "available": 4124,
+   "universe": 5331,
+   "covered": 5037,
+   "available": 4121,
    "sufficient": {
     "m1": 2055,
     "m3": 1983,

@@ -41,15 +41,22 @@
      Prüfung 29.11.2026: Die Kursansicht golden-preview/daily/<id>.chart.json gibt es nur für die Titel mit voller Historie
      (development-preview.json#fullHistory). Der Vorab-Abruf kennt diese Liste nicht und fragte sie für jede Aktie an (404):
      er entfällt hier; product-services.js ruft sie für die Titel der Liste selbst ab. */
+  var warmLater=null;
   (function warm(){
     var map=w.__vuEarly=w.__vuEarly||{},tech=(ticker+'_').slice(0,2).replace(/[^A-Z0-9._-]/g,'_'),P='/quant/data/';
-    [P+'universe/instruments/'+key+'.json',P+'universe/capability-shards/'+key+'.json',P+'market/factors/product-shards/'+key+'.json',
-     P+'product/universe-list-shards/'+key+'.json','/discover/data/stocks/US_REAL/'+ticker+'.json',
-     P+'product/technical-signals-v1/by-ticker/'+ticker+'.json.gz',P+'product/pattern-match-v1/'+tech+'.json.gz',P+'product/factor-evidence-v1/'+tech+'.json.gz',
-     P+'product/setup-observations-v1/'+tech+'.json.gz',P+'product/radar-ticker-v1/'+tech+'.json.gz'].forEach(function(path){
+    function go(path){
       if(map[path])return;var f=fetch(path,{cache:'no-cache',priority:'low'});f.catch(function(){});map[path]=f;
       setTimeout(function(){if(map[path]===f)delete map[path];},30000);
-    });
+    }
+    [P+'universe/instruments/'+key+'.json',P+'universe/capability-shards/'+key+'.json',P+'market/factors/product-shards/'+key+'.json',
+     P+'product/universe-list-shards/'+key+'.json',P+'product/setup-observations-v1/'+tech+'.json.gz',P+'product/radar-ticker-v1/'+tech+'.json.gz'].forEach(go);
+    /* Ladezeit 11.12.2026: Die vier grossen Abrufe (Signale ~114 KB, Muster, Faktor-Belege, Discover-Seite; zusammen ~170 KB) liest erst
+       das Aktienpaket (~4,4 s). Sie teilten sich die Leitung mit stock.css, auf das der Kurs im Kopf (LCP) wartet (Monitor 4x 2580-2600 ms,
+       stock.css 7,6 KB brauchte 530 ms). Sie starten jetzt, sobald Kopfdaten und Stile da sind (unten nach data). */
+    warmLater=function(){
+      ['/discover/data/stocks/US_REAL/'+ticker+'.json',P+'product/technical-signals-v1/by-ticker/'+ticker+'.json.gz',
+       P+'product/pattern-match-v1/'+tech+'.json.gz',P+'product/factor-evidence-v1/'+tech+'.json.gz'].forEach(go);
+    };
   })();
   var data=fetch('/quant/data/product/stock-head-v1/'+key+'.json',{cache:'no-cache',credentials:'omit',priority:'high'}).then(function(r){if(!r.ok)throw Error('HEAD_UNAVAILABLE');return r.json();}).then(function(d){
     var record=d&&d.entries&&d.entries[ticker];
@@ -57,6 +64,7 @@
     return record;
   });
   data.catch(function(){});
+  Promise.all([data.catch(function(){}),api.styleReady]).then(function(){warmLater();});
   function mount(){
     var root=doc.getElementById('qx-app');if(!root||!live)return false;
     /* Klickentwurf 17.11.2026: die Modul-Aktienseite zeigt die Reiterzeile des Rahmens nicht (page-stock.js setzt dasselbe). */
@@ -72,7 +80,7 @@
       var action=el('span','qx-boot-action');action.setAttribute('aria-hidden','true');action.style.cssText='display:block;width:46px;height:46px;border-radius:50%;background:var(--vu-hair)';
       var head=w.VUStockNavigator.head(hero,{ctx:parsed.ctx,current:'quant',name:record.name,price:record.price,back:{href:'#/aktien',label:'Aktien'},actions:action});view.headApi=head;
       /* Vorläufiger Sitzungskurs, solange der amtliche Schluss der Sitzung fehlt (Owner-Lesart 11.12.2026, core/session-quote.js); gilt auch für den Kopf, den page-stock.js übernimmt. */
-      if(w.VUCore&&w.VUCore.SessionQuote)w.VUCore.SessionQuote.attach(head,ticker,Object.assign({},record.price,{date:record.asOf}),{waitSource:15000});var quote=head.el.querySelector('.vu-shead-pricebox');quote.classList.add('qx-quote','q-stock-price');quote.setAttribute('aria-live','polite');
+      /* core/session-quote.js#attach hier vorerst nicht: Quant, Technical und Discover zeigen denselben Kopfkurs; die drei Welten folgen zusammen mit der Owner-Freigabe für page-stock.js/page-chartbild.js (Rückfall 12.12.2026). */var quote=head.el.querySelector('.vu-shead-pricebox');quote.classList.add('qx-quote','q-stock-price');quote.setAttribute('aria-live','polite');
       var meta=head.el.querySelector('.vu-shead-meta'),SN=w.VUStockNavigator,rest=SN.subLine&&SN.shortName?SN.subLine(record.name,SN.shortName(record.name),'',null)[0]:null,dot=function(){meta.appendChild(doc.createTextNode(' · '));};meta.classList.add('qx-stock-id');meta.replaceChildren();if(rest){meta.appendChild(el('span','',rest));dot();}meta.appendChild(el('b','',ticker));if(record.industry){dot();meta.appendChild(el('span','',record.industry));}
       var kinds={ETF:'ETF',PREFERRED:'Vorzugsaktie',ADR:'ADR (Hinterlegungsschein)'};
       if(record.securityType&&record.securityType!=='COMMON_STOCK'){dot();meta.appendChild(el('span','dx-index-badge qx-tag',kinds[record.securityType]||'keine Stammaktie'));}

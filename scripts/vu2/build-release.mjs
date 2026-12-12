@@ -1,7 +1,7 @@
 // Release packaging only. Canonical sources and R2 objects are never modified.
 import {readFile,writeFile,mkdir,copyFile,lstat} from 'node:fs/promises';
 import {resolve,dirname,sep,join} from 'node:path';
-import {existsSync} from 'node:fs';
+import {existsSync,readFileSync} from 'node:fs';
 import {execFileSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
 import {fileURLToPath} from 'node:url';
@@ -203,7 +203,9 @@ export async function writeQuantCode({root,output,paths,stockPreload=true}){
   if(packed.stock&&stockPreload){
    // Preload the route's existing pack and CSS without executing dependencies
    // out of order. Use precisely the cache key loadScript/the release guard use.
-   const warm='<link rel="preload" as="style" href="/quant/app/stock.css" media="not all" data-vu-stock-style><script>(function(){if(!/^#\\/aktie\\/[A-Z0-9.-]{1,12}(?:$|\\?)/i.test(location.hash))return;var m=document.querySelector(\'meta[name="vu-release"]\'),id=m&&m.getAttribute("content"),product=m&&m.getAttribute("data-product");if(!/^[0-9a-f]{8,64}$/.test(id||"")||!/^[a-z0-9-]{1,32}$/.test(product||""))id=null;var v=id||'+JSON.stringify(bundleVersion)+';var css=document.querySelector("link[data-vu-stock-style]");if(css)css.media="all";[["script",'+JSON.stringify(packed.stock.src)+'+"?v="+v]].forEach(function(x){var l=document.createElement("link");l.rel="preload";l.as=x[0];l.fetchPriority=x[0]==="script"?"low":"high";l.href=x[1];document.head.appendChild(l)})})();</script>';
+   // Ladezeit 11.12.2026: Das Aktienpaket (~125 KB) startet erst, wenn stock.css geladen ist (spaetestens nach 1,5 s). Der Kurs im Kopf
+   // (LCP, quant/app/stock-boot.js) wartet auf stock.css; das Paket braucht erst das Buendel (~4,8 s). Vorher teilten sich beide die Leitung.
+   const warm='<link rel="preload" as="style" href="/quant/app/stock.css" media="not all" data-vu-stock-style><script>(function(){if(!/^#\\/aktie\\/[A-Z0-9.-]{1,12}(?:$|\\?)/i.test(location.hash))return;var m=document.querySelector(\'meta[name="vu-release"]\'),id=m&&m.getAttribute("content"),product=m&&m.getAttribute("data-product");if(!/^[0-9a-f]{8,64}$/.test(id||"")||!/^[a-z0-9-]{1,32}$/.test(product||""))id=null;var v=id||'+JSON.stringify(bundleVersion)+';var css=document.querySelector("link[data-vu-stock-style]"),done=false;function pack(){if(done)return;done=true;[["script",'+JSON.stringify(packed.stock.src)+'+"?v="+v]].forEach(function(x){var l=document.createElement("link");l.rel="preload";l.as=x[0];l.fetchPriority=x[0]==="script"?"low":"high";l.href=x[1];document.head.appendChild(l)})}if(css&&css.addEventListener){css.addEventListener("load",pack);css.addEventListener("error",pack);setTimeout(pack,1500);css.media="all"}else{if(css)css.media="all";pack()}})();</script>';
    bundled=bundled.replace('</head>',warm+'</head>');
   }
   if(headSrc){
@@ -245,10 +247,27 @@ export async function writeQuantCode({root,output,paths,stockPreload=true}){
  const quantBundle=await bundlePage('quant/index.html','quant/release-bundle.js',packTail,QUANT_PACKS,fxLead?{stock:fxLead}:{});
  return quantBundle;
 }
+/* Datenzweig-Dateien, die es in main noch nicht gibt (z. B. quant/data/market/fx/ecb/EURUSD.recent.json): scripts/ci/seed-data-branch.sh legt
+   sie in den Arbeitsbaum und traegt sie in .git/info/exclude ein (seed-hide.mjs, Block "# Datenzweig (seed-data-branch.sh)"). git ls-files
+   kennt sie nicht; ohne diese Liste fehlten sie in jedem Release-Bau der Produkt-CI, waehrend pages-release.yml sie nach dem Bau ueberlagert
+   (CI #2862, 12.12.2026: 404 auf EURUSD.recent.json, die index.json aus dem Datenzweig nennt). Nur Dateien, die da sind; danach gilt die
+   Auslieferungsliste wie fuer jede andere Datei. */
+export function seededPaths(root){
+ let ex;try{ex=resolve(root,execFileSync('git',['rev-parse','--git-path','info/exclude'],{cwd:root,encoding:'utf8'}).trim());}catch{return [];}
+ if(!existsSync(ex))return [];
+ const out=[];let inBlock=false;
+ for(const line of readFileSync(ex,'utf8').split('\n')){
+  if(line.trim()==='# Datenzweig (seed-data-branch.sh)'){inBlock=true;continue;}
+  if(!line.trim()||line.startsWith('#')){inBlock=false;continue;}
+  if(inBlock&&line.startsWith('/')){const p=line.slice(1);if(!p.includes('..')&&existsSync(resolve(root,p)))out.push(p);}
+ }
+ return out;
+}
 export async function buildRelease({root,output}){
  root=resolve(root);output=resolve(output);
  if(output===root||root.startsWith(output+sep)||output.startsWith(root+sep))throw Error('OUTPUT_MUST_BE_OUTSIDE_SOURCE');
- const paths=execFileSync('git',['ls-files','-z'],{cwd:root,encoding:'utf8',maxBuffer:16*1024*1024}).split('\0').filter(Boolean);
+ const tracked=execFileSync('git',['ls-files','-z'],{cwd:root,encoding:'utf8',maxBuffer:16*1024*1024}).split('\0').filter(Boolean);
+ const known=new Set(tracked),paths=tracked.concat(seededPaths(root).filter(p=>!known.has(p)));
  const emitted=[];await mkdir(output,{recursive:true});
  // Refuse reuse: stale files must not survive a release projection.
  const {readdir}=await import('node:fs/promises');if((await readdir(output)).length)throw Error('OUTPUT_NOT_EMPTY');

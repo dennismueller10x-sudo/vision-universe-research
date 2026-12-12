@@ -1,15 +1,42 @@
 {
  "schemaVersion": "vu-elliott-events-1",
- "generatedAt": "2026-12-11T06:13:45.638Z",
+ "generatedAt": "2026-12-12T06:02:55.947Z",
  "comparable": true,
- "count": 1,
+ "count": 4,
  "events": [
   {
-   "t": "SUPN",
-   "asOf": "2026-12-10",
-   "close": 29.18,
+   "t": "BLNK",
+   "asOf": "2026-12-11",
+   "close": 5.38,
+   "type": "INVALIDATED",
+   "level": 2.02,
+   "text": "Zählung ungültig: Schluss über 2.02 – Neuzählung"
+  },
+  {
+   "t": "CYPH",
+   "asOf": "2026-12-11",
+   "close": 10.03,
    "type": "RECOUNT",
-   "text": "Neue Lesart: Welle [4] statt [C]"
+   "text": "Neue Lesart: Welle [B] statt [C]"
+  },
+  {
+   "t": "CYPH",
+   "asOf": "2026-12-11",
+   "close": 10.03,
+   "type": "TARGET_REACHED",
+   "zone": [
+    3.639,
+    5.016
+   ],
+   "wave": "[C]",
+   "text": "Kursziel erreicht ([C] 3.639–5.016)"
+  },
+  {
+   "t": "MYSZ",
+   "asOf": "2026-12-11",
+   "close": 1.95,
+   "type": "RECOUNT",
+   "text": "Neue Lesart: Welle [1] statt [5]"
   }
  ]
 }
