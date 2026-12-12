@@ -1050,7 +1050,9 @@
     var slot = document.getElementById("hf-others"), opts = { ctx: ctx, current: "hedgefonds", name: name, back: { href: back, label: backLabel }, others: slot || undefined };
     api = SN.head(host, opts);
     /* Vorläufiger Sitzungskurs, solange der amtliche Schluss der Sitzung fehlt (Owner-Lesart 11.12.2026, core/session-quote.js). */
-    if (window.VUCore.SessionQuote) window.VUCore.SessionQuote.attach(api, ticker);
+    /* Variante G (Owner 12.12.2026): dazu die Box Vorbörse/Nachbörse unter dem Kurs (assets/vu-day-chart.js#attachHead). */
+    if (window.VUDayChart && window.VUDayChart.attachHead) window.VUDayChart.attachHead(api, ticker, null, null);
+    else if (window.VUCore.SessionQuote) window.VUCore.SessionQuote.attach(api, ticker);
     getJSON("/discover/data/stocks/US_REAL/" + encodeURIComponent(ticker) + ".json").then(function (raw) {
       var q = quoteFrom(raw);
       if (!api || !api.el || !api.el.isConnected) return;
