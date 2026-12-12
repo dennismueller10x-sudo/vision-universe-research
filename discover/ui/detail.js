@@ -351,7 +351,9 @@ var series = detail.series || {}; if (detail.region === "EUROPE" && series.sourc
   function heroKurs(detail, state) {
     var live = state && state.intraday && state.intraday.live;
     var snap = vortagAusReihe(state && state.intraday && state.intraday.snapshot, state && state.dailyPoints);
-    if (!live || !live.fresh || !isNum(live.price)) return vorlaeufig(detail, state && state.intraday && state.intraday.snapshot);
+    /* Ohne Strom vorerst kein vorläufiger Kurs (vorlaeufig): Quant, Technical und Discover zeigen denselben Kopfkurs, die drei
+       Welten folgen zusammen mit der Owner-Freigabe für die Quant-Köpfe (Rückfall 12.12.2026). */
+    if (!live || !live.fresh || !isNum(live.price)) return { hat: false };
     var basis = snap && isNum(snap.previousClose) ? snap.previousClose : null;
     /* Kein Snapshot der laufenden Sitzung (13.11.2026): dessen Vortagesschluss waere der falsche Bezug - es gilt der letzte
        veroeffentlichte Tagesschluss vor heute aus der Tagesreihe. */
