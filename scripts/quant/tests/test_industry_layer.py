@@ -187,6 +187,15 @@ class GemessenesVokabularTests(unittest.TestCase):
                 self.skipTest(f"{pfad.name} fehlt - noch keine SIC-Messung")
             payload = json.loads(pfad.read_text(encoding="utf-8"))
             gemessen[industry] = {r["concept"]: r["issuers"] for r in payload["concepts"]}
+        # Zweite Messung fuer Banken: der Konzept-Zensus des SEC-Wochenlaufs
+        # (concept-census --sic 6020-6036) zaehlt das Kredit-Vokabular am
+        # Produktuniversum vollstaendig, nicht nur die Top 80 der Unbekannten.
+        zensus = root.parent / "sec" / "concept-census-banks.json"
+        if zensus.exists():
+            payload = json.loads(zensus.read_text(encoding="utf-8"))
+            if payload.get("sic") == "6020-6036":
+                for r in (payload.get("mapped") or []) + (payload.get("unmapped") or []):
+                    gemessen["BANK"][r["concept"]] = max(gemessen["BANK"].get(r["concept"], 0), r["issuers"])
         # Ein Konzept, das GEMAPPT ist, taucht in der Liste der unbekannten
         # Konzepte nicht mehr auf - sein Beleg ist dann die Deckung der
         # Branchenschicht im Abgleich: bei wie vielen Emittenten der Branche
