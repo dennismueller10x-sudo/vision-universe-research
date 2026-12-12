@@ -28,6 +28,9 @@ const MONATE = ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "A
 const datumLang = (iso) => { const [y, m, d] = iso.split("-").map(Number); return `${d}. ${MONATE[m - 1]} ${y}`; };
 const dmy = (iso) => (/^\d{4}-\d{2}-\d{2}$/.test(iso || "") ? iso.split("-").reverse().join(".") : iso || "");
 const ext = (p) => path.extname(p).toLowerCase() || ".jpg";
+// Titel für Google (Owner 12.12.2026): höchstens 60 Zeichen, sonst schneidet Google ab. googleTitel aus der Artikeldatei;
+// die Marke kommt nur dazu, wenn sie noch passt. Die lange Überschrift bleibt h1 und og:title.
+export const wwwTitel = (a) => { const t = a.googleTitel || a.seoTitel || a.titel; return t.length <= 42 ? `${t} | Vision Universe` : t; };
 const text = (html) => String(html).replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
 const lesezeit = (a) => Math.max(2, Math.round(a.abschnitte.map((s) => text(s.html)).join(" ").split(" ").length / 200));
 const TREND = { BULLISH: "aufwärts", BEARISH: "abwärts", MIXED: "gemischt" };
@@ -157,7 +160,7 @@ export function artikelSeite(a, { alle = [], shell, aufName = null }) {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${esc(a.seoTitel || a.titel)} · Vision Universe</title>
+<title>${esc(wwwTitel(a))}</title>
 <meta name="description" content="${esc(a.teaser)}">
 <meta name="robots" content="noindex, nofollow">
 <link rel="canonical" href="${url}">

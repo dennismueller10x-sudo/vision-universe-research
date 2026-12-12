@@ -18,6 +18,12 @@ const check = argv.includes('--check');
 const outArg = argv.indexOf('--out');
 const out = outArg >= 0 ? path.resolve(argv[outArg + 1]) : root;
 const SITE = 'https://research.visionuniverse.de';
+// Original der News ist www.visionuniverse.de/news/ (Owner 12.12.2026): research.visionuniverse.de ist der Platzhalter der
+// späteren App. Artikel und Übersicht verweisen per canonical auf www, damit Google nur eine Fassung führt und die Wirkung
+// nicht auf zwei Adressen verteilt. Die Artikel stehen deshalb auch nicht mehr in /insights/sitemap.xml.
+export const WWW_NEWS = 'https://www.visionuniverse.de/news/';
+// Titel für Google (höchstens 60 Zeichen, Firma und Anlass vorn): googleTitel, sonst seoTitel bzw. titel.
+export const googleTitel = (a) => a.googleTitel || a.seoTitel || a.titel;
 const LEGAL = JSON.parse(fs.readFileSync(path.join(root, 'assets/legal-notices.json'), 'utf8'));
 // App-Konzept 2 (Owner 14.11.2026): gemeinsame Bausteine aus assets/vu-ui.js (Zahlenreihe, Schiene, „Weiter“-Karte).
 // Der Erzeuger schreibt ihr HTML fest in die Seiten; die Seiten bleiben ohne JavaScript lesbar.
@@ -163,7 +169,7 @@ const TEILBILD = '/insights/img/insights-teilen.jpg';
 const CSS_MARKE = 'app-konzept-4';
 // App-Konzept 2 (Prototyp #news, Owner 14./15.11.2026): jede Insights-Seite zeigt ihre Reiter im Inhalt (data-vu-tabs="inhalt");
 // Startseite und Artikel beginnen mit dem randlosen Titelbild unter dem durchsichtigen Kopf (data-vu-bleed).
-function head({ title, description, canonical, image, type = 'website', extra = '', bleed = false, css = `/insights/insights.css?v=${CSS_MARKE}` }) {
+function head({ title, description, canonical, kanonisch, image, type = 'website', extra = '', bleed = false, css = `/insights/insights.css?v=${CSS_MARKE}` }) {
   return `<!DOCTYPE html>
 <html lang="de" data-vu-tabs="inhalt"${bleed ? ' data-vu-bleed' : ''}>
 <head>
@@ -173,13 +179,13 @@ function head({ title, description, canonical, image, type = 'website', extra = 
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
-<link rel="canonical" href="${SITE}${canonical}">
+<link rel="canonical" href="${kanonisch || SITE + canonical}">
 <meta property="og:type" content="${type}">
 <meta property="og:site_name" content="Vision Universe">
 <meta property="og:locale" content="de_DE">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(description)}">
-<meta property="og:url" content="${SITE}${canonical}">
+<meta property="og:url" content="${kanonisch || SITE + canonical}">
 ${image ? `<meta property="og:image" content="${SITE}${image}">\n<meta name="twitter:card" content="summary_large_image">` : ''}
 <link rel="alternate" type="application/rss+xml" title="Vision Universe Insights" href="/insights/feed.xml">
 <link rel="manifest" href="/manifest.webmanifest">
@@ -211,7 +217,7 @@ function artikelSeite(a) {
   const ld = {
     '@context': 'https://schema.org', '@type': 'NewsArticle', headline: a.seoTitel || a.titel, description: a.teaser,
     image: [SITE + bildSrc(a)], datePublished: iso, dateModified: iso, articleSection: a.rubrik, isAccessibleForFree: true,
-    inLanguage: 'de-DE', mainEntityOfPage: SITE + url, keywords: a.tags.join(', '),
+    inLanguage: 'de-DE', mainEntityOfPage: WWW_NEWS + a.slug + '/', keywords: a.tags.join(', '),
     author: { '@type': 'Organization', name: 'Redaktion Vision Universe', url: SITE + '/' },
     publisher: { '@type': 'Organization', name: 'Vision Universe', logo: { '@type': 'ImageObject', url: SITE + '/assets/vision-universe-logo-web.png' } },
     about: a.ticker.map((t) => ({ '@type': 'Corporation', name: a.daten.aktien[t].name, tickerSymbol: t })),
@@ -230,7 +236,7 @@ function artikelSeite(a) {
   }).join('\n');
   // Rahmen des Prototyps (wie das Titelbild der News-Startseite): Bild randlos unter dem durchsichtigen Kopf, Rubrik, Titel,
   // Aktien mit Tagesbewegung und Lesezeit darauf; darunter die Reiter, Unterzeile und Stand, dann der Text.
-  return head({ title: `${a.seoTitel || a.titel} · Vision Universe`, description: a.teaser, canonical: url, image: bildSrc(a), type: 'article', extra, bleed: true }) + `<main id="in-main" class="in-wrap in-artikel">
+  return head({ title: googleTitel(a), description: a.teaser, canonical: url, kanonisch: WWW_NEWS + a.slug + '/', image: bildSrc(a), type: 'article', extra, bleed: true }) + `<main id="in-main" class="in-wrap in-artikel">
 <article>
 <header class="in-kopf">
   <div class="in-held in-held--artikel">${aufmacher(a)}<span class="in-held-schatten"></span>
@@ -313,7 +319,7 @@ function uebersicht(artikel, reports) {
   const mitSeiten = reports.filter((r) => r.seiten), ohneSeiten = reports.filter((r) => !r.seiten);
   // Erklärvideos der Module in der Reihenfolge von stories.json; der allgemeine Einblick („start“) steht am Ende
   const videos = [...STORIES.filter((s) => s.id !== 'start'), ...STORIES.filter((s) => s.id === 'start')].map(video).filter(Boolean);
-  return head({ title: 'Insights · Tagesthemen, Aktienmagazin und Reports · Vision Universe', description: 'Tagesthemen von der Börse, recherchiert und mit den Daten von Vision Universe eingeordnet: Kurse, Geschäftszahlen, Charttechnik und große Fonds. Dazu jede Woche das Aktienmagazin.', canonical: '/insights/', image: TEILBILD, bleed: !!erst }) + `<main id="in-main" class="in-news">
+  return head({ title: 'Insights · Tagesthemen, Aktienmagazin und Reports · Vision Universe', description: 'Tagesthemen von der Börse, recherchiert und mit den Daten von Vision Universe eingeordnet: Kurse, Geschäftszahlen, Charttechnik und große Fonds. Dazu jede Woche das Aktienmagazin.', canonical: '/insights/', kanonisch: WWW_NEWS, image: TEILBILD, bleed: !!erst }) + `<main id="in-main" class="in-news">
 ${erst ? held(erst) : '<h1 class="in-px">Insights</h1><p class="in-px">Noch keine Artikel.</p>'}
 ${tabs('heute', true)}
 <section id="heute" class="in-px" aria-label="Heute">${heute.map(zeile).join('')}</section>
@@ -415,7 +421,7 @@ ${artikel.map((a) => `<item><title>${xml(a.titel)}</title><link>${SITE}/insights
 `;
 }
 function sitemap(artikel, hefte, reports = []) {
-  const urls = [['/insights/', artikel[0]?.datum], ['/insights/magazin/', hefte[0]?.datum], ...hefte.map((h) => [heftUrl(h), h.datum]), ['/insights/reports/', reports[0]?.datum ?? null], ...reports.filter((r) => r.seiten).map((r) => [r.href, r.datum]), ...artikel.map((a) => [`/insights/${a.slug}/`, a.datum])];
+  const urls = [['/insights/magazin/', hefte[0]?.datum], ...hefte.map((h) => [heftUrl(h), h.datum]), ['/insights/reports/', reports[0]?.datum ?? null], ...reports.filter((r) => r.seiten).map((r) => [r.href, r.datum])];
   return `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${urls.map(([u, d]) => `<url><loc>${SITE}${u}</loc>${d ? `<lastmod>${d}</lastmod>` : ''}</url>`).join('\n')}
