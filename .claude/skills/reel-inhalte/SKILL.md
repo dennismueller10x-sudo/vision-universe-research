@@ -68,13 +68,20 @@ Aufbau, Ton und Länge: `aktie/reel-content/AMZN.json`. Regeln: `docs/publishing
      - `klar`: Der Bericht beschreibt einen konkreten Schutz **und** Zahlen stützen ihn über mehrere Jahre (z. B. Marktanteil,
        Bruttomarge deutlich über den genannten Wettbewerbern, Kundenbindung in Zahlen, installierte Basis, Patentlaufzeit eines
        zugelassenen Hauptprodukts bis Jahr X). `arten` 1–2 aus `netzwerk`, `wechselkosten`, `marke`, `kosten`, `lizenz`.
-       `vergleich`: 2–3 Wettbewerber, die der Bericht selbst nennt (oder ein großes Medium mit Beleg), je ein Satz, was sie
+       `vergleich`: 2–3 Wettbewerber, die der Bericht, die Firma in einer Präsentation, eine Behörde oder ein großes Medium nennt (mit Beleg), je ein Satz, was sie
        anders machen. Kein Wettbewerber erfunden, keiner aus dem Gedächtnis.
      - `nische`: Vorsprung nur in einem begrenzten Markt (Region, Spezialprodukt, wenige Anbieter), belegt. `arten` 0–2,
        `vergleich` 1–3 optional.
+     - **Schweigt der Bericht, ist das kein Beleg für „keiner“ (Probelauf 12.12.2026: Apple, Microsoft, Adobe).** Jahresberichte
+       nennen aus Haftungsgründen oft weder Schutz noch Wettbewerber, und „minority market share“ oder „aggressive pricing“ der
+       anderen widerlegt keinen Schutz. Dann weiter belegen: Ergebnis-Mitteilungen und Präsentationen der Firma (installierte
+       Basis, Abo-Anteil, Kundenbindung, Marktanteil), dazu große Medien oder Kartell-/Regulierungsbehörden für Wettbewerber
+       und Marktanteile. Zahlen über mehrere Jahre zählen: Bruttomarge, operative Marge, wiederkehrender Umsatz.
+       `klar`, wenn sich der Mechanismus so mit Beleg benennen lässt; sonst `nische`.
      - `keiner`: Der Bericht beschreibt Preiswettbewerb („compete primarily on price“, austauschbares Produkt, Rohstoff),
        oder die Firma hat noch kein zugelassenes/verkauftes Hauptprodukt (Biotech in Studien, Explorer ohne Förderung),
-       oder es fehlt jeder Beleg für einen Schutz. `arten` leer; `worauf`: 2–3 Punkte, wovon das Geschäft abhängt
+       **und** die Zahlen widersprechen nicht (keine dauerhaft hohe Marge, kein hoher wiederkehrender Umsatz). Hohe Margen
+       über Jahre mit `keiner` sind fast immer ein Recherchefehler. `arten` leer; `worauf`: 2–3 Punkte, wovon das Geschäft abhängt
        (bei Biotech: Studienphase und nächster Termin, Zulassung, wie lange das Geld laut Bericht reicht; bei Rohstoffen:
        Preis und Kosten je Einheit). Patente eines nicht zugelassenen Wirkstoffs sind kein Burggraben.
    - **`burggraben.satz`** nennt etwas, das nur auf diese Firma zutrifft (Produkt, Zahl, Jahr). Verboten sind Floskeln ohne
