@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "HURN",
-  "stand": "2026-12-09",
+  "stand": "2026-12-13",
   "hook": "Die Hälfte des Geschäfts dieser Berater sind *Krankenhäuser*.",
   "satz": "Ein US-Beratungshaus, das Kliniken, Hochschulen und Unternehmen bei Abläufen, Finanzen und Software-Einführungen hilft.",
   "karte": "Berater für Kliniken und Unis",
@@ -51,7 +51,7 @@
   "staerken": [
     {
       "icon": "health",
-      "titel": "Starke Stellung bei Kliniken",
+      "titel": "Größte Sparte: Kliniken",
       "kurz": "Größte und profitabelste Sparte.",
       "text": "Die Gesundheits-Sparte erzielte 2025 eine Sparten-Marge von 30,5 % und den höchsten Umsatz im Konzern."
     },
@@ -98,6 +98,41 @@
     "richtig": 2,
     "text": "Gesundheit kam 2025 auf 30,5 % Sparten-Marge, Bildung auf 22,6 %, Wirtschaft auf 17,2 %."
   },
+  "geschaeft": {
+    "schritte": [
+      {
+        "icon": "health",
+        "titel": "Wer zahlt",
+        "text": "Kliniken, Hochschulen und Unternehmen: über 2.000 Kunden, die zehn größten 19 % vom Umsatz."
+      },
+      {
+        "icon": "users",
+        "titel": "Wofür",
+        "text": "Beratung zu Abläufen und Finanzen, Einführung von Software und eigene Software-Werkzeuge."
+      },
+      {
+        "icon": "cal",
+        "titel": "Wie das Geld fließt",
+        "text": "Meist je Projekt: Festpreis oder Stunden der Berater, teils Erfolgshonorar; Software im Abo."
+      }
+    ],
+    "beleg": [3, 0]
+  },
+  "burggraben": {
+    "fall": "nische",
+    "arten": [],
+    "satz": "Kliniken und Hochschulen wählen Berater nach Ruf und Ergebnis, Preis zählt laut Bericht weniger: Sparten-Marge in neun Monaten 2026 bei Gesundheit 29,7 %, Bildung 26,0 %.",
+    "begruendung": "Der Bericht nennt keine Wettbewerber, ein Marktanteil ist nicht belegt. Kunden vergeben Aufträge meist Projekt für Projekt; die Sparte Wirtschaft kam in neun Monaten 2026 auf 17,2 %.",
+    "beleg": [3, 4]
+  },
+  "zuletzt": [
+    {
+      "datum": "2026-11-03",
+      "art": "ergebnis",
+      "text": "Drittes Quartal 2026: Umsatz vor weiterberechneten Kosten 482,5 Mio. $ nach 432,4 Mio. $, Nettogewinn 28,4 Mio. $.",
+      "beleg": [4]
+    }
+  ],
   "belege": [
     {
       "titel": "Huron: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Form 8-K, Anlage 99.1, SEC)",
@@ -113,6 +148,16 @@
       "titel": "SEC: Huron Consulting Group, XBRL-Finanzdaten (Form 10-Q zum 30.09.2026)",
       "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001289848.json",
       "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Huron: Jahresbericht 2025 (Form 10-K, Item 1: Wettbewerb, Kunden, Abrechnung)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1289848/000162828026011093/hurn-20251231.htm",
+      "abgerufen": "2026-12-13"
+    },
+    {
+      "titel": "Huron: Ergebnisse drittes Quartal 2026 (Form 8-K, Anlage 99.1, SEC)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1289848/000162828026069509/hurn2026930exh991.htm",
+      "abgerufen": "2026-12-13"
     }
   ],
   "datenstand": "2026-09-30"
