@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "IDXX",
-  "stand": "2026-12-09",
+  "stand": "2026-12-13",
   "datenstand": "2026-09-30",
   "hook": "Das Labor hinter dem *Tierarzt* um die Ecke.",
   "satz": "Ein Diagnostik-Unternehmen, das Tierarztpraxen mit Laborgeräten, Tests und Laborauswertungen versorgt und daneben Trinkwasser testet.",
@@ -55,10 +55,33 @@
     "richtig": 1,
     "text": "Verbrauchsmaterial brachte 2025 rund 35 % des Umsatzes, die Geräte selbst nur 5 %."
   },
+  "geschaeft": {
+    "schritte": [
+      {"icon": "users", "titel": "Wer zahlt", "text": "Tierarztpraxen, in denen Tierärzte die Hauptkunden der Haustier-Sparte sind."},
+      {"icon": "flask", "titel": "Wofür", "text": "Praxis-Analysegeräte samt Tests, Einsendelabore, Schnelltests und Praxissoftware."},
+      {"icon": "loop", "titel": "Wie das Geld fließt", "text": "Geräte oft gegen mehrjährige Zusagen für Tests; 79 % des Umsatzes 2025 wiederkehrend."}
+    ],
+    "beleg": [4]
+  },
+  "burggraben": {
+    "fall": "klar",
+    "arten": ["wechselkosten"],
+    "satz": "Praxen verpflichten sich oft mehrjährig, Tests für ihr Idexx-Gerät zu bestellen: 79 % des Umsatzes 2025 waren wiederkehrend, die Geräte-Basis wuchs um 12 %.",
+    "vergleich": [
+      {"name": "Mars (Antech, Heska)", "text": "Tierdiagnostik-Marken Antech und Heska von Mars; im Jahresbericht als Wettbewerber genannt."},
+      {"name": "Zoetis (Abaxis)", "text": "Praxisgeräte und Tests von Abaxis unter dem Dach von Zoetis; im Jahresbericht als Wettbewerber genannt."}
+    ],
+    "beleg": [4, 0, 2]
+  },
+  "zuletzt": [
+    {"datum": "2026-11-02", "art": "ergebnis", "text": "Drittes Quartal 2026: Umsatz 1,21 Mrd. $ (+9,9 %), operative Marge 33,1 %.", "beleg": [2]},
+    {"datum": "2026-09-15", "art": "uebernahme", "text": "Idexx schließt den Kauf des KI-Praxisassistenten CoVet für rund 250 Mio. $ ab.", "beleg": [3]}
+  ],
   "belege": [
     { "titel": "IDEXX Laboratories: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Form 8-K, Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/874716/000110465926008904/tm264623d1_ex99-1.htm", "abgerufen": "2026-12-06" },
     { "titel": "IDEXX Laboratories Announces Fourth Quarter and Full Year 2025 Results (Pressemitteilung)", "url": "https://ir.idexx.com/news-events/press-releases/detail/405", "abgerufen": "2026-12-06" },
     { "titel": "IDEXX Laboratories: Ergebnisse drittes Quartal 2026 (Form 8-K, Anlage 99.1, 02.11.2026)", "url": "https://www.sec.gov/Archives/edgar/data/874716/000110465926120892/tm2628647d1_ex99-1.htm", "abgerufen": "2026-12-09" },
-    { "titel": "IDEXX Laboratories: Quartalsbericht bis 30.09.2026 (Form 10-Q, Übernahme CoVet)", "url": "https://www.sec.gov/Archives/edgar/data/874716/000087471626000135/idxx-20260930.htm", "abgerufen": "2026-12-09" }
+    { "titel": "IDEXX Laboratories: Quartalsbericht bis 30.09.2026 (Form 10-Q, Übernahme CoVet)", "url": "https://www.sec.gov/Archives/edgar/data/874716/000087471626000135/idxx-20260930.htm", "abgerufen": "2026-12-09" },
+    {"titel": "IDEXX Laboratories: Jahresbericht 2025 (Form 10-K, Item 1 Business, Competition, installierte Basis)", "url": "https://www.sec.gov/Archives/edgar/data/874716/000087471626000038/idxx-20251231.htm", "abgerufen": "2026-12-13"}
   ]
 }
