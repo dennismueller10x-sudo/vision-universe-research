@@ -1,0 +1,70 @@
+/* Aktienanalyse · Unternehmensdaten (aktie/unternehmen.js, Owner 13.12.2026): aus einer geprüften Company-Intelligence-
+   Lieferung werden Kapitelzeilen; die Lieferung läuft durch den echten Vertrag (company-intelligence/api/contract.js). */
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { createRequire } from "node:module";
+import { readFileSync } from "node:fs";
+import { companyPayload, companyIndex } from "./fixtures/company-amzn.mjs";
+
+const require = createRequire(import.meta.url);
+const CI = require("../../../company-intelligence/api/contract.js");
+globalThis.VUCompanyIntelligence = CI;
+const U = require("../../../aktie/unternehmen.js");
+const NOW = Date.parse("2026-12-13T12:00:00Z");
+
+function fakeFetch(files) {
+  return async (url) => {
+    const key = Object.keys(files).find((k) => url.endsWith(k));
+    return key ? { ok: true, status: 200, json: async () => files[key] } : { ok: false, status: 404, json: async () => ({}) };
+  };
+}
+
+test("UN-1: Testlieferung besteht den Vertrag, build ergibt alle Kapitelteile", async () => {
+  const p = companyPayload(NOW), ix = companyIndex(p);
+  const loaded = await CI.load("AMZN", { enabled: true, now: new Date(NOW).toISOString(), fetch: fakeFetch({ "index.json": ix, [p.companyId + ".json"]: p }) });
+  assert.equal(loaded.state, "AVAILABLE", loaded.reason);
+  const co = U.build(loaded, { now: NOW });
+  assert.match(co.profile.text, /^Amazon betreibt/);
+  assert.equal(co.profile.website, "https://www.aboutamazon.com/");
+  assert.deepEqual(co.news.map((n) => n.type), ["Produkt", "SEC-Meldung", "Zahlen"], "neueste zuerst; LOW-Meldung und Meldungen über 90 Tage fehlen");
+  assert.equal(co.news[1].title, "Vorstand, Aufsichtsrat oder Vergütung");
+  assert.equal(co.news[2].title, "Geschäftszahlen veröffentlicht · Q3 2026");
+  assert.equal(co.next.kind, "Quartalszahlen (geschätzt)");
+  assert.ok(co.next.estimated);
+  assert.equal(co.changes.length, 3, "Aktienanzahl zählt nicht");
+  assert.equal(co.changes[0].label, "Umsatzwachstum");
+  assert.equal(co.changes[0].word, "verlangsamt");
+  assert.equal(co.changes[2].from, "430 Mio. $");
+  assert.equal(co.changes[2].to, "-34,84 Mrd. $");
+  assert.ok(co.changes.every((c) => !/\d\.\d{3},\d+ %/.test(c.from + c.to)), "keine Prozentveränderung von Beträgen");
+  assert.deepEqual(co.docs.map((d) => d.badge + " " + d.title), ["10-Q Quartalsbericht Q3 2026", "Folien Präsentation Q3 2026", "10-K Jahresbericht Geschäftsjahr 2025"]);
+  assert.equal(co.calls[0].title, "Ergebnisgespräch Q3 2026");
+});
+
+test("UN-2: Freigaben je Teil aus der Auslieferung werden eingehalten", () => {
+  const p = companyPayload(NOW);
+  const co = U.build(p, { now: NOW, modules: { profile: true, aktuelles: false, nextEvent: false, whatChanged: true, documents: false, calls: false } });
+  assert.ok(co.profile);
+  assert.deepEqual([co.news.length, co.next, co.docs.length, co.calls.length], [0, null, 0, 0]);
+  assert.equal(co.changes.length, 3);
+});
+
+test("UN-3: unsichere Links und fremde Firmen fallen weg; EDGAR-Link aus der CIK", () => {
+  const p = companyPayload(NOW);
+  p.news.push({ companyId: "iss_cik_0000000001", eventType: "NEWS", headline: "fremd", publishedAt: p.generatedAt, canonicalUrl: "https://example.com/x" });
+  p.news.push({ companyId: p.companyId, eventType: "NEWS", headline: "lokal", publishedAt: p.generatedAt, canonicalUrl: "http://localhost/x" });
+  const co = U.build(p, { now: NOW });
+  assert.ok(!co.news.some((n) => n.title === "fremd" || n.title === "lokal"));
+  assert.equal(U.edgarUrl("0001018724"), "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001018724&type=&dateb=&owner=include&count=40");
+  assert.equal(U.edgarUrl("x"), null);
+});
+
+test("UN-4: Aktienanalyse lädt die Unternehmensdaten nur über Vertrag und Freigabe; Discover und Quant nicht mehr", () => {
+  const app = readFileSync(new URL("../../../aktie/app.js", import.meta.url), "utf8");
+  const html = readFileSync(new URL("../../../aktie/index.html", import.meta.url), "utf8");
+  assert.match(app, /CIR\.enabled\(st\.ticker, \{\}\)/);
+  assert.match(app, /CI\.load\(st\.ticker/);
+  assert.match(app, /U\.build\(p, \{ modules: ex \? ex\.modules : null \}\)/);
+  for (const s of ["/company-intelligence/api/contract.js", "/company-intelligence/config/rollout.js", "/aktie/unternehmen.js"]) assert.ok(html.includes('src="' + s), s);
+  assert.ok(html.indexOf("/aktie/unternehmen.js") < html.indexOf("/aktie/app.js"));
+});
