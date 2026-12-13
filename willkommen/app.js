@@ -509,7 +509,7 @@
         body.querySelector('[data-wk-prev]').onclick = prev;
         /* Tippzonen: linkes Drittel zurück, Rest weiter; Links und Knöpfe behalten ihre eigene Wirkung. */
         body.onclick = function (e) {
-          if (e.target.closest && e.target.closest('a,button')) return;
+          if (Date.now() < swallow || (e.target.closest && e.target.closest('a,button'))) return;
           var r = body.getBoundingClientRect();
           if (e.clientX - r.left < r.width / 3) prev(); else next();
         };
@@ -517,6 +517,34 @@
     }
     el = U().popup({ id: 'wk-story-pop', cls: 'wk-pop', title: '', body: '<div class="wk-s"></div>' });
     el.addEventListener('keydown', function (e) { if (e.key === 'ArrowRight') next(); else if (e.key === 'ArrowLeft') prev(); });
+    /* Nach unten ziehen schließt die Story, wie bei Instagram (Owner 13.12.2026: das Blatt ließ sich beim Briefing nicht zuklappen,
+       weil nur der schmale Griff oben zog). Greift überall im Blatt, solange es ganz oben steht; nach oben wischen scrollt weiter. */
+    var ui = el.querySelector('.vu-sheet-ui'), pull = null, swallow = 0;
+    ui.addEventListener('touchstart', function (e) {
+      pull = null;
+      if (e.touches.length !== 1 || ui.scrollTop > 0 || (e.target.closest && e.target.closest('.vu-sheet-grab,.vu-gesture-head'))) return;
+      pull = { x: e.touches[0].clientX, y: e.touches[0].clientY, dy: 0, on: false };
+    }, { passive: true });
+    ui.addEventListener('touchmove', function (e) {
+      if (!pull) return;
+      var dx = e.touches[0].clientX - pull.x, dy = e.touches[0].clientY - pull.y;
+      if (!pull.on) {
+        if (dy > 10 && dy > Math.abs(dx) * 1.2 && ui.scrollTop <= 0) pull.on = true;
+        else { if (Math.abs(dx) > 10 || dy < -10) pull = null; return; }
+      }
+      e.preventDefault();
+      pull.dy = Math.max(0, dy);
+      ui.style.transition = 'none'; ui.style.transform = 'translateY(' + pull.dy + 'px)';
+    }, { passive: false });
+    function letGo() {
+      if (!pull) return;
+      var on = pull.on, dy = pull.dy; pull = null;
+      ui.style.transition = ''; ui.style.transform = '';
+      if (!on) return;
+      swallow = Date.now() + 450; /* der Klick nach dem Ziehen blättert nicht */
+      if (dy > 90) U().closeSheet(el);
+    }
+    ui.addEventListener('touchend', letGo); ui.addEventListener('touchcancel', letGo);
     paint();
   }
   /* „Daten & Hinweise“ am Seitenende: der freigegebene Hinweis aus assets/legal-notices.json (VUUI.legal), unverändert. */
