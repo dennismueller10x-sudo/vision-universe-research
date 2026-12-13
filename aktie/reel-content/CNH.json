@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "CNH",
-  "stand": "2026-12-09",
+  "stand": "2026-12-13",
   "datenstand": "2026-09-30",
   "hook": "Der Traktorbauer, der seinen Kunden auch den *Kredit* gibt.",
   "satz": "Hersteller von Traktoren, Mähdreschern und Baumaschinen (Case IH, New Holland, CASE) mit eigener Finanzierung; die Baumaschinen sollen mehrheitlich an Kobelco gehen.",
@@ -27,7 +27,7 @@
     "text": "12,39 von 18,1 Mrd. $ Umsatz kamen 2025 aus Traktoren und Erntetechnik, also rund 68 %."
   },
   "staerken": [
-    { "icon": "star", "titel": "Bekannte Marken", "kurz": "Case IH, New Holland, CASE.", "text": "Die Marken sind bei Landwirten und Baufirmen seit Jahrzehnten eingeführt. Ein Händlernetz für Wartung und Ersatzteile bindet die Kunden an die Marke." },
+    { "icon": "store", "titel": "Großes Händlernetz", "kurz": "Über 5.000 Standorte in der Landtechnik.", "text": "In der Landtechnik arbeitet CNH mit mehr als 2.300 Händlern an über 5.000 Standorten, dazu 30 Ersatzteillager weltweit. Viele Maschinen laufen laut Bericht über 20 Jahre." },
     { "icon": "bank", "titel": "Eigene Finanzierung", "kurz": "0,33 Mrd. $ Gewinn der Sparte.", "text": "Die Finanzsparte erleichtert Händlern und Kunden die Anschaffung teurer Maschinen und verdiente 2025 selbst 333 Mio. $." },
     { "icon": "globe", "titel": "Weltweit aufgestellt", "kurz": "Werke und Händler in vielen Ländern.", "text": "CNH fertigt und liefert in Nord- und Südamerika, Europa und Asien. Schwache Ernten in einer Region treffen so nicht das ganze Geschäft." }
   ],
@@ -42,11 +42,37 @@
     "richtig": 1,
     "text": "New Holland gehört wie Case IH und CASE zu CNH. John Deere und Caterpillar sind Wettbewerber."
   },
+  "geschaeft": {
+    "schritte": [
+      { "icon": "users", "titel": "Wer zahlt", "text": "Landwirte und Baufirmen, die bei über 2.300 Land- und rund 400 Baumaschinen-Händlern bestellen." },
+      { "icon": "factory", "titel": "Wofür", "text": "Traktoren, Mähdrescher und Baumaschinen (Case IH, New Holland, CASE), dazu Ersatzteile." },
+      { "icon": "bank", "titel": "Wie das Geld fließt", "text": "Maschinen gehen an Händler; die Finanzsparte finanziert beide Seiten (2025: 333 Mio. $ Gewinn)." }
+    ],
+    "beleg": [5,0]
+  },
+  "burggraben": {
+    "fall": "nische",
+    "arten": [],
+    "satz": "Maschinen laufen oft über 20 Jahre; für Wartung und Teile hat CNH über 5.000 Händler-Standorte und 30 Ersatzteillager. Bruttomarge 2021 bis 2025 über 27 %.",
+    "vergleich": [
+      { "name": "Deere & Company", "text": "Nennt der Bericht als Wettbewerber in der Landtechnik und bei Baumaschinen." },
+      { "name": "AGCO", "text": "Nennt der Bericht als Wettbewerber in der Landtechnik." },
+      { "name": "Caterpillar", "text": "Nennt der Bericht als Wettbewerber bei Baumaschinen." }
+    ],
+    "beleg": [5,6]
+  },
+  "zuletzt": [
+    { "datum": "2026-11-09", "art": "verkauf", "text": "CNH vereinbart, 70 % der Baumaschinen-Sparte für 700 Mio. $ an Kobelco abzugeben; Abschluss bis Ende 2027 erwartet.", "beleg": [3] },
+    { "datum": "2026-07-28", "art": "chefwechsel", "text": "Technikchef Jay Schroeder geht zum 1. Januar 2027 in den Ruhestand; Eric Shuman wird sein Nachfolger.", "beleg": [7] }
+  ],
   "belege": [
     { "titel": "CNH Industrial N.V.: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Investor Relations)", "url": "https://investors.cnh.com/news/news-details/2026/CNH-Industrial-N-V--Reports-Fourth-Quarter-and-Full-Year-2025-Results/default.aspx", "abgerufen": "2026-12-06" },
     { "titel": "CNH Industrial N.V. Reports Fourth Quarter and Full Year 2025 Results (Pressemitteilung)", "url": "https://www.cnh.com/media/press_releases/2026/february/CNH-Industrial-NV-Reports-Fourth-Quarter-and-Full-Year-2025-Results", "abgerufen": "2026-12-06" },
     { "titel": "CNH: Ergebnisse drittes Quartal 2026 (Form 8-K, Anlage 99.1, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1567094/000156709426000020/ex991q326.htm", "abgerufen": "2026-12-09" },
     { "titel": "CNH: Vertrag mit Kobelco über die Baumaschinen-Sparte (Form 8-K vom 09.11.2026, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1567094/000119312526452698/d127826d8k.htm", "abgerufen": "2026-12-09" },
-    { "titel": "CNH: Quartalsbericht Form 10-Q zum 30.09.2026 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1567094/000156709426000022/cnhi-20260930.htm", "abgerufen": "2026-12-09" }
+    { "titel": "CNH: Quartalsbericht Form 10-Q zum 30.09.2026 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1567094/000156709426000022/cnhi-20260930.htm", "abgerufen": "2026-12-09" },
+    { "titel": "CNH: Jahresbericht 2025 (Form 10-K, Item 1 Business, Competition, Dealer, Financial Services)", "url": "https://www.sec.gov/Archives/edgar/data/1567094/000156709426000006/cnhi-20251231.htm", "abgerufen": "2026-12-13" },
+    { "titel": "CNH: Kennzahlen 2018 bis 2025, Bruttomarge (SEC, XBRL-Unternehmensdaten)", "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001567094.json", "abgerufen": "2026-12-13" },
+    { "titel": "CNH: Wechsel in der Konzernleitung (Form 8-K vom 28.07.2026, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1567094/000119312526320970/d152959d8k.htm", "abgerufen": "2026-12-13" }
   ]
 }

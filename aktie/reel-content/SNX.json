@@ -1,22 +1,49 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "SNX",
-  "stand": "2026-12-09",
+  "stand": "2026-12-13",
   "hook": "62 Milliarden Dollar Umsatz, und fast niemand kennt den *Namen*.",
   "satz": "Ein Großhändler für Technik: TD Synnex kauft Computer, Server und Software bei den Herstellern und liefert sie an Händler und IT-Dienstleister.",
   "karte": "Großhändler der IT-Branche",
   "bausteine": [
-    { "icon": "box", "name": "Großhandel" },
-    { "icon": "truck", "name": "Logistik" },
-    { "icon": "chip", "name": "Serverbau" }
+    {
+      "icon": "box",
+      "name": "Großhandel"
+    },
+    {
+      "icon": "truck",
+      "name": "Logistik"
+    },
+    {
+      "icon": "chip",
+      "name": "Serverbau"
+    }
   ],
   "segmente": {
     "gj": 2025,
     "einheit": "Mrd. $",
     "items": [
-      { "name": "Amerika", "icon": "pin", "umsatz": 36.18, "gewinn": 1.01, "text": "Nord- und Südamerika, dazu der Serverbau Hyve. 36,2 Mrd. $ Umsatz, 1,0 Mrd. $ operativer Gewinn." },
-      { "name": "Europa", "icon": "globe", "umsatz": 21.69, "gewinn": 0.3, "text": "Der Technik-Großhandel in Europa. 21,7 Mrd. $ Umsatz, 0,3 Mrd. $ operativer Gewinn." },
-      { "name": "Asien-Pazifik, Japan", "icon": "plane", "umsatz": 4.64, "gewinn": 0.11, "text": "Die kleinste Region. 4,6 Mrd. $ Umsatz, 0,1 Mrd. $ operativer Gewinn." }
+      {
+        "name": "Amerika",
+        "icon": "pin",
+        "umsatz": 36.18,
+        "gewinn": 1.01,
+        "text": "Nord- und Südamerika, dazu der Serverbau Hyve. 36,2 Mrd. $ Umsatz, 1,0 Mrd. $ operativer Gewinn."
+      },
+      {
+        "name": "Europa",
+        "icon": "globe",
+        "umsatz": 21.69,
+        "gewinn": 0.3,
+        "text": "Der Technik-Großhandel in Europa. 21,7 Mrd. $ Umsatz, 0,3 Mrd. $ operativer Gewinn."
+      },
+      {
+        "name": "Asien-Pazifik, Japan",
+        "icon": "plane",
+        "umsatz": 4.64,
+        "gewinn": 0.11,
+        "text": "Die kleinste Region. 4,6 Mrd. $ Umsatz, 0,1 Mrd. $ operativer Gewinn."
+      }
     ]
   },
   "schaetzfrage": {
@@ -26,26 +53,153 @@
     "text": "Rund 2,3 $: 1,41 Mrd. $ operativer Gewinn bei 62,5 Mrd. $ Umsatz im Geschäftsjahr 2025."
   },
   "staerken": [
-    { "icon": "scale", "titel": "Größe im Einkauf", "kurz": "Einer der größten IT-Großhändler.", "text": "TD Synnex entstand 2021 aus Synnex und Tech Data und beliefert Kunden in mehr als 100 Ländern. Im dritten Quartal bis 31.08.2026 stieg der Umsatz um 37,7 % auf 21,6 Mrd. $." },
-    { "icon": "users", "titel": "Zwischen Hersteller und Händler", "kurz": "Lager, Kredit und Versand in einem.", "text": "Hersteller erreichen über den Großhändler viele kleine Händler auf einmal. Die Händler bekommen Ware, Zahlungsziel und Lieferung aus einer Hand." },
-    { "icon": "chip", "titel": "Serverbau Hyve", "kurz": "Rechner für große Rechenzentren.", "text": "Die Tochter Hyve baut Server nach Maß für große Rechenzentren und ist seit 2026 eigene Sparte. Neun Monate bis 31.08.2026: 8,9 Mrd. $ Umsatz (plus 43 %), 0,58 Mrd. $ operativer Gewinn." }
+    {
+      "icon": "store",
+      "titel": "Breites Angebot",
+      "kurz": "Über 150.000 Wiederverkäufer.",
+      "text": "TD Synnex entstand 2021 aus Synnex und Tech Data und führt laut Jahresbericht rund 2.500 Hersteller. Im dritten Quartal bis 31.08.2026 stieg der Umsatz um 37,7 % auf 21,6 Mrd. $."
+    },
+    {
+      "icon": "users",
+      "titel": "Zwischen Hersteller und Händler",
+      "kurz": "Lager, Kredit und Versand in einem.",
+      "text": "Hersteller erreichen über den Großhändler viele kleine Händler auf einmal. Die Händler bekommen Ware, Zahlungsziel und Lieferung aus einer Hand."
+    },
+    {
+      "icon": "chip",
+      "titel": "Serverbau Hyve",
+      "kurz": "Rechner für große Rechenzentren.",
+      "text": "Die Tochter Hyve baut Server nach Maß für große Rechenzentren und ist seit 2026 eigene Sparte. Neun Monate bis 31.08.2026: 8,9 Mrd. $ Umsatz (plus 43 %), 0,58 Mrd. $ operativer Gewinn."
+    }
   ],
   "risiken": [
-    { "icon": "pct", "titel": "Sehr dünne Marge", "kurz": "Rund 3 $ je 100 $ Umsatz.", "text": "Im dritten Quartal bis 31.08.2026 blieben 2,98 $ je 100 $ Umsatz als operativer Gewinn. Im November 2026 nahm TD Synnex einen neuen Kredit über 1,75 Mrd. $ bis 2029 auf, auch für Zukäufe." },
-    { "icon": "down", "titel": "Abhängig von IT-Ausgaben", "kurz": "Sparen Firmen, sinkt der Absatz.", "text": "Bestellen Unternehmen weniger Computer, Server und Software, spürt das der Großhändler direkt in Umsatz und Gewinn." },
-    { "icon": "key", "titel": "Wenige große Partner", "kurz": "Hersteller und Großkunden zählen.", "text": "Apple-Produkte brachten in den neun Monaten bis 31.08.2026 rund 10 % des Umsatzes. Amazon erhielt im Mai 2026 Bezugsrechte auf bis zu 3,24 Mio. Aktien, gekoppelt an seine Einkäufe." }
+    {
+      "icon": "pct",
+      "titel": "Sehr dünne Marge",
+      "kurz": "Rund 3 $ je 100 $ Umsatz.",
+      "text": "Im dritten Quartal bis 31.08.2026 blieben 2,98 $ je 100 $ Umsatz als operativer Gewinn. Im November 2026 nahm TD Synnex einen neuen Kredit über 1,75 Mrd. $ bis 2029 auf, auch für Zukäufe."
+    },
+    {
+      "icon": "down",
+      "titel": "Abhängig von IT-Ausgaben",
+      "kurz": "Sparen Firmen, sinkt der Absatz.",
+      "text": "Bestellen Unternehmen weniger Computer, Server und Software, spürt das der Großhändler direkt in Umsatz und Gewinn."
+    },
+    {
+      "icon": "key",
+      "titel": "Wenige große Partner",
+      "kurz": "Hersteller und Großkunden zählen.",
+      "text": "Apple-Produkte brachten in den neun Monaten bis 31.08.2026 rund 10 % des Umsatzes. Amazon erhielt im Mai 2026 Bezugsrechte auf bis zu 3,24 Mio. Aktien, gekoppelt an seine Einkäufe."
+    }
   ],
   "quiz": {
     "frage": "Welche Region bringt TD Synnex den meisten Umsatz?",
-    "optionen": ["Europa", "Asien-Pazifik und Japan", "Amerika"],
+    "optionen": [
+      "Europa",
+      "Asien-Pazifik und Japan",
+      "Amerika"
+    ],
     "richtig": 2,
     "text": "Amerika brachte 36,2 von 62,5 Mrd. $ Umsatz, also rund 58 %."
   },
   "belege": [
-    { "titel": "TD SYNNEX: Ergebnisse viertes Quartal und Geschäftsjahr 2025 (Pressemitteilung, SEC 8-K, Regionen)", "url": "https://www.sec.gov/Archives/edgar/data/1177394/000162828026001271/ex991-fy25q4pressrelease.htm", "abgerufen": "2026-12-06" },
-    { "titel": "TD SYNNEX: Quartalsbericht Form 10-Q bis 31.08.2026 (Sparten, Lieferanten, Bezugsrechte Amazon)", "url": "https://www.sec.gov/Archives/edgar/data/1177394/000162828026064256/snx-20260831.htm", "abgerufen": "2026-12-09" },
-    { "titel": "TD SYNNEX: Ergebnisse drittes Quartal Geschäftsjahr 2026 (Pressemitteilung, SEC 8-K)", "url": "https://www.sec.gov/Archives/edgar/data/1177394/000162828026063314/ex991-fy26q3pressrelease.htm", "abgerufen": "2026-12-09" },
-    { "titel": "TD SYNNEX: Form 8-K zum neuen Kredit über 1,75 Mrd. $ (02.11.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1177394/000162828026071079/snx-20261102.htm", "abgerufen": "2026-12-09" }
+    {
+      "titel": "TD SYNNEX: Ergebnisse viertes Quartal und Geschäftsjahr 2025 (Pressemitteilung, SEC 8-K, Regionen)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1177394/000162828026001271/ex991-fy25q4pressrelease.htm",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "TD SYNNEX: Quartalsbericht Form 10-Q bis 31.08.2026 (Sparten, Lieferanten, Bezugsrechte Amazon)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1177394/000162828026064256/snx-20260831.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "TD SYNNEX: Ergebnisse drittes Quartal Geschäftsjahr 2026 (Pressemitteilung, SEC 8-K)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1177394/000162828026063314/ex991-fy26q3pressrelease.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "TD SYNNEX: Form 8-K zum neuen Kredit über 1,75 Mrd. $ (02.11.2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1177394/000162828026071079/snx-20261102.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "TD SYNNEX: Jahresbericht (Form 10-K) 2025, Item 1 (Wettbewerb, Kunden, Hersteller)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1177394/000162828026003598/snx-20251130.htm",
+      "abgerufen": "2026-12-13"
+    },
+    {
+      "titel": "TD SYNNEX: Form 8-K zur Forderungsfinanzierung über 3 Mrd. $ (25.09.2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1177394/000162828026063963/snx-20260925.htm",
+      "abgerufen": "2026-12-13"
+    }
   ],
-  "datenstand": "2026-08-31"
+  "datenstand": "2026-08-31",
+  "geschaeft": {
+    "schritte": [
+      {
+        "icon": "users",
+        "titel": "Wer zahlt",
+        "text": "Über 150.000 Wiederverkäufer; der größte Kunde stand 2025 für 11 % des Umsatzes."
+      },
+      {
+        "icon": "store",
+        "titel": "Wofür",
+        "text": "Über 200.000 IT-Produkte von rund 2.500 Herstellern, dazu Lager, Finanzierung und Services."
+      },
+      {
+        "icon": "coin",
+        "titel": "Wie das Geld fließt",
+        "text": "Aufschlag auf den Einkaufspreis; die Bruttomarge lag 2025 bei nur 7,0 % des Umsatzes."
+      }
+    ],
+    "beleg": [
+      4,
+      0
+    ]
+  },
+  "burggraben": {
+    "fall": "keiner",
+    "arten": [],
+    "satz": "Hersteller und Händler vergleichen Anbieter nach Lieferfähigkeit, Zahlungsziel und Preis. Entsprechend blieb 2025 nur 2,3 % des Umsatzes als operativer Gewinn.",
+    "worauf": [
+      {
+        "icon": "pct",
+        "titel": "Preis und Marge",
+        "text": "Bruttomarge 2025: 7,0 %. Mehr Preisdruck von Herstellern oder Händlern drückt sie laut Bericht weiter."
+      },
+      {
+        "icon": "users",
+        "titel": "Wettbewerb",
+        "text": "Laut Jahresbericht konkurrieren Ingram Micro, Arrow und Westcon-Comstor um dieselben Kunden."
+      },
+      {
+        "icon": "store",
+        "titel": "Große Hersteller",
+        "text": "Apple stand 2025 für 12 % des Umsatzes, HP für 10 %; Verträge sind meist nicht exklusiv."
+      }
+    ],
+    "beleg": [
+      4,
+      0
+    ]
+  },
+  "zuletzt": [
+    {
+      "datum": "2026-09-25",
+      "art": "sonstiges",
+      "text": "TD Synnex erhöht die Zusagen seiner Forderungsfinanzierung auf 3 Mrd. $ und verlängert sie bis 2028.",
+      "beleg": [
+        5
+      ]
+    },
+    {
+      "datum": "2026-11-02",
+      "art": "sonstiges",
+      "text": "TD Synnex nimmt einen Kredit über 1,75 Mrd. $ bis November 2029 auf, auch für Zukäufe.",
+      "beleg": [
+        3
+      ]
+    }
+  ]
 }

@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "PACS",
-  "stand": "2026-12-09",
+  "stand": "2026-12-13",
   "datenstand": "2026-09-30",
   "hook": "Kauft Pflegeheime und macht daraus *Reha-Stationen*.",
   "satz": "PACS Group betreibt fast 400 Pflege- und Senioreneinrichtungen in 21 US-Bundesstaaten, vor allem für Patienten, die nach dem Krankenhaus wieder auf die Beine kommen.",
@@ -42,11 +42,64 @@
     "richtig": 0,
     "text": "Medicaid zahlt 41,9 % des Pflegeumsatzes, Medicare 33,5 %, private Kassen 15,3 %."
   },
+  "geschaeft": {
+    "schritte": [
+      {
+        "icon": "bank",
+        "titel": "Wer zahlt",
+        "text": "Staatliche Kassen und Versicherer: Medicaid 39,7 %, Medicare 34,1 % des Umsatzes (neun Monate 2026)."
+      },
+      {
+        "icon": "health",
+        "titel": "Wofür",
+        "text": "Pflege und Reha in Heimen, auch nach dem Krankenhaus; 355 Einrichtungen in 20 Bundesstaaten."
+      },
+      {
+        "icon": "cal",
+        "titel": "Wie das Geld fließt",
+        "text": "Vergütung je Patiententag; Medicare zahlt nach dem Zustand des Patienten, nicht nach Leistungsmenge."
+      }
+    ],
+    "beleg": [
+      1,
+      4
+    ]
+  },
+  "burggraben": {
+    "fall": "nische",
+    "arten": [],
+    "satz": "Patienten wählen ein Heim vor Ort nach Ruf und Qualität; reife PACS-Heime waren 2025 zu 95 % belegt, im Branchenschnitt waren es 79 %.",
+    "begruendung": "Der Bericht nennt den Markt stark umkämpft und zersplittert; die Zahlen zu Belegung stammen von PACS selbst. Die operative Marge lag 2022 bis 2025 zwischen 3,0 und 9,5 %.",
+    "beleg": [
+      1,
+      6
+    ]
+  },
+  "zuletzt": [
+    {
+      "datum": "2026-11-03",
+      "art": "ergebnis",
+      "text": "Drittes Quartal 2026: Umsatz 1,50 Mrd. $ nach 1,34 Mrd. $ im Vorjahresquartal.",
+      "beleg": [
+        4
+      ]
+    },
+    {
+      "datum": "2026-09-21",
+      "art": "chefwechsel",
+      "text": "Patrick J. Murphy wird Chief Legal Officer und Secretary; John Mitchell geht in den Ruhestand.",
+      "beleg": [
+        5
+      ]
+    }
+  ],
   "belege": [
     { "titel": "PACS Group: Ergebnisse Geschäftsjahr und viertes Quartal 2025 (SEC, Form 8-K)", "url": "https://www.sec.gov/Archives/edgar/data/2001184/000200118426000002/pacsgroupincearningsreleas.htm", "abgerufen": "2026-12-06" },
     { "titel": "PACS Group: Jahresbericht 2025 (Form 10-K, Kostenträger und Rechtsverfahren)", "url": "https://www.sec.gov/Archives/edgar/data/2001184/000200118426000005/pacs-20251231.htm", "abgerufen": "2026-12-06" },
     { "titel": "Skilled Nursing News: PACS touts high occupancy and top-tier star ratings", "url": "https://skillednursingnews.com/2026/02/pacs-touts-zero-deficiency-surveys-high-occupancy-and-73-of-facilities-earning-top-tier-star-ratings/", "abgerufen": "2026-12-06" },
     { "titel": "PACS Group, Inc. Reports Third Quarter 2026 Results (Pressemitteilung, 03.11.2026)", "url": "https://finviz.com/news/414880/pacs-group-inc-reports-third-quarter-2026-results", "abgerufen": "2026-12-09" },
-    { "titel": "SEC: PACS Group Quartalsbericht Form 10-Q zum 30.09.2026", "url": "https://www.sec.gov/Archives/edgar/data/2001184/000200118426000040/pacs-20260930.htm", "abgerufen": "2026-12-09" }
+    { "titel": "SEC: PACS Group Quartalsbericht Form 10-Q zum 30.09.2026", "url": "https://www.sec.gov/Archives/edgar/data/2001184/000200118426000040/pacs-20260930.htm", "abgerufen": "2026-12-09" },
+    {"titel": "PACS Group: Form 8-K, Nachfolge des Chief Legal Officer (21.09.2026)", "url": "https://www.sec.gov/Archives/edgar/data/2001184/000200118426000034/pacs-20260918.htm", "abgerufen": "2026-12-13"},
+    {"titel": "SEC XBRL-Kennzahlen PACS Group (Umsatz und operatives Ergebnis 2022 bis 2025)", "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0002001184.json", "abgerufen": "2026-12-13"}
   ]
 }

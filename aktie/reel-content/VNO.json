@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "VNO",
-  "stand": "2026-12-09",
+  "stand": "2026-12-13",
   "datenstand": "2026-09-30",
   "hook": "Ein Vermieter, dessen Gewinn 2025 vor allem aus *einem* Gebäude kam.",
   "satz": "Ein Immobilienkonzern (REIT), der vor allem Büros und Läden in New York vermietet, dazu THE MART in Chicago und ein Hochhaus in San Francisco.",
@@ -33,10 +33,33 @@
     "richtig": 1,
     "text": "Die Langzeitpacht von 770 Broadway an die NYU wurde als Verkauf verbucht und brachte 803 Mio. $ Gewinn."
   },
+  "geschaeft": {
+    "schritte": [
+      { "icon": "users", "titel": "Wer zahlt", "text": "Mieter von Büros und Läden; 2025 brachte kein Mieter mehr als 10 % der Erlöse." },
+      { "icon": "building", "titel": "Wofür", "text": "Flächen: 51 Objekte in Manhattan, dazu THE MART in Chicago und 555 California in San Francisco." },
+      { "icon": "cal", "titel": "Wie das Geld fließt", "text": "Miete aus langen Verträgen; neue Büroverträge in New York laufen im Schnitt 9,5 Jahre." }
+    ],
+    "beleg": [4, 3]
+  },
+  "burggraben": {
+    "fall": "nische",
+    "arten": [],
+    "satz": "Mieter zahlen für die Lage: Wiedervermietete Büros in New York brachten im 3. Quartal 2026 37,2 % mehr Miete je Quadratfuß, bei 93,0 % Vermietung.",
+    "vergleich": [
+      { "name": "SL Green", "text": "Nennt sich Manhattans größten Büro-Vermieter: 30,3 Mio. Quadratfuß am 30.09.2026 (Vornado: 19,2 Mio. Büro)." }
+    ],
+    "beleg": [3, 4, 5]
+  },
+  "zuletzt": [
+    { "datum": "2026-11-02", "art": "ergebnis", "text": "Drittes Quartal 2026: Nettoverlust 47 Mio. $ für die Aktionäre, FFO 0,62 $ je Aktie nach 0,58 $; New Yorker Büros zu 93,0 % vermietet.", "beleg": [3] },
+    { "datum": "2026-10-20", "art": "sonstiges", "text": "350 Park Avenue: Mit Ken Griffin entsteht ein Bürohochhaus; Citadel mietet 1,05 Mio. Quadratfuß, 3,3 Mrd. $ Baukredit.", "beleg": [3] }
+  ],
   "belege": [
     { "titel": "Vornado: Ergebnisse viertes Quartal 2025 (Pressemitteilung, 09.02.2026)", "url": "https://finviz.com/news/304951/vornado-announces-fourth-quarter-2025-financial-results", "abgerufen": "2026-12-06" },
     { "titel": "Nasdaq: Vornado Realty's Q4 FFO Misses Estimates, Revenues Decrease Y/Y", "url": "https://www.nasdaq.com/articles/vornado-realtys-q4-ffo-misses-estimates-revenues-decrease-y-y", "abgerufen": "2026-12-06" },
     { "titel": "Vornado: Quartalsbericht drittes Quartal 2026 (Form 10-Q, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/899689/000089968926000053/vno-20260930.htm", "abgerufen": "2026-12-09" },
-    { "titel": "Vornado: Ergebnisse drittes Quartal 2026 und 350 Park Avenue (Form 8-K, Exhibit 99.1, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/899689/000089968926000055/vno-093026xxex991xearnings.htm", "abgerufen": "2026-12-09" }
+    { "titel": "Vornado: Ergebnisse drittes Quartal 2026 und 350 Park Avenue (Form 8-K, Exhibit 99.1, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/899689/000089968926000055/vno-093026xxex991xearnings.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Vornado: Jahresbericht Form 10-K 2025, Item 1 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/899689/000089968926000009/vno-20251231.htm", "abgerufen": "2026-12-13" },
+    { "titel": "SL Green: Über uns (Manhattans größter Büro-Vermieter, Stand 30.09.2026)", "url": "https://slgreen.com/about/", "abgerufen": "2026-12-13" }
   ]
 }

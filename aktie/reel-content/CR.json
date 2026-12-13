@@ -1,22 +1,43 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "CR",
-  "stand": "2026-12-09",
+  "stand": "2026-12-13",
   "datenstand": "2026-09-30",
   "hook": "Kaum jemand kennt die Firma, aber ihre Teile *fliegen* in vielen Flugzeugen mit.",
   "satz": "Ein US-Industriekonzern, der Bauteile für Flugzeuge und Raumfahrt sowie Ventile und Pumpen für Chemie-, Pharma- und Wasseranlagen baut.",
   "karte": "Bauteile für Luftfahrt und Anlagen",
   "bausteine": [
-    { "icon": "plane", "name": "Luftfahrt" },
-    { "icon": "drop", "name": "Ventile" },
-    { "icon": "gear", "name": "Ersatzteile" }
+    {
+      "icon": "plane",
+      "name": "Luftfahrt"
+    },
+    {
+      "icon": "drop",
+      "name": "Ventile"
+    },
+    {
+      "icon": "gear",
+      "name": "Ersatzteile"
+    }
   ],
   "segmente": {
     "gj": 2025,
     "einheit": "Mio. $",
     "items": [
-      { "name": "Luftfahrt und Technik", "icon": "plane", "umsatz": 1048.9, "gewinn": 262.5, "text": "Sensoren, Bremssteuerung und Stromversorgung für Flugzeuge und Raumfahrt. 1.048,9 Mio. $ Umsatz, 262,5 Mio. $ operativer Gewinn." },
-      { "name": "Prozesstechnik", "icon": "drop", "umsatz": 1256.1, "gewinn": 263.5, "text": "Ventile, Pumpen und Armaturen für Chemie, Pharma und Wasser. 1.256,1 Mio. $ Umsatz, 263,5 Mio. $ operativer Gewinn." }
+      {
+        "name": "Luftfahrt und Technik",
+        "icon": "plane",
+        "umsatz": 1048.9,
+        "gewinn": 262.5,
+        "text": "Sensoren, Bremssteuerung und Stromversorgung für Flugzeuge und Raumfahrt. 1.048,9 Mio. $ Umsatz, 262,5 Mio. $ operativer Gewinn."
+      },
+      {
+        "name": "Prozesstechnik",
+        "icon": "drop",
+        "umsatz": 1256.1,
+        "gewinn": 263.5,
+        "text": "Ventile, Pumpen und Armaturen für Chemie, Pharma und Wasser. 1.256,1 Mio. $ Umsatz, 263,5 Mio. $ operativer Gewinn."
+      }
     ]
   },
   "schaetzfrage": {
@@ -26,26 +47,136 @@
     "text": "262,5 von 1.048,9 Mio. $ Umsatz blieben 2025 als operativer Gewinn der Sparte, also rund 25 %."
   },
   "staerken": [
-    { "icon": "lock", "titel": "Zugelassene Bauteile", "kurz": "Ein Wechsel ist aufwendig.", "text": "Teile für Flugzeuge müssen aufwendig geprüft und zugelassen werden. Ist ein Bauteil einmal im Flugzeug verbaut, bleibt der Lieferant oft über Jahrzehnte." },
-    { "icon": "box", "titel": "Voller Auftragsbestand", "kurz": "1,9 Mrd. $ Aufträge Ende September 2026.", "text": "Ende September 2026 lagen Aufträge über 1.894,9 Mio. $ vor, ein Jahr zuvor 1.437,1 Mio. $. Davon entfielen 1.260,8 Mio. $ auf die Luftfahrt-Sparte." },
-    { "icon": "pct", "titel": "Hohe Margen in beiden Sparten", "kurz": "Über 20 $ Gewinn je 100 $ Umsatz.", "text": "Beide Sparten erzielten 2025 ein operatives Ergebnis von mehr als einem Fünftel ihres Umsatzes. Für einen Industriekonzern ist das viel." }
+    {
+      "icon": "shield",
+      "titel": "Ersatzteilgeschäft",
+      "kurz": "34 % der Luftfahrt-Umsätze 2025.",
+      "text": "Verbaute Teile brauchen später Ersatz: 2025 kamen rund 354 Mio. $ der Luftfahrt-Sparte aus dem Nachrüstmarkt, 66 % aus der Erstausrüstung."
+    },
+    {
+      "icon": "box",
+      "titel": "Voller Auftragsbestand",
+      "kurz": "1,9 Mrd. $ Aufträge Ende September 2026.",
+      "text": "Ende September 2026 lagen Aufträge über 1.894,9 Mio. $ vor, ein Jahr zuvor 1.437,1 Mio. $. Davon entfielen 1.260,8 Mio. $ auf die Luftfahrt-Sparte."
+    },
+    {
+      "icon": "pct",
+      "titel": "Hohe Margen in beiden Sparten",
+      "kurz": "Über 20 $ Gewinn je 100 $ Umsatz.",
+      "text": "Beide Sparten erzielten 2025 ein operatives Ergebnis von mehr als einem Fünftel ihres Umsatzes. Für einen Industriekonzern ist das viel."
+    }
   ],
   "risiken": [
-    { "icon": "plane", "titel": "Abhängig vom Flugzeugbau", "kurz": "Weniger Flugzeuge, weniger Teile.", "text": "Fast die Hälfte des Umsatzes hängt an Luft- und Raumfahrt. Drosseln die Flugzeugbauer ihre Produktion, bestellen sie auch weniger Bauteile." },
-    { "icon": "users", "titel": "Wechsel an der Spitze", "kurz": "Neuer Chef seit April 2026.", "text": "Seit dem 27. April 2026 führt der bisherige Betriebschef Alex Alcala den Konzern. Sein Vorgänger Max Mitchell ist seitdem Executive Chairman." },
-    { "icon": "loop", "titel": "Zukäufe müssen passen", "kurz": "Rund 1,3 Mrd. $ für Zukäufe 2026.", "text": "Zum 1. Januar 2026 übernahm Crane Druck, Panametrics und Reuter-Stokes von Baker Hughes für 1.147 Mio. $ und einen Messtechnik-Anbieter für 176 Mio. $. Ein Pumpengeschäft ist vereinbart." }
+    {
+      "icon": "plane",
+      "titel": "Abhängig vom Flugzeugbau",
+      "kurz": "Weniger Flugzeuge, weniger Teile.",
+      "text": "Fast die Hälfte des Umsatzes hängt an Luft- und Raumfahrt. Drosseln die Flugzeugbauer ihre Produktion, bestellen sie auch weniger Bauteile."
+    },
+    {
+      "icon": "users",
+      "titel": "Wechsel an der Spitze",
+      "kurz": "Neuer Chef seit April 2026.",
+      "text": "Seit dem 27. April 2026 führt der bisherige Betriebschef Alex Alcala den Konzern. Sein Vorgänger Max Mitchell ist seitdem Executive Chairman."
+    },
+    {
+      "icon": "loop",
+      "titel": "Zukäufe müssen passen",
+      "kurz": "Rund 1,3 Mrd. $ für Zukäufe 2026.",
+      "text": "Zum 1. Januar 2026 übernahm Crane Druck, Panametrics und Reuter-Stokes von Baker Hughes für 1.147 Mio. $ und einen Messtechnik-Anbieter für 176 Mio. $. Ein Pumpengeschäft ist vereinbart."
+    }
   ],
   "quiz": {
     "frage": "Welche Sparte von Crane macht mehr Umsatz?",
-    "optionen": ["Luftfahrt und Technik", "Prozesstechnik", "Beide gleich viel"],
+    "optionen": [
+      "Luftfahrt und Technik",
+      "Prozesstechnik",
+      "Beide gleich viel"
+    ],
     "richtig": 1,
     "text": "Die Prozesstechnik kam 2025 auf 1.256,1 Mio. $, die Luftfahrt-Sparte auf 1.048,9 Mio. $. Der Gewinn war fast gleich."
   },
   "belege": [
-    { "titel": "Crane Company: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung, SEC 8-K)", "url": "https://www.sec.gov/Archives/edgar/data/1944013/000194401326000009/exhibit991-pressreleasexq4.htm", "abgerufen": "2026-12-06" },
-    { "titel": "Crane Company Reports Strong Q4 2025 Performance, Initiates 2026 Guidance (Business Wire)", "url": "https://www.businesswire.com/news/home/20260125013731/en", "abgerufen": "2026-12-06" },
-    { "titel": "Crane Company: Form 10-Q für das dritte Quartal 2026 (Zukäufe, Schulden)", "url": "https://www.sec.gov/Archives/edgar/data/1944013/000162828026068180/cr-20260930.htm", "abgerufen": "2026-12-09" },
-    { "titel": "Crane Company: Ergebnisse drittes Quartal 2026 (Form 8-K vom 27.10.2026, Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/1944013/000162828026067607/exhibit991-pressreleasexq3.htm", "abgerufen": "2026-12-09" },
-    { "titel": "Crane Company: Wechsel des Vorstandschefs (Form 8-K vom 27.04.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1944013/000194401326000133/cr-20260427.htm", "abgerufen": "2026-12-09" }
+    {
+      "titel": "Crane Company: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung, SEC 8-K)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1944013/000194401326000009/exhibit991-pressreleasexq4.htm",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "Crane Company Reports Strong Q4 2025 Performance, Initiates 2026 Guidance (Business Wire)",
+      "url": "https://www.businesswire.com/news/home/20260125013731/en",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "Crane Company: Form 10-Q für das dritte Quartal 2026 (Zukäufe, Schulden)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1944013/000162828026068180/cr-20260930.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Crane Company: Ergebnisse drittes Quartal 2026 (Form 8-K vom 27.10.2026, Anlage 99.1)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1944013/000162828026067607/exhibit991-pressreleasexq3.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Crane Company: Wechsel des Vorstandschefs (Form 8-K vom 27.04.2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1944013/000194401326000133/cr-20260427.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Crane Company: Jahresbericht (Form 10-K) 2025",
+      "url": "https://www.sec.gov/Archives/edgar/data/1944013/000194401326000095/cr-20251231.htm",
+      "abgerufen": "2026-12-13"
+    }
+  ],
+  "geschaeft": {
+    "schritte": [
+      {
+        "icon": "plane",
+        "titel": "Wer zahlt",
+        "text": "Flugzeugbauer und Betreiber (Luftfahrt) sowie Chemie-, Pharma- und Wasserbetriebe."
+      },
+      {
+        "icon": "gear",
+        "titel": "Wofür",
+        "text": "Bauteile für Flugzeug und Raumfahrt, dazu Ventile und Pumpen; Ersatzteile 34 % der Luftfahrt-Sparte."
+      },
+      {
+        "icon": "truck",
+        "titel": "Wie das Geld fließt",
+        "text": "Je Lieferung: Rund 95 % des Umsatzes 2025 zählten bei Versand oder Übergabe."
+      }
+    ],
+    "beleg": [
+      5,
+      3
+    ]
+  },
+  "burggraben": {
+    "fall": "nische",
+    "arten": [],
+    "satz": "Crane hat laut Bericht Technik erfunden, die heute Standard ist; 34 % der Luftfahrt-Umsätze sind Ersatzteile, die Bruttomarge stieg von 33,4 % (2021) auf 42,2 % (2025).",
+    "beleg": [
+      5,
+      0
+    ]
+  },
+  "zuletzt": [
+    {
+      "datum": "2026-10-27",
+      "art": "ergebnis",
+      "text": "Drittes Quartal 2026: Umsatz 754,6 Mio. $; Auftragsbestand Ende September 1.894,9 Mio. $.",
+      "beleg": [
+        2,
+        3
+      ]
+    },
+    {
+      "datum": "2026-09-14",
+      "art": "uebernahme",
+      "text": "Crane unterschreibt den Kauf des Pumpengeschäfts Trillium Flow Technologies für rund 240 Mio. $; Abschluss im 4. Quartal erwartet.",
+      "beleg": [
+        2
+      ]
+    }
   ]
 }

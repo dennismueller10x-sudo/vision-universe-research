@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "GME",
-  "stand": "2026-12-09",
+  "stand": "2026-12-13",
   "datenstand": "2026-10-31",
   "hook": "Der Spielehändler hat mehr *Bargeld* als Jahresumsatz.",
   "satz": "Ein Händler für Konsolen, Videospiele und Sammlerartikel mit Läden in den USA und einigen anderen Ländern und einem großen Geldpolster.",
@@ -45,11 +45,36 @@
     "richtig": 2,
     "text": "Sammlerartikel stiegen von 718 auf 1.060 Mio. $. Hardware und Software verloren Umsatz."
   },
+  "geschaeft": {
+    "schritte": [
+      {"icon": "users", "titel": "Wer zahlt", "text": "Privatkunden in Läden und online; Treueprogramm-Mitglieder bringen einen spürbaren Umsatzteil."},
+      {"icon": "game", "titel": "Wofür", "text": "Neue und gebrauchte Konsolen, Spiele, Zubehör, Sammelkarten; Gebrauchtes wird angekauft."},
+      {"icon": "wallet", "titel": "Wie das Geld fließt", "text": "Je Einkauf ein Preis; Treuepunkte und Geschenkkarten zählen erst bei Einlösung als Umsatz."}
+    ],
+    "beleg": [5]
+  },
+  "burggraben": {
+    "fall": "keiner",
+    "arten": [],
+    "satz": "Spiele und Sammelkarten gibt es auch bei Walmart, Target, Best Buy und Amazon; 2025 stand ein Betriebsgewinn von 232,1 Mio. $ nach 26,2 Mio. $ Verlust im Vorjahr.",
+    "worauf": [
+      {"icon": "star", "titel": "Sammelkarten", "text": "Laut Bericht stammt viel vom Sammlerartikel-Umsatz aus Karten; im 3. Quartal 2026 plus 47 % auf 376,6 Mio. $."},
+      {"icon": "box", "titel": "Wenige Lieferanten", "text": "Nintendo, Sony und Pokémon waren 2025 zusammen die Mehrheit der Einkäufe neuer Ware."},
+      {"icon": "coin", "titel": "Kosten", "text": "Der Gewinn 2025 kam vor allem aus geringeren Verwaltungskosten (minus 220,2 Mio. $), nicht aus mehr Umsatz."}
+    ],
+    "beleg": [5, 1]
+  },
+  "zuletzt": [
+    {"datum": "2026-12-08", "art": "ergebnis", "text": "Drittes Quartal 2026: Umsatz 746,0 Mio. $ nach 821,0 Mio. $, Betriebsgewinn 163,7 Mio. $ nach 41,3 Mio. $.", "beleg": [1]},
+    {"datum": "2026-08-31", "art": "sonstiges", "text": "GameStop tauscht Wandelanleihen über rund 1,4 Mrd. $ gegen etwa 55,5 Mio. Aktien und rund 358,4 Mio. $ in bar.", "beleg": [6]}
+  ],
   "belege": [
     {"titel": "GameStop: Quartalsbericht Form 10-Q zum 31.10.2026 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1326380/000132638026000075/gme-20261031.htm", "abgerufen": "2026-12-09"},
     {"titel": "GameStop: Ergebnisse drittes Quartal Geschäftsjahr 2026 (Form 8-K, Exhibit 99.1, 08.12.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1326380/000132638026000074/a991-fy26q3earningsrelease.htm", "abgerufen": "2026-12-09"},
     {"titel": "GameStop: Unverbindliches Angebot für eBay (Form 8-K, 04.05.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1326380/000119312526202468/d138475d8k.htm", "abgerufen": "2026-12-09"},
     {"titel": "GameStop: Ergebnisse viertes Quartal und Geschäftsjahr 2025 (Pressemitteilung)", "url": "https://www.businesswire.com/news/home/20260324496659/en/", "abgerufen": "2026-12-06"},
-    {"titel": "GameStop: Jahresbericht 2025", "url": "https://s205.q4cdn.com/272884106/files/doc_downloads/2026/05/22/2025-Annual-Report.pdf", "abgerufen": "2026-12-06"}
+    {"titel": "GameStop: Jahresbericht 2025", "url": "https://s205.q4cdn.com/272884106/files/doc_downloads/2026/05/22/2025-Annual-Report.pdf", "abgerufen": "2026-12-06"},
+    {"titel": "GameStop: Jahresbericht 2025 (Form 10-K, Item 1 Business, Competition, Vendors; MD&A)", "url": "https://www.sec.gov/Archives/edgar/data/1326380/000132638026000013/gme-20260131.htm", "abgerufen": "2026-12-13"},
+    {"titel": "GameStop: Tausch von Wandelanleihen (Form 8-K, 31.08.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1326380/000132638026000046/gme-20260831.htm", "abgerufen": "2026-12-13"}
   ]
 }

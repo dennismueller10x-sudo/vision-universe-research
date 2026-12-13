@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "KNSL",
-  "stand": "2026-12-09",
+  "stand": "2026-12-13",
   "hook": "Der Versicherer für Risiken, die *andere ablehnen*.",
   "satz": "Ein Spezialversicherer aus Virginia, der schwer versicherbare Firmenrisiken im sogenannten Excess-and-Surplus-Markt übernimmt.",
   "karte": "Spezialversicherer für Sonderfälle",
@@ -91,7 +91,7 @@
       "icon": "chart",
       "titel": "Kapitalmarkt-Abhängigkeit",
       "kurz": "Anlagen bewegen das Ergebnis.",
-      "text": "Im 3. Quartal 2026 kostete der Umbau des Anleihebestands 37,6 Mio. $ vor Steuern. Der Gewinn fiel auf 98,1 Mio. $ nach 141,6 Mio. $ ein Jahr zuvor."
+      "text": "Im 3. Quartal 2026 verlor Kinsale 38,2 Mio. $ mit Anlagen, davon 37,8 Mio. $ auf Aktien, nur 0,4 Mio. $ realisiert. Der Gewinn fiel auf 98,1 Mio. $ nach 141,6 Mio. $ ein Jahr zuvor."
     }
   ],
   "quiz": {
@@ -104,6 +104,70 @@
     "richtig": 1,
     "text": "Kinsale arbeitet im Excess-and-Surplus-Markt: dort landen Risiken, die Standardversicherer nicht nehmen wollen."
   },
+  "geschaeft": {
+    "schritte": [
+      {
+        "icon": "building",
+        "titel": "Wer zahlt",
+        "text": "Firmen, die Standardversicherer ablehnen; Makler RSG brachte 2025 18,8 % der Prämien."
+      },
+      {
+        "icon": "shield",
+        "titel": "Wofür",
+        "text": "Haftpflicht- und Sachpolicen für Sonderrisiken; 2025 waren 70,7 % der Prämien Haftpflicht."
+      },
+      {
+        "icon": "cal",
+        "titel": "Wie das Geld fließt",
+        "text": "Prämie je Police, 2025 im Schnitt 13.400 $; Schäden bearbeitet Kinsale selbst."
+      }
+    ],
+    "beleg": [
+      3
+    ]
+  },
+  "burggraben": {
+    "fall": "klar",
+    "arten": [
+      "kosten"
+    ],
+    "satz": "Kinsale prüft Risiken und Schäden selbst und nutzt eigene Technik: Kostenquote 21,6 % in neun Monaten 2026, bei W. R. Berkley 28,6 %; 2025: 20,8 %.",
+    "vergleich": [
+      {
+        "name": "W. R. Berkley",
+        "text": "Nennt der Bericht als Wettbewerber; Kostenquote 28,6 % in neun Monaten 2026 (Kinsale: 21,6 %)."
+      },
+      {
+        "name": "RLI",
+        "text": "Nennt der Bericht als Wettbewerber; kombinierte Quote 86,2 % im 3. Quartal 2026 (Kinsale: 75,4 %)."
+      }
+    ],
+    "begruendung": "Kombinierte Quote 76,4 % (2024), 75,9 % (2025), 76,1 % (neun Monate 2026): Unter 100 % verdient Kinsale mit den Policen selbst Geld, bevor Anlageerträge dazukommen.",
+    "beleg": [
+      3,
+      6,
+      7,
+      8
+    ]
+  },
+  "zuletzt": [
+    {
+      "datum": "2026-10-22",
+      "art": "ergebnis",
+      "text": "Drittes Quartal 2026: Nettogewinn 98,1 Mio. $ nach 141,6 Mio. $, kombinierte Quote 75,4 %.",
+      "beleg": [
+        6
+      ]
+    },
+    {
+      "datum": "2026-10-22",
+      "art": "chefwechsel",
+      "text": "Finanzchef Bryan Petrucelli geht am 2. März 2027 in den Ruhestand; Christopher Tangard folgt.",
+      "beleg": [
+        5
+      ]
+    }
+  ],
   "belege": [
     {
       "titel": "Kinsale Capital Group: Quartalsbericht 10-Q zum 30.09.2026 (SEC)",
@@ -129,7 +193,11 @@
       "titel": "Insurance Business: Kinsale profit jumps as specialty margins hold, property book shrinks",
       "url": "https://www.insurancebusinessmag.com/us/news/breaking-news/kinsale-profit-jumps-in-2025-as-specialty-margins-hold-property-book-shrinks-565421.aspx",
       "abgerufen": "2026-12-06"
-    }
+    },
+    { "titel": "Kinsale Capital Group: Form 8-K, Finanzchef Petrucelli geht in den Ruhestand (22.10.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1669162/000166916226000051/knsl-20261019.htm", "abgerufen": "2026-12-13"},
+    { "titel": "Kinsale Capital Group: Ergebnisse drittes Quartal 2026 (Form 8-K, Exhibit 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/1669162/000166916226000049/earningsrelease3q2026.htm", "abgerufen": "2026-12-13"},
+    { "titel": "W. R. Berkley: Ergebnisse drittes Quartal 2026 (Form 8-K, Exhibit 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/0000011544/000001154426000046/wrb93020268-kex991.htm", "abgerufen": "2026-12-13"},
+    { "titel": "Reinsurance News: RLI meldet Ergebnisse drittes Quartal 2026", "url": "https://www.reinsurancene.ws/rli-reports-58-8m-underwriting-income-for-q326-as-gross-premiums-written-rise-2/", "abgerufen": "2026-12-13"}
   ],
   "datenstand": "2026-09-30"
 }

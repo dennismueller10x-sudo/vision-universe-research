@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "R",
-  "stand": "2026-12-09",
+  "stand": "2026-12-13",
   "hook": "Die Lkw vieler Firmen gehören in Wahrheit *Ryder*.",
   "satz": "Ryder vermietet und wartet Lkw für Unternehmen, betreibt Lagerhäuser für sie und stellt auf Wunsch Fahrzeug und Fahrer gleich mit. Chef ist seit 2026 John Diez.",
   "karte": "Lkw-Vermietung und Logistik",
@@ -69,6 +69,65 @@
     "richtig": 1,
     "text": "Ryder baut keine Fahrzeuge, sondern vermietet und wartet Lkw und übernimmt Lager- und Transportaufgaben."
   },
+  "geschaeft": {
+    "schritte": [
+      {
+        "icon": "store",
+        "titel": "Wer zahlt",
+        "text": "Firmen mit Lkw-Bedarf; in Logistik und Fahrdiensten stehen die zehn größten Kunden für ein Drittel."
+      },
+      {
+        "icon": "truck",
+        "titel": "Wofür",
+        "text": "Lkw leasen, mieten und warten; dazu Lagerlogistik und Fahrdienste mit Fahrer."
+      },
+      {
+        "icon": "cal",
+        "titel": "Wie das Geld fließt",
+        "text": "Leasingraten über 3 bis 7 Jahre, Miete je Einsatz, Logistik per Langzeitvertrag."
+      }
+    ],
+    "beleg": [
+      4
+    ]
+  },
+  "burggraben": {
+    "fall": "keiner",
+    "arten": [],
+    "satz": "Ryder tritt im Preiswettbewerb an: Der Jahresbericht nennt den Preis als Faktor, die Marge vor Steuern lag 2023 bis 2025 bei rund 5 % des Umsatzes.",
+    "worauf": [
+      {
+        "icon": "truck",
+        "titel": "Lkw im Leasing",
+        "text": "139.800 Lkw im Leasing Ende September 2026, 2 % weniger als ein Jahr zuvor."
+      },
+      {
+        "icon": "dollar",
+        "titel": "Preise für Gebrauchte",
+        "text": "Im 3. Quartal 2026 stiegen die Preise verkaufter Gebrauchtfahrzeuge: Zugmaschinen 19 %, Lkw 5 %."
+      },
+      {
+        "icon": "bank",
+        "titel": "Schulden und Investitionen",
+        "text": "Schulden bei 242 % des Eigenkapitals; für 2026 sind 2,4 Mrd. $ Investitionen geplant."
+      }
+    ],
+    "beleg": [
+      0,
+      4,
+      5
+    ]
+  },
+  "zuletzt": [
+    {
+      "datum": "2026-10-22",
+      "art": "ergebnis",
+      "text": "Drittes Quartal 2026: Umsatz 3,43 Mrd. $ nach 3,17 Mrd. $ im Vorjahresquartal.",
+      "beleg": [
+        0
+      ]
+    }
+  ],
   "belege": [
     {
       "titel": "Ryder: Ergebnisse drittes Quartal 2026 (Pressemitteilung, Form 8-K)",
@@ -89,6 +148,16 @@
       "titel": "SEC: Meldungsliste Ryder System (10-Q)",
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0000085961&type=10-Q",
       "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Ryder: Jahresbericht 2025 (Form 10-K, Item 1 Business, Competition, Customers)",
+      "url": "https://www.sec.gov/Archives/edgar/data/85961/000008596126000007/r-20251231.htm",
+      "abgerufen": "2026-12-13"
+    },
+    {
+      "titel": "Ryder: SEC-Zahlenreihe (XBRL companyfacts), Umsatz und Ergebnis vor Steuern 2018 bis 2025",
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000085961.json",
+      "abgerufen": "2026-12-13"
     }
   ],
   "datenstand": "2026-09-30"
