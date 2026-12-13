@@ -1,30 +1,65 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "GE",
-  "stand": "2026-12-09",
-  "datenstand": "2026-09-30",
+  "stand": "2026-12-13",
   "hook": "GE verdient weniger am Triebwerk als an dessen *Wartung*.",
   "satz": "Der frühere Mischkonzern General Electric baut heute als GE Aerospace Flugzeugtriebwerke und wartet sie über Jahrzehnte.",
   "karte": "Triebwerke und ihre Wartung",
   "bausteine": [
-    { "icon": "plane", "name": "Triebwerke" },
-    { "icon": "gear", "name": "Wartung" },
-    { "icon": "shield", "name": "Militär" }
+    {
+      "icon": "plane",
+      "name": "Triebwerke"
+    },
+    {
+      "icon": "gear",
+      "name": "Wartung"
+    },
+    {
+      "icon": "shield",
+      "name": "Militär"
+    }
   ],
   "segmente": {
     "gj": 2025,
     "einheit": "Mrd. $",
     "items": [
-      { "name": "Zivile Triebwerke", "icon": "plane", "umsatz": 33.3, "gewinn": 8.9, "text": "Triebwerke für Passagier- und Frachtflugzeuge samt Wartung und Ersatzteilen. 33,3 Mrd. $ Umsatz, 8,9 Mrd. $ Spartengewinn." },
-      { "name": "Militär und Antriebe", "icon": "shield", "umsatz": 10.6, "gewinn": 1.3, "text": "Triebwerke für Militärflugzeuge und Hubschrauber sowie Antriebstechnik. 10,6 Mrd. $ Umsatz, 1,3 Mrd. $ Spartengewinn." }
+      {
+        "name": "Zivile Triebwerke",
+        "icon": "plane",
+        "umsatz": 33.3,
+        "gewinn": 8.9,
+        "text": "Triebwerke für Passagier- und Frachtflugzeuge samt Wartung und Ersatzteilen. 33,3 Mrd. $ Umsatz, 8,9 Mrd. $ Spartengewinn."
+      },
+      {
+        "name": "Militär und Antriebe",
+        "icon": "shield",
+        "umsatz": 10.6,
+        "gewinn": 1.3,
+        "text": "Triebwerke für Militärflugzeuge und Hubschrauber sowie Antriebstechnik. 10,6 Mrd. $ Umsatz, 1,3 Mrd. $ Spartengewinn."
+      }
     ]
   },
   "geldquellen": {
     "gj": 2025,
     "items": [
-      { "name": "Service und Ersatzteile", "icon": "gear", "anteil": 66, "text": "Wartung, Reparatur und Ersatzteile für Triebwerke, die schon fliegen." },
-      { "name": "Neue Triebwerke", "icon": "plane", "anteil": 27, "text": "Neue Triebwerke und Geräte für Flugzeugbauer, Airlines und Militär." },
-      { "name": "Versicherung (Altlast)", "icon": "bank", "anteil": 8, "text": "Ein Versicherungsbestand aus der Zeit als Mischkonzern, der weiter Beiträge einnimmt." }
+      {
+        "name": "Service und Ersatzteile",
+        "icon": "gear",
+        "anteil": 66,
+        "text": "Wartung, Reparatur und Ersatzteile für Triebwerke, die schon fliegen."
+      },
+      {
+        "name": "Neue Triebwerke",
+        "icon": "plane",
+        "anteil": 27,
+        "text": "Neue Triebwerke und Geräte für Flugzeugbauer, Airlines und Militär."
+      },
+      {
+        "name": "Versicherung (Altlast)",
+        "icon": "bank",
+        "anteil": 8,
+        "text": "Ein Versicherungsbestand aus der Zeit als Mischkonzern, der weiter Beiträge einnimmt."
+      }
     ]
   },
   "schaetzfrage": {
@@ -34,14 +69,44 @@
     "text": "75 % vom Umsatz der zivilen Sparte kamen 2025 aus Wartung und Ersatzteilen."
   },
   "staerken": [
-    { "icon": "plane", "titel": "Riesige Flotte im Einsatz", "kurz": "Rund 80.000 Triebwerke.", "text": "Rund 50.000 zivile und 30.000 militärische Triebwerke bilden laut Jahresbericht den Bestand. Jedes davon braucht über Jahrzehnte Wartung und Teile." },
-    { "icon": "loop", "titel": "Erlöse nach der Auslieferung", "kurz": "Ein Triebwerk fliegt jahrzehntelang.", "text": "Nach der Auslieferung folgen Werkstattbesuche und Ersatzteile. Service und Ersatzteile brachten 2025 rund zwei Drittel des Konzernumsatzes." },
-    { "icon": "up", "titel": "Starkes Wachstum 2026", "kurz": "Umsatz +20 % in neun Monaten.", "text": "In den ersten neun Monaten 2026 stieg der Umsatz auf 39,9 Mrd. $. Die zivile Sparte bekam 54 % mehr Aufträge als ein Jahr zuvor." }
+    {
+      "icon": "plane",
+      "titel": "Riesige Flotte im Einsatz",
+      "kurz": "Rund 80.000 Triebwerke.",
+      "text": "Rund 50.000 zivile und 30.000 militärische Triebwerke bilden laut Jahresbericht den Bestand. Jedes davon braucht über Jahrzehnte Wartung und Teile."
+    },
+    {
+      "icon": "loop",
+      "titel": "Erlöse nach der Auslieferung",
+      "kurz": "Ein Triebwerk fliegt jahrzehntelang.",
+      "text": "Nach der Auslieferung folgen Werkstattbesuche und Ersatzteile. Service und Ersatzteile brachten 2025 rund zwei Drittel des Konzernumsatzes."
+    },
+    {
+      "icon": "up",
+      "titel": "Starkes Wachstum 2026",
+      "kurz": "Umsatz +20 % in neun Monaten.",
+      "text": "In den ersten neun Monaten 2026 stieg der Umsatz auf 39,9 Mrd. $. Die zivile Sparte bekam 54 % mehr Aufträge als ein Jahr zuvor."
+    }
   ],
   "risiken": [
-    { "icon": "factory", "titel": "Abhängig von Airbus und Boeing", "kurz": "Zwei Flugzeugbauer geben den Takt vor.", "text": "Neue Triebwerke werden nur ausgeliefert, wenn die Flugzeugbauer ihre Jets fertigstellen. Verzögerungen dort bremsen auch GE." },
-    { "icon": "box", "titel": "Engpässe und großer Zukauf", "kurz": "Teile fehlen, Übernahme offen.", "text": "GE erwartet weiter Lieferengpässe. Die geplante Übernahme des Gussteile-Herstellers CPP für 11,75 Mrd. $ braucht noch Zustimmung der Behörden; Abschluss in der zweiten Hälfte 2027 geplant." },
-    { "icon": "globe", "titel": "Luftfahrt schwankt", "kurz": "Krisen treffen den Flugverkehr.", "text": "Wird weniger geflogen, etwa in einer Wirtschaftskrise oder Pandemie, brauchen Airlines weniger Wartung und bestellen weniger Triebwerke." }
+    {
+      "icon": "factory",
+      "titel": "Abhängig von Airbus und Boeing",
+      "kurz": "Zwei Flugzeugbauer geben den Takt vor.",
+      "text": "Neue Triebwerke werden nur ausgeliefert, wenn die Flugzeugbauer ihre Jets fertigstellen. Verzögerungen dort bremsen auch GE."
+    },
+    {
+      "icon": "box",
+      "titel": "Engpässe und großer Zukauf",
+      "kurz": "Teile fehlen, Übernahme offen.",
+      "text": "GE erwartet weiter Lieferengpässe. Die geplante Übernahme des Gussteile-Herstellers CPP für 11,75 Mrd. $ braucht noch Zustimmung der Behörden; Abschluss in der zweiten Hälfte 2027 geplant."
+    },
+    {
+      "icon": "globe",
+      "titel": "Luftfahrt schwankt",
+      "kurz": "Krisen treffen den Flugverkehr.",
+      "text": "Wird weniger geflogen, etwa in einer Wirtschaftskrise oder Pandemie, brauchen Airlines weniger Wartung und bestellen weniger Triebwerke."
+    }
   ],
   "quiz": {
     "frage": "Welche Sparte von GE bringt den meisten Umsatz?",
@@ -54,10 +119,103 @@
     "text": "Die zivile Triebwerkssparte brachte 2025 rund 73 % des Umsatzes."
   },
   "belege": [
-    { "titel": "General Electric (GE Aerospace): Jahresbericht 2025 (Form 10-K, Sparten und Umsatzarten)", "url": "https://www.sec.gov/Archives/edgar/data/40545/000004054526000008/ge-20251231.htm", "abgerufen": "2026-12-09" },
-    { "titel": "GE Aerospace: Ergebnisse viertes Quartal 2025 (Pressemitteilung)", "url": "https://www.geaerospace.com/news/press-releases/ge-aerospace-announces-fourth-quarter-2025-results", "abgerufen": "2026-12-09" },
-    { "titel": "GE Aerospace: Ergebnisse drittes Quartal 2026 (Anlage 99 zum Formular 8-K, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/40545/000004054526000063/ge3q2026earningsrelease.htm", "abgerufen": "2026-12-09" },
-    { "titel": "GE Aerospace: Quartalsbericht drittes Quartal 2026 (Form 10-Q, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/40545/000004054526000064/ge-20260930.htm", "abgerufen": "2026-12-09" },
-    { "titel": "GE Aerospace: Vereinbarung zum Kauf von Consolidated Precision Products (Formular 8-K, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/40545/000095014226002501/eh260827362_8k.htm", "abgerufen": "2026-12-09" }
+    {
+      "titel": "General Electric (GE Aerospace): Jahresbericht 2025 (Form 10-K, Sparten und Umsatzarten)",
+      "url": "https://www.sec.gov/Archives/edgar/data/40545/000004054526000008/ge-20251231.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "GE Aerospace: Ergebnisse viertes Quartal 2025 (Pressemitteilung)",
+      "url": "https://www.geaerospace.com/news/press-releases/ge-aerospace-announces-fourth-quarter-2025-results",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "GE Aerospace: Ergebnisse drittes Quartal 2026 (Anlage 99 zum Formular 8-K, SEC)",
+      "url": "https://www.sec.gov/Archives/edgar/data/40545/000004054526000063/ge3q2026earningsrelease.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "GE Aerospace: Quartalsbericht drittes Quartal 2026 (Form 10-Q, SEC)",
+      "url": "https://www.sec.gov/Archives/edgar/data/40545/000004054526000064/ge-20260930.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "GE Aerospace: Vereinbarung zum Kauf von Consolidated Precision Products (Formular 8-K, SEC)",
+      "url": "https://www.sec.gov/Archives/edgar/data/40545/000095014226002501/eh260827362_8k.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Aviation Week: Commercial Aerospace Has A Profit Problem (Matteo Peraldo, 18.09.2025)",
+      "url": "https://aviationweek.com/aerospace/manufacturing-supply-chain/opinion-commercial-aerospace-has-profit-problem",
+      "abgerufen": "2026-12-13"
+    },
+    {
+      "titel": "RTX: Jahresbericht 2025 (Form 10-K; Getriebefan in über 2.600 Flugzeugen)",
+      "url": "https://www.sec.gov/Archives/edgar/data/101829/000010182926000006/rtx-20251231.htm",
+      "abgerufen": "2026-12-13"
+    }
+  ],
+  "datenstand": "2026-09-30",
+  "geschaeft": {
+    "schritte": [
+      {
+        "icon": "plane",
+        "titel": "Wer zahlt",
+        "text": "Flugzeugbauer wie Boeing und Airbus, Fluglinien und Wartungsbetriebe."
+      },
+      {
+        "icon": "gear",
+        "titel": "Wofür",
+        "text": "Neue Triebwerke, danach Ersatzteile und Wartung für rund 80.000 Triebwerke im Bestand."
+      },
+      {
+        "icon": "loop",
+        "titel": "Wie das Geld fließt",
+        "text": "Wartungsverträge laufen meist 10 bis 25 Jahre; der Umsatz wird nach Arbeitsfortschritt verbucht."
+      }
+    ],
+    "beleg": [
+      0
+    ]
+  },
+  "burggraben": {
+    "fall": "klar",
+    "arten": [
+      "wechselkosten"
+    ],
+    "satz": "Ein Triebwerk fliegt jahrzehntelang und braucht laufend Wartung: GE hat rund 50.000 zivile im Einsatz, 163 von 191 Mrd. $ Auftragsbestand sind Service.",
+    "vergleich": [
+      {
+        "name": "Rolls-Royce",
+        "text": "Hob seine Marge in fünf Jahren von 1 % auf 17 % (Aviation Week, 09.2025); GE Aerospace liegt bei 26 %."
+      },
+      {
+        "name": "RTX (Pratt & Whitney)",
+        "text": "Trägt laut Aviation Week noch Umbaukosten am Getriebefan; dieser fliegt in über 2.600 Flugzeugen."
+      }
+    ],
+    "beleg": [
+      0,
+      5,
+      6
+    ]
+  },
+  "zuletzt": [
+    {
+      "datum": "2026-10-20",
+      "art": "ergebnis",
+      "text": "Drittes Quartal 2026: Umsatz 14,1 Mrd. $ (plus 16 %), Aufträge 19,0 Mrd. $ (plus 49 %); Prognose angehoben.",
+      "beleg": [
+        2
+      ]
+    },
+    {
+      "datum": "2026-09-08",
+      "art": "uebernahme",
+      "text": "GE vereinbart den Kauf des Gussteile-Herstellers CPP für 11,75 Mrd. $; Abschluss in der zweiten Hälfte 2027 geplant.",
+      "beleg": [
+        4
+      ]
+    }
   ]
 }
