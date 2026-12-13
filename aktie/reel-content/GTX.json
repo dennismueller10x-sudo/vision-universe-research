@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "GTX",
-  "stand": "2026-12-09",
+  "stand": "2026-12-13",
   "datenstand": "2026-09-30",
   "hook": "Fast jeder zweite Dollar kommt von Turboladern für *Benziner*.",
   "satz": "Garrett Motion baut Turbolader für Autos und Lastwagen, die Motoren mehr Kraft bei weniger Verbrauch geben, und entwickelt Technik für Elektroantriebe.",
@@ -43,10 +43,32 @@
     "richtig": 1,
     "text": "Europa brachte 2025 1.745 von 3.584 Mio. $, also rund 49 %."
   },
+  "geschaeft": {
+    "schritte": [
+      { "icon": "users", "titel": "Wer zahlt", "text": "Autohersteller (86 % des Umsatzes) und Ersatzteilhändler; die zehn größten Kunden 62 %." },
+      { "icon": "gear", "titel": "Wofür", "text": "Turbolader für Benziner, Diesel und Nutzfahrzeuge, dazu Kompressoren für Brennstoffzellen." },
+      { "icon": "wallet", "titel": "Wie das Geld fließt", "text": "Preis je Auftrag verhandelt; Ersatz-Turbos über mehr als 370 Händler in 165 Ländern." }
+    ],
+    "beleg": [2]
+  },
+  "burggraben": {
+    "fall": "nische",
+    "arten": ["lizenz"],
+    "satz": "Turbotechnik ist schwer nachzubauen: Garrett hält rund 1.350 Patente und Anmeldungen; die Bruttomarge lag 2019 bis 2025 stets bei 18 bis 21 %.",
+    "vergleich": [
+      { "name": "BorgWarner", "text": "Nennt Garrett im Jahresbericht 2025 als Wettbewerber; bietet auch Batterie- und Ladesysteme." }
+    ],
+    "beleg": [2, 4, 5]
+  },
+  "zuletzt": [
+    { "datum": "2026-10-29", "art": "ergebnis", "text": "Drittes Quartal 2026: 930 Mio. $ Umsatz, 97 Mio. $ Gewinn; Aktienrückkauf bis 250 Mio. $ für 2027 genehmigt.", "beleg": [0, 1] }
+  ],
   "belege": [
     { "titel": "Garrett Motion: Ergebnisse drittes Quartal 2026 und Aktienrückkauf 2027 (Pressemitteilung, 29.10.2026)", "url": "https://finviz.com/news/411225/garrett-motion-reports-strong-third-quarter-2026-results-and-announces-250-million-share-repurchase-program-for-2027", "abgerufen": "2026-12-09" },
     { "titel": "Garrett Motion: Quartalsbericht Form 10-Q bis 30.09.2026 (SEC, Zahlen aus XBRL)", "url": "https://www.sec.gov/Archives/edgar/data/1735707/000173570726000034/", "abgerufen": "2026-12-09" },
     { "titel": "Garrett Motion: Jahresbericht 2025 (Form 10-K, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1735707/000173570726000009/gtx-20251231.htm", "abgerufen": "2026-12-06" },
-    { "titel": "Garrett Motion Reports Strong 2025 Results (Form 8-K, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1735707/000173570726000008/exhibit99_1-2025q4.htm", "abgerufen": "2026-12-06" }
+    { "titel": "Garrett Motion Reports Strong 2025 Results (Form 8-K, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1735707/000173570726000008/exhibit99_1-2025q4.htm", "abgerufen": "2026-12-06" },
+    { "titel": "BorgWarner: Jahresbericht 2025 (Form 10-K, Abschnitt Wettbewerb)", "url": "https://www.sec.gov/Archives/edgar/data/908255/000090825526000011/bwa-20251231.htm", "abgerufen": "2026-12-13" },
+    { "titel": "SEC: Garrett Motion, Umsatz und Bruttogewinn 2019 bis 2025 (XBRL-Schnittstelle)", "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001735707.json", "abgerufen": "2026-12-13" }
   ]
 }
