@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "TDG",
-  "stand": "2026-12-09",
+  "stand": "2026-12-13",
   "datenstand": "2026-09-30",
   "hook": "Von 100 Dollar Umsatz bleiben über 50 als *Ergebnis* hängen.",
   "satz": "Ein Hersteller spezieller Flugzeugteile wie Pumpen, Ventile und Verriegelungen, der vor allem am Ersatzteilgeschäft verdient.",
@@ -56,9 +56,9 @@
   "staerken": [
     {
       "icon": "key",
-      "titel": "Eigene, geschützte Teile",
+      "titel": "Überwiegend eigene Produkte",
       "kurz": "Rund 90 % vom Umsatz.",
-      "text": "Die meisten Teile hat TransDigm selbst entwickelt. Ein Flugzeugteil muss zugelassen sein. Ein Wechsel zu einem anderen Lieferanten ist deshalb aufwendig."
+      "text": "Rund 90 % des Umsatzes 2026 stammen aus eigenen Produkten. Flugzeugteile brauchen Zulassung durch FAA oder EASA, oft mit Freigabe des Herstellers."
     },
     {
       "icon": "loop",
@@ -103,6 +103,56 @@
     "richtig": 0,
     "text": "Rund 55 % des Umsatzes kamen 2026 aus dem Ersatzteilgeschäft für Flugzeuge, die schon fliegen."
   },
+  "geschaeft": {
+    "schritte": [
+      {
+        "icon": "plane",
+        "titel": "Wer zahlt",
+        "text": "Flugzeugbauer, Airlines und Militär; die zehn größten Kunden stehen für rund 45 % des Umsatzes."
+      },
+      {
+        "icon": "gear",
+        "titel": "Wofür",
+        "text": "Spezialteile für Flugzeuge; rund 90 % des Umsatzes 2026 waren eigene Produkte."
+      },
+      {
+        "icon": "loop",
+        "titel": "Wie das Geld fließt",
+        "text": "Verkauf je Teil, meist zum Lieferzeitpunkt; rund 55 % des Umsatzes sind Ersatzteile."
+      }
+    ],
+    "beleg": [
+      0
+    ]
+  },
+  "burggraben": {
+    "fall": "nische",
+    "arten": [
+      "lizenz"
+    ],
+    "satz": "Flugzeugteile brauchen Zulassung (FAA, EASA), oft mit Freigabe des Herstellers; rund 90 % des Umsatzes 2026 sind eigene Produkte, Bruttomarge 59,2 %.",
+    "beleg": [
+      0
+    ]
+  },
+  "zuletzt": [
+    {
+      "datum": "2026-11-10",
+      "art": "ergebnis",
+      "text": "Geschäftsjahr 2026: Umsatz 10,56 Mrd. $ nach 8,83 Mrd. $; Gewinn 2,11 Mrd. $ nach 2,07 Mrd. $.",
+      "beleg": [
+        0
+      ]
+    },
+    {
+      "datum": "2026-09-28",
+      "art": "sonstiges",
+      "text": "TransDigm gibt Anleihen über 3,0 Mrd. $ (6,75 %, fällig 2035) aus; Anleihen über 2,1 Mrd. $ werden zurückgekauft.",
+      "beleg": [
+        2
+      ]
+    }
+  ],
   "belege": [
     {
       "titel": "TransDigm Group: Jahresbericht Geschäftsjahr 2026 (Form 10-K, Sparten, Schulden)",
@@ -113,6 +163,7 @@
       "titel": "TransDigm Group: Ergebnisse viertes Quartal und Geschäftsjahr 2026 (Form 8-K, Pressemitteilung)",
       "url": "https://www.sec.gov/Archives/edgar/data/1260221/000126022126000073/exhibit991tdg2026q4earning.htm",
       "abgerufen": "2026-12-09"
-    }
+    },
+    {"titel": "TransDigm: Anleihe über 3,0 Mrd. $ mit 6,75 % bis 2035 (Form 8-K, Item 1.01, 29.09.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1260221/000119312526406037/d317756d8k.htm", "abgerufen": "2026-12-13"}
   ]
 }

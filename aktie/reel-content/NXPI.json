@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "NXPI",
-  "stand": "2026-12-09",
+  "stand": "2026-12-13",
   "datenstand": "2026-09-27",
   "hook": "Mehr als jeder zweite Dollar kommt hier aus dem *Auto*.",
   "satz": "Ein niederländischer Chiphersteller, dessen Halbleiter vor allem in Autos, Industrieanlagen und Smartphones stecken.",
@@ -27,7 +27,7 @@
     "text": "7,1 von 12,3 Mrd. $ Umsatz kamen 2025 aus dem Automobil-Geschäft, also rund 58 %."
   },
   "staerken": [
-    { "icon": "car", "titel": "Starke Stellung im Auto", "kurz": "Der größte Endmarkt des Konzerns.", "text": "Moderne Autos brauchen immer mehr Halbleiter für Assistenzsysteme, Radar und Elektroantrieb. Im dritten Quartal 2026 brachte das Auto-Geschäft 2,07 Mrd. $, 13 % mehr als ein Jahr zuvor." },
+    { "icon": "car", "titel": "Großes Auto-Geschäft", "kurz": "Mehr als jeder zweite Dollar.", "text": "Moderne Autos brauchen immer mehr Halbleiter für Assistenzsysteme, Radar und Elektroantrieb. Im dritten Quartal 2026 brachte das Auto-Geschäft 2,07 Mrd. $, 13 % mehr als ein Jahr zuvor." },
     { "icon": "lock", "titel": "Lange Produktzyklen", "kurz": "Einmal verbaut, lange geliefert.", "text": "Ein Chip, der für ein Automodell freigegeben ist, wird meist über die ganze Laufzeit des Modells geliefert. Ein Wechsel ist für den Hersteller aufwendig." },
     { "icon": "pct", "titel": "Hohe operative Marge", "kurz": "Rund ein Viertel bleibt übrig.", "text": "2025 blieben von 12,3 Mrd. $ Umsatz 3,0 Mrd. $ als operativer Gewinn. Das sind rund 25 $ je 100 $ Umsatz." }
   ],
@@ -42,10 +42,83 @@
     "richtig": 1,
     "text": "Das Automobil-Geschäft brachte 2025 rund 58 % des Umsatzes."
   },
+  "geschaeft": {
+    "schritte": [
+      {
+        "icon": "users",
+        "titel": "Wer zahlt",
+        "text": "Autozulieferer, Industrie- und Handyhersteller, auch über Händler; Avnet allein 23 % des Umsatzes."
+      },
+      {
+        "icon": "chip",
+        "titel": "Wofür",
+        "text": "Chips für Autos, Industrie, Mobilgeräte und Netze; im Auto in Radar, Sicherheit und Antrieb."
+      },
+      {
+        "icon": "wallet",
+        "titel": "Wie das Geld fließt",
+        "text": "Verkauf je Chip, direkt oder über Händler; Rabatte und Rückgaben mindern den Umsatz."
+      }
+    ],
+    "beleg": [
+      4
+    ]
+  },
+  "burggraben": {
+    "fall": "nische",
+    "arten": [
+      "wechselkosten"
+    ],
+    "satz": "Ein Autochip wird für ein Modell freigegeben und dann über Jahre geliefert, das erschwert den Wechsel; NXP war 2024 mit 10 % Anteil die Nummer 2 bei Auto-Chips.",
+    "vergleich": [
+      {
+        "name": "Infineon",
+        "text": "Nummer 1 bei Auto-Chips mit 13 % Anteil 2024 (TechInsights)."
+      },
+      {
+        "name": "STMicroelectronics",
+        "text": "Nummer 3 mit 9 % Anteil 2024; im Bericht von NXP als Wettbewerber genannt."
+      }
+    ],
+    "beleg": [
+      4,
+      5
+    ]
+  },
+  "zuletzt": [
+    {
+      "datum": "2026-12-07",
+      "art": "sonstiges",
+      "text": "NXP bürgt für 40 % eines Kredits des Gemeinschaftswerks VSMC in Singapur, höchstens rund 480 Mio. $.",
+      "beleg": [
+        6
+      ]
+    },
+    {
+      "datum": "2026-11-24",
+      "art": "sonstiges",
+      "text": "NXP gibt zwei Anleihen über je 500 Mio. € aus: 4,625 % bis 2034 und 4,875 % bis 2037.",
+      "beleg": [
+        7
+      ]
+    },
+    {
+      "datum": "2026-10-27",
+      "art": "ergebnis",
+      "text": "Drittes Quartal 2026: Umsatz 3,79 Mrd. $ nach 3,17 Mrd. $ im Vorjahresquartal; Auto-Geschäft 2,07 Mrd. $.",
+      "beleg": [
+        2
+      ]
+    }
+  ],
   "belege": [
     { "titel": "NXP Semiconductors: Jahresbericht Form 10-K für 2025 (Umsatz nach Endmärkten)", "url": "https://www.sec.gov/Archives/edgar/data/1413447/000141344726000008/nxpi-20251231.htm", "abgerufen": "2026-12-06" },
     { "titel": "NXP Semiconductors: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung)", "url": "https://media.nxp.com/news-releases/news-release-details/nxp-semiconductors-reports-fourth-quarter-and-full-year-2025", "abgerufen": "2026-12-06" },
     { "titel": "NXP Semiconductors: Ergebnisse drittes Quartal 2026 (Pressemitteilung, Endmärkte)", "url": "https://finviz.com/news/409295/nxp-semiconductors-reports-third-quarter-2026-results", "abgerufen": "2026-12-09" },
-    { "titel": "NXP Semiconductors: Quartalsbericht drittes Quartal 2026 (Form 10-Q, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1413447/000141344726000059/nxpi-20260927.htm", "abgerufen": "2026-12-09" }
+    { "titel": "NXP Semiconductors: Quartalsbericht drittes Quartal 2026 (Form 10-Q, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1413447/000141344726000059/nxpi-20260927.htm", "abgerufen": "2026-12-09" },
+    { "titel": "NXP Semiconductors: Jahresbericht Form 10-K für 2025 (Item 1: Wettbewerb, Kunden, Produktzyklen)", "url": "https://www.sec.gov/Archives/edgar/data/1413447/000141344726000008/nxpi-20251231.htm", "abgerufen": "2026-12-13" },
+    { "titel": "TechInsights: Rangliste der Auto-Halbleiter-Anbieter 2024 (Infineon 13 %, NXP 10 %, STMicroelectronics 9 %)", "url": "https://techinsights.com/ja/node/59797", "abgerufen": "2026-12-13" },
+    { "titel": "NXP Semiconductors: Form 8-K vom 07.12.2026 (Bürgschaft für VSMC, Singapur)", "url": "https://www.sec.gov/Archives/edgar/data/1413447/000141344726000066/nxpi-20261207.htm", "abgerufen": "2026-12-13" },
+    { "titel": "NXP Semiconductors: Form 8-K vom 24.11.2026 (Anleihen 2034 und 2037)", "url": "https://www.sec.gov/Archives/edgar/data/1413447/000119312526478623/d188453d8k.htm", "abgerufen": "2026-12-13" }
   ]
 }
