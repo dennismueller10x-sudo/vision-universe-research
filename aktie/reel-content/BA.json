@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "BA",
-  "stand": "2026-12-09",
+  "stand": "2026-12-13",
   "datenstand": "2026-09-30",
   "hook": "Über *6.300* Flugzeuge sind bestellt, 2025 lieferte Boeing 600 aus.",
   "satz": "Boeing baut Verkehrsflugzeuge wie die 737 und 787, Militärflugzeuge und Raumfahrttechnik und verdient zusätzlich an Wartung und Ersatzteilen.",
@@ -28,7 +28,7 @@
   },
   "staerken": [
     { "icon": "box", "titel": "Riesiger Auftragsbestand", "kurz": "745 Mrd. $ an Aufträgen.", "text": "Am 30.09.2026 lagen Aufträge über 745 Mrd. $ vor, darunter mehr als 6.300 Verkehrsflugzeuge. Ende 2025 waren es 682 Mrd. $." },
-    { "icon": "users", "titel": "Nur zwei große Anbieter", "kurz": "Boeing und Airbus teilen den Markt.", "text": "Große Verkehrsflugzeuge bauen weltweit im Wesentlichen nur Boeing und Airbus. Entwicklung und Zulassung eines neuen Typs dauern viele Jahre." },
+    { "icon": "scale", "titel": "Zulassung als Hürde", "kurz": "Neue Typen brauchen die FAA.", "text": "Neue Flugzeugmodelle brauchen vor dem Einsatz die Zulassung der FAA. Als Wettbewerber nennt Boeing vor allem Airbus: 2025 lieferte Airbus 793, Boeing 600 Flugzeuge aus." },
     { "icon": "gear", "titel": "Geschäft mit Ersatzteilen", "kurz": "Jedes Flugzeug braucht jahrelang Teile.", "text": "Die Service-Sparte setzte 2025 rund 20,9 Mrd. $ um. Sie hängt an der fliegenden Flotte und weniger an neuen Bestellungen." }
   ],
   "risiken": [
@@ -42,10 +42,62 @@
     "richtig": 0,
     "text": "Boeing lieferte 600 Flugzeuge aus. Über 6.100 stehen noch im Auftragsbuch."
   },
+  "geschaeft": {
+    "schritte": [
+      {
+        "icon": "users",
+        "titel": "Wer zahlt",
+        "text": "Fluggesellschaften und die US-Regierung; 35 % des Umsatzes 2025 kamen aus US-Regierungsverträgen."
+      },
+      {
+        "icon": "plane",
+        "titel": "Wofür",
+        "text": "Jets (737, 767, 777, 787), Militärflugzeuge und Raumfahrt, dazu Wartung und Ersatzteile."
+      },
+      {
+        "icon": "wallet",
+        "titel": "Wie das Geld fließt",
+        "text": "Verkehrsjets: Umsatz bei Auslieferung. Rüstung: meist langfristige Verträge."
+      }
+    ],
+    "beleg": [
+      4
+    ]
+  },
+  "burggraben": {
+    "fall": "nische",
+    "arten": [
+      "lizenz"
+    ],
+    "satz": "Neue Jet-Typen brauchen die Zulassung der FAA; Hauptwettbewerber ist Airbus. Boeing hatte Ende 2025 über 6.100 Flugzeuge im Auftragsbuch, Airbus 8.754.",
+    "vergleich": [
+      {
+        "name": "Airbus",
+        "text": "Lieferte 2025 793 Flugzeuge an 91 Kunden aus (Boeing: 600); Auftragsbuch 8.754 Flugzeuge."
+      }
+    ],
+    "beleg": [
+      4,
+      5,
+      0
+    ]
+  },
+  "zuletzt": [
+    {
+      "datum": "2026-10-27",
+      "art": "ergebnis",
+      "text": "Drittes Quartal 2026: Umsatz 24,2 Mrd. $, Nettoverlust 0,1 Mrd. $, Auftragsbestand mit 745 Mrd. $ auf Rekord.",
+      "beleg": [
+        2
+      ]
+    }
+  ],
   "belege": [
     { "titel": "Boeing: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung, 27.01.2026)", "url": "https://boeing.mediaroom.com/2026-01-27-Boeing-Reports-Fourth-Quarter-Results", "abgerufen": "2026-12-06" },
     { "titel": "Boeing Investor Relations: Boeing Reports Fourth Quarter Results", "url": "https://investors.boeing.com/investors/news/press-release-details/2026/Boeing-Reports-Fourth-Quarter-Results/default.aspx", "abgerufen": "2026-12-06" },
     { "titel": "Boeing: Ergebnisse drittes Quartal 2026 (Pressemitteilung, Form 8-K Exhibit 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/12927/000162828026067411/a202609sep308kprex991.htm", "abgerufen": "2026-12-09" },
-    { "titel": "Boeing: Quartalsbericht bis 30.09.2026 (Form 10-Q, Spirit AeroSystems, Schulden)", "url": "https://www.sec.gov/Archives/edgar/data/12927/000162828026067508/ba-20260930.htm", "abgerufen": "2026-12-09" }
+    { "titel": "Boeing: Quartalsbericht bis 30.09.2026 (Form 10-Q, Spirit AeroSystems, Schulden)", "url": "https://www.sec.gov/Archives/edgar/data/12927/000162828026067508/ba-20260930.htm", "abgerufen": "2026-12-09" },
+    {"titel": "Boeing: Jahresbericht 2025 (Form 10-K, Item 1, Wettbewerb, FAA-Zulassung, Erlöserfassung)", "url": "https://www.sec.gov/Archives/edgar/data/12927/000162828026004357/ba-20251231.htm", "abgerufen": "2026-12-13"},
+    {"titel": "Airbus: 793 Auslieferungen und Auftragsbuch 8.754 Flugzeuge im Jahr 2025 (Pressemitteilung)", "url": "https://www.airbus.com/en/newsroom/press-releases/2026-01-airbus-reports-793-commercial-aircraft-deliveries-in-2025", "abgerufen": "2026-12-13"}
   ]
 }

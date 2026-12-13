@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "CRM",
-  "stand": "2026-12-09",
+  "stand": "2026-12-13",
   "datenstand": "2026-10-31",
   "hook": "Das *Adressbuch* der Weltwirtschaft liegt bei Salesforce.",
   "satz": "Salesforce vermietet Software, mit der Unternehmen ihre Kunden verwalten: Vertrieb, Kundenservice, Marketing und Datenauswertung.",
@@ -30,7 +30,7 @@
   },
   "staerken": [
     { "icon": "loop", "titel": "Fast alles ist Abo", "kurz": "95 % vom Umsatz kehren wieder.", "text": "39,4 von 41,5 Mrd. $ Umsatz kamen im Geschäftsjahr 2026 aus Abos und Support. Diese Einnahmen sind gut planbar." },
-    { "icon": "lock", "titel": "Tief im Alltag der Kunden", "kurz": "Ein Wechsel ist aufwendig.", "text": "Vertrieb, Service und Marketing eines Unternehmens arbeiten mit denselben Kundendaten. Ein Umzug auf andere Software kostet Zeit und Geld." },
+    { "icon": "lock", "titel": "Kunden bleiben", "kurz": "Rund 8 % Abgang im Jahr.", "text": "Vertrieb, Service und Marketing eines Unternehmens arbeiten mit denselben Kundendaten. Der Kundenabgang lag laut Jahresbericht im Geschäftsjahr 2026 bei rund 8 %." },
     { "icon": "dollar", "titel": "Viel Geld aus dem Geschäft", "kurz": "Rund 15 Mrd. $ operativer Geldzufluss.", "text": "Im Geschäftsjahr 2026 flossen rund 15 Mrd. $ aus dem laufenden Geschäft zu. Die operative Marge lag bei 20,1 %." }
   ],
   "risiken": [
@@ -44,12 +44,78 @@
     "richtig": 1,
     "text": "Der Kundenservice lag im Geschäftsjahr 2026 mit 9,8 Mrd. $ vor dem Vertrieb mit 9,0 Mrd. $."
   },
+  "geschaeft": {
+    "schritte": [
+      {
+        "icon": "users",
+        "titel": "Wer zahlt",
+        "text": "Unternehmen aller Größen; in drei Jahren brachte kein Kunde mehr als 10 % des Umsatzes."
+      },
+      {
+        "icon": "cloud",
+        "titel": "Wofür",
+        "text": "Abos für Vertrieb, Service, Marketing und Daten in der Cloud, dazu KI-Agenten."
+      },
+      {
+        "icon": "wallet",
+        "titel": "Wie das Geld fließt",
+        "text": "Meist jährlich im Voraus in Rechnung gestellt; der Umsatz verteilt sich über die Laufzeit."
+      }
+    ],
+    "beleg": [
+      6
+    ]
+  },
+  "burggraben": {
+    "fall": "klar",
+    "arten": [
+      "wechselkosten"
+    ],
+    "satz": "Kunden bleiben meist: Der Abgang lag im Geschäftsjahr 2026 bei rund 8 %, und laut IDC hält Salesforce 20,0 % des CRM-Markts, im 13. Jahr als Nummer 1.",
+    "vergleich": [
+      {
+        "name": "Microsoft",
+        "text": "Nummer 2 im CRM-Markt: 5,45 Mrd. $ CRM-Umsatz 2024, Salesforce kam auf 21,6 Mrd. $ (IDC)."
+      },
+      {
+        "name": "Adobe",
+        "text": "Platz 4 beim CRM-Umsatz 2024 laut IDC, an SAP vorbeigezogen; deutlich kleiner als Salesforce."
+      }
+    ],
+    "beleg": [
+      6,
+      7,
+      8
+    ]
+  },
+  "zuletzt": [
+    {
+      "datum": "2026-12-02",
+      "art": "ergebnis",
+      "text": "Drittes Quartal des Geschäftsjahres 2027: Umsatz 11,6 Mrd. $, plus 13 % zum Vorjahr.",
+      "beleg": [
+        2
+      ]
+    },
+    {
+      "datum": "2026-08-05",
+      "art": "chefwechsel",
+      "text": "Srini Tallapragada gibt die Rolle als Chief Engineering and Customer Success Officer ab und berät den Konzernchef bis August 2027.",
+      "beleg": [
+        9
+      ]
+    }
+  ],
   "belege": [
     { "titel": "Salesforce: Ergebnisse viertes Quartal und Geschäftsjahr 2026 (Investor Relations, Umsatz nach Produkten und Regionen)", "url": "https://investor.salesforce.com/news/news-details/2026/Salesforce-Delivers-Record-Fourth-Quarter-Fiscal-2026-Results/default.aspx", "abgerufen": "2026-12-06" },
     { "titel": "Salesforce: Pressemitteilung zu den Ergebnissen des Geschäftsjahres 2026", "url": "https://www.salesforce.com/news/press-releases/2026/02/25/fy26-q4-earnings/", "abgerufen": "2026-12-06" },
     { "titel": "Salesforce: Ergebnisse drittes Quartal Geschäftsjahr 2027 bis 31.10.2026 (Form 8-K, Exhibit 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000258/crm-q3fy27xexhibit991.htm", "abgerufen": "2026-12-09" },
     { "titel": "Salesforce: Quartalsbericht bis 31.10.2026 (Form 10-Q, Schulden)", "url": "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000260/crm-20261031.htm", "abgerufen": "2026-12-09" },
     { "titel": "Salesforce und Braze: Übernahmevereinbarung (Form 8-K, Exhibit 99.1, 20.10.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1108524/000119312526425881/d516983dex991.htm", "abgerufen": "2026-12-09" },
-    { "titel": "Salesforce: Anleihen über 25 Mrd. $ (Form 8-K, 13.03.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1108524/000119312526106356/d114728d8k.htm", "abgerufen": "2026-12-09" }
+    { "titel": "Salesforce: Anleihen über 25 Mrd. $ (Form 8-K, 13.03.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1108524/000119312526106356/d114728d8k.htm", "abgerufen": "2026-12-09" },
+    {"titel": "Salesforce: Jahresbericht Geschäftsjahr 2026 (Form 10-K, Item 1, Kunden, Wettbewerb, Abgangsrate, Erlöserfassung)", "url": "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000060/crm-20260131.htm", "abgerufen": "2026-12-13"},
+    {"titel": "Salesforce: IDC-Ranking CRM 2025, Anteil 20,0 %, 13. Jahr Platz 1 (IDC, April 2026)", "url": "https://www.salesforce.com/news/stories/idc-crm-market-share-ranking-2026/", "abgerufen": "2026-12-13"},
+    {"titel": "CX Today: IDC-Ranking CRM 2024 (Salesforce 21,6 Mrd. $, Microsoft 5,45 Mrd. $, Adobe Platz 4)", "url": "https://www.cxtoday.com/crm/salesforce-still-dominates-the-crm-space-leads-on-revenue-for-the-12th-straight-year/", "abgerufen": "2026-12-13"},
+    {"titel": "Salesforce: Form 8-K Item 5.02, Rücktritt Srini Tallapragada (05.08.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000160/crm-20260805.htm", "abgerufen": "2026-12-13"}
   ]
 }

@@ -1,25 +1,64 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "LIN",
-  "stand": "2026-12-09",
+  "stand": "2026-12-13",
   "datenstand": "2026-09-30",
   "hook": "Dieser Konzern macht Milliarden mit dem, was in der *Luft* liegt.",
   "satz": "Linde zerlegt Luft in Sauerstoff, Stickstoff und Argon und liefert diese und weitere Gase an Industrie, Kliniken und Chipfabriken.",
   "karte": "Gase für Industrie und Medizin",
   "bausteine": [
-    { "icon": "factory", "name": "Gase-Anlagen" },
-    { "icon": "truck", "name": "Lieferung" },
-    { "icon": "gear", "name": "Anlagenbau" }
+    {
+      "icon": "factory",
+      "name": "Gase-Anlagen"
+    },
+    {
+      "icon": "truck",
+      "name": "Lieferung"
+    },
+    {
+      "icon": "gear",
+      "name": "Anlagenbau"
+    }
   ],
   "segmente": {
     "gj": 2025,
     "einheit": "Mio. $",
     "items": [
-      { "name": "Amerika", "icon": "pin", "umsatz": 15208, "gewinn": 4747, "text": "Gasegeschäft in Nord- und Südamerika. 15.208 Mio. $ Umsatz, 4.747 Mio. $ Sparten-Ergebnis." },
-      { "name": "EMEA", "icon": "globe", "umsatz": 8549, "gewinn": 3055, "text": "Europa, Naher Osten und Afrika. 8.549 Mio. $ Umsatz, 3.055 Mio. $ Sparten-Ergebnis. Höchste Marge mit 35,7 %." },
-      { "name": "Asien-Pazifik", "icon": "globe", "umsatz": 6661, "gewinn": 1933, "text": "Unter anderem Gase für Chipfabriken. 6.661 Mio. $ Umsatz, 1.933 Mio. $ Sparten-Ergebnis." },
-      { "name": "Anlagenbau", "icon": "gear", "umsatz": 2250, "gewinn": 408, "text": "Linde Engineering plant und baut Gase-Anlagen. 2.250 Mio. $ Umsatz, 408 Mio. $ Sparten-Ergebnis." },
-      { "name": "Sonstiges", "icon": "dots", "umsatz": 1318, "gewinn": -6, "text": "Kleinere Geschäfte außerhalb der Regionen. 1.318 Mio. $ Umsatz, 6 Mio. $ Verlust." }
+      {
+        "name": "Amerika",
+        "icon": "pin",
+        "umsatz": 15208,
+        "gewinn": 4747,
+        "text": "Gasegeschäft in Nord- und Südamerika. 15.208 Mio. $ Umsatz, 4.747 Mio. $ Sparten-Ergebnis."
+      },
+      {
+        "name": "EMEA",
+        "icon": "globe",
+        "umsatz": 8549,
+        "gewinn": 3055,
+        "text": "Europa, Naher Osten und Afrika. 8.549 Mio. $ Umsatz, 3.055 Mio. $ Sparten-Ergebnis. Höchste Marge mit 35,7 %."
+      },
+      {
+        "name": "Asien-Pazifik",
+        "icon": "globe",
+        "umsatz": 6661,
+        "gewinn": 1933,
+        "text": "Unter anderem Gase für Chipfabriken. 6.661 Mio. $ Umsatz, 1.933 Mio. $ Sparten-Ergebnis."
+      },
+      {
+        "name": "Anlagenbau",
+        "icon": "gear",
+        "umsatz": 2250,
+        "gewinn": 408,
+        "text": "Linde Engineering plant und baut Gase-Anlagen. 2.250 Mio. $ Umsatz, 408 Mio. $ Sparten-Ergebnis."
+      },
+      {
+        "name": "Sonstiges",
+        "icon": "dots",
+        "umsatz": 1318,
+        "gewinn": -6,
+        "text": "Kleinere Geschäfte außerhalb der Regionen. 1.318 Mio. $ Umsatz, 6 Mio. $ Verlust."
+      }
     ]
   },
   "schaetzfrage": {
@@ -29,24 +68,135 @@
     "text": "Rund 64 % des Umsatzes von 2025 entstanden laut Jahresbericht außerhalb der USA."
   },
   "staerken": [
-    { "icon": "pct", "titel": "Hohe Margen", "kurz": "Rund 30 % in allen drei Regionen.", "text": "Die Regionen Amerika, EMEA und Asien-Pazifik kamen 2025 auf Margen von 31,2 %, 35,7 % und 29,0 %. Im Quartal bis 30.09.2026 lagen Amerika und EMEA bei je 35,1 %." },
-    { "icon": "lock", "titel": "Anlage direkt beim Kunden", "kurz": "Großkunden sind fest angebunden.", "text": "Bei großen Abnehmern baut Linde die Gase-Anlage auf oder neben dem Werk des Kunden und liefert per Leitung. Ein Wechsel des Lieferanten ist dann aufwendig." },
-    { "icon": "globe", "titel": "Breit aufgestellt", "kurz": "Viele Branchen, rund 85 Länder.", "text": "Linde beliefert Medizin, Chemie und Energie, Fertigung, Metall, Lebensmittel und Elektronik und hat Tochterfirmen in rund 85 Ländern." }
+    {
+      "icon": "pct",
+      "titel": "Hohe Margen",
+      "kurz": "Rund 30 % in allen drei Regionen.",
+      "text": "Die Regionen Amerika, EMEA und Asien-Pazifik kamen 2025 auf Margen von 31,2 %, 35,7 % und 29,0 %. Im Quartal bis 30.09.2026 lagen Amerika und EMEA bei je 35,1 %."
+    },
+    {
+      "icon": "lock",
+      "titel": "Anlage direkt beim Kunden",
+      "kurz": "Verträge über 10 bis 20 Jahre.",
+      "text": "Bei großen Kunden baut Linde die Gase-Anlage auf oder neben dem Werk und liefert per Leitung; die Verträge laufen laut Bericht 10 bis 20 Jahre mit Mindestabnahme."
+    },
+    {
+      "icon": "globe",
+      "titel": "Breit aufgestellt",
+      "kurz": "Viele Branchen, rund 85 Länder.",
+      "text": "Linde beliefert Medizin, Chemie und Energie, Fertigung, Metall, Lebensmittel und Elektronik und hat Tochterfirmen in rund 85 Ländern."
+    }
   ],
   "risiken": [
-    { "icon": "factory", "titel": "Industriekonjunktur", "kurz": "Weniger Produktion, weniger Gas.", "text": "Fahren Kunden ihre Werke herunter, sinken die Mengen. Im Quartal bis 30.09.2026 stieg der Umsatz um 9 %, ohne Wechselkurs- und Sondereffekte um 5 %." },
-    { "icon": "bolt", "titel": "Stromkosten", "kurz": "Luft zerlegen braucht viel Energie.", "text": "Die Herstellung der Gase verbraucht sehr viel Strom. Steigen die Energiepreise, muss Linde das über höhere Preise an die Kunden weitergeben können." },
-    { "icon": "dollar", "titel": "Wechselkurse", "kurz": "64 % vom Umsatz außerhalb der USA.", "text": "Linde berichtet in Dollar, verdient aber den größeren Teil in anderen Währungen. Schwankende Kurse verändern Umsatz und Ergebnis. 2026 gab Linde Euro-Anleihen über 2,9 Mrd. € aus." }
+    {
+      "icon": "factory",
+      "titel": "Industriekonjunktur",
+      "kurz": "Weniger Produktion, weniger Gas.",
+      "text": "Fahren Kunden ihre Werke herunter, sinken die Mengen. Im Quartal bis 30.09.2026 stieg der Umsatz um 9 %, ohne Wechselkurs- und Sondereffekte um 5 %."
+    },
+    {
+      "icon": "bolt",
+      "titel": "Stromkosten",
+      "kurz": "Luft zerlegen braucht viel Energie.",
+      "text": "Die Herstellung der Gase verbraucht sehr viel Strom. Steigen die Energiepreise, muss Linde das über höhere Preise an die Kunden weitergeben können."
+    },
+    {
+      "icon": "dollar",
+      "titel": "Wechselkurse",
+      "kurz": "64 % vom Umsatz außerhalb der USA.",
+      "text": "Linde berichtet in Dollar, verdient aber den größeren Teil in anderen Währungen. Schwankende Kurse verändern Umsatz und Ergebnis. 2026 gab Linde Euro-Anleihen über 2,9 Mrd. € aus."
+    }
   ],
   "quiz": {
     "frage": "Welche Region bringt Linde den meisten Umsatz?",
-    "optionen": ["Amerika", "EMEA", "Asien-Pazifik"],
+    "optionen": [
+      "Amerika",
+      "EMEA",
+      "Asien-Pazifik"
+    ],
     "richtig": 0,
     "text": "Amerika bringt mit 15.208 Mio. $ rund 45 % des Umsatzes."
   },
+  "geschaeft": {
+    "schritte": [
+      {
+        "icon": "users",
+        "titel": "Wer zahlt",
+        "text": "Industrie, Kliniken, Chip- und Chemiefirmen; laut Bericht hängt Linde an keinem Großkunden."
+      },
+      {
+        "icon": "drop",
+        "titel": "Wofür",
+        "text": "Gase wie Sauerstoff, Stickstoff, Wasserstoff per Leitung, Tankwagen oder Flasche; dazu Anlagenbau."
+      },
+      {
+        "icon": "cal",
+        "titel": "Wie das Geld fließt",
+        "text": "Großkunden: 10 bis 20 Jahre mit Mindestabnahme; Tankwagen 3 bis 7 Jahre, Flaschen 1 bis 3 Jahre."
+      }
+    ],
+    "beleg": [
+      0
+    ]
+  },
+  "burggraben": {
+    "fall": "nische",
+    "arten": [
+      "wechselkosten"
+    ],
+    "satz": "Bei Großkunden steht Lindes Anlage am Werk oder per Leitung, Verträge laufen 10 bis 20 Jahre mit Mindestabnahme; die Gase-Regionen kamen 2025 auf 29 bis 36 % Marge.",
+    "vergleich": [
+      {
+        "name": "Air Liquide",
+        "text": "Im Jahresbericht als Wettbewerber genannt; Umsatz 2025: 26,9 Mrd. € (Linde: 34,0 Mrd. $)."
+      },
+      {
+        "name": "Air Products",
+        "text": "Im Jahresbericht als Wettbewerber genannt; Umsatz im Geschäftsjahr 2025: 12,0 Mrd. $."
+      }
+    ],
+    "beleg": [
+      0,
+      1,
+      3,
+      4
+    ]
+  },
+  "zuletzt": [
+    {
+      "datum": "2026-10-29",
+      "art": "ergebnis",
+      "text": "Linde meldet für das dritte Quartal 2026 9,4 Mrd. $ Umsatz, plus 9 %; Auftragsbestand an Gase-Projekten 7,9 Mrd. $.",
+      "beleg": [
+        1
+      ]
+    }
+  ],
   "belege": [
-    { "titel": "Linde plc: Jahresbericht (Form 10-K) für 2025, Sparten und Risiken", "url": "https://www.sec.gov/Archives/edgar/data/1707925/000162828026011430/lin-20251231.htm", "abgerufen": "2026-12-06" },
-    { "titel": "Linde: Ergebnisse drittes Quartal 2026 (Form 8-K, Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/1707925/000165495426009199/lin_ex991.htm", "abgerufen": "2026-12-09" },
-    { "titel": "Linde: Form 8-K vom 12.11.2026, Euro-Anleihen über 1,3 Mrd. €", "url": "https://www.sec.gov/Archives/edgar/data/1707925/000119312526458288/d147693d8k.htm", "abgerufen": "2026-12-09" }
+    {
+      "titel": "Linde plc: Jahresbericht (Form 10-K) für 2025, Sparten und Risiken",
+      "url": "https://www.sec.gov/Archives/edgar/data/1707925/000162828026011430/lin-20251231.htm",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "Linde: Ergebnisse drittes Quartal 2026 (Form 8-K, Anlage 99.1)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1707925/000165495426009199/lin_ex991.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Linde: Form 8-K vom 12.11.2026, Euro-Anleihen über 1,3 Mrd. €",
+      "url": "https://www.sec.gov/Archives/edgar/data/1707925/000119312526458288/d147693d8k.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Air Liquide: Ergebnisse 2025, Umsatz 26.940 Mio. € (20.02.2026)",
+      "url": "https://www.airliquide.com/group/press-releases-news/2026-02-20/2025-record-performance-and-confident-its-transformation-dynamic-air-liquide-confirms-its-growth",
+      "abgerufen": "2026-12-13"
+    },
+    {
+      "titel": "Air Products: Umsatz je Geschäftsjahr laut SEC-Daten (2025: 12,04 Mrd. $)",
+      "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0000002969/us-gaap/Revenues.json",
+      "abgerufen": "2026-12-13"
+    }
   ]
 }

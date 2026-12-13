@@ -1,15 +1,24 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "CRWD",
-  "stand": "2026-12-09",
+  "stand": "2026-12-13",
   "datenstand": "2026-10-31",
   "hook": "Ein kleines Programm auf Millionen Rechnern – bezahlt im *Abo*.",
   "satz": "Ein Anbieter von IT-Sicherheit aus der Cloud, dessen Software Falcon Laptops, Server und Zugänge von Unternehmen überwacht und Angriffe stoppt.",
   "karte": "IT-Sicherheit aus der Cloud",
   "bausteine": [
-    { "icon": "shield", "name": "Geräteschutz" },
-    { "icon": "cloud", "name": "Cloud-Software" },
-    { "icon": "eye", "name": "Überwachung" }
+    {
+      "icon": "shield",
+      "name": "Geräteschutz"
+    },
+    {
+      "icon": "cloud",
+      "name": "Cloud-Software"
+    },
+    {
+      "icon": "eye",
+      "name": "Überwachung"
+    }
   ],
   "schaetzfrage": {
     "frage": "Wie viel vom Umsatz kommt bei CrowdStrike aus Abos?",
@@ -18,25 +27,151 @@
     "text": "4,56 von 4,81 Mrd. $ Umsatz waren im Geschäftsjahr 2026 Abo-Erlöse. Der Rest sind Dienstleistungen."
   },
   "staerken": [
-    { "icon": "loop", "titel": "Fast nur Abo-Erlöse", "kurz": "6,26 Mrd. $ jährlich laufende Verträge.", "text": "Die jährlich wiederkehrenden Erlöse (ARR) lagen am 31.10.2026 bei 6,26 Mrd. $, 27 % mehr als ein Jahr zuvor. Im Quartal kamen 419 Mio. $ neu hinzu, so viel wie nie zuvor." },
-    { "icon": "box", "titel": "Kunden buchen Module dazu", "kurz": "Jeder zweite nutzt sechs oder mehr.", "text": "Die Plattform Falcon besteht aus vielen Modulen. 52 % der Abo-Kunden nutzten am 31.10.2026 sechs oder mehr davon, 26 % sogar acht oder mehr." },
-    { "icon": "wallet", "titel": "Hoher Geldzufluss", "kurz": "1,24 Mrd. $ freier Cashflow.", "text": "Im Geschäftsjahr 2026 blieben 1,24 Mrd. $ freier Cashflow, auch weil Kunden ihre Abos meist im Voraus bezahlen." }
+    {
+      "icon": "loop",
+      "titel": "Fast nur Abo-Erlöse",
+      "kurz": "6,26 Mrd. $ jährlich laufende Verträge.",
+      "text": "Die jährlich wiederkehrenden Erlöse (ARR) lagen am 31.10.2026 bei 6,26 Mrd. $, 27 % mehr als ein Jahr zuvor. Im Quartal kamen 419 Mio. $ neu hinzu, so viel wie nie zuvor."
+    },
+    {
+      "icon": "box",
+      "titel": "Kunden buchen Module dazu",
+      "kurz": "Jeder zweite nutzt sechs oder mehr.",
+      "text": "Die Plattform Falcon besteht aus vielen Modulen. 52 % der Abo-Kunden nutzten am 31.10.2026 sechs oder mehr davon, 26 % sogar acht oder mehr."
+    },
+    {
+      "icon": "wallet",
+      "titel": "Hoher Geldzufluss",
+      "kurz": "1,24 Mrd. $ freier Cashflow.",
+      "text": "Im Geschäftsjahr 2026 blieben 1,24 Mrd. $ freier Cashflow, auch weil Kunden ihre Abos meist im Voraus bezahlen."
+    }
   ],
   "risiken": [
-    { "icon": "bolt", "titel": "Fehler mit großer Reichweite", "kurz": "Ein Update legte 2024 Rechner lahm.", "text": "Im Juli 2024 ließ ein fehlerhaftes Update weltweit Millionen Windows-Rechner abstürzen. Die Software sitzt tief im System, Fehler wirken deshalb breit." },
-    { "icon": "scale", "titel": "Große Übernahme geplant", "kurz": "Zscaler soll gegen Aktien kommen.", "text": "Am 22.11.2026 vereinbarte CrowdStrike die Übernahme des Sicherheitsanbieters Zscaler, bezahlt mit eigenen Aktien. Die Zscaler-Aktionäre und Kartellbehörden müssen noch zustimmen." },
-    { "icon": "users", "titel": "Harter Wettbewerb", "kurz": "Microsoft und andere bieten Ähnliches.", "text": "Microsoft, Palo Alto Networks und SentinelOne bieten vergleichbaren Schutz an, teils im Paket mit anderer Software, die Kunden ohnehin nutzen." }
+    {
+      "icon": "bolt",
+      "titel": "Fehler mit großer Reichweite",
+      "kurz": "Ein Update legte 2024 Rechner lahm.",
+      "text": "Im Juli 2024 ließ ein fehlerhaftes Update weltweit Millionen Windows-Rechner abstürzen. Die Software sitzt tief im System, Fehler wirken deshalb breit."
+    },
+    {
+      "icon": "scale",
+      "titel": "Große Übernahme geplant",
+      "kurz": "Zscaler soll gegen Aktien kommen.",
+      "text": "Am 22.11.2026 vereinbarte CrowdStrike die Übernahme des Sicherheitsanbieters Zscaler, bezahlt mit eigenen Aktien. Die Zscaler-Aktionäre und Kartellbehörden müssen noch zustimmen."
+    },
+    {
+      "icon": "users",
+      "titel": "Harter Wettbewerb",
+      "kurz": "Microsoft liegt beim Marktanteil vorn.",
+      "text": "Microsoft führt laut IDC den Markt für Endpunkt-Sicherheit an (28,6 % Anteil 2024). Auch Palo Alto Networks und SentinelOne zählen zu den Rivalen."
+    }
   ],
   "quiz": {
     "frage": "Wie heißt die Sicherheitsplattform von CrowdStrike?",
-    "optionen": ["Falcon", "Defender", "Cortex"],
+    "optionen": [
+      "Falcon",
+      "Defender",
+      "Cortex"
+    ],
     "richtig": 0,
     "text": "Falcon. Defender gehört zu Microsoft, Cortex zu Palo Alto Networks."
   },
+  "geschaeft": {
+    "schritte": [
+      {
+        "icon": "users",
+        "titel": "Wer zahlt",
+        "text": "Über 88.000 Organisationen, direkt und über Partner; kein Einzelkunde ist laut Bericht entscheidend."
+      },
+      {
+        "icon": "shield",
+        "titel": "Wofür",
+        "text": "Die Falcon-Plattform schützt Rechner, Cloud und Zugänge; über 30 Module bauen auf einem Sensor auf."
+      },
+      {
+        "icon": "loop",
+        "titel": "Wie das Geld fließt",
+        "text": "Abo über ein bis drei Jahre, meist zu Beginn berechnet; der Erlös wird über die Laufzeit verteilt."
+      }
+    ],
+    "beleg": [
+      4
+    ]
+  },
+  "burggraben": {
+    "fall": "nische",
+    "arten": [],
+    "satz": "Ein Sensor, weitere Module leicht zuschaltbar: 52 % der Abo-Kunden nutzen sechs oder mehr; Umsatz je Bestandskunde 115 % des Vorjahres.",
+    "vergleich": [
+      {
+        "name": "Microsoft",
+        "text": "Laut IDC 2024 Platz 1 bei Endpunkt-Sicherheit mit 28,6 % Anteil, nach 25,8 % im Jahr 2023 (Angabe von Microsoft)."
+      },
+      {
+        "name": "Palo Alto Networks",
+        "text": "Plattform-Rivale; übernahm 2026 CyberArk für 25 Mrd. $ (CSO Online, 23.11.2026)."
+      }
+    ],
+    "beleg": [
+      4,
+      1,
+      5,
+      6
+    ]
+  },
+  "zuletzt": [
+    {
+      "datum": "2026-11-23",
+      "art": "ergebnis",
+      "text": "CrowdStrike meldet für das Quartal bis 31.10.2026 1,58 Mrd. $ Umsatz, plus 28 %; ARR 6,26 Mrd. $.",
+      "beleg": [
+        1
+      ]
+    },
+    {
+      "datum": "2026-11-22",
+      "art": "uebernahme",
+      "text": "CrowdStrike vereinbart die Übernahme von Zscaler: 1,135 CrowdStrike-Aktien je Zscaler-Aktie; Aktionäre und Behörden müssen zustimmen.",
+      "beleg": [
+        2
+      ]
+    }
+  ],
   "belege": [
-    { "titel": "CrowdStrike: Ergebnisse viertes Quartal und Geschäftsjahr 2026 (Form 8-K, Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/1535527/000153552726000007/crwd-20260303xex991.htm", "abgerufen": "2026-12-06" },
-    { "titel": "CrowdStrike: Ergebnisse drittes Quartal Geschäftsjahr 2027 (8-K, Exhibit 99.1, 23.11.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1535527/000153552726000035/crwd-20261123xex991.htm", "abgerufen": "2026-12-09" },
-    { "titel": "CrowdStrike: 8-K zum Fusionsvertrag mit Zscaler (22.11.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1535527/000110465926130785/tm2630454d1_8k.htm", "abgerufen": "2026-12-09" },
-    { "titel": "CrowdStrike: Form 10-Q zum Quartal bis 31.10.2026 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1535527/000153552726000038/crwd-20261031.htm", "abgerufen": "2026-12-09" }
+    {
+      "titel": "CrowdStrike: Ergebnisse viertes Quartal und Geschäftsjahr 2026 (Form 8-K, Anlage 99.1)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1535527/000153552726000007/crwd-20260303xex991.htm",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "CrowdStrike: Ergebnisse drittes Quartal Geschäftsjahr 2027 (8-K, Exhibit 99.1, 23.11.2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1535527/000153552726000035/crwd-20261123xex991.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "CrowdStrike: 8-K zum Fusionsvertrag mit Zscaler (22.11.2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1535527/000110465926130785/tm2630454d1_8k.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "CrowdStrike: Form 10-Q zum Quartal bis 31.10.2026 (SEC)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1535527/000153552726000038/crwd-20261031.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "CrowdStrike: Jahresbericht Geschäftsjahr 2026 (Form 10-K, Kunden, Abo-Modell, Wettbewerb)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1535527/000153552726000010/crwd-20260131.htm",
+      "abgerufen": "2026-12-13"
+    },
+    {
+      "titel": "Microsoft: Platz 1 beim Marktanteil für Endpunkt-Sicherheit laut IDC 2024, 28,6 % (27.08.2025)",
+      "url": "https://www.microsoft.com/en-us/security/blog/?p=141891",
+      "abgerufen": "2026-12-13"
+    },
+    {
+      "titel": "CSO Online: CrowdStrike und Zscaler, Wettbewerb mit Palo Alto Networks (23.11.2026)",
+      "url": "https://www.csoonline.com/article/4252013/crowdstrike-buys-missing-network-security-piece-in-43-9b-zscaler-deal.html",
+      "abgerufen": "2026-12-13"
+    }
   ]
 }
