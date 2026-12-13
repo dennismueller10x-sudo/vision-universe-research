@@ -5,7 +5,9 @@ import {createHash} from 'node:crypto';
 const digest = file => createHash('sha256').update(readFileSync(file)).digest('hex').slice(0,16);
 export function versionConsumerAssets(release) {
  const changed=[];
- for(const route of ['discover/index.html','quant/index.html']){
+ // Die Aktienanalyse (/aktie/) ist seit 13.12.2026 der einzige Verbraucher; ihre Einbindung von
+ // rollout.js prueft products/aktie/tests/unternehmen.test.mjs (UN-5), das bei jeder Aenderung unter aktie/ laeuft.
+ for(const route of ['aktie','discover','quant'].map(dir=>dir+'/index.html')){
   const file=resolve(release,route);if(!existsSync(file))continue;
   const original=readFileSync(file,'utf8');
   let html=original.replace(/((?:src|href)=["'])(\/(?:company-intelligence\/(?:api\/contract\.js|ui\/stock-section\.(?:js|css)|config\/rollout\.js)|discover\/ui\/detail\.js))(?:\?[^"']*)?(["'])/g,(_,before,path,after)=>{

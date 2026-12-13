@@ -91,7 +91,7 @@
   /* Das Live-Abonnement der Aktienseite - eines je Seite, gekuendigt,
      sobald die naechste Seite gezeichnet wird. */
   var detailAbo = null;
-  var detailResize = null; var intelligenceDispose = null;
+  var detailResize = null;
 
   /* V4 §13: die lange Wochenreihe (5J, Max) aus der Historienablage, wenn
      der Build sie am Titel nennt. Fehlt sie, bleiben 5J und Max ehrlich
@@ -165,7 +165,7 @@ var series = detail.series || {}; if (detail.region === "EUROPE" && series.sourc
   /* =================================================================== */
   function render(root, detail, options) {
     options = options || {};
-    var state = createState(detail); if (intelligenceDispose) { intelligenceDispose(); intelligenceDispose = null; }
+    var state = createState(detail);
     S.clear(root);
     if (detailAbo) { detailAbo(); detailAbo = null; }
     if (detailResize) { global.removeEventListener("resize", detailResize); detailResize = null; }
@@ -230,7 +230,7 @@ var series = detail.series || {}; if (detail.region === "EUROPE" && series.sourc
        Chancen und Risiken, weiter entdecken - und erst dann die Analyse. */
     var DF = D.DetailFundamentals || {};
     var kapitel = function (node) { if (node) root.appendChild(node); };
-    var ciMount = function (host) { if (global.VUCompanyIntelligenceStock && detail.region !== "EUROPE") intelligenceDispose = global.VUCompanyIntelligenceStock.mount(host, detail.symbol); };
+    /* Unternehmensmeldungen (Company Intelligence) stehen seit 13.12.2026 nur noch in der Aktienanalyse /aktie/#/<T>/analyse. */
     /* Redesign 2027 (Folie D09): unter Kopf und Chart der Überblick nach dem Mockup (discover/ui/overview.js).
        Die bisherigen Kapitel (Belege, Fundamental Journey, Bewertung im Detail, Analyse, weitere Nachbarn) bleiben
        vollständig erreichbar – gebündelt in der Profi-Ansicht „Alle Kennzahlen“ (PRO). Nichts fällt weg. */
@@ -245,11 +245,8 @@ var series = detail.series || {}; if (detail.region === "EUROPE" && series.sourc
         .concat(detail.region === "EUROPE" ? [] : [belege(detail), panels(detail), technicalIntelligence(detail)])
         .concat([DF.nextDiscovery && DF.nextDiscovery(detail, options)])
         .forEach(function (node) { if (node) profi.appendChild(node); });
-      /* Unternehmensmeldungen (Company Intelligence) ebenfalls in der Profi-Ansicht; ein leerer Block entfällt oben (D09). */
-      ciMount(profi);
       kapitel(profi);
     } else {
-    ciMount(root);
     kapitel(why(detail));
     kapitel(ueberblick(detail));
     kapitel(unternehmen(detail));
@@ -2255,7 +2252,6 @@ var series = detail.series || {}; if (detail.region === "EUROPE" && series.sourc
     options = options || {};
     var inst = result.instrument;
     var caps = result.capabilities || {};
-    if (intelligenceDispose) { intelligenceDispose(); intelligenceDispose = null; }
     S.clear(root);
     root.removeAttribute("data-world");
 
@@ -2280,10 +2276,6 @@ var series = detail.series || {}; if (detail.region === "EUROPE" && series.sourc
           "führt keine Namen; angezeigt wird deshalb das Kürzel." })
     ]);
     root.appendChild(kopf);
-    // The same approved issuer experience also belongs on the existing Master
-    // detail path. Price-series availability is independent of SEC/IR content.
-    if (global.VUCompanyIntelligenceStock) intelligenceDispose = global.VUCompanyIntelligenceStock.mount(root, inst.symbol);
-    var intelligenceModules = global.VUCompanyIntelligenceRollout?.eligibility?.[inst.symbol]?.modules || {};
 
     /* Stammdaten. Jede Zeile ist eine Angabe aus dem Master, keine
        abgeleitete Aussage. */
@@ -2319,7 +2311,7 @@ var series = detail.series || {}; if (detail.region === "EUROPE" && series.sourc
        "Discover führt für diesen Titel keine Kursreihe."],
       ["Kursstand", caps.HAS_PRICE_SNAPSHOT,
        "Discover führt für diesen Titel keinen Kursstand. Liegt ein Schlusskurs vor, zeigt ihn die Aktienübersicht."],
-      ["Geschäftszahlen", caps.HAS_FUNDAMENTALS || intelligenceModules.financials,
+      ["Geschäftszahlen", caps.HAS_FUNDAMENTALS,
        inst.cik
          ? "Für diesen Titel liegen noch keine aufbereiteten Geschäftszahlen vor."
          : "Für diesen Titel gibt es keine Pflichtmeldungen bei der US-Börsenaufsicht, aus denen Geschäftszahlen stammen könnten."],

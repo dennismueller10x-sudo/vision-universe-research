@@ -346,6 +346,9 @@
       '<div class="k-fl k-g8"><div class="k-hud" style="width:30px;height:30px;border-radius:9px">' + (R ? R.svg("play", 17) : D.icon("fundamental", 17)) + '</div><b class="k-sm">Aktienanalyse</b></div>' +
       '<div class="k-f1 k-fl" style="justify-content:center;padding:6px 0">' + g + "</div>" + tonePill(parts.join(" · "), "plain") + "</a>";
   }
+  /* Aktien nur aus dem Stamm (kein Discover-Detail): die Aktienanalyse zeigt dann allein die Company-Intelligence-Kapitel,
+     sofern die Auslieferung sie freigibt; der Name kommt aus dem geprüften Profil. */
+  function masterView(ticker, name) { return { ticker: ticker, name: name || ticker, short: name || ticker, what: "", news: [], similar: [] }; }
   /* Unternehmensdaten (Company Intelligence) nur in der Aktienanalyse laden; Freigabe je Aktie und Teil aus der
      Auslieferung (company-intelligence/config/rollout.js), Prüfung der Lieferung in company-intelligence/api/contract.js. */
   function loadCompany(st) {
@@ -353,11 +356,14 @@
     st.ciAsked = true;
     if (!U || !CI || !CIR || !CIR.enabled(st.ticker, {})) return;
     var ex = CIR.eligibility ? CIR.eligibility[st.ticker] : null;
+    st.ci = { state: "LOADING" };
+    function done(ci) { if (state !== st) return; st.ci = ci; if (st.mode === "analyse") fillAnalyse(); }
     CI.load(st.ticker, { enabled: true, base: CIR.base, expectedGeneration: CIR.stage === 1 ? CIR.expectedGeneration : undefined }).then(function (p) {
-      if (state !== st || !p || p.state !== "AVAILABLE" || (ex && p.companyId !== ex.companyId)) return;
+      if (!p || p.state !== "AVAILABLE" || (ex && p.companyId !== ex.companyId)) return done({ state: "UNAVAILABLE", reason: p && p.reason });
       st.company = U.build(p, { modules: ex ? ex.modules : null });
-      if (st.mode === "analyse") fillAnalyse();
-    }, function () { /* ohne Unternehmensdaten bleibt die Analyse vollständig */ });
+      if (st.masterOnly && st.company.name) st.view = masterView(st.ticker, st.company.name);
+      done({ state: "AVAILABLE", companyId: p.companyId, generatedAt: p.generatedAt });
+    }, function () { done({ state: "UNAVAILABLE" }); });
   }
   function anMark(s) { return esc(s).replace(/\*([^*]{2,60})\*/g, "<mark>$1</mark>"); }
   /* Held: das Reel. Titel ist die Schätzfrage des Reels (die Frage in Grün), sonst der Hook. */
@@ -427,12 +433,12 @@
   function anNews(co) {
     if (!co || (!co.next && !co.news.length && !co.changes.length)) return "";
     var D2 = U.day, body = "";
-    if (co.next) body += '<div class="ak-an-next"><span>Als Nächstes</span><b>' + esc(co.next.kind) + (co.next.period ? " " + esc(co.next.period) : "") + "</b><small>" + esc(co.next.date) + (co.next.estimated ? " · nach dem bisherigen Rhythmus geschätzt" : "") + "</small></div>";
+    if (co.next) body += '<div class="ak-an-next ci-event"><span>Als Nächstes' + (co.next.estimated ? ' <em class="ci-pill">Geschätzt</em>' : "") + "</span><b>" + esc(co.next.kind) + (co.next.period ? " " + esc(co.next.period) : "") + "</b><small>" + esc(co.next.date) + (co.next.estimated ? " · nach dem bisherigen Rhythmus geschätzt" : "") + "</small></div>";
     body += co.news.slice(0, 4).map(function (n) {
-      return '<a class="ak-an-news k-tap" href="' + esc(n.url) + '" target="_blank" rel="noopener noreferrer"><span class="ak-an-meta">' + esc(D2(n.date)) + " · " + esc(n.type) + (n.source ? " · " + esc(n.source) : "") + '</span><b lang="' + esc(n.lang) + '">' + esc(n.title) + " ↗</b></a>";
+      return '<a class="ak-an-news ci-story k-tap" data-intelligence-type="' + esc(n.eventType || "NEWS") + '" href="' + esc(n.url) + '" target="_blank" rel="noopener noreferrer"><span class="ak-an-meta">' + esc(D2(n.date)) + " · " + esc(n.type) + (n.source ? " · " + esc(n.source) : "") + '</span><b lang="' + esc(n.lang) + '">' + esc(n.title) + " ↗</b></a>";
     }).join("");
     if (co.changes.length) body += '<div class="ak-an-chg"><div class="ak-an-lab"><span>Was sich verändert hat' + (co.period ? " · " + esc(co.period) : "") + "</span></div>" + co.changes.map(function (c) {
-      return '<div class="ak-an-cr"><span>' + esc(c.label) + "</span><span>" + esc(c.from) + " → <b>" + esc(c.to) + '</b></span><span class="' + (c.up ? "u" : "d") + '">' + esc(c.word) + "</span></div>";
+      return '<div class="ak-an-cr ci-change"><span>' + esc(c.label) + "</span><span>" + esc(c.from) + " → <b>" + esc(c.to) + '</b></span><span class="' + (c.up ? "u" : "d") + '">' + esc(c.word) + "</span></div>";
     }).join("") + "</div>";
     return anSec("ak-an-news", "04", "Aktuell", "Was gerade <mark>passiert.</mark>", body);
   }
@@ -446,25 +452,29 @@
     if (edgar) rows.push(["SEC", "Alle Berichte bei der SEC", "EDGAR", edgar]);
     var bel = (c && c.belege || []).filter(function (b) { return b && b.url && /^https:\/\//.test(b.url); });
     if (!rows.length && !bel.length) return "";
-    var body = rows.map(function (r) { return '<a class="ak-an-doc k-tap" href="' + esc(r[3]) + '" target="_blank" rel="noopener noreferrer"><em>' + esc(r[0]) + "</em><b>" + esc(r[1]) + "</b><span>" + esc(r[2]) + " ↗</span></a>"; }).join("") +
+    var body = rows.map(function (r) { return '<a class="ak-an-doc ci-doc k-tap" href="' + esc(r[3]) + '" target="_blank" rel="noopener noreferrer"><em>' + esc(r[0]) + "</em><b>" + esc(r[1]) + "</b><span>" + esc(r[2]) + " ↗</span></a>"; }).join("") +
       (bel.length ? '<details class="ak-an-bel"><summary>Quellen des Reels · ' + bel.length + "</summary>" + bel.map(function (b) { return '<a href="' + esc(b.url) + '" target="_blank" rel="noopener noreferrer">' + esc(b.titel || b.url) + " ↗</a>"; }).join("") + "</details>" : "");
     return anSec("ak-an-docs", "05", "Quellen", "Berichte und <mark>Quellen.</mark>", body);
   }
   function analyseHtml(v) {
     var st = state, c = st.reelContent, t = encodeURIComponent(v.ticker), co = st.company;
     var lead = (c && c.satz) || v.what || "", hero = anHero(st, v);
-    var more = co && co.profile && co.profile.text ? '<details class="ak-an-more k-px"><summary>Mehr zum Unternehmen</summary><p lang="de">' + esc(co.profile.text) + "</p></details>" : "";
+    var more = co && co.profile && co.profile.text ? '<details class="ak-an-more k-px"><summary>Mehr zum Unternehmen</summary><p class="ci-profile" lang="de">' + esc(co.profile.text) + "</p></details>" : "";
     var geld = st.flow ? '<section id="ak-an-geld" class="ak-an-s"><div class="ak-an-no k-px">02 · Geldfluss</div><div id="ak-gf-slot" hidden></div></section>' : "";
-    var secs = [anSparten(st, v), geld, anFall(c, v), anNews(co), anDocs(st)];
+    var secs = [anSparten(st, v), geld, anFall(c, v), anNews(co), anDocs(st)], ci = st.ci;
     var NAV = [["ak-an-gesch", "Geschäft"], ["ak-an-geld", "Geld"], ["ak-an-sr", "Stärken"], ["ak-an-news", "Aktuell"], ["ak-an-docs", "Quellen"]];
     var nav = NAV.filter(function (x, i) { return secs[i]; }).map(function (x) { return '<a class="k-tap" href="#' + x[0] + '" data-ak-an-go="' + x[0] + '">' + x[1] + "</a>"; }).join("");
     return '<div class="ak-an">' +
-      '<div class="k-px ak-an-top"><a class="ak-an-back k-tap" href="#/' + t + '">‹ ' + esc(v.short) + '</a><span class="ak-an-tk">' + esc(v.ticker) + "</span></div>" +
+      '<div class="k-px ak-an-top"><a class="ak-an-back k-tap" href="' + (st.masterOnly ? '/discover/#/suche">‹ Suche' : '#/' + t + '">‹ ' + esc(v.short)) + '</a><span class="ak-an-tk">' + esc(v.ticker) + "</span></div>" +
       (hero ? '<div class="ak-an-hw"><h1 class="ak-sr">Aktienanalyse ' + esc(v.name) + "</h1>" + hero + "</div>" : '<h1 class="ak-an-h k-px">' + esc(v.name) + "</h1>") +
       (lead ? '<p class="ak-an-lead k-px">' + esc(lead) + "</p>" : "") + more + anFacts(st.src.detail) + anBox(st, v) +
       (nav ? '<nav class="ak-an-nav" aria-label="Kapitel der Aktienanalyse"><div>' + nav + "</div></nav>" : "") +
-      secs.join("") +
-      '<p class="ak-an-ft k-px">Zahlen aus den Berichten des Unternehmens an die SEC' + (co && co.generatedAt ? ", Meldungen Stand " + esc(U.day(co.generatedAt)) : "") + ". Keine Empfehlung.</p></div>";
+      secs.slice(0, 3).join("") +
+      /* Marke für die Live-Prüfung der Auslieferung (scripts/company_intelligence/*-qa.mjs): nur wenn die Auslieferung die
+         Unternehmensdaten für diese Aktie freigibt; Zustand, Firma und Datenstand wie bisher am Kapitel. */
+      (ci ? '<div class="ci-company-intelligence" data-experience="aktie" data-state="' + esc(ci.state) + '"' + (ci.companyId ? ' data-company-id="' + esc(ci.companyId) + '" data-generated-at="' + esc(ci.generatedAt) + '"' : "") + ' aria-busy="' + (ci.state === "LOADING") + '">' +
+        (ci.state === "UNAVAILABLE" ? '<p class="ak-an-ft k-px">Unternehmensmeldungen sind derzeit nicht verfügbar. Bitte später erneut versuchen.</p>' : "") + secs[3] + secs[4] + "</div>" : secs[3] + secs[4]) +
+      '<p class="ak-an-ft k-px">' + (st.masterOnly ? "Angaben" : "Zahlen") + ' aus den Berichten des Unternehmens an die SEC' + (co && co.generatedAt ? ", Meldungen Stand " + esc(U.day(co.generatedAt)) : "") + ". Keine Empfehlung.</p></div>";
   }
   function fillAnalyse() {
     var st = state, v = st.view, y = root.scrollY;
@@ -618,7 +628,11 @@
     root.scrollTo(0, 0);
     S.data.load(ticker).then(function (src) {
       if (state !== st) return;
-      if (!src.detail && !src.watch) { st.pending = null; clearContext(ticker); blank("Keine Daten zu " + ticker, "Für dieses Kürzel liegt keine Aktie vor."); return; }
+      if (!src.detail && !src.watch) {
+        st.pending = null;
+        if (U && CI && CIR && CIR.enabled(ticker, {})) { st.masterOnly = true; st.mode = "analyse"; st.src = { detail: null }; st.view = masterView(ticker); fillAnalyse(); return; }
+        clearContext(ticker); blank("Keine Daten zu " + ticker, "Für dieses Kürzel liegt keine Aktie vor."); return;
+      }
       st.src = src; st.view = S.model.summarize(src);
       fill();
       if (S.data.sessionQuote) S.data.sessionQuote(ticker, st.view.price).then(function (q) { if (state !== st || !q) return; st.quote = q; paintHead(); });
@@ -642,7 +656,7 @@
       doc.documentElement.setAttribute("data-state", "PAGE");
       /* Dieselbe Aktie (z. B. nach dem Schließen des Fensters oder #/<T> → #/<T>/<modul>): nicht neu laden, nur das Fenster. */
       if (state && state.ticker === r.ticker && state.view) {
-        var mode = r.mod === "analyse" ? "analyse" : "page";
+        var mode = r.mod === "analyse" || state.masterOnly ? "analyse" : "page";
         if (mode !== state.mode) { state.mode = mode; root.scrollTo(0, 0); fill(); }
         if (r.mod && r.mod !== "analyse") { state.pending = r.mod; openPending(); }
         return;

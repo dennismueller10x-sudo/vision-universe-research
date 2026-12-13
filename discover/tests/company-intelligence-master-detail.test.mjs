@@ -11,11 +11,13 @@ function setup(){
 }
 const result={instrument:{symbol:'APD',instrumentId:'vu_379152615958e3',issuerId:'iss_cik_0000002969',companyName:'Air Products and Chemicals',securityType:'COMMON_STOCK',exchange:'NYSE',mic:'XNYS',active:true,cik:'0000002969'},capabilities:{HAS_FUNDAMENTALS:false,HAS_PRICE_HISTORY:false}};
 function text(n){return [n.text||'',...(n.children||[]).map(text)].join('');}
-test('Master-only Discover path reuses issuer intelligence and preserves price/access capability rules',()=>{
- const f=setup();f.render(f.root,result);assert.deepEqual(f.mounted,['APD']);assert.equal(result.capabilities.HAS_FUNDAMENTALS,false);assert.equal(result.capabilities.HAS_PRICE_HISTORY,false);
- assert(text(f.root).includes('Kursverlauf liegt nicht vor'));assert(text(f.root).includes('Geschäftszahlen liegt vor'));assert(f.root.children.findIndex(n=>n.class==='same-intelligence-component')<f.root.children.findIndex(n=>n.children?.some(c=>c.text==='Stammdaten')));
- f.render(f.root,{...result,instrument:{...result.instrument,symbol:'AAPL'}});assert.equal(f.disposed(),1);assert.deepEqual(f.mounted,['APD','AAPL']);
+// 13.12.2026: Company Intelligence steht nur noch in der Aktienanalyse (/aktie/#/<T>/analyse). Der Master-only-Pfad von
+// Discover mountet nichts mehr, auch wenn die alten globalen Module noch geladen waeren, und haelt die Faehigkeitsregeln.
+test('Master-only Discover path mounts no company intelligence and preserves price/access capability rules',()=>{
+ const f=setup();f.render(f.root,result);assert.deepEqual(f.mounted,[]);assert.equal(result.capabilities.HAS_FUNDAMENTALS,false);assert.equal(result.capabilities.HAS_PRICE_HISTORY,false);
+ assert(text(f.root).includes('Kursverlauf liegt nicht vor'));assert(text(f.root).includes('Geschäftszahlen liegt nicht vor'));assert(text(f.root).includes('Stammdaten'));
+ f.render(f.root,{...result,instrument:{...result.instrument,symbol:'AAPL'}});assert.equal(f.disposed(),0);assert.deepEqual(f.mounted,[]);
 });
-test('Master-only Discover remains usable when intelligence is unavailable or disabled',()=>{
+test('Master-only Discover remains usable without any intelligence module',()=>{
  const f=setup();delete f.context.window.VUCompanyIntelligenceStock;delete f.context.window.VUCompanyIntelligenceRollout;f.render(f.root,result);assert.deepEqual(f.mounted,[]);assert(text(f.root).includes('Geschäftszahlen liegt nicht vor'));assert(text(f.root).includes('Stammdaten'));
 });

@@ -68,3 +68,21 @@ test("UN-4: Aktienanalyse lädt die Unternehmensdaten nur über Vertrag und Frei
   for (const s of ["/company-intelligence/api/contract.js", "/company-intelligence/config/rollout.js", "/aktie/unternehmen.js"]) assert.ok(html.includes('src="' + s), s);
   assert.ok(html.indexOf("/aktie/unternehmen.js") < html.indexOf("/aktie/app.js"));
 });
+
+test('UN-5 · die Aktienseite bindet Vertrag und Rollout so ein, dass Kill-Switch und Versionierung sie erreichen', async () => {
+  const { readFileSync, mkdtempSync, mkdirSync, writeFileSync, rmSync } = await import('node:fs');
+  const { tmpdir } = await import('node:os');
+  const { join } = await import('node:path');
+  const html = readFileSync(new URL('../../../aktie/index.html', import.meta.url), 'utf8');
+  for (const p of ['/company-intelligence/api/contract.js', '/company-intelligence/config/rollout.js']) assert.ok(html.includes('<script src="' + p + '"'), p);
+  const { versionConsumerAssets } = await import('../../../scripts/company_intelligence/version-consumer-assets.mjs');
+  const out = mkdtempSync(join(tmpdir(), 'aktie-version-'));
+  try {
+    for (const p of ['aktie/index.html', 'company-intelligence/config/rollout.js', 'company-intelligence/api/contract.js']) {
+      mkdirSync(join(out, p, '..'), { recursive: true });
+      writeFileSync(join(out, p), readFileSync(new URL('../../../' + p, import.meta.url)));
+    }
+    assert.deepEqual(versionConsumerAssets(out), ['aktie/index.html']);
+    assert.match(readFileSync(join(out, 'aktie', 'index.html'), 'utf8'), /<script src="\/company-intelligence\/config\/rollout\.js\?v=[a-f0-9]{16}"/);
+  } finally { rmSync(out, { recursive: true, force: true }); }
+});
