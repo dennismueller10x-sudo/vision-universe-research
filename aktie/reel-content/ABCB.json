@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "ABCB",
-  "stand": "2026-12-09",
+  "stand": "2026-12-13",
   "datenstand": "2026-09-30",
   "hook": "Eine Regionalbank, die fast jeden achten Dollar mit *Hypotheken* verdient.",
   "satz": "Eine Regionalbank aus Atlanta mit 163 Filialen im Südosten der USA: Kredite, Einlagen und ein großes Hypothekengeschäft.",
@@ -41,6 +41,24 @@
     "richtig": 0,
     "text": "Ameris sitzt in Atlanta, Georgia, und betreibt 163 Filialen im Südosten der USA."
   },
+  "geschaeft": {
+    "schritte": [
+      { "icon": "users", "titel": "Wer zahlt", "text": "Privat- und Firmenkunden im Südosten: Kreditnehmer zahlen Zinsen, Kontoinhaber Gebühren." },
+      { "icon": "bank", "titel": "Wofür", "text": "Konten, Kredite und Baufinanzierung über 163 Filialen, dazu Finanzierung von Versicherungsprämien." },
+      { "icon": "pct", "titel": "Wie das Geld fließt", "text": "Vor allem die Zinsspanne (78 % der Erträge 2025), dazu Hypotheken (12 %) und Gebühren (10 %)." }
+    ],
+    "beleg": [1, 0]
+  },
+  "burggraben": {
+    "fall": "nische",
+    "arten": ["kosten"],
+    "satz": "Viel Geld liegt ohne Zinsen auf Girokonten: 29,2 % der Einlagen kosten nichts, die Zinsmarge war im 3. Quartal 2026 mit 3,87 % höher als die der Branche (3,39 %).",
+    "beleg": [3, 7]
+  },
+  "zuletzt": [
+    { "datum": "2026-11-16", "art": "uebernahme", "text": "Ameris vereinbart, die Bank of Central Florida (1,2 Mrd. $ Bilanzsumme) gegen Aktien zu übernehmen; Abschluss im 1. Quartal 2027 erwartet.", "beleg": [6] },
+    { "datum": "2026-10-22", "art": "ergebnis", "text": "Drittes Quartal 2026: Gewinn 116,1 Mio. $ (1,73 $ je Aktie), Zinsmarge 3,87 %.", "beleg": [3] }
+  ],
   "belege": [
     { "titel": "Ameris Bancorp: Ergebnisse viertes Quartal und Rekord-Gesamtjahr 2025 (Pressemitteilung, Exhibit 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/351569/000035156926000003/exhibit991pressreleasedate.htm", "abgerufen": "2026-12-09" },
     { "titel": "Ameris Bancorp: Jahresbericht 2025 (Form 10-K)", "url": "https://www.sec.gov/Archives/edgar/data/351569/000035156926000050/abcb-20251231.htm", "abgerufen": "2026-12-09" },
@@ -48,6 +66,7 @@
     { "titel": "Ameris Bancorp: Ergebnisse drittes Quartal 2026 (Pressemitteilung, Exhibit 99.1, 22.10.2026)", "url": "https://www.sec.gov/Archives/edgar/data/351569/000035156926000156/exhibit991pressreleasedate.htm", "abgerufen": "2026-12-09" },
     { "titel": "Ameris Bancorp: Quartalsbericht Form 10-Q zum 30.09.2026", "url": "https://www.sec.gov/Archives/edgar/data/351569/000035156926000163/abcb-20260930.htm", "abgerufen": "2026-12-09" },
     { "titel": "Ameris Bancorp: Form 8-K vom 12.06.2026 (Urteil im Verfahren Byrne gegen Ameris Bank)", "url": "https://www.sec.gov/Archives/edgar/data/351569/000035156926000123/abcb-20260612.htm", "abgerufen": "2026-12-09" },
-    { "titel": "Ameris Bancorp: Fusionsvereinbarung mit Bank of Central Florida (Pressemitteilung, 16.11.2026)", "url": "https://www.sec.gov/Archives/edgar/data/351569/000035156926000166/ex991november162026pressre.htm", "abgerufen": "2026-12-09" }
+    { "titel": "Ameris Bancorp: Fusionsvereinbarung mit Bank of Central Florida (Pressemitteilung, 16.11.2026)", "url": "https://www.sec.gov/Archives/edgar/data/351569/000035156926000166/ex991november162026pressre.htm", "abgerufen": "2026-12-09" },
+    { "titel": "FDIC: Quarterly Banking Profile drittes Quartal 2026 (Gewinn, Kapitalrendite und Zinsmarge der US-Banken)", "url": "https://www.fdic.gov/news/speeches/2026/fdic-quarterly-banking-profile-third-quarter-2026", "abgerufen": "2026-12-13" }
   ]
 }
