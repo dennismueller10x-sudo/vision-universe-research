@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "CF",
-  "stand": "2026-12-09",
+  "stand": "2026-12-13",
   "datenstand": "2026-09-30",
   "hook": "Diese Firma macht aus *Erdgas* Dünger für die Felder.",
   "satz": "CF Industries stellt aus Erdgas Ammoniak und daraus Stickstoffdünger her, vor allem für Landwirte in Nordamerika.",
@@ -28,7 +28,7 @@
     "text": "Laut Jahresbericht machte Erdgas 2025 rund 34 % der gesamten Produktionskosten aus."
   },
   "staerken": [
-    { "icon": "bolt", "titel": "Günstiges Erdgas in Nordamerika", "kurz": "Der wichtigste Rohstoff ist dort billig.", "text": "Die meisten Werke stehen in den USA und Kanada. In den ersten neun Monaten 2026 kostete das Erdgas für die Produktion im Schnitt 3,63 $ je MMBtu." },
+    { "icon": "bolt", "titel": "Erdgas aus Nordamerika", "kurz": "Erdgas: 34 % der Kosten (2025).", "text": "Die meisten Werke stehen in den USA und Kanada. Erdgas kostete in den ersten neun Monaten 2026 im Schnitt 3,63 $ je MMBtu; Anbieter im Ausland haben teils noch günstigeres Gas." },
     { "icon": "up", "titel": "Hoher Gewinn", "kurz": "1,78 Mrd. $ in neun Monaten 2026.", "text": "Bei 6,07 Mrd. $ Umsatz verdiente CF in den ersten neun Monaten 2026 unterm Strich 1,78 Mrd. $. Für 612 Mio. $ kaufte die Firma 5,2 Mio. eigene Aktien zurück." },
     { "icon": "factory", "titel": "Neues Großwerk im Bau", "kurz": "Blue Point seit August 2026 im Bau.", "text": "In Louisiana baut CF mit JERA und Mitsui seit August 2026 das Ammoniakwerk Blue Point One für rund 3,7 Mrd. $; CF hält 40 %. Die Produktion soll 2029 beginnen." }
   ],
@@ -43,10 +43,31 @@
     "richtig": 0,
     "text": "Aus Erdgas entsteht Ammoniak, daraus werden die Stickstoffdünger gemacht."
   },
+  "geschaeft": {
+    "schritte": [
+      { "icon": "users", "titel": "Wer zahlt", "text": "Genossenschaften, Händler und Industrie; größter Abnehmer CHS mit rund 13 % des Umsatzes 2025." },
+      { "icon": "factory", "titel": "Wofür", "text": "Ammoniak, Harnstoff, UAN und Ammoniumnitrat, hergestellt aus Erdgas in eigenen Werken." },
+      { "icon": "wallet", "titel": "Wie das Geld fließt", "text": "Verkauf je Tonne; teils Anzahlungen der Abnehmer: 469 Mio. $ Ende September 2026." }
+    ],
+    "beleg": [0, 3]
+  },
+  "burggraben": {
+    "fall": "keiner",
+    "arten": [],
+    "satz": "Dünger ist austauschbar: Laut Bericht entscheidet vor allem der gelieferte Preis. Die operative Marge sprang von 4 % (2016) auf 48 % (2022) und lag 2025 bei 32 %.",
+    "begruendung": "Die hohen Gewinne folgen dem Düngerpreis, nicht einem Schutz: operative Marge 2016 nur 4 %, 2022 48 %, 2025 32 %. Der Bericht nennt den gelieferten Preis als Hauptmerkmal.",
+    "worauf": [
+      { "icon": "up", "titel": "Düngerpreis", "text": "Laut Bericht entscheidet vor allem der gelieferte Preis über den Absatz." },
+      { "icon": "bolt", "titel": "Erdgaspreis", "text": "Erdgas machte 2025 rund 34 % der Produktionskosten aus." },
+      { "icon": "globe", "titel": "Einfuhren", "text": "Hersteller aus Nahost, Trinidad, Afrika und Russland liefern nach Nordamerika, teils mit billigerem Gas." }
+    ],
+    "beleg": [0, 3, 4]
+  },
   "belege": [
     { "titel": "CF Industries Holdings: Jahresbericht 2025 (Form 10-K)", "url": "https://www.sec.gov/Archives/edgar/data/1324404/000132440426000007/cf-20251231.htm", "abgerufen": "2026-12-06" },
     { "titel": "CF Industries: Ergebnisse Gesamtjahr und viertes Quartal 2025 (Business Wire)", "url": "https://www.businesswire.com/news/home/20260218721950/en", "abgerufen": "2026-12-06" },
     { "titel": "CF Industries: Ergebnisse drittes Quartal 2026 (SEC Form 8-K, Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/1324404/000132440426000023/cf-11042026_ex991xearnings.htm", "abgerufen": "2026-12-09" },
-    { "titel": "CF Industries: Quartalsbericht Form 10-Q zum 30.09.2026 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1324404/000132440426000025/cf-20260930.htm", "abgerufen": "2026-12-09" }
+    { "titel": "CF Industries: Quartalsbericht Form 10-Q zum 30.09.2026 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1324404/000132440426000025/cf-20260930.htm", "abgerufen": "2026-12-09" },
+    { "titel": "CF Industries: Umsatz und operatives Ergebnis 2016 bis 2025 (SEC-Unternehmensdaten, XBRL)", "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001324404.json", "abgerufen": "2026-12-13" }
   ]
 }

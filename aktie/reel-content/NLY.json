@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "NLY",
-  "stand": "2026-12-09",
+  "stand": "2026-12-13",
   "datenstand": "2026-09-30",
   "hook": "Ein Immobilienkonzern, dem kein einziges *Haus* gehört.",
   "satz": "Annaly kauft mit geliehenem Geld Wertpapiere, hinter denen US-Hauskredite stehen, und lebt von der Spanne zwischen Zinsertrag und Finanzierungskosten.",
@@ -41,9 +41,9 @@
     },
     {
       "icon": "building",
-      "titel": "Größe am Markt",
-      "kurz": "106,5 Mrd. $ Portfolio.",
-      "text": "Annaly zählt zu den großen Hypotheken-REITs der USA. Im dritten Quartal 2026 holte die Firma über den laufenden Verkauf neuer Aktien 757 Mio. $ frisches Kapital."
+      "titel": "Intern geführt",
+      "kurz": "Keine externe Verwaltungsfirma.",
+      "text": "Annaly wird laut Jahresbericht intern geführt (212 Beschäftigte Ende 2025). Im dritten Quartal 2026 holte die Firma über den laufenden Verkauf neuer Aktien 757 Mio. $ frisches Kapital."
     }
   ],
   "risiken": [
@@ -76,6 +76,65 @@
     "richtig": 1,
     "text": "Annaly hält Wertpapiere auf US-Hauskredite, Ende September 2026 im Umfang von 106,5 Mrd. $."
   },
+  "geschaeft": {
+    "schritte": [
+      {
+        "icon": "home",
+        "titel": "Wer zahlt",
+        "text": "Hausbesitzer zahlen Zinsen; Annaly hält die Papiere, Agency-Papiere sind staatsnah abgesichert."
+      },
+      {
+        "icon": "bank",
+        "titel": "Wofür",
+        "text": "Ende 2025: 89 % Agency-Papiere, 7 % Wohnkredite und Kreditpapiere, 4 % Rechte zur Kreditverwaltung."
+      },
+      {
+        "icon": "loop",
+        "titel": "Wie das Geld fließt",
+        "text": "Zinsertrag minus Zinsaufwand: 2026 in neun Monaten 5,51 Mrd. $ Ertrag, 4,02 Mrd. $ Kosten."
+      }
+    ],
+    "beleg": [
+      4,
+      3
+    ]
+  },
+  "burggraben": {
+    "fall": "keiner",
+    "arten": [],
+    "satz": "Annaly nennt den Markt für Anlagen hart umkämpft und lebt von der Zinsspanne: in neun Monaten 2026 blieben 1,48 Mrd. $ netto von 5,51 Mrd. $ Zinsertrag.",
+    "worauf": [
+      {
+        "icon": "chart",
+        "titel": "Zinsspanne",
+        "text": "Ertrag der Papiere minus Kosten für Kredite und Absicherung; Zinsbewegungen verschieben den Wert."
+      },
+      {
+        "icon": "bank",
+        "titel": "Kurze Finanzierung",
+        "text": "Rückkaufvereinbarungen von 81,9 Mrd. $ Ende 2025, Laufzeit im Schnitt 35 Tage; 85,5 Mrd. $ am 30.09.2026."
+      },
+      {
+        "icon": "coin",
+        "titel": "REIT-Ausschüttung",
+        "text": "Annaly will mindestens 90 % des steuerpflichtigen Ergebnisses ausschütten; Kapital kommt oft über neue Aktien."
+      }
+    ],
+    "beleg": [
+      4,
+      3
+    ]
+  },
+  "zuletzt": [
+    {
+      "datum": "2026-10-02",
+      "art": "sonstiges",
+      "text": "Annaly löste am 1. Oktober 2026 alle 17,7 Mio. Vorzugsaktien der Serie I (6,75 %) ein.",
+      "beleg": [
+        5
+      ]
+    }
+  ],
   "belege": [
     {
       "titel": "Annaly Capital Management: Ergebnisse viertes Quartal 2025 (Form 8-K, Anlage 99.1)",
@@ -96,6 +155,16 @@
       "titel": "Annaly Capital Management: Quartalsbericht Form 10-Q zum 30.09.2026 (SEC)",
       "url": "https://www.sec.gov/Archives/edgar/data/1043219/000104321926000083/nly-20260930.htm",
       "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Annaly Capital Management: Jahresbericht 2025 (Form 10-K, Item 1 Business, Competition)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1043219/000104321926000013/nly-20251231.htm",
+      "abgerufen": "2026-12-13"
+    },
+    {
+      "titel": "Annaly Capital Management: Form 8-K zur Einlösung der Vorzugsaktien Serie I (02.10.2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1043219/000104321926000070/nly-20261002.htm",
+      "abgerufen": "2026-12-13"
     }
   ]
 }
