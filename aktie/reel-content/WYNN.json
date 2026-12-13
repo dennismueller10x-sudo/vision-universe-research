@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "WYNN",
-  "stand": "2026-12-09",
+  "stand": "2026-12-13",
   "datenstand": "2026-09-30",
   "hook": "Der Name steht in Las Vegas, doch die Hälfte des Geldes kommt aus *Macau*.",
   "satz": "Wynn Resorts betreibt Luxushotels mit Casino in Las Vegas, bei Boston und in Macau und baut ein weiteres in den Emiraten.",
@@ -98,9 +98,9 @@
     },
     {
       "icon": "lock",
-      "titel": "Knappe Lizenzen",
-      "kurz": "Casinos brauchen eine Konzession.",
-      "text": "Casinos dürfen in Macau und in den USA nur mit staatlicher Lizenz betrieben werden. Das begrenzt die Zahl der Wettbewerber an jedem Standort."
+      "titel": "Konzession in Macau",
+      "kurz": "Nur Konzessionäre dürfen spielen.",
+      "text": "In Macau dürfen laut Jahresbericht nur Konzessionäre Casinos betreiben; Wynns Konzession läuft bis Ende 2032. In Las Vegas und Boston konkurriert Wynn mit weiteren Häusern."
     },
     {
       "icon": "globe",
@@ -139,6 +139,77 @@
     "richtig": 1,
     "text": "Das Casino brachte 2025 rund 62 % des Umsatzes, Zimmer 16 %, Essen und Getränke 15 %."
   },
+  "geschaeft": {
+    "schritte": [
+      {
+        "icon": "users",
+        "titel": "Wer zahlt",
+        "text": "Gäste der vier Häuser; viel Tischumsatz kommt laut Bericht von wenigen Premium-Kunden."
+      },
+      {
+        "icon": "coin",
+        "titel": "Wofür",
+        "text": "Tische und Automaten (62 % des Umsatzes), Zimmer (16 %), Essen (15 %), Shows und Läden (8 %)."
+      },
+      {
+        "icon": "wallet",
+        "titel": "Wie das Geld fließt",
+        "text": "Das Haus behält einen Teil der Einsätze; dazu Zimmerpreise und Rechnungen für Essen und Shows."
+      }
+    ],
+    "beleg": [
+      3,
+      4
+    ]
+  },
+  "burggraben": {
+    "fall": "nische",
+    "arten": [
+      "lizenz"
+    ],
+    "satz": "In Macau dürfen laut Jahresbericht nur Konzessionäre Casinos betreiben; Wynns Konzession läuft bis Ende 2032. Operative Marge 2023 bis 2025: 12,9 %, 15,9 %, 15,7 %.",
+    "vergleich": [
+      {
+        "name": "Galaxy",
+        "text": "Einer der sechs im Jahresbericht genannten Betreiber in Macau; 20 Casinos insgesamt."
+      },
+      {
+        "name": "Venetian Macau",
+        "text": "Ebenfalls einer der sechs genannten Betreiber in Macau und Wettbewerber von Wynn Palace."
+      }
+    ],
+    "beleg": [
+      4,
+      6
+    ]
+  },
+  "zuletzt": [
+    {
+      "datum": "2026-11-05",
+      "art": "ergebnis",
+      "text": "Drittes Quartal 2026: Umsatz 1,69 Mrd. $ nach 1,83 Mrd. $, Gewinn 17,3 Mio. $ nach 88,3 Mio. $.",
+      "beleg": [
+        0
+      ]
+    },
+    {
+      "datum": "2026-09-22",
+      "art": "sonstiges",
+      "text": "Wynn gibt 900 Mio. $ Anleihen (6,875 %, fällig 2035) aus und löst damit Anleihen von Wynn Las Vegas (5,25 %, 2027) ab.",
+      "beleg": [
+        5,
+        0
+      ]
+    },
+    {
+      "datum": "2026-07-21",
+      "art": "sonstiges",
+      "text": "Macau ändert den Landvertrag für Wynn Palace: Ausbau um Hotel und Theater erlaubt, Frist 60 Monate.",
+      "beleg": [
+        2
+      ]
+    }
+  ],
   "belege": [
     {
       "titel": "Wynn Resorts: Ergebnisse drittes Quartal 2026 (Form 8-K, Exhibit 99.1, SEC)",
@@ -159,6 +230,9 @@
       "titel": "Wynn Resorts: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung)",
       "url": "https://investors.wynnresorts.com/news-releases/news-release-details/wynn-resorts-limited-reports-fourth-quarter-and-year-end-2025",
       "abgerufen": "2026-12-09"
-    }
+    },
+    {"titel": "Wynn Resorts: Jahresbericht 2025 (Form 10-K, Item 1 Business, Competition)", "url": "https://www.sec.gov/Archives/edgar/data/1174922/000117492226000013/wynn-20251231.htm", "abgerufen": "2026-12-13"},
+    {"titel": "Wynn Resorts: Form 8-K, Anleihen über 900 Mio. $ fällig 2035 (22.09.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1174922/000117492226000069/wynn-20260922.htm", "abgerufen": "2026-12-13"},
+    {"titel": "SEC XBRL-Jahreszahlen (Company Facts)", "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001174922.json", "abgerufen": "2026-12-13"}
   ]
 }
