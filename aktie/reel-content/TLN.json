@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "TLN",
-  "stand": "2026-12-09",
+  "stand": "2026-12-13",
   "datenstand": "2026-09-30",
   "hook": "Dieses *Atomkraftwerk* liefert Strom direkt an Amazon.",
   "satz": "US-Stromerzeuger mit Kernkraft-, Gas- und Kohlekraftwerken, der Strom am Großmarkt und an Rechenzentren von Amazon liefert. Ab 2027 führt Terry Nutt die Firma.",
@@ -33,11 +33,35 @@
     "richtig": 0,
     "text": "Amazon hat mit Talen einen Liefervertrag über bis zu 1.920 Megawatt für seine Rechenzentren."
   },
+  "geschaeft": {
+    "schritte": [
+      {"icon": "bolt", "titel": "Wer zahlt", "text": "Der Großmarkt im Netz PJM, Stromhändler und Amazon Web Services mit bis zu 1.920 MW."},
+      {"icon": "factory", "titel": "Wofür", "text": "Strom aus Kernkraft, Gas und Kohle sowie Bereithaltung von Kraftwerksleistung fürs Netz."},
+      {"icon": "wallet", "titel": "Wie das Geld fließt", "text": "Preis je Megawattstunde und Zahlung fürs Bereithalten; der Amazon-Vertrag hat Festpreise bis 2042."}
+    ],
+    "beleg": [5]
+  },
+  "burggraben": {
+    "fall": "keiner",
+    "arten": [],
+    "satz": "Strom wird am Großmarkt zu schwankenden Preisen verkauft: 2025 stand ein Betriebsverlust von 90 Mio. $ bei 2.581 Mio. $ Umsatz, 2024 ein Gewinn von 226 Mio. $.",
+    "worauf": [
+      {"icon": "chart", "titel": "Strompreise", "text": "Der Großmarkt PJM bestimmt den Erlös; abgesichert werden 60 bis 80 % der erwarteten Menge der nächsten 12 Monate."},
+      {"icon": "cloud", "titel": "Amazon-Vertrag", "text": "Festpreis bis 2042 für bis zu 1.920 MW; die volle Menge wird laut Bericht erst bis 2032 erreicht."},
+      {"icon": "bolt", "titel": "Kernkraftwerk", "text": "Susquehanna lieferte 2025 rund 17 TWh, typisch etwa die Hälfte der Erzeugung; Lizenz von Block 2 bis 2044."}
+    ],
+    "beleg": [5]
+  },
+  "zuletzt": [
+    {"datum": "2026-09-29", "art": "chefwechsel", "text": "Terry Nutt wird am 1. Januar 2027 Konzernchef; Mac McFarland bleibt bis Ende 2026 im Amt.", "beleg": [2]},
+    {"datum": "2026-06-15", "art": "uebernahme", "text": "Talen schließt den Kauf von drei Gaskraftwerken mit 2.451 MW ab: 3,45 Mrd. $, davon rund 2,55 Mrd. $ bar.", "beleg": [4]}
+  ],
   "belege": [
     { "titel": "Talen Energy Reports Third Quarter 2026 Results (SEC, 8-K, Pressemitteilung, 03.11.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1622536/000162253626000084/a20261103q32026earningsrel.htm", "abgerufen": "2026-12-09" },
     { "titel": "Talen Energy: Quartalsbericht 10-Q zum 30.09.2026 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1622536/000162253626000086/tln-20260930.htm", "abgerufen": "2026-12-09" },
     { "titel": "Talen Names Terry Nutt Chief Executive Officer (SEC, 8-K, Pressemitteilung, 29.09.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1622536/000162253626000074/a20260929pressreleasecapac.htm", "abgerufen": "2026-12-09" },
     { "titel": "Talen Energy Reports Fourth Quarter and Full Year 2025 Results (Investor Relations)", "url": "https://ir.talenenergy.com/node/9101/pdf", "abgerufen": "2026-12-06" },
-    { "titel": "Talen Energy: Abschluss der Übernahme von drei Gaskraftwerken (SEC, 8-K, 15.06.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1622536/000162253626000048/tln-20260615.htm", "abgerufen": "2026-12-09" }
+    { "titel": "Talen Energy: Abschluss der Übernahme von drei Gaskraftwerken (SEC, 8-K, 15.06.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1622536/000162253626000048/tln-20260615.htm", "abgerufen": "2026-12-09" },
+    {"titel": "Talen Energy: Jahresbericht Form 10-K für 2025 (Wettbewerb, Susquehanna, Amazon-Vertrag, Erlöse)", "url": "https://www.sec.gov/Archives/edgar/data/1622536/000162253626000017/tln-20251231.htm", "abgerufen": "2026-12-13"}
   ]
 }
