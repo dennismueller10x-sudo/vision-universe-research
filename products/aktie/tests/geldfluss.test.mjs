@@ -165,6 +165,7 @@ test("GF-7 Aktienanalyse: eigene Ansicht #/<T>/analyse mit Reel und Geldfluss, K
   const page = /function pageHtml\(v\) \{[\s\S]*?\n  \}/.exec(app)[0];
   assert.doesNotMatch(page, /ak-reel-slot|ak-gf-slot/, "Reel und Geldfluss stehen nur in der Aktienanalyse");
   const an = /function analyseHtml\(v\) \{[\s\S]*?\n  \}/.exec(app)[0];
-  assert.match(an, /id="ak-reel-slot"/); assert.match(an, /id="ak-gf-slot"/);
+  assert.match(an, /anHero\(st, v\)/, "Reel oben als Held (Entwurf 2, Owner 13.12.2026)"); assert.match(an, /id="ak-gf-slot"/);
+  assert.match(app, /function anHero\(st, v\) \{[\s\S]*?data-ak-reel/);
   assert.equal(typeof G.mini, "function");
 });
