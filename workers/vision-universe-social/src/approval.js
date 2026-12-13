@@ -634,7 +634,8 @@ async function pruefeFreigabe(schlange, candidateId, fingerprint) {
     imageUrl: eintrag.payload.imageUrl || "",
     imageUrls: eintrag.payload.imageUrls,
     videoUrl: istReel ? eintrag.payload.videoUrl : undefined,
-    caption: eintrag.payload.caption
+    caption: eintrag.payload.caption,
+    mediaType: eintrag.payload.kind === "STORY" ? "STORIES" : undefined
   });
   if (nachgerechnet !== eintrag.contentHash) {
     return { ok: false, zustand: "PAYLOAD_TAMPERED", eintrag };
@@ -814,15 +815,21 @@ async function handleApprove(candidateId, request, env) {
 
   const i = befund.eintrag;
   return approvalResponse("Wirklich freigeben?", `
-<h1>Wirklich veroeffentlichen?</h1>
+<h1>${i.payload.kind === "STORY" ? "Story wirklich posten?" : "Wirklich veroeffentlichen?"}</h1>
 <p class="leise">Danach steht dieser Beitrag oeffentlich auf Instagram. Das laesst
 sich von hier aus nicht zurueckholen.</p>
 
-<figure>
+${i.payload.kind === "STORY"
+  ? `<div class="karussell" aria-label="Story mit ${(i.payload.imageUrls || [i.payload.imageUrl]).length} Bildern">
+${(i.payload.imageUrls || [i.payload.imageUrl]).map((u, n) =>
+    `<figure><img src="${escape(u)}" alt="Story-Bild ${n + 1}" width="1080" height="1920"></figure>`).join("\n")}
+</div>
+<p class="leise">Als Instagram-Story, in dieser Reihenfolge. Stories verschwinden nach 24 Stunden.</p>`
+  : `<figure>
   ${i.payload.kind === "REEL"
     ? `<video src="${escape(i.payload.videoUrl)}" controls preload="metadata" playsinline width="360"></video>`
     : `<img src="${escape(i.payload.imageUrl)}" alt="" width="1080" height="1350">`}
-</figure>
+</figure>`}
 <p class="caption">${escape(i.payload.caption === null || i.payload.caption === undefined
   ? "" : i.payload.caption)}</p>
 
@@ -899,7 +906,7 @@ async function handlePublishDecision(candidateId, request, env, options) {
     contentId: i.payload.contentId,
     imageUrl: istReel ? undefined : i.payload.imageUrl,
     /* REEL: Video, Teilabdruck und Groesse. publishCore leitet auf publishReelCore. */
-    mediaType: istReel ? "REELS" : undefined,
+    mediaType: istReel ? "REELS" : (i.payload.kind === "STORY" ? "STORIES" : undefined),
     videoUrl: istReel ? i.payload.videoUrl : undefined,
     shareToFeed: istReel ? i.payload.shareToFeed !== false : undefined,
     assetVideo: istReel ? { sha256: i.asset && i.asset.sha256, sizeBytes: i.asset && i.asset.sizeBytes } : undefined,

@@ -23,7 +23,7 @@
 })(typeof globalThis !== "undefined" ? globalThis : this, function (root) {
   "use strict";
 
-  var VERSION = "vu-chart-2.4.0";
+  var VERSION = "vu-chart-2.5.0";
   /* C06: gleiche Zeitleiste in allen Welten (Folie A3, Regel 2). */
   var RANGES = Object.freeze(["1T", "1W", "1M", "6M", "1J", "3J", "5J", "Max"]); /* Owner 18.11.2026: 1T 1W 1M 6M 1J 3J 5J Max überall */
   /* Hauptleiste fest in dieser Reihenfolge und mit diesen Beschriftungen (Chartstandard, core/chart-standard.js#PRIMARY);
@@ -188,6 +188,7 @@
    * o.ranges: [{id, label, points?: [[iso, v]], load?: () => Promise<points>, base?, sessionEnd?, disabled?, reason?}]
    * o.initial: id; o.currency; o.label; o.height (Standard: 300 Desktop, 220 mobil); o.onRange(id, geometry)
    * o.extent: Werte, die im Bild bleiben (eigene Marken des Aufrufers); spaeter ueber api.setExtent(werte).
+   * r.custom(el, {w,h}) -> {dispose}: der Zeitraum zeichnet sich selbst in el (Variante G: 1T aus assets/vu-day-chart.js); onRange(id, null).
    * o.onSelect(id): nur bei einer Wahl des Nutzers (Chartstandard: gemerkter Zeitraum, core/chart-standard.js).
    * Ein Zeitraum mit `disabled` bleibt an seinem Platz sichtbar und abgeschaltet, `reason` steht im Titel.
    */
@@ -227,8 +228,19 @@
       bar.appendChild(more);
     }
     function size() { var w = Math.max(280, Math.round(plot.clientWidth || host.clientWidth || 640)); return { w: w, h: o.height || (w < 560 ? 220 : 300) }; }
+    var customView = null;
     function draw(r, pts) {
       var s = size();
+      if (customView) { try { customView.dispose(); } catch (e) { /* weiter */ } customView = null; }
+      /* Variante G (Owner 12.12.2026): ein Zeitraum mit `custom` zeichnet sich selbst (1T: assets/vu-day-chart.js). */
+      if (r.custom) {
+        if (svg) svg.remove();
+        tip.hidden = true;
+        svg = doc.createElement("div"); svg.className = "vu-chart-custom"; plot.insertBefore(svg, tip);
+        customView = r.custom(svg, s) || null; box.dataset.direction = "flat";
+        if (o.onRange) o.onRange(r.id, null);
+        return;
+      }
       var node = render(pts, { width: s.w, height: s.h, base: r.base, sessionEnd: r.sessionEnd, label: o.label, log: r.log, levels: r.levels || o.levels, extent: o.extent });
       if (svg) svg.remove();
       tip.hidden = true;
@@ -246,6 +258,7 @@
       current = r.id;
       if (more && !isPrimaryRange(r.id) && more.getAttribute("aria-expanded") !== "true") more.click();
       [].forEach.call(bar.children, function (b) { b.setAttribute("aria-pressed", String(b.dataset.range === current)); });
+      if (r.custom) { draw(r, null); return; }
       var got = r.points ? Promise.resolve(r.points) : cache[r.id] || (cache[r.id] = Promise.resolve(r.load ? r.load() : []).catch(function () { return []; }));
       got.then(function (pts) { if (alive && current === r.id) { r.points = pts; draw(r, pts); } });
     }
@@ -262,15 +275,16 @@
     plot.addEventListener("pointermove", scrub);
     plot.addEventListener("pointerdown", scrub);
     plot.addEventListener("pointerleave", leave);
-    var ro = root.ResizeObserver ? new root.ResizeObserver(function () { var r = ranges.filter(function (x) { return x.id === current; })[0]; if (r && r.points && svg && Math.abs(size().w - svg.__vuGeometry.w) > 4) draw(r, r.points); }) : null;
+    var ro = root.ResizeObserver ? new root.ResizeObserver(function () { var r = ranges.filter(function (x) { return x.id === current; })[0]; if (r && r.points && svg && svg.__vuGeometry && Math.abs(size().w - svg.__vuGeometry.w) > 4) draw(r, r.points); }) : null;
     if (ro) ro.observe(plot);
     show(o.initial || (ranges[0] && ranges[0].id));
     function setExtent(values) {
       o.extent = values || [];
       var r = ranges.filter(function (x) { return x.id === current; })[0];
-      if (r && r.points) draw(r, r.points);
+      if (r && r.points && !r.custom) draw(r, r.points);
     }
-    return { show: show, setExtent: setExtent, el: box, dispose: function () { alive = false; if (ro) ro.disconnect(); box.remove(); } };
+    return { show: show, setExtent: setExtent, el: box, current: function () { return current; },
+      dispose: function () { alive = false; if (ro) ro.disconnect(); if (customView) customView.dispose(); box.remove(); } };
   }
 
 

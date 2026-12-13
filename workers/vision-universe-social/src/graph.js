@@ -803,6 +803,22 @@ export async function createReelContainer(ctx, { instagramAccountId, accessToken
 }
 
 /**
+ * STORIES: ein Container je Story-Bild (media_type=STORIES, JPEG, ohne Caption -
+ * Stories haben keine). Jedes Bild ist bei Instagram ein eigener Story-Beitrag;
+ * mehrere Bilder entstehen als mehrere Freigaben nacheinander.
+ */
+export async function createStoryContainer(ctx, { instagramAccountId, accessToken, imageUrl }) {
+  const params = { media_type: "STORIES", image_url: String(imageUrl) };
+  const result = await graph(ctx, `${instagramAccountId}/media`, params, accessToken, { method: "POST" });
+  if (!result.ok) return result;
+  if (!result.data || !result.data.id) {
+    return fail("containerNotCreated",
+      "Die Plattform hat keinen Story-Container geliefert. Es wurde nichts veroeffentlicht.");
+  }
+  return ok({ containerId: String(result.data.id) });
+}
+
+/**
  * CAROUSEL (Owner-Auftrag "WORK OWNS THE POST", 29.09.): erst je Slide
  * ein Kind-Container (is_carousel_item, ohne Caption), dann ein
  * CAROUSEL-Container mit den Kindern und der Caption. Freigegeben wird

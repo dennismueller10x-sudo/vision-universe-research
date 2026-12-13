@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "generated": true,
-  "generated_at_utc": "2026-12-12T06:26:48.700Z",
+  "generated_at_utc": "2026-12-13T06:24:45.096Z",
   "generator": "scripts/universe/build-sec-universe.mjs",
   "description": "SEC-Universum aus dem kanonischen Company Master. NICHT von Hand pflegen - Aenderungen gehoeren in den Master oder in die CIK-Zuordnung. quant/config/sec-universe.json bleibt der handgepflegte Validierungssatz und steht hier an erster Stelle; eine Regression an diesen fuenf Titeln faellt damit weiterhin zuerst auf. Das Feld `cik` ist wie dort ein Hinweis: die Pipeline loest den Ticker gegen die SEC-Ticker-Map auf. Fuer ein generiertes Universum gehoert `--skip-unresolved` dazu - ein Kuerzel, das die SEC nicht kennt, ist hier der Normalfall und kein Konfigurationsfehler.",
   "sources": {
@@ -27,7 +27,7 @@
     "candidates": 5478,
     "companies": 5479,
     "validationSet": 5,
-    "withDeliveredStockPage": 5202,
+    "withDeliveredStockPage": 5200,
     "excluded": {
       "noCik": 1200,
       "notUs": 0,
@@ -6718,20 +6718,6 @@
       "active": true,
       "cikSource": "sec:company_tickers_exchange",
       "why": "Traegt heute eine Aktienseite.",
-      "role": "deliveredStockPage"
-    },
-    {
-      "ticker": "BDMD",
-      "name": "Baird Medical Investment Holdings Ltd",
-      "cik": "0001982444",
-      "instrumentId": "vu_556a0494be9611",
-      "exchange": "NASDAQ",
-      "active": true,
-      "cikSource": "sec:company_tickers_exchange",
-      "why": "Traegt heute eine Aktienseite.",
-      "alsoTickers": [
-        "BDMDW"
-      ],
       "role": "deliveredStockPage"
     },
     {
@@ -50905,17 +50891,6 @@
       "role": "deliveredStockPage"
     },
     {
-      "ticker": "SXTC",
-      "name": "China SXT Pharmaceuticals, Inc.",
-      "cik": "0001723980",
-      "instrumentId": "vu_4457fca9b8c60e",
-      "exchange": "NASDAQ",
-      "active": true,
-      "cikSource": "sec:company_tickers_exchange",
-      "why": "Traegt heute eine Aktienseite.",
-      "role": "deliveredStockPage"
-    },
-    {
       "ticker": "SXTP",
       "name": "60 Degrees Pharmaceuticals, Inc.",
       "cik": "0001946563",
@@ -59727,6 +59702,20 @@
       "role": "universe"
     },
     {
+      "ticker": "BDMD",
+      "name": "Baird Medical Investment Holdings Ltd",
+      "cik": "0001982444",
+      "instrumentId": "vu_556a0494be9611",
+      "exchange": "NASDAQ",
+      "active": true,
+      "cikSource": "sec:company_tickers_exchange",
+      "why": "Aus dem Company Master; US-Emittent mit CIK.",
+      "alsoTickers": [
+        "BDMDW"
+      ],
+      "role": "universe"
+    },
+    {
       "ticker": "BGL",
       "name": "Blue Gold Ltd",
       "cik": "0002019435",
@@ -62125,6 +62114,17 @@
       "name": "Swk Holdings",
       "cik": "0001089907",
       "instrumentId": "vu_4a357898e7d844",
+      "exchange": "NASDAQ",
+      "active": true,
+      "cikSource": "sec:company_tickers_exchange",
+      "why": "Aus dem Company Master; US-Emittent mit CIK.",
+      "role": "universe"
+    },
+    {
+      "ticker": "SXTC",
+      "name": "China SXT Pharmaceuticals, Inc.",
+      "cik": "0001723980",
+      "instrumentId": "vu_4457fca9b8c60e",
       "exchange": "NASDAQ",
       "active": true,
       "cikSource": "sec:company_tickers_exchange",

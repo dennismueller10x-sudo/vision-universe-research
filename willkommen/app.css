@@ -325,12 +325,12 @@ html.wk-story-open,html.wk-story-open body{overflow:hidden}
 /* Nur für Screenreader (Name im Link ergänzen, ohne den sichtbaren Text zu ersetzen; WCAG 2.5.3) */
 .wk-vh{position:absolute;left:0;top:0;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
 /* Marktbriefing als Story: ganze Szene als Bild (Owner 22.11.2026) */
-.wk-story-i img.wk-story-top{object-position:0 50%;transform:scale(2.3);transform-origin:6% 52%}
+.wk-story-i.wk-story-i--brief,:root:not([data-theme=dark]) .wk-story-i.wk-story-i--brief{background:#c8f531;color:#101318}
 /* Marktbriefing-Bilder sind hochkant (780 × 1688) und höher als das Fenster: das Bild steht in voller Höhe, das Fenster scrollt,
    Balken oben und Knöpfe unten bleiben beim Scrollen sichtbar (sticky). Vorher schnitt object-fit:cover den unteren Teil ab. */
-.wk-s.wk-s--img{height:auto;min-height:min(78vh,720px);overflow-x:clip;overflow-y:visible;background:#000}
-/* Story-Fenster scrollt nur senkrecht (Owner 12.12.2026): seitliches Wischen ließ das Fenster in iOS-Safari wackeln. clip statt hidden,
-   damit die sticky Balken und Knöpfe weiter am Fenster haften; die zweite Auswahl schlägt die Regel des Gesten-Sheets (vu-gestures.css). */
+.wk-s.wk-s--img{height:auto;min-height:min(78vh,720px);overflow:visible;background:#000}
+/* Story-Fenster scrollt nur senkrecht (Owner 12.12.2026): seitliches Wischen ließ das Fenster in iOS-Safari wackeln. Die Bildbox selbst
+   bleibt overflow:visible (overflow-x:clip führte in Safari zu Zeichenfehlern); die zweite Auswahl schlägt die Regel des Gesten-Sheets. */
 .wk-pop .vu-sheet-ui,[data-vu-gestures] .wk-pop.vu-gesture-sheet .vu-sheet-ui{overflow-x:hidden;overscroll-behavior-x:none;touch-action:pan-y}
 .wk-s-shot{position:relative;width:100%;height:auto;cursor:pointer;display:block}
 .wk-s--img .wk-s-bars{z-index:2;position:sticky;top:0;left:auto;right:auto;margin-bottom:-28px;padding:12px 12px 12px}.wk-s--img .wk-s-bars i{background:rgba(0,0,0,.22);box-shadow:0 0 0 1px rgba(255,255,255,.35)}.wk-s--img .wk-s-bars i.is-on{background:#000}

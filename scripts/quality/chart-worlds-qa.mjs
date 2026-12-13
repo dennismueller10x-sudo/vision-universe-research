@@ -41,9 +41,9 @@ export const LEISTE = ["1T", "1W", "1M", "6M", "1J", "3J", "5J", "Max", "Mehr"];
 /* Je Welt die Haken im Dokument: Quant und Technical bringen den Aktienchart samt Leiste (.qc-chart), Discover behält seine Leiste (.dx-tf)
    und zeichnet die Linie mit demselben Baustein (assets/vu-chart.js). Die Hauptleiste ist überall 1T 1W 1M 6M 1J 3J 5J Max (Owner 18.11.2026). */
 const SEL = {
-  quant: { line: ".qc-chart svg .vu-chart-line", bar: ".qc-chart .qc-ranges", buttons: ".qc-chart .qc-ranges button", ticks: ".qc-chart svg text.vu-chart-axis", head: ".vu-shead-value", leiste: LEISTE },
-  technical: { line: ".qc-chart svg .vu-chart-line", bar: ".qc-chart .qc-ranges", buttons: ".qc-chart .qc-ranges button", ticks: ".qc-chart svg text.vu-chart-axis", head: ".vu-shead-value", leiste: LEISTE },
-  discover: { line: ".dx-chapter--chart svg .vu-chart-line", bar: ".dx-tf", buttons: ".dx-tf button", ticks: ".dx-chapter--chart svg text.vu-chart-axis", head: ".dx-chart-hero-preis > b", leiste: LEISTE.slice(0, 8) }
+  quant: { line: ".qc-chart svg .vu-chart-line", bar: ".qc-chart .qc-ranges", buttons: ".qc-chart .qc-ranges button", ticks: ".qc-chart svg text.vu-chart-axis", head: ".vu-shead-value", pct: ".vu-shead-change", leiste: LEISTE },
+  technical: { line: ".qc-chart svg .vu-chart-line", bar: ".qc-chart .qc-ranges", buttons: ".qc-chart .qc-ranges button", ticks: ".qc-chart svg text.vu-chart-axis", head: ".vu-shead-value", pct: ".vu-shead-change", leiste: LEISTE },
+  discover: { line: ".dx-chapter--chart svg .vu-chart-line", bar: ".dx-tf", buttons: ".dx-tf button", ticks: ".dx-chapter--chart svg text.vu-chart-axis", head: ".dx-chart-hero-preis > b", pct: ".dx-chart-hero-preis > span.num", leiste: LEISTE.slice(0, 8) }
 };
 const price = (t) => { const m = /\d[\d.]*,\d{2}/.exec(t || ""); return m ? m[0] : null; };
 /* Nur der Release-Bau schreibt diese Ausschnitte (wie in der Technical-QA); im Repository greift der Rueckfall der Seite. */
@@ -72,7 +72,7 @@ async function main() {
   const { chromium } = require("playwright");
   const server = await serve(root), origin = "http://127.0.0.1:" + server.address().port;
   const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined });
-  const results = [], heads = {};
+  const results = [], heads = {}, tag1T = {};
   /* Hat die Aktie einen Tagesverlauf im Repository? Nur dann muss 1T bedienbar sein. */
   const idx = await fetch(origin + "/quant/data/market/intraday/index.json").then((r) => r.ok ? r.json() : null).catch(() => null);
   const hasIntraday = (t) => !!(idx && ((idx.entries && idx.entries[t]) || Object.values(idx.available || {}).some((l) => Array.isArray(l) && l.includes(t))));
@@ -127,11 +127,30 @@ async function main() {
       for (let i = 1; i < xs.length; i++) if (xs[i].x < xs[i - 1].x + xs[i - 1].w + 4) fails.push("x-Marken überlappen");
       if (errors.length) fails.push(errors.slice(0, 3).join(" | "));
       (heads[t + "@" + width] = heads[t + "@" + width] || {})[world] = price(m.head);
+      /* 1T (Variante G, 12.12.2026): Kopfkurs UND Prozentzahl zum Vortag sind in allen Welten dieselben (eine Vortags-Wahrheit, ADR-002). */
+      if (hasIntraday(t)) {
+        await page.evaluate((s) => { const b = [...document.querySelectorAll(s)].find((x) => (x.dataset.range === "1D" || x.textContent.trim() === "1T") && !x.disabled); if (b) b.click(); }, sel.buttons);
+        let tag = null, last = null;
+        for (let i = 0; i < 12; i++) {
+          await page.waitForTimeout(1000);
+          tag = await page.evaluate((s) => { const h = document.querySelector(s.head), p = document.querySelector(s.pct); return (h ? h.textContent.trim() : "") + " " + (p ? p.textContent.trim() : ""); }, sel);
+          if (tag === last && /%/.test(tag)) break;
+          last = tag;
+        }
+        const pm = /[+−-]?\d+,\d{2}\s*%/.exec(tag || "");
+        (tag1T[t + "@" + width] = tag1T[t + "@" + width] || {})[world] = price(tag) && pm ? price(tag) + " " + pm[0].replace(/\s/g, "") : null;
+      }
       results.push({ name, pass: !fails.length, ms: Date.now() - t0, ...(fails.length ? { error: fails.join("; ") } : {}), head: m.head });
     } catch (e) {
       results.push({ name, pass: false, ms: Date.now() - t0, error: String(e && e.message || e).slice(0, 300) });
     }
     await ctx.close();
+  }
+  /* 1T: derselbe Kopfkurs und dieselbe Prozentzahl zum Vortag in allen Welten. */
+  for (const [key, per] of Object.entries(tag1T)) {
+    const vals = Object.entries(per);
+    const same = vals.length > 0 && vals.every(([, v]) => v) && new Set(vals.map(([, v]) => v)).size === 1;
+    results.push({ name: "Kopfkurs und Prozent 1T gleich " + key, pass: same, ms: 0, ...(same ? {} : { error: vals.map(([w, v]) => w + "=" + v).join(" ") }) });
   }
   /* Derselbe Kopfkurs in allen Welten. */
   for (const [key, per] of Object.entries(heads)) {

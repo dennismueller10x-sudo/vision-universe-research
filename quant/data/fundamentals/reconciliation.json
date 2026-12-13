@@ -1,13 +1,13 @@
 {
   "versions": {
     "normalization_schema": "1.0.0",
-    "normalization_logic": "1.19.0",
-    "formula": "1.5.2",
+    "normalization_logic": "1.20.0",
+    "formula": "1.6.0",
     "provider_adapter": "sec-edgar-1.0.0",
     "quality_rules": "1.1.0",
     "metric_registry": {
       "schema_version": 1,
-      "mapping_version": "1.11.0"
+      "mapping_version": "1.12.0"
     }
   },
   "note": "Abgleich der Fundamentalschicht mit dem Marktdaten-/Technical-Universum. Marktdaten werden READ-ONLY konsumiert (\u00a71).",
@@ -49,7 +49,7 @@
     "acceptedMarketDataState": {
       "status": "CANONICAL_PER_INSTRUMENT",
       "owner": "R2-/Marktdaten-Workstream",
-      "sourceRunId": "48941516029",
+      "sourceRunId": "49074396334",
       "provenance": "quant/data/market/history/CANONICAL_SOURCE.json",
       "accepted": {
         "PRODUCT_TITLES": 5774,
@@ -398,5 +398,5 @@
       }
     }
   },
-  "generatedAtUtc": "2026-12-12T07:34:49+00:00"
+  "generatedAtUtc": "2026-12-13T06:24:50+00:00"
 }

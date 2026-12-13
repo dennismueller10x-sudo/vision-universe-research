@@ -140,6 +140,9 @@ export async function contentHash(spec) {
   /* REEL: die Videoadresse ist oeffentlich und gehoert in den Abdruck. Nur wenn
      vorhanden - Bild und Carousel behalten exakt ihre bisherige Form. */
   if (spec && spec.videoUrl) o.videoUrl = String(spec.videoUrl);
+  /* STORY: dieselben Bilder als Story sind ein anderer Beitrag als ein Bildpost oder
+     Carousel. Nur gesetzt bei STORIES - alle anderen Formen behalten ihren Abdruck. */
+  if (spec && spec.mediaType === "STORIES") o.mediaType = "STORIES";
   o.caption = String(spec && spec.caption !== undefined && spec.caption !== null
     ? spec.caption : "");
   const kanonisch = JSON.stringify(o);
