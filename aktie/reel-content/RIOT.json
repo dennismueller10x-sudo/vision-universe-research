@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "RIOT",
-  "stand": "2026-12-09",
+  "stand": "2026-12-13",
   "datenstand": "2026-09-30",
   "hook": "Ein Bitcoin-Schürfer, der seine Strom-Standorte an *KI*-Firmen vermietet.",
   "satz": "Betreibt große Rechenzentren in Texas und Kentucky, schürft dort Bitcoin, vermietet Fläche an KI-Kunden und baut Stromverteil-Technik.",
@@ -20,7 +20,7 @@
     ]
   },
   "staerken": [
-    { "icon": "bolt", "titel": "Viel Stromkapazität", "kurz": "700 MW allein in Rockdale.", "text": "Ende 2025 hatte Rockdale in Texas 700 Megawatt ausgebaute Kapazität, Corsicana weitere 400 MW. Strom ist der Engpass für Rechenzentren." },
+    { "icon": "bolt", "titel": "Viel Stromkapazität", "kurz": "700 MW allein in Rockdale.", "text": "Ende 2025 hatte Rockdale in Texas 700 Megawatt ausgebaute Kapazität, Corsicana weitere 400 MW. Riot nennt die Lage im Raum Dallas–Austin als Vorteil." },
     { "icon": "building", "titel": "Große Mietverträge", "kurz": "1.151 MW an KI-Kunden vermietet.", "text": "Neben AMD mietet ein großes KI-Labor Fläche in Rockdale und ganz Corsicana für 15 Jahre. Riot nennt rund 38 Mrd. $ vertraglichen Mietumsatz." },
     { "icon": "wallet", "titel": "Viel Geld in der Kasse", "kurz": "748,2 Mio. $ Bargeld Ende Sep.", "text": "Ende September 2026 hatte Riot 748,2 Mio. $ Bargeld, davon 79,2 Mio. $ zweckgebunden, und 2.418 Bitcoin im Wert von rund 202 Mio. $." }
   ],
@@ -35,11 +35,36 @@
     "richtig": 1,
     "text": "5.686 Bitcoin, 17,8 % mehr als 2024. Die eingesetzte Rechenleistung stieg auf 38,5 EH/s."
   },
+  "geschaeft": {
+    "schritte": [
+      { "icon": "users", "titel": "Wer zahlt", "text": "Mining-Pool (Bitcoin-Belohnung), Mieter wie AMD und ein KI-Labor, Kunden für Stromanlagen." },
+      { "icon": "bolt", "titel": "Wofür", "text": "Rechenleistung zum Bitcoin-Schürfen, Rechenzentrums-Fläche mit Strom, Stromverteil-Anlagen." },
+      { "icon": "cal", "titel": "Wie das Geld fließt", "text": "Bitcoin nach Rechenleistungsanteil; Miete über 10 bis 15 Jahre; Anlagen je Auftrag." }
+    ],
+    "beleg": [0, 3]
+  },
+  "burggraben": {
+    "fall": "keiner",
+    "arten": [],
+    "satz": "Bitcoin ist ein Rohstoff: Riot nimmt den Marktpreis, wie er ist. Im 3. Quartal 2026 kostete ein Bitcoin 39.265 $ ohne und 78.805 $ mit Abschreibung; Wert 70.855 $.",
+    "worauf": [
+      { "icon": "coin", "titel": "Bitcoin-Preis", "text": "Mining brachte 2025 576 Mio. $ (89 % des Umsatzes); im 3. Quartal 2026 noch 116 von 181 Mio. $." },
+      { "icon": "building", "titel": "Bau der Rechenzentren", "text": "Miete startet je Bauabschnitt erst nach Lieferung: Corsicana 400 MW im Sept. 2027, 200 MW Jan. 2028, 310 MW Juli 2028." },
+      { "icon": "users", "titel": "Wenige große Mieter", "text": "Rund 38 Mrd. $ Mietumsatz hängen an AMD und einem KI-Labor; im 3. Quartal 2026 kamen erst 18,4 Mio. $ aus Rechenzentren." }
+    ],
+    "beleg": [0, 3]
+  },
+  "zuletzt": [
+    { "datum": "2026-11-04", "art": "ergebnis", "text": "Drittes Quartal 2026: Umsatz 181,4 Mio. $, Gewinn 4 Mio. $; 1.637 Bitcoin geschürft.", "beleg": [3] },
+    { "datum": "2026-09-25", "art": "sonstiges", "text": "Riot zahlt den Kredit bei Coinbase (bis 200 Mio. $, gesichert durch Bitcoin) vollständig zurück und beendet ihn.", "beleg": [5] },
+    { "datum": "2026-08-14", "art": "sonstiges", "text": "Baukredit über bis zu 573 Mio. $ für das 191-MW-Rechenzentrum in Rockdale, Laufzeit bis 31. Dezember 2026.", "beleg": [4] }
+  ],
   "belege": [
     { "titel": "Riot Platforms: Jahresbericht 2025 (Form 10-K)", "url": "https://www.sec.gov/Archives/edgar/data/1167419/000110465926022322/riot-20251231x10k.htm", "abgerufen": "2026-12-06" },
     { "titel": "Riot Platforms: Ergebnisse Gesamtjahr 2025 (Pressemitteilung)", "url": "https://www.sec.gov/Archives/edgar/data/1167419/000110465926022288/riot-20260302xex99d1.htm", "abgerufen": "2026-12-06" },
     { "titel": "Riot Platforms: Quartalsbericht 10-Q zum 30.09.2026 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1167419/000110465926122417/riot-20260930x10q.htm", "abgerufen": "2026-12-09" },
     { "titel": "Riot Platforms: Ergebnisse drittes Quartal 2026 (SEC, Exhibit 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/1167419/000110465926122368/riot-ex99d1.htm", "abgerufen": "2026-12-09" },
-    { "titel": "Riot Platforms: Baukredit für Rockdale, 10.08.2026 (SEC, 8-K)", "url": "https://www.sec.gov/Archives/edgar/data/1167419/000110465926097330/riot-20260810x8k.htm", "abgerufen": "2026-12-09" }
+    { "titel": "Riot Platforms: Baukredit für Rockdale, 10.08.2026 (SEC, 8-K)", "url": "https://www.sec.gov/Archives/edgar/data/1167419/000110465926097330/riot-20260810x8k.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Riot Platforms: Form 8-K vom 25.09.2026 (Rückzahlung und Ende des Coinbase-Kredits)", "url": "https://www.sec.gov/Archives/edgar/data/1167419/000110465926111003/riot-20260921x8k.htm", "abgerufen": "2026-12-13" }
   ]
 }
