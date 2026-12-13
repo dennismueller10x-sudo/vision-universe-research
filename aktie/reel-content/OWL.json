@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "OWL",
-  "stand": "2026-12-09",
+  "stand": "2026-12-13",
   "datenstand": "2026-09-30",
   "hook": "Diese Firma besitzt Anteile an *anderen* Fondsgesellschaften.",
   "satz": "Ein New Yorker Vermögensverwalter, der Geld von Pensionskassen und Privatanlegern als Kredite, in Immobilien und in Beteiligungen anlegt.",
@@ -41,11 +41,32 @@
     "richtig": 1,
     "text": "Sie erwirbt Minderheitsanteile an anderen Vermögensverwaltern und bekommt dafür einen Teil von deren Gebühren."
   },
+  "geschaeft": {
+    "schritte": [
+      { "icon": "users", "titel": "Wer zahlt", "text": "Pensionskassen, Versicherer, Staatsfonds und Privatanleger legen Geld in Blue-Owl-Fonds an." },
+      { "icon": "bank", "titel": "Wofür", "text": "Blue Owl verleiht es an Firmen, kauft Immobilien und hält Minderheitsanteile an Fondsfirmen." },
+      { "icon": "dollar", "titel": "Wie das Geld fließt", "text": "Verwaltungsgebühr auf das Vermögen: 2025 waren es 2,52 von 2,87 Mrd. $ Erträgen." }
+    ],
+    "beleg": [0]
+  },
+  "burggraben": {
+    "fall": "nische",
+    "arten": ["wechselkosten"],
+    "satz": "Das Geld bleibt, weil Rückgaben nur nach langen Sperrfristen möglich sind: Rund 85 % der Gebühren 2025 kamen aus Fonds ohne festes Ende, verwaltet 307,4 Mrd. $.",
+    "beleg": [0]
+  },
+  "zuletzt": [
+    { "datum": "2026-10-29", "art": "ergebnis", "text": "Drittes Quartal 2026: 330 Mrd. $ verwaltetes Vermögen; laut Firma sammelte Blue Owl in zwölf Monaten fast 50 Mrd. $ ein.", "beleg": [2] },
+    { "datum": "2026-10-15", "art": "sonstiges", "text": "Kreditlinie der Tochter Blue Owl Finance steigt auf 3,225 Mrd. $ (bis 3,87 Mrd. $ möglich), Laufzeit bis Oktober 2031.", "beleg": [5] },
+    { "datum": "2026-08-18", "art": "sonstiges", "text": "Tochter Blue Owl Finance gibt Anleihen über 750 Mio. $ mit 6,750 % Zins und Laufzeit bis 2036 aus.", "beleg": [6] }
+  ],
   "belege": [
     { "titel": "Blue Owl Capital: Jahresbericht 2025 (Form 10-K, Erträge nach Plattform, verwaltetes Vermögen)", "url": "https://www.sec.gov/Archives/edgar/data/1823945/0001823945-26-000009-index.html", "abgerufen": "2026-12-06" },
     { "titel": "Blue Owl Capital Inc. Fourth Quarter 2025 Results (Pressemitteilung)", "url": "https://www.barchart.com/story/news/41488/blue-owl-capital-inc-fourth-quarter-2025-results", "abgerufen": "2026-12-06" },
     { "titel": "Blue Owl Capital Inc. Third Quarter 2026 Results (Pressemitteilung)", "url": "https://finviz.com/news/411255/blue-owl-capital-inc-third-quarter-2026-results", "abgerufen": "2026-12-09" },
     { "titel": "Blue Owl Capital: Quartalsbericht Form 10-Q zum 30.09.2026 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1823945/000182394526000055/owl-20260930.htm", "abgerufen": "2026-12-09" },
-    { "titel": "TheStreet/Yahoo Finance: Blue Owl caps private credit redemptions (02.04.2026)", "url": "https://finance.yahoo.com/markets/stocks/articles/shadow-bank-blue-owl-caps-021700097.html", "abgerufen": "2026-12-09" }
+    { "titel": "TheStreet/Yahoo Finance: Blue Owl caps private credit redemptions (02.04.2026)", "url": "https://finance.yahoo.com/markets/stocks/articles/shadow-bank-blue-owl-caps-021700097.html", "abgerufen": "2026-12-09" },
+    { "titel": "Blue Owl Capital: Form 8-K, Kreditlinie der Tochter Blue Owl Finance (15.10.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1823945/000119312526422905/d901314d8k.htm", "abgerufen": "2026-12-13" },
+    { "titel": "Blue Owl Capital: Form 8-K, Anleihe über 750 Mio. $ der Tochter Blue Owl Finance (18.08.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1823945/000119312526355671/d166284d8k.htm", "abgerufen": "2026-12-13" }
   ]
 }

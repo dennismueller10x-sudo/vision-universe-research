@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "KLAR",
-  "stand": "2026-12-09",
+  "stand": "2026-12-13",
   "datenstand": "2026-09-30",
   "hook": "*97 %* der Käufe über Klarna sind zinsfrei – das Geld kommt vor allem von den Händlern.",
   "satz": "Klarna lässt Kunden online und im Laden später oder in Raten zahlen; die Händler zahlen dafür Gebühren.",
@@ -42,10 +42,35 @@
     "richtig": 1,
     "text": "Transaktionserlöse, vor allem Händlergebühren, brachten 2025 rund 60 % vom Umsatz, Zinsen rund 27 %."
   },
+  "geschaeft": {
+    "schritte": [
+      { "icon": "store", "titel": "Wer zahlt", "text": "Vor allem Händler: Gebühren je Kauf und Werbung brachten 2025 60 % des Umsatzes." },
+      { "icon": "card", "titel": "Wofür", "text": "Kunden zahlen sofort, später oder in Raten; zahlen sie nicht, trägt Klarna den Ausfall." },
+      { "icon": "pct", "titel": "Wie das Geld fließt", "text": "Händlergebühr je Kauf; dazu Zinsen auf Raten (27 %) und Kundengebühren wie das Abo (11 %)." }
+    ],
+    "beleg": [0]
+  },
+  "burggraben": {
+    "fall": "nische",
+    "arten": ["netzwerk"],
+    "satz": "Je mehr Händler Klarna anbieten, desto mehr Kunden nutzen es, und umgekehrt: 122 Mio. Kunden, 1,35 Mio. Händler (+59 %); Händlerverträge laufen 12 bis 60 Monate.",
+    "vergleich": [
+      { "name": "PayPal", "text": "Nennt der Bericht als Wettbewerber unter den Zahlungsnetzwerken." },
+      { "name": "AfterPay", "text": "Nennt der Bericht als Wettbewerber bei Ratenzahlung („Buy now, pay later“)." }
+    ],
+    "beleg": [0, 2]
+  },
+  "zuletzt": [
+    { "datum": "2026-11-17", "art": "ergebnis", "text": "Drittes Quartal 2026: Umsatz 1.009 Mio. $ (+12 %), Nettoverlust 65 Mio. $ nach 95 Mio. $ im Vorjahr.", "beleg": [2] },
+    { "datum": "2026-11-12", "art": "chefwechsel", "text": "Chris Koegel wird zum 1. Januar 2027 Finanzchef; Niclas Neglén bleibt bis Ende 2026.", "beleg": [4] },
+    { "datum": "2026-07-28", "art": "sonstiges", "text": "Klarna wird Leasing-Anbieter für Apple Upgrade, ein neues Hardware-Leasing in den USA.", "beleg": [5] }
+  ],
   "belege": [
     { "titel": "Klarna Group plc: Jahresbericht Form 20-F für das Geschäftsjahr 2025 (Umsatz nach Art und Land, Risiken)", "url": "https://www.sec.gov/Archives/edgar/data/2003292/000200329226000007/klar-20251231.htm", "abgerufen": "2026-12-09" },
     { "titel": "SEC EDGAR: Einreichung Form 20-F von Klarna vom 26.02.2026", "url": "https://www.sec.gov/Archives/edgar/data/2003292/000200329226000007/0002003292-26-000007-index.htm", "abgerufen": "2026-12-09" },
     { "titel": "Klarna Group plc: Ergebnisse drittes Quartal 2026 (Form 6-K, Anlage 99.2)", "url": "https://www.sec.gov/Archives/edgar/data/2003292/000162828026074361/exhibitno992earningsrele.htm", "abgerufen": "2026-12-09" },
-    { "titel": "Klarna Group plc: Antrag auf Klarna Bank USA (Form 6-K, 06.07.2026)", "url": "https://www.sec.gov/Archives/edgar/data/2003292/000162828026047131/form6-kxklarnagroupplcilca.htm", "abgerufen": "2026-12-09" }
+    { "titel": "Klarna Group plc: Antrag auf Klarna Bank USA (Form 6-K, 06.07.2026)", "url": "https://www.sec.gov/Archives/edgar/data/2003292/000162828026047131/form6-kxklarnagroupplcilca.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Klarna Group plc: Form 6-K vom 12.11.2026 (neuer Finanzchef)", "url": "https://www.sec.gov/Archives/edgar/data/2003292/000162828026073169/form6-kxklarnagroupplccfoa.htm", "abgerufen": "2026-12-13" },
+    { "titel": "Klarna Group plc: Form 6-K vom 28.07.2026 (Apple Upgrade)", "url": "https://www.sec.gov/Archives/edgar/data/2003292/000162828026049939/form6-kxklarnagroupplcappl.htm", "abgerufen": "2026-12-13" }
   ]
 }

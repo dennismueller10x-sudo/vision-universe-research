@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "TFX",
-  "stand": "2026-12-09",
+  "stand": "2026-12-13",
   "datenstand": "2026-09-30",
   "hook": "Ein Medizintechnik-Konzern, der ganze *Sparten* abgibt.",
   "satz": "Teleflex stellt Medizinprodukte für Kliniken her, vor allem Katheter für Gefäßzugänge, Eingriffe am Herzen und Produkte für Operationen.",
@@ -35,12 +35,32 @@
     "richtig": 2,
     "text": "Gefäßprodukte brachten 2025 917,7 Mio. $, das sind 46 % des fortgeführten Umsatzes."
   },
+  "geschaeft": {
+    "schritte": [
+      { "icon": "health", "titel": "Wer zahlt", "text": "Krankenhäuser und Kliniken, direkt oder über Händler; Zahlung meist 30 Tage nach Rechnung." },
+      { "icon": "box", "titel": "Wofür", "text": "Einmalprodukte: Katheter für Gefäße und Herz, Zubehör für Eingriffe, Material für Operationen." },
+      { "icon": "cal", "titel": "Wie das Geld fließt", "text": "Preis je Lieferung, beim Versand verbucht; Q3 2026: Gefäß 244, Eingriffe 210, Chirurgie 114 Mio. $." }
+    ],
+    "beleg": [0, 3, 6]
+  },
+  "burggraben": {
+    "fall": "nische",
+    "arten": [],
+    "satz": "Einmalprodukte wie Katheter werden bei jedem Eingriff verbraucht und neu bestellt; der Bericht nennt klinischen Nutzen als Maßstab, die Bruttomarge lag 2025 bei 56 %.",
+    "beleg": [6, 7]
+  },
+  "zuletzt": [
+    { "datum": "2026-11-05", "art": "ergebnis", "text": "Drittes Quartal 2026: Umsatz 567,8 Mio. $ im fortgeführten Geschäft, bereinigter Gewinn je Aktie 2,63 $ nach 1,89 $.", "beleg": [0] },
+    { "datum": "2026-08-03", "art": "verkauf", "text": "Teleflex schließt den Verkauf des OEM-Geschäfts an Montagu und Kohlberg für 1,5 Mrd. $ in bar ab.", "beleg": [1] }
+  ],
   "belege": [
     { "titel": "Teleflex Reports Third Quarter Financial Results and Full Year 2026 Outlook (SEC, Form 8-K, Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/96943/000009694326000107/ex991to11-5x2026req32026ea.htm", "abgerufen": "2026-12-09" },
     { "titel": "Teleflex Completes Strategic Divestiture of OEM Business for $1.5 Billion (SEC, Form 8-K, Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/96943/000009694326000084/exhibit991to8-3x2026reoemd.htm", "abgerufen": "2026-12-09" },
     { "titel": "Teleflex Appoints Jason Weidman as President and CEO (SEC, Form 8-K, Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/96943/000009694326000042/ex991to4-30x2026receoannou.htm", "abgerufen": "2026-12-09" },
     { "titel": "Teleflex: Quartalsbericht Form 10-Q zum 30.09.2026", "url": "https://www.sec.gov/Archives/edgar/data/96943/000009694326000109/tfx-20260930.htm", "abgerufen": "2026-12-09" },
     { "titel": "Teleflex: Ergebnisse 2025 und Ausblick 2026 (Pressemitteilung)", "url": "https://investors.teleflex.com/news/news-details/2026/Teleflex-Reports-2025-Financial-Results-and-Full-Year-2026-Outlook/default.aspx", "abgerufen": "2026-12-06" },
-    { "titel": "Business Wire: Teleflex Reports 2025 Financial Results and Full Year 2026 Outlook", "url": "https://businesswire.com/news/home/20260226570435/en/Teleflex-Reports-2025-Financial-Results-and-Full-Year-2026-Outlook", "abgerufen": "2026-12-06" }
+    { "titel": "Business Wire: Teleflex Reports 2025 Financial Results and Full Year 2026 Outlook", "url": "https://businesswire.com/news/home/20260226570435/en/Teleflex-Reports-2025-Financial-Results-and-Full-Year-2026-Outlook", "abgerufen": "2026-12-06" },
+    { "titel": "Teleflex: Jahresbericht Form 10-K für 2025 (Item 1 Business: Wettbewerb, Kunden, Patente)", "url": "https://www.sec.gov/Archives/edgar/data/96943/000009694326000019/tfx-20251231.htm", "abgerufen": "2026-12-13" },
+    { "titel": "SEC: Finanzdaten von Teleflex (XBRL companyfacts, Umsatz und Bruttogewinn 2025)", "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000096943.json", "abgerufen": "2026-12-13" }
   ]
 }
