@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "MTN",
-  "stand": "2026-12-10",
+  "stand": "2026-12-13",
   "datenstand": "2026-10-31",
   "hook": "Ein Skikonzern, der seine Saisonkarten schon *im Sommer* verkauft.",
   "satz": "Vail Resorts betreibt Skigebiete wie Vail, Whistler Blackcomb und Park City und verkauft mit dem Epic Pass Saisonkarten für alle zusammen.",
@@ -52,10 +52,36 @@
     "richtig": 1,
     "text": "Liftkarten und Pässe brachten 2026 1,45 Mrd. $, rund 51 % vom Umsatz."
   },
+  "geschaeft": {
+    "schritte": [
+      { "icon": "users", "titel": "Wer zahlt", "text": "Skifahrer und Snowboarder; Pässe brachten 2026 rund 70 % des Liftumsatzes." },
+      { "icon": "pin", "titel": "Wofür", "text": "Zutritt zu 42 Skigebieten, dazu Skischule, Verleih, Essen und Hotels." },
+      { "icon": "card", "titel": "Wie das Geld fließt", "text": "Saisonkarten vorab bezahlt, über die Saison verteilt gebucht; dazu Tageskarten." }
+    ],
+    "beleg": [1, 0]
+  },
+  "burggraben": {
+    "fall": "nische",
+    "arten": ["netzwerk"],
+    "satz": "Wer den Epic Pass hat, fährt alle Vail-Gebiete ohne Tageskarte; laut Bericht bindet er Gäste: 2026 brachten Pässe 70 % des Liftumsatzes, 73 % der Besuche.",
+    "vergleich": [
+      { "name": "Ikon Pass", "text": "Nennt der Bericht als konkurrierenden Pass für mehrere Skigebiete." },
+      { "name": "Indy Pass", "text": "Nennt der Bericht als konkurrierenden Pass für mehrere Skigebiete." }
+    ],
+    "begruendung": "Vorsprung nur im Skimarkt. Operative Marge 2019 bis 2026 zwischen 11 % und 24 %; verkaufte Pässe für 2026/27 bis 07.12.2026 rund 12 % unter Vorjahr.",
+    "beleg": [1, 0, 3, 5]
+  },
+  "zuletzt": [
+    { "datum": "2026-12-09", "art": "ergebnis", "text": "Erstes Quartal 2027: Pass-Absatz für 2026/27 bis 07.12. rund 12 % weniger Einheiten, Erlös rund 5 % tiefer als im Vorjahr.", "beleg": [3] },
+    { "datum": "2026-09-28", "art": "ergebnis", "text": "Geschäftsjahr 2026: Liftumsatz 1,45 Mrd. $ (minus 3,5 %), Skitage minus 13,4 %; Passumsatz plus 3,9 %.", "beleg": [0] },
+    { "datum": "2026-07-29", "art": "sonstiges", "text": "William Hornbuckle, Chef von MGM Resorts, kommt ab 03.08.2026 in den Verwaltungsrat, der damit auf zehn Mitglieder wächst.", "beleg": [4] }
+  ],
   "belege": [
     { "titel": "Vail Resorts: Ergebnisse viertes Quartal und Geschäftsjahr 2026, Ausblick 2027 (Exhibit 99.1 zum 8-K vom 28.09.2026)", "url": "https://www.sec.gov/Archives/edgar/data/812011/000081201126000048/a20260731pressrelease.htm", "abgerufen": "2026-12-09" },
     { "titel": "Vail Resorts: Jahresbericht Form 10-K für das Geschäftsjahr 2026 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/0000812011/000081201126000049/mtn-20260731.htm", "abgerufen": "2026-12-06" },
     { "titel": "Vail Resorts: 8-K vom 19.10.2026 (Änderung des Kreditvertrags)", "url": "https://www.sec.gov/Archives/edgar/data/812011/000081201126000147/mtn-20261016.htm", "abgerufen": "2026-12-09" },
-    { "titel": "Vail Resorts: Ergebnisse erstes Quartal Geschäftsjahr 2027 bis 31.10.2026 (Exhibit 99.1 zum 8-K vom 09.12.2026)", "url": "https://www.sec.gov/Archives/edgar/data/812011/000081201126000180/a20261031pressrelease.htm", "abgerufen": "2026-12-10" }
+    { "titel": "Vail Resorts: Ergebnisse erstes Quartal Geschäftsjahr 2027 bis 31.10.2026 (Exhibit 99.1 zum 8-K vom 09.12.2026)", "url": "https://www.sec.gov/Archives/edgar/data/812011/000081201126000180/a20261031pressrelease.htm", "abgerufen": "2026-12-10" },
+    { "titel": "Vail Resorts: Form 8-K, William Hornbuckle im Verwaltungsrat (29.07.2026)", "url": "https://www.sec.gov/Archives/edgar/data/0000812011/000081201126000032/mtn-20260729.htm", "abgerufen": "2026-12-13" },
+    { "titel": "SEC XBRL-Jahresdaten Vail Resorts (Umsatz, operatives Ergebnis 2019 bis 2026)", "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000812011.json", "abgerufen": "2026-12-13" }
   ]
 }
