@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "CAH",
-  "stand": "2026-12-09",
+  "stand": "2026-12-13",
   "datenstand": "2026-09-30",
   "hook": "254 Milliarden Umsatz, aber nur ein *Prozent* bleibt hängen.",
   "satz": "Ein Großhändler, der Medikamente und Medizinprodukte an Apotheken, Kliniken und Praxen in den USA liefert.",
@@ -27,7 +27,7 @@
     "text": "0,71 von 3,75 Mrd. $ Sparten-Gewinn kamen im Geschäftsjahr 2026 aus den kleinen Geschäften."
   },
   "staerken": [
-    { "icon": "truck", "titel": "Enorme Größe", "kurz": "254,2 Mrd. $ Umsatz im Jahr.", "text": "Wenige Großhändler versorgen fast den ganzen US-Markt. Die Menge erlaubt niedrige Kosten je Packung." },
+    { "icon": "truck", "titel": "Enorme Größe", "kurz": "254,2 Mrd. $ Umsatz im Jahr.", "text": "Drei große Großhändler teilen sich laut Morningstar über 90 % des US-Marktes. Cardinal setzte im Geschäftsjahr 2026 254,2 Mrd. $ um." },
     { "icon": "up", "titel": "Wachstum im Kerngeschäft", "kurz": "Umsatz plus 14 % im Geschäftsjahr.", "text": "Im Geschäftsjahr 2026 stieg der Umsatz um 14 %, der Pharma-Gewinn um 23 %. Im Quartal bis September 2026 wuchs der Pharma-Gewinn um 17 % auf 783 Mio. $." },
     { "icon": "home", "titel": "Kleine Geschäfte, mehr Marge", "kurz": "Rund 10 $ Gewinn je 100 $ Umsatz.", "text": "Nuklearmedizin, Heimversorgung und Frachtlogistik verdienen je Dollar Umsatz ein Vielfaches des Großhandels." }
   ],
@@ -42,9 +42,77 @@
     "richtig": 1,
     "text": "Der Pharma-Großhandel bringt 234,8 von 254,2 Mrd. $ Umsatz, also rund 92 %."
   },
+  "geschaeft": {
+    "schritte": [
+      {
+        "icon": "users",
+        "titel": "Wer zahlt",
+        "text": "Apotheken, Kliniken, Praxen; CVS Health allein 28 % des Umsatzes, die fünf größten Kunden 43 %."
+      },
+      {
+        "icon": "truck",
+        "titel": "Wofür",
+        "text": "Markenmedikamente, Generika und Spezialmedizin, dazu Medizinprodukte; 92 % des Umsatzes aus Pharma."
+      },
+      {
+        "icon": "loop",
+        "titel": "Wie das Geld fließt",
+        "text": "Kleiner Aufschlag je Lieferung, dazu Herstellerrabatte und Gebühren; Bruttomarge 3,8 % im Jahr 2026."
+      }
+    ],
+    "beleg": [
+      3,
+      0
+    ]
+  },
+  "burggraben": {
+    "fall": "nische",
+    "arten": [],
+    "satz": "Drei Großhändler teilen den US-Markt für Medikamente fast unter sich, doch Cardinal behält davon nur 3,8 % Bruttomarge, CVS allein steht für 28 % des Umsatzes.",
+    "vergleich": [
+      {
+        "name": "McKesson",
+        "text": "Im Jahresbericht als Wettbewerber im Pharma-Großhandel genannt; zusammen mit Cencora und Cardinal über 90 % des Marktes."
+      },
+      {
+        "name": "Cencora",
+        "text": "Im Jahresbericht als Wettbewerber im Pharma-Großhandel genannt; ebenfalls Teil der drei großen Großhändler."
+      },
+      {
+        "name": "Medline",
+        "text": "Im Jahresbericht als Wettbewerber bei Medizinprodukten genannt, neben Owens & Minor."
+      }
+    ],
+    "beleg": [
+      3,
+      5,
+      0
+    ]
+  },
+  "zuletzt": [
+    {
+      "datum": "2026-11-05",
+      "art": "ergebnis",
+      "text": "Erstes Quartal 2027: Umsatz 67,5 Mrd. $, plus 5 %; Pharma-Gewinn 783 Mio. $, plus 17 %.",
+      "beleg": [
+        2
+      ]
+    },
+    {
+      "datum": "2026-08-07",
+      "art": "sonstiges",
+      "text": "Neue Kreditlinie über 4 Mrd. $ bis 2031 ersetzt zwei ältere Kreditlinien und das Forderungsverkaufsprogramm.",
+      "beleg": [
+        4
+      ]
+    }
+  ],
   "belege": [
     { "titel": "Cardinal Health: Ergebnisse viertes Quartal und Geschäftsjahr 2026 (Form 8-K, Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/0000721371/000072137126000037/a26q4_x063026xex991xnewsre.htm", "abgerufen": "2026-12-06" },
     { "titel": "Cardinal Health: Pressemitteilung zum vierten Quartal des Geschäftsjahres 2026 (PDF)", "url": "https://s201.q4cdn.com/566741227/files/doc_financials/2026/q4/Q4-FY26-Earnings-Press-Release.pdf", "abgerufen": "2026-12-06" },
-    { "titel": "Cardinal Health: Ergebnisse erstes Quartal Geschäftsjahr 2027 (Form 8-K, Anlage 99.1, 05.11.2026)", "url": "https://www.sec.gov/Archives/edgar/data/721371/000072137126000042/a27q1_x093026xex991xnewsre.htm", "abgerufen": "2026-12-09" }
+    { "titel": "Cardinal Health: Ergebnisse erstes Quartal Geschäftsjahr 2027 (Form 8-K, Anlage 99.1, 05.11.2026)", "url": "https://www.sec.gov/Archives/edgar/data/721371/000072137126000042/a27q1_x093026xex991xnewsre.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Cardinal Health: Jahresbericht Geschäftsjahr 2026 (Form 10-K, Business, Kunden, Wettbewerb)", "url": "https://www.sec.gov/Archives/edgar/data/721371/000072137126000038/cah-20260630.htm", "abgerufen": "2026-12-13" },
+    { "titel": "Cardinal Health: Kreditvertrag über 4,0 Mrd. $ (Form 8-K, 07.08.2026)", "url": "https://www.sec.gov/Archives/edgar/data/721371/000072137126000036/cah-20260807.htm", "abgerufen": "2026-12-13" },
+    { "titel": "Morningstar: Drug Distribution Industry Trends (Marktanteile der drei Großhändler)", "url": "https://www.morningstar.com/stocks/drug-distribution-industry-trends-2025", "abgerufen": "2026-12-13" }
   ]
 }
