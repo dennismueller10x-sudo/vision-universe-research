@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "ACAD",
-  "stand": "2026-12-09",
+  "stand": "2026-12-13",
   "datenstand": "2026-09-30",
   "hook": "Zwei Medikamente, beide die *einzigen* ihrer Art in den USA.",
   "satz": "Ein Pharmaunternehmen aus San Diego, das zwei Medikamente verkauft: gegen Wahnvorstellungen bei Parkinson und gegen das seltene Rett-Syndrom.",
@@ -25,6 +25,30 @@
     "einheit": "%",
     "text": "Die Herstellkosten lagen bei 89,0 Mio. $, rund 8 % der 1.071,5 Mio. $ Netto-Umsatz."
   },
+  "geschaeft": {
+    "schritte": [
+      {"icon": "users", "titel": "Wer zahlt", "text": "Netto-Umsatz fast nur in Nordamerika; Vertrieb über ein begrenztes Netz aus Händlern und Apotheken."},
+      {"icon": "brain", "titel": "Wofür", "text": "NUPLAZID gegen Wahn bei Parkinson (680,1 Mio. $ 2025), DAYBUE gegen Rett-Syndrom (391,4 Mio. $)."},
+      {"icon": "cal", "titel": "Wie das Geld fließt", "text": "Verkauf der Medikamente, abgerechnet netto nach Rabatten und Nachlässen; Herstellkosten rund 8 %."}
+    ],
+    "beleg": [0, 2]
+  },
+  "burggraben": {
+    "fall": "nische",
+    "arten": ["lizenz"],
+    "satz": "Gegen Parkinson-Psychose und Rett ist kein anderes Mittel zugelassen; Ärzte nutzen sonst Mittel ohne diese Zulassung: 2025 blieben 91,7 % vom Umsatz nach Herstellkosten.",
+    "vergleich": [
+      {"name": "Generika: Quetiapin u. a.", "text": "Laut Jahresbericht ohne Zulassung für Parkinson-Psychose im Einsatz; sie konkurrieren mit NUPLAZID."},
+      {"name": "Taysha Gene Therapies", "text": "Laut Jahresbericht Gentherapie gegen das Rett-Syndrom in Entwicklung, noch nicht zugelassen."},
+      {"name": "Neurogene", "text": "Laut Jahresbericht Gentherapie NGN-401 gegen das Rett-Syndrom in Entwicklung, noch nicht zugelassen."}
+    ],
+    "begruendung": "Je ein Markt mit einem zugelassenen Mittel. Das Stoffpatent von NUPLAZID läuft laut Jahresbericht 2030 aus; DAYBUE hat ein Patent bis März 2041.",
+    "beleg": [0, 3]
+  },
+  "zuletzt": [
+    {"datum": "2026-11-04", "art": "ergebnis", "text": "Drittes Quartal 2026: Umsatz 342,3 Mio. $ nach 279 Mio. $; Jahresprognose auf 1,265 bis 1,295 Mrd. $ Umsatz eingegrenzt.", "beleg": [3]},
+    {"datum": "2026-10-23", "art": "chefwechsel", "text": "Forschungschefin Elizabeth Thompson verlässt die Firma zum 23.10.2026 und berät noch bis Jahresende; ein Nachfolger wird gesucht.", "beleg": [5]}
+  ],
   "staerken": [
     { "icon": "star", "titel": "Ohne direkte Konkurrenz", "kurz": "Je das einzige zugelassene Mittel.", "text": "NUPLAZID ist das einzige in den USA zugelassene Medikament gegen Parkinson-Psychose, DAYBUE das einzige gegen das Rett-Syndrom." },
     { "icon": "up", "titel": "Beide Produkte wachsen", "kurz": "Umsatz Q3 2026 plus 23 %.", "text": "Im dritten Quartal 2026 stieg der Umsatz auf 342,3 Mio. $: NUPLAZID brachte 202 Mio. $ (plus 14 %), DAYBUE 140 Mio. $ (plus 39 %)." },
@@ -46,6 +70,7 @@
     { "titel": "SEC: Unterlagen von Acadia Pharmaceuticals (Verzeichnis der Pflichtberichte)", "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=ACAD&type=10-K", "abgerufen": "2026-12-06" },
     { "titel": "Acadia Pharmaceuticals: Quartalsbericht Q3 2026 (Form 10-Q)", "url": "https://www.sec.gov/Archives/edgar/data/1070494/000119312526447794/acad-20260930.htm", "abgerufen": "2026-12-09" },
     { "titel": "Acadia Pharmaceuticals: Ergebnisse drittes Quartal 2026 (Pressemitteilung, Exhibit 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/1070494/000119312526447276/acad-ex99_1.htm", "abgerufen": "2026-12-09" },
-    { "titel": "Acadia Pharmaceuticals: Phase-2-Ergebnisse RADIANT zu Remlifanserin (Form 8-K, 24.09.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1070494/000119312526401157/d168737d8k.htm", "abgerufen": "2026-12-09" }
+    { "titel": "Acadia Pharmaceuticals: Phase-2-Ergebnisse RADIANT zu Remlifanserin (Form 8-K, 24.09.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1070494/000119312526401157/d168737d8k.htm", "abgerufen": "2026-12-09" },
+    {"titel": "Acadia Pharmaceuticals: Form 8-K, Forschungschefin scheidet aus (23.10.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1070494/000119312526430596/acad-20261023.htm", "abgerufen": "2026-12-13"}
   ]
 }

@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "GBDC",
-  "stand": "2026-12-09",
+  "stand": "2026-12-13",
   "datenstand": "2026-09-30",
   "hook": "Hier leihen Aktionäre über eine Börsenfirma *Hunderten* Firmen Geld.",
   "satz": "Golub Capital BDC vergibt Kredite an mittelgroße US-Firmen, die oft Finanzinvestoren gehören, und schüttet die Zinserträge aus.",
@@ -17,6 +17,34 @@
     "einheit": "%",
     "text": "Ende September 2026 waren 87,4 % der 7,8 Mrd. $ Anlagen One-Stop-Kredite: ein einziger Kredit statt mehrerer Schichten."
   },
+  "geschaeft": {
+    "schritte": [
+      {"icon": "building", "titel": "Wer zahlt", "text": "Mittelgroße US-Firmen, oft im Besitz von Finanzinvestoren, zahlen Zinsen auf ihre Kredite."},
+      {"icon": "bank", "titel": "Wofür", "text": "Kredite aus einer Hand („One Stop“): 87,4 % der 7,8 Mrd. $ Anlagen Ende September 2026."},
+      {"icon": "cal", "titel": "Wie das Geld fließt", "text": "Zinsen: 183,5 von 186,8 Mio. $ Erträgen im Quartal. Der Verwalter erhält Gebühren."}
+    ],
+    "beleg": [0]
+  },
+  "burggraben": {
+    "fall": "keiner",
+    "arten": [],
+    "satz": "Mittelständler können bei vielen Geldgebern leihen: Golub kam im 1. Quartal 2026 auf 22 Geschäfte (3,3 %), Blackstone Credit auf 44.",
+    "vergleich": [
+      {"name": "Blackstone Credit", "text": "Laut Debtwire im 1. Quartal 2026 Platz 1 mit 44 Direktkredit-Geschäften (6,6 % Anteil)."},
+      {"name": "Ares", "text": "Laut Debtwire im 1. Quartal 2026 Platz 2 mit 37 Geschäften (5,5 % Anteil)."}
+    ],
+    "worauf": [
+      {"icon": "coin", "titel": "Zinserträge", "text": "98 % der Erträge sind Zinsen: 183,5 von 186,8 Mio. $ im Quartal bis Ende September 2026."},
+      {"icon": "shield", "titel": "Kreditqualität", "text": "Der Inventarwert je Aktie fiel im Quartal von 14,25 $ auf 14,00 $; er hängt an den Schuldnern."},
+      {"icon": "wallet", "titel": "Gebühren an den Verwalter", "text": "Im Quartal 20,3 Mio. $ Grundgebühr und 14,9 Mio. $ Erfolgsgebühr an den Verwalter."}
+    ],
+    "begruendung": "Kein belegter Schutz: Golub ist im Ranking der Direktkreditgeber kein Marktführer; die Erträge sind Zinsen, der Inventarwert sinkt. Das 10-K war nicht lesbar.",
+    "beleg": [2, 0]
+  },
+  "zuletzt": [
+    {"datum": "2026-11-17", "art": "ergebnis", "text": "Geschäftsjahr bis 30.09.2026: Anlagen 7,8 Mrd. $ bei 432 Firmen, Inventarwert 14,00 $ je Aktie; 0,33 $ Ausschüttung für Dezember.", "beleg": [0]},
+    {"datum": "2026-07-02", "art": "sonstiges", "text": "Golub verlängert die Laufzeit seiner Kreditlinie bei JPMorgan von April 2030 auf Juli 2031 (Form 8-K vom 09.07.2026).", "beleg": [3]}
+  ],
   "staerken": [
     { "icon": "dots", "titel": "Breit gestreut", "kurz": "Kredite an über 400 Firmen.", "text": "Ende September 2026 hielt Golub Capital BDC Anlagen bei 432 Firmen im Wert von rund 7,8 Mrd. $. Ein einzelner Ausfall wiegt dadurch weniger." },
     { "icon": "shield", "titel": "Vorrangig besichert", "kurz": "Kaum nachrangige Kredite.", "text": "Ende September 2026 waren nur 0,8 % der Anlagen nachrangige Kredite. Der Großteil steht im Ernstfall vorne in der Reihe der Gläubiger." },
@@ -35,6 +63,8 @@
   },
   "belege": [
     { "titel": "Golub Capital BDC: Ergebnisse viertes Quartal und Geschäftsjahr 2026 (Form 8-K, Anlage 99.1, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1476765/000147676526000083/gbdcfy202610-kearningsprxex.htm", "abgerufen": "2026-12-09" },
-    { "titel": "Golub Capital BDC: Jahresbericht Geschäftsjahr 2026 (Form 10-K, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1476765/000147676526000085/gbdc-20260930.htm", "abgerufen": "2026-12-09" }
+    { "titel": "Golub Capital BDC: Jahresbericht Geschäftsjahr 2026 (Form 10-K, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1476765/000147676526000085/gbdc-20260930.htm", "abgerufen": "2026-12-09" },
+    {"titel": "Debtwire: US Direct Lender Rankings, erstes Quartal 2026 (ION Analytics)", "url": "https://ionanalytics.com/wp-content/uploads/2026/06/1Q26-US-Direct-Lender-Rankings-Report.pdf", "abgerufen": "2026-12-13"},
+    {"titel": "Golub Capital BDC: Form 8-K, verlängerte Kreditlinie mit JPMorgan (09.07.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1476765/000110465926082256/tm2620117d1_8k.htm", "abgerufen": "2026-12-13"}
   ]
 }
