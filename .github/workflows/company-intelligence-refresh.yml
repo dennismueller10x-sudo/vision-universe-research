@@ -134,6 +134,10 @@ jobs:
           VU_HISTORY_S3_REGION: ${{ secrets.VU_HISTORY_S3_REGION }}
           VU_HISTORY_S3_ACCESS_KEY_ID: ${{ secrets.VU_HISTORY_S3_ACCESS_KEY_ID }}
           VU_HISTORY_S3_SECRET_ACCESS_KEY: ${{ secrets.VU_HISTORY_S3_SECRET_ACCESS_KEY }}
+          # Laengeres Wiederholbudget bei Speicherstoerungen (Takt 21:17 06.12.: 8x HTTP 500 in 16 s, Lauf rot): 8 Versuche, Wartezeit-Deckel 60 s, Zusatzbudget 10 min je Prozess.
+          VU_S3_MAX_RETRIES: '8'
+          VU_S3_RETRY_CAP_MS: '60000'
+          VU_S3_EXTRA_RETRY_BUDGET_MS: '600000'
         run: |
           options=()
           if [ "$VERIFICATION" = true ]; then options+=(--verification); fi

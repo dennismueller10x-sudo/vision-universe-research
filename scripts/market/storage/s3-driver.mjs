@@ -134,6 +134,15 @@ export function createS3Driver(cfg) {
   const secretAccessKey = cfg.secretAccessKey;
   const fetchImpl = cfg.fetchImpl || globalThis.fetch;
   const maxRetries = cfg.maxRetries === undefined ? 4 : cfg.maxRetries;
+  /* Laengeres Wiederholbudget fuer anhaltende Speicherstoerungen (Steuerung 06.12.2026, Takt 21:17: 8 Mal HTTP 500 in 16 s, Lauf rot). Nur wenn gesetzt
+     (extendedMaxRetries > maxRetries; in createS3DriverFromEnv aus VU_S3_MAX_RETRIES), sonst bleibt alles byte-gleich. Gilt nur fuer GET/HEAD/PUT (idempotent,
+     fester Schluessel), nie fuer DELETE, und nur fuer 5xx/429/Netzfehler/Zeitlimit (4xx ausser 429 wirft sofort wie bisher). Die Zeit, die ueber die normalen
+     Versuche hinaus verbraucht wird (Wartezeit plus Versuchsdauer), ist je Treiber auf extraRetryBudgetMs begrenzt; danach gilt wieder maxRetries. */
+  const extendedMaxRetries = Number.isFinite(cfg.extendedMaxRetries) && cfg.extendedMaxRetries > maxRetries ? cfg.extendedMaxRetries : maxRetries;
+  const retryCapMs = Number.isFinite(cfg.retryCapMs) && cfg.retryCapMs > 0 ? cfg.retryCapMs : 16000;
+  const extraRetryBudgetMs = Number.isFinite(cfg.extraRetryBudgetMs) && cfg.extraRetryBudgetMs >= 0 ? cfg.extraRetryBudgetMs : 0;
+  let extraSpentMs = 0;
+  const sleep = cfg.sleepImpl || ((ms) => new Promise((r) => setTimeout(r, ms)));   // einspeisbar (Test)
   /* Zeitlimit je Anfrage (Lauf 45501514352, 24.11.2026): der Abgleich der Ablage
      haengt sonst an einer Anfrage ohne Antwort, solange der Schritt laeuft (sonst
      13-16 min, damals ueber 48 min bis zum Abbruch von aussen). Ohne Signal
@@ -245,7 +254,10 @@ export function createS3Driver(cfg) {
     const target = url.origin + path + (qs ? "?" + qs : "");
 
     let lastErr = null;
-    for (let attempt = 0; attempt <= maxRetries; attempt++) {
+    const extendable = extendedMaxRetries > maxRetries && method !== "DELETE";
+    const limitFor = () => (extendable && extraSpentMs < extraRetryBudgetMs ? extendedMaxRetries : maxRetries);
+    for (let attempt = 0; attempt <= limitFor(); attempt++) {
+      const attemptStartedAt = Date.now();
       try {
         const res = await fetchImpl(target, { method, headers, body: body || undefined,
           signal: requestTimeoutMs > 0 ? AbortSignal.timeout(requestTimeoutMs) : undefined });
@@ -268,8 +280,11 @@ export function createS3Driver(cfg) {
           lastErr = new Error(`${method} ${key || "(bucket)"}: Zeitlimit ${requestTimeoutMs} ms (Versuch ${attempt + 1})`);
         } else if (!/HTTP 5|HTTP 429|fetch failed|ECONN|ETIMEDOUT|socket/i.test(String(err.message))) throw err;
       }
-      if (attempt < maxRetries) {
-        await new Promise((r) => setTimeout(r, Math.min(16000, 1000 * Math.pow(2, attempt))));
+      if (attempt >= maxRetries) extraSpentMs += Date.now() - attemptStartedAt;   // Versuch jenseits der normalen Zahl
+      if (attempt < limitFor()) {
+        const wait = Math.min(retryCapMs, 1000 * Math.pow(2, attempt));
+        await sleep(wait);
+        if (attempt >= maxRetries) extraSpentMs += wait;
       }
     }
     throw lastErr || new Error("s3-driver: Anfrage gescheitert.");
@@ -348,6 +363,16 @@ export function createS3Driver(cfg) {
 }
 
 /** Treiber aus der Umgebung. Die einzige Stelle, die Variablennamen kennt. */
+export function extendedRetryFromEnv(e) {
+  const n = Number.parseInt(e.VU_S3_MAX_RETRIES, 10);
+  if (!Number.isFinite(n) || n <= 4) return {};
+  const clamp = (v, lo, hi, d) => { const x = Number.parseInt(v, 10); return Number.isFinite(x) ? Math.min(hi, Math.max(lo, x)) : d; };
+  return {
+    extendedMaxRetries: Math.min(12, n),
+    retryCapMs: clamp(e.VU_S3_RETRY_CAP_MS, 1000, 120000, 16000),
+    extraRetryBudgetMs: clamp(e.VU_S3_EXTRA_RETRY_BUDGET_MS, 0, 1800000, 600000)
+  };
+}
 export function createS3DriverFromEnv(env) {
   const e = env || process.env;
   return createS3Driver({
@@ -358,6 +383,8 @@ export function createS3DriverFromEnv(env) {
     secretAccessKey: e.VU_HISTORY_S3_SECRET_ACCESS_KEY,
     /* Nur der Nachweis setzt das, und der Treiber nimmt ohnehin nur
        einen Praefix an, der "verify" enthaelt. */
-    allowDeleteUnderPrefix: e.__allowDeleteUnderPrefix || null
+    allowDeleteUnderPrefix: e.__allowDeleteUnderPrefix || null,
+    /* Nur wenn VU_S3_MAX_RETRIES gesetzt ist (Refresh-Workflow); sonst unveraendert. Werte werden begrenzt: 5-12 Versuche, Deckel 1-120 s, Zusatzbudget 0-30 min. */
+    ...extendedRetryFromEnv(e)
   });
 }
