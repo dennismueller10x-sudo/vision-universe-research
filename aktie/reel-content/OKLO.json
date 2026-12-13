@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "OKLO",
-  "stand": "2026-12-09",
+  "stand": "2026-12-13",
   "datenstand": "2026-09-30",
   "hook": "Ein Stromversorger, der noch keine einzige *Kilowattstunde* verkauft hat.",
   "satz": "Oklo entwickelt kleine schnelle Kernreaktoren namens Aurora und will mit dem Strom Geld verdienen; bisher kommt Umsatz nur aus zugekauften Ingenieurdiensten.",
@@ -33,10 +33,44 @@
     "richtig": 0,
     "text": "Meta leistet eine Vorauszahlung für einen geplanten Aurora-Kraftwerkspark in Pike County, Ohio."
   },
+  "geschaeft": {
+    "schritte": [
+      { "icon": "building", "titel": "Wer zahlt", "text": "Geplant: Rechenzentren und Industrie; Meta hat eine Vorauszahlung vereinbart." },
+      { "icon": "bolt", "titel": "Wofür", "text": "Strom und Wärme aus eigenen Aurora-Reaktoren; dazu Brennstoff-Recycling und Isotope." },
+      { "icon": "loop", "titel": "Wie das Geld fließt", "text": "Geplant: Stromverträge über Jahre. Bisher 3,1 Mio. $ Umsatz aus Ingenieurdiensten (2026)." }
+    ],
+    "beleg": [0, 1]
+  },
+  "burggraben": {
+    "fall": "keiner",
+    "arten": [],
+    "satz": "Oklo betreibt noch kein Kraftwerk und hat keine Zulassung der Atomaufsicht NRC; der Umsatz 2026 liegt in neun Monaten bei 3,1 Mio. $ aus Ingenieurdiensten.",
+    "worauf": [
+      { "icon": "scale", "titel": "Genehmigungen", "text": "Beim Energieministerium sind zwei von fünf Schritten erledigt; NRC-Antrag laut Jahresbericht noch offen." },
+      { "icon": "wallet", "titel": "Geld und Verbrauch", "text": "3,13 Mrd. $ Barmittel und Wertpapiere am 30.09.2026; laut Bericht reicht das für zwölf Monate." },
+      { "icon": "clock", "titel": "Zeitplan", "text": "Erstes Kraftwerk 2028 angestrebt; der Jahresbericht nennt Bau, Lieferkette und Design als Unsicherheit." }
+    ],
+    "beleg": [0, 1]
+  },
+  "zuletzt": [
+    {
+      "datum": "2026-11-11",
+      "art": "sonstiges",
+      "text": "Liefervertrag mit Centrus über Anreicherung für 2029 bis 2031; zwei Vorauszahlungen zusammen 35 Mio. $.",
+      "beleg": [2]
+    },
+    {
+      "datum": "2026-09-11",
+      "art": "sonstiges",
+      "text": "Neues Aktienprogramm über bis zu 1 Mrd. $; das Programm von Mai brachte rund 1 Mrd. $ brutto ein.",
+      "beleg": [4]
+    }
+  ],
   "belege": [
     { "titel": "Oklo: Jahresbericht 2025 (SEC Form 10-K)", "url": "https://www.sec.gov/Archives/edgar/data/1849056/000162828026018698/oklo-20251231.htm", "abgerufen": "2026-12-06" },
     { "titel": "Oklo: Quartalsbericht drittes Quartal 2026 (SEC Form 10-Q)", "url": "https://www.sec.gov/Archives/edgar/data/1849056/000162828026071319/oklo-20260930.htm", "abgerufen": "2026-12-09" },
     { "titel": "Oklo: HALEU-Liefervertrag mit Centrus Energy (SEC Form 8-K, 11.11.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1849056/000184905626000055/oklo-20261111.htm", "abgerufen": "2026-12-09" },
-    { "titel": "Oklo Publishes Full-Year 2025 Financial Results and Business Update", "url": "https://seekingalpha.com/pr/20441484", "abgerufen": "2026-12-06" }
+    { "titel": "Oklo Publishes Full-Year 2025 Financial Results and Business Update", "url": "https://seekingalpha.com/pr/20441484", "abgerufen": "2026-12-06" },
+    { "titel": "Oklo: Aktienprogramm bis 1 Mrd. $ (SEC Form 8-K, 11.09.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1849056/000110465926106897/tm2625056d1_8k.htm", "abgerufen": "2026-12-13" }
   ]
 }
