@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "TEVA",
-  "stand": "2026-12-09",
+  "stand": "2026-12-13",
   "hook": "Bekannt für *Nachahmer-Pillen*, wächst aber mit eigenen Marken.",
   "satz": "Ein israelischer Pharmakonzern, der weltweit günstige Nachahmer-Medikamente herstellt und daneben eigene Marken-Arzneien für Nerven und Migräne anbietet.",
   "karte": "Generika-Riese mit eigenen Marken",
@@ -38,7 +38,7 @@
     "text": "3,36 von 5,00 Mrd. $ Sparten-Gewinn kamen 2025 aus den USA."
   },
   "staerken": [
-    { "icon": "factory", "titel": "Größe bei Generika", "kurz": "Sehr breites Sortiment weltweit.", "text": "Generika bringen gut die Hälfte des Umsatzes. Die große Menge senkt die Stückkosten in Herstellung und Vertrieb." },
+    { "icon": "factory", "titel": "Größe bei Generika", "kurz": "Top 3 in vielen Ländern, laut Teva.", "text": "Teva nennt sich im Jahresbericht einen der führenden Generika-Anbieter der USA. Generika brachten 2025 9,4 Mrd. $, 55 % des Umsatzes." },
     { "icon": "up", "titel": "Eigene Marken wachsen", "kurz": "+33 % im dritten Quartal 2026.", "text": "Austedo, Ajovy und Uzedy brachten im dritten Quartal 2026 zusammen rund 1,1 Mrd. $ Umsatz, 33 % mehr als ein Jahr zuvor (lokale Währung). Im Oktober 2026 kam die US-Zulassung für Weltruza." },
     { "icon": "flask", "titel": "Biosimilars im Aufbau", "kurz": "Nachbauten teurer Biotech-Mittel.", "text": "Teva nennt sich den Anbieter mit dem zweitgrößten Biosimilar-Angebot und den meisten Markteinführungen der Branche seit 2020." }
   ],
@@ -53,11 +53,28 @@
     "richtig": 0,
     "text": "Generika und Biosimilars bringen rund 55 % des Umsatzes von 17,3 Mrd. $."
   },
+  "geschaeft": {
+    "schritte": [
+      { "icon": "store", "titel": "Wer zahlt", "text": "Apothekenketten, Großhändler und Versandapotheken, dazu Krankenhäuser und Kassen." },
+      { "icon": "health", "titel": "Wofür", "text": "Nachahmer-Medikamente (55 % des Umsatzes 2025) und eigene Marken wie Austedo, Ajovy, Uzedy." },
+      { "icon": "down", "titel": "Wie das Geld fließt", "text": "Einnahmen je Lieferung; Generika-Preise sinken laut Jahresbericht oft, teils stark." }
+    ],
+    "beleg": [4]
+  },
+  "burggraben": { "fall": "nische", "arten": ["lizenz"], "satz": "Austedo (2,26 Mrd. $ Umsatz 2025) ist in den USA durch 14 Patente bis 2031 bis 2038 geschützt; die Generika (55 % des Umsatzes) stehen im Preisdruck.", "beleg": [2, 4] },
+  "zuletzt": [
+    { "datum": "2026-11-18", "art": "chefwechsel", "text": "Teva-Forschungs- und Medizinchef Eric Hughes tritt mit sofortiger Wirkung zurück und hilft noch einige Monate bei der Übergabe.", "beleg": [6] },
+    { "datum": "2026-11-03", "art": "ergebnis", "text": "Teva meldet für das dritte Quartal 2026 einen Umsatz von 4.395 Mio. $, 2 % weniger als im Vorjahr; Austedo wuchs um 21 %.", "beleg": [0] },
+    { "datum": "2026-09-16", "art": "sonstiges", "text": "Teva gibt Anleihen über 1,5 Mrd. € und 3,2 Mrd. $ aus, um ältere, höher verzinste Anleihen abzulösen.", "beleg": [5] }
+  ],
   "belege": [
     { "titel": "Teva: Ergebnisse drittes Quartal 2026 (Pressemitteilung, Form 8-K)", "url": "https://www.sec.gov/Archives/edgar/data/818686/000117184326007054/exh_991.htm", "abgerufen": "2026-12-09" },
     { "titel": "Teva: Quartalsbericht Form 10-Q zum 30.09.2026", "url": "https://www.sec.gov/Archives/edgar/data/818686/000081868626000006/teva-20260930.htm", "abgerufen": "2026-12-09" },
     { "titel": "Teva: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung mit Sparten- und Produkttabellen)", "url": "https://s24.q4cdn.com/720828402/files/doc_financials/2025/q4/Q4-25-Press-Release.pdf", "abgerufen": "2026-12-06" },
-    { "titel": "Teva: Pressemitteilung zum Gesamtjahr 2025 (Nasdaq)", "url": "https://www.nasdaq.com/press-release/teva-innovative-portfolio-and-consistent-execution-pivot-growth-strategy-deliver", "abgerufen": "2026-12-06" }
+    { "titel": "Teva: Pressemitteilung zum Gesamtjahr 2025 (Nasdaq)", "url": "https://www.nasdaq.com/press-release/teva-innovative-portfolio-and-consistent-execution-pivot-growth-strategy-deliver", "abgerufen": "2026-12-06" },
+    { "titel": "Teva: Jahresbericht 2025 (Form 10-K, Item 1 Business, Wettbewerb, Patente)", "url": "https://www.sec.gov/Archives/edgar/data/818686/000119312526034532/d93612d10k.htm", "abgerufen": "2026-12-13" },
+    { "titel": "Teva: Anleihen über 1,5 Mrd. € und 3,2 Mrd. $ (Form 8-K, 16.09.2026, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/818686/000119312526393116/d155511d8k.htm", "abgerufen": "2026-12-13" },
+    { "titel": "Teva: Rücktritt des Forschungs- und Medizinchefs (Form 8-K, 18.11.2026, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/818686/000119312526467276/teva-20261117.htm", "abgerufen": "2026-12-13" }
   ],
   "datenstand": "2026-09-30"
 }
