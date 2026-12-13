@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "NXST",
-  "stand": "2026-12-09",
+  "stand": "2026-12-13",
   "datenstand": "2026-09-30",
   "hook": "Der größte Lokal-TV-Konzern verdient mehr an *Kabelgebühren* als an Werbung.",
   "satz": "Besitzt oder betreut Hunderte Lokalsender in den USA, seit März 2026 auch die von TEGNA, dazu das Netzwerk The CW und den Nachrichtensender NewsNation.",
@@ -41,11 +41,34 @@
     "richtig": 1,
     "text": "2,924 Mrd. $ von 4,949 Mrd. $ Umsatz kamen aus Gebühren der Kabel- und Streaminganbieter, rund 59 %."
   },
+  "geschaeft": {
+    "schritte": [
+      {"icon": "antenna", "titel": "Wer zahlt", "text": "Kabel-, Satelliten- und Streamingdienste zahlen Gebühren; über 50.000 Werbekunden buchen Spots."},
+      {"icon": "building", "titel": "Wofür", "text": "Lokale Sender in 116 Märkten (mit Partnern rund 70 % der US-Haushalte), dazu The CW und NewsNation."},
+      {"icon": "cal", "titel": "Wie das Geld fließt", "text": "Gebühr je Abonnent für die Weitergabe der Sender (59 % des Umsatzes 2025); dazu Werbespots."}
+    ],
+    "beleg": [5, 2]
+  },
+  "burggraben": {
+    "fall": "nische",
+    "arten": ["lizenz"],
+    "satz": "Senden darf nur, wer eine FCC-Lizenz hat; Nexstar erreicht mit Partnersendern rund 70 % der US-Haushalte, 59 % des Umsatzes 2025 kamen aus Gebühren.",
+    "vergleich": [
+      {"name": "FOX News und CNN", "text": "Wettbewerber von NewsNation; laut Nielsen erreicht NewsNation mit 58 Mio. Haushalten etwa so viele."},
+      {"name": "Netflix und YouTube", "text": "Nennt der Bericht als Streaming-Konkurrenz um Zuschauer und Werbegeld."}
+    ],
+    "beleg": [5]
+  },
+  "zuletzt": [
+    {"datum": "2026-11-05", "art": "ergebnis", "text": "Drittes Quartal 2026: Umsatz 2,133 Mrd. $ nach 1,198 Mrd. $, Nettogewinn 255 Mio. $.", "beleg": [2, 6]}
+  ],
   "belege": [
     { "titel": "Nexstar Media Group: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung, PDF)", "url": "https://www.nexstar.tv/wp-content/uploads/2026/02/FINALNXST4Q25022626_f316f5.pdf", "abgerufen": "2026-12-06" },
     { "titel": "Nexstar Media Group Reports Fourth Quarter Net Revenue of $1.29 Billion", "url": "https://www.nexstar.tv/nexstar-media-group-reports-fourth-quarter-2025-net-revenue/", "abgerufen": "2026-12-06" },
     { "titel": "Nexstar Media Group: Quartalsbericht Form 10-Q zum 30.09.2026 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1142417/000119312526449939/nxst-20260930.htm", "abgerufen": "2026-12-09" },
     { "titel": "Nexstar Media Group Reports Record Quarterly Net Revenue of $2.1 Billion (Pressemitteilung Q3 2026)", "url": "https://www.webull.com/news/15871082127072256", "abgerufen": "2026-12-09" },
-    { "titel": "PBS NewsHour/AP: Federal judge blocks Nexstar-Tegna merger until antitrust lawsuit is resolved", "url": "https://www.pbs.org/newshour/nation/federal-judge-blocks-nexstar-tegna-merger-until-antitrust-lawsuit-is-resolved", "abgerufen": "2026-12-09" }
+    { "titel": "PBS NewsHour/AP: Federal judge blocks Nexstar-Tegna merger until antitrust lawsuit is resolved", "url": "https://www.pbs.org/newshour/nation/federal-judge-blocks-nexstar-tegna-merger-until-antitrust-lawsuit-is-resolved", "abgerufen": "2026-12-09" },
+    {"titel": "Nexstar Media Group: Jahresbericht 2025 (Form 10-K, Item 1 Business, Competition, Distribution Revenue)", "url": "https://www.sec.gov/Archives/edgar/data/1142417/000119312526078361/nxst-20251231.htm", "abgerufen": "2026-12-13"},
+    {"titel": "Nexstar Media Group: Form 8-K (Item 2.02) vom 05.11.2026, Ergebnisse drittes Quartal", "url": "https://www.sec.gov/Archives/edgar/data/1142417/000119312526448528/nxst-20261105.htm", "abgerufen": "2026-12-13"}
   ]
 }
