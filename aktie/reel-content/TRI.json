@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "TRI",
-  "stand": "2026-12-09",
+  "stand": "2026-12-13",
   "hook": "Reuters kennt jeder. Das Geld bringen die *Anwälte*.",
   "satz": "Ein Informationskonzern, der Kanzleien, Steuerberatern und Firmen Fachdatenbanken und Software im Abo verkauft und die Nachrichtenagentur Reuters betreibt.",
   "karte": "Fachwissen im Abo",
@@ -29,7 +29,7 @@
   },
   "staerken": [
     { "icon": "loop", "titel": "Abo-Geschäft", "kurz": "81 % der Erlöse kehren wieder.", "text": "Kanzleien und Steuerberater zahlen laufend für den Zugang. 2025 waren 81 % des Umsatzes wiederkehrende Erlöse." },
-    { "icon": "lock", "titel": "Fest im Arbeitsalltag", "kurz": "Wer damit arbeitet, wechselt selten.", "text": "Juristen und Steuerfachleute nutzen die Datenbanken und Programme täglich. Ein Wechsel kostet Zeit und Einarbeitung." },
+    { "icon": "pct", "titel": "Starke Marge bei Juristen", "kurz": "Bereinigte EBITDA-Marge 46,6 %.", "text": "Die Sparte Juristen setzte im dritten Quartal 2026 788 Mio. $ um, 9 % mehr. Die bereinigte EBITDA-Marge lag bei 46,6 %, ein Jahr zuvor bei 49,0 %." },
     { "icon": "pct", "titel": "Hohe Marge", "kurz": "37,9 % bereinigte EBITDA-Marge.", "text": "In den neun Monaten bis 30.09.2026 blieben von 5.651 Mio. $ Umsatz 2.140 Mio. $ als bereinigtes EBITDA, ohne das abgegebene Druckgeschäft gerechnet." }
   ],
   "risiken": [
@@ -43,11 +43,29 @@
     "richtig": 1,
     "text": "Die Sparte für Juristen brachte 2025 mit 2.868 Mio. $ mehr als dreimal so viel wie die Nachrichtenagentur (853 Mio. $)."
   },
+  "geschaeft": {
+    "schritte": [
+      { "icon": "users", "titel": "Wer zahlt", "text": "Kanzleien, Steuerberater und Firmen; die drei Berufssparten brachten 2025 rund 82 % des Umsatzes." },
+      { "icon": "code", "titel": "Wofür", "text": "Fachdatenbanken und Software für Recht, Steuern und Compliance, dazu Nachrichten von Reuters." },
+      { "icon": "loop", "titel": "Wie das Geld fließt", "text": "Laufende Gebühren: 2025 waren 81 % des Umsatzes wiederkehrend, im 3. Quartal 2026 waren es 88 %." }
+    ],
+    "beleg": [2, 0]
+  },
+  "burggraben": {
+    "fall": "nische",
+    "arten": [],
+    "satz": "Kanzleien und Steuerberater zahlen laufend für Fachdatenbanken und Software: 88 % der Erlöse im 3. Quartal 2026 waren wiederkehrend, ohne Druckgeschäft.",
+    "beleg": [0, 2]
+  },
+  "zuletzt": [
+    { "datum": "2026-11-03", "art": "ergebnis", "text": "Drittes Quartal 2026: Umsatz 1,83 Mrd. $, plus 10 %; bereinigtes EBITDA 651 Mio. $.", "beleg": [0] },
+    { "datum": "2026-10-01", "art": "verkauf", "text": "Thomson Reuters schließt den Verkauf von 51 % des Druckgeschäfts an KKR ab; Erlös brutto rund 500 Mio. $.", "beleg": [0] }
+  ],
+  "datenstand": "2026-09-30",
   "belege": [
     { "titel": "Thomson Reuters: Ergebnisse drittes Quartal 2026 (Mitteilung, Form 6-K)", "url": "https://www.sec.gov/Archives/edgar/data/1075124/000119312526444408/d65855dex991.htm", "abgerufen": "2026-12-09" },
     { "titel": "Thomson Reuters: Aktienrückkauf bis 500 Mio. $ und Anteil von Woodbridge (Mitteilung, Form 6-K, 11.11.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1075124/000119312526456883/d129320dex991.htm", "abgerufen": "2026-12-09" },
     { "titel": "Thomson Reuters: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Mitteilung, Form 6-K)", "url": "https://www.sec.gov/Archives/edgar/data/1075124/000119312526038480/d32094dex991.htm", "abgerufen": "2026-12-06" },
     { "titel": "Thomson Reuters Reports Fourth-Quarter and Full-Year 2025 Results (Abdruck bei Nasdaq)", "url": "https://www.nasdaq.com/press-release/thomson-reuters-reports-fourth-quarter-and-full-year-2025-results-2026-02-05", "abgerufen": "2026-12-06" }
-  ],
-  "datenstand": "2026-09-30"
+  ]
 }

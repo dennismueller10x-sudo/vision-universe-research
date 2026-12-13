@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "WAT",
-  "stand": "2026-12-09",
+  "stand": "2026-12-13",
   "datenstand": "2026-10-03",
   "hook": "Nach der BD-Übernahme setzt Waters im Quartal mehr als *doppelt* so viel um.",
   "satz": "Waters baut Analysegeräte, mit denen Labore prüfen, was in Medikamenten oder Werkstoffen steckt. Seit Februar 2026 gehört auch die Diagnostiksparte von BD dazu.",
@@ -35,7 +35,7 @@
   },
   "staerken": [
     { "icon": "loop", "titel": "Wiederkehrender Umsatz", "kurz": "Jedes Gerät bringt Folgeumsatz.", "text": "Steht ein Gerät im Labor, folgen über Jahre Wartung und Verbrauchsteile. Dieser Teil wuchs im vierten Quartal 2025 um 10 %." },
-    { "icon": "lock", "titel": "Geprüfte Verfahren binden", "kurz": "Ein Wechsel heißt neu prüfen.", "text": "Pharmafirmen lassen ihre Prüfverfahren auf bestimmten Geräten zu. Ein anderes Fabrikat würde neue Nachweise gegenüber den Behörden verlangen." },
+    { "icon": "gear", "titel": "Service am eigenen Gerät", "kurz": "Über 35 % vom Umsatz der Sparte Waters.", "text": "Wartung und Betreuung machten 2025 über 35 % vom Umsatz der Sparte Waters aus. Rund 4.300 Außendienstler betreuen Geräte und Kunden." },
     { "icon": "chart", "titel": "Wachstum aus eigener Kraft", "kurz": "Plus 9 % ohne Zukauf.", "text": "Im dritten Quartal 2026 stieg der Umsatz ohne das übernommene BD-Geschäft um 9 % auf 871 Mio. $. Mit BD waren es 1.767 Mio. $ nach 800 Mio. $ ein Jahr zuvor." }
   ],
   "risiken": [
@@ -49,6 +49,29 @@
     "richtig": 1,
     "text": "Pharmakunden brachten 2025 rund 59 % vom Umsatz, die Industrie 30 %, Hochschulen und Behörden 10 %."
   },
+  "geschaeft": {
+    "schritte": [
+      {"icon": "users", "titel": "Wer zahlt", "text": "Pharmafirmen (59 % vom Umsatz 2025), Industrie (30 %), Hochschulen und Behörden (11 %)."},
+      {"icon": "flask", "titel": "Wofür", "text": "Geräte, Trennsäulen und Software, mit denen Labore Stoffe trennen und messen, dazu Service."},
+      {"icon": "loop", "titel": "Wie das Geld fließt", "text": "Das Gerät einmal, danach laufend Service und Trennsäulen: 2025 zusammen 57 % vom Umsatz."}
+    ],
+    "beleg": [3, 0]
+  },
+  "burggraben": {
+    "fall": "nische",
+    "arten": [],
+    "satz": "Labore bestellen für Waters-Geräte laufend Wartung und Trennsäulen: 57 % des Umsatzes 2025. Die Säulen laufen auch auf Fremdgeräten; operative Marge 2023–2025: 25–28 %.",
+    "begruendung": "Nische statt klar: Laut 10-K laufen Waters-Säulen auch auf Fremdsystemen, und Wettbewerber dürfen teils Service auf Waters-Geräten leisten. Ein Wechselaufwand ist nicht belegt.",
+    "vergleich": [
+      {"name": "Agilent Technologies", "text": "Im Jahresbericht 2025 als Hauptwettbewerber genannt; kann laut Waters gewisse Services auf Waters-Geräten anbieten."},
+      {"name": "Thermo Fisher Scientific", "text": "Ebenfalls als Hauptwettbewerber genannt; Wettbewerber haben laut Waters teils breiter aufgestellte Gerätegeschäfte."}
+    ],
+    "beleg": [3, 0, 2]
+  },
+  "zuletzt": [
+    {"datum": "2026-08-21", "art": "chefwechsel", "text": "Waters setzt Tina Wu an die Spitze der Sparte Analytical Sciences, nachdem deren Leiter Robert Carpio zurückgetreten ist.", "beleg": [7]},
+    {"datum": "2026-11-03", "art": "ergebnis", "text": "Waters meldet für das dritte Quartal 2026 einen Umsatz von 1.767 Mio. $ nach 800 Mio. $ im Vorjahresquartal.", "beleg": [5]}
+  ],
   "belege": [
     { "titel": "Waters Corporation: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung, BioSpace)", "url": "https://www.biospace.com/press-releases/waters-corporation-nyse-wat-reports-fourth-quarter-and-full-year-2025-financial-results", "abgerufen": "2026-12-06" },
     { "titel": "Waters Corporation: Pressemitteilung zum Gesamtjahr 2025 (PDF)", "url": "https://s205.q4cdn.com/962852172/files/doc_news/Waters-Corporation-NYSE-WAT-Reports-Fourth-Quarter-and-Full-Year-2025-Financial-Results-2026.pdf", "abgerufen": "2026-12-06" },
@@ -56,6 +79,7 @@
     { "titel": "Waters Corporation: Jahresbericht Form 10-K 2025 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1000697/000119312526062604/d778470d10k.htm", "abgerufen": "2026-12-09" },
     { "titel": "Waters Corporation: Quartalsbericht Form 10-Q zum 03.10.2026 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1000697/000119312526455594/d56471d10q.htm", "abgerufen": "2026-12-09" },
     { "titel": "Waters Corporation: Ergebnisse drittes Quartal 2026 (Form 8-K, 03.11.2026, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1000697/000119312526444400/d22941dex991.htm", "abgerufen": "2026-12-09" },
-    { "titel": "Waters Corporation: Anleihen über 3,5 Mrd. $ (Form 8-K, 23.03.2026, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1000697/000119312526119753/d70582d8k.htm", "abgerufen": "2026-12-09" }
+    { "titel": "Waters Corporation: Anleihen über 3,5 Mrd. $ (Form 8-K, 23.03.2026, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1000697/000119312526119753/d70582d8k.htm", "abgerufen": "2026-12-09" },
+    {"titel": "Waters Corporation: Wechsel in der Leitung der Sparte Analytical Sciences (Form 8-K, 21.08.2026, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1000697/000119312526360081/d144683d8k.htm", "abgerufen": "2026-12-13"}
   ]
 }

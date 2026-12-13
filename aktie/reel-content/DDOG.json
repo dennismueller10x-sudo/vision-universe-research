@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "DDOG",
-  "stand": "2026-12-09",
+  "stand": "2026-12-13",
   "datenstand": "2026-09-30",
   "hook": "Ein *Wachhund* für Server: Er bellt, wenn Software hakt.",
   "satz": "Datadog verkauft eine Cloud-Software, mit der Unternehmen ihre Server, Programme und Daten rund um die Uhr überwachen.",
@@ -37,7 +37,7 @@
       "icon": "box",
       "titel": "Viele Produkte, eine Plattform",
       "kurz": "Kunden buchen Schritt für Schritt dazu.",
-      "text": "84 % der Kunden nutzen mindestens zwei Produkte, 55 % mindestens vier. Wer mehrere Bausteine nutzt, wechselt den Anbieter seltener."
+      "text": "84 % der Kunden nutzen mindestens zwei Produkte, 55 % mindestens vier (Ende 2025). Ein Jahr zuvor lag der Wert für vier oder mehr Produkte bei 50 %."
     },
     {
       "icon": "users",
@@ -76,6 +76,28 @@
     "richtig": 1,
     "text": "Datadog verkauft Software im Abo, die Server und Programme von Unternehmen überwacht."
   },
+  "geschaeft": {
+    "schritte": [
+      { "icon": "users", "titel": "Wer zahlt", "text": "Rund 32.700 Firmen; die 4.310 mit über 100.000 $ im Jahr bringen 90 % der wiederkehrenden Einnahmen." },
+      { "icon": "eye", "titel": "Wofür", "text": "Eine Plattform zeigt Server, Programme und Logs; weitere Bausteine buchen Kunden nach Bedarf dazu." },
+      { "icon": "cal", "titel": "Wie das Geld fließt", "text": "Abo, meist monatlich oder jährlich, nach Nutzung (Hosts, Datenmenge); Umsatz anteilig je Laufzeit." }
+    ],
+    "beleg": [4]
+  },
+  "burggraben": {
+    "fall": "klar",
+    "arten": ["wechselkosten"],
+    "satz": "Wer Server, Programme und Logs in einem Werkzeug überwacht, zieht ungern um: Ende 2025 nutzten 55 % der Kunden vier oder mehr Produkte, ein Jahr zuvor 50 %.",
+    "vergleich": [
+      { "name": "Dynatrace", "text": "Nennt der Jahresbericht 2025 als Wettbewerber bei der Überwachung von Anwendungen (APM)." },
+      { "name": "Elastic", "text": "Nennt der Jahresbericht 2025 als Wettbewerber bei der Auswertung von Logs." },
+      { "name": "Amazon, Microsoft, Google", "text": "Bieten eigene Überwachungsdienste in ihrer Cloud; im Jahresbericht 2025 als Wettbewerber genannt." }
+    ],
+    "beleg": [4, 1]
+  },
+  "zuletzt": [
+    { "datum": "2026-11-04", "art": "ergebnis", "text": "Datadog meldet für das dritte Quartal 2026 einen Umsatz von 1,20 Mrd. $, 35 % mehr als im Vorjahr.", "beleg": [2] }
+  ],
   "belege": [
     {
       "titel": "Datadog: Ergebnisse viertes Quartal und Geschäftsjahr 2025 (Pressemitteilung)",
@@ -96,6 +118,7 @@
       "titel": "SEC: Datadog Quartalszahlen (10-Q 30.09.2026)",
       "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001561550.json",
       "abgerufen": "2026-12-09"
-    }
+    },
+    { "titel": "Datadog: Jahresbericht 2025 (Form 10-K, Item 1 Business, Competition, Kennzahlen)", "url": "https://www.sec.gov/Archives/edgar/data/1561550/000162828026008819/ddog-20251231.htm", "abgerufen": "2026-12-13" }
   ]
 }

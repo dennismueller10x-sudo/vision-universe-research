@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "HPE",
-  "stand": "2026-12-09",
+  "stand": "2026-12-13",
   "datenstand": "2026-07-31",
   "hook": "Die andere Hälfte von *Hewlett-Packard*: Server statt Drucker.",
   "satz": "Hewlett Packard Enterprise baut Server, Speicher und Netzwerktechnik für Rechenzentren von Unternehmen und Behörden.",
@@ -44,10 +44,34 @@
     "richtig": 2,
     "text": "Netzwerke lieferten 1,6 Mrd. $ Ergebnis, Server trotz mehr Umsatz nur 1,3 Mrd. $."
   },
+  "geschaeft": {
+    "schritte": [
+      {"icon": "users", "titel": "Wer zahlt", "text": "Firmen, Behörden und Cloud-Betreiber, meist über Händler; ein Großhändler stand 2025 für rund 10 %."},
+      {"icon": "chip", "titel": "Wofür", "text": "Server, Speicher und Netzwerktechnik, dazu Finanzierung durch die eigene Finanzsparte."},
+      {"icon": "cloud", "titel": "Wie das Geld fließt", "text": "Geräte und Lizenzen einmalig, ein großer Teil als Abo oder nach Verbrauch (GreenLake)."}
+    ],
+    "beleg": [4]
+  },
+  "burggraben": {
+    "fall": "keiner",
+    "arten": [],
+    "satz": "HPE nennt im Jahresbericht auch den Preis als Wettbewerbsmittel; das Betriebsergebnis lag 2024 bei 7,3 % des Umsatzes, 2025 bei minus 1,3 %.",
+    "worauf": [
+      {"icon": "chart", "titel": "Server-Marge", "text": "Server brachten 2025 nur 7,6 % operative Marge, nach 11,2 % im Jahr 2024."},
+      {"icon": "users", "titel": "Viele Wettbewerber", "text": "Bei Servern nennt HPE Dell, Super Micro, Cisco und Lenovo als Wettbewerber."},
+      {"icon": "globe", "titel": "Netzwerk-Sparte", "text": "Networking 2026: 11,3 Mrd. $ Umsatz (+73,6 %, mit Juniper) bei 22,3 % operativer Marge."}
+    ],
+    "begruendung": "Die Konzernmarge ist niedrig; die Netzwerk-Sparte (23,3 % Marge 2025) ist nur ein Teil und mit Juniper erst seit Juli 2025 dabei. Ein klarer Schutz ist nicht belegt.",
+    "beleg": [4, 0, 1]
+  },
+  "zuletzt": [
+    {"datum": "2026-11-23", "art": "ergebnis", "text": "Geschäftsjahr bis 31.10.2026: Umsatz 46,7 Mrd. $, 36,3 % mehr als im Vorjahr.", "beleg": [1]}
+  ],
   "belege": [
     { "titel": "Hewlett Packard Enterprise: Ergebnisse viertes Quartal und Geschäftsjahr 2025 (Form 8-K, Sparten)", "url": "https://www.sec.gov/Archives/edgar/data/1645590/000164559025000126/ex-991x1242025x8k.htm", "abgerufen": "2026-12-06" },
     { "titel": "Hewlett Packard Enterprise: Ergebnisse viertes Quartal und Geschäftsjahr 2026 (Form 8-K, Anlage 99.1, 23.11.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1645590/000164559026000097/ex-991x11232026x8k.htm", "abgerufen": "2026-12-09" },
     { "titel": "Hewlett Packard Enterprise: Quartalsbericht bis 31.07.2026 (Form 10-Q, neue Sparten, Vorräte)", "url": "https://www.sec.gov/Archives/edgar/data/1645590/000164559026000080/hpe-20260731.htm", "abgerufen": "2026-12-09" },
-    { "titel": "Hewlett Packard Enterprise: Anleihen über 2,0 Mrd. $ (Form 8-K, 23.03.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1645590/000114036126010765/ef20068405_8k.htm", "abgerufen": "2026-12-09" }
+    { "titel": "Hewlett Packard Enterprise: Anleihen über 2,0 Mrd. $ (Form 8-K, 23.03.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1645590/000114036126010765/ef20068405_8k.htm", "abgerufen": "2026-12-09" },
+    {"titel": "Hewlett Packard Enterprise: Jahresbericht 2025 (Form 10-K, Item 1 Business, Competition, Customers)", "url": "https://www.sec.gov/Archives/edgar/data/1645590/000164559025000130/hpe-20251031.htm", "abgerufen": "2026-12-13"}
   ]
 }

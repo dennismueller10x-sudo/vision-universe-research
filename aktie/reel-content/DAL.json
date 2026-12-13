@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "DAL",
-  "stand": "2026-12-09",
+  "stand": "2026-12-13",
   "datenstand": "2026-09-30",
   "hook": "Die Airline, die 2025 8,2 Mrd. $ von einer *Kreditkarte* bekam.",
   "satz": "Delta Air Lines fliegt Passagiere und Fracht um die Welt und verdient zusätzlich an Premium-Sitzen, Meilenprogramm und einer eigenen Raffinerie.",
@@ -123,6 +123,67 @@
     "richtig": 0,
     "text": "Deltas Tochter Monroe Energy betreibt eine Raffinerie. Sie brachte 2025 rund 5,1 Mrd. $ Umsatz mit Dritten."
   },
+  "geschaeft": {
+    "schritte": [
+      {
+        "icon": "users",
+        "titel": "Wer zahlt",
+        "text": "Fluggäste und Firmen, dazu American Express für die Kreditkarte; 2025 über 200 Mio. Kunden."
+      },
+      {
+        "icon": "plane",
+        "titel": "Wofür",
+        "text": "Flüge in Haupt- und Premiumkabine, Fracht, Wartung und Jet-Treibstoff aus der eigenen Raffinerie."
+      },
+      {
+        "icon": "wallet",
+        "titel": "Wie das Geld fließt",
+        "text": "Ticket je Flug; dazu Zahlungen von American Express für Meilen: 8,2 Mrd. $ im Jahr 2025."
+      }
+    ],
+    "beleg": [
+      0,
+      1,
+      4
+    ]
+  },
+  "burggraben": {
+    "fall": "keiner",
+    "arten": [],
+    "satz": "Flüge sind für Kunden oft austauschbar: Delta beschreibt die Branche als von erheblichem Preiswettbewerb geprägt; operative Marge 2023 bis 2025: 9,2 bis 9,7 %.",
+    "begruendung": "Der 10-K beschreibt erheblichen Preiswettbewerb. Die operative Marge liegt seit 2023 unter 10 %, 2020 gab es Verlust. Das Meilenprogramm bringt Geld (8,2 Mrd. $), aber keine hohe Marge.",
+    "worauf": [
+      {
+        "icon": "drop",
+        "titel": "Treibstoffpreis",
+        "text": "Treibstoff kostete 2025 9,8 Mrd. $ oder 17 % der Betriebskosten, bei 2,30 $ je Gallone."
+      },
+      {
+        "icon": "plane",
+        "titel": "Nachfrage und Ticketpreise",
+        "text": "Das dritte Quartal 2026 brachte 20,2 Mrd. $ Umsatz bei 7,2 % operativer Marge."
+      },
+      {
+        "icon": "card",
+        "titel": "American Express",
+        "text": "Die Zahlungen lagen 2025 bei 8,2 Mrd. $; Delta erwartet in den nächsten Jahren rund 10 Mrd. $."
+      }
+    ],
+    "beleg": [
+      4,
+      2
+    ]
+  },
+  "zuletzt": [
+    {
+      "datum": "2026-10-09",
+      "art": "ergebnis",
+      "text": "Delta meldet für das September-Quartal 2026 einen Umsatz von 20,2 Mrd. $ und 1,15 $ Gewinn je Aktie.",
+      "beleg": [
+        2
+      ]
+    }
+  ],
   "belege": [
     {
       "titel": "Delta Air Lines: Ergebnisse Dezember-Quartal und Gesamtjahr 2025 (Mitteilung mit Tabellen, PDF)",
@@ -143,6 +204,11 @@
       "titel": "SEC: Delta Air Lines Quartalszahlen (10-Q 30.09.2026: Treibstoff, Gewinn)",
       "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000027904.json",
       "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Delta Air Lines: Jahresbericht 2025 (Form 10-K, Item 1 Business: Wettbewerb, SkyMiles, Raffinerie)",
+      "url": "https://www.sec.gov/Archives/edgar/data/27904/000002790426000013/dal-20251231.htm",
+      "abgerufen": "2026-12-13"
     }
   ]
 }
