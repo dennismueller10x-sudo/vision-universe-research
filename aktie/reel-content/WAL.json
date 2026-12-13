@@ -1,46 +1,194 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "WAL",
-  "stand": "2026-12-09",
+  "stand": "2026-12-13",
   "datenstand": "2026-09-30",
   "hook": "Eine Firmenbank, die nebenbei im großen Stil *Hypotheken* handelt.",
   "satz": "Western Alliance ist eine US-Bank für Unternehmen mit Spezialwissen in über 30 Branchen und einem großen Geschäft rund um Baukredite.",
   "karte": "Geschäftsbank für Spezialbranchen",
   "bausteine": [
-    { "icon": "bank", "name": "Firmenkredite" },
-    { "icon": "wallet", "name": "Einlagen" },
-    { "icon": "home", "name": "Hypotheken" }
+    {
+      "icon": "bank",
+      "name": "Firmenkredite"
+    },
+    {
+      "icon": "wallet",
+      "name": "Einlagen"
+    },
+    {
+      "icon": "home",
+      "name": "Hypotheken"
+    }
   ],
   "geldquellen": {
     "gj": 2025,
     "items": [
-      { "name": "Zinsüberschuss", "icon": "pct", "anteil": 81, "text": "Zinsen aus Krediten und Wertpapieren abzüglich Zinsen auf Einlagen: 2.864,8 Mio. $." },
-      { "name": "Hypotheken-Geschäft", "icon": "home", "anteil": 9, "text": "Gewinne aus Vergabe und Verkauf von Baukrediten sowie deren Verwaltung." },
-      { "name": "Gebühren", "icon": "card", "anteil": 5, "text": "Service- und Kontogebühren von Geschäftskunden: 194,3 Mio. $." },
-      { "name": "Sonstiges", "icon": "dots", "anteil": 4, "text": "Versicherungserträge, Wertpapiergewinne, Beteiligungen und Weiteres." }
+      {
+        "name": "Zinsüberschuss",
+        "icon": "pct",
+        "anteil": 81,
+        "text": "Zinsen aus Krediten und Wertpapieren abzüglich Zinsen auf Einlagen: 2.864,8 Mio. $."
+      },
+      {
+        "name": "Hypotheken-Geschäft",
+        "icon": "home",
+        "anteil": 9,
+        "text": "Gewinne aus Vergabe und Verkauf von Baukrediten sowie deren Verwaltung."
+      },
+      {
+        "name": "Gebühren",
+        "icon": "card",
+        "anteil": 5,
+        "text": "Service- und Kontogebühren von Geschäftskunden: 194,3 Mio. $."
+      },
+      {
+        "name": "Sonstiges",
+        "icon": "dots",
+        "anteil": 4,
+        "text": "Versicherungserträge, Wertpapiergewinne, Beteiligungen und Weiteres."
+      }
     ]
   },
   "staerken": [
-    { "icon": "up", "titel": "Starkes Einlagenwachstum", "kurz": "81,8 Mrd. $ Einlagen Ende Sept. 2026.", "text": "Die Einlagen wuchsen 2025 um 10,8 Mrd. $ auf 77,2 Mrd. $ und bis Ende September 2026 auf 81,8 Mrd. $. Mit diesem Geld vergibt die Bank Kredite." },
-    { "icon": "users", "titel": "Spezialisiert auf Branchen", "kurz": "Expertise in über 30 Branchen.", "text": "Die Bank sieht sich als landesweite Bank für Unternehmen und betreut Firmenkunden mit Fachwissen in mehr als 30 Branchen und Sektoren." },
-    { "icon": "chart", "titel": "Wachsender Gewinn", "kurz": "990,6 Mio. $ Gewinn in 2025.", "text": "Der Gewinn stieg 2025 um 25,8 % auf 990,6 Mio. $. In den ersten neun Monaten 2026 waren es 735,2 Mio. $ nach 697,4 Mio. $ im Vorjahreszeitraum." }
+    {
+      "icon": "up",
+      "titel": "Starkes Einlagenwachstum",
+      "kurz": "81,8 Mrd. $ Einlagen Ende Sept. 2026.",
+      "text": "Die Einlagen wuchsen 2025 um 10,8 Mrd. $ auf 77,2 Mrd. $ und bis Ende September 2026 auf 81,8 Mrd. $. Mit diesem Geld vergibt die Bank Kredite."
+    },
+    {
+      "icon": "users",
+      "titel": "Spezialisiert auf Branchen",
+      "kurz": "Expertise in über 30 Branchen.",
+      "text": "Die Bank sieht sich als landesweite Bank für Unternehmen und betreut Firmenkunden mit Fachwissen in mehr als 30 Branchen und Sektoren."
+    },
+    {
+      "icon": "chart",
+      "titel": "Wachsender Gewinn",
+      "kurz": "990,6 Mio. $ Gewinn in 2025.",
+      "text": "Der Gewinn stieg 2025 um 25,8 % auf 990,6 Mio. $. In den ersten neun Monaten 2026 waren es 735,2 Mio. $ nach 697,4 Mio. $ im Vorjahreszeitraum."
+    }
   ],
   "risiken": [
-    { "icon": "down", "titel": "Ausfall eines Großkredits", "kurz": "126,4 Mio. $ Abschreibung 2026.", "text": "Im März 2026 meldete die Bank, einen Firmenkredit über 126,4 Mio. $ voll abzuschreiben, weil die Schuldner ihre Zahlungen eingestellt hatten. Die Bank fordert das Geld zurück." },
-    { "icon": "home", "titel": "Schwankendes Hypothekengeschäft", "kurz": "Hängt am Immobilienmarkt.", "text": "Gewinne aus Vergabe und Verkauf von Baukrediten schwanken stark mit Bauzinsen und der Zahl der Immobilienkäufe." },
-    { "icon": "wallet", "titel": "Große Firmeneinlagen", "kurz": "Großkunden können schnell abziehen.", "text": "Im Frühjahr 2023 geriet die Bank in der Krise der US-Regionalbanken unter Druck, weil Kunden Einlagen abzogen." }
+    {
+      "icon": "down",
+      "titel": "Ausfall eines Großkredits",
+      "kurz": "126,4 Mio. $ Abschreibung 2026.",
+      "text": "Im März 2026 meldete die Bank, einen Firmenkredit über 126,4 Mio. $ voll abzuschreiben, weil die Schuldner ihre Zahlungen eingestellt hatten. Die Bank fordert das Geld zurück."
+    },
+    {
+      "icon": "home",
+      "titel": "Schwankendes Hypothekengeschäft",
+      "kurz": "Hängt am Immobilienmarkt.",
+      "text": "Gewinne aus Vergabe und Verkauf von Baukrediten schwanken stark mit Bauzinsen und der Zahl der Immobilienkäufe."
+    },
+    {
+      "icon": "wallet",
+      "titel": "Große Firmeneinlagen",
+      "kurz": "Großkunden können schnell abziehen.",
+      "text": "Im Frühjahr 2023 geriet die Bank in der Krise der US-Regionalbanken unter Druck, weil Kunden Einlagen abzogen."
+    }
   ],
   "quiz": {
     "frage": "Wie hoch waren die Einlagen der Bank Ende September 2026?",
-    "optionen": ["Rund 8,2 Mrd. $", "Rund 81,8 Mrd. $", "Rund 818 Mrd. $"],
+    "optionen": [
+      "Rund 8,2 Mrd. $",
+      "Rund 81,8 Mrd. $",
+      "Rund 818 Mrd. $"
+    ],
     "richtig": 1,
     "text": "Ende September 2026 lagen 81,8 Mrd. $ Einlagen bei Western Alliance, die Bilanzsumme betrug 98,1 Mrd. $."
   },
   "belege": [
-    { "titel": "Western Alliance Bancorporation: Ergebnisse viertes Quartal und Gesamtjahr 2025 (8-K, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1212545/000162828026003507/pressrelease-12312025.htm", "abgerufen": "2026-12-06" },
-    { "titel": "Western Alliance Bancorporation Reports Fourth Quarter and Full Year 2025 Financial Results (Business Wire)", "url": "https://www.businesswire.com/news/home/20260123692950/en/Western-Alliance-Bancorporation-Reports-Fourth-Quarter-and-Full-Year-2025-Financial-Results", "abgerufen": "2026-12-06" },
-    { "titel": "Western Alliance Bancorporation: Quartalsbericht drittes Quartal 2026 (Form 10-Q, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1212545/000162828026068599/wal-20260930.htm", "abgerufen": "2026-12-09" },
-    { "titel": "Western Alliance Bancorporation: Ergebnisse drittes Quartal 2026 (Form 8-K, Exhibit 99.1, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1212545/000162828026066286/pressrelease-9302026.htm", "abgerufen": "2026-12-09" },
-    { "titel": "Western Alliance Bancorporation: Wertminderung eines Firmenkredits (Form 8-K, Item 2.06, März 2026, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1212545/000162828026015454/wal-20260302.htm", "abgerufen": "2026-12-09" }
+    {
+      "titel": "Western Alliance Bancorporation: Ergebnisse viertes Quartal und Gesamtjahr 2025 (8-K, SEC)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1212545/000162828026003507/pressrelease-12312025.htm",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "Western Alliance Bancorporation Reports Fourth Quarter and Full Year 2025 Financial Results (Business Wire)",
+      "url": "https://www.businesswire.com/news/home/20260123692950/en/Western-Alliance-Bancorporation-Reports-Fourth-Quarter-and-Full-Year-2025-Financial-Results",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "Western Alliance Bancorporation: Quartalsbericht drittes Quartal 2026 (Form 10-Q, SEC)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1212545/000162828026068599/wal-20260930.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Western Alliance Bancorporation: Ergebnisse drittes Quartal 2026 (Form 8-K, Exhibit 99.1, SEC)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1212545/000162828026066286/pressrelease-9302026.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Western Alliance Bancorporation: Wertminderung eines Firmenkredits (Form 8-K, Item 2.06, März 2026, SEC)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1212545/000162828026015454/wal-20260302.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Western Alliance Bancorporation: Form 10-K für 2025 (SEC)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1212545/000162828026010336/wal-20251231.htm",
+      "abgerufen": "2026-12-13"
+    }
+  ],
+  "geschaeft": {
+    "schritte": [
+      {
+        "icon": "users",
+        "titel": "Wer zahlt",
+        "text": "Firmen, Bauträger und Hypothekenfirmen; kein Kunde stand für 10 % der Erträge oder mehr."
+      },
+      {
+        "icon": "bank",
+        "titel": "Wofür",
+        "text": "Firmenkredite, Konten, Zahlungsverkehr und Baufinanzierungen für Unternehmen in Spezialbranchen."
+      },
+      {
+        "icon": "pct",
+        "titel": "Wie das Geld fließt",
+        "text": "Zinsspanne zwischen Kredit- und Einlagenzinsen (81 % der Erträge), dazu Gebühren und Hypotheken."
+      }
+    ],
+    "beleg": [
+      5,
+      0
+    ]
+  },
+  "burggraben": {
+    "fall": "keiner",
+    "arten": [],
+    "satz": "Laut Jahresbericht bestimmt harter Wettbewerb um Kredite und Einlagen die Zinsen, viele Wettbewerber sind größer; die Zinsmarge lag im 3. Quartal 2026 bei 3,57 %.",
+    "begruendung": "Der Bericht nennt starken Wettbewerb um Kredite und Einlagen, der die Zinsen bestimmt, und größere Wettbewerber. Ein belegter Marktanteil oder Schutz fehlt in den gelesenen Berichten.",
+    "worauf": [
+      {
+        "icon": "wallet",
+        "titel": "Einlagen halten",
+        "text": "Einlagen Ende Sept. 2026: 81,8 Mrd. $; im Frühjahr 2023 zogen Kunden Geld ab."
+      },
+      {
+        "icon": "down",
+        "titel": "Kreditqualität",
+        "text": "Im März 2026 wurde ein Firmenkredit über 126,4 Mio. $ voll abgeschrieben."
+      },
+      {
+        "icon": "pct",
+        "titel": "Zinsmarge",
+        "text": "3,57 % im dritten Quartal 2026; sie bestimmt, wie viel von den Zinsen als Gewinn bleibt."
+      }
+    ],
+    "beleg": [
+      5,
+      3
+    ]
+  },
+  "zuletzt": [
+    {
+      "datum": "2026-10-19",
+      "art": "ergebnis",
+      "text": "Drittes Quartal 2026: Gewinn 277,2 Mio. $, 2,45 $ je Aktie, nach 268,8 Mio. $ im Vorquartal.",
+      "beleg": [
+        3
+      ]
+    }
   ]
 }
