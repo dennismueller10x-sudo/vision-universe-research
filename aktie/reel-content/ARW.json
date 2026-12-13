@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "ARW",
-  "stand": "2026-12-09",
+  "stand": "2026-12-13",
   "datenstand": "2026-10-03",
   "hook": "Über 30 Mrd. $ Umsatz mit Chips, die es *nicht selbst* baut.",
   "satz": "Ein Großhändler für Elektronik: Arrow kauft Chips und Bauteile bei Herstellern ein und liefert sie an Firmen, dazu Server, Software und Cloud-Dienste.",
@@ -42,7 +42,7 @@
   ],
   "risiken": [
     { "icon": "pct", "titel": "Dünne Marge", "kurz": "Unter 3 $ Gewinn je 100 $ Umsatz.", "text": "Der operative Gewinn lag 2025 bei 822 Mio. $, weniger als 3 % vom Umsatz. Kleine Preisänderungen wirken stark." },
-    { "icon": "loop", "titel": "Chipzyklus und Führung", "kurz": "Nachfrage schwankt, Chef nur kommissarisch.", "text": "Kunden bauen in guten Jahren Lager auf und bestellen danach lange wenig. Seit September 2025 führt Bill Austen Arrow nur kommissarisch, ein dauerhafter Chef wird gesucht." },
+    { "icon": "loop", "titel": "Chipzyklus und Führung", "kurz": "Nachfrage schwankt, Chef kommissarisch.", "text": "Kunden bauen in guten Jahren Lager auf und bestellen danach lange wenig. Bill Austen führt Arrow seit 09/2025 kommissarisch. Dee Merriwether ist seit 8.9.2026 President und COO." },
     { "icon": "box", "titel": "Viel Kapital im Lager", "kurz": "Ware muss vorfinanziert werden.", "text": "Die Vorräte stiegen bis Anfang Oktober 2026 auf 7,3 Mrd. $, nach 5,1 Mrd. $ Ende 2025. Im dritten Quartal floss dadurch Geld aus dem Tagesgeschäft ab." }
   ],
   "quiz": {
@@ -51,10 +51,90 @@
     "richtig": 0,
     "text": "Die Bauteile brachten 2025 21,5 von 30,9 Mrd. $ Umsatz. Eigene Chipfabriken hat Arrow nicht."
   },
+  "geschaeft": {
+    "schritte": [
+      {
+        "icon": "users",
+        "titel": "Wer zahlt",
+        "text": "Tausende Firmen; kein Kunde macht mehr als 2 % des Umsatzes aus."
+      },
+      {
+        "icon": "chip",
+        "titel": "Wofür",
+        "text": "Bauteile von Chipherstellern (rund 70 % des Umsatzes), dazu Server, Software und Cloud (30 %)."
+      },
+      {
+        "icon": "cal",
+        "titel": "Wie das Geld fließt",
+        "text": "Meist je Bestellung zum Verkaufspreis, ohne Langzeitvertrag; dazu Gebühren für Dienste."
+      }
+    ],
+    "beleg": [
+      4
+    ]
+  },
+  "burggraben": {
+    "fall": "keiner",
+    "arten": [],
+    "satz": "Die meisten Aufträge laufen einzeln ohne Langzeitvertrag, der Bericht nennt Preis- und Margendruck; die Bruttomarge lag 2021 bis 2025 nur bei 11,2 bis 13,0 %.",
+    "begruendung": "Der Bericht nennt keine Wettbewerber, aber Preis- und Margendruck. Die operative Marge lag 2017 bis 2025 zwischen 0,4 und 5,6 %; ein dauerhafter Vorsprung ist nicht belegt.",
+    "worauf": [
+      {
+        "icon": "pct",
+        "titel": "Dünne Spanne",
+        "text": "Bruttomarge 2021 bis 2025: 11,2 bis 13,0 %; vom Umsatz 2025 blieben 2,7 % als operativer Gewinn."
+      },
+      {
+        "icon": "loop",
+        "titel": "Aufträge ohne Bindung",
+        "text": "Laut Bericht laufen die meisten Verkäufe Auftrag für Auftrag; kein Kunde macht mehr als 2 % des Umsatzes."
+      },
+      {
+        "icon": "chip",
+        "titel": "Hersteller bestimmen mit",
+        "text": "Kein Lieferant über 8 % des Umsatzes; der Bericht warnt vor Herstellern, die weniger über Händler vertreiben."
+      }
+    ],
+    "beleg": [
+      4,
+      5
+    ]
+  },
+  "zuletzt": [
+    {
+      "datum": "2026-11-05",
+      "art": "ergebnis",
+      "text": "Drittes Quartal 2026: Umsatz 10,7 Mrd. $ (plus 39 %), operativer Gewinn 430 Mio. $.",
+      "beleg": [
+        6
+      ]
+    },
+    {
+      "datum": "2026-10-12",
+      "art": "chefwechsel",
+      "text": "Rodney Clark übernimmt zum 31.12.2026 das IT-Geschäft (ECS) von Eric Nowak, der Ende März 2027 in den Ruhestand geht.",
+      "beleg": [
+        7
+      ]
+    },
+    {
+      "datum": "2026-08-06",
+      "art": "chefwechsel",
+      "text": "Dee Merriwether wird zum 8. September 2026 President und Chief Operating Officer von Arrow.",
+      "beleg": [
+        8
+      ]
+    }
+  ],
   "belege": [
     { "titel": "Arrow Electronics: Ergebnisse viertes Quartal und Gesamtjahr 2025 (SEC, Exhibit 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/7536/000000753626000004/arw-20260205xex99d1.htm", "abgerufen": "2026-12-06" },
     { "titel": "Arrow Electronics Reports Fourth-Quarter and Full-Year 2025 Results", "url": "https://news.arrow.com/news-releases/news-details/2026/Arrow-Electronics-Reports-Fourth-Quarter-and-Full-Year-2025-Results/default.aspx", "abgerufen": "2026-12-06" },
     { "titel": "Arrow Electronics: Ergebnisse drittes Quartal 2026 (Pressemitteilung)", "url": "https://finviz.com/news/416841/arrow-electronics-reports-record-quarterly-revenue-and-eps", "abgerufen": "2026-12-09" },
-    { "titel": "Arrow Electronics: Führungswechsel, Bill Austen kommissarischer Vorstandschef (16.09.2025)", "url": "https://www.businesswire.com/news/home/20250916491353/en/Arrow-Electronics-Announces-Leadership-Change", "abgerufen": "2026-12-09" }
+    { "titel": "Arrow Electronics: Führungswechsel, Bill Austen kommissarischer Vorstandschef (16.09.2025)", "url": "https://www.businesswire.com/news/home/20250916491353/en/Arrow-Electronics-Announces-Leadership-Change", "abgerufen": "2026-12-09" },
+    {"titel": "Arrow Electronics: Jahresbericht 2025 (Form 10-K, Item 1 Business und Risk Factors)", "url": "https://www.sec.gov/Archives/edgar/data/7536/000110465926012765/arw-20251231x10k.htm", "abgerufen": "2026-12-13"},
+    {"titel": "SEC XBRL-Jahreszahlen (Company Facts)", "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000007536.json", "abgerufen": "2026-12-13"},
+    {"titel": "Arrow Electronics: Ergebnisse drittes Quartal 2026 (Form 8-K, Exhibit 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/7536/000000753626000150/arw-ex99d1.htm", "abgerufen": "2026-12-13"},
+    {"titel": "Arrow Electronics: Form 8-K, Rodney Clark folgt Eric Nowak an der Spitze des IT-Geschäfts (Oktober 2026)", "url": "https://www.sec.gov/Archives/edgar/data/7536/000110465926116236/tm2627625d1_8k.htm", "abgerufen": "2026-12-13"},
+    {"titel": "Arrow Electronics: Form 8-K, Dee Merriwether wird President und COO (06.08.2026)", "url": "https://www.sec.gov/Archives/edgar/data/7536/000000753626000127/arw-20260806x8k.htm", "abgerufen": "2026-12-13"}
   ]
 }

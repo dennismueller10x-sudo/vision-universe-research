@@ -1,23 +1,50 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "ATR",
-  "stand": "2026-12-09",
+  "stand": "2026-12-13",
   "datenstand": "2026-09-30",
   "hook": "Ein Verpackungshersteller, dessen größte Sparte *Pharma* heißt.",
   "satz": "Aptar baut Pumpen, Sprühköpfe, Verschlüsse und Gummiteile für Nasensprays, Spritzen, Parfüms und Lebensmittel. Seit September 2026 führt Gael Touya die Firma.",
   "karte": "Sprühköpfe und Verschlüsse",
   "bausteine": [
-    { "icon": "health", "name": "Pharma" },
-    { "icon": "star", "name": "Kosmetik" },
-    { "icon": "food", "name": "Verschlüsse" }
+    {
+      "icon": "health",
+      "name": "Pharma"
+    },
+    {
+      "icon": "star",
+      "name": "Kosmetik"
+    },
+    {
+      "icon": "food",
+      "name": "Verschlüsse"
+    }
   ],
   "segmente": {
     "gj": 2025,
     "einheit": "Mio. $",
     "items": [
-      { "name": "Pharma", "icon": "health", "umsatz": 1737.5, "gewinn": 607.6, "text": "Nasensprays, Inhalatoren und Gummiteile für Spritzen. 1.737,5 Mio. $ Umsatz, 607,6 Mio. $ bereinigtes EBITDA." },
-      { "name": "Beauty", "icon": "star", "umsatz": 1309.4, "gewinn": 158.8, "text": "Pumpen und Sprüher für Parfüm, Kosmetik und Pflege. 1.309,4 Mio. $ Umsatz, 158,8 Mio. $ bereinigtes EBITDA." },
-      { "name": "Closures", "icon": "food", "umsatz": 730.3, "gewinn": 116.5, "text": "Verschlüsse für Getränke, Lebensmittel und Reiniger. 730,3 Mio. $ Umsatz, 116,5 Mio. $ bereinigtes EBITDA." }
+      {
+        "name": "Pharma",
+        "icon": "health",
+        "umsatz": 1737.5,
+        "gewinn": 607.6,
+        "text": "Nasensprays, Inhalatoren und Gummiteile für Spritzen. 1.737,5 Mio. $ Umsatz, 607,6 Mio. $ bereinigtes EBITDA."
+      },
+      {
+        "name": "Beauty",
+        "icon": "star",
+        "umsatz": 1309.4,
+        "gewinn": 158.8,
+        "text": "Pumpen und Sprüher für Parfüm, Kosmetik und Pflege. 1.309,4 Mio. $ Umsatz, 158,8 Mio. $ bereinigtes EBITDA."
+      },
+      {
+        "name": "Closures",
+        "icon": "food",
+        "umsatz": 730.3,
+        "gewinn": 116.5,
+        "text": "Verschlüsse für Getränke, Lebensmittel und Reiniger. 730,3 Mio. $ Umsatz, 116,5 Mio. $ bereinigtes EBITDA."
+      }
     ]
   },
   "schaetzfrage": {
@@ -27,25 +54,137 @@
     "text": "607,6 von 882,9 Mio. $ bereinigtem EBITDA der drei Sparten kamen 2025 aus Pharma, also rund 69 %."
   },
   "staerken": [
-    { "icon": "shield", "titel": "Zulassung bindet Kunden", "kurz": "Pharma wechselt ungern.", "text": "Ein Sprühkopf ist Teil der Arzneimittel-Zulassung. Ein Wechsel des Zulieferers kostet Pharmafirmen Zeit und neue Prüfungen." },
-    { "icon": "pct", "titel": "Hohe Pharma-Marge", "kurz": "35 % EBITDA-Marge.", "text": "Die Pharma-Sparte erzielte 2025 eine bereinigte EBITDA-Marge von 35,0 %, deutlich mehr als Beauty mit 12,1 %." },
-    { "icon": "up", "titel": "Spritzen-Bauteile gefragt", "kurz": "Plus 24 % im 4. Quartal.", "text": "Gummiteile für Injektionen, auch für GLP-1-Abnehmmittel, legten im vierten Quartal 2025 um 24 % zu." }
+    {
+      "icon": "shield",
+      "titel": "Zulassung ist aufwendig",
+      "kurz": "Wechsel kostet Zeit.",
+      "text": "Bei Medikament und Pumpe als Kombination ist die Zulassung laut Jahresbericht aufwendiger geworden. Ein Wechsel des Zulieferers kostet Pharmafirmen Zeit."
+    },
+    {
+      "icon": "pct",
+      "titel": "Hohe Pharma-Marge",
+      "kurz": "35 % EBITDA-Marge.",
+      "text": "Die Pharma-Sparte erzielte 2025 eine bereinigte EBITDA-Marge von 35,0 %, deutlich mehr als Beauty mit 12,1 %."
+    },
+    {
+      "icon": "up",
+      "titel": "Spritzen-Bauteile gefragt",
+      "kurz": "Plus 24 % im 4. Quartal.",
+      "text": "Gummiteile für Injektionen, auch für GLP-1-Abnehmmittel, legten im vierten Quartal 2025 um 24 % zu."
+    }
   ],
   "risiken": [
-    { "icon": "down", "titel": "Notfallmedizin schwächer", "kurz": "Kunden bauen Lager ab.", "text": "Im dritten Quartal 2026 wuchs Pharma aus eigener Kraft nur um 1 %. Ohne den Lagerabbau in der Notfallmedizin wären es laut Aptar 8 % gewesen." },
-    { "icon": "star", "titel": "Kosmetik mit kleiner Marge", "kurz": "Abhängig von Parfüm-Nachfrage.", "text": "Die Beauty-Sparte hängt an Parfüm und Kosmetik. Im dritten Quartal 2026 lag ihre bereinigte EBITDA-Marge bei 11,4 %, belastet vom Geschäft in Nordamerika." },
-    { "icon": "globe", "titel": "Russland-Tochter verloren", "kurz": "Fremdverwaltung per Dekret.", "text": "Im dritten Quartal 2026 kam die russische Tochter per Regierungsdekret unter fremde Verwaltung. Die Belastung von 61,2 Mio. $ vor Steuern drückte den Quartalsgewinn auf 33 Mio. $." }
+    {
+      "icon": "down",
+      "titel": "Notfallmedizin schwächer",
+      "kurz": "Kunden bauen Lager ab.",
+      "text": "Im dritten Quartal 2026 wuchs Pharma aus eigener Kraft nur um 1 %. Ohne den Lagerabbau in der Notfallmedizin wären es laut Aptar 8 % gewesen."
+    },
+    {
+      "icon": "star",
+      "titel": "Kosmetik mit kleiner Marge",
+      "kurz": "Abhängig von Parfüm-Nachfrage.",
+      "text": "Die Beauty-Sparte hängt an Parfüm und Kosmetik. Im dritten Quartal 2026 lag ihre bereinigte EBITDA-Marge bei 11,4 %, belastet vom Geschäft in Nordamerika."
+    },
+    {
+      "icon": "globe",
+      "titel": "Russland-Tochter verloren",
+      "kurz": "Fremdverwaltung per Dekret.",
+      "text": "Im dritten Quartal 2026 kam die russische Tochter per Regierungsdekret unter fremde Verwaltung. Die Belastung von 61,2 Mio. $ vor Steuern drückte den Quartalsgewinn auf 33 Mio. $."
+    }
   ],
   "quiz": {
     "frage": "Wo steckt Aptar-Technik am ehesten?",
-    "optionen": ["Im Nasenspray", "Im Autoreifen", "Im Smartphone-Chip"],
+    "optionen": [
+      "Im Nasenspray",
+      "Im Autoreifen",
+      "Im Smartphone-Chip"
+    ],
     "richtig": 0,
     "text": "Aptar baut Sprühköpfe für Nasensprays. Pharma ist mit 1.737,5 Mio. $ Umsatz die größte Sparte."
   },
+  "geschaeft": {
+    "schritte": [
+      {
+        "icon": "users",
+        "titel": "Wer zahlt",
+        "text": "Rund 5.000 Kunden aus Pharma, Kosmetik, Lebensmitteln; keiner über 4 % des Umsatzes."
+      },
+      {
+        "icon": "health",
+        "titel": "Wofür",
+        "text": "Pumpen, Ventile, Verschlüsse, etwa für Nasensprays und Inhalatoren; Pharma: 46 % des Umsatzes."
+      },
+      {
+        "icon": "chart",
+        "titel": "Wie das Geld fließt",
+        "text": "Absatz der Teile an Markenfirmen; Pharma 35,0 % EBITDA-Marge, Beauty 12,1 % (2025)."
+      }
+    ],
+    "beleg": [
+      4,
+      0
+    ]
+  },
+  "burggraben": {
+    "fall": "nische",
+    "arten": [
+      "wechselkosten"
+    ],
+    "satz": "Neue Nasenspray-Pumpen entstehen gemeinsam mit dem Pharmakunden, die Zulassung der Kombination ist aufwendig; Pharma erzielte 2025 35,0 % EBITDA-Marge, Beauty 12,1 %.",
+    "beleg": [
+      4,
+      0
+    ]
+  },
+  "zuletzt": [
+    {
+      "datum": "2026-10-29",
+      "art": "ergebnis",
+      "text": "Drittes Quartal 2026: Umsatz 1,02 Mrd. $ (plus 6 %); 61,2 Mio. $ Belastung, weil die russische Tochter unter fremde Verwaltung kam.",
+      "beleg": [
+        2
+      ]
+    },
+    {
+      "datum": "2026-09-01",
+      "art": "chefwechsel",
+      "text": "Gael Touya wird Vorstandschef und folgt auf Stephan Tanda, der in den Ruhestand geht.",
+      "beleg": [
+        5
+      ]
+    }
+  ],
   "belege": [
-    { "titel": "Aptar: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Form 8-K mit Sparten-Tabellen)", "url": "https://d18rn0p25nwr6d.cloudfront.net/CIK-0000896622/2e825024-f665-4436-809b-7808513a66a2.pdf", "abgerufen": "2026-12-06" },
-    { "titel": "Aptar Reports Fourth Quarter and Annual 2025 Results", "url": "https://www.aptar.com/en-us/news-events/aptar-reports-fourth-quarter-and-annual-2025-results", "abgerufen": "2026-12-06" },
-    { "titel": "Aptar: Ergebnisse drittes Quartal 2026 (Pressemitteilung)", "url": "https://finviz.com/news/412253/aptar-reports-third-quarter-2026-results", "abgerufen": "2026-12-09" },
-    { "titel": "Aptar: Gael Touya wird Vorstandschef, Stephan Tanda geht in den Ruhestand (17.03.2026)", "url": "https://www.businesswire.com/news/home/20260317319560/en/Aptar-Announces-Gael-Touya-as-its-Next-Chief-Executive-Officer-Stephan-B.-Tanda-to-Retire-by-the-End-of-the-Year", "abgerufen": "2026-12-09" }
+    {
+      "titel": "Aptar: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Form 8-K mit Sparten-Tabellen)",
+      "url": "https://d18rn0p25nwr6d.cloudfront.net/CIK-0000896622/2e825024-f665-4436-809b-7808513a66a2.pdf",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "Aptar Reports Fourth Quarter and Annual 2025 Results",
+      "url": "https://www.aptar.com/en-us/news-events/aptar-reports-fourth-quarter-and-annual-2025-results",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "Aptar: Ergebnisse drittes Quartal 2026 (Pressemitteilung)",
+      "url": "https://finviz.com/news/412253/aptar-reports-third-quarter-2026-results",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Aptar: Gael Touya wird Vorstandschef, Stephan Tanda geht in den Ruhestand (17.03.2026)",
+      "url": "https://www.businesswire.com/news/home/20260317319560/en/Aptar-Announces-Gael-Touya-as-its-Next-Chief-Executive-Officer-Stephan-B.-Tanda-to-Retire-by-the-End-of-the-Year",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Aptar: Jahresbericht 2025 (Form 10-K, Item 1 Wettbewerb, Kunden, Regulierung)",
+      "url": "https://www.sec.gov/Archives/edgar/data/896622/000089662226000007/atr-20251231.htm",
+      "abgerufen": "2026-12-13"
+    },
+    {
+      "titel": "Aptar: Gael Touya wird Chef (Form 8-K, 01.09.2026, SEC)",
+      "url": "https://www.sec.gov/Archives/edgar/data/896622/000110465926104037/tm2624106d1_8k.htm",
+      "abgerufen": "2026-12-13"
+    }
   ]
 }

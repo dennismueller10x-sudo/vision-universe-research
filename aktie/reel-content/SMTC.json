@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "SMTC",
-  "stand": "2026-12-09",
+  "stand": "2026-12-13",
   "datenstand": "2026-10-25",
   "hook": "Mehr als die Hälfte des Umsatzes geht an Kunden in *China*.",
   "satz": "US-Chipentwickler für schnelle Datenverbindungen in Rechenzentren und Funkchips für das Internet der Dinge. Die Mobilfunkmodule sollen an Compal verkauft werden.",
@@ -50,11 +50,65 @@
     "richtig": 1,
     "text": "Industrie brachte 56 % des Umsatzes, Infrastruktur 30 % und Konsumgeräte 15 %."
   },
+  "geschaeft": {
+    "schritte": [
+      {
+        "icon": "users",
+        "titel": "Wer zahlt",
+        "text": "Elektronikhersteller, 74 % über Distributoren; China samt Hongkong 47 % des Umsatzes (GJ 2026)."
+      },
+      {
+        "icon": "chip",
+        "titel": "Wofür",
+        "text": "Chips für Datenverbindungen in Rechenzentren, Analogchips, LoRa-Funkchips und IoT-Module."
+      },
+      {
+        "icon": "cal",
+        "titel": "Wie das Geld fließt",
+        "text": "Verkauf je Chip; die meisten Aufträge sind binnen sechs Monaten zu liefern, Zusagen binden nicht."
+      }
+    ],
+    "beleg": [
+      0,
+      3
+    ]
+  },
+  "burggraben": {
+    "fall": "nische",
+    "arten": [
+      "netzwerk"
+    ],
+    "satz": "Semtech entwickelt LoRa-Funkchips; je mehr Geräte den Funkstandard nutzen, desto größer das Umfeld: über 125 Mio. LoRaWAN-Geräte laut Semtech (Nov. 2025).",
+    "beleg": [
+      5,
+      3
+    ]
+  },
+  "zuletzt": [
+    {
+      "datum": "2026-11-23",
+      "art": "ergebnis",
+      "text": "Drittes Quartal Geschäftsjahr 2027: Umsatz 423,0 Mio. $ (plus 58 %), operativer Gewinn 111,1 Mio. $.",
+      "beleg": [
+        2
+      ]
+    },
+    {
+      "datum": "2026-08-13",
+      "art": "verkauf",
+      "text": "Semtech vereinbart den Verkauf des Mobilfunkmodul-Geschäfts an Compal für rund 62 Mio. $ in bar.",
+      "beleg": [
+        4,
+        3
+      ]
+    }
+  ],
   "belege": [
     { "titel": "Semtech: Jahresbericht Form 10-K Geschäftsjahr 2026 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/88941/000008894126000005/smtc-20260125.htm", "abgerufen": "2026-12-06" },
     { "titel": "Semtech: Ergebnisse viertes Quartal und Geschäftsjahr 2026 (Form 8-K, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/88941/000008894126000003/smtc-01252026x8k991.htm", "abgerufen": "2026-12-06" },
     { "titel": "Semtech: Ergebnisse drittes Quartal Geschäftsjahr 2027 (Form 8-K, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/88941/000008894126000045/smtc-10252026x8k991.htm", "abgerufen": "2026-12-09" },
     { "titel": "Semtech: Quartalsbericht zum 25.10.2026 (Form 10-Q, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/88941/000008894126000048/smtc-20261025.htm", "abgerufen": "2026-12-09" },
-    { "titel": "Semtech: Verkauf des Mobilfunkmodul-Geschäfts an Compal (Form 8-K, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/88941/000119312526347716/d123711dex991.htm", "abgerufen": "2026-12-09" }
+    { "titel": "Semtech: Verkauf des Mobilfunkmodul-Geschäfts an Compal (Form 8-K, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/88941/000119312526347716/d123711dex991.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Semtech: LoRaWAN reaches critical mass, 125 million devices (Semtech-Blog, 18.11.2025)", "url": "https://blog.semtech.com/lorawan-reaches-critical-mass-125-million-devices-and-accelerating-growth", "abgerufen": "2026-12-13" }
   ]
 }
