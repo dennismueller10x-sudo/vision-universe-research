@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "LEGN",
-  "stand": "2026-12-09",
+  "stand": "2026-12-13",
   "hook": "Ein Krebsmittel, das aus den *eigenen* Zellen des Patienten gebaut wird.",
   "satz": "Legend Biotech entwickelt Zelltherapien gegen Krebs und verkauft mit Johnson & Johnson (Janssen) das Blutkrebs-Mittel Carvykti.",
   "karte": "Zelltherapie gegen Blutkrebs",
@@ -75,6 +75,29 @@
     "richtig": 1,
     "text": "Carvykti ist eine autologe CAR-T-Therapie: Die eigenen Abwehrzellen des Patienten werden so verändert, dass sie Krebszellen angreifen."
   },
+  "geschaeft": {
+    "schritte": [
+      {"icon": "users", "titel": "Wer zahlt", "text": "Legend und Janssen teilen sich Kosten und Gewinne von Carvykti außerhalb Chinas je zur Hälfte."},
+      {"icon": "flask", "titel": "Wofür", "text": "Zelltherapie gegen Multiples Myelom: körpereigene Abwehrzellen werden gegen den Krebs umgebaut."},
+      {"icon": "wallet", "titel": "Wie das Geld fließt", "text": "Legend bucht seinen Anteil am Carvykti-Absatz als Erlös (353 von 360 Mio. $, 3. Quartal 2026)."}
+    ],
+    "beleg": [0, 2]
+  },
+  "burggraben": {
+    "fall": "nische",
+    "arten": [],
+    "satz": "Neben Abecma nennt der 20-F keine weitere zugelassene BCMA-Zelltherapie; Carvykti setzte im 3. Quartal 2026 rund 710 Mio. $ um, Antikörper konkurrieren.",
+    "vergleich": [
+      {"name": "Bristol-Myers Squibb", "text": "Bietet mit Abecma laut 20-F eine zugelassene BCMA-Zelltherapie, entwickelt mit bluebird bio."},
+      {"name": "Janssen (Teclistamab)", "text": "Laut 20-F ein zugelassener Antikörper gegen BCMA „von der Stange“, von Legends eigenem Partner."}
+    ],
+    "beleg": [0, 3]
+  },
+  "zuletzt": [
+    {"datum": "2026-11-10", "art": "ergebnis", "text": "Drittes Quartal 2026: Umsatz 359,5 Mio. $ nach 272,4 Mio. $, operativer Gewinn 46,8 Mio. $ nach Verlust von 43,3 Mio. $.", "beleg": [2]},
+    {"datum": "2026-09-15", "art": "chefwechsel", "text": "Ingrid Zhang, zuvor Chief Commercial Officer bei Novartis, wird Konzernchefin; Interimschef Alan Bash wird wieder Präsident von Carvykti.", "beleg": [6]},
+    {"datum": "2026-07-27", "art": "chefwechsel", "text": "Konzernchef Ying Huang tritt zum 24. Juli 2026 zurück; Alan Bash führt die Firma zunächst als Interimschef.", "beleg": [7, 4]}
+  ],
   "belege": [
     {
       "titel": "Legend Biotech: Jahresbericht Form 20-F für 2025 (Geschäft, Umsatz, Janssen-Vertrag, Risiken)",
@@ -105,7 +128,9 @@
       "titel": "Legend Biotech: Preisfestsetzung des öffentlichen ADS-Angebots (Form 6-K, Anlage 99.1, 17.06.2026)",
       "url": "https://www.sec.gov/Archives/edgar/data/1801198/000119312526277556/d81029dex991.htm",
       "abgerufen": "2026-12-09"
-    }
+    },
+    {"titel": "Legend Biotech: Form 6-K vom 15.09.2026, Ernennung von Ingrid Zhang zur Konzernchefin", "url": "https://www.sec.gov/Archives/edgar/data/1801198/000117184326006050/f6k_091526.htm", "abgerufen": "2026-12-13"},
+    {"titel": "Legend Biotech: Form 6-K vom 27.07.2026, Rücktritt von Ying Huang als Konzernchef", "url": "https://www.sec.gov/Archives/edgar/data/1801198/000119312526316760/d56062d6k.htm", "abgerufen": "2026-12-13"}
   ],
   "datenstand": "2026-09-30"
 }

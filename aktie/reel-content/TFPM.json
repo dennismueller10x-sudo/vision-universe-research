@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "TFPM",
-  "stand": "2026-12-09",
+  "stand": "2026-12-13",
   "datenstand": "2026-09-30",
   "hook": "Verdient an Gold und Silber, ohne eine einzige *Mine* zu betreiben.",
   "satz": "Eine Finanzierungsfirma für Minen: Sie zahlt Bergbaufirmen vorab Geld und erhält dafür dauerhaft einen Teil von Gold und Silber.",
@@ -33,10 +33,35 @@
     "richtig": 1,
     "text": "Triple Flag bekommt einen Teil von Gold und Silber oder einen Anteil an den Erlösen, sogenannte Streams und Royalties."
   },
+  "geschaeft": {
+    "schritte": [
+      { "icon": "bank", "titel": "Wer zahlt", "text": "Händler und Banken nehmen die gelieferten Metall-Gutschriften ab; Minen erhalten vorab Geld." },
+      { "icon": "gem", "titel": "Wofür", "text": "Geld vorab für einen Anteil an künftigem Gold und Silber einer Mine (Stream) oder eine Abgabe." },
+      { "icon": "coin", "titel": "Wie das Geld fließt", "text": "Je Unze zahlt Triple Flag nur einen kleinen Teil des Marktpreises, bei Northparkes 10 %." }
+    ],
+    "beleg": [5]
+  },
+  "burggraben": {
+    "fall": "nische",
+    "arten": ["kosten"],
+    "satz": "Triple Flag zahlt je gelieferter Unze nur einen kleinen Teil des Marktpreises (Northparkes: 10 %), der Rest bleibt als Marge; Asset-Marge 2024: 92 %, 2025: 93 %.",
+    "vergleich": [
+      { "name": "Franco-Nevada", "text": "Nennt der Bericht als Wettbewerber bei Streams und Royalties." },
+      { "name": "Wheaton Precious Metals", "text": "Nennt der Bericht als Wettbewerber bei Streams und Royalties." },
+      { "name": "Royal Gold", "text": "Nennt der Bericht als Wettbewerber bei Streams und Royalties." }
+    ],
+    "beleg": [5, 1]
+  },
+  "zuletzt": [
+    { "datum": "2026-11-03", "art": "ergebnis", "text": "Triple Flag meldet für das dritte Quartal 2026 einen Cashflow aus dem Betrieb von 0,45 $ je Aktie, 15 % mehr als im Vorjahr.", "beleg": [3] },
+    { "datum": "2026-06-25", "art": "uebernahme", "text": "Triple Flag schließt den Erwerb eines Gold-Streams an der Mine Ravenswood in Australien für 440 Mio. $ ab.", "beleg": [4] }
+  ],
   "belege": [
     { "titel": "Triple Flag Delivers Record Earnings Per Share and Operating Cash Flow Per Share Growth in 2025 (Mitteilung)", "url": "https://s29.q4cdn.com/841442677/files/doc_financials/2025/q4/2026-02-18-Triple-Flag-Delivers-Record-Earnings-Per-Share-and-Operating-Cash-Flow-Per-Share-Growth-in-2025.pdf", "abgerufen": "2026-12-06" },
     { "titel": "Triple Flag Precious Metals: Form 40-F 2025 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1829726/000110465926036188/tfpm-20251231xex99d3.htm", "abgerufen": "2026-12-06" },
     { "titel": "Triple Flag: Lagebericht (MD&A) zum 30.09.2026 (SEC, 6-K)", "url": "https://www.sec.gov/Archives/edgar/data/1829726/000110465926122138/tfpm-ex99d1.htm", "abgerufen": "2026-12-09" },
-    { "titel": "Triple Flag: Ergebnisse drittes Quartal 2026 (SEC, 6-K)", "url": "https://www.sec.gov/Archives/edgar/data/1829726/000110465926122160/tm2628908d1_ex99-1.htm", "abgerufen": "2026-12-09" }
+    { "titel": "Triple Flag: Ergebnisse drittes Quartal 2026 (SEC, 6-K)", "url": "https://www.sec.gov/Archives/edgar/data/1829726/000110465926122160/tm2628908d1_ex99-1.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Triple Flag: Abschluss des Gold-Streams an der Mine Ravenswood (SEC, 6-K, 25.06.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1829726/000110465926077516/tm2618906d1_ex99-1.htm", "abgerufen": "2026-12-13" },
+    { "titel": "Triple Flag: Jahresinformationsformular 2025 (Form 40-F, Anlage 99.1: Wettbewerb, Northparkes)", "url": "https://www.sec.gov/Archives/edgar/data/1829726/000110465926036188/tfpm-20251231xex99d1.htm", "abgerufen": "2026-12-13" }
   ]
 }

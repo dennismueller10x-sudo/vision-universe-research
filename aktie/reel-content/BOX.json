@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "BOX",
-  "stand": "2026-12-09",
+  "stand": "2026-12-13",
   "datenstand": "2026-10-31",
   "hook": "Die US-Cloudfirma, deren größter Auslandsmarkt *Japan* ist.",
   "satz": "Ein Cloud-Dienst, in dem Unternehmen ihre Dateien speichern, teilen und mit KI auswerten, bezahlt als Abo je Nutzer.",
@@ -33,10 +33,33 @@
     "richtig": 1,
     "text": "Unternehmen zahlen Abos für Speicher, Sicherheit und KI-Funktionen, meist je Nutzer."
   },
+  "geschaeft": {
+    "schritte": [
+      { "icon": "users", "titel": "Wer zahlt", "text": "Über 100.000 zahlende Organisationen (Januar 2026); kein Kunde stand für 10 % des Umsatzes." },
+      { "icon": "cloud", "titel": "Wofür", "text": "Dateiablage, Zusammenarbeit, Sicherheit, KI; Preis nach Nutzern, KI-Einheiten und Funktionen." },
+      { "icon": "loop", "titel": "Wie das Geld fließt", "text": "Abo über meist ein bis drei Jahre, der Umsatz wird gleichmäßig über die Laufzeit verbucht." }
+    ],
+    "beleg": [4]
+  },
+  "burggraben": {
+    "fall": "nische",
+    "arten": ["wechselkosten"],
+    "satz": "Wer Dateien, Freigaben und Abläufe in Box hält, müsste sie beim Wechsel umziehen; die Net Retention Rate stieg von 104 % auf 107 % (3. Quartal GJ 2027).",
+    "vergleich": [
+      { "name": "Microsoft", "text": "Bietet mit SharePoint Inhaltsverwaltung und mit OneDrive Dateisync und -freigabe an." },
+      { "name": "Google", "text": "Bietet mit Drive Dateisync und -freigabe an." },
+      { "name": "Dropbox", "text": "Dateisync und -freigabe; laut Box-Jahresbericht nur „in geringerem Maß“ ein Wettbewerber." }
+    ],
+    "beleg": [4, 3]
+  },
+  "zuletzt": [
+    { "datum": "2026-12-01", "art": "ergebnis", "text": "Box meldet für das dritte Quartal des Geschäftsjahres 2027 einen Umsatz von 333,0 Mio. $, plus 11 %.", "beleg": [3] }
+  ],
   "belege": [
     { "titel": "Box: Ergebnisse viertes Quartal und Geschäftsjahr 2026 (Pressemitteilung, SEC 8-K)", "url": "https://www.sec.gov/Archives/edgar/data/1372612/000119312526088171/box-ex99_1.htm", "abgerufen": "2026-12-06" },
     { "titel": "Box: Vorbereitete Ausführungen zum vierten Quartal FY26", "url": "https://s21.q4cdn.com/328470014/files/doc_earnings/2026/q4/transcript/Box-Q4-FY26-earnings-prepared-remarks.pdf", "abgerufen": "2026-12-06" },
     { "titel": "Box: Quartalsbericht drittes Quartal Geschäftsjahr 2027 (Form 10-Q, Periode bis 31.10.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1372612/000119312526485187/box-20261031.htm", "abgerufen": "2026-12-09" },
-    { "titel": "Box: Ergebnisse drittes Quartal Geschäftsjahr 2027 (SEC 8-K, Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/1372612/000119312526483685/box-ex99_1.htm", "abgerufen": "2026-12-09" }
+    { "titel": "Box: Ergebnisse drittes Quartal Geschäftsjahr 2027 (SEC 8-K, Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/1372612/000119312526483685/box-ex99_1.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Box: Jahresbericht Geschäftsjahr 2026 (Form 10-K, Item 1 Business, Competition, Customers)", "url": "https://www.sec.gov/Archives/edgar/data/1372612/000119312526098466/box-20260131.htm", "abgerufen": "2026-12-13" }
   ]
 }
