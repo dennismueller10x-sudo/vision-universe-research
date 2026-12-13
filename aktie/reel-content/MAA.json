@@ -1,15 +1,24 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "MAA",
-  "stand": "2026-12-09",
+  "stand": "2026-12-13",
   "datenstand": "2026-09-30",
   "hook": "Über *100.000* Mietwohnungen, alle bei einem Vermieter.",
   "satz": "MAA besitzt und vermietet Wohnanlagen mit rund 105.000 Wohnungen, vor allem im Südosten und Südwesten der USA.",
   "karte": "Wohnungsvermieter im US-Süden",
   "bausteine": [
-    { "icon": "building", "name": "Wohnanlagen" },
-    { "icon": "key", "name": "Mieten" },
-    { "icon": "gear", "name": "Neubau" }
+    {
+      "icon": "building",
+      "name": "Wohnanlagen"
+    },
+    {
+      "icon": "key",
+      "name": "Mieten"
+    },
+    {
+      "icon": "gear",
+      "name": "Neubau"
+    }
   ],
   "schaetzfrage": {
     "frage": "Wie viel Prozent der Mieter ziehen bei MAA innerhalb eines Jahres aus?",
@@ -18,26 +27,159 @@
     "text": "Die Fluktuation im vergleichbaren Bestand lag zum 30. September 2026 bei 39,6 %, Ende 2025 waren es 40,2 %."
   },
   "staerken": [
-    { "icon": "building", "titel": "Großer Bestand", "kurz": "105.136 Wohnungen Ende September 2026.", "text": "MAA war Ende September 2026 an 105.136 Wohnungen in 16 Bundesstaaten beteiligt, einschließlich Anlagen im Bau. Acht Neubauten mit 2.236 Wohnungen laufen." },
-    { "icon": "users", "titel": "Hohe Auslastung", "kurz": "95,3 % belegt.", "text": "Im dritten Quartal 2026 waren im vergleichbaren Bestand im Schnitt 95,3 % der Wohnungen belegt." },
-    { "icon": "loop", "titel": "Mieter bleiben", "kurz": "Verlängerungen plus 5,3 %.", "text": "Wer seinen Vertrag verlängerte, zahlte im dritten Quartal 2026 im Schnitt 5,3 % mehr. Die effektive Durchschnittsmiete lag bei 1.691 $ im Monat." }
+    {
+      "icon": "building",
+      "titel": "Großer Bestand",
+      "kurz": "105.136 Wohnungen Ende September 2026.",
+      "text": "MAA war Ende September 2026 an 105.136 Wohnungen in 16 Bundesstaaten beteiligt, einschließlich Anlagen im Bau. Acht Neubauten mit 2.236 Wohnungen laufen."
+    },
+    {
+      "icon": "users",
+      "titel": "Hohe Auslastung",
+      "kurz": "95,3 % belegt.",
+      "text": "Im dritten Quartal 2026 waren im vergleichbaren Bestand im Schnitt 95,3 % der Wohnungen belegt."
+    },
+    {
+      "icon": "loop",
+      "titel": "Verlängerungen mit Aufschlag",
+      "kurz": "Verlängerungen plus 5,3 %.",
+      "text": "Wer seinen Vertrag verlängerte, zahlte im dritten Quartal 2026 im Schnitt 5,3 % mehr. Die effektive Durchschnittsmiete lag bei 1.691 $ im Monat."
+    }
   ],
   "risiken": [
-    { "icon": "down", "titel": "Neue Verträge deutlich günstiger", "kurz": "Minus 6,0 % im dritten Quartal 2026.", "text": "Bei neuen Mietern sank die Miete im dritten Quartal 2026 um 6,0 %. Für 2026 erwartet MAA im vergleichbaren Bestand 0,8 bis 1,7 % weniger Betriebsergebnis." },
-    { "icon": "building", "titel": "Viel Neubau in der Region", "kurz": "Mehr Angebot drückt die Mieten.", "text": "Im Süden der USA wurden zuletzt viele neue Wohnanlagen fertig. Das Management nennt dieses hohe Angebot als Grund für schwache Neumieten." },
-    { "icon": "pin", "titel": "Eine Region, ein Risiko", "kurz": "Schwerpunkt Süden der USA.", "text": "Der Bestand liegt überwiegend im Südosten und Südwesten der USA. Schwächelt dort die Wirtschaft oder der Arbeitsmarkt, trifft das fast das ganze Geschäft." }
+    {
+      "icon": "down",
+      "titel": "Neue Verträge deutlich günstiger",
+      "kurz": "Minus 6,0 % im dritten Quartal 2026.",
+      "text": "Bei neuen Mietern sank die Miete im dritten Quartal 2026 um 6,0 %. Für 2026 erwartet MAA im vergleichbaren Bestand 0,8 bis 1,7 % weniger Betriebsergebnis."
+    },
+    {
+      "icon": "building",
+      "titel": "Viel Neubau in der Region",
+      "kurz": "Mehr Angebot drückt die Mieten.",
+      "text": "Im Süden der USA wurden zuletzt viele neue Wohnanlagen fertig. Das Management nennt dieses hohe Angebot als Grund für schwache Neumieten."
+    },
+    {
+      "icon": "pin",
+      "titel": "Eine Region, ein Risiko",
+      "kurz": "Schwerpunkt Süden der USA.",
+      "text": "Der Bestand liegt überwiegend im Südosten und Südwesten der USA. Schwächelt dort die Wirtschaft oder der Arbeitsmarkt, trifft das fast das ganze Geschäft."
+    }
   ],
   "quiz": {
     "frage": "Wie viele Wohnungen gehören zu MAA?",
-    "optionen": ["Rund 10.000", "Rund 105.000", "Rund 1 Million"],
+    "optionen": [
+      "Rund 10.000",
+      "Rund 105.000",
+      "Rund 1 Million"
+    ],
     "richtig": 1,
     "text": "Ende September 2026 waren es 105.136 Wohnungen, einschließlich Anlagen im Bau. Der Umsatz 2025 lag bei 2.209 Mio. $."
   },
   "belege": [
-    { "titel": "MAA Reports Fourth Quarter and Full Year 2025 Results (SEC, Form 8-K, Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/912595/000119312526037610/maa-ex99_1.htm", "abgerufen": "2026-12-06" },
-    { "titel": "MAA Reports Fourth Quarter and Full Year 2025 Results (Abdruck der Mitteilung)", "url": "https://finviz.com/news/300224/maa-reports-fourth-quarter-and-full-year-2025-results", "abgerufen": "2026-12-06" },
-    { "titel": "MAA: Ergänzende Unterlagen zum vierten Quartal 2025 (PDF)", "url": "https://s1.q4cdn.com/498755859/files/doc_financials/2025/q4/MAA-ER-Supplemental-4Q25.pdf", "abgerufen": "2026-12-06" },
-    { "titel": "MAA: Quartalsbericht Q3 2026 (SEC, Form 10-Q, Periode bis 30.09.2026)", "url": "https://www.sec.gov/Archives/edgar/data/912595/000119312526437813/maa-20260930.htm", "abgerufen": "2026-12-09" },
-    { "titel": "MAA Reports Third Quarter 2026 Results (SEC, Form 8-K, Anlage 99.1, 28.10.2026)", "url": "https://www.sec.gov/Archives/edgar/data/912595/000119312526436173/maa-ex99_1.htm", "abgerufen": "2026-12-09" }
+    {
+      "titel": "MAA Reports Fourth Quarter and Full Year 2025 Results (SEC, Form 8-K, Anlage 99.1)",
+      "url": "https://www.sec.gov/Archives/edgar/data/912595/000119312526037610/maa-ex99_1.htm",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "MAA Reports Fourth Quarter and Full Year 2025 Results (Abdruck der Mitteilung)",
+      "url": "https://finviz.com/news/300224/maa-reports-fourth-quarter-and-full-year-2025-results",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "MAA: Ergänzende Unterlagen zum vierten Quartal 2025 (PDF)",
+      "url": "https://s1.q4cdn.com/498755859/files/doc_financials/2025/q4/MAA-ER-Supplemental-4Q25.pdf",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "MAA: Quartalsbericht Q3 2026 (SEC, Form 10-Q, Periode bis 30.09.2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/912595/000119312526437813/maa-20260930.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "MAA Reports Third Quarter 2026 Results (SEC, Form 8-K, Anlage 99.1, 28.10.2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/912595/000119312526436173/maa-ex99_1.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "MAA: Jahresbericht 2025 (Form 10-K, Item 1 Wettbewerb, Mietverträge)",
+      "url": "https://www.sec.gov/Archives/edgar/data/912595/000119312526041208/maa-20251231.htm",
+      "abgerufen": "2026-12-13"
+    },
+    {
+      "titel": "MAA: Form 8-K zum Kredit über bis zu 350 Mio. $ (Item 1.01, Juni 2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/912595/000119312526282807/maa-20260622.htm",
+      "abgerufen": "2026-12-13"
+    }
+  ],
+  "geschaeft": {
+    "schritte": [
+      {
+        "icon": "users",
+        "titel": "Wer zahlt",
+        "text": "Mieter von über 105.000 Wohnungen; die Verträge laufen laut Bericht meist höchstens ein Jahr."
+      },
+      {
+        "icon": "home",
+        "titel": "Wofür",
+        "text": "Wohnraum in Anlagen in 39 Märkten im Südosten, Südwesten und Mittleren Atlantik der USA."
+      },
+      {
+        "icon": "cal",
+        "titel": "Wie das Geld fließt",
+        "text": "Monatsmiete plus Nebenerlöse: 2025 brachten Mieten und Nebeneinnahmen 2,21 Mrd. $."
+      }
+    ],
+    "beleg": [
+      5,
+      4
+    ]
+  },
+  "burggraben": {
+    "fall": "keiner",
+    "arten": [],
+    "satz": "Mieter können nach höchstens einem Jahr wechseln, und Neubauten locken laut Bericht mit Rabatten: Neuverträge brachten im 3. Quartal 2026 6,0 % weniger Miete.",
+    "worauf": [
+      {
+        "icon": "cal",
+        "titel": "Kurze Verträge",
+        "text": "Wohnungsverträge enden laut Bericht meist binnen eines Jahres; die Miete folgt dem örtlichen Angebot."
+      },
+      {
+        "icon": "down",
+        "titel": "Neue Mieten",
+        "text": "Neuverträge im 3. Quartal 2026 minus 6,0 %, Verlängerungen plus 5,3 %; Betriebsergebnis im Bestand minus 1,8 %."
+      },
+      {
+        "icon": "building",
+        "titel": "Neubau im Süden",
+        "text": "Neues Angebot kann laut Bericht Auslastung und Mieten drücken; 2025 waren im Schnitt 95,6 % belegt."
+      }
+    ],
+    "begruendung": "Die Nettomarge von rund 21 % (2025) kommt aus dem Besitz der Häuser, nicht aus einem Schutz vor Wettbewerb: Mieten folgen dem örtlichen Angebot, Neuverträge liegen 6,0 % tiefer.",
+    "beleg": [
+      5,
+      4,
+      0
+    ]
+  },
+  "zuletzt": [
+    {
+      "datum": "2026-10-28",
+      "art": "ergebnis",
+      "text": "Drittes Quartal 2026: Betriebsergebnis im vergleichbaren Bestand minus 1,8 %, Core FFO 2,10 $ je Aktie nach 2,16 $.",
+      "beleg": [
+        4
+      ]
+    },
+    {
+      "datum": "2026-06-22",
+      "art": "sonstiges",
+      "text": "MAA vereinbart einen Kredit von bis zu 350 Mio. $, abrufbar bis 21. Dezember 2026, Laufzeit bis November 2030.",
+      "beleg": [
+        6
+      ]
+    }
   ]
 }

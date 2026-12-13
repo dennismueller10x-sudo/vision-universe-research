@@ -1,22 +1,46 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "RNR",
-  "stand": "2026-12-09",
+  "stand": "2026-12-13",
   "datenstand": "2026-09-30",
   "hook": "Die Versicherung, die zahlt, wenn *Versicherer* nach einem Sturm zahlen müssen.",
   "satz": "RenaissanceRe aus Bermuda ist ein Rückversicherer: Er übernimmt von anderen Versicherern einen Teil ihrer großen Risiken, vor allem Naturkatastrophen.",
   "karte": "Rückversicherer für Katastrophen",
   "bausteine": [
-    { "icon": "shield", "name": "Risikoschutz" },
-    { "icon": "globe", "name": "Katastrophen" },
-    { "icon": "chart", "name": "Kapitalanlage" }
+    {
+      "icon": "shield",
+      "name": "Risikoschutz"
+    },
+    {
+      "icon": "globe",
+      "name": "Katastrophen"
+    },
+    {
+      "icon": "chart",
+      "name": "Kapitalanlage"
+    }
   ],
   "geldquellen": {
     "gj": 2025,
     "items": [
-      { "name": "Prämien", "icon": "shield", "anteil": 77, "text": "Verdiente Beiträge der Versicherer, die Risiken abgeben: 9.901 Mio. $." },
-      { "name": "Zinsen und Erträge", "icon": "coin", "anteil": 13, "text": "Erträge aus dem angelegten Geld der Kunden und Aktionäre: 1.703 Mio. $." },
-      { "name": "Kursgewinne", "icon": "chart", "anteil": 9, "text": "Realisierte und unrealisierte Gewinne auf Kapitalanlagen: 1.181 Mio. $." }
+      {
+        "name": "Prämien",
+        "icon": "shield",
+        "anteil": 77,
+        "text": "Verdiente Beiträge der Versicherer, die Risiken abgeben: 9.901 Mio. $."
+      },
+      {
+        "name": "Zinsen und Erträge",
+        "icon": "coin",
+        "anteil": 13,
+        "text": "Erträge aus dem angelegten Geld der Kunden und Aktionäre: 1.703 Mio. $."
+      },
+      {
+        "name": "Kursgewinne",
+        "icon": "chart",
+        "anteil": 9,
+        "text": "Realisierte und unrealisierte Gewinne auf Kapitalanlagen: 1.181 Mio. $."
+      }
     ]
   },
   "schaetzfrage": {
@@ -26,26 +50,159 @@
     "text": "3.318 von 4.942 Mio. $ gebuchten Beiträgen in der Sparte Property waren Katastrophen-Deckungen."
   },
   "staerken": [
-    { "icon": "pct", "titel": "Ertragreiche Sachsparte", "kurz": "Schaden-Kosten-Quote 31,2 % (9 Monate).", "text": "Von 100 $ Beitrag gingen in der Sparte Property 2025 61,40 $ für Schäden und Kosten drauf, in den ersten neun Monaten 2026 nur 31,20 $." },
-    { "icon": "coin", "titel": "Hohe Kapitalerträge", "kurz": "1,3 Mrd. $ Zinsen in neun Monaten.", "text": "Das Geld, das bis zur Schadenzahlung angelegt ist, brachte 2025 Erträge von 1.703 Mio. $ und in den ersten neun Monaten 2026 von 1.294 Mio. $." },
-    { "icon": "up", "titel": "Wachsendes Eigenkapital", "kurz": "Buchwert je Aktie 259,61 $.", "text": "Der Buchwert je Aktie stieg 2025 von 195,77 $ auf 247,00 $ und lag Ende September 2026 bei 259,61 $. Im dritten Quartal 2026 kaufte die Firma eigene Aktien für 310 Mio. $ zurück." }
+    {
+      "icon": "pct",
+      "titel": "Ertragreiche Sachsparte",
+      "kurz": "Schaden-Kosten-Quote 31,2 % (9 Monate).",
+      "text": "Von 100 $ Beitrag gingen in der Sparte Property 2025 61,40 $ für Schäden und Kosten drauf, in den ersten neun Monaten 2026 nur 31,20 $."
+    },
+    {
+      "icon": "coin",
+      "titel": "Hohe Kapitalerträge",
+      "kurz": "1,3 Mrd. $ Zinsen in neun Monaten.",
+      "text": "Das Geld, das bis zur Schadenzahlung angelegt ist, brachte 2025 Erträge von 1.703 Mio. $ und in den ersten neun Monaten 2026 von 1.294 Mio. $."
+    },
+    {
+      "icon": "up",
+      "titel": "Wachsendes Eigenkapital",
+      "kurz": "Buchwert je Aktie 259,61 $.",
+      "text": "Der Buchwert je Aktie stieg 2025 von 195,77 $ auf 247,00 $ und lag Ende September 2026 bei 259,61 $. Im dritten Quartal 2026 kaufte die Firma eigene Aktien für 310 Mio. $ zurück."
+    }
   ],
   "risiken": [
-    { "icon": "bolt", "titel": "Naturkatastrophen", "kurz": "Waldbrände kosteten 1,47 Mrd. $.", "text": "Die Waldbrände in Kalifornien führten 2025 zu Netto-Schäden von 1.470,7 Mio. $. Ein großer Sturm kann ein ganzes Jahresergebnis drücken." },
-    { "icon": "down", "titel": "Verlust in Haftpflicht", "kurz": "Quote 104,7 % in neun Monaten 2026.", "text": "In der Sparte Haftpflicht und Spezial lagen Schäden und Kosten über den Beiträgen: 2025 bei 104,4 %, in den ersten neun Monaten 2026 bei 104,7 % der Beiträge." },
-    { "icon": "chart", "titel": "Schwankende Kapitalmärkte", "kurz": "Q3 2026: Verlust trotz gutem Geschäft.", "text": "Steigende Marktzinsen brachten im dritten Quartal 2026 Verluste von 880 Mio. $ auf Kapitalanlagen. Unterm Strich stand ein Quartalsverlust von 161 Mio. $ für die Aktionäre." }
+    {
+      "icon": "bolt",
+      "titel": "Naturkatastrophen",
+      "kurz": "Waldbrände kosteten 1,47 Mrd. $.",
+      "text": "Die Waldbrände in Kalifornien führten 2025 zu Netto-Schäden von 1.470,7 Mio. $. Ein großer Sturm kann ein ganzes Jahresergebnis drücken."
+    },
+    {
+      "icon": "down",
+      "titel": "Verlust in Haftpflicht",
+      "kurz": "Quote 104,7 % in neun Monaten 2026.",
+      "text": "In der Sparte Haftpflicht und Spezial lagen Schäden und Kosten über den Beiträgen: 2025 bei 104,4 %, in den ersten neun Monaten 2026 bei 104,7 % der Beiträge."
+    },
+    {
+      "icon": "chart",
+      "titel": "Schwankende Kapitalmärkte",
+      "kurz": "Q3 2026: Verlust trotz gutem Geschäft.",
+      "text": "Steigende Marktzinsen brachten im dritten Quartal 2026 Verluste von 880 Mio. $ auf Kapitalanlagen. Unterm Strich stand ein Quartalsverlust von 161 Mio. $ für die Aktionäre."
+    }
   ],
   "quiz": {
     "frage": "Welche Sparte schrieb 2025 einen Verlust im Versicherungsgeschäft?",
-    "optionen": ["Property (Sach)", "Haftpflicht & Spezial", "Keine"],
+    "optionen": [
+      "Property (Sach)",
+      "Haftpflicht & Spezial",
+      "Keine"
+    ],
     "richtig": 1,
     "text": "Haftpflicht und Spezial verlor 263,3 Mio. $, Property verdiente 1.533,3 Mio. $."
   },
   "belege": [
-    { "titel": "RenaissanceRe: Ergebnis-Mitteilung viertes Quartal und Gesamtjahr 2025 (SEC-Einreichung)", "url": "https://investor.renre.com/reports-filings/sec-filings/content/0000913144-26-000003/rnrearningsrelease2025q4.htm", "abgerufen": "2026-12-06" },
-    { "titel": "RenaissanceRe Reports 2.6 Billion of Annual Net Income Available to Common Shareholders in 2025 (Business Wire)", "url": "https://www.businesswire.com/news/home/20260202621931/en/RenaissanceRe-Reports-2.6-Billion-of-Annual-Net-Income-Available-to-Common-Shareholders-and-1.9-Billion-of-Operating-Income-Available-to-Common-Shareholders-in-2025.", "abgerufen": "2026-12-06" },
-    { "titel": "RenaissanceRe: Finanzbeilage 2025", "url": "https://investor.renre.com/reports-filings/sec-filings/content/0000913144-26-000003/rnrfinancialsupplement2025.htm", "abgerufen": "2026-12-06" },
-    { "titel": "RenaissanceRe: Form 10-Q für das dritte Quartal 2026", "url": "https://www.sec.gov/Archives/edgar/data/913144/000091314426000098/rnr-20260930.htm", "abgerufen": "2026-12-09" },
-    { "titel": "RenaissanceRe: Ergebnisse drittes Quartal 2026 (Form 8-K vom 27.10.2026, Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/913144/000091314426000096/rnrearningsrelease2026q3.htm", "abgerufen": "2026-12-09" }
+    {
+      "titel": "RenaissanceRe: Ergebnis-Mitteilung viertes Quartal und Gesamtjahr 2025 (SEC-Einreichung)",
+      "url": "https://investor.renre.com/reports-filings/sec-filings/content/0000913144-26-000003/rnrearningsrelease2025q4.htm",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "RenaissanceRe Reports 2.6 Billion of Annual Net Income Available to Common Shareholders in 2025 (Business Wire)",
+      "url": "https://www.businesswire.com/news/home/20260202621931/en/RenaissanceRe-Reports-2.6-Billion-of-Annual-Net-Income-Available-to-Common-Shareholders-and-1.9-Billion-of-Operating-Income-Available-to-Common-Shareholders-in-2025.",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "RenaissanceRe: Finanzbeilage 2025",
+      "url": "https://investor.renre.com/reports-filings/sec-filings/content/0000913144-26-000003/rnrfinancialsupplement2025.htm",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "RenaissanceRe: Form 10-Q für das dritte Quartal 2026",
+      "url": "https://www.sec.gov/Archives/edgar/data/913144/000091314426000098/rnr-20260930.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "RenaissanceRe: Ergebnisse drittes Quartal 2026 (Form 8-K vom 27.10.2026, Anlage 99.1)",
+      "url": "https://www.sec.gov/Archives/edgar/data/913144/000091314426000096/rnrearningsrelease2026q3.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "RenaissanceRe: Jahresbericht Form 10-K 2025 (SEC)",
+      "url": "https://www.sec.gov/Archives/edgar/data/913144/000091314426000012/rnr-20251231.htm",
+      "abgerufen": "2026-12-13"
+    },
+    {
+      "titel": "RenaissanceRe: Neuer Kreditrahmen über 500 Mio. $ (Form 8-K, 18.11.2026, SEC)",
+      "url": "https://www.sec.gov/Archives/edgar/data/913144/000114036126044928/ef20085974_8k.htm",
+      "abgerufen": "2026-12-13"
+    }
+  ],
+  "geschaeft": {
+    "schritte": [
+      {
+        "icon": "shield",
+        "titel": "Wer zahlt",
+        "text": "Erstversicherer, die Risiken abgeben; drei Makler brachten 2025 81,3 % der Bruttoprämien."
+      },
+      {
+        "icon": "bolt",
+        "titel": "Wofür",
+        "text": "Rückdeckung gegen Naturkatastrophen und Spezialrisiken; dazu fremdes Kapital gegen Gebühr."
+      },
+      {
+        "icon": "loop",
+        "titel": "Wie das Geld fließt",
+        "text": "Prämie vorab, Schäden später: Das Geld wird angelegt (Erträge 2025: 1.703 Mio. $), dazu Gebühren."
+      }
+    ],
+    "beleg": [
+      5,
+      0
+    ]
+  },
+  "burggraben": {
+    "fall": "keiner",
+    "arten": [],
+    "satz": "Der Wettbewerb läuft über Preise und Kapital: Im 3. Quartal 2026 sanken die Prämien um 9,5 % auf 2.104,0 Mio. $, vor allem wegen niedrigerer Raten.",
+    "begruendung": "Der Bericht nennt Versicherer, Lloyd's und Anleger als Wettbewerber; Katastrophenjahre und Preiszyklus bestimmen das Ergebnis, keine belegte Marktstellung.",
+    "worauf": [
+      {
+        "icon": "bolt",
+        "titel": "Großschäden",
+        "text": "Waldbrände in Kalifornien: 1.470,7 Mio. $ Netto-Schaden 2025; ein Ereignis kann das Jahr prägen."
+      },
+      {
+        "icon": "chart",
+        "titel": "Preisniveau",
+        "text": "Prämien im 3. Quartal 2026 minus 9,5 %, Property minus 14,3 %, laut Mitteilung wegen sinkender Raten."
+      },
+      {
+        "icon": "users",
+        "titel": "Wenige Makler",
+        "text": "Aon 34,5 %, Marsh McLennan 33,8 %, Gallagher 13,0 % der Bruttoprämien 2025."
+      }
+    ],
+    "beleg": [
+      5,
+      4,
+      0
+    ]
+  },
+  "zuletzt": [
+    {
+      "datum": "2026-10-27",
+      "art": "ergebnis",
+      "text": "Drittes Quartal 2026: Verlust von 161,4 Mio. $ für die Aktionäre nach Kapitalmarktverlusten; Buchwert je Aktie 259,61 $.",
+      "beleg": [
+        4
+      ]
+    },
+    {
+      "datum": "2026-11-18",
+      "art": "sonstiges",
+      "text": "Neuer Kreditrahmen über 500 Mio. $ bis 2031, erweiterbar auf 700 Mio. $; er ersetzt die Vereinbarung von 2022.",
+      "beleg": [
+        6
+      ]
+    }
   ]
 }

@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "SIRI",
-  "stand": "2026-12-09",
+  "stand": "2026-12-13",
   "datenstand": "2026-09-30",
   "hook": "Radio, für das rund 31 Millionen Menschen ein *Abo* bezahlen.",
   "satz": "Ein US-Audiokonzern mit Satellitenradio im Abo, dem Musikdienst Pandora und Podcasts, finanziert vor allem durch Abogebühren und Werbung.",
@@ -50,11 +50,34 @@
     "richtig": 1,
     "text": "Rund 76 % des Umsatzes kamen 2025 aus Abogebühren, rund 21 % aus Werbung."
   },
+  "geschaeft": {
+    "schritte": [
+      { "icon": "users", "titel": "Wer zahlt", "text": "31,26 Mio. Hörer zahlen selbst; dazu Werbekunden bei Pandora und in Podcasts." },
+      { "icon": "antenna", "titel": "Wofür", "text": "Satellitenradio und Pandora; die Radios sind ab Werk in nahezu allen US-Automarken eingebaut." },
+      { "icon": "loop", "titel": "Wie das Geld fließt", "text": "Monatliche oder jährliche Abogebühr; Abos brachten 2025 zusammen 6,49 Mrd. $." }
+    ],
+    "beleg": [0, 3]
+  },
+  "burggraben": {
+    "fall": "nische",
+    "arten": [],
+    "satz": "Das Radio steckt ab Werk in nahezu allen Automarken und bleibt oft einfach im Abo: Im 3. Quartal 2026 kündigten monatlich nur 1,5 % der Selbstzahler.",
+    "vergleich": [
+      { "name": "Spotify", "text": "Musik-Streaming auf Abruf; laut Jahresbericht über CarPlay und Android Auto im Auto leichter erreichbar." },
+      { "name": "Apple Music", "text": "Musik-Abo auf Abruf und Wettbewerber laut Jahresbericht; über Apple CarPlay im Auto sichtbarer." }
+    ],
+    "beleg": [0, 3, 5]
+  },
+  "zuletzt": [
+    { "datum": "2026-11-09", "art": "chefwechsel", "text": "Anjali Sud wird ab 1. Januar 2027 Konzernchefin; Jennifer Witz tritt zum Jahresende ab.", "beleg": [4] },
+    { "datum": "2026-10-29", "art": "ergebnis", "text": "Drittes Quartal 2026: Umsatz 2,15 Mrd. $ nach 2,16 Mrd. $, Gewinn 317 Mio. $ nach 297 Mio. $.", "beleg": [3] }
+  ],
   "belege": [
     { "titel": "Sirius XM Holdings: Jahresbericht 2025 (Form 10-K)", "url": "https://www.sec.gov/Archives/edgar/data/908937/000090893726000006/siri-20251231.htm", "abgerufen": "2026-12-06" },
     { "titel": "SiriusXM: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung)", "url": "https://investor.siriusxm.com/news-events/press-releases/detail/2233/siriusxm-reports-fourth-quarter-and-full-year-2025", "abgerufen": "2026-12-06" },
     { "titel": "Sirius XM Holdings: Quartalsbericht drittes Quartal 2026 (Form 10-Q)", "url": "https://www.sec.gov/Archives/edgar/data/908937/000090893726000028/siri-20260930.htm", "abgerufen": "2026-12-09" },
     { "titel": "SiriusXM: Ergebnisse drittes Quartal 2026 (Pressemitteilung, Form 8-K)", "url": "https://www.sec.gov/Archives/edgar/data/908937/000090893726000027/siriq32026earningsrelease.htm", "abgerufen": "2026-12-09" },
-    { "titel": "Sirius XM Holdings: Chefwechsel zu Anjali Sud ab 2027 (Form 8-K, 09.11.2026)", "url": "https://www.sec.gov/Archives/edgar/data/908937/000110465926124177/tm2629270d1_8k.htm", "abgerufen": "2026-12-09" }
+    { "titel": "Sirius XM Holdings: Chefwechsel zu Anjali Sud ab 2027 (Form 8-K, 09.11.2026)", "url": "https://www.sec.gov/Archives/edgar/data/908937/000110465926124177/tm2629270d1_8k.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Sirius XM Holdings: SEC-Zahlenreihe (XBRL companyfacts), operative Marge und Umsatz 2014 bis 2025", "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000908937.json", "abgerufen": "2026-12-13" }
   ]
 }

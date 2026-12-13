@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "QGEN",
-  "stand": "2026-12-09",
+  "stand": "2026-12-13",
   "datenstand": "2026-09-30",
   "hook": "Ein einziger *Tuberkulose-Test* bringt fast ein Viertel des Umsatzes.",
   "satz": "Ein Anbieter von Laborausrüstung, der Geräte und Material liefert, um Erbgut aus Proben zu gewinnen und auszuwerten. Seit September 2026 führt ihn Jonathan Pratt.",
@@ -43,12 +43,35 @@
     "richtig": 0,
     "text": "Qiagen-Kits holen Erbgut aus Proben, damit Labore es testen und auslesen können. Probentechnik brachte 2025 661 Mio. $."
   },
+  "geschaeft": {
+    "schritte": [
+      { "icon": "flask", "titel": "Wer zahlt", "text": "Labore und Kliniken; laut Jahresbericht über 500.000 Kunden weltweit." },
+      { "icon": "gear", "titel": "Wofür", "text": "Kits und Geräte, die Erbgut gewinnen und auswerten, dazu Tests wie QuantiFERON." },
+      { "icon": "loop", "titel": "Wie das Geld fließt", "text": "Verbrauchsmaterial je Probe: 90 % des Umsatzes 2025 (1.876 von 2.090 Mio. $), Geräte 10 %." }
+    ],
+    "beleg": [0]
+  },
+  "burggraben": {
+    "fall": "nische",
+    "arten": [],
+    "satz": "Für Tuberkulose-Bluttests hat die US-Behörde FDA nur zwei Tests zugelassen, QuantiFERON ist einer davon und brachte 2025 503 Mio. $, rund 24 % des Umsatzes.",
+    "vergleich": [
+      { "name": "T-SPOT.TB", "text": "Zweiter von der FDA zugelassener Tuberkulose-Bluttest; nutzt isolierte Blutzellen, QuantiFERON Vollblut (CDC)." }
+    ],
+    "beleg": [0, 1, 6]
+  },
+  "zuletzt": [
+    { "datum": "2026-11-06", "art": "ergebnis", "text": "Drittes Quartal 2026: Umsatz 548 Mio. $, 3 % mehr als im Vorjahresquartal.", "beleg": [2] },
+    { "datum": "2026-10-21", "art": "uebernahme", "text": "Crown NL Bidco (EQT) kündigt ein Übernahmeangebot über 46,50 € je Aktie in bar an.", "beleg": [3] },
+    { "datum": "2026-08-24", "art": "chefwechsel", "text": "Jonathan Pratt wird zum 1. September 2026 Vorstandschef.", "beleg": [4] }
+  ],
   "belege": [
     { "titel": "QIAGEN: Jahresbericht 2025 (Form 20-F)", "url": "https://www.sec.gov/Archives/edgar/data/1015820/000101582026000018/qgen-20251231.htm", "abgerufen": "2026-12-09" },
     { "titel": "QIAGEN: Ergebnisse viertes Quartal und Gesamtjahr 2025 (6-K, Produktgruppen)", "url": "https://www.sec.gov/Archives/edgar/data/1015820/000101582026000003/exhibit9912025q4pressrelea.htm", "abgerufen": "2026-12-06" },
     { "titel": "QIAGEN: Ergebnisse drittes Quartal 2026 (6-K, Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/1015820/000101582026000061/exhibit9912026q3pressrelea.htm", "abgerufen": "2026-12-09" },
     { "titel": "QIAGEN: Übernahmeangebot von Crown NL Bidco (EQT) angekündigt (6-K, 23.10.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1015820/000095010326016060/dp255417_6k.htm", "abgerufen": "2026-12-09" },
     { "titel": "QIAGEN: Jonathan Pratt wird Vorstandschef (6-K, 09.09.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1015820/000101582026000056/a08242026ceoappointment.htm", "abgerufen": "2026-12-09" },
-    { "titel": "QIAGEN übertrifft Ausblick für Q4 2025 (Business Wire)", "url": "https://www.businesswire.com/news/home/20260204085226/en/QIAGEN-Exceeds-Q4-2025-Outlook-Driven-by-Growth-Pillars", "abgerufen": "2026-12-06" }
+    { "titel": "QIAGEN übertrifft Ausblick für Q4 2025 (Business Wire)", "url": "https://www.businesswire.com/news/home/20260204085226/en/QIAGEN-Exceeds-Q4-2025-Outlook-Driven-by-Growth-Pillars", "abgerufen": "2026-12-06" },
+    { "titel": "CDC: Interferon-Gamma-Release-Assay (zwei von der FDA zugelassene Tuberkulose-Bluttests)", "url": "https://cdc.gov/tb/hcp/testing-diagnosis/interferon-gamma-release-assay.html", "abgerufen": "2026-12-13" }
   ]
 }
