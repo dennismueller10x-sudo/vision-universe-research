@@ -26,8 +26,8 @@ export const WWW_NEWS = 'https://www.visionuniverse.de/news/';
 export const googleTitel = (a) => a.googleTitel || a.seoTitel || a.titel;
 const LEGAL = JSON.parse(fs.readFileSync(path.join(root, 'assets/legal-notices.json'), 'utf8'));
 // Keine Links in die App (Owner 13.12.2026): Die App ist noch in der Testphase. Artikel, Übersicht und www-Fassung
-// verlinken nicht auf research.visionuniverse.de/aktie oder die App-Startseite; Ticker, App-Bilder und der Balken
-// „… bald live in der Vision Universe App“ bleiben stehen, ohne Ziel und ohne Pfeil. Wieder verlinkt wird erst nach Ansage zum Start.
+// verlinken nicht auf research.visionuniverse.de/aktie oder die App-Startseite. Alles bleibt sichtbar wie bisher (App-Bilder,
+// Ticker, Knöpfe), nur ohne Ziel; der Balken „… live in Vision Universe“ zusätzlich ohne Pfeil. Wieder verlinkt wird erst nach Ansage zum Start.
 // App-Konzept 2 (Owner 14.11.2026): gemeinsame Bausteine aus assets/vu-ui.js (Zahlenreihe, Schiene, „Weiter“-Karte).
 // Der Erzeuger schreibt ihr HTML fest in die Seiten; die Seiten bleiben ohne JavaScript lesbar.
 const VUUI = createRequire(import.meta.url)('../../assets/vu-ui.js');
@@ -96,7 +96,7 @@ function datenBox(t, a) {
     ${d.gesundheit.length ? `<div class="in-vu-health"><b class="in-vu-label">Gesundheitscheck</b><div>${d.gesundheit.map(([k, v]) => `<span class="${TON(v)}"><i>${k}</i>${esc(v)}</span>`).join('')}</div></div>` : ''}
     ${fondsHtml}
   </div>
-  <div class="in-vu-fuss"><span class="vu-btn vu-btn--sm" role="note">${kurz} bald live in der Vision Universe App</span><p class="in-klein">Kurse bis ${datumDE(d.kursStand)}${d.ttmBis ? `, Geschäftszahlen aus SEC-Meldungen bis ${ttm(d.ttmBis)}` : ''}.${ohneZahlen ? ' Für Umsatz, Marge und Bewertung über vier Quartale liegen noch nicht genug SEC-Meldungen vor.' : ''} Fondsdaten: Pflichtmeldungen an die SEC (Angabe Dritter). Die App zeigt den aktuellen Stand.</p></div>
+  <div class="in-vu-fuss"><span class="vu-btn vu-btn--sm">${kurz} live in Vision Universe</span><p class="in-klein">Kurse bis ${datumDE(d.kursStand)}${d.ttmBis ? `, Geschäftszahlen aus SEC-Meldungen bis ${ttm(d.ttmBis)}` : ''}.${ohneZahlen ? ' Für Umsatz, Marge und Bewertung über vier Quartale liegen noch nicht genug SEC-Meldungen vor.' : ''} Fondsdaten: Pflichtmeldungen an die SEC (Angabe Dritter). Die App zeigt den aktuellen Stand.</p></div>
 </section>`;
 }
 
@@ -163,6 +163,7 @@ const appBox = (a) => `<section class="in-app vu-box vu-box--lime" aria-label="�
   <span class="in-kicker">Vision Universe</span>
   <h2>Jede Aktie. Jeden Tag. In Klartext.</h2>
   <p>Vision Universe ist eine Analyse-Software für Aktien. Jeden Abend rechnen wir über 5.600 US-Aktien nach festen Regeln durch: Kurse, Geschäftszahlen aus SEC-Meldungen, Charttechnik und was große Fonds gemeldet haben. Keine Meinungen, keine Empfehlungen, nur nachvollziehbare Daten.</p>
+  <div class="in-links"><span class="vu-btn vu-btn--sm vu-btn--ink">Alle Daten zu ${esc(a.daten.aktien[a.ticker[0]].name.split(' ')[0])}${ICON.next}</span><span class="vu-btn vu-btn--sm vu-btn--line">Was Vision Universe kann</span></div>
   <p class="in-klein">App bald im App Store und bei Google Play · Instagram und TikTok: @app.visionuniverse</p>
 </section>`;
 
