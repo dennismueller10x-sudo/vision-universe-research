@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "PB",
-  "stand": "2026-12-09",
+  "stand": "2026-12-13",
   "datenstand": "2026-09-30",
   "hook": "Eine Bank, die fast nur in *Texas* zu Hause ist und dort immer weiter zukauft.",
   "satz": "Eine Regionalbank aus Houston mit 352 Standorten in Texas und Oklahoma, die Einlagen sammelt und Kredite an Firmen und Privatleute vergibt.",
@@ -43,10 +43,29 @@
     "richtig": 0,
     "text": "Alle 352 Standorte liegen in Texas und Oklahoma (Stand 30.09.2026)."
   },
+  "geschaeft": {
+    "schritte": [
+      { "icon": "users", "titel": "Wer zahlt", "text": "Firmen und Privatleute, die bei der Bank Kredite aufnehmen und Zinsen zahlen." },
+      { "icon": "bank", "titel": "Wofür", "text": "Kredite (32,1 Mrd. $), finanziert aus Einlagen von 41,2 Mrd. $ (30.09.2026)." },
+      { "icon": "coin", "titel": "Wie das Geld fließt", "text": "Vor allem als Zinsüberschuss: 1,08 von 1,25 Mrd. $ Erträgen 2025, der Rest sind Gebühren." }
+    ],
+    "beleg": [3, 1]
+  },
+  "burggraben": {
+    "fall": "nische",
+    "arten": ["kosten"],
+    "satz": "Viele Kunden lassen Geld auf zinslosen Konten liegen, das hält die Finanzierung billig: 13,8 von 41,2 Mrd. $ Einlagen (33,6 %) Ende September 2026.",
+    "beleg": [3]
+  },
+  "zuletzt": [
+    { "datum": "2026-10-28", "art": "ergebnis", "text": "Drittes Quartal 2026: Gewinn 141,5 Mio. $ bei 69,7 Mio. $ Fusionskosten für Stellar.", "beleg": [2] },
+    { "datum": "2026-07-01", "art": "uebernahme", "text": "Stellar Bancorp übernommen: je Aktie 0,3803 Prosperity-Aktien plus 11,36 $; zusammen rund 590 Mio. $ bar und 19 Mio. Aktien.", "beleg": [4] }
+  ],
   "belege": [
     { "titel": "Prosperity Bancshares: Jahresbericht 2025 (Form 10-K, Erträge, Filialen, Übernahmen)", "url": "https://www.sec.gov/Archives/edgar/data/1068851/000119312526077437/pb-20251231.htm", "abgerufen": "2026-12-06" },
     { "titel": "Prosperity Bancshares: Ergebnisse viertes Quartal 2025 (Pressemitteilung, PDF)", "url": "https://www.prosperitybankusa.com/wp-content/uploads/2026/06/Earnings-Release_Q4-2025_2.pdf", "abgerufen": "2026-12-06" },
     { "titel": "Prosperity Bancshares Reports Third Quarter 2026 Earnings (Pressemitteilung, 28.10.2026)", "url": "https://finviz.com/news/409767/prosperity-bancshares-inc-reports-third-quarter-2026-earnings", "abgerufen": "2026-12-09" },
-    { "titel": "SEC: Prosperity Bancshares Quartalsbericht Form 10-Q zum 30.09.2026", "url": "https://www.sec.gov/Archives/edgar/data/1068851/000119312526453359/pb-20260930.htm", "abgerufen": "2026-12-09" }
+    { "titel": "SEC: Prosperity Bancshares Quartalsbericht Form 10-Q zum 30.09.2026", "url": "https://www.sec.gov/Archives/edgar/data/1068851/000119312526453359/pb-20260930.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Prosperity Bancshares: Abschluss der Übernahme von Stellar Bancorp (Form 8-K, Item 2.01, 01.07.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1068851/000119312526291486/d109409d8k.htm", "abgerufen": "2026-12-13" }
   ]
 }

@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "OTLY",
-  "stand": "2026-12-09",
+  "stand": "2026-12-13",
   "datenstand": "2026-09-30",
   "hook": "Eine *Molkerei*, die ganz ohne Kühe auskommt.",
   "satz": "Ein schwedischer Hersteller von Haferdrinks, Hafer-Joghurt und Eis, der in Europa, Nordamerika und China verkauft.",
@@ -27,7 +27,7 @@
     "text": "482,9 von 862,5 Mio. $ Umsatz kamen 2025 aus Europa & International, also rund 56 %."
   },
   "staerken": [
-    { "icon": "star", "titel": "Bekannte Marke", "kurz": "Steht für Haferdrink.", "text": "Oatly gilt als Pionier der Haferdrinks und ist in Supermärkten und Cafés in vielen Ländern vertreten." },
+    { "icon": "pct", "titel": "Bessere Bruttomarge", "kurz": "32,1 % nach 28,7 % im Jahr davor.", "text": "Von 100 $ Umsatz blieben 2025 nach den Herstellkosten rund 32 $, 2024 rund 29 $. Im dritten Quartal 2026 lag die Bruttomarge bei 34,1 %." },
     { "icon": "up", "titel": "Erstes Jahr im Plus", "kurz": "Bereinigtes EBITDA positiv.", "text": "2025 erzielte Oatly erstmals ein ganzes Jahr ein positives bereinigtes EBITDA von 6,8 Mio. $ bei 4,7 % mehr Umsatz." },
     { "icon": "globe", "titel": "Europa wächst", "kurz": "Plus 19,5 % im dritten Quartal.", "text": "Im dritten Quartal 2026 stieg der Umsatz von Europa & International auf 147,2 Mio. $, das bereinigte EBITDA der Sparte auf 31,5 Mio. $ nach 21,9 Mio. $." }
   ],
@@ -42,10 +42,34 @@
     "richtig": 1,
     "text": "Oatly macht Drinks, Joghurt und Eis aus Hafer. 2025 lag der Umsatz bei 862,5 Mio. $."
   },
+  "geschaeft": {
+    "schritte": [
+      { "icon": "store", "titel": "Wer zahlt", "text": "Supermärkte, Cafés und Restaurants, Online-Händler; fünf Kunden bringen 23 % des Umsatzes." },
+      { "icon": "leaf", "titel": "Wofür", "text": "Haferdrinks, Joghurt und Eis; der Haferdrink macht rund 90 % des Umsatzes." },
+      { "icon": "truck", "titel": "Wie das Geld fließt", "text": "Je Lieferung an Handel und Gastronomie; 2025 kamen 862,5 Mio. $ zusammen." }
+    ],
+    "beleg": [4, 1]
+  },
+  "burggraben": {
+    "fall": "keiner",
+    "arten": [],
+    "satz": "Der Handel bietet Eigenmarken zu niedrigeren Preisen an; Oatly machte 2025 bei 862,5 Mio. $ Umsatz 153,1 Mio. $ Verlust.",
+    "worauf": [
+      { "icon": "up", "titel": "Weg in die Gewinnzone", "text": "Bereinigtes EBITDA 2025: 6,8 Mio. $; Prognose 2026 im Oktober auf 16 bis 20 Mio. $ gesenkt." },
+      { "icon": "users", "titel": "Eigenmarken im Regal", "text": "Handelsketten bieten Eigenmarken günstiger an; Danone und Alpro nennt der Bericht als Wettbewerber." },
+      { "icon": "wallet", "titel": "Geld und Schulden", "text": "Ende September 2026: 23,3 Mio. $ Kasse bei 523,2 Mio. $ Schulden." }
+    ],
+    "beleg": [4, 5, 1]
+  },
+  "zuletzt": [
+    { "datum": "2026-10-28", "art": "ergebnis", "text": "Drittes Quartal 2026: Umsatz 243,1 Mio. $ (plus 9,1 %); Prognose für das bereinigte EBITDA auf 16 bis 20 Mio. $ gesenkt.", "beleg": [5] }
+  ],
   "belege": [
     { "titel": "Oatly: Year-End Report 2025 (SEC, Form 6-K, Sparten-Tabelle)", "url": "https://www.sec.gov/Archives/edgar/data/1843586/000119312526046546/otly_year-end_report_202.htm", "abgerufen": "2026-12-06" },
     { "titel": "Oatly Reports Fourth Quarter and Full Year 2025 Financial Results (SEC, Form 6-K)", "url": "https://www.sec.gov/Archives/edgar/data/0001843586/000184358626000012/otly-ex99_1.htm", "abgerufen": "2026-12-06" },
     { "titel": "Oatly: Ergebnisse drittes Quartal 2026 (Mitteilung, 28.10.2026)", "url": "https://finviz.com/news/410185/oatly-q3-revenue-rises-91-to-2431-million-but-company-cuts-full-year-profit-outlook", "abgerufen": "2026-12-09" },
-    { "titel": "Oatly: Stellungnahme des Verwaltungsrats zum Angebot von Verlinvest (SEC, Schedule 14D-9)", "url": "https://www.sec.gov/Archives/edgar/data/0001843586/000119312526470867/d172460dex99a2.htm", "abgerufen": "2026-12-09" }
+    { "titel": "Oatly: Stellungnahme des Verwaltungsrats zum Angebot von Verlinvest (SEC, Schedule 14D-9)", "url": "https://www.sec.gov/Archives/edgar/data/0001843586/000119312526470867/d172460dex99a2.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Oatly: Jahresbericht 2025 (Form 20-F: Kunden, Wettbewerber, Eigenmarken)", "url": "https://www.sec.gov/Archives/edgar/data/1843586/000184358626000004/otly-20251231.htm", "abgerufen": "2026-12-13" },
+    { "titel": "Oatly: Ergebnisse drittes Quartal 2026 (Form 6-K, Exhibit 99.1, 28.10.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1843586/000184358626000027/otly-ex99_1.htm", "abgerufen": "2026-12-13" }
   ]
 }
