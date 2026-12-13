@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "FISV",
-  "stand": "2026-12-09",
+  "stand": "2026-12-13",
   "datenstand": "2026-09-30",
   "hook": "Kaum jemand kennt die Firma, aber sie steckt hinter vielen *Kassen*.",
   "satz": "Fiserv wickelt Kartenzahlungen für Händler ab und liefert Banken die Software für Konten, Karten und Überweisungen.",
@@ -103,6 +103,25 @@
     "richtig": 1,
     "text": "Financial Solutions: 4,38 Mrd. $ gegenüber 3,50 Mrd. $ bei Merchant Solutions."
   },
+  "geschaeft": {
+    "schritte": [
+      { "icon": "users", "titel": "Wer zahlt", "text": "Händler, die Kartenzahlungen annehmen, und Banken, die Konten, Karten und Überweisungen anbieten." },
+      { "icon": "card", "titel": "Wofür", "text": "Abwicklung der Zahlungen und Software für den Bankbetrieb." },
+      { "icon": "loop", "titel": "Wie das Geld fließt", "text": "Gebühren je Konto und Vorgang; 80 % des Umsatzes 2025 liefen über Mehrjahresverträge." }
+    ],
+    "beleg": [0]
+  },
+  "burggraben": {
+    "fall": "nische",
+    "arten": ["wechselkosten"],
+    "satz": "Banken lassen Konten und Karten über Jahre auf einer Software laufen; 80 % des Umsatzes 2025 kamen aus Gebühren laut Mehrjahresverträgen mit hohen Verlängerungsraten.",
+    "beleg": [0]
+  },
+  "zuletzt": [
+    { "datum": "2026-06-15", "art": "chefwechsel", "text": "Fiserv-Chef Michael Lyons tritt zurück, Nachfolger wird Takis Georgakopoulos.", "beleg": [2] },
+    { "datum": "2026-07-07", "art": "chefwechsel", "text": "Präsidentin Dhivya Suryadevara tritt zurück; Financial Solutions wird vorerst von zwei Managern geleitet.", "beleg": [4] },
+    { "datum": "2026-11-03", "art": "ergebnis", "text": "Fiserv meldet für das dritte Quartal 2026 einen Verlust von 5,94 Mrd. $ nach einer Firmenwert-Abschreibung von 6,45 Mrd. $.", "beleg": [1] }
+  ],
   "belege": [
     {
       "titel": "Fiserv: Jahresbericht 2025 (Form 10-K, Sparten)",
@@ -123,6 +142,7 @@
       "titel": "Fiserv Investor Relations: Mitteilung zum vierten Quartal und Gesamtjahr 2025",
       "url": "https://investors.fiserv.com/node/52116/html",
       "abgerufen": "2026-12-09"
-    }
+    },
+    { "titel": "Fiserv: Rücktritt von Präsidentin Dhivya Suryadevara (Form 8-K, 07.07.2026)", "url": "https://www.sec.gov/Archives/edgar/data/798354/000119312526297448/d110419d8k.htm", "abgerufen": "2026-12-13" }
   ]
 }

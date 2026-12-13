@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "NTAP",
-  "stand": "2026-12-09",
+  "stand": "2026-12-13",
   "datenstand": "2026-10-30",
   "hook": "Zwei Zwischenhändler bringen zusammen *43* % vom Umsatz.",
   "satz": "NetApp liefert Datenspeicher und die passende Software für Rechenzentren von Firmen und Behörden und bietet beides auch in der Cloud an.",
@@ -50,12 +50,37 @@
     "richtig": 0,
     "text": "Produkte brachten 3.194 Mio. $ oder 46 % des Umsatzes, Support 2.636 Mio. $."
   },
+  "geschaeft": {
+    "schritte": [
+      {"icon": "users", "titel": "Wer zahlt", "text": "Firmen und Behörden, meist über Händler; zwei Großkunden stehen für 43 % des Umsatzes."},
+      {"icon": "chip", "titel": "Wofür", "text": "Datenspeicher, Speichersoftware und Cloud-Dienste bei AWS, Azure und Google Cloud."},
+      {"icon": "wallet", "titel": "Wie das Geld fließt", "text": "Systeme 3,2 Mrd. $, Services 3,7 Mrd. $ im Geschäftsjahr 2026; dazu Abos wie Keystone."}
+    ],
+    "beleg": [6, 1]
+  },
+  "burggraben": {
+    "fall": "nische",
+    "arten": [],
+    "satz": "NetApp-Speicher läuft im eigenen Rechenzentrum und als eigener Dienst bei Amazon, Microsoft und Google; Rang 3 bei externen Speichern mit 9,6 % (IDC, 2. Quartal 2026).",
+    "vergleich": [
+      {"name": "Dell Technologies", "text": "Rang 1 bei externen Speichersystemen mit 23,8 % Anteil im 2. Quartal 2026 (IDC)."},
+      {"name": "Huawei", "text": "Rang 2 mit 11,3 % Anteil im 2. Quartal 2026 (IDC)."},
+      {"name": "Hewlett Packard Enterprise", "text": "Rang 5 mit 6,8 % Anteil im 2. Quartal 2026 (IDC)."}
+    ],
+    "beleg": [6, 7]
+  },
+  "zuletzt": [
+    {"datum": "2026-12-01", "art": "ergebnis", "text": "NetApp meldet für das zweite Quartal 2027 einen Rekordumsatz von 2,30 Mrd. $ (plus 35 %); die Bruttomarge liegt bei rund 66 %.", "beleg": [8]}
+  ],
   "belege": [
     { "titel": "NetApp: Geschäftsbericht mit Form 10-K für das Geschäftsjahr 2026 (Sparten, Regionen, Großkunden)", "url": "https://s21.q4cdn.com/371534297/files/doc_financials/2026/ar/NTAP-Annual-Report.pdf", "abgerufen": "2026-12-09" },
     { "titel": "NetApp: Ergebnisse viertes Quartal und Geschäftsjahr 2026 (Pressemitteilung, Form 8-K)", "url": "https://www.sec.gov/Archives/edgar/data/0001002047/000119312526245196/ntap-ex99_1.htm", "abgerufen": "2026-12-09" },
     { "titel": "NetApp: Ergebnisse viertes Quartal und Geschäftsjahr 2026 (Investor Relations)", "url": "https://investors.netapp.com/news/news-details/2026/NetApp-Reports-Fourth-Quarter-and-Fiscal-Year-2026-Results/default.aspx", "abgerufen": "2026-12-09" },
     { "titel": "NetApp: Quartalsbericht bis 30.10.2026 (Form 10-Q)", "url": "https://www.sec.gov/Archives/edgar/data/1002047/000119312526483827/ntap-20261030.htm", "abgerufen": "2026-12-09" },
     { "titel": "Blocks & Files: NetApp, zweites Quartal Geschäftsjahr 2027 (02.12.2026)", "url": "https://www.blocksandfiles.com/flash/2026/12/02/rising-ai-tide-lifting-netapps-flash-and-hybrid-boats/5313963", "abgerufen": "2026-12-09" },
-    { "titel": "RTTNews: NetApp Q2 Profit Rises, Raises FY27 Outlook", "url": "https://www.rttnews.com/3719612/netapp-q2-profit-rises-raises-fy27-outlook.aspx", "abgerufen": "2026-12-09" }
+    { "titel": "RTTNews: NetApp Q2 Profit Rises, Raises FY27 Outlook", "url": "https://www.rttnews.com/3719612/netapp-q2-profit-rises-raises-fy27-outlook.aspx", "abgerufen": "2026-12-09" },
+    {"titel": "NetApp: Jahresbericht Form 10-K zum 24.04.2026 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1002047/000119312526259683/ntap-20260424.htm", "abgerufen": "2026-12-13"},
+    {"titel": "IDC: Markt für externe Speichersysteme, 2. Quartal 2026 (10.09.2026)", "url": "https://www.idc.com/resource-center/press-releases/2q2026-ess-tracker/", "abgerufen": "2026-12-13"},
+    {"titel": "NetApp: Ergebnisse zweites Quartal Geschäftsjahr 2027 (Anlage 99.1, SEC, 01.12.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1002047/000119312526483686/ntap-ex99_1.htm", "abgerufen": "2026-12-13"}
   ]
 }
