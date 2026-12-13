@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "CBOE",
-  "stand": "2026-12-09",
+  "stand": "2026-12-13",
   "datenstand": "2026-09-30",
   "hook": "Diese Börse verdient an der *Angst* der Anleger mit.",
   "satz": "Ein Börsenbetreiber, der vor allem am Handel mit Optionen verdient, darunter Optionen auf den S&P 500 und das Angstbarometer VIX.",
@@ -37,8 +37,8 @@
     "text": "1.113 von 1.467 Mio. $ operativem Konzerngewinn kamen 2025 aus der Optionssparte."
   },
   "staerken": [
-    { "icon": "key", "titel": "Exklusive Produkte", "kurz": "S&P-500-Optionen nur bei Cboe.", "text": "Cboe hält exklusive Lizenzen für Indexoptionen auf den S&P 500 und besitzt die Methode des VIX. Im September 2026 verlängerte Cboe die exklusive S&P-500-Lizenz bis Ende 2051." },
-    { "icon": "pct", "titel": "Hohe Marge bei Optionen", "kurz": "Fast die Hälfte bleibt hängen.", "text": "Die Optionssparte machte 2025 aus 2.434 Mio. $ Umsatz 1.113 Mio. $ operativen Gewinn. Das sind rund 46 Cent je Dollar Umsatz." },
+    { "icon": "key", "titel": "Exklusive Produkte", "kurz": "S&P-500-Optionen nur bei Cboe.", "text": "Cboe hält die exklusive Lizenz für Indexoptionen auf den S&P 500 und führt VIX-Optionen und -Futures als eigene Produkte. Im September 2026 verlängert bis Ende 2051." },
+    { "icon": "pct", "titel": "Optionen und Futures als Kern", "kurz": "Rund 68 % der Erlöse nach Fremdkosten.", "text": "Optionen und Futures brachten 2025 rund 68 % der Erlöse nach Fremdkosten. Im dritten Quartal 2026 lag der Gesamtumsatz nach Fremdkosten bei 712,2 Mio. $ nach 605,5 Mio. $." },
     { "icon": "antenna", "titel": "Daten als zweites Standbein", "kurz": "636 Mio. $ Umsatz mit Daten.", "text": "Marktdaten und Zugänge werden laufend bezahlt und hängen weniger am Handelsvolumen. In den ersten neun Monaten 2026 brachte das 534,7 Mio. $ Nettoumsatz, nach 463,4 Mio. $." }
   ],
   "risiken": [
@@ -52,12 +52,52 @@
     "richtig": 0,
     "text": "Der VIX zeigt, wie stark der S&P 500 nach Erwartung des Optionsmarkts schwanken wird."
   },
+  "geschaeft": {
+    "schritte": [
+      { "icon": "users", "titel": "Wer zahlt", "text": "Banken, Handelsplattformen, Fonds und Profihändler; in den USA Broker-Händler mit Handelszulassung." },
+      { "icon": "chart", "titel": "Wofür", "text": "Handel mit Optionen (S&P 500, VIX), Aktien, Futures und Devisen, dazu Marktdaten und Indizes." },
+      { "icon": "coin", "titel": "Wie das Geld fließt", "text": "Gebühr je Kontrakt oder Auftrag; Daten und Zugang 2025 rund 13 % der Gesamterlöse (vor Fremdkosten)." }
+    ],
+    "beleg": [0, 1]
+  },
+  "burggraben": {
+    "fall": "nische",
+    "arten": ["lizenz"],
+    "satz": "Indexoptionen auf den S&P 500 darf in den USA nur Cboe auflegen, die Lizenz läuft bis 2051; Optionen und Futures brachten 2025 rund 68 % der Erlöse nach Fremdkosten.",
+    "begruendung": "Nische statt klar: Die exklusive S&P-500-Lizenz bis 2051 ist belegt. Der Bericht nennt aber keinen Wettbewerber mit Namen, und Mehrjahreszahlen zum Schutz fehlen.",
+    "vergleich": [
+      { "name": "Andere US-Optionsbörsen", "text": "Laut Bericht 14 weitere Börsen; bei Optionen, die an mehreren Börsen laufen, hielt Cboe 24,0 % (3. Quartal 2026)." },
+      { "name": "CME Group", "text": "Derivatebörse; nennt Cboe im Jahresbericht 2025 neben ICE und Euronext als Wettbewerber im Terminhandel." }
+    ],
+    "beleg": [0, 3, 2, 6]
+  },
+  "zuletzt": [
+    {
+      "datum": "2026-07-31",
+      "art": "verkauf",
+      "text": "Cboe schließt die Abgabe von Cboe Australia an die TMX Group ab; der Gewinn daraus beträgt 71,5 Mio. $.",
+      "beleg": [5]
+    },
+    {
+      "datum": "2026-09-29",
+      "art": "sonstiges",
+      "text": "Cboe und S&P verlängern die exklusive Lizenz für Optionen auf den S&P 500 bis zum 31. Dezember 2051.",
+      "beleg": [3]
+    },
+    {
+      "datum": "2026-10-30",
+      "art": "ergebnis",
+      "text": "Drittes Quartal 2026: Umsatz nach Fremdkosten 712,2 Mio. $ nach 605,5 Mio. $, bereinigter Gewinn je Aktie 3,63 $.",
+      "beleg": [2]
+    }
+  ],
   "belege": [
     { "titel": "Cboe Global Markets: Jahresbericht 2025 (Form 10-K, Sparten und Umsatzgruppen)", "url": "https://www.sec.gov/Archives/edgar/data/1374310/000162828026010013/cboe-20251231.htm", "abgerufen": "2026-12-06" },
     { "titel": "Cboe Global Markets: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Mitteilung)", "url": "https://ir.cboe.com/news/news-details/2026/Cboe-Global-Markets-Reports-Results-for-Fourth-Quarter-2025-and-Full-Year/default.aspx", "abgerufen": "2026-12-06" },
     { "titel": "Cboe Global Markets: Ergebnisse drittes Quartal 2026 (Pressemitteilung, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1374310/000162828026068432/cboe-20261030xex991.htm", "abgerufen": "2026-12-09" },
     { "titel": "Cboe Global Markets: Lizenzvertrag mit S&P bis 2051 (Form 8-K, 29.09.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1374310/000110465926111989/tm2626203d1_8k.htm", "abgerufen": "2026-12-09" },
     { "titel": "Cboe Global Markets: Umbau und Kosten (Form 8-K, Item 2.05, 01.05.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1374310/000162828026029103/cboe-20260501.htm", "abgerufen": "2026-12-09" },
-    { "titel": "Cboe Global Markets: Quartalsbericht Form 10-Q zum 30.09.2026 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1374310/000162828026068447/cboe-20260930.htm", "abgerufen": "2026-12-09" }
+    { "titel": "Cboe Global Markets: Quartalsbericht Form 10-Q zum 30.09.2026 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1374310/000162828026068447/cboe-20260930.htm", "abgerufen": "2026-12-09" },
+    { "titel": "CME Group: Jahresbericht 2025 (Form 10-K, Item 1, Competition)", "url": "https://www.sec.gov/Archives/edgar/data/1156375/000115637526000009/cme-20251231.htm", "abgerufen": "2026-12-13" }
   ]
 }

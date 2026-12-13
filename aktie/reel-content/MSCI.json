@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "MSCI",
-  "stand": "2026-12-09",
+  "stand": "2026-12-13",
   "datenstand": "2026-09-30",
   "hook": "Diese Firma verdient an Aktien, ohne eine einzige zu *besitzen*.",
   "satz": "MSCI berechnet Börsenindizes wie den MSCI World und verkauft Lizenzen, Daten und Risikoanalysen. Im August 2026 kaufte MSCI den Klimadaten-Anbieter First Street.",
@@ -36,9 +36,9 @@
     "text": "MSCI nennt für 2025 eine Verlängerungsquote von 94,4 %. Nur wenige Kunden kündigen."
   },
   "staerken": [
-    { "icon": "lock", "titel": "Indizes als Standard", "kurz": "Fonds messen sich an MSCI.", "text": "In ETFs auf MSCI-Aktienindizes lagen Ende September 2026 rund 2.905 Mrd. $, Ende 2025 waren es 2.341 Mrd. $. Ein Fonds wechselt seinen Vergleichsindex nicht ohne Aufwand." },
+    { "icon": "lock", "titel": "Vermögen in MSCI-ETFs", "kurz": "Gebührenanteil am Fondsvermögen.", "text": "In ETFs auf MSCI-Aktienindizes lagen Ende September 2026 rund 2.905 Mrd. $, Ende 2025 waren es 2.341 Mrd. $. Von diesem Vermögen erhält MSCI einen Gebührenanteil." },
     { "icon": "loop", "titel": "Wiederkehrende Erlöse", "kurz": "Rund drei Viertel sind Abos.", "text": "73 % des Umsatzes kamen 2025 aus laufenden Abos. Die Verlängerungsquote lag 2025 bei 94,4 %, im dritten Quartal 2026 bei 95,0 %. Das macht die Einnahmen gut planbar." },
-    { "icon": "pct", "titel": "Hohe Marge im Indexgeschäft", "kurz": "Ein Index kostet wenig im Betrieb.", "text": "Die Index-Sparte kam 2025 auf eine bereinigte EBITDA-Marge von 76,4 %, im dritten Quartal 2026 auf 77,4 %. Ein zusätzlicher Lizenznehmer verursacht kaum Mehrkosten." }
+    { "icon": "pct", "titel": "Hohe Marge im Indexgeschäft", "kurz": "Margenstärkste Sparte.", "text": "Die Index-Sparte kam 2025 auf eine bereinigte EBITDA-Marge von 76,4 %, im dritten Quartal 2026 auf 77,4 %. Analytics kam 2025 auf rund 48 %." }
   ],
   "risiken": [
     { "icon": "down", "titel": "Abhängig vom Börsenniveau", "kurz": "Fallen Kurse, sinken Gebühren.", "text": "Ein Viertel des Umsatzes hängt am Vermögen der Fonds, die MSCI-Indizes abbilden. Sinken die Börsen, sinken diese Gebühren mit." },
@@ -51,11 +51,35 @@
     "richtig": 1,
     "text": "Die Index-Sparte brachte 2025 mit 1.786,8 Mio. $ mehr als die Hälfte des Umsatzes."
   },
+  "geschaeft": {
+    "schritte": [
+      {"icon": "users", "titel": "Wer zahlt", "text": "Rund 6.800 Kunden, vor allem Fondsgesellschaften und Banken. BlackRock stellt 10,8 % des Umsatzes."},
+      {"icon": "chart", "titel": "Wofür", "text": "Indizes wie den MSCI World, Software zur Risikoprüfung, Klimadaten und Daten zu privaten Anlagen."},
+      {"icon": "loop", "titel": "Wie das Geld fließt", "text": "Meist laufende Abos. Im Index-Geschäft 2025 43,1 % aus Gebühren auf Vermögen und Handel."}
+    ],
+    "beleg": [2]
+  },
+  "burggraben": {
+    "fall": "nische",
+    "arten": [],
+    "satz": "ETFs, die MSCI-Indizes abbilden, zahlen MSCI einen Anteil am Vermögen: 2.905 Mrd. $ (9/2026). Verlängerungsquote 95,0 %, operative Marge 2023–2025: 53–55 %.",
+    "begruendung": "Nische statt klar: Ein Wechselaufwand der Kunden ist im Bericht nicht belegt. Bei ETF-Vermögen in Amerika liegt MSCI mit 8,7 % hinter S&P Dow Jones (33,2 %) und FTSE Russell (10,5 %).",
+    "vergleich": [
+      {"name": "S&P Dow Jones Indices", "text": "Größter Indexanbieter nach ETF-Vermögen in Amerika: 33,2 % Anteil Ende 2025, MSCI kam auf 8,7 %."},
+      {"name": "FTSE Russell", "text": "Zweiter bei ETF-Vermögen in Amerika mit 10,5 % Anteil Ende 2025, knapp vor MSCI mit 8,7 %."}
+    ],
+    "beleg": [2, 4, 5]
+  },
+  "zuletzt": [
+    {"datum": "2026-08-03", "art": "uebernahme", "text": "MSCI schließt die Übernahme von First Street Technology ab, einem Anbieter von Klimarisiko-Daten, für 122,6 Mio. $ ohne erworbenes Bargeld.", "beleg": [4]},
+    {"datum": "2026-10-20", "art": "ergebnis", "text": "MSCI meldet für das dritte Quartal 2026 einen Umsatz von 892,0 Mio. $, ein Plus von 12,4 %.", "beleg": [4]}
+  ],
   "belege": [
     { "titel": "MSCI: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung, SEC Form 8-K)", "url": "https://www.sec.gov/Archives/edgar/data/1408198/000140819826000005/exhibit991earningsrelease-.htm", "abgerufen": "2026-12-06" },
     { "titel": "MSCI Reports Financial Results for Fourth Quarter and Full Year 2025 (Investor Relations)", "url": "https://ir.msci.com/node/22281", "abgerufen": "2026-12-06" },
     { "titel": "MSCI: Jahresbericht Form 10-K 2025 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1408198/000140819826000011/msci-20251231.htm", "abgerufen": "2026-12-09" },
     { "titel": "MSCI: Quartalsbericht Form 10-Q zum 30.09.2026 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1408198/000140819826000056/msci-20260930.htm", "abgerufen": "2026-12-09" },
-    { "titel": "MSCI: Ergebnisse drittes Quartal 2026 (Form 8-K, 20.10.2026, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1408198/000140819826000054/exhibit991earningsrelease-.htm", "abgerufen": "2026-12-09" }
+    { "titel": "MSCI: Ergebnisse drittes Quartal 2026 (Form 8-K, 20.10.2026, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1408198/000140819826000054/exhibit991earningsrelease-.htm", "abgerufen": "2026-12-09" },
+    {"titel": "TrackInsight: Index-Anbieter nach ETF-Vermögen in Amerika (Stand Dezember 2026)", "url": "https://www.trackinsight.com/global-etf-survey/2023/industry-data/index-provider-rankings", "abgerufen": "2026-12-13"}
   ]
 }

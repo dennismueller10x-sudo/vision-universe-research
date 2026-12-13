@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "TEL",
-  "stand": "2026-12-09",
+  "stand": "2026-12-13",
   "datenstand": "2026-09-25",
   "hook": "Die Firma hinter den Steckern, die niemand *sieht*.",
   "satz": "Ein Hersteller von Steckverbindern und Sensoren, die Strom und Daten in Autos, Rechenzentren, Fabriken und Flugzeugen leiten.",
@@ -60,10 +60,10 @@
       "text": "Rechenzentren brauchen schnelle Verbindungen und viel Strom. Die Bereiche Datennetze und Energie wuchsen 2026 um 44,2 % und 40,4 %."
     },
     {
-      "icon": "lock",
-      "titel": "Fest verbaut",
-      "kurz": "Teile werden mit dem Produkt entwickelt.",
-      "text": "Stecker und Sensoren werden schon bei der Entwicklung eines Autos oder Geräts eingeplant. Ein späterer Wechsel des Lieferanten ist aufwendig."
+      "icon": "cal",
+      "titel": "Voller Auftragsbestand",
+      "kurz": "8,4 Mrd. $ Aufträge zum Jahresende.",
+      "text": "Zum Ende des Geschäftsjahrs 2026 lag der Auftragsbestand bei 8,4 Mrd. $ nach 6,2 Mrd. $ ein Jahr zuvor. Der Großteil soll im Geschäftsjahr 2027 geliefert werden."
     }
   ],
   "risiken": [
@@ -96,6 +96,29 @@
     "richtig": 1,
     "text": "Datennetze wuchsen um 44,2 %, Autos um 5,9 %, Medizintechnik schrumpfte um 1,3 %."
   },
+  "geschaeft": {
+    "schritte": [
+      { "icon": "users", "titel": "Wer zahlt", "text": "Hersteller von Autos, Maschinen und Rechenzentren; kein Einzelkunde wesentlich, 70 % direkt." },
+      { "icon": "chip", "titel": "Wofür", "text": "Steckverbinder und Sensoren, die Strom und Signale leiten; 2026 je 50 % Fahrzeuge und Industrie." },
+      { "icon": "box", "titel": "Wie das Geld fließt", "text": "Je Teil und Bestellung, zu 70 % direkt, der Rest über Händler; Auftragsbestand 8,4 Mrd. $." }
+    ],
+    "beleg": [2]
+  },
+  "burggraben": {
+    "fall": "nische",
+    "arten": [],
+    "satz": "Kunden wählen laut Jahresbericht nach Angebot, Qualität, Preis und Lieferung; TE steigerte 2026 die Bruttomarge auf 36,2 % nach 35,2 % und die operative Marge auf 20,1 %.",
+    "vergleich": [
+      { "name": "Amphenol", "text": "Im Jahresbericht 2026 in beiden Sparten, Transportation und Industrial, als Wettbewerber genannt." },
+      { "name": "Molex", "text": "Im Jahresbericht 2026 in beiden Sparten als Wettbewerber genannt." },
+      { "name": "Aptiv", "text": "Im Jahresbericht 2026 als Wettbewerber in der Sparte Transportation (Fahrzeuge) genannt." }
+    ],
+    "beleg": [2]
+  },
+  "zuletzt": [
+    { "datum": "2026-10-28", "art": "ergebnis", "text": "TE Connectivity meldet für das vierte Quartal 2026 12 % mehr Umsatz und über 20 % mehr Gewinn je Aktie.", "beleg": [1] },
+    { "datum": "2026-11-02", "art": "chefwechsel", "text": "Rechtschef John Jenkins geht zum 31.03.2027 in den Ruhestand; Jennifer Johnson soll als Chief Legal Officer folgen.", "beleg": [3] }
+  ],
   "belege": [
     {
       "titel": "TE Connectivity: Ergebnisse viertes Quartal und Geschäftsjahr 2026 (Form 8-K, Anlage 99.1)",
@@ -111,6 +134,7 @@
       "titel": "TE Connectivity: Jahresbericht Form 10-K für das Geschäftsjahr 2026 (SEC)",
       "url": "https://www.sec.gov/Archives/edgar/data/1385157/000110465926124497/tel-20260925x10k.htm",
       "abgerufen": "2026-12-09"
-    }
+    },
+    { "titel": "TE Connectivity: Form 8-K vom 02.11.2026 (Item 5.02, Wechsel an der Spitze der Rechtsabteilung)", "url": "https://www.sec.gov/Archives/edgar/data/1385157/000110465926120997/tm2628584d1_8k.htm", "abgerufen": "2026-12-13" }
   ]
 }
