@@ -4,16 +4,21 @@
 
      node products/social/producer/ig-story.mjs build   --out <ordner> [--news 2] [--date JJJJ-MM-TT]
      node products/social/producer/ig-story.mjs prepare --out <ordner>
+     node products/social/producer/ig-story.mjs approve --out <ordner>
 
    build    liest die LIVE-Seite (das, was Leser sehen): das juengste Marktbriefing
             und die juengsten News-Artikel, baut daraus Story-Bilder 1080x1920 (JPEG)
             und schreibt <ordner>/story.json. Veroeffentlicht nichts, ruft keinen
             Worker auf.
    prepare  schickt die Bilder an den Social-Worker (/social/story/prepare). Der
-            legt eine Karte im Approval Center an. Veroeffentlicht wird
-            AUSSCHLIESSLICH dort, durch den Owner. Dieses Skript hat bewusst keinen
-            publish-Befehl. Der Admin-Schluessel kommt aus der Umgebung
-            (VU_SOCIAL_ADMIN_KEY), nie aus Datei oder Argument.
+            legt eine Karte im Approval Center an. Veroeffentlicht nichts.
+   approve  die Freigabe des Owners aus dem Claude-Chat: er hat die Bilder gesehen
+            und "freigeben" gesagt. Ruft /social/story/approve mit Kandidat und dem
+            Abdruck aus prepare.json (STORY_KANDIDAT, STORY_ABDRUCK, dazu
+            STORY_BESTAETIGUNG=FREIGEBEN). Der Worker prueft wie beim Knopf im
+            Approval Center: passt der Abdruck oder ein Bild nicht, geht nichts raus.
+   Der Admin-Schluessel kommt aus der Umgebung (VU_SOCIAL_ADMIN_KEY), nie aus
+   Datei oder Argument.
 
    Texte und Zahlen werden nur uebernommen, nie umformuliert oder ergaenzt:
    Titel, Einleitung und Kennzahlen-Chips des Briefings, Titel, Beschreibung und
@@ -312,12 +317,46 @@ async function prepare(args) {
   if (!res.ok) process.exit(1);
 }
 
+/** Freigabe aus dem Chat: der Owner hat die Bilder gesehen und "freigeben" gesagt.
+ *  Kandidat und Abdruck kommen aus der Umgebung (Workflow-Eingaben nur ueber env). */
+export function freigabeEingaben(env) {
+  const candidateId = String(env.STORY_KANDIDAT || "").trim();
+  const contentHash = String(env.STORY_ABDRUCK || "").trim().toLowerCase();
+  if (String(env.STORY_BESTAETIGUNG || "").trim() !== "FREIGEBEN") return { fehler: "Zum Freigeben exakt FREIGEBEN eintippen." };
+  if (!/^cand_story_[A-Za-z0-9_.-]{1,120}$/.test(candidateId)) return { fehler: "Kandidat fehlt oder ist keine Story (cand_story_...)." };
+  if (!/^[a-f0-9]{64}$/.test(contentHash)) return { fehler: "Abdruck fehlt (contentHash aus prepare.json, 64 Hex-Zeichen)." };
+  return { candidateId, contentHash };
+}
+
+async function approve(args) {
+  const out = resolve(String(args.out || "story-out"));
+  const key = process.env.VU_SOCIAL_ADMIN_KEY;
+  if (!key) { console.error("VU_SOCIAL_ADMIN_KEY ist nicht gesetzt (Umgebung, nicht Datei)."); process.exit(3); }
+  const e = freigabeEingaben(process.env);
+  if (e.fehler) { console.error(e.fehler); process.exit(2); }
+  const base = String(process.env.VU_SOCIAL_WORKER_URL || "https://social.visionuniverse.de").replace(/\/+$/, "");
+  const res = await fetch(base + "/social/story/approve", { method: "POST",
+    headers: { authorization: "Bearer " + key, "content-type": "application/json" },
+    body: JSON.stringify({ candidateId: e.candidateId, contentHash: e.contentHash }) });
+  const antwort = await res.json().catch(() => ({}));
+  console.log(JSON.stringify(antwort, null, 2));
+  mkdirSync(out, { recursive: true });
+  writeFileSync(join(out, "approve.json"), JSON.stringify(antwort, null, 2) + "\n");
+  if (process.env.GITHUB_STEP_SUMMARY) {
+    writeFileSync(process.env.GITHUB_STEP_SUMMARY, antwort.published
+      ? "## Story ist online\n\n" + (antwort.permalink || "") + "\n"
+      : "## Story nicht gesendet\n\n" + (antwort.error || antwort.lastError || res.status) + "\n", { flag: "a" });
+  }
+  if (!antwort.published) process.exit(1);
+}
+
 async function main() {
   const args = parseArgs(process.argv.slice(2));
   const cmd = args._[0];
   if (cmd === "build") return build(args);
   if (cmd === "prepare") return prepare(args);
-  console.error("Befehle: build | prepare");
+  if (cmd === "approve") return approve(args);
+  console.error("Befehle: build | prepare | approve");
   process.exit(2);
 }
 
