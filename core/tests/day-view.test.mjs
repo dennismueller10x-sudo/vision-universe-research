@@ -109,3 +109,17 @@ test("DV-7 ADR-002: Regel und Zeichnung schreiben keine Reihe, keinen Schluss un
     assert.doesNotMatch(src, /published-close|return-series|writeFile|localStorage\.setItem/);
   }
 });
+
+test("DV-8 Box-Zeit: deutsche Zeit, an einem anderen deutschen Tag mit Wochentag; Werte hinter dem Etikett", () => {
+  /* Sa 12.12. 00:59 UTC = Sa 01:59 Berlin (Nachbörse Freitag New York). */
+  assert.equal(DV.stamp(at("2026-12-12T00:59:00Z"), at("2026-12-12T07:00:00Z")), "01:59 Uhr");
+  assert.equal(DV.stamp(at("2026-12-12T00:59:00Z"), at("2026-12-13T09:00:00Z")), "Sa 01:59 Uhr");
+  assert.equal(DV.stamp(at("2026-12-11T22:30:00Z"), at("2026-12-12T07:00:00Z")), "Fr 23:30 Uhr");
+  assert.equal(DV.stamp(at("2026-12-11T23:30:00Z"), at("2026-12-12T07:00:00Z")), "00:30 Uhr");
+  const C = require("../../assets/vu-day-chart.js");
+  const html = C.boxHtml({ label: "Nachbörse", price: 128.29, changePct: 0.6, at: at("2026-12-12T00:59:00Z") }, "USD", at("2026-12-13T09:00:00Z"));
+  assert.match(html, /Nachbörse<\/span><span class="vu-day-box-v"><b>128,29 \$<\/b>.*\+0,60 %.*vu-day-box-t">· Sa 01:59 Uhr/);
+  const css = fs.readFileSync(new URL("../../assets/vu-day-chart.js", import.meta.url), "utf8");
+  assert.match(css, /\.vu-day-box\{[^}]*justify-content:flex-start/);
+  assert.doesNotMatch(css, /\.vu-day-box\{[^}]*space-between/);
+});

@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "ITW",
-  "stand": "2026-12-09",
+  "stand": "2026-12-13",
   "datenstand": "2026-09-30",
   "hook": "Sieben Geschäfte, und fast *nichts* davon kennt man.",
   "satz": "Ein Industriekonzern aus sieben Sparten, der Autoteile, Großküchengeräte, Schweißgeräte, Prüftechnik und Befestigungen herstellt.",
@@ -31,7 +31,7 @@
   "staerken": [
     { "icon": "pct", "titel": "Hohe Marge in allen Sparten", "kurz": "Drei Sparten über 30 %.", "text": "2025 lag die operative Marge im Konzern bei 26,3 %. Sechs von sieben Sparten steigerten ihre Marge, drei lagen über 30 %." },
     { "icon": "dots", "titel": "Sieben ähnlich große Sparten", "kurz": "Keine dominiert den Konzern.", "text": "Die größte Sparte, Autoteile, bringt rund ein Fünftel vom Umsatz. Schwächelt eine Branche, tragen die anderen sechs weiter." },
-    { "icon": "gear", "titel": "Kleine Teile, schwer ersetzbar", "kurz": "Billig im Verhältnis zum Ganzen.", "text": "Ein Clip im Auto oder eine Befestigung am Bau kostet wenig, muss aber sicher halten. Kunden wechseln solche Teile ungern nur wegen des Preises." }
+    { "icon": "lock", "titel": "Breites Patentportfolio", "kurz": "Rund 21.800 Patente erteilt, angemeldet.", "text": "Rund 4.200 US- und 10.400 Auslandspatente laufen; weitere 7.200 sind angemeldet. Ein einzelnes Patent ist laut Bericht nicht entscheidend." }
   ],
   "risiken": [
     { "icon": "down", "titel": "Kaum Wachstum", "kurz": "2025 organisch ohne Zuwachs.", "text": "Der Umsatz stieg 2025 nur um 0,9 % auf 16,0 Mrd. $, ohne Währung und Zukäufe gar nicht. In den ersten neun Monaten 2026 lag er mit 12,6 Mrd. $ um 5 % über dem Vorjahr." },
@@ -44,10 +44,32 @@
     "richtig": 1,
     "text": "Großküchengeräte: 0,75 Mrd. $ operativer Gewinn, vor Autoteilen mit 0,69 Mrd. $."
   },
+  "geschaeft": {
+    "schritte": [
+      {"icon": "users", "titel": "Wer zahlt", "text": "Industriehersteller, Autozulieferer und Gastronomie; verkauft meist direkt, teils über Händler."},
+      {"icon": "gear", "titel": "Wofür", "text": "Autoteile, Großküchengeräte, Schweißgeräte, Prüftechnik und Befestigungen aus 88 Divisionen."},
+      {"icon": "wallet", "titel": "Wie das Geld fließt", "text": "Meist je Lieferung, Umsatz bei Versand; Service-Verträge verteilen sich über die Laufzeit."}
+    ],
+    "beleg": [2, 3]
+  },
+  "burggraben": {
+    "fall": "nische",
+    "arten": [],
+    "satz": "Mit rund 4.200 US-Patenten und Fokus auf die besten Produkte lag die operative Marge 2025 bei 26,3 %, im Schweißen bei 32,9 %.",
+    "vergleich": [
+      {"name": "Lincoln Electric", "text": "Konkurriert laut Jahresbericht weltweit mit ITW im Schweißen (ITW-Sparte: 1,89 Mrd. $ Umsatz 2025)."},
+      {"name": "ESAB", "text": "Konkurriert laut Jahresbericht weltweit mit ITW im Schweißen; im Bericht neben Lincoln Electric genannt."}
+    ],
+    "beleg": [2, 0]
+  },
+  "zuletzt": [
+    {"datum": "2026-10-27", "art": "ergebnis", "text": "Drittes Quartal 2026: Umsatz 4,24 Mrd. $ (+4 %), operative Marge 27,8 %.", "beleg": [4]}
+  ],
   "belege": [
     { "titel": "ITW Reports Fourth Quarter and Full Year 2025 Results (Pressemitteilung)", "url": "https://investor.itw.com/news-and-events/news/news-details/2026/ITW-Reports-Fourth-Quarter-and-Full-Year-2025-Results/default.aspx", "abgerufen": "2026-12-06" },
     { "titel": "ITW Reports Fourth Quarter and Full Year 2025 Results (PDF)", "url": "https://s204.q4cdn.com/218186261/files/doc_financials/2025/q4/ITW-Reports-Fourth-Quarter-and-Full-Year-2025-Results.pdf", "abgerufen": "2026-12-06" },
     { "titel": "Illinois Tool Works: Form 10-K für 2025 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/49826/000004982626000008/itw-20251231.htm", "abgerufen": "2026-12-09" },
-    { "titel": "Illinois Tool Works: Form 10-Q drittes Quartal 2026 (SEC, Zahlen über XBRL)", "url": "https://www.sec.gov/Archives/edgar/data/49826/000004982626000060/itw-20260930.htm", "abgerufen": "2026-12-09" }
+    { "titel": "Illinois Tool Works: Form 10-Q drittes Quartal 2026 (SEC, Zahlen über XBRL)", "url": "https://www.sec.gov/Archives/edgar/data/49826/000004982626000060/itw-20260930.htm", "abgerufen": "2026-12-09" },
+    {"titel": "ITW Reports Third Quarter 2026 Results (SEC-Anlage 99.1, 27.10.2026)", "url": "https://www.sec.gov/Archives/edgar/data/49826/000004982626000057/a20260930-3q26ex991pressre.htm", "abgerufen": "2026-12-13"}
   ]
 }

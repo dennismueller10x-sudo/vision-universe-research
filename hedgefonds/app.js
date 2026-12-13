@@ -1051,7 +1051,7 @@
     api = SN.head(host, opts);
     /* Vorläufiger Sitzungskurs, solange der amtliche Schluss der Sitzung fehlt (Owner-Lesart 11.12.2026, core/session-quote.js). */
     /* Variante G (Owner 12.12.2026): dazu die Box Vorbörse/Nachbörse unter dem Kurs (assets/vu-day-chart.js#attachHead). */
-    if (window.VUDayChart && window.VUDayChart.attachHead) window.VUDayChart.attachHead(api, ticker, null, null);
+    if (window.VUDayChart && window.VUDayChart.attachHead) window.VUDayChart.attachHead(api, ticker, null, null, { range: "1T" });
     else if (window.VUCore.SessionQuote) window.VUCore.SessionQuote.attach(api, ticker);
     getJSON("/discover/data/stocks/US_REAL/" + encodeURIComponent(ticker) + ".json").then(function (raw) {
       var q = quoteFrom(raw);
