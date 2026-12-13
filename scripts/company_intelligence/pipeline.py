@@ -39,12 +39,20 @@ def read_optional(path):
 # woechentlichen Wiederholungen von ~1.170 blockierten Quellen rund 18 % der Pruefplaetze). Fehlschlag 1 und 2: kurze Wiederholung (2 h, 4 h, #2481);
 # ab dem 3.: 7 Tage; ab dem 6.: 28 Tage. Ein Erfolg setzt failureCount auf 0 (Zeile SOURCE_SUCCESS), dann beginnt die Stufung von vorn.
 BLOCKED_LONG_REST_AFTER = 6
+BLOCKED_SHORT_HOURS = 24
 BLOCKED_REST_HOURS = 7 * 24
 BLOCKED_LONG_REST_HOURS = 28 * 24
 
 
 def blocked_rest_hours(failure_count):
     return BLOCKED_LONG_REST_HOURS if failure_count >= BLOCKED_LONG_REST_AFTER else BLOCKED_REST_HOURS
+
+
+# Steuerung 06.12.2026: Fehlschlag 1 und 2 eines robots-403/401 wiederholen nicht mehr nach 2 h/4 h, sondern nach 24 h. Messung: im Takt belegten diese
+# Kurzwiederholungen (Stufen blocked_1/blocked_2 in SOURCE_DIAG) 13-36 von 113-146 Pruefplaetzen, die Erfolgsquote lag bei ca. 40 %. Nur ROBOTS_UNAVAILABLE
+# mit HTTP 401/403 (blocked_by_operator); alle anderen Fehlerklassen behalten ihre Abstaende.
+def blocked_retry_hours(failure_count):
+    return BLOCKED_SHORT_HOURS if failure_count < BLOCKED_BY_OPERATOR_AFTER else blocked_rest_hours(failure_count)
 
 
 # Messung je Spur und Ausgang (Steuerung 01.12.2026, nur Zaehler, keine Verhaltensaenderung): Warum belegen robots-blockierte Quellen Pruefplaetze,
@@ -431,11 +439,11 @@ class Pipeline:
             # Failure to retrieve robots (DNS/proxy/503) is temporary. Only an
             # actual access denial/disallowance receives the slow blocked retry.
             error_text=str(exc)
-            if blocked_by_operator(error_text) and failure_count >= BLOCKED_BY_OPERATOR_AFTER:
-                # Der Betreiber weist robots.txt dauerhaft ab (WAF/CDN): nach drei Fehlschlaegen in Folge
-                # eine Woche Ruhe, nach dem sechsten 28 Tage (Steuerung 03.12.2026), damit die Quelle keine
+            if blocked_by_operator(error_text):
+                # Der Betreiber weist robots.txt dauerhaft ab (WAF/CDN): Fehlschlag 1 und 2 nach 24 h (Steuerung 06.12.2026),
+                # ab dem dritten eine Woche Ruhe, ab dem sechsten 28 Tage (03.12.2026), damit die Quelle keine
                 # Pruefplaetze belegt. Ein Erfolg setzt failureCount auf 0. robots.txt wird nie umgangen.
-                delay = blocked_rest_hours(failure_count)
+                delay = blocked_retry_hours(failure_count)
             elif 'ROBOTS_UNAVAILABLE' in error_text or ('HTTP_403' in error_text and 'ROBOTS_DISALLOWED' not in error_text):
                 delay = min(72, 2 ** min(failure_count, 6))
             else:
