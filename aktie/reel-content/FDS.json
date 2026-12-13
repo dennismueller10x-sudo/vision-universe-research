@@ -1,8 +1,77 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "FDS",
-  "stand": "2026-12-09",
+  "stand": "2026-12-13",
   "datenstand": "2026-08-31",
+  "geschaeft": {
+    "schritte": [
+      {
+        "icon": "users",
+        "titel": "Wer zahlt",
+        "text": "Vermögensverwalter, Banken und Finanzfirmen: 9.258 Kunden in über 80 Ländern (August 2026)."
+      },
+      {
+        "icon": "chart",
+        "titel": "Wofür",
+        "text": "Plattform mit Daten, Analysen und Werkzeugen; 260.671 Fachleute nutzten sie."
+      },
+      {
+        "icon": "loop",
+        "titel": "Wie das Geld fließt",
+        "text": "Abo über die Vertragslaufzeit; längere Plattformverträge mit Mindestbetrag plus Verbrauchspreis."
+      }
+    ],
+    "beleg": [
+      1,
+      0
+    ]
+  },
+  "burggraben": {
+    "fall": "klar",
+    "arten": [
+      "wechselkosten"
+    ],
+    "satz": "Analysten bauen Tabellen und Abläufe auf FactSet auf; ein Wechsel hieße umbauen. Über 95 % des Abo-Werts blieben in den Geschäftsjahren 2025 und 2026.",
+    "begruendung": "Operative Marge nach GAAP 2023 bis 2026: 28 bis 32 % (2026: 28,3 %). Der Jahresbericht nennt den Markt hart umkämpft; Wettbewerber können mit Preisnachlässen locken.",
+    "vergleich": [
+      {
+        "name": "Bloomberg",
+        "text": "Terminal, stark bei Anleihe-Daten und Chat; 33,4 % Marktanteil, FactSet 4,5 % (Burton-Taylor 2020, WallStreetPrep)."
+      },
+      {
+        "name": "S&P Capital IQ",
+        "text": "Stark in Abläufen der Investmentbanken, meist günstiger als Bloomberg; 6,2 % Marktanteil (2020, WallStreetPrep)."
+      },
+      {
+        "name": "LSEG Eikon/Workspace",
+        "text": "Ähnliche Daten wie Bloomberg zu niedrigerem Preis; 19,6 % Marktanteil (2020, WallStreetPrep)."
+      }
+    ],
+    "beleg": [
+      1,
+      0,
+      2,
+      3
+    ]
+  },
+  "zuletzt": [
+    {
+      "datum": "2026-09-30",
+      "art": "ergebnis",
+      "text": "Geschäftsjahr 2026: Umsatz 2.476,3 Mio. $ (+6,7 %), operative Marge nach GAAP 28,3 % nach 32,2 % im Vorjahr.",
+      "beleg": [
+        0
+      ]
+    },
+    {
+      "datum": "2026-08-28",
+      "art": "sonstiges",
+      "text": "Kreditvertrag geändert: Revolver auf 1,5 Mrd. $ erhöht, Laufzeit bis August 2031.",
+      "beleg": [
+        4
+      ]
+    }
+  ],
   "hook": "Sieben von zehn Mitarbeitern sitzen in *Asien*, die Kunden im Westen.",
   "satz": "FactSet vermietet Finanzprofis im Abo eine Software mit Daten und Analysen zu Unternehmen, Märkten und Portfolios.",
   "karte": "Finanzdaten im Abo",
@@ -44,6 +113,9 @@
   },
   "belege": [
     { "titel": "FactSet: Ergebnisse viertes Quartal und Geschäftsjahr 2026 (Pressemitteilung, Form 8-K)", "url": "https://www.sec.gov/Archives/edgar/data/0001013237/000162828026063888/fdsq42026earningsrelease.htm", "abgerufen": "2026-12-06" },
-    { "titel": "FactSet Research Systems: Jahresbericht Form 10-K, Geschäftsjahr 2026 (Segmente, Mitarbeiter, Kunden)", "url": "https://www.sec.gov/Archives/edgar/data/0001013237/000162828026066391/fds-20260831.htm", "abgerufen": "2026-12-06" }
+    { "titel": "FactSet Research Systems: Jahresbericht Form 10-K, Geschäftsjahr 2026 (Segmente, Mitarbeiter, Kunden)", "url": "https://www.sec.gov/Archives/edgar/data/0001013237/000162828026066391/fds-20260831.htm", "abgerufen": "2026-12-06" },
+    { "titel": "FactSet: Ergebnisse drittes Quartal 2025 (Form 8-K, Anlage 99.1; ASV-Bindung über 95 % zum 31.05.2025)", "url": "https://sec.gov/Archives/edgar/data/1013237/000101323725000064/fdsq32025earningsrelease.htm", "abgerufen": "2026-12-13" },
+    { "titel": "WallStreetPrep: Bloomberg, Capital IQ, FactSet und Refinitiv im Vergleich (Marktanteile Burton-Taylor 2020)", "url": "https://wallstreetprep.com/knowledge/bloomberg-vs-capital-iq-vs-factset-vs-thomson-reuters-eikon", "abgerufen": "2026-12-13" },
+    { "titel": "FactSet: Änderung des Kreditvertrags (Form 8-K, 31.08.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1013237/000095015726000966/form8-k.htm", "abgerufen": "2026-12-13" }
   ]
 }

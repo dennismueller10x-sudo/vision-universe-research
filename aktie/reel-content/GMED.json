@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "GMED",
-  "stand": "2026-12-09",
+  "stand": "2026-12-13",
   "datenstand": "2026-09-30",
   "hook": "95 % des Umsatzes kommen aus *Implantaten*, nicht aus OP-Robotern.",
   "satz": "Ein US-Medizintechnikhersteller für Implantate an Wirbelsäule und Knochen, der Chirurgen auch Roboter und Navigation für den OP liefert.",
@@ -27,7 +27,7 @@
   },
   "staerken": [
     {"icon": "up", "titel": "Wachstum durch Zukauf", "kurz": "Plus 9,5 % in neun Monaten 2026.", "text": "Der Umsatz stieg in den ersten neun Monaten 2026 auf 2.313,2 Mio. $, nach 2.112,5 Mio. $. Im dritten Quartal lag er mit 763,7 Mio. $ aber 0,7 % unter dem Vorjahr."},
-    {"icon": "chip", "titel": "Technik im OP", "kurz": "Roboter binden Kliniken.", "text": "Wer Roboter und Navigation von Globus nutzt, setzt oft auch die passenden Implantate ein. Die Sparte brachte im dritten Quartal 2026 34,9 Mio. $ Umsatz, nach 28,0 Mio. $."},
+    {"icon": "chip", "titel": "Technik im OP", "kurz": "Roboter und Navigation im Angebot.", "text": "Globus liefert Chirurgen neben Implantaten auch Roboter und Navigation. Die Sparte brachte im dritten Quartal 2026 34,9 Mio. $ Umsatz, nach 28,0 Mio. $."},
     {"icon": "dots", "titel": "Neues Standbein", "kurz": "Schmerztherapie durch Nevro.", "text": "Mit Nevro kamen 2025 Geräte zur Rückenmark-Stimulation hinzu, die 293,6 Mio. $ Umsatz brachten."}
   ],
   "risiken": [
@@ -45,9 +45,32 @@
     "richtig": 0,
     "text": "141,0 Mio. $, knapp 5 % vom Umsatz. Implantate brachten 2.797,9 Mio. $."
   },
+  "geschaeft": {
+    "schritte": [
+      {"icon": "health", "titel": "Wer zahlt", "text": "Krankenhäuser, über eigene Vertreter und Händler; 19,4 % des Umsatzes 2025 kamen aus dem Ausland."},
+      {"icon": "gear", "titel": "Wofür", "text": "Implantate samt Instrumentensets, dazu Roboter, Navigation und Nevro-Geräte."},
+      {"icon": "wallet", "titel": "Wie das Geld fließt", "text": "Implantate zählen, wenn sie im OP eingesetzt sind; Roboter bei Versand oder Lieferung."}
+    ],
+    "beleg": [3]
+  },
+  "burggraben": {
+    "fall": "nische",
+    "arten": ["lizenz"],
+    "satz": "Wirbelsäulen-OPs brauchen passende Implantate, Instrumentensets und geschulte Chirurgen; Globus hält 3.374 US-Patente, mit Medtronic fast 43 % des Weltmarkts.",
+    "vergleich": [
+      {"name": "Medtronic", "text": "Mit Globus zusammen fast 43 % der weltweiten Wirbelsäulen-Umsätze 2025 (ORTHOWORLD, April 2026)."},
+      {"name": "DePuy Synthes", "text": "Laut ORTHOWORLD (2026) eine Stufe unter Medtronic und Globus; der Bericht nennt es als Wettbewerber."}
+    ],
+    "beleg": [3, 4]
+  },
+  "zuletzt": [
+    {"datum": "2026-11-05", "art": "ergebnis", "text": "Drittes Quartal 2026: Umsatz 763,7 Mio. $ (minus 0,7 %); Globus senkt den Umsatzausblick für 2026 auf 3,09 Mrd. $.", "beleg": [1]}
+  ],
   "belege": [
     {"titel": "Globus Medical: Quartalsbericht Form 10-Q zum 30.09.2026 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1237831/000162828026071165/gmed-20260930.htm", "abgerufen": "2026-12-09"},
     {"titel": "Globus Medical: Ergebnisse drittes Quartal 2026 (Form 8-K, Exhibit 99.1, 05.11.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1237831/000162828026071042/gmed-q32026ex991.htm", "abgerufen": "2026-12-09"},
-    {"titel": "Globus Medical: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Form 8-K, Exhibit 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/1237831/000162828026011124/gmed-ye2025ex991.htm", "abgerufen": "2026-12-06"}
+    {"titel": "Globus Medical: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Form 8-K, Exhibit 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/1237831/000162828026011124/gmed-ye2025ex991.htm", "abgerufen": "2026-12-06"},
+    {"titel": "Globus Medical: Jahresbericht 2025 (Form 10-K, Item 1 Business, Competition, Intellectual Property; Revenue Recognition)", "url": "https://www.sec.gov/Archives/edgar/data/1237831/000162828026011209/gmed-20251231.htm", "abgerufen": "2026-12-13"},
+    {"titel": "ORTHOWORLD: Spine Market Size and Share (April 2026)", "url": "https://www.orthoworld.com/?p=67673", "abgerufen": "2026-12-13"}
   ]
 }

@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "HALO",
-  "stand": "2026-12-09",
+  "stand": "2026-12-13",
   "datenstand": "2026-09-30",
   "hook": "Verdient an *Spritzen*, die andere Pharmafirmen anbieten.",
   "satz": "Halozyme macht Infusionen zur schnellen Spritze unter die Haut und kassiert dafür Lizenzgebühren von großen Pharmakonzernen.",
@@ -41,12 +41,35 @@
     "richtig": 1,
     "text": "Rund 62 % des Umsatzes 2025 waren Lizenzgebühren für die ENHANZE-Technik in Medikamenten anderer Firmen."
   },
+  "geschaeft": {
+    "schritte": [
+      { "icon": "users", "titel": "Wer zahlt", "text": "Pharmafirmen wie Roche, Janssen und Takeda, die ENHANZE für ihre Medikamente lizenzieren." },
+      { "icon": "health", "titel": "Wofür", "text": "Ein Enzym, das Medikamente als Spritze unter die Haut statt als lange Infusion möglich macht." },
+      { "icon": "key", "titel": "Wie das Geld fließt", "text": "Tantiemen auf Partner-Umsätze: 341,0 von 493,0 Mio. $ im Q3 2026; dazu Meilensteine und Wirkstoff." }
+    ],
+    "beleg": [3, 4, 6]
+  },
+  "burggraben": {
+    "fall": "nische",
+    "arten": ["lizenz"],
+    "satz": "Zehn zugelassene Medikamente nutzen ENHANZE, und Halozyme hält dafür die Patente; die Bruttomarge lag 2025 bei 83,6 %, 2021 bei 81,6 %.",
+    "vergleich": [
+      { "name": "Alteogen", "text": "Bietet mit ALT-B4 ein eigenes Enzym für Spritzen unter die Haut an (laut Jahresbericht von Halozyme)." }
+    ],
+    "beleg": [6, 7]
+  },
+  "zuletzt": [
+    { "datum": "2026-09-22", "art": "sonstiges", "text": "Halozyme gibt Wandelanleihen über 1,5 Mrd. $ mit Laufzeit bis 2033 aus.", "beleg": [5] },
+    { "datum": "2026-11-05", "art": "ergebnis", "text": "Halozyme meldet für das dritte Quartal 2026 einen Umsatz von 493,0 Mio. $, 39 % mehr als im Vorjahr.", "beleg": [3, 4] }
+  ],
   "belege": [
     { "titel": "Halozyme: Rekordumsatz von 1,4 Mrd. $ im Geschäftsjahr 2025 (Pressemitteilung)", "url": "https://ir.halozyme.com/news/news-details/2026/HALOZYME-REPORTS-FULL-YEAR-2025-RECORD-REVENUE-OF-1-4-BILLION-AND-REITERATES-STRONG-2026-FINANCIAL-GUIDANCE/default.aspx", "abgerufen": "2026-12-06" },
     { "titel": "Fierce Pharma: Merck mit Erfolgen gegen Halozyme im Patentstreit um Keytruda Qlex", "url": "https://www.fiercepharma.com/pharma/merck-scores-us-german-wins-over-halozyme-keytruda-qlex-patent-fight", "abgerufen": "2026-12-06" },
     { "titel": "Fierce Pharma: Halozyme verklagt Merck wegen Keytruda zum Spritzen", "url": "https://www.fiercepharma.com/pharma/halozyme-sues-merck-over-subcutaneous-keytruda-licensing-talks-fall-through", "abgerufen": "2026-12-06" },
     { "titel": "Halozyme: Quartalsbericht 10-Q zum 30.09.2026 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1159036/000115903626000145/halo-20260930.htm", "abgerufen": "2026-12-09" },
     { "titel": "Halozyme: Ergebnisse drittes Quartal 2026 (8-K, Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/1159036/000115903626000143/ex991q320268-k.htm", "abgerufen": "2026-12-09" },
-    { "titel": "Halozyme: Wandelanleihen über 1,5 Mrd. $ fällig 2033 (8-K, 22.09.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1159036/000119312526398015/d148460d8k.htm", "abgerufen": "2026-12-09" }
+    { "titel": "Halozyme: Wandelanleihen über 1,5 Mrd. $ fällig 2033 (8-K, 22.09.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1159036/000119312526398015/d148460d8k.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Halozyme: Jahresbericht 2025 (Form 10-K, Item 1: Geschäft, Patente, Wettbewerb)", "url": "https://www.sec.gov/Archives/edgar/data/1159036/000115903626000024/halo-20251231.htm", "abgerufen": "2026-12-13" },
+    { "titel": "SEC: Halozyme, Zahlen 2021 bis 2025 (XBRL Company Facts)", "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001159036.json", "abgerufen": "2026-12-13" }
   ]
 }

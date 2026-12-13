@@ -1,15 +1,24 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "TXRH",
-  "stand": "2026-12-09",
+  "stand": "2026-12-13",
   "datenstand": "2026-09-29",
   "hook": "Ein einziges Steakhaus setzt im Schnitt fast 162.000 $ pro *Woche* um.",
   "satz": "Eine Kette von Steakhäusern im Western-Stil, die die meisten ihrer über 800 Restaurants selbst betreibt statt sie an Franchisenehmer zu geben.",
   "karte": "Steakhaus-Kette in Eigenregie",
   "bausteine": [
-    { "icon": "food", "name": "Steakhäuser" },
-    { "icon": "store", "name": "Eigene Läden" },
-    { "icon": "globe", "name": "Franchise" }
+    {
+      "icon": "food",
+      "name": "Steakhäuser"
+    },
+    {
+      "icon": "store",
+      "name": "Eigene Läden"
+    },
+    {
+      "icon": "globe",
+      "name": "Franchise"
+    }
   ],
   "schaetzfrage": {
     "frage": "Wie viel Prozent vom Wochenumsatz eines Restaurants war 2025 Essen zum Mitnehmen?",
@@ -18,25 +27,140 @@
     "text": "21.973 $ der 161.918 $ Wochenumsatz kamen 2025 aus dem Mitnahme-Geschäft, rund 14 %."
   },
   "staerken": [
-    { "icon": "store", "titel": "Fast alles in eigener Hand", "kurz": "737 von 840 Restaurants selbst betrieben.", "text": "Ende September 2026 betrieb das Unternehmen 737 Restaurants selbst, nur 103 liefen bei Franchisenehmern. So bleibt der Gewinn aus dem Restaurantbetrieb im Haus." },
-    { "icon": "up", "titel": "Mehr Umsatz in alten Häusern", "kurz": "Vergleichbare Umsätze +4,3 % im Q3 2026.", "text": "Im dritten Quartal 2026 stieg der Umsatz in schon länger offenen Restaurants um 4,3 %, der Konzernumsatz um 9,5 % auf 1.573 Mio. $. 2025 waren es 5,88 Mrd. $ im Gesamtjahr." },
-    { "icon": "building", "titel": "Drei Marken im Ausbau", "kurz": "24 Neueröffnungen bis September 2026.", "text": "Neben Texas Roadhouse wachsen die Sportbar Bubba's 33 und die Burgerkette Jaggers. In den ersten neun Monaten 2026 öffneten 18 eigene und 6 Franchise-Restaurants." }
+    {
+      "icon": "store",
+      "titel": "Fast alles in eigener Hand",
+      "kurz": "737 von 840 Restaurants selbst betrieben.",
+      "text": "Ende September 2026 betrieb das Unternehmen 737 Restaurants selbst, nur 103 liefen bei Franchisenehmern. So bleibt der Gewinn aus dem Restaurantbetrieb im Haus."
+    },
+    {
+      "icon": "up",
+      "titel": "Mehr Umsatz in alten Häusern",
+      "kurz": "Vergleichbare Umsätze +4,3 % im Q3 2026.",
+      "text": "Im dritten Quartal 2026 stieg der Umsatz in schon länger offenen Restaurants um 4,3 %, der Konzernumsatz um 9,5 % auf 1.573 Mio. $. 2025 waren es 5,88 Mrd. $ im Gesamtjahr."
+    },
+    {
+      "icon": "building",
+      "titel": "Drei Marken im Ausbau",
+      "kurz": "24 Neueröffnungen bis September 2026.",
+      "text": "Neben Texas Roadhouse wachsen die Sportbar Bubba's 33 und die Burgerkette Jaggers. In den ersten neun Monaten 2026 öffneten 18 eigene und 6 Franchise-Restaurants."
+    }
   ],
   "risiken": [
-    { "icon": "food", "titel": "Teures Rindfleisch", "kurz": "Wareneinsatz 35,4 % vom Umsatz.", "text": "In den ersten neun Monaten 2026 kosteten Essen und Getränke 35,4 % des Umsatzes nach 34,6 % ein Jahr zuvor. Die Restaurant-Marge sank in diesem Zeitraum von 16,0 % auf 15,8 %." },
-    { "icon": "users", "titel": "Steigende Löhne", "kurz": "Löhne im Q3 2026 um 4,1 % höher.", "text": "Ein Steakhaus braucht viel Personal in Küche und Service. Die Teuerung bei Löhnen und anderen Personalkosten lag im dritten Quartal 2026 bei 4,1 %." },
-    { "icon": "wallet", "titel": "Abhängig von Ausgehlaune", "kurz": "Weniger Gäste gegen Quartalsende.", "text": "Ende des dritten Quartals 2026 kamen weniger Gäste als zuvor. In den ersten fünf Wochen des vierten Quartals stiegen die vergleichbaren Umsätze nur noch um 1,5 %." }
+    {
+      "icon": "food",
+      "titel": "Teures Rindfleisch",
+      "kurz": "Wareneinsatz 35,4 % vom Umsatz.",
+      "text": "In den ersten neun Monaten 2026 kosteten Essen und Getränke 35,4 % des Umsatzes nach 34,6 % ein Jahr zuvor. Die Restaurant-Marge sank in diesem Zeitraum von 16,0 % auf 15,8 %."
+    },
+    {
+      "icon": "users",
+      "titel": "Steigende Löhne",
+      "kurz": "Löhne im Q3 2026 um 4,1 % höher.",
+      "text": "Ein Steakhaus braucht viel Personal in Küche und Service. Die Teuerung bei Löhnen und anderen Personalkosten lag im dritten Quartal 2026 bei 4,1 %."
+    },
+    {
+      "icon": "wallet",
+      "titel": "Abhängig von Ausgehlaune",
+      "kurz": "Weniger Gäste gegen Quartalsende.",
+      "text": "Ende des dritten Quartals 2026 kamen weniger Gäste als zuvor. In den ersten fünf Wochen des vierten Quartals stiegen die vergleichbaren Umsätze nur noch um 1,5 %."
+    }
   ],
   "quiz": {
     "frage": "Wie viele Restaurants betrieb Texas Roadhouse Ende 2025 selbst?",
-    "optionen": ["102", "714", "1.500"],
+    "optionen": [
+      "102",
+      "714",
+      "1.500"
+    ],
     "richtig": 1,
     "text": "714 Restaurants liefen in Eigenregie, 102 bei Franchisenehmern, zusammen 816."
   },
   "belege": [
-    { "titel": "Texas Roadhouse: Ergebnisse viertes Quartal 2025 (Pressemitteilung)", "url": "https://investor.texasroadhouse.com/news/news-details/2026/Texas-Roadhouse-Inc--Announces-Fourth-Quarter-2025-Results/default.aspx", "abgerufen": "2026-12-06" },
-    { "titel": "Texas Roadhouse: Earnings Release Q4 2025 (PDF)", "url": "https://s206.q4cdn.com/953769211/files/doc_earnings/2025/q4/earnings-result/TXRH-2025-Q4-Earnings-Release-Final.pdf", "abgerufen": "2026-12-06" },
-    { "titel": "Texas Roadhouse: Ergebnisse drittes Quartal 2026 (Form 8-K, Exhibit 99.1, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1289460/000162828026071018/txrhq32026november52026-ex.htm", "abgerufen": "2026-12-09" },
-    { "titel": "Texas Roadhouse: Quartalsbericht bis 29.09.2026 (Form 10-Q, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1289460/000162828026071362/txrh-20260929.htm", "abgerufen": "2026-12-09" }
+    {
+      "titel": "Texas Roadhouse: Ergebnisse viertes Quartal 2025 (Pressemitteilung)",
+      "url": "https://investor.texasroadhouse.com/news/news-details/2026/Texas-Roadhouse-Inc--Announces-Fourth-Quarter-2025-Results/default.aspx",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "Texas Roadhouse: Earnings Release Q4 2025 (PDF)",
+      "url": "https://s206.q4cdn.com/953769211/files/doc_earnings/2025/q4/earnings-result/TXRH-2025-Q4-Earnings-Release-Final.pdf",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "Texas Roadhouse: Ergebnisse drittes Quartal 2026 (Form 8-K, Exhibit 99.1, SEC)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1289460/000162828026071018/txrhq32026november52026-ex.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Texas Roadhouse: Quartalsbericht bis 29.09.2026 (Form 10-Q, SEC)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1289460/000162828026071362/txrh-20260929.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Texas Roadhouse: Jahresbericht (Form 10-K) 2025",
+      "url": "https://www.sec.gov/Archives/edgar/data/1289460/000110465926021292/txrh-20251230x10k.htm",
+      "abgerufen": "2026-12-13"
+    }
+  ],
+  "geschaeft": {
+    "schritte": [
+      {
+        "icon": "users",
+        "titel": "Wer zahlt",
+        "text": "Gäste, die im Restaurant essen (Casual Dining); 840 Häuser Ende September 2026."
+      },
+      {
+        "icon": "food",
+        "titel": "Wofür",
+        "text": "Steaks und Beilagen in drei Marken; Alkohol war 2025 gut 8,8 % des Restaurantumsatzes."
+      },
+      {
+        "icon": "coin",
+        "titel": "Wie das Geld fließt",
+        "text": "Je Besuch am Tisch; Franchisenehmer zahlen einen Anteil ihres Umsatzes als Gebühr."
+      }
+    ],
+    "beleg": [
+      4,
+      2
+    ]
+  },
+  "burggraben": {
+    "fall": "keiner",
+    "arten": [],
+    "satz": "Im Bericht ist der Wettbewerb hart: Gäste vergleichen Geschmack, Preis und Service. Die operative Marge lag 2021 bis 2025 nur zwischen 7,6 % und 9,6 %.",
+    "begruendung": "Der Bericht nennt intensiven Wettbewerb ohne belegten Vorsprung; die operative Marge liegt über Jahre unter 10 %.",
+    "worauf": [
+      {
+        "icon": "food",
+        "titel": "Rindfleischpreis",
+        "text": "Rindfleisch kommt hauptsächlich von vier Lieferanten; 2025 war die Teuerung bei Rind höher als üblich."
+      },
+      {
+        "icon": "users",
+        "titel": "Gästezahl",
+        "text": "Vergleichbare Umsätze +4,3 % im 3. Quartal 2026; laut Chef ließ der Gästezulauf gegen Quartalsende nach."
+      },
+      {
+        "icon": "building",
+        "titel": "Neue Häuser",
+        "text": "Ein neues Texas Roadhouse kostete 2025 im Schnitt rund 8,3 Mio. $; Wachstum braucht laufend Geld."
+      }
+    ],
+    "beleg": [
+      4,
+      2
+    ]
+  },
+  "zuletzt": [
+    {
+      "datum": "2026-11-05",
+      "art": "ergebnis",
+      "text": "Drittes Quartal 2026: Umsatz 1,573 Mrd. $ (+9,5 %), Gewinn je Aktie 1,36 $, vergleichbare Umsätze +4,3 %.",
+      "beleg": [
+        2
+      ]
+    }
   ]
 }
