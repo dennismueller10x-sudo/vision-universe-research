@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "LUMN",
-  "stand": "2026-12-09",
+  "stand": "2026-12-13",
   "datenstand": "2026-09-30",
   "hook": "Ein alter Telefonkonzern, der jetzt Glasfaser für *KI-Rechenzentren* verlegt.",
   "satz": "Lumen betreibt ein großes Glasfasernetz in den USA und verkauft Datenleitungen, Netz- und Sprachdienste vor allem an Firmen und Behörden.",
@@ -29,7 +29,7 @@
     "text": "4.595 von 9.895 Mio. $ im Firmenkundengeschäft entfielen 2025 auf die Gruppe „Grow“, etwa schnelle Datenleitungen."
   },
   "staerken": [
-    { "icon": "antenna", "titel": "Großes Glasfasernetz", "kurz": "Leitungen quer durch die USA.", "text": "Lumen besitzt Fernleitungen zwischen Städten und Rechenzentren. Solche Strecken neu zu bauen dauert Jahre und kostet viel Geld." },
+    { "icon": "antenna", "titel": "Großes Glasfasernetz", "kurz": "Über 340.000 Routenmeilen Glasfaser.", "text": "Ende 2025 hatte Lumen laut Jahresbericht rund 163.000 Gebäude per Glasfaser angebunden und über 340.000 Routenmeilen Glasfaserkabel weltweit." },
     { "icon": "brain", "titel": "Aufträge für KI-Netze", "kurz": "PCF-Verträge über 13,5 Mrd. $.", "text": "Bis zum dritten Quartal 2026 schloss Lumen Verträge über private Glasfasernetze (PCF) für KI- und Cloud-Kunden von mehr als 13,5 Mrd. $ ab." },
     { "icon": "down", "titel": "Weniger Schulden", "kurz": "Schulden 13,2 statt 17,4 Mrd. $.", "text": "Am 02.02.2026 schloss Lumen den Verkauf des Glasfaser-Privatkundengeschäfts an AT&T ab (5,72 Mrd. $ vor Steuern). Bis 30.09.2026 sanken die langfristigen Schulden von 17,4 auf 13,2 Mrd. $." }
   ],
@@ -44,6 +44,75 @@
     "richtig": 1,
     "text": "AT&T zahlte 5,75 Mrd. $ für das Glasfaser-Privatkundengeschäft in 11 Bundesstaaten. Der Verkauf wurde am 02.02.2026 abgeschlossen."
   },
+  "geschaeft": {
+    "schritte": [
+      {
+        "icon": "building",
+        "titel": "Wer zahlt",
+        "text": "Konzerne, Mittelstand, Behörden, andere Netzbetreiber und Haushalte; Firmen bringen das Meiste."
+      },
+      {
+        "icon": "antenna",
+        "titel": "Wofür",
+        "text": "Datenleitungen über Glasfaser, Netz- und Sprachdienste; private Glasfasernetze für KI-Kunden."
+      },
+      {
+        "icon": "loop",
+        "titel": "Wie das Geld fließt",
+        "text": "Umsatz aus Leitungen und Diensten: 2025 insgesamt 12.402 Mio. $, im Firmengeschäft 9.895 Mio. $."
+      }
+    ],
+    "beleg": [
+      2,
+      0
+    ]
+  },
+  "burggraben": {
+    "fall": "keiner",
+    "arten": [],
+    "satz": "Der Umsatz fiel von 21,5 Mrd. $ (2019) auf 12,4 Mrd. $ (2025); der Bericht nennt starken Preisdruck, und die Bruttomarge sank von 57,4 auf 46,5 %.",
+    "begruendung": "Der Bericht nennt Großanbieter der Telekom-Branche, Systemintegratoren und Cloud-Konzerne als Wettbewerber und spricht von erheblichem Preisdruck. Operative Verluste 2023 und 2025.",
+    "worauf": [
+      {
+        "icon": "down",
+        "titel": "Alte Dienste schrumpfen",
+        "text": "Umsatz im dritten Quartal 2026: 2.715 Mio. $ nach 3.087 Mio. $; Kupfer und Telefonie verlieren Kunden."
+      },
+      {
+        "icon": "brain",
+        "titel": "KI-Aufträge",
+        "text": "Verträge über private Glasfasernetze: bis zum dritten Quartal 2026 über 13,5 Mrd. $ abgeschlossen."
+      },
+      {
+        "icon": "bank",
+        "titel": "Schulden",
+        "text": "Am 30.09.2026 standen 13,2 Mrd. $ langfristige Schulden in der Bilanz."
+      }
+    ],
+    "beleg": [
+      2,
+      3,
+      4
+    ]
+  },
+  "zuletzt": [
+    {
+      "datum": "2026-11-04",
+      "art": "ergebnis",
+      "text": "Drittes Quartal 2026: Umsatz 2.715 Mio. $ nach 3.087 Mio. $, Nettoverlust 265 Mio. $; Glasfaser-Verträge für KI-Netze über 13,5 Mrd. $.",
+      "beleg": [
+        3
+      ]
+    },
+    {
+      "datum": "2026-09-25",
+      "art": "boerse",
+      "text": "Lumen wechselt die Börsennotierung von der NYSE zur Nasdaq; Handel dort ab 06.10.2026, das Kürzel LUMN bleibt.",
+      "beleg": [
+        5
+      ]
+    }
+  ],
   "belege": [
     { "titel": "Lumen Technologies: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung, Exhibit 99.1)", "url": "https://s21.q4cdn.com/756714007/files/doc_earnings/2025/q4/earnings-result/LUMN-Q4-2025-8-K-Exhibit-99-1_02-03-26.pdf", "abgerufen": "2026-12-06" },
     { "titel": "Lumen Technologies Reports Solid Fourth Quarter and Full Year 2025 Results (Investor Relations)", "url": "https://ir.lumen.com/news/news-details/2026/Lumen-Technologies-Reports-Solid-Fourth-Quarter-and-Full-Year-2025-Results-Completes-ATT-Transaction-Strengthening-Balance-Sheet-and-Advancing-Enterprise-Focus/default.aspx", "abgerufen": "2026-12-06" },
