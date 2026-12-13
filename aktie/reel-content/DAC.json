@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "DAC",
-  "stand": "2026-12-09",
+  "stand": "2026-12-13",
   "hook": "Eine Reederei, die ihre Schiffe nur *vermietet* und selbst keine Fracht fährt.",
   "satz": "Ein griechischer Schiffseigner, der Containerschiffe für Jahre an große Linienreedereien verchartert und zusätzlich Massengutfrachter betreibt.",
   "karte": "Vermieter von Containerschiffen",
@@ -40,12 +40,35 @@
     "richtig": 1,
     "text": "Danaos verchartert seine Schiffe an Linienreedereien, die damit selbst Fracht befördern."
   },
+  "geschaeft": {
+    "schritte": [
+      {"icon": "building", "titel": "Wer zahlt", "text": "13 Linienreedereien; sechs Kunden brachten 2025 66 % des Umsatzes, CMA CGM allein 21 %."},
+      {"icon": "box", "titel": "Wofür", "text": "Miete für 75 Containerschiffe (477.491 TEU) und für 11 Massengutfrachter."},
+      {"icon": "cal", "titel": "Wie das Geld fließt", "text": "Feste Tagesraten über mehrere Jahre; 4.633 Mio. $ sind bis 30.9.2026 vertraglich gesichert."}
+    ],
+    "beleg": [5, 3]
+  },
+  "burggraben": {
+    "fall": "nische",
+    "arten": [],
+    "satz": "Reedereien mieten die Schiffe für Jahre: Die Charter laufen im Schnitt noch 4,3 Jahre, 4.633 Mio. $ Umsatz sind gesichert. Danaos zählt zu den größten Vermietern.",
+    "vergleich": [
+      {"name": "Deutsche KG-Eigner", "text": "Können laut Bericht wegen Steuervorteilen ihrer privaten Anleger niedrigere Charterraten bieten."}
+    ],
+    "begruendung": "Nische, kein breiter Schutz: Der Bericht nennt starken Wettbewerb um neue Charter; nach Vertragsende gilt der dann übliche Marktpreis.",
+    "beleg": [5, 3]
+  },
+  "zuletzt": [
+    {"datum": "2026-11-24", "art": "ergebnis", "text": "Drittes Quartal 2026: Umsatz 284,3 Mio. $, Nettogewinn 176,2 Mio. $.", "beleg": [3]},
+    {"datum": "2026-10-09", "art": "boerse", "text": "Danaos prüft die Börsennotierung eines Teils der Massengut-Sparte in Norwegen und stellt den Plan am 24.11.2026 vorerst zurück.", "beleg": [4, 3]}
+  ],
   "belege": [
     { "titel": "Danaos: Ergebnisse viertes Quartal und Gesamtjahr 2025 (PR Newswire)", "url": "https://www.prnewswire.com/news-releases/danaos-corporation-reports-results-for-the-fourth-quarter-and-year-ended-december-31-2025-302682861.html", "abgerufen": "2026-12-06" },
     { "titel": "Danaos Investor Relations: Pressemitteilung Gesamtjahr 2025", "url": "https://www.danaos.com/investors/press-releases/press-release-details/2026/Danaos-Corporation-Reports-Results-for-the-Fourth-Quarter-and-Year-Ended-December-31-2025/default.aspx", "abgerufen": "2026-12-06" },
     { "titel": "gCaptain: Danaos mit 4,3 Mrd. $ Auftragsbestand", "url": "https://gcaptain.com/danaos-charts-ambitious-course-with-4-3-billion-backlog-and-lng-expansion/", "abgerufen": "2026-12-06" },
     { "titel": "Danaos: Bericht drittes Quartal und erste neun Monate 2026 (SEC Form 6-K, Exhibit 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/1369241/000110465926131377/tm2629921d1_ex99-1.htm", "abgerufen": "2026-12-09" },
-    { "titel": "Danaos: Prüfung eines Börsengangs der Massengut-Sparte in Norwegen (6-K, 09.10.2026; vorerst zurückgestellt)", "url": "https://www.sec.gov/Archives/edgar/data/1369241/000110465926115061/tm2627368d1_6k.htm", "abgerufen": "2026-12-09" }
+    { "titel": "Danaos: Prüfung eines Börsengangs der Massengut-Sparte in Norwegen (6-K, 09.10.2026; vorerst zurückgestellt)", "url": "https://www.sec.gov/Archives/edgar/data/1369241/000110465926115061/tm2627368d1_6k.htm", "abgerufen": "2026-12-09" },
+    {"titel": "Danaos: Jahresbericht 2025 (Form 20-F, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1369241/000110465926021574/dac-20251231x20f.htm", "abgerufen": "2026-12-13"}
   ],
   "datenstand": "2026-09-30"
 }

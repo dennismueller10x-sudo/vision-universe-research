@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "AB",
-  "stand": "2026-12-09",
+  "stand": "2026-12-13",
   "hook": "Eine Aktie, hinter der nur ein *Anteil* an einem Vermögensverwalter steckt.",
   "satz": "AB Holding hält einen Teil am Vermögensverwalter AllianceBernstein, der für Pensionskassen, Fondsanleger und reiche Familien Geld anlegt.",
   "karte": "Vermögensverwalter-Beteiligung",
@@ -42,6 +42,30 @@
     "richtig": 1,
     "text": "AB hat viele Stellen aus dem Raum New York nach Nashville in Tennessee verlegt. Dort ist heute der Hauptsitz."
   },
+  "geschaeft": {
+    "schritte": [
+      {"icon": "users", "titel": "Wer zahlt", "text": "Pensionskassen, Fondsanleger und reiche Familien; größter Kunde Equitable mit rund 4 % des Umsatzes."},
+      {"icon": "chart", "titel": "Wofür", "text": "Geld anlegen und verwalten: 867 Mrd. $ Kundenvermögen Ende 2025."},
+      {"icon": "pct", "titel": "Wie das Geld fließt", "text": "Gebühr in % des Vermögens plus Erfolgsgebühren; die Holding schüttet ihren Anteil aus."}
+    ],
+    "beleg": [0, 2]
+  },
+  "burggraben": {
+    "fall": "keiner",
+    "arten": [],
+    "satz": "Kunden können ihr Geld jederzeit abziehen, und passive Fonds drücken die Gebühren: 2025 flossen netto 11,3 Mrd. $ ab, 2024 waren es 2,2 Mrd. $.",
+    "worauf": [
+      {"icon": "loop", "titel": "Kunden können gehen", "text": "Verwaltungsverträge sind meist kurzfristig kündbar; Vertriebsverträge laufen oft nur mit 30 Tagen Frist."},
+      {"icon": "down", "titel": "Passiv gegen aktiv", "text": "Bei Institutionen wuchsen passive Aktien-Anlagen 2025 um 16,2 %, aktive nur um 4,4 %."},
+      {"icon": "coin", "titel": "Mittelzuflüsse", "text": "2025 netto 11,3 Mrd. $ Abfluss; im dritten Quartal 2026 netto 6,6 Mrd. $ Zufluss."}
+    ],
+    "begruendung": "Die Marge ist solide (bereinigt 33,5 % im dritten Quartal 2026), doch der Bericht nennt keinen Schutz: Kunden dürfen Geld jederzeit abziehen.",
+    "beleg": [0, 3]
+  },
+  "zuletzt": [
+    {"datum": "2026-10-27", "art": "ergebnis", "text": "Drittes Quartal 2026: Nettoumsatz 1.225,6 Mio. $, verwaltetes Vermögen 900,4 Mrd. $, netto 6,6 Mrd. $ Zufluss.", "beleg": [3]},
+    {"datum": "2026-09-25", "art": "chefwechsel", "text": "Onur Erzan wird zum 1. April 2027 Chef von AllianceBernstein und folgt auf Seth Bernstein.", "beleg": [4]}
+  ],
   "belege": [
     { "titel": "AllianceBernstein Holding: Jahresbericht Form 10-K 2025 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/825313/000082531326000020/ab-20251231.htm", "abgerufen": "2026-12-06" },
     { "titel": "AllianceBernstein: Ergebnis-Mitteilung viertes Quartal 2025 (SEC, Exhibit 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/825313/000082531326000013/ex99014q25earningsrelease.htm", "abgerufen": "2026-12-06" },
