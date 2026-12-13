@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "CTAS",
-  "stand": "2026-12-09",
+  "stand": "2026-12-13",
   "datenstand": "2026-08-31",
   "hook": "Milliarden mit Arbeitskleidung, die niemand *kauft*.",
   "satz": "Cintas vermietet Berufskleidung an Betriebe, wäscht sie jede Woche und liefert dazu Matten, Verbandskästen und Feuerlöscher.",
@@ -99,6 +99,60 @@
     "richtig": 1,
     "text": "Die Sparte rund um Mietkleidung und Betriebsbedarf bringt 77 % vom Umsatz."
   },
+  "geschaeft": {
+    "schritte": [
+      {
+        "icon": "store",
+        "titel": "Wer zahlt",
+        "text": "Über eine Million Betriebe aller Art; kein einzelner Kunde macht mehr als 1 % des Umsatzes aus."
+      },
+      {
+        "icon": "loop",
+        "titel": "Wofür",
+        "text": "Gemietete Berufskleidung, Matten, Erste Hilfe, Brandschutz; geliefert über rund 12.500 Routen."
+      },
+      {
+        "icon": "wallet",
+        "titel": "Wie das Geld fließt",
+        "text": "Wöchentliche Miete je Kleidungsstück; laut FTC-Klage Verträge über drei bis fünf Jahre oder länger."
+      }
+    ],
+    "beleg": [
+      0,
+      8
+    ]
+  },
+  "burggraben": {
+    "fall": "klar",
+    "arten": [
+      "wechselkosten"
+    ],
+    "satz": "Kunden mieten Kleidung per Vertrag über 3 bis 5 Jahre; laut FTC-Klage kostet ein früher Ausstieg oft Hunderttausende $. Operative Marge: 16,4 % (2019), 23,1 % (2026).",
+    "vergleich": [
+      {
+        "name": "UniFirst",
+        "text": "Einer der drei großen US-Anbieter; Cintas und UniFirst zusammen 51 % des Marktes (laut FTC-Klage)."
+      },
+      {
+        "name": "Vestis (früher Aramark)",
+        "text": "Dritter der drei großen Anbieter; alle drei zusammen 65 % des Marktes (laut FTC-Klage, UniFirst-Analyse)."
+      }
+    ],
+    "beleg": [
+      0,
+      8
+    ]
+  },
+  "zuletzt": [
+    {
+      "datum": "2026-09-23",
+      "art": "ergebnis",
+      "text": "Erstes Quartal Geschäftsjahr 2027: Umsatz 3,01 Mrd. $ (+10,9 %), operative Marge 23,6 %.",
+      "beleg": [
+        9
+      ]
+    }
+  ],
   "belege": [
     {
       "titel": "Cintas: Jahresbericht Geschäftsjahr 2026 (Form 10-K, Sparten)",
@@ -139,6 +193,8 @@
       "titel": "SEC: Cintas Unternehmenszahlen (XBRL, Quartal bis 31.08.2026)",
       "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000723254.json",
       "abgerufen": "2026-12-09"
-    }
+    },
+    {"titel": "FTC, Bundesstaaten gegen Cintas und UniFirst: Klage auf Unterlassung (Complaint, 02.12.2026)", "url": "https://oag.ca.gov/system/files/attachments/press-docs/001-20261202-plaintiffs-complaint-permanent-injunctionredacted-ecf-stamped.pdf", "abgerufen": "2026-12-13"},
+    {"titel": "Cintas: Ergebnisse erstes Quartal Geschäftsjahr 2027 (Form 8-K, Exhibit 99, 23.09.2026)", "url": "https://www.sec.gov/Archives/edgar/data/723254/000072325426000044/ex992026-8x31.htm", "abgerufen": "2026-12-13"}
   ]
 }
