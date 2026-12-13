@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "KDP",
-  "stand": "2026-12-09",
+  "stand": "2026-12-13",
   "datenstand": "2026-09-30",
   "hook": "Limonade und Kaffeekapseln unter *einem* Dach.",
   "satz": "Keurig Dr Pepper verkauft in Nordamerika Limonaden wie Dr Pepper und dazu Kaffeemaschinen und Kapseln der Marke Keurig.",
@@ -28,7 +28,7 @@
   },
   "staerken": [
     { "icon": "star", "titel": "Bekannte Getränkemarken", "kurz": "Dr Pepper, Canada Dry, 7UP.", "text": "Die US-Erfrischungsgetränke wuchsen 2025 um 11,9 % auf 10,44 Mrd. $, auch durch den Zukauf der Energydrink-Marke GHOST." },
-    { "icon": "loop", "titel": "Kapselsystem bindet Kunden", "kurz": "Wer die Maschine hat, kauft Kapseln.", "text": "Steht eine Keurig-Maschine in der Küche, werden passende Kapseln immer wieder nachgekauft. Das sorgt für laufende Einnahmen." },
+    { "icon": "loop", "titel": "Kapselsystem bindet Kunden", "kurz": "Wer die Maschine hat, kauft Kapseln.", "text": "Steht eine Keurig-Maschine in der Küche, werden passende Kapseln immer wieder nachgekauft. In Nordamerika gab es 2024 rund 47 Mio. aktive Keurig-Haushalte, 2019 waren es 34 Mio." },
     { "icon": "pct", "titel": "Hohe Sparten-Margen", "kurz": "Rund 28 % im Getränkegeschäft.", "text": "Im US-Getränkegeschäft blieben 2025 von 10,44 Mrd. $ Umsatz 2,94 Mrd. $ als operativer Gewinn der Sparte." }
   ],
   "risiken": [
@@ -42,12 +42,39 @@
     "richtig": 2,
     "text": "US-Erfrischungsgetränke brachten 2025 mit 10,44 Mrd. $ rund 63 % des Umsatzes."
   },
+  "geschaeft": {
+    "schritte": [
+      { "icon": "users", "titel": "Wer zahlt", "text": "Händler wie Walmart (16 % des Umsatzes 2025), Abfüller und Verbraucher über Keurig.com." },
+      { "icon": "drop", "titel": "Wofür", "text": "Limonaden (Dr Pepper, Canada Dry, 7UP), Energydrinks, dazu Keurig-Maschinen und Kapseln." },
+      { "icon": "loop", "titel": "Wie das Geld fließt", "text": "Je Lieferung bezahlt, Rabatte und Retouren abgezogen. Eigene Flotte: rund 8.100 Fahrzeuge (USA)." }
+    ],
+    "beleg": [1, 6]
+  },
+  "burggraben": {
+    "fall": "klar",
+    "arten": ["wechselkosten", "marke"],
+    "satz": "Wer eine Keurig-Maschine hat, braucht passende Kapseln: 47 Mio. Haushalte nutzten 2024 eine. Dr Pepper ist die Nr. 2 der US-Limonaden (8,8 %, 2025).",
+    "vergleich": [
+      { "name": "Coca-Cola", "text": "Coca-Cola Classic ist 2025 die Nr. 1 der US-Limonaden mit 18,5 % Absatzanteil (Beverage Digest)." },
+      { "name": "PepsiCo", "text": "Pepsi liegt 2025 auf Platz 3 der US-Limonaden, hinter Dr Pepper; der Bericht nennt PepsiCo als Hauptwettbewerber." }
+    ],
+    "beleg": [6, 7, 1]
+  },
+  "zuletzt": [
+    { "datum": "2026-11-16", "art": "sonstiges", "text": "KDP gibt 66,7 Mio. neue Aktien zu 34,50 $ aus; der Erlös von rund 2,3 Mrd. $ soll Schulden tilgen.", "beleg": [8] },
+    { "datum": "2026-11-03", "art": "ergebnis", "text": "KDP meldet für das dritte Quartal 2026 einen Umsatz von 7,34 Mrd. $, 70,6 % mehr als im Vorjahr; JDE Peet's gehört seit April dazu.", "beleg": [3] },
+    { "datum": "2026-10-01", "art": "chefwechsel", "text": "Russ Torres wird ab 3. November 2026 Chef der Kaffeesparte und später der abgespaltenen Global Coffee Co.", "beleg": [9] }
+  ],
   "belege": [
     { "titel": "Keurig Dr Pepper: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Mitteilung, Form 8-K)", "url": "https://www.sec.gov/Archives/edgar/data/1418135/000141813526000011/ex991-keurigdrpepperreport.htm", "abgerufen": "2026-12-06" },
     { "titel": "Keurig Dr Pepper: Jahresbericht 2025 (Form 10-K)", "url": "https://www.sec.gov/Archives/edgar/data/1418135/000141813526000016/kdp-20251231.htm", "abgerufen": "2026-12-06" },
     { "titel": "Keurig Dr Pepper: Aktualisierter Finanzierungsplan für die Übernahme von JDE Peet's", "url": "https://www.keurigdrpepper.com/keurig-dr-pepper-announces-updated-financing-plan-for-jde-peets-acquisition/", "abgerufen": "2026-12-06" },
     { "titel": "Keurig Dr Pepper: Ergebnisse drittes Quartal 2026 (Mitteilung, Form 8-K vom 03.11.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1418135/000141813526000064/ex991-keurigdrpepperreport.htm", "abgerufen": "2026-12-09" },
     { "titel": "Keurig Dr Pepper: Form 10-Q für das Quartal bis 30.09.2026 (Bilanz, Schulden)", "url": "https://www.sec.gov/Archives/edgar/data/1418135/000141813526000066/kdp-20260930.htm", "abgerufen": "2026-12-09" },
-    { "titel": "Cleary Gottlieb: Keurig Dr Pepper Completes $18 Billion Acquisition of JDE Peet's", "url": "https://www.clearygottlieb.com/news-and-insights/news-listing/keurig-dr-pepper-completes-18-billion-acquisition-of-jde-peets", "abgerufen": "2026-12-06" }
+    { "titel": "Cleary Gottlieb: Keurig Dr Pepper Completes $18 Billion Acquisition of JDE Peet's", "url": "https://www.clearygottlieb.com/news-and-insights/news-listing/keurig-dr-pepper-completes-18-billion-acquisition-of-jde-peets", "abgerufen": "2026-12-06" },
+    { "titel": "Keurig Dr Pepper: Investor Day 2025, Folien (aktive Keurig-Haushalte, Nr. 1 bei Kapseln)", "url": "https://www.keurigdrpepper.com/wp-content/uploads/2025/10/2025.10.27_KDP_Investor_Day_Deck.pdf", "abgerufen": "2026-12-13" },
+    { "titel": "Atlanta Journal-Constitution: Pepsi steigt unter den US-Limonaden auf (Daten Beverage Digest, 09.04.2026)", "url": "https://www.ajc.com/business/2026/04/coke-rival-pepsi-climbs-up-among-top-us-soda-brands-besting-sprite", "abgerufen": "2026-12-13" },
+    { "titel": "Keurig Dr Pepper: Aktienausgabe (Form 8-K vom 16.11.2026, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1418135/000119312526463583/d473035d8k.htm", "abgerufen": "2026-12-13" },
+    { "titel": "Keurig Dr Pepper: Ernennung des Chefs der Kaffeesparte (Form 8-K vom 01.10.2026, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1418135/000119312526409799/d87955d8k.htm", "abgerufen": "2026-12-13" }
   ]
 }
