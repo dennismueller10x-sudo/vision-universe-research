@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "MELI",
-  "stand": "2026-12-09",
+  "stand": "2026-12-13",
   "datenstand": "2026-09-30",
   "hook": "Ein Online-Marktplatz, der fast zur Hälfte eine *Bank* ist.",
   "satz": "Der größte Online-Marktplatz Lateinamerikas mit eigener Logistik und der Bezahl- und Kredit-App Mercado Pago.",
@@ -36,7 +36,7 @@
   },
   "staerken": [
     { "icon": "loop", "titel": "Handel und Bank in einer App", "kurz": "Ein Geschäft füttert das andere.", "text": "Wer auf dem Marktplatz bestellt, zahlt oft mit Mercado Pago und bekommt dort auch Kredit. Die Daten aus dem Handel helfen bei der Kreditvergabe." },
-    { "icon": "truck", "titel": "Eigenes Logistiknetz", "kurz": "Schnelle Lieferung als Vorteil.", "text": "Mercado Libre hat in Ländern mit schwacher Paket-Infrastruktur eigene Lager und Lieferwege aufgebaut. Das ist für neue Wettbewerber teuer nachzubauen." },
+    { "icon": "truck", "titel": "Eigenes Logistiknetz", "kurz": "Schnelle Lieferung als Vorteil.", "text": "Laut Jahresbericht wickeln Lager (Fulfillment) mehr als die Hälfte der Sendungen ab; dazu kommen Flugzeuge, Lkw und Lieferwagen, meist von Partnern." },
     { "icon": "up", "titel": "Starkes Wachstum", "kurz": "Umsatz 2025 um 39 % gestiegen.", "text": "Der Umsatz stieg 2025 um 39 % auf 28,9 Mrd. $. Im Quartal bis 30.09.2026 wuchs er um 45 % auf 10,75 Mrd. $. Der Marktplatz ist in 18 Ländern vertreten." }
   ],
   "risiken": [
@@ -50,9 +50,74 @@
     "richtig": 2,
     "text": "Brasilien brachte 2025 rund 53 % des Umsatzes. Gegründet wurde die Firma in Argentinien."
   },
+  "geschaeft": {
+    "schritte": [
+      {
+        "icon": "users",
+        "titel": "Wer zahlt",
+        "text": "Händler zahlen Marktplatz-Gebühren und Werbung; Pago-Kunden zahlen Gebühren und Kreditzinsen."
+      },
+      {
+        "icon": "truck",
+        "titel": "Wofür",
+        "text": "Marktplatz mit Versand und Lager, dazu Zahlungen, Konten, Kredite und Versicherungen."
+      },
+      {
+        "icon": "wallet",
+        "titel": "Wie das Geld fließt",
+        "text": "Je Verkauf und Zahlung eine Gebühr, bei Krediten Zinsen; 94 Mio. aktive Käufer im 3. Quartal 2026."
+      }
+    ],
+    "beleg": [
+      0,
+      1
+    ]
+  },
+  "burggraben": {
+    "fall": "klar",
+    "arten": [
+      "netzwerk"
+    ],
+    "satz": "Wo viele Käufer sind, gehen Händler hin und umgekehrt: 94 Mio. aktive Käufer; in Brasilien laut UBS BB 42 % Anteil, Shopee 19 %.",
+    "vergleich": [
+      {
+        "name": "Shopee",
+        "text": "Plattform aus Asien; laut UBS BB (März 2026) rund 19 % des brasilianischen Online-Handels."
+      },
+      {
+        "name": "Amazon",
+        "text": "US-Konzern; laut UBS BB (März 2026) rund 11 % Marktanteil im brasilianischen Online-Handel."
+      }
+    ],
+    "beleg": [
+      0,
+      1,
+      3
+    ]
+  },
+  "zuletzt": [
+    {
+      "datum": "2026-11-04",
+      "art": "ergebnis",
+      "text": "Drittes Quartal 2026: Umsatz 10,75 Mrd. $ (plus 45 %), 94 Mio. aktive Käufer, Betriebsmarge 6,3 %.",
+      "beleg": [
+        1
+      ]
+    },
+    {
+      "datum": "2026-09-09",
+      "art": "sonstiges",
+      "text": "Übernahmevertrag für eine Anleihe über 1 Mrd. $ geschlossen: 5,850 % Zins, fällig 2036.",
+      "beleg": [
+        4
+      ]
+    }
+  ],
   "belege": [
     { "titel": "MercadoLibre: Jahresbericht 2025 (Form 10-K, Umsatz nach Ländern und Geschäftsfeldern)", "url": "https://www.sec.gov/Archives/edgar/data/1099590/000109959026000006/meli-20251231.htm", "abgerufen": "2026-12-09" },
     { "titel": "MercadoLibre: Ergebnisse drittes Quartal 2026 (Pressemitteilung, Form 8-K Exhibit 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/1099590/000109959026000027/meli-20260930xex991.htm", "abgerufen": "2026-12-09" },
-    { "titel": "MercadoLibre: Quartalsbericht bis 30.09.2026 (Form 10-Q)", "url": "https://www.sec.gov/Archives/edgar/data/1099590/000109959026000029/meli-20260930.htm", "abgerufen": "2026-12-09" }
+    { "titel": "MercadoLibre: Quartalsbericht bis 30.09.2026 (Form 10-Q)", "url": "https://www.sec.gov/Archives/edgar/data/1099590/000109959026000029/meli-20260930.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Money Times: UBS BB zum E-Commerce in Brasilien (Mercado Livre 42 %, Shopee 19 %, Amazon rund 11 %; 19.03.2026)", "url": "https://www.moneytimes.com.br/r-450-bilhoes-em-jogo-o-que-esperar-do-e-commerce-brasileiro-em-2026-segundo-o-ubs-bb-lmrs/", "abgerufen": "2026-12-13" },
+    { "titel": "MercadoLibre: Form 8-K, Anleihe über 1 Mrd. $ (Item 1.01, 10.09.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1099590/000114036126036136/ef20081842_8k.htm", "abgerufen": "2026-12-13" }
   ]
 }

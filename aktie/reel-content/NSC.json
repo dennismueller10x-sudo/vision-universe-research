@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "NSC",
-  "stand": "2026-12-09",
+  "stand": "2026-12-13",
   "datenstand": "2026-09-30",
   "hook": "Eine Eisenbahn, die keinen einzigen *Fahrgast* braucht.",
   "satz": "Eine Güterbahn im Osten der USA, die Container, Chemikalien, Autos und Kohle über rund 19.100 Streckenmeilen fährt.",
@@ -29,7 +29,7 @@
     "text": "Die Betriebsquote lag 2025 bei 64,2 %. Von 12,2 Mrd. $ Umsatz blieben 4,4 Mrd. $ Betriebsgewinn."
   },
   "staerken": [
-    { "icon": "pin", "titel": "Schienennetz als Schutz", "kurz": "Rund 19.100 Meilen in 22 Staaten.", "text": "Ein Schienennetz dieser Größe lässt sich praktisch nicht neu bauen. Im Osten der USA gibt es mit CSX nur einen weiteren großen Güterbahn-Betreiber." },
+    { "icon": "pin", "titel": "Großes Schienennetz", "kurz": "Rund 19.100 Meilen in 22 Staaten.", "text": "Das Netz reicht durch 22 Staaten und Washington D.C. Laut Jahresbericht ist CSX der wichtigste Bahn-Wettbewerber; beide fahren in weiten Teilen desselben Gebiets." },
     { "icon": "pct", "titel": "Hohe Betriebsmarge", "kurz": "Rund 36 $ Gewinn je 100 $ Umsatz.", "text": "Die Betriebsquote verbesserte sich 2025 von 66,4 % auf 64,2 %. Der Betriebsgewinn stieg um 7 % auf 4,4 Mrd. $, obwohl der Umsatz kaum wuchs." },
     { "icon": "scale", "titel": "Breiter Gütermix", "kurz": "Kein Bereich über ein Viertel.", "text": "Container, Agrargüter, Chemie, Metalle, Kohle und Autos verteilen den Umsatz auf viele Branchen. Schwäche in einem Bereich trifft nicht das ganze Geschäft." }
   ],
@@ -44,11 +44,59 @@
     "richtig": 1,
     "text": "Container brachten 2025 rund 25 % des Umsatzes, Kohle 12 % und Autos 10 %."
   },
+  "geschaeft": {
+    "schritte": [
+      {
+        "icon": "box",
+        "titel": "Wer zahlt",
+        "text": "Firmen, die Güter verschicken, etwa Container, Chemie, Autos und Kohle; keine Fahrgäste."
+      },
+      {
+        "icon": "truck",
+        "titel": "Wofür",
+        "text": "Gütertransport auf rund 19.100 Streckenmeilen in 22 Staaten und Washington D.C."
+      },
+      {
+        "icon": "wallet",
+        "titel": "Wie das Geld fließt",
+        "text": "Je Transport ein Frachtpreis: 12,18 Mrd. $ Bahn-Umsatz 2025, davon 3,0 Mrd. $ Container."
+      }
+    ],
+    "beleg": [
+      1
+    ]
+  },
+  "burggraben": {
+    "fall": "nische",
+    "arten": [],
+    "satz": "Im Osten ist CSX der wichtigste Bahn-Wettbewerber: NS fährt 19.100 Meilen, CSX rund 20.000; 2025 blieben 35,8 % vom Bahn-Umsatz als Betriebsgewinn.",
+    "vergleich": [
+      {
+        "name": "CSX",
+        "text": "Wichtigster Bahn-Wettbewerber im selben Gebiet: rund 20.000 Meilen in 26 Staaten, Umsatz 2025 14,1 Mrd. $ (NS: 12,2)."
+      }
+    ],
+    "beleg": [
+      1,
+      5
+    ]
+  },
+  "zuletzt": [
+    {
+      "datum": "2026-10-22",
+      "art": "ergebnis",
+      "text": "Drittes Quartal 2026: Bahn-Umsatz 3,5 Mrd. $ (plus 14 %, Rekord), Gewinn je Aktie 3,37 $.",
+      "beleg": [
+        2
+      ]
+    }
+  ],
   "belege": [
     { "titel": "Norfolk Southern: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung)", "url": "https://www.norfolksouthern.com/en/newsroom/news-releases/norfolk-southern-reports-fourth-quarter-and-full-year-2025-results", "abgerufen": "2026-12-06" },
     { "titel": "Norfolk Southern: Jahresbericht 2025 (Form 10-K, Umsatz nach Güterarten, Netz, Fusion)", "url": "https://www.sec.gov/Archives/edgar/data/702165/000162828026006268/nsc-20251231.htm", "abgerufen": "2026-12-06" },
     { "titel": "Norfolk Southern: Ergebnisse drittes Quartal 2026 (Pressemitteilung)", "url": "https://finviz.com/news/406453/norfolk-southern-reports-third-quarter-2026-results", "abgerufen": "2026-12-09" },
     { "titel": "Norfolk Southern: Quartalsbericht drittes Quartal 2026 (Form 10-Q, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/702165/000162828026066836/nsc-20260930.htm", "abgerufen": "2026-12-09" },
-    { "titel": "STB: Verfahrensplan für die Fusion UP–NS (Pressemitteilung 26-21, 18.08.2026)", "url": "https://www.stb.gov/wp-content/uploads/PR-26-21.pdf", "abgerufen": "2026-12-09" }
+    { "titel": "STB: Verfahrensplan für die Fusion UP–NS (Pressemitteilung 26-21, 18.08.2026)", "url": "https://www.stb.gov/wp-content/uploads/PR-26-21.pdf", "abgerufen": "2026-12-09" },
+    { "titel": "CSX: Jahresbericht 2025 (Form 10-K, Item 1 Business, Netz und Wettbewerb)", "url": "https://www.sec.gov/Archives/edgar/data/277948/000027794826000006/csx-20251231.htm", "abgerufen": "2026-12-13" }
   ]
 }
