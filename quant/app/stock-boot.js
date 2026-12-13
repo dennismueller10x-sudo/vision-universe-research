@@ -65,7 +65,21 @@
   });
   data.catch(function(){});
   Promise.all([data.catch(function(){}),api.styleReady]).then(function(){warmLater();});
-  function mount(){
+  /* Variante G (Ladezeit-Monitor 13.12.2026, CLS): Platz der Box „Vorbörse“/„Nachbörse“ schon im frühen Kopf reservieren, statt sie später
+   einzuschieben. Nur Platzhalter; assets/vu-day-chart.js#headBox übernimmt dieses Element (gleiche Kennung) und füllt es. Außerhalb der
+   Hauptsitzung (New York, Mo–Fr 09:30–16:00; Feiertage entscheidet danach headBox) und nur auf den eigenen Adressen (dort kommen Kurse). */
+function dayBoxSlot(headEl,priceBox,ticker){try{
+  if(!priceBox||!/^https:\/\/(research\.|www\.)?visionuniverse\.de$/.test(location.origin))return;
+  var p={};new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',weekday:'short',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date()).forEach(function(x){p[x.type]=x.value;});
+  var m=(+p.hour%24)*60+ +p.minute,wd=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(p.weekday),werktag=wd>=1&&wd<=5;
+  if(werktag&&m>=570&&m<960)return;
+  var vor=(werktag&&m<570)||(wd>=0&&wd<=4&&m>=1200);
+  var box=document.createElement('div');box.className='vu-day-box';box.setAttribute('data-vu-day-box',String(ticker).toUpperCase());box.setAttribute('data-pending','');box.setAttribute('role','status');
+  box.style.cssText='display:flex;align-items:baseline;justify-content:flex-start;gap:10px;white-space:nowrap;overflow:hidden;margin:10px 0 0;padding:10px 14px;border-radius:14px;box-sizing:border-box;width:100%;max-width:520px;min-height:42px;background:var(--vu-day-box,#141414)';
+  box.innerHTML='<span class="vu-day-box-k">'+(vor?'Vorbörse':'Nachbörse')+'</span><span class="vu-day-box-v"><b>–</b></span>';
+  priceBox.parentNode.insertBefore(box,priceBox.nextSibling);
+}catch(e){/* ohne Platzhalter weiter */}}
+function mount(){
     var root=doc.getElementById('qx-app');if(!root||!live)return false;
     /* Klickentwurf 17.11.2026: die Modul-Aktienseite zeigt die Reiterzeile des Rahmens nicht (page-stock.js setzt dasselbe). */
     doc.documentElement.setAttribute('data-vu-tabs','inhalt');
@@ -80,7 +94,7 @@
       var action=el('span','qx-boot-action');action.setAttribute('aria-hidden','true');action.style.cssText='display:block;width:46px;height:46px;border-radius:50%;background:var(--vu-hair)';
       var head=w.VUStockNavigator.head(hero,{ctx:parsed.ctx,current:'quant',name:record.name,price:record.price,back:{href:'#/aktien',label:'Aktien'},actions:action});view.headApi=head;
       /* Vorläufiger Sitzungskurs, solange der amtliche Schluss der Sitzung fehlt (Owner-Lesart 11.12.2026, core/session-quote.js); gilt auch für den Kopf, den page-stock.js übernimmt. */
-      /* Variante G (12.12.2026): alle Welten wieder mit dem vorläufigen Kurs (Ende des Rückfalls vom 12.12.2026). */var SQ=w.VUCore&&w.VUCore.SessionQuote;if(SQ&&SQ.attach)SQ.attach(head,ticker,record.price,{waitSource:4000});/* Quelle: Tagesverlauf-Hub des Aktienpakets (registerSource), kein eigener Abruf - Anfrage-Budget stock */var quote=head.el.querySelector('.vu-shead-pricebox');quote.classList.add('qx-quote','q-stock-price');quote.setAttribute('aria-live','polite');
+      /* Variante G (12.12.2026): alle Welten wieder mit dem vorläufigen Kurs (Ende des Rückfalls vom 12.12.2026). */var SQ=w.VUCore&&w.VUCore.SessionQuote;if(SQ&&SQ.attach)SQ.attach(head,ticker,record.price,{waitSource:4000});/* Quelle: Tagesverlauf-Hub des Aktienpakets (registerSource), kein eigener Abruf - Anfrage-Budget stock */var quote=head.el.querySelector('.vu-shead-pricebox');dayBoxSlot(head.el,quote,ticker);quote.classList.add('qx-quote','q-stock-price');quote.setAttribute('aria-live','polite');
       var meta=head.el.querySelector('.vu-shead-meta'),SN=w.VUStockNavigator,rest=SN.subLine&&SN.shortName?SN.subLine(record.name,SN.shortName(record.name),'',null)[0]:null,dot=function(){meta.appendChild(doc.createTextNode(' · '));};meta.classList.add('qx-stock-id');meta.replaceChildren();if(rest){meta.appendChild(el('span','',rest));dot();}meta.appendChild(el('b','',ticker));if(record.industry){dot();meta.appendChild(el('span','',record.industry));}
       var kinds={ETF:'ETF',PREFERRED:'Vorzugsaktie',ADR:'ADR (Hinterlegungsschein)'};
       if(record.securityType&&record.securityType!=='COMMON_STOCK'){dot();meta.appendChild(el('span','dx-index-badge qx-tag',kinds[record.securityType]||'keine Stammaktie'));}

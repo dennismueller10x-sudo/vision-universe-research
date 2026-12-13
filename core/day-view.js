@@ -74,6 +74,15 @@
   function ny(day, time) { return zoned(day, time, "America/New_York"); }
   /** "HH:MM" in deutscher Zeit zu ms. */
   function berlinHm(ms) { var p = parts(ms, "Europe/Berlin"); return pad2(p.hour) + ":" + pad2(p.minute); }
+  /** Zeit der Box (CHART_STANDARD, Variante G): immer deutsche Zeit; liegt der Kurs nicht am heutigen deutschen Kalendertag,
+      steht der Wochentag davor („Sa 01:59 Uhr“). */
+  var WT = ["So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"];
+  function stamp(at, now) {
+    if (!isFinite(at)) return "";
+    var p = parts(at, "Europe/Berlin"), hm = pad2(p.hour) + ":" + pad2(p.minute) + " Uhr";
+    if (isFinite(now) && parts(now, "Europe/Berlin").date === p.date) return hm;
+    return WT[new Date(p.date + "T12:00:00Z").getUTCDay()] + " " + hm;
+  }
   function addDays(day, n) { var t = Date.parse(day + "T12:00:00Z") + n * 864e5; return new Date(t).toISOString().slice(0, 10); }
   function weekday(day) { return new Date(day + "T12:00:00Z").getUTCDay(); }
 
@@ -245,5 +254,5 @@
 
   return { VERSION: VERSION, previousTradingDay: previousTradingDay, AXIS_FROM: AXIS_FROM, AXIS_TO: AXIS_TO, TICKS: TICKS, POINT_MS: POINT_MS, QUOTE_MS: QUOTE_MS, BARS_MS: BARS_MS,
     state: state, phaseAt: phaseAt, session: session, isTradingDay: isTradingDay, snapshotPoints: snapshotPoints, barsPoints: barsPoints,
-    mergeLine: mergeLine, refClose: refClose, boxView: boxView, headMode: headMode, axisTicks: axisTicks, berlin: berlin, ny: ny, berlinHm: berlinHm };
+    mergeLine: mergeLine, refClose: refClose, boxView: boxView, stamp: stamp, headMode: headMode, axisTicks: axisTicks, berlin: berlin, ny: ny, berlinHm: berlinHm };
 });
