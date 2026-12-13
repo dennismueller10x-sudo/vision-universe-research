@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "WM",
-  "stand": "2026-12-09",
+  "stand": "2026-12-13",
   "datenstand": "2026-09-30",
   "hook": "Hier wird aus *Müll* Erdgas gemacht.",
   "satz": "WM sammelt in den USA und Kanada Müll ein, betreibt Deponien und Recyclinganlagen und gewinnt aus Deponiegas Energie. Chef wird am 04.01.2027 John Morris.",
@@ -44,10 +44,75 @@
     "richtig": 1,
     "text": "Die Abholung von Müll brachte 2025 rund 61 % des Umsatzes von 25,2 Mrd. $."
   },
+  "geschaeft": {
+    "schritte": [
+      {
+        "icon": "home",
+        "titel": "Wer zahlt",
+        "text": "Haushalte (über Gemeinden oder direkt), Firmen und Industrie; größter Kunde unter 5 % des Umsatzes."
+      },
+      {
+        "icon": "truck",
+        "titel": "Wofür",
+        "text": "Müll einsammeln, umladen und in eigenen Deponien lagern: 253 Deponien, 342 Umladestationen."
+      },
+      {
+        "icon": "cal",
+        "titel": "Wie das Geld fließt",
+        "text": "Verträge mit Firmen meist drei Jahre, mit Gemeinden drei bis zehn; Preis nach Menge und Entfernung."
+      }
+    ],
+    "beleg": [
+      0
+    ]
+  },
+  "burggraben": {
+    "fall": "klar",
+    "arten": [
+      "lizenz",
+      "kosten"
+    ],
+    "satz": "Neue Deponien brauchen Genehmigungen, die laut WM Jahre dauern; WM betreibt 253 Deponien, die operative Marge lag 2024 bei 18,4 %, 2025 bei 17,1 %.",
+    "vergleich": [
+      {
+        "name": "Republic Services",
+        "text": "Besitzt oder betreibt laut eigenem Bericht 207 aktive Deponien; WM nennt 253 Deponien für feste Abfälle."
+      },
+      {
+        "name": "Waste Connections",
+        "text": "Besitzt oder betreibt laut eigenem Bericht 77 Siedlungsmüll-Deponien; viele Sammelverträge sind exklusiv."
+      }
+    ],
+    "beleg": [
+      0,
+      5,
+      4
+    ]
+  },
+  "zuletzt": [
+    {
+      "datum": "2026-10-27",
+      "art": "ergebnis",
+      "text": "Drittes Quartal 2026: Umsatz 6,85 Mrd. $ nach 6,44 Mrd. $ im Vorjahresquartal, Gewinn je Aktie 2,05 $.",
+      "beleg": [
+        1
+      ]
+    },
+    {
+      "datum": "2026-08-24",
+      "art": "chefwechsel",
+      "text": "Präsident John Morris folgt am 4. Januar 2027 auf Jim Fish als Konzernchef.",
+      "beleg": [
+        3
+      ]
+    }
+  ],
   "belege": [
     { "titel": "WM: Jahresbericht 2025 (Form 10-K, Umsatz nach Geschäftsbereichen, freier Mittelzufluss, Risiken)", "url": "https://www.sec.gov/Archives/edgar/data/823768/000110465926012049/wm-20251231x10k.htm", "abgerufen": "2026-12-09" },
     { "titel": "WM: Ergebnisse drittes Quartal 2026 (Pressemitteilung, Form 8-K Exhibit 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/823768/000110465926119188/tm2628322d1_ex99-1.htm", "abgerufen": "2026-12-09" },
     { "titel": "WM: Quartalsbericht bis 30.09.2026 (Form 10-Q, Anleihen, Umweltverfahren)", "url": "https://www.sec.gov/Archives/edgar/data/823768/000162828026067830/wm-20260930.htm", "abgerufen": "2026-12-09" },
-    { "titel": "WM: Wechsel an der Spitze, John Morris folgt auf Jim Fish (Form 8-K, 26.08.2026)", "url": "https://www.sec.gov/Archives/edgar/data/823768/000110465926101077/tm2624023d1_8k.htm", "abgerufen": "2026-12-09" }
+    { "titel": "WM: Wechsel an der Spitze, John Morris folgt auf Jim Fish (Form 8-K, 26.08.2026)", "url": "https://www.sec.gov/Archives/edgar/data/823768/000110465926101077/tm2624023d1_8k.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Waste Connections: Jahresbericht 2025 (Form 10-K, Item 1 Competition, Deponien)", "url": "https://www.sec.gov/Archives/edgar/data/1318220/000110465926013700/wcn-20251231x10k.htm", "abgerufen": "2026-12-13" },
+    { "titel": "Republic Services: Jahresbericht 2025 (Form 10-K, Item 1 Business)", "url": "https://www.sec.gov/Archives/edgar/data/1060391/000106039126000094/rsg-20251231.htm", "abgerufen": "2026-12-13" }
   ]
 }
