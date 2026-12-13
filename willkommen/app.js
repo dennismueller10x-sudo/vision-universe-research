@@ -464,39 +464,59 @@
     var at = homeStories.findIndex(function (s) { return s.id === id; }), slide = 0, el = null;
     if (at < 0) return;
     function slides(s) { return s.slides ? Promise.resolve(s.slides) : themeSlides(s).then(function (x) { s.slides = x; return x; }); }
+    /* Wie eine Insta-Story (Owner 13.12.2026): links tippen = zurück, rechts tippen = weiter, dazu sichtbare Knöpfe „Zurück“ und „Weiter“.
+       Gilt für jeden Story-Kreis der Startseite gleich; die Knopfleiste sitzt bei allen unten am Blatt. */
+    function next() {
+      var list = homeStories[at].slides || [];
+      if (slide < list.length - 1) { slide++; paint(); return; }
+      if (at < homeStories.length - 1) { at++; slide = 0; paint(); return; }
+      U().closeSheet(el);
+    }
+    function prev() {
+      if (slide > 0) { slide--; paint(); return; }
+      if (at > 0) { at--; slide = -1; paint(); } /* -1: letzte Folie der vorigen Story */
+    }
+    function act(sl, first, last, blank) {
+      return '<div class="wk-s-act"><button class="wk-btn wk-btn--ol wk-tap wk-s-nav" type="button" data-wk-prev' + (first ? ' disabled' : '') + '>Zurück</button>' +
+        '<a class="wk-btn wk-tap" href="' + esc(sl.cta.href) + '"' + (blank ? ' target="_blank" rel="noopener"' : '') + '>' + esc(sl.cta.label) + '</a>' +
+        '<button class="wk-btn wk-btn--ol wk-tap wk-s-nav" type="button" data-wk-next>' + (last && at === homeStories.length - 1 ? 'Fertig' : 'Weiter') + '</button></div>';
+    }
     function paint() {
-      var s = homeStories[at], want = slide;
+      var s = homeStories[at], want;
       slides(s).then(function (list) {
+        if (slide < 0) slide = list.length - 1;
+        want = slide;
         var now = shot(list[slide] && list[slide].image);
         /* danach die folgenden Szenen der Reihe nach vorladen */
         now.then(function () { shotChain(list.slice(slide + 1).map(function (x) { return x.image; }).filter(Boolean)); });
         return now.then(function () { return list; });
       }).then(function (list) {
         if (!el || !el.isConnected || homeStories[at] !== s || slide !== want) return; /* schnelles Weitertippen: nur die jüngste Folie zeichnen */
-        var sl = list[slide], last = slide === list.length - 1, body = el.querySelector('.vu-sheet-body');
+        var sl = list[slide], last = slide === list.length - 1, first = slide === 0 && at === 0, body = el.querySelector('.vu-sheet-body');
         var bars = '<div class="wk-s-bars" aria-hidden="true">' + list.map(function (_, i) { return '<i' + (i <= slide ? ' class="is-on"' : '') + '></i>'; }).join('') + '</div>';
         if (sl.image) {
-          /* Marktbriefing: eine Szene je Bild; Antippen des Bildes führt weiter, „Ganzes Briefing“ öffnet die Ausgabe auf www. */
-          body.innerHTML = '<div class="wk-s wk-s--img">' + bars + '<img class="wk-s-shot" src="' + esc(sl.image) + '" alt="' + esc(sl.title) + '" decoding="async" data-wk-next>' +
-            '<div class="wk-s-ct"><div class="wk-s-act"><a class="wk-btn wk-tap" href="' + esc(sl.cta.href) + '" target="_blank" rel="noopener">' + esc(sl.cta.label) + '</a><button class="wk-btn wk-btn--ol wk-tap" type="button" data-wk-next>' +
-            (last && at === homeStories.length - 1 ? 'Fertig' : 'Weiter') + '</button></div></div></div>'; /* nur maskierte Werte */
+          /* Marktbriefing: eine Szene je Bild; „Ganzes Briefing“ öffnet die Ausgabe auf www. */
+          body.innerHTML = '<div class="wk-s wk-s--img">' + bars + '<img class="wk-s-shot" src="' + esc(sl.image) + '" alt="' + esc(sl.title) + '" decoding="async">' +
+            '<div class="wk-s-ct">' + act(sl, first, last, true) + '</div></div>'; /* nur maskierte Werte */
         } else
-        body.innerHTML = '<div class="wk-s"><div class="wk-s-bars" aria-hidden="true">' + list.map(function (_, i) { return '<i' + (i <= slide ? ' class="is-on"' : '') + '></i>'; }).join('') + '</div>' +
+        body.innerHTML = '<div class="wk-s">' + bars +
           '<div class="wk-s-art" aria-hidden="true">' + storyArt(s, true) + '</div><div class="wk-s-ct"><span class="wk-pill wk-pill--sm">' + esc(sl.pill + (list.length > 1 ? ' · ' + (slide + 1) + ' von ' + list.length : '')) + '</span>' +
-          '<h2 class="wk-s-h' + (sl.title.length > 28 ? ' is-long' : '') + '">' + esc(sl.title) + '</h2><p class="wk-s-p">' + esc(sl.text) + '</p><div class="wk-s-act">' +
-          '<a class="wk-btn wk-tap" href="' + esc(sl.cta.href) + '">' + esc(sl.cta.label) + '</a><button class="wk-btn wk-btn--ol wk-tap" type="button" data-wk-next>' + (last && at === homeStories.length - 1 ? 'Fertig' : 'Weiter') + '</button></div></div></div>'; /* nur maskierte Werte */
+          '<h2 class="wk-s-h' + (sl.title.length > 28 ? ' is-long' : '') + '">' + esc(sl.title) + '</h2><p class="wk-s-p">' + esc(sl.text) + '</p>' + act(sl, first, last, false) + '</div></div>'; /* nur maskierte Werte */
         el.querySelector('.vu-sheet-ui').setAttribute('aria-label', s.label + ': ' + sl.title);
         el.querySelector('.vu-sheet-ui').scrollTop = 0; /* neue Folie beginnt oben (Briefing-Bilder scrollen) */
         if (last) storyMark(s);
-        var next = function () {
-          if (!last) { slide++; paint(); return; }
-          if (at < homeStories.length - 1) { at++; slide = 0; paint(); return; }
-          U().closeSheet(el);
+        body.querySelector('[data-wk-next]').onclick = next;
+        body.querySelector('[data-wk-prev]').onclick = prev;
+        /* Tippzonen: linkes Drittel zurück, Rest weiter; Links und Knöpfe behalten ihre eigene Wirkung. */
+        body.onclick = function (e) {
+          if (e.target.closest && e.target.closest('a,button')) return;
+          var r = body.getBoundingClientRect();
+          if (e.clientX - r.left < r.width / 3) prev(); else next();
         };
-        Array.prototype.forEach.call(body.querySelectorAll('[data-wk-next]'), function (n) { n.onclick = next; });
       });
     }
     el = U().popup({ id: 'wk-story-pop', cls: 'wk-pop', title: '', body: '<div class="wk-s"></div>' });
+    el.addEventListener('keydown', function (e) { if (e.key === 'ArrowRight') next(); else if (e.key === 'ArrowLeft') prev(); });
     paint();
   }
   /* „Daten & Hinweise“ am Seitenende: der freigegebene Hinweis aus assets/legal-notices.json (VUUI.legal), unverändert. */
