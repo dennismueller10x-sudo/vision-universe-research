@@ -74,7 +74,7 @@ try{
    const chapter=page.locator('.ci-company-intelligence'),text=await chapter.innerText();
    /* Erwartung aus demselben Modul wie die Seite (aktie/unternehmen.js) mit den Freigaben der Lieferung. Das Profil steht im
       Lexikon-Teil der Aktienanalyse (ausserhalb des Kapitels); Geschaeftszahlen kommen dort aus den SEC-Daten der Seite. */
-   const rows=consumerRows(expected,flags);
+   const rows=await consumerRows(page,expected,flags);
    assert.equal(await page.locator('.ci-profile[lang=de]').count()>0,Boolean(rows.profile),ticker+':profile');
    if(rows.profile){
     const rendered=(await page.locator('.ci-profile').allTextContents()).join(' ').replace(/\s+/g,' ').trim();

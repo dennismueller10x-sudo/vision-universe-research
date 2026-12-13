@@ -71,7 +71,7 @@ try{
   assert(!text.includes('keine Meldungen enthalten'));assert(!text.includes('Kein bestätigter kommender Termin'));
   /* Aktienanalyse (13.12.2026): Geschaeftszahlen stehen aus den SEC-Daten im Kopf der Seite; aus der Lieferung kommen die
      Veraenderungen (.ci-change), solange sie welche enthaelt. */
-  assert.equal(await chapter.locator('.ci-change').count()>0,consumerRows(expected).changes.length>0);
+  assert.equal(await chapter.locator('.ci-change').count()>0,(await consumerRows(page,expected)).changes.length>0);
   const links=await chapter.locator('a').evaluateAll(as=>as.map(a=>({url:a.href,height:a.getBoundingClientRect().height})));assert(links.filter(a=>a.height>0).every(a=>a.height>=44&&a.url.startsWith('https:')));
   cases.push({ticker,cid,width,status:'PASS',news:expected.news.length,generation:manifest.generation});await page.close();
  }
