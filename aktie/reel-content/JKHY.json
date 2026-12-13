@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "JKHY",
-  "stand": "2026-12-09",
+  "stand": "2026-12-13",
   "datenstand": "2026-09-30",
   "hook": "Viele kleine US-Banken laufen auf der Software *einer* Firma.",
   "satz": "Jack Henry liefert Banken und Kreditgenossenschaften in den USA die Software für Konten, Zahlungen und Online-Banking.",
@@ -110,6 +110,62 @@
     "richtig": 1,
     "text": "Payments lag im Geschäftsjahr 2026 mit 936,0 Mio. $ vor Core (768,5) und Complementary (752,2)."
   },
+  "geschaeft": {
+    "schritte": [
+      {
+        "icon": "bank",
+        "titel": "Wer zahlt",
+        "text": "Über 900 Banken und 700 Kreditgenossenschaften nutzen das Kernsystem; über 7.200 Kunden."
+      },
+      {
+        "icon": "gear",
+        "titel": "Wofür",
+        "text": "Kernsystem für Konten und Buchungen, dazu Zahlungsabwicklung und Online-Banking."
+      },
+      {
+        "icon": "loop",
+        "titel": "Wie das Geld fließt",
+        "text": "Meist sechs Jahre Vertrag mit Gebühr je Konto und Mindestzahlung; Support im Voraus."
+      }
+    ],
+    "beleg": [
+      1
+    ]
+  },
+  "burggraben": {
+    "fall": "klar",
+    "arten": ["wechselkosten"],
+    "satz": "Das Kernsystem führt alle Konten einer Bank, deshalb laufen Verträge meist sechs Jahre: Die operative Marge lag seit 2015 jedes Jahr zwischen 22 und 27 %.",
+    "vergleich": [
+      {
+        "name": "Fiserv",
+        "text": "Im Jahresbericht als Wettbewerber im Kernbankgeschäft genannt; manche Wettbewerber haben laut Bericht mehr Kunden."
+      },
+      {
+        "name": "FIS",
+        "text": "Im Jahresbericht als Wettbewerber bei Kernsystemen genannt; manche Wettbewerber haben laut Bericht mehr Kunden."
+      },
+      {
+        "name": "Finastra",
+        "text": "Banksoftware-Anbieter, im Jahresbericht als Wettbewerber im Kernbankgeschäft genannt."
+      }
+    ],
+    "beleg": [
+      1,
+      4
+    ]
+  },
+  "zuletzt": [
+    {
+      "datum": "2026-11-03",
+      "art": "ergebnis",
+      "text": "Erstes Quartal Geschäftsjahr 2027: Umsatz 701,5 Mio. $ nach 644,7 Mio. $ im Vorjahresquartal.",
+      "beleg": [
+        2,
+        3
+      ]
+    }
+  ],
   "belege": [
     {
       "titel": "Jack Henry & Associates: Ergebnisse viertes Quartal und Geschäftsjahr 2026 (Pressemitteilung, Form 8-K)",
@@ -130,6 +186,11 @@
       "titel": "Jack Henry & Associates Reports First Quarter Fiscal 2027 Results (PR Newswire über Finviz)",
       "url": "https://finviz.com/news/414812/jack-henry-associates-inc-reports-first-quarter-fiscal-2027-results",
       "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Jack Henry: SEC-Zahlenreihe (XBRL companyfacts), operative Marge und Bruttomarge 2015 bis 2026",
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000779152.json",
+      "abgerufen": "2026-12-13"
     }
   ]
 }
