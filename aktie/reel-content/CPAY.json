@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "CPAY",
-  "stand": "2026-12-09",
+  "stand": "2026-12-13",
   "datenstand": "2026-09-30",
   "hook": "Hier zahlen Firmen fürs *Bezahlen*: Tanken, Maut, Rechnungen.",
   "satz": "Ein Zahlungsdienstleister für Unternehmen: Tankkarten, Mautsysteme, Auslandsüberweisungen und Hotelbuchungen für Belegschaften.",
@@ -38,7 +38,7 @@
   },
   "staerken": [
     { "icon": "pct", "titel": "Sehr hohe Marge", "kurz": "Rund 44 % operative Marge 2025.", "text": "Zahlungen laufen über Software und Netze, die schon stehen. Jeder zusätzliche Vorgang kostet wenig, deshalb bleibt vom Umsatz viel übrig." },
-    { "icon": "lock", "titel": "Tief in den Abläufen", "kurz": "Wechsel ist für Kunden aufwendig.", "text": "Tankkarten und Rechnungszahlung sind mit Buchhaltung und Fuhrpark der Kunden verknüpft. Ein Anbieterwechsel bedeutet Aufwand, viele Kunden bleiben." },
+    { "icon": "lock", "titel": "Treue Geschäftskunden", "kurz": "Hohe Umsatzbindung laut Bericht.", "text": "Laut Jahresbericht profitiert Corpay von starker Umsatzbindung: Die Erlöse hängen am Zahlvolumen von Geschäftskunden mit gleichmäßigen Mengen. Über 7,5 Mio. Maut-Tags sind im Umlauf." },
     { "icon": "up", "titel": "Firmenzahlungen wachsen", "kurz": "Q3 2026: Umsatz plus 18 %.", "text": "Im dritten Quartal 2026 stieg der Umsatz um 18 % auf 1.381,9 Mio. $, organisch um 11 %. Corporate Payments wuchs organisch um 18 %." }
   ],
   "risiken": [
@@ -52,10 +52,34 @@
     "richtig": 2,
     "text": "Vehicle Payments (Tanken, Maut, Parken) brachte 2025 rund 47 % des Umsatzes."
   },
+  "geschaeft": {
+    "schritte": [
+      { "icon": "users", "titel": "Wer zahlt", "text": "Meist Geschäftskunden: Firmen mit Fahrzeugflotten, Lieferantenrechnungen und Reisepersonal." },
+      { "icon": "card", "titel": "Wofür", "text": "Tank- und Mautzahlungen, Rechnungs- und Auslandszahlungen an Lieferanten, Hotelbuchungen." },
+      { "icon": "wallet", "titel": "Wie das Geld fließt", "text": "Erlöse hängen am Zahlvolumen; 3. Quartal 2026: Fahrzeuge 580 Mio. $, Firmenzahlungen 571 Mio. $." }
+    ],
+    "beleg": [4, 2]
+  },
+  "burggraben": {
+    "fall": "klar",
+    "arten": ["netzwerk"],
+    "satz": "Corpay betreibt eigene Netze wie Maut-Tags (über 7,5 Mio.) und steuert so mehr der Zahlung selbst; die operative Marge lag seit 2018 bei 41 bis 47 %.",
+    "vergleich": [
+      { "name": "WEX", "text": "Fuhrpark-Zahlungen: Mobility-Umsatz 435 Mio. $ im 3. Quartal 2026 bei 38,7 % Segmentmarge, Gesamtmarge 30,6 %." },
+      { "name": "Edenred", "text": "Französischer Anbieter von Essensgutscheinen und Flottenlösungen; 2025 Umsatz 2,73 Mrd. € und 1,09 Mrd. € EBIT." }
+    ],
+    "beleg": [4, 5, 6]
+  },
+  "zuletzt": [
+    { "datum": "2026-11-04", "art": "ergebnis", "text": "Corpay meldet für das dritte Quartal 2026 einen Umsatz von 1.381,9 Mio. $ (plus 18 %) und hebt die Jahresprognose an.", "beleg": [2] }
+  ],
   "belege": [
     { "titel": "Corpay: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung mit Sparten und Regionen)", "url": "https://www.corpay.com/en-GB/corporate-newsroom/19651/corpay-reports-fourth-quarter-and-full-year-financial-results", "abgerufen": "2026-12-09" },
     { "titel": "Business Wire: Corpay Reports Fourth Quarter and Full Year Financial Results", "url": "https://www.businesswire.com/news/home/20260204517103/en", "abgerufen": "2026-12-09" },
     { "titel": "Corpay: Ergebnis-Mitteilung drittes Quartal 2026 (8-K, Exhibit 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/0001175454/000117545426000054/ex991q3_2026.htm", "abgerufen": "2026-12-09" },
-    { "titel": "StockStory: Corpay Q3 2026 – Corporate Payments und Vereinfachung des Portfolios", "url": "https://stockstory.org/us/stocks/nyse/cpay/news/earnings-call/cpay-q3-2026-deep-dive-corporate-payments-acceleration-and-portfolio-simplification-drive-outlook", "abgerufen": "2026-12-09" }
+    { "titel": "StockStory: Corpay Q3 2026 – Corporate Payments und Vereinfachung des Portfolios", "url": "https://stockstory.org/us/stocks/nyse/cpay/news/earnings-call/cpay-q3-2026-deep-dive-corporate-payments-acceleration-and-portfolio-simplification-drive-outlook", "abgerufen": "2026-12-09" },
+    { "titel": "Corpay: Jahresbericht 2025 (Form 10-K, Item 1 Business)", "url": "https://www.sec.gov/Archives/edgar/data/1175454/000117545426000018/flt-20251231.htm", "abgerufen": "2026-12-13" },
+    { "titel": "WEX: Ergebnisse drittes Quartal 2026 (Form 8-K, Mitteilung)", "url": "https://www.sec.gov/Archives/edgar/data/1309108/000130910826000039/wexq32026earningsrelease.htm", "abgerufen": "2026-12-13" },
+    { "titel": "Edenred: Ergebnisse 2025 (Pressemitteilung, Wiedergabe auf webdisclosure.com)", "url": "https://webdisclosure.com/press-release/edenred-epa-eden-edenred-achieves-all-its-operating-and-financial-targets-and-marks-a-record-year-in-2025-N7KLoFOdpzF", "abgerufen": "2026-12-13" }
   ]
 }
