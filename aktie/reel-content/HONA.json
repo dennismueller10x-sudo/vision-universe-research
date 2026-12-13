@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "HONA",
-  "stand": "2026-12-09",
+  "stand": "2026-12-13",
   "datenstand": "2026-09-26",
   "hook": "Ein *Neuling* an der Börse, der seit Jahrzehnten Flugzeuge ausrüstet.",
   "satz": "Honeywell Aerospace baut Cockpit-Elektronik, Hilfstriebwerke und Steuerungssysteme für Verkehrsflugzeuge, Geschäftsflieger und das Militär.",
@@ -93,6 +93,29 @@
     "richtig": 1,
     "text": "Aktionäre von Honeywell erhielten für je zwei Aktien eine Aktie von Honeywell Aerospace."
   },
+  "geschaeft": {
+    "schritte": [
+      { "icon": "plane", "titel": "Wer zahlt", "text": "Flugzeugbauer wie Boeing und Airbus, Airlines, Militär; Top 5 stehen für 37 % der Elektronik-Sparte." },
+      { "icon": "gear", "titel": "Wofür", "text": "Cockpit-Technik, Triebwerke, Steuerungen: 41 % Verteidigung, 39 % Airlines, 20 % Geschäftsjets." },
+      { "icon": "loop", "titel": "Wie das Geld fließt", "text": "Erst die Anlage, dann Service und Ersatzteile: 2025 waren 57 % Produkt- und 43 % Servicesumsatz." }
+    ],
+    "beleg": [2, 6]
+  },
+  "burggraben": {
+    "fall": "klar",
+    "arten": ["wechselkosten"],
+    "satz": "Die Technik ist in über 250 Flugzeugplattformen fest eingeplant und zertifiziert; laut Firma steckt sie in rund 90 % der Flotte, 46 % Umsatz sind Ersatzteile.",
+    "vergleich": [
+      { "name": "Collins Aerospace (RTX)", "text": "Laut Form 10 Wettbewerber bei Cockpit-Elektronik und bei Steuerungssystemen." },
+      { "name": "GE Aerospace", "text": "Laut Form 10 Wettbewerber bei Triebwerken und Antrieben (Sparte Engines & Power Systems)." },
+      { "name": "Safran", "text": "Laut Form 10 Wettbewerber in allen drei Sparten: Elektronik, Triebwerke und Steuerungssysteme." }
+    ],
+    "beleg": [2, 5, 6]
+  },
+  "zuletzt": [
+    { "datum": "2026-06-29", "art": "boerse", "text": "Honeywell Aerospace wird vom Mutterkonzern abgespalten und startet als eigene Firma mit der Aktie HONA an der Nasdaq.", "beleg": [3] },
+    { "datum": "2026-10-28", "art": "ergebnis", "text": "Drittes Quartal 2026: Umsatz 4,64 Mrd. $, Auftragsbestand rund 19,3 Mrd. $.", "beleg": [0, 6] }
+  ],
   "belege": [
     {
       "titel": "Honeywell Aerospace: Ergebnisse drittes Quartal 2026 (Pressemitteilung, 28.10.2026)",
@@ -118,6 +141,8 @@
       "titel": "Honeywell Announces Filing of Form 10 Registration Statement for Planned Spin-Off of Honeywell Aerospace",
       "url": "https://www.honeywell.com/us/en/press/2026/03/honeywell-announces-filing-of-form-10-registration-statement-for-planned-spin-off-of-honeywell-aerospace",
       "abgerufen": "2026-12-06"
-    }
+    },
+    { "titel": "Honeywell Aerospace: Informationsschrift Form 10 (Anlage 99.1, Business: Wettbewerber, Kunden, installierte Basis)", "url": "https://www.sec.gov/Archives/edgar/data/2089271/000162828026013549/exhibit991-10x12b.htm", "abgerufen": "2026-12-13" },
+    { "titel": "Honeywell Aerospace: Quartalsbericht bis 26.09.2026 (Form 10-Q, Umsatzarten, Auftragsbestand, Bruttomarge)", "url": "https://www.sec.gov/Archives/edgar/data/2089271/000208927126000032/hona-20260926.htm", "abgerufen": "2026-12-13" }
   ]
 }

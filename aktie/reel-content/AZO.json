@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "AZO",
-  "stand": "2026-12-10",
+  "stand": "2026-12-13",
   "datenstand": "2026-11-21",
   "hook": "8.000 Läden für Leute, die ihr Auto lieber *selbst* reparieren.",
   "satz": "Autozone ist die größte Kette für Autoteile in den USA und beliefert Selbstschrauber und Werkstätten mit Batterien, Bremsen, Öl und Zubehör.",
@@ -20,7 +20,7 @@
   "staerken": [
     { "icon": "store", "titel": "Dichtes Filialnetz", "kurz": "Über 8.000 Läden in drei Ländern.", "text": "Ende des Geschäftsjahres 2026 gab es 6.863 Läden in den USA, 1.001 in Mexiko und 167 in Brasilien. Bis 21.11.2026 wuchs das Netz auf 8.081 Läden." },
     { "icon": "truck", "titel": "Geschäft mit Werkstätten wächst", "kurz": "Plus 10,6 % auf 5,76 Mrd. $.", "text": "Autozone liefert Teile auch direkt an Werkstätten. Dieser Bereich wuchs im Geschäftsjahr 2026 schneller als der Konzernumsatz, der um 7,4 % zulegte." },
-    { "icon": "pct", "titel": "Hohe Handelsspanne", "kurz": "Rohertragsmarge von 52,3 %.", "text": "Von 100 $ Umsatz bleiben nach Abzug der Ware gut 52 $. Wer ein Teil dringend braucht, vergleicht Preise seltener als bei anderen Einkäufen." }
+    { "icon": "pct", "titel": "Hohe Handelsspanne", "kurz": "Rohertragsmarge von 52,3 %.", "text": "Von 100 $ Umsatz bleiben nach Abzug der Ware gut 52 $. Seit 2018 lag die Rohertragsmarge jedes Jahr zwischen 52 und 54 %." }
   ],
   "risiken": [
     { "icon": "bank", "titel": "Schulden, Finanzchef geht", "kurz": "9,3 Mrd. $ Schulden am 21.11.2026.", "text": "Autozone kauft seit Jahren Aktien zurück: 2,0 Mrd. $ im GJ 2026, 0,88 Mrd. $ im Quartal bis 21.11.2026. Eigenkapital Ende GJ 2026: minus 2,5 Mrd. $. Finanzchef Jackson geht am 25.11.2026." },
@@ -33,11 +33,36 @@
     "richtig": 1,
     "text": "In Mexiko standen Ende des Geschäftsjahres 2026 genau 1.001 Läden, in Brasilien 167."
   },
+  "geschaeft": {
+    "schritte": [
+      { "icon": "users", "titel": "Wer zahlt", "text": "Selbstschrauber und Werkstätten; Geschäftskunden machen 33,1 % des US-Umsatzes aus." },
+      { "icon": "car", "titel": "Wofür", "text": "Ausfall- und Wartungsteile (rund 85 % des Umsatzes) und Zubehör in 8.031 Läden." },
+      { "icon": "wallet", "titel": "Wie das Geld fließt", "text": "Jedes Teil bringt Umsatz: von 20,3 Mrd. $ im Geschäftsjahr 2026 blieben 52,3 % nach Warenkosten." }
+    ],
+    "beleg": [5, 0]
+  },
+  "burggraben": {
+    "fall": "klar",
+    "arten": ["netzwerk"],
+    "satz": "Wer ein Teil heute braucht, fährt zum nächsten Laden: 8.031 Läden, 172 Mega-Hubs; die Rohertragsmarge lag seit 2018 stets bei 52 bis 54 %.",
+    "vergleich": [
+      { "name": "O'Reilly", "text": "6.585 Läden Ende 2025; Umsatz je etwa zur Hälfte Privatkunden und Werkstätten (Jahresbericht 2025)." },
+      { "name": "Advance Auto Parts", "text": "4.305 Läden Anfang 2026; rund 50 % des Umsatzes mit Werkstätten (Jahresbericht 2025)." }
+    ],
+    "beleg": [5, 6, 7]
+  },
+  "zuletzt": [
+    { "datum": "2026-12-08", "art": "ergebnis", "text": "Erstes Quartal 2027: Umsatz plus 7,2 % auf 4,96 Mrd. $, Werkstattgeschäft in den USA plus 8,4 %; 8.081 Läden.", "beleg": [3] },
+    { "datum": "2026-10-26", "art": "chefwechsel", "text": "Finanzchef Jamere Jackson tritt zum 25.11.2026 zurück; die Suche nach einem Nachfolger läuft.", "beleg": [4] }
+  ],
   "belege": [
     { "titel": "AutoZone: Ergebnisse viertes Quartal und Geschäftsjahr 2026 (Form 8-K, Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/0000866787/000117184326006159/exh_991.htm", "abgerufen": "2026-12-06" },
     { "titel": "AutoZone: Jahresbericht an die Aktionäre für das Geschäftsjahr 2026 (Form ARS)", "url": "https://www.sec.gov/Archives/edgar/data/0000866787/000110465926119183/azo-20260829xars.pdf", "abgerufen": "2026-12-06" },
     { "titel": "AutoZone: Jahresbericht Geschäftsjahr 2026 (Form 10-K, Risikofaktoren)", "url": "https://www.sec.gov/Archives/edgar/data/866787/000110465926118791/azo-20260829x10k.htm", "abgerufen": "2026-12-09" },
     { "titel": "AutoZone: Ergebnisse erstes Quartal Geschäftsjahr 2027 (Form 8-K, Anlage 99.1, 08.12.2026)", "url": "https://www.sec.gov/Archives/edgar/data/866787/000117184326007951/exh_991.htm", "abgerufen": "2026-12-10" },
-    { "titel": "AutoZone: Rücktritt des Finanzchefs (Form 8-K, Item 5.02, 26.10.2026)", "url": "https://www.sec.gov/Archives/edgar/data/866787/000117184326006805/f8k_102326.htm", "abgerufen": "2026-12-10" }
+    { "titel": "AutoZone: Rücktritt des Finanzchefs (Form 8-K, Item 5.02, 26.10.2026)", "url": "https://www.sec.gov/Archives/edgar/data/866787/000117184326006805/f8k_102326.htm", "abgerufen": "2026-12-10" },
+    { "titel": "AutoZone: Jahresbericht Geschäftsjahr 2026 (Form 10-K, Item 1 Business, Competition, Customers)", "url": "https://www.sec.gov/Archives/edgar/data/866787/000110465926118791/azo-20260829x10k.htm", "abgerufen": "2026-12-13" },
+    { "titel": "O'Reilly Automotive: Jahresbericht 2025 (Form 10-K, Item 1 Competition, Stores)", "url": "https://www.sec.gov/Archives/edgar/data/898173/000089817326000009/orly-20251231x10k.htm", "abgerufen": "2026-12-13" },
+    { "titel": "Advance Auto Parts: Jahresbericht 2025 (Form 10-K, Item 1 Stores, Professional Sales)", "url": "https://www.sec.gov/Archives/edgar/data/1158449/000119312526051305/aap-20260103.htm", "abgerufen": "2026-12-13" }
   ]
 }

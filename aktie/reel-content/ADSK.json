@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "ADSK",
-  "stand": "2026-12-09",
+  "stand": "2026-12-13",
   "datenstand": "2026-10-31",
   "hook": "Fast jedes neue Gebäude entsteht zuerst als *Datei*.",
   "satz": "Autodesk vermietet Software, mit der Architekten, Ingenieure und Filmstudios Gebäude, Maschinen und Bilder am Rechner entwerfen.",
@@ -28,7 +28,7 @@
     "text": "6.743 von 7.206 Mio. $ Umsatz im Geschäftsjahr 2026 waren Abo-Erlöse. Das sind rund 94 %."
   },
   "staerken": [
-    { "icon": "star", "titel": "Branchenstandard", "kurz": "AutoCAD und Revit kennt fast jedes Büro.", "text": "Viele Planer lernen die Programme schon in der Ausbildung. Dateien in diesen Formaten werden zwischen Büros, Baufirmen und Behörden ausgetauscht." },
+    { "icon": "scale", "titel": "Hohe Bruttomarge", "kurz": "91 % Bruttomarge im Geschäftsjahr 2026.", "text": "Von 7.206 Mio. $ Umsatz blieben nach den Herstellungskosten 91,0 %. Seit dem Geschäftsjahr 2020 lag die Bruttomarge jedes Jahr über 90 %." },
     { "icon": "loop", "titel": "Wiederkehrende Erlöse", "kurz": "Abos wachsen weiter.", "text": "Fast der gesamte Umsatz stammt aus Abos. Im dritten Quartal des Geschäftsjahres 2027 (bis Ende Oktober 2026) stieg der Umsatz um 17 % auf 2,16 Mrd. $, davon 2,07 Mrd. $ aus Abos." },
     { "icon": "lock", "titel": "Hohe Wechselkosten", "kurz": "Ein Umstieg kostet Zeit und Schulung.", "text": "Wer jahrelang Pläne, Vorlagen und Abläufe in Autodesk-Programmen aufgebaut hat, müsste beim Wechsel Daten umziehen und Mitarbeiter neu schulen." }
   ],
@@ -43,6 +43,28 @@
     "richtig": 1,
     "text": "Bau und Architektur bringt rund 50 % des Umsatzes, AutoCAD etwa 25 %."
   },
+  "geschaeft": {
+    "schritte": [
+      { "icon": "users", "titel": "Wer zahlt", "text": "Bau-, Konstruktions- und Medienfirmen; über Händler laufen rund 37 % des Umsatzes." },
+      { "icon": "code", "titel": "Wofür", "text": "Programme für Bau, Konstruktion und Film: Bau und Architektur brachten 2026 rund 50 % des Umsatzes." },
+      { "icon": "loop", "titel": "Wie das Geld fließt", "text": "Abo für eine Laufzeit: 6.743 von 7.206 Mio. $ Umsatz 2026 waren Abo-Erlöse." }
+    ],
+    "beleg": [7, 0]
+  },
+  "burggraben": {
+    "fall": "klar",
+    "arten": ["wechselkosten"],
+    "satz": "Wer Pläne, Vorlagen und Abläufe in Autodesk-Programmen aufgebaut hat, müsste beim Wechsel alles umziehen: Bruttomarge seit 2020 über 90 %, 2026 bei 91 %.",
+    "vergleich": [
+      { "name": "Bentley Systems", "text": "Software für Infrastruktur-Ingenieure; laufende Erlöse (ARR) Ende 2025 bei 1,46 Mrd. $, Nettobindung 110 %." },
+      { "name": "Dassault Systèmes", "text": "Französischer Anbieter von Konstruktions-Software; 2025 waren 82 % der Softwareerlöse wiederkehrend." }
+    ],
+    "beleg": [7, 0, 8, 9]
+  },
+  "zuletzt": [
+    { "datum": "2026-11-24", "art": "ergebnis", "text": "Drittes Quartal 2027 (bis 31.10.2026): Umsatz 2,16 Mrd. $, plus 17 %; Abo-Erlöse 2,07 Mrd. $.", "beleg": [3] },
+    { "datum": "2026-08-03", "art": "uebernahme", "text": "Autodesk schließt die Übernahme von MaintainX ab; Kaufpreis laut 10-Q 3,54 Mrd. $ ohne erworbene Barmittel.", "beleg": [5, 2] }
+  ],
   "belege": [
     { "titel": "Autodesk: Ergebnisse viertes Quartal und Geschäftsjahr 2026 (Pressemitteilung, SEC 8-K)", "url": "https://www.sec.gov/Archives/edgar/data/769397/000076939726000010/q426pressrelease.htm", "abgerufen": "2026-12-06" },
     { "titel": "Autodesk, Inc. Announces Fiscal 2026 Fourth Quarter Results (Abdruck der Mitteilung)", "url": "https://www.barchart.com/story/news/452149/autodesk-inc-announces-fiscal-2026-fourth-quarter-results", "abgerufen": "2026-12-06" },
@@ -50,6 +72,9 @@
     { "titel": "Autodesk: Ergebnisse drittes Quartal Geschäftsjahr 2027 (Pressemitteilung, SEC 8-K, 24.11.2026)", "url": "https://www.sec.gov/Archives/edgar/data/769397/000076939726000069/q327pressrelease.htm", "abgerufen": "2026-12-09" },
     { "titel": "Autodesk: Vereinbarung zur Übernahme von MaintainX (Form 8-K, 28.05.2026)", "url": "https://www.sec.gov/Archives/edgar/data/769397/000121390026062125/ea0292483-8k_autodesk.htm", "abgerufen": "2026-12-09" },
     { "titel": "Autodesk: Abschluss der Übernahme von MaintainX (Form 8-K, 03.08.2026)", "url": "https://www.sec.gov/Archives/edgar/data/769397/000121390026084276/ea0300009-8k_autodesk.htm", "abgerufen": "2026-12-09" },
-    { "titel": "Autodesk: Anleihen über 1,0 Mrd. $ (Form 8-K, 10.09.2026)", "url": "https://www.sec.gov/Archives/edgar/data/769397/000119312526387877/d103766d8k.htm", "abgerufen": "2026-12-09" }
+    { "titel": "Autodesk: Anleihen über 1,0 Mrd. $ (Form 8-K, 10.09.2026)", "url": "https://www.sec.gov/Archives/edgar/data/769397/000119312526387877/d103766d8k.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Autodesk: Jahresbericht Geschäftsjahr 2026 (Form 10-K, Item 1 Business, Competition, Customers)", "url": "https://www.sec.gov/Archives/edgar/data/769397/000076939726000015/adsk-20260131.htm", "abgerufen": "2026-12-13" },
+    { "titel": "Bentley Systems: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung)", "url": "https://www.bentley.com/en/news/bsy-announces-q4-and-full-year-2025-results-and-2026-outlook/", "abgerufen": "2026-12-13" },
+    { "titel": "Dassault Systèmes: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung)", "url": "https://investor.3ds.com/news-releases/news-release-details/dassault-systemes-q4-revenue-growth-1-solid-operating-margin-and", "abgerufen": "2026-12-13" }
   ]
 }
