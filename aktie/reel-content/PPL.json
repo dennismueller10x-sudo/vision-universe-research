@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "PPL",
-  "stand": "2026-12-09",
+  "stand": "2026-12-13",
   "datenstand": "2026-09-30",
   "hook": "In Pennsylvania liefert PPL Strom, besitzt dort aber kein *Kraftwerk*.",
   "satz": "Ein Versorger mit drei regulierten Gebieten: Stromnetz in Pennsylvania, Kraftwerke und Netze in Kentucky, Strom und Gas in Rhode Island.",
@@ -56,9 +56,9 @@
   "staerken": [
     {
       "icon": "lock",
-      "titel": "Reguliertes Gebietsmonopol",
-      "kurz": "Tarife genehmigt die Aufsicht.",
-      "text": "Alle drei Sparten sind regulierte Versorger ohne direkten Wettbewerber im Netzgebiet. Zusammen beliefern sie mehr als 3,6 Millionen Kunden."
+      "titel": "Regulierte Tarife",
+      "kurz": "Die Aufsicht legt die Preise fest.",
+      "text": "Alle drei Sparten sind regulierte Versorger, die Aufsicht genehmigt ihre Tarife. Zusammen beliefern sie mehr als 3,6 Millionen Kunden, in Pennsylvania rund 1,5 Millionen."
     },
     {
       "icon": "gear",
@@ -91,6 +91,50 @@
       "titel": "Kohle in Kentucky",
       "kurz": "Umweltauflagen kosten Geld.",
       "text": "LG&E und KU betreiben Kohlekraftwerke. Seit 2010 wurden rund 1.500 Megawatt Kohleleistung stillgelegt. Auflagen für Abgase und Asche verursachen weitere Kosten."
+    }
+  ],
+  "geschaeft": {
+    "schritte": [
+      {
+        "icon": "users",
+        "titel": "Wer zahlt",
+        "text": "Mehr als 3,6 Mio. Strom- und Gaskunden in Pennsylvania, Kentucky und Rhode Island."
+      },
+      {
+        "icon": "bolt",
+        "titel": "Wofür",
+        "text": "Stromnetze, Kraftwerke in Kentucky sowie Strom- und Gasversorgung."
+      },
+      {
+        "icon": "scale",
+        "titel": "Wie das Geld fließt",
+        "text": "Tarife genehmigt die Aufsicht; Pennsylvania zuletzt rund 275 Mio. $ mehr im Jahr."
+      }
+    ],
+    "beleg": [
+      0,
+      6
+    ]
+  },
+  "burggraben": {
+    "fall": "nische",
+    "arten": [
+      "lizenz"
+    ],
+    "satz": "Die Aufsicht genehmigt PPLs Tarife: In Pennsylvania erlaubte sie ab 1. Juli 2026 rund 275 Mio. $ mehr Einnahmen im Jahr bei 1,5 Mio. Kunden.",
+    "beleg": [
+      6,
+      0
+    ]
+  },
+  "zuletzt": [
+    {
+      "datum": "2026-11-06",
+      "art": "ergebnis",
+      "text": "Drittes Quartal 2026: 367 Mio. $ Gewinn, 0,49 $ je Aktie; bereinigt 0,54 $ nach 0,48 $.",
+      "beleg": [
+        1
+      ]
     }
   ],
   "quiz": {
@@ -133,6 +177,11 @@
       "titel": "SEC: Meldungen von PPL Corp (10-Q)",
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0000922224&type=10-Q",
       "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Pennsylvania PUC: Entscheidung zum Tarifverfahren von PPL Electric (Pressemitteilung, 04.06.2026)",
+      "url": "https://www.puc.pa.gov/press-release/2026/puc-issues-decision-in-ppl-electric-rate-proceeding-06042026",
+      "abgerufen": "2026-12-13"
     }
   ]
 }

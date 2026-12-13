@@ -1,15 +1,24 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "RDDT",
-  "stand": "2026-12-09",
+  "stand": "2026-12-13",
   "datenstand": "2026-09-30",
   "hook": "Januar bis September 2026: schon *mehr* Umsatz als im ganzen Jahr 2025.",
   "satz": "Reddit betreibt ein Netzwerk aus Tausenden Themenforen und verdient an Anzeigen zwischen den Beiträgen sowie an Lizenzen für die Inhalte.",
   "karte": "Forennetzwerk mit Werbegeschäft",
   "bausteine": [
-    { "icon": "users", "name": "Foren" },
-    { "icon": "mega", "name": "Werbung" },
-    { "icon": "brain", "name": "Datenlizenzen" }
+    {
+      "icon": "users",
+      "name": "Foren"
+    },
+    {
+      "icon": "mega",
+      "name": "Werbung"
+    },
+    {
+      "icon": "brain",
+      "name": "Datenlizenzen"
+    }
   ],
   "schaetzfrage": {
     "frage": "57 % der täglichen Nutzer leben außerhalb der USA. Wie viel Umsatz kommt aus den USA?",
@@ -18,27 +27,143 @@
     "text": "1.785,6 von 2.202,5 Mio. $ Umsatz kamen 2025 aus den USA. International waren es 416,9 Mio. $."
   },
   "staerken": [
-    { "icon": "users", "titel": "Inhalte von der Gemeinschaft", "kurz": "Nutzer schreiben und moderieren.", "text": "Beiträge und Moderation kommen von Freiwilligen. Im vierten Quartal 2025 nutzten täglich 121,4 Millionen Menschen die Plattform, 19 % mehr als im Vorjahr." },
-    { "icon": "up", "titel": "Schnell wachsende Werbung", "kurz": "Plus 54 % im dritten Quartal 2026.", "text": "Im dritten Quartal 2026 brachte Werbung 847 Mio. $, 54 % mehr als ein Jahr zuvor. Von Januar bis September 2026 lag der Umsatz bei 2,36 Mrd. $, 2025 im ganzen Jahr bei 2,2 Mrd. $." },
-    { "icon": "brain", "titel": "Gefragte Daten", "kurz": "KI-Firmen zahlen für Zugriff.", "text": "Die übrigen Erlöse, vor allem aus Datenlizenzen, lagen 2025 bei rund 140 Mio. $ und wuchsen um 22 %." }
+    {
+      "icon": "users",
+      "titel": "Inhalte von der Gemeinschaft",
+      "kurz": "Nutzer schreiben und moderieren.",
+      "text": "Beiträge und Moderation kommen von Freiwilligen. Im vierten Quartal 2025 nutzten täglich 121,4 Millionen Menschen die Plattform, 19 % mehr als im Vorjahr."
+    },
+    {
+      "icon": "up",
+      "titel": "Schnell wachsende Werbung",
+      "kurz": "Plus 54 % im dritten Quartal 2026.",
+      "text": "Im dritten Quartal 2026 brachte Werbung 847 Mio. $, 54 % mehr als ein Jahr zuvor. Von Januar bis September 2026 lag der Umsatz bei 2,36 Mrd. $, 2025 im ganzen Jahr bei 2,2 Mrd. $."
+    },
+    {
+      "icon": "brain",
+      "titel": "Gefragte Daten",
+      "kurz": "KI-Firmen zahlen für Zugriff.",
+      "text": "Die übrigen Erlöse, vor allem aus Datenlizenzen, lagen 2025 bei rund 140 Mio. $ und wuchsen um 22 %."
+    }
   ],
   "risiken": [
-    { "icon": "mega", "titel": "Fast nur Werbung", "kurz": "Über 90 % des Umsatzes.", "text": "Rund 2,1 von 2,2 Mrd. $ Umsatz stammen aus Anzeigen. Kürzen Firmen ihre Werbebudgets, trifft das Reddit unmittelbar." },
-    { "icon": "search", "titel": "Besucher über Suchmaschinen", "kurz": "US-Nutzer im dritten Quartal 2026: −2 %.", "text": "Im dritten Quartal 2026 sank die Zahl der täglichen US-Nutzer um 2 % auf 50,7 Millionen. Reddit nennt Änderungen bei Suchmaschinen und KI-Zusammenfassungen als Grund für schwankende Besuche." },
-    { "icon": "globe", "titel": "Ausland bringt wenig Geld", "kurz": "61 % der Nutzer, 20 % vom Umsatz.", "text": "Im dritten Quartal 2026 lebten 79,6 der 130,3 Millionen täglichen Nutzer außerhalb der USA. Sie standen für 176 von 895 Mio. $ Umsatz." }
+    {
+      "icon": "mega",
+      "titel": "Fast nur Werbung",
+      "kurz": "Über 90 % des Umsatzes.",
+      "text": "Rund 2,1 von 2,2 Mrd. $ Umsatz stammen aus Anzeigen. Kürzen Firmen ihre Werbebudgets, trifft das Reddit unmittelbar."
+    },
+    {
+      "icon": "search",
+      "titel": "Besucher über Suchmaschinen",
+      "kurz": "US-Nutzer im dritten Quartal 2026: −2 %.",
+      "text": "Im dritten Quartal 2026 sank die Zahl der täglichen US-Nutzer um 2 % auf 50,7 Millionen. Reddit nennt Änderungen bei Suchmaschinen und KI-Zusammenfassungen als Grund für schwankende Besuche."
+    },
+    {
+      "icon": "globe",
+      "titel": "Ausland bringt wenig Geld",
+      "kurz": "61 % der Nutzer, 20 % vom Umsatz.",
+      "text": "Im dritten Quartal 2026 lebten 79,6 der 130,3 Millionen täglichen Nutzer außerhalb der USA. Sie standen für 176 von 895 Mio. $ Umsatz."
+    }
   ],
   "quiz": {
     "frage": "Womit verdient Reddit den größten Teil seines Geldes?",
-    "optionen": ["Abos der Nutzer", "Werbung", "Datenlizenzen"],
+    "optionen": [
+      "Abos der Nutzer",
+      "Werbung",
+      "Datenlizenzen"
+    ],
     "richtig": 1,
     "text": "Werbung brachte 2025 rund 2,1 Mrd. $, die übrigen Erlöse rund 140 Mio. $."
   },
   "belege": [
-    { "titel": "Reddit Reports Fourth Quarter and Full Year 2025 Results (Business Wire)", "url": "https://www.businesswire.com/news/home/20260205441801/en", "abgerufen": "2026-12-06" },
-    { "titel": "Reddit Reports Fourth Quarter and Full Year 2025 Results (FinancialContent)", "url": "https://www.financialcontent.com/article/bizwire-2026-2-5-reddit-reports-fourth-quarter-and-full-year-2025-results-announces-1-billion-share-repurchase-program", "abgerufen": "2026-12-06" },
-    { "titel": "Reddit: Mitschrift der Telefonkonferenz zum vierten Quartal 2025", "url": "https://s203.q4cdn.com/380862485/files/doc_financials/2025/q4/Reddit-Q4-25-Earnings-Call-Transcript.pdf", "abgerufen": "2026-12-06" },
-    { "titel": "Reddit: Quartalsbericht Form 10-Q zum 30.09.2026 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1713445/000171344526000116/rddt-20260930.htm", "abgerufen": "2026-12-09" },
-    { "titel": "Reddit: Ergebnisse drittes Quartal 2026 (Form 8-K, Anlage 99.1, 29.10.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1713445/000171344526000114/earningspressreleaseq326.htm", "abgerufen": "2026-12-09" },
-    { "titel": "Reddit: Wechsel des Chefjuristen (Form 8-K, 12.08.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1713445/000171344526000107/rddt-20260812.htm", "abgerufen": "2026-12-09" }
+    {
+      "titel": "Reddit Reports Fourth Quarter and Full Year 2025 Results (Business Wire)",
+      "url": "https://www.businesswire.com/news/home/20260205441801/en",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "Reddit Reports Fourth Quarter and Full Year 2025 Results (FinancialContent)",
+      "url": "https://www.financialcontent.com/article/bizwire-2026-2-5-reddit-reports-fourth-quarter-and-full-year-2025-results-announces-1-billion-share-repurchase-program",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "Reddit: Mitschrift der Telefonkonferenz zum vierten Quartal 2025",
+      "url": "https://s203.q4cdn.com/380862485/files/doc_financials/2025/q4/Reddit-Q4-25-Earnings-Call-Transcript.pdf",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "Reddit: Quartalsbericht Form 10-Q zum 30.09.2026 (SEC)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1713445/000171344526000116/rddt-20260930.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Reddit: Ergebnisse drittes Quartal 2026 (Form 8-K, Anlage 99.1, 29.10.2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1713445/000171344526000114/earningspressreleaseq326.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Reddit: Wechsel des Chefjuristen (Form 8-K, 12.08.2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1713445/000171344526000107/rddt-20260812.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Reddit: Jahresbericht Form 10-K zum 31.12.2025 (SEC)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1713445/000171344526000022/rddt-20251231.htm",
+      "abgerufen": "2026-12-13"
+    }
+  ],
+  "geschaeft": {
+    "schritte": [
+      {
+        "icon": "users",
+        "titel": "Wer zahlt",
+        "text": "Werbefirmen aller Größen; dazu Firmen, die Reddit-Inhalte lizenzieren."
+      },
+      {
+        "icon": "mega",
+        "titel": "Wofür",
+        "text": "Anzeigen zwischen Beiträgen in über 100.000 Communities; Zugriff auf Inhalte per Lizenz."
+      },
+      {
+        "icon": "loop",
+        "titel": "Wie das Geld fließt",
+        "text": "Werbung brachte 2,23 von 2,36 Mrd. $ in neun Monaten 2026; der Rest sind vor allem Lizenzen."
+      }
+    ],
+    "beleg": [
+      3,
+      6
+    ]
+  },
+  "burggraben": {
+    "fall": "nische",
+    "arten": [
+      "netzwerk"
+    ],
+    "satz": "Die Beiträge schreiben Nutzer selbst, nicht Reddit: über 22 Mrd. Kommentare in über 100.000 Communities; Bruttomarge im dritten Quartal 2026: 91,5 %.",
+    "beleg": [
+      6,
+      3
+    ]
+  },
+  "zuletzt": [
+    {
+      "datum": "2026-08-12",
+      "art": "chefwechsel",
+      "text": "Chefjurist Benjamin Lee tritt zum 14. September 2026 ab; Paul Cappuccio soll Chief Legal Officer werden.",
+      "beleg": [
+        5
+      ]
+    },
+    {
+      "datum": "2026-10-29",
+      "art": "ergebnis",
+      "text": "Drittes Quartal 2026: 895 Mio. $ Umsatz, davon 847 Mio. $ aus Werbung; 130,3 Mio. tägliche Nutzer.",
+      "beleg": [
+        3,
+        4
+      ]
+    }
   ]
 }
