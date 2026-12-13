@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "MTRN",
-  "stand": "2026-12-09",
+  "stand": "2026-12-13",
   "datenstand": "2026-10-02",
   "hook": "Ein Werkstoffhersteller mit der größten *Beryllium*-Erzmine der Welt.",
   "satz": "Materion stellt Speziallegierungen, Edelmetall-Werkstoffe und optische Bauteile her, die in Chips, Flugzeugen, Autos und Energietechnik stecken.",
@@ -42,10 +42,36 @@
     "richtig": 1,
     "text": "Performance Materials kam auf 127,2 Mio. $ Segment-EBITDA, obwohl Electronic Materials mehr Umsatz hatte."
   },
+  "geschaeft": {
+    "schritte": [
+      { "icon": "users", "titel": "Wer zahlt", "text": "Rund 800 Kunden aus Chips, Industrie, Luftfahrt und Auto; keiner brachte 2025 über 10 % Umsatz." },
+      { "icon": "gem", "titel": "Wofür", "text": "Beryllium- und Kupferlegierungen, Sputter-Targets für Chips und optische Filter." },
+      { "icon": "coin", "titel": "Wie das Geld fließt", "text": "Je gelieferter Werkstoff; Edelmetallpreise werden durchgereicht: 2025 Umsatz 1.786,6 Mio. $." }
+    ],
+    "beleg": [0, 1]
+  },
+  "burggraben": {
+    "fall": "nische",
+    "arten": ["kosten"],
+    "satz": "Materion baut in Utah selbst Beryllium-Erz ab: Laut USGS förderte 2025 in den USA nur eine Firma Bertrandit-Erz, dennoch lag die Betriebsmarge 2025 bei nur 6,1 %.",
+    "vergleich": [
+      { "name": "IBC Advanced Alloys", "text": "Nennt der Bericht als Wettbewerber bei Speziallegierungen." },
+      { "name": "NGK Insulators", "text": "Nennt der Bericht als Wettbewerber bei Speziallegierungen." }
+    ],
+    "begruendung": "Der Vorsprung gilt nur für Beryllium. Der Bericht nennt kein einzelnes Patent als wesentlich; Chips und Optik haben weitere Konkurrenten.",
+    "beleg": [0, 4, 5]
+  },
+  "zuletzt": [
+    { "datum": "2026-11-04", "art": "ergebnis", "text": "Drittes Quartal 2026: Umsatz 567,3 Mio. $ nach 444,8 Mio. $; höchster Halbleiter-Umsatz der Firmengeschichte.", "beleg": [3] },
+    { "datum": "2026-12-04", "art": "chefwechsel", "text": "Rechtschef Gregory Chemnitz geht zum 7. Dezember 2026 in den Ruhestand; Inchan Hwang folgt.", "beleg": [6] }
+  ],
   "belege": [
     { "titel": "Materion Corporation: Jahresbericht Form 10-K für das Geschäftsjahr 2025 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1104657/000110465726000011/mtrn-20251231.htm", "abgerufen": "2026-12-06" },
     { "titel": "Materion: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1104657/000110465726000006/q42025pressrelease.htm", "abgerufen": "2026-12-06" },
     { "titel": "Materion: Quartalsbericht Form 10-Q zum 02.10.2026 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1104657/000110465726000053/mtrn-20261002.htm", "abgerufen": "2026-12-09" },
-    { "titel": "Materion: Ergebnisse drittes Quartal 2026 (Pressemitteilung, SEC 8-K Exhibit 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/1104657/000110465726000049/q32026pressrelease.htm", "abgerufen": "2026-12-09" }
+    { "titel": "Materion: Ergebnisse drittes Quartal 2026 (Pressemitteilung, SEC 8-K Exhibit 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/1104657/000110465726000049/q32026pressrelease.htm", "abgerufen": "2026-12-09" },
+    { "titel": "SEC: Materion, Kennzahlen über die XBRL-Schnittstelle (Betriebsergebnis, Umsatz 2025)", "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001104657.json", "abgerufen": "2026-12-13" },
+    { "titel": "USGS: Mineral Commodity Summaries 2026, Beryllium", "url": "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-beryllium.pdf", "abgerufen": "2026-12-13" },
+    { "titel": "Materion: Form 8-K, Item 5.02, Wechsel des Rechtschefs (04.12.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1104657/000110465726000056/mtrn-20261204.htm", "abgerufen": "2026-12-13" }
   ]
 }
