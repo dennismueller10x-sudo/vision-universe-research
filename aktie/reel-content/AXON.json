@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "AXON",
-  "stand": "2026-12-09",
+  "stand": "2026-12-13",
   "datenstand": "2026-09-30",
   "hook": "Bekannt für den Taser, aber 43 % vom Umsatz sind *Software*.",
   "satz": "Axon rüstet Polizei und Sicherheitsbehörden mit Tasern, Körperkameras und einer Cloud-Software für Beweisvideos aus.",
@@ -42,9 +42,36 @@
     "richtig": 1,
     "text": "Software & Services brachte 2025 rund 1,20 Mrd. $, TASER 914 Mio. $."
   },
+  "geschaeft": {
+    "schritte": [
+      {"icon": "shield", "titel": "Wer zahlt", "text": "Vor allem Polizei und Behörden in den USA; kein Kunde steht für mehr als 10 % des Umsatzes."},
+      {"icon": "cloud", "titel": "Wofür", "text": "Taser, Körperkameras und die Cloud Axon Evidence, in der Videos als Beweise verwaltet werden."},
+      {"icon": "loop", "titel": "Wie das Geld fließt", "text": "Geräte einmalig (1,58 Mrd. $), Software und Services laufend (1,20 Mrd. $); Umsatz 2025: 2,78 Mrd. $"}
+    ],
+    "beleg": [0, 3]
+  },
+  "burggraben": {
+    "fall": "klar",
+    "arten": ["wechselkosten"],
+    "satz": "Kameras und Taser laden in Axons Cloud; wer dort Beweise führt, müsste Daten und Abläufe umziehen: wiederkehrende Umsätze 1,75 Mrd. $, Bestandskunden 126 % (Q3 2026).",
+    "vergleich": [
+      {"name": "Motorola Solutions", "text": "Bietet die Körperkameras V700 und VB400 samt Beweisverwaltung, dazu Funkgeräte und Kennzeichenerkennung."},
+      {"name": "Flock Safety", "text": "Fest installierte Kennzeichen-Kameras; Denver und Longmont schlossen 2026 laut OPB Verträge mit Axon als Ersatz."}
+    ],
+    "beleg": [3, 4, 5, 6]
+  },
+  "zuletzt": [
+    {"datum": "2026-11-05", "art": "ergebnis", "text": "Axon meldet für das dritte Quartal 2026 einen Umsatz von 909 Mio. $ (plus 28 %) und 15,8 Mrd. $ vertraglich vereinbarte Buchungen.", "beleg": [4]},
+    {"datum": "2026-11-05", "art": "sonstiges", "text": "Axon vereinbart eine weitere Minderheitsbeteiligung an Skydio über rund 1,2 Mrd. $, zum Teil in Axon-Aktien.", "beleg": [7]}
+  ],
   "belege": [
     { "titel": "Axon: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung, 24.02.2026)", "url": "https://www.prnewswire.com/news-releases/axon-reports-q4-2025-revenue-of-797-million-up-39-year-over-year-302696190.html", "abgerufen": "2026-12-06" },
     { "titel": "Axon reports Q4 2025 revenue of $797 million (Abdruck der Mitteilung)", "url": "https://finviz.com/news/322796/axon-reports-q4-2025-revenue-of-797-million-up-39-year-over-year", "abgerufen": "2026-12-06" },
-    { "titel": "Axon: Ergebnisse drittes Quartal 2026 und Beteiligung an Skydio (Mitteilung vom 05.11.2026)", "url": "https://finviz.com/news/417562/axon-reports-record-q3-2026-revenue-of-909-million-up-28-year-over-year", "abgerufen": "2026-12-09" }
+    { "titel": "Axon: Ergebnisse drittes Quartal 2026 und Beteiligung an Skydio (Mitteilung vom 05.11.2026)", "url": "https://finviz.com/news/417562/axon-reports-record-q3-2026-revenue-of-909-million-up-28-year-over-year", "abgerufen": "2026-12-09" },
+    {"titel": "Axon: Jahresbericht 2025 (Form 10-K, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1069183/000162828026011360/axon-20251231.htm", "abgerufen": "2026-12-13"},
+    {"titel": "Axon: Ergebnisse drittes Quartal 2026 (Anlage 99.1, SEC, 05.11.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1069183/000162828026071086/axon-20261105xex991.htm", "abgerufen": "2026-12-13"},
+    {"titel": "Motorola Solutions: Körperkameras und Beweisverwaltung (Firmenseite)", "url": "https://www.motorolasolutions.com/en_us/products/body-worn-cameras.html", "abgerufen": "2026-12-13"},
+    {"titel": "OPB: Flock-Konkurrenten und der Streit um Überwachungskameras (22.08.2026)", "url": "https://www.opb.org/article/2026/08/22/flock-competitors-seek-to-benefit-from-public-backlash/", "abgerufen": "2026-12-13"},
+    {"titel": "Axon: Beteiligung an Skydio (Form 8-K, 05.11.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1069183/000162828026071150/axon-20261105.htm", "abgerufen": "2026-12-13"}
   ]
 }

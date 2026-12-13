@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "CNC",
-  "stand": "2026-12-09",
+  "stand": "2026-12-13",
   "datenstand": "2026-09-30",
   "hook": "Ein Versicherer, dessen wichtigster Kunde der *Staat* ist.",
   "satz": "Ein US-Krankenversicherer, der vor allem staatlich finanzierte Programme für Geringverdiener und Ältere organisiert.",
@@ -72,7 +72,7 @@
       "icon": "health",
       "titel": "Stark in Staatsprogrammen",
       "kurz": "Medicaid ist das Kerngeschäft.",
-      "text": "Medicaid bringt 90,2 Mrd. $ Erlös. Bundesstaaten vergeben diese Verträge in Ausschreibungen, in denen Erfahrung zählt."
+      "text": "Medicaid bringt 90,2 Mrd. $ Erlös. Bundesstaaten vergeben diese Verträge in Ausschreibungen, in denen Qualität der Versorgung, Ärztenetz und Finanzkraft zählen."
     },
     {
       "icon": "dollar",
@@ -111,6 +111,54 @@
     "richtig": 1,
     "text": "Medicaid brachte 2025 rund 90,2 Mrd. $, fast die Hälfte der Gesamterlöse."
   },
+  "geschaeft": {
+    "schritte": [
+      {
+        "icon": "bank",
+        "titel": "Wer zahlt",
+        "text": "Meist Staaten und Bund: Monatspauschalen je Versichertem; dazu Beiträge im Marktplatz-Geschäft."
+      },
+      {
+        "icon": "health",
+        "titel": "Wofür",
+        "text": "Versicherungsschutz Ende 2025: Medicaid 12,5, Arzneiplan 8,1, Marktplatz 5,5 Mio. Mitglieder."
+      },
+      {
+        "icon": "loop",
+        "titel": "Wie das Geld fließt",
+        "text": "Pauschale im Voraus; Centene bezahlt Ärzte und Kliniken. Medicaid brachte 2025 57 % des Umsatzes."
+      }
+    ],
+    "beleg": [
+      3
+    ]
+  },
+  "burggraben": {
+    "fall": "nische",
+    "arten": [],
+    "satz": "Wer eine Medicaid-Ausschreibung gewinnt, versichert einen Staat meist ein bis fünf Jahre; Centene hatte Ende 2025 12,5 Mio. Medicaid-Mitglieder in 30 Staaten.",
+    "beleg": [
+      3
+    ]
+  },
+  "zuletzt": [
+    {
+      "datum": "2026-10-27",
+      "art": "ergebnis",
+      "text": "Centene meldet für das dritte Quartal 2026 einen Umsatz von 50,6 Mrd. $; Verlust 71 Mio. $, bereinigt Gewinn 290 Mio. $.",
+      "beleg": [
+        0
+      ]
+    },
+    {
+      "datum": "2026-08-17",
+      "art": "chefwechsel",
+      "text": "Christopher Neczypor soll zum 1. Januar 2027 Finanzchef werden; Andrew Asher geht zum Jahresende in den Ruhestand.",
+      "beleg": [
+        4
+      ]
+    }
+  ],
   "belege": [
     {
       "titel": "Centene Corporation Reports Third Quarter 2026 Results (Pressemitteilung, 27.10.2026, über finanznachrichten.de)",
@@ -126,6 +174,16 @@
       "titel": "SEC: Finanzdaten von Centene aus den Pflichtberichten (XBRL, inkl. 10-Q drittes Quartal 2026)",
       "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001071739.json",
       "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Centene: Jahresbericht 2025 (Form 10-K, Geschäft, Wettbewerb, Verträge)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1071739/000107173926000049/cnc-20251231.htm",
+      "abgerufen": "2026-12-13"
+    },
+    {
+      "titel": "Centene: Form 8-K vom 17.08.2026 (Finanzchef-Wechsel)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1071739/000107173926000165/cnc-20260812.htm",
+      "abgerufen": "2026-12-13"
     }
   ]
 }
