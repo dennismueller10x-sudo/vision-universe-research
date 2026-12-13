@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "MYRG",
-  "stand": "2026-12-09",
+  "stand": "2026-12-13",
   "datenstand": "2026-09-30",
   "hook": "Die Firma, die *Stromleitungen* baut, bevor irgendwo ein Licht angeht.",
   "satz": "Ein Elektro-Bauunternehmen, das Stromleitungen und Umspannwerke für Versorger baut und Gebäude wie Rechenzentren verkabelt.",
@@ -28,7 +28,7 @@
   "staerken": [
     { "icon": "clock", "titel": "Volles Auftragsbuch", "kurz": "3,68 Mrd. $ Aufträge Ende September 2026.", "text": "Ende September 2026 lagen Aufträge über 3,68 Mrd. $ vor, 38,2 % mehr als ein Jahr zuvor: rund 1,29 Mrd. $ für Netze und 2,39 Mrd. $ für Gebäude und Industrie." },
     { "icon": "bolt", "titel": "Mehr Strombedarf", "kurz": "Netze müssen ausgebaut werden.", "text": "Rechenzentren, Elektrifizierung und alte Leitungen sorgen dafür, dass Versorger mehr Geld in ihre Netze stecken. Davon lebt die größere Sparte." },
-    { "icon": "users", "titel": "Erfahrene Monteure", "kurz": "Fachleute sind knapp und gefragt.", "text": "Arbeit an Hochspannungsleitungen braucht geschulte Teams und Spezialgerät. Wer beides hat, wird von Versorgern immer wieder beauftragt." }
+    { "icon": "users", "titel": "Geschulte Facharbeiter", "kurz": "Rund 7.200 Facharbeiter.", "text": "Ende 2025 hatte MYR rund 9.000 Beschäftigte, davon etwa 7.200 Facharbeiter. Gerät, Fachkräfte und Fachwissen nennt der Jahresbericht als Hürden im Netzbau." }
   ],
   "risiken": [
     { "icon": "pct", "titel": "Dünne Marge", "kurz": "6,5 % operative Marge bis September 2026.", "text": "In den neun Monaten bis 30.09.2026 blieben von 100 $ Umsatz rund 6,50 $ als operativer Gewinn, 2025 waren es 4,60 $. Mehrkosten bei Festpreis-Projekten treffen das Ergebnis schnell." },
@@ -41,11 +41,36 @@
     "richtig": 1,
     "text": "Netze brachten 2,0 Mrd. $ von 3,66 Mrd. $ Umsatz, also rund 55 %."
   },
+  "geschaeft": {
+    "schritte": [
+      { "icon": "users", "titel": "Wer zahlt", "text": "Stromversorger und Netzbetreiber; im Gebäudegeschäft Bauherren und Generalunternehmer." },
+      { "icon": "bolt", "titel": "Wofür", "text": "Leitungen, Umspannwerke und Elektroinstallation, etwa für Rechenzentren; 2025 55 % aus Netzen." },
+      { "icon": "wallet", "titel": "Wie das Geld fließt", "text": "Festpreis (57 % des Umsatzes 2025) oder Abrechnung nach Aufwand; verbucht nach Baufortschritt." }
+    ],
+    "beleg": [1]
+  },
+  "burggraben": {
+    "fall": "keiner",
+    "arten": [],
+    "satz": "Laut Bericht läuft der Wettbewerb vor allem über den Preis; die Nettomarge lag 2020 bis 2025 zwischen 0,9 und 3,4 %, 2024 waren es nur 0,9 %.",
+    "worauf": [
+      { "icon": "clock", "titel": "Auftragsbestand", "text": "3,68 Mrd. $ Ende September 2026, 38,2 % mehr als ein Jahr zuvor." },
+      { "icon": "pct", "titel": "Festpreis-Verträge", "text": "57 % des Umsatzes 2025; Mehrkosten kann die Firma nicht immer weitergeben." },
+      { "icon": "users", "titel": "Fachkräfte und Gerät", "text": "Rund 7.200 Facharbeiter; Fachkräfte und schweres Gerät nennt der Bericht als Hürden im Netzbau." }
+    ],
+    "begruendung": "Der Bericht nennt Preis, Sicherheit und Zuverlässigkeit als Wettbewerbsgrund; kein Kunde stand für mehr als 10 % des Umsatzes, Mehrjahresmargen blieben niedrig.",
+    "beleg": [1, 2]
+  },
+  "zuletzt": [
+    { "datum": "2026-10-28", "art": "ergebnis", "text": "Drittes Quartal 2026: Umsatz 1,26 Mrd. $ nach 0,95 Mrd. $, Gewinn 60,0 Mio. $ nach 32,1 Mio. $.", "beleg": [2] },
+    { "datum": "2026-09-08", "art": "sonstiges", "text": "Neuer Kreditvertrag über fünf Jahre: 690 Mio. $ Rahmen plus Darlehen von 150 Mio. $ und 70 Mio. kanadischen Dollar.", "beleg": [5] }
+  ],
   "belege": [
     { "titel": "MYR Group: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung)", "url": "https://investor.myrgroup.com/node/16096", "abgerufen": "2026-12-09" },
     { "titel": "MYR Group: Jahresbericht 2025 (Form 10-K)", "url": "https://www.sec.gov/Archives/edgar/data/700923/000070092326000007/myrg-20251231.htm", "abgerufen": "2026-12-09" },
     { "titel": "MYR Group: Ergebnisse drittes Quartal 2026 (SEC 8-K Exhibit 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/700923/000070092326000051/myrg-2026930x8kxexx991.htm", "abgerufen": "2026-12-09" },
     { "titel": "MYR Group: Quartalsbericht zum 30.09.2026 mit Übernahme von Valley (Form 10-Q)", "url": "https://www.sec.gov/Archives/edgar/data/700923/000070092326000052/myrg-20260930.htm", "abgerufen": "2026-12-09" },
-    { "titel": "MYR Group: Vereinbarung zur Übernahme von Valley (SEC 8-K, 27.05.2026)", "url": "https://www.sec.gov/Archives/edgar/data/700923/000070092326000033/myrg-20260527.htm", "abgerufen": "2026-12-09" }
+    { "titel": "MYR Group: Vereinbarung zur Übernahme von Valley (SEC 8-K, 27.05.2026)", "url": "https://www.sec.gov/Archives/edgar/data/700923/000070092326000033/myrg-20260527.htm", "abgerufen": "2026-12-09" },
+    { "titel": "MYR Group: Neuer Kreditvertrag (SEC 8-K, Items 1.01 und 2.03, 08.09.2026)", "url": "https://www.sec.gov/Archives/edgar/data/700923/000070092326000047/myrg-20260908.htm", "abgerufen": "2026-12-13" }
   ]
 }

@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "FHI",
-  "stand": "2026-12-09",
+  "stand": "2026-12-13",
   "datenstand": "2026-09-30",
   "hook": "Ein Vermögensverwalter, der vor allem vom *Parken* von Geld lebt.",
   "satz": "Federated Hermes aus Pittsburgh verwaltet rund 884 Mrd. $ für Anleger, vor allem in Geldmarktfonds, dazu Aktien-, Anleihe- und Privatmarktfonds.",
@@ -44,11 +44,36 @@
     "richtig": 1,
     "text": "902,6 Mrd. $ verwaltetes Vermögen, davon 682,6 Mrd. $ in Geldmarktfonds und -mandaten."
   },
+  "geschaeft": {
+    "schritte": [
+      {"icon": "users", "titel": "Wer zahlt", "text": "Anleger über Vermittler (68 % des Vermögens) und Institute (25 %); über 11.000 Kunden."},
+      {"icon": "wallet", "titel": "Wofür", "text": "Fonds und Mandate; Geldmarkt macht 682,6 von 902,6 Mrd. $ verwaltetem Vermögen aus (2025)."},
+      {"icon": "pct", "titel": "Wie das Geld fließt", "text": "Gebühr als Anteil am Vermögen, täglich berechnet; Geldmarkt hat die niedrigsten Sätze."}
+    ],
+    "beleg": [5, 4]
+  },
+  "burggraben": {
+    "fall": "nische",
+    "arten": [],
+    "satz": "Geldmarktfonds haben die niedrigsten Gebühren je Dollar, also zählt Menge: 682,6 Mrd. $ im Geldmarkt, operative Marge 2025 28,5 %.",
+    "vergleich": [
+      {"name": "Fidelity Investments", "text": "Rang 1 bei US-Geldmarktfonds mit 1,77 Bio. $ (21,1 %), Stand 31.08.2026 laut Crane Data."},
+      {"name": "JPMorgan", "text": "Rang 2 bei US-Geldmarktfonds mit 970,5 Mrd. $ (11,6 %), Stand 31.08.2026 laut Crane Data."}
+    ],
+    "begruendung": "Federated Hermes liegt laut Crane Data auf Rang 6 (505,9 Mrd. $, 6,0 %; nur US-Fonds). Der Bericht nennt keine Wettbewerber und keinen Marktanteil.",
+    "beleg": [5, 6]
+  },
+  "zuletzt": [
+    {"datum": "2026-10-29", "art": "ergebnis", "text": "Drittes Quartal 2026: Umsatz 507,3 Mio. $ nach 469,4 Mio. $; verwaltetes Vermögen 884,4 Mrd. $.", "beleg": [0]},
+    {"datum": "2026-11-04", "art": "sonstiges", "text": "Umbau der Londoner Tochter: rund 200 Stellen fallen weg oder gehen in die USA, Kosten etwa 15 Mio. $.", "beleg": [3]}
+  ],
   "belege": [
     { "titel": "Federated Hermes: Ergebnisse drittes Quartal 2026 (Pressemitteilung, 8-K Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/1056288/000105628826000028/a991-2026q3earningspressre.htm", "abgerufen": "2026-12-09" },
     { "titel": "Federated Hermes: Quartalsbericht Form 10-Q zum 30.09.2026", "url": "https://www.sec.gov/Archives/edgar/data/1056288/000105628826000030/fhi-20260930.htm", "abgerufen": "2026-12-09" },
     { "titel": "Federated Hermes: Übernahme von 80 % an FCP abgeschlossen (Form 8-K, 09.04.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1056288/000105628826000011/fhi-20260409.htm", "abgerufen": "2026-12-09" },
     { "titel": "Federated Hermes: Umbau bei Federated Hermes Limited (Form 8-K, 04.11.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1056288/000105628826000033/fhi-20261104.htm", "abgerufen": "2026-12-09" },
-    { "titel": "Federated Hermes: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung, 8-K Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/1056288/000105628826000003/a991-2025q4earningspressre.htm", "abgerufen": "2026-12-09" }
+    { "titel": "Federated Hermes: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung, 8-K Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/1056288/000105628826000003/a991-2025q4earningspressre.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Federated Hermes: Jahresbericht 2025 (Form 10-K, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1056288/000105628826000007/fhi-20251231.htm", "abgerufen": "2026-12-13" },
+    { "titel": "Crane Data: Marktanteile US-Geldmarktfonds, Stand 31.08.2026 (09.09.2026)", "url": "https://cranedata.com/archives/all-articles/11507/", "abgerufen": "2026-12-13" }
   ]
 }

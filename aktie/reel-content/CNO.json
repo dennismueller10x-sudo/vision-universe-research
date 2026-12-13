@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "CNO",
-  "stand": "2026-12-09",
+  "stand": "2026-12-13",
   "datenstand": "2026-09-30",
   "hook": "Rund *4.600* Vertreter bringen Policen zu Amerikas Ruheständlern.",
   "satz": "Ein US-Versicherer, der Krankenzusatz-, Lebens- und Rentenversicherungen an Menschen mit mittlerem Einkommen kurz vor oder im Ruhestand verkauft.",
@@ -44,9 +44,34 @@
     "richtig": 1,
     "text": "Die Krankenversicherung brachte 2025 rund 1,96 Mrd. $ Umsatz, fast so viel wie Leben und Rente zusammen."
   },
+  "geschaeft": {
+    "schritte": [
+      {"icon": "users", "titel": "Wer zahlt", "text": "Menschen im oder kurz vor dem Ruhestand; 2025 flossen 4,6 Mrd. $ Beiträge ein."},
+      {"icon": "shield", "titel": "Wofür", "text": "Renten 42 %, Leben 21 %, Zusatzkranken 16 % und Pflege 6 % der Beiträge 2025."},
+      {"icon": "cal", "titel": "Wie das Geld fließt", "text": "Beiträge je Police; CNO legt das Geld an und zahlt Leistungen später, etwa Rente oder Pflege."}
+    ],
+    "beleg": [0]
+  },
+  "burggraben": {
+    "fall": "nische",
+    "arten": [],
+    "satz": "4.600 eigene Agenten in 230 Büros beraten persönlich; bei privaten Pflegepolicen war Bankers Life laut Umfrage 2024 Nr. 2 beim Neugeschäft (25,8 %).",
+    "vergleich": [
+      {"name": "Northwestern Mutual", "text": "Nennt der Bericht bei Pflegepolicen mit Vertreter-Vertrieb."},
+      {"name": "Mutual of Omaha", "text": "Nennt der Bericht bei Pflege- und Medicare-Zusatzpolicen sowie bei Direktleben."}
+    ],
+    "begruendung": "Nr. 1 bei Pflege hält 37,2 %. Bei Medicare-Zusatz ist CNO Nr. 7 (1,7 %); viele Wettbewerber haben bessere Ratings, der Wettbewerb läuft über Marketing, Service und Preis.",
+    "beleg": [0, 4]
+  },
+  "zuletzt": [
+    {"datum": "2026-11-13", "art": "sonstiges", "text": "CNO verlängert bis 13.11.2029 den Schutzplan für Verlustvorträge gegen Großaktionäre (Rights-Plan).", "beleg": [3]},
+    {"datum": "2026-10-29", "art": "ergebnis", "text": "Drittes Quartal 2026: Gewinn 161,1 Mio. $ (1,71 $ je Aktie); Prognose für das Betriebsergebnis je Aktie angehoben.", "beleg": [2]}
+  ],
   "belege": [
     { "titel": "CNO Financial Group: Jahresbericht Form 10-K 2025 (Sparten, Vertrieb, Risiken)", "url": "https://www.sec.gov/Archives/edgar/data/1224608/000122460826000017/cno-20251231.htm", "abgerufen": "2026-12-09" },
     { "titel": "CNO Financial Group: Quartalsbericht Form 10-Q zum 30.09.2026 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1224608/000122460826000074/cno-20260930.htm", "abgerufen": "2026-12-09" },
-    { "titel": "CNO Financial Group: Ergebnisse drittes Quartal 2026 (8-K, Exhibit 99.1, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1224608/000162828026068264/exhibit991-09302026earnings.htm", "abgerufen": "2026-12-09" }
+    { "titel": "CNO Financial Group: Ergebnisse drittes Quartal 2026 (8-K, Exhibit 99.1, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1224608/000162828026068264/exhibit991-09302026earnings.htm", "abgerufen": "2026-12-09" },
+    {"titel": "CNO Financial Group: 8-K vom 13.11.2026 (Rights-Plan zum Schutz von Verlustvorträgen)", "url": "https://www.sec.gov/Archives/edgar/data/1224608/000122460826000084/cno-20261113.htm", "abgerufen": "2026-12-13"},
+    {"titel": "SEC: CNO Financial, Kennzahlen über die XBRL-Schnittstelle (Margen 2019 bis 2025)", "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001224608.json", "abgerufen": "2026-12-13"}
   ]
 }
