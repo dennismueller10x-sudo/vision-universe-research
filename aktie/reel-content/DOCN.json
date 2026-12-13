@@ -1,15 +1,24 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "DOCN",
-  "stand": "2026-12-09",
+  "stand": "2026-12-13",
   "datenstand": "2026-09-30",
   "hook": "Die Cloud für Entwickler, die keinen *Konzern* im Rücken haben.",
   "satz": "Ein Cloud-Anbieter, der Server, Speicher und KI-Rechenleistung einfach und günstig an Entwickler und kleinere Firmen vermietet.",
   "karte": "Cloud für kleine Firmen",
   "bausteine": [
-    { "icon": "cloud", "name": "Server-Miete" },
-    { "icon": "brain", "name": "KI-Rechner" },
-    { "icon": "code", "name": "Entwickler" }
+    {
+      "icon": "cloud",
+      "name": "Server-Miete"
+    },
+    {
+      "icon": "brain",
+      "name": "KI-Rechner"
+    },
+    {
+      "icon": "code",
+      "name": "Entwickler"
+    }
   ],
   "schaetzfrage": {
     "frage": "Wie viel Prozent des Jahresumsatz-Tempos kamen Ende 2025 von KI-Kunden?",
@@ -18,28 +27,162 @@
     "text": "12 %: KI-Kunden standen im vierten Quartal 2025 für 120 Mio. $ hochgerechneten Jahresumsatz, 150 % mehr als ein Jahr zuvor."
   },
   "staerken": [
-    { "icon": "users", "titel": "Große Entwicklergemeinde", "kurz": "Über 4 Millionen aktive Entwickler.", "text": "Laut Unternehmen nutzen über 4 Millionen aktive Entwickler die Plattform. Viele fangen klein an und wachsen dann mit." },
-    { "icon": "brain", "titel": "KI-Geschäft wächst schnell", "kurz": "KI-Umsatztempo plus 288 %.", "text": "Im dritten Quartal 2026 lag der hochgerechnete Jahresumsatz mit KI-Kunden bei 376 Mio. $, 288 % mehr als ein Jahr zuvor. Der Gesamtumsatz stieg um 40 %." },
-    { "icon": "lock", "titel": "Große Kunden wachsen mit", "kurz": "Millionen-Kunden: 30 % vom Umsatz.", "text": "Kunden mit über 1 Mio. $ Jahresumsatz standen im dritten Quartal 2026 für 386 Mio. $ hochgerechneten Jahresumsatz, 273 % mehr als ein Jahr zuvor." }
+    {
+      "icon": "users",
+      "titel": "Große Entwicklergemeinde",
+      "kurz": "Über 4 Millionen aktive Entwickler.",
+      "text": "Laut Unternehmen nutzen über 4 Millionen aktive Entwickler die Plattform. Viele fangen klein an und wachsen dann mit."
+    },
+    {
+      "icon": "brain",
+      "titel": "KI-Geschäft wächst schnell",
+      "kurz": "KI-Umsatztempo plus 288 %.",
+      "text": "Im dritten Quartal 2026 lag der hochgerechnete Jahresumsatz mit KI-Kunden bei 376 Mio. $, 288 % mehr als ein Jahr zuvor. Der Gesamtumsatz stieg um 40 %."
+    },
+    {
+      "icon": "lock",
+      "titel": "Große Kunden wachsen mit",
+      "kurz": "Millionen-Kunden: 30 % vom Umsatz.",
+      "text": "Kunden mit über 1 Mio. $ Jahresumsatz standen im dritten Quartal 2026 für 386 Mio. $ hochgerechneten Jahresumsatz, 273 % mehr als ein Jahr zuvor."
+    }
   ],
   "risiken": [
-    { "icon": "users", "titel": "Riesige Wettbewerber", "kurz": "Amazon, Microsoft, Google.", "text": "Die großen Cloud-Konzerne haben viel mehr Geld für Rechenzentren und Chips. DigitalOcean muss sich über Einfachheit und Preis abheben." },
-    { "icon": "bank", "titel": "Ausbau kostet Kapital", "kurz": "Neue Aktien und Geräte-Leasing.", "text": "Im März 2026 gab DigitalOcean knapp 12 Mio. neue Aktien zu je 74,40 $ aus, später folgten eine Gerätefinanzierung bis 725 Mio. $ und ein Aktienprogramm bis 1 Mrd. $." },
-    { "icon": "chip", "titel": "Teure Bauteile", "kurz": "Speicher und Server werden teurer.", "text": "Höhere Kosten für Server-Bauteile und Arbeitsspeicher sowie Mieten für neue Rechenzentren drücken zunächst auf die Marge." }
+    {
+      "icon": "users",
+      "titel": "Riesige Wettbewerber",
+      "kurz": "Amazon, Microsoft, Google.",
+      "text": "Die großen Cloud-Konzerne haben viel mehr Geld für Rechenzentren und Chips. DigitalOcean muss sich über Einfachheit und Preis abheben."
+    },
+    {
+      "icon": "bank",
+      "titel": "Ausbau kostet Kapital",
+      "kurz": "Neue Aktien und Geräte-Leasing.",
+      "text": "Im März 2026 gab DigitalOcean knapp 12 Mio. neue Aktien zu je 74,40 $ aus, später folgten eine Gerätefinanzierung bis 725 Mio. $ und ein Aktienprogramm bis 1 Mrd. $."
+    },
+    {
+      "icon": "chip",
+      "titel": "Teure Bauteile",
+      "kurz": "Speicher und Server werden teurer.",
+      "text": "Höhere Kosten für Server-Bauteile und Arbeitsspeicher sowie Mieten für neue Rechenzentren drücken zunächst auf die Marge."
+    }
   ],
   "quiz": {
     "frage": "Wie viel Umsatz machte DigitalOcean im Jahr 2025?",
-    "optionen": ["Rund 90 Mio. $", "Rund 901 Mio. $", "Rund 9 Mrd. $"],
+    "optionen": [
+      "Rund 90 Mio. $",
+      "Rund 901 Mio. $",
+      "Rund 9 Mrd. $"
+    ],
     "richtig": 1,
     "text": "901 Mio. $, 15 % mehr als 2024. Für 2026 nennt die Firma (Stand November 2026) 1,208 bis 1,211 Mrd. $."
   },
+  "geschaeft": {
+    "schritte": [
+      {
+        "icon": "users",
+        "titel": "Wer zahlt",
+        "text": "Entwickler und kleine Firmen; rund 21.000 Kunden mit über 500 $ im Monat: 60 % des Umsatzes 2025."
+      },
+      {
+        "icon": "cloud",
+        "titel": "Wofür",
+        "text": "Server, Speicher und KI-Rechenleistung, die sich mieten lassen."
+      },
+      {
+        "icon": "cal",
+        "titel": "Wie das Geld fließt",
+        "text": "Nach Verbrauch, meist Monat für Monat; größere Kunden schließen Verträge mit Mindestumsatz."
+      }
+    ],
+    "beleg": [
+      7
+    ]
+  },
+  "burggraben": {
+    "fall": "keiner",
+    "arten": [],
+    "satz": "Die meisten Kunden zahlen Monat für Monat nach Verbrauch und können wechseln; die Nettobindung lag 2025 bei 100 % (2024: 98 %). Gegen AWS, Microsoft, Google zählt Preis.",
+    "worauf": [
+      {
+        "icon": "brain",
+        "titel": "KI-Nachfrage",
+        "text": "KI-Kunden: 376 Mio. $ hochgerechneter Jahresumsatz im dritten Quartal 2026, 288 % mehr als ein Jahr zuvor."
+      },
+      {
+        "icon": "users",
+        "titel": "Preis und Einfachheit",
+        "text": "Gegen AWS, Microsoft, Google und kleine Anbieter wie Vultr und Hetzner zählen laut Bericht Einfachheit, Preis, Leistung."
+      },
+      {
+        "icon": "chip",
+        "titel": "Kosten für Technik",
+        "text": "Teurere Server-Bauteile, Speicher und Mieten neuer Rechenzentren drücken zunächst auf die Marge."
+      }
+    ],
+    "begruendung": "Die Bruttomarge lag 2021 bis 2025 bei 57 bis 63 %, die operative Marge erst seit 2024 über 10 %; die meisten Kunden sind monatlich kündbar, die Nettobindung liegt bei 100 %.",
+    "beleg": [
+      7,
+      4
+    ]
+  },
+  "zuletzt": [
+    {
+      "datum": "2026-11-03",
+      "art": "ergebnis",
+      "text": "Drittes Quartal 2026: Umsatz 321,2 Mio. $ (plus 40 %), KI-Umsatztempo 376 Mio. $; Aktienprogramm bis 1 Mrd. $.",
+      "beleg": [
+        4
+      ]
+    },
+    {
+      "datum": "2026-09-10",
+      "art": "sonstiges",
+      "text": "Gerätefinanzierung mit MUFG bis 725 Mio. $ für den Ausbau der Rechenzentren vereinbart.",
+      "beleg": [
+        5
+      ]
+    }
+  ],
   "belege": [
-    { "titel": "DigitalOcean: Ergebnisse viertes Quartal und Geschäftsjahr 2025 (Mitschrift der Telefonkonferenz)", "url": "https://www.fool.com/earnings/call-transcripts/2026/02/24/digitalocean-docn-q4-2025-earnings-transcript/", "abgerufen": "2026-12-06" },
-    { "titel": "Built In: DigitalOcean Reports $901M in 2025 Revenue", "url": "https://builtin.com/articles/digitalocean-reports-901m-2025-revenue-raises-growth-outlook", "abgerufen": "2026-12-06" },
-    { "titel": "DigitalOcean: Pressemitteilung zum Geschäftsjahr 2025", "url": "https://www.businesswire.com/news/home/20260224714253/en", "abgerufen": "2026-12-06" },
-    { "titel": "DigitalOcean: Quartalsbericht 10-Q zum 30.09.2026", "url": "https://www.sec.gov/Archives/edgar/data/1582961/000162828026069141/docn-20260930.htm", "abgerufen": "2026-12-09" },
-    { "titel": "DigitalOcean: Ergebnisse drittes Quartal 2026 und Aktienprogramm bis 1 Mrd. $ (8-K, Pressemitteilung)", "url": "https://www.sec.gov/Archives/edgar/data/1582961/000162828026069125/a2026-q3dopressrelease.htm", "abgerufen": "2026-12-09" },
-    { "titel": "DigitalOcean: Gerätefinanzierung mit MUFG bis 725 Mio. $ (8-K, 10.09.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1582961/000110465926106704/tm2625205d1_8k.htm", "abgerufen": "2026-12-09" },
-    { "titel": "DigitalOcean: Aktienplatzierung mit 11.948.052 Aktien zu 74,40 $ (8-K, 24.03.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1582961/000110465926034746/tm269524d6_8k.htm", "abgerufen": "2026-12-09" }
+    {
+      "titel": "DigitalOcean: Ergebnisse viertes Quartal und Geschäftsjahr 2025 (Mitschrift der Telefonkonferenz)",
+      "url": "https://www.fool.com/earnings/call-transcripts/2026/02/24/digitalocean-docn-q4-2025-earnings-transcript/",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "Built In: DigitalOcean Reports $901M in 2025 Revenue",
+      "url": "https://builtin.com/articles/digitalocean-reports-901m-2025-revenue-raises-growth-outlook",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "DigitalOcean: Pressemitteilung zum Geschäftsjahr 2025",
+      "url": "https://www.businesswire.com/news/home/20260224714253/en",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "DigitalOcean: Quartalsbericht 10-Q zum 30.09.2026",
+      "url": "https://www.sec.gov/Archives/edgar/data/1582961/000162828026069141/docn-20260930.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "DigitalOcean: Ergebnisse drittes Quartal 2026 und Aktienprogramm bis 1 Mrd. $ (8-K, Pressemitteilung)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1582961/000162828026069125/a2026-q3dopressrelease.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "DigitalOcean: Gerätefinanzierung mit MUFG bis 725 Mio. $ (8-K, 10.09.2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1582961/000110465926106704/tm2625205d1_8k.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "DigitalOcean: Aktienplatzierung mit 11.948.052 Aktien zu 74,40 $ (8-K, 24.03.2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1582961/000110465926034746/tm269524d6_8k.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "DigitalOcean: Jahresbericht 2025 (Form 10-K, Item 1 Wettbewerb, Kunden, Preismodell)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1582961/000158296126000019/docn-20251231.htm",
+      "abgerufen": "2026-12-13"
+    }
   ]
 }

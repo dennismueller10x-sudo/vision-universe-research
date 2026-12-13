@@ -1,15 +1,24 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "NCLH",
-  "stand": "2026-12-09",
+  "stand": "2026-12-13",
   "datenstand": "2026-09-30",
   "hook": "Diese Schiffe sind zu *103 Prozent* ausgelastet.",
   "satz": "Die Reederei betreibt Kreuzfahrtschiffe unter den Marken Norwegian, Oceania und Regent und verdient an Tickets und an allem, was Gäste an Bord ausgeben.",
   "karte": "Kreuzfahrten in drei Marken",
   "bausteine": [
-    { "icon": "globe", "name": "Kreuzfahrten" },
-    { "icon": "food", "name": "Bordumsatz" },
-    { "icon": "star", "name": "Drei Marken" }
+    {
+      "icon": "globe",
+      "name": "Kreuzfahrten"
+    },
+    {
+      "icon": "food",
+      "name": "Bordumsatz"
+    },
+    {
+      "icon": "star",
+      "name": "Drei Marken"
+    }
   ],
   "schaetzfrage": {
     "frage": "Wie viel vom Umsatz kommt nicht aus Tickets, sondern von Ausgaben an Bord?",
@@ -18,27 +27,176 @@
     "text": "3,14 von 9,83 Mrd. $ Umsatz kamen 2025 aus Bordumsatz und Sonstigem, 6,69 Mrd. $ aus Tickets."
   },
   "staerken": [
-    { "icon": "up", "titel": "Volle Schiffe", "kurz": "Auslastung 2025: 103,5 %.", "text": "Über 100 % heißt: In vielen Kabinen reisen mehr als zwei Gäste. 2025 fuhren knapp 3 Millionen Passagiere mit." },
-    { "icon": "star", "titel": "Drei Marken, drei Preisklassen", "kurz": "Vom Familienurlaub bis Luxus.", "text": "Norwegian richtet sich an ein breites Publikum, Oceania und Regent an Gäste mit höherem Budget. Das verteilt das Geschäft auf mehrere Zielgruppen." },
-    { "icon": "food", "titel": "Geld an Bord", "kurz": "Fast jeder dritte Dollar.", "text": "Getränke, Ausflüge, Restaurants und Casino brachten 2025 rund 3,14 Mrd. $. Ist der Gast an Bord, gibt er dort weiter Geld aus." }
+    {
+      "icon": "up",
+      "titel": "Volle Schiffe",
+      "kurz": "Auslastung 2025: 103,5 %.",
+      "text": "Über 100 % heißt: In vielen Kabinen reisen mehr als zwei Gäste. 2025 fuhren knapp 3 Millionen Passagiere mit."
+    },
+    {
+      "icon": "star",
+      "titel": "Drei Marken, drei Preisklassen",
+      "kurz": "Vom Familienurlaub bis Luxus.",
+      "text": "Norwegian richtet sich an ein breites Publikum, Oceania und Regent an Gäste mit höherem Budget. Das verteilt das Geschäft auf mehrere Zielgruppen."
+    },
+    {
+      "icon": "food",
+      "titel": "Geld an Bord",
+      "kurz": "Fast jeder dritte Dollar.",
+      "text": "Getränke, Ausflüge, Restaurants und Casino brachten 2025 rund 3,14 Mrd. $. Ist der Gast an Bord, gibt er dort weiter Geld aus."
+    }
   ],
   "risiken": [
-    { "icon": "bank", "titel": "Hohe Schulden", "kurz": "15,1 Mrd. $ Schulden Ende September 2026.", "text": "Die Nettozinsen kosteten 2025 rund 954 Mio. $. Im Oktober 2026 nahm die Reederei weitere 950 Mio. $ über eine Anleihe mit 8,75 % Zins auf, fällig 2031." },
-    { "icon": "users", "titel": "Umbruch an der Spitze", "kurz": "Neuer Chef, neuer Verwaltungsrat.", "text": "Im Februar 2026 löste John W. Chidsey Harry Sommer als Chef ab. Nach einer Einigung mit dem aktivistischen Investor Elliott kamen Ende März fünf neue Mitglieder in den Verwaltungsrat." },
-    { "icon": "plane", "titel": "Urlaub ist verzichtbar", "kurz": "Preise je Gast unter Druck.", "text": "Kreuzfahrten hängen an der Reiselust. Im dritten Quartal 2026 sank der Nettoertrag je Kapazitätstag um 6,5 %. Flauten, Krankheiten oder Konflikte können Buchungen schnell bremsen." }
+    {
+      "icon": "bank",
+      "titel": "Hohe Schulden",
+      "kurz": "15,1 Mrd. $ Schulden Ende September 2026.",
+      "text": "Die Nettozinsen kosteten 2025 rund 954 Mio. $. Im Oktober 2026 nahm die Reederei weitere 950 Mio. $ über eine Anleihe mit 8,75 % Zins auf, fällig 2031."
+    },
+    {
+      "icon": "users",
+      "titel": "Umbruch an der Spitze",
+      "kurz": "Neuer Chef, neuer Verwaltungsrat.",
+      "text": "Im Februar 2026 löste John W. Chidsey Harry Sommer als Chef ab. Nach einer Einigung mit dem aktivistischen Investor Elliott kamen Ende März fünf neue Mitglieder in den Verwaltungsrat."
+    },
+    {
+      "icon": "plane",
+      "titel": "Urlaub ist verzichtbar",
+      "kurz": "Preise je Gast unter Druck.",
+      "text": "Kreuzfahrten hängen an der Reiselust. Im dritten Quartal 2026 sank der Nettoertrag je Kapazitätstag um 6,5 %. Flauten, Krankheiten oder Konflikte können Buchungen schnell bremsen."
+    }
   ],
   "quiz": {
     "frage": "Was bedeutet eine Auslastung von über 100 % bei Kreuzfahrten?",
-    "optionen": ["Mehr als 2 Gäste je Kabine", "Schiffe fahren doppelt", "Gäste schlafen an Deck"],
+    "optionen": [
+      "Mehr als 2 Gäste je Kabine",
+      "Schiffe fahren doppelt",
+      "Gäste schlafen an Deck"
+    ],
     "richtig": 0,
     "text": "Die Auslastung rechnet mit zwei Gästen je Kabine. Familien mit Kindern heben sie über 100 %."
   },
+  "geschaeft": {
+    "schritte": [
+      {
+        "icon": "users",
+        "titel": "Wer zahlt",
+        "text": "Urlauber, knapp 3 Millionen 2025; Ende 2025 lagen 3,2 Mrd. $ an Vorauszahlungen für Reisen vor."
+      },
+      {
+        "icon": "globe",
+        "titel": "Wofür",
+        "text": "Kreuzfahrt mit Kabine, Essen und Unterhaltung; an Bord kommen Casino, Getränke und Ausflüge dazu."
+      },
+      {
+        "icon": "wallet",
+        "titel": "Wie das Geld fließt",
+        "text": "Ticketpreis im Voraus, dazu Bordausgaben; Händler an Bord geben einen Anteil ihres Umsatzes ab."
+      }
+    ],
+    "beleg": [
+      6,
+      4
+    ]
+  },
+  "burggraben": {
+    "fall": "keiner",
+    "arten": [],
+    "satz": "Kreuzfahrten stehen im Preiswettbewerb mit Carnival, Royal Caribbean und Landurlaub; bei Überkapazität drohen Rabatte. Operative Marge 2025: 15,9 %.",
+    "worauf": [
+      {
+        "icon": "chart",
+        "titel": "Preis je Gast",
+        "text": "Nettoertrag je Kapazitätstag 2025: 301,10 $; im dritten Quartal 2026 sank er um 6,5 %."
+      },
+      {
+        "icon": "up",
+        "titel": "Auslastung",
+        "text": "Belegung 2025 bei 103,5 % (2024: 104,9 %); sinkt sie, drohen laut Bericht Rabatte."
+      },
+      {
+        "icon": "bank",
+        "titel": "Schiffe und Schulden",
+        "text": "17 neue Schiffe bis 2037 geplant; 15,1 Mrd. $ Schulden Ende September 2026."
+      }
+    ],
+    "begruendung": "Die Marge stieg nach dem Einbruch 2020 bis 2022 (operativ 2023: 10,9 %, 2025: 15,9 %), doch Kapazität und Preise der Wettbewerber entscheiden; ein Schutz ist nicht belegt.",
+    "beleg": [
+      6,
+      0
+    ]
+  },
+  "zuletzt": [
+    {
+      "datum": "2026-10-29",
+      "art": "ergebnis",
+      "text": "Drittes Quartal 2026: Umsatz 2,9 Mrd. $, Nettoertrag je Kapazitätstag minus 6,5 %; Prognose für das Gesamtjahr angehoben.",
+      "beleg": [
+        0
+      ]
+    },
+    {
+      "datum": "2026-10-29",
+      "art": "chefwechsel",
+      "text": "Meghan Montana wird ab 1. Januar 2027 Finanzchefin und folgt auf Mark Kempa.",
+      "beleg": [
+        7
+      ]
+    },
+    {
+      "datum": "2026-10-15",
+      "art": "sonstiges",
+      "text": "Neue Anleihe über 950 Mio. $ mit 8,75 % Zins, fällig 2031; Anleihe von 2028 wurde zurückgezahlt.",
+      "beleg": [
+        8
+      ]
+    }
+  ],
   "belege": [
-    { "titel": "Norwegian Cruise Line Holdings Reports Third Quarter 2026 Financial Results (Cruise Industry News)", "url": "https://cruiseindustrynews.com/cruise-news/2026/10/norwegian-cruise-line-holdings-reports-third-quarter-2026-financial-results/", "abgerufen": "2026-12-09" },
-    { "titel": "Norwegian Cruise Line Holdings: Quartalsbericht bis 30. September 2026 (Form 10-Q)", "url": "https://www.sec.gov/Archives/edgar/data/1513761/000110465926120217/nclh-20260930x10q.htm", "abgerufen": "2026-12-09" },
-    { "titel": "Norwegian Cruise Line Holdings Announces Board Refreshment (27.03.2026)", "url": "https://finviz.com/news/340527/norwegian-cruise-line-holdings-announces-board-refreshment", "abgerufen": "2026-12-09" },
-    { "titel": "Norwegian Cruise Line Holdings Appoints John W. Chidsey as President and Chief Executive Officer (12.02.2026)", "url": "https://finviz.com/news/309791/norwegian-cruise-line-holdings-appoints-john-w-chidsey-as-president-and-chief-executive-officer", "abgerufen": "2026-12-09" },
-    { "titel": "Norwegian Cruise Line Holdings: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Exhibit 99.1)", "url": "https://www.nclhltd.com/investors/sec-filings/all-sec-filings/content/0001171843-26-001220/exh_991.htm", "abgerufen": "2026-12-06" },
-    { "titel": "Norwegian Cruise Line Holdings Reports Fourth Quarter and Full Year 2025 Financial Results", "url": "https://finviz.com/news/326594/norwegian-cruise-line-holdings-reports-fourth-quarter-and-full-year-2025-financial-results", "abgerufen": "2026-12-06" }
+    {
+      "titel": "Norwegian Cruise Line Holdings Reports Third Quarter 2026 Financial Results (Cruise Industry News)",
+      "url": "https://cruiseindustrynews.com/cruise-news/2026/10/norwegian-cruise-line-holdings-reports-third-quarter-2026-financial-results/",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Norwegian Cruise Line Holdings: Quartalsbericht bis 30. September 2026 (Form 10-Q)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1513761/000110465926120217/nclh-20260930x10q.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Norwegian Cruise Line Holdings Announces Board Refreshment (27.03.2026)",
+      "url": "https://finviz.com/news/340527/norwegian-cruise-line-holdings-announces-board-refreshment",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Norwegian Cruise Line Holdings Appoints John W. Chidsey as President and Chief Executive Officer (12.02.2026)",
+      "url": "https://finviz.com/news/309791/norwegian-cruise-line-holdings-appoints-john-w-chidsey-as-president-and-chief-executive-officer",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Norwegian Cruise Line Holdings: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Exhibit 99.1)",
+      "url": "https://www.nclhltd.com/investors/sec-filings/all-sec-filings/content/0001171843-26-001220/exh_991.htm",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "Norwegian Cruise Line Holdings Reports Fourth Quarter and Full Year 2025 Financial Results",
+      "url": "https://finviz.com/news/326594/norwegian-cruise-line-holdings-reports-fourth-quarter-and-full-year-2025-financial-results",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "Norwegian Cruise Line Holdings: Jahresbericht 2025 (Form 10-K, Item 1 und Risikofaktoren)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1513761/000110465926022067/nclh-20251231x10k.htm",
+      "abgerufen": "2026-12-13"
+    },
+    {
+      "titel": "Norwegian Cruise Line Holdings: Wechsel im Finanzvorstand (Form 8-K, 29.10.2026, SEC)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1513761/000110465926119841/nclh-20261027x8k.htm",
+      "abgerufen": "2026-12-13"
+    },
+    {
+      "titel": "Norwegian Cruise Line Holdings: Anleihe über 950 Mio. $ und Kreditvertrag (Form 8-K, 15.10.2026, SEC)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1513761/000110465926116254/tm2627514d1_8k.htm",
+      "abgerufen": "2026-12-13"
+    }
   ]
 }
