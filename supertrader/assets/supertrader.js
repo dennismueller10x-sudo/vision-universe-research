@@ -1214,7 +1214,7 @@
       if (hd && p) hd.setPrice(p);
       /* Variante G: Box Vorbörse/Nachbörse unter dem Kurs, Kopf-Modus; Bezug ist der letzte Tagesschluss. */
       var b = r[0], n = b && b.close ? b.close.length : 0;
-      if (hd && n && window.VUDayChart && window.VUDayChart.attachHead) window.VUDayChart.attachHead(hd, sym, { value: b.close[n - 1], date: String(b.date[n - 1]).slice(0, 10) }, null);
+      if (hd && n && window.VUDayChart && window.VUDayChart.attachHead) window.VUDayChart.attachHead(hd, sym, { value: b.close[n - 1], date: String(b.date[n - 1]).slice(0, 10) }, null, { range: '1T' });
     }); });
     // Visual First (VU3): mit Setups steht die Hausstrategie hinter dem Planblock - Ein-/Ausstieg bleibt im ersten Bildschirm.
     if (t52Node && !entries.length) main.appendChild(t52Node);

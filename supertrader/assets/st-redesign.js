@@ -1185,7 +1185,7 @@
       headHost.classList.remove('st-r-pending-head');
       /* Vorläufiger Sitzungskurs, solange der amtliche Schluss der Sitzung fehlt (Owner-Lesart 11.12.2026, core/session-quote.js). */
       var SQ = window.VUCore && window.VUCore.SessionQuote;
-      if (window.VUDayChart && window.VUDayChart.attachHead) window.VUDayChart.attachHead(hd, sym, { value: lp.close, date: lp.date }, null);
+      if (window.VUDayChart && window.VUDayChart.attachHead) window.VUDayChart.attachHead(hd, sym, { value: lp.close, date: lp.date }, null, { range: '1T' });
       else if (SQ) SQ.attach(hd, sym);
       hd.setPrice({ value: lp.close, currency: lp.currency, changePct: isNum(prev) && prev > 0 ? (lp.close / prev - 1) * 100 : null, changeLabel: 'zum Vortag', kind: 'close', at: dShort(lp.date), date: lp.date });
     }).catch(function () { headApi.then(function (h) { if (h) h.setPrice(null); headHost.classList.remove('st-r-pending-head'); }); });

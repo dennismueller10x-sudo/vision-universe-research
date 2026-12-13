@@ -125,7 +125,7 @@
     ".vu-day-empty{margin:0;padding:24px 0;font-size:13px;opacity:.7;text-align:center}" +
     /* Box unter dem Kurs (Referenzbild Steuerung 12.12.2026). */
     ".vu-day-box{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:10px 0 0;padding:10px 14px;border-radius:14px;background:var(--vu-day-box,#141414);font-variant-numeric:tabular-nums;box-sizing:border-box;width:100%;flex:1 1 100%;max-width:520px}" +
-    ".vu-day-box[hidden]{display:none}" +
+    ".vu-day-box[hidden]{display:none}.vu-day-box{min-height:42px}.vu-day-box[data-pending] .vu-day-box-v b{opacity:.45}" +
     ".vu-day-box-k{font-size:13px;font-weight:650;color:var(--vu-day-box-k,#9a9da3)}" +
     ".vu-day-box-v{display:inline-flex;gap:10px;align-items:baseline;font-size:14px;font-weight:800;color:var(--vu-day-box-v,#fff)}" +
     ".vu-day-box-p{font-weight:800}.vu-day-box-p[data-dir=up]{color:var(--vu-day-live)}.vu-day-box-p[data-dir=down]{color:#ff5a4e}.vu-day-box-p[data-dir=flat]{color:var(--vu-day-box-k,#9a9da3)}" +
@@ -254,10 +254,16 @@
         if (first || ((rolling || st.box) && t - F.lastQuote >= dv().QUOTE_MS - 500)) jobs.push(quoteNow());
       }
       emit();
-      Promise.all(jobs).then(emit, emit).then(function () {
+      Promise.all(jobs).then(function () { F.ready = true; }, function () { F.ready = true; }).then(emit).then(function () {
         if (F.subs.length && !F.timer) F.timer = setTimeout(function () { round(false); }, dv().POINT_MS);
       });
     }
+    /* Ein Chart meldet sich an, nachdem der Kopf den Feed schon gestartet hat: sofort laden, was der Chart braucht (Tagesverlauf, Balken). */
+    F.kick = function () {
+      if (!F.st || F.starting) return;
+      if (F.timer) { clearTimeout(F.timer); F.timer = null; }
+      round(true);
+    };
     F.start = function () {
       if (F.timer || F.starting) return;
       F.starting = true;
@@ -338,6 +344,7 @@
     }
     F.charts++;
     var unsub = F.sub(draw);
+    F.kick();
     function scrub(e) {
       if (!geo || !model || !model.points.length) return;
       var s = box.querySelector("svg"), rect = s.getBoundingClientRect(), cx = ((e.touches ? e.touches[0].clientX : e.clientX) - rect.left) * geo.w / rect.width;
@@ -374,13 +381,20 @@
     var el = doc.querySelector('.vu-day-box[data-vu-day-box="' + F.symbol + '"]');
     if (el && o.head && !o.head.contains(el)) el = null;
     if (!el) { el = doc.createElement("div"); el.className = "vu-day-box"; el.hidden = true; el.setAttribute("data-vu-day-box", F.symbol); el.setAttribute("role", "status"); }
-    if (o.after && o.after.parentNode) o.after.parentNode.insertBefore(el, o.after.nextSibling); else if (o.into) o.into.appendChild(el);
-    var range = "1T", alive = true;
+    el.removeAttribute("style");   /* Platzhalter des frühen Kopfs (quant/app/stock-boot.js) trägt seine Maße inline, bis dieser Stil da ist */
+    if (o.after && o.after.parentNode && el.previousSibling !== o.after) o.after.parentNode.insertBefore(el, o.after.nextSibling); else if (!o.after && o.into) o.into.appendChild(el);
+    /* o.range: Zeitraum zu Beginn. Seiten mit Chart (Quant, Technical) übergeben null - die Zeile unter dem Kurs bleibt, bis der Chart
+       seinen Zeitraum meldet (sonst verschwände sie kurz und käme bei 1J wieder: Layout-Verschiebung, Ladezeit-Monitor 13.12.2026). */
+    var range = o.range === undefined ? "1T" : o.range, alive = true;
     function mark(st) {
       if (o.head) {
         o.head.setAttribute("data-vu-day-mode", dv().headMode(st));
         if (range === "1T") o.head.setAttribute("data-vu-day-1t", ""); else o.head.removeAttribute("data-vu-day-1t");
       }
+    }
+    function placeholder(st) {
+      el.innerHTML = '<span class="vu-day-box-k">' + (st.box === "pre" ? "Vorbörse" : "Nachbörse") + '</span><span class="vu-day-box-v"><b>–</b></span>';
+      el.hidden = false; el.setAttribute("data-kind", st.box); el.setAttribute("data-pending", "");
     }
     function draw() {
       if (!alive) return;
@@ -390,10 +404,15 @@
       if (!st) return;
       mark(st);
       var v = F.box();
-      if (!v) { el.hidden = true; el.innerHTML = ""; el.removeAttribute("data-kind"); }
-      else { el.innerHTML = boxHtml(v, o.currency); el.hidden = false; el.setAttribute("data-kind", v.kind); el.setAttribute("aria-label", v.label + " " + money(v.price, o.currency) + (v.changePct == null ? "" : " " + pct(v.changePct))); }
+      /* Bis der erste Abruf durch ist, hält die Box ihren Platz (Platzhalter), statt später den Inhalt nach unten zu schieben. */
+      if (!v && st.box && !F.ready && fetcher(true)) placeholder(st);
+      else if (!v) { el.hidden = true; el.innerHTML = ""; el.removeAttribute("data-kind"); el.removeAttribute("data-pending"); }
+      else { el.innerHTML = boxHtml(v, o.currency); el.hidden = false; el.setAttribute("data-kind", v.kind); el.removeAttribute("data-pending"); el.setAttribute("aria-label", v.label + " " + money(v.price, o.currency) + (v.changePct == null ? "" : " " + pct(v.changePct))); }
       if (o.onState) o.onState(st, v);
     }
+    /* Sofort (ohne Feiertagskalender) Platz und Kopf-Modus setzen; der Feed bestätigt oder korrigiert gleich danach. */
+    /* Platzhalter nur, wo die Kurse auch kommen können (freigegebene Herkunft; lokal und in der Vorschau nicht). */
+    if (dv() && !F.st) { var st0 = dv().state(now(), null); mark(st0); if (st0.box && fetcher(true)) placeholder(st0); }
     var unsub = F.sub(draw);
     function dispose() { alive = false; unsub(); if (el.parentNode) el.parentNode.removeChild(el); }
     return { el: el, feed: F, dispose: dispose, setOfficial: F.setOfficial, range: function () { return range; },
@@ -401,19 +420,21 @@
   }
 
   /**
-   * Gemeinsamer Aktienkopf (assets/stock-navigator.js#head) für Variante G, eine Zeile je Seite:
+   * Gemeinsamer Aktienkopf (assets/stock-navigator.js#head) für Variante G, eine Zeile je Seite. opts.range: "1T" für Köpfe ohne
+   * Chart (Fundamental, Hedgefonds, Supertrader); sonst setzt der Chart den Zeitraum über head.setRange.
    *  - Kurs: vorläufiger Hauptsitzungskurs, solange der amtliche Schluss der Sitzung fehlt (core/session-quote.js#attach),
    *  - Box „Vorbörse“/„Nachbörse“ direkt unter dem Kurs, Kopf-Modus sitzung/ruhe,
    *  - im 1T (Zeitraum des Charts über head.setRange) keine Zeile unter dem Kurs.
    * official: {value, date} (veröffentlichter Schluss, Bezug der Box); initial: Kurs, mit dem die Seite den Kopf gesetzt hat.
    */
-  function attachHead(head, ticker, official, initial) {
+  function attachHead(head, ticker, official, initial, opts) {
     if (!head || !head.el || head.__vuDayHead) return null;
     head.__vuDayHead = true;
     var SQ = root.VUCore && root.VUCore.SessionQuote;
     if (SQ && SQ.attach) { try { SQ.attach(head, ticker, initial || null, root.QuantShell ? { waitSource: 4000 } : undefined); } catch (e) { /* Kopf bleibt beim amtlichen Schluss */ } }
     var pb = head.el.querySelector(".vu-shead-pricebox");
-    var hb = headBox({ symbol: ticker, after: pb, head: head.el, currency: "USD", official: official });
+    var hb = headBox({ symbol: ticker, after: pb, head: head.el, currency: "USD", official: official,
+      range: opts && opts.range !== undefined ? opts.range : null });
     if (!hb) return null;
     if (typeof head.setRange === "function") {
       var sr = head.setRange;
