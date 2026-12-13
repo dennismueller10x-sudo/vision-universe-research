@@ -414,9 +414,9 @@ var series = detail.series || {}; if (detail.region === "EUROPE" && series.sourc
     var preisB = el("b", { class: "num", text: schluss ? alsAngezeigt(schluss[1], waehrung) : "" });
     var pctS = el("span", { class: "num " + C().toneClass(tagPct), text: isNum(tagPct) ? prozentGross(tagPct) : "" });
     var kopf = el("div", { class: "dx-chart-hero dx-chart-hero--c04 dx-chart-hero--g", "data-range": "1D" }, [
-      el("div", { class: "dx-chart-hero-preis" }, [preisB, pctS, el("span", { class: "dx-chart-hero-wort" })]),
-      /* Im 1T keine Zeile (Variante G), aber ihr Platz bleibt: beim Wechsel 1T/1W springt die Box nicht. */
-      el("div", { class: "dx-chart-hero-meta dx-chart-hero-meta--leer", "aria-hidden": "true" }, [el("span", { text: "\u00a0" })])]);
+      /* Im 1T keine Zeile (Variante G) und kein Leerraum dafür: die Box steht direkt unter dem Kurs wie in Quant. Der Sprung
+         beim Wechsel 1T/1W folgt einem Klick und zählt nicht zum CLS (hadRecentInput, Steuerung 13.12.2026). */
+      el("div", { class: "dx-chart-hero-preis" }, [preisB, pctS, el("span", { class: "dx-chart-hero-wort" })])]);
     chartBox.appendChild(kopf);
     chartKopfBox(state, kopf);
     var rahmen = el("div", { class: "dx-intraday dx-intraday--g" });
