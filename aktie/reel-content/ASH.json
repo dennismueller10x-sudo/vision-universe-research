@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "ASH",
-  "stand": "2026-12-09",
+  "stand": "2026-12-13",
   "datenstand": "2026-09-30",
   "hook": "Steckt in *Tabletten*, Zahnpasta und Wandfarbe, ohne dass es draufsteht.",
   "satz": "Ein Spezialchemie-Hersteller, dessen Zusatzstoffe Tabletten zusammenhalten und Cremes geschmeidig machen. Im November 2026 vereinbarte Clariant die Übernahme.",
@@ -28,7 +28,7 @@
     "text": "Von rund 2.800 Beschäftigten in 31 Ländern arbeiteten Ende September 2026 etwa 55 % außerhalb der USA."
   },
   "staerken": [
-    { "icon": "health", "titel": "Fester Platz in Arzneien", "kurz": "Hilfsstoffe für Tabletten und Biotech.", "text": "Ashland liefert Bindemittel, Zerfallshilfen und Überzüge für Tabletten sowie Stoffe für die Herstellung von Impfstoffen und Biotech-Arzneien." },
+    { "icon": "health", "titel": "Pharma wächst", "kurz": "Sechstes Quartal mit mehr Menge.", "text": "Der Pharma-Umsatz stieg im vierten Quartal 2026 um rund 6 %, das sechste Quartal in Folge mit höherer Menge. Life Sciences kam im Gesamtjahr auf 671 Mio. $ Umsatz." },
     { "icon": "globe", "titel": "Weltweite Kundschaft", "kurz": "Kunden in über 100 Ländern.", "text": "Die Produkte gehen an Pharma-, Kosmetik-, Lebensmittel- und Baustoffhersteller in mehr als 100 Ländern." },
     { "icon": "leaf", "titel": "Natürliche Rohstoffe", "kurz": "Viele Zutaten aus der Natur.", "text": "Besonders in der Körperpflege setzt Ashland auf naturbasierte und biologisch abbaubare Inhaltsstoffe, die Kosmetikhersteller zunehmend nachfragen." }
   ],
@@ -43,9 +43,34 @@
     "richtig": 2,
     "text": "Die Spezialzusätze für Farben und Bau kamen auf minus 12 Mio. $, Life Sciences auf plus 131 Mio. $."
   },
+  "geschaeft": {
+    "schritte": [
+      { "icon": "health", "titel": "Wer zahlt", "text": "Arznei-, Pflege-, Farben- und Baustoffhersteller; 2025 über die Hälfte außerhalb Nordamerikas." },
+      { "icon": "flask", "titel": "Wofür", "text": "Zusatzstoffe aus Zellulose und PVP: Bindemittel in Tabletten, Verdicker in Cremes und Farben." },
+      { "icon": "cal", "titel": "Wie das Geld fließt", "text": "Verkauf an Hersteller; 2026 Life Sciences 671, Körperpflege 592, Zusätze 504 Mio. $." }
+    ],
+    "beleg": [3, 1]
+  },
+  "burggraben": {
+    "fall": "keiner",
+    "arten": [],
+    "satz": "Der Bericht nennt einen stark zersplitterten Markt, in dem Leistung, Qualität und Preis zählen; operative Marge 2026 5,6 %, 2023 7,9 %.",
+    "worauf": [
+      { "icon": "health", "titel": "Pharma-Menge", "text": "Pharma-Umsatz im vierten Quartal 2026 plus rund 6 %, sechstes Quartal in Folge mit mehr Menge." },
+      { "icon": "building", "titel": "Verlustsparte", "text": "Spezialzusätze: 504 Mio. $ Umsatz, 12 Mio. $ operativer Verlust im Geschäftsjahr 2026." },
+      { "icon": "scale", "titel": "Übernahme", "text": "Clariant zahlt 74 $ je Aktie in bar; Abschluss braucht Aktionäre und Kartellfreigaben." }
+    ],
+    "begruendung": "Einzelne Sparten verdienen gut (Life Sciences 131 Mio. $ Gewinn bei 671 Mio. $ Umsatz), doch der Konzern kam seit 2019 nie über 13,9 % operative Marge.",
+    "beleg": [3, 0, 1, 2]
+  },
+  "zuletzt": [
+    { "datum": "2026-11-03", "art": "ergebnis", "text": "Geschäftsjahr 2026: Umsatz 1.863 Mio. $ nach 1.824 Mio. $, Life Sciences 671 Mio. $.", "beleg": [1] },
+    { "datum": "2026-11-29", "art": "uebernahme", "text": "Clariant vereinbart die Übernahme von Ashland für 74 $ je Aktie in bar; Aktionäre und Behörden müssen zustimmen.", "beleg": [2] }
+  ],
   "belege": [
     { "titel": "Ashland: Jahresbericht Geschäftsjahr 2026 (Form 10-K, Sparten, Beschäftigte, Risiken)", "url": "https://www.sec.gov/Archives/edgar/data/1674862/000119312526469716/ash-20260930.htm", "abgerufen": "2026-12-06" },
     { "titel": "Ashland: Ergebnisse viertes Quartal und Geschäftsjahr 2026 (Pressemitteilung)", "url": "https://www.sec.gov/Archives/edgar/data/1674862/000119312526445650/ash-ex99_1.htm", "abgerufen": "2026-12-06" },
-    { "titel": "Ashland: Fusionsvertrag mit Clariant (Form 8-K, 29.11.2026, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1674862/000119312526481015/d181196d8k.htm", "abgerufen": "2026-12-09" }
+    { "titel": "Ashland: Fusionsvertrag mit Clariant (Form 8-K, 29.11.2026, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1674862/000119312526481015/d181196d8k.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Ashland: Jahresbericht Geschäftsjahr 2025 (Form 10-K, Wettbewerb, Segmente, Kunden)", "url": "https://www.sec.gov/Archives/edgar/data/1674862/000119312525289248/ash-20250930.htm", "abgerufen": "2026-12-13" }
   ]
 }

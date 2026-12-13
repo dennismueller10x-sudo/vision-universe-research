@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "SEB",
-  "stand": "2026-12-09",
+  "stand": "2026-12-13",
   "datenstand": "2026-10-03",
   "hook": "Ein Schweinefleisch-Konzern, der mit *Getreide* mehr umsetzt als mit Fleisch.",
   "satz": "Ein Mischkonzern aus Schweinezucht, Getreidehandel mit Mühlen in Afrika und Südamerika, Containerschiffen, Biodiesel und Kraftwerksschiffen.",
@@ -41,7 +41,7 @@
   "staerken": [
     { "icon": "loop", "titel": "Alles aus einer Hand", "kurz": "Vom Ferkel bis zum Schlachtbetrieb.", "text": "Die Schweinesparte züchtet, mästet und schlachtet selbst. Die Getreidesparte kauft, verschifft und vermahlt die Ware mit eigenen Schiffen und Mühlen." },
     { "icon": "scale", "titel": "Breite Aufstellung", "kurz": "Sechs Sparten, viele Märkte.", "text": "Fleisch, Getreide, Fracht, Kraftstoffe und Strom laufen unabhängig voneinander. Bis Anfang Oktober 2026 machte Schweinefleisch 56 Mio. $ operativen Verlust, Biokraftstoffe 105 Mio. $ Gewinn." },
-    { "icon": "star", "titel": "Bekannte Marke Butterball", "kurz": "52,5 % am Truthahn-Hersteller.", "text": "Seaboard hält 52,5 % an Butterball, einem großen US-Anbieter von Truthahn. Die Beteiligung wird nur anteilig im Ergebnis erfasst." }
+    { "icon": "star", "titel": "Beteiligung an Butterball", "kurz": "52,5 % am Truthahn-Hersteller.", "text": "Seaboard hält 52,5 % an Butterball, einem US-Hersteller von Truthahn. Die Beteiligung wird nur anteilig im Ergebnis erfasst." }
   ],
   "risiken": [
     { "icon": "chart", "titel": "Schwankende Rohstoffpreise", "kurz": "Futter, Getreide und Fette.", "text": "Mais und Sojaschrot sind der größte Kostenblock der Schweinezucht. Die Sparte schwankt stark. Im dritten Quartal 2026 machte sie 80 Mio. $ Verlust, ein Jahr zuvor 58 Mio. $ Gewinn." },
@@ -54,6 +54,29 @@
     "richtig": 0,
     "text": "Seaboard hält 52,5 % an Butterball und erfasst die Beteiligung als eigene Sparte „Turkey“."
   },
+  "geschaeft": {
+    "schritte": [
+      { "icon": "globe", "titel": "Wer zahlt", "text": "Käufer in den USA und im Ausland, Strom an staatliche Verteiler; kein Kunde mit 10 % vom Umsatz." },
+      { "icon": "food", "titel": "Wofür", "text": "Schweinefleisch, Getreide, Mehl, Containerfracht, Biodiesel und Strom, dazu Anteil an Butterball." },
+      { "icon": "loop", "titel": "Wie das Geld fließt", "text": "Verkauf je Lieferung und Fracht je Sendung; Preise folgen Rohstoffmärkten und Frachtraten." }
+    ],
+    "beleg": [0]
+  },
+  "burggraben": {
+    "fall": "keiner",
+    "arten": [],
+    "satz": "Fleisch, Fracht und Biokraftstoffe konkurrieren laut Bericht über den Preis; die operative Marge lag 2019 bis 2025 zwischen minus 0,9 und 5,8 %.",
+    "worauf": [
+      { "icon": "chart", "titel": "Rohstoff- und Fleischpreise", "text": "Schweine-, Getreide- und Biodiesel-Preise bestimmen das Ergebnis; Schweinesparte im 3. Quartal 2026: 80 Mio. $ Verlust." },
+      { "icon": "scale", "titel": "Wettbewerb über den Preis", "text": "Biokraftstoffe konkurrieren vor allem über den Preis, Fracht über Preis, Fahrplan und Service." },
+      { "icon": "bank", "titel": "Staat und Politik", "text": "Strom geht meist an staatliche Verteiler; Biokraftstoffe hängen an Steuergutschriften und Quoten." }
+    ],
+    "begruendung": "Der Bericht nennt Preis als Hauptfaktor bei Biokraftstoffen und Fracht. Seaboard Foods lag 2025 laut S&P Global auf Platz drei der US-Schweinezucht.",
+    "beleg": [0, 1]
+  },
+  "zuletzt": [
+    { "datum": "2026-11-03", "art": "ergebnis", "text": "Drittes Quartal 2026: Umsatz 2.771 Mio. $ nach 2.540 Mio. $, Nettogewinn 28 Mio. $ nach 109 Mio. $.", "beleg": [3] }
+  ],
   "belege": [
     { "titel": "Seaboard Corporation: Jahresbericht 2025 (Form 10-K, Sparten und Umsatz nach Regionen)", "url": "https://www.sec.gov/Archives/edgar/data/88121/000008812126000012/seb-20251231x10k.htm", "abgerufen": "2026-12-06" },
     { "titel": "Seaboard Corporation: Quartalsbericht drittes Quartal 2026 (Form 10-Q, bis 03.10.2026)", "url": "https://www.sec.gov/Archives/edgar/data/88121/000008812126000067/seb-20261003x10q.htm", "abgerufen": "2026-12-09" },

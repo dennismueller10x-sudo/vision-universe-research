@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "NIC",
-  "stand": "2026-12-09",
+  "stand": "2026-12-13",
   "datenstand": "2026-09-30",
   "hook": "Eine Regionalbank, bei der jeder sechste Kredit-Dollar an *Bauernhöfe* geht.",
   "satz": "Eine Regionalbank aus Wisconsin, die Firmen, Landwirten und Privatkunden im Mittleren Westen der USA Kredite, Konten und Vermögensverwaltung bietet.",
@@ -44,11 +44,68 @@
     "richtig": 1,
     "text": "Nicolets Filialen liegen vor allem in Wisconsin, Michigan und Minnesota."
   },
+  "geschaeft": {
+    "schritte": [
+      {
+        "icon": "users",
+        "titel": "Wer zahlt",
+        "text": "Inhabergeführte Firmen, Landwirte und Privatkunden in Wisconsin, Michigan, Minnesota und Iowa."
+      },
+      {
+        "icon": "bank",
+        "titel": "Wofür",
+        "text": "Firmen- und Agrarkredite, Konten, Hypotheken und Vermögensverwaltung."
+      },
+      {
+        "icon": "pct",
+        "titel": "Wie das Geld fließt",
+        "text": "Zinsspanne zwischen Krediten und Einlagen (78 % der Erträge 2025), dazu Gebühren."
+      }
+    ],
+    "beleg": [
+      7,
+      0
+    ]
+  },
+  "burggraben": {
+    "fall": "nische",
+    "arten": [],
+    "satz": "Nicolet betreut inhabergeführte Firmen und Landwirte: Rang 5 bei Einlagen in Wisconsin (3,4 %), Rang 6 in Iowa (2,5 %); Gewinn 2025: 38 % der Erträge.",
+    "vergleich": [
+      {
+        "name": "U.S. Bank",
+        "text": "Rang 1 bei Einlagen in Wisconsin mit 16,3 % (FDIC, 30.06.2026)."
+      },
+      {
+        "name": "Associated Bank",
+        "text": "Rang 2 bei Einlagen in Wisconsin mit 13,1 % (FDIC, 30.06.2026)."
+      }
+    ],
+    "begruendung": "Der Bericht nennt Wettbewerber nur als Gruppen (Banken, Internetbanken, Kreditgenossenschaften), keine Marktanteile; Anteile aus FDIC-Daten. In Minnesota hält Nicolet nur 0,4 %.",
+    "beleg": [
+      5,
+      6,
+      7
+    ]
+  },
+  "zuletzt": [
+    {
+      "datum": "2026-10-20",
+      "art": "ergebnis",
+      "text": "Drittes Quartal 2026: Gewinn 63,7 Mio. $ (2,96 $ je Aktie) nach 41,7 Mio. $ (2,73 $); Einlagen 12,6 Mrd. $.",
+      "beleg": [
+        4
+      ]
+    }
+  ],
   "belege": [
     { "titel": "Nicolet Bankshares: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung, SEC 8-K)", "url": "https://www.sec.gov/Archives/edgar/data/1174850/000117485026000004/exhibit99_14q2025pressrele.htm", "abgerufen": "2026-12-06" },
     { "titel": "Business Wire: Nicolet Bankshares Inc. Completes Merger with MidWestOne Financial Group Inc.", "url": "https://www.businesswire.com/news/home/20260217276649/en/Nicolet-Bankshares-Inc.-Completes-Merger-with-MidWestOne-Financial-Group-Inc.", "abgerufen": "2026-12-06" },
     { "titel": "Nicolet Bankshares: Ergebnisse erstes Quartal 2026 (SEC 8-K)", "url": "https://www.sec.gov/Archives/edgar/data/0001174850/000117485026000093/exhibit99_11q2026pressrele.htm", "abgerufen": "2026-12-06" },
     { "titel": "Nicolet Bankshares: Quartalsbericht drittes Quartal 2026 (Form 10-Q)", "url": "https://www.sec.gov/Archives/edgar/data/1174850/000117485026000176/nic-20260930.htm", "abgerufen": "2026-12-09" },
-    { "titel": "Nicolet Bankshares: Ergebnisse drittes Quartal 2026 (8-K, Exhibit 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/1174850/000117485026000172/exhibit99_13q2026pressrele.htm", "abgerufen": "2026-12-09" }
+    { "titel": "Nicolet Bankshares: Ergebnisse drittes Quartal 2026 (8-K, Exhibit 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/1174850/000117485026000172/exhibit99_13q2026pressrele.htm", "abgerufen": "2026-12-09" },
+    {"titel": "FDIC Summary of Deposits: Einlagen in Wisconsin nach Bank, Stand 30.06.2026 (Abfrage der FDIC-Schnittstelle)", "url": "https://api.fdic.gov/banks/sod?filters=STALPBR%3A%22WI%22%20AND%20YEAR%3A2026&fields=CERT%2CNAMEFULL%2CDEPSUMBR&limit=10000", "abgerufen": "2026-12-13"},
+    {"titel": "FDIC Summary of Deposits: Einlagen in Iowa und Minnesota nach Bank, Stand 30.06.2026 (Abfrage der FDIC-Schnittstelle)", "url": "https://api.fdic.gov/banks/sod?filters=STALPBR%3A%22IA%22%20AND%20YEAR%3A2026&fields=CERT%2CNAMEFULL%2CDEPSUMBR&limit=10000", "abgerufen": "2026-12-13"},
+    {"titel": "Nicolet Bankshares: Jahresbericht 2025 (Form 10-K, Wettbewerb, Kundenkreis)", "url": "https://www.sec.gov/Archives/edgar/data/1174850/000117485026000077/nic-20251231.htm", "abgerufen": "2026-12-13"}
   ]
 }
