@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "CACC",
-  "stand": "2026-12-09",
+  "stand": "2026-12-13",
   "datenstand": "2026-09-30",
   "hook": "Der Autokredit für Menschen, denen die *Bank* Nein sagt.",
   "satz": "Ein Finanzierer aus Michigan, der Autohändlern Geld vorstreckt, damit auch Kunden mit schlechter Kreditgeschichte einen Gebrauchtwagen finanzieren können.",
@@ -41,10 +41,32 @@
     "richtig": 1,
     "text": "Es waren 337.411 Kredite mit zusammen 3.856,1 Mio. $ Auszahlung an die Händler."
   },
+  "geschaeft": {
+    "schritte": [
+      {"icon": "car", "titel": "Wer zahlt", "text": "Kunden mit schwacher Kreditgeschichte zahlen Raten; 79,5 % der Kredite 2025 unter FICO 650."},
+      {"icon": "store", "titel": "Wofür", "text": "Händler bekommen Geld für Kredite, mit denen Kunden Gebrauchtwagen bezahlen; 15.745 aktive Händler."},
+      {"icon": "loop", "titel": "Wie das Geld fließt", "text": "Zinsen und Gebühren auf die Raten; Händler im Portfolio-Programm (74,2 %) erhalten Restgeld später."}
+    ],
+    "beleg": [0]
+  },
+  "burggraben": {
+    "fall": "nische",
+    "arten": [],
+    "satz": "Im Portfolio-Programm (74,2 % der Kredite 2025) bekommen Händler einen Teil des Geldes erst, wenn Kunden zahlen. Nettomarge 2019 bis 2025: 11,5 bis 51,6 %.",
+    "begruendung": "Der Bericht nennt keine Wettbewerber, nur Gruppen: Händler mit eigener Finanzierung, Banken, Hersteller-Töchter, Kreditgenossenschaften; viele seien größer. Marktanteile fehlen, belegt ist nur die Händlerbasis.",
+    "beleg": [0, 3]
+  },
+  "zuletzt": [
+    {"datum": "2026-11-24", "art": "sonstiges", "text": "Neue Verbriefung über 800 Mio. $ mit Kosten von rund 6,2 % im Jahr; sie ersetzt teurere Schulden.", "beleg": [4]},
+    {"datum": "2026-10-29", "art": "ergebnis", "text": "Drittes Quartal 2026: Verlust 56,6 Mio. $, bereinigt Gewinn 135,5 Mio. $; Vergleich mit New York und Bundesstaaten.", "beleg": [2]},
+    {"datum": "2026-07-27", "art": "chefwechsel", "text": "Joseph Billante wird Finanzchef; Jay Martin geht in den Ruhestand.", "beleg": [5]}
+  ],
   "belege": [
     { "titel": "Credit Acceptance: Form 10-K für das Geschäftsjahr 2025 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/885550/000088555026000047/cacc-20251231.htm", "abgerufen": "2026-12-06" },
     { "titel": "Credit Acceptance Announces Fourth Quarter 2025 Results (Pressemitteilung)", "url": "https://seekingalpha.com/pr/20381782", "abgerufen": "2026-12-06" },
     { "titel": "Credit Acceptance Announces Third Quarter 2026 Results (Pressemitteilung, Vergleich mit New York und Bundesstaaten)", "url": "https://finviz.com/news/411990/credit-acceptance-announces-third-quarter-2026-results", "abgerufen": "2026-12-09" },
-    { "titel": "SEC: Credit Acceptance, Quartalsbericht Form 10-Q bis 30.09.2026 (Kennzahlen über die XBRL-Schnittstelle)", "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000885550.json", "abgerufen": "2026-12-09" }
+    { "titel": "SEC: Credit Acceptance, Quartalsbericht Form 10-Q bis 30.09.2026 (Kennzahlen über die XBRL-Schnittstelle)", "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000885550.json", "abgerufen": "2026-12-09" },
+    {"titel": "Credit Acceptance: 8-K vom 01.12.2026 (Verbriefung vom 24.11.2026)", "url": "https://www.sec.gov/Archives/edgar/data/885550/000088555026000214/cacc-20261124.htm", "abgerufen": "2026-12-13"},
+    {"titel": "Credit Acceptance: 8-K vom 10.06.2026 (Wechsel des Finanzchefs zum 27.07.2026)", "url": "https://www.sec.gov/Archives/edgar/data/885550/000088555026000130/cacc-20260605.htm", "abgerufen": "2026-12-13"}
   ]
 }

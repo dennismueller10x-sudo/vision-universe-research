@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "NSIT",
-  "stand": "2026-12-09",
+  "stand": "2026-12-13",
   "datenstand": "2026-09-30",
   "hook": "Ein IT-Händler, der mit *Dienstleistungen* das meiste Geld verdient.",
   "satz": "Insight beschafft für Firmen und Behörden Computer, Software und Cloud-Dienste von über 6.000 Herstellern und richtet die IT gleich mit ein.",
@@ -50,12 +50,37 @@
     "richtig": 1,
     "text": "Microsoft-Produkte brachten rund 17 % des Umsatzes. Kein anderer Hersteller kam auf 10 % oder mehr."
   },
+  "geschaeft": {
+    "schritte": [
+      {"icon": "users", "titel": "Wer zahlt", "text": "Firmen, Behörden und Bildungseinrichtungen bestellen ihre IT bei Insight."},
+      {"icon": "chip", "titel": "Wofür", "text": "Hardware 56 %, Software 23 %, Services 21 % vom Umsatz 2025, von über 6.000 Partnern."},
+      {"icon": "cal", "titel": "Wie das Geld fließt", "text": "Aufschlag auf Produkte (Bruttomarge 2025: 21,4 %); Cloud-Abos oft nur als Gebühr gezählt."}
+    ],
+    "beleg": [0, 6]
+  },
+  "burggraben": {
+    "fall": "keiner",
+    "arten": [],
+    "satz": "Insight steht im Preiswettbewerb: Der Bericht nennt Preis, Verfügbarkeit und Lieferzeit; operative Marge 2025 nur 4,1 %, Bruttomarge 21,4 %.",
+    "worauf": [
+      {"icon": "scale", "titel": "Dünne Marge", "text": "Operative Marge 2019 bis 2025 zwischen 3,1 und 4,6 %; Bruttomarge stieg von 14,7 auf 21,4 %."},
+      {"icon": "key", "titel": "Wenige Hersteller", "text": "Microsoft-Produkte brachten 2025 rund 17 % des Umsatzes, die fünf größten Hersteller etwa 50 %."},
+      {"icon": "search", "titel": "Wettbewerber auch Partner", "text": "Insight konkurriert mit CDW, SHI, Presidio und teils mit Herstellern wie Microsoft, Cisco, Dell."}
+    ],
+    "begruendung": "Der Bericht nennt Preis, Verfügbarkeit, Lieferzeit und Kredit als Grundlage des Wettbewerbs; mit Herstellern gibt es meist keine langfristigen Verträge. Die operative Marge lag 2019 bis 2025 bei 3,1 bis 4,6 %.",
+    "beleg": [0, 6]
+  },
+  "zuletzt": [
+    {"datum": "2026-11-19", "art": "sonstiges", "text": "Insight gibt eine Wandelanleihe über 750 Mio. $ aus, fällig 2031.", "beleg": [4]},
+    {"datum": "2026-11-05", "art": "ergebnis", "text": "Drittes Quartal 2026: Umsatz plus 22 % auf 2,4 Mrd. $, operativer Gewinn minus 26 % auf 68,7 Mio. $.", "beleg": [2]}
+  ],
   "belege": [
     { "titel": "Insight Enterprises: Jahresbericht Form 10-K für 2025 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/932696/000093269626000007/nsit-20251231.htm", "abgerufen": "2026-12-06" },
     { "titel": "Insight Enterprises: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung, SEC 8-K)", "url": "https://www.sec.gov/Archives/edgar/data/932696/000093269626000003/nsit-20260205xerx8kex991.htm", "abgerufen": "2026-12-06" },
     { "titel": "Insight Enterprises: Ergebnisse drittes Quartal 2026 (Exhibit 99.1 zum 8-K vom 05.11.2026)", "url": "https://www.sec.gov/Archives/edgar/data/932696/000093269626000076/nsit-20261105xerx8kex991.htm", "abgerufen": "2026-12-09" },
     { "titel": "Insight Enterprises: Quartalsbericht 10-Q zum 30.09.2026", "url": "https://www.sec.gov/Archives/edgar/data/932696/000093269626000081/nsit-20260930.htm", "abgerufen": "2026-12-09" },
     { "titel": "Insight Enterprises: 8-K vom 19.11.2026 (Wandelanleihe 2031)", "url": "https://www.sec.gov/Archives/edgar/data/932696/000093269626000089/nsit-20261119.htm", "abgerufen": "2026-12-09" },
-    { "titel": "Insight Enterprises: 8-K/A zum Chefwechsel (Jack Azagury ab 13.04.2026)", "url": "https://www.sec.gov/Archives/edgar/data/932696/000093269626000020/nsit-20251114.htm", "abgerufen": "2026-12-09" }
+    { "titel": "Insight Enterprises: 8-K/A zum Chefwechsel (Jack Azagury ab 13.04.2026)", "url": "https://www.sec.gov/Archives/edgar/data/932696/000093269626000020/nsit-20251114.htm", "abgerufen": "2026-12-09" },
+    {"titel": "SEC: Insight Enterprises, Kennzahlen über die XBRL-Schnittstelle (Margen 2019 bis 2025)", "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000932696.json", "abgerufen": "2026-12-13"}
   ]
 }

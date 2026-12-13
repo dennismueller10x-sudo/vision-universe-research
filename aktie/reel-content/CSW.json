@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "CSW",
-  "stand": "2026-12-09",
+  "stand": "2026-12-13",
   "hook": "Drei Viertel des Umsatzes kommen von Produkten für *Handwerker*.",
   "satz": "Ein Industriekonzern aus Dallas, der Spezialprodukte für Installateure von Klima-, Heizungs- und Sanitärtechnik sowie für Industrie und Gebäude herstellt.",
   "karte": "Zubehör für Handwerk und Industrie",
@@ -102,6 +102,29 @@
     "richtig": 2,
     "text": "Engineered Building Solutions: 1,2 Mio. $ Verlust, wegen einer Abschreibung von 15,6 Mio. $ auf eine Produktlinie."
   },
+  "geschaeft": {
+    "schritte": [
+      {"icon": "store", "titel": "Wer zahlt", "text": "Großhändler für Klima, Heizung und Sanitär; kein Kunde brachte 10 % vom Umsatz."},
+      {"icon": "gear", "titel": "Wofür", "text": "Spezialprodukte wie Rohrdichtmittel, Schmierstoffe und Rauch- und Brandschutz für Handwerker."},
+      {"icon": "cal", "titel": "Wie das Geld fließt", "text": "Lieferung an Händler in über 100 Ländern; Bruttomarge im Geschäftsjahr 2026: 41,9 %."}
+    ],
+    "beleg": [5, 6]
+  },
+  "burggraben": {
+    "fall": "nische",
+    "arten": ["marke"],
+    "satz": "Klima- und Sanitärhandwerker verlangen Produkte wie RectorSeal No. 5 beim Namen. Bruttomarge 2020 bis 2026: 40,9 bis 45,8 %, operative Marge 14,1 bis 20,6 %.",
+    "vergleich": [
+      {"name": "DiversiTech", "text": "Nennt der Bericht als Wettbewerber bei Zubehör für Klima und Heizung."},
+      {"name": "Oatey", "text": "Nennt der Bericht als Wettbewerber bei Sanitärprodukten."},
+      {"name": "Fuchs", "text": "Nennt der Bericht als Wettbewerber bei Spezialschmierstoffen."}
+    ],
+    "begruendung": "Der Bericht nennt Wettbewerber, aber keinen Marktanteil; er beschreibt bekannte Marken in einzelnen Nischen und Wettbewerb über Sortiment, Service und Preis. Darum nische, nicht klar.",
+    "beleg": [5, 6]
+  },
+  "zuletzt": [
+    {"datum": "2026-10-29", "art": "ergebnis", "text": "Zweites Quartal 2026/27: Umsatz 361,4 Mio. $, plus 30,5 %, davon 10,2 % aus eigener Kraft.", "beleg": [2]}
+  ],
   "belege": [
     {
       "titel": "CSW Industrials: Ergebnisse viertes Quartal und Geschäftsjahr 2026 (Form 8-K, Exhibit 99.1)",
@@ -127,7 +150,9 @@
       "titel": "SEC: Einreichungen CSW Industrials (submissions)",
       "url": "https://data.sec.gov/submissions/CIK0001624794.json",
       "abgerufen": "2026-12-09"
-    }
+    },
+    {"titel": "CSW Industrials: Jahresbericht Form 10-K für das Geschäftsjahr bis 31.03.2026 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1624794/000162479426000027/cswi-20260331.htm", "abgerufen": "2026-12-13"},
+    {"titel": "SEC: CSW Industrials, Kennzahlen über die XBRL-Schnittstelle (Margen 2020 bis 2026)", "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001624794.json", "abgerufen": "2026-12-13"}
   ],
   "datenstand": "2026-09-30"
 }
