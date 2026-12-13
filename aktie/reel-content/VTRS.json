@@ -1,23 +1,52 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "VTRS",
-  "stand": "2026-12-09",
+  "stand": "2026-12-13",
   "datenstand": "2026-09-30",
   "hook": "Viagra, Lipitor, EpiPen: alte Bekannte unter *einem* Dach.",
   "satz": "Viatris verkauft weltweit bekannte Marken-Medikamente, deren Patente meist abgelaufen sind, und dazu günstige Nachahmerpräparate.",
   "karte": "Altbekannte Marken und Generika",
   "bausteine": [
-    { "icon": "star", "name": "Marken" },
-    { "icon": "box", "name": "Generika" },
-    { "icon": "globe", "name": "Weltvertrieb" }
+    {
+      "icon": "star",
+      "name": "Marken"
+    },
+    {
+      "icon": "box",
+      "name": "Generika"
+    },
+    {
+      "icon": "globe",
+      "name": "Weltvertrieb"
+    }
   ],
   "geldquellen": {
     "gj": 2025,
     "items": [
-      { "name": "Industrieländer", "icon": "globe", "anteil": 60, "text": "Vor allem Nordamerika und Europa. 8.514,0 Mio. $ Umsatz, 5 % weniger als im Vorjahr." },
-      { "name": "Großraum China", "icon": "pin", "anteil": 16, "text": "China, Taiwan und Hongkong. 2.332,5 Mio. $ Umsatz, 8 % mehr als im Vorjahr." },
-      { "name": "Schwellenländer", "icon": "leaf", "anteil": 16, "text": "Asien, Lateinamerika, Afrika und Nahost. 2.210,1 Mio. $ Umsatz." },
-      { "name": "Japan und Ozeanien", "icon": "plane", "anteil": 8, "text": "Japan, Australien und Neuseeland. 1.193,8 Mio. $ Umsatz, 11 % weniger." }
+      {
+        "name": "Industrieländer",
+        "icon": "globe",
+        "anteil": 60,
+        "text": "Vor allem Nordamerika und Europa. 8.514,0 Mio. $ Umsatz, 5 % weniger als im Vorjahr."
+      },
+      {
+        "name": "Großraum China",
+        "icon": "pin",
+        "anteil": 16,
+        "text": "China, Taiwan und Hongkong. 2.332,5 Mio. $ Umsatz, 8 % mehr als im Vorjahr."
+      },
+      {
+        "name": "Schwellenländer",
+        "icon": "leaf",
+        "anteil": 16,
+        "text": "Asien, Lateinamerika, Afrika und Nahost. 2.210,1 Mio. $ Umsatz."
+      },
+      {
+        "name": "Japan und Ozeanien",
+        "icon": "plane",
+        "anteil": 8,
+        "text": "Japan, Australien und Neuseeland. 1.193,8 Mio. $ Umsatz, 11 % weniger."
+      }
     ]
   },
   "schaetzfrage": {
@@ -27,28 +56,170 @@
     "text": "9.184,0 von 14.250,4 Mio. $ Umsatz kamen 2025 aus Marken, nur 5.066,4 Mio. $ aus Generika."
   },
   "staerken": [
-    { "icon": "star", "titel": "Bekannte Marken", "kurz": "Namen, die Ärzte seit Jahren kennen.", "text": "Marken-Medikamente brachten 2025 rund 9.184 Mio. $, obwohl ihr Patentschutz meist längst abgelaufen ist. Im dritten Quartal 2026 wuchsen sie um 1 % auf 2.461,4 Mio. $." },
-    { "icon": "globe", "titel": "Breit über die Welt verteilt", "kurz": "Vier Regionen, kein Einzelmarkt.", "text": "40 % vom Umsatz kommen von außerhalb der Industrieländer-Sparte. Im Großraum China wuchs der Umsatz 2025 um 8 % und im dritten Quartal 2026 um 14 %." },
-    { "icon": "box", "titel": "Zukauf Pacira", "kurz": "Schmerzmittel EXPAREL dazu.", "text": "Am 17.11.2026 übernahm Viatris Pacira BioSciences mit dem Schmerzmittel EXPAREL für 36,50 $ je Aktie, insgesamt rund 1,69 Mrd. $, bezahlt aus der Kasse und mit kurzfristigen Krediten." }
+    {
+      "icon": "star",
+      "titel": "Bekannte Marken",
+      "kurz": "Namen, die Ärzte seit Jahren kennen.",
+      "text": "Marken-Medikamente brachten 2025 rund 9.184 Mio. $, obwohl ihr Patentschutz meist längst abgelaufen ist. Im dritten Quartal 2026 wuchsen sie um 1 % auf 2.461,4 Mio. $."
+    },
+    {
+      "icon": "globe",
+      "titel": "Breit über die Welt verteilt",
+      "kurz": "Vier Regionen, kein Einzelmarkt.",
+      "text": "40 % vom Umsatz kommen von außerhalb der Industrieländer-Sparte. Im Großraum China wuchs der Umsatz 2025 um 8 % und im dritten Quartal 2026 um 14 %."
+    },
+    {
+      "icon": "box",
+      "titel": "Zukauf Pacira",
+      "kurz": "Schmerzmittel EXPAREL dazu.",
+      "text": "Am 17.11.2026 übernahm Viatris Pacira BioSciences mit dem Schmerzmittel EXPAREL für 36,50 $ je Aktie, insgesamt rund 1,69 Mrd. $, bezahlt aus der Kasse und mit kurzfristigen Krediten."
+    }
   ],
   "risiken": [
-    { "icon": "factory", "titel": "Ärger mit Werken in Indien", "kurz": "Erst Indore, dann Nashik.", "text": "Ein FDA-Importstopp für das Werk Indore kostete 2025 rund 370 Mio. $ Umsatz. Nach FDA-Kritik ruht seit Oktober 2026 das Werk Nashik. Engpässe kosteten im 3. Quartal rund 100 Mio. $." },
-    { "icon": "down", "titel": "Unter dem Strich Verlust", "kurz": "Auch 2026 bisher im Minus.", "text": "2025 schrieb Viatris rund 2,9 Mrd. $ auf Firmenwerte ab, der Verlust lag bei 3.514,9 Mio. $. Von Januar bis September 2026 stand ein Nettoverlust von 267,7 Mio. $." },
-    { "icon": "pct", "titel": "Preisdruck bei Generika", "kurz": "Umsatz mit Generika sank um 8 %.", "text": "2025 sank der Generika-Umsatz um 8 %, Ende 2025 auch wegen neuer Konkurrenz in Nordamerika und Preisvorgaben in Japan. Im dritten Quartal 2026 sank er um 3 % auf 1.273,3 Mio. $." }
+    {
+      "icon": "factory",
+      "titel": "Ärger mit Werken in Indien",
+      "kurz": "Erst Indore, dann Nashik.",
+      "text": "Ein FDA-Importstopp für das Werk Indore kostete 2025 rund 370 Mio. $ Umsatz. Nach FDA-Kritik ruht seit Oktober 2026 das Werk Nashik. Engpässe kosteten im 3. Quartal rund 100 Mio. $."
+    },
+    {
+      "icon": "down",
+      "titel": "Unter dem Strich Verlust",
+      "kurz": "Auch 2026 bisher im Minus.",
+      "text": "2025 schrieb Viatris rund 2,9 Mrd. $ auf Firmenwerte ab, der Verlust lag bei 3.514,9 Mio. $. Von Januar bis September 2026 stand ein Nettoverlust von 267,7 Mio. $."
+    },
+    {
+      "icon": "pct",
+      "titel": "Preisdruck bei Generika",
+      "kurz": "Umsatz mit Generika sank um 8 %.",
+      "text": "2025 sank der Generika-Umsatz um 8 %, Ende 2025 auch wegen neuer Konkurrenz in Nordamerika und Preisvorgaben in Japan. Im dritten Quartal 2026 sank er um 3 % auf 1.273,3 Mio. $."
+    }
   ],
   "quiz": {
     "frage": "In welcher Region wuchs der Umsatz 2025?",
-    "optionen": ["Industrieländer", "Japan und Ozeanien", "Großraum China"],
+    "optionen": [
+      "Industrieländer",
+      "Japan und Ozeanien",
+      "Großraum China"
+    ],
     "richtig": 2,
     "text": "In China stieg der Umsatz um 8 % auf 2.332,5 Mio. $. Die anderen drei Regionen gingen zurück."
   },
   "belege": [
-    { "titel": "Viatris Reports Fourth-Quarter and Full-Year 2025 Financial Results (BioSpace, Pressemitteilung)", "url": "https://www.biospace.com/press-releases/viatris-reports-fourth-quarter-and-full-year-2025-financial-results", "abgerufen": "2026-12-06" },
-    { "titel": "Viatris Inc.: Jahresbericht 2025 (SEC Form 10-K)", "url": "https://www.sec.gov/Archives/edgar/data/1792044/000179204426000013/vtrs-20251231.htm", "abgerufen": "2026-12-06" },
-    { "titel": "Viatris Inc.: Quartalsbericht Form 10-Q zum 30.09.2026 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1792044/000179204426000057/vtrs-20260930.htm", "abgerufen": "2026-12-09" },
-    { "titel": "Viatris: Ergebnis drittes Quartal 2026 (Pressemitteilung, Form 8-K, 05.11.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1792044/000179204426000053/exhibit991-3q26earningsrel.htm", "abgerufen": "2026-12-09" },
-    { "titel": "Viatris: Übernahme von Pacira BioSciences abgeschlossen (Form 8-K, 17.11.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1792044/000114036126044356/ef20085674_8k.htm", "abgerufen": "2026-12-09" },
-    { "titel": "Viatris: Rücktritt der Finanzchefin, Übergangs-CFO (Form 8-K, 04.05.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1792044/000114036126018887/ef20072373_8k.htm", "abgerufen": "2026-12-09" },
-    { "titel": "Viatris: Umbauprogramm mit bis zu 10 % Stellenabbau (Form 8-K, 26.02.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1792044/000179204426000010/vtrs-20260223.htm", "abgerufen": "2026-12-09" }
+    {
+      "titel": "Viatris Reports Fourth-Quarter and Full-Year 2025 Financial Results (BioSpace, Pressemitteilung)",
+      "url": "https://www.biospace.com/press-releases/viatris-reports-fourth-quarter-and-full-year-2025-financial-results",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "Viatris Inc.: Jahresbericht 2025 (SEC Form 10-K)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1792044/000179204426000013/vtrs-20251231.htm",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "Viatris Inc.: Quartalsbericht Form 10-Q zum 30.09.2026 (SEC)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1792044/000179204426000057/vtrs-20260930.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Viatris: Ergebnis drittes Quartal 2026 (Pressemitteilung, Form 8-K, 05.11.2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1792044/000179204426000053/exhibit991-3q26earningsrel.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Viatris: Übernahme von Pacira BioSciences abgeschlossen (Form 8-K, 17.11.2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1792044/000114036126044356/ef20085674_8k.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Viatris: Rücktritt der Finanzchefin, Übergangs-CFO (Form 8-K, 04.05.2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1792044/000114036126018887/ef20072373_8k.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Viatris: Umbauprogramm mit bis zu 10 % Stellenabbau (Form 8-K, 26.02.2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1792044/000179204426000010/vtrs-20260223.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Viatris: Fusionsvertrag mit Pacira BioSciences, 36,50 $ je Aktie (Form 8-K, 08.10.2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1792044/000114036126039024/ef20083514_8k.htm",
+      "abgerufen": "2026-12-13"
+    }
+  ],
+  "geschaeft": {
+    "schritte": [
+      {
+        "icon": "users",
+        "titel": "Wer zahlt",
+        "text": "Großhändler, Apotheken, Kliniken und Staaten; Cencora allein stand für 11 % vom Umsatz 2025."
+      },
+      {
+        "icon": "box",
+        "titel": "Wofür",
+        "text": "Marken-Medikamente (9.184 Mio. $ 2025) und Generika (5.066 Mio. $) in mehr als 165 Ländern."
+      },
+      {
+        "icon": "wallet",
+        "titel": "Wie das Geld fließt",
+        "text": "Verkauf an Großhändler; Rabatte, Rückvergütungen und Retouren mindern den Erlös."
+      }
+    ],
+    "beleg": [
+      1,
+      0
+    ]
+  },
+  "burggraben": {
+    "fall": "keiner",
+    "arten": [],
+    "satz": "Viele Viatris-Medikamente sind Nachahmer oder alte Marken; laut Jahresbericht wählen Ausschreibungen oft das niedrigste Gebot. Operative Marge 2025: minus 19 %.",
+    "worauf": [
+      {
+        "icon": "pct",
+        "titel": "Preisdruck",
+        "text": "Laut Jahresbericht wählen Ausschreibungen oft das niedrigste Gebot; Generika-Umsatz im 3. Quartal 2026 minus 3 %."
+      },
+      {
+        "icon": "users",
+        "titel": "Wenige Abnehmer",
+        "text": "Cencora stand 2025 für 11 % vom Umsatz, dazu kommen weitere große Großhändler."
+      },
+      {
+        "icon": "factory",
+        "titel": "Werke und Zukauf",
+        "text": "Importstopp für Indore betrifft 11 Produkte; der Pacira-Kauf (1,69 Mrd. $) muss sich erst tragen."
+      }
+    ],
+    "beleg": [
+      1,
+      3
+    ]
+  },
+  "zuletzt": [
+    {
+      "datum": "2026-11-17",
+      "art": "uebernahme",
+      "text": "Viatris schließt die Übernahme von Pacira BioSciences ab, 36,50 $ je Aktie in bar.",
+      "beleg": [
+        4
+      ]
+    },
+    {
+      "datum": "2026-10-08",
+      "art": "uebernahme",
+      "text": "Viatris schließt mit Pacira BioSciences einen Fusionsvertrag über 36,50 $ je Aktie in bar.",
+      "beleg": [
+        7
+      ]
+    },
+    {
+      "datum": "2026-11-05",
+      "art": "ergebnis",
+      "text": "Drittes Quartal 2026: Umsatz 3.749,5 Mio. $ nach 3.759,9 Mio. $, Nettoverlust 325,3 Mio. $.",
+      "beleg": [
+        3
+      ]
+    }
   ]
 }
