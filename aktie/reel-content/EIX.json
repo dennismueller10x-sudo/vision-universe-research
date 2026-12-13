@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "EIX",
-  "stand": "2026-12-09",
+  "stand": "2026-12-13",
   "datenstand": "2026-09-30",
   "hook": "Das größte Risiko dieses Stromversorgers ist ein *Funke*.",
   "satz": "Die Muttergesellschaft von Southern California Edison, die 15 Millionen Menschen in Süd-, Zentral- und Küstenkalifornien mit Strom beliefert.",
@@ -18,7 +18,7 @@
     "text": "Die Aufsicht genehmigte im Januar 2025 einen Vergleich: 60 %, rund 1,6 von 2,7 Mrd. $ nicht versicherter Verluste."
   },
   "staerken": [
-    { "icon": "lock", "titel": "Reguliertes Gebietsmonopol", "kurz": "Rund 130.000 Quadratkilometer.", "text": "Die Tochter SCE versorgt ein Gebiet von etwa 50.000 Quadratmeilen ohne direkten Wettbewerber im Netz. Die kalifornische Aufsicht CPUC genehmigt die Tarife." },
+    { "icon": "lock", "titel": "Reguliertes Versorgungsgebiet", "kurz": "Rund 50.000 Quadratmeilen.", "text": "Die Tochter SCE versorgt ein Gebiet von etwa 50.000 Quadratmeilen. Die kalifornische Aufsicht CPUC bestimmt über die Rate Base von 48,2 Mrd. $ die Tarife." },
     { "icon": "dollar", "titel": "Höhere genehmigte Einnahmen", "kurz": "9,7 Mrd. $ Basiserlös für 2025.", "text": "Im September 2025 genehmigte die Aufsicht für 2025 einen Erlösbedarf von 9,7 Mrd. $, das sind 1,1 Mrd. $ mehr als für 2024." },
     { "icon": "shield", "titel": "Staatlicher Waldbrandfonds", "kurz": "Puffer für sehr große Schäden.", "text": "Kalifornien hat einen Fonds für Waldbrandschäden der Versorger. Für das Eaton-Feuer stehen laut Verwalter mindestens 21 Mrd. $ bereit. Dazu kommt eine Selbstversicherung." }
   ],
@@ -33,10 +33,53 @@
     "richtig": 1,
     "text": "SCE bezieht den Strom laut Jahresbericht überwiegend von fremden Erzeugern und betreibt vor allem das Netz."
   },
+  "geschaeft": {
+    "schritte": [
+      {
+        "icon": "bolt",
+        "titel": "Wer zahlt",
+        "text": "Haushalte und Betriebe im Netzgebiet von SCE: rund 50.000 Quadratmeilen in Südkalifornien."
+      },
+      {
+        "icon": "dollar",
+        "titel": "Wofür",
+        "text": "Stromnetz und Stromlieferung; Strom und Brennstoff kosteten 2025 zusammen 4,93 Mrd. $."
+      },
+      {
+        "icon": "scale",
+        "titel": "Wie das Geld fließt",
+        "text": "Tarife genehmigt die Aufsicht CPUC; Grundlage ist ein Anlagevermögen von 48,2 Mrd. $ (Rate Base)."
+      }
+    ],
+    "beleg": [
+      0
+    ]
+  },
+  "burggraben": {
+    "fall": "nische",
+    "arten": [
+      "lizenz"
+    ],
+    "satz": "SCE betreibt das Netz auf rund 50.000 Quadratmeilen; wie viel es verdienen darf, entscheidet die Aufsicht CPUC über das Anlagevermögen: 48,2 Mrd. $ Ende 2025.",
+    "beleg": [
+      0
+    ]
+  },
+  "zuletzt": [
+    {
+      "datum": "2026-12-10",
+      "art": "chefwechsel",
+      "text": "Pedro Pizarro geht am 12.02.2027 als EIX-Chef in den Ruhestand; Nachfolger wird Steven Powell, bisher Chef von SCE.",
+      "beleg": [
+        4
+      ]
+    }
+  ],
   "belege": [
     { "titel": "Edison International: Form 10-K für das Geschäftsjahr 2025 (Eaton-Feuer, Vergleiche, Tarifentscheidung)", "url": "https://www.sec.gov/Archives/edgar/data/827052/000082705226000012/eix-20251231.htm", "abgerufen": "2026-12-09" },
     { "titel": "Edison International: Quartalsbericht bis 30.09.2026 (Form 10-Q, Eaton-Feuer, Waldbrandfonds)", "url": "https://www.sec.gov/Archives/edgar/data/827052/000082705226000073/eix-20260930.htm", "abgerufen": "2026-12-09" },
     { "titel": "Edison International Reports Fourth Quarter and Full-Year 2025 Results (18.02.2026)", "url": "https://newsroom.edison.com/releases/edison-international-reports-fourth-quarter-and-full-year-2025-results", "abgerufen": "2026-12-09" },
-    { "titel": "Edison International: Pressemitteilung zum Gesamtjahr 2025 (PDF)", "url": "https://download.edison.com/406/files/202602/20260218-news-release.pdf", "abgerufen": "2026-12-09" }
+    { "titel": "Edison International: Pressemitteilung zum Gesamtjahr 2025 (PDF)", "url": "https://download.edison.com/406/files/202602/20260218-news-release.pdf", "abgerufen": "2026-12-09" },
+    {"titel": "Edison International: Wechsel in der Führung (Form 8-K, 10.12.2026)", "url": "https://www.sec.gov/Archives/edgar/data/827052/000082705226000079/eix-20261204x8k.htm", "abgerufen": "2026-12-13"}
   ]
 }

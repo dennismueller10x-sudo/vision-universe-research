@@ -1,24 +1,58 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "RS",
-  "stand": "2026-12-09",
+  "stand": "2026-12-13",
   "datenstand": "2026-09-30",
   "hook": "Dieser Händler verkauft Stahl nicht nur, er *schneidet* ihn auch zu.",
   "satz": "Reliance kauft Stahl, Aluminium und andere Metalle bei den Hütten, lagert sie und liefert sie zugeschnitten in kleinen Mengen an Betriebe.",
   "karte": "Metallhändler mit Zuschnitt",
   "bausteine": [
-    { "icon": "box", "name": "Metalllager" },
-    { "icon": "gear", "name": "Zuschnitt" },
-    { "icon": "truck", "name": "Lieferung" }
+    {
+      "icon": "box",
+      "name": "Metalllager"
+    },
+    {
+      "icon": "gear",
+      "name": "Zuschnitt"
+    },
+    {
+      "icon": "truck",
+      "name": "Lieferung"
+    }
   ],
   "geldquellen": {
     "gj": 2025,
     "items": [
-      { "name": "Kohlenstoffstahl", "icon": "factory", "anteil": 53, "text": "Bleche, Träger, Rohre und Stäbe aus normalem Stahl, etwa für Bau und Maschinenbau." },
-      { "name": "Aluminium", "icon": "plane", "anteil": 17, "text": "Platten, Bleche und Stangen, unter anderem für Luftfahrt und Chipanlagen." },
-      { "name": "Edelstahl", "icon": "drop", "anteil": 13, "text": "Rostfreier Stahl als Stab, Rohr, Blech und Platte." },
-      { "name": "Legierter Stahl", "icon": "gear", "anteil": 4, "text": "Besonders belastbare Stähle als Stab, Rohr und Platte." },
-      { "name": "Sonstiges", "icon": "dots", "anteil": 13, "text": "Titan und andere Metalle, Kupfer und Messing sowie Bearbeitung im Lohnauftrag." }
+      {
+        "name": "Kohlenstoffstahl",
+        "icon": "factory",
+        "anteil": 53,
+        "text": "Bleche, Träger, Rohre und Stäbe aus normalem Stahl, etwa für Bau und Maschinenbau."
+      },
+      {
+        "name": "Aluminium",
+        "icon": "plane",
+        "anteil": 17,
+        "text": "Platten, Bleche und Stangen, unter anderem für Luftfahrt und Chipanlagen."
+      },
+      {
+        "name": "Edelstahl",
+        "icon": "drop",
+        "anteil": 13,
+        "text": "Rostfreier Stahl als Stab, Rohr, Blech und Platte."
+      },
+      {
+        "name": "Legierter Stahl",
+        "icon": "gear",
+        "anteil": 4,
+        "text": "Besonders belastbare Stähle als Stab, Rohr und Platte."
+      },
+      {
+        "name": "Sonstiges",
+        "icon": "dots",
+        "anteil": 13,
+        "text": "Titan und andere Metalle, Kupfer und Messing sowie Bearbeitung im Lohnauftrag."
+      }
     ]
   },
   "schaetzfrage": {
@@ -28,25 +62,126 @@
     "text": "Laut Jahresbericht 2025 enthält etwa die Hälfte der Bestellungen eine Bearbeitung wie Zuschneiden."
   },
   "staerken": [
-    { "icon": "building", "titel": "Größter seiner Art", "kurz": "Über 310 Standorte.", "text": "Reliance nennt sich den größten Metall-Servicehändler Nordamerikas, mit mehr als 310 Standorten in 41 US-Bundesstaaten und 10 weiteren Ländern." },
-    { "icon": "users", "titel": "Sehr viele Kunden", "kurz": "Über 125.000 Kunden.", "text": "Mehr als 125.000 Kunden bestellen bei Reliance, über 90 % davon wiederholt. Das Geschäft verteilt sich auf sehr viele Abnehmer." },
-    { "icon": "gear", "titel": "Bearbeitung statt nur Handel", "kurz": "Rund die Hälfte wird bearbeitet.", "text": "Etwa die Hälfte der Bestellungen wird vor der Lieferung zugeschnitten oder anders bearbeitet. Das bindet Kunden und stützt laut Reliance die Marge." }
+    {
+      "icon": "building",
+      "titel": "Größter seiner Art",
+      "kurz": "Über 310 Standorte.",
+      "text": "Reliance nennt sich den größten Metall-Servicehändler Nordamerikas, mit mehr als 310 Standorten in 41 US-Bundesstaaten und 10 weiteren Ländern."
+    },
+    {
+      "icon": "users",
+      "titel": "Sehr viele Kunden",
+      "kurz": "Über 125.000 Kunden.",
+      "text": "Mehr als 125.000 Kunden bestellen bei Reliance, über 90 % davon wiederholt. Das Geschäft verteilt sich auf sehr viele Abnehmer."
+    },
+    {
+      "icon": "gear",
+      "titel": "Bearbeitung statt nur Handel",
+      "kurz": "Rund die Hälfte wird bearbeitet.",
+      "text": "Etwa die Hälfte der Bestellungen wird vor der Lieferung zugeschnitten oder anders bearbeitet. Laut Reliance stützt das die Marge."
+    }
   ],
   "risiken": [
-    { "icon": "chart", "titel": "Metallpreise schwanken", "kurz": "Preis rauf oder runter trifft Marge.", "text": "Reliance hält große Lagerbestände. Fallen die Metallpreise, sinkt der Erlös. Im dritten Quartal 2026 lag der Preis je Tonne 24 % über dem Vorjahr, der Umsatz stieg um 42,8 %." },
-    { "icon": "down", "titel": "Gewinn schwankt stark", "kurz": "2025 gesunken, 2026 gestiegen.", "text": "Der Gewinn fiel 2025 auf 739,4 Mio. $ nach 875,2 Mio. $. Von Januar bis September 2026 waren es 990,7 Mio. $ nach 622,9 Mio. $, getragen von höheren Metallpreisen." },
-    { "icon": "factory", "titel": "Abhängig von Bau und Industrie", "kurz": "Kunden bestellen nach Auftragslage.", "text": "Gekauft wird Metall vor allem für Bauprojekte, Maschinen und Fahrzeuge. Läuft dort weniger, gehen auch die Bestellungen zurück." }
+    {
+      "icon": "chart",
+      "titel": "Metallpreise schwanken",
+      "kurz": "Preis rauf oder runter trifft Marge.",
+      "text": "Reliance hält große Lagerbestände. Fallen die Metallpreise, sinkt der Erlös. Im dritten Quartal 2026 lag der Preis je Tonne 24 % über dem Vorjahr, der Umsatz stieg um 42,8 %."
+    },
+    {
+      "icon": "down",
+      "titel": "Gewinn schwankt stark",
+      "kurz": "2025 gesunken, 2026 gestiegen.",
+      "text": "Der Gewinn fiel 2025 auf 739,4 Mio. $ nach 875,2 Mio. $. Von Januar bis September 2026 waren es 990,7 Mio. $ nach 622,9 Mio. $, getragen von höheren Metallpreisen."
+    },
+    {
+      "icon": "factory",
+      "titel": "Abhängig von Bau und Industrie",
+      "kurz": "Kunden bestellen nach Auftragslage.",
+      "text": "Gekauft wird Metall vor allem für Bauprojekte, Maschinen und Fahrzeuge. Läuft dort weniger, gehen auch die Bestellungen zurück."
+    }
   ],
   "quiz": {
     "frage": "Welches Metall bringt Reliance den meisten Umsatz?",
-    "optionen": ["Aluminium", "Kupfer", "Kohlenstoffstahl"],
+    "optionen": [
+      "Aluminium",
+      "Kupfer",
+      "Kohlenstoffstahl"
+    ],
     "richtig": 2,
     "text": "Kohlenstoffstahl brachte 2025 rund 53 % des Umsatzes, Aluminium 17 %."
   },
   "belege": [
-    { "titel": "Reliance, Inc.: Geschäftsbericht 2025 (Annual Report, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/861884/000110465926039156/tm264189d2_ars.pdf", "abgerufen": "2026-12-06" },
-    { "titel": "Reliance, Inc.: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung, SEC 8-K)", "url": "https://www.sec.gov/Archives/edgar/data/861884/000117184326000886/exh_991.htm", "abgerufen": "2026-12-06" },
-    { "titel": "Reliance, Inc.: Quartalsbericht Form 10-Q zum 30.09.2026 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/861884/000110465926119157/rs-20260930x10q.htm", "abgerufen": "2026-12-09" },
-    { "titel": "Reliance, Inc.: Ergebnisse drittes Quartal 2026 (Form 8-K, Anlage 99.1, 21.10.2026)", "url": "https://www.sec.gov/Archives/edgar/data/861884/000117184326006744/exh_991.htm", "abgerufen": "2026-12-09" }
+    {
+      "titel": "Reliance, Inc.: Geschäftsbericht 2025 (Annual Report, SEC)",
+      "url": "https://www.sec.gov/Archives/edgar/data/861884/000110465926039156/tm264189d2_ars.pdf",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "Reliance, Inc.: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung, SEC 8-K)",
+      "url": "https://www.sec.gov/Archives/edgar/data/861884/000117184326000886/exh_991.htm",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "Reliance, Inc.: Quartalsbericht Form 10-Q zum 30.09.2026 (SEC)",
+      "url": "https://www.sec.gov/Archives/edgar/data/861884/000110465926119157/rs-20260930x10q.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Reliance, Inc.: Ergebnisse drittes Quartal 2026 (Form 8-K, Anlage 99.1, 21.10.2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/861884/000117184326006744/exh_991.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Reliance, Inc.: Jahresbericht 2025 (Form 10-K, Item 1 Business, Competition, Customers)",
+      "url": "https://www.sec.gov/Archives/edgar/data/861884/000110465926020651/rs-20251231x10k.htm",
+      "abgerufen": "2026-12-13"
+    }
+  ],
+  "geschaeft": {
+    "schritte": [
+      {
+        "icon": "users",
+        "titel": "Wer zahlt",
+        "text": "Über 125.000 Kunden aus Industrie und Bau; der größte macht nur 0,6 % des Umsatzes aus."
+      },
+      {
+        "icon": "box",
+        "titel": "Wofür",
+        "text": "Über 100.000 Metallprodukte; Durchschnittsauftrag 3.120 $, rund 40 % binnen 24 Stunden geliefert."
+      },
+      {
+        "icon": "wallet",
+        "titel": "Wie das Geld fließt",
+        "text": "Je Bestellung zum Tagespreis, kaum Verträge; über 90 % der Aufträge kommen von Stammkunden."
+      }
+    ],
+    "beleg": [
+      4
+    ]
+  },
+  "burggraben": {
+    "fall": "nische",
+    "arten": [],
+    "satz": "Wer Metall in kleinen Mengen schnell und zugeschnitten braucht, bestellt beim Händler vor Ort: Reliance lieferte 2025 rund 40 % der Aufträge binnen 24 Stunden.",
+    "vergleich": [
+      {
+        "name": "Hütten und kleinere Händler",
+        "text": "Konkurrieren laut Jahresbericht über Preis, Service und Bearbeitung; Reliance hielt 2025 rund 17 % der US-Tonnage."
+      }
+    ],
+    "beleg": [
+      4
+    ]
+  },
+  "zuletzt": [
+    {
+      "datum": "2026-10-21",
+      "art": "ergebnis",
+      "text": "Drittes Quartal 2026: Umsatz 5,21 Mrd. $, plus 42,8 % zum Vorjahresquartal; Nettogewinn 402,9 Mio. $.",
+      "beleg": [
+        3
+      ]
+    }
   ]
 }

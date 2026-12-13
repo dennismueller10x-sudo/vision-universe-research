@@ -1,22 +1,51 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "XYL",
-  "stand": "2026-12-09",
+  "stand": "2026-12-13",
   "hook": "Ein Konzern mit 9 Mrd. $ Umsatz, der nur ein Thema kennt: *Wasser*.",
   "satz": "Xylem baut Pumpen, Aufbereitungsanlagen und digitale Zähler, mit denen Städte und Firmen Wasser fördern, reinigen und messen.",
   "karte": "Technik rund ums Wasser",
   "bausteine": [
-    { "icon": "drop", "name": "Pumpen" },
-    { "icon": "flask", "name": "Aufbereitung" },
-    { "icon": "antenna", "name": "Zähler" }
+    {
+      "icon": "drop",
+      "name": "Pumpen"
+    },
+    {
+      "icon": "flask",
+      "name": "Aufbereitung"
+    },
+    {
+      "icon": "antenna",
+      "name": "Zähler"
+    }
   ],
   "geldquellen": {
     "gj": 2025,
     "items": [
-      { "name": "Water Infrastructure", "icon": "drop", "anteil": 29, "text": "Pumpen und Anlagen, die Wasser und Abwasser transportieren und behandeln. 2,64 Mrd. $ Umsatz." },
-      { "name": "Water Solutions & Serv.", "icon": "flask", "anteil": 27, "text": "Ausgelagerte Wasserprojekte, mobile Entwässerung und Service für Industrie und Städte. 2,46 Mrd. $." },
-      { "name": "Measurement & Control", "icon": "antenna", "anteil": 23, "text": "Digitale Wasser- und Energiezähler, Funknetze und Auswertungssoftware. 2,09 Mrd. $ Umsatz." },
-      { "name": "Applied Water", "icon": "building", "anteil": 20, "text": "Pumpen, Ventile und Systeme für Gebäude, Gewerbe und Industrie. 1,85 Mrd. $ Umsatz." }
+      {
+        "name": "Water Infrastructure",
+        "icon": "drop",
+        "anteil": 29,
+        "text": "Pumpen und Anlagen, die Wasser und Abwasser transportieren und behandeln. 2,64 Mrd. $ Umsatz."
+      },
+      {
+        "name": "Water Solutions & Serv.",
+        "icon": "flask",
+        "anteil": 27,
+        "text": "Ausgelagerte Wasserprojekte, mobile Entwässerung und Service für Industrie und Städte. 2,46 Mrd. $."
+      },
+      {
+        "name": "Measurement & Control",
+        "icon": "antenna",
+        "anteil": 23,
+        "text": "Digitale Wasser- und Energiezähler, Funknetze und Auswertungssoftware. 2,09 Mrd. $ Umsatz."
+      },
+      {
+        "name": "Applied Water",
+        "icon": "building",
+        "anteil": 20,
+        "text": "Pumpen, Ventile und Systeme für Gebäude, Gewerbe und Industrie. 1,85 Mrd. $ Umsatz."
+      }
     ]
   },
   "schaetzfrage": {
@@ -26,26 +55,155 @@
     "text": "1,56 von 9,04 Mrd. $ Umsatz waren 2025 Dienstleistungen, rund 17 %. Der Rest sind Produkte."
   },
   "staerken": [
-    { "icon": "drop", "titel": "Wasser wird immer gebraucht", "kurz": "Versorgung ist keine Modefrage.", "text": "Wasserwerke und Kläranlagen müssen laufen, egal wie die Wirtschaft steht. Das macht die Nachfrage der Versorger vergleichsweise stetig." },
-    { "icon": "chart", "titel": "Vier ähnlich große Sparten", "kurz": "Zwischen 20 und 29 % vom Umsatz.", "text": "Der Umsatz von 9,04 Mrd. $ verteilt sich recht gleichmäßig auf vier Sparten für Versorger, Gebäude und Industrie." },
-    { "icon": "up", "titel": "Mehr Aufträge", "kurz": "Bestellungen plus 7 % im Q3 2026.", "text": "Im dritten Quartal 2026 gingen Aufträge über 2.331 Mio. $ ein, nach 2.181 Mio. $ ein Jahr zuvor. Ohne Zukäufe, Verkäufe und Währungen waren es 10 % mehr." }
+    {
+      "icon": "drop",
+      "titel": "Wasser wird immer gebraucht",
+      "kurz": "Versorgung ist keine Modefrage.",
+      "text": "Wasserwerke und Kläranlagen müssen laufen, egal wie die Wirtschaft steht. Das macht die Nachfrage der Versorger vergleichsweise stetig."
+    },
+    {
+      "icon": "chart",
+      "titel": "Vier ähnlich große Sparten",
+      "kurz": "Zwischen 20 und 29 % vom Umsatz.",
+      "text": "Der Umsatz von 9,04 Mrd. $ verteilt sich recht gleichmäßig auf vier Sparten für Versorger, Gebäude und Industrie."
+    },
+    {
+      "icon": "up",
+      "titel": "Mehr Aufträge",
+      "kurz": "Bestellungen plus 7 % im Q3 2026.",
+      "text": "Im dritten Quartal 2026 gingen Aufträge über 2.331 Mio. $ ein, nach 2.181 Mio. $ ein Jahr zuvor. Ohne Zukäufe, Verkäufe und Währungen waren es 10 % mehr."
+    }
   ],
   "risiken": [
-    { "icon": "bank", "titel": "Abhängig von öffentlichen Kassen", "kurz": "Viele Kunden sind Versorger.", "text": "Städte und Wasserwerke entscheiden über große Projekte. Knappe Haushalte oder lange Genehmigungen können Aufträge verzögern." },
-    { "icon": "down", "titel": "Zähler-Sparte schrumpft", "kurz": "Minus 16 % im dritten Quartal 2026.", "text": "Measurement & Control setzte im dritten Quartal 2026 nur 436 statt 522 Mio. $ um. Ein Teil fehlt, weil Xylem im Mai 2026 das internationale Zählergeschäft verkauft hat." },
-    { "icon": "bank", "titel": "Großer Zukauf auf Kredit", "kurz": "Pumpenhersteller für rund 1,46 Mrd. $.", "text": "Im August 2026 vereinbarte Xylem den Kauf von Cornell Pump und Roper Pump für rund 1.460 Mio. $. Dafür gab Xylem neue Anleihen über 1,5 Mrd. $ aus. Ende September war der Kauf offen." }
+    {
+      "icon": "bank",
+      "titel": "Abhängig von öffentlichen Kassen",
+      "kurz": "Viele Kunden sind Versorger.",
+      "text": "Städte und Wasserwerke entscheiden über große Projekte. Knappe Haushalte oder lange Genehmigungen können Aufträge verzögern."
+    },
+    {
+      "icon": "down",
+      "titel": "Zähler-Sparte schrumpft",
+      "kurz": "Minus 16 % im dritten Quartal 2026.",
+      "text": "Measurement & Control setzte im dritten Quartal 2026 nur 436 statt 522 Mio. $ um. Ein Teil fehlt, weil Xylem im Mai 2026 das internationale Zählergeschäft verkauft hat."
+    },
+    {
+      "icon": "bank",
+      "titel": "Großer Zukauf auf Kredit",
+      "kurz": "Pumpenhersteller für rund 1,46 Mrd. $.",
+      "text": "Im August 2026 vereinbarte Xylem den Kauf von Cornell Pump und Roper Pump für rund 1.460 Mio. $. Dafür gab Xylem neue Anleihen über 1,5 Mrd. $ aus. Ende September war der Kauf offen."
+    }
   ],
   "quiz": {
     "frage": "Welche Sparte ist bei Xylem nach Umsatz die größte?",
-    "optionen": ["Applied Water", "Water Infrastructure", "Measurement & Control"],
+    "optionen": [
+      "Applied Water",
+      "Water Infrastructure",
+      "Measurement & Control"
+    ],
     "richtig": 1,
     "text": "Water Infrastructure kam 2025 auf 2,64 Mrd. $ und damit auf 29 % vom Umsatz."
   },
   "belege": [
-    { "titel": "Xylem: Ergebnisse drittes Quartal 2026 (Form 8-K, Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/1524472/000152447226000146/xyl10272026ex991.htm", "abgerufen": "2026-12-09" },
-    { "titel": "Xylem: Quartalsbericht Form 10-Q zum 30.09.2026", "url": "https://www.sec.gov/Archives/edgar/data/1524472/000152447226000148/xyl-20260930.htm", "abgerufen": "2026-12-09" },
-    { "titel": "Xylem: Anleihen für den Pumpen-Zukauf (Form 8-K, 29.09.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1524472/000152447226000134/xyl-20260929.htm", "abgerufen": "2026-12-09" },
-    { "titel": "Xylem Reports Fourth Quarter and Full Year 2025 Results (Pressemitteilung)", "url": "https://www.xylem.com/en-us/resources/press-releases/xylem-reports-fourth-quarter-and-full-year-2025-results/", "abgerufen": "2026-12-09" }
+    {
+      "titel": "Xylem: Ergebnisse drittes Quartal 2026 (Form 8-K, Anlage 99.1)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1524472/000152447226000146/xyl10272026ex991.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Xylem: Quartalsbericht Form 10-Q zum 30.09.2026",
+      "url": "https://www.sec.gov/Archives/edgar/data/1524472/000152447226000148/xyl-20260930.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Xylem: Anleihen für den Pumpen-Zukauf (Form 8-K, 29.09.2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1524472/000152447226000134/xyl-20260929.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Xylem Reports Fourth Quarter and Full Year 2025 Results (Pressemitteilung)",
+      "url": "https://www.xylem.com/en-us/resources/press-releases/xylem-reports-fourth-quarter-and-full-year-2025-results/",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Xylem: Jahresbericht 2025 (SEC Form 10-K, Item 1: Kunden, Wettbewerb, Schutzrechte, Auftragsbestand)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1524472/000152447226000012/xyl-20251231.htm",
+      "abgerufen": "2026-12-13"
+    }
   ],
-  "datenstand": "2026-09-30"
+  "datenstand": "2026-09-30",
+  "geschaeft": {
+    "schritte": [
+      {
+        "icon": "users",
+        "titel": "Wer zahlt",
+        "text": "Versorger, Baufirmen, Industrie und Gewerbe; kein Kunde steht für mehr als 5 % vom Umsatz."
+      },
+      {
+        "icon": "drop",
+        "titel": "Wofür",
+        "text": "Pumpen, Aufbereitung, Wasserzähler und Auswertung sowie Service rund um das Wasser."
+      },
+      {
+        "icon": "wallet",
+        "titel": "Wie das Geld fließt",
+        "text": "Geräte und Projekte, dazu Service (1.005 Mio. $ 2025); Auftragsbestand Ende 2025: 4.615 Mio. $."
+      }
+    ],
+    "beleg": [
+      4
+    ]
+  },
+  "burggraben": {
+    "fall": "keiner",
+    "arten": [],
+    "satz": "Xylem steht laut Jahresbericht in einem zersplitterten Wassermarkt und hängt von keinem einzelnen Schutzrecht ab; kein Kunde macht mehr als 5 % vom Umsatz aus.",
+    "worauf": [
+      {
+        "icon": "chart",
+        "titel": "Auftragsbestand",
+        "text": "4.615 Mio. $ Ende 2025, rund 60 % davon sollen 2026 zu Umsatz werden; Aufträge im 3. Quartal 2026 plus 7 %."
+      },
+      {
+        "icon": "bank",
+        "titel": "Leistung und Preis",
+        "text": "Laut Bericht zählen Leistung, Verlässlichkeit und Energieeffizienz, bei Applied Water auch der Preis."
+      },
+      {
+        "icon": "building",
+        "titel": "Umbau ab 2027",
+        "text": "Drei statt vier Sparten; Applied Water International und Specialty Flow Control sollen abgegeben werden."
+      }
+    ],
+    "beleg": [
+      4,
+      0
+    ]
+  },
+  "zuletzt": [
+    {
+      "datum": "2026-10-27",
+      "art": "sonstiges",
+      "text": "Xylem ordnet sich ab 2027 in drei Sparten und will Applied Water International und Specialty Flow Control abgeben.",
+      "beleg": [
+        0
+      ]
+    },
+    {
+      "datum": "2026-08-10",
+      "art": "uebernahme",
+      "text": "Xylem vereinbart den Kauf von Cornell Pump und Roper Pump für rund 1.460 Mio. $; Abschluss im 4. Quartal 2026 erwartet.",
+      "beleg": [
+        1
+      ]
+    },
+    {
+      "datum": "2026-05-26",
+      "art": "verkauf",
+      "text": "Xylem schließt den Verkauf des internationalen Zählergeschäfts ab, Gegenwert rund 73 Mio. $.",
+      "beleg": [
+        1
+      ]
+    }
+  ]
 }
