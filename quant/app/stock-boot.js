@@ -75,7 +75,7 @@ function dayBoxSlot(headEl,priceBox,ticker){try{
   if(werktag&&m>=570&&m<960)return;
   var vor=(werktag&&m<570)||(wd>=0&&wd<=4&&m>=1200);
   var box=document.createElement('div');box.className='vu-day-box';box.setAttribute('data-vu-day-box',String(ticker).toUpperCase());box.setAttribute('data-pending','');box.setAttribute('role','status');
-  box.style.cssText='display:flex;align-items:center;justify-content:space-between;gap:12px;margin:10px 0 0;padding:10px 14px;border-radius:14px;box-sizing:border-box;width:100%;max-width:520px;min-height:42px;background:var(--vu-day-box,#141414)';
+  box.style.cssText='display:flex;align-items:baseline;justify-content:flex-start;gap:10px;white-space:nowrap;overflow:hidden;margin:10px 0 0;padding:10px 14px;border-radius:14px;box-sizing:border-box;width:100%;max-width:520px;min-height:42px;background:var(--vu-day-box,#141414)';
   box.innerHTML='<span class="vu-day-box-k">'+(vor?'Vorbörse':'Nachbörse')+'</span><span class="vu-day-box-v"><b>–</b></span>';
   priceBox.parentNode.insertBefore(box,priceBox.nextSibling);
 }catch(e){/* ohne Platzhalter weiter */}}

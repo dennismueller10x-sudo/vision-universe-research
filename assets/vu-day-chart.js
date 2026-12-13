@@ -124,10 +124,11 @@
     ".vu-day-cross{stroke:currentColor;opacity:.35;stroke-width:1}" +
     ".vu-day-empty{margin:0;padding:24px 0;font-size:13px;opacity:.7;text-align:center}" +
     /* Box unter dem Kurs (Referenzbild Steuerung 12.12.2026). */
-    ".vu-day-box{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:10px 0 0;padding:10px 14px;border-radius:14px;background:var(--vu-day-box,#141414);font-variant-numeric:tabular-nums;box-sizing:border-box;width:100%;flex:1 1 100%;max-width:520px}" +
+    ".vu-day-box{display:flex;align-items:baseline;justify-content:flex-start;gap:10px;white-space:nowrap;overflow:hidden;margin:10px 0 0;padding:10px 14px;border-radius:14px;background:var(--vu-day-box,#141414);font-variant-numeric:tabular-nums;box-sizing:border-box;width:100%;flex:1 1 100%;max-width:520px}" +
     ".vu-day-box[hidden]{display:none}.vu-day-box{min-height:42px}.vu-day-box[data-pending] .vu-day-box-v b{opacity:.45}" +
-    ".vu-day-box-k{font-size:13px;font-weight:650;color:var(--vu-day-box-k,#9a9da3)}" +
-    ".vu-day-box-v{display:inline-flex;gap:10px;align-items:baseline;font-size:14px;font-weight:800;color:var(--vu-day-box-v,#fff)}" +
+    ".vu-day-box-k{flex:none;font-size:13px;font-weight:650;color:var(--vu-day-box-k,#9a9da3)}" +
+    ".vu-day-box-v{display:inline-flex;gap:8px;align-items:baseline;min-width:0;font-size:14px;font-weight:800;color:var(--vu-day-box-v,#fff)}" +
+    ".vu-day-box-t{font-size:11.5px;font-weight:600;color:var(--vu-day-box-k,#9a9da3);overflow:hidden;text-overflow:ellipsis}" +
     ".vu-day-box-p{font-weight:800}.vu-day-box-p[data-dir=up]{color:var(--vu-day-live)}.vu-day-box-p[data-dir=down]{color:#ff5a4e}.vu-day-box-p[data-dir=flat]{color:var(--vu-day-box-k,#9a9da3)}" +
     ":root:not([data-theme=dark]) .vu-day-box{--vu-day-box:rgba(0,0,0,.055);--vu-day-box-v:#000;--vu-day-box-k:#5d636b;--vu-day-live:#4d7300}" +
     ":root:not([data-theme=dark]) .vu-day{--vu-day-live:#4d7300}:root:not([data-theme=dark]) .vu-day-point,:root:not([data-theme=dark]) .vu-day-pulse{fill:" + LIVE + "}" +
@@ -362,10 +363,13 @@
   }
 
   /* ------------------------------------------------------------ Box und Kopf */
-  function boxHtml(v, cur) {
+  /* Werte direkt hinter dem Etikett, dahinter die Zeit des Kurses (deutsche Zeit, an einem anderen Tag mit Wochentag). */
+  function boxHtml(v, cur, nowMs) {
     var dir = v.changePct == null ? "flat" : v.changePct > 0 ? "up" : v.changePct < 0 ? "down" : "flat";
+    var t = v.at != null && dv() && dv().stamp ? dv().stamp(v.at, nowMs == null ? now() : nowMs) : "";
     return '<span class="vu-day-box-k">' + esc(v.label) + '</span><span class="vu-day-box-v"><b>' + esc(money(v.price, cur)) + "</b>" +
-      (v.changePct == null ? "" : '<span class="vu-day-box-p" data-dir="' + dir + '">' + esc(pct(v.changePct)) + "</span>") + "</span>";
+      (v.changePct == null ? "" : '<span class="vu-day-box-p" data-dir="' + dir + '">' + esc(pct(v.changePct)) + "</span>") +
+      (t ? '<span class="vu-day-box-t">· ' + esc(t) + "</span>" : "") + "</span>";
   }
 
   /**
@@ -407,7 +411,7 @@
       /* Bis der erste Abruf durch ist, hält die Box ihren Platz (Platzhalter), statt später den Inhalt nach unten zu schieben. */
       if (!v && st.box && !F.ready && fetcher(true)) placeholder(st);
       else if (!v) { el.hidden = true; el.innerHTML = ""; el.removeAttribute("data-kind"); el.removeAttribute("data-pending"); }
-      else { el.innerHTML = boxHtml(v, o.currency); el.hidden = false; el.setAttribute("data-kind", v.kind); el.removeAttribute("data-pending"); el.setAttribute("aria-label", v.label + " " + money(v.price, o.currency) + (v.changePct == null ? "" : " " + pct(v.changePct))); }
+      else { el.innerHTML = boxHtml(v, o.currency); el.hidden = false; el.setAttribute("data-kind", v.kind); el.removeAttribute("data-pending"); el.setAttribute("aria-label", v.label + " " + money(v.price, o.currency) + (v.changePct == null ? "" : " " + pct(v.changePct)) + (v.at != null && dv().stamp ? ", " + dv().stamp(v.at, now()) : "")); }
       if (o.onState) o.onState(st, v);
     }
     /* Sofort (ohne Feiertagskalender) Platz und Kopf-Modus setzen; der Feed bestätigt oder korrigiert gleich danach. */
