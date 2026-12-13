@@ -1,35 +1,97 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "AMZN",
-  "stand": "2026-12-09",
+  "stand": "2026-12-13",
   "datenstand": "2026-09-30",
   "hook": "Der Laden, der eigentlich ein *Rechenzentrum* ist.",
   "satz": "Ein riesiger Online-Marktplatz mit eigener Logistik, der nebenbei das Rechenzentrum für das halbe Internet vermietet.",
   "karte": "Händler mit Cloud-Gewinnmaschine",
   "bausteine": [
-    { "icon": "cart", "name": "Handel" },
-    { "icon": "truck", "name": "Logistik" },
-    { "icon": "cloud", "name": "Cloud" }
+    {
+      "icon": "cart",
+      "name": "Handel"
+    },
+    {
+      "icon": "truck",
+      "name": "Logistik"
+    },
+    {
+      "icon": "cloud",
+      "name": "Cloud"
+    }
   ],
   "segmente": {
     "gj": 2025,
     "einheit": "Mrd. $",
     "items": [
-      { "name": "Nordamerika", "icon": "cart", "umsatz": 426.3, "gewinn": 29.6, "text": "Handel, Marktplatz, Prime und Werbung in Nordamerika. 426,3 Mrd. $ Umsatz, 29,6 Mrd. $ operativer Gewinn." },
-      { "name": "International", "icon": "globe", "umsatz": 161.9, "gewinn": 4.7, "text": "Dasselbe Handelsgeschäft im Rest der Welt. 161,9 Mrd. $ Umsatz, 4,7 Mrd. $ operativer Gewinn." },
-      { "name": "AWS (Cloud)", "icon": "cloud", "umsatz": 128.7, "gewinn": 45.6, "text": "Server, Speicher und KI-Dienste zur Miete. 128,7 Mrd. $ Umsatz, 45,6 Mrd. $ operativer Gewinn." }
+      {
+        "name": "Nordamerika",
+        "icon": "cart",
+        "umsatz": 426.3,
+        "gewinn": 29.6,
+        "text": "Handel, Marktplatz, Prime und Werbung in Nordamerika. 426,3 Mrd. $ Umsatz, 29,6 Mrd. $ operativer Gewinn."
+      },
+      {
+        "name": "International",
+        "icon": "globe",
+        "umsatz": 161.9,
+        "gewinn": 4.7,
+        "text": "Dasselbe Handelsgeschäft im Rest der Welt. 161,9 Mrd. $ Umsatz, 4,7 Mrd. $ operativer Gewinn."
+      },
+      {
+        "name": "AWS (Cloud)",
+        "icon": "cloud",
+        "umsatz": 128.7,
+        "gewinn": 45.6,
+        "text": "Server, Speicher und KI-Dienste zur Miete. 128,7 Mrd. $ Umsatz, 45,6 Mrd. $ operativer Gewinn."
+      }
     ]
   },
   "geldquellen": {
     "gj": 2025,
     "items": [
-      { "name": "Eigene Online-Shops", "icon": "cart", "anteil": 38, "text": "Amazon kauft Ware ein und verkauft sie selbst. Viel Umsatz, kleine Marge." },
-      { "name": "Händler-Services", "icon": "store", "anteil": 24, "text": "Fremde Händler zahlen Provision, Lager- und Versandgebühren für den Marktplatz." },
-      { "name": "AWS (Cloud)", "icon": "cloud", "anteil": 18, "text": "Unternehmen mieten Server, Speicher und KI-Dienste nach Verbrauch." },
-      { "name": "Werbung", "icon": "mega", "anteil": 10, "text": "Marken zahlen, damit ihre Produkte in der Suche oben stehen." },
-      { "name": "Abos", "icon": "play", "anteil": 7, "text": "Vor allem Prime: Liefervorteil, Video und Musik gegen feste Gebühr." },
-      { "name": "Läden", "icon": "basket", "anteil": 3, "text": "Stationärer Handel, vor allem die Supermarktkette Whole Foods." },
-      { "name": "Sonstiges", "icon": "dots", "anteil": 1, "text": "Unter anderem Versanddienste für Dritte." }
+      {
+        "name": "Eigene Online-Shops",
+        "icon": "cart",
+        "anteil": 38,
+        "text": "Amazon kauft Ware ein und verkauft sie selbst. Viel Umsatz, kleine Marge."
+      },
+      {
+        "name": "Händler-Services",
+        "icon": "store",
+        "anteil": 24,
+        "text": "Fremde Händler zahlen Provision, Lager- und Versandgebühren für den Marktplatz."
+      },
+      {
+        "name": "AWS (Cloud)",
+        "icon": "cloud",
+        "anteil": 18,
+        "text": "Unternehmen mieten Server, Speicher und KI-Dienste nach Verbrauch."
+      },
+      {
+        "name": "Werbung",
+        "icon": "mega",
+        "anteil": 10,
+        "text": "Marken zahlen, damit ihre Produkte in der Suche oben stehen."
+      },
+      {
+        "name": "Abos",
+        "icon": "play",
+        "anteil": 7,
+        "text": "Vor allem Prime: Liefervorteil, Video und Musik gegen feste Gebühr."
+      },
+      {
+        "name": "Läden",
+        "icon": "basket",
+        "anteil": 3,
+        "text": "Stationärer Handel, vor allem die Supermarktkette Whole Foods."
+      },
+      {
+        "name": "Sonstiges",
+        "icon": "dots",
+        "anteil": 1,
+        "text": "Unter anderem Versanddienste für Dritte."
+      }
     ]
   },
   "schaetzfrage": {
@@ -39,29 +101,160 @@
     "text": "45,6 von 80,0 Mrd. $ operativem Gewinn kamen 2025 aus AWS."
   },
   "staerken": [
-    { "icon": "truck", "titel": "Eigenes Logistiknetz", "kurz": "Lieferung oft am nächsten Tag.", "text": "Lager, Flugzeuge und Lieferflotten wurden über Jahrzehnte aufgebaut. Das nachzubauen ist für Wettbewerber sehr teuer." },
-    { "icon": "loop", "titel": "Prime bindet Kunden", "kurz": "Wer zahlt, bestellt öfter.", "text": "Der Versand ist mit der Mitgliedsgebühr schon bezahlt, also landet die nächste Bestellung oft wieder bei Amazon." },
-    { "icon": "lock", "titel": "Wechselkosten in der Cloud", "kurz": "Wer drin ist, bleibt meist.", "text": "Ein Umzug der eigenen IT zu einem anderen Anbieter kostet Zeit und Geld. AWS wuchs im Quartal bis 30.09.2026 um 39 % auf 46,0 Mrd. $; seit 2026 ist auch OpenAI Kunde." }
+    {
+      "icon": "truck",
+      "titel": "Eigenes Logistiknetz",
+      "kurz": "Lieferung oft am nächsten Tag.",
+      "text": "Amazon betreibt eigene Lager und Lieferflotten. Laut Jahresbericht zählen im Handel Auswahl, Preis und schnelle, verlässliche Lieferung."
+    },
+    {
+      "icon": "loop",
+      "titel": "Prime bindet Kunden",
+      "kurz": "Wer zahlt, bestellt öfter.",
+      "text": "Der Versand ist mit der Mitgliedsgebühr schon bezahlt, also landet die nächste Bestellung oft wieder bei Amazon."
+    },
+    {
+      "icon": "lock",
+      "titel": "Cloud-Kunden binden sich lange",
+      "kurz": "578 Mrd. $ an Verträgen laufen noch.",
+      "text": "Verträge über rund 578 Mrd. $ laufen im Schnitt noch 6,1 Jahre, vor allem AWS. AWS wuchs im Quartal bis 30.09.2026 um 39 % auf 46,0 Mrd. $; seit 2026 ist auch OpenAI Kunde."
+    }
   ],
   "risiken": [
-    { "icon": "scale", "titel": "Kartellverfahren", "kurz": "Behörden prüfen die Marktmacht.", "text": "Die FTC klagt seit 2023 wegen Marktmacht im Onlinehandel, seit August 2026 auch wegen Werbeauktionen. Der im April 2026 vereinbarte Kauf von Globalstar braucht noch Genehmigungen." },
-    { "icon": "bank", "titel": "Sehr hohe Investitionen", "kurz": "Mehr Geld fließt ab als zu.", "text": "Für 2026 nennt Amazon rund 220 Mrd. $ Investitionen. In den zwölf Monaten bis 30.09.2026 lag der freie Mittelfluss bei minus 42,4 Mrd. $. Dazu kamen 2026 mehrere große Anleihen." },
-    { "icon": "pct", "titel": "Dünne Marge im Handel", "kurz": "Wenig Puffer bei steigenden Kosten.", "text": "Im Handel bleiben nur wenige Dollar je 100 $ Umsatz. Höhere Löhne oder Versandkosten schlagen schnell durch." }
+    {
+      "icon": "scale",
+      "titel": "Kartellverfahren",
+      "kurz": "Behörden prüfen die Marktmacht.",
+      "text": "Die FTC klagt seit 2023 wegen Marktmacht im Onlinehandel, seit August 2026 auch wegen Werbeauktionen. Der im April 2026 vereinbarte Kauf von Globalstar braucht noch Genehmigungen."
+    },
+    {
+      "icon": "bank",
+      "titel": "Sehr hohe Investitionen",
+      "kurz": "Mehr Geld fließt ab als zu.",
+      "text": "Für 2026 nennt Amazon rund 220 Mrd. $ Investitionen. In den zwölf Monaten bis 30.09.2026 lag der freie Mittelfluss bei minus 42,4 Mrd. $. Dazu kamen 2026 mehrere große Anleihen."
+    },
+    {
+      "icon": "pct",
+      "titel": "Dünne Marge im Handel",
+      "kurz": "Wenig Puffer bei steigenden Kosten.",
+      "text": "Im Handel bleiben nur wenige Dollar je 100 $ Umsatz. Höhere Löhne oder Versandkosten schlagen schnell durch."
+    }
   ],
   "quiz": {
     "frage": "Welche Sparte bringt den meisten Umsatz?",
-    "optionen": ["AWS (Cloud)", "Nordamerika", "International"],
+    "optionen": [
+      "AWS (Cloud)",
+      "Nordamerika",
+      "International"
+    ],
     "richtig": 1,
     "text": "Nordamerika bringt 59 % des Umsatzes. AWS bringt den meisten Gewinn."
   },
   "belege": [
-    { "titel": "Amazon.com: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung, Sparten und Umsatzgruppen)", "url": "https://ir.aboutamazon.com/news-release/news-release-details/2026/Amazon-com-Announces-Fourth-Quarter-Results/default.aspx", "abgerufen": "2026-12-06" },
-    { "titel": "Amazon: Bericht zum vierten Quartal 2025", "url": "https://www.aboutamazon.com/news/company-news/amazon-earnings-q4-2025-report", "abgerufen": "2026-12-06" },
-    { "titel": "Amazon.com: Ergebnisse drittes Quartal 2026 (Pressemitteilung, Form 8-K Exhibit 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000038/amzn-20260930xex991.htm", "abgerufen": "2026-12-09" },
-    { "titel": "Amazon.com: Quartalsbericht bis 30.09.2026 (Form 10-Q, Rechtsverfahren)", "url": "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000040/amzn-20260930.htm", "abgerufen": "2026-12-09" },
-    { "titel": "Amazon.com: Übernahme von Globalstar (Form S-4/A, 14.08.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1018724/000110465926096195/tm2617924-3_s4a.htm", "abgerufen": "2026-12-09" },
-    { "titel": "Amazon.com: Vereinbarungen mit OpenAI (Form 8-K, 27.02.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1018724/000110465926021050/tm267374d1_8k.htm", "abgerufen": "2026-12-09" },
-    { "titel": "Amazon.com: Wandelanleihe über 13 Mrd. $ (Form 8-K, 04.12.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1018724/000110465926134848/tm2631152d1_8k.htm", "abgerufen": "2026-12-09" },
-    { "titel": "FTC: Klage gegen Amazon (26.09.2023)", "url": "https://www.ftc.gov/news-events/news/press-releases/2023/09/ftc-sues-amazon-illegally-maintaining-monopoly-power", "abgerufen": "2026-12-06" }
+    {
+      "titel": "Amazon.com: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung, Sparten und Umsatzgruppen)",
+      "url": "https://ir.aboutamazon.com/news-release/news-release-details/2026/Amazon-com-Announces-Fourth-Quarter-Results/default.aspx",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "Amazon: Bericht zum vierten Quartal 2025",
+      "url": "https://www.aboutamazon.com/news/company-news/amazon-earnings-q4-2025-report",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "Amazon.com: Ergebnisse drittes Quartal 2026 (Pressemitteilung, Form 8-K Exhibit 99.1)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000038/amzn-20260930xex991.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Amazon.com: Quartalsbericht bis 30.09.2026 (Form 10-Q, Rechtsverfahren)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000040/amzn-20260930.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Amazon.com: Übernahme von Globalstar (Form S-4/A, 14.08.2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1018724/000110465926096195/tm2617924-3_s4a.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Amazon.com: Vereinbarungen mit OpenAI (Form 8-K, 27.02.2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1018724/000110465926021050/tm267374d1_8k.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Amazon.com: Wandelanleihe über 13 Mrd. $ (Form 8-K, 04.12.2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1018724/000110465926134848/tm2631152d1_8k.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "FTC: Klage gegen Amazon (26.09.2023)",
+      "url": "https://www.ftc.gov/news-events/news/press-releases/2023/09/ftc-sues-amazon-illegally-maintaining-monopoly-power",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "Amazon.com: Jahresbericht 2025 (Form 10-K, Item 1 Business, Competition; Umsatzerfassung)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000004/amzn-20251231.htm",
+      "abgerufen": "2026-12-13"
+    },
+    {
+      "titel": "TechInsights (Synergy Research): Cloud-Marktanteile 3. Quartal 2026 (Amazon 26 %, Microsoft 19 %, Google 16 %)",
+      "url": "https://techinsights.com/blog/global-cloud-market-q3-2026-growth",
+      "abgerufen": "2026-12-13"
+    }
+  ],
+  "geschaeft": {
+    "schritte": [
+      {
+        "icon": "users",
+        "titel": "Wer zahlt",
+        "text": "Online-Kunden, Händler auf dem Marktplatz, Werbekunden, Prime-Mitglieder und Cloud-Kunden."
+      },
+      {
+        "icon": "cart",
+        "titel": "Wofür",
+        "text": "Ware samt Lieferung, Marktplatz-Dienste, Anzeigen, Mitgliedschaft und Rechenleistung (AWS)."
+      },
+      {
+        "icon": "wallet",
+        "titel": "Wie das Geld fließt",
+        "text": "Händler zahlen Gebühren und Anteil am Umsatz; AWS wird nach Nutzung abgerechnet, Abos im Voraus."
+      }
+    ],
+    "beleg": [
+      8
+    ]
+  },
+  "burggraben": {
+    "fall": "klar",
+    "arten": [
+      "wechselkosten"
+    ],
+    "satz": "AWS-Kunden binden sich auf Jahre: Verträge über rund 578 Mrd. $ laufen im Schnitt noch 6,1 Jahre. AWS verdiente 2025 bei 128,7 Mrd. $ Umsatz 45,6 Mrd. $.",
+    "vergleich": [
+      {
+        "name": "Microsoft",
+        "text": "In der Cloud Platz 2 mit 19 % Weltanteil im 3. Quartal 2026; Amazon hatte 26 % (Synergy)."
+      },
+      {
+        "name": "Google",
+        "text": "Cloud-Platz 3 mit 16 %, aber 3 Punkte mehr als ein Jahr zuvor; Amazon verlor 3 Punkte (Synergy)."
+      }
+    ],
+    "beleg": [
+      8,
+      3,
+      9,
+      0
+    ]
+  },
+  "zuletzt": [
+    {
+      "datum": "2026-10-29",
+      "art": "ergebnis",
+      "text": "Drittes Quartal 2026: Umsatz 201,9 Mrd. $ nach 180,2 Mrd. $ im Vorjahresquartal; AWS 46,0 Mrd. $.",
+      "beleg": [
+        2
+      ]
+    }
   ]
 }

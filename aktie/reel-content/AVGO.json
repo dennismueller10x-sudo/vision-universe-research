@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "AVGO",
-  "stand": "2026-12-10",
+  "stand": "2026-12-13",
   "datenstand": "2026-11-01",
   "hook": "Der Umsatz mit KI-Chips hat sich in einem Jahr mehr als *verdreifacht*.",
   "satz": "Broadcom baut Chips für Netzwerke, Smartphones und KI-Rechenzentren und besitzt mit VMware eine große Sparte für Firmen-Software.",
@@ -58,10 +58,10 @@
       "text": "Die Schaltchips von Broadcom verbinden Server in Rechenzentren. Je größer KI-Anlagen werden, desto mehr Vernetzung brauchen sie."
     },
     {
-      "icon": "lock",
-      "titel": "Software mit hohen Wechselkosten",
-      "kurz": "VMware steckt tief in der Firmen-IT.",
-      "text": "Viele Unternehmen betreiben ihre Server mit VMware. Ein Umstieg auf andere Software ist aufwendig und dauert lange."
+      "icon": "code",
+      "titel": "Software für Rechenzentren",
+      "kurz": "17 % Umsatzplus im Geschäftsjahr 2026.",
+      "text": "Die Software VMware Cloud Foundation läuft im eigenen Rechenzentrum und in der Cloud. Die Sparte setzte im Geschäftsjahr 2026 31,6 Mrd. $ um, 17 % mehr."
     }
   ],
   "risiken": [
@@ -134,6 +134,87 @@
       "titel": "Broadcom: Ergebnisse viertes Quartal und Geschäftsjahr 2026 (Pressemitteilung, Form 8-K Exhibit 99.1, 09.12.2026)",
       "url": "https://www.sec.gov/Archives/edgar/data/1730168/000173016826000089/avgo-11012026x8kxex99.htm",
       "abgerufen": "2026-12-10"
+    },
+    {
+      "titel": "Broadcom: Jahresbericht Geschäftsjahr 2025 (Form 10-K, Item 1 Business, Competition, Customers)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1730168/000173016825000121/avgo-20251102.htm",
+      "abgerufen": "2026-12-13"
+    },
+    {
+      "titel": "Tom's Hardware: Custom-AI-Chips, Stand Mai 2026 (Broadcom und Marvell etwa 95 % des Marktes; 21.05.2026)",
+      "url": "https://www.tomshardware.com/tech-industry/semiconductors/custom-ai-asics-examined-from-broadcom-to-mtia",
+      "abgerufen": "2026-12-13"
+    }
+  ],
+  "geschaeft": {
+    "schritte": [
+      {
+        "icon": "store",
+        "titel": "Wer zahlt",
+        "text": "Händler bringen 48 % vom Umsatz; dazu Gerätehersteller, Cloud-Konzerne und Software-Firmen."
+      },
+      {
+        "icon": "chip",
+        "titel": "Wofür",
+        "text": "Maßgefertigte KI-Chips, Netzwerk- und Funkchips sowie VMware-Software für Rechenzentren."
+      },
+      {
+        "icon": "wallet",
+        "titel": "Wie das Geld fließt",
+        "text": "Chips je Lieferung; VMware-Software als Abo-Lizenz (VMware Cloud Foundation)."
+      }
+    ],
+    "beleg": [
+      8
+    ]
+  },
+  "burggraben": {
+    "fall": "klar",
+    "arten": [
+      "wechselkosten"
+    ],
+    "satz": "Kunden wie Google entwickeln ihre KI-Chips über Jahre gemeinsam mit Broadcom; zusammen mit Marvell hält Broadcom rund 95 % dieses Marktes (Mai 2026).",
+    "vergleich": [
+      {
+        "name": "Marvell",
+        "text": "Zweiter großer Entwickler maßgefertigter KI-Chips; arbeitet laut Quelle mit Amazon und Microsoft."
+      },
+      {
+        "name": "Nvidia",
+        "text": "Rund 70 % am KI-Chip-Markt mit Standard-GPUs statt maßgefertigter Chips (Mai 2026)."
+      }
+    ],
+    "beleg": [
+      8,
+      9,
+      5,
+      0
+    ]
+  },
+  "zuletzt": [
+    {
+      "datum": "2026-12-09",
+      "art": "ergebnis",
+      "text": "Geschäftsjahr 2026: Umsatz 106,5 Mrd. $ nach 63,9 Mrd. $; im vierten Quartal 35,4 Mrd. $, davon KI-Chips 22,3 Mrd. $.",
+      "beleg": [
+        7
+      ]
+    },
+    {
+      "datum": "2026-10-26",
+      "art": "sonstiges",
+      "text": "Broadcom sagt bis zu rund 43 Mrd. $ Restwertstütze für geleaste KI-Racks eines Kunden zu.",
+      "beleg": [
+        4
+      ]
+    },
+    {
+      "datum": "2026-07-06",
+      "art": "sonstiges",
+      "text": "Broadcom und Apple vereinbaren mehrjährige Verträge bis 2031 über maßgefertigte Chips.",
+      "beleg": [
+        6
+      ]
     }
   ]
 }
