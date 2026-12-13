@@ -9,7 +9,7 @@ name: Social (Buendel social)
 #   hashtag-probe                vormals social-hashtag-capability.yml
 #   kandidat                     vormals social-publish-candidate.yml
 #   reel                         vormals social-reel.yml
-#   story                        Instagram-Story aus Marktbriefing und News: baut die Bilder, legt die Karte im Approval Center an (veroeffentlicht nichts)
+#   story                        Instagram-Story aus Marktbriefing und News: baut die Bilder, legt die Karte im Approval Center an (veroeffentlicht nichts); story_aktion=freigeben sendet die gezeigte Fassung (Abdruck + FREIGEBEN)
 #   web-fortsetzen               vormals social-resume-verified-web.yml
 #   smoke-publish                vormals social-smoke-publish.yml
 #   lieferung                    vormals social-work-delivery.yml
@@ -72,7 +72,7 @@ on:
         - freigeben
         - ablehnen
       candidateId:
-        description: 'kandidat: Kennung des Kandidaten (bei freigeben/ablehnen)'
+        description: 'kandidat/story: Kennung des Kandidaten (bei freigeben/ablehnen)'
         type: string
         required: false
         default: ''
@@ -82,7 +82,19 @@ on:
         required: false
         default: ''
       bestaetigung:
-        description: 'kandidat: Zum Freigeben exakt FREIGEBEN eintippen'
+        description: 'kandidat/story: Zum Freigeben exakt FREIGEBEN eintippen'
+        type: string
+        required: false
+        default: ''
+      story_aktion:
+        description: 'story: bauen = Bilder bauen und Karte anlegen, freigeben = die gezeigte Story senden'
+        type: choice
+        options:
+        - bauen
+        - freigeben
+        default: bauen
+      story_abdruck:
+        description: 'story: Bei freigeben der contentHash aus prepare.json (die Fassung, die der Owner gesehen hat)'
         type: string
         required: false
         default: ''
@@ -1722,21 +1734,36 @@ jobs:
         with:
           node-version: '22'
       - name: Playwright (Paket passend zum Image, ausserhalb des Repos)
+        if: inputs.story_aktion != 'freigeben'
         run: |
           set -euo pipefail
           npm install --prefix /tmp/story-deps --no-audit --no-fund playwright@1.57.0
       - name: Story-Bilder bauen
+        if: inputs.story_aktion != 'freigeben'
         env:
           PLAYWRIGHT_MODULE: /tmp/story-deps/node_modules/playwright/index.mjs
         run: |
           set -euo pipefail
           node products/social/producer/ig-story.mjs build --out "$RUNNER_TEMP/story"
       - name: Karte im Approval Center anlegen
+        if: inputs.story_aktion != 'freigeben'
         env:
           VU_SOCIAL_ADMIN_KEY: ${{ secrets.VU_SOCIAL_ADMIN_KEY }}
         run: |
           set -euo pipefail
           node products/social/producer/ig-story.mjs prepare --out "$RUNNER_TEMP/story"
+      # Freigabe aus dem Claude-Chat: der Owner hat die Bilder gesehen. Der Worker prueft
+      # Abdruck und Bilder wie beim Knopf im Approval Center.
+      - name: Gezeigte Story senden
+        if: inputs.story_aktion == 'freigeben'
+        env:
+          VU_SOCIAL_ADMIN_KEY: ${{ secrets.VU_SOCIAL_ADMIN_KEY }}
+          STORY_KANDIDAT: ${{ inputs.candidateId }}
+          STORY_ABDRUCK: ${{ inputs.story_abdruck }}
+          STORY_BESTAETIGUNG: ${{ inputs.bestaetigung }}
+        run: |
+          set -euo pipefail
+          node products/social/producer/ig-story.mjs approve --out "$RUNNER_TEMP/story"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -1745,6 +1772,7 @@ jobs:
             ${{ runner.temp }}/story/*.jpg
             ${{ runner.temp }}/story/*.json
           retention-days: 14
+          if-no-files-found: ignore
 
   # --- web-fortsetzen: vormals social-resume-verified-web.yml
   web-fortsetzen:

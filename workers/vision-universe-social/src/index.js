@@ -67,7 +67,7 @@ import { readConnection, writeConnection, deleteConnection, readPublic, updateHe
 } from "./store.js";
 import { redact, redactText, fingerprint, contentHash } from "./redact.js";
 import { successPage, errorPage, disconnectedPage, indexPage, htmlResponse } from "./pages.js";
-import { routeApproval } from "./approval.js";
+import { routeApproval, freigebenUndSenden } from "./approval.js";
 import { measureVideo, pruefeVideo, httpsOhneZugang, REEL_CAPTION_MAX } from "./reel.js";
 import { finalerText, MAX_HASHTAGS } from "./public-text.js";
 
@@ -1403,6 +1403,42 @@ async function handleStoryPrepare(request, url, env) {
     approvalUrl: basisAdresse(env) + "/approval/" + item.candidateId,
     message: "Die Story liegt im Approval Center zur Freigabe. Es wurde NICHTS veroeffentlicht."
   }, 201);
+}
+
+/* =====================================================================
+   STORY FREIGEBEN AUS DEM CHAT
+
+   POST /social/story/approve   [Admin]   {candidateId, contentHash}
+
+   Der Owner sieht die Story-Bilder im Claude-Chat und sagt "freigeben".
+   Claude startet daraufhin den Workflow, der diesen Endpunkt ruft. Es ist
+   DERSELBE Kern wie der Knopf im Approval Center (freigebenUndSenden):
+   Entscheidung eintragen, Abdruck nachrechnen, Bilder gegen ihre sha256
+   pruefen, ueber publishCore senden, kein zweiter Beitrag beim zweiten Ruf.
+   `contentHash` ist der Abdruck aus der Vorbereitung - also der Fassung,
+   deren Bilder der Owner gesehen hat. Passt er nicht: nichts wird gesendet.
+   Nur Stories: Beitraege mit Text bleiben beim Approval Center.
+   ===================================================================== */
+async function handleStoryApprove(request, env) {
+  let body;
+  try { body = await request.json(); } catch (err) { return json({ error: "invalidJson" }, 400); }
+  const candidateId = String((body && body.candidateId) || "").trim();
+  const hash = String((body && body.contentHash) || "").trim().toLowerCase();
+  if (!/^cand_story_[A-Za-z0-9_.-]{1,120}$/.test(candidateId)) {
+    return json({ error: "invalidCandidateId", published: false }, 400);
+  }
+  if (!/^[a-f0-9]{64}$/.test(hash)) return json({ error: "invalidContentHash", published: false }, 400);
+
+  const r = await freigebenUndSenden(candidateId, hash, env,
+    { publish: publishCore, decidedBy: "owner-chat", nurArt: "STORY" });
+  if (r.entscheidung) {
+    const e = r.entscheidung;
+    return json({ candidateId, published: !!e.published, alreadyDecided: !!r.schonEntschieden,
+      decision: e.decision || null, mediaId: e.mediaId || null, permalink: e.permalink || null,
+      lastError: e.lastError || null }, e.published ? 200 : (r.schonEntschieden ? 409 : 502));
+  }
+  const status = r.zustand === "STALE_CANDIDATE" ? 409 : (r.zustand === "NOT_PUBLISHABLE" ? 400 : 502);
+  return json({ candidateId, published: false, error: r.zustand }, status);
 }
 
 async function storyVeroeffentlichen(env, ctx, record, auftrag) {
@@ -3206,6 +3242,10 @@ export default {
       if (path === "/social/reel/prepare") {
         if (request.method !== "POST") return json({ error: "methodNotAllowed", prepared: false }, 405);
         return await handleReelPrepare(request, url, env);
+      }
+      if (path === "/social/story/approve") {
+        if (request.method !== "POST") return json({ error: "methodNotAllowed" }, 405);
+        return await handleStoryApprove(request, env);
       }
       if (path === "/social/story/prepare") {
         if (request.method !== "POST") return json({ error: "methodNotAllowed", prepared: false }, 405);
