@@ -249,7 +249,7 @@ test("RL-14 Aktualität: neuere SEC-Meldung erkennen, Zahlen des Datenstands im 
 });
 
 test("RL-15 Geschäftsmodell, Burggraben und Zuletzt passiert: drei Fälle, Belege, Ablauf nach 183 Tagen, Stärken behaupten nie mehr", () => {
-  const base = () => Object.assign(content(), { stand: "2026-12-10" });
+  const base = () => { const c = Object.assign(content(), { stand: "2026-12-10" }); delete c.burggraben; delete c.geschaeft; delete c.zuletzt; return c; };
   const titel = (c) => R.compose(detail(), c, "2026-12-12").scenes.filter((s) => s.kind === "list")[0].title;
   assert.equal(titel(base()), "Worin Test stark ist", "ohne Einordnung: neutraler Titel");
 

@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "PH",
-  "stand": "2026-12-09",
+  "stand": "2026-12-13",
   "datenstand": "2026-09-30",
   "hook": "Fast jede Maschine, die sich *bewegt*, braucht Teile von hier.",
   "satz": "Parker-Hannifin baut Hydraulik, Ventile, Dichtungen und Filter, mit denen Maschinen, Fabriken und Flugzeuge bewegt und gesteuert werden.",
@@ -22,9 +22,9 @@
   },
   "schaetzfrage": { "frage": "Wie viel Prozent vom Umsatz macht Parker mit Technik für Flugzeuge?", "antwort": 33, "einheit": "%", "text": "7,06 von 21,50 Mrd. $ Umsatz kamen im Geschäftsjahr 2026 aus der Luftfahrt, also rund ein Drittel." },
   "staerken": [
-    { "icon": "cal", "titel": "Rekord-Auftragsbestand", "kurz": "13,7 Mrd. $ Ende September 2026.", "text": "Der Auftragsbestand stieg bis Ende September 2026 auf den Rekordwert von 13,7 Mrd. $. Im Quartal Juli bis September wuchs der Umsatz um 18 % auf 6,0 Mrd. $." },
-    { "icon": "pct", "titel": "Hohe Sparten-Marge", "kurz": "24,5 % im Geschäftsjahr 2026.", "text": "Von 100 $ Umsatz blieben in den Sparten rund 24,50 $ als operativer Gewinn, 1,5 Prozentpunkte mehr als im Jahr davor." },
-    { "icon": "loop", "titel": "Teile, die ersetzt werden", "kurz": "Dichtungen und Filter nutzen sich ab.", "text": "Viele Produkte sind Verschleißteile. Wer eine Maschine oder ein Flugzeug mit Parker-Teilen betreibt, bestellt Ersatz meist wieder dort." }
+    {"icon": "cal", "titel": "Rekord-Auftragsbestand", "kurz": "13,7 Mrd. $ Ende September 2026.", "text": "Der Auftragsbestand stieg bis Ende September 2026 auf den Rekordwert von 13,7 Mrd. $. Im Quartal Juli bis September wuchs der Umsatz um 18 % auf 6,0 Mrd. $."},
+    {"icon": "pct", "titel": "Hohe Sparten-Marge", "kurz": "24,5 % im Geschäftsjahr 2026.", "text": "Von 100 $ Umsatz blieben in den Sparten rund 24,50 $ als operativer Gewinn, 1,5 Prozentpunkte mehr als im Jahr davor."},
+    {"icon": "loop", "titel": "Reparatur und Ersatz", "kurz": "Folgegeschäft in der Luftfahrt.", "text": "Der Bericht nennt das Folgegeschäft mit Reparatur und Ersatz für Flugzeugprogramme. Im Geschäftsjahr 2026 half auch der Ersatzteil-Bereich der Luftfahrt-Sparte beim Gewinn."}
   ],
   "risiken": [
     { "icon": "factory", "titel": "Abhängig von der Konjunktur", "kurz": "Fabriken bestellen in Wellen.", "text": "Zwei der drei Sparten liefern an die Industrie. Investieren Fabriken, Bau und Landtechnik weniger, sinken die Bestellungen." },
@@ -37,6 +37,25 @@
     "richtig": 1,
     "text": "Das Geschäftsjahr 2026 lief bis zum 30. Juni 2026. Der Umsatz lag bei 21,5 Mrd. $."
   },
+  "geschaeft": {
+    "schritte": [
+      {"icon": "users", "titel": "Wer zahlt", "text": "Mehrere hunderttausend Hersteller und Händler-Standorte, in der Luftfahrt auch Betreiber."},
+      {"icon": "gear", "titel": "Wofür", "text": "Hydraulik, Dichtungen, Filter, Steuerungen: 67 % vom Umsatz Industrie, 33 % Luftfahrt."},
+      {"icon": "wallet", "titel": "Wie das Geld fließt", "text": "Verkauf je Lieferung, gebucht beim Versand; 70 % von 12,8 Mrd. $ Aufträgen binnen 12 Monaten."}
+    ],
+    "beleg": [7]
+  },
+  "burggraben": {
+    "fall": "nische",
+    "arten": ["wechselkosten"],
+    "satz": "In der Luftfahrt folgt auf den Einbau in neue Flugzeugprogramme das Reparatur- und Ersatzgeschäft; die Sparte erreichte 2026 26,0 % operative Marge (Vorjahr 23,3 %).",
+    "beleg": [7]
+  },
+  "zuletzt": [
+    {"datum": "2026-11-24", "art": "uebernahme", "text": "Parker schließt die Übernahme des Luftfahrtgeschäfts von CIRCOR ab.", "beleg": [5]},
+    {"datum": "2026-11-05", "art": "ergebnis", "text": "Erstes Quartal Geschäftsjahr 2027: Umsatz wuchs um 18 % auf 6,0 Mrd. $, Auftragsbestand 13,7 Mrd. $.", "beleg": [2, 3]},
+    {"datum": "2026-08-13", "art": "uebernahme", "text": "Parker schließt die Übernahme der Filtration Group ab.", "beleg": [4]}
+  ],
   "belege": [
     { "titel": "Parker: Rekordergebnisse viertes Quartal und Geschäftsjahr 2026 (Pressemitteilung)", "url": "https://finviz.com/news/378485/parker-reports-record-fiscal-2026-fourth-quarter-and-full-year-results", "abgerufen": "2026-12-06" },
     { "titel": "Parker Reports Record Fiscal 2026 Fourth Quarter and Full Year Results", "url": "https://www.barchart.com/story/news/3689176/parker-reports-record-fiscal-2026-fourth-quarter-and-full-year-results", "abgerufen": "2026-12-06" },
@@ -44,6 +63,7 @@
     { "titel": "Parker: Ergebnisse erstes Quartal Geschäftsjahr 2027 (Form 8-K, 05.11.2026)", "url": "https://last10k.com/sec-filings/ph/0000076334-26-000170.htm", "abgerufen": "2026-12-09" },
     { "titel": "Parker Completes Acquisition of Filtration Group Corporation (13.08.2026)", "url": "https://www.filtrationgroup.com/news/parker-completes-acquisition-of-filtration-group-corporation/", "abgerufen": "2026-12-09" },
     { "titel": "Parker Completes Acquisition of CIRCOR's Commercial and Defense Aerospace Business (24.11.2026)", "url": "https://finviz.com/news/426681/parker-completes-acquisition-of-circors-commercial-and-defense-aerospace-business", "abgerufen": "2026-12-09" },
-    { "titel": "Parker to Acquire CIRCOR's Commercial and Defense Aerospace Business (21.05.2026)", "url": "https://investors.parker.com/news-events/press-releases/detail/507/parker-to-acquire-circors-commercial-and-defense", "abgerufen": "2026-12-09" }
+    { "titel": "Parker to Acquire CIRCOR's Commercial and Defense Aerospace Business (21.05.2026)", "url": "https://investors.parker.com/news-events/press-releases/detail/507/parker-to-acquire-circors-commercial-and-defense", "abgerufen": "2026-12-09" },
+    {"titel": "Parker-Hannifin: Jahresbericht Geschäftsjahr 2026 (Form 10-K, Item 1: Wettbewerb, Kunden, Auftragsbestand; MD&A)", "url": "https://www.sec.gov/Archives/edgar/data/76334/000007633426000105/ph-20260630.htm", "abgerufen": "2026-12-13"}
   ]
 }

@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "SCCO",
-  "stand": "2026-12-09",
+  "stand": "2026-12-13",
   "datenstand": "2026-09-30",
   "hook": "Drei Viertel des Umsatzes sind ein einziges Metall: *Kupfer*.",
   "satz": "Southern Copper fördert in Mexiko und Peru Kupfer und als Nebenprodukte Molybdän, Silber und Zink und verarbeitet das Erz selbst.",
@@ -92,14 +92,14 @@
     {
       "icon": "gem",
       "titel": "Sehr große Vorkommen",
-      "kurz": "Eine der größten Kupferreserven.",
-      "text": "Southern Copper zählt seine Kupferreserven nach eigener Angabe zu den größten der Welt. Die Minen können damit über Jahrzehnte fördern."
+      "kurz": "Größte Reserven, nach eigener Angabe.",
+      "text": "Southern Copper nennt seine Kupferreserven die größten der Branche. Beispiel El Pilar in Mexiko: 317 Mio. Tonnen Erz, 18 Jahre Laufzeit."
     },
     {
       "icon": "pct",
-      "titel": "Niedrige Förderkosten",
-      "kurz": "0,01 $ je Pfund nach Nebenprodukten.",
-      "text": "Rechnet man die Erlöse aus Molybdän, Silber und Zink gegen, kostete ein Pfund Kupfer in den neun Monaten bis 30.09.2026 nur 0,01 $, bei einem Preis an der Comex von 6,15 $."
+      "titel": "Nebenprodukte senken Kosten",
+      "kurz": "Netto 0,01 $ je Pfund Kupfer.",
+      "text": "Vor Gegenrechnung von Molybdän, Silber und Zink kostete ein Pfund Kupfer in den neun Monaten bis 30.09.2026 2,35 $, danach 0,01 $. Der Comex-Preis lag bei 6,15 $."
     },
     {
       "icon": "dollar",
@@ -130,11 +130,7 @@
   ],
   "quiz": {
     "frage": "In welchen zwei Ländern liegen die Minen von Southern Copper?",
-    "optionen": [
-      "Chile und Peru",
-      "Mexiko und Peru",
-      "USA und Mexiko"
-    ],
+    "optionen": ["Chile und Peru", "Mexiko und Peru", "USA und Mexiko"],
     "richtig": 1,
     "text": "Alle Minen liegen in Mexiko und Peru. Mexiko bringt zusammen rund 61 % vom Umsatz."
   },
@@ -168,6 +164,46 @@
       "titel": "Southern Copper: neuer Chef nach dem Tod von Oscar González Rocha (Form 8-K, 29.04.2026)",
       "url": "https://www.sec.gov/Archives/edgar/data/1001838/000110465926051713/scco-20260423x8k.htm",
       "abgerufen": "2026-12-09"
+    }
+  ],
+  "geschaeft": {
+    "schritte": [
+      {
+        "icon": "gem",
+        "titel": "Was",
+        "text": "Tagebau-Minen in Mexiko und Peru fördern Kupfererz, aus dem auch Molybdän, Silber und Zink anfallen."
+      },
+      {
+        "icon": "factory",
+        "titel": "Wie",
+        "text": "Hütte und Raffinerie in Peru verarbeiten einen Teil des Erzes selbst zu Metall."
+      },
+      {
+        "icon": "chart",
+        "titel": "Wie das Geld fließt",
+        "text": "Der Erlös folgt dem Metallpreis: Kupfer bringt 74,8 % vom Umsatz, Comex 6,15 $ je Pfund (9M 2026)."
+      }
+    ],
+    "beleg": [0, 2]
+  },
+  "burggraben": {
+    "fall": "nische",
+    "arten": [],
+    "satz": "Kupfer hat einen Börsenpreis, doch nach eigener Angabe hält Southern Copper die größten Kupferreserven der Branche; netto 1 ¢ Kosten je Pfund bei 6,15 $ Comex (2026).",
+    "beleg": [0, 2]
+  },
+  "zuletzt": [
+    {
+      "datum": "2026-10-20",
+      "art": "ergebnis",
+      "text": "Drittes Quartal 2026: Umsatz 4,70 Mrd. $ nach 3,38 Mrd. $ im Vorjahr, operativer Gewinn 2,82 Mrd. $.",
+      "beleg": [2]
+    },
+    {
+      "datum": "2026-06-25",
+      "art": "sonstiges",
+      "text": "Southern Copper gibt eine Anleihe über 1,25 Mrd. $ mit 5,350 % bis 2036 aus.",
+      "beleg": [4]
     }
   ]
 }

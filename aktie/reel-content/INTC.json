@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "INTC",
-  "stand": "2026-12-09",
+  "stand": "2026-12-13",
   "hook": "Größter Kunde der Intel-Fabriken ist *Intel* selbst.",
   "satz": "Ein Chiphersteller, der Prozessoren für PCs und Server entwirft und sie – anders als die meisten Konkurrenten – in eigenen Fabriken fertigt.",
   "karte": "Chips aus eigenen Fabriken",
@@ -28,7 +28,7 @@
   "staerken": [
     {
       "icon": "chip",
-      "titel": "Starke Stellung bei PC-Chips",
+      "titel": "Große PC-Sparte",
       "kurz": "32,2 Mrd. $ Umsatz mit PC-Prozessoren.",
       "text": "Die PC-Sparte (Client Computing) erzielte 2025 32,2 Mrd. $ Umsatz und 9,3 Mrd. $ operativen Gewinn. Sie trägt den Konzern."
     },
@@ -110,7 +110,73 @@
       "titel": "Intel: Anleihen über 6,5 Mrd. $ (Form 8-K, 30.04.2026)",
       "url": "https://www.sec.gov/Archives/edgar/data/50863/000119312526197845/d143782d8k.htm",
       "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Intel: Jahresbericht (Form 10-K) für das Geschäftsjahr bis 27.12.2025, Item 1 Wettbewerb (SEC)",
+      "url": "https://www.sec.gov/Archives/edgar/data/50863/000005086326000011/intc-20251227.htm",
+      "abgerufen": "2026-12-13"
     }
   ],
-  "datenstand": "2026-09-26"
+  "datenstand": "2026-09-26",
+  "geschaeft": {
+    "schritte": [
+      {
+        "icon": "building",
+        "titel": "Wer zahlt",
+        "text": "Hersteller von PCs und Servern sowie Cloud-Betreiber; Oracle nutzt laut Intel Xeon-Chips."
+      },
+      {
+        "icon": "chip",
+        "titel": "Wofür",
+        "text": "PC-Chips 8,1, Server- und KI-Chips 7,3, Fertigung 6,7 Mrd. $ im 3. Quartal 2026."
+      },
+      {
+        "icon": "truck",
+        "titel": "Wie das Geld fließt",
+        "text": "Je gelieferten Chip; im 3. Quartal 2026 16,5 Mrd. $ Umsatz bei 43,0 % Bruttomarge."
+      }
+    ],
+    "beleg": [
+      3,
+      7
+    ]
+  },
+  "burggraben": {
+    "fall": "nische",
+    "arten": [],
+    "satz": "x86-Chips, Intels Technik, sind laut Jahresbericht die Grundlage der meisten PCs, doch die Fabriken verloren 2025 10,3 Mrd. $; Bruttomarge 3. Quartal 2026: 43,0 %.",
+    "vergleich": [
+      {
+        "name": "AMD",
+        "text": "Laut Jahresbericht Hauptkonkurrent bei PC- und Server-Chips, ebenfalls mit x86-Technik."
+      },
+      {
+        "name": "TSMC",
+        "text": "Laut Jahresbericht führend bei Fertigung großer Mengen modernster Chips; Intel nennt sich eine von drei Firmen bei 2 nm."
+      }
+    ],
+    "beleg": [
+      7,
+      0,
+      3
+    ]
+  },
+  "zuletzt": [
+    {
+      "datum": "2026-10-29",
+      "art": "ergebnis",
+      "text": "Drittes Quartal 2026: Umsatz 16,5 Mrd. $, plus 21 %; Server- und KI-Chips plus 78 %.",
+      "beleg": [
+        3
+      ]
+    },
+    {
+      "datum": "2026-08-12",
+      "art": "boerse",
+      "text": "Intel gibt 242,1 Mio. neue Aktien zu 95 $ aus, rund 23 Mrd. $.",
+      "beleg": [
+        4
+      ]
+    }
+  ]
 }

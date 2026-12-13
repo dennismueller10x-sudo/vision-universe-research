@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "TXN",
-  "stand": "2026-12-09",
+  "stand": "2026-12-13",
   "hook": "Nicht die schnellsten Chips, sondern die *unscheinbaren* bringen hier das Geld.",
   "satz": "Ein Chiphersteller, der zehntausende einfache Bauteile für Stromversorgung und Signale liefert, die in Autos, Maschinen und Geräten stecken.",
   "karte": "Alltags-Chips für alles",
@@ -92,7 +92,7 @@
       "icon": "box",
       "titel": "Sehr breites Sortiment",
       "kurz": "Viele Produkte, viele Kunden.",
-      "text": "TI liefert zehntausende verschiedene Chips an sehr viele Kunden. Kein einzelnes Produkt und kein einzelner Abnehmer trägt das Geschäft allein."
+      "text": "TI liefert über 80.000 verschiedene Produkte an mehr als 100.000 Kunden. Kein einzelnes Produkt und kein einzelner Kunde trägt das Geschäft allein."
     },
     {
       "icon": "factory",
@@ -101,10 +101,10 @@
       "text": "TI stellt den Großteil seiner Chips selbst her, vor allem in den USA. Das macht unabhängiger von Auftragsfertigern in Asien."
     },
     {
-      "icon": "clock",
-      "titel": "Langlebige Produkte",
-      "kurz": "Ein Chip wird oft jahrzehntelang gebaut.",
-      "text": "Ist ein Analog-Chip einmal in einer Maschine oder einem Auto verbaut, wird er selten ersetzt und oft über viele Jahre nachbestellt."
+      "icon": "drop",
+      "titel": "Günstige 300-mm-Werke",
+      "kurz": "Ein Chip kostet rund 40 % weniger.",
+      "text": "Laut Jahresbericht kostet ein Chip aus 300-mm-Fertigung etwa 40 % weniger als einer aus 200-mm-Fertigung. TI baut solche Werke in Richardson, Sherman (Texas) und Lehi (Utah)."
     }
   ],
   "risiken": [
@@ -124,7 +124,7 @@
       "icon": "globe",
       "titel": "Konkurrenz aus China",
       "kurz": "Heimische Anbieter holen auf.",
-      "text": "China ist ein wichtiger Absatzmarkt. Dortige Hersteller bauen einfache Analog-Chips zunehmend selbst, dazu kommen Zölle und Handelsstreit."
+      "text": "China ist ein wichtiger Markt. Dortige Hersteller bauen einfache Analog-Chips zunehmend selbst, dazu kommen Zölle und Handelsstreit."
     }
   ],
   "quiz": {
@@ -162,7 +162,66 @@
       "titel": "Texas Instruments: Vereinbarung zur Übernahme von Silicon Labs (Form 8-K, 04.02.2026)",
       "url": "https://www.sec.gov/Archives/edgar/data/97476/000119312526036727/d100130d8k.htm",
       "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Global Market Insights: Analog Semiconductors Market (Anteile 2025: TI 17,8 %, ADI 13,7 %, Infineon 10,1 %)",
+      "url": "https://www.gminsights.com/industry-analysis/analog-semiconductors-market",
+      "abgerufen": "2026-12-13"
     }
   ],
-  "datenstand": "2026-09-30"
+  "datenstand": "2026-09-30",
+  "geschaeft": {
+    "schritte": [
+      {
+        "icon": "users",
+        "titel": "Wer zahlt",
+        "text": "Über 100.000 Kunden; 2025 kamen mehr als 80 % des Umsatzes direkt, auch über TI.com."
+      },
+      {
+        "icon": "chip",
+        "titel": "Wofür",
+        "text": "Über 80.000 Chips für Strom und Signale (Analog) und Rechenchips für Geräte (Embedded)."
+      },
+      {
+        "icon": "cart",
+        "titel": "Wie das Geld fließt",
+        "text": "Je gelieferten Chip: 2025 kamen 14,0 Mrd. $ der 17,7 Mrd. $ Umsatz aus Analog."
+      }
+    ],
+    "beleg": [
+      0,
+      3
+    ]
+  },
+  "burggraben": {
+    "fall": "nische",
+    "arten": [
+      "kosten"
+    ],
+    "satz": "Laut TI kostet ein Chip aus den 300-mm-Werken etwa 40 % weniger als aus älteren 200-mm-Werken; TI hält 17,8 % des Analogmarkts, vor Analog Devices und Infineon.",
+    "vergleich": [
+      {
+        "name": "Analog Devices",
+        "text": "Anteil am Analogmarkt 2025: 13,7 % (TI: 17,8 %), laut Global Market Insights."
+      },
+      {
+        "name": "Infineon",
+        "text": "Anteil am Analogmarkt 2025: 10,1 % (TI: 17,8 %), laut Global Market Insights."
+      }
+    ],
+    "beleg": [
+      0,
+      5
+    ]
+  },
+  "zuletzt": [
+    {
+      "datum": "2026-10-21",
+      "art": "ergebnis",
+      "text": "Drittes Quartal 2026: Umsatz 6,1 Mrd. $ nach 4,7 Mrd. $ im Vorjahresquartal; Silicon-Labs-Kauf soll im ersten Halbjahr 2027 abschließen.",
+      "beleg": [
+        3
+      ]
+    }
+  ]
 }
