@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "ENVA",
-  "stand": "2026-12-09",
+  "stand": "2026-12-13",
   "datenstand": "2026-09-30",
   "hook": "Ein Kreditgeber ohne Filialen, bei dem *Algorithmen* über Kredite entscheiden.",
   "satz": "Ein Online-Kreditgeber aus Chicago, der Privatleuten und kleinen Firmen Kredite gibt, die von klassischen Banken oft nicht bedient werden.",
@@ -41,6 +41,24 @@
     "richtig": 0,
     "text": "43 % des Umsatzes 2025 kamen aus Krediten an kleine Unternehmen."
   },
+  "geschaeft": {
+    "schritte": [
+      { "icon": "users", "titel": "Wer zahlt", "text": "Kreditnehmer: Privatleute (Einkommen im Schnitt 42.000 $) und kleine Firmen." },
+      { "icon": "card", "titel": "Wofür", "text": "Ratenkredite und Kreditlinien: bis 10.000 $ für Privatleute, bis 400.000 $ für Firmen." },
+      { "icon": "pct", "titel": "Wie das Geld fließt", "text": "Zinsen über die Laufzeit: 2025 im Schnitt 90 % im Jahr bei Privatraten, 48 % bei Firmenraten." }
+    ],
+    "beleg": [1]
+  },
+  "burggraben": {
+    "fall": "nische",
+    "arten": [],
+    "satz": "Enova prüft Anträge mit eigenen Daten aus über 69 Mio. Vorgängen; der Gewinn je Umsatz-Dollar schwankte 2019 bis 2025 zwischen 3 und 35 %.",
+    "beleg": [1, 7]
+  },
+  "zuletzt": [
+    { "datum": "2026-10-22", "art": "ergebnis", "text": "Drittes Quartal 2026: 1,01 Mrd. $ Umsatz nach 803 Mio. $, Gewinn 107 Mio. $ nach 80 Mio. $.", "beleg": [3] },
+    { "datum": "2026-10-16", "art": "uebernahme", "text": "Enova und Grasshopper Bancorp beenden den Fusionsvertrag; Enova zahlt 4 Mio. $.", "beleg": [5] }
+  ],
   "belege": [
     { "titel": "Enova: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung, Exhibit 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/1529864/000119312526024499/enva-ex99_1.htm", "abgerufen": "2026-12-06" },
     { "titel": "Enova International: Jahresbericht 2025 (Form 10-K)", "url": "https://www.sec.gov/Archives/edgar/data/1529864/000119312526060461/enva-20251231.htm", "abgerufen": "2026-12-06" },
@@ -48,6 +66,7 @@
     { "titel": "Enova: Ergebnisse drittes Quartal 2026 (Pressemitteilung, Exhibit 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/1529864/000119312526428941/enva-ex99_1.htm", "abgerufen": "2026-12-09" },
     { "titel": "Enova: Quartalsbericht drittes Quartal 2026 (Form 10-Q)", "url": "https://www.sec.gov/Archives/edgar/data/1529864/000119312526429122/enva-20260930.htm", "abgerufen": "2026-12-09" },
     { "titel": "Enova: Beendigung des Kaufvertrags mit Grasshopper Bancorp (Form 8-K, 16.10.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1529864/000119312526424282/enva-20261016.htm", "abgerufen": "2026-12-09" },
-    { "titel": "Enova: Preisfestsetzung 600 Mio. $ Anleihe 2031 (Form 8-K, 05.11.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1529864/000119312526449928/enva-20261105.htm", "abgerufen": "2026-12-09" }
+    { "titel": "Enova: Preisfestsetzung 600 Mio. $ Anleihe 2031 (Form 8-K, 05.11.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1529864/000119312526449928/enva-20261105.htm", "abgerufen": "2026-12-09" },
+    { "titel": "SEC: Enova, Umsatz und Gewinn 2019 bis 2025 (XBRL-Schnittstelle)", "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001529864.json", "abgerufen": "2026-12-13" }
   ]
 }

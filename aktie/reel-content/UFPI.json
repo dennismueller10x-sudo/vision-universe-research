@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "UFPI",
-  "stand": "2026-12-09",
+  "stand": "2026-12-13",
   "datenstand": "2026-09-26",
   "hook": "Paletten, Terrassendielen, Fertighaus-Teile: fast alles aus *Holz*.",
   "satz": "UFP Industries verarbeitet Holz und Kunststoff zu Produkten für Baumärkte, zu Verpackungen wie Paletten und zu Bauteilen für Fertighäuser und Baustellen.",
@@ -43,12 +43,31 @@
     "richtig": 1,
     "text": "Handel brachte 2,43 Mrd. $, Bau 2,00 Mrd. $ und Verpackung 1,60 Mrd. $."
   },
+  "geschaeft": {
+    "schritte": [
+      {"icon": "store", "titel": "Wer zahlt", "text": "Baumärkte, Händler und Bauunternehmen; Home Depot und Lowe's zusammen 28 % des Umsatzes 2025."},
+      {"icon": "box", "titel": "Wofür", "text": "Behandeltes Holz, Terrassendielen, Paletten und Bauteile für Fertighäuser und Baustellen."},
+      {"icon": "cal", "titel": "Wie das Geld fließt", "text": "Fester oder am Holzmarkt orientierter Preis je Lieferung, meist binnen weniger Tage geliefert."}
+    ],
+    "beleg": [4]
+  },
+  "burggraben": {
+    "fall": "nische",
+    "arten": ["kosten"],
+    "satz": "UFP behandelt, fertigt und liefert Holzprodukte für Baumärkte aus einer Hand; laut Bericht kennt es keinen Wettbewerber mit voller Produktlinie. Bruttomarge 2025: 16,8 %.",
+    "beleg": [4, 6]
+  },
+  "zuletzt": [
+    {"datum": "2026-10-28", "art": "ergebnis", "text": "Drittes Quartal 2026: Umsatz 1,73 Mrd. $ (+11,1 %), Nettogewinn 58,6 Mio. $ nach 75,5 Mio. $.", "beleg": [0]},
+    {"datum": "2026-10-23", "art": "uebernahme", "text": "UFP kauft die Betriebsmittel des Palettenherstellers Apache Products (Texas); Abschluss um den 16.11.2026 geplant.", "beleg": [2]}
+  ],
   "belege": [
     { "titel": "UFP Industries: Ergebnisse drittes Quartal 2026 (Form 8-K, Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/912767/000091276726000058/ufpi-ex99d1.htm", "abgerufen": "2026-12-09" },
     { "titel": "UFP Industries: Quartalsbericht bis 26.09.2026 (Form 10-Q, Zukäufe 2026)", "url": "https://www.sec.gov/Archives/edgar/data/912767/000110465926122507/ufpi-20260926x10q.htm", "abgerufen": "2026-12-09" },
     { "titel": "UFP Industries: Kreditlinie verlängert, Kauf von Apache Products (Form 8-K, 23.10.2026)", "url": "https://www.sec.gov/Archives/edgar/data/912767/000091276726000052/ufpi-20261023x8k.htm", "abgerufen": "2026-12-09" },
     { "titel": "UFP Industries: Ergebnisse viertes Quartal 2025 (Pressemitteilung)", "url": "https://www.ufpinvestor.com/node/30811", "abgerufen": "2026-12-06" },
     { "titel": "UFP Industries: Jahresbericht 2025 (Form 10-K, Sparten und Großkunden)", "url": "https://www.sec.gov/Archives/edgar/data/912767/000110465926019567/ufpi-20251227x10k.htm", "abgerufen": "2026-12-06" },
-    { "titel": "PR Newswire: UFP Industries Announces Fourth Quarter 2025 Results", "url": "https://www.prnewswire.com/news-releases/ufp-industries-announces-fourth-quarter-2025-results-302694964.html", "abgerufen": "2026-12-06" }
+    { "titel": "PR Newswire: UFP Industries Announces Fourth Quarter 2025 Results", "url": "https://www.prnewswire.com/news-releases/ufp-industries-announces-fourth-quarter-2025-results-302694964.html", "abgerufen": "2026-12-06" },
+    {"titel": "SEC EDGAR: Kennzahlen aus den Jahresabschlüssen (XBRL, Umsatz, Bruttogewinn, Nettogewinn)", "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000912767.json", "abgerufen": "2026-12-13"}
   ]
 }

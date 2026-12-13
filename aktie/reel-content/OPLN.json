@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "OPLN",
-  "stand": "2026-12-09",
+  "stand": "2026-12-13",
   "datenstand": "2026-09-30",
   "hook": "Der Online-Automarkt verdient das meiste Geld mit *Krediten*.",
   "satz": "Digitaler Großhandelsmarkt für Gebrauchtwagen in Nordamerika und Europa, dazu Kredite für Autohändler über die Tochter AFC.",
@@ -50,11 +50,36 @@
     "richtig": 1,
     "text": "Im Dezember 2025 wechselte das Kürzel an der NYSE von KAR zu OPLN, passend zur Marke OPENLANE."
   },
+  "geschaeft": {
+    "schritte": [
+      { "icon": "users", "titel": "Wer zahlt", "text": "Autohändler, Hersteller und Vermieter als Käufer und Verkäufer; Händler leihen sich Geld bei AFC." },
+      { "icon": "car", "titel": "Wofür", "text": "Online-Auktionen für Gebrauchtwagen, Software und kurzfristige Lagerkredite." },
+      { "icon": "wallet", "titel": "Wie das Geld fließt", "text": "Gebühr je verkauftem Fahrzeug (2025 im Schnitt 357 $), dazu Zinsen aus Krediten." }
+    ],
+    "beleg": [0, 1]
+  },
+  "burggraben": {
+    "fall": "nische",
+    "arten": ["netzwerk"],
+    "satz": "Die meisten Leasingrückläufer Nordamerikas werden laut Bericht zuerst und exklusiv auf OPENLANE angeboten; 2025 wechselten dort 1.472.000 Fahrzeuge den Besitzer.",
+    "vergleich": [
+      { "name": "Manheim", "text": "Physische Auktionen; laut Bericht der stärkste Wettbewerber in den USA." },
+      { "name": "ACV Auctions", "text": "Rein digitaler Marktplatz für Händler; vom Bericht als Wettbewerber genannt." },
+      { "name": "NextGear Capital", "text": "Händlerkredite; nennt der Bericht als Wettbewerber der Tochter AFC." }
+    ],
+    "begruendung": "Der Vorsprung gilt bei Leasingrückläufern. Bei rund 15 Mio. Fahrzeugen im US- und Kanada-Großhandel ist die Firma nur einer von mehreren Anbietern; die Betriebsmarge lag 2025 bei 10,2 %.",
+    "beleg": [0, 5]
+  },
+  "zuletzt": [
+    { "datum": "2026-09-25", "art": "sonstiges", "text": "Die Verbriefungsprogramme der Kredittochter AFC wurden bis Januar 2030 verlängert.", "beleg": [4] },
+    { "datum": "2026-11-04", "art": "ergebnis", "text": "Drittes Quartal 2026: Umsatz 561,2 Mio. $ nach 498,4 Mio. $, Warenwert rund 10,0 Mrd. $ (plus 38 %).", "beleg": [3] }
+  ],
   "belege": [
     { "titel": "OPENLANE: Jahresbericht 2025 (Form 10-K, Segmente, Erlöse, Risiken)", "url": "https://www.sec.gov/Archives/edgar/data/1395942/000139594226000006/opln-20251231.htm", "abgerufen": "2026-12-06" },
     { "titel": "OPENLANE: Ergebnis-Mitteilung viertes Quartal und Gesamtjahr 2025 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1395942/000139594226000005/exhibit991-q42025earningsr.htm", "abgerufen": "2026-12-06" },
     { "titel": "OPENLANE: Quartalsbericht drittes Quartal 2026 (Form 10-Q, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1395942/000139594226000037/opln-20260930.htm", "abgerufen": "2026-12-09" },
     { "titel": "OPENLANE: Ergebnisse drittes Quartal 2026 (Pressemitteilung, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1395942/000139594226000036/exhibit991-q32026earningsr.htm", "abgerufen": "2026-12-09" },
-    { "titel": "OPENLANE: Verlängerung der Verbriefungsprogramme (Form 8-K, 28.09.2026, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1395942/000139594226000033/opln-20260925.htm", "abgerufen": "2026-12-09" }
+    { "titel": "OPENLANE: Verlängerung der Verbriefungsprogramme (Form 8-K, 28.09.2026, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1395942/000139594226000033/opln-20260925.htm", "abgerufen": "2026-12-09" },
+    { "titel": "SEC: OPENLANE, Kennzahlen über die XBRL-Schnittstelle (Betriebsergebnis, Umsatz 2025)", "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001395942.json", "abgerufen": "2026-12-13" }
   ]
 }

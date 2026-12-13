@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "HOG",
-  "stand": "2026-12-09",
+  "stand": "2026-12-13",
   "datenstand": "2026-09-30",
   "hook": "Der Motorradbauer, der sein Geld 2025 mit *Krediten* verdiente.",
   "satz": "Die berühmte Motorradmarke aus Milwaukee: schwere Maschinen, Zubehör und Bekleidung, dazu eine eigene Bank für die Finanzierung.",
@@ -37,7 +37,7 @@
     "text": "89.132 von 132.535 Neumaschinen wurden 2025 in Nordamerika an Kunden verkauft, rund 67 %."
   },
   "staerken": [
-    { "icon": "star", "titel": "Sehr bekannte Marke", "kurz": "Name und Logo haben Kultstatus.", "text": "Harley-Davidson baut seit über 120 Jahren Motorräder. Die Marke verkauft sogar Bekleidung und vergibt Lizenzen für ihr Logo." },
+    { "icon": "star", "titel": "Hoher Anteil in den USA", "kurz": "34,5 % bei Maschinen über 600 ccm.", "text": "In den USA kam Harley-Davidson 2025 bei neuen Motorrädern über 600 ccm auf 34,5 % der Zulassungen, 2023 waren es 37,9 %. Das Logo ist auch lizenziert." },
     { "icon": "bank", "titel": "Eigene Finanzierungssparte", "kurz": "Bringt den größten Teil des Gewinns.", "text": "Die Finanzsparte HDFS erzielte 2025 einen operativen Gewinn von 490 Mio. $, mehr als der ganze Konzern mit 387 Mio. $." },
     { "icon": "loop", "titel": "Zubehör nach dem Kauf", "kurz": "Kunden bauen ihre Maschinen um.", "text": "Teile, Zubehör und Bekleidung brachten 2025 zusammen rund 830 Mio. $ Umsatz, also auch Erlöse nach dem Motorradkauf." }
   ],
@@ -52,11 +52,63 @@
     "richtig": 1,
     "text": "Die Finanzierung verdiente operativ 490 Mio. $. Die Motorradsparte schrieb einen kleinen Verlust."
   },
+  "geschaeft": {
+    "schritte": [
+      {
+        "icon": "store",
+        "titel": "Wer zahlt",
+        "text": "Händler (1.174 Standorte) bezahlen die Maschinen; Fahrer finanzieren sie oft über die eigene Bank."
+      },
+      {
+        "icon": "car",
+        "titel": "Wofür",
+        "text": "Motorräder, dazu Teile, Zubehör und Bekleidung sowie Kredite und Leasing."
+      },
+      {
+        "icon": "pct",
+        "titel": "Wie das Geld fließt",
+        "text": "Je Maschine an den Händler; Zinsen und Gebühren der Bank: 869 Mio. $ im Jahr 2025."
+      }
+    ],
+    "beleg": [
+      3
+    ]
+  },
+  "burggraben": {
+    "fall": "nische",
+    "arten": [
+      "marke"
+    ],
+    "satz": "Bekannte Marke und eigene Bank: 2025 kam Harley bei neuen US-Motorrädern über 600 ccm auf 34,5 % (2023: 37,9 %); die Bank finanzierte 68,4 % der neuen US-Maschinen.",
+    "begruendung": "Der Anteil sinkt seit 2023, in Europa liegt er bei 3,4 %. Die Motorradsparte schrieb 2025 operativ 28,7 Mio. $ Verlust; der Bericht nennt keine Wettbewerber mit Namen.",
+    "beleg": [
+      3
+    ]
+  },
+  "zuletzt": [
+    {
+      "datum": "2026-10-29",
+      "art": "ergebnis",
+      "text": "Drittes Quartal 2026: Motorradumsatz 964 Mio. $ (minus 10 %), 33.616 Maschinen ausgeliefert; Ausblick für 2026 angehoben.",
+      "beleg": [
+        0
+      ]
+    },
+    {
+      "datum": "2026-12-09",
+      "art": "sonstiges",
+      "text": "Die frühere Elektrosparte LiveWire beantragt Gläubigerschutz (Chapter 11); Harley bietet als Erstbieter und gibt bis zu 9 Mio. $ Kredit.",
+      "beleg": [
+        5
+      ]
+    }
+  ],
   "belege": [
     { "titel": "Harley-Davidson: Ergebnisse drittes Quartal 2026 (Pressemitteilung, 29.10.2026)", "url": "https://investor.harley-davidson.com/news/news-details/2026/Harley-Davidson-Reports-Third-Quarter-Financial-Results-And-Raises-HDMC-and-HDFS-Guidance/default.aspx", "abgerufen": "2026-12-09" },
     { "titel": "Harley-Davidson: Quartalsbericht bis 30.09.2026 (Form 10-Q)", "url": "https://www.sec.gov/Archives/edgar/data/793952/000079395226000070/", "abgerufen": "2026-12-09" },
     { "titel": "Harley-Davidson: Ergebnisse viertes Quartal und Gesamtjahr 2025 (8-K, Exhibit 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/793952/000079395226000004/a8kq42025exhibit991.htm", "abgerufen": "2026-12-06" },
     { "titel": "Harley-Davidson: Jahresbericht Form 10-K 2025", "url": "https://www.sec.gov/Archives/edgar/data/793952/000079395226000011/hog-20251231.htm", "abgerufen": "2026-12-06" },
-    { "titel": "Harley-Davidson Delivers Fourth Quarter and Full Year Financial Results and 2026 Outlook (Pressemitteilung)", "url": "https://seekingalpha.com/pr/20393401", "abgerufen": "2026-12-06" }
+    { "titel": "Harley-Davidson Delivers Fourth Quarter and Full Year Financial Results and 2026 Outlook (Pressemitteilung)", "url": "https://seekingalpha.com/pr/20393401", "abgerufen": "2026-12-06" },
+    { "titel": "Harley-Davidson: Form 8-K zu LiveWire (Chapter 11, Erstbieter, 09.12.2026)", "url": "https://www.sec.gov/Archives/edgar/data/793952/000110465926136089/tm2631635d1_8k.htm", "abgerufen": "2026-12-13" }
   ]
 }

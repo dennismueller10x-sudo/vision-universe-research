@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "PLUS",
-  "stand": "2026-12-09",
+  "stand": "2026-12-13",
   "datenstand": "2026-09-30",
   "hook": "Bewegt 3,8 Mrd. $ an IT, bucht aber nur 2,4 Mrd. $ als *Umsatz*.",
   "satz": "Ein IT-Dienstleister, der Firmen Netzwerk-, Cloud- und Sicherheitstechnik verkauft, sie einrichtet und auf Wunsch dauerhaft betreibt.",
@@ -95,7 +95,7 @@
     {
       "icon": "loop",
       "titel": "Laufende Dienste",
-      "kurz": "Managed Services binden Kunden.",
+      "kurz": "Managed Services laufen als Abo.",
       "text": "Wer seine IT von ePlus betreiben lässt, zahlt regelmäßig. Managed Services brachten 189,4 Mio. $ Umsatz."
     },
     {
@@ -135,6 +135,39 @@
     "richtig": 1,
     "text": "Netzwerktechnik brachte 933,8 Mio. $, rund 38 % des Umsatzes, vor Cloud mit 668,5 Mio. $."
   },
+  "geschaeft": {
+    "schritte": [
+      { "icon": "users", "titel": "Wer zahlt", "text": "Rund 4.200 Firmen und Behörden; Verizon allein stand 2026 für 24 % des Umsatzes." },
+      { "icon": "box", "titel": "Wofür", "text": "Technik anderer Hersteller wie Cisco oder Dell, dazu Einrichtung und Betrieb der IT." },
+      { "icon": "cal", "titel": "Wie das Geld fließt", "text": "Meist Einzelrechnungen für Technik (1.979 von 2.442 Mio. $); Betrieb als Abo (189 Mio. $)." }
+    ],
+    "beleg": [5, 2]
+  },
+  "burggraben": {
+    "fall": "keiner",
+    "arten": [],
+    "satz": "ePlus reicht Technik anderer Hersteller weiter; laut Jahresbericht konkurrieren viele Händler vor allem über den Preis. Bruttomarge 2019 bis 2026: 23,5 bis 25,6 %.",
+    "worauf": [
+      { "icon": "pct", "titel": "Dünne Marge", "text": "Rohertrag 2019 bis 2026 stets 23,5 bis 25,6 % des Umsatzes, operative Marge 5,0 bis 8,1 %." },
+      { "icon": "factory", "titel": "Hersteller", "text": "Cisco stand 2026 für rund 29 % des Umsatzes (2024: 44 %); Hersteller erhöhen laut Bericht Preise." },
+      { "icon": "users", "titel": "Großkunde", "text": "Verizon brachte 24 % des Umsatzes im Geschäftsjahr 2026, ein Jahr zuvor 17 %." }
+    ],
+    "beleg": [5, 7]
+  },
+  "zuletzt": [
+    {
+      "datum": "2026-11-05",
+      "art": "ergebnis",
+      "text": "Zweites Quartal 2027 (bis September 2026): Umsatz 667,9 Mio. $ nach 608,8 Mio. $, Nettogewinn 40,4 Mio. $ nach 34,9 Mio. $.",
+      "beleg": [0, 6]
+    },
+    {
+      "datum": "2026-11-05",
+      "art": "chefwechsel",
+      "text": "Rechtschefin Erica Stoecker kündigt ihren Ruhestand an; Amanda Dupree übernimmt am 27. November 2026 die Leitung der Rechtsabteilung.",
+      "beleg": [6]
+    }
+  ],
   "belege": [
     {
       "titel": "ePlus: Ergebnisse zweites Quartal Geschäftsjahr 2027 (Finviz, PR Newswire)",
@@ -160,6 +193,21 @@
       "titel": "Nasdaq: ePlus Q4, Höhepunkte der Telefonkonferenz",
       "url": "https://www.nasdaq.com/articles/eplus-q4-earnings-call-highlights",
       "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "ePlus: Jahresbericht Geschäftsjahr 2026 (Form 10-K)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1022408/000114036126023171/ef20070470_10k.htm",
+      "abgerufen": "2026-12-13"
+    },
+    {
+      "titel": "ePlus: Ergebnisse zweites Quartal 2027, Wechsel Rechtsabteilung, Dividende (Form 8-K, 05.11.2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1022408/000114036126042114/ef20084891_8k.htm",
+      "abgerufen": "2026-12-13"
+    },
+    {
+      "titel": "SEC EDGAR: Unternehmensdaten (XBRL Company Facts) ePlus inc.",
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001022408.json",
+      "abgerufen": "2026-12-13"
     }
   ]
 }

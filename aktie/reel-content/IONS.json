@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "IONS",
-  "stand": "2026-12-09",
+  "stand": "2026-12-13",
   "datenstand": "2026-09-30",
   "hook": "Gut die Hälfte des Umsatzes zahlen *andere Pharmafirmen* für Forschung.",
   "satz": "Ein Biotech-Unternehmen aus Kalifornien, das RNA-gerichtete Medikamente entwickelt, sie selbst vertreibt oder an Partner lizenziert.",
@@ -43,11 +43,33 @@
     "richtig": 1,
     "text": "Spinraza gegen spinale Muskelatrophie: 212 Mio. $ Lizenzgebühren von Biogen. Tryngolza vertreibt Ionis selbst."
   },
+  "geschaeft": {
+    "schritte": [
+      { "icon": "users", "titel": "Wer zahlt", "text": "Pharmapartner wie Biogen, AstraZeneca, GSK und Roche zahlen für Forschung und Lizenzen." },
+      { "icon": "flask", "titel": "Wofür", "text": "RNA-Medikamente entwickeln; Tryngolza und Dawnzera vertreibt Ionis selbst, andere Partner." },
+      { "icon": "coin", "titel": "Wie das Geld fließt", "text": "Vorauszahlungen und Meilensteine, dazu Lizenzgebühren (Spinraza: 11 bis 15 %) und eigener Absatz." }
+    ],
+    "beleg": [5, 2]
+  },
+  "burggraben": {
+    "fall": "nische",
+    "arten": ["lizenz"],
+    "satz": "Ionis erwartet Schutz vor Nachahmern: Tryngolza bis mindestens 2034, Dawnzera bis 2035; Partner zahlten 2025 zusammen 285 Mio. $ Lizenzgebühren.",
+    "beleg": [5, 0]
+  },
+  "zuletzt": [
+    { "datum": "2026-11-09", "art": "ergebnis", "text": "Drittes Quartal 2026: Umsatz 243 Mio. $ nach 157 Mio. $ im Vorjahresquartal, Nettoverlust 110 Mio. $.", "beleg": [3] },
+    { "datum": "2026-10-20", "art": "zulassung", "text": "Die FDA lässt Hibsago (Bepirovirsen) gegen chronische Hepatitis B zu; Partner GSK zahlt Ionis 10 bis 12 % Lizenzgebühr.", "beleg": [6] },
+    { "datum": "2026-09-04", "art": "sonstiges", "text": "Novartis meldet: Die Phase-3-Studie mit Pelacarsen, einem Ionis-Mittel, verfehlt ihr Hauptziel.", "beleg": [7] }
+  ],
   "belege": [
     { "titel": "Ionis: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung, BioSpace)", "url": "https://www.biospace.com/press-releases/ionis-reports-fourth-quarter-and-full-year-2025-financial-results-and-highlights-progress-on-key-programs", "abgerufen": "2026-12-09" },
     { "titel": "Ionis: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Business Wire)", "url": "https://businesswire.com/news/home/20260225250070/en/Ionis-reports-fourth-quarter-and-full-year-2025-financial-results-and-highlights-progress-on-key-programs", "abgerufen": "2026-12-09" },
     { "titel": "Ionis: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/874015/000114036126006718/ef20066495_ex99-1.htm", "abgerufen": "2026-12-09" },
     { "titel": "Ionis: Ergebnisse drittes Quartal 2026 (Pressemitteilung, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/874015/000114036126042598/ef20085128_ex99-1.htm", "abgerufen": "2026-12-09" },
-    { "titel": "Ionis: Quartalsbericht drittes Quartal 2026 (Form 10-Q)", "url": "https://www.sec.gov/Archives/edgar/data/874015/000087401526000271/form10q.htm", "abgerufen": "2026-12-09" }
+    { "titel": "Ionis: Quartalsbericht drittes Quartal 2026 (Form 10-Q)", "url": "https://www.sec.gov/Archives/edgar/data/874015/000087401526000271/form10q.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Ionis: Jahresbericht 2025 (Form 10-K, Item 1 Business, Patente, Wettbewerb)", "url": "https://www.sec.gov/Archives/edgar/data/874015/000087401526000115/form10k.htm", "abgerufen": "2026-12-13" },
+    { "titel": "Ionis: Zulassung von Hibsago durch die FDA (SEC, Form 8-K, 21.10.2026)", "url": "https://www.sec.gov/Archives/edgar/data/874015/000114036126040388/ef20084189_8k.htm", "abgerufen": "2026-12-13" },
+    { "titel": "Ionis: Phase-3-Ergebnis Pelacarsen (SEC, Form 8-K, 04.09.2026)", "url": "https://www.sec.gov/Archives/edgar/data/874015/000114036126035802/ef20081690_8k.htm", "abgerufen": "2026-12-13" }
   ]
 }

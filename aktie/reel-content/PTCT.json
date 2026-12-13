@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "PTCT",
-  "stand": "2026-12-09",
+  "stand": "2026-12-13",
   "datenstand": "2026-09-30",
   "hook": "Ein Mittel, erst seit 2025 im Handel, bringt schon *zwei Drittel* des Produktumsatzes.",
   "satz": "PTC Therapeutics entwickelt und verkauft Medikamente gegen seltene Erbkrankheiten, etwa Muskelschwund bei Kindern und die Stoffwechselstörung PKU.",
@@ -33,10 +33,38 @@
     "richtig": 0,
     "text": "PTC konzentriert sich auf seltene Krankheiten wie Duchenne-Muskeldystrophie, PKU und Huntington. 2026 kam eine Gentherapie gegen Morbus Fabry dazu."
   },
+  "geschaeft": {
+    "schritte": [
+      { "icon": "bank", "titel": "Wer zahlt", "text": "Krankenversicherer und Staat zahlen; Patienten erhalten die Mittel über fünf Spezialapotheken." },
+      { "icon": "health", "titel": "Wofür", "text": "Mittel gegen seltene Krankheiten wie PKU (Sephience) und Duchenne (Emflaza, Translarna)." },
+      { "icon": "coin", "titel": "Wie das Geld fließt", "text": "Umsatz je Verordnung, Zahlung nach 30 bis 90 Tagen; Lizenzerlöse 2025: 244 Mio. $ aus Evrysdi." }
+    ],
+    "beleg": [4]
+  },
+  "burggraben": {
+    "fall": "nische",
+    "arten": ["lizenz"],
+    "satz": "Auf den Wirkstoff von Sephience gegen PKU besteht US-Patentschutz bis September 2038, doch Kuvan-Generika und Palynziq sind schon zugelassen.",
+    "vergleich": [
+      { "name": "Kuvan (Generika)", "text": "Nennt der Bericht als zugelassene Behandlung der PKU, auch als Nachahmer-Mittel." },
+      { "name": "Palynziq", "text": "Nennt der Bericht als zugelassene Behandlung der PKU (pegvaliase-pqpz)." }
+    ],
+    "begruendung": "Das Patent gilt für ein Hauptprodukt, das erst seit 2025 verkauft wird; PTC schrieb 2018 bis 2024 Verluste, 2025 stand der Gewinn nur dank 998 Mio. $ Novartis-Lizenz.",
+    "beleg": [4, 2]
+  },
+  "zuletzt": [
+    { "datum": "2026-10-29", "art": "ergebnis", "text": "Drittes Quartal 2026: Produktumsatz 275,9 Mio. $, davon 181,9 Mio. $ mit Sephience gegen PKU.", "beleg": [0] },
+    { "datum": "2026-08-25", "art": "uebernahme", "text": "Kauf der Fabry-Gentherapie ST-920 von Sangamo vereinbart, am 21.09. abgeschlossen: 111 Mio. $ vorab, bis zu 100 Mio. $ später.", "beleg": [5, 6] },
+    { "datum": "2026-06-18", "art": "sonstiges", "text": "Wandelanleihe über 550 Mio. $ ohne laufende Zinsen platziert; sie läuft bis Juni 2031, sofern sie nicht vorher getauscht wird.", "beleg": [7] }
+  ],
   "belege": [
     { "titel": "PTC Therapeutics: Corporate Update und Ergebnisse drittes Quartal 2026 (Pressemitteilung, 29.10.2026)", "url": "https://stockhub.kr/en/newswire/prn/302924188", "abgerufen": "2026-12-09" },
     { "titel": "PTC Therapeutics: Aktienrückkaufprogramm über 500 Mio. $ (Pressemitteilung, 03.11.2026)", "url": "https://stockhub.kr/en/newswire/prn/302927094", "abgerufen": "2026-12-09" },
     { "titel": "PTC Therapeutics: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1070081/000110465926017546/tmb-20260219xex99d1.htm", "abgerufen": "2026-12-06" },
-    { "titel": "PTC Therapeutics: Meldungen an die SEC (10-Q, 10-K, 8-K)", "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001070081&type=10-Q", "abgerufen": "2026-12-09" }
+    { "titel": "PTC Therapeutics: Meldungen an die SEC (10-Q, 10-K, 8-K)", "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001070081&type=10-Q", "abgerufen": "2026-12-09" },
+    { "titel": "PTC Therapeutics: Jahresbericht 2025 (Form 10-K: Produkte, Wettbewerb, Patente)", "url": "https://www.sec.gov/Archives/edgar/data/1070081/000110465926017575/tmb-20251231x10k.htm", "abgerufen": "2026-12-13" },
+    { "titel": "PTC Therapeutics: Form 8-K vom 25.08.2026 (Kaufvertrag ST-920 mit Sangamo)", "url": "https://www.sec.gov/Archives/edgar/data/1070081/000107008126000019/tmb-20260825x8k.htm", "abgerufen": "2026-12-13" },
+    { "titel": "PTC Therapeutics: Form 8-K vom 21.09.2026 (Abschluss des Kaufs von ST-920)", "url": "https://www.sec.gov/Archives/edgar/data/1070081/000107008126000023/tmb-20260921x8k.htm", "abgerufen": "2026-12-13" },
+    { "titel": "PTC Therapeutics: Form 8-K vom 18.06.2026 (Wandelanleihe über 550 Mio. $)", "url": "https://www.sec.gov/Archives/edgar/data/1070081/000110465926075731/tm2618266d1_8k.htm", "abgerufen": "2026-12-13" }
   ]
 }

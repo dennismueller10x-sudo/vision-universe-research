@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "DHT",
-  "stand": "2026-12-09",
+  "stand": "2026-12-13",
   "datenstand": "2026-09-30",
   "hook": "Eine Reederei mit genau einer Sorte Schiff: *Supertanker*.",
   "satz": "DHT besitzt eine Flotte sehr großer Rohöltanker (VLCC) und vermietet sie für einzelne Fahrten oder über feste Charterverträge.",
@@ -33,10 +33,45 @@
     "richtig": 1,
     "text": "Die Flotte umfasste 23 VLCC mit zusammen gut 7,2 Mio. Tonnen Tragfähigkeit."
   },
+  "geschaeft": {
+    "schritte": [
+      { "icon": "building", "titel": "Wer zahlt", "text": "Energie- und Handelskonzerne; fünf Kunden brachten 2025 zusammen 73 % des Umsatzes." },
+      { "icon": "drop", "titel": "Wofür", "text": "Rohöl-Transport auf Supertankern (VLCC) mit 270.000 bis 320.000 Tonnen Tragfähigkeit." },
+      { "icon": "cal", "titel": "Wie das Geld fließt", "text": "Tagespreis je Fahrt (Spot) oder fester Tagessatz per Zeitcharter über Monate bis Jahre." }
+    ],
+    "beleg": [4]
+  },
+  "burggraben": {
+    "fall": "keiner",
+    "arten": [],
+    "satz": "Der Jahresbericht nennt den Tankermarkt hart umkämpft, vor allem über den Preis; DHTs operative Marge schwankte zwischen 0,1 % (2021) und 45,1 % (2025).",
+    "worauf": [
+      { "icon": "up", "titel": "Frachtraten", "text": "Im dritten Quartal 2026 liefen 51,2 % der Schiffstage zu Tagespreisen im Schnitt von 167.100 $." },
+      { "icon": "users", "titel": "Wenige Kunden", "text": "Fünf Kunden stehen für 73 % des Umsatzes 2025 (2023 und 2024: je 61 %)." },
+      { "icon": "wallet", "titel": "Neubauten", "text": "Für zehn übernommene Neubauten stehen noch rund 991,3 Mio. $ aus; Ablieferung 2027 bis 2028." }
+    ],
+    "begruendung": "Hohe Margen entstehen in Jahren mit hohen Frachtraten, nicht durch Schutz: 2021 lag die operative Marge bei 0,1 %. Tankergeschäft ist Preiswettbewerb.",
+    "beleg": [4, 0, 1]
+  },
+  "zuletzt": [
+    {
+      "datum": "2026-11-09",
+      "art": "ergebnis",
+      "text": "Drittes Quartal 2026: Frachtumsatz 332,1 Mio. $ nach 107,2 Mio. $, Dividende 1,45 $ je Aktie.",
+      "beleg": [0]
+    },
+    {
+      "datum": "2026-12-08",
+      "art": "uebernahme",
+      "text": "DHT übernimmt zehn VLCC-Neubauten von Quantum Crude Tankers gegen 16,9 Mio. neue Aktien; Ablieferung 2027 bis 2028.",
+      "beleg": [1]
+    }
+  ],
   "belege": [
     { "titel": "DHT Holdings: Ergebnisse drittes Quartal 2026 (Form 6-K, Exhibit 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/1331284/000114036126042813/ef20080524_ex99-1.htm", "abgerufen": "2026-12-09" },
     { "titel": "DHT Holdings: Übernahme von zehn VLCC-Neubauten (Form 6-K, 08.12.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1331284/000095015726001330/ex99-1.htm", "abgerufen": "2026-12-09" },
     { "titel": "DHT Holdings: Ergebnisse viertes Quartal 2025 (Form 6-K, Exhibit 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/1331284/000095015726000086/ex99-1.htm", "abgerufen": "2026-12-06" },
-    { "titel": "Baird Maritime: DHT Holdings reports surge in Q4 and full year 2025 profits", "url": "https://www.bairdmaritime.com/shipping/tankers/dht-holdings-reports-surge-in-q4-and-full-year-2025-profits", "abgerufen": "2026-12-06" }
+    { "titel": "Baird Maritime: DHT Holdings reports surge in Q4 and full year 2025 profits", "url": "https://www.bairdmaritime.com/shipping/tankers/dht-holdings-reports-surge-in-q4-and-full-year-2025-profits", "abgerufen": "2026-12-06" },
+    { "titel": "DHT Holdings: Jahresbericht 2025 (Form 20-F, Item 4 und Risiken)", "url": "https://www.sec.gov/Archives/edgar/data/1331284/000114036126010407/ef20059925_20f.htm", "abgerufen": "2026-12-13" }
   ]
 }

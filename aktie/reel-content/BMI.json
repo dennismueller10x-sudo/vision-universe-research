@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "BMI",
-  "stand": "2026-12-09",
+  "stand": "2026-12-13",
   "datenstand": "2026-09-30",
   "hook": "Wasserzähler, die per *Mobilfunk* selbst ihren Stand melden.",
   "satz": "Ein US-Hersteller von Wasserzählern, Funkmodulen, Sensoren und Software für Versorger. Im Mai 2026 kaufte er UDlive, einen Spezialisten für Kanalüberwachung.",
@@ -30,7 +30,7 @@
   "staerken": [
     { "icon": "loop", "titel": "Zähler müssen ersetzt werden", "kurz": "Neubau spielt kaum eine Rolle.", "text": "Der Großteil der Verkäufe stammt aus dem Austausch alter Zähler und dem Umstieg auf neue Technik. Wohnungsneubau hat laut Badger Meter nur geringen Einfluss." },
     { "icon": "antenna", "titel": "Funk statt Ablesen", "kurz": "Kein eigenes Funknetz nötig.", "text": "Die ORION-Cellular-Module senden Zählerstände über das Mobilfunknetz. Versorger müssen dafür kein eigenes Funknetz bauen." },
-    { "icon": "users", "titel": "Breite Kundschaft", "kurz": "Kein Kunde über 10 %.", "text": "Kein einzelner Kunde brachte 2025 mehr als 10 % des Umsatzes. Software wie BEACON bindet Versorger zusätzlich." }
+    { "icon": "users", "titel": "Breite Kundschaft", "kurz": "Kein Kunde über 10 %.", "text": "Kein einzelner Kunde brachte 2025 mehr als 10 % des Umsatzes. Software wie BEACON läuft laut Firma auf jedem Cellular-Funkmodul." }
   ],
   "risiken": [
     { "icon": "users", "titel": "Starke Wettbewerber", "kurz": "Xylem, Roper, Itron und andere.", "text": "Im Geschäft mit Versorgern konkurriert Badger Meter mit Sensus (Xylem), Neptune (Roper), Itron und weiteren Anbietern." },
@@ -43,11 +43,31 @@
     "richtig": 0,
     "text": "BEACON ist die Software als Dienst. ORION sind die Funkmodule, SmartCover ein 2025 gekauftes Geschäft, UDlive kam 2026 dazu."
   },
+  "geschaeft": {
+    "schritte": [
+      { "icon": "users", "titel": "Wer zahlt", "text": "Wasserversorger, direkt oder über Händler; kein Kunde bringt mehr als 10 % des Umsatzes." },
+      { "icon": "drop", "titel": "Wofür", "text": "Wasserzähler, Funkmodule (ORION Cellular) und Software (BEACON) zum Ablesen aus der Ferne." },
+      { "icon": "cal", "titel": "Wie das Geld fließt", "text": "Zähler und Funkmodul je Einbau, Austausch laut Firma alle 12 bis 15 Jahre; Software laufend." }
+    ],
+    "beleg": [0, 5]
+  },
+  "burggraben": {
+    "fall": "nische",
+    "arten": ["wechselkosten"],
+    "satz": "Versorger bleiben laut Badger Meter eher bei bekannten Anbietern, und jedes Cellular-Funkmodul läuft mit Software. Bruttomarge 2025: 41,7 % (2024: 39,8 %).",
+    "begruendung": "Nur ein Teilmarkt: US-Wasserversorger. Der Bericht nennt keine Wettbewerber und keinen Marktanteil; die Aussagen zur Bindung stammen von der Firma selbst (Investor Day, Mai 2026).",
+    "beleg": [0, 5, 6]
+  },
+  "zuletzt": [
+    { "datum": "2026-10-22", "art": "ergebnis", "text": "Drittes Quartal 2026: Umsatz 235,9 Mio. $ (Vorjahr 235,7 Mio. $), operative Marge 20,2 % nach 19,6 %.", "beleg": [2] }
+  ],
   "belege": [
     { "titel": "Badger Meter: Jahresbericht 2025 (Form 10-K, Produktlinien, Regionen, Risiken)", "url": "https://www.sec.gov/Archives/edgar/data/9092/000119312526054739/bmi-20251231.htm", "abgerufen": "2026-12-06" },
     { "titel": "SEC EDGAR: Badger Meter, Einreichungen", "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0000009092&type=10-K", "abgerufen": "2026-12-06" },
     { "titel": "Badger Meter: Ergebnisse drittes Quartal 2026 (SEC, Form 8-K, Exhibit 99)", "url": "https://www.sec.gov/Archives/edgar/data/9092/000119312526428396/bmi-ex99_pressrelease.htm", "abgerufen": "2026-12-09" },
     { "titel": "Badger Meter: Quartalsbericht bis 30.09.2026 (SEC, Form 10-Q)", "url": "https://www.sec.gov/Archives/edgar/data/9092/000119312526430469/bmi-20260930.htm", "abgerufen": "2026-12-09" },
-    { "titel": "Badger Meter: Ergebnisse zweites Quartal 2026, Kauf von UDlive (SEC, Form 8-K, Exhibit 99)", "url": "https://www.sec.gov/Archives/edgar/data/9092/000119312526311374/bmi-ex99_pressrelease.htm", "abgerufen": "2026-12-09" }
+    { "titel": "Badger Meter: Ergebnisse zweites Quartal 2026, Kauf von UDlive (SEC, Form 8-K, Exhibit 99)", "url": "https://www.sec.gov/Archives/edgar/data/9092/000119312526311374/bmi-ex99_pressrelease.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Badger Meter: Investor Day 2026 (Präsentation, 21.05.2026: Austauschzyklus, Software-Anbindung, Wechselkosten)", "url": "https://s22.q4cdn.com/599610907/files/doc_events/2026/May/21/BMI-2026-Investor-Day_vF.pdf", "abgerufen": "2026-12-13" },
+    { "titel": "Badger Meter: Allgemeine Investorenpräsentation Q3 2026", "url": "https://s22.q4cdn.com/599610907/files/doc_financials/2026/q3/General-Investor-Presentation-Q3_2026-FINAL.pdf", "abgerufen": "2026-12-13" }
   ]
 }

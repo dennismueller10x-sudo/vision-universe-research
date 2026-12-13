@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "SNDR",
-  "stand": "2026-12-09",
+  "stand": "2026-12-13",
   "datenstand": "2026-09-30",
   "hook": "Von 100 $ Umsatz bleiben dieser Spedition nur rund *3 $*.",
   "satz": "Schneider National fährt Waren in Nordamerika per Lkw und Güterzug und vermittelt Ladungen an fremde Fuhrunternehmen. Chef ist seit Juli 2026 James Filter.",
@@ -44,10 +44,37 @@
     "richtig": 1,
     "text": "Truckload kam auf 108,0 Mio. $, Intermodal auf 64,7 Mio. $ und Logistik auf 25,0 Mio. $."
   },
+  "geschaeft": {
+    "schritte": [
+      { "icon": "users", "titel": "Wer zahlt", "text": "Rund 7.400 Kunden, darunter 136 Firmen der Fortune 500." },
+      { "icon": "truck", "titel": "Wofür", "text": "Lkw-Ladungen, Container auf der Bahn und vermittelte Fahrten mit fremden Fuhrunternehmen." },
+      { "icon": "cal", "titel": "Wie das Geld fließt", "text": "Fracht je Auftrag; feste Lkw laut Bericht über lange Verträge; Diesel per Zuschlag." }
+    ],
+    "beleg": [1]
+  },
+  "burggraben": {
+    "fall": "keiner",
+    "arten": [],
+    "satz": "Lkw-Fracht ist laut Jahresbericht stark zersplittert, Kunden vergleichen Service, Kapazität und Preise: Die operative Marge fiel von 9,1 % (2022) auf 3,0 % (2025).",
+    "worauf": [
+      { "icon": "down", "titel": "Frachtpreise", "text": "Der Umsatz je Bahn-Auftrag sank 2025 um 2 %; die Logistik verdiente im 3. Quartal 2026 nichts." },
+      { "icon": "drop", "titel": "Kosten je Fahrt", "text": "Löhne, Diesel und Versicherung: 2025 gingen rund 97 % des Umsatzes als Kosten weg." },
+      { "icon": "truck", "titel": "Feste Lkw", "text": "Im Schnitt 8.504 Lkw fuhren 2025 fest für Kunden (Dedicated), nach 6.829 im Jahr davor." }
+    ],
+    "beleg": [1, 0]
+  },
+  "zuletzt": [
+    { "datum": "2026-10-29", "art": "ergebnis", "text": "Drittes Quartal 2026: Umsatz 1.585,3 Mio. $ nach 1.452,4, operativer Gewinn 62,1 Mio. $ nach 35,3.", "beleg": [4] },
+    { "datum": "2026-09-10", "art": "sonstiges", "text": "Neue Kreditlinie über 350 Mio. $ bei JPMorgan bis 2031; die alte über 250 Mio. $ wurde beendet.", "beleg": [5] },
+    { "datum": "2026-09-30", "art": "sonstiges", "text": "Die Forderungs-Finanzierung wächst von 200 auf 400 Mio. $ und läuft bis September 2029.", "beleg": [6] }
+  ],
   "belege": [
     { "titel": "Schneider National: Ergebnisse viertes Quartal 2025 (Pressemitteilung, Sparten, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1692063/000169206326000008/a2025q4exhibit991earnings.htm", "abgerufen": "2026-12-09" },
     { "titel": "Schneider National: Jahresbericht 2025 (Form 10-K)", "url": "https://www.sec.gov/Archives/edgar/data/1692063/000169206326000013/sndr-20251231.htm", "abgerufen": "2026-12-09" },
     { "titel": "Schneider National: Quartalsbericht drittes Quartal 2026 (SEC, Form 10-Q)", "url": "https://www.sec.gov/Archives/edgar/data/1692063/000169206326000062/sndr-20260930.htm", "abgerufen": "2026-12-09" },
-    { "titel": "Schneider National: Chefwechsel zum 1. Juli 2026 (SEC, Form 8-K, 26.01.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1692063/000119312526027211/d95229d8k.htm", "abgerufen": "2026-12-09" }
+    { "titel": "Schneider National: Chefwechsel zum 1. Juli 2026 (SEC, Form 8-K, 26.01.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1692063/000119312526027211/d95229d8k.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Schneider National: Ergebnisse drittes Quartal 2026 (SEC, Form 8-K, Exhibit 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/1692063/000169206326000058/a2026q3exhibit991earnings.htm", "abgerufen": "2026-12-13" },
+    { "titel": "Schneider National: Form 8-K, neue Kreditlinie (10.09.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1692063/000169206326000044/sndr-20260910.htm", "abgerufen": "2026-12-13" },
+    { "titel": "Schneider National: Form 8-K, Forderungs-Finanzierung (30.09.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1692063/000169206326000049/sndr-20260930.htm", "abgerufen": "2026-12-13" }
   ]
 }

@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "RNST",
-  "stand": "2026-12-09",
+  "stand": "2026-12-13",
   "datenstand": "2026-09-30",
   "hook": "Eine *122* Jahre alte Bank, deren Bilanzsumme 2025 fast um die Hälfte wuchs.",
   "satz": "Eine Regionalbank im Süden der USA mit 277 Bank-, Kredit- und Hypothekenbüros, die vor allem von Krediten und Einlagen lebt.",
@@ -43,12 +43,83 @@
     "richtig": 0,
     "text": "Neun Filialen in Tennessee. Zuvor kamen am 1. April 2025 mit The First 116 Standorte hinzu."
   },
+  "geschaeft": {
+    "schritte": [
+      {
+        "icon": "users",
+        "titel": "Wer zahlt",
+        "text": "Privatkunden und Firmen im Südosten der USA, betreut in 277 Bank-, Kredit- und Hypothekenbüros."
+      },
+      {
+        "icon": "bank",
+        "titel": "Wofür",
+        "text": "Konten, Kredite, Hypotheken und Vermögensverwaltung."
+      },
+      {
+        "icon": "pct",
+        "titel": "Wie das Geld fließt",
+        "text": "Zinsspanne zwischen Krediten und Einlagen (82 % der Erträge 2025), dazu Gebühren."
+      }
+    ],
+    "beleg": [
+      0
+    ]
+  },
+  "burggraben": {
+    "fall": "nische",
+    "arten": [],
+    "satz": "Banken sammeln Einlagen vor Ort: In Mississippi hält Renasant 11,0 % der Einlagen (Rang 3, FDIC Juni 2026), dort liegen 9,1 von 22,2 Mrd. $.",
+    "vergleich": [
+      {
+        "name": "Trustmark",
+        "text": "Rang 1 in Mississippi mit 12,9 % der Einlagen (FDIC, 30.06.2026)."
+      },
+      {
+        "name": "Huntington",
+        "text": "Rang 2 in Mississippi mit 12,2 % der Einlagen (FDIC, 30.06.2026)."
+      }
+    ],
+    "begruendung": "Der Bericht nennt keine Marktanteile und keine Wettbewerber mit Namen; die Zahlen stammen aus FDIC-Daten. Außerhalb Mississippis klein: Alabama 2,1 % (Rang 9), Tennessee 0,7 %.",
+    "beleg": [
+      6,
+      7,
+      0
+    ]
+  },
+  "zuletzt": [
+    {
+      "datum": "2026-10-27",
+      "art": "uebernahme",
+      "text": "Renasant vereinbart den Kauf der Commercial Holding (Tennessee, 1,1 Mrd. $ Bilanzsumme) für rund 142 Mio. $; Abschluss im ersten Quartal 2027 geplant.",
+      "beleg": [
+        4
+      ]
+    },
+    {
+      "datum": "2026-10-27",
+      "art": "ergebnis",
+      "text": "Drittes Quartal 2026: Gewinn 78,9 Mio. $ (0,86 $ je Aktie) nach 59,8 Mio. $ (0,63 $) im Vorjahresquartal.",
+      "beleg": [
+        3
+      ]
+    },
+    {
+      "datum": "2026-08-20",
+      "art": "chefwechsel",
+      "text": "Catherine Mealor wird am 1. Januar 2027 Finanzchefin; James Mabry geht zum Jahresende in den Ruhestand.",
+      "beleg": [
+        5
+      ]
+    }
+  ],
   "belege": [
     { "titel": "Renasant: Jahresbericht 2025 (Form 10-K, Erträge, Fusion mit The First)", "url": "https://www.sec.gov/Archives/edgar/data/715072/000071507226000017/rnst-20251231.htm", "abgerufen": "2026-12-06" },
     { "titel": "Renasant: Ergebnisse viertes Quartal 2025 (Pressemitteilung, Finviz)", "url": "https://finviz.com/news/289067/renasant-corporation-announces-earnings-for-the-fourth-quarter-of-2025", "abgerufen": "2026-12-06" },
     { "titel": "Renasant: Quartalsbericht drittes Quartal 2026 (Form 10-Q)", "url": "https://www.sec.gov/Archives/edgar/data/715072/000071507226000089/rnst-20260930.htm", "abgerufen": "2026-12-09" },
     { "titel": "Renasant: Ergebnisse drittes Quartal 2026 (Form 8-K, Exhibit 99.1, Rückkaufprogramm)", "url": "https://www.sec.gov/Archives/edgar/data/715072/000071507226000084/exhibit991_rnstx3q2026earn.htm", "abgerufen": "2026-12-09" },
     { "titel": "Renasant und Commercial Holding Company: Fusionsvereinbarung (Form 8-K, Exhibit 99.1, 27.10.2026)", "url": "https://www.sec.gov/Archives/edgar/data/715072/000119312526434444/d180138dex991.htm", "abgerufen": "2026-12-09" },
-    { "titel": "Renasant: Wechsel der Finanzchefin (Form 8-K, Item 5.02, 20.08.2026)", "url": "https://www.sec.gov/Archives/edgar/data/715072/000071507226000079/rnst-20260820.htm", "abgerufen": "2026-12-09" }
+    { "titel": "Renasant: Wechsel der Finanzchefin (Form 8-K, Item 5.02, 20.08.2026)", "url": "https://www.sec.gov/Archives/edgar/data/715072/000071507226000079/rnst-20260820.htm", "abgerufen": "2026-12-09" },
+    {"titel": "FDIC Summary of Deposits: Einlagen in Mississippi nach Bank, Stand 30.06.2026 (Abfrage der FDIC-Schnittstelle)", "url": "https://api.fdic.gov/banks/sod?filters=STALPBR%3A%22MS%22%20AND%20YEAR%3A2026&fields=CERT%2CNAMEFULL%2CDEPSUMBR&limit=10000", "abgerufen": "2026-12-13"},
+    {"titel": "FDIC Summary of Deposits: Einlagen von Renasant Bank in Alabama und Tennessee, Stand 30.06.2026", "url": "https://api.fdic.gov/banks/sod?filters=STALPBR%3A%22AL%22%20AND%20YEAR%3A2026&fields=CERT%2CNAMEFULL%2CDEPSUMBR&limit=10000", "abgerufen": "2026-12-13"}
   ]
 }

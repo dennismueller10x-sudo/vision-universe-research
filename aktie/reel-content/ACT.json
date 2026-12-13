@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "ACT",
-  "stand": "2026-12-09",
+  "stand": "2026-12-13",
   "datenstand": "2026-09-30",
   "hook": "Diese Versicherung zahlt, wenn *andere* ihren Kredit nicht bedienen.",
   "satz": "Versichert US-Banken gegen Ausfälle bei Hauskrediten, wenn Käufer wenig Eigenkapital mitbringen, und legt die Prämien am Kapitalmarkt an.",
@@ -33,10 +33,66 @@
     "richtig": 1,
     "text": "Sie schützt den Kreditgeber, wenn ein Kreditnehmer nicht mehr zahlt. Bezahlt wird sie meist vom Käufer."
   },
+  "geschaeft": {
+    "schritte": [
+      {
+        "icon": "bank",
+        "titel": "Wer zahlt",
+        "text": "Rund 1.600 Kreditgeber; der größte brachte 2025 22 % des Neugeschäfts und 12 % des Umsatzes."
+      },
+      {
+        "icon": "shield",
+        "titel": "Wofür",
+        "text": "Schutz vor Kreditausfall bei Hauskrediten mit wenig Eigenkapital; Beleihung 2025 im Schnitt 92 %."
+      },
+      {
+        "icon": "cal",
+        "titel": "Wie das Geld fließt",
+        "text": "Prämien laufen mit dem Kredit; Bestand 275 Mrd. $ (Sept. 2026), Persistenz im 3. Quartal 81 %."
+      }
+    ],
+    "beleg": [
+      4,
+      0
+    ]
+  },
+  "burggraben": {
+    "fall": "nische",
+    "arten": [
+      "lizenz"
+    ],
+    "satz": "Im US-Markt sind nur sechs private Hypothekenversicherer aktiv, die Hauptgesellschaft ist von den Hausfinanzierern zugelassen; Nettomarge 2021 bis 2025: 48,9 bis 64,3 %.",
+    "vergleich": [
+      {
+        "name": "FHA (Behörde)",
+        "text": "Laut Bericht 35 % Anteil, erste drei Quartale 2025 (Inside Mortgage Finance); Behörden haben lockerere Richtlinien."
+      },
+      {
+        "name": "VA (Behörde)",
+        "text": "Laut Bericht 26 % Anteil, erste drei Quartale 2025; Behörden bieten einheitliche Preise."
+      }
+    ],
+    "begruendung": "Enacts Anteil am privaten Neugeschäft lag seit 2012 je Quartal zwischen 12,0 und 20,4 %; ein neuerer Wert fehlt. Private Wettbewerber: Arch, Essent, MGIC, NMI, Radian.",
+    "beleg": [
+      4
+    ]
+  },
+  "zuletzt": [
+    {
+      "datum": "2026-11-04",
+      "art": "ergebnis",
+      "text": "Drittes Quartal 2026: Nettogewinn 158,9 Mio. $, verdiente Prämien 242,3 Mio. $, Neugeschäft 14 Mrd. $.",
+      "beleg": [
+        0
+      ]
+    }
+  ],
   "belege": [
     { "titel": "Enact: Ergebnisse drittes Quartal 2026 (SEC 8-K, Pressemitteilung)", "url": "https://www.sec.gov/Archives/edgar/data/1823529/000182352926000241/a3q26earningsrelease.htm", "abgerufen": "2026-12-09" },
     { "titel": "Enact: Quartalsbericht Form 10-Q zum 30.09.2026 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1823529/000182352926000242/act-20260930.htm", "abgerufen": "2026-12-09" },
     { "titel": "Enact: Ergebnisse viertes Quartal und Gesamtjahr 2025 (SEC 8-K, Pressemitteilung)", "url": "https://www.sec.gov/Archives/edgar/data/1823529/000182352926000003/a4q25earningsrelease.htm", "abgerufen": "2026-12-09" },
-    { "titel": "Enact Reports Fourth Quarter and Full Year 2025 Results (Investor Relations)", "url": "https://enact.gcs-web.com/news-releases/news-release-details/enact-reports-fourth-quarter-and-full-year-2025-results", "abgerufen": "2026-12-09" }
+    { "titel": "Enact Reports Fourth Quarter and Full Year 2025 Results (Investor Relations)", "url": "https://enact.gcs-web.com/news-releases/news-release-details/enact-reports-fourth-quarter-and-full-year-2025-results", "abgerufen": "2026-12-09" },
+    { "titel": "Enact: Jahresbericht 2025 (Form 10-K)", "url": "https://www.sec.gov/Archives/edgar/data/1823529/000182352926000060/act-20251231.htm", "abgerufen": "2026-12-13" },
+    { "titel": "Enact: Jahresbericht 2025 (Form 10-K)", "url": "https://www.sec.gov/Archives/edgar/data/1823529/000182352926000060/act-20251231.htm", "abgerufen": "2026-12-13" }
   ]
 }
