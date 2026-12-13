@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "ATO",
-  "stand": "2026-12-09",
+  "stand": "2026-12-13",
   "datenstand": "2026-09-30",
   "hook": "Ein Versorger ganz ohne Strom: Hier fließt nur *Erdgas*.",
   "satz": "Atmos Energy liefert Erdgas an rund 3,4 Millionen Kunden in acht US-Bundesstaaten und betreibt Gasleitungen in Texas.",
@@ -17,8 +17,30 @@
     "einheit": "%",
     "text": "Über 85 % der 4,2 Mrd. $ Investitionen gingen laut Atmos in Sicherheit und Zuverlässigkeit."
   },
+  "geschaeft": {
+    "schritte": [
+      { "icon": "users", "titel": "Wer zahlt", "text": "Rund 3,4 Mio. Haushalte, Firmen, Behörden und Industriekunden in acht Bundesstaaten." },
+      { "icon": "home", "titel": "Wofür", "text": "Erdgas über das Leitungsnetz; dazu Gastransport und Gasspeicher in Texas." },
+      { "icon": "scale", "titel": "Wie das Geld fließt", "text": "Behörden genehmigen die Tarife; Investitionen holt Atmos rund zu 90 % binnen sechs Monaten zurück." }
+    ],
+    "beleg": [3, 0]
+  },
+  "burggraben": {
+    "fall": "nische",
+    "arten": ["lizenz"],
+    "satz": "Laut Bericht steht Atmos bei Gasnetzen in keinem nennenswerten direkten Wettbewerb (1.027 Franchisen); die operative Marge stieg von 27 % (2021) auf 37 % (2026).",
+    "vergleich": [
+      { "name": "Strom", "text": "Laut Jahresbericht die wichtigste andere Energie, mit der Atmos in allen Geschäftsfeldern konkurriert." }
+    ],
+    "beleg": [3, 2]
+  },
+  "zuletzt": [
+    { "datum": "2026-10-09", "art": "sonstiges", "text": "Anleihe über 700 Mio. $ mit 6,0 % Zins und Laufzeit bis 2036 ausgegeben.", "beleg": [5] },
+    { "datum": "2026-11-04", "art": "ergebnis", "text": "Geschäftsjahr 2026: Gewinn 1,43 Mrd. $ (8,49 $ je Aktie), Investitionen 4,2 Mrd. $.", "beleg": [0] },
+    { "datum": "2026-11-04", "art": "chefwechsel", "text": "Chairman Kim Cocklin geht 2027 in den Ruhestand; CEO Kevin Akers wird dann auch Chairman.", "beleg": [4] }
+  ],
   "staerken": [
-    { "icon": "lock", "titel": "Reguliertes Gasnetz", "kurz": "Ein Netz je Ort, kein Wettbewerber.", "text": "Atmos versorgt rund 3,4 Mio. Kunden in acht Bundesstaaten, vor allem im Süden der USA. Die Preise genehmigen die Behörden, dafür gibt es im Gebiet keinen zweiten Anbieter." },
+    { "icon": "lock", "titel": "Reguliertes Gasnetz", "kurz": "Kaum Wettbewerb unter Gasnetzen.", "text": "Atmos versorgt rund 3,4 Mio. Kunden in acht Bundesstaaten, vor allem im Süden. Die Behörden genehmigen die Preise; mit anderen Gasversorgern steht Atmos laut Bericht kaum im Wettbewerb." },
     { "icon": "gear", "titel": "Rohre erneuern als Geschäft", "kurz": "4,2 Mrd. $ Investitionen im Jahr.", "text": "Atmos ersetzt alte Gasleitungen. Genehmigte Investitionen darf der Versorger über die Tarife verdienen; im Geschäftsjahr 2026 flossen 4,2 Mrd. $ ins Netz." },
     { "icon": "loop", "titel": "Eigene Pipelines in Texas", "kurz": "Zweites Standbein neben dem Netz.", "text": "Die Sparte Pipelines und Speicher transportiert und lagert Gas in Texas, für das eigene Netz und für fremde Kunden. Das bringt zusätzliche Erträge." }
   ],
@@ -36,6 +58,9 @@
   "belege": [
     { "titel": "Atmos Energy Corporation Reports Earnings for Fiscal 2026; Initiates Fiscal 2027 Guidance (Wortlaut der Mitteilung)", "url": "https://finviz.com/news/416123/atmos-energy-corporation-reports-earnings-for-fiscal-2026-initiates-fiscal-2027-guidance", "abgerufen": "2026-12-06" },
     { "titel": "Atmos Energy: Rückzug von Kim R. Cocklin, J. Kevin Akers wird Chairman (Mitteilung vom 04.11.2026)", "url": "https://finviz.com/news/416121/atmos-energy-corporation-announces-retirement-of-kim-r-cocklin-and-appointment-of-j-kevin-akers-as-chairman-of-the-board-of-directors", "abgerufen": "2026-12-09" },
-    { "titel": "SEC: Atmos Energy, XBRL-Zahlen der Berichte (Form 10-K zum 30.09.2026)", "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000731802.json", "abgerufen": "2026-12-09" }
+    { "titel": "SEC: Atmos Energy, XBRL-Zahlen der Berichte (Form 10-K zum 30.09.2026)", "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000731802.json", "abgerufen": "2026-12-09" },
+    { "titel": "Atmos Energy: Jahresbericht Geschäftsjahr 2026 (Form 10-K, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/731802/000073180226000150/ato-20260930.htm", "abgerufen": "2026-12-13" },
+    { "titel": "Atmos Energy: Rückzug des Chairman und neue Rollenverteilung (SEC 8-K, 04.11.2026)", "url": "https://www.sec.gov/Archives/edgar/data/731802/000073180226000131/ato-20261103.htm", "abgerufen": "2026-12-13" },
+    { "titel": "Atmos Energy: Anleihe über 700 Mio. $ bis 2036 (SEC 8-K, 09.10.2026)", "url": "https://www.sec.gov/Archives/edgar/data/731802/000119312526419084/d174816d8k.htm", "abgerufen": "2026-12-13" }
   ]
 }
