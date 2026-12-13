@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "WIX",
-  "stand": "2026-12-09",
+  "stand": "2026-12-13",
   "datenstand": "2026-09-30",
   "hook": "Eine Firma, bei der man Webseiten und Apps per *Gespräch* mit der KI baut.",
   "satz": "Ein israelischer Softwareanbieter, mit dem Laien und Agenturen Webseiten, Online-Shops und Apps ohne Programmierkenntnisse bauen.",
@@ -42,10 +42,34 @@
     "richtig": 1,
     "text": "Rund 60 % des Umsatzes 2025 kamen aus Nordamerika, 25 % aus Europa."
   },
+  "geschaeft": {
+    "schritte": [
+      { "icon": "users", "titel": "Wer zahlt", "text": "Privatleute, kleine Firmen und Agenturen; 2025 kamen 60 % des Umsatzes aus Nordamerika." },
+      { "icon": "code", "titel": "Wofür", "text": "Baukasten für Webseiten, Shops und Apps; KI erzeugt Seiten und Code (Wix, Base44)." },
+      { "icon": "loop", "titel": "Wie das Geld fließt", "text": "Premium-Abos, meist ein Jahr oder länger (83 %); dazu Gebühren für Zahlungen und Zusatzdienste." }
+    ],
+    "beleg": [0, 1]
+  },
+  "burggraben": {
+    "fall": "nische",
+    "arten": [],
+    "satz": "Webseite, Shop, Termine und Zahlungen laufen auf einer Plattform; 83 % der Premium-Abos gelten ein Jahr oder länger und verlängern sich automatisch.",
+    "vergleich": [
+      { "name": "Squarespace", "text": "Nennt der Bericht als Baukasten mit Vorlagen für Webseiten, ähnlich wie Wix." },
+      { "name": "Shopify", "text": "Nennt der Bericht als Anbieter von Software für Online-Händler; deckt nur einen Teil von Wix ab." },
+      { "name": "Lovable", "text": "Nennt der Bericht als KI-Werkzeug zum App-Bau, das mit Base44 konkurrieren kann." }
+    ],
+    "begruendung": "Der Bericht nennt viele Wettbewerber und leichten Anbieterwechsel; Betriebsmarge 2019 bis 2025 zwischen minus 26 und 6 %, Bruttomarge 61 bis 74 %.",
+    "beleg": [0, 4]
+  },
+  "zuletzt": [
+    { "datum": "2026-11-10", "art": "ergebnis", "text": "Drittes Quartal 2026: Umsatz 570 Mio. $ (+13 %); Base44 nähert sich 250 Mio. $ Jahresumsatz (ARR).", "beleg": [2] }
+  ],
   "belege": [
     { "titel": "Wix.com: Jahresbericht 2025 (Form 20-F, Umsatz nach Bereich und Region)", "url": "https://www.sec.gov/Archives/edgar/data/1576789/000162828026015222/wix-20251231.htm", "abgerufen": "2026-12-06" },
     { "titel": "Wix.com: Ergebnisse viertes Quartal und Gesamtjahr 2025 (SEC 6-K)", "url": "https://www.sec.gov/Archives/edgar/data/1576789/000162828026014406/wix-6xkxfourthquarterandfu.htm", "abgerufen": "2026-12-06" },
     { "titel": "Wix.com: Ergebnisse drittes Quartal 2026 (SEC 6-K, Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/1576789/000162828026072477/thirdquarter2026results.htm", "abgerufen": "2026-12-09" },
-    { "titel": "Wix.com: Neuausrichtung und Stellenabbau (SEC 6-K, Juni 2026)", "url": "https://www.sec.gov/Archives/edgar/data/1576789/000162828026041382/wix-6xkxjunereorganization.htm", "abgerufen": "2026-12-09" }
+    { "titel": "Wix.com: Neuausrichtung und Stellenabbau (SEC 6-K, Juni 2026)", "url": "https://www.sec.gov/Archives/edgar/data/1576789/000162828026041382/wix-6xkxjunereorganization.htm", "abgerufen": "2026-12-09" },
+    { "titel": "SEC XBRL-Unternehmensdaten: Umsatz und Betriebsergebnis je Geschäftsjahr (Company Facts)", "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001576789.json", "abgerufen": "2026-12-13" }
   ]
 }
