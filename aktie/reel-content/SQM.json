@@ -29,7 +29,7 @@
   },
   "staerken": [
     { "icon": "gem", "titel": "Lithium aus der Atacama", "kurz": "Gemeinsam mit Codelco gefördert.", "text": "SQM fördert Lithium in der chilenischen Atacama. 2025 erreichte das Gemeinschaftsunternehmen Nova Andino Litio 233.000 Tonnen Lithiumkarbonat-Äquivalent." },
-    { "icon": "flask", "titel": "Starkes Jod-Geschäft", "kurz": "Rund 42 % des Bruttogewinns.", "text": "Der Jod-Umsatz stieg 2025 um 7,7 % auf 1.042,8 Mio. $. Jod wird unter anderem für Röntgen-Kontrastmittel gebraucht." },
+    { "icon": "flask", "titel": "Starkes Jod-Geschäft", "kurz": "Rund 42 % des Bruttogewinns.", "text": "Der Jod-Umsatz stieg 2025 um 7,7 % auf 1.042,8 Mio. $; SQM schätzt den eigenen Anteil am Jodabsatz auf 37 %. Jod wird unter anderem für Röntgen-Kontrastmittel gebraucht." },
     { "icon": "globe", "titel": "Mehr als nur Chile", "kurz": "Lithium auch aus Australien.", "text": "Im Juli 2026 beschlossen SQM und Wesfarmers, die Mine Mt Holland in Australien auf 760.000 Tonnen Konzentrat im Jahr zu verdoppeln. SQM trägt 450 bis 500 Mio. $." }
   ],
   "risiken": [
@@ -74,35 +74,20 @@
     ]
   },
   "burggraben": {
-    "fall": "keiner",
-    "arten": [],
-    "satz": "Lithium bringt 79 % des Bruttogewinns und hängt am Weltmarktpreis: Die Bruttomarge war 2025 29,6 %, in den ersten neun Monaten 2026 47,4 %, 2022 waren es 53,6 %.",
-    "begruendung": "Ein Rohstoffgeschäft: Preis und Menge bestimmen das Ergebnis, die Marge schwankt stark. Einen belegten Marktanteil im Jodgeschäft konnte die Recherche nicht an der Primärquelle prüfen.",
-    "worauf": [
-      {
-        "icon": "down",
-        "titel": "Lithiumpreis",
-        "text": "3. Quartal 2026: rund 19,6 $ je kg; SQM erwartet im vierten Quartal deutlich niedrigere Preise."
-      },
-      {
-        "icon": "users",
-        "titel": "Partner Codelco",
-        "text": "Das Atacama-Lithium läuft über Novandino mit dem Staatskonzern Codelco; 2025 waren es 233.000 t."
-      },
-      {
-        "icon": "flask",
-        "titel": "Jod und Dünger",
-        "text": "Neun Monate 2026: Jod 840,1 Mio. $, Spezialdünger 831,0 Mio. $; Düngerausblick auf etwa 5 % gesenkt."
-      }
+    "fall": "nische",
+    "arten": ["kosten"],
+    "satz": "Die Sole der Atacama ist reich an Lithium: SQM zählt laut 20-F zu den günstigsten Anbietern und hatte 2025 rund 37 % des Jodmarkts. Bruttomarge 2022 bis 2025: 29 bis 54 %",
+    "begruendung": "Rohstoffpreise schwanken (Bruttomarge 2022: 53,6 %, 2024: 29,3 %), die Marge bleibt hoch. Kostenlage laut 20-F Item 4 (Selbstauskunft); Jod 37 %, Lithium 14 % Marktanteil.",
+    "vergleich": [
+      { "name": "Albemarle", "text": "Größter genannter Lithium-Wettbewerber: geschätzter Marktanteil 12 % 2025, SQM 14 % (SQM-20-F)." },
+      { "name": "Ganfeng Lithium", "text": "Chinesischer Lithiumanbieter mit geschätzt 6 % Marktanteil 2025 (SQM-20-F)." },
+      { "name": "Tianqi Lithium", "text": "Geschätzt 5 % Marktanteil 2025 und mit rund 21,9 % zugleich bedeutender SQM-Aktionär (SQM-20-F)." }
     ],
-    "beleg": [
-      0,
-      3
-    ]
+    "beleg": [2, 0]
   },
   "zuletzt": [
     {
-      "datum": "2026-11-18",
+      "datum": "2026-11-17",
       "art": "ergebnis",
       "text": "Neun Monate 2026: Umsatz 6,34 Mrd. $ (plus 95 %), Nettogewinn 1,57 Mrd. $.",
       "beleg": [
@@ -110,7 +95,7 @@
       ]
     },
     {
-      "datum": "2026-07-27",
+      "datum": "2026-07-21",
       "art": "sonstiges",
       "text": "SQM und Wesfarmers beschließen den Ausbau der Lithium-Mine Mt Holland in Australien.",
       "beleg": [
