@@ -7,16 +7,40 @@
   "satz": "Noble vermietet Bohrschiffe und Bohrinseln samt Mannschaft an Ölkonzerne, die damit vor den Küsten nach Öl und Gas bohren.",
   "karte": "Vermieter von Bohrschiffen auf See",
   "bausteine": [
-    { "icon": "drop", "name": "Bohrschiffe" },
-    { "icon": "factory", "name": "Bohrinseln" },
-    { "icon": "users", "name": "Bohr-Crews" }
+    {
+      "icon": "drop",
+      "name": "Bohrschiffe"
+    },
+    {
+      "icon": "factory",
+      "name": "Bohrinseln"
+    },
+    {
+      "icon": "users",
+      "name": "Bohr-Crews"
+    }
   ],
   "geldquellen": {
     "gj": 2025,
     "items": [
-      { "name": "Floater (Tiefsee)", "icon": "drop", "anteil": 78, "text": "Schwimmende Bohrschiffe und Halbtaucher für tiefes Wasser. 2,57 Mrd. $ Umsatz 2025." },
-      { "name": "Jackups (Flachwasser)", "icon": "factory", "anteil": 16, "text": "Hubinseln, die auf Beinen am Meeresboden stehen, etwa in der Nordsee. 0,54 Mrd. $ Umsatz." },
-      { "name": "Erstattungen", "icon": "loop", "anteil": 5, "text": "Kunden erstatten Material und Dienste, die Noble für sie einkauft. Kaum Gewinn darin." }
+      {
+        "name": "Floater (Tiefsee)",
+        "icon": "drop",
+        "anteil": 78,
+        "text": "Schwimmende Bohrschiffe und Halbtaucher für tiefes Wasser. 2,57 Mrd. $ Umsatz 2025."
+      },
+      {
+        "name": "Jackups (Flachwasser)",
+        "icon": "factory",
+        "anteil": 16,
+        "text": "Hubinseln, die auf Beinen am Meeresboden stehen, etwa in der Nordsee. 0,54 Mrd. $ Umsatz."
+      },
+      {
+        "name": "Erstattungen",
+        "icon": "loop",
+        "anteil": 5,
+        "text": "Kunden erstatten Material und Dienste, die Noble für sie einkauft. Kaum Gewinn darin."
+      }
     ]
   },
   "schaetzfrage": {
@@ -26,28 +50,77 @@
     "text": "ExxonMobil brachte 19,7 % des Umsatzes. BP folgte mit 13,2 %, Petrobras mit 12,5 %."
   },
   "staerken": [
-    { "icon": "cal", "titel": "Volle Auftragsbücher", "kurz": "Rund 6,7 Mrd. $ fest vereinbart.", "text": "Am 26. Oktober 2026 hatte Noble unterschriebene Bohrverträge über etwa 6,7 Mrd. $, nach rund 7,0 Mrd. $ Ende 2025. Seit Juli kamen Aufträge über rund 560 Mio. $ hinzu." },
-    { "icon": "drop", "titel": "Große Tiefsee-Flotte", "kurz": "Ende 2025: 25 Floater, 17 Bohrschiffe.", "text": "Mit der Übernahme von Diamond Offshore 2024 wuchs die Flotte. Tiefsee-Bohrschiffe bringen die höchsten Tagesraten der Branche." },
-    { "icon": "users", "titel": "Große Ölkonzerne als Kunden", "kurz": "ExxonMobil, BP, Petrobras, Shell.", "text": "Mit ExxonMobil gibt es seit 2020 einen mehrjährigen Rahmenvertrag, dessen Tagesraten zweimal im Jahr an den Markt angepasst werden." }
+    {
+      "icon": "cal",
+      "titel": "Volle Auftragsbücher",
+      "kurz": "Rund 6,7 Mrd. $ fest vereinbart.",
+      "text": "Am 26. Oktober 2026 hatte Noble unterschriebene Bohrverträge über etwa 6,7 Mrd. $, nach rund 7,0 Mrd. $ Ende 2025. Seit Juli kamen Aufträge über rund 560 Mio. $ hinzu."
+    },
+    {
+      "icon": "drop",
+      "titel": "Große Tiefsee-Flotte",
+      "kurz": "Ende 2025: 25 Floater, 17 Bohrschiffe.",
+      "text": "Mit der Übernahme von Diamond Offshore 2024 wuchs die Flotte auf 25 Floater und 17 Bohrschiffe Ende 2025."
+    },
+    {
+      "icon": "users",
+      "titel": "Große Ölkonzerne als Kunden",
+      "kurz": "ExxonMobil, BP, Petrobras, Shell.",
+      "text": "Mit ExxonMobil gibt es seit 2020 einen mehrjährigen Rahmenvertrag, dessen Tagesraten zweimal im Jahr an den Markt angepasst werden."
+    }
   ],
   "risiken": [
-    { "icon": "users", "titel": "Abhängigkeit von wenigen Kunden", "kurz": "Drei Kunden bringen fast die Hälfte.", "text": "ExxonMobil, BP und Petrobras brachten 2025 zusammen rund 45 % des Umsatzes. Kündigt einer, fehlt viel Geschäft." },
-    { "icon": "down", "titel": "Ölpreis bestimmt Nachfrage", "kurz": "Nicht jedes Schiff hat Arbeit.", "text": "Kürzen Ölkonzerne ihre Bohrprogramme, stehen Schiffe leer. Im dritten Quartal 2026 waren nur 66 % der Tage der Tiefsee-Flotte unter Vertrag." },
-    { "icon": "pct", "titel": "Verlust im Jahr 2026", "kurz": "117 Mio. $ Minus im dritten Quartal.", "text": "In den ersten neun Monaten 2026 schrieb Noble 33 Mio. $ Nettoverlust, nach 130 Mio. $ Gewinn ein Jahr zuvor. Im dritten Quartal drückte eine Steuerlast von 133 Mio. $." }
+    {
+      "icon": "users",
+      "titel": "Abhängigkeit von wenigen Kunden",
+      "kurz": "Drei Kunden bringen fast die Hälfte.",
+      "text": "ExxonMobil, BP und Petrobras brachten 2025 zusammen rund 45 % des Umsatzes. Kündigt einer, fehlt viel Geschäft."
+    },
+    {
+      "icon": "down",
+      "titel": "Ölpreis bestimmt Nachfrage",
+      "kurz": "Nicht jedes Schiff hat Arbeit.",
+      "text": "Kürzen Ölkonzerne ihre Bohrprogramme, stehen Schiffe leer. Im dritten Quartal 2026 waren nur 66 % der Tage der Tiefsee-Flotte unter Vertrag."
+    },
+    {
+      "icon": "pct",
+      "titel": "Verlust im Jahr 2026",
+      "kurz": "117 Mio. $ Minus im dritten Quartal.",
+      "text": "In den ersten neun Monaten 2026 schrieb Noble 33 Mio. $ Nettoverlust, nach 130 Mio. $ Gewinn ein Jahr zuvor. Im dritten Quartal drückte eine Steuerlast von 133 Mio. $."
+    }
   ],
   "quiz": {
     "frage": "Wie viele Bohrschiffe (Drillships) hatte Noble Ende 2025?",
-    "optionen": ["7 Bohrschiffe", "17 Bohrschiffe", "70 Bohrschiffe"],
+    "optionen": [
+      "7 Bohrschiffe",
+      "17 Bohrschiffe",
+      "70 Bohrschiffe"
+    ],
     "richtig": 1,
     "text": "17 Bohrschiffe, dazu weitere Halbtaucher und 11 Hubinseln für flaches Wasser."
   },
   "geschaeft": {
     "schritte": [
-      { "icon": "building", "titel": "Wer zahlt", "text": "Ölkonzerne: ExxonMobil 19,7 %, BP 13,2 %, Petrobras 12,5 % des Umsatzes 2025." },
-      { "icon": "factory", "titel": "Wofür", "text": "36 Bohreinheiten: 25 Floater (schwimmend), 11 Jackups (Hubinseln), mit Mannschaft vermietet." },
-      { "icon": "coin", "titel": "Wie das Geld fließt", "text": "Fester Tagessatz je Einsatztag; unterschriebener Auftragsbestand 6,7 Mrd. $ (26.10.2026)." }
+      {
+        "icon": "building",
+        "titel": "Wer zahlt",
+        "text": "Ölkonzerne: ExxonMobil 19,7 %, BP 13,2 %, Petrobras 12,5 % des Umsatzes 2025."
+      },
+      {
+        "icon": "factory",
+        "titel": "Wofür",
+        "text": "36 Bohreinheiten: 25 Floater (schwimmend), 11 Jackups (Hubinseln), mit Mannschaft vermietet."
+      },
+      {
+        "icon": "coin",
+        "titel": "Wie das Geld fließt",
+        "text": "Fester Tagessatz je Einsatztag; unterschriebener Auftragsbestand 6,7 Mrd. $ (26.10.2026)."
+      }
     ],
-    "beleg": [0, 2]
+    "beleg": [
+      0,
+      2
+    ]
   },
   "burggraben": {
     "fall": "keiner",
@@ -55,21 +128,70 @@
     "satz": "Aufträge gehen laut Jahresbericht vor allem nach Preis, Verfügbarkeit und Fähigkeiten des Geräts; die operative Marge fiel von 22,2 % (2023) auf 12,6 % (2025).",
     "begruendung": "Der Bericht nennt Preis, Verfügbarkeit und Fähigkeiten als Maßstab für Aufträge. Die operative Marge sank 2023 bis 2025 von 22,2 auf 12,6 %; in den ersten neun Monaten 2026 gab es Nettoverlust.",
     "worauf": [
-      { "icon": "chart", "titel": "Tagessätze", "text": "Mittlerer Tagessatz der Floater im 3. Quartal 2026: 403.113 $. Der Preis bestimmt den Umsatz." },
-      { "icon": "building", "titel": "Auftragsbestand", "text": "6,7 Mrd. $ am 26.10.2026; Ende 2025 nach Kunden: ExxonMobil 23,7 %, Shell 19,5 %, BP 16,2 %." },
-      { "icon": "users", "titel": "Wenige Großkunden", "text": "ExxonMobil, BP und Petrobras brachten 2025 zusammen rund 45 % des Umsatzes." }
+      {
+        "icon": "chart",
+        "titel": "Tagessätze",
+        "text": "Mittlerer Tagessatz der Floater im 3. Quartal 2026: 403.113 $. Der Preis bestimmt den Umsatz."
+      },
+      {
+        "icon": "building",
+        "titel": "Auftragsbestand",
+        "text": "6,7 Mrd. $ am 26.10.2026; Ende 2025 nach Kunden: ExxonMobil 23,7 %, Shell 19,5 %, BP 16,2 %."
+      },
+      {
+        "icon": "users",
+        "titel": "Wenige Großkunden",
+        "text": "ExxonMobil, BP und Petrobras brachten 2025 zusammen rund 45 % des Umsatzes."
+      }
     ],
-    "beleg": [0, 2]
+    "beleg": [
+      0,
+      2
+    ]
   },
   "zuletzt": [
-    { "datum": "2026-11-04", "art": "chefwechsel", "text": "Joey Kawaja, bisher Leiter Betrieb, wird zum 1. November 2026 Chief Operating Officer von Noble.", "beleg": [4] },
-    { "datum": "2026-10-26", "art": "ergebnis", "text": "Noble meldet für das dritte Quartal 2026 einen Umsatz von 729 Mio. $ und einen Verlust von 117 Mio. $.", "beleg": [2] }
+    {
+      "datum": "2026-11-04",
+      "art": "chefwechsel",
+      "text": "Joey Kawaja, bisher Leiter Betrieb, wird zum 1. November 2026 Chief Operating Officer von Noble.",
+      "beleg": [
+        4
+      ]
+    },
+    {
+      "datum": "2026-10-26",
+      "art": "ergebnis",
+      "text": "Noble meldet für das dritte Quartal 2026 einen Umsatz von 729 Mio. $ und einen Verlust von 117 Mio. $.",
+      "beleg": [
+        2
+      ]
+    }
   ],
   "belege": [
-    { "titel": "Noble Corporation plc: Jahresbericht Form 10-K 2025 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1895262/000189526226000076/ne-20251231.htm", "abgerufen": "2026-12-06" },
-    { "titel": "SEC EDGAR: Einreichungen von Noble Corporation plc", "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1895262&type=10-K", "abgerufen": "2026-12-06" },
-    { "titel": "Noble Corporation plc Announces Third Quarter 2026 Results (Pressemitteilung)", "url": "https://finviz.com/news/408164/noble-corporation-plc-announces-third-quarter-2026-results", "abgerufen": "2026-12-09" },
-    { "titel": "Noble: Quartalsbericht Form 10-Q zum 30.09.2026 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1895262/000189526226000150/ne-20260930.htm", "abgerufen": "2026-12-09" },
-    { "titel": "Noble: Besetzung Chief Operating Officer (Form 8-K, 04.11.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1895262/000189526226000154/ne-20261029.htm", "abgerufen": "2026-12-13" }
+    {
+      "titel": "Noble Corporation plc: Jahresbericht Form 10-K 2025 (SEC)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1895262/000189526226000076/ne-20251231.htm",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "SEC EDGAR: Einreichungen von Noble Corporation plc",
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1895262&type=10-K",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "Noble Corporation plc Announces Third Quarter 2026 Results (Pressemitteilung)",
+      "url": "https://finviz.com/news/408164/noble-corporation-plc-announces-third-quarter-2026-results",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Noble: Quartalsbericht Form 10-Q zum 30.09.2026 (SEC)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1895262/000189526226000150/ne-20260930.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Noble: Besetzung Chief Operating Officer (Form 8-K, 04.11.2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1895262/000189526226000154/ne-20261029.htm",
+      "abgerufen": "2026-12-13"
+    }
   ]
 }
