@@ -1,16 +1,16 @@
 {
   "schema_version": 1,
-  "RUN_DATE": "2026-12-12",
-  "RUN_STARTED_AT": "2026-12-12T06:26:49+00:00",
+  "RUN_DATE": "2026-12-13",
+  "RUN_STARTED_AT": "2026-12-13T06:24:46+00:00",
   "STATUS": "SUCCESS",
   "DRY_RUN": false,
-  "LAST_SUCCESSFUL_RUN": "2026-12-12T06:26:49+00:00",
-  "LAST_SEC_CHECK": "2026-12-12",
+  "LAST_SUCCESSFUL_RUN": "2026-12-13T06:24:46+00:00",
+  "LAST_SEC_CHECK": "2026-12-13",
   "SEC_INDEX": {
     "daysChecked": [],
     "daysWithoutIndex": [
-      "2026-12-11",
-      "2026-12-12"
+      "2026-12-12",
+      "2026-12-13"
     ],
     "indexRows": 0
   },
@@ -33,16 +33,16 @@
   "PIT_HISTORIES_UPDATED": 0,
   "ACCESSION_DUPLICATES": 0,
   "STATE_BOOTSTRAPPED": 0,
-  "NORMALIZATION_LOGIC_VERSION": "1.19.0",
+  "NORMALIZATION_LOGIC_VERSION": "1.20.0",
   "versions": {
     "normalization_schema": "1.0.0",
-    "normalization_logic": "1.19.0",
-    "formula": "1.5.2",
+    "normalization_logic": "1.20.0",
+    "formula": "1.6.0",
     "provider_adapter": "sec-edgar-1.0.0",
     "quality_rules": "1.1.0",
     "metric_registry": {
       "schema_version": 1,
-      "mapping_version": "1.11.0"
+      "mapping_version": "1.12.0"
     }
   },
   "updated": [],
@@ -55,7 +55,7 @@
     "retries": 0,
     "deduplicated": 0
   },
-  "TOTAL_RUNTIME_SECONDS": 0.4,
+  "TOTAL_RUNTIME_SECONDS": 0.5,
   "UNIVERSE_SKIPPED_WITHOUT_CIK": 0,
   "R2_OBJECTS_WRITTEN": 0,
   "R2_OBJECTS_UNCHANGED": 5496,
@@ -79,6 +79,6 @@
     "Backtesting Data",
     "Atlas / AI"
   ],
-  "DOWNSTREAM_RUNTIME_SECONDS": 2.0,
-  "TOTAL_RUNTIME": 2.4
+  "DOWNSTREAM_RUNTIME_SECONDS": 1.6,
+  "TOTAL_RUNTIME": 2.1
 }

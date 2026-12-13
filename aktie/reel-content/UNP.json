@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "UNP",
-  "stand": "2026-12-09",
+  "stand": "2026-12-13",
   "hook": "Von 100 $ Umsatz bleiben bei dieser Eisenbahn rund *40* $ operativ übrig.",
   "satz": "Union Pacific betreibt eines der größten Güterbahnnetze der USA und fährt Getreide, Chemie, Autos und Container durch den Westen des Landes.",
   "karte": "Güterbahn im Westen der USA",
@@ -56,10 +56,10 @@
   },
   "staerken": [
     {
-      "icon": "pin",
-      "titel": "Netz kaum nachbaubar",
-      "kurz": "Neue Strecken baut heute niemand mehr.",
-      "text": "Das Schienennetz ist über mehr als ein Jahrhundert entstanden. Eine zweite Strecke daneben zu bauen wäre extrem teuer und kaum genehmigungsfähig."
+      "icon": "globe",
+      "titel": "Netz bis nach Mexiko",
+      "kurz": "Alle sechs großen Grenzübergänge.",
+      "text": "Union Pacific fährt 32.889 Streckenmeilen in 23 Staaten und ist laut Jahresbericht die einzige Bahn, die alle sechs großen Mexiko-Übergänge bedient."
     },
     {
       "icon": "pct",
@@ -68,10 +68,10 @@
       "text": "Im dritten Quartal 2026 gingen 59,1 % des Umsatzes für den Betrieb drauf. Es blieben 2,9 Mrd. $ operativer Gewinn bei 7,2 Mrd. $ Umsatz."
     },
     {
-      "icon": "scale",
+      "icon": "box",
       "titel": "Breit gemischte Fracht",
-      "kurz": "Kein Bereich über 35 % vom Umsatz.",
-      "text": "Massengüter, Industriegüter und Container tragen jeweils rund ein Drittel bei. Schwächelt ein Bereich, fängt ein anderer oft einen Teil auf."
+      "kurz": "Kein Bereich über 37 % vom Umsatz.",
+      "text": "2025 stammten 33 % der Frachterlöse aus Massengütern, 37 % aus Industriegütern und 30 % aus Premium-Fracht. Schwächelt ein Bereich, fängt ein anderer oft einen Teil auf."
     }
   ],
   "risiken": [
@@ -119,7 +119,79 @@
       "titel": "Union Pacific: Quartalsbericht zum 30.09.2026 (Form 10-Q, Fusion mit Norfolk Southern)",
       "url": "https://www.sec.gov/Archives/edgar/data/100885/000010088526000321/unp-20260930.htm",
       "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Union Pacific: Jahresbericht (Form 10-K) 2025, Abschnitte Business, Competition, Regulation",
+      "url": "https://www.sec.gov/Archives/edgar/data/100885/000010088526000037/unp-20251231.htm",
+      "abgerufen": "2026-12-13"
+    },
+    {
+      "titel": "SEC: Union Pacific, XBRL-Finanzdaten (companyfacts, Umsatz und operatives Ergebnis 2018 bis 2025)",
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000100885.json",
+      "abgerufen": "2026-12-13"
+    },
+    {
+      "titel": "Union Pacific: Form 8-K, Finanzchefin Jennifer Hamann geht in den Ruhestand (16.10.2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/100885/000010088526000305/unp-20261016.htm",
+      "abgerufen": "2026-12-13"
     }
   ],
-  "datenstand": "2026-09-30"
+  "datenstand": "2026-09-30",
+  "geschaeft": {
+    "schritte": [
+      {
+        "icon": "users",
+        "titel": "Wer zahlt",
+        "text": "Firmen, die Fracht verschicken; Massengüter, Industrie, Premium je rund ein Drittel der Erlöse."
+      },
+      {
+        "icon": "truck",
+        "titel": "Wofür",
+        "text": "Gütertransport per Bahn im Westen der USA, mit Anschluss an Häfen, Kanada und Mexiko."
+      },
+      {
+        "icon": "dollar",
+        "titel": "Wie das Geld fließt",
+        "text": "Je Transport: Frachterlöse von 23,2 Mrd. $ im Jahr 2025, abgerechnet nach Sendung."
+      }
+    ],
+    "beleg": [
+      3
+    ]
+  },
+  "burggraben": {
+    "fall": "nische",
+    "arten": [
+      "netzwerk"
+    ],
+    "satz": "Union Pacific verbindet Pazifik- und Golfhäfen mit dem Mittleren Westen, als einzige Bahn mit allen sechs großen Mexiko-Übergängen; Betriebsmarge seit 2018: 37 bis 43 %.",
+    "vergleich": [
+      {
+        "name": "BNSF",
+        "text": "Laut Jahresbericht der wichtigste Bahn-Konkurrent; dazu Lkw, Schiffe, Binnenschiffe und Pipelines."
+      }
+    ],
+    "beleg": [
+      3,
+      4
+    ]
+  },
+  "zuletzt": [
+    {
+      "datum": "2026-10-22",
+      "art": "ergebnis",
+      "text": "Drittes Quartal 2026: Frachterlöse 6,81 Mrd. $ nach 5,93 Mrd. $, operatives Ergebnis 2,94 Mrd. $ nach 2,55 Mrd. $.",
+      "beleg": [
+        2
+      ]
+    },
+    {
+      "datum": "2026-10-16",
+      "art": "chefwechsel",
+      "text": "Finanzchefin Jennifer Hamann will Anfang 2027 in den Ruhestand gehen.",
+      "beleg": [
+        5
+      ]
+    }
+  ]
 }

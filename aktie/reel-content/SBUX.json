@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "SBUX",
-  "stand": "2026-12-09",
+  "stand": "2026-12-13",
   "datenstand": "2026-09-27",
   "hook": "Zwei von drei Starbucks-Cafés gehören gar nicht *Starbucks*.",
   "satz": "Die größte Kaffeehauskette der Welt betreibt eigene Cafés, vergibt Lizenzen an Partner und verkauft Kaffee über den Handel.",
@@ -35,9 +35,9 @@
     "text": "Ende des Geschäftsjahres 2026 waren 68 % der 41.607 Cafés lizenziert, 32 % betrieb Starbucks selbst."
   },
   "staerken": [
-    { "icon": "star", "titel": "Weltweit bekannte Marke", "kurz": "Über 41.000 Cafés.", "text": "Das Logo ist in sehr vielen Ländern bekannt. Das erleichtert neue Standorte und macht die Marke auch im Supermarktregal wertvoll." },
-    { "icon": "phone", "titel": "App und Treueprogramm", "kurz": "Bestellen und zahlen per Handy.", "text": "Viele Stammkunden bestellen über die App und sammeln Punkte. So erfährt Starbucks, was gekauft wird, und kann gezielt Angebote machen." },
-    { "icon": "key", "titel": "Lizenzen brauchen wenig Kapital", "kurz": "Partner tragen die Kosten vor Ort.", "text": "Bei Lizenz-Cafés zahlen Partner für Bau und Betrieb. Starbucks erhält Gebühren und verkauft Ware, ohne selbst die Läden zu finanzieren." }
+    {"icon": "star", "titel": "Marke in 91 Märkten", "kurz": "41.607 Cafés in 91 Märkten.", "text": "Laut Bericht wählen Gäste nach Qualität, Markenruf, Service und Erlebnis. Die vergleichbaren Umsätze wuchsen 2026 weltweit um 6,2 %, davon 3,2 % mehr Transaktionen."},
+    {"icon": "phone", "titel": "App und Treueprogramm", "kurz": "Neue Stufen: Green, Gold, Reserve.", "text": "Im zweiten Quartal 2026 kam ein Stufenmodell mit Green, Gold und Reserve hinzu. Mitglieder sammeln Sterne bei qualifizierenden Einkäufen."},
+    {"icon": "key", "titel": "Lizenz-Cafés", "kurz": "12 % vom Umsatz 2026.", "text": "Bei Lizenz-Cafés erhält Starbucks Gebühren und Marge auf Ware. Laut Bericht ist der operative Gewinn dort höher als in eigenen Cafés, die Bruttomarge niedriger."}
   ],
   "risiken": [
     { "icon": "users", "titel": "Hohe Lohn- und Mietkosten", "kurz": "Eigene Cafés sind teuer im Betrieb.", "text": "In eigenen Cafés trägt Starbucks Löhne und Mieten. Steigen sie schneller als die Preise, sinkt der Gewinn. Im Umbau „Back to Starbucks“ schlossen im GJ 2026 516 eigene Cafés." },
@@ -50,9 +50,28 @@
     "richtig": 2,
     "text": "Nordamerika brachte 28,9 von 37,9 Mrd. $ Umsatz, also rund drei Viertel."
   },
+  "geschaeft": {
+    "schritte": [
+      {"icon": "users", "titel": "Wer zahlt", "text": "Gäste in eigenen Cafés; Lizenzpartner (68 % der Cafés) und Nestlé für Handelsware."},
+      {"icon": "store", "titel": "Wofür", "text": "Kaffee, Getränke und Speisen in 41.607 Cafés in 91 Märkten, dazu Packungen über Nestlé."},
+      {"icon": "wallet", "titel": "Wie das Geld fließt", "text": "Eigene Cafés 82 % vom Umsatz; Lizenzpartner zahlen Gebühren und Ware; Karten zählen bei Einlösung."}
+    ],
+    "beleg": [2]
+  },
+  "burggraben": {
+    "fall": "nische",
+    "arten": ["marke"],
+    "satz": "Laut Bericht wählen Gäste nach Qualität, Markenruf und Erlebnis; 2026 stiegen die vergleichbaren Umsätze um 6,2 %, die operative Marge lag bei 9,7 % (Vorjahr 7,9 %).",
+    "beleg": [2, 1]
+  },
+  "zuletzt": [
+    {"datum": "2026-10-29", "art": "ergebnis", "text": "Geschäftsjahr 2026: Umsatz 37,9 Mrd. $, operative Marge 9,7 % nach 7,9 %.", "beleg": [1]},
+    {"datum": "2026-09-24", "art": "sonstiges", "text": "Starbucks schließt rund 250 eigene Cafés in Nordamerika; Kosten etwa 300 Mio. $.", "beleg": [3]}
+  ],
   "belege": [
     { "titel": "Starbucks: Ergebnisse viertes Quartal und Geschäftsjahr 2026 (Pressemitteilung)", "url": "https://investor.starbucks.com/news/financial-releases/news-details/2026/Starbucks-Reports-Q4-and-Full-Fiscal-Year-2026-Results/", "abgerufen": "2026-12-06" },
     { "titel": "Starbucks: Form 8-K mit Ergebnis-Mitteilung zum Geschäftsjahr 2026 (Sparten, Umsatzarten, Zahl der Cafés)", "url": "https://www.sec.gov/Archives/edgar/data/0000829224/000082922426000154/sbux-09272026xearningsrele.htm", "abgerufen": "2026-12-06" },
-    { "titel": "Starbucks: Jahresbericht Geschäftsjahr 2026 bis 27.09.2026 (Form 10-K, Cafés, China, Umbau, Risiken)", "url": "https://www.sec.gov/Archives/edgar/data/829224/000082922426000162/sbux-20260927.htm", "abgerufen": "2026-12-09" }
+    { "titel": "Starbucks: Jahresbericht Geschäftsjahr 2026 bis 27.09.2026 (Form 10-K, Cafés, China, Umbau, Risiken)", "url": "https://www.sec.gov/Archives/edgar/data/829224/000082922426000162/sbux-20260927.htm", "abgerufen": "2026-12-09" },
+    {"titel": "Starbucks: Form 8-K zu Café-Schließungen (Item 2.05, 24.09.2026)", "url": "https://www.sec.gov/Archives/edgar/data/829224/000082922426000145/sbux-20260922.htm", "abgerufen": "2026-12-13"}
   ]
 }

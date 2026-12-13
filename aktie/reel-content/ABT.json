@@ -1,23 +1,52 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "ABT",
-  "stand": "2026-12-09",
+  "stand": "2026-12-13",
   "datenstand": "2026-09-30",
   "hook": "Ein *Sensor* am Oberarm ist hier größer als manche ganze Sparte.",
   "satz": "Ein Gesundheitskonzern mit Medizintechnik, Labortests, Spezialnahrung und Marken-Medikamenten. Seit 23. März 2026 gehört der Krebstest-Anbieter Exact Sciences dazu.",
   "karte": "Medizintechnik, Tests, Nahrung",
   "bausteine": [
-    { "icon": "heart", "name": "Medizintechnik" },
-    { "icon": "search", "name": "Diagnostik" },
-    { "icon": "food", "name": "Nahrung" }
+    {
+      "icon": "heart",
+      "name": "Medizintechnik"
+    },
+    {
+      "icon": "search",
+      "name": "Diagnostik"
+    },
+    {
+      "icon": "food",
+      "name": "Nahrung"
+    }
   ],
   "geldquellen": {
     "gj": 2025,
     "items": [
-      { "name": "Medizintechnik", "icon": "heart", "anteil": 48, "text": "Herzklappen, Katheter, Schrittmacher und Zuckersensoren. 21,4 Mrd. $, davon Diabetes 8,0 Mrd. $." },
-      { "name": "Diagnostik", "icon": "search", "anteil": 20, "text": "Geräte und Tests für Labore, Kliniken und Schnelltests. 8,9 Mrd. $ Umsatz." },
-      { "name": "Ernährung", "icon": "food", "anteil": 19, "text": "Babynahrung (Similac) und Trinknahrung für Erwachsene (Ensure). 8,5 Mrd. $." },
-      { "name": "Marken-Generika", "icon": "health", "anteil": 12, "text": "Bewährte Medikamente unter eigener Marke, nur außerhalb der USA. 5,5 Mrd. $." }
+      {
+        "name": "Medizintechnik",
+        "icon": "heart",
+        "anteil": 48,
+        "text": "Herzklappen, Katheter, Schrittmacher und Zuckersensoren. 21,4 Mrd. $, davon Diabetes 8,0 Mrd. $."
+      },
+      {
+        "name": "Diagnostik",
+        "icon": "search",
+        "anteil": 20,
+        "text": "Geräte und Tests für Labore, Kliniken und Schnelltests. 8,9 Mrd. $ Umsatz."
+      },
+      {
+        "name": "Ernährung",
+        "icon": "food",
+        "anteil": 19,
+        "text": "Babynahrung (Similac) und Trinknahrung für Erwachsene (Ensure). 8,5 Mrd. $."
+      },
+      {
+        "name": "Marken-Generika",
+        "icon": "health",
+        "anteil": 12,
+        "text": "Bewährte Medikamente unter eigener Marke, nur außerhalb der USA. 5,5 Mrd. $."
+      }
     ]
   },
   "schaetzfrage": {
@@ -27,26 +56,146 @@
     "text": "27,2 von 44,3 Mrd. $ Umsatz stammten 2025 aus dem Ausland."
   },
   "staerken": [
-    { "icon": "up", "titel": "Zuckersensor FreeStyle Libre", "kurz": "Diabetes-Sparte bei 8,0 Mrd. $.", "text": "Der Sensor misst den Blutzucker dauerhaft, ohne Stechen. Der Umsatz mit solchen Sensoren wuchs 2025 um 17 % auf über 7,5 Mrd. $." },
-    { "icon": "chart", "titel": "Vier Standbeine", "kurz": "Kein Bereich über die Hälfte.", "text": "Technik, Tests, Nahrung und Medikamente laufen unterschiedlich. Schwächen in einem Bereich lassen sich so eher ausgleichen." },
-    { "icon": "loop", "titel": "Wiederkehrender Bedarf", "kurz": "Sensoren und Tests werden verbraucht.", "text": "Ein Zuckersensor hält rund zwei Wochen, dann braucht der Patient einen neuen. Auch Labore bestellen Testmaterial laufend nach." }
+    {
+      "icon": "up",
+      "titel": "Zuckersensor FreeStyle Libre",
+      "kurz": "Diabetes-Sparte bei 8,0 Mrd. $.",
+      "text": "Der Sensor misst den Blutzucker dauerhaft, ohne Stechen. Der Umsatz mit solchen Sensoren wuchs 2025 um 17 % auf über 7,5 Mrd. $."
+    },
+    {
+      "icon": "chart",
+      "titel": "Vier Standbeine",
+      "kurz": "Kein Bereich über die Hälfte.",
+      "text": "Technik, Tests, Nahrung und Medikamente laufen unterschiedlich. Schwächen in einem Bereich lassen sich so eher ausgleichen."
+    },
+    {
+      "icon": "loop",
+      "titel": "Wiederkehrender Bedarf",
+      "kurz": "Sensoren und Tests werden verbraucht.",
+      "text": "Ein Zuckersensor hält rund zwei Wochen, dann braucht der Patient einen neuen. Auch Labore bestellen Testmaterial laufend nach."
+    }
   ],
   "risiken": [
-    { "icon": "gear", "titel": "Großer Konzernumbau", "kurz": "Zukauf und geplante Abspaltung.", "text": "Abbott will die Ernährungssparte (rund 8,5 Mrd. $ Jahresumsatz) bis Ende 2027 als eigene Firma abspalten, abhängig von Genehmigungen. Zugleich wird Exact Sciences eingegliedert." },
-    { "icon": "scale", "titel": "Klagen wegen Babynahrung", "kurz": "Verfahren um Frühchen-Nahrung.", "text": "In den USA laufen Klagen, die Spezialnahrung für Frühgeborene mit einer schweren Darmerkrankung in Verbindung bringen. Der Ausgang ist offen." },
-    { "icon": "users", "titel": "Wettbewerb bei Zuckersensoren", "kurz": "Dexcom ist der direkte Rivale.", "text": "Der wichtigste Wachstumstreiber hat einen starken Konkurrenten. Dazu kommen Währungsschwankungen, weil 61 % des Umsatzes aus dem Ausland stammen." }
+    {
+      "icon": "gear",
+      "titel": "Großer Konzernumbau",
+      "kurz": "Zukauf und geplante Abspaltung.",
+      "text": "Abbott will die Ernährungssparte (rund 8,5 Mrd. $ Jahresumsatz) bis Ende 2027 als eigene Firma abspalten, abhängig von Genehmigungen. Zugleich wird Exact Sciences eingegliedert."
+    },
+    {
+      "icon": "scale",
+      "titel": "Klagen wegen Babynahrung",
+      "kurz": "Verfahren um Frühchen-Nahrung.",
+      "text": "In den USA laufen Klagen, die Spezialnahrung für Frühgeborene mit einer schweren Darmerkrankung in Verbindung bringen. Der Ausgang ist offen."
+    },
+    {
+      "icon": "users",
+      "titel": "Wettbewerb bei Zuckersensoren",
+      "kurz": "Dexcom ist der direkte Rivale.",
+      "text": "Der wichtigste Wachstumstreiber hat einen starken Konkurrenten. Dazu kommen Währungsschwankungen, weil 61 % des Umsatzes aus dem Ausland stammen."
+    }
   ],
   "quiz": {
     "frage": "Welcher Bereich ist bei Abbott der größte?",
-    "optionen": ["Ernährung", "Diagnostik", "Medizintechnik"],
+    "optionen": [
+      "Ernährung",
+      "Diagnostik",
+      "Medizintechnik"
+    ],
     "richtig": 2,
     "text": "Medizintechnik bringt mit 21,4 Mrd. $ rund 48 % des Umsatzes."
   },
   "belege": [
-    { "titel": "Abbott: Ergebnisse viertes Quartal und Gesamtjahr 2025, Ausblick 2026 (Pressemitteilung, 22.01.2026)", "url": "https://abbott.mediaroom.com/2026-01-22-Abbott-Reports-Fourth-Quarter-and-Full-Year-2025-Results-Issues-2026-Financial-Outlook", "abgerufen": "2026-12-06" },
-    { "titel": "Abbott: Ergebnisse drittes Quartal 2026 (Form 8-K, 21.10.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1800/000162828026066601/abt-20261021.htm", "abgerufen": "2026-12-09" },
-    { "titel": "Abbott: Plan zur Abspaltung der Ernährungssparte (Form 8-K, Anlage 99.1, 21.10.2026)", "url": "https://www.sec.gov/Archives/edgar/data/0000001800/000110465926117587/tm2627971d1_ex99-1.htm", "abgerufen": "2026-12-09" },
-    { "titel": "Abbott Laboratories: Form 10-Q drittes Quartal 2026", "url": "https://www.sec.gov/Archives/edgar/data/1800/000162828026070154/abt-20260930.htm", "abgerufen": "2026-12-09" },
-    { "titel": "Abbott: 2025 results – Abbott achieves double-digit earnings growth", "url": "https://www.abbott.com/en-us/corpnewsroom/strategy-and-strength/2025-results-abbott-achieves-double-digit-earnings-growth", "abgerufen": "2026-12-06" }
+    {
+      "titel": "Abbott: Ergebnisse viertes Quartal und Gesamtjahr 2025, Ausblick 2026 (Pressemitteilung, 22.01.2026)",
+      "url": "https://abbott.mediaroom.com/2026-01-22-Abbott-Reports-Fourth-Quarter-and-Full-Year-2025-Results-Issues-2026-Financial-Outlook",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "Abbott: Ergebnisse drittes Quartal 2026 (Form 8-K, 21.10.2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1800/000162828026066601/abt-20261021.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Abbott: Plan zur Abspaltung der Ernährungssparte (Form 8-K, Anlage 99.1, 21.10.2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/0000001800/000110465926117587/tm2627971d1_ex99-1.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Abbott Laboratories: Form 10-Q drittes Quartal 2026",
+      "url": "https://www.sec.gov/Archives/edgar/data/1800/000162828026070154/abt-20260930.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "Abbott: 2025 results – Abbott achieves double-digit earnings growth",
+      "url": "https://www.abbott.com/en-us/corpnewsroom/strategy-and-strength/2025-results-abbott-achieves-double-digit-earnings-growth",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "Medical Device Network via Yahoo Finance: Dexcom und Abbott, US-CGM-Marktanteile 2025 laut GlobalData (13.01.2026)",
+      "url": "https://finance.yahoo.com/news/jpm26-dexcom-ceo-eyes-international-125140707.html",
+      "abgerufen": "2026-12-13"
+    },
+    {
+      "titel": "Abbott Laboratories: Jahresbericht (Form 10-K) 2025, Abschnitte Competitive Environment, Customers, Patents",
+      "url": "https://www.sec.gov/Archives/edgar/data/1800/000162828026010185/abt-20251231.htm",
+      "abgerufen": "2026-12-13"
+    }
+  ],
+  "geschaeft": {
+    "schritte": [
+      {
+        "icon": "store",
+        "titel": "Wer zahlt",
+        "text": "Kliniken, Labore, Großhändler und Verbraucher; kein Einzelkunde ist laut Bericht wesentlich."
+      },
+      {
+        "icon": "health",
+        "titel": "Wofür",
+        "text": "2025: Medizintechnik 21,4 Mrd. $, Labortests 8,9, Spezialnahrung 8,5, Medikamente 5,5."
+      },
+      {
+        "icon": "truck",
+        "titel": "Wie das Geld fließt",
+        "text": "Je Lieferung, meist direkt an Kliniken und Labore oder über Großhändler und Händler."
+      }
+    ],
+    "beleg": [
+      0,
+      6
+    ]
+  },
+  "burggraben": {
+    "fall": "nische",
+    "arten": [],
+    "satz": "Bei Zuckersensoren teilen sich zwei Namen den Markt: Abbott hielt 2025 in den USA 48,5 % (Dexcom 44,7 %); die Diabetes-Sparte setzte 8,0 Mrd. $ um.",
+    "vergleich": [
+      {
+        "name": "Dexcom",
+        "text": "Zweiter bei Zuckersensoren: 44,7 % US-Anteil 2025; außerhalb der USA laut GlobalData deutlich hinter Abbott."
+      }
+    ],
+    "beleg": [
+      0,
+      5
+    ]
+  },
+  "zuletzt": [
+    {
+      "datum": "2026-10-21",
+      "art": "sonstiges",
+      "text": "Abbott will die Ernährungssparte (rund 8,5 Mrd. $ Jahresumsatz) bis Ende 2027 als eigene Firma abspalten.",
+      "beleg": [
+        2
+      ]
+    },
+    {
+      "datum": "2026-10-21",
+      "art": "ergebnis",
+      "text": "Drittes Quartal 2026: Die Diabetes-Sparte setzte 2,19 Mrd. $ um nach 2,06 Mrd. $ im Vorjahresquartal.",
+      "beleg": [
+        3
+      ]
+    }
   ]
 }

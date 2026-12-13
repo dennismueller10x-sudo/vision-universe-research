@@ -1,24 +1,56 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "IBM",
-  "stand": "2026-12-09",
-  "datenstand": "2026-09-30",
+  "stand": "2026-12-13",
   "hook": "Der Computer-Pionier verdient heute vor allem mit *Software*.",
   "satz": "Ein über 100 Jahre alter IT-Konzern, der Großunternehmen Software, Beratung und Großrechner für ihre wichtigsten Abläufe liefert.",
   "karte": "Software, Beratung, Großrechner",
   "bausteine": [
-    { "icon": "code", "name": "Software" },
-    { "icon": "users", "name": "Beratung" },
-    { "icon": "chip", "name": "Großrechner" }
+    {
+      "icon": "code",
+      "name": "Software"
+    },
+    {
+      "icon": "users",
+      "name": "Beratung"
+    },
+    {
+      "icon": "chip",
+      "name": "Großrechner"
+    }
   ],
   "segmente": {
     "gj": 2025,
     "einheit": "Mrd. $",
     "items": [
-      { "name": "Software", "icon": "code", "umsatz": 29.962, "gewinn": 9.92, "text": "Programme für Cloud-Betrieb, Daten, Automatisierung und KI, darunter Red Hat. 30,0 Mrd. $ Umsatz, 9,9 Mrd. $ Spartengewinn." },
-      { "name": "Beratung", "icon": "users", "umsatz": 21.055, "gewinn": 2.464, "text": "Berater bauen und betreiben IT-Systeme für Unternehmen. 21,1 Mrd. $ Umsatz, 2,5 Mrd. $ Spartengewinn." },
-      { "name": "Infrastruktur", "icon": "chip", "umsatz": 15.718, "gewinn": 3.458, "text": "Großrechner, Server, Speicher und deren Wartung. 15,7 Mrd. $ Umsatz, 3,5 Mrd. $ Spartengewinn." },
-      { "name": "Finanzierung", "icon": "bank", "umsatz": 0.737, "gewinn": 0.521, "text": "Kredite und Leasing für Kunden, die IBM-Produkte beziehen. 0,7 Mrd. $ Umsatz, 0,5 Mrd. $ Spartengewinn." }
+      {
+        "name": "Software",
+        "icon": "code",
+        "umsatz": 29.962,
+        "gewinn": 9.92,
+        "text": "Programme für Cloud-Betrieb, Daten, Automatisierung und KI, darunter Red Hat. 30,0 Mrd. $ Umsatz, 9,9 Mrd. $ Spartengewinn."
+      },
+      {
+        "name": "Beratung",
+        "icon": "users",
+        "umsatz": 21.055,
+        "gewinn": 2.464,
+        "text": "Berater bauen und betreiben IT-Systeme für Unternehmen. 21,1 Mrd. $ Umsatz, 2,5 Mrd. $ Spartengewinn."
+      },
+      {
+        "name": "Infrastruktur",
+        "icon": "chip",
+        "umsatz": 15.718,
+        "gewinn": 3.458,
+        "text": "Großrechner, Server, Speicher und deren Wartung. 15,7 Mrd. $ Umsatz, 3,5 Mrd. $ Spartengewinn."
+      },
+      {
+        "name": "Finanzierung",
+        "icon": "bank",
+        "umsatz": 0.737,
+        "gewinn": 0.521,
+        "text": "Kredite und Leasing für Kunden, die IBM-Produkte beziehen. 0,7 Mrd. $ Umsatz, 0,5 Mrd. $ Spartengewinn."
+      }
     ]
   },
   "schaetzfrage": {
@@ -28,25 +60,142 @@
     "text": "9,9 von zusammen 16,4 Mrd. $ Spartengewinn (vor Steuern) kamen 2025 aus der Software."
   },
   "staerken": [
-    { "icon": "lock", "titel": "Tief in der Kunden-IT", "kurz": "Großrechner laufen bei Banken.", "text": "Viele Banken, Versicherer und Behörden wickeln zentrale Abläufe auf IBM-Großrechnern ab. Solche Systeme werden selten ausgetauscht." },
-    { "icon": "code", "titel": "Software wächst", "kurz": "Plus 8 % im dritten Quartal 2026.", "text": "Der Software-Umsatz stieg 2025 um 11 % auf 30,0 Mrd. $, im Quartal bis 30.09.2026 um 8 % auf 7,8 Mrd. $. Seit 17.03.2026 gehört der Datenspezialist Confluent für 11,6 Mrd. $ dazu." },
-    { "icon": "wallet", "titel": "Hoher Geldzufluss", "kurz": "14,7 Mrd. $ freier Cashflow.", "text": "2025 blieben nach Investitionen 14,7 Mrd. $ freier Cashflow, bei 67,5 Mrd. $ Umsatz und 10,6 Mrd. $ Gewinn." }
+    {
+      "icon": "lock",
+      "titel": "Tief in der Kunden-IT",
+      "kurz": "Großrechner tragen Zahlungen.",
+      "text": "Laut IBM laufen über 70 % der weltweiten Transaktionen nach Wert auf IBM Z, bei Kreditkarten 90 % (Umfrage im Auftrag von IBM, 2024)."
+    },
+    {
+      "icon": "code",
+      "titel": "Software wächst",
+      "kurz": "Plus 8 % im dritten Quartal 2026.",
+      "text": "Der Software-Umsatz stieg 2025 um 11 % auf 30,0 Mrd. $, im Quartal bis 30.09.2026 um 8 % auf 7,8 Mrd. $. Seit 17.03.2026 gehört der Datenspezialist Confluent für 11,6 Mrd. $ dazu."
+    },
+    {
+      "icon": "wallet",
+      "titel": "Hoher Geldzufluss",
+      "kurz": "14,7 Mrd. $ freier Cashflow.",
+      "text": "2025 blieben nach Investitionen 14,7 Mrd. $ freier Cashflow, bei 67,5 Mrd. $ Umsatz und 10,6 Mrd. $ Gewinn."
+    }
   ],
   "risiken": [
-    { "icon": "down", "titel": "Beratung wächst kaum", "kurz": "Im dritten Quartal 2026 ohne Wachstum.", "text": "Die Beratungssparte legte 2025 nur um 2 % zu, im Quartal bis 30.09.2026 blieb ihr Umsatz mit 5,3 Mrd. $ gleich. Kunden prüfen große IT-Projekte genauer." },
-    { "icon": "loop", "titel": "Großrechner-Zyklus", "kurz": "IBM Z minus 20 % im dritten Quartal.", "text": "Die Infrastruktur-Sparte wächst stark, wenn eine neue Großrechner-Generation erscheint, und schwächt sich danach ab. Im Quartal bis 30.09.2026 sank der Umsatz mit IBM Z um 20 %." },
-    { "icon": "users", "titel": "Große Cloud-Konkurrenz", "kurz": "Amazon, Microsoft und Google.", "text": "Bei Cloud und KI trifft IBM auf deutlich größere Anbieter, die sehr hohe Summen in Rechenzentren und eigene KI-Modelle investieren." }
+    {
+      "icon": "down",
+      "titel": "Beratung wächst kaum",
+      "kurz": "Im dritten Quartal 2026 ohne Wachstum.",
+      "text": "Die Beratungssparte legte 2025 nur um 2 % zu, im Quartal bis 30.09.2026 blieb ihr Umsatz mit 5,3 Mrd. $ gleich. Kunden prüfen große IT-Projekte genauer."
+    },
+    {
+      "icon": "loop",
+      "titel": "Großrechner-Zyklus",
+      "kurz": "IBM Z minus 20 % im dritten Quartal.",
+      "text": "Die Infrastruktur-Sparte wächst stark, wenn eine neue Großrechner-Generation erscheint, und schwächt sich danach ab. Im Quartal bis 30.09.2026 sank der Umsatz mit IBM Z um 20 %."
+    },
+    {
+      "icon": "users",
+      "titel": "Große Cloud-Konkurrenz",
+      "kurz": "Amazon, Microsoft und Google.",
+      "text": "Bei Cloud und KI trifft IBM auf deutlich größere Wettbewerber, die sehr hohe Summen in Rechenzentren und eigene KI-Modelle investieren."
+    }
   ],
   "quiz": {
     "frage": "Welche IBM-Sparte brachte 2025 den meisten Umsatz?",
-    "optionen": ["Infrastruktur", "Beratung", "Software"],
+    "optionen": [
+      "Infrastruktur",
+      "Beratung",
+      "Software"
+    ],
     "richtig": 2,
     "text": "Software: 30,0 Mrd. $. Beratung: 21,1 Mrd. $. Infrastruktur: 15,7 Mrd. $."
   },
   "belege": [
-    { "titel": "IBM Releases Fourth-Quarter Results (Pressemitteilung 28.01.2026, Spartentabelle Gesamtjahr 2025)", "url": "https://newsroom.ibm.com/2026-01-28-IBM-RELEASES-FOURTH-QUARTER-RESULTS", "abgerufen": "2026-12-06" },
-    { "titel": "IBM: Ergebnisse drittes Quartal 2026 (8-K, Exhibit 99.1, 21.10.2026)", "url": "https://www.sec.gov/Archives/edgar/data/51143/000005114326000093/ibm-20261021xex991.htm", "abgerufen": "2026-12-09" },
-    { "titel": "IBM: Form 10-Q zum Quartal bis 31.03.2026 (Übernahme von Confluent)", "url": "https://www.sec.gov/Archives/edgar/data/51143/000005114326000038/ibm-20260331.htm", "abgerufen": "2026-12-09" },
-    { "titel": "IBM: Form 10-Q zum Quartal bis 30.09.2026 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/51143/000005114326000095/ibm-20260930.htm", "abgerufen": "2026-12-09" }
+    {
+      "titel": "IBM Releases Fourth-Quarter Results (Pressemitteilung 28.01.2026, Spartentabelle Gesamtjahr 2025)",
+      "url": "https://newsroom.ibm.com/2026-01-28-IBM-RELEASES-FOURTH-QUARTER-RESULTS",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "IBM: Ergebnisse drittes Quartal 2026 (8-K, Exhibit 99.1, 21.10.2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/51143/000005114326000093/ibm-20261021xex991.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "IBM: Form 10-Q zum Quartal bis 31.03.2026 (Übernahme von Confluent)",
+      "url": "https://www.sec.gov/Archives/edgar/data/51143/000005114326000038/ibm-20260331.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "IBM: Form 10-Q zum Quartal bis 30.09.2026 (SEC)",
+      "url": "https://www.sec.gov/Archives/edgar/data/51143/000005114326000095/ibm-20260930.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "International Business Machines: Jahresbericht (Form 10-K) 2025",
+      "url": "https://www.sec.gov/Archives/edgar/data/51143/000005114326000010/ibm-20251231.htm",
+      "abgerufen": "2026-12-13"
+    },
+    {
+      "titel": "CIO Dive: IBM powers up AI-ready z17 mainframe (08.04.2025; Aussage von IBM, Umfrage im Auftrag von IBM)",
+      "url": "https://www.ciodive.com/news/ibm-z17-mainframe-telum-spyre-ai-accelerators/744671/",
+      "abgerufen": "2026-12-13"
+    }
+  ],
+  "datenstand": "2026-09-30",
+  "geschaeft": {
+    "schritte": [
+      {
+        "icon": "building",
+        "titel": "Wer zahlt",
+        "text": "Großunternehmen und Behörden in über 175 Ländern; rund 60 % vom Umsatz außerhalb der USA."
+      },
+      {
+        "icon": "code",
+        "titel": "Wofür",
+        "text": "Software wie Red Hat und Datenbanken, Beratung, Großrechner und Speichersysteme."
+      },
+      {
+        "icon": "loop",
+        "titel": "Wie das Geld fließt",
+        "text": "Meist über Verträge mit Laufzeit: 69 Mrd. $ offen, davon rund 70 % binnen zwei Jahren fällig."
+      }
+    ],
+    "beleg": [
+      4,
+      3
+    ]
+  },
+  "burggraben": {
+    "fall": "nische",
+    "arten": [
+      "wechselkosten"
+    ],
+    "satz": "Zentrale Bankabläufe laufen auf IBM-Großrechnern, die selten getauscht werden: Laut IBM wickelt IBM Z über 70 % der weltweiten Transaktionen nach Wert ab.",
+    "vergleich": [
+      {
+        "name": "Dell Technologies",
+        "text": "Der Jahresbericht nennt Dell bei Infrastruktur (Server, Speicher) als Wettbewerber."
+      },
+      {
+        "name": "HPE",
+        "text": "Der Jahresbericht nennt Hewlett-Packard Enterprise bei Infrastruktur als Wettbewerber."
+      }
+    ],
+    "begruendung": "Nische statt klar: Die 70 %-Zahl stammt von IBM selbst. Im Jahresbericht gilt auch Preis als Wettbewerbsmittel, und IBM Z sank im 3. Quartal 2026 um 20 %.",
+    "beleg": [
+      4,
+      5,
+      1
+    ]
+  },
+  "zuletzt": [
+    {
+      "datum": "2026-10-21",
+      "art": "ergebnis",
+      "text": "Drittes Quartal 2026: Umsatz 17,1 Mrd. $ (plus 5 %), Software plus 8 %, Beratung unverändert, IBM Z minus 20 %.",
+      "beleg": [
+        1
+      ]
+    }
   ]
 }
