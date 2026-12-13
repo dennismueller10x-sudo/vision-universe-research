@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "ISRG",
-  "stand": "2026-12-09",
+  "stand": "2026-12-12",
   "datenstand": "2026-09-30",
   "hook": "Der Roboter ist nur der Anfang: Das Geld kommt mit jeder *Operation*.",
   "satz": "Intuitive Surgical baut die Operationsroboter da Vinci und verdient vor allem an Instrumenten und Wartung, die jede Operation braucht.",
@@ -28,7 +28,7 @@
   "staerken": [
     { "icon": "building", "titel": "Große installierte Basis", "kurz": "Über 11.000 da Vinci in Kliniken.", "text": "Ende 2025 standen 11.106 da-Vinci-Systeme in Kliniken. Seit März 2026 vertreibt Intuitive sie in Italien, Spanien, Portugal, Malta und San Marino selbst, nach Kauf des dortigen Vertriebs." },
     { "icon": "loop", "titel": "Umsatz je Operation", "kurz": "Mehr Eingriffe, mehr Umsatz.", "text": "2025 wurden rund 3,15 Millionen Eingriffe mit da Vinci gemacht, etwa 18 % mehr als 2024. Für jeden Eingriff werden Instrumente gebraucht." },
-    { "icon": "lock", "titel": "Eingespielte Chirurgen", "kurz": "Training bindet an das System.", "text": "Chirurgen und OP-Teams werden auf da Vinci geschult. Ein Wechsel auf ein anderes System bedeutet neues Training und neue Abläufe in der Klinik." }
+    { "icon": "loop", "titel": "Laufender Umsatz", "kurz": "84 % vom Umsatz 2025 laufend.", "text": "Instrumente, Zubehör und Service brachten 8,47 Mrd. $, 84 % vom Umsatz, wie schon 2024. Ein Chip am Instrument begrenzt laut 10-K die Zahl der Eingriffe." }
   ],
   "risiken": [
     { "icon": "users", "titel": "Neue Wettbewerber", "kurz": "Andere Hersteller bauen OP-Roboter.", "text": "Große Medizintechnik-Konzerne und Anbieter aus China bringen eigene Operationsroboter auf den Markt. Das kann Preise und Marktanteile unter Druck setzen." },
@@ -47,6 +47,33 @@
     { "titel": "Intuitive Announces Fourth Quarter Earnings (Abdruck der Mitteilung mit Gewinn- und Verlustrechnung)", "url": "https://finviz.com/news/284522/intuitive-announces-fourth-quarter-earnings", "abgerufen": "2026-12-06" },
     { "titel": "Intuitive Surgical: Form 10-K für 2025 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1035267/000103526726000010/isrg-20251231.htm", "abgerufen": "2026-12-09" },
     { "titel": "Intuitive Surgical: Form 10-Q drittes Quartal 2026 (SEC, Zahlen über XBRL)", "url": "https://www.sec.gov/Archives/edgar/data/1035267/000103526726000071/isrg-20260930.htm", "abgerufen": "2026-12-09" },
-    { "titel": "Intuitive Surgical: Form 8-K zum Kauf des Vertriebs in Südeuropa (02.03.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1035267/000103526726000012/isrg-20260301.htm", "abgerufen": "2026-12-09" }
+    { "titel": "Intuitive Surgical: Form 8-K zum Kauf des Vertriebs in Südeuropa (02.03.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1035267/000103526726000012/isrg-20260301.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Intuitive Surgical: Form 8-K Ergebnisse drittes Quartal 2026 (20.10.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1035267/000103526726000067/isrg-20261020.htm", "abgerufen": "2026-12-12" }
+  ],
+  "geschaeft": {
+    "schritte": [
+      { "icon": "health", "titel": "Wer zahlt", "text": "Krankenhäuser und Kliniken, die Systeme erwerben oder leasen; Vertrieb über eigene Teams." },
+      { "icon": "gear", "titel": "Wofür", "text": "da-Vinci-Operationsroboter, dazu Instrumente, Zubehör und Wartung für jeden Eingriff." },
+      { "icon": "loop", "titel": "Wie das Geld fließt", "text": "System einmalig oder als Miete; Instrumente, Zubehör, Service laufend: 84 % vom Umsatz 2025." }
+    ],
+    "beleg": [3]
+  },
+  "burggraben": {
+    "fall": "klar",
+    "arten": ["wechselkosten", "lizenz"],
+    "satz": "Über 5.600 Patente in Kraft und 11.106 da-Vinci-Systeme in Kliniken (2024: 9.902); 84 % vom Umsatz 2025 kamen laufend aus Instrumenten und Service.",
+    "vergleich": [
+      { "name": "Medtronic", "text": "Laut 10-K Firma mit robotergestützten Systemen oder Einstiegsplänen." },
+      { "name": "Johnson & Johnson", "text": "Laut 10-K Firma mit robotergestützten Systemen oder Einstiegsplänen." }
+    ],
+    "beleg": [3]
+  },
+  "zuletzt": [
+    {
+      "datum": "2026-10-20",
+      "art": "ergebnis",
+      "text": "Drittes Quartal 2026: Umsatz 3,05 Mrd. $ nach 2,51 Mrd. $ im Vorjahresquartal, rund 22 % mehr.",
+      "beleg": [6, 4]
+    }
   ]
 }
