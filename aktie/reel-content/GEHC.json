@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "GEHC",
-  "stand": "2026-12-09",
+  "stand": "2026-12-13",
   "datenstand": "2026-09-30",
   "hook": "Ein Drittel des Umsatzes kommt erst *nach* dem Verkauf.",
   "satz": "GE HealthCare baut MRT-, CT- und Ultraschallgeräte für Kliniken, wartet sie und liefert die Kontrastmittel dazu.",
@@ -42,12 +42,38 @@
     "richtig": 1,
     "text": "Die Bildgebung mit MRT, CT und Röntgen brachte 2025 rund 45 % des Umsatzes."
   },
+  "geschaeft": {
+    "schritte": [
+      {"icon": "building", "titel": "Wer zahlt", "text": "Kliniken, Gesundheitssysteme und Forschungseinrichtungen in über 160 Ländern."},
+      {"icon": "eye", "titel": "Wofür", "text": "MRT-, CT- und Ultraschallgeräte, Monitore und Kontrastmittel, dazu Wartung und Software."},
+      {"icon": "loop", "titel": "Wie das Geld fließt", "text": "Gerät einmalig, danach Wartung und Software; Service 2025: 6,96 Mrd. $ von 20,6 Mrd. $."}
+    ],
+    "beleg": [6, 0]
+  },
+  "burggraben": {
+    "fall": "nische",
+    "arten": ["wechselkosten"],
+    "satz": "Zu MRT und CT verkauft GE HealthCare langfristige Wartungsverträge: Service brachte 2025 6,96 Mrd. $ (34 %), der Auftragsbestand lag Ende September 2026 bei 23,7 Mrd. $.",
+    "vergleich": [
+      {"name": "Siemens Healthineers", "text": "Laut Jahresbericht ein wichtiger weltweiter Wettbewerber in der Bildgebung."},
+      {"name": "Philips", "text": "Laut Jahresbericht ein weiterer großer Wettbewerber bei Bildgebung und Monitoren."},
+      {"name": "Bayer", "text": "Laut Jahresbericht Wettbewerber bei Kontrastmitteln, neben Bracco, Guerbet und Curium."}
+    ],
+    "beleg": [6, 3, 0]
+  },
+  "zuletzt": [
+    {"datum": "2026-11-04", "art": "chefwechsel", "text": "Taha Kass-Hout, Chief Science and Technology Officer, kündigt; letzter Arbeitstag ist der 31. Dezember 2026.", "beleg": [7]},
+    {"datum": "2026-10-28", "art": "ergebnis", "text": "Drittes Quartal 2026: 5,51 Mrd. $ Umsatz, plus 7,2 %; Auftragsbestand 23,7 Mrd. $.", "beleg": [3]},
+    {"datum": "2026-08-13", "art": "chefwechsel", "text": "William Grogan, zuvor Finanzchef von Xylem, wird ab 14. September 2026 Finanzchef von GE HealthCare.", "beleg": [5]}
+  ],
   "belege": [
     { "titel": "GE HealthCare: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung, SEC 8-K)", "url": "https://www.sec.gov/Archives/edgar/data/1932393/000193239326000006/release4q25earnings.htm", "abgerufen": "2026-12-06" },
     { "titel": "GE HealthCare reports fourth quarter and full year 2025 financial results (Investor Relations)", "url": "https://investor.gehealthcare.com/news-releases/news-release-details/ge-healthcare-reports-fourth-quarter-and-full-year-2025", "abgerufen": "2026-12-06" },
     { "titel": "GE HealthCare: Quartalsbericht Form 10-Q zum 30.09.2026 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1932393/000193239326000059/gehc-20260930.htm", "abgerufen": "2026-12-09" },
     { "titel": "GE HealthCare: Ergebnisse drittes Quartal 2026 (Form 8-K, 28.10.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1932393/000193239326000058/release3q26earnings.htm", "abgerufen": "2026-12-09" },
     { "titel": "GE HealthCare: Ergebnisse erstes Quartal 2026 mit Abschluss der Intelerad-Übernahme (Form 8-K)", "url": "https://www.sec.gov/Archives/edgar/data/1932393/000193239326000030/release1q26earnings.htm", "abgerufen": "2026-12-09" },
-    { "titel": "GE HealthCare: Neuer Finanzchef William Grogan (Form 8-K, 18.08.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1932393/000193239326000050/gehc-20260813.htm", "abgerufen": "2026-12-09" }
+    { "titel": "GE HealthCare: Neuer Finanzchef William Grogan (Form 8-K, 18.08.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1932393/000193239326000050/gehc-20260813.htm", "abgerufen": "2026-12-09" },
+    {"titel": "GE HealthCare: Form 10-K für das Geschäftsjahr 2025 (Item 1: Wettbewerb, Kunden, Service)", "url": "https://www.sec.gov/Archives/edgar/data/1932393/000193239326000007/gehc-20251231.htm", "abgerufen": "2026-12-13"},
+    {"titel": "GE HealthCare: Austritt des Chief Science and Technology Officer (Form 8-K, 05.11.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1932393/000193239326000063/gehc-20261104.htm", "abgerufen": "2026-12-13"}
   ]
 }

@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "EME",
-  "stand": "2026-12-09",
+  "stand": "2026-12-13",
   "datenstand": "2026-09-30",
   "hook": "Diese Firma verlegt die *Kabel*, ohne die kein Rechenzentrum läuft.",
   "satz": "Ein US-Konzern für Elektro-, Klima- und Rohrinstallationen in Rechenzentren, Fabriken und Kliniken samt späterer Wartung.",
@@ -30,8 +30,8 @@
   },
   "staerken": [
     { "icon": "box", "titel": "Rekord beim Auftragsbestand", "kurz": "18,57 Mrd. $ offene Aufträge.", "text": "Am 30.09.2026 standen noch nicht abgearbeitete Aufträge über 18,57 Mrd. $ in den Büchern. Ende 2025 waren es 13,25 Mrd. $." },
-    { "icon": "chip", "titel": "Gefragt bei Rechenzentren", "kurz": "Umsatz in neun Monaten plus 23 %.", "text": "Der Umsatz stieg in den ersten neun Monaten 2026 auf 15,32 Mrd. $ (Vorjahr: 12,47 Mrd. $), am stärksten bei Rechenzentren. Neun Zukäufe für 809,9 Mio. $ trugen bei." },
-    { "icon": "pct", "titel": "Marge über 12 % im Bau", "kurz": "Für die Baubranche ein hoher Wert.", "text": "Elektro- und Mechanik-Bau kamen 2025 zusammen auf 12,5 % operative Marge. Große, technisch anspruchsvolle Projekte bringen mehr als einfache Bauarbeiten." }
+    { "icon": "chip", "titel": "Gefragt bei Netzwerk-Projekten", "kurz": "Umsatz in neun Monaten plus 23 %.", "text": "Neun-Monats-Umsatz 2026: 15,32 Mrd. $ (Vorjahr 12,47). Im Auftragsbestand wuchs Netzwerk und Kommunikation (u. a. Rechenzentren) am stärksten; neun Zukäufe für 809,9 Mio. $ trugen bei." },
+    { "icon": "pct", "titel": "Marge über 12 % im Bau", "kurz": "Elektro 12,1 %, Mechanik 12,8 %.", "text": "Das Elektro-Segment kam 2025 auf 12,1 %, das Mechanik-Segment auf 12,8 % operative Marge (zusammen 12,5 %). Der Konzern insgesamt erreichte 10,1 %." }
   ],
   "risiken": [
     { "icon": "down", "titel": "Abhängig vom Bauzyklus", "kurz": "Weniger Großprojekte, weniger Arbeit.", "text": "Viel Wachstum kommt aus Rechenzentren. Bei Fabriken für E-Autos, Batterien und Chips sank der Umsatz 2026, weil Projekte endeten. Werden Vorhaben verschoben, fehlen Aufträge." },
@@ -44,9 +44,33 @@
     "richtig": 1,
     "text": "Mechanik-Bau (Klima, Rohre, Brandschutz) brachte 2025 mit 7.050 Mio. $ rund 42 % des Umsatzes."
   },
+  "geschaeft": {
+    "schritte": [
+      { "icon": "users", "titel": "Wer zahlt", "text": "Firmen, Bauherren und Behörden; die Mehrheit der Umsätze stammt aus Ausschreibungen" },
+      { "icon": "bolt", "titel": "Wofür", "text": "Elektro-, Klima- und Rohrtechnik sowie Wartung; Das Baugeschäft war 2025 rund 72 % des Umsatzes." },
+      { "icon": "wallet", "titel": "Wie das Geld fließt", "text": "Meist Festpreis-Projekte, verbucht nach Baufortschritt; offene Aufträge: 18,57 Mrd. $ am 30.09.2026." }
+    ],
+    "beleg": [0, 2]
+  },
+  "burggraben": {
+    "fall": "keiner",
+    "arten": [],
+    "satz": "Die Mehrheit der Aufträge geht laut 10-K über Ausschreibungen, der Preis zählt mit; die operative Marge lag 2018 bis 2022 zwischen 2,9 und 5,4 %, 2025 bei 10,1 %.",
+    "begruendung": "Der Jahresbericht nennt den Markt stark zersplittert und Aufträge meist als Ausschreibung. Die höhere Marge fällt mit starker Nachfrage nach Rechenzentren zusammen.",
+    "worauf": [
+      { "icon": "box", "titel": "Auftragsbestand", "text": "18,57 Mrd. $ offene Aufträge am 30.09.2026, ein Jahr zuvor 12,61 Mrd. $." },
+      { "icon": "chip", "titel": "Rechenzentren", "text": "Größter Zuwachs im Auftragsbestand laut Mitteilung: Netzwerk und Kommunikation (u. a. Rechenzentren)." },
+      { "icon": "scale", "titel": "Festpreise und Schätzungen", "text": "Ein großer Teil der Erlöse stammt aus Festpreisverträgen; Schätzungen der Kosten bestimmen den Gewinn." }
+    ],
+    "beleg": [0, 2, 3]
+  },
+  "zuletzt": [
+    { "datum": "2026-10-29", "art": "ergebnis", "text": "EMCOR meldet für das dritte Quartal 2026 einen Umsatz von 5,54 Mrd. $ (plus 28,8 %) und hebt die Jahresprognose an.", "beleg": [3] }
+  ],
   "belege": [
     { "titel": "EMCOR Group: Jahresbericht 2025 (Form 10-K)", "url": "https://www.sec.gov/Archives/edgar/data/105634/000010563426000025/eme-20251231.htm", "abgerufen": "2026-12-09" },
     { "titel": "EMCOR Group: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung, SEC 8-K)", "url": "https://www.sec.gov/Archives/edgar/data/105634/000010563426000027/eme-ex991_20251231xq4.htm", "abgerufen": "2026-12-09" },
-    { "titel": "EMCOR Group: Quartalsbericht bis 30.09.2026 (Form 10-Q)", "url": "https://www.sec.gov/Archives/edgar/data/105634/000010563426000130/eme-20260930.htm", "abgerufen": "2026-12-09" }
+    { "titel": "EMCOR Group: Quartalsbericht bis 30.09.2026 (Form 10-Q)", "url": "https://www.sec.gov/Archives/edgar/data/105634/000010563426000130/eme-20260930.htm", "abgerufen": "2026-12-09" },
+    { "titel": "EMCOR Group: Ergebnisse drittes Quartal 2026 (Form 8-K, Exhibit 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/105634/000010563426000132/eme-ex991_2026930xq3.htm", "abgerufen": "2026-12-13" }
   ]
 }

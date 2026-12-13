@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "PPG",
-  "stand": "2026-12-09",
+  "stand": "2026-12-13",
   "datenstand": "2026-09-30",
   "hook": "Gegründet als *Glasfabrik*, heute steckt PPG im Lack von Autos und Flugzeugen.",
   "satz": "PPG stellt Farben und Lacke her: für Hauswände, Autos, Flugzeuge, Getränkedosen und Industrieanlagen in aller Welt.",
@@ -69,8 +69,8 @@
     {
       "icon": "lock",
       "titel": "Lack ist Teil der Fertigung",
-      "kurz": "Ein Wechsel stört die Produktion.",
-      "text": "Autowerke und Dosenhersteller stimmen ihre Anlagen auf den Lack ab. Ein Lieferantenwechsel verlangt neue Tests und Freigaben."
+      "kurz": "Lieferung direkt ins Werk.",
+      "text": "Industrielacke liefert PPG direkt an die Fabriken, bei Autoherstellern teils mit Beschichtungsservice im Werk der Kunden."
     }
   ],
   "risiken": [
@@ -128,6 +128,31 @@
       "titel": "SEC: Meldungen von PPG Industries (10-Q)",
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0000079879&type=10-Q",
       "abgerufen": "2026-12-09"
-    }
+    },
+    { "titel": "PPG: Jahresbericht Form 10-K für 2025 (SEC), Item 1", "url": "https://www.sec.gov/Archives/edgar/data/79879/000007987926000046/ppg-20251231.htm", "abgerufen": "2026-12-13" },
+    { "titel": "PPG: Ergebnisse drittes Quartal 2026 (Form 8-K, Anlage 99, 27.10.2026)", "url": "https://www.sec.gov/Archives/edgar/data/79879/000007987926000315/exhibit99-3q2026earningsre.htm", "abgerufen": "2026-12-13" },
+    { "titel": "Painting & Coating Industry: PPG Aerospace qualifies nine coatings systems to aerospace specification (22.02.2013)", "url": "https://www.pcimag.com/articles/97506-ppg-aerospace-qualifies-nine-coatings-systems-to-aerospace-specification", "abgerufen": "2026-12-13" }
+  ],
+  "geschaeft": {
+    "schritte": [
+      {"icon": "factory", "titel": "Wer zahlt", "text": "Autobauer, Flugzeugbauer, Werkstätten, Verpacker, Bauprofis; rund 70 % des Umsatzes im Ausland."},
+      {"icon": "drop", "titel": "Wofür", "text": "Lacke und Beschichtungen für Autos, Flugzeuge, Schiffe, Dosen, Maschinen und Wände."},
+      {"icon": "truck", "titel": "Wie das Geld fließt", "text": "Direkt an Fabriken, über Händler und im Handel; größter Kostenblock sind Rohstoffe wie Harze."}
+    ],
+    "beleg": [5]
+  },
+  "burggraben": {
+    "fall": "nische",
+    "arten": ["lizenz"],
+    "satz": "Airlines setzen auf geprüfte Flugzeuglacke: PPG ließ 2013 neun Systeme nach AMS 3095A listen. Performance-Lacke: EBITDA-Marge 23,9 % im 3. Quartal 2026.",
+    "vergleich": [
+      {"name": "Axalta", "text": "Wird von PPG im Jahresbericht als Wettbewerber in Performance- und Industrielacken genannt."},
+      {"name": "Akzo Nobel", "text": "Wird von PPG im Jahresbericht als Wettbewerber in Performance- und Industrielacken genannt."},
+      {"name": "Sherwin-Williams", "text": "Wird von PPG im Jahresbericht als Wettbewerber in Performance- und Industrielacken genannt."}
+    ],
+    "beleg": [7, 6, 5]
+  },
+  "zuletzt": [
+    {"datum": "2026-10-27", "art": "ergebnis", "text": "Drittes Quartal 2026: Umsatz 4.353 Mio. $ nach 4.082 Mio. $; Performance-Lacke plus 10 %, Industrielacke plus 5 %.", "beleg": [6]}
   ]
 }
