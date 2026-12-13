@@ -385,7 +385,8 @@ var series = detail.series || {}; if (detail.region === "EUROPE" && series.sourc
 
   /* Box Vorbörse/Nachbörse direkt unter dem Kurs des Chart-Kopfs C04 (Überblick), in jedem Zeitraum; Bezug ist der letzte Tagesschluss. */
   function chartKopfBox(state, kopf) {
-    var DC = global.VUDayChart, preis = kopf && kopf.querySelector(".dx-chart-hero-preis");
+    /* Reihenfolge im Kopf (Owner-Foto 13.12.2026): Kurs, die eine graue Zeile, Box, Chart - die Box steht nach der Zeile. */
+    var DC = global.VUDayChart, preis = kopf && (kopf.querySelector(".dx-chart-hero-meta") || kopf.querySelector(".dx-chart-hero-preis"));
     if (state.kopfBox) { state.kopfBox.dispose(); state.kopfBox = null; }
     if (!DC || !DC.headBox || !preis || !state.detail || state.detail.region === "EUROPE" || state.detail.dataMode !== "real") return;
     var tage = (state.dailyPoints || []).filter(function (q) { return q && isNum(q[1]); }), t = tage[tage.length - 1];
@@ -413,7 +414,9 @@ var series = detail.series || {}; if (detail.region === "EUROPE" && series.sourc
     var preisB = el("b", { class: "num", text: schluss ? alsAngezeigt(schluss[1], waehrung) : "" });
     var pctS = el("span", { class: "num " + C().toneClass(tagPct), text: isNum(tagPct) ? prozentGross(tagPct) : "" });
     var kopf = el("div", { class: "dx-chart-hero dx-chart-hero--c04 dx-chart-hero--g", "data-range": "1D" }, [
-      el("div", { class: "dx-chart-hero-preis" }, [preisB, pctS, el("span", { class: "dx-chart-hero-wort" })])]);
+      el("div", { class: "dx-chart-hero-preis" }, [preisB, pctS, el("span", { class: "dx-chart-hero-wort" })]),
+      /* Im 1T keine Zeile (Variante G), aber ihr Platz bleibt: beim Wechsel 1T/1W springt die Box nicht. */
+      el("div", { class: "dx-chart-hero-meta dx-chart-hero-meta--leer", "aria-hidden": "true" }, [el("span", { text: "\u00a0" })])]);
     chartBox.appendChild(kopf);
     chartKopfBox(state, kopf);
     var rahmen = el("div", { class: "dx-intraday dx-intraday--g" });
