@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "IDCC",
-  "stand": "2026-12-09",
+  "stand": "2026-12-13",
   "datenstand": "2026-09-30",
   "hook": "Verdient an 8 der 10 größten *Handy*-Marken, ohne selbst Handys zu bauen.",
   "satz": "Forscht an Mobilfunk- und Videotechnik und lizenziert über 38.000 Patente und Anmeldungen an Hersteller von Smartphones, TVs und Autos.",
@@ -19,7 +19,7 @@
   },
   "staerken": [
     { "icon": "lock", "titel": "Feste Lizenzgebühren", "kurz": "628,9 Mio. $ wiederkehrend.", "text": "2025 kamen 93 % des Umsatzes aus Festpreis-Verträgen. Ende September 2026 lagen die jährlich wiederkehrenden Erlöse bei 628,9 Mio. $, ein Rekord." },
-    { "icon": "key", "titel": "Großes Patent-Portfolio", "kurz": "Über 38.000 Patente und Anmeldungen.", "text": "Die Patente betreffen vor allem 4G, 5G, WLAN und Video. Wer Geräte nach diesen Standards baut, braucht eine Lizenz." },
+    { "icon": "key", "titel": "Großes Patent-Portfolio", "kurz": "Über 38.000 Patente und Anmeldungen.", "text": "Die Patente betreffen vor allem 4G, 5G, WLAN und Video. Laut InterDigital braucht, wer Geräte nach diesen Standards baut, eine Lizenz." },
     { "icon": "users", "titel": "Große Lizenznehmer", "kurz": "Apple, Samsung, vivo.", "text": "Der Apple-Vertrag läuft bis September 2029, der Samsung-Vertrag bis Ende 2030. Ein Schiedsgericht legte für Samsung 1,05 Mrd. $ fest, Samsung ficht das an." }
   ],
   "risiken": [
@@ -33,10 +33,35 @@
     "richtig": 1,
     "text": "InterDigital baut keine Geräte. Es lizenziert Patente, vor allem an Smartphone-Hersteller."
   },
+  "geschaeft": {
+    "schritte": [
+      {"icon": "phone", "titel": "Wer zahlt", "text": "Gerätebauer: Smartphone, TV, PC, Auto. Samsung, Apple und vivo je über 10 % des Umsatzes."},
+      {"icon": "key", "titel": "Wofür", "text": "Lizenz auf über 38.000 Patente zu 4G, 5G, WLAN und Video, ohne eigene Geräte."},
+      {"icon": "loop", "titel": "Wie das Geld fließt", "text": "Meist Festbetrag über Jahre (Apple bis 2029, Samsung bis 2030), dazu Nachzahlungen."}
+    ],
+    "beleg": [0, 1]
+  },
+  "burggraben": {
+    "fall": "klar",
+    "arten": ["lizenz"],
+    "satz": "Wer Handys nach dem 4G/5G-Standard baut, braucht laut InterDigital Lizenzen: rund 85 % des Smartphone-Markts sind lizenziert; operative Marge 2025: 55 %, 2024: 51 %.",
+    "vergleich": [
+      {"name": "Qualcomm", "text": "Platz 1 im Patent Asset Index für 5G (LexisNexis, Januar 2026), vor Huawei auf Platz 2."},
+      {"name": "Ericsson", "text": "Gehört laut LexisNexis (Januar 2026) mit Huawei, Qualcomm und Samsung zur Spitze der 5G-Patentrangliste."},
+      {"name": "Nokia", "text": "Platz 6 der 5G-Rangliste (Release 15) von LexisNexis, Januar 2026."}
+    ],
+    "beleg": [0, 1, 4]
+  },
+  "zuletzt": [
+    {"datum": "2026-10-29", "art": "ergebnis", "text": "InterDigital meldet das dritte Quartal 2026: 193,4 Mio. $ Umsatz, wiederkehrende Erlöse mit 629 Mio. $ auf Rekord.", "beleg": [2]},
+    {"datum": "2026-12-03", "art": "sonstiges", "text": "InterDigital beendet Optionsscheine auf rund 1,6 Mio. Aktien vorzeitig und gibt dafür eigene Aktien aus.", "beleg": [5]}
+  ],
   "belege": [
     { "titel": "InterDigital: Jahresbericht 2025 (Form 10-K, Umsatz nach Programmen)", "url": "https://www.sec.gov/Archives/edgar/data/1405495/000140549526000011/idcc-20251231.htm", "abgerufen": "2026-12-06" },
     { "titel": "InterDigital: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung)", "url": "https://www.sec.gov/Archives/edgar/data/1405495/000140549526000010/ex9912025q4pressrelease.htm", "abgerufen": "2026-12-06" },
     { "titel": "InterDigital: Ergebnisse drittes Quartal 2026 (Form 8-K, Anlage 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/1405495/000140549526000076/ex991q393026pressrelease.htm", "abgerufen": "2026-12-09" },
-    { "titel": "InterDigital: Quartalsbericht Form 10-Q zum 30.09.2026 (Rechtsstreitigkeiten)", "url": "https://www.sec.gov/Archives/edgar/data/1405495/000140549526000077/idcc-20260930.htm", "abgerufen": "2026-12-09" }
+    { "titel": "InterDigital: Quartalsbericht Form 10-Q zum 30.09.2026 (Rechtsstreitigkeiten)", "url": "https://www.sec.gov/Archives/edgar/data/1405495/000140549526000077/idcc-20260930.htm", "abgerufen": "2026-12-09" },
+    {"titel": "LexisNexis/IEEE ComSoc: Rangliste der 5G-Patentinhaber, Januar 2026", "url": "https://techblog.comsoc.org/2026/01/30/huawei-qualcomm-samsung-and-ericsson-leading-patent-race-in-15-billion-5g-licensing-market/", "abgerufen": "2026-12-13"},
+    {"titel": "InterDigital: vorzeitige Beendigung von Optionsscheinen (Form 8-K, Item 1.01, 03.12.2026, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1405495/000140549526000082/idcc-20261203.htm", "abgerufen": "2026-12-13"}
   ]
 }
