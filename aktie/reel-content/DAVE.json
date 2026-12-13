@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "DAVE",
-  "stand": "2026-12-09",
+  "stand": "2026-12-13",
   "datenstand": "2026-09-30",
   "hook": "Eine Banking-App, die fast nur an *Vorschüssen* verdient.",
   "satz": "Eine US-Finanz-App, die Kunden bis zu 500 $ bis zum nächsten Gehalt vorstreckt und dazu ein Girokonto über Partnerbanken bietet.",
@@ -43,11 +43,35 @@
     "richtig": 1,
     "text": "ExtraCash gibt bis zu 500 $ bis zum nächsten Zahltag, ohne Zinsen, gegen eine Gebühr von 5 %."
   },
+  "geschaeft": {
+    "schritte": [
+      { "icon": "users", "titel": "Wer zahlt", "text": "Privatkunden mit knapper Kasse; dazu Händler über Gebühren bei Kartenzahlungen." },
+      { "icon": "wallet", "titel": "Wofür", "text": "Vorschuss bis 500 $ bis zum nächsten Gehalt, dazu Girokonto und Karte über Partnerbanken." },
+      { "icon": "pct", "titel": "Wie das Geld fließt", "text": "5 % Gebühr, mindestens 5 $, je Vorschuss; Rückzahlung zum Zahltag; dazu ein Monatsbeitrag." }
+    ],
+    "beleg": [0, 1]
+  },
+  "burggraben": {
+    "fall": "nische",
+    "arten": [],
+    "satz": "Dave beurteilt Vorschüsse an den Kontobewegungen statt an Bonitätsdaten, gestützt auf über 180 Mio. bisherige Vorschüsse; der Rückstand lag zuletzt bei 2,09 %.",
+    "vergleich": [
+      { "name": "Earnin", "text": "Nennt der Bericht als Wettbewerber bei kurzfristigen Vorschüssen auf das Gehalt." },
+      { "name": "MoneyLion", "text": "Nennt der Bericht als Wettbewerber bei Vorschüssen und Konten." },
+      { "name": "Brigit", "text": "Nennt der Bericht als Wettbewerber bei kurzfristigen Vorschüssen." }
+    ],
+    "beleg": [0, 3]
+  },
+  "zuletzt": [
+    { "datum": "2026-11-04", "art": "ergebnis", "text": "Drittes Quartal 2026: Umsatz 197,7 Mio. $ nach 150,8 Mio. $ (plus 31 %), Nettogewinn 63,8 nach 92,0 Mio. $.", "beleg": [3] },
+    { "datum": "2026-11-04", "art": "sonstiges", "text": "Coastal Community Bank hält Vorschüsse bis 325 Mio. $ bis zu 60 Tage in ihrer Bilanz, danach gehen sie an Dave.", "beleg": [5] }
+  ],
   "belege": [
     { "titel": "Dave Inc.: Jahresbericht 2025 (Form 10-K, Umsatzaufteilung)", "url": "https://www.sec.gov/Archives/edgar/data/1841408/000119312526085370/dave-20251231.htm", "abgerufen": "2026-12-06" },
     { "titel": "Dave: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung)", "url": "https://dave.com/press/news-releases/news-release-details/dave-reports-fourth-quarter-full-year-2025-financial-results", "abgerufen": "2026-12-06" },
     { "titel": "Dave Inc.: Quartalsbericht drittes Quartal 2026 (Form 10-Q, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1841408/000119312526447414/dave-20260930.htm", "abgerufen": "2026-12-09" },
     { "titel": "Dave Inc.: Ergebnisse drittes Quartal 2026 (Pressemitteilung, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1841408/000119312526447333/dave-ex99_1.htm", "abgerufen": "2026-12-09" },
-    { "titel": "Dave Inc.: Antrag auf eigene Bank, Dave Bank N.A. (Form 8-K, 16.11.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1841408/000119312526463559/dave-20261116.htm", "abgerufen": "2026-12-09" }
+    { "titel": "Dave Inc.: Antrag auf eigene Bank, Dave Bank N.A. (Form 8-K, 16.11.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1841408/000119312526463559/dave-20261116.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Dave Inc.: Änderung des Programmvertrags mit Coastal Community Bank (Form 8-K, Item 1.01, 04.11.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1841408/000119312526447333/dave-20261104.htm", "abgerufen": "2026-12-13" }
   ]
 }

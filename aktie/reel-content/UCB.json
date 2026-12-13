@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "UCB",
-  "stand": "2026-12-09",
+  "stand": "2026-12-13",
   "datenstand": "2026-09-30",
   "hook": "Eine Bank, die elfmal für die *zufriedensten* Kunden im Südosten ausgezeichnet wurde.",
   "satz": "Eine Regionalbank aus Greenville, South Carolina, mit rund 200 Filialen in sechs Südost-Staaten: Kredite, Einlagen, Hypotheken und Vermögensverwaltung.",
@@ -43,11 +43,36 @@
     "richtig": 1,
     "text": "Ende 2025 hatte die Bank 199 Filialen in sechs Staaten und 28,0 Mrd. $ Bilanzsumme."
   },
+  "geschaeft": {
+    "schritte": [
+      { "icon": "users", "titel": "Wer zahlt", "text": "Privatleute, kleine und mittlere Firmen und gemeinnützige Organisationen im Südosten der USA." },
+      { "icon": "bank", "titel": "Wofür", "text": "Girokonten und Einlagen, Kredite, Hypotheken und Vermögensverwaltung in knapp 200 Filialen." },
+      { "icon": "pct", "titel": "Wie das Geld fließt", "text": "Vor allem die Zinsspanne zwischen Kredit- und Einlagenzinsen (86 % der Erträge), dazu Gebühren." }
+    ],
+    "beleg": [0, 5]
+  },
+  "burggraben": {
+    "fall": "nische",
+    "arten": ["marke"],
+    "satz": "Die Bank setzt auf Service wie bei einer Ortsbank (laut Firma meistprämiert im Südosten bei J.D. Power), ist aber klein: Rang 7 in Georgia mit 3,3 % der Einlagen.",
+    "vergleich": [
+      { "name": "Truist", "text": "Größte Bank in Georgia: 19,5 % der Einlagen, United Community 3,3 % (FDIC, 30.06.2025)." },
+      { "name": "Bank of America", "text": "Zweitgrößte in Georgia mit 15,2 % der Einlagen; in South Carolina die größte mit 15,0 %." }
+    ],
+    "beleg": [2, 5, 6]
+  },
+  "zuletzt": [
+    { "datum": "2026-10-20", "art": "ergebnis", "text": "Drittes Quartal 2026: Verlust von 139,7 Mio. $ durch den Umbau der Wertpapiere; operativ 93,7 Mio. $ Gewinn.", "beleg": [2] },
+    { "datum": "2026-08-19", "art": "chefwechsel", "text": "Tom Speir (zuvor Regions) wird ab 8. September 2026 Finanzchef und folgt auf Jefferson Harralson.", "beleg": [7] }
+  ],
   "belege": [
     { "titel": "United Community Banks: Ergebnisse viertes Quartal 2025 (Pressemitteilung, Exhibit 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/857855/000110465926003548/tm263094d1_ex99-1.htm", "abgerufen": "2026-12-06" },
     { "titel": "United Community Banks, Inc. Reports Fourth Quarter Earnings (Investor Relations)", "url": "https://ir.ucbi.com/node/23061", "abgerufen": "2026-12-06" },
     { "titel": "United Community Banks: Ergebnisse drittes Quartal 2026 (Pressemitteilung, Exhibit 99.1)", "url": "https://www.sec.gov/Archives/edgar/data/857855/000110465926117113/tm2627820d1_ex99-1.htm", "abgerufen": "2026-12-09" },
     { "titel": "United Community Banks: Verkauf von Navitas abgeschlossen (Form 8-K, 01.09.2026)", "url": "https://www.sec.gov/Archives/edgar/data/857855/000085785526000084/ucbi-20260901.htm", "abgerufen": "2026-12-09" },
-    { "titel": "United Community Banks: Übernahme von Peach State Bancshares abgeschlossen (Form 8-K, 03.08.2026)", "url": "https://www.sec.gov/Archives/edgar/data/857855/000085785526000069/ucbi-20260803.htm", "abgerufen": "2026-12-09" }
+    { "titel": "United Community Banks: Übernahme von Peach State Bancshares abgeschlossen (Form 8-K, 03.08.2026)", "url": "https://www.sec.gov/Archives/edgar/data/857855/000085785526000069/ucbi-20260803.htm", "abgerufen": "2026-12-09" },
+    { "titel": "United Community Banks: Jahresbericht 2025 (Form 10-K, Item 1 Business)", "url": "https://www.sec.gov/Archives/edgar/data/857855/000085785526000008/ucbi-20251231.htm", "abgerufen": "2026-12-13" },
+    { "titel": "FDIC: Summary of Deposits 2025 (Stand 30.06.2025), Georgia", "url": "https://api.fdic.gov/banks/sod?filters=STALPBR%3AGA%20AND%20YEAR%3A2025", "abgerufen": "2026-12-13" },
+    { "titel": "United Community Banks: neuer Finanzchef (Form 8-K, 19.08.2026)", "url": "https://www.sec.gov/Archives/edgar/data/857855/000085785526000081/ucbi-20260819.htm", "abgerufen": "2026-12-13" }
   ]
 }
