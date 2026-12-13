@@ -46,7 +46,7 @@
     var src = t === "MATERIAL_SEC_EVENT" ? "SEC" : (item.provenance && item.provenance[0] && item.provenance[0].sourceName) || item.sourceName || "";
     var url = safe(urlOf(item));
     if (!src && url) { try { src = new URL(url).hostname.replace(/^www\./, ""); } catch (e) { src = ""; } }
-    return { date: dayOf(dateOf(item)), type: type, title: title, url: url, source: src, lang: t === "NEWS" ? item.language || "en" : "de" };
+    return { eventType: t || "NEWS", date: dayOf(dateOf(item)), type: type, title: title, url: url, source: src, lang: t === "NEWS" ? item.language || "en" : "de" };
   }
 
   function cancelled(e) { return ["CANCELLED", "CANCELED", "WITHDRAWN", "POSTPONED"].indexOf(e.eventStatus) >= 0 || ["CANCELLED", "CANCELED", "WITHDRAWN"].indexOf(e.status) >= 0; }
@@ -107,10 +107,11 @@
     options = options || {};
     var now = options.now == null ? Date.now() : options.now, today = new Date(now).toISOString().slice(0, 10), mods = options.modules || null;
     function on(k) { return !mods || mods[k] === true; }
-    var seen = {}, out = { generatedAt: p.generatedAt || null, profile: null, next: null, news: [], changes: [], docs: [], calls: [] };
+    var seen = {}, out = { generatedAt: p.generatedAt || null, name: null, profile: null, next: null, news: [], changes: [], docs: [], calls: [] };
 
     var pr = p.companyProfile;
     if (on("profile") && pr && pr.state === "AVAILABLE" && pr.companyId === p.companyId && pr.language === "de") out.profile = { text: pr.description, website: safe(pr.officialWebsite) };
+    if (pr && pr.state === "AVAILABLE" && pr.companyId === p.companyId && pr.companyName) out.name = String(pr.companyName);
 
     if (on("aktuelles")) {
       var stories = [].concat(p.news || [], (p.materialEvents || []).filter(function (e) { return e.importance === "HIGH" || e.importance === "CRITICAL"; }),

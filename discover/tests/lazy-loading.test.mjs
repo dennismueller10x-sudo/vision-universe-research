@@ -70,7 +70,8 @@ test('Reihenfolge im Start: lazy.js vor app.js, bootstrap zuletzt, Waehrungskern
   const detail = groups.detail.map(path);
   assert.ok(detail.indexOf('/quant/ui/charts.js') < detail.indexOf('/quant/ui/technical-chart.js'));
   assert.ok(detail.indexOf('/discover/ui/detail.js') < detail.indexOf('/discover/detail.js'));
-  assert.ok(detail.indexOf('/company-intelligence/api/contract.js') < detail.indexOf('/company-intelligence/ui/stock-section.js'));
+  // Company Intelligence steht seit 13.12.2026 in der Aktienanalyse (/aktie/), nicht mehr in Discover.
+  assert.ok(!detail.some((p) => p.startsWith('/company-intelligence/')));
   assert.ok(detail.indexOf('/quant/engines/series-sampling.js') < detail.indexOf('/discover/ui/detail.js'));
   const markets = groups.markets.map(path);
   assert.ok(markets.indexOf('/quant/engines/series-sampling.js') < markets.indexOf('/discover/ui/market-detail.js'));
