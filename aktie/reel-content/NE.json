@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "NE",
-  "stand": "2026-12-09",
+  "stand": "2026-12-13",
   "datenstand": "2026-09-30",
   "hook": "Ein Bohrschiff kostet hier rund *400.000 $* Miete – pro Tag.",
   "satz": "Noble vermietet Bohrschiffe und Bohrinseln samt Mannschaft an Ölkonzerne, die damit vor den Küsten nach Öl und Gas bohren.",
@@ -41,10 +41,35 @@
     "richtig": 1,
     "text": "17 Bohrschiffe, dazu weitere Halbtaucher und 11 Hubinseln für flaches Wasser."
   },
+  "geschaeft": {
+    "schritte": [
+      { "icon": "building", "titel": "Wer zahlt", "text": "Ölkonzerne: ExxonMobil 19,7 %, BP 13,2 %, Petrobras 12,5 % des Umsatzes 2025." },
+      { "icon": "factory", "titel": "Wofür", "text": "36 Bohreinheiten: 25 Floater (schwimmend), 11 Jackups (Hubinseln), mit Mannschaft vermietet." },
+      { "icon": "coin", "titel": "Wie das Geld fließt", "text": "Fester Tagessatz je Einsatztag; unterschriebener Auftragsbestand 6,7 Mrd. $ (26.10.2026)." }
+    ],
+    "beleg": [0, 2]
+  },
+  "burggraben": {
+    "fall": "keiner",
+    "arten": [],
+    "satz": "Aufträge gehen laut Jahresbericht vor allem nach Preis, Verfügbarkeit und Fähigkeiten des Geräts; die operative Marge fiel von 22,2 % (2023) auf 12,6 % (2025).",
+    "begruendung": "Der Bericht nennt Preis, Verfügbarkeit und Fähigkeiten als Maßstab für Aufträge. Die operative Marge sank 2023 bis 2025 von 22,2 auf 12,6 %; in den ersten neun Monaten 2026 gab es Nettoverlust.",
+    "worauf": [
+      { "icon": "chart", "titel": "Tagessätze", "text": "Mittlerer Tagessatz der Floater im 3. Quartal 2026: 403.113 $. Der Preis bestimmt den Umsatz." },
+      { "icon": "building", "titel": "Auftragsbestand", "text": "6,7 Mrd. $ am 26.10.2026; Ende 2025 nach Kunden: ExxonMobil 23,7 %, Shell 19,5 %, BP 16,2 %." },
+      { "icon": "users", "titel": "Wenige Großkunden", "text": "ExxonMobil, BP und Petrobras brachten 2025 zusammen rund 45 % des Umsatzes." }
+    ],
+    "beleg": [0, 2]
+  },
+  "zuletzt": [
+    { "datum": "2026-11-04", "art": "chefwechsel", "text": "Joey Kawaja, bisher Leiter Betrieb, wird zum 1. November 2026 Chief Operating Officer von Noble.", "beleg": [4] },
+    { "datum": "2026-10-26", "art": "ergebnis", "text": "Noble meldet für das dritte Quartal 2026 einen Umsatz von 729 Mio. $ und einen Verlust von 117 Mio. $.", "beleg": [2] }
+  ],
   "belege": [
     { "titel": "Noble Corporation plc: Jahresbericht Form 10-K 2025 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1895262/000189526226000076/ne-20251231.htm", "abgerufen": "2026-12-06" },
     { "titel": "SEC EDGAR: Einreichungen von Noble Corporation plc", "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1895262&type=10-K", "abgerufen": "2026-12-06" },
     { "titel": "Noble Corporation plc Announces Third Quarter 2026 Results (Pressemitteilung)", "url": "https://finviz.com/news/408164/noble-corporation-plc-announces-third-quarter-2026-results", "abgerufen": "2026-12-09" },
-    { "titel": "Noble: Quartalsbericht Form 10-Q zum 30.09.2026 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1895262/000189526226000150/ne-20260930.htm", "abgerufen": "2026-12-09" }
+    { "titel": "Noble: Quartalsbericht Form 10-Q zum 30.09.2026 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1895262/000189526226000150/ne-20260930.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Noble: Besetzung Chief Operating Officer (Form 8-K, 04.11.2026)", "url": "https://www.sec.gov/Archives/edgar/data/1895262/000189526226000154/ne-20261029.htm", "abgerufen": "2026-12-13" }
   ]
 }
