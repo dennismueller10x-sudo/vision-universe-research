@@ -1,23 +1,50 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "HII",
-  "stand": "2026-12-09",
+  "stand": "2026-12-13",
   "datenstand": "2026-09-30",
   "hook": "Diese Werft hat im Grunde nur *einen* Kunden: die US-Marine.",
   "satz": "Die größte Militärwerft der USA baut Flugzeugträger, U-Boote und Kriegsschiffe für die Marine und liefert dazu Technik und Dienste für das Militär.",
   "karte": "Werft der US-Marine",
   "bausteine": [
-    { "icon": "shield", "name": "Kriegsschiffe" },
-    { "icon": "bolt", "name": "Atom-U-Boote" },
-    { "icon": "chip", "name": "Wehrtechnik" }
+    {
+      "icon": "shield",
+      "name": "Kriegsschiffe"
+    },
+    {
+      "icon": "bolt",
+      "name": "Atom-U-Boote"
+    },
+    {
+      "icon": "chip",
+      "name": "Wehrtechnik"
+    }
   ],
   "segmente": {
     "gj": 2025,
     "einheit": "Mio. $",
     "items": [
-      { "name": "Newport News", "icon": "bolt", "umsatz": 6507, "gewinn": 331, "text": "Flugzeugträger und U-Boote mit Atomantrieb aus Virginia. 6.507 Mio. $ Umsatz, 331 Mio. $ Sparten-Ergebnis." },
-      { "name": "Ingalls", "icon": "shield", "umsatz": 3078, "gewinn": 233, "text": "Zerstörer und Landungsschiffe aus Mississippi. 3.078 Mio. $ Umsatz, 233 Mio. $ Sparten-Ergebnis." },
-      { "name": "Mission Technologies", "icon": "chip", "umsatz": 3044, "gewinn": 153, "text": "Unbemannte Unterwasserfahrzeuge, Software, Ausbildung und Dienste. 3.044 Mio. $ Umsatz, 153 Mio. $ Sparten-Ergebnis." }
+      {
+        "name": "Newport News",
+        "icon": "bolt",
+        "umsatz": 6507,
+        "gewinn": 331,
+        "text": "Flugzeugträger und U-Boote mit Atomantrieb aus Virginia. 6.507 Mio. $ Umsatz, 331 Mio. $ Sparten-Ergebnis."
+      },
+      {
+        "name": "Ingalls",
+        "icon": "shield",
+        "umsatz": 3078,
+        "gewinn": 233,
+        "text": "Zerstörer und Landungsschiffe aus Mississippi. 3.078 Mio. $ Umsatz, 233 Mio. $ Sparten-Ergebnis."
+      },
+      {
+        "name": "Mission Technologies",
+        "icon": "chip",
+        "umsatz": 3044,
+        "gewinn": 153,
+        "text": "Unbemannte Unterwasserfahrzeuge, Software, Ausbildung und Dienste. 3.044 Mio. $ Umsatz, 153 Mio. $ Sparten-Ergebnis."
+      }
     ]
   },
   "schaetzfrage": {
@@ -27,26 +54,141 @@
     "text": "657 Mio. $ operativer Gewinn bei 12,5 Mrd. $ Umsatz. Das sind 5,3 $ je 100 $ Umsatz."
   },
   "staerken": [
-    { "icon": "key", "titel": "Kaum ersetzbar", "kurz": "Flugzeugträger baut in den USA nur HII.", "text": "Die Werft Newport News ist der einzige Bauort für die atomgetriebenen Flugzeugträger der US-Marine und einer von zwei für Atom-U-Boote." },
-    { "icon": "cal", "titel": "Aufträge über viele Jahre", "kurz": "86,2 Mrd. $ offene Aufträge.", "text": "Ende September 2026 waren Leistungen über 86,2 Mrd. $ vertraglich vereinbart, fast sieben Jahresumsätze. In den ersten neun Monaten 2026 stieg der Umsatz um 12 % auf 10,05 Mrd. $." },
-    { "icon": "users", "titel": "Erfahrene Belegschaft", "kurz": "Rund 46.000 Beschäftigte.", "text": "Schweißer, Ingenieure und Atomfachleute lassen sich nicht schnell ausbilden. Dieses Wissen ist über Jahrzehnte gewachsen." }
+    {
+      "icon": "key",
+      "titel": "Kaum ersetzbar",
+      "kurz": "Flugzeugträger baut in den USA nur HII.",
+      "text": "Die Werft Newport News ist der einzige Bauort für die atomgetriebenen Flugzeugträger der US-Marine und einer von zwei für Atom-U-Boote."
+    },
+    {
+      "icon": "cal",
+      "titel": "Aufträge über viele Jahre",
+      "kurz": "86,2 Mrd. $ offene Aufträge.",
+      "text": "Ende September 2026 waren Leistungen über 86,2 Mrd. $ vertraglich vereinbart, fast sieben Jahresumsätze. In den ersten neun Monaten 2026 stieg der Umsatz um 12 % auf 10,05 Mrd. $."
+    },
+    {
+      "icon": "users",
+      "titel": "Erfahrene Belegschaft",
+      "kurz": "Rund 46.000 Beschäftigte.",
+      "text": "Schweißer, Ingenieure und Atomfachleute lassen sich nicht schnell ausbilden. Dieses Wissen ist über Jahrzehnte gewachsen."
+    }
   ],
   "risiken": [
-    { "icon": "bank", "titel": "Abhängig vom US-Haushalt", "kurz": "Der Staat ist fast der einzige Kunde.", "text": "Fast der ganze Umsatz kommt von der US-Regierung. Kürzungen, verschobene Programme oder Haushaltsstreit treffen das Geschäft direkt." },
-    { "icon": "pct", "titel": "Dünne Marge", "kurz": "Rund 6 $ Gewinn je 100 $ Umsatz.", "text": "In den ersten neun Monaten 2026 blieben 6,10 $ je 100 $ Umsatz als operativer Gewinn. Wird ein Schiff teurer oder später fertig als geplant, muss die Werft ihre Kalkulation korrigieren." },
-    { "icon": "clock", "titel": "Geld kommt später", "kurz": "Mittelzufluss 9 Monate: 99 Mio. $.", "text": "Bei einigen Marine-Verträgen wird später abgerechnet. Der operative Mittelzufluss sank in den ersten neun Monaten 2026 von 546 auf 99 Mio. $, die Kasse von 774 auf 387 Mio. $." }
+    {
+      "icon": "bank",
+      "titel": "Abhängig vom US-Haushalt",
+      "kurz": "Der Staat ist fast der einzige Kunde.",
+      "text": "Fast der ganze Umsatz kommt von der US-Regierung. Kürzungen, verschobene Programme oder Haushaltsstreit treffen das Geschäft direkt."
+    },
+    {
+      "icon": "pct",
+      "titel": "Dünne Marge",
+      "kurz": "Rund 6 $ Gewinn je 100 $ Umsatz.",
+      "text": "In den ersten neun Monaten 2026 blieben 6,10 $ je 100 $ Umsatz als operativer Gewinn. Wird ein Schiff teurer oder später fertig als geplant, muss die Werft ihre Kalkulation korrigieren."
+    },
+    {
+      "icon": "clock",
+      "titel": "Geld kommt später",
+      "kurz": "Mittelzufluss 9 Monate: 99 Mio. $.",
+      "text": "Bei einigen Marine-Verträgen wird später abgerechnet. Der operative Mittelzufluss sank in den ersten neun Monaten 2026 von 546 auf 99 Mio. $, die Kasse von 774 auf 387 Mio. $."
+    }
   ],
   "quiz": {
     "frage": "Welche Sparte von HII macht den meisten Umsatz?",
-    "optionen": ["Ingalls", "Newport News", "Mission Technologies"],
+    "optionen": [
+      "Ingalls",
+      "Newport News",
+      "Mission Technologies"
+    ],
     "richtig": 1,
     "text": "Newport News kam 2025 auf 6.507 Mio. $ und damit auf rund die Hälfte des Konzernumsatzes."
   },
   "belege": [
-    { "titel": "HII: Quartalsbericht Form 10-Q zum 30.09.2026 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1501585/000150158526000056/hii-20260930.htm", "abgerufen": "2026-12-09" },
-    { "titel": "HII: Form 8-K vom 08.12.2026, Wechsel des Finanzchefs (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1501585/000150158526000063/hii-20261204.htm", "abgerufen": "2026-12-09" },
-    { "titel": "HII: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung)", "url": "https://hii.com/news/hii-reports-fourth-quarter-and-full-year-2025-results", "abgerufen": "2026-12-06" },
-    { "titel": "HII Reports Fourth Quarter and Full Year 2025 Results (Volltext mit Sparten-Tabellen)", "url": "https://finviz.com/news/301027/hii-reports-fourth-quarter-and-full-year-2025-results", "abgerufen": "2026-12-06" },
-    { "titel": "HII: Pressemitteilung als PDF (5. Februar 2026)", "url": "https://hii.com/wp-content/uploads/2026/02/HII-News-Release-Q4-and-Full-Year-2205-Earnings-February-5-2026.pdf", "abgerufen": "2026-12-06" }
+    {
+      "titel": "HII: Quartalsbericht Form 10-Q zum 30.09.2026 (SEC)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1501585/000150158526000056/hii-20260930.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "HII: Form 8-K vom 08.12.2026, Wechsel des Finanzchefs (SEC)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1501585/000150158526000063/hii-20261204.htm",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "titel": "HII: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung)",
+      "url": "https://hii.com/news/hii-reports-fourth-quarter-and-full-year-2025-results",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "HII Reports Fourth Quarter and Full Year 2025 Results (Volltext mit Sparten-Tabellen)",
+      "url": "https://finviz.com/news/301027/hii-reports-fourth-quarter-and-full-year-2025-results",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "HII: Pressemitteilung als PDF (5. Februar 2026)",
+      "url": "https://hii.com/wp-content/uploads/2026/02/HII-News-Release-Q4-and-Full-Year-2205-Earnings-February-5-2026.pdf",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "HII: Jahresbericht Form 10-K 2025 (Item 1 Business, Competition, Customers, SEC)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1501585/000150158526000006/hii-20251231.htm",
+      "abgerufen": "2026-12-13"
+    }
+  ],
+  "geschaeft": {
+    "schritte": [
+      {
+        "icon": "bank",
+        "titel": "Wer zahlt",
+        "text": "Die US-Regierung: Rund 81 % des Umsatzes 2025 kamen von der US-Marine."
+      },
+      {
+        "icon": "factory",
+        "titel": "Wofür",
+        "text": "Atom-Flugzeugträger, U-Boote, Zerstörer und Landungsschiffe, dazu Technik für das Militär."
+      },
+      {
+        "icon": "cal",
+        "titel": "Wie das Geld fließt",
+        "text": "Über Jahre nach Baufortschritt; 9 Monate 2026: 49 % Kostenvertrag, 47 % Festpreis mit Anreiz."
+      }
+    ],
+    "beleg": [
+      5,
+      0
+    ]
+  },
+  "burggraben": {
+    "fall": "nische",
+    "arten": [],
+    "satz": "Die Marine hat wenige Werften für Atomschiffe: HII ist laut Jahresbericht die einzige für Atom-Flugzeugträger und eine von zwei für Atom-U-Boote; 86,2 Mrd. $ Aufträge.",
+    "vergleich": [
+      {
+        "name": "General Dynamics",
+        "text": "Nennt HII im Jahresbericht als Hauptwettbewerber um Marine-Aufträge; Marktanteile sind nicht belegt."
+      }
+    ],
+    "beleg": [
+      5,
+      0
+    ]
+  },
+  "zuletzt": [
+    {
+      "datum": "2026-12-08",
+      "art": "chefwechsel",
+      "text": "Nicolas Schuck wird am 1. März 2027 Finanzchef; Thomas Stiehle geht in den Ruhestand.",
+      "beleg": [
+        1
+      ]
+    },
+    {
+      "datum": "2026-10-29",
+      "art": "ergebnis",
+      "text": "Drittes Quartal 2026: Neun-Monats-Umsatz 10,05 Mrd. $, Auftragsbestand 86,2 Mrd. $ zum 30.09.2026.",
+      "beleg": [
+        0
+      ]
+    }
   ]
 }
