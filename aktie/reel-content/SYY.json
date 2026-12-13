@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "SYY",
-  "stand": "2026-12-09",
+  "stand": "2026-12-13",
   "datenstand": "2026-09-26",
   "hook": "Sysco will Restaurant Depot für rund *29* Mrd. $ übernehmen.",
   "satz": "Sysco beliefert Restaurants, Kliniken, Schulen und Hotels mit Lebensmitteln und Küchenbedarf, vom Steak bis zur Serviette.",
@@ -28,8 +28,8 @@
     "text": "Von 84,55 Mrd. $ Umsatz blieben im Geschäftsjahr 2026 operativ 3,10 Mrd. $, also rund 3,7 %."
   },
   "staerken": [
-    { "icon": "scale", "titel": "Größe im Einkauf", "kurz": "84,6 Mrd. $ Umsatz im Jahr.", "text": "Wer so viel einkauft, bekommt bei Herstellern bessere Preise als kleine Großhändler. Im ersten Quartal des Geschäftsjahrs 2027 (bis 26.09.2026) stieg der Umsatz um 2,8 % auf 21,7 Mrd. $." },
-    { "icon": "truck", "titel": "Eigenes Liefernetz", "kurz": "Lager und Lkw in vielen Ländern.", "text": "Küchen brauchen täglich frische Ware zur festen Zeit. Ein dichtes Netz aus Lagern und Fahrzeugen lässt sich nur schwer nachbauen." },
+    { "icon": "scale", "titel": "Größter Lieferant in USA, Kanada", "kurz": "Rund 18 % des US-Markts bedient.", "text": "Sysco schätzt, rund 18 % eines Foodservice-Marktes von etwa 377 Mrd. $ (USA, 2025) zu bedienen. Nach Branchendaten hatte es 2026 in den USA und Kanada den höchsten Absatz." },
+    { "icon": "truck", "titel": "Dichtes Liefernetz", "kurz": "Küchen bestellen täglich frische Ware.", "text": "Küchen brauchen frische Ware zur festen Zeit. Sysco nennt als Stärken verlässliche Lieferung, viele Berater im Außendienst und mehrtemperierte Lager in Nordamerika und Europa." },
     { "icon": "users", "titel": "Neue Kundschaft geplant", "kurz": "167 Großmärkte von Restaurant Depot.", "text": "Mit Jetro Restaurant Depot will Sysco 167 Abholgroßmärkte in 35 Bundesstaaten übernehmen. Sie versorgen über 725.000 meist unabhängige Restaurants." }
   ],
   "risiken": [
@@ -43,6 +43,31 @@
     "richtig": 1,
     "text": "Sysco beliefert Restaurants, Kliniken, Schulen und Hotels. Das US-Geschäft bringt rund 70 % des Umsatzes."
   },
+  "geschaeft": {
+    "schritte": [
+      { "icon": "users", "titel": "Wer zahlt", "text": "Restaurants (59 % des Umsatzes), Schulen, Kliniken, Hotels; kein Kunde über 10 %." },
+      { "icon": "truck", "titel": "Wofür", "text": "Lebensmittel und Küchenbedarf, auch Eigenmarken, aus Lagern direkt an die Küchen geliefert." },
+      { "icon": "wallet", "titel": "Wie das Geld fließt", "text": "Je Lieferung ein Aufschlag auf den Einkauf: Bruttomarge 18,5 %, operative Marge 3,7 % (2026)." }
+    ],
+    "beleg": [2]
+  },
+  "burggraben": {
+    "fall": "keiner",
+    "arten": [],
+    "satz": "Laut Bericht wechseln Kunden Lieferant und Kanal sehr schnell; Sysco bedient rund 18 % des US-Markts, bei einer operativen Marge von nur 3,7 % (2026).",
+    "worauf": [
+      { "icon": "pct", "titel": "Dünne Marge", "text": "Von 100 $ Umsatz blieben 2026 rund 3,70 $ operativ übrig, 2024 waren es 4,10 $." },
+      { "icon": "scale", "titel": "Wechsel ist leicht", "text": "Laut Bericht sind Wechselkosten sehr niedrig, der Marktzutritt leicht; zählen sollen Beziehung, Lieferung, Preis." },
+      { "icon": "bank", "titel": "Große Übernahme", "text": "Jetro Restaurant Depot: rund 29,1 Mrd. $ laut Vertrag vom 30.03.2026; Abschluss bis zum 3. Quartal 2027 erwartet." }
+    ],
+    "begruendung": "Der Bericht nennt sehr niedrige Wechselkosten, wenige Eintrittshürden und Preis als Faktor; die operative Marge lag 2023 bis 2026 zwischen 3,7 und 4,1 %. Größe ist belegt, ein Schutz nicht.",
+    "beleg": [2, 3]
+  },
+  "zuletzt": [
+    { "datum": "2026-11-03", "art": "ergebnis", "text": "Erstes Quartal 2027: Umsatz 21,7 Mrd. $ (plus 2,8 %), operativer Gewinn 717 Mio. $ nach 800 Mio. $.", "beleg": [3, 4] },
+    { "datum": "2026-10-30", "art": "chefwechsel", "text": "Brandon Sewell wird zum 1.11.2026 Finanzchef; seit 6. März 2026 führte er die Finanzen kommissarisch.", "beleg": [7] },
+    { "datum": "2026-09-25", "art": "sonstiges", "text": "Sysco gibt kanadische Anleihen über 1,5 Mrd. C$ aus, um die Übernahme von Restaurant Depot mitzufinanzieren.", "beleg": [3] }
+  ],
   "belege": [
     { "titel": "Sysco: Ergebnisse viertes Quartal und Geschäftsjahr 2026 (Mitteilung, Form 8-K)", "url": "https://www.sec.gov/Archives/edgar/data/0000096021/000009602126000026/syy2026q4pressrelease.htm", "abgerufen": "2026-12-06" },
     { "titel": "Sysco: Mitteilung zum Geschäftsjahr 2026 (Investor Relations)", "url": "https://investors.sysco.com/annual-reports-and-sec-filings/news-releases/2026/08-04-2026-130610546", "abgerufen": "2026-12-06" },
