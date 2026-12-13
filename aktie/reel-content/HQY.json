@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "HQY",
-  "stand": "2026-12-09",
+  "stand": "2026-12-13",
   "datenstand": "2026-10-31",
   "hook": "Fast die Hälfte des Umsatzes sind *Zinsen* auf das Geld fremder Konten.",
   "satz": "Ein US-Verwalter von Gesundheitssparkonten (HSAs), auf die Arbeitnehmer steuerfrei Geld für Arztkosten zurücklegen.",
@@ -99,6 +99,73 @@
     "richtig": 1,
     "text": "Verwahrerträge brachten im Geschäftsjahr 636,8 Mio. $, also 48 % des Umsatzes."
   },
+  "geschaeft": {
+    "schritte": [
+      {
+        "icon": "building",
+        "titel": "Wer zahlt",
+        "text": "Arbeitgeber, Partner und Kontoinhaber zahlen Gebühren; Partnerbanken zahlen Zinsen auf das Guthaben."
+      },
+      {
+        "icon": "wallet",
+        "titel": "Wofür",
+        "text": "Gesundheitssparkonto (HSA) mit Karte und Abrechnung; Ende Oktober 2026 waren es 10,9 Mio. Konten."
+      },
+      {
+        "icon": "loop",
+        "titel": "Wie das Geld fließt",
+        "text": "Gebühren je Konto, Zinsen auf Guthaben (rund 48 %) und Händlergebühr je Kartenzahlung (15 %)."
+      }
+    ],
+    "beleg": [
+      3,
+      0
+    ]
+  },
+  "burggraben": {
+    "fall": "klar",
+    "arten": [
+      "wechselkosten"
+    ],
+    "satz": "Ein Gesundheitskonto behält man über Jahre, ein Wechsel kostet Aufwand und evtl. Schließgebühren; HealthEquity hält 20 % der HSA-Guthaben, 2010 waren es 4 %.",
+    "vergleich": [
+      {
+        "name": "Fidelity Investments",
+        "text": "Großes Wertpapierhaus für Privatanleger; laut Bericht mit mehr Mitteln für Entwicklung und Vertrieb als HealthEquity."
+      },
+      {
+        "name": "Optum (UnitedHealth)",
+        "text": "Gesundheitskonzern mit eigenem HSA-Angebot; laut Bericht direkter Wettbewerber mit mehr Mitteln."
+      },
+      {
+        "name": "Webster Bank",
+        "text": "Bank mit HSA-Geschäft; laut Bericht ein direkter Wettbewerber; Banken führen HSA oft als Nebengeschäft."
+      }
+    ],
+    "beleg": [
+      3,
+      0
+    ]
+  },
+  "zuletzt": [
+    {
+      "datum": "2026-12-01",
+      "art": "ergebnis",
+      "text": "Drittes Quartal bis 31.10.2026: Umsatz 350,2 Mio. $; 10,9 Mio. HSAs mit 38,3 Mrd. $ Guthaben und Anlagen.",
+      "beleg": [
+        0,
+        1
+      ]
+    },
+    {
+      "datum": "2026-10-05",
+      "art": "chefwechsel",
+      "text": "Der Chief Commercial Officer Michael Fiore hat HealthEquity verlassen; seine Aufgaben übernimmt das übrige Management.",
+      "beleg": [
+        5
+      ]
+    }
+  ],
   "belege": [
     {
       "titel": "HealthEquity: Quartalsbericht Form 10-Q bis 31.10.2026 (SEC, Filing-Index)",
@@ -124,6 +191,11 @@
       "titel": "HealthEquity Q4 FY26 earnings (Newsroom)",
       "url": "https://healthequity.com/newsroom/q4-fy26-earnings",
       "abgerufen": "2026-12-06"
+    },
+    {
+      "titel": "HealthEquity: Abgang des Chief Commercial Officer (Form 8-K, Item 5.02, 09.10.2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1428336/000110465926115084/tm2627329d1_8k.htm",
+      "abgerufen": "2026-12-13"
     }
   ]
 }
