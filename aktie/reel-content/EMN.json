@@ -1,7 +1,7 @@
 {
   "schema": "vu-reel-content-1",
   "ticker": "EMN",
-  "stand": "2026-12-09",
+  "stand": "2026-12-13",
   "datenstand": "2026-09-30",
   "hook": "Der Chemiekonzern, der alten Plastikmüll in *neuen Kunststoff* zerlegt.",
   "satz": "Ein Spezialchemie-Konzern aus Tennessee, der Kunststoffe, Folien, Zusatzstoffe und Fasern für Autos, Bau und Konsumgüter herstellt.",
@@ -52,11 +52,35 @@
     "richtig": 1,
     "text": "USA und Kanada brachten 2025 3.818 Mio. $, also 44 % des Umsatzes."
   },
+  "geschaeft": {
+    "schritte": [
+      { "icon": "factory", "titel": "Wer zahlt", "text": "Hersteller von Autos, Bau, Konsumgütern; die 100 größten Kunden: rund 60 % des Umsatzes." },
+      { "icon": "flask", "titel": "Wofür", "text": "Spezialstoffe: Scheibenfolien, Kunststoffe, Zusatzstoffe für Lacke und Pflege, Acetatfasern." },
+      { "icon": "wallet", "titel": "Wie das Geld fließt", "text": "Verkauf der Stoffe an Hersteller, direkt oder über Händler; keiner erreichte 2025 10 % des Umsatzes." }
+    ],
+    "beleg": [5]
+  },
+  "burggraben": {
+    "fall": "nische",
+    "arten": ["kosten"],
+    "satz": "Acetat-Tow (Zigarettenfilter) entsteht in Kingsport vom Rohstoff bis zur Faser an einem Ort; Fasern 2025: 285 Mio. $ EBIT bei 1.050 Mio. $ Umsatz (2024: 454 bei 1.318).",
+    "vergleich": [
+      { "name": "Celanese", "text": "Nennt der Bericht als Wettbewerber bei Acetat-Tow." },
+      { "name": "Cerdia", "text": "Nennt der Bericht als Wettbewerber bei Acetat-Tow." },
+      { "name": "Daicel", "text": "Nennt der Bericht als Wettbewerber bei Acetat-Tow." }
+    ],
+    "beleg": [5, 0]
+  },
+  "zuletzt": [
+    { "datum": "2026-11-12", "art": "sonstiges", "text": "Eastman gibt Anleihen über 300 Mio. $ mit Fälligkeit 2030 und 5,5 % Zins aus.", "beleg": [4] },
+    { "datum": "2026-10-29", "art": "ergebnis", "text": "Eastman meldet für das dritte Quartal 2026 einen Umsatz von 2.385 Mio. $ (Vorjahr 2.202) und einen Gewinn je Aktie von 2,19 $ (Vorjahr 0,60).", "beleg": [3] }
+  ],
   "belege": [
     { "titel": "Eastman: Ergebnisse viertes Quartal und Gesamtjahr 2025 (Pressemitteilung mit Tabellen)", "url": "https://s29.q4cdn.com/397220757/files/doc_financials/2025/q4/Eastman-4Q-and-FY25-News-Release.pdf", "abgerufen": "2026-12-06" },
     { "titel": "Eastman Announces Fourth Quarter and Full Year 2025 Financial Results (Business Wire)", "url": "https://www.businesswire.com/news/home/20260129238244/en/Eastman-Announces-Fourth-Quarter-and-Full-Year-2025-Financial-Results", "abgerufen": "2026-12-06" },
     { "titel": "Eastman: Quartalsbericht drittes Quartal 2026 (Form 10-Q)", "url": "https://www.sec.gov/Archives/edgar/data/915389/000091538926000172/emn-20260930.htm", "abgerufen": "2026-12-09" },
     { "titel": "Eastman: Ergebnisse drittes Quartal 2026 (SEC 8-K, Anlage 99.01)", "url": "https://www.sec.gov/Archives/edgar/data/915389/000091538926000167/ex99_0120260930cctables.htm", "abgerufen": "2026-12-09" },
-    { "titel": "Eastman: Anleihe über 300 Mio. $, fällig 2030 (SEC 8-K, 12.11.2026)", "url": "https://www.sec.gov/Archives/edgar/data/915389/000119312526458417/emn-20261112.htm", "abgerufen": "2026-12-09" }
+    { "titel": "Eastman: Anleihe über 300 Mio. $, fällig 2030 (SEC 8-K, 12.11.2026)", "url": "https://www.sec.gov/Archives/edgar/data/915389/000119312526458417/emn-20261112.htm", "abgerufen": "2026-12-09" },
+    { "titel": "Eastman: Jahresbericht 2025 (Form 10-K, Item 1 Business, Competition, Customers)", "url": "https://www.sec.gov/Archives/edgar/data/915389/000091538926000013/emn-20251231.htm", "abgerufen": "2026-12-13" }
   ]
 }
